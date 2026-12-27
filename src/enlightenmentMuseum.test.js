@@ -1,0 +1,84 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {hallOf,halls,works} from './enlightenmentMuseum/halls.js'
+import {journeys,readJourneys} from './enlightenmentMuseum/journeys.js'
+import {hung,mergePeople,themes} from './enlightenmentMuseum/people.js'
+import {scene} from './enlightenmentMuseum/scenes.js'
+import {goethe,grave,life,plays,poems} from './enlightenmentMuseum/schillerTexts.js'
+import {frameOf,label} from './enlightenmentMuseum/travelMap.js'
+import {writers} from './enlightenmentMuseum/writers.js'
+import {museums} from './museums.js'
+
+const read=path=>readFileSync(new URL(path,import.meta.url),'utf8'),json=path=>JSON.parse(read('../public/'+path+'.json')),open=path=>existsSync(new URL('../public/'+path,import.meta.url))
+const data=themes.map(([area,id])=>({area,map:json(id+'/map'),campaigns:json('campaigns/'+id),stops:json('stops/'+id)}))
+const people=mergePeople(data.map(({area,map})=>[area,map])),ways=readJourneys(data,people),pictures=JSON.parse(read('./enlightenmentMuseum/pictures.json'))
+const both=(pair,from)=>assert.ok(pair.length===2&&pair.every(s=>s?.length>1),from)
+// What the globe knows, so that no link leads nowhere.
+const events=new Set(readdirSync(new URL('../public/history/',import.meta.url)).filter(f=>/^index-\d+\.json$/.test(f)).flatMap(f=>json('history/'+f.slice(0,-5))).map(row=>row[0]+' '+row[9]))
+
+test('everybody and everything hangs once in the museum of the Enlightenment, with texts in two languages',()=>{
+  assert.equal(new Set(hung).size,hung.length)
+  for(const key of hung)assert.ok(people.has(key),key)
+  for(const {id,title,text,works:own} of halls){both(title,id);both(text,id);for(const w of own)assert.ok(works.has(w),w)}
+  for(const [id,w] of works){
+    both(w.text,id)
+    assert.ok(w.name[0]&&w.by[0]&&w.year[0],id)
+    for(const key of w.people)assert.ok(people.has(key),id+' shows '+key)
+    assert.ok(w.hall||id.startsWith('schiller-'),id+' has a room')
+  }
+  for(const key of people.keys())assert.ok(hallOf(key),key)
+})
+test('pictures of the museum are free and have their files',()=>{
+  const figures=plays.flatMap(p=>p.cast.map(([id])=>id))
+  assert.deepEqual(Object.keys(pictures).sort(),[...works.keys(),...figures].sort())
+  for(const [id,[w,h,file,,licence]] of Object.entries(pictures)){
+    assert.ok(w>0&&h>0&&file&&/^(Public domain|CC0|CC BY)/.test(licence),id)
+    assert.ok(open(`aufklaerung/${id}.webp`),id)
+  }
+  for(const id of works.keys())assert.ok(open(`aufklaerung/large/${id}.avif`),id)
+})
+test('a person of both themes has the meetings of both, each once',()=>{
+  const lessing=people.get('lessing'),of=map=>map.meetings.filter(m=>m[1].some(i=>map.people[i][0]==='lessing')).map(m=>m[4])
+  const names=lessing.meetings.map(m=>m.name[0])
+  assert.equal(new Set(names).size,names.length)
+  assert.ok(names.length>=Math.max(...data.map(d=>of(d.map).length)))
+  for(const p of people.values())for(const m of p.meetings){assert.ok(events.has(m.year+' '+m.name[0]),m.year+' '+m.name[0]);for(const key of m.who)assert.ok(people.has(key),key)}
+})
+test('every journey has its way, its stops in two languages and travellers',()=>{
+  assert.deepEqual(ways.map(j=>j.id).sort(),Object.keys(journeys).sort())
+  for(const j of ways){
+    both(j.name,j.id);both(j.text,j.id)
+    assert.equal(j.who.length,journeys[j.id][0].split(' ').length,j.id)
+    assert.ok(j.legs.length&&j.stops.length>1,j.id)
+    for(const s of j.stops){both(s.name,j.id);assert.ok(s.at.every(Number.isFinite),j.id)}
+    for(const leg of j.legs){
+      assert.ok(leg.to>leg.from&&leg.points.length>1,j.id)
+      for(const [end,stop] of [[leg.points[0],leg.from],[leg.points.at(-1),leg.to]])assert.ok(end.every((v,i)=>Math.abs(v-j.stops[stop].at[i])<.06),j.id+' '+j.stops[stop].name[0])
+    }
+  }
+  assert.ok(ways.some(j=>j.stops.some(s=>s.tales.length)))
+  const own=museums.find(m=>m.id==='enlightenment')
+  for(const text of [...own.text,...own.more.flat(2)].filter(s=>/\d+ (journeys|Reisen)/.test(s)))assert.ok(text.includes(String(ways.length)),text)
+})
+test('Schiller’s room has nine plays with a backdrop, and its links lead to events',()=>{
+  assert.equal(plays.length,9)
+  for(const p of plays){
+    for(const pair of [p.title,p.first,p.about,p.truth,p.line])both(pair,p.id)
+    assert.equal(p.cast.length,3)
+    assert.match(scene(p.id),/^<svg/)
+  }
+  for(const p of [...plays,...poems])if(p.event)assert.ok(events.has(p.event[0]),p.event[0])
+  for(const p of poems){both(p.about,p.id);for(const line of p.verses.flat())both(line,p.id)}
+  for(const [,title,text] of life){both(title,title[0]);both(text,title[0])}
+  for(const [title,text] of grave){both(title,title[0]);both(text,title[0])}
+  both(goethe.words,'Goethe')
+  const known=new Set(json('writers/writers').writers.map(w=>w.id))
+  for(const id of writers)assert.ok(known.has(id)&&people.has(id),id)
+})
+test('the map frames all points, and names keep off each other',()=>{
+  const f=frameOf([[8,50],[14,53]],800,500)
+  assert.ok(f.west<8&&f.east>14&&f.south<50&&f.north>53)
+  const [a,b]=label([[100,100,'Weimar'],[104,100,'Jena']],400,300,14)
+  assert.ok(a&&(!b||a[0]!==b[0]||a[1]!==b[1]))
+})

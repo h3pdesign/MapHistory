@@ -52,6 +52,14 @@ const rooms={
     {x:380,top:800,high:190,volumes:[[44,190,'#7a2a22'],[38,178,'#2d4a5e'],[52,200,'#6b4a22'],[36,170,'#2f5a40'],[46,186,'#5b2340'],[40,176,'#8a6a34']]},
     {x:800,top:806,high:120,lying:true,volumes:[[44,300,'#1f3f55'],[38,270,'#7a2a22'],[34,250,'#3c5a3a']]},
     {x:1220,top:800,high:190,volumes:[[42,176,'#34506a'],[50,196,'#7b3a22'],[38,172,'#8a7434'],[46,188,'#274a3a'],[36,166,'#6a2530'],[44,182,'#4a3a5e']]}]},
+  // Schiller between Voltaire and Lessing, before them the books of the Encyclopédie.
+  aufklaerung:{wall:['#4f5a86','#1b2040'],floor:['#5e4a38','#20170f'],plinth:'#8a6a44',light:'#ffe7b4',table:true,pieces:[
+    {image:'art/people/voltaire.webp',frame:true,x:352,top:215,high:265},
+    {image:'aufklaerung/schiller-graff.webp',frame:true,x:800,top:160,high:400},
+    {image:'art/people/lessing.webp',frame:true,x:1248,top:215,high:265},
+    {x:420,top:800,high:200,volumes:[[48,196,'#6b3a22'],[48,196,'#6b3a22'],[48,196,'#6b3a22'],[48,196,'#6b3a22'],[48,196,'#6b3a22'],[48,196,'#6b3a22']]},
+    {x:830,top:806,high:120,lying:true,volumes:[[42,290,'#7a2f35'],[36,262,'#2d4a5e'],[32,240,'#8a7434']]},
+    {x:1220,top:800,high:190,volumes:[[40,176,'#2f5a40'],[50,192,'#5b2340'],[38,170,'#34506a'],[46,186,'#8a6a34'],[40,174,'#7a2a22']]}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
