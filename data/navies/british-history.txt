@@ -500,7 +500,7 @@
 = lennox british-dlaf
 1914-10-17 | Helps to sink four German torpedo boats off Texel | Hilft vor Texel, vier deutsche Torpedoboote zu versenken
 
-= verdun british-dvvv
+= verdun-1917 british-dvvv
 1920-11-10 | Carries the Unknown Warrior from Boulogne to Dover | Bringt den Unbekannten Soldaten von Boulogne nach Dover
 
 = vanoc british-dvvv
@@ -668,7 +668,7 @@
 = volage-1943 british-dstw
 1946-10-22 | Loses her bow to a mine while she tows the Saumarez off Corfu | Verliert durch eine Mine den Bug, als sie vor Korfu die Saumarez schleppt
 
-= venus british-dstw
+= venus-1943 british-dstw
 1945-05-16 | Helps to sink the Japanese cruiser Haguro | Hilft, den japanischen Kreuzer Haguro zu versenken
 
 = starling british-ebl2

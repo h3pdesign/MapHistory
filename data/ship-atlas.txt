@@ -120,7 +120,7 @@
 1941 Swordfish from Victorious attack the Bismarck | bismarck victorious
 1941 A Catalina finds the Bismarck | bismarck
 1941 A torpedo cripples the Bismarck | bismarck ark-royal renown
-1941 Sinking of the Bismarck | bismarck king-george-v rodney dorsetshire norfolk electra echo icarus achates-1929 antelope-1929 anthony mashona somali tartar eskimo punjabi
+1941 Sinking of the Bismarck | bismarck king-george-v rodney dorsetshire norfolk electra echo icarus achates-1929 antelope-1929 anthony mashona somali-1937 tartar eskimo punjabi
 1941 U 81 sinks the Ark Royal | ark-royal u-81
 1941 The battleship Barham blows up | barham u-331
 1941 HMAS Sydney and the Kormoran sink each other | kormoran
@@ -135,7 +135,7 @@
 1943 Battle of the North Cape | scharnhorst-1936 duke-of-york savage scorpion-1942 saumarez opportune virago musketeer matchless onslow-1941 orwell impulsive
 1944 Battle of the Sibuyan Sea | musashi yamato
 1944 Battle of Cape Engaño | zuikaku
-1945 Battle of the Malacca Strait | haguro saumarez venus verulam vigilant-1942 virago
+1945 Battle of the Malacca Strait | haguro saumarez venus-1943 verulam vigilant-1942 virago
 1945 Last voyage of the Yamato | yamato
 1935 A new U 1 for the new navy | u-1
 1941 Germany loses its three best commanders | u-47 u-99 u-100 walker vanoc
@@ -239,7 +239,7 @@
 1941 A torpedo cripples the Bismarck | piorun
 1918 Luigi Rizzo sinks the Szent István | mas-15
 1940 Evacuation from Dunkirk | mtb-102 wakeful grafton-1935 grenade keith basilisk-1930 havant malcolm windsor vimy winchelsea vanquisher icarus ivanhoe esk
-1942 Operation Pedestal | eagle-1918 indomitable-1940 furious-1925 ashanti penn ledbury bramham foresight-1934 eskimo somali tartar pathfinder-1941 unbroken fury icarus intrepid-1936 laforey-1941 lookout-1940 lightning
+1942 Operation Pedestal | eagle-1918 indomitable-1940 furious-1925 ashanti penn ledbury bramham foresight-1934 eskimo somali-1937 tartar pathfinder-1941 unbroken fury icarus intrepid-1936 laforey-1941 lookout-1940 lightning
 1918 Battle of Imbros in the First World War | raglan
 1917 Second battle of Heligoland Bight | courageous glorious
 1940 Battle of Narvik | warspite hardy hunter-1936 hotspur havock-1936 hostile eskimo bedouin punjabi forester foxhound-1934 icarus kimberley hero

@@ -957,7 +957,7 @@ arms 4x4in s;1x3in aa;4x21in tt
 ? The V and W classes were the best destroyers of 1918 and the model for many navies. Twenty years later they led convoys through the Atlantic | Die V- und W-Klassen waren die besten Zerstörer von 1918 und das Vorbild vieler Marinen. Zwanzig Jahre später sicherten sie Geleitzüge im Atlantik
 Vanoc | john | 1917-06-14 | 1917-08 | scrap 1945-07
 Vanquisher | john | 1917-08-18 | 1917-10 | scrap 1947-03
-Verdun | hawt | 1917-08-21 | 1917-11 | scrap 1946-03
+~Verdun | hawt | 1917-08-21 | 1917-11 | scrap 1946-03
 Vortigern | whit | 1917-10-15 | 1918-01 | mtb 1942-03-15
 Venetia | fair | 1917-10-29 | 1917-12 | mine 1940-10-19
 Vimy | bear | 1917-12-28 | 1918-03 | scrap 1947-03
@@ -1036,7 +1036,7 @@ Antelope | hawt | 1929-07-27 | 1930-03 | scrap 1946-01
 Acasta | john | 1929-08-08 | 1930-02 | ships 1940-06-08
 Arrow | vick | 1929-08-22 | 1930-04 | left 1943-08-04
 Achates | john | 1929-10-04 | 1930-03 | ship 1942-12-31
-Acheron | thor | 1930-03-18 | 1931-10 | mine 1940-12-17
+~Acheron | thor | 1930-03-18 | 1931-10 | mine 1940-12-17
 Blanche | hawt | 1930-05-29 | 1931-02 | mine 1939-11-13
 Keith | vick | 1930-07-10 | 1931-06 | air 1940-06-01
 Boreas | palm | 1930-07-18 | 1931-02 | gr 1944-04
@@ -1113,7 +1113,7 @@ Greyhound | vick | 1935-08-15 | 1936-01 | air 1941-05-22
 Griffin | vick | 1935-08-15 | 1936-03 | ca 1943-03, scrap 1946-01
 Grafton | thor | 1935-09-18 | 1936-03 | sub 1940-05-29
 Gallant | step | 1935-09-26 | 1936-02 | left 1942-02-05
-Garland | fair | 1935-10-24 | 1936-03 | pol 1940-05, nl 1947-11
+~Garland | fair | 1935-10-24 | 1936-03 | pol 1940-05, nl 1947-11
 Gipsy | fair | 1935-11-07 | 1936-02 | mine 1939-11-21
 Grenade | step | 1935-11-12 | 1936-03 | air 1940-05-29
 Hostile | scot | 1936-01-24 | 1936-09 | mine 1940-08-23
@@ -1161,7 +1161,7 @@ arms 8x4.7in 4t2;4x2pdr aa;8x0.5in aa;4x21in tt
 ? Large destroyers with eight guns against the heavy ships of Japan and Germany. Of the sixteen British ones twelve were lost | Große Zerstörer mit acht Geschützen als Antwort auf die schweren Schiffe Japans und Deutschlands. Von den sechzehn britischen gingen zwölf verloren
 Afridi | vict | 1937-06-08 | 1938-05 | air 1940-05-03
 Gurkha | fair | 1937-07-07 | 1938-10 | air 1940-04-09
-Somali | swan | 1937-08-24 | 1938-12 | sub 1942-09-24
+~Somali | swan | 1937-08-24 | 1938-12 | sub 1942-09-24
 Eskimo | vict | 1937-09-03 | 1938-12 | scrap 1949-06
 Mashona | vict | 1937-09-03 | 1939-03 | air 1941-05-28
 Mohawk | thor | 1937-10-05 | 1938-09 | ships 1941-04-16
@@ -1282,7 +1282,7 @@ Savage | hawt | 1942-09-24 | 1943-06 | scrap 1962-04
 Grenville | swan | 1942-10-12 | 1943-05 | scrap 1983-02
 Saumarez | hawt | 1942-11-20 | 1943-07 | mine2 1946-10-22
 Scourge | camm | 1942-12-08 | 1943-07 | nl 1946-02
-Venus | fair | 1943-02-23 | 1943-08 | scrap 1972-12
+~Venus | fair | 1943-02-23 | 1943-08 | scrap 1972-12
 Hardy | john | 1943-03-18 | 1943-08 | sub 1944-01-30
 Verulam | fair | 1943-04-22 | 1943-12 | scrap 1972-10
 Vigilant | swan | 1942-12-22 | 1943-09 | scrap 1965-06
@@ -2021,10 +2021,10 @@ Stevenstone | whit | 1942-11-23 | 1943-03 | scrap 1959-09
 Talybont | whit | 1943-02-03 | 1943-05 | scrap 1961-03
 
 ! britain white
-= destroyer | tartar09 | Destroyer, Tribal class of 1907 | Zerstörer, Tribal-Klasse von 1907 | 76.2 to 85.4 x 7.5 to 8.4 | 68 | dtr9
+= destroyer | tartar09 | Destroyer, Tribal class of 1907 | Zerstörer, Tribal-Klasse von 1907 | 82.3 x 7.8 | 68 | dtr9
 rig Turbines, 33 knots | Turbinen, 33 Knoten
 arms 2x4in s;2x18in tt
-? The first British destroyers with turbines and oil fuel. Each yard drew its own, with three, four or even six funnels. The model shows one with four | Die ersten britischen Zerstörer mit Turbinen und Ölfeuerung. Jede Werft entwarf ihren eigenen, mit drei, vier oder sogar sechs Schornsteinen. Das Modell zeigt einen mit vier
+? The first British destroyers with turbines and oil fuel. Each yard drew its own, 76 to 85 m long, with three, four or even six funnels. The size given here is that of the model. The model shows one with four | Die ersten britischen Zerstörer mit Turbinen und Ölfeuerung. Jede Werft entwarf ihren eigenen, 76 bis 85 m lang, mit drei, vier oder sogar sechs Schornsteinen. Das angegebene Maß ist das des Modells. Das Modell zeigt einen mit vier
 Cossack | camm | 1907-02-16 | 1908-03 | sold 1919-12
 Mohawk | whit | 1907-03-15 | 1908-06 | sold 1919-05
 Ghurka | hawt | 1907-04-29 | 1908-12 | mine 1917-02-08
@@ -2074,7 +2074,7 @@ Ferret | whit | 1911-04-12 | 1911-10 | sold 1921-05
 Forester | whit | 1911-06-01 | 1912-01 | sold 1921-11
 Badger | denn | 1911-07-11 | 1912-08 | sold 1921-05
 Sandfly | swan | 1911-07-26 | 1911-12 | sold 1921-05
-Acheron | thor | 1911-07-26 | 1911-10 | sold 1921-05
+~Acheron | thor | 1911-07-26 | 1911-10 | sold 1921-05
 Hind | john | 1911-07-28 | 1911-11 | sold 1921-05
 Lapwing | camm | 1911-07-29 | 1912-04 | scrap 1921-10
 Defender | denn | 1911-08-30 | 1912-01 | sold 1921-11
@@ -2119,7 +2119,7 @@ Contest | hawt | 1913-01-07 | 1913-06 | sub 1917-09-18
 Ambuscade | john | 1913-01-25 | 1913-06 | scrap 1921-09
 Paragon | thor | 1913-02-21 | 1913-12 | ships 1917-03-18
 Lynx | logl | 1913-03-20 | 1913-12 | mine 1915-08-09
-Garland | camm | 1913-04-23 | 1913-12 | scrap 1921-09
+~Garland | camm | 1913-04-23 | 1913-12 | scrap 1921-09
 Midge | logl | 1913-05-22 | 1914-03 | scrap 1921-11
 Owl | logl | 1913-07-07 | 1914-04 | scrap 1921-11
 Porpoise | thor | 1913-07-07 | 1914-01 | bra 1920-03
