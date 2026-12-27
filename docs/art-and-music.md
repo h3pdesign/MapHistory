@@ -4,6 +4,16 @@ The tab Art holds 229 works by 136 artists and unknown masters, from the sixth c
 
 The same works are events of History of the World. The theme **Culture and art** shows them all. The other themes show them once "Art and music" is chosen among the topics of the page Events, which is off at first. A search that finds nothing else also finds them while the switch is off.
 
+## The museum
+
+The works hang in twenty halls, by period and school. `data/art/hang.txt` names the halls with the colour of their wall, their frame and introduction, and below each its works in the order in which they hang, with kind and size. `python3 scripts/art_hang.py` puts this into `public/art/art.json`. A new work needs a line there.
+
+- `src/museum.js` and `src/museum.css` build halls, labels, plinths, glass cases and the plan of the halls for any section. `src/art.js` adds frames and sizes, `src/pictureZoom.js` the enlarging in the large view, `src/trueSize.js` the drawing beside a visitor or a hand.
+- On the wall a larger work is a larger picture, but evened out (`onTheWall` in `src/art.js`). The true proportion stands on the page of the work.
+- Statues, vessels and some altarpieces are freed from the background of their photograph by `scripts/art_cut.py`, for the wall only. Their pages show the photograph as it is, with author and licence. The cut pictures stay under the licence of the photograph. What cannot be cut out cleanly, or belongs to a building, hangs as a photograph.
+- Frames are drawn for the period and are not those of the museums.
+- Sizes without a note (`~`) are shown. Those of the paintings at the easel come from the sources below, the others are from general knowledge and only their proportions were compared with the pictures.
+
 ## At the easel
 
 Under "At the easel" an artist paints one of the works, layer by layer, while the story, the pigments and a map stand beside it. `src/ateliers/index.js` lists these works by their id, and a file each holds chapters, layers and the studio. `src/atelier.js` shows the scene and `src/painting.js` paints: it works out how each layer looks from the finished picture and uncovers it with computed brush strokes. The link is `#art?paint=ID`. `src/paintersAtWork.js` is the row that shows the painters on the start page and above the works and artists of this section, where Vermeer comes first. In lists and on the page of an artist a brush marks the paintings that have a studio, and there a tap on the picture opens it.

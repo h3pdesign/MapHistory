@@ -6,20 +6,25 @@ const make=(tag,name,...parts)=>{
   el.append(...parts.filter(Boolean))
   return el
 }
-/** Something on show, as a button. thing is a picture, drawing or canvas, label a list of lines, the first of them the title. */
-export function exhibit({thing,label:[title,...lines],open}){
+// White or dark lettering, whichever is easier to read on a wall of this colour.
+const pale=wall=>{
+  const [r,g,b]=[1,3,5].map(i=>(parseInt(wall.slice(i,i+2),16)/255)**2.2)
+  return .21*r+.72*g+.07*b>.27
+}
+/** Something on show, as a button. thing is a picture, drawing or canvas, label a list of lines, the first of them the title. cased puts it under glass. */
+export function exhibit({thing,label:[title,...lines],open,cased}){
   thing.classList.add('exhibitThing')
-  const el=make('button','exhibit',thing,make('span','exhibitLabel',make('strong','',title),...lines.filter(Boolean).map(line=>make('small','',line))))
+  const el=make('button','exhibit',cased?make('span','exhibitCase',thing):thing,make('span','exhibitLabel',make('strong','',title),...lines.filter(Boolean).map(line=>make('small','',line))))
   el.type='button'
   el.onclick=open
   return el
 }
-/** A room. hanging and standing are exhibits for the wall and for plinths. light is for pale walls. */
-export function hall({number,title,dates,text,wall,light,hanging=[],standing=[]}){
+/** A room. hanging and standing are exhibits for the wall and for plinths. wall is a colour like #41616f, and light for dark lettering follows from it. */
+export function hall({number,title,dates,text,wall='#5b6b66',light=pale(wall),hanging=[],standing=[]}){
   const el=make('section','hall'+(light?' light':''),
-    make('header','hallHead',number&&make('span','hallNo',String(number)),make('h2','',title),dates&&make('small','',dates),text&&make('p','',text)),
+    make('div','hallHead',number&&make('span','hallNo',String(number)),make('h2','',title),dates&&make('small','',dates),text&&make('p','',text)),
     hanging.length&&make('div','hallWall',...hanging),standing.length&&make('div','hallFloor',...standing))
-  if(wall)el.style.setProperty('--wall',wall)
+  el.style.setProperty('--wall',wall)
   return el
 }
 /** The plan of the halls, which marks the one in view. draw takes [{el,number,title,wall}] and may be called again, hidden halls lose their button. */
@@ -40,7 +45,7 @@ export function hallPlan(scroller,label){
   scroller.addEventListener('scroll',()=>{waiting??=requestAnimationFrame(()=>{waiting=null;mark()})},{passive:true})
   return {el:nav,draw(list){
     if(list)nav.replaceChildren(...(halls=list.map(h=>{
-      const button=make('button','',make('i','',String(h.number)),h.title)
+      const button=make('button',pale(h.wall)?'light':'',make('i','',String(h.number)),h.title)
       button.type='button'
       button.style.setProperty('--wall',h.wall)
       button.onclick=()=>h.el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
