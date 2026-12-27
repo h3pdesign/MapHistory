@@ -116,7 +116,7 @@ const flights=[['moon','apollo11','Apollo 11',['on the way to the Moon','unterwe
 const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['apollo17','Apollo 17',1972],['apollo8','Apollo 8',1968],['apollo13','Apollo 13',1970],['apollo12','Apollo 12',1969],['apollo14','Apollo 14',1971],['apollo15','Apollo 15',1971],['apollo16','Apollo 16',1972],
   ['explorer1','Explorer 1',1958],['freedom7','Freedom 7',1961],['friendship7','Friendship 7',1962],['surveyor1','Surveyor 1',1966],['blueghost','Blue Ghost 1',2025]]
 // Entries of the register: ships, aircraft, airships, tanks, guns and units of soldiers.
-const registered=5800
+const registered=5900
 const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
