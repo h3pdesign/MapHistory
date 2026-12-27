@@ -8,9 +8,14 @@ Then the heights in decimetres above the sea, row by row, each as the difference
   metres; holes are left out for woods and are rings of a second kind for waters), trees (x and z in half metres, height in decimetres),
   houses (x and z of the middle in half metres, length and width in decimetres, direction of the length in degrees, height of the eaves and of
   the roof in decimetres).
+A region with a `garden` has five more lists at the end, all places and lengths in decimetres: courts and squares (rings painted as gravel),
+  lawns in them (number of rings, then each ring), hedges as lines (width, height, number of points, points), hedges and box as areas (height,
+  number of rings, then each ring), beds (kind, number of rings, then each ring), kind 0 flowers, 1 white gravel.
 Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them.
 
-Sources: terrain and surface model of the surveying office of Brandenburg (scripts/castle_survey.py), ways, waters, woods and houses from
+Sources: terrain and surface model of the surveying office of Brandenburg (scripts/castle_survey.py), or the files <region>_ground.tif and
+<region>_surface.tif in the folder CASTLE_AROUND for a region with `tiffs` (Lower Saxony: LGLN, CC BY 4.0, from
+https://opendata.geoservices.lgln.niedersachsen.de/dgm_wcs and dom_wcs, coverages ni_dgm1 and ni_dom1), ways, waters, woods and houses from
 Overture Maps and OpenStreetMap, ODbL, as <region>_<segment, water, land, building>.parquet in the folder CASTLE_AROUND.
 Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
@@ -30,6 +35,7 @@ from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from rasterio.warp import reproject
 from scipy import ndimage
+from scipy.spatial import cKDTree
 from shapely import make_valid, unary_union
 from shapely.geometry import Point, Polygon, box
 
@@ -44,12 +50,77 @@ REGIONS = {'potsdam': dict(zone=25833, frame=(13.004, 52.3895, 13.104, 52.4245),
                             castles=['potsdam', 'sanssouci', 'orangerieschloss', 'neuespalais', 'charlottenhof', 'marmorpalais', 'cecilienhof', 'babelsberg', 'glienicke'],
                             # Circles (x, z to the south, radius) round the garden buildings that src/castles/potsdamPark.js draws; the names of the wide avenues.
                             drawn=[(0, 118, 16), (-869, -644, 15), (-718, -545, 22), (-892, 84, 11), (-906, -105, 17), (248, -268, 58), (611, -291, 20), (215, -312, 17), (244, -317, 11), (698, -228, 13), (852, -205, 21), (765, 25, 52), (-268, 405, 42), (455, -950, 50)],
-                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60})}
+                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}),
+           # axis: the frame of the garden, x and z of its zero and the degrees it is turned; level: heights along it, metres from the zero and over the sea.
+           'herrenhausen': dict(zone=25832, tiffs=True, frame=(9.6885, 52.3796, 9.7205, 52.3988), parks=['Großer Garten', 'Berggarten', 'Georgengarten', 'Welfengarten', 'Palaisgarten'], castles=['herrenhausen'],
+                                drawn=[], open=None, avenues={'Herrenhäuser Allee': 80}, garden='Großer Garten',
+                                axis=(-26.4, -27, 11.96), level=[(-62, 52.8), (-20, 51.8), (20, 51.6), (62, 50.95), (100, 50.5), (180, 50.2), (820, 50.2)], width=196,
+                                turf=[(-222, 90, -188, 800), (186, 20, 222, 790), (-222, 750, 222, 800)])}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
 def spot(name):
     return tuple(float(v) for v in re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', (root / f'src/castles/{name}.js').read_text()).groups())
+
+
+def garden(region, read, rings, rise, x0, y1, woods):
+    """Courts, lawns, hedges, box and flower beds of a formal garden."""
+    fine = lambda points: [v for x, y in points for v in (round(x * 10), round(-y * 10))]
+    ring = lambda r: [len(r.coords) - 1, *fine(list(r.coords)[:-1])]
+    whole = next(make_valid(shape) for row, shape in read('land_use') if (row['names'] or {}).get('primary') == region['garden'])
+
+    def height(shape, low, high):
+        """How high a hedge stands, from the surface model along its middle."""
+        points = [shape.interpolate(t, normalized=True) for t in np.linspace(.05, .95, 12)] if shape.geom_type == 'LineString' else [shape.representative_point()]
+        values = [rise[max(0, int(y1 - p.y)):int(y1 - p.y) + 2, max(0, int(p.x - x0)):int(p.x - x0) + 2] for p in points if shape.length]
+        values = [float(np.nanmax(v)) for v in values if v.size and np.isfinite(v).any()]
+        h = float(np.percentile(values, 40)) if values else low
+        return round(min(high, max(low, h)) * 10)
+
+    a, b, turn = region['axis']
+    co, si = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    turf = [Polygon([(a + u * co - v * si, -(b + u * si + v * co)) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]) for u0, v0, u1, v1 in region['turf']]
+    courts, lawns, lines, areas, beds = list(rings(whole, 50)), list(turf), [], [], []
+    for row, shape in read('land_use'):
+        if row['class'] == 'pedestrian' and 'Polygon' in shape.geom_type:
+            courts += rings(shape, 20)
+        elif row['class'] == 'flowerbed':
+            beds += [(0, p) for p in rings(shape, 1)]
+        elif row['class'] in ('grass', 'village_green', 'garden') and shape.representative_point().within(whole):
+            # A long narrow strip is the border round a compartment, white gravel fills what the lawns leave open inside it.
+            border = shape.length > 200 and shape.area / shape.length < 1.2
+            if border:
+                beds += [(1, Polygon(p.exterior)) for p in rings(shape.buffer(1.5, join_style='mitre').buffer(-1.5, join_style='mitre'), 50)]
+            if row['class'] != 'garden' or border:
+                parts = rings(shape, .5)
+                flowers = border and max(shape.bounds[2] - shape.bounds[0], shape.bounds[3] - shape.bounds[1]) > 45
+                if flowers:
+                    beds += [(0, p) for p in parts]
+                    # Low box along both edges.
+                    lines += [(3, 4, fine(r.coords)) for p in parts for r in (p.buffer(-.2).exterior, *p.buffer(-.2).interiors)]
+                else:
+                    lawns += parts
+    for row, shape in read('infrastructure'):
+        if row['class'] != 'hedge':
+            continue
+        if shape.geom_type == 'LineString':
+            # A low hedge is thin.
+            h = height(shape, .6, 4)
+            lines.append((round(min(12, 5 + h * .25)), h, fine(shape.simplify(.08).coords)))
+        else:
+            for p in rings(shape, .15):
+                small = p.area / p.length < .45 and not p.within(woods)
+                p = p.simplify(.05)
+                areas.append((3 if small and p.area < 60 else height(p, .4, 4), p))
+    out = []
+    around = lambda p: [1 + len(p.interiors), *(v for r in (p.exterior, *p.interiors) for v in ring(r))]
+    out += [*many(courts), *(v for p in courts for v in ring(p.simplify(.1).exterior))]
+    out += [*many(lawns), *(v for p in lawns for v in around(p.simplify(.06)))]
+    out += [*many(lines), *(v for w, h, points in lines for v in (w, h, len(points) // 2, *points))]
+    out += [*many(areas), *(v for h, p in areas for v in (h, *around(p)))]
+    out += [*many(beds), *(v for kind, p in beds for v in (kind, *around(p.simplify(.06))))]
+    print(len(courts), 'courts', len(lawns), 'lawns', len(lines), 'hedges', len(areas), 'areas', len(beds), 'beds', len(out) * 2 // 1024, 'KB')
+    return out
 
 
 def main(name):
@@ -70,6 +141,10 @@ def main(name):
         """The heights of a model on squares of `step` metres."""
         shape = (round((y1 - y0) / step) + 1, round((x1 - x0) / step) + 1)
         out = np.full(shape, np.nan, 'float32')
+        if region.get('tiffs'):
+            with rasterio.open(folder / f"{name}_{'ground' if start == 'dgm' else 'surface'}.tif") as data:
+                reproject(rasterio.band(data, 1), out, src_crs=region['zone'], dst_transform=from_origin(x0 - step / 2, y1 + step / 2, step, step), dst_crs=here, dst_nodata=np.nan, resampling=how)
+            return out
         for a, b in tiles:
             try:
                 files = survey.packed(f'{survey.MARK}{folder_}/{start}_33{a}-{b}.zip', ['.tif'])
@@ -86,6 +161,16 @@ def main(name):
     ground = picture('dgm/tif', 'dgm', STEP, Resampling.average)
     far = ndimage.distance_transform_edt(~np.isfinite(ground), return_indices=True)[1]
     ground = ground[tuple(far)]
+    if 'axis' in region:
+        # The garden is level across, so that beds, hedges and paths lie flat on it.
+        a, b, turn = region['axis']
+        co, si = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        gx, gz = np.meshgrid(x0 + np.arange(ground.shape[1]) * STEP - a, -y1 + np.arange(ground.shape[0]) * STEP - b)
+        u, v = gx * co + gz * si, -gx * si + gz * co
+        flat = np.interp(v, *zip(*region['level']))
+        far = np.maximum(np.maximum(np.abs(u) - region['width'], 0), np.maximum(region['level'][0][0] - v, v - 785))
+        near = np.clip(1 - far / 14, 0, 1)
+        ground = ground * (1 - near) + flat * near
     high = picture('bdom/tif', 'bdom', 1, Resampling.max)
 
     def read(kind):
@@ -123,7 +208,18 @@ def main(name):
     tops = np.argwhere((leafy > 3.6) & np.where(park, close, wide))
     trees = [(x0 + j, y1 - i, min(34, leafy[i, j] * 1.12)) for i, j in tops]
     # Nothing grows on the wide avenues.
-    alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == region['open']])
+    alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == (region['open'] or '-')])
+    if 'garden' in region:
+        clipped = unary_union([shape.buffer(1.6) for row, shape in read('infrastructure') if row['class'] == 'hedge'])
+        keep = ~shapely.contains_xy(clipped, [t[0] for t in trees], [t[1] for t in trees])
+        trees = [t for t, there in zip(trees, keep) if there or t[2] > 7]
+        # Trees that somebody mapped stand exactly where they are; the others keep away from them.
+        mapped = [(shape.x, shape.y) for row, shape in read('land') if row['class'] == 'tree' and shape.geom_type == 'Point' and shape.within(frame)]
+        tall_ = [float(np.nan_to_num(rise[max(0, int(y1 - y) - 2):int(y1 - y) + 4, max(0, int(x - x0) - 2):int(x - x0) + 4]).max()) for x, y in mapped]
+        # Rows of clipped or young trees are lower than the survey sees them beside an old one.
+        mapped = [(x, y, min(30, max(5, h))) for (x, y), h in zip(mapped, tall_)]
+        near = cKDTree([t[:2] for t in mapped])
+        trees = [t for t in trees if near.query(t[:2])[0] > 5] + mapped
     trees = [t for t in trees if not alleys.contains(Point(t[0], t[1]))]
     inside = shapely.contains_xy(squares, [t[0] for t in trees], [t[1] for t in trees])
     trees = [t for t, there in zip(trees, inside) if not there]
@@ -175,6 +271,8 @@ def main(name):
         roof = min(b * .38, 5, top * .45) if b < 22 else .4
         town.append((round(p.centroid.x * 2), round(-p.centroid.y * 2), round(a * 10), round(b * 10), round(turn), round((top - roof * .45) * 10), round((top + roof * .55) * 10)))
     out += [*many(town), *(v for house in town for v in house)]
+    if 'garden' in region:
+        out += garden(region, read, rings, rise, x0, y1, woods)
     # The 30 metre grid of the region's own .dem (scripts/castle_land.py) gets the measured ground, without trees.
     own = root / f'public/castles/{name}.dem'
     if own.exists():

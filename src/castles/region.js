@@ -1,4 +1,4 @@
-import {castleKit,FACADE,frame,at,SLATE,TILES} from './kit.js'
+import {area,castleKit,EARTH,FACADE,frame,at,LEAVES,PLAIN,SLATE,TILES,within} from './kit.js'
 import {raise,natural} from './raise.js'
 import {kindOf} from '../trees.js'
 import {castle as potsdam} from './potsdam.js'
@@ -10,11 +10,12 @@ import {castle as marmorpalais} from './marmorpalais.js'
 import {castle as cecilienhof} from './cecilienhof.js'
 import {castle as babelsberg} from './babelsberg.js'
 import {castle as glienicke} from './glienicke.js'
+import {castle as herrenhausen} from './herrenhausen.js'
 
 // Castles that share one landscape, each seen from the others where the land lets it. A castle belongs to a region by its `region`. The land
 // comes from public/castles/<region>.region.dem, see scripts/castle_region.py; the castles are built from their own files. All of this
 // is plain numbers, so that a worker can do it (regionWorker.js) while the castle can already be looked at. regionView.js draws it.
-export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke]}
+export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],herrenhausen:[herrenhausen]}
 /** Half the side of the square around a castle that its own survey covers, and the metres over which it passes into the land of the region. */
 export const REACH=246,RIM=34
 const rad=Math.PI/180
@@ -30,8 +31,14 @@ export function parse(buffer){
   let i=5,sum=0
   for(let k=0;k<h.length;k++)h[k]=(sum+=all[i++])/10
   const many=()=>all[i++]*1000+all[i++],list=read=>Array.from({length:many()},read),ring=()=>Array.from({length:all[i++]},()=>[all[i++]/2,all[i++]/2])
-  return {step,cols,rows,x0,z0,h,ways:list(()=>[all[i++]/10,ring()]),waters:list(ring),islands:list(ring),woods:list(ring),
+  const land={step,cols,rows,x0,z0,h,ways:list(()=>[all[i++]/10,ring()]),waters:list(ring),islands:list(ring),woods:list(ring),
     trees:list(()=>[all[i++]/2,all[i++]/2,all[i++]/10]),houses:list(()=>[all[i++]/2,all[i++]/2,all[i++]/10,all[i++]/10,all[i++],all[i++]/10,all[i++]/10])}
+  // A formal garden, where the region has one.
+  if(i<all.length){
+    const fine=()=>Array.from({length:all[i++]},()=>[all[i++]/10,all[i++]/10]),rings=()=>Array.from({length:all[i++]},fine)
+    land.garden={courts:list(fine),lawns:list(rings),lines:list(()=>[all[i++]/10,all[i++]/10,fine()]),areas:list(()=>[all[i++]/10,rings()]),beds:list(()=>[all[i++],rings()])}
+  }
+  return land
 }
 const between=(h,cols,rows,u,v)=>{u=Math.max(0,Math.min(cols-1.001,u));v=Math.max(0,Math.min(rows-1.001,v));const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,k=j*cols+i;return (h[k]*(1-a)+h[k+1]*a)*(1-b)+(h[k+cols]*(1-a)+h[k+cols+1]*a)*b}
 /** The height of the shared land at a place in the frame of the castle shown. far(x, z): its own wide landscape beyond the region. */
@@ -126,6 +133,35 @@ function town(houses,ground){
   }
   return [...cells.values()].map(k=>model([...k.sheets.values()].map(s=>({...s,part:'solid'})),[0,0,0]))
 }
+/** Lawns, beds, hedges and box of a formal garden: what is wider than a few metres lies on the ground, what is clipped stands on it. */
+function garden({lawns,lines,areas,beds},ground,small){
+  const k=castleKit(5),GREEN=['#466232','#3f5a2d','#4b6836','#435f30'],BLOOM=['#b9657a','#d8b24a','#c9d0c0','#a5597f','#d6865a','#6f86b5'],up=h=>(x,z)=>ground(x,z)+h,lay=(o,rings,h)=>k.using({part:'town',...o},()=>k.lid(rings[0],up(h),rings.slice(1)))
+  const wide=ring=>Math.max(...ring.map(p=>p[0]))-Math.min(...ring.map(p=>p[0]))
+  for(const rings of lawns)if(wide(rings[0])<110)lay({ink:'#64853f',kind:LEAVES},rings,.1)
+  for(const [kind,rings] of beds){
+    lay(kind?{ink:'#e9e6dd',kind:PLAIN}:{ink:'#5b5238',kind:EARTH},rings,kind?.05:.13)
+    if(kind||small)continue
+    // Flowers in clumps, set over the bed by chance.
+    const [ring]=rings,[a,b,c,d]=[0,1].flatMap(e=>[Math.min(...ring.map(p=>p[e])),Math.max(...ring.map(p=>p[e]))]),n=Math.min(260,Math.round(Math.abs(rings.reduce((s,r,i)=>s+(i?-1:1)*Math.abs(area(r)),0))*1.1)),inside=(x,z)=>rings.reduce((o,r)=>o!==within(r,x,z),false)
+    for(let i=0,t=0;i<n&&t<9000;t++){const x=a+k.roll()*(b-a),z=c+k.roll()*(d-c);if(!inside(x,z))continue;i++;const y=ground(x,z),r=.16+k.roll()*.14;k.using({part:'town',ink:BLOOM[Math.floor(k.roll()*BLOOM.length)],kind:LEAVES},()=>k.cone(x,z,r,r*.4,y+.14,y+.42+k.roll()*.25,5,{under:false}))}
+  }
+  const P=([x,z],h)=>[x,ground(x,z)+h,z],wall=(p,q,h)=>k.quad(P(p,-.1),P(q,-.1),P(q,h),P(p,h))
+  lines.forEach(([w,h,line],i)=>{
+    const closed=line.length>3&&Math.hypot(line[0][0]-line.at(-1)[0],line[0][1]-line.at(-1)[1])<.05,q=closed?line.slice(0,-1):line,n=q.length,side=q.map((p,j)=>{
+      const a=q[(j+n-1)%n],b=q[(j+1)%n],e=(s,t)=>{const l=Math.hypot(t[0]-s[0],t[1]-s[1])||1;return [(t[0]-s[0])/l,(t[1]-s[1])/l]},u=j||closed?e(a,p):e(p,b),v=j<n-1||closed?e(p,b):e(a,p),d=[-(u[1]+v[1]),u[0]+v[0]],m=Math.max(.5,1+u[0]*v[0]+u[1]*v[1])
+      return [1,-1].map(s=>[p[0]+d[0]/m*w/2*s,p[1]+d[1]/m*w/2*s])
+    })
+    k.using({part:'town',ink:GREEN[i%4],kind:LEAVES},()=>{
+      for(let j=0;j<n-(closed?0:1);j++){const [a,b]=side[j],[c,d]=side[(j+1)%n];wall(a,c,h);wall(d,b,h);k.quad(P(b,h),P(a,h),P(c,h),P(d,h))}
+      if(!closed&&w>.4){wall(side[0][1],side[0][0],h);wall(side[n-1][0],side[n-1][1],h)}
+    })
+  })
+  areas.forEach(([h,rings],i)=>k.using({part:'town',ink:GREEN[i%4],kind:LEAVES},()=>{
+    k.lid(rings[0],up(h),rings.slice(1))
+    if(!small||h>1)rings.forEach((r,e)=>{const s=area(r)>0===!e;r.forEach((p,j)=>{const q=r[(j+1)%r.length];s?wall(q,p,h):wall(p,q,h)})})
+  }))
+  return [...k.sheets.values()].map(s=>model([{...s,part:'solid'}],[0,0,0]))
+}
 
 /**
  * All that castle `id` sees of its region. buffers: {region, [id]: the .dem of each member}; small: less of everything, for phones.
@@ -164,8 +200,9 @@ export function layOut(name,id,buffers,{small=false}={}){
   const out=(a,b)=>{const l=[];for(let v=b,s=60;v<12760;v+=s,s*=1.16)l.push(v);const r=[];for(let v=a,s=60;v>-12760;v-=s,s*=1.16)r.unshift(v);return [-12760,...r,...linesOf(a,b,240).slice(1,-1),...l,12760]}
   tiles.push(piece(out(grid.x0,x1),out(grid.z0,z1),ground,{skip:(x,z)=>x>grid.x0&&x<x1&&z>grid.z0&&z<z1,hang:300}))
   const plots=patches.map(p=>({id:p.id,...piece(linesOf(p.x-REACH,p.x+REACH,p.step),linesOf(p.z-REACH,p.z+REACH,p.step),ground,{hang:2.5})}))
+  const put=g=>ox||oz?{lawns:g.lawns.map(r=>r.map(move)),beds:g.beds.map(([a,r])=>[a,r.map(move)]),lines:g.lines.map(([w,h,r])=>[w,h,move(r)]),areas:g.areas.map(([h,r])=>[h,r.map(move)])}:g
   const houses=raw.houses.filter(([x,z,l,w])=>!small||l*w>220||chance(x,z)<.3).map(([x,z,...o])=>[x+ox,z+oz,...o])
-  return {name,id,lawns:(middle.lawns||[]).map(([a,b,r])=>[a+ox,b+oz,r]),grid,patches,tiles,plots,models,trees,town:town(houses,ground),paint:{ways:raw.ways.map(([w,r])=>[w,move(r)]),waters:raw.waters.map(move),islands:raw.islands.map(move),woods:raw.woods.map(move)}}
+  return {name,id,lawns:(middle.lawns||[]).map(([a,b,r])=>[a+ox,b+oz,r]),grid,patches,tiles,plots,models,trees,town:[...town(houses,ground),...raw.garden?garden(put(raw.garden),ground,small):[]],paint:{...raw.garden&&{courts:raw.garden.courts.map(move),lawns:raw.garden.lawns.map(r=>r.map(move))},ways:raw.ways.map(([w,r])=>[w,move(r)]),waters:raw.waters.map(move),islands:raw.islands.map(move),woods:raw.woods.map(move)}}
 }
 /** The buffers of a result of layOut, to hand them over instead of copying. */
 export const parcels=o=>[...new Set((function find(v,deep){return ArrayBuffer.isView(v)?[v.buffer]:deep&&v&&typeof v==='object'?Object.values(v).flatMap(w=>find(w,deep-1)):[]})(o,4))]

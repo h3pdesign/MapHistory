@@ -5,7 +5,7 @@ import {plan,SIDE} from './survey.js'
 
 // Draws the shared land of a region around a castle, see region.js.
 /** The castles of each region by id, as in region.js. The first is the region itself. */
-export const inRegion={potsdam:['potsdam','sanssouci','orangerieschloss','neuespalais','charlottenhof','marmorpalais','cecilienhof','babelsberg','glienicke']}
+export const inRegion={potsdam:['potsdam','sanssouci','orangerieschloss','neuespalais','charlottenhof','marmorpalais','cecilienhof','babelsberg','glienicke'],herrenhausen:['herrenhausen']}
 /** Fetches and builds the region of a castle, in a worker if there can be one. own: its own .dem. */
 export async function loadRegion(castle,own,{small=false}={}){
   const ids=inRegion[castle.region],get=file=>fetch(`./castles/${file}`).then(r=>{if(!r.ok)throw Error(file);return r.arrayBuffer()}),[region,...rest]=await Promise.all([get(`${castle.region}.region.dem`),...ids.map(id=>id===castle.id?own:get(id+'.dem'))]),buffers={region,...Object.fromEntries(ids.map((id,i)=>[id,rest[i]]))},given=[castle.region,castle.id,buffers,{small}]
@@ -19,8 +19,9 @@ export async function loadRegion(castle,own,{small=false}={}){
 function picture({grid,paint,trees,patches},most){
   const wide=(grid.cols-1)*grid.step,deep=(grid.rows-1)*grid.step,s=most/wide,canvas=document.createElement('canvas'),g=canvas.getContext('2d');canvas.width=most;canvas.height=Math.round(deep*s)
   g.fillRect(0,0,canvas.width,canvas.height);g.setTransform(s,0,0,s,-grid.x0*s,-grid.z0*s);g.globalCompositeOperation='lighter';g.lineCap=g.lineJoin='round'
-  const path=points=>points.forEach(([x,z],i)=>i?g.lineTo(x,z):g.moveTo(x,z)),fill=(ink,rings)=>{g.fillStyle=ink;g.beginPath();for(const r of rings){path(r);g.closePath()}g.fill()}
-  g.globalCompositeOperation='source-over';fill('#0f0',paint.waters);fill('#000',paint.islands);g.globalCompositeOperation='lighter'
+  const path=points=>points.forEach(([x,z],i)=>i?g.lineTo(x,z):g.moveTo(x,z)),fill=(ink,rings,rule='nonzero')=>{g.fillStyle=ink;g.beginPath();for(const r of rings){path(r);g.closePath()}g.fill(rule)}
+  g.globalCompositeOperation='source-over';if(paint.courts){for(const r of paint.courts)fill('#f00',[r]);for(const r of paint.lawns)fill('#000',r,'evenodd');fill('#000',paint.woods)}
+  fill('#0f0',paint.waters);fill('#000',paint.islands);g.globalCompositeOperation='lighter'
   fill('#000078',paint.woods);g.strokeStyle='#f00'
   for(const [width,points] of paint.ways){g.lineWidth=Math.max(width,1.5/s);g.beginPath();path(points);g.stroke()}
   g.fillStyle='#0000b4';const near=(x,z)=>patches.some(p=>Math.abs(x-p.x)<REACH&&Math.abs(z-p.z)<REACH)
