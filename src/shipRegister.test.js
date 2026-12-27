@@ -74,7 +74,7 @@ test('every ship names her type in both languages, and guns can be read',()=>{
     assert.ok(d.type?.length===2&&d.type.every(Boolean),`${id} has no type`)
     if(d.arms!=null)assert.ok(arms[d.arms],id)
   }
-  for(const {w} of arms)for(const text of w)assert.match(text,/^(ram|~?\d+ planes|(\d+|\?)x[\d./]+(in|cm|mm|pdr|livre|libra)( (c|s|aa|tt|lower|middle|upper|spar|main|ends|\d+t[1-4](\+\d+t[1-4])*))?)$/)
+  for(const {w} of arms)for(const text of w)assert.match(text,/^(ram|~?\d+ (planes|mines)|(\d+|\?)x[\d./]+(in|cm|mm|pdr|livre|libra)( (c|s|aa|tt|lower|middle|upper|spar|main|ends|\d+t[1-4](\+\d+t[1-4])*))?)$/)
   assert.deepEqual(ships['victory-1795'].type,['First-rate ship of the line, 100 guns','Linienschiff ersten Ranges, 100 Kanonen'])
   assert.equal(ships.bismarck.type[0],'Bismarck-class battleship')
 })
