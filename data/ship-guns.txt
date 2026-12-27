@@ -264,9 +264,9 @@ mogami | Mogami-class cruiser with a deck for seaplanes | Kreuzer der Mogami-Kla
 noshiro yahagi | Agano-class light cruiser | Leichter Kreuzer der Agano-Klasse | 1944 | oni222 | 6x15.2cm 3t2;4x8cm aa;8x61cm tt
 oyodo | Light cruiser, single ship | Leichter Kreuzer, Einzelschiff | 1944 | oni222 | 6x15.5cm 2t3;8x10cm 4t2
 
-~astoria | New Orleans-class heavy cruiser | Schwerer Kreuzer der New-Orleans-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+~neworleans43 | New Orleans-class heavy cruiser | Schwerer Kreuzer der New-Orleans-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
 atlanta | Atlanta-class light cruiser | Leichter Kreuzer der Atlanta-Klasse | 1942 | danfs | 16x5in 8t2;8x21in tt
-~northampton | Northampton-class heavy cruiser | Schwerer Kreuzer der Northampton-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+~northampton42 | Northampton-class heavy cruiser | Schwerer Kreuzer der Northampton-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
 pensacola | Pensacola-class heavy cruiser | Schwerer Kreuzer der Pensacola-Klasse | 1942 | danfs | 10x8in 2t3+2t2;8x5in aa
 portland | Portland-class heavy cruiser | Schwerer Kreuzer der Portland-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
 ~yorktown | Yorktown-class aircraft carrier | Flugzeugträger der Yorktown-Klasse | 1942 | danfs | 8x5in aa;~75 planes
@@ -276,7 +276,7 @@ benham | Benham-class destroyer | Zerstörer der Benham-Klasse |  |  |
 monaghan | Farragut-class destroyer | Zerstörer der Farragut-Klasse | 1942 | danfs | 5x5in s;8x21in tt
 monssen | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | danfs | 5x5in s;10x21in tt
 ~fletcher | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | danfs | 5x5in s;10x21in tt
-~cleveland | Cleveland-class light cruiser | Leichter Kreuzer der Cleveland-Klasse | 1944 | danfs | 12x6in 4t3;12x5in 6t2
+~cleveland43 | Cleveland-class light cruiser | Leichter Kreuzer der Cleveland-Klasse | 1944 | danfs | 12x6in 4t3;12x5in 6t2
 california tennessee | Tennessee-class battleship | Schlachtschiff der Tennessee-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
 mississippi | New Mexico-class battleship | Schlachtschiff der New-Mexico-Klasse | 1944 | danfs | 12x14in 4t3
 pennsylvania | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
@@ -538,9 +538,9 @@ konigsberg-1907 | Königsberg-class light cruiser of 1905 | Kleiner Kreuzer der 
 ~northcarolina | North Carolina-class battleship | Schlachtschiff der North-Carolina-Klasse | 1941 | hw-nc | 9x16in 3t3;20x5in 10t2
 ~southdakota | South Dakota-class battleship | Schlachtschiff der South-Dakota-Klasse | 1942 | hw-sd | 9x16in 3t3;20x5in 10t2
 ~alaska | Alaska-class large cruiser | Großer Kreuzer der Alaska-Klasse | 1944 | hw-alaska | 9x12in 3t3;12x5in 6t2;56x40mm aa
-~brooklyn | Brooklyn-class light cruiser | Leichter Kreuzer der Brooklyn-Klasse | 1938 | hw-brooklyn | 15x6in 5t3;8x5in aa
+~brooklyn43 ~stlouis43 | Brooklyn-class light cruiser | Leichter Kreuzer der Brooklyn-Klasse | 1938 | hw-brooklyn | 15x6in 5t3;8x5in aa
 ~wichita | Heavy cruiser, single ship | Schwerer Kreuzer, Einzelschiff | 1939 | hw-wichita | 9x8in 3t3;8x5in aa
-~baltimore | Baltimore-class heavy cruiser | Schwerer Kreuzer der Baltimore-Klasse | 1943 | hw-baltimore | 9x8in 3t3;12x5in 6t2;48x40mm aa
+~baltimore43 | Baltimore-class heavy cruiser | Schwerer Kreuzer der Baltimore-Klasse | 1943 | hw-baltimore | 9x8in 3t3;12x5in 6t2;48x40mm aa
 juneau | Atlanta-class light cruiser | Leichter Kreuzer der Atlanta-Klasse | 1942 | danfs | 16x5in 8t2;8x21in tt
 indianapolis | Portland-class heavy cruiser | Schwerer Kreuzer der Portland-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
 ~lexington | Lexington-class aircraft carrier | Flugzeugträger der Lexington-Klasse | 1927 | danfs | 8x8in 4t2;12x5in aa;~78 planes
