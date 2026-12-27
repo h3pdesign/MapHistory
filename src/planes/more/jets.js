@@ -174,3 +174,5 @@ export const jets={
     },draw:lining
   }
 }
+// Also for the Soviet jets
+export {letter,rings}
