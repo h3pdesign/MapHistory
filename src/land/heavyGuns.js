@@ -227,7 +227,7 @@ export const heavyGuns={
   },
   'se-bofors':gun40(P('#5f6748'),.04),
   'ru-katyusha':({k,p})=>{
-    const {at,box,bar,turned,loft,tube,ring}=k,{sheet,rivets,hex,crown,crisp,hand,circle}=p.kit,green=soviet,rail=P('#4c5839')
+    const {at,box,bar,turned,loft,tube,ring}=k,{sheet,crisp,hand}=p.kit,green=soviet,rail=P('#4c5839')
     chassis(p,-2.95,2.55,.8,.42,iron)
     for(const s of [-1,1]){
       p.tyre([2.05,.47,s*.84],.47,.2,green);for(const x of [-1.05,-2.15]){inner(k,p,[x,.47,s*.7],.47,.2);p.tyre([x,.47,s*.95],.47,.2,green)}
@@ -262,7 +262,7 @@ export const heavyGuns={
     return .85
   },
   'de-paris':({k,p})=>{
-    const {at,box,bar,loft,tube,ring}=k,{rivets,hex,crown,crisp,sheet,circle,hand}=p.kit,g=P('#6f7570'),H=3.1,cal=.21,plank=['#8c7a5a','wood'],top=[[5.6,1.5],[2.6,2.1],[1.1,H+.35],[-1.1,H+.35],[-3,2.1],[-6.4,1.7]]
+    const {at,bar,loft,tube,ring}=k,{rivets,hex,crown,crisp,sheet,hand,circle}=p.kit,g=P('#6f7570'),H=3.1,cal=.21,plank=['#8c7a5a','wood'],top=[[5.6,1.5],[2.6,2.1],[1.1,H+.35],[-1.1,H+.35],[-3,2.1],[-6.4,1.7]]
     // Bed of concrete with the ring of steel on which the carriage turns
     crisp([[0,6.6],[.33,6.6],[.36,6.55],[.36,5.55],[.3,5.5],[.3,4.9],[.36,4.85],[.36,0]],earth,{turn:up,n:80});ring([0,.36,0],5.2,.08,steel,[Math.PI/2,0,0],80);for(let i=0;i<48;i++){const a=i/48*Math.PI*2;for(const r of [5.02,5.38])p.block([Math.cos(a)*r,.315,Math.sin(a)*r],[.12,.03,.09],iron,[0,-a,0])}
     for(const s of [-1,1]){
@@ -330,7 +330,7 @@ export const heavyGuns={
     k.pad([-.3,.16,0],[4.4,.32,2.7],paint,[],.03);for(const s of [-1,1]){rivets([1.8,.32,s*1.24],[-2.4,.32,s*1.24],[0,1,0],.2,.024,paint);rivets([1.8,.16,s*1.35],[-2.4,.16,s*1.35],[0,0,s],.2,.02,paint);for(const x of [1.55,-.35,-2.15]){k.pad([x,.38,s*1.02],[.34,.12,.22],iron,[],.02);for(const o of [-.1,.1])hex([x+o,.44,s*1.02],[0,1,0],.035,iron,.03)}for(const x of [.9,-1.5])tube([[x-.14,.2,s*1.35],[x-.1,.2,s*1.45],[x+.1,.2,s*1.45],[x+.14,.2,s*1.35]],[.025,.025,.025,.025],iron,{n:8,across:[0,1,0]})}rivets([1.86,.32,-1.15],[1.86,.32,1.15],[0,1,0],.2,.024,paint);rivets([1.9,.16,-1.2],[1.9,.16,1.2],[1,0,0],.2,.02,paint);for(const x of [.95,-1.55])p.block([x,.325,0],[.02,.01,2.66],iron)
     crisp([[.3,1.24],[.36,1.24],[.36,1.14],[.42,1.13],[.42,1.18],[.5,1.18],[.5,0]],paint,{centre:[-.1,0,0],turn:up,n:64});for(let i=0;i<28;i++){const a=i/28*Math.PI*2;hex([-.1+Math.cos(a)*1.19,.36,Math.sin(a)*1.19],[0,1,0],.022,iron)}
     for(const s of [-1,1]){
-      p.plate([[1.05,.5],[.82,1.05],[.42,H+.1],[.3,H+.24],[-.3,H+.24],[-.45,H+.12],[-1.05,1.15],[-1.75,.95],[-1.8,.5]],s*.62,.07,paint,[[-.95,.8,.13],[.5,.82,.15]]);const line=(a,b)=>rivets([...a,s*.655],[...b,s*.655],[0,0,s],.13,.02,paint);line([.92,.62],[.4,H]);line([-.46,H],[-1.05,1.06]);line([-1.1,1.05],[-1.68,.88]);line([.85,.56],[-1.7,.56])
+      p.plate([[1.05,.5],[.82,1.05],[.42,H+.1],[.3,H+.24],[-.3,H+.24],[-.45,H+.12],[-1.05,1.15],[-1.75,.95],[-1.8,.5]],s*.62,.07,paint,[[[.72,.68],[.52,1.12],[.2,1.3],[.2,.68]],[[.02,.68],[.02,1.34],[-.3,1.34],[-.62,1.12],[-.62,.68]],[[-.82,.68],[-.82,.98],[-1.1,.96],[-1.55,.82],[-1.55,.68]]]);const line=(a,b)=>rivets([...a,s*.655],[...b,s*.655],[0,0,s],.13,.02,paint);line([.92,.62],[.4,H]);line([-.46,H],[-1.05,1.06]);line([-1.1,1.05],[-1.68,.88]);line([.85,.56],[-1.7,.56])
       loft([[1.05,.5],[.82,1.05],[.42,H+.1],[.3,H+.24],[-.3,H+.24],[-.45,H+.12],[-1.05,1.15],[-1.75,.95]].map(([x,y])=>[[x,y-.02,s*.56],[x,y-.02,s*.7],[x,y+.015,s*.7],[x,y+.015,s*.56]]),paint)
       at([-.05,H,s*.655],[0,-s*Math.PI/2,0],()=>{crisp([[0,.24],[.05,.24],[.05,.19],[.12,.17],[.12,0]],paint,{n:36});crown(.05,.215,10,.018,iron)})
       k.pad([-.7,1.4,s*.76],[.34,.36,.2],paint,[],.03);hand([-.7,1.45,s*.98],.25,'z',{s,spokes:6});bar([-.7,1.45,s*.8],[-.7,1.45,s*.98],.028,iron);hand([-1.2,.95,s*.92],.19,'z',{s,spokes:5});bar([-1.2,.95,s*.65],[-1.2,.95,s*.92],.025,iron);p.block([.2,.525,s*.9],[1.5,.03,.45],paint);for(let i=0;i<6;i++)p.block([-.4+i*.24,.545,s*.9],[.025,.01,.42],paint)
@@ -359,7 +359,7 @@ export const heavyGuns={
     mortar(k,p,{cal:.12,L:1.86,paint:soviet,legs:.55});for(let i=0;i<3;i++)bomb(k,p,[.05+i*.26,.85],.12,.62,P('#4d5a3c'));return 1.9
   },
   'de-minenwerfer':({k,p})=>{
-    const {at,box,bar,ring,tube,loft}=k,{crisp,hex,hand,crown,rivets,sheet,circle}=p.kit,g=P('#6f7a70')
+    const {at,box,bar,tube,loft}=k,{crisp,hex,hand,crown,rivets,sheet}=p.kit,g=P('#6f7a70')
     // A round base, on it a cradle that turns; two wheels were put on to move it
     crisp([[0,0],[0,.55],[.045,.55],[.05,.535],[.05,.45],[.09,.42],[.09,0]],g,{turn:up,n:60});for(let i=0;i<8;i++)at([0,0,0],[0,i*Math.PI/4,0],()=>at([0,0,-.008],[],()=>sheet([[.4,.05],[.53,.05],[.4,.088]],.016,g)));for(let i=0;i<20;i++){const a=i/20*Math.PI*2+.1;hex([Math.cos(a)*.5,.05,Math.sin(a)*.5],[0,1,0],.01,iron)}for(const s of [-1,1])tube([[-.1,.05,s*.52],[-.08,.1,s*.55],[.08,.1,s*.55],[.1,.05,s*.52]],[.012,.012,.012,.012],iron,{n:7})
     crisp([[.09,0],[.09,.31],[.115,.31],[.115,.29],[.14,.28],[.14,0]],iron,{turn:up,n:44});for(let i=0;i<24;i++){const a=i/24*Math.PI*2;p.block([Math.cos(a)*.3,.117,Math.sin(a)*.3],[.022,.004,.004],P('#d8d2bd'),[0,-a,0])}
@@ -377,7 +377,7 @@ export const heavyGuns={
     for(let i=0;i<4;i++)shell(k,p,[-.1+i*.12,1.02],.075,.29,['#2f3233','iron']);k.stays(()=>p.kit.crate([-.55,0,1.0],[.42,.2,.26]));return 2.6
   },
   'gb-2pdr':({k,p})=>{
-    const {at,box,bar,loft,tube}=k,{crisp,hex,rivets,hand,sheet,crown,scope}=p.kit,H=.82
+    const {at,box,bar,loft,tube}=k,{crisp,hex,rivets,hand,crown,scope}=p.kit,H=.82
     // Three legs on the ground, the wheels are taken off for firing
     for(const a of [0,2.1,-2.1])at([0,0,0],[0,a,0],()=>{loft([[.12,.34,.075],[.9,.2,.06],[1.45,.1,.045]].map(([x,y,w])=>[[x,y-w,-w],[x,y-w,w],[x,y+w,w],[x,y+w,-w]]),khaki);for(const s of [-1,1])rivets([.25,.32,s*.074],[1.35,.12,s*.047],[0,0,s],.13,.009,khaki);bar([.3,.31,-.09],[.3,.31,.09],.03,iron,.03,14);crisp([[0,0],[0,.16],[.02,.17],[.04,.16],[.05,.06],[.12,.05],[.12,0]],iron,{centre:[1.5,0,0],turn:up,n:26});p.block([1.55,.0,0],[.03,.14,.16],iron);tube([[.75,.27,-.05],[.75,.32,-.03],[.75,.32,.03],[.75,.27,.05]],[.009,.009,.009,.009],iron,{n:6,across:[1,0,0]})})
     crisp([[.26,0],[.26,.31],[.34,.31],[.34,.29],[.44,.29],[.44,.32],[.5,.32],[.5,.24],[.6,.22],[.6,0]],khaki,{turn:up,n:44});for(let i=0;i<16;i++){const a=i/16*Math.PI*2;hex([Math.cos(a)*.27,.5,Math.sin(a)*.27],[0,1,0],.012,iron)}
@@ -397,7 +397,7 @@ export const heavyGuns={
     for(const s of [-1,1]){p.tyre([-1.45,.36,s*.85],.36,.15,khaki);crisp([[0,.045],[.16,.04],[.16,0]],iron,{centre:[-1.45,.36,s*.85],turn:[0,s*Math.PI/2,0],n:16})}k.stays(()=>p.kit.crate([-1.45,0,-.1],[.5,.24,.32],khaki));return 1.9
   },
   'de-pak43':({k,p})=>{
-    const {at,bar,box,loft,tube}=k,{rivets,hex,hand,crisp}=p.kit,H=1.18,q=[['#b39a66','#6e6a43','#7a4e33'],'paint']
+    const {at,bar,loft,tube}=k,{rivets}=p.kit,H=1.18,q=[['#b39a66','#6e6a43','#7a4e33'],'paint']
     cross(k,p,sand,{x:2.35,z:1.75,y:.36,w:.26});cheeks(k,p,sand,H,{from:.45,z:.27,long:.55})
     at([0,H,0],[0,0,.03],()=>piece(k,p,q,.088,6.35,{back:.24,thick:.95,brake:'two'}))
     // A wide shield, sloped and hardly higher than the gun, with folded edges, struts and a flap for the sight
@@ -409,7 +409,7 @@ export const heavyGuns={
     k.stays(()=>{for(let i=0;i<4;i++)at([-2.2,.07,1.2+i*.15],[],()=>p.kit.cased(.088,1.2,.68));p.kit.crate([-1.55,0,-1.35],[1.3,.2,.42])});return 1
   },
   'de-flakvierling':({k,p})=>{
-    const {at,box,bar,loft,ring,tube}=k,{crisp,hex,rivets,hand,crown,sheet}=p.kit,H=1.18,dull=['#4c5054','iron']
+    const {at,bar,loft,ring,tube}=k,{crisp,hex,rivets,hand,crown}=p.kit,H=1.18,dull=['#4c5054','iron']
     // A triangle of steel as base, with three jacks
     const c=[0,1,2].map(i=>[Math.cos(i*2.094)*1.05,Math.sin(i*2.094)*1.05]);c.forEach(([x,z],i)=>{
       const [u,v]=c[(i+1)%3],l=Math.hypot(u-x,v-z),a=-Math.atan2(v-z,u-x);at([(x+u)/2,.21,(z+v)/2],[0,a,0],()=>{k.pad([0,0,0],[l*.96,.1,.09],grey,[],.02);for(const s of [-1,1])rivets([-l*.4,.02,s*.045],[l*.4,.02,s*.045],[0,0,s],.17,.01,grey)});at([0,0,0],[0,-i*2.094,0],()=>loft([[.25,.3,.1],[1.0,.22,.06]].map(([q,y,w])=>[[q,y-.07,-w],[q,y-.07,w],[q,y+.05,w],[q,y+.05,-w]]),grey))
@@ -436,7 +436,7 @@ export const heavyGuns={
     return 1.9
   },
   'de-nebelwerfer':({k,p})=>{
-    const {at,box,bar,turned,ring,loft,tube}=k,{crisp,hex,rivets,hand,crown,sheet}=p.kit,H=1.05,R=.48,cal=.158,g=grey,rocket=P('#4d5546')
+    const {at,bar,turned,loft,tube}=k,{crisp,rivets,hand,crown,sheet}=p.kit,H=1.05,R=.48,cal=.158,g=grey,rocket=P('#4d5546')
     for(const s of [-1,1]){
       p.tyre([0,R,s*.72],R,.17,g);loft([[-.02,R+.07,.24,.07],[-1.0,.33,.46,.055],[-1.95,.13,.7,.045]].map(([x,y,z,w])=>[[x,y-w,s*z-w],[x,y-w,s*z+w],[x,y+w,s*z+w],[x,y+w,s*z-w]]),g);rivets([-.2,R+.09,s*.35],[-1.8,.2,s*.72],[0,1,0],.2,.011,g)
       loft([0,.025].map(d=>[[-1.93,.28,s*.58],[-1.93,.28,s*.88],[-2.1+d,-.02,s*.95],[-2.1+d,-.02,s*.55]]),g);p.block([-1.99,.12,s*.74],[.12,.16,.025],g);tube([[-1.4,.27,s*.6],[-1.4,.34,s*.6],[-1.6,.31,s*.64],[-1.6,.24,s*.65]],[.012,.012,.012,.012],iron,{n:7});bar([-1.95,.13,s*.66],[-2.05,.12,s*.62],.04,iron,.05,14)
@@ -460,29 +460,52 @@ export const heavyGuns={
     return 1.75
   },
   'gb-37aa':({k,p})=>{
-    cross(k,p,khaki,{x:2.3,z:2.1,y:.5,w:.3});cheeks(k,p,khaki,1.65,{from:.6,z:.33,r:.6,long:.6});k.box([-.4,.92,0],[1.6,.05,1.9],khaki)
-    k.at([0,1.65,0],[0,0,.75],()=>piece(k,p,khaki,.094,4.956,{back:.3,thick:1.1}))
+    const {at,box,bar,tube,loft}=k,{crisp,hex,hand,rivets}=p.kit
+    cross(k,p,khaki,{x:2.3,z:2.1,y:.5,w:.3});cheeks(k,p,khaki,1.65,{from:.6,z:.33,r:.6,long:.6})
+    // Platform of ribbed plate with a rail for the crew
+    box([-.4,.92,0],[1.6,.04,1.9],khaki);for(let i=0;i<12;i++)p.block([-1.13+i*.13,.944,0],[.02,.01,1.84],khaki);for(const s of [-1,1])rivets([-1.15,.92,s*.95],[.35,.92,s*.95],[0,0,s],.14,.01,iron);tube([[-.5,.94,-.93],[-.5,1.5,-.93],[-1.15,1.5,-.86],[-1.18,1.5,.2]],[.018,.018,.018,.018],iron,{n:8,steps:3});bar([-1.17,.94,.2],[-1.18,1.5,.2],.016,iron,.016,8);bar([-1.17,.94,-.4],[-1.18,1.5,-.4],.016,iron,.016,8)
+    at([0,1.65,0],[0,0,.75],()=>{
+      piece(k,p,khaki,.094,4.956,{back:.3,thick:1.1});
+      // Balance weight on the breech and the setter that turned the fuse of each round
+      k.pad([-1.38,.23,0],[.5,.2,.34],khaki,[],.03);for(const s of [-1,1])for(const x of [-1.55,-1.2])hex([x,.33,s*.1],[0,1,0],.02,iron)
+    })
     // The round went into a tray that swung behind the breech
-    k.at([-1.3,1.0,.42],[0,0,.75],()=>k.box([0,0,0],[.9,.04,.24],iron));k.turned([[0,.13],[.03,.13],[.03,0]],['#d8d2bd','paint'],{centre:[.05,1.55,.44],turn:[0,-Math.PI/2,0],n:22});for(let i=0;i<4;i++)round(k,p,[-1.9-i*.15,.07,1.5],.094,1.1);return 1.05
+    at([-1.2,1.05,.42],[0,0,.75],()=>{loft([-.5,.55].map(x=>[[x,.03,-.13],[x,-.03,-.06],[x,-.03,.06],[x,.03,.13],[x,.045,.12],[x,-.012,.05],[x,-.012,-.05],[x,.045,-.12]]),iron);at([-.45,.045,0],[],()=>p.kit.cased(.094,1.1,.62));bar([.2,-.03,0],[.5,-.1,-.12],.03,iron)});k.pad([-.62,1.25,.55],[.3,.34,.26],khaki,[],.03);hand([-.7,1.25,.74],.12,'z',{spokes:4});bar([-.7,1.25,.6],[-.7,1.25,.74],.014,iron)
+    // Dials that showed what the predictor had worked out
+    for(const [x,y] of [[.12,1.42],[-.14,1.3]])at([x,y,.47],[0,-Math.PI/2,0],()=>{crisp([[-.05,.12],[.02,.13],[.025,.115]],iron,{n:30});crisp([[.018,.115],[.019,0]],['#d8d2bd','paint'],{n:30});for(let i=0;i<12;i++){const a=i/6*Math.PI;p.block([.0205,Math.cos(a)*.095,Math.sin(a)*.095],[.002,.018,.006],black,[a,0,0])}p.block([.022,.035,.01],[.002,.09,.01],['#a33426','paint'],[.3,0,0])})
+    k.stays(()=>{for(let i=0;i<5;i++)at([-2.3,.07+(i>2?.12:0),1.35+(i%3)*.15+(i>2?.075:0)],[],()=>p.kit.cased(.094,1.1,.62));p.kit.crate([-1.75,0,-1.5],[1.2,.3,.45],khaki)});return 1.05
   },
   'ru-37aa':gun40(soviet,.037),
   'ru-85aa':({k,p})=>{
-    const {box,bar}=k;cross(k,p,soviet,{x:2.3,z:1.9,y:.58,w:.28});for(const s of [-1,1]){tyres(p,soviet,[s*1.65],.46,.2,.8);bar([s*1.65,.46,-.8],[s*1.65,.46,.8],.05,iron)};cheeks(k,p,soviet,1.55,{from:.68,z:.3,r:.5,long:.55});box([-.35,.95,0],[1.4,.05,1.6],soviet)
-    k.at([0,1.55,0],[0,0,.7],()=>piece(k,p,soviet,.085,4.7,{back:.28,brake:'two'}))
-    for(const s of [-1,1])k.loft([0,.014].map(d=>[[.62-d,1.0,s*.2],[.5-d,1.0,s*.95],[.36-d,1.9,s*.9],[.48-d,1.9,s*.2]]),soviet);for(let i=0;i<4;i++)round(k,p,[-1.4-i*.14,.06,1.45],.085,1);return 1.1
+    const {box,bar,at,tube,ring}=k,{crisp,rivets}=p.kit;cross(k,p,soviet,{x:2.3,z:1.9,y:.58,w:.28});for(const s of [-1,1]){tyres(p,soviet,[s*1.65],.46,.2,.8,{tread:'rib'});bar([s*1.65,.46,-.8],[s*1.65,.46,.8],.045,iron,.045,16);k.pad([s*1.65,.46,0],[.18,.14,.7],soviet,[],.03);springs(p,s*1.65,.4,.42,.6);for(const z of [-1,1])sheetGuard(k,p,s*1.65,z,soviet,.56,.8,.46)}cheeks(k,p,soviet,1.55,{from:.68,z:.3,r:.5,long:.55})
+    box([-.35,.95,0],[1.4,.04,1.6],soviet);for(let i=0;i<10;i++)p.block([-.97+i*.135,.975,0],[.02,.01,1.54],soviet);for(const s of [-1,1])rivets([-1,.95,s*.8],[.3,.95,s*.8],[0,0,s],.14,.01,iron)
+    tube([[2.45,.58,-.08],[3.2,.42,0]],[.04,.035],soviet,{n:12});tube([[2.45,.58,.08],[3.2,.42,0]],[.04,.035],soviet,{n:12});ring([3.27,.41,0],.06,.018,iron,[Math.PI/2,0,0],22)
+    at([0,1.55,0],[0,0,.7],()=>piece(k,p,soviet,.085,4.7,{back:.28,brake:'two'}))
+    // Shield in two halves with folded edges and flaps, braced from behind
+    for(const s of [-1,1]){armour(k,p,soviet,[[.62,1.0,s*.2],[.5,1.0,s*.95],[.36,1.82,s*.9],[.38,1.9,s*.78],[.48,1.9,s*.2]]);bar([.46,1.5,s*.7],[.05,1.3,s*.34],.018,iron);bar([.55,1.1,s*.7],[.05,1.05,s*.34],.018,iron);at([.505,1.55,s*.42],[0,0,.16],()=>{p.block([.02,0,0],[.012,.14,.2],soviet);for(const z of [-.07,.07])bar([.026,.07,z-.025],[.026,.07,z+.025],.009,iron,.009,8)})}
+    for(const [x,y] of [[.1,1.32],[-.12,1.22]])at([x,y,.44],[0,-Math.PI/2,0],()=>{crisp([[-.04,.095],[.02,.1],[.024,.09]],iron,{n:26});crisp([[.018,.09],[.019,0]],['#d8d2bd','paint'],{n:26});p.block([.021,.025,.01],[.002,.07,.008],black,[.4,0,0])})
+    k.stays(()=>{for(let i=0;i<5;i++)at([-1.95,.06+(i>2?.105:0),1.3+(i%3)*.135+(i>2?.067:0)],[],()=>p.kit.cased(.085,1,.63));p.kit.crate([-1.4,0,-1.45],[1.1,.2,.45])});return 1.1
   },
   'jp-88aa':({k,p})=>{
-    const {at,bar,box,turned}=k,H=1.5
+    const {at,bar,tube,ring}=k,{crisp,hex}=p.kit,H=1.5
     // Five legs spread like a star, each with a screw at its end
-    for(let i=0;i<5;i++)at([0,0,0],[0,i*Math.PI*.4+.63,0],()=>{bar([.12,.42,0],[1.9,.2,0],.08,ochre,.055,16);bar([1.9,0,0],[1.9,.42,0],.028,iron);turned([[0,.17],[.04,.17],[.04,0]],iron,{centre:[1.9,0,0],turn:up,n:18})})
-    turned([[.25,.3],[.5,.3],[.55,.2],[1.05,.17],[1.08,.3],[1.16,.3],[1.16,0]],ochre,{turn:up,n:36});cheeks(k,p,ochre,H,{from:.9,z:.24,r:.3,long:.4})
-    at([0,H,0],[0,0,.75],()=>piece(k,p,ochre,.075,3.315,{back:.32}));for(let i=0;i<4;i++)round(k,p,[-1-i*.12,.055,1.4],.075,.75);return 1.4
+    for(let i=0;i<5;i++)at([0,0,0],[0,i*Math.PI*.4+.63,0],()=>{
+      crisp([[.1,0],[.1,.09],[.45,.085],[.45,.1],[.52,.1],[.52,.08],[1.85,.055],[1.85,0]],ochre,{centre:[0,.42,0],turn:[0,0,-.115],n:24});k.pad([1.9,.21,0],[.14,.16,.15],ochre,[],.02);jack(k,p,1.9,0,.3,.24);tube([[1.15,.35,-.05],[1.15,.42,-.04],[1.15,.42,.04],[1.15,.35,.05]],[.011,.011,.011,.011],iron,{n:7,across:[1,0,0]});bar([.36,.4,-.12],[.36,.4,.12],.022,iron,.022,12);at([0,0,-.01],[],()=>p.kit.sheet([[.15,.5],[.42,.47],[.17,.85]],.02,ochre))
+    })
+    crisp([[.25,0],[.25,.3],[.5,.3],[.55,.21],[.75,.18],[1.02,.175],[1.05,.3],[1.08,.31],[1.16,.31],[1.16,0]],ochre,{turn:up,n:44});for(let i=0;i<14;i++){const a=i/14*Math.PI*2;hex([Math.cos(a)*.26,.5,Math.sin(a)*.26],[0,1,0],.012,iron)}cheeks(k,p,ochre,H,{from:.9,z:.24,r:.3,long:.4})
+    at([0,H,0],[0,0,.75],()=>piece(k,p,ochre,.075,3.315,{back:.32}));rings({bar,ring},H+.1,-.42*0+.44)
+    k.stays(()=>{for(let i=0;i<5;i++)at([-1.6,.055+(i>2?.095:0),1.35+(i%3)*.12+(i>2?.06:0)],[],()=>p.kit.cased(.075,.75,.62));p.kit.crate([-1.35,0,-1.5],[.85,.22,.4])});return 1.4
   },
   'it-90':({k,p})=>{
-    const g=P('#8a8456');cross(k,p,g,{x:2.4,z:2.2,y:.42,w:.32});cheeks(k,p,g,1.5,{from:.55,z:.32,r:.55,long:.55});k.at([0,1.5,0],[0,0,.6],()=>piece(k,p,g,.09,4.736,{back:.26}));k.turned([[0,.13],[.03,.13],[.03,0]],['#d8d2bd','paint'],{centre:[.05,1.4,.42],turn:[0,-Math.PI/2,0],n:22});for(let i=0;i<4;i++)round(k,p,[-1.5-i*.14,.065,1.5],.09,1.1);return 1.05
+    const {at,box,bar,tube}=k,{crisp}=p.kit,g=P('#8a8456');cross(k,p,g,{x:2.4,z:2.2,y:.42,w:.32});cheeks(k,p,g,1.5,{from:.55,z:.32,r:.55,long:.55})
+    box([-.35,.83,0],[1.3,.035,1.7],g);for(let i=0;i<10;i++)p.block([-.93+i*.13,.852,0],[.02,.01,1.64],g);for(const s of [-1,1])tube([[-.35,.85,s*.83],[-.35,1.3,s*.83],[-.95,1.3,s*.8],[-.95,.85,s*.8]],[.015,.015,.015,.015],iron,{n:7,steps:2})
+    at([0,1.5,0],[0,0,.6],()=>{piece(k,p,g,.09,4.736,{back:.26,brake:undefined});k.pad([-1.1,.0,.24],[.5,.08,.12],iron,[],.01)})
+    // Rammer and tray beside the breech, dials for the figures of the central post
+    at([-1.05,1.0,.4],[0,0,.6],()=>{k.loft([-.45,.5].map(x=>[[x,.03,-.12],[x,-.03,-.05],[x,-.03,.05],[x,.03,.12],[x,.045,.11],[x,-.012,.04],[x,-.012,-.04],[x,.045,-.11]]),iron);bar([.1,-.03,0],[.35,-.1,-.1],.03,iron)});for(const [x,y] of [[.1,1.27],[-.14,1.17]])at([x,y,.46],[0,-Math.PI/2,0],()=>{crisp([[-.05,.105],[.02,.115],[.025,.1]],iron,{n:28});crisp([[.018,.1],[.019,0]],['#d8d2bd','paint'],{n:28});for(let i=0;i<12;i++){const a=i/6*Math.PI;p.block([.0205,Math.cos(a)*.085,Math.sin(a)*.085],[.002,.015,.005],black,[a,0,0])}p.block([.022,.03,.01],[.002,.075,.009],['#a33426','paint'],[.5,0,0])})
+    k.stays(()=>{for(let i=0;i<5;i++)at([-2.05,.065+(i>2?.112:0),1.45+(i%3)*.145+(i>2?.072:0)],[],()=>p.kit.cased(.09,1.05,.64));p.kit.crate([-1.55,0,-1.6],[1.15,.24,.42],g)});return 1.05
   },
   'ru-b4':({k,p})=>{
-    const {at,box,bar,turned,loft,tube,ring}=k,{sheet,rivets,hex,crown,crisp,hand,circle}=p.kit,H=2.05
+    const {at,box,bar,loft,tube,ring}=k,{rivets,crown,crisp,hand,circle}=p.kit,H=2.05
     // Tracks like those of a tractor carry it: driving wheel, guide wheel, rollers below and above
     const loop=[...circle(.5,12,1.75,.56,Math.PI/2,-Math.PI/2),...circle(.5,12,-1.75,.56,-Math.PI/2,-Math.PI*1.5)].map(([x,y])=>[x,y]).toReversed()
     for(const s of [-1,1]){const z=s*1.05
@@ -508,27 +531,59 @@ export const heavyGuns={
     return .8
   },
   'ru-d30':({k,p})=>{
-    const {at,box,bar,turned,loft}=k,H=1.05,g=P('#59663f')
+    const {at,bar,loft,tube,ring}=k,{crisp,hex,crown,hand}=p.kit,H=1.05,g=P('#59663f')
     // Three trails spread evenly, the wheels are lifted, so that it turns all round
-    for(const a of [0,2.094,-2.094])at([0,0,0],[0,a+Math.PI,0],()=>{bar([.2,.42,0],[2.9,.16,0],.085,g,.065,16);loft([0,.03].map(d=>[[2.8,.24,-.16],[2.8,.24,.16],[2.98-d,-.04,.2],[2.98-d,-.04,-.2]]),g)})
-    turned([[.02,.45],[.08,.45],[.12,.3],[.62,.3],[.62,0]],g,{turn:up,n:36});for(const s of [-1,1]){p.plate([[.3,.55],[.18,H+.12],[-.18,H+.12],[-.4,.55]],s*.23,.04,g);p.tyre([.1,.72,s*.98],.44,.24,g);bar([.1,.72,s*.9],[-.05,.6,s*.25],.045,g);loft([0,.014].map(d=>[[.4-d,.62,s*.2],[.34-d,.7,s*.78],[.2-d,1.62,s*.72],[.26-d,1.62,s*.2]]),g)}
-    at([0,H,0],[0,0,.35],()=>piece(k,p,g,.122,4.875,{back:.25,low:false,brake:'two'}));for(let i=0;i<4;i++)turned([[0,0],[0,.06],[.36,.06],[.5,.03],[.56,0]],iron,{centre:[-.5-i*.2,0,1.6],turn:up,n:18});return 1.15
+    for(const [i,a] of [0,2.094,-2.094].entries())at([0,0,0],[0,a+Math.PI,0],()=>{
+      crisp([[.18,0],[.18,.1],[.5,.1],[.5,.085],[2.2,.068],[2.2,.076],[2.32,.076],[2.32,.064],[2.9,.06],[2.9,0]],g,{centre:[0,.42,0],turn:[0,0,-.096],n:26});for(const x of [1.0,1.7])tube([[x-.1,.44-x*.09,.075],[x-.08,.45-x*.09,.13],[x+.08,.435-x*.09,.13],[x+.1,.42-x*.09,.07]],[.013,.013,.013,.013],iron,{n:8,across:[0,1,0]})
+      loft([0,.025].map(d=>[[2.78,.27,-.17],[2.78,.27,.17],[2.98-d,-.04,.21],[2.98-d,-.04,-.21]]),g);for(const s of [-1,1])p.block([2.82,.13,s*.12],[.16,.22,.02],g);bar([2.98,.02,-.12],[2.98,.36,-.12],.018,iron,.018,8);k.pad([2.98,.38,-.12],[.05,.05,.05],iron,[],.01);bar([.36,.38,-.13],[.36,.38,.13],.035,iron,.035,14);if(!i)ring([2.5,.27,0],.055,.014,iron,[],18)
+    })
+    crisp([[0,0],[0,.36],[.03,.36],[.06,.3],[.1,.3],[.1,.45],[.13,.45],[.18,.3],[.42,.27],[.46,.35],[.56,.35],[.56,.3],[.62,.3],[.62,0]],g,{turn:up,n:48});for(let i=0;i<16;i++){const a=i/16*Math.PI*2;hex([Math.cos(a)*.32,.56,Math.sin(a)*.32],[0,1,0],.012,iron)}
+    for(const s of [-1,1]){
+      p.plate([[.3,.58],[.24,.85],[.18,H+.04],[.1,H+.13],[-.12,H+.13],[-.2,H+.04],[-.3,.85],[-.42,.58]],s*.23,.035,g,[[[.15,.66],[.06,.88],[-.14,.88],[-.25,.66]]]);at([-.01,H,s*.248],[0,-s*Math.PI/2,0],()=>{crisp([[0,.09],[.03,.09],[.04,.06],[.04,0]],g,{n:24});crown(.03,.075,8,.009,iron)})
+      p.tyre([.1,.72,s*.98],.44,.24,g,{tread:'lug'});loft([[.98,.72,.1],[.6,.68,.05],[.25,.58,-.1]].map(([z,y,x])=>[[x-.05,y-.05,s*z],[x+.05,y-.05,s*z],[x+.05,y+.05,s*z],[x-.05,y+.05,s*z]]),g);tube([[.1,.72,s*.8],[.3,.95,s*.6],[.2,1.0,s*.28]],[.025,.025,.025],iron,{n:10})
+      armour(k,p,g,[[.42,.62,s*.2],[.36,.68,s*.78],[.22,1.52,s*.74],[.24,1.62,s*.6],[.26,1.62,s*.2]]);bar([.3,1.15,s*.6],[0,.9,s*.26],.014,iron)
+    }
+    at([0,H,0],[0,0,.35],()=>piece(k,p,g,.122,4.875,{back:.25,low:false,brake:'slots',breech:'drop'}))
+    // Gears, seat and sights on the left, winch below the barrel
+    k.pad([-.12,.95,-.33],[.26,.24,.13],g,[],.025);hand([-.16,1.0,-.48],.14,'z',{s:-1,spokes:4});bar([-.16,1.0,-.48],[-.16,1.0,-.36],.016,iron);hand([-.36,.82,-.36],.12,'x',{s:-1,spokes:4});bar([-.36,.82,-.36],[-.2,.88,-.33],.014,iron);bar([-.05,1.1,-.35],[-.05,1.3,-.38],.018,iron);p.kit.panorama([-.05,1.36,-.38]);p.kit.scope([-.12,1.24,-.46],.3);p.seat([-.68,.72,-.42],[-.25,.6,-.2])
+    for(let i=0;i<4;i++)shell(k,p,[-.6-i*.2,1.6],.122,.55);k.stays(()=>{for(let i=0;i<3;i++)crisp([[0,0],[0,.068],[.012,.068],[.013,.063],[.4,.06],[.4,.05]],brass,{centre:[-1.45,.064+(i>1?.108:0),1.45+(i%2)*.135+(i>1?.068:0)],turn:[0,Math.PI,0],n:22})});return 1.15
   },
   'ru-zu23':({k,p})=>{
-    const {at,box,bar,turned,ring}=k,H=.95,g=P('#59663f')
+    const {at,bar,ring,loft,tube}=k,{crisp,hex,rivets,hand}=p.kit,H=.95,g=P('#59663f'),dull=['#4c5054','iron']
     // The wheels lie flat at the sides when it fires
-    for(const a of [0,2.094,-2.094])at([0,0,0],[0,a,0],()=>{bar([.1,.22,0],[1.05,.1,0],.05,g);turned([[0,.15],[.04,.15],[.04,0]],iron,{centre:[1.05,0,0],turn:up,n:18})});for(const s of [-1,1]){at([-.05,.2,s*1.0],[Math.PI/2*.92,0,0],()=>p.tyre([0,0,0],.33,.16,g));bar([0,.25,s*.3],[-.05,.22,s*.95],.035,g)}
-    turned([[.12,.32],[.3,.32],[.34,.26],[.44,.26],[.44,0]],g,{turn:up,n:32});for(const s of [-1,1])p.plate([[.22,.42],[.12,H+.08],[-.12,H+.08],[-.3,.42]],s*.13,.03,g);bar([0,H,-.34],[0,H,.34],.04,iron)
-    for(const s of [-1,1])at([0,H,s*.2],[0,0,.5],()=>{k.slides(.1,()=>{p.barrel([[-.35,.0],[-.35,.045],[.5,.045],[.52,.03],[1.7,.024]],.023,iron,20,'burst');turned([[1.7,.016],[1.7,.034],[1.9,.055],[1.91,.046],[1.72,.014]],iron,{n:20})});box([-.4,0,0],[.75,.14,.12],['#4c5054','iron']);bar([.62,.04,0],[.95,.04,0],.012,iron)})
-    for(const s of [-1,1]){box([-.1,.86,s*.55],[.46,.34,.22],g);for(let i=0;i<7;i++)turned([[-.1,0],[-.1,.016],[.06,.016],[.12,0]],brass,{centre:[-.05,1.05+Math.sin(i/6*Math.PI)*.04,s*(.28+i*.03)],n:9})}box([-.75,.52,.18],[.3,.05,.3],iron);box([-.9,.7,.18],[.04,.32,.3],iron);bar([-.75,.5,.18],[-.15,.34,.05],.025,iron);bar([-.2,H,.02],[-.35,1.32,.02],.016,iron);box([-.35,1.35,.02],[.14,.1,.12],iron);return 1.8
+    for(const a of [0,2.094,-2.094])at([0,0,0],[0,a,0],()=>{loft([[.1,.24,.08],[1.05,.13,.05]].map(([x,y,w])=>[[x,y-w,-w],[x,y-w,w],[x,y+w,w],[x,y+w,-w]]),g);for(const s of [-1,1])rivets([.25,.24,s*.075],[.95,.15,s*.053],[0,0,s],.12,.008,g);jack(k,p,1.08,0,.2,.2)})
+    for(const s of [-1,1]){at([-.05,.2,s*1.0],[Math.PI/2*.92,0,0],()=>p.kit.wheel([0,0,0],-s,{kind:'air',r:.33,w:.17,n:6,size:.07,tread:'lug',look:g,free:true}));tube([[0,.27,s*.25],[-.02,.3,s*.6],[-.05,.24,s*.94]],[.04,.035,.03],g,{n:12})}
+    tube([[-.2,.25,0],[-1.4,.2,0]],[.04,.032],g,{n:12});ring([-1.46,.2,0],.055,.015,iron,[Math.PI/2,0,0],20)
+    crisp([[.12,0],[.12,.33],[.18,.33],[.3,.31],[.3,.34],[.35,.34],[.35,.27],[.44,.26],[.44,0]],g,{turn:up,n:44});for(let i=0;i<16;i++){const a=i/16*Math.PI*2;hex([Math.cos(a)*.32,.35,Math.sin(a)*.32],[0,1,0],.01,iron)}
+    for(const s of [-1,1]){p.plate([[.22,.42],[.17,.7],[.12,H+.02],[.07,H+.08],[-.07,H+.08],[-.12,H+.02],[-.2,.7],[-.3,.42]],s*.12,.025,g,[[[.1,.5],[.04,H-.14],[-.06,H-.14],[-.16,.5]]]);tube([[-.32,.5,s*.42],[-.32,.62,s*.42],[.1,.62,s*.42],[.1,.5,s*.42]],[.012,.012,.012,.012],iron,{n:7,steps:2})}bar([0,H,-.4],[0,H,.4],.04,iron,.04,20)
+    for(const s of [-1,1])at([0,H,s*.2],[0,0,.5],()=>{
+      k.slides(.1,()=>{p.barrel([[-.05,0],[-.05,.042],[.45,.042],[.45,.034],[.52,.034],[.52,.028],[1.68,.0225]],.023,iron,24,'burst',8);crisp([[1.62,.0225],[1.62,.034],[1.68,.036],[1.9,.056],[1.9,.05],[1.74,.016]],iron,{n:24});for(let i=0;i<10;i++)crisp([[.54+i*.02,.026],[.548+i*.02,.035],[.556+i*.02,.026]],iron,{n:16});tube([[.95,.028,0],[.97,.075,0],[1.12,.075,0],[1.14,.026,0]],[.01,.011,.011,.01],iron,{n:8})})
+      loft([[-.78,.045,.04],[-.72,.07,.058],[-.2,.07,.06],[-.02,.058,.05]].map(([x,h,w])=>[[x,-h,-w],[x,-h,w],[x,h*.75,w],[x,h,w*.7],[x,h,-w*.7],[x,h*.75,-w]]),dull);p.block([-.35,.073,0],[.26,.012,.09],iron);rivets([-.7,.0,s*.0585],[-.25,.0,s*.0605],[0,0,s],.09,.006,iron);k.pad([.1,-.055,0],[.6,.035,.09],g,[],.008);bar([-.6,-.03,-s*.055],[-.6,-.03,-s*.11],.01,iron)
+    })
+    for(const s of [-1,1]){
+      // Boxes for 50 rounds, the belt runs over a guide into the gun
+      k.pad([-.1,.86,s*.55],[.46,.34,.22],g,[],.012);for(const x of [-.25,.05])p.block([x,.86,s*.663],[.03,.32,.008],g);p.block([-.1,.94,s*.664],[.44,.02,.008],g);tube([[-.2,1.03,s*.55],[-.2,1.07,s*.55],[0,1.07,s*.55],[0,1.03,s*.55]],[.008,.008,.008,.008],iron,{n:6});k.pad([-.1,.67,s*.42],[.4,.03,.5],g,[],.008)
+      for(let i=0;i<9;i++)at([-.17,1.04+Math.sin(i/8*Math.PI)*.045,s*(.26+i*.027)],[s*(-.6+i*.15),0,0],()=>{crisp([[0,0],[0,.0165],[.006,.0165],[.007,.015],[.12,.0145],[.13,.012]],brass,{n:12});crisp([[.13,.0115],[.17,.009],[.2,0]],steel,{n:10});p.block([.05,0,0],[.05,.012,.031],iron)})
+    }
+    // Two seats, wheels and pedal of the gunner, sight with its rings
+    p.seat([-.75,.55,.2],[-.15,.4,.08]);k.pad([-.98,.84,.2],[.035,.2,.28],['#4a3626','leather'],[],.012);for(const o of [-.1,.1])tube([[-.87,.55,.2+o],[-.98,.7,.2+o],[-.985,.9,.2+o]],[.011,.011,.011],iron,{n:7});p.seat([-.7,.5,-.32],[-.15,.4,-.08]);k.pad([-.28,.72,.0],[.14,.16,.2],g,[],.02);hand([-.42,.78,.12],.11,'x',{s:-1,spokes:4});hand([-.42,.72,-.14],.1,'x',{s:-1,spokes:4});for(const [y,z] of [[.78,.12],[.72,-.14]])bar([-.42,y,z],[-.3,y,z*.6],.012,iron);p.block([-.4,.34,.2],[.12,.015,.08],iron,[0,0,.4]);bar([-.2,.36,.12],[-.4,.34,.2],.012,iron)
+    tube([[-.05,H+.04,.02],[-.22,1.2,.02],[-.35,1.3,.02]],[.018,.016,.016],iron,{n:9});k.pad([-.35,1.35,.02],[.15,.1,.12],dull,[],.015);p.block([-.27,1.37,.02],[.006,.05,.07],glass);bar([-.42,1.36,.02],[-.47,1.36,.02],.022,black,.026,14);bar([-.28,1.42,.02],[-.05,1.42,.02],.006,iron,.006,6);for(const r of [.08,.045])ring([-.05,1.42,.02],r,.004,iron,[0,Math.PI/2,0],24);bar([-.05,1.34,.02],[-.05,1.5,.02],.003,iron,.003,6);bar([-.05,1.42,-.06],[-.05,1.42,.1],.003,iron,.003,6)
+    k.stays(()=>{for(let i=0;i<10;i++)at([.55+(i%4)*.1,.017,.5+Math.floor(i/4)*.13],[0,i*1.7,0],()=>crisp([[0,0],[0,.0165],[.006,.0165],[.007,.015],[.13,.0125],[.13,0]],brass,{n:9}))});return 1.8
   },
   'ru-s60':({k,p})=>{
-    const {at,box,bar,turned,loft}=k,H=1.4,g=P('#59663f');cross(k,p,g,{x:2.1,z:1.9,y:.55,w:.26});for(const s of [-1,1]){tyres(p,g,[s*1.5],.45,.2,.85);bar([s*1.5,.45,-.85],[s*1.5,.45,.85],.05,iron)};cheeks(k,p,g,H,{from:.64,z:.28,r:.5,long:.5});box([-.35,.9,0],[1.2,.05,1.6],g)
-    at([0,H,0],[0,0,.65],()=>{piece(k,p,g,.057,4.39,{back:.26,thick:1.1,high:false,kind:'burst'});for(let i=0;i<14;i++)k.ring([.35+i*.045,0,0],.075,.008,iron,[0,Math.PI/2,0],16);turned([[3.24,.03],[3.24,.075],[3.36,.075],[3.37,.045],[3.44,.045],[3.45,.075],[3.56,.07],[3.56,.03]],iron,{n:22});for(let i=0;i<4;i++)turned([[-.17,0],[-.17,.036],[.05,.036],[.12,.027],[.24,0]],brass,{centre:[-.75,.05,.2+i*.078],n:12});box([-.75,-.02,.32],[.34,.04,.4],g)})
-    for(const s of [-1,1])loft([0,.014].map(d=>[[.62-d,.95,s*.18],[.45-d,.95,s*1.0],[.3-d,1.85,s*.95],[.47-d,1.85,s*.18]]),g);rings(k,H+.35,.55);return 1.15
+    const {at,box,bar,ring,tube}=k,{crisp,rivets}=p.kit,H=1.4,g=P('#59663f');cross(k,p,g,{x:2.1,z:1.9,y:.55,w:.26});for(const s of [-1,1]){tyres(p,g,[s*1.5],.45,.2,.85,{tread:'rib'});bar([s*1.5,.45,-.85],[s*1.5,.45,.85],.045,iron,.045,16);k.pad([s*1.5,.45,0],[.18,.14,.8],g,[],.03)};cheeks(k,p,g,H,{from:.64,z:.28,r:.5,long:.5})
+    box([-.35,.9,0],[1.2,.04,1.6],g);for(let i=0;i<9;i++)p.block([-.88+i*.13,.925,0],[.02,.01,1.54],g);for(const s of [-1,1])rivets([-.9,.9,s*.8],[.2,.9,s*.8],[0,0,s],.14,.01,iron);for(const z of [-.08,.08])tube([[2.25,.55,z],[3.0,.4,0]],[.038,.032],g,{n:12});ring([3.07,.39,0],.055,.016,iron,[Math.PI/2,0,0],22)
+    at([0,H,0],[0,0,.65],()=>{
+      piece(k,p,g,.057,4.39,{back:.26,thick:1.1,high:false,kind:'burst'})
+      k.slides(.7,()=>{for(let i=0;i<20;i++)ring([.35+i*.032,0,0],.072,.0075,iron,[0,Math.PI/2,0],16);crisp([[3.22,.03],[3.22,.075],[3.36,.075],[3.37,.045],[3.44,.045],[3.45,.075],[3.56,.07],[3.56,.03]],iron,{n:30});for(let i=0;i<6;i++){const a=i/6*Math.PI*2;for(const x of [3.29,3.5])p.kit.hex([x,Math.cos(a)*.072,Math.sin(a)*.072],[0,Math.cos(a),Math.sin(a)],.012,black,.002)}})
+      // Four rounds in their clip slide in from the left over a tray
+      for(let i=0;i<4;i++)at([-.95,.05,-.2-i*.078],[],()=>p.kit.cased(.057,.54,.64));k.pad([-.72,-.01,-.32],[.46,.035,.42],g,[],.01);for(const x of [-.86,-.62])p.block([x,.1,-.32],[.03,.012,.34],iron);k.pad([-.72,.14,0],[.5,.1,.2],g,[],.02)
+    })
+    for(const s of [-1,1]){armour(k,p,g,[[.62,.95,s*.18],[.45,.95,s*1.0],[.31,1.77,s*.95],[.33,1.85,s*.83],[.47,1.85,s*.18]]);bar([.42,1.45,s*.7],[.05,1.2,s*.32],.018,iron);bar([.52,1.05,s*.7],[.05,1.0,s*.32],.018,iron)}rings(k,H+.35,.55)
+    k.stays(()=>{for(let i=0;i<4;i++)at([-1.75,.045,1.3+i*.1],[],()=>p.kit.cased(.057,.54,.64));p.kit.crate([-1.45,0,-1.45],[.8,.22,.42],g)});return 1.15
   },
   'ru-grad':({k,p})=>{
-    const {at,box,bar,turned,loft,tube,ring}=k,{sheet,rivets,hex,crown,crisp,hand}=p.kit,g=P('#59663f')
+    const {at,box,bar,turned,loft,tube,ring}=k,{rivets,hex,crown,crisp,hand}=p.kit,g=P('#59663f')
     chassis(p,-3.7,3.5,.98,.45,iron)
     for(const s of [-1,1]){
       for(const x of [2.55,-1.25,-2.65])p.tyre([x,.6,s*1.02],.6,.36,g,x>0?{tread:'lug'}:{});
@@ -565,17 +620,18 @@ export const heavyGuns={
     return .75
   },
   'de-k5':({k,p})=>{
-    const {at,box,bar,loft,tube}=k,{rivets,hex,crown,crisp,hand,sheet,circle}=p.kit,g=grey,H=4.05,top=[[13,2.1],[9.2,2.4],[4,3.1],[1,H+.25],[-1,H+.25],[-3.4,3.1],[-9,2.7],[-13,2.4]]
+    const {at,bar,box,loft,tube}=k,{rivets,hex,crown,crisp,hand,sheet,circle}=p.kit,g=grey,H=4.0,X=-4.2,top=[[13,2.25],[10.4,2.25],[9.7,3.05],[-1.5,3.15],[-2.6,H+.28],[-5.6,H+.28],[-6.8,3.15],[-9.4,3.05],[-10.2,2.25],[-13,2.25]]
     track(k,p,-13.6,13.6,.72);bogie(k,p,g,-12.2,6,1.35,.72,.47);bogie(k,p,g,5.4,6,1.35,.72,.47)
-    // A long girder of riveted plates between two bogies carries the gun
+    // A deep girder of riveted plates between two bogies carries the gun, the trunnions lie behind its middle
     for(const s of [-1,1]){
-      wall(k,p,g,[[13,1.6],...top,[-13,1.6],[-6,1.35],[4.5,1.35]],s*1,.1,{xs:[-11,-9.3,-7.6,-5.9,-4.2,-2.4,2.4,4.2,5.9,7.6,9.3,11,12.2],low:1.5,top:along(top),lip:.26,step:.24,r:.024})
-      at([0,H,s*1.05],[0,-s*Math.PI/2,0],()=>{crisp([[0,.52],[.07,.52],[.07,.4],[.16,.36],[.16,.2],[.2,.18],[.2,0]],g,{n:40});crown(.07,.46,14,.03,iron)})
-      box([-8.6,2.62,s*1.42],[7,.05,.78],iron);p.railing(-11.9,-5.2,2.64,s*1.78,7,.95,.02);for(let i=0;i<7;i++)loft([[-.03],[.03]].map(([d])=>[[-11.8+i*1.05+d,2.58,s*1.06],[-11.8+i*1.05+d,2.58,s*1.78],[-11.8+i*1.05+d,2.5,s*1.78],[-11.8+i*1.05+d,2.2,s*1.06]]),g);for(let i=0;i<23;i++)p.block([-11.95+i*.3,2.65,s*1.42],[.03,.012,.74],g)
-      ladder(k,-4.7,.35,2.62,s*1.62,s);for(const x of [-3.0,3.4])k.pad([x,1.95,s*1.2],[.8,.55,.3],g,[],.04);hand([-1.9,2.7,s*1.35],.24,'z',{s,spokes:6});bar([-1.9,2.7,s*1.05],[-1.9,2.7,s*1.35],.03,iron)
+      wall(k,p,g,[[13,1.6],...top,[-13,1.6],[-5.3,1.6],[-4.5,1.05],[3.4,1.05],[4.2,1.6]],s*1,.1,{xs:[-11.6,-8.4,-7.2,-5.9,1.4,4.3,5.9,7.4,8.9,11.6],low:1.6,top:along(top),lip:.26,step:.24,r:.024});for(const x of [-3,-1.4,.0,2.6])p.block([x,2.05,s*1.08],[.05,1.9,.07],g)
+      at([X,H,s*1.05],[0,-s*Math.PI/2,0],()=>{crisp([[0,.52],[.07,.52],[.07,.4],[.16,.36],[.16,.2],[.2,.18],[.2,0]],g,{n:40});crown(.07,.46,14,.03,iron)})
+      // Walks at the back with their railings, ladders, boxes
+      box([-9.6,3.12,s*1.44],[6.2,.05,.8],iron);p.railing(-12.6,-6.6,3.14,s*1.8,7,.95,.02);for(let i=0;i<7;i++)loft([-.03,.03].map(d=>[[-12.5+i*.98+d,3.09,s*1.06],[-12.5+i*.98+d,3.09,s*1.8],[-12.5+i*.98+d,3.01,s*1.8],[-12.5+i*.98+d,2.6,s*1.06]]),g);for(let i=0;i<20;i++)p.block([-12.6+i*.31,3.15,s*1.44],[.03,.012,.76],g)
+      ladder(k,-6.2,.35,3.12,s*1.62,s);for(const x of [-1.8,3.0])k.pad([x,1.75,s*1.2],[.8,.55,.3],g,[],.04);hand([-7.2,3.75,s*1.3],.24,'z',{s,spokes:6});bar([-7.2,3.75,s*.9],[-7.2,3.75,s*1.3],.03,iron);k.pad([-7.2,3.5,s*.95],[.4,.75,.2],g,[],.04)
     }
-    for(const x of [12.7,-12.7])p.block([x,1.85,0],[.5,.6,2],g);for(const x of [9,5,-4,-8])p.block([x,1.95,0],[.4,.7,1.95],g);loft([[4.2,2.95],[9.2,2.32],[12.9,2.02]].map(([x,y])=>[[x,y,-.97],[x,y,.97],[x,y+.03,.97],[x,y+.03,-.97]]),g);loft([[-4.3,2.98],[-9,2.62],[-12.9,2.33]].map(([x,y])=>[[x,y,-.97],[x,y,.97],[x,y+.03,.97],[x,y+.03,-.97]]),g);for(const s of [-1,1])for(const x of [5.5,7.5,9.5,11.5])p.block([x,2.46-(x-9.2)*.1+(x<9.2?(9.2-x)*.05:0)+.02,s*.0],[.05,.04,1.8],g);buffers(k,p,12.95,1.85,.72,1,g);buffers(k,p,-12.95,1.85,.72,-1,g)
-    at([0,H,0],[0,0,.55],()=>{
+    for(const x of [12.7,-12.7])p.block([x,1.92,0],[.5,.62,2],g);for(const x of [9,5,1,-7.6])p.block([x,2.2,0],[.3,1.3,1.95],g);loft([[-1.4,3.05],[9.7,2.98]].map(([x,y])=>[[x,y,-.97],[x,y,.97],[x,y+.03,.97],[x,y+.03,-.97]]),g);for(const [x0,x1,y] of [[10.35,13,2.2],[-13,-10.2,2.2],[-13,-6.8,3.08]])p.block([(x0+x1)/2,y,0],[x1-x0,.04,1.94],g);for(let i=0;i<9;i++)p.block([-.8+i*1.25,3.1-i*.009,0],[.05,.04,1.8],g);for(const s of [-1,1])for(const x of [-12.6,-11])bar([x,2.2,s*.8],[x,3.08,s*.8],.05,g,.05,8);buffers(k,p,12.95,1.85,.72,1,g);buffers(k,p,-12.95,1.85,.72,-1,g)
+    at([X,H,0],[0,0,.5],()=>{
       const b=-4.2
       k.slides(1,()=>{
         p.barrel([[b,.52],[b+.2,.55],[b+1.2,.55],[b+1.2,.52],[b+4.5,.51],[b+4.5,.45],[b+6.4,.43],[b+6.4,.4],[b+9,.375],[b+9,.36],[b+15,.29],[b+15,.275],[b+21.1,.225],[b+21.1,.25],[b+21.5,.25],[b+21.54,.235]],.283,g,44,undefined,12)
@@ -586,9 +642,9 @@ export const heavyGuns={
         cyl(.72,s*.3,.17,-3,2.6);cyl(-.95,s*.28,.13,-2.4,1.8)}for(const x of [-1.8,.1,1.9]){k.pad([x,.62,0],[.2,.34,.95],g,[],.04)}
       bar([0,0,-1],[0,0,1],.2,steel,.2,22);const c=Array.from({length:40},(_,i)=>{const a=-2.8+i/39*1.2,f=1.9+(i%2?0:.04);return [Math.cos(a)*f,Math.sin(a)*f]});at([0,-.1,-.06],[],()=>sheet([...c,...circle(1.7,14,0,0,-2.8,-1.6).toReversed()],.12,iron))
     })
-    // Crane for the shells, with one on its trolley, and boxes with tools
-    tube([[-11.9,2.4,-.4],[-11.9,4.5,-.4],[-11.7,4.8,-.35],[-9.9,5.1,.1]],[.08,.07,.06,.045],g,{n:14,steps:3});bar([-11.9,3.7,-.4],[-10.7,4.95,-.1],.03,iron);bar([-9.95,5.08,.09],[-9.95,3.75,.09],.012,iron,.012,7);tube([[-9.95,3.75,.09],[-9.87,3.65,.09],[-9.95,3.55,.09],[-10.03,3.62,.09]],[.024,.024,.02,.012],iron,{n:8});hand([-11.9,3.3,-.7],.17,'z',{s:-1});bar([-11.9,3.3,-.4],[-11.9,3.3,-.7],.03,iron)
-    k.stays(()=>{for(const z of [-.45,.45]){at([-10.3,3.02,z],[],()=>p.kit.shell(.283,1.25));for(const x of [-10.1,-9.4])p.block([x,2.83,z],[.1,.12,.4],oak)}});return .2
+    // Crane for the shells, with two on their rests
+    tube([[-12.6,3.1,-.6],[-12.6,5.1,-.6],[-12.4,5.4,-.55],[-10.8,5.7,-.1]],[.08,.07,.06,.045],g,{n:14,steps:3});bar([-12.6,4.3,-.6],[-11.5,5.55,-.3],.03,iron);bar([-10.85,5.68,-.11],[-10.85,4.35,-.11],.012,iron,.012,7);tube([[-10.85,4.35,-.11],[-10.77,4.25,-.11],[-10.85,4.15,-.11],[-10.93,4.22,-.11]],[.024,.024,.02,.012],iron,{n:8});hand([-12.6,3.9,-.9],.17,'z',{s:-1});bar([-12.6,3.9,-.6],[-12.6,3.9,-.9],.03,iron)
+    k.stays(()=>{for(const z of [-.45,.45]){at([-11.6,3.38,z],[],()=>p.kit.shell(.283,1.25));for(const x of [-11.4,-10.7])p.block([x,3.17,z],[.1,.13,.4],oak)}});return .2
   },
   'de-dora':({k,p})=>{
     const {at,box,bar,loft,tube}=k,{rivets,hex,crown,crisp,sheet,circle}=p.kit,g=grey,H=7.9,top=[[20.5,2.5],[15,3.4],[8,3.4],[3,5.6],[1.8,H+.8],[-1.8,H+.8],[-4,5.6],[-8,4.4],[-20.5,4.4]];for(const s of [-1,1])track(k,p,-21,21,.72,s*2.4,1.2)
