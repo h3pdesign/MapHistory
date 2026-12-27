@@ -1,5 +1,6 @@
 import {saxon} from './saxonModels.js'
 import {augustus} from './augustus.js'
+import {saxonHouse} from './saxonHouses.js'
 
 // Dresden from the years after the Seven Years' War back to 1750, and on to the last year before the raids of 13 to 15 February
 // 1945; it opens around 1930. See src/rome3d.js and src/paris3d.js for what each entry means. The outlines and years come from
@@ -25,7 +26,7 @@ export const dresden3d={
   crossings:{'Augustus Bridge':(m,way,river,ground,year)=>augustus(m,way,river,ground,year,year<1850||year>=1910&&year<1925?'sandstone':'sooty')},
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,
-  houses:()=>({kind:'northern'}),clear:[],
+  houses:()=>({kind:'northern'}),house:saxonHouse,clear:[],
   // Oil lamps, then gas from 1828, then electric light in the main streets.
   hour:16.25,windows:.42,lamps:year=>year<1828?.45:year<1890?.8:1,
   known:[
