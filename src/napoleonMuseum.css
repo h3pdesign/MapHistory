@@ -27,6 +27,21 @@
 @media(hover:hover){.nmLedge button:hover img{transform:translateY(-3px)}}
 .nmLedge span{display:grid;place-items:center;height:46px;padding-top:9px;font:normal 15px/1.1 var(--serif);text-align:center}
 
+/* The battles of a war as a line of dots, light for the Allies and gold for Napoleon */
+.nmCourse{max-width:1180px;padding:18px 24px 30px;margin:auto;color:inherit}
+.nmCourse ol{display:flex;margin:0;padding:0 0 6px;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.nmCourse li{flex:1 0 86px;position:relative;text-align:center}
+.nmCourse li:before{content:"";position:absolute;left:0;right:0;top:6px;border-top:2px solid;opacity:.35}
+.nmCourse li:first-child:before{left:50%}.nmCourse li:last-child:before{right:50%}
+.nmCourse a{position:relative;display:block;padding:22px 3px 6px;color:inherit;font-size:13px;font-weight:570;text-decoration:none}
+.nmCourse a:hover{text-decoration:underline}
+.nmCourse small{display:block;font-size:12px;font-weight:400;opacity:.8}
+.nmCourse a:before,.nmCourse p span:before{content:"";box-sizing:border-box;width:14px;height:14px;border:2px solid #26241f;border-radius:50%;background:#fff}
+.nmCourse a:before{position:absolute;left:calc(50% - 7px);top:0}
+.nmCourse .his a:before,.nmCourse span.his:before{background:#d9a93a}
+.nmCourse p{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0!important;font-size:12.5px!important}
+.nmCourse p span{display:inline-flex;align-items:center;gap:6px}
+
 /* Gilded frames. --ratio is width by height of the picture, and all paintings get about the same area. */
 .nmFrame{box-sizing:border-box;padding:11px;background:var(--gilt);box-shadow:0 10px 18px -5px #0009,0 1px 2px #0007,inset 0 0 0 1px #5e3f0c80,inset 0 0 0 9px #7b551a40;line-height:0}
 .nmFrame img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #3b270a,0 0 6px #000b}
