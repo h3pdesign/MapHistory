@@ -9,7 +9,7 @@ import {moreOnMusicians} from './details.js'
 import {ateliers} from './ateliers/index.js'
 import {paintersAtWork} from './paintersAtWork.js'
 import {personPage} from './personPage.js'
-import {exhibit,hall,hallPlan} from './museum.js'
+import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {pictureZoom} from './pictureZoom.js'
 import {trueSize} from './trueSize.js'
 import recordings from './pieces.json'
@@ -170,7 +170,7 @@ export function createArt(leave){
         for(const i of room.items)i.section=el
         return {...room,el}
       })
-      wall.replaceChildren(...mode==='musician'?[]:[painters.el],...shown.map(room=>room.el))
+      wall.replaceChildren(museumNav('art'),...mode==='musician'?[]:[painters.el],...shown.map(room=>room.el))
       painters.el.classList.toggle('all',mode==='atelier')
       if(mode!=='musician')painters.render()
       wall.scrollTop=0

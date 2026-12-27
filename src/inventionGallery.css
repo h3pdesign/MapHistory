@@ -1,14 +1,13 @@
 #atlas .inventionGallery[open]{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
 #atlas .inventionGallery [hidden]{display:none}
-#atlas .inventionGallery>header{flex:none;z-index:auto;gap:10px;height:auto;padding:10px 18px!important;border:0}
+#atlas .inventionGallery>header{flex:none;z-index:auto;height:var(--head);border-bottom:1px solid var(--line)}
 #atlas .galleryWall .hall{padding:0;border:0}
 .inventionGallery>header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .inventionGallery>header>span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #atlas .inventionGallery [data-all]{padding:0 12px 0 9px;gap:7px;background:var(--tint);color:var(--accent)}
 .campaigns.galleryTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.near .galleryTabs{display:none}
 #atlas .galleryTabs button{flex:none}
-.galleryTools{flex:none;display:flex;align-items:center;gap:10px;padding:0 18px 10px}
+.galleryTools{flex:none;display:flex;align-items:center;gap:10px;padding:10px 18px}
 .galleryTools input{flex:0 1 280px;min-width:130px;height:36px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--surface)}
 #atlas .galleryTools .campaigns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 #atlas .galleryTools .campaigns button{flex:none}
@@ -34,21 +33,8 @@
 .turns .exhibitThing{width:100%;height:auto;object-fit:contain;margin-bottom:-4px}
 .turns .exhibitLabel small:last-child{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;color:#17614f;font-weight:600}
 .turns .exhibitLabel small svg{width:14px;height:14px}
-/* The cabinet: a chest with a drawer for each period, a brass holder on each front. */
-.cabinet{margin:0 max(30px,50% - 610px) 0;padding:12px;background:linear-gradient(#0000,#0003),#59402b;border-radius:4px 4px 0 0;box-shadow:0 14px 20px #0006,inset 0 2px #ffffff2b}
-.cabinet details+details{margin-top:8px}
-.cabinet summary{display:grid;place-items:center;height:58px;list-style:none;cursor:pointer;border-radius:2px;background:linear-gradient(#fff1,#0002),#6d5037;box-shadow:inset 0 0 0 1px #0005,inset 0 2px 1px #ffffff26}
-.cabinet summary::-webkit-details-marker{display:none}
-.cabinet summary:hover{background:linear-gradient(#fff2,#0001),#775840}
-.cabinet summary:focus-visible{outline:2px solid #fff3d8;outline-offset:2px}
-.cabinet summary>span{display:flex;align-items:baseline;gap:10px;padding:5px 14px 6px;background:#f8f5ee;border:3px solid #b58f45;border-radius:3px;color:#22201c;box-shadow:0 1px 3px #0007}
-.cabinet summary strong{font-size:13px;font-weight:640;font-variant-numeric:tabular-nums}
-.cabinet summary small{font-size:12px;color:#5a544a}
-.cabinet details>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;padding:16px 14px 18px;background:linear-gradient(#0008,#0000 16px),#2f3f39;border-radius:0 0 3px 3px}
 #atlas .cabinet .exhibit{justify-content:start;gap:0;background:light-dark(#f8f5ee,#d9d5ca);box-shadow:0 2px 5px #0007;content-visibility:auto;contain-intrinsic-size:auto 186px}
-.cabinet .exhibit::before{display:none}
 .cabinet .framed{width:100%;height:auto;aspect-ratio:8/5;box-sizing:border-box;padding:8px;border:0;box-shadow:none}
-.cabinet .exhibitLabel{width:100%;max-width:none;background:none;box-shadow:none}
 #atlas .inventionGallery.near .galleryOne{flex:1}
 #atlas :is(.inventionGallery,.galleryOne):focus{outline:none}
 #atlas .galleryOne{flex:1;margin:0;padding:8px 18px 20px}
@@ -78,7 +64,8 @@
 #atlas .exhibited>section{max-width:none;margin:0;padding:30px 34px 34px;overflow:auto;overscroll-behavior:contain}
 #atlas .exhibited>section>h2{font:normal 32px/1.12 var(--serif);letter-spacing:-.5px;text-wrap:balance}
 #atlas .exhibited>section>p{font-size:15px;line-height:1.62}
-#atlas .exhibited .modelNote{margin:2px 0 12px;font-weight:450;line-height:1.45;color:var(--muted)}
+#atlas .exhibited .battleLinks{flex-wrap:wrap}
+#atlas .exhibited .modelNote{flex:1 1 100%;margin:2px 0 12px;font-weight:450;line-height:1.45;color:var(--muted)}
 .onShow{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0;min-height:0;overflow:auto;padding:24px;background:radial-gradient(ellipse 60% 55% at 50% 42%,#fff3d84d,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 12%),var(--paint) 60%,color-mix(in oklab,var(--paint),#000 24%))}
 .onShow .framed{--grow:1.75;flex:none;padding:22px;border-width:11px}
 .onShow .framed.screen{padding:0}
@@ -106,12 +93,16 @@
 }
 @media(max-width:650px){
   #atlas .inventionGallery[open]{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
-  .galleryTools{padding:0 12px 8px}
+  .galleryTools{padding:8px 12px}
   .galleryTools input{flex:0 0 118px;min-width:0;font-size:16px}
   .galleryTools:not(:has(.campaigns:not([hidden]))) input{flex:1}
   #atlas .galleryTools .campaigns button{min-height:34px}
   #atlas .inventionGallery>header{padding:8px 12px!important}
   .inventionGallery>header>span{display:none}
+  .inventionGallery [data-close]{margin-left:auto}
+  .galleryTools{flex-wrap:wrap;gap:8px}
+  .galleryTools .galleryTabs{flex:0 0 100%}
+  #atlas .galleryTools .galleryTabs~.campaigns{flex:1 1 0;min-width:0}
   .near>header>span{display:block}
   .galleryTabs{flex:1}
   .galleryWall .framed{--grow:.56;padding:7px;border-width:5px}
@@ -121,8 +112,6 @@
   .galleryWall .hallWall .exhibit{width:calc(50% - 6px)}
   .galleryWall .hallFloor{--row:310px}
   .hall .hallFloor .turns{width:50%}
-  .cabinet{margin-inline:10px;padding:8px}
-  .cabinet details>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px 8px}
   .inventionGallery footer{padding-inline:12px}
   #atlas .inventionGallery footer button{padding:0 9px}
   #atlas .placeBody.galleryOne section:has(>.inventionDrawing){display:grid;grid-template-columns:minmax(0,1fr)}

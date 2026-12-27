@@ -94,6 +94,22 @@
 1958|Keeling measures the air on Mauna Loa|The curve rises, year after year.|Die Kurve steigt, Jahr für Jahr.
 1985|The ozone hole|People do change the air, and they can stop.|Menschen verändern die Luft, und sie können aufhören.
 1999|420,000 years of air in the ice|Never in all this time was there so much of the gas.|In all dieser Zeit gab es nie so viel von dem Gas.
+= computer|technology|From the bead to the chip|Von der Kugel zum Chip|People wanted to calculate without tiring. The machine that came of it can do far more.|Menschen wollten rechnen, ohne müde zu werden. Die Maschine, die daraus wurde, kann weit mehr.
+-300|The counting board of Salamis|Pebbles on lines: the place decides what they are worth.|Kiesel auf Linien: Der Platz entscheidet, was sie wert sind.
+1592|Cheng Dawei teaches the abacus|The pebbles become beads, and every merchant can use them.|Aus Kieseln werden Kugeln, und jeder Kaufmann kann damit umgehen.
+1642|Pascal's calculating machine|For the first time a machine carries the tens by itself.|Zum ersten Mal überträgt eine Maschine den Zehner von selbst.
+1837|Babbage's Analytical Engine|A plan for a machine that follows orders on cards.|Der Plan einer Maschine, die Befehlen auf Karten folgt.
+1843|Lovelace's notes on the Analytical Engine|Ada Lovelace sees that it could work with more than numbers.|Ada Lovelace erkennt, dass sie mit mehr als Zahlen arbeiten könnte.
+1889|Punched card tabulator|Cards count a whole nation.|Karten zählen ein ganzes Volk.
+1936|Turing's paper on computable numbers|One machine can take the place of all others.|Eine Maschine kann alle anderen ersetzen.
+1941|Zuse Z3|In a Berlin flat a free programmable calculator starts to work.|In einer Berliner Wohnung läuft ein frei programmierbarer Rechner.
+1943|Colossus|Valves are faster than relays, but nobody may know of it.|Röhren sind schneller als Relais, doch niemand darf davon wissen.
+1946|ENIAC|A hall full of valves adds 5,000 times a second.|Ein Saal voller Röhren addiert 5.000-mal in der Sekunde.
+1947|Transistor|A crumb of germanium does the work of a valve.|Ein Krümel Germanium leistet die Arbeit einer Röhre.
+1948|The Manchester Baby runs a program from memory|The program moves into the memory.|Das Programm zieht in den Speicher.
+1958|Integrated circuit|Many parts become one piece.|Aus vielen Teilen wird ein Stück.
+1969|The Apollo Guidance Computer lands on the Moon|The first landing on another world hangs on a small computer.|Die erste Landung auf einer anderen Welt hängt an einem kleinen Computer.
+1971|Microprocessor|A whole processor fits on a fingernail.|Ein ganzer Prozessor passt auf einen Fingernagel.
 = atom|physics|Into the atom|Hinein ins Atom|From molecules that nobody could see to atoms that can be moved one by one.|Von Molekülen, die niemand sehen konnte, zu Atomen, die man einzeln verschiebt.
 1859|Maxwell finds a law in the crowd of molecules|Molecules are calculated before anyone can prove them.|Moleküle werden berechnet, bevor sie jemand beweisen kann.
 1896|Becquerel detects radioactivity|Uranium sends out rays by itself.|Uran sendet von selbst Strahlen aus.

@@ -3,6 +3,7 @@ InvAbington -70.945 42.105 Abington
 InvAccrington -2.359 53.754 Accrington
 InvAkron -81.519 41.081 Akron
 InvAlbany -73.756 42.653 Albany
+InvAlbuquerque -106.650 35.084 Albuquerque
 InvAmes -93.620 42.035 Ames
 InvAmherst -72.518 42.373 Amherst
 InvAmplepuis 4.330 45.970 Amplepuis
@@ -202,6 +203,7 @@ InvKonigswinter 7.190 50.680 Königswinter
 InvKoprivnice 18.145 49.599 Kopřivnice~Nesselsdorf
 InvKoriyama 140.383 37.400 Koriyama
 InvKrakow 19.937 50.061 Kraków~Krakau
+InvKyiv 30.523 50.450 Kyiv~Kiew
 InvLaChauxDeFonds 6.826 47.103 La Chaux-de-Fonds
 InvLaPlata -57.954 -34.921 La Plata
 InvLacockAbbey -2.120 51.410 Lacock Abbey
@@ -237,6 +239,7 @@ InvManchester -2.237 53.481 Manchester
 InvMannheim 8.467 49.489 Mannheim
 InvMarburg 8.771 50.809 Marburg
 InvMassy 2.283 48.727 Massy
+InvMaynard -71.449 42.433 Maynard
 InvMeissen 13.474 51.162 Meissen
 InvMelbourne 144.963 -37.814 Melbourne
 InvMemphis -90.049 35.150 Memphis
@@ -308,6 +311,7 @@ InvPontedera 10.631 43.661 Pontedera
 InvPortland -122.676 45.523 Portland
 InvPortsmouth -1.091 50.799 Portsmouth
 InvPotsdam 13.066 52.399 Potsdam
+InvPoughkeepsie -73.922 41.700 Poughkeepsie
 InvPouillyLeFort 2.610 48.560 Pouilly-le-Fort
 InvPrague 14.421 50.088 Prague~Prag
 InvPreston -2.705 53.763 Preston
@@ -331,6 +335,7 @@ InvRuschlikon 8.551 47.307 Rüschlikon
 InvSaintDenis 2.354 48.936 Saint-Denis
 InvSaintPaul -93.093 44.944 Saint Paul
 InvSaintPetersburg 30.314 59.939 Saint Petersburg~Sankt Petersburg
+InvSalamis 23.495 37.957 Salamis
 InvSalta 47.067 42.400 Salta, Dagestan
 InvSanDiego -117.165 32.716 San Diego
 InvSanFrancisco -122.419 37.775 San Francisco
@@ -355,6 +360,7 @@ InvStGallen 9.377 47.423 St. Gallen
 InvStGeorgen 8.331 48.126 St. Georgen
 InvStLouis -90.198 38.627 St. Louis
 InvStLouisN -90.199 38.627 St Louis~St. Louis
+InvStPetersburg 30.315 59.939 St Petersburg~Sankt Petersburg
 InvStaines -0.511 51.434 Staines
 InvStamford -73.539 41.053 Stamford
 InvStanwellPark 150.990 -34.230 Stanwell Park
@@ -373,6 +379,7 @@ InvStuttgart 9.177 48.782 Stuttgart
 InvSuhl 10.694 50.609 Suhl
 InvSunderland -1.382 54.905 Sunderland
 InvSwansea -3.943 51.621 Swansea
+InvSydney 151.209 -33.868 Sydney
 InvSyracuse -76.147 43.048 Syracuse
 InvTeddington -0.333 51.424 Teddington
 InvTerni 12.643 42.563 Terni
@@ -420,6 +427,7 @@ InvWorcester -71.802 42.263 Worcester
 InvWorsley -2.385 53.500 Worsley
 InvWuppertal 7.130 51.260 Wuppertal
 InvWutongqiao 103.815 29.407 Wutongqiao, Sichuan
+InvXiuning 118.189 29.789 Xiuning
 InvYonkers -73.898 40.930 Yonkers
 InvYpsilanti -83.613 42.241 Ypsilanti
 InvZabrze 18.786 50.325 Zabrze~Zabrze (Hindenburg)
