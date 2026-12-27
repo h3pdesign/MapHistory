@@ -60,7 +60,16 @@
 @melpomene https://www.navypedia.org/ships/france/fr_dd_la_melpomene.htm Navypedia, La Melpomène class
 @fantasque https://naval-encyclopedia.com/ww2/france/le-fantasque-class-destroyer.php Naval Encyclopedia, Le Fantasque class
 @adroit https://naval-encyclopedia.com/ww2/france/ladroit-class-destroyers.php Naval Encyclopedia, L’Adroit class
-@mogador http://www.maritimequest.com/warship_directory/france/destroyers/class_overviews/mogador_class_destroyers_class_overview.htm MaritimeQuest, Mogador class
+@mogador https://www.maritimequest.com/warship_directory/france/destroyers/class_overviews/mogador_class_destroyers_class_overview.htm MaritimeQuest, Mogador class
+@brumaire https://www.navypedia.org/ships/france/fr_ss_brumaire.htm Navypedia, Brumaire class
+@mariotte https://www.navypedia.org/ships/france/fr_ss_mariotte.htm Navypedia, Mariotte
+@requin https://www.navypedia.org/ships/france/fr_ss_requin.htm Navypedia, Requin class
+@circe https://www.navypedia.org/ships/france/fr_ss_circe.htm Navypedia, Circé class
+@argonaute https://www.navypedia.org/ships/france/fr_ss_argonaute.htm Navypedia, Argonaute class
+@diane https://www.navypedia.org/ships/france/fr_ss_diane2.htm Navypedia, Diane class
+@minerve https://www.navypedia.org/ships/france/fr_ss_minerve.htm Navypedia, Minerve class
+@redoutable https://www.navypedia.org/ships/france/fr_ss_redoutable.htm Navypedia, Redoutable class
+@rubis https://www.navypedia.org/ships/france/fr_ss_saphir.htm Navypedia, Saphir class
 @pisa https://www.navypedia.org/ships/italy/it_cr_pisa.htm Navypedia, Pisa class
 @sangiorgio https://www.navypedia.org/ships/italy/it_cr_san_giorgio.htm Navypedia, San Giorgio class
 @garibaldi https://www.navypedia.org/ships/italy/it_cr_giuseppe_garibaldi.htm Navypedia, Giuseppe Garibaldi class
@@ -80,6 +89,25 @@
 @aosta https://www.navypedia.org/ships/italy/it_cr_duca_daosta.htm Navypedia, Duca d’Aosta class
 @abruzzi https://www.navypedia.org/ships/italy/it_cr_abruzzi.htm Navypedia, Duca degli Abruzzi class
 @regolo https://www.navypedia.org/ships/italy/it_cr_regolo.htm Navypedia, Capitani Romani class
+@f1 https://www.navypedia.org/ships/italy/it_ss_f.htm Navypedia, F class
+@balilla https://www.navypedia.org/ships/italy/it_ss_balilla.htm Navypedia, Balilla class
+@archimede https://www.navypedia.org/ships/italy/it_ss_archimede.htm Navypedia, Archimede class
+@sirena https://www.navypedia.org/ships/italy/it_ss_sirena.htm Navypedia, Sirena class
+@perla https://www.navypedia.org/ships/italy/it_ss_perla.htm Navypedia, Perla class
+@marcello https://www.navypedia.org/ships/italy/it_ss_marcello.htm Navypedia, Marcello class
+@brin https://www.navypedia.org/ships/italy/it_ss_brin.htm Navypedia, Brin class
+@foca https://www.navypedia.org/ships/italy/it_ss_foca.htm Navypedia, Foca class
+@liuzzi https://www.navypedia.org/ships/italy/it_ss_liuzzi.htm Navypedia, Liuzzi class
+@cagni https://www.navypedia.org/ships/italy/it_ss_cagni.htm Navypedia, Ammiraglio Cagni class
+@cb https://www.navypedia.org/ships/italy/it_ss_cb.htm Navypedia, CB type
+@calvi https://naval-encyclopedia.com/ww2/italy/calvi-class-submarine.php Naval Encyclopedia, Calvi class
+@marconi https://www.maritimequest.com/warship_directory/italy/pages/submarines/class_overviews/marconi_class_overview.htm MaritimeQuest, Marconi class
+@adua https://navypedia.org/ships/italy/it_ss_adua.htm Navypedia, Adua class
+@acciaio https://navypedia.org/ships/italy/it_ss_acciaio.htm Navypedia, Acciaio class
+@slc https://www.historynet.com/siluro-a-lenta-corsa.htm HistoryNet, Siluro a Lenta Corsa
+@masold https://naval-encyclopedia.com/ww1/italy/motoscafo-armato-silurante.php Naval Encyclopedia, MAS boats of the First World War
+@mas526 https://navypedia.org/ships/italy/it_cf_mas526.htm Navypedia, MAS 526 class
+@ms11 https://navypedia.org/ships/italy/it_cf_ms11.htm Navypedia, MS boats
 @indomito https://www.navypedia.org/ships/italy/it_dd_indomito.htm Navypedia, Indomito class
 @pilo https://www.navypedia.org/ships/italy/it_dd_pilo.htm Navypedia, Rosolino Pilo class
 @lamasa https://www.navypedia.org/ships/italy/it_dd_la_masa.htm Navypedia, La Masa class
@@ -139,6 +167,15 @@
 % naples | Naples | Neapel
 % riva | Riva Trigoso, Cantieri del Tirreno | Riva Trigoso, Cantieri del Tirreno
 % yarrow | Glasgow, Yarrow | Glasgow, Yarrow
+% tosi | Taranto, Tosi | Tarent, Tosi
+% monfalcone | Monfalcone, CRDA | Monfalcone, CRDA
+% fiat | La Spezia, Fiat-San Giorgio | La Spezia, Fiat-San Giorgio
+% caproni | Milan, Caproni | Mailand, Caproni
+% baglietto | Varazze, Baglietto | Varazze, Baglietto
+% celli | Venice, Celli | Venedig, Celli
+% picchiotti | Limite sull’Arno, Picchiotti | Limite sull’Arno, Picchiotti
+% svan | Venice, SVAN | Venedig, SVAN
+% naval | La Spezia, San Bartolomeo torpedo works | La Spezia, Torpedowerkstatt San Bartolomeo
 
 + hulk | Turned into a hulk | Zum Hulk gemacht
 + train | Turned into a training ship | Zum Schulschiff umgebaut
@@ -155,6 +192,17 @@
 + romania | Sold to Romania | An Rumänien verkauft
 + dakar | Badly damaged by warships off Dakar | Vor Dakar durch Kriegsschiffe schwer beschädigt
 + inport | Blown up in harbour | Im Hafen gesprengt
++ shown | On display in the Vittoriale at Gardone | Im Vittoriale in Gardone ausgestellt
++ netted | Caught in the nets of the Dardanelles and lost | In den Netzen der Dardanellen gefangen und verloren
++ austria | Caught in the nets of Pola, taken over by Austria-Hungary as U 14 | In den Netzen von Pola gefangen, als U 14 von Österreich-Ungarn übernommen
++ home | Returned to France | An Frankreich zurückgegeben
++ japan | Taken over by Japan | Von Japan übernommen
++ missing | Missing with all hands | Mit der ganzen Besatzung vermisst
++ finland | Handed over to Finland | An Finnland übergeben
++ nats | Handed over to Franco’s navy | An die Marine Francos übergeben
++ error | Sunk by mistake by an American aircraft | Irrtümlich durch ein amerikanisches Flugzeug versenkt
++ raf | Sunk by mistake by a British aircraft | Irrtümlich durch ein britisches Flugzeug versenkt
++ ivory | Damaged by a British sloop and scuttled at Libreville | Von einer britischen Sloop beschädigt und in Libreville selbst versenkt
 + emden | Sunk by the cruiser Emden | Durch den Kreuzer Emden versenkt
 + ashore | Run aground | Auf Grund gelaufen
 
@@ -637,6 +685,138 @@ Baliste | dunkirk | 1937-03-17 | 1938-05 | scut 1942-11-27
 Branlebas | havre | 1937-04-12 | 1938-03 | seized 1940-07-03, storm 1940-12-14
 Bouclier | trait | 1937-08-09 | 1938-08 | seized 1940-07-03, sold 1950-08
 
+= submarine | brumaire | Submarine, Brumaire class | U-Boot, Brumaire-Klasse | 52.1 x 5.1 | 29 | brumaire
+rig Diesel and electric, 13 knots, 8.8 under water | Diesel und Elektromotoren, 13 Knoten, getaucht 8,8
+arms 7x45cm tt
+? Boats after the design of Laubeuf with some torpedoes outside the hull. The Curie tried to slip into the harbour of Pola in December 1914, hung in the nets and became the Austrian U 14 under Georg von Trapp. The Joule struck a mine in the Dardanelles. The Foucault was the first submarine ever sunk by aircraft. | Boote nach dem Entwurf von Laubeuf mit einem Teil der Torpedos außen am Rumpf. Die Curie wollte im Dezember 1914 in den Hafen von Pola schleichen, hing in den Netzen fest und wurde unter Georg von Trapp zum österreichischen U 14. Die Joule lief in den Dardanellen auf eine Mine. Die Foucault war das erste U-Boot, das Flugzeuge versenkten.
+Brumaire | cherbourg | 1911-04-29 | 1913 | struck 1930
+Bernoulli | toulon | 1911-06-01 | 1913 | mine 1918-02-13
+Faraday | rochefort | 1911-06-27 | 1913 | struck 1921
+Frimaire | cherbourg | 1911-08-26 | 1913 | struck 1923
+Joule | toulon | 1911-09-07 | 1913 | mine 1915-05-01
+Volta | rochefort | 1911-09-23 | 1913 | struck 1922-10
+Nivôse | cherbourg | 1912-01-06 | 1913 | struck 1921
+Montgolfier | rochefort | 1912-04-18 | 1914 | struck 1921
+Newton | rochefort | 1912-05-20 | 1914 | struck 1925-12
+Coulomb | toulon | 1912-06-13 | 1914 | struck 1919
+Foucault | cherbourg | 1912-06-15 | 1914 | air 1916-09-15
+Arago | toulon | 1912-06-29 | 1914 | struck 1921
+Curie | toulon | 1912-07-18 | 1914 | austria 1914-12-20, home 1919-07, struck 1928-03
+Euler | cherbourg | 1912-10-12 | 1914 | struck 1923
+Le Verrier | toulon | 1912-10-31 | 1914 | struck 1925
+Franklin | cherbourg | 1913-03-22 | 1914 | struck 1922
+
+= submarine | mariotte | Submarine | U-Boot | 64.7 x 4.3 | 29 | mariotte
+rig Diesel and electric, 14.3 knots, 11.7 under water | Diesel und Elektromotoren, 14,3 Knoten, getaucht 11,7
+arms 6x45cm tt
+? A single boat, fast under water, whose high forecastle earned her the name of toothbrush. On 26 July 1915 she tried to break through the Dardanelles into the Sea of Marmara and was caught in the nets off Çanakkale. Turkish guns opened fire, and the crew gave up. | Ein Einzelboot, unter Wasser schnell, dessen hohes Vorschiff ihm den Namen Zahnbürste eintrug. Am 26. Juli 1915 wollte es durch die Dardanellen ins Marmarameer durchbrechen und verfing sich vor Çanakkale in den Netzen. Türkische Geschütze eröffneten das Feuer, die Besatzung gab auf.
+Mariotte | cherbourg | 1911-02-02 | 1913-01 | netted 1915-07
+
+= submarine | requin26 | Submarine, Requin class | U-Boot, Requin-Klasse | 78.3 x 6.8 | 51 | requin
+rig Diesel and electric, 15 knots, 9 under water | Diesel und Elektromotoren, 15 Knoten, getaucht 9
+arms 1x10cm s; 10x55cm tt
+? The first large boats France built after the war, made to guard the colonies. The Narval was the first to answer de Gaulle’s call in June 1940 and was lost off Tunisia that December. | Die ersten großen Boote Frankreichs nach dem Krieg, gebaut zum Schutz der Kolonien. Die Narval folgte im Juni 1940 als erste dem Aufruf de Gaulles und ging im Dezember vor Tunesien verloren.
+Requin | cherbourg | 1924-07-19 | 1926-05 | took 1942-12-08
+Souffleur | cherbourg | 1924-10-01 | 1926-08 | sub 1941-06-25
+Marsouin | brest | 1924-12-27 | 1927-09 | scrap 1946-02
+Dauphin | toulon | 1925-04-02 | 1927-11 | took 1942-12-08
+Narval | cherbourg | 1925-05-09 | 1926-07 | free 1940-06, mine 1940-12
+Morse | cherbourg | 1925-11-11 | 1928-02 | mine 1940-06-16
+Phoque | brest | 1926-03-16 | 1928-05 | took 1942-12-08, air 1943-02-28
+Espadon | toulon | 1926-05-28 | 1927-12 | took 1942-12-08
+Caïman | cherbourg | 1927-03-03 | 1927-12 | scut 1942-11-27, again 1944-03-11
+
+= submarine | circe29 | Submarine, Circé class | U-Boot, Circé-Klasse | 62.5 x 6.2 | 41 | circe
+rig Diesel and electric, 14 knots, 7.5 under water | Diesel und Elektromotoren, 14 Knoten, getaucht 7,5
+arms 1x7.5cm s; 7x55cm tt
+? Coastal boats by Schneider. The Doris was torpedoed by U 9 off the Dutch coast on the eve of the German attack in the west, with 45 dead. | Küstenboote von Schneider. Die Doris wurde am Vorabend des deutschen Angriffs im Westen vor der niederländischen Küste von U 9 torpediert, 45 Mann starben.
+Circé | chalon | 1925-10-29 | 1929-06 | took 1942-12-08, scut 1943-05-06
+Calypso | chalon | 1926-01-15 | 1929-06 | took 1942-12-08, air 1943-01-30
+Thétis | chalon | 1927-06-30 | 1929-06 | scut 1942-11-27
+Doris | chalon | 1927-11-25 | 1930 | sub 1940-05-09
+
+= submarine | circe29 | Submarine, Argonaute class | U-Boot, Argonaute-Klasse | 63.4 x 6.4 | 41 | argonaute
+rig Diesel and electric, 14 knots, 9 under water | Diesel und Elektromotoren, 14 Knoten, getaucht 9
+arms 1x7.5cm s; 6x55cm tt; 2x40cm tt
+? A better Circé. The Argonaute was sunk by British destroyers when the Allies landed at Oran, the others later sailed with them. The model is that of the Circé in the length of the class. | Eine verbesserte Circé. Die Argonaute versenkten britische Zerstörer bei der alliierten Landung in Oran, die anderen fuhren später auf alliierter Seite. Das Modell ist das der Circé in der Länge der Klasse.
+Argonaute | chalon | 1929-05-23 | 1932-06 | ship 1942-11-08
+Aréthuse | chalon | 1929-08-08 | 1933-07 | sold 1946-03
+Atalante | chalon | 1930-08-05 | 1934-09 | sold 1946-03
+La Vestale | chalon | 1932-05-25 | 1934-08 | sold 1946-08
+La Sultane | chalon | 1932-08-05 | 1935-05 | sold 1946-12
+
+= submarine | circe29 | Submarine, Diane class | U-Boot, Diane-Klasse | 64.4 x 6.2 | 41 | diane
+rig Diesel and electric, 14 knots, 9 under water | Diesel und Elektromotoren, 14 Knoten, getaucht 9
+arms 1x7.5cm s; 6x55cm tt; 2x40cm tt
+? Nine boats by Normand and Worms. Five were lost off Morocco and Algeria in November 1942, three of them at Casablanca at their moorings under the guns and aircraft of the American fleet. The Orphée then landed agents on the coast of southern France. | Neun Boote von Normand und Worms. Fünf gingen im November 1942 vor Marokko und Algerien verloren, drei davon in Casablanca am Liegeplatz unter dem Feuer und den Flugzeugen der amerikanischen Flotte. Die Orphée setzte danach Agenten an der südfranzösischen Küste ab.
+Diane | havre | 1930-05-13 | 1932-09 | scut 1942-11-09
+Antiope | trait | 1930-08-19 | 1932-10 | sold 1946-04
+Méduse | havre | 1930-08-26 | 1932-09 | beach 1942-11-10
+Amphitrite | havre | 1930-12-20 | 1933-06 | both 1942-11-08
+Orphée | havre | 1931-11-10 | 1933-06 | sold 1946-04
+Amazone | trait | 1931-12-28 | 1933-10 | sold 1946-04
+La Sibylle | trait | 1932-01-28 | 1934-12 | missing 1942-11
+Oréade | trait | 1932-05-23 | 1933-12 | both 1942-11-08
+La Psyché | havre | 1932-08-04 | 1933-12 | both 1942-11-08
+
+= submarine | minerve36 | Submarine, Minerve class | U-Boot, Minerve-Klasse | 68.1 x 5.6 | 42 | minerve
+rig Diesel and electric, 14.5 knots, 9 under water | Diesel und Elektromotoren, 14,5 Knoten, getaucht 9
+arms 1x7.5cm s; 6x55cm tt; 3x40cm tt
+? The last medium boats, drawn by the navy itself. The Minerve and the Junon joined the Free French and landed agents in Norway. The Iris escaped from Toulon in November 1942 and was interned at Barcelona. | Die letzten mittleren Boote, von der Marine selbst entworfen. Die Minerve und die Junon stießen zu den Freien Franzosen und setzten Agenten in Norwegen ab. Die Iris entkam im November 1942 aus Toulon und wurde in Barcelona interniert.
+Iris | nantes | 1934-09-23 | 1936-09 | intern 1942-12, home 1945-05, sold 1950-02
+Minerve | cherbourg | 1934-10-23 | 1936-09 | free 1940-06, wreck 1945-09-19
+Vénus | trait | 1935-04-06 | 1936-11 | scut 1942-11-27
+Junon | havre | 1935-09-15 | 1937-09 | free 1940-06, sold 1954-12
+Pallas | havre | 1938-08-25 | 1939 | scut 1942-11-09
+Cérès | trait | 1938-12-09 | 1939 | scut 1942-11-09
+
+= submarine | rubis | Minelaying submarine, Saphir class | Minen-U-Boot, Saphir-Klasse | 65.9 x 7.2 | 42 | rubis
+rig Diesel and electric, 12 knots, 9 under water | Diesel und Elektromotoren, 12 Knoten, getaucht 9
+arms 1x7.5cm s; 3x55cm tt; 2x40cm tt; ~32 mines
+? Their 32 mines stood in wells in the outer hull. The Rubis laid more than 600 off Norway and France, first under Georges Cabanier, and became the most successful boat of the Free French. The Perle was sunk in the Atlantic by an Allied aircraft that took her for a German boat. | Ihre 32 Minen standen in Schächten in der Außenhülle. Die Rubis legte vor Norwegen und Frankreich mehr als 600, zuerst unter Georges Cabanier, und wurde das erfolgreichste Boot der Freien Franzosen. Die Perle versenkte im Atlantik ein alliiertes Flugzeug, das sie für ein deutsches Boot hielt.
+Saphir | toulon | 1928-12-20 | 1930-09 | took 1942-12-08
+Turquoise | toulon | 1929-05-16 | 1930-09 | took 1942-12-08, scut 1943-05-06
+Nautilus | toulon | 1930-03-21 | 1931-07 | took 1942-12-08, air 1943-01-31
+Rubis | toulon | 1931-09-30 | 1933-04 | free 1940-07, struck 1949-04
+Diamant | toulon | 1933-05-18 | 1934-06 | scut 1942-11-27
+Perle | toulon | 1935-07-30 | 1937-03 | error 1944-07-08
+
+= submarine | redoutable34 | Submarine, Redoutable class | U-Boot, Redoutable-Klasse | 92.3 x 8.2 | 61 | redoutable
+rig Diesel and electric, 17 knots, 10 under water | Diesel und Elektromotoren, 17 Knoten, getaucht 10
+arms 1x10cm s; 9x55cm tt; 2x40cm tt
+? Thirty-one ocean boats, the backbone of the French submarine fleet. The Casabianca escaped from Toulon on 27 November 1942 under Jean L’Herminier, brought arms and soldiers to Corsica seven times and helped to free the island. The Phénix was lost off Indochina before the war, the Prométhée on trials. | Einunddreißig Ozeanboote, das Rückgrat der französischen U-Boot-Flotte. Die Casabianca entkam am 27. November 1942 unter Jean L’Herminier aus Toulon, brachte siebenmal Waffen und Soldaten nach Korsika und half, die Insel zu befreien. Die Phénix ging vor dem Krieg vor Indochina verloren, die Prométhée auf Probefahrt.
+Redoutable | cherbourg | 1928-02-24 | 1931-07 | scut 1942-11-27, again 1944-03-11
+Pascal | brest | 1928-07-19 | 1931-09 | scut 1942-11-27, again 1944-03-23
+Pasteur | brest | 1928-07-19 | 1932-09 | blown 1940-06-18
+Vengeur | cherbourg | 1928-09-01 | 1931-12 | scut 1942-11-27
+Henri Poincaré | lorient | 1929-04-10 | 1931-12 | scut 1942-11-27, again 1944-09-09
+Poncelet | lorient | 1929-04-10 | 1932-09 | ivory 1940-11-08
+Actéon | nantes | 1929-04-10 | 1931-12 | ship 1942-11-08
+Argo | nantes | 1929-04-11 | 1933-02 | sold 1946-04
+Fresnel | penhoet | 1929-06-08 | 1931-02 | scut 1942-11-27
+Monge | seyne | 1929-06-25 | 1932-06 | ship 1942-05-08
+Achéron | nantes | 1929-08-06 | 1932-02 | scut 1942-11-27
+Phénix | nantes | 1930-04-12 | 1932 | acc 1939-06-15
+Achille | brest | 1930-05-28 | 1933-06 | blown 1940-06-18
+Ajax | brest | 1930-05-28 | 1934-02 | ship 1940-09-24
+Pégase | nantes | 1930-07-28 | 1932-06 | paid 1941-09
+Protée | seyne | 1930-07-31 | 1932-11 | mine 1943-12-29
+Archimède | caen | 1930-09-06 | 1932-12 | sold 1952-02
+Prométhée | cherbourg | 1930 | 1932 | acc 1932-07-08
+Persée | caen | 1931-05-23 | 1934-06 | ship 1940-09-23
+L’Espoir | cherbourg | 1931-07-18 | 1934-02 | scut 1942-11-27
+Le Glorieux | penhoet | 1931-11-29 | 1934-06 | sold 1952-10
+Le Centaure | brest | 1932-10-14 | 1935-01 | sold 1952-06
+Le Héros | brest | 1932-10-14 | 1936-09 | air 1942-05-07
+Agosta | cherbourg | 1934-04-30 | 1937-02 | scut 1940-06-18
+Le Conquérant | nantes | 1934-06-26 | 1936-09 | air 1942-11-13
+Sfax | nantes | 1934-12-06 | 1936-09 | sub 1940-12-19
+Le Tonnant | seyne | 1934-12-15 | 1937-06 | scut 1942-11-15
+Casabianca | nantes | 1935-02-02 | 1937-01 | sold 1952-02
+Bévéziers | cherbourg | 1935-10-14 | 1937-06 | air 1942-05-05
+Ouessant | cherbourg | 1936-11-30 | 1939-01 | scut 1940-06-18
+Sidi-Ferruch | cherbourg | 1937-07-09 | 1939-01 | air 1942-11-11
+
 ! italy italy1861
 
 = armour | cavour | Dreadnought battleship, Cavour class | Dreadnought-Schlachtschiff, Cavour-Klasse | 176.1 x 28 | 1,235 / 1235 | an15
@@ -1101,3 +1281,245 @@ rig Steam turbines, 31.5 knots | Dampfturbinen, 31,5 Knoten
 arms 2x10cm s; 10x2cm aa; 6x45cm tt
 ? An improved Spica with more torpedoes. Only the first was ready before the armistice. Fifteen others were taken by Germany and finished as TA boats, which stand in the register under the German flag. | Eine verbesserte Spica mit mehr Torpedos. Nur das erste Boot war vor dem Waffenstillstand fertig. Fünfzehn weitere übernahm Deutschland und stellte die meisten als TA-Boote fertig, sie stehen im Register unter deutscher Flagge.
 Ariete | ansaldo | 1943-03-06 | 1943-08 | yug 1949-04
+
+= submarine | f1it | Submarine, F class | U-Boot, F-Klasse | 45.6 x 4.2 | 26 | f1
+rig Diesel and electric, 12.5 knots, 8.2 under water | Diesel und Elektromotoren, 12,5 Knoten, getaucht 8,2
+arms 1x7.6cm aa; 2x45cm tt
+? Small boats by Cesare Laurenti for the Adriatic, also built for Spain, Portugal and Brazil. The F 7 sank three Austrian steamers in 1918. The F 14 was rammed by a destroyer in an exercise in 1928, and all 27 men died before she could be raised. | Kleine Boote von Cesare Laurenti für die Adria, auch für Spanien, Portugal und Brasilien gebaut. Die F 7 versenkte 1918 drei österreichische Dampfer. Die F 14 wurde 1928 bei einer Übung von einem Zerstörer gerammt, alle 27 Mann starben, bevor man sie heben konnte.
+F 1 | fiat | 1916-04-02 | 1916-10 | struck 1930-06
+F 2 | fiat | 1916-06-04 | 1916-09 | struck 1929-02
+F 3 | fiat | 1916-07-06 | 1916-10 | struck 1919-09
+F 5 | fiat | 1916-08-12 | 1916-11 | struck 1929-07
+F 11 | fiat | 1916-09-17 | 1916-12 | struck 1919-09
+F 9 | fiat | 1916-09-24 | 1916-12 | struck 1928-08
+F 10 | fiat | 1916-10-19 | 1916-12 | struck 1930-06
+F 8 | fiat | 1916-11-13 | 1917-02 | acc 1917-02-14, raised 1917, struck 1919-09
+F 4 | orlando | 1916-11-19 | 1917-01 | struck 1919-09
+F 12 | fiat | 1916-11-30 | 1917-02 | struck 1929-07
+F 7 | fiat | 1916-12-23 | 1917-03 | struck 1929-02
+F 14 | odero | 1917-01-23 | 1917-03 | coll 1928-08-06
+F 6 | orlando | 1917-03-04 | 1917-05 | struck 1935-08
+F 16 | odero | 1917-03-19 | 1917-04 | struck 1928-05
+F 18 | odero | 1917-05-15 | 1917-07 | struck 1930-10
+F 13 | orlando | 1917-05-20 | 1917-08 | struck 1935-08
+F 15 | orlando | 1917-05-27 | 1917-08 | struck 1929-05
+F 17 | orlando | 1917-06-03 | 1917-08 | struck 1929-11
+F 19 | fiat | 1918-03-10 | 1918-04 | struck 1930-06
+F 20 | fiat | 1918-03-17 | 1918-06 | struck 1935-07
+F 21 | fiat | 1918-05-19 | 1918-08 | struck 1930-10
+
+= submarine | balilla28 | Cruiser submarine, Balilla class | U-Kreuzer, Balilla-Klasse | 86.5 x 7.8 | 77 | balilla
+rig Diesel and electric, 16 knots, 7 under water | Diesel und Elektromotoren, 16 Knoten, getaucht 7
+arms 1x12cm s; 6x53.3cm tt
+? Italy’s first ocean boats after the war. In the night of 15 October 1940 the Enrico Toti fought a British submarine on the surface off Calabria and sank it with gun and torpedo. It was the Triad, though Italy long believed it had been the Rainbow. | Italiens erste Ozeanboote nach dem Krieg. In der Nacht des 15. Oktober 1940 kämpfte die Enrico Toti über Wasser vor Kalabrien gegen ein britisches U-Boot und versenkte es mit Geschütz und Torpedo. Es war die Triad, in Italien hielt man sie lange für die Rainbow.
+Balilla | muggiano | 1927-02-20 | 1928-07 | hulk 1941-04
+Domenico Millelire | muggiano | 1927-09-19 | 1928-08 | hulk 1941-04
+Enrico Toti | muggiano | 1928-04-14 | 1928-09 | paid 1943-04
+Antonio Sciesa | muggiano | 1928-08-12 | 1929-04 | scut 1942-11-12
+
+= submarine | archimede34 | Submarine, Archimede class | U-Boot, Archimede-Klasse | 70.5 x 6.9 | 55 | archimede
+rig Diesel and electric, 17 knots, 8 under water | Diesel und Elektromotoren, 17 Knoten, getaucht 8
+arms 2x10cm s; 8x53.3cm tt
+? Two of them went to Franco’s navy in 1937. In the Red Sea poisonous gas from the cooling plant crippled the crew of the Galileo Galilei, and a British trawler captured her in June 1940 after a gunfight, with her code books on board. | Zwei von ihnen gingen 1937 an Francos Marine. Im Roten Meer setzte giftiges Gas aus der Kühlanlage die Besatzung der Galileo Galilei außer Gefecht, im Juni 1940 brachte ein britischer Trawler sie nach einem Feuergefecht samt ihren Codebüchern auf.
+Archimede | tosi | 1933-12-10 | 1934-08 | nats 1937-04
+Galileo Galilei | tosi | 1934-03-19 | 1934-10 | capt 1940-06-19
+Evangelista Torricelli | tosi | 1934-05-27 | 1934-12 | nats 1937-04
+Galileo Ferraris | tosi | 1934-08-11 | 1935-01 | both 1941-10-25
+
+= submarine | sirena33 | Submarine, Sirena class | U-Boot, Sirena-Klasse | 60.2 x 6.5 | 45 | sirena
+rig Diesel and electric, 14 knots, 7.7 under water | Diesel und Elektromotoren, 14 Knoten, getaucht 7,7
+arms 1x10cm s; 6x53.3cm tt
+? The first large series of the boats of 600 tons that carried the war in the Mediterranean. Only the Galatea came through it. | Die erste große Serie der 600-Tonnen-Boote, die den Krieg im Mittelmeer trugen. Nur die Galatea überstand ihn.
+Sirena | monfalcone | 1933-01-26 | 1933-10 | scut 1943-09-09
+Naiade | monfalcone | 1933-03-27 | 1933-11 | ship 1940-12-14
+Rubino | fiume | 1933-03-29 | 1934-03 | air 1940-06-29
+Ametista | muggiano | 1933-04-26 | 1934-04 | scut 1943-09-12
+Topazio | fiume | 1933-05-15 | 1934-04 | raf 1943-09-12
+Diamante | tosi | 1933-05-21 | 1933-11 | sub 1940-06-20
+Nereide | monfalcone | 1933-05-25 | 1934-02 | ship 1943-07-13
+Zaffiro | muggiano | 1933-06-28 | 1934-06 | air 1942-06-09
+Smeraldo | tosi | 1933-07-23 | 1933-11 | missing 1941-09
+Anfitrite | monfalcone | 1933-08-05 | 1934-03 | ship 1941-03-06
+Galatea | monfalcone | 1933-10-05 | 1934-06 | struck 1948-02
+Ondina | monfalcone | 1933-12-02 | 1934-09 | ship 1942-07-11
+
+= submarine | calvi35 | Ocean submarine, Calvi class | Ozean-U-Boot, Calvi-Klasse | 84.3 x 7.7 | 77 | calvi
+rig Diesel and electric, 16.8 knots, 7.4 under water | Diesel und Elektromotoren, 16,8 Knoten, getaucht 7,4
+arms 2x12cm s; 8x53.3cm tt
+? Large boats that sailed from Bordeaux into the Atlantic. Under Carlo Fecia di Cossato the Enrico Tazzoli sank 18 ships of 96,000 tons, second among Italian boats to the Leonardo da Vinci. In 1943 she was rebuilt to carry cargo to Japan and vanished in the Bay of Biscay. | Große Boote, die von Bordeaux in den Atlantik fuhren. Unter Carlo Fecia di Cossato versenkte die Enrico Tazzoli 18 Schiffe mit 96.000 Tonnen, unter den italienischen Booten übertraf sie nur die Leonardo da Vinci. 1943 wurde sie zum Frachter nach Japan umgebaut und verschwand in der Biskaya.
+Pietro Calvi | muggiano | 1935-03-31 | 1935-10-16 | ship 1942-07-14
+Giuseppe Finzi | muggiano | 1935-06-29 | 1936-01-08 | took 1943-09, scut 1944-08
+Enrico Tazzoli | muggiano | 1935-10-14 | 1936-04-18 | missing 1943-05
+
+= submarine | sirena33 | Submarine, Perla class | U-Boot, Perla-Klasse | 60.2 x 6.5 | 45 | perla
+rig Diesel and electric, 14 knots, 7.5 under water | Diesel und Elektromotoren, 14 Knoten, getaucht 7,5
+arms 1x10cm s; 6x53.3cm tt
+? The Iride was the first boat fitted to carry manned torpedoes. Swordfish aircraft sank her in August 1940 on the way to Alexandria. The Ambra took over the task of the Scirè and in December 1942 let divers out off Algiers, who sank or crippled four ships. | Die Iride war das erste Boot, das bemannte Torpedos trug. Swordfish-Flugzeuge versenkten sie im August 1940 auf dem Weg nach Alexandria. Die Ambra übernahm die Aufgabe der Scirè und setzte im Dezember 1942 vor Algier Kampfschwimmer aus, die vier Schiffe versenkten oder beschädigten.
+Perla | monfalcone | 1936-05-03 | 1936-07 | capt 1942-07-09, gr 1942
+Gemma | monfalcone | 1936-05-21 | 1936-07 | friend 1940-10-08
+Ambra | muggiano | 1936-05-28 | 1936-08 | scut 1943-09-09
+Berillo | monfalcone | 1936-06-14 | 1936-08 | ship 1940-10-02
+Onice | muggiano | 1936-06-15 | 1936-09 | struck 1947-03
+Diaspro | monfalcone | 1936-07-05 | 1936-08 | struck 1948-02
+Malachite | muggiano | 1936-07-15 | 1936-11 | sub 1943-02-09
+Turchese | monfalcone | 1936-07-19 | 1936-09 | struck 1948-02
+Iride | muggiano | 1936-07-30 | 1936-11 | air 1940-08-22
+Corallo | monfalcone | 1936-08-02 | 1936-09 | ship 1942-12-13
+
+= submarine | sirena33 | Submarine, Adua class | U-Boot, Adua-Klasse | 60.2 x 6.5 | 45 | adua
+rig Diesel and electric, 14 knots, 7.5 under water | Diesel und Elektromotoren, 14 Knoten, getaucht 7,5
+arms 1x10cm s; 6x53.3cm tt
+? Seventeen sisters named after places in East Africa, the Scirè among them. With one salvo on 12 August 1942 the Axum hit the cruisers Cairo and Nigeria and the tanker Ohio, the most successful of the war. The Gondar was sunk on her way to Alexandria with manned torpedoes. | Siebzehn Schwestern, benannt nach Orten in Ostafrika, darunter die Scirè. Mit einem einzigen Fächer traf die Axum am 12. August 1942 die Kreuzer Cairo und Nigeria und den Tanker Ohio, der erfolgreichste des Krieges. Die Gondar wurde mit bemannten Torpedos an Bord auf dem Weg nach Alexandria versenkt.
+Adua | monfalcone | 1936-09-13 | 1936-11 | ship 1941-09-30
+Axum | monfalcone | 1936-09-27 | 1936-12 | scut 1943-12-28
+Aradam | monfalcone | 1936-10-18 | 1937-01 | scut 1943-09-09, air 1944-09-04
+Macallè | muggiano | 1936-10-29 | 1937-03 | wreck 1940-06-15
+Alagi | monfalcone | 1936-11-15 | 1937-02 | struck 1947-05-23
+Dagabur | tosi | 1936-11-22 | 1937-04 | ram 1942-08-12
+Dessiè | tosi | 1936-11-22 | 1937-04 | ship 1942-11-28
+Uarsciek | tosi | 1937-09-19 | 1937-12 | ship 1942-12-15
+Gondar | muggiano | 1937-10-03 | 1938-02 | scut 1940-09-30
+Uebi Scebeli | tosi | 1937-10-03 | 1937-12 | scut 1940-06-29
+Neghelli | muggiano | 1937-11-07 | 1938-02 | ship 1941-01-19
+Ascianghi | muggiano | 1937-12-05 | 1938-03 | ship 1943-07-23
+Tembien | muggiano | 1938-02-06 | 1938-07 | ram 1941-08-02
+Durbo | muggiano | 1938-03-06 | 1938-07 | both 1940-10-18
+Lafolè | muggiano | 1938-04-10 | 1938-08 | ship 1940-10-20
+Beilul | muggiano | 1938-05-22 | 1938-09 | took 1943-09-09, air 1944-05
+
+= submarine | foca37 | Minelaying submarine, Foca class | Minen-U-Boot, Foca-Klasse | 82.9 x 7.2 | 60 | foca
+rig Diesel and electric, 16 knots, 8 under water | Diesel und Elektromotoren, 16 Knoten, getaucht 8
+arms 1x10cm s; 6x53.3cm tt; ~36 mines
+? Three minelayers, used more often to carry fuel and ammunition to Africa. The Foca did not return from her first minefield off Haifa. | Drei Minenleger, die öfter Treibstoff und Munition nach Afrika brachten. Die Foca kehrte von ihrer ersten Minensperre vor Haifa nicht zurück.
+Foca | tosi | 1937-06-26 | 1937-11 | missing 1940-10
+Zoea | tosi | 1937-12-05 | 1938-02 | struck 1947-03
+Atropo | tosi | 1938-11-20 | 1939-02 | struck 1947-03
+
+= submarine | marcello | Ocean submarine, Marcello class | Ozean-U-Boot, Marcello-Klasse | 73 x 7.2 | 57 | marcello
+rig Diesel and electric, 17.4 knots, 8 under water | Diesel und Elektromotoren, 17,4 Knoten, getaucht 8
+arms 2x10cm s; 8x53.3cm tt
+? Named mostly after Venetian admirals. Salvatore Todaro of the Comandante Cappellini towed the lifeboats of the Belgian steamer Kabalo to safety in October 1940. She later sailed under the German and the Japanese flag. The captain of the Barbarigo claimed two American battleships that he had never hit. | Meist nach venezianischen Admiralen benannt. Salvatore Todaro von der Comandante Cappellini schleppte im Oktober 1940 die Rettungsboote des belgischen Dampfers Kabalo in Sicherheit. Später fuhr sie unter deutscher und japanischer Flagge. Der Kommandant der Barbarigo meldete zwei amerikanische Schlachtschiffe, die er nie getroffen hatte.
+Marcello | monfalcone | 1937-11-20 | 1938-03 | missing 1941-02
+Dandolo | monfalcone | 1937-11-20 | 1938-03 | struck 1947-03
+Mocenigo | monfalcone | 1937-11-20 | 1938-08 | air 1943-05-13
+Nani | monfalcone | 1938-01-16 | 1938-09 | ship 1941-01-07
+Veniero | monfalcone | 1938-02-12 | 1938-06 | air 1942-06-07
+Provana | monfalcone | 1938-03-16 | 1938-06 | ram 1940-06-17
+Barbarigo | monfalcone | 1938-06-13 | 1938-09 | air 1943-06
+Emo | monfalcone | 1938-06-26 | 1938-10 | scut 1942-11-10
+Morosini | monfalcone | 1938-07-28 | 1938-11 | missing 1942-08
+Comandante Cappellini | muggiano | 1939-05-14 | 1939-09 | took 1943-09-10, japan 1945-05, surr 1945-09-02
+Comandante Faà di Bruno | muggiano | 1939-06-18 | 1939-10 | ship 1940-11-08
+
+= submarine | brin | Ocean submarine, Brin class | Ozean-U-Boot, Brin-Klasse | 72.5 x 6.7 | 58 | brin
+rig Diesel and electric, 17.3 knots, 8 under water | Diesel und Elektromotoren, 17,3 Knoten, getaucht 8
+arms 1x10cm s; 8x53.3cm tt
+? In the Red Sea the Torricelli fought four British warships on the surface on 23 June 1940. The destroyer Khartoum was lost after the action. The British officers saluted the captain when he was brought ashore. | Im Roten Meer kämpfte die Torricelli am 23. Juni 1940 über Wasser gegen vier britische Kriegsschiffe. Der Zerstörer Khartoum ging nach dem Gefecht verloren. Die britischen Offiziere erwiesen dem Kommandanten bei der Landung militärische Ehren.
+Brin | tosi | 1938-04-03 | 1938-06 | struck 1948-02
+Galvani | tosi | 1938-05-22 | 1938-07 | ship 1940-06-24
+Guglielmotti | tosi | 1938-09-11 | 1938-10 | sub 1942-03-17
+Archimede | tosi | 1939-03-05 | 1939-04 | air 1943-04-15
+Torricelli | tosi | 1939-03-26 | 1939-05 | scut 1940-06-23
+
+= submarine | marconi40 | Ocean submarine, Marconi class | Ozean-U-Boot, Marconi-Klasse | 76.5 x 6.8 | 57 | marconi
+rig Diesel and electric, 17.8 knots, 8.2 under water | Diesel und Elektromotoren, 17,8 Knoten, getaucht 8,2
+arms 1x10cm s; 8x53.3cm tt
+? The Leonardo da Vinci was the most successful Italian submarine. Under Gianfranco Gazzana Priaroggia she sank the liner Empress of Canada in March 1943 and was herself lost two months later. The Luigi Torelli served three navies and was scuttled off Japan in 1946. | Die Leonardo da Vinci war das erfolgreichste italienische U-Boot. Unter Gianfranco Gazzana Priaroggia versenkte sie im März 1943 den Passagierdampfer Empress of Canada und ging zwei Monate später selbst verloren. Die Luigi Torelli diente drei Marinen und wurde 1946 vor Japan versenkt.
+Guglielmo Marconi | monfalcone | 1939-07-30 | 1940-02-08 | missing 1941-10
+Leonardo da Vinci | monfalcone | 1939-09-16 | 1940 | ship 1943-05-23
+Michele Bianchi | muggiano | 1939-12-03 | 1940-04-15 | sub 1941-07-05
+Luigi Torelli | muggiano | 1940-01-06 | 1940-05-15 | took 1943-09-10, japan 1945-05-10, scut 1946-04
+Alessandro Malaspina | muggiano | 1940-02-18 | 1940 | missing 1941-09
+Maggiore Baracca | muggiano | 1940-04-21 | 1940-07-10 | ship 1941-09-08
+
+= submarine | liuzzi | Ocean submarine, Liuzzi class | Ozean-U-Boot, Liuzzi-Klasse | 76.1 x 7 | 58 | liuzzi
+rig Diesel and electric, 18 knots, 8 under water | Diesel und Elektromotoren, 18 Knoten, getaucht 8
+arms 2x10cm s; 8x53.3cm tt
+? The Alpino Bagnolini sank the first British warship to fall to Italy, the cruiser Calypso, two days after the declaration of war. In 1943 Germany took over two of the class as transports. | Die Alpino Bagnolini versenkte zwei Tage nach der Kriegserklärung mit dem Kreuzer Calypso das erste britische Kriegsschiff, das Italien zum Opfer fiel. 1943 übernahm Deutschland zwei Boote der Klasse als Transporter.
+Console Generale Liuzzi | tosi | 1939-09-17 | 1939-11 | ship 1940-06-27
+Alpino Bagnolini | tosi | 1939-10-28 | 1939-12 | took 1943-09-10, air 1944-03-11
+Reginaldo Giuliani | tosi | 1939-12-03 | 1940-02 | took 1943-09-10, sub 1944-02-14
+Capitano Tarantini | tosi | 1940-01-07 | 1940-03 | sub 1940-12-15
+
+= submarine | cagni | Ocean submarine, Ammiraglio Cagni class | Ozean-U-Boot, Ammiraglio Cagni-Klasse | 87.9 x 7.8 | 85 | cagni
+rig Diesel and electric, 17 knots, 8.5 under water | Diesel und Elektromotoren, 17 Knoten, getaucht 8,5
+arms 2x10cm s; 14x45cm tt
+? The largest Italian attack boats, with fourteen small tubes meant for merchant ships on far oceans. The Cagni made the longest patrol of an Italian boat, 137 days. The others were lost as transports or on the way to Africa. | Die größten italienischen Angriffsboote, mit vierzehn kleinen Rohren für Handelsschiffe auf fernen Meeren. Die Cagni machte mit 137 Tagen die längste Feindfahrt eines italienischen Bootes. Die anderen gingen als Transporter oder auf dem Weg nach Afrika verloren.
+Ammiraglio Saint-Bon | monfalcone | 1940-06-06 | 1941-03 | sub 1942-01-05
+Ammiraglio Cagni | monfalcone | 1940-07-20 | 1941-04 | struck 1948-02
+Ammiraglio Millo | monfalcone | 1940-08-31 | 1941-05 | sub 1942-03-14
+Ammiraglio Caracciolo | monfalcone | 1940-10-16 | 1941-06 | scut 1941-12-11
+
+= submarine | acciaio | Submarine, Acciaio class | U-Boot, Acciaio-Klasse | 60.2 x 6.5 | 45 | acciaio
+rig Diesel and electric, 14 knots, 7.7 under water | Diesel und Elektromotoren, 14 Knoten, getaucht 7,7
+arms 1x10cm s; 6x53.3cm tt
+? The last series of 600 tons, named after metals and stones, with a small tower. The Bronzo surfaced among British minesweepers off Syracuse in July 1943 and was captured. The Giada served until 1966. | Die letzte Serie der 600-Tonnen-Boote, benannt nach Metallen und Steinen, mit kleinem Turm. Die Bronzo tauchte im Juli 1943 vor Syrakus zwischen britischen Minensuchern auf und wurde erbeutet. Die Giada fuhr bis 1966.
+Platino | muggiano | 1941-06-01 | 1941-10 | struck 1948-02-01
+Asteria | monfalcone | 1941-06-25 | 1941-11 | scut 1943-02-17
+Giada | monfalcone | 1941-07-10 | 1941-12 | struck 1966-01-01
+Acciaio | muggiano | 1941-07-20 | 1942-01 | sub 1943-07-13
+Cobalto | muggiano | 1941-07-20 | 1942-01 | ram 1942-08-12
+Granito | monfalcone | 1941-08-07 | 1942-01 | sub 1942-11-09
+Porfido | monfalcone | 1941-08-23 | 1942-01 | sub 1942-12-06
+Avorio | monfalcone | 1941-09-06 | 1942-03 | ship 1943-02-08
+Bronzo | tosi | 1941-09-28 | 1942-01 | capt 1943-07-12
+Volframio | tosi | 1941-11-09 | 1942-02 | scut 1943-09-08, air 1944
+Alabastro | monfalcone | 1941-12-18 | 1942-05 | air 1942-09-14
+Argento | tosi | 1942-02-22 | 1942-05 | ship 1943-08-03
+Nichelio | muggiano | 1942-04-12 | 1942-07 | ussr 1949-02
+
+= submarine | cb41 | Midget submarine, CB type | Kleinst-U-Boot, Typ CB | 15 x 3 | 4 | cb
+rig Diesel and electric, 7.5 knots, 7 under water | Diesel und Elektromotoren, 7,5 Knoten, getaucht 7
+arms 2x45cm tt
+? Six went to the Black Sea by rail and lorry in 1942 and worked from Yalta against Sevastopol, where they claimed two Soviet submarines. The torpedoes hung outside the hull. The CB 22 lies in the war museum at Trieste. | Sechs kamen 1942 mit Bahn und Lastwagen ans Schwarze Meer und fuhren von Jalta aus gegen Sewastopol, wo sie zwei sowjetische U-Boote als versenkt meldeten. Die Torpedos hingen außen am Rumpf. Die CB 22 liegt im Kriegsmuseum in Triest.
+CB 1 | caproni | 1941 | 1941-05 | scut 1944-08-25
+CB 2 | caproni | 1941 | 1941-05 | scut 1944-08-25
+CB 3 | caproni | 1941 | 1941-05 | scut 1944-08-25
+CB 4 | caproni | 1941 | 1941-05 | scut 1944-08-25
+CB 5 | caproni | 1941 | 1941-05 | mtb 1942-06-13
+CB 6 | caproni | 1941 | 1941-05 | scut 1944-08-25
+CB 7 | caproni | 1943 | 1943-08 | took 1943-09-12
+CB 8 | caproni | 1943 | 1943-08 | struck 1948
+CB 9 | caproni | 1943 | 1943-08 | struck 1948
+CB 10 | caproni | 1943 | 1943-08 | struck 1948
+CB 11 | caproni | 1943 | 1943-08 | struck 1948
+CB 12 | caproni | 1943 | 1943-08 | struck 1948
+
+= submarine | slc | Manned torpedo, called Maiale | Bemannter Torpedo, genannt Maiale | 7.3 x 0.5 | 2 | slc
+rig Electric motor, 4.5 knots, half under water | Elektromotor, 4,5 Knoten, meist getaucht
+? Two divers sat astride the slow torpedo, dived below their target and hung the charge from its keel. On 19 December 1941 three of them from the Scirè put the battleships Queen Elizabeth and Valiant on the bottom of the harbour of Alexandria. Others worked from the tanker Olterra against Gibraltar. More than 50 were built. | Zwei Taucher saßen rittlings auf dem langsamen Torpedo, tauchten unter ihr Ziel und hängten die Ladung an den Kiel. Am 19. Dezember 1941 setzten drei von der Scirè die Schlachtschiffe Queen Elizabeth und Valiant im Hafen von Alexandria auf Grund. Andere fuhren vom Tanker Olterra aus gegen Gibraltar. Mehr als 50 wurden gebaut.
+Siluro a Lenta Corsa | naval | 1939 | 1940 |
+
+= coast | mas15 | Motor torpedo boat of 12 tons | Schnellboot von 12 Tonnen | 16 x 2.6 | 8 | masold
+rig Petrol engines, 25 knots, electric motors for a silent approach | Benzinmotoren, 25 Knoten, Elektromotoren für lautloses Anschleichen
+arms 2x45cm tt
+? Small, cheap and daring. Under Luigi Rizzo the MAS 9 cut through the booms of Trieste in the night of 10 December 1917 and sank the coast defence ship Wien. The MAS 96 carried Gabriele D’Annunzio into the bay of Bakar in February 1918. The boats did no damage there, but the raid made them famous. | Klein, billig und wagemutig. Unter Luigi Rizzo durchbrach die MAS 9 in der Nacht des 10. Dezember 1917 die Sperren von Triest und versenkte das Küstenpanzerschiff Wien. Die MAS 96 trug im Februar 1918 Gabriele D’Annunzio in die Bucht von Bakar. Schaden richteten die Boote dort nicht an, doch das Unternehmen machte sie berühmt.
+MAS 7 | svan | 1916 | 1916 | lost 1916-11-04
+MAS 9 | svan | 1916 | 1916 |
+MAS 13 | svan | 1916 | 1916 |
+MAS 96 | orlando | 1917 | 1917 | shown
+
+= coast | mas526 | Motor torpedo boat, MAS 526 class | Schnellboot, MAS-526-Klasse | 18.7 x 4.7 | 10 | mas526
+rig Petrol engines, 42 knots | Benzinmotoren, 42 Knoten
+arms 1x1.3cm aa; 2x45cm tt
+? With a step in the hull these boats skimmed over calm water at more than 40 knots, but the Mediterranean was often too rough for them. Four served on Lake Ladoga in 1942 and later in the Finnish navy. | Mit einer Stufe im Rumpf glitten diese Boote mit mehr als 40 Knoten über ruhiges Wasser, doch das Mittelmeer war ihnen oft zu rau. Vier fuhren 1942 auf dem Ladogasee und danach in der finnischen Marine.
+MAS 526 | baglietto | 1939 | 1939-12 | finland 1943-06
+MAS 527 | baglietto | 1939 | 1939-12 | finland 1943-06
+MAS 528 | baglietto | 1939 | 1939-12 | finland 1943-06
+MAS 529 | baglietto | 1939 | 1939-12 | finland 1943-06
+MAS 531 | baglietto | 1939 | 1939-12 | sunk 1944-12-11
+MAS 534 | baglietto | 1939 | 1939 | lost 1939-09-26
+MAS 537 | picchiotti | 1939 | 1939-12 | lost 1940
+MAS 543 | celli | 1939 | 1939-12 | fr 1949-09
+MAS 550 | monfalcone | 1939 | 1939-12 |
+
+= coast | ms11 | Motor torpedo boat, MS type | Schnellboot, Typ MS | 28 x 4.3 | 19 | ms11
+rig Petrol engines, 32 knots | Benzinmotoren, 32 Knoten
+arms 2x2cm aa; 2x53.3cm tt
+? Copied from the German S-boats that Italy had captured from Yugoslavia, because the MAS could not stand rough seas. In the night of 13 August 1942 the MS 16 and the MS 22 torpedoed the cruiser Manchester off Cape Bon, the largest warship ever sunk by motor torpedo boats. | Den deutschen Schnellbooten nachgebaut, die Italien von Jugoslawien erbeutet hatte, weil die MAS keinen Seegang vertrugen. In der Nacht des 13. August 1942 torpedierten die MS 16 und die MS 22 vor Kap Bon den Kreuzer Manchester, das größte Kriegsschiff, das Schnellboote je versenkten.
+MS 14 | monfalcone | 1942 | 1942 | lost 1942-08
+MS 16 | monfalcone | 1942 | 1942 | took 1943-09
+MS 22 | monfalcone | 1942 | 1942 |
+MS 34 | monfalcone | 1942 | 1942 | took 1943-09
+MS 35 | monfalcone | 1942 | 1942 | fr 1948
+MS 36 | monfalcone | 1942 | 1942 | took 1943-09
