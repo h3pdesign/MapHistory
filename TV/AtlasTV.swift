@@ -4,6 +4,7 @@ struct AtlasTV: View {
     @Environment(Pages.self) private var pages
     @State private var model:AtlasModel
     @State private var full=false
+    @Environment(\.tale) private var tale
     @State private var tab=0
     @State private var wall=InventionWall()
     @State private var browsing=false
@@ -17,7 +18,7 @@ struct AtlasTV: View {
     init(journeys:String?,trip:String?=nil) {_model=State(initialValue:AtlasModel(journeys:journeys,trip:trip))}
 
     var body: some View {
-        Workspace(full:full,docked:timeline && !model.discovery && model.tour==nil && model.sail==nil) {
+        Workspace(full:full || tale != nil,docked:tale==nil && timeline && !model.discovery && model.tour==nil && model.sail==nil) {
             VStack(alignment:.leading,spacing:14) {
                 header
                 if model.failed {
@@ -37,7 +38,7 @@ struct AtlasTV: View {
         } stage: {
             AtlasMap(model:model,crosshair:full)
                 .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0 }
-                .overlay(alignment:.bottomTrailing) {if !full {credit}}
+                .overlay(alignment:.bottomTrailing) {if !full,tale==nil {credit}}
                 .overlay(alignment:.topTrailing) {card.padding(28).padding(.top,full ? 30:8)}
                 .overlay(alignment:.bottom) {if full {Hint(text:hint)}}
                 .mapRemote(full) { model.camera.nudge($0,$1) } select: {
@@ -60,11 +61,15 @@ struct AtlasTV: View {
             model.tick(dt,input)
         }
         .onAppear {
+            let fresh=model.events.isEmpty
             model.start()
+            // A hunt needs its map first, everything else opens with the page.
+            if fresh,let tale {model.tell(tale)}
             #if DEBUG
             if UserDefaults.standard.bool(forKey:"full") {full=true}
             #endif
         }
+        .onChange(of:tale) { _,next in if let next,next.kind=="map" {model.tell(next)} }
         .onDisappear {model.playing=false;DrawnMap.shared.closeCard()}
         // A button of a map leads to another section.
         .onChange(of:model.linked) { _,page in
@@ -113,7 +118,7 @@ struct AtlasTV: View {
     }
     @ViewBuilder private var card:some View {
         if !model.discovery,let event=model.selected {
-            EventCard(model:model,event:event,group:model.group,tr:tr,interactive:!full,room:stage.height-(full ? 170:60)) { model.choose($0,near:model.group,centre:false) } follow: {
+            EventCard(model:model,event:event,group:tale==nil ? model.group:[event],tr:tr,interactive:!full && tale==nil,room:stage.height-(full ? 170:60)) { model.choose($0,near:model.group,centre:false) } follow: {
                 if let e=model.expeditions.first(where:{ $0.id==event.route }) {model.play([e])}
             } hunt: {model.play($0)} close: {model.closeEvent()}
         }else if full,let sail=model.sail {

@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),bench(String,preset:String?=nil),astronomer(String),napoleon(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -57,7 +57,8 @@ enum Destination: Hashable {
         // The page of a battle, with the phase to begin with, such as #bismarck-3d?phase=3.
         let parts=link.dropFirst().split(separator:"?",maxSplits:1).map(String.init)
         if let id=parts.first,id.hasSuffix("-3d"),BattleInfo.all.contains(where:{ $0.id==id.dropLast(3) }) {
-            self = .battle(String(id.dropLast(3)),phase:parts.dropFirst().first.flatMap { $0.hasPrefix("phase=") ? Double($0.dropFirst(6)):nil });return
+            let phase=URLComponents(string:"?"+(parts.dropFirst().first ?? ""))?.queryItems?.first { $0.name=="phase" }?.value
+            self = .battle(String(id.dropLast(3)),phase:phase.flatMap(Double.init));return
         }
         if let start=HistoriansStart(link:link) {self = .historians(start);return}
         if let start=CivStart(link:link) {self = .civilisations(start);return}
@@ -94,6 +95,7 @@ enum Destination: Hashable {
     @MainActor @ViewBuilder var page:some View {
         switch self {
         case .history(let area,let chart,let query,let event,let look): AtlasTV(area:area,chart:chart,query:query,event:event,look:look)
+        case .story(let id,let step): StoryTV(id:id,step:step).id(id)
         case .inventions(let start): InventionsPage(start:start)
         case .rulers(let start): FamilyTV(start:start)
         case .art(let start): ArtTV(start:start)
@@ -184,7 +186,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,museums,atelier,engines,cities,castles,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,stories,museums,atelier,engines,cities,castles,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -211,6 +213,11 @@ struct Section: Identifiable {
         }
     }
     /// The museums of the website, src/museums.js.
+    private static var stories:Section {
+        Section(id:"stories",title:["Guided stories","Geführte Geschichten"],
+                text:["Short tours through the maps, battles, ships, cities and works of the atlas. Each moves on by itself.","Kurze Touren durch die Karten, Schlachten, Schiffe, Städte und Werke des Atlas. Jede läuft von selbst weiter."],
+                route:.story(Story.all.first?.id ?? ""),entries:Story.all.map { Entry(title:$0.name,years:["\($0.minutes) minutes","\($0.minutes) Minuten"],route:.story($0.id)) })
+    }
     private static var museums:Section {
         Section(id:"museums",title:["The museums","Die Museen"],
                 text:["Walk through them, from hall to hall.","Gehen Sie hindurch, von Saal zu Saal."],
@@ -503,6 +510,7 @@ struct CollectionHome: View {
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}
         if parts.first=="astronomer",parts.count>1 {return [.astronomer(String(parts[1]))]}
         if parts.first=="bench",parts.count>1 {return [.bench(String(parts[1]),preset:parts.count>2 ? String(parts[2]):nil)]}
+        if parts.first=="story",parts.count>1 {return [.story(String(parts[1]),step:parts.count>2 ? (Int(parts[2]) ?? 1)-1:0)]}
         if parts.first=="laboratory" {return [.laboratory(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
         if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}

@@ -2340,6 +2340,47 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
         snapshot("Ruler of another year")
     }
+    /// A story moves from step to step, lets people look around and leads on at its end.
+    func testStories() {
+        let app=launch("story/bismarck/2")
+        let step=app.staticTexts["storyStep"],play=app.buttons["storyPlay"]
+        XCTAssertTrue(step.waitForExistence(timeout:20))
+        XCTAssertEqual(step.label,"Out of the Baltic")
+        sleep(1)
+        XCTAssertTrue(play.hasFocus)
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(play.label,"Play on")
+        focus(app.buttons["storyNext"],.right,in:app)
+        // The ships sail on to the next moment on the same map.
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(step.label,"A picture from the air")
+        remote.press(.select);sleep(4)
+        XCTAssertEqual(step.label,"The pride of the navy")
+        XCTAssertTrue(app.descendants(matching:.any)["storyShip"].exists)
+        snapshot("A ship in a story")
+        focus(app.buttons["storyAround"],.right,in:app)
+        remote.press(.select);sleep(3)
+        XCTAssertTrue(app.staticTexts["shipName"].waitForExistence(timeout:10))
+        for _ in 0..<3 where !step.exists {remote.press(.menu);sleep(2)}
+        XCTAssertEqual(step.label,"The pride of the navy")
+        XCTAssertEqual(play.label,"Play on")
+    }
+    func testStoryEnd() {
+        let app=launch("story/augustus/13")
+        let step=app.staticTexts["storyStep"]
+        XCTAssertTrue(step.waitForExistence(timeout:20))
+        focus(app.buttons["storyNext"],.right,in:app)
+        remote.press(.select);sleep(1);remote.press(.select);sleep(4)
+        XCTAssertEqual(step.label,"A city of marble")
+        snapshot("The last step")
+        XCTAssertTrue(app.buttons["storyFollowing"].hasFocus)
+        remote.press(.select);sleep(3)
+        XCTAssertEqual(step.label,"The ship")
+        // By itself the story moves on.
+        let next=app.staticTexts.matching(NSPredicate(format:"identifier == 'storyStep' AND label == 'Out of the Baltic'")).firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout:45))
+        snapshot("The next story")
+    }
     /// Lovers and their children stand apart from the marriages, and the card counts all children.
     func testLovers() {
         let app=launch("genealogy",["-person","Q38370"])
