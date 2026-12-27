@@ -1,12 +1,12 @@
 import {withPro} from './pro.js'
-import {leaving} from './trail.js'
+import {detailPage,onEscape} from './closeDetail.js'
 import {language,t as tr,extraTexts,onLanguage,languageButton,translateTemplate} from './i18n.js'
 import {setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
 import {gunSound} from './gunSound.js'
 import {battleSound,calibreOf,distanceIn} from './battleSound.js'
 import {fielded,movingAt} from './motors.js'
-import {createElement,Volume2,VolumeX,LayoutGrid,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan,Globe,Rotate3d} from 'lucide'
+import {createElement,Volume2,VolumeX,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan,Globe,Rotate3d} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
 import {demCredit} from './export.js'
@@ -131,10 +131,9 @@ export function createBattle(data,battles,choose){
         </feComponentTransfer>
       </filter>
     </svg>
-    <div class="battleTop"><button aria-label="All battles" title="All battles" id="backBattle">${icon(LayoutGrid)}</button>
-      <h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${yearText(b.year)} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
+    <div class="battleTop"><h1><select id="battleChoice" aria-label="Battle">${battles.map(b=>`<option value="${b.id}"${b.id===data.id?' selected':''}>${yearText(b.year)} · ${b.name[0]}</option>`).join('')}</select></h1><span>${date[0]}</span><div class="spacer"></div>
       <button id="battleMode" class="proSign" aria-pressed="false">${sea?'3D sea view':'3D terrain'}</button>
-      <button id="plateOnly" ${data.plan.drawn?'hidden':''} aria-pressed="false">Original map</button></div>
+      <button id="plateOnly" ${data.plan.drawn?'hidden':''} aria-pressed="false">Original map</button><button aria-label="All battles" title="All battles" id="backBattle">${icon(X)}</button></div>
     <div class="field"><div class="battleInfo" hidden><button aria-label="Close troop details" hidden>${icon(X)}</button><div class="unitReport"></div></div></div>
     <div class="field reliefField" hidden>
       <div class="reliefTools">${sea?`
@@ -787,7 +786,14 @@ export function createBattle(data,battles,choose){
   get('#nextPhase').onclick=()=>seek(Math.floor(t-start)+1)
   range.oninput=()=>seek(+range.value)
   list.forEach((b,i)=>b.onclick=()=>seek(i,true))
-  get('#backBattle').onclick=()=>{leaving();el.close()}
+  const shut=detailPage({name:'battle',view:el,open:()=>'plan',close:()=>el.close()})
+  get('#backBattle').onclick=shut
+  // Escape closes the details of a unit before the battle.
+  onEscape(el,()=>{
+    if(!pinned)return shut()
+    select(-1)
+    return true
+  })
   el.onclose=()=>{
     select(-1)
     pause()
@@ -802,6 +808,7 @@ export function createBattle(data,battles,choose){
   setScene({area:sea?'n':'w',years:[year,year],first:data.music&&'grenadiers',sides:sea&&sides[0]})
   const dropMusic=musicButton(get('.battleTop'))
   const stopButton=languageButton(get('.battleTop'))
+  get('.battleTop').append(get('#backBattle'))
   const stopLabels=onLanguage(()=>{
     renderLabels()
     el.setAttribute('aria-label',tr(data.title))

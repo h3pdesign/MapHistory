@@ -7,6 +7,7 @@ import {personPage} from './personPage.js'
 import {box,throneTree} from './familyTree.js'
 import {dateText,forest,joined,spanText,yearOf} from './lineageData.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import './ordersOverview.css'
 import './lineage.css'
 
@@ -63,7 +64,7 @@ export async function openLineage(root,area,start='cards'){
 
   const el=make('dialog','ordersOverview lineage'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),count=make('span')
   const back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),t('All','Alle'))
-  const close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='cards',open='',search='',office='',scrolled=0
   el.tabIndex=body.tabIndex=-1
   heading.id='lineageTitle'
@@ -211,14 +212,15 @@ export async function openLineage(root,area,start='cards'){
     body.focus({preventScroll:true})
   }
   const step=by=>{const row=line(people.get(open)),at=row.indexOf(open),next=at<0?undefined:row[at+by];if(next)page(next)}
+  const shut=detailPage({name:'lineage',view:el,open:()=>!back.hidden&&'page',close:()=>el.closest('#rulers')?el.close():choose(view)})
   el.onkeydown=e=>{
     // Escape leads back. Left to the browser, it can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault();e.stopPropagation()
-      goBack()
+      shut()||goBack()
     }else if(open&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.target.closest('.lineScroll')){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>el.remove())
   // What the way back shows again.
   el.place=()=>{

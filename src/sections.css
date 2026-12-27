@@ -98,10 +98,11 @@
 @media(max-width:1560px){#battle.tabbed .battleTop>span{display:none}}
 @media(min-width:901px) and (max-width:1000px){#research.tabbed header{gap:7px}.sections:not(#_#_) button{padding:0 5px;font-size:12px}}
 @media(max-width:560px){
-  #battle.tabbed :is(.brand,.spacer,.languageChoice,#backBattle){display:none}
+  #battle.tabbed :is(.brand,.spacer,.languageChoice){display:none}
   #battle.tabbed .battleTop{padding:0 6px!important;gap:5px}
   #battle.tabbed .battleTop h1{flex:1;min-width:0}
   #battle.tabbed #battleChoice{width:100%;font-size:14px;padding-left:8px}
+  #battle.tabbed #backBattle{width:28px;border:0}
   #battle.tabbed :is(#battleMode,#plateOnly){font-size:11px;padding:0 6px}
 }
 .tabbed .brand:focus-visible,.sectioned .brand:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
