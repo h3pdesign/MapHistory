@@ -1,6 +1,6 @@
 # Zeppelins and airships
 
-The [zeppelin section](https://h3pdesign.github.io/MapHistory/#zeppelins) follows 20 flights between 1900 and 1939 in 3D over the relief of the Earth, shows 46 airships as models on a stand, and tells the lives of the ships and of six people.
+The [zeppelin section](https://orbiseum.com/#zeppelins) follows 20 flights between 1900 and 1939 in 3D over the relief of the Earth, shows 46 airships as models on a stand, and tells the lives of the ships and of six people.
 
 Links: `#zeppelins?flight=orient1929` for one flight, `&fly` starts it, `?ship=lz129` and `?person=eckener` for the others, `?list=ships` or `?list=people` for a list.
 

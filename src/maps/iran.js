@@ -18,7 +18,7 @@ const look={
 }
 export default {
   id:'iran',year:-500,theme:'countries',group:'ancient',label:['700 BCE–1925 · Persian empires','700 v. Chr.–1925 · Persische Reiche'],
-  author:'Cliopatria · Natural Earth · Orbiseum',credit:'Cliopatria · Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#persian-empires',
+  author:'Cliopatria · Natural Earth · Orbiseum',credit:'Cliopatria · Orbiseum',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#persian-empires',
   overview:['#civilisations?civ=persia','Compare with other civilisations','Mit anderen Kulturen vergleichen'],
   area:{id:'4',name:['Persian empires','Persische Reiche'],view:[53,33,4],years:[-700,1925]},
   closeUps:[[51.32,35.6,51.52,35.77,16000]],
