@@ -118,3 +118,16 @@ EnlIngolstadt 11.426 48.766 Ingolstadt
 EnlTrieste 13.767 45.65 Trieste~Triest
 EnlCoimbra -8.426 40.207 Coimbra
 EnlFrankfurt 8.682 50.111 Frankfurt am Main
+EnlKustrin 14.643 52.583 Küstrin · Kostrzyn
+EnlNeuruppin 12.803 52.924 Neuruppin
+EnlCharlottenburg 13.296 52.521 Charlottenburg
+EnlSteinsfurt 8.908 49.237 Steinsfurt near Sinsheim~Steinsfurt bei Sinsheim
+EnlWiesental 8.513 49.232 Wiesental near Philippsburg~Wiesental bei Philippsburg
+EnlBrunswick 10.524 52.264 Brunswick~Braunschweig
+EnlMoyland 6.236 51.756 Moyland Castle near Kleve~Schloss Moyland bei Kleve
+EnlEmden 7.206 53.367 Emden
+EnlUtrecht 5.121 52.091 Utrecht
+EnlNeisse 17.334 50.474 Neisse · Nysa~Neiße · Nysa
+EnlUnicov 17.121 49.771 Mährisch-Neustadt · Uničov
+EnlFehrbellin 12.765 52.812 Rhinluch near Fehrbellin~Rhinluch bei Fehrbellin
+EnlTinz 16.93 50.89 Gross-Tinz · Tyniec nad Ślęzą~Groß Tinz · Tyniec nad Ślęzą

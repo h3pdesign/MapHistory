@@ -1,11 +1,13 @@
 # Journeys of the Enlightenment. The format is described in scripts/campaigns.py.
 # Stations are places named in the sources of data/enlightenment.txt. The lines between them are schematic.
+# Frederick II: Carlyle, History of Friedrich II, vols. 7-21. His wars are "again": prussia.txt and sevenyears.txt have all armies.
 title | Journeys | Reisen
 side A | #b0391c | German Aufklärung | Deutsche Aufklärung
 side F | #2c4f9e | French philosophes | Französische Philosophen
 side B | #1f6f6a | Britain | Britannien
 side R | #7b3b96 | Scholars of the North and Italy | Gelehrte des Nordens und Italiens
 side M | #a0567c | America | Amerika
+side K | #1f4a7c | Frederick II | Friedrich II.
 
 = voltaire1726 | 1726-1728 | 1,50.2,60 | 1726 Voltaire to England | 1726 Voltaire nach England
 F j 1726 | Voltaire to Calais | Voltaire nach Calais | May 1726 | Mai 1726 | Paris 2.337,48.857; Calais 1.855,50.955
@@ -18,13 +20,49 @@ F s 1729 | Montesquieu to London | Montesquieu nach London | October 1729 | Okto
 = haller | 1728 | 7.6,46.8,120 | 1728 Haller in the Alps | 1728 Haller in den Alpen
 A j | Haller and Gessner through the Alps | Haller und Gessner durch die Alpen | July–August 1728 | Juli–August 1728 | Basel 7.59,47.557; Biel 7.244,47.137; Neuchâtel 6.93,46.99; Lausanne 6.633,46.52; Bex 7.01,46.25; Sion 7.36,46.23; Leukerbad 7.63,46.38; Gemmi Pass 7.61,46.42; Interlaken 7.86,46.686; Meiringen 8.19,46.73; Engelberg 8.4,46.82; Lucerne 8.31,47.05; Zurich 8.541,47.372
 
+= frederick1730 | 1730 | 10.2,50.6,40 | 1730 Frederick’s flight | 1730 Friedrichs Fluchtversuch
+K j 1730 | With his father to the south | Mit dem Vater nach Süden | 15 July–4 August 1730 | 15. Juli–4. August 1730 | Potsdam 13.058,52.4; Wittenberg 12.645,51.866; Leipzig 12.375,51.34; Meuselwitz 12.299,51.043; Saalfeld 11.36,50.648; Coburg 10.964,50.259; Bamberg 10.887,49.891; Nuremberg 11.077,49.454; Ansbach 10.572,49.301; Nördlingen 10.488,48.851; Donauwörth 10.779,48.719; Augsburg 10.898,48.369; Ludwigsburg 9.192,48.897; Heilbronn 9.219,49.142; Steinsfurt 8.908,49.237
+K j 1730 | Under guard to the Rhine | Unter Bewachung an den Rhein | 4–12 August 1730 | 4.–12. August 1730 | Steinsfurt 8.908,49.237; Mannheim 8.466,49.488; Darmstadt 8.652,49.873; Frankfurt 8.682,50.111; Bonn 7.1,50.735; Cologne 6.96,50.94; Wesel 6.62,51.658
+K j 1730 | A prisoner to Küstrin | Als Gefangener nach Küstrin | August–5 September 1730 | August–5. September 1730 | Wesel 6.62,51.658; Mittenwalde 13.54,52.26; Küstrin 14.643,52.583
+
 = linnaeus | 1732 | 20,64.5,20 | 1732 Linnaeus in Lapland | 1732 Linné in Lappland
 R j | Linnaeus through Lapland | Linné durch Lappland | May–October 1732 | Mai–Oktober 1732 | Uppsala 17.635,59.858; Gävle 17.14,60.675; Sundsvall 17.31,62.39; Umeå 20.26,63.825; Lycksele 18.67,64.595; Umeå 20.26,63.825; Luleå 22.15,65.585; Jokkmokk 19.82,66.607; Kvikkjokk 17.72,66.95; Rørstad 15.2,67.6
 R r | Linnaeus back round the Gulf of Bothnia | Linné zurück um den Bottnischen Meerbusen | July–October 1732 | Juli–Oktober 1732 | Rørstad 15.2,67.6; Kvikkjokk 17.72,66.95; Luleå 22.15,65.585; Tornio 24.147,65.848; Oulu 25.47,65.01; Vaasa 21.62,63.1; Turku 22.27,60.45
 
+= frederick1734 | 1734 | 10.8,50.8,36 | 1734 Frederick at the Rhine front | 1734 Friedrich an der Rheinfront
+K j 1734 | To the army on the Rhine | Zum Heer am Rhein | 30 June–7 July 1734 | 30. Juni–7. Juli 1734 | Berlin 13.398,52.517; Hof 11.912,50.321; Nuremberg 11.077,49.454; Heilbronn 9.219,49.142; Wiesental 8.513,49.232
+K j 1734 | Camp and way home | Lager und Heimweg | July–October 1734 | Juli–Oktober 1734 | Wiesental 8.513,49.232; Heidelberg 8.71,49.412; Mainz 8.274,49.999; Frankfurt 8.682,50.111; Bayreuth 11.578,49.946; Berlin 13.398,52.517
+
 = maupertuis | 1736-1737 | 14,58,8 | 1736 Maupertuis to Lapland | 1736 Maupertuis nach Lappland
 F s 1736 | Maupertuis by ship to Stockholm | Maupertuis zu Schiff nach Stockholm | May 1736 | Mai 1736 | Dunkirk 2.37,51.06; North Sea 5,55; Skagen 10.7,57.9; Kattegat 11.4,56.8; Øresund 12.62,56.05; Drogden 12.7,55.5; Bornholm 14.5,55; Öland 17.4,56.5; Landsort 18,58.65; Stockholm 18.6,59.3
 F j 1736 | Maupertuis up the coast to Tornio | Maupertuis die Küste hinauf nach Tornio | June 1736–June 1737 | Juni 1736–Juni 1737 | Stockholm 18.07,59.325; Uppsala 17.635,59.858; Sundsvall 17.31,62.39; Umeå 20.26,63.825; Luleå 22.15,65.585; Tornio 24.147,65.848; Kittisvaara 23.8,66.8
+
+= frederick1738 | 1738 | 9.8,52.3,40 | 1738 Frederick travels with his father | 1738 Friedrich reist mit dem Vater
+K j 1738 | To Kleve and Het Loo | Nach Kleve und Het Loo | 8 July–early August 1738 | 8. Juli–Anfang August 1738 | Berlin 13.398,52.517; Minden 8.917,52.289; Wesel 6.62,51.658; Moyland 6.236,51.756; Het Loo 5.946,52.234
+K j 1738 | Home through Brunswick | Heim über Braunschweig | August 1738 | August 1738 | Het Loo 5.946,52.234; Brunswick 10.524,52.264; Berlin 13.398,52.517
+
+= frederick1740 | 1740 | 14,52.3,20 | 1740 Frederick’s first tour as king | 1740 Friedrichs erste Reise als König
+K j 1740 | Homage in Königsberg | Huldigung in Königsberg | 7–24 July 1740 | 7.–24. Juli 1740 | Berlin 13.398,52.517; Küstrin 14.643,52.583; Köslin 16.18,54.19; Angerburg 21.74,54.213; Trakehnen 22.53,54.57; Gumbinnen 22.2,54.59; Königsberg 20.51,54.706
+K j 1740 | To Bayreuth, Strasbourg and Kleve | Nach Bayreuth, Straßburg und Kleve | August–September 1740 | August–September 1740 | Potsdam 13.058,52.4; Bayreuth 11.578,49.946; Würzburg 9.93,49.794; Frankfurt 8.682,50.111; Strasbourg 7.75,48.581; Wesel 6.62,51.658; Moyland 6.236,51.756
+
+= frederick1741 | 1740-1742 | 16,51,30 | 1740 Frederick takes Silesia | 1740 Friedrich nimmt Schlesien
+again
+K a 1740-1741 | March into Silesia | Einmarsch in Schlesien | 13 December 1740–January 1741 | 13. Dezember 1740–Januar 1741 | Berlin 13.398,52.517; Crossen 15.1,52.05; Glogau 16.09,51.659; Breslau 17.033,51.11; Ohlau 17.29,50.945; Ottmachau 17.17,50.465; Neisse 17.334,50.474
+K a 1741 | Mollwitz and Strehlen | Mollwitz und Strehlen | April–November 1741 | April–November 1741 | Neisse 17.334,50.474; Mollwitz 17.4,50.846; Strehlen 17.065,50.78; Neisse 17.334,50.474; Breslau 17.033,51.11; Berlin 13.398,52.517
+K a 1742 | Winter march to Moravia | Wintermarsch nach Mähren | January–April 1742 | Januar–April 1742 | Berlin 13.398,52.517; Dresden 13.738,51.051; Prague 14.421,50.087; Glatz 16.65,50.44; Landskron 16.61,49.91; Olmütz 17.25,49.594; Selowitz 16.62,49.037
+K a 1742 | To Chotusitz and home | Nach Chotusitz und heim | April–12 July 1742 | April–12. Juli 1742 | Selowitz 16.62,49.037; Chrudim 15.795,49.95; Chotusitz 15.4,49.95; Glatz 16.65,50.44; Berlin 13.398,52.517
+
+= frederick1744 | 1744-1745 | 15,51,34 | 1744 Frederick in Bohemia and Dresden | 1744 Friedrich in Böhmen und Dresden
+again
+K a 1744 | To Prague and Tábor | Nach Prag und Tábor | August–October 1744 | August–Oktober 1744 | Potsdam 13.058,52.4; Torgau 13.005,51.56; Pirna 13.94,50.96; Leitmeritz 14.13,50.53; Prague 14.421,50.087; Tábor 14.66,49.41
+K r 1744 | Retreat through the mountains | Rückzug durchs Gebirge | October–December 1744 | Oktober–Dezember 1744 | Tábor 14.66,49.41; Kolín 15.2,50.03; Königgrätz 15.83,50.21; Nachod 16.16,50.42; Glatz 16.65,50.44; Schweidnitz 16.488,50.843; Berlin 13.398,52.517
+K a 1745 | Hohenfriedberg and Soor | Hohenfriedberg und Soor | March–October 1745 | März–Oktober 1745 | Berlin 13.398,52.517; Neisse 17.334,50.474; Schweidnitz 16.488,50.843; Hohenfriedberg 16.3,50.935; Königgrätz 15.83,50.21; Soor 15.93,50.52; Trautenau 15.91,50.56; Hohenfriedberg 16.3,50.935; Berlin 13.398,52.517
+K a 1745 | To the peace in Dresden | Zum Frieden in Dresden | November–December 1745 | November–Dezember 1745 | Berlin 13.398,52.517; Crossen 15.1,52.05; Görlitz 14.99,51.15; Bautzen 14.42,51.18; Dresden 13.738,51.051; Berlin 13.398,52.517
+
+= frederick1746 | 1746-1755 | 9.4,52.4,36 | 1746 Frederick at the sea and in Holland | 1746 Friedrich am Meer und in Holland
+K j 1746 | To the waters of Pyrmont | Zur Kur nach Pyrmont | 17 May–8 June 1746 | 17. Mai–8. Juni 1746 | Potsdam 13.058,52.4; Brunswick 10.524,52.264; Pyrmont 9.253,51.987; Potsdam 13.058,52.4
+K j 1751 | To the sea at Emden | Ans Meer nach Emden | 31 May–July 1751 | 31. Mai–Juli 1751 | Potsdam 13.058,52.4; Magdeburg 11.63,52.13; Brunswick 10.524,52.264; Minden 8.917,52.289; Bielefeld 8.532,52.021; Lingen 7.317,52.523; Emden 7.206,53.367; Potsdam 13.058,52.4
+K j 1755 | Through Holland in a black wig | Mit schwarzer Perücke durch Holland | June 1755 | Juni 1755 | Potsdam 13.058,52.4; Emden 7.206,53.367; Wesel 6.62,51.658; Amsterdam 4.895,52.372; Utrecht 5.121,52.091; Arnhem 5.9,51.985; Wesel 6.62,51.658; Potsdam 13.058,52.4
 
 = voltaire | 1750-1758 | 8.5,50,18 | 1750 Voltaire with the king and back | 1750 Voltaire beim König und zurück
 F j 1750 | Voltaire to Potsdam | Voltaire nach Potsdam | June–July 1750 | Juni–Juli 1750 | Paris 2.337,48.857; Compiègne 2.83,49.418; Cleves 6.14,51.79; Hanover 9.735,52.372; Potsdam 13.038,52.404
@@ -33,10 +71,37 @@ F r 1753-1755 | Voltaire’s flight to Geneva | Voltaires Flucht nach Genf | Mar
 = winckelmann | 1755 | 12.5,46.5,18 | 1755 Winckelmann to Rome | 1755 Winckelmann nach Rom
 A j | Winckelmann to Rome | Winckelmann nach Rom | September–November 1755 | September–November 1755 | Dresden 13.738,51.051; Regensburg 12.1,49.017; Augsburg 10.9,48.37; Innsbruck 11.4,47.268; Venice 12.335,45.437; Bologna 11.343,44.494; Ancona 13.51,43.616; Rome 12.483,41.895
 
+= frederick1756 | 1756-1757 | 13.9,51.1,36 | 1756 Frederick from Lobositz to Leuthen | 1756 Friedrich von Lobositz nach Leuthen
+again
+K a 1756 | Attack on Saxony | Überfall auf Sachsen | 28 August–October 1756 | 28. August–Oktober 1756 | Potsdam 13.058,52.4; Torgau 13.005,51.56; Dresden 13.738,51.051; Pirna 13.94,50.96; Lobositz 14.03,50.51; Dresden 13.738,51.051
+K a 1757 | To Prague and Kolín | Nach Prag und Kolin | April–18 June 1757 | April–18. Juni 1757 | Dresden 13.738,51.051; Lobositz 14.03,50.51; Prague 14.421,50.087; Kolín 15.2,50.03
+K r 1757 | Out of Bohemia | Aus Böhmen heraus | June–August 1757 | Juni–August 1757 | Kolín 15.2,50.03; Leitmeritz 14.13,50.53; Pirna 13.94,50.96; Bautzen 14.42,51.18; Dresden 13.738,51.051
+K a 1757 | Against the French | Gegen die Franzosen | August–5 November 1757 | August–5. November 1757 | Dresden 13.738,51.051; Erfurt 11.029,50.978; Buttelstädt 11.34,51.08; Leipzig 12.375,51.34; Torgau 13.005,51.56; Leipzig 12.375,51.34; Rossbach 11.89,51.27
+K a 1757 | To Silesia by forced marches | In Eilmärschen nach Schlesien | November–December 1757 | November–Dezember 1757 | Rossbach 11.89,51.27; Leipzig 12.375,51.34; Bautzen 14.42,51.18; Görlitz 14.99,51.15; Parchwitz 16.41,51.28; Leuthen 16.753,51.152; Breslau 17.033,51.11
+
+= frederick1758 | 1758-1759 | 15.3,51.1,34 | 1758 Frederick from Zorndorf to Kunersdorf | 1758 Friedrich von Zorndorf nach Kunersdorf
+again
+K a 1758 | To Olmütz | Nach Olmütz | March–1 July 1758 | März–1. Juli 1758 | Breslau 17.033,51.11; Schweidnitz 16.488,50.843; Neisse 17.334,50.474; Troppau 17.9,49.94; Olmütz 17.25,49.594
+K a 1758 | Against the Russians at Zorndorf | Gegen die Russen bei Zorndorf | July–25 August 1758 | Juli–25. August 1758 | Olmütz 17.25,49.594; Leitomischl 16.31,49.87; Königgrätz 15.83,50.21; Landeshut 16.03,50.78; Liegnitz 16.17,51.22; Crossen 15.1,52.05; Frankfurt an der Oder 14.553,52.343; Küstrin 14.643,52.583; Zorndorf 14.65,52.67
+K a 1758 | Hochkirch and the march to Neisse | Hochkirch und der Marsch nach Neiße | September–December 1758 | September–Dezember 1758 | Zorndorf 14.65,52.67; Dresden 13.738,51.051; Bautzen 14.42,51.18; Hochkirch 14.57,51.15; Görlitz 14.99,51.15; Schweidnitz 16.488,50.843; Neisse 17.334,50.474; Görlitz 14.99,51.15; Dresden 13.738,51.051; Breslau 17.033,51.11
+K a 1759 | To Kunersdorf | Nach Kunersdorf | March–12 August 1759 | März–12. August 1759 | Breslau 17.033,51.11; Landeshut 16.03,50.78; Schmottseifen 15.575,51.045; Sagan 15.32,51.62; Müllrose 14.417,52.246; Reitwein 14.58,52.49; Kunersdorf 14.61,52.35
+K r 1759 | After the defeat | Nach der Niederlage | August 1759–spring 1760 | August 1759–Frühjahr 1760 | Kunersdorf 14.61,52.35; Reitwein 14.58,52.49; Fürstenwalde 14.06,52.36; Sagan 15.32,51.62; Glogau 16.09,51.659; Meissen 13.47,51.163; Freiberg 13.343,50.918
+
+= frederick1760 | 1760-1763 | 14.7,51.3,34 | 1760 Frederick from Liegnitz to the peace | 1760 Friedrich von Liegnitz bis zum Frieden
+again
+K a 1760 | To Dresden and Liegnitz | Nach Dresden und Liegnitz | April–August 1760 | April–August 1760 | Freiberg 13.343,50.918; Meissen 13.47,51.163; Dresden 13.738,51.051; Bunzlau 15.565,51.265; Liegnitz 16.17,51.22; Breslau 17.033,51.11; Schweidnitz 16.488,50.843
+K a 1760 | To Torgau, winter in Leipzig | Nach Torgau, Winter in Leipzig | October 1760–March 1761 | Oktober 1760–März 1761 | Schweidnitz 16.488,50.843; Sagan 15.32,51.62; Lübben 13.89,51.94; Wittenberg 12.645,51.866; Düben 12.59,51.59; Torgau 13.005,51.56; Meissen 13.47,51.163; Leipzig 12.375,51.34
+K a 1761-1762 | Camp of Bunzelwitz, winter in Breslau | Lager von Bunzelwitz, Winter in Breslau | March 1761–May 1762 | März 1761–Mai 1762 | Leipzig 12.375,51.34; Meissen 13.47,51.163; Görlitz 14.99,51.15; Bunzelwitz 16.46,50.89; Strehlen 17.065,50.78; Breslau 17.033,51.11
+K a 1762 | Burkersdorf and Schweidnitz | Burkersdorf und Schweidnitz | July–December 1762 | Juli–Dezember 1762 | Breslau 17.033,51.11; Burkersdorf 16.47,50.79; Schweidnitz 16.488,50.843; Meissen 13.47,51.163; Gotha 10.7,50.95; Leipzig 12.375,51.34
+K j 1763 | Home after seven years | Heim nach sieben Jahren | 16–30 March 1763 | 16.–30. März 1763 | Leipzig 12.375,51.34; Moritzburg 13.68,51.167; Breslau 17.033,51.11; Frankfurt an der Oder 14.553,52.343; Berlin 13.398,52.517
+
 = rousseau | 1762-1767 | 2.5,49.5,20 | 1762 Rousseau in exile | 1762 Rousseau im Exil
 F j 1762-1765 | Rousseau flees to Switzerland | Rousseau flieht in die Schweiz | June 1762–October 1765 | Juni 1762–Oktober 1765 | Montmorency 2.322,48.989; Dijon 5.04,47.32; Yverdon 6.641,46.779; Môtiers 6.612,46.91; St. Peter’s Island 7.13,47.068; Basel 7.59,47.557; Strasbourg 7.75,48.581
 F j 1765-1766 | Rousseau with Hume to England | Rousseau mit Hume nach England | December 1765–January 1766 | Dezember 1765–Januar 1766 | Strasbourg 7.75,48.581; Paris 2.337,48.857; Calais 1.855,50.955; Dover 1.32,51.13; London -0.12,51.508; Wootton -1.872,53.012
 F r 1767 | Rousseau back to France | Rousseau zurück nach Frankreich | May 1767 | Mai 1767 | Wootton -1.872,53.012; Spalding -0.15,52.79; Dover 1.32,51.13; Calais 1.855,50.955; Amiens 2.3,49.894; Trye 1.76,49.28
+
+= frederick1763 | 1763 | 9.8,52.2,36 | 1763 Frederick counts the damage | 1763 Friedrich besichtigt die Schäden
+K j 1763 | Through the ruined west | Durch den zerstörten Westen | 2–13 June 1763 | 2.–13. Juni 1763 | Potsdam 13.058,52.4; Magdeburg 11.63,52.13; Halberstadt 11.05,51.895; Minden 8.917,52.289; Lippstadt 8.345,51.674; Hamm 7.82,51.68; Wesel 6.62,51.658; Krefeld 6.56,51.333; Geldern 6.325,51.52; Cleves 6.14,51.79; Potsdam 13.058,52.4
 
 = smith | 1764-1766 | 1,49.5,14 | 1764 Adam Smith in France | 1764 Adam Smith in Frankreich
 B j | Adam Smith to Toulouse, Geneva and Paris | Adam Smith nach Toulouse, Genf und Paris | February 1764–November 1766 | Februar 1764–November 1766 | London -0.12,51.508; Dover 1.32,51.13; Calais 1.855,50.955; Paris 2.337,48.857; Bordeaux -0.58,44.838; Toulouse 1.444,43.604; Montpellier 3.877,43.611; Geneva 6.147,46.204; Paris 2.337,48.857; Compiègne 2.83,49.418
@@ -47,9 +112,25 @@ F j | Madame Geoffrin by way of Vienna to Warsaw | Madame Geoffrin über Wien na
 = beccaria | 1766 | 6,47.3,30 | 1766 Beccaria to Paris | 1766 Beccaria nach Paris
 R j | Beccaria and Alessandro Verri to Paris | Beccaria und Alessandro Verri nach Paris | October 1766 | Oktober 1766 | Milan 9.19,45.465; Turin 7.686,45.07; Mont Cenis 6.9,45.26; Lyon 4.83,45.76; Paris 2.337,48.857
 
+= frederick1769 | 1769-1770 | 15.6,51,34 | 1769 Frederick meets the emperor | 1769 Friedrich trifft den Kaiser
+K j 1769 | Joseph II at Neisse | Joseph II. in Neiße | August 1769 | August 1769 | Potsdam 13.058,52.4; Breslau 17.033,51.11; Neisse 17.334,50.474
+K j 1770 | Return visit in Moravia | Gegenbesuch in Mähren | September 1770 | September 1770 | Neisse 17.334,50.474; Mährisch-Neustadt 17.121,49.771
+
 = diderot | 1773-1774 | 16,54,10 | 1773 Diderot to Petersburg | 1773 Diderot nach Petersburg
 F j | Diderot to Catherine II | Diderot zu Katharina II. | June–October 1773 | Juni–Oktober 1773 | Paris 2.337,48.857; The Hague 4.3,52.08; Düsseldorf 6.776,51.226; Leipzig 12.375,51.34; Dresden 13.738,51.051; Königsberg 20.51,54.706; Riga 24.106,56.949; Narva 28.19,59.377; St Petersburg 30.305,59.941
 
 = franklin | 1776 | -36,45,3 | 1776 Franklin to Paris | 1776 Franklin nach Paris
 M s | Franklin crosses the Atlantic on the Reprisal | Franklin überquert auf der Reprisal den Atlantik | October–December 1776 | Oktober–Dezember 1776 | Philadelphia -75.13,39.93; Delaware Bay -75.1,39.0; Atlantic -65,40; Atlantic -40,45; Atlantic -15,47.5; Quiberon Bay -3,47.5
 M j | Franklin to Paris | Franklin nach Paris | December 1776 | Dezember 1776 | Auray -2.98,47.67; Nantes -1.55,47.218; Paris 2.337,48.857
+
+= frederick1778 | 1778-1779 | 15.2,51.3,34 | 1778 Frederick’s Potato War | 1778 Friedrichs Kartoffelkrieg
+again
+K a 1778 | To the camp at Jaroměř | Ins Lager bei Jaroměř | April–July 1778 | April–Juli 1778 | Berlin 13.398,52.517; Silberberg 16.64,50.57; Nachod 16.16,50.42; Jaroměř 15.92,50.356
+K r 1778-1779 | Back over the mountains | Zurück über die Berge | autumn 1778–May 1779 | Herbst 1778–Mai 1779 | Jaroměř 15.92,50.356; Schatzlar 15.91,50.655; Breslau 17.033,51.11; Berlin 13.398,52.517
+
+= frederick1779 | 1779 | 12.7,52.6,160 | 1779 Frederick in the Rhinluch | 1779 Friedrich im Rhinluch
+K j 1779 | A day in the Rhinluch | Ein Tag im Rhinluch | 23 July 1779 | 23. Juli 1779 | Potsdam 13.058,52.4; Königshorst 12.79,52.71; Rhinluch 12.765,52.812; Neustadt 12.44,52.855; Stölln 12.383,52.748; Rathenow 12.34,52.605
+
+= frederick1785 | 1785 | 15.2,51.4,36 | 1785 Frederick’s last review | 1785 Friedrichs letzte Heerschau
+K j 1785 | To the review at Gross-Tinz | Zur Heerschau bei Groß Tinz | 16–25 August 1785 | 16.–25. August 1785 | Potsdam 13.058,52.4; Crossen 15.1,52.05; Glogau 16.09,51.659; Hirschberg 15.735,50.903; Schweidnitz 16.488,50.843; Silberberg 16.64,50.57; Glatz 16.65,50.44; Gross-Tinz 16.93,50.89
+K j 1785 | Home by Neisse and Breslau | Heim über Neiße und Breslau | late August 1785 | Ende August 1785 | Gross-Tinz 16.93,50.89; Neisse 17.334,50.474; Breslau 17.033,51.11; Potsdam 13.058,52.4

@@ -101,7 +101,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | Christian orders with their habits, their monasteries and their day by the hour |
 | [World Wars](https://orbiseum.com/#worldwars) | 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead |
 | [Slave trade](https://orbiseum.com/#slavetrade) | The trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved |
-| [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 31 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
+| [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 46 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
 | [Writers](https://orbiseum.com/#writers) | Portraits, books and a room for Theodor Fontane |
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
 | [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |
