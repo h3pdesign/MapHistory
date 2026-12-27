@@ -25,7 +25,14 @@ def noise(p,scale,seed=0):
 class Volume:
     def __init__(self,low,high,step):
         self.low=np.array(low,float);self.step=step;self.n=np.maximum(2,np.ceil((np.array(high)-low)/step).astype(int))
-        self.axes=[(self.low[i]+np.arange(self.n[i])*step).astype(F) for i in range(3)];self.d=np.full(self.n,9,F)
+        self.cover=0;self.heads=[];self.axes=[(self.low[i]+np.arange(self.n[i])*step).astype(F) for i in range(3)];self.d=np.full(self.n,9,F)
+    def paint(self,**inks):
+        """Gives each part a colour, a number of the palette: skin, robe, cloak, hair, wing, metal. From then on use() chooses it."""
+        self.palette={**getattr(self,'palette',{}),**inks}
+        if not hasattr(self,'inks'):self.inks=np.zeros(self.n,np.uint8);self.ink=0
+    def use(self,name):
+        """A name from paint() or a number."""
+        if hasattr(self,'inks'):self.ink=self.palette.get(name,self.ink) if isinstance(name,str) else name
     def part(self,low,high):
         cut=[slice(*np.clip([int((low[i]-self.low[i])/self.step),int((high[i]-self.low[i])/self.step)+2],0,self.n[i])) for i in range(3)]
         x,y,z=(self.axes[i][cut[i]] for i in range(3))
@@ -37,6 +44,7 @@ class Volume:
         new=shape(p)
         if skin is not None:new=new-skin(p)
         new=np.broadcast_to(new,self.d[cut].shape).astype(F);old=self.d[cut]
+        if not carve and hasattr(self,'inks'):self.inks[cut]=np.where(new<np.minimum(old+self.cover,k),self.ink,self.inks[cut])
         if carve:new=-new;h=np.maximum(k-np.abs(old-new),0)/k;self.d[cut]=np.maximum(old,new)+h*h*k*.25
         else:h=np.maximum(k-np.abs(old-new),0)/k;self.d[cut]=np.minimum(old,new)-h*h*k*.25
     def cone(self,a,b,ra,rb,k=.02,carve=False,skin=None):
@@ -103,26 +111,29 @@ def curls(size,deep,seed=0):
 
 def head(v,c,R,s,female=False,beard=False,hair='short',helmet=False,seed=0,cry=False):
     """c is the middle of the skull, s the height of the head."""
-    P=lambda x,y,z:c+R@np.array([x,y,z])*s
+    P=lambda x,y,z:c+R@np.array([x,y,z])*s;v.use('skin')
     v.egg(P(0,.08,-.03),np.array([.36,.42,.44])*s,R,.02*s)
     v.cone(P(0,-.18,.08),P(0,-.34,.2),.25*s,.13*s,.12*s)
+    v.heads.append((c,s))
     # Cheeks, brow, nose, eyes and mouth.
     for e in (-1,1):
         v.egg(P(e*.17,-.1,.24),np.array([.12,.13,.11])*s,R,.1*s)
         v.cone(P(e*.05,.1,.39),P(e*.24,.1 if female else .13,.29),.045*s,.04*s,.06*s)
         v.egg(P(e*.155,.015,.40),np.array([.1,.065,.075])*s,R,.05*s,carve=True)
-        v.egg(P(e*.155,.012,.325),np.array([.07,.05,.05])*s,R,.012*s)
+        v.use('eye');v.egg(P(e*.155,.012,.325),np.array([.07,.05,.05])*s,R,.012*s)
+        if hasattr(v,'inks') and 'pupil' in v.palette:v.use('pupil');v.cover=.006*s;v.egg(P(e*.155,.01,.36),np.array([.026,.03,.03])*s,R,.001);v.cover=.004*s;v.use('hair');v.cone(P(e*.07,.125,.4),P(e*.25,.125,.3),.014*s,.008*s,.004);v.cover=0
+        v.use('skin')
         v.egg(P(e*.36,-.02,-.02),np.array([.03,.1,.07])*s,R,.02*s)
     v.cone(P(0,.1,.4),P(0,-.1,.505),.04*s,.062*s,.05*s);v.egg(P(0,-.115,.44),np.array([.085,.04,.06])*s,R,.03*s)
     if cry:v.egg(P(0,-.25,.4),np.array([.085,.06,.09])*s,R,.03*s,carve=True)
-    else:v.egg(P(0,-.222,.385),np.array([.1,.03,.05])*s,R,.02*s);v.egg(P(0,-.275,.375),np.array([.08,.032,.05])*s,R,.02*s);v.cone(P(-.09,-.248,.42),P(.09,-.248,.42),.008*s,.008*s,.015*s,carve=True)
-    v.egg(P(0,-.36,.3),np.array([.1,.07,.08])*s,R,.06*s)
-    lock=curls(.17*s,.05*s,seed)
+    else:v.use('lip');v.egg(P(0,-.222,.385),np.array([.1,.03,.05])*s,R,.02*s);v.egg(P(0,-.275,.375),np.array([.08,.032,.05])*s,R,.02*s);v.cone(P(-.09,-.248,.42),P(.09,-.248,.42),.008*s,.008*s,.015*s,carve=True)
+    v.use('skin');v.egg(P(0,-.36,.3),np.array([.1,.07,.08])*s,R,.06*s)
+    lock=curls(.17*s,.05*s,seed);v.use('hair')
     if beard:
         v.egg(P(0,-.43,.17),np.array([.24,.24,.2])*s,R,.05*s,skin=lock)
         for e in (-1,1):v.cone(P(e*.06,-.19,.42),P(e*.2,-.3,.3),.045*s,.05*s,.03*s,skin=lock)
     if helmet:
-        v.egg(P(0,.28,-.07),np.array([.43,.36,.48])*s,R,.01*s);v.egg(P(0,-.02,-.24),np.array([.38,.34,.3])*s,R,.04*s);v.cone(P(-.27,.2,.27),P(.27,.2,.27),.035*s,.035*s,.02*s)
+        v.use('metal');v.egg(P(0,.28,-.07),np.array([.43,.36,.48])*s,R,.01*s);v.egg(P(0,-.02,-.24),np.array([.38,.34,.3])*s,R,.04*s);v.cone(P(-.27,.2,.27),P(.27,.2,.27),.035*s,.035*s,.02*s)
         crest=[P(0,.62,.42),P(0,.82,.15),P(0,.86,-.15),P(0,.72,-.5),P(0,.35,-.75),P(0,-.1,-.8)];v.chain(crest,np.array([.07,.1,.12,.12,.1,.05])*s,.03*s,skin=curls(.12*s,.03*s,seed))
     else:
         big=1 if hair!='short' else .8
@@ -150,12 +161,12 @@ def person(v,at,size=2.05,turn=0,lean=0,pitch=0,chest=None,look=None,arms=((-20,
            female=False,dress=None,hips=False,cloak=None,snakes=None,wings=None,hands=(True,True),feet=None,seed=0,tail=None,**face):
     """at is the middle of the hips. arms and legs give the directions of upper and lower limb, left of the picture first.
     dress is None, 'long', 'short' or 'hips'. chest turns the upper body, look the head: (yaw,lean,pitch). snakes takes the place of the legs."""
-    s=size;at=np.array(at,float);slim=.95 if female else 1.17;out={}
+    s=size;at=np.array(at,float);slim=.95 if female else 1.17;out={};v.cover=0
     H=rot(turn,lean,pitch);C=rot(*chest) if chest else H;L=rot(*look) if look else C
     mid=at+H@np.array([0,.06,0])*s
     P=lambda x,y,z:at+H@np.array([x,y,z])*s
     Q=lambda x,y,z:mid+C@np.array([x,y-.06,z])*s
-    k=.02*s
+    k=.02*s;v.use('skin')
     v.egg(P(0,.0,0),np.array([.1,.07,.072])*s,H,k);v.egg(Q(0,.1,.004),np.array([.082*slim,.1,.058*slim])*s,C,k*1.6)
     v.egg(Q(0,.215,-.004),np.array([.104*slim,.115,.07*slim])*s,C,k*1.4)
     neck=Q(0,.335,-.012);skull=Q(0,.335,-.012)+(C@np.array([0,.035,.004])+L@np.array([0,.055,.012]))*s
@@ -208,7 +219,7 @@ def person(v,at,size=2.05,turn=0,lean=0,pitch=0,chest=None,look=None,arms=((-20,
             along=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(line,axis=0),axis=1))])
             v.chain(line,r,.012*s,skin=scales(line,along,s));e=line[-1];d=line[-1]-line[-4];d/=np.linalg.norm(d)
             v.egg(e+d*.01*s,np.array([.026,.038,.021])*s,frame(d),.012*s);v.egg(e+d*.03*s+np.array([0,.012,.012])*s,np.array([.008]*3)*s,None,.004*s)
-    if dress:garment(v,P,Q,H,C,joints,hip,s,dress,seed,female)
+    if dress:garment(v,P,Q,H,C,joints,hip,s,dress,seed,female);v.cover=0
     if cloak:drape(v,cloak,s,seed)
     head(v,skull,L,.128*s*(.95 if female else 1),female=female,seed=seed,**face)
     if wings:
@@ -222,7 +233,7 @@ def frame(u):
 def scales(line,along,s):
     return lambda p:(.0022*s*np.sin((p[0]+p[1])*150/s)*np.sin((p[0]-p[1])*150/s)).astype(F)
 def garment(v,P,Q,H,C,joints,hip,s,kind,seed,female):
-    belt=P(0,.075,.0);wide=.013*s
+    v.use('robe');v.cover=.03*s
     down=folds(P(0,.42,0)+np.array([0,.0,0]),17,.021*s,seed,start=.27*s)
     if hip:
         (a,b,c),(d,e,f)=hip;end=1 if kind=='long' else .42 if kind=='short' else .8
@@ -250,6 +261,7 @@ def garment(v,P,Q,H,C,joints,hip,s,kind,seed,female):
         v.chain([P(-.1,.035,.02),P(-.05,.02,.072),P(.03,.012,.078),P(.1,.03,.03)],np.array([.026,.03,.03,.024])*s,.02*s,skin=curls(.05*s,.006*s,seed))
 def drape(v,parts,s,seed):
     """Cloaks in the wind: each part is a list of pairs of points, the two edges of the cloth from where it is held to its end."""
+    v.use('cloak')
     for n,edges in enumerate(parts):
         a=np.array([e[0] for e in edges],float);b=np.array([e[1] for e in edges],float);u=curve(a,14);w=curve(b,14)
         m=min(len(u),len(w));u,w=u[:m],w[:m];r=np.random.default_rng(seed+n);ph=r.uniform(0,6)
@@ -259,7 +271,7 @@ def drape(v,parts,s,seed):
             v.sheet(u[i],u[i+1],w[i],.017*s,.01*s,skin=wave);v.sheet(u[i+1],w[i+1],w[i],.017*s,.01*s,skin=wave)
 def wing(v,a,spread,out,s,e,seed):
     """spread is the direction of the long feathers' middle, in degrees."""
-    a=np.array(a,float);arm=[a,a+way(spread+e*28,out)*.16*s,a+way(spread+e*8,out)*.36*s];v.chain(arm,np.array([.04,.036,.02])*s,.03*s,skin=curls(.05*s,.004*s,seed))
+    v.use('wing');a=np.array(a,float);arm=[a,a+way(spread+e*28,out)*.16*s,a+way(spread+e*8,out)*.36*s];v.chain(arm,np.array([.04,.036,.02])*s,.03*s,skin=curls(.05*s,.004*s,seed))
     for row,(n,long_,wide,z) in enumerate(((11,.34,.021,-.022),(10,.2,.02,-.006),(9,.11,.018,.008))):
         for i in range(n):
             t=i/(n-1);o=arm[0]*(1-t)**2+2*t*(1-t)*arm[1]+t*t*arm[2];d=way(spread-e*(62-58*t)+0,out);l=long_*(.62+.5*t)*s
@@ -354,10 +366,53 @@ def simpler(p,f,count):
     p,f=fast_simplification.simplify(p.astype('f4'),f.astype('i4'),target_count=count,agg=4);nor=np.zeros_like(p);t=np.cross(p[f[:,1]]-p[f[:,0]],p[f[:,2]]-p[f[:,0]])
     for k in range(3):np.add.at(nor,f[:,k],t)
     return p,nor/(np.linalg.norm(nor,axis=1)[:,None]+1e-12),f
+def cloth(v,axis,top,bottom,inside=None,open_=60,folds_=9,deep=.16,crisp=.05,thick=.012,seed=0,face=0,swing=(0,0)):
+    """A heavy cloak around a figure, from the shoulders to the ground, open in front by an angle to both sides of face (degrees). axis is the
+    point on the ground, top and bottom are (height,half width,half depth), swing moves the hem. Outside it takes the colour cloak, inside
+    another one. The folds are deep and break where the cloth meets the ground, as in late Gothic carving."""
+    ax,ay,az=axis;(y1,w1,d1),(y0,w0,d0)=top,bottom;r=np.random.default_rng(seed);ph=r.uniform(0,6.283,4)
+    def shape(p,side=False):
+        t=np.clip((y1-(p[1]-ay))/(y1-y0),0,1);e=t**.8;x=p[0]-ax-swing[0]*t*t;z=p[2]-az-swing[1]*t*t;W=w1+(w0-w1)*e;D=d1+(d0-d1)*e
+        # Over the shoulders the cloth closes to the neck.
+        cap=np.sqrt(np.clip((y1-(p[1]-ay))/(.16*(y1-y0)),0.02,1));W=W*cap;D=D*cap
+        a=np.arctan2(x/W,z/D)-np.radians(face);a=np.arctan2(np.sin(a),np.cos(a));b=np.abs(a);q=np.sqrt((x/W)**2+(z/D)**2)
+        w=a*folds_/2+ph[0]+.5*np.sin(t*5+ph[1]);wave=1.3*np.abs(np.sin(w))**.8-.8+.35*np.abs(np.sin(w*2.3+ph[2]+t*3))
+        n=noise((p[0],p[1]*1.4,p[2]),.42*(y1-y0)/2,seed+5);R=1+deep*np.minimum(1,t*2.2)*wave-crisp*(t>.1)*np.abs(n)*2*t
+        size=np.minimum(W,D);g=(q-R)*size*.62;h=np.abs(g)-thick
+        gap=(np.radians(open_)*(.45+.55*t)-b)*size*.8;end=np.maximum((p[1]-ay)-y1,y0-(p[1]-ay))
+        out=np.maximum(np.maximum(h,gap),end);return (out,g) if side else out
+    low=np.array([ax-w0*1.5-abs(swing[0]),ay+y0,az-d0*1.5-abs(swing[1])]);high=np.array([ax+w0*1.5+abs(swing[0]),ay+y1,az+d0*1.5+abs(swing[1])])
+    v.use('cloak')
+    if hasattr(v,'inks') and inside is not None:
+        cut,p=v.part(low-.05,high+.05);d,g=shape(p,True);d=np.broadcast_to(d,v.d[cut].shape);v.inks[cut]=np.where(d<v.d[cut],np.where(np.broadcast_to(g,d.shape)>0,v.ink,inside),v.inks[cut])
+        keep=v.inks.copy();v.put(low,high,shape,.008);v.inks=keep
+    else:v.put(low,high,shape,.008)
+def sleeves(v,j,s,wide=1.,seed=0):
+    """Sleeves down to the wrists, and the cloth over the chest."""
+    v.use('robe');v.cover=.03*s;c=j['chest'];v.egg(c+np.array([0,-.005,.008])*s,np.array([.118,.125,.09])*s,None,.03*s,skin=folds(c+np.array([0,.3,0])*s,15,.012*s,seed+8))
+    for i,(a,b,c,f) in enumerate(j['arms']):
+        k=folds(a+np.array([0,.3*s,0]),16,.012*s,seed+i);v.cone(a,b,.043*s*wide,.036*s*wide,.012*s,skin=k);v.cone(b,c-f*.01*s,.036*s*wide,.03*s*wide,.012*s,skin=k)
+    v.cover=0
+def solid(v,count):
+    """Points, normals and triangles, and the colour of every point where the volume has colours."""
+    p,n,f=mesh(v);p,n,f=simpler(p,f,count) if len(f)>count else (p,n,f)
+    if not hasattr(v,'inks'):return p,n,f
+    # The colour counts just inside the surface.
+    i=np.clip(np.round((p-n*v.step*.6-v.low)/v.step).astype(int),0,np.array(v.n)-1);return p,n,f,v.inks[tuple(i.T)]
+def fine(make,step,count,head_count):
+    """make(step,low,high) carves a figure: its heads once more in a third of the step, for eyes and lips. Gives one mesh."""
+    v=make(step);whole=solid(v,count);parts=[]
+    for c,s in v.heads:
+        low,high=c-np.array([.8,.62,.8])*s,c+np.array([.8,.85,.85])*s;parts.append(solid(make(step/3,low,high),head_count))
+        # What lies in the box of the head goes from the rest.
+        p,n,f,ink=whole;gone=((p>low+step*.8)&(p<high-step*.8)).all(1);f=f[~gone[f].all(1)];used=np.unique(f);new=np.zeros(len(p),int);new[used]=np.arange(len(used));whole=p[used],n[used],new[f],ink[used]
+    p,n,f,ink=whole
+    for q,m,g,i in parts:f=np.vstack([f,g+len(p)]);p=np.vstack([p,q]);n=np.vstack([n,m]);ink=np.concatenate([ink,i])
+    return p,n,f,ink
 def pack(parts):
-    """Meshes in one file for unpack() of src/sculptures/kit.js: numbers of points and triangles and the box of each, then their points (16 bits), normals (8 bits) and triangles."""
-    head,body=[len(parts)],b''
-    for p,n,f in parts:
+    """Meshes in one file for unpack() of src/sculptures/kit.js: numbers of points and triangles and the box of each, then their points (16 bits), triangles, normals (8 bits) and colours. A number of parts below zero says that there are colours."""
+    painted=len(parts[0])>3;head,body=[-len(parts) if painted else len(parts)],b''
+    for p,n,f,*ink in parts:
         low,span=p.min(0),(p.max(0)-p.min(0)).max();assert len(p)<65536
-        head+=[len(p),len(f),*low,span];b=np.round((p-low)/span*65535).astype('<u2').tobytes()+np.round(f).astype('<u2').tobytes()+np.round(n*127).astype('i1').tobytes();body+=b+bytes(-len(b)%4)
+        head+=[len(p),len(f),*low,span];b=np.round((p-low)/span*65535).astype('<u2').tobytes()+np.round(f).astype('<u2').tobytes()+np.round(n*127).astype('i1').tobytes()+(ink[0].astype('u1').tobytes() if painted else b'');body+=b+bytes(-len(b)%4)
     return np.array(head,'<f4').tobytes()+body
