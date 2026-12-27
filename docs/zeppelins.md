@@ -32,7 +32,7 @@ The models: [airships.js](../src/airships.js) holds the measures of each ship, i
 - [Airships.net](https://www.airships.net/): measures, dates and the flights of 1924 to 1939.
 - Ian Castle, [Zeppelin raids](https://www.iancastlezeppelin.co.uk/): courses and times of the raids on Britain.
 - Lists of all Zeppelins: [Puget Airship Society](https://www.pugetairship.org/zeppelins/list_1.html), [GlobalSecurity](https://www.globalsecurity.org/military/world/europe/de-luftschiff-lz-list.htm) and [Luftschiff.de](https://www.luftschiff.de/), which differ by days for some ships. For the types k, l, s and t no model stands here.
-- Every ship, flight, person, place and event names its own source.
+- Every ship, flight, person, place and event names its own source, a ship also several (lines `s` in zeppelins.txt).
 
 ## Limits
 

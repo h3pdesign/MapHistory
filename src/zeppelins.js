@@ -138,7 +138,7 @@ export function createZeppelins(leave){
       make('div','zepTiles',...pick(['world1929','africa1917','hindenburg1937','first1900','arctic1931','london1915'],'flights').map(f=>tile(f,photo(f)||model3(f.ship)))),globeLink(),exact)
   }
   const steps=x=>{const all=found(),i=all.indexOf(x),step=by=>{const n=all[i+by];return n&&button('zepStep',()=>show(n,false),by<0?icon(ArrowLeft):'',of(n.n),by>0?make('span','',icon(ArrowUpRight)):'')};return make('div','zepSteps',i>0&&step(-1),i>=0&&step(1))}
-  const top=text=>button('zepAll',()=>back(),icon(ArrowLeft),text),source=x=>make('p','zepSource',t('Source: ','Quelle: '),outward(x.src[0],x.src[1]))
+  const top=text=>button('zepAll',()=>back(),icon(ArrowLeft),text),source=x=>make('p','zepSource',x.more?t('Sources: ','Quellen: '):t('Source: ','Quelle: '),...[x.src,...x.more||[]].flatMap((s,i)=>[i?', ':'',outward(...s)]))
   const life=x=>[make('h3','',t('Life story','Lebenslauf')),make('ul','zepLife',...x.life.map(([d,en,de])=>make('li','',make('b','',brief(d)),make('span','',t(en,de)))))]
   const link=(x,sign,extra)=>make('li','',button('',()=>show(x),icon(sign),make('span','',of(x.n)),extra&&make('small','',extra)))
   /** How the ship was held at her stops, each place once. */

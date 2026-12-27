@@ -32,6 +32,7 @@ def read():
                 key,en,de,years,jahre,pic,source,url=rest
                 item={'id':key,'n':[en,de],'y':[years,jahre],**picture(pic),'src':[source,url],'life':[]}
                 people.append(item)
+            elif kind=='s': assert len(rest)==2; item.setdefault('more',[]).append(rest)
             elif kind in 'tp': assert len(rest)==2; item[kind]=rest
             elif kind=='e': assert len(rest)==3; item['life'].append(rest)
             elif kind=='.':

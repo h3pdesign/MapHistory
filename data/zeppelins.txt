@@ -5,6 +5,7 @@
 # > id|airship|name|German name|years|kilometres|picture and its source or -|source|address     a flight
 #   war after the id: a raid. loop after the id: the flight can go on from its end.
 # @ id|name|German name|born and died|years in German|picture and its source|source|address     a person
+# s source|address                a further source
 # t English|German                 one line below the name
 # p English|German                 the story
 # e date|English|German            a moment of a life
@@ -21,11 +22,13 @@ e 1900-10|Two more flights show that the ship can be steered, but only in light 
 e 1901|The ship is dismantled. Only Ludwig Dürr stays with the count.|Das Schiff wird zerlegt. Nur Ludwig Dürr bleibt beim Grafen.
 
 = lz2|LZ 2|early|LZ 2|LZ 2|1906-01-17|1906-01-18|128|11.7|11300|2 Daimler, 85 hp each|2 Daimler, je 85 PS|43|||-|Luftschiff.de. LZ 2|https://www.luftschiff.de/2_luftschiffe/2_002.htm
+s This Day in Aviation. 18 January 1906|https://www.thisdayinaviation.com/18-january-1906/
+s All-Aero. Zeppelin LZ 2|https://all-aero.com/2025/05/09/zeppelin-lz-2/
 t One flight, then a storm|Eine Fahrt, dann ein Sturm
-p Six years after the first ship the count can afford a second one. Her engines give almost six times the power, and triangular girders make the frame much stiffer. On her only real flight she climbs too high, both engines fail, and the wind carries her to the Allgäu. She lands well, but there is no shed far and wide.|Sechs Jahre nach dem ersten Schiff kann sich der Graf ein zweites leisten. Die Motoren leisten fast das Sechsfache, und dreieckige Träger machen das Gerippe viel steifer. Auf der einzigen richtigen Fahrt steigt das Schiff zu hoch, beide Motoren fallen aus, und der Wind trägt es ins Allgäu. Die Landung gelingt, doch weit und breit gibt es keine Halle.
-e 1905-11-30|A first attempt ends on the water of Lake Constance.|Ein erster Versuch endet auf dem Wasser des Bodensees.
-e 1906-01-17|First flight and landing near Kißlegg.|Erste Fahrt und Landung bei Kißlegg.
-e 1906-01-18|A storm in the night wrecks the moored ship. Her engines go into LZ 3.|Ein Sturm in der Nacht zerstört das verankerte Schiff. Seine Motoren kommen in LZ 3.
+p Count Zeppelin’s second ship has almost six times the power of the first, and girders with a triangular section make her frame stiffer. On 17 January 1906 the cooling of the front engine fails, and soon the other stops as well. She drifts to the Allgäu and lands near Kißlegg. In the night a storm wrecks her.|Das zweite Schiff des Grafen Zeppelin hat fast die sechsfache Leistung des ersten, und Träger mit dreieckigem Querschnitt machen das Gerippe steifer. Am 17. Januar 1906 versagt die Kühlung des vorderen Motors, und bald steht auch der andere. Das Schiff treibt ins Allgäu und landet bei Kißlegg. In der Nacht zerstört es ein Sturm.
+e 1905-11-30|First attempt on Lake Constance.|Erster Versuch auf dem Bodensee.
+e 1906-01-17|Flight and landing near Kißlegg.|Fahrt und Landung bei Kißlegg.
+e 1906-01-18|A storm in the night wrecks the moored ship.|Ein Sturm in der Nacht zerstört das verankerte Schiff.
 
 = lz3|LZ 3|early|LZ 3|LZ 3|1906-10-09|1913|128|11.7|11400|2 Daimler, 85 hp each|2 Daimler, je 85 PS|40|up to 11|bis zu 11|v02a Vissering 1922|Airships.net. The first Zeppelins|https://www.airships.net/zeppelins/
 t The first success|Der erste Erfolg
@@ -45,18 +48,19 @@ e 1908-08-04|Start of the 24-hour flight.|Beginn der 24-Stunden-Fahrt.
 e 1908-08-05|Burned at Echterdingen.|Verbrannt bei Echterdingen.
 
 = lz5|LZ 5|early|Z II|Z II|1909-05-26|1910-04-25|136|13|15000|2 Daimler, 105 hp each|2 Daimler, je 105 PS|49|||-|Luftschiff.de. LZ 5|https://www.luftschiff.de/2_luftschiffe/2_005.htm
+s Zeppelin Museum. Portrait of LZ 5|https://www.zeppelin-museum.de/digitale-angebote/portraitlz5
 t Thirty-eight hours and a pear tree|Achtunddreißig Stunden und ein Birnbaum
-p Paid for by the people after Echterdingen, she shows what a Zeppelin can do: from Lake Constance to Bitterfeld and back towards home without a stop. When fuel runs low at Göppingen she lands and rams a pear tree. The crew ties the broken bow together and she flies home. The army takes her as Z II.|Vom Geld des Volkes nach Echterdingen gebaut, zeigt sie, was ein Zeppelin kann: vom Bodensee bis Bitterfeld und ohne Halt wieder Richtung Heimat. Als bei Göppingen der Kraftstoff knapp wird, rammt sie beim Landen einen Birnbaum. Die Mannschaft flickt den Bug, und sie fährt nach Hause. Das Heer übernimmt sie als Z II.
+p She shows what a Zeppelin can do: 1,194 km in one flight. On the way home she rams a pear tree when landing near Göppingen. The torn bow is patched with roof battens, and she flies on. The army takes her as Z II.|Sie zeigt, was ein Zeppelin kann: 1.194 km auf einer Fahrt. Auf dem Heimweg rammt sie bei der Landung nahe Göppingen einen Birnbaum. Der zerrissene Bug wird mit Dachlatten geflickt, und sie fährt weiter. Das Heer übernimmt sie als Z II.
 e 1909-05-29|Start of the long flight: 1,194 km in 38 hours and 40 minutes.|Beginn der langen Fahrt: 1.194 km in 38 Stunden und 40 Minuten.
 e 1909-06-02|Home again with a makeshift bow.|Mit behelfsmäßigem Bug wieder zu Hause.
-e 1910-04-25|A storm tears her loose at Limburg and drives her against a hill at Weilburg.|Ein Sturm reißt sie bei Limburg los und treibt sie bei Weilburg gegen einen Berg.
+e 1910-04-25|Stranded on a hill at Weilburg on the Lahn and scrapped.|Bei Weilburg an der Lahn an einem Berg gestrandet und abgewrackt.
 
 = lz6|LZ 6|early|LZ 6|LZ 6|1909-08-25|1910-09-14|144|13|16000|3 engines, 370 hp together|3 Motoren, zusammen 370 PS|56|||-|Luftschiff.de. LZ 6|https://www.luftschiff.de/2_luftschiffe/2_006.htm
 t The test ship that carried the first guests|Das Versuchsschiff mit den ersten Gästen
-p The army does not want her, so she becomes a ship for trials: with a third engine, with a new drive for the propellers and with radio. Lengthened by eight metres, she makes 34 flights with passengers for the new airline DELAG.|Das Heer will sie nicht, also wird sie zum Versuchsschiff: mit einem dritten Motor, einem neuen Antrieb der Luftschrauben und mit Funk. Um acht Meter verlängert, macht sie 34 Fahrten mit Gästen für die neue Fluggesellschaft DELAG.
-e 1909-08-25|First flight. Days later she visits Berlin.|Erste Fahrt. Wenige Tage später besucht sie Berlin.
+p She serves for trials: with a third engine, with a drive of steel bands for the propellers and with radio. Lengthened by one section, she then makes 34 flights with passengers and mail for the airline DELAG.|Sie dient für Versuche: mit einem dritten Motor, einem Antrieb der Luftschrauben über Stahlbänder und mit Funk. Um einen Abschnitt verlängert, macht sie dann 34 Fahrten mit Gästen und Post für die Fluggesellschaft DELAG.
+e 1909-08-25|First flight.|Erste Fahrt.
 e 1910|Lengthened from 136 to 144 metres.|Von 136 auf 144 Meter verlängert.
-e 1910-09-14|A fire during cleaning destroys her in the shed at Oos near Baden-Baden.|Ein Feuer bei Reinigungsarbeiten zerstört sie in der Halle in Oos bei Baden-Baden.
+e 1910-09-14|Burned in her shed at Oos near Baden-Baden.|In der Halle in Oos bei Baden-Baden verbrannt.
 
 = lz7|LZ 7|airline|Deutschland|Deutschland|1910-06-19|1910-06-28|148|14|19300|3 Daimler, 120 hp each|3 Daimler, je 120 PS|60|24 passengers|24 Fahrgäste|v05a Vissering 1922|Airships.net. DELAG|https://www.airships.net/delag-passenger-zeppelins/
 t The first ship of the first airline|Das erste Schiff der ersten Fluggesellschaft
@@ -86,18 +90,18 @@ e 1914-08|The army takes over the ships of the airline.|Das Heer übernimmt die 
 e 1915|Breaks up while being brought into the shed.|Zerbricht beim Einbringen in die Halle.
 
 = lz13|LZ 13|airline|Hansa|Hansa|1912-07-30|1916-08|148|14|18700|3 Maybach, 170 hp each|3 Maybach, je 170 PS|80|24 passengers|24 Fahrgäste|-|Airships.net. DELAG|https://www.airships.net/delag-passenger-zeppelins/
-t The first airline flight to another country|Die erste Linienfahrt ins Ausland
-p The sister of the Viktoria Luise lives in Hamburg and later in Potsdam and Berlin. In September 1912 Count Zeppelin himself takes her to Copenhagen, the first visit of a passenger airship abroad. In 399 flights she covers 44,437 km with more than 8,200 people.|Die Schwester der Viktoria Luise ist in Hamburg zu Hause, später in Potsdam und Berlin. Im September 1912 führt Graf Zeppelin sie selbst nach Kopenhagen, der erste Besuch eines Fahrgastluftschiffs im Ausland. Auf 399 Fahrten legt sie 44.437 km mit mehr als 8.200 Menschen zurück.
-e 1912-07-30|First flight.|Erste Fahrt.
-e 1912-09|From Hamburg to Copenhagen and back.|Von Hamburg nach Kopenhagen und zurück.
-e 1914-08|The army takes her over, mainly to train crews.|Das Heer übernimmt sie, vor allem zur Ausbildung.
+t The first flight of the airline to another country|Die erste Fahrt der Fluggesellschaft ins Ausland
+p The sister of the Viktoria Luise is mostly at home in Hamburg and Potsdam. On 19 September 1912 she flies from Hamburg to Copenhagen and back, the first flight of the airline abroad. In 399 flights she covers 44,437 km with more than 8,200 people.|Die Schwester der Viktoria Luise ist meist in Hamburg und Potsdam zu Hause. Am 19. September 1912 fährt sie von Hamburg nach Kopenhagen und zurück, die erste Fahrt der Gesellschaft ins Ausland. Auf 399 Fahrten legt sie 44.437 km mit mehr als 8.200 Menschen zurück.
+e 1912-07-30|First flight. Some sources say 12 July.|Erste Fahrt. Manche Quellen nennen den 12. Juli.
+e 1912-09-19|From Hamburg to Copenhagen and back.|Von Hamburg nach Kopenhagen und zurück.
+e 1914-08|The army takes her over as a training ship.|Das Heer übernimmt sie als Schulschiff.
 e 1916-08|Dismantled.|Zerlegt.
 
 = lz14|LZ 14|war|L 1|L 1|1912-10-07|1913-09-09|158|14.9|22740|3 Maybach, 180 hp each|3 Maybach, je 180 PS|76|20|20|-|Aircraft Investigation. L 1|https://aircraftinvestigation.info/airplanes/Zeppelin_LZ14_L1.html
+s Zeppelin Museum. LZ 14, L 1|https://www.zeppelin-museum.de/en/digital-offers/lz-14-l-1-the-first-airship-of-the-imperial-german-navy-1
 t The navy’s first airship|Das erste Luftschiff der Marine
-p The navy buys a longer version of the passenger ships. In September 1913 she takes part in the manoeuvres of the fleet off Heligoland. A squall presses the ship, heavy with rain, into the sea, and she breaks in two. Fourteen men drown, the first deaths on a Zeppelin.|Die Marine kauft eine längere Ausführung der Fahrgastschiffe. Im September 1913 nimmt sie vor Helgoland an den Manövern der Flotte teil. Eine Sturmböe drückt das vom Regen schwere Schiff ins Meer, und es bricht entzwei. Vierzehn Mann ertrinken, die ersten Toten auf einem Zeppelin.
+p The navy begins with a single ship. Not a year later a storm presses her into the sea off Heligoland, and she breaks in the middle. Fourteen men die.|Die Marine beginnt mit einem einzigen Schiff. Kein Jahr später drückt es ein Sturm vor Helgoland ins Meer, und es bricht in der Mitte durch. Vierzehn Mann sterben.
 e 1912-10-07|First flight.|Erste Fahrt.
-e 1912-10-13|A flight of more than 30 hours to the North Sea.|Eine Fahrt von mehr als 30 Stunden an die Nordsee.
 e 1913-09-09|Lost in a storm off Heligoland.|Im Sturm vor Helgoland verloren.
 
 = lz17|LZ 17|airline|Sachsen|Sachsen|1913-05-13|1916|140|14.8|19500|3 Maybach, 170 hp each|3 Maybach, je 170 PS|77|24 passengers|24 Fahrgäste|v33b Vissering 1922|Vissering, Zeppelin. The Story of a Great Achievement, 1922|https://www.gutenberg.org/ebooks/32570
@@ -115,8 +119,9 @@ e 1913-09-09|L 1 is lost in a storm off Heligoland. On the same day L 2 flies fo
 e 1913-10-17|L 2 burns over Johannisthal near Berlin.|L 2 verbrennt über Johannisthal bei Berlin.
 
 = sl2|SL 2|war|Schütte-Lanz SL 2|Schütte-Lanz SL 2|1914-02-28|1916-01-10|144|18.2|25000|4 Maybach, 180 hp each|4 Maybach, je 180 PS|88|||-|Wartime Memories Project. SL 2|https://wartimememoriesproject.com/greatwar/airwar/zep-view.php?pid=1240
+s Kurpfalz Mile of Innovations. Schütte-Lanz|https://www.meile-der-innovationen.de/en/innovationen/lutfschiff-schuette-lanz-1911
 t The rival made of wood|Die Rivalin aus Holz
-p Johann Schütte, a professor of shipbuilding, and the manufacturer Karl Lanz build against Zeppelin with a frame of glued plywood. Their second ship is ahead of its time: a smooth teardrop, a simple cross of fins, a walk inside the hull and engines in cars of their own. The Zeppelin works later take over much of it.|Der Schiffbauprofessor Johann Schütte und der Fabrikant Karl Lanz bauen gegen Zeppelin, mit einem Gerippe aus verleimtem Sperrholz. Ihr zweites Schiff ist seiner Zeit voraus: eine glatte Tropfenform, ein einfaches Leitwerk als Kreuz, ein Laufgang im Rumpf und Motoren in eigenen Gondeln. Die Zeppelin-Werke übernehmen später vieles davon.
+p Johann Schütte and Karl Lanz build against Zeppelin, with a frame of plywood instead of aluminium. Their second ship has a smooth, streamlined hull, a simple cross of fins and the keel inside the hull, where bombs can hang.|Johann Schütte und Karl Lanz bauen gegen Zeppelin, mit einem Gerippe aus Sperrholz statt Aluminium. Ihr zweites Schiff hat einen glatten, stromlinienförmigen Rumpf, ein einfaches Leitwerk als Kreuz und den Kiel im Rumpf, wo Bomben hängen können.
 e 1914-02-28|First flight at Mannheim.|Erste Fahrt in Mannheim.
 e 1915|Lengthened to 156 metres.|Auf 156 Meter verlängert.
 e 1915-09-07|Raid on London.|Angriff auf London.
@@ -130,18 +135,20 @@ e 1915-01-19|First air raid on Britain.|Erster Luftangriff auf Großbritannien.
 e 1915-02-17|Stranded on the Danish island of Fanø. The crew sets her on fire.|Strandet auf der dänischen Insel Fanø. Die Besatzung steckt sie in Brand.
 
 = lz26|LZ 26|war|Z XII|Z XII|1914-12-14|1917-08-08|161.2|16|25000|3 Maybach, 210 hp each|3 Maybach, je 210 PS|81|||-|Luftschiff.de. LZ 26|https://www.luftschiff.de/2_luftschiffe/2_026.htm
+s Aircraft Investigation. LZ 26|https://www.aircraftinvestigation.info/airplanes/Zeppelin_LZ26.html
+s University of Stuttgart. Duralumin|https://www.hi.uni-stuttgart.de/gnt/ausstellungen/zeppelin/1.2_duralumin.html
 t A man below the clouds|Ein Mann unter den Wolken
-p The first ship with a frame of the new alloy duralumin and a keel walk inside the hull. Her captain Ernst Lehmann hides her in the clouds and lets a man down in a small basket on a long steel cable. By telephone he steers the ship over Calais, which hears her but cannot see her. The model shows the basket let down.|Das erste Schiff mit einem Gerippe aus dem neuen Duralumin und einem Laufgang im Rumpf. Kapitän Ernst Lehmann versteckt sie in den Wolken und lässt einen Mann in einem kleinen Korb an einem langen Stahlseil hinab. Über Telefon lenkt er das Schiff über Calais, das es hört, aber nicht sieht. Das Modell zeigt den Korb herabgelassen.
+p With her the works begin to use duralumin, a light, strong alloy. Her captain Ernst Lehmann hides her in the clouds and lets a man down in a basket on a long steel cable. By telephone he guides the ship to Calais, which hears her but cannot find her. The first basket was an old butter cask. The model shows a later one let down.|Mit ihr beginnt die Werft, Duralumin zu verwenden, eine leichte, feste Legierung. Kapitän Ernst Lehmann versteckt sie in den Wolken und lässt einen Mann in einem Korb an einem langen Stahlseil hinab. Über Telefon lenkt er das Schiff nach Calais, das es hört, aber nicht findet. Der erste Korb war ein altes Butterfass. Das Modell zeigt einen späteren, herabgelassen.
 e 1914-12-14|First flight.|Erste Fahrt.
-e 1915|Raids in the west, later on the Eastern Front. Eleven attacks with about 20 tonnes of bombs in all.|Angriffe im Westen, später an der Ostfront. Elf Angriffe mit zusammen etwa 20 Tonnen Bomben.
+e 1915|Raids on railways on the Eastern Front. In all she makes eleven attacks with about 20 tonnes of bombs.|Angriffe auf Bahnlinien an der Ostfront. Insgesamt macht sie elf Angriffe mit etwa 20 Tonnen Bomben.
 e 1917-08-08|Taken out of service.|Außer Dienst gestellt.
 
 = lz36|LZ 36|war|L 9|L 9|1915-03-08|1916-09-16|161.4|16|24900|3 Maybach, 210 hp each|3 Maybach, je 210 PS|85|||-|Aircraft Investigation. L 9|https://aircraftinvestigation.info/airplanes/Zeppelin_LZ36_%20L9.html
 t The scout of the North Sea|Der Aufklärer der Nordsee
-p Most Zeppelins of the navy spent their days watching the sea, not bombing cities. L 9 makes 74 scouting flights and four raids. In June 1915 her captain Heinrich Mathy cannot reach London because of the wind and bombs Hull instead. 24 people die.|Die meisten Zeppeline der Marine überwachten das Meer und bombardierten keine Städte. L 9 macht 74 Aufklärungsfahrten und vier Angriffe. Im Juni 1915 kommt Kapitän Heinrich Mathy wegen des Windes nicht nach London und bombardiert stattdessen Hull. 24 Menschen sterben.
+p Zeppelins did not only drop bombs. L 9 makes 74 scouting flights over the North Sea and four raids. On one of them, in June 1915, she bombs Hull. 24 people die.|Zeppeline warfen nicht nur Bomben. L 9 macht 74 Aufklärungsfahrten über der Nordsee und vier Angriffe. Bei einem davon bombardiert sie im Juni 1915 Hull. 24 Menschen sterben.
 e 1915-03-08|First flight.|Erste Fahrt.
 e 1915-06-06|Raid on Hull.|Angriff auf Hull.
-e 1916-09-16|L 6 catches fire in the shed at Fuhlsbüttel, and both ships burn.|L 6 gerät in der Halle in Fuhlsbüttel in Brand, und beide Schiffe verbrennen.
+e 1916-09-16|Burned with L 6 in the shed at Fuhlsbüttel.|Mit L 6 in der Halle in Fuhlsbüttel verbrannt.
 
 = lz38|LZ 38|war|LZ 38|LZ 38|1915-04-03|1915-06-07|163.5|18.7|31900|4 Maybach, 210 hp each|4 Maybach, je 210 PS|92|19|19|v08b Vissering 1922|Ian Castle. 31 May 1915|https://www.iancastlezeppelin.co.uk/31-may-1915
 t The first Zeppelin over London|Der erste Zeppelin über London
@@ -159,11 +166,12 @@ e 1916-10-01|Mathy dies with L 31 at Potters Bar.|Mathy stirbt mit L 31 bei Pott
 e 1917|L 13 is taken out of service.|L 13 wird außer Dienst gestellt.
 
 = lz59|LZ 59|war|L 20|L 20|1915-12-21|1916-05-03|178.5|18.7|35800|4 Maybach, 240 hp each|4 Maybach, je 240 PS|95|18|18|-|Aircraft Investigation. L 20|https://aircraftinvestigation.info/airplanes/Zeppelin_LZ59_L20.html
+s Ian Castle. 2/3 May 1916|https://www.iancastlezeppelin.co.uk/2/3-may-1916
 t Blown to Norway|Nach Norwegen verweht
-p The ships that raid Britain cannot climb high enough, so the hull gets two more gas cells and grows by 15 metres. On the way back from a raid on Scotland the wind drives L 20 over the North Sea. With little fuel left, her captain Franz Stabbert brings her down in a fjord near Stavanger. Most of the crew are rescued.|Die Schiffe, die Großbritannien angreifen, steigen nicht hoch genug, also erhält der Rumpf zwei Gaszellen mehr und wächst um 15 Meter. Auf der Rückfahrt von einem Angriff auf Schottland treibt der Wind L 20 über die Nordsee. Mit wenig Kraftstoff geht Kapitän Franz Stabbert in einem Fjord bei Stavanger nieder. Der größte Teil der Besatzung wird gerettet.
+p The new type is 15 metres longer than the ships before. On the way back from a raid on Scotland the fuel of L 20 no longer lasts for the way to Germany. Her captain Franz Stabbert turns to Norway and comes down in a fjord near Stavanger. Some of the crew are picked up by a fisherman and may go home, the others are interned.|Der neue Typ ist 15 Meter länger als die Schiffe davor. Auf der Rückfahrt von einem Angriff auf Schottland reicht der Kraftstoff von L 20 nicht mehr bis Deutschland. Kapitän Franz Stabbert wendet sich nach Norwegen und geht in einem Fjord bei Stavanger nieder. Einige rettet ein Fischer, sie dürfen nach Hause, die anderen werden interniert.
 e 1915-12-21|First flight.|Erste Fahrt.
 e 1916-05-02|Raid on the east coast of Scotland.|Angriff auf die Ostküste Schottlands.
-e 1916-05-03|Wrecked near Stavanger. Norwegian soldiers shoot into the wreck so that the gas cannot explode.|Bei Stavanger zerstört. Norwegische Soldaten schießen in das Wrack, damit das Gas nicht explodiert.
+e 1916-05-03|Wrecked near Stavanger. The Norwegian authorities destroy what is left.|Bei Stavanger zerstört. Die norwegischen Behörden vernichten die Reste.
 
 = lz62|LZ 62|war|L 30|L 30|1916-05-28|1917-11-17|198|23.9|55000|6 Maybach, 240 hp each|6 Maybach, je 240 PS|100|17|17|v09b Vissering 1922|Bundesarchiv. Luftschiffe im Ersten Weltkrieg|https://www.bundesarchiv.de/themen-entdecken/online-entdecken/themenbeitraege/luftschiffe-im-ersten-weltkrieg/
 t The first “super Zeppelin”|Der erste „Super-Zeppelin“
@@ -173,26 +181,33 @@ e 1916-09-23|L 33 comes down at Little Wigborough. Her crew sets her on fire and
 e 1917-11-17|L 30 is taken out of service after 31 attacks.|L 30 wird nach 31 Angriffen außer Dienst gestellt.
 
 = sl11|SL 11|war|Schütte-Lanz SL 11|Schütte-Lanz SL 11|1916-08-01|1916-09-03|174|20.1|38780|4 Maybach, 240 hp each|4 Maybach, je 240 PS|92|16|16|-|Royal Air Force Museum. Destruction of a baby killer|https://www.rafmuseum.org.uk/blog/destruction-of-a-baby-killer/
+s Worcestershire Regiment. Captain William Leefe Robinson|http://www.worcestershireregiment.com/wr.php?main=inc%2Fvc_w_l_robinson_page6
 t The first airship shot down over Britain|Das erste über Großbritannien abgeschossene Luftschiff
-p In the night of the largest raid of the war William Leefe Robinson empties three drums of the new incendiary bullets into her hull. She burns so brightly that people sing in the streets of London. All 16 men die at Cuffley. The papers call her a Zeppelin, though her frame was wood.|In der Nacht des größten Angriffs des Krieges schießt William Leefe Robinson drei Trommeln der neuen Brandmunition in den Rumpf. Sie brennt so hell, dass die Menschen in den Straßen Londons singen. Alle 16 Mann sterben bei Cuffley. Die Zeitungen nennen sie einen Zeppelin, obwohl ihr Gerippe aus Holz war.
+p In the night of the largest raid of the war William Leefe Robinson takes off with three drums of the new ammunition. The burning ship is seen over London, and people sing and dance in the streets. All 16 men die at Cuffley. Her frame was of wood, for she came from Zeppelin’s rival Schütte-Lanz.|In der Nacht des größten Angriffs des Krieges startet William Leefe Robinson mit drei Trommeln der neuen Munition. Das brennende Schiff ist über London zu sehen, und auf den Straßen singen und tanzen die Menschen. Alle 16 Mann sterben bei Cuffley. Ihr Gerippe war aus Holz, denn sie kam von Zeppelins Rivalen Schütte-Lanz.
 e 1916-08-01|First flight.|Erste Fahrt.
 e 1916-09-03|Shot down at Cuffley. Robinson receives the Victoria Cross.|Bei Cuffley abgeschossen. Robinson erhält das Victoria-Kreuz.
 
 = lz76|LZ 76|war|L 33|L 33|1916-08-30|1916-09-24|196.5|23.9|55000|6 Maybach, 240 hp each|6 Maybach, je 240 PS|96|22|22|-|Ian Castle. 23/24 September 1916|https://www.iancastlezeppelin.co.uk/23/24-sep-1916
+s East Anglian Daily Times. The day 22 German airmen marched through Little Wigborough|https://www.eadt.co.uk/news/first-worlds-war-the-day-22-german-airmen-marched-through-little-wigborough-after-their-zeppelin-came-down-near-colchester-1-3597176
+s GlobalSecurity. R 33 and R 34|https://www.globalsecurity.org/military/world/europe/r-33.htm
 t The ship that Britain copied|Das Schiff, das Großbritannien nachbaute
-p Three weeks old, she is hit by shells over the east of London. Her captain Alois Böcker brings her down in a field at Little Wigborough in Essex, knocks at the cottages to warn the people and sets the ship on fire. A village constable leads the 22 men away. Her frame remains, and British engineers draw it bar by bar: R 33 and R 34 follow it.|Drei Wochen alt, wird sie über dem Osten Londons von Granaten getroffen. Kapitän Alois Böcker landet auf einem Feld bei Little Wigborough in Essex, warnt die Leute in den Häusern und steckt das Schiff in Brand. Ein Dorfpolizist führt die 22 Männer ab. Das Gerippe bleibt, und britische Ingenieure zeichnen es Träger für Träger ab: R 33 und R 34 folgen ihm.
+p Three weeks old, she is hit by shells over London. Her captain Alois Böcker brings her down at Little Wigborough in Essex, knocks at the cottages to warn the people and sets the ship on fire. Special Constable Edgar Nicholas arrests the 22 men. The frame stays almost whole, and Britain builds R 33 and R 34 after it.|Drei Wochen alt, wird sie über London von Granaten getroffen. Kapitän Alois Böcker landet bei Little Wigborough in Essex, klopft an die Türen, um die Leute zu warnen, und steckt das Schiff in Brand. Der Hilfspolizist Edgar Nicholas verhaftet die 22 Männer. Das Gerippe bleibt fast ganz, und Großbritannien baut danach R 33 und R 34.
 e 1916-08-30|First flight.|Erste Fahrt.
 e 1916-09-24|Landed in Essex and burned by her crew.|In Essex gelandet und von der Besatzung verbrannt.
 
 = lz95|LZ 95|war|L 48|L 48|1917-05-22|1917-06-17|196.5|23.9|55800|5 Maybach, 240 hp each|5 Maybach, je 240 PS|108|19|19|-|Luftschiff.de. LZ 95|https://www.luftschiff.de/2_luftschiffe/2_095.htm
-t Higher than the fighters|Höher als die Jäger
-p To escape the aircraft the ships of 1917 are made as light as possible: thinner girders, one engine less, two engines in one small car behind. They climb above 5,000 metres, where men faint and oil freezes. L 48 loses her bearings when her compass freezes, comes down lower in the dawn and is shot down over Suffolk. Three of 19 men survive.|Um den Flugzeugen zu entkommen, werden die Schiffe von 1917 so leicht wie möglich: dünnere Träger, ein Motor weniger, zwei Motoren hinten in einer kleinen Gondel. Sie steigen über 5.000 Meter, wo Männer ohnmächtig werden und Öl gefriert. L 48 verliert mit eingefrorenem Kompass die Richtung, geht in der Dämmerung tiefer und wird über Suffolk abgeschossen. Drei von 19 Mann überleben.
+s Goldhanger in the Past. Zeppelin busters|https://past.goldhanger.org.uk/Zeppelin%20Busters.htm
+s Airships.net. USS Shenandoah, on her sister L 49|https://www.airships.net/us-navy-rigid-airships/uss-shenandoah/
+t Built to fly high|Gebaut für große Höhen
+p The ships of 1917 are height climbers. With one engine fewer than L 33 they are to fly where British aircraft cannot follow. On her first raid L 48 is shot down all the same and burns. Three of 19 men survive.|Die Schiffe von 1917 sind Höhenschiffe. Mit einem Motor weniger als L 33 sollen sie dort fahren, wohin britische Flugzeuge nicht folgen. Auf ihrem ersten Angriff wird L 48 trotzdem abgeschossen und verbrennt. Drei von 19 Mann überleben.
 e 1917-05-22|First flight.|Erste Fahrt.
-e 1917-06-17|Shot down at Theberton. The parish church keeps a piece of her frame.|Bei Theberton abgeschossen. Die Dorfkirche bewahrt ein Stück des Gerippes.
+e 1917-06-17|Shot down at Theberton. The church there shows parts of her.|Bei Theberton abgeschossen. Die Kirche dort zeigt Teile von ihr.
 
 = lz100|LZ 100|war|L 53|L 53|1917-08-08|1918-08-11|196.5|23.9|56000|5 Maybach, 240 hp each|5 Maybach, je 240 PS|106|19|19|-|Luftschiff.de. LZ 100|https://www.luftschiff.de/2_luftschiffe/2_100.htm
+s Vintage Aviation News. The story of Sopwith Camel N6812|https://vintageaviationnews.com/warbird-articles/zeppelin-killer-preserved-the-story-of-sopwith-2f-1-camel-n6812.html
+s Aircraft Investigation. L 53|https://aircraftinvestigation.info/airplanes/Zeppelin_LZ100_L53.html
 t The last Zeppelin shot down in the war|Der letzte Zeppelin, der im Krieg fiel
-p With fifteen metres between her main rings she is lighter still. For a year she watches the North Sea. Then a British destroyer tows a lighter with a fighter on it at full speed. Stuart Culley takes off after a run of a few steps, climbs for an hour and fires from below. All 19 men on L 53 die.|Mit fünfzehn Metern zwischen den Hauptringen ist sie noch leichter. Ein Jahr lang überwacht sie die Nordsee. Dann schleppt ein britischer Zerstörer in voller Fahrt einen Prahm mit einem Jagdflugzeug. Stuart Culley startet nach wenigen Metern, steigt eine Stunde lang und schießt von unten. Alle 19 Mann auf L 53 sterben.
+p She is the first Zeppelin with fifteen metres between her rings. A year after her first flight a British destroyer tows a lighter with a fighter on it. Stuart Culley takes off from it and climbs for about an hour, until the airship passes over him. He pulls up and fires from below. L 53 burns, and 19 men die.|Sie ist der erste Zeppelin mit fünfzehn Metern Abstand zwischen den Ringen. Ein Jahr nach ihrer ersten Fahrt schleppt ein britischer Zerstörer einen Prahm mit einem Jagdflugzeug. Stuart Culley startet davon und steigt etwa eine Stunde lang, bis das Luftschiff über ihm fährt. Er zieht hoch und schießt von unten. L 53 verbrennt, und 19 Mann sterben.
 e 1917-08-08|First flight.|Erste Fahrt.
 e 1918-08-11|Shot down off Terschelling by a Sopwith Camel.|Vor Terschelling von einer Sopwith Camel abgeschossen.
 
@@ -211,12 +226,14 @@ e 1918-07-01|First flight.|Erste Fahrt.
 e 1918-08-05|Shot down off Wells-next-the-Sea by Egbert Cadbury and Robert Leckie.|Vor Wells-next-the-Sea von Egbert Cadbury und Robert Leckie abgeschossen.
 
 = r34|R 34|others britain|R 34|R 34|1919-03-14|1921-01-28|196|24.1|55200|5 Sunbeam Maori, 270 hp each|5 Sunbeam Maori, je 270 PS|100|30|30|-|Airship Heritage Trust. R 34|https://www.airshipsonline.com/airships/r-34/
+s E. M. Maitland, The Log of H.M.A. R 34, 1920|https://archive.org/details/logofhmarjourney00maitrich
+s GlobalSecurity. R 33 and R 34|https://www.globalsecurity.org/military/world/europe/r-33.htm
 t The first there and back across the Atlantic|Als Erstes über den Atlantik und zurück
-p Built on the Clyde after the frame of L 33, she flies from Scotland to New York a few weeks after Alcock and Brown, against the wind and with almost empty tanks. Her crew cooks on an exhaust pipe and sleeps in hammocks along the keel. A stowaway and a cat are on board as well. Three days later she flies home.|Am Clyde nach dem Gerippe von L 33 gebaut, fährt sie wenige Wochen nach Alcock und Brown von Schottland nach New York, gegen den Wind und mit fast leeren Tanks am Ziel. Die Besatzung kocht auf einem Auspuffrohr und schläft in Hängematten im Kielgang. Auch ein blinder Passagier und eine Katze sind an Bord. Drei Tage später fährt sie zurück.
+p Built after the wreck of L 33, she flies from Scotland to America a few weeks after Alcock and Brown. The crew boils tea over the exhaust pipe of an engine and sleeps in hammocks in the keel. A stowaway and a tabby kitten are found on board. When she lands, only about 140 gallons of petrol are left. Three days later she flies home.|Nach dem Wrack von L 33 gebaut, fährt sie wenige Wochen nach Alcock und Brown von Schottland nach Amerika. Die Besatzung kocht Tee über dem Auspuffrohr eines Motors und schläft in Hängematten im Kiel. Ein blinder Passagier und ein getigertes Kätzchen werden an Bord entdeckt. Bei der Landung sind nur noch rund 640 Liter Benzin übrig. Drei Tage später fährt sie zurück.
 e 1919-07-02|Start at East Fortune.|Start in East Fortune.
 e 1919-07-06|Landing at Mineola near New York after 108 hours and 12 minutes. Major Pritchard jumps by parachute to help the ground crew.|Landung in Mineola bei New York nach 108 Stunden und 12 Minuten. Major Pritchard springt mit dem Fallschirm ab, um am Boden zu helfen.
 e 1919-07-13|Back at Pulham after 75 hours.|Nach 75 Stunden zurück in Pulham.
-e 1921-01-28|She hits a hill in the dark and is wrecked by the wind at Howden.|Sie streift nachts einen Hügel und wird in Howden vom Wind zerschlagen.
+e 1921-01-28|At night a downdraught presses her onto a moor. Damaged by a gale at Howden, she never flies again.|Nachts drückt sie ein Fallwind auf ein Moor. In Howden vom Sturm beschädigt, fährt sie nie wieder.
 
 = lz120|LZ 120|airline|Bodensee|Bodensee|1919-08-20|1928|120.8|18.7|20000|4 Maybach, 245 hp each|4 Maybach, je 245 PS|132|21 passengers|21 Fahrgäste|v38 Vissering 1922|Vissering, Zeppelin. The Story of a Great Achievement, 1922|https://www.gutenberg.org/ebooks/32570
 t Every day from Lake Constance to Berlin|Täglich vom Bodensee nach Berlin
@@ -229,40 +246,45 @@ e 1928|Taken apart in Italy.|In Italien zerlegt.
 
 = lz114|LZ 114|ocean|Dixmude (L 72)|Dixmude (L 72)|1920-02-09|1923-12-21|226.5|23.9|68500|6 Maybach, 260 hp each|6 Maybach, je 260 PS|131|||-|Luftschiff.de. LZ 114|https://www.luftschiff.de/2_luftschiffe/2_114.htm
 t From the war to the Sahara|Vom Krieg in die Sahara
-p Built as L 72 and finished after the armistice, she goes to France and is named after a battle in Flanders. Jean du Plessis de Grenédan learns to fly her without any help from Germany and crosses the Sahara on a record flight. In December 1923 a thunderstorm catches her off Sicily. Fishermen see a red glow in the night. About fifty people die.|Als L 72 gebaut und erst nach dem Waffenstillstand fertig, geht sie an Frankreich und erhält den Namen einer Schlacht in Flandern. Jean du Plessis de Grenédan lernt sie ohne deutsche Hilfe zu führen und überquert auf einer Rekordfahrt die Sahara. Im Dezember 1923 gerät sie vor Sizilien in ein Gewitter. Fischer sehen einen roten Schein in der Nacht. Etwa fünfzig Menschen sterben.
+p Built as L 72 and finished after the armistice, she goes to France. Under Jean du Plessis de Grenédan she makes long flights over the Mediterranean and the Sahara, once almost five days without landing. In December 1923 she is lost in a thunderstorm off Sicily with about fifty people. Days later parts of her and the body of her commander are found on the coast.|Als L 72 gebaut und erst nach dem Waffenstillstand fertig, geht sie an Frankreich. Unter Jean du Plessis de Grenédan macht sie lange Fahrten über das Mittelmeer und die Sahara, einmal fast fünf Tage ohne Landung. Im Dezember 1923 geht sie vor Sizilien mit etwa fünfzig Menschen in einem Gewitter verloren. Tage später finden sich an der Küste Teile von ihr und die Leiche des Kommandanten.
 e 1920-07|Handed over to France at Maubeuge.|Übergabe an Frankreich in Maubeuge.
-e 1923-09|Record flight over the Sahara.|Rekordfahrt über die Sahara.
-e 1923-12-21|Lost off Sciacca.|Vor Sciacca verloren.
+e 1923-09-25|Record flight of 118 hours and 41 minutes and about 8,000 km, until 30 September.|Rekordfahrt von 118 Stunden und 41 Minuten und etwa 8.000 km, bis zum 30. September.
+e 1923-12-21|Lost off Sicily. Some sources say 23 December.|Vor Sizilien verloren. Manche Quellen nennen den 23. Dezember.
 
 = r80|R 80|others britain|R 80|R 80|1920-07-19|1925|163|21.3|35400|4 Wolseley-Maybach, 230 hp each|4 Wolseley-Maybach, je 230 PS|105|||-|Airship Heritage Trust. R 80|https://www.airshipsonline.com/airships/r-80/
-t The first airship of Barnes Wallis|Das erste Luftschiff von Barnes Wallis
-p While others copy Zeppelins, Vickers lets a young engineer draw a ship of his own. Barnes Wallis gives her a hull without any straight part, slim and strong. She comes too late for the war and flies only 75 hours. Wallis goes on to R 100, to the Wellington bomber and to the bouncing bomb.|Während andere Zeppeline nachbauen, lässt Vickers einen jungen Ingenieur ein eigenes Schiff zeichnen. Barnes Wallis gibt ihm einen Rumpf ohne jedes gerade Stück, schlank und fest. Für den Krieg kommt es zu spät und fährt nur etwa 75 Stunden. Wallis baut danach R 100, den Bomber Wellington und die Rollbombe.
+t An early airship of Barnes Wallis|Ein frühes Luftschiff von Barnes Wallis
+p Vickers lets the young engineer Barnes Wallis draw a ship of its own. Her streamlined hull has less than a fifth of the drag of the older R 26. She comes too late for the war and flies for only 73 hours in all. Later Wallis leads the design of R 100.|Vickers lässt den jungen Ingenieur Barnes Wallis ein eigenes Schiff zeichnen. Der stromlinienförmige Rumpf hat weniger als ein Fünftel des Widerstands der älteren R 26. Für den Krieg kommt es zu spät und fährt insgesamt nur 73 Stunden. Später leitet Wallis den Entwurf von R 100.
 e 1920-07-19|First flight at Barrow.|Erste Fahrt in Barrow.
 e 1921-09-20|Last flight, to Pulham.|Letzte Fahrt, nach Pulham.
 e 1925|Dismantled.|Zerlegt.
 
 = lz121|LZ 121|airline|Nordstern|Nordstern|1921-06-13|1926-08|130.8|18.7|22500|4 Maybach, 245 hp each|4 Maybach, je 245 PS|130|16 crew, 20 passengers|16 Mann, 20 Fahrgäste|-|Aircraft Investigation. LZ 121|https://aircraftinvestigation.info/airplanes/Zeppelin_LZ121.html
+s Histaviation. LZ 121 Nordstern|http://histaviation.com/lz-121-nordstern.html
+s Airships.net. DELAG|https://www.airships.net/delag-passenger-zeppelins/
 t The liner that never had a line|Das Linienschiff ohne Linie
-p The sister of the Bodensee is meant for the route to Stockholm. The victors forbid it. She flies to France instead, gets the name Méditerranée and shows French crews how to handle a small, fast ship.|Die Schwester der Bodensee ist für die Linie nach Stockholm gedacht. Die Sieger verbieten es. Stattdessen fährt sie nach Frankreich, heißt nun Méditerranée und dient französischen Besatzungen als kleines, schnelles Übungsschiff.
-e 1921-06-13|First flight and handover to France.|Erste Fahrt und Übergabe an Frankreich.
+p The sister of the Bodensee is built for a line from Friedrichshafen by way of Berlin to Stockholm. It never opens. The Allies give her to France, where she is called Méditerranée, flies to Algeria and trains crews of the navy.|Die Schwester der Bodensee ist für eine Linie von Friedrichshafen über Berlin nach Stockholm gebaut. Sie wird nie eröffnet. Die Alliierten geben das Schiff an Frankreich, wo es Méditerranée heißt, nach Algerien fährt und Besatzungen der Marine ausbildet.
+e 1921-06-13|Flight from Friedrichshafen to France.|Fahrt von Friedrichshafen nach Frankreich.
+e 1922-04|The French navy takes her over.|Die französische Marine übernimmt sie.
 e 1926-08|Dismantled.|Zerlegt.
 
 = r38|R 38|others britain|R 38|R 38|1921-06-23|1921-08-24|213|26.1|77150|6 Sunbeam Cossack, 350 hp each|6 Sunbeam Cossack, je 350 PS|116|49 on the last flight|49 auf der letzten Fahrt|-|Airship Heritage Trust. R 38|https://www.airshipsonline.com/airships/r-38-zr-2/
 t Sold to America, lost over Hull|An Amerika verkauft, über Hull verloren
-p The largest airship of her day is sold to the US Navy as ZR-2 before she is finished. Her frame is as light as that of the high-climbing Zeppelins, which never flew sharp turns low down. On her fourth flight she does just that over the Humber, breaks in two and falls burning into the river before the eyes of the city. 44 British and American men die.|Das größte Luftschiff seiner Zeit wird noch vor der Fertigstellung als ZR-2 an die US-Marine verkauft. Sein Gerippe ist so leicht wie das der hoch steigenden Zeppeline, die unten nie scharfe Kurven fuhren. Auf der vierten Fahrt tut es genau das über dem Humber, bricht entzwei und stürzt vor den Augen der Stadt brennend in den Fluss. 44 Briten und Amerikaner sterben.
+p The largest airship of her day is sold to the US Navy as ZR-2 before she is finished. She is built as lightly as the height climbers of the Zeppelin works. On her fourth trial she turns hard to and fro low down, breaks in two over Hull and falls burning into the Humber. 44 of 49 British and American men die.|Das größte Luftschiff seiner Zeit wird noch vor der Fertigstellung als ZR-2 an die US-Marine verkauft. Es ist so leicht gebaut wie die Höhenschiffe der Zeppelin-Werke. Auf der vierten Probefahrt fährt es in geringer Höhe scharfe Kurven hin und her, bricht über Hull entzwei und stürzt brennend in den Humber. 44 von 49 Briten und Amerikanern sterben.
 e 1921-06-23|First flight at Cardington.|Erste Fahrt in Cardington.
 e 1921-08-24|Breaks up over Hull. Five men survive.|Zerbricht über Hull. Fünf Mann überleben.
 
 = shenandoah|ZR-1|others usa|USS Shenandoah|USS Shenandoah|1923-09-04|1925-09-03|207.3|24.1|59900|6, later 5 Packard, 300 hp each|6, später 5 Packard, je 300 PS|107|40|40|-|Airships.net. USS Shenandoah|https://www.airships.net/us-navy-rigid-airships/uss-shenandoah/
 t The first rigid airship with helium|Das erste Starrluftschiff mit Helium
-p The US Navy builds after the plans of the Zeppelin L 49, which was captured in France. Instead of hydrogen she holds helium, which does not burn and is so rare that she uses up most of the world’s stock. In 1924 she crosses the whole continent. A year later a squall line over Ohio carries her up and tears her apart. Men in the bow steer it down like a balloon.|Die US-Marine baut nach den Plänen des in Frankreich erbeuteten Zeppelins L 49. Statt Wasserstoff trägt sie Helium, das nicht brennt und so selten ist, dass sie den größten Teil des Weltvorrats braucht. 1924 überquert sie den ganzen Kontinent. Ein Jahr später reißt eine Gewitterfront über Ohio sie hoch und auseinander. Männer im Bug landen ihn wie einen Ballon.
-e 1923-09-04|First flight at Lakehurst.|Erste Fahrt in Lakehurst.
-e 1924-10|Coast to coast and back.|Von Küste zu Küste und zurück.
-e 1925-09-03|Breaks up over Ohio. 14 men die, 29 live.|Zerbricht über Ohio. 14 Mann sterben, 29 überleben.
+p The US Navy builds after the Zeppelin L 49, which came down unharmed in France. Instead of hydrogen she holds helium, which does not burn. It is so rare that in 1924 there is not enough for two large airships at once. That year she crosses the continent and returns. In 1925 a storm over Ohio breaks her in two. Seven men bring the bow down like a balloon.|Die US-Marine baut nach dem Zeppelin L 49, der unversehrt in Frankreich niederging. Statt Wasserstoff trägt sie Helium, das nicht brennt. Es ist so selten, dass es 1924 nicht für zwei große Luftschiffe zugleich reicht. In jenem Jahr überquert sie den Kontinent und kehrt zurück. 1925 bricht sie in einem Sturm über Ohio entzwei. Sieben Männer landen den Bug wie einen Ballon.
+e 1923-09-04|First flight.|Erste Fahrt.
+e 1924-10|From Lakehurst to San Diego, Seattle and back, 19 days.|Von Lakehurst nach San Diego, Seattle und zurück, 19 Tage.
+e 1925-09-03|Breaks up over Ohio. 14 men die.|Zerbricht über Ohio. 14 Mann sterben.
 
 = norge|N 1|others italy|Norge|Norge|1924-03|1926-05-14|106|19.5|19000|3 Maybach, 245 hp each|3 Maybach, je 245 PS|113|16|16|-|GlobalSecurity. Norge|https://www.globalsecurity.org/military/world/europe/it-dirigibile-norge.htm
+s Fram Museum. The Norge flight|https://frammuseum.no/en/polar-history/expeditions/the-norge-flight-1926/
+s Cultural Heritage Online. North by airship|https://culturalheritageonline.com/magazine/north-by-airship-norge-italia-pole/
 t Across the North Pole|Über den Nordpol
-p Umberto Nobile’s ship has a frame only in her keel; the envelope above it holds its shape through the gas. Roald Amundsen and Lincoln Ellsworth buy her from Italy for a flight over the unknown part of the Arctic. They cross the Pole, drop three flags and reach Alaska after 72 hours with ice on the ropes.|Umberto Nobiles Schiff hat nur im Kiel ein Gerippe; die Hülle darüber hält durch das Gas ihre Form. Roald Amundsen und Lincoln Ellsworth kaufen es von Italien für eine Fahrt über den unbekannten Teil der Arktis. Sie überqueren den Pol, werfen drei Flaggen ab und erreichen nach 72 Stunden mit Eis an den Seilen Alaska.
+p Umberto Nobile’s ship has a frame only in her keel; the envelope above it holds its shape through the gas. Roald Amundsen and Lincoln Ellsworth take her over for a flight across the Arctic. Sixteen men cross the Pole, drop three flags and reach Alaska after 72 hours, through fog and with ice on the envelope.|Umberto Nobiles Schiff hat nur im Kiel ein Gerippe; die Hülle darüber hält durch das Gas ihre Form. Roald Amundsen und Lincoln Ellsworth übernehmen es für eine Fahrt über die Arktis. Sechzehn Männer überqueren den Pol, werfen drei Flaggen ab und erreichen nach 72 Stunden Alaska, durch Nebel und mit Eis auf der Hülle.
 e 1926-04-10|Start in Rome for the north.|Start in Rom nach Norden.
 e 1926-05-11|Start at Kings Bay on Spitsbergen.|Start in der Königsbucht auf Spitzbergen.
 e 1926-05-12|Over the North Pole.|Über dem Nordpol.
@@ -278,8 +300,9 @@ e 1932|Out of service after 331 flights.|Nach 331 Fahrten außer Dienst.
 e 1939-10|Taken apart.|Zerlegt.
 
 = italia|N 4|others italy|Italia|Italia|1928|1928-05-25|104|18.5|18500|3 Maybach, 245 hp each|3 Maybach, je 245 PS|115|16|16|-|Polar Journal. Nobile’s drama and Amundsen’s end|https://polarjournal.net/nobiles-drama-and-amundsens-end/
+s Cultural Heritage Online. North by airship|https://culturalheritageonline.com/magazine/north-by-airship-norge-italia-pole/
 t The red tent|Das rote Zelt
-p Nobile returns to the Pole with an improved sister of the Norge and with scientists on board. On the way back the ship grows heavy and strikes the ice. The control car breaks off with ten men. The hull rises again and vanishes with six others. For weeks the survivors live in a tent dyed red, until the icebreaker Krasin finds the last of them. Amundsen dies searching for them.|Nobile kehrt mit einer verbesserten Schwester der Norge und mit Wissenschaftlern zum Pol zurück. Auf der Rückfahrt wird das Schiff schwer und schlägt auf das Eis. Die Führergondel bricht mit zehn Mann ab. Der Rumpf steigt wieder auf und verschwindet mit sechs anderen. Wochenlang leben die Überlebenden in einem rot gefärbten Zelt, bis der Eisbrecher Krassin die letzten findet. Amundsen stirbt auf der Suche nach ihnen.
+p Nobile returns to the Pole with a sister of the Norge. On the way back she strikes the ice. The gondola breaks off, and ten men are thrown out. The hull rises again and vanishes with six others. The survivors live in a red tent until the icebreaker Krasin reaches them. Amundsen disappears while searching for them.|Nobile kehrt mit einer Schwester der Norge zum Pol zurück. Auf der Rückfahrt schlägt sie auf das Eis. Die Gondel bricht ab, und zehn Mann werden hinausgeschleudert. Der Rumpf steigt wieder auf und verschwindet mit sechs anderen. Die Überlebenden harren in einem roten Zelt aus, bis der Eisbrecher Krassin sie erreicht. Amundsen verschwindet auf der Suche nach ihnen.
 e 1928-05-24|Over the North Pole.|Über dem Nordpol.
 e 1928-05-25|Crash on the ice north-east of Spitsbergen.|Absturz auf das Eis nordöstlich von Spitzbergen.
 e 1928-07-12|The Krasin takes the last men on board.|Die Krassin nimmt die letzten Männer an Bord.
@@ -297,14 +320,14 @@ e 1940-03|Broken up on Göring’s order.|Auf Görings Befehl abgewrackt.
 
 = r101|R 101|others britain|R 101|R 101|1929-10-14|1930-10-05|236.8|40|156000|5 Beardmore Tornado diesels, 585 hp each|5 Beardmore-Tornado-Diesel, je 585 PS|114|54 on the last flight|54 auf der letzten Fahrt|-|Airship Heritage Trust. R 101|https://www.airshipsonline.com/airships/r-101/
 t The end of British airships|Das Ende der britischen Luftschiffe
-p The state builds R 101, a company builds R 100: they are to link the Empire from Canada to India. R 101 has a lounge with columns, a smoking room and a steel frame, and is far too heavy. She is cut in two and lengthened by a gas cell. Hardly tested, she leaves for India with the air minister on board and touches a hill near Beauvais in the rain. 48 of 54 people die.|Der Staat baut R 101, eine Firma R 100: Sie sollen das Empire von Kanada bis Indien verbinden. R 101 hat eine Halle mit Säulen, einen Rauchsalon und ein Gerippe aus Stahl und ist viel zu schwer. Sie wird zerschnitten und um eine Gaszelle verlängert. Kaum erprobt, bricht sie mit dem Luftfahrtminister an Bord nach Indien auf und berührt bei Beauvais im Regen einen Hügel. 48 von 54 Menschen sterben.
+p The state builds R 101, a company builds R 100: they are to link the Empire from Canada to India. R 101 has a lounge with columns, a smoking room and a steel frame, and is too heavy. She is cut in two and lengthened by a gas cell. Four days after her first flight in this form she leaves for India with the air minister on board and strikes the ground near Beauvais. 48 of 54 people die.|Der Staat baut R 101, eine Firma R 100: Sie sollen das Empire von Kanada bis Indien verbinden. R 101 hat eine Halle mit Säulen, einen Rauchsalon und ein Gerippe aus Stahl und ist zu schwer. Sie wird zerschnitten und um eine Gaszelle verlängert. Vier Tage nach der ersten Fahrt in dieser Form bricht sie mit dem Luftfahrtminister an Bord nach Indien auf und schlägt bei Beauvais auf. 48 von 54 Menschen sterben.
 e 1929-10-14|First flight at Cardington.|Erste Fahrt in Cardington.
 e 1930-10-01|First flight after she was lengthened.|Erste Fahrt nach der Verlängerung.
 e 1930-10-05|Crash and fire at Allonne near Beauvais.|Absturz und Brand bei Allonne nahe Beauvais.
 
 = r100|R 100|others britain|R 100|R 100|1929-12-16|1931-11|216.1|40.7|146000|6 Rolls-Royce Condor, 650 hp each|6 Rolls-Royce Condor, je 650 PS|131|100 passengers|100 Fahrgäste|-|Airship Heritage Trust. R 100|https://www.airshipsonline.com/airships/r-100/
 t The good sister|Die bessere Schwester
-p Barnes Wallis builds her from only a few kinds of parts, and the writer Nevil Shute works out the loads. She is faster than her rival R 101. In summer 1930 she flies to Montreal and back, with two balconies above a dining room for 56. After the disaster of R 101 the state gives up airships, and she is flattened by a steam roller and sold as scrap.|Barnes Wallis baut sie aus nur wenigen Arten von Bauteilen, und der Schriftsteller Nevil Shute berechnet die Lasten. Sie ist schneller als ihre Rivalin R 101. Im Sommer 1930 fährt sie nach Montreal und zurück, mit zwei Galerien über einem Speisesaal für 56 Gäste. Nach dem Unglück von R 101 gibt der Staat die Luftschiffe auf, und sie wird von einer Dampfwalze platt gefahren und als Schrott verkauft.
+p Barnes Wallis builds her from only a few kinds of parts, and Nevil Shute, later known as a writer, leads the calculations. She is faster than her rival R 101. In summer 1930 she flies to Montreal and back, with galleries above a dining room for 56. After the disaster of R 101 the state gives up airships, and she is sold as scrap.|Barnes Wallis baut sie aus nur wenigen Arten von Bauteilen, und Nevil Shute, später als Schriftsteller bekannt, leitet die Berechnungen. Sie ist schneller als ihre Rivalin R 101. Im Sommer 1930 fährt sie nach Montreal und zurück, mit Galerien über einem Speisesaal für 56 Gäste. Nach dem Unglück von R 101 gibt der Staat die Luftschiffe auf, und sie wird als Schrott verkauft.
 e 1929-12-16|First flight at Howden.|Erste Fahrt in Howden.
 e 1930-07-29|Start for Canada. Landing at Montreal on 1 August.|Start nach Kanada. Landung in Montreal am 1. August.
 e 1930-08-16|Home again at Cardington.|Zurück in Cardington.
@@ -312,13 +335,13 @@ e 1931-11|Broken up.|Abgewrackt.
 
 = akron|ZRS-4|others usa|USS Akron|USS Akron|1931-09-23|1933-04-04|239.3|40.5|184000|8 Maybach, 560 hp each|8 Maybach, je 560 PS|128|60|60|-|Airships.net. USS Akron and USS Macon|https://www.airships.net/us-navy-rigid-airships/uss-akron-macon/
 t An aircraft carrier in the sky|Ein Flugzeugträger am Himmel
-p Zeppelin’s engineer Karl Arnstein builds her in America. Filled with helium, she can carry her engines inside the hull; only the propellers stand outside and can be tilted. Small fighters start from a hook below her and are lifted into a hangar in her belly. In a storm off New Jersey her tail strikes the sea. There are hardly any life jackets on board, and 73 of 76 people die.|Zeppelins Ingenieur Karl Arnstein baut sie in Amerika. Mit Helium gefüllt, kann sie ihre Motoren im Rumpf tragen; nur die Luftschrauben stehen draußen und lassen sich schwenken. Kleine Jagdflugzeuge starten von einem Haken unter ihr und werden in einen Hangar in ihrem Bauch gehoben. In einem Sturm vor New Jersey schlägt ihr Heck auf das Meer. Es gibt kaum Schwimmwesten an Bord, und 73 von 76 Menschen sterben.
+p Zeppelin’s engineer Karl Arnstein builds her in America. Filled with helium, she can carry her engines inside the hull; only the propellers stand outside and can be tilted. Small fighters start from a hook below her and are lifted into a hangar in her belly. In a storm off New Jersey her tail strikes the sea. There are no life jackets on board, and 73 of 76 people die.|Zeppelins Ingenieur Karl Arnstein baut sie in Amerika. Mit Helium gefüllt, kann sie ihre Motoren im Rumpf tragen; nur die Luftschrauben stehen draußen und lassen sich schwenken. Kleine Jagdflugzeuge starten von einem Haken unter ihr und werden in einen Hangar in ihrem Bauch gehoben. In einem Sturm vor New Jersey schlägt ihr Heck auf das Meer. Es gibt keine Schwimmwesten an Bord, und 73 von 76 Menschen sterben.
 e 1931-09-23|First flight at Akron in Ohio. Some sources say 25 September.|Erste Fahrt in Akron in Ohio. Manche Quellen nennen den 25. September.
-e 1933-04-04|Lost off New Jersey, the worst accident of any airship.|Vor New Jersey verloren, das schwerste Unglück eines Luftschiffs.
+e 1933-04-04|Lost off New Jersey.|Vor New Jersey verloren.
 
 = macon|ZRS-5|others usa|USS Macon|USS Macon|1933-04-21|1935-02-12|239.3|40.5|184000|8 Maybach, 560 hp each|8 Maybach, je 560 PS|128|60|60|-|Airships.net. USS Akron and USS Macon|https://www.airships.net/us-navy-rigid-airships/uss-akron-macon/
 t The last rigid airship of America|Das letzte Starrluftschiff Amerikas
-p Weeks after the loss of the Akron her sister flies. From California she scouts over the Pacific with her fighters. A damaged ring near the fins is not yet repaired when a gust tears the upper fin away off Point Sur. She sinks slowly, now there are life jackets, and all but two of 83 people are saved.|Wenige Wochen nach dem Verlust der Akron fährt ihre Schwester. Von Kalifornien aus klärt sie mit ihren Flugzeugen über dem Pazifik auf. Ein beschädigter Ring am Leitwerk ist noch nicht repariert, als eine Böe vor Point Sur die obere Flosse abreißt. Sie sinkt langsam, nun gibt es Schwimmwesten, und bis auf zwei werden alle 83 Menschen gerettet.
+p Weeks after the loss of the Akron her sister flies. From California she scouts over the Pacific with her fighters. Damage at the upper fin is not yet repaired when the fin breaks away off Point Sur. She sinks slowly, now there are life jackets, and all but two of 83 people are saved.|Wenige Wochen nach dem Verlust der Akron fährt ihre Schwester. Von Kalifornien aus klärt sie mit ihren Flugzeugen über dem Pazifik auf. Ein Schaden an der oberen Flosse ist noch nicht repariert, als sie vor Point Sur abbricht. Sie sinkt langsam, nun gibt es Schwimmwesten, und bis auf zwei werden alle 83 Menschen gerettet.
 e 1933-04-21|First flight.|Erste Fahrt.
 e 1935-02-12|Sinks off Point Sur. The place of the wreck on the sea floor is protected.|Sinkt vor Point Sur. Die Fundstelle auf dem Meeresgrund ist geschützt.
 
