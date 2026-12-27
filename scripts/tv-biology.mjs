@@ -145,7 +145,7 @@ export async function packBiology({out,save,copy,known,run,sips}){
   for(const [i,{name,view,art,parts:own}] of bodies.entries()){
     await writeFile(`${out}/biology/section-${i}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="990" viewBox="0 0 440 330">${shown(art)}</svg>`)
     await run(sips,['-s','format','png',`${out}/biology/section-${i}.svg`,'--out',`${out}/biology/section-${i}.png`]);await run('/bin/rm',[`${out}/biology/section-${i}.svg`])
-    sections.push({name,about:view,picture:`biology/section-${i}.png`,parts:own.map(([x,y,id])=>({at:[x/440,y/330],name:organs[id].slice(0,2),text:organs[id].slice(2)}))})
+    sections.push({name,about:view,picture:`biology/section-${i}.png`,parts:own.map(([x,y,id])=>{const words=organs[id]||id;return {at:[x/440,y/330],name:words.slice(0,2),text:words.slice(2)}})})
   }
   const chapter=(title,list,text)=>({title,text,cards:list.map(own=>({title:own[0],small:own.length>2?own[1]:undefined,text:own.at(-1)}))})
   await save('biology/tables',[

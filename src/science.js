@@ -447,7 +447,7 @@ export function createScience(leave){
       make('section','sciNotes',make('h2','',t('About this page','Zu dieser Seite')),
         make('p','',t('The experiments are simplified models. They show the idea and leave out much, such as friction and measuring errors. Values marked “then” are given in today’s units.','Die Experimente sind vereinfachte Modelle. Sie zeigen den Gedanken und lassen vieles weg, etwa Reibung und Messfehler. Werte unter „Damals“ stehen in heutigen Einheiten.')),
         make('p','',t('Early years are often estimates, marked with “c.”. Portraits of ancient and medieval people were made much later and show what artists imagined. The culture stands for the language and world in which someone worked, not for a modern nation.','Frühe Jahre sind oft geschätzt und mit „um“ gekennzeichnet. Bildnisse von Menschen aus Antike und Mittelalter entstanden viel später und zeigen, was Künstler sich vorstellten. Die Kultur steht für die Sprache und Welt, in der jemand arbeitete, nicht für eine heutige Nation.')),
-        make('p','',t('Every entry names its source. The pictures come from Wikimedia Commons, each with its author and licence, and the simplified drawings from MapHistory.','Jeder Eintrag nennt seine Quelle. Die Bilder stammen von Wikimedia Commons, jeweils mit Urheber und Lizenz, die vereinfachten Zeichnungen von MapHistory.'))))
+        make('p','',t('Every entry names its source. The pictures come from Wikimedia Commons, each with its author and licence, and the simplified drawings from Orbiseum.','Jeder Eintrag nennt seine Quelle. Die Bilder stammen von Wikimedia Commons, jeweils mit Urheber und Lizenz, die vereinfachten Zeichnungen von Orbiseum.'))))
     refresh()
     fill()
   }

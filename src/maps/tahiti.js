@@ -1,6 +1,6 @@
 export default {
   id:'tahiti',year:1767,theme:'countries',group:'modern',label:['1050 to today · Tahiti','1050 bis heute · Tahiti'],
-  author:'OpenStreetMap · Wikidata · MapHistory',credit:'© OpenStreetMap / Overture Maps / Wikidata / MapHistory',
+  author:'OpenStreetMap · Wikidata · Orbiseum',credit:'© OpenStreetMap / Overture Maps / Wikidata / Orbiseum',
   source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#tahiti-and-the-society-islands',
   overview:['#civilisations?civ=polynesia','Compare with other civilisations','Mit anderen Kulturen vergleichen'],
   area:{id:'ţ',name:['Tahiti and the Society Islands','Tahiti und die Gesellschaftsinseln'],view:[-150.6,-17.05,58]},

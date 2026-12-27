@@ -34,7 +34,7 @@ export function space(host,{label='',still=false,floor=true,rests=()=>false,tap}
   function loop(now){
     frame=0
     if(gone||!shown)return
-    const past=Math.min(.05,(now-last)/1000);last=now
+    const past=Math.max(0,Math.min(.05,(now-last)/1000));last=now // A frame can bear a time before the one it was asked for.
     if(rests()){if(moving||flight)request();return}
     if(flight){
       const t=Math.min(1,(now-flight.from)/900),k=t*t*(3-2*t)

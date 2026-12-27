@@ -3,11 +3,12 @@ import {fetch} from '../files.js'
 import {along} from '../battles/path.js'
 import {airAt,sceneOf} from '../battles/scenes.js'
 import {apart,clamp,dice,frame,many,rad,smooth} from './table.js'
-import {boat,cannon,craft,flame,foot,house,parachute,rider,tank,tree,wool} from './tin.js'
+import {cloth,clothForm,eagled,flagFor} from './flags.js'
+import {boat,cannon,craft,eagleTop,flame,foot,house,parachute,pole,rider,tank,tree,wool} from './tin.js'
 
 // A land battle on a table, twelve units wide: the measured heights, woods, villages and water of the 3D battle as a painted landscape,
 // and the formations of src/battles as tin figures where they stood in each phase.
-const W=12,MAN=.33
+const W=12
 const seasons={spring:['#8aa851','#a9b566','#9a7a55','#54682f'],summer:['#8ea04c','#d0b45e','#a08355','#4c6130'],autumn:['#98944f','#bd9a52','#7f6347','#70602f'],winter:['#8e8a5a','#a79460','#75604c','#5b5339'],desert:['#d3b985','#dfc798','#c3a472','#8c9450']}
 const leaves={spring:['#6f9340','#5d8238'],summer:['#4d6f2c','#5d7c33'],autumn:['#a8702a','#8a7a30','#b88a34'],winter:['#75604a','#665343'],desert:['#5f7a3a','#6d8544']}
 
@@ -16,6 +17,11 @@ async function heights(id,{nx,ny}){
   if(!r.ok)throw Error('Missing heights of '+id)
   const view=new DataView(await r.arrayBuffer()),z=new Float32Array(nx*ny)
   for(let i=0;i<z.length;i++)z[i]=view.getInt16(2*i,true)/10
+  // The Lion's Mound was heaped up ten years after Waterloo: its place takes the height around it.
+  if(id==='waterloo'){const at=(i,j)=>j*nx+i,X=80,Y=39,R=4,rim=[];for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++)if(Math.max(Math.abs(i),Math.abs(j))===R)rim.push(z[at(X+i,Y+j)]);const mean=rim.reduce((a,b)=>a+b)/rim.length;for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const d=Math.hypot(i,j);if(d<R)z[at(X+i,Y+j)]=mean+(z[at(X+i,Y+j)]-mean)*smooth((d-2)/2)}}
+  // Small steps of the measurement would be raised with the hills, so they are smoothed.
+  const step=(from,to,go,n)=>{for(let i=0;i<from.length;i++){const k=go===1?i%nx:i/nx|0;to[i]=from[i]*.5+(from[k?i-go:i]+from[k<n-1?i+go:i])*.25}return to}
+  const spare=new Float32Array(z.length);for(let k=0;k<2;k++){step(z,spare,1,nx);step(spare,z,nx,ny)}
   return z
 }
 async function picture(src){const image=new Image();image.src=src;await image.decode();return image}
@@ -30,6 +36,8 @@ export async function landTable(data,{text,first}){
   // Waterloo has heights of its own fit elsewhere, scripts/waterloo-grid.mjs lays them on the plan.
   const grid=data.grid||{nx:200,ny:117,width:8700}
   const [z,cover]=await Promise.all([heights(id,grid),picture(`./battles/${id}-land.webp`).then(pixels)])
+  // The more formations, the smaller the figures, so that lines and gaps can be seen.
+  const F=clamp(3/Math.sqrt(units.length),.5,.78),MAN=.33*F
   const last=u=>u[5]??13,at=(u,t)=>t>last(u)?null:along(u[3],Math.max(start,t))
   // The part of the plan where the troops stand in any phase
   // Single troops that come from far away or flee do not widen it.
@@ -48,6 +56,8 @@ export async function landTable(data,{text,first}){
   const k=W/(x1-x0),D=(y1-y0)*k,group=new T.Group(),made=[],keep=o=>(made.push(o),o)
   const raw=(x,y)=>{const u=clamp(x/1200)*(grid.nx-1),v=clamp(y/H)*(grid.ny-1),a=Math.min(grid.nx-2,u|0),b=Math.min(grid.ny-2,v|0),p=u-a,q=v-b,n=grid.nx;return (z[b*n+a]*(1-p)+z[b*n+a+1]*p)*(1-q)+(z[(b+1)*n+a]*(1-p)+z[(b+1)*n+a+1]*p)*q}
   const covered=(x,y,c)=>cover.data[(clamp(Math.floor(y/H*cover.height),0,cover.height-1)*cover.width+clamp(Math.floor(x/1200*cover.width),0,cover.width-1))*4+c]
+  // The same without steps, for the edges of water and woods
+  const eased=(x,y,c)=>{const u=clamp(x/1200*cover.width-.5,0,cover.width-1.001),v=clamp(y/H*cover.height-.5,0,cover.height-1.001),a=u|0,b=v|0,p=u-a,q=v-b,i=(b*cover.width+a)*4+c,d=cover.data,n=cover.width*4;return (d[i]*(1-p)+d[i+4]*p)*(1-q)+(d[i+n]*(1-p)+d[i+n+4]*p)*q}
   let low=1e9,high=-1e9
   for(let j=0;j<=60;j++)for(let i=0;i<=80;i++){const v=raw(x0+(x1-x0)*i/80,y0+(y1-y0)*j/60);low=Math.min(low,v);high=Math.max(high,v)}
   // Heights are raised so that the ground shows on a table, more where the land is flat.
@@ -63,18 +73,18 @@ export async function landTable(data,{text,first}){
   const earth=keep(new T.MeshStandardMaterial({map:paint,roughness:.97})),land=new T.Mesh(g,earth);land.receiveShadow=land.castShadow=true;group.add(land)
   function landscape(){
     const w=1024,h=Math.round(w*D/W),c=Object.assign(document.createElement('canvas'),{width:w,height:h}),ctx=c.getContext('2d'),out=ctx.createImageData(w,h),d=out.data,r=dice(id.length*997+17)
-    const col=seasons[look.season].map(s=>new T.Color(s).convertLinearToSRGB().toArray().map(v=>v*255)),snow=look.snow||0,water=look.ice?[168,187,196]:[66,104,120]
+    const col=seasons[look.season].map(s=>new T.Color(s).convertLinearToSRGB().toArray().map(v=>v*255)).map((c,i,all)=>i<3?c.map((v,n)=>v*.5+(all[0][n]*.6+all[1][n]*.4)*.5):c),snow=look.snow||0,water=look.ice?[168,187,196]:[66,104,120]
     // Fields as patches around loose points, each with a colour and a way it was ploughed
     const S=46,cw=Math.ceil(w/S)+2,ch=Math.ceil(h/S)+2,seeds=Array.from({length:cw*ch},(_,i)=>{const v=r();return [(i%cw-1+r())*S,((i/cw|0)-1+r())*S,v<.55?0:v<.8?1:2,r()*Math.PI,.93+r()*.14]})
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){
       const wx=x+7*Math.sin(y*.043+x*.011),wy=y+7*Math.sin(x*.037),cx=wx/S+1|0,cy=wy/S+1|0;let best=1e9,next=1e9,own,other
       for(let j=Math.max(0,cy-1);j<=Math.min(ch-1,cy+1);j++)for(let i=Math.max(0,cx-1);i<=Math.min(cw-1,cx+1);i++){const s=seeds[j*cw+i],q=(s[0]-wx)**2+(s[1]-wy)**2;if(q<best){next=best;other=own;best=q;own=s}else if(q<next){next=q;other=s}}
-      const [px,py]=[x0+(x1-x0)*x/w,y0+(y1-y0)*y/h],wood=covered(px,py,0)/255,wet=covered(px,py,2)/255,hedge=(own[2]||other?.[2])&&own[4]+other[4]>2&&Math.sqrt(next)-Math.sqrt(best)<1.5
+      const [px,py]=[x0+(x1-x0)*x/w,y0+(y1-y0)*y/h],wood=eased(px,py,0)/255,wet=eased(px,py,2)/255,hedge=(own[2]||other?.[2])&&own[4]+other[4]>2&&Math.sqrt(next)-Math.sqrt(best)<1.5
       const line=own[2]?.95+.1*(Math.sin((x*Math.cos(own[3])+y*Math.sin(own[3]))*1.5)>0):1,speck=(.86+r()*.28)*own[4]*line,base=hedge&&look.season!=='desert'?col[3]:col[own[2]],white=snow*(.72+.4*r())
       const o=(y*w+x)*4
       for(let n=0;n<3;n++){
         let v=base[n]*speck;v+=(col[3][n]*(.7+r()*.3)-v)*smooth((wood-.3)*3)*.85
-        v+=((n===2?246:240)-v)*clamp(white*(1-wood*.45));v+=(water[n]-v)*smooth((wet-.35)*4)
+        v+=((n===2?246:240)-v)*clamp(white*(1-wood*.45));v*=1-.34*smooth((wet-.14)*7);v+=(water[n]*(wet>.8?.93:1)-v)*smooth((wet-.32)*5.5)
         d[o+n]=v
       }
       d[o+3]=255
@@ -98,29 +108,32 @@ export async function landTable(data,{text,first}){
     const step=.17;for(let z1=-D/2+.1;z1<D/2-.08;z1+=step)for(let x=-W/2+.1;x<W/2-.08;x+=step){
       const X=x+r()*step*.9,Z=z1+r()*step*.9,p=plan2(X,Z),v=r(),wood=covered(...p,0)
       if(covered(...p,2)>90)continue
-      if(wood>120?v<.85:v<(kinds[0]==='palm'?.004:.012)){const kind=kinds[r()*kinds.length|0],tone=kind==='needle'?['#2f4a30','#38543a'][r()*2|0]:tones[r()*tones.length|0];trees.push({x:X,z:Z,kind,size:(wood>120?.26:.24)*(.75+r()*.5)*(kind==='needle'?1.25:1),turn:r()*6.3,tone:look.snow>.4&&r()<look.snow*.6?'#e6e8e6':tone})}
+      if(wood>120?v<.85:v<(kinds[0]==='palm'?.004:.012)){const kind=kinds[r()*kinds.length|0],tone=kind==='needle'?['#2f4a30','#38543a'][r()*2|0]:tones[r()*tones.length|0];trees.push({x:X,z:Z,kind,size:(wood>120?.21:.2)*(.75+r()*.5)*(kind==='needle'?1.25:1),turn:r()*6.3,tone:look.snow>.4&&r()<look.snow*.6?'#e6e8e6':tone})}
     }
     for(let z1=-D/2+.2;z1<D/2-.15;z1+=.27)for(let x=-W/2+.2;x<W/2-.15;x+=.27){
       const X=x+r()*.08,Z=z1+r()*.08,p=plan2(X,Z)
-      if(covered(...p,1)>105&&covered(...p,2)<90)homes.push({x:X,z:Z,size:.17+r()*.07,turn:(r()*4|0)*Math.PI/2+r()*.5})
+      if(covered(...p,1)>105&&covered(...p,2)<90)homes.push({x:X,z:Z,size:.15+r()*.05,turn:(r()*4|0)*Math.PI/2+r()*.5})
     }
   }
+  // Churches stand where the plan has one: a point of pure green in the picture of the land.
+  if(look.houses!=='mud'&&!look.old)for(let i=0;i<cover.data.length;i+=4)if(cover.data[i+1]===255&&!cover.data[i]&&!cover.data[i+2]){const [x,z]=to([(i/4%cover.width+.5)/cover.width*1200,((i/4/cover.width|0)+.5)/cover.height*H]);if(Math.abs(x)<W/2-.15&&Math.abs(z)<D/2-.15){for(let k=homes.length;k--;)if(Math.hypot(homes[k].x-x,homes[k].z-z)<.2)homes.splice(k,1);homes.push({x,z,size:.17,turn:.2,church:true});for(const [dx,dz,turn] of [[.2,.13,1.2],[-.19,.16,.1],[.08,-.2,.3]]){const X=x+dx,Z=z+dz;if(Math.abs(X)<W/2-.12&&Math.abs(Z)<D/2-.12&&covered(...plan2(X,Z),2)<90&&homes.every(o=>o.church||Math.hypot(o.x-X,o.z-Z)>.17))homes.push({x:X,z:Z,size:.14,turn})}}}
   // The figures: for each kind of figure and army one form
   const shapes=new Map(),dressOf=a=>look.dress[a]||look.dress[0]
   function shape(kind,a){
     const key=kind+a
     if(shapes.has(key))return shapes.get(key)
     const d=dressOf(a),how={...d,coat:d.tunic||d.coat?.[0]||colours[a],foot:d.foot,trim:d.tunic?colours[a]:d.trim},bows={...how,...d.bow,coat:(d.bow||d).tunic},modern=data.id==='dday'||data.id==='omaha'
-    const form=kind==='horse'?rider(how,colours[a],['#5a3b26','#43301f','#7a6450'][a%3]):kind==='gun'?cannon(colours[a]):kind==='tank'?tank(colours[a],modern&&a===colours.length-1?'#6a6a58':'#5c6338'):kind==='ship'?craft():kind==='boat'?boat(colours[a]):kind==='chute'?parachute():kind==='bow'?foot(bows,colours[a],'bow'):kind==='flag'?foot(how,colours[a],'flag'):kind==='crew'?foot(how,colours[a],'crew'):foot(how,colours[a],kind==='pike'?'pike':d.arms)
+    const form=kind==='horse'||kind==='guide'?rider(how,colours[a],['#5a3b26','#43301f','#7a6450'][a%3],kind==='guide'&&'flag'):kind==='gun'?cannon(colours[a]):kind==='tank'?tank(colours[a],modern&&a===colours.length-1?'#6a6a58':'#5c6338'):kind==='ship'?craft():kind==='boat'?boat(colours[a]):kind==='chute'?parachute():kind==='bow'?foot(bows,colours[a],'bow'):kind==='signum'||kind==='flag'?foot({...how,shield:null},colours[a],kind):kind==='crew'?foot(how,colours[a],'crew'):foot(how,colours[a],kind==='pike'?'pike':d.arms)
     shapes.set(key,keep(form));return form
   }
   const files={Infantry:[5,3],Archers:[6,2],Airborne:[5,2],Cavalry:[3,2],Artillery:[2,1],Armour:[3,1],Ships:[1,1]}
+  const flags=new Map(),banner=key=>{if(!flags.has(key))flags.set(key,keep(new T.MeshStandardMaterial({map:keep(cloth(key)),roughness:.9,side:T.DoubleSide})));return flags.get(key)},sheetForm=keep(clothForm())
   let set=null
   function fill(i){
     set?.removeFromParent();set?.traverse(o=>o.isInstancedMesh&&o.dispose())
     set=new T.Group();group.add(set)
     const t=clamp(i+start+.5,start,end),rows=new Map(),put=(kind,a,row)=>{const key=kind+a;if(!rows.has(key))rows.set(key,[kind,a,[]]);rows.get(key)[2].push(row)}
-    const here=units.map(u=>{const p=at(u,t);if(!p)return null;const [x,zz]=to(p);if(Math.abs(x)>W/2+.35||Math.abs(zz)>D/2+.35)return null;return {u,p,x:clamp(x,-W/2,W/2),z:clamp(zz,-D/2,D/2),r:u[1]==='Ships'?.55:.42}}),all=here.filter(Boolean)
+    const here=units.map(u=>{const p=at(u,t);if(!p)return null;const [x,zz]=to(p);if(Math.abs(x)>W/2+.35||Math.abs(zz)>D/2+.35)return null;return {u,p,x:clamp(x,-W/2,W/2),z:clamp(zz,-D/2,D/2),r:u[1]==='Ships'?.5:.45*F}}),all=here.filter(Boolean)
     // Which way they look: to the fight, on their way, or to the nearest enemy
     for(const o of all){
       const {u,p}=o,next=at(u,Math.min(last(u),t+.02))||p,dx=next[0]-p[0],dy=next[1]-p[1],fight=clashes.find(([a,b,,,name])=>t>=a&&t<b&&t>=(joins[u[2]]??0)&&sectors[name]?.includes(u[2]))
@@ -130,27 +143,31 @@ export async function landTable(data,{text,first}){
       o.turn=goal&&typeof goal[0]==='number'?-Math.atan2(goal[1]-p[1],goal[0]-p[0]):0
     }
     apart(all,[W-.3,D-.3])
-    const r=dice(97+i)
+    // All flags stream with the same wind, so that they can be read from the front.
+    const r=dice(97+i),flown=new Map(),tops=[],hoist=(key,[X,Y,V],turn,size,high)=>{const c=Math.cos(turn),s=Math.sin(turn),x=X+(pole.x*c+pole.z*s)*size,z=V+(-pole.x*s+pole.z*c)*size,y=Y+(high-.03)*size;if(!flown.has(key))flown.set(key,[]);flown.get(key).push([x,y,z,.16+(r()-.5)*.3,size*.95]);if(eagled(key))tops.push([x,Y+high*size,z,.16,size*1.15])}
     for(const o of all){
       const {u:[a,type],x,z:Z,turn}=o,c=Math.cos(turn),s=Math.sin(turn),place=(f,w)=>{const X=clamp(x+f*c+w*s,-W/2+.06,W/2-.06),V=clamp(Z-f*s+w*c,-D/2+.06,D/2-.06);return [X,ground(X,V),V]},[n,m]=files[type]||files.Infantry,d=dressOf(a)
-      const horse=type==='Cavalry',gap=type==='Armour'?.42:horse?.2:type==='Artillery'?.4:.15,rank=horse?.47:.19
+      const horse=type==='Cavalry',key=flagFor(id,o.u),gap=F*(type==='Armour'?.42:horse?.2:type==='Artillery'?.4:.15),rank=F*(horse?.47:.19)
       if(type==='Ships'){const p=place(0,0);p[1]=Math.max(p[1],0);put('ship',0,[...p,turn+.35,.3]);continue}
       // Those still on the water sit in their boats.
       if(type!=='Artillery'&&covered(...plan2(x,Z),2)>128&&look.works){for(const w of [-.28,0,.28]){const p=place((w?-.12:.1),w);p[1]=Math.max(p[1],0)+.01;put('boat',a,[...p,turn,.27])}continue}
       for(let j=0;j<m;j++)for(let f=0;f<n;f++){
-        const flag=!horse&&(type==='Infantry'||type==='Airborne')&&j===1&&f===n>>1,kind=horse?'horse':type==='Artillery'?'gun':type==='Armour'?'tank':type==='Archers'?'bow':flag?d.flags===false?'man':'flag':d.pikes&&j&&f%2?'pike':'man'
-        const p=place(((m-1)/2-j)*rank+(r()-.5)*.02,(f-(n-1)/2)*gap+(r()-.5)*.018)
-        put(kind,a,[...p,turn+(r()-.5)*.12,MAN*(kind==='tank'?.36:.96+r()*.08)])
+        const flag=key&&(type==='Infantry'||type==='Airborne'||horse)&&j===(horse?0:1)&&f===n>>1,kind=horse?(flag&&key!=='signum'?'guide':'horse'):type==='Artillery'?'gun':type==='Armour'?'tank':type==='Archers'?'bow':flag?key==='signum'?key:'flag':d.pikes&&j&&f%2?'pike':'man'
+        const p=place(((m-1)/2-j)*rank+(r()-.5)*.02*F,(f-(n-1)/2)*gap+(r()-.5)*.018*F)
+        const facing=turn+(r()-.5)*.12,size=MAN*(kind==='tank'?.36:.96+r()*.08);put(kind,a,[...p,facing,size])
+        if(kind==='flag'||kind==='guide')hoist(key,p,facing,size,pole[kind==='flag'?'foot':'horse'])
       }
-      if(type==='Artillery'){for(const [f,w] of [[-.24,-.1],[-.27,.1],[-.22,.3]])put('crew',a,[...place(f,w),turn,MAN]);put('flag',a,[...place(-.4,0),turn,MAN])}
-      if((horse||type==='Armour')&&d.flags!==false)put('flag',a,[...place(-.32,.02),turn,MAN*1.08])
+      if(type==='Artillery')for(const [f,w] of [[-.24,-.1],[-.27,.1],[-.22,.3]])put('crew',a,[...place(f*F,w*F),turn,MAN])
+      if(type==='Armour'&&key){const p=place(-.32*F,.02);put('flag',a,[...p,turn,MAN]);hoist(key,p,turn,MAN,pole.foot)}
       if(type==='Airborne'&&t<start+3)for(const w of [-.25,.05,.3]){const p=place(-.15+r()*.3,w);p[1]+=.25+r()*.35;put('chute',a,[...p,0,MAN])}
     }
     for(const [kind,a,list] of rows.values())many(set,shape(kind,a),tin,list)
+    for(const [key,list] of flown)many(set,sheetForm,banner(key),list)
+    if(tops.length){if(!shapes.has('eagle'))shapes.set('eagle',keep(eagleTop()));many(set,shapes.get('eagle'),tin,tops)}
     const free=(x,zz,room)=>all.every(o=>Math.hypot(o.x-x,o.z-zz)>o.r+room)
-    for(const kind of new Set(trees.map(o=>o.kind)))many(set,shapes.get(kind)||(shapes.set(kind,keep(tree(kind))),shapes.get(kind)),matt,trees.filter(o=>o.kind===kind&&free(o.x,o.z,-.02)).map(o=>[o.x,ground(o.x,o.z)-.01,o.z,o.turn,o.size,o.tone]))
-    if(!shapes.has('house')){shapes.set('house',keep(house(look.houses)));shapes.set('wool',keep(wool()));shapes.set('flame',keep(flame()))}
-    many(set,shapes.get('house'),matt,homes.filter(o=>free(o.x,o.z,-.1)).map(o=>[o.x,ground(o.x,o.z)-.015,o.z,o.turn,o.size,look.snow>.4?'#f4f4f2':undefined]))
+    for(const kind of new Set(trees.map(o=>o.kind)))many(set,shapes.get(kind)||(shapes.set(kind,keep(tree(kind))),shapes.get(kind)),matt,trees.filter(o=>o.kind===kind&&free(o.x,o.z,.05)).map(o=>[o.x,ground(o.x,o.z)-.01,o.z,o.turn,o.size,o.tone]))
+    if(!shapes.has('house')){shapes.set('house',keep(house(look.houses)));shapes.set('church',keep(house(look.houses,true)));shapes.set('wool',keep(wool()));shapes.set('flame',keep(flame()))}
+    for(const kind of ['house','church'])many(set,shapes.get(kind),matt,homes.filter(o=>!!o.church===(kind==='church')&&free(o.x,o.z,-.1)).map(o=>[o.x,ground(o.x,o.z)-.015,o.z,o.turn,o.size,look.snow>.4?'#f4f4f2':undefined]))
     // Smoke of the guns, of the fighting and of burning places
     const puffs=[],flames=[],cloud=(x,zz,size,n,tone)=>{for(let q=0;q<n;q++){const X=clamp(x+(r()-.5)*size*1.5,-W/2+.15,W/2-.15),V=clamp(zz+(r()-.5)*size*1.1,-D/2+.15,D/2-.15),b=size*(.75+r()*.6);puffs.push([X,ground(X,V)+b*.3+q*size*.12,V,r()*6,[b,b*.72,b],tone])}}
     for(const [from,till,unit,target] of barrages)if(t>=from&&t<till&&unit[1]!=='Archers'){const o=all.find(o=>o.u===unit);if(o&&unit[1]!=='Ships'){cloud(o.x+Math.cos(o.turn)*.42,o.z-Math.sin(o.turn)*.55,.27,3);const [x,zz]=to(target);if(Math.abs(x)<W/2&&Math.abs(zz)<D/2)cloud(x,zz,.16,2)}}

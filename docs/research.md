@@ -2,7 +2,7 @@
 
 ## Research view
 
-[Open the research view](https://h3pdesign.github.io/MapHistory/#research) for a neutral thematic map of dated sites between 4000 and 1701 BCE. It has a coordinate frame, scale, 100-year slices, a site table and a 3D terrain. The rest of MapHistory keeps its look. Export a figure as SVG or 300 dpi PNG with its legend, overview map, time chart, sources and settings, or the filtered sites as CSV.
+[Open the research view](https://h3pdesign.github.io/MapHistory/#research) for a neutral thematic map of dated sites between 4000 and 1701 BCE. It has a coordinate frame, scale, 100-year slices, a site table and a 3D terrain. The rest of Orbiseum keeps its look. Export a figure as SVG or 300 dpi PNG with its legend, overview map, time chart, sources and settings, or the filtered sites as CSV.
 
 It opens on Zealand. The seven study regions are Zealand, Altmark, Wessex, Orkney, Falbygden, the western German corridor and Rügen. **Map colours** recolours the elevation tints and is shared with the battles; the original colours, slightly darkened, are the default. The Danish register records for Aarhus and Bryrup remain available. The regions come from [regions.gpkg](../public/research/regions.gpkg), an OGC GeoPackage with linked tables for regions, sources, sites, contexts, radiocarbon dates and artefacts. Open it in QGIS or load it into PostGIS with `ogr2ogr`. [research.py](../scripts/research.py) rebuilds the database, the browser index and the terrain grids from ArchaeoScape region folders and leaves out restricted sources. With `--add` it adds a region to the existing files. [rugen_catalogue.py](../scripts/rugen_catalogue.py) prepares the Rügen folder from public sources.
 
