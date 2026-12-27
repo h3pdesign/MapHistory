@@ -1,6 +1,6 @@
 # Ships in the register
 
-The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) also holds [aircraft and airships](#aircraft-and-airships), [famous cars](cars.md) and [tanks, guns and soldiers](armies.md). It shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
+The register [Ships, vehicles and armies](https://orbiseum.com/#ships) also holds [aircraft and airships](#aircraft-and-airships), [famous cars](cars.md) and [tanks, guns and soldiers](armies.md). It shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
 The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
 
@@ -12,7 +12,7 @@ The halls stand in `src/shipHalls.js`. A hall takes its models by kind and first
 
 ## All models
 
-[The overview](https://h3pdesign.github.io/MapHistory/#models) shows everything the atlas has as a model: the ships, the ships in full detail, aircraft, airships, rockets, spacecraft and rovers, the machines of the steam, diesel and rocket pages, the cities and the battles in 3D. Each tile leads to the place where the model is at home. Links: `#models?kind=airships`, `#models?order=year` or `name`, `#models?q=midway`.
+[The overview](https://orbiseum.com/#models) shows everything the atlas has as a model: the ships, the ships in full detail, aircraft, airships, rockets, spacecraft and rovers, the machines of the steam, diesel and rocket pages, the cities and the battles in 3D. Each tile leads to the place where the model is at home. Links: `#models?kind=airships`, `#models?order=year` or `name`, `#models?q=midway`.
 
 - [modelList.js](../src/modelList.js) reads the data of the galleries, so a new ship, airship, mission, machine or battle appears by itself. Rockets, spacecraft, aircraft of the sea battles and cities have their names in [modelsData.js](../src/modelsData.js). `src/models.test.js` fails when one is missing.
 - `node scripts/model-pictures.mjs` draws the pictures no other gallery has, into `public/models`.
@@ -176,7 +176,7 @@ Clench nails, deck planks, ropes, cargo, crew and where one plank meets the next
 
 ## Cook's Resolution
 
-[The special](https://h3pdesign.github.io/MapHistory/#ships?special=resolution) shows side view, lengthwise section, a cross-section that moves along the ship, five decks, stern, lines and bow, and a sheet with enlarged fittings, in two states: spring 1772 with the works built for Joseph Banks, and July 1772 as she sailed.
+[The special](https://orbiseum.com/#ships?special=resolution) shows side view, lengthwise section, a cross-section that moves along the ship, five decks, stern, lines and bow, and a sheet with enlarged fittings, in two states: spring 1772 with the works built for Joseph Banks, and July 1772 as she sailed.
 
 - The numbers in [plan.js](../src/resolution/plan.js) were measured on pictures of four Admiralty plans in Royal Museums Greenwich: [ZAZ6559](https://www.rmg.co.uk/collections/objects/rmgc-object-86350), [ZAZ6560](https://www.rmg.co.uk/collections/objects/rmgc-object-86351), [ZAZ6561](https://www.rmg.co.uk/collections/objects/rmgc-object-86352) and [ZAZ6562](https://www.rmg.co.uk/collections/objects/rmgc-object-86353). The pictures are under copyright and are not in the repository.
 - [draw.js](../src/resolution/draw.js) makes every sheet from these numbers. [A test](../src/resolution/resolution.test.js) compares them with the dimensions written on the plans.
@@ -270,7 +270,7 @@ A ship has a folder there with four files:
 
 ## The Bismarck
 
-[The special](https://h3pdesign.github.io/MapHistory/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the superstructure deck by deck, the deck from above, the armour and turret Anton with shells, plane, propeller and rudder.
+[The special](https://orbiseum.com/#ships?special=bismarck) shows side view (grey or with the Baltic stripes), lengthwise section, a cross-section at any frame, the superstructure deck by deck, the deck from above, the armour and turret Anton with shells, plane, propeller and rudder.
 
 - Measured on the general plans of the yard, [Blohm & Voss ship 509, 1:200, 16 sheets](https://archive.org/details/yn509bogp193x) from the Bundesarchiv (RM 25). They are linked, not copied. They are stamped "Vorläufige Zeichnung" and "Unberichtigt", so the finished ship may differ in details.
 - [plan.js](../src/shipyard/bismarck/plan.js) holds the hull (twelve cross-sections, deck edge, stem, stern, limits of the 22 sections), [yard.js](../src/shipyard/bismarck/yard.js) the superstructure, guns, rooms and the plans of its decks. Metres: x is the frame, counted from the after end of the waterline, z the height above the keel. [A test](../src/shipyard/bismarck/bismarck.test.js) compares the hull with the figures of José M. Rico's pages at [kbismarck.com](https://www.kbismarck.com/), which also give the armour. The area of the waterline comes out 2.4 percent smaller than published.
@@ -355,7 +355,7 @@ The side view and the lengthwise section do not: the models are too simple for t
 
 ## The navies compared
 
-[The comparison](https://h3pdesign.github.io/MapHistory/#navies) sets the German, British, French, Russian or Soviet, American and Japanese navies side by side, for 1914–1918 (`#navies?war=1`) and 1939–1945 (`#navies?war=2`). Two older wars have their own navies: the Seven Years' War (`#navies?war=seven`) and the Napoleonic Wars (`#navies?war=napoleon`), see below. [naviesList.js](../src/naviesList.js) and [naviesSail.js](../src/naviesSail.js) name every large warship lost, [naviesData.js](../src/naviesData.js) holds all other figures with their sources, [navies.js](../src/navies.js) draws the page. Totals of large ships and the table of who sank whom are counted from the list, so a corrected line changes them everywhere.
+[The comparison](https://orbiseum.com/#navies) sets the German, British, French, Russian or Soviet, American and Japanese navies side by side, for 1914–1918 (`#navies?war=1`) and 1939–1945 (`#navies?war=2`). Two older wars have their own navies: the Seven Years' War (`#navies?war=seven`) and the Napoleonic Wars (`#navies?war=napoleon`), see below. [naviesList.js](../src/naviesList.js) and [naviesSail.js](../src/naviesSail.js) name every large warship lost, [naviesData.js](../src/naviesData.js) holds all other figures with their sources, [navies.js](../src/navies.js) draws the page. Totals of large ships and the table of who sank whom are counted from the list, so a corrected line changes them everywhere.
 
 **What the list holds.** Battleships, battlecruisers, German armoured ships, aircraft and seaplane carriers, escort carriers and cruisers that were finished and in service. Britain includes the Dominions.
 

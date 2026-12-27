@@ -10,7 +10,7 @@ final class ProStore {
     static let trialID="de.h3pdesign.MapHistory.trial7"
     static let supportID="de.h3pdesign.MapHistory.support"
     static let trialDays=7
-    static let privacy=URL(string:"https://h3pdesign.github.io/MapHistory/privacy.html")!
+    static let privacy=URL(string:"https://orbiseum.com/privacy.html")!
     static let terms=URL(string:"https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!
 
     private(set) var pro:Product?

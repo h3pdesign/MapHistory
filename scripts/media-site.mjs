@@ -13,6 +13,6 @@ for(const file of Object.keys(files)){
 }
 await writeFile(join(out,'index.json'),JSON.stringify({files}))
 await writeFile(join(out,'index.html'),`<!doctype html><html lang="en"><meta charset="utf-8"><title>Orbiseum media</title>
-<p>Relief pictures and music of <a href="https://h3pdesign.github.io/MapHistory/">Orbiseum</a>. Their <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences">sources and licences</a> are listed there.</p></html>
+<p>Relief pictures and music of <a href="https://orbiseum.com/">Orbiseum</a>. Their <a href="https://github.com/h3pdesign/Orbiseum#sources-and-licences">sources and licences</a> are listed there.</p></html>
 `)
 console.log(Object.keys(files).length,'files')

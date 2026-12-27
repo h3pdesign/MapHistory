@@ -1,6 +1,6 @@
 # Early aviation
 
-The region “Early aviation” (letter `ă`) of the [history globe](https://h3pdesign.github.io/MapHistory/#history?area=ă) tells how people learned to fly, who built the first working aircraft, and how the airlines spread until September 1939. It shows 71 places (flying fields, airports, harbours of flying boats, works), the flights of the pioneers and the lines of the airlines, with events and chapters.
+The region “Early aviation” (letter `ă`) of the [history globe](https://orbiseum.com/#history?area=ă) tells how people learned to fly, who built the first working aircraft, and how the airlines spread until September 1939. It shows 71 places (flying fields, airports, harbours of flying boats, works), the flights of the pioneers and the lines of the airlines, with events and chapters.
 
 Its overview has 36 aircraft as models to turn, 31 pages on pioneers and their record flights, and 35 makers and airlines.
 

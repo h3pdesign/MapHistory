@@ -19,7 +19,7 @@ export const sources={
   roskillJp:['Roskill, The War at Sea, vol. II, appendix L','https://www.ibiblio.org/hyperwar/UN/UK/UK-RN-II/UK-RN-II-L.html'],
   nhuk:['naval-history.net, British warship losses 1939–1945','https://www.naval-history.net/WW2aBritishLosses10tables.htm'],
   fleets:['ww2-weapons.com, Fleets in 1939','https://www.ww2-weapons.com/fleets-1939'],
-  register:['Ship register of this app, after german-navy.de and uboat.net','https://github.com/h3pdesign/MapHistory/blob/main/docs/ships.md'],
+  register:['Ship register of this app, after german-navy.de and uboat.net','https://github.com/h3pdesign/Orbiseum/blob/main/docs/ships.md'],
   uboatfr:['uboat.net, French warship losses','https://uboat.net/allies/warships/war_losses.html?navy=FR'],
   toulon:['NavWeaps, ships scuttled at Toulon','https://www.navweaps.com/index_oob/OOB_WWII_Mediterranean/OOB_WWII_Toulon.php'],
   achkasov:['Achkasov and Pavlovich, Soviet naval art','http://militera.lib.ru/h/achkasov_pavlovich/01.html'],
