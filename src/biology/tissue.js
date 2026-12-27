@@ -12,21 +12,35 @@ export const kinds={
   skin:['float coat(vec3 p){return n3(p*.3)*.35+(1.-abs(n3(p*2.6)-.5)*2.)*.65;}','.88+.2',.3]
 }
 // Lips, nipples, cheeks, elbows, knees, fingers and toes are redder, as places of the measured body.
-const blush=`{vec3 p=vec3(abs(vRest.x),vRest.yz);vec2 a=(p.xy-vec2(0.,1.4695))/vec2(.021,.0085),b=(p.xy-vec2(.088,1.198))/.0125,c=(p.xy-vec2(.036,1.5))/.02;a*=a;float knee=(p.y-.45)/.035,r=dot(b,b);
-float lips=exp(-a.x*a.x-a.y*a.y)*step(.15,p.z),nipple=exp(-r*r*r)*step(.12,p.z),warm=exp(-dot(c,c))*step(.14,p.z)*.5+exp(-knee*knee)*step(.08,p.z)*step(p.x,.2)*.35+(1.-smoothstep(.66,.76,p.y))*step(.215,p.x)*.5+(1.-smoothstep(0.,.05,p.y))*smoothstep(.1,.2,p.z)*.5;
-diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.5,.47),clamp(lips*.75+nipple*.7+warm*.55,0.,1.));}`
+const blush=`{vec3 p=vec3(abs(vRest.x),vRest.yz);vec2 b=(p.xy-vec2(.088,1.198))/.0125,c=(p.xy-vec2(.036,1.5))/.02;float knee=(p.y-.45)/.035,r=dot(b,b),smile=1.-pow(p.x/.027,2.),lip=p.y-1.4702;
+float lips=smile<0.||p.z<.15?0.:smoothstep(-.0078*sqrt(smile),-.0055*sqrt(smile),lip)*(1.-smoothstep(.0045*sqrt(smile),.0066*sqrt(smile)-.0012*exp(-pow(p.x/.004,2.)),lip)),nipple=exp(-r*r*r)*step(.12,p.z),warm=exp(-dot(c,c))*step(.14,p.z)*.5+exp(-knee*knee)*step(.08,p.z)*step(p.x,.2)*.35+(1.-smoothstep(.66,.76,p.y))*step(.215,p.x)*.4+(1.-smoothstep(0.,.05,p.y))*smoothstep(.1,.2,p.z)*.4;
+diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.5,.47),clamp(lips*.8+nipple*.7+warm*.55,0.,1.));wet=lips*.45;
+if(p.z>.13&&p.x>.014&&p.x<.046&&abs(p.y-1.5275)<.012){
+  // The open eyes: white, brown iris, pupil, and the dark line of the lashes.
+  float t=clamp((p.x-.0152)/.0278,0.,1.),arc=pow(4.*t*(1.-t),.62),up=1.5252+.0028*t+.0058*arc,low=1.5252+.0028*t-.0042*arc,e=max(fwidth(p.y),.0002);
+  float open=smoothstep(low-e,low+e,p.y)*(1.-smoothstep(up-e,up+e,p.y))*step(.004,arc),far=length((p.xy-vec2(.0292,1.5277))),iris=1.-smoothstep(.0056-e,.0056+e,far);
+  vec3 eye=mix(vec3(.74,.69,.64),mix(vec3(.2,.1,.045),vec3(.42,.24,.1),smoothstep(.0022,.0052,far)*(.7+.3*sin(atan(p.y-1.5277,p.x-.0292)*28.))),iris);eye*=1.-(1.-smoothstep(.0021-e,.0021+e,far))*.93;eye*=.55+.45*smoothstep(0.,.0028,up-p.y);
+  diffuseColor.rgb=mix(diffuseColor.rgb,eye,open);wet=max(wet,open);
+  diffuseColor.rgb*=1.-.75*(1.-smoothstep(.0003,.0011,abs(p.y-up-.0003)))*smoothstep(.0,.25,arc);diffuseColor.rgb*=1.-.3*(1.-smoothstep(.0002,.0008,abs(p.y-low)))*smoothstep(.3,.7,arc);
+}}`
+// Nails of fingers and toes: NAILS holds middle, way to the tip and way up of each, with half its length and width.
+const nail=count=>`if(vRest.y<.05||(vRest.y<.9&&abs(vRest.x)>.2))for(int i=0;i<${count};i++){vec3 d=vRest-nailAt[i];if(dot(d,d)>.0004)continue;vec3 way=nailWay[i].xyz,up=nailUp[i].xyz;float v=dot(d,way)/nailWay[i].w,u=dot(d,cross(way,up))/nailUp[i].w;if(dot(d,up)<-.0045)continue;
+  float tip=v>0.?.75:1.,edge=pow(abs(u),3.)+pow(abs(v)*mix(1.,.95,tip),3.),e=.06,on=1.-smoothstep(1.-e,1.+e,edge);
+  diffuseColor.rgb*=1.-.3*(1.-smoothstep(.0,.35,abs(edge-1.08)));diffuseColor.rgb=mix(diffuseColor.rgb,mix(mix(vec3(.83,.55,.48),vec3(.86,.67,.6),1.-smoothstep(-.75,-.5,v+u*u*.3)),vec3(.86,.77,.68),smoothstep(.62,.74,v+u*u*.15)),on*.6);wet=max(wet,on*.35);}`
 /** Gives a standard material the look of a tissue. size: width of its grain in units of the model. vessels: how clearly a net of blood vessels shows. */
-export function tissue(m,{kind='organ',size=.0012,vessels=0,deep=1}={}){
+export function tissue(m,{kind='organ',size=.0012,vessels=0,deep=1,nails=0}={}){
   const [coat,shade,relief]=kinds[kind],fibre=kind==='fibre'
   m.onBeforeCompile=s=>{
+    if(nails)Object.assign(s.uniforms,{nailAt:{value:nails.map(n=>new T.Vector3(...n.slice(0,3)))},nailWay:{value:nails.map(n=>new T.Vector4(...n.slice(3,6),n[9]))},nailUp:{value:nails.map(n=>new T.Vector4(...n.slice(6,9),n[10]))}})
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'attribute vec3 grain;varying vec3 vGrain;':''}`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvRest=position;vBent=normalMatrix;${fibre?'vGrain=grain;':''}`)
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'varying vec3 vGrain;':''}float coatHigh,coatFar;vec3 coatAt;${noise}${coat}`)
-      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}${kind==='skin'?blush:''}`)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'varying vec3 vGrain;':''}${nails?`uniform vec3 nailAt[${nails.length}];uniform vec4 nailWay[${nails.length}],nailUp[${nails.length}];`:''}float coatHigh,coatFar;vec3 coatAt;${noise}${coat}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}${kind==='skin'?`float wet=0.;${blush}${nails?nail(nails.length):''}`:''}`)
+      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>${kind==='skin'?'\nroughnessFactor*=1.-.8*wet;':''}`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.25,0,0)),coat(coatAt+vec3(0,.25,0)),coat(coatAt+vec3(0,0,.25)))-coat(coatAt);vec3 lean=vBent*slope*${(relief*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
   }
   m.userData.tissue={size,vessels}
-  m.customProgramCacheKey=()=>['tissue',kind,size,vessels,deep].join()
+  m.customProgramCacheKey=()=>['tissue',kind,size,vessels,deep,!!nails].join()
   return m
 }
 /** Tells every point of a mesh which way its fibres run: the long axis of the piece that it belongs to. */

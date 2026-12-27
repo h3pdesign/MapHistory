@@ -38,7 +38,7 @@ export function woman(x,y,z,layer){
     // A smaller nose that points up a little, larger eyes under a higher brow, a narrower jaw and a shorter chin.
     const nose=step(.03,.012,a0)*step(1.475,1.488,y)*step(1.54,1.518,y)*step(.186,.196,z);Z-=nose*(z-.186)*.32;Y+=nose*.0025;a*=1-.12*nose
     const u=(a0-.032)/.022,v=(y-1.53)/.015,eye=exp(-u*u-v*v)*step(.14,.165,z);a+=(a0-.032)*.16*eye;Y+=(y-1.53)*.2*eye
-    a*=1-.09*step(1.475,1.435,y)*step(.1,.16,z)
+    a*=1-.05*step(1.475,1.435,y)*step(.1,.16,z)
     if(skin){
       const brow=step(1.538,1.544,y)*step(1.562,1.554,y)*step(.008,.018,a0)*step(.155,.17,z);Y+=((1.551-y)*.35+.0022)*brow
       Z+=.0032*exp(-(((y-1.468)/.0095)**2)-(x/.02)**2)*step(.18,.19,z)+.0026*exp(-(((y-1.496)/.018)**2)-((a0-.043)/.02)**2)*step(.14,.17,z)
