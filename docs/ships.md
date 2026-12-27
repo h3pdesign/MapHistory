@@ -84,6 +84,23 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 To add a liner, add an entry to liners.txt, run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
 
+## Ironclads and steam warships
+
+The steam warships of 1864 to 1905 in the register (Heligoland, Lissa and the old cruisers of Tsushima) are drawn on their stand by the same builder as the liners, from the forms in [warshipModels.js](../src/warshipModels.js). Guns, turrets and rams are in [warshipParts.js](../src/warshipParts.js). In the battles these ships stay light models from [steelShip.js](../src/steelShip.js), for speed. The Monitor, the Virginia and the wooden steamers of Hampton Roads are in [ironclads.js](../src/ironclads.js), with bolts, life lines and men only on the stand.
+
+The words of the liners apply, and these come in addition. Places count from 0 at the stern to 100 at the bow, bearings in degrees from the bow, sizes in metres.
+
+| Word | Meaning |
+| --- | --- |
+| `guns` | a row of ports: from-to : guns on each side : height over the water : bore |
+| `pivots` | single guns on deck: place : bore : bearing : distance from the middle |
+| `turrets` | place : radius : height : bore : bearing : guns : distance from the middle : height of the foot |
+| `towers`, `catwalks`, `flying`, `hammocks` | conning towers, bridges across, a flying deck along the ship, hammock nettings |
+| `ram`, `sprit`, `gallery` | length of the ram, bowsprit, stern gallery |
+| `band`, `armour` | painted strakes as low : high : colour; plates of the armour as from-to : height |
+
+Length, beam and number of guns are those of the ship; the places of masts, funnels and ports follow pictures and are approximate.
+
 ## Models
 
 [shipStage.js](../src/shipStage.js) puts a model on its stand and lets people turn it. Ships of the battles are the models of the 3D battles. Ships of the expeditions are built in [voyageModels.js](../src/voyageModels.js) from the same description that draws them on the map in [ships.js](../src/ships.js). The twelve ships of 1941 are in [atlanticClasses.js](../src/atlanticClasses.js). WebGL is needed on a ship's page only. The wall shows pictures, and they also stand in where there is no WebGL.
