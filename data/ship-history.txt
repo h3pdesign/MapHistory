@@ -5,6 +5,7 @@
 # date | @word more [| key]             a common event in both languages, the words stand in scripts/ships.mjs under `common`
 # Voyages and battles of the atlas have a section of their own on the page, so they need no line here.
 
+@kalmar https://kalmarlansmuseum.se/kronan/tekniska-data/ Kalmar County Museum, Kronan, technical data
 @vasa-time https://www.vasamuseet.se/en/explore/vasa-history/timeline Vasa Museum, Timeline
 @l1 https://archive.org/details/in.ernet.dli.2015.284368 Halton Stirling Lecky, The King’s Ships, vol. 1 (1913)
 @l2 https://archive.org/details/in.ernet.dli.2015.284369 Halton Stirling Lecky, The King’s Ships, vol. 2 (1913)
