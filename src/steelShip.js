@@ -174,7 +174,7 @@ function build(c,detail,fittings,name){
     if(!fit)using({colour:[.3,.29,.26]},()=>{for(const f of [.1,.15,.89,.925])if(!c.small)box(X(f),deckAt(f),0,1.8,.4,1.4)})
   }
   // Guard rails and boat booms with the rolled torpedo nets
-  if(fit)fit.deck(stations);else if(detail>1){
+  if(fit){fit.deck(stations);if(!c.small)fit.sides()}else if(detail>1){
     const edge=stations.filter(f=>f>.004&&f<.996)
     for(const side of [1,-1])for(let i=0;i<edge.length-1;i++){
       const f=edge[i],g=edge[i+1],a=point(f,top(f),side),b=point(g,top(g),side)
@@ -198,7 +198,8 @@ function build(c,detail,fittings,name){
   for(const [a,b,w,y,h] of c.houses||[]){
     const l=(b-a)*L,x=X((a+b)/2)
     box(x,y+sheer((a+b)/2),0,l,h,w,Math.min(w*.28,l*.2),{lidKind:2})
-    if(detail>1)for(const z of [1,-1]){
+    if(fit&&!c.small&&h>1.4&&l>3)fit.house(x,y+sheer((a+b)/2),l,w,h,Math.min(w*.28,l*.2))
+    else if(detail>1)for(const z of [1,-1]){
       const top=y+h+.95;line([x-l/2+1,top,z*w/2],[x+l/2-1,top,z*w/2],[.2,.21,.22])
       for(let k=-l/2+1;k<l/2;k+=2)line([x+k,y+h,z*w/2],[x+k,top,z*w/2],[.2,.21,.22])
       using({colour:dark},()=>{for(let k=-l/2+3;k<l/2-2;k+=6.5)box(x+k,y+.2,z*(w/2+.03),.9,1.9,.08)})
@@ -207,7 +208,11 @@ function build(c,detail,fittings,name){
   // Houses with outlines from a plan: height, how high, half breadth along the ship from the stern. Round directors: place, off the centre line, height, radius.
   // open: a bulwark round a deck, glass: windows. Rails, round windows and doors come by themselves.
   const plain=[.2,.21,.22],roof=c.paint?.roof||paint.deck
-  for(const [y,h,edge,how] of c.forms||[])for(let i=0;i<edge.length;i++){
+  let stage=0
+  for(const [y,h,edge,how] of c.forms||[]){
+    // On the stand every second platform of a tower is a floor with a rail, stays below it and a lookout on each side, instead of a bulwark.
+    if(fit&&how==='open'&&!c.german&&stage++%2){fit.stage(edge.map(([f,w])=>[X(f),w]),y,h,roof);continue}
+    for(let i=0;i<edge.length;i++){
     const [f,w]=edge[i],[g,v]=edge[i+1]||[f,0],x=X(f),x2=X(g),up=y+h
     for(const s of [1,-1])if(i<edge.length-1){const l=Math.hypot(x2-x,v-w);if(l>.01){
       const out=x2-x>.01?[w-v,0,s*(x2-x)]:[Math.sign(w-v),0,0],wall=[[x,y,s*w],[x2,y,s*v],[x2,up,s*v],[x,up,s*w]]
@@ -216,12 +221,13 @@ function build(c,detail,fittings,name){
       if(detail>1){
         const at=(q,b,z)=>[x+(x2-x)*q,b,s*(w+(v-w)*q)+s*z]
         if(how!=='open')for(let q=0;q<l;q+=2)line(at(q/l,up,0),at(q/l,up+.95,0),plain)
-        if(!how&&h>1.9&&x2-x>.6*l)for(let q=1.1;q<l-.5;q+=2.2)using({colour:dark},()=>{const b=.17/l,door=Math.round(q/2.2)%5===2,g=door?.33/l:b;face(door?[at(q/l-g,y+.25,.03),at(q/l+g,y+.25,.03),at(q/l+g,y+2,.03),at(q/l-g,y+2,.03)]:[at(q/l-b,y+1.4,.03),at(q/l+b,y+1.4,.03),at(q/l+b,y+1.74,.03),at(q/l-b,y+1.74,.03)],null,[0,0,s])})
+        if(!how&&h>1.9&&x2-x>.6*l)for(let q=1.1;q<l-.5;q+=2.2)using({colour:dark},()=>{const b=.17/l,door=Math.round(q/2.2)%5===2,g=door?.33/l:b;if(fit){const o=Math.hypot(out[0],out[2])||1,p=at(q/l,y,0);using({colour:paint.grey},()=>door?fit.door(p[0],y+.1,p[2],[out[0]/o,out[2]/o],Math.min(1.75,h-.4)):fit.scuttle(p[0],y+Math.min(1.55,h*.62),p[2],[out[0]/o,out[2]/o],.17));return}face(door?[at(q/l-g,y+.25,.03),at(q/l+g,y+.25,.03),at(q/l+g,y+2,.03),at(q/l-g,y+2,.03)]:[at(q/l-b,y+1.4,.03),at(q/l+b,y+1.4,.03),at(q/l+b,y+1.74,.03),at(q/l-b,y+1.74,.03)],null,[0,0,s])})
       }
     }}
     const lid=how==='open'?y+.12:up
     if(x2-x>.01)using({kind:2,colour:roof},()=>face([[x,lid,w],[x2,lid,v],[x2,lid,-v],[x,lid,-w]],null,[0,1,0]))
     if(w>.01&&(!i||i===edge.length-1))face([[x,y,w],[x,up,w],[x,up,-w],[x,y,-w]],null,[i?1:-1,0,0])
+    }
   }
   for(const [f,z,y,r] of c.balls||[])for(let i=0;i<8;i++){const a=(i/8-.5)*Math.PI,b=((i+1)/8-.5)*Math.PI;tube(X(f),z,r*Math.cos(a)+.01,r*Math.cos(a)+.01,y+r*Math.sin(a),y+r*Math.sin(b),{lid:false,taper:(r*Math.cos(b)+.01)/(r*Math.cos(a)+.01)})}
   // Range-finders under round roofs: place, foot, height, length of each arm
