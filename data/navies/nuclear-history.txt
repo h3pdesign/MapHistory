@@ -1,0 +1,156 @@
+# Dated histories: nuclear submarines. Format as in data/ship-history.txt. Launch, commission and end come from data/navies/nuclear-classes.txt, whose sources may be used here as nuclear-key.
+
+@nuclear-dtriton https://www.history.navy.mil/research/histories/ship-histories/danfs/t/triton-v.html US Navy, Dictionary of American Naval Fighting Ships, Triton
+@nuclear-dskate https://history.navy.mil/research/histories/ship-histories/danfs/s/skate-ii.html US Navy, Dictionary of American Naval Fighting Ships, Skate
+@nuclear-dsargo https://www.history.navy.mil/research/histories/ship-histories/danfs/s/sargo-ii.html US Navy, Dictionary of American Naval Fighting Ships, Sargo
+@nuclear-dsead https://www.history.navy.mil/research/histories/ship-histories/danfs/s/seadragon-ii.html US Navy, Dictionary of American Naval Fighting Ships, Seadragon
+@nuclear-nwp https://www.nauticapedia.ca/Articles/NWP_Transits_Underwater.php Nauticapedia, Submarines under the Arctic ice
+@nuclear-subsafe https://www.navsea.navy.mil/Media/News/Article/3354927/uss-thresher-a-loss-a-legacy/ US Navy, USS Thresher, a loss, a legacy
+@nuclear-usni99 https://www.usni.org/magazines/proceedings/2006/august/what-happened-our-99-shipmates-uss-scorpion Proceedings, What happened to our 99 shipmates in USS Scorpion?
+@nuclear-halib https://nationalinterest.org/node/213131 The National Interest, USS Halibut
+@nuclear-frigate https://nuke.fas.org/guide/usa/slbm/ssbn-608.htm Federation of American Scientists, Ethan Allen class
+@nuclear-louis https://www.csp.navy.mil/louisville/About US Navy, USS Louisville
+@nuclear-dawn https://www.dvidshub.net/news/printable/68035 US Navy, Navy firsts during Odyssey Dawn
+@nuclear-dena https://www.armyrecognition.com/news/navy-news/2026/new-details-how-u-s-navy-sub-uss-charlotte-sank-iranian-frigate-iris-dena-with-two-mk-48-torpedoes Army Recognition, USS Charlotte and the frigate Dena
+@nuclear-conn https://www.globalsecurity.org/military/agency/navy/ssn-22.htm GlobalSecurity, USS Connecticut
+@nuclear-casu https://www.globalsecurity.org/military/world/russia/pl-casualties.htm GlobalSecurity, Russian submarine casualties
+@nuclear-wise https://wiseinternational.org/nuclear-monitor/592/russian-k-159-submarine-accident Nuclear Monitor, The accident of the K-159
+@nuclear-kitty https://nationalinterest.org/node/211891 The National Interest, An aircraft carrier and a Soviet submarine collide
+@nuclear-rfe https://www.rferl.org/a/major-russian-submarine-accidents-since-2000/30033592.html Radio Free Europe, Russian submarine accidents since 2000
+@nuclear-pole71 https://www.rnsubmusfriends.org.uk/breaking-through-2/ Friends of the Royal Navy Submarine Museum, Dreadnought at the North Pole
+@nuclear-courag https://itv.com/news/westcountry/2016-06-08/nuclear-submarine-re-opens-after-refit ITV News, HMS Courageous
+@nuclear-crash09 https://nationalinterest.org/node/211587 The National Interest, Two missile submarines collide
+@nuclear-citemer https://www.citedelamer.com/wp-content/uploads/2017/05/dp-redoutable.pdf Cité de la Mer, Le Redoutable
+
+= triton nuclear-dtriton
+1958-08-19 | @launch
+1959-11-10 | @commission
+1960-02-24 | Begins to circle the Earth under water at the rocks of St Peter and St Paul | Beginnt an den Felsen von St. Peter und St. Paul die Fahrt um die Erde unter Wasser
+1960-05-10 | Back at Groton | Zurück in Groton
+1969-05-03 | @paid
+
+= skate-ssn-578 nuclear-dskate
+1958-07-30 | Sails for the Arctic, second ship to reach the North Pole | Fährt in die Arktis, zweites Schiff am Nordpol
+1959-03-17 | Comes up through the ice at the North Pole and scatters the ashes of the explorer Hubert Wilkins | Taucht am Nordpol durch das Eis auf und verstreut die Asche des Polarforschers Hubert Wilkins
+1962-08-02 | Meets the Seadragon at the North Pole | Trifft am Nordpol die Seadragon
+
+= sargo-ssn-583 nuclear-dsargo
+1960-02-09 | At the North Pole in the polar night | In der Polarnacht am Nordpol
+1960-06-14 | Fire at the dock while oxygen is loaded, one dead | Brand am Liegeplatz beim Laden von Sauerstoff, ein Toter
+
+= seadragon-ssn-584 nuclear-dsead
+1960-08-21 | First submarine through the Northwest Passage | Als erstes U-Boot durch die Nordwestpassage
+1960-08-25 | At the North Pole | Am Nordpol
+1962-08-02 | Meets the Skate at the North Pole | Trifft am Nordpol die Skate | nuclear-dskate
+
+= halibut-ssgn-587 nuclear-halib
+1965 | Rebuilt as an attack submarine after the end of the Regulus | Nach dem Ende der Regulus zum Jagd-U-Boot umgebaut
+1968-07 | Begins to search the Pacific floor for the sunken Soviet K-129 and finds her | Beginnt am Grund des Pazifiks die Suche nach der gesunkenen sowjetischen K-129 und findet sie
+1975-11-01 | @paid
+
+= thresher-ssn-593 nuclear-subsafe
+1963-04-10 | Lost on a test dive about 350 km east of Cape Cod, 129 dead | Bei einer Tauchprobe etwa 350 km östlich von Cape Cod verloren, 129 Tote
+
+= scorpion-ssn-589 nuclear-usni99
+1968-05 | Lost on the way home to Norfolk, 99 dead, cause disputed | Auf der Heimfahrt nach Norfolk verloren, 99 Tote, Ursache umstritten
+1968-05-27 | Awaited in vain at Norfolk | Wird in Norfolk vergeblich erwartet
+
+= queenfish-ssn-651 nuclear-nwp
+1970 | Crosses the Arctic by way of the North Pole | Durchquert die Arktis über den Nordpol
+
+= ethan-allen-ssbn-608 nuclear-frigate
+1962-05-06 | Fires a Polaris with a live nuclear warhead over the Pacific | Schießt eine Polaris mit scharfem Atomsprengkopf über den Pazifik
+
+= louisville-ssn-724 nuclear-louis
+1991-01-19 | Fires from the Red Sea the first cruise missile of a submarine in war | Schießt aus dem Roten Meer den ersten Marschflugkörper eines U-Boots im Krieg
+2003 | Fires missiles into Iraq | Beschießt den Irak mit Marschflugkörpern
+
+= san-francisco-ssn-711 nuclear-conn
+2005-01 | Runs into an undersea mountain near Guam, one dead | Läuft bei Guam gegen einen Berg unter Wasser, ein Toter
+
+= charlotte-ssn-766 nuclear-dena
+2026-03-04 | Sinks the Iranian frigate Dena south of Sri Lanka, according to press reports | Versenkt nach Presseberichten südlich von Sri Lanka die iranische Fregatte Dena
+
+= connecticut-ssn-22 nuclear-conn
+2003 | Comes up through the Arctic ice, a polar bear walks round her | Taucht im Eis der Arktis auf, ein Eisbär streift um das Boot
+2021-10-02 | Strikes an object under water in the South China Sea, eleven hurt | Stößt im Südchinesischen Meer unter Wasser gegen ein Hindernis, elf Verletzte
+
+= ohio-ssgn-726 nuclear-ohio
+2005-12 | Back in service with cruise missiles | Mit Marschflugkörpern wieder in Dienst
+
+= michigan-ssgn-727 nuclear-ohio
+2006-11 | Back in service with cruise missiles | Mit Marschflugkörpern wieder in Dienst
+
+= florida-ssgn-728 nuclear-ohio
+2006-04 | Back in service with cruise missiles | Mit Marschflugkörpern wieder in Dienst
+2011-03-19 | Fires missiles at Libya | Beschießt Libyen mit Marschflugkörpern | nuclear-dawn
+
+= georgia-ssgn-729 nuclear-ohio
+2007-11 | Back in service with cruise missiles | Mit Marschflugkörpern wieder in Dienst
+
+= nr-1 nuclear-nrone
+1976 | Helps to recover an F-14 fighter lost off Scotland | Hilft, einen vor Schottland verlorenen Jäger F-14 zu bergen
+1986 | Finds parts of the space shuttle Challenger | Findet Teile der Raumfähre Challenger
+
+= k-3-leninsky-komsomol nuclear-nov
+1957-10-09 | @launch
+1958-12-17 | @commission
+1967-09-08 | Fire in the forward compartments, 39 dead | Brand in den vorderen Abteilungen, 39 Tote | nuclear-casu
+
+= k-8 nuclear-casu
+1960-10-13 | Leak in the steam plant, 13 men receive much radiation | Leck in der Dampfanlage, 13 Mann stark verstrahlt
+1970-04-08 | Fire in two compartments in the Bay of Biscay | Brand in zwei Abteilungen im Golf von Biskaya
+1970-04-12 | Sinks, 52 dead | Sinkt, 52 Tote | nuclear-wise
+
+= k-11 nuclear-casu
+1965 | The reactor runs out of control during repairs, seven men receive much radiation | Der Reaktor gerät bei Arbeiten außer Kontrolle, sieben Mann stark verstrahlt
+
+= k-159 nuclear-wise
+2003-08-30 | Sinks under tow off Kildin Island, nine dead | Sinkt im Schlepp vor der Insel Kildin, neun Tote
+
+= k-27 nuclear-casu
+1968-05-24 | The reactor fails, radiation in the whole boat | Der Reaktor versagt, Strahlung im ganzen Boot
+1981 | Sunk in the Kara Sea with her reactors | Mit ihren Reaktoren in der Karasee versenkt
+
+= k-131 nuclear-casu
+1984-06-18 | Fire on board, 13 dead | Brand an Bord, 13 Tote
+
+= k-431 nuclear-casu
+1985-08-10 | A reactor explodes while it is refuelled near Vladivostok, ten dead | Beim Wechsel des Brennstoffs explodiert bei Wladiwostok ein Reaktor, zehn Tote
+
+= k-162 nuclear-papf
+1980-09-30 | Accident at a reactor | Unfall an einem Reaktor
+
+= k-429 nuclear-casu
+1983-06-23 | Sinks during a dive off Kamchatka, later raised | Sinkt bei einem Tauchgang vor Kamtschatka, später gehoben
+1985-09-13 | Sinks again at her berth | Sinkt erneut am Liegeplatz
+
+= k-314 nuclear-kitty
+1984-03-21 | Collides with the aircraft carrier Kitty Hawk in the Sea of Japan | Stößt im Japanischen Meer mit dem Flugzeugträger Kitty Hawk zusammen
+
+= k-152-nerpa nuclear-chak2
+2008-11-08 | Gas against fire escapes on trials, 20 dead | Löschgas strömt bei der Erprobung aus, 20 Tote | nuclear-rfe
+2012-04-04 | Lent to India as Chakra | Als Chakra an Indien verliehen
+2021 | Returned to Russia | An Russland zurückgegeben | nuclear-chak
+
+= as-31-losharik nuclear-losh
+2019-07-01 | Fire on board, 14 dead | Brand an Bord, 14 Tote
+
+= dreadnought-s101 nuclear-pole71
+1971-03-03 | First British submarine to come up at the North Pole | Taucht als erstes britisches U-Boot am Nordpol auf
+
+= superb-s109 nuclear-nwp
+1988 | Crosses the Arctic and comes up at the North Pole | Durchquert die Arktis und taucht am Nordpol auf
+
+= vanguard-s28 nuclear-crash09
+2009-02 | Collides with the French Le Triomphant in the Atlantic | Stößt im Atlantik mit der französischen Le Triomphant zusammen
+
+= le-triomphant-s616 nuclear-crash09
+2009-02 | Collides with the British Vanguard in the Atlantic | Stößt im Atlantik mit der britischen Vanguard zusammen
+
+= le-redoutable-s611 nuclear-citemer
+1972-01-28 | Leaves for her first patrol, 58 in all | Beginnt die erste von 58 Patrouillen
+2002-04-29 | Opened to visitors in Cherbourg | In Cherbourg für Besucher geöffnet
+
+= ins-arihant nuclear-ari
+2018-11 | Her first patrol of deterrence is announced | Ihre erste Patrouille zur Abschreckung wird bekannt
