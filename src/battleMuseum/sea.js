@@ -15,7 +15,7 @@ export async function seaTable(data,{text,first}){
   const {plan,phases,units,clashes,barrages,start=0,sea}=data,{ships,metres,ensigns=['white','french','spanish'],nations=[0,1,2],banners={}}=sea,H=plan.height,end=phases.length-1+start,fleet=fleetOf(data)
   const parts=ships.map(s=>s.kind==='fort'?{...pointsOf('fort'),length:42,beam:42,keel:1}:isSteel(s.kind)?steelPoints(s.kind):pointsOf(formOf(s))),long=[...parts.map(p=>p.length)].sort((a,b)=>b-a)[Math.min(3,parts.length-1)]
   // The table is measured in metres of the ships.
-  const shown=Math.min(most,ships.length),iron=ships.some(s=>isSteel(s.kind)),W=long*clamp(Math.sqrt(shown)*(iron?1.12:1.5),iron?2.7:3.1,7),D=W/1.5,deepDown=Math.max(long*.12,...parts.map(p=>(p.keel||p.beam*.35)*1.05)),group=new T.Group(),made=[],keep=o=>(made.push(o),o)
+  const shown=Math.min(most,ships.length),iron=ships.some(s=>isSteel(s.kind)),W=long*clamp(Math.sqrt(shown)*(iron?1.9:2.6),iron?4:4.4,12.5),D=W/1.5,deepDown=Math.max(long*.12,...parts.map(p=>(p.keel||p.beam*.35)*1.05)),group=new T.Group(),made=[],keep=o=>(made.push(o),o)
   const light=keep(seaLight({wind:252,swell:250,sky:[[0,44,197,.18,.28,0]]})),u=light.uniforms;light.at(0);u.uHaze.value=0;u.uShadowOn.value=0
   const yard=keep(shipYard(group,light,ships.length)),steel=iron?keep(steelYard(group,light,ships.length,yard.view,yard.shadowView)):null,flags=keep(flagLocker(group,light,ships.length*3))
   // The shaders of the ships want the camera before anything is drawn.
@@ -63,18 +63,18 @@ export async function seaTable(data,{text,first}){
     // Both sides belong on the table, also where they lie far apart.
     for(const army of new Set(ships.map(s=>s.army)))if(!chosen.some(p=>ships[p.n].army===army)&&army<2){const other=close(middle).filter(p=>ships[p.n].army===army).slice(0,3);if(other.length)chosen.splice(-other.length,other.length,...other)}
     table.hidden=seen.length-chosen.length
-    const xs=chosen.map(p=>p.x),ys=chosen.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2||600,cy=(y0+y1)/2||H/2,edge=long*.62
+    const xs=chosen.map(p=>p.x),ys=chosen.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2||600,cy=(y0+y1)/2||H/2,edge=long*.72
     // One unit of the plan in metres of the table, never more than the true distance.
-    const S=Math.min(metres*1.0,(W-edge*2)/Math.max(1,x1-x0),(D-edge*2)/Math.max(1,y1-y0)),squeeze=S/metres
-    const list=chosen.map(p=>{const q=parts[p.n];return {...p,ship:ships[p.n],part:q,x:(p.x-cx)*S,z:(p.y-cy)*S,r:Math.min(long*.75,q.length*.42+q.beam*.5)}})
+    const S=Math.min(metres*1.0,(W-edge*2)/Math.max(1,x1-x0),(D-edge*2)/Math.max(1,y1-y0)),squeeze=S/metres,open=!hill&&!sea.land&&chosen.length>1
+    // On the open sea two lines may lie further apart than they did, as far as the table has room.
+    const [Sx,Sz]=[[W,x1-x0],[D,y1-y0]].map(([room,span])=>open?Math.max(S,Math.min(metres,S*1.8,(room-edge*2)/Math.max(1,span))):S)
+    const list=chosen.map(p=>{const q=parts[p.n];return {...p,ship:ships[p.n],part:q,x:(p.x-cx)*Sx,z:(p.y-cy)*Sz,r:Math.min(long*.75,q.length*.42+q.beam*.5)}})
     const tied=new Set((sea.grapples||[]).filter(([from,to])=>t>=from&&t<to).flatMap(([,,a,b])=>[a,b]))
     for(const o of list)if(tied.has(o.ship.code)&&squeeze>.75)o.r=o.part.beam*.62
-    const open=!hill&&!sea.land&&list.length>1
-    if(open&&squeeze<.75)for(const o of list){o.x*=.65;o.z*=.65}
     apart(list,[W,D])
     if(open){
       // On the open sea the ships may use the whole table.
-      const ends=k=>{const all=list.map(o=>o[k]);return [Math.min(...all),Math.max(...all)]},[ax,bx]=ends('x'),[az,bz]=ends('z'),wider=clamp(Math.min((W-edge*1.7)/(bx-ax||1),(D-edge*1.5)/(bz-az||1)),1,squeeze<.75?3:1)
+      const ends=k=>{const all=list.map(o=>o[k]);return [Math.min(...all),Math.max(...all)]},[ax,bx]=ends('x'),[az,bz]=ends('z'),wider=clamp(Math.min((W-edge*2)/(bx-ax||1),(D-edge*1.8)/(bz-az||1)),1,squeeze<.75?3:1)
       for(const o of list){o.x=(o.x-(ax+bx)/2)*wider;o.z=(o.z-(az+bz)/2)*wider}
     }
     yard.begin();steel?.begin();flags.begin()
@@ -99,7 +99,7 @@ export async function seaTable(data,{text,first}){
         else{const g=p.funnels?0:speed;yard.add(formOf(ship),2,{x:o.x,y,z:o.z,q,nation,trim,fall,top:[...tops,.6*g],set:[.06*g,(struck?.7:1)*g,.45*g,0]})}
         if(cell!==undefined&&!struck){
           if(oars){const big=p.sails?p.length*.12:4;flags.add(local(p.tower||p.ensign),big,aft(cell),n);if(!gone('m'))flags.add(local([p.masts[1][0],p.masts[1][1]+.4]),big*.9,aft(cell),n+1)}
-          else{flags.add(local(gone(p.masts.length>2?'z':'m')?p.staff:p.ensign),p.length*.13,aft(cell),n);if(!gone('m')&&!gone('mt')&&!p.funnels)flags.add(local([p.masts[1][0],p.masts[1][1]+.3]),p.length*.07,aft(cell),n+2)}
+          else{flags.add(local(gone(p.masts.length>2?'z':'m')?p.staff:p.ensign),p.length*.17,aft(cell),n);if(!gone('m')&&!gone('mt')&&!p.funnels)flags.add(local([p.masts[1][0],p.masts[1][1]+.3]),p.length*.1,aft(cell),n+2)}
         }
       }
       casts.push([o.x,y+p.deck*.5,o.z,(90-h)*rad,[p.length*.9,p.deck,p.beam*.85]]);if(!p.oars&&!metal&&speed>.2)casts.push([o.x,y+p.height*.45,o.z,(90-h-brace)*rad,[p.beam*.3,p.height*.6,p.beam*1.3]])
