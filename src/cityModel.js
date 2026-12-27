@@ -9,7 +9,7 @@ export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c0
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
-function hex(v){return [1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255)}
+export function hex(v){return [1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255)}
 const tau=Math.PI*2
 
 export class Mesh{
@@ -801,9 +801,9 @@ function quoins(m,f,y0,y1,ink){
     s*r>0?face(a-s*t,b,a,b):face(a,b,a-s*t,b)
   }
 }
-function townhouse(m,f,h,low,y,tint,shape,near,edges){
-  const wall=fronts[Math.floor(tint*97)%fronts.length],roof=shape>.8?slates[Math.floor(tint*31)%3]:northern[Math.floor(tint*61)%northern.length],g=shape<.38&&f.w>f.l?side(f):f,{l,w}=g
-  const rise=Math.min(6.5,w*.46),bays=v=>Math.max(1,Math.round(v/2.6)),floors=h/Math.max(1,Math.round(h/3.1)),kind=near?CASEMENT:WINDOWS
+function townhouse(m,f,h,low,y,tint,shape,near,edges,known,ink,sure){
+  const wall=ink||fronts[Math.floor(tint*97)%fronts.length],roof=ink||(shape>.8||known===0?slates[Math.floor(tint*31)%3]:northern[Math.floor(tint*61)%northern.length]),g=known===undefined&&shape<(sure===undefined?.38:.1)&&f.w>f.l?side(f):f,{l,w}=g
+  const rise=known??Math.min(6.5,w*.46),bays=v=>Math.max(1,Math.round(v/2.6)),floors=h/Math.max(1,Math.round(h/3.1)),kind=near?CASEMENT:WINDOWS
   const p=(a,b,q)=>put(g,a*l/2,b*w/2,q),face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,y+h),p(a,b,y+h),wall,kind,bays(long),h/floors,(low-y)/floors,Math.floor(tint*50)*7)
   face(-1,1,1,1,l);face(1,-1,-1,-1,l);face(1,1,1,-1,w);face(-1,-1,-1,1,w)
   if(edges){
@@ -825,13 +825,13 @@ const nowhere={quad(){},tri(){},round(){}}
 // near: 0 the plain body for the distance, 1 fewer parts for phones, 2 everything.
 // edges: a list that gets the edges of roofs, corner stones and mouldings of the same house, and nothing else is drawn.
 // style: 'huts', 'northern' for narrow houses with high roofs, 'greek' for low houses around a yard with few windows to the street, or 'town' for those of Rome.
-export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2,edges){
+export function house(m,{x,z,ux,uz,l,w,h,tint,shape,rise:known,sure},ground,style,near=2,edges,mark){
   if(edges)m=nowhere
   const huts=style==='huts',greek=style==='greek',bay=greek?5:3.2,skin=greek?WINDOWS:HOUSE
   const simple=near<2
   const f={x,z,ux,uz,l,w},at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
   const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=greek?limed[Math.floor(tint*97)%limed.length]:walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
-  if(style==='northern')return townhouse(m,f,h,low,y,tint,shape,near,edges)
+  if(style==='northern')return townhouse(m,f,h,low,y,tint,shape,near,edges,known,mark,sure)
   const rise=huts?h*.5:Math.min(l,w)*.2,floor=h/Math.max(1,Math.round(h/3.4)),over=.6
   const front=(p0,p1,h1,long)=>{const up=v=>[v[0],y+h1,v[2]];m.quad(p0,p1,up(p1),up(p0),ink,skin,Math.max(1,Math.round(long/bay)),h1/floor,(low-y)/floor,Math.floor(tint*50)*7)}
   const block=(a0,a1,b0,b1,h1)=>{const p=(a,b)=>put(f,a,b,low);front(p(a0,b1),p(a1,b1),h1,a1-a0);front(p(a1,b0),p(a0,b0),h1,a1-a0);front(p(a1,b1),p(a1,b0),h1,b1-b0);front(p(a0,b0),p(a0,b1),h1,b1-b0)}
