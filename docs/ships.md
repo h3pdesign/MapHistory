@@ -235,6 +235,7 @@ Further large warships use one shared drawing, [src/shipyard/steel](../src/shipy
 - Iowa: measured on the [Booklet of General Plans of the Missouri, 1944](https://archive.org/details/bb63bogp1944). The plans are linked, not copied. There are no cross-sections in them, so the hull below the water follows its outlines on five decks. Sheet 5 was not seen.
 - Admiral Graf Spee: measured on the [plans of the naval yard at Wilhelmshaven, 1934](https://archive.org/details/yn124bogp1934), with 21 cross-sections, five decks and the longitudinal section. Rooms keep their German names. `base` is the waterline of the plan, `water` the one drawn, `asPlanned` keeps a room on its own side. Sources differ on the armour, see the page. Superstructure as in the 3D model.
 - Scharnhorst: measured on the [plans of the naval yard at Wilhelmshaven, 1936](https://archive.org/details/yn125bogp1936), with 27 cross-sections, nine decks and the longitudinal section. Rooms keep their German names. The plan shows her before the refit of 1939; bow, funnel cap and mainmast are drawn as after it.
+- Prinz Eugen: measured on the [plans of the Germaniawerft in Kiel, 1937](https://archive.org/details/yn564ga1937), with 25 cross-sections, eleven decks and the longitudinal section. Rooms keep their German names. The belt stands inside the bulge, so its plates use insets, and the slopes of the armoured deck end at its foot (third value of the slope). The raking bow and the funnel cap follow her later look.
 
 ## Models after plans and photographs
 
