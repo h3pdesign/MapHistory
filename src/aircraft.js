@@ -25,6 +25,8 @@ const planes={
   ar196:{L:11,look:{top:[.13,.16,.13],side:[.16,.2,.2],under:[.36,.42,.45],mark:'cross'},floats:1,body:[[0,.2,.2,3.1],[.3,.66,.66,3.1],[1.5,.7,.72,3.1],[3,.55,.78,3.15],[6.5,.4,.62,3.2],[11,.05,.2,3.4]],wing:[2.5,2.5,1.9,12.4,2.75,.35],tail:[9,1.6,1.1,4.6,3.6],fin:[8.7,2,1.2,4.9],glass:[2.8,6.4,.42,4.35]},
   bomb:{L:2,arm:1},torpedo:{L:5.5,arm:1}
 }
+// American types in British service
+for(const [name,from] of [['martlet','f4f'],['hellcat','f6f'],['avenger','tbf']])planes[name]={...planes[from],look:{top:[.09,.12,.12],side:[.17,.21,.22],under:[.4,.43,.43],mark:'roundel'}}
 export const isPlane=kind=>kind in planes
 export const planeLength=kind=>planes[kind].L*enlarged
 
