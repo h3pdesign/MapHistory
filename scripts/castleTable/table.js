@@ -19,6 +19,8 @@ export function setTable(stage,wide,high){
   const {scene,camera,renderer,ground,solid,dome,water}=stage.parts(),place=piece(stage.castle),[x,z,half]=place,from=stage.castle.table?place[3]:open(place,ground,water)
   // A first small picture sets up light and shade.
   renderer.setPixelRatio(1);renderer.setSize(64,64,false);stage.paint()
+  // Castles of a region leave out small parts in small pictures.
+  scene.traverse(m=>m.userData.steps&&m.geometry.setDrawRange(0,Infinity))
   dome.visible=false;scene.fog=null;renderer.setClearColor(0,0)
   const table=new T.Group();table.position.set(x,0,z);table.rotation.y=(180-from)*rad;scene.add(table);table.updateMatrixWorld()
   const across=new T.Vector3(1,0,0).applyQuaternion(table.quaternion),deep=new T.Vector3(0,0,1).applyQuaternion(table.quaternion),middle=table.position

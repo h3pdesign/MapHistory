@@ -1,0 +1,28 @@
+import {castleKit} from './kit.js'
+import {CLOSE,NEAR,survey} from './survey.js'
+
+// Heights and walls of a castle as plain numbers. Nothing here draws, so a worker can do it too, see regionWorker.js.
+export const FINE=97,STEP=30,FAR=65,WIDE=400
+/** Heights around a castle from its .dem: gives height(x, z) above level 0. */
+export function natural(buffer,zero){
+  const all=new Int16Array(buffer),read=(from,n,step,list=all)=>(x,z)=>{
+    const u=Math.max(0,Math.min(n-1.001,x/step+(n-1)/2)),v=Math.max(0,Math.min(n-1.001,z/step+(n-1)/2)),i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j,g=(p,q)=>list[from+q*n+p]
+    return ((g(i,j)*(1-a)+g(i+1,j)*a)*(1-b)+(g(i,j+1)*(1-a)+g(i+1,j+1)*a)*b)/10-zero
+  }
+  const fine=read(0,FINE,STEP),far=read(FINE*FINE,FAR,WIDE),edge=(FINE-1)/2*STEP,HEAD=FINE*FINE+FAR*FAR
+  // Castles from a survey have a third, closer grid, stored as differences, see scripts/castle_survey.py.
+  let close,rim=(CLOSE-1)/2*NEAR
+  if(all.length>HEAD){const grid=new Int16Array(CLOSE*CLOSE);let sum=0;for(let i=0;i<grid.length;i++)grid[i]=sum+=all[HEAD+i];close=read(0,CLOSE,NEAR,grid)}
+  return (x,z)=>{
+    const d=Math.max(Math.abs(x),Math.abs(z)),k=Math.max(0,Math.min(1,(d-edge*.7)/(edge*.28)))
+    if(close&&d<rim){const c=Math.max(0,(d-rim*.8)/(rim*.2));return c?close(x,z)*(1-c)+fine(x,z)*c:close(x,z)}
+    return k<=0?fine(x,z):k>=1?far(x,z):fine(x,z)*(1-k)+far(x,z)*k
+  }
+}
+/** Builds a castle: sheets of triangles by years and the height of the ground. widen: turns its heights into those of a wider land, see beyond.js. */
+export function raise(castle,buffer,{widen,...options}={}){
+  const own=buffer?natural(buffer,castle.zero):()=>0,heights=widen?widen(own):own,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed,options)
+  const data=buffer&&survey(buffer)
+  castle.build(kit,ground,data)
+  return {ground,around:data?.around,sheets:[...kit.sheets.values()].filter(s=>s.n),trees:kit.trees||[],count:kit.count()}
+}

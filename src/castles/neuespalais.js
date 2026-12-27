@@ -280,7 +280,7 @@ function communs(k){
 }
 
 export const castle=surveyed({
-  id:'neuespalais',name:['New Palace','Neues Palais'],place:['Germany','Deutschland'],spot:[13.0157,52.4012],zero:33.8,survey:210,park:90,office:'bb',
+  id:'neuespalais',region:'potsdam',name:['New Palace','Neues Palais'],place:['Germany','Deutschland'],spot:[13.0157,52.4012],zero:33.8,survey:210,park:90,office:'bb',
   look:{wall:['#c4b79c',ASHLAR],trim:STONE,chimneys:false,roof:[LEAD,SLATE],without:[[-235,-86],[-55,-86],[-55,-116],[30,-116],[30,116],[-55,116],[-55,84.3],[-235,84.3]].map(q=>P(...q))},
   more,level:[[GARDEN,-1.22],[COURT,-1.22]],
   clear:(x,z)=>{const e=(x-13.5)*C-(z+12.5)*S,s=(x-13.5)*S+(z+12.5)*C;return e>-72&&e<44&&Math.abs(s)<118||e>-226&&e<-138&&Math.abs(s-.8)<(e>-181?88:46)},
