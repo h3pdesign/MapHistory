@@ -56,7 +56,10 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 82 famous liners from the Sirius and the Great Western of 1838 to the Queen Mary 2 stand in the register, `#ships?type=liner` shows them. The Titanic and the Carpathia came with their voyage; the other 80 are in [liners.txt](../data/liners.txt), each with facts, a story, dated history and sources.
 
-- Every model is built from the length, beam, funnels, masts and houses of her own ship by [linerModels.js](../src/linerModels.js). Places and heights were set by hand after descriptions and photographs, so they are approximate. Windows, boats and small fittings are simplified, and a ship shows one state of her career only.
+- Every model is built from the length, beam, funnels, masts and houses of her own ship by [linerModels.js](../src/linerModels.js). Places and heights were set by hand after descriptions and photographs, so they are approximate. A ship shows one state of her career only.
+- The fittings (boats and davits, ventilators, winches, hatches, skylights, anchors, people) are in [linerParts.js](../src/linerParts.js) and follow the year of the ship: davits, plates, wireless aerials, glass in front of the promenades. Plates, rivets, portholes and doors are painted typically, not counted on a plan.
+- Olympic, Titanic and Britannic follow the special number of [The Shipbuilder, 1911](https://archive.org/details/the_shipbuilder_special_numbers_images_201909): forecastle 39 m, poop 32 m, bridge deck 168 m, funnels 7.5 m long, mast heads 62.5 m above the water. The places of the funnels and the number of the Britannic’s great davits are estimates.
+- The steamers of the journeys (Titanic, Carpathia, Taimyr, Benjamin Bowring, Polarstern and the types) use the same words in [steamerModels.js](../src/steamerModels.js). A model has between 15,000 and 65,000 triangles.
 - The word `form` in liners.txt describes the ship. Places along the ship count from 0 at the stern to 100 at the bow, sizes are metres. Several values are separated by commas, parts of a value by colons.
 
 | Word | Meaning |
@@ -66,13 +69,16 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `hull`, `foot`, `white`, `line`, `belt`, `ribbon` | colour of hull and waterline, height of a white upper strake, coloured lines |
 | `fore`, `poop`, `rise`, `ends` | where forecastle and poop begin and end, their height and colour |
 | `tiers` | houses as from-to : storeys : width in parts of the beam : roundness in front |
+| `kinds` | what each storey of a house is, a letter for each, houses separated by commas: `p` plated side, `h` house with windows, `o` open promenade, `m` promenade half behind glass, `g` behind glass, `b` balconies, `r` recess for the boats; without it the year decides |
+| `year`, `name`, `port` | year of the look, usually that of the first voyage; name on the bows; home port under the name on the stern, only where it is known; `_` stands for a space |
 | `front`, `house`, `bridge` | usual roundness, colour of the houses, place of the bridge or `none` |
 | `funnels`, `tall`, `thick`, `rake`, `oval`, `aside`, `cap` | place : height : length, usual size, slope, shape, twin funnels side by side, `fins` or `lattice` |
 | `livery` | company colours of the funnels, listed in `funnelsOf` |
 | `masts` | place with rig (`p` pole, `y` furled yards, `q` square sails, `f` fore-and-aft sail) : height; `mast` and `spars` for usual height and colour, `derricks=0` for none |
 | `boats`, `boat` | number on each side : house they stand on : from : to; their colour |
+| `davits`, `gantries`, `cranes` | `radial`, `welin`, `gravity` or `slung`, usually by the year; girder davits as place : house; places of cranes in pairs |
 | `wheels`, `box` | paddle wheels as place : radius, colour of their boxes |
-| `cowls`, `ports`, `pools`, `flag` | ventilators, rows of portholes, pools, ensign from `flags` |
+| `cowls`, `ports`, `pools`, `flag` | ventilators, rows of portholes, pools, ensign from `ensigns` in linerParts.js |
 
 To add a liner, add an entry to liners.txt, run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
 
@@ -80,7 +86,7 @@ To add a liner, add an entry to liners.txt, run the two commands under [Adding a
 
 [shipStage.js](../src/shipStage.js) puts a model on its stand and lets people turn it. Ships of the battles are the models of the 3D battles. Ships of the expeditions are built in [voyageModels.js](../src/voyageModels.js) from the same description that draws them on the map in [ships.js](../src/ships.js). The twelve ships of 1941 are in [atlanticClasses.js](../src/atlanticClasses.js). WebGL is needed on a ship's page only. The wall shows pictures, and they also stand in where there is no WebGL.
 
-The button **Fire** fires the guns of the side that is seen. Ships under sail fire a broadside from the bow aft. Steel ships train their turrets first, then the heavy guns fire before the lighter ones. The guns come from the drawing itself: `yard.guns` in [shipModel.js](../src/shipModel.js), `steelGuns` in [steelShip.js](../src/steelShip.js), `guns` in [voyageModels.js](../src/voyageModels.js) and [uboats.js](../src/uboats.js). A ship without guns in her drawing has no button. Flash, smoke and sound are shared with the tanks and cannons, see [armies.md](armies.md). Calibres are read from the drawn barrels, so they are rough.
+The button **Fire** fires the guns of the side that is seen. Ships under sail fire a broadside from the bow aft. Steel ships train their turrets first, then the heavy guns fire before the lighter ones. The guns come from the drawing itself: `yard.guns` in [shipModel.js](../src/shipModel.js), `steelGuns` in [steelShip.js](../src/steelShip.js), `guns` in [voyageModels.js](../src/voyageModels.js) and [uboats.js](../src/uboats.js). A ship without guns in her drawing has no button. Flash, smoke and sound are shared with the tanks and cannons, see [armies.md](armies.md). Calibres are read from the drawn barrels, so they are rough. The button **Engine** or **Under way** lets the ship be heard, see [sounds.md](sounds.md).
 
 The start page shows some of the firing models. They are listed in [startFiring.js](../src/startFiring.js), and `node scripts/firing-pictures.mjs` draws their pictures into `public/start/firing`. No picture there shows the ensign of the Kriegsmarine.
 

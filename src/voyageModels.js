@@ -3,6 +3,8 @@ import {vessels} from './ships.js'
 import {edges} from './shipArt.js'
 import {modelKit,mix,smooth,tint,PAINT,SIDE,DECK,WINDOWS,CLOTH,WOOD,METAL,REED} from './modelKit.js'
 import {victoryModel} from './victoryModel.js'
+import {linerModel} from './linerModels.js'
+import {steamers} from './steamerModels.js'
 
 // Models of the ships of the expeditions for the ships register. They are built from what the drawings in src/ships.js
 // say (hull, bands, ports, masts, sails, funnels, flags), so a new vessel there gets its model by itself. `sizes` holds
@@ -540,91 +542,23 @@ function bathyscaphe(kit,look,id,[L,B]){
   kit.using({kind:WOOD,colour:oak},()=>{for(const q of [-.3,.32]){for(const s of [1,-1])kit.spar([q*L,.05,s*1.5],[q*L,y-r*.72,s*1.15],.12);kit.box(q*L,.05,0,.3,.22,3.4)}})
   return {L,B,height:y+r+3,plain:true,dry:true}
 }
-/** Steamers and motor ships, from the words of `steamer` in shipArt.js. */
-function steamer(kit,{colour='#1f2226',foot='#8c2f25',stripe,edge=[[14,112],[60,117],[130,117],[184,106]],decks=[[52,102,92,15]],funnels=[{x:98}],masts=[44,152],wheel,sails,flag,hullBands=[]},id,size){
-  const [L,B]=size,k0=L/(edge.at(-1)[0]-edge[0][0]),board=liners[id]?.board??1.3+L*.034,vh=board/(33*k0),spec={edge,curve:true,colour,feet:[24,174],bands:[...stripe?[[1,1.6,stripe]]:[],...hullBands]}
-  const hull=hullOf(kit,spec,size,{...byBuild.steamer,vh,steel:true,home:0,...L<50?{entry:.45}:{}}),{at,deckAt,k}=hull,unit=board/33,more=liners[id]||{}
-  // Red paint at the waterline
-  kit.using({kind:PAINT,colour:tint(foot)},()=>{for(const side of [1,-1])kit.sheet(60,1,(u,v)=>hull.place(.002+u*.996,mix(-.3,board*.09,v),side,.03))})
-  if(L>90)portholes(kit,hull,board,L)
-  // Houses stand on each other in the order of the drawing.
-  const tiers=[...decks].sort((a,b)=>b[1]-a[1]),tops=[]
-  tiers.forEach(([x,y,w,h,style='#f4f1e8'],i)=>{
-    const a=at(x),b=at(x+w),low=[a,b,(a+b)/2].map(q=>deckAt(q)),under=tops.findLast(t=>t.a<=(a+b)/2&&t.b>=(a+b)/2),y0=under?under.y:Math.min(...low),storeys=Math.max(1,Math.round(h*unit*1.25/2.6)),up=(under?0:Math.max(...low)-y0)+storeys*2.55*(L<50?.85:1),wide=B*Math.max(.38,(more.wide||.84)-i*(more.step??.13))
-    // A house follows the side of the hull where that is narrower.
-    const shape=(more,out=0)=>{const x=u=>mix(a-more,b+more,u),z=u=>Math.min((wide+out)/2-(u<.001||u>.999?wide*.1:0),hull.half(hull.s(x(u)),deckAt(x(u)))*.97),us=[0,.02,...Array.from({length:9},(_,i)=>(i+1)/10),.98,1];return [...us.map(u=>[x(u),z(u)]),...us.toReversed().map(u=>[x(u),-z(u)])]}
-    const walls=shape(0),floor=shape(.35,Math.min(1.6,B*.09))
-    for(let s=0;s<storeys;s++){kit.using({kind:WINDOWS,colour:tint(style)},()=>kit.prism(walls,walls,y0+up*s/storeys,y0+up*(s+1)/storeys));kit.using({kind:PAINT,colour:tint('#efe9da')},()=>kit.prism(floor,floor,y0+up*(s+1)/storeys-.1,y0+up*(s+1)/storeys+.04,{lidKind:DECK,lidColour:deckWood}))}
-    const y1=y0+up+.04;tops.push({a,b,y:y1,wide});rails(kit,a,b,y1,wide+Math.min(1.4,B*.08),hull)
-  })
-  const roof=x=>tops.findLast(t=>t.a<=x&&t.b>=x)?.y??deckAt(x),last=tops.at(-1)
-  let height=0
-  for(const f of funnels){const x=at(f.x),y0=roof(x)-.2,w=(f.w||11)*k*(more.stack||.62),y1=y0+(f.h||42)*unit*(more.tall||1.2)*(L<60?1.15:1);height=Math.max(height,y1);funnel(kit,x,y0,y1,w,w*(more.oval||.85),{colour:'#d9b45a',...f,rake:f.rake?.12:.05})
-    for(const s of [1,-1])for(const d of [-1,1]){const q=x+d*(w*.5+L*.012),r=Math.min(.55,L*.004+.12);kit.using({kind:PAINT,colour:tint('#e9e2d0')},()=>{const y=roof(q)-.1;kit.tube(q,s*B*.2,r*.6,r*.6,y,y+r*3.4,{n:10,lid:false});kit.ball(q+r*.35,y+r*3.7,s*B*.2,r,r*.9,r*.9,10)});kit.using({kind:PAINT,colour:tint('#a5331f')},()=>kit.spar([q+r*1.1,roof(q)-.1+r*3.75,s*B*.2],[q+r*1.32,roof(q)-.1+r*3.78,s*B*.2],r*.7,r*.7,10))}}
-  // The bridge at the fore end of the houses
-  if(last&&!wheel){const x=(more.bridge??last.b-L*.02),y=roof(x-.5),w=Math.min(B*.5,last.wide);kit.using({kind:WINDOWS,colour:tint('#f4f1e8')},()=>kit.box(x-L*.012,y,0,L*.035+1.4,2.4,w,{cut:.5}));kit.using({kind:PAINT,colour:tint('#f4f1e8')},()=>{kit.box(x-L*.012,y+2.4,0,L*.04+1.8,.14,w+.5);kit.box(x-L*.008,y,0,2.2,1,B*.99,{lid:false});kit.box(x-L*.008,y-.1,0,2.4,.12,B*1.0)})}
-  // Masts with derricks and lines
-  const heads=masts.map((px,i)=>{const x=at(px),y=roof(x)-.2,h=more.mast||(150-40)*unit*1.25*(L<60?1.3:1),r=L*.0016+.1;height=Math.max(height,h);kit.using({kind:PAINT,colour:tint('#b98a4a')},()=>{kit.spar([x,y,0],[x-h*.035,h,0],r,r*.4,10);if(!sails)for(const d of L>60?[1,-1]:[])for(const s of [1,-1])kit.spar([x+d*.4,y+1.2,s*.5],[x+d*L*.05,y+h*.16,s*B*.17],r*.45,r*.3)})
-    for(const s of [1,-1])for(const d of [0,.6,1.2]){const q=x-d*L*.012-L*.008;kit.line([x-h*.03,h*.86,0],[q,deckAt(q)+.8,s*hull.half(hull.s(q),deckAt(q))*.96],rope)}
-    if(sails){const w=L*.12,q=.25,y2=y+2;plainSail(kit,[[x-.2,h*.62,0],[x-.2,y2,0],[x-w*.7,h*.74,w*.17],[x-w,y2,w*.24]],{colour:tint('#f6edd6')})}
-    return [x-h*.033,h*.97,0]})
-  if(heads.length>1){const a=heads[0],b=heads.at(-1);for(const z of L>100?[-1,-.35,.35,1]:[0])kit.line([a[0],a[1],z],[b[0],b[1],z],rope)}
-  if(heads.length){kit.line(heads.at(-1),[hull.X1-.3,hull.h1,0],rope);kit.line(heads[0],[hull.X0+.3,hull.h0,0],rope)}
-  // Boats in their davits along the uppermost long house
-  const long=more.boatsOn!==undefined?tops[more.boatsOn]:tops.filter(t=>t.b-t.a>L*.2).at(-1)
-  if(long&&L>40){const [n,l]=more.boats||[Math.max(1,Math.round((long.b-long.a)/14)),Math.min(9,L*.09)],gap=more.gap;for(const s of [1,-1])for(let i=0;i<n;i++){let u=(i+.5)/n;if(gap)u=i<n/2?.02+.36*(i+.5)/(n/2)*.9:.62+.36*(i-n/2+.5)/(n/2);const x=mix(long.b,long.a,u),z=s*(long.wide/2+Math.min(.6,B*.03));shipsBoat(kit,x,long.y+.75,z,l,l*.3,'#f4f1e8','#cfc6b2');kit.using({kind:PAINT,colour:tint('#e9e2d0')},()=>{for(const d of [-.33,.33])kit.bar([[x+d*l,long.y,z-s*l*.08],[x+d*l,long.y+l*.3,z-s*l*.02],[x+d*l,long.y+l*.38,z+s*l*.1]],.07+L*.0003,5)})}}
-  // Hatches, winches, capstans, anchors
-  for(const q of [.37,.3,.24,-.27,-.33,-.4]){const x=q*L;if(tops.some(t=>x>t.a-L*.02&&x<t.b+L*.02)||L<40)continue;const y=deckAt(x);kit.using({kind:PAINT,colour:tint('#8a7a5e')},()=>kit.box(x,y,0,L*.032,.7,B*.3));kit.using({kind:METAL,colour:iron},()=>{for(const s of [1,-1])kit.spar([x-L*.026,y+.5,s*B*.1-.5],[x-L*.026,y+.5,s*B*.1+.5],.35)})}
-  kit.using({kind:METAL,colour:iron},()=>{for(const s of [1,-1]){const p=hull.place(.965,hull.h1*.66,s,.08),r=.25+L*.0012;kit.box(p[0],p[1]-r*3,p[2],r,r*3,r*.7);kit.box(p[0],p[1]-r*3.4,p[2],r*3,r*.7,r*.7);kit.tube(L*.45,s*B*.07,.3+L*.001,.3+L*.001,deckAt(L*.45),deckAt(L*.45)+.6+L*.002,{n:10})}})
-  if(L>60)rails(kit,-L*.47,L*.47,null,0,hull)
-  if(wheel)for(const s of [1,-1]){
-    const x=at(wheel),r=Math.min(L*.085,3.9),z0=hull.half(hull.s(x),1),z=z0+B*.17,arc=Array.from({length:19},(_,i)=>[x+r*1.12*Math.cos(i/18*Math.PI),.5+r*1.08*Math.sin(i/18*Math.PI)])
-    kit.using({kind:PAINT,colour:tint('#efe9da')},()=>{for(const e of [-1,1])kit.face(arc.map(([u,v])=>[u,v,s*(z+e*B*.15)]),null,[0,0,e*s]);for(let i=0;i<18;i++)kit.face([[...arc[i],s*(z-B*.15)],[...arc[i+1],s*(z-B*.15)],[...arc[i+1],s*(z+B*.15)],[...arc[i],s*(z+B*.15)]],null,[Math.cos((i+.5)/18*Math.PI),Math.sin((i+.5)/18*Math.PI),0])})
-    kit.using({kind:PAINT,colour:tint('#a43a2c')},()=>{for(let i=1;i<9;i++){const a=i/9*Math.PI;kit.spar([x+r*.3*Math.cos(a),.6+r*.3*Math.sin(a),s*(z+B*.155)],[x+r*.98*Math.cos(a),.6+r*.95*Math.sin(a),s*(z+B*.155)],.08,.16,5)}kit.bar(arc.map(([u,v])=>[u,v,s*(z+B*.15)]),.09,6);kit.box(x,.35,s*z,r*2.6,.2,B*.34)})
-    kit.using({kind:PAINT,colour:tint('#7a2c22')},()=>{for(let i=0;i<5;i++)kit.box(x+(i-2)*r*.42,-.1,s*z,.12,.5,B*.26)})
-  }
-  more.extra?.(kit,hull,{roof,tops,at})
-  if(flag)flagAt(kit,[hull.X0-.1,hull.h0+L*.03+2,0],L*.018+.9,ENSIGN,L*.03+1.6)
-  return {hull,height}
-}
-function rails(kit,a,b,y,wide,hull){
-  const grey=[.62,.6,.55],n=Math.max(2,Math.round((b-a)/2.4)),at=(i,s)=>{const x=mix(a,b,i/n),h=hull.top(hull.s(x)),z=hull.half(hull.s(x),h)-.1;return y===null?[x,h,s*z]:[x,y,s*Math.min(wide/2-.1,z)]}
-  for(const s of [1,-1])for(let i=0;i<n;i++){const p=at(i,s),q=at(i+1,s);for(const h of [.4,.72,1.05])kit.line([p[0],p[1]+h,p[2]],[q[0],q[1]+h,q[2]],grey);kit.line(p,[p[0],p[1]+1.05,p[2]],grey)}
-}
-function portholes(kit,hull,board,L){
-  const rows=Math.max(1,Math.min(3,Math.floor(board/3.1)));kit.using({kind:METAL,colour:[.03,.04,.05]},()=>{for(const side of [1,-1])for(let r=0;r<rows;r++)for(let x=-L*.44;x<L*.42;x+=2.9){const y=board*(.42+.2*r)+(hull.top(hull.s(x))-board)*.7,p=hull.place(hull.s(x),y,side,.01);kit.spar(p,[p[0],p[1],p[2]+side*.05],.21,.21,8)}})
-}
-const deutz=(kit,colour,draw)=>kit.using({kind:PAINT,colour:tint(colour)},draw)
-const liners={
-  // Four storeys of white superstructure, boats in two groups on each side, the last funnel only for ventilation
-  titanic:{board:10.6,wide:.97,step:.05,stack:.4,oval:.78,tall:1.42,mast:58,boats:[8,9.1],boatsOn:1,gap:true},
-  carpathia:{board:8.8,wide:.94,stack:.5,tall:1.5,mast:44},liner:{board:7.2,wide:.92,step:.06,stack:.42,tall:1.35,mast:41},
-  nilesteamer:{board:1.5,wide:1.02,step:.06,tall:2.2,mast:11},paddler:{board:2.6,tall:1.7,mast:22},sailsteamer:{tall:1.6,mast:27},steamer:{mast:27,tall:1.5},
-  icebreaker:{tall:1.35},bowring:{tall:1.4,mast:24},
-  polarstern:{board:8.2,wide:.9,stack:.5,tall:1.05,mast:45,step:.1,extra:(kit,hull,{at})=>{
-    deutz(kit,'#e3b04b',()=>{for(const [px,d] of [[30,-1],[156,1]]){const x=at(px),y=hull.deckAt(x);kit.spar([x,y,5],[x,y+11,5],1.1,.8,12);kit.spar([x,y+10.5,5],[x+d*13,y+16,2],.55,.35)}for(const s of [1,-1])kit.spar([hull.X0+2,hull.deckAt(hull.X0+2),s*6],[hull.X0-2.5,hull.h0+9,s*6],.7);kit.spar([hull.X0-2.5,hull.h0+9,-6],[hull.X0-2.5,hull.h0+9,6],.6)})
-    // Helicopter deck aft
-    const x=-hull.L*.33,y=hull.deckAt(x)+.6;deutz(kit,'#4d6b52',()=>kit.box(x,y,0,20,.3,20,{cut:4}));kit.using({kind:PAINT,colour:tint('#f4f1e8')},()=>{kit.bar(Array.from({length:33},(_,i)=>[x+6*Math.cos(i/16*Math.PI),y+.36,6*Math.sin(i/16*Math.PI)]),.16,5);kit.box(x-1.5,y+.31,0,.6,.06,5);kit.box(x+1.5,y+.31,0,.6,.06,5);kit.box(x,y+.31,0,3,.06,.6)})
-  }}
-}
-const builders={sailing,longship,galley,egyptian,junk,dhow,boat,canoe,reed,steamer,raft,doubleCanoe,dinghy,submarine,bathyscaphe}
+const builders={sailing,longship,galley,egyptian,junk,dhow,boat,canoe,reed,raft,doubleCanoe,dinghy,submarine,bathyscaphe}
 const without={egyptian:'egyptian',kontiki:'raft',hokulea:'doubleCanoe',heretique:'dinghy',nautilus:'submarine',trieste:'bathyscaphe'}
-const usual={sailing:[30,8],longship:[20,4.5],galley:[30,4.6],junk:[30,8],dhow:[22,6],boat:[8,2],canoe:[7,1.2],reed:[12,5],steamer:[70,10]}
-const plates=new Set(['steamer'])
+const usual={sailing:[30,8],longship:[20,4.5],galley:[30,4.6],junk:[30,8],dhow:[22,6],boat:[8,2],canoe:[7,1.2],reed:[12,5]}
 const norway=[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],stars=[['#b22234','#fff','#b22234','#fff','#b22234'],{}]
 // Single ships that are built from plans of their own, not from a drawing in ships.js.
 const fine={victory1805:victoryModel}
-export const hasModel=name=>!!(vessels[name]&&(without[name]||builders[vessels[name][2].look?.kind]))
 /** The model of a vessel: a mesh and its lines, the painted side and the cloth, and its measures in metres. */
 export function voyageModel(name){
   if(fine[name])return fine[name]()
+  if(steamers[name])return linerModel(sizes[name],steamers[name].form,steamers[name].extra)
   const look=vessels[name][2].look||{},kind=without[name]||look.kind,size=sizes[name]||usual[kind],kit=modelKit()
   const {hull,...made}=builders[kind](kit,look,name,size)
   if(name==='framdrift')windmill(kit,hull);if(name==='victory')paddles(kit,hull);if(name==='stroch')wheelhouse(kit,hull)
   const own=look.hull?{...edges[look.build||'bark'],...look.hull}:null,colour=own?.colour||look.colour||drawn[kind]?.colour||'#8a5a30'
   const defaults={galley:{bands:[[2,3.2,look.stripe||'#b3382a']],colour:look.colour||'#6d3f20'},junk:{colour:look.colour||'#7c4526'},dhow:{bands:[[3,3.5,look.band||'#e8dcc0']],colour:look.colour||'#7b4d2a'},boat:{bands:look.band===null?[]:[[1,4.5,look.band||'#2f5f8f']],colour:look.colour||'#e9e2d0'},longship:{colour:look.colour||'#7a4c28'},canoe:{colour:look.colour||'#c98d4e'}}
-  const spec=kind==='sailing'?{colour:'#8a5a30',edge:edges[look.build||'bark'].edge,...own}:kind==='steamer'?{edge:look.edge||[[14,112],[60,117],[130,117],[184,106]],colour:look.colour||'#1f2226',bands:[...look.stripe?[[1,1.6,look.stripe]]:[],...look.hullBands||[]]}:{edge:[[0,110],[200,110]],...drawn[kind==='canoe'&&look.dug?'dug':kind],...defaults[kind]||{colour}}
-  const side=sidePaint(spec,{plates:plates.has(kind),paint:kind==='canoe'&&!look.dug?c=>{c.fillStyle='#4a2d18cc';for(const x of [30,48,74,100,126,152,170])c.fillRect(x,100,.9,60);for(let i=0;i<60;i++){c.fillStyle='#5a351a55';c.fillRect(20+i*37%160,118+i*13%36,2.6,.3)}}:null})
+  const spec=kind==='sailing'?{colour:'#8a5a30',edge:edges[look.build||'bark'].edge,...own}:{edge:[[0,110],[200,110]],...drawn[kind==='canoe'&&look.dug?'dug':kind],...defaults[kind]||{colour}}
+  const side=sidePaint(spec,{paint:kind==='canoe'&&!look.dug?c=>{c.fillStyle='#4a2d18cc';for(const x of [30,48,74,100,126,152,170])c.fillRect(x,100,.9,60);for(let i=0;i<60;i++){c.fillStyle='#5a351a55';c.fillRect(20+i*37%160,118+i*13%36,2.6,.3)}}:null})
   const flags={kontiki:norway,trieste:stars}[name]
   const cloth=clothPaint({mark:look.mark||look.masts?.find?.(m=>m.mark)?.mark||(kind==='raft'&&raftFace),flag:look.flag,top:look.top||flags||kind==='junk'&&(look.flag===undefined?[['#d9352b','#f0c23b']]:look.flag)})
   return {...kit.made(),guns:kit.guns,side,cloth,length:size[0],beam:size[1],...made}

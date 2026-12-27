@@ -21,7 +21,7 @@ function sheet({vertex,index},nu,nv,at,uv){
 const staff=(kit,x,y,high,r=.06)=>kit.using({kind:0,colour:wood},()=>{kit.spar([x,y,0],[x,y+high,0],r,r*.6);kit.spar([x,y+high,0],[x,y+high+.12,0],r*1.6,r*1.6)})
 
 function monitor(kit,c,detail){
-  const {using,box,tube,ring,face,spar,line,prism}=kit,{L,B}=c,n=[14,30,60][detail]
+  const {using,box,tube,ring,face,spar,line,prism}=kit,{L,B}=c,n=[14,30,60,84][detail]
   const half=x=>{const k=Math.max(0,(Math.abs(2*x/L)-.22)/.78);return B/2*(1-k**2.05)},height=.46
   // The armoured raft: 5 feet of belt, only 18 inches of it above the water, pointed at both ends.
   using({kind:6,colour:iron},()=>{
@@ -46,9 +46,9 @@ function monitor(kit,c,detail){
   const R=3.28,H=2.74,y0=height+.1
   using({kind:0,colour:brass},()=>tube(0,0,R+.1,R+.1,y0-.06,y0+.04))
   using({mount:[0,0,0,Math.PI]},()=>{
-    using({kind:6,colour:[.085,.085,.09]},()=>sheet(kit,[18,36,72][detail],2,(u,v)=>[R*Math.cos(u*TAU),y0+v*H,R*Math.sin(u*TAU)],(u,v)=>[u*20,v]))
+    using({kind:6,colour:[.085,.085,.09]},()=>sheet(kit,[18,36,72,100][detail],2,(u,v)=>[R*Math.cos(u*TAU),y0+v*H,R*Math.sin(u*TAU)],(u,v)=>[u*20,v]))
     using({kind:0,colour:[.07,.07,.073]},()=>{
-      face(ring(0,0,R-.18,R-.18,[14,24,48][detail]).map(([x,z])=>[x,y0+H-.12,z]),null,[0,1,0])
+      face(ring(0,0,R-.18,R-.18,[14,24,48,68][detail]).map(([x,z])=>[x,y0+H-.12,z]),null,[0,1,0])
       if(detail){
         // Grating of iron rails over beams, two sliding hatches
         for(let k=-9;k<=9;k++){const z=k*.33,l=Math.sqrt(Math.max(0,(R-.2)**2-z*z));spar([-l,y0+H-.06,z],[l,y0+H-.06,z],.045,.045,4)}
@@ -77,7 +77,7 @@ function monitor(kit,c,detail){
 }
 
 function virginia(kit,c,detail){
-  const {using,box,tube,ring,face,spar,line,prism}=kit,{L,B}=c,n=[14,30,60][detail]
+  const {using,box,tube,ring,face,spar,line,prism}=kit,{L,B}=c,n=[14,30,60,84][detail]
   // The old frigate, cut down to the water: her ends lie just awash.
   const half=x=>{const s=x/L;return B/2*(s>.2?Math.sqrt(Math.max(0,1-((s-.2)/.3)**2.2)):s<-.24?1-.72*((-.24-s)/.26)**1.9:1)}
   using({kind:6,colour:[.06,.055,.05]},()=>sheet(kit,n,4,(u,v)=>{const x=(.5-u)*L,z=v*2-1;return [x,.1+.1*(1-z*z),z*half(x)]},(u,v,p)=>[p[0]/2.4,p[2]/.6]))
@@ -97,7 +97,7 @@ function virginia(kit,c,detail){
     if(k<3)return [cx-reach+2*reach*f,y,-r]
     const w=-Math.PI/2+f*Math.PI;return [cx+reach+r*Math.cos(w),y,r*Math.sin(w)]
   }
-  using({kind:6,colour:rust},()=>{for(let q=0;q<4;q++)sheet(kit,q%2?[8,16,28][detail]:[2,8,24][detail],detail?6:2,(u,v)=>spot((q+Math.min(.99999,u))/4,v),(u,v)=>[(q%2?u*TAU*2.6:u*2*reach)/.24,v*2])})
+  using({kind:6,colour:rust},()=>{for(let q=0;q<4;q++)sheet(kit,q%2?[8,16,28,40][detail]:[2,8,24,34][detail],detail?6:2,(u,v)=>spot((q+Math.min(.99999,u))/4,v),(u,v)=>[(q%2?u*TAU*2.6:u*2*reach)/.24,v*2])})
   if(detail)using({kind:0,colour:[.055,.05,.045]},()=>{const m=detail>1?72:32;for(let i=0;i<m;i++)spar(spot(i/m,1),spot((i+1)/m,1),.1,.1,4)})
   // Roof of iron grating with three hatches, the conical pilot house and the smoke-stack
   using({kind:0,colour:[.045,.042,.04]},()=>face(Array.from({length:40},(_,i)=>spot(i/40,1)).map(([x,,z])=>[x,y1-.02,z]),null,[0,1,0]))
@@ -110,7 +110,7 @@ function virginia(kit,c,detail){
   using({kind:4,colour:[.06,.057,.055]},()=>{tube(pilot,0,1.25,1.25,y1-.1,y1+1.05,{taper:.42});if(detail)using({kind:5,colour:[.003,.003,.003]},()=>{for(let k=0;k<4;k++){const w=k*TAU/4+.4;spar([pilot+.8*Math.cos(w),y1+.55,.8*Math.sin(w)],[pilot+1.02*Math.cos(w),y1+.55,1.02*Math.sin(w)],.09,.09,6)}})})
   const [[fx,fh]]=c.points.funnels,shot=[[.4,6.1],[2.6,7.4],[3.9,5.3],[5.4,8.2],[1.4,8.7],[4.7,6.7]]
   using({kind:0,colour:[.075,.068,.062]},()=>{
-    tube(fx,0,1.2,1.2,y1-.1,fh,{lid:false,n:[10,18,28][detail]});tube(fx,0,1.32,1.32,fh-.5,fh,{lid:false,n:[10,18,28][detail]})
+    tube(fx,0,1.2,1.2,y1-.1,fh,{lid:false,n:[10,18,28,40][detail]});tube(fx,0,1.32,1.32,fh-.5,fh,{lid:false,n:[10,18,28,40][detail]})
     if(detail){tube(fx,0,1.5,1.5,y1-.1,y1+.5,{lid:false});for(const y of [5.4,7.2])tube(fx,0,1.25,1.25,y,y+.16,{lid:false})}
     if(detail)using({kind:5,colour:[.003,.003,.003]},()=>{face(ring(fx,0,1.15,1.15,16).map(([x,z])=>[x,fh-.4,z]),null,[0,1,0]);for(const [w,y] of shot)sheet(kit,7,1,(u,v)=>{const a=w+Math.cos(u*TAU)*.2*v;return [fx+1.225*Math.cos(a),y+Math.sin(u*TAU)*.24*v,1.225*Math.sin(a)]})})
     if(detail)using({colour:[.1,.1,.1]},()=>spar([fx+1.5,y1,0],[fx+1.5,fh-.9,0],.11,.11,6))
@@ -143,7 +143,7 @@ function virginia(kit,c,detail){
 
 /** Wooden steamers and tugs. All measures come from the class. */
 function steamer(kit,c,detail){
-  const {using,box,tube,ring,face,spar,line,prism}=kit,{L,B,side:h,sheer=[1.1,.5],guard=0}=c,n=[12,26,48][detail]
+  const {using,box,tube,ring,face,spar,line,prism}=kit,{L,B,side:h,sheer=[1.1,.5],guard=0}=c,n=[12,26,48,68][detail]
   const lift=s=>s>0?sheer[0]*(2*s)**2.2:sheer[1]*(-2*s)**2.2
   const half=(s,y)=>{const bow=s>.12?Math.sqrt(Math.max(0,1-((s-.12)/.38)**mix(1.7,2.3,smooth(0,h,y)))):1,stern=s<-.28?Math.sqrt(Math.max(0,1-((-.28-s)/.22)**mix(2,3.2,smooth(0,h,y))*.94)):1;return Math.max(.06,B/2*bow*stern*(.9+.1*smooth(-.4,h*.6,y)))}
   const at=(s,y,side)=>[s*L+(s>.3?(s-.3)/.2*y*(c.rake??.3):0)-(s<-.4?(-.4-s)/.1*Math.max(0,y)*.18:0),y+lift(s)*Math.max(0,Math.min(1,y/h)),side*half(s,y)]
