@@ -138,6 +138,15 @@ final class BattleModel {
     private(set) var dem:Elevation?
     /// The ships and the water of a sea battle in 3D.
     private(set) var scene:SeaScene?
+    /// Troops and weather of a land battle in its landscape, once somebody wants to see it.
+    private(set) var field:FieldScene?
+    enum Ground:String {case land,terrain,plan}
+    /// The printed plan on its relief comes first. Who prefers the landscape gets it in the next battle too.
+    var ground:Ground {camera.landscape ? .land:camera.raised ? .terrain:.plan}
+    private static let kept="battleGround"
+    var models=UserDefaults.standard.object(forKey:"battleModels") as? Bool ?? true {
+        didSet {UserDefaults.standard.set(models,forKey:"battleModels");field?.figures=models}
+    }
     /// Sea battles open in 3D. The choice stays from battle to battle.
     var deep=true {didSet {if deep {original=false}}}
     var names=true
@@ -158,6 +167,24 @@ final class BattleModel {
     @ObservationIgnored private var first:Double?
     init(_ info:BattleInfo,phase:Double?=nil) {self.info=info;first=phase}
     var sailing:Bool {deep && scene != nil && ProStore.shared.hasPro}
+    /// The landscape is on the screen, not the plan.
+    var landscape:Bool {camera.landscape && !original && field != nil}
+    func show(_ next:Ground) {
+        if next != .land {
+            UserDefaults.standard.removeObject(forKey:Self.kept)
+            field=nil
+            camera.set(raised:next == .terrain)
+            return
+        }
+        guard let battle,let dem,battle.sea==nil,ProStore.shared.hasPro,field != nil || (FieldScene(info.id,battle,dem).map { field=$0;return true } ?? false),let field else {return}
+        UserDefaults.standard.set(next.rawValue,forKey:Self.kept)
+        original=false
+        field.figures=models
+        // The view opens on the middle of the troops.
+        let path=battle.troops.flatMap(\.path),n=Double(max(1,path.count)),x=path.reduce(0) { $0+$1[1] }/n/1200,y=path.reduce(0) { $0+$1[2] }/n/battle.height
+        camera.set(landscape:CGPoint(x:0.5+(x-0.5)*0.65,y:0.5+(y-0.5)*0.65))
+        Task {await field.prepare()}
+    }
     var time:Double {progress+(battle?.start ?? 0)}
     var phase:Int {Int(progress)}
     var end:Double {Double((battle?.phases.count ?? 1)-1)}
@@ -174,6 +201,8 @@ final class BattleModel {
         scene?.boom={GunSound.shared.play($0,$1)}
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
+        field=nil
+        if raised,battle.sea==nil,UserDefaults.standard.string(forKey:Self.kept)==Ground.land.rawValue {show(.land)}
         if let start=first {progress=min(end,max(0,start));first=nil}
         #if DEBUG
         // A moment and a closer view for a look from the command line.
@@ -190,7 +219,7 @@ final class BattleModel {
     /// Shows the battle in 3D once Pro is unlocked, and on the plan when the trial has run out.
     func unlock(_ on:Bool) {
         if on {original=false;deep=true}
-        if battle?.sea==nil {camera.set(raised:on)}
+        if battle?.sea==nil {if on,UserDefaults.standard.string(forKey:Self.kept)==Ground.land.rawValue {show(.land)} else {field=nil;camera.set(raised:on)}}
     }
     /// Select a formation or ship. In 3D the camera goes to the ship.
     func select(_ i:Int?) {
@@ -229,6 +258,10 @@ final class BattleModel {
             if input.move != .zero || input.turn != .zero || input.zoom != 0 {following=false}
             watch()
             camera.advance(dt,input)
+            if landscape,let field,let dem {
+                field.tick(dt,time:time,playing:playing,pace:5.5/speed,camera:camera.view,stage:stage,contours:contours ? max(1,niceStep(dem.grid.max-dem.grid.min,12)):0,
+                           tone:BattleTone.named(UserDefaults.standard.string(forKey:BattleTone.key) ?? ""))
+            }
         }
     }
     /// The guns on the map are heard in step with the shots that leave each battery. Port of gunfire() in src/waterloo.js.
@@ -270,6 +303,7 @@ final class BattleModel {
     }
     func project(_ p:CGPoint,in size:CGSize)->CGPoint? {
         guard let battle,let dem else {return nil}
+        if landscape,let field {return field.project(p,up:FieldSight(camera.view,size,battle.height,dem).man*0.6,camera.view,in:size)}
         return camera.view.project(p.x/1200,p.y/battle.height,in:size,on:dem)
     }
     /// Select the formation under the crosshair, or clear the selection.
@@ -442,6 +476,18 @@ private struct Battlefield: View {
                     if frame>0 {names(&ctx,size,battle,scene)}
                     if crosshair {drawCrosshair(&ctx,size)}
                 }.accessibilityHidden(true)
+            }else if let battle=model.battle,let dem=model.dem,model.landscape,let field=model.field {
+                let frame=field.frame
+                if field.ready {
+                    FieldPicture(scene:field,image:image,frame:frame)
+                    Canvas { ctx,size in
+                        // The signs belong to the picture that is drawn below them.
+                        if frame>0,let sight=field.sight,sight.size==size {
+                            draw(&ctx,size,battle,[:],{ FieldScene.project(CGPoint(x:$0,y:$1),sight,model.camera.view,dem,battle.height) },sight)
+                        }
+                        if crosshair {drawCrosshair(&ctx,size)}
+                    }.accessibilityHidden(true)
+                }else {ProgressView()}
             }else if let battle=model.battle,let dem=model.dem {
                 let view=model.camera.view,guns=model.original ? [:]:battle.guns(model.time,view)
                 TerrainModel(image:image,dem:dem,camera:view,layers:TerrainLayers(
@@ -455,7 +501,7 @@ private struct Battlefield: View {
             if image==nil,!model.sailing {ProgressView()}
         }
     }
-    private func draw(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ guns:[Int:GunMark],_ point:(Double,Double)->CGPoint) {
+    private func draw(_ ctx:inout GraphicsContext,_ size:CGSize,_ battle:Battle,_ guns:[Int:GunMark],_ point:(Double,Double)->CGPoint,_ sight:FieldSight?=nil) {
         let t=model.time,colors=battle.armies.map { Color(hex:$0.color) }
         if let sea=battle.sea {
             var paper=Path()
@@ -483,13 +529,20 @@ private struct Battlefield: View {
                 guard let raw=battle.troops[fire.unit].position(t) else {continue}
                 let end=fire.target.flatMap { battle.troops[$0].position(t) } ?? CGPoint(x:fire.x,y:fire.y),a=point(raw.x,raw.y),b=point(end.x,end.y),k=(t*4).truncatingRemainder(dividingBy:1),u=k<0 ? k+1:k
                 var line=Path()
-                line.move(to:a);line.addLine(to:b)
+                line.move(to:a)
+                // In the landscape a shot flies in a curve.
+                let top=sight.map { _ in CGPoint(x:(a.x+b.x)/2,y:(a.y+b.y)/2-hypot(a.x-b.x,a.y-b.y)*0.22) }
+                if let top {line.addQuadCurve(to:b,control:top)} else {line.addLine(to:b)}
+                let ball=top.map { c in CGPoint(x:(1-u)*(1-u)*a.x+2*u*(1-u)*c.x+u*u*b.x,y:(1-u)*(1-u)*a.y+2*u*(1-u)*c.y+u*u*b.y) } ?? CGPoint(x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u)
                 ctx.stroke(line,with:.color(Color(hex:"#5b3a00").opacity(0.8)),style:StrokeStyle(lineWidth:7,dash:[12,8]))
                 ctx.stroke(line,with:.color(.gold),style:StrokeStyle(lineWidth:4,dash:[12,8]))
-                ctx.fill(Path(ellipseIn:CGRect(x:a.x+(b.x-a.x)*u-8,y:a.y+(b.y-a.y)*u-8,width:16,height:16)),with:.color(Color(hex:"#7a2500")))
+                ctx.fill(Path(ellipseIn:CGRect(x:ball.x-8,y:ball.y-8,width:16,height:16)),with:.color(Color(hex:"#7a2500")))
             }
             for clash in battle.clashes where t>=clash.from && t<clash.to {
-                let p=point(clash.x,clash.y),r=25+4*sin(t*22)
+                let r=25+4*sin(t*22)
+                var p=point(clash.x,clash.y)
+                // Above the heads of those who fight there
+                if let sight {p.y-=sight.man*3.9/sight.point}
                 let ring=Path(ellipseIn:CGRect(x:p.x-r,y:p.y-r,width:2*r,height:2*r))
                 ctx.fill(ring,with:.color(Color(hex:"#ffcf5c").opacity(0.55)))
                 ctx.stroke(ring,with:.color(Color(hex:"#c63709")),lineWidth:3)
@@ -508,6 +561,14 @@ private struct Battlefield: View {
             let at=point(raw.x,raw.y),l=gun.length
             stands.append(CGRect(x:at.x-l*0.52,y:at.y-l*0.5,width:l*1.04,height:l*0.84))
             lifted[i]=CGPoint(x:at.x,y:at.y-l*0.5-Self.badge.height/2-2)
+        }
+        if let sight {
+            for (i,unit) in battle.troops.enumerated() {
+                guard let raw=unit.position(t) else {continue}
+                let at=point(raw.x,raw.y)
+                guard at.x > -200,at.x<size.width+200,at.y > -200,at.y<size.height+300 else {continue}
+                lifted[i]=CGPoint(x:at.x,y:at.y-FieldScene.tall(unit.type,sight)/sight.point-Self.badge.height/2-4)
+            }
         }
         let signs=battle.sea==nil ? badges(ctx,battle,t,stands,lifted,point):[:]
         var taken=signs.values.map { $0.box.insetBy(dx:-4,dy:-3) }+stands
@@ -691,6 +752,7 @@ private struct Battlefield: View {
         let flags=model.markers == .activity
         for (i,unit) in battle.troops.enumerated() {
             guard let raw=unit.position(t) else {continue}
+            if model.landscape,lifted[i]==nil {continue}
             let at=point(raw.x,raw.y),label=ctx.resolve(Text(caption(unit)).font(.system(size:18,weight:.bold)))
             let glyph=flags && (unit.type != "Infantry" || unit.inSquare(t))
             let w=max(Self.badge.width,label.measure(in:CGSize(width:400,height:50)).width+(glyph ? 42:20)),h=Self.badge.height
@@ -881,7 +943,10 @@ private struct BattleSettings: View {
                        options:BattleInfo.all.map { ($0.id,$0.yearText(tr)+" · "+tr($0.name)) })
                 if !ProStore.shared.hasPro {
                     Button {pro=true} label: {Label {HStack(spacing:12) {Text(tr("Show in 3D","In 3D zeigen"));ProMark()}} icon: {Image(systemName:"rotate.3d")}}.buttonStyle(.tv)
-                }else if model.battle?.sea==nil {Choice(title:tr("View","Ansicht"),value:Binding(get:{model.camera.raised},set:{model.camera.set(raised:$0)}),options:[(true,tr("3D terrain","3D-Gelände")),(false,tr("2D map","2D-Karte"))])}
+                }else if model.battle?.sea==nil {
+                    Choice(title:tr("View","Ansicht"),value:Binding(get:{model.ground},set:{model.show($0)}),options:[(.land,tr("Landscape","Landschaft")),(.terrain,tr("3D terrain","3D-Gelände")),(.plan,tr("2D map","2D-Karte"))])
+                    if model.landscape {Switch(title:tr("Models","Modelle"),on:$model.models)}
+                }
                 if ProStore.shared.hasPro,let scene=model.scene {
                     Choice(title:tr("View","Ansicht"),value:$model.deep,options:[(true,tr("3D sea","3D-See")),(false,tr("2D map","2D-Karte"))])
                     if model.deep {SeaSettings(model:model,scene:scene,tr:tr)}
@@ -895,7 +960,7 @@ private struct BattleSettings: View {
                 if model.battle?.sea==nil {Choice(title:tr("Relief","Überhöhung"),value:$model.gain,options:[1,4,8,12,16].map { (Double($0),"\($0)×") }).disabled(!model.camera.raised)}
                 if model.battle?.sea==nil {Switch(title:tr("Contours","Höhenlinien"),on:$model.contours)}
                 Switch(title:tr("Battle actions","Kampfhandlungen"),on:$model.actions)
-                Switch(title:tr("Original map","Originalkarte"),on:$model.original)
+                if !model.landscape {Switch(title:tr("Original map","Originalkarte"),on:$model.original)}
                 }
                 HStack(spacing:12) {
                     IconButton(title:tr("Zoom in","Vergrößern"),icon:"plus") {model.zoom(by:1.5)}

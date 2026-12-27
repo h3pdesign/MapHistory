@@ -175,11 +175,16 @@ final class SheetCamera {
     @ObservationIgnored private var home=TerrainCamera()
     static let zooms=0.8...24.0
     static let turn = -Double.pi/16
+    /// The view of a landscape: how far it looks down from upright, and from which side.
+    private static let lowPitch=0.94,lowYaw=0.3
+    /// In a landscape the eye may go down to the ground.
+    private(set) var landscape=false
 
     var target:TerrainCamera {flight?.to ?? view}
     var raised:Bool {target.pitch>0}
     func open(aspect:Double,gain:Double,raised:Bool=true) {
         home=TerrainCamera(aspect:aspect,pitch:raised ? 0.62:0,yaw:raised ? Self.turn:0,gain:gain)
+        landscape=false
         view=home
         flight=nil
     }
@@ -197,8 +202,23 @@ final class SheetCamera {
         next.center=center;next.zoom=min(Self.zooms.upperBound,max(Self.zooms.lowerBound,zoom))
         if next != view {view=next}
     }
-    func reset() {fly { $0.center=home.center;$0.zoom=1;$0.yaw=$0.pitch==0 ? 0:Self.turn }}
+    func reset() {fly { $0.center=home.center;$0.zoom=1;$0.yaw=$0.pitch==0 ? 0:home.yaw;if landscape {$0.pitch=home.pitch} }}
+    /// The whole field from the side, with its troops in the middle.
+    func set(landscape center:CGPoint) {
+        landscape=true
+        home.center=center;home.pitch=Self.lowPitch;home.yaw=Self.lowYaw
+        view=TerrainCamera(center:center,aspect:view.aspect,pitch:home.pitch,yaw:home.yaw,gain:target.gain)
+        flight=nil
+    }
     func set(raised:Bool) {
+        if landscape {
+            // The landscape is another kind of picture, so that nothing can fly from one to the other.
+            landscape=false
+            home=TerrainCamera(aspect:view.aspect,pitch:raised ? 0.62:0,yaw:raised ? Self.turn:0,gain:target.gain)
+            view=home;flight=nil
+            return
+        }
+        home.yaw=raised ? Self.turn:0
         home.pitch=raised ? 0.62:0
         fly(0.6) { $0.pitch=raised ? 0.62:0;$0.yaw=raised ? Self.turn:0 }
     }
@@ -215,7 +235,7 @@ final class SheetCamera {
             next.zoom=min(Self.zooms.upperBound,max(Self.zooms.lowerBound,next.zoom*exp(input.zoom*dt*1.6)))
             if next.pitch>0 {
                 next.yaw+=input.turn.dx*dt*1.6
-                next.pitch=min(1.2,max(0.12,next.pitch+input.turn.dy*dt))
+                next.pitch=min(landscape ? 1.45:1.2,max(0.12,next.pitch+input.turn.dy*dt))
             }
             flight=nil
             if next != view {view=next}
