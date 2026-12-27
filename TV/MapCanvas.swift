@@ -188,7 +188,7 @@ final class MapCanvas {
         return made
     }
 
-    private static let blends:[CGBlendMode]=[.normal,.destinationOut,.multiply,.destinationOver,.sourceAtop,.destinationIn,.sourceIn]
+    private static let blends:[CGBlendMode]=[.normal,.destinationOut,.multiply,.destinationOver,.sourceAtop,.destinationIn,.sourceIn,.plusLighter]
     private static let joins:[CGLineJoin]=[.miter,.round,.bevel],caps:[CGLineCap]=[.butt,.round,.square]
     private let space=CGColorSpace(name:CGColorSpace.sRGB)!
     private var colours:[Double:[CGFloat]]=[:]

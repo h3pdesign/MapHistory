@@ -200,7 +200,7 @@ OFFICES = {
            lambda x, y: [f'/vsicurl/{BAVARIA}dom20/DOM/32{e}_{n}_20_DOM.tif' for e, n in each(x, y, 255, 1)],
            lambda x, y: [f'/vsicurl/{BAVARIA}dop40/data/32{e}_{n}.tif' for e, n in each(x, y, 255, 1)]),
     'bw': (25832, lambda x, y, r: swabia('lod2/LoD2_{}', x, y, r), lambda x, y: swabia('dgm/dgm1_{}', x, y, 270),
-           lambda x, y: swabia('dom1/dom1_{}', x, y, 255), lambda x, y: swabia('dop20/dop20rgb_{}', x, y, 255)),
+           lambda x, y: swabia('dom1/dom1_{}', x, y, 255), lambda x, y: [placed(f, 25832) for f in swabia('dop20/dop20rgb_{}', x, y, 255)]),
     'rp': (25832, lambda x, y, r: [fetch(f'{RHINE}geb3dlo/current/gml/LoD2_32_{e}_{n}_2_RP.gml') for e, n in each(x, y, r, 2)],
            lambda x, y: rhine('dgm1/current/tif/', 'dgm1_32_{}_{}_', x, y, 270), lambda x, y: rhine('dom1/current/tif/', 'dom1_32_{}_{}_', x, y, 255),
            lambda x, y: rhine('dop20rgb/current/jp2/', 'dop20rgb_32_{}_{}_', x, y, 255, 2)),

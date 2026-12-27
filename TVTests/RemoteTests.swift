@@ -768,6 +768,57 @@ final class RemoteTests: XCTestCase {
         XCTAssertNotEqual(before,clock.value as? String)
         snapshot("Evening in the monastery")
     }
+    func testWorkbench() {
+        var app=launch("laboratory/open")
+        let motion=app.buttons["bench motion"].firstMatch
+        XCTAssertTrue(motion.waitForExistence(timeout:30))
+        focus(motion,.down,in:app)
+        remote.press(.select)
+        let point=app.buttons["deskPoint"].firstMatch,chosen=app.staticTexts["deskChosen"].firstMatch
+        XCTAssertTrue(point.waitForExistence(timeout:30),"the bench came")
+        let write=app.buttons["desk pencil.and.list.clipboard"].firstMatch
+        focus(write,.right,in:app)
+        remote.press(.select)
+        let settings=app.buttons["desk settings"].firstMatch
+        focus(settings,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(chosen.waitForExistence(timeout:10),"the pendulum is chosen")
+        let slider=app.buttons["tableSlider"].firstMatch,before=slider.value as? String
+        focus(slider,.down,in:app)
+        for _ in 0..<8 {remote.press(.left)}
+        XCTAssertNotEqual(before,slider.value as? String)
+        snapshot("The pendulum is shorter")
+        // Left and right move the slider, so the way leads over the row above.
+        focus(settings,.up,in:app)
+        focus(app.buttons["deskPoint"].firstMatch,.left,in:app)
+        focus(write,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.images["deskGraph"].firstMatch.waitForExistence(timeout:10) || app.descendants(matching:.any)["deskGraph"].firstMatch.exists,"two rows make a graph")
+        snapshot("Measurements with a graph")
+        app=launch("bench/light/")
+        XCTAssertTrue(app.buttons["deskPoint"].firstMatch.waitForExistence(timeout:30))
+        let shelf=app.buttons["desk shelf"].firstMatch
+        focus(shelf,.right,in:app)
+        remote.press(.select)
+        let tool=app.buttons["deskTool"].firstMatch
+        XCTAssertTrue(tool.waitForExistence(timeout:10))
+        focus(tool,.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        snapshot("The shelf of the light bench")
+        // The pointer takes the block of glass in the middle and moves it.
+        focus(app.buttons["deskPoint"].firstMatch,.left,in:app)
+        remote.press(.select)
+        sleep(1)
+        remote.press(.select)
+        for _ in 0..<4 {remote.press(.up)}
+        sleep(1)
+        snapshot("A part in the hand")
+        remote.press(.select)
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["deskChosen"].firstMatch.waitForExistence(timeout:10),"the settings of the part are shown")
+        snapshot("The settings of the part")
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch

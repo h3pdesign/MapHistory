@@ -37,7 +37,7 @@ function colour(text){
 }
 const joins={miter:0,round:1,bevel:2},caps={butt:0,round:1,square:2},aligns={left:0,start:0,center:1,right:2,end:2}
 const baselines={alphabetic:0,middle:1,top:2,hanging:2,bottom:3,ideographic:3}
-const blends={'source-over':0,'destination-out':1,'multiply':2,'destination-over':3,'source-atop':4,'destination-in':5,'source-in':6}
+const blends={'source-over':0,'destination-out':1,'multiply':2,'destination-over':3,'source-atop':4,'destination-in':5,'source-in':6,'lighter':7}
 
 const fonts=new Map(),words=new Map()
 function fontOf(text){
@@ -160,7 +160,8 @@ class Context{
   getLineDash(){return this.dash}
   getTransform(){const [a,b,c,d,e,f]=this.matrix;return {a,b,c,d,e,f}}
   setTransform(a,b,c,d,e,f){this.matrix=typeof a==='object'?[a.a,a.b,a.c,a.d,a.e,a.f]:[a,b,c,d,e,f];this.use();put(10,...this.matrix)}
-  transform(a,b,c,d,e,f){const [p,q,r,s,t,u]=this.matrix;this.setTransform(p*a+r*b,q*a+s*b,p*c+r*d,q*c+s*d,p*e+r*f+t,q*e+s*f+u)}
+  // As in a browser, a turn by something that is not a number does nothing.
+  transform(a,b,c,d,e,f){if((a+b+c+d+e+f)*0!==0)return;const [p,q,r,s,t,u]=this.matrix;this.setTransform(p*a+r*b,q*a+s*b,p*c+r*d,q*c+s*d,p*e+r*f+t,q*e+s*f+u)}
   translate(x,y){this.transform(1,0,0,1,x,y)}
   scale(x,y){this.transform(x,0,0,y,0,0)}
   rotate(a){this.transform(Math.cos(a),Math.sin(a),-Math.sin(a),Math.cos(a),0,0)}
