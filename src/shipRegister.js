@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Compass,Globe,MapPin,Rotate3d,SlidersHorizontal,Swords} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Compass,Globe,MapPin,Rotate3d,Ruler,SlidersHorizontal,Swords} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
@@ -337,7 +337,7 @@ export function createShips(leave){
   }
   function bar(s){
     const list=found.includes(s)?found:ships,i=list.indexOf(s),step=by=>{const n=list[i+by];return Object.assign(button('',()=>show(n,false),by<0&&icon(ChevronLeft),make('span','',n?nameOf(n):''),by>0&&icon(ChevronRight)),{disabled:!n,title:by<0?t('Previous model','Voriges Modell'):t('Next model','Nächstes Modell')})}
-    return make('div','shipBar',button('all',()=>back(),icon(ArrowLeft),t('Whole register','Ganzes Register')),make('div','spacer'),step(-1),step(1))
+    return make('div','shipBar',button('all',()=>back(),icon(ArrowLeft),t('Whole register','Ganzes Register')),button('sizes',()=>openLink('#compare?a='+encodeURIComponent(s.id)),icon(Ruler),make('span','',t('Compare size','Größe vergleichen'))),make('div','spacer'),step(-1),step(1))
   }
   /** The way to a special from the page of its ship. */
   const specialLink=id=>{const {title,text,cover}=specials[id];return button('shipSpecial',()=>showSpecial(id),cover&&Object.assign(new Image(960,640),{src:cover,alt:''}),make('span','',make('small','',t('Special','Spezial')),make('strong','',t(...title)),make('span','',t(...text))))}
@@ -441,7 +441,7 @@ export function createShips(leave){
     chips.replaceChildren(...[['','','',['All periods','Alle Zeiten']],...periods].map(([id,,,n])=>{const b=button('',()=>{period=id;filter()},t(...n));b.dataset.period=id;return b}))
     q('[data-clear]').textContent=t('Clear filters','Filter löschen')
     q('.shipLead').replaceChildren(t('Ships, aircraft, tanks, guns and soldiers from antiquity to the 1980s. Choose a model to turn it and read its story.','Schiffe, Flugzeuge, Panzer, Geschütze und Soldaten von der Antike bis in die 1980er Jahre. Wählen Sie ein Modell, um es zu drehen und seine Geschichte zu lesen.'),
-      make('span','shipLinks',button('',()=>{search.value='Kriegsmarine';part='';clearFilters();render()},'Kriegsmarine'),inward(t('Rockets, machines, cities','Raketen, Maschinen, Städte'),'#models'),inward(t('Castles','Burgen'),'#castles'),inward(t('Navies compared','Flotten im Vergleich'),'#navies'),inward(t('Armies compared','Armeen im Vergleich'),'#armies')))
+      make('span','shipLinks',button('',()=>{search.value='Kriegsmarine';part='';clearFilters();render()},'Kriegsmarine'),inward(t('Compare sizes','Größen vergleichen'),'#compare'),inward(t('Rockets, machines, cities','Raketen, Maschinen, Städte'),'#models'),inward(t('Castles','Burgen'),'#castles'),inward(t('Navies compared','Flotten im Vergleich'),'#navies'),inward(t('Armies compared','Armeen im Vergleich'),'#armies')))
     q('.wonderLead').replaceChildren(make('div','',...wonderText.map(([name,text])=>make('section','',make('h3','',t(...name)),make('p','',t(...text))))),make('div','shipLinks',...wonderLinks.map(([name,to])=>inward(t(...name),to))),
       make('details','',make('summary','',t('Sources','Quellen')),make('ul','',...wonderSources.map(([name,to])=>make('li','',outward(t(...name),to))))))
     q('.gunLegend').replaceChildren(legend('sail',true),legend('steel',true))

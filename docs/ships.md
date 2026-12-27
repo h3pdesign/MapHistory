@@ -31,6 +31,16 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 - The first years of the Bf 109 G, Ju 88 and He 111 and that of the A6M5 are general knowledge.
 - Well-known aircraft without a model yet: French aircraft of the First World War and American jets.
 
+## Two models side by side
+
+`#compare?a=ID&b=ID` shows any two models at their true size: ships, aircraft, airships, tanks, guns, torpedoes, bombs and shells, soldiers, rockets and spacecraft. The page of each model in the register has a button for it. [compareData.js](../src/compareData.js) makes the list from the registers, so a new model appears by itself, [compareStage.js](../src/compareStage.js) draws and [compare.js](../src/compare.js) is the page.
+
+- All models are in metres. Land models are enlarged on their stands, which is taken back. A ship whose published size is more than 1 % off its model, because it borrows that of a sister or of its type, is drawn out to the published length and, over 3 %, beam. Submarines keep the beam of the model, lengths between the perpendiculars and estimated sizes change nothing.
+- The camera has no perspective, so the ruler holds everywhere in the picture. One square of the grid is 1, 10 or 100 m. The orange figures are 1.75 m tall.
+- The table gives published measures first and marks all others as estimated. Where the model differs by more than 5 %, its own measure stands beside it: tanks with their gun and aerials, airships with their fins. Heights of ships are always those of the model, from the water up. Tiger II, IS-2, Char B1 bis, Type 97 and FCM 36 have no published size.
+- Models of spacecraft are about one unit in size. `craftScale` holds the metres of a unit, the published measure behind it and the source. Without a source yet, and marked so: Luna 2, 3, 10, 16 and 17, Mercury, Chang’e 3 to 6, Vikram, Nova-C, the small lander, Lunokhod and Yutu. The catalogue of NASA (nssdc.gsfc.nasa.gov) no longer shows its pages on the Soviet, Chinese and other foreign ones. A new craft needs a row there.
+- Nothing moves by itself. A picture is drawn only when something changes, the shadows once for each model, and phones get the lighter aircraft.
+
 ## Contents and limits
 
 - 4,130 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
