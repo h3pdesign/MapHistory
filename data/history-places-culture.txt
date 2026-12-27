@@ -23,6 +23,7 @@ Naumburg 11.8039 51.1547 Naumburg
 Ornans 6.143 47.106 Ornans
 Pistoia 10.9143 43.9355 Pistoia
 Pressburg 17.107 48.144 Pressburg · Bratislava
+Rallinge 16.74 58.743 Rällinge · Södermanland
 Reggio 10.63 44.698 Reggio Emilia
 Riace 16.52 38.38 Riace
 Samothrace 25.53 40.5 Samothrace~Samothrake

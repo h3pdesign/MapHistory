@@ -1,6 +1,6 @@
 import {createElement,ArrowRight,RotateCcw,X} from 'lucide'
 import {links} from '../links.js'
-import {credit,forms,layers,parts} from './anatomy.js'
+import {closed,credit,forms,layers,parts} from './anatomy.js'
 import {filling} from './filling.js'
 import {button,make,of,plain,t} from './parts.js'
 import {stand} from './stand.js'
@@ -20,7 +20,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
   const host=make('div','bioStage'),card=make('div','bioCard'),list=make('div','bioParts'),keys=make('div','bioLayers'),wait=make('p','bioWait',t('The body is being opened …','Der Körper wird geöffnet …'))
   host.append(wait);card.setAttribute('role','status')
   const on=new Set(shown);let part=parts.some(p=>p.id===chosen)?chosen:'',stage,ended=false
-  const manly=()=>part==='outer' // Seen only on the closed skin of the man.
+  const outside=()=>closed[part] // The body on whose closed skin alone the part is seen.
   const fits=layer=>forms.find(f=>f.layer===layer)?.id||form,say=()=>choose(part,[...on],form)
   const rows=new Map
   const groups=layers.map(layer=>{
@@ -45,9 +45,9 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
   function turnTo(id){
     if(id===form)return
     form=id
-    const {layer}=forms.find(f=>f.id===id),was=other[layer],back=manly()
+    const {layer}=forms.find(f=>f.id===id),was=other[layer],back=outside()
     if(on.delete(was))on.add(layer)
-    if(parts.find(p=>p.id===part)?.layer===was||manly())part=''
+    if(parts.find(p=>p.id===part)?.layer===was||outside())part=''
     paint();say();stage?.shape(form);stage?.choose(part,back).then(()=>stage?.show([...on]))
   }
   // The whole figure from outside, its skin closed. A second press brings back the layers from before.
@@ -74,11 +74,11 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     part=id
     const own=parts.find(p=>p.id===id)
     if(own){on.add(own.layer);on.delete(other[own.layer]);form=fits(own.layer)}
-    if(manly()){if(!whole())before=[...on];on.clear();on.add('skin');form='man'}
+    if(outside()){if(!whole())before=[...on];on.clear();on.add('skin');form=outside()}
     paint()
     if(id)rows.get(id).closest('details').open=true
     say();stage?.shape(form)
-    own&&(manly()||stage?.layers.has(other[own.layer]))&&await stage.show([...on])
+    own&&(outside()||stage?.layers.has(other[own.layer]))&&await stage.show([...on])
     await stage?.choose(id,fly)
   }
   const turn=button('icon',()=>stage?.view(24),createElement(RotateCcw));turn.title=t('Back to the first view','Zurück zur ersten Ansicht');turn.setAttribute('aria-label',turn.title)

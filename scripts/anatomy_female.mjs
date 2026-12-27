@@ -25,6 +25,13 @@ const outer=(x,y,z)=>{
   const a=abs(x),bag=join(ball(a,y,z,[1.2,-7.7,10],[1.65,2.5,1.75]),ball(x,y,z,[0,-5.2,9.6],[2,1.6,1.5]),1.2)+.03*sin(y*5+sin(x*3))*max(0,min(1,-5.5-y))
   return max(join(join(hang(x,y,z),bag,.35),z-skinAt(y)+.13,1.1),Math.hypot(x/4.3,(y+6.4)/5.4)*4.5-4.5,skinAt(y)-1.2-z)
 }
-const shape=(near,box,step)=>{const g=carve(near,{box,step});return [g.attributes.position.array.map((v,i)=>(v*.01+at[i%3])*1000),new Uint32Array(g.index.array)]}
-export const female={womb:()=>shape(womb,[[-7.4,-1.2,-1.4],[7.4,8.4,6.6]],.075),ovaries:()=>shape(ovary,[[-6.4,3.4,.1],[6.4,5.8,2.3]],.07),vagina:()=>shape(vagina,[[-2.1,-7.4,-1.6],[2.1,2.6,5.4]],.06),clitoris:()=>shape(clitoris,[[-4.6,-6.6,.4],[4.6,-1.4,9.7]],.06)}
+// Long hair around the measured head, parted in the middle, down to the shoulder blades. It leaves the face free.
+const crown=[0,1.55,.093],fall=rod([[0,0,-3,8.6],[0,-6,-5.2,8.3],[0,-11,-6.6,8],[0,-17,-10.4,8.2],[0,-24,-13.2,7.8],[0,-30,-13.6,5.6]],{flat:.34,steps:6}),lock=rod([[6.6,3,1.5,2.6],[7.9,-3,-.5,2.3],[7.6,-9,-2.4,2.3],[8.2,-15,-6.2,2.2],[7.4,-23,-11.6,2.1],[6,-29,-13,1.4]],{steps:7})
+const longhair=(x,y,z)=>{
+  const a=abs(x),turn=Math.atan2(x,-z),d=join(join(ball(x,y,z,[0,.1,-.3],[8.9,10.5,10.9]),fall(x,y,z),2),lock(a,y,z),1.5)
+  const strand=.14*sin(turn*26+sin(y*.3)*1.2)+.06*sin(turn*47+y*.3),part=.55*Math.exp(-((x/.45)**2))*(y>4&&z>-5?1:0)
+  return max(d+strand+part,-ball(x,y,z,[0,-4.2,12.4],[6.7,10,9.2]))
+}
+const shape=(near,box,step,at0=at)=>{const g=carve(near,{box,step});return [g.attributes.position.array.map((v,i)=>(v*.01+at0[i%3])*1000),new Uint32Array(g.index.array)]}
+export const female={longhair:()=>shape(longhair,[[-11.5,-38,-22],[11.5,11.4,12]],.3,crown),womb:()=>shape(womb,[[-7.4,-1.2,-1.4],[7.4,8.4,6.6]],.075),ovaries:()=>shape(ovary,[[-6.4,3.4,.1],[6.4,5.8,2.3]],.07),vagina:()=>shape(vagina,[[-2.1,-7.4,-1.6],[2.1,2.6,5.4]],.06),clitoris:()=>shape(clitoris,[[-4.6,-6.6,.4],[4.6,-1.4,9.7]],.06)}
 export const male={outer:()=>shape(outer,[[-4.6,-12.4,5],[4.6,-.6,13.8]],.08),penis:()=>shape(penis,[[-4.5,-13,0],[4.5,-2,13.6]],.07)}
