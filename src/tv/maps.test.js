@@ -130,7 +130,7 @@ test('the Apple TV bundle of the engines draws and moves every machine of the we
   const missing=new Set(),swift=readFileSync(new URL('../../TV/EngineDrawing.swift',import.meta.url),'utf8')
   for(const {id,load} of list){
     const {machine}=await load(),rows=JSON.parse(engines.engine(JSON.stringify({id,german:true})))
-    assert.ok(rows.length>150,id)
+    assert.ok(rows.length>90,id)
     for(const [,tag,attributes] of rows){
       if(tag!=='stop'&&!swift.includes('"'+tag+'"'))missing.add(id+' '+tag)
       for(const name of Object.keys(attributes))if(!/^(data-(?!part)|xmlns|viewBox|pointer-events|patternUnits|role|font-family|aria-)/.test(name))if(!swift.includes('"'+name+'"'))missing.add(id+' '+name)

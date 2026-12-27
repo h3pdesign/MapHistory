@@ -8,7 +8,14 @@ import {strokeOf} from './fourStroke.js'
 import {engines} from './list.js'
 import * as bessemer from './bessemer.js'
 import * as dynamo from './dynamo.js'
+import {error,period} from './clock.js'
+import {cutRope,machine as elevatorMachine} from './elevator.js'
+import {machine as hammerMachine} from './hammer.js'
+import {cycle} from './jet.js'
+import {machine as motorMachine,pull,slipFor} from './motor.js'
+import {cocks,needed,pistonAt} from './newcomen.js'
 import * as rocket from './rocket.js'
+import {eyeAt,fed,shuttleAt} from './sewing.js'
 import * as turbine from './turbine.js'
 
 const turns=Array.from({length:720},(_,i)=>i*Math.PI/360),apart=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])
@@ -142,6 +149,51 @@ test('the pressure falls step by step along the turbine, and more lamps open the
   })
   assert.ok(falls.every((p,i)=>!i||p<=falls[i-1])&&falls[0]===5&&Math.abs(falls[100]-1)<1e-9)
   assert.ok(open[0].open<open[1].open&&open[0].speed>open[1].speed&&open[1].speed>17000)
+})
+test('a longer pendulum makes the clock slow, a shorter one fast',()=>{
+  assert.ok(Math.abs(period(243)-1)<.01&&Math.abs(error(243))<5&&error(300)<-60&&error(200)>60)
+})
+test('Newcomen’s engine never opens steam and cold water together, and the air is strong enough for its pit',()=>{
+  for(const turn of turns){
+    const f=turn/(2*Math.PI),{steam,injection}=cocks(f)
+    assert.ok(!(steam&&injection)&&pistonAt(f)>=0&&pistonAt(f)<=1)
+  }
+  assert.ok(needed(46.6)>.4&&needed(60)<.9)
+})
+test('the steam hammer hits harder the higher it is lifted, and the iron gets thinner',()=>{
+  const engine=hammerMachine.create(),s=engine.state
+  s.force=100;s.thick=.7
+  engine.turnTo(6);engine.turnTo(1)
+  const thick=s.thick
+  assert.ok(thick<.7&&Math.abs(s.hit-Math.sqrt(2*9.810*1.200))<1e-9)
+  s.force=5
+  engine.turnTo(6);engine.turnTo(1)
+  assert.ok(thick-s.thick<(.7-thick)/5)
+})
+test('the needle of the sewing machine is out of the cloth when the cloth moves, and below it when the shuttle comes',()=>{
+  for(const turn of turns){
+    const f=turn/(2*Math.PI)
+    if(fed(f)>0&&fed(f)<1&&fed(f)!==.5)assert.ok(eyeAt(f)+16<0,String(f))
+  }
+  assert.ok(eyeAt(.52)>9&&shuttleAt(.52)===0&&shuttleAt(.76)===1)
+})
+test('the safety elevator falls only a few centimetres when its rope is cut, and runs on with a new one',()=>{
+  const engine=elevatorMachine.create(),s=engine.state
+  engine.turnTo(2)
+  const height=s.height
+  cutRope(s);engine.run(3)
+  assert.ok(s.fell>.01&&s.fell<.15&&s.open===1&&height>1,String(s.fell))
+  cutRope(s);engine.run(5)
+  assert.ok(!s.open&&!s.rejoin&&s.height>height)
+})
+test('the induction motor lags more under load and stalls when it is too much',()=>{
+  assert.ok(Math.abs(pull(slipFor(1))-1)<1e-9&&slipFor(.5)<slipFor(1)&&slipFor(2)===null)
+  const [light,heavy]=[50,200].map(load=>{const engine=motorMachine.create();engine.state.load=load;for(let i=0;i<60;i++)engine.run(.1);return engine.state.slip})
+  assert.ok(light<.04&&heavy===1)
+})
+test('the jet engine gives 850 pounds of thrust at full speed and far less at part of it',()=>{
+  const full=cycle(1),half=cycle(.5)
+  assert.ok(Math.abs(full.thrust-3.781)<.01&&full.ratio>3&&full.ratio<4&&half.thrust<full.thrust/6&&full.exit<full.before)
 })
 test('every part of the texts is in its drawing, and each tour names only such parts',async()=>{
   const machines=await Promise.all(engines.map(async({load})=>(await load()).machine))

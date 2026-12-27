@@ -13,6 +13,8 @@ import './unbuiltClasses.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
+import {dice} from './soundTools.js'
+import {battery,poundsOf} from './shipCannon.js'
 import {flagLocker,flagOf,streaming} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
 import {voyageModel} from './voyageModels.js'
@@ -164,12 +166,12 @@ function plateTexture(text,sub){
   return texture
 }
 /** Guns that point where they stand: those of one side fire from the bow aft, with those over the bow. */
-function broadsides(guns){
+function broadsides(guns,year){
   if(!guns?.length)return null
-  const xs=guns.map(g=>g.home[0]),first=Math.max(...xs),rate=Math.min(.05,1.5/(first-Math.min(...xs)||1))
-  return {black:true,rest:4.6,order(side,shot){
+  const xs=guns.map(g=>g.home[0]),first=Math.max(...xs),long=year<1650?2.3:year<1760?1.8:1.4,rate=Math.min(.033*long,long/(first-Math.min(...xs)||1)) // crews became quicker
+  return {black:true,rest:3.1+long,order(side,shot){
     shot.set(0,side,first,rate)
-    return guns.filter(g=>g.way[2]*side>=0||g.way[0]>.5).map(g=>({at:g.at,way:g.way,cal:g.cal,after:delayOf(g.home,shot)}))
+    return guns.filter(g=>g.way[2]*side>=0||g.way[0]>.5).map(g=>({at:g.at,way:g.way,cal:g.cal,height:g.home[1],after:delayOf(g.home,shot)}))
   }}
 }
 /** Guns that are trained first: the heavy ones fire, then the lighter ones. */
@@ -208,7 +210,7 @@ export function modelOfSpec(spec,{scene,light,title,year}){
       const ensign=cellOf(spec.flag),jack=cellOf(spec.jack)??(isOaredModel(spec.kind)?ensign:undefined)
       flags.begin();if(ensign!==undefined&&v.flags.ensign)flags.add(v.flags.ensign,v.flags.size,ensign,1);if(jack!==undefined&&v.flags.jack)flags.add(v.flags.jack,v.flags.size*.6,jack,3);flags.end()
     }
-    return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,triangles:v.mesh.index.count/3,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns),water:v.water,lifted:uniforms.uFinds,
+    return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,triangles:v.mesh.index.count/3,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns,year),oared:v.oars,water:v.water,lifted:uniforms.uFinds,
       // The bare hull as the wreck kept it, lifted out of the water so that its bottom is seen
       finds:finds&&{text:finds.text,keys:[1,.5,0].map(v=>finds.parts.includes(v)),show(on){uniforms.uFinds.value=+on;v.mesh.setDrawRange(0,on?finds.end:Infinity);mesh.position.y=on?finds.lift:0;if(lines)lines.visible=!on}},update(){},dispose(){flags?.dispose();v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
@@ -225,14 +227,14 @@ export function modelOfSpec(spec,{scene,light,title,year}){
   }flags.end()
   const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),out=!steel&&!p.oars?.2:steel?.03:.08
   const box=new T.Box3(new T.Vector3(-p.length*.54,-2,-p.beam*.6),new T.Vector3(p.length*(.5+out)+(p.ahead||0),Math.max(masts,p.length*.12)*1.03,p.beam*.6))
-  return {length:p.length,beam:p.beam,keel:p.keel,ashore:p.ashore,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],shot:shot.value,guns:steel?turrets(steelGuns(spec.kind),train):broadsides(yard.guns(isOared(spec.kind)?spec.kind:formOf(ship),2)),update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
+  return {length:p.length,beam:p.beam,keel:p.keel,ashore:p.ashore,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],shot:shot.value,guns:steel?turrets(steelGuns(spec.kind),train):broadsides(yard.guns(isOared(spec.kind)?spec.kind:formOf(ship),2),year),oared:!!p.oars,update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
 }
 /**
  * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form}, {model:'fine',kind} or {model:'battle',kind,look,hull,nation,flag,jack,own}, where own are
  * the measurements of a single ship for ownKind in shipModel.js. Gives back
  * {canvas,resize,view(angle,height,zoom),dispose}. weapons are ids of src/land/ordnance.js that lie in front of the stand. still renders single pictures only, for scripts/ship-pictures.mjs.
  */
-export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1800,named=false,weapons=[]}={}){
+export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1800,named=false,weapons=[],arms={}}={}){
   const calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(pointer:coarse)').matches||innerWidth<700
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:still}),canvas=renderer.domElement
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;renderer.setClearColor(0,0)
@@ -310,10 +312,13 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     u.uFlash.value=level;if(at)u.uFlashAt.value.set(at[0],at[2],Math.max(B*.4,L*.05))
     fire.flush()
   }
-  // Many guns at once are heard as a few that are louder.
+  // On a ship under sail every gun is heard, by its weight and from its place on her side. Her heaviest guns stand lowest.
+  const deck=ship.guns?.black&&!(warships[spec.kind]&&spec.model==='battle')?battery({...arms,count:arms.count||fire&&2*ship.guns.order(1,new T.Vector4()).length,year,oared:ship.oared}):null,tune=.9+.2*dice(title+year)() // no two foundries and hulls sound alike
   function sounds(list){
+    if(deck)return list.sort((a,b)=>ship.oared?b.cal-a.cal:a.height-b.height).forEach((g,i,{length:n})=>{const pan=(camera.position.z<0?-1:1)*g.at[0]/L*1.5;gunSound.play({gun:deck((i+.5)/n),tune,pan,delay:g.after,loud:1.8/n**.36})})
+    // Many guns at once are heard as a few that are louder.
     const step=Math.max(1,Math.ceil(list.length/16))
-    list.sort((a,b)=>a.after-b.after).forEach((g,i)=>{if(i%step===0)gunSound.play({cal:g.cal,black,delay:g.after,loud:.75/Math.sqrt(Math.min(6,list.length/3+1))})})
+    list.sort((a,b)=>a.after-b.after).forEach((g,i)=>{if(i%step===0)gunSound.play({cal:g.cal,gun:ship.guns.black?{pounds:poundsOf(g.cal),make:'long',lock:'cap'}:undefined,black,delay:g.after,loud:.75/Math.sqrt(Math.min(6,list.length/3+1))})})
   }
   const ease=k=>{k=clamp(k,0,1);return k*k*(3-2*k)},busy=()=>!!salvo&&(fire.busy(time)||!!ship.guns.train&&!salvo.done||!salvo.fired||ship.shot?.x<5)
   function draw(){

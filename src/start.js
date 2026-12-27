@@ -235,7 +235,7 @@ export function createStart(go){
       <ol>${castles3d.slice(0,3).map(c=>`<li><a href="${c.link}"><img src="${c.picture}" alt="" loading="lazy"><strong>${t(...c.name)}</strong><small>${spanText(c.years)}</small><span>${t(...c.about)}</span></a></li>`).join('')}</ol></section>`
     const engine=id=>links.history+'?specials='+id
     const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}
-        <p>${t('Seven machines that changed the world, cut open and running, from Watt to Diesel.','Sieben Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung, von Watt bis Diesel.')}</p></div></div>
+        <p>${t('Engines, tools and works that changed the world, cut open and running. Play with each, or take a tour.','Motoren, Werkzeuge und Technik, die die Welt veränderten, aufgeschnitten und in Bewegung. Zum Ausprobieren oder mit Rundgang.')}</p></div></div>
       <ol>${machines.map(({id,year,picture,kind})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...kind)}</strong><small>${year}</small></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
