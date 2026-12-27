@@ -1,6 +1,6 @@
 // Tanks of the World Wars and guns with their facts. Texts are [English, German]. Models: tanks.js, moreTanks.js, cannons.js, guns.js, greatGuns.js.
 // size: length, width and height in metres. since: year of the first action or of the version shown.
-const tank=(id,c,name,since,war,facts,text,links={})=>({id,k:'tank',c,n:Array.isArray(name)?name:[name,name],y:since,a:war===1?'1':'2',facts,text,see:[id,...war===1?['tanks1']:[]],...links})
+export const tank=(id,c,name,since,war,facts,text,links={})=>({id,k:'tank',c,n:Array.isArray(name)?name:[name,name],y:since,a:war===1?'1':'2',facts,text,see:[id,...war===1?['tanks1']:[]],...links})
 export const tanks=[
   tank('mark1','britain',['Mark I (male)','Mark I (Male)'],1916,1,{role:['Heavy tank','Schwerer Kampfwagen'],size:[9.9,4.19,2.44],t:28,crew:8,guns:['two 6-pounder guns (57 mm), 3 machine guns','zwei 6-Pfünder (57 mm), 3 MG'],armour:'6–12',kmh:6,hp:105,built:150},
     ['The first tank to fight. It went into action on the Somme in September 1916. The wheels at the back helped to steer and were soon given up. Males carried guns, females only machine guns.','Der erste Panzer im Gefecht. Er kam im September 1916 an der Somme zum Einsatz. Die Räder am Heck halfen beim Lenken und entfielen bald. „Male“ trugen Kanonen, „Female“ nur Maschinengewehre.'],{events:['1916 Battle of the Somme']}),
