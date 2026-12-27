@@ -5,9 +5,10 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {firing,runBack} from './firing.js'
 import {gunSound} from './gunSound.js'
 import {seaLight} from './seaLight.js'
+import {beside} from './beside.js'
 import {archery,poseAt} from './land/archery.js'
 
-const rad=Math.PI/180
+const rad=Math.PI/180,corners=({min,max})=>[min.x,max.x].flatMap(x=>[min.z,max.z].map(z=>[x,min.y,z]))
 /** The plate on the stand, in brass. */
 function plate(title,sub){
   const canvas=Object.assign(document.createElement('canvas'),{width:1024,height:200}),c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1024,200)
@@ -154,9 +155,9 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
 /**
  * Shows a model on a stand that can be turned. plane comes from buildPlane of src/planeModel.js, or is another {group,props,length,span,belly,box,dispose}
  * with its nose towards +x. A model with footed stands on the base with a floor of earth, others are held by a rod. still draws single pictures, for scripts/plane-pictures.mjs.
- * year tells which powder its guns burn, arms how fast they fire (motorOf of src/motors.js). Gives back {canvas,view(angle,height,zoom),above(),armed,fire(),dispose}.
+ * weapons are ids of src/land/ordnance.js that lie in front of the stand. year tells which powder its guns burn, arms how fast they fire (motorOf of src/motors.js). Gives back {canvas,view(angle,height,zoom),above(),armed,fire(),dispose}.
  */
-export function planeStage(host,plane,{title='',sub='',label='',still=false,year=1940,arms}={}){
+export function planeStage(host,plane,{title='',sub='',label='',still=false,year=1940,arms,weapons=[]}={}){
   const calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:still}),canvas=renderer.domElement
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
@@ -174,6 +175,9 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   if(footed){const earth=own(ground(plane.earth));part(new RoundedBoxGeometry(long*.965,soil*2,deep*.965-size*.012,3,soil*.4),own(new T.MeshStandardMaterial({map:earth,bumpMap:earth,bumpScale:2,roughness:1})),0,floor,0)}
   else part(new T.CylinderGeometry(size*.0065,size*.0085,plane.belly-floor+.25,20),brass,0,(plane.belly+floor)/2+.1,0),part(new T.CylinderGeometry(size*.024,size*.028,size*.008,32),brass,0,floor+size*.004,0)
   if(title){const w=Math.min(long*.62,high*4.2),map=own(plate(title,sub)),sheet=new T.Mesh(own(new T.PlaneGeometry(w,w*200/1024)),own(new T.MeshStandardMaterial({map,metalness:.35,roughness:.4})));sheet.scale.setScalar(Math.min(1,high*.8/(w*200/1024)));sheet.position.set(0,floor-high*.5,deep/2+.01);stand.add(sheet)}
+  // To the left of the name plate, away from the buttons, for an aircraft below its nose
+  const load=weapons.length?beside(weapons,size,footed?[-long*.16,floor-high*1.31,deep*.565+size*.04]:[long*.6,floor-high*1.31,-deep*.3],{left:footed,unit:plane.scale}):null
+  if(load)stand.add(load.group),load.box.translate(stand.position)
   const shade=new T.Mesh(own(new T.PlaneGeometry(size*3,size*3).rotateX(-Math.PI/2)),own(new T.ShadowMaterial({opacity:.16})));shade.position.y=floor-high*1.31;shade.receiveShadow=true;stand.add(shade)
   const sun=new T.DirectionalLight('#fff2dc',2.6);sun.position.set(size*.5,size*1.1,size*.65);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=5
   Object.assign(sun.shadow.camera,{left:-size*.72,right:size*.72,top:size*.72,bottom:-size*.72,near:1,far:size*3});scene.add(sun,new T.HemisphereLight('#dbe9f4','#6b5d49',.55))
@@ -186,7 +190,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),up=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.95,k=v*camera.aspect
     let far=size*.3
     const {min,max}=plane.box,low=floor-high*1.3
-    for(const p of footed?[-1,1].flatMap(x=>[-1,1].flatMap(z=>[[mid.x+x*long*.53,low,mid.z+z*deep*.56],[x<0?min.x:max.x,max.y*.8,z<0?min.z:max.z],[mid.x,max.y,mid.z+z*reach.z/2]])):[[min.x,0,0],[max.x,0,0],[plane.tip||0,.5,min.z],[plane.tip||0,.5,max.z],[min.x,max.y,0],...[-1,1].flatMap(x=>[-1,1].map(z=>[x*long*.53,low,z*deep*.56]))]){const q=new T.Vector3(...p).sub(centre),d=q.dot(dir);far=Math.max(far,Math.abs(q.dot(right))/k+d,Math.abs(q.dot(up))/v+d)}
+    for(const p of footed?[-1,1].flatMap(x=>[-1,1].flatMap(z=>[[mid.x+x*long*.53,low,mid.z+z*deep*.56],[x<0?min.x:max.x,max.y*.8,z<0?min.z:max.z],[mid.x,max.y,mid.z+z*reach.z/2]])):[[min.x,0,0],[max.x,0,0],[plane.tip||0,.5,min.z],[plane.tip||0,.5,max.z],[min.x,max.y,0],...[-1,1].flatMap(x=>[-1,1].map(z=>[x*long*.53,low,z*deep*.56]))].concat(load?corners(load.box):[])){const q=new T.Vector3(...p).sub(centre),d=q.dot(dir);far=Math.max(far,Math.abs(q.dot(right))/k+d,Math.abs(q.dot(up))/v+d)}
     camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.update();if(still)draw()
   }
   const draw=()=>renderer.render(scene,camera)
@@ -215,7 +219,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
-    canvas,view,armed:!!guns,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
+    canvas,view,times:load?.times,armed:!!guns,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
     /** Lets the propellers run fast while the engine is heard. */
     drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */
@@ -225,6 +229,6 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
       stand.visible=false;plane.group.rotation.z=0;scene.updateMatrixWorld()
       const flat=new T.OrthographicCamera(-size*.52,size*.52,size*.52,-size*.52,1,size*6);flat.position.set(0,size*3,0);flat.up.set(1,0,0);flat.lookAt(0,0,0);renderer.render(scene,flat);stand.visible=true
     },
-    dispose(){cancelAnimationFrame(frame);watch.disconnect();sight.disconnect();controls.dispose();guns?.dispose();gunSound.hush();plane.dispose();for(const t of owned)t.dispose();sun.shadow.map?.dispose();light.dispose();room.dispose?.();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
+    dispose(){cancelAnimationFrame(frame);watch.disconnect();sight.disconnect();controls.dispose();guns?.dispose();gunSound.hush();load?.dispose();plane.dispose();for(const t of owned)t.dispose();sun.shadow.map?.dispose();light.dispose();room.dispose?.();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
   }
 }
