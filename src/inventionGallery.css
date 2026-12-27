@@ -1,7 +1,7 @@
 #atlas .inventionGallery[open]{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
 #atlas .inventionGallery [hidden]{display:none}
 #atlas .inventionGallery>header{flex:none;z-index:auto;gap:10px;height:auto;padding:10px 18px!important;border:0}
-#atlas .galleryWall .hall{padding:0;border:0;content-visibility:auto;contain-intrinsic-size:auto 1400px}
+#atlas .galleryWall .hall{padding:0;border:0}
 .inventionGallery>header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .inventionGallery>header>span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #atlas .inventionGallery [data-all]{padding:0 12px 0 9px;gap:7px;background:var(--tint);color:var(--accent)}
@@ -30,7 +30,8 @@
 .framed.screen{padding:0;border:9px solid #14181a;border-radius:5px}
 :is(.framed,.atWork)>i{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#17443b;box-shadow:0 2px 6px #0008}
 :is(.framed,.atWork)>i svg{width:16px;height:16px;fill:currentColor}
-.turns .exhibitThing{width:auto;max-width:min(330px,100%);height:auto;object-fit:contain;margin-bottom:-4px}
+.hall .hallFloor .turns{width:min(314px,100%)}
+.turns .exhibitThing{width:100%;height:auto;object-fit:contain;margin-bottom:-4px}
 .turns .exhibitLabel small:last-child{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;color:#17614f;font-weight:600}
 .turns .exhibitLabel small svg{width:14px;height:14px}
 /* The cabinet: a chest with a drawer for each period, a brass holder on each front. */
@@ -118,7 +119,8 @@
   .galleryWall :is(.hallWall,.hallFloor){padding-inline:10px}
   .galleryWall .hallWall{gap:26px 12px}
   .galleryWall .hallWall .exhibit{width:calc(50% - 6px)}
-  .turns .exhibitThing{max-width:100%}
+  .galleryWall .hallFloor{--row:310px}
+  .hall .hallFloor .turns{width:50%}
   .cabinet{margin-inline:10px;padding:8px}
   .cabinet details>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px 8px}
   .inventionGallery footer{padding-inline:12px}

@@ -181,7 +181,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
         about:()=>p[6]+'–'+p[7]+' · '+t(...data.groups[p[1]].slice(1)),
         src:data.pictures[p[0]]&&'./art/people/'+p[0]+'.webp',
         words:normalize([...p.slice(4,10),...data.works.filter(w=>w[9].includes(i)).flatMap(w=>w.slice(7,9)),...p[10].flatMap(([at])=>data.places[at].slice(2))].join(' '))}))
-      return {data,rooms:data.groups.map(([wall,...title],i)=>({id:String(i),number:i+1,title,wall:'#'+[1,3,5].map(i=>Math.round(parseInt(wall.slice(i,i+2),16)*.6+14).toString(16)).join(''),dates:false})),periods:[],items:list.sort((a,b)=>a.subject-b.subject)}
+      return {data,rooms:data.groups.map(([wall,...title],i)=>({id:String(i),number:i+1,title,wall:'#'+[1,3,5].map(i=>Math.round(parseInt(wall.slice(i,i+2),16)*.6+16).toString(16)).join(''),dates:false})),periods:[],items:list.sort((a,b)=>a.subject-b.subject)}
     },
     async fairs(){
       const known=new Map(rows.map(row=>[row[0]+row[9],row]))
