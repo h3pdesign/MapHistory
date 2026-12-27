@@ -21,7 +21,7 @@ The halls stand in `src/shipHalls.js`. A hall takes its models by kind and first
 
 ## Aircraft and airships
 
-`#ships?part=planes` shows 160 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
+`#ships?part=planes` shows 160 aircraft, `#ships?part=airships` 46 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
 
 - Texts, figures and sources are those of [early aviation](aviation.md), the [bombing of Germany](historical-maps.md#bombing-of-germany) and the [Zeppelins](zeppelins.md).
 - The 16 aircraft of the sea battles have theirs in [navalPlaneData.js](../src/navalPlaneData.js), mostly after History of War. Figures of the Avenger's speed and range were not found there and are left out, as are some of the early Zero. Her size stands on the poster below.

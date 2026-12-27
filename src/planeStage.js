@@ -238,7 +238,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
-    canvas,view,parts,times:load?.times,armed:!!guns,engine:!!plane.cycle,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
+    canvas,view,parts,inside:plane.inside&&{async show(on){await plane.inside.show(on);parts.renew()}},times:load?.times,armed:!!guns,engine:!!plane.cycle,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
     /** Lets the propellers run fast while the engine is heard. */
     drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */

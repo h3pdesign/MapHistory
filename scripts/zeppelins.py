@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds from data/zeppelins.txt: public/zeppelins/zeppelins.json for the section #zeppelins and the routes of the history
 globe in data/campaigns/zeppelins.txt. Builds public/zeppelins/map.json from data/zeppelin-places.txt. Afterwards run campaigns.py and
-history.py. The pictures in public/zeppelins/photos are cut by hand from the sources that docs/zeppelins.md names."""
+history.py. The list of every Zeppelin comes from data/zeppelin-fleet.txt. The pictures in public/zeppelins/photos are cut by hand from the sources that docs/zeppelins.md names."""
 import json
 import re
 from pathlib import Path
@@ -18,7 +18,8 @@ def read():
             picture=lambda s:{} if s=='-' else {'pic':[s.split(' ',1)[0],s.split(' ',1)[1]]}
             if kind=='=':
                 key,no,group,en,de,first,end,length,wide,gas,engines,motoren,speed,crew,leute,pic,source,url=rest
-                item={'id':key,'no':no,'g':group,'n':[en,de],'a':first,'z':end,'size':[float(length),float(wide),int(gas)],'engines':[engines,motoren],'v':int(speed),'people':[crew,leute],**picture(pic),'src':[source,url],'life':[]}
+                group,*land=group.split()
+                item={'id':key,'no':no,'g':group,**({'c':land[0]} if land else {}),'n':[en,de],'a':first,'z':end,'size':[float(length),float(wide),int(gas)],'engines':[engines,motoren],'v':int(speed),'people':[crew,leute],**picture(pic),'src':[source,url],'life':[]}
                 ships.append(item)
             elif kind=='>':
                 key,ship,en,de,years,km,pic,source,url=rest
@@ -48,6 +49,14 @@ def read():
             else: raise ValueError('unknown line')
         except Exception as error: raise SystemExit(f'{FROM}, line {number}: {error!r}')
     return ships,flights,people
+
+def fleet():
+    rows=[]
+    for number,line in enumerate((ROOT/'data/zeppelin-fleet.txt').read_text().splitlines(),1):
+        if not line or line[0]=='#': continue
+        row=line.split('|'); assert len(row)==7 and all(row[i] for i in (0,1,2,3,5,6)) and row[2][:4]<=row[3][:4],f'data/zeppelin-fleet.txt, line {number}'
+        rows.append([int(row[0]),*row[1:]])
+    return rows
 
 # The campaigns of the history globe: id, view, names, flights. Those marked "again" are shown in the view of all maps by the First
 # World War or by the expedition of the same flight.
@@ -119,6 +128,6 @@ if __name__=='__main__':
     folder=ROOT/'public/zeppelins'; folder.mkdir(exist_ok=True)
     for item in [*ships,*flights,*people]:
         if 'pic' in item: assert (folder/'photos'/(item['pic'][0]+'.webp')).exists(),item['pic'][0]
-    (folder/'zeppelins.json').write_text(json.dumps({'ships':ships,'flights':flights,'people':people},ensure_ascii=False,separators=(',',':')))
+    (folder/'zeppelins.json').write_text(json.dumps({'ships':ships,'fleet':fleet(),'flights':flights,'people':people},ensure_ascii=False,separators=(',',':')))
     routes(flights)
     print(len(ships),'airships,',len(flights),'flights,',len(people),'people,',places(),'places')

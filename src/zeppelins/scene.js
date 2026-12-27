@@ -12,7 +12,7 @@ import {above,read,soften,unwound} from '../steady.js'
 // The flyovers: an airship, drawn many times too large, follows its way over the relief of the Earth. Space moves with
 // the point in the middle of the view, see src/zeppelins/ground.js. Paths and ship hang in a group that carries the whole globe.
 const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,LONG=.36
-export const colours={early:'#ffd24a',airline:'#7fd6a4',war:'#ff7f6b',ocean:'#8cc8ff',today:'#d9b8ff'}
+export const colours={early:'#ffd24a',airline:'#7fd6a4',war:'#ff7f6b',ocean:'#8cc8ff',others:'#f2b8d8',today:'#d9b8ff'}
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a))
 
 // The Apple TV app has a renderer, a ground and ships of its own, see src/tv/zeppelins.js.

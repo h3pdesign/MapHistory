@@ -50,8 +50,8 @@ for(const {land} of planeModels)land.sure=sureOf(land.look)
 /** What the pages of aircraft outside the register need for the mark of certainty.js. */
 export const planeSure=id=>{const {sure,look}=planeModels.find(p=>p.id==='air-'+id).land;return ['model',sure,look]}
 /** The airships of public/zeppelins/zeppelins.json. */
-export const airshipModels=({ships:list,flights})=>list.map(s=>({id:'air-'+s.id,n:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),c:'germany',k:'airship',y:+s.a.slice(0,4),z:+(s.z||'').slice(0,4)||undefined,a:s.g==='war'?'ž1':'ž',s:true,l:s.size[0],type:s.t,picture:`./zeppelins/ships/${s.id}.webp`,
-  land:{air:true,facts:{length:s.size[0],wide:s.size[1],gas:s.size[2],engine:s.engines,speed:s.v,aboard:s.people},text:s.p,sources:named([s.src]),look:german(ships,'germany',+s.a.slice(0,4)),
+export const airshipModels=({ships:list,flights})=>list.map(s=>({id:'air-'+s.id,n:s.n[0]===s.no||s.n[0].endsWith(s.no)?s.n:s.n.map(n=>`${n} (${s.no})`),c:s.c||'germany',k:'airship',y:+s.a.slice(0,4),z:+(s.z||'').slice(0,4)||undefined,a:s.g==='war'?'ž1':'ž',s:true,l:s.size[0],type:s.t,picture:`./zeppelins/ships/${s.id}.webp`,
+  land:{air:true,facts:{length:s.size[0],wide:s.size[1],gas:s.size[2],engine:s.engines,speed:s.v,aboard:s.people},text:s.p,sources:named([s.src]),look:german(ships,s.c||'germany',+s.a.slice(0,4)),
     links:[...flights.filter(f=>f.ship===s.id).map(f=>[f.n,'#zeppelins?flight='+f.id]),[['Life story','Lebenslauf'],'#zeppelins?ship='+s.id]]}}))
 
 /** The facts as rows of a name and a text. t picks the language, number writes a number in it. */

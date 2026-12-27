@@ -29,3 +29,9 @@ ZpLakehurst -74.326 40.03 Lakehurst
 ZpOlympia 13.24 52.515 Berlin, Olympic Stadium~Berlin, Olympiastadion
 ZpNorthSea 2.4 52.4 North Sea off Lowestoft~Nordsee vor Lowestoft
 ZpMuseum 9.4793 47.6503 Friedrichshafen, harbour~Friedrichshafen, Hafen
+ZpMineola -73.61 40.74 Mineola
+ZpHull -0.33 53.735 Hull
+ZpSciacca 13.0 37.42 Sciacca~Sciacca
+ZpOhio -81.55 39.84 Ava, Ohio
+ZpBeauvais 2.11 49.39 Beauvais
+ZpNewJersey -73.9 39.6 New Jersey
