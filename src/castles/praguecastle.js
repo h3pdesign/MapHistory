@@ -1,6 +1,7 @@
 import {caps} from './caps.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {arc,ASHLAR,GLASS,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,TILES,within} from './kit.js'
+import {fronts} from './fronts.js'
 import {surveyed} from './survey.js'
 import {vitus} from './vitus.js'
 import {edge,gap} from './wards.js'
@@ -21,22 +22,8 @@ function more(k,ground,p,data){
   const m=mason(k,{stone:CREAM,trim:WHITE,roof:BLUE,metal:IRON}),{block,loose}=m,{cap}=caps(k,m)
   built.length=0
   const mark=(ring,d=3)=>ring.forEach((q,i)=>built.push([q,ring[(i+1)%ring.length],d])),paint=(ink,kind,draw)=>k.using({ink,kind},draw),on=(q,y)=>[q[0],q[1],y]
-  const ccw=r=>r.reduce((s,q,i)=>{const n=r[(i+1)%r.length];return s+q[0]*n[1]-n[0]*q[1]},0)>0?[...r].reverse():r
+  const {ccw,square,P,plate,spread,glass,hip,flue}=fronts(k,m,cap,{rim:WHITE,flue:YELLOW,roof:BLUE})
   const wall=(ring,y0,y1,openings=[],{ink=CREAM,kind=PLASTER,...o}={})=>{mark(ring);paint(ink,kind,()=>k.solid(ring,y0,y1,{openings,...o}))}
-  const square=(x,z,w,d=w,turn=0)=>ccw(rect({x,z,turn,ux:Math.sin(turn/57.3),uz:-Math.cos(turn/57.3)},w,d)),P=(f,u,y,o=0)=>{const [x,z]=f.at(u,o);return [x,y,z]}
-  const plate=(f,u0,u1,y0,y1,o)=>k.quad(P(f,u0,y0,o),P(f,u1,y0,o),P(f,u1,y1,o),P(f,u0,y1,o))
-  const flue=(x,z,y0,y1,w=1.1,turn=0,ink=YELLOW)=>{paint(ink,PLASTER,()=>k.solid(square(x,z,w,w*1.7,turn),y0,y1));loose('#6a6761',PLAIN,()=>k.solid(square(x,z,w*1.25,w*1.95,turn),y1,y1+.2))}
-  /** A roof over a ring with a ridge from a to b, both [x, z, y]. */
-  function hip(ring,y,a,b,{over=.55,ink=BLUE,mid}={}){
-    const line=mid?[a,...mid,b]:[a,b],end=q=>line.reduce((best,e,i)=>Math.hypot(q[0]-e[0],q[1]-e[1])<Math.hypot(q[0]-line[best][0],q[1]-line[best][1])?i:best,0)
-    cap(ring.map((q,i)=>{const r=ring[(i+1)%ring.length],s=end(q),t=end(r),way=[];for(let j=t;j!==s;j+=Math.sign(s-t))way.push(line[j]);return [on(q,y),on(r,y),...way,line[s]]}),y-.1,{ink,over,skirt:{ink,kind:SLATE}})
-  }
-  const glass=(f,u,y,w,h,{rim=WHITE,bars=[2,3],kind='rect',deep=.26,back='pane',e=.13}={})=>{
-    if(rim)loose(rim,PLAIN,()=>{const a=u-w/2,b=u+w/2,c=y-h/2,d=y+h/2;plate(f,a-e,a,c-e,d+e,.04);plate(f,b,b+e,c-e,d+e,.04);plate(f,a,b,d,d+e,.04);plate(f,a-e*1.6,b+e*1.6,c-e*1.5,c,.09)
-      if(bars){for(let i=1;i<bars[0];i++)plate(f,a+w*i/bars[0]-.05,a+w*i/bars[0]+.05,c,d-(kind==='rect'?0:w*.3),.05-deep);for(let i=1;i<bars[1];i++)plate(f,a,b,c+h*i/bars[1]-.04,c+h*i/bars[1]+.04,.06-deep)}})
-    return [f.at(u),y-h/2,kind,w,h,deep,back]
-  }
-  const spread=(l,step,pad=step/2)=>{const n=Math.max(1,Math.round((l-2*pad)/step));return Array.from({length:n+1},(_,i)=>pad+(l-2*pad)*i/n)}
   const door=(f,u,w,h,y,kind='round')=>[f.at(u),y,kind,w,h,.9,'door']
   /** The front of the New Royal Palace: ground floor, two high storeys under moulded hoods and a mezzanine, all over a band at 58. */
   function royal(f,us,{base=57,doors=[]}={}){

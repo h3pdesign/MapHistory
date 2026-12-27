@@ -1,5 +1,6 @@
 import {face,facesOf} from './facade.js'
 import {turned} from './roofs.js'
+import {chance} from './ruin.js'
 import {arc,CLOTH,DARK,EARTH,grow,PAVING,PLAIN,rect,RUBBLE} from './kit.js'
 
 // Battlemented houses, towers and broken walls that the castles on the Rhine share.
@@ -47,5 +48,10 @@ export function battler(k,m,R,{stone,kind=RUBBLE,trim=stone,shade='#6f6353',lead
   const door=(f,u,y,a,h,{ink='#3b332d',edge=trim,round=false}={})=>{const p=(q,v)=>{const [x,z]=f.at(q,.06);return [x,v,z]},s=round?1:1.5,e=round?1:.8;loose(ink,PLAIN,()=>k.polygon([p(u-a,y),p(u+a,y),...Array.from({length:9},(_,i)=>{const t=i/8*Math.PI;return p(u+Math.cos(t)*a,y+h-a*s+Math.sin(t)**e*a*s)})]));loose(edge,PLAIN,()=>{const q=i=>{const t=i/8*Math.PI;return p(u+Math.cos(t)*(a+.1),y+h-a*s+Math.sin(t)**e*(a*s+.1))};for(let i=0;i<8;i++)k.beam(q(i),q(i+1),.26,.12);for(const o of [-1,1])k.beam(p(u+o*(a+.1),y),p(u+o*(a+.1),y+h-a*s),.26,.12)})}
   /** A level piece of paved ground over a foot of wall. */
   const yard=(ring,y0,y,ink='#b4a995')=>{k.solid(ring,y0,y);loose(ink,PAVING,()=>k.lid(ring,y+.04))}
-  return {row,hall,tower,ruin,lump,crag,stepped,flag,door,yard}
+  /** Patches with torn edges, of old plaster or ivy, on a surface at(u, v) of nu by nv pieces, seen from outside with u to the right; much(u, v) from 0 to 1 is their share. */
+  const patches=(at,nu,nv,much,{ink,kind,seed=0}={})=>k.using({ink,kind},()=>{
+    const blob=(i,j)=>.5+.27*chance(Math.floor(i/3),Math.floor(j/3),seed)+.23*chance(i,j,seed+1),q=(i,j)=>at((i+.38*chance(i,j,seed+2)*(i%nu?1:0))/nu,(j+.38*chance(i,j,seed+3)*(j%nv?1:0))/nv)
+    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++)if(blob(i,j)<much((i+.5)/nu,(j+.5)/nv))k.polygon([q(i,j),q(i+1,j),q(i+1,j+1),q(i,j+1)])
+  })
+  return {row,hall,tower,ruin,lump,crag,stepped,flag,door,yard,patches}
 }
