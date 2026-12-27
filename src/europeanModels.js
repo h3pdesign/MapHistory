@@ -4,7 +4,7 @@ import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,limb,pedi
 // city file, see src/paris3d.js. o.slopes is the roof from scripts/cityhouses.py: corners as x, z and distance from the eaves.
 const tau=Math.PI*2,STONE='limestone'
 // A direction clockwise from north as a frame around an outline: its first axis runs to the choir.
-function axisOf(ring,degrees){
+export function axisOf(ring,degrees){
   const a=degrees*Math.PI/180,ux=Math.sin(a),uz=-Math.cos(a)
   let a0=Infinity,a1=-Infinity,b0=Infinity,b1=-Infinity
   for(const [x,z] of ring){const p=x*ux+z*uz,q=-x*uz+z*ux;a0=Math.min(a0,p);a1=Math.max(a1,p);b0=Math.min(b0,q);b1=Math.max(b1,q)}
@@ -124,7 +124,7 @@ export const european={
     for(const part of parts)extrude(m,part,y-skirt,y+low,STONE,o.slopes?null:ink,glass,5.5,low,y)
     if(o.slopes)slopes(m,o.slopes,y+low,o.plain?1.3:.55,o.plain?ridge*.3:ridge*.12,ink)
     if(!o.plain){
-      const west=-l/2+(o.towers?.some(t=>t[0]<-.35&&Math.abs(t[1])>.2)?l*.1:l*.015),east=l/2-half-w*.16,p=(a,b,q)=>put(f,a,b,q)
+      const west=-l/2+(o.towers?.some(t=>t[0]<-.35&&Math.abs(t[1])>.2&&!(t[5]>o.year))?l*.1:l*.015),east=l/2-half-w*.16,p=(a,b,q)=>put(f,a,b,q)
       box(m,f,west,east,-half,half,y+low-1,eave,STONE,null,glass,5.5,eave-y-low);gable(m,f,west,east,-half-.4,half+.4,eave,ridge*.3,ink,STONE)
       // The round end of the choir.
       for(let i=0;i<8;i++){
@@ -153,7 +153,8 @@ export const european={
         }
       }
     }
-    for(const [a,b,size,part,top] of o.towers||[]){
+    for(const [a,b,size,part,top,since] of o.towers||[]){
+      if(since>o.year)continue
       const s=w*size/2,t={...f,...mid(f,a*l,b*w)},tall=h*part,body_=top==='flat'?tall:tall*(top==='dome'?.86:.6)
       if(top==='flat'){
         // Below a wall with one window on each side, above it the tall double openings of the bells.

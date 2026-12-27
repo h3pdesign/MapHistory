@@ -1,4 +1,4 @@
-import {european} from './europeanModels.js'
+import {parisian} from './parisModels.js'
 import {parisHouse} from './parisHouses.js'
 
 // Paris from above between Henri IV and the Revolution, first of all around 1700. See src/rome3d.js for what each entry means.
@@ -8,8 +8,8 @@ import {parisHouse} from './parisHouses.js'
 //   fields  the country is drawn as striped fields, see fields() in src/cityView.js
 //   labels  'light' writes the names in white with a dark edge
 //   models  as in Rome; more: axis  direction of the choir, clockwise from north
-//                             towers [along, across, width, height, top]: along and across as parts of the length and width
-//                             facade  the west front of Notre-Dame     block  [half width, height] of the church below a dome     round  windows with round heads
+//                             towers [along, across, width, height, top, since]: along and across as parts of the length and width
+//                             facade  the west front of Notre-Dame     front  see src/parisModels.js     block  [half width, height] of the church below a dome     round  windows with round heads
 //                             rider  first year of a king on horseback at `at`, ride his direction, tall his height
 //                             dome   [longitude, latitude, radius, height]     tint  colour of the walls     roof  'slate' or 'tile'
 const known={
@@ -20,7 +20,7 @@ const known={
 }
 const tile={roof:'tile'},parish=(axis,towers=[],more)=>({axis,towers,...more})
 export const paris3d={
-  id:'paris',name:['Paris','Paris'],span:[1610,1789],usual:1700,shapes:european,town:true,fields:true,labels:'light',
+  id:'paris',name:['Paris','Paris'],span:[1610,1789],usual:1700,shapes:parisian,town:true,fields:true,labels:'light',
   ground:{file:'plans/paris.dem',west:2.275,south:48.815,east:2.405,north:48.897,nx:394,ny:377,far:{cells:72,reach:110}},
   river:26.5,water:'',waterName:['Seine','Seine'],waterAt:[2.3735,48.8437],beyond:'plans/paris-river',heart:[2.3470,48.8580],country:'#a9ad6c',haze:'#d3d8c8',fog:[9000,30000],
   streams:{'Bièvre':5},
@@ -42,11 +42,13 @@ export const paris3d={
   paved:[
     [1500,2000,'#b3a686',[[2.3330,48.8612],[2.3355,48.8632],[2.3415,48.8659],[2.3442,48.8669],[2.3525,48.8694],[2.3554,48.8691],[2.3633,48.8674],[2.3673,48.8607],[2.3685,48.8558],[2.3685,48.8531],[2.3622,48.8511],[2.3614,48.8508],[2.3560,48.8496],[2.3527,48.8475],[2.3506,48.8459],[2.3492,48.845],[2.3454,48.8449],[2.3430,48.8461],[2.3409,48.8473],[2.3405,48.8521],[2.3384,48.8537],[2.3378,48.8553],[2.3368,48.8578]]],
     [1500,2000,'#b3a686',[[2.3330,48.8612],[2.3355,48.8632],[2.3415,48.8659],[2.3442,48.8669],[2.3525,48.8694],[2.3479,48.8707],[2.3431,48.8712],[2.3400,48.8715],[2.3310,48.8702],[2.3256,48.8689],[2.3245,48.8664],[2.3300,48.8648]]],
-    [1500,2000,'#b3a686',[[2.3409,48.8473],[2.3405,48.8521],[2.3384,48.8537],[2.3378,48.8553],[2.3368,48.8578],[2.3270,48.8601],[2.3250,48.855],[2.3275,48.8512],[2.3325,48.8487],[2.3380,48.849]]]
+    [1500,2000,'#b3a686',[[2.3409,48.8473],[2.3405,48.8521],[2.3384,48.8537],[2.3378,48.8553],[2.3368,48.8578],[2.3270,48.8601],[2.3250,48.855],[2.3275,48.8512],[2.3325,48.8487],[2.3380,48.849]]],
+    // The esplanade of the Invalides.
+    [1704,2000,'#c4b78e',[[2.3117,48.8571],[2.3137,48.8570],[2.3141,48.8603],[2.3121,48.8604]]]
   ],
   // Quays of stone: since when, from where to where along the shore. Without a second point the whole shore of an island. The years are rounded.
   quays:[[1600,[2.3228,48.8633],[2.3424,48.8587]],[1369,[2.3426,48.8586],[2.3466,48.8573]],[1643,[2.3468,48.8572],[2.3488,48.8566]],[1675,[2.3490,48.8565],[2.3510,48.8559]],
-    [1611,[2.3413,48.8574],[2.3466,48.8566]],[1643,[2.3413,48.8567],[2.3447,48.8547]],[1650,[2.3563,48.8509]],[1670,[2.3308,48.8600],[2.3404,48.8568]],[1313,[2.3406,48.8566],[2.3440,48.8541]],[1720,[2.3195,48.8620],[2.3303,48.8602]]],
+    [1611,[2.3413,48.8574],[2.3466,48.8566]],[1643,[2.3413,48.8567],[2.3447,48.8547]],[1650,[2.3563,48.8509]],[1670,[2.3305,48.8593],[2.3400,48.8567]],[1313,[2.3406,48.8566],[2.3440,48.8541]],[1720,[2.3195,48.8627],[2.3297,48.8596]]],
   // The houses around this square, the Place Dauphine, are of brick and stone.
   brick:[[2.34196,48.85676],[2.34300,48.85655],[2.34283,48.85625]],
   walls:{default:[8,null,'limestone',70],'Wall of the Farmers-General':[3.3,null,'limestone',0]},
@@ -70,8 +72,8 @@ export const paris3d={
   periods:[[1615,['Henri IV and Marie de Médicis','Heinrich IV. und Maria von Medici']],[1650,['Mazarin','Mazarin']],[1700,['Louis XIV','Ludwig XIV.']],[1750,['Louis XV','Ludwig XV.']],[1789,['Revolution','Revolution']]],
   models:{
     'Notre-Dame':['church',69,known.notredame,parish(116,[[-.44,-.27,.26,1,'flat'],[-.44,.27,.26,1,'flat']],{ridge:43,buttress:true,facade:true,spire:[.08,78]})],
-    'Sainte-Chapelle':['church',42,null,parish(119,[],{ridge:42,plain:true,spire:[.1,70]})],
-    'Palais de la Cité':['palace',22],
+    'Sainte-Chapelle':['chapelle',42],
+    'Palais de la Cité':['cite',48],
     'Saint-Germain-des-Prés':['church',44,null,parish(99,[[-.42,0,.3,1,'spire']],{ridge:24})],
     'Saint-Pierre de Montmartre':['church',22,null,parish(95,[[-.4,.3,.25,1,'spire']],{ridge:16})],
     'Saint-Martin-des-Champs':['church',28,null,parish(112,[[.1,.4,.2,1,'spire']],{ridge:21})],
@@ -80,28 +82,29 @@ export const paris3d={
     'Saint-Germain-l’Auxerrois':['church',40,null,parish(103,[[.05,.36,.18,1,'flat']],{ridge:24})],
     'Collège des Bernardins':['palace',17,null,tile],
     'Saint-Merri':['church',34,null,parish(116,[[-.42,-.36,.18,1,'flat']],{ridge:25})],
-    'Saint-Gervais':['church',53,null,parish(124,[[.08,.36,.18,1,'flat']],{ridge:32})],
+    'Saint-Gervais':['church',57,null,parish(124,[[.08,.36,.18,1,'flat']],{ridge:40,front:[9.5,[17,14.5,11],1621]})],
     'Saint-Nicolas-des-Champs':['church',36,null,parish(112,[[-.42,.34,.18,1,'flat']],{ridge:25})],
     'Saint-Médard':['church',30,null,parish(68,[[-.4,.36,.2,1,'spire']],{ridge:20})],
     'Saint-Laurent':['church',32,null,parish(95,[[-.1,.38,.18,1,'flat']],{ridge:24})],
     'Saint-Eustache':['church',48,null,parish(98,[],{ridge:42,buttress:true,spire:[.1,58]})],
-    'Saint-Étienne-du-Mont':['church',50,null,parish(104,[[-.36,-.36,.17,1,'dome']],{ridge:30})],
+    'Saint-Étienne-du-Mont':['church',56,null,parish(104,[[-.36,-.36,.17,1,'dome']],{ridge:36,front:[9.5,[14,9,7],1622]})],
+    'Samaritaine':['samaritaine',28],
     'Tour Saint-Jacques':['tower',54,known.jacques],
     'Hôtel de Cluny and Roman baths':['palace',17],'Hôtel de Sens':['palace',18],'Hôtel Carnavalet':['palace',15],'Hôtel de Sully':['palace',17],'Hôtel de Soubise':['palace',18],
-    'Cordeliers':['palace',19,null,tile],'Luxembourg Palace':['palace',26],'Palais-Royal':['palace',20],'Louvre':['palace',28],'Tuileries Palace':['tuileries',36],
-    'Saint-Paul-Saint-Louis':['church',55,null,parish(23,[],{ridge:30,dome:[2.36127,48.85455,7.5,55]})],
+    'Cordeliers':['palace',19,null,tile],'Luxembourg Palace':['luxembourg',30],'Palais-Royal':['palace',20,null,{more:'royal'}],'Louvre':['louvre',44],'Tuileries Palace':['tuileries',36],
+    'Saint-Paul-Saint-Louis':['church',59,null,parish(203,[],{ridge:34,front:[11.5,[17,14.5,9]],dome:[2.36117,48.85458,8.6,59]})],
     'Carmes':['church',38,null,parish(173,[],{ridge:20,dome:[2.33272,48.84858,6,38]})],
-    'Saint-Sulpice':['church',70,null,parish(83,[[-.46,-.38,.24,.94,'flat'],[-.46,.38,.24,1,'flat']],{ridge:38,round:true,until:1745})],
-    'Saint-Roch':['church',30,null,parish(36,[],{ridge:28,round:true})],'Saint-Thomas-d’Aquin':['church',24,null,parish(34,[],{ridge:24,round:true})],
-    'Val-de-Grâce':['church',60,null,parish(113,[],{ridge:28,dome:[2.34196,48.84057,10.5,60]})],
+    'Saint-Sulpice':['church',71,null,parish(83,[[-.46,-.38,.24,.94,'flat',1749],[-.46,.38,.24,1,'flat',1749]],{ridge:42,round:true})],
+    'Saint-Roch':['church',31,null,parish(36,[],{ridge:31,round:true,front:[11,[14,10],1739]})],'Saint-Thomas-d’Aquin':['church',24,null,parish(34,[],{ridge:24,round:true})],
+    'Val-de-Grâce':['church',62,null,parish(113,[],{ridge:29,front:[10.5,[15,10]],dome:[2.34196,48.84057,10.8,62]})],
     'Salpêtrière':['domed',45,null,{dome:[2.36414,48.83894,12,45]}],
-    'Collège des Quatre-Nations (Institut)':['palace',44,null,{ridge:18,dome:[2.33707,48.85735,9,44]}],
+    'Collège des Quatre-Nations (Institut)':['palace',44,null,{ridge:18,more:'institute',dome:[2.33707,48.85735,9,44]}],
     'Observatory':['block',27],'Gallows of Montfaucon':['block',11],
-    'Invalides':['palace',101,known.invalides,{ridge:20,dome:[2.31257,48.85506,14,101],block:[27,33]}],
+    'Invalides':['palace',101,known.invalides,{ridge:20,dome:[2.31257,48.85506,14,101],block:[27,33],more:'invalides'}],
     'Abbey of Sainte-Geneviève':['church',45,null,parish(115,[[-.1,.42,.25,1,'spire']],{ridge:22})],
     'Abbey of Saint-Victor':['church',40,null,parish(115,[[-.4,0,.3,1,'spire']],{ridge:22})],
     'Jacobins (Saint-Jacques)':['church',24,null,parish(115,[],{ridge:20,spire:[0,34]})],
-    'Hôtel de Ville':['palace',28],
+    'Hôtel de Ville':['hotelville',42],
     'Bastille':['bastille',24,known.bastille],'Temple':['keep',48],'Grand Châtelet':['chatelet',26],'Petit Châtelet':['block',20],
     'Abbaye prison':['palace',16],'La Force prison':['palace',14],
     'Porte Saint-Denis':['arch',24],'Porte Saint-Martin':['arch3',17],
@@ -111,7 +114,7 @@ export const paris3d={
     'Pavilions of the Place Royale':['royale',18,null,{rider:1639,ride:180}],'Hôtels of the Place Vendôme':['palace',20,null,{at:[2.32944,48.86747],rider:1699,ride:200,tall:14}],
     'Halle of the Foire Saint-Germain':['palace',18,null,tile],'Hôtel-Dieu':['palace',19,null,tile],'Arsenal':['palace',14],
     'Hôpital Saint-Louis':['palace',17],'Hospital of the Salpêtrière':['palace',19],'Convent of the Val-de-Grâce':['palace',19],'Sorbonne':['palace',18],
-    'Chapel of the Sorbonne':['church',42,null,parish(115,[],{ridge:22,dome:[2.34322,48.84842,6.5,42]})],
+    'Chapel of the Sorbonne':['church',51,null,parish(115,[],{ridge:25,front:[9.5,[12.5,9]],dome:[2.34322,48.84842,7.6,51]})],
     'Port-Royal':['church',22,null,parish(100,[],{ridge:20,spire:[0,28]})],'Gobelins':['palace',14],'École militaire':['palace',22],
     'Abbey of Montmartre':['palace',14],'Priory of Saint-Martin-des-Champs':['palace',16],'Abbey of Saint-Germain':['palace',16],'Saint-Lazare':['palace',16],'Charterhouse':['palace',9]
   },
