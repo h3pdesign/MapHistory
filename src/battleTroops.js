@@ -1,12 +1,13 @@
 import * as T from 'three'
 import {finish} from './seaLight.js'
 import {landAir,castShadow,shadowMaterial} from './battleLand.js'
+import {lean} from './battleGrowth.js'
 
 // The troops of a land battle: small figures that march, ride, aim and wave. A man is one unit high here and looks along +x.
 // Each corner knows the limb it belongs to, and where it goes when the man takes aim. The shader does the rest.
 const BODY=0,LEFT=1,RIGHT=2,FLAG=4,FORE=5,HIND=6
-const skin='#c99b78',black='#26221f',wood='#6a4326',steel='#a9adb0',white='#e6e1d3',leather='#5a3f2a'
-const COAT='coat'
+const skin='#c99b78',hair='#3b2a1e',black='#26221f',wood='#6a4326',steel='#a9adb0',white='#e6e1d3',leather='#5a3f2a'
+const COAT='coat',FOAM=7
 
 function puppet(){
   const pos=[],nor=[],aim=[],col=[],limb=[],colour=new T.Color()
@@ -24,7 +25,7 @@ function puppet(){
     made(){
       const g=new T.InstancedBufferGeometry()
       for(const [name,list,size] of [['position',pos,3],['aAim',aim,3],['normal',nor,3],['aColour',col,4],['aLimb',limb,1]])g.setAttribute(name,new T.Float32BufferAttribute(list,size))
-      return g
+      return lean(g)
     }
   }
   return body
@@ -36,6 +37,29 @@ function bar(from,to,r,end=r,sides=5){
   return g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())).setPosition(a.add(b).multiplyScalar(.5)))
 }
 const move=(x,y,z,tilt=0)=>new T.Matrix4().makeTranslation(x,y,z).multiply(new T.Matrix4().makeRotationZ(tilt))
+
+// Of a man a few points high only the outline is left, and shadows need no more either.
+const dome={shako:black,bearskin:black,bicorne:black,kepi:COAT,pickel:black,helmet:'#4d5136',stahlhelm:'#474d49',broad:'#4a3a2c',slouch:'#8a7a5e',turban:white,crest:steel}
+const rod=(from,to,r,end)=>{const a=new T.Vector3(...from),d=new T.Vector3(...to).sub(a),g=new T.CylinderGeometry(end??r,r,d.length(),3,1,true).translate(0,d.length()/2,0);return g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())).setPosition(a))}
+const trunkOf=(low,high,r,x=0)=>new T.CylinderGeometry(r*1.05,r,high-low,4,1,true).rotateY(Math.PI/4).scale(.85,1,1.3).translate(x,(low+high)/2,0)
+const topOf=(y,x=0)=>new T.OctahedronGeometry(.08).scale(1,1.25,1).translate(x,y,0)
+function outline({head='shako',arms='musket',legs='#d9d3c2'}){
+  const b=puppet()
+  b.add(rod([0,.48,-.055],[0,0,-.055],.056,.05),legs,LEFT).add(rod([0,.48,.055],[0,0,.055],.056,.05),legs,RIGHT)
+  b.add(trunkOf(.42,.82,.1),COAT).add(topOf(.88),skin).add(topOf(.98),dome[head])
+  if(arms==='pike')b.add(rod([.1,.02,.06],[.1,2.6,.06],.012),wood,BODY,move(-.35,.72,0,-1.35))
+  else if(arms==='flag')b.add(rod([.1,.1,.03],[.1,1.85,.03],.016),wood).add(new T.PlaneGeometry(.62,.46,3,1).translate(-.21,1.58,.03),FLAG,FLAG)
+  else b.add(rod([-.05,.5,.1],[-.33,1.55,.1],.02,.01),wood,BODY,rod([-.05,.76,.06],[.95,.82,.05],.02,.01))
+  return b.made()
+}
+function mounted({head='shako',legs='#d9d3c2',horse='#5b3d28'}){
+  const b=puppet()
+  for(const [x,z,part] of [[.36,-.1,FORE],[.36,.1,HIND],[-.4,-.1,HIND],[-.4,.1,FORE]])b.add(rod([x,.7,z],[x,0,z],.06,.03),horse,part)
+  b.add(new T.OctahedronGeometry(.24).scale(2.4,1,.9).translate(-.02,.78,0),horse).add(rod([.36,.84,0],[.7,1.24,0],.13,.07),horse).add(rod([.62,1.24,0],[.9,1.06,0],.08,.045),horse)
+  b.add(rod([-.04,1.02,-.16],[.1,.5,-.2],.06),legs).add(rod([-.04,1.02,.16],[.1,.5,.2],.06),legs)
+  b.add(trunkOf(1,1.4,.1,-.04),COAT).add(topOf(1.46,-.03),skin).add(topOf(1.55,-.035),dome[head])
+  return b.made()
+}
 
 function hat(b,kind,y=.93,x=0,fine=true){
   const n=fine?8:5,round=(r,h,at,paint,top=r)=>b.add(new T.CylinderGeometry(top,r,h,n).translate(x,y+at,0),paint)
@@ -53,7 +77,7 @@ function hat(b,kind,y=.93,x=0,fine=true){
 }
 const long={musket:.86,rifle:.76,short:.62}
 /** arms: musket, rifle, short, pike or flag */
-function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=white,skirt=true,fine=true}){
+function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=white,trim='#d8b25a',epaulettes=false,skirt=true,fine=true}){
   const b=puppet()
   for(const [z,part] of [[-.055,LEFT],[.055,RIGHT]]){
     b.add(bar([0,.48,z],[.005,.09,z],.05,.036,fine?6:4),legs,part)
@@ -65,6 +89,14 @@ function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=whi
   if(fine){
     b.add(new T.SphereGeometry(.058,8,6).scale(.95,1.15,.88).translate(.008,.89,0),skin)
     b.add(bar([0,.79,0],[0,.86,0],.034,.03,6),COAT)
+    b.add(new T.SphereGeometry(.052,6,4,0,Math.PI*2,0,Math.PI/2).translate(-.012,.885,0),hair)
+    b.add(new T.ConeGeometry(.012,.03,3).rotateZ(-1.2).translate(.066,.888,0),skin)
+    b.add(new T.CylinderGeometry(.04,.043,.022,7,1,true).translate(0,.842,0),trim)
+    if(epaulettes)for(const z of [-.115,.115])b.add(new T.CylinderGeometry(.034,.036,.02,6).scale(1.15,1,1).translate(0,.8,z),trim)
+    // Buttons down the front, and the tails of the coat turned back
+    b.add(box(.074,.66,0,.008,.24,.018),trim)
+    if(skirt)for(const z of [-.045,.045])b.add(box(-.082,.41,z,.03,.15,.055),COAT)
+    b.add(new T.CylinderGeometry(.084,.084,.026,8,1,true).scale(.84,1,1.14).translate(0,.5,0),belts||leather)
     if(belts){b.add(box(.012,.64,0,.15,.3,.024).applyMatrix4(new T.Matrix4().makeTranslation(0,.64,0).multiply(new T.Matrix4().makeRotationX(.62)).multiply(new T.Matrix4().makeTranslation(0,-.64,0))),belts);b.add(box(.012,.64,0,.148,.3,.024).applyMatrix4(new T.Matrix4().makeTranslation(0,.64,0).multiply(new T.Matrix4().makeRotationX(-.62)).multiply(new T.Matrix4().makeTranslation(0,-.64,0))),belts)}
     if(pack){b.add(box(-.115,.67,0,.085,.17,.17),pack);b.add(bar([-.115,.785,-.1],[-.115,.785,.1],.032,.032,6),'#8f8b80')}
   }else{
@@ -87,10 +119,15 @@ function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=whi
     const level=new T.Matrix4().makeTranslation(.1,.8,.045).multiply(new T.Matrix4().makeRotationZ(-1.87)).multiply(new T.Matrix4().makeTranslation(.09,-.66,-.1))
     for(const [g,paint] of piece)b.add(g,paint,BODY,level)
     b.add(arm([0,.77,.1],[-.03,.56,.12]),COAT,BODY,arm([0,.77,.1],[.14,.76,.05])).add(arm([0,.77,-.1],[.03,.56,-.12]),COAT,BODY,arm([0,.77,-.1],[.34,.78,.03]))
+    if(fine){
+      const hand=(x,y,z)=>new T.OctahedronGeometry(.03,1).translate(x,y,z)
+      b.add(hand(-.035,.54,.12),skin,BODY,hand(.16,.76,.045)).add(hand(.034,.54,-.12),skin,BODY,hand(.36,.785,.03))
+      b.add(new T.CylinderGeometry(.031,.031,.03,6,1,true).translate(-.03,.575,.12),trim,BODY,new T.CylinderGeometry(.031,.031,.03,6,1,true).rotateZ(1.57).translate(.12,.76,.055)).add(new T.CylinderGeometry(.031,.031,.03,6,1,true).translate(.03,.575,-.12),trim,BODY,new T.CylinderGeometry(.031,.031,.03,6,1,true).rotateZ(1.57).translate(.32,.78,.03))
+    }
   }
   return b.made()
 }
-function rider({head='shako',legs='#d9d3c2',horse='#5b3d28',fine=true,sabre=true}){
+function rider({head='shako',legs='#d9d3c2',horse='#5b3d28',trim='#d8b25a',belts=white,fine=true,sabre=true}){
   const b=puppet(),n=fine?7:4
   for(const [x,z,part] of [[.36,-.1,FORE],[.36,.1,HIND],[-.4,-.1,HIND],[-.4,.1,FORE]]){
     b.add(bar([x,.66,z],[x+(x>0?.02:-.05),.36,z],.062,.036,fine?5:3),horse,part);b.add(bar([x+(x>0?.02:-.05),.36,z],[x,.05,z],.034,.028,fine?5:3),horse,part)
@@ -101,6 +138,17 @@ function rider({head='shako',legs='#d9d3c2',horse='#5b3d28',fine=true,sabre=true
   b.add(bar([.62,1.24,0],[.88,1.08,0],.078,.045,n),horse)
   b.add(bar([-.5,.86,0],[-.66,.42,0],.05,.015,4),black)
   if(fine){b.add(box(.45,1.06,0,.06,.38,.03).applyMatrix4(new T.Matrix4().makeTranslation(-.06,.03,0)),black);b.add(new T.ConeGeometry(.022,.07,4).translate(.63,1.33,.035),horse);b.add(new T.ConeGeometry(.022,.07,4).translate(.63,1.33,-.035),horse)}
+  // A deep chest and strong quarters
+  if(fine){
+    b.add(new T.SphereGeometry(.17,8,6).scale(1,1.12,.98).translate(.33,.8,0),horse).add(new T.SphereGeometry(.185,8,6).scale(1.05,1.05,1).translate(-.36,.82,0),horse)
+    b.add(box(.86,1.085,0,.05,.07,.075),'#2a211b').add(bar([.72,1.24,-.05],[.8,1.05,-.05],.008,.008,3),black).add(bar([.72,1.24,.05],[.8,1.05,.05],.008,.008,3),black)
+    b.add(bar([.82,1.08,.05],[.12,1.1,.05],.007,.007,3),black).add(bar([.82,1.08,-.05],[.12,1.1,-.05],.007,.007,3),black)
+    b.add(box(-.05,.925,0,.48,.03,.41),trim).add(bar([-.27,1.02,-.17],[-.27,1.02,.17],.05,.05,7),COAT)
+    b.add(new T.CylinderGeometry(.2,.2,.035,10,1,true).rotateZ(Math.PI/2).scale(1,1.01,.92).translate(.05,.78,0),leather)
+    b.add(new T.SphereGeometry(.052,6,4,0,Math.PI*2,0,Math.PI/2).translate(-.05,1.455,0),hair).add(new T.CylinderGeometry(.045,.048,.022,7,1,true).translate(-.035,1.4,0),trim)
+    if(belts)b.add(box(-.04,1.2,0,.15,.34,.024).applyMatrix4(new T.Matrix4().makeTranslation(0,1.2,0).multiply(new T.Matrix4().makeRotationX(.62)).multiply(new T.Matrix4().makeTranslation(0,-1.2,0))),belts)
+    b.add(new T.OctahedronGeometry(.032,1).translate(.15,1.11,-.03),skin)
+  }
   b.add(box(-.05,.95,0,.42,.05,.37),COAT)
   for(const z of [-.2,.2]){b.add(bar([-.03,1.02,z*.6],[.13,.78,z*1.08],.06,.05,fine?5:3),legs);b.add(bar([.13,.78,z*1.08],[.05,.5,z*1.1],.045,.034,fine?5:3),black);if(fine)b.add(box(.09,.485,z*1.1,.13,.045,.055),black)}
   b.add(new T.CylinderGeometry(.09,.078,.36,n).scale(.8,1,1.15).translate(-.04,1.2,0),COAT)
@@ -113,27 +161,71 @@ function rider({head='shako',legs='#d9d3c2',horse='#5b3d28',fine=true,sabre=true
   }
   return b.made()
 }
+// An M4 Sherman: rounded nose, sloped front, wheels in pairs, a round turret with its gun, and the white star
 function tank({fine=true}){
-  const b=puppet(),paint=COAT,dark='#2c2c28',side=(z)=>{
-    const s=new T.Shape([[-1.42,.28],[-1.2,.06],[1.05,.06],[1.45,.36],[1.4,.5],[-1.38,.5]].map(p=>new T.Vector2(...p)))
-    b.add(new T.ExtrudeGeometry(s,{depth:.24,bevelEnabled:false}).translate(0,0,z-.12),dark)
-    if(fine)for(let i=0;i<6;i++)b.add(new T.CylinderGeometry(.13,.13,.27,8).rotateX(Math.PI/2).translate(-1+i*.4,.2,z),paint)
+  const b=puppet(),paint=COAT,dark='#2b2a26',steel='#6a665c',plate=(points,deep,z=0)=>new T.ExtrudeGeometry(new T.Shape(points.map(p=>new T.Vector2(...p))),{depth:deep,bevelEnabled:false}).translate(0,0,z-deep/2)
+  const track=[[-1.4,.36],[-1.16,.05],[1.08,.05],[1.42,.38],[1.36,.52],[1.2,.6],[-1.25,.6],[-1.38,.5]]
+  for(const z of [-.5,.5]){
+    b.add(plate(track,.22,z),dark)
+    if(fine){
+      // Links of the track, along the ground, up both ends and back above
+      track.forEach((p,i)=>{const q=track[(i+1)%track.length],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.max(1,Math.round(l/.11)),a=Math.atan2(q[1]-p[1],q[0]-p[0]);for(let k=0;k<n;k++){const f=(k+.5)/n;b.add(new T.BoxGeometry(.05,.03,.235).rotateZ(a).translate(p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,z),steel)}})
+      const out=Math.sign(z)*.115
+      for(const x of [-.85,0,.85]){
+        for(const d of [-.17,.17])b.add(new T.CylinderGeometry(.125,.125,.04,12).rotateX(Math.PI/2).translate(x+d,.19,z+out),paint).add(new T.CylinderGeometry(.045,.045,.05,8).rotateX(Math.PI/2).translate(x+d,.19,z+out*1.1),dark)
+        b.add(box(x,.35,z+out,.2,.16,.05),paint)
+      }
+      for(const x of [1.2,-1.2])b.add(new T.CylinderGeometry(.15,.15,.05,12).rotateX(Math.PI/2).translate(x,.38,z+out),paint)
+    }
   }
-  side(.5);side(-.5)
-  const hull=new T.Shape([[-1.4,.34],[1.3,.32],[1.42,.5],[.72,.86],[-1.25,.86],[-1.42,.6]].map(p=>new T.Vector2(...p)))
-  b.add(new T.ExtrudeGeometry(hull,{depth:.86,bevelEnabled:false}).translate(0,0,-.43),paint)
-  b.add(new T.CylinderGeometry(.36,.46,.34,fine?10:6).scale(1.15,1,1).translate(.02,1.02,0),paint)
-  b.add(bar([.4,1.03,0],[1.5,1.05,0],.052,.042,6),paint);b.add(bar([1.45,1.05,0],[1.56,1.05,0],.06,.06,6),dark)
-  if(fine){b.add(new T.CylinderGeometry(.13,.14,.08,8).translate(-.12,1.22,.12),paint);b.add(box(-1.1,.93,0,.4,.14,.5),'#6b6147');b.add(bar([-.3,1.2,-.25],[-.36,2,-.25],.008,.004,3),dark)}
+  b.add(plate([[-1.38,.42],[1.18,.28],[1.4,.36],[1.46,.5],[1.36,.62],[.78,1.0],[-1.0,1.0],[-1.42,.78]],.8),paint)
+  b.add(plate([[-1.38,.6],[1.32,.6],[.78,1.0],[-1.0,1.0],[-1.42,.78]],1.2),paint)
+  b.add(new T.SphereGeometry(.47,fine?16:8,fine?8:4,0,Math.PI*2,0,Math.PI/2).scale(1.12,.86,.98).translate(.02,1.02,0),paint)
+  b.add(new T.CylinderGeometry(.47,.45,.1,fine?16:8,1,true).scale(1.12,1,.98).translate(.02,1,0),paint)
+  b.add(box(-.5,1.18,0,.3,.22,.46),paint)
+  b.add(box(.5,1.2,0,.16,.27,.42),paint)
+  b.add(bar([.5,1.21,0],[1.5,1.24,0],.055,.042,fine?9:5),paint)
+  if(fine){
+    b.add(bar([1.42,1.238,0],[1.5,1.24,0],.05,.05,9),paint).add(bar([1.46,1.239,0],[1.505,1.241,0],.032,.032,8),black)
+    for(const [x,z] of [[-.1,.17],[.05,-.2]])b.add(new T.CylinderGeometry(.14,.15,.07,12).translate(x,1.41,z),paint).add(new T.CylinderGeometry(.115,.115,.01,12).translate(x,1.45,z),dark)
+    b.add(bar([-.16,1.5,.17],[.32,1.56,.17],.02,.014,5),black)
+    // Two hoods for driver and gunner, the machine gun in the bow, lamps, tools, stowage and the aerial
+    for(const z of [-.3,.3])b.add(new T.SphereGeometry(.13,8,5,0,Math.PI*2,0,Math.PI/2).scale(1.1,.6,1).translate(.74,.96,z),paint)
+    b.add(new T.SphereGeometry(.06,8,6).translate(1.06,.82,-.3),paint).add(bar([1.08,.82,-.3],[1.24,.84,-.3],.016,.012,5),black)
+    for(const z of [-.45,.45])b.add(new T.SphereGeometry(.04,6,4).translate(1.2,.72,z),'#d9d3b8')
+    b.add(box(-1.12,1.0,0,.34,.16,.8),'#6b6147').add(bar([-1.1,1.1,-.38],[-1.1,1.1,.38],.075,.075,7),'#8a8266').add(box(-.35,1.03,.5,.7,.03,.05),'#7a5a36')
+    b.add(bar([-.42,1.3,-.2],[-.5,2.15,-.24],.009,.004,3),black)
+    const star=new T.Shape(Array.from({length:10},(_,i)=>{const a=i*Math.PI/5+Math.PI/2,r=i%2?.055:.14;return new T.Vector2(Math.cos(a)*r,Math.sin(a)*r)}))
+    for(const s of [-1,1])b.add(new T.ShapeGeometry(star).translate(-.25,.8,.606*s),'#e9e6da')
+    b.add(new T.ShapeGeometry(star).scale(1.1,1.1,1).rotateX(-Math.PI/2).translate(.55,1.006,0),'#e9e6da')
+  }
   return b.made()
 }
+// The boat of the first waves, LCVP: wooden sides, a steel ramp in front, the helmsman behind, foam along the hull
 function boat({fine=true}){
-  const b=puppet(),grey='#6d7672'
-  b.add(box(0,.1,0,3.1,.3,1.06),grey);for(const z of [-.52,.52])b.add(box(0,.42,z,3.1,.42,.06),grey)
-  b.add(box(1.58,.42,0,.07,.62,1.02),'#7c8580');b.add(box(-1.5,.42,0,.1,.42,1.04),grey);b.add(box(-1.05,.52,.2,.35,.5,.35),'#5c6460')
-  for(let i=0;i<(fine?16:8);i++){
-    const x=-.55+Math.floor(i/(fine?4:2))*.47,z=((i%(fine?4:2))-(fine?1.5:.5))*(fine?.24:.45)
-    b.add(new T.CylinderGeometry(.08,.09,.3,5).translate(x,.52,z),COAT);b.add(new T.SphereGeometry(.085,fine?6:5,3,0,Math.PI*2,0,Math.PI/2).translate(x,.7,z),'#4d5136');if(fine)b.add(new T.SphereGeometry(.05,5,4).translate(x+.015,.69,z),skin)
+  const b=puppet(),grey='#6f7873',light='#838c86',dark='#3f4643'
+  const side=new T.Shape([[-1.6,-.06],[1.35,-.06],[1.66,.2],[1.7,.78],[1.45,.7],[-1.6,.6]].map(p=>new T.Vector2(...p)))
+  for(const z of [-.55,.49])b.add(new T.ExtrudeGeometry(side,{depth:.06,bevelEnabled:false}).translate(0,0,z),grey)
+  b.add(box(0,.1,0,3.1,.08,1),'#4f5753').add(box(-1.57,.28,0,.07,.62,1.02),grey)
+  b.add(box(0,0,0,.06,.86,1).applyMatrix4(new T.Matrix4().makeTranslation(1.62,.4,0).multiply(new T.Matrix4().makeRotationZ(-.1))),light)
+  if(fine){
+    for(const y of [.18,.4,.62])b.add(box(1.665+(y-.4)*.1,y,0,.03,.035,.96),dark)
+    for(const z of [-.6,.6])b.add(box(-.1,.6,z*.93,3,.045,.05),light)
+    b.add(box(-1.18,.38,0,.62,.44,.62),'#59615c').add(box(-.86,.56,.32,.06,.36,.32),light)
+    b.add(new T.TorusGeometry(.09,.014,4,10).rotateY(Math.PI/2).translate(-.8,.66,.32),dark)
+    b.add(bar([-1.02,.5,.32],[-1.02,.8,.32],.075,.065,6),'#4a5568').add(new T.SphereGeometry(.05,6,4).translate(-1.01,.88,.32),skin).add(new T.SphereGeometry(.066,8,4,0,Math.PI*2,0,Math.PI/2).translate(-1.02,.885,.32),'#5d665f')
+    b.add(bar([-1.5,.5,-.3],[-1.5,1.25,-.3],.012,.008,4),dark)
+  }
+  // Foam where the hull cuts the water
+  for(const s of [-1,1])b.add(new T.PlaneGeometry(3.5,.2).rotateX(-Math.PI/2).applyMatrix4(new T.Matrix4().makeRotationY(s*.05)).translate(-.15,.07,s*.68),'#dfe8ea',FOAM)
+  // Two thin trails behind the stern
+  const trail=new T.Shape([[0,.2],[0,.62],[-1.5,.8],[-3.1,1.05],[-1.5,.52]].map(p=>new T.Vector2(...p)))
+  for(const s of [-1,1])b.add(new T.ShapeGeometry(trail).scale(1,s,1).rotateX(-Math.PI/2).translate(-1.6,.065,0),'#a9bcc2',FOAM)
+  for(let i=0;i<(fine?18:8);i++){
+    const row=fine?3:2,x=-.45+Math.floor(i/row)*(fine?.33:.47),z=(i%row-(row-1)/2)*(fine?.29:.42)+(i%2)*.03
+    b.add(new T.CylinderGeometry(.075,.09,.3,fine?6:4).translate(x,.44,z),COAT)
+    b.add(new T.SphereGeometry(.08,fine?8:5,3,0,Math.PI*2,0,Math.PI/2).translate(x,.63,z),'#4d5136')
+    if(fine)b.add(new T.SphereGeometry(.05,6,4).translate(x+.015,.62,z),skin).add(box(x-.09,.47,z,.07,.18,.13),'#7f7b5a').add(bar([x+.06,.36,z+.07],[x+.03,.78,z+.09],.012,.008,3),wood)
   }
   return b.made()
 }
@@ -143,7 +235,8 @@ function warship({fine=true}){
   b.add(box(.9,.75,0,1.3,.5,.6),grey);b.add(box(1.1,1.15,0,.6,.45,.46),grey);b.add(bar([.75,1.2,0],[.75,2.4,0],.05,.02,5),dark)
   for(const x of [-.4,-1.4])b.add(new T.CylinderGeometry(.19,.21,.8,8).scale(1.35,1,1).translate(x,.95,0),dark)
   b.add(box(-2.1,.68,0,.9,.36,.55),grey)
-  for(const [x,y,s] of [[2.9,.62,1],[2.1,.9,1],[-3,.62,-1],[-3.7,.6,-1]]){b.add(box(x,y,0,.42,.24,.42),grey);b.add(bar([x+.15*s,y+.04,0],[x+.85*s,y+.14,0],.036,.03,5),dark)}
+  for(const [x,y,s] of [[2.9,.62,1],[2.1,.9,1],[-3,.62,-1],[-3.7,.6,-1]]){b.add(new T.CylinderGeometry(.2,.24,.22,fine?8:5).scale(1.2,1,1).translate(x,y+.02,0),grey);for(const z of fine?[-.07,.07]:[0])b.add(bar([x+.15*s,y+.06,z],[x+.85*s,y+.16,z],.03,.022,5),dark)}
+  if(fine){b.add(bar([-2,.8,0],[-2,2.1,0],.045,.02,5),dark);for(const y of [1.7,2.1])b.add(box(.75,y,0,.05,.03,.7),dark);b.add(box(.75,1.95,0,.16,.12,.24),grey);for(const x of [-.4,-1.4])b.add(new T.CylinderGeometry(.2,.2,.06,8).scale(1.4,1,1).translate(x,1.36,0),black);for(const z of [-.44,.44])for(const x of [-1,-1.8,.2])b.add(box(x,.6,z,.5,.12,.1),'#8d969a');b.add(new T.PlaneGeometry(10.6,.34).rotateX(-Math.PI/2).translate(-.6,.075,.58),'#dfe8ea').add(new T.PlaneGeometry(10.6,.34).rotateX(-Math.PI/2).translate(-.6,.075,-.58),'#dfe8ea')}
   return b.made()
 }
 
@@ -181,7 +274,7 @@ vec3 posed(out float ground,out vec2 turned){
 `
 const most=2200
 /**
- * @param dress for each army {foot, horse, legs, coat, arms, pikes, horses}
+ * @param dress for each army {foot, horse, legs, coat, arms, pikes, trim, epaulettes}
  * @param kinds what is needed: a set of foot, pike, flag, horse, tank, boat, ship
  */
 export function troops(scene,uniforms,{colours,dress,kinds,phone}){
@@ -189,60 +282,65 @@ export function troops(scene,uniforms,{colours,dress,kinds,phone}){
   const materials=buoy=>{
     const own={...shared,uBuoy:{value:buoy}}
     const look=new T.ShaderMaterial({uniforms:own,side:T.DoubleSide,vertexShader:`${vertex}
-varying vec3 vC,vN,vW;varying float vLow,vAbove,vShade;
+varying vec3 vC,vAdd;varying float vKeep;
 void main(){
   float ground;vec2 r;vec3 p=posed(ground,r);
-  vN=vec3(r.x*normal.x-r.y*normal.z,normal.y,r.y*normal.x+r.x*normal.z);
-  vC=mix(aColour.rgb,iTint,aColour.a)*(.86+.28*fract(iPose.w*31.7));
-  vW=p;vLow=landAt(iAt.xy).y;vAbove=p.y-ground;vShade=cloudShade(iAt.xy)*(.62+.38*smoothstep(0.,.5,position.y));
+  vec3 n=normalize(vec3(r.x*normal.x-r.y*normal.z,normal.y,r.y*normal.x+r.x*normal.z));
+  float shade=cloudShade(iAt.xy)*(.62+.38*smoothstep(0.,.5,position.y));
+  vC=litBy(mix(aColour.rgb,iTint,aColour.a)*(.86+.28*fract(iPose.w*31.7)),n,shade)*(.8+.2*shade);
+  vKeep=airTo(p,landAt(iAt.xy).y,p.y-ground,vAdd);
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
-}`,fragmentShader:`varying vec3 vC,vN,vW;varying float vLow,vAbove,vShade;
-${landAir}
-void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;gl_FragColor=vec4(inAir(litBy(vC,n,vShade)*(.8+.2*vShade),vW,vLow,vAbove),1.);
+}`,fragmentShader:`varying vec3 vC,vAdd;varying float vKeep;
+void main(){gl_FragColor=vec4(vC*vKeep+vAdd,1.);
 ${finish}}`})
-    const dark=shadowMaterial(own,`${vertex}void main(){float g;vec2 r;vec3 p=laidDown(posed(g,r),g);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`)
+    const dark=shadowMaterial(own,`${vertex}void main(){float g;vec2 r;vec3 p=laidDown(posed(g,r),g);gl_Position=aLimb==${FOAM}.?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(p,1.);}`)
     made.push(look,dark)
     return [look,dark]
   }
-  const ashore=materials(0),afloat=materials(1),tints=colours.map(c=>new T.Color(c))
+  const ashore=materials(0),afloat=materials(1),tints=colours.map(c=>new T.Color(c)),coats=dress.map(d=>d.coat?.map(c=>new T.Color(c)))
   function bin(key,build,pair,room){
-    const levels=[true,false].map(fine=>{
-      const g=build(fine),at=new T.InstancedBufferAttribute(new Float32Array(room*4),4),pose=new T.InstancedBufferAttribute(new Float32Array(room*4),4),tint=new T.InstancedBufferAttribute(new Float32Array(room*3),3)
+    const levels=[0,1,2].map(level=>{
+      const g=build(level),at=new T.InstancedBufferAttribute(new Float32Array(room*4),4),pose=new T.InstancedBufferAttribute(new Float32Array(room*4),4),tint=new T.InstancedBufferAttribute(new Float32Array(room*3),3)
       for(const [name,a] of [['iAt',at],['iPose',pose],['iTint',tint]]){a.setUsage(T.DynamicDrawUsage);g.setAttribute(name,a)}
-      const meshes=pair.map(m=>new T.Mesh(g,m))
+      // The shadow of a light figure is that of its outline.
+      const under=lean(level===1?build(2):g,true)
+      for(const [name,a] of [['iAt',at],['iPose',pose]])under.setAttribute(name,a)
+      made.push(under)
+      const meshes=pair.map((m,i)=>new T.Mesh(i?under:g,m))
       meshes.forEach((m,i)=>{m.frustumCulled=false;m.renderOrder=i;scene.add(m)})
       made.push(g)
-      return {g,at,pose,tint,meshes,n:0,room}
+      return {g,under,at,pose,tint,meshes,n:0,room}
     })
     bins[key]=levels
   }
+  const figure=how=>level=>level===2?outline(how):man({...how,fine:!level})
   colours.forEach((_,a)=>{
     const d=dress[a]||dress[0],room=most
     if(kinds.has('foot'+a)){
-      bin('foot'+a,fine=>man({head:d.foot,arms:d.arms,legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,fine}),ashore,room)
-      bin('flag'+a,fine=>man({head:d.foot,arms:'flag',legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,fine}),ashore,60)
-      if(d.pikes)bin('pike'+a,fine=>man({head:d.foot,arms:'pike',legs:d.legs,belts:null,pack:null,skirt:true,fine}),ashore,room)
+      bin('foot'+a,figure({head:d.foot,arms:d.arms,legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,room)
+      bin('flag'+a,figure({head:d.foot,arms:'flag',legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,60)
+      if(d.pikes)bin('pike'+a,figure({head:d.foot,arms:'pike',legs:d.legs,belts:null,pack:null,skirt:true}),ashore,room)
     }
-    if(kinds.has('horse'+a))for(const [i,colour] of ['#5a3b26','#3a2a20','#7a6450'].entries())bin('horse'+a+i,fine=>rider({head:d.horse||d.foot,legs:d.legs,horse:colour,fine}),ashore,400)
+    if(kinds.has('horse'+a))for(const [i,colour] of ['#5a3b26','#3a2a20','#7a6450'].entries())bin('horse'+a+i,level=>level===2?mounted({head:d.horse||d.foot,legs:d.legs,horse:colour}):rider({head:d.horse||d.foot,legs:d.legs,trim:d.trim,belts:d.belts,horse:colour,fine:!level}),ashore,400)
   })
-  if(kinds.has('tank'))bin('tank',fine=>tank({fine}),ashore,200)
-  if(kinds.has('boat'))bin('boat',fine=>boat({fine}),afloat,300)
-  if(kinds.has('ship'))bin('ship',fine=>warship({fine}),afloat,40)
+  if(kinds.has('tank'))bin('tank',level=>tank({fine:!level}),ashore,200)
+  if(kinds.has('boat'))bin('boat',level=>boat({fine:!level}),afloat,300)
+  if(kinds.has('ship'))bin('ship',level=>warship({fine:!level}),afloat,40)
   return {
     begin(){for(const k in bins)for(const l of bins[k])l.n=0},
-    /** One figure. fine draws every strap, otherwise only what shows from afar. */
-    put(kind,fine,army,x,z,yaw,size,step,pace,aim,seed){
-      const l=bins[kind]?.[fine?0:1]
+    /** One figure. level 0 draws every strap, 1 what shows from afar, 2 an outline. */
+    put(kind,level,army,x,z,yaw,size,step,pace,aim,seed){
+      const l=bins[kind]?.[level]
       if(!l||l.n>=l.room)return
-      const i=l.n++,c=dress[army]?.coat?.[Math.floor(seed*97)%dress[army].coat.length]
+      const i=l.n++,c=coats[army]?.[Math.floor(seed*97)%coats[army].length]
       l.at.setXYZW(i,x,z,yaw,size);l.pose.setXYZW(i,step,pace,aim,seed)
       const tint=c||tints[army]
       l.tint.setXYZ(i,tint.r,tint.g,tint.b)
     },
-    end(){
+    end(shadows=true){
       for(const k in bins)for(const l of bins[k]){
-        l.g.instanceCount=l.n
-        for(const m of l.meshes)m.visible=l.n>0
+        l.g.instanceCount=l.under.instanceCount=l.n
+        l.meshes.forEach((m,i)=>{m.visible=l.n>0&&(!i||shadows)})
         if(l.n)for(const a of [l.at,l.pose,l.tint]){a.clearUpdateRanges();a.addUpdateRange(0,l.n*a.itemSize);a.needsUpdate=true}
       }
     },
