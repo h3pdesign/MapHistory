@@ -75,7 +75,7 @@ const charts={
 for(const map of maps)charts[map.id]={...map,vector:true}
 // Everything of the visible years together, for regions without a map of their own.
 const period='period'
-charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'Orbiseum',credit:'Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/event-database.md#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
+charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'Orbiseum',credit:'Orbiseum',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/event-database.md#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
 function formatDate(date){
   if(!/^\d{4}(-\d{2}){0,2}$/.test(date))return dates(date)

@@ -1,6 +1,6 @@
 export default {
   id:'siam',year:1210,theme:'countries',group:'medieval',label:['50–today · Khmer Empire and Thailand','50–heute · Khmer-Reich und Thailand'],
-  author:'Cliopatria · Natural Earth · OpenStreetMap',credit:'Cliopatria · Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#khmer-empire-and-thailand',
+  author:'Cliopatria · Natural Earth · OpenStreetMap',credit:'Cliopatria · Orbiseum',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#khmer-empire-and-thailand',
   overview:['#civilisations?civ=khmer','Compare with other civilisations','Mit anderen Kulturen vergleichen'],
   area:{id:'y',name:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],view:[102.6,13.6,5.2]},
   span:[50,2026],box:[92,0,110,22],land:[92,0,110,22],routes:'siam',

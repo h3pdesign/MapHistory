@@ -64,7 +64,7 @@ export function historiansMap(draw,{prepare}={}){
         const text=n=>p.stays.toSorted((a,b)=>a.years[0]-b.years[0]).map(s=>s.full[n]+' ('+(s.guess?['c. ','um '][n]:'')+span(...s.years)+')').join(', ')+'.'
         // The dates follow the language, so the text is made anew each time.
         Object.defineProperty(p,'record',{get:()=>[...p.points,p.names[0],[],['',0,0,''],['Home of historians','Wohnort von Historikern'],
-          ['Lived here: '+text(0),'Hier lebten: '+text(1),'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#greek-and-roman-historians'],[]]})
+          ['Lived here: '+text(0),'Hier lebten: '+text(1),'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#greek-and-roman-historians'],[]]})
       }
       homes=homes.filter(p=>p.stays.length).sort((a,b)=>b.stays[0].weight-a.stays[0].weight)
       ways=data.people.map(person=>{
