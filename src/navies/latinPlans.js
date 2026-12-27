@@ -1,8 +1,9 @@
-// What stands on the decks of the destroyers and torpedo boats of ./latinBoats.js, for src/smallCraft.js.
+// What stands on the decks of the destroyers, torpedo boats and escorts of ./latinBoats.js and ./latinEscorts.js, for src/smallCraft.js.
 import {plans} from '../smallCraftPlans.js'
 import {latinBoats} from './latinBoats.js'
+import {latinEscorts} from './latinEscorts.js'
 
-for(const [name,[,plan]] of Object.entries(latinBoats))plans[name]=plan
+for(const [name,[,plan]] of Object.entries({...latinBoats,...latinEscorts}))plans[name]=plan
 
 // Motor torpedo boats of ./latinCraft.js. Fields: see src/smallCraftPlans.js.
 const {mas15,mtb102}=plans,grey=[.17,.18,.18]
@@ -12,3 +13,5 @@ plans.mas526={...mas15,water:.3,deep:.9,rake:1.1,entry:.55,stern:.86,knuckle:[.4
 plans.ms11={...mtb102,water:.4,deep:1.3,rake:2.2,deckColour:grey,rail:[.03,.95,18],houses:[[0,3.1,[[.25,.4],[.262,1],[.29,1.3],[.42,1.4],[.43,1.1]],{rail:0,ports:false,glass:[2.6,.28,.6]}],[3.05,4,[[.29,.35],[.297,.85],[.35,1],[.36,.8]],{round:3,rail:0,glass:[3.4,.42,.42]}],[0,2.5,[.5,.76,1.15],{rail:0,ports:false}]],
   slabs:[[3.1,[[.365,1.05],[.369,1.35],[.425,1.35],[.43,1.1]],{wall:1,rail:0}]],tubs:[[.8,0,2,2.8,.75]],tubes:[[.31,1.6,2.2,2,6.6,.29]],masts:[[.44,0,7.6,.4,{r:.055,yards:[[6,1]],hoist:3,shrouds:[-1.2,.9]}]],directors:[[.38,0,3.1,'compass']],boxes:[[.55,.4,2.5,.9,.6,.3],[.66,.4,2.5,.9,.6,.3],[.72,-.3,2.5,.8,.5,.3]],cowls:[[.48,.8,0,.8,.12],[.785,.7,0,.6,.12]],
   hatches:[[.12,0,.55,.55],[.88,.6,.55,.55]],drums:[[.91,1.35,0,2.1,.2],[.93,1.35,0,2.1,.2],[.95,1.35,0,2.1,.2],[.97,1.35,0,2.1,.2]],men:[[.375,.35,3.1,0,'hands',1],[.39,-.7,3.1,-20,'glasses'],[.17,.6,0,20,'glasses']],twins:[[.8,0,2.85,180]],light:[[.15,0,0,0,'20'],[.63,0,2.5,180,'20']],buoys:[[.42,1.45,2.6]],wires:[[[.445,7.4],[.985,0],0],[[.44,7.4],[.02,0],0]]}
+plans.vtb8={...plans.mas526,deckColour:[.15,.165,.175],tubes:[[.8,1.15,1.6,1,4.6,.2,{fish:1}]],houses:[[0,1.9,[[.27,.35],[.285,.9],[.33,1.15],[.52,1.2],[.53,.95]],{rail:0,ports:false}],[1.85,2.75,[[.36,.3],[.366,.8],[.43,.9],[.44,.7]],{round:3,rail:0,glass:[2.25,.36,.42]}]],slabs:[[1.95,[[.445,.8],[.45,1.1],[.53,1.1],[.535,.9]],{wall:.8,rail:0}]],
+  masts:[[.47,0,4.4,.3,{r:.045,yards:[[3.6,.7]],hoist:2.2,shrouds:[-.8,.6]}]],men:[[.46,.35,1.95,0,'hands',1],[.48,-.5,1.95,-20,'glasses'],[.62,.2,0,175,'hands']],twins:[[.58,0,1.95,180]],drums:[[.66,1.6,0,1.85,.2],[.7,1.6,0,1.85,.2]],boxes:[[.56,.9,0,.8,.5,.25]],cowls:[[.62,.8,0,.5,.1],[.72,.6,0,.5,.1]],buoys:[[.42,1.3,1.6]],wires:[[[.475,4.2],[.985,0],0],[[.47,4.2],[.02,0],0]]}
