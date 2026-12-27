@@ -1,0 +1,39 @@
+// The exhibits that stand in the halls of science to be used: three in each hall. An exhibit is a function of its stage (stage.js) in the
+// file of its hall. entry is the discovery it belongs to, hint says what to do.
+const plants=()=>import('./plants.js'),animals=()=>import('./animals.js'),medicine=()=>import('./medicine.js'),astronomy=()=>import('./astronomy.js'),mathematics=()=>import('./mathematics.js'),
+  physics=()=>import('./physics.js'),chemistry=()=>import('./chemistry.js'),earth=()=>import('./earth.js'),technology=()=>import('./technology.js'),atoms=()=>import('./atoms.js')
+export const exhibits=[
+  {id:'flowers',hall:'plants',load:plants,entry:'1793 Sprengel learns why flowers are bright',title:['A bee among flowers','Eine Biene bei den Blüten'],hint:['Fly the bee from flower to flower.','Flieg mit der Biene von Blüte zu Blüte.']},
+  {id:'cyanotype',hall:'plants',load:plants,entry:'1843 Anna Atkins prints algae with sunlight',title:['Print with sunlight','Drucken mit Sonnenlicht'],hint:['Lay the fern on the paper, wait, then wash it.','Leg den Farn aufs Papier, warte und wasch es dann.']},
+  {id:'sap',hall:'plants',load:plants,entry:'1727 Hales measures the sap of plants',title:['How a branch drinks','Wie ein Zweig trinkt'],hint:['Move the Sun and pick leaves.','Beweg die Sonne und zupf Blätter ab.']},
+  {id:'echo',hall:'animals',load:animals,entry:'1940 Bats see with sound',title:['Hunt by ear','Jagen nach Gehör'],hint:['Steer the bat to the moth.','Steuer die Fledermaus zum Falter.']},
+  {id:'goslings',hall:'animals',load:animals,entry:'1935 The goslings that follow Konrad Lorenz',title:['Go for a walk with goslings','Mit Gänseküken spazieren gehen'],hint:['Lead Konrad Lorenz over the meadow.','Führ Konrad Lorenz über die Wiese.']},
+  {id:'droplet',hall:'animals',load:animals,entry:'1676 Leeuwenhoek reports microorganisms',title:['Life in a drop','Leben im Tropfen'],hint:['Hold the lens over the drop.','Halt die Linse über den Tropfen.']},
+  {id:'stethoscope',hall:'medicine',load:medicine,entry:'1816 Stethoscope',title:['Listen to a chest','Eine Brust abhören'],hint:['Set the tube on different places.','Setz das Rohr an verschiedene Stellen.']},
+  {id:'blood',hall:'medicine',load:medicine,entry:'1901 Blood groups',title:['Which blood is it?','Welches Blut ist es?'],hint:['Pour a vial into the two serums.','Gieß ein Röhrchen in die zwei Seren.']},
+  {id:'mould',hall:'medicine',load:medicine,entry:'1928 Fleming discovers penicillin',title:['Mould against germs','Schimmel gegen Keime'],hint:['Put the mould into the dish.','Leg den Schimmel in die Schale.']},
+  {id:'phases',hall:'astronomy',load:astronomy,entry:'-450 Anaxagoras explains eclipses',title:['Lead the Moon round','Den Mond herumführen'],hint:['Move the Moon on its path.','Beweg den Mond auf seiner Bahn.']},
+  {id:'sundial',hall:'astronomy',load:astronomy,entry:'-164 Rome receives an accurate sundial',title:['Read a Roman sundial','Eine römische Sonnenuhr lesen'],hint:['Move the Sun across the sky and higher or lower.','Beweg die Sonne über den Himmel, höher oder tiefer.']},
+  {id:'lens',hall:'astronomy',load:astronomy,entry:'1919 An eclipse proves Einstein right',title:['Bend starlight','Sternenlicht biegen'],hint:['Move the dark mass before a galaxy.','Schieb die dunkle Masse vor eine Galaxie.']},
+  {id:'monochord',hall:'mathematics',load:mathematics,entry:'-530 Pythagoras finds numbers in music',title:['Hear a fraction','Einen Bruch hören'],hint:['Move the bridge and pluck the string.','Verschieb den Steg und zupf die Saite.']},
+  {id:'abacus',hall:'mathematics',load:mathematics,entry:'1592 Cheng Dawei teaches the abacus',title:['Count on the abacus','Mit dem Abakus rechnen'],hint:['Push beads up and down on the rods.','Schieb Perlen auf den Stäben hoch und runter.']},
+  {id:'chances',hall:'mathematics',load:mathematics,entry:'1654 A game of dice gives birth to probability',title:['Throw the dice','Die Würfel werfen'],hint:['Throw once, then 300 times.','Wirf einmal, dann 300-mal.']},
+  {id:'induction',hall:'physics',load:physics,entry:'1831 Faraday discovers electromagnetic induction',title:['Light a lamp with a magnet','Mit einem Magneten Licht machen'],hint:['Move the magnet through the coil, slowly and fast.','Beweg den Magneten durch die Spule, langsam und schnell.']},
+  {id:'lightning',hall:'physics',load:physics,entry:'1752 Franklin\'s lightning rod',title:['Catch lightning','Den Blitz fangen'],hint:['Move the cloud, and take the rod off the roof.','Verschieb die Wolke und nimm die Stange vom Dach.']},
+  {id:'chladni',hall:'physics',load:physics,entry:'1787 Chladni makes sound visible',title:['See a tone','Einen Ton sehen'],hint:['Stroke the plate at different places.','Streich die Platte an verschiedenen Stellen.']},
+  {id:'swing',hall:'physics',load:physics,entry:'1583 Galileo and the swinging pendulum',title:['Let a pendulum go','Ein Pendel loslassen'],hint:['Pull the bob aside, longer or shorter, and let go.','Zieh die Kugel zur Seite, länger oder kürzer, und lass los.']},
+  {id:'candle',hall:'chemistry',load:chemistry,entry:'1774 Priestley isolates oxygen',title:['A candle under glass','Eine Kerze unter Glas'],hint:['Lower the jar, then let the new gas in.','Senk die Glocke, dann lass das neue Gas hinein.']},
+  {id:'chromatography',hall:'chemistry',load:chemistry,entry:'1903 Tsvet separates the green of leaves',title:['Take green apart','Grün zerlegen'],hint:['Pour from the flask into the tube.','Gieß aus dem Kolben in die Röhre.']},
+  {id:'cup',hall:'chemistry',load:chemistry,entry:'320 A cup that changes its colour',title:['The cup of two colours','Der Becher mit zwei Farben'],hint:['Put the lamp into the cup.','Stell die Lampe in den Becher.']},
+  {id:'dragons',hall:'earth',load:earth,entry:'132 Zhang Heng presents an instrument that detects earthquakes',title:['Eight dragons feel a quake','Acht Drachen spüren ein Beben'],hint:['Move the quake around the vessel.','Beweg das Beben um das Gefäß.']},
+  {id:'tides',hall:'earth',load:earth,entry:'-325 Pytheas links the tides to the Moon',title:['Make the tide','Ebbe und Flut machen'],hint:['Lead the Moon round the Earth.','Führ den Mond um die Erde.']},
+  {id:'drift',hall:'earth',load:earth,entry:'1912 Wegener\'s continental drift',title:['Push continents together','Kontinente zusammenschieben'],hint:['Move South America to Africa.','Schieb Südamerika an Afrika.']},
+  {id:'vending',hall:'technology',load:technology,entry:'60 Hero’s vending machine',title:['A coin for holy water','Eine Münze für Weihwasser'],hint:['Drop the coin into the slot.','Wirf die Münze in den Schlitz.']},
+  {id:'mill',hall:'technology',load:technology,entry:'-65 A water mill at the palace of Cabira',title:['Grind with water','Mit Wasser mahlen'],hint:['Pull the gate up.','Zieh den Schieber hoch.']},
+  {id:'pump',hall:'technology',load:technology,entry:'-269 Ctesibius builds a pump and a water organ',title:['Work the pump','Die Pumpe bedienen'],hint:['Move the lever up and down.','Beweg den Hebel auf und ab.']},
+  {id:'becquerel',hall:'atoms',load:atoms,entry:'1896 Becquerel detects radioactivity',title:['Rays in the dark drawer','Strahlen in der dunklen Schublade'],hint:['Move the salt and the cross, wait, then develop.','Verschieb Salz und Kreuz, warte, dann entwickle.']},
+  {id:'xray',hall:'atoms',load:atoms,entry:'1895 Röntgen discovers X-rays',title:['Look through a hand','Durch eine Hand sehen'],hint:['Move the screen over the hand and the box.','Schieb den Schirm über Hand und Kiste.']},
+  {id:'tunnel',hall:'atoms',load:atoms,entry:'1981 Scanning tunnelling microscope',title:['Feel single atoms','Einzelne Atome fühlen'],hint:['Sweep the tip from edge to edge.','Fahr mit der Spitze von Rand zu Rand.']}
+]
+export const exhibitsIn=hall=>exhibits.filter(own=>own.hall===hall)
+export const exhibitOf=entry=>exhibits.find(own=>own.entry===entry)

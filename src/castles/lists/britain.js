@@ -1,5 +1,5 @@
 // Britain and Ireland
-const england=['England','England'],wales=['Wales','Wales'],scotland=['Scotland','Schottland']
+const england=['England','England'],wales=['Wales','Wales'],scotland=['Scotland','Schottland'],ireland=['Ireland','Irland']
 export default [
   ['bodiam','bodiam',['Bodiam Castle','Bodiam Castle'],england,[1385,1920],['The house of a rich knight in the middle of a wide moat, from the building site to the ruin under ivy.','Das Haus eines reichen Ritters mitten in einem breiten Wassergraben, von der Baustelle bis zur Ruine unter Efeu.'],()=>import('../bodiam.js')],
   ['tower','tower',['Tower of London','Tower von London'],england,[1078,1845],['The White Tower of William the Conqueror behind two rings of walls, with Traitors’ Gate and the house of the crown jewels.','Der Weiße Turm Wilhelms des Eroberers hinter zwei Mauerringen, mit dem Verrätertor und dem Haus der Kronjuwelen.'],()=>import('../tower.js')],
@@ -15,5 +15,7 @@ export default [
   ['eileandonan','eileandonan',['Eilean Donan Castle','Eilean Donan Castle'],scotland,[1220,1932],['The castle on an islet where three sea lochs meet, blown up in 1719 and rebuilt 200 years later.','Die Burg auf einer Insel, wo drei Meeresarme zusammentreffen, 1719 gesprengt und 200 Jahre später neu gebaut.'],()=>import('../eileandonan.js')],
   ['caernarfon','caernarfon',['Caernarfon Castle','Caernarfon Castle'],wales,[1283,1330],['Banded walls and many-sided towers beside the Seiont: Edward I’s seat of power in Wales.','Gestreifte Mauern und vieleckige Türme am Seiont: Eduards I. Machtsitz in Wales.'],()=>import('../caernarfon.js')],
   ['harlech','harlech',['Harlech Castle','Harlech Castle'],wales,[1283,1647],['A mighty gatehouse on a steep rock that the sea once washed.','Ein mächtiges Torhaus auf einem steilen Felsen, den einst das Meer umspülte.'],()=>import('../harlech.js')],
-  ['beaumaris','beaumaris',['Beaumaris Castle','Beaumaris Castle'],wales,[1295,1330],['Two even rings of walls and a moat: the last castle of Edward I in Wales, never finished.','Zwei ebenmäßige Mauerringe und ein Wassergraben: die letzte Burg Eduards I. in Wales, nie vollendet.'],()=>import('../beaumaris.js')]
+  ['beaumaris','beaumaris',['Beaumaris Castle','Beaumaris Castle'],wales,[1295,1330],['Two even rings of walls and a moat: the last castle of Edward I in Wales, never finished.','Zwei ebenmäßige Mauerringe und ein Wassergraben: die letzte Burg Eduards I. in Wales, nie vollendet.'],()=>import('../beaumaris.js')],
+  ['trim','trim',['Trim Castle','Trim Castle'],ireland,[1172,1206],['The largest Norman castle in Ireland: a keep with twenty corners, two gates and a long wall above the Boyne.','Die größte normannische Burg Irlands: ein Wohnturm mit zwanzig Ecken, zwei Tore und eine lange Mauer über dem Boyne.'],()=>import('../trim.js')],
+  ['bunratty','bunratty',['Bunratty Castle','Bunratty Castle'],ireland,[1425,1955],['A tower house of the 15th century, its four towers joined by high arches, beside a tidal river.','Ein Wohnturm des 15. Jahrhunderts, dessen vier Türme hohe Bögen verbinden, an einem Fluss mit Ebbe und Flut.'],()=>import('../bunratty.js')]
 ]

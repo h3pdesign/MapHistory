@@ -52,7 +52,7 @@ export function house({orders,list,chunks},id,i){
 // The buttons of the map, once they are there. The overview opens over them and answers to them.
 let desk,arrive
 const arrived=new Promise(done=>{arrive=done})
-/** Opens the overview once the map has loaded: 'cards', 'tree', 'ways' or the key of an order. */
+/** Opens the overview once the map has loaded: 'cards', 'houses', 'day', 'tree', 'ways' or the key of an order. */
 export async function openOverview(start){
   await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
   return desk?.overview(start)
@@ -227,10 +227,11 @@ export function ordersMap(draw){
     const overview=async start=>{
       try{
         await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,
-          show(k){desk.choose(k);setTimeout(()=>desk.about.scrollIntoView({block:'center'}),400)},visit(item){desk.choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)}},start)
+          show(k){desk.choose(k);setTimeout(()=>desk.about.scrollIntoView({block:'center'}),400)},visit(item){desk.choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)},
+          visitPlan({span:[first,last],usual,view}){desk.choose(-1);api.setYears(Math.max(first,usual-100),Math.min(last,usual));api.camera(...view)}},start)
       }catch(error){console.error(error);all.textContent=german?'Übersicht nicht verfügbar':'Overview not available'}
     }
-    const all=button(make('div'),german?'Übersicht aller Orden':'Overview of all orders',()=>{leaving();overview('cards')})
+    const all=button(make('div'),german?'Museum der Mönche und Nonnen':'Museum of monks and nuns',()=>{leaving();overview('cards')})
     all.className='ordersOpen'
     for(const [id,[,en,de]] of Object.entries(groups)){
       const own=known.filter(([order])=>order[0]===id&&order[7]).sort(([a],[b])=>b[7]-a[7]),row=make('div','orderKeyRow'),b=button(row,'',()=>{

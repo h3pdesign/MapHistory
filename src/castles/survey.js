@@ -212,7 +212,9 @@ const OFFICES={
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
   sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
   wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],
-  eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey']
+  eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey'],
+  // No open scan: heights near the castle are estimates in its `scan` line, the land further out comes from a satellite survey.
+  ie:['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space, provided under Copernicus by the European Union and ESA','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']
 }
 
 /**

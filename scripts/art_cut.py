@@ -10,6 +10,7 @@ the kind v, which hangs the photograph instead. Works that neither way can free 
 that were taken at a slant their corners in CORNERS. Writes public/art/cut/ID.webp for the halls and public/art/cut/large/ID.webp for
 the page of the work, then run scripts/art_hang.py.
 """
+import re
 import sys
 from pathlib import Path
 import cv2
@@ -22,6 +23,8 @@ SOFT={'phidias-athena-parthenos':.12}
 AWAY={'exekias-dionysus-cup':[[(0,.9),(.62,.9),(.62,1),(0,1)],[(.9,.2),(1,.2),(1,.8),(.9,.8)]],
  'giovanni-pulpit-of-santandrea':[[(0,0),(.2,0),(.2,.3),(.215,.42),(.215,.52),(0,.52)]]}
 CROP={'simone-annunciation':.965}
+# Hangings on a plain ground, which goes as it does around altarpieces.
+PLAIN={'medieval-the-lady-and-the-unicorn'}
 
 def soft(work,folder):
     p=np.array(Image.open(folder/(work+'.png')).convert('RGBA'))
@@ -63,6 +66,9 @@ OUTLINE={
  'donatello-gattamelata-on-horseback':(2,'45,8 53,14 59,9 64,10 66,18 75,17 80,20 85,19 90,25 88,27 82,23 81,29 83,33 86.5,33 87,36 89.8,39 89.6,47.6 38,47.6 38,39 42,36 42,33 42,28 47,24 45,18 40,17 42,11 46,11'),
  'giambologna-fountain-of-neptune':(2.5,'21,5 26.5,3 34,6 32,11 30,13 32,35 35,26 45,20 45,12 50,8 56,10 55,20 63,22 67,27 72,25 73,31 66,33 62,30 63,40 63,52 60,58 60,68 56,79 63,82 66,88 75,93 80,82 83,73 90,79 94,92 98,100 13,100 16,86 17,80 21,79 24,86 26,75 33,68 32,56 29,50 28,13 23,11'),
  'bernini-ecstasy-of-saint-teresa':(1.2,'35,37 36,34 38,32.5 43,31.7 46.5,32.8 47.8,34 47.5,36.5 48.5,40 49,43 49,45 52,47 55,48.5 58,49.5 59.2,51.3 63,51 64,49.5 64,47 66,44.5 70,43 74,44 77,50 78,60 84,67 80,74 74,79 66,75 62,84 57,85 48,79 40,82 32,76 28,65 35,60 34.7,47 34,44.5 29.5,46 27,44.5 15.5,42.5 18,40.7 20.5,35.5 28,34.5 31.5,39.5 34.5,39.5'),
+ # Two arched paintings, without the wall or frame around them.
+ 'hunt-the-light-of-the-world':(0,'0,100 0,20.7 0.4278,18.09 1.704,15.52 3.806,13.05 6.699,10.7 10.33,8.525 14.64,6.558 19.56,4.833 25,3.379 30.87,2.222 37.06,1.381 43.47,0.8711 50,0.7 56.53,0.8711 62.94,1.381 69.13,2.222 75,3.379 80.44,4.833 85.36,6.558 89.67,8.525 93.3,10.7 96.19,13.05 98.3,15.52 99.57,18.09 100,20.7 100,100'),
+ 'titian-assumption-of-the-virgin':(0,'7.4,93.4 7.4,31 7.765,27.97 8.855,25 10.65,22.12 13.12,19.4 16.22,16.88 19.91,14.6 24.11,12.59 28.75,10.91 33.76,9.566 39.05,8.591 44.53,7.998 50.1,7.8 55.67,7.998 61.15,8.591 66.44,9.566 71.45,10.91 76.09,12.59 80.29,14.6 83.98,16.88 87.08,19.4 89.55,22.12 91.35,25 92.43,27.97 92.8,31 92.8,93.4'),
  'medieval-gero-cross':(0,'0,0 100,0 100,100 68,100 68,93.3 25,93.3 25,100 0,100'),
 }
 # What shows through the work: holes in the outline.
@@ -83,8 +89,30 @@ BEHIND={
  'donatello-gattamelata-on-horseback':lambda r,g,b,y:(r+g+b>420)&(y<.327),
  'memling-shrine-of-saint-ursula':lambda r,g,b,y:(b>r+14)&(y<.215),
 }
+# Paintings that do not fill their picture: arches, stepped altarpieces and panels with gaps. The ground is filled from the
+# edges in one colour, how far it may differ from its start is the number. The frame shows behind it.
+GROUND={
+ 'eyck-ghent-altarpiece':26,'pontormo-deposition-from-the-cross':26,'greco-the-burial-of-the-count-of-orgaz':14,'millais-ophelia':30,
+ 'weyden-the-descent-from-the-cross':10,
+}
+WHITE={'eyck-ghent-altarpiece','pontormo-deposition-from-the-cross','millais-ophelia'}
+# Diptychs and triptychs: each panel gets a frame of its own. The colour of the frames, whether hinges join them, and the panels as
+# left, top, right and bottom in pixels of the photograph.
+PANELS={
+ 'rubens-the-elevation-of-the-cross':('ebony',True,(3,5,284,939),(300,5,957,939),(975,5,1276,939)),
+ 'goes-portinari-altarpiece':('gilt',True,(1,1,298,543),(309,1,968,543),(979,1,1279,543)),
+ 'bosch-the-garden-of-earthly-delights':('dark',True,(8,9,298,713),(311,9,967,713),(984,9,1273,713)),
+ 'durer-the-four-apostles':('dark',False,(9,4,423,1277),(465,4,906,1277)),
+ 'piero-federico-da-montefeltro-and-battista-sforza':('gilt',False,(1,1,242,185),(257,1,498,185)),
+ 'medieval-wilton-diptych':('gilt',True,(1,9,639,986),(641,9,1279,986)),
+}
+# Upper, side and lower moulding, and the line along the picture.
+WOOD={'ebony':('#4b443f','#2b2523','#161311','#b08d4f'),'gilt':('#e3c27a','#b98d43','#8a6327','#f0d99b'),'dark':('#6d5138','#4c3624','#33241a','#d8b567')}
 # Corners of doors, clockwise from the upper left: they hang straight.
 CORNERS={
+ # These two photographs show the frame. The first keeps it, the second is cut to the painting.
+ 'memling-the-last-judgment':'.1,.1 99.9,.1 99.9,99.7 .1,99.7',
+ 'botticelli-primavera':'1.9,2.6 98.2,2.6 98.2,97.2 1.9,97.2',
  'medieval-bronze-doors-of-hildesheim':'17,12.4 80.6,10.6 81.4,95 17,95',
  'ghiberti-gates-of-paradise':'11,5 90.5,5 91.5,94 9.5,94',
  'rude-the-departure-of-the-volunteers':'9.5,14.2 87,14.2 87,84.5 9.5,84.5',
@@ -123,6 +151,37 @@ def outlined(work):
         a=np.clip((cv2.GaussianBlur(a,(5,5),0).astype(np.float32)-90)*1.6,0,255).astype(np.uint8)
     for hole in HOLES.get(work,[]):cv2.fillPoly(a,[points(hole,w,h).astype(np.int32)],0,cv2.LINE_AA)
     return np.dstack([p,main_parts(behind(work,p,a),.004)])
+def grounded(work):
+    p=photograph(work);h,w=p.shape[:2]
+    mask,near=np.zeros((h+2,w+2),np.uint8),(GROUND[work],)*3
+    edge=p[0].astype(np.int32),p[-1].astype(np.int32)
+    ground=p[0,0].astype(np.int32) if work not in WHITE else np.array([255]*3)
+    for y,row in zip((0,h-1),edge):
+        for x in range(0,w,2):
+            if not mask[y+1,x+1] and np.abs(row[x]-ground).max()<=GROUND[work]:cv2.floodFill(p.copy(),mask,(x,y),0,near,near,4|255<<8|cv2.FLOODFILL_MASK_ONLY|cv2.FLOODFILL_FIXED_RANGE)
+    a=cv2.GaussianBlur(255-cv2.dilate(mask[1:-1,1:-1],np.ones((3,3))),(3,3),0)
+    return np.dstack([p,a])
+def framed(work):
+    wood,hinged,*boxes=PANELS[work]
+    p=photograph(work);h=max(b[3]-b[1] for b in boxes);w=sum(b[2]-b[0] for b in boxes)
+    # Drawn larger where the photograph is small, so that the mouldings stay sharp.
+    k=max(1,round(1200/w));H=h*k;f=round(k*min(h,w)*.034);gap=round(f*(.16 if hinged else 1.1))
+    top,side,low,line=(np.array([int(c[i:i+2],16) for i in (1,3,5)],np.float32) for c in WOOD[wood])
+    out=np.zeros((H+2*f,w*k+2*f*len(boxes)+gap*(len(boxes)-1),4),np.uint8);x=0
+    # The moulding from outside in: a round edge, a hollow and a bead.
+    profile=np.interp(np.linspace(0,1,f),[0,.07,.2,.34,.42,.6,.78,.84,.9,1],[.45,1.02,1.22,1,.74,.86,1.08,1.16,.7,.6])
+    for left,upper,right,lower in boxes:
+        W=(right-left)*k;panel=cv2.resize(p[upper:lower,left:right],(W,H),interpolation=cv2.INTER_CUBIC)
+        yy,xx=np.mgrid[:H+2*f,:W+2*f];ends=np.minimum(yy,H+2*f-1-yy);sides=np.minimum(xx,W+2*f-1-xx);deep=np.minimum(np.minimum(sides,ends),f-1)
+        tone=np.where((sides<ends)[...,None],side,np.where((yy<H/2)[...,None],top,low))*profile[deep][...,None]
+        tone[deep>=f-max(2,f//9)]=line
+        # The picture lies a little deeper than its frame.
+        tone[f:-f,f:-f]=panel*(.62+.38*np.clip(np.minimum(yy-f,xx-f)/(f*.5),0,1)[f:-f,f:-f])[...,None]
+        out[:,x:x+W+2*f]=np.dstack([np.clip(tone,0,255),np.full(tone.shape[:2],255)]);x+=W+2*f+gap
+        if hinged and right!=boxes[-1][2]:
+            for y in (round(len(out)*.16),round(len(out)*.84)):
+                a,q=x-gap//2,max(2,f//5);out[y-f:y+f,a-q:a+q]=[*(line*.42),255];out[y-f:y+f,a-q//3:a+q//3]=[*(line*.8),255]
+    return out
 def straight(work):
     p=photograph(work);h,w=p.shape[:2]
     c=points(CORNERS[work],w,h)
@@ -133,7 +192,9 @@ def straight(work):
 def freed(work,kind,folder):
     if work in CORNERS:return straight(work)
     if work in OUTLINE:return outlined(work)
-    if kind=='n' and not (folder/(work+'.png')).exists():return filled(work)
+    if work in GROUND:return grounded(work)
+    if work in PANELS:return framed(work)
+    if work in PLAIN or kind=='n' and not (folder/(work+'.png')).exists():return filled(work)
     p=soft(work,folder)
     p[...,3]=main_parts(behind(work,p[...,:3],p[...,3]),.004) if work in BEHIND else p[...,3]
     return p
@@ -142,15 +203,18 @@ if __name__=='__main__':
     if len(sys.argv)<2:sys.exit(__doc__)
     out=ROOT/'public/art/cut'
     (out/'large').mkdir(parents=True,exist_ok=True)
-    chosen=[x for hall in read() for x in hall['w'] if x['k'] in 'ocn' or x['id'] in CORNERS]
+    chosen=[x for hall in read() for x in hall['w'] if x['k'] in 'ocn' or x['id'] in {*CORNERS,*PLAIN,*GROUND,*OUTLINE,*PANELS}]
+    # Those shown as models have their picture from scripts/art-model-pictures.mjs.
+    models=set(re.findall(r"^  '([a-z0-9-]+)':",(ROOT/'src/artModels.js').read_text(),re.M))
     for x in chosen:
+        if x['id'] in models:continue
         if len(sys.argv)>2 and x['id'] not in sys.argv[2:]:continue
         picture=Image.fromarray(freed(x['id'],x['k'],Path(sys.argv[1])))
         picture=picture.crop(picture.getchannel('A').point(lambda v:255*(v>40)).getbbox())
         for path,size,quality in (out/'large',(1200,1100),74),(out,(640,520),76):
             picture.thumbnail(size,1)
             picture.save(path/(x['id']+'.webp'),quality=quality,alpha_quality=80,method=6)
-    names={x['id'] for x in chosen}
+    names={x['id'] for x in chosen}|models
     for old in [*out.glob('*.webp'),*out.glob('large/*.webp')]:
         if old.stem not in names:old.unlink()
     print(len(names),'works,',sum(f.stat().st_size for f in out.rglob('*.webp'))//1000,'KB')

@@ -5,6 +5,8 @@ import {unpack} from './megalithMap.js'
 import {alive,dates,groups,house} from './ordersMap.js'
 import {distance,orderColours} from './orderColours.js'
 import {habit} from './habits.js'
+import {days,figuresOf,hours,models,orderOf,planOrders} from './monasteryLife.js'
+import {cities} from './plans.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/orders/'+file+'.json',import.meta.url)))
 const [map,list,ways]=await Promise.all(['map','sites','overview'].map(read))
 const chunks=unpack(list),n=list.kind.length
@@ -70,4 +72,32 @@ test('every order has a colour of its own on which the white sign can be read',(
     assert.ok(1.05/(light(colour)+.05)>=3,map.orders[k][1])
     for(const other of colours.slice(k+1))assert.ok(distance(colour,other)>.02,map.orders[k][1])
   })
+})
+test('every second figure has a name, a picture and words with a source',()=>{
+  assert.ok(ways.filter(way=>way[13]).length>=16)
+  ways.forEach((way,k)=>{
+    const drawn=figuresOf(way,map.orders[k][0])
+    assert.equal(drawn.length,(way[7]?1:0)+(way[13]?1:0),way[0])
+    for(const [name,figure] of drawn)assert.ok(name[0]&&name[1]&&/^<svg/.test(habit(figure,way[5])),way[0])
+    if(!way[13])return
+    const [,,words,[,url]]=way[13]
+    assert.ok(words[0]&&words[1],way[0])
+    assert.match(url,/^https:/,way[0])
+    assert.doesNotMatch(url,/wikipedia/,way[0])
+  })
+})
+test('every ground plan in the museum has a picture and a known order',async()=>{
+  const plans=cities.filter(city=>city.region==='monasteries'),ids=plans.map(({id})=>id)
+  assert.ok(Object.values(planOrders).flat().every(id=>ids.includes(id)))
+  for(const {id} of plans){
+    assert.ok(!orderOf[id]||ways.some(way=>way[0]===orderOf[id]),id)
+    assert.match(await readFile(new URL('../public/orders/plans/'+id+'.svg',import.meta.url),'utf8'),/^<svg/,id)
+  }
+})
+test('each day runs from midnight in order, and every room of the patterns has two names',()=>{
+  for(const {name,parts} of days){
+    assert.equal(parts[0][0],0,name[0])
+    assert.ok(parts.every(([from,kind],i)=>hours[kind]&&from<24&&(!i||from>parts[i-1][0])),name[0])
+  }
+  for(const {id,rooms} of models)for(const [,,,title,text] of rooms)assert.ok(!title||title[0]&&title[1]&&text[0]&&text[1],id)
 })
