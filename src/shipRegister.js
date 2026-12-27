@@ -18,6 +18,7 @@ import {modelTools} from './modelTools.js'
 import {driveOf} from './motors.js'
 import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
 import {century,grouped,tileWall} from './tileWall.js'
+import {sizeSlider} from './museum.js'
 import {shipMuseum} from './shipMuseum.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {landLevel,shipLevel,sureMark} from './certainty.js'
@@ -141,7 +142,7 @@ export function createShips(leave){
     <div class="shipWall"><p class="shipLead"></p><div class="wonderLead" hidden></div><section class="shipSpecials"><div class="wallHead"><h2></h2></div><div></div></section><div class="shipTiles"></div><button class="shipMore"></button></div>
     <article class="shipOne" tabindex="-1" hidden></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),theme=q('[data-theme]'),build=q('[data-build]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),filters=q('#shipFilters'),filterButton=q('[data-more]'),partChips=q('.shipParts'),chips=q('.shipPeriods:not(.shipParts,.shipNations)'),nations=q('.shipNations'),views=q('.shipViews'),wonderLead=q('.wonderLead')
+  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),theme=q('[data-theme]'),build=q('[data-build]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),filters=q('#shipFilters'),filterButton=q('[data-more]'),partChips=q('.shipParts'),chips=q('.shipPeriods:not(.shipParts,.shipNations)'),nations=q('.shipNations'),views=q('.shipViews'),slider=sizeSlider(wall,'.shipTile'),wonderLead=q('.wonderLead')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -171,6 +172,8 @@ export function createShips(leave){
     specials:()=>Object.entries(specials).map(([id,{title,cover}])=>({name:t(...title),cover,open:()=>showSpecial(id)})),
     lobbyLinks:()=>make('div','shipLinks',inward(t('Compare sizes','Größen vergleichen'),'#compare'))})
   wall.after(museum.el)
+  views.after(slider)
+  addEventListener('museumsize',rows.refit)
   const inMuseum=()=>view==='museum',room=()=>inMuseum()?museum.scroller:wall
   /** Shows the museum or the gallery, or neither beside the page of a model. */
   function openRoom(open){
@@ -248,7 +251,7 @@ export function createShips(leave){
     // The ships found stand at the top.
     q('.shipSpecials').hidden=!!(part&&part!=='ships'||order.value!=='kind'||terms[0]||kind.value||country.value||theme.value||build.value||guns||time||story.getAttribute('aria-pressed')==='true')
     const plain=!used&&!terms[0]
-    order.hidden=nations.hidden=inMuseum()
+    order.hidden=nations.hidden=slider.hidden=inMuseum()
     for(const b of views.children)b.setAttribute('aria-pressed',String(b.dataset.view===view))
     // The lobby shows a few of all models only, so the number is taken before.
     const total=found.length

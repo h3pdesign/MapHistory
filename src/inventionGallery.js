@@ -136,8 +136,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     })
     wall.className='galleryWall '+wallOf
     wall.replaceChildren(museumNav('inventions'),...drawn.length?drawn.map(d=>d.el):[make('p',t('Nothing found. Try another word or period.','Nichts gefunden. Versuchen Sie ein anderes Wort oder einen anderen Zeitraum.'))])
-    plan.el.hidden=drawn.length<2
-    plan.draw(drawn)
+    plan.el.hidden=!drawn.length
+    plan.draw(drawn.length<2?[]:drawn)
   }
   const fmt=year=>year<0?t(-year+' BCE',-year+' v. Chr.'):String(year)
   function labels(){
