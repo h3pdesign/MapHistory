@@ -66,7 +66,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://orbiseum.com/#history?area=ú&amp;orders=cards"><img src="docs/images/orders.webp" alt="Overview of the Christian orders with their habits and founding years"></a>
+<a href="https://orbiseum.com/#history?area=ú&amp;orders=cards"><img src="docs/images/orders.webp" alt="The museum of monks and nuns with figures of the orders in their habits"></a>
 <p><strong>Monks, nuns and knights.</strong> Nearly 100 Christian orders with their habits, rules and <a href="https://orbiseum.com/#history?area=ú&amp;orders=tree">family tree</a>, and their houses on the map.</p>
 </td>
 <td width="50%" valign="top">
