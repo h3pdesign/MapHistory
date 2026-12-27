@@ -33,10 +33,15 @@ async function each(jobs,draw){
 if(!small&&!onlyParts)await each(chosen.map(({id})=>({id,file:`public/castles/tables/${id}.webp`})),async({id})=>{
   const [{castleStage},{castles3d},{setTable}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js'),import('/scripts/castleTable/table.js')]),castle=await castles3d.find(c=>c.id===id).load()
   const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),{small:true}),S=1300
-  stage.show(false);setTable(stage,S,S)
-  const all=Object.assign(document.createElement('canvas'),{width:S,height:S}),c=all.getContext('2d',{willReadFrequently:true});c.drawImage(stage.canvas,0,0);stage.dispose()
-  const {data}=c.getImageData(0,0,S,S);let x0=S,x1=0,y0=S,y1=0
-  for(let i=3,p=0;i<data.length;i+=4,p++)if(data[i]>60){const x=p%S,y=p/S|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  stage.show(false)
+  const all=Object.assign(document.createElement('canvas'),{width:S,height:S}),c=all.getContext('2d',{willReadFrequently:true}),draw=setTable(stage,S,S);let x0,x1,y0,y1
+  // A castle high on a rock needs more room above.
+  for(const away of [1,1.35,1.8]){
+    draw(away);c.clearRect(0,0,S,S);c.drawImage(stage.canvas,0,0);const {data}=c.getImageData(0,0,S,S);[x0,x1,y0,y1]=[S,0,S,0]
+    for(let i=3,p=0;i<data.length;i+=4,p++)if(data[i]>60){const x=p%S,y=p/S|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+    if(y0)break
+  }
+  stage.dispose()
   // All pictures have one size, so that the halls keep their place while they load. The table stands at the foot.
   const w=x1-x0+1,h=y1-y0+1,k=Math.min(640/w,600/h),out=Object.assign(document.createElement('canvas'),{width:640,height:600}),d=out.getContext('2d')
   d.imageSmoothingQuality='high';d.drawImage(all,x0,y0,w,h,(640-w*k)/2,600-h*k,w*k,h*k)

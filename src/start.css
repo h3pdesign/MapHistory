@@ -201,6 +201,8 @@
 .feature li a{display:block;color:inherit;text-decoration:none}
 .feature li img{display:block;width:100%;height:96px;border-radius:7px;object-fit:cover;object-position:50% 25%;transition:filter .15s}
 .feature .now img{outline:2px solid #e9b45f;outline-offset:2px}
+.castles3d .about nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px}
+.castles3d .about nav a{color:#e9c890;text-underline-offset:3px}
 .castles3d li{flex-basis:196px}
 .castles3d li img{height:122px;object-position:50%}
 .feature li a:hover img{filter:brightness(1.16)}

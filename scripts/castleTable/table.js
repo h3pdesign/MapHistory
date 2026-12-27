@@ -7,9 +7,16 @@ const rad=Math.PI/180
 /** The piece of land: [x, z, half its width, bearing it is seen from]. A castle may name its own as `table`, otherwise it follows from its views. */
 export const piece=({table,home,mini})=>table||[(home[0][0]+(mini?mini.view[0][0]:home[0][0]))/2,(home[0][2]+(mini?mini.view[0][2]:home[0][2]))/2,Math.max(home[3]*.38,mini?mini.view[3]*.3:0),mini?mini.view[1]:home[1]]
 
-/** Draws the table on the canvas of stage, the stage of src/castles/view.js, on a clear ground, wide by high pixels large. */
+/** The bearing nearest to from at which no high wall of earth stands in front of the castle, as on a slope that falls away behind it. */
+function open([x,z,half,from],ground,water){
+  const edge=turn=>{const a=(from+turn)*rad,out=[Math.sin(a),-Math.cos(a)];return [...Array(21).keys()].map(i=>(i/10-1)*half).map(s=>Math.max(ground(x+out[0]*half-out[1]*s,z+out[1]*half+out[0]*s),water))}
+  const mean=l=>l.reduce((a,b)=>a+b)/l.length,low=Math.min(...[0,90,180,270].flatMap(edge)),wall=turn=>(mean(edge(turn))-low)/half,turns=[0,30,-30,60,-60,90,-90,135,-135,180]
+  return from+(turns.find(turn=>wall(turn)<.4)??turns.reduce((a,b)=>wall(b)<wall(a)?b:a))
+}
+
+/** Sets the castle of stage, the stage of src/castles/view.js, on its table. Returns a function that draws it on a clear ground, wide by high pixels large and smaller by the factor away. */
 export function setTable(stage,wide,high){
-  const {scene,camera,renderer,ground,solid,dome,water}=stage.parts(),[x,z,half,from]=piece(stage.castle)
+  const {scene,camera,renderer,ground,solid,dome,water}=stage.parts(),place=piece(stage.castle),[x,z,half]=place,from=stage.castle.table?place[3]:open(place,ground,water)
   // A first small picture sets up light and shade.
   renderer.setPixelRatio(1);renderer.setSize(64,64,false);stage.paint()
   dome.visible=false;scene.fog=null;renderer.setClearColor(0,0)
@@ -37,7 +44,10 @@ export function setTable(stage,wide,high){
   frame(stand,half*2,half*2,-low)
   // Light from the front left, whatever the bearing.
   stage.setSun([from-52,44]);renderer.shadowMap.needsUpdate=true
-  const up=31*rad,far=half*7.2,look=new T.Vector3(x,low+half*.42,z),eye=look.clone().addScaledVector(deep,Math.cos(up)*far).add(new T.Vector3(0,Math.sin(up)*far,0))
-  camera.fov=25;camera.aspect=wide/high;camera.near=far*.3;camera.far=far*3;camera.position.copy(eye);camera.lookAt(look);camera.updateProjectionMatrix()
-  renderer.setSize(wide,high,false);renderer.render(scene,camera)
+  const up=31*rad,far=half*7.2
+  renderer.setSize(wide,high,false)
+  return (away=1)=>{
+    const look=new T.Vector3(x,low+half*.42*away,z),eye=look.clone().addScaledVector(deep,Math.cos(up)*far).add(new T.Vector3(0,Math.sin(up)*far,0))
+    camera.fov=25*away;camera.aspect=wide/high;camera.near=far*.3;camera.far=far*3;camera.position.copy(eye);camera.lookAt(look);camera.updateProjectionMatrix();renderer.render(scene,camera)
+  }
 }
