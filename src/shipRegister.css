@@ -24,7 +24,7 @@
 .shipOne:focus{outline:0}
 .shipWall{padding:16px 24px 32px}
 .shipLead{max-width:70ch;margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--muted)}
-#ships .shipLead button{height:auto;text-align:left}
+:is(#ships,#models) .shipLead button{height:auto;text-align:left}
 .shipSpecials:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:16px}
 #ships .shipSpecial{display:flex;align-items:center;justify-content:start;gap:16px;width:100%;height:auto;padding:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--tint);text-align:left;white-space:normal}
 .shipFeature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--tint)}
