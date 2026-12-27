@@ -1,6 +1,7 @@
 import {surveyed} from './survey.js'
-import {face,mason,side} from './facade.js'
-import {arc,ASHLAR,at,CLOTH,frame,GLASS,IRON,PAVING,PLAIN,rect,RUBBLE,SLATE,WOOD} from './kit.js'
+import {face,side} from './facade.js'
+import {every,isles} from './isles.js'
+import {arc,ASHLAR,at,frame,GLASS,IRON,PAVING,PLAIN,rect,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // Edinburgh Castle, drawn by hand on a laser scan of walls and roofs (Scottish Public Sector LiDAR, phase 5) after photographs of
 // all its sides. Level 0 lies 112 m above the sea, at the foot of the New Barracks; the upper ward lies about 20 m higher.
@@ -8,41 +9,7 @@ const STONE='#aba291',PINK='#ada08f',GATE='#bfae8e',TRIM='#bdb19c',ROOF='#646a70
 const story=(name,text)=>({item:{name,text}})
 
 function more(k,ground,p){
-  const m=mason(k,{stone:STONE,trim:TRIM,roof:ROOF,metal:'#3f4346'}),{rows,ledge,block,arch,loose,steps}=m,u=k.using
-  // Windows: sashes with white bars, tall ones of the halls with stone crosses, slits and small chapel windows.
-  const sash={n:1,w:1.05,h:1.85,kind:'rect',back:'glass',deep:.24,over:false,sill:true,bars:[3,4,BAR]},small={...sash,w:.8,h:1.15,bars:[2,2,BAR]},tall={...sash,w:1.15,h:2.4,bars:[3,5,BAR]}
-  const cross={n:2,w:.75,h:3.3,gap:.18,kind:'rect',back:'pane',deep:.35,over:false,frame:[TRIM,.2],bars:[1,2,TRIM]},slit={n:1,w:.22,h:1.1,kind:'rect',back:'dark',deep:.5,over:false,sill:false},door={n:1,w:1.3,h:2.4,kind:'rect',back:'door',deep:.4,over:false,sill:false}
-  /** A wall on a slope: points [x, z, foot, top] with the outside on the left; its foot stands out by batter. */
-  function rampart(points,{thick=1.5,batter=.8,cope=true}={}){
-    const side_=points.map((q,i)=>{
-      const n=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [(b[1]-a[1])/l,-(b[0]-a[0])/l]},a=i?n(points[i-1],q):n(q,points[1]),b=i<points.length-1?n(q,points[i+1]):a,c=Math.max(.35,1+a[0]*b[0]+a[1]*b[1])
-      return [(a[0]+b[0])/c,(a[1]+b[1])/c]
-    }),out=(i,d,y)=>[points[i][0]+side_[i][0]*d,y,points[i][1]+side_[i][1]*d]
-    for(let i=0;i<points.length-1;i++)k.sweep([i,i+1].map(j=>[out(j,batter,points[j][2]),out(j,0,points[j][3]),out(j,-thick,points[j][3]),out(j,-thick,points[j][2])]))
-    if(cope)loose(TRIM,PLAIN,()=>{for(let i=0;i<points.length-1;i++)k.beam(out(i,-thick/2,points[i][3]+.06),out(i+1,-thick/2,points[i+1][3]+.06),thick+.22,.16)})
-  }
-  /**
-   * A house over a rectangle: middle, bearing of its long side, length, width, foot, eaves and ridge. Its faces are R and L, the long
-   * ones to the right and left of that bearing, E at its end and S at its start: [[sill, places, window]] for each.
-   */
-  function house(x,z,turn,l,w,y0,y1,top,{R,L,E,S,hip=0,crow='ES',over=.25,ink=ROOF,kind=SLATE,extra=[]}={}){
-    const f=frame(x,z,turn),r=rect(f,l,w),of={L:face(r[1],r[0]),R:face(r[3],r[2]),E:face(r[2],r[1]),S:face(r[0],r[3])},open=[...extra]
-    for(const [name,list] of Object.entries({R,L,E,S}))if(list)open.push(...rows(of[name],list))
-    k.solid(r,y0,y1,{openings:open})
-    if(top>y1)u({ink,kind},()=>k.roof(f,l-(hip?0:.5),w,y1,top-y1,{over,hip}))
-    if(top>y1&&!hip)for(const n of 'ES'){if(crow.includes(n))steps(of[n],y1,top+.35,{n:Math.max(5,Math.round(w/1.15)),out:.02,ink:TRIM});else{const g=of[n];u({ink:STONE},()=>k.plate(g.frame(g.long/2,-.25),[[-g.long/2,y1],[g.long/2,y1],[0,top]],[],.5))}}
-    return {f,...of}
-  }
-  const every=(from,to,n)=>Array.from({length:n},(_,i)=>from+(to-from)*(n>1?i/(n-1):0))
-  /** Chimney of ashlar with pots: middle, direction, length, foot and top. */
-  const stack=(x,z,turn,l,y0,y1,{w=.95}={})=>{const f=frame(x,z,turn);u({ink:STONE,kind:ASHLAR},()=>k.solid(rect(f,l,w),y0,y1));loose(TRIM,PLAIN,()=>k.solid(rect(f,l+.24,w+.24),y1-.3,y1));loose('#b08a68',PLAIN,()=>{const n=Math.max(1,Math.round(l/.75));for(let i=0;i<n;i++){const [a,b]=at(f,(i-(n-1)/2)*.7,0);k.cone(a,b,.17,.13,y1-.05,y1+.65,7)}})}
-  /** A curved cap of lead with ribs and a gilded ball. */
-  const cap=(x,z,r,y,h,n=8,ink=LEAD)=>{const q=[[r+.16,0],[r*1.02,h*.1],[r*.93,h*.32],[r*.62,h*.6],[r*.26,h*.8],[.08,h]];u({ink,kind:PLAIN},()=>{for(let i=0;i<q.length-1;i++)k.cone(x,z,q[i][0],q[i+1][0],y+q[i][1],y+q[i+1][1],n)});loose('#c9a950',IRON,()=>{k.cone(x,z,.05,.03,y+h-.1,y+h+1,6);k.cone(x,z,.04,.18,y+h+.15,y+h+.32,8);k.cone(x,z,.18,.04,y+h+.32,y+h+.5,8)})}
-  const battle=(ring,y,o)=>k.parapet(ring,y,{thick:.45,breast:.7,high:.75,merlon:1.3,gap:.7,loops:false,...o})
-  /** A gun on a garrison carriage. */
-  const gun=(x,z,turn,y=ground(x,z),s=1)=>{const f=frame(x,z,turn),q=(a,b,h)=>{const [e,n]=at(f,a*s,b*s);return [e,y+h*s,n]};loose('#2f3133',IRON,()=>{const a=q(-.8,0,.85),b=q(.4,0,.95),c=q(1.5,0,1.04);k.beam(a,b,.42*s);k.beam(b,c,.3*s)});loose('#5a5348',WOOD,()=>{for(const b of [-.32,.32]){k.beam(q(-1,b,.45),q(.7,b,.6),.14*s,.42*s);for(const a of [-.7,.5])k.cone(...at(f,a*s,b*1.35*s),.24*s,.24*s,y,y+.42*s,8)}})}
-  const flag=(x,z,y,h,mark)=>{loose('#e4e2da',PLAIN,()=>k.cone(x,z,.11,.05,y,y+h,7));if(mark)loose('#2b5b9c',CLOTH,()=>{const q=[[x+.1,y+h-1.9,z],[x+2.9,y+h-1.7,z+.6],[x+2.9,y+h-.1,z+.6],[x+.1,y+h-.2,z]];k.quad(...q);k.quad(...[...q].reverse());u({ink:'#f3f1ea'},()=>{k.beam(q[0],q[2],.05,.3);k.beam(q[1],q[3],.05,.3)})})}
-
+  const {m,sash,small,tall,slit,cross,door,rampart,house,stack,cap,battle,gun,flag}=isles(k,ground,{stone:STONE,trim:TRIM,roof:ROOF,lead:LEAD,bar:BAR}),{rows,ledge,block,arch,loose,steps}=m,u=k.using
   u({ink:STONE,kind:RUBBLE},()=>{
   /* ---- Walls of the lower and middle ward ---- */
   u(story(['Outer walls','Äußere Mauern'],['Batteries and walls follow every bend of the rock. Most of them were built or rebuilt between the 1650s and the 1740s, the last time against the Jacobites.','Batterien und Mauern folgen jeder Biegung des Felsens. Die meisten entstanden oder wurden erneuert zwischen den 1650er- und den 1740er-Jahren, zuletzt gegen die Jakobiten.']),()=>{
