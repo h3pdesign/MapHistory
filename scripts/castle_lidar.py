@@ -89,6 +89,8 @@ SCANS = {
     'warwick': england('SP2560', 'SP2565'),
     'bamburgh': england('NU1530', 'NU1535'),
     'alnwick': england('NU1510'),
+    'leeds': england('TQ8050'),
+    'rochester': england('TQ7065'),
 }
 R = 2  # squares per metre
 

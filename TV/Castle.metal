@@ -24,6 +24,9 @@ float soft(float2 p){float2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix
 float cloud(float2 p){return soft(p)*.5+soft(p*2.1+7.3)*.27+soft(p*4.3+1.7)*.15+soft(p*8.7+3.1)*.08;}
 float grain(float3 p,float3 n){float3 w=abs(n);w/=w.x+w.y+w.z;return cloud(p.zy)*w.x+cloud(p.xz)*w.y+cloud(p.xy)*w.z;}
 
+/// The website lets glass and water mirror the sky by the time of day, see glaze in src/castles/view.js. Here they take a fixed colour.
+static float3 glaze(float3 a,float3 b,float w) {return mix(a,b,w);}
+
 static float3 display(float3 c) {return select(pow(max(c,.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
 /// The tone mapping of three.js, ACES as fitted by Stephen Hill.
 static float3 toned(float3 c,float bright) {
@@ -119,14 +122,14 @@ else if(kind==17.){
   float2 q=abs(c-float2(.5,mix(.5,.47,low)))-mix(float2(.19,.27),float2(.23,.33),low);float d=max(q.x,q.y),there=step(0.,vWall.y)*(1.-smoothstep(.3,.9,wide));
   ink*=.84+.18*big+.14*mid;ink*=1.-(1.-smoothstep(.03,.03+a,c.y))*.14*there;ink=mix(ink,ink*.72,1.-smoothstep(0.,.22,vWall.y));
   float frame=1.-smoothstep(.035,.035+a,d),pane=1.-smoothstep(-a*.5,a*.5,d),bar=1.-smoothstep(.012,.012+a,min(abs(c.x-.5),abs(c.y-.6)));
-  ink=mix(ink,float3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(float3(.035,.045,.055),float3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,float3(.62,.6,.54),pane*bar*there*.75);
+  ink=mix(ink,float3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(float3(.035,.045,.055),float3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,float3(.62,.6,.54),pane*bar*there*.75);ink=glaze(ink,ink,pane*there*(1.-bar*.75));
   ink*=1.-smoothstep(.3,.9,wide)*.22;
 }
 else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
   float2 p=vAt.xz;float3 eye=light.eye-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*float2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*float2(.34,.6)+swell*2.),w=cloud(p*1.3);
   ink*=.8+.2*cloud(p*.008)+.24*(swell-.5)+(.4*(chop-.5)+.3*(w-.5))*calm;
-  ink=mix(ink,float3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
+  ink=glaze(ink,float3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
   bend+=float3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
 }
         colour=ink;
@@ -147,7 +150,7 @@ ink=mix(ink,light.tree*(.55+.5*mid),lies.b*.85*(1.-rocks));
 ink=mix(ink,light.path*(.8+.3*fine)*(.88+.24*mid),smoothstep(.35,.65,lies.r+(fine-.5)*.2)*.92);
 float wet=smoothstep(.4,.6,lies.g)*(1.-smoothstep(.1,.25,steep));
 air=mix(1.,air,.6);ink*=.78+.44*fine;
-if(wet>0.){float glance=pow(1.-max(normalize(light.eye-vAt).y,0.),4.);ink=mix(ink,mix(light.water*(.8+.4*mid),float3(.55,.66,.74),glance*.8),wet);}
+if(wet>0.){float glance=pow(1.-max(normalize(light.eye-vAt).y,0.),4.);ink=mix(ink,light.water*(.8+.4*mid),wet);ink=glaze(ink,float3(.55,.66,.74),glance*.8*wet);}
 bend+=(1.-wet*.8)*float3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-light.eye)));
         colour=ink;
     }

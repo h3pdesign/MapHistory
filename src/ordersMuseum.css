@@ -54,6 +54,11 @@
 .planRow .exhibitLabel small{color:var(--muted)}
 .planHall .hallHead h2{font-size:25px!important}
 .planHall{margin:0 -20px}
+.hallFloor:has(.solidHouse){--row:440px;--base:150px}
+.hallFloor img.solidHouse{width:290px;height:auto;max-width:calc(100vw - 60px);max-height:none}
+.hallFloor img.solidHouse+.exhibitLabel{align-self:center;width:300px;max-width:calc(100vw - 52px)}
+@media(max-width:700px){.hallFloor img.solidHouse{width:240px}}
+.planRow img.solidHouse{width:100%;height:auto}
 .planHall:first-of-type{margin-top:16px}
 /* Model plans */
 #atlas .modelBox{padding:0;border:0}
