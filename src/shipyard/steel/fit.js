@@ -43,10 +43,13 @@ export function gunFront(y,z,d,own,s=1){
 
 /* What stands in the rooms, from the side: from, to, floor, ceiling. */
 const engine=(x,x2,z,z2)=>{const h=Math.min(5,z2-z-.8),m=z+.6+h*.42;return [ring(x+.9+h*.3,m,h*.32,{f:PALE,w:.5}),box(x+.9+h*.3,m-h*.22,x2-1.4,m+h*.22,PALE,{w:.5}),box(x+(x2-x)*.45,z+.6,x+(x2-x)*.8,m+h*.4,PALE,{w:.5}),many(span(x+2+h*.3,x2-1.8,.7).map(q=>[[q,m-h*.2],[q,m+h*.2]]),{w:.2}),bar([x,m],[x+1,m],.5,DIM)]}
+// A ship's diesel with nine cylinders, its exhaust pipe and the gear. s: 1 has the gear at the forward end, -1 at the after end.
+const motor=(x,x2,z,z2,s)=>{const w=x2-x,q=(a,b)=>[s>0?x+a*w:x2-a*w,z+b],h=Math.min(4.8,z2-z-1.2),b=(a,c,d,e,f,o)=>area([q(a,c),q(d,c),q(d,e),q(a,e)],f,o);return [bar(q(0,h*.3),q(1,h*.3),.4,DIM),b(.15,.3,.68,h*.55,SIDE,{w:.5}),b(.15,h*.55,.68,h*.92,PALE,{w:.5}),span(0,8,1).map(i=>[b(.165+i*.0565,h*.6,.21+i*.0565,h,PALE,{w:.35}),b(.18+i*.0565,h,.195+i*.0565,h+.45,DIM,{w:.25})]),line([q(.15,h*.7),q(.1,h*.72),q(.08,h*.95)],{w:2.6,c:DIM}),ring(...q(.08,h+.25),.5,{f:PALE,w:.6}),b(.74,.2,.96,h*.38,SIDE,{w:.5}),b(.76,h*.38,.84,h*.62,PALE,{w:.4}),b(.85,h*.38,.94,h*.55,PALE,{w:.4})]}
 export const inside={
   boiler:(x,x2,z,z2)=>{const n=Math.max(1,Math.round((x2-x)/6.5)),w=(x2-x)/n-.8,h=Math.min(6.4,z2-z-1);return span(0,n-1,1).map(i=>{const q=x+.4+i*(x2-x)/n,b=z+.35;return [area([[q,b],[q+w,b],[q+w*.8,b+h*.86],[q+w*.2,b+h*.86]],'#efe3dc',{w:.5}),ring(q+w/2,b+h*.84,h*.12,{f:PALE,w:.5}),ring(q+w*.18,b+h*.13,h*.08,{f:PALE,w:.4}),ring(q+w*.82,b+h*.13,h*.08,{f:PALE,w:.4}),many([[[q+w*.18,b+h*.2],[q+w*.45,b+h*.75]],[[q+w*.82,b+h*.2],[q+w*.55,b+h*.75]]],{w:.4}),area([[q+w*.4,b+.1],[q+w*.6,b+.1],[q+w*.5,b+h*.35]],HEAT,{w:.3})]})},
   turbine:engine,
-  diesel:(x,x2,z,z2)=>{const h=Math.min(3.6,z2-z-.9),n=Math.max(1,Math.round((x2-x)/9)),w=(x2-x)/n-1;return span(0,n-1,1).map(i=>{const q=x+.5+i*(x2-x)/n;return [box(q,z+.5,q+w,z+.5+h*.45,SIDE,{w:.5}),span(0,8,1).map(k=>box(q+.2+k*(w-.4)/9,z+.5+h*.45,q+.05+(k+1)*(w-.4)/9,z+.5+h,PALE,{w:.35})),line([[q,z+.7+h],[q+w,z+.7+h]],{w:1.1,c:DIM})]})},
+  diesel:(x,x2,z,z2)=>motor(x,x2,z,z2,1),
+  diesel2:(x,x2,z,z2)=>motor(x,x2,z,z2,-1),
   generator:(x,x2,z,z2)=>{const h=Math.min(2,z2-z-.6);return span(0,Math.max(0,Math.floor((x2-x-3)/3.2)),1).map(i=>[box(x+.6+i*3.2,z+.3,x+2.9+i*3.2,z+.3+h,PALE,{w:.4}),ring(x+2.6+i*3.2,z+.3+h*.5,h*.4,{f:SIDE,w:.4})])},
   plot:(x,x2,z)=>x2-x<4?man((x+x2)/2,z+.05):[box(x+.6,z+.2,x2-2.4,z+1.2,PALE,{w:.4}),many(span(x+1,x2-3,.7).map(q=>[[q,z+.35],[q,z+1.1]]),{w:.3}),man(x2-1.4,z+.05)],
   radio:(x,x2,z)=>[box(x+.5,z+.2,x2-2.2,z+1.7,PALE,{w:.4}),span(x+1.1,x2-3,.9).map(q=>ring(q,z+1.1,.2,{f:GLASS,w:.2})),man(x2-1.3,z+.05)],
