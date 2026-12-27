@@ -17,6 +17,13 @@ export async function packFolder(folder){
     }
   }))
 }
+// Leaves out what this build never shows: the WebP copies of the drawings, which only the Apple TV app reads, straight from
+// public/, and in the apps the articles, which nothing in them links to.
+export async function dropUnused(folder,published){
+  const drawings=(await readdir(join(folder,'inventions'))).filter(file=>/\.webp$/.test(file)&&!/^us\d+\.webp$/.test(file))
+  await Promise.all(drawings.map(file=>rm(join(folder,'inventions',file))))
+  if(!published)await rm(join(folder,'articles'),{recursive:true,force:true})
+}
 // The files that may lie on the second website, each with a hash of its content.
 export async function movables(folder){
   const found={}
@@ -51,6 +58,7 @@ export default {
     configResolved(config){out=join(config.root,config.build.outDir)},
     async closeBundle(){
       if(media)await Promise.all(media.gone.map(file=>rm(join(out,file))))
+      await dropUnused(out,!!process.env.MEDIA_SITE)
       await packFolder(out)
     }
   }]
