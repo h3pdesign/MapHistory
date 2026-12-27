@@ -3,6 +3,8 @@
 // cut: who stands without a background, a list or true for all. own: whose cut-out is made for this page (scripts/lineage_cut.py).
 /** The picture of a person in public/lineages, and if it is cut out. */
 export const startFace=({file,cut,own},key)=>own?.includes(key)?[`cut/start/${key}`,true]:cut===true||cut?.includes(key)?[`cut/${file}/${key}`,true]:[`${file}/${key}-s`]
+/** The large picture of a person above the cards. */
+export const startLarge=({file,cut},key)=>`./lineages/${cut===true||cut?.includes(key)?`cut/${file}/${key}`:`${file}/${key}`}.webp`
 export const startLineages=[
   {area:'R',file:'rome',cut:true,own:['augustus','justinian'],name:['Consuls and emperors of Rome','Konsuln und Kaiser Roms'],
     text:['From the first consuls to Justinian: who ruled when, their families, and their faces on coins and busts.','Von den ersten Konsuln bis Justinian: wer wann regierte, ihre Familien und ihre Gesichter auf Münzen und Büsten.'],

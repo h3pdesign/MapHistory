@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile,stat} from 'node:fs/promises'
-import {journeyGroups} from './startJourneys.js'
+import {readFile,readdir,stat} from 'node:fs/promises'
+import {faceOf,faceless,journeyGroups} from './startJourneys.js'
 import {figures} from '../scripts/orders-figures.mjs'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
@@ -17,6 +17,9 @@ import {ordnance} from './land/ordnance.js'
 import {airships} from './airships.js'
 import {startCities} from './startCities.js'
 import {cityOf,sectionOf} from './links.js'
+import {startTexts} from '../scripts/start-texts.mjs'
+import {stories} from './stories/index.js'
+import {startLarge,startLineages} from './startLineages.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {museums} from './museums.js'
@@ -150,4 +153,29 @@ test('the castles on the start page come from many lands, each once, and change 
     assert.equal(new Set(mix.map(c=>c.place[0])).size,Math.min(14,lands.size))
   }
   assert.ok(new Set(mixes.map(mix=>mix.map(c=>c.id).join())).size>15)
+})
+test('every card below a large picture has that picture, a small one and a sentence',async()=>{
+  const there=async(files,what)=>{for(const file of files)await stat(new URL('../public/'+file.replace('./',''),import.meta.url)).catch(()=>assert.fail(`${file} is missing. ${what} draws it`))}
+  const texts=startTexts(),told=key=>assert.ok(texts[key]?.[0]&&texts[key][1],key+' has no sentence')
+  const read=async name=>readFile(new URL(name,import.meta.url),'utf8')
+  // maps.js needs Vite, so the test reads the files themselves.
+  for(const file of (await readdir(new URL('./maps/',import.meta.url))).filter(file=>file.endsWith('.js'))){
+    const source=await read('./maps/'+file),area=source.match(/\barea:\{id:'([^']+)'/)?.[1],id=source.match(/\bid:'([^']+)'/)[1]
+    if(!area)continue
+    await there(['','-s'].map(size=>`start/themes/${id}${size}.avif`),'scripts/start-previews.mjs '+id)
+    told('theme/'+area)
+  }
+  for(const chart of ['spruner500','janvier1762','europe1812','sduk1844','rand1912'])await there(['','-s'].map(size=>`start/themes/${chart}${size}.avif`),'scripts/start-previews.mjs')
+  const {journeys}=JSON.parse(await read('../public/expeditions/explorers.json'))
+  for(const [id] of journeyGroups.flatMap(g=>g.rows)){
+    await there([`start/journeys/${id}.avif`,faceOf(id)],'scripts/start-previews.mjs '+id)
+    if(!faceless.includes(id))assert.ok(faceOf(id).endsWith(`/${journeys[id][0]}-s.webp`),id+' has another portrait')
+    told('journey/'+id)
+  }
+  await there(battles.map(b=>`battles/tables/large/${b.id}.webp`),'scripts/battle_stills.mjs')
+  await there(startCities.map(([,image])=>`start/${image}-large.avif`),'scripts/start-previews.mjs')
+  await there(stories.map(s=>s.large||s.image),'scripts/start-previews.mjs')
+  for(const lineage of startLineages)for(const [key] of lineage.people){await there([startLarge(lineage,key)],'scripts/lineages.py');told(lineage.file+'/'+key)}
+  for(const [key] of startHistorians)told('historian/'+key)
+  for(const [key] of startOrders)told('order/'+key)
 })

@@ -50,6 +50,14 @@ Addresses that were added for stories work everywhere:
 | `#rome-3d?year=-44&at=12.4738,41.8957` | a city in 3D in one year, looking at one place |
 | `#bismarck-3d?phase=8&play` | a battle from one phase on, playing |
 
+## Large pictures on the start page
+
+World history, Discovering the World, the battles, the cities in 3D, the guided stories and the rulers, historians and orders each show one of their cards in a large picture (`src/startStage.js`). It changes by itself, with the arrows, a swipe, or the card under the mouse. A picture loads only when its turn comes.
+
+- **A new theme or journey** needs its picture: `node scripts/start-previews.mjs NAME`, with the name of the file in `src/maps` or the id of the journey. Without a name the script takes all that are missing. It needs Playwright and Python with Pillow. Take a picture again (delete it or name it) when a map has changed much.
+- **A new battle:** `node scripts/battle_stills.mjs ID` draws the small and the large picture. **A new city in 3D** also needs its view in `sights` in `scripts/start-previews.mjs`.
+- The sentences come from the data of each section, collected by `scripts/start-texts.mjs` when the page is built. Nobody writes them for the start page.
+
 ## How sure is this?
 
 One mark says how sure a model, the borders or a plan are. A tap opens a short explanation. It stands below the name of every ship, vehicle, unit, aircraft, airship, castle, engine and mission, among the buttons of a city in 3D, and at the lower left of the map for the borders or the plan in view.
