@@ -37,9 +37,10 @@ def hang(data):
             work.update(k=x['k'],cm=x['cm'])
             work.pop('about',None)
             if x['about']:work['about']=1
-            if x['k'] in 'ocn':
+            cut=ROOT/f'public/art/cut/{x["id"]}.webp'
+            if x['k'] in 'ocn' or cut.exists():
                 from PIL import Image
-                with Image.open(ROOT/f'public/art/cut/{x["id"]}.webp') as picture:work['cut']=list(picture.size)
+                with Image.open(cut) as picture:work['cut']=list(picture.size)
             else:work.pop('cut',None)
         hall['w']=[x['id'] for x in hall['w']]
     data['halls']=halls
