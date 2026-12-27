@@ -98,7 +98,7 @@ struct HomeView: View {
                     Button { Archive.events.randomElement().map { path.append($0) } } label: { Label(tr("Surprise me", "Zufälliges Ereignis"), systemImage: "shuffle") }
                 }
             }
-            .navigationTitle("MapHistory")
+            .navigationTitle("Orbiseum")
             // Every page goes through the path, because events do not open from a page outside it.
             .navigationDestination(for: Page.self) { _ in ChronicleView() }
             .navigationDestination(for: Event.self) { EventView(event: $0) }

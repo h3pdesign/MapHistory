@@ -13,7 +13,7 @@ const look={
 }
 export default {
   id:'seleucids',year:-281,group:'ancient',label:['312–63 BCE · Seleucid Empire','312–63 v. Chr. · Seleukidenreich'],
-  author:'Cliopatria · Natural Earth · MapHistory',credit:'Cliopatria · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#seleucid-empire',
+  author:'Cliopatria · Natural Earth · Orbiseum',credit:'Cliopatria · Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#seleucid-empire',
   area:{id:'q',name:['Seleucid Empire','Seleukidenreich'],view:[47,34.5,4],years:[-312,-63]},
   // In the view of all maps, Alexander's map shows these borders and campaigns.
   joined:true,

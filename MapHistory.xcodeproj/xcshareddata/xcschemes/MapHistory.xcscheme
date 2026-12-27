@@ -17,7 +17,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "39838714E3E72FD667815C39"
-               BuildableName = "MapHistory.app"
+               BuildableName = "Orbiseum.app"
                BlueprintName = "MapHistory"
                ReferencedContainer = "container:MapHistory.xcodeproj">
             </BuildableReference>
@@ -34,7 +34,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "39838714E3E72FD667815C39"
-            BuildableName = "MapHistory.app"
+            BuildableName = "Orbiseum.app"
             BlueprintName = "MapHistory"
             ReferencedContainer = "container:MapHistory.xcodeproj">
          </BuildableReference>
@@ -70,7 +70,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "39838714E3E72FD667815C39"
-            BuildableName = "MapHistory.app"
+            BuildableName = "Orbiseum.app"
             BlueprintName = "MapHistory"
             ReferencedContainer = "container:MapHistory.xcodeproj">
          </BuildableReference>
@@ -92,7 +92,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "39838714E3E72FD667815C39"
-            BuildableName = "MapHistory.app"
+            BuildableName = "Orbiseum.app"
             BlueprintName = "MapHistory"
             ReferencedContainer = "container:MapHistory.xcodeproj">
          </BuildableReference>

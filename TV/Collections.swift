@@ -533,7 +533,7 @@ struct CollectionHome: View {
         "Art and music · Wikidata, CC0. Pictures: Wikimedia Commons, with author and licence below each picture.",
         "Goethe, Schiller and their circle · Wikidata, CC0. Deutsche Biographie. Portraits: Wikimedia Commons, with author and licence at each person.",
         "The Moon · pictures and heights: Lunar Reconnaissance Orbiter, NASA, GSFC, Arizona State University, USGS. Valley of Apollo 17: Haase and others, 2019. Photographs: NASA.",
-        "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: MapHistory. Their melodies are invented and are no evidence of how a period sounded."
+        "Music · The British Grenadiers: US Army Strings. US Marine Band and discs of 1910 to 1923 from the National Jukebox, Library of Congress. Old notes from the music21 corpus, sounds from MuseScore General, MIT licence. New pieces: Orbiseum. Their melodies are invented and are no evidence of how a period sounded."
     ]
     var body: some View {
         NavigationStack(path:$pages.path) {
@@ -606,14 +606,14 @@ private struct StartHeader: View {
     var body: some View {
         VStack(alignment:.leading,spacing:20) {
             HStack(spacing:16) {
-                Text("MapHistory").font(.system(size:32,weight:.bold))
+                Text("Orbiseum").font(.system(size:32,weight:.bold))
                 Spacer()
                 MusicButton(tr:tr,wide:true)
                 Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
-                Button("MapHistory Pro") {pro=true}.buttonStyle(.tv).accessibilityIdentifier("pro")
+                Button("Orbiseum Pro") {pro=true}.buttonStyle(.tv).accessibilityIdentifier("pro")
                 Button(tr("Sources","Quellen")) {credits=true}.buttonStyle(.tv)
             }.focusSection()
-            Text(tr("The history of the world, on maps","Die Geschichte der Welt auf Karten")).font(.story(60)).padding(.top,24)
+            Text(tr("World history in maps and museums","Die Weltgeschichte auf Karten und in Museen")).font(.story(60)).padding(.top,24)
             Text(tr("Follow events, expeditions and battles across globes, historical maps and real terrain.","Ereignisse, Expeditionen und Schlachten auf Globen, historischen Karten und echtem Gelände verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
             HStack(alignment:.center,spacing:56) {
                 SearchField(prompt:tr("Event, ship, battle, person","Ereignis, Schiff, Schlacht"),text:$query)

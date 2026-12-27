@@ -12,6 +12,8 @@ The Mac app opens on the same start page as the website and has a house button f
 
 `src/trail.js` keeps the way back for the website and these apps. A view calls `leaving()` before a choice changes what it shows, and its `place()` returns a function that brings the present state back. `goBack()` and the browser's own buttons follow the same steps.
 
+The apps are called Orbiseum. The project, its targets, the bundle identifiers, the address `maphistory://` and the stored settings keep the first name, MapHistory, so that updates, purchases and links go on working. Name and subtitle of the website stand in `src/name.js`.
+
 Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on macOS 26 or newer. Xcode builds the same Vite viewer and bundles its data for offline use. The build script looks for npm on PATH and in the two standard Homebrew locations. Mac Debug builds use local ad hoc signing. Release builds use the App Sandbox and automatic signing. Both TestFlight targets share the bundle identifier `de.h3pdesign.MapHistory`. Regenerate the project with XcodeGen only after changing `project.yml`.
 
 ## iPhone, iPad and Apple Vision Pro
@@ -61,7 +63,7 @@ Opening your own files, least-cost paths, water levels and all exports remain in
 
 **How the 3D scenes get there.** `scripts/tv-sea.mjs` packs the ships, coasts and courses of the sea battles and turns the shaders of `src/seaView.js` into `TV/Sea.metal`. The planes of Midway and Leyte Gulf fly in `TV/AirWing.swift`, a port of `src/airWing.js`, so keep these two in step. The steel ships of Skagerrak come from `src/steelShip.js`, one model for each class, and each phase of that battle is a scene with rows of its own in the course file. `scripts/tv-cities.mjs` lets the website build Rome and Athens for each period and packs the result. It writes `TV/City.metal` from `TV/City.metal.in` and the wall patterns of `src/cityView.js`. Both run with every build. A new sea battle appears by itself. A new 3D city needs its name in `inThree` there, in `CityPlan.all` and on the start page. If a change on the website no longer fits, the build stops and names the place.
 
-## MapHistory Pro
+## Orbiseum Pro
 
 One purchase unlocks battles in 3D, Rome and Athens in 3D and the development of cities in the apps, and import and export on Mac, iPhone, iPad and Vision Pro. A free trial of 7 days and a tip stand beside it. Everything else is free, and the website locks nothing.
 

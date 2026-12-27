@@ -20,7 +20,7 @@ struct MapWindow: View {
     var body: some View {
         MapCanvas(session: session)
             .frame(minWidth: 850, minHeight: 610)
-            .navigationTitle("MapHistory")
+            .navigationTitle("Orbiseum")
             .focusedSceneValue(\.mapSession, session)
             .sheet(isPresented: $session.showsPro) { ProSheet(german: session.language == "de") }
             // Closing the screen without a purchase also ends what waited for it.

@@ -8,8 +8,8 @@ struct Chart: Identifiable, Equatable {
     var bounds: [Double]?
     /// Drawn as lines over the relief instead of a scan.
     var vector=false
-    static let relief=Chart(id:"",credit:"Natural Earth · MapHistory",name:["Relief only","Nur Relief"])
-    static let period=Chart(id:"period",credit:"MapHistory",name:["All maps of the visible years","Alle Karten der sichtbaren Jahre"],vector:true)
+    static let relief=Chart(id:"",credit:"Natural Earth · Orbiseum",name:["Relief only","Nur Relief"])
+    static let period=Chart(id:"period",credit:"Orbiseum",name:["All maps of the visible years","Alle Karten der sichtbaren Jahre"],vector:true)
     static let sheets=[
         Chart(id:"roberts1784",credit:"Henry Roberts · 1784",name:["1784 · Roberts","1784 · Roberts"],meridian:150),
         Chart(id:"sharpe1847",credit:"Lowry & Sharpe · 1847",name:["1847 · Lowry & Sharpe","1847 · Lowry & Sharpe"]),
