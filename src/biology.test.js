@@ -1,3 +1,4 @@
+import {woman} from './biology/woman.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
@@ -55,6 +56,16 @@ test('every part of the body has its shape and every shape its text',()=>{
   const index=JSON.parse(read('../public/biology/body/index.json'))
   for(const {id} of layers)assert.deepEqual(index[id].map(row=>row[0]).sort(),parts.filter(p=>p.layer===id).map(p=>p.id).sort(),id)
   for(const {id,name,text} of parts)assert.ok([...name,...text].every(s=>s?.length>1),id)
+})
+
+test('the woman is shaped from the measured man: wider arch and hips, narrower shoulders, no point torn away',()=>{
+  const wider=(x,y,z,layer='bones')=>woman(x,y,z,layer)[0]/x
+  assert.ok(wider(.035,.765,.07)>1.1&&wider(.13,1.33,.07)<.9&&wider(.12,.9,.05)>1)
+  assert.ok(woman(0,1.6,.1,'bones')[0]===0)
+  for(const layer of ['skin','muscles','bones','organs','blood'])for(let y=.01;y<1.64;y+=.01)for(let x=.005;x<.34;x+=.005){
+    const a=woman(x,y,.08,layer),b=woman(x+.001,y+.001,.081,layer)
+    assert.ok(a.every(Number.isFinite)&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.006,`${layer} ${x} ${y}`)
+  }
 })
 
 test('every exhibit is drawn, named in two languages, and leads to a part of the body',()=>{

@@ -374,9 +374,9 @@ The [1908 plan from J. W. Haweis](https://commons.wikimedia.org/wiki/File:Plan_o
 
 The tables are built from the files of the battles, nothing is drawn by hand. `src/battleMuseum/land.js` makes the ground, woods, villages and tin soldiers, `sea.js` the water, coast and ships, `tin.js` the forms, `table.js` what both share. The code is loaded when a battle is opened. The halls show pictures of the tables, `public/battles/tables`. The more ships or formations a battle has, the smaller they are on its table. On the open sea the lines may lie further apart than they did, so that both can be told from each other.
 
-### Flags on the tables
+### Flags of the land battles
 
-`src/battleMuseum/flags.js` draws the flags of the land battles and says which side carried which (`carried`). They show the pattern of the time, simplified, not the flag of each regiment. Ships fly the ensigns of the sea battles (`flagSheet` in `src/seaView.js`).
+`src/battles/flags.js` draws the flags for the tables and for the 3D battles, where `src/battleBanners.js` lets them stream with the wind, and says which side carried which (`carried`). They show the pattern of the time, simplified, not the flag of each regiment. Ships fly the ensigns of the sea battles (`flagSheet` in `src/seaView.js`).
 
 | Side | Flag | After |
 | --- | --- | --- |
@@ -392,9 +392,9 @@ The tables are built from the files of the battles, nothing is drawn by hand. `s
 | Prussia, Poland, Westphalia, Nassau, Portugal, Mamluks | general forms | general knowledge, no source read |
 | Union | 34 stars, from July 1863 on 35 | dates of the flag acts |
 | Confederacy | Stars and Bars, Army of Northern Virginia, Hardee, Polk, Bragg and Van Dorn patterns | [Chickamauga blog](https://chickamaugablog.wordpress.com/2016/04/23/flags-flags-and-more-flags-a-confederate-odyssey/) for Shiloh and Chickamauga. For Vicksburg and Chattanooga the split among the divisions is partly assumed |
-| 1944 | flags of the United States and Britain, the cross on German vehicles | Troops carried no colours in battle |
+| 1944 | flags of the United States and Britain, the cross on German vehicles | Troops carried no colours in battle, so the 3D view shows none |
 
-The mound of the Lion at Waterloo, raised after the battle, is taken off the table. The 3D view still has it.
+The mound of the Lion at Waterloo, raised after the battle, is taken off the table. The 3D view still has it. Apple TV keeps plain flags in the colour of the army.
 
 - **A new battle** needs a place in `src/battleMuseum/halls.js`: the hall takes it by its war or year, and `moments` names the phase that decided it (counted from 0). Without it the phase with the most fighting is shown. Then run `node scripts/battle_stills.mjs <id>` for its picture. A test tells what is missing.
 - **Waterloo** has heights of its own for the table, `public/battles/waterloo.dem`, cut from its terrain by `node scripts/waterloo-grid.mjs`.

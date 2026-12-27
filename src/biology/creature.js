@@ -72,6 +72,12 @@ function even(normal,index,times){
   }
   return normal
 }
+/** The colour around a point: on wet skin without hair the edge of a patch would show the steps of the net. */
+function blend(paint,x,y,z,c,up,d){
+  const base=c.clone(),q=new T.Color;c.setRGB(0,0,0)
+  for(const [i,j,k] of [[0,0,0],[1,1,1],[-1,-1,1],[-1,1,-1],[1,-1,-1]]){paint(x+i*d,y+j*d,z+k*d,q.copy(base),up);c.add(q)}
+  c.multiplyScalar(.2)
+}
 function net(lines,parts,names,low,high,step,paint,soft,keep){
   low=low.map(v=>v-step*3);high=high.map(v=>v+step*3)
   const B=8,[nx,ny,nz]=high.map((h,c)=>(Math.ceil(((h-low[c])/step+1)/B))*B),by=ny/B,bz=nz/B,field=new Float32Array(nx*ny*nz),around=new Array(nx/B*by*bz)
@@ -127,13 +133,14 @@ function net(lines,parts,names,low,high,step,paint,soft,keep){
     const x=position[i*3],y=position[i*3+1],z=position[i*3+2],list=own[i]||parts;weights.fill(0);let sum=0;c.setRGB(0,0,0)
     let least=1e9;for(let p=0;p<list.length;p++){const d=near(list[p],x,y,z);far[p]=list[p].cut?Math.abs(d):Math.max(0,d);if(far[p]<least&&!list[p].cut)least=far[p]}
     for(let p=0;p<list.length;p++){const s=list[p],w=(s.cut?1.6:1)*Math.exp((least-far[p])/(s.k*.35+step*(s.cut?.5:.8)));if(w<1e-3)continue;weights[s.bone]+=w;c.r+=s.colour.r*w;c.g+=s.colour.g*w;c.b+=s.colour.b*w;sum+=w}
-    c.multiplyScalar(1/(sum||1));paint?.(x,y,z,c,normal[i*3+1]);colours.set([c.r,c.g,c.b],i*3)
+    c.multiplyScalar(1/(sum||1));paint&&(soft>1?blend(paint,x,y,z,c,normal[i*3+1],step*.6):paint(x,y,z,c,normal[i*3+1]));colours.set([c.r,c.g,c.b],i*3)
     let all=0;const best=[]
     for(let k=0;k<4;k++){let b=0;for(let q=1;q<weights.length;q++)if(weights[q]>weights[b])b=q;best.push([b,weights[b]]);all+=weights[b];weights[b]=0}
     best.forEach(([b,w],k)=>{si[i*4+k]=b;sw[i*4+k]=all?w/all:k?0:1})
   }
   return {position,normal,color:colours,skinIndex:si,skinWeight:sw,index:faces}
 }
+// Finer detail of the same kind comes in when one looks closely.
 export const noise=`
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -154,10 +161,10 @@ export function coatOf({kind='fur',size=.012,rough=kind==='wet'?.32:kind==='hide
   m.onBeforeCompile=s=>{
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vRest;varying mat3 vBent;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRest=position;vBent=normalMatrix;')
       .replace('#include <skinnormal_vertex>',`#include <skinnormal_vertex>\n#ifdef USE_SKINNING\nvBent=normalMatrix*mat3(skinMatrix);\n#endif`).replace('#include <begin_vertex>','#include <begin_vertex>\n#ifndef USE_SKINNING\nvBent=normalMatrix;\n#endif').replace('vBent=normalMatrix;\n#ifndef','#ifndef')
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;float coatHigh,coatFar;vec3 coatAt;${noise}${relief[kind]}`)
-      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(5)};coatFar=1.-smoothstep(.45,2.,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${kind==='wet'?'.92+.16':'.66+.62'}*coatHigh;`)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;float coatHigh,coatFar,fineFar;vec3 coatAt;${noise}${relief[kind]}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(5)};coatFar=1.-smoothstep(.45,2.,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);fineFar=1.-smoothstep(.45,1.8,length(fwidth(coatAt*4.7)));if(fineFar>.02)coatHigh+=(coat(coatAt*4.7)-.5)*.42*fineFar;diffuseColor.rgb*=${kind==='wet'?'.92+.16':'.66+.62'}*coatHigh;`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-        if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.2,0,0)),coat(coatAt+vec3(0,.2,0)),coat(coatAt+vec3(0,0,.2)))-coat(coatAt);vec3 lean=vBent*slope*${((kind==='wet'?.4:kind==='feather'?.9:kind==='fur'?1.1:1.7)*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
+        if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.2,0,0)),coat(coatAt+vec3(0,.2,0)),coat(coatAt+vec3(0,0,.2)))-coat(coatAt);if(fineFar>.02){vec3 f=coatAt*4.7;slope+=(vec3(coat(f+vec3(.2,0,0)),coat(f+vec3(0,.2,0)),coat(f+vec3(0,0,.2)))-coat(f))*.6*fineFar;}vec3 lean=vBent*slope*${((kind==='wet'?.4:kind==='feather'?.9:kind==='fur'?1.1:1.7)*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
   }
   m.customProgramCacheKey=()=>['coat',kind,size,deep].join()
   return m

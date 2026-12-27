@@ -14,6 +14,7 @@ import {hullOf,lineAt} from './hull.js'
  * levels: [{name, id, z, hull: true or edge: [[x, half breadth], ...] or also outline: a form that is not the same on both sides, rooms, bare: no guns}, ...] per row of the sheet with the decks.
  * plates: armour [part, from, to, foot, top, mm, inset at the foot, inset at the top], deckPlates [part, from, to, height, mm, slope: [width, foot, inset at the foot], 'low' if it lies under another one, half breadth by place if it does not reach the side].
  * sideRooms: more rooms like holds, off the middle and so only in the cross-section.
+ * wider(x, z): how much further the hull reaches at port than at starboard, for a hull that is not the same on both sides.
  * beside(x): what lies outside the shell on one side only, in the cross-section.
  * For liners: topHolds: rooms in the houses, like holds. furnish, across: what stands in a room by its fill, from the side and in the cross-section. funnelMarks: rings on the funnels
  * [from, to, colour] by share of the height. over(kit): drawn on top from above, onSide(kit): on the hull from the side. davits: extra draws the boats of the side view. details(kit): the last sheet for a ship without guns, who then has a sheet on armour only with thick.
@@ -24,7 +25,7 @@ import {hullOf,lineAt} from './hull.js'
 const thin={w:.4},both=f=>[1,-1].map(f)
 export function steelDraw(ship){
   const c=ship.model,h=hullOf(ship),{L,X,water:T,deck,deckHalf,waterHalf,half,keel,camber,deckLine}=h,{gunTypes,turrets={},ids,holds=[],platforms=[],plates=[],deckPlates=[],bulkheads=[],pits=[],zones=[],screws=[],rudders=[],levels=[]}=ship
-  const walls=(ship.walls||[]).map(w=>({...w,list:[...w.list].sort((a,b)=>a[0]-b[0])})),B=ship.base??T,Z=y=>y+B,paint={hull:HULL,house:SIDE,deck:TEAK,...ship.colours},R=[-90,L*10+180]
+  const wider=ship.wider||(()=>0),walls=(ship.walls||[]).map(w=>({...w,list:[...w.list].sort((a,b)=>a[0]-b[0])})),B=ship.base??T,Z=y=>y+B,paint={hull:HULL,house:SIDE,deck:TEAK,...ship.colours},R=[-90,L*10+180]
   const idAt=(x,z,w=0)=>zones.find(q=>x>=q[1]&&x<=q[2]&&z>=q[3]&&z<=q[4]&&w>=(q[5]||0))?.[0]||'house'
   const along=(f,from,to,step=2)=>[...span(from,to-.01,step),to].map(x=>[x,f(x)])
 
@@ -128,7 +129,7 @@ export function steelDraw(ship){
   const crossIn=f=>ship.across?.[f]||ship.furnish?.[f]
   function cross({at:x=ship.at,key='c'}={}){
     x=Math.min(L-1,Math.max(1,x))
-    const low=keel(x),top=deck(x),pts=[...span(low,top-.05,.2),top].map(z=>[half(x,z),z]),shape=[...pts,...pts.map(([y,z])=>[-y,z]).reverse()],W=z=>Math.max(0,half(x,z)),inner=[],tank=x>ship.tank[0]&&x<ship.tank[1]?ship.tank[2]:0,rise=camber(x)
+    const low=keel(x),top=deck(x),pts=[...span(low,top-.05,.2),top].map(z=>[half(x,z),z]),port=pts.map(([y,z])=>[y+wider(x,z),z]),shape=[...port,...pts.map(([y,z])=>[-y,z]).reverse()],W=z=>Math.max(0,half(x,z)),inner=[],out=z=>W(z)+wider(x,z),tank=x>ship.tank[0]&&x<ship.tank[1]?ship.tank[2]:0,rise=camber(x)
     const gun=main.find(g=>Math.abs(g.x-x)<g.d[1]*.48),pitHere=gun&&pits.find(p=>main[p.gun]===gun),edge=walls.length&&wallAt(walls[0],x,walls[0].at)!=null
     if(tank>low)inner.push(part('oil',areas([[...pts.filter(p=>p[1]<=tank).map(p=>p),...pts.filter(p=>p[1]<=tank).map(([y,z])=>[-y,z]).reverse()]],'#e3dcc4',{w:.5}),many(both(s=>span(1.5,W(tank),1.8).map(y=>[[s*y,low],[s*y,tank]])).flat(),{w:.3,c:DIM})))
     // The cells in the side, from the inmost wall to the shell
@@ -137,7 +138,7 @@ export function steelDraw(ship){
       inner.push(part(ship.wallFill[i],both(s=>area([...a,...b].map(([y,z])=>[s*y,z]),ship.wallFill[i]==='oil'?OIL:ship.wallFill[i]==='coal'?'#4b4642':'#fff',{w:.45,o:ship.wallFill[i]==='oil'?.75:1}))),part('torpedo',both(s=>line(a.map(([y,z])=>[s*y,z]),{w:i?.7:1,c:BOOT}))))
     })
     for(const [id,,,z,z2,f,from,to] of [...holds,...ship.sideRooms||[]].filter(q=>x>=q[1]&&x<q[2])){
-      const mid=(z+z2)/2,w=Math.max(.4,edge&&walls[0].to>mid?wallAt(walls[0],x,mid)-.05:W(z+.5)-.1),b=Math.max(z,low+.25),lanes=from==null?[[-w,w]]:ship.asPlanned?[[Math.max(-w,from),Math.min(w,to)]]:from>0?[[from,Math.min(w,to)],[-Math.min(w,to),-from]]:from===0&&to>50?[[0,w],[-w,0]]:[[Math.max(-w,from),Math.min(w,to)]]
+      const mid=(z+z2)/2,w=Math.max(.4,edge&&walls[0].to>mid?wallAt(walls[0],x,mid)-.05:W(z+.5)-.1),b=Math.max(z,low+.25),lanes=from==null?[[-w,w]]:ship.asPlanned?[[Math.max(-w,from),Math.min(w+wider(x,mid),to)]]:from>0?[[from,Math.min(w,to)],[-Math.min(w,to),-from]]:from===0&&to>50?[[0,w],[-w,0]]:[[Math.max(-w,from),Math.min(w,to)]]
       if(b>z2-.4)continue
       inner.push(part(id,lanes.filter(([y,y2])=>y2>y).map(([y,y2])=>[box(y,b,y2,z2,tone(f),{w:.5}),crossIn(f)?crossIn(f)(y,y2,b,z2):f==='boiler'?boilers(y,y2,b,z2):f==='turbine'?turbines(y,y2,b,z2):f==='diesel'||f==='diesel2'?span(y+2.4,y2-1.6,3.1).map((q,i)=>[area([[q-1,b+.3],[q+1,b+.3],[q+.7,b+2],[q-.7,b+2]],SIDE,{w:.45}),ring(q,b+1.2,.62,{f:PALE,w:.45}),box(q-.42,b+2,q+.42,b+4.4,PALE,{w:.4}),box(q-.7,b+3.7,q+.7,b+4.3,DIM,{w:.35}),box(q-.2,b+4.4,q+.2,b+4.9,DIM,{w:.3}),span(3.2,4.7,.72).map(k=>ring(q+(i%2?.95:-.95),b+k,.3,{f:PALE,w:.45}))]):id==='magazine'&&!gun?span(y+.6,y2-.5,.9).map(q=>box(q-.2,b+.15,q+.2,Math.min(z2-.3,b+1.6),'#c7ad5a',{w:.25})):id==='shellRoom'&&!gun?span(y+.6,y2-.5,.9).map(q=>shellAt(q,b+.1,ship.shell?.r||.15,1.6)):
         f==='plot'||f==='radio'?(y2-y>5?[box((y+y2)/2-2,b+.1,(y+y2)/2+2,b+1.1,PALE,{w:.4}),man((y+y2)/2-3,b),man((y+y2)/2+3,b)]:man((y+y2)/2,b)):f==='generator'?span(y+1.6,y2-1.4,3.4).map(q=>[box(q-1,b+.2,q+1,b+Math.min(2.2,z2-b-.4),PALE,thin),ring(q,b+1.1,.6,{f:SIDE,w:.4})]):f==='coal'?area([[y,b],[y2,b],[y2,b+(z2-b)*.75],[(y+y2)/2,b+(z2-b)*.9],[y,b+(z2-b)*.75]],'#4b4642',{w:.3}):f==='chain'?many(span(y+.3,y2-.3,.4).map(q=>[[q,b+.2],[q,z2-.5]]),{w:.8}):''])))
@@ -146,13 +147,13 @@ export function steelDraw(ship){
     for(const [id,list,w=.6,gap] of platforms){
       if(x<list[0][0]||x>list.at(-1)[0])continue
       const z=lineAt(list,x);if(z<low+.3||z>top-.5)continue
-      const e=W(z);inner.push(part(id,(gap&&x>gap[0]&&x<gap[1]?[[-e,gap[2]],[gap[3],e]]:[[-e,e]]).map(([a,b])=>line([[a,z],[b,z]],{w,c:w>.9?BOOT:INK}))))
+      const e=W(z),e2=out(z);inner.push(part(id,(gap&&x>gap[0]&&x<gap[1]?[[-e,gap[2]],[gap[3],e2]]:[[-e,e2]]).map(([a,b])=>line([[a,z],[b,z]],{w,c:w>.9?BOOT:INK}))))
     }
     for(const [id,a,b,z,mm,slope,,reach] of deckPlates)if(x>=a&&x<=b){const e=Math.min(W(z),reach?.(x)??99),t=Math.max(.06,mm/1000);inner.push(part(id,slope?[area([[-e+slope[0],z],[e-slope[0],z],[e-slope[0],z-t],[-e+slope[0],z-t]],BOOT,thin),both(s=>area([[s*(e-slope[0]),z],[s*(W(slope[1])-(slope[2]||0)),slope[1]],[s*(W(slope[1])-(slope[2]||0)),slope[1]-t],[s*(e-slope[0]),z-t]],BOOT,thin))]:area([[-e,z],[e,z],[e,z-t],[-e,z-t]],BOOT,thin)))}
     const inset=(v,z)=>typeof v==='function'?Math.max(0,W(z)-v(x,z)):v
     for(const [id,a,b,z,z2,mm,low1=0,low2=0,,mm2=mm] of plates)if(x>=a&&x<=b&&z2>low){const y1=W(Math.max(z,low+.1))-inset(low1,z),y2=W(z2)-inset(low2,z2);inner.push(part(id,both(s=>area([[s*y1,Math.max(z,low)],[s*y2,z2],[s*(y2-mm/1000),z2],[s*(y1-mm2/1000),Math.max(z,low)]],BOOT,thin))))}
     inner.push(part('crew',(ship.bunks||[]).filter(b=>x>b[0]&&x<b[1]).map(([,,z])=>both(s=>span(gun?gun.d[1]*.55:1.6,Math.max(0,W(z)-1.6),2.2).map(y=>[line([[s*y,z],[s*y,z+1.8]],{w:.3}),box(s*y-.6,z+.45,s*y+.6,z+.6,'#e6cfa3',{w:.25}),box(s*y-.6,z+1.25,s*y+.6,z+1.4,'#e6cfa3',{w:.25})])))))
-    const arch=span(-6,6,1).map(i=>[W(top)*i/6,top+rise*(1-(i/6)**2)]),above=[part('upperDeck',line(arch,{w:1,c:ship.wood===false?BOOT:TEAK}))]
+    const arch=span(-6,6,1).map(i=>[(i>0?out(top):W(top))*i/6,top+rise*(1-(i/6)**2)]),above=[part('upperDeck',line(arch,{w:1,c:ship.wood===false?BOOT:TEAK}))]
     for(const {id,z,z2,edge,how} of [...forms].sort((a,b)=>a.z-b.z||b.wide-a.wide)){
       const w=breadth(edge,x);if(w<.15)continue
       above.push(part(id,how==='slab'?box(-w,z,w,z2,DIM,{w:.4}):how==='open'?both(s=>box(s*w-.05,z,s*w+.05,z2,DIM,{w:.4})):[box(-w,Math.max(z,top-.1),w,z2,how==='glass'?PALE:paint.house,{w:.6}),line([[-w-.12,z2],[w+.12,z2]],{w:.7,c:DIM}),z2-z>3.6?many(span(Math.max(z,top)+2.6,z2-1.2,2.6).map(q=>[[-w,q],[w,q]]),{w:.4}):'',w>1.4&&z2-Math.max(z,top)>1.9?[-w*.6,w*.6].map(y=>man(y,Math.max(z,top+rise*.6))):'']))
@@ -173,17 +174,17 @@ export function steelDraw(ship){
       part('turret',gunFront(0,gun.z,gun.d,gun.own)),words(0,gun.z+gun.d[2]+1,pitHere?.name||'',{s:7})]
     const place=ship.place?.(x)||''
     return sheet([-260,-((ship.tall||ship.height)+3)*10,520,((ship.tall||ship.height)+3)*10+60],ship.name,[
-      ship.beside?.(x)||'',area(shape,PAPER,{w:.6}),clip(key+'in',shape,inner),part('shell',line(pts,{w:1.1,c:INK}),line(pts.map(([y,z])=>[-y,z]),{w:1.1,c:INK})),
+      ship.beside?.(x)||'',area(shape,PAPER,{w:.6}),clip(key+'in',shape,inner),part('shell',line(port,{w:1.1,c:INK}),line(pts.map(([y,z])=>[-y,z]),{w:1.1,c:INK})),
       ship.keels&&x>ship.keels[0]&&x<ship.keels[1]?part('keels',both(s=>{const z=ship.keels[2]||1.6;return area([[s*(W(z)-.1),z],[s*(W(z)+.5),z-.75],[s*(W(z-.5)-.1),z-.45]],DIM,thin)})):'',
       part('rudder',rudders.filter(r=>x>=r.x&&x<=r.x2).map(r=>(r.y?both(s=>s*r.y):[0]).map(y=>box(y-.28,r.z,y+.28,Math.min(low+.3,r.z2),DIM,{w:.6})))),
       part('propeller',screws.filter(q=>x>q.x-4&&x<q.x+14).map(q=>(q.y?both(s=>s*q.y):[0]).map(y=>screw(y,q.z,q.r,q.blades||3)))),
-      ...above,...tower,line([[-25,T],[-W(T)-.3,T]],{w:.7,c:BLUE}),line([[W(T)+.3,T],[25,T]],{w:.7,c:BLUE}),words(-24.8,T+.5,`${T} m`,{s:6,anchor:'start',c:BLUE}),man(Math.max(.3,W(top)-.6),top+.1),words(-24.8,-2.4,`${place} · ${n(x)} m`,{s:8,anchor:'start'}),scale(-10,-1.4,20,5)])
+      ...above,...tower,line([[-25,T],[-W(T)-.3,T]],{w:.7,c:BLUE}),line([[out(T)+.3,T],[25,T]],{w:.7,c:BLUE}),words(-24.8,T+.5,`${T} m`,{s:6,anchor:'start',c:BLUE}),man(Math.max(.3,W(top)-.6),top+.1),words(-24.8,-2.4,`${place} · ${n(x)} m`,{s:8,anchor:'start'}),scale(-10,-1.4,20,5)])
   }
   const boilers=(y,y2,z,z2)=>{const k=ship.abreast||2,w=(y2-y)/k,hh=Math.min(7,z2-z-.8);return span(0,k-1,1).map(i=>{const m=y+(i+.5)*w,r=Math.min(w*.42,hh*.55);return [area([[m-r,z+.3],[m+r,z+.3],[m+r*.45,z+hh],[m-r*.45,z+hh]],'#efe3dc',{w:.6}),ring(m,z+hh*.92,r*.3,{f:PALE,w:.5}),both(s=>ring(m+s*r*.8,z+.8,r*.17,{f:PALE,w:.4})),many(span(0,3,1).flatMap(q=>both(s=>[[m+s*(r*.8-q*.2),z+1.1],[m+s*(r*.22-q*.08),z+hh*.85]])),{w:.25,c:RED}),area([[m-r*.25,z+.4],[m+r*.25,z+.4],[m,z+hh*.45]],HEAT,{w:.3})]})}
   const turbines=(y,y2,z,z2)=>{const k=Math.max(1,Math.round((y2-y)/11)),w=(y2-y)/k;return span(0,k-1,1).map(i=>{const m=y+(i+.5)*w,r=Math.min(1.9,w*.18,(z2-z)*.2);return [ring(m-r*1.2,z+r*1.5,r*.8,{f:PALE,w:.6}),ring(m+r*1.1,z+r*1.6,r*1.1,{f:PALE,w:.6}),ring(m,z+r*3.4,r*1.2,{f:PALE,w:.6}),span(0,11,1).map(q=>line([[m,z+r*3.4],[m+r*1.2*Math.cos(q*Math.PI/6),z+r*3.4+r*1.2*Math.sin(q*Math.PI/6)]],{w:.2})),man(m+r*3,z+.05)]})}
 
   /* ---- from above ---- */
-  const rim=()=>{const p=along(x=>deckHalf(x),0,L,1.5);return [...p,...p.map(([x,y])=>[x,-y]).reverse()]}
+  const rim=()=>{const p=along(x=>deckHalf(x),0,L,1.5);return [...p.map(([x,y])=>[x,y+wider(x,deck(x))]),...p.map(([x,y])=>[x,-y]).reverse()]}
   function above({banks=false,key='a'}={}){
     const m=c.B*5+45,edge=rim(),list=[]
     for(const f of forms)list.push([f.how==null||f.how==='glass'?f.z2:f.z,part(f.id,area(mirror(f.edge),f.how==='slab'&&paint.slab||(f.how==='slab'||f.how==='open'?PALE:paint.roof||paint.house),{w:f.how==='open'?.35:.55}))])
@@ -215,9 +216,9 @@ export function steelDraw(ship){
     for(const row of levels){const deep=Math.max(...row.map(q=>q.wide||(q.hull?Math.max(...along(x=>half(x,q.z),q.from??0,q.to??L,4).map(p=>p[1])):Math.max(...q.edge.map(p=>p[1])))));y-=deep+(row[0].hull?3.4:6);rows.push([row,y]);y-=deep+(row[0].hull?.6:3)}
     const left=Math.min(...rows.flatMap(([r])=>r.map(q=>(q.from??(q.hull?0:q.edge[0][0]))+(q.dx||0)))),right=Math.max(...rows.flatMap(([r])=>r.map(q=>(q.to??(q.hull?L:q.edge.at(-1)[0]))+(q.dx||0))))
     return sheet([left*10-50,-10,(right-left)*10+100,-y*10+75],ship.name,[rows.map(([row,yy],r)=>row.map((q,i)=>{
-      const a=q.from??(q.hull?0:q.edge[0][0]),b=q.to??(q.hull?L:q.edge.at(-1)[0]),out=q.outline||(q.hull?mirror(along(x=>half(x,typeof q.z==='number'?q.z:lineAt(q.z,x)),a,b,2)):mirror(q.edge)),wide=Math.max(...out.map(p=>p[1])),z=typeof q.z==='number'?q.z:q.height
+      const a=q.from??(q.hull?0:q.edge[0][0]),b=q.to??(q.hull?L:q.edge.at(-1)[0]),out=q.outline||(q.hull?mirror(along(x=>half(x,typeof q.z==='number'?q.z:lineAt(q.z,x)),a,b,2)).map(([x,y])=>[x,y>0&&ship.wider?y+wider(x,q.z):y]):mirror(q.edge)),wide=Math.max(...out.map(p=>p[1])),z=typeof q.z==='number'?q.z:q.height
       const cut=q.hull?[]:forms.filter(f=>f.how!=='slab'&&f.how!=='open'&&f.z<=z+.5&&f.z2>z+1.2&&f.edge.at(-1)[0]>a&&f.edge[0][0]<b),ringed=guns.filter(g=>g.id==='turret'&&g.x>a&&g.x<b&&(q.hull?pits.some(p=>main[p.gun]===g&&p.foot<z+1):g.z>z+.4))
-      const rooms=q.rooms?.map(p=>{if(!q.hull)return p;const w=Math.min(...[p[1]+.4,p[2]-.4].map(x=>half(x,z)))-.1;return [p[0],p[1],p[2],Math.max(-w,p[3]),Math.min(w,p[4]),p[5]]}).filter(p=>p[4]>p[3])||holds.filter(p=>p[3]<=z+.3&&p[4]>z+.6&&p[1]<b&&p[2]>a).flatMap(p=>{const lanes=p[6]==null?[[-99,99]]:ship.asPlanned?[[p[6],p[7]]]:p[6]>0||p[6]===0&&p[7]>50?[[p[6],p[7]],[-p[7],-p[6]]]:[[p[6],p[7]]];return lanes.map(([u,v])=>{const w=Math.min(...[p[1]+.5,p[2]-.5].map(x=>{const e=walls.length?wallAt(walls[0],x,z+.5):null;return Math.max(.6,e??half(x,z)-.1)}));return [p[0],p[1],p[2],Math.max(u,-w),Math.min(v,w),p[8]||'']})}).filter(p=>p[4]>p[3])
+      const rooms=q.rooms?.map(p=>{if(!q.hull)return p;const w=Math.min(...[p[1]+.4,p[2]-.4].map(x=>half(x,z)))-.1;return [p[0],p[1],p[2],Math.max(-w,p[3]),Math.min(w+(ship.wider?Math.min(...[p[1]+.4,p[2]-.4].map(x=>wider(x,z))):0),p[4]),p[5]]}).filter(p=>p[4]>p[3])||holds.filter(p=>p[3]<=z+.3&&p[4]>z+.6&&p[1]<b&&p[2]>a).flatMap(p=>{const lanes=p[6]==null?[[-99,99]]:ship.asPlanned?[[p[6],p[7]]]:p[6]>0||p[6]===0&&p[7]>50?[[p[6],p[7]],[-p[7],-p[6]]]:[[p[6],p[7]]];return lanes.map(([u,v])=>{const w=Math.min(...[p[1]+.5,p[2]-.5].map(x=>{const e=walls.length?wallAt(walls[0],x,z+.5):null;return Math.max(.6,e??half(x,z)-.1)}));return [p[0],p[1],p[2],Math.max(u,-w),Math.min(v,w),p[8]||'']})}).filter(p=>p[4]>p[3])
       return `<g transform="translate(${n((q.dx||0)*10)} ${n(-yy*10)})">${[
         part(q.id||'house',area(out,q.hull?PAPER:'#e4ddc8',{w:.8}),cut.map(f=>area(mirror(f.edge),PAPER,{w:.8}))),
         q.hull&&walls.length&&walls[0].to>z?clip(`${key}w${r}${i}`,out,walls.map((w,k)=>{const lines=w.list.map(p=>p[0]).filter(x=>x>=a&&x<=b).sort((u,v)=>u-v).map(x=>[x,wallAt(w,x,z+.3)]),next=walls[k+1],o=lines.map(([x])=>[x,next?wallAt(next,x,z+.3):half(x,z)+.2]).reverse();return lines.length>1?part(ship.wallFill[k],both(s=>area([...lines,...o].map(([x,y])=>[x,s*y]),ship.wallFill[k]==='oil'?OIL:'#f8f6ef',{w:.4,o:ship.wallFill[k]==='oil'?.7:1}))):''})):'',

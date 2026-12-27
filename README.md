@@ -98,6 +98,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | Christian orders with their habits, their monasteries and their day by the hour |
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
+| [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D and a laboratory |
 | [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
 
 ## On the phone
@@ -168,6 +169,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
+| [Museum of chemistry](docs/chemistry.md) | The elements and the laboratory: sources of all values, how the specimens are made, and how to add an experiment |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
@@ -206,6 +208,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Wikidata](https://www.wikidata.org) | Houses of the [Christian monastic orders](docs/historical-maps.md#christian-monastic-orders), towns of the [Hanseatic League](docs/historical-maps.md#hanseatic-league), sites of [Malta](docs/historical-maps.md#malta) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) and of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), museums of [art and music](docs/art-and-music.md) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Portraits in the [family trees](docs/history-of-the-world.md#rulers-and-family-trees), coins and busts of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), pictures of [art and music](docs/art-and-music.md), author and licence shown with each | Public domain, CC0, CC BY and CC BY-SA |
+| [mendeleev](https://pypi.org/project/mendeleev/) by Łukasz Mentel, with values of the CRC Handbook, IUPAC and NUBASE2020 | The values of the [elements](docs/chemistry.md) in the museum of chemistry | MIT |
 | [BodyParts3D](https://doi.org/10.18908/lsdba.nbdc00837-000), © The Database Center for Life Science | The [human body](docs/biology.md#human-body) in the museum of biology, simplified, also the files in `public/biology/body` | [CC BY-SA 2.1 JP](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en) |
 | [Megaliths of OpenStreetMap](https://doi.org/10.5281/zenodo.23685254) | Megalithic sites in Europe | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the file derived from it |
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
