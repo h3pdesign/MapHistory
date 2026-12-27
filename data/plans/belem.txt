@@ -1,0 +1,8 @@
+# Tower of Belém
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1514||~|-||poly:-9.2199,38.69205 -9.21665,38.69193 -9.21630,38.69205 -9.21594,38.69222 -9.21560,38.69214 -9.21527,38.69196 -9.2145,38.69178 -9.2120,38.69166 -9.2120,38.6946 -9.2199,38.6946
+h|1||||Tagus|Tejo|waters:60
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;30;-9.2199,38.6886 -9.2120,38.6886 -9.2120,38.6946 -9.2199,38.6946
+r|3|1850||~|-||every:segment;footway,path,pedestrian,steps,service,track;12;-9.2199,38.6886 -9.2120,38.6886 -9.2120,38.6946 -9.2199,38.6946
+f|0|1514|||Tower of Belém|Turm von Belém|at:-9.21595,38.69155,300|Built by King Manuel I from about 1514 to 1520 to guard the mouth of the Tagus.|Von König Manuel I. etwa 1514 bis 1520 gebaut, um die Mündung des Tejo zu schützen.
+x|3|1850||~|-||every:building;*;15;-9.2199,38.6886 -9.2120,38.6886 -9.2120,38.6946 -9.2199,38.6946

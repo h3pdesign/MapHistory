@@ -1,4 +1,4 @@
-import {arrow,disc,ink,lightColour,line,num,say} from './bench.js'
+import {arrow,ball,disc,ink,lightColour,line,num,say,shine} from './bench.js'
 
 const rad=Math.PI/180
 /** Newton: white light through a prism. */
@@ -90,9 +90,9 @@ export function foil(b){
   const redraw=b.sheet((c,w,h)=>{
     const range=170,k=Math.min(w,h*1.25)/2/range*1.05,at=([x,y])=>[w/2+x*k,h/2-y*k],reach=w/2/k
     if(model==='plum'){const g=c.createRadialGradient(w/2,h/2,10,w/2,h/2,h*.48);g.addColorStop(0,'#ff8f5c44');g.addColorStop(1,'#ff8f5c18');c.fillStyle=g;disc(c,w/2,h/2,h*.48);c.fillStyle=ink.cool;for(let i=0;i<34;i++)disc(c,w/2+Math.cos(i*2.4)*Math.sqrt(i/34)*h*.45,h/2+Math.sin(i*2.4)*Math.sqrt(i/34)*h*.45,3)}
-    for(let p=-120;p<=120;p+=12){if(!p)continue;c.strokeStyle='#ffd16655';c.lineWidth=1.2;line(c,...track(p,Math.max(range,reach)).map(at))}
-    c.strokeStyle=ink.sun;c.lineWidth=3;line(c,...track(aim,Math.max(range,reach)).map(at))
-    if(model==='nucleus'){c.fillStyle=ink.warm;disc(c,w/2,h/2,Math.max(5,7.3*k));c.fillStyle=ink.text;c.fillText(say('Nucleus of gold','Goldkern'),w/2+14,h/2+24)}
+    for(let p=-120;p<=120;p+=12){if(!p)continue;c.strokeStyle='#ffd16618';c.lineWidth=5;const way=track(p,Math.max(range,reach)).map(at);line(c,...way);c.strokeStyle='#ffd16677';c.lineWidth=1.3;line(c,...way)}
+    {const way=track(aim,Math.max(range,reach)).map(at);c.strokeStyle='#ffd16633';c.lineWidth=10;line(c,...way);c.strokeStyle=ink.sun;c.lineWidth=3;line(c,...way)}
+    if(model==='nucleus'){shine(c,w/2,h/2,h*.28,ink.warm);ball(c,w/2,h/2,Math.max(8,7.3*k),ink.warm,'#a8391a');c.fillStyle=ink.text;c.fillText(say('Nucleus of gold','Goldkern'),w/2+14,h/2+24)}
     c.fillStyle=ink.soft;c.fillText(say('Alpha particles','Alphateilchen'),10,18);c.strokeStyle=ink.soft;arrow(c,10,30,70,30)
   })
   const angle=b.reading(say('This one is turned by','Dieses wird abgelenkt um')),near=b.reading(say('Closest point, head-on','Nächster Punkt bei geradem Stoß'))

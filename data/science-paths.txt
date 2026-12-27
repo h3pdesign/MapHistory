@@ -94,3 +94,15 @@
 1958|Keeling measures the air on Mauna Loa|The curve rises, year after year.|Die Kurve steigt, Jahr für Jahr.
 1985|The ozone hole|People do change the air, and they can stop.|Menschen verändern die Luft, und sie können aufhören.
 1999|420,000 years of air in the ice|Never in all this time was there so much of the gas.|In all dieser Zeit gab es nie so viel von dem Gas.
+= atom|physics|Into the atom|Hinein ins Atom|From molecules that nobody could see to atoms that can be moved one by one.|Von Molekülen, die niemand sehen konnte, zu Atomen, die man einzeln verschiebt.
+1859|Maxwell finds a law in the crowd of molecules|Molecules are calculated before anyone can prove them.|Moleküle werden berechnet, bevor sie jemand beweisen kann.
+1896|Becquerel detects radioactivity|Uranium sends out rays by itself.|Uran sendet von selbst Strahlen aus.
+1897|Thomson discovers the electron|Every atom holds something lighter.|Jedes Atom enthält etwas Leichteres.
+1910|Millikan weighs the charge of the electron|Charge comes in equal grains.|Ladung kommt in gleichen Körnern.
+1911|Rutherford's nuclear atom|The atom is almost empty.|Das Atom ist fast leer.
+1913|Bohr’s model of the atom|Its light tells of steps of energy.|Sein Licht verrät Stufen der Energie.
+1922|Stern and Gerlach split a beam of silver|Even its direction comes in steps.|Sogar seine Richtung kennt nur Stufen.
+1926|Schrödinger publishes his wave equation|The orbits become clouds.|Aus Bahnen werden Wolken.
+1927|Electrons behave like waves|A particle can also be a wave.|Ein Teilchen kann auch eine Welle sein.
+1938|Nuclear fission|The nucleus itself can break.|Selbst der Kern kann zerbrechen.
+1981|Scanning tunnelling microscope|And at last single atoms can be seen.|Und schließlich lassen sich einzelne Atome sehen.
