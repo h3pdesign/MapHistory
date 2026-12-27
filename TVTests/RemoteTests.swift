@@ -859,6 +859,24 @@ final class RemoteTests: XCTestCase {
         sleep(3)
         snapshot("An event of his life")
     }
+    /// The battles of 1813 stand in a line, and each leads to the map or its table.
+    func testCampaigns() {
+        let app=launch("museum/napoleon")
+        let hall=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'hall ' AND label CONTAINS 'wars of liberation'")).firstMatch
+        XCTAssertTrue(app.buttons["hall 1"].waitForExistence(timeout:20))
+        for _ in 0..<24 where !(hall.exists && hall.hasFocus) {remote.press(.right);usleep(300_000)}
+        XCTAssertTrue(hall.hasFocus)
+        remote.press(.select);sleep(2)
+        snapshot("The wars of liberation")
+        for _ in 0..<4 where !app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'fight ' AND hasFocus == true")).firstMatch.exists {remote.press(.down);sleep(1)}
+        let fight=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'fight ' AND hasFocus == true")).firstMatch
+        XCTAssertTrue(fight.exists)
+        XCTAssertTrue(fight.label.contains("win"),fight.label)
+        snapshot("The line of battles")
+        remote.press(.select);sleep(4)
+        XCTAssertFalse(fight.exists)
+        snapshot("A battle of 1813")
+    }
     func testNapoleon() {
         var app=launch("museum/napoleon")
         let picture=app.buttons["exhibit letizia"].firstMatch,name=app.staticTexts["pieceName"].firstMatch

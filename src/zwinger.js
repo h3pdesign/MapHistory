@@ -1,5 +1,5 @@
 import {BLOCKS,OPEN,box,column,lid,put,skirt,statue} from './cityModel.js'
-import {tau,move,turned,four,range,arched,square,oval,face,reveal,glass,flat,pull,line,turn,stack,smooth} from './stonework.js'
+import {tau,move,turned,four,range,arched,square,oval,face,reveal,glass,flat,pull,line,turn,stack,smooth,pieces,arc} from './stonework.js'
 
 // Pöppelmann's Zwinger of 1709 to 1728. The plan follows the measured 3D model of the state survey (GeoSN, LoD2), whose northern
 // half is mirrored for the southern one; heights, bays and ornaments were read in photographs from 1910 to 2023.
@@ -28,11 +28,6 @@ function crest(m,at,a,y,w,h,ink){
   if(great)for(const s of [-1,1]){const c=range(6,i=>[a+s*w*(1.05+.26*Math.cos(i/6*tau)),y+h*.22+w*.26*Math.sin(i/6*tau)]);c.forEach((_,i)=>m.tri(at(a+s*w*1.05,y+h*.22,-w*.42),at(...c[i],-w*.1),at(...c[(i+1)%6],-w*.1),ink))}
   smooth(m,from)
 }
-// Frames along a line of points, seen from the side to which the wall looks: its left end first. Each piece becomes whole bays.
-function pieces(f,points){
-  return points.slice(1).map(([a1,b1],i)=>{const [a0,b0]=points[i],t=Math.atan2(b1-b0,a1-a0);return {g:turned(move(f,(a0+a1)/2,(b0+b1)/2),t),l:Math.hypot(a1-a0,b1-b0)}})
-}
-const arc=(a,b,r,t0,t1,n)=>range(n+1,i=>{const t=(t0+(t1-t0)*i/n)*Math.PI/180;return [a+r*Math.cos(t),b+r*Math.sin(t)]})
 // A pilaster with its capital.
 function pier(m,g,a,b,w,y,y0,y1,ink,out=.24){
   box(m,g,a-w,a+w,b-.1,b+out,y+y0,y+y1-.55,ink,null);const p=m.posts||m

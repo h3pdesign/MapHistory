@@ -758,7 +758,7 @@ export function createAtlas(){
     else if(!turning){clearTimeout(rest);rest=0}
     const resting=afar&&slow&&!view.moving&&!turning
     // When only an event or its card changed, the lands and borders beneath stay as they are.
-    const content=historical&&layer&&[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join()
+    const content=historical&&layer&&[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language,tone.id].join()
     const beneath=[content,camera,blend].join('|'),reused=!stale&&!view.moving&&!turning&&!developed&&!comparison&&kept===beneath
     if(!turning&&!resting)turner.drop()
     scene=view
@@ -2103,7 +2103,7 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openCastle(...args){await chronicle.openCastle(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     open,openPage
   }
 }
