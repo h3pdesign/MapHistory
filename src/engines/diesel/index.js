@@ -6,7 +6,7 @@ import {parts,tour} from './texts.js'
 const strokes=[['1 · Intake: the piston draws in air','1 · Ansaugen: Der Kolben saugt Luft ein'],['2 · Compression: the piston presses the air together','2 · Verdichten: Der Kolben presst die Luft zusammen'],['3 · Power: the hot gas pushes the piston','3 · Arbeiten: Das heiße Gas treibt den Kolben'],['4 · Exhaust: the piston pushes the burnt gas out','4 · Ausstoßen: Der Kolben schiebt das verbrannte Gas hinaus']]
 /** Diesel's engine of 1897, for page.js. */
 export const machine={
-  drawing:engineDrawing,animate,create:createEngine,parts,tour,cycle:4*Math.PI,speed:1/4,slowest:1/64,pulse:speed=>Math.max(.2,speed),
+  drawing:engineDrawing,animate,create:createEngine,parts,tour,cut:'-520 -178 1104 690',cycle:4*Math.PI,speed:1/4,slowest:1/64,pulse:speed=>Math.max(.2,speed),
   load:{key:'load',max:100,unit:' %',label:['Load','Last']},
   key:[[colours.air,'Air','Luft'],[colours.press,'Hot compressed air','Heiße Druckluft im Zylinder'],[colours.fire,'Fire','Feuer'],[colours.spent,'Burnt gas','Verbranntes Gas'],[colours.fuel,'Fuel','Kraftstoff'],[colours.blast,'Air for the nozzle','Luft für die Düse'],[colours.cold,'Cooling water','Kühlwasser']],
   phrase:s=>s.burning?['3 · Power: the oil burns in the hot air','3 · Arbeiten: Das Öl verbrennt in der heißen Luft']:strokes[strokeOf(s.turn)],

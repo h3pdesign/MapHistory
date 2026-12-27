@@ -6,7 +6,7 @@ import {parts,tour} from './texts.js'
 const strokes=[['1 · Intake: the piston draws in the mixture','1 · Ansaugen: Der Kolben saugt das Gemisch ein'],['2 · Compression: the piston presses the mixture together','2 · Verdichten: Der Kolben presst das Gemisch zusammen'],['3 · Power: the hot gas pushes the piston','3 · Arbeiten: Das heiße Gas treibt den Kolben'],['4 · Exhaust: the piston pushes the burnt gas out','4 · Ausstoßen: Der Kolben schiebt das verbrannte Gas hinaus']]
 /** The engine of Benz's car of 1886, for page.js. */
 export const machine={
-  drawing:engineDrawing,animate,create:createEngine,parts,tour,cycle:4*Math.PI,speed:1/8,slowest:1/64,pulse:speed=>Math.max(.15,speed),
+  drawing:engineDrawing,animate,create:createEngine,parts,tour,cut:'-450 -138 1000 625',cycle:4*Math.PI,speed:1/8,slowest:1/64,pulse:speed=>Math.max(.15,speed),
   load:{key:'gas',max:100,unit:' %',label:['Gas slide open','Gasschieber offen']},
   key:[[colours.air,'Air','Luft'],[colours.fuel,'Ligroin','Ligroin'],[colours.mixture,'Mixture','Gemisch'],[colours.press,'Mixture under pressure','Verdichtetes Gemisch'],[colours.fire,'Fire','Feuer'],[colours.spent,'Burnt gas','Verbranntes Gas'],[colours.cold,'Cooling water','Kühlwasser']],
   phrase:s=>sparking(s.turn)?['The spark jumps and lights the mixture','Der Funke springt über und zündet das Gemisch']:strokes[strokeOf(s.turn)],
