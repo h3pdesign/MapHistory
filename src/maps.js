@@ -84,7 +84,7 @@ export const areaGroups=[
   ]},
   ...Object.entries(themes).map(([id,[name,tone]])=>{
     const found=dated.filter(m=>era(m)===id)
-    return {name,tone,areas:found.map(m=>m.area),spans:found.map(m=>m.span||m.area.years)}
+    return {name,tone,maps:found.map(m=>m.id),areas:found.map(m=>m.area),spans:found.map(m=>m.span||m.area.years)}
   })
 ].filter(group=>group.areas.length)
 export const areas=areaGroups.flatMap(group=>group.areas)
