@@ -1,0 +1,200 @@
+/* The museum of writers (src/writers.js) and Fontane's room in it (src/fontaneRoom.js, classes fn…). museum.css has the halls. */
+#writers{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+#writers[open]{display:flex;flex-direction:column}
+#writers [hidden]{display:none!important}
+#writers>:is(header,nav,.wrTools,.hallPlan){flex:none}
+#writers h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#writers.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#writers section{padding:0;border:0}
+#writers .hallHead h2{display:block}
+.wrTools{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.wrTools input{flex:0 1 290px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.wrTools [role=status]{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wrWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#efe9dd,#17140f)}
+.wrNone,.wrNotes{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+.wrNotes{max-width:76ch;margin:auto;padding:28px 24px 44px;font-size:13.5px;line-height:1.55}
+
+/* The entrance */
+#writers .wrDoor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:30px 56px;padding:44px max(28px,50% - 600px);color:#f4ecdc;background:radial-gradient(ellipse 55% 90% at 75% 45%,#7a5a3a,#0000),linear-gradient(#2c221a,#46341f)}
+#writers .wrDoor h2{display:block;height:auto;margin:0 0 14px;font:normal 46px/1.06 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.wrDoor p{margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+#writers .wrFeature{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr);justify-content:start;align-items:center;gap:30px;height:auto;padding:0;background:none;color:inherit;text-align:left;white-space:normal;font-weight:400;line-height:1.5}
+.wrFeature>span:last-child{display:grid;justify-items:start;gap:9px}
+.wrFeature small{font-size:13px;font-weight:600;color:#e9c98a}
+.wrFeature strong{font:normal 34px/1.1 var(--serif);letter-spacing:-.5px}
+.wrFeature q{font:italic 18px/1.4 var(--serif);color:#f0e3c8}
+.wrFeature span>span{font-size:14.5px;color:#e2d7c1}
+.wrFeature b{display:inline-flex;align-items:center;gap:8px;margin-top:5px;padding:9px 17px;border-radius:9px;background:#f0e2c2;color:#2f2417;font-size:14px;font-weight:620}
+.wrFeature:hover b{background:#fff}
+.wrFeature b svg{width:16px;height:16px}
+
+/* Portraits in frames */
+.wrFrame{display:block;box-sizing:border-box;aspect-ratio:4/5;padding:5px;background:#cdb68a;border:7px solid;border-color:#6e4a2a #50341c #3c2613 #604024;box-shadow:0 10px 16px -4px #0009,0 2px 3px #0006}
+.wrFrame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;background:#222}
+.wrFrame.blank{display:grid;place-content:center;justify-items:center;gap:10px;background:#e9dfc8;color:#5b4630}
+.wrFrame.blank svg{width:42%;height:auto;stroke-width:1}
+.wrFrame.blank i{font:normal 15px/1.2 var(--serif);text-align:center}
+.wrWall .hallWall .wrFrame{width:calc(168px*var(--show));border-width:calc(8px*var(--stand))}
+.wrWall .hallWall .exhibit{align-self:start;width:max(168px*var(--show),200px)}
+.wrWall .hallWall .exhibitLabel{max-width:none;width:200px}
+.wrWall .hallWall .exhibitLabel small+small{margin-top:3px;font-size:12px;line-height:1.35;color:#3d3932}
+
+/* The bookshelf: every row of spines stands on its own board. */
+.wrWall .hall:not(:has(.hallFloor))::after{content:none}
+.wrShelf{--high:calc(190px*var(--show));display:flex;flex-wrap:wrap;gap:0 2px;padding:0 max(34px,50% - 600px);border-top:12px solid #6b4a2c;background:linear-gradient(#0009,#0000 30px),repeating-linear-gradient(#0000 0 var(--high),#7d5835 var(--high) calc(var(--high) + 3px),#5d3f24 0 calc(var(--high) + 13px),#1a100899 0 calc(var(--high) + 26px)),#3a2716}
+#writers .wrBook{box-sizing:border-box;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;align-items:center;gap:0;width:calc(var(--thick)*var(--show));height:calc(var(--tall)*var(--show));margin:calc(var(--high) - var(--tall)*var(--show)) 0 13px;padding:calc(11px*var(--show)) 0 calc(7px*var(--show));border-radius:2px 2px 0 0;color:#f6ead0;font-size:calc(12.5px*var(--show));font-weight:400;line-height:1.05;
+  background:linear-gradient(90deg,#0005,#fff3 22%,#0000 48%,#0005),linear-gradient(#0000 5%,#e6c67c 0 calc(5% + 1.5px),#0000 0 calc(100% - 24px*var(--show)),#e6c67c 0 calc(100% - 24px*var(--show) + 1.5px),#0000 0),var(--cloth);box-shadow:1px 0 2px #0008;transition:transform .15s}
+#writers .wrBook:is(:hover,:focus-visible){transform:translateY(-7px);color:#fff}
+.wrBook span{max-height:100%;overflow:hidden;writing-mode:vertical-rl;text-align:start;font-family:var(--serif);white-space:normal;overflow-wrap:anywhere}
+.wrBook small{margin-top:calc(9px*var(--show));font-size:calc(10px*var(--show));font-variant-numeric:tabular-nums}
+
+/* The page of a writer */
+.wrPage{min-height:100%;background:var(--surface)}
+.wrBack{max-width:1240px;box-sizing:border-box;margin:0 auto;padding:12px 24px 0}
+#writers .wrBack button{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0;background:none;color:var(--accent);font-size:13.5px;font-weight:570}
+#writers .wrBack button:hover{text-decoration:underline;text-underline-offset:3px}
+.wrBack svg{width:16px;height:16px}
+.wrPerson .portrait{position:sticky;top:20px;align-self:start}
+.wrPerson .portrait .wrFrame{padding:9px;border-width:13px}
+.wrPage figcaption{margin-top:12px;font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.wrPage figcaption a{color:inherit}
+.wrPerson .personText h2+p{font:normal 20px/1.4 var(--serif);text-wrap:pretty}
+.wrPerson .personText section{margin-top:26px}
+.wrPerson .personWorks li{padding-inline:10px;margin-inline:-10px;border-radius:6px}
+.wrPerson .personWorks li.found{background:var(--tint)}
+.wrPerson .personWorks small{margin:2px 0 0;font:italic 14px/1.35 var(--serif)}
+.wrPerson .personWorks p{margin-bottom:0}
+#writers .wrQuote{margin:22px 0;padding:2px 0 2px 20px;border-left:3px solid #a9823f}
+.wrQuote blockquote{margin:0;font:italic 21px/1.4 var(--serif);text-wrap:pretty}
+#writers .wrQuote p{margin:7px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.wrQuote figcaption{margin-top:7px}
+.wrKins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+#writers .wrKin{display:grid;grid-template-columns:54px minmax(0,1fr);justify-content:start;align-items:center;gap:13px;height:auto;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-align:left;white-space:normal}
+#writers .wrKin:hover{border-color:var(--accent)}
+.wrKin .wrFrame{width:54px;padding:2px;border-width:3px;box-shadow:none}
+.wrKin .wrFrame.blank i{display:none}
+.wrKin strong,.wrKin small{display:block}
+.wrKin strong{font-size:14.5px;font-weight:640;line-height:1.3}
+.wrKin small{margin-top:2px;font-size:13px;font-weight:400;line-height:1.35;color:var(--muted)}
+.wrEvents{margin:0;padding:0;list-style:none}
+.wrEvents li+li{border-top:1px solid var(--line)}
+.wrEvents a{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;color:var(--text);font-size:14.5px;text-decoration:none}
+.wrEvents a:hover span{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.wrEvents svg{width:16px;height:16px;color:var(--accent)}
+.wrEvents small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wrSources p{margin:0;font-size:13.5px}
+.wrSources a{color:var(--accent)}
+.wrNext{display:flex;justify-content:space-between;gap:12px;max-width:1240px;box-sizing:border-box;margin:0 auto;padding:0 24px 36px}
+#writers .wrNext button{height:auto;min-height:54px;padding:8px 16px;gap:12px;border:1px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--text);text-align:left;white-space:normal}
+#writers .wrNext button:hover{border-color:var(--accent)}
+.wrNext .after{margin-left:auto}
+.wrNext svg{flex:none;width:18px;height:18px;color:var(--accent)}
+.wrNext small{display:block;font-size:12px;font-weight:450;color:var(--muted)}
+
+/* Fontane's room */
+.fnRoom{--gold:light-dark(#8a6420,#e0ba72)}
+.fnRoom>:is(section,.fnMore){max-width:1240px;box-sizing:border-box;margin:0 auto}
+#writers .fnRoom>:is(section,.fnMore){padding:38px 24px 6px}
+.fnRoom h3{margin:0 0 16px;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px;text-wrap:balance}
+.fnRoom h4{margin:0;font:normal 22px/1.2 var(--serif)}
+.fnRoom p{font-size:15px;line-height:1.6;text-wrap:pretty}
+.fnHero{color:#f4ecdc;background:radial-gradient(ellipse 45% 100% at 22% 50%,#76603a,#0000),linear-gradient(#27301f,#3e4a30)}
+#writers .fnHero .wrBack button{color:#f0e2c2}
+.fnFace{display:grid;grid-template-columns:minmax(180px,330px) minmax(0,660px);align-items:center;gap:30px 56px;max-width:1240px;box-sizing:border-box;margin:0 auto;padding:22px 24px 44px}
+.fnFace figure{margin:0}
+.fnFace .wrFrame{padding:9px;border-width:14px}
+.fnFace figcaption{color:#d8cfb9}
+#writers .fnFace h2{display:block;height:auto;margin:0 0 12px;font:normal 54px/1.03 var(--serif);letter-spacing:-1.2px;color:inherit}
+.fnFace p{margin:0 0 14px}
+.fnFace .fnDates{margin-bottom:6px;font-size:13.5px;font-weight:600;color:#e9c98a;font-variant-numeric:tabular-nums}
+.fnFace .fnShort{font:normal 21px/1.4 var(--serif)}
+.fnFace nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+#writers .fnFace nav button{height:36px;padding:0 14px;border:1px solid #ffffff52;border-radius:9px;background:none;color:inherit;font-size:13.5px;font-weight:570}
+#writers .fnFace nav button:hover{background:#ffffff1f}
+.fnLife ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:26px 30px;margin:0;padding:0;list-style:none}
+.fnLife li{padding-top:12px;border-top:2px solid var(--gold)}
+.fnLife small{display:block;font:normal 25px/1.1 var(--serif);color:var(--gold);font-variant-numeric:lining-nums}
+.fnLife strong{display:block;margin-top:4px;font-size:15px;font-weight:650}
+.fnLife p{margin:4px 0 0;font-size:14px;line-height:1.55}
+.fnRow{display:flex;gap:12px;overflow-x:auto;padding:14px 4px 16px;scrollbar-width:thin;border-bottom:10px solid light-dark(#a98155,#5d3f24)}
+#writers .fnFront{flex:none;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:0;box-sizing:border-box;width:112px;height:164px;padding:14px 9px 12px;border-radius:2px 4px 4px 2px;color:#f8ecd2;text-align:center;white-space:normal;background:linear-gradient(90deg,#0006,#fff3 5%,#0000 9%),var(--cloth);box-shadow:inset 0 0 0 5px var(--cloth),inset 0 0 0 6px #e6c67c99,2px 4px 7px #0006;transition:transform .15s}
+#writers .fnFront:hover{transform:translateY(-4px)}
+#writers .fnFront[aria-pressed=true]{transform:translateY(-8px);outline:3px solid var(--gold);outline-offset:2px}
+.fnFront span{font-size:10.5px;font-weight:500}
+.fnFront strong{font:normal 15.5px/1.15 var(--serif);overflow-wrap:anywhere;hyphens:auto}
+.fnFront small{font-size:11.5px;font-weight:450;font-variant-numeric:tabular-nums}
+.fnNovel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:6px 40px;min-height:150px;padding-top:20px}
+.fnNovel small{font-size:13px;color:var(--gold);font-weight:600}
+.fnNovel h4{font-size:26px}
+.fnNovel i{font:italic 15px/1.4 var(--serif);color:var(--muted)}
+.fnNovel p{margin:8px 0 0}
+#writers .fnNovel .wrQuote{margin:4px 0 0}
+.fnTruth>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px 34px}
+.fnTruth p{margin:6px 0 0;font-size:14.5px}
+.fnTabs,.fnBooks{display:flex;flex-wrap:wrap;gap:8px}
+#writers :is(.fnTabs,.fnBooks) button{height:36px;padding:0 14px;gap:8px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font-size:13.5px;font-weight:570}
+#writers :is(.fnTabs,.fnBooks) button[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.fnBooks i{width:11px;height:11px;border-radius:50%;background:var(--cloth);box-shadow:0 0 0 1.5px #fff}
+.fnPoem{margin-top:18px;padding:34px max(24px,50% - 330px) 38px;border-radius:4px;background:light-dark(#fbf6e9,#26221a);box-shadow:0 1px 3px #0003,0 8px 22px -12px #0006}
+.fnPoem.both{padding-inline:max(24px,50% - 440px)}
+.fnHead{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.fnPoem h4{font-size:28px;text-wrap:balance}
+.fnHead small{display:block;margin-top:5px;font-size:13.5px;color:var(--muted)}
+.fnHead p{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.fnVerse{margin-top:20px}
+.both .fnVerse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.fnVerse p{margin:0;font:normal 17px/1.55 var(--serif)}
+.fnVerse p+p{color:var(--muted);font-size:15.5px;line-height:26.35px}
+.fnWalks>p{max-width:76ch;margin:-4px 0 16px}
+.fnTour{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,320px);align-items:start;gap:26px;margin-top:16px}
+.fnMap{overflow-x:auto;border-radius:6px;border:9px solid #6b4a2c;box-shadow:0 8px 18px -8px #0008;scrollbar-width:thin}
+.fnBoard{position:relative;overflow:hidden;color:#40331f}
+.fnBoard img{display:block;width:100%;height:auto}
+.fnBoard span{position:absolute;transform:translate(-50%,-50%);font:normal 15px/1 var(--serif);pointer-events:none;text-shadow:0 0 3px #eee4cb,0 0 3px #eee4cb}
+.fnBoard span:first-of-type{font-size:23px}
+.fnBoard .water{font-style:italic;font-size:14px;color:#2f6275}
+#writers .fnPin{position:absolute;display:grid;place-items:center;width:25px;height:25px;margin:-12.5px 0 0 -12.5px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--cloth);color:#fff;font-size:11.5px;font-weight:700;box-shadow:0 2px 5px #0008;transition:transform .15s}
+#writers .fnPin:hover{transform:scale(1.18);z-index:2}
+#writers .fnPin[aria-pressed=true]{transform:scale(1.4);z-index:3;outline:3px solid #f3c14b;outline-offset:0}
+.fnPlace{padding:18px 20px;border-radius:6px;border-top:5px solid var(--cloth);background:light-dark(#fbf6e9,#26221a)}
+.fnPlace small,.fnNote{font-size:13px;color:var(--muted)}
+.fnPlace h4{margin:4px 0 8px;font-size:25px}
+.fnPlace p{margin:0 0 14px;min-height:6.4em}
+.fnPlace>div{display:flex;gap:8px}
+.fnNote{display:block;margin-top:10px}
+.fnMore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 48px}
+#writers .fnRoom>.fnMore{padding-bottom:50px}
+.fnMore section+section{margin-top:28px}
+.fnMore h3{font-size:22px}
+@media(max-width:900px){
+  #writers .wrDoor{grid-template-columns:minmax(0,1fr);padding-block:30px 34px}
+  .wrPerson .portrait{position:static}
+  .wrPerson .portrait .wrFrame{width:min(250px,70%)}
+  .fnTour,.fnMore{grid-template-columns:minmax(0,1fr)}
+  .fnPlace p{min-height:0}
+}
+@media(max-width:640px){
+  .wrTools{padding:8px 14px}
+  .wrTools input{flex:1}
+  #writers .wrDoor{padding-inline:18px}
+  #writers .wrDoor h2{font-size:34px}
+  #writers .wrFeature{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
+  .wrFeature strong{font-size:26px}
+  .wrFeature q{font-size:16px}
+  .wrWall .hallWall{gap:30px 14px;padding-inline:14px}
+  .wrWall .hallWall .exhibit{width:calc(50% - 7px)}
+  .wrWall .hallWall .wrFrame{width:min(100%,150px*var(--show))}
+  .wrWall .hallWall .exhibitLabel{width:100%}
+  .wrShelf{padding-inline:12px}
+  .wrBack{padding-inline:14px}
+  .wrNext{padding-inline:14px}
+  #writers .fnRoom>:is(section,.fnMore){padding-inline:16px}
+  .fnFace{grid-template-columns:minmax(0,1fr);padding:14px 16px 30px}
+  .fnFace figure{width:min(230px,66%)}
+  #writers .fnFace h2{font-size:40px}
+  .fnBoard{width:680px}
+  .fnPoem,.fnPoem.both{padding:24px 16px 28px}
+  .both .fnVerse{grid-template-columns:minmax(0,1fr);gap:8px}
+  .fnVerse p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.wrBook,.fnFront,.fnPin{transition:none!important}}

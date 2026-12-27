@@ -1,18 +1,21 @@
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
-import {mkdtemp,readFile} from 'node:fs/promises'
+import {mkdtemp,readFile,readdir} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {test} from 'node:test'
+import {battles} from '../battles/index.js'
 import {packMuseums} from '../../scripts/tv-museums.mjs'
 import {groups as families} from '../ordersMap.js'
 import {regions} from '../regions.js'
 
 test('every exhibit of the TV museums has its picture and a page to open',async()=>{
   const out=await mkdtemp(tmpdir()+'/museums-'),read=async file=>JSON.parse(await readFile('public/'+file)),museums={},painted=new Set()
-  await packMuseums({out,families,sips:'',pair:text=>[text,text],save:(name,data)=>{museums[name.slice(8)]=JSON.parse(JSON.stringify(data))},run:async(tool,how)=>{if(how.includes('--out'))painted.add(how.at(-1).slice(out.length+1))}})
+  const events=new Map((await Promise.all((await readdir('public/history')).filter(f=>/^index-\d+\.json$/.test(f)).map(f=>read('history/'+f)))).flat().map((row,i)=>[row[0]+row[9],i+1]))
+  await packMuseums({out,known:events,families,sips:'',pair:text=>[text,text],save:(name,data)=>{museums[name.slice(8)]=JSON.parse(JSON.stringify(data))},run:async(tool,how)=>{if(how.includes('--out'))painted.add(how.at(-1).slice(out.length+1))}})
   const keys=async file=>new Set((await read(file)).people.map(p=>p.key||p[0])),consuls=JSON.stringify(await read('lineages/rome-consuls.json'))
-  const known={rome:await keys('lineages/rome.json'),shoguns:await keys('lineages/shoguns.json'),historian:await keys('historians/map.json'),order:new Set((await read('orders/overview.json')).map(way=>way[0]))}
+  const known={rome:await keys('lineages/rome.json'),shoguns:await keys('lineages/shoguns.json'),historian:await keys('historians/map.json'),order:new Set((await read('orders/overview.json')).map(way=>way[0])),battle:new Set(battles.map(b=>b.id)),astronomer:new Set((await read('science/astronomers.json')).people.map(p=>p[0]))}
   let shown=0
+  const stars=museums['astronomers-people'];delete museums['astronomers-people']
   for(const {views} of Object.values(museums))for(const {id,halls} of views)for(const hall of halls){
     assert.match(hall.wall,/^#[\da-f]{6}$/,id+' '+hall.title)
     for(const item of [hall.hanging,hall.standing,hall.coins,hall.others].flat().filter(Boolean)){
@@ -26,6 +29,12 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
     }
   }
   assert.ok(shown>500,String(shown))
+  // Every battle hangs in one hall, and every line of an astronomer leads to a page.
+  assert.deepEqual(museums.battles.views[0].halls.flatMap(hall=>hall.standing.map(item=>item.go[1])).sort(),battles.map(b=>b.id).sort())
+  for(const {id,kin,works,places,dots} of stars){
+    assert.ok(kin.every(other=>known.astronomer.has(other.id)),id)
+    assert.ok(works.length&&(!dots||dots.length===places.length),id)
+  }
   assert.equal(museums.orders.days.length,3)
   assert.ok(museums.orders.models.every(({rooms})=>rooms.every(room=>!room.name||room.at?.length===2)))
 })

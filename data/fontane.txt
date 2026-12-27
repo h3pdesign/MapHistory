@@ -1,0 +1,275 @@
+# Theodor Fontane's own room in the museum of writers (src/writers.js), built by scripts/writers.py.
+#   y  year|title en|de|text en|de                       a station of the life
+#   n  year|title|English title or empty|what it is en|de    a novel, and after it, if there is one:
+#   x  words from it|translation|where they stand en|de
+#   b  title en|de|text en|de                            the true story behind Effi Briest
+#   p  lon lat|volume|place|text en|de                   a place of the walks; volumes 1 Ruppin, 2 Oderland, 3 Havelland, 4 Spreeland, 5 Five Castles
+#   @id|year|title|English title|introduction en|de      a poem; then its lines, German|English, with an empty line between stanzas
+# The poems follow the Gedichte in the edition of 1908, the English lines were made for this museum and do not rhyme.
+
+y 1819|Above the pharmacy|Über der Apotheke|Born on 30 December in Neuruppin. The parents come from Huguenot families. The father gambles, tells wonderful stories of Napoleon’s marshals and soon has to sell the shop.|Am 30. Dezember in Neuruppin geboren. Die Eltern stammen aus Hugenottenfamilien. Der Vater spielt, erzählt wunderbar von Napoleons Marschällen und muss die Apotheke bald verkaufen.
+y 1827|Swinemünde|Swinemünde|Five free years by the Baltic, with ships, storms and an execution. Later this town becomes the Kessin of Effi Briest.|Fünf freie Jahre an der Ostsee, mit Schiffen, Stürmen und einer Hinrichtung. Später wird aus der Stadt das Kessin der Effi Briest.
+y 1836|Apprentice|Lehrling|He learns to be an apothecary in Berlin and writes poems between the jars. Burg, Leipzig, Dresden and Letschin follow.|Er lernt in Berlin Apotheker und schreibt zwischen den Dosen Gedichte. Burg, Leipzig, Dresden und Letschin folgen.
+y 1844|Tunnel over the Spree|Tunnel über der Spree|A club of poets, officers and officials in Berlin takes him in. Every member has a nickname; his is Lafontaine. His ballads win applause.|Ein Klub von Dichtern, Offizieren und Beamten in Berlin nimmt ihn auf. Jeder hat einen Spitznamen; er heißt Lafontaine. Seine Balladen finden Beifall.
+y 1848|On the barricade|Auf der Barrikade|In March he runs along with the revolution, armed with a gun from a theatre. Later he makes fun of it himself.|Im März läuft er bei der Revolution mit, bewaffnet mit einem Gewehr aus einem Theater. Später macht er sich selbst darüber lustig.
+y 1850|Emilie|Emilie|After five years of engagement he marries Emilie Rouanet-Kummer. She copies his manuscripts by hand, all of them. Of seven children four grow up.|Nach fünf Jahren Verlobung heiratet er Emilie Rouanet-Kummer. Sie schreibt seine Manuskripte mit der Hand ab, alle. Von sieben Kindern werden vier groß.
+y 1855|London|London|Four years as a reporter for the Prussian government. In Scotland, by a castle in a lake, he has the idea of his life: to describe his own country in the same way.|Vier Jahre Berichterstatter für die preußische Regierung. In Schottland kommt ihm bei einem Schloss im See der Gedanke seines Lebens: die eigene Heimat ebenso zu beschreiben.
+y 1862|The walks begin|Die Wanderungen|The first volume of the Walks through Brandenburg appears. He mostly travels by coach, asks parsons and schoolmasters and notes everything down. Four more books follow until 1889.|Der erste Band der Wanderungen durch die Mark Brandenburg erscheint. Meist fährt er mit dem Wagen, fragt Pfarrer und Lehrer und notiert alles. Bis 1889 folgen vier weitere Bücher.
+y 1870|Prisoner of war|Kriegsgefangen|He wants to see the birthplace of Joan of Arc and is arrested as a spy. He is held on the Île d’Oléron; at the end of November he is free again. In the same year he becomes theatre critic of the Vossische Zeitung.|Er will das Geburtshaus der Jeanne d’Arc sehen und wird als Spion verhaftet. Man hält ihn auf der Île d’Oléron fest; Ende November ist er frei. Im selben Jahr wird er Theaterkritiker der Vossischen Zeitung.
+y 1876|Gives up a post|Er gibt ein Amt auf|After a few months he resigns as secretary of the Academy of Arts. A pension is lost, Emilie is in despair. He wants only to write.|Nach wenigen Monaten kündigt er als Sekretär der Akademie der Künste. Eine Pension ist dahin, Emilie verzweifelt. Er will nur noch schreiben.
+y 1878|First novel at 58|Der erste Roman mit 58|Before the Storm is printed. Sixteen more novels and novellas follow in twenty years.|Vor dem Sturm erscheint. In zwanzig Jahren folgen sechzehn weitere Romane und Novellen.
+y 1892|Illness and childhood|Krankheit und Kindheit|A deep depression; he cannot go on with Effi Briest. The doctor advises him to write down his childhood. That heals him, and then he finishes the novel.|Eine schwere Depression; er kommt mit Effi Briest nicht weiter. Der Arzt rät ihm, seine Kindheit aufzuschreiben. Das heilt ihn, und dann beendet er den Roman.
+y 1898|The last page|Die letzte Seite|He corrects the book edition of The Stechlin and dies on 20 September in his flat in Potsdamer Strasse. His grave lies in the French cemetery in the Liesenstrasse.|Er arbeitet noch an der Buchausgabe des Stechlin und stirbt am 20. September in seiner Wohnung in der Potsdamer Straße. Sein Grab liegt auf dem Französischen Friedhof in der Liesenstraße.
+
+n 1878|Vor dem Sturm|Before the Storm|Brandenburg in the winter of 1812, before the rising against Napoleon.|Die Mark im Winter 1812, vor der Erhebung gegen Napoleon.
+n 1880|Grete Minde||A girl cheated of her inheritance sets fire to Tangermünde.|Ein um sein Erbe betrogenes Mädchen steckt Tangermünde in Brand.
+n 1881|Ellernklipp||A father and his son love the same girl in the Harz.|Vater und Sohn lieben im Harz dasselbe Mädchen.
+n 1882|L’Adultera|The Woman Taken in Adultery|A banker’s wife leaves her rich house, and this time it ends well.|Die Frau eines Kommerzienrats verlässt ihr reiches Haus, und diesmal geht es gut aus.
+n 1883|Schach von Wuthenow|A Man of Honour|A vain officer is afraid of being laughed at more than of death. Berlin, 1806.|Ein eitler Offizier fürchtet den Spott mehr als den Tod. Berlin, 1806.
+n 1884|Graf Petöfy|Count Petöfy|An old count marries a young actress and promises her freedom.|Ein alter Graf heiratet eine junge Schauspielerin und verspricht ihr Freiheit.
+n 1885|Unterm Birnbaum|Under the Pear Tree|A murder at an inn in the Oder marshes, and a dead man under the tree.|Ein Mord im Gasthaus im Oderbruch und ein Toter unter dem Baum.
+n 1887|Cécile||A beautiful woman cannot escape her past, not even in the Harz.|Eine schöne Frau entkommt ihrer Vergangenheit nicht, auch nicht im Harz.
+n 1888|Irrungen, Wirrungen|On Tangled Paths|Baron Botho and the seamstress Lene have one summer. Readers of the newspaper cancelled in protest.|Baron Botho und die Plätterin Lene haben einen Sommer. Leser der Zeitung bestellten empört ab.
+n 1890|Stine||A sick young count wants to marry a working girl. She knows that it cannot be.|Ein kranker junger Graf will ein Arbeitermädchen heiraten. Sie weiß, dass es nicht geht.
+n 1891|Quitt|Quits|A poacher in Silesia shoots a forester and pays for it in America.|Ein Wilderer erschießt in Schlesien einen Förster und büßt dafür in Amerika.
+n 1891|Unwiederbringlich|No Way Back|A marriage on the Flensburg Fjord dies quietly.|Eine Ehe an der Flensburger Förde stirbt leise.
+n 1892|Frau Jenny Treibel|Jenny Treibel|A rich lady sings of the heart and prevents her son from marrying for love.|Eine reiche Dame singt vom Herzen und verhindert, dass ihr Sohn aus Liebe heiratet.
+x Eigentlich viel zuviel, Jenny, aber du sollst mit Geld umgehen lernen.|Really far too much, Jenny, but you shall learn how to handle money.|Jenny’s father, the grocer|Jennys Vater, der Kaufmann
+n 1895|Effi Briest||Married at 17 to a man of 38. Years later he finds old letters.|Mit 17 an einen Mann von 38 verheiratet. Jahre später findet er alte Briefe.
+x Ach, Luise, laß … das ist ein zu weites Feld.|Ah, Luise, let it be … that is too wide a field.|The last words of the novel|Die letzten Worte des Romans
+n 1896|Die Poggenpuhls|The Poggenpuhl Family|An officer’s widow and her children keep up appearances without money.|Eine Offizierswitwe und ihre Kinder wahren ohne Geld den Schein.
+n 1898|Der Stechlin|The Stechlin|Old Dubslav, his lake and a new age. Much is said and little happens.|Der alte Dubslav, sein See und eine neue Zeit. Es wird viel geredet, und es geschieht wenig.
+x Alles still hier. Und doch, von Zeit zu Zeit wird es an eben dieser Stelle lebendig.|All is quiet here. And yet, from time to time this very spot comes alive.|The lake, on the first page|Der See, auf der ersten Seite
+n 1906|Mathilde Möhring||A clever poor girl makes something of a lazy student. Found in his papers after his death.|Ein kluges armes Mädchen macht aus einem faulen Studenten etwas. Nach seinem Tod im Nachlass gefunden.
+
+b Elisabeth von Plotho|Elisabeth von Plotho|Born in 1853 in the manor of Zerben by the Elbe. As a girl she did not like the young officer Armand von Ardenne. She married him all the same, at 19. She had two children.|1853 im Gutshaus Zerben an der Elbe geboren. Als Mädchen mochte sie den jungen Offizier Armand von Ardenne nicht. Sie heiratete ihn trotzdem, mit 19. Sie bekam zwei Kinder.
+b Letters and pistols|Briefe und Pistolen|In 1886 Ardenne found her letters from the judge Emil Hartwich. He challenged him to a duel in Berlin; Hartwich died of his wound. Ardenne was pardoned after a short time in a fortress and kept the children.|1886 fand Ardenne ihren Briefwechsel mit dem Amtsrichter Emil Hartwich. Er forderte ihn in Berlin zum Duell; Hartwich starb an der Wunde. Ardenne wurde nach kurzer Festungshaft begnadigt und behielt die Kinder.
+b She lived|Sie lebte weiter|Fontane heard the story at a dinner table and let his Effi die at 29. The real one became a nurse, saw her children again and died in 1952, aged 98.|Fontane hörte die Geschichte bei Tisch und ließ seine Effi mit 29 sterben. Die wirkliche wurde Krankenpflegerin, sah ihre Kinder wieder und starb 1952 mit 98 Jahren.
+
+p 12.8 52.922|1|Neuruppin|His own town. He tells of the great fire of 1787, of the architect Schinkel, who was born here, and of the picture sheets that went out to all the world.|Seine eigene Stadt. Er erzählt vom großen Brand von 1787, vom Baumeister Schinkel, der hier geboren wurde, und von den Bilderbogen, die in alle Welt gingen.
+p 12.89 53.1|1|Rheinsberg|Where Frederick the Great was happy as crown prince, and his brother Heinrich held court for almost fifty years.|Wo Friedrich der Große als Kronprinz glücklich war und sein Bruder Heinrich fast fünfzig Jahre Hof hielt.
+p 13.026 53.151|1|Stechlin|The clear, deep lake. People say that it foams when the earth shakes far away. In his last novel he comes back to it.|Der klare, tiefe See. Man sagt, er schäume, wenn weit weg die Erde bebt. In seinem letzten Roman kommt er darauf zurück.
+p 12.862 52.863|1|Karwe|The estate of the Knesebecks, with the general who planned how to defeat Napoleon in Russia.|Das Gut der Knesebecks, mit dem General, der plante, wie Napoleon in Russland zu schlagen sei.
+p 12.858 52.848|1|Wustrau|Home of the hussar general Zieten, who came out of the bush. His descendant showed the visitor the pictures himself.|Heimat des Husarengenerals Zieten, der aus dem Busch kam. Sein Nachfahre zeigte dem Besucher die Bilder selbst.
+p 13.159 53.007|1|Gransee|A monument in the market place: here Queen Luise’s coffin stood for a night in 1810.|Ein Denkmal auf dem Markt: Hier stand 1810 eine Nacht lang der Sarg der Königin Luise.
+p 12.983 52.967|1|Lindow|Ruins of a convent between three lakes. In The Stechlin it becomes the convent of Wutz.|Klosterruinen zwischen drei Seen. Im Stechlin wird daraus das Kloster Wutz.
+p 14.032 52.785|2|Freienwalde|The spa at the edge of the Oder marshes. His father lived near here in his last years.|Der Badeort am Rand des Oderbruchs. In der Nähe lebte sein Vater in den letzten Jahren.
+p 14.158 52.677|2|Kunersdorf|A castle of two clever ladies of the Itzenplitz family, where Chamisso wrote his Peter Schlemihl in 1813.|Ein Schloss zweier kluger Damen der Familie Itzenplitz, wo Chamisso 1813 seinen Peter Schlemihl schrieb.
+p 14.25 52.6|2|Neuhardenberg|The estate given to the chancellor Hardenberg. His heart was laid in the altar of the church.|Das Gut, das der Staatskanzler Hardenberg bekam. Sein Herz wurde im Altar der Kirche beigesetzt.
+p 14.083 52.567|2|Buckow|Small town among hills and lakes that he recommends to all who love quiet. A century later Brecht had his summer house here.|Das Städtchen zwischen Hügeln und Seen, das er allen empfiehlt, die Ruhe lieben. Ein Jahrhundert später hatte Brecht hier sein Sommerhaus.
+p 14.357 52.641|2|Letschin|His father ran the pharmacy here. A murder that people talked about became Under the Pear Tree.|Hier führte sein Vater die Apotheke. Aus einem Mord, von dem man sprach, wurde Unterm Birnbaum.
+p 12.751 52.624|3|Ribbeck|The village of the pear tree. The poem of the kind old squire made it famous.|Das Dorf mit dem Birnbaum. Das Gedicht vom freigebigen alten Gutsherrn machte es berühmt.
+p 12.766 52.814|3|Fehrbellin|Here the Great Elector beat the Swedes in 1675.|Hier schlug der Große Kurfürst 1675 die Schweden.
+p 12.876 52.47|3|Paretz|The plain country house of Queen Luise and her king, who wanted to be the squire of Paretz.|Das schlichte Landhaus der Königin Luise und ihres Königs, der nur der Schulze von Paretz sein wollte.
+p 12.743 52.32|3|Lehnin|The first Cistercian monastery in Brandenburg, with the murder of its first abbot and a famous false prophecy.|Das erste Zisterzienserkloster der Mark, mit dem Mord am ersten Abt und einer berühmten falschen Weissagung.
+p 12.935 52.378|3|Werder|Cherries and apples for Berlin, brought by boat every morning.|Kirschen und Äpfel für Berlin, jeden Morgen mit dem Schiff gebracht.
+p 12.995 52.347|3|Caputh|He calls it the Chicago of the Schwielow lake, for all the ships that pass.|Er nennt es das Chicago des Schwielowsees, wegen all der Schiffe, die vorbeikommen.
+p 13.131 52.434|3|Pfaueninsel|An island like a dream of childhood: palm house, menagerie and peacocks.|Eine Insel wie ein Kindertraum: Palmenhaus, Menagerie und Pfauen.
+p 13.276 52.595|3|Tegel|The castle of the Humboldts and the graves of the family under a column with the statue of Hope.|Das Schloss der Humboldts und die Gräber der Familie unter einer Säule mit der Figur der Hoffnung.
+p 13.237 52.754|3|Oranienburg|A castle for a princess from Orange that later became a factory for sulphuric acid.|Ein Schloss für eine Prinzessin aus Oranien, aus dem später eine Schwefelsäurefabrik wurde.
+p 13.573 52.444|4|Köpenick|In the castle hall a court martial judged the crown prince and his friend Katte in 1730.|Im Schlosssaal saß 1730 das Kriegsgericht über den Kronprinzen und seinen Freund Katte.
+p 13.969 51.868|4|Lübbenau|By punt through the Spreewald, past houses that stand in the water like in a small Venice.|Mit dem Kahn durch den Spreewald, vorbei an Häusern, die wie in einem kleinen Venedig im Wasser stehen.
+p 13.618 52.133|4|Teupitz|A lake and a castle that he reaches by sailing boat.|Ein See und ein Schloss, die er mit dem Segelboot erreicht.
+p 14.072 52.114|4|Kossenblatt|The lonely castle where the Soldier King painted when gout tormented him.|Das einsame Schloss, in dem der Soldatenkönig malte, wenn ihn die Gicht quälte.
+p 13.308 52.355|4|Großbeeren|The battle that saved Berlin from Napoleon’s troops in August 1813.|Die Schlacht, die Berlin im August 1813 vor Napoleons Truppen rettete.
+p 12.0 52.9|5|Quitzöbel|The home of the Quitzow robber barons, first of the Five Castles.|Die Heimat der Raubritter von Quitzow, das erste der fünf Schlösser.
+
+@ribbeck|1889|Herr von Ribbeck auf Ribbeck im Havelland|Lord Ribbeck of Ribbeck in Havelland|A squire who gives pears away, even after his death. The real Hans Georg von Ribbeck died in 1759. A pear tree did grow beside the church and fell in a storm in 1911; its stump is kept inside. The old man speaks Low German with the children.|Ein Gutsherr, der Birnen verschenkt, sogar nach dem Tod. Der wirkliche Hans Georg von Ribbeck starb 1759. An der Kirche wuchs tatsächlich ein Birnbaum; er fiel 1911 im Sturm, der Stumpf steht in der Kirche. Mit den Kindern spricht der Alte Plattdeutsch.
+Herr von Ribbeck auf Ribbeck im Havelland,|Lord Ribbeck of Ribbeck in Havelland,
+Ein Birnbaum in seinem Garten stand,|a pear tree in his garden stood,
+Und kam die goldene Herbsteszeit|and when the golden autumn came
+Und die Birnen leuchteten weit und breit,|and the pears were shining far and wide,
+Da stopfte, wenn’s Mittag vom Turme scholl,|then, when noon rang out from the tower,
+Der von Ribbeck sich beide Taschen voll,|he of Ribbeck stuffed both his pockets full.
+Und kam in Pantinen ein Junge daher,|And if a boy in clogs came along
+So rief er: „Junge, wiste ’ne Beer?“|he called: “My boy, do you want a pear?”
+Und kam ein Mädel, so rief er: „Lütt Dirn,|And if a girl came, he called: “Little maid,
+Kumm man röwer, ick hebb ’ne Birn.“|come on over, I have a pear.”
+
+So ging es viel Jahre, bis lobesam|So it went many years, until, praised by all,
+Der von Ribbeck auf Ribbeck zu sterben kam.|he of Ribbeck in Ribbeck came to die.
+Er fühlte sein Ende. ’s war Herbsteszeit,|He felt his end. It was autumn time,
+Wieder lachten die Birnen weit und breit;|again the pears were laughing far and wide.
+Da sagte von Ribbeck: „Ich scheide nun ab.|Then Ribbeck said: “I am parting now.
+Legt mir eine Birne mit ins Grab.“|Lay a pear with me in the grave.”
+Und drei Tage drauf, aus dem Doppeldachhaus,|And three days later, from the double-roofed house,
+Trugen von Ribbeck sie hinaus,|they carried Ribbeck out.
+Alle Bauern und Büdner mit Feiergesicht|All farmers and cottagers, with solemn faces,
+Sangen „Jesus meine Zuversicht“,|sang “Jesus, my sure defence”,
+Und die Kinder klagten, das Herze schwer:|and the children lamented with heavy hearts:
+„He is dod nu. Wer giwt uns nu ’ne Beer?“|“He’s dead now. Who’ll give us a pear?”
+
+So klagten die Kinder. Das war nicht recht –|So the children lamented. That was not right –
+Ach, sie kannten den alten Ribbeck schlecht;|ah, they knew old Ribbeck badly.
+Der neue freilich, der knausert und spart,|The new one, it is true, is mean and saves,
+Hält Park und Birnbaum strenge verwahrt.|keeps park and pear tree under lock.
+Aber der alte, vorahnend schon|But the old one, who foresaw it all
+Und voll Mißtraun gegen den eigenen Sohn,|and was full of mistrust of his own son,
+Der wußte genau, was damals er tat,|knew very well what he did that day
+Als um eine Birn ins Grab er bat,|when he asked for a pear to be laid in his grave.
+Und im dritten Jahr aus dem stillen Haus|And in the third year, out of the silent house,
+Ein Birnbaumsprößling sproßt heraus.|the shoot of a pear tree springs.
+
+Und die Jahre gehen wohl auf und ab,|And the years go by, up and down.
+Längst wölbt sich ein Birnbaum über dem Grab,|A pear tree has long arched over the grave,
+Und in der goldenen Herbsteszeit|and in the golden autumn time
+Leuchtet’s wieder weit und breit.|it shines again far and wide.
+Und kommt ein Jung’ übern Kirchhof her,|And when a boy comes across the churchyard
+So flüstert’s im Baume: „Wiste ’ne Beer?“|the tree whispers: “Do you want a pear?”
+Und kommt ein Mädel, so flüstert’s: „Lütt Dirn,|And when a girl comes, it whispers: “Little maid,
+Kumm man röwer, ick gew’ di ’ne Birn.“|come on over, I’ll give you a pear.”
+
+So spendet Segen noch immer die Hand|So blessings are still given by the hand
+Des von Ribbeck auf Ribbeck im Havelland.|of that Ribbeck of Ribbeck in Havelland.
+
+@maynard|1886|John Maynard|John Maynard|A helmsman holds the wheel of a burning ship until all are saved. In 1841 the steamer Erie did burn on the lake near Buffalo, but most of those on board died. The helmsman was called Luther Fuller. American newspapers made a hero of him, and Fontane made him immortal.|Ein Steuermann hält das brennende Schiff auf Kurs, bis alle gerettet sind. 1841 brannte bei Buffalo wirklich der Dampfer Erie, doch die meisten an Bord starben. Der Steuermann hieß Luther Fuller. Amerikanische Zeitungen machten ihn zum Helden, und Fontane machte ihn unsterblich.
+John Maynard!|John Maynard!
+„Wer ist John Maynard?“|“Who is John Maynard?”
+„John Maynard war unser Steuermann,|“John Maynard was our helmsman,
+Aushielt er, bis er das Ufer gewann,|he held out until he gained the shore,
+Er hat uns gerettet, er trägt die Kron’,|he saved us, he wears the crown,
+Er starb für uns, unsre Liebe sein Lohn.|he died for us, our love is his reward.
+John Maynard.“|John Maynard.”
+
+Die „Schwalbe“ fliegt über den Eriesee,|The “Swallow” is flying across Lake Erie,
+Gischt schäumt um den Bug wie Flocken von Schnee;|spray foams round her bow like flakes of snow.
+Von Detroit fliegt sie nach Buffalo –|From Detroit she flies to Buffalo –
+Die Herzen aber sind frei und froh,|and all the hearts are free and glad,
+Und die Passagiere mit Kindern und Fraun|and the passengers with children and wives
+Im Dämmerlicht schon das Ufer schaun,|can see the shore already in the dusk,
+Und plaudernd an John Maynard heran|and chatting, up to John Maynard
+Tritt alles: „Wie weit noch, Steuermann?“|they all come: “How far is it, helmsman?”
+Der schaut nach vorn und schaut in die Rund’:|He looks ahead and looks around:
+„Noch dreißig Minuten ... Halbe Stund’.“|“Another thirty minutes … half an hour.”
+
+Alle Herzen sind froh, alle Herzen sind frei –|All hearts are glad, all hearts are free –
+Da klingt’s aus dem Schiffsraum her wie Schrei,|then from the hold there comes a sound like a cry.
+„Feuer!“ war es, was da klang,|“Fire!” it was that sounded there,
+Ein Qualm aus Kajüt’ und Luke drang,|smoke came pouring from cabin and hatch,
+Ein Qualm, dann Flammen lichterloh,|smoke, and then a blaze of flames,
+Und noch zwanzig Minuten bis Buffalo.|and still twenty minutes to Buffalo.
+
+Und die Passagiere, buntgemengt,|And the passengers, all mixed together,
+Am Bugspriet stehn sie zusammengedrängt,|stand crowded at the bowsprit.
+Am Bugspriet vorn ist noch Luft und Licht,|At the bowsprit there is still air and light,
+Am Steuer aber lagert sich’s dicht,|but at the helm the smoke lies thick,
+Und ein Jammern wird laut: „Wo sind wir? wo?“|and a wailing rises: “Where are we? where?”
+Und noch fünfzehn Minuten bis Buffalo. –|And still fifteen minutes to Buffalo. –
+
+Der Zugwind wächst, doch die Qualmwolke steht,|The wind grows, but the cloud of smoke stands still.
+Der Kapitän nach dem Steuer späht,|The captain peers toward the helm,
+Er sieht nicht mehr seinen Steuermann,|he can no longer see his helmsman,
+Aber durchs Sprachrohr fragt er an:|but through the speaking tube he asks:
+„Noch da, John Maynard?“|“Still there, John Maynard?”
+„Ja, Herr. Ich bin.“|“Yes, sir. I am.”
+„Auf den Strand! In die Brandung!“|“Onto the beach! Into the surf!”
+„Ich halte drauf hin.“|“I’m heading for it.”
+Und das Schiffsvolk jubelt: „Halt aus! Hallo!“|And the people cheer: “Hold on! Hallo!”
+Und noch zehn Minuten bis Buffalo. – –|And still ten minutes to Buffalo. – –
+
+„Noch da, John Maynard?“ Und Antwort schallt’s|“Still there, John Maynard?” And the answer comes
+Mit ersterbender Stimme: „Ja, Herr, ich halt’s!“|with a dying voice: “Yes, sir, I’m holding!”
+Und in die Brandung, was Klippe, was Stein,|And into the surf, no matter the rocks and the stones,
+Jagt er die „Schwalbe“ mitten hinein.|he drives the “Swallow” right in.
+Soll Rettung kommen, so kommt sie nur so.|If rescue shall come, it can only come so.
+Rettung: der Strand von Buffalo!|Rescue: the beach of Buffalo!
+
+Das Schiff geborsten. Das Feuer verschwelt.|The ship is wrecked. The fire has smouldered out.
+Gerettet alle. Nur einer fehlt!|All of them saved. Only one is missing!
+
+Alle Glocken gehn; ihre Töne schwell’n|All the bells are ringing; their sounds swell
+Himmelan aus Kirchen und Kapell’n,|to heaven from churches and chapels.
+Ein Klingen und Läuten, sonst schweigt die Stadt,|A chiming and tolling, or else the town is silent,
+Ein Dienst nur, den sie heute hat:|it has only one duty today:
+Zehntausend folgen oder mehr,|ten thousand follow, or even more,
+Und kein Aug’ im Zuge, das tränenleer.|and in all the train there is no dry eye.
+
+Sie lassen den Sarg in Blumen hinab,|They lower the coffin into flowers,
+Mit Blumen schließen sie das Grab,|with flowers they close the grave,
+Und mit goldner Schrift in den Marmorstein|and with golden letters in marble stone
+Schreibt die Stadt ihren Dankspruch ein:|the town writes its words of thanks:
+
+„Hier ruht John Maynard! In Qualm und Brand|“Here lies John Maynard! In smoke and fire
+Hielt er das Steuer fest in der Hand,|he held the wheel firmly in his hand,
+Er hat uns gerettet, er trägt die Kron’,|he saved us, he wears the crown,
+Er starb für uns, unsre Liebe sein Lohn.|he died for us, our love is his reward.
+John Maynard.“|John Maynard.”
+
+@tay|1880|Die Brück’ am Tay|The Bridge by the Tay|On 28 December 1879 the railway bridge over the Firth of Tay broke in a storm while a train was crossing. Nobody on it survived. Fontane, who knew Scotland, read of it in the newspaper and wrote the poem within days. The witches of Macbeth speak at the beginning and the end.|Am 28. Dezember 1879 brach die Eisenbahnbrücke über den Firth of Tay im Sturm, während ein Zug darüberfuhr. Niemand darin überlebte. Fontane, der Schottland kannte, las davon in der Zeitung und schrieb das Gedicht in wenigen Tagen. Am Anfang und am Ende sprechen die Hexen aus Macbeth.
+When shall we three meet again?|When shall we three meet again?
+Macbeth.|Macbeth.
+
+„Wann treffen wir drei wieder zusamm?“|“When shall we three come together again?”
+„Um die siebente Stund’, am Brückendamm.“|“At the seventh hour, at the head of the bridge.”
+„Am Mittelpfeiler.“|“By the middle pier.”
+„Ich lösche die Flamm.“|“I’ll put out the flame.”
+„Ich mit.“|“I too.”
+„Ich komme vom Norden her.“|“I’ll come from the north.”
+„Und ich vom Süden.“|“And I from the south.”
+„Und ich vom Meer.“|“And I from the sea.”
+„Hei, das gibt einen Ringelreihn,|“Hey, that will be a dance in a ring,
+Und die Brücke muß in den Grund hinein.“|and the bridge must go down to the bottom.”
+„Und der Zug, der in die Brücke tritt|“And the train that comes onto the bridge
+Um die siebente Stund’?“|at the seventh hour?”
+„Ei, der muß mit.“|“Why, that must go too.”
+„Muß mit.“|“Must go too.”
+„Tand, Tand|“Trash, trash
+Ist das Gebilde von Menschenhand!“|is all that is made by human hand!”
+
+Auf der Norderseite, das Brückenhaus –|On the northern side, the house by the bridge –
+Alle Fenster sehen nach Süden aus,|all its windows look to the south,
+Und die Brücknersleut’ ohne Rast und Ruh|and the bridge keeper’s people, without rest or peace
+Und in Bangen sehen nach Süden zu,|and in fear, are looking to the south,
+Sehen und warten, ob nicht ein Licht|look and wait whether a light
+Übers Wasser hin „Ich komme“ spricht,|will say across the water: “I am coming,
+„Ich komme, trotz Nacht und Sturmesflug,|I am coming, in spite of night and storm,
+Ich, der Edinburger Zug.“|I, the train from Edinburgh.”
+
+Und der Brückner jetzt: „Ich seh’ einen Schein|And now the keeper: “I see a glow
+Am anderen Ufer. Das muß er sein.|on the other shore. That must be he.
+Nun, Mutter, weg mit dem bangen Traum,|Now, mother, away with your fearful dream,
+Unser Johnie kommt und will seinen Baum,|our Johnie is coming and wants his tree,
+Und was noch am Baume von Lichtern ist,|and all the candles left on the tree,
+Zünd’ alles an wie zum heiligen Christ,|light them all as for Christmas Eve.
+Der will heuer zweimal mit uns sein –|This year he wants to have it with us twice –
+Und in elf Minuten ist er herein.“|and in eleven minutes he’ll be in.”
+
+Und es war der Zug. Am Süderturm|And it was the train. By the southern tower
+Keucht er vorbei jetzt gegen den Sturm,|it now pants past against the storm,
+Und Johnie spricht: „Die Brücke noch!|and Johnie says: “Now only the bridge!
+Aber was tut es, wir zwingen es doch.|But what does it matter, we’ll master it yet.
+Ein fester Kessel, ein doppelter Dampf,|A solid boiler, a double head of steam,
+Die bleiben Sieger in solchem Kampf.|they will be victors in such a fight.
+Und wie’s auch rast und ringt und rennt,|And however it races and wrestles and runs,
+Wir kriegen es unter, das Element.|we will get it down, the element.
+
+Und unser Stolz ist unsre Brück’;|And our pride, that is our bridge.
+Ich lache, denk’ ich an früher zurück,|I laugh when I think of former times,
+An all den Jammer und all die Not|of all the misery, all the trouble
+Mit dem elend alten Schifferboot;|with that wretched old ferry boat.
+Wie manche liebe Christfestnacht|How many a dear Christmas night
+Hab’ ich im Fährhaus zugebracht|have I spent in the ferry house
+Und sah unsrer Fenster lichten Schein|and saw the bright glow of our windows
+Und zählte und konnte nicht drüben sein.“|and counted, and could not be over there.”
+
+Auf der Norderseite, das Brückenhaus –|On the northern side, the house by the bridge –
+Alle Fenster sehen nach Süden aus,|all its windows look to the south,
+Und die Brücknersleut’ ohne Rast und Ruh|and the bridge keeper’s people, without rest or peace
+Und in Bangen sehen nach Süden zu;|and in fear, are looking to the south.
+Denn wütender wurde der Winde Spiel,|For the game of the winds grew more furious,
+Und jetzt, als ob Feuer vom Himmel fiel’,|and now, as if fire fell from the sky,
+Erglüht es in niederschießender Pracht|it glows in splendour shooting down
+Überm Wasser unten ... Und wieder ist Nacht.|above the water … And again it is night.
+
+„Wann treffen wir drei wieder zusamm?“|“When shall we three come together again?”
+„Um Mitternacht, am Bergeskamm.“|“At midnight, on the mountain ridge.”
+„Auf dem hohen Moor, am Erlenstamm.“|“On the high moor, by the alder trunk.”
+„Ich komme.“|“I’ll come.”
+„Ich mit.“|“I too.”
+„Ich nenn’ euch die Zahl.“|“I’ll tell you the number.”
+„Und ich die Namen.“|“And I the names.”
+„Und ich die Qual.“|“And I the pain.”
+„Hei!|“Hey!
+Wie Splitter brach das Gebälk entzwei.“|Like splinters the timbers broke in two.”
+„Tand, Tand|“Trash, trash
+Ist das Gebilde von Menschenhand.“|is all that is made by human hand.”

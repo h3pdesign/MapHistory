@@ -1,7 +1,8 @@
 // Light, weather and dress of the land battles in 3D. The sun stands where it stood at the hour of each phase.
 // weather: [phase, cloud, haze, mist in the valleys, rain, snowfall], each from 0 to 1, haze up to 3.
 // shore is the width of a beach south of the sea, in units of the plan.
-// photo: public/battles/<id>-ground.webp holds the real fields. works: the high-water line with its obstacles, and the bunkers.
+// photo: public/battles/<id>-ground.webp holds the real fields. works: the high-water line with its obstacles, and the bunkers, or a bridge from bank to bank.
+// men: size of the figures where the field is so small that the usual ones would fill it. table: the part of the plan on the table of the museum.
 // fires: [from, to, x, y, size] in phases and units of the plan. wind is the bearing from which it blows.
 const words=[[/night to|24:00/i,24],[/^dawn/i,5],[/^morning/i,9],[/^afternoon/i,15],[/evening/i,19.5],[/night/i,23]]
 /** Hour of the day in the time of a phase, such as '16 Oct 08:00', 'Night' or '18 May'. */
@@ -69,6 +70,7 @@ export const scenes={
   agincourt:{old:true,season:'autumn',trees:['leaf','bare'],houses:'plaster',wind:230,weather:[[0,.85,1.5,.6],[2,.8,1.1,.2],[7,.85,1.3,.3]],dress:dressed('knight','knight')},
   lutzen:{season:'autumn',houses:'plaster',wind:240,weather:[[0,.9,2.4,1],[1,.8,2,.8],[3,.5,1.5,.4],[5,.8,2.4,.8],[8,.85,2.4,.8],[11,.9,1.6,.5]],fires:[[1,11,235,640,1.6],[1,11,262,700,1.8],[1.3,11,225,735,1.3],[2,9,300,665]],dress:dressed('thirty','thirty')},
   nordlingen:{season:'summer',trees:['leaf','needle'],weather:[[0,.4,.7],[3,.3,1,.35],[6,.3,.7]],dress:dressed('thirty','thirty')},
+  lodi:{season:'spring',houses:'stone',men:.72,table:[320,366,830,730],works:{bridge:[476,582,517,531]},wind:220,weather:[[0,.3,.7],[3,.25,.6],[6,.3,.9],[9,.35,1.1],[11,.4,1]],dress:dressed('bicorne','crest')},
   rivoli:{season:'winter',trees:['bare','needle'],houses:'stone',snow:.75,wind:20,weather:[[0,.4,.8,.3],[3,.35,.7,.3],[6,.3,.5]],dress:dressed('bicorne','crest')},
   pyramids:{season:'desert',trees:['palm'],houses:'mud',wind:350,weather:[[0,.02,.8],[3,.02,1.2],[7,.04,1.5],[11,.03,1]],fires:[[7.5,10.5,838,350,1.4],[8,10.6,846,395,1.6],[8.3,10.6,832,300,1.2]],dress:dressed('bicorne','mamluk')},
   marengo:{season:'summer',weather:[[0,.3,.7,.4],[2,.2,.7],[8,.3,1],[10,.35,.9]],dress:dressed('bicorne','crest')},

@@ -5,7 +5,10 @@ import {registerHooks} from 'node:module'
 import {add as addConsuls} from '../src/consuls.js'
 import {spanText,yearOf} from '../src/lineageData.js'
 import {figuresOf,days,hours,models,offices,orderOf,planOrders} from '../src/monasteryLife.js'
+import {halls as battleHalls} from '../src/battleMuseum/halls.js'
+import {yearName} from '../src/civilisationYears.js'
 import {cities} from '../src/plans.js'
+import {labs} from '../src/scienceLabs.js'
 import {rooms,shapes} from '../src/regionStories.js'
 import {ages,byAge,makerOf,regions,smallFile} from '../src/regions.js'
 import {halls as romanHalls} from '../src/rulersHalls.js'
@@ -13,15 +16,57 @@ import {halls as romanHalls} from '../src/rulersHalls.js'
 const load=async file=>JSON.parse(await readFile('public/'+file,'utf8')),both=run=>[run('en',(en,de)=>en),run('de',(en,de)=>de)]
 // The pages of the website bring style sheets and maps along that nothing here needs.
 const hooks=registerHooks({load:(url,context,next)=>url.endsWith('.css')?{format:'module',source:'',shortCircuit:true}:url.endsWith('/src/lineage.js')?{format:'module',source:'export const load=0,openLineage=0',shortCircuit:true}:next(url,context)})
-const [{rome,usual},{shoguns,unlike,walls:scrolls},{historians,texts,walls:columns},{walls},{colours}]=await Promise.all(['rulersRome','rulersShoguns','rulersHistorians','ordersMuseum','mapHalls'].map(name=>import(`../src/${name}.js`)))
+const [{rome,usual},{shoguns,unlike,walls:scrolls},{historians,texts,walls:columns},{walls},{colours},astronomers]=await Promise.all(['rulersRome','rulersShoguns','rulersHistorians','ordersMuseum','mapHalls','astronomers'].map(name=>import(`../src/${name}.js`)))
 hooks.deregister()
 
 /** pair gives an English text and its German one, families are those of src/ordersMap.js, paint draws an SVG text as a picture of the app. */
-export async function packMuseums({out,save,pair,families,run,sips}){
-  await Promise.all(['maps','rulers','plans'].map(name=>mkdir(out+'/museums/'+name,{recursive:true})))
+export async function packMuseums({out,save,pair,families,run,sips,known}){
+  await Promise.all(['maps','battles','astronomers','rulers','plans'].map(name=>mkdir(out+'/museums/'+name,{recursive:true})))
   await save('museums/maps',await maps(out,pair))
   await save('museums/rulers',{title:['Rulers and historians','Herrscher und Historiker'],views:[await romans(out),await japanese(out),await writers(out)]})
   await save('museums/orders',await monasteries(out,families,run,sips))
+  await save('museums/battles',await battles(out))
+  await stars(out,save,known)
+}
+
+/** A table model of every battle on land and at sea. The exhibit leads to the page of the battle. */
+async function battles(out){
+  const stills=await load('../src/battleMuseum/stills.json'),wings=[['land','On land and at sea','An Land und auf See'],['sea','At sea','Zur See']]
+  await Promise.all(battleHalls.flatMap(hall=>hall.battles).map(({id})=>copyFile(`public/battles/tables/${id}.webp`,`${out}/museums/battles/${id}.webp`)))
+  const count=battleHalls.reduce((sum,hall)=>sum+hall.battles.length,0)
+  return {title:['Battles','Schlachten'],views:wings.map(([id,...tab])=>({id,tab,text:id==='sea'?undefined:[`${count} battles from antiquity to the Second World War, as table models with measured hills, tin soldiers and ships. Choose one to follow it phase by phase.`,`${count} Schlachten von der Antike bis zum Zweiten Weltkrieg, als Tischmodelle mit gemessenen Hügeln, Zinnsoldaten und Schiffen. Wählen Sie eine, um sie Phase für Phase zu verfolgen.`],
+    halls:battleHalls.map(({title,dates,text,wall,battles})=>({title,dates,text,wall,standing:battles.filter(b=>id!=='sea'||b.sea).map(b=>({picture:`museums/battles/${b.id}.webp`,ratio:+(stills[b.id][0]/stills[b.id][1]).toFixed(3),name:b.name,lines:[b.date,b.sides],go:['battle',b.id]}))})).filter(hall=>hall.standing.length)}))}
+}
+/** The great astronomers: their rooms, and a page for each with the places, events, instruments and people of a life. */
+async function stars(out,save,known){
+  const {people,licences}=await load('science/astronomers.json'),charts=await load('science/astronomers-maps.json'),flat=new Set(labs.filter(({space})=>!space).map(({id})=>id))
+  const when=(year,exact)=>both(l=>yearName(year,exact,l==='de')),lived=([,,,[born,about],died])=>{
+    const from=when(born,!about)
+    if(!died)return from.map((year,i)=>(i?'geboren ':'born ')+year)
+    const to=when(died[0],!died[1])
+    return from.map((year,i)=>(died[0]<1000?year.replace(/ (BCE|CE|v\. Chr\.|n\. Chr\.)$/,''):year)+' – '+to[i])
+  }
+  await Promise.all(people.filter(p=>p[16]).map(([id])=>copyFile(`public/science/people/${id}.webp`,`${out}/museums/astronomers/${id}.webp`)))
+  const picture=p=>p[16]?`museums/astronomers/${p[0]}.webp`:undefined
+  await save('museums/astronomers',{title:['The great astronomers','Die großen Astronomen'],views:[
+    {id:'rooms',tab:['Rooms','Räume'],text:[`${people.length} portraits from 24 centuries: people who lifted their eyes and changed the world with what they saw.`,`${people.length} Porträts aus 24 Jahrhunderten: Menschen, die den Blick hoben und mit dem, was sie sahen, die Welt veränderten.`],
+      note:['The choice is ours, and many who belong here are missing. Portraits from antiquity and the Middle Ages were imagined much later.','Die Auswahl ist unsere, und viele, die hierher gehören, fehlen. Porträts aus Antike und Mittelalter sind viel später erdacht.'],
+      halls:astronomers.rooms.map(([title,dates,text,wall],i)=>({title,dates:[dates[0],dates.at(-1)],text,wall,hanging:people.filter(p=>p[5]===i+1).map(p=>({picture:picture(p),ratio:.8,frame:'gilt',name:p.slice(1,3),lines:[lived(p),p.slice(7,9)],go:['astronomer',p[0]]}))}))},
+    {id:'lines',tab:['Who learned from whom','Wer von wem lernte'],halls:[]}
+  ]})
+  await save('museums/astronomers-people',people.map(p=>{
+    const [id,en,de,[born],,room,,short,kurz,text,words,places,works,tools,kin,sources,credit]=p,map=charts[id]
+    return {id,name:[en,de],born,at:when(born,true),lived:lived(p),room:astronomers.rooms[room-1][0],wall:astronomers.rooms[room-1][3],picture:picture(p),short:[short,kurz],text:[text,words],
+      credit:credit?both((l,t)=>(credit[3]==='i'?t('Imagined much later. ','Viel später erdacht. '):'')+(credit[1]||'Wikimedia Commons')+', '+(l==='de'?licences[credit[2]][0].replace('Public domain','gemeinfrei'):licences[credit[2]][0])):undefined,
+      land:map?.[0],dots:map?.[1],
+      places:places.map(([years,en,de,what,was])=>({when:both((l,t)=>years.replace(/~/g,t('c. ','um ')).replace(/(^|\s)-(\d+)/g,(_,gap,value)=>gap+value+t(' BCE',' v. Chr.')).replace(/^–/,t('until ','bis '))),name:[en,de],text:[what,was]})),
+      works:works.map(([year,en,de,exact,own])=>{
+        const event=known.get(year+en)
+        if(!event)throw Error('No event for the astronomer '+id+': '+year+' '+en)
+        return {when:when(year,exact),name:[en,de],event,entry:own?year+' '+en:undefined}
+      }),
+      labs:tools.filter(id=>flat.has(id)),kin:kin.map(([id,...why])=>({id,why})),sources:sources.map(([name])=>name)}
+  }))
 }
 
 async function maps(out,pair){
