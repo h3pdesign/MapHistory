@@ -22,7 +22,7 @@ C a | Austro-Hungarian First Army | Österreichisch-ungarische 1. Armee | Aug 19
 C a | Austro-Hungarian Fourth Army | Österreichisch-ungarische 4. Armee | Aug 1914 | Aug. 1914 | Przemyśl 22.77,49.78; Zamość 23.25,50.72
 R a | Russian advance through Galicia | Russischer Vormarsch durch Galizien | Aug – Nov 1914 | Aug. – Nov. 1914 | Rivne 26.25,50.62; Lemberg (Lviv) 24.03,49.84; Przemyśl 22.77,49.78; Tarnów 20.99,50.01
 R a | Brusilov's Eighth Army | Brussilows 8. Armee | Aug – Sep 1914 | Aug. – Sept. 1914 | Proskuriv 26.99,49.42; Ternopil 25.59,49.55; Halych 24.73,49.12; Lemberg (Lviv) 24.03,49.84
-C a | German Ninth Army | Deutsche 9. Armee | Nov 1914 | Nov. 1914 | Toruń 18.60,53.01; Łódź 19.46,51.77
+C a | German Ninth Army | Deutsche 9. Armee | Nov 1914 | Nov. 1914 | Thorn 18.60,53.01; Łódź 19.46,51.77
 C f | Front, end of 1914 | Front, Ende 1914 | Dec 1914 | Dez. 1914 | Tilsit 21.89,55.08; Gumbinnen 22.20,54.59; Lötzen 21.76,54.03; Mława 20.38,53.11; Łowicz 19.94,52.11; Rawa 20.25,51.77; Kielce 20.63,50.87; Tarnów 20.99,50.01; Gorlice 21.16,49.66; Dukla 21.68,49.56; Uzhok Pass 22.86,48.98; Kolomyia 25.04,48.53; Czernowitz 25.94,48.29
 
 = east1915 | 1915-1915 | 24,52.5,8 | Eastern Front 1915 | Ostfront 1915

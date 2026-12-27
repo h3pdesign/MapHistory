@@ -151,7 +151,7 @@ export function castleKit(seed=7){
     if(back==='door')holding({ink:'#7a5a3a',kind:WOOD},paint)
     else if(back==='glass')holding({ink:'#5d6666',kind:GLASS},paint)
     else if(back==='pane')holding({ink:'#363e45',kind:GLASS},paint)
-    else if(back==='stone')paint()
+    else if(back==='stone'||back==='wall')paint()
     else if(back==='open')return
     else holding({ink:'#2a221b',kind:DARK},paint)
   }

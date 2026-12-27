@@ -3,7 +3,7 @@ import {part} from '../partMarks.js'
 import {black,brass,copper,cream,dull,glass,iron,red,soot,steel,white,wood} from './parts.js'
 
 // The steam locomotives, each drawn from its plan of wheels, boiler, cylinders, cab and tender. x = 0 lies near the driving wheels.
-const flip=[1,-1],paint=c=>[c,'enamel']
+const flip=[1,-1],mix=(a,b,k)=>a+(b-a)*k,paint=c=>[c,'enamel']
 
 /** A tender from x1 in front to x0 at the back. axles: places from its middle; pairs: places of its bogies, with axles in each. */
 function tender(k,{x1,x0,y0=1.15,y1=2.75,w=1.45,r=.5,axles,pairs,tone=black,coal=.5,coalTo=.55,style='box',wheel=red,line,spokes=10,beam=red,low=.12,american,frame=tone,n,bogie={}}){
@@ -74,6 +74,7 @@ function steam(k,o){
   const nose=o.nose||o.buffers
   if(o.frame!==false&&nose&&o.unit.at){const a=Math.max(...o.unit.at);for(const s of flip)k.box([(nose+a)/2,1.02,s*.5],[nose-a,.42,.04],frame)}
   if(o.tender)tender(k,{tone:main,wheel:wheels,line,frame,...o.tender})
+  k.steam.valve=[mix(back,end,.4),y+R+.06,0];k.steam.whistle=o.whistle?[o.whistle,y+R*.97+.34,.15]:[k.steam.valve[0],y+R+.06,.2]
   if(o.whistle)k.vase([[0,.03],[.16,.03],[.17,.05],[.32,.05],[.35,.01]],brass,[o.whistle,y+R*.97,.15],12)
 }
 /** Lining: thin rings of colour beside the bands of a boiler. */
@@ -108,6 +109,7 @@ export const steamers={
     const m=-3.35;for(const x of [.55,-.55])k.wheelset(m+x,.38,{spokes:8,tone:wheels,rim:dull})
     k.box([m,.86,0],[2.5,.16,1.3],wood);for(const s of flip){k.box([m,1.12,s*.72],[2.4,.36,.05],wood);k.box([m,.7,s*.86],[2,.12,.08],wood)}k.box([m-1.2,1.12,0],[.05,.36,1.44],wood);k.box([m+1.2,1.05,0],[.05,.24,1.44],wood)
     k.turned([[-.75,.01],[-.75,.42],[.75,.42],[.75,.01]],iron,{n:28,centre:[m-.35,1.36,0]});k.heap(m+.45,m+1.15,.6,.98,.3)
+    Object.assign(k.steam,{chimneys:[[2,4.22,.19]],valve:[0,y+R+.2,0],driver:r})
     k.track(-5.1,2.8,{gap:.9})
   },
   adler(k){
@@ -126,6 +128,7 @@ export const steamers={
     for(const s of flip){k.box([m,.9,s*.98],[3,.16,.1],yellow);for(const x of [.8,-.8])k.box([m+x,.6,s*.98],[.22,.45,.1],yellow)}
     k.box([m,1.02,0],[3,.06,2],wood);k.pad([m-.35,1.45,0],[2.2,.8,1.9],green,[],.12);k.box([m-.35,1.82,0],[2.24,.05,1.95],black);for(const s of flip)k.box([m+1.05,1.35,s*.93],[.7,.6,.05],green);k.heap(m+.72,m+1.4,.88,1.1,.45)
     for(const s of flip)k.turned([[0,.14],[-.32,.17],[-.36,.01]],['#4a2c1c','leather'],{n:16,centre:[m-1.5,.98,s*.78]})
+    Object.assign(k.steam,{valve:[.4,b.y+.86,0],whistle:[-1.35,b.y+1.07,0],driver:.686})
     k.track(-6.4,3.2,{gap:.85})
   },
   crampton(k){
@@ -294,6 +297,7 @@ export const steamers={
     part('pilot',()=>{const out=z=>.5*(1-(Math.abs(z)/1.45)**2.2);for(let i=-9;i<=9;i++){const z=i*.15;k.box([15.23+out(z)/2,.64,z],[1,.05,.07],black,[0,0,-Math.atan2(.95,out(z)+.02)])}k.tube([-1.45,-1,-.5,0,.5,1,1.45].map(z=>[15.24+out(z),.17,z]),.045,black,{n:7,steps:3});k.box([15.2,.65,0],[.06,.9,2.8],soot)});k.knuckle(15.46)
     // Sides that hold more coal, and the back of the bunker
     for(const s of flip)k.loft([-10.45,-15.75].map(x=>[[x,4.1,s*1.6],[x,4.42,s*1.57],[x,4.62,s*1.42],[x,4.59,s*1.38],[x,4.4,s*1.53],[x,4.1,s*1.55]]),black)
+    Object.assign(k.steam,{valve:[7.1,b.y+b.r+.22,.16],whistle:[7.05,4.58,.42]})
     k.track(-25.6,17.2,{gap:.6})
   },
   br52(k){
@@ -328,6 +332,7 @@ export const steamers={
     k.boiler({...b,style:'belpaire',tone:maroon,box:black,band:maroon,low:1.35});k.chimney(4,b.y+1,4.05,.4,black,'low');k.dome(1.1,b.y+1.06,.26,.42,maroon);k.dome(-.6,b.y+1.06,.24,.36,maroon,'flat')
     k.cab({x0:-6.15,x1:-4.35,y0:1.45,y1:3.55,w:1.42,rise:.36,windows:[[-4.9,2.95,.5,.62],[-5.6,2.95,.5,.62]],tone:maroon,top:cream,line:cream})
     for(const s of flip){k.box([.2,1.3,s*.62],[11.2,.6,.09],black);k.box([.2,1.75,s*1.2],[9,.04,.4],maroon);k.tube([[4.4,3.2,s*1.1],[4.9,2,s*1.1],[6.2,1.6,s*.9],[7.4,1.35,s*.55]],[.12,.12,.12,.12],black,{n:10});k.bar([-4.3,3.4,s*1.1],[4.6,3.4,s*1.1],.02,steel,.02,6)}
+    Object.assign(k.steam,{valve:[-3.2,b.y+1.18,0],whistle:[-4,b.y+1.18,.25]})
     k.track(-16.8,16.8,{gap:.65})
   },
   qj(k){
@@ -352,6 +357,7 @@ export const steamers={
     // The tender goes on in the same line.
     const t=k.skin(x=>({w:1.52,y0:.62,ys:3.3,y1:4.35-(x<-15.5?(x+15.5)**2*.12:0),p:2.6,tuck:.12}),k.span(-16.6,-8.25,10),wine);t.side(-16.6,-8.25,2.72,2.78,brass);k.box([-10.6,4.33,0],[3.2,.08,1.6],black)
     for(const x of [-9.7,-11.2,-12.7,-14.1,-15.5])k.wheelset(x,.5,{spokes:10});k.buffers(-16.6,-1);k.box([-8.15,2.4,0],[.3,3.2,2.7],black)
+    Object.assign(k.steam,{chimneys:[[7.25,4.42,.3]],valve:[-5.2,4.38,0],whistle:[-5.6,4.38,.2]})
     k.track(-18,11.2)
   },
   mallard(k){
@@ -369,6 +375,7 @@ export const steamers={
     k.cab({x0:-5.4,x1:-3.35,y0:1.55,y1:3.25,w:1.37,rise:.62,windows:[[-3.95,2.72,.52,.62],[-4.6,2.72,.52,.62]],tone:blue,top:black});k.box([6.7,.92,0],[.9,.3,2.2],black);k.buffers(7.5,1,{tone:black})
     s.side(-3.35,4.2,2.66,2.68,steel,.006);for(const q of flip){k.sign(1.3,2.75,q*1.375,1.6,.17,['#8e1c22','enamel'],steel);k.lamp(7.35,1.62,q*.75,.09,black)}
     tender(k,{x1:-5.7,x0:-13.85,y1:2.95,w:1.32,r:.635,axles:[2.45,.8,-.8,-2.45],tone:blue,wheel:wheels,spokes:12,coal:.4,frame:black,line:steel})
+    Object.assign(k.steam,{chimneys:[[5.35,4.1,.24],[4.75,4.1,.24]],valve:[-2.2,3.95,0],whistle:[4.2,3.98,.1]})
     k.track(-15.1,9)
   },
   j611(k){
@@ -382,6 +389,7 @@ export const steamers={
     k.loft([[[6.9,.3],[1.3,1.35]],[[8.4,.3],[1.3,1.3]],[[9.15,.35],[1.2,1]],[[9.55,.45],[1.05,.55]]].map(([[x,lo],[h,w]])=>[[x,lo,-w],[x,h+.25,-w],[x,h+.25,w],[x,lo,w]]),black);k.knuckle(9.5);k.loft([[6.4,1.15],[8.5,.95]].map(([x,w])=>[[x,1.2,-w],[x,2.25,-w*.8],[x,2.25,w*.8],[x,1.2,w]]),black)
     for(const q of flip)k.box([.6,2.02,q*1.42],[11.8,.05,.3],black)
     tender(k,{x1:-8,x0:-21.5,y0:1.2,y1:3.95,w:1.55,r:.457,pairs:[[4,[1.6,0,-1.6]],[-4,[1.6,0,-1.6]]],american:true,coalTo:.36,coal:.4,wheel:black});for(const q of flip){k.box([-14.7,2.5,q*1.556],[13,.42,.006],stripe);for(const y of [2.27,2.75])k.box([-14.7,y,q*1.557],[13,.036,.006],gold)}
+    Object.assign(k.steam,{chimneys:[[6.05,4.7,.18],[6.65,4.7,.18]],valve:[-4,4.6,0],whistle:[5.2,4.66,.2]})
     k.track(-23,11.2,{gap:.6})
   }
 }

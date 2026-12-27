@@ -123,9 +123,10 @@ const airships={lz1:['nl1',2],lz3:['daimler4',2],lz4:['daimler4',2],lz7:['daimle
   lz2:['daimler4',2],lz5:['daimler4',2],lz6:['daimler4',3],lz13:['maybachAz',3],lz14:['maybachAz',3],lz26:['maybachCx',3],lz36:['maybachCx',3],lz59:['maybachHs',4],lz76:['maybachHs',6],lz95:['maybachHs',5],lz100:['maybachHs',5],lz114:['maybachMb',6],lz121:['maybachMb',4],
   pl6:['nag110',2],sl2:['maybachCx',4],sl11:['maybachHs',4],r34:['maori',5],r38:['cossack',6],r80:['wolseley',4],shenandoah:['packard1551',5],norge:['mbIv',3],italia:['mbIv',3],r100:['condor',6],r101:['tornado',5],akron:['vl2',8],macon:['vl2',8]}
 // Trains. Steam: turns of the driving wheels and beats of the steam to a turn, size of the engine from 0 to 1. Electric: the current of the wire and the tone of the motors in hertz.
+// fuel: what a steam locomotive burns, coal where nothing else stands. It gives its smoke the colour in src/plume.js.
 // Diesel: engine, number, electric drive. Then for all pace in metres a second, length of the bolted rails in metres (0 where they are welded) and the tones of whistle or horn.
 const chime=[311,370,466,622],trains={
-  locomotion:{power:'steam',turns:.7,beats:4,big:.15,pace:2.7,joints:4.6},adler:{power:'steam',turns:1.2,beats:4,big:.12,pace:5.2,joints:4.6,cry:[1150]},crampton:{power:'steam',turns:1.3,beats:4,big:.25,pace:8.6,joints:6,cry:[980]},jupiter:{power:'steam',turns:1.4,beats:4,big:.3,pace:6.9,joints:8.5,cry:[520,655]},
+  locomotion:{power:'steam',turns:.7,beats:4,big:.15,pace:2.7,joints:4.6},adler:{power:'steam',fuel:'coke',turns:1.2,beats:4,big:.12,pace:5.2,joints:4.6,cry:[1150]},crampton:{power:'steam',fuel:'coke',turns:1.3,beats:4,big:.25,pace:8.6,joints:6,cry:[980]},jupiter:{power:'steam',fuel:'wood',turns:1.4,beats:4,big:.3,pace:6.9,joints:8.5,cry:[520,655]},
   stirling:{power:'steam',turns:1.25,beats:4,big:.35,pace:9.7,joints:9,cry:[1050]},t3:{power:'steam',turns:1.6,beats:4,big:.2,pump:1,pace:5.5,joints:12,cry:[1250]},darjeeling:{power:'steam',turns:1.8,beats:4,big:.1,pump:1,pace:3.7,joints:8,cry:[1420]},p8:{power:'steam',turns:1.7,beats:4,big:.5,pump:1,pace:9.3,joints:15,cry:[880,1100]},
   s36:{power:'steam',turns:1.7,beats:4,big:.55,pump:1,pace:10,joints:15,cry:[830,1040]},russianE:{power:'steam',turns:1.7,beats:4,big:.65,pump:1,pace:7,joints:12.5,cry:[420,530]},a3:{power:'steam',turns:1.7,beats:6,big:.5,pump:0,pace:10.8,joints:18.3,cry:[1000]},br01:{power:'steam',turns:1.7,beats:4,big:.7,pump:1,pace:10.7,joints:15,cry:[740,930]},
   d51:{power:'steam',turns:1.7,beats:4,big:.55,pump:1,pace:7.5,joints:10,cry:[430,540,650]},bigboy:{power:'steam',turns:1.4,beats:4,big:1,twin:1,pump:1,pace:7.6,joints:11.9,cry:[220,277,330,440]},br52:{power:'steam',turns:1.7,beats:4,big:.65,pump:1,pace:7.5,joints:15,cry:[760,950]},r141:{power:'steam',turns:1.7,beats:4,big:.7,pump:1,pace:8.8,joints:18,cry:[330,415,494]},
@@ -173,7 +174,7 @@ export function shipDrive({id='',k,y,kind='',rig='',length=60}){
   if(k==='submarine'&&/reactor/i.test(rig))return {drive:'steam',plant:'nuclear',rpm:190,...size}
   if(/gas turbines/i.test(rig))return {drive:'motor',engines:[engineOf('fastDiesel',4)],at:'sea',pods:true,...size}
   if(/^(?!Steam).*diesel|motor ship/i.test(rig)&&!/ or steam/.test(rig))return {drive:'motor',engines:[engineOf(length>140?'shipDiesel':'auxDiesel',/Four/.test(rig)?4:2)],at:'sea',...size}
-  const sails=/line|frigate|small|sail/.test(k)&&!/steam engine|and an engine|a small motor/i.test(rig)
+  const sails=/\bline\b|frigate|small|sail/.test(k)&&!/steam engine|and an engine|a small motor/i.test(rig)
   if(sails)return {drive:'sail',...size}
   const plant=oneOff[id]||(/paddle|side wheels/i.test(rig)||/^(preussischer-adler|andreas-hofer|geiser|hekla|patrick-henry|paddler|nilesteamer)$/.test(id)?'side':
     /engines and a turbine/i.test(rig)?'mixed':/electric drive/i.test(rig)&&!/from 1987/.test(rig)||electric.test(kind)?'electric':/turbines?/i.test(rig)&&!/from 1929/.test(rig)?'turbine':
@@ -210,7 +211,11 @@ export function motorOf(id){
   if(id.startsWith('car-')){const car=id.slice(4),e=cars[car],recording=recordings[car];return e&&{drive:'motor',car:true,engines:[engineOf(e,1)],...recording&&{recording:{id:car,...recording}}}}
   if(id.startsWith('rail-')){
     const m=trains[id.slice(5)]
-    return m&&(m.engine?{...m,drive:'motor',engines:[engineOf(...m.engine)],at:'rail'}:{...m,drive:'rail'})
+    if(!m)return
+    if(m.engine)return {...m,drive:'motor',engines:[engineOf(...m.engine)],at:'rail'}
+    // The spokes of a model that rolls faster than this seem to turn backwards, so its beats slow down with them.
+    const slower=m.power==='steam'?Math.min(1,9/m.pace):1
+    return {...m,drive:'rail',pace:m.pace*slower,...m.turns&&{turns:m.turns*slower}}
   }
   const air=id.startsWith('air-'),key=air?id.slice(4):id
   if(!air&&tanks[key]){
