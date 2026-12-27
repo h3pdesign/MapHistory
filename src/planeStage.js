@@ -6,6 +6,7 @@ import {firing,runBack} from './firing.js'
 import {gunSound} from './gunSound.js'
 import {seaLight} from './seaLight.js'
 import {beside} from './beside.js'
+import {archery,poseAt} from './land/archery.js'
 
 const rad=Math.PI/180,corners=({min,max})=>[min.x,max.x].flatMap(x=>[min.z,max.z].map(z=>[x,min.y,z]))
 /** The plate on the stand, in brass. */
@@ -41,8 +42,24 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
   const bare=muzzles.filter(m=>!m.cal),order=muzzles.filter(m=>m.cal).sort((a,b)=>(a.kind==='mg')-(b.kind==='mg')||(muzzles.some(m=>m.kind==='rocket')?0:b.cal-a.cal)),rockets=order.filter(m=>m.kind==='rocket').length,guns=order.filter(m=>m.kind==='gun').length
   const flies=s=>s<=0?0:size*2.6*s*s
   // Arrows, stones, spears and bombs: speed, how fast they rise and fall, and how long they are seen (or until the bomb bursts)
-  const darts={arrow:[24,.6,.6],stone:[20,1,.6],spear:[12,1.4,.9],bomb:[1.3,3,1.64]},pull=5,soar=(p,s)=>{const [fast,up]=darts[p.of];return p.way.map((v,i)=>v*fast*s+(i===1?up*s-pull*s*s/2:0))}
+  const darts={arrow:[36,1.2,.8],stone:[20,1,.6],spear:[12,1.4,.9],bomb:[1.3,3,1.64]},pull=5,soar=(p,s)=>{const [fast,up]=darts[p.of];return p.way.map((v,i)=>v*fast*s+(i===1?up*s-pull*s*s/2:0))}
   let now=0,shots=[],over=0
+  // The poses of the archers are drawn when they shoot for the first time. The graphics card moves the figure from one to the next.
+  const cast=[]
+  function rehearse(p,i){
+    const all=Array.from({length:p.poses-2},(_,n)=>p.redraw(n+1))
+    for(const mesh of meshes[i]){
+      const g=mesh.geometry,shapes=all.map(m=>m.get(mesh.userData.key)),first={}
+      for(const name of ['position','normal'])g.morphAttributes[name]=[first[name]=g.attributes[name],...shapes.map(s=>s.attributes[name])]
+      // Its own material, as others with the same one stand still
+      cast.push(mesh.material=mesh.material.clone());mesh.updateMorphTargets();mesh.frustumCulled=false
+    }
+    p.ready=true
+  }
+  function pose(p,i,at){
+    const last=p.poses-1,a=Math.min(last-1,Math.floor(at)),f=at-a
+    for(const mesh of meshes[i]){const w=mesh.morphTargetInfluences;w.fill(0);w[a%last]+=1-f;w[(a+1)%last]+=f}
+  }
   function fire(){
     let t=now+.05,heard=0
     const list=[]
@@ -63,18 +80,29 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
     }
     // Swords, spears and bows, one man a little after the other
     let turn=now-.12,release=0
+    // Beside archers, who take their time, the others strike more often.
+    const [blows,pause]=bare.some(m=>m.kind==='act')?[4,1.95]:[2,1.15]
     for(const m of bare){
-      const thrown=darts[m.kind],strikes=m.kind==='swing'||m.kind==='thrust'?2:1
+      if(m.kind==='act'){
+        const p=parts[m.part],{shots:many,every,long,sounds}=archery[p.act];turn+=.12+Math.random()*.22
+        if(!p.ready)rehearse(p,m.part)
+        for(let i=0;i<many;i++){
+          list.push({part:m.part,when:turn+i*every,cal:0,long});list.push({part:m.part+1,when:turn+i*every,cal:0})
+          for(const [s,cold] of sounds)gunSound.play({cold,cal:.01,delay:Math.max(0,turn+i*every+s-now),loud:cold==='hit'?.5:.8})
+        }
+        continue
+      }
+      const thrown=darts[m.kind],strikes=m.kind==='swing'||m.kind==='thrust'?blows:1
       if(!thrown||m.kind==='arrow')turn+=.17+Math.random()*.06
       if(m.kind==='cast')release=turn+.12
       const when=thrown&&m.kind!=='arrow'?release:turn
-      for(let i=0;i<strikes;i++)list.push({part:m.part,when:when+i*1.15,cal:0}),gunSound.play({cold:m.kind,cal:.01,delay:when+i*1.15-now})
+      for(let i=0;i<strikes;i++)list.push({part:m.part,when:when+i*pause,cal:0}),gunSound.play({cold:m.kind,cal:.01,delay:when+i*pause-now})
       if(m.kind==='bomb'){
         const at=new T.Vector3(...m.at).add(new T.Vector3(...soar(parts[m.part],thrown[2]))).applyMatrix4(group.matrixWorld).toArray(),bang=when+thrown[2]
         smoke.shot({at,way:[0,1,0],cal:.022*grow},bang);gunSound.play({cal:.09,delay:bang-now,loud:.8})
       }
     }
-    shots=list;over=Math.max(...list.map(s=>s.when))+(rolling?3.4:rockets?3:bare.length?2.2:1.8)
+    shots=list;over=Math.max(...list.map(s=>s.when+(s.long||0)))+(rolling?3.4:rockets?3:list.some(s=>s.long)?.3:bare.length?2.2:1.8)
     return over-now
   }
   function step(past){
@@ -85,6 +113,22 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
     if(!rolling)back=0
     group.position.x=-roll*grow*back;if(footed)group.rotation.z=tilt+rock*.011
     parts.forEach((p,i)=>{
+      if(p.kind==='act'){
+        if(!p.ready)return
+        const {run,ring,taken}=archery[p.act],shot=shots.findLast(s=>s.part===i&&s.when<=now),s=now>=over||!shot?0:now-shot.when,at=poseAt({run,ring},s)
+        pose(p,i,at)
+        // His arrow flies, then he has the next one in his hand.
+        const away=s>0&&s<taken,[from,way]=p.arrow[0],a=Math.min(p.poses-2,Math.floor(at)),[one,two]=[p.arrow[a],p.arrow[a+1]]
+        for(const mesh of meshes[i+1]){
+          mesh.visible=!away||s<darts.arrow[2]
+          if(away||s<=0){mesh.quaternion.identity();mesh.position.set(...soar(parts[i+1],s));continue}
+          if(!one||!two)continue
+          const f=at-a;axle.set(...one[1]).lerp(turn.set(...two[1]),f).normalize();mesh.quaternion.setFromUnitVectors(turn.set(...way),axle)
+          mesh.position.set(...from).applyQuaternion(mesh.quaternion).negate().add(turn.set(...one[0]).lerp(axle.set(...two[0]),f))
+        }
+        return
+      }
+      if(parts[i-1]?.kind==='act')return
       const mine=shots.filter(s=>s.part===i)
       for(const mesh of meshes[i]){
         if(p.kind==='stay')mesh.position.x=roll*back
@@ -106,7 +150,7 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
     flash.intensity=level*size*size*.5;if(at)flash.position.set(at[0],at[1]+size*.02,at[2])
     smoke.flush()
   }
-  return {fire,step,busy:()=>now<over||smoke.busy(now),dispose(){smoke.dispose();light.dispose();flash.dispose()}}
+  return {fire,step,busy:()=>now<over||smoke.busy(now),dispose(){smoke.dispose();light.dispose();flash.dispose();for(const m of cast)m.dispose()}}
 }
 /**
  * Shows a model on a stand that can be turned. plane comes from buildPlane of src/planeModel.js, or is another {group,props,length,span,belly,box,dispose}
