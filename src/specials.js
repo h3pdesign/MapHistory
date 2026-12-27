@@ -15,7 +15,7 @@ export function specialItems(specials,known,normalize,date){
       words:normalize([en,de,...rest.slice(0,4),row[7],row[8],row[9],row[10]].join(' '))}]:[]
   }))]
 }
-export const running=['running','','Engines at work','Maschinen in Bewegung','Three engines that changed the world, cut open and running: steam, petrol and diesel. Slow them down, turn them by hand, follow a tour or tap a part.','Drei Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung: Dampf, Benzin und Diesel. Machen Sie sie langsamer, drehen Sie sie von Hand, folgen Sie dem Rundgang oder tippen Sie auf ein Teil.']
+export const running=['running','','Machines at work','Maschinen in Bewegung','Seven machines that changed the world, cut open and running: steam engine, locomotive, steel converter, dynamo, turbine, petrol and diesel engine. Slow them down, turn them by hand, follow a tour or tap a part.','Sieben Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung: Dampfmaschine, Lokomotive, Stahlkonverter, Dynamo, Turbine, Benzin- und Dieselmotor. Machen Sie sie langsamer, drehen Sie sie von Hand, folgen Sie dem Rundgang oder tippen Sie auf ein Teil.']
 /** Name and introduction above the machines of each special on the wall. */
 export const specialHeads=(specials,{t,make})=>[running,...specials].map(([id,,en,de,english,german])=>{
   const el=make('div')
@@ -37,7 +37,7 @@ export function specialPage(section,item,{t,make,date,place,note,person,event,en
   section.className='specialPage'
   what.className='specialEvent'
   links.className='specialLinks'
-  if(engines.some(e=>e.drawing===file))links.append(action(t('See the engine at work','Die Maschine in Bewegung sehen'),engine))
+  if(engines.some(e=>e.drawing===file))links.append(action(t('See it at work','In Bewegung sehen'),engine))
   if(row[2].includes('9'))links.append(action(t('About the invention','Zur Erfindung'),event))
   if(key)links.append(action(t('About the person','Zur Person'),()=>person(key)))
   section.append(make('small',date(row)+' · '+place(row)),make('h2',t(en,de)),make('p',t(english,german)),

@@ -8,27 +8,37 @@ const v=p=>p.isVector3?p.clone():new T.Vector3(...p)
 /** A seeded row of numbers, so that a model looks the same each time. */
 export const dice=seed=>{let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
 
-/** Paint with patches of other colours, brush marks and dust, as a sheet of 4 m by 4 m that repeats. */
+/** The Apple TV app has a sheet of its own for each finish it knows, and draws no others. */
+const known=globalThis.native?['cloth','leather','fur','mail','scale','tartan']:null
+/** Paint with patches of other colours, brush marks, dust, streaks of rain and chips, as a sheet of 4 m by 4 m that repeats. */
 function camouflage([base,...patches],seed=7){
-  const size=512,canvas=Object.assign(document.createElement('canvas'),{width:size,height:size}),c=canvas.getContext('2d'),roll=dice(seed)
+  const size=1024,q=size/512,canvas=Object.assign(document.createElement('canvas'),{width:size,height:size}),c=canvas.getContext('2d'),roll=dice(seed)
   c.fillStyle=base;c.fillRect(0,0,size,size)
   const everywhere=draw=>{for(const x of [-size,0,size])for(const y of [-size,0,size]){c.save();c.translate(x,y);draw();c.restore()}}
   patches.forEach(colour=>{
     for(let i=0;i<5;i++){
       const x=roll()*size,y=roll()*size,turn=roll()*6,points=Array.from({length:9},(_,k)=>{const a=k/9*Math.PI*2,r=(.5+roll()*.7)*size*.15;return [Math.cos(a)*r*1.9,Math.sin(a)*r*.8]})
-      everywhere(()=>{c.translate(x,y);c.rotate(turn);c.beginPath();points.forEach((p,k)=>{const q=points[(k+1)%9],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];k?c.quadraticCurveTo(...p,...m):c.moveTo(...m)});c.quadraticCurveTo(...points[0],(points[0][0]+points[1][0])/2,(points[0][1]+points[1][1])/2);c.fillStyle=colour;c.filter='blur(3px)';c.fill();c.filter='none'})
+      everywhere(()=>{c.translate(x,y);c.rotate(turn);c.beginPath();points.forEach((p,k)=>{const q=points[(k+1)%9],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];k?c.quadraticCurveTo(...p,...m):c.moveTo(...m)});c.quadraticCurveTo(...points[0],(points[0][0]+points[1][0])/2,(points[0][1]+points[1][1])/2);c.fillStyle=colour;c.filter=`blur(${3*q}px)`;c.fill();c.filter='none'})
     }
   })
-  for(let i=0;i<900;i++){c.fillStyle=roll()>.5?'#ffffff':'#1a1408';c.globalAlpha=.012+roll()*.03;c.fillRect(roll()*size,roll()*size,2+roll()*26,1+roll()*7)}
+  for(let i=0;i<700;i++){const x=roll()*size,y=roll()*size,w=(3+roll()*16)*q,g=c.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,roll()>.5?'#ffffff':'#1a1408');g.addColorStop(1,'#00000000');c.save();c.translate(x,y);c.scale(1,.3+roll()*.5);c.fillStyle=g;c.globalAlpha=.03+roll()*.07;c.fillRect(-w,-w,w*2,w*2);c.restore()}
+  // Dirt that the rain drew down, then small chips with bare metal in them
+  for(let i=0;i<150;i++){const x=roll()*size,y=roll()*size,l=(14+roll()*46)*q,g=c.createLinearGradient(0,y,0,y+l);g.addColorStop(0,'#2a2114');g.addColorStop(1,'#2a211400');c.fillStyle=g;c.globalAlpha=.05+roll()*.12;c.fillRect(x,y,1+roll()*3,l)}
+  for(let i=0;i<200;i++){const x=roll()*size,y=roll()*size,r=.5+roll()*roll()*2.4;c.globalAlpha=.35;c.fillStyle='#fff3d6';c.fillRect(x-r,y-r-.8,r*2,1);c.globalAlpha=.5+roll()*.3;c.fillStyle=roll()>.6?'#5d4433':'#3a3631';c.beginPath();c.ellipse(x,y,r*(1+roll()),r,roll()*3,0,7);c.fill()}
+  c.globalAlpha=1
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8
   return map
 }
 
-/** Fine surfaces: folds of cloth, hair, rings of mail, scales. Each is a grey sheet that shades the colour, [width in metres, relief, drawing]. */
+/** Fine surfaces: folds of cloth, hair, rings of mail, scales, grain of wood, the skin of cast and polished metal. Each is a grey sheet that shades the colour, [width in metres, relief, drawing]. */
 const S=256,sheets={
   cloth:[.34,.7,(c,roll)=>{c.filter='blur(5px)';for(let i=0;i<70;i++){c.globalAlpha=.1+roll()*.12;c.strokeStyle=i%2?'#6b6b6b':'#ffffff';c.lineWidth=4+roll()*9;const x=roll()*S,y=roll()*S,a=roll()*Math.PI,l=30+roll()*70;for(const ox of [-S,0,S])for(const oy of [-S,0,S]){c.beginPath();c.moveTo(x+ox-Math.cos(a)*l,y+oy-Math.sin(a)*l);c.quadraticCurveTo(x+ox+12,y+oy-12,x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l);c.stroke()}}c.filter='none';c.globalAlpha=.1;c.fillStyle='#555';for(let i=0;i<S;i+=2){c.fillRect(i,0,1,S);c.fillRect(0,i,S,1)}}],
   leather:[.2,.5,(c,roll)=>{for(let i=0;i<2600;i++){c.globalAlpha=.06+roll()*.12;c.fillStyle=roll()>.5?'#ffffff':'#4a4a4a';c.fillRect(roll()*S,roll()*S,1+roll()*5,1+roll()*3)}}],
   fur:[.2,1.4,(c,roll)=>{for(let i=0;i<2600;i++){const x=roll()*S,y=roll()*S,l=12+roll()*34,b=(roll()-.5)*12;c.globalAlpha=.16+roll()*.3;c.strokeStyle=roll()>.5?'#ffffff':'#5d5d5d';c.lineWidth=.7+roll()*1.3;for(const oy of [-S,0,S]){c.beginPath();c.moveTo(x,y+oy);c.quadraticCurveTo(x+b,y+oy+l/2,x+b/2,y+oy+l);c.stroke()}}}],
+  wood:[.5,.8,(c,roll)=>{for(let i=0;i<150;i++){const y=roll()*S,w=(roll()-.5)*9;c.globalAlpha=.05+roll()*.13;c.strokeStyle=roll()>.35?'#4a3a28':'#ffffff';c.lineWidth=.6+roll()*2;for(const o of [-S,0,S]){c.beginPath();c.moveTo(0,y+o);c.bezierCurveTo(S*.3,y+o+w,S*.7,y+o-w,S,y+o);c.stroke()}}for(let i=0;i<40;i++){c.globalAlpha=.3;c.fillStyle='#2f2216';c.fillRect(roll()*S,roll()*S,8+roll()*34,1)}}],
+  iron:[.4,.45,(c,roll)=>{for(let i=0;i<2400;i++){c.globalAlpha=.05+roll()*.13;c.fillStyle=roll()>.45?'#ffffff':'#4c4640';c.beginPath();c.arc(roll()*S,roll()*S,.6+roll()*2.2,0,7);c.fill()}c.filter='blur(6px)';for(let i=0;i<16;i++){c.globalAlpha=.16;c.fillStyle=i%2?'#7a5b42':'#6d6d6d';c.beginPath();c.arc(24+roll()*(S-48),24+roll()*(S-48),8+roll()*15,0,7);c.fill()}c.filter='none'}],
+  metal:[.36,.12,(c,roll)=>{c.filter='blur(7px)';for(let i=0;i<22;i++){c.globalAlpha=.14;c.fillStyle=i%3?'#7f7a70':'#ffffff';c.beginPath();c.arc(26+roll()*(S-52),26+roll()*(S-52),9+roll()*16,0,7);c.fill()}c.filter='none';for(let i=0;i<190;i++){const x=roll()*S,y=roll()*S,a=roll()*6.3,l=5+roll()*30;c.globalAlpha=.05+roll()*.14;c.strokeStyle=roll()>.5?'#ffffff':'#4c473e';c.lineWidth=.5+roll()*.7;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}}],
+  rubber:[.2,.5,(c,roll)=>{for(let i=0;i<1500;i++){c.globalAlpha=.1+roll()*.2;c.fillStyle=roll()>.5?'#ffffff':'#777';c.fillRect(roll()*S,roll()*S,1+roll()*3,1+roll()*2)}}],
   mail:[.15,2,c=>{c.fillStyle='#4b4b4b';c.fillRect(0,0,S,S);c.lineWidth=3.4;const n=16,d=S/n;for(let j=-1;j<=n*1.34;j++)for(let i=-1;i<=n;i++){const x=(i+(j%2?.5:0))*d+d/2,y=j*d*.75;c.strokeStyle='#8d8d8d';c.beginPath();c.arc(x,y,d*.52,0,7);c.stroke();c.strokeStyle='#ffffff';c.beginPath();c.arc(x,y,d*.52,3.6,5.8);c.stroke()}}],
   scale:[.16,2.2,c=>{const n=6,d=S/n,h=S/8;for(let j=8;j>=-1;j--)for(let i=-1;i<=n;i++){const x=(i+(j&1?.5:0))*d,y=S-(j+1)*h,g=c.createLinearGradient(0,y,0,y+h*1.5);g.addColorStop(0,'#777');g.addColorStop(.6,'#ddd');g.addColorStop(1,'#fff');c.fillStyle=g;c.strokeStyle='#3c3c3c';c.lineWidth=2.5;c.beginPath();c.moveTo(x+1,y);c.lineTo(x+1,y+h*.9);c.quadraticCurveTo(x+d/2,y+h*1.9,x+d-1,y+h*.9);c.lineTo(x+d-1,y);c.closePath();c.fill();c.stroke()}}],
   // The dark sett of the Highland regiments: blue, black and green
@@ -41,6 +51,24 @@ function sheet(finish){
   return {map,relief}
 }
 
+/** A block of 44 triangles: each side keeps its own flat light and the narrow edges pass from one to the next. */
+function broken(size){
+  const h=size.map(q=>q/2),r=Math.min(.014,Math.min(...size)*.16),p=[],n=[],index=[],id=(axis,s,b,c)=>axis*8+(s>0?4:0)+(b>0?2:0)+(c>0?1:0)
+  for(let axis=0;axis<3;axis++)for(const s of [-1,1])for(const b of [-1,1])for(const c of [-1,1]){
+    const q=[0,0,0],d=[0,0,0],B=(axis+1)%3,C=(axis+2)%3
+    q[axis]=s*h[axis];q[B]=b*(h[B]-r);q[C]=c*(h[C]-r);d[axis]=s;p.push(...q);n.push(...d)
+  }
+  // Turns a triangle so that it faces away from the middle.
+  const face=(a,b,c)=>{const v=[a,b,c].map(i=>p.slice(i*3,i*3+3)),u=[0,1,2].map(k=>v[1][k]-v[0][k]),w=[0,1,2].map(k=>v[2][k]-v[0][k]),out=(u[1]*w[2]-u[2]*w[1])*(v[0][0]+v[1][0]+v[2][0])+(u[2]*w[0]-u[0]*w[2])*(v[0][1]+v[1][1]+v[2][1])+(u[0]*w[1]-u[1]*w[0])*(v[0][2]+v[1][2]+v[2][2]);index.push(...out<0?[a,c,b]:[a,b,c])},quad=(a,b,c,d)=>{face(a,b,c);face(b,d,c)}
+  for(let axis=0;axis<3;axis++){
+    for(const s of [-1,1])quad(id(axis,s,-1,-1),id(axis,s,-1,1),id(axis,s,1,-1),id(axis,s,1,1))
+    // The edge between this side and the next runs along the third axis.
+    const B=(axis+1)%3;for(const s of [-1,1])for(const b of [-1,1])quad(id(axis,s,b,-1),id(axis,s,b,1),id(B,b,-1,s),id(B,b,1,s))
+  }
+  for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])face(id(0,x,y,z),id(1,y,z,x),id(2,z,x,y))
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('normal',new T.Float32BufferAttribute(n,3));g.setIndex(index)
+  return g
+}
 /** fine below 1 draws round shapes with fewer sides, for models that are only seen small. */
 export function landKit(fine=1){
   const sides=n=>fine<1?Math.max(6,Math.round(n*fine)):n
@@ -62,8 +90,13 @@ export function landKit(fine=1){
     draw()
     place=before
   }
-  /** look is [colour, finish]; a list of colours is camouflage paint. */
-  function add(geometry,[colour,finish='cloth']){
+  /** look is [colour, finish]; a list of colours is camouflage paint. grain: which way wood runs, by itself along the longest side. */
+  function add(geometry,[colour,finish='cloth'],grain){
+    let run=null
+    if(finish==='wood'&&fine===1&&!known){
+      if(!grain){geometry.computeBoundingBox();const q=geometry.boundingBox.getSize(new T.Vector3()).toArray(),most=q.indexOf(Math.max(...q));grain=[0,1,2].map(i=>i===most?1:0)}
+      run=v(grain).transformDirection(place)
+    }
     // The corners move to their place before each triangle gets three of its own, as they are far fewer then.
     for(const name of Object.keys(geometry.attributes))if(!['position','normal'].includes(name))geometry.deleteAttribute(name)
     geometry.applyMatrix4(place)
@@ -74,6 +107,10 @@ export function landKit(fine=1){
     for(let i=0;i<count;i+=3){
       const a=i*3,x=Math.abs(n[a]+n[a+3]+n[a+6]),y=Math.abs(n[a+1]+n[a+4]+n[a+7]),z=Math.abs(n[a+2]+n[a+5]+n[a+8]),across=x>y&&x>z?2:0,up=y>x&&y>z?2:1
       for(let j=i;j<i+3;j++){uv[j*2]=p[j*3+across]/4;uv[j*2+1]=p[j*3+up]/4}
+      if(run){
+        const m=[0,1,2].map(q=>n[a+q]+n[a+3+q]+n[a+6+q]),side=[run.y*m[2]-run.z*m[1],run.z*m[0]-run.x*m[2],run.x*m[1]-run.y*m[0]],l=Math.hypot(...side)
+        if(l>.3)for(let j=i;j<i+3;j++){uv[j*2]=(p[j*3]*run.x+p[j*3+1]*run.y+p[j*3+2]*run.z)/4;uv[j*2+1]=(p[j*3]*side[0]+p[j*3+1]*side[1]+p[j*3+2]*side[2])/l/4}
+      }
     }
     g.setAttribute('uv',new T.BufferAttribute(uv,2))
     const key=JSON.stringify([colour,finish,part])
@@ -114,12 +151,13 @@ export function landKit(fine=1){
   /** A block with a sloped side all around: from x0 to x1 and half width w below, X0 to X1 and W above. */
   const wedge=([x0,x1,w],y0,[X0,X1,W],y1,look,cut=0)=>loft([rect(x0,x1,w,y0,cut),rect(X0,X1,W,y1,cut)],look)
   const oval=(x,y,z,a,b,n=28,power=2)=>Array.from({length:n},(_,i)=>{const q=i/n*Math.PI*2,c=Math.cos(q),s=Math.sin(q),e=2/power;return [x+a*Math.sign(c)*Math.abs(c)**e,y,z+b*Math.sign(s)*Math.abs(s)**e]})
-  const box=(centre,size,look,turn=[])=>at(centre,turn,()=>add(new T.BoxGeometry(...size),look))
+  /** A block. Seen from near its edges are broken a little, so that they catch the light. */
+  const box=(centre,size,look,turn=[])=>at(centre,turn,()=>add(fine<1||known||Math.min(...size)<.03?new T.BoxGeometry(...size):broken(size),look))
   /** A round bar between two places. */
   function bar(from,to,r,look,r2=r,n=12){
     const a=v(from),b=v(to),d=b.clone().sub(a),g=new T.CylinderGeometry(r2,r,d.length(),sides(n))
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate(...a.add(b).multiplyScalar(.5).toArray())
-    add(g,look)
+    add(g,look,d)
   }
   /** A soft tube along places. radii: one for each place, a number or [across, deep]. relief: metres to add at a part of the length (0 to 1) and an angle. */
   function tube(places,radii,look,{n=12,steps=4,across=[0,0,1],relief}={}){
@@ -159,7 +197,7 @@ export function landKit(fine=1){
   function made(scale=1){
     const group=new T.Group(),surfaces={},materials={}
     for(const [key,list] of bins){
-      const [colour,finish,of]=JSON.parse(key),look=JSON.stringify([colour,finish]),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]?surfaces[finish]||=sheet(finish):null,map=materials[look]?null:camo?camouflage(colour):fineOnes?.map||null
+      const [colour,finish,of]=JSON.parse(key),look=JSON.stringify([colour,finish]),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]&&(!known||known.includes(finish))?surfaces[finish]||=sheet(finish):null,map=materials[look]?null:camo?camouflage(colour):fineOnes?.map||null
       // The stage is bright. Cloth and paint are toned down for it, so that they keep their colour.
       const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
