@@ -86,9 +86,9 @@ export function airscrew(kit,{x,y=0,z=0,r,blades=3,shape=[.055,.135,.105],spinne
     piece(new T.CylinderGeometry(a,a*.94,back??.09,32).rotateZ(-Math.PI/2).translate(-(back??.09)/2,0,0),kit.materials.spinner)
   }else{
     piece(new T.SphereGeometry(.135,20,14),c.metal);piece(new T.CylinderGeometry(.062,.075,.34,18).rotateZ(-Math.PI/2).translate(.17,0,0),c.metal);piece(new T.SphereGeometry(.062,14,10).translate(.34,0,0),c.metal)
-    piece(new T.CylinderGeometry(.09,.1,.05,18).rotateZ(-Math.PI/2).translate(.13,0,0),c.crank)
+    piece(new T.CylinderGeometry(.09,.1,.05,18).rotateZ(-Math.PI/2).translate(.13,0,0),c.metal)
   }
-  piece(new T.CylinderGeometry(.07,.08,.3,16).rotateZ(-Math.PI/2).translate(-.2,0,0),c.crank)
+  piece(new T.CylinderGeometry(.07,.08,.3,16).rotateZ(-Math.PI/2).translate(-.2,0,0),c.metal)
   wheel.position.set(...kit.at(x,y,z));wheel.userData.spin=spin;kit.group.add(wheel);kit.props.push(wheel)
 }
 /** Flaps around the end of a cowling that let the air out. from and to in parts of a turn, 0 on top. */
