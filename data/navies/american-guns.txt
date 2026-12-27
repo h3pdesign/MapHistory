@@ -101,3 +101,49 @@ pampanito | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5
 parche | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
 razorback | Balao-class submarine | U-Boot der Balao-Klasse | 1944 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
 torsk | Tench-class submarine | U-Boot der Tench-Klasse | 1944 | danfs | 2x5in;2x40mm aa;10x21in tt
+# Auxiliaries and small warships
+cyclops | Collier | Kohlendampfer | 1910 | danfs | 4x4in
+vestal | Repair ship | Werkstattschiff | 1909 | danfs | 2x5in;4x3in aa;4x40mm aa
+oglala | Minelayer | Minenleger | 1917 | danfs | 1x5in;2x3in aa;300 mines
+neosho-ao-23 | Fleet oiler | Flottentanker | 1939 | danfs | 1x5in;4x3in aa;8x40mm aa;8x20mm aa
+mississinewa | Fleet oiler | Flottentanker | 1944 | danfs | 1x5in;4x3in aa;8x40mm aa;8x20mm aa
+pecos | Patoka-class oiler | Öltanker der Patoka-Klasse | 1921 | danfs | 2x5in;2x3in aa
+patoka | Patoka-class oiler | Öltanker der Patoka-Klasse | 1919 | danfs | 2x5in;2x3in aa
+maumee | Oiler | Öltanker | 1916 | danfs | 2x5in;4x3in aa
+canopus-as-9 | Submarine tender | U-Boot-Tender | 1922 | danfs | 2x5in;4x3in aa
+holland-as-3 | Submarine tender | U-Boot-Tender | 1926 | danfs | 8x5in;4x3in aa
+wright-av-1 | Seaplane tender | Flugzeugtender | 1921 | danfs | 2x5in;2x3in aa
+curtiss | Curtiss-class seaplane tender | Flugzeugtender der Curtiss-Klasse | 1940 | danfs | 4x5in;14x40mm aa;12x20mm aa
+relief-ah-1 | Hospital ship | Lazarettschiff | 1920 | danfs | 
+sanctuary | Haven-class hospital ship | Lazarettschiff der Haven-Klasse | 1945 | danfs | 
+henderson-ap-1 | Transport | Truppentransporter | 1917 | danfs | 8x5in;2x3in aa
+mount-hood | Ammunition ship | Munitionsschiff | 1944 | danfs | 1x5in;4x3in aa;4x40mm aa;10x20mm aa
+mount-mckinley | Amphibious force flagship | Führungsschiff für Landungen | 1944 | danfs | 2x5in;8x40mm aa;14x20mm aa
+panay | River gunboat | Flusskanonenboot | 1928 | danfs | 2x3in
+luzon | River gunboat | Flusskanonenboot | 1928 | danfs | 2x3in
+wake | River gunboat | Flusskanonenboot | 1927 | danfs | 2x3in
+asheville | Asheville-class gunboat | Kanonenboot der Asheville-Klasse | 1920 | danfs | 3x4in
+erie | Erie-class gunboat | Kanonenboot der Erie-Klasse | 1936 | danfs | 4x6in;16x28mm aa
+campbell-wpg-32 | Treasury-class cutter of the Coast Guard | Kutter der Küstenwache, Treasury-Klasse | 1936 | danfs | 2x5in;4x3in aa;2x20mm aa
+spencer-wpg-36 | Treasury-class cutter of the Coast Guard | Kutter der Küstenwache, Treasury-Klasse | 1937 | danfs | 2x5in;4x3in aa;2x20mm aa
+taney | Treasury-class cutter of the Coast Guard | Kutter der Küstenwache, Treasury-Klasse | 1936 | danfs | 2x5in;4x3in aa;2x20mm aa
+ingham | Treasury-class cutter of the Coast Guard | Kutter der Küstenwache, Treasury-Klasse | 1936 | danfs | 2x5in;4x3in aa;2x20mm aa
+alexander-hamilton | Treasury-class cutter of the Coast Guard | Kutter der Küstenwache, Treasury-Klasse | 1937 | danfs | 2x5in;4x3in aa;2x20mm aa
+escanaba | Algonquin-class cutter of the Coast Guard | Kutter der Küstenwache, Algonquin-Klasse | 1932 | danfs | 2x3in
+icarus-wpc-110 | Patrol cutter of the Coast Guard | Patrouillenkutter der Küstenwache | 1932 | danfs | 2x3in;2x20mm aa
+northland | Cutter of the Coast Guard for the Arctic | Kutter der Küstenwache für die Arktis | 1927 | danfs | 2x3in;4x20mm aa
+eastwind | Wind-class icebreaker of the Coast Guard | Eisbrecher der Küstenwache, Wind-Klasse | 1944 | danfs | 4x5in;12x40mm aa;6x20mm aa
+terror-cm-5 | Minelayer | Minenleger | 1942 | danfs | 4x5in aa;16x28mm aa;14x20mm aa;800 mines
+falcon-am-28 | Lapwing-class minesweeper | Minensucher der Lapwing-Klasse | 1918 | danfs | 2x3in
+quail-am-15 | Lapwing-class minesweeper | Minensucher der Lapwing-Klasse | 1919 | danfs | 2x3in
+pirate-am-275 | Admirable-class minesweeper | Minensucher der Admirable-Klasse | 1944 | danfs | 1x3in;4x40mm aa;6x20mm aa
+hazard | Admirable-class minesweeper | Minensucher der Admirable-Klasse | 1944 | danfs | 1x3in;4x40mm aa;6x20mm aa
+seminole-at-65 | Fleet tug | Hochseeschlepper | 1940 | danfs | 1x3in;2x40mm aa;2x20mm aa
+eagle-56 | Eagle boat | Eagle-Boot | 1919 | danfs | 2x4in;1x3in
+lst-325 | Tank landing ship | Panzerlandungsschiff | 1943 | danfs | 7x40mm aa;12x20mm aa
+lst-393 | Tank landing ship | Panzerlandungsschiff | 1942 | danfs | 7x40mm aa;12x20mm aa
+lst-507 | Tank landing ship | Panzerlandungsschiff | 1944 | danfs | 7x40mm aa;12x20mm aa
+lst-779 | Tank landing ship | Panzerlandungsschiff | 1944 | danfs | 7x40mm aa;12x20mm aa
+lcs-l-102 | Support landing craft, a gunboat for the beach | Unterstützungslandungsboot, ein Kanonenboot für den Strand | 1945 | danfs | 1x3in;4x40mm aa;4x20mm aa
+sc-718 | Submarine chaser, 110 foot type | U-Jäger, 110-Fuß-Typ | 1943 | danfs | 1x40mm aa;3x20mm aa
+pc-1264 | Submarine chaser, 173 foot type | U-Jäger, 173-Fuß-Typ | 1944 | danfs | 1x3in;1x40mm aa;3x20mm aa
