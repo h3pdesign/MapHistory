@@ -19,17 +19,17 @@
       "localizations": [
         {
           "description": "Battles and cities in 3D, import and export.",
-          "displayName": "MapHistory Pro",
+          "displayName": "Orbiseum Pro",
           "locale": "en_US"
         },
         {
           "description": "Schlachten und Städte in 3D, Import und Export.",
-          "displayName": "MapHistory Pro",
+          "displayName": "Orbiseum Pro",
           "locale": "de"
         }
       ],
       "productID": "de.h3pdesign.MapHistory.pro",
-      "referenceName": "MapHistory Pro",
+      "referenceName": "Orbiseum Pro",
       "type": "NonConsumable"
     },
     {

@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-/// MapHistory for iPhone, iPad and Apple Vision Pro. It shows the bundled website with its own tabs, offline.
+/// Orbiseum for iPhone, iPad and Apple Vision Pro. It shows the bundled website with its own tabs, offline.
 @main
 struct MapHistoryMobileApp: App {
     var body: some Scene {
@@ -26,7 +26,7 @@ struct MapScreen: View {
             .overlay {
                 if !session.isReady {
                     Color.white.ignoresSafeArea()
-                        .overlay { Image("Mark").resizable().scaledToFit().frame(width: 96, height: 96).accessibilityLabel("MapHistory") }
+                        .overlay { Image("Mark").resizable().scaledToFit().frame(width: 96, height: 96).accessibilityLabel("Orbiseum") }
                         .transition(.opacity)
                 }
             }

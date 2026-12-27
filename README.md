@@ -2,19 +2,19 @@
 
 <img src="public/mark.svg" alt="" width="72">
 
-# MapHistory
+# Orbiseum
 
-**The history of the world, on maps**
+**World history in maps and museums**
 
 Follow events, expeditions and battles across globes, historical maps and real terrain.
 
-[**Open MapHistory**](https://h3pdesign.github.io/MapHistory/) · [Mac and Apple TV beta](https://testflight.apple.com/join/uv3X4rk4) · [Documentation](#documentation) · [Sources and licences](#sources-and-licences)
+[**Open Orbiseum**](https://h3pdesign.github.io/MapHistory/) · [Mac and Apple TV beta](https://testflight.apple.com/join/uv3X4rk4) · [Documentation](#documentation) · [Sources and licences](#sources-and-licences)
 
 <a href="https://h3pdesign.github.io/MapHistory/#history"><img src="docs/images/history.webp" alt="History of the World: a globe with the events, borders and sea routes of 1661 to 1742 above a timeline" width="900"></a>
 
 </div>
 
-MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joins one large event database with drawn historical maps, printed maps from the archives and modern elevation data. Everything is available in English and German. The website is free, has no ads and needs no account. Files you open stay on your computer.
+Orbiseum, called MapHistory until December 2026, is an interactive atlas for the browser, the Mac and Apple TV. It joins one large event database with drawn historical maps, printed maps from the archives and modern elevation data. Everything is available in English and German. The website is free, has no ads and needs no account. Files you open stay on your computer.
 
 ## What it shows
 
@@ -94,17 +94,17 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 <img src="docs/images/phone-battle.webp" alt="Battle of Austerlitz on a phone" width="230">
 </p>
 
-## Get MapHistory
+## Get Orbiseum
 
 | | |
 | --- | --- |
 | **Web** | [h3pdesign.github.io/MapHistory](https://h3pdesign.github.io/MapHistory/), in any browser with WebGL 2 |
 | **Mac** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), macOS 26 or later |
-| **Apple TV** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), tvOS 18 or later. Open the link on an iPhone or iPad signed in to the same App Store account, then install MapHistory from TestFlight on the Apple TV |
+| **Apple TV** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), tvOS 18 or later. Open the link on an iPhone or iPad signed in to the same App Store account, then install Orbiseum from TestFlight on the Apple TV |
 
 Apps for iPhone, iPad, Apple Vision Pro and Apple Watch are in this repository but not released yet. The website works on phones and tablets.
 
-The **Start** tab or the MapHistory logo returns to the start page. Each section also has its own address:
+The **Start** tab or the Orbiseum logo returns to the start page. Each section also has its own address:
 
 | Section | Address |
 | --- | --- |
@@ -172,7 +172,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 ## Sources and licences
 
-© 2026 Hilthart Pedersen for the design, texts and code of MapHistory. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views. The main ones are:
+© 2026 Hilthart Pedersen for the design, texts and code of Orbiseum. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views. The main ones are:
 
 | Source | Used for | Licence |
 | --- | --- | --- |

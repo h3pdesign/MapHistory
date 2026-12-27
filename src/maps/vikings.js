@@ -8,7 +8,7 @@ const look={
 }
 export default {
   id:'vikings',year:965,group:'medieval',label:['750–1100 · Viking Age','750–1100 · Wikingerzeit'],
-  author:'MapHistory after excavation reports and museums, borders after Cliopatria',credit:'Borders: Cliopatria (CC BY 4.0) · Places: see their cards',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#viking-age',
+  author:'Orbiseum after excavation reports and museums, borders after Cliopatria',credit:'Borders: Cliopatria (CC BY 4.0) · Places: see their cards',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#viking-age',
   area:{id:'V',name:['Viking Age','Wikingerzeit'],view:[8,58,7]},
   // From 750 to 1100 no other map shows the whole of Europe. Its lands in America end at the sea.
   fill:1,land:[-26,33,55,72],span:[750,1100],box:[-60,33,55,72],routes:'vikings',

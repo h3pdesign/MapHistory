@@ -285,7 +285,7 @@
 		C872EB302AB42F27F4888CCD /* SeaScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaScene.swift; sourceTree = "<group>"; };
 		C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTV.swift; sourceTree = "<group>"; };
 		CB0B500D7690ED015FB0D8D3 /* MapHistoryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryWidget.swift; sourceTree = "<group>"; };
-		CB858E4143C26F96BEFC0B94 /* MapHistory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistory.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CB858E4143C26F96BEFC0B94 /* Orbiseum.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Orbiseum.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFAE0307A9FE6E11BA7AB95E /* Archive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Archive.swift; sourceTree = "<group>"; };
 		D4843BBF2B00FC667329AAC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D6497B378C4F94B49CE37917 /* RemoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteTests.swift; sourceTree = "<group>"; };
@@ -354,7 +354,7 @@
 		67EBB217B81A918C357EF410 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				CB858E4143C26F96BEFC0B94 /* MapHistory.app */,
+				CB858E4143C26F96BEFC0B94 /* Orbiseum.app */,
 				2120D28AD8EF3F78F07785C1 /* MapHistoryMobile.app */,
 				B12BA68E5779EE526D8134E9 /* MapHistoryTests.xctest */,
 				9405AE3105C31D203C87F938 /* MapHistoryTV.app */,
@@ -573,7 +573,7 @@
 			packageProductDependencies = (
 			);
 			productName = MapHistory;
-			productReference = CB858E4143C26F96BEFC0B94 /* MapHistory.app */;
+			productReference = CB858E4143C26F96BEFC0B94 /* Orbiseum.app */;
 			productType = "com.apple.product-type.application";
 		};
 		65D4BF2B2B2BB888CA9E80C3 /* MapHistoryTests */ = {
@@ -1135,7 +1135,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1166,7 +1166,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1216,7 +1216,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TV/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1240,7 +1240,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.h3pdesign.MapHistory;
@@ -1352,7 +1352,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory.tests;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapHistory.app/Contents/MacOS/MapHistory";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Orbiseum.app/Contents/MacOS/Orbiseum";
 			};
 			name = Release;
 		};
@@ -1365,7 +1365,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iOS/Widget/Widget.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1398,7 +1398,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory.tests;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapHistory.app/Contents/MacOS/MapHistory";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Orbiseum.app/Contents/MacOS/Orbiseum";
 			};
 			name = Debug;
 		};
@@ -1411,7 +1411,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = iOS/Widget/Widget.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1438,7 +1438,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1465,7 +1465,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -1548,7 +1548,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TV/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1578,6 +1578,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1586,6 +1587,8 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory;
+				PRODUCT_MODULE_NAME = MapHistory;
+				PRODUCT_NAME = Orbiseum;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 			};
@@ -1605,6 +1608,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1613,6 +1617,8 @@
 				);
 				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory;
+				PRODUCT_MODULE_NAME = MapHistory;
+				PRODUCT_NAME = Orbiseum;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 6.0;
 			};
@@ -1627,7 +1633,7 @@
 				DEVELOPMENT_TEAM = CS727NF72U;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_CFBundleDisplayName = Orbiseum;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = de.h3pdesign.MapHistory;
