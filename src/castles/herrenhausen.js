@@ -8,7 +8,7 @@ import {gardens} from './herrenhausenGarden.js'
 // see region.js. Buildings by hand: outlines, eaves and ridges after the official models of Lower Saxony, fronts after photographs.
 // The garden has axes of its own from the middle of the palace: u to the right as seen from the garden, v towards the garden. Heights are metres over 50.
 const G=axes(-26.4,-27,11.96),{L,W,at,box}=G
-const CREAM='#ece7d8',PALE='#f3efe4',PLINTH='#cdc6b4',DARK='#54494a',YELLOW='#e9c56a',STONE='#c2ad86',SLATE='#4d565e',RED='#a34f36',GREEN='#2f5148',WHITE='#efece4'
+const CREAM='#ece7d8',PALE='#f3efe4',PLINTH='#cdc6b4',DARK='#54494a',YELLOW='#e9c56a',STONE='#c2ad86',SLATE='#4d565e',RED='#95604c',GREEN='#2f5148',WHITE='#efece4'
 
 function build(k,ground){
   const m=carpenter(k,{stone:STONE,trim:PALE,roof:RED}),{loose,block,arch,figure,vase,balustrade}=m
@@ -92,7 +92,7 @@ function build(k,ground){
     both(s=>{const [x,z]=P(s*6.6,36.95);loose(PALE,PLAIN,()=>{k.solid(arc(x,z,.85,57,417,4),1.4,6.9);k.solid(arc(x,z,1.05,57,417,4),6.9,7.2)});vase(x,7.2,z,1.3,{ink:PALE})})
     const f=W('n',-3.6,3.6,-58.9);loose('#3a4344',IRON,()=>{for(const y of [2.5,3.9])k.beam(spot(f,0,0,y),spot(f,f.long,0,y),.07,.07);for(let i=0;i<=28;i++)k.beam(spot(f,i*f.long/28,0,2.3),spot(f,i*f.long/28,0,4.3),.05,.05)})
     both(s=>{
-      const bed=(list,o={})=>{const q=list.map(([a,b])=>L(s*a,b));ring(q,.8,2.15,'#c9c1ae',ASHLAR,o);u({ink:'#64853f',kind:EARTH,loose:true},()=>k.lid(list.map(([a,b])=>{const cx=15.2,cz=(list[0][1]+list.at(-1)[1])/2;return L(s*(cx+(a-cx)*.95),cz+(b-cz)*.965)}),2.2))}
+      const bed=(list,o={})=>{const q=list.map(([a,b])=>L(s*a,b));ring(q,.8,2.15,'#c9c1ae',ASHLAR,o);u({ink:'#697f49',kind:EARTH,loose:true},()=>k.lid(list.map(([a,b])=>{const cx=15.2,cz=(list[0][1]+list.at(-1)[1])/2;return L(s*(cx+(a-cx)*.95),cz+(b-cz)*.965)}),2.2))}
       bed([[8.6,37.4],[22,37.4],[22,55.4],[8.6,55.4]]);bed([[8.6,21],[11.2,19.6],[13,17.4],[14.4,14],[14.4,31.8],[8.6,31.8]]);ring([[14.6,14],[21.8,14],[21.8,31.8],[14.6,31.8]].map(([a,b])=>L(s*a,b)),.8,2.05,'#c9c1ae',ASHLAR)
       // Light well of the halls below the court.
       u({ink:'#1f3a34',kind:GLASS,loose:true},()=>k.lid([[16.3,15.9],[20,15.9],[20,30.6],[16.3,30.6]].map(([a,b])=>L(s*a,b)),2.09));for(const [a,b,c] of [[15.9,30.9,16.1],[15.9,30.9,20.2]]){const g=W('e',a,b,s*c);loose('#a9c4be',GLASS,()=>block(g,0,g.long,2.05,2.95,.03,0));loose('#d5dad6',PLAIN,()=>block(g,0,g.long,2.95,3,.05,-.02))}

@@ -135,9 +135,9 @@ function town(houses,ground){
 }
 /** Lawns, beds, hedges and box of a formal garden: what is wider than a few metres lies on the ground, what is clipped stands on it. */
 function garden({lawns,lines,areas,beds},ground,small){
-  const k=castleKit(5),GREEN=['#466232','#3f5a2d','#4b6836','#435f30'],BLOOM=['#b9657a','#d8b24a','#c9d0c0','#a5597f','#d6865a','#6f86b5'],up=h=>(x,z)=>ground(x,z)+h,lay=(o,rings,h)=>k.using({part:'town',...o},()=>k.lid(rings[0],up(h),rings.slice(1)))
+  const k=castleKit(5),GREEN=['#50693b','#496236','#557040','#4c6639'],BLOOM=['#b9657a','#d8b24a','#c9d0c0','#a5597f','#d6865a','#6f86b5'],up=h=>(x,z)=>ground(x,z)+h,lay=(o,rings,h)=>k.using({part:'town',...o},()=>k.lid(rings[0],up(h),rings.slice(1)))
   const wide=ring=>Math.max(...ring.map(p=>p[0]))-Math.min(...ring.map(p=>p[0]))
-  for(const rings of lawns)if(wide(rings[0])<110)lay({ink:'#64853f',kind:LEAVES},rings,.1)
+  for(const rings of lawns)if(wide(rings[0])<110)lay({ink:'#697f49',kind:EARTH},rings,.1)
   for(const [kind,rings] of beds){
     lay(kind?{ink:'#e9e6dd',kind:PLAIN}:{ink:'#5b5238',kind:EARTH},rings,kind?.05:.13)
     if(kind||small)continue
@@ -191,7 +191,7 @@ export function layOut(name,id,buffers,{small=false}={}){
   const LEAVES=['#4d6635','#5c7340','#435b2f','#677c46'],FIRS=['#2f4a2c','#385434']
   for(const [a,b,h] of raw.trees){
     const x=a+ox,z=b+oz,l=chance(a,b);if(!outside(x,z)||lawn(x,z)||small&&l>.5)continue
-    const fir=chance(b,a)<.1,kind=fir?'spruce':'crown';trees.push({x,y:ground(x,z)-.2,z,h,kind:kindOf(kind,x,z,h),ink:(fir?FIRS:LEAVES)[Math.floor(l*(small?2:1)*(fir?2:4))%4]||LEAVES[0],span:[-1e4,1e4]})
+    const yew=h<3.4,fir=yew||chance(b,a)<.1,kind=fir?'spruce':'crown';trees.push({x,y:ground(x,z)-.2,z,h,kind:kindOf(kind,x,z,h),ink:yew?'#2f4a2c':(fir?FIRS:LEAVES)[Math.floor(l*(small?2:1)*(fir?2:4))%4]||LEAVES[0],span:[-1e4,1e4]})
   }
   // The land in tiles, so that only those in sight are drawn; none where a palace has its patch.
   const x1=grid.x0+(grid.cols-1)*grid.step,z1=grid.z0+(grid.rows-1)*grid.step,edges=(k,from,to)=>patches.flatMap(p=>[p[k]-REACH,p[k]+REACH]).filter(v=>v>from&&v<to),step=small?20:12
