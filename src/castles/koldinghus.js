@@ -2,6 +2,8 @@ import {arc,ASHLAR,BRICK,frame,grow,IRON,PAVING,PLAIN,RUBBLE,TILES,WOOD,within} 
 import {face,mason} from './facade.js'
 import {lakes,nordic} from './nordic.js'
 import {props} from './props.js'
+import {drawTown,townOf} from './town.js'
+import around from './towns/koldinghus.js'
 import {renaissance} from './renaissance.js'
 
 // Koldinghus. Outline, court, lake and houses of the town from OpenStreetMap in metres around 9.4743 E, 55.4915 N; heights and windows by scale
@@ -16,18 +18,19 @@ const cNW=[-23.2,-10.5],cS=[-6.95,24.9],cE=[25.2,4.1],cNE=[25.4,-13.3]
 const outline=[tNW,tSW,w0,s1,s2,e1,e2,e3,n1,n2,n3,tNE]
 const far=(ring,x,z)=>{let d=1e9;for(let i=0;i<ring.length;i++){const [ax,az]=ring[i],[bx,bz]=ring[(i+1)%ring.length],ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez||1)));d=Math.min(d,Math.hypot(ax+ex*t-x,az+ez*t-z))}return d}
 const soft=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
+const town=townOf(around),mews=[[80,72],[198,115],[226,30],[104,-12]]
 const water=lakes([lake],{water:LAKE,deep:2,bank:5})
 export function land(x,z,natural){
   if(within([cNW,cS,cE,cNE],x,z))return -.06
   // The hill: level in front of the entrance, steep towards the lake and the town; the ground falls along the walls towards the great tower.
   const d=far(outline,x,z),c=Math.hypot(x,z)||1,t=Math.hypot(x+36,z+18),east=soft(x/c,-.1,.7)*soft(z,-34,-8),foot=-.1-2.2*soft(-z,14,26)*(1-soft(x,20,40)*.7)-5.2*soft(-t,-24,-7)
   if(within(outline,x,z))return foot-.4
+  // The harbour and the fjord.
+  if(c>300&&natural<-17.5&&!town.dry(x,z))return LAKE-3
   const flat=3+20*east,y=Math.min(natural,z<-30?-8:-2.5),h=foot+(y-foot)*soft(d,flat,flat+(z<-15?46:52))
   return water(x,z,Math.max(h,LAKE+.5))
 }
 const BRICKS='#a97f69',NEW='#a8705a',PALE='#cfc1ad',FADED='#bb9a84',TILE='#b37054',STONE='#b3a78f',GRANITE='#8f8880',SHINGLE='#594942',DARK='#2c2422',LEAD='#8d9396',SASH=['#463830',.12]
-/* Houses of the town: ends of the front, seen from outside from left to right, and depth. */
-const town=[[-49,68,-38,65,10],[-38,65,-37,76,10],[-68,-32,-80,-32,7],[-81,-42,-66,-38,7],[-22,70,-27,96,10],[-80,-32,-81,-42,7],[-69,55,-64,63,10],[-17,88,-3,89,10],[-66,74,-58,57,10],[-82,46,-74,51,10],[-14,100,28,84,10],[-2,92,-14,92,10],[28,84,31,94,10],[-64,63,-69,73,10],[-19,98,-17,88,10],[-91,-18,-99,10,10],[-76,71,-69,55,10],[-74,51,-81,65,10],[-101,-20,-91,-18,10],[31,94,-12,108,10],[-83,42,-93,62,10],[-112,20,-83,42,10],[-91,63,-82,46,10],[-107,0,-101,-20,10],[-30,107,-103,65,10],[-99,10,-118,4,10],[-96,-56,-105,-30,8],[-12,108,-30,107,10],[-90,-69,-90,-59,8],[-116,-3,-107,0,10],[-105,-30,-114,-33,8],[-26,119,6,111,10],[27,112,47,108,10],[6,111,5,121,10],[-99,-72,-90,-69,8],[-92,81,-63,97,10],[-114,-33,-109,-47,8],[-120,31,-112,20,10],[-115,11,-124,17,10],[-107,-54,-99,-72,8],[-129,5,-115,11,10],[-63,97,-63,114,10],[-1,123,-11,124,10],[34,128,34,115,10],[-70,102,-92,93,10],[-97,89,-92,81,10],[-124,17,-127,26,10],[-14,129,7,127,10],[64,106,75,109,10],[-124,-37,-129,-12,10],[-80,104,-70,106,10],[-103,65,-139,32,10],[-23,138,-26,119,10],[31,123,31,132,10],[6,131,19,131,10],[63,125,64,106,10],[-63,114,-81,110,10],[-92,93,-91,104,10],[47,108,50,145,10],[-139,32,-129,5,10],[-84,114,-63,116,10],[-99,106,-97,89,10],[75,109,74,124,10],[91,114,96,98,9],[50,145,-23,138,10],[-129,-12,-155,-16,10],[-129,53,-134,60,10],[-63,116,-65,140,10],[-147,-31,-132,-38,10],[96,115,100,103,10],[-122,78,-123,87,10],[60,146,59,125,10],[-131,77,-122,78,10],[-123,87,-113,93,10],[-110,112,-88,114,10],[-134,60,-146,52,10],[-20,148,47,154,10],[-167,22,-129,53,10],[-80,124,-104,122,10],[79,124,78,140,10],[-83,138,-80,124,10],[-132,86,-131,77,10],[103,123,96,115,10],[100,103,134,104,10],[-65,140,-83,138,10],[78,140,87,137,10],[-164,-50,-148,-38,10],[-104,122,-104,131,10],[-46,167,-46,147,11],[-154,-20,-168,-38,10],[-112,130,-110,112,10],[-163,2,-165,18,10],[-166,-19,-163,2,10],[-48,148,-46,169,20],[-57,164,-57,147,13],[-156,84,-132,86,10],[-157,43,-171,31,10],[-173,57,-140,71,10],[-156,-60,-164,-50,10],[94,136,106,140,10],[-80,146,-81,157,4],[-165,-64,-156,-60,10],[-80,155,-69,155,9],[106,140,107,130,10],[-180,-39,-166,-19,10],[-110,147,-86,146,10],[-155,-96,-144,-92,7],[-88,163,-86,146,4],[-134,106,-151,104,10],[134,104,130,135,10],[-174,-51,-165,-64,10],[-167,-76,-157,-81,9]]
 
 export function build(k,ground){
   const m=mason(k,{stone:STONE,trim:STONE,roof:TILE,metal:'#333'}),{rows,ledge,block,arch,loose,balustrade,figure,quoins}=m,n=nordic(k,m,{brick:'#93604c',pale:BRICKS,tile:TILE}),{person,tree,banner,boat}=props(k,ground),r=renaissance(k,m,n,{stone:STONE,brick:BRICKS,roof:LEAD,turn:24.4+90})
@@ -156,18 +159,17 @@ export function build(k,ground){
   })
 
   /* ---- Hill, lake and town ---- */
-  k.water([...lake].reverse(),LAKE)
   k.using({loose:true},()=>{
     const path=(pts,w,ink='#b3a88f')=>loose(ink,PAVING,()=>{for(let i=0;i<pts.length-1;i++){const f=face(pts[i],pts[i+1]),c=Math.max(1,Math.round(f.long/5));for(let j=0;j<c;j++){const a=f.long*j/c,b=f.long*(j+1)/c,g=(u,o)=>{const [x,z]=f.at(u,o);return [x,ground(x,z)+.1,z]};k.quad(g(a,w/2),g(b,w/2),g(b,-w/2),g(a,-w/2))}}})
     path([[36.8,-8.3],[41.5,-5],[56,4],[74,15.5],[101,32],[96,47],[85,66]],5.5,'#a39c90');path([[37,-24],[41.5,-24],[60,-15],[72,-3],[75.5,12]],2.2);path([[41.5,-24],[16,-34],[-8,-37.5],[-18,-37.5],[-40,-32],[-55,-15],[-57,6],[-46,29],[-25,49],[-5,47],[30,51.5],[46,52.5],[58,42],[63,28],[74,15]],2)
     path([[-52,-64],[-39,-66.5],[2,-70],[37,-67.5],[72,-59],[106,-46],[140,-33]],2.6);path([[-52,-64],[-58,-52],[-74,-20],[-81,15],[-88,30],[-82,41]],2.4);path([[31,52],[31,73],[56,104]],2.6);path([[-140,40],[-100,70],[-54,97],[-28,112],[10,107],[56,104],[74,84],[92,68]],7,'#8f8b86');path([[56,104],[55,190]],6,'#8f8b86')
-    story(['Kolding','Kolding'],['Kolding grew up as a trading town at the border between the kingdom of Denmark and the duchy of Schleswig. The castle was founded about 1268 to guard it.','Kolding entstand als Handelsstadt an der Grenze zwischen dem Königreich Dänemark und dem Herzogtum Schleswig. Um 1268 wurde die Burg zu ihrem Schutz gegründet.'],()=>town.forEach(([a,b,x,z,d],i)=>{const g=Math.min(ground(a,b),ground(x,z)),h=5.5+(i*7)%4,L=Math.hypot(x-a,z-b);n.house([a,b],[x,z],d,g-3,g+h,g+h+Math.min(5,d*.5),{ink:['#c9a184','#a8654f','#d9d0be','#b9785f','#cdb793'][(i*3)%5],roof:i%4?'#a4573d':'#5b5554',kind:PLAIN,...Math.hypot(a,b)<150&&L>5?{front:(h>7?[1.2,4.3]:[1.4]).map(y=>[g+y,r.span(1.4,L-1.4,2.7),{n:1,w:1.05,h:1.5,kind:'rect',over:false,sill:false,rim:0,frame:['#e8e2d4',.1]}])}:{}})}))
+    story(['Kolding','Kolding'],['Kolding grew up as a trading town at the border between the kingdom of Denmark and the duchy of Schleswig. The castle was founded about 1268 to guard it.','Kolding entstand als Handelsstadt an der Grenze zwischen dem Königreich Dänemark und dem Herzogtum Schleswig. Um 1268 wurde die Burg zu ihrem Schutz gegründet.'],()=>
+      drawTown(k,town,{y:(x,z)=>ground(x,z),sea:LAKE,clear:(x,z)=>Math.hypot(x,z)<78||within(mews,x,z),tree}))
     story(['Staldgården','Staldgården'],['The mews in front of the castle got their final shape under Christian IV and Frederik III, with room for the saddle and carriage horses of the king and the court.','Der Marstall vor dem Schloss erhielt unter Christian IV. und Friedrich III. seine endgültige Gestalt, mit Platz für die Reit- und Kutschpferde des Königs und des Hofes.'],()=>{for(const [a,b,d] of [[[85.4,64.6],[190.8,103.5],13.8],[[190.8,103.5],[215.9,35.3],16],[[215.9,35.3],[109.2,-2.6],12]]){const g=Math.min(ground(...a),ground(...b)),L=Math.hypot(b[0]-a[0],b[1]-a[1]),w=[[g+1.6,r.span(2,L-2,3.6),{n:1,w:1.1,h:1.5,kind:'rect',over:false,sill:false,rim:0,frame:['#e8e2d4',.1]}]];n.house(a,b,d,g-3,g+4.4,g+11,{ink:'#d8b46a',roof:'#a4573d',kind:PLAIN,front:w,back:w})}})
     n.shore(shoreline.slice(9,18),LAKE-.8,LAKE+.4,{out:-1,wide:.8,every:3})
     // Memorial stones on the lawn before the gate.
     for(const [x,z,h] of [[44,9,3.1],[47,-14,1],[50,-17,.8],[45,-20,.7],[52,-10,.8],[42,30,2.6],[49,6,.9]])loose('#8d897f',PLAIN,()=>{const y=ground(x,z);k.cone(x,z,h*.36,h*.3,y-.3,y+h*.6,7);k.cone(x,z,h*.3,h*.08,y+h*.6,y+h,7)})
-    for(const [x,z,h,kind] of [[66,24,16],[74,-10,15],[78,30,15],[-60,20,16],[-50,42,15],[-62,-8,14],[-58,-36,13],[-66,-52,12],[54,-34,13],[88,2,14],[96,-20,15],[80,-38,12],[-22,-62,8],[30,-61,9],[92,-48,10],[120,-36,11],[6,64,13],[-20,60,12],[58,62,14],[70,58,13],[-46,6,5,'bush'],[-50,-4,4,'bush'],[-44,18,4,'bush'],[-52,12,4,'bush']])tree(x,z,{h,kind:kind||'round'})
-    for(let i=0;i<150;i++){const t=roll()*6.2832,R=230+roll()*230,x=Math.cos(t)*R,z=Math.sin(t)*R;if(!within(lake,x,z)&&far(lake,x,z)>4)tree(x,z,{h:9+roll()*7,kind:'crown'})}
+    for(const [x,z,h,kind] of [[66,24,16],[74,-10,15],[78,30,15],[-60,20,16],[-50,42,15],[-62,-8,14],[-58,-36,13],[-66,-52,12],[54,-34,13],[88,2,14],[96,-20,15],[80,-38,12],[-22,-62,8],[30,-61,9],[92,-48,10],[120,-36,11],[6,64,13],[-20,60,12],[58,62,14],[-46,6,5,'bush'],[-50,-4,4,'bush'],[-44,18,4,'bush'],[-52,12,4,'bush']])tree(x,z,{h,kind:kind||'round'})
     for(let i=0;i<20;i++){const [x,z]=i<9?[-8+roll()*24,-5+roll()*11]:[40+roll()*28,-6+roll()*18];person(x,z,roll()*360,{coat:['#7d2f2a','#39506b','#5a6a4a','#8a7a66','#40404a'][i%5]})}
     for(const [x,z,t] of [[18,-96,80],[-30,-112,120],[70,-100,60]])boat(x,z,LAKE,t)
   })
@@ -175,7 +177,7 @@ export function build(k,ground){
 
 export const castle={
   id:'koldinghus',name:['Koldinghus Castle','Schloss Koldinghus'],place:['Denmark','Dänemark'],spot:[9.4743,55.49151],zero:19.5,dem:'koldinghus',usual:2025,seed:37,reach:230,
-  soil:{uGrass:'#6b8a40',uDry:'#7f8f4a',uSoil:'#837a62',uRock:'#7f7a62',uTree:'#435a2c'},sun:[215,40],air:['#86acd2','#dbe4e6'],haze:.00014,
+  soil:{uGrass:'#6b8a40',uDry:'#7f8f4a',uSoil:'#837a62',uRock:'#7f7a62',uTree:'#435a2c'},sun:[215,40],air:['#86acd2','#dbe4e6'],haze:.00014,sea:{y:LAKE,ink:'#46606c'},fade:[600,1050],fields:0,farthest:600,
   stages:[[2025,['Today','Heute'],['The castle over the lake, closed again with wood and bricks after nearly two centuries as a ruin.','Das Schloss über dem See, nach fast zwei Jahrhunderten als Ruine mit Holz und Ziegeln wieder geschlossen.']]],
   home:[[0,7,4],128,17,118],cover:[[-2,8,2],128,16,104],mini:{view:[[0,4,0],128,26,150],foot:-19},
   sights:[
@@ -189,6 +191,6 @@ export const castle={
   ],
   themes:[],
   sources:[['lex.dk: Koldinghus','https://lex.dk/Koldinghus'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
-  about:['The outlines of castle, court, lake and town follow OpenStreetMap. Heights and windows were read by scale from straight views of the entrance front and of the front over the lake and compared with photographs of the other sides and of the court. Expected error of the heights: about one and a half metres. The patches of whitewash are spread by chance, the shape of the hill and the height of the houses in the town are estimated.','Die Umrisse von Schloss, Hof, See und Stadt folgen OpenStreetMap. Höhen und Fenster wurden nach Maßstab aus geraden Ansichten der Eingangsfront und der Front über dem See abgelesen und mit Fotografien der anderen Seiten und des Hofes verglichen. Erwarteter Fehler der Höhen: etwa anderthalb Meter. Die Flecken der Tünche sind zufällig verteilt, die Form des Hügels und die Höhe der Häuser in der Stadt sind geschätzt.'],
+  about:['The outlines of castle, court, lake and town follow OpenStreetMap. Heights and windows were read by scale from straight views of the entrance front and of the front over the lake and compared with photographs of the other sides and of the court. Expected error of the heights: about one and a half metres. The patches of whitewash are spread by chance, and the shape of the hill is estimated. The houses of the town stand on their real outlines, their heights are partly recorded and partly estimated, and their windows and colours are only a likeness.','Die Umrisse von Schloss, Hof, See und Stadt folgen OpenStreetMap. Höhen und Fenster wurden nach Maßstab aus geraden Ansichten der Eingangsfront und der Front über dem See abgelesen und mit Fotografien der anderen Seiten und des Hofes verglichen. Erwarteter Fehler der Höhen: etwa anderthalb Meter. Die Flecken der Tünche sind zufällig verteilt, die Form des Hügels ist geschätzt. Die Häuser der Stadt stehen auf ihren wirklichen Umrissen, ihre Höhen sind teils verzeichnet, teils geschätzt, ihre Fenster und Farben nur sinngemäß.'],
   land,build
 }

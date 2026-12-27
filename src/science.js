@@ -1,5 +1,5 @@
 import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,DoorOpen,Map as MapIcon,Route,X} from 'lucide'
-import {museumNav} from './museum.js'
+import {museumNav,sizeSlider} from './museum.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {links} from './links.js'
@@ -410,7 +410,7 @@ export function createScience(leave){
     search.setAttribute('aria-label',search.placeholder)
     const count=make('span','sciCount')
     count.setAttribute('aria-live','polite')
-    bar=make('div','sciFilters',make('div','',chips,make('div','sciTools',select,search,count)))
+    bar=make('div','sciFilters',make('div','',chips,make('div','sciTools',select,search,count,sizeSlider(page,'.sciTry,.sciStand,.sciBenchCard,.sciCard,.sciBoard'))))
     chart=make('div','sciChart')
     results=make('div','sciResults')
     room=make('div','sciRoom')

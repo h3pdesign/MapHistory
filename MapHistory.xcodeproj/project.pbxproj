@@ -11,6 +11,7 @@
 		098A059E68F91211B3BC046E /* Music.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4293923B3B8C5567EBF1B9 /* Music.swift */; };
 		0D27DE32A9D046C7ACE8AE52 /* ZeppelinsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8E6D6F616385CCCCB6EC5AE /* ZeppelinsTV.swift */; };
 		0D76D39EC1FE779AC780987C /* events.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = E4E4237C366EB860B6C6EB72 /* events.sqlite */; };
+		0E6464D5F677216FFAA12284 /* ToneSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 984688C8ADCD5FA0B7FEBBE9 /* ToneSound.swift */; };
 		0FE2E2B604741C6FAC211759 /* CityScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01821A87ADE1FBBC685C3BBD /* CityScene.swift */; };
 		10E754FB7F29FE575F6FEDEF /* MapHistoryWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EDC55C7213DA4BECC3D8B05 /* MapHistoryWatch.swift */; };
 		135588598E4385DC7EF7B5BA /* AviationTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 162CA1D4D0527D40F33A2E43 /* AviationTV.swift */; };
@@ -58,6 +59,7 @@
 		7391C0ACAB4038C5F389532A /* MapHistory.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 6F9A272FDE019B0CF26FC6C9 /* MapHistory.storekit */; };
 		74BC335A73A8826DCEA0B2AA /* ProSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BCC5B97623DD7AF61A3DC02 /* ProSheet.swift */; };
 		7608C4C992028738063690B0 /* SeaScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = C872EB302AB42F27F4888CCD /* SeaScene.swift */; };
+		78A0A808803F94EAD2FFE837 /* TableTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71061F16C493D78741C67504 /* TableTV.swift */; };
 		7C6937C5049F59FFC9F9D88A /* NaviesTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D365B5267A22F6632FBA55F /* NaviesTV.swift */; };
 		7CF0A1F94FE739792EEB3E1C /* Timeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */; };
 		8310E3548921F75569E4D465 /* ArtData.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC4BF5A05281B9E65C3304A /* ArtData.swift */; };
@@ -231,6 +233,7 @@
 		6EDF663117A8544AC9B674AD /* Earth.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; path = Earth.metal; sourceTree = "<group>"; };
 		6F9A272FDE019B0CF26FC6C9 /* MapHistory.storekit */ = {isa = PBXFileReference; path = MapHistory.storekit; sourceTree = "<group>"; };
 		6FDAB6D6CA5B00A71B6B683D /* MoonStage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonStage.swift; sourceTree = "<group>"; };
+		71061F16C493D78741C67504 /* TableTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableTV.swift; sourceTree = "<group>"; };
 		75A7E2D47715B3D14965D929 /* ShipStand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipStand.swift; sourceTree = "<group>"; };
 		75D8F9775763122B391F977C /* CastleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastleView.swift; sourceTree = "<group>"; };
 		7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timeline.swift; sourceTree = "<group>"; };
@@ -249,6 +252,7 @@
 		926C5DB1BE463B66AFCD41C3 /* OrdersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersTV.swift; sourceTree = "<group>"; };
 		927873971B89D8F86C24AF2D /* HistoriansTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoriansTV.swift; sourceTree = "<group>"; };
 		9405AE3105C31D203C87F938 /* MapHistoryTV.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = MapHistoryTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		984688C8ADCD5FA0B7FEBBE9 /* ToneSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToneSound.swift; sourceTree = "<group>"; };
 		9C3671237C1574AF6FF9AEC1 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		9C994C7E5F608736DA34AB94 /* LineageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LineageTV.swift; sourceTree = "<group>"; };
 		9F1C5BAF5CC8F32D3B382C9F /* CityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityView.swift; sourceTree = "<group>"; };
@@ -480,10 +484,12 @@
 				B332C9E058E8BF495553EED6 /* Studio.metal */,
 				492E5C61D64F1A8A3BB0E762 /* StudioView.swift */,
 				4914EEB424B89BB65DE87F52 /* SVGPath.swift */,
+				71061F16C493D78741C67504 /* TableTV.swift */,
 				BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */,
 				3A50D46587A230C19B58B10A /* Theme.swift */,
 				2AB93297DC8E443409F34451 /* TileWall.swift */,
 				7684E21EEE28CDDEB8FE5D50 /* Timeline.swift */,
+				984688C8ADCD5FA0B7FEBBE9 /* ToneSound.swift */,
 				7D80EE17B05E1BCF22483966 /* WarsTV.swift */,
 				2BFD3CDFFA30716ECDC55B80 /* WorldMap.swift */,
 				C26F6171DBE62CAEF8409F5C /* Zeppelin.metal */,
@@ -1043,10 +1049,12 @@
 				AC1C73A83344137E11D2CDE3 /* StandGuns.swift in Sources */,
 				C9AE87ABFF0F2A2FA34BD5BA /* Studio.metal in Sources */,
 				51DAE3475BC070B50231AA56 /* StudioView.swift in Sources */,
+				78A0A808803F94EAD2FFE837 /* TableTV.swift in Sources */,
 				ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */,
 				CBA1A6BDC04DE9EEF33E67A8 /* Theme.swift in Sources */,
 				922B0F53E10FC20846F6B5B2 /* TileWall.swift in Sources */,
 				7CF0A1F94FE739792EEB3E1C /* Timeline.swift in Sources */,
+				0E6464D5F677216FFAA12284 /* ToneSound.swift in Sources */,
 				C6DD1AE33CB9923A0A7C3A79 /* WarsTV.swift in Sources */,
 				4EDFECD9D0B906992414EBC6 /* WorldMap.swift in Sources */,
 				972FBBDEC6EA5634AE3DB63B /* Zeppelin.metal in Sources */,

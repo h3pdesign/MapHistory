@@ -192,6 +192,8 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   Object.assign(controls,{enablePan:false,enableDamping:!calm,maxPolarAngle:2,minPolarAngle:.05,autoRotate:!calm,autoRotateSpeed:-.55,minDistance:size*.35,maxDistance:size*4});controls.target.copy(centre)
   const guns=still?null:plane.cycle?siege(plane):plane.muzzles?.length?battery(scene,plane,size,year,arms):null
   let w=0,h=0,frame=0,last=0,shown=true,placed=null,spin=0,driven=false
+  // A steam locomotive: the engine that is heard, which turns the wheels, and its smoke, made with the first start.
+  let heard=false,gone=false,engine=null,plume=null,sky=null,blown=0
   function view(angle,height,zoom=1){
     placed=[angle,height,zoom]
     const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),up=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.95,k=v*camera.aspect
@@ -214,7 +216,12 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     spin+=((driven?1:0)-spin)*Math.min(1,past*.9)
     if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*((plane.parked?0:1.4)+(plane.parked?9:22)*spin)
     // The wheels and rods of a train turn only while its engine runs.
-    if(!calm&&spin>.003)plane.run?.(past*spin)
+    if(engine){
+      const turns=engine.ended?null:engine.turns()
+      if(!calm&&turns!==null)plane.turn(turns)
+      if(plume){sky.uniforms.uTime.value=blown+=past;plume.step(blown,turns,past)}
+      if(turns===null&&!plume?.busy(blown))engine=null
+    }else if(!calm&&spin>.003&&!(plane.turn&&heard))plane.run?.(past*spin)
     plane.glow?.(spin)
     // A machine that is being used, see src/inventions/use.js
     plane.live?.(past)
@@ -245,7 +252,18 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     /** Ends the slow turn of the model by itself. */
     settle(){controls.autoRotate=false},
     /** Lets the propellers run fast while the engine is heard. */
-    drive(on){driven=on},
+    drive(on,motor,line){
+      driven=on;heard=!!motor
+      if(!plane.turn||!motor?.turns)return
+      engine=motor
+      if(!plume&&!calm)import('./plume.js').then(({trainPlume})=>{
+        if(plume||gone)return
+        sky=seaLight({wind:250,swell:250,sky:[[0,36,142,.1,.2,0]]});sky.at(0);sky.uniforms.uHaze.value=0
+        plume=trainPlume(scene,sky,plane,line)
+      })
+    },
+    /** How far the driving wheels of a steam locomotive have turned, where its sound goes on. */
+    turned:()=>plane.turns?.()||0,
     /** Fires all guns once. Gives back the seconds until they can fire again. */
     fire(){gunSound.ready(true);return guns.fire()},
     // From above without the stand, the nose upwards, for the aircraft on the map. The picture is as wide as the wings are.
@@ -253,6 +271,6 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
       stand.visible=false;plane.group.rotation.z=0;scene.updateMatrixWorld()
       const flat=new T.OrthographicCamera(-size*.52,size*.52,size*.52,-size*.52,1,size*6);flat.position.set(0,size*3,0);flat.up.set(1,0,0);flat.lookAt(0,0,0);renderer.render(scene,flat);stand.visible=true
     },
-    dispose(){cancelAnimationFrame(frame);watch.disconnect();sight.disconnect();controls.dispose();parts.dispose();guns?.dispose();gunSound.hush();load?.dispose();plane.dispose();for(const t of owned)t.dispose();sun.shadow.map?.dispose();light.dispose();room.dispose?.();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
+    dispose(){gone=true;plume?.dispose();sky?.dispose();cancelAnimationFrame(frame);watch.disconnect();sight.disconnect();controls.dispose();parts.dispose();guns?.dispose();gunSound.hush();load?.dispose();plane.dispose();for(const t of owned)t.dispose();sun.shadow.map?.dispose();light.dispose();room.dispose?.();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
   }
 }

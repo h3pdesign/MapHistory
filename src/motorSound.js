@@ -91,7 +91,7 @@ function jet(load,name,burn,passes){
  */
 export function motorLoops(m,name='',passing=false){
   // What comes by in a battle is under way already and far off, so one loop does.
-  const list=[],put=(make,idle,run,slow=1,fast=1,copies=1)=>{if(!passing||!list.length&&run)list.push({data:make(),idle:passing?0:idle,run,slow,fast,copies})}
+  const list=[],put=(make,idle,run,slow=1,fast=1,copies=1)=>{if(!passing||!list.length&&run)return list[list.push({data:make(),idle:passing?0:idle,run,slow,fast,copies})-1]}
   const roll=()=>m.tank&&rollingLoops(m,name,put)
   if(m.drive==='motor'){
     const all=m.engines.reduce((sum,e)=>sum+e.count,0),sea=m.at==='sea',cruise=sea?.92:m.at==='air'?.88:.82
@@ -144,16 +144,19 @@ export function passingLoops(m,name){
   return loops
 }
 /** Plays it. out: {audio, to}, where to is the place it is led to. Has to be made after the press of a button. */
-export function motor(m,{audio,to},name='',{loops,passing,alive}={}){
+export function motor(m,{audio,to},name='',{loops,passing,alive,turned=0}={}){
   const out=audio.createGain(),dull=audio.createBiquadFilter(),side=audio.createStereoPanner?.(),nodes=[]
   dull.frequency.value=16000;out.gain.value=0
   const from=(passing||loops||motorLoops(m,name)).map(l=>{
     const gain=audio.createGain(),buffer=audio.createBuffer(1,l.data.length,rate);buffer.copyToChannel(l.data,0);gain.gain.value=0;gain.connect(dull)
-    const roll=dice(name+nodes.length),sources=Array.from({length:l.copies},(_,i)=>{const s=audio.createBufferSource(),off=l.copies>1?1+(roll()-.5)*.016:1;s.buffer=buffer;s.loop=true;s.connect(gain);s.start(0,roll()*buffer.duration);nodes.push(s);return {s,off}})
+    const roll=dice(name+nodes.length),sources=Array.from({length:l.copies},(_,i)=>{const s=audio.createBufferSource(),off=l.copies>1?1+(roll()-.5)*.016:1,from=l.turns?turned/l.turns%buffer.duration:roll()*buffer.duration;s.buffer=buffer;s.loop=true;s.connect(gain);s.start(0,from);nodes.push(s);return {s,off}})
     return {...l,gain,sources}
   })
   dull.connect(out);(side?out.connect(side):out).connect(to)
   const slow=m.engines?.[0].big||/steam|rail/.test(m.drive)?1.8:m.drive==='jet'?2.4:1,tank=!!m.tracks,wait=/motor|steam|jet|rail/.test(m.drive)?1.1+slow*.9:0
+  // The loop with the beats of a steam locomotive stands still with the wheels. wheel follows it: turns so far, the speed it has and the one it is going to, since when.
+  const beats=from.find(l=>l.turns),wheel={turns:turned,from:0,to:0,at:performance.now()},ease=.05
+  function rolled(){const s=(performance.now()-wheel.at)/1000,left=(wheel.from-wheel.to)*Math.exp(-s/ease);return [wheel.turns+(wheel.to*s+((wheel.from-wheel.to)-left)*ease)*beats.turns,wheel.to+left]}
   // speed: 0 stopped, 1 idling, 2 under way. The sound follows it step by step.
   let speed=0,want=0,timer=0,since=0,drift=0,pitch=1,still=0,before=audio.currentTime
   function step(first){
@@ -168,7 +171,8 @@ export function motor(m,{audio,to},name='',{loops,passing,alive}={}){
     for(const l of from){
       const crank=l.idle&&speed<1&&!l.run?Math.max(.25,turn):1,fade=l.idle&&l.run?mix(l.idle,l.run,go):l.idle?l.idle*Math.cos(k*Math.PI/2):l.run*(l.slow<.4?Math.sqrt(go):Math.sin(k*Math.PI/2))
       l.gain.gain.setTargetAtTime(fade*Math.min(1,turn*1.4),now,.05)
-      const play=(l.idle&&l.run?mix(l.slow,l.fast,go):l.idle?mix(l.slow,l.fast,go)*crank:mix(l.slow,l.fast,go))*pitch
+      const play=(l.idle&&l.run?mix(l.slow,l.fast,go):l.idle?mix(l.slow,l.fast,go)*crank:mix(l.slow,l.fast,go)*(l.turns?Math.min(1,go/.1):1))*pitch
+      if(l===beats){const [turns,rate]=rolled();Object.assign(wheel,{turns,from:rate,to:play,at:performance.now()})}
       for(const {s,off} of l.sources)s.playbackRate.setTargetAtTime(play*off,now,first?.001:.05)
     }
     if(!want&&speed<=0){if(still++>4)stop()}else still=0
@@ -189,6 +193,8 @@ export function motor(m,{audio,to},name='',{loops,passing,alive}={}){
   }
   const made={
     on:true,ended:false,
+    /** Turns of the driving wheels of a steam locomotive, as far as they are heard now. */
+    turns:beats&&(()=>{if(made.ended)return wheel.turns;const [turns,rate]=rolled();return turns-rate*beats.turns*(audio.outputLatency||0)}),
     /** Starts, idles for a moment and gets under way. What passes in a battle is under way at once. */
     start(){want=2;since=0;if(passing)speed=2;else{out.gain.setTargetAtTime(1,audio.currentTime,.02);if(m.horn)horn();else intro()}step(true);timer||=setInterval(step,60)},
     /** Runs down. at once: is cut off within a moment. */

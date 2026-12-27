@@ -1416,7 +1416,7 @@ changchun|1220|1220–1224|land|Qiu Chuji (Changchun)|A Daoist master visits Chi
 carpini|1245|1245–1247|land|John of Plano Carpini · Benedict of Poland|The pope’s envoy to the Great Khan|Gesandter des Papstes beim Großkhan|https://depts.washington.edu/silkroad/texts/carpini.html
 4.83 45.76 Lyon|Apr 1245|Pope Innocent IV sends the Franciscan to the Mongols four years after the invasion of Hungary. He leaves on 16 April.|Papst Innozenz IV. schickt den Franziskaner vier Jahre nach dem Einfall in Ungarn zu den Mongolen. Er bricht am 16. April auf.
 14.42 50.09
-17.03 51.11 Wrocław~Breslau|1245|The dukes of Silesia and Poland give the friars letters, escorts and furs to use as presents.|Die Herzöge von Schlesien und Polen geben den Mönchen Briefe, Begleiter und Pelze als Geschenke mit.
+17.03 51.11 Breslau|1245|The dukes of Silesia and Poland give the friars letters, escorts and furs to use as presents.|Die Herzöge von Schlesien und Polen geben den Mönchen Briefe, Begleiter und Pelze als Geschenke mit.
 19.94 50.06
 30.52 50.45 Kiev~Kiew|Feb 1246|They leave their own horses behind, because only Mongol horses find food under the snow.|Sie lassen ihre Pferde zurück, denn nur mongolische Pferde finden Futter unter dem Schnee.
 35 48

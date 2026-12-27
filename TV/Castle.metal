@@ -113,6 +113,15 @@ else if(kind==13.){ink=float3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(float3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(float2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
+else if(kind==17.){
+  // The front of a town house: u counts its bays, v its floors.
+  float2 c=fract(vWall),cell=floor(vWall);float a=max(wide,.012),low=step(vWall.y,1.),tone=hash(cell+vInk.xy*40.);
+  float2 q=abs(c-float2(.5,mix(.5,.47,low)))-mix(float2(.19,.27),float2(.23,.33),low);float d=max(q.x,q.y),there=step(0.,vWall.y)*(1.-smoothstep(.3,.9,wide));
+  ink*=.84+.18*big+.14*mid;ink*=1.-(1.-smoothstep(.03,.03+a,c.y))*.14*there;ink=mix(ink,ink*.72,1.-smoothstep(0.,.22,vWall.y));
+  float frame=1.-smoothstep(.035,.035+a,d),pane=1.-smoothstep(-a*.5,a*.5,d),bar=1.-smoothstep(.012,.012+a,min(abs(c.x-.5),abs(c.y-.6)));
+  ink=mix(ink,float3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(float3(.035,.045,.055),float3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,float3(.62,.6,.54),pane*bar*there*.75);
+  ink*=1.-smoothstep(.3,.9,wide)*.22;
+}
 else if(kind==16.){float w=cloud(vAt.xz*1.3);bend+=float3(w-.5,0.,soft(vAt.zx*1.7)-.5)*.35;ink*=.75+.5*w;}
         colour=ink;
     }

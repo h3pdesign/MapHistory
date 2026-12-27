@@ -10,9 +10,21 @@ The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory
 | [parts.js](../src/trains/parts.js) | What trains share: spoked wheels, coupled engines with rods, boilers, bogies, track, pantographs, and the skin of smooth bodies |
 | [steam.js](../src/trains/steam.js), [motors.js](../src/trains/motors.js) | Each train from its own measures |
 | [build.js](../src/trains/build.js) | Makes the model for the stage and moves its wheels |
+| [plume.js](../src/plume.js) | Smoke and steam while the engine runs, also of steamships |
 | [sound.js](../src/trains/sound.js), `trains` in [motors.js](../src/motors.js) | The sound, see [Sounds of the vehicles](sounds.md) |
 
 The models are drawn in the browser, so there is nothing to load but a small picture for the tile. They have 12,000 to 87,000 triangles, and their code is only fetched when one is opened.
+
+## Smoke and steam
+
+A steam locomotive boils water in its own boiler, and the used steam leaves through the chimney with the smoke of the fire. So with **Engine** on:
+
+- **Chimney.** One puff for each beat that is heard: the wheels follow the sound (`turns()` in [motorSound.js](../src/motorSound.js)), and the puffs follow the wheels. Slow and dark at the start, one long cloud at speed, a little smoke at rest. Both chimneys of the Big Boy puff, and the second engine of the Big Boy and the Garratt falls in and out of step as in the sound.
+- **Cylinders.** In the first turns the drain cocks blow out the water that gathered there.
+- **Safety valve and whistle.** The valve blows at rest, the whistle as it is heard.
+- **Colour.** Coal is dark, wood lighter, coke almost white. `fuel` in `trains` of `src/motors.js` names what is not coal.
+
+A press of Stop lets the last cloud drift away. Diesel and electric trains give none, and neither does a device set to less motion. The places are noted in `k.steam` as `chimney()` and `engine()` draw; a chimney drawn by hand is noted in `steam.js` with `Object.assign(k.steam, …)`. All puffs are one mesh of 420 and are loaded with the first press of the button.
 
 ## Adding a train
 
@@ -25,10 +37,11 @@ The models are drawn in the browser, so there is nothing to load but a small pic
 ## Sources and limits
 
 - Most figures come from [loco-info.com](https://www.loco-info.com/). Where a museum or railway gives its own, that one stands beside it: Science Museum Group, Deutsches Museum, DB Museum, National Park Service, Union Pacific, LNER Encyclopedia, American-Rails.com. The page of each train names its own.
+- Smoke and steam: that Adler and Crampton burned coke, how dark each smoke is, and places of valves and whistles are general knowledge. No source says which engine of the Big Boy blows through which chimney, so both blow at every beat. The Apple TV shows no smoke.
 - Length, gauge and driving wheels of the models follow these figures. **Estimated**, after general knowledge and photographs: height, width, form of the noses, small parts, spokes and paint. No drawings were measured.
 - The Big Boy is No. 4000 as delivered in 1941. Its length, wheelbases, wheels and boiler diameter are published figures ([Old Machine Press](https://oldmachinepress.com/2016/12/20/union-pacific-4-8-8-4-big-boy-locomotive/), [Union Pacific](https://www.up.com/about-us/history/steam/big-boy-4014), [steamlocomotive.com](https://www.steamlocomotive.com/locobase.php?country=USA&wheel=4-8-8-4&railroad=up)). The places of domes, pipes, pumps, coolers and rails were read off [one photograph of 1941](https://commons.wikimedia.org/wiki/File:Union_Pacific_Big_Boy_4000_1941.JPG), so they are estimated, as are the spaces between the carrying axles and the lower part of the tender.
 - Power of steam locomotives is in part an estimate of the source, not a measurement. The table therefore says "about".
 - No source with a figure was found for the length of Locomotion No. 1, the Crampton, the Jupiter, the Darjeeling engine and the Norfolk and Western class J, and for the top speed of the Jupiter, the Darjeeling engine and the Big Boy. Their pages leave these rows out.
 - Long trains are shown by their leading car. The Flying Hamburger has both of its cars, the Siemens railway one of its three carriages.
 - Parts of the texts follow general knowledge: the Rheingold, the run of the Zephyr from Denver, the first days of the Shinkansen, TGV and ICE, and the accident at Eschede.
-- Apple TV has no trains.
+- Apple TV shows the same models and facts. `rolling()` in `src/tv/stand.js` works out 40 places of each wheel and rod on one round, and the app moves between them.

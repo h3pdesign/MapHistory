@@ -4,8 +4,11 @@ const native=globalThis.native
 const SIZE=65536,data=new Float64Array(SIZE)
 let used=0,current=0,canvases=0
 native.buffer(data)
+let rounds=0
+/** Grows with everything that is drawn. */
+export const drawn=()=>rounds*SIZE+used
 export function flush(){
-  if(used)native.run(used)
+  if(used){native.run(used);rounds++}
   used=0
 }
 function put(...numbers){
@@ -23,9 +26,12 @@ function colour(text){
     if(hex.length<6)hex='#'+[...hex.slice(1)].map(c=>c+c).join('')
     value=parseInt(hex.slice(1).padEnd(8,'f'),16)
   }else{
-    const [r,g,b,a=1]=hex.match(/[\d.]+%?/g).map(v=>v.endsWith('%')?parseFloat(v)/100:+v)
-    value=((r*256+g)*256+b)*256+Math.round(a*255)
+    const [r,g,b,a=1]=hex.match(/[\d.]+(?:e-?\d+)?%?/g).map(v=>v.endsWith('%')?parseFloat(v)/100:+v)
+    const whole=v=>Math.max(0,Math.min(255,Math.round(v)))
+    value=((whole(r)*256+whole(g))*256+whole(b))*256+Math.round(a*255)
   }
+  // A picture that glows makes new colours all the time.
+  if(known.size>5000)known.clear()
   known.set(text,value)
   return value
 }
@@ -146,7 +152,7 @@ class Context{
   // As in a browser, a colour that is missing leaves the one before.
   get fillStyle(){return this.ink} set fillStyle(v){if(v!==undefined)this.ink=v}
   get strokeStyle(){return this.pen} set strokeStyle(v){if(v!==undefined)this.pen=v}
-  use(){if(current!==this.canvas.id){current=this.canvas.id;put(0,current)}}
+  use(){this.canvas.marks++;if(current!==this.canvas.id){current=this.canvas.id;put(0,current)}}
   reset(){this.kept=[];this.seen=null;Object.assign(this,fresh())}
   save(){this.use();this.kept.push(Object.fromEntries(Object.keys(fresh()).map(k=>[k,this[k]])));put(11)}
   restore(){if(this.kept.length){this.use();Object.assign(this,this.kept.pop());put(12)}}
@@ -190,6 +196,11 @@ class Context{
   stroke(path){
     this.use()
     if(path instanceof Path){put(3);this.follows(path)}
+    const style=this.strokeStyle
+    if(style instanceof Gradient){
+      put(30,this.lineWidth,joins[this.lineJoin],caps[this.lineCap])
+      return put(style.op,...style.line,style.stops.length/2,...style.stops,this.globalAlpha,0,blends[this.globalCompositeOperation]??0)
+    }
     put(15,colour(this.strokeStyle),this.globalAlpha,this.lineWidth,joins[this.lineJoin],caps[this.lineCap],blends[this.globalCompositeOperation]??0,this.dash.length,...this.dash)
   }
   // With a gradient, and for strokeRect, the rectangle takes the place of the path.
@@ -223,6 +234,7 @@ class Context{
     if(this.shadowColor!=='transparent')put(27,this.shadowBlur,this.shadowOffsetY,colour(this.shadowColor))
     put(17,from.id,...at,this.globalAlpha,blends[this.globalCompositeOperation]??0)
   }
+  getImageData(x,y,w,h){flush();return {width:w,height:h,data:native.pixels(this.canvas.id,x,y,w,h)}}
   // For src/tv/fit.js. TV/MapFit.swift does the work.
   // Paints all that this canvas gets from now on with hard edges.
   hard(){this.use();put(26)}
@@ -247,7 +259,7 @@ class Context{
   }
 }
 export class Canvas{
-  constructor(){this.id=++canvases;this.wide=300;this.high=150;this.size()}
+  constructor(){this.id=++canvases;this.marks=0;this.wide=300;this.high=150;this.size()}
   size(){
     this.context?.reset()
     current=this.id

@@ -683,7 +683,7 @@ final class RemoteTests: XCTestCase {
 
     /// An aircraft lets hear her engine and a galley her oars, and both fall silent again.
     func testMotors() {
-        for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way")] {
+        for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way"),("rail-mallard","Under way"),("car-beetle","Engine")] {
             let app=launch("ships/"+id),motor=app.buttons["runMotor"]
             XCTAssertTrue(motor.waitForExistence(timeout:30),id)
             XCTAssertEqual(motor.label,name)
@@ -699,6 +699,81 @@ final class RemoteTests: XCTestCase {
             XCTAssertTrue(app.staticTexts["motorName"].waitForNonExistence(timeout:5),id)
             XCTAssertEqual(motor.value as? String,"0",id)
         }
+    }
+
+    /// The laboratory: a slider changes an experiment, a grip is moved in an exhibit and let go, and both lead to their discovery.
+    func testLaboratory() {
+        var app=launch("laboratory/physics")
+        XCTAssertTrue(app.buttons["table prism"].waitForExistence(timeout:20))
+        snapshot("Laboratory")
+        app=launch("lab/prism")
+        let slider=app.buttons["tableSlider"].firstMatch
+        XCTAssertTrue(slider.waitForExistence(timeout:30))
+        focus(slider,.up,in:app)
+        let before=slider.value as? String
+        remote.press(.right);remote.press(.right)
+        expectation(for:NSPredicate(format:"value != %@",before ?? ""),evaluatedWith:slider)
+        waitForExpectations(timeout:10)
+        snapshot("Prism")
+        app=launch("exhibit/phases")
+        let grip=app.buttons["tableGrip"].firstMatch
+        XCTAssertTrue(grip.waitForExistence(timeout:30))
+        focus(grip,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:5))
+        for _ in 0..<4 {remote.press(.down)}
+        XCTAssertTrue(app.staticTexts["tableTold"].waitForExistence(timeout:5))
+        snapshot("Phases")
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForNonExistence(timeout:5))
+        focus(app.buttons["tableEntry"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["entryName"].waitForExistence(timeout:10))
+    }
+
+    /// Inventions as models: letters are enciphered, a slider makes a lamp glow, a telegraph key sounds as long as it is held, and the model turns.
+    func testInventionModels() {
+        var app=launch("invention/enigma")
+        let encipher=app.buttons["Encipher"]
+        XCTAssertTrue(encipher.waitForExistence(timeout:30))
+        focus(encipher,.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Enigma at work")
+        let turn=app.buttons["turnTable"]
+        focus(turn,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:5))
+        for _ in 0..<4 {remote.press(.right)}
+        remote.press(.select)
+        sleep(2)
+        snapshot("Enigma turned")
+        remote.press(.menu)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForNonExistence(timeout:5))
+        focus(app.buttons["tableEntry"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["useInvention"].waitForExistence(timeout:15))
+        app=launch("invention/bulb")
+        let slider=app.buttons["tableSlider"].firstMatch
+        XCTAssertTrue(slider.waitForExistence(timeout:30))
+        focus(slider,.up,in:app)
+        for _ in 0..<12 {remote.press(.right)}
+        snapshot("Light bulb")
+        app=launch("invention/morse")
+        let key=app.buttons["tableHold"].firstMatch
+        XCTAssertTrue(key.waitForExistence(timeout:30))
+        focus(key,.down,in:app)
+        remote.press(.select,forDuration:1)
+        remote.press(.select)
+        sleep(1)
+        snapshot("Morse telegraph")
+        app=launch("invention/xray")
+        let on=app.buttons["Switch on"]
+        XCTAssertTrue(on.waitForExistence(timeout:30))
+        focus(on,.down,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("X-ray")
     }
 
     /// The Christian orders: a card leads to its page, that to related orders and to the map, and Back returns step by step.

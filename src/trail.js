@@ -38,6 +38,12 @@ export function createTrail({history,location,capture,restore,busy,first,changed
   }
 }
 
+/** A view that was still loading when another one was chosen must not come up over it: it opens only when wanted() agrees. */
+export function onlyWhen(dialog,wanted){
+  const show=dialog.showModal
+  dialog.showModal=()=>{if(wanted())show.call(dialog)}
+}
+
 let trail
 export const startTrail=options=>trail=createTrail(options)
 /** Call it before the person's choice changes what a view shows, so that the back button can return there. */

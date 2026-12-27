@@ -2131,6 +2131,7 @@ void paint(){
   else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
   else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
+  else if(kind==18)gloss=1.6;
   else if(kind>=12){
     // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
     int k=kind-12;float2 qx=dfdx(q),qy=dfdy(q),size=float2(.875/6.,.875);
@@ -2149,6 +2150,7 @@ void paint(){
   float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
   float edge=pow(1.-max(dot(n,view),0.),4.);
   colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==18){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.05+.6*edge);}
   if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
   colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
   #ifdef LINES
@@ -2169,6 +2171,159 @@ vertex Out standVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
   return o;
 }
 fragment float4 standInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
+  Fragment m{light_,uNoise,uShadow,uSide,uCloth};
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace pane {
+struct Point {packed_float3 position; packed_float3 normal; packed_float2 uv; packed_float3 aColour; float aKind;};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind [[flat]];};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float3 normal; float2 uv; float3 aColour; float aKind;  float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 gl_Position; float gl_PointSize;
+
+
+#ifndef LINES
+
+#endif
+
+void paint(){
+  float3 p=position;
+    #ifdef LINES
+  vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
+  #else
+  vKind=aKind;float3 n=normal;vUv2=uv;
+  #endif
+    #ifndef LINES
+  vN=n;
+  #endif
+  vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=view_*float4(vWorld,1.);
+}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
+
+float sunlit(float3 world){
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
+  float4 p=light_.uShadowFrom*float4(world,1.);
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
+  float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
+  float s=0.;
+  for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
+  float2 edge=ramp(.36,.49,abs(p.xy-.5));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
+}
+
+
+void paint(){
+    int kind=int(vKind+.5);
+  float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
+  bool front=gl_FrontFacing;if(!front)n=-n;
+  float2 q=vUv2;float gloss=.12,through=0.;
+  float4 grain=uNoise.sample(tiled,vWorld.xy*float2(.05,.09)/light_.uScale+vWorld.z*.07/light_.uScale);
+  if(kind==1){
+    // The painted side, and bare planks within
+    if(front){c=uSide.sample(edged,q).rgb;gloss=.22;}
+    else c*=.75+.4*uNoise.sample(tiled,vWorld.xy*float2(.08,.9)/light_.uScale).z;
+    c*=.88+.24*grain.z;
+  }else if(kind==2){
+    float2 r=vWorld.xz/light_.uScale,f=max(fwidth(r),float2(.004));float row=floor(r.y/.26);
+    float seam=1.-ramp(.012,.03+f.y,abs(fract(r.y/.26)-.5)*.26),butt=(1.-ramp(.02,.05+f.x,abs(fract(r.x/5.2+row*.37)-.5)*5.2));
+    c*=(.72+.42*uNoise.sample(tiled,float2(r.x*.03+row*.17,row*.13)).z+.12*uNoise.sample(tiled,r*float2(.05,1.1)).w)*(1.-.45*max(seam,butt)*(1.-ramp(.06,.2,f.y)));
+  }else if(kind==3){
+    float2 w=max(fwidth(q),float2(.004));
+    float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
+    float3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),float3(.02,.03,.04)+.2*skyColour(float3(r.x,abs(r.y),r.z)),pane);
+  }else if(kind==4){c*=uCloth.sample(edged,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
+  else if(kind==5||kind==8){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
+  else if(kind==6)gloss=1.2;
+  else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else if(kind==8){float f=fwidth(q.x);c*=mix(float3(1.),float3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-ramp(.1,.3,f)));through=.25;gloss=.05;}
+  else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
+  else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
+  else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
+  else if(kind==18)gloss=1.6;
+  else if(kind>=12){
+    // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
+    int k=kind-12;float2 qx=dfdx(q),qy=dfdy(q),size=float2(.875/6.,.875);
+    float relief=k==0?.7:k==1?.5:k==2?1.4:k==3?2.:k==4?2.2:.4;
+    float2 tx=clamp(qx*size,-size/28.,size/28.),ty=clamp(qy*size,-size/28.,size/28.),cell=float2(float(k)/6.+.0625/6.,.0625);
+    float3 s=uCloth.sample(edged,cell+fract(q)*size,gradient2d(tx,ty)).rgb;
+    float3 way=float3(.3,.6,.1);float at=dot(s,way),far=1.-ramp(.1,.5,max(length(qx),length(qy)));
+    float2 rise=float2(dot(uCloth.sample(edged,cell+fract(q+qx)*size,gradient2d(tx,ty)).rgb,way)-at,dot(uCloth.sample(edged,cell+fract(q+qy)*size,gradient2d(tx,ty)).rgb,way)-at)*relief*far;
+    float3 sx=normalize(dfdx(vWorld)),sy=normalize(dfdy(vWorld)),r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);
+    n=normalize(abs(det)*n-sign(det)*(rise.x*r1+rise.y*r2));
+    c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
+  }
+  else c*=.9+.2*grain.z;
+    float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
+  float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
+  float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
+  float edge=pow(1.-max(dot(n,view),0.),4.);
+  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==18){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.05+.6*edge);}
+  if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
+  colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
+  #ifdef LINES
+  colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
+  #endif
+  gl_FragColor=float4(colour,clamp(q.x+.5*edge,0.,1.));
+  
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+
+}
+};
+vertex Out paneVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.normal=points[id].normal;m.uv=points[id].uv;m.aColour=points[id].aColour;m.aKind=points[id].aKind;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vN=m.vN;o.vColour=m.vColour;o.vUv2=m.vUv2;o.vKind=m.vKind;
+  return o;
+}
+fragment float4 paneInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
   Fragment m{light_,uNoise,uShadow,uSide,uCloth};
   m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
@@ -2284,6 +2439,7 @@ void paint(){
   else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
   else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
+  else if(kind==18)gloss=1.6;
   else if(kind>=12){
     // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
     int k=kind-12;float2 qx=dfdx(q),qy=dfdy(q),size=float2(.875/6.,.875);
@@ -2302,6 +2458,7 @@ void paint(){
   float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
   float edge=pow(1.-max(dot(n,view),0.),4.);
   colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==18){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.05+.6*edge);}
   if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
   colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
   #ifdef LINES
@@ -2325,6 +2482,165 @@ vertex Out lineVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
 fragment float4 lineInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
   Fragment m{light_,uNoise,uShadow,uSide,uCloth};
   m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
+namespace used {
+struct Point {packed_float3 position; packed_float3 normal; packed_float2 uv; packed_float3 aColour; float aKind;};
+struct Each {packed_float4 iX; packed_float4 iY; packed_float4 iZ; packed_float4 iTint; packed_float4 iGlow; packed_float4 iLamp; packed_float4 iShine;};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind [[flat]]; float4 vGlow; float4 vLamp; float4 vShine;};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float3 normal; float2 uv; float3 aColour; float aKind; float4 iX; float4 iY; float4 iZ; float4 iTint; float4 iGlow; float4 iLamp; float4 iShine; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float4 vLamp; float4 vShine; float4 gl_Position; float gl_PointSize;
+
+
+#ifndef LINES
+
+#endif
+
+
+void paint(){
+  float4 q=float4(position,1.);float3 p=float3(dot(iX,q),dot(iY,q),dot(iZ,q));if(aKind>21.5){float3 at=float3(iX.w,iY.w,iZ.w),f=normalize(light_.uEye-at),r=normalize(cross(float3(0.,1.,0.),f));p=at+(r*position.x+cross(f,r)*position.y)*iX.x;}vGlow=iGlow;vLamp=iLamp;vShine=iShine;
+    #ifdef LINES
+  vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
+  #else
+  vKind=aKind;float3 n=float3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal));vUv2=uv;
+  #endif
+    #ifndef LINES
+  vN=n;
+  #endif
+  vColour=aColour*iTint.xyz;vWorld=(float4(p,1.)).xyz;gl_Position=view_*float4(vWorld,1.);
+}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float4 vLamp; float4 vShine; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
+
+float sunlit(float3 world){
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
+  float4 p=light_.uShadowFrom*float4(world,1.);
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
+  float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
+  float s=0.;
+  for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
+  float2 edge=ramp(.36,.49,abs(p.xy-.5));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
+}
+
+
+
+void paint(){
+    int kind=int(vKind+.5);if(kind>20){float4 s=uSide.sample(edged,vUv2);gl_FragColor=float4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}
+  float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
+  bool front=gl_FrontFacing;if(!front)n=-n;
+  float2 q=vUv2;float gloss=.12,through=0.;
+  float4 grain=uNoise.sample(tiled,vWorld.xy*float2(.05,.09)/light_.uScale+vWorld.z*.07/light_.uScale);
+  if(kind==1){
+    // The painted side, and bare planks within
+    if(front){c=uSide.sample(edged,q).rgb;gloss=.22;}
+    else c*=.75+.4*uNoise.sample(tiled,vWorld.xy*float2(.08,.9)/light_.uScale).z;
+    c*=.88+.24*grain.z;
+  }else if(kind==2){
+    float2 r=vWorld.xz/light_.uScale,f=max(fwidth(r),float2(.004));float row=floor(r.y/.26);
+    float seam=1.-ramp(.012,.03+f.y,abs(fract(r.y/.26)-.5)*.26),butt=(1.-ramp(.02,.05+f.x,abs(fract(r.x/5.2+row*.37)-.5)*5.2));
+    c*=(.72+.42*uNoise.sample(tiled,float2(r.x*.03+row*.17,row*.13)).z+.12*uNoise.sample(tiled,r*float2(.05,1.1)).w)*(1.-.45*max(seam,butt)*(1.-ramp(.06,.2,f.y)));
+  }else if(kind==3){
+    float2 w=max(fwidth(q),float2(.004));
+    float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
+    float3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),float3(.02,.03,.04)+.2*skyColour(float3(r.x,abs(r.y),r.z)),pane);
+  }else if(kind==4){c*=uCloth.sample(edged,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
+  else if(kind==5||kind==8){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
+  else if(kind==6)gloss=1.2;
+  else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else if(kind==8){float f=fwidth(q.x);c*=mix(float3(1.),float3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-ramp(.1,.3,f)));through=.25;gloss=.05;}
+  else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
+  else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
+  else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
+  else if(kind==20){c*=uSide.sample(edged,q).rgb;gloss=.05;}
+  else if(kind==18)gloss=1.6;
+  else if(kind>=12){
+    // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
+    int k=kind-12;float2 qx=dfdx(q),qy=dfdy(q),size=float2(.875/6.,.875);
+    float relief=k==0?.7:k==1?.5:k==2?1.4:k==3?2.:k==4?2.2:.4;
+    float2 tx=clamp(qx*size,-size/28.,size/28.),ty=clamp(qy*size,-size/28.,size/28.),cell=float2(float(k)/6.+.0625/6.,.0625);
+    float3 s=uCloth.sample(edged,cell+fract(q)*size,gradient2d(tx,ty)).rgb;
+    float3 way=float3(.3,.6,.1);float at=dot(s,way),far=1.-ramp(.1,.5,max(length(qx),length(qy)));
+    float2 rise=float2(dot(uCloth.sample(edged,cell+fract(q+qx)*size,gradient2d(tx,ty)).rgb,way)-at,dot(uCloth.sample(edged,cell+fract(q+qy)*size,gradient2d(tx,ty)).rgb,way)-at)*relief*far;
+    float3 sx=normalize(dfdx(vWorld)),sy=normalize(dfdy(vWorld)),r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);
+    n=normalize(abs(det)*n-sign(det)*(rise.x*r1+rise.y*r2));
+    c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
+  }
+  else c*=.9+.2*grain.z;
+    float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
+  float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
+  float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
+  float edge=pow(1.-max(dot(n,view),0.),4.);
+  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==18){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.05+.6*edge);}
+  if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
+  colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
+  #ifdef LINES
+  colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
+  #endif
+  float3 lamp=vLamp.xyz-vWorld;float away=max(length(lamp),.04);
+  colour+=vGlow.xyz*(kind==20?uSide.sample(edged,q).rgb:float3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
+  gl_FragColor=float4(colour,vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));
+  
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+
+}
+};
+vertex Out usedVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.normal=points[id].normal;m.uv=points[id].uv;m.aColour=points[id].aColour;m.aKind=points[id].aKind;m.iX=all[nth].iX;m.iY=all[nth].iY;m.iZ=all[nth].iZ;m.iTint=all[nth].iTint;m.iGlow=all[nth].iGlow;m.iLamp=all[nth].iLamp;m.iShine=all[nth].iShine;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vN=m.vN;o.vColour=m.vColour;o.vUv2=m.vUv2;o.vKind=m.vKind;o.vGlow=m.vGlow;o.vLamp=m.vLamp;o.vShine=m.vShine;
+  return o;
+}
+fragment float4 usedInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
+  Fragment m{light_,uNoise,uShadow,uSide,uCloth};
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vGlow=in.vGlow;m.vLamp=in.vLamp;m.vShine=in.vShine;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }

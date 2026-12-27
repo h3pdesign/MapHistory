@@ -34,6 +34,8 @@ import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
 import {packSearch} from './tv-search.mjs'
+import {exhibits as models} from '../src/exhibits.js'
+import {looks} from '../src/inventions/index.js'
 import {startLiners} from '../src/startLiners.js'
 import {startFiring} from '../src/startFiring.js'
 import {startSeaBattles} from '../src/startSeaBattles.js'
@@ -42,6 +44,8 @@ import {modelList} from '../src/modelList.js'
 import {startRegister} from '../src/startRegister.js'
 import {landFacts,landModels,landPicture} from '../src/land/register.js'
 import {airFacts,airshipModels,planeModels} from '../src/airRegister.js'
+import {carFacts,carModels} from '../src/cars/data.js'
+import {trainFacts,trainModels} from '../src/trains/data.js'
 import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
@@ -136,7 +140,8 @@ const life=(await load('public/forster.geojson')).features.filter(f=>f.propertie
 for(const file of ['moon.webp','earth.webp'])await copy('moon/'+file)
 for(const folder of ['sites','photos','starts','tiles']){
   await mkdir(out+'/moon/'+folder,{recursive:true})
-  for(const file of await readdir('public/moon/'+folder))await copy('moon/'+folder+'/'+file)
+  // The app draws the launch sites with two pictures each; the others are for the website.
+  for(const file of await readdir('public/moon/'+folder))if(folder!=='starts'||!/-(far|mid|close|kind)\.webp$|\.bin$/.test(file))await copy('moon/'+folder+'/'+file)
 }
 {
   const groups=Function((await readFile('src/moon.js','utf8')).match(/^const groups=\[[\s\S]*?^\]$/m)?.[0]+'\nreturn groups')()
@@ -305,15 +310,16 @@ let shipNames
     hourly=year=>{const words=new RegExp(voyages.find(v=>v.year===year)?.words||'^$');return rows.findIndex(r=>r[0]===year&&words.test(r[9]))+1},number=(n,de)=>n.toLocaleString(de?'de':'en'),metres=(n,de)=>number(Math.round(n*10)/10,de),pair=v=>v||undefined
   await mkdir(out+'/ships',{recursive:true})
   for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
-  const others=[...planeModels,...airshipModels(await load('public/zeppelins/zeppelins.json')),...landModels]
+  const others=[...planeModels,...airshipModels(await load('public/zeppelins/zeppelins.json')),...carModels,...trainModels,...landModels]
   for(const s of others)await copy((s.picture||landPicture(s.id)).slice(2),'ships/land-'+s.id+'.webp')
   // The parts of the register and the words on the look of tanks, guns and units, as landLook() there has them.
   const shares=source.match(/^const parts=(\{ships:.*\})$/m),sure=source.match(/^  const landLook=\(\{k,land:d\}\)=>(.*)$/m)
-  if(!shares||!sure)throw Error('Parts of the register not found as expected')
-  const sections=Function('kinds','return '+shares[1])(kinds),seen=['en','de'].map(l=>Function('s','t','const {k,land:d}=s;return '+sure[1]).bind(null)).map((f,i)=>s=>f(s,(en,de)=>i?de:en))
+  const rolling=[...source.matchAll(/^parts\.(cars|trains)=(.*)$/gm)]
+  if(!shares||!sure||rolling.length!==2)throw Error('Parts of the register not found as expected')
+  const sections={...Function('kinds','return '+shares[1])(kinds),...Object.fromEntries(rolling.map(([,id,list])=>[id,Function('return '+list)()]))},seen=['en','de'].map(l=>Function('s','t','const {k,land:d}=s;return '+sure[1]).bind(null)).map((f,i)=>s=>f(s,(en,de)=>i?de:en))
   // Models of the same time stand together, those of the same country first.
   const partOf=s=>Object.keys(sections).find(id=>sections[id][1].includes(s.k)),near=s=>others.filter(o=>o!==s&&o.a[0]===s.a[0]&&partOf(o)===partOf(s)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
-  const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
+  const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels,cars:carModels,trains:trainModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
   // What is heard of each, once for all that sound alike, for src/tv/motors.js.
   const drives=[],driven=new Map,driveAt=(s,d)=>{
     const m=driveOf(s,d)
@@ -323,16 +329,16 @@ let shipNames
     return driven.get(order)
   }
   const soldiers=others.map(s=>{
-    const d=s.land,facts=[0,1].map(de=>(d.air?airFacts:landFacts)(d,(en,german)=>de?german:en,n=>number(n,de)))
+    const d=s.land,facts=[0,1].map(de=>(d.car?carFacts:d.rail?trainFacts:d.air?airFacts:landFacts)(d,(en,german)=>de?german:en,n=>number(n,de)))
     return {id:s.id,name:s.n,country:s.c,kind:s.k,from:s.y,to:s.z,model:'land-'+s.id,land:true,drive:driveAt(s),group:grouped.get(s.id),type:typed(s.type,s),story:d.text,facts:facts[0].map(([name,text],i)=>({name:[name,facts[1][i][0]],text:[text,facts[1][i][1]]})),doubts:seen.map(f=>f(s)),themes:s.a,length:s.l,near:near(s),
       happened:d.events?.map(e=>{const [year,...name]=e.split(' '),event=known.get(year+name.join(' '));if(!event||!d.german[e])throw Error('Unknown event of '+s.id+': '+e);return {event,year:+year,name:[name.join(' '),d.german[e]]}}),
-      battles:d.battles?.map(id=>({id})),sources:d.sources.map(([name])=>Array.isArray(name)?name[0]:name)}
+      battles:d.battles?.map(id=>({id})),// The app works out the sound of every car, so it names no recordings.
+      sources:d.sources.map(([name])=>Array.isArray(name)?name[0]:name).filter(name=>!name.startsWith('Sound: '))}
   })
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
     parts:Object.entries(sections).map(([id,[name,kinds]])=>({id,name,kinds})),
-    // Apple TV has no trains and no cars.
-    kinds:Object.entries(kinds).filter(([id])=>!/train$|^car$/.test(id)).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
     countries:Object.entries(countries).map(([id,name])=>({id,name})),
     // The heaviest band of each scale stands first.
     bands:Object.fromEntries(Object.entries(gunBands).map(([id,list])=>[id,list.map(([,name])=>name)])),
@@ -447,6 +453,18 @@ await save('rulers',Object.fromEntries(Object.entries(await load('public/genealo
 })))
 await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
   items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
+// The machines that can be used, in the order of their years. TV/TableTV.swift opens them.
+{
+  await mkdir(out+'/inventions/models',{recursive:true})
+  const made=Object.entries(models).filter(([,model])=>model.own&&model.used).map(([title,{own}])=>{
+    const cut=title.indexOf(' '),event=known.get(title.slice(0,cut)+title.slice(cut+1)),row=rows[event-1]
+    if(!event)throw Error('No event for the model of '+title)
+    return {kind:'invention',id:own,halls:['inventions'],event,year:row[0],name:[row[9],row[10]],place:[row[7],row[8]],note:looks[own]}
+  }).sort((a,b)=>a.year-b.year)
+  console.log(made.slice(0,2))
+  for(const {id} of made)await copy('inventions/models/'+id+'.webp')
+  await save('inventions/models',made.map(({year,place,...rest})=>{const when=year<0?[-year+' BCE',-year+' v. Chr.']:year<1000?[year+' CE',year+' n. Chr.']:[String(year),String(year)];return {...rest,ask:place.map((p,i)=>when[i]+', '+p),entries:[],when,picture:'inventions/models/'+rest.id+'.webp',sound:true}}))
+}
 // How each invention works and, for major ones, what followed, by the number of the event.
 {
   const {texts,inventions}=await load('public/inventions/details.json')

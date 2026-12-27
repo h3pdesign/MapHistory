@@ -7,7 +7,8 @@
   python3 scripts/moon.py sharp [ids]         sharp ground around the landers without people, loaded from the archive; needs rasterio, scipy, pillow
   python3 scripts/moon.py clouds              the clouds of the Earth from NOAA; needs rasterio, scipy and pillow
   python3 scripts/moon.py earth               the picture of the Earth from public/earth; needs numpy and pillow
-  python3 scripts/moon.py starts [names]      the ground around the launch sites from Sentinel-2; needs rasterio and pillow
+  python3 scripts/moon.py lights <file>       the towns by night from measured brightness (file: see lights()); needs rasterio and pillow
+                                              (the ground around the launch sites: scripts/launchground.py)
   python3 scripts/moon.py photos              the photographs from images.nasa.gov
 """
 import json,math,re,sys
@@ -342,49 +343,6 @@ def sharp(missions,only):
     with ThreadPoolExecutor(2) as pool:
         for line in pool.map(one,[m for m in missions if m['id'] in ALONE and (not only or m['id'] in only)]): print(line,flush=True)
 
-# Clear views of the launch sites: Sentinel-2 pictures of one day each, 10 m a pixel
-SCENES={
-    'cape':['S2B_17RNM_20240414_0_L2A'],
-    'sriharikota':['S2B_44PMA_20230306_0_L2A','S2B_44PMV_20230306_0_L2A','S2B_44PLA_20230306_0_L2A','S2B_44PLV_20230306_0_L2A'],
-    'tanegashima':['S2B_52RFU_20240316_0_L2A','S2B_52RGU_20240316_0_L2A'],
-    'tyuratam':['S2A_41TNL_20230927_0_L2A','S2A_41TNM_20230927_0_L2A','S2A_41TML_20230927_0_L2A','S2A_41TMM_20230927_0_L2A'],
-    'vostochny':['S2A_52UDC_20240820_0_L2A'],
-    'wenchang':['S2A_49QDB_20240401_1_L2A','S2A_49QEB_20240401_0_L2A'],
-    'xichang':['S2B_48RTS_20240218_0_L2A','S2B_48RTR_20240218_0_L2A','S2B_47RQM_20240218_0_L2A','S2B_47RQL_20240218_0_L2A'],
-}
-def starts(pads):
-    """The ground around the launch sites: 60 km across once for each region, and 8 km around each pad."""
-    import numpy as np,rasterio
-    from concurrent.futures import ThreadPoolExecutor
-    from PIL import Image
-    from rasterio.vrt import WarpedVRT
-    from rasterio.transform import from_bounds
-    from scipy.ndimage import distance_transform_edt
-    from scipy.ndimage import distance_transform_edt
-    from scipy.ndimage import distance_transform_edt
-    (OUT/'starts').mkdir(exist_ok=True)
-    def ground(job):
-        name,scenes,(lon,lat),half,size=job; whole=np.zeros((3,size,size),'uint8')
-        with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'):
-            for scene in SCENES[scenes]:
-                _,square,day,*_=scene.split('_')
-                with rasterio.open(f'/vsicurl/https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/{int(square[:-3])}/{square[-3]}/{square[-2:]}/{day[:4]}/{int(day[4:6])}/{scene}/TCI.tif') as f, \
-                     WarpedVRT(f,crs=f'+proj=aeqd +lat_0={lat} +lon_0={lon} +R=6371000 +units=m',transform=from_bounds(-half,-half,half,half,size,size),width=size,height=size,resampling=rasterio.enums.Resampling.average if half>9000 else rasterio.enums.Resampling.cubic,nodata=0) as v:
-                    part=v.read(); empty=whole.max(0)<3; whole[:,empty]=part[:,empty]
-        p=whole.astype('float32'); seen=p.max(0)>2
-        print(name,'without picture',round(float((~seen).mean()),3))
-        grey=p.mean(0); gain=min(1.3,175/np.percentile(grey,97)); p=255*np.clip(p*gain/255,0,1)**.92
-        picture=Image.fromarray(p.astype('uint8').transpose(1,2,0))
-        # Where the satellite saw nothing, the picture fades into the map below.
-        if not seen.all(): picture.putalpha(Image.fromarray((255*np.clip(distance_transform_edt(seen)/70,0,1)).astype('uint8')))
-        picture.save(OUT/f'starts/{name}.webp',quality=66 if half<9000 else 60,method=6)
-    region=lambda id:id if id in SCENES else 'tyuratam' if id=='proton' else 'cape'
-    jobs=[(k+'-wide',k,[-80.575,28.53] if k=='cape' else pads[k]['at'],30000,1024) for k in SCENES]+[(k,region(k),p['at'],4000,900) for k,p in pads.items()]
-    jobs=[j for j in jobs if not sys.argv[2:] or j[0] in sys.argv[2:]]
-    jobs=[j for j in jobs if not sys.argv[2:] or j[0] in sys.argv[2:]]
-    jobs=[j for j in jobs if not sys.argv[2:] or j[0] in sys.argv[2:]]
-    with ThreadPoolExecutor(4) as pool: list(pool.map(ground,jobs))
-
 def earth():
     """A small picture of the Earth from the globe of the other sections."""
     import numpy as np
@@ -405,16 +363,29 @@ def clouds():
     with tempfile.TemporaryDirectory() as folder:
         file=Path(folder)/'clouds.nc'; urllib.request.urlretrieve('https://noaa-gmgsi-pds.s3.amazonaws.com/GMGSI_LW/2024/07/16/14/GLOBCOMPLIR_nc.2024071614',file)
         with rasterio.open(f'netcdf:{file}:data') as f: v=f.read(1).astype('float32')[::-1]
-    W,H=2048,1024; lat=90-(np.arange(H)+.5)*180/H; v=np.clip(np.nan_to_num(v),0,255)
+    W,H=4096,2048; lat=90-(np.arange(H)+.5)*180/H; v=np.clip(np.nan_to_num(v),0,255)
     # The rows are as far apart as on Mercator's map, up to 72.7 degrees.
     m=lambda a:np.arcsinh(np.tan(np.radians(a))); high=v.shape[0]; row=(1-m(lat)/m(72.72))/2*(high-1)
     v=zoom(v,(1,W/v.shape[1]),order=1); j=np.clip(row,0,high-1.001); i=j.astype(int); v=v[i]*(1-(j-i))[:,None]+v[i+1]*(j-i)[:,None]
     # What is brighter than the clear ground around it
-    small=v[::8,::8]; clear=gaussian_filter(minimum_filter(small,(9,25),mode=('nearest','wrap')),(6,14),mode=('nearest','wrap'))
-    v=np.clip((v-zoom(clear,8,order=1)-34)/88,0,1); v=v*v*(3-2*v)*np.clip((66-np.abs(lat))/9,0,1)[:,None]
+    small=v[::16,::16]; clear=gaussian_filter(minimum_filter(small,(9,25),mode=('nearest','wrap')),(6,14),mode=('nearest','wrap'))
+    v=np.clip((v-zoom(clear,16,order=1)-34)/88,0,1); v=v*v*(3-2*v)*np.clip((66-np.abs(lat))/9,0,1)[:,None]
     # The seam lies in the middle of the Pacific.
-    edge=np.minimum(np.arange(W),W-1-np.arange(W)); k=np.clip(edge/60,0,1); v=v*k
-    Image.fromarray((255*v).astype('uint8')).save(OUT/'clouds.webp',quality=52,method=6)
+    edge=np.minimum(np.arange(W),W-1-np.arange(W)); k=np.clip(edge/120,0,1); v=v*k
+    Image.fromarray((255*v).astype('uint8')).save(OUT/'clouds.webp',quality=46,method=6)
+
+def lights():
+    """Where towns shine by night: brightness measured by the VIIRS instruments in 2022, 500 m a point, https://doi.org/10.5281/zenodo.17294744"""
+    import numpy as np,rasterio
+    from PIL import Image
+    from rasterio.enums import Resampling
+    from rasterio.transform import from_bounds
+    from rasterio.vrt import WarpedVRT
+    with rasterio.open(sys.argv[2]) as f,WarpedVRT(f,crs='EPSG:4326',transform=from_bounds(-180,-90,180,90,4096,2048),width=4096,height=2048,resampling=Resampling.average) as whole:
+        v=whole.read(1,masked=True).filled(0) # nanowatts per square centimetre and steradian
+    # Villages and the hearts of great cities lie a hundredfold apart; the eye sees steps, not sums.
+    v=np.clip(np.log1p(np.clip(v-.4,0,None)/2)/np.log1p(80/2),0,1)**1.15
+    Image.fromarray((255*v).astype('uint8')).save(OUT/'lights.webp',quality=50,method=6)
 
 def photos(missions):
     import io,urllib.parse,urllib.request
@@ -437,7 +408,7 @@ if __name__=='__main__':
     if step=='sharp': sharp(missions,sys.argv[2:])
     if step=='earth': earth()
     if step=='clouds': clouds()
-    if step=='starts': starts(pads)
+    if step=='lights': lights()
     if step=='photos': photos(missions)
     events(pads,missions); ways(missions)
     for m in missions:

@@ -24,6 +24,19 @@ struct StandParts: @unchecked Sendable {
         let props:[Prop]?
         let parked:Bool?
         struct Prop:Decodable {let at,way:[Double];let from,count:Int}
+        /// Of a car or a train: what stands still, the panes, and the wheels and rods with their places on the way of one round.
+        let fixed:[Part]?
+        let glass:Part?
+        let moves:[Move]?
+        /// How fast she rolls, in metres a second.
+        let pace:Double?
+        /// The parts of an invention in the order in which they are drawn: solid, shining, glass and halos.
+        let items:[Item]?
+        /// From where it is seen first: angle, height and size.
+        let look:[Double]?
+        struct Part:Decodable {let from,count:Int}
+        struct Item:Decodable {let from,count,rank:Int;let picture:String?}
+        struct Move:Decodable {let from,count:Int;let round:Double;let places:[Double]}
     }
     var meshes:[String:Mesh]=[:]
     var pictures:[String:CGImage]=[:]
@@ -76,17 +89,34 @@ struct StandParts: @unchecked Sendable {
     /// Lets the propellers run fast while the engine is heard.
     @ObservationIgnored var driven=false
     @ObservationIgnored private var spin=0.0
+    /// Where the parts of an invention are now, and its sheets that were painted anew.
+    @ObservationIgnored private(set) var live:[Float]=[]
+    @ObservationIgnored var fresh:[String:CGImage]=[:]
+    @ObservationIgnored var moved=false
+    @ObservationIgnored private var first=(angle:28.0,height:13.0,zoom:0.9)
     @ObservationIgnored private var turned=0.0
+    @ObservationIgnored private var gone=0.0
     /// What is drawn in places of its own: the parts that fire, and the propellers.
     var ranges:[StandGuns.Range] {
+        if let f=parts?.facts,let fixed=f.fixed {
+            let rest=matrix_identity_float4x4
+            return fixed.map { StandGuns.Range(from:$0.from,count:$0.count,place:rest) }+(f.props ?? []).map(placed)+(f.moves ?? []).map(placed)
+        }
         let armed=guns?.ranges ?? []
         guard let props=parts?.facts?.props,let first=props.map(\.from).min() else {return armed}
-        return (armed.isEmpty ? [StandGuns.Range(from:0,count:first,place:matrix_identity_float4x4)]:armed)+props.map { p in
-            let at=SIMD3(p.at[0],p.at[1],p.at[2]),turn=simd_double4x4(simd_quatd(angle:turned,axis:simd_normalize(SIMD3(p.way[0],p.way[1],p.way[2]))))
-            var there=matrix_identity_double4x4,back=there
-            there.columns.3=SIMD4(at,1);back.columns.3=SIMD4(-at,1)
-            return StandGuns.Range(from:p.from,count:p.count,place:View3D.single(there*turn*back))
-        }
+        return (armed.isEmpty ? [StandGuns.Range(from:0,count:first,place:matrix_identity_float4x4)]:armed)+props.map(placed)
+    }
+    private func placed(_ p:StandParts.Facts.Prop)->StandGuns.Range {
+        let at=SIMD3(p.at[0],p.at[1],p.at[2]),turn=simd_double4x4(simd_quatd(angle:turned,axis:simd_normalize(SIMD3(p.way[0],p.way[1],p.way[2]))))
+        var there=matrix_identity_double4x4,back=there
+        there.columns.3=SIMD4(at,1);back.columns.3=SIMD4(-at,1)
+        return StandGuns.Range(from:p.from,count:p.count,place:View3D.single(there*turn*back))
+    }
+    /// Between two of the places that src/tv/stand.js worked out.
+    private func placed(_ m:StandParts.Facts.Move)->StandGuns.Range {
+        let n=m.places.count/6,at=(gone/m.round-(gone/m.round).rounded(.down))*Double(n),i=min(n-1,Int(at)),k=at-Double(i),j=(i+1)%n
+        let v=(0..<6).map { Float(m.places[i*6+$0]*(1-k)+m.places[j*6+$0]*k) }
+        return StandGuns.Range(from:m.from,count:m.count,place:simd_float4x4(columns:(SIMD4(v[0],v[1],0,0),SIMD4(v[2],v[3],0,0),SIMD4(0,0,1,0),SIMD4(v[4],v[5],0,1))))
     }
 
     convenience init?(_ model:String) {
@@ -97,6 +127,22 @@ struct StandParts: @unchecked Sendable {
     convenience init?(airship:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,airship:airship))}
     convenience init?(land:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,land:land))}
     convenience init?(early:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,early:early))}
+    /// An invention of src/tv/invention.js, whose parts come later.
+    static func invention()->ShipStand? {ShipStand(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil))}
+    /// What is new of an invention. The first time all of it comes.
+    func take(_ new:StandParts) {
+        for (name,image) in new.pictures {fresh[name]=image}
+        if let data=new.meshes["live"]?.points {
+            live=data.withUnsafeBytes { Array($0.bindMemory(to:Float.self)) }
+            moved=true
+        }
+        guard let f=new.facts else {return}
+        if let look=f.look,look.count==3 {
+            first=(look[0],look[1],min(1,0.94*look[2]))
+            want=first;(angle,height,zoom)=first
+        }
+        set(up:new,f)
+    }
     private init?(_ spec:Spec) {
         self.spec=spec
         // Late morning with few clouds, as the register of the website has it.
@@ -122,6 +168,9 @@ struct StandParts: @unchecked Sendable {
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
+        set(up:made,f,year)
+    }
+    private func set(up made:StandParts,_ f:StandParts.Facts,_ year:Int?=nil) {
         let air=f.air==true,tall=f.box[4],middle=SIMD3(f.mid,air ? 0:tall*0.42,0)
         let reach=(air ? f.length*0.62:simd_length(SIMD3(f.land==true ? max(f.long,f.box[3]-f.box[0])/2:f.long/2,tall*0.55,f.land==true ? max(f.wide,f.box[5]-f.box[2])/2:f.wide/2)))*1.04
         let sun=SIMD3(Double(light.sun.x),Double(light.sun.y),Double(light.sun.z)),cast=View3D.flat(reach,1,reach*4)*View3D.look(middle+sun*reach*2,middle)
@@ -147,7 +196,7 @@ struct StandParts: @unchecked Sendable {
     }
     func zoom(by k:Double) {turning=false;want.zoom=min(6,max(0.6,want.zoom*k))}
     func reset() {
-        want=(angle+remainder(28-angle,360),13,0.9)
+        want=(angle+remainder(first.angle-angle,360),first.height,first.zoom)
         turning = !UIAccessibility.isReduceMotionEnabled
     }
     #if DEBUG
@@ -181,6 +230,7 @@ struct StandParts: @unchecked Sendable {
         if f.props != nil,!still {
             let past=min(0.05,dt),parked=f.parked==true
             spin+=((driven ? 1:0)-spin)*min(1,past*0.9)
+            gone+=past*spin*(f.pace ?? 0)
             turned=(turned+past*((parked ? 0:1.4)+(parked ? 9:22)*spin)).truncatingRemainder(dividingBy:2*Double.pi)
         }
         let k=still ? 1:1-exp(-dt*6)
@@ -195,7 +245,7 @@ struct StandParts: @unchecked Sendable {
     }
     /// The distance from which the whole model fits into the picture, as she stands at first.
     private func distance(_ f:StandParts.Facts,_ middle:SIMD3<Double>,_ aspect:Double,_ tall:Double)->Double {
-        let a=28*Double.pi/180,e=13*Double.pi/180,towards=SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e)),right=SIMD3(cos(a),0,-sin(a)),above=simd_cross(towards,right)
+        let a=28*Double.pi/180,e=first.height*Double.pi/180,towards=SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e)),right=SIMD3(cos(a),0,-sin(a)),above=simd_cross(towards,right)
         let low = -f.sea-f.high,top=f.box[4],rig=f.beam*1.25,l=f.length,edge=f.lip*2.6
         func far(_ corners:[SIMD3<Double>])->Double {
             corners.reduce(l*0.4) { far,p in

@@ -88,7 +88,7 @@ K j 1798-1834 | After Malta to Rome | Nach dem Verlust Maltas nach Rom | 1798 �
 
 = teutonic | 1190-1809 | 20,44,6 | 1190–1809 Seats of the Teutonic Order | 1190–1809 Sitze des Deutschen Ordens
 K s 1291 | From Acre to Venice | Von Akkon nach Venedig | 1291 | 1291 | Acre 35.06,32.92; Venice 12.36,45.42
-K j 1309 | From Venice to Marienburg | Von Venedig nach Marienburg | 1309 | 1309 | Venice 12.335,45.437; Vienna 16.373,48.208; Wrocław 17.033,51.11; Toruń 18.605,53.011; Marienburg 19.028,54.04
+K j 1309 | From Venice to Marienburg | Von Venedig nach Marienburg | 1309 | 1309 | Venice 12.335,45.437; Vienna 16.373,48.208; Breslau 17.033,51.11; Thorn 18.605,53.011; Marienburg 19.028,54.04
 K r 1457 | The seat moves to Königsberg | Der Sitz kommt nach Königsberg | 1457 | 1457 | Marienburg 19.028,54.04; Elbing 19.404,54.156; Königsberg 20.51,54.71
 K r 1525-1527 | The order goes on at Mergentheim | Der Orden besteht in Mergentheim weiter | 1525 – 1527 | 1525 – 1527 | Königsberg 20.51,54.71; Berlin 13.405,52.52; Erfurt 11.03,50.978; Mergentheim 9.77,49.49
 K r 1809 | From Mergentheim to Vienna | Von Mergentheim nach Wien | 1809 | 1809 | Mergentheim 9.77,49.49; Regensburg 12.1,49.018; Vienna 16.373,48.208

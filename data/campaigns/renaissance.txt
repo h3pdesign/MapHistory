@@ -31,9 +31,9 @@ S j 1506-1509 | Italy | Italien | 1506–1509 | 1506–1509 | Paris 2.347,48.859
 S j 1514-1521 | Basel and Louvain | Basel und Löwen | 1514–1521 | 1514–1521 | London -0.092,51.513; Calais 1.853,50.951; Louvain 4.701,50.879; Strasbourg 7.751,48.582; Basel 7.592,47.557
 S j 1529-1535 | Freiburg and back | Freiburg und zurück | 1529–1535 | 1529–1535 | Basel 7.592,47.557; Freiburg 7.852,47.996; Basel 7.592,47.557
 = copernicus | 1491-1503 | 15.5,48,10 | Copernicus the student | Kopernikus als Student
-S j 1491-1495 | Kraków | Krakau | 1491–1495 | 1491–1495 | Toruń 18.605,53.011; Kraków 19.938,50.062
-S j 1496-1500 | Bologna and Rome | Bologna und Rom | 1496–1500 | 1496–1500 | Toruń 18.605,53.011; Wrocław 17.034,51.110; Nuremberg 11.077,49.454; Innsbruck 11.394,47.268; Bologna 11.343,44.494; Rome 12.480,41.897
-S j 1501-1503 | Padua and Ferrara | Padua und Ferrara | 1501–1503 | 1501–1503 | Frombork 19.682,54.357; Wrocław 17.034,51.110; Vienna 16.373,48.209; Padua 11.877,45.407; Ferrara 11.620,44.837
+S j 1491-1495 | Kraków | Krakau | 1491–1495 | 1491–1495 | Thorn 18.605,53.011; Kraków 19.938,50.062
+S j 1496-1500 | Bologna and Rome | Bologna und Rom | 1496–1500 | 1496–1500 | Thorn 18.605,53.011; Breslau 17.034,51.110; Nuremberg 11.077,49.454; Innsbruck 11.394,47.268; Bologna 11.343,44.494; Rome 12.480,41.897
+S j 1501-1503 | Padua and Ferrara | Padua und Ferrara | 1501–1503 | 1501–1503 | Frauenburg 19.682,54.357; Breslau 17.034,51.110; Vienna 16.373,48.209; Padua 11.877,45.407; Ferrara 11.620,44.837
 = elgreco | 1567-1577 | 10.5,40,8 | El Greco | El Greco
 A s 1567-1577 | El Greco | El Greco | 1567–1577 | 1567–1577 | Candia 25.134,35.340; 22.7,36.0; 20.3,37.9; 18.6,41.2; 15.0,43.7; Venice 12.338,45.434
 A j 1570-1577 | Rome and Toledo | Rom und Toledo | 1570–1577 | 1570–1577 | Venice 12.338,45.434; Parma 10.328,44.801; Rome 12.480,41.897; Genoa 8.934,44.408; Barcelona 2.176,41.384; Madrid -3.704,40.415; Toledo -4.024,39.857

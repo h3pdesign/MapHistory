@@ -1,0 +1,38 @@
+# Museum of biology
+
+`#biology` has wings for famous animals, the human body and the beginning of life. `src/biology.js` is the page, `src/biology/` holds the rest.
+
+## Famous animals
+
+- `src/biology/animals.js`: 53 animals in seven halls, one row each, with story, size, source and the event on the map. The main facts were compared with the linked source on 27 December 2026. Sizes of living species are the usual ranges.
+- `src/biology/creature.js` builds an animal from a few points: chains of round bodies melt into one skin that bends with bones inside. `beasts.js` and `wild.js` hold the plans, `models.js` says which animal uses which. Nothing is downloaded for a model.
+- A new animal needs a row in `animals.js`, a line in `models.js` and its picture: `node scripts/biology_stills.mjs ID`.
+- What is approximate: coat, colour and build of each single animal, all colours of dinosaurs except the black feathers of Archaeopteryx, and faces. The models are not scans.
+
+## Human body
+
+- Shapes: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan (https://doi.org/10.18908/lsdba.nbdc00837-000). They were measured from MRI scans of an adult man. The files in `public/biology/body` are simplified from them and stay under the same licence. The page names it.
+- `scripts/anatomy.mjs` sorts the shapes into the 100 parts of `src/biology/anatomy.js`, simplifies and packs them (1.1 MB in six layers, each loaded when it is shown). `scripts/anatomy_skin.py` closes the skin to a plain surface, like that of a mannequin.
+- Not in the model: the sexual organs, hair, small vessels, nerves of the limbs and lymph nodes.
+- Heartbeat (70 a minute) and breath (14 a minute) are shown a little larger than life.
+
+## Exhibits to touch
+
+`src/biology/touchList.js` lists them, `touch.js` draws the eight of the body and `beginning.js` the three on the beginning of life, on the stage that the museum of science uses (`src/exhibits/stage.js`). A new one needs a line in the list and a function of the same name.
+
+They explain and do not measure. Numbers come from:
+
+- Heart: 70 ml and 75 beats at rest, 130 ml and 150 beats in exercise ([Human Physiology, Indiana University](https://iu.pressbooks.pub/humanphys/chapter/cardiac-output/)).
+- Ear: low tones at the tip, high ones at the entrance ([the same book](https://iu.pressbooks.pub/humanphys/chapter/hearing/)). The place of each tone follows Greenwood's formula.
+- Kidney: about 150 quarts filtered and 1 to 2 quarts of urine a day ([NIDDK](https://www.niddk.nih.gov/health-information/kidney-disease/kidneys-how-they-work)). The least and the greatest amount on the knob are general knowledge.
+- Digestion: hours in the small and large intestine from [measurements with a capsule](https://pmc.ncbi.nlm.nih.gov/articles/PMC3270312).
+- From general knowledge, not compared with a source: litres of air in the lungs, width of the pupil, time of the knee jerk.
+
+## Beginning of life
+
+`src/biology/lifeWing.js`. Written like a biology book for schools. Rule: sexual intercourse is explained in words only, with no picture, model or animation of it. The organs are plain, numbered drawings.
+
+- Organs, cycle, sperm, fertilisation and birth: OpenStax, Anatomy and Physiology 2e, [27.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system), [27.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system), [28.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/28-1-fertilization), [28.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth).
+- Lengths, weights and steps by week: [Cleveland Clinic](https://my.clevelandclinic.org/health/articles/fetal-development-stages-of-growth), turned from inches and pounds and rounded. Weeks count from the last period.
+- Contraception: [NHS](https://www.nhs.uk/contraception/choosing-contraception/how-well-it-works-at-preventing-pregnancy/), typical and perfect use.
+- From general knowledge: the days of the first divisions, the curves of the hormones (their order and shape only), sex chromosomes.

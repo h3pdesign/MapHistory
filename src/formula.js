@@ -56,4 +56,4 @@ export function formula(source,comma=false){
   return math
 }
 /** Words with raised figures such as 10⁻¹⁹ as real superscripts, since the typeface lacks some of the signs. Gives nodes to append. */
-export const raised=text=>text.split(/([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|[⁴⁵⁶⁷⁸⁹])/).map((part,i)=>i%2?Object.assign(document.createElement('sup'),{textContent:part.replace(/./g,d=>'−0123456789'['⁻⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d)])}):part)
+export const raised=text=>String(text).split(/([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]{2,}|[⁴⁵⁶⁷⁸⁹])/).map((part,i)=>i%2?Object.assign(document.createElement('sup'),{textContent:part.replace(/./g,d=>'−0123456789'['⁻⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d)])}):part)

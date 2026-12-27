@@ -18,25 +18,30 @@ export function firstFrom(rows,year){
 // closer than the given angle. The result depends only on the zoom step and
 // not on the view, which keeps markers still while the globe turns.
 export function cluster(ranked,angle){
-  const size=2*Math.sin(Math.min(angle,Math.PI)/2),cells=new Map(),groups=[]
+  const size=2*Math.sin(Math.min(angle,Math.PI)/2),groups=[]
+  // Each cell leads to its last group and each group to the one before, or -1. Numbers in arrays are several times
+  // faster than a Map, which counts with every new zoom step.
+  const mask=2**Math.ceil(Math.log2(2*ranked.length+2))-1,last=new Int32Array(mask+1).fill(-1),before=new Int32Array(ranked.length)
   // Cells that share a number only add candidates, because the distance decides.
-  const cell=(i,j,k)=>Math.imul(i,73856093)^Math.imul(j,19349663)^Math.imul(k,83492791)
+  const cell=(i,j,k)=>{
+    const n=Math.imul(i,73856093)^Math.imul(j,19349663)^Math.imul(k,83492791)
+    return (n^n>>>15)&mask
+  }
   for(const row of ranked){
     const [x,y,z]=row.v??=vector(row)
     const i=Math.floor((x+1)/size),j=Math.floor((y+1)/size),k=Math.floor((z+1)/size)
-    let best,near=size*size
+    let best=-1,near=size*size
     for(let a=i-1;a<=i+1;a++)for(let b=j-1;b<=j+1;b++)for(let d=k-1;d<=k+1;d++){
-      const found=cells.get(cell(a,b,d))
-      if(found)for(const group of found){
-        const v=group.v,gap=(v[0]-x)**2+(v[1]-y)**2+(v[2]-z)**2
-        if(gap<near){near=gap;best=group}
+      for(let n=last[cell(a,b,d)];n>=0;n=before[n]){
+        const v=groups[n].v,gap=(v[0]-x)**2+(v[1]-y)**2+(v[2]-z)**2
+        if(gap<near){near=gap;best=n}
       }
     }
-    if(best){best.items.push(row);continue}
-    const group={v:row.v,point:[row[5],row[6]],items:[row]},key=cell(i,j,k)
-    if(cells.has(key))cells.get(key).push(group)
-    else cells.set(key,[group])
-    groups.push(group)
+    if(best>=0){groups[best].items.push(row);continue}
+    const key=cell(i,j,k)
+    before[groups.length]=last[key]
+    last[key]=groups.length
+    groups.push({v:row.v,point:[row[5],row[6]],items:[row]})
   }
   return groups
 }
@@ -51,6 +56,26 @@ export function mix(items){
   for(const row of items)counts.set(row[3],(counts.get(row[3])||0)+1)
   let at=0
   return [...counts].sort((a,b)=>b[1]-a[1]).map(([id,n])=>[id,at/items.length,(at+=n)/items.length])
+}
+
+// What a search shows beside the event it found: the events closest to it in place and time, a few from each place.
+// A century counts as much as 2.5 degrees. near is the farthest distance in degrees.
+export function surroundings(all,row,count=12,near=15){
+  const [x,y,z]=row.v??=vector(row),found=[],places=new Map()
+  for(const other of all){
+    if(other===row)continue
+    const v=other.v??=vector(other),gap=2*Math.asin(Math.min(1,Math.hypot(v[0]-x,v[1]-y,v[2]-z)/2))/rad
+    if(gap<=near)found.push([gap+Math.abs(other[0]-row[0])/40,other])
+  }
+  const kept=[row]
+  for(const [,other] of found.sort((a,b)=>a[0]-b[0])){
+    const place=other[5]+','+other[6],n=places.get(place)||0
+    if(n>2)continue
+    places.set(place,n+1)
+    kept.push(other)
+    if(kept.length>count)break
+  }
+  return kept
 }
 
 // Middle of a group on the sphere and the angle from there to its farthest event.
@@ -109,4 +134,26 @@ export function chapterAt(chapters,[lo,hi]){
     if(shared>=most&&(!best||shared>most)){best=chapter;most=shared}
   }
   return best
+}
+
+// Divides a long list of events, sorted by year, at round years into parts of a readable length. A short one stays whole.
+export function periods(rows,few=60){
+  if(rows.length<=few)return null
+  const most=Math.max(few/2,Math.min(400,rows.length/12)),parts=[]
+  const divide=(rows,[step,...finer])=>{
+    if(rows.length<=most||!step)return parts.push(rows)
+    for(let i=0;i<rows.length;){
+      const from=i,part=Math.floor(rows[i][0]/step)
+      while(i<rows.length&&Math.floor(rows[i][0]/step)===part)i++
+      divide(rows.slice(from,i),finer)
+    }
+  }
+  divide(rows,[1000,500,100,50,10,5,1])
+  // Neighbours with few events share a part.
+  return parts.reduce((all,part)=>{
+    const last=all.at(-1)
+    if(last&&last.length+part.length<=most)all[all.length-1]=[...last,...part]
+    else all.push(part)
+    return all
+  },[])
 }

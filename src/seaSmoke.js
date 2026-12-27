@@ -2,8 +2,9 @@ import * as T from 'three'
 import {common} from './seaLight.js'
 
 // Smoke, flashes, splashes and fire. A puff is written once when it starts; the shader moves and ages it.
+// Steam moves on sideways as it began, with the wind that the model feels. What follows its point is soot, .45 for smoke that is all black.
 // What follows the point of a kind is its glow: puff.dark+glow(.3) is smoke that a fire lights from below while it is young.
-export const puff={smoke:0,flash:1,splash:2,fire:3,dark:4,ember:5,dust:6}
+export const puff={smoke:0,flash:1,splash:2,fire:3,dark:4,ember:5,dust:6,steam:7}
 
 export const glow=k=>Math.min(.45,k)
 /** Splinters and torn canvas fly like embers, but do not shine. */
@@ -34,6 +35,7 @@ void main(){
   bool falls=vKind==2||vKind==5;
   vec3 p=iFrom.xyz+(falls?iMove.xyz*s-vec3(0.,4.9*s*s,0.):iMove.xyz*(1.-exp(-1.9*s))/1.9);
   float drift=falls||vKind==1?.0:1.;
+  if(vKind==7){drift=0.;p.xz=iFrom.xz+iMove.xz*s;p.y+=s*iForm.z*.16;}
   p.xz+=uWind*s*(1.5+.7*fract(vSeed*7.3))*drift;
   if(vKind==0)p.y+=s*.16;
   if(vKind==4)p.y+=s*2.6;
@@ -85,11 +87,12 @@ void main(){
     vec2 e=vec2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
     vec3 sun=normalize((viewMatrix*vec4(uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(vec3(e,.75)),sun);
-    c=(vKind==4?vec3(.07,.06,.055):vKind==6?vec3(.5,.41,.29):vKind==2?vec3(.85):vec3(.6,.585,.55))*(uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,smoothstep(.25,.75,n.z*.6+m.z*.4))+uZenith*.35+uHorizon*.42);
+    c=(vKind==7?mix(vec3(.93,.94,.95),vec3(.085,.08,.075),clamp(vGlow/.45,0.,1.)):vKind==4?vec3(.07,.06,.055):vKind==6?vec3(.5,.41,.29):vKind==2?vec3(.85):vec3(.6,.585,.55))*(uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,smoothstep(.25,.75,n.z*.6+m.z*.4))+uZenith*.35+uHorizon*.42);
     // The light of a fire reaches the foot of a cloud, not its top.
     float lift=max(vWorld.y,0.)/(uFlashAt.z*.4+4.);c+=flashAt(vWorld)*vec3(1.,.42,.12)*.6/(1.+lift*lift);
-    if(vGlow>.02)c=mix(c,vec3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*smoothstep(.35,.7,m.z*.6+n.z*.4),0.,1.));
+    if(vGlow>.02&&vKind!=7)c=mix(c,vec3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*smoothstep(.35,.7,m.z*.6+n.z*.4),0.,1.));
     a=body*(vKind==2?smoothstep(1.,.5,vAge)*.8:smoothstep(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:vKind==6?.42:${solid?'.95':'.8'}))*vFade;
+    if(vKind==7){c*=mix(.5,1.,smoothstep(.25,.95,lit));a=min(1.,a*1.45)*(1.-vAge*.35);}
     c=inHaze(c,vWorld);
   }
   gl_FragColor=vec4(c,1.);

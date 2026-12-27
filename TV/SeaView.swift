@@ -28,6 +28,8 @@ final class SeaCanvas: MTKView {
         var meshes:[String:Mesh]=[:],pictures:[String:MTLTexture]=[:]
         var rope:MTLBuffer?
         var ropes=0,shaded=false
+        /// The parts of an invention that can be used, see src/tv/invention.js.
+        var loose:MTLBuffer?
         var plate:[Float]=[],table:[Float]=[]
     }
     private var booth:Booth?
@@ -180,7 +182,7 @@ final class SeaCanvas: MTKView {
         return ready
     }
     private func pipeline(_ name:String,_ blend:Blend = .none,_ colour:MTLPixelFormat = .bgra8Unorm,ink:Bool=true,depth:Bool=true,samples:Int=4)->MTLRenderPipelineState? {
-        let key=name+(ink ? "":"-shadow")
+        let key="\(name) \(blend)"+(ink ? "":"-shadow")
         if let ready=pipelines[key] {return ready}
         guard let device,let library=device.makeDefaultLibrary() else {return nil}
         let d=MTLRenderPipelineDescriptor()
@@ -212,6 +214,7 @@ final class SeaCanvas: MTKView {
             for (name,part) in parts.meshes {
                 guard let points=buffer(data:part.points) else {continue}
                 if let index=part.index,let list=buffer(data:index) {made.meshes[name]=Mesh(points:points,index:list,count:index.count/4)}
+                else if parts.facts?.items != nil {if name=="ship" {made.loose=points}}
                 else {made.rope=points;made.ropes=part.points.count/24}
             }
             for (name,image) in parts.pictures {made.pictures[name]=texture(image)}
@@ -224,9 +227,25 @@ final class SeaCanvas: MTKView {
             }
             booth=made
         }
+        // Sheets of an invention that were painted anew
+        for (name,image) in next.fresh {booth?.pictures[name]=texture(image)}
+        next.fresh=[:]
         next.stage=bounds.size
         fit()
         setNeedsDisplay()
+    }
+    /// The parts of an invention, each with the numbers that src/tv/invention.js gives for it: three rows of its place, colour and light.
+    private func parts(_ e:MTLRenderCommandEncoder,_ stand:ShipStand,_ booth:Booth,_ items:[StandParts.Facts.Item],_ rank:Int?) {
+        guard let loose=booth.loose,stand.live.count>=items.count*20+8 else {return}
+        e.setVertexBuffer(loose,offset:0,index:0)
+        let lamp=Array(stand.live[(items.count*20)..<(items.count*20+8)])
+        for (i,item) in items.enumerated() where rank.map({ $0==item.rank }) ?? (item.rank==0) {
+            let own=stand.live[i*20..<i*20+20]
+            guard own[own.startIndex+15]>0 else {continue}
+            if rank != nil,let picture=item.picture {e.setFragmentTexture(booth.pictures[picture] ?? blank,index:5)}
+            e.setVertexBytes(Array(own)+lamp,length:112,index:1)
+            e.drawPrimitives(type:.triangle,vertexStart:item.from,vertexCount:item.count)
+        }
     }
     /// A picture whose rows run upwards, as the shaders of the web read it.
     private func texture(_ image:CGImage)->MTLTexture? {
@@ -248,10 +267,11 @@ final class SeaCanvas: MTKView {
             e.setVertexBytes(&view,length:64,index:4)
         }
         let spec=stand.spec,berth=spec.model.map { SeaScene.Berth(name:$0,detail:2,steel:spec.steel==true) },kit=berth.flatMap { kit($0) }
-        let hull=booth.meshes["ship"] ?? kit?.hull,name=kit==nil ? "stand":spec.steel==true ? "steel":"hull",guns=stand.guns,ranges=stand.ranges
+        let items=facts.items,hull=booth.meshes["ship"] ?? kit?.hull,name=items != nil ? "used":kit==nil ? "stand":spec.steel==true ? "steel":"hull",guns=stand.guns,ranges=stand.ranges
         var row=(spec.row ?? []).map(Float.init)
         if spec.steel==true,let guns,row.count>9 {row[8]=Float(guns.aim);row[9]=Float(guns.trained)}
-        func ship(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4) {
+        func ship(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4,ink:Bool=true) {
+            if let items {parts(e,stand,booth,items,ink ? 0:nil);return}
             guard let hull else {return}
             e.setVertexBuffer(hull.points,offset:0,index:0)
             if let kit {
@@ -272,7 +292,8 @@ final class SeaCanvas: MTKView {
             e.setVertexBytes(&view,length:64,index:4)
         }
         // While she stands still, her shadow is drawn once.
-        if self.booth?.shaded != true || guns?.moved==true {
+        if self.booth?.shaded != true || guns?.moved==true || stand.moved {
+            stand.moved=false
             if cast==nil {cast=target(4096,.depth32Float)}
             let below=MTLRenderPassDescriptor()
             below.depthAttachment.texture=cast
@@ -282,7 +303,7 @@ final class SeaCanvas: MTKView {
                 e.setDepthStencilState(near)
                 e.setRenderPipelineState(p)
                 set(e,stand.shadowView)
-                ship(e,stand.shadowView)
+                ship(e,stand.shadowView,ink:false)
                 e.endEncoding()
                 self.booth?.shaded=guns?.moved != true
             }
@@ -328,6 +349,25 @@ final class SeaCanvas: MTKView {
         }
         e.setFragmentTexture(booth.pictures["plate"] ?? blank,index:5)
         flat("card",booth.plate,5)
+        // The panes of a car come after all that is seen through them.
+        if let glass=facts.glass,let hull,let p=pipeline("pane",.over) {
+            set(e,view,scale:scale)
+            e.setFragmentTexture(booth.pictures["side"] ?? blank,index:5)
+            e.setDepthStencilState(far)
+            e.setRenderPipelineState(p)
+            e.setVertexBuffer(hull.points,offset:0,index:0)
+            e.drawIndexedPrimitives(type:.triangle,indexCount:glass.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:4*glass.from,instanceCount:1)
+        }
+        // What shines, glass and halos of an invention, one after the other
+        if let items {
+            set(e,view,scale:scale)
+            e.setDepthStencilState(far)
+            for (rank,blend) in [(1,Blend.ready),(2,.over),(3,.ready)] where items.contains(where:{ $0.rank==rank }) {
+                guard let p=pipeline("used",blend) else {continue}
+                e.setRenderPipelineState(p)
+                parts(e,stand,booth,items,rank)
+            }
+        }
         if let guns,guns.busy,let each=buffer(guns.smoke),let p=pipeline("cloud",.ready) {
             e.setDepthStencilState(far)
             e.setRenderPipelineState(p)

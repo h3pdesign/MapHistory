@@ -1,4 +1,5 @@
-import {createTrail} from './trail.js'
+import {readFile} from 'node:fs/promises'
+import {createTrail,onlyWhen} from './trail.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
@@ -64,4 +65,21 @@ test('after a reload the address stands in for the lost view',()=>{
   assert.equal(b.trail.at,3)
   b.trail.follow({step:2})
   assert.deepEqual(b.shown,['#art'])
+})
+
+test('a globe that was still loading does not come up over the start page',async()=>{
+  let section='history'
+  const globe={open:false,showModal(){this.open=true}}
+  onlyWhen(globe,()=>section==='history')
+  section='start'
+  globe.showModal()
+  assert.equal(globe.open,false)
+  section='history'
+  globe.showModal()
+  assert.equal(globe.open,true)
+  // The start page is loaded ahead, and what lies below it is hidden from the tap on.
+  const [main,style]=await Promise.all(['main.js','style.css'].map(f=>readFile(new URL(f,import.meta.url),'utf8')))
+  assert.match(main,/if\(!start\)setTimeout\(\(\)=>loadStart\(\)/)
+  assert.match(main,/classList\.toggle\('toStart',id==='start'\)/)
+  assert.match(style,/\.toStart :is\(main,dialog\.view:not\(#start\)\)\{visibility:hidden\}/)
 })

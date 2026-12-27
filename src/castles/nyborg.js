@@ -2,6 +2,8 @@ import {BRICK,frame,IRON,PAVING,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
 import {face,mason,side} from './facade.js'
 import {lakes,nordic} from './nordic.js'
 import {props} from './props.js'
+import {drawTown,townOf} from './town.js'
+import around from './towns/nyborg.js'
 
 // Nyborg. Outlines of the royal wing, the great tower, the waters and the houses from OpenStreetMap in metres around 10.78675 E, 55.31273 N.
 // Heights and windows by scale from photographs of the west, the north, the south and the court side. Level 0 is the lawn in the west.
@@ -16,17 +18,16 @@ const soft=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2
 const crests=[[[-96,-190],[-79,-130],[-38,17],7.6],[[-160,-226],[-96,-190],[-79,-130],7.2]]
 const off=([ax,az],[bx,bz],x,z)=>{const ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez)));return Math.hypot(ax+ex*t-x,az+ez*t-z)}
 const court=[Q(-1.6,DEEP),[9.5,-35],[14.5,-19],[24,14],[25,34],[15.5,30]]
+const town=townOf(around)
 export function land(x,z,natural){
   const d=Math.hypot(x-10,z);let y=(Math.max(-1.2,Math.min(2.5,natural))+.2)*soft(d,90,260)-.2
-  if(d>300)y+=(natural-y)*soft(d,300,520)
+  if(d>300)y=town.dry(x,z)?Math.max(-1.9,y+(natural-y)*soft(d,300,520)):LAKE-3
   if(z<-33||x>30)y-=.9*soft(z<-33?-z:x,30,46)*(1-soft(d,90,180))
   for(const [a,b,c,h] of crests){const q=Math.min(off(a,b,x,z),off(b,c,x,z));y+=h*(1-soft(q,3.5,20))}
   if(within(court,x,z))y=.1
   return water(x,z,y)
 }
 const RED='#ae8067',OLD='#b7967a',TILE='#bf7250',DARK='#2c2422',BLACK='#33302e',LIME='#e2dccd',STONE='#97938a'
-/* Houses of the town: ends of the front, seen from outside from left to right, and depth. */
-const town=[[-50.5,96.2,-56.4,84.7,11],[104.6,26.5,105.5,4.3,6],[132.8,20.2,121.8,48.9,13],[-39.1,107.7,-48.2,112.2,5.4],[-5.5,-120,3.1,-119.8,7.6],[46.1,93.5,77.1,115.5,8.1],[-23.4,-135.4,-18.7,-127.1,9.4],[48.2,-114,45.4,-137.2,4.5],[125.5,-44.5,124.7,-62.8,10],[-45.5,-130.9,-31.1,-132.4,8.2],[124.1,-66.1,125.7,-78.5,7.4],[92.9,-116.9,79,-115.2,10],[14.9,-140.2,44.1,-143.6,10.8],[3.3,-150.6,-15.3,-140.1,8.8],[-61.3,137.9,-49.2,133.9,10],[-57.7,-128.9,-62.2,-144.2,9.5],[14.3,-144.7,13.4,-152.9,8.2],[77.1,115.5,102.1,124,8.1],[76.1,-138.6,53.5,-135.8,10],[134.1,89.6,154.3,24.8,10],[154.1,-52.8,152.3,-40.6,10],[104.7,153.4,49.5,132.5,9.9],[19.1,161.3,9.9,164.4,9.6],[31.8,157.5,62.1,165.2,8.6],[-40.6,159.7,-52.8,163.8,10],[129.6,117.4,131.4,96.2,10],[139.1,110.9,161.3,113.3,10],[-19.3,190.8,-23.7,177.8,11.2],[130.3,-111.7,125.5,-157.5,11.5],[109,-172.1,46.9,-165,10],[-14.9,189.3,.8,184.1,12.5],[154.3,24.8,206.9,34.6,10],[60.2,176.8,72.7,180.8,11.6],[-36.7,183,-53.6,188.8,13.8],[203.2,-31.9,176.4,-37.1,10],[91.5,174.6,110.2,180.5,7.9],[-155.9,119.9,-156,93.9,6.9],[-178.1,130.9,-156.1,136.8,10]]
 
 export function build(k,ground){
   const m=mason(k,{stone:RED,trim:RED,roof:TILE,metal:'#333'}),{rows,ledge,block,arch,loose}=m,n=nordic(k,m,{brick:'#935f4a',pale:LIME,tile:TILE,iron:'#33302e'}),{person,tree,boat,banner}=props(k,ground),{roll}=k,{patches,boulder,slope,wall}=n
@@ -101,7 +102,6 @@ export function build(k,ground){
   })
 
   /* ---- Water, ramparts, ways, town ---- */
-  k.water(moat,LAKE);k.water(lake,LAKE)
   const way=(p,w,ink='#b8b0a0',y=.12)=>k.using({ink,loose:true},()=>{for(let i=0;i<p.length-1;i++){const f=face(p[i],p[i+1]),c=Math.ceil(f.long/3);for(let j=0;j<c;j++)k.polygon([[j,-1],[j+1,-1],[j+1,1],[j,1]].map(([t,o])=>{const q=f.at(t*f.long/c,o*w);return V(q,ground(...q)+y)}).reverse());if(i)k.polygon(Array.from({length:10},(_,j)=>{const a=j*.6283,q=[p[i][0]+Math.sin(a)*w,p[i][1]+Math.cos(a)*w];return V(q,ground(...q)+y)}))}})
   story(['Ramparts and moats','Wälle und Gräben'],['High banks of earth guard the castle in the west. Stairs lead up to the walk under old trees.','Hohe Erdwälle schützen das Schloss im Westen. Treppen führen zum Weg unter alten Bäumen hinauf.'],()=>{
     way([[-79,-130],[-39,14]],1.1,'#a69c80');way([[-103,-90],[-82,-14],[-56,66]],1.1,'#a69c80')
@@ -111,18 +111,17 @@ export function build(k,ground){
   way([[73,-25.6],[106,-34],[122,-40],[150,-20]],1.2);loose('#7c6a53',WOOD,()=>{const f=face([78.5,-26.8],[105,-33.6]);k.solid([f.at(0,-1.4),f.at(f.long,-1.4),f.at(f.long,1.4),f.at(0,1.4)],-1,-.8);for(const o of [-1.35,1.35])for(let u=0;u<=f.long;u+=2.4){k.beam(n.at(f,u,-3.4,o),n.at(f,u,.25,o),.16);if(u+2.4<=f.long)k.beam(n.at(f,u,.2,o),n.at(f,u+2.4,.2,o),.1)}})
   k.using({ink:'#a9a294',kind:PAVING},()=>k.solid([Q(6,DEEP+.2),Q(40,DEEP+.2),Q(40,DEEP+5),Q(6,DEEP+5)].reverse(),-.4,.16))
   n.hedge([Q(24,DEEP+8),Q(38,DEEP+8)],.1,{h:.9,w:.8});n.hedge([Q(12,DEEP+9),Q(20,DEEP+9)],.1,{h:.9,w:.8})
-  const inks=['#c9ad7a','#d8cdb4','#b98a70','#c9b7a0','#b3796a'],glass={n:1,w:1,h:1.35,kind:'rect',over:false,sill:false,rim:0,frame:['#efeade',.09]};town.forEach(([a,b,c,d,deep],i)=>{const f=face([a,b],[c,d]),y=ground(...f.at(f.long/2,-deep/2)),L=f.long,u=Array.from({length:Math.max(1,Math.floor((L-1.4)/2.6))},(_,j)=>1.7+j*2.6),two=i%3!==1,e=two?5.6:3.2,q=(b)*(a-c)+(d-b)*(-a)>0?'front':'front';void q;n.house([a,b],[c,d],deep,y-1.5,y+e,y+e+Math.min(5,deep*.48),{ink:inks[i%5],roof:['#a9593f','#b5654a','#8e4f3c'][i%3],kind:i%5===2||i%5===4?BRICK:PLAIN,front:[[y+.9,u,glass],...two?[[y+3.6,u,glass]]:[]],back:[[y+.9,u,glass],...two?[[y+3.6,u,glass]]:[]]})})
+  drawTown(k,town,{y:(x,z)=>ground(x,z),sea:LAKE,clear:(x,z)=>Math.hypot(x+10,z)<88||within(moat,x,z)||within(lake,x,z)||x<-30&&x>-190&&z>-245&&z<60,tree})
   const dry=(x,z)=>!within(moat,x,z)&&!within(lake,x,z)&&water.near(x,z)>3
   for(let i=0;i<34;i++){const t=roll()*.62,s=i%2?1:-1,x=-79+40*t+s*mix(6,13),z=-130+144*t+s*-3;if(dry(x,z)&&Math.hypot(x+20,z-5)>16)tree(x,z,{h:14+roll()*6,ink:['#56693a','#667a42','#4c6234'][i%3]})}
   for(const [x,z,h] of [[-24,-50,15],[43,-26,14],[48,20,8],[30,-30,9],[88,-24,12],[-27,58,13],[-36,72,14],[40,62,7],[36,52,6],[12,-46,5],[26,-46,4],[60,-46,5]])tree(x,z,{h})
-  for(let i=0;i<420;i++){const a=roll()*6.2832,d=150+roll()**.8*420,x=Math.cos(a)*d,z=Math.sin(a)*d;if(dry(x,z)&&!town.some(([p,q,r,s])=>Math.hypot((p+r)/2-x,(q+s)/2-z)<22)&&(x<-60||z<-160||d>330))tree(x,z,{h:9+roll()*9,kind:d>250?'crown':'round'})}
   for(const [x,z,t] of [[-30,10,100],[-29,11,280],[-12,42,60],[14,-10,200],[20,8,20],[22,6,200],[30,30,300],[8,44,150],[60,14,10],[-22,-30,170],[24,44,90],[-6,46,0]])person(x,z,t,{coat:['#7d2f2a','#39506b','#6d6a3e','#8a7a66'][Math.floor(roll()*4)]})
   banner(33,28,ground(33,28),{h:11,wide:2.6,high:1.9,ink:'#b3202c',mark:'cross'});boat(40,-80,LAKE,60)
 }
 
 export const castle={
   id:'nyborg',name:['Nyborg Castle','Schloss Nyborg'],place:['Denmark','Dänemark'],spot:[10.78675,55.31273],zero:4,dem:'nyborg',usual:2015,seed:43,reach:170,
-  soil:{uGrass:'#6f8c42',uDry:'#83904f',uSoil:'#827a5e',uRock:'#7c7c5a',uTree:'#465d2d'},sun:[238,36],air:['#86acd2','#dbe4e6'],haze:.00016,
+  soil:{uGrass:'#6f8c42',uDry:'#83904f',uSoil:'#827a5e',uRock:'#7c7c5a',uTree:'#465d2d'},sun:[238,36],air:['#86acd2','#dbe4e6'],haze:.00016,sea:{y:LAKE,ink:'#46606c'},fade:[600,1050],fields:0,farthest:600,
   stages:[[2015,['As restored, about 2015','Wie restauriert, um 2015'],['The royal wing, the Knud’s Tower and the yellow houses before the building works that began in the 2010s.','Der Königsflügel, der Knudsturm und die gelben Häuser vor den Bauarbeiten, die in den 2010er Jahren begannen.']]],
   home:[[0,8,4],248,12,88],cover:[[1,8,6],246,11,76],mini:{view:[[4,6,2],240,28,150],foot:-2},
   sights:[
@@ -136,6 +135,6 @@ export const castle={
   ],
   themes:[],
   sources:[['lex.dk: Nyborg Slot','https://lex.dk/Nyborg_Slot'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
-  about:['The outlines of the wing, the tower, the waters and the houses follow OpenStreetMap. Heights and windows were read by scale from photographs of the west, north, south and court sides. Expected error: about one metre in height, up to two metres along the long west front. The heights of the ramparts and of the houses in the town are estimated. The newer buildings of the museum are not shown, nor is the inside.','Die Umrisse des Flügels, des Turms, der Gewässer und der Häuser folgen OpenStreetMap. Höhen und Fenster wurden nach Maßstab aus Fotografien der West-, Nord-, Süd- und Hofseite abgelesen. Erwarteter Fehler: etwa ein Meter in der Höhe, bis zu zwei Meter entlang der langen Westfront. Die Höhen der Wälle und der Häuser in der Stadt sind geschätzt. Die neueren Bauten des Museums und das Innere sind nicht dargestellt.'],
+  about:['The outlines of the wing, the tower, the waters and the houses follow OpenStreetMap. Heights and windows were read by scale from photographs of the west, north, south and court sides. Expected error: about one metre in height, up to two metres along the long west front. The heights of the ramparts are estimated. The houses of the town stand on their real outlines, their heights are partly recorded and partly estimated, and their windows and colours are only a likeness. The newer buildings of the museum are not shown, nor is the inside.','Die Umrisse des Flügels, des Turms, der Gewässer und der Häuser folgen OpenStreetMap. Höhen und Fenster wurden nach Maßstab aus Fotografien der West-, Nord-, Süd- und Hofseite abgelesen. Erwarteter Fehler: etwa ein Meter in der Höhe, bis zu zwei Meter entlang der langen Westfront. Die Höhen der Wälle sind geschätzt. Die Häuser der Stadt stehen auf ihren wirklichen Umrissen, ihre Höhen sind teils verzeichnet, teils geschätzt, ihre Fenster und Farben nur sinngemäß. Die neueren Bauten des Museums und das Innere sind nicht dargestellt.'],
   land,build
 }

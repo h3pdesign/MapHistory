@@ -146,6 +146,20 @@ final class MapEngine: @unchecked Sendable {
             $0.parts=StandParts()
         }
     }
+    /// An experiment or an exhibit of the science section, from src/tv/table.js.
+    func table(_ order:String) {add { $0.parts=StandParts();_=$0.code?.invokeMethod("openTable",withArguments:[order]) }}
+    func tableAct(_ order:String) {add { _=$0.code?.invokeMethod("tableAct",withArguments:[order]) }}
+    func tableClose() {add { _=$0.code?.invokeMethod("closeTable",withArguments:[]) }}
+    /// Lets the time of the table go on, and gives what is new.
+    func tableFrame(done:@escaping @Sendable (TableShot)->Void) {
+        add {
+            let said=$0.code?.invokeMethod("tableFrame",withArguments:[])?.toDictionary() ?? [:],canvas=$0.canvas
+            if let facts=said["facts"] as? String {$0.parts.facts=try? JSONDecoder().decode(StandParts.Facts.self,from:Data(facts.utf8))}
+            let insets=(said["insets"] as? [[String:Any]])?.compactMap { one in (one["id"] as? Int).flatMap(canvas.image).map { TableShot.Inset(name:one["name"] as? String ?? "",round:one["round"] as? Bool ?? false,draw:one["draw"] as? Bool ?? false,image:$0) } }
+            done(TableShot(said,image:(said["canvas"] as? Int).flatMap(canvas.image),parts:$0.parts,insets:insets))
+            $0.parts=StandParts()
+        }
+    }
     /// The map of one technology, from src/tv/civilisations.js.
     func technology(_ order:String,done:@escaping @Sendable (CGImage?)->Void) {
         add {
@@ -256,6 +270,8 @@ final class MapEngine: @unchecked Sendable {
                 self.hear(message,Dictionary(wanted.compactMap { id in canvas.image(id).map { (id,$0) } },uniquingKeysWith:{ a,_ in a }))
             }catch {NSLog("Maps: %@",String(describing:error))}
         }
+        let pixels:@convention(block) (Int,Int,Int,Int,Int)->[Int]={canvas.pixels($0,$1,$2,$3,$4)}
+        set("pixels",pixels)
         let photo:@convention(block) (Int,String)->[Int]?={canvas.photo($0,$1)}
         set("photo",photo)
         let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}

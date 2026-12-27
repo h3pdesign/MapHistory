@@ -201,6 +201,7 @@ export function ship(name,wide,left,style){
 
 export {stand} from './stand.js'
 export {war} from './wars.js'
+export {closeTable,openTable,tableAct,tableFrame} from './table.js'
 export {technology} from './civilisations.js'
 export {sheet,shipWords} from './sheet.js'
 export {act as moonAct,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
