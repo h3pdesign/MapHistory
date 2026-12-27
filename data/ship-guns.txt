@@ -855,3 +855,26 @@ bogatyr | Bogatyr-class protected cruiser | Geschützter Kreuzer der Bogatyr-Kla
 ~dali | Container ship | Containerschiff | 2015
 ~evergiven | Container ship | Containerschiff | 2018
 ~mscirina | Container ship | Containerschiff | 2023
+
+# Civil vessels
+~drottning | Train ferry | Eisenbahnfähre | 1909
+~jfk | Passenger and car ferry | Personen- und Autofähre | 1965
+~estonia | Car ferry | Autofähre | 1980
+~margaret | Hovercraft ferry | Luftkissenfähre | 1968
+~concordia | Cruise ship | Kreuzfahrtschiff | 2006
+~icon | Cruise ship | Kreuzfahrtschiff | 2023
+~viola | Steam trawler | Dampftrawler | 1906
+~corsair | Side trawler | Seitentrawler | 1960
+~fairtry | Factory stern trawler | Heckfabriktrawler | 1954
+~fukuryu | Wooden tuna boat | Hölzernes Thunfischboot | 1947
+~actor | Whale catcher | Walfangboot | 1950
+~hercules | Ocean tug | Hochseeschlepper | 1907
+~seefalke | Ocean salvage tug | Hochsee-Bergungsschlepper | 1924
+~harvey | Fireboat | Feuerlöschboot | 1931
+~marwede | Sea rescue cruiser | Seenotrettungskreuzer | 2003
+~ambrose | Lightship | Feuerschiff | 1907
+~elbe1 | Lightship | Feuerschiff | 1948
+~meteor25 | Research and survey ship | Forschungs- und Vermessungsschiff | 1925
+~calypso | Research ship | Forschungsschiff | 1950
+~glomar | Drilling and research ship | Bohr- und Forschungsschiff | 1968
+~rainbow | Campaign ship | Aktionsschiff | 1978
