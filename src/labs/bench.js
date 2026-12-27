@@ -1,4 +1,5 @@
 import {language} from '../i18n.js'
+import {raised} from '../formula.js'
 
 // The table on which an experiment of the science section stands: a dark screen to draw on, sliders, choices and readings.
 // Each experiment is a function lab(bench) in this folder. src/scienceLabs.js lists them.
@@ -71,7 +72,7 @@ export function makeBench(host,label,rests=()=>false){
     },
     button(name,press){const b=make('button','labKey',name);b.type='button';b.onclick=press;controls.append(b);return b},
     /** A value under the screen. Gives back a function that sets it. */
-    reading(name){const value=make('dd'),box=make('div','',make('dt','',name),value);readings.append(box);return text=>{if(value.textContent!==text)value.textContent=text}},
+    reading(name){const value=make('dd'),box=make('div','',make('dt','',name),value);readings.append(box);let shown;return text=>{if(shown!==text)value.replaceChildren(...raised(shown=text))}},
     /** One sentence on what is to be seen now. */
     tell(text){if(told.textContent!==text)told.textContent=text},
     dispose(){ended=true;for(const end of ends)end();host.replaceChildren()}
@@ -85,6 +86,10 @@ export function arrow(c,x1,y1,x2,y2,head=8){
 }
 export const line=(c,...points)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}
 export const disc=(c,x,y,r)=>{c.beginPath();c.arc(x,y,Math.max(0,r),0,2*Math.PI);c.fill()}
+/** A ball lit from the upper left. */
+export function ball(c,x,y,r,light,dark){const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.08,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.35,light);g.addColorStop(1,dark);c.fillStyle=g;disc(c,x,y,r)}
+/** Soft light around a point. */
+export function shine(c,x,y,r,colour){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,colour+'88');g.addColorStop(.4,colour+'2e');g.addColorStop(1,colour+'00');c.fillStyle=g;disc(c,x,y,r)}
 /** The colour of light of a wavelength in nanometres. */
 export function lightColour(nm){
   const [r,g,b]=nm<440?[(440-nm)/60,0,1]:nm<490?[0,(nm-440)/50,1]:nm<510?[0,1,(510-nm)/20]:nm<580?[(nm-510)/70,1,0]:nm<645?[1,(645-nm)/65,0]:[1,0,0]

@@ -1,4 +1,4 @@
-import {disc,ink,line,num,say} from './bench.js'
+import {ball,disc,ink,line,num,say,shine} from './bench.js'
 
 const rad=Math.PI/180
 /** Mendel: two hybrid peas and their offspring. */
@@ -14,7 +14,7 @@ export function peas(b){
   }
   const redraw=b.sheet((c,w,h)=>{
     // The square of the four chances, then the harvest
-    const s=Math.min(h*.72,w*.36)/2,x=54,y=h*.5-s+12,mother=['R','r'],father=mode==='hybrid'?['R','r']:['r','r'],pea=(px,py,r,smooth)=>{c.fillStyle=smooth?'#d8c84e':'#8fae5a';c.beginPath();if(smooth)c.arc(px,py,r,0,7);else for(let i=0;i<=16;i++){const a=i/16*2*Math.PI,k=r*(i%2?.78:1);c[i?'lineTo':'moveTo'](px+Math.cos(a)*k,py+Math.sin(a)*k)}c.fill()}
+    const s=Math.min(h*.72,w*.36)/2,x=54,y=h*.5-s+12,mother=['R','r'],father=mode==='hybrid'?['R','r']:['r','r'],pea=(px,py,r,smooth)=>{const g=c.createRadialGradient(px-r*.35,py-r*.4,r*.1,px,py,r);g.addColorStop(0,smooth?'#fff6b8':'#cfe39a');g.addColorStop(.45,smooth?'#d8c84e':'#8fae5a');g.addColorStop(1,smooth?'#94801f':'#51702b');c.fillStyle=g;c.beginPath();if(smooth)c.arc(px,py,r,0,7);else for(let i=0;i<=16;i++){const a=i/16*2*Math.PI,k=r*(i%2?.78:1);c[i?'lineTo':'moveTo'](px+Math.cos(a)*k,py+Math.sin(a)*k)}c.fill()}
     c.textAlign='center';c.textBaseline='middle';c.font='600 16px Inter Variable,sans-serif'
     mother.forEach((m,i)=>{c.fillStyle=ink.text;c.fillText(m,x-22,y+s*(i+.5));c.fillText(father[i],x+s*(i+.5),y-16);father.forEach((f,j)=>{c.strokeStyle=ink.line;c.lineWidth=1;c.strokeRect(x+j*s,y+i*s,s,s);const smooth=m==='R'||f==='R';pea(x+(j+.5)*s,y+(i+.42)*s,s*.22,smooth);c.fillStyle=ink.text;c.fillText(m==='r'&&f==='R'?'Rr':m+f,x+(j+.5)*s,y+(i+.82)*s)})})
     const left=x+2*s+34,wide=w-left-12,size=Math.max(9,Math.sqrt(wide*(h-24)/240)),per=Math.max(1,Math.floor(wide/size))
@@ -131,8 +131,8 @@ export function heart(b){
     // Two circuits: lungs above, body below
     const loop=(top,s)=>{c.beginPath();c.ellipse(x,y+s*r*.78,r*.8,r*.62,0,0,7);c.stroke()}
     c.lineWidth=10;c.strokeStyle='#2c4350';loop(0,-1);loop(0,1)
-    for(const s of [-1,1])for(let i=0;i<16;i++){const a=(i/16+at*.045*flow()/5)*2*Math.PI*s,px=x+Math.cos(a)*r*.8,py=y+s*r*.78+Math.sin(a)*r*.62;c.fillStyle=(px>x)?'#f0563f':'#5b7fd6';disc(c,px,py,4.5)}
-    c.save();c.translate(x,y);c.scale(squeeze,squeeze);c.fillStyle='#c7364a';c.beginPath();c.moveTo(0,r*.32);c.bezierCurveTo(-r*.55,-r*.05,-r*.3,-r*.42,0,-r*.18);c.bezierCurveTo(r*.3,-r*.42,r*.55,-r*.05,0,r*.32);c.fill();c.restore()
+    for(const s of [-1,1])for(let i=0;i<16;i++){const a=(i/16+at*.045*flow()/5)*2*Math.PI*s,px=x+Math.cos(a)*r*.8,py=y+s*r*.78+Math.sin(a)*r*.62;ball(c,px,py,5,px>x?'#f0563f':'#5b7fd6',px>x?'#8f2316':'#2a407c')}
+    c.save();c.translate(x,y);c.scale(squeeze,squeeze);shine(c,0,0,r*.75,'#e0485c');const glow=c.createRadialGradient(-r*.12,-r*.16,2,0,0,r*.42);glow.addColorStop(0,'#ff8a96');glow.addColorStop(.45,'#d23c50');glow.addColorStop(1,'#7e1a2a');c.fillStyle=glow;c.beginPath();c.moveTo(0,r*.32);c.bezierCurveTo(-r*.55,-r*.05,-r*.3,-r*.42,0,-r*.18);c.bezierCurveTo(r*.3,-r*.42,r*.55,-r*.05,0,r*.32);c.fill();c.restore()
     c.fillStyle=ink.soft;c.textAlign='center';c.fillText(say('Lungs','Lunge'),x,Math.max(12,y-r*1.55));c.fillText(say('Body','Körper'),x,Math.min(h-4,y+r*1.62))
     // A litre is one box
     const litres=flow()*60,left=w*.58,size=Math.min((w-left-10)/20,(h-70)/30),per=20
