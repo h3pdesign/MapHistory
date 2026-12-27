@@ -1,0 +1,163 @@
+/* The figures on the page of a ruler, see rulerProfile.js. c0 to c5 are the six marks, always in this order and colour. */
+.rulerPage{--c0:light-dark(#ec4647,#eb6263);--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f2a600,#d28e05);--c3:light-dark(#6a4ce2,#9887ef);--c4:light-dark(#00b894,#00a888);--c5:light-dark(#f47230,#e76624);
+  --won:var(--c4);--lost:var(--c0);--open:light-dark(#9aa5a1,#7d8a86)}
+.rulerPage .c0{--c:var(--c0)}.rulerPage .c1{--c:var(--c1)}.rulerPage .c2{--c:var(--c2)}.rulerPage .c3{--c:var(--c3)}.rulerPage .c4{--c:var(--c4)}.rulerPage .c5{--c:var(--c5)}
+.rulerPage :is(ul,ol){margin:0;padding:0;list-style:none}
+.rulerStage{display:grid;place-items:end center;height:min(400px,50dvh);padding:20px 16px 0;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 38%,#ffffff70,#fff0 62%),linear-gradient(165deg,color-mix(in oklab,var(--tone),#fff 42%),color-mix(in oklab,var(--tone),#000 22%))}
+.rulerStage.coin{place-items:center;padding-block:20px}
+.rulerStage img{display:block;max-width:100%;height:100%;min-height:0;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 10px #0006)}
+.rulerStage.coin img{width:82%;height:auto;object-position:center}
+
+.rulerTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rulerTiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.rulerTiles li{position:relative;display:grid;align-content:start;gap:1px;padding:12px 13px 11px;border-radius:12px;background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+.rulerTiles svg{position:absolute;top:11px;right:11px;width:20px;height:20px;color:var(--c)}
+.rulerTiles strong{padding-right:24px;font-size:19px;font-weight:680;line-height:1.2;letter-spacing:-.4px;overflow-wrap:break-word;hyphens:auto}
+.rulerTiles span{font-size:13px;line-height:1.35}
+.rulerTiles small{font-size:12px;line-height:1.35;color:var(--muted)}
+.rulerPage .rulerSides{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px;margin-top:9px}
+.rulerSides li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:11px 13px;border-left:4px solid var(--c);border-radius:4px 12px 12px 4px;background:light-dark(#f3f6f4,#243230);font-size:13.5px;line-height:1.5}
+.rulerSides svg{margin-top:1px;color:var(--c)}
+.rulerSides .plus{--c:var(--won)}.rulerSides .minus{--c:var(--lost)}
+
+.rulerBoard{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+:is(#atlas,#rulers) .rulerBoard .rulerCard{min-width:0;padding:17px 19px 18px;border:1px solid var(--line);border-radius:14px;background:light-dark(#fbfcfb,#212d2a)}
+.rulerCard:is(.ability,.against,.unrated),.unrated+.lived{grid-column:1/-1}
+.rulerSide{display:grid;grid-template-rows:auto 1fr;gap:14px;min-width:0}
+.personPage .rulerCard h3{margin:0 0 12px;font:normal 21px/1.2 var(--serif);letter-spacing:-.3px}
+.rulerCard p{margin:0;font-size:13.5px;line-height:1.5}
+.rulerCard .rulerQuiet{font-size:12.5px;color:var(--muted)}
+.rulerWeights{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px}
+.rulerWeights span{margin-right:5px;font-size:13px;color:var(--muted)}
+:is(#atlas,#rulers) .rulerPage .rulerWeights button{height:32px;min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:13px}
+:is(#atlas,#rulers) .rulerPage .rulerWeights [aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
+.rulerAbility{display:grid;grid-template-columns:minmax(230px,310px) minmax(0,1fr);gap:20px 40px;align-items:start}
+
+.rulerMeter{text-align:center}
+.rulerDial{position:relative;max-width:290px;margin:0 auto}
+.rulerPage .rulerDial svg{display:block;width:100%;height:auto;overflow:visible}
+.rulerDial path{fill:none;stroke-width:17;opacity:.24}
+.rulerDial .on{opacity:1}
+.rulerDial .l0{stroke:light-dark(#008a17,#0aac23)}.rulerDial .l1{stroke:var(--c4)}.rulerDial .l2{stroke:var(--c2)}.rulerDial .l3{stroke:var(--c5)}.rulerDial .l4{stroke:var(--c0)}
+.rulerDial .range{stroke:var(--muted);stroke-width:3;stroke-linecap:round;opacity:.65}
+.rulerDial .needle{stroke:var(--text);stroke-width:4;stroke-linecap:round;opacity:1}
+.rulerDial strong,.rulerDial span{position:absolute;left:0;right:0}
+.rulerDial strong{bottom:21px;font-size:54px;font-weight:700;line-height:1;letter-spacing:-2px}
+.rulerDial span{bottom:0;font-size:14.5px;font-weight:620}
+.rulerCard .rulerRank{margin-top:10px;font-weight:600}
+.rulerCard .rulerMay{font-size:12.5px;color:var(--muted)}
+.rulerSums{margin-top:10px;font-size:12.5px;line-height:1.5}
+.rulerSums summary{padding:5px 0;color:var(--accent);font-weight:570;cursor:pointer}
+.rulerSums :is(ol,p){text-align:left}
+.rulerPage .rulerSums ol{padding-left:18px;list-style:decimal}
+.rulerSums li{padding:2px 0}
+.rulerCard .rulerSums p{margin-top:7px;font-size:12.5px;color:var(--muted)}
+.rulerSources a{color:var(--accent)}
+
+.rulerMarks{display:grid;gap:11px}
+.rulerMarks li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:4px 11px}
+.rulerPage .rulerMarks svg{grid-row:span 2;width:32px;height:32px;padding:7px;border-radius:9px;background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--c)}
+.rulerMarks span{font-size:13.5px;line-height:1.2}
+.rulerMarks strong{font-size:15px;font-weight:680;line-height:1.2;font-variant-numeric:tabular-nums}
+.rulerBar{position:relative;grid-column:2/-1;height:9px;border-radius:5px;background:light-dark(#e6ebe8,#35433f)}
+.rulerBar b{position:absolute;inset:0 auto 0 0;width:var(--at);border-radius:5px;background:var(--c)}
+.rulerBar em{position:absolute;left:var(--mean);top:-3px;bottom:-3px;width:2px;background:var(--text);box-shadow:0 0 0 1.5px var(--surface)}
+.rulerCard .rulerKey{display:flex;align-items:center;gap:8px;margin-top:13px;font-size:12px;color:var(--muted)}
+.rulerKey i{flex:none;width:2px;height:14px;background:var(--text)}
+
+.rulerCard .rulerPoles{display:grid;grid-template-columns:18px 1fr 18px;margin:0 92px 5px 108px}
+.rulerPoles svg:first-child{color:var(--c0)}.rulerPoles svg:last-child{color:var(--c1)}
+.rulerVoices{display:grid;gap:13px}
+.rulerVoices li{display:grid;grid-template-columns:96px minmax(0,1fr) 80px;align-items:center;gap:12px;font-size:13.5px;line-height:1.25}
+.rulerVoices strong{font-weight:620}
+.rulerLean{position:relative;height:13px;border-radius:7px;background:linear-gradient(90deg,#0000 calc(50% - 1px),var(--muted) 0 calc(50% + 1px),#0000 0),light-dark(#e6ebe8,#35433f)}
+.rulerLean b{position:absolute;top:0;bottom:0;left:var(--from);width:var(--wide);background:var(--c1);border-radius:0 7px 7px 0}
+.cold .rulerLean b{background:var(--c0);border-radius:7px 0 0 7px}
+.rulerVoices .none{color:var(--muted)}
+.none .rulerLean b{display:none}
+.rulerCard .rulerAfter{display:flex;align-items:center;gap:9px;margin-top:17px;font-weight:570}
+.rulerAfter svg{color:var(--c2)}
+
+.rulerTally{display:flex;gap:2px;margin-bottom:9px;border-radius:9px;overflow:hidden}
+.rulerTally span{display:flex;flex:1 1 0;align-items:baseline;gap:6px;min-width:max-content;padding:6px 11px;font-size:12.5px;background:color-mix(in srgb,var(--c) 24%,var(--surface));border-bottom:4px solid var(--c)}
+.rulerTally strong{font-size:20px;font-weight:700}
+.fought .won,.dot.won{--c:var(--won)}.fought .lost,.dot.lost{--c:var(--lost)}.fought .open,.dot.open{--c:var(--open)}
+.rulerPage .rulerBattles{margin-bottom:9px}
+.rulerBattles li{display:grid;grid-template-columns:10px 74px minmax(0,1fr) auto;align-items:baseline;gap:0 9px;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.35}
+.rulerBattles li:first-child{border:0}
+.rulerBattles li>i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.rulerBattles .year{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+:is(#atlas,#rulers) .rulerPage .rulerBattles button{display:inline;width:auto;height:auto;min-width:0;min-height:0;font-size:13.5px;font-weight:570;line-height:1.35;color:var(--text);text-align:left}
+:is(#atlas,#rulers) .rulerPage .rulerBattles button:hover{background:none;color:var(--accent)}
+.rulerBattles button svg{width:13px;height:13px;margin-left:5px;vertical-align:-2px;color:var(--accent)}
+.rulerBattles b{font-size:12.5px;font-weight:600}
+.rulerBattles small{display:flex;align-items:center;gap:5px;grid-column:3/-1;font-size:12px;color:var(--muted)}
+.rulerPage .rulerBattles small svg{width:12px;height:12px}
+
+.rulerLife{padding-top:calc(var(--high)*13px)}
+.rulerLife .lane{position:relative;height:16px;border-radius:8px;background:light-dark(#e6ebe8,#35433f)}
+.rulerLife .reign{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--clear)}
+.rulerLife .dot{position:absolute;bottom:calc(19px + var(--up)*13px);width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--c)}
+.rulerLife .ages{position:relative;height:38px;margin-top:6px;font-size:12px;color:var(--muted)}
+.rulerLife .ages span{position:absolute;line-height:1.35;white-space:nowrap;transform:translateX(-50%);text-align:center}
+.rulerLife .ages:has(.mid){height:74px}
+.rulerLife .ages .mid{top:37px}
+.rulerLife .ages .first{transform:none;text-align:left}
+.rulerLife .ages .last{transform:translateX(-100%);text-align:right}
+.rulerLife .ages b{display:block;font-size:13px;font-weight:620;color:var(--text)}
+
+.rulerStrip{container-type:inline-size;margin:14px 0 22px}
+.rulerStrip .field{position:relative;height:calc(var(--high)*(100cqw*.0333));border-bottom:2px solid var(--edge)}
+:is(#atlas,#rulers) .rulerPage .rulerStrip button{position:absolute;bottom:calc(var(--up)*(100cqw*.0333));width:3.33cqw;height:3.33cqw;min-width:0;min-height:0;padding:1px;border-radius:50%;background:none}
+.rulerStrip .lineFace{width:100%;height:100%;border-radius:50%}
+.rulerStrip .lineFace b{font-size:12px}
+:is(#atlas,#rulers) .rulerPage .rulerStrip button:hover{z-index:2;transform:scale(1.7)}
+:is(#atlas,#rulers) .rulerPage .rulerStrip :is(.self,.rival){z-index:1;padding:0}
+.rulerStrip .self .lineFace{box-shadow:0 0 0 4px var(--c1)}
+.rulerStrip .rival .lineFace{box-shadow:0 0 0 3px var(--c5)}
+.rulerStrip .axis{position:relative;height:20px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rulerStrip .axis span{position:absolute;top:5px;transform:translateX(-50%)}
+.rulerStrip .axis span:last-child{transform:translateX(-100%)}
+
+.rulerDuel{display:grid;grid-template-columns:minmax(230px,340px) minmax(0,1fr);gap:20px 34px;align-items:center}
+.rulerPage .rulerRadar svg{display:block;width:100%;height:auto;overflow:visible}
+.rulerRadar .grid{fill:none;stroke:var(--line);stroke-width:1}
+.rulerRadar text{font-size:10.5px;fill:var(--muted)}
+.rulerRadar polygon.ours{fill:color-mix(in srgb,var(--c1) 30%,transparent);stroke:var(--c1);stroke-width:2}
+.rulerRadar polygon.theirs{fill:color-mix(in srgb,var(--c5) 24%,transparent);stroke:var(--c5);stroke-width:2}
+.rulerRadar circle{stroke:var(--surface);stroke-width:1.2}
+.rulerRadar circle.ours{fill:var(--c1)}.rulerRadar circle.theirs{fill:var(--c5)}
+.rulerTable{overflow-x:auto}
+.rulerTable table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.3}
+.rulerTable :is(th,td){padding:6px 8px;border-top:1px solid var(--line);font-weight:450;text-align:left}
+.rulerTable thead :is(th,td){border:0;padding-bottom:9px;vertical-align:bottom;color:var(--muted)}
+.rulerTable thead th{width:33%;color:var(--text);font-weight:620}
+.rulerTable thead .lineFace{width:46px;height:46px;margin-bottom:6px;border-radius:50%}
+.rulerTable thead .lineFace b{font-size:20px}
+.rulerTable .ours .lineFace{box-shadow:0 0 0 3px var(--c1)}
+.rulerTable .theirs .lineFace{box-shadow:0 0 0 3px var(--c5)}
+:is(#atlas,#rulers) .rulerPage .rulerTable select{width:100%;max-width:190px;height:34px;padding:0 24px 0 8px;font-size:13px}
+:is(#atlas,#rulers) .rulerPage .rulerTable th button{height:auto;min-height:0;margin-top:6px;font-size:12.5px;color:var(--accent)}
+.rulerTable tbody td{font-variant-numeric:tabular-nums}
+.rulerTable .more{font-weight:720}
+.rulerTable tbody tr:first-child{font-size:15px}
+.rulerPage .rulerMore{grid-column:1/-1}
+@media(max-width:900px){
+  .rulerBoard{grid-template-columns:minmax(0,1fr)}
+  .rulerCard{grid-column:1/-1}
+}
+@media(max-width:700px){
+  .rulerStage{height:300px}
+  .rulerTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rulerTiles strong{font-size:17px}
+  :is(#atlas,#rulers) .rulerBoard .rulerCard{padding:15px 14px 16px}
+  .rulerAbility,.rulerDuel{grid-template-columns:minmax(0,1fr)}
+  .rulerStrip .field{height:calc(var(--high)*(100cqw*.0555))}
+  :is(#atlas,#rulers) .rulerPage .rulerStrip button{bottom:calc(var(--up)*(100cqw*.0555));width:5.55cqw;height:5.55cqw}
+  .rulerBattles li{grid-template-columns:10px 62px minmax(0,1fr) auto;gap:0 7px}
+  .rulerCard .rulerPoles{margin:0 82px 5px 98px}
+  .rulerVoices li{grid-template-columns:88px minmax(0,1fr) 72px;gap:10px}
+  .rulerRadar{max-width:320px;margin:0 auto}
+  .rulerTable :is(th,td){padding-inline:5px}
+  :is(#atlas,#rulers) .rulerPage .rulerTable select{font-size:16px}
+}

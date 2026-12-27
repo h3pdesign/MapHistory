@@ -44,6 +44,14 @@ const rooms={
     {element:'Ne',view:[24,8,1],x:330,top:806,high:600},
     {element:'Bi',view:[30,16,1],x:812,top:828,high:430},
     {element:'Br',view:[20,8,1],x:1275,top:806,high:470}]},
+  // Theodor Fontane between Goethe and Austen, before them their books.
+  writers:{wall:['#3f5a4c','#14231d'],floor:['#5b4632','#20160e'],plinth:'#8a5f3c',light:'#ffedc8',table:true,pieces:[
+    {image:'writers/people/goethe.webp',frame:true,x:352,top:215,high:265},
+    {image:'writers/people/fontane.webp',frame:true,x:800,top:160,high:400},
+    {image:'writers/people/austen.webp',frame:true,x:1248,top:215,high:265},
+    {x:380,top:800,high:190,volumes:[[44,190,'#7a2a22'],[38,178,'#2d4a5e'],[52,200,'#6b4a22'],[36,170,'#2f5a40'],[46,186,'#5b2340'],[40,176,'#8a6a34']]},
+    {x:800,top:806,high:120,lying:true,volumes:[[44,300,'#1f3f55'],[38,270,'#7a2a22'],[34,250,'#3c5a3a']]},
+    {x:1220,top:800,high:190,volumes:[[42,176,'#34506a'],[50,196,'#7b3a22'],[38,172,'#8a7434'],[46,188,'#274a3a'],[36,166,'#6a2530'],[44,182,'#4a3a5e']]}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
@@ -96,7 +104,7 @@ async function draw(piece){
 const paint=await open()
 for(const [name,room] of Object.entries(rooms)){
   if(named.length&&!named.includes(name))continue
-  const pieces=await Promise.all(room.pieces.map(async p=>({...p,url:p.image?'/'+p.image:p.prism?null:await draw(p)})))
+  const pieces=await Promise.all(room.pieces.map(async p=>({...p,url:p.image?'/'+p.image:p.prism||p.volumes?null:await draw(p)})))
   const url=await paint.evaluate(async room=>(await import('/scripts/museumCovers/room.js')).paintRoom(room),{...room,pieces})
   await writeFile(new URL(`../public/start/${name}.webp`,import.meta.url),Buffer.from(url.split(',')[1],'base64'))
   console.log(name,Math.round(url.length*.75/1024)+' KB')
