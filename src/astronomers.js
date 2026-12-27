@@ -3,6 +3,7 @@ import {language} from './i18n.js'
 import {links} from './links.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {personPage} from './personPage.js'
+import {lifeMap} from './lifeMap.js'
 import {yearName} from './civilisationYears.js'
 import {labs} from './scienceLabs.js'
 import {fetch} from './files.js'
@@ -99,15 +100,6 @@ function museum(host,{people},{show,home,openLab}){
   plan.draw(list)
 }
 
-/** A small map with the numbered places of a person. */
-function chart(person,map){
-  const [land,dots]=map
-  const picture=svg('svg',{viewBox:'0 0 480 270','aria-hidden':'true',class:'starMap'},svg('path',{d:land,class:'land'}),
-    dots.length>1?svg('path',{d:'M'+dots.map(([x,y])=>`${x} ${y}`).join('L'),class:'way'}):'',
-    ...dots.map(([x,y,X,Y],i)=>svg('g',{},svg('path',{d:`M${x} ${y}L${X} ${Y}`,class:'pin'}),svg('circle',{cx:x,cy:y,r:11}),svg('text',{x,y:y+4},String(i+1)))))
-  return make('section','starPlaces',make('h3','',t('Places of a life','Orte eines Lebens')),picture,
-    make('ol','',person[11].map(([years,en,de,what,was])=>make('li','',make('div','',make('strong','',t(en,de)),make('small','',years.replace(/~/g,t('c. ','um ')).replace(/(^|\s)-(\d+)/g,(_,gap,value)=>gap+value+t(' BCE',' v. Chr.')).replace(/^–/,t('until ','bis '))),make('span','',t(what,was)))))))
-}
 function page(host,{people,licences},maps,person,{show,all,openLab,openEntry}){
   const at=people.indexOf(person),picture=person[16]
   const credit=picture&&make('figcaption','',{i:t('Imagined much later. ','Viel später erdacht. ')}[picture[3]]||'',Object.assign(make('a','',picture[1]||'Wikimedia Commons'),{href:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(picture[0].replace(/ /g,'_')),target:'_blank',rel:'noopener'}),', ',licences[picture[2]][1]?Object.assign(make('a','',licences[picture[2]][0]),{href:licences[picture[2]][1],target:'_blank',rel:'noopener'}):t(licences[picture[2]][0],licences[picture[2]][0].replace('Public domain','gemeinfrei')))
@@ -123,7 +115,7 @@ function page(host,{people,licences},maps,person,{show,all,openLab,openEntry}){
   const own=make('div','personPage starPerson',...personPage({
     portrait:[framed(person),credit],dates:lived(person),name:nameOf(person),text:[t(person[7],person[8]),t(person[9],person[10])],
     heading:t('In the history of the world','In der Geschichte der Welt'),works,
-    extra:[maps?.[person[0]]&&chart(person,maps[person[0]]),
+    extra:[maps?.[person[0]]&&lifeMap(person[11],maps[person[0]]),
       tools.length&&make('section','starTools',make('h3','',t('Try it yourself','Selbst ausprobieren')),make('div','',tools.map(lab=>labCard(lab,openLab)))),
       kin.length&&make('section','',make('h3','',t('Joined by a line','Durch eine Linie verbunden')),make('div','starKins',kin)),
       make('section','starSources',make('h3','',t('Sources','Quellen')),make('p','',person[15].flatMap(([name,href],i)=>[i?' · ':'',Object.assign(make('a','',name),{href,target:'_blank',rel:'noopener'})])))].filter(Boolean)

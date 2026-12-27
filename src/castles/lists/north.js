@@ -4,6 +4,7 @@ const sweden=['Sweden','Schweden']
 const norway=['Norway','Norwegen']
 const finland=['Finland','Finnland']
 const lithuania=['Lithuania','Litauen']
+const netherlands=['Netherlands','Niederlande']
 const estonia=['Estonia','Estland']
 const latvia=['Latvia','Lettland']
 export default [
@@ -35,5 +36,7 @@ export default [
   ['hame','hame',['Häme Castle','Burg Häme'],finland,[2025],['A brick castle on Lake Vanajavesi: a square keep with two corner towers, an outer ring, a round gun tower and earthworks behind a moat.','Eine Backsteinburg am Vanajavesi: eine quadratische Hauptburg mit zwei Ecktürmen, ein äußerer Ring, ein runder Geschützturm und Wälle hinter einem Graben.'],()=>import('../hame.js')],
   ['trakai','trakai',['Trakai Island Castle','Wasserburg Trakai'],lithuania,[2025],['The castle of the grand dukes of Lithuania on an island in Lake Galvė: a palace with a tall tower, three round towers and long wooden bridges.','Die Burg der Großfürsten von Litauen auf einer Insel im Galvė-See: ein Palast mit hohem Turm, drei Rundtürme und lange Holzbrücken.'],()=>import('../trakai.js')],
   ['turaida','turaida',['Turaida Castle','Burg Turaida'],latvia,[2025],['A brick castle of 1214 high above the river Gauja: a round tower of thirty-seven metres, a clock tower with a timber gallery and ruins on a wooded spur.','Eine Backsteinburg von 1214 hoch über dem Fluss Gauja: ein runder Turm von siebenunddreißig Metern, ein Uhrturm mit Holzgalerie und Ruinen auf einem bewaldeten Bergsporn.'],()=>import('../turaida.js')],
-  ['narva','narva',['Hermann Castle, Narva','Hermannsfeste in Narva'],estonia,[2025],['The white tower of Tall Hermann above the border river Narva, facing the Russian fortress of Ivangorod on the other bank.','Der weiße Turm Langer Hermann über dem Grenzfluss Narva, gegenüber der russischen Festung Iwangorod am anderen Ufer.'],()=>import('../narva.js')]
+  ['narva','narva',['Hermann Castle, Narva','Hermannsfeste in Narva'],estonia,[2025],['The white tower of Tall Hermann above the border river Narva, facing the Russian fortress of Ivangorod on the other bank.','Der weiße Turm Langer Hermann über dem Grenzfluss Narva, gegenüber der russischen Festung Iwangorod am anderen Ufer.'],()=>import('../narva.js')],
+  ['muiderslot','muiden',['Muiderslot','Muiderslot'],netherlands,[2025],['The moated castle of the counts of Holland at the mouth of the Vecht: four round towers, a stepped gable and gardens laid out in squares.','Die Wasserburg der Grafen von Holland an der Mündung der Vecht: vier Rundtürme, ein Treppengiebel und Gärten in Quadraten.'],()=>import('../muiderslot.js')],
+  ['dehaar','dehaar',['De Haar Castle','Kasteel de Haar'],netherlands,[2025],['A castle raised from a ruin by Pierre Cuypers from 1892, with outer court, chapel, moats and formal gardens.','Ein Schloss, ab 1892 von Pierre Cuypers aus einer Ruine errichtet, mit Vorhof, Kapelle, Gräben und Ziergärten.'],()=>import('../dehaar.js')]
 ]
