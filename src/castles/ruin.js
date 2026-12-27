@@ -21,6 +21,16 @@ export function nearest(line,x,z,closed=false){
   return {d,at,t}
 }
 
+/** Sandstone as it stands around the Zittau mountains: rounded blocks on each other with deep level joints. */
+export const tors=k=>(x,z,a,b,turn,y0,y1)=>{
+  const n=10,t=turn/57.3,c=Math.cos(t),s=Math.sin(t),out=[],h=y1-y0,m=Math.max(5,Math.round(h/2)),joint=4+chance(x,z)*.8
+  for(let j=0;j<=m;j++){
+    const y=h*j/m,top=Math.min(1,(h-y)/Math.min(3.2,h*.3)),q=Math.sqrt(Math.max(0,1-(1-top)**2))*.88+.12,cut=Math.abs((y/joint)%1-.5)>.26?.92:1
+    out.push(Array.from({length:n},(_,i)=>{const e=i/n*6.2832,w=q*cut*(1+.13*chance(x+i,z,2)+.05*chance(x+i,z+Math.floor(y/joint),4)),u=Math.sin(e)*a*w,v=Math.cos(e)*b*w;return [x+u*s+v*c,y0+y,z-u*c+v*s]}))
+  }
+  k.sweep(out)
+}
+
 /** kit: the kit of kit.js; ground(x,z) gives the height of the land. */
 export function ruins(k,ground){
   const {tri,quad}=k

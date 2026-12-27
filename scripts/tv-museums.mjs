@@ -16,6 +16,11 @@ import {battles as fought} from '../src/battles/index.js'
 import {landModels,landPicture} from '../src/land/register.js'
 import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
 import {chart} from '../src/napoleonMuseum/march.js'
+import {experiments} from '../src/chemistry/labList.js'
+import {elements,halls as elementHalls} from '../src/chemistry/elements.js'
+import {lines} from '../src/chemistry/lines.js'
+import {elements as found,cell} from '../src/labs/chemistry.js'
+import {benches} from '../src/workshop/list.js'
 import {advance,celsius,cold,places as towns,retreat,steps,wings} from '../src/napoleonMuseum/minard.js'
 
 const load=async file=>JSON.parse(await readFile('public/'+file,'utf8')),both=run=>[run('en',(en,de)=>en),run('de',(en,de)=>de)]
@@ -33,6 +38,7 @@ export async function packMuseums({out,save,pair,families,run,sips,known}){
   await save('museums/battles',await battles(out))
   await stars(out,save,known)
   await napoleon(out,save,known,run,sips)
+  await chemistry(out,save)
 }
 
 /** A table model of every battle on land and at sea. The exhibit leads to the page of the battle. */
@@ -126,6 +132,57 @@ async function napoleon(out,save,known,run,sips){
   await save('napoleon/tables',of('object').map(p=>({kind:'object',id:p.id,halls:['napoleon'],name:p.name,ask:p.what,when:p.what,entries:[],picture:`${folder}object-${p.id}.webp`,text:p.text,note:p.note,links:links(p)})))
   await save('napoleon/march',{advance,retreat,wings,cold:cold.map(([lon,degrees,...date])=>({lon,degrees,celsius:celsius(degrees),date})),places:towns.map(([lon,lat,name])=>({at:[lon,lat],name:[name[0],name[1]||name[0]]})),
     steps:steps.map(({day,men,date,title,text,links})=>({day,men,date,title,text,links:links.map(link)})),links:event('march')})
+}
+
+/** The museum of chemistry: the periodic table, a page for each element with its model, and the experiments. */
+async function chemistry(out,save){
+  const stills=await load('../src/chemistry/stills.json'),folder='museums/chemistry/',picture=sign=>folder+sign+'.webp',ratio=sign=>+(stills[sign][0]/stills[sign][1]).toFixed(3)
+  await mkdir(out+'/'+folder+'labs',{recursive:true})
+  await Promise.all([...elements.map(({sign})=>copyFile(`public/chemistry/elements/${sign}.webp`,out+'/'+picture(sign))),...experiments.map(({id})=>copyFile(`public/chemistry/labs/${id}.webp`,`${out}/${folder}labs/${id}.webp`)),copyFile('public/chemistry/case.webp',out+'/'+folder+'case.webp')])
+  const num=(value,digits,l)=>value.toLocaleString(l,{minimumFractionDigits:digits,maximumFractionDigits:digits}),say=run=>both((l,t)=>run((v,digits=0)=>num(v,digits,l),t))
+  const degrees=k=>say(n=>n(k-273.15,Math.abs(k-273.15)<100?1:0)+' °C'),share=v=>say((n,t)=>v>=1e3?n(v/1e4,v<1e4?2:1)+' %':v>=.001?n(v,v<.01?3:v<1?2:v<10?1:0)+t(' g in a tonne',' g je Tonne'):t('less than 1 g in 1000 tonnes','weniger als 1 g in 1000 Tonnen'))
+  // The same words as on the page of the website, src/chemistry/elementPage.js.
+  const units=[[31556926,['year','years'],['Jahr','Jahre']],[86400,['day','days'],['Tag','Tage']],[3600,['hour','hours'],['Stunde','Stunden']],[60,['minute','minutes'],['Minute','Minuten']],[1,['second','seconds'],['Sekunde','Sekunden']]],large=[[1e18,'quintillion','Trillion'],[1e15,'quadrillion','Billiarde'],[1e12,'trillion','Billion'],[1e9,'billion','Milliarde'],[1e6,'million','Million']]
+  const lasts=seconds=>say((n,t)=>{
+    const [size,en,de]=units.find(([s])=>seconds>=s*1.5)||units.at(-1),many=seconds/size,big=large.find(([v])=>many>=v),v=big?many/big[0]:many
+    return `${n(v,v<10?v%1?1:0:0)} ${big?t(big[1],big[2]+(v===1?'':big[2].endsWith('e')?'n':'en'))+' ':''}${t(...[en,de].map(pair=>pair[many===1?0:1]))}`
+  })
+  const same=text=>[text,text],small='⁰¹²³⁴⁵⁶⁷⁸⁹',raised=text=>text.replace(/(\d[spdf])(\d*)/g,(_,shell,many)=>shell+(many||'1').replace(/\d/g,d=>small[d]))
+  const facts=e=>{
+    const {year}=found[e.number-1],{melts,boils}=e,list=[[['Atomic mass','Atommasse'],Number.isInteger(e.mass)&&e.half?same(`[${e.mass}]`):say(n=>n(e.mass,e.mass<100?3:2))]]
+    if(e.density)list.push([['Density','Dichte'],e.density<.02?say(n=>n(e.density*1000,2)+' g/l'):say(n=>n(e.density,2)+' g/cm³')])
+    if(boils&&(!melts||boils<melts)&&e.number!==2)list.push([['Turns to gas at','Wird zu Gas bei'],degrees(boils)])
+    else{if(melts)list.push([['Melts at','Schmilzt bei'],degrees(melts)]);if(boils)list.push([['Boils at','Siedet bei'],degrees(boils)])}
+    list.push([['Found','Gefunden'],year===0?['since antiquity','seit der Antike']:year<1600?[`about ${year===1250?1250:1500}`,`um ${year===1250?1250:1500}`]:same(String(year))])
+    if(e.crust)list.push([['In the Earth’s crust','In der Erdkruste'],share(e.crust)])
+    list.push(e.half?[[`Half-life of form ${e.half[0]}`,`Halbwertszeit der Form ${e.half[0]}`],lasts(e.half[1])]:[['Stable forms','Stabile Formen'],same(String(e.stable))])
+    list.push([['Electrons in shells','Elektronen in Schalen'],same(e.shells.join(' · '))],[['Order of the electrons','Ordnung der Elektronen'],same(raised(e.config))])
+    return list.map(([name,value])=>({name,value}))
+  }
+  const hallOf=id=>elementHalls.findIndex(h=>h.id===id),lab=own=>({name:own.title,go:['chemistry',own.id]}),bench=id=>benches.find(b=>b.id===id)
+  const tables=[
+    ...elements.map(e=>{
+      const discovery=e.entry&&[{name:['How it was discovered','Zur Entdeckung'],go:['science',e.entry]}]
+      return {kind:'element',id:e.sign,halls:['elements'],name:[`${e.name[0]} (${e.sign})`,`${e.name[1]} (${e.sign})`],ask:e.shown,when:same(e.number+' · '+e.sign),entries:[],picture:picture(e.sign),text:e.text,
+        note:e.hall==='atoms'||e.shown[0].startsWith('Nothing')?['Nobody has seen this element. The empty jar stands for that.','Dieses Element hat niemand gesehen. Dafür steht die leere Glocke.']:['The model is built after photographs and descriptions, it is not a scan. Values: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020.','Das Modell ist nach Fotografien und Beschreibungen gebaut, kein Scan. Werte: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020.'],
+        links:[...experiments.filter(own=>own.signs?.includes(e.sign)).map(lab),...discovery||[]],facts:facts(e),lines:lines[e.sign]}
+    }),
+    ...experiments.map(own=>({kind:'chemistry',id:own.id,halls:['chemistry'],name:own.title,ask:own.ask,entries:[],picture:`${folder}labs/${own.id}.webp`,text:own.text,
+      links:[...(own.signs||[]).map(sign=>({name:elements.find(e=>e.sign===sign).name,go:['element',sign]})),...own.entry?[{name:['How it was discovered','Zur Entdeckung'],go:['science',own.entry]}]:[]]}))]
+  await save('chemistry/tables',tables)
+  await save('museums/chemistry',{title:['Museum of chemistry','Museum der Chemie'],views:[
+    {id:'cabinet',tab:['Periodic table','Periodensystem'],title:['Everything there is','Alles, was es gibt'],text:['118 elements make up the world, from hydrogen to oganesson. Each stands here behind glass, as it looks, and where nobody has ever seen one the jar is empty.','118 Elemente bilden die Welt, vom Wasserstoff bis zum Oganesson. Jedes steht hier hinter Glas, wie es aussieht, und wo noch niemand eines gesehen hat, bleibt die Glocke leer.'],halls:[]},
+    {id:'halls',tab:['Halls','Säle'],halls:elementHalls.map(h=>{
+      const own=elements.filter(e=>e.hall===h.id)
+      return {title:h.title,wall:h.wall,text:h.text,dates:own.length===1?undefined:[own.length+' elements',own.length+' Elemente'],standing:own.map(e=>({picture:picture(e.sign),ratio:ratio(e.sign),name:e.name.map(name=>e.sign+'  '+name),lines:[e.shown],go:['element',e.sign]}))}
+    })},
+    {id:'lab',tab:['Laboratory','Labor'],halls:[
+      {title:['Laboratory','Labor'],wall:'#3d5560',text:['Nine experiments with fire, current, crystals and gases. Everything is calculated from measured values, and nothing can explode but the picture.','Neun Experimente mit Feuer, Strom, Kristallen und Gasen. Alles ist aus Messwerten berechnet, und explodieren kann nur das Bild.'],hanging:experiments.map(own=>({picture:`${folder}labs/${own.id}.webp`,ratio:1.778,frame:'black',name:own.title,lines:[own.ask],go:['chemistry',own.id]}))},
+      {title:['More tables with experiments','Weitere Experimentiertische'],wall:'#5a5f66',text:['These stand in the museum of science.','Sie stehen im Museum der Wissenschaft.'],hanging:[...['chemistry','minerals'].map(id=>({picture:`science/labs/bench-${id}.webp`,ratio:1.778,frame:'black',name:bench(id).name,lines:[bench(id).text],go:['bench',id]})),
+        ...['spectrum','table'].map(id=>labs.find(l=>l.id===id)).map(l=>({picture:`science/labs/${l.id}.webp`,ratio:1.778,frame:'black',name:l.title,lines:[l.ask],go:['lab',l.id]}))]}
+    ]}
+  ],elements:elements.map((e,i)=>({sign:e.sign,name:e.name,at:cell(e.number),hall:hallOf(e.hall),melts:e.melts,boils:e.boils,density:e.density,crust:e.crust,year:found[i].year})),
+  elementHalls:elementHalls.map(h=>({name:h.title,tone:h.tone}))})
 }
 
 async function maps(out,pair){

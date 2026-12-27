@@ -53,6 +53,8 @@ struct TableShot: @unchecked Sendable {
     let readings:DeskReadings?
     let keep:String?
     let held:Bool
+    /// Whether the light around an element is off, if that has changed.
+    let night:Bool?
     init(_ said:[AnyHashable:Any],image:CGImage?,parts:StandParts,insets:[Inset]?) {
         self.image=image;self.parts=parts;self.insets=insets
         state=(said["state"] as? String).flatMap { try? JSONDecoder().decode(TableState.self,from:Data($0.utf8)) }
@@ -63,6 +65,7 @@ struct TableShot: @unchecked Sendable {
         readings=(said["readings"] as? String).flatMap { try? JSONDecoder().decode(DeskReadings.self,from:Data($0.utf8)) }
         keep=said["keep"] as? String
         held=said["held"] as? Bool ?? false
+        night=said["night"] as? Bool
         lost=said["lost"] as? Bool ?? false
     }
 }
@@ -91,7 +94,7 @@ struct TableShot: @unchecked Sendable {
 
     init(_ table:ScienceData.Table) {
         self.table=table
-        stand=["invention","object","animal","body","life"].contains(table.kind) ? ShipStand.invention():nil
+        stand=["invention","object","element","animal","body","life"].contains(table.kind) ? ShipStand.invention():nil
         shape=table.staged ? 320.0/480:Self.high/Self.wide
     }
     func open(_ tr:Lang) {
@@ -164,6 +167,7 @@ struct TableShot: @unchecked Sendable {
             if let made=shot.image {image=made}
             if let new=shot.insets {insets=new}
             stand?.take(shot.parts)
+            if let night=shot.night {stand?.night=night}
             if let aim=shot.aim {stand?.aim(aim)}
             if let new=shot.state,new != state {state=new}
             if shot.grips != grips {grips=shot.grips}
@@ -181,7 +185,7 @@ struct TableTV: View {
     var body: some View {
         let tr=Lang(de:de)
         Group {
-            let list=start.kind=="invention" ? ScienceData.inventions:start.kind=="object" ? ScienceData.objects:start.kind=="lab" || start.kind=="exhibit" ? ScienceData.shared?.tables ?? []:ScienceData.biology
+            let list=start.kind=="invention" ? ScienceData.inventions:start.kind=="object" ? ScienceData.objects:start.kind=="element" || start.kind=="chemistry" ? ScienceData.chemistry:start.kind=="lab" || start.kind=="exhibit" ? ScienceData.shared?.tables ?? []:ScienceData.biology
             if let data=ScienceData.shared,let i=list.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
                 let table=list[i],near=list.filter { $0.halls[0]==table.halls[0] },at=near.firstIndex { $0.kind==table.kind && $0.id==table.id } ?? 0
                 TablePage(table:table,data:data,place:(at,near.count),tr:tr) { way in
@@ -210,7 +214,7 @@ struct TablePage: View {
         _model=State(initialValue:TableModel(table))
     }
     private var steering:Bool {model.hand != nil}
-    private var above:Bool {table.kind=="body" || table.kind=="life"}
+    private var above:Bool {["body","life","element"].contains(table.kind)}
 
     var body: some View {
         let high=min(706,Self.wide*model.shape)
@@ -229,6 +233,7 @@ struct TablePage: View {
                             }
                         }.accessibilityIdentifier("tableReadings")
                     }
+                    if let facts=table.facts {ElementFacts(facts:facts,tr:tr)}
                 }.frame(width:Self.wide,alignment:.leading)
                 VStack(alignment:.leading,spacing:14) {
                     // On a model the text stands above the buttons, which can be many.
@@ -251,6 +256,7 @@ struct TablePage: View {
                                 .buttonStyle(.tv).focused($focused,equals:-1).accessibilityIdentifier("tablePoint")
                         }
                         if let text=table.text,model.state.told != tr(text) {Text(tr(text)).font(.system(size:24)).lineSpacing(5).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableText")}
+                        if let lines=table.lines {ElementLines(lines:lines,tr:tr)}
                         if let links=table.links {MuseumLinks(links:links,tr:tr)}
                         if !above,let told=model.state.told,!told.isEmpty,told != tr(table.ask) {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
                         if let note=table.note {Text(tr(note)).font(.system(size:20)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
@@ -289,8 +295,8 @@ struct TablePage: View {
             Spacer()
             if place.count>1 {
             Text("\(place.at+1) / \(place.count)").font(.small).monospacedDigit().foregroundStyle(Color.quiet).padding(.top,18)
-            IconButton(title:tr("Previous experiment","Voriges Experiment"),icon:"chevron.left") {step(-1)}.disabled(place.at==0)
-            IconButton(title:tr("Next experiment","Nächstes Experiment"),icon:"chevron.right") {step(1)}.disabled(place.at+1>=place.count).accessibilityIdentifier("nextTable")
+            IconButton(title:table.kind=="element" ? tr("Previous element","Voriges Element"):tr("Previous experiment","Voriges Experiment"),icon:"chevron.left") {step(-1)}.disabled(place.at==0)
+            IconButton(title:table.kind=="element" ? tr("Next element","Nächstes Element"):tr("Next experiment","Nächstes Experiment"),icon:"chevron.right") {step(1)}.disabled(place.at+1>=place.count).accessibilityIdentifier("nextTable")
             }
             if table.sound==true {
                 Button {GunSound.shared.toggle()} label: {Label(tr("Sound","Ton"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}.buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0")
@@ -308,7 +314,7 @@ struct TablePage: View {
     private var picture:some View {
         ZStack {
             if let stand=model.stand {machine(stand)}
-            else {RadialGradient(colors:[Color(hex:table.kind=="lab" ? "#0e191d":"#2b3a3f"),Color(hex:table.kind=="lab" ? "#0e191d":"#141e22")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:640)}
+            else {RadialGradient(colors:[Color(hex:["lab","chemistry"].contains(table.kind) ? "#0e191d":"#2b3a3f"),Color(hex:["lab","chemistry"].contains(table.kind) ? "#0e191d":"#141e22")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:640)}
             if let image=model.image {Image(decorative:image,scale:1).resizable()}
             else if model.lost {Text(tr("This experiment could not be opened.","Dieses Experiment ließ sich nicht öffnen.")).foregroundStyle(.white)}
             GeometryReader { room in
@@ -333,7 +339,7 @@ struct TablePage: View {
     /// The model of an invention, and what is seen beside it.
     private func machine(_ stand:ShipStand)->some View {
         ZStack(alignment:.topTrailing) {
-            RadialGradient(colors:[Color(hex:"#f8faf9"),Color(hex:"#dfe8e8")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:900)
+            RadialGradient(colors:stand.night ? [Color(hex:"#1b2226"),Color(hex:"#0b0f12")]:[Color(hex:"#f8faf9"),Color(hex:"#dfe8e8")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:900)
             if stand.parts != nil {StandPicture(stand:stand,frame:stand.frame)}
             else if let picture=table.picture,!model.lost {DrawingImage(file:picture,size:432,ground:.clear)}
             HStack(alignment:.top,spacing:14) {
