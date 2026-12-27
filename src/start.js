@@ -116,7 +116,7 @@ const flights=[['moon','apollo11','Apollo 11',['on the way to the Moon','unterwe
 const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['apollo17','Apollo 17',1972],['apollo8','Apollo 8',1968],['apollo13','Apollo 13',1970],['apollo12','Apollo 12',1969],['apollo14','Apollo 14',1971],['apollo15','Apollo 15',1971],['apollo16','Apollo 16',1972],
   ['explorer1','Explorer 1',1958],['freedom7','Freedom 7',1961],['friendship7','Friendship 7',1962],['surveyor1','Surveyor 1',1966],['blueghost','Blue Ghost 1',2025]]
 // Entries of the register: ships, aircraft, airships, tanks, guns and units of soldiers.
-const registered=5300
+const registered=5800
 const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
@@ -231,7 +231,7 @@ export function createStart(go){
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('resolution')}"><img src="./ships/resolution/feature.webp" alt="" loading="lazy"><span>${t('Cook’s Resolution, drawn after the plans of 1771','Cooks Resolution, gezeichnet nach den Plänen von 1771')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
-        <p>${t('Eighteen ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Achtzehn Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
+        <p>${t('Nineteen ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Neunzehn Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
         <a class="all" href="${drawn('resolution')}">${t('Open the Resolution','Die Resolution öffnen')}</a><nav aria-label="${t('More on the ships','Mehr zu den Schiffen')}"><a href="${links.ships}">${t('All ships','Alle Schiffe')}</a></nav></div>
       <ul aria-label="${t('Ships','Schiffe')}">${startShipDetails.map(([id,name,year])=>`<li><a href="${drawn(id)}"><img src="./ships/${id}/cover.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const order=id=>links.orders+'&orders='+id
