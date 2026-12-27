@@ -240,8 +240,8 @@ export function createShips(leave){
   const places={c:['in casemates in the ship’s side','in Kasematten an der Seite'],s:['on single mounts','auf Einzellafetten'],aa:['against aircraft','gegen Flugzeuge'],lower:['on the lower gun deck','im unteren Batteriedeck'],spar:['on the fourth gun deck','im vierten Batteriedeck'],middle:['on the middle gun deck','im mittleren Batteriedeck'],upper:['on the upper gun deck','im oberen Batteriedeck'],main:['on the gun deck','im Batteriedeck'],ends:['on quarterdeck and forecastle','auf Achterdeck und Back']}
   // One line of the armament, such as "8x38cm 4t2". The format is explained in data/ship-guns.txt.
   function gun(text){
-    const planes=/^(~?)(\d+) planes$/.exec(text)
-    if(planes)return [(planes[1]?t('about ','etwa '):'')+planes[2],t('aircraft','Flugzeuge'),'']
+    const planes=/^(~?)(\d+) (planes|mines)$/.exec(text)
+    if(planes)return [(planes[1]?t('about ','etwa '):'')+planes[2],planes[3]==='mines'?t('mines','Minen'):t('aircraft','Flugzeuge'),'']
     if(text==='ram')return ['1',t('ram','Rammsporn'),t('under water at the bow','unter Wasser am Bug')]
     const [,n,size,unit,place='']=/^(\d+|\?)x([\d./]+)(in|cm|mm|pdr|livre|libra)(?: (.+))?$/.exec(text),cm=number(Math.round(size*(unit==='in'?25.4:unit==='cm'?10:1))/10)
     const what=place==='tt'?t('torpedo tube','Torpedorohr'):t('gun','Geschütz')
@@ -257,7 +257,7 @@ export function createShips(leave){
     else if(arms.u)notes.push(t('This is the usual armament of ships of this navy with so many guns, not a list for this very ship.','Das ist die übliche Bewaffnung von Schiffen dieser Marine mit so vielen Kanonen, keine Liste genau dieses Schiffs.'))
     else notes.push(t(`As in ${arms.y}.`,`Stand ${arms.y}.`))
     if(arms)notes.push(arms.s?t('Source: ','Quelle: '):t('Not yet compared with a source.','Noch nicht mit einer Quelle verglichen.'))
-    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gun(w);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
+    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gun(w);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes|mines/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
   }
   const section=(title,...parts)=>make('section','',make('h3','',title),...parts)
   /** The guns with their number in large figures, and a dot in the colour of the calibre for each of them, deck by deck. */

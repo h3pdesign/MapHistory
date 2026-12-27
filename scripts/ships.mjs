@@ -12,6 +12,7 @@ import '../src/coldWarClasses.js'
 import '../src/merchantClasses.js'
 import '../src/navies/index.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
+import {landModels} from '../src/land/register.js'
 import {modelOf} from '../src/shipModel.js'
 import {isOared} from '../src/oaredShip.js'
 import {sizes} from '../src/voyageModels.js'
@@ -49,7 +50,7 @@ for(const line of [...lines('data/ships.txt'),...navies('ships'),...liners]){
   else e[field]=cells(rest)
 }
 const types=new Map(lines('data/ship-types.txt').flatMap(l=>{const [kinds,...rest]=cells(l);return kinds.split(' ').map(k=>[k,rest])}))
-const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
+const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes| mines|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
 // Exact types and guns, see the first lines of data/ship-guns.txt
 const gunSource=new Map,usual=[],exact=new Map,glossary=[],arms=[]
 for(const line of [...lines('data/ship-guns.txt'),...navies('guns')]){
@@ -132,7 +133,9 @@ for(const id of listed)for(const name of new Set(shipsOf(id).map(s=>s.name).filt
   voyages.get(name).push([id,j.year,j.years,j.people,j.en,j.de,sources.get(id)||''])
 }
 
-const exactUsed=new Set,index=[],details={},pictures=new Map(),used=new Set
+const exactUsed=new Set,index=[],details={},pictures=new Map()
+// Tanks, guns and soldiers stand in the same register, so a ship never takes the address of one, as the carrier Archer would.
+const used=new Set(landModels.map(s=>s.id))
 const pictureOf=({own,...m})=>{const key=m.model==='voyage'?m.name:m.model==='liner'?'liner-'+m.name:[m.hull,m.kind,m.look,m.nation||'',m.flag].filter(Boolean).join('-').toLowerCase();pictures.set(key,m);return key}
 function add(id,row,more){
   if(used.has(id))fail('Two ships with the id '+id)
