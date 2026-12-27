@@ -5,12 +5,12 @@ import {openTurret} from './moreTanks.js'
 const green=[soviet,'#465231'],desert=[sand,'#a88e58'],nato=['#4f5d3b','#5b4630','#2b2c28'],leaf=['#565c3a','#47502f'],up=[0,0,Math.PI/2]
 
 /** Running gear and lower hull of the Panzer IV, also under the self-propelled guns. long: metres more than the tank. */
-function four(k,long=0){
+export function four(k,long=0){
   k.running({z:1.23,wide:.4,ends:[[2.45+long,.76,.36],[-2.6-long,.64,.3]],road:row(-2.05-long,1.7+long,8),r:.235,y:.3,bogies:'leaf',rollers:row(-1.7-long,1.4+long,4),rollerY:1.02,link:.13,style:'bolts'})
   k.fender(-2.95-long,2.85+long,1.07,1.24,.44)
 }
 /** The carrier of the Hummel and the Nashorn: engine in the middle, the open room for the gun at the back. */
-function gunCarrier(k,high){
+export function gunCarrier(k,high){
   const {body,box,P}=k
   four(k,.12);body([[-3.0,1.0],[-2.75,.45],[2.45,.4],[2.98,.82],[1.55,1.42],[-2.95,1.42]],.98)
   body([[-2.95,1.2],[1.6,1.2],[1.05,1.62],[-2.95,1.62]],[[1.2,1.4],[1.62,1.34]])
@@ -20,7 +20,7 @@ function gunCarrier(k,high){
   k.equip({tow:[[2.75,.68,.7],[-2.9,.7,.7]],spare:[[2.35,1.08,.45,3,.38,-.4]],tools:[[.6,1.4,1.42]],masts:[[-2.7,high-.1,-1.0]],jack:[[-3.02,1.2,.2]],cable:[[[1.4,1.26,-1.42],[.4,1.2,-1.43],[-1,1.2,-1.43],[-2.2,1.27,-1.42]]]});k.lamp(2.5,1.25,-1.15,.08);k.exhaust(-1.6,1.18,-1.44,.9,.07)
 }
 /** The plates that hang in front of the wheels. */
-const skirts=(k,x0,x1,y,high,z,n)=>{const w=(x1-x0)/n;for(const s of mirror)for(let i=0;i<n;i++){k.box([x0+w*(i+.5),y,s*z],[w-.025,high,.012],k.P,[-s*.03,0,0]);k.stud([x0+w*(i+.12),y+high*.38,s*(z+.006)],.018,k.steel,[0,-s*Math.PI/2,0])}}
+export const skirts=(k,x0,x1,y,high,z,n)=>{const w=(x1-x0)/n;for(const s of mirror)for(let i=0;i<n;i++){k.box([x0+w*(i+.5),y,s*z],[w-.025,high,.012],k.P,[-s*.03,0,0]);k.stud([x0+w*(i+.12),y+high*.38,s*(z+.006)],.018,k.steel,[0,-s*Math.PI/2,0])}}
 /** A tyre with its rim for armoured cars, outside at s. */
 export function tyre(k,x,s,z,r,w){
   k.at([x,r+.01,s*z],[0,s>0?-Math.PI/2:Math.PI/2,0],()=>{
@@ -34,13 +34,13 @@ export function tyre(k,x,s,z,r,w){
 /** A mudguard bent round the upper half of a wheel. */
 export const guard=(k,x,s,z,r,w,from=0,to=Math.PI)=>k.loft([-.5,.5].map(q=>[...Array.from({length:11},(_,i)=>[r,from+(to-from)*i/10]),...Array.from({length:11},(_,i)=>[r-.02,to-(to-from)*i/10])].map(([d,a])=>[x+Math.cos(a)*d,r*.86+Math.sin(a)*d,s*(z+q*w)])),k.P,{smooth:false})
 /** The small round turret with the 2-pounder of the Tetrarch and the Daimler. */
-function twoPounder(k,x,y){
+export function twoPounder(k,x,y){
   const {P,box}=k
   k.tower([[.62,.36],[.3,.64],[-.4,.64],[-.72,.36]],y,y+.52,P,{top:.86});k.shield([.62+x,y+.27,0],[.18,.34,.5]);k.gun([.68+x,y+.27,0],1.25,.034,{collar:.12});k.mg([.72+x,y+.27,.18],.32)
   k.hatch(-.2+x,y+.52,.2,.22);k.hatch(-.2+x,y+.52,-.26,.2);box([-.78+x,y+.24,0],[.22,.28,.7],P);k.equip({scopes:[[.22+x,y+.52,.2],[.22+x,y+.52,-.2]],pots:[[.1+x,y+.26,.66]],masts:[[-.6+x,y+.5,-.3]]})
 }
 /** Chassis of the Type 97 for the Ho-Ni and the Chi-Nu. */
-function chiha(k){
+export function chiha(k){
   k.running({z:1.0,wide:.33,ends:[[2.35,.8,.32],[-2.3,.65,.28]],road:row(-1.65,1.6,6),r:.27,y:.34,rollers:[-1.2,0,1.25],rollerY:1.0,rollerR:.09,link:.12,style:'spoke'})
   k.body([[-2.7,1.1],[-2.45,.42],[2.1,.4],[2.75,.78],[2.35,1.0],[1.45,1.12],[1.3,1.5],[-.9,1.5],[-2.65,1.25]],[[.4,.78],[1.05,.8],[1.07,1.12],[1.5,1.0]]);k.fender(-2.7,2.7,1.08,1.02,.36)
   k.equip({tow:[[2.5,.66,.5],[-2.55,.7,.5]],tools:[[-1.7,1.25,1.02]],cable:[[[1.0,1.16,-1.1],[0,1.13,-1.12],[-1.4,1.16,-1.1]]],jack:[[-2.3,1.28,.7]]});k.lamp(2.4,1.05,0,.09);for(const s of mirror)k.exhaust(-1.7,1.25,s*1.02,1.0,.09);k.grille(-2.35,-1.1,1.42,-.55,.55,8)
