@@ -1,6 +1,7 @@
 import {landKit} from './kit.js'
 import {gunKit,looks} from './gunKit.js'
 import {cannons,metalOf,outlineOf} from './cannons.js'
+import {start} from '../partMarks.js'
 
 // The guns on wooden carriages of cannons.js as they are seen from near in the register. The measures come from there, what a kind of gun or only one of them has from the table below.
 // carriage: cheeks (two long cheeks of wood), block (short cheeks on one beam), plates (cheeks of iron). up lifts the barrel above its usual height over the axle, trail is the length behind the axle.
@@ -21,11 +22,13 @@ export function fineCannon(id,fine=1){
   const q=modern==='bange'?.36:c.howitzer||c.unicorn?.42:.43,b=-L*q,m=b+L,wall=cal*(c.howitzer?.78:.92),outline=modern&&outlineOf(c,b,wall),t=R+.24+(f.up||0),tilt=f.tilt??(c.howitzer?.2:.045),rt=cal*.44,gap=many?.24:cal*1.35+.05,T=-(f.trail||(kind==='block'?2.25:2.35+L*.12)),small=Math.min(1,c.wheel/1.3)
   const rod=['#54585c','iron']
 
+  start('wheel')
   // Wheels and axle
   for(const s of sides)kit.wheel([0,R,s*half],s,{kind:'cart',r:R,n:c.wheel>1.5?14:f.strakes?10:12,strakes:!!f.strakes||c.wood==='#c29a3c',look:W,w:.078*small})
   const bed=[[-half+.2,.05],[-gap-.09,.078],[gap+.09,.078],[half-.2,.05]];loft(bed.map(([z,h])=>[[-h*.85,R-h,z],[h*.85,R-h,z],[h*.85,R+h,z],[-h*.85,R+h,z]]),kind==='plates'?dark:W);bar([0,R,-half+.05],[0,R,half-.05],.033,dark,.033,16)
   if(kind!=='plates')for(const s of sides)for(const z of [gap+.16,half-.24])if(z<half-.2)for(const [x,y,a,h] of [[.075,0,.006,.15],[-.075,0,.006,.15],[0,.08,.15,.006],[0,-.08,.15,.006]])box([x,R+y,s*z],[a,h,.035],dark)
 
+  start('carriage')
   // What a cheek is made of: a plank with a rounded front, a strip of iron along its upper edge, bands and bolts
   const thick=(kind==='block'?.072:.088)*Math.min(1,.55+cal*4),yAt=line=>x=>{let i=1;while(i<line.length-1&&x<line[i][0])i++;const [a,e]=[line[i-1],line[i]];return a[1]+(e[1]-a[1])*(x-a[0])/((e[0]-a[0])||1)}
   const notch=kit.circle(rt+.004,9,0,t+.01,0,-Math.PI),saddle=(line)=>{const out=[];for(const p of line)out.push(...p==='notch'?notch:[p]);return out}
@@ -123,11 +126,13 @@ export function fineCannon(id,fine=1){
     }else screw(Math.max(xs,-.6),R+.05,true)
     railTop=x=>yAt(top)(x)
   }
+  start('seat')
   // Seats on the axle for two men
   if(f.seats)for(const s of sides){const z=s*(gap+half-.05)/2;box([-.02,R+.2,z],[.3,.025,.3],W);bar([.05,R+.05,z],[.05,R+.2,z],.012,dark);bar([-.1,R+.05,z],[-.1,R+.2,z],.012,dark);tube([[-.17,R+.2,z-s*.14],[-.19,R+.42,z-s*.14],[-.19,R+.42,z+s*.14],[-.17,R+.2,z+s*.14]],[.01,.01,.01,.01],dark,{n:6});box([.24,R-.24,z],[.13,.02,.26],W);for(const o of sides)bar([.1,R+.18,z+o*.12],[.25,R-.24,z+o*.12],.009,dark)}
   if(f.boxes)for(const s of sides){const z=s*(gap+half-.05)/2;box([-.0,R+.17,z],[.34,.19,Math.min(.3,half-gap-.2)],W);box([0,R+.275,z],[.37,.022,Math.min(.33,half-gap-.17)],W);for(const x of [-.11,.11])box([x,R+.18,z],[.03,.215,Math.min(.335,half-gap-.165)],dark)}
   if(f.iron)for(const s of sides)for(let i=0;i<7;i++){const x=-1-i*.17;ring([x,railTop(x)-.1,s*(gap+thick*.5+.022)],.05,.009,dark,[],16)}
 
+  start('barrel')
   // Barrel. The outline runs through bands that stand out, each with a round middle between two fillets
   at([0,t+.01,0],[0,0,tilt],()=>{
     k.muzzle([m,0,0],many?.013:cal,many?'burst':'gun')
@@ -230,6 +235,7 @@ export function fineCannon(id,fine=1){
 
   tools()
   function tools(){
+    start('rammer')
     // Sponge and rammer in their hooks beside the carriage, bucket under the axle, lever at the trail
     const side=gap+thick+.07,l0=Math.max(-1.85,T+.35),p=[l0,railTop(l0)-.03,side],e=[.42,R+(kind==='plates'?.13:.1),side],way=e.map((v,i)=>v-p[i]),d=Math.hypot(...way),u=way.map(v=>v/d),on=l=>e.map((v,i)=>v+u[i]*l)
     if(!f.high&&!many){bar(p,e,.017,wood,.017,12);bar(on(-.02),on(.02),cal*.36,wood,cal*.42,16);bar(on(.02),on(.2),cal*.43,['#d6ccb4','fur'],cal*.4,18);bar(on(-d-.02),on(-d+.12),cal*.42,wood,cal*.3,16);for(const l of [-.45,-d*.55,-d+.5]){const [x,y,z]=on(l);ring([x,y,z],.024,.006,dark,[0,Math.PI/2,0],14);bar([x,y,z-.02],[x,y,gap+thick*.3],.007,dark,.007,6)}}
@@ -252,6 +258,7 @@ export function fineCannon(id,fine=1){
       for(let i=0;i<5;i++)stand([.45-i*cal*1.45,0,z+(i%2)*cal*.9],()=>{const r=cal*.485;crisp([[0,0],[0,r*.92],[cal*.1,r],[l*.6,r]],ball0,{n:22});turned([[l*.6,r],[l*.74,r*.9],[l*.88,r*.6],[l*.94,r*.34]],ball0,{n:22});crisp([[l*.94,r*.34],[l*.96,r*.34],[l*.96,r*.22],[l,r*.2],[l,0]],brass,{n:14});for(const x of studs?[.12,.5]:[.1])crisp([[l*x,r*1.01],[l*x,r*1.05],[l*(x+.1),r*1.05],[l*(x+.1),r*1.01]],studs?copper:['#8f9192','metal'],{n:22})})
       for(let i=0;i<3;i++)stand([.35-i*cal*1.7,0,z+cal*2.6],()=>turned([[0,0],[0,cal*.42],[cal*.15,cal*.47],[cal*1.5,cal*.46],[cal*1.75,cal*.24],[cal*1.9,cal*.3],[cal*1.95,0]],canvas,{n:16}));return
     }
+    start('ammo')
     // A pile of round shot in a wooden frame, and rounds with the shot tied to its bag of powder or loose powder with its ladle
     const r=cal*.485,x0=.42,n=3;for(const o of sides){box([x0-cal,.018,z+cal*.86+o*cal*1.55],[cal*3.6,.036,.04],wood);box([x0-cal+o*cal*1.75,.018,z+cal*.86],[.04,.036,cal*3.1],wood)}
     for(let l=0;l<n;l++)for(let i=0;i<n-l;i++)for(let j=0;j<n-l-i;j++)ball([x0-(i+j/2+l/2)*cal,r+l*cal*.816,z+(j*.866+l*.289)*cal],r,ball0,{n:18})
@@ -260,6 +267,7 @@ export function fineCannon(id,fine=1){
     else{const y=.19;stand([x1-.05,0,z+.05],()=>{crisp([[0,0],[0,.125],[.06,.142]],wood,{n:22});turned([[.06,.142],[.17,.152],[.28,.142]],wood,{n:22});crisp([[.28,.142],[.34,.125],[.34,.112],[.325,.112],[.325,0]],wood,{n:22});for(const x of [.03,.085,.255,.31])crisp([[x-.012,.13],[x-.012,.131+.05*(.17-Math.abs(x-.17))+.012],[x+.012,.131+.05*(.17-Math.abs(x-.17))+.012],[x+.012,.13]],[['#a88a57'],'wood'],{n:22})})
       // Ladle of copper for loose powder
       bar([x1-.5,.02,z-.12],[x1+1.0,.03,z+.42],.015,wood,.015,10);at([x1-.5,.03,z-.12],[0,-2.79-.0,0],()=>loft([0,cal*2].map(x=>Array.from({length:9},(_,i)=>{const a=Math.PI+i/8*Math.PI;return [x,Math.sin(a)*cal*.4+cal*.4,Math.cos(a)*cal*.42]})),copper))}
+    start('rammer')
     // The stick with the slow match, set in the ground
     const s=[-.55,0,z+.12];bar(s,[s[0]-.05,.78,s[2]],.013,wood,.012,10);for(let i=0;i<5;i++)ring([s[0]-.03-i*.003,.45+i*.022,s[2]],.02,.007,rope,[Math.PI/2,.12*(i%2?1:-1),0],14);for(const o of sides)tube([[s[0]-.05,.76,s[2]],[s[0]-.05,.83,s[2]+o*.03],[s[0]-.05,.9,s[2]+o*.012],[s[0]-.05,.92,s[2]+o*.04]],[.008,.007,.006,.004],dark,{n:7})
   }

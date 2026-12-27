@@ -1,6 +1,10 @@
 import * as T from 'three'
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {airscrew,block,hoop,inline,lathe,person,pipe,plate,sides} from './earlyPlaneParts.js'
+import {named,merged,stamped} from './partMarks.js'
+// The parts that a tap on a model can name
+boat=named('gondola',boat);warCar=named('gondola',warCar);cabin=named('gondola',cabin);saloon=named('gondola',saloon);pod=named('enginecar',pod)
+gun=named('mg',gun);vanes=named('rudder',vanes);cross=named('fin',cross);boxes=named('fin',boxes);keel=named('keel',keel)
+lattice=named('keel',lattice);outrigger=named('airscrew',outrigger)
 
 // Gondolas, engine cars, fins and fittings of the airships of src/airships.js. x counts in metres from the nose to the stern, y up, z to starboard.
 // Every part carries its colour in its corners, so that a whole ship is one mesh of matt things, one of metal and one of glass, besides the hull and the propellers.
@@ -18,7 +22,7 @@ export function airshipKit({L,group,props,own,fine,more,rim}){
   const add=(g,name)=>{
     const [colour,kind]=tones[name],c=new T.Color(colour),n=g.attributes.position.count
     g.deleteAttribute('uv');if(!g.index)g.setIndex(Array.from({length:n},(_,i)=>i))
-    g.setAttribute('color',new T.Float32BufferAttribute(Float32Array.from({length:n*3},(_,i)=>i%3?i%3<2?c.g:c.b:c.r),3));heaps[kind].push(g)
+    g.setAttribute('color',new T.Float32BufferAttribute(Float32Array.from({length:n*3},(_,i)=>i%3?i%3<2?c.g:c.b:c.r),3));heaps[kind].push(stamped(g))
   }
   // Closed bodies turn their faces outwards.
   const solid=(points,index)=>{
@@ -46,7 +50,7 @@ export function airshipKit({L,group,props,own,fine,more,rim}){
   kit.pair=(x,y,r,blades)=>airscrew(kit,{x,y,r,blades,wood:blades===2,hub:r*.075,cone:blades===2?undefined:r*.13})
   kit.finish=()=>heaps.forEach((list,i)=>{
     if(!list.length)return
-    const mesh=new T.Mesh(own(mergeGeometries(list)),own(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,shadowSide:T.BackSide,...kinds[i]})))
+    const mesh=new T.Mesh(own(merged(list)),own(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,shadowSide:T.BackSide,...kinds[i]})))
     for(const g of list)g.dispose()
     mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
   })
