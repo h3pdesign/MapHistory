@@ -108,7 +108,10 @@ const openers={
   async start(link){
     start??=adopt((await import('./start.js')).createStart(go),'header')
     start.showModal()
-    if(query(link).has('search'))start.querySelector('[type=search]').select()
+    const asked=query(link)
+    if(asked.has('search'))start.querySelector('[type=search]').select()
+    // The menu leads to these two sections, which have no view of their own.
+    for(const id of ['today','stories'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
   maps(link){ startMaps(query(link).get('region')) },
   async battles(link){
@@ -347,7 +350,7 @@ let teller,steered=false
 async function tell(link,fresh){
   const [{storyPlayer},{stories}]=await Promise.all([import('./storyPlayer.js'),import('./stories/index.js')])
   const story=stories.find(s=>s.id===query(link).get('id'))
-  if(!story)return go('start')
+  if(!story)return go('start',links.start+'?stories')
   if(fresh)trail.leaving(true)
   teller??=storyPlayer(async(to,address)=>{
     steered=true

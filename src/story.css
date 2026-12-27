@@ -45,6 +45,7 @@
   .storyText{grid-area:3/1;padding:6px 0 10px}
   .storyBar .storyText h2{font-size:19px}
   .storyText h2 span{margin-left:8px;font-size:12px}
+  .storyBar .storyText p{font-size:14px;line-height:1.43}
 }
 @media(max-height:480px){
   :root.telling{--tale:calc(104px + env(safe-area-inset-bottom))}

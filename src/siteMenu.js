@@ -1,5 +1,5 @@
 // The menu "More" of the header: every section of the site in four groups. src/sections.js loads it at the first tap.
-import {Search,Anchor,Boxes,BookOpen,Building2,Castle,Cog,Compass,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Scale,Shield,Ship,Swords,Church,createElement} from 'lucide'
+import {Search,Anchor,Boxes,BookOpen,Building2,CalendarDays,Castle,Cog,Compass,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Scale,Shield,Ship,Signpost,Swords,Church,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links} from './links.js'
 
@@ -8,7 +8,8 @@ const t=(en,de)=>language==='de'?de:en
 export const groups=[
   [['Maps and journeys','Karten und Reisen'],[
     [History,links.history,['History of the World','Weltgeschichte']],[Compass,links.expeditions,['Expeditions','Expeditionen']],[Swords,links.battles,['Battles','Schlachten']],
-    [Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Microscope,links.research,['Research','Forschung']]]],
+    [Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Microscope,links.research,['Research','Forschung']],
+    [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[CalendarDays,links.start+'?today',['On this day','An diesem Tag']]]],
   [['Models in 3D','Modelle in 3D'],[
     [Boxes,links.models,['All models','Alle Modelle']],[Ship,links.ships,['Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen']],[Castle,links.castles,['Castles','Burgen']],
     [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Landmark,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],
