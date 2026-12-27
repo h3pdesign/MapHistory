@@ -1,4 +1,4 @@
-import {Atom,Cog,Earth,FlaskConical,HeartPulse,Leaf,PawPrint,Pi,Telescope} from 'lucide'
+import {Atom,Cog,Earth,FlaskConical,HeartPulse,Leaf,Orbit,PawPrint,Pi,Telescope} from 'lucide'
 import {labs} from './scienceLabs.js'
 
 // Fields, cultures and periods of the science section. The entries come from scripts/science.py.
@@ -89,13 +89,26 @@ export const placeOf=year=>{
   return starts[i]+shares[i]*Math.min(1,Math.max(0,(year-from)/(to+1-from)))
 }
 /** The filters of an address such as #science?culture=greek&field=plants. Unknown values are left out. ?lab=id leads to the entry of an experiment. */
+/** The section on atoms stands beside the nine fields. It takes its entries from physics and chemistry: those of its experiments and these. */
+export const atoms={id:'atoms',name:['Atoms','Atome'],icon:Orbit,colour:'light-dark(#2b3a8f,#93a5ff)',
+  text:['Nobody can see an atom with the eye. Yet Maxwell calculated how molecules fly, Thomson found a part of the atom, Rutherford its nucleus, and in the end light and matter turned out to be wave and grain at once. The most famous experiments stand here to be tried.','Kein Auge kann ein Atom sehen. Und doch berechnete Maxwell, wie Moleküle fliegen, Thomson fand einen Teil des Atoms, Rutherford seinen Kern, und am Ende waren Licht und Materie Welle und Korn zugleich. Die berühmtesten Versuche stehen hier zum Ausprobieren.'],links:[]}
+export const halls=[...fields,atoms]
+export const ofAtoms=new Set([...labs.filter(({atom})=>atom).flatMap(({entries})=>entries),
+  '-430 Democritus explains the world by atoms','1803 Dalton\'s atomic theory','1895 Röntgen discovers X-rays','1912 X-rays show the inside of crystals',
+  '1924 Bose counts light in a new way','1930 Cyclotron','1932 Chadwick discovers the neutron','1935 Yukawa predicts the meson',
+  '1939 Pauling explains how atoms hold together','1949 Radiocarbon tells the age','1956 The ghost particle is caught','1956 Madame Wu shows that nature knows left from right',
+  '1964 Quarks, the smallest parts','1981 Scanning tunnelling microscope','1982 Particles that stay linked over a distance','1995 Atoms march in step',
+  '1998 Neutrinos have a mass','2004 Graphene','2008 Large Hadron Collider starts','2012 The Higgs boson is found'
+])
+/** Tells whether an entry belongs to a field or to the section on atoms. */
+export const within=(row,field)=>field==='atoms'?ofAtoms.has(row[0]+' '+row[1]):row[2]===field
 export function filtersOf(address,rows,paths=[]){
   const query=new URLSearchParams(address.split('?')[1]),known=(name,list)=>list.some(({id})=>id===query.get(name))?query.get(name):''
   const entry=query.get('entry')||labs.find(({id})=>id===query.get('lab'))?.entries[0]
-  return {field:known('field',fields),culture:known('culture',cultures),path:paths.find(([id])=>id===query.get('path'))?.[0]||'',entry:entry&&rows.find(row=>row[0]+' '+row[1]===entry)||null}
+  return {field:known('field',halls),culture:known('culture',cultures),path:paths.find(([id])=>id===query.get('path'))?.[0]||'',entry:entry&&rows.find(row=>row[0]+' '+row[1]===entry)||null}
 }
 /** The entries that fit field, culture and search words, which may name people and places in both languages. */
 export function matching(rows,{field='',culture='',words=''}){
   const plain=text=>text.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),parts=plain(words).split(/\s+/).filter(Boolean)
-  return rows.filter(row=>(!field||row[2]===field)&&(!culture||row[3]===culture)&&(!parts.length||(text=>parts.every(part=>text.includes(part)))(plain([row[0],row[1],row[5],...row.slice(9,13),...row[15].flat()].join(' ')))))
+  return rows.filter(row=>(!field||within(row,field))&&(!culture||row[3]===culture)&&(!parts.length||(text=>parts.every(part=>text.includes(part)))(plain([row[0],row[1],row[5],...row.slice(9,13),...row[15].flat()].join(' ')))))
 }

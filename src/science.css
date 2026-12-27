@@ -191,7 +191,8 @@
 @media(prefers-reduced-motion:reduce){.sciPicture img,.sciWall img{transition:none}}
 /* The table for experiments, built by src/labs/bench.js. Its screen is dark in both settings. */
 .labBench{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}
-.labScreen{position:relative;height:clamp(280px,46vh,440px);overflow:hidden;background:#0e191d;color:#e6eeec}
+.labScreen{position:relative;height:clamp(280px,46vh,440px);overflow:hidden;color:#e6eeec;background:radial-gradient(ellipse at 50% 40%,#1b2d33,#0e191d 62%,#0a1215)}
+.labScreen::before{content:'';position:absolute;inset:0;background:linear-gradient(#ffffff09 1px,#0000 1px) 0 0/100% 32px,linear-gradient(90deg,#ffffff09 1px,#0000 1px) 0 0/32px 100%;mask:radial-gradient(ellipse at 50% 40%,#000,#0000 78%)}
 .labScreen canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .labScreen canvas:focus-visible{outline:2px solid #ffd166;outline-offset:-3px}
 #science .labPanel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 30px;padding:16px 18px 18px}
@@ -211,6 +212,7 @@
 .labReadings{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
 .labReadings dt{font-size:12px;color:var(--muted)}
 .labReadings dd{margin:0;font-size:18px;font-weight:620;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+#science dd sup{font-size:.68em;line-height:0}
 .labTold{margin:0;font-size:14px;line-height:1.55;min-height:4.6em}
 .labKeyLine{position:absolute;left:14px;bottom:10px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;margin:0;font-size:12.5px;pointer-events:none}
 .labKeyLine i{width:10px;height:10px;margin-left:6px;border-radius:50%}
@@ -242,6 +244,7 @@
 .sciPlan>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sciHall,.sciDoor{--wall:color-mix(in oklab,var(--solid) 64%,#26312f)}
 #science .sciDoor{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 30%));position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:end;justify-content:stretch;gap:0 14px;height:124px;padding:0 20px 18px;border-radius:3px;overflow:hidden;color:#fff;text-align:left;white-space:normal;background:radial-gradient(75% 95% at 50% 0,#fff3d833,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 9%),var(--paint) calc(100% - 9px),color-mix(in oklab,var(--paint),#fff 26%) 0)}
+@media (min-width:641px){.sciDoor:last-child{grid-column:1/-1}}
 #science .sciDoor:hover{filter:brightness(1.1)}
 .sciDoor>svg{position:absolute;top:14px;right:16px;width:74px;height:74px;stroke-width:1.1;opacity:.42}
 .sciNo{grid-row:1/3;align-self:end;font:normal 58px/.86 var(--serif);letter-spacing:-2px;opacity:.62;font-variant-numeric:lining-nums}
@@ -265,7 +268,7 @@
 .sciHall>.sciDesk{padding:18px 0 34px}
 .sciChoose{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 #science .sciChoose button{height:36px;gap:7px;padding:0 13px;border-radius:4px;background:#ffffff21;color:#fff;font-size:13.5px}
-#science .sciChoose button:hover{background:#ffffff38}
+#science .sciChoose button:hover:not([aria-pressed=true]){background:#ffffff38}
 #science .sciChoose [aria-pressed=true]{background:#fff;color:#1d2523}
 .sciChoose small{padding:0 5px;border-radius:4px;background:#ffd166;color:#1a1608;font-size:11px;font-weight:700;line-height:17px}
 .sciTable{border-radius:12px;overflow:hidden;background:var(--surface);color:var(--text);box-shadow:0 18px 30px -14px #000a}
@@ -333,7 +336,6 @@ math{overflow-x:auto;overflow-y:hidden;max-width:100%}
   :is(.sciPlan,.sciLabs,.sciNext),.sciHall>:is(.hallHead,.sciDesk,.sciWallHead,.sciBoards){width:calc(100% - 32px)}
   .sciPlan>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #science .sciDoor{height:112px;padding:0 12px 16px;gap:0 9px}
-  .sciDoor:last-child{grid-column:1/-1}
   .sciDoor>svg{top:8px;right:8px;width:38px;height:38px}
   .sciNo{font-size:42px}
   .sciDoor strong{font-size:19px}

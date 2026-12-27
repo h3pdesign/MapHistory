@@ -5,6 +5,7 @@
 import {classOf,enrol} from '../steelShip.js'
 import {carrier,storeys,withTower} from '../steelTowers.js'
 import {cruisers,cruiserGuns} from './americanCruisers.js'
+import {destroyers,oldDestroyers} from './americanBoats.js'
 import {fitted,navy,sea,pre} from './americanKit.js'
 import {baskets} from '../unbuiltClasses.js'
 const at=(base,more)=>({...base,...more}),on=(bow,stern)=>x=>Math.round((bow-x)/(bow-stern)*1e4)/1e4
@@ -104,5 +105,5 @@ const outfit={
   arkansas:[arkansas,{net:[40.5,1.8],rafts:[[2,20,5.7,11.6]],whips:[[14,3,13.2,8]],nests:[[19,3.8,13.2],[24,3.8,13.2]]}],
   idaho:[idaho,{net:[36.8,2],more:[[24.4,29.6,1.4]],rafts:[[4,18,6.7,11.6]],whips:[[9,4,13.6,8],[20,4,13.6,7]],nests:[[12,4.6,13.6],[17,4.6,13.6]]}]
 }
-enrol({southcarolina,delaware,florida,wyoming,arkansas,idaho,indiana95,iowa97,kearsarge,illinois,maine02,virginia06,connecticut06,langley22,ranger,wasp40,sangamon,commencement,charger,bogue,longisland,wolverine,sable,midway45,...cruisers,...Object.fromEntries(Object.entries(outfit).map(([name,[c,more]])=>[name,fitted(c,more)]))},
-  {...cruiserGuns,u12a:[10.4,8.4,2.9,2,11.4,.4,140],u12p:[9,7.8,2.9,2,8.2,.4,135],u13:[8.8,7.8,3,2,7.2,.44,135],u8s:[5.4,4.8,2.3,2,6.4,.26,135]},['essex','yorktown','independence','casablanca','southdakota','northcarolina','alaska','arkansas','idaho','ranger','wasp40','sangamon','commencement','charger','bogue','longisland','midway45','omaha',...Object.keys(cruisers).filter(name=>/4\d$/.test(name))])
+enrol({southcarolina,delaware,florida,wyoming,arkansas,idaho,indiana95,iowa97,kearsarge,illinois,maine02,virginia06,connecticut06,langley22,ranger,wasp40,sangamon,commencement,charger,bogue,longisland,wolverine,sable,midway45,...cruisers,...destroyers,...Object.fromEntries(Object.entries(oldDestroyers).map(([name,[c]])=>[name,c])),...Object.fromEntries(Object.entries(outfit).map(([name,[c,more]])=>[name,fitted(c,more)]))},
+  {...cruiserGuns,u12a:[10.4,8.4,2.9,2,11.4,.4,140],u12p:[9,7.8,2.9,2,8.2,.4,135],u13:[8.8,7.8,3,2,7.2,.44,135],u8s:[5.4,4.8,2.3,2,6.4,.26,135]},['essex','yorktown','independence','casablanca','southdakota','northcarolina','alaska','arkansas','idaho','ranger','wasp40','sangamon','commencement','charger','bogue','longisland','midway45','omaha',...Object.keys({...cruisers,...destroyers}).filter(name=>/4\d$/.test(name)&&name!=='clemson41')])
