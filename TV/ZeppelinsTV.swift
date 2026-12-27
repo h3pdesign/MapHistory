@@ -47,7 +47,7 @@ struct ZeppelinData: Decodable, Sendable {
     static let shared:ZeppelinData?=CollectionFiles.read("zeppelins/index")
     static let lists=[("flights",["Flyovers","Rundflüge"]),("ships",["Airships","Luftschiffe"]),("people",["People","Menschen"])]
     /// The colours of src/zeppelins/scene.js, darker for white ground.
-    static let tones=["early":"#b98500","airline":"#2f8f58","war":"#c0432f","ocean":"#2c74b8","today":"#7d55b0"]
+    static let tones=["early":"#b98500","airline":"#2f8f58","war":"#c0432f","ocean":"#2c74b8","others":"#a8427a","today":"#7d55b0"]
     func list(_ id:String)->[Item] {id=="ships" ? ships:id=="people" ? people:flights}
     func home(_ item:String)->String? {Self.lists.map(\.0).first { list($0).contains { $0.id==item } }}
 }
