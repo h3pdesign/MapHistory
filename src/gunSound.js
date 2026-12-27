@@ -57,8 +57,8 @@ function muskets(context,at,{far=0,pan=0,loud=1}){
   const swell=context.createGain();swell.gain.setValueAtTime(0,t);swell.gain.linearRampToValueAtTime(1,t+.12);swell.gain.setValueAtTime(1,t+long*.5);swell.gain.linearRampToValueAtTime(0,t+long)
   s.connect(swell).connect(g);s.start(t,Math.random()*2.5);s.stop(t+long+.02);s.onended=()=>g.disconnect()
 }
-/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
-export function noise(context,at,{cal,black=false,loud=1,rocket=false,speed=0,far=0,pan=0}){
+/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
+export function noise(context,at,{cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0}){
   const t=Math.max(context.currentTime,at)+lag(far),size=Math.min(1,Math.sqrt(cal/.4)),out=place(context,loud,far,pan)
   const burst=(buffer,type,from,to,long,level,attack=.002,q=.7)=>{
     const s=context.createBufferSource(),f=context.createBiquadFilter(),g=context.createGain()
@@ -66,6 +66,12 @@ export function noise(context,at,{cal,black=false,loud=1,rocket=false,speed=0,fa
     f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+long)
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack);g.gain.exponentialRampToValueAtTime(.0006,t+long)
     s.connect(f).connect(g).connect(out);s.start(t,Math.random()*1.5);s.stop(t+long+.02);return s
+  }
+  if(cold){
+    // A blade or shaft through the air, before it the string of a bow
+    if(cold==='arrow'){const string=context.createOscillator(),g=context.createGain();string.type='triangle';string.frequency.setValueAtTime(190,t);string.frequency.exponentialRampToValueAtTime(85,t+.16);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);string.connect(g).connect(out);string.start(t);string.stop(t+.21)}
+    const [from,to,long]=cold==='arrow'?[2600,900,.3]:cold==='thrust'?[380,1300,.24]:[500,1900,.3]
+    burst(white,'bandpass',from,to,long,.5,long*.35,1.6).onended=()=>out.disconnect();return
   }
   if(rocket){burst(white,'bandpass',420,1500,1.5,.5,.12,2.2);burst(brown,'lowpass',900,140,1.9,.9,.05).onended=()=>out.disconnect();return}
   // 1 for about 700 m/s, and for guns whose shell has no speed given

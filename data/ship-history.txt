@@ -3918,7 +3918,7 @@
 @npb1 https://www.navypedia.org/ships/japan/jap_ss_b1.htm Navypedia, B1 type submarines
 @npsto https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, STo type submarines
 @nps9 https://www.navypedia.org/ships/russia/ru_ss_sixbis.htm Navypedia, IX-bis series submarines
-@somsc http://www.sommergibili.com/scire.htm Sommergibili.com, Scirè
+@ubsc https://uboat.net/italian_submarines/boats/110 uboat.net, Scirè
 @rnorz https://rnsubs.co.uk/boats/subs/the-9th-foltilla/orzel.html Barrow Submariners Association, Orzeł
 @dgw https://www.history.navy.mil/research/histories/ship-histories/danfs/g/george-washington-iii.html Dictionary of American Naval Fighting Ships, George Washington
 @npk19 https://www.navypedia.org/ships/russia/ru_ss_k19.htm Navypedia, K-19
@@ -4024,7 +4024,7 @@
 1945-02 | Sinks the Steuben | Versenkt die Steuben
 1956 | @struck
 
-= scire somsc
+= scire ubsc
 1937-01-30 | @laid
 1938-01-06 | @launch
 1938-04-25 | @commission
