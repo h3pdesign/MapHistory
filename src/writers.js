@@ -29,6 +29,10 @@ export const halls=[
 ]
 // The cloth of the books, one colour for each writer of a hall.
 const cloth=['#7c2f2b','#28456a','#33603f','#8f6c28','#533766','#2a6069','#8c4a24','#4b4f55','#77365b','#5d6430','#1d5a86','#6b3d22']
+// How books were bound: leather with raised bands and a coloured label, then cloth stamped in gold, then plain linen.
+const binding=year=>year<1840?'leather':year<1920?'cloth':'linen'
+// The leather of the titles, one for each cloth.
+const labels=['#1f4632','#6b1b17','#33271f','#6b1b17','#1f4632','#33271f','#25365a','#6b1b17','#25365a','#33271f','#6b1b17','#1f4632']
 const guest=writer=>writer.hall===10
 /** The title in the language of the page, and the title as written if that is another one. */
 export const titleOf=(work,writer)=>{
@@ -62,9 +66,9 @@ export function credit(writer,licences){
 function shelf(writers,open){
   const books=writers.flatMap((writer,i)=>writer.works.map((work,number)=>({writer,work,number,colour:cloth[i%cloth.length]}))).sort((a,b)=>a.work[0][0]-b.work[0][0])
   const spines=books.map(({writer,work,number,colour},i)=>{
-    const [when,written]=work,text=written.length,high=150+(text*7+i*13)%34,lines=Math.ceil(text*6.7/(high-46))
-    const el=button('wrBook',()=>open(writer.id,number),make('span','',written),make('small','',String(when[0])))
-    el.style.cssText=`--cloth:${colour};--tall:${high}px;--thick:${22+lines*13+(text*5+i)%9}px`
+    const [when,written]=work,text=written.length,high=184+(text*7+i*13)%34,lines=Math.ceil(text*6.7/(high-(when[0]<1840?100:82)))
+    const el=button('wrBook '+binding(when[0]),()=>open(writer.id,number),make('span','',written),make('small','',String(when[0])))
+    el.style.cssText=`--cloth:${colour};--label:${labels[cloth.indexOf(colour)]};--tall:${high}px;--thick:${27+lines*13+(text*5+i)%8}px`
     el.title=`${of(writer.name)}: ${titleOf(work,writer)[0]}, ${year(when)}`
     el.setAttribute('aria-label',el.title)
     return {el,writer,words:plain([...work.slice(1),...writer.name].join(' '))}
@@ -164,7 +168,7 @@ export function createWriters(leave){
       make('div','wrWelcome',make('h2','',t('Museum of writers','Museum der Schriftsteller')),make('p','',t(`${writers.length} writers and ${works} of their books, from the minnesingers to Herta Müller: from Germany, Austria, Switzerland, Prague and wherever people wrote in German. In the last hall wait three guests from England. Tap a portrait or a book.`,`${writers.length} Schriftstellerinnen und Schriftsteller und ${works} ihrer Bücher, von den Minnesängern bis Herta Müller: aus Deutschland, Österreich, der Schweiz, Prag und von überall, wo man deutsch schrieb. Im letzten Saal warten drei Gäste aus England. Tippen Sie auf ein Porträt oder ein Buch.`))),
       button('wrFeature',()=>visit('fontane'),framed(fontane),make('span','',make('small','',t('A room of his own','Ein eigenes Zimmer')),make('strong','',of(fontane.name)),make('q','',t('All is quiet here. And yet, from time to time this very spot comes alive.','Alles still hier. Und doch, von Zeit zu Zeit wird es an eben dieser Stelle lebendig.')),
         make('span','',t('His life, his seventeen novels, three ballads to read and the map of his walks through Brandenburg.','Sein Leben, seine siebzehn Romane, drei Balladen zum Lesen und die Karte seiner Wanderungen durch die Mark.')),make('b','',t('Enter','Eintreten'),createElement(ArrowRight)))))
-    wall.replaceChildren(door,...rooms.map(r=>r.el),make('p','wrNotes',t('The choice is ours, and many who belong here are missing. Portraits of the Middle Ages were painted long after the lives of the poets. The colours of the books are invented; books of one colour in a hall belong to one writer.','Die Auswahl ist unsere, und viele, die hierher gehören, fehlen. Die Bilder des Mittelalters entstanden lange nach dem Leben der Dichter. Die Farben der Bücher sind erfunden; Bücher einer Farbe gehören in einem Saal zu einer Person.')))
+    wall.replaceChildren(door,...rooms.map(r=>r.el),make('p','wrNotes',t('The choice is ours, and many who belong here are missing. Portraits of the Middle Ages were painted long after the lives of the poets. The bindings are invented, only their style follows the time of the book: leather, then stamped cloth, then linen. Books of one colour in a hall belong to one writer.','Die Auswahl ist unsere, und viele, die hierher gehören, fehlen. Die Bilder des Mittelalters entstanden lange nach dem Leben der Dichter. Die Einbände sind erfunden, nur ihre Art folgt der Zeit des Buches: Leder, dann geprägtes Leinen, dann schlichtes. Bücher einer Farbe gehören in einem Saal zu einer Person.')))
     plan.draw(rooms)
     filter()
   }

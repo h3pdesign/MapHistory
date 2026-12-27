@@ -34,4 +34,5 @@ An event is linked by its year and English title, so a renamed event must be ren
 - Portraits of the Middle Ages were painted long after the poets died. The page says so.
 - Kurt Tucholsky and Michael Ende have no portrait: we found none that is free to use.
 - Many years of the Middle Ages, and the births of Sebastian Brant and Sophie von La Roche, are uncertain and marked "c.".
-- The colours and sizes of the books are invented.
+- The bindings are invented. Only their style follows the year: leather until 1839, cloth stamped in gold until 1919, then plain linen (`binding` in `src/writers.js`). Medieval works were written by hand and had no such books.
+- The books on the picture of the start page are drawn by `scripts/museumCovers/books.js`.
