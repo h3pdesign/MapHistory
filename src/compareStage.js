@@ -4,6 +4,10 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 import {seaLight} from './seaLight.js'
 import {craftScale} from './compareData.js'
 import {onScheme,shade} from './scheme.js'
+import {start as startPart} from './partMarks.js'
+import {marksIn,partPicker} from './partPick.js'
+import {onTap} from './partTap.js'
+import {bodyOf} from './partWords.js'
 
 // Two models side by side in metres, for src/compare.js. Each keeps the scene and the light it was made for. The camera has no perspective, so that sizes in the
 // picture can be compared wherever a model stands. Nothing moves by itself: a picture is drawn only when something has changed.
@@ -112,9 +116,10 @@ void main(){
 /** The views, tall being the overview on a phone held upright: angle around the models, height above the ground, and how the models stand, in a row beside each other or in a line. */
 const views={over:[28,20,'row'],tall:[54,30,'row'],side:[0,0,'line'],above:[0,90,'row'],front:[90,0,'row']}
 /**
- * The stage in host. changed() is called after each picture. Gives back {canvas,set(slot,entry),view(name),near(slot),zoom(k),marks(),scale(),dispose()}.
+ * The stage in host. changed() is called after each picture, tapped({slot,mark}) after a tap on a part, or with null beside the models. Gives back
+ * {canvas,set(slot,entry),view(name),near(slot),zoom(k),marks(),parts(slot),light(strength),scale(),dispose()}.
  */
-export function compareStage(host,{label='',changed=()=>{},still=false}={}){
+export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=false}={}){
   const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700,calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:still}),canvas=renderer.domElement
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.autoClear=false;renderer.setClearColor(0,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap
@@ -194,6 +199,20 @@ export function compareStage(host,{label='',changed=()=>{},still=false}={}){
     if(turned)arrange(kind)
     fly(framing(world,a*rad,e*rad),jump||turned)
   }
+  // Sets the camera to each model in turn.
+  function each(run){
+    for(const s of slots)if(s){
+      own.matrixWorldInverse.multiplyMatrices(camera.matrixWorldInverse,s.place);own.matrixWorld.copy(own.matrixWorldInverse).invert()
+      run(s,slots.indexOf(s))
+    }
+  }
+  // The parts are only read when somebody asks for them.
+  const picker=partPicker(renderer),partsIn=s=>s.parts??=picker.partsOf(s.scene,slots.indexOf(s),bodyOf(s.entry))
+  function pick(x,y,reach){
+    if(!w||moving||!slots.some(Boolean))return null
+    slots.forEach(s=>s&&partsIn(s))
+    return picker.pick({x,y,w,h,reach,sets:slots.map(s=>s?.parts),ground:[slab],camera,each:render=>each((s,i)=>render(i,own))})
+  }
   function draw(){
     camera.updateMatrixWorld();camera.getWorldDirection(way)
     // Both ends of the depth lie just outside the slab, wherever the camera has been moved.
@@ -203,12 +222,12 @@ export function compareStage(host,{label='',changed=()=>{},still=false}={}){
     g.uStep.value=cell
     renderer.clear();renderer.toneMappingExposure=1;renderer.render(base,camera)
     own.projectionMatrix.copy(camera.projectionMatrix);own.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
-    for(const s of slots)if(s){
-      own.matrixWorldInverse.multiplyMatrices(camera.matrixWorldInverse,s.place);own.matrixWorld.copy(own.matrixWorldInverse).invert()
+    each(s=>{
       eye.copy(controls.target).addScaledVector(way,-radius*40).applyMatrix4(s.back)
       s.before(both.multiplyMatrices(own.projectionMatrix,own.matrixWorldInverse),eye)
       renderer.toneMappingExposure=s.exposure;renderer.render(s.scene,own)
-    }
+    })
+    each(({parts})=>{if(parts?.on)for(const kind of ['hidden','near']){parts.use(kind);renderer.render(parts.scene,own)}})
     changed()
   }
   function tick(now){
@@ -231,7 +250,7 @@ export function compareStage(host,{label='',changed=()=>{},still=false}={}){
     if(!free)view(at,true)
     request()
   }
-  const drop=s=>{if(s){s.map.depthTexture.dispose();s.map.dispose();s.dispose()}}
+  const drop=s=>{if(s){s.parts?.dispose();s.map.depthTexture.dispose();s.map.dispose();s.dispose()}}
   controls.addEventListener('start',()=>{free=true;moving=null});controls.addEventListener('change',request)
   canvas.addEventListener('keydown',event=>{
     const turn={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[event.key],near={'+':1.2,'=':1.2,'-':1/1.2}[event.key]
@@ -240,6 +259,7 @@ export function compareStage(host,{label='',changed=()=>{},still=false}={}){
     if(near)return api.zoom(near)
     const p=present();free=true;moving=null;look({...p,a:p.a+turn[0]*rad,e:clamp(p.e+turn[1]*rad,0,Math.PI/2)});request()
   })
+  onTap(canvas,(x,y,reach)=>tapped(pick(x,y,reach)))
   const watch=new ResizeObserver(resize);watch.observe(host)
   const onColours=()=>{if(!gone)paint()}
   onScheme(onColours);paint();resize()
@@ -247,7 +267,9 @@ export function compareStage(host,{label='',changed=()=>{},still=false}={}){
     canvas,
     /** Puts a model into a slot, 0 or 1. Gives back its outer measures in metres, or null when another was asked for meanwhile. */
     async set(slot,entry){
-      const turn=++turns[slot],s=await build(entry,{fine:!phone,renderer})
+      const turn=++turns[slot]
+      startPart()
+      const s=await build(entry,{fine:!phone,renderer})
       if(turn!==turns[slot]||gone){s.dispose();return null}
       drop(slots[slot])
       const size=phone?1024:2048,map=new T.WebGLRenderTarget(size,size),eyeOfSun=new T.OrthographicCamera(),mid=s.box.getCenter(new T.Vector3()),r=s.box.getSize(new T.Vector3()).length()/2*1.02
@@ -283,10 +305,15 @@ export function compareStage(host,{label='',changed=()=>{},still=false}={}){
           {slot,kind:'name',at:at(mid,max.y,(min.z+max.z)/2)},{slot,kind:'person',from:at(p.x,0,p.z),to:at(p.x,PERSON,p.z)}]
       })
     },
+    /** The marks of all parts of the model in a slot, see src/partMarks.js. */
+    parts:slot=>slots[slot]?marksIn(slots[slot].scene,bodyOf(slots[slot].entry)):[],
+    /** Lights up parts: strength(mark,slot) from 0 to 1. Without it all go dark. */
+    light(strength){slots.forEach((s,i)=>{if(s&&(strength||s.parts))partsIn(s).light(mark=>strength?.(mark,i)||0)});request()},
+    pick,
     /** Pixels of one metre, and the metres of one square of the grid. */
     get scale(){return {metre:camera.zoom,cell:g.uStep.value}},
     draw,renderer,
-    dispose(){gone=true;cancelAnimationFrame(frame);watch.disconnect();controls.dispose();slots.forEach(drop);figure.dispose();slab.geometry.dispose();slab.material.dispose();block.material.dispose();none.dispose();rooms.get(renderer)?.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
+    dispose(){gone=true;cancelAnimationFrame(frame);picker.dispose();watch.disconnect();controls.dispose();slots.forEach(drop);figure.dispose();slab.geometry.dispose();slab.material.dispose();block.material.dispose();none.dispose();rooms.get(renderer)?.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
   }
   return api
 }

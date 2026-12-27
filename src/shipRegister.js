@@ -13,7 +13,7 @@ import {ordnance,ordnanceOf} from './land/ordnance.js'
 import {airFacts,airshipModels,planeModels} from './airRegister.js'
 import {carFacts,carModels} from './cars/data.js'
 import {trainFacts,trainModels} from './trains/data.js'
-import {bands,gunBadge,gunBand} from './shipGuns.js'
+import {bands,gunBadge,gunBand,gunWords} from './shipGuns.js'
 import {modelTools} from './modelTools.js'
 import {driveOf} from './motors.js'
 import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
@@ -78,7 +78,12 @@ const scharnhorstPlans=[['General plans of the Scharnhorst, 1936 (Bundesarchiv)'
 const hipperPlans=[['General plans of the Blücher, 1939 (Bundesarchiv)','https://archive.org/details/yn246ga1939'],['General plans of the Prinz Eugen, 1937 (Bundesarchiv)','https://archive.org/details/yn564ga1937'],['Lines plan of the Prinz Eugen, 1940 (Bundesarchiv)','https://archive.org/details/yn564td1940']]
 const sevenPlan=[['General plan of U 570, David Taylor Model Basin, 1942 (uboatarchive.net)','https://www.uboatarchive.net/U-570/U-570GeneralPlan.htm']],silhouettes=[['Recognition drawings of German U-boats, US Navy (historyofwar.org)','https://www.historyofwar.org/Pictures/pictures_plan_uboats.html']]
 const ninePlan=[['Plans in the sketch book of the type IX C/40 (uboatarchive.net)','https://www.uboatarchive.net/Manual/IXCSkizzenbuch.htm'],...silhouettes]
+// American ships on the booklet of general plans of one ship, which stands for her class: item on archive.org, ship, year of the plans
+const navyPlans={southcarolina:['bb26bogp1915','South Carolina',1915],delaware:['bb28bogp1919','Delaware',1919],florida:['bb30bogp1923','Florida',1923],wyoming:['bb32bogp19xx','Wyoming'],arkansas:['bb33bogp1944','Arkansas',1944],idaho:['bb40bogp1944','New Mexico',1944],
+  langley22:['cv1ga1922','Langley',1922],ranger:['cv4bogp1944','Ranger',1944],wasp40:['cv7bogp1942','Wasp',1942],sangamon:['cve28bogp1945','Chenango',1945],charger:['cve30bogp1944v1','Charger',1944],wolverine:['ix64bogp1943','Wolverine',1943]}
 const measuredModels={
+  ...Object.fromEntries(Object.entries(navyPlans).map(([kind,[item,ship,year]])=>[kind,[`Lengths, heights, turrets, decks, funnels and masts are measured on the US Navy’s general plans of the ${ship}${year?` of ${year}`:''}. Changes made at other times and differences between sisters are not shown. `+small[0],
+    `Längen, Höhen, Türme, Decks, Schornsteine und Masten sind nach den Generalplänen der US-Marine für die ${ship}${year?` von ${year}`:''} vermessen. Umbauten aus anderer Zeit und Unterschiede zwischen Schwesterschiffen sind nicht gezeigt. `+small[1],[[`General plans, USS ${ship}${year?', '+year:''}`,'https://archive.org/details/'+item]]]])),
   victory1805:['Hull, decks and gun ports are measured on the plans of the ship in Greenwich, scale 1:48. Masts, yards and ropes follow the rules printed by David Steel in 1794. The carvings, the places of the crew and the sails set are drawn freely.','Rumpf, Decks und Stückpforten sind nach den Plänen des Schiffs in Greenwich im Maßstab 1:48 vermessen. Masten, Rahen und Tauwerk folgen den Regeln, die David Steel 1794 drucken ließ. Schnitzwerk, Plätze der Mannschaft und gesetzte Segel sind frei gezeichnet.',[['Plans of the Victory: lines and gun ports (ZAZ0120, Royal Museums Greenwich)','https://www.rmg.co.uk/collections/objects/rmgc-object-79911'],['Plans of the Victory: inboard profile (ZAZ0122, Royal Museums Greenwich)','https://www.rmg.co.uk/collections/objects/rmgc-object-79913'],['David Steel, Elements and Practice of Rigging, 1794','https://archive.org/details/bim_eighteenth-century_the-elements-and-practic_steel-david_1794_1']]],
   bismarck41:['The model is measured on the general plans of her yard, scale 1:200. The plans show no boats; those follow the plans of her sister Tirpitz. '+small[0],'Das Modell ist nach den Generalplänen der Werft im Maßstab 1:200 vermessen. Boote fehlen auf den Plänen, sie folgen denen der Schwester Tirpitz. '+small[1],[['General plans of the Bismarck, Blohm & Voss (Bundesarchiv)','https://archive.org/details/yn509bogp193x'],['General plans of the Tirpitz, 1939 (Bundesarchiv)','https://archive.org/details/yn128bogp1939']]],
   tirpitz41:['Hull and superstructure are measured on the general plans of her sister Bismarck, scale 1:200, and compared with the plans of the Tirpitz of 1939. Boats and cranes follow her own plans. Changes made during the war are not shown. '+small[0],'Rumpf und Aufbauten sind nach den Generalplänen der Schwester Bismarck im Maßstab 1:200 vermessen und mit den Plänen der Tirpitz von 1939 verglichen. Boote und Kräne folgen ihren eigenen Plänen. Umbauten im Krieg fehlen. '+small[1],[['General plans of the Tirpitz, 1939 (Bundesarchiv)','https://archive.org/details/yn128bogp1939'],['General plans of the Bismarck, Blohm & Voss (Bundesarchiv)','https://archive.org/details/yn509bogp193x']]],
@@ -231,20 +236,6 @@ export function createShips(leave){
     const loss=split?[t('killed','Tote'),t('wounded','Verwundete')].map((w,i)=>split[i]==null?'':`${number(split[i])} ${w}`).filter(Boolean).join(', '):Array.isArray(losses)?t(...losses):losses?t(`${number(losses)} casualties`,`${number(losses)} Verluste`):''
     return make('li','',place,fate&&make('p','',t(...fate)+(/[.!?]$/.test(t(...fate))?'':'.')),make('small','',[leader&&t(...leader),guns?men?t(`about ${number(guns)} men`,`etwa ${number(guns)} Mann`):t(`${number(guns)} guns`,`${number(guns)} Kanonen`):'',loss].filter(Boolean).join(' · ')),make('div','shipLinks',...where))
   }
-  const countWords=[['one','einem'],['two','zwei'],['three','drei'],['four','vier'],['five','fünf'],['six','sechs'],['seven','sieben'],['eight','acht'],['nine','neun'],['ten','zehn']],turretWords=[,['single','Einzel'],['twin','Doppel'],['triple','Drillings'],['quadruple','Vierlings']]
-  const places={c:['in casemates in the ship’s side','in Kasematten an der Seite'],s:['on single mounts','auf Einzellafetten'],aa:['against aircraft','gegen Flugzeuge'],lower:['on the lower gun deck','im unteren Batteriedeck'],spar:['on the fourth gun deck','im vierten Batteriedeck'],middle:['on the middle gun deck','im mittleren Batteriedeck'],upper:['on the upper gun deck','im oberen Batteriedeck'],main:['on the gun deck','im Batteriedeck'],ends:['on quarterdeck and forecastle','auf Achterdeck und Back']}
-  // One line of the armament, such as "8x38cm 4t2". The format is explained in data/ship-guns.txt.
-  function gun(text){
-    const planes=/^(~?)(\d+) planes$/.exec(text)
-    if(planes)return [(planes[1]?t('about ','etwa '):'')+planes[2],t('aircraft','Flugzeuge'),'']
-    if(text==='ram')return ['1',t('ram','Rammsporn'),t('under water at the bow','unter Wasser am Bug')]
-    const [,n,size,unit,place='']=/^(\d+|\?)x([\d./]+)(in|cm|mm|pdr|livre|libra)(?: (.+))?$/.exec(text),cm=number(Math.round(size*(unit==='in'?25.4:unit==='cm'?10:1))/10)
-    const what=place==='tt'?t('torpedo tube','Torpedorohr'):t('gun','Geschütz')
-    const shot=(size,de)=>size.split('/').map((n,i,all)=>n+(i<all.length-1?'-':(de?'-Pfünder':'-pounder'))).join(', ').replace(/, (?=[^,]*$)/,de?' und ':' and ')
-    const calibre=unit==='libra'?t(shot(size)+', Spanish weight',shot(size,1)+', spanisches Gewicht'):size.includes('/')?t(shot(size),shot(size,1)):unit==='pdr'?t(`${size}-pounder`,`${size}-Pfünder`):unit==='livre'?t(`${size}-pounder, French weight`,`${size}-Pfünder, französisches Gewicht`):unit==='in'?t(`${size}-inch ${what} (${cm} cm)`,`${what} ${cm} cm (${number(+size)} Zoll)`):t(`${unit==='mm'?size+' mm':cm+' cm'} ${what}`,`${what} ${unit==='mm'?size+' mm':cm+' cm'}`)
-    const turrets=/^\d+t\d/.test(place)&&place.split('+').map(p=>{const [a,b]=p.split('t');return t(`${countWords[a-1][0]} ${turretWords[b][0]} turret${a>1?'s':''}`,`${countWords[a-1][1]} ${turretWords[b][1]}${a>1?'türmen':'turm'}`)}).join(t(' and ',' und '))
-    return [n==='?'?'':n,calibre+(n==='?'?t(', number not known',', Zahl nicht bekannt'):''),turrets?t('in ','in ')+turrets:places[place]?t(...places[place]):'']
-  }
   function gunSection(arms,count){
     const notes=[]
     if(count)notes.push(t(`${number(count)} ${count===1?'gun':'guns'} in all, by the sources of the battle.`,`Insgesamt ${number(count)} ${count===1?'Kanone':'Kanonen'}, nach den Quellen der Schlacht.`))
@@ -252,7 +243,7 @@ export function createShips(leave){
     else if(arms.u)notes.push(t('This is the usual armament of ships of this navy with so many guns, not a list for this very ship.','Das ist die übliche Bewaffnung von Schiffen dieser Marine mit so vielen Kanonen, keine Liste genau dieses Schiffs.'))
     else notes.push(t(`As in ${arms.y}.`,`Stand ${arms.y}.`))
     if(arms)notes.push(arms.s?t('Source: ','Quelle: '):t('Not yet compared with a source.','Noch nicht mit einer Quelle verglichen.'))
-    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gun(w);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
+    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gunWords(w,t,number);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes|mines/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
   }
   const section=(title,...parts)=>make('section','',make('h3','',title),...parts)
   /** The guns with their number in large figures, and a dot in the colour of the calibre for each of them, deck by deck. */
@@ -390,6 +381,11 @@ export function createShips(leave){
     const stop=onLanguage(fill),end=clear
     clear=()=>{stop();end?.()}
   }
+  /** A model as src/partFacts.js wants it, like the entries of src/compareData.js. */
+  function partEntry(s,d){
+    if(!s.land){const [l,w]=d.size||[];return {id:s.id,kind:s.k,model:{ship:d.model},ship:{...s,type:d.type?.[0],arms:details.arms[d.arms],rig:d.rig,crew:d.crew},size:{l,w}}}
+    return {id:s.id,kind:s.k,group:parts.ordnance[1].includes(s.k)?'ordnance':'',model:{[s.land.car?'car':s.land.rail?'train':s.land.air?'air':'land']:s.id},land:s.land}
+  }
   // The ships beside one are leafed through, which is no step of its own.
   async function show(s,step=s!==current){
     if(step)leaving()
@@ -407,7 +403,7 @@ export function createShips(leave){
     one.focus({preventScroll:true})
     el.dispatchEvent(new CustomEvent('shipchange',{detail:s.id}))
     try{
-      const [{shipStage},{planeStage},{buildLand,buildAir,buildTrain,build}]=s.land?[{},...await Promise.all([import('./planeStage.js'),s.land.car?import('./cars/build.js').then(m=>m.carOf(s.id)):s.land.rail?import('./trains/build.js'):s.land.air?import('./airModel.js'):import('./land/build.js')])]:[await import('./shipStage.js'),{},{}]
+      const [{modelParts},{shipStage},{planeStage},{buildLand,buildAir,buildTrain,build}]=await Promise.all([import('./partCard.js'),...s.land?[{},import('./planeStage.js'),s.land.car?import('./cars/build.js').then(m=>m.carOf(s.id)):s.land.rail?import('./trains/build.js'):s.land.air?import('./airModel.js'):import('./land/build.js')]:[import('./shipStage.js'),{},{}]])
       // The picture stays until the model stands, and for good where there is no WebGL.
       await new Promise(r=>setTimeout(r,60))
       if(mine!==turn||!el.open)return
@@ -417,6 +413,7 @@ export function createShips(leave){
       host.classList.add('ready')
       if(weapons.length)host.parentElement.querySelector('figcaption').append(make('span','stageWeapons',`${t('In front','Davor')}: ${beside.map(o=>t(...o.n)).join(', ')}, ${stage.times>1?t(`drawn ${stage.times} times larger than the model`,`${stage.times}-mal größer gezeichnet als das Modell`):t('at the same scale as the model','im selben Maßstab wie das Modell')}`))
       host.append(modelTools(stage,{id:s.id,drive,guns:true}))
+      modelParts(stage,partEntry(s,d),host.parentElement)
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }
   /** Leads from a ship back to the wall. */

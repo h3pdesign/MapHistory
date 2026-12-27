@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {landKit} from '../land/kit.js'
+import {named,namedAll} from '../partMarks.js'
 
 // Shapes that the trains of src/trains share: wheels, rods, boilers, cabs, bodies, track. x points forward, y up from the top of the rails, z to the right, in metres.
 const TAU=Math.PI*2,flip=[1,-1]
@@ -280,5 +281,5 @@ export function railKit(gauge=1.435,fine=1){
   const steps=(x,z,ys,look=black)=>{for(const s of flip)for(const y of ys){box([x,y,s*z],[.42,.03,.24],look);for(const o of flip)bar([x+o*.2,y,s*z],[x+o*.2,y+.35,s*z],.014,look,.014,6)}}
   /** Letters or numbers on a small sign, as they are too small to be read they are only hinted at by its frame. */
   const sign=(x,y,z,long,high,look=['#1a1a1a','enamel'],edge=brass)=>{const s=Math.sign(z);box([x,y,z],[long,high,.015],edge);box([x,y,z+s*.006],[long-.03,high-.03,.015],look)}
-  return {...k,gauge,across,flip,spun,vase,sheet,rectangle,disc,wheelset,engine,cylinder,buffers,pilot,knuckle,lamp,boiler,dome,chimney,roof,cab,heap,bogie,track,skin,span,tip,pantograph,ladder,steps,sign}
+  return namedAll({drivewheel:'engine',wheel:'wheelset',cylinder:'cylinder',buffer:'buffers knuckle',pilot:'pilot',headlamp:'lamp',boiler:'boiler',dome:'dome',chimney:'chimney',cab:'cab',coal:'heap',bogie:'bogie',rails:'track',pantograph:'pantograph',ladder:'ladder steps'},{...k,gauge,across,flip,spun,vase,sheet,rectangle,disc,wheelset,engine,cylinder,buffers,pilot,knuckle,lamp,boiler,dome,chimney,roof,cab,heap,bogie,track,skin,span,tip,pantograph,ladder,steps,sign})
 }

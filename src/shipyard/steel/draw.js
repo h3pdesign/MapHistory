@@ -11,10 +11,11 @@ import {hullOf,lineAt} from './hull.js'
  * asPlanned: every room stands only where it is given, otherwise rooms off the middle lie on both sides.
  * holds: rooms [part, from, to, floor, ceiling, fill, from abreast, to abreast, name]. platforms: [part, [[x, z], ...], width of the line].
  * walls: the skins in the side, {at, lean, list: [[x, y], ...], to}, from inside, wallFill: what lies outside each of them.
+ * levels: [{name, id, z, hull: true or edge: [[x, half breadth], ...] or also outline: a form that is not the same on both sides, rooms}, ...] per row of the sheet with the decks.
  * plates: armour [part, from, to, foot, top, mm, inset at the foot, inset at the top], deckPlates [part, from, to, height, mm, slope: [width, foot, inset at the foot]].
  * sideRooms: more rooms like holds, off the middle and so only in the cross-section.
  * For liners: topHolds: rooms in the houses, like holds. furnish, across: what stands in a room by its fill, from the side and in the cross-section. funnelMarks: rings on the funnels
- * [from, to, colour] by share of the height. over(kit): drawn on top from above, onSide(kit): on the hull from the side. davits: extra draws the boats of the side view. details(kit): the last sheet for a ship without guns, who then has no sheet on armour.
+ * [from, to, colour] by share of the height. over(kit): drawn on top from above, onSide(kit): on the hull from the side. davits: extra draws the boats of the side view. details(kit): the last sheet for a ship without guns, who then has a sheet on armour only with thick.
  * profile(kit): all above the deck in the side view, traced on a yard plan with the pen of profile.js. Without it the forms of the 3D model are drawn.
  * tall: height of the sheet with the cross-section, if the masts are much higher than what stands there. ownStaffs: the profile draws the flagstaffs.
  * bulkheads: places of the watertight walls. uptakes: outlines. pits: turrets with their floors. colours: paint of hull and houses.
@@ -162,6 +163,7 @@ export function steelDraw(ship){
     for(const [q,y,z,r] of balls)if(Math.abs(q-x)<r)above.push(part('directors',ring(y,z,r,{f:PALE,w:.6})))
     for(const [q,y,z] of lamps)if(Math.abs(q-x)<1)above.push(part('searchlights',lamp(y,z-.6)))
     for(const [q,y,z,l] of craft)if(Math.abs(q-x)<l*.45)above.push(part('boats',area([[-1.2,1.3],[-1,.3],[0,0],[1,.3],[1.2,1.3]].map(([a,b])=>[y+a,z+b]),'#e6cfa3',{w:.5})))
+    if(c.turntable){const [f,foot,top,ahead=0]=c.turntable;if(Math.abs(X(f)-x)<2)above.push(part('catapult',box(-2,Z(foot),2,Z(top)-1.25,PALE,{w:.5})));if(Math.abs(X(f)+ahead-x)<6)above.push(part('catapult',box(-.6,Z(top)-.85,.6,Z(top),PALE,{w:.5})))}
     for(const [k,q,y,z] of planes)if(Math.abs(q-x)<1.5)above.push(part('plane',box(y-5.4,z+2.2,y+5.4,z+2.45,'#8295a8',thin),ring(y,z+2.7,.7,{f:'#8295a8',w:.5}),box(y-.45,z-.2,y+.45,z+.6,PALE,thin)))
     for(const g of guns)if(g!==gun&&Math.abs(g.x-x)<Math.max(1,g.d[0]*.4))above.push(part(g.id,gunFront(g.y,g.z,g.d,g.own,Math.sign(g.y)||1)))
     const tower=!gun?'':[part('barbette',both(s=>box(s*((pitHere?.r??gun.d[1]/2)-(pitHere?.wall??.3)),pitHere?.floors.at(-1)??top,s*(pitHere?.r??gun.d[1]/2),gun.z+.1,BOOT,{w:.3}))),
@@ -189,6 +191,7 @@ export function steelDraw(ship){
     for(const [x,y,z,r] of balls)list.push([z+r,part('directors',ring(x,y,r,{f:PALE,w:.6}))])
     for(const [x,y,z] of lamps)list.push([z+1,part('searchlights',ring(x,y,1,{f:DIM,w:.4}),ring(x,y,.68,{f:'#f8f4dc',w:.4}))])
     for(const [x,y,z,l] of craft)list.push([z+1,part('boats',area([[x-l/2,y-l*.09],[x+l*.25,y-l*.11],[x+l/2,y],[x+l*.25,y+l*.11],[x-l/2,y+l*.09]],'#e6cfa3',{w:.5}),many(span(x-l*.35,x+l*.3,1.3).map(q=>[[q,y-l*.07],[q,y+l*.07]]),{w:.3}))])
+    if(c.turntable){const at=X(c.turntable[0]),x=at+(c.turntable[3]||0);list.push([Z(c.turntable[2]),part('catapult',ring(at,0,2.3,{f:DIM,w:.4}),box(at-1.2,-3,at+1.2,3,PALE,{w:.4}),box(x-6,-.6,x+6,.6,PALE,{w:.5}),many(span(x-5,x+5,1).map(q=>[[q,-.6],[q,.6]]),{w:.25}))])}
     for(const [k,x,y,z,turn] of planes)list.push([z+4,part('plane',planeAbove(k,x,y,turn))])
     for(const s of struts){const [a,b]=s;if(Math.hypot(a[0]-b[0],a[1]-b[1])>1.4)list.push([Math.max(a[2],b[2]),part(strutId(s),(a[1]||b[1]?both(k=>k):[1]).map(k=>bar([a[0],k*a[1]],[b[0],k*b[1]],Math.max(.14,s[2]+s[3]),DIM,{w:.3})))])}
     for(const q of masts)list.push([q.top,part('masts',ring(q.x,0,.42,{f:DIM,w:.5}))])
@@ -210,7 +213,7 @@ export function steelDraw(ship){
     for(const row of levels){const deep=Math.max(...row.map(q=>q.wide||(q.hull?Math.max(...along(x=>half(x,q.z),q.from??0,q.to??L,4).map(p=>p[1])):Math.max(...q.edge.map(p=>p[1])))));y-=deep+(row[0].hull?3.4:6);rows.push([row,y]);y-=deep+(row[0].hull?.6:3)}
     const left=Math.min(...rows.flatMap(([r])=>r.map(q=>(q.from??(q.hull?0:q.edge[0][0]))+(q.dx||0)))),right=Math.max(...rows.flatMap(([r])=>r.map(q=>(q.to??(q.hull?L:q.edge.at(-1)[0]))+(q.dx||0))))
     return sheet([left*10-50,-10,(right-left)*10+100,-y*10+75],ship.name,[rows.map(([row,yy],r)=>row.map((q,i)=>{
-      const a=q.from??(q.hull?0:q.edge[0][0]),b=q.to??(q.hull?L:q.edge.at(-1)[0]),out=q.hull?mirror(along(x=>half(x,typeof q.z==='number'?q.z:lineAt(q.z,x)),a,b,2)):mirror(q.edge),wide=Math.max(...out.map(p=>p[1])),z=typeof q.z==='number'?q.z:q.height
+      const a=q.from??(q.hull?0:q.edge[0][0]),b=q.to??(q.hull?L:q.edge.at(-1)[0]),out=q.outline||(q.hull?mirror(along(x=>half(x,typeof q.z==='number'?q.z:lineAt(q.z,x)),a,b,2)):mirror(q.edge)),wide=Math.max(...out.map(p=>p[1])),z=typeof q.z==='number'?q.z:q.height
       const cut=q.hull?[]:forms.filter(f=>f.how!=='slab'&&f.how!=='open'&&f.z<=z+.5&&f.z2>z+1.2&&f.edge.at(-1)[0]>a&&f.edge[0][0]<b),ringed=guns.filter(g=>g.id==='turret'&&g.x>a&&g.x<b&&(q.hull?pits.some(p=>main[p.gun]===g&&p.foot<z+1):g.z>z+.4))
       const rooms=q.rooms?.map(p=>{if(!q.hull)return p;const w=Math.min(...[p[1]+.4,p[2]-.4].map(x=>half(x,z)))-.1;return [p[0],p[1],p[2],Math.max(-w,p[3]),Math.min(w,p[4]),p[5]]}).filter(p=>p[4]>p[3])||holds.filter(p=>p[3]<=z+.3&&p[4]>z+.6&&p[1]<b&&p[2]>a).flatMap(p=>{const lanes=p[6]==null?[[-99,99]]:ship.asPlanned?[[p[6],p[7]]]:p[6]>0||p[6]===0&&p[7]>50?[[p[6],p[7]],[-p[7],-p[6]]]:[[p[6],p[7]]];return lanes.map(([u,v])=>{const w=Math.min(...[p[1]+.5,p[2]-.5].map(x=>{const e=walls.length?wallAt(walls[0],x,z+.5):null;return Math.max(.6,e??half(x,z)-.1)}));return [p[0],p[1],p[2],Math.max(u,-w),Math.min(v,w),p[8]||'']})}).filter(p=>p[4]>p[3])
       return `<g transform="translate(${n((q.dx||0)*10)} ${n(-yy*10)})">${[
@@ -259,10 +262,10 @@ export function steelDraw(ship){
         part('shells',p.shells.flatMap(z=>both(s=>span(0,Math.floor((p.r-p.wall-p.stalk-.65)/.5),1).map(i=>shellAt(s*(p.stalk+.35+i*.5),z+.05,shell.r,shell.l))))),part('charges',p.charges.flatMap(z=>both(s=>span(0,Math.floor((p.r-p.wall-p.stalk-.65)/.5),1).map(i=>box(s*(p.stalk+.35+i*.5)-.17,z+.05,s*(p.stalk+.35+i*.5)+.17,z+1.45,'#c7ad5a',{w:.12}))))),
         `<g transform="translate(0 ${n(-up*10)})">${[part('turret',area(skin,SHELL,{w:.35}),area(hollow,ROOM,{w:.2}),man(back[0][0]*.62,hh*.1),man(back[0][0]*.3,hh*.1)),part('gun',bar([-l*.12,axis],[l*.42+reach*.2,axis],r*3,GUN,{w:.22}),bar([l*.42+reach*.2,axis],[l*.42+reach*.5,axis],r*2.4,GUN,{w:.22}),bar([l*.42+reach*.5,axis],[muzzle(g.d),axis],r*1.75,GUN,{w:.22}),line([[-l*.1,axis],[muzzle(g.d),axis]],{w:.16,c:PALE}),ring(l*.22,axis,.75,{f:SIDE,w:.22}))].join('')}</g>`]),
       big(15,1590,430,[part('shells',shell.kinds.map(([len,f],i)=>[shellAt(i*1.15,0,shell.r,len,f),line([[i*1.15-shell.r,.16],[i*1.15+shell.r,.16]],{w:.35,c:'#c9a24b'})])),part('charges',shell.charge.map(([len,rr],i)=>box(shell.kinds.length*1.15+i*.75-rr,0,shell.kinds.length*1.15+i*.75+rr,len,i%2?'#d9c9a0':'#c9a24b',{w:.12}))),man(-1.2,0),ruler(-1.8,-.25,4,1,.12,1.6)]),
-      planes[0]?big(4.6,1960,705,[part('plane',planeSide(planes[0][0],0,0)),man(-6.8,0),ruler(-5,-.8,10,2,.35,5)]):'',
+      planes[0]?big(4.6,1960,750,[part('plane',planeSide(planes[0][0],0,0)),man(-6.8,0),ruler(-5,-.8,10,2,.35,5)]):'',
       big(6,1440,1240,[part('propeller',screw(0,screws[0].r,screws[0].r,screws[0].blades||3)),man(screws[0].r+1.2,0)]),
       big(Math.min(6,38/(rudders[0].z2-rudders[0].z)),1990,1240,[part('rudder',area(rudders[0].side.map(([a,b])=>[a-rudders[0].x-2,b-rudders[0].z]),DIM,{w:.3})),man(-4.4,0)])])
   }
   const kit={h,X,Z,deck,half,forms,guns,main,funnels,paint,under,ship,planes,plane:(k,x,z,turn)=>part('plane',planeSide(k,x,z-.3,Math.cos(turn*Math.PI/180)<0?-1:1))}
-  return {draw:{side,long,cross,decks,above,...ship.details?{enlarged:()=>ship.details(kit)}:{armour,enlarged}},hull:h,kit}
+  return {draw:{side,long,cross,decks,above,...ship.details?{...ship.thick&&{armour},enlarged:()=>ship.details(kit)}:{armour,enlarged}},hull:h,kit}
 }
