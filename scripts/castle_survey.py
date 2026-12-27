@@ -6,7 +6,8 @@ Run scripts/castle_land.py first: this adds to public/castles/<castle>.dem, afte
   its points as x, z and height above level 0 in centimetres (x to the east, z to the south),
   its faces: 0 roof, 1 wall, 2 ground, 3 other; number of rings; for each ring its length and the numbers of its points.
 Then the colour of each roof from above (5 bits each for red, green and blue), and what lies around, in decimetres: the number of
-areas (kind 1 water, 2 wood, 3 flower bed, number of rings, for each its length and points), of streams (width, length, points)
+areas (kind 1 water, 2 wood, 3 flower bed, 10 and more a house 10 less high, number of rings, for each its length and points), of streams
+(width, length, points)
 and of trees (x, z, height). Last the ways and yards on PAVED x PAVED squares of half a metre: lengths of runs, row by row,
 starting with grass, each row filled up.
 All are little-endian 16-bit numbers. src/castles/survey.js draws them.
@@ -18,6 +19,7 @@ spaces that the buildings enclose.
 Needs numpy, rasterio, pyproj, shapely, pyarrow, scipy and lxml.
 """
 import io
+import json
 import math
 import os
 import re
@@ -159,6 +161,17 @@ def rhine(kind, start, x, y, reach, size=1):
     return [f'/vsicurl/{RHINE}{folder}{name}' if name.endswith('.jp2') else fetch(RHINE + folder + name) for folder, name in found if name]
 
 
+def swiss(collection, ending, x, y, reach):
+    """The newest tiles of swisstopo, 1 km wide, read in parts."""
+    found = []
+    for e, n in each(x, y, reach, 1):
+        lon, lat = Transformer.from_crs(2056, 4326, always_xy=True).transform(e * 1000 + 500, n * 1000 + 500)
+        url = f'https://data.geo.admin.ch/api/stac/v0.9/collections/ch.swisstopo.{collection}/items?bbox={lon - .001},{lat - .001},{lon + .001},{lat + .001}'
+        items = [i for i in json.loads(fetch(url, f'{collection}_{e}_{n}.json').read_text())['features'] if f'{e}-{n}' in i['id']]
+        found += ['/vsicurl/' + a['href'] for a in max(items, key=lambda i: i['id'])['assets'].values() if ending in a['href']] if items else []
+    return found
+
+
 # For each state: the zone of its grid, and where its houses, ground, surface and picture lie around a place.
 OFFICES = {
     'by': (25832, lambda x, y, r: [fetch(f'{BAVARIA}lod2/citygml/{e}_{n}.gml') for e, n in each(x, y, r, 2)],
@@ -181,6 +194,9 @@ OFFICES = {
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
+    # Switzerland: the land only. Its measured roofs come as a geodatabase; the castle is drawn by hand after them.
+    'ch': (2056, lambda x, y, r: [], lambda x, y: swiss('swissalti3d', '_0.5_2056_5728.tif', x, y, 270), lambda x, y: swiss('swisssurface3d-raster', '.tif', x, y, 255),
+           lambda x, y: swiss('swissimage-dop10', '_0.1_2056.tif', x, y, 255)),
 }
 
 
@@ -224,9 +240,9 @@ def above(files, zone, here, bands, how):
     return out
 
 
-def around(name, office, lon, lat, x, y, feet, close):
+def around(name, office, lon, lat, x, y, feet, close, reach):
     """Ways, waters, trees and the colours of the roofs within the close grid. feet: outlines of each building."""
-    frame_ = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +ellps=GRS80'
+    frame_ = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +datum=WGS84'
     here = Transformer.from_crs(4326, frame_, always_xy=True)
     frame, areas, streams, paved = box(-246, -246, 246, 246), [], [], []
 
@@ -241,7 +257,9 @@ def around(name, office, lon, lat, x, y, feet, close):
             if part.geom_type == 'Polygon' and part.area > 6:
                 areas.append((kind, [part.exterior, *(r for r in part.interiors if Polygon(r).area > 6)]))
 
-    houses = unary_union([f for each in feet for f in each])
+    # Without measured houses, their outlines come from the map; those beyond the castle are kept with their height.
+    town = [] if feet else [make_valid(shape) for _, shape in read('building') if 'Polygon' in shape.geom_type and shape.intersects(frame)]
+    houses = unary_union([f for each in feet for f in each] + town)
     closed = houses.buffer(4, join_style='mitre').buffer(-4, join_style='mitre')
     closed = unary_union([Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area > 7000]) for p in getattr(closed, 'geoms', [closed]) if p.geom_type == 'Polygon'])
     waters = []
@@ -276,6 +294,10 @@ def around(name, office, lon, lat, x, y, feet, close):
     high = above(top(x, y), zone, frame_, [1], Resampling.max)[0]
     if office != 'mv':
         high -= ndimage.map_coordinates(close, np.mgrid[:1250, :1250] * .16, order=1, mode='nearest')
+    for shape in town:
+        tall = np.nanmedian(high[drawn([shape])]) if shape.area > 12 and math.hypot(shape.centroid.x, shape.centroid.y) > reach else 0
+        if tall > 2:
+            area(10 + round(float(tall)), shape)
     house = drawn([houses.buffer(1.6)])
     # Trees: tops of what stands higher than 3 m beside the buildings, one every six metres.
     leafy = np.where(house | ~np.isfinite(high) | (high > 45), 0, high)
@@ -329,7 +351,7 @@ def main(names):
         lon, lat = (float(v) for v in re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', text).groups())
         zero = float(re.search(r'zero:([-\d.]+)', text)[1])
         reach = float(re.search(r'survey:([\d.]+)', text)[1])
-        here = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +ellps=GRS80'
+        here = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +datum=WGS84'
         office = (re.search(r"office:'(\w+)'", text) or [0, 'by'])[1]
         zone, houses, land = OFFICES[office][:3]
         x, y = Transformer.from_crs(4326, zone, always_xy=True).transform(lon, lat)
@@ -364,7 +386,7 @@ def main(names):
                     body += [len(ring), *numbers]
             out += [len(points), len(faces), *(v for p in points for v in p), *body]
         feet = [[make_valid(Polygon([local.transform(*p[:2]) for p in rings[0]])) for kind, rings in faces if kind == 2 and len(rings[0]) > 2] for faces in found]
-        out += around(name, office, lon, lat, x, y, feet, close)
+        out += around(name, office, lon, lat, x, y, feet, close, reach)
         file = root / f'public/castles/{name}.dem'
         base = np.fromfile(file, '<i2')[:HEAD]
         assert max(map(abs, out)) < 32768, 'too far from the middle'
