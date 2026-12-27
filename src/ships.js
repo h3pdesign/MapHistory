@@ -6,10 +6,10 @@ import {shipStyle} from './shipSize.js'
 // time. docs/expeditions.md#ships tells which is which.
 const RED='#c1272d',portugal=marks.christ,spain=marks.cross(RED)
 const flags={
-  castile:[['#c1272d','#f3ead4'],{upright:true}],burgundy:[['#f7f3e6','#f7f3e6','#f7f3e6'],{cross:RED}],portugal:[['#fff','#fff','#fff'],{cross:RED}],
+  castile:[['#c1272d','#f3ead4'],{upright:true}],burgundy:[['#f7f3e6','#f7f3e6','#f7f3e6'],{saltire:RED}],portugal:[['#fff','#fff','#fff'],{cross:RED}],
   england:[['#fff','#fff','#fff'],{cross:RED}],france:[['#f4f0e2','#f4f0e2']],tricolore:[['#23408e','#fff','#d0312d'],{upright:true}],
   dutch:[['#d9682b','#fff','#23408e']],holland:[['#ae1c28','#fff','#21468b']],navy:[['#fff','#fff','#fff'],{cross:RED}],red:[['#c8202f','#c8202f']],
-  russia:[['#fff','#fff','#fff'],{cross:'#2b4b9b'}],trade:[['#fff','#2b4b9b','#d0312d']],austria:[['#c8202f','#fff','#c8202f']],usa:[['#b22234','#fff','#b22234','#fff','#b22234']],
+  russia:[['#fff','#fff','#fff'],{cross:'#2b4b9b'}],trade:[['#fff','#2b4b9b','#d0312d']],austria:[['#c8202f','#fff','#c8202f']],usa:[['#b22234','#fff','#b22234','#fff','#b22234'],{canton:'#2b3a6b'}],
   norway:[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],sweden:[['#1f5fa8','#1f5fa8','#1f5fa8'],{cross:'#f2c230'}],denmark:[['#c8202f','#c8202f','#c8202f'],{cross:'#fff'}],
   germany:[['#222','#fff','#c8202f']],belgium:[['#222','#f2c230','#c8202f'],{upright:true}],argentina:[['#74acdf','#fff','#74acdf']],japan:[['#fff','#d0312d','#fff']],
   federal:[['#222','#c8202f','#f2c230']],venice:[['#a3242b','#e0b545','#a3242b']],genoa:[['#fff','#fff','#fff'],{cross:RED}],ottoman:[['#b3242b','#3f7a4a','#b3242b']],poland:[['#fff','#d0312d']],canada:[['#c8202f','#c8202f']]
