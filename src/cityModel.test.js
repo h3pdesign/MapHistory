@@ -132,5 +132,8 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
   assert.equal((await open(ground.file)).length,2*(ground.nx*ground.ny+n*n))
   const data=await open('plans/dresden-town.dem'),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length)),at=year=>houses.filter(h=>h.first<=year&&h.last>=year).length
   assert.ok(at(1755)>5000&&at(1880)>at(1800)&&at(1930)>18000&&trees.length>10000)
+  // Most houses have their place from the map of 1938, and every house says what is known of it.
+  assert.ok(houses.every(h=>dresden3d.known[h.sure])&&houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
+  assert.ok(town.blocks.length>500&&town.blocks.every(([first,...rings])=>first>=1700&&rings.length&&rings.every(r=>r.length>5&&r.length%2===0)))
   assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
 })
