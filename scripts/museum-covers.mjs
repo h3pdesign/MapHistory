@@ -1,0 +1,81 @@
+// The pictures of the museums on the start page, public/start/<name>.webp: a calm lit room with a few pieces on plinths, without words.
+//   npm install --no-save playwright && npx playwright install chromium
+//   node scripts/museum-covers.mjs             draws all, or only those named, such as science
+// The picture is 1600 x 1000. The large place on the start page cuts off 100 above and below, the phone 133 on each side,
+// so every piece stands between 140 and 1460 across and 110 and 890 down. Art and old maps keep their own pictures.
+import {createRequire} from 'node:module'
+import {readFile,writeFile} from 'node:fs/promises'
+import {createServer} from 'vite'
+let load=createRequire(import.meta.url)
+try{load.resolve('playwright')}catch{load=createRequire('/')}
+const {chromium}=load('playwright')
+
+const stone='#e9e3d7'
+// Each piece: what it is, where its middle stands, the height in the picture at which it stands, its own height, and the width of its plinth. In a room with a
+// table all pieces stand on that instead.
+// kind and id name a model, view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
+const rooms={
+  science:{wall:['#2f5a68','#12262f'],floor:['#3c4a4e','#141c20'],plinth:stone,light:'#ffe9c4',table:true,pieces:[
+    {kind:'invention',id:'telescope',view:[-30,7,1],x:345,top:808,high:560},
+    {prism:true,x:800,top:800,high:390},
+    {kind:'invention',id:'microscope',view:[24,7,1],x:1250,top:812,high:430}]},
+  inventions:{wall:['#a9764a','#4b2d1b'],floor:['#7a5434','#2c1a0f'],plinth:stone,light:'#fff0cf',table:true,pieces:[
+    {kind:'invention',id:'press',view:[24,7,1],x:318,top:800,high:385},
+    {kind:'invention',id:'highwheel',view:[14,6,1],x:806,top:826,high:520},
+    {kind:'invention',id:'gramophone',view:[-22,8,1],x:1292,top:806,high:270}]},
+  register:{wall:['#6f8f86','#26403c'],floor:['#5d6a62','#1d2825'],plinth:stone,light:'#fff3d8',table:true,pieces:[
+    {kind:'train',id:'rail-adler',view:[24,8,1],x:310,top:800,high:205},
+    {kind:'ship',id:'constitution',year:1812,view:[20,7,1],x:812,top:828,high:500},
+    {kind:'plane',id:'fokkerd7',year:1918,view:[32,10,1],x:1300,top:806,high:275}]},
+  orders:{wall:['#c2a878','#6b5232'],floor:['#8f7750','#3a2a17'],plinth:stone,light:'#fff1cf',arches:true,table:true,pieces:[
+    {habit:{habit:'#3b3633',over:'#312d2a',hood:'#3b3633',hair:'#4b3020'},view:[62,5,1],x:345,top:806,high:590},
+    {habit:{habit:'#e6dfd0',over:'#2f2b29',veil:'#2f2b29',wimple:'#f3efe7',hair:'#8a6a50',seed:2},view:[90,5,1],x:800,top:824,high:620},
+    {habit:{habit:'#6e4c31',hood:'#6e4c31',girdle:'#e6dcc4',beard:true,hair:'#5a3d26',seed:3},view:[118,5,1],x:1255,top:806,high:590}]},
+  rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
+    {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
+    {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:290},
+    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:640,top:820,high:680,wide:330},
+    {image:'lineages/cut/historians/herodotus.webp',x:968,top:690,high:370,wide:250}]}
+}
+const named=process.argv.slice(2),{ships,classes}=JSON.parse(await readFile(new URL('../public/ships/details.json',import.meta.url),'utf8'))
+const server=await createServer({server:{port:5396},logLevel:'error',optimizeDeps:{include:['three']}});await server.listen()
+const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+async function open(){
+  const page=await browser.newPage()
+  page.on('pageerror',e=>console.error(e.message))
+  await page.route('**/blank.html',r=>r.fulfill({contentType:'text/html',body:'<body style="margin:0"><div id="host" style="width:1800px;height:1200px"></div></body>'}))
+  await page.goto(server.resolvedUrls.local[0]+'blank.html')
+  return page
+}
+/** A model cut out along its edges, with its stand. */
+async function draw(piece){
+  const page=await open(),ship=piece.kind==='ship'&&ships[piece.id],spec=ship&&(ship.model||classes[ship.as].model)
+  const url=await page.evaluate(async({piece:{kind,id,year,habit,view},spec})=>{
+    const host=document.querySelector('#host'),W=1800,H=1200,{shipStage}=await import('/src/shipStage.js'),{planeStage}=await import('/src/planeStage.js')
+    const build={invention:async()=>(await import('/src/inventions/index.js')).buildInvention(id),train:async()=>(await import('/src/trains/build.js')).buildTrain(id),plane:async()=>(await import('/src/earlyPlaneModel.js')).buildEarlyPlane(id)}[kind]
+    const model=habit?(await import('/scripts/museumCovers/habits.js')).buildHabit(habit):build&&await build()
+    const stage=spec?shipStage(host,spec,{still:true,year}):planeStage(host,model,{still:true,year})
+    await new Promise(done=>setTimeout(done,300))
+    stage.view(...view)
+    await new Promise(done=>setTimeout(done,900))
+    const all=Object.assign(document.createElement('canvas'),{width:W,height:H}),c=all.getContext('2d',{willReadFrequently:true})
+    c.drawImage(stage.canvas,0,0,W,H);stage.dispose()
+    // The model has a shadow of its own on the table, which is half transparent. The room gives it another one.
+    const image=c.getImageData(0,0,W,H),{data}=image;let x0=W,x1=0,y0=H,y1=0
+    for(let i=3,p=0;i<data.length;i+=4,p++)if(data[i]>150){const x=p%W,y=p/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}else if(data[i]<75&&data[i-1]+data[i-2]+data[i-3]<60)data[i]=0
+    c.putImageData(image,0,0)
+    const cut=Object.assign(document.createElement('canvas'),{width:x1-x0+1,height:y1-y0+1});cut.getContext('2d').drawImage(all,-x0,-y0)
+    return cut.toDataURL()
+  },{piece,spec})
+  await page.close()
+  return url
+}
+const paint=await open()
+for(const [name,room] of Object.entries(rooms)){
+  if(named.length&&!named.includes(name))continue
+  const pieces=await Promise.all(room.pieces.map(async p=>({...p,url:p.image?'/'+p.image:p.prism?null:await draw(p)})))
+  const url=await paint.evaluate(async room=>(await import('/scripts/museumCovers/room.js')).paintRoom(room),{...room,pieces})
+  await writeFile(new URL(`../public/start/${name}.webp`,import.meta.url),Buffer.from(url.split(',')[1],'base64'))
+  console.log(name,Math.round(url.length*.75/1024)+' KB')
+}
+await browser.close();await server.close()
