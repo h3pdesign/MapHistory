@@ -845,7 +845,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
       if(!mode.follow&&!mode.fly){const p=pose(sea.shots.find(s=>Math.floor(s[0])===Math.min(scenes.length-1,Math.floor(t))));const off=v.copy(camera.position).sub(controls.target).clone();controls.target.set(p.x,p.y,p.z);camera.position.copy(controls.target).add(off);tracked=null;mode={ship:undefined}}
       cutAt=clock
     }
-    if(scenes)canvas.style.opacity=playing()?Math.min(1,.05+(clock-cutAt)/.7,.05+(Math.floor(t)+1-t)/.02):1
+    if(scenes)canvas.style.opacity=playing()&&!still?Math.min(1,.05+(clock-cutAt)/.7,.05+(Math.floor(t)+1-t)/.02):1
     steer(t,dt)
     u.uEye.value.copy(camera.position)
     // A jump in time clears the air and lets the smoke of the last half minute rise at once.

@@ -2,8 +2,10 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
-// Tools for the models of soldiers, tanks and cannons. x points forward, y up, z to the right hand, all in metres.
-const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1}}
+// Tools for the models of soldiers, tanks, cannons, trains and cars. x points forward, y up, z to the right hand, all in metres.
+const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},enamel:{roughness:.36,metalness:.12},glass:{roughness:.08,metalness:.3},bright:{metalness:.8,roughness:.28},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1},
+  // For cars: clear lacquer over paint, chrome and panes that are seen through
+  lacquer:{clearcoat:.75,clearcoatRoughness:.04,roughness:.42,metalness:.05},metallic:{clearcoat:.8,clearcoatRoughness:.04,roughness:.32,metalness:.55},chrome:{metalness:1,roughness:.09},pane:{transparent:true,opacity:.18,roughness:.04,metalness:.2,depthWrite:false},lens:{transparent:true,opacity:.42,roughness:.06,metalness:.1,depthWrite:false},gem:{roughness:.14,transparent:true,opacity:.9},shade:{roughness:1}}
 const v=p=>p.isVector3?p.clone():new T.Vector3(...p)
 /** A seeded row of numbers, so that a model looks the same each time. */
 export const dice=seed=>{let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
@@ -14,11 +16,12 @@ const known=globalThis.native?['cloth','leather','fur','mail','scale','tartan']:
 function camouflage([base,...patches],seed=7){
   const size=1024,q=size/512,canvas=Object.assign(document.createElement('canvas'),{width:size,height:size}),c=canvas.getContext('2d'),roll=dice(seed)
   c.fillStyle=base;c.fillRect(0,0,size,size)
-  const everywhere=draw=>{for(const x of [-size,0,size])for(const y of [-size,0,size]){c.save();c.translate(x,y);draw();c.restore()}}
+  // Copies beyond the edges make the sheet repeat. Those that lie wholly outside are left out, as blurring them takes long.
+  const everywhere=(x,y,reach,draw)=>{for(const dx of [-size,0,size])for(const dy of [-size,0,size])if(Math.abs(x+dx-size/2)<size/2+reach&&Math.abs(y+dy-size/2)<size/2+reach){c.save();c.translate(dx,dy);draw();c.restore()}}
   patches.forEach(colour=>{
     for(let i=0;i<5;i++){
       const x=roll()*size,y=roll()*size,turn=roll()*6,points=Array.from({length:9},(_,k)=>{const a=k/9*Math.PI*2,r=(.5+roll()*.7)*size*.15;return [Math.cos(a)*r*1.9,Math.sin(a)*r*.8]})
-      everywhere(()=>{c.translate(x,y);c.rotate(turn);c.beginPath();points.forEach((p,k)=>{const q=points[(k+1)%9],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];k?c.quadraticCurveTo(...p,...m):c.moveTo(...m)});c.quadraticCurveTo(...points[0],(points[0][0]+points[1][0])/2,(points[0][1]+points[1][1])/2);c.fillStyle=colour;c.filter=`blur(${3*q}px)`;c.fill();c.filter='none'})
+      everywhere(x,y,Math.max(...points.map(p=>Math.hypot(...p)))+12*q,()=>{c.translate(x,y);c.rotate(turn);c.beginPath();points.forEach((p,k)=>{const q=points[(k+1)%9],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];k?c.quadraticCurveTo(...p,...m):c.moveTo(...m)});c.quadraticCurveTo(...points[0],(points[0][0]+points[1][0])/2,(points[0][1]+points[1][1])/2);c.fillStyle=colour;c.filter=`blur(${3*q}px)`;c.fill();c.filter='none'})
     }
   })
   for(let i=0;i<700;i++){const x=roll()*size,y=roll()*size,w=(3+roll()*16)*q,g=c.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,roll()>.5?'#ffffff':'#1a1408');g.addColorStop(1,'#00000000');c.save();c.translate(x,y);c.scale(1,.3+roll()*.5);c.fillStyle=g;c.globalAlpha=.03+roll()*.07;c.fillRect(-w,-w,w*2,w*2);c.restore()}
@@ -32,7 +35,7 @@ function camouflage([base,...patches],seed=7){
 
 /** Fine surfaces: folds of cloth, hair, rings of mail, scales, grain of wood, the skin of cast and polished metal. Each is a grey sheet that shades the colour, [width in metres, relief, drawing]. */
 const S=256,sheets={
-  cloth:[.34,.7,(c,roll)=>{c.filter='blur(5px)';for(let i=0;i<70;i++){c.globalAlpha=.1+roll()*.12;c.strokeStyle=i%2?'#6b6b6b':'#ffffff';c.lineWidth=4+roll()*9;const x=roll()*S,y=roll()*S,a=roll()*Math.PI,l=30+roll()*70;for(const ox of [-S,0,S])for(const oy of [-S,0,S]){c.beginPath();c.moveTo(x+ox-Math.cos(a)*l,y+oy-Math.sin(a)*l);c.quadraticCurveTo(x+ox+12,y+oy-12,x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l);c.stroke()}}c.filter='none';c.globalAlpha=.1;c.fillStyle='#555';for(let i=0;i<S;i+=2){c.fillRect(i,0,1,S);c.fillRect(0,i,S,1)}}],
+  cloth:[.34,.7,(c,roll)=>{c.filter='blur(5px)';for(let i=0;i<70;i++){c.globalAlpha=.1+roll()*.12;c.strokeStyle=i%2?'#6b6b6b':'#ffffff';c.lineWidth=4+roll()*9;const x=roll()*S,y=roll()*S,a=roll()*Math.PI,l=30+roll()*70;for(const ox of [-S,0,S])for(const oy of [-S,0,S])if(Math.abs(x+ox-S/2)<S/2+l+36&&Math.abs(y+oy-S/2)<S/2+l+36){c.beginPath();c.moveTo(x+ox-Math.cos(a)*l,y+oy-Math.sin(a)*l);c.quadraticCurveTo(x+ox+12,y+oy-12,x+ox+Math.cos(a)*l,y+oy+Math.sin(a)*l);c.stroke()}}c.filter='none';c.globalAlpha=.1;c.fillStyle='#555';for(let i=0;i<S;i+=2){c.fillRect(i,0,1,S);c.fillRect(0,i,S,1)}}],
   leather:[.2,.5,(c,roll)=>{for(let i=0;i<2600;i++){c.globalAlpha=.06+roll()*.12;c.fillStyle=roll()>.5?'#ffffff':'#4a4a4a';c.fillRect(roll()*S,roll()*S,1+roll()*5,1+roll()*3)}}],
   fur:[.2,1.4,(c,roll)=>{for(let i=0;i<2600;i++){const x=roll()*S,y=roll()*S,l=12+roll()*34,b=(roll()-.5)*12;c.globalAlpha=.16+roll()*.3;c.strokeStyle=roll()>.5?'#ffffff':'#5d5d5d';c.lineWidth=.7+roll()*1.3;for(const oy of [-S,0,S]){c.beginPath();c.moveTo(x,y+oy);c.quadraticCurveTo(x+b,y+oy+l/2,x+b/2,y+oy+l);c.stroke()}}}],
   wood:[.5,.8,(c,roll)=>{for(let i=0;i<150;i++){const y=roll()*S,w=(roll()-.5)*9;c.globalAlpha=.05+roll()*.13;c.strokeStyle=roll()>.35?'#4a3a28':'#ffffff';c.lineWidth=.6+roll()*2;for(const o of [-S,0,S]){c.beginPath();c.moveTo(0,y+o);c.bezierCurveTo(S*.3,y+o+w,S*.7,y+o-w,S,y+o);c.stroke()}}for(let i=0;i<40;i++){c.globalAlpha=.3;c.fillStyle='#2f2216';c.fillRect(roll()*S,roll()*S,8+roll()*34,1)}}],
@@ -161,8 +164,9 @@ export function landKit(fine=1){
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate(...a.add(b).multiplyScalar(.5).toArray())
     add(g,look,d)
   }
-  /** A soft tube along places. radii: one for each place, a number or [across, deep]. relief: metres to add at a part of the length (0 to 1) and an angle. */
+  /** A soft tube along places. radii: one number for all, or one for each place, a number or [across, deep]. relief: metres to add at a part of the length (0 to 1) and an angle. */
   function tube(places,radii,look,{n=12,steps=4,across=[0,0,1],relief}={}){
+    if(typeof radii==='number')radii=places.map(()=>radii)
     const curve=new T.CatmullRomCurve3(places.map(v),false,'centripetal'),many=(places.length-1)*steps,rings=[]
     for(let i=0;i<=many;i++){
       const u=i/many,k=u*(places.length-1),j=Math.min(places.length-2,Math.floor(k)),f=k-j,e=f*f*(3-2*f),r=[0,1].map(m=>{const of=q=>Array.isArray(q)?q[m]:q;return of(radii[j])*(1-e)+of(radii[j+1])*e})
@@ -232,9 +236,9 @@ export function landKit(fine=1){
     for(const [key,list] of bins){
       const [colour,finish,of]=JSON.parse(key),look=JSON.stringify([colour,finish]),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]&&(!known||known.includes(finish))?surfaces[finish]||=sheet(finish):null,map=materials[look]?null:camo?camouflage(colour):fineOnes?.map||null
       // The stage is bright. Cloth and paint are toned down for it, so that they keep their colour.
-      const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
+      const Kind=finishes[finish]?.clearcoat?T.MeshPhysicalMaterial:T.MeshStandardMaterial,material=materials[look]||=new Kind({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint','enamel'].includes(finish)?.62:finish==='lacquer'||finish==='metallic'?.68:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
-      const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
+      const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=!(material.opacity<.5)
       if(parts[of]?.kind==='motion'){mesh.matrixAutoUpdate=false;mesh.matrix.multiplyMatrices(parts[of].base,parts[of].pose(play.state(0)))}
       mesh.userData.part=of;mesh.userData.key=key
       group.add(mesh);trash.push(geometry,material);if(camo&&map)trash.push(map)

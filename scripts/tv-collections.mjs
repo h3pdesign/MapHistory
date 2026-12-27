@@ -297,10 +297,10 @@ let shipNames
   for(const file of await readdir('public/ships/models'))await copy('ships/models/'+file,'ships/'+file)
   const others=[...planeModels,...airshipModels(await load('public/zeppelins/zeppelins.json')),...landModels]
   for(const s of others)await copy((s.picture||landPicture(s.id)).slice(2),'ships/land-'+s.id+'.webp')
-  // The parts of the register and the words on the look of tanks, guns and units, as landPage() there has them.
-  const shares=source.match(/^const parts=(\{ships:.*\})$/m),sure=source.match(/section\(t\('How sure is the look\?'.*?make\('p','',(d\.look\?.*)\)\),$/m)
+  // The parts of the register and the words on the look of tanks, guns and units, as landLook() there has them.
+  const shares=source.match(/^const parts=(\{ships:.*\})$/m),sure=source.match(/^  const landLook=\(\{k,land:d\}\)=>(.*)$/m)
   if(!shares||!sure)throw Error('Parts of the register not found as expected')
-  const sections=Function('kinds','return '+shares[1])(kinds),seen=['en','de'].map(l=>Function('s','t','const d=s.land;return '+sure[1]).bind(null)).map((f,i)=>s=>f(s,(en,de)=>i?de:en))
+  const sections=Function('kinds','return '+shares[1])(kinds),seen=['en','de'].map(l=>Function('s','t','const {k,land:d}=s;return '+sure[1]).bind(null)).map((f,i)=>s=>f(s,(en,de)=>i?de:en))
   // Models of the same time stand together, those of the same country first.
   const partOf=s=>Object.keys(sections).find(id=>sections[id][1].includes(s.k)),near=s=>others.filter(o=>o!==s&&o.a[0]===s.a[0]&&partOf(o)===partOf(s)).sort((a,b)=>(b.c===s.c)-(a.c===s.c)||Math.abs(a.y-s.y)-Math.abs(b.y-s.y)).slice(0,6).map(o=>o.id)
   const grouped=new Map(modelList({ships:[],airships:[],missions:(await load('public/moon/missions.json')).missions,machines:(await load('public/specials/specials.json')),known:{kinds,countries},land:landModels}).list.filter(m=>m.link.startsWith('#ships?ship=')).map(m=>[m.link.slice(12),m.group]))
@@ -321,7 +321,8 @@ let shipNames
   await save('ships/register',{
     periods:periods.map(([id,from,to,name])=>({id,from,to,name})),
     parts:Object.entries(sections).map(([id,[name,kinds]])=>({id,name,kinds})),
-    kinds:Object.entries(kinds).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
+    // Apple TV has no trains and no cars.
+    kinds:Object.entries(kinds).filter(([id])=>!/train$|^car$/.test(id)).map(([id,n])=>({id,name:n.slice(0,2),one:n.slice(2)})),
     countries:Object.entries(countries).map(([id,name])=>({id,name})),
     // The heaviest band of each scale stands first.
     bands:Object.fromEntries(Object.entries(gunBands).map(([id,list])=>[id,list.map(([,name])=>name)])),

@@ -4,12 +4,13 @@ import {early} from './earlyTanks.js'
 
 // German half-tracks and armoured cars of the Second World War by their Sd.Kfz. numbers. Kinds share one chassis: tractor(), carrier(), light() and eight().
 const up=[0,0,Math.PI/2],yellow=['#b09a63','#5f6a44','#6f4a34'],side=s=>[0,-s*Math.PI/2,0]
-const metal=draw=>base=>draw(early(base))
+export const metal=draw=>base=>draw(early(base))
 
-/** Walls of plate, open above: half plans [x,z] from front to back at the foot and at the top, the same number of corners. Each corner may have its own height as [x,z,y]. */
-function walls(k,low,high,y0,y1,{thick=.03,floor=y0+.02}={}){
+/** Walls of plate, open above: half plans [x,z] from front to back at the foot and at the top, the same number of corners. Each corner may have its own height as [x,z,y]. back: false leaves the rear open. */
+export function walls(k,low,high,y0,y1,{thick=.03,floor=y0+.02,back=true}={}){
   const all=h=>[...h,...h.toReversed().filter(p=>p[1]>.001).map(([x,z,y])=>[x,-z,y])],a=all(low),b=all(high),mx=(low[0][0]+low.at(-1)[0])/2,inn=([x,z,y],d)=>[x+Math.sign(mx-x)*thick,d,z-Math.sign(z)*thick]
   a.forEach((p,i)=>{
+    if(!back&&i===low.length-1)return
     const j=(i+1)%a.length,q=a[j],P0=p[2]??y0,Q0=q[2]??y0,P1=b[i][2]??y1,Q1=b[j][2]??y1
     k.loft([[[p[0],P0,p[1]],[q[0],Q0,q[1]],inn(q,Q0),inn(p,P0)],[[b[i][0],P1,b[i][1]],[b[j][0],Q1,b[j][1]],inn(b[j],Q1),inn(b[i],P1)]],k.P)
     k.seam([p[0],P0,p[1]],[b[i][0],P1,b[i][1]])
@@ -17,12 +18,12 @@ function walls(k,low,high,y0,y1,{thick=.03,floor=y0+.02}={}){
   if(floor!==false)k.tower(low.map(([x,z])=>[mx+(x-mx)*.97,z*.97]),floor-.03,floor,k.dark,{top:1})
 }
 /** Benches along both sides of an open room, and rifles in their racks. */
-function benches(k,x0,x1,y,z,rifles=0){
+export function benches(k,x0,x1,y,z,rifles=0){
   for(const s of mirror){k.box([(x0+x1)/2,y,s*z],[x1-x0,.05,.34],k.wood);k.box([(x0+x1)/2,y+.035,s*z],[x1-x0-.03,.05,.31],k.canvas);for(const x of row(x0+.1,x1-.1,4))k.box([x,y-.12,s*(z-.12)],[.03,.24,.03],k.P)
     for(let i=0;i<rifles;i++){const x=x0+.25+i*.2;k.bar([x,y+.1,s*(z+.2)],[x,y+.42,s*(z+.2)],.018,k.wood);k.bar([x,y+.42,s*(z+.2)],[x,y+.62,s*(z+.2)],.009,k.iron)}}
 }
 /** Seats side by side: x, height of the cushion, places across. */
-function seats(k,x,y,places,deep=.42){for(const [z,w] of places){k.box([x,y,z],[deep,.12,w],k.canvas);k.box([x-deep*.5,y+.24,z],[.09,.46,w],k.canvas,[0,0,.12]);k.box([x,y-.12,z],[deep*.9,.14,w*.94],k.P)}}
+export function seats(k,x,y,places,deep=.42){for(const [z,w] of places){k.box([x,y,z],[deep,.12,w],k.canvas);k.box([x-deep*.5,y+.24,z],[.09,.46,w],k.canvas,[0,0,.12]);k.box([x,y-.12,z],[deep*.9,.14,w*.94],k.P)}}
 const steering=(k,x,y,z,r=.19)=>k.at([x,y,z],[0,0,-.95],()=>{k.ring([0,0,0],r,.013,k.dark,[Math.PI/2,0,0],26);for(let i=0;i<3;i++){const a=i/3*Math.PI*2;k.bar([0,0,0],[Math.cos(a)*r,0,Math.sin(a)*r],.008,k.iron,.008,6)}k.bar([0,0,0],[0,-.55,0],.018,k.iron)})
 /** The long arm with a shield on which a machine gun swings. */
 function machineGun(k,[x,y,z],{shield=true,way=1,high=.3}={}){
@@ -33,7 +34,7 @@ const number=(k,x,y,z)=>k.box([x,y,z],[.012,.13,.44],['#d9d5c8','paint'])
 /** Lamps, the hooded driving light, the width rods and the plate with the number, on the front of a vehicle. */
 function front(k,{x,y,z,plate,rods=true}){for(const s of mirror){k.lamp(x,y,s*z,.09);if(rods){k.bar([x+.12,y-.1,s*(z+.2)],[x+.12,y+.38,s*(z+.2)],.008,k.iron);k.ball([x+.12,y+.4,s*(z+.2)],.022,['#d9d5c8','paint'],{n:8})}}if(plate)number(k,...plate,0)}
 /** Running gear of a half-track with interleaved wheels, and the two wheels in front. */
-function halfTrack(k,{z,wide,sprocket,idler,road,r,link=.14,fronts:[fx,fz,fr,fw]}){
+export function halfTrack(k,{z,wide,sprocket,idler,road,r,link=.14,fronts:[fx,fz,fr,fw]}){
   k.running({z,wide,ends:[sprocket,idler],road,r,y:r+.05,overlap:true,style:'holes',link,thick:.045})
   for(const s of mirror){tyre(k,fx,s,fz,fr,fw);k.box([fx-.0,fr+.02,s*(fz-fw*.9)],[.2,.12,.12],k.P)}
   k.bar([fx,fr,-fz],[fx,fr,fz],.045,k.iron);for(const s of mirror)for(let i=0;i<4;i++)k.box([fx,fr+.1+i*.018,s*.36],[.9-i*.16,.015,.07],k.steel)
@@ -57,7 +58,7 @@ function tractor(k,{road,r,z,wide,sprocket,idler,fronts,bonnet:[b0,b1,by,bw],cab
   if(top){k.turned([[-cw*1.02,0],[-cw*1.02,.12],[-cw*.9,.15],[cw*.9,.15],[cw*1.02,.12],[cw*1.02,0]],canvas,{centre:[top[0],top[1],0],turn:side(1),n:18});for(const s of mirror){tube([[top[0]+.55,cy-.05,s*cw],[top[0]+.1,top[1]-.02,s*cw*1.03],[top[0],top[1],s*cw*1.0]],[.014,.014,.014],iron,{n:6});box([top[0],top[1],s*cw*.55],[.32,.32,.05],['#4b3521','leather'])}}
 }
 /** Three-pointed mount and shield of a light flak gun. */
-function flak(k,x,y,{barrels=1,long=1.45,cal=.01,shield}={}){
+export function flak(k,x,y,{barrels=1,long=1.45,cal=.01,shield}={}){
   const {box,bar,P,iron,steel}=k
   k.at([x,y,0],[],()=>{
     k.turned([[0,.42],[.06,.42],[.08,.3],[.2,.26],[.24,.2],[.24,0]],P,{turn:up,n:30});for(const s of mirror){k.loft([-.02,.02].map(q=>[[-.35,.2],[.3,.2],[.14,.82],[-.12,.82]].map(([a,b])=>[a,b,s*.24+q])),P);k.wheel(-.18,.55,s*.36,.12,.03,'bare')}
@@ -68,7 +69,7 @@ function flak(k,x,y,{barrels=1,long=1.45,cal=.01,shield}={}){
   })
 }
 /** The bed with fold-down sides of a self-propelled flak gun. */
-function platform(k,[x0,x1],y,w){const {box,P,iron}=k;box([(x0+x1)/2,y,0],[x1-x0,.06,w*2],P);for(const s of mirror){box([(x0+x1)/2,y+.17,s*(w+.13)],[x1-x0-.06,.34,.02],P,[s*.72,0,0]);for(const x of row(x0+.3,x1-.3,4))box([x,y+.17,s*(w+.145)],[.05,.34,.02],iron,[s*.72,0,0])}box([x0-.13,y+.17,0],[.02,.34,w*1.9],P,[0,0,.72])}
+export function platform(k,[x0,x1],y,w){const {box,P,iron}=k;box([(x0+x1)/2,y,0],[x1-x0,.06,w*2],P);for(const s of mirror){box([(x0+x1)/2,y+.17,s*(w+.13)],[x1-x0-.06,.34,.02],P,[s*.72,0,0]);for(const x of row(x0+.3,x1-.3,4))box([x,y+.17,s*(w+.145)],[.05,.34,.02],iron,[s*.72,0,0])}box([x0-.13,y+.17,0],[.02,.34,w*1.9],P,[0,0,.72])}
 
 /** Armoured personnel carrier. The 251 with six road wheels or the 250 with four; open: room for the crew without a roof. */
 function carrier(k,{small,open=true,crew=true,gunFront=true,gunBack=true,frame}={}){
@@ -145,7 +146,7 @@ function bedframe(k,y,x0,x1,w,posts){for(const s of mirror){k.tube([[x1,y-.02,s*
 const eightTurret=k=>{k.tower([[.78,.36],[.42,.7],[-.62,.7],[-.95,.4]].map(([x,z])=>[x+.15,z]),1.7,2.3,k.P,{top:.78});twenty(k,.86,1.98);k.hatch(.02,2.3,.26,.22);k.hatch(.02,2.3,-.26,.22);for(const s of mirror)k.flap([.05,2.02,s*.64],[.26,.13],s,.25);k.equip({scopes:[[.42,2.3,.2]]})}
 const short75=(k,x,y,z)=>{k.at([x,y,z],[],()=>{k.shield([0,0,0],[.3,.44,.56]);k.gun([.12,0,0],1.05,.058,{collar:.42,tilt:0,taper:.9})})}
 /** The 7.5 cm Pak 40 without its wheels. */
-function pak(k,x,y,{shield=true}={}){k.at([x,y,0],[],()=>{for(const s of mirror){k.loft([-.02,.02].map(q=>[[-.35,-.3],[.3,-.3],[.18,.08],[-.2,.08]].map(([a,b])=>[a,b,s*.2+q])),k.P);if(shield){k.loft([0,.014].map(q=>[[.42+q,-.28,s*.09],[.18+q,-.28,s*.82],[.02+q,.32,s*.7],[.26+q,.42,s*.09]]),k.P);k.studs([[.17,-.15,s*.75],[.05,.25,s*.68]],[0,0,0],{gap:.14})}}k.box([-.35,0,0],[.6,.2,.2],k.steel);k.box([.2,-.13,0],[.9,.14,.18],k.P);k.gun([-.1,0,0],3.0,.047,{brake:true,collar:.2,tilt:.015})})}
+export function pak(k,x,y,{shield=true}={}){k.at([x,y,0],[],()=>{for(const s of mirror){k.loft([-.02,.02].map(q=>[[-.35,-.3],[.3,-.3],[.18,.08],[-.2,.08]].map(([a,b])=>[a,b,s*.2+q])),k.P);if(shield){k.loft([0,.014].map(q=>[[.42+q,-.28,s*.09],[.18+q,-.28,s*.82],[.02+q,.32,s*.7],[.26+q,.42,s*.09]]),k.P);k.studs([[.17,-.15,s*.75],[.05,.25,s*.68]],[0,0,0],{gap:.14})}}k.box([-.35,0,0],[.6,.2,.2],k.steel);k.box([.2,-.13,0],[.9,.14,.18],k.P);k.gun([-.1,0,0],3.0,.047,{brake:true,collar:.2,tilt:.015})})}
 const drill=(k,x,y)=>{k.bar([x,y-.6,0],[x,y-.15,0],.09,k.P,.06,18);for(const s of mirror)k.loft([-.015,.015].map(q=>[[-.3,-.25],[.25,-.25],[.18,.12],[-.22,.12]].map(([a,b])=>[x+a,y+b,s*.27+q])),k.P);k.at([x,y,0],[0,0,.18],()=>{for(const z of [-.17,0,.17]){k.box([-.25,z?0:.05,z],[.75,.12,.1],k.iron);k.slides(.05,()=>{k.bar([.1,z?0:.05,z],[1.25,z?0:.05,z],.026,k.iron,.018,12);k.muzzle([1.25,z?0:.05,z],.02,'burst')})}k.box([-.5,-.12,0],[.3,.06,.36],k.canvas)});for(const s of mirror)k.loft([0,.014].map(q=>[[x+.42+q,y-.3,s*.02],[x+.3+q,y-.3,s*.55],[x+.16+q,y+.24,s*.46],[x+.3+q,y+.28,s*.02]]),k.P)}
 
 export const sdkfz={

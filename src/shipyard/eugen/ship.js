@@ -8,6 +8,7 @@ import {eugen,hipperGuns,hipperTurrets} from '../../hipper.js'
 import {box,line as line0,many,ring} from '../../resolution/pen.js'
 import {DIM,PALE} from '../steel/parts.js'
 import {steelDraw} from '../steel/draw.js'
+import {profile} from './profile.js'
 
 const N=f=>f+7.1,H=99,at=list=>list.map(([f,z])=>[N(f),z])
 const cuts=[
@@ -67,7 +68,7 @@ const wall=(base,lean,to,list,bend)=>({at:base,lean,to,list:at(list),bend})
 const pit=(gun,name,up,shells)=>({gun,name,r:3.25,wall:.25,stalk:1.2,floors:[up,10.2,A,U],foot:shells,shells:[shells],charges:[U]})
 // The belt leans outwards to the armoured deck and stands inside the bulge.
 const beltTop=.15,beltFoot=1.55
-export const ship={model:eugen,name:'Prinz Eugen',water:7.2,base:7.2,height:57,at:N(112),gunTypes:{...atlanticGuns,...germanGuns,...hipperGuns},turrets:{...germanTurrets,...hipperTurrets},ids:{k20p:'turret',k20q:'turret',k10h:'flak',k37:'light'},
+export const ship={model:eugen,profile,name:'Prinz Eugen',water:7.2,base:7.2,height:57,at:N(112),gunTypes:{...atlanticGuns,...germanGuns,...hipperGuns},turrets:{...germanTurrets,...hipperTurrets},ids:{k20p:'turret',k20q:'turret',k10h:'flak',k37:'light'},
   bottom:'#7a3f38',stern:at([[-6.97,12.95],[-6.8,11.4],[-6.1,9.8],[-5,8.35],[-4,7.2],[-2.4,6.3],[0,5.75],[4,5.2],[8,4.6],[13.6,3.9],[14.8,3.4],[15.1,2.6],[14.8,1.7],[18.4,.65],[21.6,.3],[24.5,0]]),stem:at([[198.7,0],[199.6,5.8],[200.4,9],[202,12.5],[205.1,15.1]]),cuts,
   asPlanned:true,tank:[N(26.5),N(147),1.5],holds,platforms,bulkheadTop:Q,abreast:2,bulkheads:[31.5,42.05,47,53.5,65.75,76.75,90,101.635,106.635,118.27,130.25,136.5,142,147,157.6,167.5,180.5,191.5].map(N).concat([[N(-4),D],[N(6.45),D],[N(20),D],[N(26.5),A]]),
   sections:[-7,26.5,47,65.75,76.75,90,101.635,118.27,130.25,136.5,147,167.5,180.5,191.5,200].map((a,i,q)=>[N(a),N(q[i+1]),['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV'][i]]).slice(0,-1),
@@ -83,8 +84,8 @@ export const ship={model:eugen,name:'Prinz Eugen',water:7.2,base:7.2,height:57,a
   shafts:[[[N(13.6),1],[N(58),3]],[[N(16.5),2.05],[N(80),3.2]]],
   screws:[{x:N(13.6),y:0,z:1.05,r:2.2,blades:3,shaft:6,rise:.25},{x:N(16.5),y:6,z:2.05,r:2.2,blades:3,shaft:16,rise:.3}],rudders:[{x:N(4.15),x2:N(10.1),y:0,z:.93,z2:5,side:at([[4.15,5],[10.1,4.2],[9.65,.93],[4.5,.93]])}],keels:[N(65),N(140),1.4],
   zones:[['conning',N(128),N(134),19.5,24,0],['bridge',N(121),N(142),15,25,1.5],['tower',N(112),N(123),15,45],['secondCon',N(59),N(66),17,21.5],['directors',N(117.5),N(122),15,24,3.5],['directors',N(69),N(74),15,24,2.5],['platforms',N(100),N(113),19,33]],
-  aerials:[[[N(73.2),45],[N(114.3),44]],[[N(114.3),42],[N(198),16.5]],[[N(73.2),44],[N(-5),15]]],
-  rails:[[1,N(28)],[N(166),208]],ports:{rows:[[N(0),N(30),1.2,2.2],[N(50),N(145),1.3,2.3],[N(150),N(188),1.3,2.3],[N(0),N(27),3.4,2.3],[N(150),N(186),3.6,2.3]],r:.17},anchor:[[N(187),11.3]],man:N(18),capstans:[[N(17.8),0],[N(172.5),2.3,N(186)]],hatches:[[N(8),0],[N(23),2],[N(24),-2],[N(164.5),3],[N(179),0]],
+  aerials:[[[80.3,33.5],[2.1,15]],[[121.2,43],[205,16.5]]],
+  rails:[[1,N(28)],[N(166),208]],ports:{rows:[[N(0),N(30),1.2,2.2],[N(50),N(145),1.3,2.3],[N(150),N(188),1.3,2.3],[N(0),N(27),3.4,2.3],[N(150),N(186),3.6,2.3]],r:.17},anchor:[[N(187),10.9]],man:N(18),capstans:[[N(17.8),0],[N(172.5),2.3,N(186)]],hatches:[[N(8),0],[N(23),2],[N(24),-2],[N(164.5),3],[N(179),0]],
   extra:()=>[74.1,118.2].map(f=>part0('tubes',tubes(f))),flat:()=>[74.1,118.2].flatMap(f=>[1,-1].map(s=>part0('tubes',[ring(N(f),s*9.1,1.3,{f:PALE,w:.5}),[-.6,0,.6].map(k=>box(N(f)-4,s*9.1+k-.25,N(f)+4,s*9.1+k+.25,PALE,{w:.4}))]))),
   strutId:(x,z)=>x>N(84)&&x<N(101)&&z<32?'crane':'masts',
   tones:{water:'#cfe0e6',trim:'#f4f2ea',switches:'#dbe2cf',command:'#cfd8dc',control:'#cfd8dc',cold:'#d7e6ea',generator:'#b9c9a8',auxBoiler:'#d8a08a',pumps:'#cfd8dc',steering:'#cfd8dc',phones:'#dbe2cf',smoke:'#e6e3da',ducts:'#e6e3da'},levels:null}

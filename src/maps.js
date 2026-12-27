@@ -48,6 +48,7 @@ import {closestTheme,relatedTo} from './related.js'
 // Where the data of a map end in a straight line, src/softEdge.js fades its colours out.
 // places must add the space that it uses to boxes itself, because further maps can follow.
 // A region without a map of its own needs only id, year, group and area.
+// Every map also needs a line in borderSure.js, which says how sure its borders are.
 const entries=Object.values(import.meta.glob('./maps/*.js',{eager:true,import:'default'})).sort((a,b)=>a.year-b.year)
 export const maps=entries.filter(m=>m.load)
 export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}

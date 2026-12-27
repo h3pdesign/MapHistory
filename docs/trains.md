@@ -1,0 +1,33 @@
+# Trains in the register
+
+The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships?part=trains) holds 37 famous trains, from Locomotion No. 1 of 1825 to the Fuxing of today: 21 steam locomotives, 8 with diesel or petrol engines and 8 electric ones. Each is a model on a piece of track, with facts, a short story and sources in English and German. **Engine** starts it: the whistle blows, wheels and rods turn, and the engine is heard. Stephenson's Rocket has [a page of its own](https://h3pdesign.github.io/MapHistory/#history?specials=rocket-engine), and railway guns stand among the guns. [The comparison](ships.md#two-models-side-by-side) shows them without the rails, and only the leading car of whole trains.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| [data.js](../src/trains/data.js) | Facts, texts, events, sources, and the rows of the table |
+| [parts.js](../src/trains/parts.js) | What trains share: spoked wheels, coupled engines with rods, boilers, bogies, track, pantographs, and the skin of smooth bodies |
+| [steam.js](../src/trains/steam.js), [motors.js](../src/trains/motors.js) | Each train from its own measures |
+| [build.js](../src/trains/build.js) | Makes the model for the stage and moves its wheels |
+| [sound.js](../src/trains/sound.js), `trains` in [motors.js](../src/motors.js) | The sound, see [Sounds of the vehicles](sounds.md) |
+
+The models are drawn in the browser, so there is nothing to load but a small picture for the tile. They have 12,000 to 78,000 triangles, and their code is only fetched when one is opened.
+
+## Adding a train
+
+1. Draw it in `steam.js` or `motors.js`, x forwards, in metres, with the top of the rail at y = 0.
+2. Add its line to `list` in `data.js`, and one to `trains` in `src/motors.js`.
+3. `node scripts/train-pictures.mjs` makes the picture for the tile.
+
+`src/trains/trains.test.js` and `src/motors.test.js` name what is missing.
+
+## Sources and limits
+
+- Most figures come from [loco-info.com](https://www.loco-info.com/). Where a museum or railway gives its own, that one stands beside it: Science Museum Group, Deutsches Museum, DB Museum, National Park Service, Union Pacific, LNER Encyclopedia, American-Rails.com. The page of each train names its own.
+- Length, gauge and driving wheels of the models follow these figures. **Estimated**, after general knowledge and photographs: height, width, form of the noses, small parts, spokes and paint. No drawings were measured.
+- Power of steam locomotives is in part an estimate of the source, not a measurement. The table therefore says "about".
+- No source with a figure was found for the length of Locomotion No. 1, the Crampton, the Jupiter, the Darjeeling engine and the Norfolk and Western class J, and for the top speed of the Jupiter, the Darjeeling engine and the Big Boy. Their pages leave these rows out.
+- Long trains are shown by their leading car. The Flying Hamburger has both of its cars, the Siemens railway one of its three carriages.
+- Parts of the texts follow general knowledge: the Rheingold, the run of the Zephyr from Denver, the first days of the Shinkansen, TGV and ICE, and the accident at Eschede.
+- Apple TV has no trains.

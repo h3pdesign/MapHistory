@@ -5,8 +5,11 @@ import {motorOf,driveOf,driveText,battleDrive,known,fielded,movingAt} from './mo
 import {motorLoops,loopRate,hornOf} from './motorSound.js'
 import {introOf} from './otherSounds.js'
 import {eventSound} from './eventSound.js'
+import {cryOf} from './trains/sound.js'
 import {tankShot} from './tankSound.js'
 import {landModels} from './land/register.js'
+import {carModels} from './cars/data.js'
+import {trainModels} from './trains/data.js'
 import {airshipModels,planeModels} from './airRegister.js'
 import {battles,loadBattle} from './battles/index.js'
 import {isSteel} from './steelShip.js'
@@ -14,7 +17,7 @@ import {isOared} from './oaredShip.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../public/ships/'+name,import.meta.url),'utf8'))
 const {ships,classes}=read('details.json'),english=en=>en,say=m=>driveText(m,english,String)
-const vehicles=[...landModels.filter(s=>s.k==='tank'),...planeModels,...airshipModels(JSON.parse(readFileSync(new URL('../public/zeppelins/zeppelins.json',import.meta.url),'utf8')))]
+const vehicles=[...landModels.filter(s=>s.k==='tank'),...carModels,...trainModels,...planeModels,...airshipModels(JSON.parse(readFileSync(new URL('../public/zeppelins/zeppelins.json',import.meta.url),'utf8')))]
 /** The strength of one frequency in a sound. */
 function strength(d,hertz){let a=0,b=0;const n=Math.min(d.length,loopRate*2);for(let i=0;i<n;i++){const p=2*Math.PI*hertz*i/loopRate,w=d[i]*Math.sin(Math.PI*i/n)**2;a+=w*Math.cos(p);b+=w*Math.sin(p)}return Math.hypot(a,b)}
 function sound(loops,name){
@@ -26,7 +29,7 @@ function sound(loops,name){
     assert.ok(Math.abs(data[0]-data.at(-1))<=step*1.01+.02,`${name} jumps where the loop begins again`)
   }
 }
-test('every tank, aircraft and airship of the register has its engine in src/motors.js',()=>{
+test('every tank, car, train, aircraft and airship of the register has its engine in src/motors.js',()=>{
   assert.deepEqual(vehicles.filter(s=>!driveOf(s)).map(s=>s.id),[],'These vehicles have no sound. Add a line for each to src/motors.js, see docs/sounds.md, "Adding a vehicle"')
   for(const s of vehicles)assert.ok(!/undefined|NaN/.test(say(driveOf(s))),`${s.id}: ${say(driveOf(s))}`)
   assert.equal(driveOf(landModels.find(s=>s.k==='cannon')),undefined)
@@ -78,13 +81,17 @@ test('no vehicle has a broken loop',()=>{
 function onPhone(d){let a=0,b=0,sum=0;const k=1-Math.exp(-2*Math.PI*450/loopRate);for(const v of d){a+=k*(v-a);b+=k*(v-a-b);sum+=(v-a-b)**2}return Math.sqrt(sum/d.length)}
 test('sails, oars, soldiers, horses and torpedoes are heard, on a telephone too',()=>{
   const list=read('index.json'),ship=id=>{const s=list.find(s=>s.id===id);return driveOf(s,{...classes[ships[id].as],...ships[id]})},land=id=>driveOf(landModels.find(s=>s.id===id))
-  for(const [id,m,drive] of [['victory-1795',ship('victory-1795'),'sail'],['trireme',ship('trireme'),'oars'],['gokstad',ship('gokstad'),'oars'],['legionary',land('legionary'),'march'],['old-guard',land('old-guard'),'march'],['cuirassier',land('cuirassier'),'ride'],['to-g7e',land('to-g7e'),'torpedo'],['launch',{drive:'launch'},'launch']]){
+  for(const [id,m,drive] of [['victory-1795',ship('victory-1795'),'sail'],['trireme',ship('trireme'),'oars'],['gokstad',ship('gokstad'),'oars'],['legionary',land('legionary'),'march'],['old-guard',land('old-guard'),'march'],['cuirassier',land('cuirassier'),'ride'],['to-g7e',land('to-g7e'),'torpedo'],['launch',{drive:'launch'},'launch'],['rail-mallard',motorOf('rail-mallard'),'rail'],['rail-tgv',motorOf('rail-tgv'),'rail']]){
     assert.equal(m.drive,drive,id)
     const loops=motorLoops(m,id);sound(loops,id)
     assert.ok(Math.hypot(...loops.map(l=>onPhone(l.data)*l.run))>.055,`${id} is too soft for a telephone`)
   }
   assert.deepEqual([ship('trireme').beat,ship('gokstad').beat,land('hoplite-sparta').beat,land('old-guard').beat],['pipe','','pipe','drum'])
   assert.ok(introOf(ship('victory-1795'),'x').every(v=>Math.abs(v)<1)&&!introOf(ship('trireme'),'x'))
+})
+test('trains whistle before they start, except the first ones and the propeller',()=>{
+  assert.deepEqual(trainModels.filter(s=>!cryOf(motorOf(s.id),s.id)).map(s=>s.id),['rail-locomotion','rail-siemens','rail-zeppelin'])
+  for(const s of trainModels)assert.ok((cryOf(motorOf(s.id),s.id)||[]).every(v=>Math.abs(v)<=1),s.id)
 })
 test('no kind of the register is silent',()=>{
   for(const s of landModels.filter(s=>s.k!=='cannon')){const m=driveOf(s);assert.ok(m,`${s.id} has no sound, see docs/sounds.md`);assert.ok(!/undefined|NaN/.test(say(m)),`${s.id}: ${say(m)}`)}

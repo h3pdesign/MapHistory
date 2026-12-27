@@ -711,6 +711,14 @@ export function plans(draw){
     },found=beside(0)||beside(.02)
     return found?{...found,year:yearShown(found,view.years)}:null
   }
+  // How exact the parts of a plan are that stand in its year, as 0 known outline, 1 simplified, 2 uncertain.
+  // The answer lasts until the plan or its year changes.
+  let sorted={}
+  function certain({id,year,rows}){
+    const items=files[id]?.items||[]
+    if(sorted.items!==items||sorted.year!==year||sorted.rows!==rows)sorted={items,year,rows,list:items.filter(i=>rows?rows.has(i.row):stands(i.row,year)).map(i=>i.certainty)}
+    return sorted.list
+  }
   // The city whose plan is drawn, and how far it has arrived. Once drawn it stays while a part of it is in view, and a file that
   // arrives late appears gently.
   let led=null,ease=0
@@ -1136,5 +1144,5 @@ export function plans(draw){
   }
   // The year in which a city is drawn, null outside its span.
   const yearOf=(plan,years)=>stage?.plan.id===plan.id?stage.year:yearShown(plan,years)
-  return {base,places,controls,here,lead,yearOf,covers,nearest,setStage(next){stage=next;fight.go(next?.moment)}}
+  return {base,places,controls,here,certain,lead,yearOf,covers,nearest,setStage(next){stage=next;fight.go(next?.moment)}}
 }
