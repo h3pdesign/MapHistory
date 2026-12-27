@@ -7,11 +7,11 @@ import {natural,raise} from './raise.js'
 import {land} from './view.js'
 
 const dem=name=>{const b=readFileSync(new URL(`../../public/castles/${name}.dem`,import.meta.url));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
-const buffers=()=>Object.fromEntries([['region',dem('potsdam.region')],...members.potsdam.map(c=>[c.id,dem(c.id)])])
+const buffers=name=>Object.fromEntries([['region',dem(name+'.region')],...members[name].map(c=>[c.id,dem(c.id)])])
 
 test('the picture of a region asks for the castles that the worker sets into it',()=>{
-  assert.deepEqual(inRegion.potsdam,members.potsdam.map(c=>c.id));assert.ok(settle)
-  for(const c of members.potsdam)assert.equal(c.region,'potsdam')
+  assert.deepEqual(inRegion,Object.fromEntries(Object.entries(members).map(([name,all])=>[name,all.map(c=>c.id)])));assert.ok(settle)
+  for(const [name,all] of Object.entries(members))for(const c of all)assert.equal(c.region,name)
   const [whole,...palaces]=members.potsdam
   assert.deepEqual(Object.keys(whole.since).sort(),palaces.map(c=>c.id).sort())
   for(const s of whole.sights)if(s[7])assert.ok(inRegion.potsdam.includes(s[7]),s[0][0])
@@ -21,7 +21,7 @@ test('the picture of a region asks for the castles that the worker sets into it'
 
 test('from every palace of Potsdam the others stand at their places, on land without steps',()=>{
   for(const id of ['potsdam','cecilienhof']){
-    const here=members.potsdam.find(c=>c.id===id),laid=layOut('potsdam',id,buffers(),{small:true}),far=natural(dem(id),here.zero),ground=landOf(laid,far)
+    const here=members.potsdam.find(c=>c.id===id),laid=layOut('potsdam',id,buffers('potsdam'),{small:true}),far=natural(dem(id),here.zero),ground=landOf(laid,far)
     assert.deepEqual(laid.models.map(m=>m.id).sort(),inRegion.potsdam.filter(n=>n!==id).sort())
     for(const m of laid.models){
       assert.ok(m.at.length/9<=90000&&m.at.every(Number.isFinite),m.id)
@@ -36,4 +36,11 @@ test('from every palace of Potsdam the others stand at their places, on land wit
     }
     for(const t of laid.trees)assert.ok(Number.isFinite(t.y)&&t.h>0&&t.h<45)
   }
+})
+
+test('the palace of the Great Garden stands alone in its park, on land that meets the wide one',()=>{
+  const [castle]=members.grossergarten,laid=layOut(castle.id,castle.id,buffers(castle.id),{small:true}),ground=landOf(laid,natural(dem(castle.id),castle.zero))
+  assert.equal(laid.models.length,0);assert.deepEqual(laid.patches.map(p=>p.id),[castle.id]);assert.ok(Math.abs(ground(0,0))<.6)
+  for(let a=-REACH;a<=REACH;a+=8.2)for(const [x,z,dx,dz] of [[a,REACH,0,1],[a,-REACH,0,-1],[REACH,a,1,0],[-REACH,a,-1,0]])assert.ok(Math.abs(ground(x-dx*.1,z-dz*.1)-ground(x+dx*.1,z+dz*.1))<.5)
+  assert.ok(laid.trees.length>5000&&laid.trees.every(t=>Number.isFinite(t.y)&&castle.lawns.every(([x,z,r])=>Math.hypot(t.x-x,t.z-z)>=r)))
 })

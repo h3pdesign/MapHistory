@@ -115,6 +115,7 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - `src/castles/potsdamPark.js` holds the garden buildings. `lawns` in `potsdam.js` are circles without trees, where the survey took a building for one. `since` tells from which year each palace stands there. A sight with an id as its last value shows a palace and leads to its page.
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - Apple TV shows the eight palaces one by one, without this landscape.
+- A region can also be one castle in a large park: `grossergarten` is its own only member, so the palace shows at once and the park of `public/castles/grossergarten.region.dem` joins it. Outside Brandenburg, `REGIONS` of the script names the `office` of another state, or gives `heights` (ground, surface) and `zone`.
 
 ## Credits
 
