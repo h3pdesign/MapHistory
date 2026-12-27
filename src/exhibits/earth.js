@@ -92,7 +92,7 @@ export function drift(s){
     c.save();c.translate(352,146);plate(c,east,1);c.restore()
     if(joined>0){c.globalAlpha=joined*(.35+.2*Math.sin(time*4));shine(c,340,205,80,'#ffd166');c.globalAlpha=1}
     c.save();c.translate(...at);c.rotate(-near()*.75);plate(c,south,0);c.restore()
-    c.fillStyle='#0a1a24c0';c.beginPath();c.roundRect(10,10,232,40,8);c.fill()
+    c.fillStyle='#0a1a24c0';c.beginPath();c.roundRect(10,10,say(232,254),40,8);c.fill()
     for(const [y,colour,name] of [[23,'#ffd166',say('Mesosaurus, a small reptile of lakes','Mesosaurus, ein kleines Reptil der Seen')],[40,'#c96f8b',say('very old rock, over 2 billion years','sehr altes Gestein, über 2 Mrd. Jahre')]]){c.fillStyle=colour;disc(c,22,y,5);words(c,name,34,y+4,{align:'left',size:11.5})}
   })
   s.step(past=>{time+=past;const there=near()>.93;joined=held(joined+(there?past*2:-past*3),0,1);return joined>0})
