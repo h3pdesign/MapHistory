@@ -285,6 +285,24 @@ final class MapEngine: @unchecked Sendable {
         let mesh:@convention(block) (String,JSValue,JSValue)->Void={ [weak self] name,points,index in
             self?.parts.meshes[name]=bytes(points).map { .init(points:$0,index:bytes(index)) }
         }
+        let creature=CreatureKit()
+        let skin:@convention(block) (JSValue,Int,Int)->JSValue?={ [unowned js] chains,fine,soft in
+            guard let data=bytes(chains) else {return nil}
+            let made=creature.skin(data,fine,soft),size=made.count*4
+            guard let room=malloc(max(4,size)) else {return nil}
+            made.withUnsafeBytes { room.copyMemory(from:$0.baseAddress ?? UnsafeRawPointer(room),byteCount:size) }
+            return JSValue(jsValueRef:JSObjectMakeArrayBufferWithBytesNoCopy(js.jsGlobalContextRef,room,size,{ bytes,_ in free(bytes) },nil,nil),in:js)
+        }
+        let dress:@convention(block) (String,JSValue,JSValue,Int,Int)->Void={ name,colours,hard,first,coat in
+            guard let colours=bytes(colours) else {return}
+            creature.dress(name,colours,bytes(hard) ?? Data(),first,coat)
+        }
+        let meet:@convention(block) (String,String,String)->Void={ [weak self] name,a,b in self?.parts.meshes[name]=creature.meet([a,b]) }
+        let flesh:@convention(block) (String,String,JSValue)->Void={ [weak self] name,file,ways in
+            guard let data=CollectionFiles.data(file),let ways=bytes(ways) else {return}
+            self?.parts.meshes[name]=CreatureKit.flesh(data,ways)
+        }
+        set("skin",skin);set("dress",dress);set("meet",meet);set("flesh",flesh)
         let paint:@convention(block) (String,Int)->Void={ [weak self] name,id in self?.parts.pictures[name]=canvas.image(id) }
         let raw:@convention(block) (String)->JSValue?={ [unowned js] file in
             guard let data=CollectionFiles.data(file),let room=malloc(max(1,data.count)) else {return nil}

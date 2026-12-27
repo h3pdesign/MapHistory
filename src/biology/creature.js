@@ -11,7 +11,7 @@ import {pelt} from './pelt.js'
 //   coat    {kind:'fur'|'hide'|'scale'|'feather'|'wet',size,paint(x,y,z,colour,normal y)}
 const sides=[['L',1],['R',-1]]
 /** Mirrors bones, chains and extras with a z. */
-function both(plan){
+export function both(plan){
   const paired=new Set(Object.entries(plan.bones).filter(([,b])=>b[3]).map(([n])=>n)),bones={},chains=[],extras=[],all=[...plan.chains.map(c=>[c]),...(plan.cuts||[]).map(c=>[c,true])]
   const own=(n,s)=>paired.has(n)?n+s:n
   for(const [n,[up,x,y,z]] of Object.entries(plan.bones))if(z)for(const [s,m] of sides)bones[n+s]=[own(up,s),x,y,z*m];else bones[n]=[up,x,y,0]
@@ -36,7 +36,7 @@ const near=(s,x,y,z)=>{
   return (Math.sqrt(u*u+v*v+q*q)-a[3]-(s.b[3]-a[3])*t)*(w<1?w:1)
 }
 /** A smooth line through the points of a chain, in short stretches that know their bone. */
-function smooth({bones,k,colour,points,cut,parts=4},names){
+export function smooth({bones,k,colour,points,cut,parts=4},names){
   if(points.length<2)points=[points[0],points[0]]
   const list=[],n=points.length,many=n>2?parts:1,tint=new T.Color(colour)
   const mix=(i,t,c)=>{const p=points[Math.max(0,i-1)][c],a=points[i][c],b=points[i+1][c],q=points[Math.min(n-1,i+2)][c],v=.5*(2*a+(b-p)*t+(2*p-5*a+4*b-q)*t*t+(3*a-p-3*b+q)*t*t*t);return c===3?Math.max(Math.min(a,b)*.9,Math.min(Math.max(a,b)*1.06,v)):v}
@@ -139,7 +139,7 @@ float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float crack(vec3 p,float w){return smoothstep(0.,w,abs(n3(p)-.5));}`
 // Height of the coat above the skin at a point p, for its bumps and shades.
-const relief={
+export const relief={
   fur:'float coat(vec3 p){vec3 q=p+n3(p*.3)*1.5;return n3(q*vec3(.28,1.,1.))*.4+n3(q*vec3(.6,2.4,2.4))*.35+n3(q*vec3(1.1,5.,5.))*.25;}',
   wool:'float coat(vec3 p){return n3(p*.55)*.65+n3(p*1.7)*.35;}',
   shaggy:'float coat(vec3 p){float w=n3(p*.22);return n3(p*vec3(1.,.13,1.)+w*2.)*.7+n3(p*vec3(3.,.3,3.))*.3;}',

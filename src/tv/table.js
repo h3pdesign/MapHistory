@@ -2,14 +2,18 @@
 // src/labs/bench.js and src/exhibits/stage.js build their elements in src/tv/browser.js. The app asks for a picture, gets the
 // sliders, buttons and readings as a list, and tells what was pressed. TV/TableTV.swift shows them.
 import {apart} from './browser.js'
+import {closeBody,moveBody,openBody} from './body.js'
 import {drawn,flush} from './canvas.js'
 import {language,setLanguage} from '../i18n.js'
 import {makeBench} from '../labs/bench.js'
 import {labs} from '../scienceLabs.js'
 import {exhibits} from '../exhibits/list.js'
 import {HIGH,WIDE,stage} from '../exhibits/stage.js'
+import {animal,endCreature,moveCreature} from './creature.js'
 import {endInvention,invention,moveInvention} from './invention.js'
 import {heard} from './inventionSound.js'
+import {closeLife,moveLife,openLife} from './life.js'
+import {beginnings,touches} from '../biology/touchList.js'
 
 const native=globalThis.native,make=(tag,name)=>Object.assign(document.createElement(tag),{className:name})
 let host,table=null,turn=0,waiting=[],nodes=new Map(),told='',said='',mark=-1,made=[],held=null
@@ -40,16 +44,21 @@ function within(run){
 export function closeTable(){
   turn++
   within(()=>table?.dispose())
-  endInvention();heard();typing=null;tick=0;facts=null;seenBefore=new Map()
+  endInvention();endCreature();closeBody();closeLife();heard();typing=null;tick=0;facts=null;seenBefore=new Map()
   for(const canvas of made)canvas.width=1
   flush()
   table=null;held=null;tones=[];made=[];nodes=new Map();told=said='';mark=-1
 }
 // Of an invention: what is still to be typed, the time of the last picture, what the app has to know of the model, and the small pictures beside it.
+// Kinds of models that stand as such in the picture: how each moves on, and how it is cleared away.
+const moves={invention:moveInvention,animal:moveCreature,body:moveBody,life:moveLife},modelled=()=>kindOf in moves
 let kindOf='',typing=null,tick=0,facts=null,seenBefore=new Map()
-/** text holds {kind:'lab', 'exhibit' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
+const staged=kind=>kind==='exhibit'||kind==='touch'
+/** An exhibit of the museum of biology, which has the same stage as those of science. */
+const touching=id=>{const early=beginnings.some(e=>e.id===id);return {...(early?beginnings:touches).find(e=>e.id===id),load:()=>early?import('../biology/beginning.js'):import('../biology/touch.js')}}
+/** text holds {kind:'lab', 'exhibit', 'touch', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
 export function openTable(text){
-  const {kind,id,title,sub,german,wide,high,dense}=JSON.parse(text),lang=german?'de':'en',own=kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
+  const {kind,id,title,sub,german,wide,high,dense}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
   closeTable()
   if(!own)return
   kindOf=kind
@@ -61,8 +70,8 @@ export function openTable(text){
     if(mine!==turn)return
     within(()=>{
       host=make('div','')
-      host.room=kind!=='exhibit'?[wide,high]:[wide,wide*HIGH/WIDE]
-      if(kind==='invention')facts=code(table=makeBench(host,name))
+      host.room=!staged(kind)?[wide,high]:[wide,wide*HIGH/WIDE]
+      if(modelled())facts=code(table=makeBench(host,name))
       else if(kind==='lab')code(table=makeBench(host,name))
       else{
         told=own.hint[+german]
@@ -116,7 +125,7 @@ export function tableFrame(){
   const now=performance.now(),runs=waiting
   waiting=[]
   within(()=>{for(const run of runs)run(now)})
-  if(kindOf==='invention')return frameOf(now)
+  if(modelled())return frameOf(now)
   const state=JSON.stringify(describe()),canvas=sheets(),fresh=drawn(),out={}
   if(fresh!==mark&&canvas){flush();mark=drawn();out.canvas=canvas.canvas.id}
   if(state!==said)out.state=said=state
@@ -139,7 +148,10 @@ function frameOf(now){
       if(typing.at<text.length){node.value=text.slice(0,++typing.at);node.oninput?.({target:node});typing.next=now+130}
       else{typing=null;node.hear('keydown',{key:'Enter'})}
     }
-    out.moved=moveInvention(past)
+    const moved=moves[kindOf](past)
+    // Where the view goes: a place, how near, and from which side. An empty list goes back to the whole.
+    if(moved?.aim)out.aim=moved.aim
+    if(moved?.facts)facts=moved.facts
   })
   const state=JSON.stringify(describe())
   if(state!==said)out.state=said=state
@@ -172,7 +184,7 @@ export function tableAct(text){
       const low=+node.min,step=+node.step||1
       node.value=+(low+Math.round((Math.min(+node.max,Math.max(low,value))-low)/step)*step).toFixed(6)
       node.oninput?.({target:node})
-    }else if(act==='write'&&kindOf==='invention'){
+    }else if(act==='write'&&modelled()){
       const more=value.startsWith(node.value)
       typing={node,text:value,at:more?node.value.length:0,next:0}
       if(!more){node.value='';node.oninput?.({target:node})}
