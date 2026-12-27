@@ -17,6 +17,10 @@
 /* Safari would enlarge texts on a phone held sideways. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .toStart :is(main,dialog.view:not(#start)){visibility:hidden}
+/* index.html holds the regional maps. Until the first view is there, only the name stands above an empty page, and a line runs below it when that takes long. */
+:is(.toStart,:root:not(.ready)) :is(main,body>header>:not(.brand)){visibility:hidden}
+:root:not(.ready) body>header::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;animation:firstLoad 8s .8s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes firstLoad{to{transform:scaleX(.95)}}
 body{margin:0;overflow:hidden;background:var(--surface)}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:550;border-radius:8px;padding:0;transition:background .15s,color .15s}

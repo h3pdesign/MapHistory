@@ -4,6 +4,7 @@ const sweden=['Sweden','Schweden']
 const norway=['Norway','Norwegen']
 const finland=['Finland','Finnland']
 const lithuania=['Lithuania','Litauen']
+const estonia=['Estonia','Estland']
 const latvia=['Latvia','Lettland']
 export default [
   ['egeskov','egeskov',['Egeskov Castle','Schloss Egeskov'],denmark,[1554,1884],['A double house of brick in the middle of a lake, one of the best preserved moated castles of the Renaissance.','Ein Doppelhaus aus Backstein mitten in einem See, eines der besterhaltenen Wasserschlösser der Renaissance.'],()=>import('../egeskov.js')],
@@ -33,5 +34,6 @@ export default [
   ['turku','turku',['Turku Castle','Burg Turku'],finland,[2025],['A medieval castle at the mouth of the river Aura: a stone fortress with two towers and copper roofs, and a white bailey with a round tower.','Eine mittelalterliche Burg an der Mündung der Aura: eine Festung aus Stein mit zwei Türmen und Kupferdächern und eine weiße Vorburg mit einem Rundturm.'],()=>import('../turku.js')],
   ['hame','hame',['Häme Castle','Burg Häme'],finland,[2025],['A brick castle on Lake Vanajavesi: a square keep with two corner towers, an outer ring, a round gun tower and earthworks behind a moat.','Eine Backsteinburg am Vanajavesi: eine quadratische Hauptburg mit zwei Ecktürmen, ein äußerer Ring, ein runder Geschützturm und Wälle hinter einem Graben.'],()=>import('../hame.js')],
   ['trakai','trakai',['Trakai Island Castle','Wasserburg Trakai'],lithuania,[2025],['The castle of the grand dukes of Lithuania on an island in Lake Galvė: a palace with a tall tower, three round towers and long wooden bridges.','Die Burg der Großfürsten von Litauen auf einer Insel im Galvė-See: ein Palast mit hohem Turm, drei Rundtürme und lange Holzbrücken.'],()=>import('../trakai.js')],
-  ['turaida','turaida',['Turaida Castle','Burg Turaida'],latvia,[2025],['A brick castle of 1214 high above the river Gauja: a round tower of thirty-seven metres, a clock tower with a timber gallery and ruins on a wooded spur.','Eine Backsteinburg von 1214 hoch über dem Fluss Gauja: ein runder Turm von siebenunddreißig Metern, ein Uhrturm mit Holzgalerie und Ruinen auf einem bewaldeten Bergsporn.'],()=>import('../turaida.js')]
+  ['turaida','turaida',['Turaida Castle','Burg Turaida'],latvia,[2025],['A brick castle of 1214 high above the river Gauja: a round tower of thirty-seven metres, a clock tower with a timber gallery and ruins on a wooded spur.','Eine Backsteinburg von 1214 hoch über dem Fluss Gauja: ein runder Turm von siebenunddreißig Metern, ein Uhrturm mit Holzgalerie und Ruinen auf einem bewaldeten Bergsporn.'],()=>import('../turaida.js')],
+  ['narva','narva',['Hermann Castle, Narva','Hermannsfeste in Narva'],estonia,[2025],['The white tower of Tall Hermann above the border river Narva, facing the Russian fortress of Ivangorod on the other bank.','Der weiße Turm Langer Hermann über dem Grenzfluss Narva, gegenüber der russischen Festung Iwangorod am anderen Ufer.'],()=>import('../narva.js')]
 ]
