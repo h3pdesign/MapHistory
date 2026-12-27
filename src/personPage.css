@@ -6,7 +6,7 @@
 .personText p{margin:0 0 16px;font-size:15px;line-height:1.6}
 .personPage h3{margin:0 0 13px;font-size:14px;font-weight:650}
 .personPage .personText section{margin-bottom:18px;padding:0;border:0}
-.personText dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0 24px;padding:14px 16px;border-radius:10px;background:light-dark(#f3f6f4,var(--sunken));font-size:14px;line-height:1.45}
+.personText dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:0 0 24px;padding:14px 16px;border-radius:10px;background:light-dark(var(--soft),var(--sunken));font-size:14px;line-height:1.45}
 .personText dt{color:var(--muted)}
 .personText dd{margin:0}
 .personPage dd button{display:inline;height:auto;font-weight:570;color:var(--accent);text-align:left}

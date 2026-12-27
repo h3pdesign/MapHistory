@@ -363,7 +363,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     /** Only the castle above the height `foot`, without land and sky, for its picture on the map. */
     bare(foot){
       paint();field_.visible=dome.visible=false;if(field_.userData.sea)field_.userData.sea.visible=false;scene.fog=null;renderer.setClearColor(0,0)
-      for(const m of meshes)if(m.userData.loose)m.visible=false
+      for(const m of meshes)if(m.userData.loose===true)m.visible=false
       stone.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),-foot)];stone.side=T.DoubleSide;stone.needsUpdate=true
       renderer.render(scene,camera)
     },

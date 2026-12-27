@@ -2494,10 +2494,10 @@ fragment float4 lineInk(Out in [[stage_in]],bool front [[front_facing]],constant
 namespace used {
 struct Point {packed_float3 position; packed_float3 normal; packed_float2 uv; packed_float3 aColour; float aKind;};
 struct Each {packed_float4 iX; packed_float4 iY; packed_float4 iZ; packed_float4 iTint; packed_float4 iGlow; packed_float4 iLamp; packed_float4 iShine;};
-struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind [[flat]]; float4 vGlow; float4 vLamp; float4 vShine;};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind [[flat]]; float4 vGlow; float4 vLamp; float4 vShine; float vRough;};
 struct Vertex {
 constant Light &light_; constant float4x4 &view_;
-float3 position; float3 normal; float2 uv; float3 aColour; float aKind; float4 iX; float4 iY; float4 iZ; float4 iTint; float4 iGlow; float4 iLamp; float4 iShine; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float4 vLamp; float4 vShine; float4 gl_Position; float gl_PointSize;
+float3 position; float3 normal; float2 uv; float3 aColour; float aKind; float4 iX; float4 iY; float4 iZ; float4 iTint; float4 iGlow; float4 iLamp; float4 iShine; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float4 vLamp; float4 vShine; float vRough; float4 gl_Position; float gl_PointSize;
 
 
 #ifndef LINES
@@ -2506,7 +2506,7 @@ float3 position; float3 normal; float2 uv; float3 aColour; float aKind; float4 i
 
 
 void paint(){
-  float4 q=float4(position,1.);float3 p=float3(dot(iX,q),dot(iY,q),dot(iZ,q));if(aKind>21.5){float3 at=float3(iX.w,iY.w,iZ.w),f=normalize(light_.uEye-at),r=normalize(cross(float3(0.,1.,0.),f));p=at+(r*position.x+cross(f,r)*position.y)*iX.x;}vGlow=iGlow;vLamp=iLamp;vShine=iShine;
+  float4 q=float4(position,1.);float3 p=float3(dot(iX,q),dot(iY,q),dot(iZ,q));if(aKind>21.5){float3 at=float3(iX.w,iY.w,iZ.w),f=normalize(light_.uEye-at),r=normalize(cross(float3(0.,1.,0.),f));if(aKind!=23.&&aKind!=25.)p=at+r*position.x*iX.x+cross(f,r)*position.y*iY.y;}vGlow=iGlow;vRough=iTint.w-1.;vLamp=iLamp;vShine=iShine;
     #ifdef LINES
   vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
   #else
@@ -2520,7 +2520,7 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
-float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float4 vLamp; float4 vShine; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float4 vLamp; float4 vShine; float vRough; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 
 
 
@@ -2574,7 +2574,7 @@ float sunlit(float3 world){
 
 
 void paint(){
-    int kind=int(vKind+.5);if(kind>20){float4 s=uSide.sample(edged,vUv2);gl_FragColor=float4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}
+    int kind=int(vKind+.5);if(kind>20&&kind!=23&&kind!=25){float4 s=uSide.sample(edged,vUv2);gl_FragColor=kind==24?float4(display(vColour),1.)*s.a*vGlow.w:float4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}
   float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
   bool front=gl_FrontFacing;if(!front)n=-n;
   float2 q=vUv2;float gloss=.12,through=0.;
@@ -2601,6 +2601,8 @@ void paint(){
   else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
   else if(kind==20){c*=uSide.sample(edged,q).rgb;gloss=.05;}
+  else if(kind==23)gloss=1.6;
+  else if(kind==25){float4 s=uSide.sample(edged,q);c*=s.rgb/max(s.a,.02);gloss=.05;}
   else if(kind==18)gloss=1.6;
   else if(kind>=12){
     // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
@@ -2621,14 +2623,16 @@ void paint(){
   float edge=pow(1.-max(dot(n,view),0.),4.);
   colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
   if(kind==18){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.05+.6*edge);}
-  if(kind==6){float3 r=reflect(-view,n);float pane=ramp(.45,.7,r.y)*ramp(.15,.5,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);colour+=c*(mix(light_.uHorizon*.1,light_.uHorizon*.55+light_.uZenith*.35,ramp(-.35,.8,r.y))+pane*light_.uHorizon*.55);}
+  if(kind==6){float3 r=reflect(-view,n);float dim=max(vRough-.1,0.)*.45,pane=ramp(.45-dim,.7+dim*.6,r.y)*ramp(.15-dim,.5+dim,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);colour*=vRough>0.?.55:1.;colour+=(vRough>0.?1.25:1.)*c*(mix(light_.uHorizon*(.06+dim*.4),light_.uHorizon*.55+light_.uZenith*.35,ramp(-.35-dim,.8+dim,r.y))+pane*light_.uHorizon*.55);}
+  float seen=1.;if(kind==23){float3 r=reflect(-view,n);float rim=pow(1.-max(dot(n,view),0.),2.2),pane=ramp(.45,.6,r.y)*ramp(.2,.4,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);seen=clamp(mix(vGlow.w,.75,rim)+pane*.22,0.,1.);colour+=(light_.uHorizon*.35+light_.uZenith*.2)*(rim+pane);}
+  if(vRough>0.&&kind==0){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.04+.5*edge)*(1.-min(vRough,1.));}
   colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
   #ifdef LINES
   colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
   #endif
   float3 lamp=vLamp.xyz-vWorld;float away=max(length(lamp),.04);
-  colour+=vGlow.xyz*(kind==20?uSide.sample(edged,q).rgb:float3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
-  gl_FragColor=float4(colour,vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));
+  if(kind==25)seen=uSide.sample(edged,q).a*vGlow.w;colour+=vGlow.xyz*(kind==20||kind==25?uSide.sample(edged,q).rgb:float3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
+  gl_FragColor=float4(colour,kind==23||kind==25?seen:vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));
   
 gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
@@ -2639,12 +2643,12 @@ vertex Out usedVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
   Vertex m{light_,view_};
   m.position=points[id].position;m.normal=points[id].normal;m.uv=points[id].uv;m.aColour=points[id].aColour;m.aKind=points[id].aKind;m.iX=all[nth].iX;m.iY=all[nth].iY;m.iZ=all[nth].iZ;m.iTint=all[nth].iTint;m.iGlow=all[nth].iGlow;m.iLamp=all[nth].iLamp;m.iShine=all[nth].iShine;
   m.paint();
-  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vN=m.vN;o.vColour=m.vColour;o.vUv2=m.vUv2;o.vKind=m.vKind;o.vGlow=m.vGlow;o.vLamp=m.vLamp;o.vShine=m.vShine;
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vN=m.vN;o.vColour=m.vColour;o.vUv2=m.vUv2;o.vKind=m.vKind;o.vGlow=m.vGlow;o.vLamp=m.vLamp;o.vShine=m.vShine;o.vRough=m.vRough;
   return o;
 }
 fragment float4 usedInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
   Fragment m{light_,uNoise,uShadow,uSide,uCloth};
-  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vGlow=in.vGlow;m.vLamp=in.vLamp;m.vShine=in.vShine;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vGlow=in.vGlow;m.vLamp=in.vLamp;m.vShine=in.vShine;m.vRough=in.vRough;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
   m.paint();
   return m.gl_FragColor;
 }
@@ -3031,7 +3035,7 @@ void paint(){vUv2=position.xy*.5+.5;gl_Position=float4(position.xy,.99999,1.);}
 struct Fragment {
 constant Light &light_; 
 float2 vUv2; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
-void paint(){float2 p=(vUv2-float2(.5,.7))/float2(1.2,.9);gl_FragColor=float4(mix(float3(.973,.98,.976),float3(.875,.91,.91),clamp(length(p),0.,1.)),1.);}
+void paint(){float2 p=(vUv2-float2(.5,.7))/float2(1.2,.9);gl_FragColor=float4(mix(mix(float3(.973,.98,.976),float3(.875,.91,.91),clamp(length(p),0.,1.)),mix(float3(.106,.133,.149),float3(.043,.059,.071),clamp(length(p),0.,1.)),light_.uRain),1.);}
 };
 vertex Out groundVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
   Vertex m{light_,view_};

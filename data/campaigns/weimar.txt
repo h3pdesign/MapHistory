@@ -39,10 +39,18 @@ G r | Goethe by way of Jacobi back home | Goethe über Jacobi zurück | October�
 = franconia | 1793 | 11.2,49.8,75 | 1793 Tieck and Wackenroder | 1793 Tieck und Wackenroder
 R j | Tieck and Wackenroder | Tieck und Wackenroder | May–June 1793 | Mai–Juni 1793 | Erlangen 11.004,49.597; Streitberg 11.22,49.81; Bayreuth 11.578,49.946; Bad Berneck 11.67,50.045; Wunsiedel 12,50.037; Kulmbach 11.45,50.1; Bamberg 10.887,49.892; Erlangen 11.004,49.597; Nuremberg 11.077,49.453
 
+= swabia1793 | 1793-1794 | 10.3,49.9,40 | 1793 Schiller comes home to Swabia | 1793 Schiller kehrt nach Schwaben zurück
+S j 1793-1794 | Schiller to Ludwigsburg and Stuttgart | Schiller nach Ludwigsburg und Stuttgart | August 1793–March 1794 | August 1793–März 1794 | Jena 11.586,50.927; Nuremberg 11.077,49.453; Heilbronn 9.22,49.142; Ludwigsburg 9.19,48.897; Stuttgart 9.18,48.778
+S r 1794 | Schiller back to Jena | Schiller zurück nach Jena | May 1794 | Mai 1794 | Stuttgart 9.18,48.778; Heilbronn 9.22,49.142; Jena 11.586,50.927
+
 = dresden | 1798 | 12.6,51.4,45 | 1798 The Romantics to Dresden | 1798 Die Romantiker nach Dresden
 R j | August Wilhelm and Friedrich Schlegel from Berlin | August Wilhelm und Friedrich Schlegel aus Berlin | June–July 1798 | Juni–Juli 1798 | Berlin 13.398,52.517; Wittenberg 12.649,51.866; Dresden 13.738,51.051
 R j | Schelling from Leipzig | Schelling aus Leipzig | August 1798 | August 1798 | Leipzig 12.375,51.34; Meissen 13.47,51.163; Dresden 13.738,51.051
 R j | Novalis from Freiberg | Novalis aus Freiberg | August 1798 | August 1798 | Freiberg 13.343,50.917; Dresden 13.738,51.051
+
+= dresden1801 | 1801 | 12.5,51.1,55 | 1801 Schiller to Dresden | 1801 Schiller nach Dresden
+S j | Schiller to Körner in Dresden | Schiller zu Körner nach Dresden | August 1801 | August 1801 | Weimar 11.329,50.98; Leipzig 12.375,51.34; Dresden 13.738,51.051
+S r | Schiller by way of Leipzig back home | Schiller über Leipzig zurück | September 1801 | September 1801 | Dresden 13.738,51.051; Leipzig 12.375,51.34; Weimar 11.329,50.98
 
 = hoelderlin | 1801-1802 | 4.5,47.2,17 | 1801 Hölderlin to Bordeaux | 1801 Hölderlin nach Bordeaux
 R j 1801-1802 | Hölderlin to Bordeaux | Hölderlin nach Bordeaux | December 1801–January 1802 | Dezember 1801–Januar 1802 | Nürtingen 9.338,48.627; Strasbourg 7.75,48.581; Lyon 4.835,45.764; Bordeaux -0.579,44.838

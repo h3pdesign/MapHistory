@@ -29,7 +29,7 @@
 .rulerRow[aria-current=true]{background:var(--tint)}
 .rulerList>small{padding:10px 20px 12px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.5;color:var(--muted)}
 
-.treePane{position:relative;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);min-width:0;background:light-dark(#f6f8f7,#121918)}
+.treePane{position:relative;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr);min-width:0;background:var(--page)}
 .treeTop{display:flex;align-items:center;gap:10px;padding:14px 20px 12px;background:var(--surface)}
 .treeName{flex:1;min-width:0}
 #genealogy .treeName h2{font:normal 23px/1.2 var(--serif);letter-spacing:-.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -58,7 +58,7 @@
 .person{position:absolute;justify-content:start;gap:9px;padding:0 9px 0 8px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);text-align:left;line-height:1.2;overflow:hidden}
 .person>div{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
 .person .face{width:36px;height:44px}
-.face{flex:none;border-radius:6px;object-fit:cover;background:light-dark(#e9edeb,var(--sunken));pointer-events:none}
+.face{flex:none;border-radius:6px;object-fit:cover;background:var(--well);pointer-events:none}
 .person span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;color:light-dark(#3d4a45,var(--text))}
 .person small{display:flex;align-items:center;gap:4px;max-width:100%;font-size:11px;font-weight:450;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .person small .rings{flex:none;margin:0;line-height:0;color:light-dark(#b77500,#e0a63c)}
@@ -74,7 +74,7 @@
 .far .person .face{width:46px;height:calc(100% - 12px)}
 .far .person.ruler{border-width:2px;background:color-mix(in srgb,var(--tone,#8a9691) 30%,var(--surface))}
 .far>.rings{display:none}
-.treeDrawing>.rings{position:absolute;margin:0;padding:1px;border-radius:9px;line-height:0;transform:translate(-50%,-50%);background:light-dark(#f6f8f7,#121918)}
+.treeDrawing>.rings{position:absolute;margin:0;padding:1px;border-radius:9px;line-height:0;transform:translate(-50%,-50%);background:var(--page)}
 #genealogy .treeDrawing>.rings svg{width:18px;height:14px}
 .person b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
 .person.ruler{padding-left:12px;border-color:color-mix(in srgb,var(--tone,#8a9691) 45%,var(--surface));background:linear-gradient(90deg,var(--tone,#8a9691) 5px,color-mix(in srgb,var(--tone,#8a9691) 9%,var(--surface)) 5px);box-shadow:0 1px 2px #14282014}
@@ -85,7 +85,7 @@
 .person:hover{border-color:var(--accent);box-shadow:var(--raised)}
 .person:not(.ruler):hover{background:var(--surface)}
 .person[aria-current=true]{outline:3px solid var(--accent);outline-offset:1px}
-.treeKey{position:absolute;left:16px;bottom:16px;display:flex;gap:3px 15px;margin:0;padding:7px 11px;background:light-dark(#ffffffeb,#1c2624eb);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.treeKey{position:absolute;left:16px;bottom:16px;display:flex;gap:3px 15px;margin:0;padding:7px 11px;background:color-mix(in srgb,var(--surface) 92.2%,transparent);border:1px solid var(--line);border-radius:8px;font-size:11.5px;color:var(--muted);pointer-events:none}
 .treeKey i{width:22px;border-top:2px solid #9aaba4}
 .treeKey span{display:flex;align-items:center;gap:7px}
 .treeKey .mother{border-top-style:dashed}
@@ -115,7 +115,7 @@
 #genealogy .rings svg{position:static;display:inline;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;vertical-align:-3px}
 .treeKey .rings{margin:0 -3px 0 -2px}
 .personCard figure{margin:14px 0 0}
-.personCard figure img{display:block;max-width:100%;max-height:300px;border-radius:10px;background:light-dark(#e9edeb,var(--sunken))}
+.personCard figure img{display:block;max-width:100%;max-height:300px;border-radius:10px;background:var(--well)}
 .personCard figcaption{margin-top:6px;font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 .personCard figcaption a{color:inherit}
 .children{margin-left:5px;padding-left:13px;border-left:2px solid var(--line)}

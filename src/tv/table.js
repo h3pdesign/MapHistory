@@ -10,7 +10,8 @@ import {labs} from '../scienceLabs.js'
 import {exhibits} from '../exhibits/list.js'
 import {HIGH,WIDE,stage} from '../exhibits/stage.js'
 import {animal,endCreature,moveCreature} from './creature.js'
-import {endInvention,invention,moveInvention,object} from './invention.js'
+import {element,endInvention,invention,lights,moveInvention,object} from './invention.js'
+import {labById} from '../chemistry/labList.js'
 import {heard} from './inventionSound.js'
 import {closeLife,moveLife,openLife} from './life.js'
 import {beginnings,touches} from '../biology/touchList.js'
@@ -53,14 +54,14 @@ export function closeTable(){
 }
 // Of an invention: what is still to be typed, the time of the last picture, what the app has to know of the model, and the small pictures beside it.
 // Kinds of models that stand as such in the picture: how each moves on, and how it is cleared away.
-const moves={invention:moveInvention,object:moveInvention,animal:moveCreature,body:moveBody,life:moveLife},modelled=()=>kindOf in moves
+const moves={invention:moveInvention,object:moveInvention,element:moveInvention,animal:moveCreature,body:moveBody,life:moveLife},modelled=()=>kindOf in moves
 let kindOf='',typing=null,tick=0,facts=null,seenBefore=new Map()
 const staged=kind=>kind==='exhibit'||kind==='touch'
 /** An exhibit of the museum of biology, which has the same stage as those of science. */
 const touching=id=>{const early=beginnings.some(e=>e.id===id);return {...(early?beginnings:touches).find(e=>e.id===id),load:()=>early?import('../biology/beginning.js'):import('../biology/touch.js')}}
-/** text holds {kind:'lab', 'exhibit', 'touch', 'object', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
+/** text holds {kind:'lab', 'chemistry', 'exhibit', 'touch', 'object', 'element', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
 export function openTable(text){
-  const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='object'?object:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
+  const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='object'?object:kind==='element'?element:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):kind==='chemistry'?labById(id):exhibits.find(e=>e.id===id)
   closeTable()
   if(!own&&kind!=='bench')return
   kindOf=kind
@@ -82,7 +83,7 @@ export function openTable(text){
       host=make('div','')
       host.room=!staged(kind)?[wide,high]:[wide,wide*HIGH/WIDE]
       if(modelled())facts=code(table=makeBench(host,name))
-      else if(kind==='lab')code(table=makeBench(host,name))
+      else if(kind==='lab'||kind==='chemistry')code(table=makeBench(host,name))
       else{
         told=own.hint[+german]
         code[id](table=stage(host,{label:name,tell:next=>{if(table?.touched)told=next}}))
@@ -121,10 +122,10 @@ function describe(){
   }
   const [screen,...rest]=host.children,panel=rest.pop(),[controls,readings]=panel.children,canvas=sheets()
   return {
-    told:panel.children.filter(n=>n.className==='labTold').map(words).join(),
+    told:panel.children.filter(n=>n.className==='labTold').map(words).join().replace(/(Drag to turn it|Ziehen dreht es)\./,''),
     controls:[...rest.flatMap(control),...controls.childNodes.map(control)].filter(c=>c&&(!c.keys||c.keys.length)),
     readings:readings.children.filter(n=>!gone(n)).map(n=>n.children.map(words)),
-    point:!!(canvas?.onclick||canvas?.heard?.click||drawings().some(n=>n.onpointerdown))||undefined
+    point:!!(canvas?.onclick||canvas?.heard?.click||kindOf==='chemistry'&&canvas?.onpointerup||drawings().some(n=>n.onpointerdown))||undefined
   }
 }
 /** Lets the time go on to now. Gives the canvas if it was painted anew, and the list beside it if that has changed. */
@@ -169,6 +170,8 @@ function frameOf(now){
     // Where the view goes: a place, how near, and from which side. An empty list goes back to the whole.
     if(moved?.aim)out.aim=moved.aim
     if(moved?.facts)facts=moved.facts
+    const dark=lights()
+    if(dark!==undefined)out.night=dark
   })
   const state=JSON.stringify(describe())
   if(state!==said)out.state=said=state
@@ -195,7 +198,11 @@ export function tableAct(text){
   within(()=>{
     const sheet=act==='point'&&drawings().find(n=>n.onpointerdown)
     if(sheet){sheet.room=[sheet.width,sheet.height];sheet.hear('pointerdown',{clientX:x*sheet.width,clientY:y*sheet.height});return}
-    if(act==='point'){sheets()?.hear('click',{clientX:x*host.clientWidth,clientY:y*host.clientHeight});return}
+    if(act==='point'){
+      const spot={clientX:x*host.clientWidth,clientY:y*host.clientHeight},canvas=sheets()
+      for(const name of kindOf==='chemistry'?['pointerdown','pointerup']:['click'])canvas?.hear(name,spot)
+      return
+    }
     if(!node||node.disabled)return
     if(act==='slide'){
       // A slider only stands at its steps, as in a browser.

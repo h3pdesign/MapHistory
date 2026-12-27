@@ -98,6 +98,8 @@ struct StandParts: @unchecked Sendable {
     @ObservationIgnored private(set) var live:[Float]=[]
     @ObservationIgnored var fresh:[String:CGImage]=[:]
     @ObservationIgnored var moved=false
+    /// The light in the room is switched off, so that one sees what glows by itself.
+    var night=false {didSet {moved=true}}
     /// What came after the first time, such as another layer of the body.
     @ObservationIgnored var added:StandParts?
     /// The place that the view goes to: how far it lies from the middle, and where it is now.

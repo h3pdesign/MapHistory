@@ -4,6 +4,7 @@ import {craft as early,craftPicture} from './aviationData.js'
 import {warPlanePicture,warPlanes} from './warPlaneData.js'
 import {engines} from './engines/list.js'
 import {specials} from './shipSpecials.js'
+import {cityLink} from './links.js'
 import {cities,craft,navalPlanes,rockets} from './modelsData.js'
 
 const airNations={B:['Britain','Großbritannien'],A:['United States','Vereinigte Staaten'],D:['Germany','Deutschland']}
@@ -36,7 +37,7 @@ export function modelList({ships,airships,missions,machines,known,land=[],cars=[
     ...engines.map(({id,names,year,picture,kind})=>({group:'machines',name:names,year,picture,link:'#history?specials='+id,about:kind})),
     ...machines.flatMap(([id,,en,de,,,rows])=>rows.map(([year,,file,,...names])=>({group:'machines',name:names.slice(0,2),year,picture:'./specials/'+file,link:'#history?specials='+file,about:[en,de]}))),
     ...castles.map(c=>({group:'castles',name:c.name,year:c.years[0],picture:c.picture,link:c.link,about:c.about,land:c.place})),
-    ...cities.map(([id,name,about])=>({group:'cities',name,about,picture:`./models/city-${id}.webp`,link:`#${id}-3d`})),
+    ...cities.map(([id,name,about])=>({group:'cities',name,about,picture:`./models/city-${id}.webp`,link:cityLink(id)})),
     ...battles.map(b=>({group:'battles',name:b.name,year:b.year,picture:`./battles/${b.id}-thumb.webp`,link:`#${b.id}-3d`,about:b.sea?['Sea battle','Seeschlacht']:['Battlefield','Schlachtfeld'],land:b.place}))
   ]
   return {kinds,list}
