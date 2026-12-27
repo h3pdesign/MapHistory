@@ -334,6 +334,7 @@ The side view and the lengthwise section do not: the models are too simple for t
 - On the stand (detail 3) [steelFittings.js](../src/steelFittings.js) adds what is too small for a battle: ladders, gratings and pipes of the funnels, sights and hatches of the turrets, open shields with breech, bridge fittings, boats with thwarts and davits, anchors, cables, rails, vents, crew, nets and arrester wires. They are the usual ones of the time, placed where the deck is free. `flight.wing` names the aircraft ranged on a carrier. Battles use details 0 to 2 and do not load this file.
 - What the look of a model rests on stands in `measuredModels` in [shipRegister.js](../src/shipRegister.js).
 - When a model changes, delete its picture in public/ships/models and run `node scripts/ship-pictures.mjs`.
+- `node scripts/sharp-pictures.mjs` draws sharp pictures of the models that stand on plinths in the museum, 960 pixels wide, in public/ships/large. The museum loads them only when the slider makes the models larger, and only those in view. A model whose small picture has changed since, or a new one, shows the small picture until the script runs again.
 
 ## The navies compared
 
