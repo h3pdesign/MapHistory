@@ -505,11 +505,13 @@ export function createAtlas(){
   for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
   // Centred on a pole, half of the flat map would be empty.
   const flatLat=(y,k)=>globe||k>=5?y:clamp(y,-58,58)
-  function historyCamera(x,y,k){
+  // aside is how far from the middle of the map the place shall stand, in pixels to the right and down.
+  function historyCamera(x,y,k,aside){
     // A place in the city that stands in 3D is shown there.
     if(solid?.ready&&solid.has(x,y)&&k>=solid.plan.view[2]*.5)return k>solid.plan.view[2]*1.5?solid.look(x,y):solid.home()
     closeRelief(true)
     cancelFlight()
+    if(aside&&middle)[x,y]=centreFor({...camera(),lat:y,scale:middle.fit*k},[x,y],...aside)
     y=flatLat(y,k)
     if(!Number.isFinite(lon)||!historical||matchMedia('(prefers-reduced-motion: reduce)').matches){
       lon=x;lat=y;zoom=k;draw();return

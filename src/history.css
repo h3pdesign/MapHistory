@@ -226,7 +226,7 @@
 #atlas .battleLinks button{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-height:40px;margin:0;background:var(--fill);color:#fff;font-weight:600}
 .stageText small{margin-left:4px;color:var(--muted);font-size:11px}
 @media(max-width:760px){
- #atlas .developCity{top:52px;height:32px;padding:0 11px;font-size:12px}
+ #atlas .developCity{top:auto;bottom:10px;max-width:calc(100% - 160px);height:32px;padding:0 11px;font-size:12px}
  #atlas .cityStages .eraRow button{min-width:32px}
  #atlas .stageStrip button{min-width:58px;min-height:30px;padding-top:14px}
  .stageStrip{margin:3px 0}

@@ -430,11 +430,17 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     q('eraNext').disabled=row.index===rows.length-1
     const journey=row[3]==='x'
     if(!journey)dropTrail()
-    if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,region().view[2]))
-    draw()
     const c=categories[row[3]]
     card.style.setProperty('--tone',c[2])
     showCard(group,row)
+    if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,region().view[2]),journey?undefined:besideCard())
+    draw()
+  }
+  // Where the card covers the middle of a small map, the place stands in what stays free, beside the card or below it.
+  // Its text comes later, so below counts with the greatest height.
+  function besideCard(){
+    const {offsetLeft:left,offsetWidth:wide}=card,half=map.clientWidth/2
+    return left>=half||left+wide<=half?undefined:left>100?[left/2-half,0]:[0,map.clientHeight*.35]
   }
   function showCard(group,row){
     card.hidden=false

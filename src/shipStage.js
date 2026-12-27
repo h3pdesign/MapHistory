@@ -13,6 +13,8 @@ import './unbuiltClasses.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
+import {dice} from './soundTools.js'
+import {battery,poundsOf} from './shipCannon.js'
 import {flagLocker,flagOf,streaming} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
 import {voyageModel} from './voyageModels.js'
@@ -25,10 +27,22 @@ import {beside} from './beside.js'
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
 // battles, the vessels of the expeditions from src/voyageModels.js, the famous liners from src/linerModels.js. All of them lie in the same light.
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),rad=Math.PI/180
+// No sea and no stand inside an open hull that is seen down to her keel. uWater is half her breadth at the water at 33 places.
+const openHull=`
+#ifdef OPEN
+uniform float uWater[33],uFinds;uniform vec4 uHull;
+#endif
+`,dryInside=`#ifdef OPEN
+  float along=(vWorld.x/uHull.x+.5)*32.;
+  if(uFinds<.5&&along>0.&&along<32.){int i=int(along);if(abs(vWorld.z)<mix(uWater[i],uWater[i+1],fract(along)))discard;}
+  #endif`
 const vertexShader=`
 attribute vec3 aColour;
 #ifndef LINES
 attribute float aKind;
+#endif
+#ifdef FINDS
+attribute float aFound;flat varying float vFound;
 #endif
 #ifdef GUNS
 attribute vec3 aHome;uniform float uTime;
@@ -37,6 +51,9 @@ ${shotDelay}
 varying vec3 vWorld,vN,vColour;varying vec2 vUv2;flat varying float vKind;
 void main(){
   vec3 p=position;
+  #ifdef FINDS
+  vFound=aFound;
+  #endif
   #ifdef LINES
   vKind=0.;vN=vec3(0.,1.,0.);vUv2=vec2(0.);
   #else
@@ -58,8 +75,12 @@ void main(){
 const fragmentShader=`
 varying vec3 vWorld,vN,vColour;varying vec2 vUv2;flat varying float vKind;
 uniform sampler2D uSide,uCloth;uniform float uScale;
-${common}${shade}
+#ifdef FINDS
+flat varying float vFound;uniform float uFinds;
+#endif
+${common}${shade}${openHull}
 void main(){
+  ${dryInside}
   int kind=int(vKind+.5);
   vec3 c=vColour,n=normalize(vN),view=normalize(uEye-vWorld);
   bool front=gl_FrontFacing;if(!front)n=-n;
@@ -83,6 +104,10 @@ void main(){
   else if(kind==6)gloss=1.2;
   else if(kind==7){c*=.7+.5*texture2D(uNoise,vec2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
   else c*=.9+.2*grain.z;
+  #ifdef FINDS
+  // What the wreck kept is dark, what is rebuilt pale, what is kept in part lies between.
+  if(uFinds>.5){float light=dot(c,vec3(.3,.6,.1));c=(vFound>.75?vec3(.2,.088,.034):vFound>.25?vec3(.5,.27,.07):vec3(.62,.68,.7))*(.75+min(light,.35));gloss=.08;}
+  #endif
   float lit=sunlit(vWorld+n*.0035*uSpan),d=dot(n,uSun);
   vec3 ambient=mix(uHorizon*vec3(.26,.28,.28),uZenith*.45+uHorizon*.5,n.y*.5+.5);
   vec3 colour=c*(uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
@@ -101,9 +126,13 @@ const seaVertex=`varying vec3 vWorld;varying float vSide;uniform float uSpan;
 ${common}
 float swell(vec2 p){return (sin(p.x*21./uSpan+p.y*9./uSpan-uTime*.5)+sin(p.x*13./uSpan-p.y*25./uSpan+uTime*.4)*.7+sin(p.y*47./uSpan+p.x*31./uSpan-uTime*.7)*.35)*.0016*uSpan;}
 void main(){vec3 p=position;vSide=normal.y;if(p.y>-.001)p.y=swell(p.xz)*uv.x;vWorld=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`
-const seaFragment=`varying vec3 vWorld;varying float vSide;uniform vec4 uHull;uniform float uSpan;
-${common}${shade}
+const seaFragment=`varying vec3 vWorld;varying float vSide;uniform float uSpan;
+#ifndef OPEN
+uniform vec4 uHull;
+#endif
+${common}${shade}${openHull}
 void main(){
+  ${dryInside}
   vec3 view=normalize(uEye-vWorld);vec2 p=vWorld.xz/uSpan;
   vec4 a=texture2D(uNoise,p*2.6+uTime*.004),b=texture2D(uNoise,p*6.3-uTime*.006);
   vec3 n=vSide>.5?normalize(vec3((a.x+b.x-1.004)*.34,1.,(a.y+b.y-1.004)*.34)):vec3(0.,0.,sign(view.z));
@@ -137,12 +166,12 @@ function plateTexture(text,sub){
   return texture
 }
 /** Guns that point where they stand: those of one side fire from the bow aft, with those over the bow. */
-function broadsides(guns){
+function broadsides(guns,year){
   if(!guns?.length)return null
-  const xs=guns.map(g=>g.home[0]),first=Math.max(...xs),rate=Math.min(.05,1.5/(first-Math.min(...xs)||1))
-  return {black:true,rest:4.6,order(side,shot){
+  const xs=guns.map(g=>g.home[0]),first=Math.max(...xs),long=year<1650?2.3:year<1760?1.8:1.4,rate=Math.min(.033*long,long/(first-Math.min(...xs)||1)) // crews became quicker
+  return {black:true,rest:3.1+long,order(side,shot){
     shot.set(0,side,first,rate)
-    return guns.filter(g=>g.way[2]*side>=0||g.way[0]>.5).map(g=>({at:g.at,way:g.way,cal:g.cal,after:delayOf(g.home,shot)}))
+    return guns.filter(g=>g.way[2]*side>=0||g.way[0]>.5).map(g=>({at:g.at,way:g.way,cal:g.cal,height:g.home[1],after:delayOf(g.home,shot)}))
   }}
 }
 /** Guns that are trained first: the heavy ones fire, then the lighter ones. */
@@ -168,10 +197,11 @@ function modelOfSpec(spec,{scene,light,title,year}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
   const steam=spec.model==='battle'&&warships[spec.kind]
   if(spec.model!=='battle'||steam||isWarship(spec)){
-    const v=steam?linerModel(steam.size,{...steam.form,flag:warshipFlags[spec.flag]||'none'}):isWarship(spec)?isOaredModel(spec.kind)?oaredModel(spec.kind,spec):warshipModel(spec.own?ownKind(formOf(spec),spec.own):formOf(spec),{look:spec.look,hull:spec.hull,title,year}):spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
+    const v=steam?linerModel(steam.size,{...steam.form,flag:warshipFlags[spec.flag]||'none'}):isWarship(spec)?isOaredModel(spec.kind)?oaredModel(spec.kind,spec):warshipModel(spec.own?ownKind(formOf(spec),spec.own):formOf(spec),{look:spec.look,hull:spec.hull,title,year}):spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),finds=v.finds,shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
     for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
-    const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot}
-    const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:recoil?{GUNS:1}:{},side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
+    const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot,uFinds:{value:0}}
+    if(finds)v.mesh.setAttribute('aFound',new T.Float32BufferAttribute(finds.parts,1))
+    const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{...recoil?{GUNS:1}:{},...finds?{FINDS:1}:{}},side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
     scene.add(mesh);if(lines)scene.add(lines)
     const box=new T.Box3().setFromBufferAttribute(v.mesh.getAttribute('position'))
     // Flags of the battles come from their common sheet.
@@ -180,7 +210,9 @@ function modelOfSpec(spec,{scene,light,title,year}){
       const ensign=cellOf(spec.flag),jack=cellOf(spec.jack)??(isOaredModel(spec.kind)?ensign:undefined)
       flags.begin();if(ensign!==undefined&&v.flags.ensign)flags.add(v.flags.ensign,v.flags.size,ensign,1);if(jack!==undefined&&v.flags.jack)flags.add(v.flags.jack,v.flags.size*.6,jack,3);flags.end()
     }
-    return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,triangles:v.mesh.index.count/3,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns),update(){},dispose(){flags?.dispose();v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
+    return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,triangles:v.mesh.index.count/3,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns,year),oared:v.oars,water:v.water,lifted:uniforms.uFinds,
+      // The bare hull as the wreck kept it, lifted out of the water so that its bottom is seen
+      finds:finds&&{text:finds.text,keys:[1,.5,0].map(v=>finds.parts.includes(v)),show(on){uniforms.uFinds.value=+on;v.mesh.setDrawRange(0,on?finds.end:Infinity);mesh.position.y=on?finds.lift:0;if(lines)lines.visible=!on}},update(){},dispose(){flags?.dispose();v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
   const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot,steelFittings)
   const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),cell=cellOf(spec.flag),jack=cellOf(spec.jack)
@@ -195,14 +227,14 @@ function modelOfSpec(spec,{scene,light,title,year}){
   }flags.end()
   const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),out=!steel&&!p.oars?.2:steel?.03:.08
   const box=new T.Box3(new T.Vector3(-p.length*.54,-2,-p.beam*.6),new T.Vector3(p.length*(.5+out)+(p.ahead||0),Math.max(masts,p.length*.12)*1.03,p.beam*.6))
-  return {length:p.length,beam:p.beam,keel:p.keel,ashore:p.ashore,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],shot:shot.value,guns:steel?turrets(steelGuns(spec.kind),train):broadsides(yard.guns(isOared(spec.kind)?spec.kind:formOf(ship),2)),update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
+  return {length:p.length,beam:p.beam,keel:p.keel,ashore:p.ashore,wide:p.oars?p.beam*2.9:0,box,flags,casters:()=>[...yard.casters(),...steel?steel.casters():[]],shot:shot.value,guns:steel?turrets(steelGuns(spec.kind),train):broadsides(yard.guns(isOared(spec.kind)?spec.kind:formOf(ship),2),year),oared:!!p.oars,update(view){yard.view.value.copy(view)},shadow(view){yard.shadowView.value.copy(view)},dispose(){yard.dispose();steel&&steel.dispose();flags.dispose()}}
 }
 /**
  * Shows a model. spec: {model:'voyage',name}, {model:'liner',size,form}, {model:'fine',kind} or {model:'battle',kind,look,hull,nation,flag,jack,own}, where own are
  * the measurements of a single ship for ownKind in shipModel.js. Gives back
  * {canvas,resize,view(angle,height,zoom),dispose}. weapons are ids of src/land/ordnance.js that lie in front of the stand. still renders single pictures only, for scripts/ship-pictures.mjs.
  */
-export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1800,named=false,weapons=[]}={}){
+export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1800,named=false,weapons=[],arms={}}={}){
   const calm=still||matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(pointer:coarse)').matches||innerWidth<700
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance',preserveDrawingBuffer:still}),canvas=renderer.domElement
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.92;renderer.setClearColor(0,0)
@@ -217,9 +249,9 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   if(ship.ashore)kit.using({kind:WOOD,colour:tint('#7a5230')},()=>step(long,wide,-sea,0)) // the first submarines stand dry
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{for(const s of [1,-1]){kit.spar([mid-long/2-lip,-sea+lip*.05,s*(wide/2+lip*.8)],[mid+long/2+lip,-sea+lip*.05,s*(wide/2+lip*.8)],lip*.09);kit.spar([mid+s*(long/2+lip*.8),-sea+lip*.05,-wide/2-lip],[mid+s*(long/2+lip*.8),-sea+lip*.05,wide/2+lip],lip*.09)}})
   const none=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);none.needsUpdate=true
-  const span={value:L},base=new T.Mesh(kit.made().mesh,new T.ShaderMaterial({uniforms:{...u,uSide:{value:none},uCloth:{value:none},uScale:{value:L/22},uSpan:span},vertexShader,fragmentShader,side:T.DoubleSide}));scene.add(base)
+  const span={value:L},hull={value:new T.Vector4(L,B,0,ship.dry?0:1)},open=ship.water?{uWater:{value:ship.water},uFinds:ship.lifted,uHull:hull}:{},defines=ship.water?{OPEN:1}:{},base=new T.Mesh(kit.made().mesh,new T.ShaderMaterial({uniforms:{...u,uSide:{value:none},uCloth:{value:none},uScale:{value:L/22},uSpan:span,...open},defines,vertexShader,fragmentShader,side:T.DoubleSide}));scene.add(base)
   const top=new T.PlaneGeometry(long,wide,90,40).rotateX(-Math.PI/2),rim=top.getAttribute('position'),lift=top.getAttribute('uv');for(let i=0;i<rim.count;i++)lift.setXY(i,Math.min(1,(long/2-Math.abs(rim.getX(i)))/(L*.03),(wide/2-Math.abs(rim.getZ(i)))/(L*.03)),0)
-  const walls=new T.BoxGeometry(long,sea,wide).translate(0,-sea/2-.002,0),cast={value:new T.Vector4(L,B,0,ship.dry?0:1)},seaMaterial=new T.ShaderMaterial({uniforms:{...u,uHull:cast,uSpan:span},vertexShader:seaVertex,fragmentShader:seaFragment})
+  const walls=new T.BoxGeometry(long,sea,wide).translate(0,-sea/2-.002,0),seaMaterial=new T.ShaderMaterial({uniforms:{...u,uHull:hull,uSpan:span,...open},defines,vertexShader:seaVertex,fragmentShader:seaFragment})
   for(const g of ship.ashore?[]:[walls,top]){if(g===walls){const a=g.getAttribute('uv');for(let i=0;i<a.count;i++)a.setXY(i,0,0);const n=g.getAttribute('normal'),index=[...g.index.array].filter((_,i,all)=>n.getY(all[i-i%3])<.5);g.setIndex(index)}g.translate(mid,0,0);const m=new T.Mesh(g,seaMaterial);m.frustumCulled=false;scene.add(m)}
   const text=title&&plateTexture(title,sub),wPlate=Math.min(long*.5,high*.54*1024/192),plate=text&&new T.Mesh(new T.PlaneGeometry(wPlate,wPlate*192/1024),new T.MeshBasicMaterial({map:text,toneMapped:false}))
   if(plate){const h=wPlate*192/1024,room=high*.54;plate.scale.setScalar(Math.min(1,room/h));plate.position.set(mid,-sea-high*.47,wide/2+lip*.8+.002*L);scene.add(plate)}
@@ -232,12 +264,12 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   let castShadows
   const shades=new T.Scene(),size=phone?2048:4096,shadow=new T.WebGLRenderTarget(size,size);shadow.depthTexture=new T.DepthTexture(size,size)
   {
-    const camera=new T.OrthographicCamera(-1,1,1,-1,1,1),centre=new T.Vector3(mid,box.max.y*.42,0),r=Math.hypot(long/2,box.max.y*.55,wide/2)*1.04,both=new T.Matrix4()
+    const camera=new T.OrthographicCamera(-1,1,1,-1,1,1),centre=new T.Vector3(mid,box.max.y*.42,0),r=Math.hypot(long/2,box.max.y*.55,wide/2)*1.04,both=new T.Matrix4(),casts=[]
     Object.assign(camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*4});camera.position.copy(centre).addScaledVector(u.uSun.value,r*2);camera.lookAt(centre);camera.updateProjectionMatrix();camera.updateMatrixWorld()
     both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.shadow?.(both)
     u.uShadowFrom.value.multiplyMatrices(new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),both)
-    for(const m of ship.casters()){const c=spec.model!=='battle'||warships[spec.kind]||isWarship(spec)?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
-    castShadows=()=>{renderer.setRenderTarget(shadow);renderer.clear();renderer.render(shades,camera);renderer.setRenderTarget(null)}
+    for(const m of ship.casters()){const c=spec.model!=='battle'||warships[spec.kind]||isWarship(spec)?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;if(c!==m)casts.push([c,m]);shades.add(c)}
+    castShadows=()=>{for(const [c,m] of casts)c.position.copy(m.position);renderer.setRenderTarget(shadow);renderer.clear();renderer.render(shades,camera);renderer.setRenderTarget(null)}
     castShadows();u.uShadow.value=shadow.depthTexture;u.uShadowOn.value=1
   }
   const camera=new T.PerspectiveCamera(27,1,L*.01,L*30),controls=new OrbitControls(camera,canvas),centre=new T.Vector3(mid,(box.max.y-sea-high)*.47,0)
@@ -280,10 +312,13 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     u.uFlash.value=level;if(at)u.uFlashAt.value.set(at[0],at[2],Math.max(B*.4,L*.05))
     fire.flush()
   }
-  // Many guns at once are heard as a few that are louder.
+  // On a ship under sail every gun is heard, by its weight and from its place on her side. Her heaviest guns stand lowest.
+  const deck=ship.guns?.black&&!(warships[spec.kind]&&spec.model==='battle')?battery({...arms,count:arms.count||fire&&2*ship.guns.order(1,new T.Vector4()).length,year,oared:ship.oared}):null,tune=.9+.2*dice(title+year)() // no two foundries and hulls sound alike
   function sounds(list){
+    if(deck)return list.sort((a,b)=>ship.oared?b.cal-a.cal:a.height-b.height).forEach((g,i,{length:n})=>{const pan=(camera.position.z<0?-1:1)*g.at[0]/L*1.5;gunSound.play({gun:deck((i+.5)/n),tune,pan,delay:g.after,loud:1.8/n**.36})})
+    // Many guns at once are heard as a few that are louder.
     const step=Math.max(1,Math.ceil(list.length/16))
-    list.sort((a,b)=>a.after-b.after).forEach((g,i)=>{if(i%step===0)gunSound.play({cal:g.cal,black,delay:g.after,loud:.75/Math.sqrt(Math.min(6,list.length/3+1))})})
+    list.sort((a,b)=>a.after-b.after).forEach((g,i)=>{if(i%step===0)gunSound.play({cal:g.cal,gun:ship.guns.black?{pounds:poundsOf(g.cal),make:'long',lock:'cap'}:undefined,black,delay:g.after,loud:.75/Math.sqrt(Math.min(6,list.length/3+1))})})
   }
   const ease=k=>{k=clamp(k,0,1);return k*k*(3-2*k)},busy=()=>!!salvo&&(fire.busy(time)||!!ship.guns.train&&!salvo.done||!salvo.fired||ship.shot?.x<5)
   function draw(){
@@ -316,6 +351,8 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
       gunSound.ready(true);last=performance.now();request()
       return turning+ship.guns.rest
     },
+    /** For ships after a wreck: what of the hull was found. */
+    finds:ship.finds&&{...ship.finds,show(on){ship.finds.show(on);castShadows();still?draw():request()}},
     measures:{length:L,beam:B,height:box.max.y},
     view(angle,height,zoom=1,turning=false){own=false;at=[angle,height,zoom];controls.autoRotate=turning&&!calm;fit(angle,height,zoom);still?draw():request()},
     dispose(){cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();fire?.dispose();gunSound.hush();load?.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}

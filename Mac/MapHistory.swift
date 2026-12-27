@@ -84,7 +84,7 @@ struct MapWindow: View {
                         .keyboardShortcut("e")
                 }
                 ToolbarItem {
-                    Button(session.language == "de" ? "Anleitung" : "Viewer guide", systemImage: "questionmark.circle") { session.send("help") }
+                    Button(session.language == "de" ? "Anleitung" : "Guide to the maps", systemImage: "questionmark.circle") { session.send("help") }
                 }
             }
     }
