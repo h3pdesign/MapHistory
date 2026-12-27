@@ -6,9 +6,11 @@ import pictures from './pictures.json'
 // What the pages of the museum share.
 export const image=(src,w,h,loading='lazy')=>Object.assign(new Image(w,h),{src,alt:'',loading,decoding:'async'})
 export const second=pair=>t(pair[0],pair[1]||pair[0])
+// Small etchings: they hang as a sheet of paper in a mount, not in gold.
+const prints=new Set(['minerva'])
 /** A framed picture of the museum. large is the fine one for its own page. */
 export function framed(id,large){
-  const [w,h]=pictures[id],el=make('span','amFrame'+(large?' large':''),image(large?`./aufklaerung/large/${id}.avif`:`./aufklaerung/${id}.webp`,w,h,large?'eager':'lazy'))
+  const [w,h]=pictures[id],el=make('span','amFrame'+(prints.has(id)?' amPrint':'')+(large?' large':''),image(large?`./aufklaerung/large/${id}.avif`:`./aufklaerung/${id}.webp`,w,h,large?'eager':'lazy'))
   el.style.setProperty('--ratio',(w/h).toFixed(3))
   return el
 }
@@ -28,7 +30,7 @@ export const licensed=licence=>licence==='Public domain'?t('public domain','geme
 /** The line that names the maker, licence and file of a picture of the museum. */
 export function credit(id){
   const [,,file,author,licence]=pictures[id]
-  return make('p','amSource',t('Picture: ','Bild: '),author?author+', ':'',licensed(licence),', ',commons(file))
+  return make('p','amSource',t('Picture: ','Bild: '),author?author+', ':'',licensed(licence),', ',file.startsWith('https:')?away(file,'National Gallery of Art, Washington'):commons(file))
 }
 export const link=(href,icon,words)=>Object.assign(make('a','amLink',icon&&createElement(icon),words),{href})
 export const eventLink=(year,name)=>'#history?event='+encodeURIComponent(year+' '+name)

@@ -7,7 +7,6 @@ tafelrunde | Adolph-von-Menzel-Tafelrunde.jpg
 mendelssohn-visit | Moritz Daniel Oppenheim--Lavater and Lessing Visit Moses Mendelssohn--1856--Magnes Collection.jpg
 monatsschrift | Berlinische Monatsschrift 1783 Titel.jpg
 kant-table | Kant doerstling2.jpg
-minerva | Minerva als Symbol der Toleranz.jpg
 encyclopedie | Encyclopedie frontispice full.jpg
 candide | Candide1759.jpg
 dinner | Un dîner de philosophes.Jean Huber.jpg
@@ -69,3 +68,6 @@ cesar | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammel
 tell | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Wilhelm Tell aus Wilhelm Tell, Johann Leonhard Raab.jpg | 0.119 0.09 0.876 0.769
 walter-tell | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Tell's Knabe aus Wilhelm Tell, Carl Arnold Gonzenbach.jpg | 0.116 0.088 0.868 0.765
 gessler | Gessler aus Wilhelm Tell.jpg
+# From the National Gallery of Art, Washington: name | page | scan | maker | turn in degrees | crop after turning.
+[nga]
+minerva | 55848-six-great-events-1780-1790 | ae5b82d5-002e-4902-a857-2999b4135994 | Daniel Nikolaus Chodowiecki | 180 | 0.664 0.500 0.964 0.923
