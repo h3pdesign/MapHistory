@@ -72,7 +72,7 @@ export const wonderTanks={
     // Hatches, ladders and rails show the size of a man
     for(const s of mirror){for(let i=0;i<11;i++)bar([-9.4,.9+i*.5,s*(W+.14)],[-8.9,.9+i*.5,s*(W+.14)],.022,k.iron,.022,6);for(const x of [-9.4,-8.9])bar([x,.7,s*(W+.14)],[x,6.4,s*(W+.14)],.028,k.iron,.028,6);k.hatch(10.6,6.51,s*2.4,.42,.12);k.lamp(16.2,5.35,s*4.9,.22);k.slit(16.3,5.35,s*1.2,.9);for(let i=0;i<8;i++)bar([-15.3+i*1.1,6.5,s*6],[-15.3+i*1.1,7.5,s*6],.025,k.iron,.025,6);for(const y of [7,7.5])bar([-15.3,y,s*6],[-7.6,y,s*6],.02,k.iron,.02,6)}
   }},
-  goliath:{paint:['#a8926a','#6b6a45','#6d4c36'],joint:'rivet',tread:'plate',draw(k){
+  sdkfz303:{paint:['#a8926a','#6b6a45','#6d4c36'],joint:'rivet',tread:'plate',draw(k){
     const {body,box,P,bar}=k
     // Drawn three times as large and made smaller, so that links and bolts keep their proportion
     k.at([0,0,0],[],()=>k.running({z:1.095,wide:.5,ends:[[1.8,.99,.39],[-1.86,.9,.36]],road:[-1.26,-.42,.42,1.2],r:.255,y:.345,rollers:[-.15],rollerY:1.5,rollerR:.135,link:.2,thick:.06,style:'steel',arms:false}),1/3)
