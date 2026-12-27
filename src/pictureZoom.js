@@ -2,7 +2,7 @@
 export function pictureZoom(box,changed){
   const most=4,fingers=new Map()
   let scale=1,x=0,y=0,last=null
-  const picture=()=>box.querySelector('img')
+  const picture=()=>box.querySelector('.work,img')
   function place(){
     const img=picture()
     if(!img)return

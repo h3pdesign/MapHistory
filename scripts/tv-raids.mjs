@@ -4,7 +4,7 @@ import {copyFile,mkdir,readFile} from 'node:fs/promises'
 import {setLanguage} from '../src/i18n.js'
 import {dayText,forces,raidOf,townOf} from '../src/raidsMap.js'
 import {planes,planesOf} from '../src/planeData.js'
-import {className,classes,middle,shareText,toneOf} from '../src/raidsScale.js'
+import {className,classes,deadText,middle,round,shareText,toneOf} from '../src/raidsScale.js'
 import {startRaids} from '../src/startRaids.js'
 
 const START=Date.UTC(1940,0,1)
@@ -16,10 +16,7 @@ function both(run){
   finally{setLanguage('en');globalThis.document=before}
 }
 const number=(n,de)=>n.toLocaleString(de?'de':'en')
-// Two digits are as exact as the sources allow.
-const round=(n,de)=>{const step=10**Math.max(0,Math.floor(Math.log10(n||1))-1);return number(Math.round(n/step)*step,de)}
 const tons=(n,de)=>round(n,de)+(de?' Tonnen':' tonnes')
-const count=(text,de)=>text.replace(/\d+/g,n=>number(+n,de))
 const metres=(n,de)=>number(n,de)+' m'
 
 export async function packRaids({out,save}){
@@ -47,7 +44,7 @@ export async function packRaids({out,save}){
         ].filter(f=>f[1]).map(([name,text])=>({name,text})),months:c.months.map(row=>row.slice(0,3))}
     }),
     raids:raids.map(r=>({town:r.town.names[1],side:r.force,day:both(()=>dayText(r.day)),short:both(()=>dayText(r.day,{month:'short',year:'numeric'})),name:r.names,text:r.text,craft:r.craft,book:r.book,
-      about:both((de,t)=>[r.tons&&tons(r.tons,de)+t(' of bombs',' Bomben'),r.planes&&t('about ','etwa ')+round(r.planes,de)+t(' aircraft',' Flugzeuge'),r.dead&&t('about ','etwa ')+count(r.dead,de)+t(' dead',' Tote')].filter(Boolean).join(' · '))})),
+      about:both((de,t)=>[r.tons&&tons(r.tons,de)+t(' of bombs',' Bomben'),r.planes&&t('about ','etwa ')+round(r.planes,de)+t(' aircraft',' Flugzeuge'),r.dead&&deadText(r.dead,de)+t(' dead',' Tote')].filter(Boolean).join(' · '))})),
     planes:planes.map(p=>({id:p.id,name:p.name,side:p.side,role:p.role,text:p.text,since:p.since,span:both((de,t)=>metres(p.span,de)+t(' span',' Spannweite')),
       facts:[
         [['Crew','Besatzung'],[p.crew,p.crew].map(String)],[['Wing span','Spannweite'],both(de=>metres(p.span,de))],[['Length','Länge'],both(de=>metres(p.length,de))],[['Engines','Motoren'],p.engine],[['Guns','Bewaffnung'],p.arms],
