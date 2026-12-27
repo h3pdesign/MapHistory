@@ -289,7 +289,7 @@ for(const h of hand.filter(h=>h.key.startsWith('war:'))){
   h.done=true
   const name=h.key.slice(4),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),size=h.size?.map(Number),[kind,hull,look,flag,ports]=h.model,british=['white','oldWhite'].includes(flag)
   if(hull!=='-'&&!modelOf[hull+' '+kind]||!(look in lookOf))fail('No such model: '+h.key)
-  const model={model:'battle',kind,look,...(hull!=='-'&&{hull}),...(flag!=='-'&&{flag}),...(british&&{jack:'jack'}),...(size&&{own:[...size,+ports||0]})}
+  const model={model:'battle',kind,look,...(hull!=='-'&&{hull}),...(flag!=='-'&&{flag}),...(british&&{jack:'jack'}),...(size&&!isOared(kind)&&{own:[...size,+ports||0]})}
   add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,g:h.guns&&+h.guns[0],p:pictureOf(model)},{...facts(h),guns:h.guns&&+h.guns[0],model,...typeOf(id)})
 }
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)

@@ -163,7 +163,7 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,bourbon:21,redEnsign1660:22,redEnsign1707:23,blueEnsign1660:24,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30,sweden:31,venice:32,burgundy:33,papal:34,turkish:35,malta:36,korea:37,japan1597:38,holstein:39,greek:40}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,bourbon:21,redEnsign1660:22,redEnsign1707:23,blueEnsign1660:24,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30,sweden:31,venice:32,burgundy:33,papal:34,turkish:35,malta:36,korea:37,japan1597:38,holstein:39,greek:40,brandenburg:41}
 function flagSheet(){
   const canvas=document.createElement('canvas');canvas.width=768;canvas.height=14*171
   const c=canvas.getContext('2d'),W=256,H=170
@@ -219,8 +219,11 @@ function flagSheet(){
   // Austrian war flag from 1786: red, white and red with crowned shield
   cell(26,()=>{fill(red,0,0,W,H);fill(white,0,H/3,W,H/3);fill('#c79a2a',W*.36-14,H*.24,28,12);shield('#c79a2a',W*.36,H*.5,56,72);shield(red,W*.36,H*.5,48,64);fill(white,W*.36-24,H*.5-10,48,20)})
   // Prussian war flag: white with the eagle, a black cross at the hoist
-  cell(27,()=>{fill(white,0,0,W,H);const x=W*.5,y=H/2;c.fillStyle='#111';c.beginPath();for(const [u,v] of [[0,-40],[9,-30],[7,-16],[16,-26],[40,-32],[46,-12],[36,10],[22,12],[12,12],[20,30],[7,24],[0,44],[-7,24],[-20,30],[-12,12],[-22,12],[-36,10],[-46,-12],[-40,-32],[-16,-26],[-7,-16],[-9,-30]])c.lineTo(x+u*1.25,y+v*1.25);c.fill()
+  const eagle=colour=>{fill(white,0,0,W,H);const x=W*.5,y=H/2;c.fillStyle=colour;c.beginPath();for(const [u,v] of [[0,-40],[9,-30],[7,-16],[16,-26],[40,-32],[46,-12],[36,10],[22,12],[12,12],[20,30],[7,24],[0,44],[-7,24],[-20,30],[-12,12],[-22,12],[-36,10],[-46,-12],[-40,-32],[-16,-26],[-7,-16],[-9,-30]])c.lineTo(x+u*1.25,y+v*1.25);c.fill()}
+  cell(27,()=>{eagle('#111')
     for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0]]){c.beginPath();for(const [u,v] of [[-4,0],[-10,-24],[10,-24],[4,0]])c.lineTo(36+u*b-v*a,34+u*a+v*b);c.fill()}})
+  // Electoral Brandenburg: the red eagle on white
+  cell(41,()=>eagle(red))
   // Kingdom of Italy, 1861: tricolour with the shield of Savoy
   cell(28,()=>{fill('#2c7a45',0,0,W/3,H);fill(white,W/3,0,W/3,H);fill(red,W*2/3,0,W/3+1,H);shield('#1c3f8f',W/2,H/2,62,76);shield(red,W/2,H/2,52,66);fill(white,W/2-7,H/2-33,14,64);fill(white,W/2-26,H/2-12,52,14)})
   // War ensign of the Kriegsmarine, 7 November 1935 to 1945, as it was, in the form of 1938. Only for ships that flew it, see docs/ships.md.
