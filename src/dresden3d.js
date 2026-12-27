@@ -58,7 +58,7 @@ export const dresden3d={
   ],
   periods:[[1755,['Before the Seven Years’ War','Vor dem Siebenjährigen Krieg']],[1800,['Fortress and suburbs','Festung und Vorstädte']],[1845,['Semper’s Dresden','Sempers Dresden']],[1880,['Growing city','Wachsende Stadt']],[1930,['Before the destruction','Vor der Zerstörung']]],
   models:{
-    'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:103,at:[13.741584,51.051952]}],
+    'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:104.4,at:[13.741584,51.051952]}],
     'Dresden Cathedral':['hofkirche',86,known.hofkirche,{turn:64,at:[13.73735,51.0535]}],
     'Residence Palace':['residence',100,known.views,{turn:8,at:[13.73695,51.05261]}],
     'Zwinger':['zwinger',32,null,{turn:152,at:[13.73393,51.05305]}],

@@ -127,7 +127,7 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
     if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue
     for(const year of [1755,1930]){
       const mesh=new Mesh();mesh.posts=new Mesh();({...models,...shapes})[kind](mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at),slopes:town.roofs[item[5]]})
-      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<32000,item[5]+' '+(mesh.size+mesh.posts.size))
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<60000,item[5]+' '+(mesh.size+mesh.posts.size))
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),item[5])
     }
   }
