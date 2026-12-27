@@ -6911,3 +6911,1447 @@ hindenburg|1937|1937|air|Max Pruss · Ernst Lehmann|The last flight of the Hinde
 -74.32 40.03 Lakehurst|1937-05-06|A thunderstorm stands over the field. Pruss waits over the coast.|Über dem Platz steht ein Gewitter. Pruss wartet über der Küste.
 -74.1 39.7
 -74.32 40.03 Lakehurst|1937-05-06|The ropes have been on the ground for four minutes when flames break out in front of the upper fin. 35 people on board and one on the ground die. The age of the great airships is over.|Seit vier Minuten liegen die Seile am Boden, als vor der oberen Flosse Flammen ausbrechen. 35 Menschen an Bord und einer am Boden sterben. Die Zeit der großen Luftschiffe ist zu Ende.
+
+scylax|-515|c. 515 BCE|sea|Scylax of Caryanda|Down the Indus and round Arabia for Darius|Den Indus hinab und um Arabien für Dareios|https://www.livius.org/articles/person/scylax-of-caryanda
+71.98 34 Caspatyrus~Kaspatyros|-515|A Persian fleet sets off from a town in Gandhara. Its place is not certain, probably near the Kabul River.|Eine persische Flotte bricht aus einer Stadt in Gandhara auf. Ihre Lage ist unsicher, wohl am Fluss Kabul.
+72.24 33.9
+71.6 32.6
+70.9 30.5
+70.4 28.9
+68.85 27.7
+68.3 26.2
+68.2 25
+67.5 24 Mouth of the Indus~Indusmündung||The fleet reaches the ocean.|Die Flotte erreicht den Ozean.
+62.3 25.1
+57.05 27.05 Coast of Carmania~Küste Karmaniens||Past the entrance to the Persian Gulf. The stops are reconstructed from later voyages.|An der Einfahrt zum Persischen Golf vorbei. Die Stationen sind aus späteren Fahrten erschlossen.
+58.6 23.65 Maka, today Oman~Maka, heute Oman||The coast lies opposite Carmania and was part of the Persian empire.|Die Küste liegt Karmanien gegenüber und gehörte zum Perserreich.
+45.1 12.7 South Arabia~Südarabien||The land of frankincense.|Das Land des Weihrauchs.
+32.56 29.95 Suez|-513|After thirty months, Herodotus writes, the ships reach Egypt.|Nach dreißig Monaten, schreibt Herodot, erreichen die Schiffe Ägypten.
+
+songyun|518|518–522|land|Song Yun · Huisheng|Envoys of the empress to Gandhara|Gesandte der Kaiserin nach Gandhara|https://www.wisdomlib.org/south-asia/book/buddhist-records-of-the-western-world-xuanzang/d/doc220097.html
+112.45 34.7 Luoyang|518|The empress dowager of the Northern Wei sends Song Yun and the monk Huisheng west for Buddhist books.|Die Kaiserinwitwe der Nördlichen Wei schickt Song Yun und den Mönch Huisheng nach Westen, um buddhistische Schriften zu holen.
+108.9 34.3
+101.8 36.6
+98.5 36.9
+91 38.3
+88.2 39
+82 37
+79.9 37.1 Khotan~Hotan||They follow the southern road round the desert.|Sie nehmen die südliche Straße um die Wüste.
+77.2 37.8
+75.2 37.8 Pamir||Over the Onion Mountains.|Über das Zwiebelgebirge.
+73.5 36.9
+72.4 35.2 Udyana, today Swat~Udyana, heute Swat||The king receives them with honour.|Der König empfängt sie ehrenvoll.
+71.6 34 Gandhara, near Peshawar~Gandhara, bei Peschawar|520|The land belongs to the Hephthalites, whose governor keeps 700 war elephants.|Das Land gehört den Hephthaliten. Ihr Statthalter hält 700 Kriegselefanten.
+73.5 36.9
+75.2 37.8
+79.9 37.1
+88.2 39
+101.8 36.6
+112.45 34.7 Luoyang|522|They bring home 170 Mahayana works. The sources give 521 or 522 for the return.|Sie bringen 170 Werke des Mahayana mit. Die Quellen nennen für die Rückkehr 521 oder 522.
+
+hyecho|723|c. 723–727|land|Hyecho|A monk from Silla sees the five Indias|Ein Mönch aus Silla sieht die fünf Indien|https://www.tribuneindia.com/news/arts/hyecho-was-the-lone-korean-pilgrim-to-visit-buddhas-land-439554/
+113.4 23 Guangzhou|723|The young Korean studied with the Indian master Vajrabodhi, who advised him to go to India.|Der junge Koreaner lernte bei dem indischen Meister Vajrabodhi, der ihm zu der Reise nach Indien riet.
+109.5 12.5
+104.6 1.2 Sumatra||The start of the book is lost. The sea route is an assumption.|Der Anfang des Buches ist verloren. Der Seeweg ist eine Annahme.
+95 6
+88 21.8
+85 24.7
+83.9 26.74 Kushinagara~Kushinagar||Here the Buddha died.|Hier starb der Buddha.
+83 25.3 Varanasi||He visits the places of the Buddha’s life one after another.|Er besucht nacheinander die Orte aus dem Leben des Buddha.
+80 27
+73.8 20 South India~Südindien||He crosses the subcontinent and writes a poem of homesickness.|Er durchquert den Subkontinent und schreibt ein Gedicht über das Heimweh.
+75.6 31.3
+74.8 34.1 Kashmir~Kaschmir||Many monks live here, he writes, and the snow lies deep.|Viele Mönche leben hier, schreibt er, und der Schnee liegt hoch.
+71.6 34 Gandhara||A Turkic king rules and still honours the Buddha’s teaching.|Ein türkischer König herrscht und achtet doch die Lehre des Buddha.
+67.8 34.8 Bamiyan||He describes a land north of the Hindu Kush under Turkic and Arab rule.|Er beschreibt ein Land nördlich des Hindukusch unter türkischer und arabischer Herrschaft.
+66.9 36.75
+69.2 36.7
+73.4 37
+75.2 37.8 Pamir||Here he turns back towards China.|Hier wendet er sich zurück nach China.
+76 39.5
+83 41.7 Kucha|727-11|He reaches the Chinese garrison town. His book was found again in the caves of Dunhuang in the 20th century.|Er erreicht die chinesische Garnisonsstadt. Sein Buch fand sich im 20. Jahrhundert in den Höhlen von Dunhuang wieder.
+
+masudi|915|c. 915–956|land|al-Masʿudi|The traveller who wrote a world history|Der Reisende, der eine Weltgeschichte schrieb|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/ali-ibn-al-husayn-al-masudi
+44.4 33.3 Baghdad~Bagdad|915|From here he travels for most of his life.|Von hier aus ist er den größten Teil seines Lebens unterwegs.
+47.8 30.5 Basra|915|He starts for Persia and India.|Er bricht nach Persien und Indien auf.
+52.9 29.95 Istakhr~Istachr|915|In Persia he sees an old book on the Sasanian kings.|In Persien sieht er ein altes Buch über die Könige der Sasaniden.
+57.5 28.5
+62 26.5
+68.8 25.9
+71.5 30.2 Multan||He sees the town with its famous temple under Muslim rule.|Er sieht die Stadt mit ihrem berühmten Tempel unter muslimischer Herrschaft.
+72.6 22.2 Cambay|915|He watches the tide race in the gulf.|Er beobachtet die schnellen Gezeiten im Golf.
+58.6 23.65
+51.5 12
+45.5 2
+39.3 -6 Coast of Zanj, near Zanzibar~Küste der Zandsch, bei Sansibar|916|He sails on ships from Oman and finds this sea the most dangerous of all.|Er fährt auf Schiffen aus Oman und nennt dieses Meer das gefährlichste von allen.
+45.5 2
+56.7 24.35 Sohar in Oman~Suhar in Oman|917|He is back among the sailors of Oman.|Er ist zurück bei den Seeleuten von Oman.
+52 25.5
+47.8 30.5
+44.4 33.3
+37.15 36.2 Aleppo|921|Now he explores Syria.|Nun erkundet er Syrien.
+35.53 32.78 Tiberias|926|He talks with Jewish scholars.|Er spricht mit jüdischen Gelehrten.
+36.3 33.5
+42.8 33.6 Hit|928|The Qarmatians besiege the town while he is there.|Die Qarmaten belagern die Stadt, während er dort ist.
+50.5 37 Caspian Sea~Kaspisches Meer||He states that this sea has no link to another. The year is not known.|Er stellt fest, dass dieses Meer keine Verbindung zu einem anderen hat. Das Jahr ist nicht bekannt.
+44.4 33.3
+36.16 36.2 Antioch~Antiochia|943|In his last years he lives in Syria and Egypt.|Seine letzten Jahre verbringt er in Syrien und Ägypten.
+36.3 33.5
+34.3 31.4
+31.23 30 Fustat, today Cairo~Fustat, heute Kairo|956|He finishes his last book and dies here.|Er vollendet sein letztes Buch und stirbt hier.
+
+zhoudaguan|1296|1296–1297|sea|Zhou Daguan|A year in Angkor|Ein Jahr in Angkor|https://www.cambodgemag.com/en/post/zhou-daguan-who-was-the-chinese-envoy-who-reached-angkor-in-1296
+120.65 28 Wenzhou|1296-03-24|An embassy of Emperor Temür sails for Cambodia.|Eine Gesandtschaft des Kaisers Temür fährt nach Kambodscha ab.
+118.6 24
+114 21
+109.3 13.8 Champa|1296-04-18|In less than four weeks the ships are off today’s central Vietnam.|In weniger als vier Wochen stehen die Schiffe vor dem heutigen Mittelvietnam.
+107.1 10.4 Chen-pu, near Vung Tau~Chen-pu, bei Vung Tau|1296-05-03|The border of Cambodia. From here they look for the right mouth of the Mekong.|Die Grenze Kambodschas. Von hier suchen sie die richtige Mündung des Mekong.
+106.35 10.3
+105.1 11.3
+104.9 11.57
+104.65 12.25 Kampong Chhnang||Here the travellers change to small boats.|Hier steigen die Reisenden in kleine Boote um.
+104 12.9 Tonlé Sap||Against the current and through shallow water they lose months.|Gegen die Strömung und im flachen Wasser verlieren sie Monate.
+103.86 13.42 Angkor|1296-08|Zhou stays about a year and writes down what he sees: golden towers, markets run by women, the king on his elephant.|Zhou bleibt etwa ein Jahr und schreibt auf, was er sieht: goldene Türme, Märkte in der Hand der Frauen, den König auf seinem Elefanten.
+104 12.9
+104.9 11.57
+106.35 10.3
+109.3 13.8
+114 21
+121.55 29.87 Ningbo|1297|In July 1297 the embassy sails from Angkor. The road home is not described, the harbour is an assumption.|Im Juli 1297 reist die Gesandtschaft aus Angkor ab. Der Heimweg ist nicht beschrieben, der Hafen eine Annahme.
+
+marignolli|1338|1338–1353|land|Giovanni de’ Marignolli|The pope’s horse for the Great Khan|Das Pferd des Papstes für den Großkhan|https://theodora.com/encyclopedia/m/giovanni_de_marignolli.html
+4.8 43.95 Avignon|1338-12|Benedict XII answers an embassy of the last Yuan emperor.|Benedikt XII. antwortet auf eine Gesandtschaft des letzten Yuan-Kaisers.
+7.6 43.8
+14.25 40.85 Naples~Neapel|1339|The returning Mongol envoys join him.|Die heimkehrenden mongolischen Gesandten stoßen zu ihm.
+28.95 41 Constantinople~Konstantinopel|1339-05-01|He argues with the Greek patriarch about the unity of the church.|Er streitet mit dem griechischen Patriarchen über die Einheit der Kirche.
+35.4 45.03
+47.4 48.5 Sarai on the Volga~Sarai an der Wolga|1340|He spends the winter at the court of Uzbeg Khan.|Den Winter verbringt er am Hof von Khan Usbek.
+53 47
+60.5 42.3
+69 42.5
+80.5 44.1 Almaliq~Almalyk|1341|The brothers here had been killed the year before. He builds a new church.|Die Brüder hier waren im Jahr zuvor getötet worden. Er baut eine neue Kirche.
+89 43.3
+93.5 42.8
+98.5 39.7
+106 39
+116.4 39.9 Khanbaliq, today Beijing~Khanbaliq, heute Peking|1342|He hands over a great western horse. Court painters and poets marvel at it.|Er übergibt ein großes Pferd aus dem Westen. Maler und Dichter des Hofes bestaunen es.
+117 34
+119 30
+118.6 24.9 Zayton, today Quanzhou~Zayton, heute Quanzhou|1347-12|He starts for home by sea.|Er tritt den Heimweg über das Meer an.
+76.55 8.9 Quilon|1348-03|He stays with the St Thomas Christians for over a year.|Er bleibt über ein Jahr bei den Thomaschristen.
+80.3 13.03 Shrine of St Thomas, near Madras~Grab des heiligen Thomas, bei Madras||He visits the grave that pilgrims honour as that of the apostle.|Er besucht das Grab, das Pilger als das des Apostels verehren.
+79.98 6.48 Beruwala, Ceylon~Beruwala, Ceylon||A local ruler robs him of the gifts for the pope.|Ein örtlicher Herrscher nimmt ihm die Geschenke für den Papst ab.
+56.45 27.1
+52.5 29.6
+44.4 33.3 Baghdad~Bagdad||The way home leads through Mesopotamia.|Der Heimweg führt durch Mesopotamien.
+43.1 36.35
+37.15 36.2
+36.3 33.5
+35.23 31.78 Jerusalem||He sees the holy places before he sails for Italy.|Er sieht die heiligen Stätten, bevor er nach Italien fährt.
+34.95 32.8
+14.25 40.85
+11.25 43.77
+4.8 43.95 Avignon|1353|He brings a letter of the Khan to Innocent VI. Later he writes his memories into a chronicle of Bohemia.|Er überbringt Innozenz VI. einen Brief des Khans. Später schreibt er seine Erinnerungen in eine Chronik Böhmens.
+
+eanes|1433|1433–1435|sea|Gil Eanes|Past Cape Bojador|Um das Kap Bojador|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/gil-eannes-passes-point-no-return-cape-bojador-and-inaugurates-new-era-exploration
+-8.67 37.1 Lagos|1433|The squire of Prince Henry leaves in a small boat.|Der Knappe Heinrichs des Seefahrers fährt mit einem kleinen Boot ab.
+-15.4 28.2 Canary Islands~Kanarische Inseln|1433|The first try ends here. Sailors believe that no ship returns from beyond the cape.|Der erste Versuch endet hier. Die Seeleute glauben, dass hinter dem Kap kein Schiff zurückkehrt.
+-8.67 37.1 Lagos|1434|Prince Henry sends him out again.|Prinz Heinrich schickt ihn erneut aus.
+-15 28.8
+-15.4 26.15 Cape Bojador~Kap Bojador|1434|He keeps far out to sea and finds calm water behind the cape. As proof he brings back a plant, the rose of Saint Mary.|Er hält weit aufs Meer hinaus und findet hinter dem Kap ruhiges Wasser. Als Beweis bringt er eine Pflanze mit, die Marienrose.
+-8.67 37.1 Lagos|1435|The way along Africa is open.|Der Weg an Afrika entlang ist frei.
+-15 28.8
+-16.3 24.6 Angra dos Ruivos|1435|With Afonso Baldaia he finds tracks of people and camels.|Mit Afonso Baldaia findet er Spuren von Menschen und Kamelen.
+-8.67 37.1 Lagos|1435|Within ten years many ships follow.|Binnen zehn Jahren folgen viele Schiffe.
+
+choebu|1488|1488|land|Choe Bu|Shipwrecked into Ming China|Schiffbruch im China der Ming|https://ineveryclimeandplace.substack.com/p/a-korean-traveler-in-ming-china
+126.53 33.52 Jeju|1488|The official hears that his father has died and sails for the mainland. A storm drives the ship away.|Der Beamte erfährt vom Tod seines Vaters und fährt zum Festland ab. Ein Sturm treibt das Schiff fort.
+125.5 32
+124 30
+121.65 28.9 Coast of Zhejiang~Küste von Zhejiang|1488|After fourteen days adrift all 43 men come ashore. They are taken for pirates at first.|Nach vierzehn Tagen auf See kommen alle 43 Männer an Land. Man hält sie erst für Piraten.
+121.4 29.3
+120.58 30 Shaoxing||He recognises places that he knows from Chinese books.|Er erkennt Orte wieder, die er aus chinesischen Büchern kennt.
+120.15 30.25 Hangzhou||From here they travel on the Grand Canal.|Von hier reisen sie auf dem Kaiserkanal.
+120.6 31.3 Suzhou||He talks with officials by writing, since the script is the same.|Mit Beamten unterhält er sich schriftlich, denn die Schrift ist dieselbe.
+119.43 32.4
+119.02 33.5
+117.2 34.27 Xuzhou||Ten oxen, elsewhere a hundred men, haul the boats up the rapids.|Zehn Ochsen, an anderer Stelle hundert Männer, ziehen die Boote die Stromschnellen hinauf.
+116.3 36
+116.4 38
+117.2 39.1
+116.6 39.9
+116.4 39.9 Beijing~Peking|1488|The Koreans are cleared of all suspicion.|Die Koreaner sind von jedem Verdacht befreit.
+119.75 40
+122 41.6 Guangning||He meets a Korean embassy on its way to Beijing.|Er begegnet einer koreanischen Gesandtschaft auf dem Weg nach Peking.
+123.2 41.27
+124.4 40.1 Yalu|1488|All 43 are home again. For the king he writes a diary of the journey.|Alle 43 sind wieder daheim. Für den König schreibt er ein Tagebuch der Reise.
+
+pinzon|1499|1499–1500|sea|Vicente Yáñez Pinzón|To the mouth of the Amazon|Zur Mündung des Amazonas|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/vicente-yanez-pinzon
+-6.9 37.22 Palos|1499-12|The former captain of the Niña leaves with four caravels.|Der frühere Kapitän der Niña bricht mit vier Karavellen auf.
+-16 28
+-23.6 15
+-35 -8.3 Coast of Brazil~Küste Brasiliens|1500-01-26|Three months before Cabral he reaches land, which he calls Santa María de la Consolación. The exact place is disputed.|Drei Monate vor Cabral erreicht er Land und nennt es Santa María de la Consolación. Der genaue Ort ist umstritten.
+-35 -5
+-38.5 -3.3
+-44 -1.5
+-49.5 0.3 Mouth of the Amazon~Amazonasmündung|1500|Far out at sea the sailors draw fresh water.|Weit draußen auf dem Meer schöpfen die Seeleute Süßwasser.
+-50.5 3.5
+-57 6.8
+-60.5 9.3 Mouth of the Orinoco~Orinocomündung|1500|The ships follow the coast to the northwest.|Die Schiffe folgen der Küste nach Nordwesten.
+-62.3 10.8
+-69 18 Hispaniola|1500|The first ships to come here straight from Brazil.|Die ersten Schiffe, die direkt aus Brasilien hierher kommen.
+-73.8 22.5 Bahamas|1500|Two ships are lost in a storm.|Zwei Schiffe gehen in einem Sturm verloren.
+-60 30
+-28 38.5
+-6.9 37.22 Palos|1500|He brings home brazilwood and many debts.|Er bringt Brasilholz und viele Schulden mit.
+
+cortereal|1500|1500–1502|sea|Gaspar · Miguel Corte-Real|Two brothers lost off Newfoundland|Zwei Brüder verschollen vor Neufundland|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/gaspar-and-miguel-corte-real
+-9.15 38.7 Lisbon~Lissabon|1500|The nobleman from the Azores looks for land in the north.|Der Adlige von den Azoren sucht Land im Norden.
+-27.2 38.7
+-42.5 59.5 Greenland~Grönland|1500|Gaspar sees a land of high mountains. Ice keeps him from the shore.|Gaspar sieht ein Land mit hohen Bergen. Eis hält ihn von der Küste fern.
+-27.2 38.7
+-9.15 38.7 Lisbon~Lissabon|1501-05|He leaves again with three ships.|Er fährt mit drei Schiffen erneut ab.
+-30 48
+-56.5 54 Labrador|1501|The crews seize more than fifty people and carry them to Portugal.|Die Mannschaften entführen mehr als fünfzig Menschen nach Portugal.
+-52.6 47.5 Newfoundland~Neufundland|1501|Gaspar sends two ships home and sails on. He is never seen again.|Gaspar schickt zwei Schiffe nach Hause und fährt weiter. Man sieht ihn nie wieder.
+-30 42
+-9.15 38.7 Lisbon~Lissabon|1502-05|Miguel sets out to look for his brother.|Miguel bricht auf, um seinen Bruder zu suchen.
+-30 44
+-52.6 47.5 Newfoundland~Neufundland|1502|He too is lost with his ship.|Auch er bleibt mit seinem Schiff verschollen.
+
+abreu|1511|1511–1512|sea|António de Abreu · Francisco Serrão|The first Portuguese in the Spice Islands|Die ersten Portugiesen auf den Gewürzinseln|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/serrao-francisco
+102.25 2.15 Malacca~Malakka|1511-11|Albuquerque sends three ships and Malay pilots to find the islands of nutmeg and cloves.|Albuquerque schickt drei Schiffe und malaiische Lotsen aus, um die Inseln der Muskatnüsse und Nelken zu finden.
+104.4 1.1
+106.8 -3.6
+112.65 -7.1 Gresik|1511|Serrão is said to have married here.|Serrão soll hier geheiratet haben.
+116 -7.7
+122.8 -8
+127.5 -6.5
+128.2 -3.65 Ambon|1512|The people of the island know foreign traders well.|Die Bewohner der Insel kennen fremde Händler gut.
+129.9 -4.53 Banda Islands~Banda-Inseln|1512|They load nutmeg, mace and cloves. Abreu turns for home.|Sie laden Muskatnüsse, Muskatblüte und Nelken. Abreu kehrt um.
+128 -3.5 Hitu|1512|Serrão loses his ship, sails on in a junk and serves a local ruler.|Serrão verliert sein Schiff, fährt mit einer Dschunke weiter und dient einem örtlichen Herrscher.
+126.8 -2.5
+127.38 0.8 Ternate|1512|He stays until his death. His letters give Magellan the idea for his voyage.|Er bleibt bis zu seinem Tod. Seine Briefe bringen Magellan auf die Idee zu seiner Fahrt.
+
+leo|1509|c. 1509–1518|land|Leo Africanus · al-Hasan al-Wazzan|From Fez to Timbuktu and Rome|Von Fès nach Timbuktu und Rom|https://www.worldhistory.org/Leo_Africanus/
+-5 34.05 Fez~Fès|1509|He is born in Granada and grows up in Fez. His uncle takes him on an embassy.|Er ist in Granada geboren und in Fès aufgewachsen. Sein Onkel nimmt ihn auf eine Gesandtschaft mit.
+-4.25 31.3
+-4.9 28
+-5.7 23.6 Taghaza||The salt mine of the Sahara. The route is the usual one of the caravans.|Das Salzbergwerk der Sahara. Der Weg ist der übliche der Karawanen.
+-3.9 18.9
+-3 16.77 Timbuktu|1510|He admires the many judges, scholars and booksellers.|Er bewundert die vielen Richter, Gelehrten und Buchhändler.
+-0.05 16.27 Gao||A town of rich merchants, he writes.|Eine Stadt reicher Kaufleute, schreibt er.
+7.99 16.97 Agadez||A second journey through the lands of the Songhai, about 1513 to 1515. His own book gives few dates.|Eine zweite Reise durch die Länder der Songhai, um 1513 bis 1515. Sein Buch nennt wenige Daten.
+8.52 12 Kano||He describes the walls and the farms around the town.|Er beschreibt die Mauern und die Felder um die Stadt.
+14 13
+17 20
+25.5 25.5
+31.25 30.05 Cairo~Kairo|1517|He sees Egypt in the year of the Ottoman conquest.|Er sieht Ägypten im Jahr der osmanischen Eroberung.
+32.9 24.09 Aswan~Assuan||He travels up the Nile.|Er reist den Nil hinauf.
+31.25 30.05
+29.9 31.2
+20 34
+11 34 Off Djerba~Vor Djerba|1518|Pirates capture the ship. The place is given differently.|Piraten kapern das Schiff. Der Ort wird verschieden angegeben.
+12.2 41.7
+12.48 41.9 Rome~Rom|1518-10|Pope Leo X has him baptised. In 1526 he completes his description of Africa.|Papst Leo X. lässt ihn taufen. 1526 vollendet er seine Beschreibung Afrikas.
+
+solis|1515|1515–1516|sea|Juan Díaz de Solís|Into the Río de la Plata|In den Río de la Plata|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/juan-diaz-de-solis
+-6.35 36.78 Sanlúcar de Barrameda|1515-10-08|Three small caravels are to look for a way into the Pacific.|Drei kleine Karavellen sollen einen Weg in den Pazifik suchen.
+-16.3 28.4
+-24 14
+-34.5 -7.5
+-38 -14
+-42.5 -23.3 Bay of Rio de Janeiro~Bucht von Rio de Janeiro||They touch at the bay without staying long.|Sie laufen die Bucht nur kurz an.
+-48.3 -27.6
+-54.9 -35.1 Río de la Plata|1516|He calls the broad mouth Mar Dulce, the freshwater sea.|Er nennt die breite Mündung Mar Dulce, das Süßwassermeer.
+-58.2 -34.15 Near Martín García~Bei Martín García|1516|Solís goes ashore with a few men and is killed. His brother-in-law takes the ships home.|Solís geht mit wenigen Männern an Land und wird getötet. Sein Schwager führt die Schiffe nach Hause.
+-54 -35.3
+-38 -20
+-28 10
+-6.35 36.78 Sanlúcar de Barrameda|1516|The survivors are home. One caravel was wrecked off Santa Catarina.|Die Überlebenden sind daheim. Eine Karavelle ist vor Santa Catarina gestrandet.
+
+grijalva|1518|1518|sea|Juan de Grijalva · Antón de Alaminos|The coast of Mexico before Cortés|Mexikos Küste vor Cortés|https://pueblosoriginarios.com/biografias/grijalva.html
+-75.83 19.95 Santiago de Cuba|1518-01-25|About 200 men sail with him, among them Bernal Díaz and Pedro de Alvarado.|Etwa 200 Männer fahren mit, unter ihnen Bernal Díaz und Pedro de Alvarado.
+-74 20.2
+-81.55 23.1
+-84.95 21.95
+-86.75 20.6 Cozumel|1518-05-03|The first mass on Mexican soil is read here.|Hier wird die erste Messe auf mexikanischem Boden gelesen.
+-87.35 20.1 Coast off Tulum~Küste vor Tulum|1518-05|From the ships they see a town as large as Seville, writes the chaplain.|Vom Schiff aus sehen sie eine Stadt so groß wie Sevilla, schreibt der Kaplan.
+-86.7 21.7
+-90.6 21.3
+-90.6 19.85
+-90.8 19.4 Champotón|1518-05-29|A battle with the Maya. The place had beaten the Spaniards the year before.|Ein Kampf mit den Maya. Im Jahr zuvor waren die Spanier hier geschlagen worden.
+-91.6 18.75 Laguna de Términos|1518-05-31|A leaking ship is repaired.|Ein leckes Schiff wird ausgebessert.
+-92.65 18.6 Río Grijalva|1518-06-08|The river still bears his name.|Der Fluss trägt bis heute seinen Namen.
+-96.1 19.17 Isla de Sacrificios|1518-06-17|They find the bodies of people who had been sacrificed.|Sie finden die Leichen von Menschen, die geopfert worden waren.
+-96.13 19.21 San Juan de Ulúa|1518-06-19|Envoys of Moctezuma bring gifts. Grijalva founds no settlement, as ordered.|Gesandte Moctezumas bringen Geschenke. Grijalva gründet befehlsgemäß keine Siedlung.
+-97.3 21.6 Cabo Rojo|1518|Food runs short and he turns back.|Die Vorräte werden knapp, er kehrt um.
+-90.8 21.6
+-83 23.3
+-74 20.2
+-75.83 19.95 Santiago de Cuba|1518-09-21|The governor is angry and has already chosen Cortés for the next voyage.|Der Statthalter ist verärgert und hat für die nächste Fahrt schon Cortés gewählt.
+
+valdivia|1540|1540–1541|land|Pedro de Valdivia · Inés de Suárez|Through the Atacama to Santiago|Durch die Atacama nach Santiago|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/pedro-de-valdivia
+-71.97 -13.52 Cusco|1540-01|He leaves with a small band, a thousand carriers and Inés de Suárez.|Er bricht mit einer kleinen Schar, tausend Trägern und Inés de Suárez auf.
+-71.54 -16.4 Arequipa|1540|More Spaniards join him in the south of Peru.|Im Süden Perus schließen sich weitere Spanier an.
+-70.25 -18.01
+-69.3 -20.2
+-68.9 -22.45
+-68.2 -22.91 San Pedro de Atacama|1540|The last oasis before the desert.|Die letzte Oase vor der Wüste.
+-69.6 -25.4
+-70.33 -27.37 Copiapó|1540|He takes the land for the king of Spain. The dates on the way are only known roughly.|Er nimmt das Land für den König von Spanien in Besitz. Die Daten unterwegs sind nur ungefähr bekannt.
+-71 -29.95
+-70.65 -33.44 Santiago|1541-02-12|He founds the city. Seven months later it burns in an attack of the Mapuche, and Inés de Suárez leads the defence.|Er gründet die Stadt. Sieben Monate später brennt sie bei einem Angriff der Mapuche, Inés de Suárez führt die Verteidigung.
+
+cabezadevaca|1540|1540–1542|land|Álvar Núñez Cabeza de Vaca|On foot to Asunción past the Iguazú Falls|Zu Fuß nach Asunción, vorbei am Iguazú|https://archive.org/details/conquestriverpl00domigoog
+-6.3 36.53 Cádiz|1540-11|After his walk through North America he is now governor of the Río de la Plata.|Nach seinem Marsch durch Nordamerika ist er nun Statthalter am Río de la Plata.
+-18.8 28.5
+-25 14
+-34 -8
+-42 -24
+-48.5 -27.6 Santa Catarina|1541-03-29|He decides to go by land.|Er beschließt, über Land zu gehen.
+-48.7 -26.5
+-49.5 -25.7 Into the highlands~Ins Hochland|1541-11-02|Every man carries what he can.|Jeder trägt, was er kann.
+-50.3 -25 Tibagi|1541-12-03|Guaraní guides bring them from village to village.|Guaraní führen sie von Dorf zu Dorf.
+-52.5 -25.3
+-54.44 -25.69 Iguazú Falls~Wasserfälle des Iguazú|1542|The first European account of the falls. The canoes are carried round them.|Der erste europäische Bericht über die Fälle. Die Kanus werden um sie herumgetragen.
+-54.6 -25.55
+-57.6 -25.3 Asunción|1542-03-11|Two years later the settlers put him in chains and send him to Spain.|Zwei Jahre später legen ihn die Siedler in Ketten und schicken ihn nach Spanien.
+
+seydi|1553|1553–1557|land|Seydi Ali Reis|An Ottoman admiral walks home from India|Ein osmanischer Admiral geht zu Fuß von Indien heim|https://archive.org/details/39020025954630-thetravelsandad
+37.15 36.2 Aleppo|1553-12-07|The sultan orders him to bring the fleet from Basra to Egypt.|Der Sultan befiehlt ihm, die Flotte von Basra nach Ägypten zu bringen.
+38.8 37.15
+43.1 36.35
+44.4 33.3 Baghdad~Bagdad||He visits the graves of the saints before he takes over the ships.|Er besucht die Gräber der Heiligen, bevor er die Schiffe übernimmt.
+47.8 30.5 Basra|1554|Fifteen galleys lie here.|Hier liegen fünfzehn Galeeren.
+48.6 29.8
+56.4 26.5 Strait of Hormuz~Straße von Hormus|1554|The Portuguese wait for him twice.|Zweimal warten die Portugiesen auf ihn.
+58.6 23.65 Muscat~Maskat|1554|The second battle costs him several ships.|Die zweite Schlacht kostet ihn mehrere Schiffe.
+62.3 25.1 Gwadar|1554|A friendly ruler gives him water and a pilot.|Ein freundlicher Herrscher gibt ihm Wasser und einen Lotsen.
+55 17
+63 19
+72.8 20.4 Daman|1554|A storm of ten days has driven the ships right across the sea.|Ein Sturm von zehn Tagen hat die Schiffe quer über das Meer getrieben.
+72.83 21.17 Surat|1554-11|The ships are lost. With a few men he sets out by land.|Die Schiffe sind verloren. Mit wenigen Männern macht er sich zu Land auf.
+72.58 23.02 Ahmedabad|1554|The sultan offers him a province. He wants to go home.|Der Sultan bietet ihm eine Provinz an. Er will nach Hause.
+71.6 23.8
+68.2 24.75 Thatta|1555|He comes into the middle of a civil war in Sindh.|In Sindh gerät er mitten in einen Bürgerkrieg.
+69 27.7
+71.5 30.2
+74.3 31.55 Lahore|1555|The governor sends him on to the emperor.|Der Statthalter schickt ihn weiter zum Kaiser.
+77.2 28.6 Delhi|1555|Emperor Humayun likes his poems and will not let him go.|Kaiser Humayun mag seine Gedichte und lässt ihn nicht ziehen.
+74.3 31.55
+71.4 34.1 Khyber Pass~Chaiber-Pass|1556|Humayun has died after a fall. Now the admiral may leave.|Humayun ist nach einem Sturz gestorben. Nun darf der Admiral abreisen.
+69.2 34.5
+69 36.5
+66.97 39.65 Samarkand|1556|War closes one road after another.|Krieg versperrt eine Straße nach der anderen.
+64.4 39.8
+60.4 41.4 Khiva~Chiwa|1556|He turns west and goes round the Caspian Sea to the south.|Er wendet sich nach Westen und umgeht das Kaspische Meer im Süden.
+59 37.5
+54 36.5
+51.4 35.6
+49.5 36.3 Qazvin~Qaswin|1557|The shah of Persia receives the officer of his enemy.|Der Schah von Persien empfängt den Offizier seines Feindes.
+44.4 33.3 Baghdad~Bagdad|1557|He is back in the sultan’s land.|Er ist zurück im Land des Sultans.
+37.15 36.2
+32.5 38
+29 41 Constantinople~Konstantinopel|1557|After more than three years he is home.|Nach mehr als drei Jahren ist er daheim.
+26.56 41.68 Edirne|1557|Suleiman pays him his wages for the lost years. He writes the Mirror of Countries.|Süleyman zahlt ihm den Sold der verlorenen Jahre nach. Er schreibt den Spiegel der Länder.
+
+tensho|1582|1582–1590|sea|Mancio Itō · Miguel Chijiwa · Julião Nakaura · Martinho Hara|Four Japanese boys see the pope|Vier japanische Jungen beim Papst|https://nanban.pt/articles/tensho-embassy/
+129.87 32.74 Nagasaki|1582-02-20|The Jesuits send four young Christians from Kyushu to Europe.|Die Jesuiten schicken vier junge Christen aus Kyushu nach Europa.
+113.5 22.1 Macao~Macau|1582-03|They learn Latin while they wait for the wind.|Während sie auf Wind warten, lernen sie Latein.
+102.25 2.15
+76.24 9.97 Cochin|1583-04|They wait here for months for the next ship.|Monatelang warten sie hier auf das nächste Schiff.
+73.8 15.45 Goa|1583|Their teacher Valignano has to stay behind.|Ihr Lehrer Valignano muss zurückbleiben.
+55 -10
+40 -35
+20 -36
+-5.7 -15.95
+-22 5
+-28 35
+-9.15 38.7 Lisbon~Lissabon|1584-08-10|The first official visitors from Japan are in Europe.|Die ersten offiziellen Besucher aus Japan sind in Europa.
+-7.9 38.57
+-3.7 40.42 Madrid|1584|Philip II receives them.|Philipp II. empfängt sie.
+-0.48 38.35
+2.6 39.4
+10.3 43.55
+11.25 43.77 Florence~Florenz|1585-03|The grand duke gives a ball, and they dance.|Der Großherzog gibt einen Ball, und sie tanzen.
+12.48 41.9 Rome~Rom|1585-03-22|Gregory XIII greets them the next day with tears. They also see Sixtus V crowned.|Gregor XIII. begrüßt sie am nächsten Tag unter Tränen. Sie erleben auch die Krönung von Sixtus V.
+12.33 45.44 Venice~Venedig|1585|The doge shows them the city.|Der Doge zeigt ihnen die Stadt.
+9.19 45.46
+8.93 44.4
+2.2 41.35
+-3.7 40.42
+-9.15 38.7 Lisbon~Lissabon|1586-04-13|They leave with a fleet for India.|Sie fahren mit einer Flotte nach Indien ab.
+-25 10
+-28 -18
+18 -36
+40.8 -15 Mozambique~Mosambik|1586|They wait months for the wind.|Monatelang warten sie auf Wind.
+73.8 15.45 Goa|1587-05|They see Valignano again.|Sie sehen Valignano wieder.
+102.25 2.15
+113.5 22.1 Macao~Macau|1588-07|Japan has banned the missionaries. The party waits almost two years.|Japan hat die Missionare verboten. Fast zwei Jahre warten sie.
+129.87 32.74 Nagasaki|1590-07-21|They bring a printing press with movable type and play European music for Hideyoshi.|Sie bringen eine Druckerpresse mit beweglichen Lettern mit und spielen Hideyoshi europäische Musik vor.
+
+davis|1585|1585–1587|sea|John Davis|Three voyages for the Northwest Passage|Drei Fahrten zur Nordwestpassage|https://archive.org/details/in.ernet.dli.2015.46971
+-3.57 50.34 Dartmouth|1585-06|The Sunshine and the Moonshine sail with 42 men, paid for by merchants.|Die Sunshine und die Moonshine fahren mit 42 Mann ab, bezahlt von Kaufleuten.
+-10 51
+-42 58.5
+-52 64.1 Gilbert Sound, today Nuuk~Gilbert Sound, heute Nuuk|1585-07-29|His musicians play on the shore, and the Inuit dance with the crew.|Seine Musikanten spielen am Ufer, und die Inuit tanzen mit der Mannschaft.
+-61.3 66.65 Mount Raleigh, Baffin Island~Mount Raleigh, Baffininsel|1585-08-06|The men meet polar bears.|Die Männer begegnen Eisbären.
+-65.5 65 Cumberland Sound|1585-08|A wide channel gives him hope.|Ein breiter Meeresarm macht ihm Hoffnung.
+-42 57.5
+-3.57 50.34 Dartmouth|1585-09-30|He is sure that the passage exists.|Er ist sicher, dass es die Passage gibt.
+-42 58.5
+-52 64.1 Gilbert Sound, today Nuuk~Gilbert Sound, heute Nuuk|1586-06|The Inuit greet him as an old friend, later there are quarrels.|Die Inuit begrüßen ihn als alten Freund, später gibt es Streit.
+-56 66.5
+-61 66.4 Baffin Island~Baffininsel|1586-08|He searches the coast to the south.|Er sucht die Küste nach Süden ab.
+-57 54 Labrador|1586-09|Two men are killed here.|Zwei Männer werden hier getötet.
+-49 52.5
+-3.57 50.34 Dartmouth|1587-05|A third time he sets out.|Zum dritten Mal bricht er auf.
+-42 58.5
+-52 64.1
+-56.6 72.75 Sanderson’s Hope, near Upernavik~Sanderson’s Hope, bei Upernavik|1587-06-30|In a small pinnace he reaches 72 degrees north, farther than anyone from Europe before in this sea.|In einer kleinen Pinasse erreicht er 72 Grad Nord, weiter als je ein Europäer in diesem Meer.
+-60 68
+-64.5 65.3 Cumberland Sound|1587-07|He finds that the channel is closed.|Er stellt fest, dass der Meeresarm geschlossen ist.
+-63 61
+-54 54
+-49 52.5
+-3.57 50.34 Dartmouth|1587-09-15|The strait between Greenland and Canada bears his name.|Die Meerenge zwischen Grönland und Kanada trägt seinen Namen.
+
+cavendish|1586|1586–1588|sea|Thomas Cavendish|The third ship round the world|Das dritte Schiff um die Erde|https://archive.org/details/voyageselizabet00haklgoog
+-4.15 50.35 Plymouth|1586-07-21|Three ships sail, the flagship is the Desire.|Drei Schiffe fahren ab, das Flaggschiff ist die Desire.
+-13.5 28.5
+-13.3 8.4 Sierra Leone|1586-08-25|They take water and burn a village.|Sie nehmen Wasser und brennen ein Dorf nieder.
+-45.2 -23.9
+-65.8 -47.75 Puerto Deseado|1586-12-17|The harbour still bears the name of his ship.|Der Hafen trägt bis heute den Namen seines Schiffes.
+-68.3 -52.45
+-70.9 -53.6 Strait of Magellan~Magellanstraße|1587-01|He finds the last starving people of a Spanish colony and calls the place Port Famine.|Er findet die letzten Hungernden einer spanischen Kolonie und nennt den Ort Hungerhafen.
+-75 -52.6
+-71.6 -32.75 Quintero|1587-03-30|Spanish riders kill men who are fetching water.|Spanische Reiter töten Männer, die Wasser holen.
+-80.2 -2.85 Puná|1587-05-25|They sink ships and burn the church.|Sie versenken Schiffe und brennen die Kirche nieder.
+-95 10
+-96.1 15.75
+-105.8 20.3
+-109.9 22.85 Cabo San Lucas|1587-11-04|After six hours he takes the Manila galleon Santa Ana with gold and silk.|Nach sechs Stunden nimmt er die Manila-Galeone Santa Ana mit Gold und Seide.
+180 15
+144.7 13.4 Guam|1588-01-03|People come out in fast outrigger boats to trade iron.|Menschen kommen in schnellen Auslegerbooten, um Eisen zu tauschen.
+124 12.5 Philippines~Philippinen|1588-01-14|A captured pilot who tries to warn the Spaniards is hanged.|Ein gefangener Lotse, der die Spanier warnen will, wird gehängt.
+126.5 1
+115.7 -8.9
+108.5 -8.2 Java|1588-03|He trades with a local ruler in peace.|Er handelt friedlich mit einem örtlichen Herrscher.
+18.3 -35.3
+-5.7 -15.95 St Helena~St. Helena|1588-06-09|The crew rests among fruit trees and goats.|Die Mannschaft erholt sich zwischen Obstbäumen und Ziegen.
+-22 5
+-31 39.5
+-4.15 50.35 Plymouth|1588-09|Only the Desire comes home, after a little more than two years.|Nur die Desire kommt nach Hause, nach gut zwei Jahren.
+
+raleigh|1595|1595|sea|Walter Raleigh · Lawrence Keymis|Up the Orinoco for El Dorado|Den Orinoco hinauf nach El Dorado|https://www.gutenberg.org/ebooks/2272
+-4.15 50.35 Plymouth|1595-02-06|Raleigh wants to win back the favour of Elizabeth I.|Raleigh will die Gunst Elisabeths I. zurückgewinnen.
+-16 28.3
+-40 17
+-61.85 10.08 Trinidad|1595-03-22|He burns the Spanish town and captures the governor Berrío, who has searched for the golden city himself.|Er brennt die spanische Stadt nieder und fängt den Statthalter Berrío, der selbst die goldene Stadt gesucht hat.
+-61.9 9.9
+-61.6 9 Orinoco delta~Orinocodelta|1595-05|A hundred men row small boats against the current.|Hundert Männer rudern kleine Boote gegen die Strömung.
+-61.5 8.6
+-62.65 8.35 Mouth of the Caroní~Mündung des Caroní|1595-06|The rising river and waterfalls stop them. The old chief Topiawari tells of rich towns inland.|Der steigende Fluss und Wasserfälle halten sie auf. Der alte Häuptling Topiawari erzählt von reichen Städten im Landesinneren.
+-61.5 8.6
+-61.6 9
+-61.9 9.9
+-61.85 10.08 Trinidad|1595|The boats return to the ships.|Die Boote kehren zu den Schiffen zurück.
+-64.2 10.45 Cumaná|1595|An attack on the town fails.|Ein Angriff auf die Stadt scheitert.
+-66 19
+-40 38
+-4.15 50.35 Plymouth|1595-08|He brings no gold. His book makes El Dorado famous all over Europe.|Er bringt kein Gold mit. Sein Buch macht El Dorado in ganz Europa berühmt.
+
+onate|1598|1598–1605|land|Juan de Oñate|New Mexico and the plains of Kansas|New Mexico und die Ebenen von Kansas|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/juan-de-onate
+-105.4 26.8 Santa Bárbara|1598-01|About 400 people leave with wagons and cattle to found a colony.|Etwa 400 Menschen brechen mit Wagen und Vieh auf, um eine Kolonie zu gründen.
+-106 28.6
+-106.5 31.75 El Paso|1598-05|At the ford of the Rio Grande he claims the land for Spain.|An der Furt des Rio Grande nimmt er das Land für Spanien in Besitz.
+-107 33
+-106.9 34.3
+-106.08 36.05 San Juan de los Caballeros|1598-07|The first capital, in a Tewa village.|Die erste Hauptstadt, in einem Dorf der Tewa.
+-107.58 34.9 Acoma|1599-01|The village has killed eleven soldiers. Oñate has it stormed, hundreds die, and the survivors are punished cruelly.|Das Dorf hat elf Soldaten getötet. Oñate lässt es stürmen, Hunderte sterben, die Überlebenden werden grausam bestraft.
+-106.08 36.05 San Juan de los Caballeros|1601-06|He leaves the hungry colony to look for riches in the east.|Er verlässt die hungernde Kolonie und sucht Reichtümer im Osten.
+-103.5 35.4
+-100 36
+-97.1 37.2 Quivira, in Kansas~Quivira, in Kansas|1601|He visits a large town of the Wichita. The exact place is debated.|Er besucht eine große Stadt der Wichita. Der genaue Ort wird diskutiert.
+-100 36
+-106.08 36.05 San Juan de los Caballeros|1604-10|This time he goes west, to find the sea.|Diesmal zieht er nach Westen, um das Meer zu finden.
+-108.85 35.05
+-111 35.4
+-114.1 34.3
+-114.8 31.9 Gulf of California~Golf von Kalifornien|1605-01|He sees the sea at the mouth of the Colorado.|An der Mündung des Colorado sieht er das Meer.
+-114.1 34.3
+-111 35.4
+-108.35 35.04 El Morro|1605-04-16|His name is carved in the rock: paso por aquí, passed by here.|Sein Name steht im Fels: paso por aquí, hier vorbeigekommen.
+-106.08 36.05 San Juan de los Caballeros|1605|He has found no gold. Two years later he resigns.|Gold hat er nicht gefunden. Zwei Jahre später tritt er zurück.
+
+janszoon|1605|1605–1606|sea|Willem Janszoon|The first Europeans to see Australia|Die ersten Europäer vor Australien|https://www.sea.museum/en/learn/resource/navigators/willem-janszoon/where-did-they-go
+106.15 -5.95 Bantam|1605-11-28|The small Duyfken is to look for gold and trade in New Guinea.|Die kleine Duyfken soll in Neuguinea nach Gold und Handel suchen.
+112 -6.2
+119 -7.5
+129.9 -4.53 Banda Islands~Banda-Inseln|1605|The last Dutch post before the unknown.|Der letzte niederländische Posten vor dem Unbekannten.
+132.8 -5.7
+137.6 -8.2 South coast of New Guinea~Südküste Neuguineas|1606|He notes the entrance of Torres Strait as a shallow bay.|Den Eingang der Torres-Straße hält er für eine flache Bucht.
+139.5 -9.6
+141.6 -12.2 Pennefather River|1606-03|The crew goes ashore on Cape York without knowing that it is a new continent.|Die Mannschaft geht an der Kap-York-Halbinsel an Land, ohne zu wissen, dass es ein neuer Kontinent ist.
+141.35 -13.9 Cape Keerweer|1606|Fights with the Wik people cost lives on both sides. The name means turn round.|Kämpfe mit den Wik kosten auf beiden Seiten Leben. Der Name bedeutet Kehrt um.
+141.6 -12.2
+138.5 -8.7
+136.5 -5.2
+133 -4.8
+129.9 -4.53 Banda Islands~Banda-Inseln|1606-05|The chart of the voyage was found again in a Vienna library in the 20th century.|Die Karte der Reise wurde im 20. Jahrhundert in einer Wiener Bibliothek wiedergefunden.
+
+paez|1589|1589–1618|land|Pedro Páez|A Jesuit at the source of the Blue Nile|Ein Jesuit an der Quelle des Blauen Nils|https://turismo.olmedadelasfuentes.es/history-of-pedro-paez-jaramillo-complete
+73.8 15.45 Goa|1589-02|With Antonio de Montserrat he sails for Ethiopia in disguise.|Mit Antonio de Montserrat fährt er verkleidet nach Äthiopien ab.
+58.6 23.65
+54.1 16.95 Dhofar|1589|They are captured and sold to the Turks.|Sie werden gefangen und an die Türken verkauft.
+49 16.5
+44.2 15.35 Sanaa|1590|Seven years of prison follow. He is among the first Europeans to taste coffee.|Sieben Jahre Gefangenschaft folgen. Als einer der ersten Europäer trinkt er Kaffee.
+43.25 13.32
+45 12.3
+56 15.5
+73.8 15.45 Goa|1596|Freed for a ransom, he waits years for a second chance.|Gegen Lösegeld frei, wartet er Jahre auf eine zweite Gelegenheit.
+58 14.5
+43.2 12.5
+39.45 15.6 Massawa|1603|As an Armenian merchant he comes through the Turkish port.|Als armenischer Kaufmann kommt er durch den türkischen Hafen.
+39 14.17 Fremona, near Adwa~Fremona, bei Adua|1603-05|He runs the small mission and learns the languages.|Er leitet die kleine Mission und lernt die Sprachen.
+37.9 12.9
+37.35 12.25 Gorgora on Lake Tana~Gorgora am Tanasee|1604|He wins the trust of the emperors and builds a church and a palace.|Er gewinnt das Vertrauen der Kaiser und baut eine Kirche und einen Palast.
+36.85 11.6
+36.96 10.98 Source of the Blue Nile, Gish Abay~Quelle des Blauen Nils, Gisch Abbai|1618-04-21|He writes that he saw what Cyrus, Alexander and Caesar had wished for in vain. James Bruce came 152 years later.|Er schreibt, er habe gesehen, was Kyros, Alexander und Caesar vergeblich wünschten. James Bruce kam 152 Jahre später.
+
+munk|1619|1619–1620|sea|Jens Munk|The winter on the Churchill River|Der Winter am Churchill River|https://archive.org/details/danisharcticexp01unkngoog
+12.6 55.7 Copenhagen~Kopenhagen|1619-05-09|Two ships of the Danish king leave with 64 men to find the way to India.|Zwei Schiffe des dänischen Königs fahren mit 64 Mann ab, um den Weg nach Indien zu finden.
+10.6 57.9
+5.2 59.3 Karmsund|1619-05-30|He hires men for those who have died.|Er heuert Ersatz für die Gestorbenen an.
+-6.9 62.3
+-43.9 59.6 Cape Farewell~Kap Farvel|1619-06-30|Greenland comes in sight through fog and ice.|Zwischen Nebel und Eis kommt Grönland in Sicht.
+-62 62.5 Off Baffin Island~Vor der Baffininsel|1619-07-09|Icicles hang from the rigging.|Eiszapfen hängen in der Takelage.
+-69 62 Hudson Strait~Hudsonstraße|1619-07-17|The ships are locked in the ice for days.|Tagelang sind die Schiffe im Eis gefangen.
+-78 62.8
+-88 60.5
+-94.2 58.77 Churchill|1619-09|A storm forces them into the river mouth. They stay for the winter.|Ein Sturm zwingt sie in die Flussmündung. Sie bleiben über den Winter.
+-94.2 58.77 Churchill|1620-06-04|Scurvy has killed 61 men. Munk writes his farewell in the journal, then finds two others alive.|Skorbut hat 61 Männer getötet. Munk schreibt seinen Abschied ins Tagebuch, dann findet er zwei andere lebend.
+-88 60.5
+-78 62.8
+-66 60.9
+-43.9 59
+-6 61
+5 60.5 Coast of Norway~Küste Norwegens|1620-09-21|Three men have brought the small Lamprenen across the ocean.|Drei Männer haben die kleine Lamprenen über den Ozean gebracht.
+10.6 57.9
+12.6 55.7 Copenhagen~Kopenhagen|1620-12-25|The king plans a new voyage at once, but no one wants to go.|Der König plant sofort eine neue Fahrt, doch niemand will mit.
+
+pelsaert|1628|1628–1629|sea|Francisco Pelsaert|The wreck of the Batavia|Der Untergang der Batavia|https://adb.anu.edu.au/biography/pelsaert-francisco-2544
+4.7 53.1 Texel|1628-10|The new ship Batavia sails with more than 300 people on board.|Das neue Schiff Batavia fährt mit mehr als 300 Menschen an Bord ab.
+-13 38
+-25 10
+-28 -20
+18.4 -33.9
+50 -38
+95 -35
+113.75 -28.5 Houtman Abrolhos|1629-06-04|At night she runs onto a reef. Most people reach two small islands.|In der Nacht läuft sie auf ein Riff. Die meisten Menschen erreichen zwei kleine Inseln.
+113.4 -24
+112.9 -22.3
+106.5 -7.4
+105 -6.4
+106.8 -6.1 Batavia, today Jakarta~Batavia, heute Jakarta|1629-07-05|Pelsaert has fetched help in an open boat, almost 3,000 kilometres.|Pelsaert hat im offenen Boot Hilfe geholt, fast 3.000 Kilometer weit.
+105 -6.4
+110 -22
+113.75 -28.5 Houtman Abrolhos|1629-09-17|Meanwhile mutineers under Jeronimus Cornelisz have murdered about 125 people. Seven are hanged, two are left on the mainland.|Inzwischen haben Meuterer unter Jeronimus Cornelisz etwa 125 Menschen ermordet. Sieben werden gehängt, zwei auf dem Festland ausgesetzt.
+110 -22
+105 -6.4
+106.8 -6.1 Batavia, today Jakarta~Batavia, heute Jakarta|1629-12-05|Six more are sentenced to death. In the 1970s the wreck was raised.|Sechs weitere werden zum Tod verurteilt. In den 1970er Jahren wurde das Wrack gehoben.
+
+xuxiake|1636|1636–1640|land|Xu Xiake|The last great journey of a Chinese wanderer|Die letzte große Reise eines chinesischen Wanderers|https://sino-platonic.org/complete/spp355_Xu_Xiake.pdf
+120.28 31.9 Jiangyin|1636|At fifty he sets out for the far southwest, for no office and no trade.|Mit fünfzig bricht er in den fernen Südwesten auf, ohne Amt und ohne Handel.
+120.15 30.25
+118.9 28.95
+115.9 27.5
+113.5 27
+112.6 26.9 Xiang River, Hunan~Xiang-Fluss, Hunan|1637|Robbers attack the boat at night. He loses almost everything but walks on.|Räuber überfallen nachts das Boot. Er verliert fast alles und geht trotzdem weiter.
+110.3 25.27 Guilin|1637|In Guangxi he climbs into more than a hundred caves and explains how water made them.|In Guangxi steigt er in über hundert Höhlen und erklärt, wie das Wasser sie schuf.
+108.3 22.8
+107 24.7
+106.7 26.6 Guiyang|1638|He sees the great waterfall of Huangguoshu.|Er sieht den großen Wasserfall Huangguoshu.
+105 25.8
+102.7 25.04 Kunming|1638|He looks for the sources of the great rivers. The stops within a province are chosen as examples.|Er sucht die Quellen der großen Flüsse. Die Orte innerhalb der Provinzen sind als Beispiele gewählt.
+100.4 25.95 Mount Jizu~Berg Jizu|1639|He buries the bones of a friend, a monk who died on the way.|Er begräbt die Gebeine eines Freundes, eines Mönchs, der unterwegs starb.
+100.23 26.87 Lijiang|1639|The Naxi lord Mu Zeng asks him to correct his books.|Der Naxi-Fürst Mu Zeng bittet ihn, seine Bücher durchzusehen.
+99.2 25.1
+98.5 25.02 Tengchong|1639|He describes hot springs and volcanoes near the border of Burma.|Er beschreibt heiße Quellen und Vulkane nahe der Grenze zu Birma.
+100.4 25.95 Mount Jizu~Berg Jizu|1639|His feet fail him.|Seine Füße versagen.
+104.5 28.8
+106.55 29.56
+111.3 30.7
+114.3 30.6
+118.7 32.1
+120.28 31.9 Jiangyin|1640|He is brought home ill and dies the next year. His diaries are read to this day.|Man bringt ihn krank nach Hause, im Jahr darauf stirbt er. Seine Tagebücher werden bis heute gelesen.
+
+moskvitin|1639|1639–1641|river|Ivan Moskvitin|The first Russians on the Pacific|Die ersten Russen am Pazifik|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/moskvitin-ivan-yurievich
+129.7 62.03 Yakutsk~Jakutsk|1639|Twenty Cossacks follow a tale about a great sea in the east.|Zwanzig Kosaken folgen der Erzählung von einem großen Meer im Osten.
+129.6 63.4
+134.5 62
+134.7 60.4
+137 59.5
+139.5 60.2 Dzhugdzhur Mountains~Dschugdschur-Gebirge|1639|Evenk guides lead them over the mountains.|Ewenken führen sie über das Gebirge.
+143.2 59.42 Mouth of the Ulya~Mündung der Ulja|1639|They stand on the shore of the Pacific and build a hut for the winter.|Sie stehen am Ufer des Pazifiks und bauen eine Hütte für den Winter.
+143.2 59.3 Okhotsk coast~Ochotskische Küste|1640|In two boats they follow the shore north and south.|In zwei Booten folgen sie der Küste nach Norden und Süden.
+139 57
+137 54.2
+139.5 53.9 Toward the mouth of the Amur~Vor der Amurmündung|1640|They hear of bearded people who live there. How far they came is disputed.|Sie hören von bärtigen Menschen, die dort leben. Wie weit sie kamen, ist umstritten.
+138.5 55.6
+143.2 59.42
+139.5 60.2
+137 59.5
+134.7 60.4
+134.5 62
+129.7 62.03 Yakutsk~Jakutsk|1641|His report leads to the first Russian port on the Pacific.|Sein Bericht führt zum ersten russischen Hafen am Pazifik.
+
+vries|1643|1643|sea|Maarten Gerritsz Vries|North of Japan for gold and silver|Nördlich von Japan nach Gold und Silber|https://www.gutenberg.org/ebooks/39146
+106.8 -6.1 Batavia, today Jakarta~Batavia, heute Jakarta|1643-02-03|The ships Castricum and Breskens look for rich islands and a way to Tartary.|Die Schiffe Castricum und Breskens suchen reiche Inseln und einen Weg in die Tatarei.
+117 -5
+125 0
+127.3 0.8 Ternate|1643-04-04|The last supplies come on board.|Die letzten Vorräte kommen an Bord.
+128.3 16.8
+139 30
+139.9 33.1 Hachijojima|1643-05-20|A storm parts the ships near this island. It is called Unlucky Island on their charts.|Vor dieser Insel trennt ein Sturm die Schiffe. Auf ihren Karten heißt sie Unglücksinsel.
+141.6 37.4
+143.3 41.3 East of Hokkaido~Östlich von Hokkaido|1643-06-07|The Dutch see snow on the mountains in June.|Im Juni sehen die Niederländer Schnee auf den Bergen.
+147.5 43.5
+148.9 45.4 Strait between Iturup and Urup~Straße zwischen Iturup und Urup|1643-06|He claims Urup for the company. He takes it for America.|Er nimmt Urup für die Kompanie in Besitz und hält es für Amerika.
+146 46
+143.8 46.3 Aniva Bay, Sakhalin~Aniwa-Bucht, Sachalin|1643-07|The Ainu come on board. He thinks the island is part of Hokkaido.|Die Ainu kommen an Bord. Er hält die Insel für einen Teil Hokkaidos.
+144.7 48.65 Cape Patience~Kap der Geduld|1643-07|Fog and wind stop him. On 3 August he turns round.|Nebel und Wind halten ihn auf. Am 3. August kehrt er um.
+148.9 45.4
+147 43
+144.85 43 Akkeshi|1643-08-16|Two weeks of rest among the Ainu.|Zwei Wochen Ruhe bei den Ainu.
+150 38
+160 37.5 East of Japan~Östlich von Japan|1643-10|The gold islands do not exist.|Die Goldinseln gibt es nicht.
+139 32.5
+131 30.5
+120.1 23 Tayouan, Taiwan|1643-11-18|He meets the Breskens again. Ten of her men had been arrested in Japan.|Er trifft die Breskens wieder. Zehn ihrer Männer waren in Japan verhaftet worden.
+
+raposo|1647|1647–1651|river|António Raposo Tavares|From São Paulo to the Amazon|Von São Paulo zum Amazonas|https://eve.fcsh.unl.pt/en/people/antonio-raposo-tavares
+-46.63 -23.55 São Paulo|1647|He had raided Jesuit missions for slaves. Now he looks for metals and a way north.|Er hatte Jesuitenmissionen nach Sklaven überfallen. Nun sucht er Metalle und einen Weg nach Norden.
+-48.5 -22.7
+-51.5 -20.8
+-54 -20
+-57.5 -20.5 Paraguay River~Fluss Paraguay|1648|They destroy the missions of Itatim.|Sie zerstören die Missionen von Itatim.
+-60.5 -18.3
+-63.2 -17.8
+-64.5 -17 Foot of the Andes~Fuß der Anden|1649|Cold and hunger kill many. They turn north on rafts and canoes.|Kälte und Hunger töten viele. Auf Flößen und in Kanus geht es nach Norden.
+-64 -16.5
+-64.9 -14.8
+-65.35 -10.8
+-63.9 -8.76
+-59.2 -3.4 Mouth of the Madeira~Mündung des Madeira|1650|From here the great river carries them east.|Von hier trägt sie der große Strom nach Osten.
+-54.7 -2.4
+-51.65 -1.4 Gurupá|1651-02|The soldiers of the fort hardly recognise them. It was one of the longest journeys across South America.|Die Soldaten des Forts erkennen sie kaum wieder. Es war eine der längsten Reisen durch Südamerika.
+
+atlasov|1696|1696–1700|land|Vladimir Atlasov · Luka Morozko|The conquest of Kamchatka|Die Eroberung Kamtschatkas|https://en.topwar.ru/40645-sysknoe-delo-kazaka-vladimira-atlasova.html
+170.4 64.7 Anadyrsk|1696-12-14|60 Cossacks and 60 Yukaghirs leave the fort on reindeer sledges.|60 Kosaken und 60 Jukagiren verlassen das Fort mit Rentierschlitten.
+167.5 62.6
+163.5 61
+160 58.5
+158.6 57.9 Tigil|1697|Morozko takes the east coast, Atlasov the west. Koryaks attack and wound him.|Morozko nimmt die Ostküste, Atlasov die Westküste. Korjaken greifen an und verwunden ihn.
+158.8 56.8
+159.9 56.1 Kamchatka River~Fluss Kamtschatka|1697-07-18|He puts up a cross with his name.|Er stellt ein Kreuz mit seinem Namen auf.
+157 55.6 Icha~Itscha|1698|Here he meets Denbei, a castaway from Osaka, the first Japanese known in Russia.|Hier trifft er Denbei, einen Schiffbrüchigen aus Osaka, den ersten bekannten Japaner in Russland.
+156 53
+156.6 51.5 Near Cape Lopatka~Nahe Kap Lopatka|1698|He sees islands beyond the cape, the Kurils.|Hinter dem Kap sieht er Inseln, die Kurilen.
+156 53
+157 55.6
+160 58.5
+163.5 61
+170.4 64.7 Anadyrsk|1699-07|He returns with 19 people. The people of Kamchatka now have to pay tribute in furs.|Er kehrt mit 19 Menschen zurück. Die Bewohner Kamtschatkas müssen nun Abgaben in Pelzen zahlen.
+158 66.5
+145 65
+129.7 62.03 Yakutsk~Jakutsk|1700|He goes on to Moscow, where Peter the Great hears the castaway Denbei himself.|Er reist weiter nach Moskau, wo Peter der Große den Schiffbrüchigen Denbei selbst anhört.
+
+bering-1728|1725|1725–1730|land|Vitus Bering · Alexei Chirikov · Martin Spangberg|Bering’s first voyage into the strait|Berings erste Fahrt in die Meerenge|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/vitus-bering
+30.3 59.94 St Petersburg~Sankt Petersburg|1725-02-05|A last order of Peter the Great: find out if Asia and America are joined.|Ein letzter Befehl Peters des Großen: herausfinden, ob Asien und Amerika verbunden sind.
+38.9 59.2
+49.7 58.6
+60 57.9
+68.25 58.2 Tobolsk|1725-03|Soldiers and craftsmen join the party.|Soldaten und Handwerker kommen dazu.
+69 61
+76.6 60.95
+84 58.5
+92.2 58.45
+100 58
+105.8 56.7
+107.7 56
+113 59.8
+129.7 62.03 Yakutsk~Jakutsk|1726-06|The last larger town before the mountains.|Die letzte größere Stadt vor dem Gebirge.
+135.5 62.3
+140 61.8
+143.2 59.37 Okhotsk~Ochotsk|1726-09-30|Hundreds of pack horses carry the ship’s iron and ropes. Many men and animals die.|Hunderte Packpferde tragen Eisen und Taue für das Schiff. Viele Menschen und Tiere sterben.
+156.25 52.83 Bolsheretsk~Bolscherezk|1727-09|The loads cross Kamchatka on dog sledges.|Auf Hundeschlitten geht die Last quer durch Kamtschatka.
+158.5 54.7
+161.5 56.3 Kamchatka River~Fluss Kamtschatka|1728|Here the Saint Gabriel is built.|Hier wird die Sankt Gabriel gebaut.
+163.2 56.2
+164.5 57
+170.5 60
+178 62.4
+180 63.7
+-178 64.3
+-173 64.2
+-172 63.5 St Lawrence Island~Sankt-Lorenz-Insel|1728-08-10|He names it after the saint of the day.|Er benennt sie nach dem Heiligen des Tages.
+-169.8 65.8
+-168.5 67.3 67 degrees north~67 Grad Nord|1728-08-15|He is through the strait but sees no America in the fog, and turns back.|Er ist durch die Meerenge gefahren, sieht im Nebel aber kein Amerika und kehrt um.
+-169.8 65.8
+-173 64
+180 62
+170.5 59.5
+164.5 57
+163.4 56.2
+161.5 56.3 Kamchatka River~Fluss Kamtschatka|1728-09|They spend one more winter here.|Sie bleiben noch einen Winter.
+163.2 56.2
+164 54.5
+158 50.6
+150 55
+143.2 59.37 Okhotsk~Ochotsk|1729-07|The way home leads round the south of Kamchatka.|Der Heimweg führt um den Süden Kamtschatkas.
+129.7 62.03
+113 59.8
+105.8 56.7
+92.2 58.45
+68.25 58.2
+49.7 58.6
+30.3 59.94 St Petersburg~Sankt Petersburg|1730-03|The Admiralty doubts his proof. He is sent out again and reaches Alaska in 1741.|Die Admiralität zweifelt an seinem Beweis. Er wird erneut ausgesandt und erreicht 1741 Alaska.
+
+verendrye|1731|1731–1743|river|Pierre de La Vérendrye · Louis-Joseph de La Vérendrye|Canoes to the Western Sea|Mit Kanus zum Westmeer|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/explorations-pierre-gaultier-de-varennes-et-de-la-verendrye
+-73.55 45.5 Montreal|1731-06-08|With three sons, a cousin and fifty men he looks for a way to the Pacific.|Mit drei Söhnen, einem Vetter und fünfzig Männern sucht er einen Weg zum Pazifik.
+-75.7 45.4
+-78.7 46.3
+-80.7 45.95
+-84.73 45.8 Michilimackinac|1731|A short rest at the great trading post.|Eine kurze Rast am großen Handelsposten.
+-84.4 46.5
+-87 48
+-89.68 47.97 Grand Portage|1731-08-26|The men refuse to go on. Part of the group winters here.|Die Männer weigern sich weiterzugehen. Ein Teil der Gruppe überwintert hier.
+-91.5 48.2
+-93.4 48.6 Rainy Lake|1732|His cousin has built the first fort.|Sein Vetter hat das erste Fort gebaut.
+-95.1 49.35 Fort Saint-Charles|1732|In 1736 his eldest son and 20 men are killed near here by Sioux.|1736 töten Sioux in der Nähe seinen ältesten Sohn und 20 Männer.
+-96.3 50.6
+-97.13 49.89 The Forks, today Winnipeg~The Forks, heute Winnipeg|1738-09-24|Here the Red River and the Assiniboine meet.|Hier treffen Red River und Assiniboine zusammen.
+-98.3 49.97 Fort La Reine|1738-10-03|He builds the fort as a base for the way west.|Er baut das Fort als Stützpunkt für den Weg nach Westen.
+-100 49
+-101.3 47.4 Mandan villages~Dörfer der Mandan|1738-11-30|The Mandan live in large earth houses. The sea is still far away.|Die Mandan wohnen in großen Erdhäusern. Das Meer ist noch weit entfernt.
+-98.3 49.97 Fort La Reine|1739-02-10|Ill and cold he comes back across the winter plains.|Krank und durchgefroren kommt er über die Winterebene zurück.
+-101.3 47.4 Mandan villages~Dörfer der Mandan|1742-05-19|Now two sons, Louis-Joseph and François, go on alone.|Nun ziehen zwei Söhne, Louis-Joseph und François, allein weiter.
+-104.5 45.5
+-107 44.5 In sight of high mountains~In Sicht hoher Berge|1743-01-12|They see mountains, perhaps the Bighorns, and must turn back.|Sie sehen Berge, vielleicht die Bighorn Mountains, und müssen umkehren.
+-103 44
+-100.37 44.35 Missouri near Pierre~Missouri bei Pierre|1743-03-30|They bury a lead plate. Schoolchildren found it in 1913.|Sie vergraben eine Bleiplatte. Schulkinder fanden sie 1913.
+-101.3 47.4
+-98.3 49.97 Fort La Reine|1743-07-02|The Western Sea was not found, but the prairies are on the map.|Das Westmeer ist nicht gefunden, aber die Prärie steht auf der Karte.
+
+chelyuskin|1741|1741–1742|polar|Semyon Chelyuskin|By sledge to the northern tip of Asia|Mit dem Schlitten zur Nordspitze Asiens|https://mmflota.ru/index.php/news/280-let-tomu-nazad-semen-chelyuskin-dostig-severnoj-okonechnosti-evrazii-i-rossii
+87.96 65.8 Turukhansk~Turuchansk|1741-12-05|He leaves with three men and dog sledges in the polar night.|Er bricht in der Polarnacht mit drei Männern und Hundeschlitten auf.
+90 69.4
+97 71
+106 72
+110.8 72.9 Popigay winter house~Winterlager Popigai|1742-02-15|He rests the dogs and waits for the light.|Er lässt die Hunde ruhen und wartet auf das Licht.
+107 73.4
+113 74.5
+113.4 76.1
+110.5 77
+104.3 77.72 Cape Chelyuskin~Kap Tscheljuskin|1742-05-20|A stony, low cape. He sets up a wooden post at the northern end of the continent. By the old calendar it is 9 May.|Ein niedriges Kap aus Stein. Am Nordende des Kontinents stellt er einen Pfahl auf. Nach dem alten Kalender ist es der 9. Mai.
+101 76.6
+99 76.1
+94 75.3
+86 73.7
+86.2 69.4
+87.96 65.8 Turukhansk~Turuchansk|1742-07|For a hundred years few people believed him. Then the cape was named after him.|Hundert Jahre lang glaubten ihm nur wenige. Dann wurde das Kap nach ihm benannt.
+
+wallis|1766|1766–1768|sea|Samuel Wallis · Tobias Furneaux|The Dolphin at Tahiti|Die Dolphin vor Tahiti|https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/encountering-tahiti-samuel-wallis-and-voyage-dolphin
+-4.15 50.35 Plymouth|1766-08-22|The Dolphin leaves with the Swallow of Philip Carteret.|Die Dolphin fährt mit der Swallow von Philip Carteret ab.
+-16.9 32.6
+-23.5 15
+-32 -15
+-64 -47
+-68.3 -52.45 Strait of Magellan~Magellanstraße|1766-12-17|Gales hold the ships for months.|Stürme halten die Schiffe monatelang fest.
+-70.9 -53.6
+-75 -52.6 Pacific~Pazifik|1767-04-11|After four months in the strait the ships lose each other.|Nach vier Monaten in der Meerenge verlieren sich die Schiffe.
+-95 -35
+-120 -22
+-137 -19.3
+-149.5 -17.5 Matavai Bay, Tahiti~Matavai-Bucht, Tahiti|1767-06-19|The first meeting ends in cannon fire. Later Purea, a powerful chief, cares for the sick captain.|Die erste Begegnung endet mit Kanonenfeuer. Später pflegt Purea, eine mächtige Häuptlingsfrau, den kranken Kapitän.
+-151 -16.4
+-171 -12.6
+-176.2 -13.3 Wallis|1767-08|The island still bears his name.|Die Insel trägt bis heute seinen Namen.
+180 -10
+160 5
+145.6 15 Tinian|1767-09|The sick recover on shore.|Die Kranken erholen sich an Land.
+130 19
+120.5 20.5
+110 8
+105 -6.4
+106.8 -6.1 Batavia, today Jakarta~Batavia, heute Jakarta|1767-11-30|He leaves quickly because of the fevers of the port.|Wegen der Fieber im Hafen fährt er bald weiter.
+105 -6.4
+18.4 -33.9
+-5.7 -15.95
+-26 20
+-27 38
+-4.15 50.35 England|1768-05-20|His report sends Cook to Tahiti to watch the transit of Venus.|Sein Bericht führt Cook nach Tahiti, um dort den Durchgang der Venus zu beobachten.
+
+pike|1806|1806–1807|land|Zebulon Pike|To the Rocky Mountains and into Spanish hands|In die Rocky Mountains und in spanische Hände|https://www.gutenberg.org/ebooks/43775
+-90.2 38.8 Fort Belle Fontaine|1806-07-15|With two boats and 23 men he leaves the camp near St. Louis.|Mit zwei Booten und 23 Männern verlässt er das Lager bei St. Louis.
+-92 38.5
+-94.3 38
+-98 40 Pawnee village on the Republican River~Dorf der Pawnee am Republican River|1806-09-25|Spanish cavalry has been here before him.|Spanische Reiter waren vor ihm hier.
+-98.8 38.37
+-102 38.05
+-104.6 38.26 Pueblo|1806-11-23|They build a breastwork of logs.|Sie bauen eine Schanze aus Baumstämmen.
+-105.04 38.84 Pikes Peak|1806-11-27|In snow and summer clothes he gives up the climb of a lower peak nearby.|Im Schnee und in Sommerkleidung gibt er die Besteigung eines niedrigeren Gipfels daneben auf.
+-105.24 38.44
+-106 38.8
+-105.5 37.7
+-105.8 37.3 Fort on the Conejos~Fort am Conejos|1807-02|He builds a small fort on Spanish land, by mistake, as he says. Soldiers bring him to Santa Fe.|Er baut ein kleines Fort auf spanischem Boden, aus Versehen, wie er sagt. Soldaten bringen ihn nach Santa Fe.
+-105.94 35.69 Santa Fe|1807-03-03|The governor questions him politely.|Der Gouverneur verhört ihn höflich.
+-106.65 35.1
+-106.5 31.75
+-106.08 28.64 Chihuahua|1807-04-02|His papers are taken. He keeps some notes hidden in gun barrels.|Man nimmt ihm die Papiere ab. Einige Notizen versteckt er in Gewehrläufen.
+-103.5 26.5
+-100.5 28.5
+-98.5 29.42
+-93.09 31.76 Natchitoches|1807-07-01|On American ground again.|Wieder auf amerikanischem Boden.
+
+fraser|1808|1808|river|Simon Fraser · John Stuart|Down the river that is not the Columbia|Den Fluss hinab, der nicht der Columbia ist|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/simon-fraser
+-122.75 53.92 Fort George|1808-05-28|24 men in four canoes. They think that the river is the Columbia.|24 Männer in vier Kanus. Sie halten den Fluss für den Columbia.
+-122.5 52.98
+-122.3 52
+-121.95 50.7 Near Lillooet~Bei Lillooet|1808-06-15|The canoes stay behind.|Die Kanus bleiben zurück.
+-121.58 50.23 Camchin, today Lytton~Camchin, heute Lytton|1808-06-19|1,200 people have gathered. Fraser shakes hands with all of them.|1.200 Menschen sind versammelt. Fraser gibt allen die Hand.
+-121.45 49.78 Hell’s Gate|1808-06-26|No human being should dare to pass here, he writes. They climb on ladders of the local people.|Hier sollte sich kein Mensch hindurchwagen, schreibt er. Sie klettern über Leitern der Einheimischen.
+-121.44 49.38
+-122.5 49.18
+-123.2 49.22 Musqueam|1808-07-02|He is almost at the sea and measures 49 degrees north. So it is not the Columbia. Armed men make him turn back.|Er ist fast am Meer und misst 49 Grad Nord. Es ist also nicht der Columbia. Bewaffnete zwingen ihn zur Umkehr.
+-122.5 49.18
+-121.44 49.38
+-121.58 50.23
+-122.3 52
+-122.75 53.92 Fort George|1808-08-06|They reach home in 35 days, with all men alive.|Nach 35 Tagen sind sie zurück, alle Männer leben.
+
+mamiya|1808|1808–1809|sea|Mamiya Rinzō · Matsuda Denjūrō|Sakhalin is an island|Sachalin ist eine Insel|https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C7CEE48F209D9AD1526CCA430F5432DC/S1557466013026090a.pdf/mamiya_rinzo_and_the_japanese_exploration_of_sakhalin_island_cartography_and_empire.pdf
+141.94 45.52 Soya, Hokkaido|1808-05-08|The shogunate wants to know the land in the north. By the Japanese calendar it is the 13th day of the 4th month.|Das Shogunat will das Land im Norden kennen. Nach japanischem Kalender ist es der 13. Tag des 4. Monats.
+142 45.95 Shiranushi, Sakhalin~Shiranushi, Sachalin|1808-05-08|Two men set out from here in two directions.|Von hier brechen zwei Männer in zwei Richtungen auf.
+142.8 46.6
+143.1 49.2 Taraika Bay~Taraika-Bucht|1808|Mamiya takes the east coast in an Ainu boat, Matsuda the west.|Mamiya fährt mit einem Boot der Ainu die Ostküste entlang, Matsuda die Westküste.
+142.95 47.9
+142.05 47.95 Kushunnai|1808|He crosses the island at its narrowest part.|Er überquert die Insel an ihrer schmalsten Stelle.
+141.9 50
+141.85 51.9 Cape Rakka~Kap Rakka|1808|The channel grows narrow, the water shallow.|Der Meeresarm wird eng, das Wasser flach.
+141.9 48
+141.94 45.52 Soya, Hokkaido|1808|The officials want to know more.|Die Beamten wollen mehr wissen.
+142 45.95
+141.9 48 Tonnai|1808|He goes back alone and spends the winter.|Er geht allein zurück und bleibt über den Winter.
+141.8 52.2 Noteto|1809|He lives with the Nivkh for months.|Monatelang lebt er bei den Niwchen.
+141.7 53.3 Nanio|1809-06|He sees the current run north into open sea. There is no land bridge to Asia.|Er sieht die Strömung nach Norden ins offene Meer laufen. Es gibt keine Landbrücke nach Asien.
+141.8 52.2
+140.9 51.7
+140.4 51.6
+139.3 51.5 Deren on the Amur~Deren am Amur|1809-08|With Nivkh friends he visits a Qing trading post, though leaving Japan is punished by death.|Mit befreundeten Niwchen besucht er einen Handelsposten der Qing, obwohl auf das Verlassen Japans der Tod steht.
+140.2 52.4
+140.7 53.1
+141.8 52.2
+141.9 48
+141.94 45.52 Soya, Hokkaido|1809|The strait bears his name in Japan.|In Japan trägt die Meerenge seinen Namen.
+
+laing|1825|1825–1826|land|Alexander Gordon Laing|The first European in Timbuktu by the desert road|Als erster Europäer durch die Wüste nach Timbuktu|https://www.undiscoveredscotland.co.uk/usbiography/l/alexandergordonlaing.html
+13.19 32.89 Tripoli~Tripolis|1825-07-16|Two days after his wedding with the consul’s daughter he leaves with a caravan.|Zwei Tage nach der Hochzeit mit der Tochter des Konsuls bricht er mit einer Karawane auf.
+14 31
+12 29.5
+9.5 30.13 Ghadames|1825-10|He rests in the oasis with the merchants.|In der Oase rastet er bei den Kaufleuten.
+6.5 28.5
+2.47 27.19 In Salah|1825-12|The people are surprised by the first Christian they see.|Die Menschen staunen über den ersten Christen, den sie sehen.
+0.5 24
+0 21.5 Tanezrouft|1826-02|Tuareg attack the camp at night. He survives with 24 wounds and rides on, tied to his camel.|Tuareg überfallen nachts das Lager. Er überlebt mit 24 Wunden und reitet weiter, auf sein Kamel gebunden.
+-1 19.2
+-3 16.77 Timbuktu|1826-08-18|He stays five weeks and writes one letter. The sources give 13 or 18 August.|Er bleibt fünf Wochen und schreibt einen Brief. Die Quellen nennen den 13. oder 18. August.
+-3.3 18 North of Timbuktu~Nördlich von Timbuktu|1826-09-26|His guide has him killed. His papers were never found.|Sein Führer lässt ihn töten. Seine Papiere wurden nie gefunden.
+
+jedsmith|1826|1826–1827|land|Jedediah Smith|Across the desert to California and back|Durch die Wüste nach Kalifornien und zurück|https://sandiegohistory.org/journal/1978/october/br-smith/
+-111.85 41.75 Cache Valley|1826-08-07|18 trappers look for beaver in the unknown southwest.|18 Trapper suchen im unbekannten Südwesten nach Bibern.
+-111.8 40.2
+-112.8 38.6
+-113.6 37.1
+-114.4 36.1
+-114.6 34.9 Mohave villages~Dörfer der Mohave|1826-10|The Mohave feed them and give them guides.|Die Mohave geben ihnen zu essen und zwei Führer.
+-116.2 35
+-117.4 34.3
+-118.1 34.1 San Gabriel|1826-11-27|The first Americans to reach California by land. The governor is not pleased.|Die ersten Amerikaner, die Kalifornien über Land erreichen. Der Gouverneur ist nicht erfreut.
+-117.16 32.75 San Diego|1826-12|He has to explain himself to the governor.|Er muss sich vor dem Gouverneur rechtfertigen.
+-118.1 34.1
+-119 35.3
+-120 36.8
+-120.85 37.77 Stanislaus River|1827-05|A first try to cross the Sierra fails in the snow. Most men stay here.|Ein erster Versuch über die Sierra scheitert im Schnee. Die meisten Männer bleiben hier.
+-119.8 38.54 Sierra Nevada, Ebbetts Pass|1827-05|With two men he makes the first crossing of the range known from writing.|Mit zwei Männern gelingt ihm die erste schriftlich bekannte Überquerung des Gebirges.
+-118.72 38.7 Walker Lake|1827-06-01|Ahead lies the great salt desert.|Vor ihm liegt die große Salzwüste.
+-116.5 38.8
+-114.2 39.1
+-112.7 40.5 Great Salt Lake~Großer Salzsee|1827-06|After days without water one man is left behind under a tree and saved at the last moment.|Nach Tagen ohne Wasser bleibt ein Mann unter einem Baum zurück und wird im letzten Augenblick gerettet.
+-111.35 41.95 Bear Lake|1827-07-03|His friends had given him up. A small cannon fires a salute.|Seine Freunde hatten ihn aufgegeben. Eine kleine Kanone schießt Salut.
+
+manjiro|1841|1841–1851|sea|Nakahama Manjirō · William Whitfield|A castaway discovers America|Ein Schiffbrüchiger entdeckt Amerika|https://www.asianstudies.org/publications/eaa/archives/the-saga-of-manjiro/
+133.45 33.45 Usa, Tosa|1841-01|The boy of 14 goes out with four fishermen. A storm carries them away.|Der Junge von 14 Jahren fährt mit vier Fischern hinaus. Ein Sturm treibt sie fort.
+140.3 30.48 Torishima|1841-06-27|After five months on the bare island the whaler John Howland rescues them.|Nach fünf Monaten auf der kahlen Insel rettet sie der Walfänger John Howland.
+165 33
+180 25
+-157.87 21.3 Honolulu|1841-11-20|The others stay. Manjirō sails on with Captain Whitfield.|Die anderen bleiben. Manjirō fährt mit Kapitän Whitfield weiter.
+180 15
+144.7 13.4 Guam|1842-03|The ship hunts whales across the Pacific.|Das Schiff jagt Wale quer über den Pazifik.
+160 -2
+172 -22
+172 -32
+180 -45
+-120 -55
+-68 -57
+-45 -35
+-32 0
+-60 34
+-70.9 41.6 New Bedford|1843-05-07|He goes to school in Fairhaven and learns navigation.|Er geht in Fairhaven zur Schule und lernt Navigation.
+-70.9 41.6 New Bedford|1846-05-16|As John Mung he sails round the world on the whaler Franklin.|Als John Mung fährt er mit dem Walfänger Franklin um die Welt.
+-28 0
+15 -37
+75 -36
+115 -11
+125 0
+144.7 13.4 Guam|1847-03|He writes to Captain Whitfield about his mother and Japan.|Er schreibt Kapitän Whitfield über seine Mutter und Japan.
+127.8 26 Ryukyu Islands~Ryukyu-Inseln|1847-05|He speaks to islanders but is not allowed to stay.|Er spricht mit Inselbewohnern, darf aber nicht bleiben.
+121 14.4 Manila|1847|The captain has lost his mind. The crew makes Manjirō harpooner.|Der Kapitän hat den Verstand verloren. Die Mannschaft macht Manjirō zum Harpunier.
+119.9 17
+120.5 19.5
+150 25
+180 25
+-157.87 21.3 Honolulu|1848-10|He finds his friends from the fishing boat.|Er findet seine Freunde vom Fischerboot wieder.
+-150 -30
+-72 -57
+-45 -35
+-32 0
+-60 34
+-70.9 41.6 New Bedford|1849-09-23|He hears of gold in California.|Er hört vom Gold in Kalifornien.
+-32 0
+-45 -35
+-72 -57
+-85 -30
+-125 25
+-122.45 37.78 San Francisco|1850-05|In the gold fields he earns the money for his way home.|Auf den Goldfeldern verdient er das Geld für die Heimreise.
+-157.87 21.3 Honolulu|1850-12-17|With two of his friends he sails for home.|Mit zwei seiner Freunde fährt er in die Heimat.
+180 24
+150 24
+127.7 26.08 Okinawa|1851-02-02|He lands in his own whaleboat. After long questioning he may see his mother again, and later he interprets for the shogunate.|Er landet mit seinem eigenen Walboot. Nach langen Verhören darf er seine Mutter wiedersehen, später dolmetscht er für das Shogunat.
+
+huc|1844|1844–1846|land|Évariste Huc · Joseph Gabet · Samdadchiemba|Two priests in lama robes go to Lhasa|Zwei Priester im Lamagewand nach Lhasa|https://www.gutenberg.org/ebooks/33269
+118.2 42.3 Valley of Black Waters~Tal der Schwarzen Wasser|1844-08|The French missionaries dress as lamas. With them goes the young Mongour Samdadchiemba.|Die französischen Missionare kleiden sich als Lamas. Mit ihnen geht der junge Monguor Samdadchiemba.
+116.47 42.18 Dolon Nor|1844-10-01|The town casts bells and statues for all Mongolia.|Die Stadt gießt Glocken und Statuen für die ganze Mongolei.
+111.65 40.82 Hohhot|1844-10|They stay with lamas and learn their customs.|Sie wohnen bei Lamas und lernen ihre Bräuche.
+109.8 40.3
+107.5 39
+106.2 38.45
+103.7 37.3
+101.57 36.49 Kumbum|1845|They learn Tibetan for months in the great monastery.|Monatelang lernen sie im großen Kloster Tibetisch.
+100.2 37 Lake Kokonor~See Kokonor|1845-11-15|They join a caravan of two thousand people.|Sie schließen sich einer Karawane von zweitausend Menschen an.
+96.5 36.3
+94.5 34.5
+93 33.2 Tanggula|1845-12|Frost kills men and animals. Gabet nearly dies.|Der Frost tötet Menschen und Tiere. Gabet stirbt beinahe.
+92 31.5
+91.12 29.65 Lhasa|1846-01-29|The regent is friendly, but the Chinese envoy Qishan sends them away after six weeks.|Der Regent ist freundlich, doch der chinesische Gesandte Qishan weist sie nach sechs Wochen aus.
+93.2 29.9
+97.17 31.14 Chamdo|1846|A Chinese escort leads them over the passes.|Eine chinesische Begleitung führt sie über die Pässe.
+99.1 30
+101.96 30.05
+104.07 30.66 Chengdu|1846|The viceroy questions them and lets them travel in comfort.|Der Vizekönig verhört sie und lässt sie bequem weiterreisen.
+106.55 29.56
+111.3 30.7
+114.3 30.6
+116 29.7
+115.9 28.7
+114.9 25.8
+113.3 24.8
+113.26 23.13
+113.55 22.2 Macao~Macau|1846-10|Huc’s book on the journey becomes a great success.|Hucs Buch über die Reise wird ein großer Erfolg.
+
+mcclintock|1857|1857–1859|sea|Leopold McClintock · William Hobson|The Fox finds out what happened to Franklin|Die Fox klärt Franklins Schicksal|https://archive.org/details/voyageoffoxinarc00mcli
+-2.08 57.15 Aberdeen|1857-07-01|Lady Franklin has paid for the small steam yacht herself.|Lady Franklin hat die kleine Dampfjacht selbst bezahlt.
+-42 58.5
+-54 65
+-56.15 72.79 Upernavik|1857-08|The crew takes sledge dogs on board.|Die Mannschaft nimmt Schlittenhunde an Bord.
+-61.5 75.3 Melville Bay~Melvillebucht|1857-08|Ice locks the ship in. It drifts south for eight months.|Eis schließt das Schiff ein. Acht Monate treibt es nach Süden.
+-58 67
+-53.67 66.94 Sisimiut|1858-04|Free again, McClintock turns north once more.|Wieder frei, fährt McClintock erneut nach Norden.
+-58 73
+-67 75.8
+-79 74.2
+-91.8 74.65 Beechey Island~Beechey-Insel|1858-08-11|He puts up a tablet for Franklin and his men.|Er stellt eine Tafel für Franklin und seine Männer auf.
+-89.5 74.1
+-90.5 73
+-92.8 72
+-94.2 72.02 Port Kennedy, Bellot Strait~Port Kennedy, Bellotstraße|1858-09|Winter quarters.|Winterquartier.
+-96.3 71
+-96.8 70.1 Cape Victoria~Kap Victoria|1859-03|Inuit sell silver spoons and buttons from the lost ships.|Inuit verkaufen silberne Löffel und Knöpfe von den verlorenen Schiffen.
+-95.6 68.6
+-95.8 67.9 Montreal Island~Montreal-Insel|1859-05|They find only scraps of iron and copper.|Sie finden nur Reste von Eisen und Kupfer.
+-98.1 68.68 Cape Herschel~Kap Herschel|1859-05-25|Near here a skeleton in a steward’s uniform lies in the snow.|In der Nähe liegt ein Skelett in der Uniform eines Stewards im Schnee.
+-99.3 69.1 Boat at Erebus Bay~Boot an der Erebusbucht|1859-05-30|A boat on a sledge holds two dead men, books and chocolate.|In einem Boot auf einem Schlitten liegen zwei Tote, Bücher und Schokolade.
+-98.3 69.62 Point Victory|1859-06|In a cairn Hobson has found the only written record: Franklin died on 11 June 1847, and the crews left the ships in April 1848.|In einem Steinhaufen hat Hobson die einzige schriftliche Nachricht gefunden: Franklin starb am 11. Juni 1847, und die Mannschaften verließen im April 1848 die Schiffe.
+-96.5 70.5
+-94.2 72.02 Port Kennedy, Bellot Strait~Port Kennedy, Bellotstraße|1859-06-19|Hobson has come back so ill that he could hardly stand.|Hobson ist so krank zurückgekommen, dass er kaum stehen konnte.
+-92.8 72
+-90.5 73
+-79 74.2
+-64 72
+-56 65
+-43 58.5
+-8 49
+-1.1 50.79 Portsmouth|1859-09-21|Two days later all England reads the news.|Zwei Tage später liest ganz England die Nachricht.
+
+mouhot|1858|1858–1861|land|Henri Mouhot|Siam, Angkor and Luang Prabang|Siam, Angkor und Luang Prabang|https://www.gutenberg.org/ebooks/46560
+0.1 51.5 London|1858-04-27|The naturalist travels with help from the learned societies of London.|Der Naturforscher reist mit Hilfe der Londoner gelehrten Gesellschaften.
+-10 47
+-22 5
+16 -37
+80 -30
+104.5 -6.3
+103.85 1.28
+102 9
+100.55 13.35
+100.5 13.75 Bangkok|1858-09|King Mongkut receives him.|König Mongkut empfängt ihn.
+100.57 14.35 Ayutthaya|1858-10|He sees the ruins of the old capital.|Er sieht die Ruinen der alten Hauptstadt.
+100.5 13.75
+100.55 13.35
+100.9 12.8
+102.05 12.5 Chanthaburi|1859-01-04|He collects insects, shells and birds.|Er sammelt Insekten, Muscheln und Vögel.
+103.4 10.7
+104.18 10.6 Kampot|1859|He meets the king of Cambodia on the coast.|An der Küste trifft er den König von Kambodscha.
+104.74 11.82
+104.92 11.57 Phnom Penh|1859-07|A lively market town on four arms of the river.|Eine lebhafte Marktstadt an vier Flussarmen.
+105.8 12
+106.8 11.9 Brelum, among the Stieng~Brelum, bei den Stieng|1859-08-16|He stays three months in the forest with the Stieng.|Drei Monate lebt er im Wald bei den Stieng.
+104.92 11.57
+104 12.9
+103.2 13.1 Battambang|1860-01|A missionary shows him the way to the ruins.|Ein Missionar zeigt ihm den Weg zu den Ruinen.
+103.8 13.3
+103.87 13.41 Angkor|1860-01|Three weeks of drawing and measuring. The temples were never lost, but his pictures make them famous in Europe.|Drei Wochen zeichnet und misst er. Die Tempel waren nie verloren, doch seine Bilder machen sie in Europa berühmt.
+103.2 13.1
+101.7 14.05
+100.5 13.75 Bangkok|1860-04-04|After fifteen months he sees the city again.|Nach fünfzehn Monaten sieht er die Stadt wieder.
+99.95 13.1
+100.5 13.75 Bangkok|1861-04-12|He sets out for Laos, against all advice.|Gegen jeden Rat bricht er nach Laos auf.
+101 14.7
+102.1 14.97 Korat|1861-04|He travels on with elephants.|Er reist mit Elefanten weiter.
+102 15.8
+101.73 17.49 Loei|1861-05-16|The rainy season begins.|Die Regenzeit beginnt.
+101.6 18.8
+102.14 19.89 Luang Prabang|1861-07-25|The king of Luang Prabang receives him with honour.|Der König von Luang Prabang empfängt ihn ehrenvoll.
+102.2 19.83 Nam Khan River~Fluss Nam Khan|1861-11-10|He dies of fever. His dog and two servants are with him, and they save his journals.|Er stirbt am Fieber. Sein Hund und zwei Diener sind bei ihm, sie retten seine Tagebücher.
+
+stanley-1871|1871|1871–1872|land|Henry Morton Stanley · Sidi Mubarak Bombay|Dr Livingstone, I presume?|Dr. Livingstone, nehme ich an?|https://www.gutenberg.org/ebooks/5157
+39.19 -6.16 Zanzibar~Sansibar|1871-01-06|The New York Herald pays for everything: find Livingstone.|Der New York Herald bezahlt alles: Livingstone soll gefunden werden.
+38.9 -6.44 Bagamoyo|1871-03-21|The last of five caravans leaves, almost 200 people in all.|Die letzte von fünf Karawanen bricht auf, zusammen fast 200 Menschen.
+37.66 -6.82
+36.49 -6.34 Mpwapwa|1871-05|Both horses are dead, and his companion Farquhar has to stay behind.|Beide Pferde sind tot, sein Begleiter Farquhar muss zurückbleiben.
+34.8 -6
+32.9 -5.05 Kwihara, near Tabora~Kwihara, bei Tabora|1871-06-23|War with Mirambo closes the road. Stanley waits for three months.|Der Krieg mit Mirambo versperrt den Weg. Drei Monate wartet Stanley.
+32.8 -6.2
+31.3 -6.1
+30.5 -5.1
+29.68 -4.92 Ujiji|1871-11-10|He finds the sick old man on the shore of Lake Tanganyika. The day is the one in his book, which is probably too late by two weeks.|Er findet den kranken alten Mann am Ufer des Tanganjikasees. Der Tag stammt aus seinem Buch und ist wohl zwei Wochen zu spät.
+29.25 -3.35 North end of the lake~Nordende des Sees|1871-11|Together they see that the river Rusizi flows into the lake. It cannot be the Nile.|Gemeinsam sehen sie, dass der Fluss Rusizi in den See mündet. Er kann nicht der Nil sein.
+29.68 -4.92
+30.5 -5.6
+32.9 -5.05 Kwihara, near Tabora~Kwihara, bei Tabora|1872-03-14|They part for ever. Livingstone goes on looking for the sources.|Sie trennen sich für immer. Livingstone sucht weiter nach den Quellen.
+36.49 -6.34
+38.9 -6.44 Bagamoyo|1872-05-06|He sends Livingstone fresh men and goods.|Er schickt Livingstone neue Männer und Waren.
+39.19 -6.16 Zanzibar~Sansibar|1872-05-07|He carries Livingstone’s journal and letters to London.|Er bringt Livingstones Tagebuch und Briefe nach London.
+
+giles|1875|1875–1876|land|Ernest Giles · William Tietkens · Saleh|Twice across Australia with camels|Zweimal mit Kamelen durch Australien|https://www.gutenberg.org/ebooks/4974
+138.41 -30.8 Beltana|1875-05-06|After two failed tries with horses he now has camels and the Afghan driver Saleh.|Nach zwei gescheiterten Versuchen mit Pferden hat er nun Kamele und den afghanischen Treiber Saleh.
+136 -31.3
+132.3 -30.9
+130.9 -30.4 Ooldea|1875-07-27|He leaves with 19 camels and food for eight months.|Er bricht mit 19 Kamelen und Vorräten für acht Monate auf.
+129 -30.3 Boundary Dam|1875-09-10|He leaves the last water behind and rides west.|Er lässt die letzte Wasserstelle hinter sich und reitet nach Westen.
+123.5 -30.45 Queen Victoria Spring|1875-09-25|Sixteen days and 500 kilometres without water, then a small lake between the dunes.|Sechzehn Tage und 500 Kilometer ohne Wasser, dann ein kleiner See zwischen den Dünen.
+119.6 -29.9 Ularring|1875-10-16|People of the desert attack the camp.|Bewohner der Wüste greifen das Lager an.
+117.98 -29.97 Mount Churchman|1875-10-27|He reaches the first farms of the west.|Er erreicht die ersten Farmen des Westens.
+115.86 -31.95 Perth|1875-11-18|The whole city welcomes him.|Die ganze Stadt empfängt ihn.
+115.86 -31.95 Perth|1876-01-13|He goes back by a road farther north.|Zurück nimmt er einen Weg weiter im Norden.
+114.8 -28.8
+117 -26
+118.3 -24.2
+121.5 -24
+125.5 -24.4 Gibson Desert~Gibsonwüste|1876-05|He named the desert after a companion who died there in 1874.|Er hat die Wüste nach einem Begleiter benannt, der 1874 dort starb.
+129 -25.6
+132.5 -26.3
+135.45 -28 Peake|1876-08-23|The second crossing is done. The land disappoints all hopes for pasture.|Die zweite Durchquerung ist geschafft. Das Land enttäuscht alle Hoffnungen auf Weiden.
+
+doughty|1876|1876–1878|land|Charles Montagu Doughty|Arabia Deserta|Arabia Deserta|https://archive.org/details/travelsinarabiad01char
+36.3 33.5 Damascus~Damaskus|1876-11-13|As Khalil he joins the pilgrims to Mecca, openly a Christian.|Als Khalil schließt er sich den Pilgern nach Mekka an, offen als Christ.
+36.1 32
+35.75 30.3 Ma’an|1876-11|The last town before the desert.|Die letzte Stadt vor der Wüste.
+36.57 28.38
+37.95 26.8 Hegra (Mada’in Salih)|1876-12|He copies the inscriptions on the Nabataean rock tombs.|Er kopiert die Inschriften an den Felsgräbern der Nabatäer.
+37.92 26.62
+39.5 27.5
+38.55 27.63 Tayma~Taima|1877|He wanders with the Bedouin through spring and summer.|Frühling und Sommer zieht er mit den Beduinen umher.
+41.7 27.52 Ha’il|1877-10-22|The emir Ibn Rashid lets him stay a month.|Emir Ibn Raschid lässt ihn einen Monat bleiben.
+39.3 25.7 Khaybar~Chaibar|1877-11-28|The Turkish commander holds him until March.|Der türkische Kommandant hält ihn bis März fest.
+41.7 27.52 Ha’il|1878-04-01|This time he is turned away.|Diesmal weist man ihn ab.
+43.97 26.33 Buraidah~Buraida|1878-04|He is robbed and driven out.|Man beraubt und vertreibt ihn.
+43.98 26.09 Unaizah~Unaiza|1878-04-29|He finds friends among the merchants.|Unter den Kaufleuten findet er Freunde.
+42.5 23.5
+40.42 21.27 Ta’if|1878-07|A dagger is drawn on him. The sharif of Mecca protects him.|Man zieht einen Dolch gegen ihn. Der Scherif von Mekka schützt ihn.
+39.19 21.49 Jeddah~Dschidda|1878-08|Without money and ill he reaches the coast. His book appears ten years later.|Ohne Geld und krank erreicht er die Küste. Sein Buch erscheint zehn Jahre später.
+
+younghusband|1887|1887|land|Francis Younghusband|From Peking over the Mustagh Pass|Von Peking über den Mustagh-Pass|https://archive.org/details/heartacontinent01youngoog
+116.4 39.9 Peking|1887-04-04|The 23-year-old officer is on leave and wants to go home by land.|Der 23-jährige Offizier hat Urlaub und will über Land heimkehren.
+114.9 40.8
+111.65 40.82 Hohhot|1887-04|He hires camels for the desert.|Er mietet Kamele für die Wüste.
+107 41.8
+101 42.7 Gobi|1887-06|He crosses the desert by night with eight camels.|Er durchquert die Wüste nachts mit acht Kamelen.
+96 43.2
+93.5 42.83 Hami|1887-07|From here he travels by cart below the Tian Shan.|Von hier reist er mit dem Karren am Tian Shan entlang.
+89.2 42.95
+86.15 41.75
+83 41.7
+80.3 41.2
+76 39.5
+77.25 38.42 Yarkand|1887-08-29|A letter asks him to try the unknown Mustagh Pass.|Ein Brief bittet ihn, den unbekannten Mustagh-Pass zu versuchen.
+77.4 37.9
+77 36.8
+76.6 36.2 Aghil Pass|1887-09|Beyond it he is one of the first Europeans to see K2 from the north.|Dahinter sieht er als einer der ersten Europäer den K2 von Norden.
+76.25 35.83 Mustagh Pass|1887-09|His guide Wali cuts steps into the ice with a pickaxe. Turbans and reins serve as a rope.|Sein Führer Wali schlägt mit einer Hacke Stufen ins Eis. Turbane und Zügel dienen als Seil.
+75.82 35.68
+75.55 35.3
+74.8 34.1 Srinagar|1887-10|He looks like a Turk and has to wash twice before his report.|Er sieht aus wie ein Türke und muss sich vor dem Bericht zweimal waschen.
+73.05 33.6 Rawalpindi|1887-11|Seven months after leaving Peking.|Sieben Monate nach dem Aufbruch in Peking.
+
+meyer|1889|1889|land|Hans Meyer · Ludwig Purtscheller · Yohani Kinyala Lauwo|First on the summit of Kilimanjaro|Zuerst auf dem Gipfel des Kilimandscharo|https://archive.org/details/acrosseastafrica00meye
+39.19 -6.16 Zanzibar~Sansibar|1889-09-03|Meyer hires porters for his third try.|Meyer wirbt Träger für seinen dritten Versuch an.
+39.67 -4.05 Mombasa|1889-09-04|The caravan leaves the coast on 6 September.|Am 6. September verlässt die Karawane die Küste.
+39.3 -3.9
+38.55 -3.4
+37.67 -3.4
+37.52 -3.27 Marangu|1889-09-25|The chief Mareale welcomes them. A local guide, perhaps the young Lauwo, goes with them.|Häuptling Mareale empfängt sie. Ein einheimischer Führer, vielleicht der junge Lauwo, geht mit.
+37.43 -3.13 Saddle camp~Lager im Sattel|1889-10-02|They camp at about 4,300 metres.|Sie lagern auf etwa 4.300 Metern.
+37.353 -3.076 Kilimanjaro, Kibo~Kilimandscharo, Kibo|1889-10-06|Three days earlier they stopped at the crater rim. Now they stand on the highest point of Africa.|Drei Tage zuvor kehrten sie am Kraterrand um. Nun stehen sie auf dem höchsten Punkt Afrikas.
+37.46 -3.09 Mawenzi|1889-10-13|The jagged second peak defeats them three times.|Am zerklüfteten zweiten Gipfel scheitern sie dreimal.
+37.52 -3.27
+37.67 -3.4
+38.55 -3.4
+39.67 -4.05
+39.19 -6.16 Zanzibar~Sansibar|1890-01-03|After four months the two climbers go home by ship.|Nach vier Monaten fahren die beiden Bergsteiger mit dem Schiff heim.
+
+marchand|1896|1896–1899|land|Jean-Baptiste Marchand|From the Atlantic to Fashoda|Vom Atlantik nach Faschoda|https://clio-cr.clionautes.org/fachoda-et-la-mission-marchand-1896-1899.html
+11.83 -4.65 Loango|1896-07|France wants a post on the Nile. The mission has 150 Senegalese riflemen and thousands of loads.|Frankreich will einen Posten am Nil. Die Mission hat 150 Senegalschützen und Tausende Lasten.
+13.5 -4.3
+15.28 -4.27 Brazzaville|1896-11-08|A revolt of the porters has cost months.|Ein Aufstand der Träger hat Monate gekostet.
+16.2 -1.5
+17.7 0
+18.58 4.36 Bangui|1897-04|Canoes with 2,200 paddlers carry the loads upriver.|Kanus mit 2.200 Paddlern bringen die Lasten flussaufwärts.
+21 4.3
+23 4.75 Ouango|1897|The steamer Faidherbe is taken apart. Thousands of forced porters drag it overland.|Der Dampfer Faidherbe wird zerlegt. Tausende gezwungene Träger schleppen ihn über Land.
+25.5 5.5
+27.45 5.6 Tambura|1897-07-24|They build a fort on the edge of the Nile basin.|Am Rand des Nilbeckens bauen sie ein Fort.
+28 7.7 Fort Desaix, today Wau~Fort Desaix, heute Wau|1898-01|They wait for high water.|Sie warten auf Hochwasser.
+29.3 8.8
+30.4 9.45 Bahr al-Ghazal|1898-06|Weeks in the swamp.|Wochen im Sumpf.
+31.65 9.55
+32.12 9.89 Fashoda~Faschoda|1898-07-10|They raise the French flag. In September Kitchener arrives with gunboats, and war seems near. Paris gives way.|Sie hissen die französische Flagge. Im September kommt Kitchener mit Kanonenbooten, ein Krieg scheint nahe. Paris gibt nach.
+31.6 9.3
+33.3 8.4
+34.6 8.2
+35.6 8.2
+38.75 9.03 Addis Ababa~Addis Abeba|1899-03|Emperor Menelik receives them.|Kaiser Menelik empfängt sie.
+42.1 9.3
+43.15 11.6 Djibouti~Dschibuti|1899-05-16|Almost three years from ocean to ocean.|Fast drei Jahre von Ozean zu Ozean.
+
+kawaguchi|1897|1897–1903|land|Ekai Kawaguchi|A Japanese monk in forbidden Lhasa|Ein japanischer Mönch im verbotenen Lhasa|https://www.gutenberg.org/ebooks/52594
+135.2 34.68 Kobe|1897-06-26|He wants to read the sacred texts in Tibetan.|Er will die heiligen Texte auf Tibetisch lesen.
+130 31
+114.2 22.2
+104 1.2
+95 6
+88.1 21.4
+88.35 22.55 Calcutta~Kalkutta|1897-07|He leaves in secret for Nepal.|Heimlich bricht er nach Nepal auf.
+88.27 27.04 Darjeeling|1897-08|For over a year he learns Tibetan.|Über ein Jahr lang lernt er Tibetisch.
+88.35 22.55
+85.1 25.6
+84.75 26.8
+85.32 27.7 Kathmandu|1899-02-05|Beggars tell him about paths without guards.|Bettler erzählen ihm von Pfaden ohne Wachen.
+83.98 28.23
+83.87 29.18 Tsarang, Mustang|1899-04|He studies here and in Marpha until the way is open.|Hier und in Marpha lernt er, bis der Weg frei ist.
+83.2 29.2 Border of Tibet~Grenze Tibets|1900-07-04|Alone, over a high pass without guards, he walks in as a Chinese monk.|Allein geht er über einen hohen Pass ohne Wachen und gibt sich als chinesischer Mönch aus.
+81.45 30.65 Lake Manasarovar~Manasarovar-See|1900-08-04|He bathes in the holy lake.|Er badet im heiligen See.
+81.31 31.07 Kailash|1900-08|He walks round the holy mountain.|Er umrundet den heiligen Berg.
+84.2 29.8
+88.88 29.27 Shigatse|1900-12-05|He visits the great monastery of Tashilhunpo.|Er besucht das große Kloster Tashilhunpo.
+91.12 29.65 Lhasa|1901-03-21|He studies at Sera and becomes famous as a doctor, even with the Dalai Lama.|Er studiert in Sera und wird als Arzt berühmt, sogar beim Dalai Lama.
+91.12 29.65 Lhasa|1902-05-29|His secret is about to come out and he flees.|Sein Geheimnis droht aufzufliegen, er flieht.
+89.6 28.91
+89.15 27.72 Phari|1902-06-11|He passes five gates with their guards in a few days.|In wenigen Tagen kommt er durch fünf bewachte Tore.
+88.27 27.04
+88.35 22.55 Calcutta~Kalkutta|1902|Friends in Tibet were arrested for his sake. He goes to Kathmandu to plead for them.|Freunde in Tibet wurden seinetwegen verhaftet. Er bittet in Kathmandu für sie.
+84.75 26.8
+85.32 27.7 Kathmandu|1903-01|The ruler of Nepal passes on his letter to the Dalai Lama.|Der Regent von Nepal leitet seinen Brief an den Dalai Lama weiter.
+72.85 18.95
+95 6
+104 1.2
+114.2 22.2
+130 31
+135.2 34.68 Kobe|1903-05-20|After six years he is home, with many books and plants.|Nach sechs Jahren ist er daheim, mit vielen Büchern und Pflanzen.
+
+kozlov|1907|1907–1909|land|Pyotr Kozlov|The dead city of Khara-Khoto|Die tote Stadt Chara-Choto|https://en.unesco.org/silkroad/knowledge-bank/p-k-kozlovs-mongolia-and-sichuan-expedition-1907-1909-discovery-khara-khoto
+106.45 50.35 Kyakhta~Kjachta|1907-12|The Russian Geographical Society sends him to Mongolia and Sichuan.|Die Russische Geographische Gesellschaft schickt ihn in die Mongolei und nach Sichuan.
+106.92 47.92
+104.4 43.6
+101.2 42.3
+101.14 41.76 Khara-Khoto~Chara-Choto|1908-03-19|Under the sand stand the walls of a city of the Tangut, whose empire Genghis Khan destroyed.|Im Sand stehen die Mauern einer Stadt der Tanguten, deren Reich Dschingis Khan zerstörte.
+103.5 40
+105.67 38.83 Dingyuanying|1908|The first finds go to St Petersburg by post.|Die ersten Funde gehen mit der Post nach Sankt Petersburg.
+103 37.5
+101.77 36.62
+100.2 37 Lake Kokonor~See Kokonor|1908-08|They cross to the island in a folding boat.|Mit einem Faltboot fahren sie zur Insel hinüber.
+101.43 36.04 Guide|1908-10|Winter camp in the valley of the Yellow River.|Winterlager im Tal des Gelben Flusses.
+102.51 35.19
+101.57 36.49 Kumbum|1909-02|He talks with the 13th Dalai Lama, who lives here in exile.|Er spricht mit dem 13. Dalai Lama, der hier im Exil lebt.
+103.8 36.06
+105.67 38.83
+103.5 40
+101.14 41.76 Khara-Khoto~Chara-Choto|1909-05-30|In a stupa outside the walls lie thousands of books, paintings and a dictionary that later opens the Tangut script.|In einem Stupa vor den Mauern liegen Tausende Bücher, Bilder und ein Wörterbuch, das später die tangutische Schrift erschließt.
+104.4 43.6
+106.92 47.92
+106.45 50.35 Kyakhta~Kjachta|1909|40 camels carry the library to Russia.|40 Kamele tragen die Bibliothek nach Russland.
+
+stefansson|1913|1913–1918|polar|Vilhjalmur Stefansson · Storker Storkerson · Ole Andreasen|Living off the ice of the Beaufort Sea|Leben vom Eis der Beaufortsee|https://archive.org/details/friendlyarcticst00stefuoft
+-123.4 48.43 Victoria|1913-06|The Canadian government sends three ships north.|Die kanadische Regierung schickt drei Schiffe nach Norden.
+-135 52
+-160 52.8
+-165 54.2
+-168 60
+-165.4 64.5 Nome|1913-07|The scientists meet their ships.|Die Forscher treffen ihre Schiffe.
+-168.6 66
+-166.5 68.9
+-157 71.6
+-150.5 70.75 Karluk in the ice~Karluk im Eis|1913-09|He leaves the ship to hunt. A storm carries it off, and eleven people die later. Many blamed him.|Er verlässt das Schiff zur Jagd. Ein Sturm treibt es fort, später sterben elf Menschen. Viele gaben ihm die Schuld.
+-143.2 69.98 Martin Point|1914-03-22|With two men, one sledge and six dogs he goes out on the moving ice.|Mit zwei Männern, einem Schlitten und sechs Hunden geht er auf das treibende Eis hinaus.
+-140 71.5
+-133 73.5
+-124.7 73.9 Norway Island, Banks Island~Norway-Insel, Banksinsel|1914-06-25|They have lived on seals for weeks. Everyone had thought them dead.|Wochenlang haben sie von Robben gelebt. Alle hatten sie für tot gehalten.
+-125.7 71.97 Cape Kellett~Kap Kellett|1914-09-10|A supply ship has come at last.|Endlich ist ein Versorgungsschiff gekommen.
+-124.5 74.3
+-128 75.8
+-119.5 77.3
+-112.5 78.4 Brock and Borden Islands~Brock- und Bordeninsel|1915-06-18|Land that no map shows.|Land, das auf keiner Karte steht.
+-116 76
+-125.7 71.97 Cape Kellett~Kap Kellett|1915-08-09|He charters a ship and goes on for three more years.|Er chartert ein Schiff und macht noch drei Jahre weiter.
+-118 74.5
+-105.5 78.3
+-99.5 80.1 Meighen Island~Meighen-Insel|1916-06-23|The last larger new land. He leaves a note under stones.|Das letzte größere neue Land. Er hinterlässt eine Nachricht unter Steinen.
+-104.8 77.4 Lougheed Island~Lougheed-Insel|1916-08|A summer among caribou.|Ein Sommer unter Karibus.
+-112 78.4
+-110 76
+-117.8 73.2
+-125 70
+-139 69.57 Herschel Island~Herschel-Insel|1918-01|Typhoid almost kills him.|Typhus bringt ihn fast um.
+-145.25 66.56 Fort Yukon|1918-04|In the hospital he recovers.|Im Krankenhaus erholt er sich.
+
+rosssmith|1919|1919|air|Ross Smith · Keith Smith · Jim Bennett · Wally Shiers|England to Australia in 28 days|In 28 Tagen von England nach Australien|https://acesflyinghigh.wordpress.com/2015/12/05/ross-keith-smith-the-1919-england-to-australia-air-race/
+-0.4 51.47 Hounslow|1919-11-12|The Vickers Vimy bears the letters G-EAOU. God ’elp all of us, the crew reads.|Die Vickers Vimy trägt die Buchstaben G-EAOU. God ’elp all of us, liest die Mannschaft, Gott helfe uns allen.
+4.85 45.75 Lyon|1919-11-13|Snow and ice cover the open cockpits.|Schnee und Eis bedecken die offenen Sitze.
+12.48 41.9
+18 40.2
+24.1 35.5
+31.25 30.05 Cairo~Kairo|1919-11-18|Ross Smith knows the next stretch from the war.|Die nächste Strecke kennt Ross Smith aus dem Krieg.
+36.3 33.5
+43.3 33.42 Ramadi|1919-11-20|At night soldiers hold the plane down in a storm.|Nachts halten Soldaten das Flugzeug im Sturm fest.
+47.8 30.5
+56.3 27.1
+67 24.87 Karachi~Karatschi|1919-11-24|A small crowd waits, and there is little sleep.|Eine kleine Menge wartet, und es bleibt wenig Schlaf.
+77.2 28.6
+81.85 25.44
+88.35 22.55 Calcutta~Kalkutta|1919-11-29|A hawk flies into the propeller at take-off.|Beim Start fliegt ein Habicht in den Propeller.
+92.9 20.15
+96.15 16.8 Rangoon~Rangun|1919-11-30|The first aeroplane here lands on the racecourse.|Das erste Flugzeug hier landet auf der Rennbahn.
+100.5 13.75
+100.6 7.2 Singora|1919-12-02|Heavy rain, a broken skid and a field full of tree stumps.|Schwerer Regen, eine gebrochene Kufe und ein Feld voller Baumstümpfe.
+103.85 1.28 Singapore~Singapur|1919-12-06|The runway is so short that Bennett climbs back to the tail to hold it down.|Die Bahn ist so kurz, dass Bennett nach hinten klettert, um das Heck hinabzudrücken.
+106.8 -6.2
+112.75 -7.25 Surabaya|1919-12-08|The plane sinks into the mud. People bring bamboo mats and build a runway.|Das Flugzeug versinkt im Schlamm. Menschen bringen Bambusmatten und bauen eine Startbahn.
+124.9 -9.1 Atambua, Timor|1919-12-10|The last stop before the open sea.|Der letzte Halt vor dem offenen Meer.
+130.84 -12.46 Darwin|1919-12-10|About 18,000 kilometres in 135 hours in the air. They win the prize of 10,000 pounds.|Rund 18.000 Kilometer in 135 Flugstunden. Sie gewinnen den Preis von 10.000 Pfund.
+
+worldflight|1924|1924|air|Lowell Smith · Erik Nelson · Leslie Arnold · John Harding|The first flight around the world|Der erste Flug um die Erde|https://archive.org/details/firstworldflight00thom
+-122.33 47.65 Seattle|1924-04-06|Four Douglas World Cruisers leave: Seattle, Chicago, Boston and New Orleans.|Vier Douglas World Cruiser starten: Seattle, Chicago, Boston und New Orleans.
+-130.3 54.3
+-135.3 57.05 Sitka|1924-04|Storm tears at the anchored planes.|Ein Sturm zerrt an den verankerten Flugzeugen.
+-149.4 60.1
+-158.4 56.3 Chignik|1924-04|The Seattle flies into a mountain in the fog near Port Moller. The two men walk for ten days and live.|Die Seattle fliegt im Nebel bei Port Moller gegen einen Berg. Die beiden Männer gehen zehn Tage zu Fuß und überleben.
+-166.54 53.88 Dutch Harbor|1924-04|Snowstorms hold them for days.|Schneestürme halten sie tagelang auf.
+-174.2 52.2
+180 52.5
+173.2 52.9 Attu|1924-05-15|The last island of America.|Die letzte Insel Amerikas.
+166 55.2 Commander Islands~Kommandeurinseln|1924-05-16|The first crossing of the Pacific by air.|Die erste Überquerung des Pazifiks in der Luft.
+156 50.4
+147.9 45.2
+141.35 40.7
+140.2 36 Kasumigaura, near Tokyo~Kasumigaura, bei Tokio|1924-05|The three crews go to Tokyo by train and are celebrated.|Die drei Mannschaften fahren mit dem Zug nach Tokio und werden gefeiert.
+130.55 31.6
+121.5 31.2 Shanghai|1924-06|So many boats crowd the harbour that they can hardly land.|Im Hafen drängen sich so viele Boote, dass sie kaum landen können.
+118.1 24.5
+114.17 22.3
+106.7 20.85 Haiphong|1924-06-10|The Chicago comes down later near Hue and gets a new engine by night.|Bei Hue muss die Chicago später niedergehen und erhält nachts einen neuen Motor.
+108.2 16.05
+106.7 10.77
+100.5 13.75 Bangkok|1924-06|People watch the strange birds on the river.|Menschen bestaunen die fremden Vögel auf dem Fluss.
+96.15 16.8
+88.35 22.55 Calcutta~Kalkutta|1924-06|Floats are changed for wheels.|Die Schwimmer werden gegen Räder getauscht.
+81.85 25.44
+74.3 31.55
+67 24.87 Karachi~Karatschi|1924-07-04|An engine fails just before they land.|Kurz vor der Landung versagt ein Motor.
+56.3 27.18
+44.4 33.3
+37.15 36.2
+29 41 Constantinople~Konstantinopel|1924-07|They have reached Europe.|Sie haben Europa erreicht.
+26.1 44.43
+19.05 47.5
+16.37 48.2
+7.75 48.58
+2.35 48.85 Paris|1924-07-14|They arrive on the national holiday.|Sie kommen am Nationalfeiertag an.
+-0.25 51.37
+-0.4 53.7
+-2.96 58.98 Kirkwall|1924-07-30|The floats are on again for the Atlantic.|Für den Atlantik sind wieder Schwimmer montiert.
+-6.8 61.4 Boston lost~Verlust der Boston|1924-08-03|The Boston comes down on the sea and sinks. Both men are saved.|Die Boston muss auf dem Meer niedergehen und sinkt. Beide Männer werden gerettet.
+-15.2 64.25
+-21.9 64.15 Reykjavík|1924-08|Ice closes the landing places in Greenland. They wait for weeks.|Eis versperrt die Landeplätze in Grönland. Sie warten wochenlang.
+-37 62.5
+-44.6 60 Frederiksdal|1924-08-21|The longest and most dangerous stage, through fog between icebergs.|Die längste und gefährlichste Etappe, im Nebel zwischen Eisbergen.
+-48.2 61.2
+-55.6 54.6 Icy Tickle, Labrador|1924-08-31|America again.|Wieder in Amerika.
+-56 49.8
+-62.7 45.7
+-71.03 42.36 Boston|1924-09-06|Wade and Ogden rejoin the flight with a new plane, the Boston II.|Wade und Ogden sind mit einem neuen Flugzeug, der Boston II, wieder dabei.
+-73.6 40.73
+-77.04 38.9 Washington|1924-09-09|President Coolidge waits for them in the rain.|Präsident Coolidge wartet im Regen auf sie.
+-84.2 39.78
+-87.7 41.9
+-96.8 32.8
+-106.5 31.8
+-117.15 32.7
+-118.48 34.02 Santa Monica|1924-09|The planes are back where they were built.|Die Flugzeuge sind zurück an dem Ort, an dem sie gebaut wurden.
+-122.4 37.8
+-122.33 47.65 Seattle|1924-09-28|42,400 kilometres in 363 hours of flight. Two of the four planes have made it.|42.400 Kilometer in 363 Flugstunden. Zwei der vier Flugzeuge haben es geschafft.
+
+andrews|1922|1922–1925|land|Roy Chapman Andrews · Walter Granger|Dinosaur eggs in the Gobi|Dinosauriereier in der Gobi|https://archive.org/details/ontrailofancient00andr
+116.4 39.9 Peking|1922-04-17|The American Museum of Natural History hopes to find early man in Asia.|Das American Museum of Natural History hofft auf Spuren der ersten Menschen in Asien.
+114.9 40.8 Kalgan|1922-04-21|Three cars and two trucks drive into Mongolia. A caravan of camels has gone ahead with petrol and food.|Drei Autos und zwei Lastwagen fahren in die Mongolei. Eine Kamelkarawane ist mit Benzin und Essen vorausgezogen.
+111.95 43.65 Iren Dabasu|1922-04-25|The first dinosaur bones north of the Himalaya.|Die ersten Dinosaurierknochen nördlich des Himalaya.
+108.2 46.1 Tuerin|1922-04-28|Cars and camels meet on the day they had agreed.|Autos und Kamele treffen sich am verabredeten Tag.
+106.92 47.92
+103.5 46.5
+101 45.3 Tsagan Nor|1922-08-05|The team digs out the skull of the largest land mammal, a giant hornless rhinoceros.|Das Team gräbt den Schädel des größten Landsäugetiers aus, eines hornlosen Riesennashorns.
+103.73 44.14 Flaming Cliffs~Flammende Klippen|1922-09|On the way home they find red cliffs full of bones.|Auf dem Heimweg finden sie rote Klippen voller Knochen.
+111.95 43.65
+114.9 40.8 Kalgan|1922-09|The largest expedition so far, with 40 people and 125 camels.|Die bisher größte Expedition, mit 40 Menschen und 125 Kamelen.
+116.4 39.9 Peking|1923-04-17|The second summer begins.|Der zweite Sommer beginnt.
+111.95 43.65
+103.73 44.14 Flaming Cliffs~Flammende Klippen|1923-07-13|George Olsen finds the first nests with dinosaur eggs known to science.|George Olsen findet die ersten wissenschaftlich bekannten Nester mit Dinosauriereiern.
+111.95 43.65
+114.9 40.8
+116.4 39.9 Peking|1923-09|The news of the eggs goes round the world.|Die Nachricht von den Eiern geht um die Welt.
+114.9 40.8
+103.73 44.14 Flaming Cliffs~Flammende Klippen|1925|More eggs, and tiny skulls of mammals from the age of the dinosaurs.|Weitere Eier und winzige Schädel von Säugetieren aus der Zeit der Dinosaurier.
+114.9 40.8
+116.4 39.9 Peking|1925-09|Politics soon close Mongolia to him.|Bald versperrt ihm die Politik die Mongolei.
+
+leahy|1930|1930–1933|land|Michael Leahy · Michael Dwyer · Jim Taylor|A million people unknown to the world|Eine Million Menschen, von denen die Welt nichts wusste|https://adb.anu.edu.au/biography/leahy-michael-james-mick-7134
+146.98 -6.74 Lae|1930-05|Two gold seekers and their carriers walk into the highlands of New Guinea.|Zwei Goldsucher und ihre Träger gehen ins Hochland von Neuguinea.
+146 -6.2
+145.4 -6.05 Goroka Valley~Goroka-Tal|1930|They expected empty mountains. At night the valleys are full of fires.|Sie erwarteten leere Berge. Nachts sind die Täler voller Feuer.
+145 -6.5
+144.9 -7
+145.1 -7.75 Port Romilly|1930|The Purari brings them out on the other coast, against all expectation.|Der Purari bringt sie überraschend an der anderen Küste heraus.
+145.15 -8
+146.5 -9
+147.15 -9.48
+150.6 -10.75
+150.5 -9.5
+147.5 -7.2
+146.98 -6.74 Lae|1930|There is little gold, but he will return.|Gold gibt es wenig, doch er wird wiederkommen.
+144.95 -6.05 Over the Wahgi Valley~Über dem Wahgi-Tal|1933-03|From a plane they see a wide valley with gardens to the horizon.|Vom Flugzeug sehen sie ein weites Tal mit Gärten bis zum Horizont.
+145.4 -6.05 Bena Bena|1933-03|The base for the march west, with an airstrip.|Das Lager für den Marsch nach Westen, mit einer Landebahn.
+145 -6.02
+144.23 -5.86 Mount Hagen|1933-04|Many people take the strangers for returned dead. Leahy films and photographs the meetings. There were deadly clashes too.|Viele halten die Fremden für zurückgekehrte Tote. Leahy filmt und fotografiert die Begegnungen. Es gab auch tödliche Zusammenstöße.
+
+annapurna|1950|1950|land|Maurice Herzog · Louis Lachenal · Lionel Terray · Gaston Rébuffat · Ang Tharkay|The first summit above 8,000 metres|Der erste Gipfel über 8.000 Meter|https://explorersweb.com/the-75th-anniversary-of-the-first-ascent-of-an-8000m-peak-annapurna-i/
+83.42 27.43 Nautanwa|1950-04|Nepal has opened its border. The team walks in from the Indian railway.|Nepal hat seine Grenze geöffnet. Von der indischen Bahn geht die Mannschaft zu Fuß weiter.
+83.55 27.87
+83.57 28.22
+83.65 28.71 Tukuche|1950-04|For weeks they look for the mountain. The maps are wrong, Dhaulagiri is too steep.|Wochenlang suchen sie den Berg. Die Karten sind falsch, der Dhaulagiri ist zu steil.
+83.68 28.6
+83.8 28.64 Base camp, north side~Basislager, Nordseite|1950-05-18|The rainy season is close, there is little time.|Die Regenzeit ist nah, die Zeit ist knapp.
+83.82 28.596 Annapurna|1950-06-03|Herzog and Lachenal reach the top at about two in the afternoon, without bottled oxygen.|Herzog und Lachenal erreichen gegen zwei Uhr nachmittags den Gipfel, ohne Sauerstoffflaschen.
+83.815 28.62 Crevasse~Gletscherspalte|1950-06-04|Four men spend the night in a crevasse with one sleeping bag.|Vier Männer verbringen die Nacht mit einem Schlafsack in einer Gletscherspalte.
+83.8 28.64 Base camp, north side~Basislager, Nordseite|1950-06|Porters carry the two down for weeks. Both lose all their toes, Herzog most of his fingers.|Wochenlang tragen Träger die beiden hinab. Beide verlieren alle Zehen, Herzog auch die meisten Finger.
+83.57 28.22
+83.42 27.43 Nautanwa|1950-07|Herzog’s book about the climb sells millions. Lachenal’s notes tell a less heroic story.|Herzogs Buch über die Besteigung verkauft sich millionenfach. Lachenals Notizen erzählen eine weniger heldenhafte Geschichte.
+
+triton|1960|1960|sea|Edward L. Beach|Round the world under water|Unter Wasser um die Erde|https://archive.navalsubleague.org/2010/features-uss-triton-ssrn-586
+-72.09 41.35 New London|1960-02-16|The USS Triton is the largest submarine of its time and has two reactors.|Die USS Triton ist das größte U-Boot ihrer Zeit und hat zwei Reaktoren.
+-60 30
+-29.35 0.92 St Peter and St Paul Rocks~Sankt-Peter-und-Sankt-Pauls-Felsen|1960-02-24|Here the circle begins, along Magellan’s route.|Hier beginnt der Kreis auf den Spuren Magellans.
+-55 -35.8 Off Montevideo~Vor Montevideo|1960-03-05|A sick sailor is handed to a cruiser. Only the tower leaves the water.|Ein kranker Seemann wird an einen Kreuzer übergeben. Nur der Turm kommt aus dem Wasser.
+-67 -56.7 Cape Horn~Kap Hoorn|1960-03-07|The crew looks at the cape in turn through the periscope.|Die Mannschaft sieht das Kap nacheinander durch das Periskop.
+-109.4 -27.3 Easter Island~Osterinsel|1960-03-13|Through the periscope they see a statue.|Durch das Periskop sehen sie eine Statue.
+180 10
+144.5 13.3 Guam|1960-03-28|A sailor born here sees his home through the glass.|Ein hier geborener Seemann sieht seine Heimat durch das Glas.
+130 12
+125.6 10.5
+124.2 10.25 Mactan|1960-04-01|A fisherman sees the periscope. Magellan died here.|Ein Fischer sieht das Periskop. Hier starb Magellan.
+124 8.9
+120 6
+118.5 0
+115.75 -8.75 Lombok Strait~Lombokstraße|1960-04-05|Heavier water almost pushes the boat down.|Eine andere Wasserschicht drückt das Boot plötzlich in die Tiefe.
+80 -25
+18.4 -35.5
+-29.35 0.92 St Peter and St Paul Rocks~Sankt-Peter-und-Sankt-Pauls-Felsen|1960-04-25|26,723 nautical miles in 60 days and 21 hours.|26.723 Seemeilen in 60 Tagen und 21 Stunden.
+-16.5 28
+-6.6 36.4 Off Cádiz~Vor Cádiz|1960-05-02|A plaque for Magellan is handed over.|Eine Tafel für Magellan wird übergeben.
+-30 37
+-75 38.7 Off Delaware~Vor Delaware|1960-05-10|After 83 days the boat comes up.|Nach 83 Tagen taucht das Boot auf.
+-72.09 41.35 New London|1960-05-11|Eisenhower had announced the voyage the day before.|Am Tag zuvor hatte Eisenhower die Fahrt bekannt gegeben.
+
+malama|2014|2014–2017|sea|Nainoa Thompson · Polynesian Voyaging Society|Hōkūleʻa sails round the world|Hōkūleʻa segelt um die Erde|https://worldwidevoyage.hokulea.com/worldwide-voyage/voyage-legs/
+-155.07 19.73 Hilo|2014|The double canoe finds its way by stars, waves and birds. Mālama Honua means care for our Earth.|Das Doppelkanu findet seinen Weg nach Sternen, Wellen und Vögeln. Mālama Honua heißt: Sorge für unsere Erde.
+-149.57 -17.53 Tahiti|2014|The old road of the ancestors.|Der alte Weg der Vorfahren.
+-171.76 -13.83 Samoa|2014|The UN secretary-general comes on board.|Der Generalsekretär der Vereinten Nationen kommt an Bord.
+180 -25
+174.76 -36.84 Aotearoa (New Zealand)~Aotearoa (Neuseeland)|2014|Māori welcome the canoe as family.|Die Māori begrüßen das Kanu als Familie.
+151.2 -33.85 Australia, Sydney~Australien, Sydney|2015|The canoe leaves the Pacific for the first time.|Zum ersten Mal verlässt das Kanu den Pazifik.
+153.5 -25
+145.9 -16.5
+142.2 -10.6
+130.84 -12.4
+115.2 -8.75
+57.5 -20.15 Mauritius|2015|Across the Indian Ocean.|Quer über den Indischen Ozean.
+45 -26.5
+32.6 -25.97 Maputo|2015-10-14|A storm forces the canoe to shelter in the bay.|Ein Sturm zwingt das Kanu, in der Bucht Schutz zu suchen.
+31.1 -30
+18.42 -33.9 Cape Town~Kapstadt|2015-11|For the first time a Hawaiian canoe has reached Africa.|Zum ersten Mal hat ein hawaiisches Kanu Afrika erreicht.
+-5.7 -15.95
+-35.2 -5.75 Brazil, Natal~Brasilien, Natal|2016|Across the Atlantic.|Über den Atlantik.
+-61 13
+-64.7 18.35
+-82.35 23.2 Havana~Havanna|2016|A rare visit in Cuba.|Ein seltener Besuch in Kuba.
+-80 25.7
+-75 35
+-74.01 40.7 New York|2016-06|At the United Nations the crew hands over promises for the oceans from the whole journey.|Bei den Vereinten Nationen übergibt die Mannschaft Versprechen für die Meere von der ganzen Reise.
+-74.5 37
+-74 20.3
+-79.9 9.4
+-79.55 8.9 Panama|2017|Through the canal and home into the Pacific.|Durch den Kanal und zurück in den Pazifik.
+-79.5 8
+-90.4 -0.8
+-109.4 -27.15 Rapa Nui|2017|The far corner of Polynesia, found again without instruments.|Die ferne Ecke Polynesiens, ohne Instrumente wiedergefunden.
+-128.3 -24.4
+-149.57 -17.53 Tahiti|2017|The thanks for a good voyage.|Der Dank für eine gute Fahrt.
+-157.87 21.29 Honolulu|2017-06-17|About 40,000 nautical miles and 150 ports in three years. Tens of thousands welcome the canoe.|Rund 40.000 Seemeilen und 150 Häfen in drei Jahren. Zehntausende begrüßen das Kanu.

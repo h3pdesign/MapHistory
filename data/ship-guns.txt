@@ -292,6 +292,7 @@ goldenhind | Small galleon | Kleine Galeone
 bautista | Galleon built in Japan | In Japan gebaute Galeone
 gabriel | Small bark of about 25 tons | Kleine Bark von etwa 25 Tonnen
 halvemaen | Dutch jacht of about 80 tons | Niederländische Jacht von etwa 80 Tonnen
+duyfken | Small Dutch scouting ship, a jacht | Kleines niederländisches Erkundungsschiff, eine Jacht
 dutchship | Dutch three-masted merchant ship | Niederländisches dreimastiges Handelsschiff
 indiaman | East Indiaman, an armed merchant ship | Ostindienfahrer, ein bewaffnetes Handelsschiff
 englishship | English three-masted merchant ship | Englisches dreimastiges Handelsschiff
@@ -299,6 +300,7 @@ koch | Koch, a Russian ship for the ice | Kotsche, ein russisches Schiff für da
 strug | Strug, a Russian river boat | Strug, ein russisches Flussboot
 frederik | Flat-bottomed ship with sails and oars | Flachbodenschiff mit Segeln und Riemen
 lineship | Fourth-rate ship of the line, 60 guns | Linienschiff vierten Ranges, 60 Kanonen
+gavriil | Small decked sailing ship | Kleines gedecktes Segelschiff
 packet | Brig, called a packet boat, 14 guns | Brigg, Paketboot genannt, 14 Kanonen
 endeavour | Bark, a former Whitby collier | Bark, ein früheres Kohlenschiff aus Whitby
 victory-1795 |  |  | 1778 | victory | 30x32pdr lower;30x24pdr middle;32x12pdr upper;12x12pdr ends
@@ -366,6 +368,7 @@ icebreaker | Icebreaker | Eisbrecher
 bowring | Motor ship, strengthened for the ice | Motorschiff, für das Eis verstärkt
 polarstern | Research icebreaker | Forschungseisbrecher
 nautilus | Nuclear submarine | Atom-U-Boot
+triton | Nuclear submarine with radar | Atom-U-Boot mit Radar
 trieste | Bathyscaphe | Bathyscaph
 kontiki | Balsa raft | Balsafloß
 ra | Papyrus boat | Papyrusboot
