@@ -4371,3 +4371,217 @@ de Sie und ihre fünf Schwestern sind nach der Zahl der Container die größten 
 look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
 see https://velvua.com/blog/largest-ship-in-the-world Velvua, Largest ships in the world 2026
 see https://www.adani.com/newsroom/media-releases/worlds-largest-container-ship-msc-irina-makes-historic-debut-at-vizhinjam-international-seaport Adani Ports, MSC Irina at Vizhinjam
+
+# Civil vessels: ferries, cruise ships, fishing boats, tugs, lightships, rescue and research ships. Classes in src/civilClasses.js.
+
+= steel:Drottning Victoria | civil | sweden | 1909 | 1968
+model drottning
+built 1909 | Wallsend, Swan Hunter & Wigham Richardson | Wallsend, Swan Hunter & Wigham Richardson
+rig Two steam engines, 16 knots. Two railway tracks for eight long carriages, 975 passengers | Zwei Dampfmaschinen, 16 Knoten. Zwei Gleise für acht lange Wagen, 975 Fahrgäste
+en One of four ferries that carried whole trains across the Baltic between Sassnitz in Germany and Trelleborg in Sweden, 65 miles in about four hours. Travellers from Berlin to Stockholm could stay in their sleeping car. The tracks ran the length of the main deck, with the cabins below and above them.
+de Eine von vier Fähren, die ganze Züge zwischen Sassnitz und Trelleborg über die Ostsee brachten, 65 Meilen in etwa vier Stunden. Wer von Berlin nach Stockholm reiste, konnte im Schlafwagen bleiben. Die Gleise lagen auf ganzer Länge im Hauptdeck, die Kabinen darunter und darüber.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.shippingwondersoftheworld.com/drottning_victoria.html Shipping Wonders of the World, Drottning Victoria
+see https://www.simplonpc.co.uk/SJ.html Simplon Postcards, Swedish Railways ferries
+
+= steel:John F. Kennedy | civil | usa | 1965 | 2021
+model jfk
+built 1964 | Orange, Texas, Levingston | Orange in Texas, Levingston
+rig Diesel-electric, 16 knots. 3,500 passengers and 40 cars | Dieselelektrisch, 16 Knoten. 3.500 Fahrgäste und 40 Autos
+en For 57 years this orange ferry linked Staten Island with Manhattan, past the Statue of Liberty. Bow and stern are alike and each has a wheelhouse, so she never had to turn. She was the oldest boat of the fleet when she retired in 2021. Two comedians and their partners bought her at auction for a floating place of entertainment.
+de 57 Jahre lang verband diese orangefarbene Fähre Staten Island mit Manhattan, vorbei an der Freiheitsstatue. Bug und Heck sind gleich und haben je ein Steuerhaus, daher musste sie nie wenden. Bei ihrem Abschied 2021 war sie das älteste Schiff der Flotte. Zwei Komiker und ihre Partner ersteigerten sie für einen schwimmenden Ort der Unterhaltung.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://forgotten-ny.com/2015/12/john-f-kennedy-ferry/ Forgotten New York, John F. Kennedy ferry
+see https://siferry.com/past-vessels-3/ Staten Island Ferry, past vessels
+see https://www.therecordlive.com/story/2022/02/23/news/made-in-orange-jfk-ferry-bought-by-big-apple-celebs/31340.html The Record, Made in Orange
+
+= steel:Estonia | civil | estonia | 1980 | 1994
+model estonia
+built 1980 | Papenburg, Meyer | Papenburg, Meyer
+rig Four diesel engines of 4,400 kW each, 21 knots. 2,000 passengers, 460 vehicles on two decks | Vier Dieselmotoren mit je 4.400 kW, 21 Knoten. 2.000 Fahrgäste, 460 Fahrzeuge auf zwei Decks
+fate Sank in the Baltic on 28 September 1994 | Am 28. September 1994 in der Ostsee gesunken
+en Built as the Viking Sally for the route between Turku and Stockholm, she carried the flag of newly independent Estonia from 1993. In the night of 28 September 1994 she sank in a storm on the way from Tallinn to Stockholm, and 852 people died. It was the worst loss of life on a European ship in peacetime since the Second World War.
+de Als Viking Sally für die Strecke Turku-Stockholm gebaut, fuhr sie ab 1993 unter der Flagge des wieder unabhängigen Estland. In der Nacht zum 28. September 1994 sank sie im Sturm auf dem Weg von Tallinn nach Stockholm, 852 Menschen starben. Es war das schwerste Unglück eines europäischen Schiffes in Friedenszeiten seit dem Zweiten Weltkrieg.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.estline.ee/en/boats/estonia EstLine, Estonia
+see https://estoniaferrydisaster.net/estonia%20final%20report/2.5.htm Report on the loss of the Estonia, general description
+
+= steel:The Princess Margaret | civil | britain | 1968 | 2000
+model margaret
+built 1968 | Cowes, British Hovercraft Corporation | Cowes, British Hovercraft Corporation
+rig Hovercraft of the type SR.N4. Four gas turbines, four air screws, over 65 knots. About 55 cars and 420 passengers after she was lengthened | Luftkissenfahrzeug vom Typ SR.N4. Vier Gasturbinen, vier Luftschrauben, über 65 Knoten. Nach der Verlängerung etwa 55 Autos und 420 Fahrgäste
+en She rode on a cushion of air, held in by a skirt of rubber, and crossed the Channel from Dover in little more than half an hour. No larger hovercraft carried passengers before her. The Channel Tunnel and catamarans ended her service in the year 2000. The model shows her after 1979, when she had been made longer.
+de Sie fuhr auf einem Luftpolster, das eine Schürze aus Gummi hielt, und brauchte von Dover über den Ärmelkanal kaum mehr als eine halbe Stunde. Kein größeres Luftkissenfahrzeug hatte vor ihr Fahrgäste befördert. Der Kanaltunnel und Katamarane beendeten ihren Dienst im Jahr 2000. Das Modell zeigt sie nach 1979, als sie verlängert war.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://aaav.com/sr-n4-cross-channel-hovercraft/ AAAV, SR.N4 cross-Channel hovercraft
+
+= steel:Costa Concordia | civil | italy | 2006 | 2012
+model concordia
+built 2005 | Genoa, Fincantieri at Sestri Ponente | Genua, Fincantieri in Sestri Ponente
+rig Six diesel engines, 21.5 knots. 1,500 cabins for 3,700 passengers | Sechs Dieselmotoren, 21,5 Knoten. 1.500 Kabinen für 3.700 Gäste
+crew 1,100 | 1.100
+fate Ran aground off Giglio on 13 January 2012 | Am 13. Januar 2012 vor Giglio auf Grund gelaufen
+en On the evening of 13 January 2012 she passed too close to the Italian island of Giglio, struck a rock and came to rest on her side in front of the harbour. 32 people died. In 2014 the whole ship was raised and towed away for scrap, one of the largest salvage works ever done.
+de Am Abend des 13. Januar 2012 fuhr sie zu nah an der Insel Giglio vorbei, lief auf einen Felsen und blieb vor dem Hafen auf der Seite liegen. 32 Menschen starben. 2014 wurde das ganze Schiff gehoben und zum Abwracken geschleppt, eine der größten Bergungen überhaupt.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.ship-technology.com/projects/costa-concordia-cruise-ship/ Ship Technology, Costa Concordia
+
+= steel:Icon of the Seas | civil | bahamas | 2023
+model icon
+built 2023 | Turku, Meyer | Turku, Meyer
+rig Engines for liquid gas and oil, 22 knots. 20 decks, up to about 7,600 passengers | Motoren für Flüssiggas und Öl, 22 Knoten. 20 Decks, bis zu etwa 7.600 Gäste
+crew 2,350 | 2.350
+en When she left Miami on her first voyage in January 2024 she was the largest cruise ship in the world, about five times the tonnage of the Titanic. Under the dome above the bow is a theatre with a pool, on the upper decks stand water slides. Newer sisters have since matched and slightly passed her.
+de Als sie im Januar 2024 in Miami zur ersten Reise ablegte, war sie das größte Kreuzfahrtschiff der Welt, mit etwa der fünffachen Tonnage der Titanic. Unter der Kuppel über dem Bug liegt ein Theater mit Wasserbecken, auf den oberen Decks stehen Wasserrutschen. Neuere Schwestern haben sie inzwischen erreicht und knapp übertroffen.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://ships.fyi/ships/icon-of-the-seas Ships.fyi, Icon of the Seas
+
+= steel:Viola | civil | britain | 1906 | 1964
+model viola
+built 1906 | Beverley, Cook, Welton & Gemmell | Beverley, Cook, Welton & Gemmell
+rig Steam engine | Dampfmaschine
+en A steam trawler from Hull that fished the North Sea with a whole fleet and sent the catch home by fast cutters. In the First World War she was armed and hunted submarines. Later she caught whales off Africa and served expeditions from South Georgia. She still lies on the beach at Grytviken there, one of the oldest steam trawlers left with her engine.
+de Ein Dampftrawler aus Hull, der mit einer ganzen Flotte in der Nordsee fischte und den Fang mit schnellen Kuttern heimschickte. Im Ersten Weltkrieg jagte sie bewaffnet U-Boote. Später fing sie Wale vor Afrika und diente Expeditionen von Südgeorgien aus. Dort liegt sie noch am Strand von Grytviken, einer der ältesten erhaltenen Dampftrawler mit Maschine.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.nationalhistoricships.org.uk/register/3007/viola-dias National Historic Ships UK, Viola
+
+= steel:Arctic Corsair | civil | britain | 1960 | 1988
+model corsair
+built 1960 | Beverley, Cook, Welton & Gemmell | Beverley, Cook, Welton & Gemmell
+rig Diesel engine | Dieselmotor
+en The last of the trawlers from Hull that hauled their nets in over the side, in the ice off Iceland, Norway and Russia. When Iceland closed its waters to foreigners in 1975 the Cod War broke out, and an Icelandic gunboat rammed her. She is now a museum ship in Hull.
+de Der letzte der Trawler aus Hull, die ihre Netze über die Seite einholten, im Eis vor Island, Norwegen und Russland. Als Island 1975 seine Gewässer für Fremde sperrte, begann der Kabeljaukrieg, und ein isländisches Kanonenboot rammte sie. Heute ist sie Museumsschiff in Hull.
+look Length and the order of masts, wheelhouse and gallows are published ones. The breadth, heights, colours and small fittings are estimated. | Länge und Anordnung von Masten, Steuerhaus und Galgen sind veröffentlicht. Breite, Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.nationalhistoricships.org.uk/register/628/arctic-corsair National Historic Ships UK, Arctic Corsair
+
+= steel:Fairtry | civil | britain | 1954 | 1985
+model fairtry
+built 1954 | Aberdeen, John Lewis | Aberdeen, John Lewis
+rig Diesel engine of 1,900 horsepower | Dieselmotor mit 1.900 PS
+crew 82 | 82
+en The first large factory trawler. She drew the net up a ramp in the stern, as whaling ships did with whales, and filleted and froze the fish on board. So she could stay at sea for months. The Soviet Union and others soon built hundreds of ships on this pattern, and many fishing grounds were emptied within a generation.
+de Der erste große Fabriktrawler. Sie zog das Netz über eine Rampe am Heck an Bord, wie Walfänger ihre Wale, und filetierte und gefror den Fisch auf See. So konnte sie monatelang draußen bleiben. Die Sowjetunion und andere bauten bald Hunderte Schiffe nach diesem Muster, und viele Fanggründe waren in einer Generation leergefischt.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://emuseum.aberdeencity.gov.uk/objects/99213/fairtry Aberdeen Archives, Gallery & Museums, Fairtry
+
+= steel:Daigo Fukuryu Maru | civil | japan | 1947 | 1967
+model fukuryu
+built 1947 | Wakayama | Wakayama
+rig Diesel engine. 140 tons | Dieselmotor. 140 Tonnen
+crew 23 | 23
+en The Lucky Dragon No. 5 was fishing for tuna about 160 kilometres from Bikini when the United States set off a hydrogen bomb there on 1 March 1954. Ash fell on the boat for hours. All 23 men fell ill, and the radio operator Aikichi Kuboyama died. The wooden boat stands in a hall of her own in Tokyo.
+de Die „Glücklicher Drache Nr. 5“ fischte etwa 160 Kilometer vor Bikini Thunfisch, als die USA dort am 1. März 1954 eine Wasserstoffbombe zündeten. Stundenlang fiel Asche auf das Boot. Alle 23 Männer wurden krank, der Funker Aikichi Kuboyama starb. Das hölzerne Boot steht in Tokio in einer eigenen Halle.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://localsidejapan.com/lucky-dragon-daigo-fukuryu-maru-tokyo/ Local Side Japan, The Lucky Dragon No. 5
+see https://d5f.org/en Daigo Fukuryu Maru Exhibition Hall
+
+= steel:Southern Actor | civil | britain | 1950 | 1962
+model actor
+built 1950 | Middlesbrough, Smiths Dock | Middlesbrough, Smiths Dock
+rig Steam engine of 1,800 horsepower. A harpoon gun on the bow | Dampfmaschine mit 1.800 PS. Harpunenkanone am Bug
+crew 17 | 17
+en The only whale catcher of the Antarctic fleets that still steams with her first engine. From the bridge the gunner ran along the gangway to the harpoon gun on the high bow, while a lookout in the barrel at the mast called out the whales. Whaling on this scale brought the blue whale close to extinction.
+de Der einzige Walfänger der Antarktisflotten, der noch mit seiner ersten Dampfmaschine fährt. Von der Brücke lief der Schütze über den Steg zur Harpunenkanone auf dem hohen Bug, während der Ausguck in der Tonne am Mast die Wale meldete. Der Walfang in diesem Umfang brachte den Blauwal an den Rand der Ausrottung.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.visitvestfold.com/en/attraction/the-whale-catcher-southern-actor Visit Vestfold, Southern Actor
+see https://picturestocktonarchive.com/2007/09/01/southern-actor/ Picture Stockton Archive, Southern Actor, for the measures
+
+= steel:Hercules | civil | usa | 1907 | 1957
+model hercules
+built 1907 | Camden, New Jersey, John H. Dialogue | Camden in New Jersey, John H. Dialogue
+rig Steam engine. Fuel for 21 days at 10 knots | Dampfmaschine. Brennstoff für 21 Tage bei 10 Knoten
+crew 15 | 15
+en An ocean tug of the Red Stack fleet of San Francisco, named for its red funnels. She towed barges, sailing ships and rafts of logs along the Pacific coast, and later pushed floats with railway cars across the bay. She lies at Hyde Street Pier in San Francisco.
+de Ein Hochseeschlepper der Red-Stack-Flotte von San Francisco, benannt nach ihren roten Schornsteinen. Sie zog Lastkähne, Segelschiffe und Flöße an der Pazifikküste und schob später Pontons mit Eisenbahnwagen über die Bucht. Sie liegt am Hyde Street Pier in San Francisco.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://theclio.com/entry/824 Clio, Steam tug Hercules
+
+= steel:Seefalke | civil | germany | 1924 | 1970
+model seefalke
+built 1924 | Geestemünde, Tecklenborg | Geestemünde, Tecklenborg
+rig Two diesel engines, 13.5 knots, faster after 1942 | Zwei Dieselmotoren, 13,5 Knoten, nach 1942 schneller
+crew 19 | 19
+en A salvage tug that waited at sea in storms and raced to ships in distress, because the first tug to pass a line earned the reward. She was sunk by bombs at Kiel in the Second World War, raised in secret at night and sunk again to hide her from the Allies. From 1950 she worked once more, and today she lies in the museum harbour of Bremerhaven.
+de Ein Bergungsschlepper, der bei Sturm auf See wartete und zu Schiffen in Not eilte, denn wer zuerst eine Leine übergab, verdiente den Bergelohn. Im Zweiten Weltkrieg sank sie in Kiel durch Bomben, wurde nachts heimlich gehoben und wieder versenkt, um sie vor den Alliierten zu verstecken. Ab 1950 arbeitete sie wieder, heute liegt sie im Museumshafen von Bremerhaven.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.dsm.museum/en/museum/exhibits/deep-sea-salvage-tug-seefalke German Maritime Museum, Seefalke
+see https://www.h-m-v.de/en/models/special-purpose-ships/salvage-tug-seefalke-1924/ HMV, Seefalke
+
+= steel:John J. Harvey | civil | usa | 1931 | 1994
+model harvey
+built 1931 | Brooklyn, Todd | Brooklyn, Todd
+rig The first fireboat with combustion engines. Pumps for 18,000 gallons, 68,000 litres, a minute | Das erste Feuerlöschboot mit Verbrennungsmotoren. Pumpen für 68.000 Liter in der Minute
+en For more than sixty years she fought fires on the piers of New York, among them the burning liner Normandie in 1942. Volunteers saved her from scrapping. After the attack of 11 September 2001 the water mains of southern Manhattan were broken, and the old boat was called back: she pumped water from the Hudson for 80 hours.
+de Mehr als sechzig Jahre löschte sie Brände an den Piers von New York, darunter 1942 den brennenden Dampfer Normandie. Freiwillige retteten sie vor dem Abwracken. Nach dem Anschlag vom 11. September 2001 waren die Wasserleitungen im Süden Manhattans zerstört, und das alte Boot wurde zurückgerufen: Es pumpte 80 Stunden lang Wasser aus dem Hudson.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.1931fireboat.org Fireboat John J. Harvey
+see https://www.capecodfd.com/pages%20special/Fireboats_FDNY_H6_Hist-1914-1938.htm Cape Cod Fire Department, New York fireboats
+
+= steel:Hermann Marwede | civil | germany | 2003
+model marwede
+built 2003 | Berne on the Weser, Fassmer | Berne an der Weser, Fassmer
+rig Three diesel engines, 25 knots | Drei Dieselmotoren, 25 Knoten
+en The largest cruiser of the German sea rescue service, stationed at Helgoland. She goes out in any weather, carries a smaller boat in her stern for shallow water, and has a deck from which a helicopter can lift people. The service lives from donations and not from taxes.
+de Der größte Kreuzer der deutschen Seenotretter, stationiert auf Helgoland. Er läuft bei jedem Wetter aus, trägt im Heck ein kleineres Boot für flaches Wasser und hat ein Deck, von dem ein Hubschrauber Menschen aufnehmen kann. Die Gesellschaft lebt von Spenden, nicht von Steuern.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.a-d-k.de/20030810_101010-Seenotkreuzer+Hermann+Marwede.htm A-D-K, Hermann Marwede
+see https://www.seenotretter.de/crews-stationen/deutsche-bucht-helgoland DGzRS, station Helgoland
+
+= steel:Ambrose | civil | usa | 1907 | 1963
+model ambrose
+built 1907 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Steam engine, from 1932 diesel. Three lanterns on each mast | Dampfmaschine, ab 1932 Diesel. Drei Laternen an jedem Mast
+en A lightship is a lighthouse at anchor, where the sea is too deep to build one. The Ambrose marked the channel into New York from 1908, and millions of immigrants saw her light before they saw the city. She carried one of the first radio beacons, which guided ships through fog. She lies at South Street Seaport.
+de Ein Feuerschiff ist ein verankerter Leuchtturm, wo das Meer zum Bauen zu tief ist. Die Ambrose wies ab 1908 den Weg nach New York, und Millionen Einwanderer sahen ihr Licht vor der Stadt. Sie trug eines der ersten Funkfeuer, das Schiffe durch den Nebel führte. Sie liegt am South Street Seaport.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.lighthousefriends.com/light.asp?ID=587 Lighthouse Friends, Ambrose lightship
+
+= steel:Elbe 1 | civil | germany | 1948 | 1988
+model elbe1
+built 1948 | Papenburg, Meyer | Papenburg, Meyer
+rig Engine of 650 horsepower. The light stood 15 metres above the water | Motor mit 650 PS. Das Licht stand 15 Meter über dem Wasser
+crew 27 | 27
+en The lightship Bürgermeister O’Swald lay at the mouth of the Elbe, where the ships for Hamburg turn in from the North Sea. For forty years men lived on board in two-week shifts, in storm, ice and fog, always at risk of being rammed. An unmanned light took over in 1988. She is a museum ship at Cuxhaven.
+de Das Feuerschiff Bürgermeister O’Swald lag vor der Mündung der Elbe, wo die Schiffe nach Hamburg von der Nordsee einbiegen. Vierzig Jahre lang lebten Männer in Schichten von zwei Wochen an Bord, bei Sturm, Eis und Nebel, immer in Gefahr, gerammt zu werden. 1988 übernahm ein unbemanntes Licht. Sie ist Museumsschiff in Cuxhaven.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://cuxpedia.de/index.php?title=Feuerschiff_Elbe_1 Cuxpedia, Feuerschiff Elbe 1
+
+= steel:Meteor | civil | germany | 1925 | 1945
+model meteor25
+built 1915 | Danzig | Danzig
+rig Coal-fired steam engine, and 460 square metres of sail | Kohlebefeuerte Dampfmaschine, dazu 460 Quadratmeter Segel
+crew 133, nine of them scientists | 133, davon neun Wissenschaftler
+en From 1925 to 1927 the Meteor crossed the Atlantic fourteen times between Africa and South America. With the new echo sounder her crew measured the depth about 67,000 times and found that the ridge in the middle of the ocean is a mountain range. This voyage began the systematic study of the deep sea.
+de Von 1925 bis 1927 querte die Meteor vierzehnmal den Atlantik zwischen Afrika und Südamerika. Mit dem neuen Echolot maß sie etwa 67.000-mal die Tiefe und zeigte, dass der Rücken in der Mitte des Ozeans ein Gebirge ist. Mit dieser Reise begann die planmäßige Erforschung der Tiefsee.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://www.geomar.de/en/discover/100-years-meteor-expedition GEOMAR, 100 years Meteor expedition
+
+= steel:Calypso | civil | france | 1950 | 1996
+model calypso
+built 1942 | Seattle, Ballard Marine Railway | Seattle, Ballard Marine Railway
+rig Two diesel engines of 580 horsepower, 10 knots. Diving saucer, helicopter deck, a chamber with windows under the bow | Zwei Dieselmotoren mit je 580 PS, 10 Knoten. Tauchende Untertasse, Hubschrauberdeck, Beobachtungskammer unter dem Bug
+crew 27 | 27
+en A wooden minesweeper from Seattle that Jacques-Yves Cousteau turned into the most famous research ship of the world. From 1950 he sailed with her on every ocean, and his films showed millions of people life under water for the first time. A barge sank her at Singapore in 1996. She has waited for her restoration since.
+de Ein hölzerner Minensucher aus Seattle, aus dem Jacques-Yves Cousteau das berühmteste Forschungsschiff der Welt machte. Ab 1950 fuhr er mit ihr über alle Meere, und seine Filme zeigten Millionen Menschen zum ersten Mal das Leben unter Wasser. 1996 versenkte ein Lastkahn sie in Singapur. Seitdem wartet sie auf ihre Restaurierung.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://thesea.org/jacques-cousteau-calypso/ TheSea.org, Calypso
+
+= steel:Glomar Challenger | civil | usa | 1968 | 1983
+model glomar
+built 1968 | Orange, Texas, Levingston | Orange in Texas, Levingston
+rig Diesel-electric. Thrusters in bow and stern hold her over the drill hole. Derrick 59 metres above the water | Dieselelektrisch. Querstrahler an Bug und Heck halten sie über dem Bohrloch. Bohrturm 59 Meter über dem Wasser
+en She drilled into the floor of the oceans at 624 places and brought up nearly 100 kilometres of core. The cores showed that the sea floor grows older the farther it lies from the ridges in the middle, which proved that the continents move. They also showed that the Mediterranean had once almost dried up.
+de Sie bohrte an 624 Stellen in den Boden der Ozeane und holte fast 100 Kilometer Bohrkerne herauf. Die Kerne zeigten, dass der Meeresboden immer älter wird, je weiter er von den Rücken in der Mitte entfernt liegt. Das bewies, dass die Kontinente wandern. Sie zeigten auch, dass das Mittelmeer einst fast ausgetrocknet war.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://deepseadrilling.org/about.htm Deep Sea Drilling Project, about
+see https://library.ucsd.edu/dc/object/bb3618821j UC San Diego Library, Glomar Challenger, for the measures
+
+= steel:Rainbow Warrior | civil | britain | 1978 | 1985
+model rainbow
+built 1955 | Aberdeen | Aberdeen
+rig Diesel engine, and sails from 1985 | Dieselmotor, ab 1985 auch Segel
+fate Sunk at Auckland on 10 July 1985 | Am 10. Juli 1985 in Auckland versenkt
+en A former research trawler that Greenpeace bought in 1977 and sent against whaling, seal hunting and the dumping of nuclear waste. In July 1985 she lay at Auckland, ready to protest against French nuclear tests, when two mines tore her open. The photographer Fernando Pereira died. Agents of the French secret service had laid them, and the French defence minister had to resign.
+de Ein früherer Forschungstrawler, den Greenpeace 1977 kaufte und gegen Walfang, Robbenjagd und das Versenken von Atommüll einsetzte. Im Juli 1985 lag sie in Auckland, bereit zum Protest gegen französische Atomtests, als zwei Minen sie aufrissen. Der Fotograf Fernando Pereira starb. Agenten des französischen Geheimdienstes hatten sie gelegt, und der französische Verteidigungsminister musste zurücktreten.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Heights, colours and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Höhen, Farben und kleine Teile sind geschätzt.
+see https://digitalnz.org/stories/647868e1a468ae00467765a4 DigitalNZ, Bombing of Rainbow Warrior
