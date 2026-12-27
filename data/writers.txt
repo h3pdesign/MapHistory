@@ -92,7 +92,7 @@ s A shoemaker who wrote more than 6,000 poems and plays.|Ein Schuhmacher, der ü
 t The son of a tailor from Nuremberg walked through Germany for five years as a journeyman, then made shoes, and in the evening verses. He wrote more than 4,000 songs of the mastersingers, about 85 Shrovetide plays and many tales. Goethe rediscovered him, and Wagner made him the hero of an opera.|Der Schneidersohn aus Nürnberg zog fünf Jahre als Geselle durch Deutschland, dann machte er Schuhe und am Abend Verse. Er schrieb über 4000 Meisterlieder, rund 85 Fastnachtspiele und viele Schwänke. Goethe entdeckte ihn wieder, und Wagner machte ihn zum Helden einer Oper.
 w 1523|Die Wittenbergisch Nachtigall|The Nightingale of Wittenberg|Praise of Luther in 700 lines, printed everywhere at once.|Ein Lob Luthers in 700 Versen, sofort überall gedruckt.
 w 1550|Der farend Schuler im Paradeiß|The Travelling Student in Paradise|A cheeky student sells news of the dead to a farmer’s wife.|Ein frecher Student verkauft einer Bäuerin Nachrichten von einem Toten.
-v Wach auff, es nahent gen dem tag!|Awake, the day is drawing near!|The Nightingale of Wittenberg, 1523~Die Wittenbergisch Nachtigall, 1523
+v Wacht auff, es nahent gen dem tag!|Awake, the day is drawing near!|The Nightingale of Wittenberg, 1523~Die Wittenbergisch Nachtigall, 1523
 p 11.077 49.453|1494|Nuremberg~Nürnberg|Born and died here; master of shoemakers and singers.|Hier geboren und gestorben; Meister der Schuhmacher und Sänger.
 p 11.575 48.137|1514|Munich~München|Writes his first songs as a journeyman.|Dichtet als Geselle seine ersten Lieder.
 e 1494|Birth of Hans Sachs
@@ -402,7 +402,7 @@ t A lady of the Westphalian nobility, very short-sighted, who saw the smallest t
 w 1842|Die Judenbuche|The Jew’s Beech|A murder in a Westphalian village, and a tree that does not forget.|Ein Mord in einem westfälischen Dorf und ein Baum, der nicht vergisst.
 w 1844|Gedichte|Poems|With the Boy on the Moor and the poems of the heath.|Mit dem Knaben im Moor und den Heidebildern.
 w 1851|Das geistliche Jahr|The Spiritual Year|Doubt and faith for every Sunday, printed after her death.|Zweifel und Glaube für jeden Sonntag, nach ihrem Tod gedruckt.
-v O schaurig ist’s über’s Moor zu gehn, wenn es wimmelt vom Heiderauche.|How eerie it is to cross the moor when it swarms with heath smoke.|Der Knabe im Moor, 1842~Der Knabe im Moor, 1842
+v O schaurig ist’s über’s Moor zu gehn, wenn es wimmelt vom Haiderauche.|How eerie it is to cross the moor when it swarms with heath smoke.|Der Knabe im Moor, 1842~Der Knabe im Moor, 1842
 p 7.5 51.97|1797|Hülshoff|Born in the moated castle near Münster.|Geboren in der Wasserburg bei Münster.
 p 9.27 47.694|1841|Meersburg|Writes and dies in the old castle above the lake.|Schreibt und stirbt in der alten Burg über dem See.
 e 1797|Birth of Annette von Droste-Hülshoff
@@ -532,7 +532,7 @@ t Born a countess Dubsky in Moravia, she first spoke Czech and French. For twent
 w 1880|Aphorismen|Aphorisms|Whole novels in one sentence.|Ganze Romane in einem Satz.
 w 1883|Krambambuli||A dog between two masters.|Ein Hund zwischen zwei Herren.
 w 1887|Das Gemeindekind|Their Pavel|The son of a murderer makes himself a decent man.|Der Sohn eines Mörders macht aus sich einen anständigen Menschen.
-v Der Gescheitere gibt nach! Eine traurige Wahrheit; sie begründet die Weltherrschaft der Dummheit.|The cleverer one gives in! A sad truth; it is the foundation of the world rule of stupidity.|Aphorismen, 1880~Aphorismen, 1880
+v Der Gescheitere gibt nach! Ein unsterbliches Wort. Es begründet die Weltherrschaft der Dummheit.|The cleverer one gives in! An immortal saying. It is the foundation of the world rule of stupidity.|Aphorismen, 1880~Aphorismen, 1880
 p 17.2 49.25|1830|Zdislawitz (Zdislavice)|Born in the castle, and buried here.|Geboren im Schloss und hier begraben.
 p 16.372 48.208|1863|Vienna~Wien|Writes in the Rotenturmstrasse, among her clocks.|Schreibt in der Rotenturmstraße zwischen ihren Uhren.
 l storm|shared with her the art of the short tale|teilte mit ihr die Kunst der kurzen Erzählung

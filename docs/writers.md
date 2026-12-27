@@ -24,7 +24,7 @@ An event is linked by its year and English title, so a renamed event must be ren
 
 - Lives and dates: Deutsche Biographie (the pages of the writers in German link to their entries), museums and societies of the writers, compared with Wikidata.
 - Portraits: Wikimedia Commons, only public domain, CC0, CC BY and CC BY-SA. Name and licence stand below each picture.
-- Sentences by the writers come only from those who died before 1956. Many were compared with old editions. Those of Wolfram, Gottfried, Hartmann, Sachs, Gryphius, Klopstock, Hölderlin, Novalis, Eichendorff, Droste, Büchner, Ebner-Eschenbach, Rilke, Lasker-Schüler, Tucholsky and Roth were not.
+- Sentences by the writers come only from those who died before 1956 and were compared with editions of their works, or with books that quote them, in Project Gutenberg and the Internet Archive. Hans Sachs, Droste-Hülshoff and Ebner-Eschenbach stand in the wording of those editions.
 - Fontane's ballads follow the Gedichte in the edition of 1908. The English lines were made for this museum and do not rhyme.
 - Map of the walks: relief and waters of today, as on the globe.
 
