@@ -70,6 +70,8 @@ export function createArt(leave){
     <div class="slides" tabindex="-1" hidden><figure></figure><div class="slideText"></div><div class="slideBar"><button data-by="-1"></button><button data-play></button><button data-by="1"></button><span></span><button data-zoom></button><button data-end></button></div></div>`
   document.body.append(el)
   const q=s=>el.querySelector(s),header=q('header'),wall=q('.artWall'),one=q('.artOne'),search=q('input'),choice=q('select'),slides=q('.slides'),tools=q('.artTools')
+  let nav=museumNav('art')
+  header.after(nav)
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -171,7 +173,8 @@ export function createArt(leave){
         for(const i of room.items)i.section=el
         return {...room,el}
       })
-      wall.replaceChildren(museumNav('art'),...mode==='musician'?[]:[painters.el],...shown.map(room=>room.el))
+      const next=museumNav('art');nav.replaceWith(next);nav=next
+      wall.replaceChildren(...mode==='musician'?[]:[painters.el],...shown.map(room=>room.el))
       painters.el.classList.toggle('all',mode==='atelier')
       if(mode!=='musician')painters.render()
       wall.scrollTop=0
@@ -233,7 +236,7 @@ export function createArt(leave){
     trail=[]
     one.hidden=true
     one.replaceChildren()
-    wall.hidden=tools.hidden=plan.el.hidden=false
+    wall.hidden=nav.hidden=tools.hidden=plan.el.hidden=false
     one.classList.remove('onWall')
     drawWall()
     plan.draw()
@@ -344,7 +347,7 @@ export function createArt(leave){
     one.classList.toggle('light',!x.kind&&pale(x.hall.c))
     if(!x.kind)one.style.setProperty('--wall',x.hall.c)
     one.replaceChildren(bar,make('div',x.kind?'personPage':'artPage',...x.kind?aboutPerson(x):workPage(x)))
-    wall.hidden=tools.hidden=plan.el.hidden=true
+    wall.hidden=nav.hidden=tools.hidden=plan.el.hidden=true
     one.hidden=false
     one.scrollTop=0
     one.focus({preventScroll:true})

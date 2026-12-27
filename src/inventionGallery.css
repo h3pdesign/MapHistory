@@ -2,6 +2,9 @@
 #atlas .inventionGallery [hidden]{display:none}
 #atlas .inventionGallery>header{flex:none;z-index:auto;height:var(--head);border-bottom:1px solid var(--line)}
 #atlas .galleryWall .hall{padding:0;border:0}
+/* Without the globe behind it, the arrow leads back. */
+#atlas.pageOnly .inventionGallery [data-close]{display:none}
+.inventionGallery>.museumNav{flex:none}
 .inventionGallery>header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .inventionGallery>header>span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #atlas .inventionGallery [data-all]{padding:0 12px 0 9px;gap:7px;background:var(--tint);color:var(--accent)}
@@ -90,6 +93,7 @@
 #atlas .onStand .setGoing{position:absolute;z-index:1;right:18px;bottom:18px;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;background:#fff;color:#17443b;box-shadow:0 3px 12px #0006}
 .onStand .setGoing svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:900px){
+  #atlas .inventionGallery[open]:has(.sections){padding-bottom:var(--tabs)}
   #atlas .galleryOne.exhibited{display:block;overflow:auto}
   .onShow{height:min(46dvh,420px);padding:14px;box-sizing:border-box}
   .onShow:has(.technicalDrawing){height:auto}
@@ -98,7 +102,7 @@
   .onShow .framed{--grow:1.05;padding:14px;border-width:9px}
 }
 @media(max-width:650px){
-  #atlas .inventionGallery[open]{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+  #atlas .inventionGallery[open]{padding-top:env(safe-area-inset-top);box-sizing:border-box}
   .galleryTools{padding:8px 12px}
   .galleryTools input{flex:0 0 118px;min-width:0;font-size:16px}
   .galleryTools:not(:has(.campaigns:not([hidden]))) input{flex:1}
@@ -110,6 +114,7 @@
   .galleryTools .galleryTabs{flex:0 0 100%}
   #atlas .galleryTools .galleryTabs~.campaigns{flex:1 1 0;min-width:0}
   .near>header>span{display:block}
+  #atlas .near>header>:is(.musicChoice,.languageChoice){display:none}
   .galleryTabs{flex:1}
   .galleryWall .framed{padding:calc(7px*min(1,var(--show)));border-width:5px}
   .galleryWall .hallWall .framed{--grow:calc(.56*var(--show))}

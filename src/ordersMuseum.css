@@ -1,5 +1,9 @@
 /* The museum of monks and nuns: halls, model plans and the day by the hour, inside the overview of the orders. */
 .ordersOverview .museumNav{flex:none}
+#atlas .ordersMuseum.page[open]{inset:0;width:100vw;height:100dvh;margin:0;padding:0;border-radius:0}
+@media(max-width:900px){#atlas .ordersMuseum.page[open]{padding-bottom:var(--tabs)}}
+#atlas .ordersMuseum.page>header{flex:none;z-index:auto;height:var(--head);border-bottom:1px solid var(--line)}
+.ordersMuseum.page>.overviewHead>.icon{display:none!important}
 #atlas .ordersOverview .museumNav a{text-decoration:none}
 .ordersOverview.halls .overviewBody{padding:0}
 .ordersOverview.halls .overviewTools{padding:10px 20px;border-bottom:1px solid var(--line)}

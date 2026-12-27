@@ -7,6 +7,7 @@
 :is(#ships,#models) section{padding:0;border:0}
 :is(#ships,#models) :is(button,a,summary):focus-visible,.shipStage canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .shipTools{grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 24px 12px;border-bottom:1px solid var(--line)}
+.shipTools .museumNav{flex:0 0 calc(100% + 48px);box-sizing:border-box;margin:-14px -24px 0}
 .shipTools :is(input[type=search],select){height:36px;min-width:0;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
 .shipTools input[type=search]{flex:0 1 290px}
 .shipTools select{flex:0 1 215px;width:auto}
@@ -170,6 +171,7 @@
 .shipText details svg{width:13px;height:13px;margin-left:4px;vertical-align:-2px}
 @media(max-width:900px){
   .shipTools{padding:10px 14px;gap:8px}
+  .shipTools .museumNav{flex-basis:calc(100% + 28px);margin:-10px -14px 0}
   .shipTools input[type=search]{flex:1 1 100%;font-size:16px}
   .shipTools select{flex:1 1 40%;font-size:16px}
   .shipWall{padding:12px 14px 28px}

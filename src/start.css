@@ -127,8 +127,10 @@
 #start .museums{display:block;padding:20px 22px 22px;border-color:#17443b;background:radial-gradient(90% 120% at 50% 0,#2f6a5d,#17443b 70%);color:#fff}
 .museums .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 #start .museums h2{margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px;color:#fff}
+.museums li{grid-column:span var(--wide)}
+@media(max-width:1000px){.museums li{grid-column:span var(--narrow)}}
 .museums .head p{margin:0;font-size:14px;color:#ffffffc4}
-.museums ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;margin:18px 0 0;padding:0;list-style:none}
+.museums ul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 24px;margin:18px 0 0;padding:0;list-style:none}
 #start .museums .house{display:block;height:auto;padding:0;border:0;background:none;color:#fff;text-decoration:none;white-space:normal}
 .museums img{display:block;box-sizing:border-box;width:100%;aspect-ratio:16/10;object-fit:cover;border:9px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 8px 14px -4px #000a;transition:filter .15s}
 .museums .house:hover img{filter:brightness(1.08)}

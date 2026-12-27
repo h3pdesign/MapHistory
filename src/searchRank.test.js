@@ -10,6 +10,10 @@ test('the best names come first and accents do not matter',()=>{
 test('loose entries are also found inside of words, but last',()=>{
   assert.deepEqual(names([entry('Jerome','jerome',{loose:true}),entry('Rome','rome',{loose:true})],'rome'),['Rome','Jerome'])
 })
+test('a longer word also finds the names that hold it, but last',()=>{
+  assert.deepEqual(names([entry('Wollhaarmammut'),entry('Mammut')],'Mammut'),['Mammut','Wollhaarmammut'])
+  assert.deepEqual(names([entry('Jerome')],'rome'),[])
+})
 test('an empty or strange search finds nothing and does not fail',()=>{
   assert.equal(search([entry('Rome')],termsOf('  '),4,'en').count,0)
   assert.equal(search([entry('Rome')],termsOf('(*['),4,'en').count,0)
