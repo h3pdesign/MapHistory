@@ -74,6 +74,14 @@ const rooms={
     {image:'army/models/poilu.webp',x:355,top:812,high:280},
     {image:'battles/tables/dday.webp',x:800,top:826,high:215},
     {image:'aviation/planes/camel.webp',x:1240,top:806,high:190}]},
+  // Three who were enslaved and told of it: Diallo, Equiano, Jacobs, with books of their own words.
+  slavetrade:{wall:['#46525c','#12171c'],floor:['#4a4038','#181410'],plinth:'#6b5642',light:'#f3efe4',table:true,pieces:[
+    {image:'slavetrade/diallo.webp',frame:true,x:352,top:215,high:265},
+    {image:'slavetrade/equiano.webp',frame:true,x:800,top:160,high:400},
+    {image:'slavetrade/jacobs.webp',frame:true,x:1248,top:215,high:265},
+    {x:372,top:806,high:225,volumes:[{w:56,h:222,colour:'#3b2a20',label:'#5b1512',title:'Omar/ibn Said',author:'1831'},{w:50,h:208,colour:'#24405e',title:'Baquaqua',author:'1854',kind:'cloth'}]},
+    {x:800,top:810,high:150,lying:true,volumes:[{w:52,h:330,colour:'#5e2c18',label:'#3a0f0c',title:'Olaudah Equiano'},{w:42,h:290,colour:'#22452f',title:'Mary Prince',kind:'cloth',shift:8}]},
+    {x:1240,top:806,high:225,volumes:[{w:54,h:216,colour:'#4b1f2d',label:'#1d1a18',title:'Frederick/Douglass',author:'1845'},{w:48,h:204,colour:'#6b4a1f',label:'#1d2a3d',title:'Harriet/Jacobs',author:'1861'}]}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
