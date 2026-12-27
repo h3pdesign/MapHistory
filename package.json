@@ -4,9 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "ships": "node scripts/ships.mjs",
+    "postinstall": "npm run ships",
+    "predev": "npm run ships",
     "dev": "vite",
+    "prebuild": "npm run ships",
     "build": "vite build --base=./",
     "preview": "vite preview",
+    "pretest": "npm run ships",
     "test": "node --test"
   },
   "dependencies": {
