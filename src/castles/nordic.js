@@ -88,7 +88,9 @@ export function nordic(k,m,{brick='#b06a50',pale='#d9cdb8',copper='#6f9c86',tile
     k.using({ink:roof,kind:TILES},()=>k.roof(c,f.long,deep,eaves,ridge-eaves,{over:.35,...hip?{hip}:{gable:{ink,kind}}}))
     return f
   }
-  return {at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
+  /** A gun on a carriage with two wheels: t the direction it looks to, up the height of its ground. */
+  const gun=(x,z,t,up=0,{wood='#a5342c',barrel='#4d6a5c'}={})=>{const a=t/57.2958,s=Math.sin(a),q=-Math.cos(a),p=(l,w,y)=>[x+s*l-q*w,y+up,z+q*l+s*w];loose(wood,WOOD,()=>{for(const w of [-.42,.42]){k.beam(p(.6,w*.7,.95),p(-2.2,w*.3,.25),.16,.34);for(let i=0;i<10;i++){const b=i/10*6.2832,d=(i+1)/10*6.2832;k.beam(p(Math.cos(b)*.75,w*1.7,.75+Math.sin(b)*.75),p(Math.cos(d)*.75,w*1.7,.75+Math.sin(d)*.75),.1);if(i%2)k.beam(p(0,w*1.7,.75),p(Math.cos(b)*.75,w*1.7,.75+Math.sin(b)*.75),.06)}}k.beam(p(0,-.75,.75),p(0,.75,.75),.12)});loose(barrel,IRON,()=>{k.beam(p(-1,0,1.1),p(.4,0,1.2),.4);k.beam(p(.4,0,1.2),p(1.9,0,1.32),.28)})}
+  return {gun,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
 }
 /** Ground around water: rings of water, its bed and how wide the bank is. Gives a function (x, z, height of the land). */
 export function lakes(rings,{water,deep=2,bank=3}){

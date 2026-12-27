@@ -262,7 +262,7 @@ function works(k,ground,m,n,{person,tree,boat,banner},story){
   /* ---- Flag battery ---- */
   story(['Flag battery','Flaggenbatterie'],['The guns were cast at Frederiksværk in the 1760s and have stood here since about 1900. They are still fired as a salute.','Die Geschütze wurden in den 1760er Jahren in Frederiksværk gegossen und stehen seit etwa 1900 hier. Noch heute feuern sie Salut.'],()=>{
     flat([[62,-24.5],[80,-23.5],[83.8,-59.5],[78,-64.4],[50,-53.5],[52,-46]],'#b0a797',.08)
-    const gun=(x,z,t)=>{const a=t/57.2958,s=Math.sin(a),q=-Math.cos(a),p=(l,w,y)=>[x+s*l-q*w,y+.1,z+q*l+s*w];loose('#a5342c',WOOD,()=>{for(const w of [-.42,.42]){k.beam(p(.6,w*.7,.95),p(-2.2,w*.3,.25),.16,.34);for(let i=0;i<10;i++){const b=i/10*6.2832,d=(i+1)/10*6.2832;k.beam(p(Math.cos(b)*.75,w*1.7,.75+Math.sin(b)*.75),p(Math.cos(d)*.75,w*1.7,.75+Math.sin(d)*.75),.1);if(i%2)k.beam(p(0,w*1.7,.75),p(Math.cos(b)*.75,w*1.7,.75+Math.sin(b)*.75),.06)}}k.beam(p(0,-.75,.75),p(0,.75,.75),.12)});loose('#4d6a5c',IRON,()=>{k.beam(p(-1,0,1.1),p(.4,0,1.2),.4);k.beam(p(.4,0,1.2),p(1.9,0,1.32),.28)})}
+    const gun=(x,z,t)=>n.gun(x,z,t,.1)
     for(let i=0;i<10;i++)gun(77.4+i*.31,-26-i*3.2,95);for(let i=0;i<7;i++)gun(74-i*4,-59.2+i*1.6,22)
     banner(84.2,-63.6,1.3,{h:15,wide:4.4,high:2.8,ink:'#b52a30',mark:'cross',turn:200})
     for(const [x,z,t] of [[74,-40,80],[72,-50,120],[75,-33,95],[66,-46,300]])person(x,z,t,{y:.1})
