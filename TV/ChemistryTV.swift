@@ -135,7 +135,8 @@ struct ElementCabinet: View {
             .accessibilityLabel(name).accessibilityValue(shown).accessibilityIdentifier("cabinetSlider")
     }
 }
-private struct CaseButton: ButtonStyle {
+/// A case of the periodic table.
+struct CaseButton: ButtonStyle {
     func makeBody(configuration:Configuration)->some View {Face(configuration:configuration)}
     private struct Face: View {
         let configuration:Configuration

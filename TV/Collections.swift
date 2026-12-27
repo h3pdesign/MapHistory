@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),bench(String,preset:String?=nil),astronomer(String),napoleon(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),bench(String,preset:String?=nil),astronomer(String),napoleon(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -67,7 +67,8 @@ enum Destination: Hashable {
         if let start=AviationStart(link:link) {self = .aviation(start);return}
         if link=="#forster" {self = .expeditions(nil);return}
         if link.hasPrefix("#castles?castle="),case let id=link.dropFirst(16).prefix(while:{ $0 != "&" }),CastlePlan.all.contains(where:{ $0.id==id }) {self = .castle(String(id));return}
-        if link=="#castles" {self = .models(.init(group:"castles"));return}
+        if link.hasPrefix("#castles?part="),case let id=String(link.dropFirst(14)),let castle=CastlePlan.all.first(where:{ $0.parts.contains { $0.id==id } }) {self = .castle(castle.id,part:id);return}
+        if link=="#castles" || link.hasPrefix("#castles?hall=") {self = .museum("castles");return}
         if link.hasPrefix("#forster?route=") {self = .journey(String(link.dropFirst(15)));return}
         if let id=parts.first,BattleInfo.all.contains(where:{ $0.id==id }) {self = .battle(id);return}
         switch link {
@@ -121,7 +122,7 @@ enum Destination: Hashable {
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
         case .battle(let id,let phase): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle,phase:phase)}
-        case .castle(let id): CastleTV(id)
+        case .castle(let id,let part): CastleTV(id,part:part)
         case .city(let id): NeedsPro(title:CityPlan.title(id)) {CityTV(id)}
         case .maps(let id): RegionalTV(start:id)
         case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
@@ -218,6 +219,7 @@ struct Section: Identifiable {
                     Entry(title:["Monks and nuns","Mönche und Nonnen"],route:.museum("orders")),Entry(title:["Daily life in a monastery","Alltag im Kloster"],route:.museum("orders",view:"day")),
                     Entry(title:["Famous animals","Berühmte Tiere"],route:.museum("biology")),Entry(title:["The human body","Der menschliche Körper"],route:.museum("biology",view:"body")),Entry(title:["Beginning of life","Beginn des Lebens"],route:.museum("biology",view:"life")),
                     Entry(title:["Museum of chemistry","Museum der Chemie"],route:.museum("chemistry")),Entry(title:["Chemistry laboratory","Chemisches Labor"],route:.museum("chemistry",view:"lab")),
+                    Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),
                     Entry(title:["Museum of writers","Museum der Schriftsteller"],route:.museum("writers")),Entry(title:["Fontane’s room","Fontanes Zimmer"],route:.museum("writers",view:"fontane")),
                     Entry(title:["Napoleon","Napoleon"],route:.museum("napoleon")),Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
                     Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
@@ -432,7 +434,7 @@ struct Section: Identifiable {
         let all=CastlePlan.all
         return Section(id:"castles",title:["Castles in 3D","Burgen in 3D"],
                 text:["Walk around castles and palaces rebuilt from official surveys and measured plans. Krak, Bodiam and Conwy can also be seen in several years and cut open.","Gehen Sie um Burgen und Schlösser herum, nachgebaut aus amtlichen Vermessungen und Plänen. Krak, Bodiam und Conwy lassen sich auch in mehreren Jahren zeigen und aufschneiden."],
-                route:.models(.init(group:"castles")),entries:[Entry(title:["All \(all.count) castles in 3D","Alle \(all.count) Burgen in 3D"],route:.models(.init(group:"castles")))]
+                route:.models(.init(group:"castles")),entries:[Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),Entry(title:["All \(all.count) castles in 3D","Alle \(all.count) Burgen in 3D"],route:.models(.init(group:"castles")))]
                     + all.prefix(6).map { Entry(title:$0.name,years:years($0.years),route:.castle($0.id)) })
     }
     private static var maps:Section {
@@ -495,7 +497,7 @@ struct CollectionHome: View {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
         }
-        if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
+        if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry","mix"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}
@@ -507,7 +509,7 @@ struct CollectionHome: View {
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):parts.count>2 && parts[1]=="part" ? .init(part:String(parts[2])):parts.count>2 && parts[1]=="order" ? Self.ordered(String(parts[2])):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
-            if section.id=="castles" {return [.castle(String(parts[1]))]}
+            if section.id=="castles" {return [.castle(String(parts[1]),part:parts.count>2 ? String(parts[2]):nil)]}
             return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(where:{ $0.id==parts[1] }) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
         }
         #endif

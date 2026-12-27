@@ -13,11 +13,14 @@ import {rooms,shapes} from '../src/regionStories.js'
 import {ages,byAge,makerOf,regions,smallFile} from '../src/regions.js'
 import {halls as romanHalls} from '../src/rulersHalls.js'
 import {battles as fought} from '../src/battles/index.js'
+import {castles3d} from '../src/castles/index.js'
+import {halls as castleHalls,parts as castleParts} from '../src/castles/halls.js'
 import {landModels,landPicture} from '../src/land/register.js'
 import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
 import {chart} from '../src/napoleonMuseum/march.js'
 import {experiments} from '../src/chemistry/labList.js'
 import {elements,halls as elementHalls} from '../src/chemistry/elements.js'
+import {chemistryOf,mixShelf} from './tv-mix.mjs'
 import {lines} from '../src/chemistry/lines.js'
 import {elements as found,cell} from '../src/labs/chemistry.js'
 import {benches} from '../src/workshop/list.js'
@@ -36,6 +39,7 @@ export async function packMuseums({out,save,pair,families,run,sips,known}){
   await save('museums/rulers',{title:['Rulers and historians','Herrscher und Historiker'],views:[await romans(out),await japanese(out),await writers(out)]})
   await save('museums/orders',await monasteries(out,families,run,sips))
   await save('museums/battles',await battles(out))
+  await save('museums/castles',await castles(out))
   await stars(out,save,known)
   await napoleon(out,save,known,run,sips)
   await chemistry(out,save)
@@ -49,6 +53,21 @@ async function battles(out){
   const count=battleHalls.reduce((sum,hall)=>sum+hall.battles.length,0)
   return {title:['Battles','Schlachten'],views:wings.map(([id,...tab])=>({id,tab,text:id==='sea'?undefined:[`${count} battles from antiquity to the Second World War, as table models with measured hills, tin soldiers and ships. Choose one to follow it phase by phase.`,`${count} Schlachten von der Antike bis zum Zweiten Weltkrieg, als Tischmodelle mit gemessenen Hügeln, Zinnsoldaten und Schiffen. Wählen Sie eine, um sie Phase für Phase zu verfolgen.`],
     halls:battleHalls.map(({title,dates,text,wall,battles})=>({title,dates,text,wall,standing:battles.filter(b=>id!=='sea'||b.sea).map(b=>({picture:`museums/battles/${b.id}.webp`,ratio:+(stills[b.id][0]/stills[b.id][1]).toFixed(3),name:b.name,lines:[b.date,b.sides],go:['battle',b.id]}))})).filter(hall=>hall.standing.length)}))}
+}
+/** A piece of land with every castle on its table, and in the first hall what the parts of a castle were for. */
+async function castles(out){
+  const folder='museums/castles/'
+  await mkdir(out+'/'+folder+'parts',{recursive:true})
+  // A castle whose table is not drawn yet hangs its view there, as on the website.
+  const tables=new Set((await readdir('public/castles/tables')).map(file=>file.replace('.webp','')))
+  await Promise.all([...tables].map(id=>copyFile(`public/castles/tables/${id}.webp`,`${out}/${folder}${id}.webp`)))
+  await Promise.all(castleParts.map(({id})=>copyFile(`public/castles/parts/${id}.webp`,`${out}/${folder}parts/${id}.webp`)))
+  const years=([from,to=from])=>from===to?String(from):from+'–'+to
+  return {title:['Museum of castles and palaces','Museum der Burgen und Schlösser'],views:[{id:'halls',tab:['Halls','Säle'],title:['Castles to walk around','Burgen zum Umrunden'],
+    text:[`${castles3d.length} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.`,`${castles3d.length} Burgen und Schlösser als Modelle auf dem Tisch, nachgebaut aus Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Jedes öffnet sich in 3D.`],
+    halls:[{title:['The parts of a castle','Die Teile einer Burg'],wall:'#8a7a5c',text:['What each wall, tower and ditch was for. Choose a picture to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Bild, um im Modell vor der echten Stelle zu stehen.'],
+      hanging:castleParts.map(({id,castle,name,text})=>({picture:`${folder}parts/${id}.webp`,ratio:+(640/440).toFixed(3),name,lines:[text,castle.name],go:['castle',castle.id,id]}))},
+    ...castleHalls.map(({title,dates,text,wall,castles})=>({title,dates,text,wall,standing:castles.map(c=>({picture:tables.has(c.id)?`${folder}${c.id}.webp`:`models/start-castle-${c.id}.webp`,ratio:tables.has(c.id)?1.067:1.5,name:c.name,lines:[c.place,[years(c.years),years(c.years)]],go:['castle',c.id]}))}))]}]}
 }
 /** The places of a life, their years as src/lifeMap.js writes them. */
 const lifePlaces=list=>list.map(([years,en,de,what,was])=>({when:both((l,t)=>years.replace(/~/g,t('c. ','um ')).replace(/(^|\s)-(\d+)/g,(_,gap,value)=>gap+value+t(' BCE',' v. Chr.')).replace(/^–/,t('until ','bis '))),name:[en,de],text:[what,was]}))
@@ -217,13 +236,16 @@ async function chemistry(out,save){
       const discovery=e.entry&&[{name:['How it was discovered','Zur Entdeckung'],go:['science',e.entry]}]
       return {kind:'element',id:e.sign,halls:['elements'],name:[`${e.name[0]} (${e.sign})`,`${e.name[1]} (${e.sign})`],ask:e.shown,when:same(e.number+' · '+e.sign),entries:[],picture:picture(e.sign),text:e.text,
         note:e.hall==='atoms'||e.shown[0].startsWith('Nothing')?['Nobody has seen this element. The empty jar stands for that.','Dieses Element hat niemand gesehen. Dafür steht die leere Glocke.']:['The model is built after photographs and descriptions, it is not a scan. Values: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020.','Das Modell ist nach Fotografien und Beschreibungen gebaut, kein Scan. Werte: CRC Handbook of Chemistry and Physics, IUPAC, NUBASE2020.'],
-        links:[...experiments.filter(own=>own.signs?.includes(e.sign)).map(lab),...discovery||[]],facts:facts(e),lines:lines[e.sign]}
+        links:[...experiments.filter(own=>own.signs?.includes(e.sign)).map(lab),...discovery||[]],facts:facts(e),lines:lines[e.sign],...chemistryOf(e.sign)}
     }),
     ...experiments.map(own=>({kind:'chemistry',id:own.id,halls:['chemistry'],name:own.title,ask:own.ask,entries:[],picture:`${folder}labs/${own.id}.webp`,text:own.text,
       links:[...(own.signs||[]).map(sign=>({name:elements.find(e=>e.sign===sign).name,go:['element',sign]})),...own.entry?[{name:['How it was discovered','Zur Entdeckung'],go:['science',own.entry]}]:[]]}))]
   await save('chemistry/tables',tables)
+  await save('chemistry/shelf',mixShelf())
   await save('museums/chemistry',{title:['Museum of chemistry','Museum der Chemie'],views:[
     {id:'cabinet',tab:['Periodic table','Periodensystem'],title:['Everything there is','Alles, was es gibt'],text:['118 elements make up the world, from hydrogen to oganesson. Each stands here behind glass, as it looks, and where nobody has ever seen one the jar is empty.','118 Elemente bilden die Welt, vom Wasserstoff bis zum Oganesson. Jedes steht hier hinter Glas, wie es aussieht, und wo noch niemand eines gesehen hat, bleibt die Glocke leer.'],halls:[]},
+    {id:'mix',tab:['Combine','Kombinieren'],title:['What happens if …','Was geschieht, wenn …'],text:['Put up to three elements or substances together, heat them, press them, strike a spark. What comes out is calculated from measured energies.','Geben Sie bis zu drei Elemente oder Stoffe zusammen, erhitzen Sie sie, setzen Sie sie unter Druck, schlagen Sie einen Funken. Was entsteht, wird aus gemessenen Energien berechnet.'],
+      note:['A thought experiment, never a recipe: many of these mixtures burn, burst or poison.','Ein Gedankenexperiment, nie eine Anleitung: Viele dieser Mischungen brennen, platzen oder vergiften.'],halls:[]},
     {id:'halls',tab:['Halls','Säle'],halls:elementHalls.map(h=>{
       const own=elements.filter(e=>e.hall===h.id)
       return {title:h.title,wall:h.wall,text:h.text,dates:own.length===1?undefined:[own.length+' elements',own.length+' Elemente'],standing:own.map(e=>({picture:picture(e.sign),ratio:ratio(e.sign),name:e.name.map(name=>e.sign+'  '+name),lines:[e.shown],go:['element',e.sign]}))}

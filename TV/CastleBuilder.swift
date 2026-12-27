@@ -10,6 +10,8 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     struct Stage:Decodable,Sendable {let year:Int;let name,text:[String]}
     struct Sight:Decodable,Sendable {let name:[String];let at:[Double];let from,up,far:Double;let year:Int?;let sun:[Double]?}
     struct Cut:Decodable,Sendable {let name:[String];let way:[Double];let place:Double;let look:View}
+    /// A part that the museum of castles explains, and the sight or cut that shows it.
+    struct Part:Decodable,Sendable {let id:String;let name,text:[String];let sight,cut:Int?}
     struct Soil:Decodable,Sendable {let uGrass,uDry,uSoil,uRock,uTree,uPath,uWater:String}
     struct Sea:Decodable,Sendable {let y:Double;let ink:String}
     let id:String
@@ -21,6 +23,7 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     let home:View
     let sights:[Sight]
     let cuts:[Cut]
+    let parts:[Part]
     let story:[[String]]
     let about:[String]
     /// Whether its walls come from an official survey.
@@ -111,6 +114,8 @@ enum CastleBuilder {
         guard let source=CollectionFiles.text("builder.js"),let land=CollectionFiles.data("castles/"+id+".hull"),let js=JSContext(),let ref=js.jsGlobalContextRef else {return nil}
         js.exceptionHandler={ _,error in NSLog("Castles: %@ %@",error?.toString() ?? "",error?.objectForKeyedSubscript("stack")?.toString() ?? "") }
         js.evaluateScript(source)
+        // The castle is there when this call returns, since nothing in it waits for anything.
+        js.objectForKeyedSubscript("castles")?.invokeMethod("prepare",withArguments:[id])
         let bytes=UnsafeMutableRawPointer.allocate(byteCount:max(1,land.count),alignment:16)
         land.copyBytes(to:bytes.assumingMemoryBound(to:UInt8.self),count:land.count)
         guard let buffer=JSObjectMakeArrayBufferWithBytesNoCopy(ref,bytes,land.count,{ bytes,_ in bytes?.deallocate() },nil,nil),
