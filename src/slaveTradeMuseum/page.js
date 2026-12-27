@@ -54,7 +54,7 @@ function tips(host){
   host.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const b=e.target.getBoundingClientRect();at(e.target,b.left+b.width/2,b.top)})
   host.addEventListener('focusout',()=>tip.hidden=true)
 }
-const cited=ids=>ids.map((id,i)=>{const {name,url}=sources.get(id);return [i?'; ':'',Object.assign(make('a','',name,createElement(ExternalLink)),{href:url,target:'_blank',rel:'noopener'})]})
+const cited=ids=>ids.flatMap((id,i)=>{const {name,url}=sources.get(id);return [i?'; ':'',Object.assign(make('a','',name,createElement(ExternalLink)),{href:url,target:'_blank',rel:'noopener'})]})
 /** The page of a piece. visit(id) opens another one, home() goes back to its hall. */
 export function piecePage(id,{visit,home}){
   const own=pieces.get(id),{hall,kind,figure}=own,row=[...pieces.values()].filter(p=>p.hall===hall),at=row.findIndex(p=>p.id===id)

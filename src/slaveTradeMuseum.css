@@ -108,6 +108,7 @@
 .stMap{position:absolute;inset:0;display:flex;flex-direction:column}
 .stBoard{position:relative;background:#0b1015;flex:1;min-height:0;overflow:hidden}
 .stBoard>:is(canvas,div){position:absolute;inset:0}
+.stBoard canvas{width:100%;height:100%}
 .stBoard>canvas{z-index:1;pointer-events:none}
 .stFlows{z-index:2}
 .stFlows svg{display:block;width:100%;height:100%}
