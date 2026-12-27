@@ -249,10 +249,10 @@ function build(c,detail,fittings,name){
   for(const [f,y,h,arm,z=0,r=1.45] of c.finders||[])for(const q of z?[z,-z]:[0]){tube(X(f),q,r,r,y,y+h);if(detail)spar([X(f),y+h*.55,q-arm],[X(f),y+h*.55,q+arm],r*.34,r*.34,8)}
   start('house')
   // Round and oval parts upright: place, off the centre line, foot, top, half length, half breadth, how: dark, open for a tub, or how far the top leans aft
-  for(const [f,z,y0,y1,a,b,how] of c.drums||[])for(const q of z?[z,-z]:[0])using(how==='dark'?{colour:dark}:{},()=>{tube(X(f),q,a,b,y0,y1,{lid:how!=='open',lean:how>0?-how:0});if(how==='open')using({colour:roof},()=>tube(X(f),q,a*.99,b*.99,y0,y0+.1));if(how==='dark')using({colour:[.01,.01,.01]},()=>face(ring(X(f),q,a*.86,b*.86,round).map(([u,v])=>[u,y1+.02,v]),null,[0,1,0]))})
+  for(const [f,z,y0,y1,a,b,how,lone] of c.drums||[])for(const q of z&&!lone?[z,-z]:[z])using(how==='dark'?{colour:dark}:{},()=>{tube(X(f),q,a,b,y0,y1,{lid:how!=='open',lean:how>0?-how:0});if(how==='open')using({colour:roof},()=>tube(X(f),q,a*.99,b*.99,y0,y0+.1));if(how==='dark')using({colour:[.01,.01,.01]},()=>face(ring(X(f),q,a*.86,b*.86,round).map(([u,v])=>[u,y1+.02,v]),null,[0,1,0]))})
   start('mast')
   // Struts, booms and yards between two points [place, off the centre line, height], on both sides if they stand off the middle
-  if(detail)for(const [a,b,r0,r1=r0] of c.struts||[])for(const s of a[1]||b[1]?[1,-1]:[1])spar([X(a[0]),a[2],s*a[1]],[X(b[0]),b[2],s*b[1]],r0,r1)
+  if(detail)for(const [a,b,r0,r1=r0,lone] of c.struts||[])for(const s of !lone&&(a[1]||b[1])?[1,-1]:[1])spar([X(a[0]),a[2],s*a[1]],[X(b[0]),b[2],s*b[1]],r0,r1)
   if(detail)for(const [f,z,y,l,w=l*.14] of c.craft||[]){
     if(fit){fit.boat(X(f),y,z,l,w*2,l>8.5?'motor':l>7?'launch':'cutter');fit.chocks(X(f),y,z,l,w*2);continue}
     start('boat')

@@ -3,21 +3,21 @@
 import {ship} from './japaneseKit.js'
 import {bridgeOf,flattop} from './japaneseCapital.js'
 
-const flat=[[0,2],[.05,1.3],[.14,.4],[.24,0],[1,0]],broad={fore:.26,aft:.78,stern:.55,flare:3},range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1||1))
+export const flat=[[0,2],[.05,1.3],[.14,.4],[.24,0],[1,0]],broad={fore:.26,aft:.78,stern:.55,flare:3},range=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1||1))
 /** A pole mast */
-const pole=(k,x,foot,high,yards=[[high*.72,3.2]])=>k.tripod(x,foot,foot+(high-foot)*.55,high,{back:3,spread:0,r:.24,yards})
+export const pole=(k,x,foot,high,yards=[[high*.72,3.2]])=>k.tripod(x,foot,foot+(high-foot)*.55,high,{back:3,spread:0,r:.24,yards})
 /** A mast or pair of posts with derricks: how far they reach fore and aft */
-function derrick(k,x,foot,high,reach,{twin=0,top=high*.72}={}){
+export function derrick(k,x,foot,high,reach,{twin=0,top=high*.72}={}){
   if(twin){for(const z of [twin,-twin])k.spar([x,z,foot],[x,z,high],.34,.26);k.spar([x,-twin,high-.8],[x,twin,high-.8],.22);k.drum(x,0,high-.8,4,.12)}
   else pole(k,x,foot,high,[[high*.8,2.6]])
   for(const s of reach.map(Math.sign))for(const z of [1.4,-1.4]){const l=Math.abs(reach.find(r=>Math.sign(r)===s)),q=twin?Math.sign(z)*twin:z*.6,p=[x+s*l,z,foot+(top-foot)*.62];k.spar([x+s*.4,q,foot+1.8],p,.17,.1);k.spar([x,twin?q:.05*z,top],p,.035);k.drum(x+s*1.6,z*1.6,foot,1,.5)}
 }
 /** Hatches with their coamings and wedged covers */
-const hatches=(k,y,w,...list)=>{for(const [a,b] of list){k.block(y,.95,a,b,w);for(let x=a+1.2;x<b;x+=1.5)k.spar([x,0,y+1],[x,w,y+1],.05),k.spar([x,-w,y+1],[x,0,y+1],.05)}}
-const lantern=(k,x0,x1,y,w)=>{k.house(y,2.4,x0,x1,w,{nose:.2});k.house(y+2.4,2.3,x0+.8,x0+6,w*.8,{nose:.3,how:'glass'});k.stage(y+4.7,x0,x0+6.4,w+.9,{nose:.15,flat:1})}
+export const hatches=(k,y,w,...list)=>{for(const [a,b] of list){k.block(y,.95,a,b,w);for(let x=a+1.2;x<b;x+=1.5)k.spar([x,0,y+1],[x,w,y+1],.05),k.spar([x,-w,y+1],[x,0,y+1],.05)}}
+export const lantern=(k,x0,x1,y,w)=>{k.house(y,2.4,x0,x1,w,{nose:.2});k.house(y+2.4,2.3,x0+.8,x0+6,w*.8,{nose:.3,how:'glass'});k.stage(y+4.7,x0,x0+6.4,w+.9,{nose:.15,flat:1})}
 
 // Minelayers: the mines stand on rails that run out at the stern
-const rails=(k,x,...z)=>{const d=k.top(k.L*.8);for(const q of z)for(const e of [q,-q]){for(const g of [.35,-.35])k.spar([x,e+g,d+.12],[k.L*.992,e+g,d+.12],.05);for(let i=x+1;i<k.L*.97;i+=1.9){k.drum(i,e,d+.2,.3,.36,'dark');k.drum(i,e,d+.5,.7,.44)}}}
+export const rails=(k,x,...z)=>{const d=k.top(k.L*.8);for(const q of z)for(const e of [q,-q]){for(const g of [.35,-.35])k.spar([x,e+g,d+.12],[k.L*.992,e+g,d+.12],.05);for(let i=x+1;i<k.L*.97;i+=1.9){k.drum(i,e,d+.2,.3,.36,'dark');k.drum(i,e,d+.5,.7,.44)}}}
 const okinoshima=ship(124.5,15.75,{deck:[[0,8.2],[.34,5.9]],sheer:flat,clipper:4,form:{fore:.38,aft:.72,stern:.55}},k=>{
   const d=5.9;k.turret(19,.3,0,'j14t');k.house(8.2,2.4,25,42,4.8,{nose:.7});bridgeOf(k,27,{foot:10.6,l:12,w:4.6,n:3,arm:2.2});k.tripod(41,8.2,21,33,{back:3.4,spread:2,yards:[[25,4],[29,2]],stages:[[20.6,1.2]]})
   k.house(d,2.5,43,88,4.8,{nose:.3});k.funnel(56,5,3.6,20,{rake:.6,base:d+2.5});for(const x of [48,64])k.tub(x,5,d+3,'a25d',90,1.5,d+2.5);k.lamp(63,2,d+5.6,d+2.5);k.catapult(75,0,d+3.7,{long:16,foot:d+2.5});k.plane(75,0,d+6)
@@ -67,7 +67,7 @@ const irako41=ship(150.5,19,{deck:[[0,10.8],[.12,8.2]],sheer:[[0,1.8],[.1,.4],[.
   for(const x of [54,64,84,94])k.davits(x,8,d+3.4,8.4);k.clutter(d,8,24,31,40,108,120,128)
 })
 /** A fleet tanker: bridge amidships, engines and funnel aft, a gangway over the tanks */
-const oiler=({L,B,h,clipper,mid,aft,funnel,guns,masts,more=()=>{}})=>ship(L,B,{deck:[[0,h+2.4],[.12,h],[mid[0],h+2.4],[mid[1],h],[aft,h+2.4]],sheer:[[0,1.6],[.08,.4],[.2,0],[.88,0],[1,.6]],clipper,form:{fore:.2,aft:.82,stern:.5,flare:3}},k=>{
+export const oiler=({L,B,h,clipper,mid,aft,funnel,guns,masts,more=()=>{}})=>ship(L,B,{deck:[[0,h+2.4],[.12,h],[mid[0],h+2.4],[mid[1],h],[aft,h+2.4]],sheer:[[0,1.6],[.08,.4],[.2,0],[.88,0],[1,.6]],clipper,form:{fore:.2,aft:.82,stern:.5,flare:3}},k=>{
   const d=h,y=d+2.4,b=B/2,[a,z]=mid.map(f=>f*L);k.house(y,2.4,a+1,z-1,b*.66,{nose:.2});lantern(k,a+1.6,z-2,y+2.4,b*.56);k.house(y,2.4,aft*L+4,L*.93,b*.58,{nose:.2,tail:1});k.funnel(L*funnel[0],funnel[1],funnel[2],funnel[3],{rake:.4,base:y+2.4})
   for(const [f,top] of masts)derrick(k,L*f,f>mid[0]&&f<mid[1]||f>aft||f<.12?y:d,top,f>mid[0]&&f<mid[1]?[]:[-9,9]);for(const [f,dir,type] of guns)k.gun(L*f,0,k.top(L*f)+.1,dir,type)
   for(const [p,q] of [[.12*L,a],[z,aft*L]]){k.slab(d+2.3,p,q,1,{nose:.1,flat:1});for(const x of range(p+2,q-2,Math.max(2,Math.round((q-p)/8))))k.posts(d,d+2.2,.8,x);for(const e of [1.8,-1.8,2.3,-2.3])k.spar([p+1,e,d+.4],[q-1,e,d+.4],.13);for(let x=p+4;x<q-2;x+=6)for(const e of [b*.5,-b*.5]){k.drum(x,e,d,.8,.85);k.drum(x+2.4,e*1.3,d,1.1,.16)}}
