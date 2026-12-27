@@ -208,8 +208,8 @@ export function landKit(fine=1){
   const stays=draw=>moving('stay',draw)
   const wheels=(centre,r,draw)=>moving('wheel',draw,{at:spot(centre),r})
   const flies=draw=>moving('rocket',draw,{way:way()})
-  /** The mouth of a barrel that points along x, with its calibre. kind: gun, burst for one that fires fast, mg or rocket. */
-  function muzzle(p,cal,kind='gun'){muzzles.push({at:spot(p),way:way(),cal,kind,part})}
+  /** The mouth of a barrel that points along x, with its calibre. kind: gun, burst for one that fires fast, mg or rocket. arm: its name in src/smallArms.js, for what a man carries. */
+  function muzzle(p,cal,kind='gun',arm){muzzles.push({at:spot(p),way:way(),cal,kind,part,arm})}
   // Weapons that need no powder. An arm with its weapon swings around the shoulder by an angle (once: as in a throw), a spear is
   // thrust forward along x, and what is shot or thrown flies off along x: an arrow, a stone, a spear or a bomb.
   const swings=(shoulder,turn,once,draw)=>moving('swing',()=>{muzzle(shoulder,0,once?'cast':'swing');draw()},{at:spot(shoulder),axis:new T.Vector3(0,0,1).transformDirection(place).toArray(),turn})
