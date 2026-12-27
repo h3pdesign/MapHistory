@@ -839,7 +839,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     if(town)for(const item of now)if(item.rank===9&&'aoh'.includes(item.kind)){if(city.timed&&item.kind==='h'){trace(paint,s,ringsOf(item));paint.strokeStyle='#d8cba6';paint.lineWidth=1.6*s;paint.stroke()}fill(ringsOf(item),{a:'#d3c59c',o:'#7f9a55',h:'#5f8f98'}[item.kind])}
     for(const item of now)if(item.kind==='a'&&item.rank<9||['temple','baths','bathsDome','court'].includes(item.model.kind)){
       const rings=item.parts.map(p=>p.ring)
-      fill(rings,item.kind==='m'?'#b9b98a':'#d9cfb8')
+      fill(rings,item.kind==='m'?'#b9b98a':city.timed?'#bcb09a':'#d9cfb8')
       if(!near||item.kind==='m')continue
       // Slabs of a square, laid along its long side as in lid() of cityModel.js.
       for(const ring of rings){
