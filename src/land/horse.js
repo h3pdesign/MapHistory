@@ -57,6 +57,8 @@ export function horse(k,o,seed=1){
       if(o.high!==false&&!o.horseArmour&&o.cloth)tube([[.26,1.5,.12*s],[.32,1.39,.25*s],[.35,1.24,.3*s]],[[.05,.04],[.055,.045],[.035,.03]],o.holster?[o.holster,'fur']:black,{n:12,steps:3})})
     if(o.high!==false&&!o.horseArmour){turned([[-.2,0],[-.2,.055],[-.192,.064],[.192,.064],[.2,.055],[.2,0]],cloth(o.valise||o.cloth||o.coat),{centre:[-.43,1.545,0],turn:[0,Math.PI/2,0],n:18});if(o.clothTrim)sided(s=>ring([-.43,1.545,.2*s],.05,.005,cloth(o.clothTrim),[],18));for(const z of [-.1,0,.1])ring([-.43,1.545,z],.0655,.004,hide,[],16)}
   }
+  // A rope around the neck is all that a Numidian needs
+  if(o.noBridle){tube(Array.from({length:17},(_,i)=>{const a=i/16*Math.PI*2;return [.76-.09*Math.sin(a)*1.05,1.52+.235*Math.sin(a),.135*Math.cos(a)]}),Array(17).fill(.009),['#a08a5a','cloth'],{n:6,steps:2});return}
   // Girth, bridle and reins, breast strap
   const rein=o.rein||hide,strap=(places,r=.0085)=>tube(places,places.map(()=>[r,.0025]),rein,{n:5,steps:3})
   tube(Array.from({length:9},(_,i)=>{const a=i/8*4.4+Math.PI/2+.94;return [.17,1.13+.342*Math.sin(a),.31*Math.cos(a)]}),Array(9).fill([.022,.004]),rein,{n:6,steps:3,across:[1,0,0]})

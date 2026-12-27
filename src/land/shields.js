@@ -29,17 +29,19 @@ export function shield(k,kind,o,centre,turn){
         stroke([[.2,-.15,.005],[.26,-.2,.004],[.27,-.24,.003]]);for(const [y,z] of [[.225,-.2],[.27,-.17],[.215,-.15]])stroke([[y,z,.004],[y-.02,z-.03,.013],[y-.035,z-.065,.002]]);stroke([[.02,-.2,.004],[-.02,-.185,.016],[-.055,-.21,.004]])
       }
       if(o.emblem==='boss'){turned([[X(.09,0)-.004,.1],[X(.09,0)+.004,.1],[X(0,0)+.004,.075],[X(0,0)+.045,.045],[X(0,0)+.055,.0]],bronze,{n:26});for(let i=0;i<8;i++){const a=i/8*TAU;ball([X(.088,0)+.006,.088*Math.cos(a),.088*Math.sin(a)],.006,bronze,{n:6})}}
+      if(o.emblem==='quarters')for(let i=0;i<4;i++){const line=(t,e)=>Array.from({length:8},(_,j)=>{const a=(i+j/14)*Math.PI/2,y=r*t*Math.cos(a),z=r*t*Math.sin(a);return [X(y,z)+e,y,z]}),at=[.2,.4,.6,.78,.93];loft(at.map(t=>[...line(t,.003),...line(t,-.002).reverse()]),mark)}
+      if(o.emblem==='quarters')turned([[X(0,0)-.012,.09],[X(0,0)+.004,.09],[X(0,0)+.008,.066],[X(0,0)+.04,.05],[X(0,0)+.058,.025],[X(0,0)+.062,0]],metal,{n:24})
       if(o.emblem==='rings')for(const q of [.35,.62])ring([X(r*q,0),0,0],r*q,.008,mark,[0,Math.PI/2,0],40)
     }
     if(kind==='pelta'){
       const edge=a=>{const y=Math.sin(a)*.3,z=Math.cos(a)*.34;return [y>.02?y*(.35+Math.abs(z)*1.9):y,z]};X=(y,z)=>.03-.35*(y*y+z*z);board(edge,face,.012);rim(edge,.009,hide)
       for(const s of [-1,1]){disc(-.06,.13*s,.05,.05,['#f0e8d2','paint']);disc(-.06,.13*s,.022,.022,black,.005,14);stroke([[.02,.07*s,.008],[.035,.14*s,.01],[.01,.2*s,.004]],black)}stroke([[-.17,-.09,.005],[-.2,0,.012],[-.17,.09,.005]],['#8f2a23','paint']);grip(0)
     }
-    if(kind==='scutum'||kind==='ovalscutum'||kind==='oval'||kind==='kite'){
-      const [H,W,bend]={scutum:[.52,.41,.85],ovalscutum:[.6,.375,.6],oval:[.55,.32,.12],kite:[.62,.29,.5]}[kind];X=(y,z)=>.13-z*z*bend
-      const edge={scutum:a=>{const c=Math.cos(a),s=Math.sin(a),q=(Math.abs(c)**14+Math.abs(s)**14)**(-1/14);return [H*s*q,W*c*q]},kite:a=>{const s=Math.sin(a),c=Math.cos(a);return [s>0?s*.32+.12:s*(H+.1)+.12,W*Math.sign(c)*Math.abs(c)**(s<0?1.35:1)]}}[kind]||(a=>[H*Math.sin(a),W*Math.cos(a)])
-      board(edge,face,.01,kind==='scutum'?56:44,6);rim(edge,kind==='scutum'?.0085:.007,kind==='kite'?hide:metal,kind==='scutum'?56:44)
-            if(kind==='scutum'||kind==='oval'){
+    if(['scutum','ovalscutum','oval','kite','gerrhon','cowhide'].includes(kind)){
+      const [H,W,bend]={scutum:[.52,.41,.85],gerrhon:[.6,.31,.25],cowhide:[.66,.27,.12],ovalscutum:[.6,.375,.6],oval:[.55,.32,.12],kite:[.62,.29,.5]}[kind];X=(y,z)=>.13-z*z*bend
+      const edge={scutum:a=>{const c=Math.cos(a),s=Math.sin(a),q=(Math.abs(c)**14+Math.abs(s)**14)**(-1/14);return [H*s*q,W*c*q]},gerrhon:a=>{const c=Math.cos(a),s=Math.sin(a),q=(Math.abs(c)**10+Math.abs(s)**10)**(-1/10);return [H*s*q,W*c*q]},cowhide:a=>[H*Math.sin(a),W*Math.sign(Math.cos(a))*Math.abs(Math.cos(a))**1.25],kite:a=>{const s=Math.sin(a),c=Math.cos(a);return [s>0?s*.32+.12:s*(H+.1)+.12,W*Math.sign(c)*Math.abs(c)**(s<0?1.35:1)]}}[kind]||(a=>[H*Math.sin(a),W*Math.cos(a)])
+      board(edge,face,.01,kind==='scutum'?56:44,6);rim(edge,kind==='scutum'?.0085:.007,kind==='kite'||kind==='gerrhon'||kind==='cowhide'?hide:metal,kind==='scutum'?56:44)
+      if(kind==='scutum'||kind==='oval'){
         // Wings above and below the boss and bolts of lightning to the sides
         const q=kind==='oval'?.8:1
         for(const v of [-1,1])for(const s of [-1,1]){
@@ -51,11 +53,15 @@ export function shield(k,kind,o,centre,turn){
         for(const s of kind==='scutum'?[-1,1]:[]){stroke([[0,.13*s,.006],[0,.28*s,.006]],mark);stroke([[0,.28*s,.018],[0,.35*s,.001]],mark)}
       }
       if(kind==='ovalscutum')stroke([[H*.94,0,.004],[.3,0,.017],[.12,0,.03],[-.12,0,.03],[-.3,0,.017],[-H*.94,0,.004]],wood,.02);if(kind==='ovalscutum'&&o.mark)for(const v of [-1,1])for(const s of [-1,1])for(let i=0;i<3;i++)stroke([[.15*v,(.05+i*.02)*s,.006],[(.3-i*.04)*v,(.09+i*.05)*s,.011],[(.42-i*.07)*v,(.1+i*.07)*s,.002]],mark)
+      // Wicker held by rows of hide; a cowhide laced to its stick, with fur at the top
+      if(kind==='gerrhon'&&!o.shieldColour){for(let i=-9;i<10;i++)stroke([[.57,i*.031,.009],[-.57,i*.031,.009]],[i%2?'#b79a62':'#a5854c','cloth'],.006);for(const y of [-.42,-.14,.14,.42])stroke([[y,-.3,.02],[y+.03,0,.02],[y,.3,.02]],[o.mark||'#8f2a23','leather'],.009)}
+      if(kind==='cowhide'){bar([.09,-.86,0],[.09,.84,0],.011,wood,.011,8);tube([[.09,.8,0],[.09,.9,0],[.08,.98,0]],[.012,.03,.012],['#6b5238','fur'],{n:9});for(const z of [-.055,.055])for(let i=0;i<13;i++)disc(.5-i*.083,z,.014,.03,[i%2?'#e3d9c4':'#4a3022','leather'],.006,8);if(o.mark)for(const [y,z,a,b] of [[.32,.12,.1,.05],[-.1,-.15,.12,.06],[-.34,.1,.08,.05]])disc(y,z,a,b,mark,.004,14)}
+      if(o.chief)loft([.02,.25,.5,.75,.9,.985].map(s=>{const w=W*Math.sqrt(1-s*s)*.985,line=e=>Array.from({length:11},(_,i)=>{const z=w*(i/5-1),y=s*.32+.12;return [X(y,z)+e,y,z]});return [...line(.004),...line(-.002).reverse()]}),[o.chief,'paint'])
       if(o.cross){stroke([[.42,0,.035],[-.5,0,.035]],[o.cross,'paint']);stroke([[.17,-.27,.035],[.17,0,.035],[.17,.27,.035]],[o.cross,'paint'],.003)}
       const by=kind==='kite'?.12:0,b0=X(by,0)
       if(kind==='scutum'){loft([.128,.136].map(x=>[[x-.012,-.12,-.105],[x-.012,.12,-.105],[x,.12,0],[x-.012,.12,.105],[x-.012,-.12,.105],[x,-.12,0]]),metal);for(const y of [-1,0,1])for(const z of [-1,1])ball([.13,.1*y,.088*z],.006,steel,{n:7})}
       if(kind==='ovalscutum')loft([.146,.153].map(x=>[[x-.02,-.055,-.13],[x-.02,.055,-.13],[x,.055,0],[x-.02,.055,.13],[x-.02,-.055,.13],[x,-.055,0]]),metal)
-      if(!o.cross)turned([[b0-.004,.092],[b0+.006,.092],[b0+.008,.07],[b0+.035,.062],[b0+.06,.04],[b0+.068,0]],metal,{centre:[kind==='ovalscutum'?.012:0,by,0],n:26});if(kind==='oval'||kind==='kite'&&!o.cross)for(let i=0;i<8;i++){const a=i/8*TAU;ball([b0+.007,by+.081*Math.cos(a),.081*Math.sin(a)],.005,steel,{n:6})}
+      if(!o.cross&&!o.chief&&kind!=='gerrhon'&&kind!=='cowhide')turned([[b0-.004,.092],[b0+.006,.092],[b0+.008,.07],[b0+.035,.062],[b0+.06,.04],[b0+.068,0]],metal,{centre:[kind==='ovalscutum'?.012:0,by,0],n:26});if(kind==='oval'||kind==='kite'&&!o.cross&&!o.chief)for(let i=0;i<8;i++){const a=i/8*TAU;ball([b0+.007,by+.081*Math.cos(a),.081*Math.sin(a)],.005,steel,{n:6})}
       grip(0,.1)
     }
   })
