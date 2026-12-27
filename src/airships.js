@@ -216,7 +216,11 @@ export function buildAirship(id,fine=true){
   // What lies below the covering is only built when somebody asks for it.
   let within=null
   const inside={async show(on){
-    if(on&&!within){const {frameOf}=await import('./airshipFrame.js');within=frameOf(spec,{rim,fine,own});group.add(within)}
+    if(on&&!within){const {frameOf}=await import('./airshipFrame.js');inside.fit(frameOf)}
+    inside.open(on)
+  },
+  /** Builds the frame. The Apple TV app brings frameOf of airshipFrame.js itself, because it cannot wait for a file. */
+  fit(frameOf){within??=frameOf(spec,{rim,fine,own});group.add(within)},open(on){
     if(within)within.visible=on
     hull.castShadow=!on;hull.userData.through=on;Object.assign(cover,{transparent:on,opacity:on?.13:1,depthWrite:!on,needsUpdate:true})
   }}
