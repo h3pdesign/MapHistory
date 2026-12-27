@@ -2,6 +2,7 @@ import {createElement,ArrowLeft} from 'lucide'
 import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {openLink} from './links.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
@@ -96,5 +97,6 @@ export function createNapoleonMuseum(leave){
     enter({piece:pieces.has(piece)?piece:'',step:query.get('step')-1})
     toHall(query.get('hall'))
   }
+  closeButton({name:'napoleon',view:el,watch:[wall],open:()=>state.piece&&'piece',close:home})
   return el
 }

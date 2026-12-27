@@ -17,7 +17,7 @@ import {startRegister} from './startRegister.js'
 import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
-import {museums} from './museums.js'
+import {museums,nextMuseum} from './museums.js'
 import {stories} from './stories/index.js'
 import {castles3d} from './castles/index.js'
 import {startOrders} from './startOrders.js'
@@ -145,9 +145,8 @@ export function createStart(go){
   const still=matchMedia('(prefers-reduced-motion: reduce)')
   // Chosen once, so that they stay when the language changes or the page is drawn again.
   const shownCastles=mixCastles(castles3d)
-  // One museum opens the section with a large picture, another one on each visit. Only those whose picture is large enough take turns.
-  const openers=museums.filter(m=>m.opens),opener=openers[Math.floor(Math.random()*openers.length)]
-  const shownMuseums=[opener,...museums.filter(m=>m!==opener)]
+  // One museum opens the section with a large picture, another one on each visit.
+  let opener=nextMuseum()
   // Below it the others fill every row: four and three abreast, or three and two on a tablet. In twelfths of the width.
   const rest=museums.length-1,share=(k,many)=>12/(k>rest-(many-1)*((many-rest%many)%many)?many-1:many)
   const painters=paintersAtWork(),today=startToday(discoveries())
@@ -165,6 +164,8 @@ export function createStart(go){
     cover.href=links.moon+'?mission='+id+'&fly'
     cover.querySelector('span').innerHTML=`<strong>${name}</strong> ${t(...text)}`
   }
+  const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({to,image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
+        <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))
     q('h1').textContent=t(...subtitle)
@@ -246,8 +247,7 @@ export function createStart(go){
       <ol>${stories.map(({id,image,minutes,steps,name,text})=>`<li><a href="${links.story}?id=${id}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
-      <ul>${shownMuseums.map(({to,image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
-        <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')}</ul></section>`
+      <ul>${houseList()}</ul></section>`
     const gallery=(to='')=>links.ships+'?view=gallery'+to
     const models=`<section class="wide cities3d row gallery"><div class="head"><div>${title({name:t('Gallery of ships and vehicles','Galerie der Schiffe und Fahrzeuge'),to:gallery()})}
         <p>${t(`All models at a glance, to search, sort and filter: thousands of ships, ${counted.planes} aircraft, ${counted.cars} cars, ${counted.trains} trains and ${counted.tanks} tanks.`,`Alle Modelle auf einen Blick, zum Suchen, Sortieren und Filtern: Tausende Schiffe, ${counted.planes} Flugzeuge, ${counted.cars} Autos, ${counted.trains} Züge und ${counted.tanks} Panzer.`)}</p></div>
@@ -309,7 +309,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=houses+'<section class="today"></section>'+first+castles+told+'<section class="studio"></section>'
+    q('.sectionCards').innerHTML=houses+'<section class="studio"></section><section class="today"></section>'+first+castles+told
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
@@ -378,6 +378,17 @@ export function createStart(go){
     choose(next)
     next.focus()
   })
+  // Called while the page is still hidden, and not on the way back to it, so that nothing changes before the person's eyes.
+  el.visit=()=>{
+    const key='maphistory.museum'
+    let last=opener.id
+    try{last=localStorage.getItem(key)||last}catch{}
+    opener=nextMuseum(last)
+    try{localStorage.setItem(key,opener.id)}catch{}
+    const list=q('.museums ul')
+    list.innerHTML=houseList()
+    list.scrollLeft=0
+  }
   startSearch(q('form'),go)
   // There is nothing behind the start page to return to.
   el.addEventListener('cancel',e=>e.preventDefault())

@@ -4,6 +4,7 @@ import {links} from './links.js'
 import {writers as shared} from './enlightenmentMuseum/writers.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {personPage} from './personPage.js'
 import {lifeMap} from './lifeMap.js'
@@ -206,5 +207,6 @@ export function createWriters(leave){
     await enter({writer:data.writers.some(w=>w.id===writer)?writer:'',poem:query.get('poem')})
     if(!state.writer)rooms[query.get('hall')-1]?.el.scrollIntoView()
   }
+  closeButton({name:'writers',view:el,watch:[wall],open:()=>state.writer&&'writer',close:home})
   return el
 }

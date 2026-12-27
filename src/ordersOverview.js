@@ -10,6 +10,7 @@ import {links,openLink} from './links.js'
 import {museumViews} from './ordersMuseum.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import './ordersOverview.css'
 
 // All Christian orders side by side: as a museum with a hall for each family, as a family tree through time, by rule and way
@@ -101,7 +102,7 @@ export async function openOrders(root,options,start='cards'){
   }
   const el=make('dialog','ordersOverview ordersMuseum'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),count=make('span')
   const back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),t('All orders','Alle Orden'))
-  const close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='cards',open=-1,rule='',life='',alive=false,scrolled=0
   el.tabIndex=-1
   body.tabIndex=-1
@@ -298,14 +299,15 @@ export async function openOrders(root,options,start='cards'){
     body.focus({preventScroll:true})
   }
   const step=by=>{const next=listed[listed.indexOf(open)+by];if(next!==undefined)page(next)}
+  const shut=detailPage({name:'orders',view:el,open:()=>!back.hidden&&'page',close:()=>choose(view)})
   el.onkeydown=e=>{
     // Escape leads back. Left to the browser, it can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault();e.stopPropagation()
-      goBack()
+      shut()||goBack()
     }else if(open>=0&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>el.remove())
   // What the way back shows again.
   el.place=()=>{

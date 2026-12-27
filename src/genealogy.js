@@ -5,6 +5,7 @@ import {areaGroups} from './maps.js'
 import {macApp} from './app.js'
 import {openLink} from './links.js'
 import {goBack,leaving} from './trail.js'
+import {onEscape} from './closeDetail.js'
 import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
 import './genealogy.css'
 import {fetch} from './files.js'
@@ -502,5 +503,7 @@ export function createGenealogy(leave){
     el.classList.add('listing')
     card.hidden=innerWidth<760
   }
+  // Escape closes the card before the view.
+  onEscape(el,()=>!card.hidden&&(card.hidden=true))
   return el
 }

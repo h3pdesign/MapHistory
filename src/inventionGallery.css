@@ -3,7 +3,7 @@
 #atlas .inventionGallery>header{flex:none;z-index:auto;height:var(--head);border-bottom:1px solid var(--line)}
 #atlas .galleryWall .hall{padding:0;border:0}
 /* Without the globe behind it, the arrow leads back. */
-#atlas.pageOnly .inventionGallery>header [data-close]{display:none}
+#atlas.pageOnly .inventionGallery:not(.near)>header [data-close]{display:none}
 .inventionGallery>.museumNav{flex:none}
 .inventionGallery>header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .inventionGallery>header>span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}

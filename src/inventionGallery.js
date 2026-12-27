@@ -10,6 +10,7 @@ import {sharper} from './sharper.js'
 import {platesOf} from './plates.js'
 import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import {languageButton,onLanguage} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {enginePage,running,specialItems,specialPage} from './specials.js'
@@ -464,7 +465,8 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   }
   search.oninput=()=>{draw();wall.scrollTop=0}
   q('[data-all]').onclick=()=>{leaving();overview()}
-  q('[data-close]').onclick=()=>{leaving();el.close()}
+  const shut=detailPage({name:'gallery',view:el,open:()=>current&&'item',close:overview})
+  q('[data-close]').onclick=()=>{if(shut())return;leaving();el.close()}
   el.addEventListener('close',()=>{
     quiet()
     if(location.hash.startsWith(links.history+'?'))history.replaceState(history.state,'',links.history)
@@ -476,7 +478,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     // Left to the browser, Escape can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault()
-      goBack()
+      shut()||goBack()
       return
     }
     if(!current||!['ArrowLeft','ArrowRight'].includes(e.key))return
@@ -486,7 +488,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   // So does the back button of a phone.
   el.addEventListener('cancel',e=>{
     e.preventDefault()
-    goBack()
+    shut()||goBack()
   })
   const api={
     close:()=>el.close(),

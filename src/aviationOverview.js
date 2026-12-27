@@ -4,6 +4,7 @@ import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
 import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import {portrait} from './explorers.js'
 import {nameOf,views} from './aviationMap.js'
 import {craft,craftBy,craftOf,craftPicture,crewOf,firmOf,firms,people,personOf} from './aviationData.js'
@@ -30,7 +31,7 @@ const image=(p,alt='')=>Object.assign(make('img'),{src:craftPicture(p.id),alt,lo
 /** Opens the overview. start is a view, an id of src/aviationData.js, or what place() kept. */
 export function openAviationOverview(root,{visit},start='aircraft'){
   const el=make('dialog','ordersOverview raidsOverview aviationOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),total=make('span')
-  const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='aircraft',open=null,stage=null,turn=0,scrolled=0
   el.tabIndex=body.tabIndex=-1
   heading.id='aviationTitle'
@@ -141,11 +142,12 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     show(p,about)
   }
   const step=by=>{const all=order(),next=all[all.indexOf(open)+by];if(next)page(next)}
+  const shut=detailPage({name:'aviation',view:el,open:()=>!back.hidden&&'page',close:()=>choose(view)})
   el.onkeydown=e=>{
-    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();goBack()}
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut()||goBack()}
     else if(open&&!e.target.closest('canvas')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>{quiet();el.remove()})
   // What the way back shows again.
   el.place=()=>{

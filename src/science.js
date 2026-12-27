@@ -11,6 +11,7 @@ import {doors,foundOut,hallOf,laboratory,stand,starDoor,table,welcome,workshop} 
 import {benches} from './workshop/list.js'
 import {exhibitOf} from './exhibits/list.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {fetch} from './files.js'
 import {sharper} from './sharper.js'
 import './science.css'
@@ -320,7 +321,7 @@ export function createScience(leave){
     draw()
     tell()
   }
-  const closing=()=>Object.assign(button('icon',()=>detail.close(),createElement(X)),{title:t('Close','Schließen'),ariaLabel:t('Close','Schließen')})
+  ()=>Object.assign(button('icon',()=>detail.close(),createElement(X)),{title:t('Close','Schließen'),ariaLabel:t('Close','Schließen')})
   function fillPath(){
     clearDesk()
     const path=pathOf(shown.path),field=fields.find(({id})=>id===path[1]),stops=steps(path)
@@ -487,5 +488,7 @@ export function createScience(leave){
     if(entry)open(entry,/[?&]lab=/.test(address))
     else if(path)openPath(path)
   }
+  const closing=closeButton({name:'science',view:el,watch:[lab,sky],area:()=>lab.hidden?sky:lab,open:()=>shown.bench?'bench':shown.star==='all'?'astronomers':shown.star&&'astronomer',
+    close(){if(shown.star&&shown.star!=='all')return openSky();closeWorkshop();refresh();tell()}})
   return el
 }

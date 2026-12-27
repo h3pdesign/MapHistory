@@ -3,6 +3,7 @@ import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {battles} from './battles/index.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
@@ -620,5 +621,6 @@ export function createShips(leave){
       openRoom(true)
     }
   }
+  closeButton({name:'ships',view:el,watch:[one],open:()=>!one.hidden&&'ship',close:back})
   return el
 }
