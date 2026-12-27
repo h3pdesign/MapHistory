@@ -6,13 +6,13 @@ import {space} from './space.js'
 import {grain,tissue} from './tissue.js'
 
 // The measured body in layers. scripts/anatomy.mjs writes the files.
-const tint={aorta:'#c8322b',arteries:'#c8322b',coronary:'#e0503f',lungveins:'#cf4238',cava:'#3f63a8',veins:'#3f63a8',lungarteries:'#4a6fb5',heart:'#a83a34',
+export const tint={aorta:'#c8322b',arteries:'#c8322b',coronary:'#e0503f',lungveins:'#cf4238',cava:'#3f63a8',veins:'#3f63a8',lungarteries:'#4a6fb5',heart:'#a83a34',
   lungs:'#d99a93',airway:'#e3d3bf',larynx:'#e3d3bf',oesophagus:'#c98472',stomach:'#cf8a72',liver:'#87382c',gallbladder:'#5f8a4a',pancreas:'#dcb06f',smallbowel:'#dc9d86',colon:'#c4826c',spleen:'#7a3344',kidneys:'#93412f',adrenals:'#dba851',bladder:'#dcb48a',thymus:'#d9b7a3',womb:'#d0697c',ovaries:'#ecd2b2',vagina:'#d98a86',testicles:'#ead8c8',ducts:'#8aa6cf',vesicles:'#e3b56c',prostate:'#c9805e',eyes:'#f1ece4',ears:'#d9a78a',
   frontal:'#d99a8f',parietal:'#d8b27c',temporal:'#9fb489',occipital:'#8aa9c6',insula:'#b592b8',callosum:'#eee3d0',hippocampus:'#d97f5c',ganglia:'#a88fc4',thalamus:'#cf9a45',ventricles:'#7fb9d6',cerebellum:'#c78793',stem:'#d9bf9a',opticnerve:'#ecd27a',
   discs:'#b9cdd4',ribgristle:'#c3d3d6',nosegristle:'#c3d3d6',teeth:'#fbf8ef',achilles:'#e6dccb',iliotibial:'#d9c3b2',scalp:'#c98f80',diaphragm:'#b3574a'}
 // Tendons, teeth, cartilage and glass-like parts stay smooth.
 const smooth=new Set(['teeth','eyes','achilles','iliotibial','discs','ribgristle','nosegristle','ventricles','callosum']),net={heart:.55,stomach:.3,smallbowel:.45,colon:.3,bladder:.3,lungs:.25,womb:.35,frontal:.35,parietal:.35,temporal:.35,occipital:.35,insula:.35,cerebellum:.2,eyes:.2}
-const look=(layer,id)=>smooth.has(id)?{kind:'organ',size:.003,deep:.25}:layer==='muscles'?{kind:'fibre',size:.0011}:layer==='bones'?{kind:'bone',size:.0016}:layer==='skin'?{kind:'skin',size:.0009}:{kind:'organ',size:id==='lungs'||id==='liver'?.0016:.0011,vessels:net[id]||0}
+export const look=(layer,id)=>smooth.has(id)?{kind:'organ',size:.003,deep:.25}:layer==='muscles'?{kind:'fibre',size:.0011}:layer==='bones'?{kind:'bone',size:.0016}:layer==='skin'?{kind:'skin',size:.0009}:{kind:'organ',size:id==='lungs'||id==='liver'?.0016:.0011,vessels:net[id]||0}
 let table
 const files=new Map
 async function layer(id){

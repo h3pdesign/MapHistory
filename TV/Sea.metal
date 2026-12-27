@@ -2650,6 +2650,193 @@ fragment float4 usedInk(Out in [[stage_in]],bool front [[front_facing]],constant
 }
 }
 
+namespace skin {
+struct Point {packed_float3 position; packed_float3 normal; uchar4 aColour; uchar4 aBone; uchar4 aWeight;};
+struct Each {packed_float4 iX; packed_float4 iY; packed_float4 iZ; packed_float4 iTint; packed_float4 iGlow;};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind [[flat]]; float4 vGlow; float3 vRest; float3 vBentX; float3 vBentY; float3 vBentZ; float vShiny; float3 vGrain;};
+struct Vertex {
+constant Light &light_; constant float4x4 &view_;
+float3 position; float3 normal; float3 aColour; float4 aBone; float4 aWeight; float4 iX; float4 iY; float4 iZ; float4 iTint; float4 iGlow; float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float3 vRest; float3 vBentX; float3 vBentY; float3 vBentZ; float vShiny; float3 vGrain; float4 gl_Position; float gl_PointSize;
+
+
+#ifndef LINES
+
+#endif
+
+
+void paint(){
+  float4 q=float4(position,1.);float3 p=float3(dot(iX,q),dot(iY,q),dot(iZ,q));vGlow=iGlow;vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;
+    #ifdef LINES
+  vKind=0.;vN=float3(0.,1.,0.);vUv2=float2(0.);
+  #else
+  vKind=aBone.w;float3 n=normalize(float3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal))+1e-6);vUv2=float2(0.);
+  #endif
+    #ifndef LINES
+  vN=n;
+  #endif
+  vGrain=aColour*2.-1.;vColour=(aBone.w==37.?float3(1.):aColour*aColour)*iTint.xyz;vWorld=(float4(p,1.)).xyz;gl_Position=view_*float4(vWorld,1.);
+}
+};
+struct Fragment {
+constant Light &light_; texture2d<float> uNoise; depth2d<float> uShadow; texture2d<float> uSide; texture2d<float> uCloth;
+float3 vWorld; float3 vN; float3 vColour; float2 vUv2; float vKind; float4 vGlow; float3 vRest; float3 vBentX; float3 vBentY; float3 vBentZ; float vShiny; float3 vGrain; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
+
+
+
+
+
+
+
+
+
+float3 skyColour(float3 d){
+  float h=max(d.y,0.),s=max(dot(normalize(d),light_.uSun),0.);
+  float3 c=mix(light_.uHorizon,light_.uZenith,1.-exp(-h*4.2));
+  float clear=1.-.85*ramp(.45,1.,light_.uCloud);
+  return c+light_.uSunColour*(pow(s,6.)*.07+pow(s,48.)*.16)*clear;
+}
+// Light of a burning or exploding ship, weaker with the distance.
+float flashAt(float3 world){float d=length(world.xz-light_.uFlashAt.xy)/light_.uFlashAt.z;return light_.uFlash/(1.+d*d);}
+float3 inHaze(float3 c,float3 world){
+  float3 d=world-light_.uEye;float far=length(d);
+  float k=1.-exp(-pow(far*(.000035+.00013*light_.uHaze)/(1.+light_.uEye.y/700.),1.25));
+  return mix(c,skyColour(float3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
+}
+
+
+float cover(float2 p){
+  float4 a=uNoise.sample(tiled,p*.045+light_.uWind*light_.uTime*.00022),b=uNoise.sample(tiled,p*.17+light_.uWind*light_.uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(float3 world){
+  float broken=ramp(.2,.36,light_.uCloud)*(1.-ramp(.6,.9,light_.uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,light_.uCloud);
+  return 1.-.62*broken*ramp(want,want+.2,cover(world.xz/1400.+light_.uSun.xz/(light_.uSun.y+.09)));
+}
+
+
+
+float sunlit(float3 world){
+  float sky=open(world);
+  if(light_.uShadowOn<.5)return sky;
+  float4 p=light_.uShadowFrom*float4(world,1.);
+  if(any(greaterThan(abs(p.xyz-.5),float3(.495))))return sky;
+  float2 px=1./float2(int2(uShadow.get_width(),uShadow.get_height()));
+  float s=0.;
+  for(int i=0;i<4;i++){float2 o=(float2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,uShadow.sample(nearby,p.xy+o*px));}
+  float2 edge=ramp(.36,.49,abs(p.xy-.5));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
+}
+
+
+
+
+float h3(float3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(float3 x){float3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+float3(1,0,0)),f.x),mix(h3(i+float3(0,1,0)),h3(i+float3(1,1,0)),f.x),f.y),mix(mix(h3(i+float3(0,0,1)),h3(i+float3(1,0,1)),f.x),mix(h3(i+float3(0,1,1)),h3(i+float3(1,1,1)),f.x),f.y),f.z);}
+float crack(float3 p,float w){return ramp(0.,w,abs(n3(p)-.5));}
+float coat0(float3 p){float3 q=p+n3(p*.3)*1.5;return n3(q*float3(.28,1.,1.))*.4+n3(q*float3(.6,2.4,2.4))*.35+n3(q*float3(1.1,5.,5.))*.25;}
+float coat1(float3 p){return n3(p*.55)*.65+n3(p*1.7)*.35;}
+float coat2(float3 p){float w=n3(p*.22);return n3(p*float3(1.,.13,1.)+w*2.)*.7+n3(p*float3(3.,.3,3.))*.3;}
+float coat3(float3 p){float3 q=p+float3(n3(p*.35),n3(p*.35+9.),n3(p*.35+21.))*2.4;return crack(q*float3(.3,.75,.5),.2)*.24+crack(q*float3(1.1,.8,.9)+4.,.3)*.2+crack(q*2.3,.4)*.16+n3(p*4.)*.12+n3(p*.18)*.28;}
+float coat4(float3 p){float3 q=p*1.15,i=floor(q);float a=9.,b=9.;for(int k=0;k<27;k++){float3 c=i+float3(float(k%3)-1.,float((k/3)%3)-1.,float(k/9)-1.),d=c+.5+.38*(float3(h3(c),h3(c+7.),h3(c+13.))-.5)*2.-q;float l=dot(d,d);if(l<a){b=a;a=l;}else if(l<b)b=l;}return ramp(.0,.28,sqrt(b)-sqrt(a))*.6+n3(p*.2)*.25+n3(p*3.)*.15;}
+float coat5(float3 p){float3 q=p*float3(.42,1.,1.)+float3(0.,.35,.2)*n3(p*.25);float3 i=floor(q);float a=9.,b=9.,lie=0.;for(int k=0;k<27;k++){float3 c=i+float3(float(k%3)-1.,float((k/3)%3)-1.,float(k/9)-1.),d=c+.5+.3*(float3(h3(c),h3(c+7.),h3(c+13.))-.5)*2.-q;float l=dot(d,d);if(l<a){b=a;a=l;lie=d.x;}else if(l<b)b=l;}return ramp(0.,.3,sqrt(b)-sqrt(a))*.14+clamp(.5+lie*.7,0.,1.)*.46+n3(p*float3(1.,6.,6.))*.26+.07;}
+float coat6(float3 p){return n3(p*.2)*.5+n3(p*.05)*.5;}
+float tissue0(float3 p){float3 g=normalize(vGrain+1e-5);float l=dot(p,g);float3 q=p-g*l+n3(p*.12)*1.2;return n3(q*.5+g*l*.025)*.45+n3(q*1.25+g*l*.05)*.35+n3(q*3.+g*l*.1)*.2;}
+float tissue1(float3 p){return n3(p*.22)*.4+n3(p*.9)*.3+n3(p*3.1)*.3;}
+float tissue2(float3 p){return n3(p*.16)*.5+n3(p*1.1)*.2+ramp(.2,.42,n3(p*4.2))*.3;}
+float tissue3(float3 p){return n3(p*.3)*.35+(1.-abs(n3(p*2.6)-.5)*2.)*.65;}
+float coat(int k,float3 p){return k==0?coat0(p):k==1?coat1(p):k==2?coat2(p):k==3?coat3(p):k==4?coat4(p):k==5?coat5(p):k==6?coat6(p):k==7?tissue0(p):k==8?tissue1(p):k==9?tissue2(p):k==10?tissue3(p):tissue1(p);}
+void paint(){
+    int kind=int(vKind+.5);
+  float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
+  bool front=gl_FrontFacing;if(!front)n=-n;
+  float2 q=vUv2;float gloss=.12,through=0.;
+  float4 grain=uNoise.sample(tiled,vWorld.xy*float2(.05,.09)/light_.uScale+vWorld.z*.07/light_.uScale);
+  if(kind==1){
+    // The painted side, and bare planks within
+    if(front){c=uSide.sample(edged,q).rgb;gloss=.22;}
+    else c*=.75+.4*uNoise.sample(tiled,vWorld.xy*float2(.08,.9)/light_.uScale).z;
+    c*=.88+.24*grain.z;
+  }else if(kind==2){
+    float2 r=vWorld.xz/light_.uScale,f=max(fwidth(r),float2(.004));float row=floor(r.y/.26);
+    float seam=1.-ramp(.012,.03+f.y,abs(fract(r.y/.26)-.5)*.26),butt=(1.-ramp(.02,.05+f.x,abs(fract(r.x/5.2+row*.37)-.5)*5.2));
+    c*=(.72+.42*uNoise.sample(tiled,float2(r.x*.03+row*.17,row*.13)).z+.12*uNoise.sample(tiled,r*float2(.05,1.1)).w)*(1.-.45*max(seam,butt)*(1.-ramp(.06,.2,f.y)));
+  }else if(kind==3){
+    float2 w=max(fwidth(q),float2(.004));
+    float pane=clamp((.4-abs(fract(q.x/1.7)-.5)*1.7)/w.x+.5,0.,1.)*clamp((q.y-1.05)/w.y+.5,0.,1.)*clamp((1.85-q.y)/w.y+.5,0.,1.)*step(abs(n.y),.5);
+    float3 r=reflect(-view,n);c=mix(c*(.92+.16*grain.z),float3(.02,.03,.04)+.2*skyColour(float3(r.x,abs(r.y),r.z)),pane);
+  }else if(kind==4){c*=uCloth.sample(edged,q).rgb*(.9+.2*grain.z);through=.5;gloss=0.;}
+  else if(kind==5||kind==8){c*=.62+.75*uNoise.sample(tiled,float2(q.x*.05,q.y*.8)/light_.uScale+vWorld.y*.01/light_.uScale).z;gloss=.3;}
+  else if(kind==6)gloss=1.2;
+  else if(kind==7){c*=.7+.5*uNoise.sample(tiled,float2(q.x*.3,q.y*2.3)).w+.12*sin(q.y*110.);gloss=.05;}
+  else if(kind==8){float f=fwidth(q.x);c*=mix(float3(1.),float3(.27,.18,.04),.3*clamp(1.-abs(fract(q.x*3.+.5)-.5)/3./(.04+f*.7),0.,1.)*(1.-ramp(.1,.3,f)));through=.25;gloss=.05;}
+  else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,ramp(.35,1.1,f));gloss=.7;}
+  else if(kind==10){float2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=float2(1.-ramp(.008+f.x*.4,.02+f.x*1.2,g.x),1.-ramp(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-ramp(.1,.4,max(f.x,f.y)));gloss=1.;}
+  else if(kind==11){float4 s=uSide.sample(edged,q);if(s.a<.5){discard_fragment();gone_=true;return;}c=s.rgb;gloss=.2;}
+  else if(kind>=30){
+    int k=kind-30;float far=1.-ramp(.45,2.,length(fwidth(vRest))),high=mix(.5,coat(k,vRest),far);
+    if(k<7){c*=.72*(k==6?.92+.16*high:.66+.62*high);gloss=k==6?1.1:k==3||k==4?.3:.1;through=k<3?.12:0.;}
+    else{
+      c*=k==7?.7+.5*high:k==8?.8+.36*high:k==9?.76+.3*high:k==10?.88+.2*high:.8+.36*high;gloss=k==9||k==10?.12:.8;through=k==10?.1:0.;
+      if(vShiny>.01){float3 v=vRest*.13+n3(vRest*.3)*.7;float net=(1.-ramp(.0,.045,abs(n3(v)-.5)))*.8+(1.-ramp(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;c=mix(c,float3(.42,.03,.05),net*vShiny*far);}
+    }
+    if(far>.02){
+      float3 slope=float3(coat(k,vRest+float3(.2,0.,0.)),coat(k,vRest+float3(0.,.2,0.)),coat(k,vRest+float3(0.,0.,.2)))-coat(k,vRest);
+      float3 lean=float3(dot(vBentX,slope),dot(vBentY,slope),dot(vBentZ,slope))*(k==6?.4:k==5?.9:k==0?1.1:k<7?1.7:k==11?.13:k==8?.5:k==7?.95:k==9?.55:.3)*far;
+      n=normalize(n-lean+n*dot(n,lean));
+    }
+  }
+  else if(kind==0)gloss=.1+vShiny*1.8;
+  else if(kind==18)gloss=1.6;
+  else if(kind>=12){
+    // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
+    int k=kind-12;float2 qx=dfdx(q),qy=dfdy(q),size=float2(.875/6.,.875);
+    float relief=k==0?.7:k==1?.5:k==2?1.4:k==3?2.:k==4?2.2:.4;
+    float2 tx=clamp(qx*size,-size/28.,size/28.),ty=clamp(qy*size,-size/28.,size/28.),cell=float2(float(k)/6.+.0625/6.,.0625);
+    float3 s=uCloth.sample(edged,cell+fract(q)*size,gradient2d(tx,ty)).rgb;
+    float3 way=float3(.3,.6,.1);float at=dot(s,way),far=1.-ramp(.1,.5,max(length(qx),length(qy)));
+    float2 rise=float2(dot(uCloth.sample(edged,cell+fract(q+qx)*size,gradient2d(tx,ty)).rgb,way)-at,dot(uCloth.sample(edged,cell+fract(q+qy)*size,gradient2d(tx,ty)).rgb,way)-at)*relief*far;
+    float3 sx=normalize(dfdx(vWorld)),sy=normalize(dfdy(vWorld)),r1=cross(sy,n),r2=cross(n,sx);float det=dot(sx,r1);
+    n=normalize(abs(det)*n-sign(det)*(rise.x*r1+rise.y*r2));
+    c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
+  }
+  else c*=.9+.2*grain.z;
+    float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
+  float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
+  float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
+  float edge=pow(1.-max(dot(n,view),0.),4.);
+  colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
+  if(kind==18){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.05+.6*edge);}
+  if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
+  colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
+  #ifdef LINES
+  colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
+  #endif
+  colour+=vGlow.xyz;
+  gl_FragColor=float4(colour,vGlow.w>.94?1.:clamp(vGlow.w*(.25+1.6*pow(1.-abs(dot(n,view)),2.)),0.,1.));
+  
+gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
+gl_FragColor.rgb=display(gl_FragColor.rgb);
+
+}
+};
+vertex Out skinVertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],const device Each *all [[buffer(1)]],constant Light &light_ [[buffer(2)]],constant float4x4 &view_ [[buffer(4)]]) {
+  Vertex m{light_,view_};
+  m.position=points[id].position;m.normal=points[id].normal;m.aColour=float3(points[id].aColour.xyz)/255;m.aBone=float4(points[id].aBone);m.aWeight=float4(points[id].aWeight);m.iX=(float4(all[points[id].aBone.x].iX)*m.aWeight.x+float4(all[points[id].aBone.y].iX)*m.aWeight.y+float4(all[points[id].aBone.z].iX)*m.aWeight.z)/255;m.iY=(float4(all[points[id].aBone.x].iY)*m.aWeight.x+float4(all[points[id].aBone.y].iY)*m.aWeight.y+float4(all[points[id].aBone.z].iY)*m.aWeight.z)/255;m.iZ=(float4(all[points[id].aBone.x].iZ)*m.aWeight.x+float4(all[points[id].aBone.y].iZ)*m.aWeight.y+float4(all[points[id].aBone.z].iZ)*m.aWeight.z)/255;m.iTint=all[points[id].aBone.x].iTint;m.iGlow=all[points[id].aBone.x].iGlow;
+  m.paint();
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vN=m.vN;o.vColour=m.vColour;o.vUv2=m.vUv2;o.vKind=m.vKind;o.vGlow=m.vGlow;o.vRest=m.vRest;o.vBentX=m.vBentX;o.vBentY=m.vBentY;o.vBentZ=m.vBentZ;o.vShiny=m.vShiny;o.vGrain=m.vGrain;
+  return o;
+}
+fragment float4 skinInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]],texture2d<float> uSide [[texture(5)]],texture2d<float> uCloth [[texture(6)]]) {
+  Fragment m{light_,uNoise,uShadow,uSide,uCloth};
+  m.vWorld=in.vWorld;m.vN=in.vN;m.vColour=in.vColour;m.vUv2=in.vUv2;m.vKind=in.vKind;m.vGlow=in.vGlow;m.vRest=in.vRest;m.vBentX=in.vBentX;m.vBentY=in.vBentY;m.vBentZ=in.vBentZ;m.vShiny=in.vShiny;m.vGrain=in.vGrain;m.gl_FrontFacing=front;m.gl_FragCoord=in.place;
+  m.paint();
+  return m.gl_FragColor;
+}
+}
+
 namespace resin {
 struct Point {packed_float3 position; packed_float3 normal; float aLift;};
 struct Out {float4 place [[position]]; float3 vWorld; float vSide;};

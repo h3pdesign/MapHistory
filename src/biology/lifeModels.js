@@ -125,7 +125,7 @@ function egg(){
     return true
   }
   turn(0)
-  return {group,set(i){to=i},jump(i){to=at=i;turn(0)},turn,marks:{plasma:[-1.4,-1.2,3.6],eggcore:[.1,-.2,1.4],coat:[-1.4,3.4,5],crown:[-6.4,-3.6,3.4],polar:[-3.1,4.55,1.7],sperm:[7.4,-3.2,3.6]}}
+  return {group,set(i){to=i},jump(i){to=at=i;turn(0)},turn,moment(k){to=at=k;turn(0)},marks:{plasma:[-1.4,-1.2,3.6],eggcore:[.1,-.2,1.4],coat:[-1.4,3.4,5],crown:[-6.4,-3.6,3.4],polar:[-3.1,4.55,1.7],sperm:[7.4,-3.2,3.6]}}
 }
 
 /** The germ from the first division until it settles, in six steps. A part of the shell is taken away. */
