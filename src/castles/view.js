@@ -267,7 +267,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     m.onBeforeCompile=(old=>s=>{
       old(s);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+treePaint.fragment)
       // The shadow of a tree does not fall on itself: its flat picture would cut it in two.
-      s.vertexShader=s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=uSun*iAt.w*.5;\n#endif')
+      s.vertexShader=s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=uSun*iAt.w*.8;\n#endif')
     })(m.onBeforeCompile)
     // Soft edges with the samples of the picture; its opacity stays as it is.
     return Object.assign(m,{side:T.DoubleSide,alphaTest:.45,alphaToCoverage:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.ZeroFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor})

@@ -128,7 +128,7 @@ export function kindOf(kind,x,z,h){
 // Shader text. A tree is iAt: its foot and height, iLook: width, turn, column in the picture of all kinds, luck; iInk: colour.
 const placed=`attribute vec4 iAt;attribute vec4 iLook;attribute vec3 iInk;uniform vec3 uEye;uniform float uNear;uniform vec3 uSun;
 varying vec4 vTree;varying vec4 vLeaf;
-float share_(){return uNear<=0.?0.:1.-smoothstep(uNear*.9,uNear,distance(uEye,iAt.xyz)/iAt.w);}`
+float share_(){return uNear<=0.?0.:1.-smoothstep(uNear*.97,uNear,distance(uEye,iAt.xyz)/iAt.w);}`
 const facing=`
 vec3 mid_=iAt.xyz+vec3(0.,iAt.w*.5,0.),d_=isOrthographic?vec3(viewMatrix[0][2],viewMatrix[1][2],viewMatrix[2][2]):normalize(cameraPosition-mid_);
 vec3 right_=normalize(cross(vec3(0.,1.,0.),d_)+vec3(1e-5,0.,0.)),up_=cross(d_,right_);
@@ -206,8 +206,9 @@ export function forest(renderer,list,uniforms,{small=false,material,kinds:able})
   const near=new Map(used.map(k=>{const [g,b]=instanced(shapes.get(k),able?most:min(most,list.filter(t=>t.kind===k).length)),mesh=new T.Mesh(g,nearLook);mesh.frustumCulled=false;mesh.receiveShadow=true;group.add(mesh);return [k,{mesh,b,n:0}]}))
   const plate=own(new T.PlaneGeometry(1,1));let room=max(1,list.length),[g,all]=instanced(plate,room)
   const far=new T.Mesh(g,farLook);far.frustumCulled=false;far.receiveShadow=true;group.add(far)
-  // The shadow of every tree is that of its flat picture turned to the sun, drawn only when the light changes. This mesh shows nothing itself.
-  const dark=own(new T.ShaderMaterial({clipping:true,side:T.DoubleSide,uniforms,vertexShader:`${placed}\n#include <clipping_planes_pars_vertex>\nvoid main(){${facing}vLeaf=vec4(position.xy+.5,iLook.z,${rowOf});vTree=vec4(0.);vec4 mvPosition=viewMatrix*vec4(stands_,1.);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}`,
+  // The shadow of every tree is that of its flat picture turned to the sun, drawn only when the light changes. It stands a little
+  // towards the sun, so that the ground does not cut it. This mesh shows nothing itself.
+  const dark=own(new T.ShaderMaterial({clipping:true,side:T.DoubleSide,uniforms,vertexShader:`${placed}\n#include <clipping_planes_pars_vertex>\nvoid main(){${facing}vLeaf=vec4(position.xy+.5,iLook.z,${rowOf});vTree=vec4(0.);vec4 mvPosition=viewMatrix*vec4(stands_+uSun*iAt.w*.3,1.);gl_Position=projectionMatrix*mvPosition;\n#include <clipping_planes_vertex>\n}`,
     fragmentShader:`varying vec4 vLeaf;uniform sampler2D uTrees;${pictures}\n#include <clipping_planes_pars_fragment>\nvoid main(){\n#include <clipping_planes_fragment>\nif(taken(vLeaf).a<.5)discard;gl_FragColor=vec4(1.);}`}))
   const hidden=own(new T.ShaderMaterial({side:T.DoubleSide,vertexShader:'void main(){gl_Position=vec4(2.,2.,2.,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(0.);}'}))
   const caster=new T.Mesh(g,hidden);caster.customDepthMaterial=dark;caster.castShadow=true;caster.frustumCulled=false;group.add(caster)

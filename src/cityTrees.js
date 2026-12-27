@@ -19,7 +19,7 @@ export function cityTrees(renderer,light,phone){
       const own=`varying vec3 vAt;varying vec3 vFace;${varyings}\n`
       s.vertexShader=own+head+'\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+vertex)
         // The shadow of a tree does not fall on itself: its flat picture would cut it in two.
-        .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=uSun*iAt.w*.5;\n#endif')
+        .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=uSun*iAt.w*.8;\n#endif')
       s.fragmentShader=`uniform vec3 toSun;uniform vec3 glow;uniform float warm;${own}${treePaint.fragment}\n`+s.fragmentShader
         .replace('#include <color_fragment>',`vec3 face=normalize(vFace),bend=vec3(0.);${paint}\ndiffuseColor.rgb=ink;`)
         .replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(normal+(viewMatrix*vec4(bend,0.)).xyz);')
