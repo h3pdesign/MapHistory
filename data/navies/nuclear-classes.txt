@@ -116,7 +116,7 @@
 + devon | Museum ship at Devonport | Museumsschiff in Devonport
 + cite | Museum in the Cité de la Mer, Cherbourg | Museum in der Cité de la Mer, Cherbourg
 
-! usa usa50
+! usa own
 
 = submarine | seawolf575 | Attack submarine Seawolf | Jagd-U-Boot Seawolf | 102.9 x 8.4 | 105 | seaw
 rig One nuclear reactor cooled by liquid sodium, from 1960 by water | Ein mit flüssigem Natrium gekühlter Kernreaktor, ab 1960 mit Wasser
@@ -445,7 +445,7 @@ rig One small nuclear reactor, two electric motors outside the hull, wheels for 
 ? The smallest nuclear submarine of the navy. She could stay for weeks at 900 metres, look through windows, roll along the bottom on two wheels and pick things up with an arm. In 1976 she helped to recover an F-14 fighter lost off Scotland, in 1986 parts of the space shuttle Challenger. | Das kleinste Atom-U-Boot der Marine. Sie konnte wochenlang in 900 Metern Tiefe bleiben, durch Fenster sehen, auf zwei Rädern über den Grund rollen und mit einem Arm Dinge aufheben. 1976 half sie, einen vor Schottland verlorenen Jäger F-14 zu bergen, 1986 Teile der Raumfähre Challenger.
 NR-1 | eb | 1969-01-25 | 1969-10-27 | paid 2008-11-21
 
-! russia soviet
+! russia own
 
 = submarine | k3 | November-class attack submarine, project 627A | Jagd-U-Boot der November-Klasse, Projekt 627A | 107.4 x 7.9 | 104 | nov
 rig Two water-cooled nuclear reactors, steam turbines on two shafts, 30 knots under water | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen, getaucht 30 Knoten
@@ -634,7 +634,7 @@ K-117 Bryansk / K-117 Brjansk | sev | 1988-02-08 | 1988-09-30 |
 K-18 Karelia / K-18 Karelija | sev | 1989-02-02 | 1989-10-10 |
 K-407 Novomoskovsk / K-407 Nowomoskowsk | sev | 1990-02-28 | 1990-11-27 |
 
-! russia soviet
+! russia own
 = submarine | k43 | Charlie I-class cruise missile submarine, project 670 | U-Boot mit Marschflugkörpern der Charlie-I-Klasse, Projekt 670 | 95.6 x 9.6 | 86 | ch1
 rig One water-cooled nuclear reactor, steam turbines on one shaft. Eight Ametist cruise missiles in the bow | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle. Acht Marschflugkörper Ametist im Bug
 arms 4x533mm tt;2x400mm tt
@@ -751,7 +751,7 @@ arms 6x533mm tt
 K-534 Nizhny Novgorod / K-534 Nischni Nowgorod | gor | 1989-07-08 | 1990-12-26 |
 B-336 Pskov / B-336 Pskow | gor | 1992-07-28 | 1993-12-14 |
 
-! russia soviet
+! russia own
 = submarine | k284 | Akula-class attack submarine, project 971, of the Soviet navy | Jagd-U-Boot der Akula-Klasse, Projekt 971, der sowjetischen Marine | 110.3 x 13.8 | 73 | aku a971
 rig One water-cooled nuclear reactor, steam turbines on one shaft | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle
 arms 4x533mm tt;4x650mm tt
@@ -777,7 +777,7 @@ K-154 Tigr | sev | 1993-06-26 | 1993-12-29 |
 K-157 Vepr / K-157 Wepr | sev | 1994-12-10 | 1995-11-25 |
 K-335 Gepard | sev | 1999-09-17 | 2001-12-03 |
 
-! russia soviet
+! russia own
 = submarine | tk208 | Typhoon-class missile submarine, project 941 | Raketen-U-Boot der Typhoon-Klasse, Projekt 941 | 172.0 x 23.3 | 163 | typ t941
 rig Two water-cooled nuclear reactors, steam turbines on two shafts, 27 knots under water. 20 R-39 ballistic missiles | Zwei wassergekühlte Kernreaktoren, Dampfturbinen auf zwei Wellen, getaucht 27 Knoten. 20 ballistische Raketen R-39
 arms 6x533mm tt
@@ -850,7 +850,7 @@ rig One water-cooled nuclear reactor, steam turbines and a pump jet. Poseidon nu
 ? The first submarine built from the start for the Poseidon torpedo. She was begun in 2014, launched in November 2025 and went to sea for trials in August 2026. Hardly any photographs exist, so the model is partly a guess. | Das erste U-Boot, das von Anfang an für den Torpedo Poseidon gebaut wurde. Es wurde 2014 begonnen, lief im November 2025 vom Stapel und ging im August 2026 zur Erprobung in See. Es gibt kaum Fotos, das Modell ist daher teilweise geraten.
 Khabarovsk / Chabarowsk | sev | 2025-11 |  | trials
 
-! russia soviet
+! russia own
 = submarine | as23 | Deep-sea station, project 1851 | Tiefseestation, Projekt 1851 | 40.0 x 5.3 | 6 | s1851
 rig One small nuclear reactor | Ein kleiner Kernreaktor
 ? Small boats of titanium for secret work on the sea floor, which a large submarine carries under her hull to the place. Little about them is published; the model follows a few photographs. | Kleine Boote aus Titan für geheime Arbeiten am Meeresgrund, die ein großes U-Boot unter dem Rumpf an ihren Einsatzort trägt. Wenig ist über sie bekannt; das Modell folgt einzelnen Fotos.
@@ -986,7 +986,7 @@ Duguay-Trouin (S636) | cher | 2022-09-09 | 2024-04-04 | serve
 Tourville (S637) | cher | 2023-07-20 | 2025-07-04 | serve
 De Grasse (S638) | cher |  | 2026-11-20 | serve
 
-! china china
+! china own
 = submarine | han401 | Han-class attack submarine, type 091 | Jagd-U-Boot der Han-Klasse, Typ 091 | 98.0 x 9.0 | 75 | c401
 rig One nuclear reactor, turbines and electric drive on one shaft | Ein Kernreaktor, Turbinen und elektrischer Antrieb auf einer Welle
 arms 6x533mm tt
@@ -1028,8 +1028,8 @@ Changzheng 12 (412) | huld | 2009-12 | 2011 |
 Changzheng 14 (414) | huld | 2011 | 2012 |
 Changzheng 20 (420) | huld | 2014 | 2019 |
 
-! india india
-= submarine | k43 | Cruise missile submarine Chakra, lent by the Soviet Union | U-Boot Chakra mit Marschflugkörpern, von der Sowjetunion geliehen | 95.6 x 9.6 | 86 | ch1 chak
+! india own
+= submarine | chakra | Cruise missile submarine Chakra, lent by the Soviet Union | U-Boot Chakra mit Marschflugkörpern, von der Sowjetunion geliehen | 95.6 x 9.6 | 86 | ch1 chak
 rig One water-cooled nuclear reactor, steam turbines on one shaft. Eight Ametist cruise missiles in the bow | Ein wassergekühlter Kernreaktor, Dampfturbinen auf einer Welle. Acht Marschflugkörper Ametist im Bug
 arms 4x533mm tt;2x400mm tt
 ? The former K-43. For three years India’s crews learned on her how to run a nuclear submarine, with Soviet specialists on board. No navy had lent such a boat to another before. | Die frühere K-43. Drei Jahre lang lernten Indiens Besatzungen auf ihr, ein Atom-U-Boot zu führen, mit sowjetischen Fachleuten an Bord. Nie zuvor hatte eine Marine einer anderen ein solches Boot geliehen.

@@ -2465,7 +2465,7 @@ see https://rnsubs.co.uk/boats/subs/the-9th-foltilla/orzel.html Barrow Submarine
 see https://ww2db.com/ship_spec.php?ship_id=255 World War II Database, Orzeł
 
 = steel:George Washington | submarine | usa | 1959
-model gwash usa50
+model gwash own
 name George Washington (SSBN-598) | George Washington (SSBN-598)
 built 1959 | Groton, Electric Boat | Groton, Electric Boat
 rig Nuclear reactor and turbines. 16 Polaris missiles | Kernreaktor und Turbinen. 16 Polaris-Raketen
@@ -2477,7 +2477,7 @@ look The model follows published measurements and photographs, no yard plan. | D
 see https://www.history.navy.mil/research/histories/ship-histories/danfs/g/george-washington-iii.html Dictionary of American Naval Fighting Ships, George Washington
 
 = steel:K-19 | submarine | russia | 1961
-model k19 soviet
+model k19 own
 built 1959 | Severodvinsk | Sewerodwinsk
 rig Two nuclear reactors. Three missiles in the sail | Zwei Kernreaktoren. Drei Raketen im Turm
 crew 104 | 104
@@ -3993,7 +3993,7 @@ see https://www.navypedia.org/ships/russia/ru_ss_b94.htm Navypedia, project 641
 see https://nsarchive.gwu.edu/briefing-book/russia-programs/2022-10-03/soviet-submarines-nuclear-torpedoes-cuban-missile-crisis National Security Archive, Soviet submarines and nuclear torpedoes
 
 = steel:K-3 Leninsky Komsomol | submarine | russia | 1958
-model k3 soviet
+model k3 own
 name K-3 Leninsky Komsomol | K-3 Leninski Komsomol
 built 1957 | Severodvinsk | Sewerodwinsk
 rig Two nuclear reactors, 30 knots under water. Eight torpedo tubes | Zwei Kernreaktoren, 30 Knoten unter Wasser. Acht Torpedorohre
@@ -4006,7 +4006,7 @@ see https://www.navypedia.org/ships/russia/ru_ss_k3.htm Navypedia, project 627
 see https://polarjournal.net/first-russian-nuclear-submarine-turns-into-museum/ Polar Journal, First Russian nuclear submarine turns into museum
 
 = steel:K-219 | submarine | russia | 1971
-model k219 soviet
+model k219 own
 built 1971 | Severodvinsk | Sewerodwinsk
 rig Two nuclear reactors, 27 knots under water. 16 ballistic missiles | Zwei Kernreaktoren, 27 Knoten unter Wasser. 16 ballistische Raketen
 crew 114 | 114
@@ -4018,7 +4018,7 @@ see https://www.navypedia.org/ships/russia/ru_ss_k137.htm Navypedia, project 667
 see https://nsarchive.gwu.edu/briefing-book/environmental-diplomacy-nuclear-vault-russia-programs/2016-10-07/soviet-nuclear National Security Archive, Soviet submarine sank north of Bermuda
 
 = steel:K-64 | submarine | russia | 1971
-model k64 soviet
+model k64 own
 built 1969 | Leningrad, New Admiralty | Leningrad, Neue Admiralität
 rig One nuclear reactor cooled by lead and bismuth, about 40 knots under water. Six torpedo tubes | Ein mit Blei und Wismut gekühlter Kernreaktor, etwa 40 Knoten unter Wasser. Sechs Torpedorohre
 crew 29 to 32 | 29 bis 32
@@ -4030,7 +4030,7 @@ see https://www.navypedia.org/ships/russia/ru_ss_k64.htm Navypedia, project 705
 see https://naval-encyclopedia.com/cold-war/ussr/alfa-class-submarine.php Naval Encyclopedia, Alfa-class submarine
 
 = steel:K-278 Komsomolets | submarine | russia | 1983
-model k278 soviet
+model k278 own
 name K-278 Komsomolets | K-278 Komsomolez
 built 1983 | Severodvinsk | Sewerodwinsk
 rig One nuclear reactor, 30.6 knots under water. Six torpedo tubes, hull of titanium | Ein Kernreaktor, 30,6 Knoten unter Wasser. Sechs Torpedorohre, Rumpf aus Titan
@@ -4043,7 +4043,7 @@ see https://www.navypedia.org/ships/russia/ru_ss_k278.htm Navypedia, project 685
 see https://nauticalvoice.com/tragedy-beneath-the-waves-the-komsomolets-disaster/51411/ Nautical Voice, The Komsomolets disaster
 
 = steel:K-284 Akula | submarine | russia | 1984
-model k284 soviet
+model k284 own
 built 1984 | Komsomolsk-on-Amur | Komsomolsk am Amur
 rig One nuclear reactor, 33.3 knots under water. Eight torpedo tubes | Ein Kernreaktor, 33,3 Knoten unter Wasser. Acht Torpedorohre
 crew 73 | 73
@@ -4055,7 +4055,7 @@ see https://www.navypedia.org/ships/russia/ru_ss_k284.htm Navypedia, project 971
 see https://naval-encyclopedia.com/cold-war/ussr/akula-class-submarine.php Naval Encyclopedia, Akula-class submarine
 
 = steel:TK-208 Dmitry Donskoy | submarine | russia | 1981
-model tk208 soviet
+model tk208 own
 name TK-208 Dmitry Donskoy | TK-208 Dmitri Donskoi
 built 1980 | Severodvinsk | Sewerodwinsk
 rig Two nuclear reactors, 27 knots under water. 20 ballistic missiles | Zwei Kernreaktoren, 27 Knoten unter Wasser. 20 ballistische Raketen
