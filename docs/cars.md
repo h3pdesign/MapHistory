@@ -1,6 +1,6 @@
 # Famous cars
 
-`#ships?part=cars` shows sixteen famous cars as models to turn, with facts, sources and the sound of the engine: Benz Patent-Motorwagen, Rolls-Royce Silver Ghost, Ford Model T, Bugatti Type 35, Volkswagen Beetle, Mercedes-Benz 300 SL, Citroën DS 19, Cadillac Eldorado Biarritz, Mini, Jaguar E-Type, Porsche 911, Citroën 2CV, VW Bus Samba, Ferrari 250 GTO, Ford Mustang and Trabant 601. The address of one is `#ships?ship=car-` and its id, such as `#ships?ship=car-etype`.
+`#ships?part=cars` shows twenty-two famous cars as models to turn, with facts, sources and the sound of the engine: Benz Patent-Motorwagen, Rolls-Royce Silver Ghost, Ford Model T, Bugatti Type 35, Volkswagen Beetle, Mercedes-Benz 300 SL, Citroën DS 19, Cadillac Eldorado Biarritz, Mini, Jaguar E-Type, Porsche 911, Citroën 2CV, VW Bus Samba, Ferrari 250 GTO, Ford Mustang, Trabant 601, Mercedes-Benz SSK, Citroën Traction Avant 11 BL, BMW Isetta, Fiat 500, Lamborghini Miura and Volkswagen Golf I. The address of one is `#ships?ship=car-` and its id, such as `#ships?ship=car-etype`.
 
 | File | What it holds |
 | --- | --- |
@@ -26,6 +26,8 @@
 - Mirrors stand out beyond the width of the body. Underside and small parts inside are simplified, colours are examples.
 - The length and width of the Silver Ghost are read from photographs; the sources give only its wheelbase.
 - The designers of the 2CV and the turns at full power of the six cars added second are general knowledge.
+- The SSK is drawn after photographs of several cars, which differ in wings, exhaust and spare wheels. No photograph straight from the side was used for the SSK, Miura and Isetta. The size of the Fiat 500 and Traction Avant is that of the first or short version, the model shows a later car.
+- The turns at full power of the Fiat 500 and Golf are general knowledge.
 - Turns of the engines at idle are general knowledge, as are the colours of racing cars and the output of 34 hp for the Beetle in the early 1960s with the top speed of the 30 hp car.
 - Names of makers only say which car is meant. Badges are no larger than on the car.
 - The cars are not on Apple TV yet.
