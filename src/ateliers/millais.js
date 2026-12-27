@@ -6,6 +6,13 @@ export const millais=story('millais',{
   work:'millais-ophelia',outline,line:'#4a3a2a',
   artist:['John Everett Millais','John Everett Millais'],title:['Ophelia','Ophelia'],
   parts:['ground','bank','willow','roses','water','weed','reeds','dress','face','flowers'],primed:['#f6f1e4','#e8e0cc'],under:[[30,38,24],[72,84,46],[136,138,86],[212,206,166]],
+  details:{
+    0:['Oil on canvas, 76 by 112 centimetres, rounded at the top. It belongs to Tate Britain in London.','Öl auf Leinwand, 76 mal 112 Zentimeter, oben gerundet. Das Bild gehört der Tate Britain in London.'],
+    2:['In the water swam a vole at first. Friends took it for a rabbit, a dog or a cat, so Millais painted it out. A sketch of it is still hidden under the frame.','Im Wasser schwamm zuerst eine Schermaus. Bekannte hielten sie für ein Kaninchen, einen Hund oder eine Katze, also übermalte Millais sie. Eine Skizze davon steckt noch unter dem Rahmen.'],
+    3:['A robin sits in the willow, for Ophelia sings of one in the play. The red poppy beside her hand is not in Shakespeare. It stands for sleep and death.','In der Weide sitzt ein Rotkehlchen, denn Ophelia singt im Stück davon. Der rote Mohn neben ihrer Hand steht nicht bei Shakespeare. Er bedeutet Schlaf und Tod.'],
+    5:['The bath was in Millais’ house in Gower Street, and it was winter. Her father asked for 50 pounds. In the end they agreed on the doctor’s bill.','Die Wanne stand im Haus von Millais in der Gower Street, und es war Winter. Ihr Vater verlangte 50 Pfund. Man einigte sich auf die Arztrechnung.'],
+    7:['Many colours in the box were quite new: chrome and zinc yellow, cobalt blue, chrome green. The chemistry of the 19th century made this meadow possible.','Viele Farben im Kasten waren ganz neu: Chrom- und Zinkgelb, Kobaltblau, Chromgrün. Erst die Chemie des 19. Jahrhunderts machte diese Wiese möglich.']
+  },
   chapters:[
     ['1848','room','ground',[southampton,london],
       ['Seven rebels','Sieben Rebellen'],
