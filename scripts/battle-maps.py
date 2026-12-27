@@ -1,4 +1,4 @@
-"""Draw the maps of seven Napoleonic battlefields and cut their heights: python3 scripts/battle-maps.py <folder> [rivoli|pyramids|friedland|aspern|vitoria|dresden|ligny]
+"""Draw the maps of eight Napoleonic battlefields and cut their heights: python3 scripts/battle-maps.py <folder> [lodi|rivoli|pyramids|friedland|aspern|vitoria|dresden|ligny]
 
 Writes public/battles/<id>.webp, <id>-thumb.webp and <id>.dem. The folder holds
   dem_<lat>_<lon>.tif   Copernicus GLO-30, one tile per degree (https://copernicus-dem-30m.s3.amazonaws.com)
@@ -23,17 +23,23 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'public/battles'
 SCALE = 6
 # west, south, east, north, columns and rows of the heights
-BOXES = {'rivoli': (10.73, 45.548, 10.885, 45.638, 360, 300), 'pyramids': (31.08, 29.965, 31.29, 30.125, 340, 300), 'friedland': (20.885, 54.405, 21.075, 54.49, 390, 300),
+BOXES = {'lodi': (9.48565, 45.3077, 9.5394, 45.3369, 240, 186), 'rivoli': (10.73, 45.548, 10.885, 45.638, 360, 300), 'pyramids': (31.08, 29.965, 31.29, 30.125, 340, 300), 'friedland': (20.885, 54.405, 21.075, 54.49, 390, 300),
          'aspern': (16.40, 48.15, 16.60, 48.262, 360, 300), 'vitoria': (-2.86, 42.755, -2.61, 42.905, 420, 342), 'dresden': (13.64, 51.0, 13.82, 51.075, 400, 264),
          'ligny': (4.505, 50.465, 4.655, 50.545, 360, 300)}
 # Cities of today stand on the ground of these battles. Opening the heights takes the houses away: size of the window in metres.
-BUILT = {'pyramids': 260, 'aspern': 220, 'dresden': 130, 'vitoria': 110, 'ligny': 70, 'friedland': 45}
+BUILT = {'pyramids': 260, 'aspern': 220, 'dresden': 130, 'vitoria': 110, 'ligny': 70, 'friedland': 45, 'lodi': 100}
 
 # dry: outline within which today's water is left out. The names on a map are those of the country or, in Egypt, of the French survey.
 # villages: name, x, y, size (3 town, 2 large village, 1 village, 0 farm or place), side of the name (r, l, a above, b below)
 # roads: names of villages, or x/y for points between. tracks: drawn as given. rivers: width, then points
 # drop: names of today's waters that did not exist. area: outlines of woods, water or sand
 MAPS = {
+    'lodi': dict(
+        villages='''Fontana,969,217,1,b;Tre Cascine,1006,601,0,b;Vigadore,1088,46,0,r;Riolo,750,20,0,r;Martinetta,61,472,0,r;Selvagreca,585,812,0,r;Revellino,552,512,0,r;Borgo d’Adda,464,622,0,l''',
+        tracks='''0/592 108/642 210/705 284/762;440/864 498/926;488/770 665/856 720/930;480/655 482/620 476/582;517/531 540/515 565/492 568/402 631/375 731/319 840/268 954/190 1060/140 1205/100;574/397 563/340 554/285 520/208 480/188 390/150 300/90 270/-5;552/505 620/510 690/545 850/580 1006/601 1100/640 1205/655;340/690 270/600 160/540 61/472 -5/455;954/190 969/217''',
+        names='Lodi,385,748,26,0;Adda,860,712,13,56;Adda,300,369,11,0;Milano,60,606,9,24;Crema,1130,108,9,-17;Piacenza,516,908,9,68;Cremona,640,832,9,24;Corte Palasio,1120,632,9,8',
+        clear='430/480 510/480 510/550 430/530;690/310 800/310 800/480 700/480;680/690 1000/690 1000/880 760/860',
+        city=((292, 822), (361, 843), (448, 866), (482, 800), (502, 735), (518, 690), (480, 655), (440, 640), (395, 660), (340, 690), (300, 740), (280, 785)), bridge=((476, 582, 517, 531),), bar=500, planks=1.8),
     'rivoli': dict(
         villages='''Rivoli,633,729,2,b;Caprino,504,355,2,a;San Martino,602,312,1,a;Lubiara,712,362,1,r;Pazzon,742,210,1,r;Pesina,196,430,1,l;Lumini,195,109,1,a;Costermano,77,579,1,b
 Affi,359,928,1,r;Incaffi,245,952,1,l;Albarè,224,731,1,l;Zuane,585,590,1,l;San Giovanni,452,452,0,r;Canale,768,576,1,a;Osteria,712,606,0,b;Ceraino,733,736,1,r;Dolcè,948,413,1,r;Cavalo,1092,754,1,a
@@ -108,6 +114,15 @@ def heights(folder, name, nx, ny):
     if name in BUILT:
         size = max(3, round(BUILT[name] / (1200 * unit / nx)))
         z = gaussian_filter(grey_opening(z, size=(size, size)), size / 3)
+    if name == 'lodi':
+        # The troops march over the bridge from bank to bank, not down into the river.
+        ax, ay, bx, by = MAPS[name]['bridge'][0]
+        x, y = (lon - west) / (east - west) * 1200, (north - lat) / (north - south) * box(name)[4]
+        along = ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)
+        aside = np.abs((x - ax) * (by - ay) - (y - ay) * (bx - ax)) / math.hypot(bx - ax, by - ay)
+        ends = [z[np.unravel_index(np.argmin(np.hypot(x - a, y - b)), z.shape)] for a, b in ((ax, ay), (bx, by))]
+        on = (along > 0) & (along < 1) & (aside < 5)
+        z[on] = np.maximum(z, ends[0] + (ends[1] - ends[0]) * along)[on]
     return z
 
 
@@ -293,8 +308,8 @@ def draw(folder, name):
         for way in ways:
             ink.line(way, fill=colour, width=width, joint='curve')
     for x0, y0, x1, y1 in m.get('bridge', ()):
-        ink.line([x0 * SCALE, y0 * SCALE, x1 * SCALE, y1 * SCALE], fill=(70, 44, 30), width=20)
-        ink.line([x0 * SCALE, y0 * SCALE, x1 * SCALE, y1 * SCALE], fill=(236, 214, 172), width=8)
+        ink.line([x0 * SCALE, y0 * SCALE, x1 * SCALE, y1 * SCALE], fill=(70, 44, 30), width=round(20 * m.get('planks', 1)))
+        ink.line([x0 * SCALE, y0 * SCALE, x1 * SCALE, y1 * SCALE], fill=(236, 214, 172), width=round(8 * m.get('planks', 1)))
 
     fonts = '/usr/share/fonts/truetype/liberation/LiberationSerif-'
     font = lambda style, points_: ImageFont.truetype(f'{fonts}{style}.ttf', round(points_ * SCALE))
@@ -311,8 +326,9 @@ def draw(folder, name):
     if 'city' in m:
         ink.polygon(curve([(x * SCALE, y * SCALE) for x, y in m['city'] + m['city'][:1]]), fill=(214, 172, 140), outline=(120, 70, 50), width=8)
         dice = np.random.default_rng(3)
+        xs, ys = zip(*m['city'])
         for _ in range(520):
-            x, y = dice.uniform(925, 1040), dice.uniform(425, 660)
+            x, y = dice.uniform(min(xs), max(xs)), dice.uniform(min(ys), max(ys))
             if shapely.contains_xy(shapely.Polygon(m['city']), x, y):
                 houses(x * SCALE, y * SCALE, 1, 1, int(x * 1000 + y))
     for x, y, r in m.get('pyramids', ()):
@@ -336,7 +352,7 @@ def draw(folder, name):
         glow = label.filter(ImageFilter.GaussianBlur(9)).point(lambda v: min(255, v * 2))
         label, glow = (p.rotate(-float(turn), expand=True, resample=Image.BICUBIC) for p in (label, glow))
         corner = round(float(x) * SCALE - label.width / 2), round(float(y) * SCALE - label.height / 2)
-        wet = n in ('Nil', 'Donau', 'Adige', 'Alle', 'Zadorra', 'Ligne', 'Tasso', 'Mühlenfließ', 'Donaukanal')
+        wet = n in ('Nil', 'Adda', 'Donau', 'Adige', 'Alle', 'Zadorra', 'Ligne', 'Tasso', 'Mühlenfließ', 'Donaukanal')
         if not wet:
             plan.paste(paper, corner, glow.point(lambda v: v * 150 // 255))
         plan.paste((46, 84, 108) if wet else (96, 78, 58), corner, label)
@@ -346,12 +362,13 @@ def draw(folder, name):
         spot, anchor = {'r': ((x + gap, y), 'lm'), 'l': ((x - gap, y), 'rm'), 'a': ((x, y - gap), 'ms'), 'b': ((x, y + gap), 'mt')}[side]
         ink.text(spot, n, font=font('Bold' if k == 3 else 'Regular', (9, 11, 13.5, 17)[k]), fill=(46, 36, 30), anchor=anchor, stroke_width=round(1.2 * SCALE), stroke_fill=paper)
 
-    # Scale of two kilometres
-    x, y, km = 30 * SCALE, (height - 20) * SCALE, size(1000)
+    # Scale of two kilometres, or of one
+    bar = m.get('bar', 1000)
+    x, y, km = 30 * SCALE, (height - 20) * SCALE, size(bar)
     ink.rectangle([x - 8 * SCALE, y - 17 * SCALE, x + 2 * km + 26 * SCALE, y + 9 * SCALE], fill=paper)
     for i in range(2):
         ink.rectangle([x + i * km, y, x + (i + 1) * km, y + 4 * SCALE], fill=paper if i else (60, 46, 38), outline=(60, 46, 38), width=4)
-        ink.text((x + i * 2 * km, y - 2 * SCALE), '2 km' if i else '0', font=font('Regular', 11), fill=(46, 36, 30), anchor='ms')
+        ink.text((x + i * 2 * km, y - 2 * SCALE), f'{bar // 500} km' if i else '0', font=font('Regular', 11), fill=(46, 36, 30), anchor='ms')
     save(name, plan.resize((3600, height * 3), Image.LANCZOS), 74)
 
 
