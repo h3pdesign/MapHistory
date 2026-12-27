@@ -3768,3 +3768,342 @@ de Ein Panzer für den Fluss: Motoren, Treibstoff, Munition und Brücke lagen hi
 look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
 see https://www.navypedia.org/ships/russia/ru_cf_1124.htm Navypedia, project 1124
 see https://warhistory.org/article/bronekater-bk-1124bk-1125-armored-patrol-boats WarHistory.org, Bronekater BK 1124
+
+# Soviet and later Russian warships since 1945 and icebreakers, models in src/coldWarClasses.js
+= steel:Mikhail Kutuzov | cruiser | russia | 1954
+model kutuzov
+name Mikhail Kutuzov | Michail Kutusow
+built 1951 | Nikolayev, Marti Yard | Nikolajew, Marti-Werft
+rig Steam turbines, 32.7 knots. Twelve 15.2 cm guns in four turrets | Dampfturbinen, 32,7 Knoten. Zwölf 15,2-cm-Geschütze in vier Türmen
+crew 1,270 | 1.270
+fate Museum in Novorossiysk since 2001 | Seit 2001 Museum in Noworossijsk
+en A cruiser of the Sverdlov class, the last large Soviet ships with guns as their main weapon. She was laid down in February 1951 and served in the Black Sea Fleet for more than forty years. She was taken off the list in 1998. Visitors can go aboard in Novorossiysk today.
+de Ein Kreuzer der Swerdlow-Klasse, der letzten großen sowjetischen Schiffe, deren Hauptwaffe Geschütze waren. Sie wurde im Februar 1951 auf Kiel gelegt und diente mehr als vierzig Jahre in der Schwarzmeerflotte. 1998 wurde sie aus der Liste gestrichen. Heute kann man sie in Noworossijsk besichtigen.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_sverdlov.htm Navypedia, Sverdlov class
+see https://www.kchf.ru/eng/ship/cruisers/mikhail_kutuzov.htm Black Sea Fleet, Mikhail Kutuzov
+
+= steel:Skory | destroyer | russia | 1950
+model skory
+built 1949 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 35.5 knots. Four 13 cm guns in twin turrets, ten torpedo tubes | Dampfturbinen, 35,5 Knoten. Vier 13-cm-Geschütze in Zwillingstürmen, zehn Torpedorohre
+crew 286 | 286
+fate To Poland in June 1958 as the Wicher | Im Juni 1958 als Wicher an Polen
+en The first of 70 destroyers of project 30bis, the largest series of its kind that the Soviet Union built after the war. The design went back to the years before 1941, and by the time the ships were finished aircraft and missiles had overtaken them. In 1958 she went to the Polish navy.
+de Der erste von 70 Zerstörern des Projekts 30bis, der größten Zerstörerserie der Sowjetunion nach dem Krieg. Der Entwurf ging auf die Jahre vor 1941 zurück, und als die Schiffe fertig waren, hatten Flugzeuge und Raketen sie überholt. 1958 kam sie zur polnischen Marine.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_dd_smelyy.htm Navypedia, Skory class
+
+= steel:Grozny | cruiser | russia | 1962
+model grozny
+name Grozny | Grosny
+built 1961 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 34.5 knots. Eight launchers for P-35 missiles against ships | Dampfturbinen, 34,5 Knoten. Acht Startrohre für P-35-Seezielraketen
+crew 304 | 304
+fate Struck from the list in 1991, scrapped at Liepāja in 1993 | 1991 aus der Liste gestrichen, 1993 in Liepāja abgewrackt
+en The first Soviet missile cruiser, begun as a destroyer and raised in rank before she was ready. Two sets of four large tubes held missiles against ships, eight more lay in the superstructure. Nikita Khrushchev watched one of her launches in July 1962. She served in the northern, the Black Sea and the Baltic fleets.
+de Der erste sowjetische Raketenkreuzer, als Zerstörer begonnen und vor der Fertigstellung im Rang erhöht. Zwei Sätze von je vier großen Rohren enthielten Raketen gegen Schiffe, acht weitere lagen in den Aufbauten. Nikita Chruschtschow sah im Juli 1962 einem ihrer Starts zu. Sie diente in der Nordflotte, der Schwarzmeerflotte und der Baltischen Flotte.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_groznyy.htm Navypedia, Grozny class
+see https://www.kchf.ru/eng/ship/cruisers/grozny.htm Black Sea Fleet, Grozny
+see https://naval-encyclopedia.com/cold-war/ussr/kynda-class-cruisers.php Naval Encyclopedia, Kynda-class cruisers
+
+= steel:Smetlivy | destroyer | russia | 1969
+model smetlivy
+name Smetlivy | Smetliwy
+built 1967 | Nikolayev, 61 Kommunar | Nikolajew, 61 Kommunar
+rig Gas turbines, 35.5 knots. Two twin launchers for anti-aircraft missiles | Gasturbinen, 35,5 Knoten. Zwei Doppelstarter für Flugabwehrraketen
+crew 266 | 266
+fate Out of service in 2020, museum ship since 2021 | 2020 außer Dienst, seit 2021 Museumsschiff
+en One of 20 ships of project 61, the first large warships in the world driven by gas turbines alone. American sailors called them singing frigates, because the turbines whistled. A sister, the Otvazhny, was lost on 30 August 1974 when a missile caught fire in her magazine; 24 men died. The Smetlivy stayed in service for half a century.
+de Eines von 20 Schiffen des Projekts 61, der ersten großen Kriegsschiffe der Welt, die nur Gasturbinen antrieben. Amerikanische Seeleute nannten sie singende Fregatten, weil die Turbinen pfiffen. Ein Schwesterschiff, die Otwaschny, ging am 30. August 1974 verloren, als eine Rakete im Magazin Feuer fing; 24 Mann starben. Die Smetliwy blieb ein halbes Jahrhundert im Dienst.
+look The model shows her as built, without the missiles against ships that she got later. Masts, radars and small fittings are estimated. | Das Modell zeigt sie wie gebaut, ohne die späteren Raketen gegen Schiffe. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_dd_komsomolets_ukrainy.htm Navypedia, Komsomolets Ukrainy class
+see https://naval-encyclopedia.com/cold-war/ussr/kashin-class-destroyers.php Naval Encyclopedia, Kashin-class destroyers
+see https://en.topwar.ru/274299-gibel-pojuschego-fregata.html Military Review, The loss of the singing frigate
+
+= steel:Moskva | carrier | russia | 1967
+model moskva67
+name Moskva | Moskwa
+built 1965 | Nikolayev, Black Sea Shipyard | Nikolajew, Schwarzmeerwerft
+rig Steam turbines, 28.5 knots. 14 helicopters, missiles against submarines and aircraft | Dampfturbinen, 28,5 Knoten. 14 Hubschrauber, Raketen gegen U-Boote und Flugzeuge
+crew 700 | 700
+fate Struck in 1996, towed to India for scrapping in 1997 | 1996 gestrichen, 1997 zum Abwracken nach Indien geschleppt
+en Half cruiser, half helicopter carrier: launchers, radars and funnel fill the fore part, a flight deck the after part. She and her sister Leningrad were to find American missile submarines in the Mediterranean. In 1974 the Leningrad led the Soviet ships that cleared mines at the Suez Canal.
+de Halb Kreuzer, halb Hubschrauberträger: Vorn stehen Raketenstarter, Radare und Schornstein, hinten liegt ein Flugdeck. Sie und ihre Schwester Leningrad sollten im Mittelmeer amerikanische Raketen-U-Boote aufspüren. 1974 führte die Leningrad die sowjetischen Schiffe an, die am Suezkanal Minen räumten.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_moskva.htm Navypedia, Moskva class
+see https://www.kchf.ru/eng/ship/cruisers/moskva.htm Black Sea Fleet, Moskva
+see https://naval-encyclopedia.com/cold-war/ussr/moskva-class-helicopter-cruisers.php Naval Encyclopedia, Moskva-class helicopter cruisers
+
+= steel:Kerch | cruiser | russia | 1974
+model kerch
+name Kerch | Kertsch
+built 1972 | Nikolayev, 61 Kommunar | Nikolajew, 61 Kommunar
+rig Gas turbines, 33 knots. Eight Metel missiles against submarines, two kinds of anti-aircraft missiles, one helicopter | Gasturbinen, 33 Knoten. Acht Metel-Raketen gegen U-Boote, zwei Arten Flugabwehrraketen, ein Hubschrauber
+crew 425 | 425
+fate Damaged by fire in 2014, handed over as a museum in 2015 | 2014 durch Feuer beschädigt, 2015 als Museum abgegeben
+en One of seven ships of project 1134B, called large anti-submarine ships in the Soviet Navy and cruisers in the West. They carried missiles, guns, torpedoes, rockets and a helicopter all at once. The Kerch served in the Black Sea Fleet for forty years. In November 2014 a fire broke out on board in Sevastopol.
+de Eines von sieben Schiffen des Projekts 1134B, in der sowjetischen Marine große U-Jagdschiffe genannt, im Westen Kreuzer. Sie trugen Raketen, Geschütze, Torpedos, Raketenwerfer und einen Hubschrauber zugleich. Die Kertsch diente vierzig Jahre in der Schwarzmeerflotte. Im November 2014 brach in Sewastopol an Bord Feuer aus.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_nikoayev.htm Navypedia, Nikolayev class
+see https://www.navaltoday.com/2014/11/05/russian-navys-vessel-on-fire-in-sevastopol/ Naval Today, Vessel on fire in Sevastopol
+
+= steel:Kiev | carrier | russia | 1975
+model kiev
+name Kiev | Kiew
+built 1972 | Nikolayev, Black Sea Shipyard | Nikolajew, Schwarzmeerwerft
+rig Steam turbines, 32.5 knots. 13 jump jets and helicopters, eight Bazalt missiles | Dampfturbinen, 32,5 Knoten. 13 Senkrechtstarter und Hubschrauber, acht Basalt-Raketen
+crew 1,863 | 1.863
+fate Struck in 1993, sold to China, theme park in Tianjin | 1993 gestrichen, nach China verkauft, Freizeitpark in Tianjin
+en The first Soviet ship to carry aeroplanes with wings. Her Yak-38 took off and landed upright, so she needed no catapult and her angled deck was short. On the bow she carried missiles like a cruiser. Three sisters followed. Today she lies in China as a theme park with a hotel.
+de Das erste sowjetische Schiff, das Flugzeuge mit Tragflächen mitführte. Ihre Jak-38 starteten und landeten senkrecht, deshalb brauchte sie kein Katapult und kam mit einem kurzen Schrägdeck aus. Auf dem Bug trug sie Raketen wie ein Kreuzer. Drei Schwestern folgten. Heute liegt sie in China als Freizeitpark mit Hotel.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cv_kiev.htm Navypedia, Kiev class
+see https://www.rbth.com/history/330472-soviet-aircraft-carriers Russia Beyond, Soviet aircraft carriers
+
+= steel:Admiral Kuznetsov | carrier | russia | 1990
+model kuznetsov russian
+name Admiral Kuznetsov | Admiral Kusnezow
+built 1985 | Nikolayev, Black Sea Shipyard | Nikolajew, Schwarzmeerwerft
+rig Steam turbines, 29 knots. About 50 aircraft, twelve Granit missiles under the deck | Dampfturbinen, 29 Knoten. Etwa 50 Flugzeuge, zwölf Granit-Raketen unter dem Deck
+crew 2,586 | 2.586
+fate Under repair since 2017, future uncertain | Seit 2017 in Reparatur, Zukunft ungewiss
+en Russia’s only aircraft carrier was launched as the Riga, then called Leonid Brezhnev, Tbilisi and at last Admiral Kuznetsov. Her jets take off over a ramp without a catapult. Off Syria in the winter of 2016 to 2017 she lost two aircraft. In 2018 her floating dock sank and a crane fell on her deck, fires followed in 2019 and 2022. Reports say she may be scrapped.
+de Russlands einziger Flugzeugträger lief als Riga vom Stapel und hieß dann Leonid Breschnew, Tbilissi und schließlich Admiral Kusnezow. Seine Jets starten ohne Katapult über eine Rampe. Vor Syrien verlor er im Winter 2016 auf 2017 zwei Flugzeuge. 2018 sank sein Schwimmdock, und ein Kran stürzte auf das Deck, 2019 und 2022 brannte es an Bord. Berichten zufolge könnte er abgewrackt werden.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cv_kuznetsov.htm Navypedia, Admiral Kuznetsov
+see https://militaeraktuell.at/en/russia-scraps-its-only-aircraft-carrier/ Militär Aktuell, Russia’s only aircraft carrier
+
+= steel:Kirov | cruiser | russia | 1980
+model kirov80
+name Kirov | Kirow
+built 1977 | Leningrad, Baltic Works | Leningrad, Baltische Werft
+rig Two nuclear reactors and steam boilers, 31 knots. 20 Granit missiles, 96 long-range anti-aircraft missiles | Zwei Kernreaktoren und Dampfkessel, 31 Knoten. 20 Granit-Raketen, 96 weitreichende Flugabwehrraketen
+crew 759 | 759
+fate Renamed Admiral Ushakov in 1992, struck from the list in 2004 | 1992 in Admiral Uschakow umbenannt, 2004 aus der Liste gestrichen
+en The largest warships since 1945 that are not aircraft carriers, called battlecruisers in the West. Most of her missiles stood upright under lids in the foredeck, which was new at the time. Four were built. Of these only the Admiral Nakhimov is active: after decades in the yard she went to sea again in 2025. The Pyotr Veliky has been laid up since 2022.
+de Die größten Kriegsschiffe seit 1945, die keine Flugzeugträger sind, im Westen Schlachtkreuzer genannt. Die meisten Raketen standen senkrecht unter Deckeln im Vorschiff, damals eine Neuheit. Vier wurden gebaut. Davon ist nur noch die Admiral Nachimow aktiv: Nach Jahrzehnten in der Werft fuhr sie 2025 wieder zur See. Die Pjotr Weliki liegt seit 2022 still.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_kirov80.htm Navypedia, Kirov class
+see https://defence-blog.com/russias-naval-symbol-pyotr-velikiy-deemed-too-worn-out-to-repair/ Defence Blog, Pyotr Velikiy
+see https://www.19fortyfive.com/2026/10/russias-nuclear-battlecruiser-admiral-nakhimov-served-11-years-then-spent-29-out-of-service-she-just-returned-to-her-home-port-with-176-missile-cells-more-than-any-warship-in-the-world/ 19FortyFive, Admiral Nakhimov
+
+= steel:Moskva | cruiser | russia | 1982
+model moskva82 russian
+name Moskva | Moskwa
+built 1979 | Nikolayev, 61 Kommunar | Nikolajew, 61 Kommunar
+rig Gas turbines, 32.5 knots. 16 Bazalt missiles, 64 long-range anti-aircraft missiles | Gasturbinen, 32,5 Knoten. 16 Basalt-Raketen, 64 weitreichende Flugabwehrraketen
+crew 485 | 485
+fate Sunk in the Black Sea on 14 April 2022 | Am 14. April 2022 im Schwarzen Meer gesunken
+en She entered service as the Slava and was renamed in 1995. Eight pairs of large tubes along her sides held missiles against aircraft carriers. As flagship of the Black Sea Fleet she took part in the war against Ukraine. On 13 April 2022 she caught fire south of Odesa and sank under tow the next day. Ukraine says that two of its Neptune missiles hit her, Russia spoke of a fire that set off ammunition.
+de Sie kam als Slawa in Dienst und wurde 1995 umbenannt. Acht Paare großer Rohre an den Seiten enthielten Raketen gegen Flugzeugträger. Als Flaggschiff der Schwarzmeerflotte nahm sie am Krieg gegen die Ukraine teil. Am 13. April 2022 geriet sie südlich von Odessa in Brand und sank am nächsten Tag im Schlepp. Nach ukrainischen Angaben trafen sie zwei Neptun-Raketen, Russland sprach von einem Feuer, das Munition zur Explosion brachte.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cr_slava.htm Navypedia, Slava class
+see https://news.usni.org/2022/04/13/russian-navy-confirms-severe-damage-to-black-sea-cruiser-moskva-crew-abandoned-ship USNI News, Moskva
+
+= steel:Udaloy | destroyer | russia | 1980
+model udaloy
+name Udaloy | Udaloi
+built 1980 | Kaliningrad, Yantar | Kaliningrad, Jantar
+rig Gas turbines, 29 knots. Eight Metel missiles against submarines, two helicopters | Gasturbinen, 29 Knoten. Acht Metel-Raketen gegen U-Boote, zwei Hubschrauber
+crew 220 to 249 | 220 bis 249
+fate Out of service in 1997, scrapped at Murmansk in 2002 | 1997 außer Dienst, 2002 in Murmansk abgewrackt
+en The first of a class of large ships built to hunt submarines. A sonar in the bow, two helicopters in hangars side by side and missiles that drop a torpedo worked together.
+de Das erste Schiff einer Klasse großer U-Jäger. Ein Sonar im Bug, zwei Hubschrauber in Hangars nebeneinander und Raketen, die einen Torpedo abwerfen, arbeiteten zusammen.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.naval-technology.com/projects/udaloy-class/ Naval Technology, Udaloy class
+see https://naval-encyclopedia.com/cold-war/ussr/udaloy-class-destroyers.php Naval Encyclopedia, Udaloy-class destroyers
+
+= steel:Sovremenny | destroyer | russia | 1980
+model sovremenny
+name Sovremenny | Sowremenny
+built 1978 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 32.7 knots. Eight Moskit missiles, four 13 cm guns in twin turrets | Dampfturbinen, 32,7 Knoten. Acht Moskit-Raketen, vier 13-cm-Geschütze in Zwillingstürmen
+crew 344 | 344
+en The partner of the Udaloy: one hunted submarines, the other ships. Her eight Moskit missiles flew low over the water, faster than sound. The fast-firing 13 cm guns were meant to support landings. All ships of the class were built in Leningrad, today Saint Petersburg.
+de Die Partnerin der Udaloi: Die eine jagte U-Boote, die andere Schiffe. Ihre acht Moskit-Raketen flogen dicht über dem Wasser und schneller als der Schall. Die schnell feuernden 13-cm-Geschütze sollten Landungen unterstützen. Alle Schiffe der Klasse entstanden in Leningrad, dem heutigen Sankt Petersburg.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.naval-technology.com/projects/sovremenny/ Naval Technology, Sovremenny class
+
+= steel:Storozhevoy | destroyer | russia | 1973
+model krivak
+name Storozhevoy | Storoschewoi
+built 1973 | Kaliningrad, Yantar | Kaliningrad, Jantar
+rig Gas turbines, 32 knots. Four Metel missiles against submarines in the bow | Gasturbinen, 32 Knoten. Vier Metel-Raketen gegen U-Boote im Bug
+crew 192 | 192
+fate Struck from the list in 2002 | 2002 aus der Liste gestrichen
+en A guard ship of project 1135, known in the West as Krivak. In the night of 8 November 1975 her political officer Valery Sablin locked up the captain, took the ship out of Riga and wanted to call for a new revolution in Leningrad. Bombers stopped her the next day by hitting her rudder. Sablin was shot in August 1976. The story is one of the models for the novel The Hunt for Red October.
+de Ein Wachschiff des Projekts 1135, im Westen als Krivak bekannt. In der Nacht des 8. November 1975 sperrte ihr Politoffizier Waleri Sablin den Kapitän ein, fuhr mit dem Schiff aus Riga hinaus und wollte in Leningrad zu einer neuen Revolution aufrufen. Bomber hielten sie am nächsten Tag durch Treffer am Ruder auf. Sablin wurde im August 1976 erschossen. Die Geschichte ist eines der Vorbilder für den Roman Jagd auf Roter Oktober.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_es_bditelnyy.htm Navypedia, Bditelny class
+see https://www.historynet.com/mutiny-on-the-sentry/ HistoryNet, Mutiny on the Sentry
+
+= steel:Komar missile boat | coast | russia | 1959
+model komar
+name Komar missile boat | Raketenboot der Komar-Klasse
+built 1959 | Leningrad | Leningrad
+rig Four diesel engines, 38 knots. Two P-15 missiles | Vier Dieselmotoren, 38 Knoten. Zwei P-15-Raketen
+crew 17 | 17
+en The first boats in the world with missiles against ships, two P-15, called Styx in the West, on the hull of a torpedo boat. On 21 October 1967 Egyptian Komars fired from the harbour of Port Said and sank the Israeli destroyer Eilat; 47 of her crew of 199 died. From then on every navy looked for a defence against such missiles.
+de Die ersten Boote der Welt mit Raketen gegen Schiffe, zwei P-15, im Westen Styx genannt, auf dem Rumpf eines Torpedoboots. Am 21. Oktober 1967 feuerten ägyptische Komars aus dem Hafen von Port Said und versenkten den israelischen Zerstörer Eilat; 47 ihrer 199 Mann starben. Seitdem suchte jede Marine eine Abwehr gegen solche Raketen.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cf_r63.htm Navypedia, project 183R
+see https://www.egypttoday.com/Article/4/109082/ Egypt Today, The sinking of the Eilat
+
+= steel:Osa missile boat | coast | russia | 1960
+model osa
+name Osa missile boat | Raketenboot der Osa-Klasse
+built 1960 | Leningrad | Leningrad
+rig Three diesel engines, 38.5 knots. Four P-15 missiles | Drei Dieselmotoren, 38,5 Knoten. Vier P-15-Raketen
+crew 28 | 28
+en The Osa, the wasp, carried four missiles in hangars and had a radar that aimed her guns. She went to navies all over the world. In the night of 4 December 1971 three Indian boats of this class attacked Karachi. They sank the destroyer Khaibar and two other ships and left oil tanks burning.
+de Die Osa, die Wespe, trug vier Raketen in Behältern, und ein Radar richtete ihre Geschütze. Sie ging an Marinen in aller Welt. In der Nacht des 4. Dezember 1971 griffen drei indische Boote dieser Klasse Karatschi an. Sie versenkten den Zerstörer Khaibar und zwei weitere Schiffe und ließen brennende Öltanks zurück.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.navypedia.org/ships/russia/ru_cf_r141.htm Navypedia, project 205
+see https://www.millenniumpost.in/opinion/the-biggest-bonfire-in-the-arabian-sea-542908 Millennium Post, The biggest bonfire in the Arabian Sea
+
+= steel:S-363 | submarine | russia | 1957
+model s363
+built 1956 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Diesel-electric, 18.3 knots on the surface, 13.1 under water. Six torpedo tubes | Dieselelektrisch, 18,3 Knoten über, 13,1 unter Wasser. Sechs Torpedorohre
+crew 55 | 55
+fate Struck from the list in 1988 | 1988 aus der Liste gestrichen
+en A boat of project 613, of which more than two hundred were built. NATO called the class Whiskey. On 27 October 1981 she ran on a rock only about ten kilometres from the Swedish naval base of Karlskrona, and newspapers wrote of Whiskey on the rocks. The Swedes called her U 137. When Soviet ships came close, the coastal guns were trained on them. After ten days she was towed out.
+de Ein Boot des Projekts 613, von dem mehr als zweihundert gebaut wurden. Die NATO nannte die Klasse Whiskey. Am 27. Oktober 1981 lief sie nur etwa zehn Kilometer vom schwedischen Marinehafen Karlskrona entfernt auf einen Felsen, und Zeitungen schrieben von Whiskey on the rocks. Die Schweden nannten sie U 137. Als sowjetische Schiffe näher kamen, richteten sich die Küstengeschütze auf sie. Nach zehn Tagen wurde sie hinausgeschleppt.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_s61.htm Navypedia, project 613
+see https://www.warhistoryonline.com/war-articles/whiskey-on-the-rocks-when-sweden-woke-up-to-find-a-russian-submarine-stuck-on-a-rock.html War History Online, Whiskey on the Rocks
+see https://apps.dtic.mil/sti/tr/pdf/ADA117960.pdf The submarine incident off Karlskrona, 1982
+
+= steel:B-59 | submarine | russia | 1961
+model b59
+built 1960 | Leningrad, Sudomekh | Leningrad, Sudomech
+rig Diesel-electric, 16.8 knots on the surface. Ten torpedo tubes | Dieselelektrisch, 16,8 Knoten über Wasser. Zehn Torpedorohre
+crew 77 | 77
+fate Struck from the list in 1990 | 1990 aus der Liste gestrichen
+en During the Cuban missile crisis she lay off Cuba with a nuclear torpedo on board. On 27 October 1962 American ships and aircraft forced her to the surface with practice charges and gunfire. Captain Valentin Savitsky thought that war had begun and ordered the torpedo made ready. Vasily Arkhipov, the chief of staff on board, saw that the Americans were only signalling and calmed him. Many see in this the closest moment to a nuclear war.
+de Während der Kubakrise lag sie mit einem Atomtorpedo an Bord vor Kuba. Am 27. Oktober 1962 zwangen amerikanische Schiffe und Flugzeuge sie mit Übungsladungen und Schüssen an die Oberfläche. Kapitän Walentin Sawizki glaubte, der Krieg habe begonnen, und ließ den Torpedo klarmachen. Wassili Archipow, der Stabschef an Bord, erkannte, dass die Amerikaner nur Zeichen gaben, und beruhigte ihn. Viele sehen darin den Augenblick, in dem ein Atomkrieg am nächsten war.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_b94.htm Navypedia, project 641
+see https://nsarchive.gwu.edu/briefing-book/russia-programs/2022-10-03/soviet-submarines-nuclear-torpedoes-cuban-missile-crisis National Security Archive, Soviet submarines and nuclear torpedoes
+
+= steel:K-3 Leninsky Komsomol | submarine | russia | 1958
+model k3
+name K-3 Leninsky Komsomol | K-3 Leninski Komsomol
+built 1957 | Severodvinsk | Sewerodwinsk
+rig Two nuclear reactors, 30 knots under water. Eight torpedo tubes | Zwei Kernreaktoren, 30 Knoten unter Wasser. Acht Torpedorohre
+crew 104 | 104
+fate Museum in Kronstadt | Museum in Kronstadt
+en The first Soviet nuclear submarine. In the summer of 1962 she reached the North Pole under the ice. On 8 September 1967 fire broke out in the forward compartments in the Norwegian Sea and 39 men died; the hatch that was closed behind them saved the boat. She was restored and stands in a hall in Kronstadt today.
+de Das erste sowjetische Atom-U-Boot. Im Sommer 1962 erreichte sie unter dem Eis den Nordpol. Am 8. September 1967 brach in der Norwegischen See in den vorderen Abteilungen Feuer aus, 39 Mann starben; das Schott, das hinter ihnen geschlossen wurde, rettete das Boot. Sie wurde restauriert und ist heute in einer Halle in Kronstadt zu sehen.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_k3.htm Navypedia, project 627
+see https://polarjournal.net/first-russian-nuclear-submarine-turns-into-museum/ Polar Journal, First Russian nuclear submarine turns into museum
+
+= steel:K-219 | submarine | russia | 1971
+model k219
+built 1971 | Severodvinsk | Sewerodwinsk
+rig Two nuclear reactors, 27 knots under water. 16 ballistic missiles | Zwei Kernreaktoren, 27 Knoten unter Wasser. 16 ballistische Raketen
+crew 114 | 114
+fate Sunk north of Bermuda on 6 October 1986 | Am 6. Oktober 1986 nördlich von Bermuda gesunken
+en She carried 16 missiles in two rows behind the sail. On 3 October 1986 fuel leaked in one of the tubes and exploded; three men died. The sailor Sergei Preminin shut down a reactor by hand and did not get out of the compartment again. Captain Igor Britanov brought the crew off. The boat sank under tow with her missiles.
+de Sie trug 16 Raketen in zwei Reihen hinter dem Turm. Am 3. Oktober 1986 lief in einem der Rohre Treibstoff aus und explodierte; drei Mann starben. Der Matrose Sergei Preminin schaltete von Hand einen Reaktor ab und kam aus der Abteilung nicht mehr heraus. Kapitän Igor Britanow brachte die Besatzung von Bord. Das Boot sank im Schlepp mit seinen Raketen.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_k137.htm Navypedia, project 667A
+see https://nsarchive.gwu.edu/briefing-book/environmental-diplomacy-nuclear-vault-russia-programs/2016-10-07/soviet-nuclear National Security Archive, Soviet submarine sank north of Bermuda
+
+= steel:K-64 | submarine | russia | 1971
+model k64
+built 1969 | Leningrad, New Admiralty | Leningrad, Neue Admiralität
+rig One nuclear reactor cooled by lead and bismuth, about 40 knots under water. Six torpedo tubes | Ein mit Blei und Wismut gekühlter Kernreaktor, etwa 40 Knoten unter Wasser. Sechs Torpedorohre
+crew 29 to 32 | 29 bis 32
+fate Reactor failed in 1972, broken up | 1972 Reaktorschaden, zerlegt
+en The first Alfa, small, built of titanium and so automatic that some thirty men were enough. Liquid metal cooled the reactor. In 1972 it froze and could not be melted again, and the boat never went to sea after that. Six more were built with changes.
+de Die erste Alfa, klein, aus Titan gebaut und so weit automatisiert, dass rund dreißig Mann genügten. Flüssiges Metall kühlte den Reaktor. 1972 erstarrte es und ließ sich nicht wieder schmelzen, danach fuhr das Boot nie mehr zur See. Sechs weitere wurden mit Änderungen gebaut.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_k64.htm Navypedia, project 705
+see https://naval-encyclopedia.com/cold-war/ussr/alfa-class-submarine.php Naval Encyclopedia, Alfa-class submarine
+
+= steel:K-278 Komsomolets | submarine | russia | 1983
+model k278
+name K-278 Komsomolets | K-278 Komsomolez
+built 1983 | Severodvinsk | Sewerodwinsk
+rig One nuclear reactor, 30.6 knots under water. Six torpedo tubes, hull of titanium | Ein Kernreaktor, 30,6 Knoten unter Wasser. Sechs Torpedorohre, Rumpf aus Titan
+crew 57 | 57
+fate Sunk in the Norwegian Sea on 7 April 1989 | Am 7. April 1989 in der Norwegischen See gesunken
+en She was built to dive deeper than any other fighting submarine and reached 1,020 metres on trials in 1984. On 7 April 1989 a fire broke out in the stern. She came to the surface, but sank hours later. 42 of the 69 men on board died, many of them in the cold water before help came. The wreck lies about 1,700 metres deep.
+de Sie war gebaut, um tiefer zu tauchen als jedes andere Kampf-U-Boot, und erreichte 1984 bei Erprobungen 1.020 Meter. Am 7. April 1989 brach im Heck Feuer aus. Sie tauchte auf, sank aber Stunden später. 42 der 69 Mann an Bord starben, viele davon im kalten Wasser, bevor Hilfe kam. Das Wrack liegt etwa 1.700 Meter tief.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_k278.htm Navypedia, project 685
+see https://nauticalvoice.com/tragedy-beneath-the-waves-the-komsomolets-disaster/51411/ Nautical Voice, The Komsomolets disaster
+
+= steel:K-284 Akula | submarine | russia | 1984
+model k284
+built 1984 | Komsomolsk-on-Amur | Komsomolsk am Amur
+rig One nuclear reactor, 33.3 knots under water. Eight torpedo tubes | Ein Kernreaktor, 33,3 Knoten unter Wasser. Acht Torpedorohre
+crew 73 | 73
+fate Out of service in 2001 | 2001 außer Dienst
+en The first boat of project 971. Her trials are said to have shown a quarter of the noise of the boats before her, and the West was surprised how quiet Soviet submarines had become. NATO gave the whole class her name, Akula, the shark. The pod on the tail fin holds a sonar that is towed behind the boat.
+de Das erste Boot des Projekts 971. Bei der Erprobung soll sie nur ein Viertel des Lärms ihrer Vorgänger gemacht haben, und der Westen war überrascht, wie leise sowjetische U-Boote geworden waren. Die NATO gab der ganzen Klasse ihren Namen, Akula, der Hai. Der Behälter auf der Heckflosse enthält ein Sonar, das hinter dem Boot hergezogen wird.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_k284.htm Navypedia, project 971
+see https://naval-encyclopedia.com/cold-war/ussr/akula-class-submarine.php Naval Encyclopedia, Akula-class submarine
+
+= steel:TK-208 Dmitry Donskoy | submarine | russia | 1981
+model tk208
+name TK-208 Dmitry Donskoy | TK-208 Dmitri Donskoi
+built 1980 | Severodvinsk | Sewerodwinsk
+rig Two nuclear reactors, 27 knots under water. 20 ballistic missiles | Zwei Kernreaktoren, 27 Knoten unter Wasser. 20 ballistische Raketen
+crew 163 | 163
+fate Taken out of service in 2023 | 2023 außer Dienst gestellt
+en The first of six Typhoons, the largest submarines ever built. The missiles stand in front of the sail, not behind it. After a long refit she tested the new Bulava missile and was the last of the class at sea. Her retirement was announced in February 2023.
+de Das erste von sechs Booten der Typhoon-Klasse, der größten U-Boote, die je gebaut wurden. Die Raketen stehen vor dem Turm statt dahinter. Nach einem langen Umbau erprobte sie die neue Rakete Bulawa und fuhr als letzte ihrer Klasse zur See. Im Februar 2023 wurde ihre Außerdienststellung bekannt.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_tk208.htm Navypedia, project 941
+see https://www.thebarentsobserver.com/security/last-typhoon-removed-from-service/162006 The Barents Observer, Last Typhoon removed from service
+
+= steel:Yermak | steam | russia | 1899
+model yermak
+name Yermak | Jermak
+built 1898 | Newcastle, Armstrong Whitworth | Newcastle, Armstrong Whitworth
+rig Steam engines of 10,000 horsepower on three screws, 12 knots | Dampfmaschinen mit 10.000 PS auf drei Schrauben, 12 Knoten
+fate Out of service in 1963 | 1963 außer Dienst
+en The first icebreaker made for the thick ice of the Arctic, an idea of Admiral Stepan Makarov. In 1899 she reached 81 degrees north near Spitsbergen. In the winter of 1899 to 1900 she helped to free the battleship General-Admiral Apraksin from the rocks of Gogland, one of the first rescues directed by radio. In March and April 1918 she led the Baltic Fleet through the ice from Finland to Kronstadt.
+de Der erste Eisbrecher für das dicke Eis der Arktis, eine Idee des Admirals Stepan Makarow. 1899 gelangte sie bei Spitzbergen bis 81 Grad Nord. Im Winter 1899 auf 1900 half sie, das Panzerschiff General-Admiral Apraxin von den Felsen vor Hogland zu befreien, eine der ersten Rettungen, die über Funk geleitet wurden. Im März und April 1918 führte sie die Baltische Flotte durch das Eis von Finnland nach Kronstadt.
+look The shape follows published measures and descriptions, not a yard plan. Colours, masts and boats are estimated. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan. Farben, Masten und Boote sind geschätzt.
+see https://bowcreektoanatahan.wordpress.com/armstrongs-russian-ice-breakers/ Bow Creek to Anatahan, Armstrong’s Russian ice breakers
+see https://en.topwar.ru/89000-ermak-pervyy-v-mire-arkticheskiy-ledokol-ko-dnyu-rozhdeniya-admirala-makarova.html Military Review, Yermak
+
+= steel:Krasin | steam | russia | 1917
+model krassin
+name Krasin | Krassin
+built 1916 | Newcastle, Armstrong Whitworth | Newcastle, Armstrong Whitworth
+rig Steam engines of more than 10,000 horsepower on three screws | Dampfmaschinen mit mehr als 10.000 PS auf drei Schrauben
+fate Museum in Saint Petersburg | Museum in Sankt Petersburg
+en Built in England as the Svyatogor and named after the diplomat Leonid Krasin in 1927. On 12 July 1928 she took the last survivors of Umberto Nobile’s airship Italia off the ice north of Spitsbergen, a rescue the whole world followed. In 1942 she sailed with the Allied convoy PQ 15. She was rebuilt in East Germany in the 1950s and lies on the Neva today.
+de In England als Swjatogor gebaut und 1927 nach dem Diplomaten Leonid Krassin benannt. Am 12. Juli 1928 holte sie nördlich von Spitzbergen die letzten Überlebenden von Umberto Nobiles Luftschiff Italia vom Eis, eine Rettung, die die ganze Welt verfolgte. 1942 fuhr sie im alliierten Geleitzug PQ 15. In den 1950er-Jahren wurde sie in der DDR umgebaut, heute liegt sie an der Newa.
+look The model shows her as she was in 1928, before the rebuilding. It follows published measures and descriptions, not a yard plan. Colours, masts and boats are estimated. | Das Modell zeigt sie im Zustand von 1928, vor dem Umbau. Es folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan. Farben, Masten und Boote sind geschätzt.
+see https://www.arcticcentury.org/posts/icebreaker-krassin/ Arctic Century, Icebreaker Krassin
+see https://life-globe.com/en/ice-breaker-krassin-saint-petersburg/ Life Globe, Icebreaker Krasin
+
+= steel:Lenin | steam | russia | 1959
+model lenin59
+built 1957 | Leningrad, Admiralty Yard | Leningrad, Admiralitätswerft
+rig Nuclear reactors and turbines that drive three screws by electricity | Kernreaktoren und Turbinen, die über Elektromotoren drei Schrauben antreiben
+fate Out of service in 1989, museum in Murmansk since 2009 | 1989 außer Dienst, seit 2009 Museum in Murmansk
+en The first surface ship in the world with a nuclear power plant. She could break ice for months without taking on fuel. In thirty years she led 3,741 ships through the ice of the Northern Sea Route and sailed 654,400 nautical miles.
+de Das erste Überwasserschiff der Welt mit Kernenergie. Sie konnte monatelang Eis brechen, ohne Brennstoff aufzunehmen. In dreißig Jahren führte sie 3.741 Schiffe durch das Eis des Nördlichen Seewegs und legte 654.400 Seemeilen zurück.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.rbth.com/history/326910-lenin-nuclear-icebreaker Russia Beyond, The nuclear icebreaker Lenin
+see https://visitmurmansk.info/en/places/historical-museum-icebreaker-lenin/ Visit Murmansk, Museum icebreaker Lenin
+
+= steel:Arktika | steam | russia | 1975
+model arktika
+built 1972 | Leningrad, Baltic Works | Leningrad, Baltische Werft
+rig Two nuclear reactors, three screws driven by electricity | Zwei Kernreaktoren, drei elektrisch angetriebene Schrauben
+fate Out of service in 2008 | 2008 außer Dienst
+en On 17 August 1977, under captain Yury Kuchiev, she became the first ship to reach the North Pole on the surface. Until then only submarines had come there. She was 148 metres long and could run for years on one load of fuel.
+de Am 17. August 1977 erreichte sie unter Kapitän Juri Kutschijew als erstes Schiff über Wasser den Nordpol. Bis dahin waren nur U-Boote dort gewesen. Sie war 148 Meter lang und konnte mit einer Ladung Brennstoff jahrelang fahren.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
+see https://www.rbth.com/articles/2012/09/05/when_the_arktika_conquered_the_north_pole_17453 Russia Beyond, When the Arktika conquered the North Pole
