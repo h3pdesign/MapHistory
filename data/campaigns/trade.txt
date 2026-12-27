@@ -5,7 +5,7 @@ title | Trade routes by goods | Handelswege nach Waren
 side M | #7a5c00 | Gold, silver and other metals | Gold, Silber und andere Metalle
 side L | #b0447c | Silk, porcelain and tea | Seide, Porzellan und Tee
 side S | #b8620c | Spices, incense and ivory | Gewürze, Weihrauch und Elfenbein
-side E | #2b2230 | Enslaved people | Versklavte Menschen
+side E | #756d7c | Enslaved people | Versklavte Menschen
 side P | #4d7a1e | Sugar, cotton and other plantation goods | Zucker, Baumwolle und andere Plantagenwaren
 side F | #1f6f78 | Food, salt, furs and fertiliser | Lebensmittel, Salz, Felle und Dünger
 side O | #5a4a42 | Oil and ore | Öl und Erz
