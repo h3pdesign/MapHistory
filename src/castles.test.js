@@ -2,12 +2,28 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
 import {castles3d} from './castles/index.js'
+import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {raise} from './castles/view.js'
 import {sectionOf} from './links.js'
 
 const file=name=>new URL('../public/'+name,import.meta.url)
 const plans=new Set(JSON.parse(readFileSync(file('castles/map.json'),'utf8')).map(c=>c.at(-1)))
 const both=text=>Array.isArray(text)&&text.length===2&&text.every(s=>typeof s==='string'&&s)
+
+test('every castle stands in one hall of the museum, and every part of a castle has its place and picture',async()=>{
+  assert.equal(halls.flatMap(h=>h.castles).length,castles3d.length)
+  for(const h of halls)assert.ok(h.castles.length&&[h.title,h.dates,h.text].every(both),h.id)
+  for(const c of castles3d)assert.ok(hallOf(c),c.id)
+  // A hall that names a castle must name one that exists.
+  for(const id of halls.flatMap(h=>[...h.also||[],...h.not||[]]))assert.ok(castles3d.some(c=>c.id===id),id)
+  for(const p of parts){
+    const place=placeOf(await p.castle.load(),p)
+    assert.ok([p.name,p.text].every(both)&&(place.cut||place[1]),p.id)
+    assert.ok(existsSync(file(p.picture)),`${p.picture}: run node scripts/castle-pictures.mjs --parts ${p.id}`)
+  }
+})
+// Without its table a castle hangs in its hall as a framed view. That is no mistake, only not finished.
+test('tables of the museum',t=>{const missing=castles3d.filter(c=>!existsSync(file(c.table))).map(c=>c.id);if(missing.length)t.diagnostic(`node scripts/castle-pictures.mjs --tables ${missing.join(' ')}`)})
 
 for(const entry of castles3d)test(`${entry.id}: texts, pictures and masonry of the castle in 3D`,async()=>{
   assert.ok(plans.has(entry.plan),entry.plan+' is not in data/castles.txt')

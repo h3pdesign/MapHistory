@@ -1,20 +1,56 @@
-// Pictures of the castles in 3D: node scripts/castle-pictures.mjs [krak ...] [--small]
-// Writes public/start/castle-<id>.webp (a view for the start page and the lists) and public/castles/<id>.webp (the small
-// castle on the map, on a clear ground; --small makes only this one). Needs the development packages and Playwright with Chromium.
-import {writeFile} from 'node:fs/promises'
+// Pictures of the castles in 3D: node scripts/castle-pictures.mjs [krak ...] [--small] [--tables] [--parts]
+// Writes public/start/castle-<id>.webp (a view for the start page and the lists), public/castles/<id>.webp (the small
+// castle on the map, on a clear ground; --small makes only this one) and public/castles/tables/<id>.webp (the castle on its table in
+// the museum, see scripts/castleTable/table.js; --tables makes only this one). --parts draws only the parts of a castle that the
+// first hall of the museum explains, public/castles/parts/<part>.webp. Needs the development packages and Playwright with Chromium.
+import {mkdir,writeFile} from 'node:fs/promises'
 import {createRequire} from 'node:module'
 import {fileURLToPath} from 'node:url'
 import {createServer} from 'vite'
 import {castles3d} from '../src/castles/index.js'
+import {parts} from '../src/castles/halls.js'
 
 let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
-const {chromium}=load('playwright'),small=process.argv.includes('--small'),root=fileURLToPath(new URL('..',import.meta.url)),wanted=process.argv.slice(2).filter(a=>a!=='--small')
+const {chromium}=load('playwright'),[small,tables,onlyParts]=['--small','--tables','--parts'].map(flag=>process.argv.includes(flag)),root=fileURLToPath(new URL('..',import.meta.url)),wanted=process.argv.slice(2).filter(a=>!a.startsWith('--'))
 const page_='<!doctype html><meta charset="utf-8"><style>body{margin:0}#stage{position:relative;width:100vw;height:100vh}canvas{width:100%;height:100%}</style><div id="stage"></div>'
 const server=await createServer({root,logLevel:'error',server:{port:0},plugins:[{name:'blank',configureServer:s=>{s.middlewares.use('/blank-castle',(_,res)=>{res.setHeader('content-type','text/html');res.end(page_)})}}]})
 await server.listen()
 const base=server.resolvedUrls.local[0],browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
-for(const {id} of castles3d.filter(c=>!wanted.length||wanted.includes(c.id))){
+const chosen=castles3d.filter(c=>!wanted.length||wanted.includes(c.id)),save=(file,url)=>writeFile(new URL('../'+file,import.meta.url),Buffer.from(url.split(',')[1],'base64')).then(()=>console.log(file))
+await mkdir(new URL('../public/castles/tables/',import.meta.url),{recursive:true});await mkdir(new URL('../public/castles/parts/',import.meta.url),{recursive:true})
+/** Runs draw, a function in the page, for each job on four pages at once. */
+async function each(jobs,draw){
+  const todo=[...jobs]
+  await Promise.all([1,2,3,4].map(async()=>{
+    const page=await browser.newPage({viewport:{width:640,height:440},deviceScaleFactor:1})
+    page.on('pageerror',e=>console.error(e.message))
+    await page.goto(base+'blank-castle')
+    for(let job;job=todo.shift();)await save(job.file,await page.evaluate(draw,job))
+    await page.close()
+  }))
+}
+if(!small&&!onlyParts)await each(chosen.map(({id})=>({id,file:`public/castles/tables/${id}.webp`})),async({id})=>{
+  const [{castleStage},{castles3d},{setTable}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js'),import('/scripts/castleTable/table.js')]),castle=await castles3d.find(c=>c.id===id).load()
+  const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),{small:true}),S=1300
+  stage.show(false);setTable(stage,S,S)
+  const all=Object.assign(document.createElement('canvas'),{width:S,height:S}),c=all.getContext('2d',{willReadFrequently:true});c.drawImage(stage.canvas,0,0);stage.dispose()
+  const {data}=c.getImageData(0,0,S,S);let x0=S,x1=0,y0=S,y1=0
+  for(let i=3,p=0;i<data.length;i+=4,p++)if(data[i]>60){const x=p%S,y=p/S|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+  // All pictures have one size, so that the halls keep their place while they load. The table stands at the foot.
+  const w=x1-x0+1,h=y1-y0+1,k=Math.min(640/w,600/h),out=Object.assign(document.createElement('canvas'),{width:640,height:600}),d=out.getContext('2d')
+  d.imageSmoothingQuality='high';d.drawImage(all,x0,y0,w,h,(640-w*k)/2,600-h*k,w*k,h*k)
+  return out.toDataURL('image/webp',.8)
+})
+if(onlyParts)await each(parts.filter(p=>!wanted.length||wanted.includes(p.id)).map(({id,castle,sight})=>({id:castle.id,part:{sight},file:`public/castles/parts/${id}.webp`})),async({id,part})=>{
+  const [{castleStage},{castles3d},{placeOf}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js'),import('/src/castles/halls.js')]),castle=await castles3d.find(c=>c.id===id).load(),{cut,...view}=placeOf(castle,part)
+  Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})
+  const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer())
+  stage.show(false);if(view[5])stage.setYear(view[5]);if(cut)stage.setCut([cut[1],cut[2]]);stage.setSun(view[6]);stage.look(cut?cut[3]:[view[1],view[2],view[3],view[4]],true);stage.paint()
+  const out=Object.assign(document.createElement('canvas'),{width:640,height:440}),c=out.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(stage.canvas,0,0,640,440);stage.dispose()
+  return out.toDataURL('image/webp',.8)
+})
+if(!tables&&!onlyParts)for(const {id} of chosen){
   for(const [file,width,height,bare] of [[`public/start/castle-${id}.webp`,960,600,false],[`public/castles/${id}.webp`,960,720,true]].slice(small?1:0)){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1})
     page.on('pageerror',e=>console.error(e.message))
@@ -45,7 +81,7 @@ for(const {id} of castles3d.filter(c=>!wanted.length||wanted.includes(c.id))){
       c.drawImage(whole,box[0],box[1],wide,high,2,2,196,196*high/wide)
       return out.toDataURL('image/webp',.88)
     },[id,bare])
-    await writeFile(new URL('../'+file,import.meta.url),Buffer.from(url.split(',')[1],'base64'));console.log(file)
+    await save(file,url)
     await page.close()
   }
 }
