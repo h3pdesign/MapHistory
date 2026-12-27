@@ -16,11 +16,11 @@ test('the Apple TV app can build every tank, gun, unit, aircraft, train, car and
   const out=await mkdtemp(tmpdir()+'/tv-')
   t.after(()=>rm(out,{recursive:true}))
   await packMaps(out)
-  let meshes=new Set(),paints=new Set(),lost=false,data
+  let corners=0,meshes=new Set(),paints=new Set(),lost=false,data
   const world=vm.createContext({native:{
     font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,photo:()=>[300,400],redraw(){},keep(){},close(){},trim(){},after(){},post(){},read(){},log(){},
     buffer:list=>{data=list},run:n=>{lost||=data.subarray(0,n).some(Number.isNaN)},
-    mesh:(name,rows)=>{assert.ok(rows.length,name);meshes.add(name)},paint:(name,id)=>{assert.ok(id>0);paints.add(name)}
+    mesh:(name,rows)=>{assert.ok(rows.length,name);meshes.add(name);if(name==='ship')corners=rows.length/12},paint:(name,id)=>{assert.ok(id>0);paints.add(name)}
   }})
   vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
   const atlas=vm.runInContext('atlas',world),failed=[],slow=[]
@@ -36,6 +36,14 @@ test('the Apple TV app can build every tank, gun, unit, aircraft, train, car and
       assert.ok(length>0&&meshes.has('ship')&&meshes.has('stand')&&paints.has('side')&&paints.has('plate'))
     }catch(error){failed.push(what+': '+error.message.slice(0,90))}
     slow.push([performance.now()-from,what])
+  }
+  // An opened airship shows her frame, and her covering comes last as glass.
+  for(const id of Object.keys(airships).filter((_,i)=>all||i%8===0)){
+    lost=false
+    const from=performance.now(),shut=JSON.parse(atlas.stand(JSON.stringify({title:'Name',sub:'Year',airship:id}))),few=corners,open=JSON.parse(atlas.stand(JSON.stringify({title:'Name',sub:'Year',airship:id,inside:true})))
+    slow.push([performance.now()-from,id+' opened, '+corners+' corners instead of '+few])
+    assert.ok(!lost&&open.glass.count>0&&open.fixed.length&&Math.abs(open.length-shut.length)<.01*shut.length,id)
+    assert.equal(open.props?.length,shut.props?.length,id)
   }
   if(all)console.log(slow.sort((a,b)=>b[0]-a[0]).slice(0,12).map(([ms,what])=>Math.round(ms)+' ms '+what).join('\n'))
   assert.deepEqual(failed,[])

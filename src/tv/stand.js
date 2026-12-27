@@ -7,6 +7,7 @@ import {linerModel} from '../linerModels.js'
 import {buildPlane} from '../planeModel.js'
 import {buildEarlyPlane} from '../earlyPlaneModel.js'
 import {buildAirship} from '../airships.js'
+import {frameOf} from '../airshipFrame.js'
 import {buildLand} from '../land/build.js'
 import {buildTrain} from '../trains/build.js'
 import {motorOf} from '../motors.js'
@@ -89,10 +90,12 @@ function broadside(guns,{attributes:{aHome:h},index}){
 }
 /** An aircraft of src/planeModel.js or src/earlyPlaneModel.js, or an airship of src/airships.js in one mesh. Its sheets of paint lie one below the other on a single picture. */
 function aircraft(made){
+  // What is seen through, such as the covering of an airship that shows her frame, comes last of all and is drawn as glass.
+  const clear=m=>made.within&&m.transparent&&m.opacity<.5
   const sheets=[],rows=[],index=[],box=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity]
   made.group.rotation.z=3*Math.PI/180
   made.group.updateMatrixWorld(true)
-  made.group.traverse(({material})=>{const canvas=material?.map?.wrapS!==repeats&&material?.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
+  made.group.traverse(({material})=>{const canvas=material&&!clear(material)&&material.map?.wrapS!==repeats&&material.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
   const paint=document.createElement('canvas'),tops=[],k=Math.min(1,LARGEST/sheets.reduce((sum,s)=>sum+s.height,0))
   paint.width=Math.max(8,...sheets.map(s=>s.width*k));paint.height=Math.max(8,sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height*k},0))
   const c=paint.getContext('2d'),all=[],ranges=[]
@@ -100,16 +103,16 @@ function aircraft(made){
   // Propellers turn in the app, so each comes at the end with its axle.
   const AXLE=1000
   made.props?.forEach((wheel,i)=>wheel.traverse(part=>{if(part.isMesh)part.userData.part=AXLE+i}))
-  made.group.traverse(part=>{if(part.isMesh)all.push(part)})
+  made.group.traverse(part=>{if(part.isMesh){all.push(part);if(clear(part.material))part.userData.part=PANES}})
   inOrder(all).forEach(part=>{
     const of=part.userData.part??null,start=index.length
-    const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,own=m.vertexColors&&g.attributes.color,at=sheets.indexOf(m.map?.image),first=rows.length/12
+    const {geometry:g,material:m,matrixWorld:{elements:e}}=part,p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,own=m.vertexColors&&g.attributes.color,pane=of===PANES,at=pane?-1:sheets.indexOf(m.map?.image),first=rows.length/12
     // Glass and bare metal shine as the metal of a ship does.
-    const pattern=at<0&&m.map,kind=pattern?skin(m):at>=0?m.transparent?LETTERS:SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
+    const pattern=at<0&&!pane&&m.map,kind=pattern?skin(m):at>=0?m.transparent?LETTERS:SIDE:m.metalness>.5||m.transparent?METAL:PAINT,{r,g:green,b}=m.color,grow=Math.hypot(e[0],e[1],e[2])||1
     for(let i=0;i<p.count;i++){
       const [x,y,z,u,v,w]=[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)],place=[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k])
       place.forEach((q,k)=>{box[k]=Math.min(box[k],q);box[3+k]=Math.max(box[3+k],q)})
-      const over=pattern?[t.getX(i),t.getY(i)]:at<0?[0,0]:[t.getX(i)*sheets[at].width*k/paint.width,1-(tops[at]+(1-t.getY(i))*sheets[at].height*k)/paint.height]
+      const over=pane?[m.opacity,0]:pattern?[t.getX(i),t.getY(i)]:at<0?[0,0]:[t.getX(i)*sheets[at].width*k/paint.width,1-(tops[at]+(1-t.getY(i))*sheets[at].height*k)/paint.height]
       rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at>=0?[.3,.3,.3]:own?[r*own.getX(i),green*own.getY(i),b*own.getZ(i)]:[r,green,b],kind)
     }
     if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
@@ -120,18 +123,21 @@ function aircraft(made){
   native.mesh('ship',Float32Array.from(rows),Uint32Array.from(index))
   flush()
   show('side',c)
-  const turning=ranges.filter(([of])=>of>=AXLE).map(([of,from,count])=>{
+  const turning=ranges.filter(([of])=>of>=AXLE&&of!==PANES).map(([of,from,count])=>{
     const wheel=made.props[of-AXLE],e=wheel.matrixWorld.elements,a=wheel.parent.matrixWorld.elements,long=Math.hypot(a[0],a[1],a[2])||1
     return {at:[e[12],e[13],e[14]],way:[a[0]/long,a[1]/long,a[2]/long],from,count}
   })
-  const {length,span,belly}=made,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges.filter(([of])=>!(of>=AXLE)))
+  const {length,span,belly}=made,opens=made.inside?true:undefined,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges.filter(([of])=>!(of>=AXLE)))
   if(turning.length)Object.assign(arms,{props:turning,parked:!!made.parked})
+  if(made.within)Object.assign(arms,{fixed:ranges.filter(([of])=>!(of>=AXLE)).map(([,from,count])=>({from,count})),glass:ranges.filter(([of])=>of===PANES).map(([,from,count])=>({from,count}))[0]})
   made.dispose()
-  return {length,span,belly,box,arms}
+  return {length,span,belly,box,arms:{...arms,opens}}
 }
 /** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
-function hangar({plane,early,airship,land,title,sub}){
-  const {length,span,belly,box,arms}=aircraft(land?buildAir(land,false):plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early,{sharp:.75}):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
+/** An airship whose covering is seen through, with the frame, the cells of gas and the rooms below it. */
+function opened(made){if(made.inside){made.inside.fit(frameOf);made.inside.open(true);made.within=true}return made}
+function hangar({plane,early,airship,land,inside,title,sub}){
+  const {length,span,belly,box,arms}=aircraft((inside?opened:made=>made)(land?buildAir(land,false):plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early,{sharp:.75}):buildAirship(airship,!inside))),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
   kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,floor-high,0,long,high,deep,{cut:high*.25});kit.box(0,low,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{kit.spar([0,floor,0],[0,belly+.25,0],size*.0085,size*.0065,16);kit.spar([0,floor,0],[0,floor+size*.008,0],size*.028,size*.024,24)})
   give('stand',kit.made().mesh)
