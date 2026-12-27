@@ -6,7 +6,8 @@ import {areas} from './maps.js'
 import {yearName} from './civilisationYears.js'
 import {cultures,fields,filtersOf,leads,matching,periods,placeOf} from './scienceData.js'
 import {labOf} from './scienceLabs.js'
-import {doors,foundOut,hallOf,laboratory,table} from './scienceMuseum.js'
+import {doors,foundOut,hallOf,laboratory,table,workshop} from './scienceMuseum.js'
+import {benches} from './workshop/list.js'
 import {leaving} from './trail.js'
 import {fetch} from './files.js'
 import {sharper} from './sharper.js'
@@ -51,14 +52,18 @@ export function createScience(leave){
   page.tabIndex=-1
   const detail=make('dialog','sciEntry')
   detail.tabIndex=-1
-  el.append(header,page,detail)
+  // The open lab, which takes the place of the museum while a bench is in use.
+  const lab=make('div','sciPage sciWorkshop')
+  lab.tabIndex=-1
+  lab.hidden=true
+  el.append(header,page,lab,detail)
   document.body.append(el)
   musicButton(header)
   languageButton(header)
   // What the page shows, which stays when the language changes.
-  const shown={field:'',culture:'',words:'',entry:null,path:'',all:false,open:new Set}
+  const shown={field:'',culture:'',words:'',entry:null,path:'',all:false,open:new Set,bench:'',try:'',setup:''}
   // Credits, what followed and how things were found out load with the first hall or entry that is opened.
-  let rows,paths,credits,followed,measured,more,chart,results,bar,room,standing,desk,found=[]
+  let rows,paths,credits,followed,measured,more,chart,results,bar,room,standing,desk,working,found=[]
   const known=()=>more||=Promise.all([load('pictures'),load('followed'),load('measured')]).then(files=>{[credits,followed,measured]=files}).catch(error=>{more=null;throw error})
 
   const image=(row,name)=>{
@@ -69,6 +74,10 @@ export function createScience(leave){
   }
   function tell(){
     const query=new URLSearchParams
+    if(shown.bench){
+      query.set('bench',shown.bench)
+      for(const k of ['try','setup'])if(shown[k])query.set(k,shown[k])
+    }
     if(shown.field)query.set('field',shown.field)
     if(shown.culture)query.set('culture',shown.culture)
     if(shown.path)query.set('path',shown.path)
@@ -91,6 +100,36 @@ export function createScience(leave){
   function openLab(lab){
     open(rows.find(row=>key(row)===lab.entries[0]),true)
   }
+  // The open lab. use is {try} for a known experiment or {setup} for one of the reader's own.
+  async function openWorkshop(id,use={}){
+    const bench=benches.find(own=>own.id===id),field=fields.find(own=>own.id===bench.field)
+    closeWorkshop()
+    Object.assign(shown,{bench:id,try:'',setup:'',...use,entry:null,path:''})
+    const mine=working={},host=make('div','wsBench',make('p','wsWait',t('The table is being laid …','Der Tisch wird aufgebaut …')))
+    page.hidden=true;lab.hidden=false
+    paint(lab,field).replaceChildren(make('div','wsHead',make('div','',make('h2','',t('The open lab','Das offene Labor')),make('p','',of(bench.text))),
+      make('nav','',benches.map(own=>{const b=button('',()=>{if(own.id!==id)openWorkshop(own.id)},of(own.name));if(own.id===id)b.setAttribute('aria-current','true');return paint(b,fields.find(({id})=>id===own.field))}))),host,
+      make('p','wsEnd',t('The simulations calculate with known laws and measured constants, but leave out much that disturbs a real experiment. They are no instructions for experiments at home.','Die Simulationen rechnen mit bekannten Gesetzen und gemessenen Konstanten, lassen aber vieles weg, was einen echten Versuch stört. Sie sind keine Anleitung für Versuche zu Hause.')))
+    lab.scrollTop=0
+    tell()
+    try{
+      const [{openBench},{default:code}]=await Promise.all([import('./workshop/shell.js'),bench.load()])
+      if(working!==mine)return
+      mine.table=openBench(host,code,{setup:shown.setup,preset:shown.try,rests:()=>detail.open||!el.open,open:name=>open(rows.find(row=>key(row)===name)),
+        changed:({preset='',setup=''})=>{Object.assign(shown,{try:preset,setup});if(!detail.open)tell()}})
+    }catch(error){
+      console.error(error)
+      if(working===mine)host.replaceChildren(make('p','wsWait',t('The table could not be laid. ','Der Tisch ließ sich nicht aufbauen. '),button('labKey',()=>openWorkshop(id,{try:shown.try,setup:shown.setup}),t('Try again','Noch einmal'))))
+    }
+  }
+  function closeWorkshop(){
+    working?.table?.dispose()
+    working=null
+    shown.bench=''
+    lab.hidden=true;page.hidden=false
+    lab.replaceChildren()
+  }
+  const enterWorkshop=(id,use)=>{leaving();openWorkshop(id,use);lab.focus({preventScroll:true})}
   // A hall stays as it is while only the words or the culture change.
   function furnish(){
     const id=shown.field&&!shown.culture&&!shown.words.trim()?shown.field:'',sign=id&&id+language
@@ -366,7 +405,7 @@ export function createScience(leave){
     room=make('div','sciRoom')
     standing?.hall?.dispose()
     standing=null
-    page.replaceChildren(hero,bar,doors(rows,paint,enter),laboratory(paint,openLab),room,
+    page.replaceChildren(hero,bar,doors(rows,paint,enter),workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
       make('section','sciPaths',make('h2','',t('Paths through the discoveries','Pfade durch die Entdeckungen')),make('p','',t('Nine stories, each told step by step.','Neun Geschichten, jede Schritt für Schritt erzählt.')),make('div','',paths.map(pathCard))),
       make('section','sciTime',make('h2','',t('Every entry in time','Alle Einträge in der Zeit')),make('p','',t('Each dot is an entry. Periods with many entries take more room.','Jeder Punkt ist ein Eintrag. Zeiten mit vielen Einträgen bekommen mehr Platz.')),chart),results,
       make('section','sciNotes',make('h2','',t('About this page','Zu dieser Seite')),
@@ -377,28 +416,32 @@ export function createScience(leave){
     fill()
   }
   new ResizeObserver(draw).observe(page)
-  onLanguage(()=>{if(rows)render()})
+  onLanguage(()=>{if(!rows)return;render();if(shown.bench)openWorkshop(shown.bench,{try:shown.try,setup:shown.setup})})
   // Links lead away from a place that the back button shows again.
   el.place=()=>{
     const was={...shown,open:new Set(shown.open)}
     return ()=>{
       if(!rows)return
-      Object.assign(shown,was,{entry:null,path:''})
+      closeWorkshop()
+      Object.assign(shown,was,{entry:null,path:'',bench:''})
       if(detail.open)detail.close()
       render()
+      if(was.bench)openWorkshop(was.bench,{try:was.try,setup:was.setup})
       shown.path=was.path
       if(was.entry)open(was.entry)
       else if(was.path)openPath(was.path)
-      else tell()
+      else if(!was.bench)tell()
     }
   }
   el.start=async address=>{
     if(!rows)({rows,paths}=await load('science'))
-    const {field,culture,entry,path}=filtersOf(address,rows,paths)
+    const {field,culture,entry,path}=filtersOf(address,rows,paths),asked=new URLSearchParams(address.split('?')[1]),bench=benches.find(({id})=>id===asked.get('bench'))
     if(detail.open)detail.close()
+    closeWorkshop()
     Object.assign(shown,{field,culture,words:'',entry:null,path:'',all:false})
     render()
     if(!el.open)el.showModal()
+    if(bench)openWorkshop(bench.id,{try:asked.get('try')||'',setup:asked.get('setup')||''})
     draw()
     page.scrollTo({top:0,behavior:'instant'})
     if(culture)toResults('instant')

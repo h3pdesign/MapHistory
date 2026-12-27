@@ -7,6 +7,7 @@
 @hermione https://www.universalis.fr/encyclopedie/hermione-fregate/2-l-hermione-du-siecle-des-lumieres/ Encyclopædia Universalis, L’Hermione
 @surprise https://www.ctbasses.com/misc/BruceTrinque/surprise.html Bruce Trinque, HMS Surprise, after Rif Winfield
 @penn1837 https://hazegray.org/danfs/line/pennsy.htm Dictionary of American Naval Fighting Ships, Pennsylvania
+@valmy https://acbx41.over-blog.com/2016/08/valmy-vaisseau-de-120-canons.html Blog acbx41, Valmy, vaisseau de 120 canons
 
 sovereign-of-the-seas | First-rate, 102 guns | Schiff ersten Ranges, 102 Kanonen
 la-couronne | Great ship with two decks, 68 guns | Großes Schiff mit zwei Decks, 68 Kanonen | 1636 | couronne | 32x18pdr lower; 24x9pdr upper; 16x6pdr ends
@@ -56,3 +57,16 @@ danmark1933 | Training ship, a full-rigged ship | Schulschiff, ein Vollschiff
 eagle1936 | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
 sagres | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
 gorchfock1958 | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
+friedrich-wilhelm-zu-pferde | Two-decked ship, 50 guns | Zweidecker, 50 Kanonen
+la-reale | Royal galley | Königliche Galeere
+valmy | Three-decked ship of the line, 116 guns | Dreidecker-Linienschiff, 116 Kanonen | 1849 | valmy | 24x30livre lower; 8x22cm lower; 26x30livre middle; 8x22cm middle; 34x16cm upper; 16x30livre ends
+pinta | Caravel | Karavelle
+botafogo | Great galleon | Große Galeone
+jesuslubeck | Carrack, a great ship | Karacke, ein großes Schiff
+heemskerck | War yacht of the East India Company | Kriegsjacht der Ostindien-Kompanie
+astrolabe1811 | Corvette, 14 guns | Korvette, 14 Kanonen
+lightning1854 | Clipper | Klipper
+taeping | Tea clipper | Teeklipper
+potosi1895 | Five-masted bark | Fünfmastbark
+pommern1903 | Four-masted bark | Viermastbark
+niobe1913 | Training ship | Segelschulschiff
