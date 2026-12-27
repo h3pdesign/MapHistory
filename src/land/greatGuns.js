@@ -1,22 +1,37 @@
 import {landKit} from './kit.js'
+import {gunKit} from './gunKit.js'
 
 // Guns that need a form of their own: the first ones, bombards, ship guns, mortars, the heaviest guns, anti-aircraft guns and rockets. All measures in metres, the calibre is the first number of each barrel.
 const iron=['#2b2b2c','iron'],steel=['#7b8085','metal'],bronze=['#a97b3c','metal'],old=['#80704a','iron'],black=['#14130f','iron'],rubber=['#23231f','rubber'],oak=['#8a6540','wood'],dark=['#5b4128','wood'],stone=['#a9a498','paint'],rope=['#c4ad7c','fur'],earth=['#8b8b84','paint']
 export const looks={iron,steel,bronze,old,black,rubber,oak,dark,stone,rope,earth}
-/** The parts that several of these guns share. */
+const brass=['#b3924a','metal']
+/** The parts that several of these guns share. kit holds those of gunKit.js. */
 export function parts(k){
-  const {at,bar,box,ball,ring,turned,loft}=k
+  const {at,bar,ball}=k,kit=gunKit(k,iron),{crisp,sheet,hex}=kit
   return {
-    /** A smooth or stepped barrel along x with an open mouth. rows run from the breech to the muzzle at x. */
-    barrel(rows,cal,look,n=44,kind){const m=rows.at(-1)[0];k.muzzle([m,0,0],cal,kind);turned([...rows,[m,cal/2],[m-cal*1.4,cal*.49]],look,{n});turned([[m-cal*1.4,0],[m-cal*1.36,cal*.495]],black)},
-    wheel(p,r,look,{n=12,s=1,rim=.05,hub=.1,tyre=iron}={}){const draw=()=>at(p,[],()=>{ring([0,0,0],r-rim,rim*.9,look,[],56);ring([0,0,0],r-rim*.25,rim*.42,tyre,[],56);for(let i=0;i<n;i++){const a=(i+.5)/n*Math.PI*2;bar([Math.cos(a)*hub*.8,Math.sin(a)*hub*.8,-s*.03],[Math.cos(a)*(r-rim*1.4),Math.sin(a)*(r-rim*1.4),0],rim*.62,look,rim*.5,10)}bar([0,0,-hub*1.3],[0,0,hub*1.3],hub,look,hub,20);bar([0,0,s*hub*1.3],[0,0,s*hub*1.6],hub*.55,tyre,hub*.55,16)});if(r>.3&&Math.abs(p[1]-r)<.15)k.wheels(p,r,draw);else draw()},
-    /** A wheel with a rubber tyre or a plain disc. */
-    tyre(p,r,w,look,rim=rubber){at(p,[0,Math.PI/2,0],()=>{turned([[-w/2,r*.62],[-w/2,r*.92],[-w*.34,r],[w*.34,r],[w/2,r*.92],[w/2,r*.62]],rim,{n:44});turned([[-w*.4,0],[-w*.4,r*.2],[-w*.12,r*.28],[-w*.12,r*.5],[-w*.42,r*.6],[-w*.42,r*.66],[w*.42,r*.66],[w*.42,r*.6],[w*.12,r*.5],[w*.12,r*.28],[w*.4,r*.2],[w*.4,0]],look,{n:36})})},
+    kit,
+    /** A smooth or stepped barrel along x with an open mouth. rows run from the breech to the muzzle at x; every corner stays sharp. */
+    barrel(rows,cal,look,n=44,kind,grooves=0){const m=rows.at(-1)[0];k.muzzle([m,0,0],cal,kind);crisp([...rows,[m,cal*.53]],look,{n});kit.bore(m,cal,look,{grooves:cal<.03?0:grooves,deep:1.4,edge:.06})},
+    wheel(p,r,look,{n=12,s=1,rim=.05,hub=.1,tyre=iron}={}){
+      const free=!(r>.3&&Math.abs(p[1]-r)<.15)
+      if(r>.3)kit.wheel(p,s,look[1]==='wood'?{kind:'cart',r,n,w:rim*1.5,look,strakes:true,bands:tyre,free}:{kind:'wood',r,n,w:rim*1.4,look,tyre,free})
+      else at(p,[0,-s*Math.PI/2,0],()=>{const w=rim*.9;crisp([[-w,0],[-w,r*.94],[-w*.8,r],[w*.8,r],[w,r*.94],[w,r*.8],[w*.6,r*.76],[w*.6,hub*1.3],[w*1.5,hub],[w*1.5,hub*.5],[w*2,hub*.45],[w*2,0]],look,{n:32});if(look[1]==='wood')crisp([[w*.55,r*.8],[w*1.08,r*.8],[w*1.08,r*.7],[w*.55,r*.7]],tyre,{n:32});kit.crown(w*(look[1]==='wood'?1.08:.6),r*.75,6,r*.045,tyre)})
+    },
+    /** A wheel with a rubber tyre and a disc, or with a solid one. */
+    tyre(p,r,w,look,o={}){kit.wheel(p,p[2]<0?-1:1,{kind:'air',r,w,n:6,size:.07,tread:'rib',look,free:true,...o})},
     /** Balls in a small heap. */
-    pile(x,z,r,look,rows=3){k.stays(()=>{for(let l=0;l<rows;l++)for(let i=0;i<rows-l;i++)for(let j=0;j<rows-l;j++)ball([x+(2*i+l)*r,r+l*r*1.42,z+(2*j+l)*r],r,look,{n:18})})},
+    pile(x,z,r,look,rows=3){k.stays(()=>{for(let l=0;l<rows;l++)for(let i=0;i<rows-l;i++)for(let j=0;j<rows-l;j++)ball([x+(2*i+l)*r,r+l*r*1.42,z+(2*j+l)*r],r,look,{n:r>.15?28:18})})},
     /** A plank or plate given as an outline in x and y, with its place and thickness in z. */
-    plate(outline,z,t,look){loft([z-t/2,z+t/2].map(q=>outline.map(([x,y])=>[x,y,q])),look)},
-    rivets(from,to,n,look=iron,r=.014){for(let i=0;i<n;i++){const f=n>1?i/(n-1):0;ball(from.map((a,m)=>a+(to[m]-a)*f),r,look,{n:6})}}
+    plate(outline,z,t,look,holes){at([0,0,z-t/2],[],()=>sheet(outline,t,look,holes))},
+    rivets(from,to,n,look=iron,r=.014){for(let i=0;i<n;i++){const f=n>1?i/(n-1):0;ball(from.map((a,m)=>a+(to[m]-a)*f),r,look,{n:8})}},
+    /** A block of few triangles, for what is small and often. */
+    block:kit.brick,
+    /** Iron band over a beam that is w thick, from y0 up to y1 on side s, held by nails. */
+    strap(x,y0,y1,z,s,w=.05,look=iron){this.block([x,(y0+y1)/2,z+s*.004],[w,y1-y0,.008],look);for(const q of [.15,.85])hex([x,y0+(y1-y0)*q,z+s*.008],[0,0,s],w*.28,look)},
+    /** Railing along x at one side: posts with two bars. */
+    railing(x0,x1,y,z,n,h=.95,r=.018){for(let i=0;i<n;i++)bar([x0+(x1-x0)*i/(n-1),y,z],[x0+(x1-x0)*i/(n-1),y+h,z],r,iron,r,8);for(const q of [.5,1])bar([x0,y+h*q,z],[x1,y+h*q,z],r*.8,iron,r*.8,8)},
+    /** Seat with a back, facing forward. */
+    seat([x,y,z],from,look=iron){kit.seat([x,y,z],from,look);k.tube([[x-.13,y,z-.09],[x-.2,y+.24,z-.1],[x-.2,y+.24,z+.1],[x-.13,y,z+.09]],[.01,.01,.01,.01],look,{n:6});k.pad([x-.205,y+.21,z],[.025,.13,.24],['#4a3626','leather'],[],.01)}
   }
 }
 export const greatGuns={
@@ -98,41 +113,61 @@ export const greatGuns={
     return .8
   },
   'gb-32':({k,p})=>{
-    const {at,box,bar,tube}=k,cal=.163,L=2.9,b=-1.25,yellow=['#b98a3a','paint']
-    for(let i=0;i<9;i++)box([-.35,.03,-.96+i*.24],[4.1,.06,.232],i%2?['#a08258','wood']:['#977a52','wood'])
+    const {at,box,bar,tube,ring}=k,{hex,rivets,crisp,rounded,sheet}=p.kit,cal=.163,L=2.9,b=-1.25,yellow=['#b98a3a','paint']
+    deck(k,p,-2.4,1.62,1.08);side(k,p,1.42,1.06,.62,1.4,1.85,.43)
     k.slides(.55,()=>{
       at([0,.92,0],[0,0,.03],()=>{
-        p.barrel([[b-.34,0],[b-.32,.07],[b-.24,.095],[b-.15,.07],[b-.08,.09],[b-.03,.23],[b,.275],[b+.06,.275],[b+.08,.255],[b+.8,.235],[b+.8,.245],[b+.84,.245],[b+.86,.22],[b+1.45,.2],[b+1.45,.212],[b+1.49,.212],[b+1.51,.185],[L+b-.32,.145],[L+b-.3,.16],[L+b-.27,.145],[L+b-.1,.185],[L+b-.03,.19],[L+b,.17]],cal,iron)
-        bar([0,-.05,-.42],[0,-.05,.42],.082,iron,.082,20)
-        k.ring([b-.46,0,0],.075,.022,iron,[0,Math.PI/2,0])
+        p.barrel([[b-.34,0],[b-.33,.05],[b-.29,.085],[b-.24,.095],[b-.19,.085],[b-.15,.06],[b-.12,.06],[b-.09,.09],[b-.06,.17],[b-.04,.225],[b-.02,.25],[b,.25],[b,.275],[b+.06,.275],[b+.06,.262],[b+.085,.255],[b+.34,.248],[b+.34,.256],[b+.37,.256],[b+.37,.247],[b+.8,.236],[b+.8,.248],[b+.84,.248],[b+.84,.224],[b+1.45,.2],[b+1.45,.212],[b+1.49,.212],[b+1.49,.186],[b+1.95,.166],[b+1.95,.174],[b+1.98,.174],[b+1.98,.165],[L+b-.32,.145],[L+b-.32,.158],[L+b-.28,.158],[L+b-.28,.144],[L+b-.2,.152],[L+b-.1,.185],[L+b-.07,.19],[L+b-.07,.2],[L+b-.03,.2],[L+b-.01,.18],[L+b,.17]],cal,iron,48)
+        bar([0,-.05,-.42],[0,-.05,.42],.082,iron,.082,24);for(const s of [-1,1])crisp([[.21,.11],[.24,.11],[.24,.082]],iron,{centre:[0,-.05,0],turn:[0,-s*Math.PI/2,0],n:24})
+        // Loop for the breeching rope on the cascabel, vent field with the flintlock and its lanyard, number of the gun
+        ring([b-.24,.13,0],.07,.024,iron,[0,Math.PI/2,0],24);p.block([b+.17,.258,0],[.2,.014,.09],iron)
+        p.block([b+.16,.275,.075],[.13,.05,.02],brass);k.pad([b+.12,.32,.08],[.05,.06,.022],brass,[0,0,.5],.008);tube([[b+.18,.29,.08],[b+.21,.34,.08],[b+.16,.37,.08]],[.012,.01,.007],iron,{n:7});p.block([b+.165,.375,.08],[.03,.012,.016],stone);tube([[b+.1,.3,.08],[b-.1,.2,.12],[b-.45,-.02,.16],[b-.62,-.3,.18]],[.006,.006,.006,.006],rope,{n:6,steps:4});bar([b-.62,-.32,.13],[b-.62,-.3,.23],.011,oak,.011,8)
       })
-      for(const s of [-1,1]){p.plate([[.62,.32],[.62,.62],[.3,.86],[-.12,.86],[-.2,.74],[-.5,.72],[-.55,.6],[-.85,.58],[-.9,.46],[-1.2,.44],[-1.2,.26],[-.6,.26],[-.4,.34]],s*.33,.13,yellow);for(const [x,r] of [[.38,.24],[-.95,.2]])bar([x,r+.06,s*.46],[x,r+.06,s*.6],r,dark,r,28);k.ring([-.62,.47,s*.41],.06,.014,iron,[],20);p.plate([[.16,.84],[.12,.95],[-.12,.95],[-.16,.84]],s*.33,.08,iron)}
-      for(const [x,y] of [[.38,.3],[-.95,.26]])box([x,y,0],[.2,.2,1],yellow);box([.05,.42,0],[.12,.14,.6],yellow);loftWedge(k,-.95)
+      for(const s of [-1,1]){
+        p.plate([[.62,.32],[.62,.62],[.58,.66],[.32,.72],[.3,.86],[.1,.86],[.085,.82],[.05,.8],[0,.79],[-.05,.8],[-.085,.82],[-.1,.86],[-.14,.86],[-.2,.74],[-.46,.74],[-.52,.7],[-.55,.6],[-.8,.6],[-.86,.56],[-.9,.46],[-1.14,.46],[-1.2,.42],[-1.2,.26],[-.6,.26],[-.52,.33],[-.4,.36],[-.1,.36],[.05,.32]],s*.33,.13,yellow)
+        // Square over the trunnion with its keys, bolts that go down through the cheek, ring bolts for the tackles
+        tube([[.27,.865,s*.33],[.1,.875,s*.33],[.075,.95,s*.33],[0,.985,s*.33],[-.075,.95,s*.33],[-.1,.875,s*.33],[-.2,.865,s*.33]],Array(7).fill(.018),iron,{n:8,steps:3,across:[0,0,1]});for(const x of [.2,-.15])bar([x,.86,s*.33],[x,.93,s*.33],.018,iron,.014,8)
+        for(const [x,y] of [[.52,.69],[.36,.74],[-.32,.75],[-.68,.61],[-1.02,.47]])hex([x,y-.01,s*.33],[0,1,0],.026,iron,.016);for(const [x,y] of [[.5,.42],[.12,.62],[-.3,.5],[-.78,.44]]){hex([x,y,s*.395],[0,0,s],.022,iron,.014)}
+        for(const [x,y] of [[-.55,.45],[.3,.5],[-1.08,.36]]){ring([x,y-.045,s*.425],.05,.012,iron,[],22);bar([x,y,s*.39],[x,y,s*.43],.014,iron,.014,8)}
+        // Trucks of elm with an iron band and a wooden pin
+        for(const [x,r] of [[.38,.24],[-.95,.2]])at([x,r+.06,s*.53],[0,-s*Math.PI/2,0],()=>{crisp([[-.07,0],[-.07,r*.97],[-.062,r],[.062,r],[.07,r*.97],[.07,r*.3],[.07,0]],['#7a4a2c','wood'],{n:36});crisp([[.066,r*.8],[.074,r*.8],[.074,r*.72],[.066,r*.72]],iron,{n:36});crisp([[.06,.075],[.13,.07],[.13,0]],oak,{n:20});bar([.105,-.12,0],[.105,.12,0],.012,iron,.012,8);for(let i=0;i<4;i++){const a=i*Math.PI/2+.5;hex([.07,Math.cos(a)*r*.5,Math.sin(a)*r*.5],[1,0,0],.012,iron)}})
+      }
+      for(const [x,y] of [[.38,.3],[-.95,.26]])box([x,y,0],[.2,.2,.96],yellow);box([.05,.42,0],[.12,.14,.6],yellow);bar([-.3,.5,-.42],[-.3,.5,.42],.018,iron);bar([-.72,.46,-.42],[-.72,.46,.42],.018,iron)
+      // Stool bed with the quoin that sets the height
+      box([-.62,.62,0],[.85,.05,.44],oak);k.loft([[-1.05,.03],[-.45,.135]].map(([q,h])=>[[q,.645,-.12],[q,.645+h,-.12],[q,.645+h,.12],[q,.645,.12]]),oak);crisp([[-.14,0],[-.13,.03],[-.09,.034],[-.05,.018],[0,.018]],oak,{centre:[-1.05,.66,0],n:14})
     })
-    // The breeching rope that stops the recoil, and the tackles
-    tube([[1.35,.95,-.92],[.5,.45,-.6],[-.7,.55,-.5],[-1.62,.9,-.12],[-1.72,.9,0],[-1.62,.9,.12],[-.7,.55,.5],[.5,.45,.6],[1.35,.5,.92]],Array(9).fill(.03),rope,{n:8,steps:6,across:[0,1,0]})
-    for(const s of [-1,1]){bar([1.35,.53,s*.85],[-.55,.47,s*.44],.012,rope);bar([1.35,.49,s*.85],[-.55,.43,s*.44],.012,rope);for(const [x,y,z] of [[1.2,.51,s*.82],[-.4,.46,s*.48]])k.ball([x,y,z],[.09,.06,.045],oak,{n:10})}
-    // The side of the ship with its port, cut away towards the viewer
-    box([1.5,.75,-.76],[.3,1.38,.62],['#c9a24a','paint']);box([1.5,.33,.76],[.3,.54,.62],['#c9a24a','paint']);box([1.5,.33,0],[.3,.54,.92],['#c9a24a','paint']);box([1.5,1.55,-.76],[.3,.24,.62],['#2b2622','paint'])
-    for(const i of [0,1,2,3])k.ball([-.9+i*cal,.06+cal/2,.86],cal/2,iron,{n:16});bar([-2.1,.1,-.75],[.4,.1,-.8],.022,oak);bar([.4,.1,-.8],[.62,.1,-.805],.075,['#c9bfa5','fur'],.075,14);return 1.45
+    // The breeching rope that stops the recoil, and the tackles: two ropes between a double and a single block
+    tube([[1.24,.92,-.78],[1.1,.72,-.74],[.5,.45,-.62],[-.7,.55,-.5],[-1.42,.94,-.14],[-1.5,1.03,0],[-1.42,.94,.14],[-.7,.55,.5],[.5,.45,.62],[1.12,.5,.76],[1.24,.52,.78]],Array(11).fill(.032),rope,{n:10,steps:6,across:[0,1,0]})
+    for(const s of [-1,1]){const y=s<0?.92:.52;ring([1.24,y-.04,s*.78],.075,.017,iron,[0,.0,0],22);bar([1.24,y,s*.78],[1.31,y,s*.78],.024,iron)
+      for(const [o,e] of [[.03,0],[0,.02],[-.03,-.01]])bar([1.08,.44+o,s*(.8+e)],[-.33,.45+o,s*(.52+e)],.0095,rope,.0095,7);for(const [x,z] of [[1.12,.8],[-.38,.5]]){k.ball([x,.44,s*z],[.085,.062,.042],oak,{n:14});crisp([[-.012,.056],[-.012,.063],[.012,.063],[.012,.056]],iron,{centre:[x,.44,s*z],n:18});tube([[x+(x>0?.08:-.08),.44,s*z],[x+(x>0?.14:-.13),.46,s*(z+.0)],[x+(x>0?.17:-.16),.43,s*(z-.01)]],[.011,.011,.008],iron,{n:6})}
+      tube([[1.08,.4,s*.82],[.4,.2,s*.86],[-.1,.08,s*.94],[-.5,.075,s*.9],[-.45,.075,s*.78],[-.15,.078,s*.8]],[.0095,.0095,.0095,.0095,.0095,.0095],rope,{n:6,steps:5,across:[0,1,0]})}
+    // Shot in its rack, rammer and sponge, handspike, bucket, a cartridge box
+    box([-1.6,.1,.84],[1.0,.08,.2],oak);for(let i=0;i<5;i++)k.ball([-2+i*.195,.19,.84],cal/2,iron,{n:20})
+    bar([-2.3,.1,-.72],[.75,.1,-.82],.02,oak,.02,10);bar([.75,.1,-.82],[1.0,.1,-.828],.074,['#c9bfa5','fur'],.07,18);bar([-2.35,.1,-.9],[.5,.1,-.95],.02,oak,.02,10);bar([.5,.1,-.95],[.64,.1,-.953],.072,oak,.072,18)
+    k.loft([[0,.02],[.8,.035],[1.3,.05],[1.5,.03]].map(([d,w])=>[[-2.2+d,.08-w*.4,.5-w],[-2.2+d,.08-w*.4,.5+w],[-2.2+d,.08+w,.5+w],[-2.2+d,.08+w,.5-w]]),oak);bucket(k,p,[-2.05,.06,-.4]);return 1.45
   },
   'gb-carronade':({k,p})=>{
-    const {at,box,bar,tube}=k,cal=.203,yellow=['#b98a3a','paint'],b=-.8
-    for(let i=0;i<8;i++)box([-.1,.03,-.84+i*.24],[3.2,.06,.232],i%2?['#a08258','wood']:['#977a52','wood'])
+    const {at,box,bar,tube,ring}=k,{hex,rivets,crisp}=p.kit,cal=.203,yellow=['#b98a3a','paint'],b=-.8
+    deck(k,p,-1.75,1.4,1.0);side(k,p,1.17,.98,.52,1.2,1.5,.4)
     k.slides(.45,()=>{
       at([0,.8,0],[0,0,.05],()=>{
-        p.barrel([[b-.24,0],[b-.22,.05],[b-.14,.07],[b-.08,.06],[b-.04,.16],[b,.215],[b+.07,.215],[b+.09,.2],[b+.6,.19],[b+.6,.2],[b+.65,.2],[b+.67,.175],[b+1.2,.155],[b+1.22,.17],[b+1.3,.17],[b+1.32,.15],[b+1.58,.142]],cal,iron)
-        k.ring([b-.3,0,0],.07,.022,iron);bar([b+.35,.2,0],[b+.35,.26,0],.02,iron);bar([b+.3,-.26,-.14],[b+.3,-.26,.14],.06,iron)
+        p.barrel([[b-.13,0],[b-.13,.06],[b-.07,.075],[b-.05,.15],[b-.02,.195],[b,.2],[b,.215],[b+.06,.215],[b+.06,.202],[b+.09,.198],[b+.6,.19],[b+.6,.2],[b+.65,.2],[b+.65,.178],[b+1.2,.157],[b+1.2,.168],[b+1.24,.168],[b+1.24,.155],[b+1.42,.151],[b+1.42,.162],[b+1.47,.162],[b+1.47,.15],[b+1.58,.142]],cal,iron,48)
+        // Breeching ring, elevating screw through the cascabel, sight, flintlock
+        ring([b-.02,.255,0],.062,.022,iron,[0,Math.PI/2,0],24);p.block([b+.36,.215,0],[.03,.07,.018],iron);p.block([b+1.3,.17,0],[.03,.04,.016],iron);crisp([[-.09,.06],[-.09,.085],[.05,.085],[.05,.06]],iron,{centre:[b-.17,0,0],turn:[0,0,Math.PI/2],n:22})
+        p.block([b+.17,.22,.05],[.12,.045,.018],brass);tube([[b+.18,.24,.05],[b+.21,.29,.05],[b+.16,.31,.05]],[.012,.01,.007],iron,{n:7})
+        // The lug below, held by a bolt between two eyes
+        at([0,0,-.05],[],()=>p.kit.sheet([[b+.26,-.17],[b+.6,-.17],[b+.5,-.29],[b+.36,-.29]],.1,iron))
       })
-      // A lug under the barrel instead of trunnions, on a bed that slides back in a frame
-      for(const s of [-1,1])p.plate([[-.62,.5],[-.36,.5],[-.42,.66],[-.56,.66]],s*.1,.06,iron)
-      box([-.35,.42,0],[1.5,.16,.42],yellow)
+      for(const s of [-1,1]){at([0,0,s*.1-.035],[],()=>p.kit.sheet([[-.66,.52],[-.26,.52],[-.35,.65],[-.46,.66],[-.57,.65]],.07,iron));hex([-.4,.575,s*.135],[0,0,s],.04,iron,.03)}p.block([-.42,.515,0],[.6,.03,.36],iron);for(const x of [-.66,-.18])for(const s of [-1,1])hex([x,.53,s*.14],[0,1,0],.022,iron)
+      k.pad([-.35,.43,0],[1.5,.15,.42],yellow,[],.02);for(const x of [-.98,.28])for(const s of [-1,1])p.strap(x,.37,.49,s*.21,s,.06)
+      const n=12;crisp([[.5,0],[.5,.05],[.53,.05],...Array.from({length:n},(_,i)=>[[.54+i*.03,.026],[.555+i*.03,.034]]).flat(),[.93,.03],[.95,.03],[.95,0]],iron,{centre:[-.97,0,0],turn:[0,0,Math.PI/2],n:18});for(const a of [0,Math.PI/2])bar([-.97-Math.cos(a)*.14,.96,-Math.sin(a)*.14],[-.97+Math.cos(a)*.14,.96,Math.sin(a)*.14],.014,iron,.014,10)
     })
-    for(const s of [-1,1])box([-.25,.25,s*.24],[2.05,.18,.12],yellow);box([.72,.25,0],[.14,.18,.4],yellow);box([-1.2,.25,0],[.14,.18,.4],yellow);bar([.62,.06,0],[.62,.5,0],.045,iron);bar([-1.05,.62,0],[-1.05,.36,0],.025,iron)
-    for(const s of [-1,1])bar([-1.16,.13,s*.12],[-1.16,.13,s*.2],.075,dark,.075,20)
-    tube([[1.05,.85,-.7],[.2,.7,-.45],[-.8,.85,-.2],[-1.13,.84,0],[-.8,.85,.2],[.2,.6,.45],[1.05,.42,.7]],Array(7).fill(.026),rope,{n:8,steps:6,across:[0,1,0]})
-    box([1.15,.6,-.66],[.24,1.08,.56],['#c9a24a','paint']);box([1.15,.26,.66],[.24,.4,.56],['#c9a24a','paint']);box([1.15,.26,0],[.24,.4,.78],['#c9a24a','paint'])
-    for(const i of [0,1,2])k.ball([-.9+i*cal*1.03,.06+cal/2,.75],cal/2,iron,{n:18});return 1.9
+    // The slide with its slot turns on a bolt at the ship's side; trucks behind run across the deck
+    for(const s of [-1,1]){k.pad([-.25,.26,s*.2],[2.05,.16,.22],yellow,[],.02);rivets([-1.15,.26,s*.31],[.7,.26,s*.31],[0,0,s],.3,.018,iron);for(const x of [-1.05,-.2,.62])p.strap(x,.18,.34,s*.31,s,.05);ring([-.75,.2,s*.35],.05,.012,iron,[],20)}
+    for(const x of [.72,-1.2])k.pad([x,.26,0],[.14,.17,.44],yellow,[],.02);bar([.72,.06,0],[.72,.4,0],.045,iron,.045,18);hex([.72,.4,0],[0,1,0],.06,iron,.04);k.pad([.93,.26,0],[.3,.06,.18],iron,[],.015)
+    for(const s of [-1,1])at([-1.12,.14,s*.18],[0,-Math.PI/2,.0],()=>{});for(const s of [-1,1])at([-1.1,.13,s*.2],[],()=>{crisp([[-.045,0],[-.045,.07],[.045,.07],[.045,0]],iron,{n:26});box([0,.05,.0],[.16,.03,.05],iron)})
+    tube([[1.0,.84,-.72],[.88,.68,-.68],[.2,.68,-.45],[-.72,.98,-.13],[-.85,1.03,0],[-.72,.98,.13],[.2,.6,.45],[.9,.46,.68],[1.0,.45,.72]],Array(9).fill(.028),rope,{n:10,steps:6,across:[0,1,0]});for(const s of [-1,1]){const y=s<0?.84:.45;ring([1.0,y-.04,s*.72],.07,.016,iron,[],22);bar([1.0,y,s*.72],[1.07,y,s*.72],.022,iron)}
+    box([-1.05,.1,.76],[.95,.08,.24],oak);for(let i=0;i<4;i++)k.ball([-1.38+i*.225,.21,.76],cal/2,iron,{n:22});bucket(k,p,[-1.5,.06,-.6]);bar([-1.6,.1,-.82],[.5,.1,-.85],.02,oak,.02,10);bar([.5,.1,-.85],[.72,.1,-.853],.09,['#c9bfa5','fur'],.085,18);return 1.9
   },
   'us-coehorn':({k,p})=>{
     const {at,box,bar,tube}=k,cal=.148
@@ -153,108 +188,22 @@ export const greatGuns={
     at([.1,y0+.85,0],[0,0,.785],()=>{p.barrel([[-.62,0],[-.6,.2],[-.5,.36],[-.34,.46],[-.12,.49],[.35,.49],[.55,.46],[.72,.44],[.75,.45],[.77,.43]],cal,iron,52);bar([0,0,-.66],[0,0,.66],.15,iron,.15,28);k.tube([[.1,.48,0],[.14,.62,0],[.3,.62,0],[.34,.47,0]],[.035,.035,.035,.035],iron,{n:8})})
     for(const [x,z] of [[-2.2,.5],[-2.2,.14],[-2.55,.32]])k.ball([x,y0+.18,z],.162,iron,{n:18});return .85
   },
-  'de-bertha':({k,p})=>{
-    const {at,box,bar,turned,loft,ring}=k,grey=['#747a72','paint'],cal=.42,H=2.15,R=.92
-    at([0,H,0],[0,0,.88],()=>{
-      k.slides(.8,()=>{p.barrel([[-1.35,.36],[-.9,.4],[.3,.4],[.32,.36],[2.9,.33],[2.92,.35],[3.4,.35]],cal,grey,48);box([-1.6,0,0],[.7,.86,1.05],grey);box([-1.72,.05,.62],[.34,.4,.3],steel);bar([-1.7,.05,.78],[-1.7,.05,.95],.05,iron)})
-      box([.35,-.47,0],[2.9,.24,.8],grey);for(const s of [-1,1]){turned([[-.9,0],[-.9,.13],[1.9,.13],[2,.08],[2,0]],grey,{centre:[0,.5,s*.24]});p.rivets([-.9,-.42,s*.41],[1.7,-.42,s*.41],14,grey,.02)}bar([0,-.3,-.95],[0,-.3,.95],.17,iron,.17,24)
-    })
-    for(const s of [-1,1]){
-      p.plate([[.75,.75],[.5,1.35],[.2,H+.12],[-.35,H+.12],[-1.2,1.35],[-4.7,.5],[-5.6,.42],[-5.6,.05],[-4.6,.05],[-1.4,.62],[0,.62]],s*.72,.09,grey);p.rivets([-1.3,1.2,s*.78],[-5.2,.4,s*.78],26,grey,.022);p.rivets([.5,1.2,s*.78],[-1.1,1.2,s*.78],11,grey,.022)
-      // Wheels with broad plates that kept the gun from sinking in
-      p.wheel([0,R+.13,s*1.24],R,grey,{n:10,s,rim:.1,hub:.19});p.wheel([0,R+.13,s*1.42],R,grey,{n:10,s,rim:.1,hub:.19});for(let i=0;i<12;i++){const a=(i+.5)/12*Math.PI*2-Math.PI/2;at([Math.cos(a)*(R+.06),R+.13+Math.sin(a)*(R+.06),s*1.33],[0,0,a],()=>{box([0,0,0],[.07,.42,.56],iron);box([-.05,0,s*.18],[.1,.14,.06],grey)})}
-    }
-    bar([0,R+.13,-1.6],[0,R+.13,1.6],.11,iron);for(const x of [-1.2,-2.4,-3.6,-4.8])box([x,.95-(-x-1.2)*.2,0],[.3,.3,1.4],grey);box([-5.5,.28,0],[.5,.5,2.2],grey);box([-5.75,.08,0],[.16,.5,2.6],iron)
-    box([-2.5,1.12,0],[1.9,.06,1.9],['#8c7a5a','wood'],[0,0,-.0]);for(const s of [-1,1])for(const x of [-3.3,-2.5,-1.7])bar([x,.5,s*.85],[x,1.1,s*.85],.03,iron)
-    // The curved shield
-    const curve=[-1.75,-1.45,-.95,-.52].map(z=>[z,.95-Math.abs(z)*.22]);for(const s of [-1,1])for(let i=0;i<3;i++){const [z,x]=curve[i],[Z,X]=curve[i+1];loft([0,.035].map(d=>[[x+d,.95,s*z],[X+d,.95,s*Z],[X+d-.3,3.05,s*Z],[x+d-.3,2.85,s*z]]),grey)}
-    // Crane arm and a shell on its barrow
-    bar([-2.2,1.1,-.8],[-2.2,3.1,-.8],.06,grey);bar([-2.2,3.05,-.8],[-1.3,3.35,-.3],.05,grey);bar([-1.35,3.3,-.33],[-1.35,2.5,-.33],.014,iron)
-    turned([[-.6,0],[-.6,.2],[.25,.205],[.5,.15],[.72,.03],[.72,0]],['#8a6a36','paint'],{centre:[-3.4,.42,1.7]});box([-3.4,.17,1.7],[1.1,.08,.4],oak);for(const x of [-3.8,-3])for(const z of [1.5,1.9])ring([x,.12,z],.1,.025,iron)
-    return .62
-  },
-  'at-305':({k,p})=>{
-    const {at,box,bar,turned}=k,paint=['#7d8268','paint'],cal=.305,H=1.75
-    box([-.3,.16,0],[4.4,.32,2.7],paint);for(const s of [-1,1]){p.rivets([1.8,.33,s*1.2],[-2.4,.33,s*1.2],20,paint,.026);for(const x of [1.5,-.3,-2.1])box([x,.4,s*1.15],[.3,.18,.2],iron)}
-    turned([[0,1.2],[.14,1.2],[.18,1.05],[.18,0]],paint,{centre:[-.1,.32,0],turn:[0,0,Math.PI/2],n:56})
-    for(const s of [-1,1]){p.plate([[1.05,.5],[.75,1.2],[.32,H+.2],[-.32,H+.2],[-1.05,1.15],[-1.75,.9],[-1.75,.5]],s*.62,.1,paint);p.rivets([.7,1.1,s*.68],[-1.2,1.1,s*.68],10,paint,.024);p.rivets([.95,.62,s*.68],[-1.65,.62,s*.68],14,paint,.024);bar([-.05,H,s*.6],[-.05,H,s*.78],.16,iron,.16,24);k.ring([-.7,1.45,s*.82],.24,.02,iron,[],30);bar([-.7,1.45,s*.66],[-.7,1.45,s*.82],.03,iron)}
-    at([-.05,H,0],[0,0,1],()=>{
-      k.slides(.6,()=>{p.barrel([[-1.2,.33],[-.9,.34],[.4,.34],[.42,.29],[1.55,.25],[1.57,.27],[1.85,.27]],cal,paint,48);box([-1.32,0,0],[.5,.72,.78],paint);box([-1.36,.03,.46],[.24,.3,.2],steel);bar([-1.36,.03,.55],[-1.36,.03,.72],.035,iron)})
-      box([-.05,-.38,0],[1.9,.14,.7],paint);for(const s of [-1,1])turned([[-1,0],[-1,.115],[1.05,.115],[1.12,.07],[1.12,0]],paint,{centre:[0,.46,s*.17]});turned([[-.9,0],[-.9,.13],[.95,.13],[1.02,0]],paint,{centre:[0,-.5,0]})
-    })
-    // The crane that lifted the shells, and one on its barrow
-    bar([-2.15,.32,-.85],[-2.15,2.2,-.85],.055,paint);bar([-2.15,2.15,-.85],[-1.35,2.6,-.3],.045,paint);bar([-1.38,2.58,-.32],[-1.38,1.9,-.32],.012,iron)
-    turned([[-.55,0],[-.55,.148],[.2,.15],[.45,.1],[.64,.02],[.64,0]],['#2f3233','iron'],{centre:[-1.7,.66,.75]});box([-1.7,.46,.75],[.9,.07,.3],oak);return .92
-  },
-  'de-paris':({k,p})=>{
-    const {at,box,bar,turned}=k,grey=['#6f7570','paint'],H=3.1,cal=.21
-    turned([[0,6.6],[.35,6.6],[.35,0]],earth,{turn:[0,0,Math.PI/2],n:72});k.ring([0,.4,0],5.2,.09,steel,[Math.PI/2,0,0],72)
-    // The carriage turns on rollers around a pivot
-    for(const s of [-1,1]){p.plate([[5.6,.75],[5.6,1.5],[2.6,2.1],[1.1,H+.35],[-1.1,H+.35],[-3,2.1],[-6.4,1.7],[-6.4,.75]],s*1.05,.14,grey);for(let i=0;i<13;i++)box([-5.8+i*.93,1.15,s*1.14],[.06,.66,.07],grey);bar([0,H,s*.9],[0,H,s*1.4],.34,iron,.34,28);for(const x of [-5,-4.3,4.3,5])bar([x,.72,s*.8],[x,.72,s*1.3],.27,iron,.27,24);box([-3.2,2.25,s*1.75],[5.2,.06,1.1],['#8c7a5a','wood']);for(let i=0;i<5;i++)bar([-5.6+i*1.2,2.25,s*2.25],[-5.6+i*1.2,3.15,s*2.25],.025,iron);for(const y of [2.7,3.15])bar([-5.6,y,s*2.25],[-.8,y,s*2.25],.02,iron)}
-    for(const x of [5,2.6,-3,-5.6])box([x,1.15,0],[.5,.7,2.1],grey)
-    at([0,H,0],[0,0,.5],()=>{
-      const b=-5.2,L=34
-      k.slides(.9,()=>{
-        p.barrel([[b,0],[b,.62],[b+1.1,.64],[b+1.12,.56],[b+6,.54],[b+6.05,.48],[b+11,.42],[b+16.6,.34],[b+16.7,.27],[b+28,.22],[b+L,.185]],cal,grey,44)
-        box([b+.2,0,.0],[.9,1.3,1.5],grey);box([b+.3,.05,.85],[.5,.6,.4],steel)
-      })
-      box([1.5,-.68,0],[6.4,.34,1.3],grey);for(const s of [-1,1])turned([[-2.6,0],[-2.6,.17],[3.6,.17],[3.8,0]],grey,{centre:[0,-.95,s*.34]})
-      // Rods over two posts kept the long tube from bending
-      const y=[1.75,1.55];for(const [i,x] of [11.2,17.6].entries()){for(const s of [-1,1])bar([x,.1,s*.3],[x,y[i],s*.12],.05,grey);box([x,y[i],0],[.18,.16,.5],grey);k.ring([x,0,0],.4,.06,grey,[0,Math.PI/2,0])}
-      for(const s of [-1,1]){bar([3.4,.45,s*.2],[11.2,y[0],s*.16],.035,iron);bar([11.2,y[0],s*.16],[17.6,y[1],s*.16],.035,iron);bar([17.6,y[1],s*.16],[25.6,.24,s*.08],.035,iron)};k.ring([25.6,0,0],.25,.05,grey,[0,Math.PI/2,0])
-    })
-    return .16
-  },
-  'de-flak36':({k,p})=>{
-    const {at,box,bar,turned}=k,paint=['#6b7075','paint'],cal=.088,H=1.55
-    // A cross of four arms, the two at the sides fold up for the road
-    for(const s of [-1,1]){box([s*1.45,.36,0],[2.5,.26,.4],paint);box([0,.34,s*1.45],[.32,.2,2.5],paint);for(const [x,z] of [[s*2.6,0],[0,s*2.65]]){bar([x,0,z],[x,.6,z],.05,iron);turned([[0,.24],[.05,.24],[.07,.08],[.07,0]],iron,{centre:[x,0,z],turn:[0,0,Math.PI/2],n:24});k.ring([x,.62,z],.09,.014,iron,[Math.PI/2,0,0],18)}}
-    turned([[.2,.52],[.5,.5],[.56,.36],[1.02,.27],[1.05,.44],[1.14,.44],[1.14,0]],paint,{turn:[0,0,Math.PI/2],n:40})
-    for(const s of [-1,1]){p.plate([[.42,1.12],[.24,H+.14],[-.24,H+.14],[-.5,1.3],[-.5,1.12]],s*.33,.06,paint);bar([.2,1.2,s*.44],[.9,1.62,s*.3],.085,paint);k.ring([-.35,1.32,s*.62],.15,.016,iron,[],24);bar([-.35,1.32,s*.36],[-.35,1.32,s*.62],.02,iron);box([-.62,.95,s*.72],[.34,.05,.32],iron);bar([-.62,.94,s*.72],[-.1,.6,s*.35],.025,iron)}
-    box([.1,1.35,.58],[.34,.4,.2],paint);turned([[0,.13],[.03,.13],[.03,0]],['#d8d2bd','paint'],{centre:[.1,1.38,.68],turn:[0,-Math.PI/2,0],n:24})
-    at([0,H,0],[0,0,.62],()=>{
-      k.slides(.8,()=>{
-        p.barrel([[-1.05,.13],[-.4,.14],[.9,.135],[.92,.112],[2.1,.098],[2.12,.085],[3.68,.068],[3.7,.074],[3.72,.066]],cal,paint,36)
-        box([-1.18,0,0],[.44,.34,.36],paint);box([-1.22,.03,.0],[.2,.24,.4],steel)
-      })
-      box([.35,-.2,0],[2,.13,.3],paint);turned([[-.75,0],[-.75,.075],[1.35,.075],[1.42,0]],paint,{centre:[0,-.33,0]});turned([[-.7,0],[-.7,.09],[1.15,.09],[1.25,0]],paint,{centre:[0,.235,0]});box([-1.75,-.13,.2],[.9,.03,.24],iron);bar([-1.2,.05,-.2],[-1.35,.3,-.3],.016,iron)
-    })
-    for(let i=0;i<4;i++){turned([[-.35,0],[-.35,.055],[.12,.055],[.16,.044],[.2,.044],[.42,.012],[.43,0]],['#b08d45','metal'],{centre:[-1.4-i*.14,.35,1.4],turn:[0,0,Math.PI/2],n:16})}
-    return 1
-  },
-  'se-bofors':({k,p})=>{
-    const {at,box,bar,turned,loft}=k,paint=['#5f6748','paint'],cal=.04,H=1.35
-    for(const s of [-1,1]){box([s*1.15,.62,0],[1.9,.2,.24],paint);box([0,.55,s*.95],[.2,.15,1.7],paint);bar([0,0,s*1.72],[0,.62,s*1.72],.035,iron);bar([s*1.95,0,0],[s*1.95,.7,0],.035,iron);for(const [x,z] of [[0,s*1.72],[s*1.95,0]])turned([[0,.17],[.03,.17],[.05,.05],[.05,0]],iron,{centre:[x,0,z],turn:[0,0,Math.PI/2],n:20});bar([s*1.6,.5,-.8],[s*1.6,.5,.8],.05,iron);for(const q of [-1,1])p.tyre([s*1.6,.46,q*.78],.4,.19,paint)}
-    bar([2,.6,0],[3.1,.4,0],.04,paint);k.ring([3.16,.39,0],.06,.018,iron,[Math.PI/2,0,0])
-    turned([[.55,.46],[.78,.46],[.8,.4],[.96,.4],[.96,0]],paint,{turn:[0,0,Math.PI/2],n:40});box([-.35,.98,0],[1.1,.05,1.5],paint)
-    for(const s of [-1,1]){p.plate([[.35,.95],[.2,H+.12],[-.2,H+.12],[-.45,.95]],s*.24,.05,paint);box([-.05,1.02,s*.72],[.3,.05,.3],iron);bar([-.2,1,s*.72],[-.24,1.36,s*.72],.02,iron);k.ring([.3,1.3,s*.56],.11,.014,iron,[0,Math.PI/2,0],20);bar([.3,1.3,s*.56],[.1,1.25,s*.26],.018,iron)}
-    at([0,H,0],[0,0,.7],()=>{
-      k.slides(.2,()=>{p.barrel([[-.35,.07],[.25,.075],[.27,.05],[1.1,.042],[1.12,.036],[1.86,.032],[1.88,.036],[1.95,.036],[2.12,.075]],cal,paint,28,'burst');for(let i=0;i<20;i++)k.ring([.3+i*.024,0,0],.055,.006,iron,[0,Math.PI/2,0],16)})
-      box([-.55,.02,0],[.72,.26,.22],paint);box([-.5,.27,-.02],[.24,.36,.13],paint);for(let i=0;i<4;i++)turned([[-.16,0],[-.16,.024],[.06,.024],[.09,.019],[.16,.004],[.16,0]],['#b08d45','metal'],{centre:[-.5,.5+i*.055,0],n:10});turned([[.05,0],[.05,.045],[.85,.045],[.87,0]],paint,{centre:[0,-.1,0]});box([-.95,-.05,0],[.2,.14,.16],iron)
-    })
-    bar([-.05,1.45,-.5],[.35,1.75,-.5],.014,iron);k.ring([.37,1.77,-.5],.1,.007,iron,[0,Math.PI/2,.7],24);bar([-.05,1.45,.5],[.35,1.75,.5],.014,iron);k.ring([.37,1.77,.5],.1,.007,iron,[0,Math.PI/2,.7],24)
-    return 1.3
-  },
-  'ru-katyusha':({k,p})=>{
-    const {at,box,bar,turned,loft}=k,green=['#5c6a44','paint'],glass=['#2d3a40','metal']
-    for(const s of [-1,1]){box([-.1,.82,s*.42],[5.9,.16,.08],iron);p.tyre([2.05,.47,s*.84],.47,.22,green);for(const x of [-1.05,-2.15])for(const d of [0,.25])p.tyre([x,.47,s*(.72+d)],.47,.21,green)
-      loft([[2.72,.6],[2.6,.92],[2.05,1.02],[1.5,.9],[1.15,.62],[.5,.6]].map(([x,y])=>[[x,y,s*.6],[x,y,s*1.06],[x,y+.035,s*1.06],[x,y+.035,s*.6]]),green)
-      turned([[0,0],[0,.12],[.09,.12],[.12,0]],['#c9ccc4','metal'],{centre:[2.62,1.12,s*.62],n:20});box([.2,.55,s*1.04],[1,.05,.24],iron)}
-    for(const x of [2.05,-1.05,-2.15])bar([x,.47,-.8],[x,.47,.8],.06,iron)
-    // Bonnet and cab of the ZIS-6 lorry
-    loft([[1.2,1.5,.52],[2.55,1.4,.4]].map(([x,y,w])=>[[x,.86,-w],[x,y-.1,-w],[x,y,-w*.7],[x,y,w*.7],[x,y-.1,w],[x,.86,w]]),green);box([2.58,1.1,0],[.05,.52,.7],iron);for(let i=0;i<9;i++)box([2.61,1.1,-.3+i*.075],[.03,.48,.02],steel);box([2.85,.68,0],[.07,.16,1.7],green);for(const s of [-1,1])for(let i=0;i<8;i++)box([1.5+i*.09,1.15,s*(.5-i*.007)],[.03,.28,.02],iron)
-    loft([[.86,.0,.24],[1.5,0,.24],[2.02,.0,.36]].map(([y,,x])=>[[x-.24+.0,y,-.85],[1.22-(y>1.6?.14:0),y,-.85],[1.22-(y>1.6?.14:0),y,.85],[x-.24,y,.85]]),green);box([.62,2.05,0],[1.15,.07,1.74],green)
-    for(const s of [-1,1]){box([.68,1.72,s*.855],[.62,.4,.02],glass);bar([.3,1.4,s*.87],[.42,1.4,s*.87],.015,steel)}box([1.17,1.74,0],[.06,.38,1.4],glass,[0,0,.2])
-    // Frame and rails: a rocket above and one below each of the eight rails
-    for(const s of [-1,1]){box([-1.6,1.02,s*.5],[2.6,.1,.1],green);bar([-2.4,1.05,s*.5],[-2.1,1.62,s*.5],.05,green);bar([-.7,1.05,s*.5],[-.55,2.25,s*.5],.045,green);bar([-1.4,1.05,s*.5],[-.6,2.2,s*.5],.035,green)}box([-2.2,1.35,0],[.2,.5,.9],green)
-    at([-2.2,1.62,0],[0,0,.36],()=>{
-      for(const x of [.1,1.7,3.4])box([x,0,0],[.09,.1,2.15],green)
-      for(let i=0;i<8;i++){const z=-.98+i*.28;box([1.9,.13,z],[5,.13,.025],green);for(const y of [.06,.2])box([1.9,y,z],[5,.018,.07],green)
-        for(const y of [.29,-.03])at([.25,y,z],[],()=>k.flies(()=>{k.muzzle([1.46,0,0],.132,'rocket');turned([[-.05,0],[-.05,.05],[.95,.052],[1,.066],[1.25,.066],[1.4,.04],[1.46,0]],['#69705a','paint'],{n:14});for(const a of [.785,2.356])box([.06,0,0],[.2,.004,.3],['#69705a','paint'],[a,0,0])}))}
-    })
-    return .85
-  }
 }
-function loftWedge(k,x){k.loft([[x-.25,.02],[x+.35,.13]].map(([q,h])=>[[q,.66,-.13],[q,.66+h,-.13],[q,.66+h,.13],[q,.66,.13]]),oak)}
+/** Planks of a ship's deck from x0 to x1, w to each side, with nails and dark seams. */
+function deck(k,p,x0,x1,w){const n=Math.round(w*2/.2),q=w*2/n;p.block([(x0+x1)/2,.024,0],[x1-x0,.04,w*2],black);for(let i=0;i<n;i++){const z=-w+q*(i+.5),j=x0+(x1-x0)*(.3+(i*7%5)*.1);for(const [a,b] of [[x0,j],[j+.008,x1]]){p.block([(a+b)/2,.045,z],[b-a,.03,q-.01],i%2?['#a08258','wood']:['#977a52','wood']);for(const x of [a+.05,b-.05])for(const s of [-1,1])p.kit.hex([x,.06,z+s*q*.28],[0,1,0],.008,oak,.001)}}}
+/** The side of a wooden ship at x with a gun port from y0 to y1, port wide to each side; cut down on the right so that the gun can be seen. Planks inside and outside, ribs between them. */
+function side(k,p,x,w,y0,y1,top,port){
+  const ochre=['#c9a24a','paint'],tar=['#2b2622','paint'],h=(y1-y0)/4,row=(y,z0,z1,out,look)=>p.block([x+(out?.13:-.13),y+h/2,(z0+z1)/2],[.07,h-.008,z1-z0],look)
+  for(let y=y1;y+h*.5<top;y+=h)for(const out of [0,1])row(y,-w,port+.1,out,out?tar:ochre)
+  for(let y=y1-h;y>-.02;y-=h)for(const out of [0,1]){row(y,-w,y<y0-.01?w:-port,out,out&&y<y0-h*1.5?tar:ochre)}
+  // Ribs, and the frame of the port
+  for(const z of [-w+.09,-w+.33])p.block([x,top/2,z],[.19,top-.04,.16],oak);for(const z of [w-.09,w-.35,.15,-.15])p.block([x,y0/2-.02,z],[.19,y0-.05,.16],oak)
+  for(const s of [-1,1])p.block([x,s<0?(y0+y1)/2:y0-.03,s*(port+.05)],[.2,s<0?y1-y0:.06,.1],['#8e2f22','paint']);p.block([x,y0-.03,0],[.31,.06,port*2],['#8e2f22','paint']);p.block([x,y1+.03,0],[.3,.06,port*2+.2],['#8e2f22','paint'])
+  // The lid, held open by a rope
+  k.at([x+.18,y1+.03,0],[0,0,.32],()=>{const l=y1-y0-.04;for(let i=0;i<3;i++)p.block([l*(i+.5)/3+.02,0,0],[l/3-.008,.05,port*2-.03],ochre);p.block([l/2+.02,-.036,0],[l,.022,port*2-.06],['#8e2f22','paint']);for(const s of [-1,1]){p.block([l*.42,.032,s*port*.6],[l*.84,.012,.05],iron);for(const q of [.15,.45,.75])p.kit.hex([l*q,.038,s*port*.6],[0,1,0],.012,iron);k.ring([l*.86,.06,s*port*.6],.03,.008,iron,[Math.PI/2,0,0],14)}})
+  for(const s of [-1,1])k.bar([x+.18+(y1-y0)*.8,y1+.32,s*port*.6],[x+.165,Math.min(top-.03,y1+.52),s*port*.5],.009,rope,.009,7)
+}
+/** A bucket of staves with hoops and a rope as its handle. */
+function bucket({at,ring,tube},p,[x,y,z]){at([x,y,z],[],()=>{const t=[0,0,Math.PI/2];p.kit.crisp([[0,0],[0,.12],[.27,.15],[.27,.135],[.05,.11],[.05,0]],oak,{turn:t,n:22});for(const h of [.05,.21])ring([0,h,0],.121+h*.11,.009,iron,[Math.PI/2,0,0],26);p.kit.crisp([[.2,0],[.2,.13]],['#4d6166','metal'],{turn:t,n:22});tube([[0,.26,-.145],[0,.4,-.1],[0,.44,0],[0,.4,.1],[0,.26,.145]],[.009,.009,.009,.009,.009],rope,{n:6,across:[1,0,0]})})}
 /** form draws a gun or engine with a form of its own. */
 export function buildGreatGun(form){const k=landKit();return k.made(form({k,p:parts(k)}))}
