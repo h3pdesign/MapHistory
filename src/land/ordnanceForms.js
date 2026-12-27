@@ -1,5 +1,6 @@
 import {landKit} from './kit.js'
 import {gunKit} from './gunKit.js'
+import {wonderOrdnance} from './wonderForms.js'
 
 // Torpedoes, mines, bombs, rockets and shells. Each lies along x with its nose to the right, in metres, on two chocks of wood. What they are is in ordnance.js.
 const steel=['#8d9296','metal'],bronze=['#a8813f','metal'],brass=['#b3924a','metal'],copper=['#a8653c','metal'],iron=['#2c2d2e','iron'],rust=['#3a3532','iron'],wood=['#8a6540','wood'],stone=['#a9a498','paint'],tin=['#9a9d9c','metal'],rope=['#c4ad7c','fur'],white=['#dcdad0','paint'],black=['#1b1b1c','paint'],red=['#a3281f','paint'],yellow=['#d3a51f','paint'],light=['#8fae6b','paint'],
@@ -179,7 +180,8 @@ export const ordnanceForms={
   'sh-15in':shell(.381,1.651,{look:['#6c7074','paint'],cap:black,point:.6,bands:[[.05,.06]],ring:[[.36,.015,red],[.33,.015,white]]}),
   'sh-38cm':shell(.38,1.672,{look:blue,cap:black,point:.6,bands:[[.045,.03],[.09,.03]],ring:[[.38,.012,white]]}),
   'sh-16in':shell(.406,1.829,{look:['#33383b','paint'],cap:['#6f2c25','paint'],point:.58,bands:[[.056,.074]],ring:[[.36,.012,yellow]]}),
-  'sh-46cm':shell(.46,1.9535,{look:['#74797c','paint'],cap:white,point:.6,boat:.07,bands:[[.11,.035],[.16,.02]],ring:[[.37,.03,red]]})
+  'sh-46cm':shell(.46,1.9535,{look:['#74797c','paint'],cap:white,point:.6,boat:.07,bands:[[.11,.035],[.16,.02]],ring:[[.37,.03,red]]}),
+  ...wonderOrdnance
 }
 function american(t,l,r,tail,wide){
   t.bomb({look:olive,rows:[[0,r*.35],[tail*.7,r*.55],[tail*1.0,r*.82],[tail*1.35,r],[l-r*1.7,r],[l-r*1.0,r*.93],[l-r*.4,r*.68],[l-r*.1,r*.36],[l,0]],tail:{x0:0,x1:tail*.95,wide,r:r*.45,thick:.004},bands:[[l-r*1.6,r,.025,yellow],[tail*1.4,r,.025,yellow]],lugs:[[l*.44,r,.032],[l*.68,r,.032]],fuze:[r*.2]})

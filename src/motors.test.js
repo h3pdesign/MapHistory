@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {motorOf,driveOf,driveText,battleDrive,known,fielded,movingAt} from './motors.js'
 import {motorLoops,loopRate,hornOf} from './motorSound.js'
+import {introOf} from './otherSounds.js'
+import {eventSound} from './eventSound.js'
 import {landModels} from './land/register.js'
 import {airshipModels,planeModels} from './airRegister.js'
 import {battles,loadBattle} from './battles/index.js'
@@ -70,4 +72,20 @@ test('no vehicle has a broken loop',()=>{
   for(const s of vehicles){const m=driveOf(s),key=m.drive+m.at+(m.engines||[]).map(e=>e.plan+e.diesel);sound(motorLoops(m,s.id,heard.has(key)),s.id);heard.add(key)}
   assert.equal(motorLoops(motorOf('tiger1'),'x',true).length,1)
   assert.ok(Object.values(known.engines).every(e=>e[1]))
+})
+// What the small loudspeaker of a telephone gives back: hardly anything below 450 Hz.
+function onPhone(d){let a=0,b=0,sum=0;const k=1-Math.exp(-2*Math.PI*450/loopRate);for(const v of d){a+=k*(v-a);b+=k*(v-a-b);sum+=(v-a-b)**2}return Math.sqrt(sum/d.length)}
+test('sails, oars, soldiers, horses and torpedoes are heard, on a telephone too',()=>{
+  const list=read('index.json'),ship=id=>{const s=list.find(s=>s.id===id);return driveOf(s,{...classes[ships[id].as],...ships[id]})},land=id=>driveOf(landModels.find(s=>s.id===id))
+  for(const [id,m,drive] of [['victory-1795',ship('victory-1795'),'sail'],['trireme',ship('trireme'),'oars'],['gokstad',ship('gokstad'),'oars'],['legionary',land('legionary'),'march'],['old-guard',land('old-guard'),'march'],['cuirassier',land('cuirassier'),'ride'],['to-g7e',land('to-g7e'),'torpedo'],['launch',{drive:'launch'},'launch']]){
+    assert.equal(m.drive,drive,id)
+    const loops=motorLoops(m,id);sound(loops,id)
+    assert.ok(Math.hypot(...loops.map(l=>onPhone(l.data)*l.run))>.055,`${id} is too soft for a telephone`)
+  }
+  assert.deepEqual([ship('trireme').beat,ship('gokstad').beat,land('hoplite-sparta').beat,land('old-guard').beat],['pipe','','pipe','drum'])
+  assert.ok(introOf(ship('victory-1795'),'x').every(v=>Math.abs(v)<1)&&!introOf(ship('trireme'),'x'))
+})
+test('no kind of the register is silent',()=>{
+  for(const s of landModels.filter(s=>s.k!=='cannon')){const m=driveOf(s);assert.ok(m,`${s.id} has no sound, see docs/sounds.md`);assert.ok(!/undefined|NaN/.test(say(m)),`${s.id}: ${say(m)}`)}
+  for(const s of landModels){const m=driveOf(s);if(m?.drive==='event'){const d=eventSound(m,s.id);assert.ok(d.every(v=>Math.abs(v)<=1)&&onPhone(d)>.03,s.id)}}
 })

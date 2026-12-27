@@ -6,19 +6,19 @@ import {trim} from './steelClasses2.js'
 
 const mix=(a,b,k)=>a+(b-a)*k,at=(base,more)=>({...base,...more})
 /** Stations of a hull, [place, half breadth, top, bottom]: a middle body that closes to bow and stern within the shares fore and aft. The ends give top and bottom there. */
-function body(b,top,low,{fore=.3,aft=.4,full=2.2,lean=1.6,bow=[-.6,-1.4],stern=[-1,-1.6]}={}){
+export function body(b,top,low,{fore=.3,aft=.4,full=2.2,lean=1.6,bow=[-.6,-1.4],stern=[-1,-1.6]}={}){
   return Array.from({length:41},(_,i)=>{const k=i/40,p=k<.5?2*k*k*(1.5-k)+k*(1-2*k)*.5:1-(2*(1-k)*(1-k)*(1.5-(1-k))+(1-k)*(1-2*(1-k))*.5),q=Math.max(0,1-(1-p)/fore),r=Math.max(0,1-p/aft),f=(1-q**full)**(1/full),a=(1-r**lean),s=f*a,end=q?bow:stern
     return [p,Math.max(.03,b*s),mix(end[0],top,q?f:a),mix(end[1],low,q?f:a)]})
 }
 const grey=[.15,.158,.162],pale=[.27,.29,.29],black=[.028,.03,.032],red=[.13,.035,.028],planks=[.1,.088,.07]
 /** The points that flags and the stage need, and the deck guns for the fire button. */
-function sub(c){
+export function sub(c){
   const x=p=>(p-.5)*c.L,{top,staff=[.03,2.6]}=c,deck=c.deckHigh||1
-  return {draw:'sub',small:1,mounts:[],deck:[[0,deck]],paint:grey,below:red,...c,decks:(c.guns||[]).map(([p,reach,back,y])=>({x:x(p),z:0,dir:back?Math.PI:0,reach:2.4,cal:reach>4.4?.105:.088,light:false,mouths:[[reach,y+1.14,0]]})).concat(c.turret?[{x:x(c.turret[0]),z:0,dir:0,reach:2.3,cal:.203,light:false,mouths:[-1,1].map(s=>[c.turret[5],c.turret[1]+c.turret[4]*.56,s*c.turret[3]*.2])}]:[]),
+  return {draw:'sub',small:1,mounts:[],deck:[[0,deck]],paint:grey,below:red,...c,decks:(c.guns||[]).map(([p,reach,back,y])=>({x:x(p),z:0,dir:back?Math.PI:0,reach:2.4,cal:reach>4.4?.105:.088,light:false,mouths:[[reach,y+1.14,0]]})).concat([[c.turret,1],[c.after,-1]].filter(([t])=>t).map(([t,d])=>({x:x(t[0]),z:0,dir:d>0?0:Math.PI,reach:2.3,cal:c.calibre||.203,light:false,mouths:[-1,1].map(s=>[t[5],t[1]+t[4]*.56,s*t[3]*.2])}))),
     points:{height:top,deck,keel:c.lift?0:c.deep,small:true,low:true,ashore:!!c.lift,ahead:c.ahead||0,masts:[[x(c.sails?.[0]?.at||.5),top],[0,top],[0,top]],flag:c.flag||Math.max(.45,Math.min(2.6,c.L*.022)),ensign:[x(staff[0]),staff[1],staff[2]||0],staff:[x(staff[0]),staff[1]],jack:[[0,top],[0,top]],funnels:[]}}
 }
 // Fairwaters: [metres behind the front, half breadth]
-const oval=(l,w)=>[[0,.04],[.04*l,w*.34],[.14*l,w*.7],[.32*l,w*.97],[.52*l,w],[.74*l,w*.8],[.92*l,w*.42],[l,.05]]
+export const oval=(l,w)=>[[0,.04],[.04*l,w*.34],[.14*l,w*.7],[.32*l,w*.97],[.52*l,w],[.74*l,w*.8],[.92*l,w*.42],[l,.05]]
 const fin=(l,w)=>[[0,.03],[.02*l,w*.4],[.08*l,w*.75],[.25*l,w],[.5*l,w*.93],[.75*l,w*.58],[l,.04]]
 
 const submarines={
