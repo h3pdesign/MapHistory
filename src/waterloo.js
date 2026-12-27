@@ -140,7 +140,7 @@ export function createBattle(data,battles,choose){
         <label><input id="seaNames" type="checkbox" checked>Names</label>`:`
         <label>Relief <select id="battleGain">${[1,4,8,12,16].map(n=>`<option${n===data.gain?' selected':''}>${n}</option>`).join('')}</select>×</label>
         <label><input id="battleContours" type="checkbox">Contours</label>
-        <label><input id="battleLand" type="checkbox" checked>Landscape</label>`}
+        <label><span>View</span> <select id="battleLand"><option value="map">Historical map</option><option value="land">Landscape</option></select></label>`}
       </div>
       <div class="detailControls">
         <button aria-label="Zoom in">${icon(Plus)}</button>
@@ -234,7 +234,9 @@ export function createBattle(data,battles,choose){
   }
   const play3D={guns,state:unitState,time:()=>t,playing:()=>!!frame,pace:()=>5.5/Number(speed.value),
     shots:()=>barrages.filter(([from,to])=>t>=from&&t<to).map(([, ,unit,target])=>({unit:order.get(unit),target,ship:unit[1]==='Ships'})),
-    fights:()=>clashes.filter(([from,to])=>t>=from&&t<to).map(([, ,x,y])=>[x,y])}
+    fights:()=>clashes.filter(([from,to])=>t>=from&&t<to).map(([, ,x,y])=>[x,y]),
+    // On a very slow device the landscape gives way to the historical map.
+    plain:()=>{get('#battleLand').value='map';setRelief()}}
   const directions=layer.querySelectorAll('.pursuit g')
   function action(){
     directions.forEach((g,i)=>{
@@ -589,6 +591,7 @@ export function createBattle(data,battles,choose){
         else{
           const {battleTerrain}=await import('./battleTerrain.js')
           terrain=await battleTerrain(relief,get('.field img'),()=>{if(terrain&&!frame)refresh()},data,battles.find(b=>b.id===data.id),play3D)
+          setRelief()
           // A tap on the figures of a unit opens its report, after the tap has closed the one before.
           relief.querySelector('canvas').addEventListener('click',e=>{
             if(!tapped)return
@@ -683,7 +686,14 @@ export function createBattle(data,battles,choose){
   plus.onclick=()=>terrain.zoom(1.4)
   minus.onclick=()=>terrain.zoom(1/1.4)
   reset.onclick=()=>{terrain.reset();if(sea)get('#seaLook').value='follow'}
-  if(!sea)for(const id of ['#battleGain','#battleContours','#battleLand'])get(id).onchange=()=>terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').checked)
+  // The historical map comes first; who prefers the landscape gets it in the next battle too.
+  const kept='battle-ground'
+  function setRelief(){terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').value==='land')}
+  if(!sea){
+    try{if(localStorage.getItem(kept)==='land')get('#battleLand').value='land'}catch{}
+    for(const id of ['#battleGain','#battleContours'])get(id).onchange=setRelief
+    get('#battleLand').onchange=()=>{setRelief();try{localStorage.setItem(kept,get('#battleLand').value)}catch{}}
+  }
   // The guns are heard while the battle plays, in step with the shots that leave each battery on the map.
   const fought=battles.find(b=>b.id===data.id).year,sound=battleSound({year:fought,sea:!!sea}),loud=get('#battleSound')
   function hear(){frame&&gunSound.on?sound.start(!!sea&&!relief.hidden):sound.stop()}

@@ -41,13 +41,13 @@ export function airAt(rows,t){
 const buff='#cdbf9f',grey='#7d7f80',dull='#5b5a4c'
 // What an army wears, as far as small figures show it. The coat has the colour of the army on the map.
 const wear={
-  shako:{foot:'shako',arms:'musket',legs:'#ddd7c7'},british:{foot:'shako',arms:'musket',legs:'#8d8f90'},prussian:{foot:'shako',arms:'musket',legs:'#6f7275'},
-  guard:{foot:'bearskin',arms:'musket',legs:'#ddd7c7'},bicorne:{foot:'bicorne',arms:'musket',legs:'#ddd7c7'},crest:{foot:'crest',arms:'musket',legs:'#ddd7c7'},
+  shako:{foot:'shako',arms:'musket',legs:'#ddd7c7',trim:'#b8352c',epaulettes:true},british:{trim:'#e8e0c8',epaulettes:true,foot:'shako',arms:'musket',legs:'#8d8f90'},prussian:{trim:'#b8352c',foot:'shako',arms:'musket',legs:'#6f7275'},
+  guard:{epaulettes:true,trim:'#b8352c',foot:'bearskin',arms:'musket',legs:'#ddd7c7'},bicorne:{foot:'bicorne',arms:'musket',legs:'#ddd7c7'},crest:{foot:'crest',arms:'musket',legs:'#ddd7c7'},
   mamluk:{foot:'turban',arms:'musket',legs:'#d8cdb4',belts:null,pack:null},
   union:{foot:'kepi',arms:'musket',legs:'#8fa3b8',belts:'#2b2622',pack:'#33302c'},rebel:{foot:'slouch',arms:'musket',legs:'#9a917c',belts:null,pack:'#b3a88e'},
   french70:{foot:'kepi',arms:'musket',legs:'#a8382e',pack:'#8a6a45'},german70:{foot:'pickel',arms:'musket',legs:'#3a3c42',pack:'#8a6a45'},
   thirty:{foot:'broad',arms:'musket',legs:buff,belts:'#7a5c3a',pack:null,pikes:true,horse:'broad'},
-  gi:{foot:'helmet',arms:'short',legs:'#77765a',belts:null,pack:'#7f7b5a',skirt:false},german44:{foot:'stahlhelm',arms:'short',legs:grey,belts:null,pack:dull,skirt:false}
+  gi:{coat:['#5f6a3c','#566138','#6a7244'],trim:'#6b6a48',foot:'helmet',arms:'short',legs:'#77765a',belts:null,pack:'#7f7b5a',skirt:false},german44:{coat:['#4d5a58','#46525a','#55605a'],trim:'#2f3834',foot:'stahlhelm',arms:'short',legs:grey,belts:null,pack:dull,skirt:false}
 }
 const dressed=(...names)=>names.map(n=>wear[n])
 const plain=[[0,.35,.5,0]]
