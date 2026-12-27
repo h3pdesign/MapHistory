@@ -3567,7 +3567,7 @@
 1947-03-27 | @paid
 1965 | Museum ship at Fall River | Museumsschiff in Fall River
 
-= alabama d1
+= alabama-1942 d1
 1940-02-01 | @laid Norfolk Navy Yard | how-Alabama_BB60
 1942-02-16 | @launch
 1942-08-16 | @commission
