@@ -132,7 +132,7 @@ final class FieldScene {
         clear=[UInt8](repeating:0,count:Self.clearing*clearRows)
         let boats=battle.troops.contains { $0.type=="Ships" }
         var kinds:Set<String>=boats ? ["boat"]:[]
-        for unit in battle.troops {kinds.insert(unit.type=="Cavalry" ? "horse\(unit.army)":unit.type=="Armour" ? "tank":unit.type=="Ships" ? "ship":"foot\(unit.army)")}
+        for unit in battle.troops {kinds.insert(unit.type=="Cavalry" ? "horse\(unit.army)":unit.type=="Armour" ? "tank":unit.type=="Ships" ? "ship":unit.type=="Archers" ? "bow\(unit.army)":"foot\(unit.army)")}
         self.kinds=kinds.sorted();self.boats=boats
         units=battle.troops.enumerated().map { i,u in
             let n=u.type=="Ships" ? 2:u.type=="Armour" || u.type=="Artillery" ? 5:u.type=="Cavalry" ? 16:36
@@ -157,7 +157,7 @@ final class FieldScene {
         for (key,levels) in made.figures.sorted(by:{ $0.key<$1.key }) {number[key]=bins.count;bins.append(Bin(levels:levels,afloat:key=="ship" || key=="boat"))}
         for i in units.indices {
             let a=units[i].army
-            units[i].foot=number["foot\(a)"] ?? -1;units[i].flag=number["flag\(a)"] ?? units[i].foot;units[i].pike=number["pike\(a)"] ?? units[i].foot
+            units[i].foot=number[units[i].type=="Archers" ? "bow\(a)":"foot\(a)"] ?? -1;units[i].flag=number["flag\(a)"] ?? units[i].foot;units[i].pike=number["pike\(a)"] ?? units[i].foot
             units[i].own=number[units[i].type=="Armour" ? "tank":"ship"] ?? -1;units[i].boat=number["boat"] ?? -1
             units[i].horses=(0..<3).map { number["horse\(a)\($0)"] ?? -1 }
         }
@@ -254,9 +254,9 @@ final class FieldScene {
             let yaw=fresh ? want:turned(v.yaw ?? want,want,1-exp(-dt*2.6)),soft=fresh ? 1:1-exp(-dt*3)
             v.yaw=yaw;v.place=here;v.out=true
             v.pace+=((s.moving && playing ? 1:0)-v.pace)*soft
-            let ship=v.type=="Ships",horse=v.type=="Cavalry",tank=v.type=="Armour",crew=v.type=="Artillery",foot=v.type=="Infantry" || v.type=="Airborne"
+            let ship=v.type=="Ships",horse=v.type=="Cavalry",tank=v.type=="Armour",crew=v.type=="Artillery",bows=v.type=="Archers",foot=v.type=="Infantry" || v.type=="Airborne" || bows
             let afloat=boats && !ship && wet(here.x,here.z),pikes=plan.pikes.indices.contains(v.army) && plan.pikes[v.army]
-            let shape=ship || afloat ? "boats":tank ? "tanks":horse ? (s.moving && !s.fight ? "trot":"horse"):crew ? "crew":s.square ? "square":plan.modern ? "open":pikes ? "block":s.moving && !s.fight ? "column":"line"
+            let shape=ship || afloat ? "boats":tank ? "tanks":horse ? (s.moving && !s.fight ? "trot":"horse"):crew ? "crew":s.square ? "square":plan.modern || bows ? "open":pikes || plan.old ? "block":s.moving && !s.fight ? "column":"line"
             let n=afloat ? 4:v.n
             guard let places=ranks[shape+String(n)],places.count>=n else {continue}
             let scale=crew ? gun/3.1:ship ? man*0.95:afloat ? man*0.8:man
@@ -268,7 +268,7 @@ final class FieldScene {
             let level = !step.plain && close>17 && far<reachOut*1.7 ? 0:close>9 && !step.plain ? 1:2,c=cos(yaw),q=sin(yaw)
             v.front.removeAll(keepingCapacity:true)
             let coats=plan.coats.indices.contains(v.army) ? plan.coats[v.army]:[],army=plan.colours[v.army]
-            let flagged=plan.modern || shape=="square" ? -1:shape=="line" ? 17:shape=="column" ? 3:shape=="block" ? n/2:-1
+            let flagged=plan.modern || bows || shape=="square" || !(plan.flags.indices.contains(v.army) && plan.flags[v.army]) ? -1:shape=="line" ? 17:shape=="column" ? 3:shape=="block" ? n/2:-1
             for k in 0..<n {
                 var p=v.at[k]
                 let to=places[k],hurry=hypot(to.x-p.x,to.y-p.y),go=fresh || v.shape.isEmpty ? 1:1-exp(-dt*(1.5+Double(k*7%5)*0.25))
@@ -358,7 +358,7 @@ final class FieldScene {
                         let q=man*3.4*(1+some())
                         puff(.dust,SIMD3(m.x+cos(yaw)*q,ground(m.x,m.y)+man*0.2,m.y+sin(yaw)*q),SIMD3(0,man*0.8,0),to,2+some()*2,man*0.2,man*1.1)
                     }
-                }else if units[i].salvo<0 {
+                }else if units[i].salvo<0,!plan.old {
                     // A volley runs along the front, and its smoke hangs before the line.
                     units[i].salvo=2.6+some()*2.6
                     for (k,m) in v.front.enumerated() {
@@ -381,7 +381,7 @@ final class FieldScene {
             if some()<dt*3.2 {puff(.dark,at+SIMD3((some()-0.5)*r*1.6,r*0.5,(some()-0.5)*r*1.6),SIMD3(Double(wind.x)*2,r*0.9,Double(wind.y)*2),to-some()*dt,11+some()*9,r*0.45,r*(2+some()*1.6))}
         }
         // Powder smoke lies over a place where men have fought for long.
-        if !modern {
+        if !modern,!plan.old {
             for c in battle.clashes where t>=c.from && t<c.to && some()<dt*1.6 {
                 let at=spot(CGPoint(x:c.x+(some()-0.5)*34,y:c.y+(some()-0.5)*34))
                 puff(.smoke,at+SIMD3(0,man*0.5,0),SIMD3((some()-0.5)*3,0.4,(some()-0.5)*3),to-some()*dt,14+some()*10,man*0.6,man*(2.2+some()*1.6))

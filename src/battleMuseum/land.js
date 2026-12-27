@@ -110,11 +110,11 @@ export async function landTable(data,{text,first}){
   function shape(kind,a){
     const key=kind+a
     if(shapes.has(key))return shapes.get(key)
-    const d=dressOf(a),how={...d,coat:d.coat?.[0]||colours[a],foot:d.foot},modern=data.id==='dday'||data.id==='omaha'
-    const form=kind==='horse'?rider(how,colours[a],['#5a3b26','#43301f','#7a6450'][a%3]):kind==='gun'?cannon(colours[a]):kind==='tank'?tank(colours[a],modern&&a===colours.length-1?'#6a6a58':'#5c6338'):kind==='ship'?craft():kind==='boat'?boat(colours[a]):kind==='chute'?parachute():kind==='flag'?foot(how,colours[a],'flag'):kind==='crew'?foot(how,colours[a],'crew'):foot(how,colours[a],kind==='pike'?'pike':d.arms)
+    const d=dressOf(a),how={...d,coat:d.tunic||d.coat?.[0]||colours[a],foot:d.foot,trim:d.tunic?colours[a]:d.trim},bows={...how,...d.bow,coat:(d.bow||d).tunic},modern=data.id==='dday'||data.id==='omaha'
+    const form=kind==='horse'?rider(how,colours[a],['#5a3b26','#43301f','#7a6450'][a%3]):kind==='gun'?cannon(colours[a]):kind==='tank'?tank(colours[a],modern&&a===colours.length-1?'#6a6a58':'#5c6338'):kind==='ship'?craft():kind==='boat'?boat(colours[a]):kind==='chute'?parachute():kind==='bow'?foot(bows,colours[a],'bow'):kind==='flag'?foot(how,colours[a],'flag'):kind==='crew'?foot(how,colours[a],'crew'):foot(how,colours[a],kind==='pike'?'pike':d.arms)
     shapes.set(key,keep(form));return form
   }
-  const files={Infantry:[5,3],Airborne:[5,2],Cavalry:[3,2],Artillery:[2,1],Armour:[3,1],Ships:[1,1]}
+  const files={Infantry:[5,3],Archers:[6,2],Airborne:[5,2],Cavalry:[3,2],Artillery:[2,1],Armour:[3,1],Ships:[1,1]}
   let set=null
   function fill(i){
     set?.removeFromParent();set?.traverse(o=>o.isInstancedMesh&&o.dispose())
@@ -124,7 +124,7 @@ export async function landTable(data,{text,first}){
     // Which way they look: to the fight, on their way, or to the nearest enemy
     for(const o of all){
       const {u,p}=o,next=at(u,Math.min(last(u),t+.02))||p,dx=next[0]-p[0],dy=next[1]-p[1],fight=clashes.find(([a,b,,,name])=>t>=a&&t<b&&t>=(joins[u[2]]??0)&&sectors[name]?.includes(u[2]))
-      const shot=u[1]==='Artillery'&&barrages.filter(b=>b[2]===u).sort((a,b)=>Math.abs(a[0]-t)-Math.abs(b[0]-t))[0]
+      const shot=(u[1]==='Artillery'||u[1]==='Archers')&&barrages.filter(b=>b[2]===u).sort((a,b)=>Math.abs(a[0]-t)-Math.abs(b[0]-t))[0]
       let goal=shot?shot[3]:fight&&Math.hypot(fight[2]-p[0],fight[3]-p[1])>12?[fight[2],fight[3]]:Math.hypot(dx,dy)>.04?[p[0]+dx,p[1]+dy]:null
       if(!Array.isArray(goal)||goal.length!==2||typeof goal[0]!=='number'){let near=1e9;for(const q of all)if(q.u[0]!==u[0]){const f=Math.hypot(q.p[0]-p[0],q.p[1]-p[1]);if(f<near){near=f;goal=q.p}}}
       o.turn=goal&&typeof goal[0]==='number'?-Math.atan2(goal[1]-p[1],goal[0]-p[0]):0
@@ -138,12 +138,12 @@ export async function landTable(data,{text,first}){
       // Those still on the water sit in their boats.
       if(type!=='Artillery'&&covered(...plan2(x,Z),2)>128&&look.works){for(const w of [-.28,0,.28]){const p=place((w?-.12:.1),w);p[1]=Math.max(p[1],0)+.01;put('boat',a,[...p,turn,.27])}continue}
       for(let j=0;j<m;j++)for(let f=0;f<n;f++){
-        const flag=!horse&&(type==='Infantry'||type==='Airborne')&&j===1&&f===n>>1,kind=horse?'horse':type==='Artillery'?'gun':type==='Armour'?'tank':flag?'flag':d.pikes&&j&&f%2?'pike':'man'
+        const flag=!horse&&(type==='Infantry'||type==='Airborne')&&j===1&&f===n>>1,kind=horse?'horse':type==='Artillery'?'gun':type==='Armour'?'tank':type==='Archers'?'bow':flag?d.flags===false?'man':'flag':d.pikes&&j&&f%2?'pike':'man'
         const p=place(((m-1)/2-j)*rank+(r()-.5)*.02,(f-(n-1)/2)*gap+(r()-.5)*.018)
         put(kind,a,[...p,turn+(r()-.5)*.12,MAN*(kind==='tank'?.36:.96+r()*.08)])
       }
       if(type==='Artillery'){for(const [f,w] of [[-.24,-.1],[-.27,.1],[-.22,.3]])put('crew',a,[...place(f,w),turn,MAN]);put('flag',a,[...place(-.4,0),turn,MAN])}
-      if(horse||type==='Armour')put('flag',a,[...place(-.32,.02),turn,MAN*1.08])
+      if((horse||type==='Armour')&&d.flags!==false)put('flag',a,[...place(-.32,.02),turn,MAN*1.08])
       if(type==='Airborne'&&t<start+3)for(const w of [-.25,.05,.3]){const p=place(-.15+r()*.3,w);p[1]+=.25+r()*.35;put('chute',a,[...p,0,MAN])}
     }
     for(const [kind,a,list] of rows.values())many(set,shape(kind,a),tin,list)
@@ -153,8 +153,8 @@ export async function landTable(data,{text,first}){
     many(set,shapes.get('house'),matt,homes.filter(o=>free(o.x,o.z,-.1)).map(o=>[o.x,ground(o.x,o.z)-.015,o.z,o.turn,o.size,look.snow>.4?'#f4f4f2':undefined]))
     // Smoke of the guns, of the fighting and of burning places
     const puffs=[],flames=[],cloud=(x,zz,size,n,tone)=>{for(let q=0;q<n;q++){const X=clamp(x+(r()-.5)*size*1.5,-W/2+.15,W/2-.15),V=clamp(zz+(r()-.5)*size*1.1,-D/2+.15,D/2-.15),b=size*(.75+r()*.6);puffs.push([X,ground(X,V)+b*.3+q*size*.12,V,r()*6,[b,b*.72,b],tone])}}
-    for(const [from,till,unit,target] of barrages)if(t>=from&&t<till){const o=all.find(o=>o.u===unit);if(o&&unit[1]!=='Ships'){cloud(o.x+Math.cos(o.turn)*.42,o.z-Math.sin(o.turn)*.55,.27,3);const [x,zz]=to(target);if(Math.abs(x)<W/2&&Math.abs(zz)<D/2)cloud(x,zz,.16,2)}}
-    for(const [from,till,x,y] of clashes)if(t>=from&&t<till){const [X,Z]=to([x,y]);if(Math.abs(X)<W/2&&Math.abs(Z)<D/2)cloud(X,Z,.22,3)}
+    for(const [from,till,unit,target] of barrages)if(t>=from&&t<till&&unit[1]!=='Archers'){const o=all.find(o=>o.u===unit);if(o&&unit[1]!=='Ships'){cloud(o.x+Math.cos(o.turn)*.42,o.z-Math.sin(o.turn)*.55,.27,3);const [x,zz]=to(target);if(Math.abs(x)<W/2&&Math.abs(zz)<D/2)cloud(x,zz,.16,2)}}
+    for(const [from,till,x,y] of look.old?[]:clashes)if(t>=from&&t<till){const [X,Z]=to([x,y]);if(Math.abs(X)<W/2&&Math.abs(Z)<D/2)cloud(X,Z,.22,3)}
     for(const [from,till,x,y,size=1] of look.fires)if(t>=from&&t<till){const [X,Z]=to([x,y]);if(Math.abs(X)<W/2-.1&&Math.abs(Z)<D/2-.1){flames.push([X,ground(X,Z),Z,0,.22*size]);for(let q=0;q<4;q++)puffs.push([X+q*.09,ground(X,Z)+.25+q*.19,Z-q*.03,q,(.13+q*.05)*size,['#4b4744','#6a6562','#8b8683','#a5a19d'][q]])}}
     many(set,shapes.get('wool'),cotton,puffs);many(set,shapes.get('flame'),fire,flames,false)
   }

@@ -44,6 +44,7 @@ struct MuseumData: Decodable, Sendable {
     let days:[Day]?
     let hours:[Hour]?
     let offices:[Office]?
+    let biology:Biology?
 }
 extension MuseumData.Item {
     @MainActor var page:Destination? {
@@ -52,6 +53,8 @@ extension MuseumData.Item {
         case "rome","shoguns": return .lineage(.init(file:go[0],person:go[1]))
         case "historian": return .historians(.init(person:go[1]))
         case "order": return .orders(.init(order:go[1]))
+        case "animal": return .table(.init(kind:"animal",id:go[1]))
+        case "science": return .science(.init(entry:go[1]))
         case "map": return .maps(go[1]+"/"+(go.count>2 ? go[2]:"0"))
         case "plan":
             guard let at,at.count>1,let wide,let years,years.count>1 else {return nil}
@@ -86,6 +89,8 @@ struct MuseumTV: View {
                 }.padding(.horizontal,90).focusSection()
                 switch wing.id {
                 case "day": MonasteryDay(data:data,tr:tr)
+                case "body": if let own=data.biology {BodyWing(data:own,tr:tr)}
+                case "life": if let own=data.biology {LifeWing(data:own,tr:tr)}
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
                 default: Halls(wing:wing,tr:tr).id(wing.id)
                 }
@@ -100,7 +105,7 @@ struct MuseumTV: View {
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
             open=view ?? read.views.first?.id ?? ""
             data=read
-            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):.start)
+            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="biology" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
         }
     }
 }
@@ -192,9 +197,9 @@ private struct Exhibit: View {
     let row:Int
     let tr:Lang
     var body: some View {
-        let ratio=item.ratio ?? 0.7,figure=item.go[0]=="order"
+        let ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal"
         // Pictures of any shape take about the same area, and no figure is much taller than its neighbours.
-        let high=row==3 ? 0:row==2 ? 170.0:row==1 ? (figure ? 330:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())):min(330,270/ratio.squareRoot()),wide=max(row==3 ? 260:200,min(480,high*ratio+(item.frame==nil ? 0:36)))
+        let high=row==3 ? 0:row==2 ? 170.0:row==1 ? (figure ? 330:animal ? 250:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())):min(330,270/ratio.squareRoot()),wide=max(row==3 ? 260:200,min(480,high*ratio+(item.frame==nil ? 0:36)))
         VStack(spacing:0) {
             if row<3 {
                 if let picture=item.picture {
@@ -204,7 +209,7 @@ private struct Exhibit: View {
                 }
                 if row==1 {
                     // The plinth, or the floor below the feet of a figure
-                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:figure ? 190:150,height:figure ? 14:46)
+                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal ? high*ratio*0.92:figure ? 190:150,height:figure || animal ? 14:46)
                 }
             }
             VStack(spacing:3) {
