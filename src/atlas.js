@@ -42,6 +42,7 @@ import {withPro} from './pro.js'
 import {leaving} from './trail.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
+import {planSure,sureMark,weakest} from './certainty.js'
 
 const journeys={
   endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],
@@ -125,7 +126,7 @@ export function createAtlas(){
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
       </div>
-      <details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details>
+      <div class="mapBase"><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList"><div id="tripExplorer"></div>
@@ -505,6 +506,36 @@ export function createAtlas(){
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
   }
+  // How sure the plan or the borders in view are, see certainty.js. The mark changes only with what it says.
+  let surely='',borderSure,asking
+  function markSure(view,layer){
+    const year=view?.years?.[1],city=view?.city,plan=city&&planSure(ground.certain(city))
+    let mark=null,key=''
+    if(plan){mark=['plan',plan.level,plan.why];key=city.id+plan.why[0]}
+    else if(view&&!city&&view.years){
+      // Its texts follow after the first picture of the map.
+      if(!borderSure){asking??=import('./borderSure.js').then(m=>{borderSure=m.borderSure;draw()}).catch(()=>{asking=null});return}
+      // Of all maps together those count whose lands lie at one of these points of the view.
+      const spots=layer.drawn?[.5,.1,.3,.7,.9].flatMap(y=>[.5,.1,.3,.7,.9].map(x=>view.projection.invert([x*view.w,y*view.h]))).filter(Boolean):[]
+      const inSight=({land,box})=>!box||spots.some(([x,y])=>{const [w,s,e,n]=land||box;return x>=w&&x<=e&&y>=s&&y<=n})
+      const found=(layer.drawn?.().filter(inSight)||[charts[selectedChart]]).map(map=>({map,...borderSure(map.id,Math.min(year,map.span?.[1]??year),!!layer.drawn)})).filter(b=>b.level)
+      if(found.length===1)mark=['borders',found[0].level,found[0].why]
+      else if(found.length){
+        // Maps with the same words stand together.
+        const parts=[]
+        for(const {map,level,why} of found){
+          const name=map.area?.name||map.label,same=parts.find(p=>p.level===level&&String(p.why)===String(why))
+          if(same)same.names.push(name);else parts.push({names:[name],level,why})
+        }
+        mark=['borders',weakest(found.map(b=>b.level)),parts.length===1?parts[0].why:null,parts.length>1&&parts]
+      }
+      key=found.map(b=>b.map.id+b.level+b.why).join()
+    }
+    key+=language
+    if(key===surely)return
+    surely=key
+    get('sure').replaceChildren(...mark?[sureMark(...mark)]:[])
+  }
   // The sources show at first, as OpenStreetMap asks, and fold away after a few seconds or once the map moves.
   const foot=el.querySelector('.mapFoot')
   let folding
@@ -732,6 +763,7 @@ export function createAtlas(){
       if(historical&&layer){outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
     }
     spent-=performance.now()
+    if(!view.moving)markSure(historical&&layer?view:null,layer)
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison||view.noRoutes:!lines.length
