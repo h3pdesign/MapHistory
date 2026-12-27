@@ -9,10 +9,10 @@ const GREENS=['#4a6233','#435b2f','#506939','#3d532c'],bounds=r=>[0,1].flatMap(i
 const lies=([ring,...holes],x,z)=>within(ring,x,z)&&!holes.some(h=>within(h,x,z))
 
 /**
- * A castle from the survey, see surveyed(), or one with a `build` of its own, in its valley. text: the file of towns/; river: height of the water;
+ * A castle from the survey, see surveyed(), or one with a `build` of its own, in its valley. text: the file of towns/; river: height of the water; above: (x, z, y) tells the land's height where the water stands higher, above a fall, else nothing;
  * vines: metres up to which vineyards get their rows; castles: others in sight, [[x, z, radius, height, ink]], as blocks of stone instead of houses; ink: colour of the water; near: metres around a castle with a `build` that it draws itself, `clear` tells what of the rest it needs; more: options of drawTown.
  */
-export function inValley(text,{river,vines=650,castles=[],ink='#546a62',...more},castle){
+export function inValley(text,{river,above,vines=650,castles=[],ink='#546a62',...more},castle){
   const data=townOf(text),others=[]
   data.houses=data.houses.filter(h=>{const [x,z]=h.rings[0][0],c=castles.find(c=>Math.hypot(x-c[0],z-c[1])<c[2]);if(c)others.push([h.rings[0],c]);return !c})
   let waters,forest
@@ -59,5 +59,5 @@ export function inValley(text,{river,vines=650,castles=[],ink='#546a62',...more}
       roofs:[['#4a4d55',SLATE],['#565961',SLATE],['#43464e',SLATE],['#5d5b5c',SLATE],['#7a5146',TILES]],flat:[['#4c4d52',SLATE],['#63666a',SLATE]],...more})
   }
   // The heights from the satellite are too rough for the bed of the river.
-  return {...made,land(x,z,...rest){const y=made.land(x,z,...rest);return y>river-1&&wet(x,z)?river-1:y}}
+  return {...made,land(x,z,...rest){const y=made.land(x,z,...rest);return wet(x,z)?above?.(x,z,y)??Math.min(y,river-1):y}}
 }

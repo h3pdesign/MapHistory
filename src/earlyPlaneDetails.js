@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {airscrew,block,door,gaps,hoop,inline,lamps,lathe,pipe,plate,radiator,seam,sides,star,stay,windscreen} from './earlyPlaneParts.js'
+import {spiritParts} from './spiritParts.js'
 
 // What only one of the early aircraft has: its engine, controls, tanks and fittings. The outlines are in src/earlyPlaneForms.js, the shared parts in
 // src/earlyPlaneParts.js. k holds the tools of src/earlyPlaneModel.js. x counts from the nose, y up, z to starboard, in metres.
@@ -220,18 +221,7 @@ export const earlyPlaneDetails={
     gaps(k,1,[[6.4,9.9,.78]]);gaps(k,0,[[6.4,9.9,.78]],{horns:false});gaps(k,2,[[.3,2.3,.6]],{horns:false});gaps(k,3,[[.3,2.3,.6]]);for(const x of [1.7,3.1,6.4,9])seam(k,0,x,'canvas',.006);skid(k,11.6,-.02,.7);lamps(k,1,9.9)
     for(const x of [5.4,6.2])k.bar([x,.72,0],[x,.82,0],.05,'brass',12);k.bar([1.15,.6,0],[1.15,.95,0],.014,'steel',6);lathe(k,[1.02,1,0],[[0,.001],[.03,.05],[.26,.05],[.28,.001]],'brass',14);both(s=>stay(k,[6.6,.7,s*.5],[11.4,.35,s*.9]))
   },
-  spirit(k){
-    // The Whirlwind J-5C with its rods and short exhausts, spinner and metal airscrew
-    airscrew(k,{x:.24,r:1.33,wood:false,hub:.085,wide:1.15});for(let i=0;i<9;i++){const q=(i+.12)/9*2*Math.PI;pipe(k,[[.86,Math.cos(q)*.45,Math.sin(q)*.45],[.98,Math.cos(q)*.56,Math.sin(q)*.56],[1.1,Math.cos(q)*.59,Math.sin(q)*.59]],.03,'rust',4,9)}
-    // Polished hood in panels, the door with its window, the hatch in the roof, the periscope to port, since there is no pane in front
-    for(const x of [1,1.36,1.7])seam(k,0,x);door(k,{x:3.72,y:-.05,w:.66,h:.98,s:1,step:false});for(const [x,z] of [[3.95,0]])block(k,[x,.745,z],[.42,.012,.4],'glass');block(k,[2.95,.42,-.56],[.07,.2,.13],'dark');block(k,[2.91,.42,-.58],[.01,.13,.09],'glass')
-    // Small windmill for the compass on the back, tube for the speed, aerial and lamp
-    k.bar([4.55,.6,0],[4.55,.86,0],.018,'steel',8);lathe(k,[4.46,.88,0],[[0,.001],[.02,.03],[.14,.03],[.18,.001]],'alloy',12);for(let i=0;i<4;i++){const q=i*Math.PI/2+.3;k.bar([4.45,.88,0],[4.45,.88+Math.cos(q)*.13,Math.sin(q)*.13],.01,'alloy',5)}
-    lamps(k,0,6.8,4.7);gaps(k,0,[[3.55,5.75,.79]]);gaps(k,1,[[.2,1.7,.56]]);k.letters({text:'N-X-211',wing:0,z:4.65,h:1.35,side:1});k.letters({text:'N-X-211',wing:0,z:4.65,h:1.35,side:-1,under:true})
-    // Struts of the wheels with springs under fairings, tail skid, horns and cables
-    both(s=>{k.bar([1.95,-.55,s*1.82],[1.77,-1.25,s*1.36],.075,'cloth',12);for(let i=0;i<5;i++)hoop(k,[1.8+i*.03,-1.12+i*.11,s*(1.42+i*.075)],.08,.011,'steel','y',12);k.bar([1.75,-1.45,s*1.2],[1.75,-1.45,s*1.5],.026,'steel',9);stay(k,[5.6,.25,s*.34],[7.1,.3,s*.4]);k.bar([6.7,.24,s*1.25],[7.1,.02,s*.12],.016,'steel',7);k.bar([2.7,.78,s*1.7],[2.75,-.0,s*1.45],.016,'steel',7);plate(k,[[7.62,.55,s*.03],[7.72,.55,s*.03],[7.64,.62,s*.17]],.01,'steel')})
-    k.bar([7.55,.02,0],[8.02,-.14,0],.02,'steel',8);block(k,[8.06,-.15,0],[.16,.02,.08],'steel');for(const y of [-.42,-.16,.52])both(s=>{for(let i=0;i<6;i++){const a=2+i*.95,b=a+.95,d=i/6*.3;k.bar([a,y+d*.4,s*(k.flank(0,a,y+d*.4)+.002)],[b,y+(d+.05)*.4,s*(k.flank(0,b,y+(d+.05)*.4)+.002)],.005,'canvas',3)}})
-  },
+  spirit:spiritParts,
   bremen(k){
     radiator(k,{x:.3,y:.1,w:.6,h:.72,deep:.07,name:'hood'});airscrew(k,{x:.1,y:.12,r:1.55,wood:false,hub:.09});louvres(k,.62,.12,8,.13,.28);for(const x of [.52,1.2,1.9])seam(k,0,x)
     for(let i=0;i<6;i++)k.bar([.68+i*.18,.44,.4],[.72+i*.18,.44,.52],.028,'rust',7);pipe(k,[[.66,.44,.52],[1.2,.45,.58],[1.8,.43,.64],[2.5,.3,.72]],.048,'rust',6,10)
