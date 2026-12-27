@@ -41,12 +41,13 @@ F j 1224 | Franciscans come to England | Franziskaner kommen nach England | Sept
 = carmel1238 | 1238-1291 | 15,42,6 | 1238–91 Carmelites leave the Holy Land | 1238–91 Karmeliten verlassen das Heilige Land
 F s 1238 | Hermits sail to Cyprus | Einsiedler segeln nach Zypern | 1238 | 1238 | Haifa 34.98,32.83; Limassol 33.04,34.67
 F s 1238 | To Messina and Marseille | Nach Messina und Marseille | c. 1238 | um 1238 | Acre 35.06,32.92; Messina 15.57,38.19; Marseille 5.35,43.29
-F s 1242 | To Aylesford in England | Nach Aylesford in England | 1242 | 1242 | Marseille 5.35,43.29; Dover 1.33,51.12; Aylesford 0.473,51.304
+F j 1242 | To Aylesford in England | Nach Aylesford in England | 1242 | 1242 | Marseille 5.35,43.29; Dover 1.33,51.12; Aylesford 0.473,51.304
 
 = vadstena | 1349-1374 | 14,50,7 | 1349–74 Birgitta in Rome | 1349–74 Birgitta in Rom
 N j 1349 | Birgitta leaves for Rome | Birgitta bricht nach Rom auf | 1349 | 1349 | Vadstena 14.891,58.451; Lund 13.193,55.704; Stralsund 13.09,54.315; Magdeburg 11.63,52.13; Augsburg 10.898,48.371; Milan 9.19,45.464; Rome 12.49,41.89
-N s 1371-1372 | Pilgrimage to Jerusalem | Pilgerfahrt nach Jerusalem | 1371 – 1372 | 1371 – 1372 | Naples 14.25,40.83; Messina 15.57,38.19; Famagusta 33.95,35.12; Jaffa 34.74,32.05; Jerusalem 35.23,31.778
+N s 1371-1372 | Pilgrimage to Jerusalem | Pilgerfahrt nach Jerusalem | 1371 – 1372 | 1371 – 1372 | Naples 14.25,40.83; Messina 15.57,38.19; Famagusta 33.95,35.12; Jaffa 34.74,32.05
 N j 1374 | Her daughter brings her body home | Ihre Tochter bringt den Leichnam heim | 1373 – 1374 | 1373 – 1374 | Rome 12.49,41.89; Vienna 16.373,48.208; Częstochowa 19.12,50.81; Danzig 18.654,54.35; Söderköping 16.32,58.48; Vadstena 14.891,58.451
+N j 1372 | From Jaffa to Jerusalem | Von Jaffa nach Jerusalem | 1372 | 1372 | Jaffa 34.74,32.05; Jerusalem 35.23,31.778
 
 = twelve1524 | 1524 | -98,19.3,50 | 1524 Twelve Franciscans to Mexico | 1524 Zwölf Franziskaner nach Mexiko
 F s | From Spain to New Spain | Von Spanien nach Neuspanien | January – May 1524 | Januar – Mai 1524 | Sanlúcar -6.37,36.78; La Gomera -17.1,28.09; San Juan -66.12,18.47; Santo Domingo -69.88,18.46; Havana -82.36,23.15; San Juan de Ulúa -96.13,19.21

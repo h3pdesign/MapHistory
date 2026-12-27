@@ -105,7 +105,8 @@ Y s 1281 | Southern fleet | Südliche Flotte | 1281 | 1281 | Ningbo 121.9,29.95;
 Y a 1277-1287 | Into Burma | Nach Birma | 1277–1287 | 1277–1287 | Dali 100.16,25.69; Yongchang 99.16,25.11; Tagaung 96,23.5; Pagan 94.86,21.17
 Y a 1284-1285 | Toghon to Thăng Long | Toghon nach Thăng Long | 1285 | 1285 | Yongzhou 108.37,22.82; Lạng Sơn 106.76,21.85; Thăng Long 105.84,21.04
 Y r 1288 | Retreat from Đại Việt | Rückzug aus Đại Việt | 1288 | 1288 | Thăng Long 105.84,21.04; Vạn Kiếp 106.4,21.15; Bạch Đằng 106.75,20.85
-Y s 1292-1293 | Fleet to Java | Flotte nach Java | 1292–1293 | 1292–1293 | Quanzhou 118.65,24.8; Paracels 112,17; Champa 109.8,13; Natuna 108,4.5; Karimata 108.8,-1.5; Tuban 112.06,-6.85; Kediri 112.02,-7.82
+Y s 1292-1293 | Fleet to Java | Flotte nach Java | 1292–1293 | 1292–1293 | Quanzhou 118.65,24.8; Paracels 112,17; Champa 109.8,13; Natuna 108,4.5; Karimata 108.8,-1.5; Tuban 112.06,-6.85
+Y a 1293 | From Tuban to Kediri | Von Tuban nach Kediri | 1293 | 1293 | Tuban 112.06,-6.85; Kediri 112.02,-7.82
 
 = syria | 1281-1303 | 39,35,5 | Ilkhans in Syria 1281–1303 | Ilchane in Syrien 1281–1303
 I a 1281 | Möngke Temür | Möngke Temür | 1281 | 1281 | Kayseri 35.49,38.72; Aleppo 37.16,36.2; Homs 36.72,34.73

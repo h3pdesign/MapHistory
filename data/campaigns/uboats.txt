@@ -72,7 +72,7 @@ W s 1943 | I-29 takes Bose to Sumatra | I-29 bringt Bose nach Sumatra | Apr – 
 U s 1944 | U 852 and the Peleus | U 852 und die Peleus | 18 Jan – 3 May 1944 | 18. Jan. – 3. Mai 1944 | Kiel 10.2,54.5; 11,57.5; 0,61.5; -20,58; -26,20; Peleus -10,-2; 5,-34; 25,-37; 45,-27; 55,-8; Somali coast 51.2,9.4
 
 = weather1943 | 1943 | -30,56,4 | A weather station in Labrador 1943 | Wetterstation in Labrador 1943
-U s 1943 | U 537 to Labrador | U 537 nach Labrador | Sep – Dec 1943 | Sept. – Dez. 1943 | Kiel 10.2,54.5; 11,57.2; Bergen 4.7,60.4; -10,63; -40,57.8; Martin Bay -64.2,60.08; -50,50; -20,46.5; Lorient -3.4,47.6
+U s 1943 | U 537 to Labrador | U 537 nach Labrador | Sep – Dec 1943 | Sept. – Dez. 1943 | Kiel 10.2,54.5; 10.8,57.3; Bergen 4.7,60.4; -10,63; -40,57.8; Martin Bay -64.2,60.08; -50,50; -20,46.5; Lorient -3.4,47.6
 
 = last1945 | 1944-1945 | -30,25,1.8 | Last voyages 1944–1945 | Letzte Fahrten 1944–1945
 W s 1944 | U 505 in tow to Bermuda | U 505 im Schlepp nach Bermuda | 4–19 Jun 1944 | 4.–19. Juni 1944 | Capture -19.2,21.5; -40,27; Bermuda -64.6,32.4

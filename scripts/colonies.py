@@ -25,7 +25,7 @@ from shapely.geometry import Polygon,box,shape
 from shapely.ops import unary_union
 from americas import Americas
 from colonial import africa,build,fields,india,polities
-from sealanes import way
+from sealanes import lead
 
 root=Path(__file__).resolve().parents[1]
 source=Path(sys.argv[1])
@@ -158,9 +158,7 @@ for line in (data/'colonies-posts.txt').read_text().splitlines():
 lanes=[]
 for *head,line in fields((data/'colonies-lanes.txt').read_text(),7):
     stops=[tuple(map(float,p.split(','))) for p in line.split()]
-    course=[stops[0]]
-    for a,b in zip(stops,stops[1:]):course+=[*way(a,b),b]
-    lanes.append('|'.join([*head,' '.join(f'{x:.2f},{y:.2f}' for x,y in course)]))
+    lanes.append('|'.join([*head,' '.join(f'{x:.3f},{y:.3f}' for x,y in lead(stops)[0])]))
 journeys='''F cartier cartier-2 baret laperouse durville
 R bering'''
 buttons=[p for p in powers if p not in 'LA']

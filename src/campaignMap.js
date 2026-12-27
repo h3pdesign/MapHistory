@@ -45,6 +45,8 @@ export function twins(campaigns){
   }
 }
 
+// How far lanes of their own may move ships off their course, in degrees. Farther out they would sail over land.
+const ASIDE=.02
 const VOYAGES=100
 // From how many pixels per degree each route shows while many campaigns share the map. The longest advance
 // of each campaign comes first, then the others, retreats last. A route waits until there is room between
@@ -80,11 +82,11 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short,told,unit=1000})=>{
       data={title,sides,short,told,campaigns:campaigns.map(c=>{
-        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points))
+        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points)),most=Math.max(1,...lane)
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
           const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,told,stops:[file,c.id,n],points:courses[n].points}
-          return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
+          return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],most,colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}
       twins(data.campaigns)
@@ -150,7 +152,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       if(open<=0||!seen(r))continue
       const until=passed(r)
       if(until===null)continue
-      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
+      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*Math.min(width*1.4,r.kind==='s'?ASIDE*size/r.most:Infinity)
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
         const spot=at[2]>0&&[at[0]+aside,at[1]+aside]

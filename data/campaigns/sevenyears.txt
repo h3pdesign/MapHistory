@@ -128,7 +128,7 @@ B a 1759-1761 | Coote to Pondicherry | Coote nach Pondicherry | November 1759–
 B s 1759 | Hopson and Barrington | Hopson und Barrington | January–May 1759 | Januar–Mai 1759 | Barbados -59.63,13.09; -60.90,14.00; Martinique -61.08,14.60; -61.75,15.20; Guadeloupe -61.74,15.99
 B s 1761 | To Dominica | Nach Dominica | June 1761 | Juni 1761 | Guadeloupe -61.74,15.99; Dominica -61.39,15.30
 B s 1762 | Monckton and Rodney to Martinique | Monckton und Rodney nach Martinique | January–February 1762 | Januar–Februar 1762 | Barbados -59.63,13.09; -60.90,14.00; Martinique -61.08,14.60
-B s 1762 | Pocock and Albemarle to Havana | Pocock und Albemarle nach Havanna | March–August 1762 | März–August 1762 | -40.00,24.00; Barbados -59.63,13.09; Martinique -61.08,14.60; -62.60,18.60; -67.00,19.40; -71.50,20.40; -74.60,21.20; -76.20,22.00; -78.40,22.90; -80.50,23.40; Havana -82.36,23.15
+B s 1762 | Pocock and Albemarle to Havana | Pocock und Albemarle nach Havanna | March–August 1762 | März–August 1762 | -40.00,24.00; Barbados -59.63,13.09; Martinique -61.10,14.57; -62.60,18.60; -67.00,19.40; -71.50,20.40; -74.60,21.20; -76.20,22.00; -78.40,22.90; -80.50,23.40; Havana -82.36,23.15
 
 = manila | 1762 | 100,12,4.2 | 1762 Manila | 1762 Manila
 B s | Draper and Cornish from Madras | Draper und Cornish aus Madras | August–October 1762 | August–Oktober 1762 | Madras 80.29,13.08; 86.00,10.20; 94.50,6.40; 98.60,4.60; Malacca 102.24,2.18; 103.90,1.20; 105.80,4.00; 112.50,10.50; 118.60,14.10; Manila 120.96,14.58

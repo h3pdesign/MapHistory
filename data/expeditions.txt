@@ -717,7 +717,7 @@ humboldt-russia|1829|1829|land|Alexander von Humboldt · Christian Gottfried Ehr
 bungaree|1802|1802–1803|sea|Bungaree · Matthew Flinders|Investigator · around Australia|Investigator · um Australien|https://australian.museum/about/history/exhibitions/trailblazers/bungaree/
 151.21 -33.86 Sydney|1802|Bungaree, a Kuringgai man, joins Flinders as a cultural intermediary.|Bungaree, ein Kuringgai, begleitet Flinders als kultureller Vermittler.
 154 -26
-150.5 -23.5 Keppel Bay||The expedition surveys the Queensland coast.|Die Expedition vermisst die Küste Queenslands.
+150.95 -23.4 Keppel Bay||The expedition surveys the Queensland coast.|Die Expedition vermisst die Küste Queenslands.
 146 -15
 142.3 -10.5 Torres Strait~Torresstraße||The ship threads the reefs on the passage west.|Auf dem Westkurs passiert das Schiff zahlreiche Riffe.
 140 -16 Gulf of Carpentaria~Golf von Carpentaria||Bungaree facilitates encounters during the coastal survey.|Bungaree vermittelt bei Begegnungen während der Küstenvermessung.
@@ -1039,7 +1039,7 @@ vespucci|1499|1499–1500|sea|Amerigo Vespucci · Alonso de Ojeda · Juan de la 
 -6.23 36.6 El Puerto de Santa María|1499-05|Ojeda leads the expedition. Accounts differ about when the ships separated.|Ojeda leitet die Fahrt. Wann sich die Schiffe trennten, ist umstritten.
 -17 28
 -40 9
--54 5 Guiana coast~Küste Guayanas|1499|The landfall is uncertain. This reconstruction follows the broad coastal passage.|Der Ort der Landung ist unsicher. Die Rekonstruktion zeigt den ungefähren Küstenverlauf.
+-54 5.95 Guiana coast~Küste Guayanas|1499|The landfall is uncertain. This reconstruction follows the broad coastal passage.|Der Ort der Landung ist unsicher. Die Rekonstruktion zeigt den ungefähren Küstenverlauf.
 -49 0.6 Amazon estuary~Amazonasmündung|1499|Vespucci describes fresh water far offshore. Identification of the rivers remains uncertain.|Vespucci beschreibt Süßwasser weit vor der Küste. Die Zuordnung der Flüsse bleibt unsicher.
 -53 5
 -60 9
@@ -4990,7 +4990,7 @@ karlin|1919|1919–1927|sea|Alma M. Karlin|Eight years around the world with a t
 -158.6 21.1
 180 34
 139.8 34.8
-139.75 35.6 Tokyo~Tokio|1922|She works at the German embassy and loves the country.|Sie arbeitet an der deutschen Botschaft und liebt das Land.
+139.79 35.62 Tokyo~Tokio|1922|She works at the German embassy and loves the country.|Sie arbeitet an der deutschen Botschaft und liebt das Land.
 139.8 34.8
 130.4 30.8
 129.2 34.8
@@ -6593,7 +6593,7 @@ roman-taprobane|45|c. 45|sea|A freedman of Annius Plocamus · Rachias|Blown to S
 35.48 23.91 Berenice~Berenike||Annius Plocamus collects the taxes of the Red Sea. A man he had freed sails around Arabia for him. The port of departure is not recorded.|Annius Plocamus treibt die Steuern am Roten Meer ein. Ein von ihm Freigelassener segelt für ihn um Arabien. Der Abfahrtshafen ist nicht überliefert.
 43.33 12.6
 52 14.5
-58 22.5 Off Arabia~Vor Arabien||A north wind carries the ship past Carmania, today’s southern Iran, and out to sea.|Nordwind treibt das Schiff an Karmanien vorbei, dem heutigen Südiran, und hinaus aufs Meer.
+59.2 20.4 Off Arabia~Vor Arabien||A north wind carries the ship past Carmania, today’s southern Iran, and out to sea.|Nordwind treibt das Schiff an Karmanien vorbei, dem heutigen Südiran, und hinaus aufs Meer.
 79.83 8.53 Hippuros||On the fifteenth day he lands on Taprobane, today’s Sri Lanka. The port is often placed at Kudiramalai.|Am fünfzehnten Tag landet er auf Taprobane, dem heutigen Sri Lanka. Der Hafen wird oft bei Kudiramalai gesucht.
 80.4 8.35 Court of the king~Hof des Königs||In six months he learns the language and tells the king about Rome. The king admires that all denarii weigh the same. Anuradhapura was the capital at that time.|In sechs Monaten lernt er die Sprache und erzählt dem König von Rom. Den König beeindruckt, dass alle Denare gleich viel wiegen. Hauptstadt war damals Anuradhapura.
 79.83 8.53
@@ -7498,7 +7498,7 @@ moskvitin|1639|1639–1641|river|Ivan Moskvitin|The first Russians on the Pacifi
 143.2 59.3 Okhotsk coast~Ochotskische Küste|1640|In two boats they follow the shore north and south.|In zwei Booten folgen sie der Küste nach Norden und Süden.
 139 57
 137 54.2
-139.5 53.9 Toward the mouth of the Amur~Vor der Amurmündung|1640|They hear of bearded people who live there. How far they came is disputed.|Sie hören von bärtigen Menschen, die dort leben. Wie weit sie kamen, ist umstritten.
+139.8 54.25 Toward the mouth of the Amur~Vor der Amurmündung|1640|They hear of bearded people who live there. How far they came is disputed.|Sie hören von bärtigen Menschen, die dort leben. Wie weit sie kamen, ist umstritten.
 138.5 55.6
 143.2 59.42
 139.5 60.2
@@ -7818,7 +7818,7 @@ manjiro|1841|1841–1851|sea|Nakahama Manjirō · William Whitfield|A castaway d
 125 0
 144.7 13.4 Guam|1847-03|He writes to Captain Whitfield about his mother and Japan.|Er schreibt Kapitän Whitfield über seine Mutter und Japan.
 127.8 26 Ryukyu Islands~Ryukyu-Inseln|1847-05|He speaks to islanders but is not allowed to stay.|Er spricht mit Inselbewohnern, darf aber nicht bleiben.
-121 14.4 Manila|1847|The captain has lost his mind. The crew makes Manjirō harpooner.|Der Kapitän hat den Verstand verloren. Die Mannschaft macht Manjirō zum Harpunier.
+120.97 14.59 Manila|1847|The captain has lost his mind. The crew makes Manjirō harpooner.|Der Kapitän hat den Verstand verloren. Die Mannschaft macht Manjirō zum Harpunier.
 119.9 17
 120.5 19.5
 150 25

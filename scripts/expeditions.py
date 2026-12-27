@@ -4,11 +4,15 @@ import re
 import sqlite3
 import tempfile
 import unicodedata
+from multiprocessing import Pool
 from pathlib import Path
 from urllib.parse import quote, urlparse
 
 from curves import rounded
-from sealanes import clear,detour
+from shapely import LineString
+
+from coast import harbour
+from sealanes import clear,detour,mend
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "public/expeditions"
@@ -92,10 +96,17 @@ def course(path,kind,changes,stops):
             index+=1
     visits=iter(sum(result,[]))
     assert all(stop[:2] in visits for stop in stops)
-    return smooth(*around(result,modes))
+    return smooth(*around(result,modes,stops))
 
-def around(path,modes):
-    # Lead voyages around the small islands whose exact coast is known.
+def around(path,modes,stops):
+    # Lead voyages around land, see scripts/sealanes.py. Bends of the line that lie ashore move to the water.
+    index=0
+    marked={tuple(s[:2]) for s in stops}
+    ways=[m['mode'] for m,after in zip(modes,[*modes[1:],dict(start=sum(map(len,path))-1)]) for _ in range(m['start'],after['start'])]
+    for part in path:
+        for n,point in enumerate(part):
+            if 0<index<len(ways) and tuple(point) not in marked and abs(point[0])<180 and {ways[index-1],ways[index]}&{'sea','port'}:part[n]=[round(v,3) for v in harbour(tuple(point))]
+            index+=1
     result,moved,index,extra=[],{},0,0
     starts={m['start']:m['mode'] for m in modes}
     mode=None
@@ -123,6 +134,8 @@ def smooth(path,modes):
         if kinds[i] in ('sea','port'):
             line=[tuple(points[i]),*map(tuple,leg),tuple(points[i+1])]
             legs[i]=[[round(v,3) for v in p] for a,b in zip(line,line[1:]) for p in [a,*(clear(a,b) if abs(a[0]-b[0])<180 else [])]][1:]
+            legs[i]=[list(p) for p in LineString([points[i],*legs[i],points[i+1]]).simplify(.002).coords[1:-1]] if abs(points[i][0]-points[i+1][0])<180 and legs[i] else legs[i]
+            legs[i]=[list(p) for p in mend([points[i],*legs[i],points[i+1]])[1:-1]]
     result,starts,count,index=[],[],0,0
     for part in path:
         result.append([])
@@ -159,9 +172,10 @@ def compile_archive(db):
     # Written by scripts/explorers.py. Points stand on lines of their own.
     about=json.loads((OUT/'explorers.json').read_text())
     index,chunk,files=[],{},[]
-    for meta,stops,path in sorted(records(),key=lambda r:r[0][1]):
+    known=sorted(records(),key=lambda r:r[0][1])
+    with Pool() as pool:courses=pool.starmap(course,[(path,meta[3],changes.get(meta[0],{}),stops) for meta,stops,path in known],2)
+    for (meta,stops,path),geometry in zip(known,courses):
         key,year,years,kind,people,en,de,source=meta
-        geometry=course(path,kind,changes.get(key,{}),stops)
         if key in builtins:
             core[key]=geometry
         db.execute('INSERT INTO expeditions VALUES(?,?,?,?,?,?,?,?,?)',[*meta,json.dumps(geometry)])

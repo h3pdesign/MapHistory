@@ -1,19 +1,28 @@
-"""Leads the sea routes of campaigns.py around land.
+"""Leads ships around land.
 
-way(a,b) gives points to add between two stops, in degrees. Stops whose straight line stays on the water
-get none, and so do ways up a river, where no water connects them on the map. Around Hawaii and Tahiti
-the ways also keep clear of the exact coast, because the land of the globe misses or shifts small islands.
+lead(stops) gives the whole course of a route between its stops, in degrees, detour(a,b) the same for a leg of a voyage. A long
+way is first searched roughly, then coast.py leads it around the fine coast of close views. Around Hawaii and Tahiti the ways
+also keep clear of the exact coast, because the fine coast misses or shifts small islands. What crosses land after all has to be
+corrected in the data: node scripts/ashore.mjs lists it. A river or canal that ships use belongs in data/waterways.txt.
+
+    python3 scripts/sealanes.py
+
+leads the trade lanes in the finished maps around land. Run it after a script that writes one of the files in LANES.
+Needs numpy and shapely.
 """
 import heapq
 import json
 import math
+from functools import cache
 from itertools import accumulate
+from multiprocessing import Pool
 
 import numpy as np
 import shapely
 from shapely.affinity import translate
 
-from curves import ROOT,arcs,land,vector
+from coast import SLACK,curved,dry,firm,harbour,refine,tidy
+from curves import ROOT,angle,arcs,land,vector
 
 world = shapely.get_parts(shapely.unary_union([translate(land,turn) for turn in (-360,0,360)]))
 tree = shapely.STRtree(world)
@@ -128,28 +137,71 @@ def clear(a,b):
         return found if long([a,*found,b])<3*long([a,b])+.2 else []
     return []
 
-def detour(a,b):
-    """The same for a leg of a voyage, which follows the great circle. Only the part beside the islands changes."""
-    line = arcs([vector(a),vector(b)],max(1,min(64,int(math.hypot((b[0]-a[0]+180)%360-180,b[1]-a[1])/.2))))
-    line[:,0] = np.unwrap(line[:,0],period=360)
-    line[:,0] += a[0]-line[0,0]
-    # The end may lie beyond the date line.
-    line = [a,*map(tuple,line[1:-1]),(b[0]+360*round((line[-1,0]-b[0])/360),b[1])]
-    beside = [i for i,(p,q) in enumerate(zip(line,line[1:])) if clear(p,q)]
-    if not beside:return []
-    # Turn off half a degree before the land.
-    first,last = beside[0],beside[-1]+1
-    while first and math.dist(line[first],line[beside[0]])<.5:first -= 1
-    while last<len(line)-1 and math.dist(line[last],line[beside[-1]+1])<.5:last += 1
-    found = clear(line[first],line[last])
-    if first:found = [line[first],*found]
-    if last<len(line)-1:found.append(line[last])
-    return [[round((float(x)+180)%360-180,3),round(float(y),3)] for x,y in found]
+def circles(points):
+    """A line of great circles between the points, cut every two degrees as in pieces() of src/voyage.js."""
+    line = [tuple(points[0])]
+    for a,b in zip(points,points[1:]):
+        if tuple(a)==tuple(b):continue
+        ends = vector(a),vector(b)
+        part = arcs(ends,max(1,math.ceil(math.degrees(angle(*ends))/2)))
+        part[:,0] = np.unwrap(part[:,0],period=360)
+        part[:,0] += 360*round((line[-1][0]-part[0,0])/360)
+        line += [tuple(map(float,p)) for p in part[1:]]
+    return line
 
-def way(a,b):
-    """Around the land of the globe, then around the small islands."""
-    course = [a,*lane(a,b),b]
-    return [p for i,(q,r) in enumerate(zip(course,course[1:])) for p in ([q] if i else [])+clear(q,r)]
+def led(line,stay):
+    """A line of circles() around the land it touches. Only the parts beside land change, and the points in stay remain."""
+    old = set(line)
+    way = refine(line)
+    # The great circle needs no points of its own, except where the way leaves it.
+    kept = [p for i,p in enumerate(way) if i in (0,len(way)-1) or p in stay or p not in old or way[i-1] not in old or way[i+1] not in old]
+    return tidy(kept,stay)
+
+def detour(a,b):
+    """The points to add to a leg of a voyage, which follows the great circle."""
+    ends = harbour(a),harbour(b)
+    line = circles(ends)
+    stay = line[0],line[-1]
+    # Turns in a harbour stay as they are.
+    line = led(line,stay) if dry(line)>SLACK and math.dist(*stay)>.02 else [*stay]
+    line = [p for q,r in zip(line,line[1:]) for p in (q,*clear(q,r))]+line[-1:]
+    if ends[0]==a:line = line[1:]
+    if ends[1]==b:line = line[:-1]
+    found = [[round((x+180)%360-180,3),round(y,3)] for x,y in line]
+    return [p for i,p in enumerate(found) if p not in ([*a],[*b]) and (not i or p!=found[i-1])]
+
+def mend(points):
+    """A leg of a voyage with its bends, led around what the bends touch."""
+    line = circles(points)
+    if dry(line)<=SLACK*2 or math.dist(line[0],line[-1])<.02:return points
+    way = led(line,(line[0],line[-1]))
+    if dry(circles(way))>=dry(line):return points
+    return [points[0],*([round((x+180)%360-180,3),round(y,3)] for x,y in way[1:-1]),points[-1]]
+
+@cache
+def fine(a,b):
+    if a>b:return fine(b,a)[::-1]
+    return tuple(tidy(refine([a,*lane(a,b),b]),(a,b)))
+
+def lead(stops):
+    """The whole course of a ship between its stops, and where each stop is on it. Places inland move to their harbour."""
+    stops = [harbour(tuple(p)) for p in stops]
+    course,at = [stops[0]],[0]
+    for a,b in zip(stops,stops[1:]):
+        if a!=b:
+            leg = fine(a,b)
+            course += [p for q,r in zip(leg,leg[1:]) for p in (*clear(q,r),r)]
+        at.append(len(course)-1)
+    # The bends get their own points, so the stops are looked up again.
+    drawn,spots,n = firm(course),[0],0
+    for i in at[1:]:
+        while drawn[n]!=course[i]:n += 1
+        spots.append(n)
+    return drawn,spots
+
+def leads(routes):
+    """lead() for many routes at once, on all processors."""
+    with Pool() as pool:return dict(zip(routes,pool.imap(lead,routes,4)))
 
 def lane(a,b):
     if a>b:return lane(b,a)[::-1]
@@ -158,16 +210,41 @@ def lane(a,b):
     dry,found = over([a,b]),[]
     if dry>max(.12,.03*long):
         line = search(a,b,max(.05,long/250),max(3,long*.4))
-        # A long way is searched roughly, so the parts that still touch land are searched again.
-        for _ in range(2):
-            again = [line[0]]
-            for p,q in zip(line,line[1:]):
-                part = math.dist(p,q)
-                if part<long*.8 and over([p,q])>.12:again += search(p,q,max(.03,part/250),max(1,part*.4))[1:]
-                else:again.append(q)
-            line = again
+        # A long way is searched roughly. refine() leads it around the fine coast.
         length = lambda points:sum(math.hypot((q[0]-p[0])*math.cos(math.radians((p[1]+q[1])/2)),q[1]-p[1]) for p,q in zip(points,points[1:]))
         if over(line)<dry*.5 and length(line)<4*length([a,b])+1:found = line[1:-1]
         else:print(f'  no way by sea from {a} to {b}')
     known[a,b] = found
     return found
+
+# Where the maps keep their lanes, how to find a sea lane in a row, where its points begin and their unit.
+LANES = [
+    *((name,'lanes',lambda row:row[6],lambda row,line:[*row[:6],line],1000) for name in ('colonies/map','danishcolonies/map','eastindia/map','empire/map','expansion/map')),
+    ('caliphates/map','routes',lambda row:row[4] if row[0]=='s' else None,lambda row,line:[*row[:4],line],1000),
+    *((f'mongols/{name}','routes',lambda row:row[1:] if row[0]>1 else None,lambda row,line:[row[0],*line],unit) for name,unit in (('map',1000),('detail',10000)))]
+
+def mended(points):
+    """A lane whose stops are no longer known apart from its bends. It stays as it is if it keeps off land."""
+    points = [p for i,p in enumerate(points) if not i or p!=points[i-1]]
+    if dry([p for p,_ in curved(points)])<=SLACK:return points
+    line = [harbour(p) for p in points]
+    line = [p for i,p in enumerate(line) if not i or p!=line[i-1]]
+    return firm(tidy(refine(line),set(points)))
+
+def main():
+    for name,key,get,put,unit in LANES:
+        file = ROOT/f'public/{name}.json'
+        data = json.loads(file.read_text())
+        rows = [i for i,row in enumerate(data[key]) if get(row)]
+        lines = [list(zip((v/unit for v in accumulate(get(data[key][i])[::2])),(v/unit for v in accumulate(get(data[key][i])[1::2])))) for i in rows]
+        with Pool() as pool:found = pool.map(mended,lines,1)
+        changed = 0
+        for i,old,new in zip(rows,lines,found):
+            if new==old:continue
+            changed += 1
+            whole = np.round(np.array(new)*unit).astype(int)
+            data[key][i] = put(data[key][i],np.diff(whole,axis=0,prepend=[[0,0]]).ravel().tolist())
+        if changed:file.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
+        print(name,changed,'of',len(rows),'lanes changed')
+
+if __name__=='__main__':main()
