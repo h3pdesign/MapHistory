@@ -209,6 +209,7 @@ const OFFICES={
   bb:['GeoBasis-DE/LGB, dl-de/by-2-0, changed','https://geobasis-bb.de/'],
   be:['Geoportal Berlin, dl-de/zero-2-0','https://gdi.berlin.de/'],
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
+  he:['Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), free of charge and licence, changed','https://gds.hessen.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
   ni:['LGLN 2026, CC BY 4.0, changed','https://ni-lgln-opengeodata.hub.arcgis.com/'],
   // Read by scripts/castle_france.py.

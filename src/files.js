@@ -2,13 +2,32 @@
 // under their usual names (see vite.config.js); while developing, in tests and on Apple TV they are plain.
 /* global __PACKED__,__MEDIA__ */
 export const packable=/\.(json|geojson|dem|sqlite|gpkg)$/
-// The relief pictures and the music take the most space. The website loads them from a second site, as far as they are
+// The folders that take the most space. The website loads their large files from a second site, as far as they are
 // there already (see vite.config.js). In the apps, while developing and in tests every file lies beside the page.
-export const movable=/^(earth|music)\/.+\.(webp|mp3)$/
+// The workflow of h3pdesign/MapHistory-media names the same folders.
+export const movable=/^((earth|music|art|battles|castles|moon|research|expeditions|genealogy)\/.+\.(webp|avif|png|mp3|dem|tif|bin)|plans\/.+\.json)$/
 export const locate=(url,media=typeof __MEDIA__==='undefined'?null:__MEDIA__)=>{
   const file=media&&typeof url==='string'?url.replace(/^\.\//,''):''
   return movable.test(file)&&!media.here.includes(file)?media.site+file:url
 }
+// Pictures made in code find the second site by themselves, and may still be drawn on a canvas that is read or saved.
+// Pictures written as HTML and in SVG need locate(). One without it comes too, but a moment later. A canvas that is read
+// or saved also needs crossorigin="anonymous" on such a picture.
+export function locatePictures(Picture,page,media){
+  for(const [name,find] of [['src',url=>locate(url,media)],['srcset',list=>typeof list==='string'?list.split(', ').map(part=>{const [url,...size]=part.split(' ');return [locate(url,media),...size].join(' ')}).join(', '):list]]){
+    const own=Object.getOwnPropertyDescriptor(Picture.prototype,name)
+    Object.defineProperty(Picture.prototype,name,{...own,set(value){
+      const found=find(value)
+      if(found!==value)this.crossOrigin='anonymous'
+      own.set.call(this,found)
+    }})
+  }
+  page.addEventListener('error',({target})=>{
+    const name=target instanceof Picture?'src':target?.tagName==='image'?'href':null,url=name&&target.getAttribute(name)
+    if(url&&locate(url,media)!==url)target.setAttribute(name,locate(url,media))
+  },true)
+}
+if(typeof __MEDIA__!=='undefined'&&__MEDIA__&&typeof HTMLImageElement!=='undefined')locatePictures(HTMLImageElement,document,__MEDIA__)
 const open=bytes=>new Response(new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
 
 // Unpacks in a worker. On the page itself each step would wait behind the drawing, and the globe would open later.

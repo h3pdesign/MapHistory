@@ -1862,6 +1862,26 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         sleep(2)
         XCTAssertTrue(app.buttons["turnAirship"].hasFocus)
+        // The covering turns clear and shows the frame, and the propellers run with the sound of the engines.
+        let look=app.buttons["lookInside"]
+        focus(look,.left,in:app)
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:look)
+        waitForExpectations(timeout:30)
+        sleep(1)
+        XCTAssertTrue(look.hasFocus)
+        snapshot("Below the covering of the airship")
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == '0'"),evaluatedWith:look)
+        waitForExpectations(timeout:30)
+        let engine=app.buttons["runMotor"]
+        focus(engine,.left,in:app)
+        remote.press(.select)
+        sleep(3)
+        XCTAssertEqual(engine.value as? String,"1")
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(engine.value as? String,"0")
     }
     func testRaidsMap() {
         let app=launch("history",["-region","ĉ"])

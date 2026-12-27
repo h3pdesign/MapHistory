@@ -24,9 +24,12 @@ import math
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pyarrow.parquet as parquet
@@ -98,15 +101,15 @@ class Distant(io.RawIOBase):
         return len(block)
 
 
-def packed(url, wanted):
-    """Files of an archive on a server whose name holds one of the wanted words."""
-    note = cache / (re.sub(r'\W', '_', url)[-90:] + '.names')
+def packed(url, wanted, mark=''):
+    """Files of an archive on a server whose name holds one of the wanted words. mark: tells apart what was asked of one archive."""
+    note = cache / (re.sub(r'\W', '_', url)[-90:] + mark + '.names')
     if not note.exists():
         cache.mkdir(exist_ok=True, parents=True)
         # Mecklenburg sends only whole archives.
         source = fetch(url, re.sub(r'.*file=', '', url)) if 'file=' in url else io.BufferedReader(Distant(url), 1 << 22)
         with zipfile.ZipFile(source) as archive:
-            names = [n for n in archive.namelist() if n.endswith(('.gml', '.xml', '.tif', '.xyz')) and not n.endswith('.aux.xml') and any(w in n for w in wanted)]
+            names = [n for n in archive.namelist() if n.endswith(('.gml', '.xml', '.tif', '.xyz', '.jpg')) and not n.endswith('.aux.xml') and any(w in n for w in wanted)]
             for name in names:
                 file = cache / name.rsplit('/', 1)[-1]
                 if not file.exists():
@@ -148,6 +151,16 @@ def gridded(raw, zone):
     if not file.exists():
         with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=data.width, height=data.height, count=1, dtype='float32', crs=zone, transform=data.transform) as out:
             out.write(data.read(1), 1)
+    return file
+
+
+def seated(raw, zone):
+    """A picture of 1 km whose place stands only in its name, as in dop20rgbi_32_528_5693_1_he.jpg."""
+    file = raw.with_suffix('.tif')
+    if not file.exists():
+        e, n = (int(v) for v in raw.stem.split('_')[2:4])
+        with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=data.width, height=data.height, count=3, dtype='uint8', crs=zone, transform=from_origin(e * 1000, n * 1000 + 1000, 1000 / data.width, 1000 / data.height)) as out:
+            out.write(data.read([1, 2, 3]))
     return file
 
 
@@ -195,6 +208,22 @@ def rhine(kind, start, x, y, reach, size=1):
     return [f'/vsicurl/{RHINE}{folder}{name}' if name.endswith('.jp2') else fetch(RHINE + folder + name) for folder, name in found if name]
 
 
+# Hesse packs each kind of data by municipality: its name there, and about where its castle lies, in kilometres. Add a line for a new one; the names stand at
+# https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path=3D-Daten and further down its links.
+HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637)}
+
+
+def hesse(kind, end, x, y, reach):
+    """Tiles of 1 km out of the archive of the nearest municipality in HESSE; its address holds the day in Germany."""
+    place = min(HESSE, key=lambda p: math.hypot(HESSE[p][0] - x / 1000, HESSE[p][1] - y / 1000))
+    assert math.hypot(HESSE[place][0] - x / 1000, HESSE[place][1] - y / 1000) < 12, 'add the municipality to HESSE'
+    day = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y%m%d')
+    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip')
+    # Names begin in many ways, but an archive holds one kind of file; houses lie in a single one.
+    pick = [f'_32_{e}_{n}_' for e, n in each(x, y, reach, 1)] if reach else ['.gml']
+    return [seated(f, 25832) if f.suffix == '.jpg' else f for f in packed(url, pick, f'_{x:.0f}_{y:.0f}_{reach}')]
+
+
 def swiss(collection, ending, x, y, reach):
     """The newest tiles of swisstopo, 1 km wide, read in parts."""
     found = []
@@ -229,6 +258,10 @@ OFFICES = {
            lambda x, y: [f for e, n in each(x, y, 270, 2) for f in packed(f'{SAXONY}JCcXyifaNdLDnxZ/dgm1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
            lambda x, y: [f for e, n in each(x, y, 255, 2) for f in packed(f'{SAXONY}S6wwnFwX7882sZm/dom1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
            lambda x, y: [pictured('https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest' + MAP.format('sn_dop_020', 25833), 'dop_sn', x, y, 25833)]),
+    'he': (25832, lambda x, y, r: hesse('3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2', '-LoD2', x, y, 0),
+           lambda x, y: hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
+           lambda x, y: hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
+           lambda x, y: hesse('Luftbildinformationen/Digitale Orthophotos DOP20', ' - DOP20', x, y, 255)),
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
@@ -254,12 +287,20 @@ def tiles(x, y, reach, size):
     return {(int((x + a) // (size * 1000)) * size, int((y + b) // (size * 1000)) * size) for a in (-reach, reach) for b in (-reach, reach)}
 
 
+def members(file):
+    """The buildings of a file one after the other, so that a whole city fits into memory."""
+    for _, one in etree.iterparse(str(file), tag='{*}cityObjectMember', huge_tree=True):
+        yield one
+        one.clear()
+        while one.getprevious() is not None:
+            del one.getparent()[0]
+
+
 def buildings(files, x, y, reach):
     """Closed bodies near a place: [(kind, [rings of (east, north, height)])]."""
     out = []
     for file in files:
-        tree = etree.parse(str(file), etree.XMLParser(huge_tree=True))
-        for body in tree.getroot().iter('{*}Building', '{*}BuildingPart'):
+        for body in (b for one in members(file) for b in one.iter('{*}Building', '{*}BuildingPart')):
             faces = []
             for number, kind in enumerate(('RoofSurface', 'WallSurface', 'GroundSurface', 'ClosureSurface')):
                 for surface in body.iter('{*}' + kind):

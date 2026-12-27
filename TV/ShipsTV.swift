@@ -202,6 +202,7 @@ private struct ShipPage: View {
                 Button {stand.fire()} label: {Label(tr("Fire","Feuern"),systemImage:"flame").opacity(stand.loading ? 0.45:1)}
                     .buttonStyle(.tv).accessibilityValue(stand.loading ? "1":"0").accessibilityIdentifier("fireGuns")
             }
+            if ready {LookInside(stand:stand,tr:tr)}
             Button {full=true} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
                 .buttonStyle(.tv(.prominent)).focused($turning).accessibilityIdentifier("turnShip")
         }.focusSection()

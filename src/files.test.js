@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process'
 import {cp,mkdtemp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
-import {locate,unpacked} from './files.js'
+import {locate,locatePictures,unpacked} from './files.js'
 import {dropUnused,missing,packFolder} from '../vite.config.js'
 import {movables} from '../scripts/movables.mjs'
 
@@ -52,8 +52,11 @@ test('the second website is put together without packages and without the rest o
   for(const file of ['package.json','scripts/media-site.mjs','scripts/movables.mjs','src/files.js'])await cp(new URL('../'+file,import.meta.url),join(folder,file))
   await mkdir(join(folder,'public/earth'),{recursive:true})
   await writeFile(join(folder,'public/earth/a.webp'),'a')
+  await mkdir(join(folder,'public/plans'))
+  await writeFile(join(folder,'public/plans/b.json'),'{"b":1}')
   execFileSync(process.execPath,['scripts/media-site.mjs','site'],{cwd:folder})
-  assert.deepEqual((await readdir(join(folder,'site'),{recursive:true})).sort(),['earth','earth/a.webp','index.html','index.json'])
+  assert.deepEqual((await readdir(join(folder,'site'),{recursive:true})).sort(),['earth','earth/a.webp','index.html','index.json','plans','plans/b.json'])
+  assert.deepEqual(await (await unpacked(new Response(await readFile(join(folder,'site/plans/b.json'))))).json(),{b:1})
 })
 test('large files come from the second website once it holds the same version',async t=>{
   const folder=await mkdtemp(join(tmpdir(),'media-'))
@@ -70,4 +73,25 @@ test('large files come from the second website once it holds the same version',a
   assert.equal(locate('./earth/a.webp',media),'https://two.example/earth/a.webp')
   for(const url of ['./music/b.mp3','./earth/index.json','./plans/d.webp'])assert.equal(locate(url,media),url)
   assert.equal(locate('./earth/a.webp'),'./earth/a.webp')
+})
+test('pictures find the second website by themselves, open for canvases',()=>{
+  const listeners=[],page={addEventListener:(name,listener)=>listeners.push(listener)}
+  class Picture{
+    get src(){return this.a}
+    set src(value){this.a=value}
+    get srcset(){return this.b}
+    set srcset(value){this.b=value}
+    getAttribute(){return this.written??this.a}
+    setAttribute(name,value){this[name]=value}
+  }
+  locatePictures(Picture,page,{site:'https://two.example/',here:['art/new.webp']})
+  const made=Object.assign(new Picture(),{src:'./art/a.webp'}),near=Object.assign(new Picture(),{src:'./art/new.webp'}),set=Object.assign(new Picture(),{srcset:'./art/a-s.webp 300w, ./art/new.webp 600w'})
+  assert.deepEqual([made.src,made.crossOrigin],['https://two.example/art/a.webp','anonymous'])
+  assert.deepEqual([near.src,near.crossOrigin],['./art/new.webp',undefined])
+  assert.equal(set.srcset,'https://two.example/art/a-s.webp 300w, ./art/new.webp 600w')
+  // One that was written as HTML with its plain address.
+  const written=Object.assign(new Picture(),{written:'./battles/a.webp'})
+  listeners[0]({target:written})
+  assert.equal(written.src,'https://two.example/battles/a.webp')
+  listeners[0]({target:{}})
 })
