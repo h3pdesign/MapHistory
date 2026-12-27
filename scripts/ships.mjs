@@ -49,7 +49,7 @@ for(const line of [...lines('data/ships.txt'),...navies('ships'),...liners]){
   else e[field]=cells(rest)
 }
 const types=new Map(lines('data/ship-types.txt').flatMap(l=>{const [kinds,...rest]=cells(l);return kinds.split(' ').map(k=>[k,rest])}))
-const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
+const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes| mines|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
 // Exact types and guns, see the first lines of data/ship-guns.txt
 const gunSource=new Map,usual=[],exact=new Map,glossary=[],arms=[]
 for(const line of [...lines('data/ship-guns.txt'),...navies('guns')]){
@@ -186,12 +186,14 @@ for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries([['year',h.year],['name',h.name[0].replace(/,.*| \(.*/,'')],...h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2))])}
   add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,b:stateOf(h),p:pictureOf(model)},{...facts(h),type:h.type||['Ocean liner','Ozeandampfer'],between:h.measure==='bp',model})
 }
+// A ship of a 3D battle stands in the register as a finer class where a line of data/navies/<navy>-classes.txt says so: > class ships
+const finer=new Map(fs.readdirSync(new URL('../data/navies',import.meta.url)).filter(f=>f.endsWith('-classes.txt')).flatMap(f=>lines('data/navies/'+f)).filter(l=>l[0]==='>').flatMap(l=>{const [form,...ids]=l.slice(2).split(' ');return ids.map(id=>[id,form])}))
 for(const s of ships){
-  const e=hand.find(h=>h.key==='battle:'+s.id),f=known.get(s.id),type=types.get(s.form)||words[s.word],model=e?.model?{model:'fine',kind:e.model[0]}:{model:'battle',...s.model}
+  const better=finer.get(s.id),e=hand.find(h=>h.key==='battle:'+s.id),f=known.get(s.id),type=types.get(s.form)||words[s.word],model=e?.model?{model:'fine',kind:e.model[0]}:{model:'battle',...s.model,...better&&{kind:better}}
   if(e)e.done=true
   if(!type)fail(`No type for ${s.form} (${s.word})`)
   const named=sailType(s,type),same=named[0]===type[0],own=usual.find(u=>!s.steel&&s.power===u.guns&&u.lands.includes(s.country)&&u.kinds.includes(s.kind)&&s.year>=u.from&&s.year<=u.to)
-  const size=f?.[2]?f[2].split('x').map(Number):s.steel?steelSize(s.form):null
+  const size=f?.[2]?f[2].split('x').map(Number):s.steel?steelSize(better||s.form)||fail('No class '+better):null
   // The model takes the ship's own length and beam, and as many ports on the lowest gun deck as she had guns there.
   const measure=measured.get(s.id),exactly=typeOf(s.id,s.form),deck=/(\d+)x\S+ (lower|main)$/.exec(arms[exactly.arms??own?.arms]?.w[0]||'')
   if(measure)Object.assign(model,{own:[...measure.size,deck&&!s.men?Math.round(deck[1]/2):0]})
@@ -221,7 +223,7 @@ const history={},classes=[]
   const sources=new Map,yards=new Map,lost=new Map(lines('data/kriegsmarine-uboats-lost.txt').map(l=>{const [name,...rest]=cells(l);return [name,rest]}))
   const say=(date,de)=>{const [y,m,d]=date.split('-');return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'long',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y}
   const both=text=>{const [en,de=en]=text.split(' / ');return [en,de]}
-  const twice=[]
+  const twice=[],elder=new Set(hand.filter(h=>h.key.startsWith('steel:')).map(h=>slug(h.key.slice(6)))) // their pages keep their addresses
   for(const [navy,file] of [['navy','data/kriegsmarine.txt'],...fs.readdirSync(new URL('../data/navies',import.meta.url)).filter(f=>f.endsWith('-classes.txt')).sort().map(f=>[f.slice(0,-12),'data/navies/'+f])]){
   const own=navy==='navy',words=own?ends:{...ends}
   let group,country=own&&'germany',flag=own&&'german1938'
@@ -230,6 +232,7 @@ const history={},classes=[]
     const [mark,rest]=[line[0],line.slice(2)],c=cells(rest)
     if(mark==='@'){const [key,url,...title]=line.slice(1).split(' ');sources.set(key,[title.join(' '),url]);books.set(navy+'-'+key,sources.get(key));continue}
     if(mark==='%'){yards.set(c[0],c.slice(1));continue}
+    if(mark==='>')continue // see `finer`
     if(mark==='!'){[country,flag]=rest.split(' ');continue}
     if(mark==='+'){words[c[0]]=c.slice(1);continue}
     if(mark==='='){const [kind,form,en,de,size,crew,book]=c;group={kind,form,type:[en,de],size:size?size.split(' x ').map(Number):null,crew:crew&&both(crew),book};if(!steelSize(form)||!sources.has(book))fail('Check the class '+line);if(!country||!flag)fail('No line with ! before '+line);continue}
@@ -239,7 +242,7 @@ const history={},classes=[]
     const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const id=used.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
+    const id=used.has(slug(name))||!own&&elder.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
     const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,navy+'-'+book])},see=[sources.get(group.book)],steps=[]
     if(launched)row(launched,common.launch,own&&/^U \d/.test(name)?'np':group.book)
     if(commissioned)row(commissioned,common.commission,own&&/^U \d/.test(name)?'np':group.book)

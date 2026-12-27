@@ -4,11 +4,12 @@
 import {TAU,rate,clamp,mix,dice,low,high,band,pipe,noise,add,each,level,knock,tone,wash as water} from './soundTools.js'
 import {hullLoops,introOf} from './otherSounds.js'
 import {cryOf,railLoops} from './trains/sound.js'
+import {carVoice} from './carSound.js'
 import {rasps,rollingLoops,tankVoice,turbine} from './tankSound.js'
 
 /** Engines with cylinders at a speed: exhaust, valves or diesel knock, blower and propeller. rpm is that of the crankshaft. load: 0 idling to 1. */
 function cylinders(e,rpm,load,name,m={}){
-  const {prop,tank}=m,air=m.at==='air'||prop,fires=[]
+  const {prop,tank,car}=m,air=m.at==='air'||prop,fires=[]
   const roll=dice(name+e.id+rpm),own=dice(name+e.id),cycle=(e.two?60:120)/rpm,rounds=Math.max(3,Math.round((e.big&&rpm<200?4:2.6)/cycle)),n=Math.round(rounds*cycle*rate),d=new Float32Array(n),clicks=new Float32Array(n)
   const count=e.cylinders,size=e.litres/count,open=e.out==='stub'?1:e.out==='open'?.7:e.out==='pipe'?.4:.15
   // Large cylinders give a deep, long beat, small ones a short high one.
@@ -17,7 +18,7 @@ function cylinders(e,rpm,load,name,m={}){
   const uneven=mix(e.diesel?.16:.3,.09,load),valves=e.sleeve?.012:e.air?.11:.05
   for(let r=0;r<rounds;r++)for(const c of parts){
     const t=((r+c.at)*cycle+(roll()-.5)*cycle*.012*(2-load)+cycle)%(rounds*cycle),loud=c.loud*(1+(roll()-.5)*2*uneven)
-    if(tank||air)fires.push([t,loud,parts.indexOf(c)])
+    if(tank||air||car)fires.push([t,loud,parts.indexOf(c)])
     knock(d,t,c.hz,fade,loud,{soft,hiss:(.22+.5*open)*(.5+load*.5),roll})
     if(open===1&&roll()<.06)knock(d,t,c.hz*2.1,fade*.5,loud*.8,{hiss:1,roll})
     if(e.diesel){const k=e.big?.6:1;knock(clicks,t,(e.big?620:1350)*(c.tick/1700),.0016/k,.34*loud*(1.2-.4*load),{hiss:.5,roll});knock(clicks,t,(e.big?1500:2900)*(c.tick/1700),.0009/k,.2*loud,{hiss:.4,roll})}
@@ -28,6 +29,7 @@ function cylinders(e,rpm,load,name,m={}){
   level(d,.2);add(d,clicks,.2*(1.15-.35*load)*(e.big?.8:1))
   const turn=rpm/60
   if(tank){high(d,38);return tankVoice(d,fires,e,m,load,name)}
+  if(car){high(d,38);return carVoice(d,fires,e,load,name)}
   if(e.blower)tone(d,turn*(e.two?26:77),e.blower*load*.6,[1,.3])
   if(air)level(rasps(d,fires,e,m,load,name))
   high(d,38)
