@@ -295,13 +295,51 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);
           float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
           k=mix(.96,.66+.36*tuft+.3*leaf,near_);
+        }else if(kind==40){
+          // A procession in relief on blue: riders, chariots and people on foot, one after another.
+          float luck=chance(float2(cell.x,5.)),near_=clamp(1.6-2.*wide.x,0.,1.);
+          float2 g=float2(c.x*1.5+(luck-.5)*.2,c.y*1.06),b=float2(c.x-.02,c.y-.4);
+          float man=person(float2(g.x*1.25,g.y)),steed=max(max(step(length(b*float2(1.,2.1)),.33),step(abs(abs(b.x)-.24)+.12*b.y,.055)*step(c.y,.42)),step(length(float2((b.x-.32)*1.2-(b.y-.18)*.5,b.y-.2)*float2(2.2,1.)),.2)),up_=person(float2((c.x+.04)*2.1,(c.y-.42)*1.75));
+          float shape_=luck<.55?max(steed,up_):man;
+          float3 ground=paint.b>paint.r?paint*.8:mix(paint,float3(.12,.2,.36),.75);
+          paint=mix(mix(ground,float3(.7,.63,.52),.5),mix(ground,float3(.74,.67,.55)*(.82+.2*chance(floor(g*9.)+cell)),shape_*up),near_);
+        }else if(kind==41){
+          // Bare limestone: grey and yellow spots, cracks, thin layers.
+          float w=max(wide.x,wide.y),big=grain(p*.13),mid=grain(p*.6+3.),small=grain(p*2.7);
+          float2 g=float2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)+.7*float2(grain(p*.5),grain(p*.5+5.)),s=float2(g.x*.16+.37*floor(g.y*.33),g.y*.33),cut=abs(fract(s)-.5);
+          float gap=max(ramp(.485,.498,cut.x),ramp(.47,.495,cut.y))*step(.35,chance(floor(s+.5)));
+          paint=mix(paint,paint*float3(1.1,1.,.86),ramp(.45,.8,big));
+          k=.84+.2*mid+.1*(chance(floor(s))-.5)+clamp(1.4-.9*w,0.,1.)*(.24*(small-.5)-.22*gap);
+        }else if(kind>=42&&kind<=44){
+          // Greek houses, p.y in metres above the floor: a base of stone, plaster on clay bricks. 42: few openings, high up. 43: towards the yard. 44: none.
+          float upper=step(2.9,p.y);cell.y=upper*3.+1.;
+          float luck=chance(cell),near_=clamp(1.5-3.*max(wide.x,wide.y*.5),0.,1.),x_=c.x*2.5;
+          float y_=p.y-upper*2.85,rough=grain(float2(p.x*2.5+cell.x*3.,p.y)*1.3);
+          float2 s=float2(p.x*3.4+.5*step(.5,fract(p.y*1.25)),p.y*2.5);
+          float3 stone=float3(.42,.37,.28)*(.75+.5*chance(floor(s)))*(1.-.4*max(step(.93,fract(s.x)),step(.88,fract(s.y))));
+          float3 brick=float3(.4,.27,.16)*(1.-.35*max(step(.95,fract(p.x*5.5+.5*step(.5,fract(p.y*4.)))),step(.86,fract(p.y*8.))));
+          float3 wall_=paint*(.9+.16*rough);
+          wall_=mix(wall_,brick,step(.86,rough)*step(p.y,2.6)*.7);
+          wall_=mix(wall_,stone,step(p.y,.55+.12*rough));
+          float w_=0.,lo=0.,hi=0.;
+          if(kind==42){if(upper>.5){if(luck>.38){w_=.3;lo=1.35;hi=2.05;}}else if(luck>.8){w_=.2;lo=1.95;hi=2.35;}}
+          else if(kind==43){if(upper>.5){if(luck>.3){w_=.42;lo=.85;hi=2.;}}else if(luck>.45){w_=.5;hi=2.05;}else if(luck>.12){w_=.36;lo=1.;hi=1.95;}}
+          if(w_>0.){
+            float2 g=float2(x_,y_)+lean*.2;
+            float hole=step(abs(x_),w_)*step(lo,y_)*step(y_,hi),rim=step(abs(x_),w_+.12)*step(lo-.1,y_)*step(y_,hi+.14);
+            float3 wood=luck<.6?float3(.17,.085,.045):luck<.85?float3(.13,.13,.08):float3(.27,.09,.05);
+            wall_=mix(wall_,wood*1.5,rim);
+            float back_=step(abs(g.x),w_)*step(lo,g.y)*step(g.y,hi),shut=step(.55,fract(luck*17.))*(1.-.35*step(.9,fract(x_*5.)));
+            wall_=mix(wall_,mix(paint*.3,shut>.1?wood*shut:float3(.045,.035,.028),back_),hole);
+          }
+          paint=mix(paint*(kind==43?.86:.93),wall_,near_);
         }
         // Rain, dust and moss: streaks down the walls, spots and lichen on the roofs. No two buildings wear alike.
         if(kind!=17&&kind!=24){
           float spots=grain(float2(dot(site.xz,float2(.31,.23)),site.y*.3+dot(site.xz,float2(-.11,.17))));
           if(kind==3||kind==27){
             float moss=ramp(.55,.95,grain(site.xz*.45)*.6+grain(site.xz*1.9)*.5);
-            paint=mix(paint*(.8+.36*spots),paint.b>paint.r?float3(.16,.18,.13):float3(.17,.14,.085),moss*.5);
+            paint=mix(paint*(.8+.36*spots),paint.b>paint.r?float3(.16,.18,.13):float3(.17,.14,.085),moss*(paint.b>.42?.12:.5));
           }else{
             float streak=grain(site.xz*2.3)*(.35+.65*grain(float2(site.y*.22,dot(site.xz,float2(.13,.19)))));
             paint*=mix(float3(1.),float3(.7,.66,.6),.6*streak*clamp(1.5-.35*length(fwidth(site)),0.,1.))*(.93+.2*spots);
