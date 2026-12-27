@@ -9,34 +9,36 @@ const airship=id=>({picture:`./zeppelins/ships/${id}.webp`,link:'#zeppelins?ship
 // Ships lie on the stand of the register, which knows their measures from public/ships/details.json.
 const boat=(id,picture)=>({picture:`./ships/models/${picture}.webp`,link:ship(id),ship:id})
 const own=id=>({picture:`./inventions/models/${id}.webp`,own:id,build:async()=>(await import('./inventions/index.js')).buildInvention(id)})
+// A machine that can be used, see src/inventions/use.js
+const used=id=>({...own(id),used:true})
 
 export const exhibits={
   // Made for this museum, see src/inventions
-  '1450 Gutenberg’s printing workshop':own('press'),
-  '1764 Spinning jenny':own('jenny'),
-  '1800 Volta describes the electric battery':own('pile'),
-  '1844 Morse telegraph line':own('morse'),
-  '1868 Sholes typewriter':own('typewriter'),
+  '1450 Gutenberg’s printing workshop':used('press'),
+  '1764 Spinning jenny':used('jenny'),
+  '1800 Volta describes the electric battery':used('pile'),
+  '1844 Morse telegraph line':used('morse'),
+  '1868 Sholes typewriter':used('typewriter'),
   "1876 Bell's telephone":own('telephone'),
-  '1877 Phonograph':own('phonograph'),
-  "1879 Edison's light bulb":own('bulb'),
+  '1877 Phonograph':used('phonograph'),
+  "1879 Edison's light bulb":used('bulb'),
   '1590 Compound microscope':own('microscope'),
   '1608 Telescope patent application in the Netherlands':own('telescope'),
   '1745 Leyden jar':own('jar'),
   '1783 Montgolfier balloon flights':own('balloon'),
-  "1804 Jacquard's punched-card loom":own('jacquard'),
+  "1804 Jacquard's punched-card loom":used('jacquard'),
   '1839 Daguerreotype announced':own('camera'),
-  '1885 Rover safety bicycle':own('bicycle'),
-  '1887 Gramophone and disc record':own('gramophone'),
+  '1885 Rover safety bicycle':used('bicycle'),
+  '1887 Gramophone and disc record':used('gramophone'),
   '1918 Enigma cipher machine':own('enigma'),
-  '60 Hero’s steam sphere':own('sphere'),
-  '1757 Marine sextant':own('sextant'),
+  '60 Hero’s steam sphere':used('sphere'),
+  '1757 Marine sextant':used('sextant'),
   "1761 Harrison's marine chronometer tested":own('chronometer'),
-  '1794 Cotton gin':own('gin'),
-  '1870 Ariel high bicycle':own('highwheel'),
-  '1895 Röntgen discovers X-rays':own('xray'),
-  "1895 Marconi's wireless telegraphy":own('marconi'),
-  "1926 Baird's television":own('baird'),
+  '1794 Cotton gin':used('gin'),
+  '1870 Ariel high bicycle':used('highwheel'),
+  '1895 Röntgen discovers X-rays':used('xray'),
+  "1895 Marconi's wireless telegraphy":used('marconi'),
+  "1926 Baird's television":used('baird'),
   // Computers
   '1592 Cheng Dawei teaches the abacus':own('abacus'),
   "1642 Pascal's calculating machine":own('pascaline'),

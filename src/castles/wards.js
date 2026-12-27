@@ -2,6 +2,10 @@ import {caps} from './caps.js'
 import {face} from './facade.js'
 import {ASHLAR,PLAIN,PLASTER,rect,RUBBLE,SLATE} from './kit.js'
 
+/** How far a place lies from the line a-b, and from the edge of a ring. */
+export const gap=(x,z,[a,b],[c,d])=>{const l=(c-a)**2+(d-b)**2||1,t=Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l));return Math.hypot(x-a-t*(c-a),z-b-t*(d-b))}
+export const edge=(ring,x,z)=>Math.min(...ring.map((q,i)=>gap(x,z,q,ring[(i+1)%ring.length])))
+
 /** What hill castles with walls on slopes share. kit: the kit of kit.js; m: its mason of facade.js; then the colours. */
 export function wards(k,ground,m,{wall,tile,roof,metal,body}){
   const {block,loose}=m,{cap}=caps(k,m)

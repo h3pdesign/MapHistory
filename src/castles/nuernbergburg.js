@@ -1,54 +1,15 @@
 import {pave,surveyed} from './survey.js'
-import {drum,face,mason,side} from './facade.js'
-import {arc,ASHLAR,BRICK,CLOTH,frame,GLASS,grow,IRON,LEAVES,PLAIN,PLASTER,RUBBLE,TILES,WOOD} from './kit.js'
+import {drum,face,side} from './facade.js'
+import {carpenter,F,leaves,spot} from './timber.js'
+import {arc,ASHLAR,BRICK,frame,GLASS,grow,LEAVES,PLAIN,PLASTER,RUBBLE,TILES,WOOD} from './kit.js'
 
 // Walls and roofs from the survey. Windows, half-timbering, galleries, dormers and the round tower are set by hand after photographs.
-// F(a, b): the wall from a to b, left to right as somebody sees it who stands before it.
-const SAND='#b58f78',DARKER='#97806f',BRICKS='#c2a08c',CREAM='#ecdcbb',BLACK='#6d6459',TIMBER='#70383a',OLD='#43352c',RED='#a8474a',WHITE='#f1ebdf',TILE='#8e6657',REDDER='#b27a66',COPPER='#7fae9e',FRAME='#c7a993',BAR='#e9e3d6'
-const F=(a,b)=>face(a,b),spot=(f,u,o,y)=>{const [x,z]=f.at(u,o);return [x,y,z]},story=(name,text)=>({item:{name,text}})
-/** A patch of climbing leaves flat on a wall. */
-const leaves=(k,f,u,y,i)=>k.polygon(Array.from({length:7},(_,j)=>{const a=j*.8976+i,r=.55+((i*3+j*5)%7)*.07;return spot(f,u+Math.cos(a)*r,.05+(i%5)*.03,y+Math.sin(a)*r)}))
-const kit=k=>{
-  const m=mason(k,{stone:SAND,trim:FRAME,roof:TILE}),{block,loose,rows}=m
-  /** A window with a stone frame and bars, and with red and white shutters where shut. */
-  const pane=(f,u,y,w=1,h=1.4,{shut,kind='rect',bars=[2,3],ink=FRAME,back='pane',deep=.32,frame:rim=.14,n=1,gap=.16}={})=>{
-    if(shut)for(const s of [-1,1]){const c=u+s*(n*w/2+(n-1)*gap/2+w*.34+.1),q=w*.3;loose(RED,PLAIN,()=>block(f,c-q,c+q,y,y+h,.09,.0));loose(WHITE,PLAIN,()=>block(f,c-q,c+q,y+h*.34,y+h*.66,.11,.05))}
-    return m.lights(f,u,y,{n,w,h,gap,kind,deep,back,over:false,sill:!!rim,ink,frame:rim&&kind==='rect'?[ink,rim]:undefined,bars:back==='pane'&&bars?[...bars,'#3f4448']:undefined})
-  }
-  /** Round-headed windows with a frame that follows the arch. */
-  const round=(f,u,y,w,h,o)=>{loose(FRAME,PLAIN,()=>m.arch(f,u,y,y+h-w/2,w/2,.16,.06,8));return pane(f,u,y,w,h,{kind:'round',bars:[2,4],...o})}
-  const slit=(f,u,y,h=1,w=.3)=>[[f.at(u),y,'rect',w,h,.5,'dark']]
-  /** Half-timbering: sill, rail and plate, posts at the places given, and struts between them: 1 rising, -1 falling, 2 a cross. */
-  const beams=(f,a,b,y0,y1,posts,{rails=[.5],struts={},ink=TIMBER,w=.2,o=.05}={})=>loose(ink,PLAIN,()=>{
-    for(const y of [y0,y1-w])block(f,a,b,y,y+w,o+.02,-.03);for(const t of rails)block(f,a,b,y0+(y1-y0)*t-w*.4,y0+(y1-y0)*t+w*.4,o,-.03)
-    posts.forEach((p,i)=>{block(f,Math.max(a,p-w/2),Math.min(b,p+w/2),y0,y1,o,-.03);const q=posts[i+1],s=struts[i];if(s&&q){if(s>0)k.beam(spot(f,p+.1,o*.6,y0+.1),spot(f,q-.1,o*.6,y1-.1),w*.8,.08);if(s!==1)k.beam(spot(f,p+.1,o*.6,y1-.1),spot(f,q-.1,o*.6,y0+.1),w*.8,.08)}})
-  })
-  /** The timbers of a gable: a triangle from a to b at y0 with its point at top. */
-  const gable=(f,a,b,y0,top,{levels=2,ink=TIMBER}={})=>loose(ink,PLAIN,()=>{
-    const c=(a+b)/2,r=(b-a)/2,rise=top-y0;for(const s of [-1,1])k.beam(spot(f,c+s*r,.05,y0),spot(f,c,.05,top),.24,.1);block(f,a,b,y0-.1,y0+.12,.08)
-    for(let i=1;i<=levels;i++){const t=i/(levels+1),q=r*(1-t);block(f,c-q,c+q,y0+rise*t-.09,y0+rise*t+.09,.07)}
-    for(const d of [-.6,-.25,.25,.6]){const h=rise*(1-Math.abs(d));block(f,c+d*r-.09,c+d*r+.09,y0,y0+h-.1,.06)}
-  })
-  /** Dormers under a roof that is drawn down over them, in rows up the slope: f runs along the eaves at the height low, the ridge lies high and back metres behind. */
-  const sheds=(f,low,high,back,list,{w=1.1,h=.75,ink=TILE,wall=OLD}={})=>{
-    const s=(high-low)/back
-    for(const [u,y] of list){
-      const i=(y-low)/s,d=h/(s-.28),q=w/2,p=(a,o,v)=>spot(f,u+a,-i-o,v);if(y+s*d>high)continue
-      loose(wall,PLAIN,()=>k.quad(p(-q,0,y),p(q,0,y),p(q,0,y+h),p(-q,0,y+h)));loose('#363e45',GLASS,()=>k.quad(p(-q*.72,-.02,y+.12),p(q*.72,-.02,y+.12),p(q*.72,-.02,y+h-.1),p(-q*.72,-.02,y+h-.1)))
-      loose(ink,TILES,()=>{const a=q+.12,b=q+d*.42,e=y+h-.02;k.quad(p(-a,-.16,e),p(a,-.16,e),p(b,d,y+s*d+.05),p(-b,d,y+s*d+.05));k.polygon([p(-a,-.16,e),p(-b,d,y+s*d+.05),p(-q,0,y)]);k.polygon([p(a,-.16,e),p(q,0,y),p(b,d,y+s*d+.05)])})
-    }
-  }
-  /** A breastwork of boards, red and white. */
-  const boards=(f,a,b,y0,y1,o=.1,step=.32)=>{loose(RED,PLAIN,()=>{block(f,a,b,y0,y1,o,o-.1);block(f,a,b,y1,y1+.1,o+.06,o-.14)});loose(WHITE,PLAIN,()=>{for(let u=a+step/2;u<b-.05;u+=step)block(f,u,Math.min(b,u+step*.3),y0+.06,y1-.04,o+.02,o)})}
-  const flowers=(f,a,b,y,o=.25)=>{for(let u=a+.15,i=0;u<b;u+=.3,i++){const [x,z]=f.at(u,o);loose(i%3?'#c23a55':'#4d6e35',LEAVES,()=>k.cone(x,z,.2,.12,y,y+.28,5))}}
-  const flag=(x,y,z,h,inks,turn=60)=>{loose('#5d5a54',IRON,()=>k.cone(x,z,.09,.05,y,y+h,6));const f=frame(x,z,turn);inks.forEach((ink,i)=>loose(ink,CLOTH,()=>k.plate(f,[[.05,y+h-.5-i*.75],[2.6,y+h-1.1-i*.75],[2.6,y+h-1.85-i*.75],[.05,y+h-1.25-i*.75]],[],.03)))}
-  const cope=(f,a,b,ya,yb,o=.12,ink=FRAME)=>loose(ink,PLAIN,()=>k.beam(spot(f,a,-.15,ya),spot(f,b,-.15,yb),.5+o,.24))
-  return {...m,pane,round,slit,beams,gable,sheds,boards,flowers,flag,cope}
-}
+const SAND='#b58f78',DARKER='#97806f',BRICKS='#c2a08c',CREAM='#ecdcbb',BLACK='#6d6459',TIMBER='#70383a',OLD='#43352c',RED='#a8474a',WHITE='#f1ebdf',TILE='#8e6657',REDDER='#b27a66',COPPER='#7fae9e',FRAME='#c7a993'
+const story=(name,text)=>({item:{name,text}})
 
 // ---------------------------------------------------------------------- Windows and doors in the measured walls
 function openings(k,ground){
-  const {block,loose,arch,rows,pane,round,slit,beams,gable,flowers}=kit(k),list=[],put=(...o)=>o.forEach(q=>list.push(...q)),door=(f,u,y,w,h,kind='round',back='door',deep=.5)=>{loose(FRAME,PLAIN,()=>arch(f,u,y,y+h-w/2,w/2,.3,.08,10));return [[f.at(u),y,kind,w,h,deep,back]]}
+  const {block,loose,arch,rows,pane,round,slit,beams,gable,flowers,door}=carpenter(k),list=[],put=(...o)=>o.forEach(q=>list.push(...q))
   // The Palas above the town: from the corner tower to the gable.
   {
     const a=F([-47.8,-14.3],[-41.5,-8.7]),b=F([-38.7,-6.3],[-24.6,6.1]),c=F([-22.8,7.2],[-10.6,15.5]),d=F([-20.6,8.7],[-.6,17.8])
@@ -165,7 +126,7 @@ function tracery(k,f,block,arch){for(const s of [-1,1]){block(f,3.5+s*.72-.12,3.
 
 // ---------------------------------------------------------------------- What stands before the walls and on the roofs
 function more(k,ground,p,data){
-  const m=kit(k),{block,loose,arch,beams,gable,sheds,boards,flowers,flag,cope,pane}=m,wall=(ring,y0,y1,openings=[],ink=SAND,kind=ASHLAR,o)=>k.using({ink,kind},()=>k.solid(ring,y0,y1,{openings,...o})),tiles=(draw,ink=TILE)=>k.using({ink,kind:TILES},draw)
+  const m=carpenter(k),{block,loose,arch,beams,gable,sheds,boards,flowers,flag,cope,pane}=m,wall=(ring,y0,y1,openings=[],ink=SAND,kind=ASHLAR,o)=>k.using({ink,kind},()=>k.solid(ring,y0,y1,{openings,...o})),tiles=(draw,ink=TILE)=>k.using({ink,kind:TILES},draw)
   k.using(story(['Sinwell Tower','Sinwellturm'],['The round keep of the emperors from the 12th century. Sinwell means round. The top was widened in the 1560s.','Der runde Bergfried der Kaiser aus dem 12. Jahrhundert. Sinwell bedeutet rund. In den 1560er Jahren wurde er oben verbreitert.']),()=>{
     const [x,z]=[72.3,11],n=16,turn=i=>(i+.5)*22.5,ring=(r,l=48)=>arc(x,z,r,0,360,l)
     // Living rock under the tower.

@@ -1,3 +1,5 @@
+import {num,say} from '../labs/bench.js'
+import {steady,wake} from './sound.js'
 import {brass,dark,drum,iron,oak,place,steel,upright} from './tools.js'
 export const motion=['Spin the disc','Scheibe drehen'],look=[-34,14,1]
 const card=['#2b2a28','paint'],skin=['#d8a27c','skin'],Y=.9
@@ -29,4 +31,37 @@ export function draw(k){
   k.at([-.12,.09,0],[],()=>{upright(k,[[0,.08],[.02,.08],[.03,.016],[1.2,.014],[1.2,0]],brass,[0,0,0],18);k.turned([[-.05,.08],[-.05,.095],[.05,.095],[.05,.08]],brass,{centre:[0,1.33,0],n:36});k.ball([0,1.33,0],[.03,.085,.085],['#cfe5ea','lens'],{n:26})})
   k.at([.86,.09,0],[],()=>{k.pad([0,.6,0],[.3,.03,.42],oak,[],.008);for(const x of [-.11,.11])for(const z of [-.17,.17])k.bar([x,.6,z],[x*1.1,0,z*1.1],.02,oak,.022,4);k.pad([0,.78,0],[.26,.32,.36],dark,[],.012);k.box([0,1.3,0],[.2,.24,.2],dark);k.box([0,1.05,0],[.06,.28,.06],dark);k.turned([[-.38,.045],[-.38,.055],[-.1,.07],[-.1,0]],card,{centre:[0,1.3,0],n:28});for(let i=0;i<3;i++){k.turned(drum(.13,.15,.035),['#17181a','enamel'],{centre:[0,.8,-.11+i*.11],n:22});k.box([.153,.815,-.11+i*.11],[.004,.03,.006],['#efe9da','enamel'])}})
   for(const z of [-.09,.09])k.tube([[.96,.8,z*1.6],[1.0,.5,z*2],[.98,.12,z*3],[.7,.1,z*4]],.007,['#3f6b4e','cloth'],{n:6,steps:6})
+}
+/** The picture as a watcher saw it, drawn line by line by the holes. The eye puts them together only when the disc is fast enough. */
+export function use(b,m){
+  const LINES=30,ROWS=70,source=Object.assign(document.createElement('canvas'),{width:LINES*4,height:ROWS*4}),p=source.getContext('2d',{willReadFrequently:true}),small=Object.assign(document.createElement('canvas'),{width:LINES,height:ROWS}),q=small.getContext('2d',{willReadFrequently:true}),glow=new Float32Array(LINES),hum=steady({tone:46,f:260,q:.8})
+  let speed=2,now=0,phase=0,what='doll',letters='TV',time=0,light=[]
+  const picture=()=>{
+    const w=source.width,h=source.height;p.setTransform(1,0,0,1,0,0);p.fillStyle='#120804';p.fillRect(0,0,w,h);p.fillStyle='#fff'
+    if(what==='doll'){
+      p.translate(w/2+Math.sin(time*1.3)*7,h*.5+Math.sin(time*2.1)*4);p.fillStyle='#5a5a5a';p.fillRect(-52,96,104,60);p.fillStyle='#e4e4e4';p.beginPath();p.ellipse(0,6,45,66,0,0,7);p.fill();p.fillStyle='#2a2a2a';p.beginPath();p.ellipse(0,-42,48,34,0,Math.PI,7);p.fill();p.fillRect(-48,-44,96,10)
+      for(const s of [-1,1]){p.fillStyle='#2a2a2a';p.fillRect(s*19-11,-23,22,6);p.beginPath();p.arc(s*19,-5,7,0,7);p.fill();p.fillStyle='#9a9a9a';p.fillRect(s*17-1.5,40,3,30)}
+      p.fillStyle='#b5b5b5';p.beginPath();p.ellipse(0,16,8,13,0,0,7);p.fill();p.fillStyle='#3a3a3a';p.fillRect(-15,41,30,5+5*Math.max(0,Math.sin(time*6)))
+    }else{p.textAlign='center';p.textBaseline='middle';let size=170;do p.font=`800 ${size}px Arial,sans-serif`;while(p.measureText(letters).width>w*.92&&(size-=6)>20);p.fillText(letters,w/2,h/2)}
+    q.imageSmoothingEnabled=true;q.drawImage(source,0,0,LINES,ROWS);light=q.getImageData(0,0,LINES,ROWS).data
+  }
+  const view=m.inset(say('What the receiver shows','Was der Empfänger zeigt'),(c,z)=>{
+    const h=z*.92,w=h*3/7,x0=(z-w)/2,y0=z*.04
+    c.fillStyle='#070302';c.fillRect(0,0,z,z)
+    for(let i=0;i<LINES;i++){if(glow[i]<.02)continue;for(let y=0;y<ROWS;y++){const v=light[(y*LINES+i)*4]/255*glow[i];c.fillStyle=`rgb(${255*Math.min(1,v*1.1)} ${128*v} ${52*v})`;c.fillRect(x0+i*w/LINES,y0+y*h/ROWS,w/LINES-.8,h/ROWS+.6)}}
+  },{round:false})
+  const rate=b.reading(say('Pictures a second','Bilder je Sekunde')),tell=v=>b.tell(v<.2?say('The disc stands still, and only one spot of light would reach the cell.','Die Scheibe steht still, und nur ein Lichtpunkt käme zur Zelle.'):v<4?say('You see the holes at work: each draws one line, one beside the other.','Du siehst den Löchern bei der Arbeit zu: Jedes zeichnet eine Linie, eine neben der anderen.'):v<9?say('The lines begin to join, but the picture flickers badly.','Die Linien fügen sich zusammen, aber das Bild flimmert stark.'):say('Fast enough for the eye: thirty lines become a face. It still flickers, as it did for Baird’s guests.','Schnell genug für das Auge: Dreißig Linien werden zu einem Gesicht. Es flimmert noch immer, wie bei Bairds Gästen.'))
+  b.choice(say('Before the lens','Vor der Linse'),[['doll',say('The doll','Die Puppe')],['letters',say('Letters','Buchstaben')]],what,id=>{what=id;field.parentElement.hidden=id!=='letters'})
+  b.slider(say('Turns of the disc a second','Umdrehungen der Scheibe je Sekunde'),{min:0,max:12.5,step:.5,value:speed,show:v=>num(v,1)},v=>{speed=v;wake();tell(v)})
+  const field=m.field(say('Up to three letters','Bis zu drei Buchstaben'),{value:letters,max:3},v=>{letters=v.toUpperCase()});field.parentElement.hidden=true
+  b.onEnd(()=>hum.stop());tell(speed)
+  return past=>{
+    time+=past;now+=(speed-now)*Math.min(1,past*1.6);if(!speed&&now<.02)now=0
+    picture()
+    const from=Math.floor(phase*LINES);phase+=past*now;const to=Math.floor(phase*LINES),fade=Math.exp(-past*(now<4?1.6+now:6.5))
+    for(let i=0;i<LINES;i++)glow[i]*=fade
+    for(let i=Math.max(from+1,to-LINES+1);i<=to;i++)glow[i%LINES]=1
+    // A disc that turns fast is shown slower, or it would seem to run backwards.
+    m.at(m.clock+past*Math.min(now,3.2)*Math.PI*2/5);hum.set(Math.min(.12,now*.012),.4+now*.13);rate(num(now,1));view()
+  }
 }

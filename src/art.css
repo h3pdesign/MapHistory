@@ -31,7 +31,7 @@
 /* A brush marks the paintings that can be watched at the easel. */
 .easelMark{position:absolute;right:7px;top:7px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#17130fc7;color:#e9b45f}
 .easelMark svg{width:15px;height:15px}
-#art .workPicture{position:relative}
+#art .workPicture{position:relative;box-sizing:border-box;border:5px solid;border-color:#e3c27a #b98d43 #8a6327;border-radius:0;box-shadow:0 0 0 1px #0000006b,0 5px 8px -2px #0007}
 #art .watch{display:flex;width:fit-content;height:42px;margin:14px auto 0;padding:0 18px;gap:8px}
 .nothing{padding:60px 0;text-align:center;color:var(--muted)}
 /* A search shows the finds without the words on the wall. */
@@ -62,14 +62,48 @@
 .kind-m,.kind-m img{border-radius:50%}
 #art :is(.kind-m,.face){border:0;padding:calc(var(--f)*1.25);background:radial-gradient(closest-side,#0000 calc(100% - var(--f)*.95),var(--g4) calc(100% - var(--f)*.9),#0000 calc(100% - var(--f)*.7)),conic-gradient(var(--g1),var(--g2) 27%,var(--g3) 50%,var(--g2) 73%,var(--g1))}
 .kind-n img{filter:drop-shadow(0 9px 8px #0009)}
-:is(.kind-f,.kind-r,.kind-t) img{box-shadow:0 0 0 3px #00000026,0 0 0 4px #ffffff30,0 8px 14px -4px #0008}
-.kind-t img{box-shadow:0 7px 9px #0008}
+:is(.kind-r,.kind-t) img{box-shadow:0 0 0 3px #00000026,0 0 0 4px #ffffff30,0 8px 14px -4px #0008}
+/* A wall painting sits in a moulding of plaster. */
+.kind-f{padding:calc(var(--f)*.75);background:#e4dccb;box-shadow:inset 0 0 0 1px #fff9,inset 0 0 0 calc(var(--f)*.3) #d2c7b1,inset 0 0 0 calc(var(--f)*.3 + 1px) #0003,0 0 0 1px #0005,0 9px 14px -4px #000a}
+.kind-f img{box-shadow:0 0 0 1px #0006}
+.kind-t img{box-shadow:none;filter:drop-shadow(0 7px 6px #0008)}
 .kind-s{padding:calc(var(--f)*2);background:#f4efe3;border:4px solid #2a2421;box-shadow:inset 0 0 6px #0005,0 9px 14px -4px #000a}
 .kind-b{padding:0 7px 6px 0;background:repeating-linear-gradient(90deg,#efe5cd 0 1px,#c9b994 1px 2px);border-radius:1px 3px 3px 1px;box-shadow:-3px 0 0 #4a2f20,0 10px 14px -4px #000a}
 .kind-v{padding:6px;background:#efece4;border:3px solid #23211f;box-shadow:0 9px 14px -4px #000a}
 .hallFloor .work{align-self:center}
 .hallFloor :is(.work,.work img){max-width:none}
 .hallFloor .work img{max-height:calc(var(--row) - 170px);object-fit:contain;object-position:bottom}
+/* A work as a model, on the page of its own. */
+.artModel{position:relative;display:grid;gap:12px;--on:#fff}
+.modelRoom{position:relative;height:min(62dvh,620px);display:grid;place-items:center}
+.modelRoom img{max-width:100%;max-height:100%;min-height:0;transition:opacity .5s;grid-area:1/1}
+.modelRoom canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;outline-offset:-2px}
+.modelRoom canvas:active{cursor:grabbing}
+.modelRoom.waiting::after{content:'';position:absolute;bottom:10px;width:120px;height:3px;border-radius:2px;background:linear-gradient(90deg,#fff3,#fffc,#fff3) 0/200%;animation:modelWait 1.2s linear infinite}
+@keyframes modelWait{to{background-position:-200%}}
+.artModel.live .modelRoom img:first-child,.artModel.flat .modelRoom :is(img:first-child,canvas){visibility:hidden}
+.artModel:not(.flat) .modelRoom img+img,.artModel:not(.flat) canvas~img{display:none}
+.artModel.flat .modelRoom img:not(:first-child){border:8px solid #f4efe3;box-sizing:border-box;box-shadow:0 0 0 1px #0006,0 12px 20px -6px #000a}
+.modelStop{position:absolute;left:0;top:0;max-width:min(330px,72%);padding:11px 14px 12px;background:light-dark(#f8f5eef2,#232c29f2);color:light-dark(#22201c,#f1f4f2);border-radius:3px;box-shadow:0 3px 14px #0006;font-size:13.5px;line-height:1.5}
+.modelStop :is(strong,p){margin:0}
+.modelStop small{margin-left:9px;opacity:.65}
+.modelBar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:38px}
+#art .modelBar button{height:38px;padding:0 13px;gap:7px;font-size:13px;font-weight:570;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text)}
+#art .modelBar button:hover{border-color:var(--accent);color:var(--accent)}
+.modelBar svg{width:16px;height:16px}
+.modelAbout{color:var(--on);font-size:12.5px;line-height:1.5;text-align:center}
+.modelAbout :is(a,.artCredit){color:inherit}
+.modelSure{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px}
+.modelAbout summary{margin-top:8px;cursor:pointer}
+.modelAbout p{max-width:640px;margin:8px auto 0;text-align:left}
+.onWall.light .artModel{--on:light-dark(#22201c,#fff)}
+#art .modelEnd{display:none}
+.artModel.whole{position:fixed;inset:0;z-index:6;grid-template-rows:minmax(0,1fr) auto;padding:16px 16px max(14px,env(safe-area-inset-bottom));background:radial-gradient(ellipse 60% 75% at 50% 42%,#fff3d82e,#0000),color-mix(in oklab,var(--wall),#000 42%)}
+.whole .modelRoom{height:auto}
+.whole .modelAbout{display:none}
+.whole .modelStop{left:20px;top:max(18px,env(safe-area-inset-top))}
+#art .whole .modelEnd{display:grid;place-items:center;position:absolute;right:16px;top:max(16px,env(safe-area-inset-top));width:40px;height:40px;padding:0;border-radius:50%;background:#0006;color:#fff}
+
 /* Portraits of people. */
 #art .face{--f:11px;border-radius:50%;box-shadow:0 0 0 1px #0006,0 12px 16px -4px #000a}
 #art .face :is(img,.noFace){width:112px;height:112px;border-radius:50%;object-fit:cover}

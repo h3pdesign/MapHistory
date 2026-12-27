@@ -51,6 +51,28 @@ export function outline(kind,w,h){
   }
   return [[-a,0],[a,0],...right,...right.slice(0,-1).reverse().map(([x,y])=>[-x,y])]
 }
+/**
+ * A wall of any outline, ring [[u, y]...] against the clock as seen from outside, with openings [[u, y, kind, wide, high, deep, back]]; kind may be
+ * a ring of its own around [u, y]. It is cut into strips and floors until each piece has one opening: many holes in one piece are not
+ * always cut out. place(u, y) gives the point, inward the direction into the wall.
+ */
+export function cutWall(k,ring,openings,place,inward){
+  const cuts=openings.map(([u,v,kind,w,h])=>(Array.isArray(kind)?kind:outline(kind,w,h)).map(([a,b])=>[a+u,b+v]))
+  const clip=(ring,at,side,e)=>ring.flatMap((p,i)=>{const q=ring[(i+1)%ring.length],a=(p[e]-at)*side,b=(q[e]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[p.map((v,j)=>j===e?at:v+(q[j]-v)*t)]:[]]})
+  const fill=(ring,holes)=>{
+    const points=[ring,...holes].flat(),v=r=>r.map(p=>new Vector2(...p))
+    for(const t of ShapeUtils.triangulateShape(v(ring),holes.map(v))){let [a,b,c]=t.map(j=>points[j]);if((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])<0)[b,c]=[c,b];k.tri(place(...a),place(...b),place(...c),[a,b,c])}
+  }
+  const part=(ring,holes,e,stuck)=>{
+    if(holes.length<2)return fill(ring,holes)
+    const spans=holes.map(h=>[Math.min(...h.map(p=>p[e])),Math.max(...h.map(p=>p[e])),h]).sort((a,b)=>a[0]-b[0]),groups=[]
+    for(const [from,to,h] of spans){const last=groups.at(-1);if(last&&from<last[1]+.02){last[1]=Math.max(last[1],to);last[2].push(h)}else groups.push([from,to,[h]])}
+    if(groups.length<2)return stuck?fill(ring,holes):part(ring,holes,1-e,true)
+    groups.forEach(([from,to,own],i)=>{let r=ring;if(i)r=clip(r,(groups[i-1][1]+from)/2,1,e);if(i<groups.length-1)r=clip(r,(to+groups[i+1][0])/2,-1,e);part(r,own,1-e,false)})
+  }
+  part(ring,cuts,0,false)
+  openings.forEach((o,i)=>k.closed(place,inward,o,cuts[i]))
+}
 
 export function castleKit(seed=7){
   const sheets=new Map()
@@ -130,6 +152,7 @@ export function castleKit(seed=7){
     else if(back==='glass')holding({ink:'#5d6666',kind:GLASS},paint)
     else if(back==='pane')holding({ink:'#363e45',kind:GLASS},paint)
     else if(back==='stone')paint()
+    else if(back==='open')return
     else holding({ink:'#2a221b',kind:DARK},paint)
   }
   /**

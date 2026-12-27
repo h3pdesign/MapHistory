@@ -12,6 +12,7 @@ import {personPage} from './personPage.js'
 import {display,exhibit,hall,hallPlan,museumNav,pale} from './museum.js'
 import {pictureZoom} from './pictureZoom.js'
 import {trueSize} from './trueSize.js'
+import {artModels,modelView} from './artModels.js'
 import recordings from './pieces.json'
 import './art.css'
 import {locate} from './files.js'
@@ -51,7 +52,8 @@ const stands=x=>x.k==='o'||x.k==='c'
 /** Width and height of a work on the wall in pixels. The larger work is the larger picture, but evened out: at one scale the Mona Lisa would be a stamp beside the Wedding at Cana. */
 export function onTheWall({k,cm:[height,width],s,cut}){
   const [w,h]=cut||s,ratio=w/h
-  if(k==='o'||k==='c'){const tall=32*height**.36;return [tall*ratio,tall]}
+  // A building would push all others off the floor.
+  if(k==='o'||k==='c'){const tall=Math.min(32*height**.36,430/ratio);return [tall*ratio,tall]}
   const side=27*Math.sqrt(height*(width||height*ratio))**.38
   return [side*Math.sqrt(ratio),side/Math.sqrt(ratio)]
 }
@@ -219,6 +221,7 @@ export function createArt(leave){
   }
   function overview(){
     const last=current
+    noModel()
     current=null
     trail=[]
     one.hidden=true
@@ -257,14 +260,21 @@ export function createArt(leave){
   }
   function credit(x){
     const line=creditOf(x.p||x.works[0].p,data.licences)
-    if(x.cut&&x.k!=='r')line.append(' · '+t('Shown without its background','Ohne Hintergrund gezeigt'))
+    if(artModels[x.id])line.prepend(t('Shown as a model. Photograph: ','Als Modell gezeigt. Fotografie: '))
+    else if('ocn'.includes(x.k))line.append(' · '+t('Cut out of the photograph','Aus der Fotografie ausgeschnitten'))
     return line
   }
+  let model
+  const noModel=()=>{model?.dispose();model=null}
+  function inTheRound(x){
+    model=modelView(x.id,{still:image(largest(x),nameOf(x)),photo:image('works/'+x.id,nameOf(x),true),name:nameOf(x),credit:creditOf(x.p,data.licences)})
+    return make('figure','',model.el)
+  }
   function workPage(x){
-    const museum=data.museums[x.m],frame=exhibit({thing:framed(x,true),cased:x.k==='c',plinth:stands(x),open:()=>startSlides(x),label:label(x)})
-    frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
+    const museum=data.museums[x.m],frame=!artModels[x.id]&&exhibit({thing:framed(x,true),cased:x.k==='c',plinth:stands(x),open:()=>startSlides(x),label:label(x)})
+    if(frame)frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
     const others=x.person.works.filter(w=>w!==x)
-    return [make('figure','',display([frame],true),watch(x,'primary watch'),credit(x)),make('div','artText',
+    return [frame?make('figure','',display([frame],true),watch(x,'primary watch'),credit(x)):inTheRound(x),make('div','artText',
       make('p','kicker',[yearText(x),measures(x)].filter(Boolean).join(' · ')),make('h2','',nameOf(x)),
       x.known&&button('byLine',()=>show(x.person),facePath(x.person)&&image(facePath(x.person)+'-s'),make('span','',make('strong','',nameOf(x.person)),make('small','',dates(x.person)))),
       make('p','',t(...x.t)),
@@ -310,6 +320,7 @@ export function createArt(leave){
     }),near.length&&make('section','more',make('h3','',t('From the same time','Aus derselben Zeit')),make('div','faces',...near.map(faceTile)))]
   }
   function show(x,returning){
+    noModel()
     if(!returning)leaving()
     if(current&&!returning)trail.push(current)
     current=x
@@ -407,7 +418,7 @@ export function createArt(leave){
   const back=()=>{
     if(atelier)atelier.leave()
     else if(!slides.hidden)endSlides()
-    else return false
+    else if(!model?.close())return false
     return true
   }
   q('[data-back]').onclick=()=>back()||leave()

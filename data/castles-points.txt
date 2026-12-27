@@ -12,3 +12,5 @@ marmorpalais 13.0699 52.4123 potsdam
 charlottenhof 13.0257 52.3962 potsdam
 escorial -4.1475 40.5891 escorial
 tomar -8.41895 39.6036 tomar
+stelmo 14.5188 35.9019 valletta
+stangelo 14.5179 35.892 valletta
