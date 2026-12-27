@@ -112,6 +112,7 @@
 /* Emperors, consuls and shoguns: portraits in squares. */
 .rulers li{flex-basis:118px}
 .rulers img{aspect-ratio:1;background:var(--sunken);object-fit:cover}
+.cutOut img{background:none;border-radius:0;object-fit:contain;object-position:bottom}
 /* Cities in 3D: three large views side by side, one below the other on phones. */
 .cities3d .head{grid-column:1/-1}
 .cities3d ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:16px 20px 20px;list-style:none}

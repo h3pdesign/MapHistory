@@ -84,8 +84,8 @@ test('trees joined by marriages hold everybody once, below somebody named before
   }
 })
 test('the start page shows people and pictures that exist',async()=>{
-  for(const {file:name,people} of startLineages){
+  for(const {file:name,cut,people} of startLineages){
     const known=new Set((await read(`lineages/${name}.json`)).people.map(p=>p.key))
-    for(const [key] of people){assert.ok(known.has(key),key);await access(new URL(`lineages/${name}/${key}-s.webp`,root))}
+    for(const [key] of people){assert.ok(known.has(key),key);await access(new URL(`lineages/${cut?`cut/${cut.includes(key)?'start':name}/${key}`:`${name}/${key}-s`}.webp`,root))}
   }
 })
