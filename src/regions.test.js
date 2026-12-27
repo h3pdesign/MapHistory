@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import {readFile} from 'node:fs/promises'
-import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
+import {regions,sheetFile,smallFile,terrainFile,todayFile,todaySmall} from './regions.js'
 import {rooms,shapes,sights,stories} from './regionStories.js'
 import {readDEM} from './geo.js'
 
@@ -23,7 +23,7 @@ test('every old map has its picture, a small one, a year to sort by and a text i
 
 test('every landscape has terrain, a picture of today and sights inside it',async()=>{
   for(const r of regions){
-    for(const name of [terrainFile(r),todayFile(r)])assert.ok(existsSync(file(name)),name)
+    for(const name of [terrainFile(r),todayFile(r),todaySmall(r)])assert.ok(existsSync(file(name)),name)
     assert.ok(de[r.country],r.country)
     const data=await readFile(file(terrainFile(r)))
     const {bounds:[w,s,e,n]}=await readDEM(data.buffer.slice(data.byteOffset,data.byteOffset+data.length))
