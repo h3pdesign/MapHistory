@@ -32,6 +32,9 @@ svg.style.cssText='position:absolute;width:0;height:0'
 svg.innerHTML=tones.filter(x=>x.paper).map(x=>`<filter id="tone-${x.id}" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%"><feColorMatrix values="${toneMatrix(x).flat().map(n=>n.toFixed(4)).join(' ')} 0 0 0 1 0"/></filter>`).join('')
 document.body.append(svg)
 
+// The colour of open land on the globe, a little darker than its light, for soft edges of names that must not stand out in white.
+export const landGlow=alpha=>`rgba(${tone.globe?tone.globe[0].map((dark,i)=>Math.round(255*(dark*.35+tone.globe[1][i]*.65))):[148,170,124]},${alpha})`
+
 function apply(){
   const {style}=document.documentElement
   style.setProperty('--map-tone',tone.paper?`url(#tone-${tone.id})`:`brightness(${tone.dim})`)

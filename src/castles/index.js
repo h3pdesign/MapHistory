@@ -1,4 +1,4 @@
-// The castles in 3D. Each has a line in the list of its region, in lists/, with: id, id in public/castles/map.json, name, country,
+// The castles in 3D. Each has a line in the list of its region, in lists/, with: id, id in public/castles/map.json or, for a monastery, in src/plans.js, name, country,
 // years in which it was built, or that its building stages cover, one sentence, and its file. The first three stand on the start page.
 // The models stand in files of their own. public/start/castle-<id>.webp is a view of the castle, 960 x 600 pixels,
 // public/castles/<id>.webp the small castle on the map, public/castles/tables/<id>.webp the castle on its table in the museum.
@@ -12,8 +12,9 @@ import france from './lists/france.js'
 import south from './lists/south.js'
 import east from './lists/east.js'
 import north from './lists/north.js'
+import monasteries from './lists/monasteries.js'
 
 const first=['krak','neuschwanstein','bodiam','conwy'],place=id=>first.includes(id)?first.indexOf(id):first.length
-export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
+export const castles3d=Object.entries({crusaders,bavaria,britain,germany,rhine,france,south,east,north,monasteries}).flatMap(([list,all])=>all.map(c=>[...c,list])).sort((a,b)=>place(a[0])-place(b[0]))
   .map(([id,plan,name,place,years,about,load,list])=>({id,plan,name,place,list,years:[years[0],years.at(-1)],about,load:()=>load().then(m=>m.castle),picture:`./start/castle-${id}.webp`,table:`./castles/tables/${id}.webp`,link:'#castles?castle='+id}))
 export const castleOf=plan=>castles3d.find(c=>c.plan===plan)

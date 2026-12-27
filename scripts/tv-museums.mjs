@@ -129,6 +129,12 @@ async function napoleon(out,save,known,run,sips){
     return [{name:['On the map','Auf der Karte'],go:['event',query.get('area'),String(number)]}]
   }
   const links=p=>[...(p.links||[]).map(link),...event(p.id)]
+  // One battle in the line of a war, as course() in src/napoleonMuseum.js: its day, its name, who won, and where it leads.
+  const fight=([on,key,name,his])=>{
+    const [day,month]=on.split(' '),cut=key.indexOf(' '),number=known.get(key.slice(0,cut)+key.slice(cut+1))
+    if(!key.startsWith('battle:')&&!number)throw Error('No event for the Napoleon museum: '+key)
+    return {when:[on,`${day}. ${{Mar:'März',May:'Mai',Oct:'Okt.'}[month]||month+'.'}`],name,his:!!his,go:key.startsWith('battle:')?key.split(':'):['event','N',String(number)]}
+  }
   const item=ref=>{
     const go=goes(ref),[kind,id]=go
     if(kind==='battle'){const b=fought.find(b=>b.id===id),[w,h]=stills[id];return {picture:`museums/battles/${id}.webp`,ratio:+(w/h).toFixed(3),name:b.name,lines:[b.date,['Table model','Tischmodell']],go}}
@@ -142,7 +148,7 @@ async function napoleon(out,save,known,run,sips){
   const stills=await load('../src/battleMuseum/stills.json')
   await save('museums/napoleon',{title:['Napoleon museum','Napoleon-Museum'],views:[
     {id:'halls',tab:['Halls','Säle'],title:['Napoleon and his time','Napoleon und seine Zeit'],text:['From a house in Ajaccio to an island in the South Atlantic: paintings and portraits, his hat and his camp bed, the soldiers and the battles on the table, and those who paid for it all.','Von einem Haus in Ajaccio zu einer Insel im Südatlantik: Gemälde und Porträts, sein Hut und sein Feldbett, die Soldaten und die Schlachten auf dem Tisch, und die, die für alles bezahlten.'],
-      halls:napoleonHalls.map(({title,dates,text,wall,hang,stand})=>({title,dates:same(dates),text,wall,hanging:hang.map(item),standing:stand.map(item)}))},
+      halls:napoleonHalls.map(({title,dates,text,wall,hang,stand,battles})=>({title,dates:same(dates),text,wall,course:battles.length?battles.map(fight):undefined,hanging:hang.map(item),standing:stand.map(item)}))},
     {id:'march',tab:march.name,halls:[]}
   ]})
   await save('museums/napoleon-pieces',[...pieces.values()].filter(p=>p.kind==='person'||p.kind==='work').map(p=>{

@@ -758,7 +758,7 @@ export function createAtlas(){
     else if(!turning){clearTimeout(rest);rest=0}
     const resting=afar&&slow&&!view.moving&&!turning
     // When only an event or its card changed, the lands and borders beneath stay as they are.
-    const content=historical&&layer&&[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join()
+    const content=historical&&layer&&[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language,tone.id].join()
     const beneath=[content,camera,blend].join('|'),reused=!stale&&!view.moving&&!turning&&!developed&&!comparison&&kept===beneath
     if(!turning&&!resting)turner.drop()
     scene=view

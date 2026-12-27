@@ -5,13 +5,14 @@ struct CityTV: View {
     @State private var scene:CityScene?
     @State private var full=false
     @State private var tab=0
+    @Environment(\.tale) private var tale
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
     private let id:String
     init(_ id:String) {self.id=id}
 
     var body: some View {
-        Workspace(full:full) {
+        Workspace(full:full || tale != nil) {
             VStack(alignment:.leading,spacing:14) {
                 PageTitle(title:scene.map { tr($0.plan.name)+" · 3D" } ?? "3D",note:scene.map { Self.dated($0.now.year,tr)+" · "+tr($0.now.name) } ?? "",tr:tr)
                 HStack(spacing:10) {
@@ -65,6 +66,7 @@ struct CityTV: View {
             if check.bool(forKey:"full") {full=true}
             #endif
         }
+        .onChange(of:tale,initial:true) { _,next in if let next,next.kind=="city",let year=next.years?.first {scene?.tell(year,next.place)} }
         .onDisappear {scene?.close()}
         .onPlayPauseCommand {scene?.toggle()}
     }
