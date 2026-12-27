@@ -44,5 +44,22 @@ export const sources=[
       ...zeppelins.ships.map(s=>entry(s.n,[s.no+' · '+s.a.slice(0,4),s.no+' · '+s.a.slice(0,4)],links.zeppelins+'?ship='+s.id,s.no)),
       ...zeppelins.people.map(p=>entry(p.n,p.y,links.zeppelins+'?person='+p.id))]
   }},
-  {id:'journeys',name:['Journeys','Reisen'],load:async()=>(await (await import('./catalogue.js')).expeditions()).map(r=>entry([r.en,r.de],[r.people+' · '+r.years,r.people+' · '+r.years.replace('BCE','v. Chr.').replace('c. ','ca. ')],links.expeditions+'?route='+r.id,r.people))}
+  {id:'journeys',name:['Journeys','Reisen'],load:async()=>(await (await import('./catalogue.js')).expeditions()).map(r=>entry([r.en,r.de],[r.people+' · '+r.years,r.people+' · '+r.years.replace('BCE','v. Chr.').replace('c. ','ca. ')],links.expeditions+'?route='+r.id,r.people))},
+  {id:'art',name:['Art and music','Kunst und Musik'],async load(){
+    const {people,works}=await json('art/art'),section=id=>people[id].kind==='musician'?links.music:links.art
+    const role={artist:['Artist','Künstler'],musician:['Musician','Musiker']}
+    return [...Object.entries(people).filter(([,p])=>p.b[0]).map(([id,p])=>({...entry(p.n,role[p.kind],section(id)+'?person='+id),weight:1})),
+      ...works.map(w=>entry(w.n,both(people[w.by].n,bce(w.y)),links.art+'?work='+w.id,people[w.by].n.join(' ')))]
+  }},
+  {id:'science',name:['Science','Wissenschaft'],load:async()=>(await json('science/science')).rows.map(r=>entry([r[1],r[5]],both(bce(r[0]),[r[9],r[10]]),links.science+'?entry='+encodeURIComponent(r[0]+' '+r[1])))},
+  // The family trees are large and wait for the first letter that is typed.
+  {id:'rulers',name:['Rulers','Herrscher'],late:true,async load(){
+    const {thrones,people}=await json('genealogy/genealogy'),found=new Map
+    for(const {name,rulers} of thrones)for(const [id,from,to,en] of rulers){
+      const old=found.get(id),reign=both(name,span(from,to))
+      if(old)old.words+=' '+normalize(name.join(' '))
+      else found.set(id,{...entry([en,people[id]?.de||en],reign,links.genealogy+'?person='+id,name.join(' ')),weight:to-from})
+    }
+    return [...found.values()]
+  }}
 ]

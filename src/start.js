@@ -103,7 +103,7 @@ const flights=[['moon','apollo11','Apollo 11',['on the way to the Moon','unterwe
 const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['apollo17','Apollo 17',1972],['apollo8','Apollo 8',1968],['apollo13','Apollo 13',1970],['apollo12','Apollo 12',1969],['apollo14','Apollo 14',1971],['apollo15','Apollo 15',1971],['apollo16','Apollo 16',1972],
   ['explorer1','Explorer 1',1958],['freedom7','Freedom 7',1961],['friendship7','Friendship 7',1962],['surveyor1','Surveyor 1',1966],['blueghost','Blue Ghost 1',2025]]
 // Entries of the register: ships, aircraft, airships, tanks, guns and units of soldiers.
-const registered=4500
+const registered=4800
 const cardRows=['archive','culture','research']
 
 // Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
@@ -202,7 +202,7 @@ export function createStart(go){
     const register=`<section class="feature register"><a class="cover" href="${links.ships}">${picture('register')}<span>${t('From the Spartan phalanx to the Zeppelin','Von der Phalanx Spartas bis zum Zeppelin')}</span></a>
       <div class="about">${title({name:t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),to:links.ships})}
         <p>${t('Thousands of ships, 160 aircraft, 20 airships, 37 famous trains, 145 tanks and armoured cars, 150 guns and engines of war since antiquity, 110 units of soldiers and 76 torpedoes, bombs and shells, each a model to turn, with facts and sources.','Tausende Schiffe, 160 Flugzeuge, 20 Luftschiffe, 37 berühmte Züge, 145 Panzer und Spähwagen, 150 Geschütze seit der Antike, 110 Einheiten von Soldaten und 76 Torpedos, Bomben und Granaten, alle als Modelle zum Drehen, mit Fakten und Quellen.')}</p>
-        <a class="all" href="${links.ships}">${t('Open the register','Register öffnen')}</a><nav aria-label="${t('Parts of the register','Teile des Registers')}">${[['?part=ships','Ships','Schiffe'],['?part=planes','Aircraft','Flugzeuge'],['?part=airships','Airships','Luftschiffe'],['?part=trains','Trains','Züge'],['?type=tank','Tanks','Panzer'],['?type=cannon','Cannons','Kanonen'],['?part=ordnance','Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],['?part=wonder','Wunderwaffen','Wunderwaffen'],['?type=greek','Greeks','Griechen'],['?type=roman','Romans','Römer'],['?part=units','All soldiers','Alle Soldaten']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}<a href="${links.models}">${t('All models of the atlas','Alle Modelle des Atlas')}</a></nav></div>
+        <a class="all" href="${links.ships}">${t('Open the register','Register öffnen')}</a><nav aria-label="${t('Parts of the register','Teile des Registers')}">${[['?part=ships','Ships','Schiffe'],['?part=planes','Aircraft','Flugzeuge'],['?part=airships','Airships','Luftschiffe'],['?part=trains','Trains','Züge'],['?type=tank','Tanks','Panzer'],['?type=cannon','Cannons','Kanonen'],['?part=ordnance','Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],['?part=wonder','Wunderwaffen','Wunderwaffen'],['?part=units','Soldiers','Soldaten']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}<a href="${links.models}">${t('All models of the atlas','Alle Modelle des Atlas')}</a></nav></div>
       <ul aria-label="${t('Models','Modelle')}">${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):years[0]<0?year(years[0]):years[0]}</small></a></li>`).join('')}</ul></section>`
     const gun=id=>links.ships+'?ship='+id
     const firing=`<section class="feature firing"><a class="cover" href="${gun(startFiring[0][0])}"><img src="./start/firing/cover.webp" alt="" loading="lazy"><span>${t('A broadside of the Victory','Eine Breitseite der Victory')}</span></a>
@@ -277,7 +277,9 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+castles+engines+cities3d+others[0]+moon
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'
+      +tabbed('sights',t('Castles, cities and machines in 3D','Burgen, Städte und Maschinen in 3D'),[[t('Castles','Burgen'),'#6b7a2c',castles],[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines]])
+      +others[0]+moon
       +tabbed('models',t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),[
         [t('All models','Alle Modelle'),'#5d7a28',register],[t('Fire the guns','Feuer frei'),'#a3402f',firing],[t('Ships in detail','Schiffe im Detail'),'#1a6c80',shipDetails],
         [t('Ocean liners','Ozeanliner'),'#2a6099',liners],[t('Early aviation','Frühe Luftfahrt'),'#8f5b10',aviation],['Zeppelin'+t('s','e'),'#64509c',flyovers]])
