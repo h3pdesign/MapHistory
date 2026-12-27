@@ -174,7 +174,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   if(!plane.footed)plane.group.rotation.z=3*rad
   scene.add(plane.group,stand)
   const {footed}=plane,soil=footed?size*.018:0,floor=footed?plane.box.min.y-soil:plane.belly-size*.13-(plane.lift||0),wood=own(new T.MeshStandardMaterial({color:'#4a2a18',roughness:.42})),brass=own(new T.MeshStandardMaterial({color:'#c9a24a',metalness:.9,roughness:.28}))
-  const reach=footed?plane.foot.getSize(new T.Vector3()):null,long=footed?reach.x+size*.12:size*.34,deep=footed?reach.z+size*.12:size*.19,high=size*(footed?.055:.036),mid=footed?plane.foot.getCenter(new T.Vector3()):new T.Vector3(),part=(g,m,x,y,z)=>{const mesh=new T.Mesh(own(g),m);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;stand.add(mesh);return mesh}
+  const reach=footed?plane.foot.getSize(new T.Vector3()):null,long=footed?reach.x+size*.12:size*.34,deep=footed?reach.z+size*.12:size*.19,high=size*(plane.run?.034:footed?.055:.036),mid=footed?plane.foot.getCenter(new T.Vector3()):new T.Vector3(),part=(g,m,x,y,z)=>{const mesh=new T.Mesh(own(g),m);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;stand.add(mesh);return mesh}
   stand.position.set(mid.x,0,mid.z)
   part(new RoundedBoxGeometry(long,high,deep,5,high*.25),wood,0,floor-high/2,0);part(new RoundedBoxGeometry(long*1.07,high*.42,deep*1.13,4,high*.15),wood,0,floor-high*1.1,0)
   if(footed){const earth=own(ground(plane.earth));part(new RoundedBoxGeometry(long*.965,soil*2,deep*.965-size*.012,3,soil*.4),own(new T.MeshStandardMaterial({map:earth,bumpMap:earth,bumpScale:2,roughness:1})),0,floor,0)}
@@ -211,6 +211,8 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     if(!shown||document.hidden)return
     spin+=((driven?1:0)-spin)*Math.min(1,past*.9)
     if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*(1.4+22*spin)
+    // The wheels and rods of a train turn only while its engine runs.
+    if(!calm&&spin>.003)plane.run?.(past*spin)
     if(guns&&(!calm||guns.busy()))guns.step(past)
     if(guns?.high)widen(guns.high(),past)
     controls.update();draw()
