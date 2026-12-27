@@ -213,7 +213,7 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           near_=mix(near_,paint*mix(s.y<.34?.8:s.x<0.?.72:.42,.13,step(abs(s.x),.13)*step(.34,s.y)*step(s.y,.74)),upper*hole);near_=mix(near_,wood*1.6,upper*shut);
           near_*=(1.-.13*BAND(c.y,.95,1.1)*up)*base_;
           paint=mix(paint*.88,near_,far);
-        }else if(kind==28){
+        }else if(kind==30){
           // A house of ancient Rome: shops with a small window above their wide doors, flats with larger ones under flat arches of brick.
           float luck=chance(cell),shop=step(p.y,1.)*up,upper=step(1.,p.y),bricks=step(paint.b*3.5,paint.r),fine=clamp(1.7-26.*max(wide.x,wide.y),0.,1.);
           float3 wood=mix(float3(.15,.075,.035),float3(.09,.05,.03),step(.6,luck)),pale=float3(.62,.5,.33),wall_=paint*(1.-.06*chance(cell+7.));
