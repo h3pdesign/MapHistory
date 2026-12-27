@@ -54,8 +54,8 @@ export function renaissance(k,m,n,{stone='#c3b292',brick='#a87462',roof='#8cbca9
     })
   }
   /** A dormer of brick over the eaves with its own scroll gable and a copper roof that runs back into the main one. */
-  function dormer(f,u,{eaves,slope,w=4.9,top=eaves+3.1,out=.04,wide=[-.24,.24],ink=brick,cover=roof,balcony=false}){
-    const g=f.part(u-w/2,u+w/2,out),a=w/2,deep=(top-eaves)/slope+.7,rise=a*1.15,long=(top+rise-eaves)/slope+.2,list=balcony?[[w/2,.85,1.5,1,1]]:wide.map(q=>[w/2+q*w,.75,1.25,1,1])
+  function dormer(f,u,{eaves,slope,w=4.9,top=eaves+3.1,out=.04,wide=[-.24,.24],size=[.75,1.25,1,1],ink=brick,cover=roof,balcony=false}){
+    const g=f.part(u-w/2,u+w/2,out),a=w/2,deep=(top-eaves)/slope+.7,rise=a*1.15,long=(top+rise-eaves)/slope+.2,list=balcony?[[w/2,.85,1.5,1,1]]:wide.map(q=>[w/2+q*w,...size])
     const open=cross(g,eaves+(balcony?.25:1),list,{hat:false,sill:false})
     k.using({ink},()=>k.solid([g.at(0),g.at(w),g.at(w,-deep),g.at(0,-deep)],eaves-.3,top,{openings:open,under:false}))
     bands(g,0,w,[eaves+.55,eaves+1.55,eaves+2.45],open);m.quoins(g,0,eaves+.1,top-.1,{ink:stone,w:.42,h:.34,out:.04});m.quoins(g,w,eaves+.1,top-.1,{ink:stone,w:.42,h:.34,out:.04})
