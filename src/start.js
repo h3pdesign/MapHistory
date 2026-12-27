@@ -84,8 +84,8 @@ const sections=()=>[
     text:t('Old plans, real terrain and the open sea, animated phase by phase.','Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert.'),
     more:[[t('All battles','Alle Schlachten'),'']],tabs:warTabs()},
   {id:'maps',row:'archive',name:t('Regional maps in 3D','Regionale Karten in 3D'),
-    text:t('Old map sheets on terrain, archaeological sites, measuring, import and export.','Alte Kartenblätter auf Gelände, archäologische Fundorte, Messen, Import und Export.'),
-    rows:regions.map(r=>[label(r.name),'?region='+r.id])},
+    text:t('Old maps of eleven landscapes on their terrain. Swipe between then and now.','Alte Karten von elf Landschaften auf ihrem Gelände. Schieben Sie zwischen damals und heute.'),
+    rows:[...['aarhus','helens','newyork'].map(id=>[label(regions.find(r=>r.id===id).name),'?region='+id]),[t('All old maps','Alle alten Karten'),'?all']]},
   {id:'genealogy',row:'archive',name:t('Rulers and family trees','Herrscher und Stammbäume'),
     text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
@@ -231,7 +231,7 @@ export function createStart(go){
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('resolution')}"><img src="./ships/resolution/feature.webp" alt="" loading="lazy"><span>${t('Cook’s Resolution, drawn after the plans of 1771','Cooks Resolution, gezeichnet nach den Plänen von 1771')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
-        <p>${t('Nineteen ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Neunzehn Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
+        <p>${t('Twenty ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Zwanzig Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
         <a class="all" href="${drawn('resolution')}">${t('Open the Resolution','Die Resolution öffnen')}</a><nav aria-label="${t('More on the ships','Mehr zu den Schiffen')}"><a href="${links.ships}">${t('All ships','Alle Schiffe')}</a></nav></div>
       <ul aria-label="${t('Ships','Schiffe')}">${startShipDetails.map(([id,name,year])=>`<li><a href="${drawn(id)}"><img src="./ships/${id}/cover.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const order=id=>links.orders+'&orders='+id

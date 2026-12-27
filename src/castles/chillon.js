@@ -1,6 +1,7 @@
 import {surveyed} from './survey.js'
 import {face,mason,side} from './facade.js'
 import {arc,CLOTH,EARTH,GLASS,IRON,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,within,WOOD} from './kit.js'
+import {caps} from './caps.js'
 import {ruins} from './ruin.js'
 
 // Chillon in metres around 6.92763 E, 46.41417 N; level 0 is 372 m above the sea, just under the lake. Plan, eaves and ridges follow
@@ -27,33 +28,8 @@ function land(x,z,natural){
 const story=(name,text)=>({item:{name,text}})
 
 function more(k,ground,p){
-  const m=mason(k,{stone:STONE,trim:TRIM,roof:OCHRE,metal:'#5b5f60'}),mr=mason(k,{stone:WHITE,trim:PALE,roof:RED,metal:'#5b5f60'}),{rows,block,loose}=m,{crag}=ruins(k,ground),{roll}=k
+  const m=mason(k,{stone:STONE,trim:TRIM,roof:OCHRE,metal:'#5b5f60'}),mr=mason(k,{stone:WHITE,trim:PALE,roof:RED,metal:'#5b5f60'}),{rows,block,loose}=m,{crag}=ruins(k,ground),{cap,gallery,spike}=caps(k,m),{roll}=k
   const wall=(ring,y0,y1,openings=[],o)=>k.solid(ring,y0,y1,{openings,...o}),paint=(ink,kind,draw)=>k.using({ink,kind},draw)
-  /**
-   * A roof over a ring: faces of [x, z, y] that share their edges, closed down to `base`, with eaves that stand out by `over`.
-   * dry: edges, by the middle of them, that need no eaves.
-   */
-  function cap(faces,base,{ink=BROWN,over=.4,skirt,bare=()=>false}={}){
-    const edges=new Map(),key=q=>q.join()
-    const up=faces.map(f=>{let s=0;f.forEach((a,i)=>{const b=f[(i+1)%f.length];s+=a[0]*b[1]-a[1]*b[0]});return s>0?[...f].reverse():f})
-    for(const f of up)f.forEach((a,i)=>{const b=f[(i+1)%f.length],back=key(b)+key(a);edges.has(back)?edges.delete(back):edges.set(key(a)+key(b),[a,b,f])})
-    const V=q=>[q[0],q[2],q[1]],normal=f=>{let x=0,y=0,z=0;f.forEach((a,i)=>{const b=f[(i+1)%f.length];x+=(a[2]-b[2])*(a[1]+b[1]);y+=(a[1]-b[1])*(a[0]+b[0]);z+=(a[0]-b[0])*(a[2]+b[2])});const l=Math.hypot(x,y,z);return [x/l,y/l,z/l]}
-    const lay=(f,n)=>{const l=Math.hypot(n[0],n[2])||1,u=[n[2]/l,-n[0]/l],t=q=>l<.03?[q[0],q[1]]:[q[0]*u[0]+q[1]*u[1],q[2]/Math.max(l,.2)];for(let i=1;i<f.length-1;i++)k.tri(V(f[0]),V(f[i]),V(f[i+1]),[t(f[0]),t(f[i]),t(f[i+1])])}
-    paint(ink,SLATE,()=>{for(const f of up)lay(f,normal(f))})
-    k.using({...skirt},()=>{
-      for(const [a,b] of edges.values())if(a[2]>base+.01||b[2]>base+.01)k.quad([a[0],base,a[1]],[b[0],base,b[1]],V(b),V(a))
-      const ring=[],left=[...edges.values()];let q=left[0][0];while(left.length){const i=left.findIndex(e=>key(e[0])===key(q));if(i<0)break;ring.push([q[0],q[1]]);q=left.splice(i,1)[0][1]}
-      k.lid(ring,base,[],true)
-    })
-    if(over)k.using({ink,kind:SLATE,loose:true},()=>{
-      for(const [a,b,f] of edges.values()){
-        const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=normal(f),o=[-(b[1]-a[1])/l,(b[0]-a[0])/l],fall=n[0]*o[0]+n[2]*o[1]
-        if(l<.6||fall<.2||bare((a[0]+b[0])/2,(a[1]+b[1])/2))continue
-        const d=over*fall/n[1],out=q=>[q[0]+o[0]*over,q[1]+o[1]*over,q[2]-d],A=out(a),B=out(b),low=q=>[q[0],q[1],q[2]-.13]
-        lay([A,B,b,a],n);lay([low(a),low(b),low(B),low(A)],[-n[0],-n[1],-n[2]]);k.quad(V(low(A)),V(low(B)),V(B),V(A))
-      }
-    })
-  }
   /** A gallery roof along a wall: outer edge, ridge and inner edge as lists of [x, z, y]. */
   const ridge=(outer,top,inner,base,o)=>{const f=[];for(let i=0;i<top.length-1;i++)f.push([outer[i],outer[i+1],top[i+1],top[i]],[top[i],top[i+1],inner[i+1],inner[i]]);cap(f,base,o)}
   /** Corbels in three steps with small arches between them, that carry a storey standing out by `out`; y0 to y1. */
@@ -67,8 +43,6 @@ function more(k,ground,p){
         for(const [a,b] of [[c-e/2,c-r],[c+r,c+e/2]])k.quad(at(a,s,out),at(b,s,out),at(b,y1,out),at(a,y1,out))}
     })
   }
-  /** A plain iron spike with a knob near its foot. */
-  const spike=(x,y,z,h)=>loose('#565a5c',IRON,()=>{k.cone(x,z,.1,.025,y-.3,y+h,6);k.cone(x,z,.05,.17,y+h*.16,y+h*.22,8);k.cone(x,z,.17,.05,y+h*.22,y+h*.28,8)})
   const pane={n:1,w:.5,h:.8,kind:'rect',over:false,back:'dark',deep:.5,sill:false},slit={...pane,w:.18,h:1.2,deep:.7},loop=(w,h,o)=>({...pane,w,h,...o})
   const cross=(w,h)=>({n:2,w:w/2-.06,h,gap:.12,kind:'rect',over:false,back:'pane',deep:.3,frame:[TRIM,.2],bars:[1,2,TRIM]}),twin=(w,h)=>({n:2,w:w/2-.06,h,gap:.12,kind:'pointed',over:false,back:'pane',deep:.35,frame:[TRIM,.18],shaft:TRIM})
   /** Windows of two lights with a pointed arch and a small opening over them. */
@@ -86,12 +60,6 @@ function more(k,ground,p){
     loose(ink,WOOD,()=>{block(f,u0,u1,y0,y0+(y1-y0)*.5,out);block(f,u0,u1,y1-.18,y1,out);const n=Math.max(2,Math.round(w/.95));for(let i=0;i<=n;i++){const u=u0+(w-.12)*i/n;block(f,u,u+.12,y0,y1,out+.02,out-.12)}for(const u of [u0,u1-.1])block(f,u,u+.1,y0,y1,out);const s=Math.max(2,Math.round(w/1.7));for(let i=0;i<s;i++){const u=u0+.2+(w-.4)*i/(s-1);k.beam(q(u,y0-strut,.05),q(u,y0,out-.15),.16);k.beam(q(u,y0-.05,0),q(u,y0-.05,out),.16)}})
     loose('#5f6b70',GLASS,()=>block(f,u0+.05,u1-.05,y0+(y1-y0)*.5,y1-.18,out-.08))
     loose(roof,SLATE,()=>{const a=q(u0-.25,y1-.05,out+.35),b=q(u1+.25,y1-.05,out+.35),c=q(u1+.25,y1+rise,0),d=q(u0-.25,y1+rise,0);k.quad(a,b,c,d);k.quad(d,c,b,a);k.tri(a,d,q(u0-.25,y1-.05,0),[[0,0],[1,1],[1,0]]);k.tri(b,q(u1+.25,y1-.05,0),c,[[0,0],[1,0],[1,1]])})
-  }
-  /** A gallery of wood on the inner side of a wall: floor, posts, breast of boards. path: its open edge, back: metres to the wall. */
-  function gallery(path,y,top,back,{every=2.4,high=1.05,legs}={}){
-    loose(OAK,WOOD,()=>{for(let i=0;i<path.length-1;i++){const f=face(path[i],path[i+1]),n=Math.max(1,Math.round(f.long/every)),q=(u,h,o)=>{const [x,z]=f.at(u,o);return [x,h,z]}
-      block(f,0,f.long,y-.16,y,.05,-back);block(f,0,f.long,y,y+high,.04,-.04);block(f,0,f.long,y+high,y+high+.1,.08,-.08);block(f,0,f.long,top-.2,top,.1,-.1)
-      for(let j=0;j<=n;j++){const u=Math.min(f.long-.09,Math.max(.09,f.long*j/n));k.beam(q(u,legs??y-.2,0),q(u,top,0),.18);k.beam(q(u,top-.9,0),q(Math.min(f.long,u+.7),top-.1,0),.11);if(legs===undefined)k.beam(q(u,y-1.1,-back),q(u,y-.15,-.1),.14)}}})
   }
 
   /* ---- The keep ---- */

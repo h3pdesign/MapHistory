@@ -1,6 +1,6 @@
 // Package the TV viewer's offline layers from the same sources as the web app.
 import {mkdir,readdir,readFile,writeFile,copyFile,rename,rm} from 'node:fs/promises'
-import {regions,studyRegions} from '../src/regions.js'
+import {regions,sheetFile,studyRegions,terrainFile,todayFile} from '../src/regions.js'
 import {category,colors,period,periods,shapes as pictograms,sitePeriod} from '../src/symbols.js'
 import {readDEM,readDetail} from '../src/geo.js'
 import {fromGrid} from '../src/relief.js'
@@ -88,6 +88,8 @@ function smooth({values,nx,ny}){
   return src
 }
 
+// The ships register is not in the repository. ships.mjs writes it from data/.
+await run(process.execPath,['scripts/ships.mjs'])
 // World atlas
 for(const file of ['earth-height.png','roberts1784.webp','grenadiers.mp3'])await copy(file)
 await mkdir(out+'/music',{recursive:true})
@@ -164,11 +166,15 @@ const collection=[],registers=[]
 const range=item=>item[2]==null&&item[3]==null?null:item.slice(2,4)
 for(const region of regions){
   const {id,name,maps,gain}=region
-  const field=await dem('public/'+id+'.tif')
+  const field=await dem('public/'+terrainFile(region))
   const {nx,ny,width,depth,min,max,bounds}=field,[w,s,e,n]=bounds
-  const layers=maps.map(m=>({file:m.id+(m.partial||m.webp?'.webp':'.jpg'),title:pair(m.name),year:pair(m.year)}))
-  for(const layer of layers)await copy(layer.file)
-  await copy(id+'-modern.webp')
+  const layers=maps.map(m=>({from:sheetFile(m),file:sheetFile(m).replace('regional/','').replace('/','-'),title:pair(m.name),year:pair(m.year)}))
+  for(const layer of layers){
+    await copy(layer.from,layer.file)
+    delete layer.from
+  }
+  // The app reads a picture by its content, so the satellite pictures keep this name too.
+  await copy(todayFile(region),id+'-modern.webp')
   await writeFile(out+'/'+id+'.levels',levels(smooth(field),min,max))
   collection.push({id,title:pair(name),nx,ny,width,depth,min,max,bounds,gain,layers})
   await save(id,sites.filter(r=>r.lon>=w&&r.lon<=e&&r.lat>=s&&r.lat<=n).map(r=>({
