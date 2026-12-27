@@ -145,6 +145,7 @@ struct OrdersTV: View {
                 Text(book.view=="cards" && shown<data.orders.count ? tr("\(shown) of \(data.orders.count) orders","\(shown) von \(data.orders.count) Orden"):
                     tr("\(data.orders.count) orders, \(tr.number(data.total)) houses on the map","\(data.orders.count) Orden, \(tr.number(data.total)) Häuser auf der Karte")).font(.small).foregroundStyle(Color.quiet).monospacedDigit().accessibilityIdentifier("orderCount")
                 Spacer()
+                NavigationLink(value:Destination.museum("orders")) {Label(tr("Museum","Museum"),systemImage:"building.columns")}.buttonStyle(.tv).accessibilityIdentifier("museum")
                 NavigationLink(value:Destination.history(area:OrdersData.area)) {Label(tr("On the map","Auf der Karte"),systemImage:"mappin.and.ellipse")}.buttonStyle(.tv)
                 MusicButton(tr:tr)
             }.focusSection()

@@ -16,5 +16,9 @@ export const stories=[
   {id:'napoleon',years:[1769,1840],steps:16,minutes:7,image:'art/works/david-napoleon-crossing-the-alps.webp',
     name:['Napoleon’s rise and fall','Napoleons Aufstieg und Fall'],
     text:['From a house in Corsica to the crown in Notre-Dame, into the Russian snow and to an island in the Atlantic.','Von einem Haus auf Korsika zur Krone in Notre-Dame, in den russischen Schnee und auf eine Insel im Atlantik.'],
-    load:()=>import('./napoleon.js')}
+    load:()=>import('./napoleon.js')},
+  {id:'longitude',years:[1530,1884],steps:14,minutes:6,image:'longitude.webp',
+    name:['Lost at sea: the longitude','Verloren auf See: der Längengrad'],
+    text:['A fleet on the rocks, a prize of 20,000 pounds and a carpenter who builds a watch against the Moon.','Eine Flotte auf den Felsen, ein Preis von 20.000 Pfund und ein Zimmermann, der mit einer Uhr gegen den Mond antritt.'],
+    load:()=>import('./longitude.js')}
 ]
