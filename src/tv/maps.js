@@ -133,7 +133,7 @@ export function picture(next){
   }
   frame=next
   renew()
-  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot}=frame,cold=frame.ice?.length?frame.ice:null,years=history?frame.years:null,layer=layerOf(frame.chart)
+  const {w,h,dpr,globe,lon,lat,tilt,scale,alpha,noRoutes,noRoads,europeRoads,noSmall,rails,faiths,zoom,river,history,foot,lands}=frame,cold=frame.ice?.length?frame.ice:null,years=history||lands?frame.years:null,layer=layerOf(frame.chart)
   globalThis.devicePixelRatio=dpr
   if(next.shipSize!==sized){sized=size.value=next.shipSize;size.oninput()}
   if(next.shipStyle!==styled){styled=look.value=next.shipStyle;look.onchange()}
@@ -173,6 +173,8 @@ export function picture(next){
   layer.base(ctx,view)
   view.roads(ctx)
   if(history){outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
+  // A museum shows only the lands of a year and writes the names itself.
+  if(lands){flush();return {credit:'',ready:true,canvas:canvas.canvas.id}}
   if(chosen&&!chosen.place)highlight(ctx,view,view.marks,chosen)
   const boxes=frame.boxes.map(([a,b,c,d,text])=>Object.assign([a,b,c,d],{text}))
   if(!view.city)frost.places(ctx,view,boxes)

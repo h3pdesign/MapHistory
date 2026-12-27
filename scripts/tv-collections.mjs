@@ -34,6 +34,7 @@ import {packCivilisations} from './tv-civilisations.mjs'
 import {packScience} from './tv-science.mjs'
 import {packStories} from './tv-stories.mjs'
 import {packSlaveTrade} from './tv-slavetrade.mjs'
+import {packEnlightenment} from './tv-enlightenment.mjs'
 import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
@@ -415,6 +416,11 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
 await packMuseums({out,save,pair,families,run,sips,known})
 await packStories({out,save,copy,known})
 await packSlaveTrade({out,save,known})
+await packEnlightenment({out,save,known,paint:async(svg,name,wide,high,size)=>{
+  await writeFile(out+'/'+name+'.svg',svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" `))
+  await run(sips,['-s','format','png','-Z',String(size),out+'/'+name+'.svg','--out',out+'/'+name+'.png'])
+  await rm(out+'/'+name+'.svg')
+}})
 await packBiology({out,save,copy,known,run,sips})
 // Painters at work. TV/EaselPicture.swift and TV/AtelierTV.swift do for the app what src/painting.js, studio.js and atelier.js do.
 {
