@@ -531,3 +531,29 @@ f Q=A·v|Q flow, A cross-section, v speed|Q Durchfluss, A Querschnitt, v Tempo
 ~ The builders mixed heavy stone into the concrete below and light volcanic stone above, and made the shell thinner towards the top.|Die Bauleute mischten unten schweres und oben leichtes vulkanisches Gestein in den Beton und machten die Schale nach oben dünner.
 ! The opening at the top saves weight where it would press most. No larger dome of plain concrete has been built since.|Die Öffnung oben spart Gewicht, wo es am meisten drücken würde. Eine größere Kuppel aus Beton ohne Eisen wurde seither nicht gebaut.
 m about 43 metres wide, as high as it is wide|rund 43 Meter weit, so hoch wie weit||
+= 1642|Pascal's calculating machine
+? Can wheels carry the ten without a human being?|Können Räder den Zehner ohne einen Menschen übertragen?
+~ A wheel that turns from nought to nine slowly lifts a weighted lever. On the step from nine to nought the lever falls and pushes the next wheel on by one.|Ein Rad, das sich von null bis neun dreht, hebt langsam einen beschwerten Hebel. Beim Schritt von neun auf null fällt er und schiebt das nächste Rad um eins weiter.
+! Even 99,999 + 1 works, because each lever brings its own force. The wheels turn only one way, so one subtracts by adding the complement.|Selbst 99.999 + 1 gelingt, weil jeder Hebel seine eigene Kraft mitbringt. Die Räder drehen nur in eine Richtung, darum zieht man ab, indem man das Komplement addiert.
+f a-b=N-((N-a)+b)|N the number of nines, for example 999,999|N die Zahl aus lauter Neunen, etwa 999.999
+= 1822|Babbage's difference engine
+? How does one calculate a table without multiplying?|Wie berechnet man eine Tafel, ohne zu multiplizieren?
+~ In a table of squares the steps grow by 2 each time. So one keeps the last value and the last step and only adds.|In einer Tafel der Quadratzahlen wachsen die Schritte jedes Mal um 2. Man merkt sich also den letzten Wert und den letzten Schritt und addiert nur.
+! 1, 4, 9, 16, 25: each number comes from two additions. Wheels can do that.|1, 4, 9, 16, 25: Jede Zahl entsteht aus zwei Additionen. Das können Räder.
+f (n+1)^2=n^2+2n+1||
+= 1918|Enigma cipher machine
+? How many settings does an Enigma have?|Wie viele Einstellungen hat eine Enigma?
+~ Three out of five rotors in any order give 60 ways, their positions 17,576, and ten cables on the plugboard about 151 million million.|Drei von fünf Walzen in beliebiger Folge ergeben 60 Möglichkeiten, ihre Stellungen 17.576 und zehn Kabel am Steckerbrett rund 151 Billionen.
+! One weakness stays: no letter ever turns into itself. With this Bletchley Park found the place of guessed words.|Eine Schwäche bleibt: Kein Buchstabe wird je zu sich selbst. Damit fand Bletchley Park die Stelle vermuteter Wörter.
+f 60·26^3·\frac{26!}{6!·10!·2^{10}}≈1.6·10^{20}||
+= 1937|Relay adding circuit
+? Can switches add?|Können Schalter addieren?
+~ George Stibitz took old telephone relays, two lamps and strips of a tobacco tin home and wired them on the kitchen table.|George Stibitz nahm alte Telefonrelais, zwei Lämpchen und Streifen einer Tabakdose mit nach Hause und verdrahtete sie auf dem Küchentisch.
+! The lamps showed the sum of two binary digits: 1 + 1 lights the second lamp, for binary 10.|Die Lampen zeigten die Summe zweier Binärziffern: 1 + 1 lässt die zweite Lampe leuchten, binär 10.
+f 1+1=10|written in the binary system|im Zweiersystem geschrieben
+= 1948|The Manchester Baby runs a program from memory
+? Does an electronic memory hold long enough for a program?|Hält ein elektronischer Speicher lange genug für ein Programm?
+~ Tom Kilburn wrote 17 orders. They looked for the largest factor of 2 to the power of 18 by trying one number after another.|Tom Kilburn schrieb 17 Befehle. Sie suchten den größten Teiler von 2 hoch 18, indem sie eine Zahl nach der anderen probierten.
+! After 52 minutes and about 2.1 million instructions the right answer stood on the screen.|Nach 52 Minuten und etwa 2,1 Millionen Befehlen stand die richtige Antwort auf dem Bildschirm.
+f 2^{18}=262144=2·131072||
+m 32 words of 32 bits|32 Wörter zu 32 Bit|many billions of bytes in a telephone|viele Milliarden Byte in einem Telefon
