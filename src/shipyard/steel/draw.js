@@ -12,6 +12,7 @@ import {hullOf,lineAt} from './hull.js'
  * holds: rooms [part, from, to, floor, ceiling, fill, from abreast, to abreast, name]. platforms: [part, [[x, z], ...], width of the line].
  * walls: the skins in the side, {at, lean, list: [[x, y], ...], to}, from inside, wallFill: what lies outside each of them.
  * plates: armour [part, from, to, foot, top, mm, inset at the foot, inset at the top], deckPlates [part, from, to, height, mm, slope: [width, foot, inset at the foot]].
+ * sideRooms: more rooms like holds, off the middle and so only in the cross-section.
  * For liners: topHolds: rooms in the houses, like holds. furnish, across: what stands in a room by its fill, from the side and in the cross-section. funnelMarks: rings on the funnels
  * [from, to, colour] by share of the height. over(kit): drawn on top from above, onSide(kit): on the hull from the side. davits: extra draws the boats of the side view. details(kit): the last sheet for a ship without guns, who then has no sheet on armour.
  * profile(kit): all above the deck in the side view, traced on a yard plan with the pen of profile.js. Without it the forms of the 3D model are drawn.
@@ -133,7 +134,7 @@ export function steelDraw(ship){
       const next=walls[i+1],up=Math.min(w.to,top),zs=span(Math.max(tank,low+.3),up,.5).concat(up),a=zs.map(z=>[wallAt(w,x,z),z]),b=zs.map(z=>[next?wallAt(next,x,Math.min(z,next.to)):W(z)-.05,z]).reverse()
       inner.push(part(ship.wallFill[i],both(s=>area([...a,...b].map(([y,z])=>[s*y,z]),ship.wallFill[i]==='oil'?OIL:ship.wallFill[i]==='coal'?'#4b4642':'#fff',{w:.45,o:ship.wallFill[i]==='oil'?.75:1}))),part('torpedo',both(s=>line(a.map(([y,z])=>[s*y,z]),{w:i?.7:1,c:BOOT}))))
     })
-    for(const [id,,,z,z2,f,from,to] of holds.filter(q=>x>=q[1]&&x<q[2])){
+    for(const [id,,,z,z2,f,from,to] of [...holds,...ship.sideRooms||[]].filter(q=>x>=q[1]&&x<q[2])){
       const mid=(z+z2)/2,w=Math.max(.4,edge&&walls[0].to>mid?wallAt(walls[0],x,mid)-.05:W(z+.5)-.1),b=Math.max(z,low+.25),lanes=from==null?[[-w,w]]:ship.asPlanned?[[Math.max(-w,from),Math.min(w,to)]]:from>0?[[from,Math.min(w,to)],[-Math.min(w,to),-from]]:from===0&&to>50?[[0,w],[-w,0]]:[[Math.max(-w,from),Math.min(w,to)]]
       if(b>z2-.4)continue
       inner.push(part(id,lanes.filter(([y,y2])=>y2>y).map(([y,y2])=>[box(y,b,y2,z2,tone(f),{w:.5}),crossIn(f)?crossIn(f)(y,y2,b,z2):f==='boiler'?boilers(y,y2,b,z2):f==='turbine'?turbines(y,y2,b,z2):f==='diesel'||f==='diesel2'?span(y+2.4,y2-1.6,3.1).map((q,i)=>[area([[q-1,b+.3],[q+1,b+.3],[q+.7,b+2],[q-.7,b+2]],SIDE,{w:.45}),ring(q,b+1.2,.62,{f:PALE,w:.45}),box(q-.42,b+2,q+.42,b+4.4,PALE,{w:.4}),box(q-.7,b+3.7,q+.7,b+4.3,DIM,{w:.35}),box(q-.2,b+4.4,q+.2,b+4.9,DIM,{w:.3}),span(3.2,4.7,.72).map(k=>ring(q+(i%2?.95:-.95),b+k,.3,{f:PALE,w:.45}))]):id==='magazine'&&!gun?span(y+.6,y2-.5,.9).map(q=>box(q-.2,b+.15,q+.2,Math.min(z2-.3,b+1.6),'#c7ad5a',{w:.25})):id==='shellRoom'&&!gun?span(y+.6,y2-.5,.9).map(q=>shellAt(q,b+.1,ship.shell?.r||.15,1.6)):
@@ -226,6 +227,8 @@ export function steelDraw(ship){
   /* ---- armour ---- */
   function armour({key='r'}={}){
     const m=c.B/2+7,sign=(x,z,mm,s=15)=>words(x,z-s*.034,mm,{s,c:Number(String(mm).split('-').at(-1))>=140?'#fff':INK}),deckSet=deckPlates.filter(q=>q[6]!=='low')
+    // A figure on the armoured deck stands in the middle, or beside the barbette that would cover it.
+    const clear=(a,b)=>{const m=(a+b)/2,g=main.find(q=>Math.abs(q.x-m)<q.d[1]/2+2);if(!g)return m;const r=g.d[1]/2+2.4,s=m<g.x?-1:1;return g.x+s*r>a+2&&g.x+s*r<b-2?g.x+s*r:m}
     return sheet([R[0],-(ship.height+3)*10,R[1],(ship.height+3)*10+(m*2+c.B/2)*10*.72+60],ship.name,[
       area(h.outline,PAPER,{w:.8}),line([[-9,T],[L+9,T]],{w:.6,c:BLUE,dash:'6 4'}),
       plates.map(([id,a,b,z,z2,mm,,,,mm2])=>part(id,area([[a,z],[b,z],[b,Math.min(z2,deck(b))],[a,Math.min(z2,deck(a))]],shade(mm),{w:.5}),sign((a+b)/2,(z+z2)/2,mm2?`${mm2}-${mm}`:mm,Math.min(17,(z2-z)*9)))),
@@ -235,7 +238,7 @@ export function steelDraw(ship){
       many(forms.filter(f=>f.how==null).map(f=>[[f.edge[0][0],f.z],[f.edge[0][0],f.z2],[f.edge.at(-1)[0],f.z2],[f.edge.at(-1)[0],f.z],[f.edge[0][0],f.z]]).concat(funnels.map(f=>[[f.x-f.l/2,f.foot],[f.x+f.rake-f.l/2,f.top],[f.x+f.rake+f.l/2,f.top],[f.x+f.l/2,f.foot]])),{w:.35,c:DIM}),
       (ship.boxes||[]).map(([id,a,b,z,z2,mm])=>part(id,box(a,z,b,z2,shade(mm),{w:.5}),sign((a+b)/2,(z+z2)/2,mm,Math.min(14,(b-a)*22/String(mm).length,(z2-z)*9)))),
       `<g transform="translate(0 ${n((m+2.5)*10)})">${[area(mirror(along(waterHalf,h.from,h.to,2)),PAPER,{w:.7}),
-        deckSet.map(([id,a,b,z,mm])=>part(id,area(mirror(along(x=>Math.max(0,waterHalf(x)-.2),Math.max(a,h.from),Math.min(b,h.to),2)),shade(mm),{w:.6}),words((a+b)/2,-.5,mm,{s:Math.min(17,(b-a)*6),c:mm>=140?'#fff':INK}))),
+        deckSet.map(([id,a,b,z,mm])=>part(id,area(mirror(along(x=>Math.max(0,waterHalf(x)-.2),Math.max(a,h.from),Math.min(b,h.to),2)),shade(mm),{w:.6}),words(clear(a,b),-.5,mm,{s:Math.min(17,(b-a)*6),c:mm>=140?'#fff':INK}))),
         walls.length&&ship.thick.torpedo?part('torpedo',many(both(s=>walls[ship.torpedoWall||0].list.map(([x,y])=>[x,s*y])),{w:1.2,c:BOOT}),words(L*.42,-waterHalf(L*.42)+1.6,ship.thick.torpedo,{s:14})):'',
         main.map((g,i)=>part('barbette',ring(g.x,0,pits.find(p=>p.gun===i)?.r||g.d[1]/2,{f:shade(200),w:.5}),ring(g.x,0,(pits.find(p=>p.gun===i)?.r||g.d[1]/2)-.3,{f:PAPER,w:.4}))),
         [[320,'300 mm +'],[220,'200 +'],[145,'140 +'],[110,'100 +'],[80,'60 +'],[20,'20 +']].map(([mm,t],i)=>[box(L*.2+i*25,-m+2.6,L*.2+5+i*25,-m+.1,shade(mm),{w:.5}),words(L*.2+6+i*25,-m+.5,t,{s:18,anchor:'start'})])
