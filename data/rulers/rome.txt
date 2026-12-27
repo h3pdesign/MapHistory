@@ -68,7 +68,6 @@ battle: 9 lost sent Varus loses three legions
 [tiberius] 8 8 9 4 4 3 | 6 2 3 5 | 2 | 3
 plus: Experienced, thrifty and careful, kept the peace at the frontiers and left a full treasury | Erfahren, sparsam und vorsichtig, hielt an den Grenzen Frieden und hinterließ volle Kassen
 minus: Withdrew to Capri and left Rome to Sejanus and to trials for treason | Zog sich nach Capri zurück und überließ Rom Sejan und den Hochverratsprozessen
-battle: 14 won sent Rhine legions mutiny
 battle: 16 won sent Germanicus defeats Arminius
 battle: 17 won sent Tacfarinas begins a war in North Africa
 battle: 21 won sent Florus and Sacrovir rebel in Gaul
@@ -129,7 +128,7 @@ battle: 115 won sent Jewish revolt devastates Cyrene
 plus: Gave up what could not be held, knew the provinces from his own travels and had the law put in order | Gab auf, was nicht zu halten war, kannte die Provinzen von eigenen Reisen und ließ das Recht ordnen
 minus: Executions at the start and the end of his reign, and a terrible war in Judaea | Hinrichtungen am Anfang und Ende seiner Herrschaft und ein furchtbarer Krieg in Judäa
 battle: 132 won sent Bar Kokhba revolt begins
-battle: 134 won sent Alans threaten Cappadocia
+battle: 134 open sent Alans threaten Cappadocia
 [antoninus] 5 9 10 9 6 8 | 7 10 9 9 | 1 | 2
 plus: 22 years of peace, humane laws and the fullest treasury of his century | 22 Jahre Frieden, menschliche Gesetze und die vollste Staatskasse seines Jahrhunderts
 minus: Never left Italy and passed on dangers at the frontiers unsolved | Verließ Italien nie und gab die Gefahren an den Grenzen ungelöst weiter
@@ -166,7 +165,7 @@ battle: 216 open led Caracalla attacks Arbela
 [macrinus] 2 4 6 3 - 1 | 2 4 3 3 | 4 | 2
 plus: Tried to put pay and coinage back on a sound footing | Versuchte, Sold und Münzen wieder zu ordnen
 minus: Lost to the Parthians, saved on the soldiers and never reached Rome | Unterlag den Parthern, sparte an den Soldaten und kam nie nach Rom
-battle: 217 open led Battle of Nisibis against the Parthians | Schlacht bei Nisibis gegen die Parther
+battle: 217 lost led Battle of Nisibis against the Parthians | Schlacht bei Nisibis gegen die Parther
 battle: 218 lost led Defeat near Antioch against Elagabalus | Niederlage bei Antiochia gegen Elagabal
 [elagabalus] 1 2 2 0 4 1 | 2 0 2 0 | 3 | 2
 plus: Left the daily business to his capable grandmother Julia Maesa | Überließ die Geschäfte seiner fähigen Großmutter Julia Maesa
@@ -376,7 +375,7 @@ battle: 388 lost led Theodosius defeats Magnus Maximus
 ruled: 395-01-17 to 408-05-01
 plus: The East stayed whole under him, though others did the work | Der Osten blieb unter ihm ganz, auch wenn andere die Arbeit taten
 minus: Led by ministers and by his wife, he had John Chrysostom banished | Von Ministern und seiner Frau gelenkt, ließ er Johannes Chrysostomos verbannen
-battle: 400 won sent Goths are massacred in Constantinople
+battle: 400 won sent Fravitta stops the Goths of Gainas at the Hellespont | Fravitta hält die Goten des Gainas am Hellespont auf
 [honorius] 0 3 2 2 3 1 | 2 3 2 0 | 5 | 2
 ruled: 395-01-17 to 423-08-15
 plus: Outlasted seven rivals behind the marshes of Ravenna | Überstand hinter den Sümpfen von Ravenna sieben Gegenkaiser
@@ -414,7 +413,7 @@ battle: 456 lost led Defeat by Ricimer at Piacenza | Niederlage gegen Ricimer be
 [majorian] 8 8 6 7 5 2 | 6 7 7 9 | 5 | 2
 plus: Won back most of Gaul and Spain and made sensible laws, even to protect old buildings | Gewann den größten Teil Galliens und Spaniens zurück und erließ kluge Gesetze, sogar zum Schutz alter Bauten
 minus: Trusted Ricimer, who had him deposed and killed | Vertraute Ricimer, der ihn absetzen und töten ließ
-battle: 458 won led Victory over the Visigoths at Arles | Sieg über die Westgoten bei Arles
+battle: 458 won sent Victory over the Visigoths at Arles | Sieg über die Westgoten bei Arles
 battle: 460 lost sent Vandals seize Majorian’s fleet
 [anthemius] 4 5 3 5 - 1 | 4 5 3 5 | 5 | 1
 plus: Brought East and West together for a last great effort | Brachte Ost und West zu einer letzten großen Anstrengung zusammen

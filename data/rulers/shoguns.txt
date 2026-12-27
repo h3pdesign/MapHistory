@@ -41,7 +41,7 @@ ruled: 1379 to 1408-05-31
 plus: United the two courts, broke the strongest lords and grew rich on trade with China | Vereinte die beiden Höfe, brach die stärksten Fürsten und wurde durch den Handel mit China reich
 minus: Took the title King of Japan from the Ming, which many never forgave | Nahm von den Ming den Titel König von Japan an, was ihm viele nie verziehen
 battle: 1391 won led Victory over the Yamana in Kyoto | Sieg über die Yamana in Kyōto
-battle: 1399 won led Ōuchi Yoshihiro falls at Sakai | Ōuchi Yoshihiro fällt in Sakai
+battle: 1399 won sent Ōuchi Yoshihiro falls at Sakai | Ōuchi Yoshihiro fällt in Sakai
 [yoshimochi] 5 7 5 7 6 2 | 7 6 5 6 | 2 | 1
 ruled: 1408 to 1428-02-03
 plus: Two decades of relative peace in agreement with the great lords | Zwei Jahrzehnte relativer Friede im Einvernehmen mit den großen Fürsten
@@ -63,7 +63,7 @@ battle: 1487 open led Campaign against the Rokkaku in Ōmi | Feldzug gegen die R
 [yoshitane] 5 3 3 4 3 1 | 4 4 3 4 | 5 | 1
 plus: Never gave up and came back after fifteen years | Gab nie auf und kam nach fünfzehn Jahren zurück
 minus: Depended on whichever lord held the capital | War abhängig vom jeweiligen Fürsten, der die Hauptstadt hielt
-battle: 1493 lost led Defeated and captured in Kawachi | In Kawachi besiegt und gefangen
+battle: 1493 lost led Defeated in Kawachi and overthrown | In Kawachi besiegt und gestürzt
 battle: 1511 won sent Victory at Funaokayama in Kyoto | Sieg am Funaokayama in Kyōto
 [yoshiharu] 3 3 2 4 3 4 | 3 4 3 4 | 5 | 1
 ruled: 1527 to 1547
