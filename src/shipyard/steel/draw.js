@@ -264,7 +264,7 @@ export function steelDraw(ship){
       big(15,1590,430,[part('shells',shell.kinds.map(([len,f],i)=>[shellAt(i*1.15,0,shell.r,len,f),line([[i*1.15-shell.r,.16],[i*1.15+shell.r,.16]],{w:.35,c:'#c9a24b'})])),part('charges',shell.charge.map(([len,rr],i)=>box(shell.kinds.length*1.15+i*.75-rr,0,shell.kinds.length*1.15+i*.75+rr,len,i%2?'#d9c9a0':'#c9a24b',{w:.12}))),man(-1.2,0),ruler(-1.8,-.25,4,1,.12,1.6)]),
       planes[0]?big(4.6,1960,750,[part('plane',planeSide(planes[0][0],0,0)),man(-6.8,0),ruler(-5,-.8,10,2,.35,5)]):'',
       big(6,1440,1240,[part('propeller',screw(0,screws[0].r,screws[0].r,screws[0].blades||3)),man(screws[0].r+1.2,0)]),
-      big(Math.min(6,38/(rudders[0].z2-rudders[0].z)),1990,1240,[part('rudder',area(rudders[0].side.map(([a,b])=>[a-rudders[0].x-2,b-rudders[0].z]),DIM,{w:.3})),man(-4.4,0)])])
+      big(Math.min(6,38/(rudders[0].z2-rudders[0].z),46/(rudders[0].x2-rudders[0].x)),1990,1240,[part('rudder',area(rudders[0].side.map(([a,b])=>[a-rudders[0].x-2,b-rudders[0].z]),DIM,{w:.3})),man(-4.4,0)])])
   }
   const kit={h,X,Z,deck,half,forms,guns,main,funnels,paint,under,ship,planes,plane:(k,x,z,turn)=>part('plane',planeSide(k,x,z-.3,Math.cos(turn*Math.PI/180)<0?-1:1))}
   return {draw:{side,long,cross,decks,above,...ship.details?{...ship.thick&&{armour},enlarged:()=>ship.details(kit)}:{armour,enlarged}},hull:h,kit}
