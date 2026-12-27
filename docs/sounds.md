@@ -1,6 +1,6 @@
 # Sounds of the vehicles
 
-Every tank, aircraft, airship and ship of the register has its own sound. The buttons **Engine** (motors, steam, jets) and **Under way** (sails, oars, gliders) on the stage of a model start it, and a line beside them names what is heard. In a 3D sea battle the nearest aircraft and the nearest ship are heard while it plays.
+Every tank, aircraft, airship and ship of the register has its own sound. The buttons **Engine** (motors, steam, jets) and **Under way** (sails, oars, gliders) on the stage of a model start it, and a line beside them names what is heard. In a 3D sea battle the nearest aircraft and the nearest ship are heard while it plays. In the land battles tanks are heard while they roll, aircraft until their troops have landed, and ships off the coast, on the map and in 3D.
 
 No sound is a recording. The browser works all of them out from the data of the real machine when they are wanted, so there is no file to load. Nobody has compared them by ear with a running original, and they cannot be as rich as one.
 
@@ -22,13 +22,19 @@ No sound is a recording. The browser works all of them out from the data of the 
 
 ## Adding a vehicle
 
-A new tank, aircraft or airship needs one line under its id in `tanks`, `planes` or `airships` of `motors.js`, and its engine in `engines` if it is new. A ship needs nothing: her machinery is read from her type, year and the text on her page. Kinds of motor boats and U-boats stand in `boats`. `src/motors.test.js` fails when a vehicle has no engine.
+A new tank, aircraft or airship needs one line under its id in `tanks`, `planes` or `airships` of `motors.js`, and its engine in `engines` if it is new. A ship needs nothing: her machinery is read from her type, year and the text on her page. Kinds of motor boats and U-boats stand in `boats`.
+
+A unit of a land battle that is no infantry, cavalry or artillery needs a line in `fielded` of `motors.js`, by battle and English name. `null` stands for one without an engine.
+
+`src/motors.test.js` fails and names every vehicle or unit that is missing. On the page a missing one has no button **Engine**.
 
 ## Sources and limits
 
 - Looked up: [Maybach tank engines](https://www.panzerworld.com/german-armor-engines), [turns of U-boat screws](http://www.uboatarchive.net/KTB/KTBNotesPropulsion.htm), [Daimler-Benz boat and airship diesels](https://oldmachinepress.com/), [Junkers engines and the G 38](https://www.all-aero.com/), [Somua S 35](https://www.historyofwar.org/), [Char B1 bis and Japanese tanks](https://tanks-encyclopedia.com/), [pitch of ships' horns](https://www.law.cornell.edu/cfr/text/33/86.01).
+- The engines of the 33 tanks and armoured cars added on 27 December 2026 are named after [historyofwar.org](https://www.historyofwar.org/), except those of the T-54, T-62 and Ho-Ni I; their litres and turns are from general knowledge.
 - From general knowledge and not checked one by one: the other engines, sizes and gears of propellers, lengths of track links, speeds of shells, rates of fire, and turns at idle.
 - Where the engine of a boat is not certain, only its kind is named, such as "Diesel engine". The register calls S 2 to S 5 diesel boats; early German motor torpedo boats partly ran on petrol, and this is open.
 - A steamship's machinery follows from her type and year unless her page names it, so a single ship can differ. Where a page leaves it open, the line says that the engine is not known.
+- Of the troop carriers of D-Day only the main type is heard: Dakotas for the American landings and the 3rd Parachute Brigade, Stirlings for the 5th Parachute and the 6th Airlanding Brigade. Halifaxes and Albemarles flew too. The tanks at Omaha are heard as Shermans with the radial engine, those of the 21st Panzer Division as Panzer IV. All this is from general knowledge.
 - How loud the parts are against each other is an estimate.
 - Apple TV has none of these sounds yet.

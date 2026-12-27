@@ -6,6 +6,13 @@ export const wright=story('wright',{
   work:'wright-an-experiment-on-a-bird-in-the-air-pump',outline,line:'#d8b888',
   artist:['Joseph Wright of Derby','Joseph Wright of Derby'],title:['An Experiment on a Bird in the Air Pump','Das Experiment mit dem Vogel in der Luftpumpe'],
   parts:['ground','moon','pump','left','man','lecturer','father','girls','thinker','boy','light'],primed:['#70543c','#54402e'],under:[[20,16,13],[56,40,27],[118,84,50],[212,170,112]],
+  details:{
+    0:['Oil on canvas, 1.83 by 2.44 metres, dated 1768. It hangs in the National Gallery in London.','Öl auf Leinwand, 1,83 mal 2,44 Meter, datiert 1768. Das Bild hängt in der National Gallery in London.'],
+    1:['Two hollow half spheres lie on the table. Guericke had shown with such a pair that two teams of horses cannot pull them apart once the air is out.','Auf dem Tisch liegen zwei hohle Halbkugeln. Mit solchen hatte Guericke gezeigt, dass zwei Pferdegespanne sie nicht trennen, sobald die Luft heraus ist.'],
+    3:['The first sketch is on the back of a self-portrait by Wright. There a common songbird was in the glass, a lark or a thrush. The white cockatoo came later, because it shines.','Die erste Skizze ist auf der Rückseite eines Selbstbildnisses. Dort saß ein einfacher Singvogel im Glas, eine Lerche oder Drossel. Der weiße Kakadu kam später, weil er leuchtet.'],
+    5:['In the glass on the table something pale swims in cloudy water, probably a piece of a skull. It is a memento mori in the laboratory.','Im Glas auf dem Tisch schwimmt etwas Blasses in trübem Wasser, wohl ein Stück Schädel. Es ist ein Memento mori im Labor.'],
+    6:['In September 1768 the picture was shown again, for the visit of the King of Denmark, Christian VII. The King was nineteen and saw all the sights of London.','Im September 1768 wurde das Bild noch einmal gezeigt, zum Besuch des dänischen Königs Christian VII. Der König war neunzehn und sah sich ganz London an.']
+  },
   chapters:[
     ['1734','room','ground',[derby,london],
       ['A painter far from the capital','Ein Maler fern der Hauptstadt'],

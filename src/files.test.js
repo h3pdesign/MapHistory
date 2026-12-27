@@ -4,7 +4,7 @@ import {mkdtemp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {locate,unpacked} from './files.js'
-import {missing,movables,packFolder} from '../vite.config.js'
+import {dropUnused,missing,movables,packFolder} from '../vite.config.js'
 
 test('packed data files read the same as plain ones, and other files stay as they are',async t=>{
   const folder=await mkdtemp(join(tmpdir(),'packed-'))
@@ -23,6 +23,17 @@ test('packed data files read the same as plain ones, and other files stay as the
   // Plain files from the cache of an older version, and empty ones.
   assert.equal(await (await unpacked(new Response(text))).text(),text)
   assert.equal(await (await unpacked(new Response(''))).text(),'')
+})
+test('a build leaves out what only Apple TV shows, and the apps carry no articles',async t=>{
+  const folder=await mkdtemp(join(tmpdir(),'unused-'))
+  t.after(()=>rm(folder,{recursive:true}))
+  for(const name of ['inventions','articles'])await mkdir(join(folder,name))
+  for(const file of ['inventions/lego.svg','inventions/lego.webp','inventions/us22186.webp','articles/index.html'])await writeFile(join(folder,file),'x')
+  await dropUnused(folder,true)
+  assert.deepEqual((await readdir(join(folder,'inventions'))).sort(),['lego.svg','us22186.webp'])
+  assert.deepEqual(await readdir(join(folder,'articles')),['index.html'])
+  await dropUnused(folder,false)
+  assert.ok(!(await readdir(folder)).includes('articles'))
 })
 test('every module reads files through files.js',async()=>{
   const folder=new URL('./',import.meta.url)

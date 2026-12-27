@@ -55,7 +55,7 @@ export const journeyGroups=[
     ['viking-ingvar','c. 1036–1042','Ingvar the Far-Travelled','Ingvar der Weitgereiste'],
     ['viking-hardrada','1066','Harald Hardrada']
   ]},
-  {name:['Age of Discovery','Entdeckungen'],tone:'#2a6099',rows:[
+  {name:['Age of Discovery','Entdeckungen'],first:true,tone:'#2a6099',rows:[
     ['dias','1487–1488','Bartolomeu Dias'],
     ['columbus','1492–1493','Christopher Columbus','Christoph Kolumbus'],
     ['cabot','1497','John Cabot'],
