@@ -335,5 +335,6 @@
 .ribandList span,.ribandList small{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .ribandList strong{overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
 .ribandList.cargoList div{display:grid;gap:0 6px;padding:4px 6px;font-size:12.5px}#atlas .cargoList li>*{grid-template-columns:66px 1fr auto}
+#atlas .clockError{display:grid;gap:4px;margin:6px 0;font-size:12.5px}#atlas .clockError input{width:100%;min-height:32px;margin:0}#atlas .clockError output{justify-self:stretch;min-height:4.6em}#atlas .missList li>*{grid-template-columns:38px 1fr auto}#atlas .zeroList li>*{grid-template-columns:0 1fr auto}
 .ribandList i{grid-column:2/-1;height:3px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--part) 100% no-repeat}
 .ribandList [data-side=B]{--tone:var(--riband-B)}.ribandList [data-side=G]{--tone:var(--riband-G)}.ribandList [data-side=F]{--tone:var(--riband-F)}.ribandList [data-side=I]{--tone:var(--riband-I)}.ribandList [data-side=A]{--tone:var(--riband-A)}
