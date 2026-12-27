@@ -134,7 +134,7 @@ function more(k,ground,p,data){
 }
 
 export const castle=surveyed({
-  id:'charlottenhof',name:['Charlottenhof Palace','Schloss Charlottenhof'],place:['Germany','Deutschland'],spot:[13.0257,52.3962],zero:33,survey:170,park:90,office:'bb',
+  id:'charlottenhof',region:'potsdam',name:['Charlottenhof Palace','Schloss Charlottenhof'],place:['Germany','Deutschland'],spot:[13.0257,52.3962],zero:33,survey:170,park:90,office:'bb',
   look:{wall:[WALL,PLASTER],trim:TRIM,chimneys:false,windows:null,finial:0,roof:[ROOF,PLAIN],parts:[],without:box(-11,-18,12,16)},
   more,level:[[box(-9,-14,8,13),-1.7],[box(-8,13,52,18),-1.7],[box(17.5,-25.5,44.5,-18.5),-2.7],[arc(...P(31,-26),6.4,0,360,24),-2.7]],
   clear:(x,z)=>{const [u,v]=local(x,z);return u>-27&&u<62&&v>-18&&v<17||u>10&&u<52&&v>-50&&v<=-18},
