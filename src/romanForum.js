@@ -1,4 +1,4 @@
-import {ARCADE,ASHLAR,FIGURES,FLUTES,FRIEZE,LATTICE,MERLONS,PLAIN,TILES,at2,back,box,chariot,cornice,disc,drum,frame,gable,horse,lid,limb,pediment,pierced,pool,put,rider,ringLid,side,skirt,statue} from './cityModel.js'
+import {ARCADE,ASHLAR,FIGURES,FLUTES,FRIEZE,LATTICE,MERLONS,PLAIN,TILES,area,at2,back,box,chariot,cornice,disc,drum,frame,gable,horse,lid,limb,pediment,pierced,pool,put,rider,ringLid,side,skirt,statue} from './cityModel.js'
 
 // The monuments of the Forum Romanum. Outlines come from the plan, measures from Platner and Ashby's dictionary where it
 // has them (see docs/history-of-the-world.md); the rest follows what was usual. The last argument of a model holds the year
@@ -160,9 +160,15 @@ const aisles=(m,f,l,w,al,aw,y0,y1)=>{
   for(let i=0;i<4;i++){const j=(i+1)%4,long=i%2?w:l,deep=i%2?l/2-al:w/2-aw;m.quad(p(...o[j],y0),p(...o[i],y0),p(...n[i],y1),p(...n[j],y1),'tile',TILES,long,Math.hypot(deep,y1-y0))}
 }
 
+const wider=({ring},d)=>{
+  const s=Math.sign(area(ring)),n=ring.length,way=i=>{const a=ring[i%n],b=ring[(i+1)%n],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [(b[1]-a[1])/l*s,(a[0]-b[0])/l*s]}
+  return {ring:ring.map(([x,z],i)=>{const [a,b]=way(i+n-1),[c,e]=way(i),k=d/Math.max(.6,1+a*c+b*e);return [x+(a+c)*k,z+(b+e)*k]})}
+}
+
 export const forumModels={
   // The square itself: beaten earth and tufa slabs first, travertine from the time of Caesar on.
-  square(m,parts,h,y,{year}){for(const part of parts)lid(m,part,y+.4,year<-174?S.earth:year<-46?S.old:S.travertine,year<-174?0:year<-46?1.7:2.6)},
+  // It runs on below the steps of the buildings around it.
+  square(m,parts,h,y,{year}){for(const part of parts)lid(m,wider(part,6),y+.4,year<-174?S.earth:year<-46?S.old:S.travertine,year<-174?0:year<-46?1.7:2.6)},
   comitium(m,parts,h,y,{year}){
     const f=frame(parts[0].ring)
     lid(m,parts[0],y+.42,year<-80?S.old:S.white,1.8)

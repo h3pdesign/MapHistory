@@ -1,4 +1,4 @@
-import {ARCADE,HOUSE,LATTICE,PLAIN,SLABS,TILES,WINDOWS,back,box,disc,drum,gable,hip,house,put,side} from './cityModel.js'
+import {ARCADE,INSULA,LATTICE,PLAIN,SLABS,TILES,WINDOWS,back,box,disc,drum,gable,hip,house,put,side} from './cityModel.js'
 
 // The ordinary houses of ancient Rome: blocks of flats (insulae), low houses around an atrium and a garden (domus), houses with
 // shops (tabernae), and workshops with a yard. None of them is a real house of the city: their kinds, storeys and shares follow
@@ -14,7 +14,7 @@ const of=(list,v)=>list[Math.floor(v)%list.length]
 const four=(f,[a0,a1,b0,b1],y)=>[[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(([a,b])=>put(f,a,b,y))
 const smaller=([a0,a1,b0,b1],d)=>[a0+d,a1-d,b0+d,b1-d]
 // Walls around a rectangle, outside or (turned) around a yard. floor: height of a storey, y: where the ground floor begins.
-function walls(m,f,r,low,y,top,ink,{floor=3.4,skin=HOUSE,seed=0,turned=false,bay=3.2,only}={}){
+function walls(m,f,r,low,y,top,ink,{floor=3.4,skin=INSULA,seed=0,turned=false,bay=3.2,only}={}){
   const p=four(f,r,low),q=four(f,r,top)
   for(let i=0;i<4;i++){
     if(only&&!only.includes(i))continue
@@ -99,7 +99,7 @@ function domus(m,e,g,low,y,v,roof,near){
   // The garden: a long pool, low hedges and small trees.
   box(e,g,a0*.35,a1*.35,(b0+b1)/2-.9,(b0+b1)/2+.9,y,y+.45,white,'water')
   for(const s of [-1,1]){box(e,g,a0+1,a1-1,s>0?b1-1.8:b0+1.2,s>0?b1-1.2:b0+1.8,y+.1,y+.7,leaf);for(let i=0;i<3;i++){const [x,,z]=put(g,a0+(a1-a0)*(.2+.3*i),(b0+b1)/2+s*(b1-b0)*.24,0);drum(e,x,z,.9,.15,y+.7,y+2.6,leaf,6);drum(e,x,z,.1,.1,y,y+.8,timber,4)}}
-  box(e,g,-a-.06,a+.06,cut,b+.06,low,y+1.2,dado,null);box(e,g,-1.5,1.5,b,b+.3,y,y+4.1,white);box(e,g,-1.05,1.05,b+.3,b+.36,y,y+3.4,timber);box(e,g,-1.8,1.8,b,b+.5,y+4.1,y+4.4,trim)
+  box(e,g,-a-.06,a+.06,cut,b+.06,y-.2,y+1.2,dado,null);box(e,g,-a-.08,a+.08,-b-.08,b+.08,low,y-.2,stone,null);box(e,g,-1.5,1.5,b,b+.3,y,y+4.1,white);box(e,g,-1.05,1.05,b+.3,b+.36,y,y+3.4,timber);box(e,g,-1.8,1.8,b,b+.5,y+4.1,y+4.4,trim)
   for(const s of [-1,1])if(l>22)shop(e,g,s*l*.3,b,y,(v*13+s*.2+1)%1)
 }
 function insula(m,e,g,low,y,h,v,shape,roof,near,old){

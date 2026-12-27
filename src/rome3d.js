@@ -29,8 +29,10 @@ export const rome3d={
   // Low houses at first; blocks of flats near the centre later. share is the part of the free ground that is built up.
   houses:year=>{
     const huts=year<-600,middle=huts?3.4:year<-300?5.5:year<-60?9.5:year<64?13:15.5
-    return {kind:huts?'huts':year<-60?'republic':year<64?'early':'roman',...(huts?{}:{sizes:[[42,29],[30,20],[22,14],[15,11],[11,9],[9,7]],gap:1.6}),share:huts?.3:year<-378?.6:year<=410?.97:Math.max(.25,.97-(year-410)/230*.75),tall:far=>huts?middle:Math.max(5.5,middle*(1.12-far/4200))}
+    return {kind:huts?'huts':year<-60?'republic':year<64?'early':'roman',...(huts?{}:{sizes:[[42,29],[30,20],[22,14],[15,11],[11,9],[9,7],[9,7],[7,6]],gap:1.2}),share:huts?.3:year<-378?.6:year<=410?.97:Math.max(.25,.97-(year-410)/230*.75),tall:far=>huts?middle:Math.max(5.5,middle*(1.12-far/4200))}
   },
+  // Lanes of earth, later paved with dark stone.
+  soil:year=>year<-174?'#bda880':year<-20?'#b5a586':'#aca08a',
   gates:/^Porta/,shapes:forumModels,house:romanHouse,person:roman,
   // What the info panel says, before the sources.
   about:[`<h2>What is known, what is rebuilt</h2>
@@ -66,7 +68,7 @@ export const rome3d={
   clear:[
     // The northern Campus Martius stayed open until the city grew over it. The plan has no line for that.
     [-60,50,'#b3ba83',[[12.4660,41.9005],[12.4700,41.8955],[12.4735,41.8968],[12.4790,41.8972],[12.4815,41.8962],[12.4822,41.9000],[12.4815,41.9040],[12.4775,41.9110],[12.4752,41.9110],[12.4745,41.9060],[12.4720,41.9025]]],
-    [-300,null,'#d3c5a3',[[12.4838,41.8930],[12.4851,41.8931],[12.4880,41.8925],[12.4904,41.8914],[12.4898,41.8904],[12.4872,41.8908],[12.4850,41.8915]]],
+    [-300,null,'#cbbd9c',[[12.4838,41.8930],[12.4851,41.8931],[12.4866,41.8929],[12.4872,41.8922],[12.4869,41.8913],[12.4850,41.8915]]],
     [100,null,'#d9cfb8',[[12.4836,41.8958],[12.4850,41.8962],[12.4876,41.8937],[12.4884,41.8928],[12.4868,41.8925],[12.4843,41.8943]]],
     [90,null,'#b5b184',[[12.4846,41.8896],[12.4853,41.8911],[12.4895,41.8903],[12.4908,41.8896],[12.4896,41.8866],[12.4878,41.8864]]],
     [-500,null,'#c4bd95',[[12.4815,41.8921],[12.4816,41.8931],[12.4833,41.8942],[12.4840,41.8932],[12.4826,41.8916]]]
