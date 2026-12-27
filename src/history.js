@@ -1492,7 +1492,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     slice()
     return span()
   }
-  // The years of a region on the map. `at` is a longitude and latitude or another region to look at.
+  // The years of a region on the map. `at` is a longitude and latitude, with a zoom if wanted, or another region to look at.
   async function openYears(id,lo,hi,at){
     if(!areas.some(a=>a.id===id))return
     search.value=''
@@ -1503,7 +1503,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(lo!==undefined)setRange(lo,Math.max(lo+1,hi))
     const other=areas.find(a=>a.id===at),place=at?.split(',').map(Number)
     if(other)camera(...other.view)
-    else if(place?.length===2&&place.every(Number.isFinite))camera(...place,40)
+    else if((place?.length===2||place?.length===3)&&place.every(Number.isFinite))camera(place[0],place[1],place[2]||40)
   }
   // A campaign that plays by day and hour, at one of its moments. From an earlier moment its ships sail there.
   async function openDays(id,file,voyage,moment){

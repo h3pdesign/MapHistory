@@ -240,6 +240,11 @@
 .feature .now img{outline:2px solid #e9b45f;outline-offset:2px}
 .castles3d .about nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px}
 .castles3d .about nav a{color:#e9c890;text-underline-offset:3px}
+.castles3d .map{grid-column:1/-1;position:relative;display:block;aspect-ratio:20/9;overflow:hidden;color:#e4d8c4}
+.castles3d .map img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .15s}
+.castles3d .map:hover img{filter:brightness(1.08)}
+.castles3d .map span{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 14px;background:linear-gradient(#17130f00,#17130fe6);font-size:14px}
+.castles3d .map strong{display:block;font:normal 23px/1.3 var(--serif);color:#fff}
 .castles3d li{flex-basis:196px}
 .castles3d li img{height:122px;object-position:50%}
 .feature li a:hover img{filter:brightness(1.16)}
@@ -394,6 +399,7 @@
   .flat section{flex-direction:column}
   :is(.sectionCards,#art) .feature{grid-template-columns:minmax(0,1fr)}
   .feature .cover{height:200px}
+  .castles3d .map{margin-top:14px;aspect-ratio:4/3}
   .feature .about{padding:16px 16px 4px}
   :is(#start,#art) .feature h2{font-size:24px}
   .feature .all{display:block;margin-top:14px;text-align:center}
