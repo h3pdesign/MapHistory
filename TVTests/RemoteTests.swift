@@ -8,7 +8,7 @@ final class RemoteTests: XCTestCase {
     private func launch(_ entry:String="",_ more:[String]=[]) -> XCUIApplication {
         continueAfterFailure=false
         let app=XCUIApplication()
-        app.launchArguments=["-languageDE","NO","-battleTone","original","-pro","YES","-open",entry]+(more.contains("-introduction") ? []:["-introduction","NO"])+more
+        app.launchArguments=["-languageDE","NO","-battleTone","original","-pro","YES","-open",entry]+(more.contains("-introduction") ? []:["-introduction","NO"])+(more.contains("-battleGround") ? []:["-battleGround","plan"])+more
         app.launch()
         return app
     }
@@ -324,6 +324,40 @@ final class RemoteTests: XCTestCase {
         focus(app.buttons["Map"],.up,in:app)
         remote.press(.select)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"label CONTAINS 'Map colours'")).firstMatch.waitForExistence(timeout:10))
+    }
+
+    /// A land battle changes from the plan on its relief to the landscape and back.
+    func testLandscape() {
+        let app=launch("battles/waterloo")
+        focus(app.buttons["Map"],.up,in:app)
+        remote.press(.select)
+        let view=app.buttons["View"]
+        for (key,name) in [(XCUIRemote.Button.up,"Landscape"),(.down,"3D terrain")] {
+            focus(view,.down,in:app)
+            remote.press(.select)
+            sleep(1)
+            remote.press(key);remote.press(.select)
+            let there=NSPredicate(format:"value == %@",name)
+            XCTAssertEqual(XCTWaiter().wait(for:[XCTNSPredicateExpectation(predicate:there,object:view)],timeout:10),.completed,name)
+            sleep(2)
+            XCTAssertEqual(app.descendants(matching:.any).matching(NSPredicate(format:"label == 'Models' OR label BEGINSWITH 'Models,'")).firstMatch.exists,name=="Landscape")
+            snapshot("Waterloo "+name)
+        }
+    }
+    private func play(_ battles:[String]) {
+        for id in battles {
+            let app=launch("battles/"+id,["-battleGround","land","-full","YES","-phase","3.5","-play","YES"])
+            sleep(5)
+            XCTAssertEqual(app.state,.runningForeground,id)
+            snapshot("Landscape "+id)
+            app.terminate()
+        }
+    }
+    func testLandscapes() {
+        play(["lutzen","nordlingen","marengo","austerlitz","jena","eylau","wagram","salamanca","borodino","leipzig","waterloo","rivoli","pyramids","friedland","aspern","vitoria","dresden"])
+    }
+    func testLaterLandscapes() {
+        play(["ligny","gravelotte","sedan","dday","omaha","bullrun","shiloh","antietam","fredericksburg","chancellorsville","vicksburg","gettysburg","chickamauga","chattanooga","wilderness","petersburg"])
     }
 
     /// Every battle of the website opens. In a debug build, data that the app cannot read stop it.

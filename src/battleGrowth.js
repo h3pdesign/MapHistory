@@ -215,6 +215,8 @@ export function growth(scene,uniforms,{at,plan,cover,photo,scene:{season,trees=[
   let part=1
   return {
     count:{trees:wood.length,houses:lots.flat().length},
+    /** All squares, which the Apple TV app draws itself, see src/tv/fields.js. */
+    squares:all,
     /** share of the trees that stand, plain: only light forms, dark: with shadows. Trees go one after the other, not at once. */
     update(camera,frustum,rise,shown,{share=1,plain=false,dark=true}={}){
       part=Math.max(share,part-.02)

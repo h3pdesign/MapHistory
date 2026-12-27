@@ -5,7 +5,7 @@ export function pulley(b){
   let ropes=3,load=500,pulled=0,way=1
   const redraw=b.sheet((c,w,h)=>{
     const x=w*.42,top=h*.12,MAX=h*.36,lift=pulled/ropes,low=h*.7-lift,wheels=Math.ceil(ropes/2),r=Math.min(15,w*.026),span=r*2.5
-    c.strokeStyle='#8a6237';c.lineWidth=11;line(c,[w*.12,h*.96],[x+20,top-14]);line(c,[w*.2,h*.96],[x+20,top-14])
+    for(const [wide,colour] of [[13,'#5b3d1f'],[8,'#8a6237'],[2.5,'#b98a55']]){c.strokeStyle=colour;c.lineWidth=wide;line(c,[w*.12,h*.96],[x+20,top-14]);line(c,[w*.2,h*.96],[x+20,top-14])}
     c.fillStyle='#8a6237';c.fillRect(x-span*wheels/2-12,top-14,span*wheels+40,13)
     // Strands between the upper and the lower block
     c.strokeStyle=ink.sun;c.lineWidth=2.2
@@ -15,7 +15,7 @@ export function pulley(b){
     c.fillStyle='#c98b4e';const odd=ropes%2;for(let i=0;i<Math.ceil(ropes/2);i++)disc(c,left+(odd?1:3)*r+i*4*r,top+r,r);for(let i=0;i<Math.floor(ropes/2);i++)disc(c,left+(odd?3:1)*r+i*4*r,low-r,r)
     // The block that holds the lower wheels, and the end of the rope tied to it or to the beam
     c.fillStyle='#8a6237';c.fillRect(left-6,low-3,(ropes-1)*r*2+12,7);c.strokeStyle=ink.sun;if(odd)line(c,[left,low-r],[left,low]);else line(c,[left,top-4],[left,top+r])
-    const s=26+load/2500*44;c.strokeStyle=ink.line;c.lineWidth=4;line(c,[x,low],[x,low+16]);c.fillStyle='#b8b3a6';c.fillRect(x-s/2,low+16,s,s*.8);c.fillStyle='#0e191d';c.textAlign='center';c.textBaseline='middle';c.fillText(num(load),x,low+16+s*.4)
+    const s=26+load/2500*44;c.strokeStyle=ink.line;c.lineWidth=4;line(c,[x,low],[x,low+16]);const stone=c.createLinearGradient(x-s/2,low+16,x+s/2,low+16+s*.8);stone.addColorStop(0,'#dcd7ca');stone.addColorStop(1,'#8d887b');c.fillStyle=stone;c.beginPath();c.roundRect(x-s/2,low+16,s,s*.8,3);c.fill();c.fillStyle='#0e191d';c.textAlign='center';c.textBaseline='middle';c.fillText(num(load),x,low+16+s*.4)
     c.strokeStyle=ink.warm;c.lineWidth=2.5;const long=18+load/ropes/1000*w*.14;arrow(c,end+w*.16,h*.62+pulled*.12,end+w*.16+long*.75,h*.62+pulled*.12+long*.66);c.fillStyle=ink.warm;c.textAlign='left';c.fillText(num(load/ropes)+' kg',Math.min(w-70,end+w*.16+long*.75+8),h*.62+pulled*.12+long*.66)
     c.textBaseline='alphabetic';c.fillStyle=ink.soft;const sx=w-150>end+w*.05?w-150:end+20;c.fillText(say('Rope pulled in: ','Eingezogenes Seil: ')+num(pulled/MAX*3*ropes,1)+' m',sx-10,22,w-sx);c.fillText(say('Load raised: ','Last gehoben: ')+num(pulled/MAX*3,1)+' m',sx-10,42,w-sx)
     redraw.max=MAX
