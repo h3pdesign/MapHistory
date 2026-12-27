@@ -83,3 +83,6 @@ export function broken({F,u:use,loose,block,B:{lump}},{frame,ink}={}){
   })
   return {teeth,framed}
 }
+
+/** The strip of land in front of a high wall, from `inside` to `outside` metres off its line, no higher than y: else the slope of the terrain model bulges through the wall. */
+export const strip=(path,inside,outside,y)=>{const off=(p,i,d)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [p[0]-(b[1]-a[1])/l*d,p[1]+(b[0]-a[0])/l*d]};return [[...path.map((p,i)=>off(p,i,-inside)),...path.map((p,i)=>off(p,i,outside)).reverse()],(x,z,natural)=>Math.min(natural,y)]}

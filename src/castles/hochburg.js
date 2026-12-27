@@ -1,6 +1,6 @@
 import {inValley} from './valley.js'
 import town from './towns/hochburg.js'
-import {broken,builder} from './upper.js'
+import {broken,builder,strip} from './upper.js'
 import {ASHLAR,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,TILES,WOOD,within} from './kit.js'
 
 // The Hochburg near Emmendingen. Walls and their broken tops after the laser survey and aerial pictures of Baden-Württemberg, openings by hand after photographs.
@@ -82,8 +82,6 @@ function more(k,ground,p){
   for(const [x,z,t,c] of [[-6,-28,30,'#46607a'],[-4,-26,200,'#8a3d34'],[1,-44,90,'#6a7a42'],[-16,33,40,'#5a5f70'],[43,-66,140,'#b08a3a']])p.person(x,z,t,{coat:c})
 }
 const OWN=[[-54,30],[-42,8],[-34,-6],[-34,-38],[-20,-56],[-2,-72],[12,-88],[40,-101],[62,-101],[76,-94],[70,-44],[46,-12],[36,16],[18,44],[2,60],[-24,68],[-36,82],[-68,50]]
-/** The strip of land in front of a high wall, from `inside` to `outside` metres off its line, no higher than y: else the slope of the terrain model bulges through the wall. */
-const strip=(path,inside,outside,y)=>{const off=(p,i,d)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [p[0]-(b[1]-a[1])/l*d,p[1]+(b[0]-a[0])/l*d]};return [[...path.map((p,i)=>off(p,i,-inside)),...path.map((p,i)=>off(p,i,outside)).reverse()],(x,z,natural)=>Math.min(natural,y)]}
 export const castle=inValley(town,{river:-80,vines:320},{
   id:'hochburg',name:['Hochburg','Hochburg'],place:['Emmendingen, Germany','Emmendingen'],spot:[7.9003,48.1168],zero:300,survey:150,office:'bw',themes:[['7',['Holy Roman Empire','Heiliges Römisches Reich']]],
   look:{wall:[PALE,PLASTER],trim:'#b59a83',roof:[TILE,TILES],finial:0,loose:true,openings:(k,ground,data)=>{for(const b of data)if(b.foot.some(r=>Math.hypot(...mid(r))<150))b.skip=true;return []}},
