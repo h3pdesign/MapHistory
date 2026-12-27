@@ -1,4 +1,4 @@
-import {ASHLAR,IRON,LEAVES,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
+import {ASHLAR,at as place,IRON,LEAVES,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
 import {drum,face,side} from './facade.js'
 
 // Parts that return on the castles around the Baltic and the North Sea: brick windows under flat arches, friezes of round arches, gables of
@@ -90,7 +90,30 @@ export function nordic(k,m,{brick='#b06a50',pale='#d9cdb8',copper='#6f9c86',tile
   }
   /** A gun on a carriage with two wheels: t the direction it looks to, up the height of its ground. */
   const gun=(x,z,t,up=0,{wood='#a5342c',barrel='#4d6a5c'}={})=>{const a=t/57.2958,s=Math.sin(a),q=-Math.cos(a),p=(l,w,y)=>[x+s*l-q*w,y+up,z+q*l+s*w];loose(wood,WOOD,()=>{for(const w of [-.42,.42]){k.beam(p(.6,w*.7,.95),p(-2.2,w*.3,.25),.16,.34);for(let i=0;i<10;i++){const b=i/10*6.2832,d=(i+1)/10*6.2832;k.beam(p(Math.cos(b)*.75,w*1.7,.75+Math.sin(b)*.75),p(Math.cos(d)*.75,w*1.7,.75+Math.sin(d)*.75),.1);if(i%2)k.beam(p(0,w*1.7,.75),p(Math.cos(b)*.75,w*1.7,.75+Math.sin(b)*.75),.06)}}k.beam(p(0,-.75,.75),p(0,.75,.75),.12)});loose(barrel,IRON,()=>{k.beam(p(-1,0,1.1),p(.4,0,1.2),.4);k.beam(p(.4,0,1.2),p(1.9,0,1.32),.28)})}
-  return {gun,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
+  /** A bronze horse, walking, with a rider in a cloak: f the frame along the way he rides, y the plinth, s metres for one unit (a horse is about 2.4 long and 2.2 high to the ears). */
+  function rider(f,y,s,{ink=copper,man=true}={}){
+    const p=(a,b,h)=>{const [x,z]=place(f,a*s,b*s);return [x,y+h*s,z]}
+    loose(ink,PLAIN,()=>{
+    /* A round limb through sections [forward, side, height, half width, half height]. */
+    const limb=(q,m=8)=>{
+      const c=q.map(e=>p(...e)),ring=q.map((e,i)=>{const u=c[Math.max(0,i-1)],w=c[Math.min(q.length-1,i+1)],d=[0,1,2].map(j=>w[j]-u[j]),l=Math.hypot(...d)||1,t=d.map(j=>j/l);let o=[f.uz,0,-f.ux];const e0=o[0]*t[0]+o[2]*t[2];o=o.map((x,j)=>x-e0*t[j]);const l0=Math.hypot(...o);o=o.map(x=>x/l0);const y=[t[1]*o[2]-t[2]*o[1],t[2]*o[0]-t[0]*o[2],t[0]*o[1]-t[1]*o[0]]
+        return Array.from({length:m},(_,j)=>{const a=j/m*6.2832,x=Math.cos(a)*e[3]*s,z=Math.sin(a)*(e[4]??e[3])*s;return [0,1,2].map(h=>c[i][h]+o[h]*x+y[h]*z)})})
+      const put=(o,...v)=>{const [a,b,d]=v,x=b.map((e,i)=>e-a[i]),z=d.map((e,i)=>e-a[i]),w=[x[1]*z[2]-x[2]*z[1],x[2]*z[0]-x[0]*z[2],x[0]*z[1]-x[1]*z[0]],e=v.reduce((t,r)=>t.map((h,i)=>h+r[i]/v.length),[0,0,0]);k.polygon(w.reduce((t,h,i)=>t+h*(e[i]-o[i]),0)>0?v:v.reverse())}
+      for(let i=0;i<q.length-1;i++){const o=c[i].map((v,j)=>(v+c[i+1][j])/2);for(let j=0;j<m;j++)put(o,ring[i][j],ring[i][(j+1)%m],ring[i+1][(j+1)%m],ring[i+1][j])}put(c[1],...ring[0]);put(c[q.length-2],...ring[q.length-1])
+    }
+    // The horse, walking.
+    limb([[-1.08,0,1.2,.1,.14],[-.98,0,1.24,.25,.28],[-.72,0,1.25,.33,.36],[-.35,0,1.2,.32,.34],[.05,0,1.17,.33,.35],[.42,0,1.21,.31,.36],[.68,0,1.3,.24,.32],[.82,0,1.36,.12,.18]],12);limb([[.5,0,1.32,.2,.32],[.72,0,1.6,.16,.27],[.9,0,1.88,.12,.2],[1.02,0,2.1,.1,.14],[1.1,0,2.2,.07,.08]],10);limb([[1,0,2.18,.09,.1],[1.12,0,2.08,.11,.15],[1.24,0,1.88,.085,.11],[1.34,0,1.7,.065,.08],[1.4,0,1.6,.05,.055]],8)
+    for(const b of [-.06,.06])limb([[1.02,b,2.2,.035,.03],[1.04,b*1.3,2.36,.008]],5);for(let i=0;i<7;i++)limb([[.48+i*.085,0,1.68+i*.095,.05,.07],[.38+i*.085,.1,1.5+i*.095,.05,.05],[.36+i*.085,.13,1.36+i*.095,.015]],5)
+    const leg=(...q)=>{const r=[.15,.085,.06,.05,.075,.085];limb(q.map((e,i)=>[...e,r[i],r[i]*(i?1:1.35)]),7)};leg([.52,.16,1.12],[.6,.17,.62],[.58,.17,.5],[.55,.17,.16],[.6,.17,.06],[.62,.17,0]);leg([.56,-.16,1.14],[.96,-.17,.9],[.98,-.17,.78],[.84,-.17,.46],[.88,-.17,.36],[.92,-.17,.3]);leg([-.74,.17,1.12],[-.62,.18,.74],[-.76,.18,.56],[-.82,.18,.18],[-.76,.18,.06],[-.74,.18,0]);leg([-.78,-.17,1.12],[-.82,-.18,.74],[-1.02,-.18,.54],[-1.12,-.18,.18],[-1.06,-.18,.06],[-1.03,-.18,0])
+    limb([[-1,0,1.38,.07],[-1.18,0,1.38,.09],[-1.3,0,1.15,.12],[-1.34,0,.75,.12],[-1.28,0,.35,.07],[-1.2,0,.2,.02]],7);k.beam(p(-.42,0,1.52),p(.18,0,1.53),.56*s,.05*s)
+      if(man){
+      limb([[-.12,0,1.5,.2,.17],[-.1,0,1.72,.16,.12],[-.08,0,1.98,.21,.14],[-.07,0,2.14,.19,.11],[-.05,0,2.22,.07,.07],[-.04,0,2.3,.06,.06]],9);limb([[-.04,0,2.28,.06,.07],[-.03,0,2.36,.1,.12],[-.03,0,2.47,.11,.13],[-.05,0,2.56,.05,.06]],8)
+      for(const b of [-1,1]){limb([[-.08,b*.12,1.54,.12],[.26,b*.32,1.36,.095],[.24,b*.35,1.1,.07],[.18,b*.36,.82,.05],[.22,b*.36,.76,.05],[.36,b*.37,.77,.03]],7);limb([[-.15,b*.13,1.6,.13,.1],[.12,b*.29,1.44,.13,.1],[.16,b*.31,1.34,.1,.08]],7)}
+      limb([[-.07,-.2,2.1,.075],[.06,-.33,1.88,.06],[.4,-.28,1.92,.045],[.48,-.27,1.93,.045]],6);limb([[.46,-.28,2.06,.022],[.5,-.27,1.7,.022]],5);limb([[-.07,.2,2.1,.075],[-.02,.32,1.84,.06],[.3,.12,1.76,.045]],6);limb([[-.1,0,2.18,.2,.06],[-.26,0,1.9,.24,.06],[-.4,.04,1.6,.3,.07],[-.62,.08,1.42,.32,.05],[-.74,.1,1.24,.28,.02]],8)
+      }
+    })
+  }
+  return {gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
 }
 /** Ground around water: rings of water, its bed and how wide the bank is. Gives a function (x, z, height of the land). */
 export function lakes(rings,{water,deep=2,bank=3}){

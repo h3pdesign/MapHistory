@@ -55,14 +55,13 @@ async function run(action) {
   finally { busy=false }
 }
 function modal(title,html='') {
-  dialog.classList.remove('oldMaps')
+  dialog.classList.remove('oldMaps','choosing')
   $('dialogTitle').textContent=t(title)
   $('contents').innerHTML=html
   translateTemplate($('contents'))
   if(!dialog.open) dialog.showModal()
 }
-// icon is a sign, or the address of a small picture.
-function choice(icon,title,detail,action,current) {
+function choice(icon,title,detail,action) {
   const b=document.createElement('button')
   b.className='choice'
   const text=document.createElement('span')
@@ -70,16 +69,7 @@ function choice(icon,title,detail,action,current) {
   const sub=document.createElement('small')
   sub.textContent=t(detail)
   text.append(sub)
-  if(typeof icon==='string'){
-    const small=document.createElement('img')
-    small.src=icon
-    small.alt=''
-    b.append(small,text)
-    if(current){
-      b.setAttribute('aria-current','true')
-      b.append(createElement(Check))
-    }
-  }else b.append(createElement(icon),text)
+  b.append(createElement(icon),text)
   b.onclick=()=>{dialog.close(); run(action)}
   $('contents').append(b)
 }
@@ -532,6 +522,7 @@ function update() {
   $('eye').replaceChildren(createElement(visible && map?Eye:EyeOff))
   $('eye').setAttribute('aria-pressed',!!(map && visible))
   $('preview').style.opacity=visible?'1':'.35'
+  mapTimes?.mark()
   view.update()
 }
 for(const id of ['opacity','gain','blend','shade','contours']) $(id).oninput=()=>{
@@ -592,8 +583,9 @@ function thumbnail(canvas){
 }
 function mapLabels(){
   $('title').textContent=map?.file?map.name:t(map?.name||'Import historic map')
-  $('year').textContent=t(map?.year||'')
-  $('mapCount').textContent=d.maps.length>1?d.maps.length+' '+t('maps'):''
+  $('year').textContent=[map?.year,map?.maker].filter(Boolean).map(t).join(' · ')||(map?.file?t('Imported overlay'):'')
+  $('placeName').textContent=d.id?t(d.name):d.name
+  $('placeNote').textContent=[d.country&&t(d.country),d.maps.length+' '+t(d.maps.length===1?'map':'maps')].filter(Boolean).join(' · ')
 }
 function showMap(layer) {
   map=layer
@@ -603,7 +595,7 @@ function showMap(layer) {
   $('preview').classList.toggle('imported',!!map?.file)
   $('preview').hidden=!map
   mapTimes?.sheet()
-  $('preview').src=map ? (map.id?sheetURL(map):thumbnail(map.canvas)) : './mark.svg'
+  $('preview').src=map ? (map.id?'./'+smallFile(map):map.thumb??=thumbnail(map.canvas)) : './mark.svg'
   $('inspect').disabled=!map
   $('opacity').disabled=$('eye').disabled=!map
   if (+$('opacity').value===0) $('opacity').value=75
@@ -643,7 +635,8 @@ async function preset(r,how={}) {
   loadTimes()
   const data=await readDEM(await (await load('./'+terrainFile(r))).arrayBuffer())
   // The new landscapes have steep valleys, which more smoothing would fill.
-  showRegion({...r,...data,coastal:!r.inland,smoothing:r.sky?1:undefined},await presetMap(sheetOf(r,how.map)||r.maps[0],data.bounds))
+  // The list is copied, because imported maps are added to it.
+  showRegion({...r,...data,maps:[...r.maps],coastal:!r.inland,smoothing:r.sky?1:undefined},await presetMap(sheetOf(r,how.map)||r.maps[0],data.bounds))
   if(how.compare||how.play||how.all)await arrive({...how,map:null})
 }
 const sheetOf=(r,id)=>id?r.maps.find(m=>m.id===id||m.id===r.id+'/'+id):null
@@ -651,7 +644,7 @@ const sheetOf=(r,id)=>id?r.maps.find(m=>m.id===id||m.id===r.id+'/'+id):null
 let timesReady
 const loadTimes=()=>timesReady??=import('./mapTimes.js').then(({createMapTimes})=>{
   mapTimes=createMapTimes({view,update,showMap,second,dialog,modal,mobile,panel,run,notice,
-    region:()=>d,map:()=>map,away:()=>section!=='maps',
+    region:()=>d,map:()=>map,thumbnail,away:()=>section!=='maps',
     layer:m=>m.id?presetMap(m,d.bounds):m,
     open:(r,m)=>r.id===d?.id?presetMap(m,d.bounds).then(showMap):changeRegion(()=>preset(r,{map:m.id}))})
 }).catch(e=>console.error(e))
@@ -713,32 +706,33 @@ function changeRegion(action) {
   modal('Replace the current region?','<p>Switching regions clears imported data, pins and measurements from this session.</p>')
   choice(Check,'Replace region','Open the new terrain',action)
 }
-$('region').onclick=()=>{
-  modal('Region')
-  choice(Images,'All old maps',regions.reduce((n,r)=>n+r.maps.length,0)+' '+t('maps')+' · '+t('halls by landscape, age or maker'),()=>mapTimes?.gallery())
-  regions.forEach(r=>choice('./'+smallFile(r.maps[0]),r.name,t(r.country)+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r)),r.id===d?.id))
-  if(native)choice(BookOpenText,'Research questions','Social hierarchy in the Neolithic · Tests and results',()=>go('questions'))
-  choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
+// Landscape and map are chosen in one list, from the header and from the panel.
+async function choose(){
+  const {mapPicker}=await import('./mapPicker.js')
+  modal('Choose an old map')
+  dialog.classList.add('choosing')
+  mapPicker($('contents'),{region:d,current:map,
+    open:(r,m)=>{dialog.close();run(()=>r===d||r.id&&r.id===d.id?(m.id?presetMap(m,d.bounds):Promise.resolve(m)).then(showMap):changeRegion(()=>preset(r,{map:m.id})))},
+    actions:[
+      [Images,'Museum of old maps',()=>mapTimes?.gallery()],
+      [Plus,'Import historic map',()=>file('map')],
+      [Mountain,'Import region',()=>file('dem')],
+      map?.file&&[Settings2,'Adjust alignment',()=>align(map.file,map)],
+      d?.id==='aarhus'&&[Globe,'Find regional sheets',regionalSheets],
+      native&&[BookOpenText,'Research questions',()=>go('questions')]
+    ].filter(Boolean).map(([icon,name,action])=>[icon,name,()=>{dialog.close();run(action)}])})
 }
+$('region').onclick=$('mapSelect').onclick=()=>d&&run(choose)
 async function inspect(){
   const {inspectMap}=await import('./mapDetail.js')
   inspectMap(map)
 }
 $('inspect').onclick=()=>run(inspect)
-$('mapSelect').onclick=()=>{
-  if(!d)return
-  modal('Historic map')
-  for(const m of d.maps) choice(m.id?'./'+smallFile(m):m===map?Check:Map,m.name,t(m.year||'Imported overlay')+(m.partial?' · '+t('Partial coverage'):'')+(m.id==='city1670'?' · '+t('Approximate illustration'):''),async()=>showMap(m.id?await presetMap(m,d.bounds):m),!!m.id&&m.id===map?.id)
-  choice(Images,'All old maps','Every landscape · halls by landscape, age or maker',()=>mapTimes?.gallery())
-  if(map)choice(Maximize,'Inspect current map','Scroll or pinch to zoom · Double-click for detail',inspect)
-  if(d.id==='aarhus')choice(Globe,'Find regional sheets','Danish survey maps · External archives',()=>modal('Regional surveys of Aarhus',`
+const regionalSheets=()=>modal('Regional surveys of Aarhus',`
     <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗︎</a></p>
     <p><b><a href="https://datafordeler.dk/dataoversigt/historiske-kort-og-data/lave-maalebordsblade-wms/" target="_blank" rel="noopener">Lave målebordsblade</a> · 1:20,000</b><br>1901–1971. Look for streams, field boundaries and roads before urban expansion.</p>
     <p><b><a href="https://datafordeler.dk/dataoversigt/historiske-kort-og-data/danmarks-topografiske-kortvaerk-historisk-wms/" target="_blank" rel="noopener">4 cm maps</a> · 1:25,000</b><br>1953–1976 and 1980–2001. Compare suburban growth and changes around the harbour.</p>
-    <p>These are series dates. Local editions vary. To use a downloaded scan, crop the margins and choose Import historic map. Enter the sheet bounds to align it with the terrain.</p>`))
-  if(map?.file) choice(Settings2,'Adjust alignment','Edit the bounds or rotation of the current scan',()=>align(map.file,map))
-  choice(Plus,'Import historic map','Fit a scan or enter its geographic bounds',()=>file('map'))
-}
+    <p>These are series dates. Local editions vary. To use a downloaded scan, crop the margins and choose Import historic map. Enter the sheet bounds to align it with the terrain.</p>`)
 function align(file,previous) {
   const edges=previous?.bounds||d.bounds
   const fields=['West','South','East','North'].map((l,i)=>'<label>'+l+'<input type="number" step="any" name="'+i+'" required value="'+edges[i]+'"></label>').join('')
@@ -808,6 +802,7 @@ function editModel(m) {
 }
 function refreshModels(){
   $('count').textContent=view.models.length
+  if(view.models.length)$('modelPart').open=true
   $('models').replaceChildren()
   for(const m of view.models){
     const row=document.createElement('div')
@@ -847,7 +842,7 @@ $('sources').onclick=$('demInfo').onclick=()=>{
   <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
 }
 $('help').onclick=()=>modal('Guide to the maps',`<p><b>Explore</b><br>Scroll to zoom. Hold Shift and scroll to rotate the 3D terrain or globe. Drag to move the map. Right-drag or choose Orbit to turn and tilt it. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or turn with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
-<p><b>Compare maps</b><br>Choose a region, then click the historic map thumbnail in Layers to change the year. Choose Inspect current map to see the sheet on its own. Scroll or pinch to zoom, drag to move and double-click or double-tap to toggle detail. Areas outside a partial sheet show the terrain. Use 1× for natural elevation.</p>
+<p><b>Compare maps</b><br>Choose a landscape at the top of the panel, then tap a year below it. The last picture in the row is today. Choose Inspect current map to see the sheet on its own. Scroll or pinch to zoom, drag to move and double-click or double-tap to toggle detail. Areas outside a partial sheet show the terrain. Use 1× for natural elevation.</p>
 <p><b>Archaeology</b><br>Turn on the layer and use Site legend on the map to select categories. Choose None first to isolate a category. Click Archaeology in Layers to search and filter by period.</p>
 <p><b>Compare with today</b><br>Choose Compare and drag the line between an old map and today, or between two old maps. Through the years plays the sheets from the oldest to today. Or switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>
 <p><b>Measure and mark</b><br>Select two points for horizontal distance. Click A or B to clear. Select Pin and click the terrain to add a marker. Click its name to edit or delete it. Press Escape to return to navigation.</p>
