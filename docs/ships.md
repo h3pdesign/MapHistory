@@ -127,6 +127,20 @@ A ship without a journey or battle, such as a find or a replica: add its measure
 
 A special with drawings of its own for one ship is added in [shipSpecials.js](../src/shipSpecials.js).
 
+## The five Skuldelev ships
+
+[skuldelevModel.js](../src/skuldelevModel.js) builds each ship plank by plank after the published wrecks and the museum's reconstructions. `ships` there holds the measures, `state` which parts the wreck kept. The button **What was found** shows the bare hull: dark for what was found, ochre for what was found in part or without a place in the texts used, pale for what is rebuilt. The Apple TV has no such button.
+
+| Ship | From sources | Estimated |
+| --- | --- | --- |
+| Skuldelev 1 | [Ottar](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/ottar): length, beam, draught, sail, 4 oars, crew, ochre on the sail, tar. [Museum](https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-1): pine planks, decks fore and aft, open hold, 60% kept | 12 strakes, 13 floor timbers, depth, keel, stems, height of the mast |
+| Skuldelev 2 | [Publication](https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev2_b.pdf): length, beam, depth, frames 0.70 m apart, 21 aft and 16 forward of the mast, 11 or 12 strakes of 20 to 26 cm, sharp bottom, keelson, mast 1 m forward of the middle, which strakes and frames were found. [Sea Stallion](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/sea-stallion-from-glendalough): 60 oars, sail, yard, mast, painted strakes | slope of each strake, keel, stems |
+| Skuldelev 3 | [Roar Ege](https://exarc.net/issue-2020-2/ea/roar-ege-lifecycle-reconstructed-viking-ship) and its [page](https://www.vikingeskibsmuseet.dk/en/professions/education/boats-storage/roar-ege): length, beam, draught, keel, 8 strakes, 5 oar ports, sail, 75% kept, stern lost | widths and slope of the strakes, frames, depth, where the oar ports sit, where the find ends |
+| Skuldelev 5 | Publication, [part 1](https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev_5a.pdf) and [part 2](https://www.vikingeskibsmuseet.dk/frontend/Dokumenter/Skuldelev_5b.pdf): length, beam, depth, draught, keel, width of the 7 strakes, frames 8A to 7F 0.90 m apart, stringers, oar ports, shields of 80 to 85 cm, carving to port, which parts were found. [Helge Ask](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/helge-ask): sail, paint | slope of the upper strakes, stems, height of the mast |
+| Skuldelev 6 | [Kraka Fyr](https://www.vikingeskibsmuseet.dk/en/professions/the-boat-collection/kraka-fyr): draught, sail, six strakes and a seventh added later, stems not found. [Museum](https://www.vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships/skuldelev-6): length, beam, 14 oars at first, 70% kept | widths and slope of the strakes, frames, depth, the four oars left |
+
+Clench nails, deck planks, ropes, cargo, crew and where one plank meets the next are usual for the time and not taken from the wrecks.
+
 ## Cook's Resolution
 
 [The special](https://h3pdesign.github.io/MapHistory/#ships?special=resolution) shows side view, lengthwise section, a cross-section that moves along the ship, five decks, stern, lines and bow, and a sheet with enlarged fittings, in two states: spring 1772 with the works built for Joseph Banks, and July 1772 as she sailed.
