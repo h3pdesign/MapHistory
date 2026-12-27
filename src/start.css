@@ -123,9 +123,33 @@
 .cities3d :is(strong,small){display:inline-block}
 .cities3d.wide small{font-size:13px;color:var(--muted)}
 .cities3d li span{display:block;margin-top:3px;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--muted)}
-/* All museums in one row. */
-.museums ol{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.museums img{aspect-ratio:2}
+/* The museums: framed pictures on the wall of their entrance halls, all in one row, on phones one below the other. */
+#start .museums{display:block;padding:20px 22px 22px;border-color:#17443b;background:radial-gradient(90% 120% at 50% 0,#2f6a5d,#17443b 70%);color:#fff}
+.museums .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+#start .museums h2{margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px;color:#fff}
+.museums .head p{margin:0;font-size:14px;color:#ffffffc4}
+.museums ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:16px 0 0;padding:0;list-style:none}
+#start .museums .house{display:block;height:auto;padding:0;border:0;background:none;color:#fff;text-decoration:none;white-space:normal}
+.museums img{display:block;box-sizing:border-box;width:100%;aspect-ratio:16/10;object-fit:cover;border:6px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 8px 14px -4px #000a;transition:filter .15s}
+.museums .house:hover img{filter:brightness(1.08)}
+.museums .house:hover strong{text-decoration:underline;text-underline-offset:3px}
+.museums strong{display:block;margin-top:11px;font-size:15.5px;font-weight:640;line-height:1.3}
+.museums .house span{display:block;margin-top:3px;font-size:13px;font-weight:400;line-height:1.45;color:#ffffffc4}
+.museums nav{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:7px}
+#start .museums nav a{display:inline-block;height:auto;padding:3px 0;border:0;background:none;font-size:13px;font-weight:550;color:#ffe9bd;text-decoration:none}
+#start .museums nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.museums a:focus-visible{outline:2px solid #ffe9bd;outline-offset:3px}
+@media(max-width:700px){
+  #start .museums{padding:16px 16px 14px}
+  .museums ul{grid-template-columns:minmax(0,1fr);gap:14px}
+  .museums li{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:13px;grid-template-rows:auto 1fr}
+  #start .museums .house{display:contents}
+  .museums img{grid-row:1/3;border-width:4px;aspect-ratio:4/3}
+  .museums strong{margin:0}
+  .museums .house span{display:none}
+  .museums nav{margin-top:1px;align-content:start}
+  #start .museums nav a{padding:5px 0}
+}
 .stories img{object-position:50% 22%}
 .engines ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .engines li{flex:0 0 212px;scroll-snap-align:start}
@@ -181,15 +205,6 @@
 .zeppelins ul{scrollbar-color:#76788a transparent}
 .zeppelins li img{height:86px;object-position:50%}
 .zeppelins li small{color:#bdbbc2}
-#start .register{background:#2f3428;border-color:light-dark(#2f3428,#525a45);color:#f1eee2}
-.register .cover{background:#cfd6c8}
-.register .cover span{background:linear-gradient(#20251a00,#20251ae6);color:#e4e3d3}
-.register p{color:#cfd0bf}
-.register nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
-#start .register nav a{color:#f1eee2}
-.register ul{scrollbar-color:#767d66 transparent}
-.register li img{height:84px;background:linear-gradient(#e9ebe2,#c2c9b8);object-position:50%}
-.register li small{color:#b9bca8}
 .firing .cover,.firing li img{background:linear-gradient(#2b3547,#8a6a5c 70%,#c98f5a)}
 .firing .cover span{background:linear-gradient(#17130f00,#17130fe6)}
 .firing li img{object-position:50%}
@@ -228,15 +243,6 @@
 #start .civilisations nav a{color:#eef3ec}
 .civilisations .about{padding-bottom:20px!important}
 /* Science and discoveries. */
-.science .cover{background:#1d2b45}
-.science .cover span{background:linear-gradient(#0f1f2600,#0f1f26e6);color:#dbe6df}
-.science p{color:#c9d3cf}
-.science nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
-#start .science nav a{color:#eef1ea}
-.science nav .field:before{content:'';display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:3px;background:var(--tone)}
-.science ul{scrollbar-color:#5b7280 transparent}
-.science li img{height:84px;object-position:50% 40%;background:#e9eeeb}
-.science li small{color:#a9bab6}
 .sectionCards .worldwars{background:linear-gradient(100deg,#2b2419,#1e2a31);border-color:light-dark(#2b2419,#4a4437);color:#f1ede4}
 .worldwars .cover{background:#c3d6da}
 .worldwars .cover span{background:linear-gradient(#1f1d1800,#1f1d18e6);color:#e4ddd0}

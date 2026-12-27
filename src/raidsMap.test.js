@@ -5,7 +5,7 @@ import test from 'node:test'
 import {planeForms} from './planeForms.js'
 import {planeOf,planes,planesOf} from './planeData.js'
 import {startRaids} from './startRaids.js'
-import {classes,middle,shareText,toneOf} from './raidsScale.js'
+import {classes,deadText,middle,raidFigures,shareText,toneOf} from './raidsScale.js'
 
 const {cities,raids,months}=JSON.parse(await readFile(new URL('../public/bombing/map.json',import.meta.url),'utf8'))
 
@@ -25,7 +25,9 @@ test('every town has its place, a known class of destruction and damage that onl
   assert.ok(months.every(([m])=>m>=0&&m<65))
 })
 test('the great raids follow one another and carry both languages and a source',()=>{
-  raids.forEach(([day,,force,city,names,text,book,url],i)=>{
+  raids.forEach(([day,,force,city,names,text,book,url,,,,dead,,proof],i)=>{
+    assert.match(dead,/^(\d+(–\d+|\+)?)?$/,names[0])
+    assert.ok(!proof||dead&&proof[0]&&proof[1].startsWith('https://'),names[0])
     assert.ok(!i||day>=raids[i-1][0])
     assert.ok('BAJ'.includes(force)&&cities[city]&&names.length===2&&text.length===2&&[...names,...text,book].every(Boolean)&&url.startsWith('https://'),names[0])
   })
@@ -42,6 +44,13 @@ test('the colour follows the class',()=>{
   assert.equal(middle(80),90)
   assert.equal(shareText(70),'70–80 %')
   assert.equal(shareText(40,44),'44 %')
+})
+test('the number of dead says how exact it is',()=>{
+  assert.equal(deadText('469'),'469')
+  assert.equal(deadText('2541+',true),'mindestens 2.541')
+  assert.equal(deadText('35000–40000'),'about 35,000–40,000')
+  assert.deepEqual(raidFigures({dead:'10000',tons:1833,planes:0}),['about 10,000 people killed','1,800 tonnes of bombs'])
+  assert.deepEqual(raidFigures({dead:'',tons:0,planes:0}),[])
 })
 test('every aircraft has its model with the measures of its page, its pictures, both languages and a source',()=>{
   assert.deepEqual(planes.map(p=>p.id).sort(),Object.keys(planeForms).sort())
