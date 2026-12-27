@@ -13,9 +13,14 @@ const svg=(tag,attributes={},...parts)=>{
 }
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
 const coach='M-9 3h3m7 0h4m-13 0v-8q0-3 3-3h9l4 7v4h-2M-6 3a2.4 2.4 0 1 0 .1 0M5 3a2.4 2.4 0 1 0 .1 0M-6-4h5v3h-5z',ship='M-9 2h18l-3 5h-12zM0 1v-11q7 3 7 9zM-1.5 0v-8q-5 3-5.5 8z'
-/** The points of leg n with rounded corners, also at its stops, where it takes the direction of the legs before and after. */
+/**
+ * The points of leg n with rounded corners, also at its stops, where it takes the direction of the legs before and after.
+ * Two homes in one town make a leg that goes nowhere. It has no direction, so the leg beyond it counts.
+ */
 export function curved(legs,n){
-  const {points,sea}=legs[n],same=(a,b)=>a&&a[0]===b[0]&&a[1]===b[1],before=legs[n-1]?.points,after=legs[n+1]?.points
+  const {points,sea}=legs[n],same=(a,b)=>a&&a[0]===b[0]&&a[1]===b[1],moves=leg=>leg.points.some(p=>!same(p,leg.points[0]))
+  if(!moves(legs[n]))return points
+  const before=legs.slice(0,n).findLast(moves)?.points,after=legs.slice(n+1).find(moves)?.points
   const lead=same(before?.at(-1),points[0])?[before.at(-2)]:[],end=same(after?.[0],points.at(-1))?[after[1]]:[]
   const flat=smooth([...lead,...points,...end].flat(),sea?SEA:undefined),all=[]
   for(let i=0;i<flat.length;i+=2)all.push([flat[i],flat[i+1]])
