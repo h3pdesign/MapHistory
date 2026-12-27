@@ -149,14 +149,14 @@ function garden(k,ground){
     for(let t=0;t<6;t++){
       const up=LEVELS[t],low=LEVELS[t+1],y=low+.12
       for(const s of [-1,1]){
-        const E=EDGE.map(([u,v])=>P(u*s,v+t*STEP)),B=EDGE.map(([u,v])=>P(u*s,v+t*STEP-(t>3?8.8:6.4))),line=s>0?E:E.slice().reverse(),open=[]
+        const E=EDGE.map(([u,v])=>P(u*s,v+t*STEP)),B=EDGE.map(([u,v])=>P(u*s,v+t*STEP-(t>4?11.5:t>3?8.8:6.4))),line=s>0?E:E.slice().reverse(),open=[]
         line.slice(1).forEach((b,i)=>{
           const f=face(line[i],b),n=Math.round(f.long/5.7);loose('#b9b09b',PLAIN,()=>block(f,0,f.long,up+.02,up+.2,.14,-.4))
           for(let j=0;j<n;j++){const u=(j+.5)*f.long/n;open.push([f.at(u),y,'rect',2.6,2.55,.9,'dark'])
             loose(GREEN,PLAIN,()=>{block(f,u-1.4,u-1.3,y,y+2.6,.05);block(f,u+1.3,u+1.4,y,y+2.6,.05);block(f,u-1.4,u+1.4,y+2.52,y+2.64,.06);for(const q of [-1,1]){const a=f.at(u+q*(t%2===j%2?1.3:.12),.06),b=t%2===j%2?f.at(u+q*1.75,1.15):f.at(u+q*1.28,.06),g=q>0?face(a,b):face(b,a),l=g.long;for(const [h,w] of [[0,.09],[1.2,.05],[2.3,.09]])k.beam([a[0],y+h+.06,a[1]],[b[0],y+h+.06,b[1]],.05,w);for(let e=0;e<=6;e++){const c=g.at(l*e/6);k.beam([c[0],y,c[1]],[c[0],y+2.4,c[1]],e%6?.03:.08)}}})}
           if(i%2===0||f.long>12)for(let u=f.long/4;u<f.long;u+=f.long/(f.long>12?3:2))tree(f.at(u,-2.6),up)
         })
-        k.using({ink:VINE,kind:LEAVES,loose:false},()=>k.solid([...line,...(s>0?B.slice().reverse():B)],low-1,up+.07,{openings:open,top:['#5d6b43',LEAVES],under:false}))
+        k.using({ink:VINE,kind:LEAVES},()=>k.solid([...line,...(s>0?B.slice().reverse():B)],low-1,up+.07,{openings:open,top:['#5d6b43',LEAVES],under:false}))
         for(const [u,v] of [[22,46],[58,52]]){const [x,z]=P(u*s,v+t*STEP);stone(()=>k.cone(x,z,1.05,1.05,low-.3,low+.16,18),'#c9c1ae');loose('#6a553d',PLAIN,()=>k.beam([x,low,z],[x,low+1.5,z],.1));loose('#54783a',LEAVES,()=>{k.cone(x,z,.35,.85,low+1.4,low+1.95,9);k.cone(x,z,.85,.3,low+1.95,low+2.7,9)})}
       }
       // The flight in the middle, wider towards its foot.
@@ -188,7 +188,7 @@ function garden(k,ground){
   // The tomb of the king, where he wished to lie beside his dogs.
   {const [x,z]=P(74.5,8.6);k.using(story(['Grave of Frederick II','Grab Friedrichs II.'],['He wanted to lie here beside his dogs. That wish came true only on 17 August 1991, 205 years after his death.','Hier wollte er neben seinen Hunden liegen. Erst am 17. August 1991 ging der Wunsch in Erfüllung, 205 Jahre nach seinem Tod.']),()=>stone(()=>{for(let i=0;i<4;i++)k.box(frame(...P(74.5+i*1.6,8.6),90),1.9,.9,10.2,10.48)},'#b5ae9f'))}
 }
-const wide=(i)=>[...mirror(EDGE),...EDGE].map(([u,v])=>[u,v+i*STEP-(i>3?6.8:4.3)])
+const wide=(i)=>[...mirror(EDGE),...EDGE].map(([u,v])=>[u,v+i*STEP-(i>4?9.5:i>3?6.8:4.3)])
 export const castle=surveyed({
   id:'sanssouci',name:['Sanssouci','Schloss Sanssouci'],place:['Germany','Deutschland'],spot:[13.0386,52.4042],zero:40,survey:170,park:60,office:'bb',
   look:{wall:['#dfb35c',PLASTER],trim:'#c9bfaa',chimneys:false,parts:[
