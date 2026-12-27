@@ -80,7 +80,7 @@ function workshop(detail){
 }
 
 /** Lines of a hull: s runs from -.5 at the stern to .5 at the bow, keel and top give heights in metres. */
-function lines({L,B,keel,top,bow=[.1,2,.8],stern=[-.15,2,.1],blunt=0,full=.5,flare=0,rake=0,aft=0}){
+export function lines({L,B,keel,top,bow=[.1,2,.8],stern=[-.15,2,.1],blunt=0,full=.5,flare=0,rake=0,aft=0}){
   const plan=s=>s>bow[0]?blunt+(1-blunt)*(1-((s-bow[0])/(.5-bow[0]))**bow[1])**bow[2]:s<stern[0]?1-(1-stern[2])*((stern[0]-s)/(.5+stern[0]))**stern[1]:1
   const section=v=>(1-(1-Math.min(1,v/full))**2.2)**.55+Math.max(0,v-full)/(1-full)*flare
   const half=(s,y)=>{const a=keel(s),b=top(s);return B/2*Math.max(0,plan(Math.max(-.5,Math.min(.5,s))))*section(Math.max(0,Math.min(1,(y-a)/(b-a||1))))}

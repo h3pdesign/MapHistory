@@ -7,6 +7,13 @@ export const ruysch=story('ruysch',{
   artist:['Rachel Ruysch','Rachel Ruysch'],title:['Flowers on a Marble Slab','Blumen auf einer Marmorplatte'],
   maps:['holland'],
   parts:['ground','slab','leaves','iris','poppies','white','roses'],primed:['#5c4a3a','#46382c'],under:[[24,22,20],[60,52,42],[116,98,76],[198,178,148]],
+  details:{
+    0:['Oil on canvas, 48.5 by 39.5 centimetres. It hangs in the Rijksmuseum in Amsterdam, bought in 1908 with the help of the Rembrandt Society.','Öl auf Leinwand, 48,5 mal 39,5 Zentimeter. Das Bild hängt im Rijksmuseum in Amsterdam, 1908 mit Hilfe des Rembrandt-Vereins gekauft.'],
+    1:['Her father had a secret way of keeping bodies fresh for years. She and her sister are said to have dressed his displays with lace and flowers. In 1717 Tsar Peter the Great bought the collection.','Ihr Vater hatte ein Geheimnis, wie man Körper jahrelang frisch hält. Sie und ihre Schwester sollen die Stücke mit Spitze und Blumen geschmückt haben. 1717 kaufte Zar Peter der Große die Sammlung.'],
+    2:['For moss and forest floor some painters pressed real plants or butterfly wings into the wet paint. Traces of this have been found in the circle of Ruysch, too.','Für Moos und Waldboden drückten manche Maler echte Pflanzen oder Schmetterlingsflügel in die nasse Farbe. Spuren davon fand man auch im Kreis von Ruysch.'],
+    3:['More than ten kinds of flowers stand here, and many insects. Amsterdam’s botanical garden received plants from all over the world, and her father was its professor.','Mehr als zehn Blumenarten stehen hier, dazu viele Insekten. In den Botanischen Garten von Amsterdam kamen Pflanzen aus aller Welt, und ihr Vater war dort Professor.'],
+    7:['In 2024 and 2025 Munich, Toledo in Ohio and Boston gave her the first large exhibition of her own, almost 300 years after her death.','2024 und 2025 widmeten ihr München, Toledo in Ohio und Boston die erste große Einzelausstellung, fast 300 Jahre nach ihrem Tod.']
+  },
   chapters:[
     ['1664','room','ground',[hague,amsterdam],
       ['A house full of wonders','Ein Haus voller Wunder'],
