@@ -209,6 +209,10 @@ function material(options,clock,light){
         }else if(kind==13){
           vec2 g=vec2(p.x+.5*mod(cell.y,2.),p.y);
           k=mix(.98,(.95+.08*chance(floor(g)))*(1.-.12*max(step(.95,fract(g.x)),step(.92,fract(g.y)))),far);
+        }else if(kind==31){
+          // Dressed stone: every block weathers in its own way, and pale joints show between dark blocks.
+          vec2 g=vec2(p.x+.5*mod(cell.y,2.),p.y);float luck=chance(floor(g)),joint=max(step(.96,fract(g.x)),step(.91,fract(g.y))),near_=clamp(1.7-2.6*wide.y,0.,1.);
+          k=mix(.97,(.84+.24*luck-.2*step(.93,luck))*mix(1.,paint.r<.36?1.3:.84,joint*near_),far);
         }else if(kind==15){
           // The band of pictures that winds around a column.
           float turn=p.y+p.x,near_=clamp(1.6-2.6*fwidth(p.y),0.,1.);
