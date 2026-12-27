@@ -111,7 +111,7 @@ export async function paintRoom(room){
     if(p.scroll)return scroll(c,image,p.x,p.high)
     // Shadow of the piece and its plinth on the wall
     const w=image?p.high*image.width/image.height:0
-    if(stands(p))s.fillRect(p.x-p.wide/2,p.top,p.wide,ground-p.top)
+    if(stands(p))s.fillRect((p.foot||p.x)-p.wide/2,p.top,p.wide,ground-p.top)
     if(image)s.drawImage(image,p.x-w/2,p.top-p.high-6,w,p.high)
   })
   s.globalCompositeOperation='source-in';s.fillStyle='#000';s.fillRect(0,0,W,H)
@@ -121,7 +121,7 @@ export async function paintRoom(room){
   if(room.table)table(c,room)
   room.pieces.forEach((p,i)=>{
     if(p.scroll)return
-    if(stands(p))plinth(t,p.x,p.top,p.wide,foot(p.top),room.plinth)
+    if(stands(p))plinth(t,p.foot||p.x,p.top,p.wide,foot(p.top),room.plinth)
     const image=loaded[i]
     if(!image)return
     const w=p.high*image.width/image.height,y=p.top-(stands(p)?8:0)
@@ -132,7 +132,7 @@ export async function paintRoom(room){
   })
   // The polished floor mirrors what stands on it.
   const [mirror,m]=sheet()
-  room.pieces.forEach((p,i)=>{if(p.scroll||p.prism)return;const f=stands(p)?foot(p.top):p.top-6,h=(stands(p)?H:front)-f,w=stands(p)?p.wide:p.high*loaded[i].width/loaded[i].height;m.save();m.beginPath();m.rect(p.x-w/2-40,f,w+80,h);m.clip();m.translate(0,2*f);m.scale(1,-1);m.drawImage(things,0,0);m.restore()})
+  room.pieces.forEach((p,i)=>{if(p.scroll||p.prism)return;const f=stands(p)?foot(p.top):p.top-6,h=(stands(p)?H:front)-f,w=stands(p)?p.wide:p.high*loaded[i].width/loaded[i].height;m.save();m.beginPath();m.rect((p.foot||p.x)-w/2-40,f,w+80,h);m.clip();m.translate(0,2*f);m.scale(1,-1);m.drawImage(things,0,0);m.restore()})
   m.globalCompositeOperation='destination-in';m.fillStyle=down(m,room.table?770:ground+60,room.table?front:H,[0,'#000'],[1,'#0000']);m.fillRect(0,0,W,H)
   c.save();c.filter='blur(5px)';c.globalAlpha=.3;c.drawImage(mirror,0,0);c.restore()
   c.drawImage(things,0,0)

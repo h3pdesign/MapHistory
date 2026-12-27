@@ -11,7 +11,8 @@ try{load.resolve('playwright')}catch{load=createRequire('/')}
 const {chromium}=load('playwright')
 
 const stone='#e9e3d7'
-// Each piece: what it is, where its middle stands, the height in the picture at which it stands, its own height, and the width of its plinth. In a room with a
+// Each piece: what it is, where its middle stands, the height in the picture at which it stands, its own height, and the width of its plinth, whose
+// middle is foot where an arm reaches out to one side. In a room with a
 // table all pieces stand on that instead.
 // kind and id name a model, view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
 const rooms={
@@ -33,8 +34,8 @@ const rooms={
     {habit:{habit:'#6e4c31',hood:'#6e4c31',girdle:'#e6dcc4',beard:true,hair:'#5a3d26',seed:3},view:[118,5,1],x:1255,top:806,high:590}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
-    {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:290},
-    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:640,top:820,high:680,wide:330},
+    {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
+    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:640,foot:682,top:820,high:680,wide:290},
     {image:'lineages/cut/historians/herodotus.webp',x:968,top:690,high:370,wide:250}]}
 }
 const named=process.argv.slice(2),{ships,classes}=JSON.parse(await readFile(new URL('../public/ships/details.json',import.meta.url),'utf8'))
