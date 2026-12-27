@@ -176,19 +176,20 @@ function jet(load,name){
 export function motorLoops(m,name='',passing=false){
   // What comes by in a battle is under way already and far off, so one loop does.
   const list=[],put=(make,idle,run,slow=1,fast=1,copies=1)=>{if(!passing||!list.length&&run)list.push({data:make(),idle:passing?0:idle,run,slow,fast,copies})}
+  const roll=()=>m.tracks&&put(()=>tracks(m.tracks,4.2,name),0,m.tracks.rubber?.34:.52,.2,1)
   if(m.drive==='motor'){
     const all=m.engines.reduce((sum,e)=>sum+e.count,0),sea=m.at==='sea',cruise=sea?.92:m.at==='air'?.88:.82
     for(const e of m.engines){
       const run=e.rpm*cruise,loud=clamp((e.litres*e.count)**.13*.62,.45,1)*Math.sqrt(e.count/all),copies=Math.min(e.count,4)
       put(()=>cylinders(e,e.idle,0,name,m),loud*.62,0,1,1.9,copies);put(()=>cylinders(e,run,1,name,m),0,loud,.5,1,copies)
     }
-    if(m.tracks)put(()=>tracks(m.tracks,4.2,name),0,m.tracks.rubber?.34:.52,.2,1)
+    roll()
     if(sea)put(()=>water(m.length,.8,name),.12,.5)
   }else if(m.drive==='steam'){
     const loud=clamp(.55+m.length/500,.55,.95)
     put(()=>steam(m,0,name),loud*.6,0,1,1.8);put(()=>steam(m,1,name),0,loud,.5,1);put(()=>water(m.length,m.light?1:.6,name),.14,.5)
     if(m.sails)put(()=>wind(m.length,name),.08,.2)
-  }else if(m.drive==='jet'){put(()=>jet(0,name),.5,0,1,1.7,m.count);put(()=>jet(1,name),0,1,.55,1,m.count)}
+  }else if(m.drive==='jet'){put(()=>jet(0,name),.5,0,1,1.7,m.count);put(()=>jet(1,name),0,1,.55,1,m.count);roll()}
   else if(m.drive==='glide'){put(()=>beat(wind(12,name),90),.1,.7,.8,1.15)}
   else{
     const small=clamp(m.length/60,.3,1)
