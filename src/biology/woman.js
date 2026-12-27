@@ -34,6 +34,18 @@ export function woman(x,y,z,layer){
     if(skin)Z-=.006*exp(-(((y-1.528)/.014)**2)-(x/.012)**2)*front
     if(y<1.51){a*=1-.07*step(1.51,1.47,y)*step(.07,.12,z);Y+=.006*step(1.5,1.455,y)*step(.1,.15,z)}
   }
+  if(y>1.4&&a0<.08&&layer!=='brain'){
+    // A smaller nose that points up a little, larger eyes under a higher brow, a narrower jaw and a shorter chin.
+    const nose=step(.03,.012,a0)*step(1.475,1.488,y)*step(1.54,1.518,y)*step(.186,.196,z);Z-=nose*(z-.186)*.32;Y+=nose*.0025;a*=1-.12*nose
+    const u=(a0-.032)/.022,v=(y-1.53)/.015,eye=exp(-u*u-v*v)*step(.14,.165,z);a+=(a0-.032)*.16*eye;Y+=(y-1.53)*.2*eye
+    a*=1-.09*step(1.475,1.435,y)*step(.1,.16,z)
+    if(skin){
+      const brow=step(1.538,1.544,y)*step(1.562,1.554,y)*step(.008,.018,a0)*step(.155,.17,z);Y+=((1.551-y)*.35+.0022)*brow
+      Z+=.0032*exp(-(((y-1.468)/.0095)**2)-(x/.02)**2)*step(.18,.19,z)+.0026*exp(-(((y-1.496)/.018)**2)-((a0-.043)/.02)**2)*step(.14,.17,z)
+    }
+  }
+  // A slender neck, and shoulders that slope from it.
+  if(y>1.3&&y<1.48){const k=step(1.32,1.38,y)*step(1.47,1.43,y);a*=1-.12*k*step(.1,.06,a0);Z+=(.085-z)*.1*k*step(.1,.06,a0);Y-=.007*exp(-(((a0-.085)/.03)**2)-((y-1.385)/.03)**2)*step(.12,.08,z)}
   if(y>1.37&&y<1.45&&a0<.035)Z-=.006*exp(-(((y-1.415)/.018)**2))*(1-a0/.035)*step(.09,.12,z)
   // The pubic arch opens. Outlines of skin and the soft organs stay.
   if((layer==='bones'||layer==='muscles')&&y<.83&&y>.7&&a0<.13)a+=a0*.34*(1-a0/.13)*step(.822,.775,y)*step(.7,.74,y)*step(.16,.05,z-.02)
@@ -51,10 +63,11 @@ export function woman(x,y,z,layer){
   }
   return [sign(x)*a*.945,Y*.945,.01+(Z-.01)*.95]
 }
-/** Takes the folds of the measured man out of belly, waist and groin: points move to the middle of their neighbours. */
+/** Takes the folds of the measured man out of belly, waist and groin, and softens thighs, arms and back: points move to the middle of their neighbours. */
 function smooth(to,corners,at){
   const much=new Float32Array(at.length/3),sum=new Float32Array(at.length),many=new Uint16Array(much.length)
   for(let i=0;i<much.length;i++){const x=abs(at[i*3]),y=at[i*3+1],z=at[i*3+2];if(y>.74&&y<1.17&&x<border(y)-.01)much[i]=step(.74,.79,y)*step(1.17,1.1,y)*step(-.01,.05,z)}
+  for(let i=0;i<much.length;i++){const x=abs(at[i*3]),y=at[i*3+1],arm=x>border(y)-.01;much[i]=Math.max(much[i],y>1.36?0:arm?.3*step(.97,1.05,y)*step(1.36,1.28,y):y>1.1?0:.4*step(.5,.6,y)*step(.8,.74,y)*step(0,.03,x)+.22*step(.16,.24,y)*step(.6,.5,y))}
   for(const i of corners)many[i]+=2
   for(let t=0;t<24;t++){
     sum.fill(0)
