@@ -3,7 +3,7 @@
 #atlas .atlasMap.solid :is(.windRose,.developCity){z-index:2}
 .atlasMap.solid :is(.historyMarkers,.eventTip,#tripStart){visibility:hidden}
 #atlas .atlasMap.solid .developCity{top:58px}
-#atlas .atlasMap.solid:has(.cityAbout:not([hidden])) .developCity{display:none}
+#atlas .atlasMap.solid:has(:is(.cityAbout,.cityKnown):not([hidden])) .developCity{display:none}
 .cityScene{position:relative;overflow:hidden;min-width:0;color:var(--text)}
 .cityScene>canvas{outline:0;opacity:0;transition:opacity .3s}
 #city3d.ready .cityScene>canvas{opacity:1}
@@ -33,6 +33,11 @@
 .cityCard .icon{position:absolute;right:8px;top:8px}
 .cityAbout{position:absolute;left:96px;top:56px;width:min(400px,calc(100% - 168px));max-height:calc(100% - 68px);overflow:auto;z-index:1;font-size:13px}
 .cityAbout p{margin:8px 0 0}
+#atlas .citySights button[aria-pressed=true],#atlas .citySights button[aria-pressed=true]:hover{background:var(--fill);color:#fff}
+.cityKnown{position:absolute;left:96px;top:56px;width:min(330px,calc(100% - 168px));display:grid;gap:7px;padding:12px 14px;border-radius:12px;background:var(--surface);box-shadow:var(--floating);font-size:12.5px;line-height:1.35}
+.cityKnown[hidden]{display:none}
+.cityKnown p{margin:0;display:grid;grid-template-columns:12px 38px 1fr;gap:8px}
+.cityKnown i{width:12px;height:12px;margin-top:3px;border-radius:3px}
 .cityScene a{color:var(--accent)}
 /* In full screen the city has a bar of its own in place of the timeline. */
 .cityTime{display:none;grid-template-columns:auto auto minmax(120px,1fr) auto;align-items:center;gap:14px;background:var(--surface);color:var(--text);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
@@ -45,7 +50,7 @@
 @media(max-width:900px){
   .cityTime{grid-template-columns:auto auto minmax(0,1fr);gap:8px 12px}
   .cityPeriods{grid-column:1/-1;max-width:none;margin:0 -16px;padding:0 16px}
-  .cityAbout{left:8px;width:calc(100% - 62px)}
+  .cityAbout,.cityKnown{left:8px;width:calc(100% - 62px)}
   .cityCard{padding:9px 12px;max-height:180px;overflow:auto}
   .cityCard h2{font-size:16px}
   .cityCard p{font-size:12px}

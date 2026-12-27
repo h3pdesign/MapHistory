@@ -117,6 +117,7 @@ The **Start** tab or the Orbiseum logo returns to the start page. Each section a
 | Museum of battles: a table model of every battle | [`#battlefields`](https://h3pdesign.github.io/MapHistory/#battlefields) |
 | Museum of castles and palaces: table models in halls by age, and the parts of a castle | [`#castles`](https://h3pdesign.github.io/MapHistory/#castles) |
 | Napoleon museum: paintings, objects in 3D, the 26 marshals and the march on Moscow | [`#napoleon`](https://h3pdesign.github.io/MapHistory/#napoleon) |
+| Museum of the slave trade: the trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved | [`#slavetrade`](https://h3pdesign.github.io/MapHistory/#slavetrade) |
 | Museum of the Enlightenment: eleven halls, 31 journeys to travel along, Schiller's room with a paper theatre, a critical room on the French Revolution with Georg Forster, and the circle of Weimar and Jena year by year | [`#aufklaerung`](https://h3pdesign.github.io/MapHistory/#aufklaerung) |
 | Museum of writers: portraits, books and a room for Theodor Fontane | [`#writers`](https://h3pdesign.github.io/MapHistory/#writers) |
 | Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
@@ -159,6 +160,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
+| [Museum of the slave trade](docs/slave-trade-museum.md) | Numbers, their sources and ranges, how counted and estimated ones are drawn, and how to add a chart or a person |
 | [Museum of chemistry](docs/chemistry.md) | The elements, the laboratory and the table for combining: sources of all values, how the specimens are made, and how to add an experiment |
 | [Museum of the Enlightenment](docs/enlightenment-museum.md) | Halls, journeys and Schiller's room: where people, pictures and texts come from, and how to add one |
 | [Museum of writers](docs/writers.md) | Who is shown, sources, how to add a writer, Fontane's room |
@@ -185,6 +187,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 | Source | Used for | Licence |
 | --- | --- | --- |
+| [GeoSN](https://www.landesvermessung.sachsen.de/), survey of Saxony: Messtischblatt 4948 of 1938 and 3D model LoD2 | Houses of old Dresden in 3D | [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), changed |
 | [Meilenblätter](https://kosm.geoinformation.htw-dresden.de/) of about 1781, through HTW Dresden | Built-up ground of old Dresden in 3D | Old map, no terms stated |
 | [ALPAGE](https://alpage.huma-num.fr), plans of Philibert Vasserot 1810–1836, through [Stanford](https://purl.stanford.edu/kk239hv5615) | Streets and houses of old Paris in 3D | ODbL |
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through [Overture Maps](https://docs.overturemaps.org/attribution/) | Monuments, city plans, rivers, sites, modern maps | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |

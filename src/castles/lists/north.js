@@ -4,7 +4,7 @@ const sweden=['Sweden','Schweden']
 const norway=['Norway','Norwegen']
 const finland=['Finland','Finnland']
 const lithuania=['Lithuania','Litauen']
-const netherlands=['Netherlands','Niederlande'],belgium=['Belgium','Belgien']
+const netherlands=['Netherlands','Niederlande'],belgium=['Belgium','Belgien'],luxembourg=['Luxembourg','Luxemburg']
 const estonia=['Estonia','Estland']
 const latvia=['Latvia','Lettland']
 export default [
@@ -43,5 +43,6 @@ export default [
   ['doorwerth','doorwerth',['Doorwerth Castle','Kasteel Doorwerth'],netherlands,[1280,1560],['A moated castle on the Lower Rhine with a tall onion tower, turrets, painted shutters and a gatehouse of 1640, restored after the war.','Eine Wasserburg am Niederrhein mit hohem Zwiebelturm, Türmchen, bemalten Läden und einem Torhaus von 1640, nach dem Krieg wiederhergestellt.'],()=>import('../doorwerth.js')],
   ['gravensteen','gravensteen',['Gravensteen','Gravensteen'],belgium,[1180,1225],['The castle of the counts of Flanders in the middle of Ghent: a great keep inside an oval wall with two dozen turrets.','Die Burg der Grafen von Flandern mitten in Gent: ein mächtiger Wohnturm in einer ovalen Mauer mit zwei Dutzend Türmchen.'],()=>import('../gravensteen.js')],
   ['beersel','beersel',['Beersel Castle','Kasteel van Beersel'],belgium,[1300,1617],['A brick castle in a pond near Brussels with three great towers, stepped gables and a timber wall walk under slates.','Eine Backsteinburg in einem Teich bei Brüssel mit drei mächtigen Türmen, Treppengiebeln und einem hölzernen Wehrgang unter Schiefer.'],()=>import('../beersel.js')],
-  ['bouillon','bouillon',['Bouillon Castle','Burg Bouillon'],belgium,[1050,1679],['A chain of forts on a narrow ridge above the Semois, joined by stone bridges, with the Austria Tower at its far end.','Eine Kette von Vorwerken auf einem schmalen Bergrücken über der Semois, verbunden durch Steinbrücken, mit dem Österreichturm am Ende.'],()=>import('../bouillon.js')]
+  ['bouillon','bouillon',['Bouillon Castle','Burg Bouillon'],belgium,[1050,1679],['A chain of forts on a narrow ridge above the Semois, joined by stone bridges, with the Austria Tower at its far end.','Eine Kette von Vorwerken auf einem schmalen Bergrücken über der Semois, verbunden durch Steinbrücken, mit dem Österreichturm am Ende.'],()=>import('../bouillon.js')],
+  ['vianden','vianden',['Vianden Castle','Burg Vianden'],luxembourg,[1196,1650],['A palace of counts on a rock above the river Our, with stepped gables, a gallery of arches in three lobes and a chapel with ten corners.','Ein Grafenpalast auf einem Felsen über der Our mit Treppengiebeln, einer Galerie dreiteiliger Bögen und einer zehneckigen Kapelle.'],()=>import('../vianden.js')]
 ]
