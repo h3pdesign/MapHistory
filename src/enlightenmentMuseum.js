@@ -2,6 +2,7 @@ import {createElement,ArrowLeft,DoorOpen,Globe,Route} from 'lucide'
 import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {links} from './links.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
@@ -123,5 +124,6 @@ export function createEnlightenmentMuseum(leave){
     enter({schiller:query.has('schiller')||person==='schiller',play:query.get('play')||'',person:person==='schiller'?'':person,work:ask('work',id=>works.has(id)),journey:ask('journey',id=>data.journeys.some(j=>j.id===id)),journeys:query.has('journeys')})
     toHall(query.get('hall'))
   }
+  closeButton({name:'aufklaerung',view:el,watch:[wall],open:()=>state.person||state.work?'piece':state.journey?'journey':(state.journeys||state.schiller)&&'room',close:home})
   return el
 }

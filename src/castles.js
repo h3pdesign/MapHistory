@@ -4,6 +4,7 @@ import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {fetch} from './files.js'
 import {app} from './app.js'
 import {castles3d} from './castles/index.js'
@@ -276,5 +277,6 @@ export function createCastles(leave){
     else gallery(halls.some(h=>h.id===room)||room==='parts'?room:'')
   }
   el.stage=()=>stage
+  closeButton({name:'castles',view:el,watch:[page],area:()=>innerWidth>900?page:q('.castleStage'),open:()=>entry&&'castle',close:()=>gallery()})
   return el
 }

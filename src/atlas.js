@@ -40,6 +40,7 @@ import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
+import {detailOpen} from './closeDetail.js'
 import {cityLink,openLink} from './links.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
@@ -2003,7 +2004,7 @@ export function createAtlas(){
     if(el.open)await show?.()
   }
   el.addEventListener('click',e=>{
-    if(!alone()||!e.target.closest('.inventionGallery [data-close],.overviewHead>.icon:not(.goBack)'))return
+    if(!alone()||detailOpen()||!e.target.closest('.inventionGallery [data-close],.overviewHead>.icon:not(.goBack)'))return
     e.stopPropagation()
     openLink('#start')
   },true)
