@@ -247,7 +247,7 @@ final class MapCanvas {
                 i+=2
                 continue
             }
-            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4,24:1,25:1,26:0,27:3][op] ?? (op==15 ? 7+whole(6):gradientAt(op)+4+2*whole(gradientAt(op)))
+            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4,24:1,25:1,26:0,27:3,30:3][op] ?? (op==15 ? 7+whole(6):gradientAt(op)+4+2*whole(gradientAt(op)))
             i+=length
             guard let s=current else {continue}
             let ctx=s.ctx,m=s.matrix
@@ -335,7 +335,8 @@ final class MapCanvas {
                 guard let gradient=CGGradient(colorsSpace:space,colors:(0..<n).map { colour(p[at+2+2*$0],p[end]) } as CFArray,locations:(0..<n).map { CGFloat(p[at+1+2*$0]) }) else {break}
                 ctx.saveGState()
                 ctx.setBlendMode(Self.blends[whole(end+2)])
-                ctx.addPath(s.path)
+                if let line=outlined {ctx.addPath(s.path.copy(strokingWithWidth:line.wide,lineCap:line.cap,lineJoin:line.join,miterLimit:10))} else {ctx.addPath(s.path)}
+                outlined=nil
                 ctx.clip(using:flag(end+1) ? .evenOdd:.winding)
                 if op==20 {ctx.drawLinearGradient(gradient,start:point(0),end:point(2),options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])}
                 else {
@@ -356,6 +357,7 @@ final class MapCanvas {
                 if kept.matrix==m {s.path.addPath(kept.path)} else {s.path.addPath(kept.path,transform:kept.matrix.inverted().concatenating(m))}
             case 26: ctx.setShouldAntialias(false);s.hard=true
             case 27: shadow=(p[0],p[1],colour(p[2],1))
+            case 30: outlined=(p[0]*s.size,Self.joins[whole(1)],Self.caps[whole(2)])
             default: assertionFailure("Unknown map command \(op)")
             }
         }
@@ -363,6 +365,8 @@ final class MapCanvas {
     private var wanted=0
     /// What the next picture casts.
     private var shadow:(blur:CGFloat,down:CGFloat,colour:CGColor)?
+    /// The next gradient fills the line along the path, not what lies within.
+    private var outlined:(wide:CGFloat,join:CGLineJoin,cap:CGLineCap)?
 
     /// Port of line and ring in src/vectorMap.js. Mode 0 keeps every point, for dashes, and 2 closes a ring.
     private func follow(_ shape:MapOutline,_ mode:Int,_ s:Surface) {
