@@ -191,6 +191,7 @@ const OFFICES={
   // Read by scripts/castle_france.py.
   fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/'],
   // Land only: the castles themselves are drawn by hand after swissBUILDINGS3D and the Czech surface model.
+  at:['BEV, Federal Office of Metrology and Surveying, CC BY 4.0, changed','https://data.bev.gv.at/'],
   ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
   cz:['ČÚZK, State Administration of Land Surveying and Cadastre, CC BY 4.0, changed','https://geoportal.cuzk.gov.cz/'],
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
