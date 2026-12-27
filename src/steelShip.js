@@ -18,6 +18,8 @@ const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
+/** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
+export const craft={}
 const late=new Set([pacific,atlantic,kriegsmarine].flatMap(list=>Object.values(list))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
@@ -109,7 +111,7 @@ function build(c,detail,fittings){
   }
   const line=(a,b,colour=dark)=>{rope.push(a[0],a[1],a[2]+pen.over,b[0],b[1],b[2]+pen.over);ropeCol.push(...colour,...colour)}
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
-  if(c.draw){c.draw({using,vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
+  if(c.draw){(craft[c.draw]||c.draw)({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
   const fit=detail>2&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
 
