@@ -14,14 +14,18 @@
 @a https://www.navypedia.org/ships/austrohungary/ah_index.htm Navypedia, naval ships of Austria-Hungary
 @ae https://www.armedconflicts.com/CP-SMS-Kaiserin-Elisabeth-1890-t30337 Armedconflicts.com, Kaiserin Elisabeth
 @o https://www.navypedia.org/ships/turkey/tu_index.htm Navypedia, naval ships of Turkey
-@na39 NA39URL Brassey's Naval Annual 1939, ships of the lesser navies
 @gr https://www.navypedia.org/ships/greece/gr_index.htm Navypedia, naval ships of Greece
 @nl https://www.navypedia.org/ships/netherlands/nl_index.htm Navypedia, naval ships of the Netherlands
 @sw https://www.navypedia.org/ships/sweden/sw_index.htm Navypedia, naval ships of Sweden
 @dk https://www.navypedia.org/ships/denmark/dk_index.htm Navypedia, naval ships of Denmark
 @no https://www.navypedia.org/ships/norway/no_index.htm Navypedia, naval ships of Norway
+@nu https://uboat.net/allies/warships/class.html?ID=33 Gudmundur Helgason, uboat.net, destroyers of the S class
 @fi https://www.navypedia.org/ships/finland/fi_index.htm Navypedia, naval ships of Finland
 @pl https://www.navypedia.org/ships/poland/pl_index.htm Navypedia, naval ships of Poland
+@ne https://naval-encyclopedia.com/ww2/poland/grom-class-destroyers.php naval-encyclopedia.com, destroyers of the Grom class
+@up https://uboat.net/allies/warships/ship/5435.html Gudmundur Helgason, uboat.net, Polish submarine Sokół
+@gl https://uboat.net/allies/warships/ship/5416.html Gudmundur Helgason, uboat.net, Polish destroyer Garland
+@un https://uboat.net/allies/warships/ship/3570.html Gudmundur Helgason, uboat.net, Norwegian submarine Ula
 @ro https://www.navypedia.org/ships/romania/ro_index.htm Navypedia, naval ships of Romania
 @yu https://www.navypedia.org/ships/yugoslavia/yu_index.htm Navypedia, naval ships of Yugoslavia
 @th https://www.navypedia.org/ships/thailand/th_index.htm Navypedia, naval ships of Thailand
@@ -32,7 +36,8 @@
 @sp https://www.navypedia.org/ships/spain/sp_index.htm Navypedia, naval ships of Spain
 @pt https://www.navypedia.org/ships/portugal/pr_index.htm Navypedia, naval ships of Portugal
 @per https://www.navypedia.org/ships/peru/per_index.htm Navypedia, naval ships of Peru
-@es https://www.navypedia.org/ships/estonia/es_index.htm Navypedia, naval ships of Estonia
+@es https://warshipsresearch.blogspot.com/2011/12/estonian-mine-laying-submarine-eml.html Warshipsresearch, Estonian minelaying submarine Lembit
+@fm https://www.oocities.org/finnmilpge/fmp_navy_vessels.html Finnish Military Page, Finnish navy vessels 1939 to 1944
 
 % stt | Trieste, Stabilimento Tecnico Triestino | Triest, Stabilimento Tecnico Triestino
 % pola | Pola, naval yard | Pola, Seearsenal
@@ -43,10 +48,15 @@
 % tham | London, Thames Ironworks | London, Thames Ironworks
 % arm | Newcastle, Armstrong | Newcastle, Armstrong
 % cramp | Philadelphia, Cramp | Philadelphia, Cramp
+@bu https://navypedia.org/ships/bulgaria/bu_dd_drzki.htm Navypedia, torpedo boats of the Drazki class
+% split | Split, Jadranska yard | Split, Jadranska-Werft
 % gir | Bordeaux, Gironde yard | Bordeaux, Gironde-Werft
 % creus | Chalon-sur-Saône, Schneider-Creusot | Chalon-sur-Saône, Schneider-Creusot
 % oser | Genoa-Sestri, Odero | Genua-Sestri, Odero
 % oto | Livorno, Odero-Terni-Orlando | Livorno, Odero-Terni-Orlando
+% fair | Glasgow, Fairfield | Glasgow, Fairfield
+% cowes | Cowes, J. Samuel White | Cowes, J. Samuel White
+% scott | Greenock, Scotts | Greenock, Scotts
 % yarrow | Glasgow, Yarrow | Glasgow, Yarrow
 % camm | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
 % swan | Newcastle, Swan Hunter | Newcastle, Swan Hunter
@@ -79,6 +89,7 @@
 % kiang | Shanghai, Kiangnan | Shanghai, Kiangnan
 % fer | Ferrol, naval yard | Ferrol, Marinewerft
 % carta | Cartagena, naval yard | Cartagena, Marinewerft
+% thorn | Southampton, Thornycroft | Southampton, Thornycroft
 % wil | Wilhelmshaven, naval yard | Wilhelmshaven, Kaiserliche Werft
 % kiel | Kiel, naval yard | Kiel, Kaiserliche Werft
 % danz | Danzig, naval yard | Danzig, Kaiserliche Werft
@@ -1013,6 +1024,15 @@ Nusret | gk | 1911-12-04 | 1913 | kept
 + ar | Sold to Argentina | An Argentinien verkauft
 + towed | Sank under tow on her last voyage | Auf der letzten Reise im Schlepp gesunken
 + rofree | Returned to Romania | An Rumänien zurückgegeben
++ gdynia | Museum ship in Gdynia | Museumsschiff in Gdynia
++ tboat | Sunk by torpedo boats | Durch Torpedoboote versenkt
++ helsinki | Museum ship in Helsinki | Museumsschiff in Helsinki
++ tallinn | Museum ship in Tallinn | Museumsschiff in Tallinn
++ su | Taken over by the Soviet navy | Von der sowjetischen Marine übernommen
++ varna | Museum ship in Varna | Museumsschiff in Varna
++ kotor | Blown up by two of her officers | Von zwei ihrer Offiziere gesprengt
++ blowr | Sunk by an explosion, later raised | Durch eine Explosion gesunken, später gehoben
++ rocks | Wrecked on rocks | Auf Felsen gestrandet und verloren
 + nlback | Returned to the Netherlands | An die Niederlande zurückgegeben
 
 ! greece greek
@@ -1235,14 +1255,44 @@ arms 4x25.4cm 2t2;8x10.5cm 4t2;4x4cm aa;2x2cm aa
 Väinämöinen | cric | 1930-12-28 | 1932-12 | ussr 1947-03
 Ilmarinen | cric | 1931-07-09 | 1933-09 | mine 1941-09-13
 
+= submarine | vete | Vetehinen-class submarine | U-Boot der Vetehinen-Klasse | | 27 | fm
+rig Diesel engines, 12.6 knots, and electric motors, 8.5 knots under water | Dieselmotoren, 12,6 Knoten, und Elektromotoren, 8,5 Knoten unter Wasser
+arms 1x7.6cm s;1x2cm aa;4x53.3cm tt;20 mines
+? Built at Turku to a design of the German secret submarine office in The Hague. In the autumn of 1942 the three boats hunted Soviet submarines near Åland; the Vetehinen rammed one. | In Turku nach Plänen des geheimen deutschen U-Boot-Büros in Den Haag gebaut. Im Herbst 1942 jagten die drei Boote bei Åland sowjetische U-Boote; die Vetehinen rammte eines.
+Vetehinen | cric | 1930 | | scrap
+Vesihiisi | cric | 1930 | | scrap
+Iku-Turso | cric | 1931 | | scrap
+
+= submarine | vesikko | Submarine | U-Boot | | 20 | fm
+rig Diesel engines, 13 knots, and electric motors, 8 knots under water | Dieselmotoren, 13 Knoten, und Elektromotoren, 8 Knoten unter Wasser
+arms 3x53.3cm tt;1x2cm aa
+? Built for a German cover firm as the trial boat of the later type II U-boats. She has been preserved and lies ashore on the sea fortress of Suomenlinna. | Für eine deutsche Tarnfirma als Versuchsboot der späteren U-Boote vom Typ II gebaut. Sie ist erhalten und liegt an Land auf der Seefestung Suomenlinna.
+Vesikko | cric | 1933 | 1936 | helsinki
+
+! estonia own
+
+= submarine | lembit | Kalev-class submarine | U-Boot der Kalev-Klasse | 59.5 x 7.5 | 32 | es
+rig Diesel engines, 1,200 hp, 13.5 knots, and electric motors, 790 hp, 8.5 knots under water | Dieselmotoren, 1.200 PS, 13,5 Knoten, und Elektromotoren, 790 PS, 8,5 Knoten unter Wasser
+arms 4x53.3cm tt;1x4cm aa;24 mines
+? Estonia's only submarines, able to lay mines through shafts in their sides. The Lembit is a museum ship in Tallinn. | Estlands einzige U-Boote, die durch Schächte in den Seiten Minen legen konnten. Die Lembit ist Museumsschiff in Tallinn.
+Lembit | barrow | 1936-07-07 | 1937-05-14 | su 1940, tallinn
+Kalev | barrow | 1936-07-07 | | su 1940, red 1941-10
+
 ! romania own
 
-= destroyer | ferdinand | Regele Ferdinand-class destroyer | Zerstörer der Regele-Ferdinand-Klasse | 102.0 x 9.6 | 212 | ro
+= destroyer | ferdinand29 | Regele Ferdinand-class destroyer | Zerstörer der Regele-Ferdinand-Klasse | 102.0 x 9.6 | 212 | ro
 rig Steam turbines, 52,000 hp, 37 knots | Dampfturbinen, 52.000 PS, 37 Knoten
 arms 5x12cm s;1x7.6cm aa;6x53.3cm tt;50 mines
 ? They escorted the convoys to Sevastopol and helped to bring the troops back from the Crimea in 1944. | Sie begleiteten die Geleitzüge nach Sewastopol und halfen 1944, die Truppen von der Krim zurückzuholen.
 Regele Ferdinand | patt | 1928-12-02 | 1930-09 | ussr 1944-09-05, rofree 1951-07-03, struck 1961-04
 Regina Maria | patt | 1929-03-02 | 1930-09 | ussr 1944-09-05, rofree 1951-07, struck 1961-04
+
+= destroyer | marasti | Mărăști-class destroyer | Zerstörer der Mărăști-Klasse | 94.7 x 9.5 | 139 | ro
+rig Steam turbines, 45,000 hp, 34 knots | Dampfturbinen, 45.000 PS, 34 Knoten
+arms 5x12cm 1t1+2t2;2x7.6cm aa;4x45cm tt;50 mines
+? Romania ordered them in Italy, which seized them in 1915, used them as the Sparviero and the Nibbio and sold them back in 1920. In the Second World War they escorted convoys in the Black Sea. | Rumänien bestellte sie in Italien, das sie 1915 beschlagnahmte, als Sparviero und Nibbio einsetzte und 1920 zurückverkaufte. Im Zweiten Weltkrieg geleiteten sie Konvois im Schwarzen Meer.
+Mărăști | patt | 1917-03-26 | 1917-07 | su 1944, rofree 1945, struck 1961
+Mărășești | patt | 1918-01-30 | 1918-05 | su 1944, rofree 1945, struck 1961
 
 = submarine | delfinul | Submarine | U-Boot | 68.0 x 5.9 | | ro
 rig Diesel engines, 800 hp, 14 knots, and electric motors, 800 hp, 9 knots under water | Dieselmotoren, 800 PS, 14 Knoten, und Elektromotoren, 800 PS, 9 Knoten unter Wasser
@@ -1258,12 +1308,33 @@ arms 4x14cm s;2x8.4cm 1t2;6x4cm aa;6x53.3cm tt;40 mines
 ? The pride of the Yugoslav navy sailed under three flags: as the Dubrovnik, as the Italian Premuda, which sank two motor torpedo boats, and as the German TA 32. | Der Stolz der jugoslawischen Marine fuhr unter drei Flaggen: als Dubrovnik, als italienische Premuda, die zwei Schnellboote versenkte, und als deutsches TA 32.
 Dubrovnik | yarrow | 1931-10-12 | 1932-05 | itx 1941-04-17, kra 1943-09-09, scut 1945-04-24
 
+= destroyer | beograd38 | Beograd-class destroyer | Zerstörer der Beograd-Klasse | 98.0 x 9.5 | | yu
+rig Steam turbines, 38 knots | Dampfturbinen, 38 Knoten
+arms 4x12cm s;4x4cm aa;6x55cm tt;30 mines
+? In April 1941 two officers blew up the Zagreb at Kotor so that she would not fall into Italian hands, and died with her. | Im April 1941 sprengten zwei Offiziere die Zagreb bei Kotor, damit sie nicht in italienische Hände fiel, und starben mit ihr.
+Beograd | loire | 1937-12-23 | 1939-08 | itx 1941-04-17, took 1943, scut 1945
+Zagreb | split | 1938-03-30 | 1939-04 | kotor 1941-04-17
+Ljubljana | split | 1938-06-28 | 1939-09 | itx 1941-04-17, red 1943-04-01
+
 = submarine | hrabri | Hrabri-class submarine | U-Boot der Hrabri-Klasse | 72.1 x 7.3 | 47 | yu
 rig Diesel engines, 2,400 hp, 15.7 knots, and electric motors, 1,600 hp, 10 knots under water | Dieselmotoren, 2.400 PS, 15,7 Knoten, und Elektromotoren, 1.600 PS, 10 Knoten unter Wasser
 arms 2x10.2cm s;6x53.3cm tt
 ? Begun as boats of the British L class. In April 1941 the Nebojša broke out of Kotor and reached Alexandria. | Als Boote der britischen L-Klasse begonnen. Im April 1941 brach die Nebojša aus Kotor aus und erreichte Alexandria.
 Hrabri | barrow | 1927-06-15 | 1928-02 | itx 1941-04-17, scrap 1941
 Nebojša | barrow | 1927-07-15 | 1928-02 | struck 1958
+
+! bulgaria own
+
+= tboat | drazki | Drazki-class torpedo boat | Torpedoboot der Drazki-Klasse | 38.0 x 4.4 | 32 | bu
+rig Triple-expansion steam engine, 1,950 hp, 26 knots | Dreifach-Expansionsmaschine, 1.950 PS, 26 Knoten
+arms 2x4.7cm s;3x45cm tt
+? Small French-built boats. On the night of 21 November 1912 the Drazki torpedoed the Turkish cruiser Hamidiye off Varna, Bulgaria's best known victory at sea. | Kleine, in Frankreich gebaute Boote. In der Nacht des 21. November 1912 torpedierte die Drazki vor Varna den türkischen Kreuzer Hamidiye, Bulgariens bekanntester Erfolg zur See.
+Drazki | creus | 1907-08-10 | 1908-01 | blowr 1942-10-15, varna
+Smeli | creus | 1907-08-10 | 1908-01 | storm 1943-05-19
+Hrabri | creus | 1907-08-10 | 1908-01 | su 1944-09-09, struck 1954
+Strogi | creus | 1908-04-06 | 1909-08 | su 1944-09-09, struck 1954
+Letyashti | creus | 1908-04-06 | 1909-08 | rocks 1918-11-28
+Shumni | creus | 1908-04-06 | 1909-08 | mine 1916-09-11
 
 ! thailand own
 
@@ -1298,6 +1369,21 @@ arms 12x30.5cm 6t2;22x12cm c;18x4.7cm s
 ? The third navy in the world to have dreadnoughts was Brazil's, before Germany, France or Russia had finished one, and an arms race began in South America. In November 1910 the crews rose against flogging, with the guns turned on Rio de Janeiro. | Als dritte Marine der Welt hatte Brasilien Dreadnoughts in Auftrag, und in Südamerika begann ein Wettrüsten. Im November 1910 erhoben sich die Mannschaften gegen die Prügelstrafe und richteten die Geschütze auf Rio de Janeiro.
 Minas Geraes | arm | 1908-09-10 | 1910-01-05 | struck 1953-09, scrap 1954
 São Paulo | barrow | 1909-04-19 | 1910-07-12 | struck 1947-08, towed 1951-11
+
+= destroyer | para09 | Pará-class destroyer | Zerstörer der Pará-Klasse | 73.2 x 7.2 | 130 | br
+rig Steam engines, 8,000 hp, 27 knots | Dampfmaschinen, 8.000 PS, 27 Knoten
+arms 2x10.2cm s;4x4.7cm s;2x45cm tt
+? Ten destroyers built by Yarrow in Glasgow. In 1918 four of them went with Brazil's squadron to West Africa and Gibraltar; the last still guarded harbours in the Second World War. | Zehn Zerstörer von Yarrow in Glasgow. 1918 fuhren vier von ihnen mit dem brasilianischen Geschwader nach Westafrika und Gibraltar; die letzten bewachten noch im Zweiten Weltkrieg die Häfen.
+Pará | yarrow | 1908-07-14 | 1909 | struck 1933
+Piauí | yarrow | 1908-09-07 | 1909-12 | struck 1944-07
+Amazonas | yarrow | 1908-11-21 | 1909 | struck 1931
+Mato Grosso | yarrow | 1909-01-23 | 1909 | struck 1946-09
+Rio Grande do Norte | yarrow | 1909 | 1909 | struck 1944-07
+Paraíba | yarrow | 1909-05-18 | 1909 | struck 1944
+Alagoas | yarrow | 1909-07-29 | 1910 | paid 1939
+Santa Catharina | yarrow | 1909-10-26 | 1910 | struck 1944-07
+Paraná | yarrow | 1910-03-27 | 1910 | paid 1933-10
+Sergipe | yarrow | 1910-05-25 | 1910 | struck 1944-07
 
 = cruiser | bahia10 | Bahia-class light cruiser | Kleiner Kreuzer der Bahia-Klasse | 122.4 x 11.9 | 350 | br
 rig Steam turbines, 18,000 hp, 26.5 knots | Dampfturbinen, 18.000 PS, 26,5 Knoten
@@ -1390,3 +1476,81 @@ rig Diesel engines, 6,000 hp, 20 knots | Dieselmotoren, 6.000 PS, 20 Knoten
 arms 6x12cm 2t2+2t1;4x4cm aa;600 mines
 ? The largest Polish warship in September 1939. With the destroyer Wicher she drove off two German destroyers from the harbour of Hel on 3 September; bombers sank both a few hours later. | Das größte polnische Kriegsschiff im September 1939. Mit dem Zerstörer Wicher wies sie am 3. September vor dem Hafen von Hel zwei deutsche Zerstörer ab; wenige Stunden später versenkten Bomber beide.
 Gryf | havre | 1936-11-29 | 1938-02 | hel 1939-09-03
+
+= destroyer | wicher | Wicher-class destroyer | Zerstörer der Wicher-Klasse | 107.2 x 10.2 | 155 | pl
+rig Steam turbines, 33,000 hp, 33 knots | Dampfturbinen, 33.000 PS, 33 Knoten
+arms 4x13cm s;2x4cm aa;6x55cm tt;60 mines
+? French-built destroyers, the first modern ships of the new Polish navy. The Burza escaped to Britain just before the war and fought in the Atlantic. | In Frankreich gebaute Zerstörer, die ersten modernen Schiffe der neuen polnischen Marine. Die Burza entkam kurz vor dem Krieg nach Großbritannien und kämpfte im Atlantik.
+Wicher | blain | 1928-08-08 | 1930-07 | hel 1939-09-03
+Burza | blain | 1929-04-16 | 1932-07 | stay 1960, scrap
+
+= destroyer | grom | Grom-class destroyer | Zerstörer der Grom-Klasse | 114.0 x 11.3 | 192 | ne
+rig Steam turbines, 54,000 hp, 39 knots | Dampfturbinen, 54.000 PS, 39 Knoten
+arms 7x12cm 1t1+3t2;4x4cm aa;6x55cm tt
+? Thunder and lightning: when built among the fastest and best armed destroyers in the world. Both reached Britain two days before the war. The Błyskawica survived and is a museum ship in Gdynia. | Donner und Blitz: bei ihrem Bau gehörten sie zu den schnellsten und am besten bewaffneten Zerstörern der Welt. Beide erreichten Großbritannien zwei Tage vor Kriegsbeginn. Die Błyskawica überlebte und ist Museumsschiff in Gdynia.
+Grom | cowes | 1936-07-20 | 1937-05-11 | air 1940-05-04
+Błyskawica | cowes | 1936-10-01 | 1937-11-25 | gdynia 1976
+
+= submarine | wilk | Wilk-class submarine | U-Boot der Wilk-Klasse | 78.5 x 5.9 | 54 | pl
+rig Diesel engines, 1,800 hp, 14.5 knots, and electric motors, 1,200 hp, 9.5 knots under water | Dieselmotoren, 1.800 PS, 14,5 Knoten, und Elektromotoren, 1.200 PS, 9,5 Knoten unter Wasser
+arms 1x10cm s;1x4cm aa;6x55cm tt;38 mines
+? Minelaying submarines built in France: wolf, lynx and wildcat. In September 1939 the Wilk broke through to Scotland, the other two were interned in Sweden. | In Frankreich gebaute Minen-U-Boote: Wolf, Luchs und Wildkatze. Im September 1939 brach die Wilk nach Schottland durch, die beiden anderen wurden in Schweden interniert.
+Wilk | havre | 1929-04-12 | 1931-10 | paid 1942-05-02, scrap 1954
+Ryś | loire | 1929-04-22 | 1931-08 | ini 1939-09-17, scrap 1956
+Żbik | blain | 1930-06-14 | 1932-02 | ini 1939-09-27, scrap 1956
+
+= destroyer | garland | G-class destroyer | Zerstörer der G-Klasse | | | gl
+rig Steam turbines | Dampfturbinen
+arms 4x12cm s;8x53.3cm tt
+? A British destroyer lent to the Polish navy, which used her for six years. In May 1942 she was badly hit by bombers on the way to Murmansk. | Ein britischer Zerstörer, der polnischen Marine geliehen die ihn sechs Jahre lang einsetzte. Im Mai 1942 trafen ihn Bomber auf dem Weg nach Murmansk schwer.
+Garland | fair | 1935-10-24 | 1940-05-02 | uk 1946-09-24, nl 1947-11-14
+
+= submarine | sokol41 | U-class submarine | U-Boot der U-Klasse | | | up
+rig Diesel engines and electric motors | Dieselmotoren und Elektromotoren
+arms 1x7.6cm s;4x53.3cm tt
+? Launched as the British Urchin and lent to Poland. In the Mediterranean she and the Dzik were known as the terrible twins. | Als britische Urchin vom Stapel gelaufen und an Polen geliehen. Im Mittelmeer nannte man sie und die Dzik die schrecklichen Zwillinge.
+Sokół | barrow | 1940-09-30 | 1941-01-28 | uk 1946-08-03, scrap 1949
+Dzik | barrow | 1942-10-11 | 1942-12-16 | dk 1947-07-25, scrap 1958-04
+
+! norway own
+
+= armour | norge00 | Norge-class coast defence ship | Küstenpanzerschiff der Norge-Klasse | 94.6 x 15.4 | 266 | no
+rig Triple-expansion steam engines, 4,500 hp, 16.5 knots | Dreifach-Expansionsmaschinen, 4.500 PS, 16,5 Knoten
+arms 2x21cm 2t1;6x15cm c;8x7.6cm s;4x4.7cm s;2x45cm tt
+? Forty years old, the two ships lay at Narvik on 9 April 1940. They refused to surrender, and German destroyers sank both with torpedoes within an hour; 276 Norwegian sailors died. | Vierzig Jahre alt, lagen die beiden Schiffe am 9. April 1940 in Narvik. Sie lehnten die Übergabe ab, und deutsche Zerstörer versenkten beide binnen einer Stunde mit Torpedos; 276 norwegische Seeleute starben.
+Norge | arm | 1900-01-31 | 1901-02 | ship 1940-04-09
+Eidsvold | arm | 1900-06-14 | 1901 | ship 1940-04-09
+
+= armour | haarfagre | Harald Haarfagre-class coast defence ship | Küstenpanzerschiff der Harald-Haarfagre-Klasse | 92.7 x 14.8 | 245 | no
+rig Triple-expansion steam engines, 4,000 hp, 17 knots | Dreifach-Expansionsmaschinen, 4.000 PS, 17 Knoten
+arms 2x21cm 2t1;6x12cm c;6x7.6cm s;6x3.7cm s;2x45cm tt
+? In 1940 Germany took both at Horten and rebuilt them as floating anti-aircraft batteries, the Thetis and the Nymphe. | 1940 erbeutete Deutschland beide in Horten und baute sie zu schwimmenden Flakbatterien um, Thetis und Nymphe.
+Harald Haarfagre | arm | 1897-01-04 | 1898-03 | kra 1940-04-09, no 1945-05, scrap
+Tordenskjold | arm | 1897-03-18 | 1898-03 | kra 1940-04-09, beach 1945-05
+
+= destroyer | svenner | S-class destroyer | Zerstörer der S-Klasse | 110.6 x 10.9 | | nu
+rig Steam turbines, 40,000 hp, 36 knots | Dampfturbinen, 40.000 PS, 36 Knoten
+arms 4x12cm s;2x4cm aa;8x53.3cm tt
+? Handed over by Britain to the Norwegian navy in exile. The Stord took part in sinking the Scharnhorst. The Svenner was the only Allied warship that German vessels sank off the beaches on the morning of D-Day; 43 men died. | Von Großbritannien an die norwegische Exilmarine übergeben. Die Stord war an der Versenkung der Scharnhorst beteiligt. Die Svenner war das einzige alliierte Kriegsschiff, das deutsche Schiffe am Morgen des D-Day vor den Stränden versenkten; 43 Mann starben.
+Stord | cowes | 1943-04-03 | 1943-09-06 | scrap 1959
+Svenner | scott | 1943-06-01 | 1944-03-11 | tboat 1944-06-06
+
+= submarine | ula43 | U- and V-class submarine | U-Boot der U- und V-Klasse | | | un
+rig Diesel engines and electric motors | Dieselmotoren und Elektromotoren
+arms 1x7.6cm s;4x53.3cm tt
+? Built in Britain for the Norwegian navy in exile and sent out along the Norwegian coast. The Uredd was lost there with all hands, among them agents and commandos. | In Großbritannien für die norwegische Exilmarine gebaut und vor der norwegischen Küste eingesetzt. Dort ging die Uredd mit allen an Bord verloren, darunter Agenten und Kommandosoldaten.
+Uredd | barrow | 1941-08-24 | 1941-12-12 | mine 1943-02
+Ula | barrow | 1943-01-22 | 1943-04-03 | scrap 1966
+
+! chile own
+
+= destroyer | serrano | Serrano-class destroyer | Zerstörer der Serrano-Klasse | 91.4 x 8.8 | 130 | chi
+rig Steam turbines, 28,000 hp, 35 knots | Dampfturbinen, 28.000 PS, 35 Knoten
+arms 3x12cm s;1x7.6cm aa;6x53.3cm tt
+? Light British-built destroyers that patrolled the coast of Chile in the Second World War. | Leichte, in Großbritannien gebaute Zerstörer, die im Zweiten Weltkrieg vor der Küste Chiles Wache fuhren.
+Teniente Serrano | thorn | 1928-01-25 | 1928-12 | struck 1966-09
+Capitán Orella | thorn | 1928-03-08 | 1928-12 | struck 1966-09
+Guardiamarina Riquelme | thorn | 1928-05-21 | 1929-04 | struck 1963-01
+Ingeniero Hyatt | thorn | 1928-07-21 | 1929-04 | struck 1963-01
+Cirujano Videla | thorn | 1928-10-16 | 1929-07 | struck 1958-02
+Sargento Aldea | thorn | 1928-11-24 | 1929-07 | struck 1958-02
