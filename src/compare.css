@@ -4,7 +4,7 @@
 #compare h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
 #compare.tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #compare :is(button,a):focus-visible,.compareView canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.comparePage{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:14px max(24px,calc(50% - 710px)) 40px}
+.comparePage{min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:12px;padding:14px 24px 40px}
 .comparePair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
 #compare .compareCard{display:flex;align-items:center;justify-content:start;gap:12px;width:100%;height:auto;padding:0 14px 0 0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--surface);text-align:left;white-space:normal}
 #compare :is(.compareCard,.compareTile,.comparePairs button):hover,#compare .compareCard[aria-expanded=true]{border-color:var(--accent)}
@@ -32,7 +32,7 @@
 .compareTile :is(strong,small){padding:0 9px;overflow-wrap:anywhere}
 .compareTile strong{font-size:13px;font-weight:620;color:var(--text)}
 .compareTile small{font-size:11.5px;font-weight:450;color:var(--muted)}
-.compareStage{position:relative;height:clamp(330px,calc(100dvh - var(--head) - 236px),760px);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,light-dark(#fafbfa,#2c3836),light-dark(#e6ecea,#171f1e))}
+.compareStage{position:relative;height:max(330px,calc(100dvh - var(--head) - 206px));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,light-dark(#fafbfa,#2c3836),light-dark(#e6ecea,#171f1e))}
 .compareView,.compareStage>svg,.compareNames{position:absolute;inset:0;width:100%;height:100%}
 .compareView canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 .compareView canvas:active{cursor:grabbing}
@@ -47,13 +47,15 @@
 .compareRuler{position:absolute;left:14px;bottom:14px;display:grid;gap:3px;padding:5px 8px;border-radius:7px;background:light-dark(#ffffffd9,#1c2624d9);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
 .compareRuler i{display:block;height:6px;border:1.5px solid var(--text);border-top:0}
 .compareLooks,.compareNear{position:absolute;display:flex;gap:6px}
-.compareLooks{left:12px;right:12px;top:12px;overflow-x:auto;scrollbar-width:none}
+.compareLooks{left:12px;right:56px;top:12px;overflow-x:auto;scrollbar-width:none}
 .compareNear{right:12px;bottom:12px;max-width:calc(100% - 230px)}
 #compare :is(.compareLooks,.compareNear) button{flex:0 0 auto;height:36px;padding:0 13px;border:1px solid var(--edge);border-radius:18px;background:var(--surface);font-size:13px;font-weight:570}
 #compare .compareNear button{flex:0 1 auto;min-width:0}
 .compareNear span{overflow:hidden;text-overflow:ellipsis}
 #compare .compareLooks [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .compareLooks svg{width:16px;height:16px}
+#compare .compareFull{position:absolute;right:12px;top:12px;width:36px;height:36px;padding:0;border:1px solid var(--edge);border-radius:50%;background:var(--surface)}
+.compareFull svg{width:17px;height:17px}
 .compareScene{position:relative}
 .compareText{max-width:900px}
 .compareSay{min-height:1.3em;margin:6px 0 14px;font:normal clamp(20px,2.2vw,27px)/1.3 var(--serif);letter-spacing:-.3px;text-wrap:balance}
@@ -71,6 +73,16 @@
 .comparePairs span{display:grid;grid-template-columns:1fr 1fr}
 .comparePairs img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .comparePairs strong{padding:8px 11px 10px;font-size:13px;font-weight:600;line-height:1.35}
+/* Full screen: only the picture with its controls and the list of parts, clear of the notch and the bar of a phone. */
+#compare[open].immersive{display:block;overflow:hidden}
+#compare.immersive :is(header,.comparePair,.comparePick,.compareText){display:none}
+#compare.immersive .comparePage{height:100%;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:0;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+#compare.immersive .compareScene{min-height:0}
+#compare.immersive .compareStage{height:100%;border:0;border-radius:0}
+#compare.immersive :is(.compareLooks,.compareFull){margin-top:env(safe-area-inset-top)}
+#compare.immersive .partKinds{min-width:0;padding:8px 12px}
+#compare.immersive .partCard{position:absolute;inset:auto auto 12px 12px;width:min(430px,calc(100% - 24px));max-height:min(58%,360px);margin:0}
+@media(max-height:500px){#compare.immersive .partKinds{display:none}}
 @media(max-width:700px){
   .comparePage{padding:10px 12px 32px}
   .comparePair{gap:6px}
@@ -79,8 +91,9 @@
   .compareCard>span{padding:5px 9px 0}
   .compareCard em{display:none}
   #compare .compareSwap{width:34px;height:34px}
-  .compareStage{height:clamp(330px,calc(100dvh - var(--head) - 220px),620px)}
-  .compareLooks{left:8px;right:8px;top:8px}
+  .compareStage{height:max(330px,calc(100dvh - var(--head) - 220px))}
+  .compareLooks{left:8px;right:50px;top:8px}
+  #compare .compareFull{right:8px;top:8px}
   .compareNear{right:8px;bottom:8px;max-width:calc(100% - 150px)}
   #compare .compareLooks button{padding:0 11px}
   .compareFound{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}

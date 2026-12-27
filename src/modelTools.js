@@ -1,4 +1,4 @@
-import {createElement,Bomb,Cog,Flame,Footprints,Hammer,Rocket,Sailboat,Swords,Target,Volume2,VolumeX} from 'lucide'
+import {createElement,Bomb,Box,Cog,Flame,Footprints,Hammer,Rocket,Sailboat,Swords,Target,Volume2,VolumeX} from 'lucide'
 import {language} from './i18n.js'
 import {gunSound} from './gunSound.js'
 import {driveText} from './motors.js'
@@ -13,7 +13,7 @@ const word=text=>Object.assign(document.createElement('span'),{textContent:text}
  */
 export function modelTools(model,{id,drive,guns=false}){
   guns&&=model.armed
-  if(!drive&&!guns&&!model.finds)return ''
+  if(!drive&&!guns&&!model.finds&&!model.inside)return ''
   const box=document.createElement('div'),sound=button('gunSound',()=>{if(gunSound.toggle()&&running)gunSound.ready(true);mark()})
   const mark=()=>{const on=gunSound.on;sound.replaceChildren(createElement(on?Volume2:VolumeX));sound.setAttribute('aria-pressed',on);sound.title=say('Sound','Ton');sound.setAttribute('aria-label',sound.title)}
   let running=null
@@ -74,6 +74,12 @@ export function modelTools(model,{id,drive,guns=false}){
     find.setAttribute('aria-pressed',false)
     find.setAttribute('aria-label',find.textContent)
     box.prepend(told);box.append(find)
+  }
+  if(model.inside){
+    const look=button('lookInside',async()=>{const on=look.getAttribute('aria-pressed')!=='true';look.setAttribute('aria-pressed',on);try{await model.inside.show(on)}catch(e){console.warn(e);look.setAttribute('aria-pressed',false)}},createElement(Box),word(say('Look inside','Blick ins Innere')))
+    look.setAttribute('aria-pressed',false)
+    look.setAttribute('aria-label',look.textContent)
+    box.append(look)
   }
   if(guns){
     const fire=button('fireGuns',()=>{

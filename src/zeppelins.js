@@ -20,11 +20,11 @@ const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),
 const icon=createElement
 const groups=[
   ['early',['The first Zeppelins','Die ersten Zeppeline']],['airline',['The first airline','Die erste Fluglinie']],['war',['First World War','Erster Weltkrieg']],
-  ['ocean',['Across the oceans','Über die Ozeane']],['today',['Today','Heute']]
+  ['ocean',['Across the oceans','Über die Ozeane']],['others',['Other builders','Andere Erbauer']],['today',['Today','Heute']]
 ]
 const cameras=[['follow',['Behind','Hinten'],['Behind the ship','Hinter dem Schiff']],['side',['Side','Seite'],['From the side','Von der Seite']],['front',['Front','Vorn'],['From the front','Von vorn']],['high',['Above','Oben'],['From high above','Von hoch oben']],['cabin',['Gondola','Gondel'],['From the gondola','Aus der Gondel']],['map',['Route','Route'],['The whole route','Die ganze Route']]]
 /** The history globe shows some of the flights as expeditions of Discovering the World. */
-const journeys={world1929:'zeppelin',africa1917:'l59-africa',america1924:'lz126-atlantic',america1928:'graf-america',orient1929:'graf-orient',brazil1930:'graf-brazil',arctic1931:'graf-arctic',hindenburg1937:'hindenburg'}
+const journeys={world1929:'zeppelin',africa1917:'l59-africa',america1924:'lz126-atlantic',america1928:'graf-america',orient1929:'graf-orient',brazil1930:'graf-brazil',arctic1931:'graf-arctic',hindenburg1937:'hindenburg',norge:'norge',pole1926:'norge',italia:'italia'}
 const number=(v,digits=0)=>v.toLocaleString(language==='de'?'de':'en',{maximumFractionDigits:digits})
 /** 1917-11-21 08:30 in words, as exact as it is given. */
 export function moment(s,lang=language){
@@ -112,14 +112,25 @@ export function createZeppelins(leave){
   const tile=(x,src)=>button('',()=>show(x),src&&Object.assign(new Image(),{src,alt:'',loading:'lazy'}),make('strong','',of(x.n)),make('small','',of(x.t||x.y)))
   const pick=(ids,from)=>ids.map(id=>data[from].find(x=>x.id===id))
   const globeLink=()=>make('div','zepActions',button('',()=>openLink('#history?area=ž'),icon(Globe),t('Map with all events','Karte mit allen Ereignissen')))
+  const modelOf=no=>data.ships.find(s=>s.no==='LZ '+no)
+  /** A table of ships from the list of every Zeppelin. */
+  function register(rows){
+    const cell=(tag,...parts)=>make(tag,'',...parts),head=cell('tr',...[['No.','Nr.'],['Name','Name'],['First flight','Erste Fahrt'],['End','Ende']].map(h=>Object.assign(cell('th',of(h)),{scope:'col'})))
+    return make('div','zepFleet',cell('table',cell('thead',head),cell('tbody',...rows.map(([no,name,first,end,,en,de])=>{
+      const ship=modelOf(no)
+      return cell('tr',cell('td',no),cell('td',ship&&ship!==current?button('',()=>show(ship),name):name),cell('td',brief(first)),cell('td',`${t(en,de)}, ${brief(end)}`))
+    }))))
+  }
   function welcome(){
+    const built=data.ships.filter(s=>/^LZ \d/.test(s.no)).length
     const exact=make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),
       make('p','',t('Places, days and times come from the sources named with each flight. Between the places the way is drawn by hand; logs of the raids often contradict each other. The ship, her height and the mountains are drawn much larger than they were. Clouds and the finest grain of the ground are made up. Day and night follow the time of the place; on journeys of many weeks it stays day.','Orte, Tage und Uhrzeiten stammen aus den Quellen, die bei jeder Fahrt stehen. Dazwischen ist der Weg von Hand gezeichnet; die Berichte über die Angriffe widersprechen sich oft. Schiff, Höhe und Berge sind viel größer gezeichnet, als sie waren. Wolken und die feinste Körnung des Bodens sind erfunden. Tag und Nacht folgen der Ortszeit; auf Reisen von vielen Wochen bleibt es Tag.')),
       make('p','',t('The models follow published measures and photographs. The ships of 1936 to 1940 carried swastikas on their tail fins. The models leave them out.','Die Modelle folgen veröffentlichten Maßen und Fotografien. Die Schiffe von 1936 bis 1940 trugen Hakenkreuze auf den Leitwerken. Die Modelle zeigen sie nicht.')),
       make('p','',t('Photographs: H. Vissering, “Zeppelin” (1922), and Library of Congress.','Fotografien: H. Vissering, „Zeppelin“ (1922), und Library of Congress.')))
     if(list==='ships')return fill(make('p','zepKicker',t('Gallery','Galerie')),make('h2','',t('Airships from LZ 1 to today','Luftschiffe von LZ 1 bis heute')),
-      make('p','',t('119 rigid airships were built by the Zeppelin works and flew between 1900 and 1940. Here are nineteen of them, with a modern successor. Choose one to turn it on its stand and to read its life story.','119 Starrluftschiffe der Zeppelin-Werke fuhren zwischen 1900 und 1940. Hier stehen neunzehn von ihnen und ein heutiger Nachfolger. Wählen Sie eines, um es auf seinem Ständer zu drehen und seine Geschichte zu lesen.')),
-      make('p','',t('The longest, LZ 129 Hindenburg, measured 245 metres. An Airbus A380 is 73 metres long.','Das längste, LZ 129 Hindenburg, maß 245 Meter. Ein Airbus A380 ist 73 Meter lang.')),globeLink(),exact)
+      make('p','',t(`119 rigid airships of the Zeppelin works flew between 1900 and 1940. ${built} of them stand here with a modern successor and ${data.ships.length-built-1} airships of other builders. Choose one to turn it, to look inside and to read its life story.`,`119 Starrluftschiffe der Zeppelin-Werke fuhren zwischen 1900 und 1940. Hier stehen ${built} von ihnen, ein heutiger Nachfolger und ${data.ships.length-built-1} Luftschiffe anderer Erbauer. Wählen Sie eines, um es zu drehen, hineinzuschauen und seine Geschichte zu lesen.`)),
+      make('p','',t('The longest, LZ 129 Hindenburg, measured 245 metres. An Airbus A380 is 73 metres long.','Das längste, LZ 129 Hindenburg, maß 245 Meter. Ein Airbus A380 ist 73 Meter lang.')),globeLink(),
+      make('h3','',t('Every Zeppelin, LZ 1 to LZ 130','Alle Zeppeline, LZ 1 bis LZ 130')),make('p','',t('Ships in bold stand here as models. The numbers 70, 115 to 119, 122 to 125 and 128 were planned or begun but never flew.','Schiffe in Fettschrift stehen hier als Modell. Die Nummern 70, 115 bis 119, 122 bis 125 und 128 waren geplant oder begonnen, fuhren aber nie.')),register(data.fleet),exact)
     if(list==='people')return fill(make('p','zepKicker',t('Life stories','Lebensläufe')),make('h2','',t('The people behind the airships','Die Menschen hinter den Luftschiffen')),
       make('div','zepTiles',...data.people.map(x=>tile(x,photo(x)))),globeLink())
     fill(make('p','zepKicker',t('Airships 1900 to today','Luftschiffe 1900 bis heute')),make('h2','',t('Flying with the Zeppelins','Mit den Zeppelinen unterwegs')),
@@ -127,7 +138,7 @@ export function createZeppelins(leave){
       make('div','zepTiles',...pick(['world1929','africa1917','hindenburg1937','first1900','arctic1931','london1915'],'flights').map(f=>tile(f,photo(f)||model3(f.ship)))),globeLink(),exact)
   }
   const steps=x=>{const all=found(),i=all.indexOf(x),step=by=>{const n=all[i+by];return n&&button('zepStep',()=>show(n,false),by<0?icon(ArrowLeft):'',of(n.n),by>0?make('span','',icon(ArrowUpRight)):'')};return make('div','zepSteps',i>0&&step(-1),i>=0&&step(1))}
-  const top=text=>button('zepAll',()=>back(),icon(ArrowLeft),text),source=x=>make('p','zepSource',t('Source: ','Quelle: '),outward(x.src[0],x.src[1]))
+  const top=text=>button('zepAll',()=>back(),icon(ArrowLeft),text),source=x=>make('p','zepSource',x.more?t('Sources: ','Quellen: '):t('Source: ','Quelle: '),...[x.src,...x.more||[]].flatMap((s,i)=>[i?', ':'',outward(...s)]))
   const life=x=>[make('h3','',t('Life story','Lebenslauf')),make('ul','zepLife',...x.life.map(([d,en,de])=>make('li','',make('b','',brief(d)),make('span','',t(en,de)))))]
   const link=(x,sign,extra)=>make('li','',button('',()=>show(x),icon(sign),make('span','',of(x.n)),extra&&make('small','',extra)))
   /** How the ship was held at her stops, each place once. */
@@ -135,6 +146,11 @@ export function createZeppelins(leave){
     const seen=new Map()
     for(const s of x.way)if(s[7]?.t)seen.set(s[2]+s[7].t[0],[of(s.slice(2,4)),of(s[7].t)])
     return seen.size?[make('h3','',t('How she was held','So wurde sie gehalten')),...[...seen.values()].map(([name,text])=>{const p=make('p');p.append(make('strong','',name+'. '),text);return p})]:[]
+  }
+  /** The other ships of the same type. */
+  function sisters(x){
+    const mine=data.fleet.find(r=>'LZ '+r[0]===x.no),rows=mine?.[4]?data.fleet.filter(r=>r[4]===mine[4]&&r!==mine):[]
+    return rows.length?[make('h3','',t(`Her sisters, type ${mine[4]}`,`Ihre Schwestern, Typ ${mine[4]}`)),register(rows)]:[]
   }
   function story(x){
     if(x.way){
@@ -148,11 +164,11 @@ export function createZeppelins(leave){
     if(x.size){
       const [long,wide,gas]=x.size,flights=data.flights.filter(f=>f.ship===x.id),bar=(text,m)=>{const s=make('span');s.style.width=m/245*100+'%';return [make('em','',`${text}, ${number(m,1)} m`),s]}
       return fill(top(t('Gallery','Galerie')),make('p','zepKicker',of(groups.find(g=>g[0]===x.g)[1])),make('h2','',of(x.n)),make('p','',sureMark('model','estimated',['The model follows the published length and diameter and photographs. Small parts are simplified.','Das Modell folgt der veröffentlichten Länge, dem Durchmesser und Fotos. Kleine Teile sind vereinfacht.'])),make('p','zepLead',of(x.t)),
-        x.pic&&picture(photo(x),t(`Photograph of ${x.n[0]}`,`Foto von ${x.n[1]}`),x.pic[1]),make('p','',of(x.p)),
+        x.pic&&picture(photo(x),t(`Photograph of ${x.n[0]}`,`Foto von ${x.n[1]}`),x.pic[1]),make('p','',of(x.p)),journeys[x.id]&&make('div','zepActions',button('',()=>openLink('#'+journeys[x.id]),icon(Globe),t('Follow the journey','Die Reise verfolgen'))),
         flights.length&&make('h3','',t('Follow her flights','Fahrten zum Mitfliegen')),flights.length&&make('ul','zepLinks',...flights.map(f=>make('li','',button('',()=>fly(f),icon(Play),make('span','',of(f.n)),make('small','',f.y))))),
         make('div','zepSize',...bar(of(x.n),long),...bar('Airbus A380',72.7)),
-        facts([[t('Number','Baunummer'),x.no],[t('First flight','Erste Fahrt'),moment(x.a)],[x.g==='today'?'':t('End','Ende'),x.z&&/^\d/.test(x.z)&&moment(x.z)],[t('Length','Länge'),number(long,1)+' m'],[t('Diameter','Durchmesser'),number(wide,1)+' m'],[t('Gas','Gas'),number(gas)+' m³'],[t('Engines','Motoren'),of(x.engines)],[t('Top speed','Höchsttempo'),x.v&&x.v+' km/h'],[t('On board','An Bord'),of(x.people)]]),
-        ...life(x),source(x),steps(x))
+        facts([[/^LZ/.test(x.no)?t('Number','Baunummer'):t('Designation','Bezeichnung'),x.no],[t('First flight','Erste Fahrt'),moment(x.a)],[x.g==='today'?'':t('End','Ende'),x.z&&/^\d/.test(x.z)&&moment(x.z)],[t('Length','Länge'),number(long,1)+' m'],[t('Diameter','Durchmesser'),number(wide,1)+' m'],[t('Gas','Gas'),number(gas)+' m³'],[t('Engines','Motoren'),of(x.engines)],[t('Top speed','Höchsttempo'),x.v&&x.v+' km/h'],[t('On board','An Bord'),of(x.people)]]),
+        ...life(x),...sisters(x),source(x),steps(x))
     }
     fill(top(t('All people','Alle Menschen')),make('p','zepKicker',of(x.y)),make('h2','',of(x.n)),x.t&&make('p','zepLead',of(x.t)),x.pic&&picture(photo(x),of(x.n),x.pic[1]),x.p&&make('p','',of(x.p)),...life(x),source(x),steps(x))
   }
@@ -214,7 +230,7 @@ export function createZeppelins(leave){
     pace.title=t('Speed','Tempo')
     range.setAttribute('aria-label',t('Moment of the flight','Zeitpunkt der Fahrt'))
     const held=holding(range)
-    range.oninput=()=>{scene.pause(true);scene.seek(range.value/1000*scene.playing.p.total)}
+    range.oninput=()=>{const at=range.value/1000;scene.pause(true);scene.seek(at*scene.playing.p.total)}
     name.textContent=of(f.n);shown=null
     const again=button('zepAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw))
     again.title=t('From the beginning','Von vorn');again.setAttribute('aria-label',again.title)
@@ -259,7 +275,8 @@ export function createZeppelins(leave){
     if(innerWidth<=900)q(list==='ships'?'.zepStage':'.zepList').scrollIntoView({block:'start'})
     return true
   }
-  function render(){
+  /** same: the language did not change, so the model may stay on its stand. */
+  function render(same){
     el.setAttribute('aria-label',t('The Zeppelins','Die Zeppeline'))
     q('h1').textContent=t('Zeppelins','Zeppeline')
     q('[data-back]').title=t('Back','Zurück')
@@ -280,13 +297,15 @@ export function createZeppelins(leave){
     else welcome()
     fillList()
     if(flying()&&current?.way){controls(current);player.update(scene.playing)}
-    if(model)onStand(current)
+    if(model&&same!==true)onStand(current)
     scene?.redraw()
   }
   let loading
   const load=()=>loading??=fetch('./zeppelins/zeppelins.json').then(r=>{if(!r.ok)throw Error(t('The airships could not be loaded.','Die Luftschiffe konnten nicht geladen werden.'));return r.json()}).then(d=>{
     data=d
-    for(const x of [...d.ships,...d.flights,...d.people])x.words=[...x.n,...x.t||[],x.no,x.y,...(x.way||[]).flatMap(s=>s.slice(2,4)),...x.way?shipOf(x).n:[]].flat().filter(Boolean).join(' ').toLowerCase()
+    // Whoever looks for a ship without a model finds her sister.
+    const kin=x=>{const mine=d.fleet.find(r=>'LZ '+r[0]===x.no);return mine?.[4]?d.fleet.filter(r=>r[4]===mine[4]).map(r=>`${r[1]} LZ ${r[0]}`):[]}
+    for(const x of [...d.ships,...d.flights,...d.people])x.words=[...x.n,...x.t||[],x.no,...x.size?kin(x):[],x.y,...(x.way||[]).flatMap(s=>s.slice(2,4)),...x.way?shipOf(x).n:[]].flat().filter(Boolean).join(' ').toLowerCase()
     onLanguage(render)
   }).catch(e=>{loading=null;throw e})
   let making
@@ -294,7 +313,7 @@ export function createZeppelins(leave){
     scene=await createScene(stage,{language:()=>language,changed:p=>player.update?.(p),pick:f=>f!==current&&show(f)})
     scene.setFlights(data.flights,f=>shipOf(f).g)
     scene.setShow(kept)
-    render()
+    render(true)
   }).catch(e=>{console.warn(e);el.classList.add('flat');stage.replaceChildren(make('p','zepNothing',t('This device cannot draw the flyovers. The stories can still be read.','Dieses Gerät kann die Rundflüge nicht zeichnen. Die Geschichten lassen sich trotzdem lesen.')))})
   search.oninput=fillList
   q('[data-back]').onclick=()=>back()||leave()

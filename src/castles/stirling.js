@@ -1,6 +1,7 @@
 import {surveyed} from './survey.js'
 import {face} from './facade.js'
 import {every,isles} from './isles.js'
+import {chance,ruins} from './ruin.js'
 import {arc,ASHLAR,at,frame,IRON,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE} from './kit.js'
 
 // Stirling Castle, drawn by hand on a laser scan of walls and roofs (Scottish Public Sector LiDAR, phase 4) after photographs.
@@ -9,7 +10,7 @@ const STONE='#a8a08f',GOLD='#e2c98f',TRIM='#bcb09b',ROOF='#5f666d',GREY='#9b978c
 const story=(name,text)=>({item:{name,text}})
 
 function more(k,ground,p){
-  const {m,sash,small,slit,door,rampart,house,stack,battle,gun,flag}=isles(k,ground,{stone:STONE,trim:TRIM,roof:ROOF}),{rows,ledge,block,arch,loose}=m,u=k.using
+  const {m,sash,small,slit,door,rampart,house,stack,battle,gun,flag}=isles(k,ground,{stone:STONE,trim:TRIM,roof:ROOF}),{rows,ledge,block,arch,loose}=m,{crag}=ruins(k,ground),u=k.using
   u({ink:STONE,kind:RUBBLE},()=>{
   /* ---- Outer defences of Queen Anne ---- */
   u(story(['Outer defences','Äußere Verteidigung'],['Built from 1708 to 1714 by Theodore Dury, after a French fleet with the Jacobite pretender had appeared off the coast. Guns behind thick walls cover a ditch cut into the rock.','Von 1708 bis 1714 von Theodore Dury gebaut, nachdem eine französische Flotte mit dem jakobitischen Thronanwärter vor der Küste erschienen war. Geschütze hinter dicken Mauern bestreichen einen in den Fels gehauenen Graben.']),()=>{
@@ -53,7 +54,7 @@ function more(k,ground,p){
     const plan=(f,n,edge=2.4)=>{const e=(f.long-2*edge)/(2*n-1);return {win:Array.from({length:n},(_,i)=>edge+e*2*i),bay:Array.from({length:n-1},(_,i)=>edge+e*(2*i+1))}}
     const pE=plan(E,5,3.4),pS=plan(S,6,3.4),pN=plan(N,5,3.6),attic={...small,w:.9,h:1.1}
     const front=(f,q,low)=>[[5.2,q.win,great],[5.1,q.bay,{n:1,w:2,h:5.4,kind:'round',back:'stone',deep:.55,over:false,sill:false}],[1,q.win.filter((_,i)=>i%2===0),{...small,frame:[TRIM,.14]}],...low?[[-2.6,q.win,small]]:[]]
-    k.solid(outer,-9,12.4,{holes:[court],top:['#8b8c88',PAVING],openings:[...rows(E,front(E,pE)),...rows(S,front(S,pS,true)),...rows(N,front(N,pN)),...rows(W,[[5.4,every(4,30,6),{...sash,h:2.4}],[1,every(6,28,4),small]])],yard:rows(face(court[0],court[1]),[[5,[3,6.4,9.8],sash]])})
+    k.solid(outer,-9,12.4,{holes:[court],top:['#8b8c88',PAVING],openings:[...rows(E,front(E,pE)),...rows(S,front(S,pS,true)),...rows(N,front(N,pN)),...rows(W,[[10.2,[1.2],small],[8.2,[7.2],sash],[7.8,[15.4],{...small,w:1.2,h:1.9,kind:'round',back:'stone',deep:.3}],[10.8,[19.6],small],[9.4,[25],sash],[9.7,[29.8],{...sash,w:1.3,h:1.7}],[1.6,[25.6],{...sash,h:3.2}],[2.2,[29.4],{...sash,w:1.8,h:3.2}]])],yard:rows(face(court[0],court[1]),[[5,[3,6.4,9.8],sash]])})
     for(const [f,q] of [[E,pE],[S,pS],[N,pN]]){
       loose(TRIM,PLAIN,()=>{ledge(f,0,f.long,3.9,.35,.24);ledge(f,0,f.long,11.2,.45,.34);block(f,0,f.long,-.4,-.1,.14);for(let c=.8;c<f.long;c+=1.5)block(f,c-.14,c+.14,10.8,11.2,.26,-.1,.08)
         for(const c of q.win){const g=v=>{const [x,z]=f.at(c+v,.1);return [x,0,z]},t=(v,y)=>{const a=g(v);a[1]=y;return a};k.beam(t(-1.15,8.95),t(0,9.8),.2,.2);k.beam(t(0,9.8),t(1.15,8.95),.2,.2);ledge(f,c-1.1,c+1.1,8.75,.2,.14)}
@@ -62,15 +63,22 @@ function more(k,ground,p){
       // Iron grilles before the great windows.
       loose('#3a3b3c',IRON,()=>{for(const c of q.win){for(let i=0;i<=5;i++){const [x,z]=f.at(c-.8+i*.32,.12);k.beam([x,5.2,z],[x,8.6,z],.045)}for(const y of [5.9,6.8,7.7]){const a=f.at(c-.85,.12),b=f.at(c+.85,.12);k.beam([a[0],y,a[1]],[b[0],y,b[1]],.045)}}})
     }
-    battle(outer,12.3,{breast:.65,high:.8,merlon:1.5,gap:.8,thick:.4,cope:TRIM})
+    battle([SW,SE,NE,NW],12.3,{closed:false,breast:.65,high:.8,merlon:1.5,gap:.8,thick:.4,cope:TRIM})
+    // The western wall was never finished with a front: it ends in a long gable, cut off flat, with a stone point at each end.
+    {const c=W.long/2,q=[[0,12.3],[W.long,12.3],[W.long,12.9],[28.6,13.2],[22.8,17.6],[7.8,17.2],[3.4,13],[0,12.9]];u({kind:RUBBLE},()=>k.plate(W.frame(c,-.4),q.map(([a,b])=>[a-c,b]),[],.8));loose(TRIM,PLAIN,()=>{for(const [a,b] of [[7.8,17.1],[22.8,17.5]]){const [x,z]=W.at(a,-.4);k.cone(x,z,.34,.2,b,b+.7,6);k.cone(x,z,.3,.04,b+.7,b+1.9,6)}})}
     // Four slate roofs around the court.
-    u({ink:ROOF,kind:SLATE},()=>{const f=(a,b,w,h)=>{const g=face(a,b);k.roof(frame(...g.at(g.long/2,0),g.turn),g.long,w,12.3,h,{over:0,hip:3})};f([-30.4,6.6],[-4,-1.6],8.6,3.6);f([-4.6,-2],[6.2,24],8.6,3.8);f([8,19],[-22.6,30.4],8.4,3.6);f([-30.6,6],[-23,31],7.2,3.2)})
+    u({ink:ROOF,kind:SLATE},()=>{const f=(a,b,w,h)=>{const g=face(a,b);k.roof(frame(...g.at(g.long/2,0),g.turn),g.long,w,12.3,h,{over:0,hip:3})};f([-30.4,6.6],[-4,-1.6],8.6,3.6);f([-4.6,-2],[6.2,24],8.6,3.8);f([8,19],[-22.6,30.4],8.4,3.6);f([-29.2,5.6],[-21.6,30.6],7.2,3.2)})
     for(const [x,z,t] of [[-12.6,3,160],[-24,5,160],[1.6,9,70],[4.8,17.4,70],[-5,24,160],[-17,28.4,160],[-27.4,15,70]])stack(x,z,t,2.6,12,18)
     // Prince's Tower, older than the palace, at the end of the forework.
     const T=[[-16,30.4],[-15.4,39.2],[-6.4,37.6],[-7.6,29.6]];k.solid(T,-10,12.6,{out:.4,top:['#8b8c88',PAVING],openings:[...rows(face(T[1],T[2]),[[-3,[4.6],small],[1.4,[4.6],sash],[5.4,[4.6],sash],[9,[4.6],small]]),...rows(face(T[2],T[3]),[[5.4,[4],sash],[1.2,[4],small]])]});battle(T,12.6,{breast:.7})
     rampart([[-15.6,39,-13,1.4],[-25.4,39.6,-13,1.4],[-31,36,-14,1]].reverse(),{thick:1.2})
   })
   u(story(['Ladies’ Lookout','Ladies’ Lookout'],['A terrace above the western cliff with a view over the old royal garden, the King’s Knot.','Eine Terrasse über dem westlichen Felsabsturz mit Blick auf den alten königlichen Garten, den King’s Knot.']),()=>rampart([[-27.6,36.4,-14,.4],[-39,31.4,-16,.6],[-43.4,22,-14,.6],[-51.4,13.6,-14,.8],[-51,4,-12,1.6]],{thick:.8}))
+
+  // The western cliff: upright columns of dolerite that reach up to the walls, in the middle almost to their top.
+  loose('#6b6862',PLAIN,()=>{const edge=[[-27.6,36.4,-8.5],[-39,31.4,-8],[-43.4,22,-6.6],[-51.4,13.6,-5],[-51,4,.4],[-54.4,-6,1.6],[-60.6,-22,4],[-68.4,-38,3.6],[-76,-52,1],[-83.4,-64,-1],[-85,-79.4,-3]]
+    for(let i=0;i<edge.length-1;i++){const [a,b]=[edge[i],edge[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.round(l/2),e=[(b[1]-a[1])/l,-(b[0]-a[0])/l],t=Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI
+      for(let j=0;j<n;j++)for(const far of [0,1]){const s=(j+.5+(far?.4:0)+.3*chance(j,i,far))/n,o=far?3.4:1.5,x=a[0]+(b[0]-a[0])*s+e[0]*o,z=a[1]+(b[1]-a[1])*s+e[1]*o,y=a[2]+(b[2]-a[2])*s-(far?4.5:0)+(far?2.6:1.1)*chance(i,j,5+far),low=Math.min(ground(x+e[0]*2,z+e[1]*2),y-3)-2,w=1.7+.75*chance(j,i,far+7);crag(x,z,w,2.1,t+30*chance(i,j,far+9),low,y,{lean:.2,n:6,rows:3,tip:.42+.25*chance(j,i,far+3),shift:[-e[0]*1.3,-e[1]*1.3]})}}})
 
   /* ---- Great Hall ---- */
   u({ink:GOLD,kind:PLASTER,...story(['Great Hall','Großer Saal'],['The largest medieval hall in Scotland, finished about 1503 for James IV. Since the restoration of 1999 its walls wear lime plaster in “king’s gold” again and shine far over the plain. At the baptism of Prince Henry in 1594 a ship with real guns brought in the fish.','Der größte mittelalterliche Saal Schottlands, um 1503 für Jakob IV. vollendet. Seit der Restaurierung von 1999 tragen seine Mauern wieder Kalkputz in „Königsgold“ und leuchten weit über die Ebene. Bei der Taufe des Prinzen Henry 1594 fuhr ein Schiff mit echten Kanonen den Fisch herein.'])},()=>{
@@ -96,14 +104,16 @@ function more(k,ground,p){
 
   /* ---- King's Old Building ---- */
   u(story(['King’s Old Building','King’s Old Building'],['The lodging of James IV, begun about 1496. After a fire in 1855 the north end was rebuilt with turrets by Robert Billings. Today the museum of the Argyll and Sutherland Highlanders.','Die Wohnung Jakobs IV., um 1496 begonnen. Nach einem Brand 1855 baute Robert Billings das Nordende mit Türmchen neu. Heute Museum der Argyll and Sutherland Highlanders.']),()=>{
-    const h=house(-49.6,-21.4,154.6,32,11.2,-14,15,19.6,{L:[[4.4,[2.6,6.6,11,20,24.6,29],sash],[8,[2.6,6.6,11,15.4,20,24.6,29],sash],[11.6,[2.6,6.6,11,15.4,20,24.6,29],sash]],R:[[2,every(3,29,7),small],[6,every(3,29,7),sash],[10.4,every(3,29,7),sash]],E:[[8,[3,8],sash],[11.6,[3,8],sash]]})
+    const h=house(-49.6,-21.4,154.6,32,11.2,-14,15,19.6,{L:[[4.4,[2.6,6.6,11,20,24.6,29],sash],[8,[2.6,6.6,11,15.4,20,24.6,29],sash],[11.6,[2.6,6.6,11,15.4,20,24.6,29],sash]],R:[[6.7,[1.2,3.2,6.8,11.3,16.6,21.7],small],[10,[2.4,6.8,16.7,21.7,29.3],sash],[10.3,[4.3],small],[10,[12.9],{...sash,n:2,gap:.2,w:.9}],[13,[17,21.8],{...sash,h:1.6}],[13,[12.9],{...sash,n:2,gap:.2,w:.9,h:1.6}]],E:[[8,[3,8],sash],[11.6,[3,8],sash]]})
+    for(const c of [3.2,8,12.7,17.4,22.3]){const [x,z]=h.R.at(c,-.45);m.dormer(x,z,h.R.turn+90,15,{w:1.5,h:1.5,deep:2.6,ink:STONE,kind:PLAIN})}
     // Stair tower on the court side, with its door up an outer stair.
     {const [x,z]=h.L.at(15.4,1.6),r=arc(x,z,2.6,22.5,382.5,8);k.solid(r,-2,17,{openings:[[65,7.4,'round',1.1,2.3,.4,'door'],[65,11.6,'rect',.6,1,.3,'glass'],[65,14.4,'rect',.6,1,.3,'glass']]});loose(TRIM,PLAIN,()=>k.band(r,0,k.lengthOf(r),-.05,.16,16.6,16.95));m.spire(x,z,2.6,17,21.6,{n:8,turn:22.5});k.stairs([-37.4,-22,3],[-41.4,-24.4,7.4],1.8,{solidTo:1})}
-    house(-56,-43.4,61,19,11,-10,15.6,21,{L:[[5.6,every(3,16,5),sash],[9.4,every(3,16,5),sash],[13,[4,9.5,15],small]],R:[[8,[3,7],sash],[12,[3,7],sash]],E:[[4.6,[3,8],sash],[8.4,[3,8],{...sash,n:2,gap:.2}],[12.4,[5.5],sash]],S:[[6,[3,8],sash],[10,[3,8],sash],[14,[5.5],small]]})
-    for(const [x,z,r,y] of [[-49.8,-53,1.3,14],[-44.8,-43.6,1.3,14],[-67,-43.4,1.3,14]])m.turret(x,z,r,[y-4,y-2,y+2.6,y+6.6],{n:12,crenel:false,openings:[[60,y,'slit',.24,.9,.3]]})
+    house(-56,-43.4,61,19,11,-10,15.6,21,{L:[[5.6,every(3,16,5),sash],[9.4,every(3,16,5),sash],[13,[4,9.5,15],small]],R:[[8,[3,7],sash],[12,[3,7],sash]],E:[[4.6,[3,8],sash],[8.4,[3,8],{...sash,n:2,gap:.2}],[12.4,[5.5],sash]],S:[[7.4,[1.4],slit],[11,[1.4],slit]]})
+    for(const [x,z,r,y] of [[-49.8,-53,1.3,14],[-44.8,-43.6,1.3,14]])m.turret(x,z,r,[y-4,y-2,y+2.6,y+6.6],{n:12,crenel:false,openings:[[60,y,'slit',.24,.9,.3]]})
     k.solid(arc(-59,-42.6,3.2,0,360,20),0,20.6,{openings:[[150,16,'rect',.8,1.4,.3,'glass'],[330,16,'rect',.8,1.4,.3,'glass']]});m.crown(-59,-42.6,3.2,20.8,{out:.45,drop:1})
-    house(-43.4,-.4,96,14.4,9.4,-10,9.4,13.6,{L:[[4.4,every(2,12.4,4),sash]],R:[[2.4,every(2,12.4,4),sash],[6,every(2,12.4,4),sash]],S:[[5,[3,6.4],sash]]})
-    stack(-55.4,-31.6,64,3.4,16,22.6);stack(-49.4,-19.6,64,4,16,21.8);stack(-43.4,-8,64,3.4,14,20.4);stack(-47,-47.6,151,2.6,16,22.6);stack(-65,-39,151,3,16,23);stack(-49,.8,6,2.6,9,15);stack(-36.8,-1.2,6,2.4,9,15.4)
+    {const q=rect(frame(-65.9,-42.8,61),3.2,3.2);k.solid(q,11.4,19.8);battle(q,19.8,{breast:.5,high:.7,merlon:.9,gap:.5,thick:.35,cope:TRIM})}
+    house(-43.4,-.4,96,14.4,9.4,-10,8.6,12.6,{hip:3.4,L:[[4.4,every(2,12.4,4),sash]],R:[[2.4,every(2,12.4,4),sash],[6,every(2,12.4,4),sash]],S:[[5,[3,6.4],sash]]})
+    stack(-55.4,-31.6,64,3.4,16,22.6);stack(-49.4,-19.6,64,4,16,21.8);stack(-43.4,-8,64,3.4,14,20.4);stack(-47,-47.6,151,2.6,16,22.6);stack(-63.7,-39.7,151,3,16,23);stack(-49,.8,6,2.6,9,15);stack(-36.8,-1.2,6,2.4,9,15.4)
   })
 
   /* ---- Kitchens, Grand Battery, North Gate ---- */
@@ -146,6 +156,6 @@ export const castle=surveyed({
     ['Who held Stirling held Scotland: here the road to the Highlands crosses the Forth. In the wars of independence the castle changed hands again and again. Wallace won at the bridge below in 1297, Bruce at Bannockburn in 1314, when an English army marched to relieve the castle.','Wer Stirling hielt, hielt Schottland: Hier überquert der Weg ins Hochland den Forth. In den Unabhängigkeitskriegen wechselte die Burg immer wieder den Besitzer. Wallace siegte 1297 an der Brücke unterhalb, Bruce 1314 bei Bannockburn, als ein englisches Heer zum Entsatz der Burg heranzog.'],
     ['Under James IV, James V and James VI it became a residence. Mary Queen of Scots was crowned here in 1543, nine months old. The last siege, by Bonnie Prince Charlie in 1746, failed. The army left in 1964, and hall and palace have been restored since.','Unter Jakob IV., Jakob V. und Jakob VI. wurde sie zur Residenz. Maria Stuart wurde hier 1543 gekrönt, neun Monate alt. Die letzte Belagerung, durch Bonnie Prince Charlie 1746, scheiterte. 1964 zog die Armee aus, seitdem wurden Saal und Palast restauriert.']
   ],
-  about:['Outlines, walls and roofs are drawn by hand on a laser scan with a height every half metre. Windows and ornament are estimated from descriptions and still need comparing with photographs. The statues of the palace are simple figures, not portraits of each one. The rock and the ground come from the same scan. The houses of the town are simple bodies with windows added by rule.','Umrisse, Mauern und Dächer sind von Hand auf einem Laserscan mit einer Höhe je halbem Meter gezeichnet. Fenster und Schmuck sind nach Beschreibungen geschätzt und noch mit Fotografien zu vergleichen. Die Statuen des Palasts sind einfache Figuren, keine Abbilder jeder einzelnen. Felsen und Gelände stammen aus demselben Scan. Die Häuser der Stadt sind einfache Körper mit Fenstern nach Regeln.'],
+  about:['Outlines, walls and roofs are drawn by hand on a laser scan with a height every half metre. The western side with its cliff follows a photograph; windows and ornament of the other sides are estimated from descriptions and still need comparing with photographs. The statues of the palace are simple figures, not portraits of each one. The rock and the ground come from the same scan. The houses of the town are simple bodies with windows added by rule.','Umrisse, Mauern und Dächer sind von Hand auf einem Laserscan mit einer Höhe je halbem Meter gezeichnet. Die Westseite mit ihrem Felsabsturz folgt einer Fotografie; Fenster und Schmuck der anderen Seiten sind nach Beschreibungen geschätzt und noch mit Fotografien zu vergleichen. Die Statuen des Palasts sind einfache Figuren, keine Abbilder jeder einzelnen. Felsen und Gelände stammen aus demselben Scan. Die Häuser der Stadt sind einfache Körper mit Fenstern nach Regeln.'],
   sources:[['Historic Environment Scotland, SM90291','https://portal.historicenvironment.scot/designation/SM90291']]
 })

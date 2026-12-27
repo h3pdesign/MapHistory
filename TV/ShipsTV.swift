@@ -152,6 +152,7 @@ private struct ShipPage: View {
         .onExitCommand(perform:full ? nil:{ wall.overview() })
         .onFrame(full:full,turns:true) { dt,input in
             if input.toggleFull {full.toggle()}
+            stand?.driven=moving
             stand?.tick(dt,input)
         }
         .defaultFocus($turning,true)

@@ -295,3 +295,5 @@
 .shipControls output{color:var(--muted)}
 .shipControls input[type=range]{flex:1 0 100%}
 #atlas .shipControls select{flex:0 1 150px;width:auto;margin:6px 0 0}
+/* A museum or overview that stands alone, without the globe behind it. */
+#atlas.pageOnly>:not(dialog,.atlasBar),#atlas.pageOnly .projections{display:none}

@@ -15,7 +15,7 @@ import {demCredit} from '../src/export.js'
 import {bases,coarse,fromCatalogue,fromRegister,groups} from '../src/researchData.js'
 import {chart,fill,pValue} from '../src/questionCharts.js'
 import {packMaps,packMotors} from './tv-maps.mjs'
-import {driveOf,driveText} from '../src/motors.js'
+import {driveOf,driveText,fielded} from '../src/motors.js'
 import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packModels} from './tv-models.mjs'
@@ -596,7 +596,7 @@ for(const {id} of battles){
     if(typeof text!=='string')throw Error(`Battle ${id}: a text is missing`)
     return [text,data.de?.[text]||de[text]||text]
   }
-  if(sea)atSea.push({...data,id,fleet,say})
+  if(sea)atSea.push({...data,id,fleet,say,year:battles.find(b=>b.id===id).year})
   else fields.push({data:{...data,id},entry:battles.find(b=>b.id===id)})
   // The gun that stands for a battery in 3D.
   const guns=new Map(sea?[]:gunsOf(data))
@@ -639,6 +639,11 @@ for(const {id} of battles){
         areas:Object.keys(sectors).filter(area=>sectors[area].includes(name)).map(say)}
     }),
     places:data.places.map(([x,y,name],i)=>({x,y,name:say(name),drop:data.labelOffsets?.[i]??0})),
+    // The units of a land battle that are heard: tanks, aircraft until their troops have landed, and ships.
+    engines:Object.entries(sea?{}:fielded[id]||{}).filter(([,found])=>found).map(([name,[key,drive]])=>{
+      const unit=names.indexOf(name),slot=drive.tracks?'land':key.startsWith('air-')?'air':'sea'
+      return {unit,slot,id:key,drive:JSON.stringify(drive),until:slot==='air'?units[unit][3][1][0]:undefined}
+    }),
     clashes:clashes.map(([from,to,x,y,name])=>({from,to,x,y,name:say(name),
       units:sectors[name].map(unit=>({unit:names.indexOf(unit),from:joins[unit]??0}))})),
     held:(data.held||[]).map(([army,stages])=>({army,stages:stages.map(([at,points])=>({at,points}))})),

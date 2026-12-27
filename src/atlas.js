@@ -40,6 +40,7 @@ import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
+import {openLink} from './links.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
 import {planSure,sureMark,weakest} from './certainty.js'
@@ -609,22 +610,26 @@ export function createAtlas(){
     righting=requestAnimationFrame(step)
   }
   let requested=false
+  async function needChronicle(){
+    const {historyLayer}=await import('./history.js')
+    chronicle??=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
+      async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
+      async title(id){return (await findExpedition(id))?.[language]||''},
+      details:expeditionStops,
+      towns:()=>scene.towns,
+      stage:develop,
+      async play(id){const row=await findExpedition(id);if(row){leaving();await toMap();playArchive([row])}},
+      async open(id){leaving();await toMap(false);return openExpedition(id)},
+      relief:openRelief,
+      alone,toMap
+    })
+  }
   async function setMode(next,event){
     requested=next
     if(next===historical)return
     if(next&&!chronicle){
-      const {historyLayer}=await import('./history.js')
+      await needChronicle()
       if(requested!==next)return
-      chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
-        async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
-        async title(id){return (await findExpedition(id))?.[language]||''},
-        details:expeditionStops,
-        towns:()=>scene.towns,
-        stage:develop,
-        async play(id){const row=await findExpedition(id);if(row){leaving();playArchive([row])}},
-        open(id){leaving();return openExpedition(id)},
-        relief:openRelief
-      })
     }
     closeRelief(true)
     endTrip()
@@ -1918,8 +1923,31 @@ export function createAtlas(){
     }
     if(locked&&stops[saved])entry(stops[saved],true)
   })
+  // The museum of inventions and the overviews of people, cities and aircraft need no map. They stand alone, and the globe
+  // loads once one of them leads to a place on it.
+  const alone=()=>el.classList.contains('pageOnly'),toMap=async(historyMode=true,area)=>{
+    if(!alone())return
+    await open(historyMode)
+    if(area){await chronicle.openYears(area);await regionChart()}
+  }
+  async function openPage(show){
+    if(data){endTrip();hideEntry()}
+    el.classList.add('pageOnly')
+    el.showModal()
+    await needChronicle()
+    await show?.()
+  }
+  el.addEventListener('click',e=>{
+    if(!alone()||!e.target.closest('.inventionGallery [data-close],.overviewHead>.icon:not(.goBack)'))return
+    e.stopPropagation()
+    openLink('#start')
+  },true)
   // What the map shows, for the way back: its place, sheet, city in 3D, theme and journeys.
   function place(){
+    if(alone()){
+      const page=chronicle?.wallPlace()
+      return page&&Object.assign(()=>page(),{page:true})
+    }
     if(!data)return
     const view={lon,lat,zoom},was={turned,globe,old:old.checked,chart:selectedChart,automatic,city:solid?.plan,eye:solid?.eye(),chosen:[...enabled],active}
     const theme=historical?chronicle.bookmark():null,routes=comparison&&{...comparison,excluded:new Set(comparison.excluded)}
@@ -1962,44 +1990,50 @@ export function createAtlas(){
     sheet()
   }
   let loading
+  // surprise: begin with a journey at random, unless the view is already open.
+  async function open(historyMode=false,surprise=false,event){
+    surprise&&=!el.open||historical
+    if(surprise)loadArchive().catch(()=>{})
+    requested=historyMode
+    if(alone()){
+      el.classList.remove('pageOnly')
+      chronicle?.closePages()
+      if(location.hash.startsWith('#history?'))history.replaceState(history.state,'','#history')
+    }
+    el.showModal()
+    if(!data){
+      el.setAttribute('aria-busy','true')
+      const controls=el.querySelectorAll('.atlasMap,.atlasPanel,.projections')
+      controls.forEach(control=>control.inert=true)
+      try{
+        loading??=prepare()
+        await loading
+        get('atlasLoading').hidden=true
+      }catch(error){
+        loading=null
+        el.close()
+        throw error
+      }finally{
+        controls.forEach(control=>control.inert=false)
+        el.removeAttribute('aria-busy')
+      }
+    }
+    if(!globe&&location.hash!=='#forster-map')changeProjection(true)
+    modeLabels()
+    foot.open=true
+    clearTimeout(folding)
+    folding=setTimeout(fold,6000)
+    if(event&&historical){await chronicle.openEvent(...event);regionChart()}
+    else await setMode(historyMode,event)
+    draw()
+    if(surprise)await offerJourney()
+    if(!historical)journeyMusic()
+  }
   return {
     place,
     get visible(){return el.open},
     close:()=>el.close(),
     openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
-    // surprise: begin with a journey at random, unless the view is already open.
-    async open(historyMode=false,surprise=false,event){
-      surprise&&=!el.open||historical
-      if(surprise)loadArchive().catch(()=>{})
-      requested=historyMode
-      el.showModal()
-      if(!data){
-        el.setAttribute('aria-busy','true')
-        const controls=el.querySelectorAll('.atlasMap,.atlasPanel,.projections')
-        controls.forEach(control=>control.inert=true)
-        try{
-          loading??=prepare()
-          await loading
-          get('atlasLoading').hidden=true
-        }catch(error){
-          loading=null
-          el.close()
-          throw error
-        }finally{
-          controls.forEach(control=>control.inert=false)
-          el.removeAttribute('aria-busy')
-        }
-      }
-      if(!globe&&location.hash!=='#forster-map')changeProjection(true)
-      modeLabels()
-      foot.open=true
-      clearTimeout(folding)
-      folding=setTimeout(fold,6000)
-      if(event&&historical){await chronicle.openEvent(...event);regionChart()}
-      else await setMode(historyMode,event)
-      draw()
-      if(surprise)await offerJourney()
-      if(!historical)journeyMusic()
-    }
+    open,openPage
   }
 }

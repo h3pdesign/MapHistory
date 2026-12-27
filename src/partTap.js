@@ -20,6 +20,8 @@ export function partTap({renderer,camera,canvas,model,stand,request=()=>{}}){
   // The stages clear the picture before each drawing, which would take the model away here.
   const over=run=>{renderer.autoClear=false;const out=run();renderer.autoClear=true;return out}
   return {
+    /** After parts were added or taken away. Whoever sets changed(marks) hears of it. */
+    renew(){set?.dispose();set=null;if(body)this.changed?.(marksIn(model,body))},
     /** tapped({slot,mark}) is called after a tap on a part, or with null beside the model. Gives back the marks of all parts. */
     open(name,tapped){
       body=name

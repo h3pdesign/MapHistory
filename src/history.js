@@ -163,8 +163,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     awaited=null
     run(id)
   }
-  function playVoyage(voyage){
+  async function playVoyage(voyage){
     if(area.value!==voyage.area)leaving()
+    await routes.toMap(true,voyage.area)
     stop()
     closeCard()
     if(area.value===voyage.area&&playable.has(voyage.file))return playable.get(voyage.file)(voyage.id)
@@ -504,6 +505,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   }
   // Leads from the card of an event to another one, or to the same one on the map of another theme.
   async function visit(row,id=area.value,years){
+    if(routes.alone())return openLink('#history?event='+encodeURIComponent(row[0]+' '+row[9])+(id===area.value?'':'&area='+encodeURIComponent(id)))
     leaving()
     stop()
     gallery?.close()
@@ -621,6 +623,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       play:id=>routes.play(id),
       visit:async key=>{const row=(await records()).find(r=>r[0]+' '+r[9]===key);if(row)await visit(row,'ģ')},
       async show(key){
+        await routes.toMap(true,'ģ')
         closeCard()
         if(area.value!=='ģ'){
           area.value='ģ'
@@ -634,6 +637,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // The life of an inventor, or one of the works, on the map of the inventors.
   async function showPerson(key,work){
     leaving()
+    await routes.toMap(true,'ŝ')
     stop()
     closeCard()
     gallery?.close()
@@ -889,8 +893,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const box=make('div'),list=make('div')
     box.className='connected'
     list.className='campaigns'
-    list.append(...found.map(([id,en,de])=>{
-      const b=make('button',t(en,de))
+    list.append(...found.map(([id,en,de,own])=>{
+      const b=make('button',t(en,de)+(own&&own!==t(en,de)?' · '+own:''))
       b.prepend(createElement(Crown))
       b.onclick=()=>{stop();openLink('#genealogy?person='+id)}
       return b
@@ -1436,7 +1440,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     major.checked=false
     area.value=id
     await enter()
-    setRange(lo,Math.max(lo+1,hi))
+    if(lo!==undefined)setRange(lo,Math.max(lo+1,hi))
     const other=areas.find(a=>a.id===at),place=at?.split(',').map(Number)
     if(other)camera(...other.view)
     else if(place?.length===2&&place.every(Number.isFinite))camera(...place,40)
@@ -1470,10 +1474,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     else if(!scope.length)await enter()
     if(row&&zoom)camera(row[5],row[6],zoom)
   }
+  const wallPlace=()=>gallery?.place()||el.querySelector('.ordersOverview[open]')?.place(),closePages=()=>{gallery?.close();closeOrders()}
   // The theme, years, search and open card for the way back. The map itself is up to src/atlas.js.
   function bookmark(){
     const highlights=major.checked,words=search.value,own=new Set(chosen),years=kept||{range,preset},card={selected,group,listed,routed}
-    const id=entered,plan=stages.plan,stage=stages.stage,voyage=days.place(),wall=gallery?.place()||el.querySelector('.ordersOverview[open]')?.place()
+    const id=entered,plan=stages.plan,stage=stages.stage,voyage=days.place(),wall=wallPlace()
     return async()=>{
       gallery?.close()
       closeOrders()
@@ -1497,7 +1502,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,find,openYears,openDays,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,wallPlace,closePages,find,openYears,openDays,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

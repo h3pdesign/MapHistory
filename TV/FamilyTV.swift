@@ -354,6 +354,7 @@ private struct PersonCard: View {
                 let houses=own.compactMap(\.house).reduce(into:[Int]()) { if !$0.contains($1) {$0.append($1)} }
                 if !houses.isEmpty {Text(houses.map { tr(model.data?.houses[$0] ?? ["",""]) }.joined(separator:" · ")).font(.caption24).foregroundStyle(Color.accent)}
                 Text(p?.name(tr) ?? "").font(.story(38)).fixedSize(horizontal:false,vertical:true)
+                if let own=p?.own,own != p?.name(tr) {Text(own).font(.story(26)).italic().foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
                 actions(id,own).padding(.top,4)
                 if let credit=model.portraits?.credit(id,tr) {
                     DrawingImage(file:"genealogy/portraits/\(id).webp",size:640,ground:.clear).frame(maxWidth:.infinity).frame(height:320).padding(.top,8)

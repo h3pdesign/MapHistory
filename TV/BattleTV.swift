@@ -64,6 +64,8 @@ struct Battle: Decodable {
         func inSquare(_ t:Double)->Bool {square.map { t>=$0[0] && t<$0[1] } ?? false}
     }
     struct Place:Decodable {let x,y,drop:Double;let name:[String]}
+    /// What moves a unit of a land battle and is heard.
+    struct Engine:Decodable {let unit:Int;let slot:PassingSound.Slot;let id,drive:String;let until:Double?}
     struct Clash:Decodable {
         struct Unit:Decodable {let unit:Int;let from:Double}
         let from,to,x,y:Double
@@ -115,6 +117,7 @@ struct Battle: Decodable {
     let troops:[Troop]
     let places:[Place]
     let clashes:[Clash]
+    let engines:[Engine]?
     let fire:[Fire]
     let held:[Held]
     let totals:[[[String]]]
@@ -199,6 +202,7 @@ final class BattleModel {
         dem=Elevation("battle-"+info.id,battle.grid)
         scene=battle.sea==nil ? nil:SeaScene(info.id)
         scene?.boom={GunSound.shared.play($0,$1)}
+        scene?.engine={PassingSound.shared.hear($0)}
         camera.open(aspect:1200/battle.height,gain:battle.gain,raised:raised && battle.sea==nil)
         gain=battle.gain
         field=nil
@@ -264,6 +268,8 @@ final class BattleModel {
             }
         }
     }
+    @ObservationIgnored private var listened=0.0
+    @ObservationIgnored private var nearest:[PassingSound.Slot:String]=[:]
     /// The guns on the map are heard in step with the shots that leave each battery. Port of gunfire() in src/waterloo.js.
     private func gunfire(_ from:Double) {
         let t=time,sound=GunSound.shared
@@ -274,6 +280,23 @@ final class BattleModel {
                 let x=(q.x/stage.width-0.5)*2,y=(q.y/stage.height-0.5)*2
                 return (GunSound.distance(x,y,camera.view.zoom),x*0.7)
             }
+        }
+        // Tanks, aircraft and ships of a land battle, asked eight times a second.
+        let now=CACurrentMediaTime()
+        if let moving=battle.engines,!moving.isEmpty,now-listened>=0.12 {
+            listened=now
+            var near:[PassingSound.Slot:PassingSound.Near]=[:],least:[PassingSound.Slot:Double]=[:]
+            for m in moving {
+                let unit=battle.troops[m.unit]
+                guard t<m.until ?? .infinity,let at=unit.position(t),let (far,pan)=ear(at) else {continue}
+                // Tanks are heard while they roll.
+                if m.slot == .land,let was=unit.position(max(unit.path[0][0],t-0.02)),hypot(at.x-was.x,at.y-was.y)<0.05 {continue}
+                // The one heard before stays when another is about as near.
+                let d=far*(nearest[m.slot]==m.id ? 0.7:1)
+                if d<least[m.slot] ?? 1100 {least[m.slot]=d;near[m.slot]=PassingSound.Near(id:m.id,drive:m.drive,far:far,pan:pan)}
+            }
+            nearest=near.mapValues(\.id)
+            PassingSound.shared.hear(near)
         }
         func beats(_ rate:Double,_ shift:Double)->Bool {floor(t*rate+shift)>floor(from*rate+shift)}
         // The dot of a barrage leaves its battery four times in each phase.
