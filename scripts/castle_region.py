@@ -10,7 +10,8 @@ Then the heights in decimetres above the sea, row by row, each as the difference
   the roof in decimetres).
 Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them.
 
-Sources: terrain and surface model of the surveying office of Brandenburg (scripts/castle_survey.py), ways, waters, woods and houses from
+Sources: terrain and surface model of the surveying office that `office` names (OFFICES in scripts/castle_survey.py), or, where a region has
+`heights` instead, two GeoTIFFs in the folder CASTLE_TILES: the ground and the surface with trees and houses. Ways, waters, woods and houses from
 Overture Maps and OpenStreetMap, ODbL, as <region>_<segment, water, land, building>.parquet in the folder CASTLE_AROUND.
 Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
@@ -39,12 +40,14 @@ root = Path(__file__).resolve().parents[1]
 STEP = 8
 # A long list has its length in two numbers: thousands and the rest.
 many = lambda items: divmod(len(items), 1000)
-# West, south, east and north; the parks, where trees stand close; the castles.
-REGIONS = {'potsdam': dict(zone=25833, frame=(13.004, 52.3895, 13.104, 52.4245), parks=['Park Sanssouci', 'Neuer Garten', 'Park Babelsberg', 'Schlosspark Glienicke', 'Park Glienicke', 'Paradiesgarten', 'Winzerberg'],
+# The surveying office, or heights=(ground, surface) with the zone of their grid; west, south, east and north; the parks, where trees stand close; the castles.
+REGIONS = {'potsdam': dict(office='bb', frame=(13.004, 52.3895, 13.104, 52.4245), parks=['Park Sanssouci', 'Neuer Garten', 'Park Babelsberg', 'Schlosspark Glienicke', 'Park Glienicke', 'Paradiesgarten', 'Winzerberg'],
                             castles=['potsdam', 'sanssouci', 'orangerieschloss', 'neuespalais', 'charlottenhof', 'marmorpalais', 'cecilienhof', 'babelsberg', 'glienicke'],
                             # Circles (x, z to the south, radius) round the garden buildings that src/castles/potsdamPark.js draws; the names of the wide avenues.
                             drawn=[(0, 118, 16), (-869, -644, 15), (-718, -545, 22), (-892, 84, 11), (-906, -105, 17), (248, -268, 58), (611, -291, 20), (215, -312, 17), (244, -317, 11), (698, -228, 13), (852, -205, 21), (765, 25, 52), (-268, 405, 42), (455, -950, 50)],
-                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60})}
+                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}),
+           'grossergarten': dict(office='sn', frame=(13.7405, 51.0252, 13.7855, 51.0505), parks=['Großer Garten', 'Botanischer Garten', 'Zoo Dresden'], castles=['grossergarten'], drawn=[],
+                                  open='Hauptallee', avenues={'Hauptallee': 90, 'Querallee': 60, 'Herkulesallee': 60, 'Südallee': 50, 'Fürstenallee': 50})}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
@@ -52,41 +55,48 @@ def spot(name):
     return tuple(float(v) for v in re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', (root / f'src/castles/{name}.js').read_text()).groups())
 
 
+def measured(name):
+    """Whether a castle has a survey of its own."""
+    return bool(re.search(r'\bsurvey:', (root / f'src/castles/{name}.js').read_text()))
+
+
 def main(name):
     region = REGIONS[name]
+    zone = region.get('zone') or survey.OFFICES[region['office']][0]
     lon, lat = spot(name)
     here = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +datum=WGS84'
-    local, grid = Transformer.from_crs(4326, here, always_xy=True), Transformer.from_crs(region['zone'], here, always_xy=True)
+    local, grid = Transformer.from_crs(4326, here, always_xy=True), Transformer.from_crs(zone, here, always_xy=True)
     w, s, e, n = region['frame']
     x0, y0 = (math.floor(v / STEP) * STEP for v in local.transform(w, s))
     x1, y1 = (math.ceil(v / STEP) * STEP for v in local.transform(e, n))
     frame = box(x0, y0, x1, y1)
     folder = Path(os.environ.get('CASTLE_AROUND', '/tmp/castle-around'))
     corners = [grid.transform(x, y, direction='INVERSE') for x in (x0, x1) for y in (y0, y1)]
-    tiles = [(a, b) for a in range(int(min(c[0] for c in corners) // 1000), int(max(c[0] for c in corners) // 1000) + 1)
-             for b in range(int(min(c[1] for c in corners) // 1000), int(max(c[1] for c in corners) // 1000) + 1)]
+    # Places so close together that the squares around them, which an office is asked for, leave no gap.
+    lines = [np.linspace(min(v) + 250, max(v) - 250, math.ceil((max(v) - min(v)) / 500)) for v in zip(*corners)]
 
-    def picture(folder_, start, step, how):
-        """The heights of a model on squares of `step` metres."""
+    def picture(kind, step, how):
+        """The ground (0) or the surface (1) on squares of `step` metres."""
         shape = (round((y1 - y0) / step) + 1, round((x1 - x0) / step) + 1)
         out = np.full(shape, np.nan, 'float32')
-        for a, b in tiles:
-            try:
-                files = survey.packed(f'{survey.MARK}{folder_}/{start}_33{a}-{b}.zip', ['.tif'])
-            except Exception as problem:
-                print('no tile', start, a, b, problem)
-                continue
-            for file in files:
-                part = np.full(shape, np.nan, 'float32')
-                with rasterio.open(file) as data:
-                    reproject(rasterio.band(data, 1), part, src_crs=region['zone'], dst_transform=from_origin(x0 - step / 2, y1 + step / 2, step, step), dst_crs=here, dst_nodata=np.nan, resampling=how)
-                out = np.where(np.isfinite(part), part, out)
+        files = {str(survey.cache / region['heights'][kind])} if 'heights' in region else set()
+        for x in lines[0] if not files else []:
+            for y in lines[1]:
+                try:
+                    files.update(map(str, survey.OFFICES[region['office']][2 + kind](x, y)))
+                except Exception as problem:
+                    print('no tile', kind, round(x), round(y), problem)
+        for file in sorted(files):
+            part = np.full(shape, np.nan, 'float32')
+            with rasterio.open(file) as data:
+                reproject(rasterio.band(data, 1), part, src_crs=zone, dst_transform=from_origin(x0 - step / 2, y1 + step / 2, step, step), dst_crs=here, dst_nodata=np.nan, resampling=how)
+            out = np.where(np.isfinite(part), part, out)
         return out
 
-    ground = picture('dgm/tif', 'dgm', STEP, Resampling.average)
+    ground = picture(0, STEP, Resampling.average)
     far = ndimage.distance_transform_edt(~np.isfinite(ground), return_indices=True)[1]
     ground = ground[tuple(far)]
-    high = picture('bdom/tif', 'bdom', 1, Resampling.max)
+    high = picture(1, 1, Resampling.max)
 
     def read(kind):
         for row in parquet.read_table(folder / f'{name}_{kind}.parquet').to_pylist():
@@ -99,7 +109,7 @@ def main(name):
         return [p for p in getattr(shape, 'geoms', [shape]) if p.geom_type == 'Polygon' and p.area > small]
 
     half = lambda points: [v for x, y in points for v in (round(x * 2), round(-y * 2))]
-    palaces = [c for c in region['castles'] if c != name]
+    palaces = [c for c in region['castles'] if c != name or measured(c)]
     near = [Point(*local.transform(*spot(c))) for c in palaces]
     squares = unary_union([box(p.x - 246, p.y - 246, p.x + 246, p.y + 246) for p in near])
     round_ = unary_union([p.buffer(205 if c == 'neuespalais' else 170) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']])
