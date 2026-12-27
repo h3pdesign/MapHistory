@@ -3,6 +3,7 @@
 // all heights count from the water. way is a bearing in degrees: 0 ahead, 90 starboard, 180 astern. The parts also serve the carriers of src/unbuiltModel.js.
 import {craft} from './steelShip.js'
 import {craftFittings,darkTone,blackTone,rail} from './craftFittings.js'
+import {outfit} from './shipOutfit.js'
 import {start} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
 const read=(list,p)=>{const i=Math.max(1,list.findIndex(s=>s[0]>=p)),b=list.at(-1)[0]<p?list.length-1:i,[a,u]=list[b-1],[z,v]=list[b];return mix(u,v,clamp((p-a)/(z-a||1)))}
@@ -185,12 +186,15 @@ craft.missile=(kit,c,detail)=>{
   start('mast')
   const [ex,ey,ez]=c.points.ensign,h=c.points.flag;steel(()=>{spar([ex+.02,c.points.foot,ez],[ex+.02,ey+h/2+.3,ez],.06,.04,6);if(!c.boat)spar([X(.012),deck(.012),0],[X(.012),deck(.012)+3.4,0],.05,.03,6)},rail)
   if(c.flies)fit.banner(c.flies,[ex,ey+h/2,ez],h)
+  if(fine)outfit(kit,c,{skin,deck,worn,edge:c.water??.5})
   return {skin,deck}
 }
 /** A carrier: ship and flight deck from src/unbuiltModel.js, all that stands on them from here. */
 craft.flattop=(kit,c,detail)=>{
   craft.wide(kit,c.carrier,detail);if(!detail)return
   start('house')
-  parts(kit,c,detail);const [x,y,z]=c.points.ensign,h=c.points.flag
+  parts(kit,c,detail);if(detail>2)outfit(kit,c)
+  start('mast')
+  const [x,y,z]=c.points.ensign,h=c.points.flag
   kit.using({kind:0,colour:rail},()=>kit.spar([x+.02,c.points.foot,z],[x+.02,y+h/2+.3,z],.08,.05,6));if(c.flies)craftFittings(kit).banner(c.flies,[x,y+h/2,z],h)
 }

@@ -4,9 +4,8 @@
 import {craft} from './steelShip.js'
 import './missileShip.js'
 import {craftFittings,darkTone} from './craftFittings.js'
+import {lettering} from './shipOutfit.js'
 const mix=(a,b,k)=>a+(b-a)*k,noise=x=>{const v=Math.sin(x*127.1)*43758.5;return v-Math.floor(v)}
-// Letters of 5 by 7 points, one number for each row from the top
-const glyphs={A:[14,17,17,31,17,17,17],B:[30,17,17,30,17,17,30],C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],F:[31,16,16,30,16,16,16],G:[14,17,16,23,17,17,14],H:[17,17,17,31,17,17,17],I:[14,4,4,4,4,4,14],J:[1,1,1,1,17,17,14],K:[17,18,20,24,20,18,17],L:[16,16,16,16,16,16,31],M:[17,27,21,21,17,17,17],N:[17,25,21,21,19,17,17],O:[14,17,17,17,17,17,14],P:[30,17,17,30,16,16,16],Q:[14,17,17,17,21,18,13],R:[30,17,17,30,20,18,17],S:[15,16,16,14,1,1,30],T:[31,4,4,4,4,4,4],U:[17,17,17,17,17,17,14],V:[17,17,17,17,17,10,4],W:[17,17,17,21,21,27,17],X:[17,17,10,4,10,17,17],Y:[17,17,10,4,4,4,4],Z:[31,1,2,4,8,16,31],1:[4,12,4,4,4,4,14],3:[30,1,1,14,1,1,30],7:[31,1,2,4,8,8,8],8:[14,17,17,14,17,17,14],'-':[0,0,0,14,0,0,0]}
 const boxTones=[[.33,.05,.035],[.05,.12,.27],[.4,.17,.03],[.42,.42,.4],[.05,.2,.12],[.2,.2,.21],[.18,.05,.04],[.08,.27,.4],[.36,.29,.12]]
 
 craft.merchant=(kit,c,detail)=>{
@@ -57,7 +56,7 @@ craft.merchant=(kit,c,detail)=>{
   // Rows of scuttles or windows on the side: [from p, to p, height, distance, breadth, height of the opening]
   for(const [p,q,y,step,w=.45,h=.45] of c.ports||[])using({kind:0,colour:[.03,.04,.045]},()=>{for(const s of [1,-1])for(let x=X(p);x>X(q);x-=step){const k=.5-x/L,a=skin(k+w/2/L,y,s),b=skin(k-w/2/L,y,s),u=.06*s;if(h>.6||!fine)face([[a[0],y-h/2,a[2]+u],[b[0],y-h/2,b[2]+u],[b[0],y+h/2,b[2]+u],[a[0],y+h/2,a[2]+u]],null,[0,0,s]);else{const m=[(a[0]+b[0])/2,y,(a[2]+b[2])/2+u];face(Array.from({length:8},(_,i)=>[m[0]+w/2*Math.cos(i*Math.PI/4),y+h/2*Math.sin(i*Math.PI/4),m[2]]),null,[0,0,s])}}})
   // Letters on the side: [text, p of the middle, height of the foot, height of the letters, colour]
-  if(fine||detail>1)for(const [text,p,y,h,colour=[.62,.62,.58]] of c.letters||[])using({kind:0,colour},()=>{const d=h/7;for(const s of [1,-1])[...text].forEach((sign,i)=>(glyphs[sign]||[]).forEach((row,j)=>{for(let k=0;k<5;k++)if(row>>4-k&1){let m=k;while(m<4&&row>>3-m&1)m++;const o=f=>X(p)+s*(f+i*6-text.length*3+.5)*d,at=(f,v)=>{const x=o(f),e=skin(.5-x/L,v,s);return [x,v,e[2]+.07*s]},t=y+h-j*d;face([at(k,t-d),at(m+1,t-d),at(m+1,t),at(k,t)],null,[0,0,s]);k=m}}))})
+  if(fine||detail>1)for(const entry of c.letters||[])lettering(kit,skin,L,...entry)
   // Lifeboats that slide off the stern: [p, z, foot of the ramp, length]
   for(const [p,z,y,l=8] of c.slides||[]){const x=X(p),o=(f,h)=>[x-f*l*.82,y+h+l*.75-f*l*.5,z];steel(()=>{for(const s of [1,-1]){spar([x+l*.3,y+l*.78,z+s*1.1],[x-l*1.05,y+l*.12,z+s*1.1],.16,.16,6);for(const [f,h] of [[-.2,.7],[.35,.45],[.95,.15]])spar([x-f*l,y,z+s*1.1],[x-f*l,y+h*l,z+s*1.1],.14,.14,6)}});using({kind:0,colour:[.55,.13,.02]},()=>{turned(o(-.25,1.1),o(.8,1.1),[[0,.6],[.12,1.25],[.6,1.35],[.9,.8],[1,.1]],14);box(...o(-.05,2),1.6,.9,1.4,.3)})}
   // Old tyres as fenders along the side: [from p, to p, height, number, radius]

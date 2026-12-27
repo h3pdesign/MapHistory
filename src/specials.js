@@ -16,14 +16,6 @@ export function specialItems(specials,known,normalize,date){
   }))]
 }
 export const running=['running','','Machines at work','Maschinen in Bewegung','Engines, tools and works that changed the world, cut open and running, from the pendulum clock to the jet engine. Slow them down, turn them by hand, move the sliders or tap a part. A tour explains each.','Motoren, Werkzeuge und Technik, die die Welt veränderten, aufgeschnitten und in Bewegung, von der Pendeluhr bis zum Strahltriebwerk. Machen Sie sie langsamer, drehen Sie sie von Hand, bewegen Sie die Regler oder tippen Sie auf ein Teil. Ein Rundgang erklärt jede.']
-/** Name and introduction above the machines of each special on the wall. */
-export const specialHeads=(specials,{t,make})=>[running,...specials].map(([id,,en,de,english,german])=>{
-  const el=make('div')
-  el.className='specialHead'
-  el.dataset.subject=id
-  el.append(make('h3',t(en,de)),make('p',t(english,german)))
-  return el
-})
 /** The page of a machine: its drawing, how it works, and its event with the source and where it leads. */
 export function specialPage(section,item,{t,make,date,place,note,person,event,engine}){
   const {file,kind,rest:[en,de,english,german,credit,herkunft,licence,source,key,parts]}=item.special,{row}=item
