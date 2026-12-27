@@ -4,12 +4,12 @@ import {row,mirror,american,british,sand,german,grey,soviet,japanese,gear,rhombo
 const green=[soviet,'#465231'],desert=[sand,'#a88e58'],french=['#5f6b44','#8a7346','#6e4f32']
 
 /** A turret open at the top: walls along a plan as in tower(), a floor and the breech of the gun. */
-function openTurret(k,half,y0,y1,{top=1,thick=.07,breech=.2}={}){
+export function openTurret(k,half,y0,y1,{top=1,thick=.07,breech=.2,shells=5}={}){
   const all=[...half,...half.toReversed().filter(p=>p[1]>.001).map(([x,z])=>[x,-z])],mx=(half[0][0]+half.at(-1)[0])/2,q=([x,z],f,y)=>[mx+(x-mx)*f,y,z*f],inner=1-thick
   all.forEach((a,i)=>{const b=all[(i+1)%all.length];k.loft([[q(a,1,y0),q(b,1,y0),q(b,inner,y0),q(a,inner,y0)],[q(a,top,y1),q(b,top,y1),q(b,top*inner,y1),q(a,top*inner,y1)]],k.P)})
   k.tower(half.map(([x,z])=>[mx+(x-mx)*.96,z*.96]),y0,y0+.06,k.dark,{top:1})
   const x=half[0][0]-.45,y=(y0+y1)/2+.05;k.box([x,y,0],[.7,breech,breech],k.steel);k.box([x-.55,y-.05,.17],[.5,.03,.03],k.iron);k.box([x-.55,y-.05,-.17],[.5,.03,.03],k.iron)
-  for(const s of mirror){k.box([mx-.2,y0+.25,s*.42],[.3,.06,.3],k.canvas);for(let i=0;i<5;i++)k.bar([half.at(-1)[0]+.2+i*.13,y0+.1,s*half[1][1]*.72],[half.at(-1)[0]+.2+i*.13,y0+.5,s*half[1][1]*.72],.045,['#a5823f','metal'],.03,10)}
+  for(const s of mirror){k.box([mx-.2,y0+.25,s*.42],[.3,.06,.3],k.canvas);for(let i=0;i<shells;i++)k.bar([half.at(-1)[0]+.2+i*.13,y0+.1,s*half[1][1]*.72],[half.at(-1)[0]+.2+i*.13,y0+.5,s*half[1][1]*.72],.045,['#a5823f','metal'],.03,10)}
 }
 /** Chassis after the Vickers six-ton tank: the T-26 and the 7TP. */
 function vickers(k){
@@ -30,6 +30,16 @@ function frenchLight(k,{road,r,rollers,front,rear,deck}){
   k.turned([[-.1,.2],[.08,.19],[.14,.1],[.14,0]],P,{centre:[.6,1.82,0]});box([.95,1.28,-.15],[.24,.36,.5],P,[0,0,.3]);k.slit(1.1,1.36,-.15,.32,[0,0,.3])
   for(const s of mirror){k.box([.0,1.86,s*.585],[.16,.09,.06],P);k.slit(.0,1.86,s*.618,.02,[0,Math.PI/2,0]);k.exhaust(-1.35,1.2,s*.74,.8,.07)}
   box([-.68,1.8,0],[.05,.3,.44],P);k.lamp(front+.05,1.12,-.42,.08);k.grille(rear,-1.15,deck+.01,-.45,.45,6)
+}
+
+/** The SU-85, or the SU-100 with its longer gun and a cupola at the side. */
+function tankHunter(k,hundred=false){
+  const {body,box,P,star}=k
+  k.running({...gear.t34,style:'holes'})
+  body([[-3.0,1.25],[-2.75,.45],[2.45,.42],[3.0,1.0],[1.05,2.18],[-.75,2.24],[-1.05,1.62],[-1.6,1.62],[-2.95,1.32]],[[.4,.95],[1.0,.98],[1.02,1.42],[1.62,1.12],[2.24,.9]]);k.fender(-3.0,3.0,1.06,1.22,.54)
+  k.turned([[-.3,.36],[.12,.35],[.42,.22],[.45,.12]],P,{centre:[1.75,1.62,.22]});k.gun([2.05,1.62,.22],hundred?4.4:3.05,hundred?.074:.062,{collar:.1});box([1.65,1.62,.22],[.4,.6,.85],P,[0,0,-.3])
+  box([1.85,1.72,-.58],[.05,.46,.52],P,[0,0,1.02]);k.slit(1.95,1.75,-.58,.3);hundred?(k.turned([[0,.42],[.62,.42],[.64,0]],P,{centre:[-.05,1.66,.72],turn:[0,0,Math.PI/2],n:24}),k.cupola(-.05,2.28,.72,.32,.2)):k.cupola(-.05,2.18,.62,.3,.22);k.hatch(-.45,2.24,-.3,.22,.04)
+  for(const s of mirror){star([.0,1.8,s*1.06],.17,'#d8d5c8',[-s*.34,0,0]);k.bar([-2.5,1.34,s*1.32],[-1.3,1.34,s*1.32],.14,P,.14,16);k.exhaust(-2.95,1.15,s*.45,.28,.09)}k.lamp(2.3,1.55,-.85,.08);k.grille(-2.5,-1.7,1.56,-.5,.5,6)
 }
 
 export const moreTanks={
@@ -107,14 +117,8 @@ export const moreTanks={
     for(const s of mirror){for(const x of [-1.3,-.4,.5,.95])k.rivets([x,2.0,s*(1.0-.0)],[x,3.1,s*.965],7);k.star([-.4,2.6,s*.98],.24,'#b3282d',[-s*.03,0,0]);k.bar([-1.0,3.0,s*1.0],[.3,3.0,s*1.0],.016,k.iron)}
     k.hatch(-.5,3.21,.35,.3);k.mg([-1.72,2.55,.35],.4,0,Math.PI);k.box([-1.7,2.5,-.2],[.06,.85,.7],k.P);k.rivets([-1.74,2.2,-.45],[-1.74,2.85,-.45],4)
   }})},
-  su85:{tread:'waffle',paint:green,draw(k){
-    const {body,box,P,star}=k
-    k.running({...gear.t34,style:'holes'})
-    body([[-3.0,1.25],[-2.75,.45],[2.45,.42],[3.0,1.0],[1.05,2.18],[-.75,2.24],[-1.05,1.62],[-1.6,1.62],[-2.95,1.32]],[[.4,.95],[1.0,.98],[1.02,1.42],[1.62,1.12],[2.24,.9]]);k.fender(-3.0,3.0,1.06,1.22,.54)
-    k.turned([[-.3,.36],[.12,.35],[.42,.22],[.45,.12]],P,{centre:[1.75,1.62,.22]});k.gun([2.05,1.62,.22],3.05,.062,{collar:.1});box([1.65,1.62,.22],[.4,.6,.85],P,[0,0,-.3])
-    box([1.85,1.72,-.58],[.05,.46,.52],P,[0,0,1.02]);k.slit(1.95,1.75,-.58,.3);k.cupola(-.05,2.18,.62,.3,.22);k.hatch(-.45,2.24,-.3,.22,.04)
-    for(const s of mirror){star([.0,1.8,s*1.06],.17,'#d8d5c8',[-s*.34,0,0]);k.bar([-2.5,1.34,s*1.32],[-1.3,1.34,s*1.32],.14,P,.14,16);k.exhaust(-2.95,1.15,s*.45,.28,.09)}k.lamp(2.3,1.55,-.85,.08);k.grille(-2.5,-1.7,1.56,-.5,.5,6)
-  }},
+  su85:{tread:'waffle',paint:green,draw:k=>tankHunter(k)},
+  su100:{tread:'waffle',paint:green,draw:k=>tankHunter(k,true)},
   chaffee:{tread:'rubber',paint:american,draw(k){
     const {body,box,P,cast,round}=k
     k.running({z:1.18,wide:.41,ends:[[2.15,.78,.3],[-2.2,.68,.29]],road:row(-1.55,1.55,5),r:.32,y:.38,rollers:[-1.25,.0,1.25],rollerY:.98,rollerR:.1,link:.13,style:'bolts'})

@@ -182,7 +182,7 @@ function ancient(c,look,scale){
         const k=30;for(let i=0;i<=k;i++){const x=mix(x0,x1,i/k),b=h.half(x/L,c.high);bar([[x,r+.1,side*out],[x,mix(r,deckAt,.6),side*mix(out,wide,.35)],[x,deckAt-.05,side*wide]],.045,5);bar([[x,r-.12,side*out],[x,r-.45,side*mix(out,b,.5)],[x,c.high-.75,side*(b+.03)]],.05,5);spar([x,r-.05,side*out],[x,r-.05,side*b],.04,.04,4)}})
       w.anchor([x1+.5,r-.15,side*(out+.12)],[x1+1.3,r-1.8,side*(out-.35)],{side})
       paint(first,()=>spar([x0,r-.1,side*(out+.075)],[x1,r-.1,side*(out+.075)],.03,.03,4))
-      if(c.shields){const k=26;for(let i=0;i<k;i++)w.roundShield([mix(x0,x1,(i+.5)/k),deckAt+.5,side*(wide+.12)],side,.48,i%2?first:second,i%2?second:first,i);w.railing([x0,deckAt,side*wide],[x1,deckAt,side*wide],{h:.92,n:18,colour:oak})}
+      if(c.shields){const k=26;for(let i=0;i<k;i++){const at=[mix(x0,x1,(i+.5)/k),deckAt+.5,side*(wide+.12)];c.shields==='long'?w.longShield(at,side,i%2?first:second,i%2?second:first,.8,1):w.roundShield(at,side,.48,i%2?first:second,i%2?second:first,i)}w.railing([x0,deckAt,side*wide],[x1,deckAt,side*wide],{h:.92,n:18,colour:oak})}
     }
     const q=c.levels.at(-1);for(const side of [1,-1]){for(let i=0;i<q.n;i++){const x=mix(q.from,q.to,i/(q.n-1))*L-.45;w.rower(x,c.rail+.02,side*(out-.72),i*3+(side>0?1:0));paint(fresh,()=>box(x-.02,c.rail-.05,side*(out-.72),.3,.06,.5))}
       if(c.open){const m=c.levels[1];for(let i=0;i<m.n;i++){const x=mix(m.from,m.to,i/(m.n-1))*L-.42;w.rower(x,1.05,side*1.15,i*5+2)}}}
@@ -195,6 +195,14 @@ function ancient(c,look,scale){
     for(const s of [1,-1])for(const v of [.12,-.35])bar([[nose-.9,v,s*.36*R],[nose-2.6,v+.05,s*(h.half(.43,.1)+.06)],[nose-4.6,v+.1,s*(h.half(.37,.1)+.06)]],.07,6)
     bar([[nose-.4,c.high*.8,0],[nose+.45,c.high*.84,0],[nose+1.05,c.high*.86,0]],k=>.19-.05*k,8);ball(nose+1.1,c.high*.87,0,.2,.2,.17,8);for(const s of [1,-1])bar([[nose+1,c.high*.95,s*.12],[nose+.85,c.high*1.02,s*.26],[nose+1.05,c.high*1.08,s*.32]],.035,5)
   },METAL)
+  if(c.boar)paint(bronze,()=>{ // the snout, ears and tusks of a boar
+    bar([[nose-1.2,.25,0],[nose+.5,.35,0],[nose+1.5,.2,0]],k=>.62-.3*k,12);spar([nose+1.45,.2,0],[nose+1.62,.19,0],.33,.33,12);for(const s of [1,-1]){bar([[nose-.35,.75,s*.3],[nose-.6,1.15,s*.42]],k=>.14*(1-.8*k),6);bar([[nose+1.1,.05,s*.25],[nose+1.25,.12,s*.45],[nose+1.2,.42,s*.5]],k=>.06*(1-.7*k),5);ball(nose+.35,.68,s*.33,.08,.08,.06,6)}
+  },METAL)
+  if(c.crocodile)paint(gold,()=>{for(const side of [1,-1]){ // the crocodile on the bow
+    const at=(q,v)=>{const s=.4+q*.075,p=h.point(s,c.high*.55+v,side);return [p[0],p[1],p[2]+side*.1]};bar(range(15,i=>at(i/14,.12*Math.sin(i/14*5))),k=>.04+.15*Math.sin(Math.min(1,k*1.25)*Math.PI)**.8,7);bar([at(.97,.1),at(1.18,.16)],.06,5);bar([at(.97,.02),at(1.18,-.03)],.05,5);for(const q of [.35,.72])for(const d of [-.04,.05])bar([at(q,0),at(q+d,-.24),at(q+d+.03,-.27)],.04,4)
+    for(let i=0;i<9;i++){const p=at(.12+i*.085,.2+.1*Math.sin((.12+i*.085)*5));ball(...p,.06,.08,.05,4)}}})
+  if(c.cabin){ // a curved cabin before the helmsman, with an arched roof
+    const x0=-.36*L,x1=-.27*L,f=deckAt,b=wide*.72;for(const side of [1,-1])paint(first,()=>sheet(1,1,(a,v)=>[mix(x0,x1,a),f+v*1.1,side*b]));paint(second,()=>sheet(8,10,(a,v)=>{const g=v*Math.PI;return [mix(x0-.15,x1+.15,a),f+1.1+Math.sin(g)*.85,Math.cos(g)*(b+.08)]}));paint(gold,()=>{for(const x of [x0-.15,mix(x0,x1,.5),x1+.15])bar(range(11,i=>{const g=i/10*Math.PI;return [x,f+1.1+Math.sin(g)*.87,Math.cos(g)*(b+.1)]}),.05,5)})}
   // Stem that curls inward, the eyes, and a carved band behind them
   paint(hull,()=>bar([[nose-.75,-.4,0],[nose-.5,c.high*.3,0],[nose-.3,c.high*.75,0],[nose+.1,c.high+.6,0],[nose+.12,c.high+1.35,0],[nose-.2,c.high+1.95,0]],k=>.27-.12*k,8),WOOD)
   paint(gold,()=>{bar(range(17,i=>{const a=i/16*5.6,r=.42*(1-i/19);return [nose-.52-Math.cos(a)*-.32*(1-i/19),c.high+1.95+Math.sin(a)*r,0]}),k=>.13-.07*k,6);for(const side of [1,-1])bar(range(9,i=>{const s=mix(.36,.485,i/8),v=top(s)-.18,p=h.point(s,v,side);return [p[0],p[1],p[2]+side*.05]}),.04,5)})
@@ -510,6 +518,8 @@ function raft(look){
   return w.finish(1,{wide:B*1.9,staff:[-.485*L,f+2,0],ensign:[-.5*L,f+6.6,0],jack:[x+.36,M-.2,0]})
 }
 
+/** A single ancient ship of src/shipFinds.js. */
+export const ancientModel=({look:{of,colours,kind,...own},size})=>{const m=ancient({...oaredClasses[of],...own},colours,1);return {...m,length:size[0],beam:size[1]}}
 /** Kinds with a fine model here. */
 export const isOaredModel=kind=>kind in oaredModels||kind==='boat'||kind==='raft'
 /** The model as src/shipStage.js wants it: kind as in src/oaredShip.js, or 'boat' and 'raft'. look names the colours of a fleet. */

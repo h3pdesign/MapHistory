@@ -1,6 +1,6 @@
 import {isPlane,buildPlane,enlarged} from './aircraft.js'
 
-// Fine parts of the steel warships, for the model that turns on its stand in the ships register. The 3D battles leave them out.
+// Fine parts of the steel warships, for the model that turns on its stand in the ships register. The 3D battles show them only on the one ship seen up close.
 // They are what ships of the time commonly had. Where a plan shows more, a class draws it itself. Metres: x ahead, y up, z to starboard.
 const mix=(a,b,k)=>a+(b-a)*k,sub=(a,b)=>a.map((v,i)=>v-b[i]),lerp=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k))
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}

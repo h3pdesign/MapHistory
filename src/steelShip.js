@@ -480,11 +480,12 @@ const recoil=`
 const vertexShader=(lines,shot)=>`
 ${lines?'':'attribute vec4 aMount;attribute float aKind;'}
 attribute vec3 aColour;
-attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, trim of the water
+attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, how much of her is still missing
 uniform mat4 uView;
 varying vec3 vWorld,vNormal2,vColour,vBody;
 varying vec2 vUv2;
 flat varying vec3 vWhat; // kind, damage, half shown
+flat varying float vShow;
 ${common}
 ${shot?shotDelay:''}
 vec3 spin(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
@@ -501,7 +502,7 @@ void main(){
     p.xz-=aMount.xy;p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=vec2(c*n.x-s*n.z,s*n.x+c*n.z);
   }
   #endif
-  vBody=p;vWhat=vec3(kind,iState.z,iPlace.w);
+  vBody=p;vWhat=vec3(kind,iState.z,iPlace.w);vShow=iState.w;
   vNormal2=spin(n,iTurn);
   vWorld=spin(p,iTurn)+iPlace.xyz;
   vColour=aColour;
@@ -512,10 +513,12 @@ const fragmentShader=`
 varying vec3 vWorld,vNormal2,vColour,vBody;
 varying vec2 vUv2;
 flat varying vec3 vWhat;
+flat varying float vShow;
 uniform float uLength,uTop;
 ${common}${shade}
 void main(){
   ${cut}
+  if(vShow<-.004&&fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))))>1.+vShow)discard;
   int kind=int(vWhat.x+.5);float damage=vWhat.y;
   vec3 c=vColour,n=normalize(vNormal2),view=normalize(uEye-vWorld);
   if(!gl_FrontFacing)n=-n;
@@ -570,19 +573,39 @@ void main(){
   #ifdef LINES
   colour=c*(uSunColour*.4+uHorizon*.5);
   #endif
-  gl_FragColor=vec4(inHaze(colour,vWorld),1.);
+  float thick=1.;
+  #ifdef LINES
+  thick=clamp(260.*gl_FragCoord.w,.12,1.); // a line is never thinner than a point of the screen, so far away it covers only part of it
+  #endif
+  gl_FragColor=vec4(inHaze(colour,vWorld),thick);
   ${finish}
 }`
 
 const slots=['iPlace','iTurn','iState']
+/** The model that turns on its stand (level 3) or the medium one of a small craft (2.5), as geometry. Nothing if there is none. */
+export const fineSteel=(name,detail,fittings)=>detail>2.5||craft.fine?.[name]?build(steel[name],detail,fittings,name):{}
+/** Has the finer models built by a worker, one after the other. done(name and level, mesh, lines) */
+function fineBuilder(done){
+  const revive=g=>{
+    if(!g)return null
+    const made=new T.BufferGeometry()
+    for(const [name,array,size,norm] of g.parts)made.setAttribute(name,new T.BufferAttribute(array,size,norm))
+    if(g.index)made.setIndex(new T.BufferAttribute(g.index,1))
+    return made
+  }
+  let worker=null
+  try{worker=new Worker(new URL('./fineShipWorker.js',import.meta.url),{type:'module'});worker.onmessage=({data:[key,mesh,lines]})=>done(key,revive(mesh),revive(lines));worker.onerror=()=>{worker=null}}catch{}
+  return {ask:(...what)=>worker?.postMessage(what),end:()=>worker?.terminate()}
+}
 /** All steel ships of a scene: two draws for each class and level of detail. */
 export function steelYard(scene,light,most,view,shadowView,shot,fittings){
-  const kits=new Map()
+  const kits=new Map(),fine=new Map()
+  let builder
   function kit(name,detail){
-    if(detail===2.5&&!craft.fine?.[name])detail=2 // only small craft have a medium version
+    if(detail===2.5&&!craft.fine?.[name]&&!fine.get(name+detail))detail=2 // only small craft have a medium version
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):build(c,detail,fittings,name)
+    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):fine.get(key)||build(c,detail,fittings,name)
     const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
@@ -591,12 +614,12 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
       g.setIndex(geometry.index)
       for(const s of slots)g.setAttribute(s,store[s])
       g.instanceCount=0
-      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader,side:T.DoubleSide}))
+      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader,side:T.DoubleSide,alphaToCoverage:line}))
       o.frustumCulled=false
       scene.add(o)
       return o
     }
-    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&part(lines,T.LineSegments,true),count:0}
+    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&(detail||air)&&part(lines,T.LineSegments,true),count:0}
     if(detail){
       const {uShadow,uShadowFrom,...rest}=uniforms
       made.cast=new T.Mesh(made.hull.geometry,new T.ShaderMaterial({uniforms:{...rest,uView:shadowView},vertexShader:vertexShader(false),side:T.DoubleSide,
@@ -607,11 +630,30 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
     return made
   }
   return {
+    /** Is the finer model of a class there, level 3 or 2.5? The first question has it built, and only the last few are kept. */
+    refined(name,detail){
+      if(!steel[name])return false
+      const key=name+detail
+      if(!fine.has(key)){
+        fine.set(key,null)
+        builder??=fineBuilder((key,mesh,lines)=>{if(fine.has(key))fine.set(key,mesh&&{mesh,lines})})
+        builder.ask(key,name,detail)
+        const made=[...fine].filter(([,made])=>made)
+        if(made.length>6){
+          const old=made[0][0],k=kits.get(old)
+          fine.delete(old);kits.delete(old)
+          if(k)for(const o of [k.hull,k.rope,k.cast])if(o){scene.remove(o);o.geometry.dispose();o.material.dispose()}
+        }
+      }
+      const made=fine.get(key)
+      if(made){fine.delete(key);fine.set(key,made)}
+      return !!made
+    },
     begin(){for(const k of kits.values())k.count=0},
-    /** half: 0 the whole ship, 1 only her fore part, -1 only her after part. aim: bearing of the target from the bow in radians, trained 0 to 1. */
-    add(name,detail,{x,y,z,q,half=0,aim=0,trained=0,damage=0}){
+    /** half: 0 the whole ship, 1 only her fore part, -1 only her after part. aim: bearing of the target from the bow in radians, trained 0 to 1. show: below 1 only so many of her points are drawn, while one model takes the place of another. */
+    add(name,detail,{x,y,z,q,half=0,aim=0,trained=0,damage=0,show=1}){
       const k=kit(name,detail),i=k.count++
-      k.store.iPlace.setXYZW(i,x,y,z,half);k.store.iTurn.setXYZW(i,q.x,q.y,q.z,q.w);k.store.iState.setXYZW(i,aim,trained,damage,0)
+      k.store.iPlace.setXYZW(i,x,y,z,half);k.store.iTurn.setXYZW(i,q.x,q.y,q.z,q.w);k.store.iState.setXYZW(i,aim,trained,damage,show-1)
     },
     end(){
       for(const k of kits.values()){
@@ -620,7 +662,7 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
       }
     },
     casters:()=>[...kits.values()].filter(k=>k.cast&&k.count).map(k=>k.cast),
-    dispose(){for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
+    dispose(){builder?.end();for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
   }
 }
 
