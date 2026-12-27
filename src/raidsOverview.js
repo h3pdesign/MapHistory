@@ -137,7 +137,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
   }
   const sources=()=>make('div','personLinks',link('Hohn, Erdkunde 1990','https://www.erdkunde.uni-bonn.de/article/download/2216/2205/2219'),link(t('National Atlas, volume 5','Nationalatlas, Band 5'),'https://archiv.nationalatlas.de/wp-content/art_pdf/Band5_88-91_archiv.pdf'),
     link('Bode, Europa Regional 1995','https://nbn-resolving.org/urn:nbn:de:0168-ssoar-48554-2'),link('US Strategic Bombing Survey','https://www.anesi.com/ussbs02.htm'),link(t('bpb: end of the bombing war','bpb: Das Ende des Bombenkriegs'),'https://www.bpb.de/shop/zeitschriften/apuz/archiv/537322/das-ende-des-bombenkriegs-ein-militaergeschichtlicher-rueckblick/'),
-    link(t('Method and data','Methode und Daten'),'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#bombing-of-germany'))
+    link(t('Method and data','Methode und Daten'),'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#bombing-of-germany'))
   const craftOf=r=>[...r.craft.bombers,...r.craft.escorts].map(planeOf)
   const image=(p,alt='')=>Object.assign(make('img'),{src:planePicture(p.id),alt,loading:'lazy',width:528,height:352})
   const raidRow=(r,named=true)=>{
