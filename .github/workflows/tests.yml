@@ -23,3 +23,17 @@ jobs:
       - run: npm run build
         env:
           MEDIA_SITE: https://h3pdesign.github.io/MapHistory-media/
+  # Packs the Apple TV app's files, which npm test does not cover. The stand-in for the Mac's sips leaves the pictures empty, so the result is thrown away.
+  apple-tv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: |
+          printf '#!/bin/sh\nfor f; do :; done\n: > "$f"\n' > "$RUNNER_TEMP/sips"
+          chmod +x "$RUNNER_TEMP/sips"
+          SIPS="$RUNNER_TEMP/sips" node scripts/tv-collections.mjs "$RUNNER_TEMP/tv"
