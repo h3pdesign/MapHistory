@@ -2,7 +2,7 @@ import * as T from 'three'
 
 // Finds the part of a model that lies under a finger and lights it up. The models are drawn once more into a small picture around the point, each part in a colour of its
 // own. This costs nothing until the first tap. The marks come from src/partMarks.js, a model without marks counts as one part.
-const BODY=new Set(['hull','deck','house','stern','armour','carriage','figure','fuselage','airframe','envelope','bodywork','frame','casing','craft','first','wing']),SMALL=new Set(['rail','rope','wires','rigging','windows','glass','ladder','badge','tools','flag','sail','mast','struts','ammo','fender'])
+const BODY=new Set(['hull','deck','house','stern','armour','carriage','figure','fuselage','envelope','bodywork','frame','casing','craft','first','wing']),SMALL=new Set(['rail','rope','wires','rigging','windows','glass','ladder','badge','tools','flag','sail','mast','struts','ammo','fender'])
 const CRAFT=new Set(['command','service','capsule','descent','ascent','cabin','rover','first','second','third','boosters','top'])
 const place=`
 #include <common>

@@ -192,5 +192,5 @@ export function craftFittings(kit){
     else{stripes();patch(blue,0,.42,0,.54,.012);for(let j=0;j<5;j++)for(let i=0;i<6;i++)star(.035+i*.07,.055+j*.108,.03,white,.02)}
   }
   return namedAll({flag:'banner',rail:'railing',ladder:'ladder',bollard:'bollards chock',hatch:'hatch lid',anchor:'anchor',buoy:'buoy',crew:'man'},{sheet,banner,steel,turned,ball,pipe,hoop,swept,railing,ladder,bollards,chock,hatch,lid,anchor,buoy,man,
-    gun20:named('gun',gun20,()=>({cm:2})),gun37:named('gun',gun37,()=>({cm:3.7})),deckGun:named('gun',deckGun)})
+    gun20:named('gun',gun20,()=>({cm:2})),gun37:named('gun',gun37,()=>({cm:3.7})),deckGun:named('gun',deckGun,()=>({cm:9}))})
 }

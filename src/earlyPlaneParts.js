@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {named} from './partMarks.js'
+import {named,stamped} from './partMarks.js'
 // The parts that a tap on a model can name
 inline=named('engine',inline);star=named('engine',star);wheel=named('gear',wheel);airscrew=named('airscrew',airscrew);pit=named('cockpit',pit)
 windscreen=named('cockpit',windscreen);person=named('crew',person);stay=named('wires',stay);door=named('door',door);lamps=named('headlamp',lamps)
@@ -102,7 +102,7 @@ export function airscrew(k,{x,y=0,z=0,r,blades=2,wood=true,hub=.09,cone,way=1,ti
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(index);g.computeVertexNormals()
   k.screw??=k.own(new T.MeshStandardMaterial({vertexColors:true,roughness:.36,metalness:wood?.1:.65,side:T.DoubleSide}))
-  const mesh=new T.Mesh(k.own(g),k.screw);mesh.castShadow=true;mesh.position.copy(k.at([x,y,z]));k.group.add(mesh);k.props.push(mesh)
+  const mesh=new T.Mesh(k.own(stamped(g)),k.screw);mesh.castShadow=true;mesh.position.copy(k.at([x,y,z]));k.group.add(mesh);k.props.push(mesh)
 }
 /** Opening of a cockpit in body number `of`: padded rim along the skin, walls, floor, seat, panel and controls. The hole itself is cut by the body. */
 export function pit(k,{of=0,x,z=0,long,wide,deep=.62,screen=.22,panel=true,seat='wicker',wheel:steer,rim='leather'}){

@@ -37,7 +37,7 @@ export function merged(list,groups){
   return g
 }
 export function joinedMarks(list){
-  const marks=[];let first=0,last=null
+  const marks=[];let first=0,last
   for(const {userData:{marks:own},attributes:{position}} of list){
     for(const [at,mark] of own||[[0,null]])if(mark!==last)marks.push([first+at,last=mark])
     first+=position.count

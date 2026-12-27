@@ -13,7 +13,7 @@ const wanted={
   tank:{gun:['guns'],armour:['armour'],body:['armour','t'],drive:['hp','kmh'],crew:['crew']},
   cannon:{gun:['shot','mm','barrel','kg','range','rate'],carriage:['t','crew','horses'],trail:['t'],wheel:['wheel']},
   unit:{gun:['arms'],armour:['arms'],body:['load']},
-  plane:{gun:['arms'],torpedo:['bombs','arms'],drive:['engine','speed'],wing:['span'],crew:['crew','seats'],fuselage:['length'],airframe:['length','built']},
+  plane:{gun:['arms'],torpedo:['bombs','arms'],drive:['engine','speed'],wing:['span'],crew:['crew','seats'],fuselage:['length','built']},
   airship:{gun:['arms'],drive:['engine','speed'],envelope:['gas','length','wide'],crew:['aboard']},
   car:{drive:['engine','hp','kmh'],bodywork:['by','kg']},
   train:{drivewheel:['axles','wheel'],wheel:['axles'],bogie:['axles'],drive:['power','kw','kmh'],frame:['t'],rails:['gauge']},
@@ -21,6 +21,8 @@ const wanted={
 }
 const only=(facts,keys)=>({facts:Object.fromEntries(keys.filter(k=>facts[k]!==undefined).map(k=>[k,facts[k]]))})
 
+// Calibres in cm of the light guns that the British named by the weight of the shot
+const pounders={1:3.7,2:4,3:4.7,6:5.7,12:7.6,14:7.6}
 /** The guns of a ship that a part can belong to: for a gun of steel those of the nearest calibre, for cannon all of them. */
 export function armsOf(list,kind,{cm,barrels}={}){
   if(kind==='tubes')return list.filter(w=>/ tt$/.test(w))
@@ -29,11 +31,14 @@ export function armsOf(list,kind,{cm,barrels}={}){
   if(partWords[kind].family!=='gun')return []
   const guns=list.map(w=>({w,...gunBand(w)})).filter(g=>g.scale),shot=guns.filter(g=>g.scale==='shot')
   if(['cannon','gunport'].includes(kind)&&shot.length)return shot.map(g=>g.w)
-  if(!cm)return kind==='mg'?[]:guns.length===1?[guns[0].w]:[]
-  // The barrels of the models are a little thicker or thinner than the calibre, so the nearest one counts, if it is near enough.
-  const far=g=>Math.abs(Math.log(g.value/cm))-(barrels&&new RegExp(`t${barrels}\\b`).test(g.w)?.08:0)-(kind==='casemate'&&/ c$/.test(g.w)?.08:0)
-  const best=guns.filter(g=>g.scale==='steel').sort((a,b)=>far(a)-far(b))[0]
-  return best&&Math.abs(Math.log(best.value/cm))<.45?[best.w]:[]
+  if(!cm)return kind==='mg'?[]:guns.map(g=>g.w)
+  // Guns of 2 cm have barrels of 3 cm in the models, so that they can be seen.
+  if(cm>2&&cm<3)cm=2
+  // The barrels of the models are thicker or thinner than the calibre, so the nearest one counts, if it is near enough. A turret looks for the guns in turrets first.
+  const off=g=>Math.abs(Math.log((g.scale==='steel'?g.value:pounders[g.value]||1e3)/cm))
+  const far=g=>off(g)+(/\dt\d/.test(g.w)===(kind==='turret'||barrels>1)?0:.15)-(barrels&&new RegExp(`t${barrels}\\b`).test(g.w)||kind==='casemate'&&/ c$/.test(g.w)?.08:0)
+  const best=guns.sort((a,b)=>far(a)-far(b))[0]
+  return best&&off(best)<.5?[best.w]:[]
 }
 /** Rows of a name and a text, and links to the shells, torpedoes and bombs: {rows,links:[[name,address]]}. */
 export function partFacts(entry,mark,t,number){
@@ -41,6 +46,7 @@ export function partFacts(entry,mark,t,number){
   const link=o=>o.id!==entry.id&&links.length<4&&links.push([o.n,'#ships?ship='+o.id])
   if(entry.ship){
     const {arms,rig,crew}=entry.ship,list=arms?.w||[],mine=armsOf(list,kind,mark)
+    if(family==='gun'&&!mark?.cm&&mine.length>1&&!['cannon','gunport'].includes(kind))rows.push(['',t('All guns of the ship:','Alle Geschütze des Schiffs:')])
     for(const w of mine){
       const [n,what,where]=gunWords(w,t,number),{value,scale}=gunBand(w)||{}
       rows.push(['',[n&&(/^\d+$/.test(n)?number(+n)+' ×':n),what+(where?', '+where:'')].filter(Boolean).join(' ')])
@@ -48,6 +54,14 @@ export function partFacts(entry,mark,t,number){
     }
     if(mine.length&&['cannon','gunport'].includes(kind))ordnanceOf(entry.ship,list,entry.ship.type).filter(o=>o.k==='shell').forEach(link)
     if(stored[kind])ordnanceOf(entry.ship,list,entry.ship.type).filter(o=>o.k===stored[kind]).forEach(link)
+    // Some ships have no list of their guns, but a sentence about them.
+    if(family==='gun'&&!list.length&&rig){
+      const about=rig.map(s=>s.split(/(?<=[^\d]{2})\. /).filter(p=>/gun|Geschütz|Kanone/i.test(p)).join('. ')),cm=+/([\d.]+) cm guns/.exec(about[0])?.[1]
+      if(about[0]){
+        rows.push(['',t(...about)])
+        if(cm&&mark.cm&&Math.abs(Math.log(cm/mark.cm))<.2)ordnance.filter(o=>Math.abs(o.facts.mm/cm/10-1)<.03&&ordnanceOf(entry.ship,[`?x${cm}cm`],entry.ship.type).includes(o)).forEach(link)
+      }
+    }
     if(family==='drive'&&rig)rows.push([t('Drive','Antrieb'),t(...rig)])
     if(['bridge','crew','hammocks'].includes(kind)&&crew)rows.push([t('Crew','Besatzung'),t(...crew)])
     if(kind==='hull'&&entry.size.l)rows.push([t('Length','Länge'),number(entry.size.l)+' m'])

@@ -177,7 +177,7 @@ function submarine(kit,c,detail){
   }
   start('mast')
   if(c.points.ensign){const [a,b]=c.points.ensign;using({colour:grey},()=>spar([a,b-2.75,0],[a,b+.6,0],.035,.03,5))}
-  start('gun')
+  start()
   // Guns on deck: place, length of the barrel, 1 forward or -1 aft
   // Drawn as if they pointed ahead; the shader of src/steelShip.js turns them.
   for(const [p,reach,back] of c.guns||[]){const x=X(p),f=top(p);using({mount:[x,0,back?Math.PI:0,2.5]},()=>fit.deckGun([x,f,0],reach,draw=>using({kick:reach>3?45:20},draw),{big:reach>4.4}))}

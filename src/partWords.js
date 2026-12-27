@@ -143,7 +143,6 @@ export const partWords={
   trail:row('body','Trail','Holm','The rear end digs into the ground and holds the gun when it fires.','Das hintere Ende stützt sich in den Boden und hält das Geschütz beim Schuss.'),
   figure:row('body','Clothing and equipment','Kleidung und Ausrüstung','Dress, armour and pack as this unit wore them.','Kleidung, Rüstung und Gepäck, wie diese Truppe sie trug.'),
   fuselage:row('body','Fuselage','Rumpf','It joins wings, tail and engine, and holds crew and load.','Er verbindet Flügel, Leitwerk und Motor und nimmt Besatzung und Last auf.'),
-  airframe:row('body','Airframe','Zelle','The structure of the aircraft.','Der Aufbau des Flugzeugs.'),
   wing:row('body','Wing','Tragfläche','The air flowing around it lifts the aircraft. Flaps at the rear edge tilt it into a turn.','Die umströmende Luft hebt das Flugzeug. Klappen an der Hinterkante legen es in die Kurve.'),
   gear:row('body','Undercarriage','Fahrwerk','It carries the aircraft on the ground and takes the shock of landing.','Es trägt das Flugzeug am Boden und fängt den Stoß der Landung auf.'),
   float:row('body','Float','Schwimmer','With it the aircraft takes off from the water and lands on it.','Damit startet und landet das Flugzeug auf dem Wasser.'),
@@ -170,4 +169,4 @@ export const partWords={
   top:row('crew','Payload','Nutzlast','The craft that the rocket carries, or the cover that shields it.','Das Raumfahrzeug, das die Rakete trägt, oder die Hülle, die es schützt.')
 }
 /** What is not named by itself belongs to the body of the model. */
-export const bodyOf=({model,kind})=>model.ship?'hull':model.car?'bodywork':model.train?'frame':model.air?kind==='airship'?'envelope':'airframe':model.land?({tank:'armour',cannon:'carriage'}[kind]||(['torpedo','mine','bomb','rocket','shell'].includes(kind)?'casing':'figure')):model.rocket?'first':'craft'
+export const bodyOf=({model,kind})=>model.ship?'hull':model.car?'bodywork':model.train?'frame':model.air?kind==='airship'?'envelope':'fuselage':model.land?({tank:'armour',cannon:'carriage'}[kind]||(['torpedo','mine','bomb','rocket','shell'].includes(kind)?'casing':'figure')):model.rocket?'first':'craft'

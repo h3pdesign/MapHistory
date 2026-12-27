@@ -54,6 +54,7 @@
 .compareNear span{overflow:hidden;text-overflow:ellipsis}
 #compare .compareLooks [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .compareLooks svg{width:16px;height:16px}
+.compareScene{position:relative}
 .comparePart{position:absolute;left:12px;bottom:12px;width:min(430px,calc(100% - 24px));max-height:min(58%,360px);padding:12px 14px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--edge);border-radius:12px;background:var(--surface);box-shadow:0 6px 24px #0003;font-size:13px;line-height:1.45}
 .comparePart h3{margin:0 36px 3px 0;font-size:16px;font-weight:650}
 .comparePart p{margin:0;overflow-wrap:anywhere}
@@ -62,7 +63,7 @@
 .comparePart>div>div{display:grid;align-content:start;gap:3px}
 .comparePart small{font-size:12px;font-weight:570}
 .comparePart a{color:var(--accent);overflow-wrap:anywhere}
-#compare .comparePart>button{position:sticky;float:right;top:0;width:36px;height:36px;margin:-6px -8px 0 0;background:var(--surface)}
+#compare .comparePart>button{position:absolute;right:6px;top:5px;width:36px;height:36px}
 .compareParts{min-height:56px;font-size:13px;color:var(--muted)}
 .compareParts div{display:flex;gap:6px;margin-top:6px;padding-bottom:2px;overflow-x:auto;scrollbar-width:thin}
 #compare .compareParts button{flex:none;height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:17px;background:var(--surface);font-size:13px;font-weight:570}
@@ -95,6 +96,6 @@
   .compareLooks{left:8px;right:8px;top:8px}
   .compareNear{right:8px;bottom:8px;max-width:calc(100% - 150px)}
   #compare .compareLooks button{padding:0 11px}
-  .comparePart{left:8px;bottom:8px;width:calc(100% - 16px);max-height:52%;padding:10px 12px}
+  .comparePart{position:relative;left:0;bottom:0;width:100%;max-height:min(44dvh,300px);margin-top:8px;padding:10px 12px;box-shadow:none}
   .compareFound{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
 }

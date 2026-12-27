@@ -33,9 +33,9 @@ export function createCompare(leave){
     <div class="comparePage">
       <div class="comparePair"><div></div><button class="compareSwap"></button><div></div></div>
       <div class="comparePick" role="group" hidden><div><label><input type="search"></label><div class="compareGroups" role="group"></div><button data-close></button></div><div class="compareFound"></div></div>
-      <div class="compareStage"><div class="compareView"></div><svg aria-hidden="true"></svg><div class="compareNames" aria-hidden="true"></div>
+      <div class="compareScene"><div class="compareStage"><div class="compareView"></div><svg aria-hidden="true"></svg><div class="compareNames" aria-hidden="true"></div>
         <p class="compareWait" role="status"></p><div class="compareRuler" aria-hidden="true"><i></i><span></span></div>
-        <div class="compareLooks" role="group"></div><div class="compareNear" role="group"></div>
+        <div class="compareLooks" role="group"></div><div class="compareNear" role="group"></div></div>
         <section class="comparePart" aria-live="polite" hidden></section></div>
       <div class="compareParts" role="group"></div>
       <div class="compareText"><p class="compareSay" aria-live="polite"></p><table></table><div class="compareNotes"></div><h2></h2><div class="comparePairs"></div></div>
@@ -159,16 +159,23 @@ export function createCompare(leave){
   function choose(next){
     part=next
     drawPart()
+    // On a phone the card stands below the picture.
+    if(part)q('.comparePart').scrollIntoView({block:'nearest'})
     if(!part)return stage?.light()
     const {slot,mark,sides}=part
-    stage.light((m,i)=>m===mark&&i===slot?partWords[m.kind].family==='body'?.45:.75:m.kind===sides[i]?.kind&&partWords[m.kind].family!=='body'&&like(m,sides[i])?mark?.3:.55:0)
+    stage.light((m,i)=>m===mark&&i===slot?partWords[m.kind].family==='body'?.4:.62:m.kind===sides[i]?.kind&&partWords[m.kind].family!=='body'&&like(m,sides[i])?mark?.3:.55:0)
+  }
+  function drawParts(){
+    const kinds=new Set(parts.flat().map(m=>m.kind))
+    q('.compareParts').replaceChildren(...kinds.size?[make('span','',t('Tap a part of a model, or choose one:','Tippen Sie auf ein Teil eines Modells oder wählen Sie eines:')),make('div','',...Object.keys(partWords).filter(k=>kinds.has(k)).map(k=>{
+      const b=button('',()=>choose(part?.kind===k?null:{kind:k}),of(partWords[k].n));b.dataset.kind=k;return b
+    }))]:[])
+    drawPart()
   }
   function drawPart(){
     const box=q('.comparePart'),kinds=parts.map(p=>new Set(p.map(m=>m.kind)))
     box.hidden=!part
-    q('.compareParts').replaceChildren(...stage&&parts.some(p=>p.length)?[make('span','',t('Tap a part of a model, or choose one:','Tippen Sie auf ein Teil eines Modells oder wählen Sie eines:')),make('div','',...Object.keys(partWords).filter(k=>kinds.some(s=>s.has(k))).map(k=>{
-      const b=button('',()=>choose(part?.kind===k?null:{kind:k}),of(partWords[k].n));b.setAttribute('aria-pressed',String((part?.mark?.kind||part?.kind)===k));return b
-    }))]:[])
+    for(const b of q('.compareParts').querySelectorAll('button'))b.setAttribute('aria-pressed',String((part?.mark?.kind||part?.kind)===b.dataset.kind))
     if(!part)return
     const kind=part.mark?.kind||part.kind,{n,text}=partWords[kind],number=v=>figure(v,2)
     part.sides=pair.map((e,i)=>{
@@ -176,13 +183,13 @@ export function createCompare(leave){
       const twin=twinOf(kind,[...kinds[i]],bodyOf(e))
       return twin&&(heavy(parts[i].filter(m=>m.kind===twin),part.mark?.cm)||{kind:twin})
     })
-    const close=button('icon',()=>choose(null),createElement(X));close.title=t('Close','Schließen');close.setAttribute('aria-label',close.title)
+    const close=button('icon',()=>{choose(null);stage?.canvas.focus({preventScroll:true})},createElement(X));close.title=t('Close','Schließen');close.setAttribute('aria-label',close.title)
     box.replaceChildren(close,make('h3','',of(n)),make('p','',of(text)),make('div','',...pair.map((e,i)=>{
       const mark=part.sides[i],{rows,links}=mark?partFacts(e,mark,t,number):{rows:[],links:[]}
       return make('div','of'+i,make('small','',name(e)),mark&&mark.kind!==kind&&make('strong','',of(partWords[mark.kind].n)),
         ...rows.map(([a,b])=>make('p','',a&&make('span','',a+': '),b)),
         !rows.length&&make('p','none',mark?t('No figures for it here yet.','Dazu gibt es hier noch keine Angaben.'):t('Nothing like it on this model.','An diesem Modell gibt es nichts Vergleichbares.')),
-        ...links.map(([n,href])=>Object.assign(make('a','',of(n)),{href})))
+        links.length&&make('p','',...links.flatMap(([n,href],i)=>[i?', ':'',Object.assign(make('a','',of(n)),{href})])))
     })))
     box.scrollTop=0
   }
@@ -198,7 +205,7 @@ export function createCompare(leave){
     drawCards();drawText();drawNear()
     const wanted=[0,1].filter(i=>changed[i]||!stage)
     if(!wanted.length)return
-    parts=[[],[]];choose(null)
+    parts=[[],[]];choose(null);drawParts()
     busy=1;failed=false;say();lines.innerHTML='';names.replaceChildren()
     try{
       const {compareStage}=await import('./compareStage.js')
@@ -215,7 +222,7 @@ export function createCompare(leave){
         if(box)boxes[i]=box
       }
       parts=[0,1].map(stage.parts)
-      busy=0;say();drawText();overlay();drawPart()
+      busy=0;say();drawText();overlay();drawParts()
     }catch(e){
       console.warn(e)
       if(turn===mine){busy=0;failed=true;say()}
@@ -239,7 +246,7 @@ export function createCompare(leave){
     q('.compareLooks').replaceChildren(...Object.entries(looks).map(([id,n])=>{const b=button('',()=>stage?.view(id),of(n));b.dataset.look=id;return b}),zoom(1.5,Plus,t('Closer','Näher')),zoom(1/1.5,Minus,t('Farther away','Weiter weg')))
     q('.comparePairs').replaceChildren(...pairs.map(ids=>ids.map(id=>byId.get(id))).map(([a,b])=>button('',()=>{leaving();show(a,b);q('.comparePage').scrollTo({top:0})},make('span','',image(a),image(b)),make('strong','',t(`${name(a)} and ${name(b)}`,`${name(a)} und ${name(b)}`)))))
     if(!pair[0])return
-    drawCards();drawNear();drawText();label();say();drawPart()
+    drawCards();drawNear();drawText();label();say();drawParts()
     if(!picker.hidden)filter()
     if(stage&&!busy&&!failed)overlay()
   }
@@ -256,8 +263,9 @@ export function createCompare(leave){
   q('[data-close]').onclick=shut
   q('.compareSwap').onclick=()=>show(pair[1],pair[0])
   q('[data-back]').onclick=()=>leave()
-  el.addEventListener('cancel',e=>{if(e.target===el&&!(picker.hidden&&!part)){e.preventDefault();if(picker.hidden)choose(null);else shut()}})
-  el.addEventListener('close',()=>{mine++;stage?.dispose();stage=null;boxes=[null,null];parts=[[],[]];part=null;drawPart();busy=0;picker.hidden=true})
+  el.addEventListener('cancel',e=>{if(e.target===el&&!picker.hidden){e.preventDefault();shut()}})
+  el.addEventListener('keydown',e=>{if(e.key==='Escape'&&part&&picker.hidden){e.preventDefault();e.stopPropagation();choose(null)}})
+  el.addEventListener('close',()=>{mine++;stage?.dispose();stage=null;boxes=[null,null];parts=[[],[]];part=null;drawParts();busy=0;picker.hidden=true})
   el.place=()=>{const was=[...pair];return ()=>was[0]&&show(...was)}
   el.start=async link=>{
     await load()
