@@ -95,6 +95,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Inventions](https://orbiseum.com/#history?inventions) | From the plough to the computer, with models to turn, inventors and world’s fairs |
 | [Ships and vehicles](https://orbiseum.com/#ships?view=museum) | Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn |
 | [Battles](https://orbiseum.com/#battlefields) | A table model of every battle, with measured hills, tin soldiers and ships |
+| [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals and the march on Moscow |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | Christian orders with their habits, their monasteries and their day by the hour |
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
@@ -169,6 +170,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
+| [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
 | [Museum of chemistry](docs/chemistry.md) | The elements and the laboratory: sources of all values, how the specimens are made, and how to add an experiment |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
