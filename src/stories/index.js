@@ -9,7 +9,7 @@ export const stories=[
     name:['From Caesar to Augustus','Von Caesar zu Augustus'],
     text:['A murder in the Senate, a boy of eighteen and the end of the Republic, from the Rubicon to the marble city.','Ein Mord im Senat, ein Achtzehnjähriger und das Ende der Republik, vom Rubikon bis zur Stadt aus Marmor.'],
     load:()=>import('./augustus.js')},
-  {id:'bismarck',years:[1941,1941],steps:13,minutes:6,image:'start/seabattles.webp',
+  {id:'bismarck',years:[1941,1941],steps:13,minutes:6,image:'start/bismarck.webp',
     name:['The hunt for the Bismarck','Die Jagd auf die Bismarck'],
     text:['Nine days in May: a whole fleet looks for one ship, on the map by the hour and in 3D in the gale.','Neun Tage im Mai: Eine ganze Flotte sucht ein Schiff, auf der Karte nach Stunden und in 3D im Sturm.'],
     load:()=>import('./bismarck.js')},
