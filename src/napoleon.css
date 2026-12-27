@@ -2,6 +2,7 @@
 #battles[open]{display:grid;grid-template-rows:64px minmax(0,1fr)}
 #battles .page{overflow:auto;padding:28px 20px 40px}
 #battles .intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:1160px;margin:0 auto 20px}
+#battles .toMuseum{font-size:14px;font-weight:570;color:var(--accent)}
 #battles .intro p{margin:0;font-size:14px;color:var(--muted)}
 #battles .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px;max-width:1160px;margin:auto}
 #battles h2{max-width:1160px;margin:28px auto 12px;padding-left:12px;border-left:4px solid color-mix(in srgb,var(--tone),#fff var(--lift));font:22px/1.2 var(--serif)}

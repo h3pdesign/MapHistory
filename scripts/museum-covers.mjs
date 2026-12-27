@@ -36,6 +36,10 @@ const rooms={
     {animal:'dodo',view:[28,6,1],x:300,top:806,high:330},
     {animal:'mammoth',view:[30,6,1],x:800,top:828,high:560},
     {animal:'stegosaurus',view:[-32,8,1],x:1290,top:806,high:250}]},
+  battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
+    {image:'battles/tables/trafalgar.webp',x:430,top:560,high:270,wide:470},
+    {image:'battles/tables/gettysburg.webp',x:1170,top:560,high:270,wide:470},
+    {image:'battles/tables/austerlitz.webp',x:800,top:800,high:460,wide:700}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
     {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
