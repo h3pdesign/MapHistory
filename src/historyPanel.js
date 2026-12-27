@@ -210,7 +210,7 @@ export function themeChooser(select,groups,{t,spanText}){
       if(!area)return
       button.textContent=t(...area.name)
       button.ariaLabel=t('Civilisation & region','Kulturraum & Region')+': '+button.textContent
-      button.style.setProperty('--tone',group.tone||'transparent')
+      button.style.setProperty('--tone',group.tone||'var(--edge)')
     }
   }
 }

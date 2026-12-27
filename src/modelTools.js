@@ -29,7 +29,7 @@ export function modelTools(model,{id,drive,guns=false}){
       if(here)show()
       return false
     }
-    const [icon,label]=/motor|jet|steam/.test(drive.drive)?[Cog,say('Engine','Motor')]:{
+    const [icon,label]=/motor|jet|steam|rail/.test(drive.drive)?[Cog,say('Engine','Motor')]:{
       march:[Footprints,say('March','Marsch')],ride:[Footprints,say('Gallop','Galopp')],torpedo:[Cog,say('Run','Lauf')],
       event:drive.kind==='mine'?[Bomb,say('Explosion','Explosion')]:/bomb|atom/.test(drive.kind)?[Bomb,say('Drop','Abwurf')]:[Rocket,/shot|shell/.test(drive.kind)?say('Shot','Schuss'):say('Flight','Flug')]
     }[drive.drive]||[Sailboat,say('Under way','In Fahrt')]

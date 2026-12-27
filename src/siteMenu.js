@@ -1,5 +1,5 @@
 // The menu "More" of the header: every section of the site in four groups. src/sections.js loads it at the first tap.
-import {Anchor,Boxes,BookOpen,Building2,Castle,Cog,Compass,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Scale,Shield,Ship,Swords,Church,createElement} from 'lucide'
+import {Search,Anchor,Boxes,BookOpen,Building2,Castle,Cog,Compass,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Scale,Shield,Ship,Swords,Church,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links} from './links.js'
 
@@ -29,7 +29,7 @@ export function siteMenu(bar){
   onLanguage(()=>{
     box.setAttribute('role','group')
     box.setAttribute('aria-label',t('All sections','Alle Bereiche'))
-    box.innerHTML=groups.map(([name,rows])=>`<div><h2>${t(...name)}</h2><ul>${rows.map(([icon,to,names])=>`<li><a href="${to}">${createElement(icon).outerHTML}${t(...names)}</a></li>`).join('')}</ul></div>`).join('')
+    box.innerHTML=`<a class="seek" href="${links.start}?search">${createElement(Search).outerHTML}${t('Search everything','Alles durchsuchen')}</a>`+groups.map(([name,rows])=>`<div><h2>${t(...name)}</h2><ul>${rows.map(([icon,to,names])=>`<li><a href="${to}">${createElement(icon).outerHTML}${t(...names)}</a></li>`).join('')}</ul></div>`).join('')
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})
   // The arrow keys walk through the links.

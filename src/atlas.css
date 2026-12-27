@@ -217,6 +217,9 @@
 .archiveTools span[role]{margin-right:auto}
 .archiveMap,#comparison button{color:var(--accent);background:var(--tint);padding:9px 12px}
 #comparison strong{display:block;margin:10px 0}
+#comparison>strong small{display:block;margin-top:3px;font-size:12.5px;font-weight:450;color:var(--muted)}
+#comparison:not(:has(.compareList))>strong{margin:16px 0 0;font:normal 21px/1.25 var(--serif)}
+#comparison:not(:has(.compareList))>button{margin:14px 0}
 .compareList{max-height:30vh;overflow:auto;overscroll-behavior:contain}
 #atlas .compareList label{display:flex;align-items:start;gap:9px;text-align:left;font-size:12px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 0;cursor:pointer}
 .compareList input{flex-shrink:0;margin-top:3px}

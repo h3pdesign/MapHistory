@@ -35,7 +35,7 @@ function ground([soil,grass]=['#6d5b40','#5d6a38']){
  * Lets the guns of a model fire: muzzles and parts come from landKit of src/land/kit.js or from src/planeModel.js. The barrel runs back, or a gun
  * without cylinders rolls back on its wheels, and rockets fly off. Gives back {fire(),step(seconds since the last picture),busy(),dispose()}.
  */
-function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst}={}){
+function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst,tank}={}){
   const light=seaLight({wind:250,swell:250,sky:[[0,36,142,.1,.2,0]]}),u=light.uniforms,smoke=firing(scene,light,{limit:size*.42}),flash=new T.PointLight('#ffb25e',0,0,1.6),black=year<1888
   light.at(0);u.uHaze.value=0;u.uWind.value.set(-size*.012,size*.004);scene.add(flash)
   const grow=group.scale.x,tilt=group.rotation.z,rolling=parts.some(p=>p.kind==='wheel')&&!parts.some(p=>p.kind==='slide'),roll=size*.05/grow
@@ -78,7 +78,7 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
         const when=from+i*pause+(i?Math.random()*.012:0);list.push({part:m.part,when,cal:m.cal,rocket:m.kind==='rocket'})
         if(m.kind==='rocket')smoke.rocket({at,way,cal},when,flies)
         else smoke.shot({at,way,cal,black:black&&m.kind!=='burst',small:arm?m.kind==='burst':rounds>1},when)
-        if(heard++<48)gunSound.play(arm?{arm:m.arm,delay:when-now,loud:m.kind==='burst'?.55:.9}:{cal:m.cal,black,delay:when-now,rocket:m.kind==='rocket',speed:m.kind==='gun'?speed:0,loud:rounds>1?m.kind==='mg'?.28:.5:rockets?.6:1})
+        if(heard++<48)gunSound.play(arm?{arm:m.arm,delay:when-now,loud:m.kind==='burst'?.55:.9}:{cal:m.cal,tank:tank&&m.kind==='gun'&&rounds===1&&m.cal>.03,tune:tank,black,delay:when-now,rocket:m.kind==='rocket',speed:m.kind==='gun'?speed:0,loud:rounds>1?m.kind==='mg'?.28:.5:rockets?.6:1})
       }
       if(m.kind==='rocket')t+=Math.max(.14,Math.min(.7,5/rockets))
       else if(m.kind==='gun')t+=arm&&volley(m.arm)&&lines>1?.05+Math.random()*.17:arm?.45+Math.random()*.3:guns>4?.13:.75
@@ -174,7 +174,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   if(!plane.footed)plane.group.rotation.z=3*rad
   scene.add(plane.group,stand)
   const {footed}=plane,soil=footed?size*.018:0,floor=footed?plane.box.min.y-soil:plane.belly-size*.13-(plane.lift||0),wood=own(new T.MeshStandardMaterial({color:'#4a2a18',roughness:.42})),brass=own(new T.MeshStandardMaterial({color:'#c9a24a',metalness:.9,roughness:.28}))
-  const reach=footed?plane.foot.getSize(new T.Vector3()):null,long=footed?reach.x+size*.12:size*.34,deep=footed?reach.z+size*.12:size*.19,high=size*(footed?.055:.036),mid=footed?plane.foot.getCenter(new T.Vector3()):new T.Vector3(),part=(g,m,x,y,z)=>{const mesh=new T.Mesh(own(g),m);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;stand.add(mesh);return mesh}
+  const reach=footed?plane.foot.getSize(new T.Vector3()):null,long=footed?reach.x+size*.12:size*.34,deep=footed?reach.z+size*.12:size*.19,high=size*(plane.run?.034:footed?.055:.036),mid=footed?plane.foot.getCenter(new T.Vector3()):new T.Vector3(),part=(g,m,x,y,z)=>{const mesh=new T.Mesh(own(g),m);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;stand.add(mesh);return mesh}
   stand.position.set(mid.x,0,mid.z)
   part(new RoundedBoxGeometry(long,high,deep,5,high*.25),wood,0,floor-high/2,0);part(new RoundedBoxGeometry(long*1.07,high*.42,deep*1.13,4,high*.15),wood,0,floor-high*1.1,0)
   if(footed){const earth=own(ground(plane.earth));part(new RoundedBoxGeometry(long*.965,soil*2,deep*.965-size*.012,3,soil*.4),own(new T.MeshStandardMaterial({map:earth,bumpMap:earth,bumpScale:2,roughness:1})),0,floor,0)}
@@ -211,6 +211,8 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     if(!shown||document.hidden)return
     spin+=((driven?1:0)-spin)*Math.min(1,past*.9)
     if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*(1.4+22*spin)
+    // The wheels and rods of a train turn only while its engine runs.
+    if(!calm&&spin>.003)plane.run?.(past*spin)
     if(guns&&(!calm||guns.busy()))guns.step(past)
     if(guns?.high)widen(guns.high(),past)
     controls.update();draw()
