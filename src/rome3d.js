@@ -31,6 +31,8 @@ export const rome3d={
     const huts=year<-600,middle=huts?3.4:year<-300?5.5:year<-60?9.5:year<64?13:15.5
     return {kind:huts?'huts':year<-60?'republic':year<64?'early':'roman',...(huts?{}:{sizes:[[42,29],[30,20],[22,14],[15,11],[11,9],[9,7],[9,7],[7,6]],gap:1.2}),share:huts?.3:year<-378?.6:year<=410?.97:Math.max(.25,.97-(year-410)/230*.75),tall:far=>huts?middle:Math.max(5.5,middle*(1.12-far/4200))}
   },
+  // The view opens with the low sun of the afternoon. Lamps burned oil, so few windows are lit; the streets had no lamps.
+  hour:16.5,windows:.16,
   // Lanes of earth, later paved with dark stone.
   soil:year=>year<-174?'#bda880':year<-20?'#b5a586':'#aca08a',
   gates:/^Porta/,shapes:forumModels,house:romanHouse,person:roman,
