@@ -16,7 +16,6 @@ export const decadeOf=years=>Math.min(last,Math.max(first,Math.floor(years[1]/10
 // Whether a theme shows enough of the far north or south for the switch.
 export const polar=map=>Boolean(map?.box&&(map.box[3]>=72||map.box[1]<=-57))
 const state={on:false},panels=new Set()
-export const iceOn=()=>state.on
 
 export function unpack({unit,land,decades}){
   const lines=list=>list.map(row=>shape(row,unit))
