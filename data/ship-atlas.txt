@@ -166,3 +166,16 @@
 1945 The last fight off the American coast | u-853
 1993 U 534 is raised from the Kattegat | u-534
 1936 Naval memorial at Laboe | u-995
+1807 Fulton's steamboat | clermont
+1859 Ironclad La Gloire | gloire-1860
+1864 Kearsarge sinks the Alabama | kearsarge alabama
+1865 The steamboat Sultana explodes | sultana-1863
+1877 Battle of Pacocha | huascar
+1879 Battle of Iquique | huascar esmeralda-1855
+1879 Battle of Angamos | huascar
+1882 Bombardment of Alexandria | inflexible-1881
+1894 Battle of the Yalu River | dingyuan
+1895 Battle of Weihaiwei | dingyuan
+1897 Turbinia at Spithead | turbinia
+1912 Selandia, an ocean ship without a funnel | selandia-1912
+1947 The refugee ship Exodus 1947 is turned back | exodus-1947

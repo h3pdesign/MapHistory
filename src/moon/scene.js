@@ -4,9 +4,11 @@ import {LineGeometry} from 'three/addons/lines/LineGeometry.js'
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
 import {fetch} from '../files.js'
 import {EARTH,EARTH_R,GAP,MOON,flight,kindOf,moonPlace,onEarth,onMoon,route} from './flight.js'
-import {flame as makeFlame,launchPad,metresOf,parachutes,rocket,rover,rocketHeight,roverMetresOf,spacecraft,standing,thing} from './craft.js'
+import {flame as makeFlame,metresOf,parachutes,rocket,rover,rocketHeight,roverMetresOf,spacecraft,standing,thing} from './craft.js'
+import {launchPad,release} from './pads.js'
+import {region,smoke,surroundings} from './base.js'
 import {squares} from './squares.js'
-import {earthLook,earthTiles} from './earthLook.js'
+import {airColour,airShell,earthLook,earthTiles,makeSight} from './earthLook.js'
 
 /** One metre in the units of the scene. */
 const METRE=.001/MOON
@@ -14,7 +16,9 @@ const V=T.Vector3,{clamp,lerp,smoothstep}=T.MathUtils,rad=Math.PI/180,Y=new V(0,
 export const colours={walk:'#ffc24a',round:'#ff9d5c',rover:'#6fd3a5',sample:'#7db8ff',lander:'#c3a6ff',probe:'#d5dae0',crash:'#ff7a6b',satellite:'#ffe27a',vostok:'#ff8f7a',mercury:'#8fd0ff'}
 /** The pictures of the ground at a landing site, each sharper than the last: file, middle, metres from the middle to the edge. */
 const VALLEY={apollo11:[[23.47314,.67416],2400],apollo12:[[-23.4219,-3.0128],2400],apollo14:[[-17.46,-3.64],2400],apollo15:[[3.6283,26.0598],3500],apollo16:[[15.4838,-8.9602],5000],apollo17:[[30.70528,20.17075],5800]}
-const layers=m=>[[m.id,m.at,20000],...VALLEY[m.id]?[[`${m.id}-valley`,...VALLEY[m.id]],[`${m.id}-camp`,m.at,450]]:[]]
+/** Landings without people that have sharp ground of their own, 2 km across. */
+const SHARP=new Set('surveyor7 luna16 luna20 luna21 luna24 change3 change4 change5 change6 beresheet vikram1 hakuto1 chandrayaan3 slim blueghost resilience'.split(' '))
+export const layers=m=>[[m.id,m.at,20000],...VALLEY[m.id]?[[`${m.id}-valley`,...VALLEY[m.id]],[`${m.id}-camp`,m.at,450]]:SHARP.has(m.id)?[[`${m.id}-near`,m.at,1000]]:[]]
 
 /** Both globes, the ground of the landing sites, the flights and the labels, drawn into the given box. */
 /* The Apple TV app has no WebGL. src/tv/moon.js gives a renderer and pictures of its own, and the app draws fine globes and the
@@ -49,15 +53,15 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+1.),f.x),f.y),f.z);}
     float cloud(vec3 p){float a=0.,w=.5;for(int i=0;i<5;i++){a+=w*cube(p);p=p*2.13+3.1;w*=.52;}return a;}`
   /** A lit picture without lamps, with own lines in the shader for holes and grain. */
-  function ground(map,uniforms,declare,paint,options={}){
+  function ground(map,uniforms,declare,paint,options={},last=''){
     const material=new T.MeshBasicMaterial({map,...options})
     material.userData.uniforms=uniforms
     material.onBeforeCompile=shader=>{
       Object.assign(shader.uniforms,uniforms)
       shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace,vOff;').replace('#include <begin_vertex>','#include <begin_vertex>\nvAt=position;vPlace=uv;vOff=uv-.5;')
-      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace,vOff;'+declare).replace('#include <map_fragment>','#include <map_fragment>\n'+paint)
+      shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vAt;varying vec2 vPlace,vOff;'+declare).replace('#include <map_fragment>','#include <map_fragment>\n'+paint).replace('#include <dithering_fragment>','#include <dithering_fragment>\n'+last)
     }
-    material.customProgramCacheKey=()=>declare+paint
+    material.customProgramCacheKey=()=>declare+paint+last
     return material
   }
   // The middle of the picture shows longitude 0. SphereGeometry starts at -x and turns toward +z.
@@ -74,9 +78,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   const earth=new T.Group(),sea=globe(EARTH_R,fine?new T.MeshBasicMaterial({color:'#2c5a62'}):simple(earthMap),256)
   earth.position.copy(EARTH)
   earth.add(sea)
-  const air=new T.Mesh(new T.SphereGeometry(EARTH_R*1.035,96,64),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.BackSide,blending:T.AdditiveBlending,
-    vertexShader:`#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec3 n,e;void main(){vec4 mvPosition=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;e=mvPosition.xyz;gl_Position=projectionMatrix*mvPosition;#include <logdepthbuf_vertex>\n}`.replace(';#include',';\n#include'),
-    fragmentShader:`#include <common>\n#include <logdepthbuf_pars_fragment>\nvarying vec3 n,e;void main(){\n#include <logdepthbuf_fragment>\nfloat k=dot(normalize(n),normalize(e));gl_FragColor=vec4(.32,.6,1.,pow(clamp(k*2.6,0.,1.),2.)*.85);}`}))
+  const sight=makeSight(),air=new T.Mesh(new T.SphereGeometry(EARTH_R*1.035,96,64),airShell(sight))
   earth.add(air)
   scene.add(moon,earth)
   {
@@ -107,7 +109,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   }).catch(e=>console.warn(e))
   /** The Earth as the history globe shows it. */
   function detailedEarth(){
-    earthAsked??=earthTiles(renderer).then(({world,levels})=>{
+    earthAsked??=earthTiles(renderer,sight).then(({world,levels})=>{
       if(disposed)return
       sea.material.dispose()
       sea.material=earthLook(world)
@@ -125,9 +127,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     if(sites.has(m.id))return sites.get(m.id)
     const parts=await Promise.all(layers(m).map(async ([file,at,half])=>{
       const [map,heights]=await Promise.all([picture(`sites/${file}.webp`),fetch(`./moon/sites/${file}.bin`).then(r=>{if(!r.ok)throw Error(file);return r.arrayBuffer()})])
-      // The sharp heights have twice as many points and count in tenths of a metre.
+      // The sharp heights count in tenths of a metre.
       const raw=new Int16Array(heights),size=Math.sqrt(raw.length)
-      return {at,half,map,size,heights:size>129?Float32Array.from(raw,v=>v/10):raw}
+      return {at,half,map,size,heights:size>129||file.endsWith('-near')?Float32Array.from(raw,v=>v/10):raw}
     }))
     const group=lay(parts)
     scene.add(group)
@@ -173,8 +175,8 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       g.setAttribute('uv',new T.BufferAttribute(uv,2))
       g.setIndex(index)
       const inner=parts[i+1],hole=new V(0,0,0)
-      if(inner){const [x,y]=spread(p,inner.at);hole.set(x/p.half,y/p.half,inner.half/p.half*.9)}
-      const material=ground(p.map,{hole:{value:hole},wide:{value:p.half*2},soft:{value:p.heights?i?.93:.88:i?.72:.45}},'uniform vec3 hole;uniform float wide,soft;'+noise,`
+      if(inner){const [x,y]=across(p,direction(...inner.at));hole.set(x/p.half,y/p.half,inner.half/p.half*.9)}
+      const material=ground(p.map,{hole:{value:hole},wide:{value:p.half*2},soft:{value:p.heights?i?.93:.88:i?.72:.45},...p.heights?{}:{core:{value:middle},...sight}},'uniform vec3 hole;uniform float wide,soft;'+noise+(p.heights?'':'uniform vec3 core;'+airColour),`
         vec2 q=vPlace*2.-1.,far=abs(q-hole.xy);
         if(max(far.x,far.y)<hole.z)discard;
         diffuseColor.a*=1.-smoothstep(soft,.99,max(abs(q.x),abs(q.y)));
@@ -192,7 +194,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
           float r=.1+.14*hash(cell+3.1),d=length(off)/r;
           if(hash(cell+1.9)>.45)grain+=show*2.1*dot(off/r,vec2(.35,-.8))*(1.-smoothstep(.75,1.05,d))*smoothstep(0.,.5,d);
           size*=.41;}`:''}
-        diffuseColor.rgb*=1.+grain*${p.heights?'.2':'.3'};`,{transparent:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1-i,polygonOffsetUnits:-1-i})
+        diffuseColor.rgb*=1.+grain*${p.heights?'.2':'.42'};`,{transparent:true,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1-i,polygonOffsetUnits:-1-i},p.heights?'':`gl_FragColor.rgb=through(gl_FragColor.rgb,normalize(core+vAt/${EARTH_R.toFixed(6)}));`)
       const mesh=new T.Mesh(g,material)
       mesh.userData.flat=!p.heights
       mesh.position.copy(origin)
@@ -208,16 +210,30 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   function useStart(id){
     if(start?.id===id)return
     if(!starts.has(id)){
-      const region=regionOf(id),at=region==='cape'?[-80.575,28.53]:data.pads[region].at,made={id,group:null,pad:data.pads[id].at}
+      const name=regionOf(id),at=name==='cape'?[-80.575,28.53]:data.pads[name].at,made={id,group:null,base:null,shade:null,pad:data.pads[id].at}
       starts.set(id,made)
-      Promise.all([picture(`starts/${region}-wide.webp`),picture(`starts/${id}.webp`)]).then(([wide,near])=>{
+      Promise.all([picture(`starts/${name}-wide.webp`),picture(`starts/${id}.webp`)]).then(([wide,near])=>{
         if(disposed)return
         made.group=lay([{at,half:30000,map:wide},{at:data.pads[id].at,half:4000,map:near}],onEarth,EARTH_R)
         earth.add(made.group)
         wake()
+        if(!fine)return
+        return region(name).then(list=>{
+          if(disposed)return
+          const base=made.base=surroundings(list,made.pad),up=onEarth(...made.pad),south=Y.clone().negate().projectOnPlane(up).normalize()
+          base.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new V().crossVectors(up,south),up,south))
+          base.scale.setScalar(METRE)
+          base.position.copy(up).multiplyScalar(EARTH_R)
+          base.visible=false
+          earth.add(base)
+          const walls=base.getObjectByName('buildings')
+          if(walls){made.shade=new T.Mesh(walls.geometry,dim);made.shade.matrixAutoUpdate=false;made.shade.visible=false;scene.add(made.shade)}
+          wake()
+        })
       }).catch(e=>console.warn(e))
     }
     if(start?.group)start.group.visible=false
+    for(const o of [start?.base,start?.shade])if(o)o.visible=false
     start=starts.get(id)
   }
   /** The launch site that is looked at from near. Everything on the Earth that does not belong to it is hidden then. */
@@ -241,6 +257,17 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       if(best)useStart(best)
     }
     if(start?.group)start.group.visible=e<.6
+    // Roads and buildings only from near, where they are more than dots
+    if(start?.group)start.group.children[1].material.userData.uniforms.hole.value.z=0
+    if(start?.base){
+      const {base,shade}=start
+      base.visible=show.craft&&e<.02
+      for(const o of base.children)o.visible=o.name!=='floor'||e<.007
+      if(shade){
+        shade.visible=base.visible&&e<.007
+        if(shade.visible){earth.updateMatrix();base.updateMatrix();const up=onEarth(...start.pad,turnNow());throwShadow(shade,flatten2.multiplyMatrices(earth.matrix,base.matrix),up.clone().multiplyScalar(EARTH_R).add(EARTH),up,.25*METRE)}
+      }
+    }
   }
   const place=(p,x,y)=>{const r=Math.hypot(x,y),c=r/MOON/1000/p.radius;return r?p.middle.clone().multiplyScalar(Math.cos(c)).addScaledVector(p.east,x/r*Math.sin(c)).addScaledVector(p.north,y/r*Math.sin(c)):p.middle.clone()}
   const spread=(p,at)=>across(p,onMoon(...at))
@@ -368,7 +395,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   }
   function build(m){
     clearFlight()
-    const root=new T.Group(),r=rocket(m.rocket),c=spacecraft(m.craft),fire=makeFlame(),chutes=parachutes(m.g==='mercury'||m.g==='sample'||m.craft==='vostok'?1:3),drive=rover(m.craft)||null,person=rover('walk'),slab=launchPad(m.rocket)
+    const root=new T.Group(),r=rocket(m.rocket),c=spacecraft(m.craft),fire=makeFlame(),chutes=parachutes(m.g==='mercury'||m.g==='sample'||m.craft==='vostok'?1:3),drive=rover(m.craft)||null,person=rover('walk'),slab=launchPad(m.rocket,m.pad),steam=smoke()
     const lander=['apollo','apollorover'].includes(m.craft)
     // The command module sits on the lunar module's roof, nose to nose.
     if(lander)for(const o of [c.parts.command,c.parts.cabin]){o.rotation.x=Math.PI;o.position.y=1.92}
@@ -381,9 +408,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     const boom=new T.Mesh(new T.SphereGeometry(1,24,16),new T.MeshBasicMaterial({color:'#ffd9a0',transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending}))
     c.group.add(fire,heat,chutes)
     for(const o of [heat,dust,boom])o.renderOrder=5
-    for(const o of [r.group,c.group,ship,rest,drive,person,slab,dust,boom])if(o){root.add(o);o.visible=false}
+    for(const o of [r.group,c.group,ship,rest,drive,person,slab,dust,boom,steam])if(o){root.add(o);o.visible=false}
     scene.add(root)
-    actors={m,root,rocket:r,craft:c,ship,rest,rover:drive,person,pad:slab,fire,chutes,heat,dust,boom,free:[fire,heat,dust,boom,r.flame]}
+    actors={m,root,rocket:r,craft:c,ship,rest,rover:drive,person,pad:slab,steam,fire,chutes,heat,dust,boom,free:[fire,heat,dust,boom,r.flame,steam]}
   }
   const aim=new T.Quaternion()
   /** Sets a model at a point, as large as the given share of the view and at least in its real size, its nose along a direction. */
@@ -433,7 +460,15 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       flame.visible=!coast
       flame.position.y=stages[burning].geometry.boundingBox.min.y+1
       flame.scale.set(1,flick,1)
-      if(launch&&padSpot&&u<.7)padAt(a.pad,padSpot,a.rocket.height)
+      if(launch&&padSpot&&u<.7){
+        padAt(a.pad,padSpot,a.rocket.height)
+        release(a.pad,smoothstep(u,0,.05))
+        const age=u*(n.phase.to-n.phase.from)*.32
+        if(fine&&age<1.65){
+          a.steam.quaternion.copy(a.pad.quaternion);a.steam.scale.setScalar(METRE);a.steam.position.copy(onEarth(...padSpot,turnNow())).multiplyScalar(EARTH_R).add(EARTH)
+          a.steam.material.uniforms.age.value=age;a.steam.material.uniforms.tall.value=a.rocket.height;a.steam.visible=true
+        }
+      }
       return s
     }
     // Near the ground of the Moon
@@ -469,12 +504,12 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
   }
 
   /* What stands still: the craft at their landing places, and the rocket at its launch site. */
-  const erected=new Map(),dark=new T.MeshBasicMaterial({color:'#191817',side:T.DoubleSide}),flatten=new T.Matrix4()
+  const erected=new Map(),dark=new T.MeshBasicMaterial({color:'#191817',side:T.DoubleSide}),dim=new T.MeshBasicMaterial({color:'#3a3a36',side:T.DoubleSide}),flatten=new T.Matrix4(),flatten2=new T.Matrix4()
   /** A model with its shadow and a ring in the colour of its kind. */
   function erect(key,make){
     if(!erected.has(key)){
       const model=make(),shadow=model.clone(),root=new T.Group()
-      shadow.traverse(o=>{if(o.isMesh)o.material=dark;if(o.name==='floor')o.visible=false})
+      shadow.traverse(o=>{if(o.isMesh)o.material=dark;if(['floor','pit'].includes(o.name))o.visible=false})
       shadow.matrixAutoUpdate=false
       root.add(model,shadow)
       root.visible=false
@@ -484,12 +519,15 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     return erected.get(key)
   }
   /** Throws the shadow of a model on the plane through p with the given upward direction. */
-  function cast(e,p,up,above,steep=.25){
+  function cast(e,p,up,above,steep){
+    e.model.updateMatrix()
+    throwShadow(e.shadow,e.model.matrix,p,up,above,steep)
+  }
+  function throwShadow(shadow,matrix,p,up,above,steep=.25){
     const L=ray.copy(sun.position).sub(sun.target.position).normalize(),k=1/Math.max(steep,L.dot(up)),c=p.dot(up)+above,[x,y,z]=[up.x*k,up.y*k,up.z*k]
     flatten.set(1-L.x*x,-L.x*y,-L.x*z,L.x*k*c, -L.y*x,1-L.y*y,-L.y*z,L.y*k*c, -L.z*x,-L.z*y,1-L.z*z,L.z*k*c, 0,0,0,1)
-    e.model.updateMatrix()
-    e.shadow.matrix.multiplyMatrices(flatten,e.model.matrix)
-    e.shadow.matrixWorldNeedsUpdate=true
+    shadow.matrix.multiplyMatrices(flatten,matrix)
+    shadow.matrixWorldNeedsUpdate=true
   }
   const stationOf=name=>/ALSEP/.test(name)?['station',.013,1]:/reflector/.test(name)?['mirror',.03,1]:/Seismometer/.test(name)?['seismometer',.02,1]:/Surveyor 3/.test(name)?['surveyor3',.045,metresOf('surveyor')]:null
   let onGlobe=[],stood=null,seats=new Map(),unsettled=false
@@ -501,7 +539,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     if(state.mode==='earth'){
       const rest=start?.group?.visible&&camera.D<.12&&(state.mission?.pad===start.id?state.mission:shown.find(m=>m.pad===start.id)||data.missions.find(m=>m.pad===start.id))
       if(!rest)return
-      const r=erect('rocket '+rest.rocket,()=>{const {group,flame,height}=rocket(rest.rocket);flame.visible=false;group.position.y=.5;const all=new T.Group().add(group);all.userData.height=height;return all}),slab=erect('pad '+rest.rocket,()=>launchPad(rest.rocket))
+      const r=erect('rocket '+rest.rocket,()=>{const {group,flame,height}=rocket(rest.rocket);flame.visible=false;group.position.y=.5;const all=new T.Group().add(group);all.userData.height=height;return all}),slab=erect('pad '+rest.rocket+start.id,()=>launchPad(rest.rocket,start.id))
       const height=r.model.userData.height,up=onEarth(...start.pad,turnNow())
       padAt(slab.model,start.pad,height)
       padAt(r.model,start.pad,height)
@@ -588,6 +626,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     o.scale.setScalar(height*METRE)
     o.position.copy(up).multiplyScalar(EARTH_R+deep*height*METRE).add(EARTH)
     o.visible=true
+    // The satellite picture opens where the pit for the flames is.
+    const pit=o.userData.hole
+    if(pit&&start?.group)start.group.children[1].material.userData.uniforms.hole.value.set(...pit.at.map(v=>v/4000),pit.half/4000)
     return deep
   }
 
@@ -600,7 +641,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     list.forEach(([m,points],i)=>{
       const curve=new T.CatmullRomCurve3(points),l=line(points,colours[m.g],m===state.mission?3.2:1.5,false,!state.mission||m===state.mission?.75:.22)
       scene.add(l)
-      const model=spacecraft(m.craft)
+      const model=spacecraft(m.craft,false)
       if(model.parts.command&&model.parts.descent){for(const o of [model.parts.command,model.parts.cabin])if(o){o.rotation.x=Math.PI;o.position.y=1.92}}
       scene.add(model.group)
       // Too many craft at once would hide each other. The rest of the lines stay without one.
@@ -787,6 +828,16 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     }
     const e=camera.position.distanceTo(EARTH)-EARTH_R
     if(fine&&(playing||state.mode==='earth'||state.mode==='journey'))detailedEarth()
+    {
+      // A map in the overview; on flights and near the ground the Earth as a camera would see it.
+      const seen=playing||state.mode==='journey'?1:1-smoothstep(e,.05,.4),high=Math.max(1e-7,e/EARTH_R)
+      earth.updateMatrix()
+      sight.eyeAt.value.copy(camera.position).applyMatrix4(flatten.copy(earth.matrix).invert()).divideScalar(EARTH_R)
+      sight.sunAt.value.copy(sun.position).sub(sun.target.position).normalize().applyAxisAngle(Y,-turnNow()*rad)
+      sight.eyeHigh.value=high;sight.natural.value=seen;sight.airy.value=lerp(.24,lerp(.5,.13,smoothstep(high,.0002,.006)),seen)
+      // Down here the sky is clear, so that nothing hides the launch site.
+      sight.cloudy.value=playing||state.mode==='journey'?smoothstep(high,.012,.05):0
+    }
     nearStart()
     moonSquares?.(camera,H*ratio,camera.position.length()<4)
     earthSquares?.(camera,H*ratio,e<EARTH_R*3)
@@ -801,8 +852,9 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
       if(l.userData.close)l.visible&&=camera.D>.05
     })
     // Depth is kept as the logarithm of 1 + distance, too coarse for metres. So near the ground all is drawn enlarged.
-    const large=fine&&camera.D<.02?1/camera.D:1,eye=camera.position.clone(),{near,far}=camera
+    const large=fine&&camera.D<.02?1/camera.D:1,steam=actors?.steam,eye=camera.position.clone(),{near,far}=camera
     if(large>1){scene.scale.setScalar(large);camera.position.multiplyScalar(large);camera.near*=large;camera.far*=large;camera.updateProjectionMatrix()}
+    if(steam?.visible){steam.material.uniforms.unit.value=METRE*large;steam.material.uniforms.high.value=H*ratio/2/Math.tan(19*rad)}
     renderer.render(scene,camera)
     if(large>1){scene.scale.setScalar(1);camera.position.copy(eye);Object.assign(camera,{near,far});camera.updateProjectionMatrix();camera.updateMatrixWorld();scene.updateMatrixWorld()}
     labels()
