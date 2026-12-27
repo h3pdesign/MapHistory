@@ -59,7 +59,7 @@ sagres | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
 gorchfock1958 | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
 friedrich-wilhelm-zu-pferde | Two-decked ship, 50 guns | Zweidecker, 50 Kanonen
 la-reale | Royal galley | Königliche Galeere
-valmy-1847 | Three-decked ship of the line, 116 guns | Dreidecker-Linienschiff, 116 Kanonen | 1849 | valmy | 24x30livre lower; 8x22cm lower; 26x30livre middle; 8x22cm middle; 34x16cm upper; 16x30livre ends
+valmy | Three-decked ship of the line, 116 guns | Dreidecker-Linienschiff, 116 Kanonen | 1849 | valmy | 24x30livre lower; 8x22cm lower; 26x30livre middle; 8x22cm middle; 34x16cm upper; 16x30livre ends
 pinta | Caravel | Karavelle
 botafogo | Great galleon | Große Galeone
 jesuslubeck | Carrack, a great ship | Karacke, ein großes Schiff
