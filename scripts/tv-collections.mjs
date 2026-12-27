@@ -50,6 +50,8 @@ import {habit} from '../src/habits.js'
 import {travellers} from '../src/travellers.js'
 
 const run=promisify(execFile)
+// SIPS names a stand-in where there is no Mac, for a run that only checks whether everything can be packed.
+const sips=process.env.SIPS||'/usr/bin/sips'
 const out=process.argv[2]
 if(!out)throw Error('Missing TV resources directory')
 await mkdir(out,{recursive:true})
@@ -373,7 +375,7 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
   const figure=spec=>habit(spec).replace('fill="#0002"','fill="#000" fill-opacity=".13"'),paint=async(svg,name,wide,high,size)=>{
     const file=out+'/orders/'+name+'.svg'
     await writeFile(file,svg.replace('<svg ',`<svg xmlns="http://www.w3.org/2000/svg" width="${wide}" height="${high}" `))
-    await run('/usr/bin/sips',['-s','format','png','-Z',String(size),file,'--out',out+'/orders/'+name+'.png'])
+    await run(sips,['-s','format','png','-Z',String(size),file,'--out',out+'/orders/'+name+'.png'])
     await rm(file)
   }
   const work=ways.map((way,k)=>[way,k]).filter(([way])=>way[7])
@@ -475,7 +477,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
   // Apple TV reads no SVG.
   const drawn=async(folder,file)=>{
     const to=folder+'/'+file.replace(/\.svg$/,'.png')
-    if(file.endsWith('.svg'))await run('/usr/bin/sips',['-s','format','png','-Z','1600','public/'+(folder==='plates'?'inventions/plates':folder)+'/'+file,'--out',out+'/'+to])
+    if(file.endsWith('.svg'))await run(sips,['-s','format','png','-Z','1600','public/'+(folder==='plates'?'inventions/plates':folder)+'/'+file,'--out',out+'/'+to])
     else await copy((folder==='plates'?'inventions/plates':folder)+'/'+file,to)
     return to
   }
