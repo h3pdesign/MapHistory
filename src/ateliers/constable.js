@@ -6,6 +6,13 @@ export const constable=story('constable',{
   work:'constable-the-hay-wain',outline,line:'#33271c',
   artist:['John Constable','John Constable'],title:['The Hay Wain','Der Heuwagen'],
   parts:['ground','sky','trees','meadow','house','water','shore','cart','dog'],primed:['#b8835c','#9c6a46'],under:[[38,32,22],[84,74,48],[142,128,92],[206,196,166]],
+  details:{
+    0:['Oil on canvas, 1.30 by 1.85 metres. It hangs in the National Gallery in London.','Öl auf Leinwand, 1,30 mal 1,85 Meter. Das Bild hängt in der National Gallery in London.'],
+    1:['He called these canvases his six-footers. A size like that was meant for history and myth. He used it for a wagon in a stream.','Er nannte diese Bilder seine Sechsfüßer. Ein solches Format war für Geschichte und Sage gedacht. Er nahm es für einen Karren im Bach.'],
+    3:['The scene looks from the forecourt of Flatford Mill over the mill stream. The house and the mill belong to the National Trust, and visitors can stand on the very spot.','Man blickt vom Vorplatz der Mühle in Flatford über den Mühlbach. Haus und Mühle gehören dem National Trust, und man kann an derselben Stelle stehen.'],
+    5:['The wagon has low sides, better for timber than for hay. John Dunthorne drew it for him in the cold of February 1821. A barrel in the water was painted out, but still shows through.','Der Wagen hat niedrige Seiten, eher für Holz als für Heu. John Dunthorne zeichnete ihn im kalten Februar 1821 für ihn. Ein Fass im Wasser wurde übermalt, schimmert aber noch durch.'],
+    6:['The dealer John Arrowsmith first offered 70 pounds, and Constable refused. In 1824 he sold it to him with two other pictures for 250. He never went to fetch his medal.','Der Händler John Arrowsmith bot zuerst 70 Pfund, und Constable lehnte ab. 1824 verkaufte er es ihm mit zwei anderen Bildern für 250. Seine Medaille holte er nie ab.']
+  },
   chapters:[
     ['1776','room','ground',[flatford,london],
       ['The miller’s son','Der Sohn des Müllers'],

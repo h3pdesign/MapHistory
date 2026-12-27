@@ -16,11 +16,13 @@
 .pigments{display:flex;flex-wrap:wrap;gap:6px 14px}
 .pigments b{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500;color:#ddd3c4}
 .pigments i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff52}
-.tale{display:grid;grid-template-rows:minmax(calc(54% - 16px),auto) minmax(0,1fr);min-height:0;gap:16px;padding:0 20px 0 26px}
+.tale{display:grid;grid-template-rows:minmax(calc(54% - 16px),auto) minmax(110px,1fr);min-height:0;gap:16px;padding:0 20px 0 26px}
 .taleText{overflow:auto;align-self:center;max-height:100%}
 .taleText .kicker{margin:0 0 7px;font-size:13px;font-weight:600;color:#e2b566;font-variant-numeric:tabular-nums}
 .atelier .taleText h2{display:block;height:auto;margin:0 0 12px;font:normal 29px/1.15 var(--serif);letter-spacing:-.5px;color:#fff;text-wrap:balance}
 .taleText p{margin:0;font-size:15.5px;line-height:1.62;color:#e6dfd4;text-wrap:pretty}
+.atelier .taleText .detail{margin-top:14px;padding-left:13px;border-left:2px solid #e2b56680;font-size:14px;line-height:1.55;color:#cfc5b7}
+.detail b{display:block;font-size:12px;font-weight:600;color:#e2b566}
 .taleMap{position:relative;min-height:0;border-radius:12px;overflow:hidden;background:#a8becb}
 .taleMap small{position:absolute;inset:auto 0 0;padding:5px 10px;font-size:11.5px;line-height:1.35;color:#2a2320;background:#fffaf0d9}
 .taleMap small:empty{display:none}
@@ -40,17 +42,18 @@
   .easel{margin:0;border-radius:0}
   .easel p{padding:34px 16px 10px;font-size:13px}
   .pigments b{font-size:12px}
-  .tale{grid-template-rows:auto minmax(110px,1fr);gap:12px;padding:14px 16px 0}
+  .tale{grid-template-rows:auto minmax(96px,1fr);gap:12px;padding:14px 16px 0}
   .atelier .taleText h2{font-size:23px;margin-bottom:7px}
   .taleText p{font-size:14.5px;line-height:1.5}
   .taleText .kicker{margin-bottom:3px}
+  .atelier .taleText .detail{margin-top:9px;font-size:13px;line-height:1.45}
   .taleBar{padding-inline:12px}
   .chapters{gap:3px;margin-left:4px}
 }
 @media(max-height:560px){
   .atelier{grid-template-rows:auto minmax(0,1fr) auto}
   .atelier header{padding-block:4px}
-  .tale{gap:10px}
+  .tale{grid-template-rows:auto minmax(110px,1fr);gap:10px}
   .atelier .taleText h2{font-size:21px;margin-bottom:5px}
   .taleText p{font-size:13.5px;line-height:1.45}
   .taleBar{padding-block:4px}

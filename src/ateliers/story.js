@@ -1,5 +1,6 @@
 // What the painters' stories share: pigments, the usual layers and the studios. Each story stands in its own file and names
 // its chapters in order: year, view, layer, places, title, text, what happens at the easel, pigments, and more fields.
+// `details` adds knowledge for those who want more, by the number of the chapter: first the picture itself, its size and place.
 import rooms from './rooms.json' with {type:'json'}
 
 const pigments={
@@ -19,9 +20,9 @@ export function work(r,...parts){
   })
   return layers.map(([name,look,radius,share])=>[name,look,radius,share/parts.length])
 }
-export const story=(id,{chapters,layers,...data})=>({
+export const story=(id,{chapters,layers,details={},...data})=>({
   folder:'art/atelier/'+id+'/',grey:20,scene:rooms[id],...data,
-  steps:chapters.map(([year,view,paint,spots,title,text,easel,colours=[],more])=>({year:year.startsWith('c. ')?[year,'um '+year.slice(3)]:year,view,map:'fit',near:42,paint,spots,title,text,easel,colours:colours.map(c=>pigments[c]||c),...more})),
+  steps:chapters.map(([year,view,paint,spots,title,text,easel,colours=[],more],i)=>({year:year.startsWith('c. ')?[year,'um '+year.slice(3)]:year,view,map:'fit',near:42,paint,spots,title,text,easel,colours:colours.map(c=>pigments[c]||c),...details[i]&&{detail:details[i]},...more})),
   layers:{ground:[],rest:[],drawing:[['lines','lines',.004,1]],under:[['all','under',.04,1]],last:[['all','final',.022,1]],...layers}
 })
 /** The note under the last map of paintings whose order of work nobody has recorded. */

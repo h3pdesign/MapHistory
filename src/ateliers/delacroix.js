@@ -6,6 +6,13 @@ export const delacroix=story('delacroix',{
   work:'delacroix-liberty-leading-the-people',outline,line:'#3e3024',
   artist:['Eugène Delacroix','Eugène Delacroix'],title:['Liberty Leading the People','Die Freiheit führt das Volk'],
   parts:['ground','smoke','city','rubble','fallen','crowd','hat','boy','kneeling','liberty','flag'],primed:['#d6c5a0','#bda980'],under:[[34,30,26],[80,70,56],[140,124,98],[208,192,158]],
+  details:{
+    0:['Oil on canvas, 2.60 by 3.25 metres. It hangs in the Louvre in Paris, in the Salle Mollien.','Öl auf Leinwand, 2,60 mal 3,25 Meter. Das Bild hängt im Louvre in Paris, im Mollien-Saal.'],
+    2:['After the cleaning one sees each house on the right for itself. Shots flash from the windows, small strokes of pink.','Seit der Reinigung erkennt man rechts jedes Haus für sich. Aus den Fenstern blitzen Schüsse, kleine rosa Striche.'],
+    3:['At the lower left an old leather shoe came to light in 2024. Under the yellow varnish it had looked like one more paving stone.','Unten links kam 2024 ein alter Lederschuh zum Vorschein. Unter dem gelben Firnis hatte er wie ein weiterer Pflasterstein ausgesehen.'],
+    5:['Her dress is painted grey first, with yellow above that grows thinner towards the feet. In 1949 a restorer had made it yellow all over.','Ihr Kleid ist erst grau gemalt, darüber liegt Gelb, das nach unten dünner wird. 1949 hatte ein Restaurator daraus ein gleichmäßiges Gelb gemacht.'],
+    7:['From 1978 to 1995 Liberty was on the French 100 franc note, together with the painter. In 1999 the canvas flew to Tokyo in a special plane.','Von 1978 bis 1995 war die Freiheit mit dem Maler auf dem französischen 100-Franc-Schein zu sehen. 1999 flog das Bild in einer Sondermaschine nach Tokio.']
+  },
   chapters:[
     ['1830','room','ground',[paris],
       ['Three days in July','Drei Tage im Juli'],
