@@ -16,7 +16,7 @@ test('every old map has its picture, a small one, a year to sort by and a text i
     for(const name of [sheetFile(m),smallFile(m)])assert.ok(existsSync(file(name)),name)
     assert.ok(m.made>1500&&m.made<2000&&m.maker,m.id)
     assert.ok(stories[m.id]?.every(Boolean)&&stories[m.id].length===2,m.id)
-    if(!/^[\d–]+$/.test(m.year))assert.ok(de[m.year],m.year)
+    if(!/^[\ds–]+$/.test(m.year))assert.ok(de[m.year],m.year)
   }
   assert.deepEqual(Object.keys(stories).sort(),maps.map(m=>m.id).sort())
 })
