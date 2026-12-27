@@ -9,8 +9,8 @@
 .ordersOverview .hall{scroll-margin-top:50px}
 .ordersOverview .hallFloor{--row:372px}
 .orderFigure svg{display:block;height:226px;width:auto}
-#atlas .ordersOverview .orderFigure svg{height:226px;width:auto;stroke-width:1}
-.ordersOverview .hallFloor .exhibitLabel{min-width:150px;max-width:176px;min-height:92px}
+#atlas .ordersOverview .orderFigure svg{height:calc(226px*var(--show));width:auto;stroke-width:1}
+.ordersOverview .hallFloor .exhibitLabel{min-width:calc(150px*var(--stand));max-width:calc(176px*var(--stand));min-height:92px}
 #atlas .ordersOverview .hallFloor .exhibit{padding-inline:8px}
 .ordersOverview .hallFloor .exhibitLabel{border-top:3px solid #0000}
 .planFrame{padding:7px;background:linear-gradient(135deg,#6b4c33,#3e2a1b);box-shadow:0 9px 15px -4px #000a,inset 0 0 0 1px #fff2}
@@ -23,13 +23,14 @@
 #atlas .hallChips .orderChip:hover{background:#fff;color:#22201c}
 .hallChips .orderChip>span:last-child{display:grid}
 .hallChips .orderChip small{font-size:11px;font-weight:450;color:#5a544a}
+.halls .planFrame img{width:calc(216px*var(--show));max-width:100%}
 /* On a wide wall the plans hang beside the text, so that the figures below come into view. */
 @media(min-width:1000px){
   .ordersOverview.halls .hall{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;padding-top:30px}
   .halls .hallHead{padding:0 26px 8px 40px}
   .halls .hallChips{grid-row:2;align-content:start;padding:8px 26px 14px 40px}
   .halls .hallWall{grid-column:2;grid-row:1/3;flex-wrap:nowrap;gap:24px;padding:6px 40px 20px 0}
-  .halls .hallWall .planFrame img{width:168px}
+  .ordersOverview.halls .hallWall .planFrame img{width:calc(168px*min(var(--show),1.2))}
   .halls .hallWall .exhibitLabel{max-width:182px}
   .halls .hallFloor{grid-column:1/-1;grid-row:3}
   .halls .hall:after{grid-column:1/-1}
@@ -114,10 +115,11 @@
   #atlas .overviewTabs{overflow-x:auto;scrollbar-width:none}
   #atlas .overviewTabs button{flex:none;padding:0 10px}
   .ordersOverview .hallFloor{--row:300px}
-  #atlas .ordersOverview .orderFigure svg{height:172px}
-  .ordersOverview .hallFloor .exhibitLabel{min-width:132px;max-width:150px}
+  #atlas .ordersOverview .orderFigure svg{height:calc(172px*var(--show))}
+  .ordersOverview .hallFloor .exhibitLabel{min-width:calc(132px*var(--stand));max-width:calc(150px*var(--stand))}
   .planFrame{padding:5px}
   .planFrame img{width:138px}
+  .halls .planFrame img{width:calc(138px*var(--show))}
   .hallChips{padding:8px 18px 4px}
   .planHall{margin-inline:-14px}
   .modelStage{grid-template-columns:minmax(0,1fr);gap:14px}
