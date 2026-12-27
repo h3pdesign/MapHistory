@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {joined} from './navalPlaneParts.js'
 import {planeForms} from './planeForms.js'
 
 // Aircraft of the bombing war as models. src/planeForms.js holds the measures of each in metres. The skin gets its paint from
@@ -227,7 +228,8 @@ export function buildPlane(id,{sharp=1}={}){
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
     add(g,skins[key])
   }
-  return {group,props,muzzles,length:L,span,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
+  const made={group,props,muzzles,length:L,span,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
+  return form.draw?joined(made,trash):made
 }
 
 /** The sheets of paint in one scale, and the place of a point on them. */

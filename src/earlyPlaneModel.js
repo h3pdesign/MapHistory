@@ -1,6 +1,8 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {earlyPlaneForms} from './earlyPlaneForms.js'
+import {buildPlane} from './planeModel.js'
+import {liners} from './planes/index.js'
 
 // Aircraft from the first gliders to the airliners of 1939 as models: cloth and corrugated metal, struts, wires, floats and wheels.
 // src/earlyPlaneForms.js holds the measures of each in metres. x counts from the nose to the tail, y up, z to starboard.
@@ -21,7 +23,8 @@ function sheet(kind){
   return map
 }
 /** Builds the model with its nose towards +x. Gives back {group,props,length,span,belly,box,dispose} for src/planeStage.js. */
-export function buildEarlyPlane(id){
+export function buildEarlyPlane(id,{sharp=1}={}){
+  if(Object.hasOwn(liners,id))return buildPlane(liners[id],{sharp})
   const form=earlyPlaneForms[id],{L,span}=form,middle=form.middle??L*.44,group=new T.Group(),props=[],trash=[],heaps=new Map(),maps={}
   const own=thing=>{trash.push(thing);return thing},at=([x,y,z])=>new T.Vector3(middle-x,y,z)
   const plain=(color,more={})=>own(new T.MeshStandardMaterial({color,roughness:.6,metalness:.05,side:T.DoubleSide,...more}))

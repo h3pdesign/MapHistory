@@ -1,3 +1,5 @@
+import {warPlanes} from './planes/index.js'
+
 // The measures of the aircraft in src/planeModel.js, in metres. x counts from the nose, y from the middle of the body, z outwards.
 // body: rows of [x, half width, half height, height of its middle]. wing, tail: rows of [z, front edge, depth, height].
 // fins: rows of [height, front edge, depth]. engines: kind R radial, I in line, J jet; r half width and height, l length, prop radius.
@@ -10,7 +12,7 @@ const silver={top:['#b9bdbf'],under:'#b4b8ba',metal:true,frame:'#9ba0a3'}
 const flash=['#8f2a23','#e8e6df','#1f2f57']
 const grey={top:['#5c6468','#474f53'],under:'#8d999e',pattern:'splinter',limit:.35,mottle:'#5c6468',fin:'#8d999e',frame:'#4a5256'}
 
-export const planeForms={
+const simple={
   lancaster:{
     L:21.15,span:31.09,square:3,seed:11,thick:.19,round:1.1,paint:raf,low:-2.2,high:3.6,
     body:[[.35,.42,.5,-.1],[1,.72,.85,-.05],[2.2,.88,1.06,0],[6,.92,1.14,0],[10,.92,1.12,0],[13.5,.82,.98,.08],[17,.6,.74,.24],[19.6,.42,.55,.36],[20.3,.36,.48,.38]],
@@ -182,3 +184,5 @@ export const planeForms={
     signs:{kind:'cross',wing:[7.6,.45,.78],body:[11.2,.16,.46],letters:[{text:'1H',x:9.8,y:.08,h:.62,colour:'#1b1d1f'},{text:'GS',x:12.7,y:.26,h:.5,colour:'#1b1d1f'}]}
   }
 }
+/** The aircraft of the bombing war by their id. */
+export const planeForms={...simple,...warPlanes}

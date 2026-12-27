@@ -170,6 +170,48 @@ export function fixed(kit,{x,y,z=0,long=.35,r=.018,cal=.0127,jacket=true}){
     kit.muzzles.push({at:kit.at(x-long,y,s*z),way:[1,0,0],cal,kind:'burst'})
   }
 }
+/** The same tools for parts that lie dz to starboard and dy higher, such as a crew side by side or the engines on a wing. */
+export function beside(kit,dz,dy=0){
+  palette(kit)
+  const move=([x,y,z])=>[x,y+dy,z+dz]
+  return {...kit,at:(x,y,z)=>kit.at(x,y+dy,z+dz),rod:(a,b,...rest)=>kit.rod(move(a),move(b),...rest),solid:(points,index)=>kit.solid(points.map(move),index),
+    skin:(points,index,...rest)=>kit.skin(points.map(move),index,...rest)}
+}
+/**
+ * A glazed gun turret that turns on a ring. y is the height of the ring, r its radius, high the height of the glass above it and deep the glass below it.
+ * face: 0 looks forward, Math.PI aft, Math.PI/2 to starboard; rise lifts the guns. gap: half the distance between the guns, a second pair stands above.
+ */
+export function gunTurret(kit,{x,y,r,high=r,deep=0,face=0,rise=.12,guns=2,gap=r*.4,long=.75,cal=.0077,ribs=10,gunner=true,square=1,seat=-.62,paint}){
+  palette(kit)
+  const {rod}=kit,frame=paint?kit.plain(paint):kit.materials.frame,row=[]
+  if(deep)row.push([r*.93,-deep],[r,-deep*.55]);row.push([r,0])
+  for(let i=1;i<=9;i++){const q=i/9*Math.PI/2;row.push([Math.max(.001,r*Math.cos(q)**(1/square)),high*Math.sin(q)**(1/square)])}
+  kit.add(new T.LatheGeometry(row.map(([a,b])=>new T.Vector2(a,b)),40).translate(...kit.at(x,y,0)),kit.materials.glass)
+  const p=(q,k)=>[x-Math.cos(q)*row[k][0],y+row[k][1],Math.sin(q)*row[k][0]]
+  for(let i=0;i<ribs;i++){const q=face+(i+.5)/ribs*TAU;for(let k=1;k<row.length-1;k++)rod(p(q,k-1),p(q,k),.012,frame,6)}
+  for(const [k,t] of [[deep?2:0,.028],[deep?5:3,.012],[row.length-3,.012]])kit.add(new T.TorusGeometry(row[k][0],t,8,44).rotateX(Math.PI/2).translate(...kit.at(x,y+row[k][1],0)),frame)
+  const f=[-Math.cos(face)*Math.cos(rise),Math.sin(rise),Math.sin(face)*Math.cos(rise)],side=[Math.sin(face),0,Math.cos(face)],g=(k,s,u)=>[x+f[0]*k+side[0]*s,y+high*.28+f[1]*k+u,f[2]*k+side[2]*s]
+  for(let i=0;i<guns;i++){
+    const s=guns===1?0:(i%2?1:-1)*gap,u=guns>2?(i<2?-.07:.07):0
+    rod(g(r*.1,s,u),g(r*.95,s,u),.04,kit.materials.black,10);rod(g(r*.95,s,u),g(r+long,s,u),cal>.01?.024:.017,kit.materials.steel,10)
+    for(let k=0;k<5;k++)rod(g(r*1.02+k*long*.11,s,u),g(r*1.02+k*long*.11+.03,s,u),cal>.01?.034:.026,kit.materials.black,10)
+    rod(g(r*.72,s,u),g(r*1.04,s,u),.055,frame,10)
+    const [ax,ay,az]=g(r+long,s,u);kit.muzzles.push({at:kit.at(ax,ay,az),way:[-f[0],f[1],f[2]],cal,kind:'mg'})
+  }
+  if(gunner&&Math.abs(Math.sin(face))<.5)airman(kit,{x:x+Math.cos(face)*r*.25,y:y+seat,way:Math.cos(face)>0?1:-1,seat:false,vest:false})
+}
+/** Exhaust stubs along an engine in line, on both sides of its cowling. z is half its width there, step the distance between two. */
+export function exhausts(kit,{x,y,z,n=6,step=.2,long=.16,r=.036,drop=.02,out=.07,flat=1.5,fall=0}){
+  const c=palette(kit),pipe=kit.pipe??=kit.plain('#4a3d34',{metalness:.5,roughness:.6})
+  for(const s of [1,-1])for(let i=0;i<n;i++){
+    const from=[x+i*step,y+i*fall,s*(z-.03)],to=[from[0]+long,from[1]-drop,s*(z+out)]
+    for(const [k,m] of [[0,pipe],[.94,kit.materials.dark]]){
+      const a=from.map((v,j)=>lerp(v,to[j],k)),b=to.map((v,j)=>k?v+(to[j]-from[j])*.012:v),g=new T.CylinderGeometry(r*(k?.8:1),r*(k?.8:.9),Math.hypot(...b.map((v,j)=>v-a[j])),12)
+      g.scale(flat,1,1);const way=new T.Vector3(a[0]-b[0],b[1]-a[1],b[2]-a[2]).normalize()
+      g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),way)).translate(...kit.at(...a.map((v,j)=>(v+b[j])/2)));kit.add(g,m)
+    }
+  }
+}
 /** A wheel. axle z rolls along the flight, axle y lies flat in its well. */
 export function wheel(kit,x,y,z,r,wide=.18,axle='z',fork=0){
   const c=palette(kit),turn=g=>axle==='y'?g.rotateX(Math.PI/2):g
@@ -257,17 +299,31 @@ export function lamps(kit,[x,y,z],tail){
 export function wires(kit,...pairs){for(const [a,b] of pairs)kit.rod(a,b,.0045,kit.materials.dark,4)}
 /** Joins all parts that do not turn into one mesh for each paint, so that the graphics card has little to do. */
 export function joined({group,...rest},trash){
-  const sets=new Map()
-  for(const m of [...group.children])if(m.isMesh){const list=sets.get(m.material)||[];list.push(m);sets.set(m.material,list)}
-  for(const [material,list] of sets)if(list.length>1){
-    const g=new T.BufferGeometry(),index=[];let pos=[],nor=[],count=0
-    const all=list.map(m=>m.geometry),total=all.reduce((n,q)=>n+q.attributes.position.count,0);pos=new Float32Array(total*3);nor=new Float32Array(total*3)
-    for(const q of all){pos.set(q.attributes.position.array,count*3);nor.set(q.attributes.normal.array,count*3);const many=q.attributes.position.count;if(q.index)for(const i of q.index.array)index.push(count+i);else for(let i=0;i<many;i++)index.push(count+i);count+=many}
-    g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setIndex(index)
-    const mesh=new T.Mesh(g,material);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow
-    for(const m of list){group.remove(m);m.geometry.dispose()}
-    group.add(mesh);trash.push(g)
+  // Paints without a picture that shine alike share one mesh and carry their colour in its points, so that a model takes few drawing calls.
+  const key=m=>m.map||m.bumpMap||m.transparent||m.flatShading||m.vertexColors?m.uuid:[m.type,m.side,Math.round(m.metalness*5),Math.round(m.roughness*4)].join()
+  function join(parent){
+    const sets=new Map()
+    for(const m of [...parent.children])if(m.isMesh){const k=key(m.material);if(!sets.has(k))sets.set(k,[]);sets.get(k).push(m)}else if(m.isGroup)join(m)
+    for(const list of sets.values())if(list.length>1){
+      const {material}=list[0],mixed=list.some(m=>m.material!==material),all=list.map(m=>m.geometry),sum=of=>all.reduce((n,q)=>n+of(q),0),points=q=>q.attributes.position.count,corners=q=>q.index?.count??points(q)
+      const total=sum(points),pos=new Float32Array(total*3),nor=new Float32Array(total*3),tint=mixed&&new Float32Array(total*3),index=new Uint32Array(sum(corners)),g=new T.BufferGeometry()
+      let count=0,to=0
+      for(const {geometry:q,material:{color}} of list){
+        const many=points(q)
+        pos.set(q.attributes.position.array,count*3);nor.set(q.attributes.normal.array,count*3)
+        if(tint)for(let i=count*3;i<(count+many)*3;i+=3)color.toArray(tint,i)
+        for(let i=0,n=corners(q);i<n;i++)index[to++]=count+(q.index?q.index.array[i]:i)
+        count+=many
+      }
+      g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setIndex(new T.BufferAttribute(index,1))
+      let paint=material
+      if(tint){g.setAttribute('color',new T.BufferAttribute(tint,3));paint=material.clone();paint.color.set('#ffffff');paint.vertexColors=true;trash.push(paint)}
+      const mesh=new T.Mesh(g,paint);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow
+      for(const m of list){parent.remove(m);m.geometry.dispose()}
+      parent.add(mesh);trash.push(g)
+    }
   }
+  join(group)
   return {group,...rest}
 }
 /**
