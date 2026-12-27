@@ -153,8 +153,8 @@ def hand(v,a,d,s,grip=True,up=None):
     c=a+d*.045*s;v.egg(c,np.array([.026,.034,.016])*s,np.array([n,d,o]).T,.012*s)
     for i,q in enumerate((-.6,-.2,.2,.6)):
         base=a+d*.075*s+n*q*.034*s
-        if grip:v.chain([base,base+(d*.022+o*.02)*s,base+(d*.004+o*.036)*s],np.array([.0095,.009,.008])*s,.005*s)
-        else:v.chain([base,base+d*.03*s+o*.004*s,base+(d*.05+o*.012+n*q*.012)*s],np.array([.0092,.0085,.0065])*s,.005*s)
+        if grip:v.chain([base,base+(d*.022+o*.02)*s,base+(d*.004+o*.036)*s],np.array([.0076,.0074,.0066])*s,.0018*s)
+        else:v.chain([base,base+d*.03*s+o*.004*s,base+(d*.05+o*.012+n*q*.012)*s],np.array([.0076,.0072,.0058])*s,.0018*s)
     t=a+(d*.03-n*.026)*s;v.chain([t,t+(d*.028-n*.012+o*.012)*s,t+(d*.046+n*(.01 if grip else -.012)+o*.022)*s],np.array([.012,.0105,.008])*s,.006*s)
 
 def person(v,at,size=2.05,turn=0,lean=0,pitch=0,chest=None,look=None,arms=((-20,0),(-10,0),(20,0),(10,0)),legs=((-8,0),(-5,0),(8,0),(5,0)),
@@ -400,15 +400,15 @@ def solid(v,count):
     # The colour counts just inside the surface.
     i=np.clip(np.round((p-n*v.step*.6-v.low)/v.step).astype(int),0,np.array(v.n)-1);return p,n,f,v.inks[tuple(i.T)]
 def fine(make,step,count,head_count):
-    """make(step,low,high) carves a figure: its heads once more in a third of the step, for eyes and lips. Gives one mesh."""
+    """make(step,low,high) carves a figure: its heads (and what else stands in v.heads, with a count of its own) once more in a third of the step, for eyes and lips. Gives one mesh."""
     v=make(step);whole=solid(v,count);parts=[]
-    for c,s in v.heads:
-        low,high=c-np.array([.8,.62,.8])*s,c+np.array([.8,.85,.85])*s;parts.append(solid(make(step/3,low,high),head_count))
+    for c,s,*n in v.heads:
+        low,high=c-np.array([.8,.62,.8])*s,c+np.array([.8,.85,.85])*s;parts.append(solid(make(step/3,low,high),n[0] if n else head_count))
         # What lies in the box of the head goes from the rest.
-        p,n,f,ink=whole;gone=((p>low+step*.8)&(p<high-step*.8)).all(1);f=f[~gone[f].all(1)];used=np.unique(f);new=np.zeros(len(p),int);new[used]=np.arange(len(used));whole=p[used],n[used],new[f],ink[used]
-    p,n,f,ink=whole
-    for q,m,g,i in parts:f=np.vstack([f,g+len(p)]);p=np.vstack([p,q]);n=np.vstack([n,m]);ink=np.concatenate([ink,i])
-    return p,n,f,ink
+        p,n,f,*ink=whole;gone=((p>low+step*.8)&(p<high-step*.8)).all(1);f=f[~gone[f].all(1)];used=np.unique(f);new=np.zeros(len(p),int);new[used]=np.arange(len(used));whole=p[used],n[used],new[f],*[i[used] for i in ink]
+    p,n,f,*ink=whole
+    for q,m,g,*i in parts:f=np.vstack([f,g+len(p)]);p=np.vstack([p,q]);n=np.vstack([n,m]);ink=[np.concatenate(k) for k in zip(ink,i)]
+    return p,n,f,*ink
 def pack(parts):
     """Meshes in one file for unpack() of src/sculptures/kit.js: numbers of points and triangles and the box of each, then their points (16 bits), triangles, normals (8 bits) and colours. A number of parts below zero says that there are colours."""
     painted=len(parts[0])>3;head,body=[-len(parts) if painted else len(parts)],b''
