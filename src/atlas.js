@@ -368,7 +368,8 @@ export function createAtlas(){
     offerRelief(solid.plan)
     chronicle.offerStages(solid.plan)
     const year=ground.yearOf(solid.plan,chronicle.years())
-    if(year===null)closeRelief()
+    // Outside its years the city would show buildings that did not stand then. The flat plan knows these years.
+    if(year===null||year<solid.span[0]||year>solid.span[1])closeRelief()
     else solid.sync(year)
   }
   const chartChoice=get('chartChoice')
