@@ -1,4 +1,5 @@
 // The room of the museums' pictures: wall, floor, light and plinths, drawn on a canvas around the pieces. Used by scripts/museum-covers.mjs.
+import {books} from './books.js'
 const W=1600,H=1000,ground=812
 const sheet=(w=W,h=H)=>{const canvas=Object.assign(document.createElement('canvas'),{width:w,height:h}),c=canvas.getContext('2d');c.imageSmoothingQuality='high';return [canvas,c]}
 const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),rgba=(hex,a)=>`rgba(${rgb(hex)},${a})`
@@ -81,21 +82,6 @@ function frame(c,image,{x,top,high}){
   c.save();c.shadowColor='#000a';c.shadowBlur=30;c.shadowOffsetX=14;c.shadowOffsetY=22;c.fillStyle='#8a6424';c.fillRect(x-w/2-m,top-m,w+2*m,high+2*m);c.restore()
   for(const [d,a,b] of [[m,'#f0d38a','#7a5419'],[m-7,'#8a6424','#d9b767'],[m-13,'#e7c878','#94702c'],[6,'#5a3d12','#c9a457']]){const g=c.createLinearGradient(x-w/2,top,x+w/2,top+high);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(x-w/2-d,top-d,w+2*d,high+2*d)}
   c.drawImage(image,x-w/2,top,w,high)
-}
-/** Old volumes on the table: upright from left to right, each [width, height, colour], or lying on each other. */
-function books(c,{x,top,volumes,lying}){
-  const gold=(a,b,y,h)=>{c.fillStyle='#e2c177cc';c.fillRect(a,y,b-a,h)},wide=volumes.reduce((n,v)=>n+v[0],0)
-  c.save();c.filter='blur(9px)';c.fillStyle='#0009';c.fillRect(x-(lying?volumes[0][1]:wide)/2-4,top-8,(lying?volumes[0][1]:wide)+18,16);c.restore()
-  let at=lying?top:x-wide/2
-  for(const [thick,long,colour] of volumes){
-    if(lying){
-      const a=x-long/2,y=at-thick;c.fillStyle=down(c,y,at,[0,tone(colour,.22)],[.3,colour],[1,tone(colour,-.5)]);c.fillRect(a,y,long,thick)
-      for(const p of [.08,.2,.8,.92])gold(a+long*p,a+long*p+5,y+2,thick-4);c.fillStyle='#e2c177aa';c.fillRect(a+long*.34,y+thick*.4,long*.32,thick*.2);at-=thick+1
-    }else{
-      const g=c.createLinearGradient(at,0,at+thick,0);g.addColorStop(0,tone(colour,-.45));g.addColorStop(.35,tone(colour,.2));g.addColorStop(1,tone(colour,-.55));c.fillStyle=g;c.fillRect(at,top-long,thick-1,long)
-      for(const p of [.05,.16,.32,.78,.92])gold(at+2,at+thick-3,top-long*(1-p),p===.16||p===.78?4:3);c.fillStyle='#2a0f0a66';c.fillRect(at+4,top-long*.8,thick-9,long*.12);gold(at+thick*.25,at+thick*.72,top-long*.75,4);at+=thick
-    }
-  }
 }
 /** Newton's prism on a stand of brass. */
 const glassAt=({top,high})=>[top-high+92,92]

@@ -4,6 +4,7 @@ import {name as siteName,subtitle} from './name.js'
 import {musicButton} from './musicSwitch.js'
 import {resumeMusic,setScene} from './music.js'
 import './style.css'
+import './looks.js'
 import { archaeology } from './sites.js'
 import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical, Columns2, Play, Images} from 'lucide'
 import { readDEM, dimensions } from './geo.js'
@@ -102,7 +103,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles,compare,rulers,writers,biology,chemistry,battlefields,napoleon
+let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles,compare,rulers,writers,biology,chemistry,battlefields,napoleon,aufklaerung
 const query=link=>new URLSearchParams(link.split('?')[1])
 // Years before Christ have a minus, as in -44--31.
 const yearSpan=/^(-?\d+)-(-?\d+)$/
@@ -156,6 +157,8 @@ const openers={
       return (await import('./historiansMap.js')).showHistorian(query(link).get('home'))
     }
     if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').match(yearSpan)?.slice(1).map(Number)||[],query(link).get('at'))
+    const part=['journey','person'].find(k=>query(link).has(k))
+    if(area&&part)return atlas.openPart(area,part,query(link).get(part))
     if(area){
       atlas.find(words||'')
       pick('historyArea',area)
@@ -271,6 +274,13 @@ const openers={
     }
     await battlefields.start(link)
   },
+  async aufklaerung(link){
+    if(!aufklaerung){
+      aufklaerung=adopt((await import('./enlightenmentMuseum.js')).createEnlightenmentMuseum(()=>go('start')),'header')
+      aufklaerung.addEventListener('piecechange',({detail})=>{if(aufklaerung.open&&section==='aufklaerung')setLink(links.aufklaerung+(detail&&'?'+detail))})
+    }
+    await aufklaerung.start(link)
+  },
   async writers(link){
     if(!writers){
       writers=adopt((await import('./writers.js')).createWriters(()=>go('start')),'header')
@@ -364,11 +374,11 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800],rulers:['R',-100,300],biology:['A',1700,1800],napoleon:['N',1800,1815],chemistry:['A',1700,1800],battlefields:['w',1800,1815],writers:['A',1800,1900]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800],rulers:['R',-100,300],biology:['A',1700,1800],napoleon:['N',1800,1815],chemistry:['A',1700,1800],battlefields:['w',1800,1815],writers:['A',1800,1900],aufklaerung:['A',1750,1800]}
 // What the browser tab and its history say for each section.
 const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
   genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],
-  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Museum of castles','Museum der Burgen'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller']}
+  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Museum of castles','Museum der Burgen'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller'],aufklaerung:['Museum of the Enlightenment','Museum der Aufklärung']}
 const nameTab=()=>{const name=pageTitles[alone]||titles[section];document.title=name?name[language==='de'?1:0]+' · '+siteName:siteName+' · '+subtitle[language==='de'?1:0]}
 resumeMusic()
 function enter(id){
@@ -440,7 +450,7 @@ async function tell(link,fresh){
   await teller.open(story,Number(query(link).get('step'))||1)
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],castles:['castles'],compare:['compare'],rulers:['rulers'],biology:['biology'],napoleon:['napoleon'],chemistry:['chemistry'],battlefields:['battlefields'],writers:['writers'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],castles:['castles'],compare:['compare'],rulers:['rulers'],biology:['biology'],napoleon:['napoleon'],chemistry:['chemistry'],battlefields:['battlefields'],writers:['writers'],aufklaerung:['aufklaerung'],maps:[]}
 // Views where the tab that is open already changes nothing.
 const steady=['start','history','expeditions','maps','research','questions','genealogy']
 // then() completes a view on the way back, which is no new step. back: it brings an earlier state of the view.
@@ -476,7 +486,7 @@ async function go(id,link=links[id],then,back=false){
 function capture(){
   if(!section)return
   const id=section,page=alone,region=d?.id,sheet=region&&{map:map?.id,compare:mapTimes?.place()}
-  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
+  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,page:back?.page,story:teller?.place(),async restore(){

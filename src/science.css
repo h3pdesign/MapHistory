@@ -1,5 +1,5 @@
 /* The science section. --tone is the colour of a field, --solid its ground for white text, both set by science.js. */
-#science{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#science{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #science[open]{display:flex;flex-direction:column}
 #science [hidden]{display:none!important}
 #science>header{flex:none}
@@ -45,7 +45,7 @@
 .sciChart text{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .sciChart .name{fill:var(--text);font-size:13px}
 .sciChart text.off{opacity:.45}
-.sciChart .dot{stroke:light-dark(#f6f8f7,#121918);stroke-width:1}
+.sciChart .dot{stroke:var(--page);stroke-width:1}
 .sciChart .dot.off{opacity:.14}
 .sciTip{position:absolute;z-index:2;width:220px;padding:8px 11px;border-radius:8px;background:var(--surface);box-shadow:var(--floating);font-size:13px;font-weight:570;line-height:1.35;pointer-events:none}
 .sciTip small{display:block;font-weight:500;color:var(--muted)}

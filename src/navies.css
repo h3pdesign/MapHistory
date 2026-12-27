@@ -2,7 +2,7 @@
 #navies{--uk:light-dark(#257de0,#338ced);--de:light-dark(#f47230,#e76624);--fr:light-dark(#00b894,#00a888);--ru:light-dark(#f2a600,#d28e05);--us:light-dark(#ee7fac,#e24d8b);--jp:light-dark(#008a17,#0aac23);--ot:light-dark(#6d5a8f,#a08cc4);--none:light-dark(#9aa5a6,#76827f);
   /* Navies that never stand beside Germany, Japan and the United States share their colours. */
   --es:light-dark(#f47230,#e76624);--nl:light-dark(#008a17,#0aac23);--se:light-dark(#008a17,#0aac23);--dk:light-dark(#ee7fac,#e24d8b);
-  --war:light-dark(#8a6a3a,#d0aa72);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+  --war:light-dark(#8a6a3a,#d0aa72);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #navies.second{--war:light-dark(#4f6472,#9db6c6)}
 #navies.sail .navyScene svg{height:clamp(38px,6vw,76px)}
 #navies.sail .navyShape svg{height:24px}
@@ -103,7 +103,7 @@
 .navyMatrix :is(tbody th,thead th:first-child){text-align:left;padding-left:14px}
 :is(#navies,#armies) .navyMatrix .navyDot{display:grid;place-items:center;width:44px;height:44px;margin:auto;padding:0;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--navy) 34%,var(--surface)) calc(var(--size)/2 - 2px),var(--navy) calc(var(--size)/2 - 1.5px) calc(var(--size)/2 - .5px),transparent calc(var(--size)/2));--size:var(--big);width:max(44px,var(--size));height:max(44px,var(--size));font-size:14px;font-weight:680;color:var(--text)}
 :is(#navies,#armies) .navyDot:hover{text-decoration:underline;text-underline-offset:3px}
-.navySums :is(th,td){font-weight:680;background:light-dark(#f3f6f4,#243230)}
+.navySums :is(th,td){font-weight:680;background:var(--soft)}
 .navyMatrix .short{display:none}
 /* Battles, trade, the dead */
 .navyBattles{margin:0;padding:0;list-style:none}
