@@ -6,6 +6,13 @@ export const ivanov=story('ivanov',{
   work:'ivanov-the-appearance-of-christ-before-the-people',outline,line:'#4a3a28',
   artist:['Alexander Ivanov','Alexander Iwanow'],title:['The Appearance of Christ before the People','Christus erscheint dem Volk'],
   parts:['ground','far','hill','trees','bank','john','apostles','people','right','bathers','christ'],primed:['#d6c8ac','#c2b292'],under:[[46,34,24],[98,78,54],[158,134,98],[218,200,164]],
+  details:{
+    0:['Oil on canvas, 5.40 by 7.50 metres. It hangs in the Tretyakov Gallery in Moscow, in a hall of its own.','Öl auf Leinwand, 5,40 mal 7,50 Meter. Das Bild hängt in der Tretjakow-Galerie in Moskau, in einem eigenen Saal.'],
+    1:['In Rome he was close to the Nazarenes round Friedrich Overbeck, German painters who wanted to be as devout as the old masters. Their aim of a picture that converts people became his own.','In Rom stand er den Nazarenern um Friedrich Overbeck nahe, deutschen Malern, die fromm sein wollten wie die alten Meister. Ihr Ziel, mit einem Bild zu bekehren, wurde auch seines.'],
+    2:['A second, smaller version of 1.72 by 2.47 metres is in the Russian Museum in Saint Petersburg. He tried out the colours on it.','Eine zweite, kleinere Fassung von 1,72 mal 2,47 Metern ist im Russischen Museum in Sankt Petersburg. An ihr probierte er die Farben aus.'],
+    4:['The grey old man at the left edge wears white in the picture, but his reflection in the water is red. Ivanov changed the robe and left the water as it was.','Der Alte am linken Rand trägt im Bild Weiß, doch sein Spiegelbild im Wasser ist rot. Ivanov änderte das Tuch und ließ das Wasser, wie es war.'],
+    7:['In 2006 a single study for the head of the slave was sold in Finland for 1.8 million dollars. So much for one step on the way to the picture.','2006 wurde eine einzelne Studie zum Kopf des Sklaven in Finnland für 1,8 Millionen Dollar verkauft. So viel für einen Schritt auf dem Weg zum Bild.']
+  },
   chapters:[
     ['1806','room','ground',[petersburg,dresden,rome],
       ['Sent abroad to learn','Zum Lernen ins Ausland'],

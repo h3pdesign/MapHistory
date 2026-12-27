@@ -6,6 +6,13 @@ export const holbein=story('holbein',{
   work:'holbein-the-ambassadors',outline,line:'#26221d',
   artist:['Hans Holbein the Younger','Hans Holbein der Jüngere'],title:['The Ambassadors','Die Gesandten'],
   parts:['ground','curtain','floor','shelf','globes','lute','left','right','skull'],primed:['#b9b0a0','#9d9484'],under:[[26,26,24],[70,66,56],[128,114,92],[202,184,152]],
+  details:{
+    0:['Oil on ten boards of oak from the Baltic, 2.07 by 2.095 metres. The youngest ring that was measured grew in 1515. It hangs in the National Gallery in London.','Öl auf zehn Eichenbrettern aus dem Ostseeraum, 2,07 mal 2,095 Meter. Der jüngste gemessene Jahresring wuchs 1515. Das Bild hängt in der National Gallery in London.'],
+    2:['The green curtain was there first. Holbein painted the instruments on top of the finished cloth, and he moved the hat, the flutes and the pegs of the lute.','Zuerst war der grüne Vorhang da. Die Instrumente malte Holbein auf den fertigen Stoff, und Hut, Flöten und Wirbel der Laute versetzte er noch.'],
+    3:['The book of sums is by Peter Apian, printed in 1527, and lies open at division. The hymn book shows two hymns by Luther that do not follow each other in print. Holbein chose them on purpose.','Das Rechenbuch von 1527 ist von Peter Apian und beim Teilen aufgeschlagen. Das Gesangbuch zeigt zwei Lieder Luthers, die im Druck nicht nebeneinander stehen. Holbein hat sie bewusst gewählt.'],
+    4:['On the hat of Dinteville sits a badge with a tiny skull. So death appears twice, once huge and hidden, once small and open.','Am Hut von Dinteville steckt ein Abzeichen mit einem winzigen Totenkopf. So kommt der Tod zweimal vor, einmal groß und versteckt, einmal klein und offen.'],
+    5:['The nose of the skull was damaged. For the repair in the 1990s restorers worked out its shape with the help of a computer.','Die Nase des Schädels war beschädigt. Für die Ausbesserung in den 1990er Jahren bestimmten Restauratoren ihre Form mit Hilfe eines Computers.']
+  },
   chapters:[
     ['1526','room','ground',[augsburg,basel,london],
       ['Art freezes in Basel','In Basel friert die Kunst'],

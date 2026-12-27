@@ -3,7 +3,7 @@
 // funnels [place, length, width, height]. masts [place, height, kind, height of the top]: t tripod with legs aft, f tripod with legs forward, p pole, s pole with short struts, h heavy mast with two tops.
 // houses [from, to, width, bottom, height]. battery [from, to, guns on a side, height, type]. bridge [place, bottom, levels]. boats [from, to, height].
 // Positive is to starboard.
-import {steel2,gunTypes2} from './steelClasses2.js'
+import {steel2,gunTypes2,trim} from './steelClasses2.js'
 const at=(base,own)=>({...base,...own})
 const orion={L:177.1,B:27,deck:[[0,8.6],[.785,6]],ram:1,guns:[[.19,0,9.6,0,'b13'],[.265,0,12.4,0,'b13'],[.585,0,9.6,180,'b13'],[.75,0,9.8,180,'b13'],[.83,0,7,180,'b13']],
   funnels:[[.365,3.6,3.6,25],[.478,7.6,4.4,25]],masts:[[.405,47,'t',30]],houses:[[.31,.525,13,8.6,3],[.325,.38,9,11.6,3.2],[.62,.705,9,8.6,3.4]],bridge:[.335,14.8,2],
@@ -51,9 +51,9 @@ const arethusa={L:132.9,B:11.9,deck:[[0,6.8],[.3,4.2]],guns:[],funnels:[[.36,2.8
   battery:[[.3,.72,4,4.4,'q4']],single:[[.13,7,0,'s6'],[.85,4.4,180,'s6']],boats:[.4,.52,6.4]}
 const caroline=at(arethusa,{L:135.9,B:12.6,single:[[.12,7,0,'s6'],[.78,6.6,180,'s6'],[.86,4.4,180,'s6']],houses:[[.21,.275,5.4,6.8,2.4],[.75,.8,4,4.2,2.4]]})
 const calliope=at(caroline,{B:12.7,funnels:[[.375,4,2.9,18],[.475,4.6,3,18]]})
-const acasta={L:81.5,B:8.2,deck:[[0,5.4],[.27,2.9]],guns:[],funnels:[[.3,2.4,1.9,12],[.395,3.2,2,10.6],[.49,2.4,1.9,10.6]],masts:[[.255,24,'p',0],[.7,14,'p',0]],houses:[[.19,.25,4,5.4,2.2]],bridge:[.225,7.6,1],single:[[.12,5.5,0,'q4'],[.58,3.4,180,'q4'],[.87,3.1,180,'q4']],tubes:[.55,.66],boats:[.33,.42,3.8],small:1}
-const mclass=at(acasta,{L:83.4,B:8.1,single:[[.12,5.5,0,'q4'],[.445,4.4,0,'q4'],[.87,3.1,180,'q4']],tubes:[.57,.67]})
-const leader={L:100.9,B:9.9,deck:[[0,6.2],[.24,3.4]],guns:[],funnels:[[.27,2.4,2,14],[.34,2.8,2.1,12],[.42,2.8,2.1,12],[.5,2.4,2,12]],masts:[[.225,28,'p',0],[.72,18,'p',0]],houses:[[.17,.22,4.6,6.2,2.4]],bridge:[.2,8.6,1],battery:[[.12,.15,1,6.3,'q4'],[.23,.24,1,3.6,'q4']],single:[[.84,3.8,180,'q4'],[.9,3.6,180,'q4']],tubes:[.6,.68],boats:[.36,.46,4.4],small:1}
+const acasta=trim({L:81.5,B:8.2,deck:[[0,5.4],[.27,2.9]],guns:[],funnels:[[.3,2.4,1.9,12],[.395,3.2,2,10.6],[.49,2.4,1.9,10.6]],masts:[[.255,24,'p',0],[.7,14,'p',0]],houses:[[.19,.25,4,5.4,2.2]],bridge:[.225,7.6,1],single:[[.12,5.5,0,'q4'],[.58,3.4,180,'q4'],[.87,3.1,180,'q4']],tubes:[.55,.66],boats:[.33,.42,3.8],small:1},[[0,5.6],[.1,5.1],[.27,4.6]],[[.27,2.4],[.6,2.2],[1,2.3]],[[.135,0,0,'q4'],[.6,3.1,180,'q4'],[.875,0,180,'q4']])
+const mclass=trim(acasta,[[0,5.7],[.1,5.2],[.27,4.7]],[[.27,2.5],[.6,2.3],[1,2.4]],[[.135,0,0,'q4'],[.447,3.7,0,'q4'],[.875,0,180,'q4']],{L:83.4,B:8.1,tubes:[.57,.67]})
+const leader=trim({L:100.9,B:9.9,deck:[[0,6.2],[.24,3.4]],guns:[],funnels:[[.27,2.4,2,14],[.34,2.8,2.1,12],[.42,2.8,2.1,12],[.5,2.4,2,12]],masts:[[.225,28,'p',0],[.72,18,'p',0]],houses:[[.17,.22,4.6,6.2,2.4]],bridge:[.2,8.6,1],tubes:[.6,.68],boats:[.36,.46,4.4],small:1},[[0,6.4],[.1,5.8],[.24,5.3]],[[.24,2.8],[.6,2.6],[1,2.7]],[[.12,0,0,'q4'],[.305,4.1,0,'q4'],[.46,4.1,0,'q4'],[.88,0,180,'q4']])
 const engadine={L:96.3,B:12.5,deck:[[0,6.4],[.16,4.6]],guns:[],funnels:[[.38,3.4,3,17],[.52,3.4,3,17]],masts:[[.2,28,'p',0],[.62,26,'p',0]],houses:[[.24,.6,8.6,4.6,2.6],[.26,.36,7,7.2,2.4],[.66,.93,10.4,4.6,6.6]],bridge:[.27,9.6,1],boats:[.4,.56,7.6]}
 // German ships were lower and broader, with rounded funnels and pole masts.
 const konig={L:175.4,B:29.5,deck:[[0,8.4],[.79,5.8]],german:1,guns:[[.2,0,9.2,0,'g30'],[.28,0,12,0,'g30'],[.535,0,9.4,180,'g30'],[.72,0,11.8,180,'g30'],[.8,0,8.8,180,'g30']],
@@ -78,8 +78,8 @@ const rostock=at(wiesbaden,{L:142.2,B:13.7,funnels:[.33,.415,.5,.585].map(f=>[f,
 const regensburg=at(rostock,{L:142.7,B:13.8,funnels:wiesbaden.funnels,battery:[[.38,.6,2,4.6,'s6']],single:[[.12,7.2,0,'s6'],[.785,7.2,180,'s6'],[.87,4.6,180,'s6']]})
 const stettin={L:115.3,B:13.2,deck:[[0,7],[.25,4.6],[.78,6.6]],german:1,ram:1,guns:[],funnels:[[.37,3,2.6,18],[.46,3,2.6,18],[.55,3,2.6,18]],masts:[[.28,38,'p',20],[.72,36,'p',0]],houses:[[.22,.27,5.4,7,2.6]],bridge:[.245,9.6,1],battery:[[.15,.16,1,7.1,'q4'],[.33,.68,3,4.8,'q4'],[.86,.87,1,6.7,'q4']],boats:[.38,.6,7]}
 const bremen=at(stettin,{L:111.1,B:13.3}),frauenlob=at(stettin,{L:105,B:12.4,funnels:[[.4,3,2.8,17.5],[.51,3,2.8,17.5]]})
-const v25={L:78.5,B:8.3,deck:[[0,4.8],[.25,2.7]],german:1,guns:[],funnels:[[.32,2.4,2,10],[.52,2.4,2.2,9.4]],masts:[[.235,22,'p',0],[.72,17,'p',0]],houses:[[.17,.225,3.6,4.8,2]],bridge:[.2,6.8,1],single:[[.1,4.9,0,'q3'],[.6,3.2,180,'q3'],[.88,2.9,180,'q3']],tubes:[.26,.66,.76],boats:[.42,.46,3.4],small:1}
-const v1=at(v25,{L:71,B:7.6,single:[[.1,4.9,0,'q3'],[.88,2.9,180,'q3']]})
+const v25=trim({L:78.5,B:8.3,deck:[[0,4.8],[.25,2.7]],german:1,guns:[],funnels:[[.32,2.4,2,10],[.52,2.4,2.2,9.4]],masts:[[.235,22,'p',0],[.72,17,'p',0]],houses:[[.17,.225,3.6,4.8,2]],bridge:[.2,6.8,1],single:[[.1,4.9,0,'q3'],[.6,3.2,180,'q3'],[.88,2.9,180,'q3']],tubes:[.26,.66,.76],boats:[.42,.46,3.4],small:1},[[0,4.9],[.1,4.4],[.25,4]],[[.25,2],[.6,1.8],[1,1.9]],[[.105,0,0,'q3'],[.6,0,180,'q3'],[.885,0,180,'q3']])
+const v1=at(v25,{L:71,B:7.6,single:v25.single.filter((_,i)=>i!==1)})
 const g41=at(v25,{L:83,B:8.4})
 export const steel={...steel2,orion,kgv,duke,belle,vincent,colossus,elizabeth,revenge,invincible,indefatigable,lion,mary,tiger,agincourt,erin,canada,minotaur,warrior,edinburgh,hampshire,town,arethusa,caroline,calliope,acasta,mclass,leader,engadine,
   konig,kaiser,helgoland,nassau,deutschland,braunschweig,tann,moltke,seydlitz,derfflinger,wiesbaden,pillau,rostock,regensburg,stettin,bremen,frauenlob,v25,v1,g41}

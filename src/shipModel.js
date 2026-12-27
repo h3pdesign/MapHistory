@@ -37,11 +37,13 @@ export function ownKind(kind,[length,beam,ports]){
   return own
 }
 const place=[.355,-.045,-.325]
+/** The measures of a kind and their scale, for src/warshipModel.js. */
+export function measuresOf(kind){const [name,scale]=modelOf[kind];return {...classes[name],scale}}
 // Distance from the middle of the next port in the shader below, for ports so many metres apart
 const row=gap=>{const metres=gap.toFixed(3).replace(/00$/,'');return `abs(fract(q.x/${metres}-shift)-.5)*${metres}`}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 
-function shape(c){
+export function shape(c){
   const {L,B}=c,f=c.form||plain
   // Upper edge from stern to bow: [up to this place, height]
   const [royal,poop,quarter,fore]=f.at

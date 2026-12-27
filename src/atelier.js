@@ -106,14 +106,14 @@ export function createAtelier(data,close){
   const {canvas:frame,hand,sleeve,size,quad}=data.scene
   let images,painting,studio,k=0,time=0,playing=false,last=0,view=data.steps[0].view,place=null,from,spot=hand&&{x:hand.grip[0]+38,y:hand.grip[1]-62},running=0,near=1,ahead=0
 
-  const words=i=>{const s=data.steps[i];return t(...s.title)+t(...s.text)+t(...s.easel)}
+  const words=i=>{const s=data.steps[i];return t(...s.title)+t(...s.text)+t(...s.easel)+(s.detail?t(...s.detail):'')}
   const length=i=>readingTime(words(i),9000)
   const yearOf=s=>Array.isArray(s.year)?t(...s.year):s.year
   function write(){
     const s=data.steps[k]
     q('header strong').textContent=t(...data.title)
     q('header span').textContent=t(...data.artist)
-    q('.taleText').replaceChildren(make('p','kicker',yearOf(s)),make('h2','',t(...s.title)),make('p','',t(...s.text)))
+    q('.taleText').replaceChildren(make('p','kicker',yearOf(s)),make('h2','',t(...s.title)),make('p','',t(...s.text)),...s.detail?[make('p','detail',make('b','',k?t('Good to know','Gut zu wissen'):t('The painting','Das Bild')),t(...s.detail))]:[])
     q('.easel p').replaceChildren(make('span','',t(...s.easel)),s.colours.length?make('span','pigments',...s.colours.map(([colour,...name])=>{
       const dot=make('i')
       dot.style.background=colour
