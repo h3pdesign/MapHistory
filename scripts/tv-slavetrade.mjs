@@ -44,7 +44,7 @@ export function shapesOf(svg){
 const element=()=>({className:'',parts:[],classList:{add(){}},append(...parts){this.parts.push(...parts)}})
 const words=el=>typeof el==='object'?el.parts.map(words).join(''):String(el)
 /** Runs once in English and once in German, with the language of the website set. */
-function inBoth(run){
+export function inBoth(run){
   const was=globalThis.document,before=language
   globalThis.document={documentElement:{},createElement:element}
   try{return ['en','de'].map(l=>{setLanguage(l);return run()})}
