@@ -2,6 +2,8 @@ import {createElement,ArrowRight,RotateCcw,X} from 'lucide'
 import {links} from '../links.js'
 import {credit,layers,parts} from './anatomy.js'
 import {button,make,of,plain,t} from './parts.js'
+import {stand} from './stand.js'
+import {touches} from './touchList.js'
 
 // The human body: the measured model with its layers, a list of its parts, and the discoveries that opened it.
 const found=[['-500 Alcmaeon finds thought in the brain','Alcmaeon finds thought in the brain','Alkmaion findet das Denken im Gehirn'],['-260 Erasistratus finds the valves of the heart','Erasistratus finds the valves of the heart','Erasistratos findet die Herzklappen'],
@@ -57,6 +59,8 @@ export function bodyWing({chosen='',shown=first,choose,rests}){
   }
   const turn=button('icon',()=>stage?.view(24),createElement(RotateCcw));turn.title=t('Whole body','Ganzer Körper');turn.setAttribute('aria-label',turn.title)
   const el=make('section','bioBody',make('div','bioShow',host,make('div','bioCorner',turn),keys),make('div','bioSide',card,list))
+  const stands=touches.map(own=>stand(own,{load:()=>import('./touch.js'),rests,see(id){pick(id,true);el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}))
+  const touch=make('section','bioTouch',make('h2','',t('Please touch','Bitte anfassen')),make('p','',t('Eight parts of the body at work. Take the golden knob, or watch.','Acht Teile des Körpers bei der Arbeit. Fassen Sie den goldenen Knopf an, oder sehen Sie zu.')),make('div','bioStands',stands.map(own=>own.el)))
   const more=make('section','bioFound',make('h2','',t('How people learned this','Wie man das herausfand')),make('div','',found.map(([key,...name])=>Object.assign(make('a','',make('small','',year(key)),make('strong','',of(name)),createElement(ArrowRight)),{href:links.science+'?entry='+encodeURIComponent(key)}))),
     make('p','bioSource',t('Model: ','Modell: '),Object.assign(make('a','',credit.name),{href:credit.source,target:'_blank',rel:'noopener'}),', ',Object.assign(make('a','',credit.licence),{href:credit.licence.startsWith('CC')?credit.href:credit.source,target:'_blank',rel:'noopener'}),t('. The shapes were measured from scans of an adult man, then simplified and coloured here. Every body differs a little. This is no medical advice.','. Die Formen wurden aus Aufnahmen eines erwachsenen Mannes gemessen und hier vereinfacht und gefärbt. Jeder Körper ist ein wenig anders. Kein medizinischer Rat.')))
   paint()
@@ -75,7 +79,7 @@ export function bodyWing({chosen='',shown=first,choose,rests}){
       if(!ended)wait.textContent=t('The model could not be opened. Please try again later.','Das Modell ließ sich nicht öffnen. Bitte versuchen Sie es später noch einmal.')
     }
   },30)
-  return {els:[el,more],pick,
+  return {els:[el,touch,more],pick,
     /** Shows only the parts whose names or texts have all words. */
     filter(words){
       let n=0
@@ -87,5 +91,5 @@ export function bodyWing({chosen='',shown=first,choose,rests}){
       return n
     },
     state:()=>({chosen:part,shown:[...on]}),
-    dispose(){ended=true;stage?.dispose()}}
+    dispose(){ended=true;stage?.dispose();stands.forEach(own=>own.dispose())}}
 }

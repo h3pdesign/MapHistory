@@ -66,7 +66,8 @@ export async function buildModel({draw,build,motion,look,finish,use}){
   const k=landKit()
   if(build)return {...build(),felt,look,use,pose(){},state:{}}
   // Everything that moves follows the seconds run.
-  k.cycle({state:t=>t})
+  // rolls: the parts stay apart in the Apple TV app too.
+  k.cycle({state:t=>t,rolls:true})
   // What a use of the model has changed, see use.js
   const state={}
   draw(k,state)
