@@ -67,12 +67,14 @@ export function breaks(kit,hull,colour){
 }
 /** Ports with frame, lid and gun where the drawing paints a row of them. */
 export const ports=named('gunport',(...a)=>drawPorts(...a))
-function drawPorts(kit,hull,{edge,ports:rows,sheer},{guns=true,lid='#8a2a1c'}={}){
+function drawPorts(kit,hull,{edge,ports:rows,sheer},{guns=true,painted=false,lid='#8a2a1c'}={}){
   const [x0,ya]=edge[0],[x1,yd]=edge.at(-1),[a,b,d]=sheer||[ya,Math.max(...edge.map(p=>p[1])),yd],{cannon}=partsOf(kit),{k,v}=hull
   for(const {down,n,size=5,from=.16,to=.84} of [rows].flat())for(let i=0;i<n;i++)for(const side of [1,-1]){
     const u=mix(from,to,i/(n-1)),x=x0-20+(x1-x0+40)*u,y=hull.H((1-u)**2*a+2*u*(1-u)*(2*b-(a+d)/2)+u*u*d+down),s=hull.s(hull.at(x)),w=size*.62*k/2,h=size*.62*v/2;if(s<.03||s>.96||y+h>hull.top(s)-.05)continue
     const p=(e,f,o)=>hull.place(s+e*w/hull.L,y+f*h,side,o)
-    paint(kit,dark,()=>kit.face([p(-1,-1,.03),p(1,-1,.03),p(1,1,.03),p(-1,1,.03)],null,[0,0,side]))
+    const out=painted?.1:.03 // painted ones lie on the planks
+    paint(kit,dark,()=>kit.face([p(-1,-1,out),p(1,-1,out),p(1,1,out),p(-1,1,out)],null,[0,0,side]))
+    if(painted)continue
     paint(kit,'#3a2414',()=>{for(const [e,f] of [[[-1,-1],[1,-1]],[[1,-1],[1,1]],[[1,1],[-1,1]],[[-1,1],[-1,-1]]])kit.spar(p(...e,.05),p(...f,.05),.045,.045,4)})
     const hinge=[p(-1.08,1.08,.07),p(1.08,1.08,.07)],end=hinge.map(q=>[q[0],q[1]+h*1.5,q[2]+side*h*1.25])
     paint(kit,lid,()=>{kit.face([...hinge,end[1],end[0]],null,[0,-1,side]);kit.face([end[0],end[1],...hinge.toReversed()].map(q=>[q[0],q[1]+.05,q[2]-side*.03]),null,[0,1,-side])});kit.line(between(...end,.5),p(0,2.6,.02),rope)
