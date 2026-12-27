@@ -79,18 +79,21 @@
   <aside class="card">
     <div class="panel-title"><i data-icon="Layers"></i>Layers<div class="spacer"></div><button id="closePanel" class="icon" title="Hide layers" aria-label="Hide layers"><i data-icon="PanelLeftClose"></i></button></div>
     <section>
-      <h2><i data-icon="Map"></i>Historic map<button class="icon" id="inspect" title="Inspect current map" aria-label="Inspect current map" disabled><i data-icon="Maximize"></i></button><button class="icon" id="eye" title="Toggle historic map" aria-label="Toggle historic map"></button></h2>
       <button id="mapSelect">
-        <img id="preview" alt=""><span id="year"></span><span id="mapCount"></span>
-        <span class="map-name"><span id="title"></span><i data-icon="ChevronDown"></i></span>
+        <img id="preview" alt=""><span class="place"><strong id="placeName"></strong><small id="placeNote"></small></span><i data-icon="ChevronDown"></i>
       </button>
-      <label for="opacity">Opacity<output id="alpha"></output></label>
-      <input id="opacity" type="range" min="0" max="100" value="75">
+      <div id="sheets" role="group" aria-label="Maps of this landscape"></div>
+      <div id="sheetHead">
+        <div><strong id="title"></strong><small id="year"></small></div>
+        <button class="icon" id="inspect" title="Inspect current map" aria-label="Inspect current map" disabled><i data-icon="Maximize"></i></button><button class="icon" id="eye" title="Toggle historic map" aria-label="Toggle historic map"></button>
+      </div>
       <div id="mapTimes" role="group" aria-label="More with old maps">
         <button id="compareMaps" aria-pressed="false"><i data-icon="Columns2"></i>Compare</button>
         <button id="playMaps" aria-pressed="false"><i data-icon="Play"></i>Through the years</button>
       </div>
       <label id="compareWith" hidden>Compare with<select></select></label>
+      <label for="opacity">Opacity<output id="alpha"></output></label>
+      <input id="opacity" type="range" min="0" max="100" value="75">
       <div id="mapStory" hidden></div>
     </section>
     <section class="extra">
@@ -99,19 +102,19 @@
         <input type="range" id="blend" min="0" max="100" value="65"></div>
       <div class="siteRow"><button id="browse"><i data-icon="Landmark"></i>Archaeology <span id="siteCount">…</span><i data-icon="ChevronRight"></i></button><input id="sites" aria-label="Show archaeological sites" type="checkbox" role="switch"></div>
     </section>
-    <section>
-      <h2><i data-icon="MountainSnow"></i>Terrain<button id="demInfo" title="Terrain information" aria-label="Terrain information" class="icon"><i data-icon="Info"></i></button></h2>
-      <div id="demName"></div>
-      <label for="gain">Vertical exaggeration<output id="factor"></output></label>
+    <details class="part" id="terrainPart">
+      <summary><i data-icon="MountainSnow"></i>Terrain<output id="factor"></output><i data-icon="ChevronDown"></i></summary>
+      <div class="demRow"><span id="demName"></span><button id="demInfo" title="Terrain information" aria-label="Terrain information" class="icon"><i data-icon="Info"></i></button></div>
+      <label for="gain">Vertical exaggeration</label>
       <input id="gain" type="range" min="1" max="30" step="0.5" value="15">
       <label><i data-icon="Sun"></i>Hillshading<input id="shade" type="checkbox" role="switch" checked></label>
       <label><i data-icon="ChartNoAxesGantt"></i>Contour lines<input id="contours" type="checkbox" role="switch"></label>
-    </section>
-    <section>
-      <h2><i data-icon="Box"></i>3D models<span id="count">0</span></h2>
+    </details>
+    <details class="part" id="modelPart">
+      <summary><i data-icon="Box"></i>3D models<span id="count">0</span><i data-icon="ChevronDown"></i></summary>
       <div id="models"></div>
       <button id="addModel" class="proSign"><i data-icon="Plus"></i>Add model</button>
-    </section>
+    </details>
   </aside>
   <button id="sources"><i data-icon="Info"></i>Data sources</button>
   <div id="credits"><span hidden id="osmCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a><span id="ofmCredit"> · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a></span><span id="wmsCredit"> · © Natural Earth Data · © GEBCO Bathymetric Compilation Group 2019 · © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a></span></span><span id="skyCredit" hidden>Contains modified Copernicus Sentinel data 2023–2025</span><span id="siteCredit" hidden></span></div>

@@ -29,6 +29,13 @@ export function roofer(k,m,{ink='#4f555c',edge='#7d2f28',metal='#3e4247'}={}){
     k.using({ink,kind:SLATE},()=>{r.forEach((p,i)=>{const q=r[(i+1)%r.length],a=near(p),b=near(q);up(a===b?[P(p,y-.1),P(q,y-.1),P(a,top)]:[P(p,y-.1),P(q,y-.1),P(b,top),P(a,top)])});k.lid(r,y-.12,[],true)})
     loose(ink,PLAIN,()=>{k.beam(P(ra,top+.04),P(rb,top+.04),.24,.16);for(const p of r)k.beam(P(p,y-.06),P(near(p),top+.02),.16,.12)})
   }
+  /** A roof over any outline: tips are [x, z, height]; each corner runs to the nearest one, or to the one that own names. */
+  const slates=(ring,y,tips,{over=.4,own}={})=>{
+    const r=grow(ring,over),c=[0,1].map(i=>tips.reduce((a,t)=>a+t[i]/tips.length,0)),P=([x,z],h)=>[x,h,z],T=i=>P(tips[i],tips[i][2]),far=(p,t)=>Math.hypot(p[0]-t[0],p[1]-t[1]),to=own??ring.map(p=>tips.reduce((b,t,i)=>far(p,t)<far(p,tips[b])?i:b,0))
+    cornice(ring,y+.05,.22,over*.7)
+    k.using({ink,kind:SLATE},()=>{r.forEach((p,i)=>{const j=(i+1)%r.length,q=r[j];up([P(p,y-.1),P(q,y-.1),T(to[j])],c);if(to[i]!==to[j])up([P(p,y-.1),T(to[j]),T(to[i])],c)});k.lid(r,y-.12,[],true)})
+    loose(ink,PLAIN,()=>{for(let i=1;i<tips.length;i++)k.beam(T(i-1),T(i),.24,.16);r.forEach((p,i)=>k.beam(P(p,y-.06),T(to[i]),.15,.1))})
+  }
   /** A turret that hangs on corbels before a wall: [foot, eaves, tip], windows [bearing, sill]. */
   const bartizan=(x,z,r,[y0,y1,y2],{n=6,turn=0,list=[],stone,kind,corbel='#4c4a47',w=.62,h=.95}={})=>{
     const ring=arc(x,z,r,turn,turn+360,n)
@@ -40,6 +47,12 @@ export function roofer(k,m,{ink='#4f555c',edge='#7d2f28',metal='#3e4247'}={}){
   }
   /** A small dormer of slate on the slope behind a face: the eaves, the ridge and the way between them give its place. */
   const dormer=(f,u,y,[eaves,top,run],{w=.7,h=.7,deep=1.4,ink:own='#6e2f28'}={})=>m.dormer(...f.at(u,-(y-eaves)/(top-eaves)*run+.35),f.turn+90,y,{w,h,deep,ink:own,kind:PLAIN})
+  /** A slated dormer under a lean roof with n white windows: sill y, width a, height h. */
+  const gaube=(f,u,y,a,h,[eaves,top,run],n=2,{ink:own='#565d65',frame:[pale,wide]=['#ebe8e0',.08]}={})=>{
+    const at=v=>-(v-eaves)/(top-eaves)*run,q=(o,e,v)=>{const [x,z]=f.at(u+o,e);return [x,v,z]},e0=at(y)+.35,t=y+h,b=Math.min(top-.1,t+.55),w=(a-.24)/n
+    loose(own,SLATE,()=>{k.solid(turned([f.at(u-a/2,e0),f.at(u+a/2,e0),f.at(u+a/2,at(t)),f.at(u-a/2,at(t))]),y-.3,t);up([q(-a/2-.15,e0+.2,t),q(a/2+.15,e0+.2,t),q(a/2+.15,at(b),b),q(-a/2-.15,at(b),b)])})
+    m.dress(f.part(u-a/2,u+a/2,e0+.03),[[y+.12,Array.from({length:n},(_,i)=>.12+(i+.5)*w),{n:1,w:w-.16,h:h-.3,kind:'rect',over:false,sill:false,deep:0,frame:[pale,wide],bars:[2,2,pale]}]])
+  }
   /** A wall along a path of [x, z, top], with merlons [width, gap, height] if wanted; its foot goes into the ground. */
   const rampart=(path,ground,{thick=.9,merlon,ink:own,kind=RUBBLE,sunk=1.6,close=false}={})=>k.using({...own?{ink:own}:{},kind},()=>{
     const all=close?[...path,path[0]]:path
@@ -62,5 +75,5 @@ export function roofer(k,m,{ink='#4f555c',edge='#7d2f28',metal='#3e4247'}={}){
   const shutters=(f,u,y,w,h,[one,two]=['#d99a3c','#4a3b32'],wide=w*.55)=>{for(const s of [-1,1]){const a=u+s*(w/2+wide/2+.06);loose(one,PLAIN,()=>block(f,a-wide/2,a+wide/2,y,y+h,.07));if(two)loose(two,PLAIN,()=>{const p=(q,v)=>{const [x,z]=f.at(q,.075);return [x,v,z]},n=Math.max(2,Math.round(h/.5)),e=h/n;for(let i=0;i<n;i++){const y0=y+i*e,q=[p(a-wide/2,y0),p(a+wide/2,y0+e*.45),p(a+wide/2,y0+e*.9),p(a-wide/2,y0+e*.45)],r=[p(a-wide/2,y0+e*.45),p(a+wide/2,y0),p(a+wide/2,y0+e*.45),p(a-wide/2,y0+e*.9)];k.quad(...s>0?q:r)}})}}
   /** Merlons of plaster with a painted edge on a ring. */
   const crest=(ring,y,{thick=.42,breast=.55,high=.8,merlon=1,gap=.65,out=0,ink:own}={})=>{k.parapet(ring,y,{thick,breast,high,merlon,gap,out,loops:false,...own?{cope:own}:{}})}
-  return {up,peak,tip,vane,cornice,cap,hip,bartizan,dormer,rampart,timber,shutters,crest}
+  return {up,peak,tip,vane,cornice,cap,hip,slates,bartizan,dormer,gaube,rampart,timber,shutters,crest}
 }
