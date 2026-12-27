@@ -74,9 +74,11 @@ function clothPaint({mark,flag,top}){
     c.restore()
   }
   for(const [k,own] of [[0,flag],[1,top]])if(own){
-    const [colours,{cross,upright}={}]=own,n=colours.length
+    const [colours,{cross,upright,saltire,canton}={}]=own,n=colours.length
     colours.forEach((colour,i)=>{c.fillStyle=colour;upright?c.fillRect(k*512+i*512/n,512,512/n+1,512):c.fillRect(k*512,512+i*512/n,512,512/n+1)})
     if(cross){if(cross==='#28407c'){c.fillStyle='#fff';c.fillRect(k*512+125,512,135,512);c.fillRect(k*512,512+180,512,152)}c.fillStyle=cross;c.fillRect(k*512+150,512,85,512);c.fillRect(k*512,512+205,512,102)}
+    if(saltire){c.save();c.beginPath();c.rect(k*512,512,512,512);c.clip();c.strokeStyle=saltire;c.lineWidth=80;c.beginPath();c.moveTo(k*512,512);c.lineTo(k*512+512,1024);c.moveTo(k*512+512,512);c.lineTo(k*512,1024);c.stroke();c.restore()}
+    if(canton){c.fillStyle=canton;c.fillRect(k*512,512,215,307);c.fillStyle='#fff';for(let i=0;i<20;i++)c.fillRect(k*512+20+i%5*40,542+Math.floor(i/5)*68,14,20)}
   }
   return canvas
 }
@@ -666,7 +668,7 @@ export function voyageModel(name){
   if(steamers[name])return linerModel(sizes[name],steamers[name].form,steamers[name].extra)
   const find=finds[name];if(find?.look.kind==='ancient')return ancientModel(find)
   if(find?.look.kind==='skuldelev')return {...skuldelevModel(name),cloth:clothPaint({})}
-  const look=find?{...find.look,mark:find.look.stripes&&marks.stripes(find.look.stripes)}:vessels[name][2].look||{},kind=without[name]||look.kind,size=find?.size||sizes[name]||usual[kind],kit=modelKit()
+  const look=find?{...find.look,mark:find.look.stripes?marks.stripes(find.look.stripes):find.look.mark}:vessels[name][2].look||{},kind=without[name]||look.kind,size=find?.size||sizes[name]||usual[kind],kit=modelKit()
   const {hull,...made}=builders[kind](kit,look,name,size)
   if(name==='framdrift')windmill(kit,hull);if(name==='victory')paddles(kit,hull);if(name==='stroch')wheelhouse(kit,hull)
   const own=look.hull?{...edges[look.build||'bark'],...look.hull}:null,colour=own?.colour||look.colour||drawn[kind]?.colour||'#8a5a30'

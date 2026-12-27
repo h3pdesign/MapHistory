@@ -23,7 +23,7 @@ export function flotilla({L,B,deck:[bow,fore,aft,stern],step,bridge:[a,b,w,store
     wires:last?[[[masts[0][0]+.005,masts[0][1]-1.4],[last[0],last[1]-.6],.8],[[masts[0][0],masts[0][1]-1.4],[.02,0],0]]:[[[masts[0][0]+.005,masts[0][1]-1.4],[.985,0],.4],[[masts[0][0],masts[0][1]-1.4],[.02,0],0]],...plan}
   return [c,decks]
 }
-const german={grey:[.165,.175,.178],hull:[.15,.16,.163]},black={grey:[.05,.052,.055],hull:[.028,.03,.032]},austrian={grey:[.12,.135,.115],hull:[.105,.12,.1]}
+const german={grey:[.165,.175,.178],hull:[.15,.16,.163]},black={grey:[.05,.052,.055],hull:[.028,.03,.032]},austrian={grey:[.12,.135,.115],hull:[.105,.12,.1]},turk={grey:[.15,.155,.15],hull:[.12,.125,.12]}
 const both=(list,type)=>list.map(p=>[p[0],p[1]||0,p[2],type]),even=(from,to,n,l,w,h)=>Array.from({length:n},(_,i)=>[from+(to-from)*i/(n-1),l,w,h])
 
 /** Name: [class, deck plan] */
@@ -37,5 +37,13 @@ export const boats={
   v105:flotilla({L:62.6,B:6.2,deck:[4,3.6,2,1.8],step:.24,bridge:[.17,.232,1.6,1],funnels:[[.36,2.2,1.6,8],[.5,2.2,1.6,8]],banks:[[.6,0,0,1],[.74,0,180,1]],guns:both([[.13,0,0],[.87,0,180]],'q3'),masts:[[.25,17],[.7,12]],boats:[[.43,2.1,5]],houses:[[1.3,.655,.7,1.1]],paint:german,more:{german:1}}),
   a1:flotilla({L:41.6,B:4.6,deck:[2.6,2,1.5,1.4],step:.23,bridge:[.255,.325,1.05,1],funnels:[[.45,2,1.4,6.2]],banks:[[.62,0,0,1],[.78,0,180,1]],guns:both([[.17,0,0]],'q3'),masts:[[.35,11]],boats:[[.55,1.5,3.8]],houses:[[1.2,.52,.57,.9]],paint:german,more:{german:1}}),
   a26:flotilla({L:50,B:5.32,deck:[3.2,2.7,1.7,1.6],step:.25,bridge:[.262,.335,1.35,1],funnels:[[.465,2.4,1.6,7.4]],banks:[[.74,0,180,1]],guns:both([[.17,0,0],[.86,0,180]],'q3'),masts:[[.36,14]],boats:[[.55,1.8,4.4]],houses:[[1.3,.585,.65,1.1]],paint:german,more:{german:1}}),
-  a56:flotilla({L:60,B:6.42,deck:[3.8,3.3,2,1.8],step:.25,bridge:[.255,.325,1.6],funnels:[[.45,2.8,1.9,8.4]],banks:[[.7,0,180,1]],guns:both([[.17,0,0],[.86,0,180]],'q3'),masts:[[.35,17]],boats:[[.55,2.2,5]],houses:[[1.4,.58,.645,1.3]],paint:german,more:{german:1}})
+  a56:flotilla({L:60,B:6.42,deck:[3.8,3.3,2,1.8],step:.25,bridge:[.255,.325,1.6],funnels:[[.45,2.8,1.9,8.4]],banks:[[.7,0,180,1]],guns:both([[.17,0,0],[.86,0,180]],'q3'),masts:[[.35,17]],boats:[[.55,2.2,5]],houses:[[1.4,.58,.645,1.3]],paint:german,more:{german:1}}),
+  // Austria-Hungary: boats after Yarrow with four funnels, and the seagoing torpedo boats of 250 tons
+  huszar:flotilla({L:68.4,B:6.25,deck:[3.6,3.4,1.9,1.8],step:.19,bridge:[.172,.22,1.5,1],funnels:[[.3,1.9,1.5,7.6],[.375,1.9,1.5,7.6],[.45,1.9,1.5,7.6],[.525,1.9,1.5,7.6]],banks:[[.61,0,0,1],[.75,0,176,1]],guns:both([[.2,4.9,0],[.68,0,180],[.88,0,180]],'q3'),masts:[[.24,16],[.7,14]],boats:[[.41,2.2,5]],paint:austrian}),
+  tatra:flotilla({L:84,B:7.8,deck:[5.2,4.6,2.5,2.2],step:.24,bridge:[.17,.228,1.9],funnels:[[.29,2.3,1.8,9.6],[.365,2.3,1.8,9.6],[.44,2.3,1.8,9.6],[.515,2.3,1.8,9.6]],banks:[[.6,0,4,2],[.74,0,176,2]],guns:[[.12,0,0,'q4'],[.88,0,180,'q4'],[.665,4.4,180,'q3']],masts:[[.25,23],[.7,17]],boats:[[.4,2.7]],houses:[[1.9,.645,.69,1.4]],paint:austrian}),
+  tb82f:flotilla({L:58.5,B:5.8,deck:[3.5,3.2,1.8,1.7],step:.24,bridge:[.17,.232,1.5,1],funnels:[[.38,2.2,1.7,7.8],[.52,2.2,1.7,7.8]],banks:[[.62,0,4,2],[.75,0,176,2]],guns:both([[.13,0,0],[.87,0,180]],'q3'),masts:[[.26,16],[.69,13]],boats:[[.45,2,4.6]],paint:austrian}),
+  // The Ottoman Empire: boats bought in Germany and France
+  muavenet:flotilla({L:74.2,B:7.9,deck:[4.5,4.2,2.2,2],step:.21,bridge:[.218,.275,1.7,1],funnels:[[.345,2.8,2,8.8],[.53,2.8,2,8.8]],banks:[[.292,0,8,1],[.63,0,0,1],[.75,0,176,1]],guns:both([[.17,0,0],[.44,3.6,90],[.69,0,180],[.88,0,180]],'q3'),masts:[[.285,18],[.7,16]],boats:[[.42,2.6]],houses:[[1.4,.425,.47,1.3]],paint:turk,more:{german:1}}),
+  samsun:flotilla({L:58.2,B:6.3,deck:[2.8,2.5,1.9,1.8],bridge:[.19,.24,1.3,1],funnels:[[.34,2.6,1.7,6.8],[.52,2.6,1.7,6.8]],banks:[[.62,0,4,1],[.79,0,176,1]],guns:both([[.165,3.9,0],[.44,3.2,0],[.68,0,180],[.89,0,180]],'q3'),masts:[[.27,13],[.7,11]],boats:[[.42,2.1,4.6]],paint:turk}),
+  sultanhisar:flotilla({L:40.2,B:4.4,deck:[2.2,1.8,1.5,1.4],bridge:[.255,.31,1,1],funnels:[[.42,1.8,1.3,5.4],[.51,1.8,1.3,5.4]],banks:[[.7,0,176,2]],guns:both([[.36,0,0],[.6,0,180]],'q3'),masts:[[.34,10]],boats:[[.57,1.5,3.6]],paint:turk})
 }
