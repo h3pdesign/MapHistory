@@ -83,7 +83,7 @@ async function wallShader(M,file){
   M.material({}).onBeforeCompile(shader)
   const code=shader.fragmentShader.replace(/varying [^;]+;/,'').replace('#include <color_fragment>','\nvoid paint()'),[helpers,pattern]=code.split('void paint()')
   const metal=s=>s.replace(/\bvec([234])\b/g,'float$1').replace(/\bmod\(/g,'fmod(').replace(/\bsmoothstep\(/g,'ramp(').replace(/\batan\(/g,'atan2(').replace(/\bdiscard;/g,'{discard_fragment();return;}')
-    .replace(/int kind=[^;]+;/,'').replace(/float tall=[^;]+;/,'').replace(/vPattern\.xy/g,'at')
+    .replace('float3 site=vSite;','').replace(/float2 lean=[^;]+;/,'').replace(/int kind=[^;]+;/,'').replace(/float tall=[^;]+;/,'').replace(/vPattern\.xy/g,'at')
   const left=/vPattern|#include|texture2D|gl_/.exec(metal(pattern))
   if(left||!/int kind=/.test(pattern)||!/float tall=/.test(pattern))throw Error('Shader code not known to the TV app: '+left?.[0])
   const base=await readFile(new URL('../TV/City.metal.in',import.meta.url),'utf8'),fields={vertexShader:'',fragmentShader:'#include <map_fragment>',uniforms:{}}

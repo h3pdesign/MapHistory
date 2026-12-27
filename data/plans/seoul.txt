@@ -58,7 +58,7 @@ s|1|1960|||Hyochang Stadium|Hyochang-Stadion|at:126.960352,37.543513,10034
 a|1|2004|||Seoul Plaza||at:126.977994,37.565641,4155
 b|1|1863|||Unhyeongung||at:126.987363,37.57617,1930
 x|1|1905|||Dongdaemun Market||at:127.008822,37.570368,2384
-s|1|1950|||National Theater of Korea|Koreanisches Nationaltheater|at:126.999904,37.552469,4363
+s|1|1973|||National Theater of Korea|Koreanisches Nationaltheater|at:126.999904,37.552469,4363
 x|1|1539|1895||Gate of Welcoming Grace|Tor der Gnade|l:126.96030,37.57220
 w|1|1396|||Changuimun||at:126.966521,37.592612,79
 w|1|1396|||North Gate (Sukjeongmun)|Nordtor (Sukjeongmun)|at:126.981091,37.595525,100

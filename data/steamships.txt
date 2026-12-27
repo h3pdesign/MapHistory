@@ -16,8 +16,10 @@
 @usni-cle https://www.usni.org/magazines/proceedings/1957/august/clermont-and-beginnings-steam Proceedings, The Clermont and the beginnings of steam
 @usni-sul https://www.usni.org/magazines/naval-history/2009/august/death-river Naval History, Death on the River
 @rmg-cap https://rmg.co.uk/collections/objects/rmgc-object-66975 Royal Museums Greenwich, HMS Captain
+@rmg-cpt https://www.rmg.co.uk/collections/objects/rmgc-object-15244 Royal Museums Greenwich, The turret ship HMS Captain
 @rmg-inf https://www.rmg.co.uk/collections/objects/rmgc-object-66073 Royal Museums Greenwich, HMS Inflexible
 @rmg-dev https://www.rmg.co.uk/collections/objects/rmgc-object-66997 Royal Museums Greenwich, HMS Devastation
+@arm-hua https://www.armada.cl/tradicion-e-historia/unidades-historicas/h/monitor-huascar Armada de Chile, Monitor Huáscar
 @sur-hua https://www.elsur.cl/impresa/2024/05/21/full/cuerpo-principal/6 El Sur, El legendario Huáscar
 @rm-esm https://revistamarina.cl/revistas/2009/3/campos.pdf Revista de Marina, Corbeta Esmeralda
 @est-iqu https://www.diarioestrategia.cl/texto-diario/mostrar/5892518/combate-naval-iquique-cronologia-gesta-21-mayo Diario Estrategia, Combate naval de Iquique
@@ -70,7 +72,7 @@ de Die Savannah war das erste Schiff mit Dampfmaschine, das den Atlantik überqu
 from si-sav
 1819-05-22 | Left Savannah in Georgia for Liverpool, without passengers or cargo | Abfahrt von Savannah in Georgia nach Liverpool, ohne Fahrgäste und Ladung
 1819-06-20 | Arrived in Liverpool after 29 days | Ankunft in Liverpool nach 29 Tagen | eb-sav
-1819-08-13 | First steamship in the Baltic, on the way to Stockholm and Saint Petersburg | Erstes Dampfschiff in der Ostsee, unterwegs nach Stockholm und Sankt Petersburg
+1819-08-13 | In the Baltic, on the way to Stockholm and Saint Petersburg | In der Ostsee, unterwegs nach Stockholm und Sankt Petersburg
 1820-10 | Sailed between New York and Savannah without her engine | Fahrten zwischen New York und Savannah ohne Maschine
 1821-11-05 | Wrecked on Fire Island near New York | Vor Fire Island bei New York gestrandet
 
@@ -254,7 +256,7 @@ from np-hua
 1877-05 | Seized by officers who rose against President Prado, later given back | Von Offizieren im Aufstand gegen Präsident Prado gekapert, später zurückgegeben | sur-hua
 1879-05-21 | Rammed and sank the Esmeralda off Iquique | Rammte und versenkte vor Iquique die Esmeralda | sur-hua
 1879-10-08 | Taken by the Chilean ironclads Cochrane and Blanco Encalada at Angamos | Bei Angamos von den chilenischen Panzerschiffen Cochrane und Blanco Encalada genommen
-1896-04-01 | A boiler burst at Valparaíso, out of service afterwards | In Valparaíso platzte ein Kessel, danach außer Dienst | sur-hua
+1897 | A boiler burst at Talcahuano, out of service afterwards | In Talcahuano platzte ein Kessel, danach außer Dienst | arm-hua
 
 = liner:konig-wilhelm | armour | germany | 1869 | 1921
 name König Wilhelm | König Wilhelm
@@ -264,8 +266,8 @@ built 1868 | Blackwall, Thames Ironworks, design by Reed | Blackwall, Thames Iro
 form bow=ram sprit=1 stern=counter free=6.7 sheer=.4 ram=2.6 hull=#1b1d20 foot=#5d2a22 lid=#1b1d20 band=2.1:4.1:#e9e2d0 gallery=1 flag=navy1871 name=König_Wilhelm livery=yellow funnels=59:9.5:2.8,49:9.5:2.8 rake=0 masts=18y:40,42y:49,79y:46 guns=28-74:9:3.1:.12 armour=2-98:4.8 pivots=90:.105:0,12:.105:150:4 hammocks=16-84 catwalks=35:2.6:2.2 bridge=none ports=0 boats=3:0:21:39
 rig One screw, three masts with full rig, 14.7 knots | Eine Schraube, drei voll getakelte Masten, 14,7 Knoten
 crew 730 men | 730 Mann
-en Laid down for the Sultan and bought by Prussia on the slip, she was the largest ship of the German navy for more than twenty years. In 1878 she rammed the Grosser Kurfürst of her own squadron in the Channel after a wrong order to the helm.
-de Für den Sultan begonnen und von Preußen auf der Helling gekauft, war sie über zwanzig Jahre das größte Schiff der deutschen Marine. 1878 rammte sie im Ärmelkanal durch einen falschen Ruderbefehl die Großer Kurfürst aus dem eigenen Geschwader.
+en Laid down for the Sultan and bought by Prussia on the slip, she was the largest ship of the German navy for more than twenty years. In 1878 she rammed the Grosser Kurfürst of her own squadron in the Channel because the helm was put over the wrong way.
+de Für den Sultan begonnen und von Preußen auf der Helling gekauft, war sie über zwanzig Jahre das größte Schiff der deutschen Marine. 1878 rammte sie im Ärmelkanal, weil das Ruder falsch gelegt wurde, die Großer Kurfürst aus dem eigenen Geschwader.
 look Shown with her first full rig, before the rebuilding of 1895 and 1896. | Gezeigt mit der ersten vollen Takelung, vor dem Umbau von 1895 und 1896.
 from np-kow
 1865 | Laid down as Fatikh for the Ottoman Empire | Als Fatikh für das Osmanische Reich auf Kiel gelegt
@@ -291,7 +293,7 @@ de Kapitän Cowper Coles setzte sein Turmschiff gegen den Rat des Konstrukteurs 
 from np-cap
 1867-01-30 | @laid-at Birkenhead
 1869-03-27 | @launch
-1870-01 | @commission
+1870-04 | @commission | rmg-cpt
 1870-09-07 | Capsized in a gale soon after midnight, 472 men died | Kurz nach Mitternacht im Sturm gekentert, 472 Mann starben | rmg-cap
 
 = liner:devastation | armour | britain | 1873 | 1907
@@ -303,8 +305,8 @@ form bow=ram stern=counter free=1.5 sheer=.5 ram=2 hull=#1b1d20 foot=#5d2a22 tur
 rig Two screws, no sails, one mast for signals, 13.8 knots | Zwei Schrauben, keine Segel, ein Signalmast, 13,8 Knoten
 crew 358 men | 358 Mann
 fate Sold for breaking up in May 1908 | Im Mai 1908 zum Abbruch verkauft
-en The Devastation was the first capital ship that crossed the sea without sails. Two turrets with two guns each, a low hull and all masts gone: her shape led straight to the battleships of the next eighty years.
-de Die Devastation war das erste große Kriegsschiff, das ohne Segel über das Meer fuhr. Zwei Türme mit je zwei Geschützen, ein niedriger Rumpf und keine Takelung mehr: Ihre Form führte geradewegs zu den Schlachtschiffen der nächsten achtzig Jahre.
+en The Devastation was the first seagoing capital ship without sails. Two turrets with two guns each, a low hull and all masts gone: her shape led straight to the battleships of the next eighty years.
+de Die Devastation war das erste große Kriegsschiff für die hohe See ohne Segel. Zwei Türme mit je zwei Geschützen, ein niedriger Rumpf und keine Takelung mehr: Ihre Form führte geradewegs zu den Schlachtschiffen der nächsten achtzig Jahre.
 from np-dev
 1869-11-12 | @laid-at Portsmouth
 1871-07-12 | @launch

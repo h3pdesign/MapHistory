@@ -16,7 +16,7 @@ export function shield(k,kind,o,centre,turn){
   at(centre,turn,()=>{
     if(kind==='round'){
       const r=o.shieldSize||.45,deep=.105*Math.min(1,r/.4);X=(y,z)=>-.05+deep*Math.sqrt(Math.max(0,1-Math.min(1,(y*y+z*z)/(r*.93)**2)**1.5))
-      turned([[-.05,r],[-.044,r*.985],[-.044,r*.945],...Array.from({length:11},(_,i)=>{const d=r*.93*(1-i/10);return [X(d,0),d]})],face,{n:52});turned([[-.052,r*.94],[-.052,r],[-.047,r*1.006],[-.041,r],[-.041,r*.95],[-.05,r*.93]],bronze,{n:52});for(let i=0;i<24;i++){const a=i/24*TAU;ball([-.041,r*.972*Math.cos(a),r*.972*Math.sin(a)],.0055,bronze,{n:5})}
+      turned([[-.05,r],[-.044,r*.985],[-.044,r*.945],...Array.from({length:11},(_,i)=>{const d=r*.93*(1-i/10);return [X(d,0),d]})],face,{n:52});turned([[-.052,r*.94],[-.052,r],[-.047,r*1.006],[-.041,r],[-.041,r*.95],[-.05,r*.93]],o.rimLook||bronze,{n:52});for(let i=0;i<24;i++){const a=i/24*TAU;ball([-.041,r*.972*Math.cos(a),r*.972*Math.sin(a)],.0055,bronze,{n:5})}
       // Inside: the arm band, the grip at the rim and the cord on its studs
       tube([[-.045,.08,0],[-.02,.05,0],[-.012,0,0],[-.02,-.05,0],[-.045,-.08,0]].map(([x,y])=>[x-.055,y,0]),Array(5).fill([.035,.0025]),bronze,{n:6,steps:3});for(let i=0;i<8;i++){const p=j=>{const a=j/8*TAU;return [-.052,r*.88*Math.cos(a),r*.88*Math.sin(a)]},m=p(i+.5);tube([p(i),[m[0]-.015,m[1]*.9,m[2]*.9],p(i+1)],[.0035,.0035,.0035],['#8c2f28','cloth'],{n:5,steps:3});ball(p(i),[.012,.009,.009],bronze,{n:6})}
       if(o.emblem==='lambda')for(const s of [-1,1])stroke([[r*.62,0,.03],[r*.2,.1*s*r/.45,.032],[-r*.55,.24*s*r/.45,.036]],mark,.004)
@@ -31,17 +31,22 @@ export function shield(k,kind,o,centre,turn){
       if(o.emblem==='boss'){turned([[X(.09,0)-.004,.1],[X(.09,0)+.004,.1],[X(0,0)+.004,.075],[X(0,0)+.045,.045],[X(0,0)+.055,.0]],bronze,{n:26});for(let i=0;i<8;i++){const a=i/8*TAU;ball([X(.088,0)+.006,.088*Math.cos(a),.088*Math.sin(a)],.006,bronze,{n:6})}}
       if(o.emblem==='quarters')for(let i=0;i<4;i++){const line=(t,e)=>Array.from({length:8},(_,j)=>{const a=(i+j/14)*Math.PI/2,y=r*t*Math.cos(a),z=r*t*Math.sin(a);return [X(y,z)+e,y,z]}),at=[.2,.4,.6,.78,.93];loft(at.map(t=>[...line(t,.003),...line(t,-.002).reverse()]),mark)}
       if(o.emblem==='quarters')turned([[X(0,0)-.012,.09],[X(0,0)+.004,.09],[X(0,0)+.008,.066],[X(0,0)+.04,.05],[X(0,0)+.058,.025],[X(0,0)+.062,0]],metal,{n:24})
+      // The stepped fret of the Aztecs in feathers, with a fringe below
+      if(o.emblem==='fret'){for(const s of [-1,1])for(let i=0;i<4;i++){const y=s*r*(.09+i*.18),a=-r*(.62-i*.1),b=r*(.1+i*.13);stroke(Array.from({length:7},(_,j)=>[y,a+(b-a)*j/6,.036]),mark,.006)};ring([X(r*.86,0),0,0],r*.86,.014,mark,[0,Math.PI/2,0],48);for(let i=0;i<19;i++){const z=-r*.9+i*r*.1,y=-Math.sqrt(Math.max(0,r*r-z*z))*.97;tube([[-.035,y,z],[-.03,y-.09,z*1.04],[-.045,y-.2,z*1.1]],[[.012,.003],[.017,.003],[.004,.001]],[['#2f6a4a','#a3282d','#d9b04a'][i%3],'cloth'],{n:6,steps:3,across:[0,0,1]})}}
+      // Rays around the boss, as on the painted shields of the late Roman army
+      if(o.emblem==='rays'){for(let i=0;i<12;i++){const a=i/12*TAU;stroke([.3,.5,.74].map((t,j)=>[r*t*Math.cos(a),r*t*Math.sin(a),[.03,.022,.002][j]]),mark,.003)}ring([X(r*.82,0),0,0],r*.82,.009,mark,[0,Math.PI/2,0],48);turned([[X(0,0)-.012,.09],[X(0,0)+.004,.09],[X(0,0)+.008,.066],[X(0,0)+.045,.045],[X(0,0)+.058,0]],metal,{n:24})}
       if(o.emblem==='rings')for(const q of [.35,.62])ring([X(r*q,0),0,0],r*q,.008,mark,[0,Math.PI/2,0],40)
     }
     if(kind==='pelta'){
       const edge=a=>{const y=Math.sin(a)*.3,z=Math.cos(a)*.34;return [y>.02?y*(.35+Math.abs(z)*1.9):y,z]};X=(y,z)=>.03-.35*(y*y+z*z);board(edge,face,.012);rim(edge,.009,hide)
       for(const s of [-1,1]){disc(-.06,.13*s,.05,.05,['#f0e8d2','paint']);disc(-.06,.13*s,.022,.022,black,.005,14);stroke([[.02,.07*s,.008],[.035,.14*s,.01],[.01,.2*s,.004]],black)}stroke([[-.17,-.09,.005],[-.2,0,.012],[-.17,.09,.005]],['#8f2a23','paint']);grip(0)
     }
-    if(['scutum','ovalscutum','oval','kite','gerrhon','cowhide'].includes(kind)){
-      const [H,W,bend]={scutum:[.52,.41,.85],gerrhon:[.6,.31,.25],cowhide:[.66,.27,.12],ovalscutum:[.6,.375,.6],oval:[.55,.32,.12],kite:[.62,.29,.5]}[kind];X=(y,z)=>.13-z*z*bend
-      const edge={scutum:a=>{const c=Math.cos(a),s=Math.sin(a),q=(Math.abs(c)**14+Math.abs(s)**14)**(-1/14);return [H*s*q,W*c*q]},gerrhon:a=>{const c=Math.cos(a),s=Math.sin(a),q=(Math.abs(c)**10+Math.abs(s)**10)**(-1/10);return [H*s*q,W*c*q]},cowhide:a=>[H*Math.sin(a),W*Math.sign(Math.cos(a))*Math.abs(Math.cos(a))**1.25],kite:a=>{const s=Math.sin(a),c=Math.cos(a);return [s>0?s*.32+.12:s*(H+.1)+.12,W*Math.sign(c)*Math.abs(c)**(s<0?1.35:1)]}}[kind]||(a=>[H*Math.sin(a),W*Math.cos(a)])
-      board(edge,face,.01,kind==='scutum'?56:44,6);rim(edge,kind==='scutum'?.0085:.007,kind==='kite'||kind==='gerrhon'||kind==='cowhide'?hide:metal,kind==='scutum'?56:44)
-      if(kind==='scutum'||kind==='oval'){
+    if(['scutum','ovalscutum','oval','kite','gerrhon','cowhide','egypt'].includes(kind)){
+      const [H,W,bend]={scutum:[.52,.41,.85],gerrhon:[.6,.31,.25],cowhide:[.66,.27,.12],egypt:[.5,.25,.18],ovalscutum:[.6,.375,.6],oval:[.55,.32,.12],kite:[.62,.29,.5]}[kind];X=(y,z)=>.13-z*z*bend
+      const edge={scutum:a=>{const c=Math.cos(a),s=Math.sin(a),q=(Math.abs(c)**14+Math.abs(s)**14)**(-1/14);return [H*s*q,W*c*q]},gerrhon:a=>{const c=Math.cos(a),s=Math.sin(a),q=(Math.abs(c)**10+Math.abs(s)**10)**(-1/10);return [H*s*q,W*c*q]},egypt:a=>{const c=Math.cos(a),s=Math.sin(a),q=s<0?(Math.abs(c)**12+Math.abs(s)**12)**(-1/12):(Math.abs(c)**2.6+Math.abs(s)**2)**(-1/2.3);return [H*s*q,W*c*q*(s<0?1-.1*Math.min(1,-s*q):1)]},cowhide:a=>[H*Math.sin(a),W*Math.sign(Math.cos(a))*Math.abs(Math.cos(a))**1.25],kite:a=>{const s=Math.sin(a),c=Math.cos(a);return [s>0?s*.32+.12:s*(H+.1)+.12,W*Math.sign(c)*Math.abs(c)**(s<0?1.35:1)]}}[kind]||(a=>[H*Math.sin(a),W*Math.cos(a)])
+      board(edge,face,.01,kind==='scutum'?56:44,6);rim(edge,kind==='scutum'?.0085:.007,kind==='kite'||kind==='gerrhon'||kind==='cowhide'||kind==='egypt'||o.rimLook?o.rimLook||hide:metal,kind==='scutum'?56:44)
+      if(kind==='egypt')for(const [y,z,a,b] of [[.22,.08,.12,.07],[-.05,-.12,.13,.06],[-.32,.09,.09,.08],[.33,-.12,.06,.05]])disc(y,z,a,b,[o.mark||'#e8dfc8',o.shieldLook?.[1]||'paint'],.003,18)
+      if(kind==='scutum'||kind==='oval'&&!o.plain){
         // Wings above and below the boss and bolts of lightning to the sides
         const q=kind==='oval'?.8:1
         for(const v of [-1,1])for(const s of [-1,1]){
@@ -61,7 +66,7 @@ export function shield(k,kind,o,centre,turn){
       const by=kind==='kite'?.12:0,b0=X(by,0)
       if(kind==='scutum'){loft([.128,.136].map(x=>[[x-.012,-.12,-.105],[x-.012,.12,-.105],[x,.12,0],[x-.012,.12,.105],[x-.012,-.12,.105],[x,-.12,0]]),metal);for(const y of [-1,0,1])for(const z of [-1,1])ball([.13,.1*y,.088*z],.006,steel,{n:7})}
       if(kind==='ovalscutum')loft([.146,.153].map(x=>[[x-.02,-.055,-.13],[x-.02,.055,-.13],[x,.055,0],[x-.02,.055,.13],[x-.02,-.055,.13],[x,-.055,0]]),metal)
-      if(!o.cross&&!o.chief&&kind!=='gerrhon'&&kind!=='cowhide')turned([[b0-.004,.092],[b0+.006,.092],[b0+.008,.07],[b0+.035,.062],[b0+.06,.04],[b0+.068,0]],metal,{centre:[kind==='ovalscutum'?.012:0,by,0],n:26});if(kind==='oval'||kind==='kite'&&!o.cross&&!o.chief)for(let i=0;i<8;i++){const a=i/8*TAU;ball([b0+.007,by+.081*Math.cos(a),.081*Math.sin(a)],.005,steel,{n:6})}
+      if(!o.cross&&!o.chief&&!['gerrhon','cowhide','egypt'].includes(kind))turned([[b0-.004,.092],[b0+.006,.092],[b0+.008,.07],[b0+.035,.062],[b0+.06,.04],[b0+.068,0]],metal,{centre:[kind==='ovalscutum'?.012:0,by,0],n:26});if(kind==='oval'||kind==='kite'&&!o.cross&&!o.chief)for(let i=0;i<8;i++){const a=i/8*TAU;ball([b0+.007,by+.081*Math.cos(a),.081*Math.sin(a)],.005,steel,{n:6})}
       grip(0,.1)
     }
   })

@@ -9,7 +9,7 @@ import {landModels} from '../src/land/register.js'
 let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
 const {chromium}=load('playwright')
-const file=id=>new URL(`../public/army/models/${id}.webp`,import.meta.url),named=process.argv.slice(2),left=landModels.filter(s=>named.length?named.includes(s.id):!existsSync(file(s.id))).map(s=>({id:s.id,long:s.k==='tank'||s.k==='cannon'})),total=left.length
+const file=id=>new URL(`../public/army/models/${id}.webp`,import.meta.url),named=process.argv.slice(2),left=landModels.filter(s=>named.length?named.includes(s.id):!existsSync(file(s.id))).map(s=>({id:s.id,long:/tank|cannon|torpedo|mine|bomb|rocket|shell/.test(s.k)})),total=left.length
 await mkdir(new URL('./',file('x')),{recursive:true})
 const server=await createServer({server:{port:5399},logLevel:'error',optimizeDeps:{include:['three']}});await server.listen()
 const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})

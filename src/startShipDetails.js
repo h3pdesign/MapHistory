@@ -2,5 +2,5 @@
 // Their pictures are the covers of the specials.
 export const startShipDetails=[
   ['resolution','Resolution',1770],['victory-1795','Victory',1765],['beagle','Beagle',1820],['dannebrog','Dannebroge',1772],['jylland-1864','Fregatten Jylland',1860],['endeavour','Endeavour',1768],['vasa','Vasa',1628],
-  ['bounty','Bounty',1787],['constitution','USS Constitution',1797],['framdrift','Fram',1892],['bismarck','Bismarck',1939]
+  ['bounty','Bounty',1787],['constitution','USS Constitution',1797],['framdrift','Fram',1892],['bismarck','Bismarck',1939],['iowa','USS Iowa',1942],['admiral-graf-spee','Admiral Graf Spee',1934]
 ]

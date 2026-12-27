@@ -1,11 +1,22 @@
 import * as T from 'three'
+import {mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js'
 import {finish} from './seaLight.js'
 import {landAir,castShadow,shadowMaterial} from './battleLand.js'
 
 // Woods and villages on the ground of a land battle. Where they stand comes from public/battles/<id>-land.webp:
 // red for woods, green for houses, blue for water.
+const clampTo=(v,n)=>Math.max(0,Math.min(n-1,v))
 const dice=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647
 
+/** Corners that are the same are worked out only once. A shadow needs no light, so far more of its corners are the same. */
+export function lean(geometry,shadow){
+  const plain=new T.BufferGeometry(),g=new T.InstancedBufferGeometry()
+  for(const k in geometry.attributes)if(!(shadow&&['normal','aColour','aMore'].includes(k)))plain.setAttribute(k,geometry.attributes[k])
+  const merged=mergeVertices(plain)
+  for(const k in merged.attributes)g.setAttribute(k,merged.attributes[k])
+  g.setIndex(merged.index)
+  return g
+}
 /** Joins simple bodies into one geometry with a colour for each corner. */
 export function shapes(){
   const pos=[],nor=[],col=[],more=[]
@@ -24,7 +35,7 @@ export function shapes(){
       const g=new T.InstancedBufferGeometry()
       g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3))
       g.setAttribute('aColour',new T.Float32BufferAttribute(col,3));g.setAttribute('aMore',new T.Float32BufferAttribute(more,1))
-      return g
+      return lean(g)
     }
   }
 }
@@ -47,6 +58,8 @@ const looks={
   leaf:[s=>{trunk(s,.4,.045);crown(s,0,.62,0,.3,.36,'#ffffff',1,11);crown(s,.17,.5,.1,.2,.2,'#dddddd',0,5);crown(s,-.15,.5,-.12,.21,.2,'#e8e8e8',0,23)},s=>{s.add(new T.CylinderGeometry(.03,.05,.4,3,1,true).translate(0,.2,0),'#43372c');crown(s,0,.56,0,.34,.42,'#ffffff',0,11)},
     s=>{s.add(new T.OctahedronGeometry(.36).scale(1,1.36,1).translate(0,.49,0),'#ffffff')}],
   needle:[s=>{trunk(s,.25,.035);for(const [y,r,h] of [[.36,.24,.42],[.58,.185,.38],[.8,.12,.36]])s.add(new T.ConeGeometry(r,h,7,1,true).translate(0,y,0),'#ffffff',1)},s=>{s.add(new T.ConeGeometry(.24,.92,5,1,true).translate(0,.5,0),'#ffffff',1)}],
+  // Bushes of a hedgerow
+  bush:[s=>{crown(s,.05,.42,0,.42,.5,'#ffffff',1,7);crown(s,-.22,.28,.16,.32,.32,'#e2e2e2',1,19)},s=>{s.add(new T.OctahedronGeometry(.48).translate(0,.34,0),'#ffffff',1)}],
   bare:[s=>{trunk(s,.55,.04,'#4b4037');const r=dice(9);for(let i=0;i<9;i++){const a=i*2.4,h=.3+r()*.24,l=.34+r()*.16;s.add(new T.ConeGeometry(.014,l,3,1,true).translate(0,l/2,0).rotateZ(-.45-r()*.45).rotateY(a).translate(0,h,0),'#4b4037')}},s=>{trunk(s,.6,.035,'#4b4037');s.add(new T.ConeGeometry(.2,.5,4,1,true).rotateX(Math.PI).translate(0,.72,0),'#5a4d42')}],
   palm:[s=>{trunk(s,.78,.03,'#8a7355');for(let i=0;i<8;i++)s.add(new T.BoxGeometry(.34,.012,.07).translate(.17,0,0).rotateZ(-.32).rotateY(i*Math.PI/4).translate(0,.8,0),'#ffffff',1)},s=>{trunk(s,.78,.03,'#8a7355');s.add(new T.ConeGeometry(.28,.14,6,1,true).translate(0,.78,0),'#ffffff',1)}]
 }
@@ -63,7 +76,7 @@ ${landAir}${castShadow}
 uniform sampler2D uClear;
 uniform vec2 uPlanFrom,uPlanSize;
 `
-function materials(uniforms,sway){
+export function materials(uniforms,sway){
   const vertex=`
   vec2 q=iAt.xy;
   float g=landAt(q).x,a=fract(iAt.w*17.31)*6.283,c=cos(a),s=sin(a);
@@ -73,16 +86,18 @@ function materials(uniforms,sway){
   ${sway?`float w=sin(uTime*1.5+iAt.x*.13+iAt.w*6.)+.5*sin(uTime*3.1+iAt.y*.2);p.xz+=uWind*w*.018*size*position.y*position.y*2.;`:''}
   p=vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z)+vec3(q.x,g,q.y);`
   const solid=new T.ShaderMaterial({uniforms,vertexShader:`${placed}
-varying vec3 vC,vN,vW;varying float vLow,vAbove,vShade;
+varying vec3 vC,vAdd;varying float vKeep;varying vec3 vLeaf;
 void main(){${vertex}
   vec3 n=normalize(vec3(c*normal.x-s*normal.z,normal.y,s*normal.x+c*normal.z));
   vC=mix(aColour,aColour*iTint,aMore);
   ${sway?'vC*=mix(1.,.55+.6*position.y,aMore);vC=mix(vC,vec3(.8,.85,.92),uSnow*aMore*.6*smoothstep(.1,.8,n.y));':'vC=mix(vC,vec3(.8,.85,.92),uSnow*.85*step(1.5,aMore)*smoothstep(.2,.6,n.y));'}
-  vN=n;vW=p;vLow=landAt(q).y;vAbove=p.y-g;vShade=cloudShade(q);
+  // Light and air for each corner; the leaves only show from near.
+  vC=litBy(vC,n,cloudShade(q));vKeep=airTo(p,landAt(q).y,p.y-g,vAdd);
+  vLeaf=vec3(vec2(p.x+p.y*.7,p.z-p.y*.6)*.16,smoothstep(420.,150.,length(p-uEye)));
   gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
-}`,fragmentShader:`varying vec3 vC,vN,vW;varying float vLow,vAbove,vShade;
-${landAir}
-void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;${sway?'float leaves=texture2D(uNoise,vec2(vW.x+vW.y*.7,vW.z-vW.y*.6)*.16).a;':'float leaves=.5;'}gl_FragColor=vec4(inAir(litBy(vC*(.62+.76*leaves),n,vShade),vW,vLow,vAbove),1.);
+}`,fragmentShader:`varying vec3 vC,vAdd,vLeaf;varying float vKeep;
+uniform sampler2D uNoise;
+void main(){vec3 c=vC;${sway?'if(vLeaf.z>0.)c*=1.+.76*vLeaf.z*(texture2D(uNoise,vLeaf.xy).a-.5);':''}gl_FragColor=vec4(c*vKeep+vAdd,1.);
 ${finish}}`,side:T.DoubleSide})
   return [solid,shadowMaterial(uniforms,`${placed}
 void main(){${vertex}p=laidDown(p,g);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`)]
@@ -92,44 +107,51 @@ void main(){${vertex}p=laidDown(p,g);gl_Position=projectionMatrix*viewMatrix*vec
  * @param uniforms those of the light and the ground
  * @param at turns plan coordinates into [x, z]
  * @param cover {data, width, height} of the picture with woods, houses and water
+ * @param photo the same of an air photo: its dark lines are the real hedgerows, so no trees are invented
  */
-export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'],houses='plaster',snow,shore=0},phone,random=dice(4242)}){
+export function growth(scene,uniforms,{at,plan,cover,photo,scene:{season,trees=['leaf'],houses='plaster',snow,shore=0},phone,random=dice(4242)}){
   const all=[],shared={...uniforms}
   const [treeLook,treeShadow]=materials(shared,true),[houseLook,houseShadow]=materials(shared,false)
   const read=(x,y,k)=>cover.data[(Math.min(cover.height-1,Math.max(0,Math.floor(y/plan.height*cover.height)))*cover.width+Math.min(cover.width-1,Math.max(0,Math.floor(x/1200*cover.width))))*4+k]
   // Things lie in squares of the plan, so that those out of sight cost nothing and those far away little.
-  const across=phone?5:8,down=Math.max(2,Math.round(across*plan.height/1200))
-  function lay(items,[near,far,plain=far],[look,shadow],reach){
+  function lay(items,[near,far,plain=far],[look,shadow],reach,across=phone?5:8){
+    const cast=lean(plain,true),down=Math.max(2,Math.round(across*plan.height/1200))
     const squares=Array.from({length:across*down},()=>[])
     for(const it of items)squares[Math.min(down-1,Math.floor(it.y/plan.height*down))*across+Math.min(across-1,Math.floor(it.x/1200*across))].push(it)
     for(const list of squares){
       if(!list.length)continue
+      // Mixed, so that any part of the list is spread over the whole square
+      for(let i=list.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
       const iAt=new T.InstancedBufferAttribute(new Float32Array(list.length*4),4),iTint=new T.InstancedBufferAttribute(new Float32Array(list.length*3),3),box=new T.Box3()
       list.forEach((it,i)=>{const [x,z]=at([it.x,it.y]);iAt.setXYZW(i,x,z,it.size,it.turn);iTint.setXYZ(i,it.tint.r,it.tint.g,it.tint.b);box.expandByPoint(new T.Vector3(x,0,z))})
-      const placed=(g,material)=>{
+      // Inside a wood nobody sees a shadow on the ground.
+      const edge=list.flatMap((it,i)=>it.inner?[]:[i]),edgeAt=new T.InstancedBufferAttribute(new Float32Array(edge.flatMap(i=>[...iAt.array.subarray(i*4,i*4+4)])),4)
+      const placed=(g,material,iAt,count)=>{
         const copy=new T.InstancedBufferGeometry()
         for(const k in g.attributes)copy.setAttribute(k,g.attributes[k])
-        copy.setAttribute('iAt',iAt);copy.setAttribute('iTint',iTint);copy.instanceCount=list.length
+        copy.setIndex(g.index)
+        copy.setAttribute('iAt',iAt);if(count===list.length)copy.setAttribute('iTint',iTint);copy.instanceCount=count
         const mesh=new T.Mesh(copy,material)
         mesh.frustumCulled=false
         scene.add(mesh)
         return mesh
       }
       // The plainest shape is enough for a shadow.
-      const meshes=[placed(near,look),placed(far,look)],dark=placed(plain,shadow)
+      const meshes=[placed(near,look,iAt,list.length),placed(far,look,iAt,list.length)],dark=placed(cast,shadow,edgeAt,edge.length)
       dark.renderOrder=1
-      all.push({meshes,dark,box,reach,middle:box.getCenter(new T.Vector3()),sphere:box.getBoundingSphere(new T.Sphere()),copies:[...meshes,dark].map(m=>m.geometry)})
+      all.push({meshes,dark,box,reach,n:list.length,edge:edge.length,thin:look===treeLook,middle:box.getCenter(new T.Vector3()),sphere:box.getBoundingSphere(new T.Sphere()),copies:[...meshes,dark].map(m=>m.geometry)})
     }
   }
   // Woods: as close as the number of trees allows
   let wooded=0
   for(let i=0;i<cover.data.length;i+=4)wooded+=cover.data[i]>110
-  const area=wooded/(cover.width*cover.height)*1200*plan.height,most=phone?2400:6000,gap=Math.max(5.2,Math.sqrt(area/most)),wood=[],kinds=trees.map(()=>[])
+  const area=wooded/(cover.width*cover.height)*1200*plan.height,most=phone?1800:4200,gap=Math.max(5.2,Math.sqrt(area/most)),wood=[],kinds=trees.map(()=>[])
   const shade=(list,k)=>new T.Color(list[Math.floor(random()*list.length)]).multiplyScalar(k)
-  for(let y=gap/2;y<plan.height;y+=gap)for(let x=gap/2;x<1200;x+=gap){
+  if(!photo)for(let y=gap/2;y<plan.height;y+=gap)for(let x=gap/2;x<1200;x+=gap){
     const px=x+(random()-.5)*gap*.95,py=y+(random()-.5)*gap*.95
     if(px<0||px>1200||py<0||py>=plan.height||read(px,py,0)<90+random()*70)continue
-    wood.push([px,py,gap*(1.15+random()*.6)])
+    const inner=[[1,0],[-1,0],[0,1],[0,-1]].every(([a,b])=>read(px+a*gap*1.3,py+b*gap*1.3,0)>150)
+    wood.push([px,py,gap*(1.15+random()*.6),inner])
   }
   // Single trees by the houses and here and there in the fields
   const loose=phone?350:1000
@@ -137,13 +159,28 @@ export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'
     const x=random()*1200,y=random()*plan.height,village=read(x,y,1)>40
     // None on the beach
     if(shore&&[.4,.8,1.2].some(k=>read(x+k*shore*.35,y-k*shore,2)>60))continue
-    if(read(x,y,2)<60&&(village||random()<(season==='desert'?.03:.3)))wood.push([x,y,3.6+random()*2.6])
+    if(read(x,y,2)<60&&(village||!photo&&random()<(season==='desert'?.03:.3)))wood.push([x,y,3.6+random()*2.6])
   }
-  for(const [x,y,size] of wood){
+  for(const [x,y,size,inner] of wood){
     const patch=Math.sin(x*.013+1.7)+Math.sin(y*.017+.6),k=trees.length>1&&patch+random()*1.6>.9?1:0,needle=trees[k]==='needle'
-    kinds[k].push({x,y,size:Math.min(size,11),turn:random(),tint:shade(needle?pine:greens[season],.8+random()*.4)})
+    kinds[k].push({x,y,inner,size:Math.min(size,11),turn:random(),tint:shade(needle?pine:greens[season],.8+random()*.4)})
   }
   const made=[]
+  if(photo){
+    const {data,width,height}=photo,bushes=[],step=phone?4.6:3.4
+    // Green light of a place, and of the wider ground around it
+    const tone=(x,y)=>data[(clampTo(Math.floor(y/plan.height*height),height)*width+clampTo(Math.floor(x/1200*width),width))*4+1]
+    for(let y=step/2;y<plan.height;y+=step)for(let x=step/2;x<1200;x+=step){
+      const px=x+(random()-.5)*step*.8,py=y+(random()-.5)*step*.8,k=tone(px,py)
+      if(k>104||read(px,py,2)>60)continue
+      const around=[[7,0],[-7,0],[0,7],[0,-7],[5,5],[-5,-5],[5,-5],[-5,5]].reduce((sum,[a,b])=>sum+tone(px+a,py+b),0)/8
+      if(k>78&&around-k<13)continue
+      bushes.push({x:px,y:py,inner:true,size:step*(.6+random()*.55),turn:random(),tint:shade(greens[season],.62+random()*.36)})
+    }
+    const pair=looks.bush.map(draw=>{const s=shapes();draw(s);return s.made()})
+    made.push(...pair)
+    lay(bushes,pair,[treeLook,treeShadow],phone?110:190)
+  }
   trees.forEach((name,k)=>{
     const pair=looks[name].map(draw=>{const s=shapes();draw(s);return s.made()})
     made.push(...pair)
@@ -172,17 +209,21 @@ export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'
     lots[Math.floor(random()*4)].push({x:x+(random()-.5)*2.4,y:y+(random()-.5)*2.4,size:2.3+random()*1.1,turn:Math.round(random()*4)*Math.PI/2+Math.sin(x*.02)*.8+random()*.3,tint:plain})
   }
   for(let j=0;j<cover.height;j++)for(let i=0;i<cover.width;i++)if(cover.data[(j*cover.width+i)*4+1]>235)churches.push({x:(i+.5)/cover.width*1200,y:(j+.5)/cover.height*plan.height,size:3.4,turn:Math.PI,tint:plain})
-  lots.forEach((list,k)=>lay(list.slice(0,phone?700:2000),[types[k],types[k]],[houseLook,houseShadow],1e9))
-  lay(churches,[church,church],[houseLook,houseShadow],1e9)
+  lots.forEach((list,k)=>lay(list.slice(0,phone?700:2000),[types[k],types[k]],[houseLook,houseShadow],1e9,3))
+  lay(churches,[church,church],[houseLook,houseShadow],1e9,3)
   const sphere=new T.Sphere()
+  let part=1
   return {
     count:{trees:wood.length,houses:lots.flat().length},
-    update(camera,frustum,rise,shown){
+    /** share of the trees that stand, plain: only light forms, dark: with shadows. Trees go one after the other, not at once. */
+    update(camera,frustum,rise,shown,{share=1,plain=false,dark=true}={}){
+      part=Math.max(share,part-.02)
       for(const s of all){
         sphere.copy(s.sphere);sphere.center.y=rise/2;sphere.radius+=rise/2+14
-        const seen=shown&&frustum.intersectsSphere(sphere),close=s.box.distanceToPoint(camera.position)<s.reach
+        const seen=shown&&frustum.intersectsSphere(sphere),close=!plain&&s.box.distanceToPoint(camera.position)<s.reach
         s.meshes.forEach((m,k)=>{m.visible=seen&&close===(k===0)})
-        s.dark.visible=seen
+        s.dark.visible=seen&&dark&&s.edge>0
+        if(s.thin&&part<1){for(const m of s.meshes)m.geometry.instanceCount=Math.ceil(s.n*part);s.dark.geometry.instanceCount=Math.ceil(s.edge*part)}
       }
     },
     dispose(){for(const s of all)s.copies.forEach(g=>g.dispose());for(const x of [...made,treeLook,treeShadow,houseLook,houseShadow])x.dispose()}

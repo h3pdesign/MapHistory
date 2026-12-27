@@ -1,19 +1,27 @@
+import {bowSound,bowSounds} from './bowSound.js'
 import {music} from './music.js'
 
 // The noise of guns, made in the browser: the crack of the shot, the push of air, the rumble and its echo over open land. Nothing is loaded.
 const key='maphistory.gunSound'
-let audio,master,white,brown,cracks
+let audio,master,white,brown,cracks,wanted=false
+const wake=()=>{if(audio&&audio.state!=='running'&&!document.hidden)audio.resume().catch(()=>{})}
 export const gunSound={
   get on(){try{return localStorage.getItem(key)!=='off'}catch{return true}},
-  toggle(){const on=!this.on;try{localStorage.setItem(key,on?'on':'off')}catch{}if(!on)this.hush();return on},
-  /** Has to be called from the press of a button, or the browser stays silent. */
-  ready(){
+  toggle(){const on=!this.on;try{localStorage.setItem(key,on?'on':'off')}catch{}wanted=on;if(!on)this.hush();return on},
+  /**
+   * Has to be called from the press of a button, or the browser stays silent. asked: the button was pressed for its sound, which an iPhone on silent
+   * then plays as it does a video. A battle that brings its sound along keeps quiet there, until its loudspeaker is switched on.
+   */
+  ready(asked=false){
     if(!this.on)return false
-    if(!audio){const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)return false;audio=new Audio();wire(audio)
+    try{if(navigator.audioSession)navigator.audioSession.type=asked||wanted?'playback':'auto'}catch{}
+    if(!audio){const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)return false;audio=new Audio();wake();wire(audio)
       // Battles stand still while the page is hidden, so the sea and the last shots stop with them.
-      document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.suspend();else audio.resume()})
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.suspend();else wake()})
+      // An iPhone can stop the sound after a call or a change of app, and lets it go on only with a touch.
+      for(const kind of ['pointerup','click'])addEventListener(kind,wake,true)
     }
-    if(audio.state!=='running')audio.resume()
+    wake()
     // As loud as the music is set, for the page has one volume.
     master.gain.cancelScheduledValues(audio.currentTime);master.gain.setValueAtTime(Math.sqrt(music.volume)*.55,audio.currentTime)
     return true
@@ -57,7 +65,7 @@ function muskets(context,at,{far=0,pan=0,loud=1}){
   const swell=context.createGain();swell.gain.setValueAtTime(0,t);swell.gain.linearRampToValueAtTime(1,t+.12);swell.gain.setValueAtTime(1,t+long*.5);swell.gain.linearRampToValueAtTime(0,t+long)
   s.connect(swell).connect(g);s.start(t,Math.random()*2.5);s.stop(t+long+.02);s.onended=()=>g.disconnect()
 }
-/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
+/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, or a sound of src/bowSound.js, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
 export function noise(context,at,{cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0}){
   const t=Math.max(context.currentTime,at)+lag(far),size=Math.min(1,Math.sqrt(cal/.4)),out=place(context,loud,far,pan)
   const burst=(buffer,type,from,to,long,level,attack=.002,q=.7)=>{
@@ -67,10 +75,10 @@ export function noise(context,at,{cal,black=false,loud=1,rocket=false,cold,speed
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack);g.gain.exponentialRampToValueAtTime(.0006,t+long)
     s.connect(f).connect(g).connect(out);s.start(t,Math.random()*1.5);s.stop(t+long+.02);return s
   }
+  if(bowSounds.includes(cold))return bowSound(context,t,out,white,cold)
   if(cold){
-    // A blade or shaft through the air, before it the string of a bow
-    if(cold==='arrow'){const string=context.createOscillator(),g=context.createGain();string.type='triangle';string.frequency.setValueAtTime(190,t);string.frequency.exponentialRampToValueAtTime(85,t+.16);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);string.connect(g).connect(out);string.start(t);string.stop(t+.21)}
-    const [from,to,long]=cold==='arrow'?[2600,900,.3]:cold==='thrust'?[380,1300,.24]:[500,1900,.3]
+    // A blade or shaft through the air
+    const [from,to,long]=cold==='thrust'?[380,1300,.24]:[500,1900,.3]
     burst(white,'bandpass',from,to,long,.5,long*.35,1.6).onended=()=>out.disconnect();return
   }
   if(rocket){burst(white,'bandpass',420,1500,1.5,.5,.12,2.2);burst(brown,'lowpass',900,140,1.9,.9,.05).onended=()=>out.disconnect();return}

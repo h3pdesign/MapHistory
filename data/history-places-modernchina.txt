@@ -51,7 +51,7 @@ McShanghaiPurge 121.477 31.258 Shanghai
 McNanchang 115.89 28.68 Nanchang
 McJinggangshan 114.17 26.57 Jinggangshan
 McHuanggutun 123.395 41.82 Huanggutun
-McNanjingGov 118.79 32.06 Nanjing
+McNanjingGov 118.792 32.044 Nanjing
 McLanfeng 114.82 34.82 Lanfeng
 McHankou 114.285 30.585 Hankou
 McRuijin 116.03 25.89 Ruijin
