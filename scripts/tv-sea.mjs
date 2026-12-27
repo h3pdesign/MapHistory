@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
 import {loadBattle} from '../src/battles/index.js'
 import {sceneFleet} from '../src/seaScenes.js'
+import {battleDrive,motorOf} from '../src/motors.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
@@ -369,7 +370,12 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       if(shoal)await writeFile(file+'.shoal',Buffer.from(shoal.data))
       const number=Object.fromEntries(units.map((u,i)=>[u,i])),code=Object.fromEntries(ships.map((s,i)=>[s.code,i])),at=p=>typeof p==='string'?{ship:code[p]}:{x:(p[0]-600)*metres,z:(p[1]-height/2)*metres}
       const oars=c=>{const {kind}=ships[code[c]];return M.isOared(kind)&&M.pointsOf(kind).oars}
+      // What is heard of the nearest ship and aircraft, for PassingSound in TV/MotorSound.swift. Ships that sound alike share one order.
+      const drives=[],heard=m=>{if(!m)return null;const order=JSON.stringify(m),i=drives.indexOf(order);return i<0?drives.push(order)-1:i}
+      const sounds=ships.map((s,i)=>s.kind==='fort'?null:heard(battleDrive(s.kind,units[i][1],{y:data.year,steam:M.isSteel(s.kind),oars:M.isOared(s.kind),length:(M.isSteel(s.kind)?M.steelPoints(s.kind):M.pointsOf(M.formOf(s))).length})))
+      const motors=Object.fromEntries([...new Set((sea.planes||[]).map(p=>p[2].split('*')[0]))].map(kind=>[kind,heard(motorOf('air-'+kind))]).filter(([,i])=>i!==null))
       await writeFile(file+'.sea.json',JSON.stringify({
+        drives,sounds,motors,
         step,start,gale,approach,flight,wind:sea.wind,winds:sea.winds,anchored:!!sea.anchored,...sea.fireArrows&&{fireArrows:true},
         rams:sea.grapples.filter(g=>oars(g[2])&&oars(g[3])).map(([from,to,a,b])=>[from,to,code[a],code[b]]),lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
         pace:sea.pace??null,scenes:scenes?.map(s=>({long:s[2]*60,away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),...sea.oil&&{oil:true},...sea.founder&&{founder:sea.founder},...sea.stars&&{stars:sea.stars.map(([from,to,c])=>[from,to,code[c]])},
