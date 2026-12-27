@@ -1,0 +1,184 @@
+/* The museum of the slave trade. museum.css has the halls and plinths. Here stand the entrance, the frames, the sheets with charts and the page of a piece (.stPiece).
+   Charts lie on light paper in every colour look, so that their colours, checked with a validator for this paper, stay readable. */
+#slavetrade{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface);--paper:#faf6ec;--stInk:#22252a;--stQuiet:#5d5a52}
+#slavetrade[open]{display:flex;flex-direction:column}
+#slavetrade [hidden]{display:none!important}
+#slavetrade>:is(header,nav,.stTools,.hallPlan){flex:none}
+#slavetrade h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#slavetrade.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#slavetrade section{padding:0;border:0}
+#slavetrade .hallHead h2{display:block}
+.stTools{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.stTools input{flex:0 1 300px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.stTools [role=status]{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.stWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#d9d8d4,#121416)}
+.stNone{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+
+/* The entrance: a dark, plain wall with two numbers. */
+.stDoor{color:#eef0ee;background:radial-gradient(ellipse 70% 90% at 50% 40%,#3a4650,#0000),#171c21}
+.stDoor>div{max-width:860px;margin:auto;padding:54px 24px 48px;text-align:center}
+#slavetrade .stDoor h2{display:block;height:auto;margin:0 0 14px;font:normal 46px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.stDoor p{max-width:720px;margin:auto;font-size:16px;line-height:1.6;text-wrap:pretty}
+.stOpening{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:34px 0 26px;background:#ffffff2e}
+#slavetrade .stOpening button{display:block;height:auto;padding:8px 24px 14px;border:0;border-radius:0;background:#20272d;color:inherit;text-align:center;font-weight:450;white-space:normal}
+#slavetrade .stOpening button:hover{background:#2a333b}
+.stOpening b{display:block;margin:10px 0 6px;font:normal 34px/1.1 var(--serif)}
+.stOpening span{font-size:14.5px;line-height:1.5;color:#cfd4d2}
+.stWaysIn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#slavetrade .stWaysIn button{height:38px;padding:0 15px;border:1px solid #ffffff59;border-radius:19px;background:none;color:#eef0ee;font-size:13px;font-weight:570}
+#slavetrade .stWaysIn button:hover{background:#ffffff1f}
+.stDoor .stNote{margin-top:24px;font-size:13px;color:#b9c0bf}
+
+/* Words of the enslaved and of witnesses, lettered on the wall. */
+.stVoice{margin:18px 0 0;padding:0 0 0 18px;border-left:3px solid currentColor}
+.stVoice p{margin:0!important;font:italic 20px/1.45 var(--serif)!important;text-wrap:pretty}
+.stVoice cite{display:block;margin-top:7px;font-size:13px;font-style:normal;opacity:.85}
+.hallHead>:is(.stVoice,.stLinks,p){grid-column:2}
+#slavetrade .hallHead .stLink{color:inherit;border-color:color-mix(in srgb,currentColor 45%,#0000)}
+#slavetrade .hallHead .stLink:hover{background:color-mix(in srgb,currentColor 14%,#0000);border-color:currentColor}
+
+/* Plain dark frames, and sheets of paper for the charts. --ratio is width by height of the picture. */
+.stFrame{box-sizing:border-box;padding:10px;background:#211d1a;box-shadow:0 10px 18px -6px #000a,inset 0 0 0 1px #ffffff1f;line-height:0}
+.stFrame img{display:block;width:100%;height:auto}
+.hall .stFrame{width:calc(clamp(180px,290px*pow(var(--ratio),.5),400px)*var(--show));max-width:calc(100vw - 40px)}
+.hall .stPortrait{width:calc(clamp(118px,185px*pow(var(--ratio),.5),200px)*var(--show));padding:7px}
+.stSheet{box-sizing:border-box;display:block;width:calc(500px*var(--show));max-width:calc(100vw - 40px);max-height:calc(500px*var(--show));overflow:clip;padding:18px;background:var(--paper);color:var(--stInk);box-shadow:0 10px 18px -6px #0009;text-align:left}
+.stSheet svg{display:block;width:100%;height:auto}
+.stSheet.st-map{padding:0;background:#10161b}
+.stSheet img{display:block;width:100%;height:auto}
+.stSheet .stTable{font-size:10.5px;line-height:1.35}
+.stSheet .stTiles{gap:12px 18px}
+.stSheet .stTiles p{font-size:11.5px}
+.stSheet .stTiles b{font-size:24px}
+#slavetrade .hallWall .exhibitLabel{max-width:max(190px,calc(240px*var(--show)))}
+#slavetrade .hallFloor{--row:330px;--floorTone:#6b5a49}
+.stWall .hallFloor img.exhibitThing{width:auto;height:auto;max-width:min(calc(300px*var(--show)),calc(100vw - 40px));max-height:calc(var(--high) - var(--base));object-fit:contain;object-position:bottom}
+
+/* Marks of the charts. Blue is the Atlantic trade, orange the trades to the Islamic world, green the Mediterranean and the Black Sea. */
+#slavetrade{--atlantic:#2a78d6;--islamic:#d06a10;--sea:#0d9a80;--inkMark:#5b6169}
+#slavetrade .atlantic{--side:var(--atlantic)}#slavetrade .islamic{--side:var(--islamic)}#slavetrade .sea{--side:var(--sea)}#slavetrade .ink{--side:var(--inkMark)}
+.stChart{display:block;width:100%;height:auto;overflow:visible;font:13.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.stChart text{fill:var(--stInk)}
+.stChart .small{font-size:12px;fill:var(--stQuiet)}
+.stChart .value{font-weight:620}
+.stChart .halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.stChart .onDark{fill:#fff}
+.stFill{fill:var(--side)}
+.stWash{fill:color-mix(in srgb,var(--side) 24%,var(--paper))}
+.stEdge{fill:none;stroke:var(--side);stroke-width:1.5}
+.stGrid{stroke:#e1dbcc;stroke-width:1}
+.stBase{fill:none;stroke:#b9b2a2;stroke-width:1}
+.stLine{fill:none;stroke:var(--stQuiet);stroke-width:1.5;stroke-dasharray:6 4}
+.stDead{fill:#22252a}.stAlive{fill:#c3bba9}.stUnknown,.stEmpty{fill:none;stroke:#a89f8d;stroke-width:1.2;stroke-dasharray:3 2.5}
+.stMen{fill:#4d5a68}.stWomen{fill:#d2b98f}
+.stDot{fill:var(--side);stroke:var(--paper);stroke-width:2}
+.stMark{outline:none}
+.stPaper .stMark:is(:hover,:focus-visible):not(.stFlow){filter:brightness(.82)}
+.stPaper .stMark:focus-visible{outline:2px solid var(--stInk);outline-offset:2px}
+
+.stPiece{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,440px);height:100%;background:var(--surface)}
+.stShow{position:relative;display:grid;place-items:center;min-width:0;min-height:0;container-type:size;overflow:auto;background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 16%),#0000),linear-gradient(color-mix(in oklab,var(--wall),#000 30%),color-mix(in oklab,var(--wall),#000 52%))}
+.stFrame.large{padding:clamp(8px,1.6cqw,18px);width:min(92cqw,calc(90cqh*var(--ratio)));max-width:1680px}
+.st-person .stFrame.large{width:min(84cqw,calc(84cqh*var(--ratio)),540px)}
+.stPaper{position:relative;box-sizing:border-box;width:min(94cqw,900px);margin:20px 0;padding:26px 30px 28px;background:var(--paper);color:var(--stInk);box-shadow:0 14px 26px -10px #000a}
+.stPaper.stWide{width:100%;height:100cqh;margin:0;padding:0;background:#0b1015;box-shadow:none}
+.stLegend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:18px;font-size:12.5px;color:var(--stQuiet)}
+.stKey{display:inline-flex;align-items:center;gap:7px}
+.stKey i{width:14px;height:14px;border-radius:2px;background:var(--side)}
+.stKey .solid{background:var(--inkMark)}
+.stKey .hatched{background:repeating-linear-gradient(135deg,var(--inkMark) 0 2.4px,#d9d6cd 0 5px)}
+.stKey .span{background:#d9d6cd;border-right:2px solid var(--inkMark);box-sizing:border-box}
+.stKey .men{background:#4d5a68}.stKey .women{background:#d2b98f}
+.stKey :is(.dead,.alive,.empty){border-radius:50%}
+.stKey .dead{background:#22252a}.stKey .alive{background:#c3bba9}.stKey .empty{box-sizing:border-box;border:1.2px dashed #8d8473}
+.stTip{position:absolute;z-index:3;box-sizing:border-box;max-width:min(300px,86%);padding:8px 11px;border-radius:7px;background:#1b2026;color:#f4f4f1;font-size:13px;line-height:1.4;pointer-events:none;box-shadow:0 4px 14px #0006}
+.stTable{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45;font-variant-numeric:tabular-nums}
+.stTable :is(th,td){padding:.6em .8em .6em 0;border-top:1px solid color-mix(in srgb,currentColor 18%,#0000);text-align:left;vertical-align:top;font-weight:450}
+.stTable thead th{border-top:0;font-weight:650}
+.stTable tbody th{font-weight:600}
+.stTable:not(.stWide,.stList) td{text-align:right;padding-right:0;padding-left:.8em}
+.stTable:not(.stWide) thead th:not(:first-child){text-align:right;padding-right:0;padding-left:.8em}
+.stTable.stWide tbody th{width:18%}
+.stSlide{overflow-x:auto}
+.stTiles{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.stTiles p{margin:0;font-size:14.5px;line-height:1.5}
+.stTiles b{display:block;margin-bottom:5px;font:normal 38px/1.1 var(--serif)}
+
+/* The bands on the globe */
+.stMap{position:absolute;inset:0;display:flex;flex-direction:column}
+.stBoard{position:relative;background:#0b1015;flex:1;min-height:0;overflow:hidden}
+.stBoard>:is(canvas,div){position:absolute;inset:0}
+.stBoard>canvas{z-index:1;pointer-events:none}
+.stFlows{z-index:2}
+.stFlows svg{display:block;width:100%;height:100%}
+.stFlow path{fill:none;stroke-linecap:butt;stroke-linejoin:round}
+.stFlow .under{stroke:#fffdf6}
+.stFlow .band{stroke:var(--side)}
+.stFlow .tip{fill:var(--side);stroke:#fffdf6;stroke-width:1.2;stroke-linejoin:round}
+.stFlow:is(:hover,:focus-visible) .band{filter:brightness(1.25)}
+.stFlow:focus-visible .under{stroke:#000}
+.dim{opacity:.13}
+.stNames{pointer-events:none}
+.stNames text{font:620 13px/1 system-ui,sans-serif;fill:#14181c;paint-order:stroke;stroke:#fffdf6;stroke-width:4px;stroke-linejoin:round}
+.stNames tspan{font-weight:450}
+.stChips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;background:#0b1015}
+#slavetrade .stChips button{height:36px;padding:0 14px;gap:8px;border:1px solid #ffffff40;border-radius:18px;background:none;color:#eef0ee;font-size:13px;font-weight:550}
+#slavetrade .stChips [aria-pressed=true]{background:#eef0ee;color:#14181c;border-color:#eef0ee}
+.stChips i{width:11px;height:11px;border-radius:50%;background:var(--side)}
+
+.stTold{overflow:auto;padding:16px 26px 26px}
+.stWays{display:flex;align-items:center;gap:4px;margin:0 38px 16px -8px}
+#slavetrade .stHome{height:auto;min-height:34px;padding:4px 10px 4px 5px;gap:8px;font-size:12.5px;font-weight:570;text-align:left}
+.stHome i{display:grid;place-items:center;flex:none;min-width:24px;height:24px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
+#slavetrade .stTold h2{display:block;height:auto;margin:0;font:normal 33px/1.12 var(--serif);letter-spacing:-.6px;overflow-wrap:break-word;text-wrap:balance}
+.stTold p{margin:13px 0 0;font-size:15.5px;line-height:1.62;text-wrap:pretty}
+#slavetrade .stTold .stWhat{margin-top:9px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.stLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stLinks:empty{display:none}
+#slavetrade .stLink{display:inline-flex;align-items:center;gap:8px;height:auto;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent);font-size:13px;font-weight:570;line-height:1.25;text-align:left;text-decoration:none;white-space:normal}
+#slavetrade .stLink:hover{border-color:var(--accent);background:var(--tint)}
+.stLink svg{flex:none;width:17px;height:17px}
+.stNumbers{margin-top:18px;font-size:13.5px}
+.stNumbers summary,.stAbout summary{cursor:pointer;font-weight:570;color:var(--accent)}
+.stNumbers .stSlide{margin-top:8px}
+.stNumbers .stTable{font-size:12.5px}
+#slavetrade .stTold .stSource{margin-top:24px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.stSource a{color:inherit;overflow-wrap:anywhere}
+.stSource svg{width:11px;height:11px;margin-left:3px}
+#slavetrade :is(.stTold,.stAbout,.hallHead) :is(a,summary):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#slavetrade .stAbout{padding:44px 24px 56px;background:var(--surface);color:var(--text)}
+.stAbout>*{max-width:760px;margin-inline:auto}
+#slavetrade .stAbout h2{display:block;height:auto;margin-block:0 10px;font:normal 26px/1.2 var(--serif)}
+.stAbout p{font-size:15px;line-height:1.6}
+.stAbout li{margin:7px 0;font-size:13px;line-height:1.45}
+.stAbout a{color:inherit}
+
+@media(max-width:800px){
+  .stTools{padding:8px 12px}
+  .stTools input{flex:1}
+  .stDoor>div{padding:34px 18px 32px}
+  #slavetrade .stDoor h2{font-size:33px}
+  .stDoor p{font-size:15px}
+  .stOpening{grid-template-columns:1fr;margin:24px 0 20px}
+  .stOpening b{font-size:28px}
+  .stVoice p{font-size:17.5px!important}
+  .hallHead>:is(.stVoice,.stLinks,p){grid-column:1/-1}
+  .hall .stFrame{width:calc(clamp(150px,225px*pow(var(--ratio),.5),330px)*var(--show))}
+  .hall .stPortrait{width:calc(clamp(100px,142px*pow(var(--ratio),.5),156px)*var(--show))}
+  .stSheet{width:calc(345px*var(--show));padding:13px}
+  #slavetrade .hallWall .exhibitLabel{max-width:max(146px,calc(156px*var(--show)))}
+  #slavetrade .hallWall .exhibit:has(.stSheet) .exhibitLabel{max-width:300px}
+  #slavetrade .hallFloor{--row:270px}
+  .stPiece{display:block;height:auto}
+  .stShow{container-type:inline-size}
+  :is(.st-work,.st-person)>.stShow{height:min(54dvh,430px);container-type:size}
+  .stPaper{width:calc(100% - 20px);margin:58px 0 10px;padding:18px 14px 20px}
+  .stPaper.stWide{height:min(66dvh,520px);margin:0}
+  .stTold{padding:12px 18px 26px}
+  .stWays{margin-right:-8px}
+  #slavetrade .stTold h2{font-size:28px}
+  .stTiles{grid-template-columns:1fr;gap:20px}
+  .stSheet .stTiles{grid-template-columns:1fr 1fr}
+  .stPaper .stTable.stWide{min-width:620px;font-size:12.5px}
+  .stNames text{font-size:11px;stroke-width:3px}
+}
