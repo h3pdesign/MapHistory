@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {brass,copper,dark,glass,oak,post,steel,upright} from './tools.js'
+import {brass,copper,dark,glass,halo,oak,post,steel,upright} from './tools.js'
 export const motion=['Switch on','Einschalten'],look=[20,10,1]
 const coal=['#241a14','shade']
 export function draw(k){
@@ -22,13 +22,8 @@ export function draw(k){
 const drumlet=[[-.026,0],[-.026,.009],[.026,.009],[.026,0]]
 /** The thread glows, and the glass and the board are lit by it. */
 export function finish({group}){
-  const thread=group.children.find(m=>m.userData.key.includes(coal[0])),light=new T.PointLight('#ffb765',0,0,1.7),halo=glow()
+  const thread=group.children.find(m=>m.userData.key.includes(coal[0])),light=new T.PointLight('#ffb765',0,0,1.7),shine=halo('#ffd08a','#ffa64a90','#ff8f302e','#ff8f3000')
   thread.castShadow=false;thread.material.emissive.set('#ff8420');thread.material.emissiveIntensity=0
-  light.position.set(0,1.36,0);halo.position.copy(light.position);halo.scale.setScalar(1.5);group.add(light,halo)
-  return {glow(power){thread.material.emissiveIntensity=power*power*3.4;light.intensity=power*power*3.2;halo.material.opacity=power*.75},free(){halo.material.map.dispose();halo.material.dispose()}}
-}
-function glow(){
-  const canvas=Object.assign(document.createElement('canvas'),{width:128,height:128}),c=canvas.getContext('2d'),g=c.createRadialGradient(64,64,0,64,64,64)
-  g.addColorStop(0,'#ffd08a');g.addColorStop(.18,'#ffa64a90');g.addColorStop(.5,'#ff8f302e');g.addColorStop(1,'#ff8f3000');c.fillStyle=g;c.fillRect(0,0,128,128)
-  return new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}))
+  light.position.set(0,1.36,0);shine.position.copy(light.position);shine.scale.setScalar(1.5);group.add(light,shine)
+  return {glow(power){thread.material.emissiveIntensity=power*power*3.4;light.intensity=power*power*3.2;shine.material.opacity=power*.75},free(){shine.material.map.dispose();shine.material.dispose()}}
 }

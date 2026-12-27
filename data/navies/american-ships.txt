@@ -879,3 +879,469 @@ de Das sechste Schiff der Ford-Klasse. Es soll den Namen des jüngeren Präsiden
 look Flight deck, lifts, catapults, wires and island are measured to about two metres on a photograph of the Gerald R. Ford that the US Navy took from above in June 2020. Heights, masts, radars and the aircraft on deck follow photographs and are estimated. No drawing of this ship is published. She is shown in the form of the Ford with the flat radars of the Kennedy. | Flugdeck, Aufzüge, Katapulte, Fangseile und Insel sind auf einem Foto der Gerald R. Ford vermessen, das die US-Marine im Juni 2020 von oben aufnahm, auf etwa zwei Meter genau. Höhen, Masten, Radargeräte und die Flugzeuge an Deck sind nach Fotos geschätzt. Von diesem Schiff ist keine Zeichnung veröffentlicht. Gezeigt ist sie in der Form der Ford mit den Radarflächen der Kennedy.
 see https://news.usni.org/2025/01/13/white-house-next-two-aircraft-carriers-named-for-bill-clinton-george-w-bush USNI News, Names of the next two carriers, 2025
 see https://www.congress.gov/crs_external_products/RS/HTML/RS20643.html Congressional Research Service, Navy Ford class aircraft carrier program
+
+# Submarines
+
+= steel:F-4 | submarine | usa | 1913
+model f12 usa48
+built 1912 | Seattle, Moran Brothers | Seattle, Moran Brothers
+rig Two diesel engines, 13 knots | Zwei Dieselmotoren, 13 Knoten
+crew 22 | 22
+fate Lost off Honolulu on 25 March 1915 with 21 men | Am 25. März 1915 vor Honolulu mit 21 Mann verloren
+en On 25 March 1915 she dived off Honolulu and did not come up again. Acid from the battery had eaten through the rivets of a tank. Divers of the Navy reached her at 93 metres, a record at the time, and in August she was raised with pontoons. She was the first American submarine lost with her crew.
+de Am 25. März 1915 tauchte sie vor Honolulu und kam nicht wieder hoch. Säure aus der Batterie hatte die Nieten eines Tanks zerfressen. Taucher der Marine erreichten sie in 93 Metern Tiefe, damals ein Rekord, und im August wurde sie mit Pontons gehoben. Sie war das erste amerikanische U-Boot, das mit seiner Besatzung verloren ging.
+look Length, beam and tubes are published. The bridge of tubes and canvas, the masts and the deck follow the plans of the H-3 and photographs, the rest is estimated. | Länge, Breite und Rohre sind veröffentlicht. Die Brücke aus Rohren und Segeltuch, die Masten und das Deck folgen den Plänen der H-3 und Fotos, der Rest ist geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:O-5 | submarine | usa | 1918
+model o18 usa48
+built 1917 | Quincy, Fore River | Quincy, Fore River
+rig Two diesel engines, 14 knots | Zwei Dieselmotoren, 14 Knoten
+crew 29 | 29
+fate Rammed and sunk at Panama on 28 October 1923 | Am 28. Oktober 1923 vor Panama gerammt und gesunken
+en A steamer ran into her in the approach to the Panama Canal, and she sank within a minute. Three men died. Henry Breault, a torpedoman, was already on deck but climbed back to a sleeping shipmate and shut the hatch above them both. A floating crane lifted the bow after 31 hours. Breault received the Medal of Honor.
+de Ein Dampfer lief in der Einfahrt zum Panamakanal in sie hinein, und sie sank in einer Minute. Drei Mann starben. Der Torpedomaat Henry Breault stand schon an Deck, stieg aber zu einem schlafenden Kameraden zurück und schloss das Luk über ihnen beiden. Nach 31 Stunden hob ein Schwimmkran den Bug an. Breault erhielt die Medal of Honor.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:O-12 | submarine | usa | 1918
+model o18 usa48
+built 1917 | Bridgeport, Lake Torpedo Boat | Bridgeport, Lake Torpedo Boat
+rig Two diesel engines, 14 knots | Zwei Dieselmotoren, 14 Knoten
+crew 29 | 29
+fate Scuttled off Bergen on 20 November 1931 as the Nautilus | Am 20. November 1931 als Nautilus vor Bergen versenkt
+en The explorer Hubert Wilkins leased her for one dollar a year, had her rebuilt by Simon Lake and named her Nautilus. In August 1931 he took her under the ice north of Svalbard, the first submarine to go there. Her diving planes had been lost, and the way to the Pole was out of the question. The Navy had her sunk in a fjord near Bergen.
+de Der Forscher Hubert Wilkins mietete sie für einen Dollar im Jahr, ließ sie von Simon Lake umbauen und nannte sie Nautilus. Im August 1931 fuhr er mit ihr nördlich von Spitzbergen unter das Eis, das erste U-Boot, das dort war. Die Tiefenruder waren verloren, und an den Pol war nicht zu denken. Die Marine ließ sie in einem Fjord bei Bergen versenken.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:S-4 | submarine | usa | 1919
+model s3 usa48
+built 1919 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Two diesel engines, 15 knots | Zwei Dieselmotoren, 15 Knoten
+crew 38 | 38
+fate Sunk as a target on 15 May 1936 | Am 15. Mai 1936 als Zielschiff versenkt
+en On 17 December 1927 a Coast Guard destroyer rammed her as she surfaced off Provincetown. Six men lived on in the bow for three days and tapped messages to the divers, but storms kept help away. All 40 died. The Navy raised her and used her to try out the rescue bell and the breathing lung that saved the men of the Squalus in 1939.
+de Am 17. Dezember 1927 rammte sie ein Zerstörer der Küstenwache, als sie vor Provincetown auftauchte. Sechs Mann lebten im Bug noch drei Tage und klopften den Tauchern Nachrichten, doch Stürme hielten die Hilfe fern. Alle 40 starben. Die Marine hob sie und erprobte an ihr die Rettungsglocke und die Tauchretter, die 1939 die Männer der Squalus retteten.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:S-5 | submarine | usa | 1920
+model s3 usa48
+built 1919 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Two diesel engines, 15 knots | Zwei Dieselmotoren, 15 Knoten
+crew 38 | 38
+fate Sunk off Delaware on 1 September 1920, the crew saved | Am 1. September 1920 vor Delaware gesunken, die Besatzung gerettet
+en Water came in through an open air valve during a crash dive. The crew blew the after tanks until the stern stood out of the sea like a buoy, and drilled a hole through the steel with hand tools. After a day a steamer saw the shirt they waved on a pipe. All 40 men were cut free.
+de Beim Alarmtauchen drang Wasser durch ein offenes Luftventil ein. Die Besatzung blies die hinteren Tanks aus, bis das Heck wie eine Boje aus dem Meer stand, und bohrte mit Handwerkzeug ein Loch durch den Stahl. Nach einem Tag sah ein Dampfer das Hemd, das sie an einem Rohr schwenkten. Alle 40 Mann wurden herausgeschnitten.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:S-44 | submarine | usa | 1925
+model s42 usa48
+built 1923 | Quincy, Bethlehem Steel | Quincy, Bethlehem Steel
+rig Two diesel engines, 14 knots | Zwei Dieselmotoren, 14 Knoten
+crew 38 | 38
+fate Sunk by a Japanese warship on 7 October 1943 | Am 7. Oktober 1943 von einem japanischen Kriegsschiff versenkt
+en On 10 August 1942 she met the Japanese cruisers that came home from their victory at Savo Island and sank the Kako with four torpedoes. No American submarine had sunk so large a warship before. Off the Kurils she took a warship for a merchantman at night and was shot to pieces. Two men of her crew survived as prisoners.
+de Am 10. August 1942 traf sie auf die japanischen Kreuzer, die von ihrem Sieg vor Savo heimkehrten, und versenkte die Kako mit vier Torpedos. Kein amerikanisches U-Boot hatte zuvor ein so großes Kriegsschiff versenkt. Vor den Kurilen hielt sie nachts ein Kriegsschiff für ein Handelsschiff und wurde zusammengeschossen. Zwei Mann überlebten in Gefangenschaft.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:S-51 | submarine | usa | 1922
+model s48 usa48
+built 1921 | Bridgeport, Lake Torpedo Boat | Bridgeport, Lake Torpedo Boat
+rig Two diesel engines, 14 knots | Zwei Dieselmotoren, 14 Knoten
+crew 38 | 38
+fate Rammed and sunk on 25 September 1925 with 33 men | Am 25. September 1925 gerammt und mit 33 Mann gesunken
+en The steamer City of Rome ran her down at night off Block Island. Three of the 36 men aboard survived. Edward Ellsberg led the salvage from 40 metres of water, which took until July 1926, and told of it in a book that was read everywhere.
+de Der Dampfer City of Rome überrannte sie nachts vor Block Island. Drei der 36 Mann an Bord überlebten. Edward Ellsberg leitete die Bergung aus 40 Metern Tiefe, die bis Juli 1926 dauerte, und schrieb darüber ein viel gelesenes Buch.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Argonaut (SS-166) | submarine | usa | 1928
+model argonaut27 usa48
+built 1927 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Diesel engines, 14 knots | Dieselmotoren, 14 Knoten
+crew 89 | 89
+fate Sunk by Japanese destroyers off New Britain on 10 January 1943 with 102 men | Am 10. Januar 1943 vor Neubritannien von japanischen Zerstörern versenkt, 102 Tote
+en The only American submarine built to lay mines, with two tubes in the stern and room for 60 mines, and until the nuclear boats the largest of the Navy. In August 1942 she and the Nautilus carried a battalion of Marines to raid Makin. She attacked a convoy in January 1943 and was sunk, while an aircraft without bombs looked on.
+de Das einzige amerikanische U-Boot, das zum Minenlegen gebaut war, mit zwei Rohren im Heck und Platz für 60 Minen, und bis zu den Atom-U-Booten das größte der Marine. Im August 1942 brachte sie mit der Nautilus ein Bataillon Marineinfanterie zum Überfall auf Makin. Im Januar 1943 griff sie einen Geleitzug an und wurde versenkt, während ein Flugzeug ohne Bomben zusah.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Narwhal (SS-167) | submarine | usa | 1930
+model narwhal28 usa48
+built 1929 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Diesel engines, 17 knots | Dieselmotoren, 17 Knoten
+crew 89 | 89
+fate Taken out of service on 23 April 1945, her two 6 inch guns stand at Groton | Am 23. April 1945 außer Dienst gestellt, ihre beiden 15-cm-Geschütze stehen in Groton
+en Her gunners fired at the attacking aircraft in Pearl Harbor. Too large and slow to hunt, she carried soldiers, weapons and refugees. She landed scouts on Attu in May 1943 and later ran supplies to the guerrillas in the Philippines.
+de Ihre Geschützbedienungen schossen in Pearl Harbor auf die angreifenden Flugzeuge. Zu groß und zu langsam zum Jagen, brachte sie Soldaten, Waffen und Flüchtlinge ans Ziel. Im Mai 1943 setzte sie Kundschafter auf Attu ab, später versorgte sie die Guerilla auf den Philippinen.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Nautilus (SS-168) | submarine | usa | 1930
+model narwhal28 usa48
+built 1930 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Diesel engines, 17 knots | Dieselmotoren, 17 Knoten
+crew 89 | 89
+fate Broken up in 1945 | 1945 abgebrochen
+en On 4 June 1942 she hunted the Japanese carriers off Midway. The destroyer that stayed behind to hold her down raced back to the fleet, and American dive bombers followed its wake to the carriers. With the Argonaut she took Marines to Makin in August 1942. She photographed Tarawa through her periscope before the landing.
+de Am 4. Juni 1942 jagte sie vor Midway die japanischen Flugzeugträger. Der Zerstörer, der zurückblieb, um sie unter Wasser zu halten, eilte der Flotte nach, und amerikanische Sturzkampfbomber folgten seinem Kielwasser zu den Trägern. Mit der Argonaut brachte sie im August 1942 Marineinfanterie nach Makin. Vor der Landung auf Tarawa fotografierte sie die Insel durch das Sehrohr.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Sailfish | submarine | usa | 1939
+model sargo39 usa48
+built 1938 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 21 knots | Vier Dieselmotoren, 21 Knoten
+crew 59 | 59
+fate Sold for scrap on 18 June 1948, her tower stands at Portsmouth | Am 18. Juni 1948 zum Abbruch verkauft, ihr Turm steht in Portsmouth
+en As the Squalus she sank on a trial dive on 23 May 1939 because an air valve had stayed open, and 26 men drowned. A diving bell brought the other 33 up from 74 metres, the first rescue of its kind. Raised and renamed Sailfish, she sank the carrier Chuyo in a typhoon in December 1943. Aboard the Chuyo were prisoners from the Sculpin, the boat that had found the Squalus.
+de Als Squalus sank sie am 23. Mai 1939 bei einem Tauchversuch, weil ein Luftventil offen geblieben war, und 26 Mann ertranken. Eine Taucherglocke holte die anderen 33 aus 74 Metern Tiefe, die erste Rettung dieser Art. Gehoben und als Sailfish wieder in Dienst, versenkte sie im Dezember 1943 im Taifun den Flugzeugträger Chuyo. An Bord der Chuyo waren Gefangene von der Sculpin, dem Boot, das die Squalus gefunden hatte.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Swordfish | submarine | usa | 1939
+model sargo39 usa48
+built 1939 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Four diesel engines, 21 knots | Vier Dieselmotoren, 21 Knoten
+crew 59 | 59
+fate Lost off Okinawa in January 1945 with 89 men | Im Januar 1945 vor Okinawa mit 89 Mann verloren
+en On 16 December 1941 she sank the Atsutasan Maru, the first Japanese merchant ship lost to an American submarine. In February 1942 she brought President Manuel Quezon of the Philippines and his family out of besieged Manila Bay. She was lost while she was to photograph the beaches of Okinawa.
+de Am 16. Dezember 1941 versenkte sie die Atsutasan Maru, das erste japanische Handelsschiff, das ein amerikanisches U-Boot traf. Im Februar 1942 brachte sie den philippinischen Präsidenten Manuel Quezon und seine Familie aus der belagerten Bucht von Manila. Sie ging verloren, als sie die Strände von Okinawa fotografieren sollte.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Seawolf (SS-197) | submarine | usa | 1939
+model sargo39 usa48
+built 1939 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 21 knots | Vier Dieselmotoren, 21 Knoten
+crew 59 | 59
+fate Probably sunk by an American destroyer escort on 3 October 1944 | Am 3. Oktober 1944 wahrscheinlich von einem amerikanischen Geleitzerstörer versenkt
+en She sank 18 ships in fourteen patrols and carried ammunition to besieged Corregidor. On 3 October 1944 a Japanese submarine torpedoed the Shelton near Morotai. The Rowell hunted the attacker and hit a submarine that sent signals nobody understood. It was in all likelihood the Seawolf, with 100 men aboard.
+de Sie versenkte auf vierzehn Fahrten 18 Schiffe und brachte Munition in das belagerte Corregidor. Am 3. Oktober 1944 torpedierte ein japanisches U-Boot bei Morotai die Shelton. Die Rowell jagte den Angreifer und traf ein U-Boot, das Zeichen gab, die niemand verstand. Es war aller Wahrscheinlichkeit nach die Seawolf mit 100 Mann an Bord.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Tautog | submarine | usa | 1940
+model tambor40 usa48
+built 1940 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots | Vier Dieselmotoren, 20 Knoten
+crew 60 | 60
+fate Broken up from 1960 | Ab 1960 abgebrochen
+en Her machine guns hit one of the first attackers at Pearl Harbor. She then sank 26 ships by the count made after the war, more than any other American submarine, among them two submarines and two destroyers. The crews called her the Terrible T.
+de Ihre Maschinengewehre trafen in Pearl Harbor eines der ersten angreifenden Flugzeuge. Dann versenkte sie nach der Zählung der Nachkriegszeit 26 Schiffe, mehr als jedes andere amerikanische U-Boot, darunter zwei U-Boote und zwei Zerstörer. Die Besatzungen nannten sie Terrible T.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+
+= steel:Trout | submarine | usa | 1940
+model tambor40 usa48
+built 1940 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots | Vier Dieselmotoren, 20 Knoten
+crew 60 | 60
+fate Sunk by a Japanese destroyer on 29 February 1944 with 81 men | Am 29. Februar 1944 von einem japanischen Zerstörer versenkt, 81 Tote
+en In February 1942 she brought shells to Corregidor and needed ballast for the way home. She took 20 tons of gold bars and silver coins, the treasure of the Philippines, and sank a ship on the way. Two years later she attacked a convoy with troops for the Marianas and did not return.
+de Im Februar 1942 brachte sie Granaten nach Corregidor und brauchte Ballast für den Heimweg. Sie nahm 20 Tonnen Goldbarren und Silbermünzen, den Staatsschatz der Philippinen, und versenkte unterwegs noch ein Schiff. Zwei Jahre später griff sie einen Geleitzug mit Truppen für die Marianen an und kehrte nicht zurück.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Gudgeon | submarine | usa | 1941
+model tambor40 usa48
+built 1941 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Four diesel engines, 20 knots | Vier Dieselmotoren, 20 Knoten
+crew 60 | 60
+fate Lost near the Marianas in April 1944 with 79 men | Im April 1944 bei den Marianen mit 79 Mann verloren
+en Four days after Pearl Harbor she left on the first American patrol to the coast of Japan. On 27 January 1942 she sank the submarine I-73, the first enemy warship ever sunk by a boat of the US Navy. She went out on her twelfth patrol in April 1944 and was never heard of again.
+de Vier Tage nach Pearl Harbor lief sie zur ersten amerikanischen Feindfahrt an die Küste Japans aus. Am 27. Januar 1942 versenkte sie das U-Boot I-73, das erste feindliche Kriegsschiff, das je ein Boot der US-Marine versenkte. Im April 1944 lief sie zu ihrer zwölften Fahrt aus und wurde nie wieder gehört.
+look Length, beam and guns are published. Tower, deck and fittings follow photographs and are estimated. | Länge, Breite und Bewaffnung sind veröffentlicht. Turm, Deck und Ausrüstung folgen Fotos und sind geschätzt.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, volume 3
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Growler (SS-215) | submarine | usa | 1942
+model gato42 usa48
+built 1941 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Lost west of the Philippines on 8 November 1944 with 86 men | Am 8. November 1944 westlich der Philippinen mit 86 Mann verloren
+en In the night of 7 February 1943 she rammed a Japanese escort whose machine guns swept her bridge. Her captain Howard Gilmore lay wounded and ordered “Take her down”. The boat dived without him and was saved. He was the first submariner of the war to receive the Medal of Honor.
+de In der Nacht des 7. Februar 1943 rammte sie ein japanisches Geleitschiff, dessen Maschinengewehre ihre Brücke bestrichen. Ihr Kommandant Howard Gilmore lag verwundet und befahl „Take her down“, taucht. Das Boot tauchte ohne ihn und war gerettet. Er erhielt als erster U-Boot-Mann des Krieges die Medal of Honor.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, volume 3
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Albacore | submarine | usa | 1942
+model gato42 usa48
+built 1942 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Sunk by a mine off Hokkaido on 7 November 1944 with 85 men | Am 7. November 1944 vor Hokkaido auf einer Mine gesunken, 85 Tote
+en On 19 June 1944 one torpedo of hers hit the Taiho, the newest carrier of Japan. Fuel fumes spread through the ship and hours later she blew up. The crew of the Albacore never learned of it. The wreck of the boat was found off Hokkaido in 2022 and confirmed in 2023.
+de Am 19. Juni 1944 traf einer ihrer Torpedos die Taiho, den neuesten Flugzeugträger Japans. Treibstoffdämpfe breiteten sich im Schiff aus, und Stunden später flog es in die Luft. Die Besatzung der Albacore erfuhr nie davon. Das Wrack des Bootes wurde 2022 vor Hokkaido gefunden und 2023 bestätigt.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Barb | submarine | usa | 1942
+model gato42 usa48
+built 1942 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Handed over to Italy in 1954 as the Enrico Tazzoli | 1954 als Enrico Tazzoli an Italien übergeben
+en Under Eugene Fluckey she became the terror of the last year of the war. In September 1944 she sank the carrier Unyo, in January 1945 she stole into a Chinese harbour full of ships. She was the first submarine to fire rockets at the shore, and in July 1945 eight of her men blew up a train on Sakhalin.
+de Unter Eugene Fluckey wurde sie zum Schrecken des letzten Kriegsjahres. Im September 1944 versenkte sie den Flugzeugträger Unyo, im Januar 1945 schlich sie sich in einen chinesischen Hafen voller Schiffe. Als erstes U-Boot schoss sie Raketen auf die Küste, und im Juli 1945 sprengten acht ihrer Männer auf Sachalin einen Zug.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
+
+= steel:Cod | submarine | usa | 1943
+model gato42 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Preserved at Cleveland, Ohio | Erhalten in Cleveland, Ohio
+en She made seven patrols and sank a destroyer in May 1944. In July 1945 she took the 56 men of the Dutch submarine O 19 off a reef in the South China Sea, the only rescue of a submarine’s crew by another submarine. She lies at Cleveland and still has all her ladders and hatches as in the war.
+de Sie fuhr sieben Feindfahrten und versenkte im Mai 1944 einen Zerstörer. Im Juli 1945 holte sie die 56 Mann des niederländischen U-Bootes O 19 von einem Riff im Südchinesischen Meer, die einzige Rettung einer U-Boot-Besatzung durch ein anderes U-Boot. Sie liegt in Cleveland, mit allen Leitern und Luken wie im Krieg.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://www.usscod.org/ USS Cod Submarine Memorial
+
+= steel:Darter | submarine | usa | 1943
+model gato42 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Run aground in the Palawan Passage on 24 October 1944 and given up | Am 24. Oktober 1944 in der Palawan-Straße gestrandet und aufgegeben
+en At dawn on 23 October 1944 she and the Dace met the Japanese fleet on its way to Leyte. She sank the flagship Atago and crippled the Takao, the first blows of the battle of Leyte Gulf. Hunting the cripple by night she ran on a reef. The Dace took off all her men.
+de Im Morgengrauen des 23. Oktober 1944 trafen sie und die Dace auf die japanische Flotte auf dem Weg nach Leyte. Sie versenkte das Flaggschiff Atago und beschädigte die Takao schwer, die ersten Schläge der Schlacht im Golf von Leyte. Bei der nächtlichen Jagd lief sie auf ein Riff. Die Dace nahm alle ihre Männer auf.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Drum | submarine | usa | 1941
+model gato42 usa48
+built 1941 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Preserved at Mobile, Alabama | Erhalten in Mobile, Alabama
+en The first boat of the Gato class to go to war, in April 1942. On her first patrol she sank the seaplane carrier Mizuho. She stands ashore beside the battleship Alabama at Mobile, the oldest American fleet submarine that is preserved.
+de Das erste Boot der Gato-Klasse, das in den Krieg fuhr, im April 1942. Auf der ersten Fahrt versenkte sie den Seeflugzeugträger Mizuho. Sie steht in Mobile an Land neben dem Schlachtschiff Alabama, das älteste erhaltene amerikanische Flotten-U-Boot.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Silversides | submarine | usa | 1941
+model gato42 usa48
+built 1941 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Preserved at Muskegon, Michigan | Erhalten in Muskegon, Michigan
+en She fought from April 1942 to the end and sank 23 ships, more than any other submarine that still exists. On Christmas Eve 1942 a sailor’s appendix was removed on the table of the wardroom while the boat lay submerged. The next morning she was in action again.
+de Sie kämpfte vom April 1942 bis zum Ende und versenkte 23 Schiffe, mehr als jedes andere U-Boot, das noch besteht. Am Heiligabend 1942 wurde einem Seemann auf dem Tisch der Offiziersmesse der Blinddarm entfernt, während das Boot getaucht war. Am nächsten Morgen war sie wieder im Gefecht.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Trigger | submarine | usa | 1942
+model gato42 usa48
+built 1941 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Sunk in the East China Sea on 28 March 1945 with 89 men | Am 28. März 1945 im Ostchinesischen Meer versenkt, 89 Tote
+en In June 1943 she lay for weeks off the entrance to Tokyo Bay and hit the carrier Hiyo. Edward Beach, who served in her for two years, wrote of her in his book Submarine. She had sunk 18 ships when ships and aircraft caught her on her twelfth patrol.
+de Im Juni 1943 lag sie wochenlang vor der Einfahrt zur Bucht von Tokio und traf den Flugzeugträger Hiyo. Edward Beach, der zwei Jahre auf ihr diente, erzählt von ihr in seinem Buch Submarine. Sie hatte 18 Schiffe versenkt, als Schiffe und Flugzeuge sie auf der zwölften Fahrt stellten.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Cavalla | submarine | usa | 1944
+model gato42 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Preserved at Galveston, Texas | Erhalten in Galveston, Texas
+en On her first patrol she found the Japanese fleet on its way to the Marianas and reported it. On 19 June 1944 she hit the carrier Shokaku, a veteran of Pearl Harbor, with three torpedoes and sank her. In 1953 she was rebuilt to hunt submarines, and so she stands in Seawolf Park at Galveston.
+de Auf ihrer ersten Fahrt fand sie die japanische Flotte auf dem Weg zu den Marianen und meldete sie. Am 19. Juni 1944 traf sie den Flugzeugträger Shokaku, der schon Pearl Harbor angegriffen hatte, mit drei Torpedos und versenkte ihn. 1953 wurde sie zur U-Boot-Jagd umgebaut, und so steht sie im Seawolf Park in Galveston.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Cobia | submarine | usa | 1944
+model gato42 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Preserved at Manitowoc, Wisconsin | Erhalten in Manitowoc, Wisconsin
+en On 18 July 1944 she sank the transport Nissho Maru with a tank regiment bound for Iwo Jima. 28 tanks went down with the ship. She lies at Manitowoc on Lake Michigan, where 28 of her sisters were built, and her radar is one of the oldest that still works.
+de Am 18. Juli 1944 versenkte sie den Transporter Nissho Maru mit einem Panzerregiment für Iwojima. 28 Panzer gingen mit dem Schiff unter. Sie liegt in Manitowoc am Michigansee, wo 28 ihrer Schwestern gebaut wurden, und ihr Radar ist eines der ältesten, die noch arbeiten.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Dace | submarine | usa | 1943
+model gato42 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Handed over to Italy in 1955 as the Leonardo da Vinci | 1955 als Leonardo da Vinci an Italien übergeben
+en With the Darter she attacked the Japanese fleet in the Palawan Passage on 23 October 1944. Four of her torpedoes sank the heavy cruiser Maya in minutes. When the Darter ran on a reef the next night, she took the whole crew aboard and reached Australia with twice her number of men.
+de Mit der Darter griff sie am 23. Oktober 1944 in der Palawan-Straße die japanische Flotte an. Vier ihrer Torpedos versenkten den Schweren Kreuzer Maya in Minuten. Als die Darter in der nächsten Nacht auf ein Riff lief, nahm sie deren ganze Besatzung auf und erreichte Australien mit doppelt so vielen Männern wie sonst.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Flasher | submarine | usa | 1943
+model gato42 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Sold for scrap in 1963, her bridge stands at Groton | 1963 zum Abbruch verkauft, ihre Brücke steht in Groton
+en The only American submarine that sank more than 100,000 tons by the count made after the war. In December 1944 she caught two convoys of tankers off Indochina and sent six of them down, and with them oil that Japan could no longer replace.
+de Das einzige amerikanische U-Boot, das nach der Zählung der Nachkriegszeit mehr als 100.000 Tonnen versenkte. Im Dezember 1944 fing sie vor Indochina zwei Geleitzüge mit Tankern ab und versenkte sechs davon, und mit ihnen Öl, das Japan nicht mehr ersetzen konnte.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+
+= steel:Flier | submarine | usa | 1943
+model gato42 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Sunk by a mine in the Balabac Strait on 13 August 1944 with 78 men | Am 13. August 1944 in der Balabac-Straße auf einer Mine gesunken, 78 Tote
+en She sank within a minute. Fourteen men came to the surface, and eight of them swam for up to 18 hours to a coral island. They built a raft, met guerrillas and came home in the submarine Redfin. No other Americans returned from a submarine sunk on patrol without being prisoners. The wreck was found in 2009.
+de Sie sank in einer Minute. Vierzehn Mann kamen an die Oberfläche, acht von ihnen schwammen bis zu 18 Stunden zu einer Koralleninsel. Sie bauten ein Floß, trafen Guerillakämpfer und kamen mit dem U-Boot Redfin heim. Keine anderen Amerikaner kehrten von einem auf Feindfahrt gesunkenen U-Boot zurück, ohne in Gefangenschaft zu geraten. Das Wrack wurde 2009 gefunden.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Harder | submarine | usa | 1942
+model gato42 usa48
+built 1942 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 80 | 80
+fate Sunk off Luzon on 24 August 1944 with 79 men | Am 24. August 1944 vor Luzon versenkt, 79 Tote
+en “Hit ’em again, Harder” was her motto. Samuel Dealey hunted the hunters: he let destroyers run at him and fired at close range. In June 1944 he attacked five of them in four days off Tawi-Tawi, and the Japanese fleet sailed earlier than planned. A Japanese escort sank her with depth charges. Her wreck was found almost whole in 2024.
+de „Hit ’em again, Harder“ war ihr Wahlspruch. Samuel Dealey jagte die Jäger: Er ließ Zerstörer auf sich zulaufen und schoss aus nächster Nähe. Im Juni 1944 griff er vor Tawi-Tawi in vier Tagen fünf von ihnen an, und die japanische Flotte lief früher aus als geplant. Ein japanisches Geleitschiff versenkte sie mit Wasserbomben. Ihr Wrack wurde 2024 fast unversehrt gefunden.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. The guns of the single boats differed. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Die Geschütze der einzelnen Boote waren verschieden. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, volume 3
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Bowfin | submarine | usa | 1943
+model balao43 usa48
+built 1942 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Preserved at Pearl Harbor | Erhalten in Pearl Harbor
+en Launched on the first anniversary of the attack and called the Pearl Harbor Avenger. In nine patrols she sank 16 ships. One of them was the Tsushima Maru, which carried schoolchildren away from Okinawa in August 1944. The crew did not know it. About 1,500 people died.
+de Am ersten Jahrestag des Angriffs vom Stapel gelaufen und Rächer von Pearl Harbor genannt. Auf neun Fahrten versenkte sie 16 Schiffe. Eines davon war die Tsushima Maru, die im August 1944 Schulkinder von Okinawa wegbrachte. Die Besatzung wusste es nicht. Etwa 1500 Menschen starben.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://www.bowfin.org/ Pacific Fleet Submarine Museum, Pearl Harbor
+
+= steel:Skate (SS-305) | submarine | usa | 1943
+model balao43 usa48
+built 1943 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Sunk as a target on 5 October 1948 | Am 5. Oktober 1948 als Zielschiff versenkt
+en On Christmas Day 1943 she hit the giant battleship Yamato with a torpedo and put her in dock for months. In February 1944 she sank the cruiser Agano. She survived both atomic explosions at Bikini in 1946, the first with a wrecked upper deck, and sailed away under her own power.
+de Am ersten Weihnachtstag 1943 traf sie das Riesenschlachtschiff Yamato mit einem Torpedo und brachte es für Monate ins Dock. Im Februar 1944 versenkte sie den Kreuzer Agano. 1946 überstand sie vor Bikini beide Atomexplosionen, die erste mit zerstörtem Oberdeck, und fuhr mit eigener Kraft davon.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Tang | submarine | usa | 1943
+model balao43 usa48
+built 1943 | Mare Island Navy Yard, California | Mare Island, Marinewerft (Kalifornien)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Sunk by her own torpedo in the Formosa Strait on 24 October 1944 with 78 men | Am 24. Oktober 1944 in der Formosastraße vom eigenen Torpedo versenkt, 78 Tote
+en Richard O’Kane led her on five patrols, and in nine months she sank 24 ships by the count made after the war. Her last torpedo ran in a circle and hit her. Nine men lived, some of whom had climbed out of the wreck at 55 metres with breathing lungs. O’Kane came home from a prison camp and received the Medal of Honor.
+de Richard O’Kane führte sie auf fünf Fahrten, und in neun Monaten versenkte sie nach der Zählung der Nachkriegszeit 24 Schiffe. Ihr letzter Torpedo lief im Kreis und traf sie selbst. Neun Mann überlebten, einige von ihnen waren mit Tauchrettern aus dem Wrack in 55 Metern Tiefe aufgestiegen. O’Kane kam aus dem Gefangenenlager heim und erhielt die Medal of Honor.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Batfish | submarine | usa | 1943
+model balao43 usa48
+built 1943 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Preserved at Muskogee, Oklahoma | Erhalten in Muskogee, Oklahoma
+en In four nights of February 1945 she sank three Japanese submarines off the Philippines, found by the pulses of their own radar. No other submarine has done the like. She lies in a meadow at Muskogee, hundreds of kilometres from the sea.
+de In vier Nächten des Februars 1945 versenkte sie vor den Philippinen drei japanische U-Boote, die sie an den Impulsen ihres Radars erkannte. Kein anderes U-Boot hat Ähnliches erreicht. Sie liegt auf einer Wiese in Muskogee, Hunderte Kilometer vom Meer.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
+
+= steel:Archerfish | submarine | usa | 1943
+model balao43 usa48
+built 1943 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Sunk as a target on 19 October 1968 | Am 19. Oktober 1968 als Zielschiff versenkt
+en On 29 November 1944 she hit the carrier Shinano with four torpedoes on the first voyage of the giant. She was built on the hull of a third Yamato, and no submarine has ever sunk a larger ship. Japan had kept her so secret that the Navy would not at first believe the report. From 1960 the Archerfish measured the sea bed with a crew of volunteers without wives.
+de Am 29. November 1944 traf sie den Flugzeugträger Shinano auf dessen erster Fahrt mit vier Torpedos. Er war auf dem Rumpf einer dritten Yamato gebaut, und kein U-Boot hat je ein größeres Schiff versenkt. Japan hatte ihn so geheim gehalten, dass die Marine die Meldung zuerst nicht glauben wollte. Ab 1960 vermaß die Archerfish mit einer Besatzung aus ledigen Freiwilligen den Meeresboden.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
+
+= steel:Sealion (SS-315) | submarine | usa | 1944
+model balao43 usa48
+built 1943 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Sunk as a target on 8 July 1978 | Am 8. Juli 1978 als Zielschiff versenkt
+en Named after the first submarine lost in the war. On 21 November 1944 she sank the Kongo, the only battleship that an American submarine sank, and wrote the names of the four men killed in the first Sealion on her torpedoes. In September she had torpedoed a ship that carried prisoners of war and came back to pull 54 of them from the sea.
+de Nach dem ersten im Krieg verlorenen U-Boot benannt. Am 21. November 1944 versenkte sie die Kongo, das einzige Schlachtschiff, das ein amerikanisches U-Boot versenkte. Auf ihren Torpedos standen die Namen der vier Toten der ersten Sealion. Im September hatte sie ein Schiff mit Kriegsgefangenen torpediert und kam zurück, um 54 von ihnen aus dem Meer zu ziehen.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Cochino | submarine | usa | 1945
+model balao43 usa48
+built 1945 | Groton, Electric Boat | Groton, Electric Boat
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Sunk off Norway on 26 August 1949 after a battery explosion | Am 26. August 1949 nach einer Batterieexplosion vor Norwegen gesunken
+en Rebuilt with a snorkel and large batteries, she went to the edge of the Barents Sea to listen to Soviet signals. In a storm her battery caught fire and exploded. The Tusk took off the crew after fourteen hours, but seven men died in the sea.
+de Mit Schnorchel und großen Batterien umgebaut, fuhr sie an den Rand der Barentssee, um sowjetische Signale abzuhören. Im Sturm fing ihre Batterie Feuer und explodierte. Die Tusk nahm nach vierzehn Stunden die Besatzung auf, doch sieben Mann kamen im Meer um.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
+see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
+
+= steel:Pampanito | submarine | usa | 1943
+model balao43 usa48
+built 1943 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Preserved at San Francisco | Erhalten in San Francisco
+en Three days after an attack on a convoy she came back to the place in September 1944 and found men on rafts, British and Australian prisoners from the Burma railway whose ship had been sunk. She took 73 of them aboard. She lies at Fisherman’s Wharf in San Francisco.
+de Drei Tage nach einem Angriff auf einen Geleitzug kam sie im September 1944 an die Stelle zurück und fand Männer auf Flößen, britische und australische Gefangene von der Burma-Eisenbahn, deren Schiff versenkt worden war. Sie nahm 73 von ihnen auf. Sie liegt an der Fisherman’s Wharf in San Francisco.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Parche | submarine | usa | 1943
+model balao43 usa48
+built 1943 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Sold for scrap in 1970, her bridge stands at Pearl Harbor | 1970 zum Abbruch verkauft, ihre Brücke steht in Pearl Harbor
+en Before dawn on 31 July 1944 Lawson Ramage sent his men below and stayed on the bridge alone with a few. In 46 minutes he fired 19 torpedoes in the middle of a convoy whose ships tried to ram him. He was the first living submarine captain to receive the Medal of Honor. The boat survived both explosions at Bikini.
+de Vor dem Morgen des 31. Juli 1944 schickte Lawson Ramage seine Leute nach unten und blieb fast allein auf der Brücke. In 46 Minuten schoss er mitten in einem Geleitzug 19 Torpedos, während die Schiffe ihn zu rammen versuchten. Er war der erste lebende U-Boot-Kommandant mit der Medal of Honor. Das Boot überstand beide Explosionen vor Bikini.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
+
+= steel:Razorback | submarine | usa | 1944
+model balao43 usa48
+built 1944 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, 20 knots, 11,000 nautical miles | Vier Dieselmotoren, 20 Knoten, 11.000 Seemeilen
+crew 81 | 81
+fate Preserved at North Little Rock, Arkansas | Erhalten in North Little Rock, Arkansas
+en She lay in Tokyo Bay at the surrender of Japan. Rebuilt after the war, she went to Turkey in 1970 and served there as the Muratreis until 2001. No fleet submarine was in service for longer. In 2004 the town of North Little Rock brought her home across the Atlantic.
+de Sie lag bei der Kapitulation Japans in der Bucht von Tokio. Nach dem Krieg umgebaut, kam sie 1970 in die Türkei und diente dort bis 2001 als Muratreis. Kein Flotten-U-Boot war länger im Dienst. 2004 holte die Stadt North Little Rock sie über den Atlantik heim.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
+
+= steel:Torsk | submarine | usa | 1944
+model tench44 usa48
+built 1944 | Portsmouth Navy Yard, New Hampshire | Portsmouth, Marinewerft (New Hampshire)
+rig Four diesel engines, quiet electric motors without gears, 20 knots | Vier Dieselmotoren, leise Elektromotoren ohne Getriebe, 20 Knoten
+crew 81 | 81
+fate Preserved at Baltimore, Maryland | Erhalten in Baltimore, Maryland
+en On 14 August 1945 she sank two Japanese escorts with the first homing torpedoes, the last warships sunk in the war. Japan surrendered the next day. As a training boat she then dived more often than any other submarine before her, 11,884 times.
+de Am 14. August 1945 versenkte sie mit den ersten zielsuchenden Torpedos zwei japanische Geleitschiffe, die letzten im Krieg versenkten Kriegsschiffe. Am Tag darauf gab Japan auf. Als Schulboot tauchte sie dann öfter als jedes U-Boot vor ihr, 11.884 Mal.
+look Tower and deck follow the plans of the sister class Balao, with a gun before and behind the tower. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao, mit einem Geschütz vor und hinter dem Turm. Unter Wasser ist die Form geschätzt.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7

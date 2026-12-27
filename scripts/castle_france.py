@@ -210,7 +210,7 @@ def main(names):
             out += [len(points), len(faces), *(v for p in points for v in p), *body]
 
         feet = [[Polygon([local.transform(*p[:2]) for p in rings[0]]) for kind, rings in faces if kind == 2] for faces in found]
-        out += survey.around(name, 'fr', lon, lat, x, y, feet, close)
+        out += survey.around(name, 'fr', lon, lat, x, y, feet, close, math.inf)
         file = survey.root / f'public/castles/{name}.dem'
         base = np.fromfile(file, '<i2')[:survey.HEAD]
         assert max(map(abs, out)) < 32768 and math.isfinite(sum(out)), 'too far from the middle'
