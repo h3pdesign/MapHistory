@@ -34,7 +34,7 @@ SiCanosa 16.067 41.223 Canosa
 SiCefalu 14.023 38.040 Cefalù
 SiMahdia 11.062 35.505 Mahdia
 SiDjerba 10.858 33.875 Djerba~Dscherba
-SiTripoli 13.187 32.895 Tripoli~Tripolis
+SiTripoli 13.179 32.8965 Tripoli~Tripolis
 SiNocera 14.640 40.745 Nocera
 SiAmalfi 14.602 40.634 Amalfi
 SiRignano 15.587 41.678 Rignano

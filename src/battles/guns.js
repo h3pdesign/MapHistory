@@ -2,7 +2,7 @@
 // It shows the kind of gun, not proven pieces of every battery. null draws none: gunboats and mortar boats are ships.
 export const battleGuns={
   lutzen:['half-cartaun','half-cartaun'],nordlingen:['half-cartaun','half-cartaun'],
-  rivoli:['fr-4','at-6'],pyramids:['fr-4','half-cartaun'],marengo:['fr-8','at-6'],austerlitz:['fr-12','ru-6',{SA:'fr-8'}],jena:['fr-8','pr-6'],
+  lodi:['fr-8','at-6'],rivoli:['fr-4','at-6'],pyramids:['fr-4','half-cartaun'],marengo:['fr-8','at-6'],austerlitz:['fr-12','ru-6',{SA:'fr-8'}],jena:['fr-8','pr-6'],
   eylau:['fr-12','ru-12'],friedland:['fr-6','ru-12'],aspern:['fr-8','at-6'],wagram:['fr-12','at-12'],salamanca:['gb-9','fr-8'],borodino:['fr-12','ru-12'],
   vitoria:['fr-8','gb-9'],dresden:['fr-6','at-12'],leipzig:['fr-12','ru-12'],ligny:['fr-12','pr-6'],waterloo:['gb-9','fr-12','pr-6'],
   bullrun:['us-parrott-10','us-napoleon'],shiloh:['us-napoleon','us-napoleon',{WEB:'us-parrott-20',GUN:null}],

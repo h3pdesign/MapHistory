@@ -4,12 +4,20 @@ import {hullOf} from '../sailHulls.js'
 // `sea` marks battles between ships, which have no terrain.
 // `at` is the battlefield, which ties events of History of the World to the battle.
 export const battles=[
+  {id:'marathon',year:-490,at:[23.97,38.12],name:['Marathon','Marathon'],date:['September 490 BC','September 490 v. Chr.'],place:['Attica, Greece','Attika, Griechenland'],
+    sides:['Athens and Plataea against Persia','Athen und Platäa gegen Persien'],outcome:['The Athenians run at a larger army, lose their centre and win on the wings.','Die Athener greifen ein größeres Heer im Lauf an, verlieren die Mitte und siegen auf den Flügeln.']},
   {id:'salamis',sea:true,year:-480,at:[23.557,37.959],name:['Salamis','Salamis'],date:['September 480 BC','September 480 v. Chr.'],place:['Strait of Salamis, Greece','Meerenge von Salamis, Griechenland'],
     sides:['Greeks against the Persian fleet','Griechen gegen die persische Flotte'],outcome:['Themistocles lures the larger fleet into the strait, where it cannot turn. Xerxes watches from his throne on the shore.','Themistokles lockt die größere Flotte in die Meerenge, wo sie nicht wenden kann. Xerxes sieht von seinem Thron am Ufer zu.']},
   {id:'ecnomus',sea:true,year:-256,at:[13.95,37.05],name:['Cape Ecnomus','Kap Ecnomus'],date:['256 BC','256 v. Chr.'],place:['Off Licata, Sicily','Vor Licata, Sizilien'],
     sides:['Rome against Carthage','Rom gegen Karthago'],outcome:['Nearly 700 warships and 290,000 men, if Polybius is right. Three battles at once, and Rome wins the way to Africa.','Fast 700 Kriegsschiffe und 290 000 Mann, wenn Polybios recht hat. Drei Schlachten zugleich, und Rom gewinnt den Weg nach Afrika.']},
+  {id:'cannae',year:-216,at:[16.13,41.31],name:['Cannae','Cannae'],date:['2 August 216 BC','2. August 216 v. Chr.'],place:['Apulia, Italy','Apulien, Italien'],
+    sides:['Carthage against Rome','Karthago gegen Rom'],outcome:['Hannibal surrounds an army almost twice the size of his own and destroys it.','Hannibal umfasst ein fast doppelt so großes Heer und vernichtet es.']},
   {id:'actium',sea:true,year:-31,at:[20.714,38.94],name:['Actium','Actium'],date:['2 September 31 BC','2. September 31 v. Chr.'],place:['Entrance of the Ambracian Gulf, Greece','Eingang des Ambrakischen Golfs, Griechenland'],
     sides:['Octavian against Antony and Cleopatra','Octavian gegen Antonius und Kleopatra'],outcome:['Cleopatra sails through the fighting and away, and Antony follows her. Rome has one master.','Kleopatra segelt mitten durch den Kampf davon, und Antonius folgt ihr. Rom hat nur noch einen Herrn.']},
+  {id:'hastings',year:1066,at:[.488,50.912],name:['Hastings','Hastings'],date:['14 October 1066','14. Oktober 1066'],place:['Battle, Sussex, England','Battle, Sussex, England'],
+    sides:['Normandy against England','Normandie gegen England'],outcome:['The English shield wall holds almost all day. Harold falls, and William becomes king of England.','Der englische Schildwall hält fast den ganzen Tag. Harald fällt, und Wilhelm wird König von England.']},
+  {id:'agincourt',year:1415,at:[2.14,50.46],name:['Agincourt','Azincourt'],date:['25 October 1415','25. Oktober 1415'],place:['Pas-de-Calais, France','Pas-de-Calais, Frankreich'],
+    sides:['England against France','England gegen Frankreich'],outcome:['Between two woods the French knights sink into the mud under the arrows of Henry V’s archers.','Zwischen zwei Wäldern versinken die französischen Ritter unter den Pfeilen der Schützen Heinrichs V. im Schlamm.']},
   {id:'lepanto',sea:true,year:1571,at:[21.2,38.23],name:['Lepanto','Lepanto'],date:['7 October 1571','7. Oktober 1571'],place:['Gulf of Patras, Greece','Golf von Patras, Griechenland'],
     sides:['Holy League against the Ottoman Empire','Heilige Liga gegen das Osmanische Reich'],outcome:['The last great battle of galleys. Six Venetian galleasses break the Ottoman line, and two flagships fight it out deck to deck.','Die letzte große Galeerenschlacht. Sechs venezianische Galeassen sprengen die osmanische Linie, und zwei Flaggschiffe kämpfen Deck an Deck.']},
   {id:'armada',sea:true,year:1588,at:[2.1,51.02],name:['The Spanish Armada','Die Spanische Armada'],date:['7 and 8 August 1588','7. und 8. August 1588'],place:['Calais to Gravelines, France','Calais bis Gravelines, Frankreich'],
@@ -52,6 +60,8 @@ export const battles=[
     sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Bridport chases a French fleet to its own coast, takes three ships and lets nine escape.','Bridport jagt eine französische Flotte bis vor ihre Küste, erobert drei Schiffe und lässt neun entkommen.']},
   {id:'hyeres',sea:true,year:1795,at:[6.55,43.1],name:['Hyères Islands','Hyèrische Inseln'],date:['13 July 1795','13. Juli 1795'],place:['Mediterranean, off Fréjus, France','Mittelmeer, vor Fréjus, Frankreich'],
     sides:['Britain and Naples against France','Großbritannien und Neapel gegen Frankreich'],outcome:['The fastest British ships catch the French fleet, and the admiral calls them back from far behind.','Die schnellsten Briten holen die französische Flotte ein, da ruft ihr Admiral sie von weit hinten zurück.']},
+  {id:'lodi',year:1796,at:[9.509,45.319],name:['Lodi','Lodi'],date:['10 May 1796','10. Mai 1796'],place:['Lombardy, Italy','Lombardei, Italien'],
+    sides:['France against Austria','Frankreich gegen Österreich'],outcome:['French grenadiers storm a long wooden bridge into the fire of fourteen guns, and Bonaparte begins to believe in his star.','Französische Grenadiere stürmen eine lange Holzbrücke im Feuer von vierzehn Geschützen, und Bonaparte beginnt an seinen Stern zu glauben.']},
   {id:'audierne',sea:true,year:1797,at:[-4.45,47.9],name:['Droits de l’Homme','Droits de l’Homme'],date:['13 and 14 January 1797','13. und 14. Januar 1797'],place:['Bay of Audierne, Brittany','Bucht von Audierne, Bretagne'],
     sides:['Britain against France','Großbritannien gegen Frankreich'],outcome:['Two frigates fight a ship of the line through a night of storm until all three are among the breakers.','Zwei Fregatten bekämpfen eine Sturmnacht lang ein Linienschiff, bis alle drei vor der Brandung stehen.']},
   {id:'rivoli',year:1797,at:[10.81,45.57],name:['Rivoli','Rivoli'],date:['14 January 1797','14. Januar 1797'],place:['Veneto, Italy','Venetien, Italien'],
@@ -204,6 +214,8 @@ export const battles=[
     sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['250 ships meet in the largest naval battle of the First World War. Britain loses more ships and men, but the blockade of Germany holds.','250 Schiffe treffen in der größten Seeschlacht des Ersten Weltkriegs aufeinander. Die Briten verlieren mehr Schiffe und Männer, doch die Blockade Deutschlands bleibt.']},
   {id:'riverplate',sea:true,year:1939,at:[-51,-34.9],name:['River Plate','Río de la Plata'],date:['13 to 17 December 1939','13. bis 17. Dezember 1939'],place:['South Atlantic, off Uruguay','Südatlantik, vor Uruguay'],
     sides:['Britain and New Zealand against Germany','Großbritannien und Neuseeland gegen Deutschland'],outcome:['Three smaller cruisers fight the Admiral Graf Spee and follow her to Montevideo. Four days later her captain blows her up.','Drei kleinere Kreuzer stellen die Admiral Graf Spee und folgen ihr bis Montevideo. Vier Tage später sprengt ihr Kapitän sie.']},
+  {id:'bismarck',sea:true,year:1941,at:[-16.2,48.17],near:[[-31.85,63.33,1],[-36.7,57.25,6],[-15.9,47.8,8],[-16.2,48.17,10]],name:['Hunt for the Bismarck','Jagd auf die Bismarck'],date:['24 to 27 May 1941','24. bis 27. Mai 1941'],place:['North Atlantic','Nordatlantik'],
+    sides:['Britain against Germany','Großbritannien gegen Deutschland'],outcome:['The Bismarck sinks the Hood. Three days later a torpedo jams her rudders, and the British fleet sinks her. 115 of more than 2,200 men live.','Die Bismarck versenkt die Hood. Drei Tage später blockiert ein Torpedo ihre Ruder, und die britische Flotte versenkt sie. 115 von mehr als 2200 Mann überleben.']},
   {id:'midway',sea:true,year:1942,at:[-178.5,28.8],name:['Midway','Midway'],date:['4 to 7 June 1942','4. bis 7. Juni 1942'],place:['Pacific Ocean, north of Midway','Pazifik, nördlich von Midway'],
     sides:['Japan against the United States','Japan gegen die Vereinigten Staaten'],outcome:['In a few minutes dive bombers set three Japanese carriers on fire, in the evening the fourth. Japan loses the lead at sea in the Pacific.','In wenigen Minuten setzen Sturzkampfbomber drei japanische Träger in Brand, am Abend den vierten. Japan verliert die Führung zur See im Pazifik.']},
   {id:'leyte',sea:true,year:1944,at:[125.5,10.8],near:[[125.35,10.25],[126.3,11.4]],name:['Leyte Gulf','Golf von Leyte'],date:['24 and 25 October 1944','24. und 25. Oktober 1944'],place:['Philippines','Philippinen'],
@@ -214,19 +226,19 @@ export const battles=[
     sides:['Americans against Germany','Amerikaner gegen Deutschland'],outcome:['The first wave is shot down at low tide. Small groups climb the bluffs between the strongpoints and save the landing.','Die erste Welle wird bei Niedrigwasser zusammengeschossen. Kleine Gruppen ersteigen die Hänge zwischen den Stützpunkten und retten die Landung.']}
 ]
 
-// The groups of the battles in their order, each with its colour and,
-// where the name is long, a short one for the start page, which opens on the group marked first. A war without a battle is left out.
+// The groups of the battles in their order, each with its colour. A war without a battle is left out.
 export const wars=[
-  {name:'Naval battles of antiquity',short:['Antiquity at sea','Antike zur See'],tone:'#7c4b8c',fits:b=>b.year<500,sea:true},
-  {name:'Galleys and galleons, 1500–1600',short:['Naval 1500–1600','Seekrieg 1500–1600'],tone:'#2f6f9f',fits:b=>b.sea&&b.year>1499&&b.year<1601,sea:true},
+  {name:'Naval battles of antiquity',tone:'#7c4b8c',fits:b=>b.sea&&b.year<500,sea:true},
+  {name:'Ancient and medieval battles',tone:'#a3522c',fits:b=>!b.sea&&b.year<1500},
+  {name:'Galleys and galleons, 1500–1600',tone:'#2f6f9f',fits:b=>b.sea&&b.year>1499&&b.year<1601,sea:true},
   {name:'Thirty Years’ War',tone:'#8f5b10',fits:b=>!b.danish&&b.year>1617&&b.year<1649},
-  {name:'Danish naval battles, 1644–1849',short:['Denmark at sea','Dänemark zur See'],tone:'#a3423f',fits:b=>b.danish,sea:true},
-  {name:'Naval battles, 1666–1781',short:['Naval 1666–1781','Seekrieg 1666–1781'],tone:'#3f5c9a',fits:b=>b.sea&&!b.danish&&b.year>1649&&b.year<1790,sea:true},
-  {name:'Napoleonic battles at sea',short:['Napoleon at sea','Napoleon zur See'],tone:'#1a6c80',fits:b=>b.sea&&!b.apart&&b.year>1790&&b.year<1816,sea:true},
-  {name:'Other naval battles, 1799–1815',short:['Naval 1799–1815','Seekrieg 1799–1815'],tone:'#116654',fits:b=>b.apart&&b.year>1790&&b.year<1816,sea:true},
-  {name:'Napoleonic battles on land',short:['Napoleon on land','Napoleon an Land'],first:true,tone:'#2a6099',fits:b=>!b.sea&&b.year>1790&&b.year<1816},
+  {name:'Danish naval battles, 1644–1849',tone:'#a3423f',fits:b=>b.danish,sea:true},
+  {name:'Naval battles, 1666–1781',tone:'#3f5c9a',fits:b=>b.sea&&!b.danish&&b.year>1649&&b.year<1790,sea:true},
+  {name:'Napoleonic battles at sea',tone:'#1a6c80',fits:b=>b.sea&&!b.apart&&b.year>1790&&b.year<1816,sea:true},
+  {name:'Other naval battles, 1799–1815',tone:'#116654',fits:b=>b.apart&&b.year>1790&&b.year<1816,sea:true},
+  {name:'Napoleonic battles on land',tone:'#2a6099',fits:b=>!b.sea&&b.year>1790&&b.year<1816},
   {name:'American Civil War',tone:'#a03a3f',fits:b=>!b.apart&&b.year>1860&&b.year<1866},
-  {name:'Naval battles, 1827–1905',short:['Naval 1827–1905','Seekrieg 1827–1905'],tone:'#2f5f8f',fits:b=>b.apart&&!b.danish&&b.year>1815&&b.year<1906,sea:true},
+  {name:'Naval battles, 1827–1905',tone:'#2f5f8f',fits:b=>b.apart&&!b.danish&&b.year>1815&&b.year<1906,sea:true},
   {name:'Franco-Prussian War',tone:'#64509c',fits:b=>b.year===1870},
   {name:'First World War',tone:'#9a3f78',fits:b=>b.year>1913&&b.year<1919},
   {name:'Second World War',tone:'#5d6470',fits:b=>b.year>1938&&b.year<1946}
@@ -235,9 +247,14 @@ export const wars=[
 /** The year of a battle as text: 1805, 480 BC. */
 export const yearText=(year,german)=>year<0?-year+(german?' v. Chr.':' BC'):String(year)
 
-// near lists more places of the same battle whose events open it.
+// near lists more places of the same battle whose events open it, with the phase to begin with.
 // Naval battles have the kind w. The battle that an event of History of the World describes, if it has its own page.
-export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06)):undefined
+const here=(lon,lat)=>([x,y])=>Math.hypot((x-lon)*.65,y-lat)<.06
+export const battleOf=([year,,,kind,,lon,lat])=>kind==='b'||kind==='w'?battles.find(b=>b.year===year&&[b.at,...b.near||[]].some(here(lon,lat))):undefined
+export const phaseOf=(battle,[,,,,,lon,lat])=>battle.near?.find(here(lon,lat))?.[2]
+
+// Battles without a model of their own in the register.
+export const unarmed=new Set(['marathon','shiloh','wilderness'])
 
 export async function loadBattle(id){
   const {default:data}=await import(`./${id}.js`),{sea}=data,{year}=battles.find(b=>b.id===id)

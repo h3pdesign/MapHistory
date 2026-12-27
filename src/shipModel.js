@@ -24,7 +24,7 @@ export const modelOf={136:['four',1],130:['four',.97],120:['three',1.08],112:['t
 addHulls(classes,modelOf)
 /** Kind of model of a ship: hull names the form of her navy and time, see src/sailHulls.js. */
 export const formOf=ship=>ship.hull&&modelOf[ship.hull+' '+ship.kind]?ship.hull+' '+ship.kind:ship.kind
-export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:25,oak:26,oakGreen:27,oakBlue:28,...oaredLooks}
+export const lookOf={chequer:0,black:1,yellow1:2,yellow2:3,red1:4,spanish3:5,trinidad:6,white1:25,oak:26,sovereign:26,oakGreen:27,oakBlue:28,...oaredLooks}
 const pitch=3.5
 /**
  * A class for one ship, from her length on the gun deck, her beam and the ports on a side of the lowest gun deck, 0 if unknown.
@@ -37,11 +37,13 @@ export function ownKind(kind,[length,beam,ports]){
   return own
 }
 const place=[.355,-.045,-.325]
+/** The measures of a kind and their scale, for src/warshipModel.js. */
+export function measuresOf(kind){const [name,scale]=modelOf[kind];return {...classes[name],scale}}
 // Distance from the middle of the next port in the shader below, for ports so many metres apart
 const row=gap=>{const metres=gap.toFixed(3).replace(/00$/,'');return `abs(fract(q.x/${metres}-shift)-.5)*${metres}`}
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 
-function shape(c){
+export function shape(c){
   const {L,B}=c,f=c.form||plain
   // Upper edge from stern to bow: [up to this place, height]
   const [royal,poop,quarter,fore]=f.at

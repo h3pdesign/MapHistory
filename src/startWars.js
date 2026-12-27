@@ -8,6 +8,7 @@ export const startWars=[
   ['#jutland','battles/jutland-thumb.webp','1916','Jutland','Skagerrak'],
   ['#riverplate','battles/riverplate-thumb.webp','1939','River Plate','Río de la Plata'],
   ['#history?area=ĉ&raids=aircraft','bombing/planes/lancaster.webp','1940–1945','Aircraft in 3D','Flugzeuge in 3D'],
+  ['#bismarck','battles/bismarck-thumb.webp','1941','Hunt for the Bismarck','Jagd auf die Bismarck'],
   ['#midway','battles/midway-thumb.webp','1942','Midway','Midway'],
   ['#dday','battles/dday-thumb.webp','1944','D-Day','D-Day'],
   ['#leyte','battles/leyte-thumb.webp','1944','Leyte Gulf','Golf von Leyte']

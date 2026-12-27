@@ -773,3 +773,59 @@ Rex and Conte di Savoia | Rex, Savoia | Rex, Savoia
 The Great Britain to Melbourne | Great Britain | Great Britain
 Secret voyage of the Queen Elizabeth | Queen Elizabeth | Queen Elizabeth
 Last voyage of the Waratah | Waratah | Waratah
+Brass and cloth for gold | Brass for gold | Messing gegen Gold
+Brazilian sugar to Lisbon | Brazilian sugar | Brasilianischer Zucker
+Calcutta to Guyana and Trinidad | Calcutta to Guyana | Kalkutta – Guyana
+Chinese junks to Manila | Junks to Manila | Dschunken nach Manila
+Cloth, guns and metal from Liverpool | Cloth and guns | Stoffe und Waffen
+Containers round the Cape | Round the Cape | Um das Kap
+Containers, Shanghai to Los Angeles | To Los Angeles | Nach Los Angeles
+Containers, Shanghai to New York by Panama | To New York | Nach New York
+Containers, Shanghai to Rotterdam by Suez | To Rotterdam | Nach Rotterdam
+Cotton from New Orleans to Liverpool | American cotton | Amerikanische Baumwolle
+Cotton and pepper from India | Cotton and pepper | Baumwolle und Pfeffer
+Freight trains from Chongqing to Duisburg | Trains to Duisburg | Güterzüge nach Duisburg
+Horses, cattle and sugar cane go west | Horses and cattle | Pferde und Rinder
+Iron ore from Australia to China | Australian ore | Australisches Erz
+Iron ore from Brazil to China | Brazilian ore | Brasilianisches Erz
+Jamaican sugar to Liverpool | Jamaican sugar | Zucker aus Jamaika
+Kilwa and Zanzibar to Muscat | Zanzibar to Muscat | Sansibar – Maskat
+London to Bombay through the canal | London to Bombay | London – Bombay
+Luanda to Rio de Janeiro | Luanda to Rio | Luanda – Rio
+Machine-made cloth to Calcutta | Machine-made cloth | Maschinenstoffe
+Mozambique to Rio de Janeiro | Mozambique to Rio | Mosambik – Rio
+New York to San Francisco | Through Panama | Durch Panama
+People sold to the north | Sahara slave trade | Sklavenhandel der Sahara
+Plantation rubber from Malaya | Malayan rubber | Kautschuk aus Malaya
+Sea otter furs for Canton | Sea otter furs | Seeotterfelle
+Sweet potatoes for Fujian | Sweet potatoes | Süßkartoffeln
+Silk and porcelain back to Acapulco | Manila galleon | Manila-Galeone
+The ship of Belitung | Ship of Belitung | Schiff von Belitung
+Tea steamers from Shanghai | Tea steamers | Teedampfer
+Saltpetre from Iquique to Hamburg | Saltpetre | Salpeter
+HMS Jersey home from São Tomé | HMS Jersey | HMS Jersey
+Clock of Huygens to Candia | Huygens’ clock | Huygens’ Uhr
+The Alcmaer to the Cape | Alcmaer outward | Hinreise der Alcmaer
+The Alcmaer home to Texel | Alcmaer home | Heimreise der Alcmaer
+Halley to the ice of the south | Halley goes south | Halley fährt südwärts
+Halley home by St Helena and Newfoundland | Halley returns | Halleys Heimreise
+From Gibraltar to the rocks of Scilly | Shovell’s fleet | Shovells Flotte
+East to Chile and back | Anson’s search | Ansons Suche
+H1 out on the Centurion | H1 to Lisbon | H1 nach Lissabon
+H1 home on the Orford | H1 home | H1 heimwärts
+H4 on HMS Deptford | H4 to Jamaica | H4 nach Jamaika
+H4 on the Merlin | H4 home | H4 heimwärts
+H4 on HMS Tartar | H4 to Barbados | H4 nach Barbados
+Maskelyne to St Helena | Maskelyne outward | Maskelynes Hinreise
+Maskelyne home to Plymouth | Maskelyne returns | Maskelynes Heimreise
+Maskelyne on the Princess Louisa | Maskelyne to Barbados | Maskelyne nach Barbados
+Niebuhr on the Grønland to Marseille | Niebuhr | Niebuhr
+Courtanvaux on the Aurore | Aurore | Aurore
+Cassini on the Enjouée | Enjouée | Enjouée
+The Isis to the Caribbean | Isis outward | Hinreise der Isis
+The Isis home by Newfoundland | Isis home | Heimreise der Isis
+The Flore to Martinique | Flore to Martinique | Flore nach Martinique
+The Flore to Iceland and Copenhagen | Flore to Iceland | Flore nach Island
+68 clocks from Pulkovo, 16 times | Struve’s 68 clocks | Struves 68 Uhren
+42 clocks to Greenwich, 16 times | Struve’s 42 clocks | Struves 42 Uhren
+Signals from Valentia to Newfoundland | Atlantic cable | Atlantikkabel

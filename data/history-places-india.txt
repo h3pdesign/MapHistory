@@ -53,7 +53,8 @@ IndPatan 72.1017 23.8589 Patan
 IndBelur 75.865 13.165 Belur
 IndTarain 76.94 29.8 Tarain · Taraori
 IndPalampet 79.9432 18.2591 Palampet
-IndDelhi 77.21 28.64 Delhi
+IndDelhi 77.185 28.524 Delhi
+IndShahjahanabad 77.24 28.655 Delhi
 IndKonark 86.0947 19.8875 Konark
 IndDevagiri 75.213 19.943 Devagiri · Daulatabad
 IndChittor 74.646 24.887 Chittor
@@ -91,7 +92,7 @@ IndPondicherry 79.833 11.934 Pondicherry
 IndBijapur 75.721 16.826 Bijapur
 IndGolconda 78.401 17.383 Golconda~Golkonda
 IndGingee 79.418 12.252 Gingee
-IndCalcutta 88.342 22.57 Calcutta · Kolkata
+IndCalcutta 88.3475 22.5725 Calcutta · Kolkata
 IndAnandpur 76.52 31.235 Anandpur
 IndBurhanpur 76.23 21.31 Burhanpur
 IndKashmir 74.8 34.09 Srinagar

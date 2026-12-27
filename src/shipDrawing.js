@@ -1,6 +1,7 @@
-import {createElement,Maximize,ZoomIn,ZoomOut} from 'lucide'
+import {createElement,RotateCcw,ZoomIn,ZoomOut} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {ink} from './resolution/pen.js'
+import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import './resolution.css'
 
 const t=([en,de])=>language==='de'?de:en
@@ -70,8 +71,8 @@ export function createDrawing(host,ship){
     svg.classList.add('resSheet')
     svg.setAttribute('aria-label',t(sheets[state.sheet]))
     const box=svg.getAttribute('viewBox').split(' ').map(Number),old=view
-    // Wide sheets need less height.
-    stage.style.maxHeight=Math.max(220,stage.clientWidth*box[3]/box[2])+'px'
+    // Wide sheets need less height, but a long ship keeps room above and below it, so that zooming in shows more than a strip.
+    stage.style.maxHeight=Math.max(280,stage.clientWidth*Math.max(.56,box[3]/box[2]))+'px'
     whole=fit(box)
     view=keep&&old?old:whole
     stage.prepend(svg)
@@ -233,11 +234,14 @@ export function createDrawing(host,ship){
     return make('div','resTable',make('table','',make('thead','',row('th',t(['Measure','Maß']),t(ship.checked.written),t(['Measured on this page’s drawing','In der Zeichnung dieser Seite gemessen']),t(['Difference','Abweichung']))),
       make('tbody','',...ship.checked.rows.map(([name,old,was,is,plain])=>row('td',t(name),inches(old),plain?n(is,0):foot===1?`${n(is)} m`:`${n(is)} ${t(['ft','Fuß'])} (${n(is*foot,2)} m)`,off(is,was))))))
   }
+  // The full screen holds the drawing with its switches and what is said about the chosen part.
+  const draws=make('div','resDraw',make('div','resLeft',options,key,stage,note),info),full=on=>on?draws.prepend(bar):draws.before(bar)
   const words=()=>{
+    leaveFullScreen()
     root.replaceChildren(
       make('div','resHead',make('small','',t(ship.head.small)),make('h2','',t(ship.head.title)),make('p','',t(ship.head.text)),
         make('dl','resFacts',...ship.head.facts.map(([a,b])=>make('div','',make('dt','',t(a)),make('dd','',t(b)))))),
-      bar,make('div','resDraw',make('div','resLeft',options,key,stage,note),info),
+      bar,draws,
       make('details','resAll',make('summary','',t(['All parts on this sheet','Alle Teile auf diesem Blatt'])),chips),
       make('section','',make('h3','',t(ship.checked.title||['Checked against the original','Am Original geprüft'])),make('p','',t(ship.checked.text)),checked(),make('h4','',t(['What stays uncertain','Was unsicher bleibt'])),make('ul','',...doubts.map(d=>make('li','',t(d))))),
       make('section','',make('h3','',t(['The life of the ship','Das Leben des Schiffes'])),make('ol','resStory',...story.map(([year,name,text])=>make('li','',make('time','',year),make('div','',make('strong','',t(name)),make('p','',t(text))))))),
@@ -249,18 +253,20 @@ export function createDrawing(host,ship){
       b.title=t(name)
       return b
     }
-    stage.replaceChildren(label,make('div','resZoom',control(ZoomIn,['Zoom in','Vergrößern'],()=>zoom(1.6)),control(ZoomOut,['Zoom out','Verkleinern'],()=>zoom(1/1.6)),control(Maximize,['Whole sheet','Ganzes Blatt'],()=>look(whole))))
+    stage.replaceChildren(label,make('div','resZoom',control(ZoomIn,['Zoom in','Vergrößern'],()=>zoom(1.6)),control(ZoomOut,['Zoom out','Verkleinern'],()=>zoom(1/1.6)),fullScreenButton(draws,full),Object.assign(control(RotateCcw,['Show the whole sheet again','Wieder das ganze Blatt zeigen'],()=>look(whole)),{className:'resBack'})))
     tools()
     paint()
     explain()
   }
   host.replaceChildren(root)
   const stop=onLanguage(words)
-  let width=stage.clientWidth
+  // On the page the height follows the width. Only in full screen it changes by itself.
+  const size=()=>stage.clientWidth+(draws.classList.contains('wholeScreen')?'/'+stage.clientHeight:'')
+  let last=size()
   const watch=new ResizeObserver(()=>{
-    if(stage.clientWidth===width||!stage.clientWidth)return
-    width=stage.clientWidth
-    paint()
+    if(size()===last||!stage.clientWidth)return
+    last=size()
+    paint(stage.classList.contains('near'))
   })
   watch.observe(stage)
   return ()=>{

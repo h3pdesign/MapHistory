@@ -1,5 +1,5 @@
 import {ShapeUtils,Vector2} from 'three'
-import {ASHLAR,ATTIC,FLUTES,FRIEZE,LATTICE,ORDER,SEATS,TILES,WINDOWS,area,at2,box,chariot,colonnade,column,corners,cornice,disc,dome,drum,each,extrude,frame,gable,hip,lid,loft,pediment,pierced,portico,put,ringLid,back,side,skirt,statue,turnTo} from './cityModel.js'
+import {ASHLAR,ATTIC,FLUTES,FRIEZE,LATTICE,ORDER,SEATS,TILES,TRIGLYPHS,WINDOWS,area,at2,box,chariot,colonnade,column,corners,cornice,disc,dome,drum,each,extrude,frame,gable,hip,lid,limb,loft,pediment,pierced,portico,put,ringLid,back,side,skirt,statue,turnTo} from './cityModel.js'
 
 // Models of Greek buildings, beside those of cityModel.js. The last argument holds what the file of the city says:
 //   front  where the main side looks, in degrees from north
@@ -50,11 +50,13 @@ function temple(m,f,h,y,{cols:[front,flank]=[6,13],ionic,roof='tile',both=true,u
   }
   else for(const s of both?[1,-1]:[1])for(let j=0;j<front;j++)post(m,f,s*(l/2-e),across(j),r,floor,top,ionic)
   // The beams, their painted frieze, and the ceiling above the walk.
-  const x=e*.3;box(m,f,-l/2+x,l/2-x,-w/2+x,w/2-x,top,top+beam,'marble',null,FRIEZE,beam*.75,beam);m.quad(p(-l/2+x,-w/2+x,top),p(l/2-x,-w/2+x,top),p(l/2-x,w/2-x,top),p(-l/2+x,w/2-x,top),'relief')
+  const x=e*.3;box(m,f,-l/2+x,l/2-x,-w/2+x,w/2-x,top,top+beam,'marble',null,ionic?FRIEZE:TRIGLYPHS,beam*.75,beam);m.quad(p(-l/2+x,-w/2+x,top),p(l/2-x,-w/2+x,top),p(l/2-x,w/2-x,top),p(-l/2+x,w/2-x,top),'relief')
   const eave=top+beam,edge=Math.min(.5,h*.03);cornice(m,f,-l/2+x,l/2-x,-w/2+x,w/2-x,eave,edge*1.3,edge)
   pediment(m,f,-l/2-edge*.6,l/2+edge*.6,-w/2-edge*.8,w/2+edge*.8,eave+edge,y+h-eave-edge,roof,'marble','blue',Math.min(.9,h*.05))
+  // Palmettes on the ridge and the corners of the roof.
+  for(const s of [1,-1])for(const [b,q] of [[0,y+h-edge*.4],[-w/2-edge*.4,eave+edge*1.5],[w/2+edge*.4,eave+edge*1.5]]){const t=h*(b?.045:.065),a=s*(l/2+edge*.4),leaf=(d,k)=>p(a,b+d*t,q+k*t);for(const d of [-.75,-.4,0,.4,.75])limb(m,leaf(d*.25,0),leaf(d,1.15-Math.abs(d)*.55),t*.12,t*.17,'marble',3)}
   // Figures in the gables, tallest in the middle.
-  if(h>10)for(const s of [1,-1])for(let i=-5;i<=5;i++){const t=(y+h-eave-edge)*.8*(1-Math.abs(i)/6.2),[px,,pz]=p(s*(l/2+edge*.2),i*w*.075,0);if(t>.5)statue(m,px,pz,eave+edge+.1,t,'marble')}
+  if(h>10)for(const s of [1,-1])for(let i=-5;i<=5;i++){const t=(y+h-eave-edge)*.8*(1-Math.abs(i)/6.2),[px,,pz]=p(s*(l/2+edge*.2),i*w*.075,0);if(t>.5)statue(m,px,pz,eave+edge+.1,t,'marble',{fine:false})}
 }
 // The ring of a wall around a yard, one metre thick.
 function enclosure(m,part,h,y,ink='stone',floor='sand'){
@@ -166,7 +168,7 @@ export const greek={
     // The wall with five gates.
     const g={...side(f),...at2(f,4.5,0)};pierced(m,g,-9.6,9.6,-.6,.6,y,top,[[0,2.1,y+7.4],[-5,1.45,y+5.4],[5,1.45,y+5.4],[-8,.75,y+3.5],[8,.75,y+3.5]],'marble')
     // The western hall stands lower than the eastern porch.
-    for(const [a0,a1,q] of [[-12.4,4.5,0],[4.5,12,1.2]]){box(m,f,a0,a1,-10.6,10.6,top+q*.5,top+h*.13+q,'marble',null,FRIEZE,1.3,h*.13);m.quad(p(a0,-10.6,top),p(a1,-10.6,top),p(a1,10.6,top),p(a0,10.6,top),'relief');pediment(m,f,a0-.5,a1+.5,-11.2,11.2,top+h*.13+q,h*.21-1.2,'marble','marble','blue',.6)}
+    for(const [a0,a1,q] of [[-12.4,4.5,0],[4.5,12,1.2]]){box(m,f,a0,a1,-10.6,10.6,top+q*.5,top+h*.13+q,'marble',null,TRIGLYPHS,h*.1,h*.13);m.quad(p(a0,-10.6,top),p(a1,-10.6,top),p(a1,10.6,top),p(a0,10.6,top),'relief');pediment(m,f,a0-.5,a1+.5,-11.2,11.2,top+h*.13+q,h*.21-1.2,'marble','marble','blue',.6)}
     for(let i=0;i<6;i++)post(m,f,-8.5+(i%3)*4.6,i<3?-2.4:2.4,.5,y,top,true)
     // The wings: a hall for pictures in the north, a smaller porch in the south.
     const n=[-22.5,-10.5,-23.5,-12],s=[-17.5,-8,12.5,19]

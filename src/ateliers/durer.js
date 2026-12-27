@@ -6,6 +6,13 @@ export const durer=story('durer',{
   work:'durer-the-four-apostles',outline,line:'#2c241c',
   artist:['Albrecht Dürer','Albrecht Dürer'],title:['The Four Apostles','Die vier Apostel'],
   parts:['ground','floor','peter','john','mark','paul','books'],primed:['#ece2cb','#d6c8a8'],under:[[30,24,20],[78,60,44],[142,116,86],[212,192,158]],
+  details:{
+    0:['Two panels of lime wood, each 2.12 metres high and only 76 centimetres wide. They hang in the Alte Pinakothek in Munich.','Zwei Tafeln aus Lindenholz, jede 2,12 Meter hoch und nur 76 Zentimeter breit. Sie hängen in der Alten Pinakothek in München.'],
+    1:['The narrow form recalls the wings of an altar, but there is no altar between them. In a town that takes saints off the walls, two panels stand alone with the Word.','Die schmale Form erinnert an Altarflügel, doch dazwischen steht kein Altar. In einer Stadt, die Heilige von den Wänden nimmt, bleiben zwei Tafeln allein mit dem Wort.'],
+    2:['The name is not quite right. Mark was an evangelist and no apostle. Paul was not one of the Twelve either, but called himself an apostle.','Der Name stimmt nicht ganz. Markus war Evangelist und kein Apostel. Auch Paulus gehörte nicht zu den Zwölf, nannte sich aber selbst Apostel.'],
+    4:['In Venice Dürer had seen the great altar of Giovanni Bellini in the church of the Frari. There, too, two saints stand close together on each side wing.','In Venedig hatte Dürer den großen Altar von Giovanni Bellini in der Frarikirche gesehen. Auch dort stehen auf jedem Flügel zwei Heilige dicht beieinander.'],
+    5:['The verses come from the letters of Peter, John and Paul and from the Gospel of Mark. Each of the four men speaks with his own text and warns of false prophets.','Die Verse stammen aus den Briefen von Petrus, Johannes und Paulus und aus dem Evangelium des Markus. Jeder der vier spricht mit seinem eigenen Text und warnt vor falschen Propheten.']
+  },
   chapters:[
     ['1494','room','ground',[nuremberg,venice],
       ['Twice over the Alps','Zweimal über die Alpen'],

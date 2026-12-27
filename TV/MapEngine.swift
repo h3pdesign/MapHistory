@@ -66,6 +66,8 @@ struct Voyage: Decodable, Sendable {
         let at:Double
         let name,text:[String]
         let view:[Double]?
+        /// The link to a sea battle in 3D that shows this moment.
+        let scene:String?
     }
     let count:Int
     let name:[String]
@@ -144,6 +146,20 @@ final class MapEngine: @unchecked Sendable {
             $0.parts=StandParts()
         }
     }
+    /// An experiment or an exhibit of the science section, from src/tv/table.js.
+    func table(_ order:String) {add { $0.parts=StandParts();_=$0.code?.invokeMethod("openTable",withArguments:[order]) }}
+    func tableAct(_ order:String) {add { _=$0.code?.invokeMethod("tableAct",withArguments:[order]) }}
+    func tableClose() {add { _=$0.code?.invokeMethod("closeTable",withArguments:[]) }}
+    /// Lets the time of the table go on, and gives what is new.
+    func tableFrame(done:@escaping @Sendable (TableShot)->Void) {
+        add {
+            let said=$0.code?.invokeMethod("tableFrame",withArguments:[])?.toDictionary() ?? [:],canvas=$0.canvas
+            if let facts=said["facts"] as? String {$0.parts.facts=try? JSONDecoder().decode(StandParts.Facts.self,from:Data(facts.utf8))}
+            let insets=(said["insets"] as? [[String:Any]])?.compactMap { one in (one["id"] as? Int).flatMap(canvas.image).map { TableShot.Inset(name:one["name"] as? String ?? "",round:one["round"] as? Bool ?? false,draw:one["draw"] as? Bool ?? false,image:$0) } }
+            done(TableShot(said,image:(said["canvas"] as? Int).flatMap(canvas.image),parts:$0.parts,insets:insets))
+            $0.parts=StandParts()
+        }
+    }
     /// The map of one technology, from src/tv/civilisations.js.
     func technology(_ order:String,done:@escaping @Sendable (CGImage?)->Void) {
         add {
@@ -180,20 +196,6 @@ final class MapEngine: @unchecked Sendable {
             done(text?.isString==true ? text?.toString():nil)
         }
     }
-    /// Opens a running engine and gives its drawing, from src/tv/engines.js.
-    func engine(_ order:String,done:@escaping @Sendable ([EngineDrawing.Row]?)->Void) {
-        add {
-            let text=$0.code?.invokeMethod("engine",withArguments:[order])
-            done(text?.isString==true ? try? JSONDecoder().decode([EngineDrawing.Row].self,from:Data((text?.toString() ?? "").utf8)):nil)
-        }
-    }
-    func engineFrame(_ order:String,done:@escaping @Sendable (EngineFrame?)->Void) {
-        add {
-            let text=$0.code?.invokeMethod("engineFrame",withArguments:[order])
-            done(text?.isString==true ? try? JSONDecoder().decode(EngineFrame.self,from:Data((text?.toString() ?? "").utf8)):nil)
-        }
-    }
-    func engineRest() {add { _=$0.code?.invokeMethod("engineRest",withArguments:[]) }}
     func closeCard() {add { _=$0.code?.invokeMethod("show",withArguments:[]) }}
     private func add(_ job:@escaping @Sendable (MapEngine)->Void) {gate.withLock {jobs.append(job);gate.signal()}}
 
@@ -268,6 +270,8 @@ final class MapEngine: @unchecked Sendable {
                 self.hear(message,Dictionary(wanted.compactMap { id in canvas.image(id).map { (id,$0) } },uniquingKeysWith:{ a,_ in a }))
             }catch {NSLog("Maps: %@",String(describing:error))}
         }
+        let pixels:@convention(block) (Int,Int,Int,Int,Int)->[Int]={canvas.pixels($0,$1,$2,$3,$4)}
+        set("pixels",pixels)
         let photo:@convention(block) (Int,String)->[Int]?={canvas.photo($0,$1)}
         set("photo",photo)
         let log:@convention(block) (String)->Void={NSLog("Maps: %@",$0)}
@@ -281,6 +285,24 @@ final class MapEngine: @unchecked Sendable {
         let mesh:@convention(block) (String,JSValue,JSValue)->Void={ [weak self] name,points,index in
             self?.parts.meshes[name]=bytes(points).map { .init(points:$0,index:bytes(index)) }
         }
+        let creature=CreatureKit()
+        let skin:@convention(block) (JSValue,Int,Int)->JSValue?={ [unowned js] chains,fine,soft in
+            guard let data=bytes(chains) else {return nil}
+            let made=creature.skin(data,fine,soft),size=made.count*4
+            guard let room=malloc(max(4,size)) else {return nil}
+            made.withUnsafeBytes { room.copyMemory(from:$0.baseAddress ?? UnsafeRawPointer(room),byteCount:size) }
+            return JSValue(jsValueRef:JSObjectMakeArrayBufferWithBytesNoCopy(js.jsGlobalContextRef,room,size,{ bytes,_ in free(bytes) },nil,nil),in:js)
+        }
+        let dress:@convention(block) (String,JSValue,JSValue,Int,Int)->Void={ name,colours,hard,first,coat in
+            guard let colours=bytes(colours) else {return}
+            creature.dress(name,colours,bytes(hard) ?? Data(),first,coat)
+        }
+        let meet:@convention(block) (String,String,String)->Void={ [weak self] name,a,b in self?.parts.meshes[name]=creature.meet([a,b]) }
+        let flesh:@convention(block) (String,String,JSValue)->Void={ [weak self] name,file,ways in
+            guard let data=CollectionFiles.data(file),let ways=bytes(ways) else {return}
+            self?.parts.meshes[name]=CreatureKit.flesh(data,ways)
+        }
+        set("skin",skin);set("dress",dress);set("meet",meet);set("flesh",flesh)
         let paint:@convention(block) (String,Int)->Void={ [weak self] name,id in self?.parts.pictures[name]=canvas.image(id) }
         let raw:@convention(block) (String)->JSValue?={ [unowned js] file in
             guard let data=CollectionFiles.data(file),let room=malloc(max(1,data.count)) else {return nil}

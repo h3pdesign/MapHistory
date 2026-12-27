@@ -30,7 +30,7 @@ function source(link,sources){
   if(link[0]==='p')return {credit:'Pleiades',source:'https://pleiades.stoa.org/places/'+link.slice(1)}
   if(link[0]==='w')return {credit:'Wikidata',source:'https://www.wikidata.org/wiki/'+link.slice(1)}
   if(link[0]==='v')return {credit:'Vici.org',source:'https://vici.org/vici/'+link.slice(1)}
-  return link==='a'?{credit:'Ancient World Mapping Center',source:'https://github.com/AWMC/geodata'}:{credit:'MapHistory',source:project}
+  return link==='a'?{credit:'Ancient World Mapping Center',source:'https://github.com/AWMC/geodata'}:{credit:'Orbiseum',source:project}
 }
 // What the card says about one aqueduct.
 export function describe([,place,name,first,precision,km,fact,link],kind,sources){
@@ -243,7 +243,7 @@ export function aqueducts(draw){
     for(const a of list){
       if(count>=40)break
       if(size<named[a.rank])continue
-      const text=a.about.names[german],own={marks:view.marks,theme:a.about.theme,w:view.w,h:view.h}
+      const text=a.about.names[german],own={marks:view.marks,moving:view.moving,theme:a.about.theme,w:view.w,h:view.h}
       if(!small(a,size)){
         const parts=(a.shapes.length&&a.kind!==3?a.shapes:a.ways).filter(seen)
         if(parts.length&&writeAlong(ctx,own,boxes,trail(parts,place,view.globe,size),a.about,{text,type:11,colour:ink.text,halo:ink.halo}))count++

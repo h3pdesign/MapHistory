@@ -31,6 +31,8 @@ export async function packZeppelins({save,copy,out}){
       const told=f.way.filter(s=>s.length>4),end=s=>both(de=>`${s[de?3:2]}, ${moment(s[4],de)}`)
       return {...common(f),group:f.war?'war':shipOf(f).g,ship:f.ship,year:f.y,journey:journeys[f.id],km:f.km,
         told:told.map(s=>({name:[s[2],s[3]],when:both(de=>moment(s[4],de)),text:[s[5],s[6]]})),
+        // How the ship was held at her stops, each place once, as moorings() in src/zeppelins.js.
+        held:[...new Map(f.way.filter(s=>s[7]?.t).map(s=>[s[2]+s[7].t[0],{name:[s[2],s[3]],text:s[7].t}])).values()],
         facts:facts([[said('Start','Start'),end(told[0])],[said('End','Ende'),end(told.at(-1))],[said('Distance','Strecke'),both(de=>(de?'etwa ':'about ')+number(f.km,de)+' km')]])}
     }),
     ships:ships.map(s=>{

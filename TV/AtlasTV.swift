@@ -4,6 +4,7 @@ struct AtlasTV: View {
     @Environment(Pages.self) private var pages
     @State private var model:AtlasModel
     @State private var full=false
+    @Environment(\.tale) private var tale
     @State private var tab=0
     @State private var wall=InventionWall()
     @State private var browsing=false
@@ -17,7 +18,7 @@ struct AtlasTV: View {
     init(journeys:String?,trip:String?=nil) {_model=State(initialValue:AtlasModel(journeys:journeys,trip:trip))}
 
     var body: some View {
-        Workspace(full:full,docked:timeline && !model.discovery && model.tour==nil && model.sail==nil) {
+        Workspace(full:full || tale != nil,docked:tale==nil && timeline && !model.discovery && model.tour==nil && model.sail==nil) {
             VStack(alignment:.leading,spacing:14) {
                 header
                 if model.failed {
@@ -37,7 +38,7 @@ struct AtlasTV: View {
         } stage: {
             AtlasMap(model:model,crosshair:full)
                 .onGeometryChange(for:CGSize.self) { $0.size } action: { stage=$0 }
-                .overlay(alignment:.bottomTrailing) {if !full {credit}}
+                .overlay(alignment:.bottomTrailing) {if !full,tale==nil {credit}}
                 .overlay(alignment:.topTrailing) {card.padding(28).padding(.top,full ? 30:8)}
                 .overlay(alignment:.bottom) {if full {Hint(text:hint)}}
                 .mapRemote(full) { model.camera.nudge($0,$1) } select: {
@@ -60,11 +61,15 @@ struct AtlasTV: View {
             model.tick(dt,input)
         }
         .onAppear {
+            let fresh=model.events.isEmpty
             model.start()
+            // A hunt needs its map first, everything else opens with the page.
+            if fresh,let tale {model.tell(tale)}
             #if DEBUG
             if UserDefaults.standard.bool(forKey:"full") {full=true}
             #endif
         }
+        .onChange(of:tale) { _,next in if let next,next.kind=="map" {model.tell(next)} }
         .onDisappear {model.playing=false;DrawnMap.shared.closeCard()}
         // A button of a map leads to another section.
         .onChange(of:model.linked) { _,page in
@@ -113,7 +118,7 @@ struct AtlasTV: View {
     }
     @ViewBuilder private var card:some View {
         if !model.discovery,let event=model.selected {
-            EventCard(model:model,event:event,group:model.group,tr:tr,interactive:!full,room:stage.height-(full ? 170:60)) { model.choose($0,near:model.group,centre:false) } follow: {
+            EventCard(model:model,event:event,group:tale==nil ? model.group:[event],tr:tr,interactive:!full && tale==nil,room:stage.height-(full ? 170:60)) { model.choose($0,near:model.group,centre:false) } follow: {
                 if let e=model.expeditions.first(where:{ $0.id==event.route }) {model.play([e])}
             } hunt: {model.play($0)} close: {model.closeEvent()}
         }else if full,let sail=model.sail {
@@ -603,12 +608,12 @@ private struct JourneyFinder: View {
                     HStack(spacing:8) {
                         Button {if picked {model.picked.remove(trip.id)} else {model.picked.insert(trip.id)}} label: {
                             Image(systemName:picked ? "checkmark.square.fill":"square").font(.system(size:28))
-                        }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+trip.people+", "+tr(trip.title))
+                        }.buttonStyle(.tv(.row,on:picked)).accessibilityLabel(tr("Select","Auswählen")+" "+tr(trip.people)+", "+tr(trip.title))
                         Button {model.play([trip])} label: {
                             HStack(spacing:14) {
                                 if let about=trip.about,!about.picture.isEmpty {TravellerFace(picture:about.picture)}
                                 VStack(alignment:.leading,spacing:3) {
-                                    Text(trip.people)
+                                    Text(tr(trip.people))
                                     Text(tr.date(trip.dates)+" · "+tr(trip.title)).font(.small).opacity(0.75)
                                 }
                                 Spacer(minLength:0)
@@ -699,7 +704,7 @@ private struct TourChapters: View {
                     LazyVStack(alignment:.leading,spacing:8) {
                         if tour.queue.count>1 {Text("\(tr("Expedition","Expedition")) \(tour.index+1) / \(tour.queue.count)").font(.small).foregroundStyle(Color.quiet)}
                         Text(tr(tour.route.expedition.title)).font(.story(32)).fixedSize(horizontal:false,vertical:true)
-                        Text(tour.route.expedition.people).font(.small).foregroundStyle(Color.quiet)
+                        Text(tr(tour.route.expedition.people)).font(.small).foregroundStyle(Color.quiet)
                         if let about=tour.route.expedition.about {TravellerText(about:about,tr:tr)}
                         ForEach(Array(tour.route.stops.enumerated()),id:\.element.id) { i,stop in
                             Button {model.seek(Double(i))} label: {
@@ -788,7 +793,7 @@ private struct EventCard: View {
                 Button {self.hunt(hunt)} label: {Label(tr(hunt.label),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
             if interactive,let battle=BattleInfo.of(event) {
-                NavigationLink(value:Destination.battle(battle.id)) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+                NavigationLink(value:Destination.battle(battle.id,phase:battle.phase(of:event))) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
             if interactive,event.groups.contains(MoonData.area),let flight=MoonData.shared?.mission(year:event.year,title:event.title[0]) {
                 NavigationLink(value:Destination.moon(.init(mission:flight.id,fly:true))) {Label(tr("Watch the flight","Flug ansehen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6).accessibilityIdentifier("moonFlight")
@@ -1084,6 +1089,10 @@ private struct SailPlayer: View {
                 HStack(spacing:14) {
                     Transport(model:model,tr:tr)
                     ProgressView(value:sail.part).tint(Color.accent)
+                    // A moment that a sea battle shows leads to it.
+                    if let scene=sail.moment.scene.flatMap(Destination.init(link:)) {
+                        NavigationLink(value:scene) {Label(tr("See it in 3D","In 3D ansehen"),systemImage:"rotate.3d")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("huntScene")
+                    }
                     Choice(title:tr("Speed","Tempo"),value:$model.speed,options:[(0.5,"½×"),(1,"1×"),(2,"2×"),(4,"4×")]).frame(width:220)
                     IconButton(title:tr("Back to the timeline","Zurück zur Zeitleiste"),icon:"xmark") {model.endSail()}
                 }

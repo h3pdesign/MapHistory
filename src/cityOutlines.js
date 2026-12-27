@@ -4,13 +4,14 @@ import {cities as plans} from './plans.js'
 // The outlines of the built-up area of the great cities, those with a million people or more today, for views from
 // further away than their plans, on every historical map. scripts/outlines.py builds the files in public/outlines and
 // describes them. A city shows its state in the last visible year. From afar it is a small dark shape. The larger it
-// gets on the screen, the paler its ground and the clearer its edge.
-const ink={edge:'#8a2a17',ground:'#b4472c',halo:'#fff6df'}
-const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#outlines-of-great-cities'}
-// Screen pixels per degree from which the finer outlines are used, and between which an outline from a plan gives way to
-// that plan. A measured one goes on around the plan, which shows only the middle of a large city, and fades later.
-// A plan of the whole city shows from further away and takes the place of both.
-const FINE=230,PLAN=[1400,2600],OPEN=[6000,12000],WIDE=[1000,1300]
+// gets on the screen, the paler its ground and the clearer its edge. Up close its ground takes the colour of the city plans,
+// so that the plan of the middle grows out of it.
+const ink={edge:'#8a2a17',halo:'#fff6df'},far=[180,71,44],close=[236,220,184]
+const theme={credit:'Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#outlines-of-great-cities'}
+// Screen pixels per degree from which the finer outlines are used, between which the ground takes the colour of the plans, and
+// between which an outline fades.
+const FINE=230,TURN=[300,1200],OPEN=[6000,12000]
+// Cities whose plan holds the whole of them.
 const whole=new Set(plans.filter(({wide})=>wide).map(({name})=>name[0]))
 // The width on the screen in pixels below which a city is left out.
 export const LEAST=4
@@ -26,8 +27,11 @@ export function look(wide){
   const large=clamp(Math.log2(wide/10)/3)
   return {opacity:clamp((wide-LEAST)/4+.35),ground:.72-.5*large,edge:.8+1.2*large,halo:clamp((wide-12)/20)}
 }
-// How much of an outline is left at so many pixels per degree.
-export const left=(size,plan,wide)=>{const [from,to]=wide?WIDE:plan?PLAN:OPEN;return clamp((to-size)/(to-from))}
+// How far the ground has taken the colour of the plans at so many pixels per degree.
+export const turned=size=>clamp((size-TURN[0])/(TURN[1]-TURN[0]))
+// How much of an outline is left at so many pixels per degree. One that shows the same as a plan makes way as the ground of
+// that plan arrives. A measured one goes on around the plan, which shows only the middle of a large city.
+export const left=(size,arrived=0)=>clamp((OPEN[1]-size)/(OPEN[1]-OPEN[0]))*(1-arrived**3)
 
 function about(names,{seen,area}){
   const text=german=>area?['Built-up area','Bebaute Fläche'][german]+` · ${area.toLocaleString(german?'de':'en')} km²`:['Extent of the city, from its plan','Ausdehnung der Stadt nach ihrem Stadtplan'][german]
@@ -39,8 +43,8 @@ function drawn(stage,rings,unit){
   return Object.assign(stage,{rings:shapes,wide:shapes.length?Math.max(span(0)*Math.cos(stage.lat*Math.PI/180),span(1)):0})
 }
 export function unpack({unit,cities}){
-  return cities.map(([en,de,,lat,cell,stages])=>({
-    cell,whole:whole.has(en),
+  return cities.map(([en,de,lon,lat,cell,stages])=>({
+    cell,at:[lon,lat],whole:whole.has(en),
     stages:stages.map(([from,to,seen,area,rings])=>drawn({from,to,lat,plan:!area,about:about([en,de],{seen,area})},rings,unit))
   }))
 }
@@ -65,8 +69,10 @@ export function cityOutlines(draw){
     ctx.save()
     ctx.lineJoin='round'
     ctx.setLineDash([])
+    const tone=turned(size),colour=`rgb(${far.map((v,i)=>Math.round(v+(close[i]-v)*tone))})`,{plan}=view
+    const planned=([lon,lat])=>{const [w,s,e,n]=plan.city.box;return lon>w&&lon<e&&lat>s&&lat<n}
     cities.forEach((city,number)=>{
-      const stage=stageOf(city,year),wide=stage?stage.wide*size:0,rest=left(size,stage?.plan,city.whole)
+      const stage=stageOf(city,year),wide=stage?stage.wide*size:0,rest=left(size,plan&&stage&&(stage.plan||city.whole)&&planned(city.at)?plan.ground:0)
       if(wide<LEAST||!rest||!stage.rings.some(seen))return
       let {rings}=stage
       if(size>=FINE){
@@ -76,7 +82,7 @@ export function cityOutlines(draw){
       const {opacity,ground,edge,halo}=look(wide),paint=solid*rest*opacity
       ctx.beginPath()
       for(const item of rings)if(seen(item))ring(item)
-      ctx.globalAlpha=paint*ground;ctx.fillStyle=ink.ground;ctx.fill('evenodd')
+      ctx.globalAlpha=paint*(ground+(.75-ground)*tone);ctx.fillStyle=colour;ctx.fill('evenodd')
       if(halo){ctx.globalAlpha=paint*halo*.75;ctx.strokeStyle=ink.halo;ctx.lineWidth=edge+2.2;ctx.stroke()}
       ctx.globalAlpha=paint;ctx.strokeStyle=ink.edge;ctx.lineWidth=edge;ctx.stroke()
       if(rest>.3&&wide>12)tappable(view,stage.about,{lines:rings})

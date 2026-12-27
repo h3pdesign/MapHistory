@@ -1,0 +1,124 @@
+# Paths through the science section: = id|field that gives colour and symbol|title en|de|text en|de, then the steps:
+# year|English title of the event|sentence en|de. scripts/science.py puts them into public/science/science.json.
+= place|astronomy|The Earth loses its place|Die Erde verliert ihren Platz|It took two thousand years until people believed that they do not stand in the middle.|Zweitausend Jahre dauerte es, bis Menschen glaubten, dass sie nicht in der Mitte stehen.
+-270|Aristarchus lets the Earth move round the Sun|One man says it early, and hardly anyone follows him.|Einer sagt es früh, und kaum jemand folgt ihm.
+150|Ptolemy’s Almagest|A resting Earth fits the measurements so well that it stays for 1,400 years.|Eine ruhende Erde passt so gut zu den Messungen, dass sie 1400 Jahre bleibt.
+1377|Oresme asks whether the Earth turns|A scholar who later becomes a bishop shows that nothing we see speaks against a turning Earth.|Ein Gelehrter, der später Bischof wird, zeigt, dass nichts Sichtbares gegen eine Drehung der Erde spricht.
+1543|Copernicus places the Sun at the centre|The planets fall into a simple order.|Die Planeten ordnen sich auf einfache Weise.
+1609|Kepler’s Astronomia nova|The circles become ellipses, and now the figures are right.|Aus den Kreisen werden Ellipsen, und nun stimmen die Zahlen.
+1610|Galileo’s Starry Messenger|Moons circle Jupiter, so not everything circles us.|Monde kreisen um Jupiter, also kreist nicht alles um uns.
+1728|Bradley proves that the Earth moves|The proof at last, in the slant of starlight.|Endlich der Beweis, im schrägen Einfall des Sternenlichts.
+1924|Hubble finds galaxies beyond our own|Even our galaxy is only one of many.|Auch unsere Galaxie ist nur eine von vielen.
+1995|First planet found around a Sun-like star|And other suns have planets too.|Und auch andere Sonnen haben Planeten.
+= matter|chemistry|What is the world made of?|Woraus besteht die Welt?|From a thought in Thrace to the largest machine on Earth.|Von einem Gedanken in Thrakien bis zur größten Maschine der Erde.
+-430|Democritus explains the world by atoms|An idea without any proof.|Eine Idee ohne jeden Beweis.
+1661|Boyle's The Sceptical Chymist|Boyle throws out the four elements of the ancients.|Boyle verwirft die vier Elemente der Alten.
+1803|Dalton's atomic theory|Atoms get a weight, and one can calculate with them.|Atome bekommen ein Gewicht, und man kann mit ihnen rechnen.
+1869|Mendeleev's periodic system|The elements show an order, though nobody knows why.|Die Elemente zeigen eine Ordnung, doch niemand weiß, warum.
+1897|Thomson discovers the electron|The indivisible has parts.|Das Unteilbare hat Teile.
+1908|Perrin counts the atoms|Now even the doubters believe in atoms.|Nun glauben auch die Zweifler an Atome.
+1911|Rutherford's nuclear atom|Nearly all the weight sits in a tiny nucleus.|Fast alles Gewicht sitzt in einem winzigen Kern.
+1964|Quarks, the smallest parts|Even the nucleus consists of smaller things.|Selbst der Kern besteht aus Kleinerem.
+2012|The Higgs boson is found|And what gives these parts their mass is found as well.|Und auch, was diesen Teilen Masse gibt, ist gefunden.
+= germs|medicine|The invisible enemy|Der unsichtbare Feind|How people learned what makes them ill, and what to do about it.|Wie Menschen lernten, was sie krank macht und was dagegen hilft.
+-37|Varro warns of creatures too small to see|A farmer’s book guesses right.|Ein Buch über Landwirtschaft ahnt das Richtige.
+1676|Leeuwenhoek reports microorganisms|A cloth merchant sees them, but nobody thinks of illness.|Ein Tuchhändler sieht sie, doch niemand denkt an Krankheit.
+1717|Lady Montagu sees smallpox beaten|Protection comes from the East before anyone can explain it.|Schutz kommt aus dem Orient, ehe ihn jemand erklären kann.
+1796|Jenner tests a smallpox vaccine|Cowpox makes it safer.|Kuhpocken machen es sicherer.
+1847|Semmelweis's handwashing|Washing hands saves mothers, and doctors feel insulted.|Händewaschen rettet Mütter, und die Ärzte sind beleidigt.
+1854|Snow maps the Broad Street cholera outbreak|A map points at a pump.|Eine Karte zeigt auf eine Pumpe.
+1876|Koch identifies the anthrax bacillus|One germ, one disease: the proof.|Ein Erreger, eine Krankheit: der Beweis.
+1928|Fleming discovers penicillin|A mould strikes back.|Ein Schimmel schlägt zurück.
+1980|Smallpox is gone|For the first time a disease of humans is wiped out.|Zum ersten Mal ist eine Krankheit des Menschen ausgerottet.
+= numbers|mathematics|Numbers travel round the world|Zahlen reisen um die Welt|From wet clay to the chip in your pocket.|Vom feuchten Ton bis zum Chip in der Tasche.
+-1700|The square root of two on a clay tablet|Babylon calculates in sixties. An hour still has 60 minutes.|Babylon rechnet mit der Sechzig. Noch heute hat die Stunde 60 Minuten.
+-300|Euclid assembles the Elements|The Greeks want proofs, not only results.|Die Griechen wollen Beweise, nicht nur Ergebnisse.
+628|Brahmagupta’s rules for zero|In India nothing becomes a number.|In Indien wird das Nichts zur Zahl.
+683|A zero in a Khmer inscription|The new sign travels with monks and merchants.|Das neue Zeichen reist mit Mönchen und Kaufleuten.
+820|Al-Khwarizmi's algebra|Baghdad takes over the numerals and gives algebra its name.|Bagdad übernimmt die Ziffern und gibt der Algebra ihren Namen.
+1202|Fibonacci's Liber Abaci|A merchant’s son brings them from Algeria to Pisa.|Ein Kaufmannssohn bringt sie aus Algerien nach Pisa.
+1585|Stevin brings in the decimals|Fractions disappear from daily life.|Die Brüche verschwinden aus dem Alltag.
+1854|Boole turns logic into algebra|Two numbers are enough for thinking.|Zum Denken genügen zwei Zahlen.
+1936|Turing's paper on computable numbers|A machine on paper can calculate everything that can be calculated.|Eine Maschine auf dem Papier kann alles berechnen, was berechenbar ist.
+1948|Shannon measures information|Words, music and pictures become ones and zeros.|Worte, Musik und Bilder werden zu Einsen und Nullen.
+= life|animals|How life changes|Wie sich das Leben wandelt|Fossils, finches and flies tell one common story.|Fossilien, Finken und Fliegen erzählen dieselbe Geschichte.
+-520|Xenophanes reads the past in fossils|Shells on the mountains: here was once a sea.|Muscheln auf den Bergen: Hier war einmal Meer.
+1796|Cuvier proves that animals die out|What lies in the rock no longer lives.|Was im Gestein liegt, lebt nicht mehr.
+1809|Lamarck lets species change|He is the first with a full theory, though the cause is wrong.|Er hat als Erster eine ganze Theorie, wenn auch mit falscher Ursache.
+1835|Darwin on the Galápagos Islands|Every island has its own birds and tortoises.|Jede Insel hat ihre eigenen Vögel und Schildkröten.
+1858|Wallace’s letter from Ternate|Another man has the same thought and writes to Darwin.|Ein anderer hat denselben Gedanken und schreibt Darwin.
+1859|On the Origin of Species|Chance and selection explain the variety of life.|Zufall und Auslese erklären die Vielfalt des Lebens.
+1865|Mendel presents his pea experiments|How it is passed on, a monk knows, but nobody listens.|Wie vererbt wird, weiß ein Mönch, doch niemand hört zu.
+1910|A fly with white eyes|Genes sit on the chromosomes.|Gene sitzen auf den Chromosomen.
+1944|Genes are made of DNA|The substance of heredity is found.|Der Stoff der Vererbung ist gefunden.
+1953|The double helix|And its shape shows how it copies itself.|Und seine Gestalt zeigt, wie er sich verdoppelt.
+= women|physics|Overlooked|Übersehen|Women who found something great, and often waited long for the honour.|Frauen, die Großes fanden und oft lange auf die Ehre warteten.
+400|Hypatia teaches in Alexandria|She leads a school and is murdered in a struggle for power in the city.|Sie leitet eine Schule und wird in einem Machtkampf um die Stadt ermordet.
+1090|Trota and the medicine of Salerno|Later copyists make a man of her.|Spätere Abschreiber machen einen Mann aus ihr.
+1705|Maria Sibylla Merian prints the insects of Suriname|She pays for the journey herself.|Die Reise bezahlt sie selbst.
+1786|Caroline Herschel finds a comet|She becomes the first woman paid for astronomy in England.|Sie wird als erste Frau in England für Astronomie bezahlt.
+1812|Mary Anning uncovers a sea dragon|Gentlemen buy her fossils and leave out her name.|Herren kaufen ihre Fossilien und verschweigen ihren Namen.
+1856|Eunice Foote warms carbon dioxide in the Sun|A man reads out her paper, then it is forgotten for 150 years.|Ein Mann liest ihre Arbeit vor, dann ist sie 150 Jahre vergessen.
+1905|Nettie Stevens finds what makes a male|Better-known colleagues are given the credit.|Bekanntere Kollegen ernten den Ruhm.
+1918|Emmy Noether links symmetry and the laws of nature|She has to announce her lectures under Hilbert’s name.|Ihre Vorlesungen muss sie unter Hilberts Namen ankündigen.
+1956|Madame Wu shows that nature knows left from right|The Nobel Prize goes to two men.|Den Nobelpreis bekommen zwei Männer.
+1967|Jocelyn Bell hears a star tick|Here too the prize goes to her supervisor.|Auch hier geht der Preis an ihren Doktorvater.
+2014|The first woman with the Fields Medal|After 78 years a woman wins the medal.|Nach 78 Jahren gewinnt eine Frau die Medaille.
+= travel|plants|Plants on the move|Pflanzen auf Reisen|Kings, spies and gardeners carried them across the oceans.|Könige, Spione und Gärtner trugen sie über die Meere.
+-1455|A stone garden at Karnak|A pharaoh brings home foreign flowers, at least in stone.|Ein Pharao bringt fremde Blumen heim, zumindest in Stein.
+1563|Garcia de Orta describes the plants of India|Europe learns where its spices grow.|Europa erfährt, wo seine Gewürze wachsen.
+1588|Clusius receives two potatoes|Food from the Andes begins as a curiosity.|Nahrung aus den Anden beginnt als Kuriosität.
+1594|Tulips bloom in Leiden|A flower from Turkey soon costs as much as a house.|Eine Blume aus der Türkei kostet bald so viel wie ein Haus.
+1770|Banks and Solander at Botany Bay|A bay gets its name from the unknown plants on its shore.|Eine Bucht bekommt ihren Namen von den unbekannten Pflanzen an ihrem Ufer.
+1849|Robert Fortune smuggles the tea plant|A spy in Chinese dress ends a monopoly.|Ein Spion in chinesischer Kleidung beendet ein Monopol.
+1876|70,000 rubber seeds leave Brazil|A shipload of seeds ruins the Amazon’s rubber towns.|Eine Schiffsladung Samen ruiniert die Kautschukstädte am Amazonas.
+1926|Vavilov seeks the homes of our crops|Where a plant has most varieties, there it was first grown.|Wo eine Pflanze die meisten Sorten hat, baute man sie zuerst an.
+2008|The Global Seed Vault opens|Now seeds travel to the ice, to be safe.|Nun reisen Samen ins Eis, um sicher zu sein.
+= light|physics|What is light?|Was ist Licht?|A ray, a wave, a grain: every answer opened a new question.|Strahl, Welle, Korn: Jede Antwort warf eine neue Frage auf.
+984|Ibn Sahl finds the law of the bent ray|How a ray bends in glass is known in Baghdad.|Wie ein Strahl im Glas abknickt, weiß man in Bagdad.
+1020|Ibn al-Haytham’s optics|We see because light comes into the eye.|Wir sehen, weil Licht ins Auge fällt.
+1307|Al-Farisi explains the rainbow|A drop of water splits the light.|Ein Wassertropfen zerlegt das Licht.
+1676|Rømer shows light has finite speed|Light needs time.|Licht braucht Zeit.
+1704|Newton’s Opticks|White is a mixture of all colours.|Weiß ist eine Mischung aller Farben.
+1801|Young shows that light is a wave|Light plus light can make darkness.|Licht und Licht kann Dunkel ergeben.
+1814|Fraunhofer finds dark lines in sunlight|In the colours of the Sun there are gaps.|In den Farben der Sonne klaffen Lücken.
+1865|Maxwell finds that light is electricity and magnetism|The wave is electric, and there must be invisible ones too.|Die Welle ist elektrisch, und es muss auch unsichtbare geben.
+1905|Einstein’s remarkable year|And yet light also comes in grains.|Und doch kommt Licht auch in Körnern.
+= climate|earth|The restless climate|Das unruhige Klima|How people noticed that the climate changes, and that they change it.|Wie Menschen merkten, dass sich das Klima ändert und dass sie es ändern.
+1686|Halley draws a map of the winds|First a picture of the moving air.|Am Anfang steht ein Bild der bewegten Luft.
+1817|Humboldt draws lines of equal warmth|Climate can be compared across the world.|Das Klima lässt sich weltweit vergleichen.
+1837|Agassiz speaks of an Ice Age|It was once far colder.|Einst war es viel kälter.
+1856|Eunice Foote warms carbon dioxide in the Sun|One gas holds the warmth.|Ein Gas hält die Wärme.
+1896|Arrhenius calculates global warming|Coal could warm the Earth, he calculates, and he looks forward to it.|Kohle könnte die Erde wärmen, rechnet er aus, und freut sich darauf.
+1941|Milankovitch explains the ice ages|The path of the Earth sets the beat of the ice ages.|Die Bahn der Erde gibt den Eiszeiten den Takt.
+1958|Keeling measures the air on Mauna Loa|The curve rises, year after year.|Die Kurve steigt, Jahr für Jahr.
+1985|The ozone hole|People do change the air, and they can stop.|Menschen verändern die Luft, und sie können aufhören.
+1999|420,000 years of air in the ice|Never in all this time was there so much of the gas.|In all dieser Zeit gab es nie so viel von dem Gas.
+= computer|technology|From the bead to the chip|Von der Kugel zum Chip|People wanted to calculate without tiring. The machine that came of it can do far more.|Menschen wollten rechnen, ohne müde zu werden. Die Maschine, die daraus wurde, kann weit mehr.
+-300|The counting board of Salamis|Pebbles on lines: the place decides what they are worth.|Kiesel auf Linien: Der Platz entscheidet, was sie wert sind.
+1592|Cheng Dawei teaches the abacus|The pebbles become beads, and every merchant can use them.|Aus Kieseln werden Kugeln, und jeder Kaufmann kann damit umgehen.
+1642|Pascal's calculating machine|For the first time a machine carries the tens by itself.|Zum ersten Mal überträgt eine Maschine den Zehner von selbst.
+1837|Babbage's Analytical Engine|A plan for a machine that follows orders on cards.|Der Plan einer Maschine, die Befehlen auf Karten folgt.
+1843|Lovelace's notes on the Analytical Engine|Ada Lovelace sees that it could work with more than numbers.|Ada Lovelace erkennt, dass sie mit mehr als Zahlen arbeiten könnte.
+1889|Punched card tabulator|Cards count a whole nation.|Karten zählen ein ganzes Volk.
+1936|Turing's paper on computable numbers|One machine can take the place of all others.|Eine Maschine kann alle anderen ersetzen.
+1941|Zuse Z3|In a Berlin flat a free programmable calculator starts to work.|In einer Berliner Wohnung läuft ein frei programmierbarer Rechner.
+1943|Colossus|Valves are faster than relays, but nobody may know of it.|Röhren sind schneller als Relais, doch niemand darf davon wissen.
+1946|ENIAC|A hall full of valves adds 5,000 times a second.|Ein Saal voller Röhren addiert 5.000-mal in der Sekunde.
+1947|Transistor|A crumb of germanium does the work of a valve.|Ein Krümel Germanium leistet die Arbeit einer Röhre.
+1948|The Manchester Baby runs a program from memory|The program moves into the memory.|Das Programm zieht in den Speicher.
+1958|Integrated circuit|Many parts become one piece.|Aus vielen Teilen wird ein Stück.
+1969|The Apollo Guidance Computer lands on the Moon|The first landing on another world hangs on a small computer.|Die erste Landung auf einer anderen Welt hängt an einem kleinen Computer.
+1971|Microprocessor|A whole processor fits on a fingernail.|Ein ganzer Prozessor passt auf einen Fingernagel.
+= atom|physics|Into the atom|Hinein ins Atom|From molecules that nobody could see to atoms that can be moved one by one.|Von Molekülen, die niemand sehen konnte, zu Atomen, die man einzeln verschiebt.
+1859|Maxwell finds a law in the crowd of molecules|Molecules are calculated before anyone can prove them.|Moleküle werden berechnet, bevor sie jemand beweisen kann.
+1896|Becquerel detects radioactivity|Uranium sends out rays by itself.|Uran sendet von selbst Strahlen aus.
+1897|Thomson discovers the electron|Every atom holds something lighter.|Jedes Atom enthält etwas Leichteres.
+1910|Millikan weighs the charge of the electron|Charge comes in equal grains.|Ladung kommt in gleichen Körnern.
+1911|Rutherford's nuclear atom|The atom is almost empty.|Das Atom ist fast leer.
+1913|Bohr’s model of the atom|Its light tells of steps of energy.|Sein Licht verrät Stufen der Energie.
+1922|Stern and Gerlach split a beam of silver|Even its direction comes in steps.|Sogar seine Richtung kennt nur Stufen.
+1926|Schrödinger publishes his wave equation|The orbits become clouds.|Aus Bahnen werden Wolken.
+1927|Electrons behave like waves|A particle can also be a wave.|Ein Teilchen kann auch eine Welle sein.
+1938|Nuclear fission|The nucleus itself can break.|Selbst der Kern kann zerbrechen.
+1981|Scanning tunnelling microscope|And at last single atoms can be seen.|Und schließlich lassen sich einzelne Atome sehen.

@@ -56,6 +56,9 @@
 @ushmm https://encyclopedia.ushmm.org/content/en/article/voyage-of-the-st-louis United States Holocaust Memorial Museum, Voyage of the St. Louis
 @noble https://noblemaritime.org/andrea-doria-home Noble Maritime Collection, Andrea Doria
 @ssr https://www.stoomschiprotterdam.nl/en/historie/ ss Rotterdam, history of the ship
+@u-giants https://thegreatoceanliners.com/extras/intended-giants-of-the-seas/ The Great Ocean Liners, Intended Giants of the Seas
+@u-oce https://oceanlinersblog.wordpress.com/2017/10/16/the-ships-that-never-sailed-part-1/ The ships that never sailed, part 1
+@u-vat https://www.trains-worldexpresses.com/webships/200/208.htm Trains and ships of the world, Vaterland of 1940
 
 = liner:sirius-1838 | liner | britain | 1838 | 1838
 name Sirius | Sirius
@@ -77,7 +80,7 @@ type Paddle steamer | Raddampfer
 size 64.8 x 10.8
 data Q946641
 built 1837 | Bristol, Patterson, design by Brunel | Bristol, Patterson, Entwurf von Brunel
-form bow=clipper free=3.6 sheer=1.2 funnels=50:9:2.4 masts=14f:21,30f:23,66q:26,84f:20 wheels=53:4.4 tiers=6-24:1:.62 bridge=none ribbon=#e4dac0:.7 foot=#6b3a2a
+form bow=clipper free=3.6 sheer=1.2 funnels=50:9:2.4 masts=14f:21,30f:23,66q:26,84f:20 wheels=53:4.4 tiers=6-24:1:.62 bridge=none ribbon=#e4dac0:.7 foot=#6b3a2a port=Bristol
 rig Steam engine and two paddle wheels, four masts, 9 knots | Dampfmaschine und zwei Schaufelräder, vier Masten, 9 Knoten
 crew 148 passengers | 148 Fahrgäste
 fate Broken up on the Thames after 1856 | Nach 1856 an der Themse abgebrochen
@@ -114,7 +117,7 @@ type Screw steamer of iron | Eiserner Schraubendampfer
 size 98.2 x 15.4
 data Q744086
 built 1843 | Bristol, Patterson, design by Brunel | Bristol, Patterson, Entwurf von Brunel
-form bow=clipper free=5.2 sheer=1.6 funnels=51:9:3 masts=10f:27,23f:28,36f:29,61q:36,76f:28,88f:26 bridge=none tiers=44-46:1:.2 ribbon=#e9e2cf:.72 foot=#7a2c22
+form bow=clipper free=5.2 sheer=1.6 funnels=51:9:3 masts=10f:27,23f:28,36f:29,61q:36,76f:28,88f:26 bridge=none tiers=44-46:1:.2 ribbon=#e9e2cf:.72 foot=#7a2c22 port=Bristol
 rig Steam engine and one screw, six masts, 9 knots | Dampfmaschine und eine Schraube, sechs Masten, 9 Knoten
 crew 350 passengers | 350 Fahrgäste
 fate Museum ship in the dock at Bristol where she was built | Museumsschiff in dem Dock in Bristol, in dem sie gebaut wurde
@@ -157,7 +160,7 @@ type Giant steamer with paddle wheels and screw | Riesendampfer mit Schaufelräd
 size 211 x 25.3
 data Q733293
 built 1858 | Millwall in London, design by Brunel | Millwall in London, Entwurf von Brunel
-form bow=straight stern=cruiser free=9.2 sheer=.4 funnels=70:14:3.6,59:14:3.6,43:14:3.6,32:14:3.6,22:14:3.6 rake=0 oval=1 livery=buff masts=6f:44,16f:47,28q:55,51q:55,76q:52,88f:45 wheels=53:8.6 tiers=47-55:1:.4 bridge=54 boats=10:0:14:86 cowls=0 foot=#7a2c22 ports=3 derricks=0
+form bow=straight stern=cruiser free=9.2 sheer=.4 funnels=70:14:3.6,59:14:3.6,43:14:3.6,32:14:3.6,22:14:3.6 rake=0 oval=1 livery=buff masts=6f:44,16f:47,28q:55,51q:55,76q:52,88f:45 wheels=53:8.6 tiers=47-55:1:.4 bridge=54 boats=10:0:14:86 cowls=0 foot=#7a2c22 ports=3 derricks=0 port=Liverpool
 rig Two paddle wheels and one screw, six masts, 14 knots | Zwei Schaufelräder und eine Schraube, sechs Masten, 14 Knoten
 crew Room for 4,000 passengers | Platz für 4000 Fahrgäste
 fate Broken up from 1888 | Ab 1888 abgebrochen
@@ -196,7 +199,7 @@ name Oceanic (1871) | Oceanic (1871)
 size 128 x 12.5
 data Q1968832
 built 1870 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=5.6 funnels=51:12:3 livery=whitestar masts=13f:33,33y:39,63y:40,83y:36 tiers=38-62:1:.7,46-58:1:.45 boats=4:1 line=#d8ad4a
+form bow=straight free=5.6 funnels=51:12:3 livery=whitestar masts=13f:33,33y:39,63y:40,83y:36 tiers=38-62:1:.7,46-58:1:.45 boats=4:1 line=#d8ad4a port=Liverpool
 rig Steam engine and one screw, four masts, 14 knots | Dampfmaschine und eine Schraube, vier Masten, 14 Knoten
 en The first ship of the White Star Line put the first class amidships, where a ship moves least, and gave it large windows and a saloon over the full width. All later liners followed this plan.
 de Das erste Schiff der White Star Line legte die erste Klasse in die Schiffsmitte, wo sich ein Schiff am wenigsten bewegt, mit großen Fenstern und einem Speisesaal über die ganze Breite. Alle späteren Liner folgten diesem Plan.
@@ -210,7 +213,7 @@ name Germanic, later Gülcemal | Germanic, später Gülcemal
 size 142.6 x 13.8
 data Q1512513
 built 1874 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=6 funnels=58:13:3.3,45:13:3.3 livery=whitestar masts=12f:35,31y:41,70y:42,86y:37 tiers=36-68:1:.72,48-62:1:.45 boats=5:1 line=#d8ad4a
+form bow=straight free=6 funnels=58:13:3.3,45:13:3.3 livery=whitestar masts=12f:35,31y:41,70y:42,86y:37 tiers=36-68:1:.72,48-62:1:.45 boats=5:1 line=#d8ad4a port=Liverpool
 rig Steam engine and one screw, four masts, 15 knots | Dampfmaschine und eine Schraube, vier Masten, 15 Knoten
 crew 220 passengers in first class and 1,500 emigrants | 220 Fahrgäste in der ersten Klasse und 1500 Auswanderer
 en The Germanic and her sister Britannic were among the most successful liners of their time. The Germanic later served Turkey as the Gülcemal and was at sea for about 75 years.
@@ -226,7 +229,7 @@ name Umbria | Umbria
 size 158.2 x 17.4
 data Q1130868
 built 1884 | Clyde, John Elder | Clyde, John Elder
-form bow=straight free=7.2 funnels=60:15:4.8,45:15:4.8 livery=cunard masts=16f:40,34y:46,77y:46 tiers=26-76:1:.86,34-70:1:.62 boats=6:1 cowls=8
+form bow=straight free=7.2 funnels=60:15:4.8,45:15:4.8 livery=cunard masts=16f:40,34y:46,77y:46 tiers=26-76:1:.86,34-70:1:.62 boats=6:1 cowls=8 port=Liverpool
 rig Steam engine and one screw, three masts, 19.5 knots | Dampfmaschine und eine Schraube, drei Masten, 19,5 Knoten
 en The Umbria and her sister Etruria were the strongest ships ever built with a single screw for the Atlantic, and the last express liners of Cunard that carried sails.
 de Die Umbria und ihre Schwester Etruria waren die stärksten Schiffe mit nur einer Schraube, die je für den Atlantik gebaut wurden, und die letzten Schnelldampfer von Cunard mit Segeln.
@@ -240,7 +243,7 @@ name Etruria | Etruria
 size 158.2 x 17.4
 data Q2124417
 built 1884 | Clyde, John Elder | Clyde, John Elder
-form bow=straight free=7.2 funnels=60:15:4.8,45:15:4.8 livery=cunard masts=16f:40,34f:46,77f:46 tiers=26-76:1:.86,34-70:1:.62 boats=6:1 cowls=8
+form bow=straight free=7.2 funnels=60:15:4.8,45:15:4.8 livery=cunard masts=16f:40,34f:46,77f:46 tiers=26-76:1:.86,34-70:1:.62 boats=6:1 cowls=8 port=Liverpool
 rig Steam engine and one screw, three masts, 19.5 knots | Dampfmaschine und eine Schraube, drei Masten, 19,5 Knoten
 en The faster of two sisters took the Blue Riband twice and brought the way to New York down to a little over six days.
 de Die schnellere der beiden Schwestern gewann das Blaue Band zweimal und verkürzte den Weg nach New York auf gut sechs Tage.
@@ -253,7 +256,7 @@ name City of New York | City of New York
 size 170.7 x 19.2
 data Q2713927
 built 1888 | Clydebank, Thomson | Clydebank, Thomson
-form bow=clipper free=7.6 funnels=68:15:4.4,54:15:4.4,40:15:4.4 livery=inman masts=15p:43,31p:46,82p:46 tiers=22-78:1:.88,32-74:1:.66 boats=8:1 cowls=10 derricks=0
+form bow=clipper free=7.6 funnels=68:15:4.4,54:15:4.4,40:15:4.4 livery=inman masts=15p:43,31p:46,82p:46 tiers=22-78:1:.88,32-74:1:.66 boats=8:1 cowls=10 derricks=0 port=Liverpool
 rig Steam engines and two screws, 20 knots | Dampfmaschinen und zwei Schrauben, 20 Knoten
 en The City of New York and her sister City of Paris were the first express liners with two screws. A broken shaft no longer left a ship helpless, so liners could give up their sails.
 de Die City of New York und ihre Schwester City of Paris waren die ersten Schnelldampfer mit zwei Schrauben. Eine gebrochene Welle machte ein Schiff nicht mehr hilflos, und die Liner konnten auf Segel verzichten.
@@ -266,7 +269,7 @@ from gibbs
 name City of Paris | City of Paris
 size 170.7 x 19.2
 built 1889 | Clydebank, Thomson | Clydebank, Thomson
-form bow=clipper free=7.6 funnels=68:15:4.4,54:15:4.4,40:15:4.4 livery=inman masts=15p:43,31p:46,82p:46 tiers=22-78:1:.88,32-74:1:.66 boats=8:1 cowls=10 derricks=0
+form bow=clipper free=7.6 funnels=68:15:4.4,54:15:4.4,40:15:4.4 livery=inman masts=15p:43,31p:46,82p:46 tiers=22-78:1:.88,32-74:1:.66 boats=8:1 cowls=10 derricks=0 port=Liverpool
 rig Steam engines and two screws, 20 knots | Dampfmaschinen und zwei Schrauben, 20 Knoten
 en In 1889 she was the first ship to cross the Atlantic at an average of more than 20 knots. From 1893 she sailed for the American Line as the Paris, later as the Philadelphia.
 de Sie überquerte 1889 als erstes Schiff den Atlantik mit durchschnittlich mehr als 20 Knoten. Ab 1893 fuhr sie als Paris und später als Philadelphia für die American Line.
@@ -283,7 +286,7 @@ name Augusta Victoria | Augusta Victoria
 size 140.5 x 17.1
 measure bp
 built 1889 | Stettin, Vulcan | Stettin, Vulcan
-form bow=straight free=7 hull=#efeadd foot=#8c2f25 funnels=66:13:4,52:13:4,38:13:4 livery=buff masts=14p:38,28p:42,84p:42 tiers=20-78:1:.86,30-72:1:.62 boats=7:1 cowls=8 derricks=0 flag=germany
+form bow=straight free=7 hull=#efeadd foot=#8c2f25 funnels=66:13:4,52:13:4,38:13:4 livery=buff masts=14p:38,28p:42,84p:42 tiers=20-78:1:.86,30-72:1:.62 boats=7:1 cowls=8 derricks=0 flag=germany port=Hamburg
 rig Steam engines and two screws, 18.5 knots | Dampfmaschinen und zwei Schrauben, 18,5 Knoten
 en The first express liner built by a German yard. In the winter of 1891 Albert Ballin sent her on a pleasure voyage to the Mediterranean and the East, one of the first cruises.
 de Der erste Schnelldampfer einer deutschen Werft. Im Winter 1891 schickte Albert Ballin ihn auf eine Vergnügungsreise ins Mittelmeer und in den Orient, eine der ersten Kreuzfahrten.
@@ -298,7 +301,7 @@ name Teutonic | Teutonic
 size 177.7 x 17.6
 data Q1375836
 built 1889 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=7.4 funnels=65:15:4.4,42:15:4.4 livery=whitestar masts=16p:43,53p:47,83p:45 tiers=22-80:1:.88,34-74:1:.66 boats=7:1 cowls=8 derricks=0 line=#d8ad4a
+form bow=straight free=7.4 funnels=65:15:4.4,42:15:4.4 livery=whitestar masts=16p:43,53p:47,83p:45 tiers=22-80:1:.88,34-74:1:.66 boats=7:1 cowls=8 derricks=0 line=#d8ad4a port=Liverpool
 rig Steam engines and two screws, 20 knots | Dampfmaschinen und zwei Schrauben, 20 Knoten
 en The Teutonic and the Majestic were the first liners without yards for sails, with the outline of a modern ship. The British Admiralty had them built so that guns could be put on board in war.
 de Die Teutonic und die Majestic waren die ersten Liner ohne Rahen für Segel, mit dem Umriss eines modernen Schiffs. Die britische Admiralität ließ sie so bauen, dass im Krieg Geschütze an Bord kommen konnten.
@@ -312,7 +315,7 @@ name Campania | Campania
 size 189.6 x 19.9
 data Q1130932
 built 1893 | Clyde, Fairfield | Clyde, Fairfield
-form bow=straight free=8 funnels=63:19:6.4,43:19:6.4 livery=cunard masts=16p:46,84p:46 tiers=14-84:1:.94,24-76:1:.84,32-72:1:.6 boats=9:2 cowls=12
+form bow=straight free=8 funnels=63:19:6.4,43:19:6.4 livery=cunard masts=16p:46,84p:46 tiers=14-84:1:.94,24-76:1:.84,32-72:1:.6 boats=9:2 cowls=12 port=Liverpool
 rig Steam engines and two screws, 21 knots | Dampfmaschinen und zwei Schrauben, 21 Knoten
 fate Sunk in 1918 as a seaplane carrier after a collision | 1918 als Flugzeugmutterschiff nach einer Kollision gesunken
 en The first ships of Cunard with two screws were the Campania and the Lucania. In the First World War the navy turned the Campania into a carrier for seaplanes.
@@ -326,7 +329,7 @@ from gibbs
 name Lucania | Lucania
 size 189.6 x 19.9
 built 1893 | Clyde, Fairfield | Clyde, Fairfield
-form bow=straight free=8 funnels=63:19:6.4,43:19:6.4 livery=cunard masts=16p:46,84p:46 tiers=14-84:1:.94,24-76:1:.84,32-72:1:.6 boats=9:2 cowls=12
+form bow=straight free=8 funnels=63:19:6.4,43:19:6.4 livery=cunard masts=16p:46,84p:46 tiers=14-84:1:.94,24-76:1:.84,32-72:1:.6 boats=9:2 cowls=12 port=Liverpool
 rig Steam engines and two screws, 22 knots | Dampfmaschinen und zwei Schrauben, 22 Knoten
 fate Burnt at Liverpool in 1909 | 1909 in Liverpool ausgebrannt
 en The better of the two sisters crossed at 22 knots by the end of the century. In 1903 Marconi’s wireless brought news to a daily paper printed on board.
@@ -341,7 +344,7 @@ name Kaiser Wilhelm der Große | Kaiser Wilhelm der Große
 type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 197.8 x 20.1
 built 1897 | Stettin, Vulcan | Stettin, Vulcan
-form bow=straight free=8.4 funnels=74:17:4.8,65:17:4.8,46:17:4.8,37:17:4.8 livery=yellow masts=15p:46,87p:48 tiers=12-84:1:.95,22-80:1:.86,30-78:1:.6 boats=9:2 cowls=12 flag=germany
+form bow=straight free=8.4 funnels=74:17:4.8,65:17:4.8,46:17:4.8,37:17:4.8 livery=yellow masts=15p:46,87p:48 tiers=12-84:1:.95,22-80:1:.86,30-78:1:.6 boats=9:2 cowls=12 flag=germany port=Bremen
 rig Steam engines and two screws, 22 knots | Dampfmaschinen und zwei Schrauben, 22 Knoten
 fate Sunk off Río de Oro in West Africa on 26 August 1914 | Am 26. August 1914 vor Río de Oro in Westafrika gesunken
 en The first liner with four funnels took the Blue Riband away from Britain and began ten years of German express liners. In August 1914 she was armed as a cruiser and met HMS Highflyer after three weeks.
@@ -359,7 +362,7 @@ name Oceanic (1899) | Oceanic (1899)
 size 214.6 x 20.8
 data Q2302040
 built 1899 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=8.6 funnels=63:20:5,42:20:5 livery=whitestar masts=15p:48,53p:50,85p:49 tiers=18-82:1:.95,28-76:1:.8,34-72:1:.6 boats=9:2 cowls=10 line=#d8ad4a
+form bow=straight free=8.6 funnels=63:20:5,42:20:5 livery=whitestar masts=15p:48,53p:50,85p:49 tiers=18-82:1:.95,28-76:1:.8,34-72:1:.6 boats=9:2 cowls=10 line=#d8ad4a port=Liverpool
 rig Steam engines and two screws, 19.5 knots | Dampfmaschinen und zwei Schrauben, 19,5 Knoten
 fate Wrecked on the reefs of Foula, Shetland, on 8 September 1914 | Am 8. September 1914 auf den Riffen von Foula in Shetland gestrandet
 en The first ship longer than the Great Eastern was the most splendid liner of her day. As an armed cruiser she ran onto the reefs of Foula in the second month of the war.
@@ -374,7 +377,7 @@ type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 208.5 x 20.4
 data Q564462
 built 1900 | Stettin, Vulcan | Stettin, Vulcan
-form bow=straight free=8.8 funnels=74:18:5,65:18:5,45:18:5,36:18:5 livery=yellow masts=14p:48,87p:49 tiers=12-84:1:.95,22-80:1:.88,30-78:1:.62 boats=10:2 cowls=12 flag=germany
+form bow=straight free=8.8 funnels=74:18:5,65:18:5,45:18:5,36:18:5 livery=yellow masts=14p:48,87p:49 tiers=12-84:1:.95,22-80:1:.88,30-78:1:.62 boats=10:2 cowls=12 flag=germany port=Hamburg
 rig Steam engines and two screws, 22 to 23 knots | Dampfmaschinen und zwei Schrauben, 22 bis 23 Knoten
 crew 2,050 passengers | 2050 Fahrgäste
 fate Broken up at Hamburg in 1925 | 1925 in Hamburg abgebrochen
@@ -392,7 +395,7 @@ name Kronprinz Wilhelm | Kronprinz Wilhelm
 type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 202.2 x 20.2
 built 1901 | Stettin, Vulcan | Stettin, Vulcan
-form bow=straight free=8.6 funnels=74:17:4.8,65:17:4.8,46:17:4.8,37:17:4.8 livery=yellow masts=15p:47,87p:48 tiers=12-84:1:.95,22-80:1:.88,30-78:1:.62 boats=9:2 cowls=12 flag=germany
+form bow=straight free=8.6 funnels=74:17:4.8,65:17:4.8,46:17:4.8,37:17:4.8 livery=yellow masts=15p:47,87p:48 tiers=12-84:1:.95,22-80:1:.88,30-78:1:.62 boats=9:2 cowls=12 flag=germany port=Bremen
 rig Steam engines and two screws, 22.5 knots | Dampfmaschinen und zwei Schrauben, 22,5 Knoten
 crew 593 passengers in first class, 362 in second, 696 in steerage | 593 Fahrgäste in der ersten Klasse, 362 in der zweiten, 696 im Zwischendeck
 en She held the Blue Riband in 1902. In August 1914 she left New York by night, took guns from the cruiser Karlsruhe and sank 26 ships in the Atlantic before she ran out of coal and food.
@@ -409,7 +412,7 @@ type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 215.3 x 22
 data Q205849
 built 1902 | Stettin, Vulcan | Stettin, Vulcan
-form bow=straight free=9 funnels=74:18:5.2,65:18:5.2,46:18:5.2,37:18:5.2 livery=yellow masts=11p:40,22p:49,88p:50 tiers=12-84:1:.96,20-80:1:.9,28-78:1:.72,34-76:1:.5 boats=10:2 cowls=12 flag=germany
+form bow=straight free=9 funnels=74:18:5.2,65:18:5.2,46:18:5.2,37:18:5.2 livery=yellow masts=11p:40,22p:49,88p:50 tiers=12-84:1:.96,20-80:1:.9,28-78:1:.72,34-76:1:.5 boats=10:2 cowls=12 flag=germany port=Bremen
 rig Four steam engines and two screws, 22.5 knots | Vier Dampfmaschinen und zwei Schrauben, 22,5 Knoten
 en A larger sister of the Kronprinz Wilhelm. She lay at New York when the war began and carried American troops from 1917 as the Agamemnon. Alfred Stieglitz took his photograph The Steerage on board in 1907.
 de Eine größere Schwester der Kronprinz Wilhelm. Sie lag bei Kriegsbeginn in New York und trug ab 1917 als Agamemnon amerikanische Truppen. Alfred Stieglitz machte 1907 an Bord seine Fotografie The Steerage.
@@ -423,7 +426,7 @@ name Republic | Republic
 size 178.3 x 20.7
 data Q1797740
 built 1903 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=8 funnels=52:21:5.4 livery=whitestar masts=13p:44,28p:46,72p:46,87p:44 tiers=30-70:1:.96,34-66:2:.86,40-62:1:.6 boats=6:2 cowls=4 line=#d8ad4a
+form bow=straight free=8 funnels=52:21:5.4 livery=whitestar masts=13p:44,28p:46,72p:46,87p:44 tiers=30-70:1:.96,34-66:2:.86,40-62:1:.6 boats=6:2 cowls=4 line=#d8ad4a port=Liverpool
 rig Steam engines and two screws, 16.5 knots | Dampfmaschinen und zwei Schrauben, 16,5 Knoten
 fate Sank off Nantucket in January 1909 | Im Januar 1909 vor Nantucket gesunken
 en When the Italian steamer Florida rammed her in the fog off Nantucket, her wireless operator Jack Binns called for help. The Baltic took all survivors on board, the first great rescue by wireless.
@@ -437,7 +440,7 @@ from gibbs
 name Amerika | Amerika
 size 213.4 x 22.7
 built 1905 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=9 funnels=62:21:5.4,45:21:5.4 livery=yellow masts=13p:47,28p:49,75p:49,88p:47 tiers=22-78:1:.97,26-76:2:.92,32-72:1:.7 boats=9:2 cowls=6 flag=germany
+form bow=straight free=9 funnels=62:21:5.4,45:21:5.4 livery=yellow masts=13p:47,28p:49,75p:49,88p:47 tiers=22-78:1:.97,26-76:2:.92,32-72:1:.7 boats=9:2 cowls=6 flag=germany port=Hamburg
 rig Steam engines and two screws, 17.5 knots | Dampfmaschinen und zwei Schrauben, 17,5 Knoten
 fate Broken up in 1957 | 1957 abgebrochen
 en The Amerika was the largest ship in the world when she was new and offered a lift and a restaurant run by César Ritz. In 1912 she sent an ice warning that the Titanic passed on. Later she carried American troops in two world wars.
@@ -453,7 +456,7 @@ from gibbs
 name Adriatic | Adriatic
 size 221.2 x 23
 built 1906 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=9.2 funnels=60:21:5.2,45:21:5.2 livery=whitestar masts=13p:47,28p:49,74p:49,87p:47 tiers=24-78:1:.97,28-74:2:.9,34-70:1:.66 boats=9:2 cowls=6 line=#d8ad4a
+form bow=straight free=9.2 funnels=60:21:5.2,45:21:5.2 livery=whitestar masts=13p:47,28p:49,74p:49,87p:47 tiers=24-78:1:.97,28-74:2:.9,34-70:1:.66 boats=9:2 cowls=6 line=#d8ad4a port=Liverpool
 rig Steam engines and two screws, 17 knots | Dampfmaschinen und zwei Schrauben, 17 Knoten
 fate Broken up after 1934 | Nach 1934 abgebrochen
 en Celtic, Cedric, Baltic and Adriatic were called the Big Four. They gave up speed for space and calm, and many travellers liked it. The Adriatic had the first indoor swimming pool on a liner.
@@ -468,7 +471,7 @@ name Empress of Ireland | Empress of Ireland
 size 173.7 x 20
 data Q1339472
 built 1906 | Govan, Fairfield | Govan, Fairfield
-form bow=straight free=8.4 funnels=61:19:5.4,42:19:5.4 livery=buff masts=18p:46,84p:46 tiers=18-80:1:.97,24-74:1:.88,32-68:1:.66 boats=8:2 cowls=8
+form bow=straight free=8.4 funnels=61:19:5.4,42:19:5.4 livery=buff masts=18p:46,84p:46 tiers=18-80:1:.97,24-74:1:.88,32-68:1:.66 boats=8:2 cowls=8 port=Liverpool
 rig Steam engines and two screws | Dampfmaschinen und zwei Schrauben
 crew 1,477 people on the last voyage, 1,012 of them died | 1477 Menschen auf der letzten Fahrt, 1012 starben
 fate Sank in the Saint Lawrence on 29 May 1914 | Am 29. Mai 1914 im Sankt-Lorenz-Strom gesunken
@@ -484,7 +487,7 @@ name Kronprinzessin Cecilie | Kronprinzessin Cecilie
 type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 215.3 x 22
 built 1906 | Stettin, Vulcan | Stettin, Vulcan
-form bow=straight free=9 funnels=74:18:5.2,65:18:5.2,46:18:5.2,37:18:5.2 livery=yellow masts=11p:40,22p:49,88p:50 tiers=12-84:1:.96,20-80:1:.9,28-78:1:.72,34-76:1:.5 boats=10:2 cowls=12 flag=germany
+form bow=straight free=9 funnels=74:18:5.2,65:18:5.2,46:18:5.2,37:18:5.2 livery=yellow masts=11p:40,22p:49,88p:50 tiers=12-84:1:.96,20-80:1:.9,28-78:1:.72,34-76:1:.5 boats=10:2 cowls=12 flag=germany port=Bremen
 rig Four steam engines and two screws, 22.5 knots, 700 tons of coal a day | Vier Dampfmaschinen und zwei Schrauben, 22,5 Knoten, 700 Tonnen Kohle am Tag
 en At sea with gold and silver worth two million pounds when war was near in 1914, her captain had the funnels painted like those of the British Olympic and ran for Bar Harbor in Maine.
 de Mit Gold und Silber für zwei Millionen Pfund auf See, als 1914 der Krieg nahte, ließ ihr Kapitän die Schornsteine wie die der britischen Olympic streichen und lief nach Bar Harbor in Maine.
@@ -500,7 +503,7 @@ type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 239.9 x 26.7
 data Q187425
 built 1906 | Clydebank, John Brown | Clydebank, John Brown
-form bow=straight free=10.6 funnels=72:21:7,60:21:7,48:21:7,36:21:7 livery=cunard masts=13p:50,88p:53 tiers=10-84:1:1,14-82:1:.98,20-80:1:.93,26-78:1:.74 boats=11:3 cowls=18 fore=88
+form bow=straight free=10.6 funnels=72:21:7,60:21:7,48:21:7,36:21:7 livery=cunard masts=13p:50,88p:53 tiers=10-84:1:1,14-82:1:.98,20-80:1:.93,26-78:1:.74 boats=11:3 cowls=18 fore=88 port=Liverpool
 rig Steam turbines and four screws, 26 knots | Dampfturbinen und vier Schrauben, 26 Knoten
 crew 1,959 people on the last voyage, 1,198 of them died | 1959 Menschen auf der letzten Fahrt, 1198 starben
 fate Torpedoed by U 20 off the Old Head of Kinsale on 7 May 1915 | Am 7. Mai 1915 vor dem Old Head of Kinsale von U 20 torpediert
@@ -519,7 +522,7 @@ type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 240.8 x 26.8
 data Q741803
 built 1906 | Wallsend, Swan Hunter | Wallsend, Swan Hunter
-form bow=straight free=10.6 funnels=72:21:7.2,60:21:7.2,48:21:7.2,36:21:7.2 livery=cunard masts=13p:50,88p:53 tiers=10-84:1:1,14-82:1:.98,20-80:1:.93,26-78:1:.74 boats=11:3 cowls=28 fore=88
+form bow=straight free=10.6 funnels=72:21:7.2,60:21:7.2,48:21:7.2,36:21:7.2 livery=cunard masts=13p:50,88p:53 tiers=10-84:1:1,14-82:1:.98,20-80:1:.93,26-78:1:.74 boats=11:3 cowls=28 fore=88 port=Liverpool
 rig Steam turbines and four screws, 26 knots | Dampfturbinen und vier Schrauben, 26 Knoten
 fate Broken up at Rosyth from 1935 | Ab 1935 in Rosyth abgebrochen
 en The sister of the Lusitania was the fastest liner on the Atlantic for 22 years. She served as a troopship and hospital ship in the war and crossed the ocean and back 269 times.
@@ -534,7 +537,7 @@ from gibbs
 name Rotterdam (1908) | Rotterdam (1908)
 size 203.3 x 23.6
 built 1908 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=8.8 funnels=60:20:5.2,45:20:5.2 livery=hal masts=17p:47,84p:47 tiers=20-80:1:.97,26-76:2:.9,32-70:1:.66 boats=9:2 cowls=6 flag=netherlands
+form bow=straight free=8.8 funnels=60:20:5.2,45:20:5.2 livery=hal masts=17p:47,84p:47 tiers=20-80:1:.97,26-76:2:.9,32-70:1:.66 boats=9:2 cowls=6 flag=netherlands port=Rotterdam
 rig Steam engines and two screws, 17 knots | Dampfmaschinen und zwei Schrauben, 17 Knoten
 crew 505 passengers in first class, 580 in second, 2,500 in third and steerage | 505 Fahrgäste in der ersten Klasse, 580 in der zweiten, 2500 in der dritten und im Zwischendeck
 fate Broken up in 1940 | 1940 abgebrochen
@@ -567,7 +570,7 @@ name Principessa Mafalda | Principessa Mafalda
 size 141.1 x 17.1
 data Q185966
 built 1908 | Riva Trigoso | Riva Trigoso
-form bow=straight free=7.6 funnels=61:16:4.4,44:16:4.4 livery=buffblack masts=17p:39,84p:39 tiers=20-80:1:.97,26-76:1:.9,32-68:1:.68 boats=7:2 cowls=8 flag=italy1861
+form bow=straight free=7.6 funnels=61:16:4.4,44:16:4.4 livery=buffblack masts=17p:39,84p:39 tiers=20-80:1:.97,26-76:1:.9,32-68:1:.68 boats=7:2 cowls=8 flag=italy1861 port=Genova
 rig Steam engines and two screws, 18 knots | Dampfmaschinen und zwei Schrauben, 18 Knoten
 crew 1,252 people on the last voyage, 314 of them died | 1252 Menschen auf der letzten Fahrt, 314 starben
 fate Sank off Brazil on 25 October 1927 | Am 25. Oktober 1927 vor Brasilien gesunken
@@ -583,7 +586,7 @@ from o-maf
 name George Washington | George Washington
 size 220.2 x 23.8
 built 1908 | Stettin, Vulcan | Stettin, Vulcan
-form bow=straight free=9 funnels=62:21:5.4,46:21:5.4 livery=yellow masts=13p:47,28p:49,76p:49,88p:47 tiers=18-82:1:.97,24-78:2:.92,30-72:1:.7 boats=9:2 cowls=6 flag=germany
+form bow=straight free=9 funnels=62:21:5.4,46:21:5.4 livery=yellow masts=13p:47,28p:49,76p:49,88p:47 tiers=18-82:1:.97,24-78:2:.92,30-72:1:.7 boats=9:2 cowls=6 flag=germany port=Bremen
 rig Steam engines and two screws, 18.5 knots | Dampfmaschinen und zwei Schrauben, 18,5 Knoten
 crew 520 passengers in first class, 377 in second, 614 in third, 1,430 in steerage | 520 Fahrgäste in der ersten Klasse, 377 in der zweiten, 614 in der dritten, 1430 im Zwischendeck
 en The North German Lloyd named her after the first American president to please emigrants. As an American ship she took President Wilson to the peace conference at Paris.
@@ -601,7 +604,7 @@ type Ocean liner of the Olympic class | Ozeandampfer der Olympic-Klasse
 size 269 x 28.2
 data Q321007
 built 1910 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=10.8 funnels=72:21:7,58.5:21:7,45:21:7,31.5:21:7 livery=whitestar masts=14p:58,88p:60 tiers=20-80:1:1,22-79:1:.99,24-78:1:.95,26-77:1:.9 boats=8:4 fore=88 poop=11 line=#d8ad4a
+form bow=straight free=10.05 rise=2.75 sheer=1.7 fore=85.5 poop=12 ends=#f4f1e8 line=#d8ad4a livery=whitestar funnels=69:22:7.5,57.8:22:7.5,46.6:22:7.5,35.4:22:7.5 oval=.776 masts=15.5p:62.5,83.5p:62.5 tiers=17-79.3:1:1,17-79.3:1:.995,24-78.4:1:.98,27-73.5:1:.55:2 kinds=p,g,o,h bridge=76 boats=4:3:60:75,4:3:26:42 cranes=80.8,20,13.6,10.5 derricks=0 port=Liverpool
 rig Steam engines and a turbine, three screws, 21 knots | Dampfmaschinen und eine Turbine, drei Schrauben, 21 Knoten
 fate Broken up from 1935 | Ab 1935 abgebrochen
 en The elder sister of the Titanic served for 24 years. In the war she carried troops and rammed and sank the submarine U 103, which earned her the name Old Reliable.
@@ -620,7 +623,7 @@ type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 217.8 x 23
 data Q1440748
 built 1910 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
-form bow=straight free=9.4 funnels=72:19:6,60:19:6,48:19:6,36:19:6 livery=cgt masts=14p:47,87p:49 tiers=12-83:1:.99,18-80:1:.95,26-78:1:.74 boats=10:2 cowls=14 flag=france
+form bow=straight free=9.4 funnels=72:19:6,60:19:6,48:19:6,36:19:6 livery=cgt masts=14p:47,87p:49 tiers=12-83:1:.99,18-80:1:.95,26-78:1:.74 boats=10:2 cowls=14 flag=france port=Le_Havre
 rig Steam turbines and four screws, 23.5 knots | Dampfturbinen und vier Schrauben, 23,5 Knoten
 crew 535 passengers in first class, 440 in second, 950 in third | 535 Fahrgäste in der ersten Klasse, 440 in der zweiten, 950 in der dritten
 fate Broken up in 1935 | 1935 abgebrochen
@@ -638,7 +641,7 @@ name Imperator, later Berengaria | Imperator, später Berengaria
 size 276.8 x 29.9
 data Q647205
 built 1912 | Hamburg, Vulcan | Hamburg, Vulcan
-form bow=straight stern=counter free=12 funnels=68:20:8.4,53:20:8.4,38:20:8.4 livery=yellow masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=8 fore=88 flag=germany
+form bow=straight stern=counter free=12 funnels=68:20:8.4,53:20:8.4,38:20:8.4 livery=yellow masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=8 fore=88 flag=germany port=Hamburg
 rig Steam turbines and four screws, 23 knots | Dampfturbinen und vier Schrauben, 23 Knoten
 fate Broken up from 1938 | Ab 1938 abgebrochen
 en Albert Ballin’s giant was the largest ship in the world in 1913 and carried a bronze eagle at the bow. After the war she went to Britain and sailed for Cunard as the Berengaria.
@@ -655,7 +658,7 @@ name Vaterland, later Leviathan | Vaterland, später Leviathan
 size 289.6 x 30.5
 data Q7394499
 built 1913 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
-form bow=straight free=12.4 funnels=68:20:8.6,53:20:8.6,38:20:8.6 livery=yellow masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=8 fore=88 flag=germany
+form bow=straight free=12.4 funnels=68:20:8.6,53:20:8.6,38:20:8.6 livery=yellow masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=8 fore=88 flag=germany port=Hamburg
 rig Steam turbines and four screws, 23 knots | Dampfturbinen und vier Schrauben, 23 Knoten
 fate Broken up in 1938 | 1938 abgebrochen
 en The Vaterland reached New York only a few times before the war held her there. As the American Leviathan she carried troops to France and was the flagship of the United States Lines in the 1920s.
@@ -672,7 +675,7 @@ type Express liner with four funnels | Schnelldampfer mit vier Schornsteinen
 size 274.9 x 29.6
 data Q35462
 built 1913 | Clydebank, John Brown | Clydebank, John Brown
-form bow=straight free=11.4 funnels=72:22:7.4,59:22:7.4,46:22:7.4,33:22:7.4 livery=cunard masts=14p:55,88p:58 tiers=12-83:1:1,18-81:2:.98,24-79:1:.92,28-77:1:.72 boats=13:3 cowls=14 fore=88
+form bow=straight free=11.4 funnels=72:22:7.4,59:22:7.4,46:22:7.4,33:22:7.4 livery=cunard masts=14p:55,88p:58 tiers=12-83:1:1,18-81:2:.98,24-79:1:.92,28-77:1:.72 boats=13:3 cowls=14 fore=88 port=Liverpool
 rig Steam turbines and four screws, 23 knots | Dampfturbinen und vier Schrauben, 23 Knoten
 fate Broken up at Faslane from 1950 | Ab 1950 in Faslane abgebrochen
 en The last great liner with four funnels was called the Ship Beautiful. She served through both world wars, 35 years in all.
@@ -690,7 +693,7 @@ type Ocean liner of the Olympic class, hospital ship | Ozeandampfer der Olympic-
 size 269.1 x 28.7
 data Q215692
 built 1914 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=straight free=10.8 hull=#f2efe6 foot=#8c2f25 ribbon=#2f7a4a:.62 funnels=72:21:7,58.5:21:7,45:21:7,31.5:21:7 livery=buff masts=14p:58,88p:60 tiers=20-80:1:1,22-79:1:.99,24-78:1:.95,26-77:1:.9 boats=10:4 fore=88 poop=11 flag=blue
+form bow=straight free=10.05 rise=2.75 sheer=1.7 hull=#f2efe6 foot=#8c2f25 ribbon=#2f7a4a:.62 fore=85.5 poop=12 livery=buff funnels=69:22:7.5,57.8:22:7.5,46.6:22:7.5,35.4:22:7.5 oval=.776 masts=15.5p:62.5,83.5p:62.5 tiers=17-79.3:1:1,17-79.3:1:.995,24-78.4:1:.98,27-73.5:1:.55:2 kinds=p,h,m,h bridge=76 boats=3:3:44:57 gantries=66:3,31:3 cranes=80.8,20,13.6,10.5 derricks=0 flag=blue port=Liverpool
 rig Steam engines and a turbine, three screws, 21 knots | Dampfmaschinen und eine Turbine, drei Schrauben, 21 Knoten
 fate Sank off Kea in Greece on 21 November 1916 | Am 21. November 1916 vor Kea in Griechenland gesunken
 en The third sister of the Titanic never carried a paying passenger. As a white hospital ship with a green band she struck a German mine off the island of Kea and sank in under an hour.
@@ -706,7 +709,7 @@ name Paris | Paris
 size 233 x 26
 data Q1577076
 built 1916 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
-form bow=straight free=10 funnels=68:20:7.4,54:20:7.4,40:20:7.4 livery=cgt masts=15p:50,86p:52 tiers=14-83:1:1,18-81:1:.97,24-78:1:.9,30-76:1:.68 boats=11:3 cowls=6 fore=88 flag=france
+form bow=straight free=10 funnels=68:20:7.4,54:20:7.4,40:20:7.4 livery=cgt masts=15p:50,86p:52 tiers=14-83:1:1,18-81:1:.97,24-78:1:.9,30-76:1:.68 boats=11:3 cowls=6 fore=88 flag=france port=Le_Havre
 rig Steam turbines and four screws, 22 knots | Dampfturbinen und vier Schrauben, 22 Knoten
 fate Burnt and capsized at Le Havre in April 1939 | Im April 1939 in Le Havre ausgebrannt und gekentert
 en The war delayed her for years, and then she was one of the best loved ships of the 1920s, half palace and half Art Nouveau. A fire at Le Havre destroyed her in 1939.
@@ -722,7 +725,7 @@ name Majestic, built as Bismarck | Majestic, gebaut als Bismarck
 size 291.4 x 30.5
 data Q700344
 built 1914 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
-form bow=straight free=12.4 funnels=68:20:8.6,53:20:8.6,38:20:8.6 livery=whitestar masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=6 fore=88 line=#d8ad4a
+form bow=straight free=12.4 funnels=68:20:8.6,53:20:8.6,38:20:8.6 livery=whitestar masts=17p:56,86p:58 tiers=14-83:1:1,20-81:2:.98,26-79:1:.9,30-77:1:.7 boats=13:3 cowls=6 fore=88 line=#d8ad4a port=Liverpool
 rig Steam turbines and four screws, 23.5 knots | Dampfturbinen und vier Schrauben, 23,5 Knoten
 crew 700 passengers in first class, 545 in second, 850 in third | 700 Fahrgäste in der ersten Klasse, 545 in der zweiten, 850 in der dritten
 fate Burnt out at Rosyth on 29 September 1939 | Am 29. September 1939 in Rosyth ausgebrannt
@@ -739,7 +742,7 @@ type Mail steamer with four funnels | Postdampfer mit vier Schornsteinen
 size 201.9 x 22.2
 data Q3569184
 built 1921 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
-form bow=straight free=8.8 hull=#b9aab4 funnels=69:17:5,59:17:5,49:17:5,39:17:5 livery=unioncastle masts=18p:45,85p:46 tiers=18-82:1:.98,24-79:1:.92,30-77:1:.7 boats=9:2 cowls=6
+form bow=straight free=8.8 hull=#b9aab4 funnels=69:17:5,59:17:5,49:17:5,39:17:5 livery=unioncastle masts=18p:45,85p:46 tiers=18-82:1:.98,24-79:1:.92,30-77:1:.7 boats=9:2 cowls=6 port=London
 rig Steam turbines and two screws, 17 knots, 20 after the rebuilding | Dampfturbinen und zwei Schrauben, 17 Knoten, nach dem Umbau 20
 crew 870 passengers | 870 Fahrgäste
 fate Torpedoed near Algiers on 23 March 1943 | Am 23. März 1943 bei Algier torpediert
@@ -758,7 +761,7 @@ name Lancastria | Lancastria
 size 176.2 x 21.4
 data Q701654
 built 1920 | Clyde, Beardmore | Clyde, Beardmore
-form bow=straight free=8.6 stern=cruiser funnels=53:19:5.6 livery=cunard masts=20p:44,82p:45 tiers=20-80:1:.98,28-74:1:.94,34-70:1:.76 boats=8:2 cowls=4
+form bow=straight free=8.6 stern=cruiser funnels=53:19:5.6 livery=cunard masts=20p:44,82p:45 tiers=20-80:1:.98,28-74:1:.94,34-70:1:.76 boats=8:2 cowls=4 port=Liverpool
 rig Steam turbines and two screws | Dampfturbinen und zwei Schrauben
 fate Bombed and sunk off Saint-Nazaire on 17 June 1940 | Am 17. Juni 1940 vor Saint-Nazaire durch Bomben versenkt
 en During the evacuation from France thousands of soldiers and refugees crowded on board off Saint-Nazaire. German bombs sank her within a short time. It was the heaviest loss of life in a single British ship. More than 3,000 deaths are officially acknowledged, estimates go to 7,000.
@@ -774,7 +777,7 @@ name Athenia | Athenia
 size 160.4 x 20.2
 data Q755356
 built 1922 | Clyde, Fairfield | Clyde, Fairfield
-form bow=straight free=8 stern=cruiser funnels=53:18:5.2 livery=anchor masts=21p:42,81p:43 tiers=24-76:1:.98,30-72:1:.92,36-68:1:.72 boats=7:2 cowls=4
+form bow=straight free=8 stern=cruiser funnels=53:18:5.2 livery=anchor masts=21p:42,81p:43 tiers=24-76:1:.98,30-72:1:.92,36-68:1:.72 boats=7:2 cowls=4 port=Glasgow
 rig Steam turbines and two screws, 15 knots | Dampfturbinen und zwei Schrauben, 15 Knoten
 fate Torpedoed by U 30 on 3 September 1939 | Am 3. September 1939 von U 30 torpediert
 en Bound for Montreal, she was the first British ship sunk in the Second World War, a few hours after war was declared. The captain of U 30 had gone beyond his orders. 112 people died.
@@ -788,7 +791,7 @@ name Columbus | Columbus
 size 236.2 x 25.3
 data Q541904
 built 1922 | Danzig, Schichau | Danzig, Schichau
-form bow=straight free=10 funnels=62:15:7.6,45:15:7.6 livery=yellow masts=17p:50,85p:51 tiers=16-82:1:1,20-80:2:.96,28-76:1:.76 boats=11:2 cowls=6 fore=88 flag=germany
+form bow=straight free=10 funnels=62:15:7.6,45:15:7.6 livery=yellow masts=17p:50,85p:51 tiers=16-82:1:1,20-80:2:.96,28-76:1:.76 boats=11:2 cowls=6 fore=88 flag=germany port=Bremen
 rig Steam engines, from 1929 turbines, two screws | Dampfmaschinen, ab 1929 Turbinen, zwei Schrauben
 fate Scuttled off Virginia in December 1939 | Im Dezember 1939 vor Virginia selbst versenkt
 en The largest German liner of the first years after the war. When a British destroyer stopped her in December 1939, the crew set her on fire. The American cruiser Tuscaloosa took the people on board.
@@ -805,7 +808,7 @@ type Motor liner | Motorschiff
 size 175 x 22.6
 data Q1547025
 built 1924 | Newcastle, Armstrong Whitworth | Newcastle, Armstrong Whitworth
-form bow=straight free=8.6 hull=#efeadd foot=#8c2f25 funnels=60:14:5.6,45:14:5.6 livery=swedish masts=18p:43,84p:44 tiers=18-80:1:.98,24-76:1:.94,32-70:1:.76 boats=8:2 cowls=4 flag=sweden
+form bow=straight free=8.6 hull=#efeadd foot=#8c2f25 funnels=60:14:5.6,45:14:5.6 livery=swedish masts=18p:43,84p:44 tiers=18-80:1:.98,24-76:1:.94,32-70:1:.76 boats=8:2 cowls=4 flag=sweden port=Göteborg
 rig Two diesel engines and two screws, 17 knots | Zwei Dieselmotoren und zwei Schrauben, 17 Knoten
 crew 1,557 passengers | 1557 Fahrgäste
 fate Broken up at La Spezia from 1966 | Ab 1966 in La Spezia abgebrochen
@@ -823,7 +826,7 @@ name Île de France | Île de France
 size 241.4 x 28
 data Q1050884
 built 1926 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
-form bow=straight free=10.4 funnels=68:19:7.6,54:19:7.6,40:19:7.6 livery=cgt masts=15p:51,86p:53 tiers=14-83:1:1,18-81:2:.98,24-78:1:.9,30-76:1:.68 boats=11:3 fore=88 flag=france
+form bow=straight free=10.4 funnels=68:19:7.6,54:19:7.6,40:19:7.6 livery=cgt masts=15p:51,86p:53 tiers=14-83:1:1,18-81:2:.98,24-78:1:.9,30-76:1:.68 boats=11:3 fore=88 flag=france port=Le_Havre
 rig Steam turbines and four screws | Dampfturbinen und vier Schrauben
 fate Broken up at Osaka in 1959 | 1959 in Osaka abgebrochen
 en The first great liner furnished throughout in Art Deco set the style for all ships after her. In July 1956 she turned back in the fog and saved 753 people from the Andrea Doria.
@@ -840,7 +843,7 @@ name Cap Arcona | Cap Arcona
 size 205.9 x 25.8
 data Q165142
 built 1927 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
-form bow=straight free=8.8 hull=#efeadd foot=#8c2f25 funnels=66:17:6.4,54:17:6.4,42:17:6.4 livery=hamburgsud masts=17p:46,85p:47 tiers=16-82:1:1,20-80:2:.96,28-76:1:.8 boats=11:2 flag=germany
+form bow=straight free=8.8 hull=#efeadd foot=#8c2f25 funnels=66:17:6.4,54:17:6.4,42:17:6.4 livery=hamburgsud masts=17p:46,85p:47 tiers=16-82:1:1,20-80:2:.96,28-76:1:.8 boats=11:2 flag=germany port=Hamburg
 rig Steam turbines and two screws, 20 knots | Dampfturbinen und zwei Schrauben, 20 Knoten
 crew 1,315 passengers | 1315 Fahrgäste
 fate Bombed in Lübeck Bay on 3 May 1945 | Am 3. Mai 1945 in der Lübecker Bucht bombardiert
@@ -860,7 +863,7 @@ type Motor liner | Motorschiff
 size 174.9 x 22.1
 data Q682495
 built 1928 | Bremen, Bremer Vulkan | Bremen, Bremer Vulkan
-form bow=straight free=8.8 funnels=62:12:6.4,46:12:6.4 livery=hapag masts=20p:43,83p:44 tiers=20-80:1:.99,24-78:2:.94,32-72:1:.74 boats=8:2 cowls=2 flag=germany
+form bow=straight free=8.8 funnels=62:12:6.4,46:12:6.4 livery=hapag masts=20p:43,83p:44 tiers=20-80:1:.99,24-78:2:.94,32-72:1:.74 boats=8:2 cowls=2 flag=germany port=Hamburg
 rig Diesel engines and two screws, 16 knots | Dieselmotoren und zwei Schrauben, 16 Knoten
 crew 270 passengers in cabin class, 287 in tourist class, 416 in third | 270 Fahrgäste in der Kabinenklasse, 287 in der Touristenklasse, 416 in der dritten
 fate Burnt out in an air raid on Hamburg in 1944 | 1944 bei einem Luftangriff auf Hamburg ausgebrannt
@@ -880,7 +883,7 @@ type Express liner | Schnelldampfer
 size 286.1 x 31.1
 data Q700339
 built 1928 | Bremen, AG Weser | Bremen, AG Weser
-form bow=raked free=11 funnels=62:14:11,44:14:11 rake=.05 oval=.5 livery=yellow masts=19p:50,84p:52 tiers=12-83:1:1:10,18-81:2:.98:12,24-78:1:.92:12,30-74:1:.74:9 boats=12:3 fore=86 flag=germany
+form bow=raked free=11 funnels=62:14:11,44:14:11 rake=.05 oval=.5 livery=yellow masts=19p:50,84p:52 tiers=12-83:1:1:10,18-81:2:.98:12,24-78:1:.92:12,30-74:1:.74:9 boats=12:3 fore=86 flag=germany port=Bremen
 rig Steam turbines and four screws, 27 knots | Dampfturbinen und vier Schrauben, 27 Knoten
 fate Burnt out at Bremerhaven in March 1941 | Im März 1941 in Bremerhaven ausgebrannt
 en Low, rounded and with a bulb under the bow, she looked like no liner before her. She took the Blue Riband on her first voyage in July 1929 and sent the mail ahead by seaplane from a catapult.
@@ -898,7 +901,7 @@ type Motor liner | Motorschiff
 size 178 x 21.9
 data Q4803388
 built 1928 | Nagasaki, Mitsubishi | Nagasaki, Mitsubishi
-form bow=straight free=8.8 stern=cruiser funnels=60:12:6,45:12:6 livery=nyk masts=20p:42,82p:43 tiers=18-80:1:.99,24-77:2:.94,32-72:1:.74 boats=8:2 flag=none
+form bow=straight free=8.8 stern=cruiser funnels=60:12:6,45:12:6 livery=nyk masts=20p:42,82p:43 tiers=18-80:1:.99,24-77:2:.94,32-72:1:.74 boats=8:2 flag=japan port=Tokyo
 rig Diesel engines, 19 knots | Dieselmotoren, 19 Knoten
 fate Torpedoed by the submarine Atule on 1 November 1944 | Am 1. November 1944 vom U-Boot Atule torpediert
 en The Queen of the Pacific opened the express service of the NYK from Yokohama by way of Honolulu to San Francisco. In 1942 she exchanged diplomats and civilians with the Gripsholm.
@@ -916,7 +919,7 @@ type Express liner | Schnelldampfer
 size 285.9 x 31.2
 data Q689442
 built 1928 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
-form bow=raked free=11 funnels=62:14:11,44:14:11 rake=.05 oval=.5 livery=yellow masts=19p:50,84p:52 tiers=12-83:1:1:10,18-81:2:.98:12,24-78:1:.92:12,30-74:1:.74:9 boats=12:3 fore=86 flag=germany
+form bow=raked free=11 funnels=62:14:11,44:14:11 rake=.05 oval=.5 livery=yellow masts=19p:50,84p:52 tiers=12-83:1:1:10,18-81:2:.98:12,24-78:1:.92:12,30-74:1:.74:9 boats=12:3 fore=86 flag=germany port=Bremen
 rig Steam turbines and four screws, 27 knots | Dampfturbinen und vier Schrauben, 27 Knoten
 crew 2,024 passengers | 2024 Fahrgäste
 fate Broken up at La Spezia in 1962 | 1962 in La Spezia abgebrochen
@@ -938,7 +941,7 @@ type Motor liner for passengers and cargo | Motorschiff für Fahrgäste und Frac
 size 163.3 x 20.1
 data Q1186344
 built 1929 | Yokohama Dock Company | Yokohama Dock Company
-form bow=raked free=8 stern=cruiser funnels=54:11:6.4 livery=nyk masts=20p:39,78p:39 tiers=32-70:1:.98,36-68:2:.9,42-64:1:.7 boats=5:2 poop=10 fore=86 flag=none
+form bow=raked free=8 stern=cruiser funnels=54:11:6.4 livery=nyk masts=20p:39,78p:39 tiers=32-70:1:.98,36-68:2:.9,42-64:1:.7 boats=5:2 poop=10 fore=86 flag=japan port=Tokyo
 rig Two diesel engines and two screws, 18 knots | Zwei Dieselmotoren und zwei Schrauben, 18 Knoten
 crew 286 passengers, 147 crew | 286 Fahrgäste, 147 Mann Besatzung
 fate Museum ship at Yokohama | Museumsschiff in Yokohama
@@ -978,7 +981,7 @@ name Morro Castle | Morro Castle
 size 154.8 x 21.6
 data Q917221
 built 1930 | Newport News | Newport News
-form bow=raked free=7.8 stern=cruiser funnels=61:13:6,45:13:6 livery=anchor masts=19p:40,83p:41 tiers=16-80:1:.99,22-77:2:.94,30-72:1:.74 boats=6:2 flag=usa
+form bow=raked free=7.8 stern=cruiser funnels=61:13:6,45:13:6 livery=anchor masts=19p:40,83p:41 tiers=16-80:1:.99,22-77:2:.94,30-72:1:.74 boats=6:2 flag=usa port=New_York
 rig Steam turbines with electric drive | Dampfturbinen mit elektrischem Antrieb
 fate Burnt out off New Jersey on 8 September 1934 | Am 8. September 1934 vor New Jersey ausgebrannt
 en The liner from New York to Havana burnt on the way home, hours after her captain had died. The hulk drifted onto the beach of Asbury Park. The numbers of the dead go from 124 to 137. New rules for fire protection followed.
@@ -994,7 +997,7 @@ name Empire Windrush, built as Monte Rosa | Empire Windrush, gebaut als Monte Ro
 type Motor liner, later troopship | Motorschiff, später Truppentransporter
 size 160 x 20
 built 1930 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
-form bow=straight free=8.4 hull=#efeadd foot=#8c2f25 ribbon=#27406e:.8 funnels=60:11:5.6,46:11:5.6 livery=buff masts=21p:41,81p:42 tiers=22-78:1:.98,28-74:2:.92,36-68:1:.7 boats=8:2
+form bow=straight free=8.4 hull=#efeadd foot=#8c2f25 ribbon=#27406e:.8 funnels=60:11:5.6,46:11:5.6 livery=buff masts=21p:41,81p:42 tiers=22-78:1:.98,28-74:2:.92,36-68:1:.7 boats=8:2 port=London
 rig Four diesel engines and two screws | Vier Dieselmotoren und zwei Schrauben
 fate Burnt in the Mediterranean and sank on 30 March 1954 | Im Mittelmeer ausgebrannt und am 30. März 1954 gesunken
 en Hamburg Süd built her for emigrants and cheap cruises, Britain captured her in 1945. In June 1948 she brought hundreds of people from the Caribbean to Tilbury. Their name became that of a whole generation.
@@ -1012,7 +1015,7 @@ name Empress of Britain | Empress of Britain
 size 231.8 x 29.8
 data Q1126388
 built 1930 | Clydebank, John Brown | Clydebank, John Brown
-form bow=raked free=10.4 stern=cruiser hull=#efeadd foot=#3f6f9a funnels=67:20:9,52:20:9,37:20:9 livery=buff masts=15p:53,86p:55 tiers=12-83:1:1,16-81:2:.98,24-78:1:.92,30-76:1:.7 boats=10:3 ribbon=#27406e:.93
+form bow=raked free=10.4 stern=cruiser hull=#efeadd foot=#3f6f9a funnels=67:20:9,52:20:9,37:20:9 livery=buff masts=15p:53,86p:55 tiers=12-83:1:1,16-81:2:.98,24-78:1:.92,30-76:1:.7 boats=10:3 ribbon=#27406e:.93 port=London
 rig Steam turbines and four screws, 24 knots | Dampfturbinen und vier Schrauben, 24 Knoten
 crew 1,195 passengers | 1195 Fahrgäste
 fate Sunk northwest of Ireland on 28 October 1940 | Am 28. Oktober 1940 nordwestlich von Irland versenkt
@@ -1031,7 +1034,7 @@ name L’Atlantique | L’Atlantique
 size 227.1 x 30
 data Q1324771
 built 1930 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
-form bow=straight free=10 stern=cruiser funnels=68:13:7.6,54:13:7.6,40:13:7.6 livery=black masts=16p:47,85p:49 tiers=12-83:1:1,16-81:3:.98,26-78:1:.84 boats=10:2 flag=france
+form bow=straight free=10 stern=cruiser funnels=68:13:7.6,54:13:7.6,40:13:7.6 livery=black masts=16p:47,85p:49 tiers=12-83:1:1,16-81:3:.98,26-78:1:.84 boats=10:2 flag=france port=Bordeaux
 rig Steam turbines and four screws | Dampfturbinen und vier Schrauben
 crew 1,208 passengers | 1208 Fahrgäste
 fate Burnt out in the Channel on 4 January 1933, broken up later | Am 4. Januar 1933 im Ärmelkanal ausgebrannt, später abgebrochen
@@ -1050,7 +1053,7 @@ name Strathnaver | Strathnaver
 size 202.4 x 24.4
 data Q1752071
 built 1931 | Barrow-in-Furness, Vickers-Armstrongs | Barrow-in-Furness, Vickers-Armstrongs
-form bow=raked free=8.8 stern=cruiser hull=#efeadd foot=#8c2f25 funnels=66:16:6,54:16:6,42:16:6 livery=buff masts=18p:46,85p:47 tiers=16-81:1:.99,22-78:2:.94,30-74:1:.76 boats=9:2
+form bow=raked free=8.8 stern=cruiser hull=#efeadd foot=#8c2f25 funnels=66:16:6,54:16:6,42:16:6 livery=buff masts=18p:46,85p:47 tiers=16-81:1:.99,22-78:2:.94,30-74:1:.76 boats=9:2 port=London
 rig Steam turbines with electric drive, two screws | Dampfturbinen mit elektrischem Antrieb, zwei Schrauben
 crew 498 passengers in first class, 670 in tourist class | 498 Fahrgäste in der ersten Klasse, 670 in der Touristenklasse
 fate Broken up at Hong Kong in 1962 | 1962 in Hongkong abgebrochen
@@ -1069,7 +1072,7 @@ type Express liner | Schnelldampfer
 size 268.2 x 29.6
 data Q1739279
 built 1931 | Genoa, Ansaldo | Genua, Ansaldo
-form bow=raked free=11 stern=counter funnels=62:16:9.6,46:16:9.6 rake=.14 livery=italia masts=16p:52,85p:54 tiers=14-82:1:1:6,20-80:2:.97:8,26-77:1:.9:8,32-73:1:.7:7 boats=12:3 fore=87 flag=italy pools=26:8,20:8
+form bow=raked free=11 stern=counter funnels=62:16:9.6,46:16:9.6 rake=.14 livery=italia masts=16p:52,85p:54 tiers=14-82:1:1:6,20-80:2:.97:8,26-77:1:.9:8,32-73:1:.7:7 boats=12:3 fore=87 flag=italy pools=26:8,20:8 port=Genova
 rig Steam turbines and four screws, 28 knots | Dampfturbinen und vier Schrauben, 28 Knoten
 crew 2,358 passengers | 2358 Fahrgäste
 fate Sunk by British aircraft near Trieste on 8 September 1944 | Am 8. September 1944 bei Triest von britischen Flugzeugen versenkt
@@ -1088,7 +1091,7 @@ type Express liner | Schnelldampfer
 size 248.6 x 29.3
 data Q1128588
 built 1931 | Trieste, San Marco | Triest, San Marco
-form bow=raked free=10.6 stern=cruiser hull=#f0ece1 foot=#8c2f25 funnels=62:16:9,46:16:9 rake=.14 livery=italia masts=17p:51,85p:53 tiers=14-82:1:1:8,20-80:2:.97:10,26-77:1:.9:10,32-73:1:.7:8 boats=11:3 fore=87 flag=italy pools=26:8
+form bow=raked free=10.6 stern=cruiser hull=#f0ece1 foot=#8c2f25 funnels=62:16:9,46:16:9 rake=.14 livery=italia masts=17p:51,85p:53 tiers=14-82:1:1:8,20-80:2:.97:10,26-77:1:.9:10,32-73:1:.7:8 boats=11:3 fore=87 flag=italy pools=26:8 port=Genova
 rig Steam turbines and four screws, 27 knots | Dampfturbinen und vier Schrauben, 27 Knoten
 crew 2,200 passengers | 2200 Fahrgäste
 fate Bombed near Venice in 1943, broken up from 1950 | 1943 bei Venedig bombardiert, ab 1950 abgebrochen
@@ -1108,7 +1111,7 @@ type Express liner | Schnelldampfer
 size 313.6 x 35.9
 data Q209197
 built 1932 | Saint-Nazaire, Penhoët | Saint-Nazaire, Penhoët
-form bow=sharp free=12 stern=cruiser sheer=4 funnels=66:17:13,51:17:13,36:15:13 rake=.2 oval=.52 livery=cgt masts=24p:46,82p:52 tiers=8-83:1:1:16,14-81:1:1:18,20-79:1:.98:18,26-76:1:.9:16,31-73:1:.68:12 boats=13:3 fore=78 derricks=0 flag=france
+form bow=sharp free=12 stern=cruiser sheer=4 funnels=66:17:13,51:17:13,36:15:13 rake=.2 oval=.52 livery=cgt masts=24p:46,82p:52 tiers=8-83:1:1:16,14-81:1:1:18,20-79:1:.98:18,26-76:1:.9:16,31-73:1:.68:12 boats=13:3 fore=78 derricks=0 flag=france port=Le_Havre
 rig Steam turbines with electric drive, four screws, 29 knots | Dampfturbinen mit elektrischem Antrieb, vier Schrauben, 29 Knoten
 crew 1,972 passengers | 1972 Fahrgäste
 fate Burnt at New York in February 1942 and broken up | Im Februar 1942 in New York ausgebrannt und abgebrochen
@@ -1129,7 +1132,7 @@ name Orion | Orion
 size 202.7 x 25
 data Q2030879
 built 1934 | Barrow-in-Furness, Vickers-Armstrongs | Barrow-in-Furness, Vickers-Armstrongs
-form bow=raked free=8.8 stern=cruiser hull=#d8b981 foot=#4d7a5a funnels=54:15:7.6 livery=buff masts=74p:50 tiers=18-80:1:.99,24-77:2:.95,32-72:1:.78 boats=9:2
+form bow=raked free=8.8 stern=cruiser hull=#d8b981 foot=#4d7a5a funnels=54:15:7.6 livery=buff masts=74p:50 tiers=18-80:1:.99,24-77:2:.95,32-72:1:.78 boats=9:2 port=London
 rig Steam turbines and two screws, 21 knots | Dampfturbinen und zwei Schrauben, 21 Knoten
 crew 708 passengers in cabin class, 700 in tourist class | 708 Fahrgäste in der Kabinenklasse, 700 in der Touristenklasse
 fate Broken up at Antwerp in 1963 | 1963 in Antwerpen abgebrochen
@@ -1148,7 +1151,7 @@ type Express liner | Schnelldampfer
 size 310.7 x 36.1
 data Q752939
 built 1934 | Clydebank, John Brown | Clydebank, John Brown
-form bow=raked free=12 stern=cruiser sheer=3.4 funnels=69:21:10,54.5:20:10,40:19:10 rake=.12 oval=.7 livery=cunard masts=19p:58,84p:62 tiers=8-83:1:1,14-82:2:.99,20-80:1:.95:5,25-78:1:.84:5 boats=12:4 cowls=14 fore=87
+form bow=raked free=12 stern=cruiser sheer=3.4 funnels=69:21:10,54.5:20:10,40:19:10 rake=.12 oval=.7 livery=cunard masts=19p:58,84p:62 tiers=8-83:1:1,14-82:2:.99,20-80:1:.95:5,25-78:1:.84:5 boats=12:4 cowls=14 fore=87 port=Liverpool
 rig Steam turbines and four screws, 29 knots | Dampfturbinen und vier Schrauben, 29 Knoten
 crew 2,139 passengers | 2139 Fahrgäste
 fate Hotel and museum at Long Beach, California | Hotel und Museum in Long Beach in Kalifornien
@@ -1170,7 +1173,7 @@ type Motor liner | Motorschiff
 size 160.4 x 21.6
 data Q1385366
 built 1935 | Monfalcone | Monfalcone
-form bow=raked free=8 stern=cruiser funnels=61:11:6,46:11:6 livery=poland masts=20p:40,82p:41 tiers=18-80:1:.98,24-77:2:.93,32-72:1:.74 boats=7:2 flag=poland
+form bow=raked free=8 stern=cruiser funnels=61:11:6,46:11:6 livery=poland masts=20p:40,82p:41 tiers=18-80:1:.98,24-77:2:.93,32-72:1:.74 boats=7:2 flag=poland port=Gdynia
 rig Diesel engines and two screws, 17 knots | Dieselmotoren und zwei Schrauben, 17 Knoten
 fate Broken up at Hong Kong in 1971 | 1971 in Hongkong abgebrochen
 en Italy built the two Polish liners Piłsudski and Batory in exchange for coal. The Batory carried troops, gold, art treasures and British children through the war and was called the Lucky Ship.
@@ -1189,7 +1192,7 @@ type Cruise ship | Kreuzfahrtschiff
 size 208.9 x 23.5
 data Q155014
 built 1937 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
-form bow=raked free=9.4 stern=cruiser hull=#efeadd foot=#3b5f7d funnels=52:12:8.4 livery=yellow masts=22p:46,80p:47 tiers=14-81:1:1:5,18-79:2:.98:6,24-75:1:.86:6 boats=11:2 flag=none
+form bow=raked free=9.4 stern=cruiser hull=#efeadd foot=#3b5f7d funnels=52:12:8.4 livery=yellow masts=22p:46,80p:47 tiers=14-81:1:1:5,18-79:2:.98:6,24-75:1:.86:6 boats=11:2 flag=none port=Hamburg
 rig Diesel engines and two screws, 15 knots | Dieselmotoren und zwei Schrauben, 15 Knoten
 crew 1,465 passengers | 1465 Fahrgäste
 fate Torpedoed by the submarine S-13 on 30 January 1945 | Am 30. Januar 1945 vom U-Boot S-13 torpediert
@@ -1209,7 +1212,7 @@ name Nieuw Amsterdam | Nieuw Amsterdam
 size 231.2 x 26.9
 data Q16878091
 built 1937 | Rotterdam, Rotterdamsche Droogdok Maatschappij | Rotterdam, Rotterdamsche Droogdok Maatschappij
-form bow=raked free=9.6 stern=cruiser hull=#7d858a foot=#8c2f25 funnels=62:15:7.6,47:15:7.6 livery=hal masts=19p:49,84p:51 tiers=12-82:1:1:5,18-80:2:.97:6,26-76:1:.84:6 boats=9:2 flag=netherlands
+form bow=raked free=9.6 stern=cruiser hull=#7d858a foot=#8c2f25 funnels=62:15:7.6,47:15:7.6 livery=hal masts=19p:49,84p:51 tiers=12-82:1:1:5,18-80:2:.97:6,26-76:1:.84:6 boats=9:2 flag=netherlands port=Rotterdam
 rig Steam turbines and two screws, 20 knots | Dampfturbinen und zwei Schrauben, 20 Knoten
 fate Broken up at Kaohsiung in 1974 | 1974 in Kaohsiung abgebrochen
 en The darling of the Dutch was finished without government orders for war use and called a ship of peace. She sailed half a million miles as a troopship all the same and came back to New York for another 25 years.
@@ -1228,7 +1231,7 @@ type Express liner | Schnelldampfer
 size 314.2 x 36.1
 data Q533218
 built 1938 | Clydebank, John Brown | Clydebank, John Brown
-form bow=raked free=12.2 stern=cruiser sheer=3.6 funnels=62:20:13,45:19:13 rake=.12 oval=.6 livery=cunard masts=20p:58,82p:62 tiers=8-83:1:1:5,14-82:2:.99:6,20-80:1:.95:7,25-78:1:.84:7 boats=13:4 fore=79
+form bow=raked free=12.2 stern=cruiser sheer=3.6 funnels=62:20:13,45:19:13 rake=.12 oval=.6 livery=cunard masts=20p:58,82p:62 tiers=8-83:1:1:5,14-82:2:.99:6,20-80:1:.95:7,25-78:1:.84:7 boats=13:4 fore=79 port=Liverpool
 rig Steam turbines and four screws, 29 knots | Dampfturbinen und vier Schrauben, 29 Knoten
 fate Burnt and capsized at Hong Kong in January 1972 | Im Januar 1972 in Hongkong ausgebrannt und gekentert
 en The largest passenger ship in the world for more than fifty years. Unfinished and grey she ran in secret to New York in March 1940. Only in October 1946 did she sail with passengers. With the Queen Mary she kept a weekly service across the Atlantic.
@@ -1247,7 +1250,7 @@ name America | America
 size 220.4 x 28.4
 data Q463091
 built 1939 | Newport News | Newport News
-form bow=raked free=9.8 stern=cruiser funnels=63:16:9,44:16:9 rake=.08 livery=usl masts=66p:50 tiers=12-82:1:1:5,18-80:2:.97:7,26-76:1:.84:7 boats=8:2 flag=usa derricks=0
+form bow=raked free=9.8 stern=cruiser funnels=63:16:9,44:16:9 rake=.08 livery=usl masts=66p:50 tiers=12-82:1:1:5,18-80:2:.97:7,26-76:1:.84:7 boats=8:2 flag=usa derricks=0 port=New_York
 rig Steam turbines and two screws, 22.5 knots | Dampfturbinen und zwei Schrauben, 22,5 Knoten
 crew 1,202 passengers | 1202 Fahrgäste
 fate Wrecked on Fuerteventura on 18 January 1994 | Am 18. Januar 1994 auf Fuerteventura gestrandet
@@ -1266,7 +1269,7 @@ type Motor liner | Motorschiff
 size 160.1 x 21
 data Q1934435
 built 1946 | Gothenburg, Götaverken | Göteborg, Götaverken
-form bow=raked free=8.4 stern=cruiser hull=#efeadd foot=#8c2f25 funnels=47:11:7 livery=swedish masts=26p:38,70p:42 tiers=22-70:1:.98:5,27-67:2:.9:6,34-60:1:.66:5 boats=5:2 fore=74 flag=sweden
+form bow=raked free=8.4 stern=cruiser hull=#efeadd foot=#8c2f25 funnels=47:11:7 livery=swedish masts=26p:38,70p:42 tiers=22-70:1:.98:5,27-67:2:.9:6,34-60:1:.66:5 boats=5:2 fore=74 flag=sweden port=Göteborg
 rig Diesel engines and two screws | Dieselmotoren und zwei Schrauben
 en On 25 July 1956 her bow, strengthened against ice, cut into the Andrea Doria. She got a new bow and sailed on under many names for more than sixty years.
 de Am 25. Juli 1956 schnitt ihr gegen Eis verstärkter Bug in die Andrea Doria. Sie bekam einen neuen Bug und fuhr unter vielen Namen noch mehr als sechzig Jahre.
@@ -1282,7 +1285,7 @@ type Express liner | Schnelldampfer
 size 301.9 x 30.9
 data Q1545509
 built 1951 | Newport News | Newport News
-form bow=raked free=11 stern=cruiser sheer=3.2 funnels=61:17:14,42:17:14 rake=.16 oval=.44 livery=usl masts=69p:52 tiers=10-81:1:1:6,16-80:2:.98:8,22-78:1:.9:9,28-74:1:.66:9 boats=12:3 derricks=0 flag=usa
+form bow=raked free=11 stern=cruiser sheer=3.2 funnels=61:17:14,42:17:14 rake=.16 oval=.44 livery=usl masts=69p:52 tiers=10-81:1:1:6,16-80:2:.98:8,22-78:1:.9:9,28-74:1:.66:9 boats=12:3 derricks=0 flag=usa port=New_York
 rig Steam turbines and four screws, 35 knots | Dampfturbinen und vier Schrauben, 35 Knoten
 crew 1,928 passengers | 1928 Fahrgäste
 fate Sunk off Florida as an artificial reef on 11 November 2026 | Am 11. November 2026 vor Florida als künstliches Riff versenkt
@@ -1303,7 +1306,7 @@ name Andrea Doria | Andrea Doria
 size 213.8 x 27.5
 data Q493798
 built 1951 | Genoa, Ansaldo | Genua, Ansaldo
-form bow=raked free=9.8 stern=cruiser funnels=50:14:9 rake=.16 livery=italia masts=66p:48 tiers=16-80:1:1:7,21-78:2:.97:9,27-74:1:.88:9,33-70:1:.64:8 boats=8:3 fore=82 flag=italy pools=29:7,24:7 derricks=0
+form bow=raked free=9.8 stern=cruiser funnels=50:14:9 rake=.16 livery=italia masts=66p:48 tiers=16-80:1:1:7,21-78:2:.97:9,27-74:1:.88:9,33-70:1:.64:8 boats=8:3 fore=82 flag=italy pools=29:7,24:7 derricks=0 port=Genova
 rig Steam turbines and two screws, 23 knots | Dampfturbinen und zwei Schrauben, 23 Knoten
 crew 1,706 people on the last voyage, 46 of them died | 1706 Menschen auf der letzten Fahrt, 46 starben
 fate Sank off Nantucket on 26 July 1956 | Am 26. Juli 1956 vor Nantucket gesunken
@@ -1322,7 +1325,7 @@ name Rotterdam (1959) | Rotterdam (1959)
 size 228.2 x 28.7
 data Q166127
 built 1958 | Rotterdam, Rotterdamsche Droogdok Maatschappij | Rotterdam, Rotterdamsche Droogdok Maatschappij
-form bow=raked free=9.8 stern=cruiser hull=#6d767c foot=#8c2f25 funnels=27:15:2.6 aside=4 oval=.9 rake=.1 livery=yellow masts=57p:50 tiers=10-80:1:1:6,15-78:2:.98:8,24-74:1:.9:9,40-66:1:.6:8 boats=9:3 flag=netherlands pools=19:7 derricks=0
+form bow=raked free=9.8 stern=cruiser hull=#6d767c foot=#8c2f25 funnels=27:15:2.6 aside=4 oval=.9 rake=.1 livery=yellow masts=57p:50 tiers=10-80:1:1:6,15-78:2:.98:8,24-74:1:.9:9,40-66:1:.6:8 boats=9:3 flag=netherlands pools=19:7 derricks=0 port=Rotterdam
 rig Steam turbines and two screws | Dampfturbinen und zwei Schrauben
 fate Hotel and museum at Rotterdam | Hotel und Museum in Rotterdam
 en Instead of a funnel she has two slim pipes far aft, side by side, so that the decks amidships stay free. People called it ugly in 1959, and most later passenger ships copied it.
@@ -1341,7 +1344,7 @@ name Leonardo da Vinci | Leonardo da Vinci
 size 232.6 x 28.1
 data Q1818921
 built 1958 | Genoa, Ansaldo | Genua, Ansaldo
-form bow=raked free=9.8 stern=cruiser hull=#f0ece1 foot=#2f7a4a funnels=47:14:10 rake=.18 livery=italia masts=63p:49 tiers=16-80:1:1:8,21-78:2:.97:10,27-74:1:.88:10,33-70:1:.64:9 boats=8:3 fore=82 flag=italy pools=29:7,24:7,20:6 derricks=0
+form bow=raked free=9.8 stern=cruiser hull=#f0ece1 foot=#2f7a4a funnels=47:14:10 rake=.18 livery=italia masts=63p:49 tiers=16-80:1:1:8,21-78:2:.97:10,27-74:1:.88:10,33-70:1:.64:9 boats=8:3 fore=82 flag=italy pools=29:7,24:7,20:6 derricks=0 port=Genova
 rig Steam turbines and two screws, 23 knots | Dampfturbinen und zwei Schrauben, 23 Knoten
 crew 1,326 passengers | 1326 Fahrgäste
 fate Burnt at La Spezia in July 1980 and broken up | Im Juli 1980 in La Spezia ausgebrannt und abgebrochen
@@ -1358,7 +1361,7 @@ name Oriana | Oriana
 size 245.6 x 29.7
 data Q7394162
 built 1959 | Barrow-in-Furness, Vickers-Armstrongs | Barrow-in-Furness, Vickers-Armstrongs
-form bow=raked free=10 stern=cruiser hull=#d8b981 foot=#4d7a5a funnels=52:13:9,37:9:8 rake=.1 livery=buff tiers=10-80:1:1:7,15-77:1:1:9,20-74:1:.98:9,30-70:2:.92:10,42-66:2:.7:9 boats=8:3 masts=60p:52 fore=84 pools=24:8 derricks=0
+form bow=raked free=10 stern=cruiser hull=#d8b981 foot=#4d7a5a funnels=52:13:9,37:9:8 rake=.1 livery=buff tiers=10-80:1:1:7,15-77:1:1:9,20-74:1:.98:9,30-70:2:.98:10,42-66:2:.7:9 kinds=p,g,g,rg,hh davits=slung boats=8:3:34:66 masts=60p:52 fore=84 pools=24:8 derricks=0 port=London
 rig Steam turbines and two screws, 27.5 knots | Dampfturbinen und zwei Schrauben, 27,5 Knoten
 crew 2,134 passengers | 2134 Fahrgäste
 fate Broken up in China from 2005 | Ab 2005 in China abgebrochen
@@ -1378,7 +1381,7 @@ name Canberra | Canberra
 size 249.9 x 31.2
 data Q1032840
 built 1960 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
-form bow=raked free=10 stern=cruiser hull=#f0ece1 foot=#8c2f25 funnels=17:13:5 aside=5.4 oval=.55 rake=.16 livery=yellow tiers=8-80:1:1:10,12-78:1:1:12,17-76:2:.98:14,24-72:1:.86:14,30-68:1:.6:12 boats=10:2 masts=58p:48 pools=36:8,24:8 derricks=0
+form bow=raked free=10 stern=cruiser hull=#f0ece1 foot=#8c2f25 funnels=17:13:5 aside=5.4 oval=.55 rake=.16 livery=yellow tiers=8-80:1:1:10,12-78:1:1:12,17-76:2:.99:14,24-72:1:.86:14,30-68:1:.6:12 kinds=p,g,rg,g,h davits=slung boats=10:2:24:70 masts=58p:48 pools=36:8,24:8 derricks=0 port=London
 rig Steam turbines with electric drive and two screws, 27.5 knots | Dampfturbinen mit elektrischem Antrieb und zwei Schrauben, 27,5 Knoten
 crew 2,272 passengers | 2272 Fahrgäste
 fate Broken up in Pakistan from 1997 | Ab 1997 in Pakistan abgebrochen
@@ -1399,7 +1402,7 @@ type Express liner | Schnelldampfer
 size 315.5 x 33.8
 data Q546607
 built 1960 | Saint-Nazaire, Chantiers de l’Atlantique | Saint-Nazaire, Chantiers de l’Atlantique
-form bow=sharp free=11.4 stern=cruiser sheer=3.6 funnels=62:15:11,38:15:11 rake=.14 oval=.55 cap=fins livery=cgt tiers=8-81:1:1:8,14-80:2:.99:10,20-78:1:.94:10,27-74:1:.72:10 boats=12:3 masts=69p:52 derricks=0 flag=france
+form bow=sharp free=11.4 stern=cruiser sheer=3.6 funnels=62:15:11,38:15:11 rake=.14 oval=.55 cap=fins livery=cgt tiers=8-81:1:1:8,14-80:2:.99:10,20-78:1:.94:10,27-74:1:.72:10 boats=12:3 masts=69p:52 derricks=0 flag=france port=Le_Havre
 rig Steam turbines and four screws, 31 knots | Dampfturbinen und vier Schrauben, 31 Knoten
 crew 1,944 passengers | 1944 Fahrgäste
 fate Broken up at Alang in India from 2006 | Ab 2006 in Alang in Indien abgebrochen
@@ -1419,7 +1422,7 @@ name Michelangelo | Michelangelo
 size 275.5 x 31.2
 data Q921119
 built 1962 | Genoa, Ansaldo | Genua, Ansaldo
-form bow=sharp free=10.8 stern=cruiser hull=#f0ece1 foot=#2f7a4a funnels=43:17:7,28:17:7 rake=.04 oval=.7 cap=lattice livery=white tiers=10-80:1:1:8,15-79:2:.98:10,24-75:1:.9:10,46-70:1:.66:9 boats=10:3 masts=62p:50 pools=36:8,22:8 derricks=0 flag=italy
+form bow=sharp free=10.8 stern=cruiser hull=#f0ece1 foot=#2f7a4a funnels=43:17:7,28:17:7 rake=.04 oval=.7 cap=lattice livery=white tiers=10-80:1:1:8,15-79:2:.98:10,24-75:1:.9:10,46-70:1:.66:9 boats=10:3 masts=62p:50 pools=36:8,22:8 derricks=0 flag=italy port=Genova
 rig Steam turbines and two screws, 26.5 knots | Dampfturbinen und zwei Schrauben, 26,5 Knoten
 crew 1,775 passengers | 1775 Fahrgäste
 fate Broken up in Pakistan in 1991 | 1991 in Pakistan abgebrochen
@@ -1438,7 +1441,7 @@ name Queen Elizabeth 2 | Queen Elizabeth 2
 size 293.5 x 32
 data Q1244204
 built 1967 | Clydebank, John Brown | Clydebank, John Brown
-form bow=sharp free=11 stern=cruiser hull=#27313f foot=#8c2f25 funnels=46:18:7 rake=.06 oval=.6 livery=cunard tiers=8-80:1:1:8,13-79:1:1:9,19-78:2:.96:10,26-74:1:.88:10,40-68:1:.6:9 boats=9:4 masts=66p:50 pools=22:8,16:8 derricks=0 fore=83
+form bow=sharp free=11 stern=cruiser hull=#27313f foot=#8c2f25 funnels=46:18:7 rake=.06 oval=.6 livery=cunard tiers=8-80:1:1:8,13-79:1:1:9,19-78:2:.96:10,26-74:1:.88:10,40-68:1:.6:9 boats=9:4 masts=66p:50 pools=22:8,16:8 derricks=0 fore=83 port=Southampton
 rig Steam turbines, from 1987 diesel engines with electric drive, two screws, 28.5 knots | Dampfturbinen, ab 1987 Dieselmotoren mit elektrischem Antrieb, zwei Schrauben, 28,5 Knoten
 crew 1,777 passengers | 1777 Fahrgäste
 fate Hotel at Dubai | Hotel in Dubai
@@ -1459,7 +1462,7 @@ name Queen Mary 2 | Queen Mary 2
 size 345 x 41
 data Q180865
 built 2003 | Saint-Nazaire, Chantiers de l’Atlantique | Saint-Nazaire, Chantiers de l’Atlantique
-form bow=sharp free=13.5 stern=cruiser hull=#1f2836 foot=#8c2f25 sheer=2.4 funnels=46:14:10 rake=.04 oval=.7 livery=cunard tiers=5-80:2:1:7,9-79:2:1:8,14-78:3:.96:9,22-74:1:.86:9,34-70:1:.6:9 boats=11:2 masts=66p:58 pools=12:10 derricks=0 fore=82
+form bow=sharp free=13.5 stern=cruiser hull=#1f2836 foot=#8c2f25 sheer=2.4 funnels=46:14:10 rake=.04 oval=.7 livery=cunard tiers=5-80:2:1:7,9-79:2:1:8,14-78:3:.99:9,22-74:1:.86:9,34-70:1:.6:9 kinds=ph,bb,rbb,g,h davits=slung boats=11:2:22:74 masts=66p:58 pools=12:10 derricks=0 fore=82 port=Southampton
 rig Diesel engines and gas turbines with electric drive, four pods, 30 knots | Dieselmotoren und Gasturbinen mit elektrischem Antrieb, vier Gondeln, 30 Knoten
 crew About 2,700 passengers | Etwa 2700 Fahrgäste
 fate In service | Im Dienst
@@ -1470,3 +1473,41 @@ from o-qm2
 2000-11-06 | Ordered by Cunard | Von Cunard bestellt
 2004-01-08 | Christened by Queen Elizabeth II | Von Königin Elisabeth II. getauft
 2004-01-12 | First voyage from Southampton to Fort Lauderdale | Erste Fahrt von Southampton nach Fort Lauderdale
+
+= liner:oceanic-1928 | liner | britain | 1928 | 1928
+name Oceanic | Oceanic
+type Express liner, never finished | Schnelldampfer, nie fertiggestellt
+size 307.8 x 36.6
+state begun
+built 1928 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=sharp free=12 stern=cruiser sheer=3 funnels=64:22:9,49:22:9,34:22:9 oval=.6 livery=whitestar masts=20p:50,84p:50 tiers=9-83:1:1:16,15-81:1:1:18,20-79:1:.96:18,26-76:1:.86:14 boats=14:3 fore=84 derricks=0 flag=none port=Liverpool
+rig Diesel engines with electric drive | Dieselmotoren mit elektrischem Antrieb
+crew 2,808 passengers | 2808 Fahrgäste
+fate Work stopped in 1929, the steel went into the Britannic | Bau 1929 eingestellt, der Stahl ging in die Britannic
+en The White Star Line wanted the first ship longer than 1,000 feet. The keel was laid at Belfast in June 1928, but the owner of the line was running out of money and the yard could not agree on the engines. The smaller Britannic grew out of the plan, with the same low, broad funnels.
+de Die White Star Line wollte das erste Schiff mit mehr als 1.000 Fuß Länge. Im Juni 1928 lag in Belfast der Kiel, doch dem Eigner der Reederei ging das Geld aus, und über die Maschinen wurde man sich nicht einig. Aus dem Plan entstand die kleinere Britannic mit den gleichen niedrigen, breiten Schornsteinen.
+look Length, three low funnels and their colours are published. The beam of 36.6 m, the decks and the masts are estimated. | Länge, drei niedrige Schornsteine und ihre Farben sind veröffentlicht. Die Breite von 36,6 m, die Decks und die Masten sind geschätzt.
+unsure part
+from u-giants
+1928-06-18 | Ordered | Bestellt
+1928-06-28 | @laid-at Belfast
+1929 | Work stopped | Bau eingestellt | u-oce
+
+= liner:vaterland-1940 | liner | germany | 1940 | 1943
+name Vaterland | Vaterland
+type Passenger liner, never finished | Passagierschiff, nie fertiggestellt
+size 251 x 30
+state begun
+built 1940 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=sharp free=12 stern=cruiser sheer=3.4 funnels=57:13:12,42:13:12 rake=.12 oval=.6 livery=hapag masts=22p:42,82p:46 tiers=10-82:1:1:16,16-80:1:1:18,21-78:1:.96:16,27-74:1:.84:14 boats=12:3 fore=80 derricks=1 flag=none port=Hamburg
+rig Steam turbines with electric drive, two screws, 23.5 knots | Dampfturbinen mit elektrischem Antrieb, zwei Schrauben, 23,5 Knoten
+crew 1,220 passengers | 1220 Fahrgäste
+fate Burnt out in an air raid in July 1943, broken up in 1948 | Im Juli 1943 bei einem Luftangriff ausgebrannt, 1948 abgebrochen
+en The Hamburg America Line planned three new ships of 41,000 tons for the run to New York. The first was launched in 1940, in the middle of the war, only to free the slip. She served as a store until bombs set her on fire during the great raids on Hamburg.
+de Die Hapag plante drei neue Schiffe von 41.000 Tonnen für die Fahrt nach New York. Das erste lief 1940 mitten im Krieg vom Stapel, nur um die Helling frei zu machen. Es diente als Lager, bis Bomben es während der großen Angriffe auf Hamburg in Brand setzten.
+look Length, the two short funnels and their colours are published. The beam of 30 m, the decks and the masts are estimated. | Länge, die beiden kurzen Schornsteine und ihre Farben sind veröffentlicht. Die Breite von 30 m, die Decks und die Masten sind geschätzt.
+unsure part
+from u-vat
+1940 | @launch-at Hamburg
+1943-07-25 | Burnt out in an air raid | Bei einem Luftangriff ausgebrannt
+1948 | @scrap

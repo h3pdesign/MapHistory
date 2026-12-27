@@ -1,10 +1,16 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {existsSync,mkdtempSync,readFileSync,readdirSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
 import {battles} from '../battles/index.js'
 import {battleGuns,gunsOf} from '../battles/guns.js'
+import {packGuns} from '../../scripts/tv-guns.mjs'
 import {startRegister} from '../startRegister.js'
 import {forms} from './build.js'
+import {cannons} from './cannons.js'
+import {fineCannon} from './fineCannons.js'
+import {fineGun} from './fineGuns.js'
+import {guns} from './guns.js'
 import {airFacts,airshipModels,planeModels} from '../airRegister.js'
 import {landFacts,landModels,landPicture} from './register.js'
 
@@ -12,7 +18,7 @@ const read=name=>JSON.parse(readFileSync(new URL(`../../public/${name}.json`,imp
 test('every aircraft and airship has a picture, a kind, sources and texts in both languages',()=>{
   const taken=new Set([...ships,...landModels].map(s=>s.id)),names=new Map(read('history/manifest').pages.flatMap((_,i)=>read('history/index-'+i)).map(r=>[r[0]+' '+r[9],r[10]]))
   assert.equal(new Set(air.map(s=>s.id)).size,air.length)
-  assert.equal(air.length,88,'the start page and docs/ships.md name their number')
+  assert.equal(air.length,206,'the start page and docs/ships.md name their number')
   for(const s of air){
     assert.ok(!taken.has(s.id)&&s.c&&s.k&&Number.isFinite(s.y)&&(!s.z||s.z>=s.y),s.id)
     assert.ok(existsSync(new URL('../../public/'+s.picture,import.meta.url)),s.picture)
@@ -36,6 +42,17 @@ test('every tank, gun and unit has a form, a picture, sources and texts in both 
     for(const de of [false,true])for(const row of landFacts(s.land,(en,d)=>de?d:en,String))assert.ok(!/undefined|NaN/.test(row.join()),`${s.id}: ${row}`)
   }
 })
+test('every gun that a battle can show is packed for the Apple TV with its paint',async()=>{
+  const out=mkdtempSync(tmpdir()+'/guns-'),ids=[...Object.keys(cannons),...Object.keys(guns)]
+  try{
+    await packGuns(out,ids)
+    for(const id of ids){
+      const data=readFileSync(`${out}/guns/${id}.mesh`),colours=new Set()
+      for(let i=12;i<data.length;i+=16)colours.add(data.readUIntBE(i,3))
+      assert.ok(colours.size>4&&!colours.has(0),id)
+    }
+  }finally{rmSync(out,{recursive:true})}
+})
 test('units stand after each number of a text',()=>{
   const range=(...range)=>landFacts({facts:{mm:88,range}},en=>en,String).at(-1)[1]
   assert.equal(range('14,800, up to 9,900 high','x'),'14,800 m, up to 9,900 m high')
@@ -51,6 +68,18 @@ test('the guns in the 3D view of the battles have a model and stand for units th
     assert.equal(gunsOf({id,...battle}).length,artillery-ships,id)
   }
   for(const {id,sea} of battles)if(!sea&&!battleGuns[id])assert.ok(!(await import(`../battles/${id}.js`)).default.units.some(u=>u[1]==='Artillery'),`${id} has no guns`)
+})
+test('every gun that a battle can show has a medium model for near views',()=>{
+  const ids=new Set(Object.values(battleGuns).flat().flatMap(x=>typeof x==='string'?[x]:Object.values(x||{})).filter(Boolean)),before=globalThis.document
+  // Camouflage is painted on a sheet; here nobody looks at it.
+  const paper=new Proxy({},{get:()=>()=>paper,set:()=>true})
+  globalThis.document={createElement:()=>({getContext:()=>paper})}
+  try{
+    for(const id of ids){
+      const gun=(Object.hasOwn(cannons,id)?fineCannon:fineGun)(id,.4),triangles=gun.group.children.reduce((sum,{geometry:g})=>sum+(g.index||g.attributes.position).count/3,0)
+      assert.ok(triangles>5000&&triangles<14000,id+': '+triangles);gun.dispose()
+    }
+  }finally{globalThis.document=before}
 })
 test('battles and events of the units exist',()=>{
   const names=new Map(read('history/manifest').pages.flatMap((_,i)=>read('history/index-'+i)).map(r=>[r[0]+' '+r[9],r[10]]))

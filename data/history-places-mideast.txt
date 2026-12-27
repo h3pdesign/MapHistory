@@ -4,7 +4,7 @@ MeAfyon 30.05 38.86 Dumlupınar
 MeLausanne 6.63 46.52 Lausanne
 MeSanRemo 7.77 43.82 San Remo
 MeMaysalun 36.07 33.59 Maysalun
-MeBaghdad 44.37 33.31 Baghdad~Bagdad
+MeBaghdad 44.39 33.336 Baghdad~Bagdad
 MeSuwayda 36.57 32.71 As-Suwayda~As-Suwaida
 MeTaif 40.42 21.27 Taif
 MeMecca 39.826 21.422 Mecca~Mekka
@@ -22,7 +22,7 @@ MeDeirYassin 35.177 31.787 Deir Yassin
 MeHaifa 34.99 32.82 Haifa
 MeRamla 34.88 31.94 Lydda and Ramla~Lydda und Ramla
 MeRhodes 28.23 36.44 Rhodes~Rhodos
-MeTripoli 13.18 32.89 Tripoli, Libya~Tripolis, Libyen
+MeTripoli 13.181 32.8945 Tripoli, Libya~Tripolis, Libyen
 MeAbadan 48.29 30.34 Abadan
 MeSidonTap 35.34 33.5 Zahrani · end of the Tapline~Zahrani · Ende der Tapline
 MeAlexandria 29.89 31.2 Alexandria
@@ -55,7 +55,7 @@ MeKhorramshahr 48.17 30.44 Khorramshahr~Chorramschahr
 MeEruh 42.18 37.75 Eruh
 MeHalabja 45.99 35.18 Halabja~Halabdscha
 MeJabalya 34.483 31.528 Jabalya refugee camp~Flüchtlingslager Dschabalija
-MeGaza 34.45 31.51 Gaza
+MeGaza 34.4625 31.505 Gaza
 MeBurgan 47.95 28.95 Burgan oil field~Ölfeld Burgan
 MeZakho 42.69 37.14 Zakho~Zacho
 MeMadrid -3.69 40.41 Madrid

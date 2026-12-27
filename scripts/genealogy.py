@@ -11,8 +11,11 @@ FOLDER, so that a second run needs no network. Writes public/genealogy/genealogy
            and tree [[person, parent in the tree or null, 1 for descent through the mother]], in order of drawing
   houses   [en, de] pairs, named by position in rulers
   people   by Wikidata id: n name, de German name if it differs, s sex (m or f), b and d birth and death as
-           YYYY[-MM-DD] in the calendar of the time, ~ for about, f father, m mother, o marriages [[person, first, last]],
-           c children, p and q index of the places of birth and death, e events [index in the list of events]
+           YYYY[-MM-DD] in the calendar of the time, ~ for about, f father, m mother, o marriages [[person, first, last]]
+           or [person] alone for a couple without a known marriage, w 1 for a child born outside marriage, z 1 if the parentage
+           is disputed, y further children of a ruler who are not in the data {partner, or '' if not known: number},
+           c children, r key in the museum of rulers (#rulers), x [en, de] what historians dispute,
+           l [language, name in it, further names], p and q index of the places of birth and death, e events [index in the list of events]
   places   [en, de, longitude, latitude]
   events   [year, English title, German title, regions] of the events in public/history that name a person
 
@@ -25,6 +28,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOLDER=re.compile(r'(\?|n|nn|unknown|unnamed|no name|wife|mother|father|daughter|son|concubine|mistress|first wife|second wife)\b.*|Q\d+',re.I)
+
+UNNAMED=re.compile(r'.*(stillborn|miscarried|unnamed|unknown)|(child|son|daughter|infant)\b',re.I)
 
 def ask(folder,query):
     path=os.path.join(folder,hashlib.md5(query.encode()).hexdigest())
@@ -99,8 +104,19 @@ def corrections():
     for line in open(os.path.join(ROOT,'data/genealogy/corrections.txt')):
         line=line.split('#')[0].split()
         if line and line[0]=='skip':ignored.add(('skip',line[1],int(line[2])))
+        elif line and line[0]=='apart':ignored|={('apart',line[1],line[2]),('apart',line[2],line[1])}
+        elif line and line[0]=='wed':
+            for a,b in((1,2),(2,1)):fixes['wed',line[a],line[b]]=[int(y) for y in line[3:]]+[None]*(5-len(line))
         elif line:fixes[line[0],line[1]]=None if line[2]=='-' else line[2]
     return fixes,ignored
+
+def outside():
+    found=collections.defaultdict(set)
+    for line in open(os.path.join(ROOT,'data/genealogy/outside.txt')):
+        kind,*ids=line.split('#')[0].split() or [None]
+        if kind in('outside','disputed','stillborn'):found[kind]|=set(ids)
+        elif kind:found[kind]|={tuple(ids),tuple(ids[::-1])}
+    return found
 
 def main(folder):
     os.makedirs(folder,exist_ok=True)
@@ -183,7 +199,7 @@ def main(folder):
     married=collections.defaultdict(dict)
     def wed(ids):
         for r in ask_all(folder,ids,MARRIED):
-            if r['o'][:1]!='Q':continue
+            if r['o'][:1]!='Q' or ('apart',r['p'],r['o']) in ignored:continue
             y=lambda k:int(r[k][:4]) if re.match(r'\d{4}-',r.get(k,'')) else None
             old=married[r['p']].get(r['o'],[None,None])
             married[r['p']][r['o']]=[old[0] or y('a'),old[1] or y('z')]
@@ -203,6 +219,7 @@ def main(folder):
     keep|={p for c in offspring if c in keep for p in parents[c].values()}
     family(keep)
     wed(keep)
+    for what,*pair in [k for k in fixes if k[0]=='wed']:married[pair[0]][pair[1]]=fixes[what,*pair]
     keep={i for i in keep if real(i)}
     dates=collections.defaultdict(lambda:{'b':set(),'d':set()})
     for k,prop in(('b','P569'),('d','P570')):
@@ -223,7 +240,7 @@ def main(folder):
         if names[i]['de']!=p['n']:p['de']=names[i]['de']
         if names[i]['s']:p['s']=names[i]['s']
         for k,word in(('b','born'),('d','died')):
-            options=sorted(dates[i][k],key=lambda t:(year(t),-len(t)))
+            options=sorted(dates[i][k],key=lambda t:(year(t),-len(t),t))
             if (word,i) in fixes:options=[fixes[word,i]] if fixes[word,i] else []
             if not options:continue
             # Of several death years, the one nearest to the end of the reign.
@@ -234,7 +251,7 @@ def main(folder):
             q=parents[i].get(k)
             if q in keep:p[k]=q
         for k in'pq':
-            if k in where[i]:p[k]=used.setdefault(where[i][k],len(used))
+            if k in where[i] and ({'p':'birthplace','q':'deathplace'}[k],i) not in fixes:p[k]=used.setdefault(where[i][k],len(used))
     # Years that cannot be true together. A child far too old, or born after the death of a parent, loses that
     # parent. Otherwise the years are guesses, and the one that is not known to the day is left out.
     doubts=[]
@@ -277,6 +294,49 @@ def main(folder):
             other=next((r for r in back if r[0]==i),None)
             if other is None:back.append([i,*row[1:]])
             elif len(other)<len(row):other[1:]=row[1:]
+    # Which couples were married, and which children were born outside marriage. See data/genealogy/outside.txt.
+    couples=outside()
+    for kind in('outside','disputed'):
+        lost=[c for c in couples[kind] if c not in people]
+        if lost:print(kind,'not in the data:',*lost)
+    for i,p in people.items():
+        for row in p.get('o',[]):
+            if (i,row[0]) in couples['lover']:del row[1:]
+            elif len(row)==1 and (i,row[0]) in couples['married']:row+=[None,None]
+            if len(row)>1 or not {i,row[0]}&rulers or (i,row[0]) in couples['unknown']:continue
+            for c in kids[i]:
+                if row[0] in(people[c].get('f'),people[c].get('m')):people[c]['w']=1
+    for c in couples['outside']&people.keys():people[c]['w']=1
+    for c in couples['disputed']&people.keys():people[c]['z']=1
+    # Children without an article, mostly dead in their first years, are only counted. Entries without a year or a name are
+    # left out, as are those born in the same year as a brother or sister, because many are the same child twice.
+    hidden={c for p in rulers for c in children[p] if c not in people and c in offspring-couples['stillborn'] and not UNNAMED.match(names[c]['n'])}
+    born={r['p']:when(r['t'],r['r'],r['c']) for r in ask_all(folder,hidden,DATES.replace('PROP','P569'))}
+    taken=collections.defaultdict(set)
+    for i,p in people.items():
+        for c in kids[i]:
+            if 'b' in people[c]:taken[i].add(year(people[c]['b']))
+    for c in sorted(hidden,key=lambda c:int(c[1:])):
+        pair=[q for q in parents[c].values() if q in people]
+        if not born.get(c) or not pair or any(year(born[c]) in taken[q] for q in pair):continue
+        if any('b' in people[q] and year(born[c])-year(people[q]['b'])<12 or 'd' in people[q] and year(born[c])>year(people[q]['d'])+1 for q in pair):continue
+        for q in pair:
+            if q not in rulers and len(pair)==1:continue
+            taken[q].add(year(born[c]))
+            other=next((o for o in pair if o!=q),'')
+            if other and not any(row[0]==other for row in people[q].get('o',[])):other=''
+            more=people[q].setdefault('y',{})
+            more[other]=more.get(other,0)+1
+    for line in open(os.path.join(ROOT,'data/genealogy/notes.txt')):
+        if line[0]!='#':
+            person,*note=[x.strip() for x in line.split('|')]
+            people[person]['x']=note
+    for line in open(os.path.join(ROOT,'data/genealogy/own-names.txt')):
+        person,*own=[x.strip() for x in line.split('#')[0].split('|')]
+        if person in people:people[person]['l']=own
+    with open(os.path.join(ROOT,'public/lineages/rome.json')) as f:
+        for p in json.load(f)['people']:
+            if p.get('wd') in people:people[p['wd']]['r']=p['key']
     result=dict(thrones=thrones,houses=houses,people=people,places=[places[w] for w in used],events=[])
     link(result,ignored)
     out=os.path.join(ROOT,'public/genealogy')
@@ -284,7 +344,7 @@ def main(folder):
     with open(os.path.join(out,'genealogy.json'),'w') as f:json.dump(result,f,ensure_ascii=False,separators=(',',':'))
     links={}
     for person,p in people.items():
-        for e in p.get('e',[]):links.setdefault('%d %s'%tuple(result['events'][e][:2]),[]).append([person,p['n'],p.get('de',p['n'])])
+        for e in p.get('e',[]):links.setdefault('%d %s'%tuple(result['events'][e][:2]),[]).append([person,p['n'],p.get('de',p['n']),*p.get('l',[])[1:2]])
     with open(os.path.join(out,'links.json'),'w') as f:json.dump(links,f,ensure_ascii=False,separators=(',',':'))
     with open(os.path.join(folder,'doubts.json'),'w') as f:json.dump(doubts,f,ensure_ascii=False)
     print(len(people),'people,',len(rulers),'rulers,',len(used),'places,',len(result['events']),'events,',len(doubts),'doubts')

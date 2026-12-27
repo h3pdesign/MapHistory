@@ -3,25 +3,39 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MapHistory · 3D terrain viewer</title>
+  <!-- Safari on iPhone and iPad enlarges the page at a tap on a field with small text, and leaves it so. This stops it there; two fingers still enlarge. -->
+  <script>if('standalone' in navigator)document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
+  <!-- The chosen look (src/looks.js) stands before the first paint. -->
+  <script>try{const look=localStorage.getItem('maphistory.look');if(look)document.documentElement.dataset.look=look}catch{}</script>
+  <title>Orbiseum · World history in maps and museums</title>
+  <meta name="description" content="Follow events, expeditions and battles across globes, historical maps and real terrain. In English and German, free and without ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orbiseum">
+  <meta property="og:title" content="Orbiseum · World history in maps and museums">
+  <meta property="og:description" content="Follow events, expeditions and battles across globes, historical maps and real terrain.">
+  <meta property="og:url" content="https://h3pdesign.github.io/MapHistory/">
+  <meta property="og:image" content="https://h3pdesign.github.io/MapHistory/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="icon" href="/mark.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="apple-mobile-web-app-title" content="MapHistory">
+  <meta name="apple-mobile-web-app-title" content="Orbiseum">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1c2624" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <header>
-  <a class="brand" href="#start" aria-label="MapHistory"><img src="/mark.svg" alt="">MapHistory</a>
+  <a class="brand" href="#start" aria-label="Orbiseum"><img src="/mark.svg" alt="">Orbiseum</a>
   <button id="region" aria-label="Change region"><i data-icon="MapPin"></i><span>Aarhus Region</span><i data-icon="ChevronDown"></i></button>
   <div class="spacer"></div>
   <a id="beta" class="outline" href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener" aria-label="Mac and Apple TV beta on TestFlight" title="Mac and Apple TV beta on TestFlight"><i data-icon="FlaskConical"></i><span>TestFlight beta</span></a>
   <button id="import" class="outline" aria-label="Import"><i data-icon="Upload"></i><span>Import</span></button>
   <button id="export" class="primary" aria-label="Export"><i data-icon="Download"></i><span>Export</span><i data-icon="ChevronDown"></i></button>
-  <button id="help" class="icon" title="Viewer guide" aria-label="Viewer guide"><i data-icon="CircleHelp"></i></button>
+  <button id="help" class="icon" title="Guide to the maps" aria-label="Guide to the maps"><i data-icon="CircleHelp"></i></button>
 </header>
 <main>
   <div id="view">
@@ -67,36 +81,45 @@
   <aside class="card">
     <div class="panel-title"><i data-icon="Layers"></i>Layers<div class="spacer"></div><button id="closePanel" class="icon" title="Hide layers" aria-label="Hide layers"><i data-icon="PanelLeftClose"></i></button></div>
     <section>
-      <h2><i data-icon="Map"></i>Historic map<button class="icon" id="inspect" title="Inspect current map" aria-label="Inspect current map" disabled><i data-icon="Maximize"></i></button><button class="icon" id="eye" title="Toggle historic map" aria-label="Toggle historic map"></button></h2>
       <button id="mapSelect">
-        <img id="preview" alt=""><span id="year"></span><span id="mapCount"></span>
-        <span class="map-name"><span id="title"></span><i data-icon="ChevronDown"></i></span>
+        <img id="preview" alt=""><span class="place"><strong id="placeName"></strong><small id="placeNote"></small></span><i data-icon="ChevronDown"></i>
       </button>
+      <div id="sheets" role="group" aria-label="Maps of this landscape"></div>
+      <div id="sheetHead">
+        <div><strong id="title"></strong><small id="year"></small></div>
+        <button class="icon" id="inspect" title="Inspect current map" aria-label="Inspect current map" disabled><i data-icon="Maximize"></i></button><button class="icon" id="eye" title="Toggle historic map" aria-label="Toggle historic map"></button>
+      </div>
+      <div id="mapTimes" role="group" aria-label="More with old maps">
+        <button id="compareMaps" aria-pressed="false"><i data-icon="Columns2"></i>Compare</button>
+        <button id="playMaps" aria-pressed="false"><i data-icon="Play"></i>Through the years</button>
+      </div>
+      <label id="compareWith" hidden>Compare with<select></select></label>
       <label for="opacity">Opacity<output id="alpha"></output></label>
       <input id="opacity" type="range" min="0" max="100" value="75">
+      <div id="mapStory" hidden></div>
     </section>
     <section class="extra">
-      <label><i data-icon="Globe"></i>Modern map<input type="checkbox" role="switch" id="modern"></label>
+      <label><i data-icon="Globe"></i><span id="modernName">Modern map</span><input type="checkbox" role="switch" id="modern"></label>
       <div id="modernOptions" hidden><label for="blend">Modern opacity<output id="modernAlpha"></output></label>
         <input type="range" id="blend" min="0" max="100" value="65"></div>
       <div class="siteRow"><button id="browse"><i data-icon="Landmark"></i>Archaeology <span id="siteCount">…</span><i data-icon="ChevronRight"></i></button><input id="sites" aria-label="Show archaeological sites" type="checkbox" role="switch"></div>
     </section>
-    <section>
-      <h2><i data-icon="MountainSnow"></i>Terrain<button id="demInfo" title="Terrain information" aria-label="Terrain information" class="icon"><i data-icon="Info"></i></button></h2>
-      <div id="demName"></div>
-      <label for="gain">Vertical exaggeration<output id="factor"></output></label>
+    <details class="part" id="terrainPart">
+      <summary><i data-icon="MountainSnow"></i>Terrain<output id="factor"></output><i data-icon="ChevronDown"></i></summary>
+      <div class="demRow"><span id="demName"></span><button id="demInfo" title="Terrain information" aria-label="Terrain information" class="icon"><i data-icon="Info"></i></button></div>
+      <label for="gain">Vertical exaggeration</label>
       <input id="gain" type="range" min="1" max="30" step="0.5" value="15">
       <label><i data-icon="Sun"></i>Hillshading<input id="shade" type="checkbox" role="switch" checked></label>
       <label><i data-icon="ChartNoAxesGantt"></i>Contour lines<input id="contours" type="checkbox" role="switch"></label>
-    </section>
-    <section>
-      <h2><i data-icon="Box"></i>3D models<span id="count">0</span></h2>
+    </details>
+    <details class="part" id="modelPart">
+      <summary><i data-icon="Box"></i>3D models<span id="count">0</span><i data-icon="ChevronDown"></i></summary>
       <div id="models"></div>
       <button id="addModel" class="proSign"><i data-icon="Plus"></i>Add model</button>
-    </section>
+    </details>
   </aside>
   <button id="sources"><i data-icon="Info"></i>Data sources</button>
-  <div id="credits"><span hidden id="osmCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a><span id="ofmCredit"> · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a></span><span id="wmsCredit"> · © Natural Earth Data · © GEBCO Bathymetric Compilation Group 2019 · © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a></span></span><span id="siteCredit" hidden></span></div>
+  <div id="credits"><span hidden id="osmCredit">© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap contributors</a><span id="ofmCredit"> · <a href="https://openfreemap.org/" target="_blank">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank">© OpenMapTiles</a></span><span id="wmsCredit"> · © Natural Earth Data · © GEBCO Bathymetric Compilation Group 2019 · © <a href="https://terrestris.de/produkte/free-osm-wms/" target="_blank">terrestris</a></span></span><span id="skyCredit" hidden>Contains modified Copernicus Sentinel data 2023–2025</span><span id="siteCredit" hidden></span></div>
   <div id="message" role="status" popover="manual" hidden></div>
 </main>
 <dialog>

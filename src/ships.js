@@ -1,15 +1,15 @@
 import {geoDistance,geoInterpolate} from 'd3-geo'
-import {edges,SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,solid,steamer,submarine,warship} from './shipArt.js'
+import {edges,SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,sketch,solid,steamer,submarine,warship} from './shipArt.js'
 import {shipStyle} from './shipSize.js'
 
 // The vessels of the expeditions, drawn like the real ones where their look is known, otherwise like the type of their
 // time. docs/expeditions.md#ships tells which is which.
 const RED='#c1272d',portugal=marks.christ,spain=marks.cross(RED)
 const flags={
-  castile:[['#c1272d','#f3ead4'],{upright:true}],burgundy:[['#f7f3e6','#f7f3e6','#f7f3e6'],{cross:RED}],portugal:[['#fff','#fff','#fff'],{cross:RED}],
+  castile:[['#c1272d','#f3ead4'],{upright:true}],burgundy:[['#f7f3e6','#f7f3e6','#f7f3e6'],{saltire:RED}],portugal:[['#fff','#fff','#fff'],{cross:RED}],
   england:[['#fff','#fff','#fff'],{cross:RED}],france:[['#f4f0e2','#f4f0e2']],tricolore:[['#23408e','#fff','#d0312d'],{upright:true}],
   dutch:[['#d9682b','#fff','#23408e']],holland:[['#ae1c28','#fff','#21468b']],navy:[['#fff','#fff','#fff'],{cross:RED}],red:[['#c8202f','#c8202f']],
-  russia:[['#fff','#fff','#fff'],{cross:'#2b4b9b'}],trade:[['#fff','#2b4b9b','#d0312d']],austria:[['#c8202f','#fff','#c8202f']],usa:[['#b22234','#fff','#b22234','#fff','#b22234']],
+  russia:[['#fff','#fff','#fff'],{cross:'#2b4b9b'}],trade:[['#fff','#2b4b9b','#d0312d']],austria:[['#c8202f','#fff','#c8202f']],usa:[['#b22234','#fff','#b22234','#fff','#b22234'],{canton:'#2b3a6b'}],
   norway:[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],sweden:[['#1f5fa8','#1f5fa8','#1f5fa8'],{cross:'#f2c230'}],denmark:[['#c8202f','#c8202f','#c8202f'],{cross:'#fff'}],
   germany:[['#222','#fff','#c8202f']],belgium:[['#222','#f2c230','#c8202f'],{upright:true}],argentina:[['#74acdf','#fff','#74acdf']],japan:[['#fff','#d0312d','#fff']],
   federal:[['#222','#c8202f','#f2c230']],venice:[['#a3242b','#e0b545','#a3242b']],genoa:[['#fff','#fff','#fff'],{cross:RED}],ottoman:[['#b3242b','#3f7a4a','#b3242b']],poland:[['#fff','#d0312d']],canada:[['#c8202f','#c8202f']]
@@ -37,6 +37,8 @@ const windmill=(c,deck)=>{
   for(let i=0;i<4;i++){c.save();c.translate(x,y-28);c.rotate(.5+i*Math.PI/2);c.fillStyle='#f4efe2';c.strokeStyle='#2a1c12';c.lineWidth=1;c.beginPath();c.rect(1,-3,16,6);c.fill();c.stroke();c.restore()}
 }
 const small=(colour,masts,sign,more={})=>sailing({build:'small',hull:{colour,...more.hull},sprit:more.sprit===undefined?[176,108]:more.sprit,jibs:more.jibs??1,masts,flag:sign,extra:more.extra,mark:more.mark,top:more.top})
+// For src/shipFinds.js, which gives ships without a journey the same hulls and rigs.
+export const rigs={flags,lateens,carrack,galleon,full,twoMasts}
 
 export const vessels={
   egyptian:['Egyptian seagoing ship','Ägyptisches Seeschiff',egyptian],
@@ -75,11 +77,13 @@ export const vessels={
   halvemaen:['Halve Maen','Halve Maen',galleon({hull:edges.dutch,sign:flags.dutch,colour:'#a8743a',bands:[[2,5,'#2f7a4a'],[7,4,'#e8bf45'],[12,4,'#c8302a']],ports:4})],
   dutchship:['Dutch sailing ship','Niederländisches Segelschiff',galleon({hull:edges.dutch,sign:flags.holland,colour:'#96652f',bands:[[2,5,'#2f6a45'],[8,3,'#e0b545']],ports:5})],
   indiaman:['Dutch East Indiaman','Niederländischer Ostindienfahrer',galleon({hull:edges.indiaman,sign:flags.holland,colour:'#8a5a2c',bands:[[2,6,'#2f6a45'],[8,3,'#e8c45a'],[24,4,'#22180f']],ports:9})],
+  duyfken:['Duyfken','Duyfken',galleon({hull:edges.dutch,sign:flags.holland,colour:'#8f6233',bands:[[2,5,'#2f5f8f'],[8,3,'#e8bf45']],ports:3})],
   englishship:['English sailing ship','Englisches Segelschiff',galleon({hull:edges.english,sign:flags.england,colour:'#7f5128',bands:[[2,5,'#23211f'],[8,3,'#e0b545']],ports:5})],
   koch:['Russian koch','Russische Kotsche',small('#8d6236',[{x:98,top:26,wide:70,square:1,belly:11}],null,{sprit:null,jibs:0,hull:{edge:[[40,112],[70,128],[130,128],[164,110]],bands:[[3,4,'#5f3f20']]}})],
   strug:['Russian river boat','Russisches Flussboot',boat({sail:'#e8dcc0',mast:1,colour:'#8d6236',band:'#5f3f20',crew:6})],
   frederik:['Holstein ship on the Volga','Holsteinisches Schiff auf der Wolga',boat({sail:'#efe3c6',mast:2,colour:'#94652f',band:'#2b4b9b',crew:6})],
   lineship:['HMS Centurion','HMS Centurion',full({build:'galleon',hull:edges.twodecker,colour:'#b07a35',bands:[[2,5,'#23211f'],[13,2,'#23211f'],[27,4,'#23211f']],ports:[{down:10,n:10,size:4.2},{down:19,n:11,size:5}],sign:flags.navy,clear:16,tall:-2})],
+  stgabriel:['St Gabriel','St. Gabriel',small('#8a5a30',[{x:92,top:14,wide:62,square:2},{x:144,top:46,wide:34,lateen:true}],flags.russia,{jibs:1})],
   packet:['St Peter','St. Peter',twoMasts({colour:'#8a5a30',bands:[[2,5,'#23211f']],sign:flags.russia})],
   endeavour:['HMS Endeavour','HMS Endeavour',britishShip('endeavour')],
   resolution:['HMS Resolution','HMS Resolution',britishShip('resolution')],
@@ -150,6 +154,7 @@ export const vessels={
   kontiki:['Kon-Tiki','Kon-Tiki',raft],
   ra:['Ra II','Ra II',reed({mark:marks.sun('#d9532c')})],
   tigris:['Tigris','Tigris',reed({masts:2,cabins:2,ends:74,mark:marks.pyramid})],
+  triton:['USS Triton','USS Triton',submarine],
   hokulea:['Hōkūleʻa','Hōkūleʻa',doubleCanoe],
   brendan:['Brendan','Brendan',small('#6d4a2c',[{x:76,top:34,wide:62,square:1,belly:10},{x:132,top:58,wide:34,square:1}],null,{sprit:null,jibs:0,mark:marks.ringed,hull:{edge:[[36,104],[70,126],[130,126],[172,98]],stern:[0,144],bow:[174,142]}})],
   heretique:['L’Hérétique','L’Hérétique',dinghy],
@@ -174,6 +179,7 @@ export const vessels={
   wal:['Dornier Wal N25','Dornier Wal N25',plane({colour:'#b8c0c6',floats:true,nose:false,letters:'N25'})],
   spirit:['Spirit of St. Louis','Spirit of St. Louis',plane({colour:'#c9cfd4',letters:'NYP'})],
   lockheed:['Lockheed Vega','Lockheed Vega',plane({colour:'#d97a2a'})],
+  cruiser1924:['Douglas World Cruiser','Douglas World Cruiser',plane({colour:'#6b6a45',wing:'#d9b24a',wings:'two',cabin:false})],
   fokker:['Fokker Southern Cross','Fokker Southern Cross',plane({colour:'#2f5fa8',wing:'#c9cfd4',engines:2})],
   ford:['Ford Floyd Bennett','Ford Floyd Bennett',plane({colour:'#b4bcc2',engines:2})],
   jason:['Gipsy Moth Jason','Gipsy Moth Jason',plane({colour:'#2f6a45',wing:'#c9cfd4',wings:'two',cabin:false})],
@@ -208,6 +214,9 @@ const lists={
   linnaeus:'oldship',condamine:'frenchship river=dugout',anson:'lineship',bering:'packet',niebuhr:'oldship dhow@4',baret:'etoile',endeavour:'endeavour',tupaia:'endeavour',godin:'dugout',benyovszky:'oldship',thunberg:'indiaman',resolution:'resolution',discovery:'resolution',kodayu:'bezaisen oldship@2',laperouse:'frenchship',bounty:'bounty','bounty-launch':'launch','bounty-pitcairn':'bounty',malaspina:'spanishship','mackenzie-1789':'birch',entrecasteaux:'frenchship',vancouver:'discoverer',humboldt:'spanishship ship@30 river=dugout',baudin:'corvette',bungaree:'investigator',balmis:'spanishship',krusenstern:'russianship',thompson:'birch',burckhardt:'ship river=dahabeah',stanhope:'ship',kotzebue:'rurik',martius:'ship river=dugout',parry:'hecla',bellingshausen:'russianship',csoma:'dhow','franklin-1819':'birch',weddell:'brig',caillie:'dugout','humboldt-russia':'rowboat paddler@27','ross-boothia':'victory rowboat@7 whaler@8',sturt:'whaleboat',biscoe:'brig',lander:'dugout brig@7',darwin:'beagle',durville:'corvette',wilkes:'vincennes','ross-antarctic':'erebus',stephens:'paddler ship@2',franklin:'erebus1845',
   pfeiffer:'whaler paddler@6','pfeiffer-2':'whaler paddler@9 river=paddler',mcclure:'investigator1850 whaler@6','burton-mecca':'dhow paddler@8',wallace:'schooner','burton-speke':'dhow',novara:'novara',speke:'ship river=dahabeah',baker:'sailsteamer river=dahabeah',tinne:'nilesteamer',vambery:'paddler',rohlfs:'dugout',garnier:'dugout sailsteamer@10','livingstone-last':'dhow',schweinfurth:'dhow river=dahabeah',nachtigal:'nilesteamer',powell:'powell',payer:'tegetthoff ice=tegetthoff ice=-@3 rowboat@5',challenger:'challenger',stanley:'dhow ladyalice@3',nares:'alert',brazza:'sailsteamer river=dugout',serpapinto:'steamer',bird:'steamer',vega:'vega',jeannette:'jeannette ice=jeannette ice=-@5 rowboat@6',greely:'proteus ice=- steamer@5',stevens:'steamer',bly:'liner',marsden:'rowboat',fram:'framdrift ice=framdrift',kingsley:'dugout',slocum:'spray',belgica:'belgica ice=belgica',eberhardt:'steamer',sverdrup:'fram',borchgrevink:'southerncross','hedin-1899':'rowboat',toll:'zarya','scott-discovery':'discovery',drygalski:'gauss ice=gauss ice=-@5',nordenskjold:'antarctic argentine@7',scotia:'scotia',gjoa:'gjoa ice=-',charcot:'francais','charcot-2':'pourquoipas',nimrod:'nimrod',shirase:'kainan',filchner:'deutschland ice=deutschland',karluk:'karluk ice=karluk ice=-@2',shackleton:'endurance rowboat@3 caird@4 ice=-',vilkitsky:'icebreaker','ross-sea':'aurora',maud:'maud ice=maud',karlin:'steamer',rasmussen:'schooner',rondon:'dugout',stinnes:'steamer','hedin-1933':'dugout',
   andree:'ornen',alcock:'vimy',n25:'wal',norge:'norge',lindbergh:'spirit','wilkins-arctic':'lockheed',italia:'italia','wilkins-antarctic':'lockheed',southerncross:'fokker',byrd:'ford',zeppelin:'zeppelin','l59-africa':'l59','lz126-atlantic':'lz126','graf-america':'zeppelin','graf-orient':'zeppelin','graf-brazil':'zeppelin','graf-arctic':'zeppelin',hindenburg:'hindenburg',johnson:'jason',beinhorn:'klemm steamer@5 klemm@6',ellsworth:'polarstar',earhart:'electra',breitling:'orbiter',gagarin:'vostok',
+  scylax:'trireme',hyecho:'sewn',masudi:'dhow',zhoudaguan:'junk',marignolli:'round junk@7 dhow@10 round@12',eanes:'caravel',choebu:'junk',pinzon:'caravel',cortereal:'caravel',abreu:'nau junk@4',leo:'round',solis:'caravel',grijalva:'caravel',cabezadevaca:'carrack',seydi:'dhow',tensho:'nau',davis:'englishship',cavendish:'englishship',raleigh:'englishship river=rowboat',
+  janszoon:'duyfken',paez:'dhow',munk:'englishship',pelsaert:'indiaman rowboat@2 dutchship@3',xuxiake:'junk',moskvitin:'strug',vries:'dutchship',raposo:'dugout',
+  'bering-1728':'stgabriel river=strug',verendrye:'birch',wallis:'oldship',pike:'rowboat',fraser:'birch',mamiya:'rowboat',manjiro:'whaler',huc:'junk',mcclintock:'sailsteamer',mouhot:'ship river=dugout','stanley-1871':'dhow river=dugout',meyer:'dhow',marchand:'dugout',kawaguchi:'steamer',stefansson:'karluk',rosssmith:'vimy',worldflight:'cruiser1924',leahy:'schooner -@4 river=rowboat',triton:'triton',malama:'hokulea',
   'st-roch':'stroch','kon-tiki':'kontiki',bombard:'heretique',nautilus:'nautilus',trieste:'trieste',murphy:'steamer',chichester:'gypsymoth',knoxjohnston:'suhaili',ra:'ra',hokulea:'hokulea',chojnowska:'mazurek',brendan:'brendan',tigris:'tigris',transglobe:'bowring river=whaleboat rowboat@12 bowring@14',mosaic:'polarstern ice=polarstern'
 }
 
@@ -237,11 +246,11 @@ export const SHIP=[SHEET[0]+EDGE*2,SHEET[1]+EDGE*2]
 // The point of a picture that lies on the course, as parts of its width and height. It is a little below the water,
 // so that the marker of a stop shows under the ship.
 export const KEEL=[.5,(SEA+16+EDGE)/SHIP[1]]
-const inAir=new Set(['ornen','orbiter','norge','italia','zeppelin','l59','lz126','hindenburg','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina'])
+const inAir=new Set(['ornen','orbiter','norge','italia','zeppelin','l59','lz126','hindenburg','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina','cruiser1924'])
 export const flies=name=>inAir.has(name)
 export const keel=name=>inAir.has(name)?[.5,.5]:KEEL
 // Aeroplanes and balloons are drawn with depth in both styles.
-const still=new Set(['ornen','orbiter','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina'])
+const still=new Set(['ornen','orbiter','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina','cruiser1924'])
 export function shipPicture(name,wide,left=false,style=shipStyle()){
   const deep=style==='solid'&&!still.has(name),key=name+wide+left+deep
   if(pictures.has(key))return pictures.get(key)
@@ -249,27 +258,40 @@ export function shipPicture(name,wide,left=false,style=shipStyle()){
   const art=sheet(),c=art.getContext('2d')
   if(left){c.translate(art.width,0);c.scale(-1,1)}
   c.scale(scale,scale);c.translate(EDGE,EDGE);c.lineJoin=c.lineCap='round'
-  if(deep){
+  const air=sheet()
+  sketch(scale,air.getContext('2d'),()=>{
+    if(!deep)return vessels[name][2](c)
     // What lies behind the masts and the water go below the rest.
     const far=sheet(),sea=sheet()
     solid(vessels[name][2],c,far.getContext('2d'),sea.getContext('2d'),Math.max(1,.5/scale))
     c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-over'
     c.drawImage(far,0,0);c.drawImage(sea,0,0)
-  }else vessels[name][2](c)
-  const shape=sheet(),s=shape.getContext('2d')
-  s.drawImage(art,0,0);s.globalCompositeOperation='source-in';s.fillStyle='#fffdf4';s.fillRect(0,0,shape.width,shape.height)
-  const picture=sheet(),p=picture.getContext('2d'),reach=Math.max(1.2,3.6*scale)
-  for(let i=0;i<20;i++)p.drawImage(shape,Math.cos(i*Math.PI/10)*reach,Math.sin(i*Math.PI/10)*reach)
+  })
+  // A thin dark line parts pale sails from the light edge around them. On the smallest pictures it would hide the ship.
+  const line=Math.max(.45,1.1*scale),turns=scale<.5?8:16,ring=(colour,reach)=>{
+    const shape=sheet(),s=shape.getContext('2d'),wider=sheet(),w=wider.getContext('2d')
+    s.drawImage(art,0,0);s.globalCompositeOperation='source-in';s.fillStyle=colour;s.fillRect(0,0,shape.width,shape.height)
+    for(let i=0;i<turns;i++)w.drawImage(shape,Math.cos(i*2*Math.PI/turns)*reach,Math.sin(i*2*Math.PI/turns)*reach)
+    return wider
+  }
   const done=sheet(),d=done.getContext('2d')
   d.shadowColor='#04161ecc';d.shadowBlur=3.4*scale;d.shadowOffsetY=1.4*scale
-  d.drawImage(picture,0,0)
-  d.shadowColor='transparent';d.drawImage(art,0,0)
+  d.drawImage(ring('#fffdf4',line+Math.max(.95,1.7*scale)),0,0)
+  d.shadowColor='transparent'
+  for(const layer of [ring(wide<26?'#3a302959':'#3a3029',line),air,art])d.drawImage(layer,0,0)
   pictures.set(key,done)
   return done
 }
-export function drawShip(ctx,name,x,y,wide,left,dpr=1){
-  const picture=shipPicture(name,Math.ceil(wide*dpr/8)*8,left),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(name)
-  ctx.drawImage(picture,x-wide*u,y-tall*v,wide,tall)
+// While the map moves, the picture at hand is good enough. At rest it is drawn in its own size and on whole pixels, so that
+// it is sharp. Tells what became of it: 1 a new picture was made, 0 it was there, -1 the one at hand has another size.
+const latest=new Map()
+export function drawShip(ctx,name,x,y,wide,left,dpr=1,moving=false){
+  const key=name+left+shipStyle(),size=Math.max(8,Math.round(wide*dpr/4)*4)
+  let picture=latest.get(key),made=0
+  if(!picture||!moving&&picture.width!==size){latest.set(key,picture=shipPicture(name,size,left));made=1}
+  const w=picture.width===size?size/dpr:wide,tall=w*SHIP[1]/SHIP[0],[u,v]=keel(name),whole=at=>moving?at:Math.round(at*dpr)/dpr
+  ctx.drawImage(picture,whole(x-w*u),whole(y-tall*v),w,picture.width===size?picture.height/dpr:tall)
+  return picture.width===size?made:-1
 }
 
 // Places along a journey where its ship may stand while the whole route is shown: the middle of each stretch by water

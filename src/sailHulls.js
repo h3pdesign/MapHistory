@@ -8,9 +8,10 @@
 // at places along the hull, bow .5 and stern -.5, where royal, poop and quarterdeck end and the forecastle begins
 // sheer rise aft and forward · home how far the sides lean in · pinch how much more they do at the stern · stern how much narrower it is
 // tuck heights between which the hull narrows aft · square a flat stern below the windows · bulge curve of the stern · rake its overhang
-// entry where the bow begins to round · bow its fullness above the water · head length for the ship's, height for the waist's, lift of its curve
+// entry where the bow begins to round · bow its fullness above the water · head length for the ship's, height for the waist's, lift of its curve, and where the bend of its lower edge lies
 // crest height of the taffrail · arch its form · lanterns their places, size last · quarter length, width and form of the side galleries
 // arms colour of the shield carved on the stern · balcony rows of windows with an open walk · wreath gilded rings round the upper ports · lion colour of a lion as figurehead
+// wreath 2 rings only the ports of the highest guns · carved a set of statues from src/shipCarving.js
 export const plain={at:[0,-.335,-.03,.225],sheer:[1.25,.75],home:.17,pinch:0,stern:.24,tuck:[1.6,-3.6],bulge:1.1,rake:.15,entry:.24,bow:2.6,head:[.075,.98,.4],crest:.7,arch:'round',lanterns:[-2.6,0,2.6,1],quarter:[.105,.95,''],balcony:[]}
 const red=[.42,.05,.03],gold=[.6,.42,.1],orange=[.55,.2,.03],blue=[.03,.07,.3]
 const forms={
@@ -18,6 +19,8 @@ const forms={
   dutch1640:{at:[-.43,-.3,-.1,.27],sheer:[4,1.7],home:.17,pinch:.16,stern:.3,tuck:[.9,-2.4],square:1,bulge:.3,rake:.24,entry:.2,bow:2.7,head:[.15,.62,-.1],crest:1.5,arch:'horns',lanterns:[0,1.5],quarter:[.13,.8,'turret'],lion:red,arms:orange},
   danish1640:{at:[-.42,-.27,-.02,.2],sheer:[3.1,1.3],home:.25,pinch:.12,stern:.26,tuck:[2.4,-3],bulge:.4,rake:.22,entry:.2,bow:2.5,head:[.165,.7,.05],crest:1.1,arch:'round',lanterns:[-1.7,0,1.7,1.25],quarter:[.15,1.15,'turrets'],lion:gold,arms:red},
   dutch1670:{at:[0,-.37,-.07,.26],sheer:[3.1,1.6],home:.1,pinch:.17,stern:.28,tuck:[.7,-2.2],square:1,bulge:.25,rake:.2,entry:.17,bow:3,head:[.115,.8,.35],crest:2.5,arch:'horns',lanterns:[-2,0,2,1.3],quarter:[.085,.8,'scroll'],lion:red,arms:orange},
+  // The Sovereign of the Seas after the engraving by John Payne, 1637
+  english1637:{at:[-.42,-.31,-.06,.21],sheer:[2.5,1.7],home:.27,pinch:.05,stern:.22,tuck:[2.7,-3],bulge:.4,rake:.2,entry:.21,bow:2.5,head:[.2,.8,.12,[.3,.6]],crest:1.5,arch:'round',lanterns:[0,2.5],quarter:[.2,1.45,'royal'],wreath:2,lion:gold,arms:red,carved:'sovereign'},
   english1670:{at:[-.43,-.32,.01,.19],sheer:[2.2,1.5],home:.29,pinch:.02,stern:.2,tuck:[3.1,-3],bulge:.45,rake:.18,entry:.22,bow:2.4,head:[.1,1.08,.95],crest:1,arch:'flat',lanterns:[-2.9,0,2.9,1.45],quarter:[.12,1.3,'dome'],wreath:1,lion:gold,arms:red},
   french1690:{at:[0,-.36,-.02,.22],sheer:[1.3,.7],home:.21,pinch:0,stern:.2,tuck:[.8,-2.8],square:1,bulge:.35,rake:.12,entry:.25,bow:2.2,head:[.115,.95,.6],crest:1.2,arch:'round',lanterns:[-2.6,0,2.6,1.9],quarter:[.11,1.2,'open'],balcony:[1,2],arms:blue},
   danish1670:{at:[0,-.34,-.08,.24],sheer:[2.7,1.4],home:.16,pinch:.1,stern:.25,tuck:[.8,-2.6],square:1,bulge:.35,rake:.18,entry:.2,bow:2.6,head:[.115,.88,.5],crest:1.8,arch:'round',lanterns:[-2.2,0,2.2,1.35],quarter:[.105,1,'dome'],lion:gold,arms:red},
@@ -40,6 +43,7 @@ const sizes={
   dutch1640:{two:{...two,masts:[35,39,28],L:43,B:10.6,ports:[1.6,3.5],upperPort:5.6,waist:4.4,upper:6.4,poop:8.9,royal:10.6,beak:4.1,counter:3.4,channel:4.3},small:{...small,masts:[22,25,18],L:31,B:7.6,ports:[1.5],upperPort:3.5,waist:2.6,upper:4.3,poop:6.3,royal:7.4,beak:2.3,counter:2.5,channel:2.4}},
   danish1640:{two:{...two,masts:[37,42,31],L:42,B:10.9,ports:[1.8,3.8],upperPort:5.9,waist:5,upper:7,poop:9.3,royal:10.9,beak:4.6,counter:1.8,channel:2.9},small:{...small,masts:[24,27,20],L:29.5,B:7.5,ports:[1.6],upperPort:3.6,waist:2.8,upper:4.5,poop:6.3,beak:2.5,counter:1.3,channel:1.3}},
   dutch1670:{three:{...old,masts:[42,47,35],L:48.5,B:12.8,ports:[1.8,3.8,5.8],upperPort:7.7,waist:6.7,upper:8.7,poop:11.2,beak:6.1,counter:3.7,channel:6.5},two:{...two,masts:[36,41,30],L:44.5,B:11.8,ports:[1.6,3.6],upperPort:5.7,waist:4.6,upper:6.5,poop:8.9,beak:4.3,counter:3.4,channel:4.5},small:{...small,masts:[24,27,20],L:31.5,B:7.9,ports:[1.5],upperPort:3.4,waist:2.6,upper:4.1,poop:5.8,beak:2.3,counter:2.4,channel:2.4}},
+  english1637:{three:{...old,masts:[52,57,43],L:52.6,B:14.7,ports:[1.8,3.9,6.1],upperPort:8.1,waist:7.4,upper:9.3,poop:11.1,royal:12.2,beak:6.1,counter:3.7,channel:5.1}},
   english1670:{three:{...old,masts:[45,50,38],L:51,B:13.9,ports:[1.8,3.9,6.1],upperPort:8.2,waist:7.3,upper:9.3,poop:11.5,royal:12.8,beak:6.4,counter:2.7,channel:3.1},two:{...two,masts:[39,43,32],L:45.5,B:12,ports:[1.7,3.8],upperPort:5.9,waist:5,upper:7,poop:9.2,beak:4.5,counter:2.3,channel:2.9}},
   french1690:{three:{...old,masts:[48,55,42],L:56,B:14.7,ports:[2,4.2,6.4],upperPort:8.5,waist:7.7,upper:9.6,poop:11.5,beak:6.8,counter:3.4,channel:5.3},two:{...two,masts:[41,47,35],L:48,B:12.8,ports:[2,4.2],upperPort:6.3,waist:5.5,upper:7.4,poop:9.2,beak:5,counter:3.3,channel:5}},
   danish1670:{three:{...old,L:50.5,B:13.2,ports:[1.8,3.9,6],upperPort:8,waist:7,upper:9,poop:11.6,beak:6.3,counter:3.4,channel:5.1},two:{...two,L:44.5,B:11.6,ports:[1.7,3.7],upperPort:5.8,waist:4.8,upper:6.8,poop:9.1,beak:4.4,counter:3.1,channel:4.6},small:{...small,L:30.5,B:7.8,ports:[1.6],upperPort:3.5,waist:2.7,upper:4.3,poop:6,beak:2.4,counter:2.3,channel:2.5}},

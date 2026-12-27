@@ -1,0 +1,127 @@
+# Pictures of the museum of the World Wars (src/worldWars.js), read by scripts/worldwars_museum.py: name | file on Wikimedia Commons | crop as left top right bottom in parts of the picture.
+# "work" starts the pictures that also get a large file, "person" the small ones.
+[work]
+sarajevo | DC-1914-27-d-Sarajevo-cropped.jpg
+arrest | Ferdinand Behr arrested in Sarajevo 1914.jpg
+telegram | TelegramWW1.jpg
+departure | German soldiers in a railroad car on the way to the front during early World War I, taken in 1914. Taken from greatwar.nl site.jpg
+kitchener | Kitchener poster by Alfred Leete.jpg
+trenchlife | Cheshire Regiment trench Somme 1916.jpg
+truce | Christmas Truce 1914 IWM Q 50719.jpg
+gasmasks | Vickers machine gun crew with gas masks.jpg
+gassed | Sargent, John Singer (RA) - Gassed - Google Art Project.jpg
+verdun | Félix Valloton-Verdun. Tableau de guerre-1917.jpg
+chateauwood | Chateauwood.jpg
+aerial | Aerial view Loos-Hulluch trench system July 1917.jpg
+gallipoli | Anzac, the landing 1915.jpg
+alpini | Italian alpine troops.jpg
+prisoners14 | Russian prisoners tannenberg.jpg
+arabrevolt | 030Arab.jpg
+askari | Bundesarchiv Bild 105-DOA3056, Deutsch-Ostafrika, Askarikompanie.jpg
+garhwal | 39th Garhwali Riflemen on the march in France (Photo 24-238).jpg
+tirailleurs | Trailleurs senegalais LOC.jpg
+serbia | SerbianretreatSerbian civilians1915.jpg
+richthofen | Bundesarchiv Bild 183-2004-0430-501, Jagdstaffel 11, Manfred v. Richthofen.jpg
+munition | Women at work during the First World War- Munitions Production, Chilwell, Nottinghamshire, England, UK, c 1917 Q30015.jpg
+nurses | German Red Cross nurses during WWI in 1915 attending to wounded soldiers.jpeg
+flu | Emergency hospital during Influenza epidemic, Camp Funston, Kansas - NCP 1603.jpg
+tram | A Bordeaux, les femmes conductrices de Tramway - btv1b90448843.jpg
+deportees | Column of deportees walking through Harput vilayet during the Armenian genocide (cropped).jpg
+perish | Lest they perish LCCN2002711981 restored.jpg
+yerevan | Genocide Memorial complex from air on a sunny day, September 2017.jpg
+rescued | Armenians rescued from Arabs LCCN2014706724.png
+petrograd | 19170704 Riot on Nevsky prosp Petrograd.jpg
+armistice | Armisticetrain (slight crop).jpg
+november | Bundesarchiv Bild 183-J0908-0600-002, Novemberrevolution, Matrosenaufstand.jpg
+versailles | William Orpen – The Signing of Peace in the Hall of Mirrors, Versailles 1919, Ausschnitt.jpg
+migrant | Lange-MigrantMother02.jpg
+boycott | Bundesarchiv Bild 102-14468, Berlin, NS-Boykott gegen jüdische Geschäfte.jpg
+books | Bundesarchiv Bild 102-14597, Berlin, Opernplatz, Bücherverbrennung.jpg
+fasanen | Interior view of the destroyed Fasanenstrasse Synagogue, Berlin.jpg
+munich | Munich Agreement Bundesarchiv Bild 183-R69173.jpg
+shanghai | Bloody Saturday, Shanghai.jpg
+guernica | Bundesarchiv Bild 183-H25224, Guernica, Ruinen.jpg
+dunkirk | Dunkirk 1940 HU1145.jpg
+firstday | Первый день войны. Объявление о начале Великой Отечественной войны. Улица 25-го Октября.jpg
+stalingrad | RIAN archive 44732 Soviet soldiers attack house.jpg
+water | RIAN archive 907 Leningradians queueing up for water.jpg
+tanya | Tanya Savicheva Diary.jpg
+kursk | RIAN archive 4408 Armor piercers on the Kursk Bulge.jpg
+alamein | El Alamein 1942 - British infantry.jpg
+omaha | Into the Jaws of Death 23-0455M edit.jpg
+pearl | The USS Arizona (BB-39) burning after the Japanese attack on Pearl Harbor - NARA 195617 - Edit.jpg
+bataan | The March of Death. Along the March (on which) these prisoners were photographed, they have their hands tied behind... - NARA - 532548.tif
+codetalkers | Navajo Indian communication men with the Marines on Saipan landed with the first assault waves to his the beach. - NARA - 532526.tif
+iwo | Marines burrow in the volcanic sand on the beach of Iwo Jima.jpg
+manzanar | Face detail, Manzanar Relocation Center, Manzanar, California. Grandfather and grandson of Japanese ancestry at . . . - NARA - 537994 (cropped).jpg
+convoy | Allied convoy underway in the Atlantic Ocean near Iceland, circa in 1942 (80-G-72409).jpg
+frost | HMS Sheffield frost.jpg
+raft | Rescued merchantmen on U.S. Navy patrol boat after 83 days on raft, March 1943 (24632469322).jpg
+warsawboy | Polish kid in the ruins of Warsaw September 1939.jpg
+rotterdam | Rotterdam, Laurenskerk, na bombardement van mei 1940.jpg
+coventry | Winston Churchill at Coventry Cathedral cph.3a18421.jpg
+hamburg | Royal Air Force Bomber Command, 1942-1945. CL3400.jpg
+dresden | Fotothek df ps 0000010 Blick vom Rathausturm.jpg
+tokyo | USAAF photo of Tokyo after the 10 March air raid.jpg
+heinkel | Heinkel He 111 over Wapping, East London.jpg
+blitz | Blitzaftermath.jpg
+shelter | A Brother and Sister Sheltering in the Underground, 1941 (Art.IWM ART LD 795).jpg
+underground | The Home Front in Britain during the Second World War HU44272.jpg
+cologne | Koeln 1945.jpg
+evacuees | The Civilian Evacuation Scheme in Britain during the Second World War HU36235.jpg
+welder | Wendy Welder Richmond Shipyards.jpg
+wecan | We Can Do It! NARA 535413 - Restoration 2.jpg
+panzerfaust | Bundesarchiv Bild 146-1973-001-30, Volkssturm, Frau mit Panzerfaust.jpg
+bengal | Destitute mother and child Bengal famine 1943.jpg
+pavlichenko | Pavlichenko in a trench.jpg
+tuskegee | Pilots of the 332nd Fighter Group.jpg
+leningradgirls | Two little girls assemble submachine guns during the siege of Leningrad, 1943. (46089025944).jpg
+sovietpows | Bundesarchiv Bild 146-1979-113-04, Lager Winnica, gefangene Russen.jpg
+forcedboy | Bundesarchiv Bild 183-H26334, Berlin, 14-jähriger Ukrainer Zwangsarbeiter.jpg
+hadamar | Hadamar April 5 1945.jpg
+lidice | Bundesarchiv Bild 146-1993-020-26A, Lidice, Ort nach Zerstörung.jpg
+oradour-street | Oradour-sur-Glane-Streets-1306.jpg
+comfort | Captured comfort women in Myitkyina on August 14 in 1944.jpg
+dora | 1945mittelwork-nordhausen-survivors.jpg
+star | Bundesarchiv Bild 183-R99993, Jude mit Stern in Berlin.jpg
+ghettowall | Bundesarchiv Bild 101I-134-0791-29A, Polen, Ghetto Warschau, Ghettomauer.jpg
+stroop | Stroop Report - Warsaw Ghetto Uprising 06b.jpg
+ramp | Selection on the ramp at Auschwitz-Birkenau, 1944 (Auschwitz Album) 1a.jpg
+settela | SettelaSteinbach1944.jpeg
+asperg | Bundesarchiv R 165 Bild-244-48, Asperg, Deportation von Sinti und Roma.jpg
+glasses | Bundesarchiv Bild 183-R69919, KZ Auschwitz, Brillen.jpg
+wannseelist | WannseeList.jpg
+childsurv | Child survivors of Auschwitz.jpeg
+kwoka | Czeslawa Kwoka - Brasse.jpg
+babyn | Dina pronicheva trial big.jpg
+stolper | Berlin paul-lincke-ufer-41 stolperstein 20050208 p1000301.jpg
+danishboat | Båd med jøder på vej fra Falster til Ystad i Sverige (5709133933) (2).jpg
+pilecki | Witold Pilecki KL Auschwitz.jpg
+partisans | Pakhomov's partizan brigade November 1941.jpg
+uprising | AK-soldiers Parasol Regiment Warsaw Uprising 1944.jpg
+scouts | Polish Boy Scouts fighting in the Warsaw Uprising.jpg
+segouin | Nicole, a French Partisan Who Captured 25 Nazis in the Chartres Area, in Addition to Liquidating Others - NARA - 5957431 - cropped.jpg
+yalta | Yalta Conference (Churchill, Roosevelt, Stalin) (B&W).jpg
+elbe | ElbeDay1945 (NARA ww2-121).jpg
+keitel | Field Marshal Keitel signs German surrender terms in Berlin 8 May 1945 - Restoration.jpg
+hiroshima | Hiroshima aftermath.jpg | 0 .33 1 1
+missouri | Mamoru Shigemitsu signs the Instrument of Surrender, officially ending the Second World War.jpg
+treck | Bundesarchiv Bild 146-1985-021-09, Flüchtlinge.jpg
+truemmer | Bundesarchiv Bild 183-H30060, Berlin, Trümmerfrauen vor Loren.jpg
+nuremberg | Defendants in the dock at nuremberg trials.jpg
+uncharter | "WE THE PEOPLES OF THE UNITED NATIONS" - NARA - 516086.jpg
+veday | Ve Day Celebrations in London, 8 May 1945 HU41808.jpg
+tynecot | Tyne Cot Cemetery gravestones.jpg
+steles | Holocaust Memorial Berlin 2019.jpg
+normandycem | Normandy American Cemetery and Memorial, June 2012.jpg
+[person]
+suttner | Bertha von Suttner nobel.jpg
+turnipcard | Kohlrübenkarte stadt erfurt 1917.png
+milkcan | Milk can used to store documents.JPG
+annefrank | AnneFrank1940 crop.jpg
+korczak | Janusz Korczak.PNG
+scholl | Gestapo photo of Sophie Scholl taken after her capture on February 18, 1943-2.jpg
+elser | Georg Elser.png
+stauffenberg | Claus von Stauffenberg Portrait Photograph.jpg
+galen | CAvGalenBAMS200612.jpg
+sendler | Irena Sendlerowa 1942.jpg

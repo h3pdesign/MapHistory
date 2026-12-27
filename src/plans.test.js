@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
-import {cities,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
-import {cityOf,sectionOf} from './links.js'
+import {readFile,readdir} from 'node:fs/promises'
+import {cities,cutSince,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
+import {cityLink,cityOf,sectionOf} from './links.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 import maya from './maps/maya.js'
@@ -19,8 +19,14 @@ import mideast from './maps/mideast.js'
 import castles from './maps/castles.js'
 import usa from './maps/usa.js'
 import australia from './maps/australia.js'
+import canada from './maps/canada.js'
+import iran from './maps/iran.js'
+import japan from './maps/japan.js'
+import korea from './maps/korea.js'
+import india from './maps/india.js'
+import hawaii from './maps/hawaii.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic,castles,usa,mideast,australia].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic,castles,usa,mideast,australia,canada,iran,japan,korea,india,hawaii].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=(numbers,unit=1e6)=>[numbers[0]/unit,numbers[1]/unit]
 
 test('the plan of a city follows the visible years',()=>{
@@ -77,8 +83,10 @@ test('every ancient site has its remains beside it',async()=>{
   }
 })
 test('a link opens every city that has a 3D view',()=>{
-  for(const {id,relief} of cities)assert.equal(Boolean(cityOf('#'+id+'-3d')),Boolean(relief),id)
+  for(const {id,relief} of cities)assert.equal(Boolean(cityOf(cityLink(id))),Boolean(relief),id)
   assert.equal(sectionOf('#rome-3d'),'history')
+  // The battle of 1813 had the link #dresden-3d first.
+  assert.equal(sectionOf('#dresden-3d'),'battles');assert.equal(sectionOf('#dresden-city-3d'),'history')
 })
 test('every smaller site of Egypt shows what stood there',async()=>{
   const sites=await read('egypt'),{places}=JSON.parse(await readFile(new URL('../public/egypt/map.json',import.meta.url)))
@@ -97,3 +105,19 @@ test('every smaller site of Egypt shows what stood there',async()=>{
 })
 // Quarries, mines, landings and whole oases, whose temples are sites of their own.
 const noTemple=['Tura','Hatnub','Wadi Hammamat','Wadi el-Hudi','Wadi Maghara','Ain Sukhna','Marsa Matruh','Farafra','Dakhla']
+
+test('every town that the frame of its plan cuts goes on beyond it',async()=>{
+  const files=new Set((await readdir(new URL('../public/plans/beyond/',import.meta.url))).map(f=>f.slice(0,-5)))
+  let count=0
+  for(const {id,box,region,inside} of cities){
+    if(inside||id==='krak'||/^(castles|loire|monasteries|cathedrals)/.test(region))continue
+    const since=cutSince(await read(id),box)
+    assert.equal(since!==null,files.has(id),id+': run scripts/suburbs.py')
+    if(since===null)continue
+    count++
+    const {since:year,box:[w,s,e,n],g}=await read('beyond/'+id)
+    assert.equal(year,since,id)
+    assert.ok(w<box[0]&&s<box[1]&&e>box[2]&&n>box[3]&&g.length,id)
+  }
+  assert.equal(count,files.size)
+})

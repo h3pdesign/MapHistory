@@ -12,7 +12,7 @@ import './napoleon.css'
 export function createNapoleon(notice,adopt){
   const el=document.createElement('dialog')
   el.id='battles'
-  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span class="span"></span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p></div><div class="groups"></div></div>`
+  el.innerHTML=`<div class="battleTop"><button data-back>${createElement(ArrowLeft).outerHTML}</button><h1></h1><span class="span"></span><div class="spacer"></div></div><div class="page"><div class="intro"><p></p><a class="toMuseum" href="#battlefields"></a></div><div class="groups"></div></div>`
   document.body.append(el)
   const back=el.querySelector('[data-back]'),groups=el.querySelector('.groups')
   let current,request=0
@@ -27,6 +27,7 @@ export function createNapoleon(notice,adopt){
     el.querySelector('h1').textContent=t('Battles')
     el.querySelector('.battleTop .span').textContent=yearText(battles[0].year,i)+' – '+battles.at(-1).year
     el.querySelector('p').textContent=t('Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.')
+    el.querySelector('.toMuseum').textContent=['Museum of battles: every battle as a table model','Museum der Schlachten: jede Schlacht als Tischmodell'][i]
     back.title=t('Back to terrain')
     back.setAttribute('aria-label',back.title)
     const card=b=>`<article><button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button><button data-battle="${b.id}" data-relief class="proSign" aria-label="${b.name[i]}: ${t('3D view')}">${createElement(Rotate3d).outerHTML}${t('3D view')}</button></article>`
@@ -37,7 +38,7 @@ export function createNapoleon(notice,adopt){
     if(!el.open)el.showModal()
     setHash('#battles')
   }
-  async function show(id,relief=false){
+  async function show(id,relief=false,phase,play=false){
     leaving()
     const turn=++request
     if(!el.open)overview()
@@ -54,7 +55,13 @@ export function createNapoleon(notice,adopt){
       const {view}=current
       if(!view.open)view.showModal()
       setHash('#'+id)
-      if(relief&&view.querySelector('.reliefField').hidden)view.querySelector('#battleMode').click()
+      if(phase>=0){
+        const ready=view.restore({time:phase,relief})
+        if(!play)return
+        await ready
+        if(turn===request&&view.open)view.play()
+      }
+      else if(relief&&view.querySelector('.reliefField').hidden)view.querySelector('#battleMode').click()
     }catch(error){
       console.error(error)
       if(current)current.view.querySelector('#battleChoice').value=current.id

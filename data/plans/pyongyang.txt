@@ -1,0 +1,73 @@
+# Pyongyang from the capital of Goguryeo to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|427|1953|~|-||poly:125.757894,39.036094 125.754190,39.035824 125.750369,39.032497 125.742266,39.027101 125.744581,39.021705 125.751527,39.016309 125.755000,39.017208 125.756505,39.022379 125.758936,39.029799
+g|9|586|1100|?|-||poly:125.744581,39.021705 125.739950,39.022604 125.728374,39.016309 125.730689,39.005517 125.742266,38.997873 125.751527,39.008215 125.755000,39.017208 125.751527,39.016309
+g|9|1905|1953|~|-||poly:125.751527,39.016309 125.742266,39.027101 125.739950,39.022604 125.729531,39.016309 125.731847,39.005517 125.742266,38.998322 125.751527,39.008215 125.755000,39.017208+poly:125.765419,39.017208 125.771207,39.015410 125.772365,39.007316 125.761946,39.007316 125.760788,39.012712
+g|9|1953|||-||built:pyongyang_today,30
+h|0|||~|-||waters:6000
+r|3|586||~|-||net:125.757894,39.036094 125.754190,39.035824 125.750369,39.032497 125.742266,39.027101 125.744581,39.021705 125.751527,39.016309 125.755000,39.017208 125.756505,39.022379 125.758936,39.029799
+r|3|1910||~|-||net:125.751527,39.016309 125.742266,39.027101 125.739950,39.022604 125.729531,39.016309 125.731847,39.005517 125.742266,38.998322 125.751527,39.008215 125.755000,39.017208 - poly:125.757894,39.036094 125.754190,39.035824 125.750369,39.032497 125.742266,39.027101 125.744581,39.021705 125.751527,39.016309 125.755000,39.017208 125.756505,39.022379 125.758936,39.029799+net:125.765419,39.017208 125.771207,39.015410 125.772365,39.007316 125.761946,39.007316 125.760788,39.012712 - poly:125.757894,39.036094 125.754190,39.035824 125.750369,39.032497 125.742266,39.027101 125.744581,39.021705 125.751527,39.016309 125.755000,39.017208 125.756505,39.022379 125.758936,39.029799
+r|2|1910|||-||net:main
+e|3|1906|||-||net:rail
+h|0||||Taedong River|Taedong|l:125.758473,39.019906
+h|1||||Potong River|Potong|l:125.744002,39.030698
+w|0|586|1920|~|City wall|Stadtmauer|line:125.760673,39.042299 125.757894,39.041490 125.756158,39.037893 125.754190,39.035824 125.750369,39.032497 125.741571,39.027146 125.743423,39.021705 125.750369,39.016758 125.755000,39.016758 125.756679,39.022379 125.759052,39.028899 125.759862,39.035195 125.760673,39.042299|Built by Goguryeo from 552 to 586, renewed many times. The line is simplified.|Von Goguryeo 552 bis 586 erbaut, vielfach erneuert. Der Verlauf ist vereinfacht.
+w|1|586|1100|?|Outer wall|Äußere Mauer|line:125.741571,39.027146 125.739371,39.022154 125.727795,39.016309 125.730689,39.005517 125.742266,38.997873 125.751527,39.008215 125.755000,39.016758
+v|0|1950|1958|~|Destroyed by bombs in the Korean War|Im Koreakrieg durch Bomben zerstört|poly:125.758473,39.036094 125.753842,39.036094 125.741687,39.027101 125.729531,39.016309 125.731847,39.005517 125.742266,38.999222 125.751527,39.008215 125.756505,39.022379 125.759052,39.029799
+j|0|427|||Inner City|Innere Stadt|l:125.753263,39.026651
+j|1|586|||Outer City|Äußere Stadt|l:125.738793,39.012712
+j|1|1905|||East Pyongyang|Ost-Pjöngjang|l:125.776996,39.019906
+j|1|427|||Moranbong||l:125.756737,39.040590
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+x|1|1992|||Ryugyong Hotel|Ryugyŏng Hot'el|at:125.731138,39.036651,51672
+s|1|1989|||Rungrado 1st of May Stadium|Stadion Erster Mai|at:125.77406,39.049673,71591
+x|0|1946|||Kim Il-sung University|Kim-Il-sung-Universität|at:125.768159,39.058114,4013
+x|0|1982|||Juche Tower|Monument der Chuch'e-Ideologie|at:125.763594,39.017636,2381
+a|0|1954|||Kim Il-sung Square|Kim-Il-sung-Platz|at:125.752625,39.01963,18273
+x|0|1976|||Kumsusan Palace of the Sun|Kumsusan-Palast der Sonne|at:125.789063,39.063177,35704
+x|1|1982|||Arch of Triumph|Triumphbogen|at:125.753178,39.044674,3039
+x|1|1982|||Grand People’s Study House|Große Studienhalle des Volkes|at:125.749142,39.020276,22259
+a|1|1972|||Mansu Hill Grand Monument|Großmonument Mansudae|l:125.75306,39.03210
+s|0|1926|||Kim Il-sung Stadium|Kim-Il-sung-Stadion|at:125.756771,39.043849,23269
+x|0|1985|||Koryo Hotel||at:125.736613,39.008676,6481
+x|1|1906|||Pyongyang Station|Hauptbahnhof Pjöngjang|at:125.736218,39.004632,17821
+x|1|1995|||Yanggakdo International Hotel||at:125.751434,38.999059,11065
+x|1|1984|||Mansudae Assembly Hall|Mansudae-Kongresshalle|at:125.749437,39.028765,22643
+x|1|1995|||Monument to Party Founding|Monument zur Gründung der Partei der Arbeit Koreas|at:125.776482,39.027853,1870
+s|1|1989|||Yanggakdo Stadium|Yanggakdo-Stadion|at:125.74273,38.991668,15832
+x|1|1968|||Pyongyang TV Tower|Fernsehturm Pjöngjang|at:125.758758,39.050044,114
+t|1|1988|||Changchung Cathedral|Kathedrale von Jangchung|at:125.778092,39.00687,401
+x|1|1945|||Korean Central History Museum|Historisches Museum|at:125.754545,39.020048,4688
+w|0|1473|||West Gate (Potongmun)|Westtor (Potongmun)|at:125.741885,39.027098,450
+w|0|1635|||East Gate (Taedongmun)|Osttor (Taedongmun)|at:125.756751,39.022577,355
+o|1|2013|||Munsu Water Park|Wasservergnügungspark Munsu|l:125.78118,39.03962
+s|1|1989|||East Pyongyang Grand Theatre||at:125.770334,39.031077,10725
+x|1|1960|||Ongryu Bridge|Okryu-Brücke|l:125.76111,39.02500
+x|1|1953|||Victorious Fatherland Liberation War Museum||at:125.736634,39.042056,11503
+x|1|1923|||Party Foundation Museum|Museum der Parteigründung|at:125.743101,39.012158,760
+x|1|1988|||Rungra Bridge|Rungna-Brücke|l:125.76472,39.03389
+s|1|1960|||Pyongyang Grand Theatre||at:125.750194,39.008746,8750
+x|1|1973|||Pyongyang Gymnasium|Hallenstadion Pjöngjang|at:125.734748,39.02315,21261
+x|1|1905|||Taedong Bridge|Taedong-Brücke|l:125.75688,39.01230
+s|1|1976|||Mansudae Art Theatre||at:125.748173,39.024113,16981
+s|1|1946|||Moranbong Theatre||at:125.755023,39.035668,3151
+s|1|2003|||Ryugyong Chung Ju-yung Gymnasium|Pyongyang Arena|at:125.735199,39.040214,12891
+o|1|1984|||Kaeson Youth Park||at:125.758474,39.042399,1773926
+t|1|392|1950|~|Yongmyongsa||l:125.76200,39.04150
+w|1|1712|||Chilsongmun||at:125.754321,39.036023,74
+x|1|1961|||Sopyongyang Station|Bahnhof Sop’yŏngyang|l:125.70972,39.03111
+s|1|1982|||Pyongyang Ice Rink|Eissporthalle Pjöngjang|at:125.731259,39.022886,8439
+s|1|1955|||Taedongmoon Cinema|Taedongmun-Kino|at:125.755843,39.024693,3040
+x|1|1994|||Chongryu Bridge|Chongryu-Brücke|l:125.77455,39.04346
+x|1|1913|1945||Heijō Shrine||l:125.75520,39.03534
+s|1|2012|||Mansudae People's Theater||at:125.753528,39.028437,6279
+s|2|1989|||International Cinema Hall|Internationale Kinohalle Pjöngjang|at:125.748284,38.995702,13255
+x|2|1944|||Potonggang Station|Bahnhof Pot’onggang|at:125.709791,39.031578,1414
+o|2|2012|||Rungna People's Pleasure Ground||at:125.763832,39.037705,535787
+w|2|501||~|Choesung Pavilion||at:125.762176,39.043039,104|6th century, source gives no year|6. Jahrhundert, Quelle nennt kein Jahr
+x|2|1989|||Central Youth Hall||at:125.768792,39.026968,16982
+x|2|1953|||Songsin Station||at:125.792335,38.996891,421
+s|2|1988|||International House of Culture||at:125.744054,39.008469,3481
+o|2|1984|2013||Munsu Funfair||l:125.78173,39.04022
+w|1|1714|||Hyonmumun||at:125.760724,39.042479,97

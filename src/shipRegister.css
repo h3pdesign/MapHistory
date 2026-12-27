@@ -7,35 +7,42 @@
 :is(#ships,#models) section{padding:0;border:0}
 :is(#ships,#models) :is(button,a,summary):focus-visible,.shipStage canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .shipTools{grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 24px 12px;border-bottom:1px solid var(--line)}
+.shipTools .museumNav{flex:0 0 calc(100% + 48px);box-sizing:border-box;margin:-14px -24px 0}
 .shipTools :is(input[type=search],select){height:36px;min-width:0;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
 .shipTools input[type=search]{flex:0 1 290px}
 .shipTools select{flex:0 1 215px;width:auto}
-:is(#ships,#models) .shipTools [data-story]{height:36px;padding:0 13px;border:1px solid var(--edge);font-size:13px;font-weight:570}
-:is(#ships,#models) .shipTools [data-story][aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.shipTools.shipTools select{padding-right:28px;background:var(--surface) var(--chevron) no-repeat right 9px center}
+#ships .shipTools :is([data-more],[data-clear]){display:flex;align-items:center;gap:7px;height:36px;padding:0 13px;border:1px solid var(--edge);font-size:13px;font-weight:570}
+.shipTools [data-more] svg{width:15px;height:15px}
+.shipTools [data-more] small{display:grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--fill);color:#fff;font-size:11.5px;font-weight:650}
+#ships .shipTools [data-more][aria-expanded=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+#shipFilters{box-sizing:border-box;flex:1 1 100%;width:100%;min-width:0;display:flex;flex-wrap:wrap;gap:10px;padding:12px;border-radius:10px;background:light-dark(var(--soft),var(--sunken))}
+:is(#ships,#models,#castles) .shipTools [data-story]{height:36px;padding:0 13px;border:1px solid var(--edge);font-size:13px;font-weight:570}
+:is(#ships,#models,#castles) .shipTools [data-story][aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .shipTools [role=status]{flex:1;font-size:12.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-.shipPeriods{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-:is(#ships,#models) .shipPeriods button{flex:none;height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:12.5px;font-weight:570}
+.shipPeriods{flex:1 1 100%;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+:is(#ships,#models,#castles) .shipPeriods button{flex:none;height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:12.5px;font-weight:570}
+.shipNations small{margin-left:6px;font-size:11.5px;font-weight:450;opacity:.72;font-variant-numeric:tabular-nums}
 .shipParts{padding-bottom:2px}
-:is(#ships,#models) .shipParts button{height:36px;border-radius:8px;font-size:13.5px}
-:is(#ships,#models) .shipPeriods [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+:is(#ships,#models,#castles) .shipParts button{height:36px;border-radius:8px;font-size:13.5px}
+:is(#ships,#models,#castles) .shipPeriods [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
 .shipWall,.shipOne{grid-row:3;min-height:0;overflow:auto;overscroll-behavior:contain}
 .shipOne{grid-row:2/4}
 .shipOne:focus{outline:0}
 .shipWall{padding:16px 24px 32px}
-.shipLead{max-width:70ch;margin:0 0 16px;font-size:14px;line-height:1.55;color:var(--muted)}
-#ships .shipLead button{height:auto;text-align:left}
-.shipSpecials:not(:empty){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin-bottom:16px}
+.shipLead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--muted)}
+.wonderLead{margin:0 0 18px;font-size:14px;line-height:1.55}
+.wonderLead>div:first-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px 28px;margin-bottom:12px}
+.wonderLead h3{margin:0 0 3px;font:normal 19px/1.25 var(--serif)}
+.wonderLead p{margin:0 0 6px;color:var(--muted)}
+.wonderLead summary{margin-top:10px;cursor:pointer}
+.shipSpecials{margin-bottom:20px}
+.shipSpecials .wallHead{margin:0 0 12px}
+/* One row that is swept sideways, so that the models follow at once. */
+.shipSpecials>div:last-child{display:flex;gap:12px;margin:0 -24px;padding:3px 24px 6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding:24px;scrollbar-width:thin}
+#ships .shipSpecials .shipTile{flex:0 0 214px;content-visibility:visible}
+.shipSpecials .shipTile img{object-fit:contain;background:#fbf7ec}
 #ships .shipSpecial{display:flex;align-items:center;justify-content:start;gap:16px;width:100%;height:auto;padding:0;border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--tint);text-align:left;white-space:normal}
-.shipFeature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--tint)}
-/* The picture is ink on paper and stays light in the dark setting. */
-#ships .shipFeature>button{display:block;height:auto;padding:0;border-radius:0;background:linear-gradient(90deg,#fbf7ec 50%,#fff 50%)}
-.shipFeature img{display:block;width:100%;height:auto;max-height:540px;object-fit:contain}
-.shipFeature>div{padding:24px 32px}
-.shipFeature small{font-size:12.5px;font-weight:600;color:var(--accent)}
-#ships .shipFeature h2{margin:6px 0 10px;font:normal clamp(27px,3.2vw,42px)/1.12 var(--serif);letter-spacing:-.5px;text-wrap:balance}
-.shipFeature p{max-width:56ch;margin:0 0 18px;font-size:15px;line-height:1.6}
-#ships .shipFeature .main{border-color:var(--fill);background:var(--fill);color:#fff}
-@media(max-width:760px){.shipFeature{grid-template-columns:minmax(0,1fr)}.shipFeature>div{padding:16px 16px 18px}}
 .shipText .shipSpecial{margin-bottom:16px}
 #ships .shipSpecial:hover{border-color:var(--accent)}
 .shipSpecial img{flex:none;width:38%;max-width:220px;height:auto}
@@ -44,11 +51,12 @@
 .shipSpecial small{font-size:12px;font-weight:600;color:var(--accent)}
 .shipSpecial strong{font:normal 20px/1.2 var(--serif)}
 .shipTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(206px,1fr));gap:14px}
-:is(#ships,#models) .shipTile{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:2px;height:auto;padding:0 0 11px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-align:left;line-height:1.35;content-visibility:auto;contain-intrinsic-size:auto 220px}
-:is(#ships,#models) .shipTile:hover{border-color:var(--accent)}
+#ships .shipTiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,206px*var(--show)),1fr))}
+:is(#ships,#models,#castles) .shipTile{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:2px;height:auto;padding:0 0 11px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);text-align:left;line-height:1.35;content-visibility:auto;contain-intrinsic-size:auto 220px}
+:is(#ships,#models,#castles) .shipTile:hover{border-color:var(--accent)}
 .shipTile img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:7px}
-/* Paper and sky behind the models, the same on the wall and on the page */
-.shipTile img,.shipStage{background:radial-gradient(120% 90% at 50% 30%,light-dark(#f8faf9,#33403f),light-dark(#dfe8e8,#1b2424))}
+/* Paper and sky behind the models */
+.shipTile img{background:radial-gradient(120% 90% at 50% 30%,light-dark(#f8faf9,#33403f),light-dark(#dfe8e8,#1b2424))}
 .shipTile img.whole{object-fit:contain}
 .shipTile img.night{background:radial-gradient(120% 90% at 50% 25%,#2c405c,#131d2c)}
 /* Drawings are ink on paper and stay light in the dark setting. */
@@ -56,7 +64,7 @@
 .shipTile :is(strong,small){padding:0 12px;overflow-wrap:anywhere}
 .shipTile strong{font-size:14px;font-weight:620;color:var(--text)}
 .shipTile small{font-size:12px;font-weight:450;color:var(--muted)}
-:is(#ships,#models) .shipMore{display:block;height:40px;margin:20px auto 0;padding:0 18px;border:1px solid var(--edge)}
+:is(#ships,#models,#castles) .shipMore{display:block;height:40px;margin:20px auto 0;padding:0 18px;border:1px solid var(--edge)}
 .wallHead{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:18px 0 -2px}
 .wallHead:first-child{margin-top:0}
 :is(#ships,#models) .wallHead h2{margin:0;font:normal 23px/1.25 var(--serif);letter-spacing:-.3px}
@@ -69,37 +77,42 @@
 .shipBar button span{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ships .shipBar button:disabled{visibility:hidden}
 .shipBar svg{flex:none;width:16px;height:16px}
-/* The model lies across the whole page, the text stands below it in columns */
-.shipPage{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1420px;margin:0 auto;padding:18px 24px 44px}
-.shipPage figure{order:-1;margin:0;min-width:0}
-.shipText{columns:2 380px;column-gap:44px}
+/* The page of a model is a room of a museum: name and years lettered on a calm wall, the model below them, then the figures and what is told about it.
+   A long model has a low, wide stage. A tall one stands upright beside the text. */
+.shipPage{--stage:clamp(230px,40vw,calc(100dvh - var(--head) - 330px))}
+.shipPage.long{--stage:clamp(190px,33vw,calc(100dvh - var(--head) - 330px))}
+.shipRoom{padding:26px max(24px,calc(50% - 710px)) 16px;border-bottom:1px solid var(--line);background:radial-gradient(90% 75% at 50% 45%,light-dark(#fbfcfb,#36433f),light-dark(#e3ebea,#1a2322))}
+.shipHead{display:flex;flex-wrap:wrap;align-items:end;gap:10px 40px}
+.shipHead>div{min-width:0}
+.shipHead .sureMark{margin-left:auto}
+.shipGlance{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0;max-width:min(100%,820px)}
+.shipGlance dt,.shipSpecs dt{font-size:12.5px;line-height:1.4;color:var(--muted)}
+.shipGlance dd{margin:0;max-width:40ch;font-size:15px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
+.shipTold{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:24px max(24px,calc(50% - 710px)) 48px}
+.shipSpecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 28px;margin:0;padding-bottom:22px;border-bottom:1px solid var(--line)}
+/* .wide of start.css is a grid. */
+:is(.shipGlance,.shipSpecs) .wide{display:block}
+.shipSpecs .wide{grid-column:span 2}
+.shipSpecs dd{margin:1px 0 0;font-size:16px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.shipPage figure{display:grid;grid-template-columns:minmax(0,1fr);margin:0;min-width:0}
+.shipText{columns:2 380px;column-gap:52px}
 .shipText>*{break-inside:avoid}
-.shipStage{position:relative;height:clamp(230px,48vw,calc(100dvh - var(--head) - 190px));border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.shipStage.low{height:clamp(190px,37vw,calc(100dvh - var(--head) - 190px))}
+.shipStage{position:relative;grid-area:1/1;height:var(--stage);overflow:hidden}
+#ships .gunTools{position:relative;inset:0;grid-area:1/1;align-self:end;margin:0 0 6px}
 .shipStage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .shipStage.ready>img{display:none}
 .shipStage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;animation:shipIn .5s}
 .shipStage canvas:active{cursor:grabbing}
 .shipStage canvas:focus-visible{outline-offset:-4px;border-radius:12px}
-/* Fires the guns of the model */
-.gunTools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;animation:shipIn .5s}
-#ships .gunTools button{display:flex;align-items:center;justify-content:center;gap:7px;height:40px;min-width:40px;padding:0 11px;border:1px solid var(--edge);border-radius:20px;background:var(--surface);color:var(--text);font-size:14px;font-weight:600}
-#ships .gunTools .fireGuns{padding:0 17px 0 13px;border-color:#a8361f;background:#a8361f;color:#fff;transition:opacity .2s,transform .1s}
-#ships .gunTools .fireGuns:active{transform:scale(.96)}
-#ships .gunTools .fireGuns[aria-disabled=true]{opacity:.45;cursor:default}
-.gunTools svg{flex:none;width:17px;height:17px}
 @keyframes shipIn{from{opacity:0}}
 .shipPage figcaption{display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px;color:var(--muted)}
 .shipPage figure.flat figcaption{display:none}
 .shipPage figcaption svg{width:15px;height:15px}
 .shipHead .kicker{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
-#ships .shipHead h2{margin:0;font:normal 34px/1.15 var(--serif);letter-spacing:-.6px;text-wrap:balance;overflow-wrap:anywhere}
-.shipText p{margin:0 0 14px;font-size:15px;line-height:1.6}
-.shipText dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 18px;margin:4px 0 24px;padding:14px 16px;border-radius:10px;background:light-dark(#f3f6f4,var(--sunken));font-size:14px;line-height:1.45}
-.shipText dt{color:var(--muted)}
-.shipText dd{margin:0}
-.shipText h3{margin:0 0 6px;font-size:14px;font-weight:650}
-#ships .shipText section{margin-bottom:20px}
+#ships .shipHead h2{margin:0;font:normal clamp(28px,3.4vw,46px)/1.1 var(--serif);letter-spacing:-.6px;text-wrap:balance;overflow-wrap:anywhere}
+.shipText p{margin:0 0 14px;font-size:16px;line-height:1.6;text-wrap:pretty}
+.shipText h3{margin:0 0 8px;font:normal 21px/1.25 var(--serif);letter-spacing:-.2px}
+#ships .shipText section{margin-bottom:26px}
 .shipRows{margin:0;padding:0;list-style:none}
 .shipRows li{padding:12px 0;border-top:1px solid var(--line)}
 .shipRows li>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
@@ -129,16 +142,22 @@
 .gun2{--gun:#2a6fb0;--on-gun:#fff}
 .gun1{--gun:#5f6c75;--on-gun:#fff}
 :is(#ships,#models) .gunBadge{height:auto;min-height:0;padding:3px 9px;border:0;border-radius:7px;background:var(--gun);color:var(--on-gun);font-size:12.5px;font-weight:700;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
-:is(#ships,#models) .shipTile{position:relative}
+:is(#ships,#models,#castles) .shipTile{position:relative}
 .shipTile .gunBadge{position:absolute;top:9px;right:9px}
-.gunLegend{display:grid;gap:8px;margin:0 0 18px}
+.buildMark{display:inline-block;padding:3px 8px;border-radius:4px;background:light-dark(#8a4b08,#f0b45e);color:light-dark(#fff,#231a00);font-size:12px;font-weight:650;line-height:1.35}
+.mark3{background:light-dark(#1d6b4a,#7fd6ae);color:light-dark(#fff,#0c2419)}
+.mark2,.mark4{background:light-dark(#3c4f8f,#aebcf2);color:light-dark(#fff,#141c38)}
+.shipTile .buildMark{grid-area:1/1;place-self:end start;margin:0 0 15px 9px;font-size:11.5px}
+.shipTile:has(.buildMark) img{grid-area:1/1}
+.shipHead .buildMark{margin-left:9px}
+.gunLegend{flex:1 0 100%;display:grid;gap:8px}
 .gunBands{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .gunBands>span:first-child{flex:0 0 auto;margin-right:4px;font-size:12.5px;color:var(--muted)}
 .gunLegend .gunBands>span:first-child{min-width:190px}
 #ships .gunLegend .gunBadge[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
 .gunDots.mixed i{background:none;box-shadow:inset 0 0 0 2px var(--gun)}
 .shipText section>.gunTotal{display:flex;align-items:baseline;gap:9px;margin:0 0 10px;color:var(--text)}
-.gunTotal strong{padding:2px 14px;border-radius:10px;background:var(--gun);color:var(--on-gun);font-size:32px;font-weight:750;line-height:1.25;font-variant-numeric:tabular-nums}
+.gunTotal strong{padding:2px 14px;border-radius:10px;background:var(--gun);color:var(--on-gun);font-size:clamp(24px,7vw,32px);font-weight:750;line-height:1.25;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gunTotal span{font-size:16px;font-weight:600}
 .shipText .gunBands{margin:2px 0 12px}
 .shipGuns li[class*=gun]{box-shadow:inset 5px 0 var(--gun)}
@@ -154,22 +173,58 @@
 .shipText details svg{width:13px;height:13px;margin-left:4px;vertical-align:-2px}
 @media(max-width:900px){
   .shipTools{padding:10px 14px;gap:8px}
+  .shipTools .museumNav{flex-basis:calc(100% + 28px);margin:-10px -14px 0}
   .shipTools input[type=search]{flex:1 1 100%;font-size:16px}
   .shipTools select{flex:1 1 40%;font-size:16px}
   .shipWall{padding:12px 14px 28px}
+  .shipSpecials>div:last-child{margin:0 -14px;padding-inline:14px;scroll-padding:14px}
+  #ships .shipSpecials .shipTile{flex-basis:164px}
+  .shipLead .shipLinks{flex-wrap:nowrap;margin:0 -14px;padding:0 14px;overflow-x:auto;scrollbar-width:none}
+  #ships .shipLead .shipLinks button{flex:none}
   .gunLegend .gunBands>span:first-child{flex-basis:100%}
   .shipTiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  #ships .shipTiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px*var(--show)),1fr))}
   .shipTile :is(strong,small){padding:0 9px}
   .shipBar{padding:8px 14px}
-  .shipBar button span{max-width:11ch}
-  .shipPage{gap:14px;padding:14px 14px 32px}
-  .shipStage{height:clamp(200px,56vw,70dvh)}
-  .shipStage.low{height:clamp(180px,42vw,70dvh)}
-  #ships .shipHead h2{font-size:27px}
+  /* Beside the way back there is room for signs only. */
+  .shipBar .all{white-space:nowrap}
+  .shipBar button:not(.all) span{position:absolute;width:1px;overflow:hidden;clip-path:inset(50%)}
+  .shipPage{--stage:clamp(200px,60vw,70dvh)}
+  .shipPage.long{--stage:clamp(160px,44vw,70dvh)}
+  .shipPage.tall{--stage:clamp(260px,96vw,64dvh)}
+  .shipRoom{padding:16px 14px 12px}
+  .shipHead{gap:10px 24px}
+  .shipHead>div{flex:1 1 100%}
+  .shipTold{gap:20px;padding:18px 14px 32px}
+  .shipSpecs{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:13px 18px}
+  /* Rows of models are swept sideways. */
+  .shipPage .landNear .shipTiles{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:164px;margin:0 -14px;padding:2px 14px 6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
 }
 @media(prefers-reduced-motion:reduce){.shipStage canvas{animation:none}}
+@media(min-width:901px){
+  .shipPage.tall{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:start;min-height:100%;--stage:clamp(300px,calc(100dvh - var(--head) - 330px),720px)}
+  .tall .shipRoom{box-sizing:border-box;height:100%;padding:26px 28px 16px;border:0;border-right:1px solid var(--line)}
+  .tall .shipTold{padding:28px 32px 48px}
+  .tall .shipText{columns:1;max-width:72ch}
+}
+/* On a phone the buttons stand below the model instead of over it. */
+@media(max-width:700px){#ships figure:not(.wholeScreen) .gunTools{grid-area:auto;margin:8px 0 2px;flex-wrap:wrap}}
+/* Full screen: the model with its buttons, the card of a part and the list of parts. */
+#ships figure.wholeScreen{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#ships .wholeScreen .shipStage{height:100%}
+#ships .wholeScreen .gunTools{margin:12px}
+.wholeScreen:has(>.shipStage){background-image:radial-gradient(90% 75% at 50% 45%,light-dark(#fbfcfb,#36433f),light-dark(#e3ebea,#1a2322))}
+.wholeScreen .shipStage canvas{touch-action:none}
+#ships .wholeScreen figcaption{display:none}
+#ships .wholeScreen .partCard{grid-area:1/1;align-self:start;width:min(430px,calc(100% - 78px));max-height:min(58%,360px);margin:calc(12px + env(safe-area-inset-top)) 12px 12px;padding:12px 14px;box-shadow:0 6px 24px #0003}
+#ships .wholeScreen .partKinds{min-width:0;margin:0;padding:8px 12px}
+@media(max-height:500px){#ships .wholeScreen .partKinds{display:none}}
 .shipHistory{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45}
 .shipHistory li{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:0 12px;padding:7px 0;border-top:1px solid var(--line);break-inside:avoid}
 .shipHistory .year{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .shipUnsure{font-size:13px;color:var(--muted)}
+.landNear p{margin:-6px 0 12px;font-size:13px;color:var(--muted);max-width:70ch}
+.shipPage figcaption{flex-wrap:wrap}
+.shipPage figcaption>span:first-of-type{flex:1;min-width:0}
+.stageWeapons{flex-basis:100%}
 .landNear h3{margin:6px 0 12px;font:normal 21px/1.25 var(--serif)}

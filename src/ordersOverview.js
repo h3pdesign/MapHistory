@@ -1,13 +1,20 @@
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,X} from 'lucide'
-import {language} from './i18n.js'
+import {language,languageButton,onLanguage} from './i18n.js'
 import {read} from './vectorMap.js'
 import {habit} from './habits.js'
+import {hallPlan,museumNav} from './museum.js'
+import {figuresOf} from './monasteryLife.js'
+import {musicButton} from './musicSwitch.js'
+import {sectionTabs} from './sections.js'
+import {links,openLink} from './links.js'
+import {museumViews} from './ordersMuseum.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import './ordersOverview.css'
 
-// All Christian orders side by side: as cards with their habits, as a family tree through time, by rule and way of life,
-// and each on a page of its own. scripts/orders.py builds the data. Every order has the colour that it has on the map.
+// All Christian orders side by side: as a museum with a hall for each family, as a family tree through time, by rule and way
+// of life, and each on a page of its own. ordersMuseum.js adds the halls, the monasteries and the day of monks and nuns. scripts/orders.py builds the data. Every order has the colour that it has on the map.
 const t=(en,de)=>language==='de'?de:en
 const make=(tag,name='',...parts)=>{
   const el=document.createElement(tag)
@@ -64,9 +71,9 @@ export function treeRows(orders,ways){
   return rows
 }
 let data
-/** Opens the overview. start is a view, the key or English name of an order, or what place() kept. show(k) shows the houses of an order on the map, visit(house) one house. */
+/** Opens the overview. start is a view, the key or English name of an order, or what place() kept. show(k) shows the houses of an order on the map, visit(house) one house, visitPlan(plan) one ground plan. */
 export async function openOrders(root,options,start='cards'){
-  const {map,groups,colours,show,visit}=options
+  const {map,groups,colours,show,visit,visitPlan}=options
   const ways=await (data??=read('orders/overview').catch(error=>{data=null;throw error}))
   const {orders}=map,name=k=>orders[k][language==='de'?2:1],number=n=>n.toLocaleString(language)
   const lands=new Intl.DisplayNames([language],{type:'region'}),land=code=>{try{return lands.of(code)}catch{return code}}
@@ -89,13 +96,13 @@ export async function openOrders(root,options,start='cards'){
   const doing=k=>[...ways[k][5]].map(id=>t(...lives[id])).join(', ')
   const figure=k=>{
     const el=tone(make('span','habitFigure'),k)
-    if(ways[k][7])el.innerHTML=habit(ways[k][7])
+    if(ways[k][7])el.innerHTML=habit(ways[k][7],ways[k][5])
     else el.append(sign(k))
     return el
   }
-  const el=make('dialog','ordersOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),count=make('span')
+  const el=make('dialog','ordersOverview ordersMuseum'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),count=make('span')
   const back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),t('All orders','Alle Orden'))
-  const close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='cards',open=-1,rule='',life='',alive=false,scrolled=0
   el.tabIndex=-1
   body.tabIndex=-1
@@ -105,11 +112,29 @@ export async function openOrders(root,options,start='cards'){
   tabs.setAttribute('role','group')
   tabs.setAttribute('aria-label',t('View','Ansicht'))
   count.setAttribute('role','status')
-  const views={cards:['Orders','Orden',cards],tree:['Family tree','Stammbaum',tree],ways:['Differences','Unterschiede',differences]}
+  const views={cards:['Monks and nuns','Mönche und Nonnen',cards],houses:['Monasteries','Klöster',()=>museum.houses()],day:['Daily life','Alltag',()=>museum.day()],tree:['Family tree','Stammbaum',tree],ways:['Differences','Unterschiede',differences]}
   for(const [id,[en,de]] of Object.entries(views))tabs.append(Object.assign(press('',()=>{leaving();scrolled=0;choose(id)},t(en,de)),{value:id}))
   const steps=[press('',()=>step(-1),createElement(ChevronLeft),make('span')),press('onMap',()=>{leaving();el.close();show(open)},createElement(MapPin),t('Show on the map','Auf der Karte zeigen')),press('',()=>step(1),make('span'),createElement(ChevronRight))]
   foot.append(...steps)
-  el.append(make('div','overviewHead',backButton(),back,heading,count,close),tabs,body,foot)
+  const nav=museumNav('orders')
+  // The dialog would stay in front of the next museum.
+  nav.onclick=e=>{if(e.target.closest('a'))el.close()}
+  const plan=hallPlan(body,()=>t('Halls','Säle'))
+  // Without the globe behind it, the museum is a page like the others, with the site's name and tabs. The Mac app has its own toolbar.
+  const brand=root.matches('.pageOnly')&&root.querySelector('.brand')
+  if(brand){
+    const bar=make('header','',backButton(),brand.cloneNode(true),sectionTabs(id=>openLink(links[id])),make('div','spacer'))
+    musicButton(bar)
+    const quiet=[languageButton(bar)]
+    let ready=false
+    // Opened anew in the other language, once every view has heard of it.
+    quiet.push(onLanguage(()=>{if(ready)setTimeout(()=>{if(el.isConnected)el.place()()})}))
+    ready=true
+    el.addEventListener('close',()=>quiet.forEach(stop=>stop()))
+    el.classList.add('page')
+    el.append(bar)
+  }
+  el.append(nav,make('div','overviewHead',backButton(),back,heading,count,close),tabs,body,foot)
 
   const fits=k=>(!rule||ways[k][4]===rule)&&(!life||ways[k][5].includes(life))&&(!alive||!ways[k][3][1])
   const listed=treeRows(orders,ways).filter(row=>typeof row!=='string').map(([k])=>k)
@@ -118,15 +143,18 @@ export async function openOrders(root,options,start='cards'){
     open=-1;view=id
     back.hidden=foot.hidden=true
     tabs.hidden=false
-    heading.textContent=t('The Christian orders','Die christlichen Orden')
+    heading.textContent=t('Museum of monks and nuns','Museum der Mönche und Nonnen')
     count.textContent=t(`${ways.length} orders, ${number(map.total)} houses on the map`,`${ways.length} Orden, ${number(map.total)} Häuser auf der Karte`)
     for(const b of tabs.children)b.setAttribute('aria-pressed',b.value===view)
+    el.classList.toggle('halls',view==='cards')
+    nav.hidden=false
     body.replaceChildren(...views[view][2]())
     body.scrollTop=scrolled
   }
-  // Cards by family, with choices for the rule, the way of life and orders of today.
+  const museum=museumViews({t,make,press,tone,sign,ways,orders,groups,name,span,visitPage:k=>visitPage(k),showPlan:plan=>{leaving();el.close();visitPlan(plan)}})
+  // A hall for each family, with choices for the rule, the way of life and orders of today.
   function cards(){
-    const tools=make('div','overviewTools'),grid=make('div','orderFamilies'),none=make('p','overviewNone',t('No order fits all choices.','Kein Orden passt zu allen Angaben.'))
+    const tools=make('div','overviewTools'),grid=make('div','orderHalls'),none=make('p','overviewNone',t('No order fits all choices.','Kein Orden passt zu allen Angaben.'))
     const select=(label,all,list,value,change)=>{
       const box=make('select')
       box.setAttribute('aria-label',label)
@@ -139,23 +167,17 @@ export async function openOrders(root,options,start='cards'){
     tools.append(select(t('Rule','Regel'),t('Every rule','Alle Regeln'),rules,rule,v=>{rule=v}),select(t('Way of life','Lebensweise'),t('Every way of life','Alle Lebensweisen'),lives,life,v=>{life=v}),
       make('label','',today,t('Still exist','Bestehen noch')))
     function fill(){
-      const parts=Object.keys(families).map(family=>{
-        const own=listed.filter(k=>orders[k][0]===family&&fits(k)),all=orders.filter(order=>order[0]===family)
-        if(!own.length)return null
-        const wall=make('div','orderCards',...own.map(k=>{
-          const words=make('span','',make('strong','',name(k)),make('span','years',span(k)),make('span','',t('Rule: ','Regel: ')+t(...rules[ways[k][4]])),make('span','',doing(k)))
-          return tone(press('orderCard',()=>visitPage(k),figure(k),words),k)
-        }))
-        const title=t(...groups[family].slice(1,3)),head=make('div','familyHead',sign(family),make('h3','',title),make('span','',t(`${number(all.reduce((sum,o)=>sum+o[7],0))} houses`,`${number(all.reduce((sum,o)=>sum+o[7],0))} Häuser`)),make('p','',t(...families[family])))
-        const part=tone(make('section','orderFamily',head,wall),family)
-        part.setAttribute('aria-label',title)
-        return part
+      let room=0
+      const halls=Object.keys(families).map(family=>{
+        const own=listed.filter(k=>orders[k][0]===family&&fits(k)),all=orders.filter(order=>order[0]===family),houses=number(all.reduce((sum,o)=>sum+o[7],0))
+        return own.length&&museum.room(++room,family,own,t(...families[family]),t(`${houses} houses on the map`,`${houses} Häuser auf der Karte`))
       }).filter(Boolean)
-      grid.replaceChildren(...parts.length?parts:[none])
+      grid.replaceChildren(...halls.length?halls.map(h=>h.el):[none])
+      plan.draw(halls)
       count.textContent=t(`${listed.filter(fits).length} of ${ways.length} orders`,`${listed.filter(fits).length} von ${ways.length} Orden`)
     }
     fill()
-    return [tools,grid]
+    return [tools,plan.el,grid]
   }
   // A bar for each order from its foundation to its end. Lines lead down from an older order in the year of the new one.
   function tree(){
@@ -229,10 +251,12 @@ export async function openOrders(root,options,start='cards'){
     if(open<0)scrolled=body.scrollTop
     open=k
     const [,older,founder,,ruleId,,who,spec,words,source,size,centuries,places]=ways[k],[,,,,centre,,,houses,[en,de,url]]=orders[k]
-    const younger=model=>ways.map((_,i)=>i).filter(i=>ways[i][1].some(([p,sort])=>p===k&&sort===model)),end=until(k),picture=make('div','habitLarge',figure(k)),credit=make('figcaption','')
+    const younger=model=>ways.map((_,i)=>i).filter(i=>ways[i][1].some(([p,sort])=>p===k&&sort===model)),end=until(k),shown=figuresOf(ways[k],orders[k][0]),credit=make('figcaption','')
+    const picture=make('div','habitLarge',shown.length?tone(make('div','habitFigure habitPair',...shown.map(([,spec])=>{const one=make('span');one.innerHTML=habit(spec,ways[k][5]);return one})),k):figure(k))
     if(words){
-      credit.append(t(...words)+'. ',source?link(source[0],source[1]):link(t('Source','Quelle'),url))
-      if(spec)credit.append(make('small','',t('Drawn for this map after the description, not from a real person.','Für diese Karte nach der Beschreibung gezeichnet, kein wirklicher Mensch.')))
+      const said=shown.length?shown.map(([,,text,from])=>[text,from]):[[words,source]]
+      credit.append(...said.map(([text,from])=>make('p','',t(...text)+'. ',from?link(from[0],from[1]):link(t('Source','Quelle'),url))))
+      if(spec)credit.append(make('small','',t('Drawn for this page after the descriptions, not from real people. What the hands hold stands for the way of life.','Für diese Seite nach den Beschreibungen gezeichnet, keine wirklichen Menschen. Was die Hände halten, steht für die Lebensweise.')))
     }else credit.append(t('The sources used here do not describe a habit.','Die benutzten Quellen beschreiben kein Ordenskleid.'))
     const chips=list=>make('div','orderChips',...list.map(chip)),facts=[
       [t('Founder','Gründung'),t(...founder)],[t('Rule','Regel'),`${t(...rules[ruleId])}. ${t(...rules[ruleId].slice(2))}.`],[t('Way of life','Lebensweise'),doing(k)],[t('Members','Mitglieder'),t(...members[who])],
@@ -254,13 +278,18 @@ export async function openOrders(root,options,start='cards'){
       extra.push(make('section','',make('h3','',t('Houses founded in each century','Gegründete Häuser nach Jahrhundert')),bars,make('small','overviewNote',t(`${number(dated)} of ${number(houses)} houses on the map have a known year.`,`Bei ${number(dated)} von ${number(houses)} Häusern auf der Karte ist das Jahr bekannt.`)+(from<Math.ceil(orders[k][3]/100)?t(' Some are older than the order and joined it later.',' Manche sind älter als der Orden und schlossen sich ihm später an.'):''))))
     }
     if(places.length>1)extra.push(make('section','',make('h3','',t('Where its houses stand on the map','Wo die Häuser auf der Karte stehen')),make('p','landList',places.map(([code,n])=>`${land(code)} ${number(n)}`).join(' · '))))
+    const drawn=museum.plansOf(ways[k][0])
+    if(drawn.length)extra.push(make('section','',make('h3','',t('Ground plans','Grundrisse')),make('div','planRow',...drawn.map(plan=>museum.framed(plan)))))
+    const solid=museum.solid(drawn)
+    if(solid.length)extra.push(make('section','',make('h3','','In 3D'),make('div','planRow',...solid)))
     const best=map.best.filter(item=>item.kind===k)
     if(best.length)extra.push(make('section','',make('h3','',t('Best known houses','Bekannteste Häuser')),make('div','personLinks',...best.map(item=>press('',()=>{leaving();el.close();visit(item)},createElement(MapPin),`${item.place.names[language==='de'?1:0].split(' · ').at(-1)}, ${item.first}`)))))
     const about=tone(make('div','personPage orderPage'),k)
     about.append(...personPage({portrait:[picture,credit],dates:span(k),name:name(k),text:t(en,de),facts,extra,links:[link(t('Source of the history','Quelle der Geschichte'),url)]}))
     body.replaceChildren(about)
     body.scrollTop=0
-    tabs.hidden=true
+    tabs.hidden=nav.hidden=true
+    el.classList.remove('halls')
     back.hidden=foot.hidden=false
     heading.textContent=''
     count.textContent=t(...groups[orders[k][0]].slice(1,3))
@@ -272,14 +301,15 @@ export async function openOrders(root,options,start='cards'){
     body.focus({preventScroll:true})
   }
   const step=by=>{const next=listed[listed.indexOf(open)+by];if(next!==undefined)page(next)}
+  const shut=detailPage({name:'orders',view:el,open:()=>!back.hidden&&'page',close:()=>choose(view)})
   el.onkeydown=e=>{
     // Escape leads back. Left to the browser, it can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault();e.stopPropagation()
-      goBack()
+      shut()||goBack()
     }else if(open>=0&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>el.remove())
   // What the way back shows again.
   el.place=()=>{
@@ -288,7 +318,7 @@ export async function openOrders(root,options,start='cards'){
   }
   // A view that closed while the data loaded must not lie over the next one.
   if(root.tagName==='DIALOG'&&!root.open)return
-  root.querySelector('.ordersOverview')?.remove()
+  root.querySelector('.ordersOverview')?.close()
   root.append(el)
   if(start.view)({view,rule,life,alive,scrolled}=start)
   else if(views[start])view=start

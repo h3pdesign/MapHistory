@@ -9,8 +9,8 @@ export const century=year=>{
   const n=Math.floor(year/100)+1
   return t(`${n}${n===21?'st':'th'} century`,`${n}. Jahrhundert`)
 }
-/** Sorts items into groups of one key or, where keyOf gives a list, of several. order lists the keys, those of unknown keys are left out. */
-export function grouped(items,keyOf,order){
+/** Sorts items into groups of one key or, where keyOf gives a list, of several. order lists the keys, those of unknown keys are left out. Without it the keys come as they are met. */
+export function grouped(items,keyOf,order=[...new Set(items.flatMap(item=>keyOf(item)))]){
   const groups=new Map(order.map(key=>[key,[]]))
   for(const item of items)for(const key of [keyOf(item)].flat())groups.get(key)?.push(item)
   return [...groups].filter(([,list])=>list.length)
@@ -21,7 +21,7 @@ export function grouped(items,keyOf,order){
  * groups() shows the first tiles of each group below a heading, list() all items in steps, with headings from headOf(item).
  */
 export function tileWall({host,root,more,tile,step=90}){
-  let items=[],shown=0,headOf,head
+  let items=[],shown=0,headOf,head,rows=[]
   const heading=(title,count,open)=>{
     const box=document.createElement('div'),h=document.createElement('h2')
     box.className='wallHead'
@@ -44,9 +44,10 @@ export function tileWall({host,root,more,tile,step=90}){
   function clear(){
     host.replaceChildren()
     root.scrollTop=0
-    items=[];shown=0;head=headOf=null
+    items=[];rows=[];shown=0;head=headOf=null
     more.hidden=true
   }
+  const inRow=()=>{const columns=host.clientWidth?getComputedStyle(host).gridTemplateColumns.split(' ').length:6;return columns<5?columns*2:columns}
   more.onclick=draw
   // More tiles follow before the end of the wall is in view.
   new IntersectionObserver(([e])=>{if(e.isIntersecting&&shown&&!more.hidden)draw()},{root,rootMargin:'600px'}).observe(more)
@@ -57,10 +58,23 @@ export function tileWall({host,root,more,tile,step=90}){
     /** Each group is {title,items,open}. One row, or two on a narrow screen, stands for the group, and open shows all of it. Without open all tiles stand there. */
     groups(all){
       clear()
-      const columns=host.clientWidth?getComputedStyle(host).gridTemplateColumns.split(' ').length:6,many=columns<5?columns*2:columns
+      const many=inRow()
       for(const g of all){
         const few=g.items.length>many
-        host.append(heading(g.title,g.count||g.items.length,few||g.count?g.open:null),...(g.open?g.items.slice(0,many):g.items).map(tile))
+        const row=(g.open?g.items.slice(0,many):g.items).map(tile)
+        host.append(heading(g.title,g.count||g.items.length,few||g.count?g.open:null),...row)
+        if(few&&g.open)rows.push({g,row})
+      }
+    },
+    /** Fills the rows of the groups again when the tiles have another size. */
+    refit(){
+      if(!rows.length||!host.clientWidth)return
+      const many=inRow()
+      for(const {g,row} of rows){
+        for(const old of row.splice(many))old.remove()
+        const next=g.items.slice(row.length,many).map(tile)
+        row.at(-1).after(...next)
+        row.push(...next)
       }
     }
   }

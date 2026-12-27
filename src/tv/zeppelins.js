@@ -67,12 +67,12 @@ function numbers(scene){
 export function joined(meshes,root,rough=.7){
   const at=[],normal=[],colour=[],uv=[],index=[],own=new T.Matrix4(),turn=new T.Matrix3(),v=new T.Vector3(),back=root.matrixWorld.clone().invert()
   for(const {geometry:g,material:m,matrixWorld} of meshes){
-    const p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,first=at.length/3
+    const p=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,paint=m.vertexColors&&g.attributes.color,first=at.length/3
     own.multiplyMatrices(back,matrixWorld);turn.getNormalMatrix(own)
     for(let i=0;i<p.count;i++){
       v.fromBufferAttribute(p,i).applyMatrix4(own);at.push(v.x,v.y,v.z)
       v.fromBufferAttribute(n,i).applyMatrix3(turn).normalize();normal.push(v.x,v.y,v.z)
-      colour.push(m.color.r,m.color.g,m.color.b);uv.push(t?t.getX(i):0,t?t.getY(i):0)
+      const {r,g:green,b}=m.color;colour.push(...paint?[r*paint.getX(i),green*paint.getY(i),b*paint.getZ(i)]:[r,green,b]);uv.push(t?t.getX(i):0,t?t.getY(i):0)
     }
     // A part that is mirrored turns its corners the other way round.
     const flip=own.determinant()<0,count=g.index?g.index.count:p.count,corner=i=>first+(g.index?g.index.getX(i):i)
@@ -107,6 +107,13 @@ function build(id,fine){
   return {...made,group,props,dispose(){for(const m of parts)m.geometry.dispose();native.unprint(number)}}
 }
 
+/** Masts, sheds and the burnt frame stand in the light of the Earth too. */
+function dress(mesh){
+  const g=mesh.geometry
+  g.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(g.attributes.position.count*2),2));mesh.userData.kind=kinds.COAT
+  return mesh
+}
+
 let scene=null,opening,still=false,german=false,data,frame=null
 const browser=browserOf(()=>still),host=Object.assign(document.createElement('div'),{rooted:true,offsetParent:{}})
 /** Opens the scene, or takes a new size or language. */
@@ -123,7 +130,7 @@ export async function zeppelins(text){
     data=await (await fetch('./zeppelins/zeppelins.json')).json()
     const surface=writer(()=>numbers(frame)),draw=surface.render
     surface.render=(s,camera)=>{frame=s;draw(s,camera)}
-    const made=await createScene(host,{language:()=>german?'de':'en',renderer:surface,makeGround,build})
+    const made=await createScene(host,{language:()=>german?'de':'en',renderer:surface,makeGround,build,dress})
     made.setFlights(data.flights,f=>data.ships.find(s=>s.id===f.ship).g)
     scene=made
     scene.surface=surface

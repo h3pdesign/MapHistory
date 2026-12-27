@@ -1,6 +1,9 @@
 # Corrections to the family links and dates of the Wikidata items, with the reason.
 # father or mother, item, item of the parent or - for not known
 # born or died, item, year with ~ for about or - for not known
+# birthplace or deathplace, item, - for not known
+# apart, item, item: these two were not a couple
+# wed, item, item, first and last year: years of a marriage
 # skip, item, year: an event that names somebody else
 father Q102371 - # Alaric I: no source names a father
 father Q159716 - # Athaulf: no source names a father
@@ -17,7 +20,88 @@ father Q342520 Q333627 # Bermudo II: son of Ordoño III, not Ordoño IV
 father Q1752172 Q343088 # Haakon Magnusson: son of Magnus II, raised by Tore
 father Q41628 Q41600 # John II Komnenos: son of Alexios I
 born Q312398 ~1477 # Thomas Boleyn: a mistake for his grandfather's time
+born Q51056 1830-08-18 # Franz Joseph I: the item also gives 18 September
 skip Q295824 1365 # Peter I of Cyprus
 mother Q452284 - # Lucia Migliaccio: Doreta Borgia was only four years older
 father Q41657 - # Romanos III: Marianos Argyros died before his birth, he was an earlier relative
 died Q2156420 - # Bohemond of Apulia: the given year lies before his birth
+# Danish kings, compared on 27 December 2026 with Dansk Biografisk Leksikon and Lex (biografiskleksikon.lex.dk, lex.dk)
+born Q314490 - # Gorm: no source gives a year of birth
+born Q201041 - # Harald Bluetooth: year of birth not known
+born Q181896 ~0963 # Sweyn Forkbeard: the exact day in the item has no source
+born Q311011 - # Harald II: year of birth not known
+died Q311011 ~1018 # Harald II: year of death uncertain
+mother Q311011 Q2887133 # Harald II: son of the Polish princess Gunhild
+died Q201041 ~0987 # Harald Bluetooth: in 987 at the latest
+born Q246812 ~1020 # Sweyn II
+born Q225212 ~1040 # Harald Hen
+mother Q225212 - # Harald Hen: son of an unknown concubine
+mother Q3494397 - # Ingerid: daughter of an unknown concubine
+apart Q246812 Q141611136 # Sweyn II: a second entry for Tora without sources
+apart Q246812 Q141611076 # Sweyn II: Gunhilda, an entry without sources
+apart Q246812 Q141610288 # Sweyn II: Rannveig, an entry without sources
+apart Q181896 Q25173318 # Sweyn Forkbeard: the same Polish princess as Gunhild
+born Q212284 ~1043 # Canute IV
+wed Q212284 Q353823 1082 # Canute IV: married about 1082
+born Q266495 ~1050 # Olaf I
+born Q318478 ~1056 # Eric I
+born Q364751 ~1065 # Niels
+born Q365085 ~1090 # Eric II
+deathplace Q365085 - # Eric II: at an assembly near Ribe, not certainly Urnehoved
+born Q365064 ~1100 # Eric III
+died Q365064 1146-08-27 # Eric III
+born Q381042 ~1125 # Sweyn III
+born Q381080 ~1129 # Canute V
+wed Q297194 Q2026887 1157 # Valdemar I: betrothed in 1154, married in 1157
+apart Q157799 Q75385267 # Valdemar II: Dagmar was his first wife
+wed Q157799 Q253571 1214 1221 # Valdemar II: married Berengaria in May 1214
+born Q206315 ~1219 # Christopher I
+born Q359601 ~1274 # Eric VI
+born Q381082 ~1315 # Valdemar III
+born Q216630 ~1320 # Valdemar IV
+born Q161958 ~1382 # Eric of Pomerania
+died Q161958 1459 # Eric of Pomerania: the day is not known
+birthplace Q153940 - # Christian I: a son of the count of Oldenburg, not born in Copenhagen
+died Q154460 1559-01-25 # Christian II: the item gives the day in the new calendar
+wed Q153586 Q276742 1615 # Christian IV: married Kirsten Munk on 31 December 1615
+apart Q157781 Q88610 # Christian VIII: Elisa von Ahlefeldt was the wife of Lützow
+wed Q94941 Q265249 1828 1837 # Frederick VII: marriage dissolved
+wed Q94941 Q260555 1841 1846 # Frederick VII: marriage dissolved
+# The items give two days, or the day in the new calendar
+born Q52935 1655-11-24 # Charles XI of Sweden: 4 December is the same day in the new calendar
+born Q188634 1443-02-23 # Matthias Corvinus
+died Q698118 1684-04-05 # Karl Eusebius of Liechtenstein
+apart Q61796 Q682736 # Albert III of Bavaria: Ernest of Saxony was not his wife
+apart Q63291 Q139245674 # John II of Bavaria: an entry without sources
+apart Q324493 Q16738579 # Shvarn: an entry without a name
+# The usual day, where the item gives another one beside it
+died Q159591 1893-11-17 # Alexander of Battenberg
+born Q47412 1380-11-27 # Ferdinand I of Aragon
+died Q170017 0939-10-27 # Æthelstan
+died Q350498 1155-06-10 # Sigurd II of Norway
+born Q1060796 1604-03-19 # John IV of Portugal
+died Q468672 1377-07-27 # Frederick III the Simple
+born Q61277 1468-06-30 # John, Elector of Saxony
+
+# Couples and parents found wrong while marriages and lovers were looked through, 27 December 2026
+apart Q53449 Q15728323 # Jadwiga of Poland: a man born in 1956
+apart Q53449 Q16453722 # Jadwiga of Poland: a man born in 1950
+apart Q218186 Q4503359 # Vytautas: a woman born in 1961
+apart Q130752 Q72941 # Elizabeth of Russia: Charles Augustus died before the wedding
+apart Q313005 Q1445064 # Sigurd the Crusader: Ingeborg of Kyiv was the wife of Canute Lavard
+father Q141610376 Q434760 # Catherine, daughter of Canute Lavard
+mother Q3562315 - # Æthelstan of Kent: Osburh was the wife of Æthelwulf, not of Ecgberht
+father Q813280 - # Beatrice d'Este: daughter of Ercole I d'Este, brought up by her grandfather Ferdinand
+father Q675107 - # Charles August: only adopted by Charles XIII of Sweden
+mother Q29042590 - # Holmfrid: Sigrid was the mother of Olof, not his partner
+father Q76300388 - # Hicha: not a daughter of Conrad I
+father Q266756 - # Adela of Pfalzel: Dagobert II as her father is a legend
+mother Q15615597 Q2616032 # Sviatopolk, son of Mstislav I: his first wife
+father Q4959926 - # Christina: not a known daughter of William the Lion
+mother Q23622001 Q687018 # Zorica: Elizabeth, queen of Serbia, not Saint Elizabeth
+mother Q23502661 Q231794 # Mary, daughter of Charles V of France and his queen
+mother Q106809 Q265723 # Wolfgang of Bavaria
+mother Q3745059 Q257579 # Filippo de' Medici
+mother Q5941258 Q229816 # António, son of Manuel I
+mother Q23542781 Q156045 # Carlos, son of Manuel I
+mother Q8560101 Q157834 # Dinis, son of John III of Portugal

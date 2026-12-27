@@ -1,4 +1,5 @@
 import {greek} from './greekModels.js'
+import {acropolis,form,origin} from './acropolis.js'
 
 // The 3D view of ancient Athens, built like that of Rome: see src/rome3d.js for what each entry means. The outlines and
 // years come from data/plans/athens.txt, the ground from scripts/city3d.py, the Greek models from src/greekModels.js.
@@ -13,9 +14,11 @@ const RE=['Pauly-Wissowa','https://de.wikisource.org/wiki/RE:Athenai_1a'],known=
 }
 const wall=[9,known.walls,'plaster',52],wood='#b5b184',rock='#b9ad90',square='#d8caa6'
 export const athens3d={
-  id:'athens',name:['Athens','Athen'],span:[-600,600],usual:-410,shapes:greek,
+  id:'athens',name:['Athens','Athen'],span:[-600,600],usual:-410,shapes:{...greek,...acropolis},form,
   // far: the grid of the country around, 24 cells over the fine ground and 100 more on every side.
   ground:{file:'plans/athens.dem',west:23.698,south:37.955,east:23.752,north:37.997,nx:394,ny:390,far:{cells:24,reach:100}},
+  // Late in the afternoon the columns throw long shadows. There were no street lamps, and little light behind the windows.
+  hour:17,windows:.14,
   heart:[23.7262,37.9738],country:'#b3b07f',fog:[6500,22000],
   // Brooks, by their width in metres.
   streams:{Ilissos:6,Eridanos:2.5},
@@ -23,7 +26,7 @@ export const athens3d={
   gates:/Gate$|^Dipylon above/,squareGates:true,
   sights:[
     [['Whole city','Ganze Stadt'],23.7258,37.9733,2050,25,,1.1],
-    [['Acropolis','Akropolis'],23.7264,37.9716,560,55],
+    [['Acropolis','Akropolis'],23.7257,37.97165,300,42,,1.22],
     [['Parthenon','Parthenon'],23.7266,37.9715,230,125,-447],
     [['Propylaia','Propyläen'],23.7252,37.9717,190,75,-437],
     [['Erechtheion','Erechtheion'],23.72645,37.9721,120,-35,-421],
@@ -59,14 +62,14 @@ export const athens3d={
     [-550,null,square,[[23.7320,37.9687],[23.7342,37.9687],[23.7342,37.9701],[23.7320,37.9701]]]
   ],
   models:{
-    'Acropolis':['rampart',0],
-    'Parthenon':['temple',19.5,null,{cols:[8,17],front:80,roof:'marble',base:155,keep:true}],
+    'Acropolis':['acropolis',0,null,{at:origin,keep:true}],
+    'Parthenon':['parthenon',19.5,null,{at:origin,base:155,keep:true}],
     'Older temple (Hekatompedon)':['temple',14,null,{cols:[6,13],front:80,base:154.5,keep:true}],
-    'Old Temple of Athena':['temple',13,null,{cols:[6,12],front:80,base:153.5,keep:true}],
-    'Erechtheion':['erechtheion',12,null,{base:152,keep:true}],'Propylaia':['propylaia',14,null,{base:145,keep:true}],
-    'Temple of Athena Nike':['temple',7,null,{cols:[4,0],front:80,ionic:true,roof:'marble',base:146,keep:true}],
-    'Bronze Athena (Promachos)':['promachos',11,null,{base:149.5,keep:true}],
-    'House of the Arrhephoroi':['hall',6,null,{base:151,keep:true}],'Chalkotheke':['stoa',7,null,{front:350,base:151.5,keep:true}],
+    'Old Temple of Athena':['opisthodomos',13,null,{at:origin,base:153,keep:true}],
+    'Erechtheion':['erechtheion',12,null,{at:origin,base:152,keep:true}],'Propylaia':['propylaia',18,null,{at:origin,base:144.9,keep:true}],
+    'Temple of Athena Nike':['nike',7,null,{at:origin,base:143.8,keep:true}],
+    'Bronze Athena (Promachos)':['promachos',11,null,{base:149.4,keep:true}],
+    'House of the Arrhephoroi':['hall',6,null,{base:151,keep:true}],'Chalkotheke':['store',7.5,null,{at:origin,base:150.9,keep:true}],
     'Sanctuary of Zeus Polieus':['enclosure',5.5,null,{wall:2,front:80,inner:[4,0,8,5],altar:-7,base:154,keep:true}],
     'Sanctuary of Artemis Brauronia':['enclosure',2.4,null,{base:148.5,keep:true}],
     'Temple of Roma and Augustus':['round',9,null,{base:155,keep:true}],
@@ -105,14 +108,16 @@ export const athens3d={
     'Klematios basilica':['basilica',11]
   },
   about:[`<h2>What is known, what is rebuilt</h2>
-      <p><b>Monuments</b> stand on the outlines and years of the city plan. Numbers of columns follow the temples where they are known. Doors, roofs, colours and statues follow what was usual, not a survey of each building. The buttresses on the south wall of the Acropolis are later. A card names the source of a height; heights without one are estimates from similar buildings.</p>
+      <p><b>Monuments</b> stand on the outlines and years of the city plan. Numbers of columns follow the temples where they are known. Doors, roofs, colours and statues follow what was usual, not a survey of each building. A card names the source of a height; heights without one are estimates from similar buildings.</p>
+      <p><b>The Acropolis</b> follows published measurements where there are any: the columns, beams and curved floor of the Parthenon, the halls of the Propylaia, the porches of the Erechtheion, the base of the bronze Athena. Its figures, the colours of the stone and the height of the bronze Athena are reconstructions, and the shape of the ground between the temples is an estimate. Hundreds of statues are known to have stood there, but the places shown are invented.</p>
       <p><b>The Temple of Olympian Zeus</b> stays unfinished until 131. The stadium has banks of earth until Herodes Atticus gave it marble seats, and the Theatre of Dionysus wooden benches until about 330 BCE.</p>
-      <p><b>Houses and trees are invented.</b> They only show how densely the city was built. That fewer houses stand after the raid of 267 stands for the shrunken city.</p>
+      <p><b>Houses and trees are invented.</b> They only show how densely the city was built. The form of the houses follows excavated ones at the Areopagus and in Olynthos: shared walls of clay brick on stone, a yard to the south, a porch, one door and few windows. Upper floors are not proven in Athens. People in the streets and the wear on walls and ground are invented too. That fewer houses stand after the raid of 267 stands for the shrunken city.</p>
       <p><b>Ground:</b> today’s surface without its buildings. The Acropolis, the Areopagus, the Pnyx, the hills of the Muses and the Nymphs and Lykabettos have their published heights. Elsewhere the ground can be several metres off. The coast in the distance is that of today, and Piraeus shows only its walls.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
-      <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Die Zahl der Säulen folgt den Tempeln, soweit sie bekannt ist. Türen, Dächer, Farben und Statuen folgen dem, was üblich war, nicht einer Aufnahme jedes Baus. Die Strebepfeiler an der Südmauer der Akropolis sind jünger. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
+      <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Die Zahl der Säulen folgt den Tempeln, soweit sie bekannt ist. Türen, Dächer, Farben und Statuen folgen dem, was üblich war, nicht einer Aufnahme jedes Baus. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
+      <p><b>Die Akropolis</b> folgt veröffentlichten Maßen, wo es sie gibt: Säulen, Gebälk und gewölbter Boden des Parthenon, die Hallen der Propyläen, die Vorhallen des Erechtheion, der Sockel der bronzenen Athena. Ihre Figuren, die Farben am Stein und die Höhe der bronzenen Athena sind Rekonstruktionen, die Form des Bodens zwischen den Tempeln ist geschätzt. Hunderte Statuen sind belegt, ihre gezeigten Plätze sind erfunden.</p>
       <p><b>Der Tempel des Olympischen Zeus</b> bleibt bis 131 unvollendet. Das Stadion hat Erdwälle, bis Herodes Atticus ihm Sitze aus Marmor gab, das Dionysostheater bis etwa 330 v. Chr. Bänke aus Holz.</p>
-      <p><b>Häuser und Bäume sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Dass nach dem Überfall von 267 weniger Häuser stehen, steht für die geschrumpfte Stadt.</p>
+      <p><b>Häuser und Bäume sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Die Form der Häuser folgt ausgegrabenen am Areopag und in Olynth: gemeinsame Wände aus Lehmziegeln auf Stein, ein Hof im Süden, eine Vorhalle, eine Tür und wenige Fenster. Obergeschosse sind in Athen nicht nachgewiesen. Auch Menschen auf den Straßen und die Spuren des Alters an Wänden und Boden sind erfunden. Dass nach dem Überfall von 267 weniger Häuser stehen, steht für die geschrumpfte Stadt.</p>
       <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude. Akropolis, Areopag, Pnyx, Musen- und Nymphenhügel und Lykabettos haben ihre veröffentlichten Höhen. Anderswo kann der Boden um mehrere Meter abweichen. Die Küste in der Ferne ist die heutige, und von Piräus stehen nur die Mauern.</p>`],
-  sources:[RE,known.walls,['Copernicus GLO-30','https://registry.opendata.aws/copernicus-dem/']]
+  sources:[RE,known.walls,['Acropolis Restoration Service','https://www.ysma.gr/en/monuments/'],['Hesperia, houses at the Areopagus','https://www.ascsa.edu.gr/uploads/media/hesperia/147341.pdf'],['Copernicus GLO-30','https://registry.opendata.aws/copernicus-dem/']]
 }

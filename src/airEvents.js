@@ -9,6 +9,8 @@ export const airEvents={
   '1911 Curtiss seaplane':'Curtiss-Wasserflugzeug',
   '1913 Four-engined aircraft':'Viermotoriges Flugzeug',
   '1914 The first airline with aeroplanes':'Die erste Fluglinie mit Flugzeugen',
+  '1917 Gotha bombers hit Folkestone':'Gotha-Bomber treffen Folkestone',
+  '1918 The Red Baron is shot down':'Der Rote Baron wird abgeschossen',
   '1919 Junkers F 13 airliner':'Verkehrsflugzeug Junkers F 13',
   '1919 Mail from Toulouse to Casablanca':'Post von Toulouse nach Casablanca',
   '1919 Paris to London and Brussels by Goliath':'Mit der Goliath nach London und Brüssel',
@@ -30,6 +32,7 @@ export const airEvents={
   '1938 Flying boats from Southampton to Sydney':'Flugboote von Southampton nach Sydney',
   '1938 The Samoan Clipper is lost':'Der Samoan Clipper geht verloren',
   '1939 Clippers across the North Atlantic':'Clipper über den Nordatlantik',
+  '1940 Attack on Taranto':'Angriff auf Tarent',
   '1941 Attack on Pearl Harbor':'Angriff auf Pearl Harbor',
   '1942 Battle of the Coral Sea':'Schlacht im Korallenmeer',
   '1944 Battle of the Philippine Sea':'Schlacht in der Philippinensee'

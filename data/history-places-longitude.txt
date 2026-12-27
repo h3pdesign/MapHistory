@@ -1,0 +1,32 @@
+LgtKath 60.8 41.5 Kath on the Oxus~Kath am Oxus
+LgtJamaica -77.23 18.42 St Ann’s Bay, Jamaica~St. Ann’s Bay, Jamaika
+LgtEscorial -4.148 40.589 El Escorial
+LgtMexico -99.133 19.433 Mexico City~Mexiko-Stadt
+LgtSaoTome 6.73 .34 São Tomé
+LgtCandia 25.14 35.35 Candia, Crete~Candia, Kreta
+LgtHven 12.697 55.908 Uraniborg, Hven
+LgtTexel 4.8 53.06 Texel
+LgtGilstone -6.33 49.87 Western Rocks, Scilly~Westliche Felsen, Scilly
+LgtCrane -.1 51.514 Crane Court, London
+LgtRedLion -.1177 51.5188 Red Lion Square, London
+LgtBedlam -.086 51.518 Bedlam, London
+LgtJuanFernandez -78.83 -33.63 Juan Fernández Islands~Juan-Fernández-Inseln
+LgtGottingen 9.935 51.533 Göttingen
+LgtPortRoyal -76.84 17.937 Port Royal, Jamaica~Port Royal, Jamaika
+LgtLeHavre .108 49.49 Le Havre
+LgtAix -1.17 46.01 Île d’Aix
+LgtBrest -4.49 48.38 Brest
+LgtRichmond -.313 51.468 King’s Observatory, Richmond~Sternwarte des Königs, Richmond
+LgtTableBay 18.43 -33.9 Table Bay~Tafelbucht
+LgtPitcairn -130.1 -25.066 Pitcairn
+LgtPlymouth -4.14 50.366 Plymouth
+LgtSmalls -5.67 51.72 Smalls lighthouse~Leuchtturm Smalls
+LgtAltona 9.935 53.546 Altona
+LgtBaltimore -76.6156 39.2907 Baltimore, Battle Monument
+LgtHeartsContent -53.37 47.87 Heart’s Content, Newfoundland~Heart’s Content, Neufundland
+LgtHavana -82.35 23.14 Havana~Havanna
+LgtParamore -36 -52.4 Paramore, 52° south~Paramore, 52° Süd
+LgtEiffel 2.2945 48.8584 Eiffel Tower, Paris~Eiffelturm, Paris
+LgtRome 12.48 41.9 Rome~Rom
+LgtGoree -17.398 14.667 Gorée
+LgtWestminster -.1245 51.4995 Westminster

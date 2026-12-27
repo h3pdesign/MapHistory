@@ -1,9 +1,14 @@
-import {createElement,ArrowLeft,ArrowUpRight,Box,Globe,Minus,Moon,Orbit,Pause,Play,Plus,Rocket,RotateCcw,Route,Tag,Search} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Box,Globe,Minus,Moon,Orbit,Pause,Play,Plus,Rocket,RotateCcw,Route,Tag,Search,Volume2,VolumeX} from 'lucide'
+import {sureMark} from './certainty.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {fetch} from './files.js'
+import {holding} from './holding.js'
+import {gunSound} from './gunSound.js'
+import {hearLaunch} from './moon/launchSound.js'
 import {rocketNames} from './modelsData.js'
 import './moon.css'
 
@@ -92,7 +97,7 @@ export function createMoon(leave){
       make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),
         make('p','',t('The landing sites come from pictures of the Lunar Reconnaissance Orbiter, on which most landers can be seen. Exceptions are Luna 9, Luna 13 and some crash sites, known to a few kilometres. The drives of Apollo 17 follow a survey of 2019. The walks of Apollo 12 and 14 follow the footpaths where the pictures show them. The other ways join measured stations and are drawn by hand in between. All of these are dashed.','Die Landeplätze stammen aus Aufnahmen des Lunar Reconnaissance Orbiter, auf denen die meisten Lander zu sehen sind. Ausnahmen sind Luna 9, Luna 13 und einige Absturzstellen, die nur auf wenige Kilometer genau bekannt sind. Die Fahrten von Apollo 17 folgen einer Vermessung von 2019. Die Wege von Apollo 12 und 14 folgen den Fußspuren, wo die Aufnahmen sie zeigen. Die übrigen Wege verbinden gemessene Stationen und sind dazwischen von Hand gezeichnet. Sie alle sind gestrichelt.')),
         make('p','',t('In the flights both globes have their true sizes, but the way between them is about seven times too short, and rockets, craft and heights are enlarged. Only close to the ground do craft, rockets and launch pads have their true size. The course is a simplified drawing, not a calculation. The finest grain and the small craters of the ground up close are made up, as is the way in which the pieces lie at the places of impact. Craft and pads are simplified models. Where they stand on the sharp pictures of Apollo 11 to 17, the real craft and its shadow have been painted over.','In den Flügen haben beide Kugeln ihre wahre Größe, doch der Weg dazwischen ist etwa siebenmal zu kurz, und Raketen, Raumschiffe und Höhen sind vergrößert. Nur ganz nah am Boden haben Raumschiffe, Raketen und Startrampen ihre wahre Größe. Die Bahn ist eine vereinfachte Zeichnung, keine Berechnung. Die feinste Körnung und die kleinen Krater des Bodens ganz nah sind erfunden, ebenso die Lage der Trümmer an den Aufschlagstellen. Raumschiffe und Rampen sind vereinfachte Modelle. Wo sie auf den scharfen Aufnahmen von Apollo 11 bis 17 stehen, sind das echte Raumschiff und sein Schatten übermalt.')),
-        make('p','',t('Pictures of the Moon: NASA, GSFC, Arizona State University, USGS. Heights: LOLA and LROC, NASA. Valley of Apollo 17: Haase and others 2019. Ground around the launch sites: contains modified Copernicus Sentinel data 2023 and 2024. Photographs: NASA.','Bilder des Mondes: NASA, GSFC, Arizona State University, USGS. Höhen: LOLA und LROC, NASA. Tal von Apollo 17: Haase und andere 2019. Boden um die Startplätze: enthält veränderte Copernicus-Sentinel-Daten 2023 und 2024. Fotos: NASA.'))))
+        make('p','',t('Pictures of the Moon: NASA, GSFC, Arizona State University, USGS. Heights: LOLA and LROC, NASA. Valley of Apollo 17: Haase and others 2019. Ground around the launch sites: © ESA WorldCover project, contains modified Copernicus Sentinel data 2021 (CC BY 4.0), changed; in Florida with aerial photographs of NOAA, changed; heights: Copernicus DEM. Buildings and roads there: © OpenStreetMap contributors, Overture Maps Foundation, as they stand today. Many heights of buildings are estimated. Clouds: NOAA, 16 July 2024. Lights by night: Earth Observation Group, Payne Institute, and T. Hengl, 2022 (CC BY 4.0), changed. Photographs: NASA.','Bilder des Mondes: NASA, GSFC, Arizona State University, USGS. Höhen: LOLA und LROC, NASA. Tal von Apollo 17: Haase und andere 2019. Boden um die Startplätze: © ESA-WorldCover-Projekt, enthält veränderte Copernicus-Sentinel-Daten 2021 (CC BY 4.0), bearbeitet; in Florida mit Luftbildern der NOAA, bearbeitet; Höhen: Copernicus DEM. Gebäude und Straßen dort: © OpenStreetMap-Mitwirkende, Overture Maps Foundation, im heutigen Zustand. Viele Höhen der Gebäude sind geschätzt. Wolken: NOAA, 16. Juli 2024. Lichter bei Nacht: Earth Observation Group, Payne Institute, und T. Hengl, 2022 (CC BY 4.0), bearbeitet. Fotos: NASA.'))))
   }
   function story(m){
     const pad=data.pads[m.pad]
@@ -108,7 +113,7 @@ export function createMoon(leave){
     const list=found(),i=list.indexOf(m),step=by=>{const n=list[i+by];return n&&button('moonStep',()=>show(n,false),by<0?icon(ArrowLeft):'',of(n.n),by>0?make('span','',icon(ArrowUpRight)):'')}
     fill(
       button('moonAll',()=>back(),icon(ArrowLeft),t('All flights','Alle Flüge')),
-      make('p','moonKicker '+m.g,of(groups.find(g=>g[0]===m.g)[1])),make('h2','',of(m.n)),make('p','moonLead',of(m.t)),
+      make('p','moonKicker '+m.g,of(groups.find(g=>g[0]===m.g)[1])),make('h2','',of(m.n)),make('p','',sureMark('model','estimated',['Craft, rockets and launch pads are simplified models. The fine ground up close is made up.','Raumschiffe, Raketen und Startrampen sind vereinfachte Modelle. Der feine Boden aus der Nähe ist erfunden.'])),make('p','moonLead',of(m.t)),
       make('div','moonActions',button('main',()=>fly(m),icon(Rocket),t('Watch the flight','Flug ansehen')),m.at&&button('',()=>go('site',m),icon(Moon),t('Landing site','Landeplatz')),m.at&&button('',()=>near('site',m),icon(Box),m.g==='crash'||m.id==='luna2'||m.id==='ranger7'?t('The wreck close up','Das Wrack ganz nah'):t('The craft close up','Das Raumschiff ganz nah'))),
       m.pic&&make('figure','',Object.assign(new Image(),{src:`./moon/photos/${m.id}.webp`,alt:t(`Photograph of ${m.n[0]}`,`Foto zu ${m.n[1]}`)}),make('figcaption','','NASA')),
       make('p','',of(m.p)),
@@ -154,6 +159,8 @@ export function createMoon(leave){
   }
   async function fly(m,at=0,going=true){
     if(!scene)return
+    // Within the press, or the browser stays silent.
+    if(going)gunSound.ready()
     if(mode!=='flight')leaving()
     mode='flight';phase=null
     mark()
@@ -164,16 +171,19 @@ export function createMoon(leave){
   }
   function controls(m){
     const range=Object.assign(make('input'),{type:'range',min:0,max:1000,value:0}),play=button('moonPlay',()=>scene.pause()),name=make('strong'),when=make('small'),pace=button('moonPace',()=>{fast=fast===1?2:fast===2?.5:1;scene.pace(fast);pace.textContent=fast.toLocaleString(language)+'×'})
+    const held=holding(range),sound=button('moonAgain',()=>{if(gunSound.toggle())gunSound.ready(true);loudness()}),loudness=()=>{sound.replaceChildren(icon(gunSound.on?Volume2:VolumeX));sound.title=t('Sound of the launch','Ton des Starts');sound.setAttribute('aria-label',sound.title);sound.setAttribute('aria-pressed',gunSound.on)}
+    loudness()
     let fast=1
     pace.textContent='1×'
     pace.title=t('Speed','Tempo')
     range.setAttribute('aria-label',t('Moment of the flight','Zeitpunkt des Flugs'))
     range.oninput=()=>{scene.pause(true);scene.seek(range.value/1000*scene.playing.flight.total)}
-    player.replaceChildren(play,make('div','moonPhase',name,when),range,make('div','moonMarks'),pace,button('moonAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw)),button('moonEnd',()=>go(m.orbit||!m.at?m.orbit?'earth':'moon':'site',m),t('End','Beenden')))
+    player.replaceChildren(play,make('div','moonPhase',name,when),range,make('div','moonMarks'),pace,button('moonAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw)),sound,button('moonEnd',()=>go(m.orbit||!m.at?m.orbit?'earth':'moon':'site',m),t('End','Beenden')))
     player.querySelector('.moonAgain').title=t('From the beginning','Von vorn')
     player.update=p=>{
+      hearLaunch(p,()=>el.open&&mode==='flight')
       if(!play.matches(`[data-going="${p.going}"]`)){play.dataset.going=p.going;play.replaceChildren(icon(p.going?Pause:Play));play.title=p.going?t('Pause','Anhalten'):t('Play','Abspielen');play.setAttribute('aria-label',play.title)}
-      if(document.activeElement!==range||p.going)range.value=p.t/p.flight.total*1000
+      if(!held())range.value=p.t/p.flight.total*1000
       range.style.setProperty('--pct',p.t/p.flight.total*100+'%')
       if(phase===p.now.phase)return
       phase=p.now.phase
@@ -289,5 +299,6 @@ export function createMoon(leave){
     return go(['moon','earth','journey'].includes(view)?view:'moon',null,false)
   }
   el.scene=()=>scene
+  closeButton({name:'moon',view:el,watch:[page],area:()=>innerWidth>900?page:q('.moonStage'),open:()=>(current||mode==='flight')&&'flight',close:back})
   return el
 }

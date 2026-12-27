@@ -1,0 +1,72 @@
+# Exact types and guns of the ships in sailing-ships.txt. Format as in data/ship-guns.txt.
+@sovereign https://shippingwondersoftheworld.com/sovereign-seas.html Shipping Wonders of the World, Sovereign of the Seas
+@couronne https://shipstamps.co.uk/forum/viewtopic.php?p=15396 Ship Stamps, La Couronne
+@aemilia https://mass.cultureelerfgoed.nl/aemilia-2 Cultural Heritage Agency of the Netherlands, Aemilia
+@ingermanland https://shipstamps.co.uk/forum/viewtopic.php?p=8398 Ship Stamps, Ingermanland
+@richard https://www.history.navy.mil/research/histories/ship-histories/danfs/b/bonhomme-richard-frigate-i.html Naval History and Heritage Command, Bonhomme Richard
+@hermione https://www.universalis.fr/encyclopedie/hermione-fregate/2-l-hermione-du-siecle-des-lumieres/ Encyclopædia Universalis, L’Hermione
+@surprise https://www.ctbasses.com/misc/BruceTrinque/surprise.html Bruce Trinque, HMS Surprise, after Rif Winfield
+@penn1837 https://hazegray.org/danfs/line/pennsy.htm Dictionary of American Naval Fighting Ships, Pennsylvania
+@valmy https://acbx41.over-blog.com/2016/08/valmy-vaisseau-de-120-canons.html Blog acbx41, Valmy, vaisseau de 120 canons
+
+sovereign-of-the-seas | First-rate, 102 guns | Schiff ersten Ranges, 102 Kanonen
+la-couronne | Great ship with two decks, 68 guns | Großes Schiff mit zwei Decks, 68 Kanonen | 1636 | couronne | 32x18pdr lower; 24x9pdr upper; 16x6pdr ends
+aemilia | Dutch flagship, 58 guns | Niederländisches Flaggschiff, 58 Kanonen | 1639 | aemilia | 12x24pdr lower; 8x18pdr lower; 20x12pdr upper; 10x6pdr ends; 4x4pdr ends
+wapen-von-hamburg | Convoy ship | Konvoischiff
+ingermanland | Ship of the line, 64 guns | Linienschiff, 64 Kanonen | 1715 | ingermanland | 24x30pdr lower; 24x12pdr upper; 16x4pdr ends
+bonhomme-richard | Converted East Indiaman, 40 guns | Umgebauter Ostindienfahrer, 40 Kanonen | 1779 | richard | 6x18pdr lower; 28x12pdr main; 6x9pdr ends
+lhermione | Frigate, 34 guns | Fregatte, 34 Kanonen | 1779 | hermione | 26x12livre main; 8x6livre ends
+surprise | Sixth-rate frigate, 28 guns | Fregatte sechsten Ranges, 28 Kanonen | 1796 | surprise | 24x9pdr main; 10x4pdr ends; 6x12pdr ends
+la-meduse | Frigate, 40 guns | Fregatte, 40 Kanonen
+trincomalee | Fifth-rate frigate, 38 guns | Fregatte fünften Ranges, 38 Kanonen
+pennsylvania-of-1837 | Four-decked ship of the line | Vierdecker-Linienschiff | 1846 | penn1837 | 16x8in; 104x32pdr
+petervondanzig | Carrack of the Hanse | Karacke der Hanse
+maryrose | Carrack, a warship | Karacke, ein Kriegsschiff
+greatmichael | Carrack, a great warship | Karacke, ein großes Kriegsschiff
+mars1564 | Great warship with galleon hull | Großes Kriegsschiff mit Galeonenrumpf
+madrededeus | Portuguese East India carrack | Portugiesische Ostindien-Karacke
+fluyt | Fluyt, a cargo ship | Fleute, ein Frachtschiff
+susanconstant | English merchant ship | Englisches Handelsschiff
+manilagalleon | Galleon of the Pacific trade | Galeone des Pazifikhandels
+adventuregalley | Privateer with sails and oars | Kaperschiff mit Segeln und Riemen
+whydah | Slave ship, then pirate ship | Sklavenschiff, dann Piratenschiff
+queenannesrevenge | Slave ship, then pirate ship | Sklavenschiff, dann Piratenschiff
+amsterdam1748 | Dutch East Indiaman | Niederländischer Ostindienfahrer
+fredensborg | Slave ship | Sklavenschiff
+boussole | Expedition ship | Expeditionsschiff
+terror1813 | Bomb vessel, then polar ship | Mörserschiff, dann Polarschiff
+amistad | Coastal schooner | Küstenschoner
+charleswmorgan | Whaling ship | Walfangschiff
+greatrepublic | Four-masted clipper | Viermastklipper
+maryceleste | Brigantine, a merchant ship | Brigantine, ein Handelsschiff
+ariel1865 | Tea clipper | Teeklipper
+thermopylae | Tea clipper | Teeklipper
+dunedin1874 | Refrigerated sailing ship | Segelschiff mit Kühlraum
+terranova | Whaler, then polar ship | Walfänger, dann Polarschiff
+rickmerrickmers | Three-masted bark, a cargo ship | Dreimastbark, ein Frachtschiff
+thomaswlawson | Seven-masted schooner | Siebenmastschoner
+herzogincecilie | Four-masted bark | Viermastbark
+pamir | Four-masted bark | Viermastbark
+passat | Four-masted bark | Viermastbark
+france2 | Five-masted bark | Fünfmastbark
+statsraadlehmkuhl | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
+padua | Four-masted bark | Viermastbark
+elcano | Training ship, a four-masted schooner | Schulschiff, ein Viermastschoner
+vespucci | Training ship, a full-rigged ship | Schulschiff, ein Vollschiff
+danmark1933 | Training ship, a full-rigged ship | Schulschiff, ein Vollschiff
+eagle1936 | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
+sagres | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
+gorchfock1958 | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
+friedrich-wilhelm-zu-pferde | Two-decked ship, 50 guns | Zweidecker, 50 Kanonen
+la-reale | Royal galley | Königliche Galeere
+valmy | Three-decked ship of the line, 116 guns | Dreidecker-Linienschiff, 116 Kanonen | 1849 | valmy | 24x30livre lower; 8x22cm lower; 26x30livre middle; 8x22cm middle; 34x16cm upper; 16x30livre ends
+pinta | Caravel | Karavelle
+botafogo | Great galleon | Große Galeone
+jesuslubeck | Carrack, a great ship | Karacke, ein großes Schiff
+heemskerck | War yacht of the East India Company | Kriegsjacht der Ostindien-Kompanie
+astrolabe1811 | Corvette, 14 guns | Korvette, 14 Kanonen
+lightning1854 | Clipper | Klipper
+taeping | Tea clipper | Teeklipper
+potosi1895 | Five-masted bark | Fünfmastbark
+pommern1903 | Four-masted bark | Viermastbark
+niobe1913 | Training ship | Segelschulschiff

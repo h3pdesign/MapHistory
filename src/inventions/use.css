@@ -1,0 +1,41 @@
+/* A model that can be used: the stage above, its controls on a dark strip below. */
+.onStand.inUse{display:flex;flex-direction:column}
+#atlas .inUse .labScreen{position:relative;flex:1;min-height:0;height:auto;overflow:hidden;background:none}
+.inUse .labScreen::before{display:none}
+#atlas .inUse .labPanel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 26px;max-height:46%;overflow:auto;overscroll-behavior:contain;padding:14px 20px 16px;color:#e9f0ee;background:#0c1a1ce6;color-scheme:dark}
+.inUse .labControls{grid-row:1/3;display:flex;flex-wrap:wrap;align-content:start;align-items:end;gap:10px 12px}
+.inUse .labControls>:is(.labKey){order:1}
+.inUse .labSlider{flex:1 1 200px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px}
+.inUse .labSlider label{margin:0;color:inherit}
+.inUse .labSlider output{padding:0;background:none;color:inherit;font-size:13px;font-weight:640;font-variant-numeric:tabular-nums}
+#atlas .inUse .labSlider input{--fill:#e3b95a;grid-column:1/-1;margin:9px 0 8px;padding:0;border:0;touch-action:pan-y}
+.inUse .labChoice{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 100%}
+#atlas .inUse :is(.labChoice button,.labKey){height:36px;padding:0 13px;border:1px solid #ffffff3d;border-radius:8px;font-size:13px;color:inherit;background:#ffffff12;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#atlas .inUse :is(.labChoice button:not([aria-pressed=true]),.labKey:not(.main)):hover{background:#ffffff26}
+#atlas .inUse :is(.labChoice [aria-pressed=true],.labKey.main){border-color:#e3b95a;background:#e3b95a;color:#1d1605}
+.inUse .labReadings{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0}
+.inUse .labReadings dt{font-size:12px;color:#a9bbbb}
+.inUse .labReadings dd{margin:0;font-size:17px;font-weight:620;font-variant-numeric:tabular-nums}
+.inUse .labTold{margin:0;font-size:13.5px;line-height:1.5;min-height:0}
+.useField{flex:1 1 220px;display:grid;gap:4px;margin:0;font-size:13px;color:inherit}
+#atlas .useField input{width:100%;height:38px;box-sizing:border-box;padding:0 11px;border:1px solid #ffffff3d;border-radius:8px;font-size:16px;color:#fff;background:#ffffff14}
+.useBits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;flex:1 1 100%}
+#atlas .useBits button{min-width:0;height:30px;padding:0;border:1px solid #ffffff3d;border-radius:6px;font-size:11.5px;color:#c8d4d2;background:linear-gradient(#0000 50%,#ffffff2e 50%);touch-action:manipulation}
+#atlas .useBits [aria-pressed=true]{color:#1d1605;background:linear-gradient(#e3b95a 50%,#8a6a28 50%)}
+#atlas .useScreen{display:block;flex:1 1 100%;width:100%;height:auto;border-radius:8px;background:#04100a}
+.useInset{position:absolute;z-index:1;top:14px;right:14px;width:min(172px,32%);margin:0;pointer-events:none}
+:is(#atlas,#science) .useInset canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid #d8b765;border-radius:8px;box-sizing:border-box;background:#0a0f11;box-shadow:0 4px 16px #0007}
+:is(#atlas,#science) .useInset.round canvas{border-radius:50%}
+.useInset figcaption{margin-top:5px;font-size:11.5px;text-align:center;color:#fff;text-shadow:0 1px 3px #000}
+#atlas .useDraw{display:block;width:132px;height:132px;border-radius:6px;background:#e8dfc6;touch-action:none;cursor:crosshair}
+@media(max-width:900px){
+  #atlas .useBits button{height:42px}
+  #atlas .useDraw{width:180px;height:180px}
+  .onShow:has(.inUse){height:auto;padding:0;overflow:visible}
+  .onStand.inUse{position:relative;inset:auto;width:100%}
+  #atlas .inUse .labScreen{flex:none;height:min(44dvh,400px)}
+  #atlas .inUse .labPanel{grid-template-columns:minmax(0,1fr);max-height:none;padding:14px 16px}
+  .inUse .labControls{grid-row:auto}
+  .inUse .labTold{min-height:4.5em}
+  #atlas .inUse :is(.labChoice button,.labKey){height:42px}
+}

@@ -33,3 +33,9 @@ test('data of drawn maps stays small enough to load on demand',async()=>{
     }
   }
 })
+test('a link to an event opens the theme that tells most closely of it',async()=>{
+  const {closestTheme}=await import('./related.js'),themeFor=row=>closestTheme(maps.map(([,m])=>m),row)
+  assert.equal(themeFor([1941,0,'U2n']),'2') // the Bismarck: not all naval battles
+  assert.equal(themeFor([1916,0,'U1gf']),'1')
+  assert.equal(themeFor([1941,0,'U']),'A')
+})

@@ -1,222 +1,139 @@
-import {createElement,ArrowRight,ArrowLeft,Globe,Map as MapIcon,Pause,Play} from 'lucide'
-import {language,onLanguage,languageButton} from './i18n.js'
+import {createElement,ArrowLeft} from 'lucide'
+import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
-import {sectionOf} from './links.js'
+import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
+import {openLink,sectionOf} from './links.js'
 import {areas} from './maps.js'
-import {readingTime} from './readingTime.js'
-import {warMap} from './warMap.js'
-import {sources,themes,toll} from './worldWarsData.js'
-import {fetch} from './files.js'
+import {exhibit,hall,hallPlan,museumNav} from './museum.js'
+import {button,make,of,plain,t} from './biology/parts.js'
+import {halls,pieces} from './worldWars/halls.js'
+import {link,warCourses,wars} from './worldWars/course.js'
+import {piecePage,shown} from './worldWars/page.js'
+import {tollBox} from './worldWars/toll.js'
+import {themes} from './worldWarsData.js'
 import './worldWars.css'
 
-// The overview of both World Wars. It opens before the single themes: the course of each war on a small map with its
-// chapters, the dead of both wars, and a card for every theme.
-const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
-const make=(tag,name='',...parts)=>{
-  const el=document.createElement(tag)
-  if(name)el.className=name
-  el.append(...parts.flat().filter(x=>x||x===0))
-  return el
-}
-const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:action})
-const link=(name,href,...parts)=>Object.assign(make('a',name,...parts),{href})
-const wars=[
-  {id:'ww1',area:'1',years:'1914–1918',name:['First World War','Erster Weltkrieg'],start:8},
-  {id:'ww2',area:'2',years:'1937–1945',name:['Second World War','Zweiter Weltkrieg'],start:8}
-]
+// The museum of the World Wars: photographs in halls from the causes to the memorials, the map of each war, the numbers of the dead, and a card for every
+// theme of the wars in the hall where it belongs. docs/world-wars-museum.md tells how.
+const cards=new Map(themes.flatMap(row=>row.cards).map(card=>[card[0],card]))
+const ways=[['bombing',['The bombing war','Der Bombenkrieg']],['holocaust',['The Holocaust','Der Holocaust']],['armenians',['The genocide of the Armenians','Der Völkermord an den Armeniern']],['resistance',['Resistance and rescue','Widerstand und Rettung']],['dead',['The dead','Die Toten']]]
 /** Whether the app has what a card leads to. */
 const known=href=>{
   const area=new URLSearchParams(href.split('?')[1]).get('area')
   return Boolean(sectionOf(href))&&(!area||areas.some(a=>a.id===area))
 }
-/** The last day on the map that belongs to a chapter, and the chapter of a day. */
-export const stageFor=([,to],stages)=>Math.max(0,stages.findLastIndex(({date})=>+date.slice(0,4)<=to))
-export const chapterFor=(date,chapters)=>Math.max(0,chapters.findLastIndex(({years})=>years[0]<=+date.slice(0,4)))
 
 export function createWorldWars(leave){
-  const el=make('dialog')
-  el.id='worldwars'
-  const back=button('icon',()=>leave(),createElement(ArrowLeft)),title=make('h1'),header=make('header','',back,title,make('div','spacer')),page=make('div','warsPage')
+  const el=make('dialog');el.id='worldwars'
+  const back=button('icon',()=>state.piece?home():leave(),createElement(ArrowLeft)),heading=make('h1'),header=make('header','',back,heading,make('div','spacer'))
   back.dataset.back=''
-  page.tabIndex=-1
-  el.append(header,page)
+  const find=Object.assign(make('input'),{type:'search'}),count=make('span'),wall=make('div','wwWall')
+  count.setAttribute('role','status')
+  const plan=hallPlan(wall,()=>t('Halls','Säle')),tools=make('div','wwTools',find,count)
+  let nav=museumNav('worldwars')
+  el.append(header,nav,tools,plan.el,wall)
   document.body.append(el)
-  musicButton(header)
-  languageButton(header)
-  // What each war shows, which stays when the language changes.
-  const shown=wars.map(({start})=>({at:start,chapter:3,frame:'europe',map:null,loading:null,play:null}))
-  let texts,drawings=[]
-  const day=date=>new Intl.DateTimeFormat(language==='de'?'de':'en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00Z'))
+  musicButton(header);languageButton(header)
 
-  function halt(){
-    for(const s of shown){clearTimeout(s.play);s.play=null}
-    drawings.forEach(d=>d.label?.())
+  // state: piece (its page is open), words (of the search)
+  let state={piece:'',words:''},rooms=[],door,unwatch
+  const courses=warCourses(el)
+  function visit(piece){leaving();enter({...state,piece})}
+  function home(){
+    const room=pieces.get(state.piece).hall.id
+    leaving();enter({...state,piece:''})
+    toHall(room)
   }
-  function course(war,i){
-    const state=shown[i],{chapters,text}=texts[i],box=make('section','war war'+(i+1)),canvas=make('canvas'),caption=make('div','warDay'),key=make('div','warKey'),slider=make('input'),list=make('ol','warChapters')
-    const play=button('warPlay',()=>{
-      if(state.play)return halt()
-      halt()
-      if(state.at===state.map.stages.length-1)show(0)
-      next()
+  const toHall=id=>rooms.find(r=>r.id===id)?.el.scrollIntoView()
+  function enter(next){
+    state={piece:'',words:'',...next}
+    draw()
+    wall.scrollTop=0
+    el.dispatchEvent(new CustomEvent('piecechange',{detail:state.piece&&'piece='+state.piece}))
+  }
+  function theme([href,image,belongs,years,title,text]){
+    const cover=image?Object.assign(make('img'),{src:'./'+image,alt:'',loading:'lazy'}):make('b','',years)
+    const marks=make('span','warMarks',belongs.map(war=>{const mark=make('i','war'+war);mark.title=of(wars[war-1].name);return mark}))
+    return make('li','',link('',encodeURI(href),make('span','warCover',cover),make('small','',marks,years),make('strong','',of(title)),make('span','',of(text))))
+  }
+  function room(own){
+    const tiles=[],hung=id=>{
+      const {thing,name,lines,go}=shown(id),tile=exhibit({thing,label:[of(name),...lines],open:()=>go?openLink(go):visit(id)})
+      tiles.push({tile,words:plain([...name,...lines].join(' '))})
+      return tile
+    }
+    const text=own.course===undefined?own.text:courses.text(own.course),dates=Array.isArray(own.dates)?of(own.dates):own.dates
+    const box=hall({number:own.number,title:of(own.title),dates,text:of(text),wall:own.wall,hanging:own.hang.map(hung),standing:own.stand.map(hung)})
+    box.classList.toggle('wwQuiet',own.id==='holocaust')
+    if(own.course!==undefined)box.append(courses.box(own.course))
+    if(own.toll)box.append(tollBox())
+    const doors=own.doors.map(d=>typeof d==='string'?cards.get(d):d).filter(([href])=>known(href)).map(card=>{
+      const tile=theme(card)
+      tiles.push({tile,words:plain([...card[4],...card[5]].join(' '))})
+      return tile
     })
-    const label=()=>{
-      play.replaceChildren(createElement(state.play?Pause:Play))
-      play.title=state.play?t('Pause','Pause'):t('Play the war','Kriegsverlauf abspielen')
-      play.setAttribute('aria-label',play.title)
+    if(doors.length){
+      const list=make('ul','warDoors',doors)
+      list.setAttribute('aria-label',t('Themes','Themen'))
+      const floor=box.querySelector('.hallFloor')
+      floor?floor.before(list):box.append(list)
     }
-    // Each day stays until its name, or the text of a new chapter, can be read.
-    function next(){
-      const {stages}=state.map,text=of(stages[state.at].name),fresh=!state.at||chapterFor(stages[state.at-1].date,chapters)!==state.chapter
-      state.play=setTimeout(()=>{
-        if(!el.open||!box.isConnected||state.at===stages.length-1)return halt()
-        show(state.at+1)
-        next()
-      },readingTime(text+(fresh?of(chapters[state.chapter].text):'')))
-      label()
+    return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,words:plain([...own.title].join(' ')),el:box}
+  }
+  function draw(){
+    unwatch?.();unwatch=null;courses.clear()
+    heading.textContent=t('Museum of the World Wars','Museum der Weltkriege')
+    el.setAttribute('aria-label',heading.textContent)
+    back.setAttribute('aria-label',t('Back','Zurück'))
+    find.placeholder=t('Search pictures and themes','Bilder und Themen suchen');find.setAttribute('aria-label',find.placeholder);find.value=state.words
+    tools.hidden=plan.el.hidden=!!state.piece
+    if(state.piece)return wall.replaceChildren(piecePage(state.piece,{visit,home}))
+    rooms=halls.map(room)
+    const war=(id,picture,years,name)=>button('',()=>toHall(id),Object.assign(new Image(1400,1100),{src:`./worldwars/museum/large/${picture}.avif`,alt:''}),make('span','',make('small','',years),of(name)))
+    door=make('section','wwDoor',make('div','wwSay',make('h2','',t('The World Wars','Die Weltkriege')),
+      make('p','',t('Two wars within one lifetime cost more than seventy million people their lives. This museum tells how they came about, how they were fought and what was done to people: in photographs, on maps and in the themes of this site, from the trenches to the bombing war, the camps and the memorials.','Zwei Kriege innerhalb eines Menschenlebens kosteten mehr als siebzig Millionen Menschen das Leben. Dieses Museum erzählt, wie es dazu kam, wie sie geführt wurden und was Menschen angetan wurde: in Fotografien, auf Karten und in den Themen dieser Seite, vom Schützengraben bis zum Bombenkrieg, zu den Lagern und den Denkmälern.'))),
+      make('div','wwTwo',war('causes','chateauwood','1914–1918',wars[0].name),war('between','cologne','1937–1945',wars[1].name)),
+      make('div','wwWaysIn',ways.map(([id,name])=>button('',()=>toHall(id),of(name)))))
+    wall.replaceChildren(door,...rooms.map(r=>r.el))
+    unwatch=courses.near(wall)
+    plan.draw(rooms)
+    filter()
+  }
+  function filter(){
+    const words=plain(find.value.trim()).split(/\s+/).filter(Boolean)
+    let n=0
+    wall.querySelector('.wwNone')?.remove()
+    for(const room of rooms){
+      // A word in the name of a hall shows all that is in it.
+      const whole=words.every(w=>room.words.includes(w))
+      let some=0
+      for(const {tile,words:text} of room.tiles){tile.hidden=!whole&&!words.every(w=>text.includes(w));some+=!tile.hidden}
+      for(const box of room.el.querySelectorAll('.war,.warToll'))box.hidden=!whole
+      room.el.hidden=!whole&&!some;n+=some
     }
-    function paint(){
-      if(!state.map)return
-      const stage=state.map.stages[state.at]
-      state.map.draw(canvas,state.at,state.frame,language==='de')
-      canvas.setAttribute('aria-label',`${t('Map','Karte')}: ${day(stage.date)}, ${of(stage.name)}`)
-    }
-    function open(chapter){
-      state.chapter=chapter
-      ;[...list.children].forEach((item,n)=>{
-        const on=n===chapter
-        item.classList.toggle('open',on)
-        item.firstChild.setAttribute('aria-expanded',String(on))
-        item.lastChild.hidden=!on
-      })
-    }
-    function show(at,chapter=chapterFor(state.map.stages[at].date,chapters)){
-      const {stages,sides,present}=state.map,stage=stages[at]
-      state.at=at
-      slider.value=at
-      slider.style.setProperty('--pct',at/(stages.length-1)*100+'%')
-      slider.setAttribute('aria-valuetext',day(stage.date)+', '+of(stage.name))
-      caption.replaceChildren(make('strong','',day(stage.date)),make('span','',of(stage.name)))
-      key.replaceChildren(...present(at).map(side=>{
-        const [colour,...name]=sides[side],s=make('span','',of(name))
-        s.style.setProperty('--tone',colour)
-        return s
-      }))
-      open(chapter)
-      paint()
-    }
-    list.append(...chapters.map(({years:[from,to],name,text,events},n)=>{
-      const body=make('div','',make('p','',of(text)),make('ul','',events.map(([id,...names])=>make('li','',link('','#history?event='+encodeURIComponent(id),of(names),createElement(ArrowRight))))))
-      return make('li','',button('',()=>{
-        halt()
-        if(state.map)show(stageFor([from,to],state.map.stages),n)
-        else open(n)
-      },make('small','',from===to?String(from):from+'–'+to),make('strong','',of(name))),body)
-    }))
-    slider.type='range';slider.min=0;slider.step=1
-    slider.setAttribute('aria-label',t('Day on the map','Tag auf der Karte'))
-    slider.oninput=()=>{halt();show(+slider.value)}
-    canvas.setAttribute('role','img')
-    const frames=make('div','warFrames',[['europe',MapIcon,'Europe','Europa'],['world',Globe,'World','Welt']].map(([id,icon,...name])=>{
-      const b=button('',()=>{
-        state.frame=id
-        for(const other of frames.children)other.setAttribute('aria-pressed',String(other===b))
-        paint()
-      },createElement(icon),t(...name))
-      b.setAttribute('aria-pressed',String(id===state.frame))
-      return b
-    }))
-    frames.setAttribute('role','group')
-    frames.setAttribute('aria-label',t('Part of the world','Ausschnitt'))
-    const controls=make('div','warControls',play,slider),picture=make('div','warPicture',canvas,frames)
-    const start=()=>{
-      play.disabled=slider.disabled=false
-      slider.max=state.map.stages.length-1
-      show(state.at,state.chapter)
-      label()
-    }
-    label();open(state.chapter)
-    play.disabled=slider.disabled=true
-    box.id='war'+(i+1)
-    box.append(make('div','warHead',make('div','',make('small','warYears',war.years),make('h2','',of(war.name)),make('p','',of(text))),link('warOpen','#history?area='+war.area,t('Open the large map','Große Karte öffnen'),createElement(ArrowRight))),
-      make('div','warCourse',make('div','warStage',picture,controls,caption,key),list))
-    drawings.push({paint,label,async load(){
-      if(!state.map){
-        caption.textContent=t('Loading the map…','Karte wird geladen …')
-        state.loading??=warMap(war.id)
-        try{state.map=await state.loading}
-        catch(error){state.loading=null;console.error(error);caption.textContent=t('The map cannot be loaded.','Die Karte lässt sich nicht laden.');return}
-      }
-      if(box.isConnected)start()
-    }})
-    return box
+    door.hidden=words.length>0
+    if(rooms.every(r=>r.el.hidden))wall.prepend(make('p','wwNone',t('Nothing found. Try another word.','Nichts gefunden. Versuchen Sie ein anderes Wort.')))
+    plan.draw()
+    count.textContent=words.length?t(`${n} found`,`${n} gefunden`):''
   }
-  // One point for each million dead.
-  function dead(){
-    const box=make('section','warToll')
-    box.id='warToll'
-    box.append(make('h2','',t('The dead','Die Toten')),make('p','',t('Each point stands for about a million people. In the First World War most of the dead were soldiers, in the Second most were civilians.','Jeder Punkt steht für etwa eine Million Menschen. Im Ersten Weltkrieg starben vor allem Soldaten, im Zweiten vor allem Zivilisten.')),
-      make('div','tollWars',toll.map(({soldiers,civilians},i)=>{
-        const group=(count,name,...words)=>{
-          const dots=make('div','tollDots '+name,Array.from({length:count},()=>make('i')))
-          dots.setAttribute('aria-hidden','true')
-          return make('div','',dots,make('p','',make('strong','',t(`${count} million`,`${count} Millionen`)),' '+t(...words)))
-        }
-        return make('div','war'+(i+1),make('h3','',of(wars[i].name)),group(soldiers,'soldiers','soldiers','Soldaten'),group(civilians,'civilians','civilians','Zivilisten'))
-      })),
-      make('p','tollNote',t('Among the dead of the Second World War are six million Jews murdered in the Holocaust. The Soviet Union lost about 24 million people, China about 20 million. All figures are estimates, and other counts differ by millions.','Unter den Toten des Zweiten Weltkriegs sind sechs Millionen Juden, die im Holocaust ermordet wurden. Die Sowjetunion verlor etwa 24 Millionen Menschen, China etwa 20 Millionen. Alle Zahlen sind Schätzungen, andere Zählungen weichen um Millionen ab.')),
-      make('p','tollSources',sources.map(([name,href])=>Object.assign(link('',href,of(name)),{target:'_blank',rel:'noopener'}))))
-    return box
-  }
-  function all(){
-    const box=make('section','warThemes')
-    box.id='warThemes'
-    box.append(make('h2','',t('All themes','Alle Themen')),...themes.map(({id,name,cards})=>make('div','warRow '+id,make('h3','',of(name)),make('ul','',cards.filter(([href])=>known(href)).map(([href,image,belongs,years,title,text])=>{
-      const cover=image?Object.assign(make('img'),{src:'./'+image,alt:'',loading:'lazy'}):make('b','',years)
-      const marks=make('span','warMarks',belongs.map(war=>{const mark=make('i','war'+war);mark.title=of(wars[war-1].name);return mark}))
-      return make('li','',link('',encodeURI(href),make('span','warCover',cover),make('small','',marks,years),make('strong','',of(title)),make('span','',of(text))))
-    })))))
-    return box
-  }
-  const jump=id=>{
-    const target=page.querySelector('#'+id)
-    if(target)page.scrollTo({top:target.offsetTop-page.querySelector('.warsNav').offsetHeight,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
-  }
-  function render(){
-    halt()
-    drawings=[]
-    title.textContent=t('The World Wars','Die Weltkriege')
-    el.setAttribute('aria-label',title.textContent)
-    back.title=t('Back','Zurück')
-    back.setAttribute('aria-label',back.title)
-    const nav=make('nav','warsNav',make('div','',[['war1',...wars[0].name],['war2',...wars[1].name],['warToll','The dead','Die Toten'],['warThemes','All themes','Alle Themen']].map(([id,...name])=>button('',()=>jump(id),t(...name)))))
-    nav.setAttribute('aria-label',t('On this page','Auf dieser Seite'))
-    page.replaceChildren(make('div','warsHero',make('div','',make('small','','1914–1945'),make('h2','',t('The World Wars','Die Weltkriege')),
-      make('p','',t('Two wars in one lifetime, on one page. Follow each on the map, then choose a theme: the fronts, the fleets, the bombing raids, single battles.','Zwei Kriege innerhalb eines Menschenlebens, auf einer Seite. Verfolgen Sie beide auf der Karte und wählen Sie dann ein Thema: Fronten, Flotten, Bombenkrieg, einzelne Schlachten.')))),nav,
-      ...wars.map(course),dead(),all())
-    drawings.forEach(d=>d.load())
-  }
-  const watch=new ResizeObserver(()=>drawings.forEach(d=>d.paint()))
-  watch.observe(page)
-  el.addEventListener('close',halt)
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
-  onLanguage(()=>{if(texts)render()})
-  // Links lead away from a place that the back button shows again.
-  el.place=()=>{
-    const was=shown.map(({at,chapter,frame})=>({at,chapter,frame}))
-    return ()=>{shown.forEach((s,i)=>Object.assign(s,was[i]));render()}
-  }
+  find.oninput=()=>{state.words=find.value;filter();wall.scrollTop=0}
+  onLanguage(()=>{
+    if(!el.open)return
+    const next=museumNav('worldwars');nav.replaceWith(next);nav=next
+    draw()
+  })
+  // A closed museum draws nothing.
+  el.addEventListener('close',()=>{unwatch?.();unwatch=null;courses.clear();wall.replaceChildren()})
+  el.place=()=>{const was={...state},maps=courses.place();return ()=>{maps();enter(was)}}
+  /** Opens #worldwars, with ?piece=ID, ?hall=ID, or as before the museum ?war=1, ?war=2, ?part=dead and ?part=themes. */
   el.start=async address=>{
-    if(!texts){
-      const response=await fetch('./worldwars/overview.json',{cache:'no-cache'})
-      if(!response.ok)throw Error(t('Could not load the overview','Übersicht nicht verfügbar'))
-      texts=await response.json()
-      render()
-    }
+    await courses.read()
+    const query=new URLSearchParams(address.split('?')[1]),piece=query.get('piece')
     if(!el.open)el.showModal()
-    drawings.forEach(d=>d.paint())
-    const query=new URLSearchParams(address.split('?')[1]),part={1:'war1',2:'war2'}[query.get('war')]||{dead:'warToll',themes:'warThemes'}[query.get('part')]
-    page.scrollTo({top:part?page.querySelector('#'+part).offsetTop-page.querySelector('.warsNav').offsetHeight:0,behavior:'instant'})
+    enter({piece:pieces.has(piece)?piece:''})
+    toHall(query.get('hall')||{1:'war1',2:'war2'}[query.get('war')]||{dead:'dead'}[query.get('part')])
   }
+  closeButton({name:'worldwars',view:el,watch:[wall],open:()=>state.piece&&'piece',close:home})
   return el
 }

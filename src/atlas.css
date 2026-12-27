@@ -29,9 +29,14 @@
 #cityRelief{border-bottom:1px solid var(--line);font-weight:650}
 #cityRelief button{display:block;border-radius:0;padding:0}
 #cityRelief [aria-pressed=true]{background:var(--fill);color:#fff}
-.mapFoot{position:absolute;bottom:12px;left:12px;font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px}
+.mapBase{position:absolute;bottom:12px;left:12px;right:90px;display:flex;flex-direction:column;align-items:start;gap:6px;pointer-events:none}
+.mapBase>*{pointer-events:auto}
+#castleNear:not([hidden]){display:grid;width:150px;overflow:hidden;border-radius:10px;background:var(--surface);color:var(--text);box-shadow:var(--floating);font:12px/1.3 'Inter Variable',sans-serif;text-decoration:none}
+#castleNear img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:5px}
+#castleNear :is(span,strong){padding:0 9px}
+#castleNear strong{padding-bottom:7px;color:var(--accent);font-weight:650}
+.mapFoot{font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px}
 .mapFoot summary{cursor:pointer;font-weight:600}
-.mapFoot[open]{max-width:calc(100% - 100px)}
 .mapFoot p{margin:2px 0 3px}
 .atlasPanel{grid-column:1;grid-row:2;overflow:auto;padding:21px 20px;font-size:13px;border-right:1px solid var(--line);scrollbar-width:thin}
 .atlasHeading{margin-bottom:8px}
@@ -83,7 +88,8 @@
   .projections span{display:none}
   .projections button{padding:0 10px}
   .atlasMap{grid-column:1}.atlasPanel{grid-row:3;grid-column:1;padding:14px 15px;border-right:0;border-top:1px solid var(--line)}
-  .mapFoot{font-size:9px;bottom:6px;left:8px}
+  #castleNear:not([hidden]){width:92px;font-size:11px}#castleNear span{display:none}
+  .mapBase{bottom:6px;left:8px;gap:4px}.mapFoot{font-size:9px}
   #atlas .atlasZoom{bottom:24px;right:8px}
   .atlasZoom button{width:33px;height:34px}
   .voyageList>div{padding:4px 0}
@@ -182,14 +188,14 @@
 .archiveRow time{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
 .archiveRow small{display:block;color:var(--muted);margin-top:4px;line-height:1.45}
 .archiveRow p{margin:5px 0 0;font-size:12.5px;font-weight:400;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.explorerFace{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;background:light-dark(#e9edeb,var(--sunken))}
+.explorerFace{display:block;width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--well)}
 /* The text arrives after the timeline and must not push the panel down. */
 .tripList{overflow-anchor:none}
 #atlas .explorer{padding:0;border:0}
 #comparison .explorer{margin-top:14px}
 .explorer:not([hidden]){display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px;align-items:start;margin:0 0 18px;font-size:13px;line-height:1.5}
 .explorer>:not(img):not(p),.explorer.broad>*,.explorer>p:first-child{grid-column:1/-1}
-.explorer img{display:block;width:100%;max-height:220px;object-fit:cover;object-position:50% 20%;border-radius:10px;background:light-dark(#e9edeb,var(--sunken))}
+.explorer img{display:block;width:100%;max-height:220px;object-fit:cover;object-position:50% 20%;border-radius:10px;background:var(--well)}
 #atlas .explorer p{margin:0;font-size:13px;line-height:1.5;color:var(--text)}
 .explorer ul{margin:0;padding:0 0 0 17px}
 .explorer li{margin:0 0 5px}
@@ -217,6 +223,9 @@
 .archiveTools span[role]{margin-right:auto}
 .archiveMap,#comparison button{color:var(--accent);background:var(--tint);padding:9px 12px}
 #comparison strong{display:block;margin:10px 0}
+#comparison>strong small{display:block;margin-top:3px;font-size:12.5px;font-weight:450;color:var(--muted)}
+#comparison:not(:has(.compareList))>strong{margin:16px 0 0;font:normal 21px/1.25 var(--serif)}
+#comparison:not(:has(.compareList))>button{margin:14px 0}
 .compareList{max-height:30vh;overflow:auto;overscroll-behavior:contain}
 #atlas .compareList label{display:flex;align-items:start;gap:9px;text-align:left;font-size:12px;line-height:1.45;border-bottom:1px solid var(--line);padding:7px 0;cursor:pointer}
 .compareList input{flex-shrink:0;margin-top:3px}
@@ -273,6 +282,13 @@
 #atlas .placeList{display:grid;gap:2px;margin:0 -10px}
 #atlas .placeList button{width:100%;justify-content:start;text-align:left;padding:6px 10px;line-height:1.35}
 #atlas .placeList [aria-current]{background:var(--tint);color:var(--accent)}
+#atlas .placeList .placeMore{height:1px}
+#atlas .placeList summary{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer;font-variant-numeric:tabular-nums}
+#atlas .placeBody .placeList summary small{margin-left:auto;padding:0;font-weight:450;color:var(--muted)}
+#atlas .placeList summary::-webkit-details-marker{display:none}
+#atlas .placeList summary:after{content:'';flex:none;width:6px;height:6px;margin:0 3px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+#atlas .placeList [open]>summary:after{transform:translateY(-2px) rotate(45deg)}
+#atlas .placeList details[open]>summary{position:sticky;top:0;z-index:1;background:var(--surface)}
 @media(max-width:650px){#atlas .placeBody{margin:0 -14px -14px;padding:0 14px 14px}#atlas :is(.eventCard,#entry){padding:14px;max-width:calc(100% - 16px)}#atlas .placeBody :is(h2,h3){font-size:21px}}
 #routeKey{position:absolute;bottom:42px;left:12px;padding:7px 11px;background:#0d2b35d9;color:#fff;white-space:pre;font-size:11px;font-weight:600;line-height:1.35;pointer-events:none;border-radius:8px}
 .townFacts{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:8px 0 10px;font-size:13px;line-height:1.4}
@@ -286,3 +302,5 @@
 .shipControls output{color:var(--muted)}
 .shipControls input[type=range]{flex:1 0 100%}
 #atlas .shipControls select{flex:0 1 150px;width:auto;margin:6px 0 0}
+/* A museum or overview that stands alone, without the globe behind it. */
+#atlas.pageOnly>:not(dialog,.atlasBar),#atlas.pageOnly .projections{display:none}

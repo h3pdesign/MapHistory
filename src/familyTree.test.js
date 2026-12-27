@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
+import {box,couples,familyOf,rulersIn,tally,throneTree,yearOf} from './familyTree.js'
 
 const read=async file=>JSON.parse(await readFile(new URL('../public/'+file,import.meta.url),'utf8'))
 const {thrones,houses,people,places,events}=await read('genealogy/genealogy.json')
@@ -37,10 +37,30 @@ test('boxes of all trees stay apart',()=>{
     const tree=throneTree(throne)
     assert.equal(tree.boxes.length,throne.tree.length)
     clear(tree,throne.id)
+    // The website draws higher boxes here, which need higher rows.
+    const high=throneTree(throne,76)
+    assert.ok(high.boxes.every((a,i)=>high.boxes.slice(i+1).every(b=>Math.abs(a.x-b.x)>=box.width||Math.abs(a.y-b.y)>=76)),throne.id)
   }
   for(const id of new Set(thrones.flatMap(t=>t.rulers.map(([person])=>person)))){
     clear(familyOf(people,id),id)
     assert.equal(couples(people,id).flatMap(c=>c.children).length,(people[id].c||[]).length)
+  }
+})
+test('children in and outside marriage',()=>{
+  const of=name=>{const id=thrones.flatMap(t=>t.rulers).map(([id])=>id).find(id=>people[id].n===name);return {id,...tally(people,id)}}
+  const only=({married,outside})=>[married,outside]
+  assert.deepEqual(only(of('Louis XIV of France')),[6,12])
+  assert.deepEqual(only(of('Maria Theresa of Austria')),[16,0])
+  assert.deepEqual(only(of('William IV')),[2,10])
+  assert.deepEqual(only(of('Anne of Great Britain')),[5,0])
+  // Those ascribed to Henry VIII without proof are told apart.
+  const henry=of('Henry VIII of England')
+  assert.deepEqual([...only(henry),henry.doubt],[4,1,5])
+  // Every child of a ruler is counted once, and the couples add up to the whole.
+  for(const id of new Set(thrones.flatMap(t=>t.rulers.map(([person])=>person)))){
+    const sum=o=>Object.values(o).reduce((a,b)=>a+b,0),{c=[],y={}}=people[id]
+    assert.equal(sum(tally(people,id)),c.length+sum(y),people[id].n)
+    assert.equal(couples(people,id).reduce((n,g)=>n+sum(tally(people,id,[g])),0)+(couples(people,id).some(g=>!g.partner)?0:y['']||0),c.length+sum(y),people[id].n)
   }
 })
 test('the ruler of a year',()=>{
@@ -48,6 +68,8 @@ test('the ruler of a year',()=>{
   assert.deepEqual(at('france',1643),['Louis XIV'])
   assert.deepEqual(at('england',1690).length,2)
   assert.deepEqual(at('england',1655),[])
+  assert.deepEqual(at('denmark',1335),[])
+  assert.deepEqual(at('denmark',1220),['Valdemar II','Valdemar the Young'])
 })
 test('events of the family trees are still in the database',async()=>{
   const {pages}=await read('history/manifest.json'),known=new Set()
@@ -67,4 +89,23 @@ test('portraits have a person, both files and a free licence',async()=>{
   }
   assert.equal(files.size,0)
   for(const [name] of licences)assert.match(name,/^(Public domain|CC0|No restrictions|CC BY(-SA)? [\d.]+( \w\w)?)$/)
+})
+test('coats of arms belong to a house and have a file and a free licence',async()=>{
+  const {licences,houses:arms}=await read('genealogy/arms.json'),known=new Set(houses.map(([name])=>name))
+  const files=new Set(await readdir(new URL('../public/genealogy/arms/',import.meta.url)))
+  for(const [house,[name,file,,licence]] of Object.entries(arms))assert.ok(known.has(house)&&file&&licences[licence]&&files.delete(name+'.webp'),house)
+  assert.equal(files.size,0)
+  for(const [name] of licences)assert.match(name,/^(Public domain|CC0|No restrictions|CC BY(-SA)? [\d.]+( \w\w)?)$/)
+})
+
+test('links to the museum of rulers name a person there',async()=>{
+  const keys=new Set((await read('lineages/rome.json')).people.map(p=>p.key))
+  const asked=Object.values(people).filter(p=>p.r)
+  assert.ok(asked.length>20)
+  for(const p of asked)assert.ok(keys.has(p.r),p.n)
+})
+
+test('Danish rulers carry their Danish name',()=>{
+  for(const [id] of thrones.find(t=>t.id==='denmark').rulers)assert.equal(people[id].l?.[0],'da',people[id].n)
+  assert.equal(people.Q157799.l[1],'Valdemar Sejr')
 })

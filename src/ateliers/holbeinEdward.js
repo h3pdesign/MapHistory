@@ -6,6 +6,13 @@ export const holbeinEdward=story('holbeinEdward',{
   work:'holbein-edward-vi-as-a-child',outline,line:'#26221d',
   artist:['Hans Holbein the Younger','Hans Holbein der Jüngere'],title:['Edward VI as a Child','Eduard VI. als Kind'],
   parts:['ground','table','gown','sleeves','tablet','cap','hat','feather','face','collar','cuffs','hands','rattle'],primed:['#cdb79c','#b89f82'],under:[[30,26,22],[84,66,50],[142,116,88],[212,190,156]],
+  details:{
+    0:['Oil on wood, 56.8 by 44 centimetres. The panel hangs in the National Gallery of Art in Washington.','Öl auf Holz, 56,8 mal 44 Zentimeter. Die Tafel hängt in der National Gallery of Art in Washington.'],
+    1:['A drawing of the boy’s head by Holbein still exists in Windsor. More than eighty of his sheets are kept there, a who’s who of the Tudor court.','Eine Zeichnung mit dem Kopf des Jungen von Holbein gibt es noch in Windsor. Dort liegen über achtzig seiner Blätter, ein Adressbuch des Tudorhofs.'],
+    3:['Laws told everyone what to wear. Cloth of gold was kept for the highest ranks. So a glance at the sleeves was enough to know who sat there.','Gesetze schrieben vor, wer was tragen durfte. Goldstoff war den höchsten Rängen vorbehalten. Ein Blick auf die Ärmel genügte also, um zu wissen, wer da sitzt.'],
+    6:['Presents on New Year’s Day were a duty at the English court, and clerks listed them all. Holbein received a gilded cup with a lid from the king in return.','Geschenke zum Neujahrstag waren am englischen Hof Pflicht, und Schreiber führten Listen darüber. Holbein erhielt vom König dafür einen vergoldeten Deckelbecher.'],
+    7:['In the 17th century the engraver Wenceslaus Hollar made a print of the picture. It proves today that the panel once belonged to the Earl of Arundel.','Im 17. Jahrhundert stach Wenzel Hollar das Bild in Kupfer. Das Blatt beweist heute, dass die Tafel einmal dem Grafen von Arundel gehörte.']
+  },
   chapters:[
     ['1537','room','ground',[hampton,london],
       ['At last a son','Endlich ein Sohn'],

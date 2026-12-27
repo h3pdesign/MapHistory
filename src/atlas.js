@@ -11,7 +11,7 @@ import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPa
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {music,onMusic,setMusic,setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Bike,Car,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Eye,EyeOff,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Bike,Car,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {islands} from './islands.js'
@@ -40,8 +40,11 @@ import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
+import {detailOpen} from './closeDetail.js'
+import {cityLink,openLink} from './links.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
+import {planSure,sureMark,weakest} from './certainty.js'
 
 const journeys={
   endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],
@@ -72,7 +75,7 @@ const charts={
 for(const map of maps)charts[map.id]={...map,vector:true}
 // Everything of the visible years together, for regions without a map of their own.
 const period='period'
-charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'MapHistory',credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/event-database.md#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
+charts[period]={vector:true,label:['All maps of the visible years','Alle Karten der sichtbaren Jahre'],author:'Orbiseum',credit:'Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/event-database.md#event-database-and-maps',load:()=>import('./periodMap.js').then(m=>m.periodMap)}
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v))
 function formatDate(date){
   if(!/^\d{4}(-\d{2}){0,2}$/.test(date))return dates(date)
@@ -124,8 +127,9 @@ export function createAtlas(){
         <button id="near" aria-label="Vergrößern"></button>
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
+        <button id="clearGlobe"></button>
       </div>
-      <details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details>
+      <div class="mapBase"><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList"><div id="tripExplorer"></div>
@@ -285,6 +289,13 @@ export function createAtlas(){
     flatCity.onclick=()=>{leaving();closeRelief()}
     if(city)solidCity.onclick=()=>openRelief(city,true)
   }
+  // From 1400 pixels per degree on, where plans open, a castle in sight can be seen in 3D.
+  function offerCastle(view){
+    const near=get('castleNear')
+    near.view=historical&&!solid&&scale>=1400*180/Math.PI?view:null
+    if(near.view)import('./castleNear.js').then(m=>m.castleNear(near,view)).catch(console.error)
+    else near.hidden=true
+  }
   // The address leads back to the city in 3D; the Mac app keeps its own.
   const link=hash=>{if(!macApp)history.replaceState(history.state,'',hash)}
   // Pixels per metre at the centre of the map.
@@ -295,29 +306,37 @@ export function createAtlas(){
   }
   // here is true if the view starts where the map is, or the centre, scale and direction of another. Otherwise it shows the whole city.
   const openRelief=(city,here)=>withPro(()=>showRelief(city,here))
-  async function showRelief({id},here=false){
-    if(solid?.id===id)return here?undefined:solid.home()
+  // year and at, a longitude and latitude, come from a link.
+  async function showRelief({id,year:asked,at},here=false){
+    if(asked)chronicle.closeCard()
+    const goTo=([from,to])=>{if(asked)chronicle.setYears(Math.max(from,asked-25)||1,Math.min(to,asked))}
+    if(solid?.id===id){
+      goTo(solid.span)
+      return at?solid.look(...at):here?undefined:solid.home()
+    }
     leaving()
     closeRelief(true)
-    const asked=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
-    if(asked!==reliefAsked||!historical)return
+    const turn=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
+    if(turn!==reliefAsked||!historical)return
     cancelFlight()
     cancelAnimationFrame(righting)
     hideEntry()
     if(!here){[lon,lat,zoom]=plan.view;turnTo(0)}
     // The timeline goes to a time that the city has in 3D.
     chronicle.limitStages(city.span)
+    goTo(city.span)
     const year=ground.yearOf(plan,chronicle.years())
     const outside=year===null||year<city.span[0]||year>city.span[1]
     // Some cities have a usual year of their own in 3D.
-    if(city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
+    if(!asked&&city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
     else if(outside)chronicle.setYears(...city.span)
-    const from=here===true?{lon,lat,scale:mapScale(),turned}:here||null
+    const from=at?{lon:at[0],lat:at[1],scale:.8,turned:0}:here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
       setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
     solid.plan=plan
+    solid.span=city.span
     host.classList.add('solid')
-    link('#'+id+'-3d')
+    link(cityLink(id))
     draw()
   }
   // The flat plan comes back where the 3D view was, or at once where the map moves elsewhere.
@@ -328,7 +347,7 @@ export function createAtlas(){
     function leave(){
       solid=null
       host.classList.remove('solid')
-      if(location.hash==='#'+view.id+'-3d')link('#history')
+      if(location.hash===cityLink(view.id))link('#history')
       chronicle.limitStages(null)
       draw()
     }
@@ -345,10 +364,12 @@ export function createAtlas(){
   }
   // While a city stands in 3D over the map, the timeline still chooses its year.
   function followRelief(){
+    offerCastle()
     offerRelief(solid.plan)
     chronicle.offerStages(solid.plan)
     const year=ground.yearOf(solid.plan,chronicle.years())
-    if(year===null)closeRelief()
+    // Outside its years the city would show buildings that did not stand then. The flat plan knows these years.
+    if(year===null||year<solid.span[0]||year>solid.span[1])closeRelief()
     else solid.sync(year)
   }
   const chartChoice=get('chartChoice')
@@ -357,8 +378,11 @@ export function createAtlas(){
   // The ice of the last year among the journeys shown. The history panel has the same switch for its own years.
   const tripIce=iceSwitch(()=>draw())
   tripIce.label.className='iceSwitch'
-  el.querySelector('.voyageActions').after(tripIce.label,tripIce.key)
-  tripIce.label.before(shipControls())
+  // How the map is drawn stands folded below what it tells.
+  const tripLook=document.createElement('details'),lookName=document.createElement('summary')
+  tripLook.append(lookName,shipControls(),tripIce.label,tripIce.key)
+  el.querySelector('.stopCard').after(tripLook)
+  onLanguage(()=>{lookName.textContent=language==='de'?'Schiffe und Eis':'Ships and ice'})
   el.querySelector('.tripList').prepend(shipControls())
   let look=shipStyle()
   onShipSize(()=>{
@@ -487,12 +511,61 @@ export function createAtlas(){
   document.addEventListener('fullscreenchange',()=>{
     if(!document.fullscreenElement){el.classList.remove('immersive');screenLabel()}
   })
+  // Only the bare globe, without maps, markers, routes, names and panels. All of it stays as it is and comes back unchanged.
+  let bare=false
+  const clearGlobe=get('clearGlobe')
+  function bareLabel(){
+    clearGlobe.replaceChildren(createElement(bare?Eye:EyeOff))
+    clearGlobe.title=language==='de'?(bare?'Wieder alles zeigen':'Alles ausblenden'):(bare?'Show everything again':'Hide everything')
+    clearGlobe.setAttribute('aria-label',clearGlobe.title)
+    clearGlobe.setAttribute('aria-pressed',String(bare))
+  }
+  function setBare(on){
+    if(on===bare)return
+    bare=on
+    if(on)chronicle?.stop()
+    el.classList.toggle('bareGlobe',on)
+    bareLabel()
+    draw()
+  }
+  clearGlobe.onclick=()=>setBare(!bare)
   function modeLabels(){
+    bareLabel()
     screenLabel()
     keyWidth=0
     get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen / Luft   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port / air   ┅· River'
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
+  }
+  // How sure the plan or the borders in view are, see certainty.js. The mark changes only with what it says.
+  let surely='',borderSure,asking
+  function markSure(view,layer){
+    const year=view?.years?.[1],city=view?.city,plan=city&&planSure(ground.certain(city))
+    let mark=null,key=''
+    if(plan){mark=['plan',plan.level,plan.why];key=city.id+plan.why[0]}
+    else if(view&&!city&&view.years){
+      // Its texts follow after the first picture of the map.
+      if(!borderSure){asking??=import('./borderSure.js').then(m=>{borderSure=m.borderSure;draw()}).catch(()=>{asking=null});return}
+      // Of all maps together those count whose lands lie at one of these points of the view.
+      const spots=layer.drawn?[.5,.1,.3,.7,.9].flatMap(y=>[.5,.1,.3,.7,.9].map(x=>view.projection.invert([x*view.w,y*view.h]))).filter(Boolean):[]
+      const inSight=({land,box})=>!box||spots.some(([x,y])=>{const [w,s,e,n]=land||box;return x>=w&&x<=e&&y>=s&&y<=n})
+      const found=(layer.drawn?.().filter(inSight)||[charts[selectedChart]]).map(map=>({map,...borderSure(map.id,Math.min(year,map.span?.[1]??year),!!layer.drawn)})).filter(b=>b.level)
+      if(found.length===1)mark=['borders',found[0].level,found[0].why]
+      else if(found.length){
+        // Maps with the same words stand together.
+        const parts=[]
+        for(const {map,level,why} of found){
+          const name=map.area?.name||map.label,same=parts.find(p=>p.level===level&&String(p.why)===String(why))
+          if(same)same.names.push(name);else parts.push({names:[name],level,why})
+        }
+        mark=['borders',weakest(found.map(b=>b.level)),parts.length===1?parts[0].why:null,parts.length>1&&parts]
+      }
+      key=found.map(b=>b.map.id+b.level+b.why).join()
+    }
+    key+=language
+    if(key===surely)return
+    surely=key
+    get('sure').replaceChildren(...mark?[sureMark(...mark)]:[])
   }
   // The sources show at first, as OpenStreetMap asks, and fold away after a few seconds or once the map moves.
   const foot=el.querySelector('.mapFoot')
@@ -505,11 +578,13 @@ export function createAtlas(){
   for(const event of ['pointerdown','wheel','keydown'])el.addEventListener(event,cancelFlight,true)
   // Centred on a pole, half of the flat map would be empty.
   const flatLat=(y,k)=>globe||k>=5?y:clamp(y,-58,58)
-  function historyCamera(x,y,k){
+  // aside is how far from the middle of the map the place shall stand, in pixels to the right and down.
+  function historyCamera(x,y,k,aside){
     // A place in the city that stands in 3D is shown there.
     if(solid?.ready&&solid.has(x,y)&&k>=solid.plan.view[2]*.5)return k>solid.plan.view[2]*1.5?solid.look(x,y):solid.home()
     closeRelief(true)
     cancelFlight()
+    if(aside&&middle)[x,y]=centreFor({...camera(),lat:y,scale:middle.fit*k},[x,y],...aside)
     y=flatLat(y,k)
     if(!Number.isFinite(lon)||!historical||matchMedia('(prefers-reduced-motion: reduce)').matches){
       lon=x;lat=y;zoom=k;draw();return
@@ -557,22 +632,28 @@ export function createAtlas(){
     righting=requestAnimationFrame(step)
   }
   let requested=false
-  async function setMode(next){
+  async function needChronicle(){
+    const {historyLayer}=await import('./history.js')
+    chronicle??=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
+      async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
+      async title(id){return (await findExpedition(id))?.[language]||''},
+      details:expeditionStops,
+      towns:()=>scene.towns,
+      stage:develop,
+      again,
+      async play(id){const row=await findExpedition(id);if(row){leaving();await toMap();playArchive([row])}},
+      async open(id){leaving();await toMap(false);return openExpedition(id)},
+      relief:openRelief,
+      alone,toMap
+    })
+  }
+  async function setMode(next,event){
     requested=next
+    setBare(false)
     if(next===historical)return
     if(next&&!chronicle){
-      const {historyLayer}=await import('./history.js')
+      await needChronicle()
       if(requested!==next)return
-      chronicle=historyLayer(el,historyCamera,draw,()=>browse(),()=>{++request;comparison=null;update();draw()},{
-        async show(id){const row=await findExpedition(id);if(row&&historical)showRoutes([row])},
-        async title(id){return (await findExpedition(id))?.[language]||''},
-        details:expeditionStops,
-        towns:()=>scene.towns,
-        stage:develop,
-        async play(id){const row=await findExpedition(id);if(row){leaving();playArchive([row])}},
-        open(id){leaving();return openExpedition(id)},
-        relief:openRelief
-      })
     }
     closeRelief(true)
     endTrip()
@@ -589,8 +670,9 @@ export function createAtlas(){
     if(next){
       chartBefore=old.checked
       old.checked=false
-      chronicle.open()
-      regionChart()
+      // An event opens at once in its own theme, without the maps of all themes before.
+      if(event)chronicle.open(...event).then(regionChart)
+      else{chronicle.open();regionChart()}
     }else{
       chronicle.close()
       regionChart()
@@ -654,11 +736,14 @@ export function createAtlas(){
     else projection.rotate([-lon,0]).center([0,lat])
     if(turned)projection.angle(-turned)
     if(!historical)followIce()
-    const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    // After a search the found events stand on the plain relief, or on an old sheet that the person chose.
+    const layer=!bare&&!(historical&&chronicle.sifting())&&blend&&drawn[selectedChart]
+    let view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[],over:[]}
     if(layer&&lat>50)view.islands=islands(view,draw)
     // Close to a city its own plan stands for rivers and roads of the wider maps.
-    if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
+    if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
+    offerCastle(view)
     if(historical)chronicle.offerStages(layer?ground.nearest(view):null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
@@ -672,12 +757,15 @@ export function createAtlas(){
     if(view.moving||turning&&passing)pause()
     else if(!turning){clearTimeout(rest);rest=0}
     const resting=afar&&slow&&!view.moving&&!turning
+    // When only an event or its card changed, the lands and borders beneath stay as they are.
+    const content=historical&&layer&&[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language,tone.id].join()
+    const beneath=[content,camera,blend].join('|'),reused=!stale&&!view.moving&&!turning&&!developed&&!comparison&&kept===beneath
     if(!turning&&!resting)turner.drop()
     scene=view
-    if(historical&&!view.city)chronicle.moon.follow(view)
+    if(historical&&!view.city&&!bare)chronicle.moon.follow(view)
     else chronicle?.moon.leave()
     // On the way to the other section its sheet is not known yet.
-    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer||requested!==historical?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
+    const relief=picture=>paint?.({w,h,dpr,globe,lon,lat,turned,projection,blend:layer||bare||charts[selectedChart].vector||requested!==historical?0:blend,tilt,gain:Number(gain.value),tone:historical?tone.globe:null,dim:historical&&tone.dim||1,picture})
     if(!turning)relief()
     const path=geoPath(projection,ctx)
     function stroke(shape,ink,width,fill){
@@ -696,11 +784,11 @@ export function createAtlas(){
       if(paint&&zoom>1.8&&(layer||blend<.3)){
         ctx.save()
         if(layer&&charts[selectedChart].rivers)outside(ctx,charts[selectedChart].rivers,view)
-        if(view.city)outside(ctx,view.city.box,view)
+        if(view.plan?.detail===1)outside(ctx,view.plan.city.box,view)
         streams(ctx,view)
         ctx.restore()
       }
-      if(layer||blend<.8){
+      if(!bare&&(layer||blend<.8)){
         const {seen,line}=begin(ctx,view)
         ctx.beginPath()
         for(const piece of grid)if(seen(piece))line(piece,true)
@@ -709,15 +797,34 @@ export function createAtlas(){
       ctx.lineJoin=ctx.lineCap='round'
     }
     let spent=performance.now()
+    if(reused){
+      ctx.save()
+      ctx.setTransform(1,0,0,1,0,0)
+      ctx.clearRect(0,0,canvas.width,canvas.height)
+      ctx.drawImage(copy,0,0)
+      ctx.restore()
+      ctx.lineJoin=ctx.lineCap='round'
+    }
     if(!turning){
-      below(ctx,view)
+      // Beneath a reused picture the maps draw on a single dot. They only note where their routes and towns lie, for the names
+      // and for taps, which costs the graphics card nothing.
+      const on=reused?dot:ctx
+      if(reused)dot.setTransform(dpr,0,0,dpr,0,0)
+      below(on,view)
       // The expeditions show the ice on the bare globe too.
-      if(layer)frost.base(ctx,view)
-      else if(!historical)frost.base(ctx,{...view,alpha:1})
-      if(layer){withRoads(view);layer.base(ctx,view);view.roads(ctx)}
-      if(historical&&layer){outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
+      if(layer)frost.base(on,view)
+      else if(!historical&&!bare)frost.base(on,{...view,alpha:1})
+      if(layer){withRoads(view);layer.base(on,view);view.roads(on)}
+      if(historical&&layer){outlines.base(on,view);waters.base(on,view);wall.base(on,view);greatwall.base(on,view);ground.base(on,view)
+        // What crosses a city goes on over its plan.
+        if(view.over.length){on.save();view.over.forEach(paint=>paint(on));on.restore()}
+      }
+      stale=false
+      if(!reused)kept=null
+      if(!reused&&historical&&layer&&!view.moving&&!developed&&!comparison&&performance.now()-spent>4)keep(beneath)
     }
     spent-=performance.now()
+    if(!view.moving)markSure(historical&&layer?view:null,layer)
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison||view.noRoutes:!lines.length
@@ -760,7 +867,9 @@ export function createAtlas(){
     }
     // The ship of each journey on its route, where it covers no stop and no other ship. It keeps its place while it can.
     function fleet(ctx,taken){
-      const {place,size}=begin(ctx,view),wide=(lines.length>12?34:w<600?42:52)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],drawn=[]
+      const {place,size}=begin(ctx,view),wide=Math.max(18/dpr,(lines.length>12?34:w<600?42:52)*shipSize(scale)),tall=wide*SHIP[1]/SHIP[0],drawn=[]
+      // A new size is drawn for a few ships at a time, so that zooming stays smooth.
+      let room=10,late=false
       const spot=([lon,lat])=>{const [x,y,front]=screenPoint([lon,lat],view);return front>0&&[x,y]}
       for(const f of lines){
         const id=f.properties.journey_id
@@ -776,24 +885,30 @@ export function createAtlas(){
           const hit=o=>box[0]<o[2]&&box[2]>o[0]&&box[1]<o[3]&&box[3]>o[1]
           if(box[0]<4||box[1]<4||box[2]>w-4||box[3]>h-24||drawn.some(hit)||taken.some(hit))continue
           const ahead=spot(m.next)
-          drawShip(ctx,m.name,x,y,wide,!!ahead&&ahead[0]<x,dpr)
+          const made=drawShip(ctx,m.name,x,y,wide,!!ahead&&ahead[0]<x,dpr,view.moving||room<1)
+          if(made>0)room--
+          else if(made<0)late=true
           drawn.push(box)
           berth.last=m
           break
         }
       }
+      if(late&&!view.moving)requestAnimationFrame(draw)
       return drawn
     }
+    if(bare){hits=[];return}
     if(historical){
       hits=[]
-      if(comparison&&!view.noRoutes)for(const f of lines){
+      // The route of an expedition that a search found belongs to it, others do not.
+      const trips=comparison&&(chronicle.sifting()?chronicle.foundRoute():!view.noRoutes)
+      if(trips)for(const f of lines){
         tappable(view,aboutJourney(f.properties.journey_id),{lines:pieces(f.geometry)})
         route(f.geometry,color(f),1.8)
       }
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
-      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
+      const shows=content,free=[...boxes]
       const parts=(ctx,view,boxes)=>{
         withRoads(view)
         const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
@@ -808,12 +923,17 @@ export function createAtlas(){
       if(layer&&!view.city)frost.places(ctx,view,boxes)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       if(layer){tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
-      cost=performance.now()-spent
-      settled=performance.now()
-      slow=cost>4
-      if(afar&&slow&&!view.moving)turner.prepare(view,dpr,shows,free,parts)
+      // A reused picture says nothing about how long the maps take.
+      if(!reused){
+        cost=performance.now()-spent
+        settled=performance.now()
+        slow=cost>4
+      }
+      // The picture for the next movement only changes with them, or with the route that stands out.
+      if(afar&&slow&&!view.moving&&!(reused&&marked===stressed))turner.prepare(view,dpr,shows,free,parts)
+      stressed=marked
       chronicle.aboutTown()
-      if(comparison&&!view.noRoutes){boxes.push(...fleet(ctx,boxes));named(boxes)}
+      if(trips){boxes.push(...fleet(ctx,boxes));named(boxes)}
       return
     }
     frost.places(ctx,{...view,alpha:1})
@@ -827,7 +947,7 @@ export function createAtlas(){
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
       const [x,y]=projection(location)
-      if(vessel&&fit()*1.2>pin.firstChild.width/(devicePixelRatio||1))dress()
+      if(vessel){const grown=fit()*sharpness()/pin.firstChild.width;if(grown>1.2||grown<.75)dress()}
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
       pin.style.transform='translate('+(x-spotOf[0])+'px,'+(y-spotOf[1])+'px)'
       heading(x,y)
@@ -858,7 +978,7 @@ export function createAtlas(){
     }
     const moored=tour?[]:fleet(ctx,hits.map(({x,y})=>[x-4,y-4,x+4,y+4]))
     // Reserve room for controls and fit each label around earlier place names.
-    const boxes=[[w-66,h-180,w,h],[0,h-31,w,h],...moored]
+    const boxes=[[w-66,h-220,w,h],[0,h-31,w,h],...moored]
     boxes.push([0,0,83,98])
     if(!key.hidden)boxes.push([0,h-76,keyWidth||=key.offsetWidth+16,h])
     let beside=[]
@@ -945,7 +1065,17 @@ export function createAtlas(){
   let stood='',passed='',rest,slow=false,cost=0,settled=0,arrival=0
   const turner=turningPicture()
   function again(){if(!frame)frame=requestAnimationFrame(render)}
-  function draw(){clearTimeout(arrival);arrival=0;changing.touch();again()}
+  function draw(){stale=true;clearTimeout(arrival);arrival=0;changing.touch();again()}
+  // A copy of the lands and borders at rest, for when only the events above them change. draw() makes it out of date.
+  let stale=true,kept=null,stressed
+  const copy=document.createElement('canvas'),dot=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d')
+  function keep(key){
+    if(copy.width!==canvas.width||copy.height!==canvas.height)Object.assign(copy,{width:canvas.width,height:canvas.height})
+    const on=copy.getContext('2d')
+    on.globalCompositeOperation='copy'
+    on.drawImage(canvas,0,0)
+    kept=key
+  }
   // Many maps arrive one after another. When drawing all of them takes long, those that arrive meanwhile share a picture.
   function arrived(){
     if(arrival)return
@@ -1037,6 +1167,7 @@ export function createAtlas(){
   get('dismiss').onclick=()=>{hideEntry();canvas.focus();draw()}
   el.addEventListener('cancel',e=>{
     if(el.classList.contains('immersive')){e.preventDefault();fullscreen(false)}
+    else if(bare){e.preventDefault();setBare(false)}
     else if(pinned){e.preventDefault();hideEntry()}
   })
   function overview(id){
@@ -1184,9 +1315,10 @@ export function createAtlas(){
   // The place on the course within the sign that travels, from its upper left corner.
   let spotOf=[18,18],vessel=null,left=false
   const berths=new WeakMap()
+  const sharpness=()=>Math.min(3,Math.max(2,devicePixelRatio||1))
   // A picture of its own of a vessel, for the page.
   function copyOf(name,wide,left=false){
-    const sharp=Math.min(3,Math.max(2,devicePixelRatio||1)),from=shipPicture(name,Math.round(wide*sharp),left),copy=document.createElement('canvas')
+    const sharp=sharpness(),from=shipPicture(name,Math.round(wide*sharp),left),copy=document.createElement('canvas')
     copy.width=from.width;copy.height=from.height
     copy.getContext('2d').drawImage(from,0,0)
     copy.style.width=wide+'px';copy.style.height=wide*SHIP[1]/SHIP[0]+'px'
@@ -1286,7 +1418,7 @@ export function createAtlas(){
         if(rows.length===1)zoom=tripZoom(rows[0].id)
         draw()
       }
-      get('comparison').scrollIntoView({block:'nearest'})
+      panel.scrollTop=0
     }catch(error){
       console.error(error)
       get('atlasLoading').textContent=tr('Reisekarte konnte nicht geladen werden.')
@@ -1297,7 +1429,7 @@ export function createAtlas(){
   function comparisonGroups(){
     const {rows,records,features,legend,excluded,area}=comparison
     const box=get('comparison'),reset=document.createElement('button')
-    reset.textContent=language==='de'?'← Cook und Forster':'← Cook and Forster'
+    reset.textContent=language==='de'?'Zu Cook und Forster':'To Cook and Forster'
     reset.onclick=()=>{leaving();comparison=null;active=null;journeyMusic();update();overview()}
     const heading=document.createElement('strong')
     heading.textContent=(area?area[language==='de'?1:0]+' · ':'')+(rows.length-excluded.size)+' / '+rows.length
@@ -1305,7 +1437,14 @@ export function createAtlas(){
     list.className='compareList'
     list.scrollTop=0
     const previous=box.querySelector('.compareList')?.scrollTop||0
-    box.replaceChildren(reset,heading,list,...rows.length===1?[explorer(rows[0].id)]:[])
+    // One journey needs no list to choose from: its name and story stand at the top.
+    if(rows.length===1){
+      const [row]=rows,years=document.createElement('small')
+      years.textContent=[dates(row.years),travellers(row,language)].filter(Boolean).join(' · ')
+      heading.textContent=row[language]
+      heading.append(years)
+      box.replaceChildren(heading,explorer(row.id),reset)
+    }else box.replaceChildren(reset,heading,list)
     for(const [i,row] of rows.entries()){
       const {id}=row,record=records.get(id)
       const title=dates(row.years)+' · '+row[language]
@@ -1769,7 +1908,7 @@ export function createAtlas(){
     }
     if(drag?.id!==e.pointerId)return
     if(drag.distance>slack(e)){dragged=e.timeStamp;settle()}
-    else if(e.type==='pointerup'&&e.target===canvas){
+    else if(e.type==='pointerup'&&e.target===canvas&&!bare){
       // A town lies on the routes that meet there, so it comes before them.
       const f=hit(e),touch=e.pointerType==='touch',town=!f&&!tour&&townOf(e,touch?14:5)
       const found=town?[town]:f||tour?[]:nearby(scene.marks,scene,e.offsetX,e.offsetY,touch?20:9)
@@ -1790,6 +1929,7 @@ export function createAtlas(){
   host.addEventListener('gesturestart',e=>{if(fingers.size)e.preventDefault()})
   get('leave').onclick=()=>el.close()
   el.onclose=()=>{
+    setBare(false)
     if(el.classList.contains('immersive'))fullscreen(false)
     if(historical)setMode(false)
     if(location.hash==='#history')history.replaceState(history.state,'',location.pathname+location.search)
@@ -1850,8 +1990,31 @@ export function createAtlas(){
     }
     if(locked&&stops[saved])entry(stops[saved],true)
   })
+  // The museum of inventions and the overviews of people, cities and aircraft need no map. They stand alone, and the globe
+  // loads once one of them leads to a place on it.
+  const alone=()=>el.classList.contains('pageOnly'),toMap=async(historyMode=true,area)=>{
+    if(!alone())return
+    await open(historyMode)
+    if(area){await chronicle.openYears(area);await regionChart()}
+  }
+  async function openPage(show){
+    if(data){endTrip();hideEntry()}
+    el.classList.add('pageOnly')
+    el.showModal()
+    await needChronicle()
+    if(el.open)await show?.()
+  }
+  el.addEventListener('click',e=>{
+    if(!alone()||detailOpen()||!e.target.closest('.inventionGallery [data-close],.overviewHead>.icon:not(.goBack)'))return
+    e.stopPropagation()
+    openLink('#start')
+  },true)
   // What the map shows, for the way back: its place, sheet, city in 3D, theme and journeys.
   function place(){
+    if(alone()){
+      const page=chronicle?.wallPlace()
+      return page&&Object.assign(()=>page(),{page:true})
+    }
     if(!data)return
     const view={lon,lat,zoom},was={turned,globe,old:old.checked,chart:selectedChart,automatic,city:solid?.plan,eye:solid?.eye(),chosen:[...enabled],active}
     const theme=historical?chronicle.bookmark():null,routes=comparison&&{...comparison,excluded:new Set(comparison.excluded)}
@@ -1894,43 +2057,53 @@ export function createAtlas(){
     sheet()
   }
   let loading
+  // surprise: begin with a journey at random, unless the view is already open.
+  async function open(historyMode=false,surprise=false,event){
+    surprise&&=!el.open||historical
+    if(surprise)loadArchive().catch(()=>{})
+    requested=historyMode
+    setBare(false)
+    if(alone()){
+      el.classList.remove('pageOnly')
+      chronicle?.closePages()
+      if(location.hash.startsWith('#history?'))history.replaceState(history.state,'','#history')
+    }
+    el.showModal()
+    if(!data){
+      el.setAttribute('aria-busy','true')
+      const controls=el.querySelectorAll('.atlasMap,.atlasPanel,.projections')
+      controls.forEach(control=>control.inert=true)
+      try{
+        loading??=prepare()
+        await loading
+        get('atlasLoading').hidden=true
+      }catch(error){
+        loading=null
+        el.close()
+        throw error
+      }finally{
+        controls.forEach(control=>control.inert=false)
+        el.removeAttribute('aria-busy')
+      }
+    }
+    // Another view was chosen while the map was loading.
+    if(!el.open)return
+    if(!globe&&location.hash!=='#forster-map')changeProjection(true)
+    modeLabels()
+    foot.open=true
+    clearTimeout(folding)
+    folding=setTimeout(fold,6000)
+    if(event&&historical){await chronicle.openEvent(...event);regionChart()}
+    else await setMode(historyMode,event)
+    draw()
+    if(surprise)await offerJourney()
+    if(!historical)journeyMusic()
+  }
   return {
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},openEvent:key=>chronicle.openEvent(key),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
-    // surprise: begin with a journey at random, unless the view is already open.
-    async open(historyMode=false,surprise=false){
-      surprise&&=!el.open||historical
-      if(surprise)loadArchive().catch(()=>{})
-      requested=historyMode
-      el.showModal()
-      if(!data){
-        el.setAttribute('aria-busy','true')
-        const controls=el.querySelectorAll('.atlasMap,.atlasPanel,.projections')
-        controls.forEach(control=>control.inert=true)
-        try{
-          loading??=prepare()
-          await loading
-          get('atlasLoading').hidden=true
-        }catch(error){
-          loading=null
-          el.close()
-          throw error
-        }finally{
-          controls.forEach(control=>control.inert=false)
-          el.removeAttribute('aria-busy')
-        }
-      }
-      if(!globe&&location.hash!=='#forster-map')changeProjection(true)
-      modeLabels()
-      foot.open=true
-      clearTimeout(folding)
-      folding=setTimeout(fold,6000)
-      await setMode(historyMode)
-      draw()
-      if(surprise)await offerJourney()
-      if(!historical)journeyMusic()
-    }
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    open,openPage
   }
 }

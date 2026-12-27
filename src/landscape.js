@@ -107,13 +107,14 @@ function inRing(area,x,y){
   return inside
 }
 const near=({centre:[a,b],reach},x,y)=>Math.abs(a-x)<reach&&Math.abs(b-y)<reach
-const holds=(areas,x,y)=>{let inside=false;for(const area of areas)if(near(area,x,y)&&inRing(area,x,y))inside=!inside;return inside}
+export const holds=(areas,x,y)=>{let inside=false;for(const area of areas)if(near(area,x,y)&&inRing(area,x,y))inside=!inside;return inside}
 // The parts of the outlines of the visible grounds that lie in the open, by the width in metres over which the
 // ground thins out there. It ends firmly at walls and shores, also at those drawn as an area with corners of their
-// own, and goes on where another ground follows.
+// own, and goes on where another ground follows. The third value tells whether it is the limit of a town of a simple shape,
+// not a park within it, a small place or the ragged edge of a modern city.
 const REACHES=[-4,0,2,4,6,8,11,14]
 export function openEdges(grounds,items){
-  const firm=new Set(),out=new Map(),stops=items.filter(i=>'whfd'.includes(i.kind)&&i.areas.length&&i.certainty<2)
+  const firm=new Set(),out=new Map(),largest=Math.max(0,...grounds.flatMap(g=>g.areas.map(a=>a.reach))),stops=items.filter(i=>'whfd'.includes(i.kind)&&i.areas.length&&i.certainty<2)
   // The curve of a ground can run some metres beside its wall.
   const stopped=(x,y,ex,ey)=>stops.some(s=>{
     const beside=s.areas.filter(a=>near(a,x,y))
@@ -134,8 +135,9 @@ export function openEdges(grounds,items){
     // In steps, so that few outlines have a width of their own.
     const width=Math.min(260,Math.max(6,.25*Math.sqrt(size)),1.6*size/round),step=1.6**Math.round(Math.log(Math.max(2,width))/Math.log(1.6))
     const piece=Math.max(12,step)/METRES,off=Math.min(8,step/2)/METRES
-    if(!out.has(step))out.set(step,[])
-    const list=out.get(step)
+    const [x,y]=points,limit=area.reach>.2*largest&&size>.14*round*round/(4*Math.PI)&&!holds(ground.areas.filter(a=>a!==area),x,y),key=limit?step:-step
+    if(!out.has(key))out.set(key,[])
+    const list=out.get(key)
     let run=[]
     const close=()=>{if(run.length>3)list.push(measured(run,points instanceof Float64Array?1e7:1e6));run=[]}
     for(let i=0;i<n;i+=2){
@@ -153,12 +155,12 @@ export function openEdges(grounds,items){
     }
     close()
   }
-  return [...out].filter(([,lines])=>lines.length)
+  return [...out].filter(([,lines])=>lines.length).map(([key,lines])=>[Math.abs(key),lines,key>0])
 }
-// Draws grounds as one, which thin out along their open edges. fillOf gives the colour of each.
+// Draws grounds as one, which thin out along their open edges, down to `least`. fillOf gives the colour of each.
 const COARSE=2,LAYERS=26
 let sheet
-export function softGround(ctx,view,grounds,edges,fillOf){
+export function softGround(ctx,view,grounds,edges,fillOf,least=0){
   const {seen,ring,size}=begin(ctx,view),metre=size/METRES
   const open=edges.map(([width,lines])=>[width*metre,lines.filter(seen)]).filter(([width,lines])=>width>(view.moving?4:1.5)&&lines.length)
   const shown=grounds.map(g=>[g,g.areas.filter(seen)]).filter(([,areas])=>areas.length)
@@ -183,7 +185,7 @@ export function softGround(ctx,view,grounds,edges,fillOf){
     let left=1
     const steps=view.moving?4:Math.min(LAYERS,Math.max(4,Math.ceil(width/3)))
     for(let i=0;i<steps;i++){
-      const rest=smooth((steps-i-.5)/steps)
+      const rest=least+(1-least)*smooth((steps-i-.5)/steps)
       sheet.globalAlpha=1-rest/left
       sheet.lineWidth=2*width*(1-i/steps)
       sheet.stroke()
@@ -199,7 +201,7 @@ const cover={m:['#a9bd6c',.3],f:['#d3bf78',.34],v:['#a99a4e',.36],o:['#8fa552',.
 // Its lines have few points and become curves here.
 export const around=data=>Object.fromEntries(Object.entries(data).map(([kind,rows])=>[kind,rows.map(row=>{
   let x=0,y=0
-  return measured(curved(row.map((v,i)=>(i%2?y+=v:x+=v)/1e5),{closed:!'lrp'.includes(kind)}),1e7)
+  return measured(curved(row.map((v,i)=>(i%2?y+=v:x+=v)/1e5),{closed:!'lrpe'.includes(kind),free:kind==='g'}),1e7)
 })]))
 export function drawAround(ctx,view,land,strength,ink){
   const {seen,ring,line,size}=begin(ctx,view),metre=size/METRES
@@ -224,5 +226,6 @@ export function drawAround(ctx,view,land,strength,ink){
     const wide=Math.max(1,Math.min(14,5*metre))
     stroke(ink.kerb,wide+1.4,.55);stroke(ink.street,wide,.9)
   }
+  if(path('e',item=>line(item,true)))stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
   ctx.restore()
 }

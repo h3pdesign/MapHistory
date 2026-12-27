@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-/// MapHistory for iPhone, iPad and Apple Vision Pro. It shows the bundled website with its own tabs, offline.
+/// Orbiseum for iPhone, iPad and Apple Vision Pro. It shows the bundled website with its own tabs, offline.
 @main
 struct MapHistoryMobileApp: App {
     var body: some Scene {
@@ -26,7 +26,7 @@ struct MapScreen: View {
             .overlay {
                 if !session.isReady {
                     Color.white.ignoresSafeArea()
-                        .overlay { Image("Mark").resizable().scaledToFit().frame(width: 96, height: 96).accessibilityLabel("MapHistory") }
+                        .overlay { Image("Mark").resizable().scaledToFit().frame(width: 96, height: 96).accessibilityLabel("Orbiseum") }
                         .transition(.opacity)
                 }
             }
@@ -41,6 +41,7 @@ struct MapScreen: View {
             .alert(session.language == "de" ? "Export nicht möglich" : "Export failed", isPresented: .constant(session.failure != nil)) {
                 Button("OK") { session.failure = nil }
             } message: { Text(session.failure ?? "") }
+            .onOpenURL { session.open($0) }
             // Closing the screen without a purchase also ends what waited for it.
             .onChange(of: session.showsPro) { _, shows in if !shows { session.tellPro() } }
             .onChange(of: store.hasPro) { session.tellPro() }
@@ -70,7 +71,7 @@ struct MapPage: UIViewRepresentable {
         #if DEBUG
         view.isInspectable = true
         #endif
-        var page = MapSession.home
+        var page = session.link ?? MapSession.home
         #if DEBUG
         // Screenshots open a view directly, for example -link "#history?area=c".
         if let link = UserDefaults.standard.string(forKey: "link"), let url = URL(string: page.absoluteString + link) { page = url }
@@ -93,10 +94,19 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
     var isReady = false
     var failure: String?
     weak var browser: WKWebView?
+    /// The view that a widget asked for before the page existed.
+    @ObservationIgnored var link: URL?
 
     private static var savedLanguage: String {
         if let saved = UserDefaults.standard.string(forKey: "atlasLanguage"), ["en", "de"].contains(saved) { return saved }
         return Locale.preferredLanguages.first?.hasPrefix("de") == true ? "de" : "en"
+    }
+
+    /// Opens the event of a widget. Only the part after # differs, so the page stays loaded and follows it like any link.
+    func open(_ url: URL) {
+        guard url.scheme == "maphistory", url.host == "app", url.path == Self.home.path, url.fragment != nil else { return }
+        showsPro = false
+        if let browser { browser.load(URLRequest(url: url)) } else { link = url }
     }
 
     /// Tells the pages whether 3D battles, cities in 3D and the tools are unlocked. The website itself locks nothing.
@@ -130,7 +140,7 @@ final class MapSession: NSObject, WKURLSchemeHandler, WKScriptMessageHandler, WK
 
     func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
         let mime = ["html": "text/html", "css": "text/css", "js": "text/javascript", "woff2": "font/woff2", "json": "application/json",
-                    "geojson": "application/geo+json", "jpg": "image/jpeg", "png": "image/png", "webp": "image/webp", "svg": "image/svg+xml",
+                    "geojson": "application/geo+json", "jpg": "image/jpeg", "png": "image/png", "webp": "image/webp", "avif": "image/avif", "svg": "image/svg+xml",
                     "sqlite": "application/vnd.sqlite3", "mp3": "audio/mpeg", "tif": "image/tiff", "dem": "application/octet-stream",
                     "gpkg": "application/geopackage+sqlite3", "webmanifest": "application/manifest+json"]
         guard let url = task.request.url, url.host == "app",

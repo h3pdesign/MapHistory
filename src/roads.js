@@ -1,13 +1,18 @@
 import {begin,course,free,read,shape,strength,tappable,vectors,write} from './vectorMap.js'
 import {trail,writeAlong} from './routeLabels.js'
 import {language} from './i18n.js'
+import {joined} from './joinRoads.js'
 
 // The roads of Europe and the Roman world, and those of East Asia in a file of their own, one network for all historical maps. Each map shows the roads of its
 // last 200 visible years, those of map.json only with view.europeRoads, those of east.json unless view.noRoads is set. The colour tells the period, the style of the line how well the course is known.
 // scripts/roads.py builds the files in public/roads and describes them, scripts/roads_east.py builds east.json.
 const REACH=200,LONG=1500
 // Screen pixels per degree from which roads of each rank, the exact courses, and the registered remains show.
-const steps=[0,14,45,130],close=55,closest=400
+const steps=[0,14,45,130],close=55,closest=400,cased=700
+// Smaller roads fade in over a stretch of the zoom, so that none springs up at once.
+export const clearness=(rank,size)=>rank?Math.max(0,Math.min(1,(size/steps[rank]-1)/.7)):1
+// The width of a main road: a hairline on the globe, from the size `cased` on a band with two dark edges, as on old road maps.
+export const widthAt=size=>Math.max(.6,Math.min(5,.65+.46*Math.max(0,Math.log2(size/6))))
 // The roads of Viabundus lie so close in Germany and the Netherlands that they stay somewhat faint from afar.
 const dense=item=>item.card?.[2]===1
 const serif='Georgia,"Times New Roman",serif'
@@ -92,7 +97,7 @@ export function remain({kinds},[kind,state,first,last,words,id]){
 }
 
 export function roads(draw){
-  let map,key='',chosen=[],note=null
+  let map,key='',town,chosen=[],named=[],note=null
   const maps={}
   const remains=[],asked=new Set(),cells=new Map(),at=[0,0,0]
   function fetch(file,use){
@@ -150,26 +155,32 @@ export function roads(draw){
     if(!map)return null
     const {seen}=begin(null,view),near=size>=close?map.cells.filter(c=>seen(c.box)):[]
     for(const cell of near)fetch(cell.file,data=>cells.set(cell.file,unpack(data,10000)))
-    const fine=near.length>0&&near.every(c=>cells.has(c.file)),next=file+years+'|'+(fine?near.map(c=>c.file):'')
-    if(next!==key){
-      key=next
+    const fine=near.length>0&&near.every(c=>cells.has(c.file)),next=file+years+'|'+(fine?near.map(c=>c.file):''),ways=fine&&view.plan?.ways
+    if(next!==key||ways!==town){
+      key=next;town=ways
       chosen=(fine?near.flatMap(c=>cells.get(c.file)):map.lines).filter(r=>overlap(r.first,lasting(r),years))
+      named=map.named.filter(r=>overlap(r.first,r.last,years))
+      // Roads lead to the streets of the city whose plan is open.
+      if(ways){
+        const lead=roads=>roads.flatMap(r=>joined(r,ways.grounds,ways.ends,ways.box))
+        chosen=lead(chosen);named=named.map(r=>({...r,lines:lead(r.lines)}))
+      }
     }
-    return {years,size,named:map.named.filter(r=>overlap(r.first,r.last,years))}
+    return {years,size,named}
   }
   function base(ctx,view,armies=!view.theme?.id){
     const scene=gather(view)
     if(!scene)return tell(view)
     const {years,size,named}=scene,{seen,line,place}=begin(ctx,view),near=Math.max(0,Math.log2(size/8)),mark=(about,where)=>tappable({marks:view.marks,theme:about.theme},about,where)
     // Behind armies and over the plans of cities the roads step back.
-    const calm=view.city?.35:armies?Math.min(1,.65+Math.max(0,size-20)/110):1
-    const solid=strength(view.alpha)*calm,width=Math.min(3.2,.9+near*.4)*Math.sqrt(calm),late=years[0]>500,faint=Math.max(.6,Math.min(1,(size-10)/90))
+    const calm=view.city?1-.35*(view.plan?.detail??1):armies?Math.min(1,.65+Math.max(0,size-20)/110):1
+    const solid=strength(view.alpha)*calm,width=widthAt(size)*Math.sqrt(calm),late=years[0]>500,faint=Math.max(.6,Math.min(1,(size-10)/90))
     ctx.save()
     ctx.lineJoin=ctx.lineCap=view.moving?'butt':'round'
     if(view.moving)ctx.lineJoin='bevel'
     const groups=new Map(),all=[],old=[],found={}
     const add=item=>{
-      const id=item.course===4?'ferry':(item.last<years[0]?'kept':item.period==='r'&&late?'late':item.period)+Math.min(item.rank,2)+(item.course===3?'d':item.course===1?'s':'')+(faint<1&&dense(item)?'f':'')
+      const id=item.course===4?'ferry':(item.last<years[0]?'kept':item.period==='r'&&late?'late':item.period)+item.rank+(item.course===3?'d':item.course===1?'s':'')+(faint<1&&dense(item)?'f':'')
       if(!groups.has(id))groups.set(id,[])
       groups.get(id).push(item)
     }
@@ -201,11 +212,14 @@ export function roads(draw){
     }
     for(const [id,items] of ranked){
       if(id==='ferry'){stroke(items,ink.ferry,width*.8,.85,[1,5]);continue}
-      const [,period,rank,mode,far]=id.match(/^(\D+)(\d)([ds]?)(f?)$/),clear=far?faint:1,wide=width*[1,.6,.45][rank]*(period==='late'?.8:1)
+      const [,period,rank,mode,far]=id.match(/^(\D+)(\d)([ds]?)(f?)$/),clear=far?faint:1,wide=width*[1,.6,.45,.38][rank]*(period==='late'?.8:1),shown=clear*clearness(+rank,size)
       // A light edge marks main roads, a stronger line those whose course is certain.
       if(rank==='0'&&size>18&&!view.moving)stroke(items,ink.halo,wide+1.5,clear*Math.min(.65,.35+(size-18)/120))
-      if(mode==='d')stroke(items,ink[period],wide*.9,.8*clear,[5,4])
-      else stroke(items,ink[period],mode==='s'?wide*1.5:wide,clear*(rank==='0'?.9:Math.min(.85,.3+near*.12)))
+      if(mode==='d')stroke(items,ink[period],wide*.9,.8*shown,[2.5+wide*1.4,2+wide])
+      else{
+        stroke(items,ink[period],mode==='s'?wide*1.4:wide,shown*(rank==='0'?.9:Math.min(.85,.3+near*.12)))
+        if(rank==='0'&&size>=cased&&!view.moving)stroke(items,ink.halo,Math.max(.8,(mode==='s'?wide*1.4:wide)-2.8),shown*.75)
+      }
     }
     ctx.setLineDash([])
     if(size>=closest)leftovers(ctx,view,size,solid)
@@ -277,7 +291,7 @@ export function roads(draw){
       if(count>=16)break
       const text=plain(road.about.names[german]),parts=(road.lines||road.own).filter(seen)
       if(!parts.length||used.has(text))continue
-      const own={marks:view.marks,theme:road.about.theme,w:view.w,h:view.h}
+      const own={marks:view.marks,moving:view.moving,theme:road.about.theme,w:view.w,h:view.h}
       if(writeAlong(ctx,own,boxes,trail(parts,place,view.globe,size),road.about,{text,type:10.5,halo:ink.halo})){count++;used.add(text)}
     }
     ctx.font=`italic 600 11px ${serif}`;ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'

@@ -4,7 +4,25 @@ export const SHEET=[200,172],SEA=150
 const WOOD='#8a5a30',DARK='#3b2a1e',MAST='#8b5e34',CANVAS='#f6edd6',ROPE='#4a3a2acc'
 
 const line=(c,points)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y))}
-function stroke(c,points,colour,width){line(c,points);c.strokeStyle=colour;c.lineWidth=width;c.stroke()}
+// What suits the size a vessel is drawn in. Ropes and smoke go to a sheet of their own, so that they get no edge; on small
+// pictures ropes, seams and letters are left out, and masts and yards keep about a pixel.
+let fine=null
+export function sketch(scale,air,paint){
+  fine={scale,air,small:scale<.3}
+  try{paint()}finally{fine=null}
+}
+function aloft(c,draw){
+  if(!fine)return draw(c)
+  const {air}=fine
+  air.save();air.setTransform(c.getTransform());air.lineCap='round';draw(air);air.restore()
+}
+function stroke(c,points,colour,width){
+  if(colour===ROPE&&fine){
+    if(!fine.small)aloft(c,c=>{line(c,points);c.strokeStyle=ROPE;c.lineWidth=Math.max(width,.7/fine.scale);c.stroke()})
+    return
+  }
+  line(c,points);c.strokeStyle=colour;c.lineWidth=fine&&width>=2.4?Math.max(width,.8/fine.scale):width;c.stroke()
+}
 function fill(c,points,colour){line(c,points);c.closePath();c.fillStyle=colour;c.fill()}
 const block=(c,x,y,w,h,colour)=>{c.fillStyle=colour;c.fillRect(x,y,w,h)}
 const dot=(c,x,y,r,colour)=>{c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=colour;c.fill()}
@@ -70,7 +88,7 @@ function cloth(c,path,box,colour,mark){
   path();c.fillStyle=colour;c.fill()
   if(mark){c.save();path();c.clip();mark(c,box);c.restore();path()}
   shade(c,box[0],0,box[2],0)
-  c.strokeStyle='#5b472f99';c.lineWidth=1.3;c.stroke()
+  c.strokeStyle='#5b472fb3';c.lineWidth=fine?Math.max(1.3,.6/fine.scale):1.3;c.stroke()
 }
 // Emblems on sails. A box is left, top, right and bottom.
 const middle=([a,b,d,e])=>[(a+d)/2+3,(b+e)/2,Math.min(d-a,e-b)]
@@ -159,16 +177,20 @@ export function battened(c,x,top,bottom,front,back,colour='#b5653a',n=6){
   },[x-back,top,x+front,bottom],colour)
   for(let i=0;i<=n;i++){const [a,b,d,e]=edge(i);stroke(c,[[a+2,b],[d-2,e]],'#4e2a17',1.7)}
 }
-export function flag(c,x,y,colours,{wide=17,tall=10,cross,upright}={}){
+export function flag(c,x,y,colours,{wide=17,tall=10,cross,upright,saltire,canton}={}){
   if(!colours)return
   stroke(c,[[x,y-2],[x,y+tall+5]],'#4a3a2a',1.4)
   const n=colours.length
   colours.forEach((colour,i)=>upright?block(c,x+i*wide/n,y,wide/n+.3,tall,colour):block(c,x,y+i*tall/n,wide,tall/n+.3,colour))
   if(cross){block(c,x+wide*.3,y,tall*.26,tall,cross);block(c,x,y+tall*.37,wide,tall*.26,cross)}
+  if(saltire){stroke(c,[[x+.8,y+.8],[x+wide-.8,y+tall-.8]],saltire,1.8);stroke(c,[[x+wide-.8,y+.8],[x+.8,y+tall-.8]],saltire,1.8)}
+  if(canton)block(c,x,y,wide*.42,tall*.6,canton)
 }
-function smoke(c,x,y,size=1,colour='#5d636b'){
-  for(const [dx,dy,r,a] of [[-3,-6,4.5,.8],[-10,-12,6.5,.62],[-21,-16,8,.45],[-34,-18,8.5,.28]]){c.globalAlpha=a;dot(c,x+dx*size,y+dy*size,r*size,colour)}
-  c.globalAlpha=1
+function smoke(c,x,y,size=1,colour='#c6cbce'){
+  aloft(c,c=>{
+    for(const [dx,dy,r,a] of [[-3,-6,4.5,.8],[-10,-12,6.5,.62],[-21,-16,8,.45],[-34,-18,8.5,.28]]){c.globalAlpha=a;dot(c,x+dx*size,y+dy*size,r*size,colour)}
+    c.globalAlpha=1
+  })
 }
 function funnel(c,{x,y=110,w=10,h=26,colour='#d9b45a',top='#22201f',band,fume=.8,rake=0}){
   if(fume)smoke(c,x-rake,y-h,fume)
@@ -182,6 +204,7 @@ function funnel(c,{x,y=110,w=10,h=26,colour='#d9b45a',top='#22201f',band,fume=.8
 }
 // Letters stay readable when the picture is turned round.
 function letter(c,text,x,y,size,colour){
+  if(fine&&size*fine.scale<4.5)return
   c.save();c.translate(x,y)
   if(c.getTransform().a<0)c.scale(-1,1)
   c.fillStyle=colour;c.font=`700 ${size}px Inter,Arial,sans-serif`;c.textAlign='center';c.fillText(text,0,0)
@@ -214,7 +237,7 @@ export function hull(c,{edge,colour=WOOD,bow=[178,142],stern=[-4,140],feet=[34,1
     // Planks run in one even curve, whatever stands on the deck.
     const [a,b,d]=sheer||[first[1],Math.max(...edge.map(p=>p[1])),last[1]]
     const plank=(down,tint,width)=>{c.beginPath();c.moveTo(first[0]-20,a+down);c.quadraticCurveTo((first[0]+last[0])/2,2*b-(a+d)/2+down,last[0]+20,d+down);c.strokeStyle=tint;c.lineWidth=width;c.stroke()}
-    for(let down=5;down<60;down+=6)plank(down,'#00000024',1)
+    if(!fine?.small)for(let down=5;down<60;down+=6)plank(down,'#00000024',1)
     for(const [down,width,tint] of bands)plank(down+width/2,tint,width)
     for(const {down,n,colour:tint='#1c1613',size=5,from=.16,to=.84} of ports?[ports].flat():[]){
       for(let i=0;i<n;i++){
@@ -235,7 +258,7 @@ export function water(c,from=26,to=180){
     const k=depth.sea,mid=(from+to)/2+2,ring=(more,y)=>{k.beginPath();for(let i=0;i<=40;i++){const a=i*Math.PI/20,z=(girth+more)*Math.sin(a),x=mid+((to-from)/2+more+8)*Math.cos(a)*(1-.1*Math.sin(a)**2);k.lineTo(x+z*ASIDE,y+z*DOWN)}k.closePath()}
     k.setTransform(c.getTransform());k.lineJoin='round'
     ring(9,SEA+5);const g=k.createLinearGradient(0,SEA-10,0,SEA+22);g.addColorStop(0,'#bfe3ee');g.addColorStop(.5,'#6fb4cf');g.addColorStop(1,'#3f8fb3');k.fillStyle=g;k.fill()
-    ring(3,SEA+4);k.fillStyle='#e9f7fb';k.fill()
+    ring(3,SEA+4);k.fillStyle='#cdeaf3';k.fill()
     return
   }
   c.beginPath();c.moveTo(from-22,SEA+5)
@@ -690,12 +713,17 @@ export const balloon=({colour='#d9c79a',gore='#b89b62',basket='#8a5a30',long,sai
 }
 // Aeroplanes from the side, a little from above. wings: high, low or two of them; engines on the wing besides the nose.
 export const plane=({colour='#c4cad0',wing=colour,wings='high',engines=0,nose=true,floats,tail=wing,letters,gear=true,twinTail,cabin=true})=>c=>{
-  const far=(y,tint)=>{fill(c,[[88,y],[122,y],[104,y-27],[84,y-27]],tint);line(c,[[88,y],[122,y],[104,y-27],[84,y-27]]);c.closePath();c.strokeStyle='#2f383f';c.lineWidth=1.4;c.stroke()}
-  const near=(y,tint)=>{line(c,[[80,y],[120,y],[106,y+40],[74,y+40]]);c.closePath();c.fillStyle=tint;c.fill();shade(c,0,y+40,0,y,'#00000040','#ffffff4d');c.strokeStyle='#2f383f';c.lineWidth=1.6;c.stroke()}
+  // Long wings with round tips: the far one runs up to the right, the near one down to the left.
+  const wide=(from,to,tip,reach,tint,light)=>{
+    const [y,end]=[from[2],from[2]+reach]
+    c.beginPath();c.moveTo(from[0],y);c.lineTo(tip,end-Math.sign(reach)*4);c.quadraticCurveTo(tip+2,end,tip+8,end);c.lineTo(tip+to-6,end);c.quadraticCurveTo(tip+to,end,tip+to,end-Math.sign(reach)*5);c.lineTo(from[1],y);c.closePath()
+    c.fillStyle=tint;c.fill();shade(c,0,reach>0?end:y,0,reach>0?y:end,'#00000040',light);c.strokeStyle='#2f383f';c.lineWidth=1.5;c.stroke()
+  }
+  const far=(y,tint)=>wide([90,122,y],20,108,-36,tint,'#ffffff33'),near=(y,tint)=>wide([82,120,y],26,62,54,tint,'#ffffff59')
   const engine=(x,y)=>{c.beginPath();c.roundRect(x-8,y-5,22,11,5);c.fillStyle='#59646c';c.fill();stroke(c,[[x+16,y-15],[x+16,y+15]],'#3d2c1ccc',2.4)}
   const y=wings==='low'?100:wings==='two'?104:80
   if(wings==='two')far(74,wing)
-  far(y,wing);if(engines)engine(108,y-20)
+  far(y,wing);if(engines)engine(110,y-16)
   fill(c,[[16,92],[10,58],[28,58],[44,88]],tail);line(c,[[16,92],[10,58],[28,58],[44,88]]);c.closePath();c.strokeStyle='#2f383f';c.lineWidth=1.5;c.stroke()
   if(twinTail){fill(c,[[30,96],[26,66],[40,66],[50,94]],tail);c.stroke()}
   c.beginPath();c.moveTo(10,90);c.quadraticCurveTo(70,74,140,76);c.quadraticCurveTo(178,78,182,92);c.quadraticCurveTo(178,108,140,110);c.lineTo(100,110);c.quadraticCurveTo(50,104,10,96);c.closePath()
@@ -704,11 +732,11 @@ export const plane=({colour='#c4cad0',wing=colour,wings='high',engines=0,nose=tr
   if(cabin){block(c,132,80,20,9,'#26404f');block(c,155,82,8,8,'#26404f')}else{person(c,122,84,'#6b4423',{size:.9})}
   fill(c,[[20,94],[46,94],[34,108],[14,106]],tail);c.stroke()
   if(gear&&!floats){stroke(c,[[122,108],[128,132]],'#4a545c',2.6);stroke(c,[[140,108],[128,132]],'#4a545c',2.2);dot(c,128,134,8,'#23282c');dot(c,128,134,3,'#aab2b8')}
-  near(y,wing);if(wings==='two'){for(const x of [82,102])stroke(c,[[x,74],[x-5,y+36]],'#5b4630',2);near(70,wing)}
-  if(engines)engine(98,y+(wings==='high'?25:20))
+  near(y,wing);if(wings==='two'){for(const [x,d] of [[92,18],[76,42],[104,18],[86,42]])stroke(c,[[x,70+d],[x,y+d]],'#5b4630',2);near(70,wing)}
+  if(engines)engine(90,y+24)
   if(floats){c.beginPath();c.roundRect(82,60,42,12,6);c.fillStyle='#59646c';c.fill();for(const x of [80,126])stroke(c,[[x,48],[x,84]],'#3d2c1ccc',2.6)}
   if(nose)stroke(c,[[185,66],[185,118]],'#3d2c1cdd',3.2)
-  if(letters){letter(c,letters,70,98,11,'#22303a')}
+  if(letters){letter(c,letters,57,98,10,'#22303a')}
 }
 export function capsule(c){
   // Vostok: the round cabin, its instruments and the last stage behind them.

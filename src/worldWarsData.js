@@ -7,6 +7,7 @@ export const themes=[
     ['#history?area=1','ww1.webp',[1],'1914–1918',['Map of the First World War','Karte des Ersten Weltkriegs'],['Fronts on 16 dates, 22 campaigns and all events.','Fronten an 16 Tagen, 22 Feldzüge und alle Ereignisse.']],
     ['#history?area=2','ww2.webp',[2],'1937–1945',['Map of the Second World War','Karte des Zweiten Weltkriegs'],['Who held which land on 17 dates, from Nanjing to Hiroshima.','Wer an 17 Tagen welches Land hielt, von Nanking bis Hiroshima.']],
     ['#armies','start/armies.webp',[1,2],'1914–1945',['The armies compared','Die Armeen im Vergleich'],['Strength, land battles, generals and the dead of the great armies, with tanks and soldiers as models.','Stärke, Landschlachten, Generale und Tote der großen Armeen, mit Panzern und Soldaten als Modellen.']],
+    ['#ships?part=wonder','army/models/maus.webp',[2],'1942–1945',['German Wunderwaffen','Deutsche Wunderwaffen'],['What was built, what was only planned, and who paid for it.','Was gebaut wurde, was nur geplant war und wer dafür bezahlte.']],
     ['#dday','battles/dday-thumb.webp',[2],'1944',['D-Day, Normandy','D-Day, Normandie'],['The landing on five beaches, phase by phase and in 3D.','Die Landung an fünf Stränden, Phase für Phase und in 3D.']],
     ['#omaha','battles/omaha-thumb.webp',[2],'1944',['Omaha Beach','Omaha Beach'],['The beach with the heaviest losses, phase by phase.','Der Strand mit den schwersten Verlusten, Phase für Phase.']]
   ]},
@@ -17,7 +18,8 @@ export const themes=[
     ['#falklands','battles/falklands-thumb.webp',[1],'1914',['Falkland Islands','Falklandinseln'],['Five weeks later the British hunt him down.','Fünf Wochen später stellen ihn die Briten.']],
     ['#jutland','battles/jutland-thumb.webp',[1],'1916',['Jutland','Skagerrak'],['The largest naval battle of the war, on the map and in 3D.','Die größte Seeschlacht des Krieges, auf der Karte und in 3D.']],
     ['#riverplate','battles/riverplate-thumb.webp',[2],'1939',['River Plate','Río de la Plata'],['Three cruisers against the Admiral Graf Spee.','Drei Kreuzer gegen die Admiral Graf Spee.']],
-    ['#history?event=1941 Sinking of the Bismarck','ships/bismarck/feature.webp',[2],'1941',['Hunt for the Bismarck','Jagd auf die Bismarck'],['Two weeks in May, by day and hour.','Zwei Wochen im Mai, Tag für Tag und Stunde für Stunde.']],
+    ['#bismarck','battles/bismarck-thumb.webp',[2],'1941',['Hunt for the Bismarck','Jagd auf die Bismarck'],['Denmark Strait, Swordfish and the last battle, on the map and in 3D.','Dänemarkstraße, Swordfish und das letzte Gefecht, auf der Karte und in 3D.']],
+    ['#history?event=1941 Sinking of the Bismarck','ships/bismarck/feature.webp',[2],'1941',['The hunt by day and hour','Die Jagd Tag für Tag'],['Two weeks in May on the map of the Atlantic.','Zwei Wochen im Mai auf der Karte des Atlantiks.']],
     ['#midway','battles/midway-thumb.webp',[2],'1942',['Midway','Midway'],['Japan loses four carriers in one day.','Japan verliert vier Träger an einem Tag.']],
     ['#leyte','battles/leyte-thumb.webp',[2],'1944',['Leyte Gulf','Golf von Leyte'],['Four battles in two days in the Philippines.','Vier Schlachten in zwei Tagen vor den Philippinen.']]
   ]},

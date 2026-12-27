@@ -4,6 +4,9 @@ import {join} from 'node:path'
 import {promisify} from 'node:util'
 import {gzip} from 'node:zlib'
 import {movable,packable} from './src/files.js'
+import {counts} from './scripts/counts.mjs'
+import {startTexts} from './scripts/start-texts.mjs'
+import {sharpPictures} from './scripts/sharp.mjs'
 
 const pack=promisify(gzip)
 // Packs the data files in the build, so that the website stays under the 1 GB of GitHub Pages and the apps need less
@@ -16,6 +19,13 @@ export async function packFolder(folder){
       await writeFile(path,await pack(await readFile(path)))
     }
   }))
+}
+// Leaves out what this build never shows: the WebP copies of the drawings, which only the Apple TV app reads, straight from
+// public/, and in the apps the articles, which nothing in them links to.
+export async function dropUnused(folder,published){
+  const drawings=(await readdir(join(folder,'inventions'))).filter(file=>/\.webp$/.test(file)&&!/^us\d+\.webp$/.test(file))
+  await Promise.all(drawings.map(file=>rm(join(folder,'inventions',file))))
+  if(!published)await rm(join(folder,'articles'),{recursive:true,force:true})
 }
 // The files that may lie on the second website, each with a hash of its content.
 export async function movables(folder){
@@ -42,7 +52,12 @@ async function second(site,folder){
 }
 let out,media
 export default {
+  define:{__COUNTS__:JSON.stringify(counts()),__SHARP__:JSON.stringify(sharpPictures())},
   plugins:[{
+    name:'start-texts',
+    resolveId:id=>id==='virtual:start-texts'?'\0start-texts':undefined,
+    load:id=>id==='\0start-texts'?'export default '+JSON.stringify(startTexts()):undefined
+  },{
     name:'pack-data',apply:'build',
     async config(){
       media=await second(process.env.MEDIA_SITE,'public')
@@ -51,6 +66,7 @@ export default {
     configResolved(config){out=join(config.root,config.build.outDir)},
     async closeBundle(){
       if(media)await Promise.all(media.gone.map(file=>rm(join(out,file))))
+      await dropUnused(out,!!process.env.MEDIA_SITE)
       await packFolder(out)
     }
   }]

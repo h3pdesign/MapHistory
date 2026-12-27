@@ -1,0 +1,731 @@
+# Famous sailing ships that belong to no journey and no battle of the atlas. Format as in data/ships.txt.
+# = find:<name>   merchant, whaling, pirate and training ships and the great ships before 1600, models in src/navies/sailing.js
+# = war:<name>    warships on the hulls of src/sailHulls.js. model <kind> <hull> <look> <flag> [ports on a side of the lowest gun deck], guns <number>
+
+= war:Sovereign of the Seas | line | england | 1637 | 1697
+built 1637 | Peter Pett, Woolwich | Peter Pett, Woolwich
+model 100 english1637 sovereign redEnsign1660 14
+size 51.1 x 14.7
+guns 102
+rig Three masts, the main mast with royals | Drei Masten, der Großmast mit Royalsegeln
+crew About 600 | Etwa 600
+fate Burnt at Chatham in January 1696 of the old English calendar, set alight by a candle left burning | Im Januar 1696 des alten englischen Kalenders bei Chatham durch eine vergessene Kerze verbrannt
+en King Charles I wanted the largest and most splendid warship in Europe. Phineas Pett designed her and his son Peter built her with three full decks of guns. Thomas Heywood devised the carving, all gilded on black: King Edgar on horseback tramples seven kings at the bow, and Victory stands on the stern between Jason and Hercules. The ship money raised for his fleet helped to turn the country against the king.
+de König Karl I. wollte das größte und prächtigste Kriegsschiff Europas. Phineas Pett entwarf es, sein Sohn Peter baute es mit drei vollen Kanonendecks. Thomas Heywood erdachte das Schnitzwerk, ganz in Gold auf Schwarz: Am Bug reitet König Edgar sieben Könige nieder, am Heck steht die Siegesgöttin zwischen Jason und Herkules. Das Schiffsgeld für seine Flotte brachte das Land gegen den König auf.
+look No plans of the ship survive. The model follows the engraving by John Payne of 1637 and the painting of her stern with Peter Pett from the workshop of Peter Lely: ports, galleries, figures and gilding. Small figures, the far side and the colours of the rails are drawn freely. | Pläne des Schiffs sind nicht erhalten. Das Modell folgt dem Kupferstich von John Payne von 1637 und dem Gemälde ihres Hecks mit Peter Pett aus der Werkstatt von Peter Lely: Pforten, Galerien, Figuren und Vergoldung. Kleine Figuren, die abgewandte Seite und die Farben der Reling sind frei gezeichnet.
+link royal-sovereign-1690
+see https://www.rmg.co.uk/collections/objects/rmgc-object-14422 Royal Museums Greenwich, Peter Pett and the Sovereign of the Seas
+see https://shippingwondersoftheworld.com/sovereign-seas.html Shipping Wonders of the World, Sovereign of the Seas
+see https://www.worldhistory.org/image/15260/the-sovereign-of-the-seas/ World History Encyclopedia, engraving by John Payne
+
+= battle:royal-sovereign-1690
+built 1637 | Woolwich, as Sovereign of the Seas; rebuilt in 1660 and 1685 | Woolwich, als Sovereign of the Seas; umgebaut 1660 und 1685
+fate Burnt at Chatham in January 1696 of the old English calendar | Im Januar 1696 des alten englischen Kalenders bei Chatham verbrannt
+en The Sovereign of the Seas of 1637 in her old age. She was renamed Royal Sovereign under Charles II, rebuilt twice and lost much of her early carving.
+de Die Sovereign of the Seas von 1637 in ihren späten Jahren. Unter Karl II. hieß sie Royal Sovereign, wurde zweimal umgebaut und verlor viel von ihrem frühen Schnitzwerk.
+link sovereign-of-the-seas
+see https://www.rmg.co.uk/collections/objects/rmgc-object-79838 Royal Museums Greenwich, Sovereign of the Seas
+
+= war:La Couronne | line | france | 1636 | 1645
+built 1636 | Charles Morieu, La Roche-Bernard | Charles Morieu, La Roche-Bernard
+model 74 dutch1640 oakBlue bourbon 16
+size 52 x 14.3
+guns 68
+crew 643 | 643
+fate Disarmed in 1641, broken up between 1643 and 1645 | 1641 abgerüstet, zwischen 1643 und 1645 abgewrackt
+en Cardinal Richelieu had France build her own great ships instead of buying them from the Dutch. The Couronne was begun in 1631 on the river Vilaine. She fought at Guetaria in 1638 and sailed against Spain in 1639.
+de Kardinal Richelieu ließ Frankreich eigene große Schiffe bauen, statt sie in den Niederlanden zu kaufen. Die Couronne wurde 1631 an der Vilaine begonnen. Sie kämpfte 1638 bei Guetaria und fuhr 1639 gegen Spanien.
+unsure part
+look The model has her length and breadth. Hull and stern are those of a large ship of her time in the Dutch manner; her own carving is not shown. | Das Modell hat ihre Länge und Breite. Rumpf und Heck sind die eines großen Schiffs ihrer Zeit nach niederländischer Art, ihr eigenes Schnitzwerk ist nicht gezeigt.
+see https://shipstamps.co.uk/forum/viewtopic.php?p=15396 Ship Stamps, La Couronne
+
+= war:Aemilia | line | netherlands | 1637 | 1651
+model 54 dutch1640 oakGreen dutch
+guns 58
+fate Sold to France in 1647, taken by two Spanish warships in June 1651 and brought to Naples | 1647 an Frankreich verkauft, im Juni 1651 von zwei spanischen Kriegsschiffen genommen und nach Neapel gebracht
+en From 1637 the Aemilia carried the flag of Maarten Tromp, who led the Dutch fleet. On 31 October 1639 he destroyed a great Spanish fleet with her in the Downs, off the coast of Kent.
+de Ab 1637 führte die Aemilia die Flagge von Maarten Tromp, der die niederländische Flotte befehligte. Mit ihr vernichtete er am 31. Oktober 1639 eine große spanische Flotte in den Downs vor der Küste von Kent.
+look No measures of the ship were found. The model shows a large Dutch warship of her time. | Maße des Schiffs haben sich nicht gefunden. Das Modell zeigt ein großes niederländisches Kriegsschiff ihrer Zeit.
+see https://mass.cultureelerfgoed.nl/aemilia-2 Cultural Heritage Agency of the Netherlands, Aemilia
+
+= war:Wapen von Hamburg | line | germany | 1669 | 1683
+built 1669 | Hamburg, at the Deichtor | Hamburg, am Deichtor
+model 54 dutch1670 oakBlue -
+size 43.8 x 11.5
+crew 180 near the coast, 220 to 250 on long voyages | 180 an der Küste, 220 bis 250 auf langen Reisen
+fate Burnt and blew up in the roads of Cadiz on the night of 10 October 1683 | In der Nacht des 10. Oktober 1683 auf der Reede von Cádiz verbrannt und in die Luft geflogen
+en Hamburg built two warships to lead its merchant ships in convoy past the corsairs of North Africa. Berend Jacobsen Karpfanger commanded the Wapen von Hamburg. When fire broke out off Cadiz he stayed aboard and died with 64 of his men.
+de Hamburg baute zwei Kriegsschiffe, die seine Handelsschiffe im Geleit an den Korsaren Nordafrikas vorbeiführten. Berend Jacobsen Karpfanger befehligte die Wapen von Hamburg. Als vor Cádiz Feuer ausbrach, blieb er an Bord und starb mit 64 seiner Leute.
+unsure part
+look The length is that of the source. Its breadth of 8.70 metres does not fit a warship of this length, so the model has an estimated 11.5 metres. The red flag of Hamburg with its castle is left out. | Die Länge ist die der Quelle. Deren Breite von 8,70 Metern passt nicht zu einem Kriegsschiff dieser Länge, das Modell hat deshalb geschätzte 11,5 Meter. Die rote Hamburger Flagge mit der Burg fehlt.
+see https://shipstamps.co.uk/forum/viewtopic.php?p=13533 Ship Stamps, Wapen von Hamburg
+
+= war:Ingermanland | line | russia | 1715 | 1738
+built 1715 | Richard Cozens, St Petersburg | Richard Cozens, Sankt Petersburg
+model 64 danish1710 oakGreen russian 12
+size 46 x 12.8
+guns 64
+crew 470 | 470
+fate Beached at Kronstadt in 1738 and later broken up | 1738 bei Kronstadt auf Strand gesetzt und später abgewrackt
+en Peter the Great loved this ship more than any other of his fleet. He flew his flag in her during the campaign against Sweden in 1716 and ordered her to be kept as a memorial. After his death she rotted at Kronstadt.
+de Peter der Große schätzte dieses Schiff mehr als jedes andere seiner Flotte. Im Feldzug gegen Schweden 1716 führte er auf ihm seine Flagge und befahl, es als Denkmal zu erhalten. Nach seinem Tod verfaulte es in Kronstadt.
+look The model has her length and breadth, 151 by 42 feet. The form of hull and stern is that of a Baltic warship of her time. | Das Modell hat ihre Länge und Breite, 151 mal 42 Fuß. Die Form von Rumpf und Heck ist die eines Kriegsschiffs der Ostsee aus ihrer Zeit.
+see https://eng.navalmuseum.ru/news/memorable?id=688 Central Naval Museum, St Petersburg
+see https://shipstamps.co.uk/forum/viewtopic.php?p=8398 Ship Stamps, Ingermanland
+
+= war:Bonhomme Richard | frigate | usa | 1779
+built 1766 | France, as the East Indiaman Duc de Duras | Frankreich, als Ostindienfahrer Duc de Duras
+model frigate - black usa 14
+size 46.3 x 12.2
+guns 40
+crew 375 | 375
+fate Sank off Flamborough Head on 25 September 1779, two days after her victory | Am 25. September 1779 vor Flamborough Head gesunken, zwei Tage nach ihrem Sieg
+en John Paul Jones received the old French merchant ship for the young American navy. On 23 September 1779 he met the British Serapis off the coast of Yorkshire. The ships lay lashed together and fired for more than three hours, until the Serapis struck her flag. Jones went over to his prize, for his own ship could not be saved.
+de John Paul Jones erhielt das alte französische Handelsschiff für die junge amerikanische Marine. Am 23. September 1779 traf er vor Yorkshire auf die britische Serapis. Die Schiffe lagen aneinandergebunden und feuerten mehr als drei Stunden, bis die Serapis die Flagge strich. Jones wechselte auf seine Beute, denn sein eigenes Schiff war nicht zu retten.
+look Length and breadth are those of the US Navy, 152 by 40 feet. No reliable picture of her is known; the model shows a large frigate and leaves out the six guns low in her side. | Länge und Breite nennt die US-Marine, 152 mal 40 Fuß. Ein verlässliches Bild von ihr ist nicht bekannt. Das Modell zeigt eine große Fregatte ohne die sechs Kanonen tief in ihrer Seite.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/b/bonhomme-richard-frigate-i.html Naval History and Heritage Command, Bonhomme Richard
+
+= war:L’Hermione | frigate | france | 1779 | 1793
+built 1779 | Rochefort | Rochefort
+model frigate - yellow1 bourbon 13
+size 44.2 x 11.21
+guns 34
+rig Three masts, the highest 56.5 metres | Drei Masten, der höchste 56,5 Meter
+crew 300 | 300
+fate Wrecked off Le Croisic in 1793 | 1793 vor Le Croisic gestrandet
+en In 1780 the Hermione took the Marquis de Lafayette to America with the news that France would send troops to the rebels. Her replica, built at Rochefort from 1997, sailed to the United States in 2015.
+de 1780 brachte die Hermione den Marquis de La Fayette nach Amerika mit der Nachricht, dass Frankreich den Aufständischen Truppen schicken werde. Ihr Nachbau, ab 1997 in Rochefort gebaut, segelte 2015 in die Vereinigten Staaten.
+unsure part
+look The model has her length and breadth and her 13 ports on a side. Heights, stern and colours are those of a frigate of her time. | Das Modell hat ihre Länge und Breite und ihre 13 Pforten auf jeder Seite. Höhen, Heck und Farben sind die einer Fregatte ihrer Zeit.
+see https://www.universalis.fr/encyclopedie/hermione-fregate/2-l-hermione-du-siecle-des-lumieres/ Encyclopædia Universalis, L’Hermione
+
+= war:Surprise | frigate | britain | 1796 | 1802
+name HMS Surprise | HMS Surprise
+built 1794 | Le Havre, as the French Unité | Le Havre, als französische Unité
+model frigate - yellow1 oldWhite 12
+size 38.4 x 9.65
+guns 28
+crew 200 | 200
+fate Sold in 1802 | 1802 verkauft
+en The Royal Navy took this small French frigate on 20 April 1796. In 1799 her boats cut the Hermione out of a harbour in today’s Venezuela, whose crew had mutinied and killed their officers. Patrick O’Brian made her famous in his novels. The ship at San Diego is a replica of the Rose, renamed for the film.
+de Die Royal Navy nahm diese kleine französische Fregatte am 20. April 1796. 1799 holten ihre Boote die Hermione aus einem Hafen im heutigen Venezuela, deren Mannschaft gemeutert und die Offiziere getötet hatte. Patrick O’Brian machte sie in seinen Romanen berühmt. Das Schiff in San Diego ist ein Nachbau der Rose, der für den Film umbenannt wurde.
+unsure part
+see https://www.ctbasses.com/misc/BruceTrinque/surprise.html Bruce Trinque, HMS Surprise, after Rif Winfield
+see https://sdmaritime.org/visit/the-ships/hms-surprise/ Maritime Museum of San Diego, HMS Surprise
+
+= war:La Méduse | frigate | france | 1810 | 1816
+model frigate - yellow1 bourbon 14
+size 46.9 x 11.9
+guns 40
+fate Ran aground on the bank of Arguin off Mauritania on 2 July 1816 | Am 2. Juli 1816 auf der Bank von Arguin vor Mauretanien aufgelaufen
+en The frigate was taking the new governor and about 400 people to Senegal when her inexperienced captain ran her onto a sandbank. About 150 were put on a raft and left to the sea. When it was found after 13 days, 15 were alive. Théodore Géricault painted them.
+de Die Fregatte brachte den neuen Gouverneur und etwa 400 Menschen in den Senegal, als ihr unerfahrener Kapitän sie auf eine Sandbank setzte. Etwa 150 kamen auf ein Floß und wurden dem Meer überlassen. Als man es nach 13 Tagen fand, lebten noch 15. Théodore Géricault hat sie gemalt.
+look No measures of the ship were found. The model has the usual size of a French frigate of 40 guns. | Maße des Schiffs haben sich nicht gefunden. Das Modell hat die übliche Größe einer französischen Fregatte mit 40 Kanonen.
+see https://passengers.history.sa.gov.au/node/1005205 Passengers in History, South Australian Maritime Museum, Méduse
+see https://www.historytoday.com/archive/medusa-shipwreck History Today, The Medusa Shipwreck
+
+= war:Trincomalee | frigate | britain | 1817
+name HMS Trincomalee | HMS Trincomalee
+built 1817 | East India Company, Bombay | Ostindien-Kompanie, Bombay
+model frigate - chequer white 14
+size 46 x 11.89
+guns 38
+fate Museum ship in Hartlepool | Museumsschiff in Hartlepool
+en She was built of Malabar teak in Bombay, because oak was scarce after the long war. The first plans went down with the Java, which the USS Constitution sank. Later she hunted slave ships in the Atlantic and served in the Pacific. She is one of the oldest warships still afloat.
+de Sie entstand in Bombay aus Teakholz von der Malabarküste, weil Eiche nach dem langen Krieg knapp war. Die ersten Pläne gingen mit der Java unter, die von der USS Constitution versenkt wurde. Später jagte sie Sklavenschiffe im Atlantik und diente im Pazifik. Sie gehört zu den ältesten Kriegsschiffen, die noch schwimmen.
+unsure part
+look Over all she measures 54.86 metres. The gun deck of 46 metres, the length of the model, is an estimate. | Über alles misst sie 54,86 Meter. Das Kanonendeck von 46 Metern, die Länge des Modells, ist geschätzt.
+see https://nationalhistoricships.org.uk/register/497/hms-trincomalee National Historic Ships UK, HMS Trincomalee
+
+= war:Pennsylvania of 1837 | line | usa | 1837 | 1861
+name USS Pennsylvania of 1837 | USS Pennsylvania von 1837
+built 1837 | Samuel Humphreys, Philadelphia Navy Yard | Samuel Humphreys, Marinewerft Philadelphia
+model 136 - white1 usa 16
+size 64 x 17.3
+guns 120
+crew 1,100 | 1.100
+fate Burnt at Norfolk on 20 April 1861 to keep her from the Confederates | Am 20. April 1861 in Norfolk verbrannt, damit die Konföderierten sie nicht bekamen
+en The largest sailing warship of the United States had four decks of guns and ports for 136. She took 16 years to build and made only one voyage, from the Delaware to Norfolk. There she took in new sailors for almost twenty years.
+de Das größte Segelkriegsschiff der Vereinigten Staaten hatte vier Kanonendecks und Pforten für 136 Kanonen. Der Bau dauerte 16 Jahre, und sie machte nur eine Reise, vom Delaware nach Norfolk. Dort nahm sie fast zwanzig Jahre lang neue Matrosen auf.
+unsure part
+look The model has her length and breadth on the hull of a European ship with four decks. | Das Modell hat ihre Länge und Breite auf dem Rumpf eines europäischen Vierdeckers.
+see https://hazegray.org/danfs/line/pennsy.htm Dictionary of American Naval Fighting Ships, Pennsylvania
+
+= find:petervondanzig | sail | germany | 1462 | 1478
+name Peter von Danzig | Peter von Danzig
+built 1462 | Brittany, as Pierre de la Rochelle | Bretagne, als Pierre de la Rochelle
+rig Three masts, about 760 square metres of sail | Drei Masten, etwa 760 Quadratmeter Segel
+crew 50 sailors and 300 soldiers | 50 Seeleute und 300 Soldaten
+fate Wrecked in 1478 | 1478 gestrandet
+en The French ship came to Danzig with salt in 1462, was damaged by a storm and stayed there while her owners quarrelled. The town armed her for the war of the Hanse against England. In 1473 Paul Beneke took a ship with her that carried the Last Judgement by Hans Memling, which has hung in Danzig ever since.
+de Das französische Schiff kam 1462 mit Salz nach Danzig, wurde vom Sturm beschädigt und blieb dort, während die Eigner stritten. Die Stadt rüstete es für den Krieg der Hanse gegen England aus. 1473 nahm Paul Beneke damit ein Schiff, das das Jüngste Gericht von Hans Memling trug. Seitdem hängt es in Danzig.
+unsure part
+look The model shows a carrack with her length and breadth. | Das Modell zeigt eine Karacke mit ihrer Länge und Breite.
+see https://shipstamps.co.uk/forum/viewtopic.php?p=14341 Ship Stamps, Peter von Danzig
+
+= find:maryrose | sail | england | 1511 | 1545
+name Mary Rose of 1511 | Mary Rose von 1511
+built 1511 | Portsmouth | Portsmouth
+rig Four masts | Vier Masten
+crew 415: 200 sailors, 185 soldiers, 30 gunners | 415: 200 Seeleute, 185 Soldaten, 30 Kanoniere
+fate Sank in the Solent on 19 July 1545, raised on 11 October 1982, kept at Portsmouth | Am 19. Juli 1545 im Solent gesunken, am 11. Oktober 1982 gehoben, steht in Portsmouth
+en Henry VIII watched from the shore as his warship heeled over and sank in a fight with the French. Perhaps 25 men were saved, for nets over the decks held the others back. Half of the hull lay in the mud with bows, tools, shoes and dice. The museum shows them beside the wreck.
+de Heinrich VIII. sah vom Ufer aus zu, wie sein Kriegsschiff im Gefecht mit den Franzosen kenterte und sank. Vielleicht 25 Mann überlebten, denn Netze über den Decks hielten die anderen fest. Die Hälfte des Rumpfs lag im Schlick, mit Bögen, Werkzeug, Schuhen und Würfeln. Das Museum zeigt sie neben dem Wrack.
+unsure part
+look The keel was 32 metres long. Length and breadth of the model, 38.5 by 11.4 metres, are estimates. Castles, masts and colours follow the look of great ships of her time. | Der Kiel war 32 Meter lang. Länge und Breite des Modells, 38,5 mal 11,4 Meter, sind geschätzt. Kastelle, Masten und Farben folgen dem Aussehen großer Schiffe ihrer Zeit.
+see https://www.worldhistory.org/Mary_Rose/ World History Encyclopedia, Mary Rose
+see https://www.nationalhistoricships.org.uk/register/1951/mary-rose National Historic Ships UK, Mary Rose
+
+= find:greatmichael | sail | scotland | 1512 | 1514
+name Great Michael | Great Michael
+built 1512 | Newhaven near Edinburgh | Newhaven bei Edinburgh
+crew 300 | 300
+fate Sold to France in 1514 | 1514 an Frankreich verkauft
+en James IV of Scotland had the largest ship of his time built. A chronicler wrote that she wasted all the woods of Fife. After the king fell at Flodden in 1513, Scotland could not pay for her and sold her to France.
+de Jakob IV. von Schottland ließ das größte Schiff seiner Zeit bauen. Ein Chronist schrieb, es habe alle Wälder von Fife verschlungen. Nachdem der König 1513 bei Flodden gefallen war, konnte Schottland es nicht bezahlen und verkaufte es an Frankreich.
+unsure part
+look The length of 240 feet is that of the chronicle and may be too great. The breadth of the model is an estimate, for the 36 feet of the chronicle are perhaps the inner width. | Die Länge von 240 Fuß stammt aus der Chronik und ist vielleicht zu groß. Die Breite des Modells ist geschätzt, denn die 36 Fuß der Chronik meinen vielleicht das innere Maß.
+see https://www.lindandlime.com/ships-of-leith/the-great-michael Ships of Leith, The Great Michael
+
+= find:mars1564 | sail | sweden | 1563 | 1564
+name Mars of 1564 | Mars von 1564
+built 1563 | Sweden, for Erik XIV | Schweden, für Erik XIV.
+fate Exploded off Öland on 31 May 1564, found in 2011 at a depth of 75 metres | Am 31. Mai 1564 vor Öland explodiert, 2011 in 75 Metern Tiefe gefunden
+en The largest warship of the Baltic was called the Matchless. On the second day of a battle with Danes and men of Lübeck she burnt, was boarded and gave up. Then her powder blew up, and 800 to 1,000 men of both sides died. The cold water has kept her hull well.
+de Das größte Kriegsschiff der Ostsee hieß auch die Makellose. Am zweiten Tag einer Schlacht mit Dänen und Lübeckern brannte sie, wurde geentert und ergab sich. Dann flog ihr Pulver in die Luft, und 800 bis 1.000 Mann beider Seiten starben. Das kalte Wasser hat den Rumpf gut erhalten.
+look The size of about 45 by 14 metres comes from the wreck. Castles, masts and colours are drawn like those of other great ships of the time. | Die Größe von etwa 45 mal 14 Metern stammt vom Wrack. Kastelle, Masten und Farben sind nach anderen großen Schiffen der Zeit gezeichnet.
+see https://www.vrak.se/en/explore/dive-deep-among-the-wrecks/1500-talet/1564-mars Vrak, Museum of Wrecks, Mars
+
+= find:madrededeus | sail | portugal | 1592
+name Madre de Deus | Madre de Deus
+crew About 700 aboard | Etwa 700 an Bord
+fate Taken by an English fleet off the Azores in August 1592 and brought to Dartmouth | Im August 1592 vor den Azoren von einer englischen Flotte genommen und nach Dartmouth gebracht
+en The carrack came home from India with more than 500 tons of pepper, cloves, silk, pearls and ebony. England had never seen such a ship. In Dartmouth sailors and townspeople carried off a great part of the cargo before Walter Raleigh, let out of the Tower for it, could restore order.
+de Die Karacke kam mit mehr als 500 Tonnen Pfeffer, Nelken, Seide, Perlen und Ebenholz aus Indien zurück. Ein solches Schiff hatte England noch nie gesehen. In Dartmouth trugen Seeleute und Bürger einen großen Teil der Ladung fort, bevor Walter Raleigh, dafür aus dem Tower entlassen, Ordnung schaffen konnte.
+unsure part
+look The keel was 30.5 metres long and the ship 14 metres broad. The length of 50 metres is an estimate. | Der Kiel war 30,5 Meter lang und das Schiff 14 Meter breit. Die Länge von 50 Metern ist geschätzt.
+see https://www.worldhistory.org/article/1572/the-capture-of-the-treasure-ship-madre-de-deus/ World History Encyclopedia, The Capture of the Treasure Ship Madre de Deus
+
+= find:fluyt | sail | netherlands | 1600 | 1700
+name Dutch fluyt | Niederländische Fleute
+built 1595 | Hoorn, first of her kind | Hoorn, die erste ihrer Art
+rig Three masts, or two on small ships | Drei Masten, auf kleinen Schiffen zwei
+crew Small, one reason for her cheap freight | Klein, ein Grund für ihre billige Fracht
+en The fluyt carried much cargo with few hands: grain and timber from the Baltic, salt, wine and herring. Her belly was round and her deck narrow. The toll in the Danish Sound was long reckoned mainly by the deck, and this shaped her. She helped the Dutch to become the carriers of Europe.
+de Die Fleute trug viel Fracht mit wenigen Leuten: Getreide und Holz aus der Ostsee, Salz, Wein und Heringe. Ihr Bauch war rund und ihr Deck schmal. Der dänische Zoll im Sund wurde lange vor allem nach dem Deck berechnet, und das prägte ihre Form. Mit ihr wurden die Niederländer zu den Frachtfahrern Europas.
+unsure part
+look The model has the size of the Zeehaen of 1639, one of the two ships of Abel Tasman, 30.7 by 7.2 metres. Colours and sails are those usual for the type. | Das Modell hat die Größe der Zeehaen von 1639, eines der beiden Schiffe von Abel Tasman, 30,7 mal 7,2 Meter. Farben und Segel sind die üblichen des Typs.
+see https://www.dhm.de/mediathek/en/ship-types/milestones-in-the-history-of-european-shipbuilding/09-fluyt Deutsches Historisches Museum, Fluyt
+see https://exploration.marinersmuseum.org/watercraft/fluit/ The Mariners’ Museum, Fluit
+
+= find:susanconstant | sail | england | 1607
+name Susan Constant | Susan Constant
+rig Three masts | Drei Masten
+crew 17 and 54 passengers, an estimate | 17 und 54 Reisende, eine Schätzung
+en With the Godspeed and the Discovery she left London on 20 December 1606. On 13 May 1607 the settlers chose the place for Jamestown, the first lasting English settlement in North America. A replica lies there today.
+de Mit der Godspeed und der Discovery verließ sie London am 20. Dezember 1606. Am 13. Mai 1607 wählten die Siedler den Platz für Jamestown, die erste dauerhafte englische Siedlung in Nordamerika. Dort liegt heute ein Nachbau.
+look No picture or plan of the ship is known. The breadth is that of the replica, which measures 35 metres over all; the hull of 29.3 metres is an estimate. | Weder Bild noch Plan des Schiffs ist bekannt. Die Breite ist die des Nachbaus, der über alles 35 Meter misst. Der Rumpf von 29,3 Metern ist geschätzt.
+see https://www.jyfmuseums.org/visit/jamestown-settlement/living-history/ships Jamestown-Yorktown Foundation, Ships
+see https://www.hmdb.org/m.asp?m=40252 Historical Marker Database, Susan Constant
+
+= find:manilagalleon | sail | spain | 1609
+name Manila galleon San Francisco | Manila-Galeone San Francisco
+crew About 400 aboard | Etwa 400 an Bord
+fate Wrecked on the coast of Japan on 30 September 1609 | Am 30. September 1609 an der Küste Japans gestrandet
+en Every year galleons carried silk, porcelain and spices from Manila to Acapulco and brought silver back. This trade joined Asia and America for 250 years. The San Francisco left Cavite on 25 July 1609 and was driven ashore near today’s Onjuku. The people of the village saved most of those aboard.
+de Jedes Jahr brachten Galeonen Seide, Porzellan und Gewürze von Manila nach Acapulco und Silber zurück. Dieser Handel verband Asien und Amerika 250 Jahre lang. Die San Francisco verließ Cavite am 25. Juli 1609 und strandete beim heutigen Onjuku. Die Leute des Dorfs retteten die meisten an Bord.
+unsure part
+look The size of 36.8 by 11.8 metres was worked out by archaeologists after Spanish rules of the time. Colours and sails are drawn freely. | Die Größe von 36,8 mal 11,8 Metern haben Archäologen nach spanischen Bauregeln der Zeit errechnet. Farben und Segel sind frei gezeichnet.
+see https://crossroads-research.net/wp-content/uploads/2025/04/Casaban_Kimura_2022_The_wreck_of_the_galleon_San_Francisco_1609.pdf Casabán and Kimura, The wreck of the galleon San Francisco (1609), 2022
+
+= find:adventuregalley | sail | england | 1696 | 1698
+name Adventure Galley | Adventure Galley
+built 1695 | Deptford | Deptford
+rig Three masts and 46 oars | Drei Masten und 46 Riemen
+crew More than 150 | Mehr als 150
+fate Abandoned as rotten at Sainte-Marie off Madagascar in 1698 | 1698 morsch vor Sainte-Marie bei Madagaskar aufgegeben
+en Captain William Kidd sailed in her to hunt pirates in the Indian Ocean and became one himself in the eyes of his masters. In 1701 he was hanged in London.
+de Kapitän William Kidd fuhr mit ihr aus, um im Indischen Ozean Piraten zu jagen, und wurde in den Augen seiner Auftraggeber selbst einer. 1701 wurde er in London gehängt.
+unsure part
+look Only her 287 tons, 34 guns and 46 oars are known. Length and breadth are estimates, and the oars are not shown. | Bekannt sind nur ihre 287 Tonnen, 34 Kanonen und 46 Riemen. Länge und Breite sind geschätzt, die Riemen sind nicht gezeigt.
+see https://www.worldhistory.org/Captain_Kidd/ World History Encyclopedia, Captain Kidd
+
+= find:whydah | sail | britain | 1716 | 1717
+name Whydah | Whydah
+built 1716 | London | London
+crew 146 pirates at the end | 146 Piraten am Ende
+fate Wrecked off Cape Cod in a storm on the night of 26 April 1717, found in 1984 | In der Nacht des 26. April 1717 im Sturm vor Cape Cod gestrandet, 1984 gefunden
+en The ship was built for the slave trade. On her first voyage 367 Africans were forced aboard, and 312 lived to be sold in Jamaica. On the way home the pirate Samuel Bellamy took her. She is the first pirate wreck to be proved by a find: her bell bears the name.
+de Das Schiff wurde für den Sklavenhandel gebaut. Auf der ersten Reise zwang man 367 Afrikaner an Bord, 312 lebten noch, als sie in Jamaika verkauft wurden. Auf dem Heimweg nahm der Pirat Samuel Bellamy das Schiff. Es ist das erste Piratenwrack, das ein Fund sicher bestimmt: Die Glocke trägt den Namen.
+look The length of about 33.5 metres is known, the breadth is an estimate. The oar ports of a galley are not shown, and the plain black flag stands for the pirates. | Die Länge von etwa 33,5 Metern ist bekannt, die Breite geschätzt. Die Riemenpforten einer Galley sind nicht gezeigt, die schlichte schwarze Flagge steht für die Piraten.
+see https://www.nationalgeographic.com/history/article/whydah-gally-pirate-ship National Geographic, Whydah Gally
+see https://mass.cultureelerfgoed.nl/whydah-gally Cultural Heritage Agency of the Netherlands, Whydah Gally
+
+= find:queenannesrevenge | sail | britain | 1717 | 1718
+name Queen Anne’s Revenge | Queen Anne’s Revenge
+built 1710 | Place not certain, sailed from Nantes as La Concorde | Ort nicht sicher, fuhr von Nantes aus als La Concorde
+fate Ran aground off Beaufort, North Carolina, in the summer of 1718, found in 1996 | Im Sommer 1718 vor Beaufort in North Carolina aufgelaufen, 1996 gefunden
+en As the French slave ship La Concorde she took 516 people aboard at Whydah in July 1717; 61 died on the crossing. Near Martinique the pirate Blackbeard took her and put up to 40 guns on her. With her he blockaded Charleston in May 1718.
+de Als französisches Sklavenschiff La Concorde nahm sie im Juli 1717 in Ouidah 516 Menschen an Bord, 61 starben auf der Überfahrt. Vor Martinique nahm sie der Pirat Blackbeard und rüstete sie mit bis zu 40 Kanonen aus. Mit ihr sperrte er im Mai 1718 den Hafen von Charleston.
+look Neither plan nor picture of the ship is known. Her burden is given as 200 or 300 tons; length and breadth of the model are estimates. The plain black flag stands for the pirates. | Weder Plan noch Bild des Schiffs ist bekannt. Ihre Tragfähigkeit wird mit 200 oder 300 Tonnen angegeben, Länge und Breite des Modells sind geschätzt. Die schlichte schwarze Flagge steht für die Piraten.
+see https://www.qaronline.org/history/ships-journey Queen Anne’s Revenge Project, The Ship’s Journey
+see https://ancientnc.web.unc.edu/exhibits/shipwrecks/queen-annes-revenge/ University of North Carolina, Queen Anne’s Revenge
+see https://mass.cultureelerfgoed.nl/queen-anne-revenge Cultural Heritage Agency of the Netherlands, Queen Anne’s Revenge
+
+= find:amsterdam1748 | sail | netherlands | 1748 | 1749
+name Amsterdam | Amsterdam
+built 1748 | Dutch East India Company, Amsterdam | Niederländische Ostindien-Kompanie, Amsterdam
+crew About 300 aboard | Etwa 300 an Bord
+fate Beached near Hastings on 26 January 1749 on her first voyage; the wreck shows at the lowest tides | Am 26. Januar 1749 auf der ersten Reise bei Hastings auf Strand gesetzt. Das Wrack zeigt sich bei tiefster Ebbe
+en The East Indiaman was bound for Batavia with silver, wine and cloth. In a storm in the Channel she lost her rudder. She sank into the soft beach so quickly that much of her cargo is still inside. A replica has lain at the maritime museum in Amsterdam since 1990.
+de Der Ostindienfahrer sollte mit Silber, Wein und Tuch nach Batavia. Im Sturm verlor er im Kanal das Ruder. Er sank so rasch in den weichen Strand, dass ein großer Teil der Ladung noch darin liegt. Seit 1990 liegt ein Nachbau am Schifffahrtsmuseum in Amsterdam.
+unsure part
+look The length of 42.5 metres, 150 feet of Amsterdam, is known. The breadth is an estimate. | Die Länge von 42,5 Metern, 150 Amsterdamer Fuß, ist bekannt. Die Breite ist geschätzt.
+see https://mass.cultureelerfgoed.nl/amsterdam-1748 Cultural Heritage Agency of the Netherlands, Amsterdam
+
+= find:fredensborg | sail | denmark | 1753 | 1768
+name Slave ship Fredensborg | Sklavenschiff Fredensborg
+built 1753 | Copenhagen, as Cron Prindz Christian | Kopenhagen, als Cron Prindz Christian
+crew 37 at the end | 37 am Ende
+fate Wrecked on Tromøya near Arendal on 1 December 1768, found in 1974 | Am 1. Dezember 1768 an der Insel Tromøya bei Arendal gestrandet, 1974 gefunden
+en On her last voyage she took 265 people from the fort of Christiansborg in today’s Ghana: 158 men, 78 women, 20 boys and 9 girls. About 24 died on the crossing. The others were sold on St Croix and Puerto Rico. Her papers and her wreck make her the best known ship of the Danish-Norwegian slave trade.
+de Auf ihrer letzten Reise brachte sie 265 Menschen aus der Festung Christiansborg im heutigen Ghana fort: 158 Männer, 78 Frauen, 20 Jungen und 9 Mädchen. Etwa 24 starben auf der Überfahrt. Die anderen wurden auf Saint Croix und Puerto Rico verkauft. Durch ihre Akten und ihr Wrack ist sie das bekannteste Schiff des dänisch-norwegischen Sklavenhandels.
+look The length of about 30 metres is known, the breadth is an estimate. The model shows a small merchant frigate of her time. | Die Länge von etwa 30 Metern ist bekannt, die Breite geschätzt. Das Modell zeigt eine kleine Handelsfregatte ihrer Zeit.
+see https://snl.no/Fredensborg_-_dansk-norsk_slaveskip Store norske leksikon, Fredensborg
+see https://digitaltmuseum.org/021028024701 DigitaltMuseum, Fredensborg
+
+= find:boussole | sail | france | 1785 | 1788
+name Boussole | Boussole
+built 1783 | Bayonne, as the storeship Portefaix | Bayonne, als Frachtschiff Portefaix
+crew About 220 on both ships, 19 scientists among them | Etwa 220 auf beiden Schiffen, darunter 19 Gelehrte
+fate Lost on the reef of Vanikoro in 1788 | 1788 am Riff von Vanikoro verloren
+en The Boussole of La Pérouse and her companion Astrolabe left Brest on 1 August 1785 to complete the discoveries of James Cook. They were last seen in March 1788 at Botany Bay. Peter Dillon found out in 1826 and 1827 that both had been wrecked on Vanikoro, in today’s Solomon Islands.
+de Die Boussole von La Pérouse und ihre Begleiterin Astrolabe verließen Brest am 1. August 1785, um die Entdeckungen von James Cook zu vollenden. Zuletzt sah man sie im März 1788 in der Botany Bay. Peter Dillon erfuhr 1826 und 1827, dass beide vor Vanikoro in den heutigen Salomonen gestrandet waren.
+look The model has her size of about 42 by 8.8 metres. The Astrolabe was of nearly the same size. Colours and stern are drawn freely. | Das Modell hat ihre Größe von etwa 42 mal 8,8 Metern. Die Astrolabe war fast gleich groß. Farben und Heck sind frei gezeichnet.
+see https://www.collection-laperouse.fr/en/history La Pérouse Collection, History
+
+= find:terror1813 | sail | britain | 1813 | 1848
+name HMS Terror of 1813 | HMS Terror von 1813
+built 1813 | Topsham, Devon | Topsham, Devon
+rig Three masts, from 1845 a steam engine and a propeller | Drei Masten, ab 1845 Dampfmaschine und Schraube
+fate Abandoned in the ice on 22 April 1848, wreck found in Terror Bay in 2016 | Am 22. April 1848 im Eis verlassen, das Wrack wurde 2016 in der Terror Bay gefunden
+en Built to throw heavy mortar bombs, she was strong enough for the ice. She went to the Arctic with George Back and to Antarctica with James Clark Ross. In 1845 she sailed with the Erebus under John Franklin to find the North-West Passage. None of the men came back.
+de Gebaut, um schwere Mörserbomben zu werfen, war sie stark genug für das Eis. Sie fuhr mit George Back in die Arktis und mit James Clark Ross in die Antarktis. 1845 segelte sie mit der Erebus unter John Franklin aus, um die Nordwestpassage zu finden. Keiner der Männer kehrte zurück.
+look The model has her size, 31 by 8.2 metres, and shows her ready for the ice in 1845. | Das Modell hat ihre Größe, 31 mal 8,2 Meter, und zeigt sie für das Eis gerüstet im Jahr 1845.
+link erebus1845
+see https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/navires-vessels Parks Canada, The vessels
+see https://www.rmg.co.uk/stories/maritime-history/hms-terror-erebus-history-franklin-lost-expedition Royal Museums Greenwich, HMS Terror and Erebus
+
+= find:amistad | small | spain | 1839
+name La Amistad | La Amistad
+rig Schooner with two masts | Schoner mit zwei Masten
+fate Taken off Long Island by the US Navy on 26 August 1839 | Am 26. August 1839 vor Long Island von der US-Marine aufgebracht
+en The coastal schooner was carrying 53 kidnapped Africans from Havana to a plantation in Cuba. Led by Sengbe Pieh they freed themselves on the night of 1 July 1839. The case came before the Supreme Court of the United States, where John Quincy Adams spoke for them. In March 1841 they were declared free, and 35 reached Sierra Leone in 1842.
+de Der Küstenschoner brachte 53 verschleppte Afrikaner von Havanna zu einer Plantage auf Kuba. Unter Sengbe Pieh befreiten sie sich in der Nacht des 1. Juli 1839. Der Fall kam vor den Obersten Gerichtshof der Vereinigten Staaten, wo John Quincy Adams für sie sprach. Im März 1841 wurden sie für frei erklärt, 35 erreichten 1842 Sierra Leone.
+look The length of about 37 metres comes from one source and may include the bowsprit. The breadth is an estimate. | Die Länge von etwa 37 Metern stammt aus einer einzigen Quelle und schließt vielleicht den Bugspriet ein. Die Breite ist geschätzt.
+see https://www.worldhistory.org/Amistad_Seizure/ World History Encyclopedia, Amistad Seizure
+
+= find:charleswmorgan | sail | usa | 1841
+name Charles W. Morgan | Charles W. Morgan
+built 1841 | Jethro and Zachariah Hillman, New Bedford | Jethro und Zachariah Hillman, New Bedford
+rig Three masts, a bark since 1867 | Drei Masten, seit 1867 eine Bark
+crew About 35 | Etwa 35
+fate Museum ship at Mystic Seaport, Connecticut, since 1941 | Seit 1941 Museumsschiff in Mystic Seaport, Connecticut
+en She is the last wooden whaling ship in the world. In 80 years she made 37 voyages, some of them for years on end, and boiled the oil out of the blubber on her deck. The black ports on her side are only painted, to keep pirates away.
+de Sie ist das letzte hölzerne Walfangschiff der Welt. In 80 Jahren machte sie 37 Reisen, manche über Jahre, und kochte an Deck das Öl aus dem Speck. Die schwarzen Pforten an der Seite sind nur gemalt, um Piraten abzuschrecken.
+unsure part
+look The model has her size, 32.6 by 8.4 metres, and the rig of a bark. The ovens on deck are not shown. | Das Modell hat ihre Größe, 32,6 mal 8,4 Meter, und die Takelung einer Bark. Die Öfen an Deck sind nicht gezeigt.
+see https://www.nps.gov/nebe/learn/historyculture/charleswmorgan.htm National Park Service, Charles W. Morgan
+see https://npgallery.nps.gov/GetAsset/47d82682-a766-4eed-afd2-6267989b64f5 National Park Service, National Register, Charles W. Morgan
+
+= find:greatrepublic | sail | usa | 1853 | 1872
+name Great Republic | Great Republic
+built 1853 | Donald McKay, Boston | Donald McKay, Boston
+rig Four-masted bark | Viermastbark
+fate Burnt at New York in December 1853, rebuilt smaller, abandoned off Bermuda on 2 March 1872 | Im Dezember 1853 in New York verbrannt, kleiner wieder aufgebaut, am 2. März 1872 vor Bermuda aufgegeben
+en The largest clipper ever built never sailed as she was meant to. A spark from a burning house set her sails on fire while she was loading for her first voyage. Smaller and with less sail she was still a fast ship, and carried troops for the Union in the Civil War.
+de Der größte Klipper, der je gebaut wurde, segelte nie so, wie er gedacht war. Ein Funke von einem brennenden Haus setzte die Segel in Brand, als er für die erste Reise lud. Kleiner und mit weniger Segeln war das Schiff noch immer schnell und trug im Bürgerkrieg Truppen der Union.
+unsure part
+look The model shows her as built, 335 by 53 feet. | Das Modell zeigt das Schiff, wie es gebaut wurde, 335 mal 53 Fuß.
+see https://shippingwondersoftheworld.com/great-republic.html Shipping Wonders of the World, Great Republic
+
+= find:maryceleste | small | usa | 1861 | 1885
+name Mary Celeste | Mary Celeste
+built 1861 | Spencer’s Island, Nova Scotia, as Amazon | Spencer’s Island, Neuschottland, als Amazon
+rig Brigantine with two masts | Brigantine mit zwei Masten
+crew Eight, with the captain’s wife and daughter | Acht, dazu Frau und Tochter des Kapitäns
+fate Run ashore on purpose off Haiti in 1885 to cheat the insurers | 1885 vor Haiti absichtlich auf Grund gesetzt, um die Versicherung zu betrügen
+en On 5 December 1872 the Dei Gratia found her sailing off the Azores with nobody aboard. The boat was gone, while the cargo of alcohol and food for six months were there. Captain Benjamin Briggs, his family and his seven men were never found. Perhaps they feared that she was sinking and took to the boat.
+de Am 5. Dezember 1872 fand die Dei Gratia sie vor den Azoren unter Segeln, ohne einen Menschen an Bord. Das Boot fehlte, die Ladung Alkohol und Vorräte für sechs Monate waren da. Kapitän Benjamin Briggs, seine Familie und seine sieben Leute wurden nie gefunden. Vielleicht glaubten sie, das Schiff sinke, und gingen ins Boot.
+look Only her 282 tons were found. Length and breadth of the model are estimates. | Gefunden haben sich nur ihre 282 Tonnen. Länge und Breite des Modells sind geschätzt.
+see https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/ Smithsonian Magazine, Abandoned Ship: The Mary Celeste
+see https://www.thecanadianencyclopedia.ca/en/article/mary-celeste The Canadian Encyclopedia, Mary Celeste
+see https://www.cbc.ca/1.6830855 CBC, Mary Celeste
+
+= find:ariel1865 | sail | britain | 1865 | 1872
+name Ariel | Ariel
+built 1865 | Robert Steele, Greenock | Robert Steele, Greenock
+rig Three masts, full-rigged | Drei Masten, Vollschiff
+fate Lost without trace after leaving London on 31 January 1872 | Nach der Abfahrt von London am 31. Januar 1872 spurlos verschwunden
+en In the great tea race of 1866 five clippers hurried from Foochow to London. After 99 days the Ariel and the Taeping came up the Channel side by side. The Taeping docked 25 minutes earlier, and the two captains shared the prize.
+de Beim großen Teerennen von 1866 eilten die Klipper von Fuzhou nach London. Nach 99 Tagen liefen Ariel und Taeping Seite an Seite den Kanal hinauf. Die Taeping lag 25 Minuten früher im Dock, und die beiden Kapitäne teilten sich den Preis.
+look The model has her size, 197.4 by 33.9 feet. The colours are those usual for tea clippers. | Das Modell hat ihre Größe, 197,4 mal 33,9 Fuß. Die Farben sind die üblichen der Teeklipper.
+see https://shipstamps.co.uk/forum/viewtopic.php?p=18106 Ship Stamps, Ariel
+see https://www.smithsonianmag.com/history/the-great-tea-race-of-1866-8209465/ Smithsonian Magazine, The Great Tea Race of 1866
+
+= find:thermopylae | sail | britain | 1868 | 1907
+name Thermopylae | Thermopylae
+built 1868 | Walter Hood, Aberdeen | Walter Hood, Aberdeen
+rig Three masts, full-rigged, a bark from 1892 | Drei Masten, Vollschiff, ab 1892 Bark
+fate Sunk with two torpedoes off the Tagus on 13 October 1907 as the Portuguese Pedro Nunes | Am 13. Oktober 1907 als portugiesische Pedro Nunes vor der Tejomündung mit zwei Torpedos versenkt
+en The green clipper from Aberdeen was the great rival of the Cutty Sark. On her first voyage she reached Melbourne in about 60 days. In 1872 both ships raced home from Shanghai with tea; the Cutty Sark lost her rudder and came in a week later.
+de Der grüne Klipper aus Aberdeen war der große Gegner der Cutty Sark. Auf der ersten Reise erreichte er Melbourne in etwa 60 Tagen. 1872 segelten beide Schiffe mit Tee aus Shanghai um die Wette. Die Cutty Sark verlor das Ruder und kam eine Woche später an.
+look The model has her size, 212 by 36 feet, her green hull and white masts. The gilded scrolls are not shown. | Das Modell hat ihre Größe, 212 mal 36 Fuß, ihren grünen Rumpf und die weißen Masten. Die vergoldeten Ranken sind nicht gezeigt.
+link cuttysark
+see https://emuseum.aberdeencity.gov.uk/objects/99403/thermopylae Aberdeen City Council, Thermopylae
+see https://heritage.lrfoundation.org.uk/blogs/thermopylae-the-fastest-tea-clipper-of-the-19th-century Lloyd’s Register Foundation, Thermopylae
+
+= find:dunedin1874 | sail | britain | 1874 | 1890
+name Dunedin | Dunedin
+built 1874 | Robert Duncan, Port Glasgow | Robert Duncan, Port Glasgow
+rig Three masts, full-rigged | Drei Masten, Vollschiff
+crew 34 and the captain on her last voyage | 34 und der Kapitän auf der letzten Reise
+fate Lost without trace after leaving Oamaru in March 1890 | Nach der Abfahrt von Oamaru im März 1890 spurlos verschwunden
+en In 1881 a cold-air machine driven by steam was built into the sailing ship. On 15 February 1882 she left Port Chalmers with about 5,000 frozen sheep and reached London on 26 May. The meat was good, and New Zealand became a farm for Britain.
+de 1881 baute man in das Segelschiff eine Kaltluftmaschine mit Dampfantrieb ein. Am 15. Februar 1882 verließ es Port Chalmers mit etwa 5.000 gefrorenen Schafen und erreichte am 26. Mai London. Das Fleisch war gut, und Neuseeland wurde zum Bauernhof für Großbritannien.
+look The model has her size, 241 by 36.1 feet. The funnel of the cold-air machine is not shown, and the colours are those usual for iron sailing ships. | Das Modell hat ihre Größe, 241 mal 36,1 Fuß. Der Schornstein der Kältemaschine ist nicht gezeigt, die Farben sind die üblichen eiserner Segelschiffe.
+see https://shipstamps.co.uk/forum/viewtopic.php?p=6664 Ship Stamps, Dunedin
+
+= find:terranova | steam | britain | 1884 | 1943
+name Terra Nova | Terra Nova
+built 1884 | Dundee | Dundee
+rig Bark with three masts and a steam engine | Dreimastbark mit Dampfmaschine
+crew 65 on the way to Antarctica | 65 auf der Fahrt in die Antarktis
+fate Sunk off Greenland in September 1943 after a leak, the crew of 24 was saved | Im September 1943 vor Grönland nach einem Leck versenkt, die 24 Mann wurden gerettet
+en The whaler took Robert Falcon Scott to Antarctica in 1910. In January 1913 she came to fetch the last men and learnt that Scott and his four companions had died on the way back from the Pole. Later she hunted seals again. Her wreck was found in 2012.
+de Der Walfänger brachte Robert Falcon Scott 1910 in die Antarktis. Im Januar 1913 kam er, um die letzten Männer zu holen, und erfuhr, dass Scott und seine vier Begleiter auf dem Rückweg vom Pol gestorben waren. Später ging er wieder auf Robbenfang. Das Wrack wurde 2012 gefunden.
+unsure part
+look The model has her size, 57 by 9.6 metres, and her rig. | Das Modell hat ihre Größe, 57 mal 9,6 Meter, und ihre Takelung.
+see https://www.rmg.co.uk/stories/maritime-history/captain-scotts-ship-terra-nova Royal Museums Greenwich, Captain Scott’s ship the Terra Nova
+see https://www.gracesguide.co.uk/Terra_Nova Grace’s Guide, Terra Nova
+
+= find:rickmerrickmers | sail | germany | 1896
+name Rickmer Rickmers | Rickmer Rickmers
+built 1896 | Rickmers, Geestemünde | Rickmers, Geestemünde
+rig Three masts, a bark since 1904, 2,600 square metres of sail | Drei Masten, seit 1904 Bark, 2.600 Quadratmeter Segel
+fate Museum ship at the St. Pauli piers in Hamburg | Museumsschiff an den Landungsbrücken in Hamburg
+en She carried rice, coal and nitrate, until Portugal seized her in 1916. As the Sagres she trained naval cadets from 1924 and won the race of the tall ships in 1958. Hamburg brought her home in 1983 in exchange for a schooner.
+de Sie trug Reis, Kohle und Salpeter, bis Portugal sie 1916 beschlagnahmte. Als Sagres bildete sie ab 1924 Kadetten aus und gewann 1958 die Regatta der Großsegler. 1983 holte Hamburg sie im Tausch gegen einen Schoner zurück.
+unsure part
+look Over all she measures 97 metres. The hull of the model, 79 by 12.2 metres, is an estimate. | Über alles misst sie 97 Meter. Der Rumpf des Modells, 79 mal 12,2 Meter, ist geschätzt.
+see https://www.yacht.de/yachten/klassiker/museums-grosssegler-rickmer-rickmers-windjammer-fuer-hamburg/ Yacht, Rickmer Rickmers
+
+= find:thomaswlawson | sail | usa | 1902 | 1907
+name Thomas W. Lawson | Thomas W. Lawson
+built 1902 | Fore River, Quincy, Massachusetts | Fore River, Quincy, Massachusetts
+rig Seven masts, 25 sails with about 4,000 square metres | Sieben Masten, 25 Segel mit etwa 4.000 Quadratmetern
+crew 16 to 18 | 16 bis 18
+fate Wrecked off the Isles of Scilly in December 1907, two men were saved | Im Dezember 1907 vor den Scilly-Inseln gestrandet, zwei Mann wurden gerettet
+en She was the only schooner with seven masts. Steam winches raised her sails, so that fewer than twenty men could sail the largest schooner of the world. She was hard to steer. On her first voyage across the Atlantic she was lost with a cargo of oil.
+de Sie war der einzige Schoner mit sieben Masten. Dampfwinden setzten die Segel, sodass weniger als zwanzig Mann den größten Schoner der Welt fuhren. Sie ließ sich schwer steuern. Auf ihrer ersten Fahrt über den Atlantik ging sie mit einer Ladung Öl verloren.
+unsure part
+look The model has her size, 403 by 50 feet, and her seven equal masts. | Das Modell hat ihre Größe, 403 mal 50 Fuß, und ihre sieben gleichen Masten.
+see https://www.freightwaves.com/news/maritime-history-notes-the-worlds-largest-schooner FreightWaves, The world’s largest schooner
+
+= find:herzogincecilie | sail | germany | 1902 | 1936
+name Herzogin Cecilie | Herzogin Cecilie
+built 1902 | Rickmers, Bremerhaven | Rickmers, Bremerhaven
+rig Four-masted bark | Viermastbark
+fate Ran aground off Devon in fog on 25 April 1936 | Am 25. April 1936 im Nebel vor Devon aufgelaufen
+en Norddeutscher Lloyd trained its officers on the white bark. After the First World War she sailed for Gustaf Erikson of Åland and won several races with grain from Australia.
+de Der Norddeutsche Lloyd bildete auf der weißen Bark seine Offiziere aus. Nach dem Ersten Weltkrieg fuhr sie für Gustaf Erikson von Åland und gewann mehrere Wettfahrten mit Weizen aus Australien.
+unsure part
+look The model has her size, 314 by 46 feet, in the white of her first years. | Das Modell hat ihre Größe, 314 mal 46 Fuß, im Weiß ihrer ersten Jahre.
+see https://www.rmg.co.uk/collections/objects/rmgc-object-14875 Royal Museums Greenwich, Herzogin Cecilie
+see https://passengers.history.sa.gov.au/file/27326 Passengers in History, South Australian Maritime Museum
+
+= find:pamir | sail | germany | 1905 | 1957
+name Pamir | Pamir
+built 1905 | Blohm & Voss, Hamburg | Blohm & Voss, Hamburg
+rig Four-masted bark, 32 sails, about 3,800 square metres | Viermastbark, 32 Segel, etwa 3.800 Quadratmeter
+crew 86 on her last voyage | 86 auf der letzten Reise
+fate Sank in a hurricane south-west of the Azores on 21 September 1957 | Am 21. September 1957 in einem Hurrikan südwestlich der Azoren gesunken
+en The Pamir carried nitrate for Laeisz and grain for Gustaf Erikson. New Zealand seized her in 1941 and sent her on ten voyages. In 1949 she was one of the last two ships to bring grain round Cape Horn under sail. As a German training ship she capsized when her cargo of barley shifted. 80 of 86 men died, many of them cadets.
+de Die Pamir trug Salpeter für Laeisz und Weizen für Gustaf Erikson. Neuseeland beschlagnahmte sie 1941 und schickte sie auf zehn Reisen. 1949 war sie eines der beiden letzten Schiffe, die Weizen unter Segeln um Kap Hoorn brachten. Als deutsches Schulschiff kenterte sie, als ihre Ladung Gerste verrutschte. 80 von 86 Mann starben, viele davon Kadetten.
+unsure part
+look The model has the hull length between perpendiculars, 94.5 metres, and her breadth of 14 metres. | Das Modell hat die Länge zwischen den Loten, 94,5 Meter, und ihre Breite von 14 Metern.
+link passat
+see https://urn.dsm.museum/DSA/DSA02_1978_061084_Burmester.pdf Deutsches Schiffahrtsarchiv 2, 1978, Heinz Burmester
+see https://nauticapedia.ca/Gallery/Pamir.php Nauticapedia, The Sailing Ship Pamir
+
+= find:passat | sail | germany | 1911
+name Passat | Passat
+built 1911 | Blohm & Voss, Hamburg | Blohm & Voss, Hamburg
+rig Four-masted bark, 4,100 square metres of sail | Viermastbark, 4.100 Quadratmeter Segel
+crew About 30 as a cargo ship | Etwa 30 als Frachter
+fate Museum ship at Travemünde | Museumsschiff in Travemünde
+en The sister of the Peking sailed round Cape Horn for Laeisz and for Gustaf Erikson. In 1949 she beat the Pamir in the last race with grain. In November 1957, weeks after the Pamir had sunk, her barley shifted too in a storm, and she just reached Lisbon. Lübeck bought her in 1959.
+de Das Schwesterschiff der Peking fuhr für Laeisz und für Gustaf Erikson um Kap Hoorn. 1949 schlug sie die Pamir in der letzten Weizenregatta. Im November 1957, Wochen nach dem Untergang der Pamir, verrutschte auch ihre Gerste im Sturm, und sie erreichte gerade noch Lissabon. Lübeck kaufte sie 1959.
+look The ship is 115 metres long over all. The hull has the size of her sister Peking, 96 by 14.4 metres. | Das Schiff ist über alles 115 Meter lang. Der Rumpf hat die Größe des Schwesterschiffs Peking, 96 mal 14,4 Meter.
+link peking
+see https://www.yacht.de/yachten/klassiker/museums-grosssegler-passat-gluecklichste-der-acht-schwestern/ Yacht, Passat
+
+= find:france2 | sail | france | 1912 | 1922
+name France II | France II
+built 1912 | Chantiers de la Gironde, Bordeaux | Chantiers de la Gironde, Bordeaux
+rig Five-masted bark, 6,350 square metres of sail, two auxiliary engines | Fünfmastbark, 6.350 Quadratmeter Segel, zwei Hilfsmotoren
+fate Drifted onto a reef off New Caledonia on the night of 11 July 1922 in a calm | In der Nacht des 11. Juli 1922 bei Windstille auf ein Riff vor Neukaledonien getrieben
+en With 5,633 tons she was the largest sailing ship of her time. She was built to carry nickel ore from New Caledonia and even had cabins for passengers. Freight had become so cheap that nobody paid to get her off the reef.
+de Mit 5.633 Tonnen war sie das größte Segelschiff ihrer Zeit. Sie sollte Nickelerz aus Neukaledonien bringen und hatte sogar Kabinen für Reisende. Fracht war so billig geworden, dass niemand für ihre Bergung zahlte.
+unsure part
+look Over all she measured 146.5 metres and was 17 metres broad. The hull of 127 metres is an estimate. | Über alles maß sie 146,5 Meter, bei 17 Metern Breite. Der Rumpf von 127 Metern ist geschätzt.
+see https://shipstamps.co.uk/forum/viewtopic.php?p=11023 Ship Stamps, France II
+
+= find:statsraadlehmkuhl | sail | norway | 1914
+name Statsraad Lehmkuhl | Statsraad Lehmkuhl
+built 1914 | Tecklenborg, Geestemünde, as Grossherzog Friedrich August | Tecklenborg, Geestemünde, als Großherzog Friedrich August
+rig Bark with three masts, about 2,200 square metres of sail | Dreimastbark, etwa 2.200 Quadratmeter Segel
+fate Sails from Bergen as a training ship | Fährt von Bergen aus als Schulschiff
+en The German training ship went to Britain after the First World War. In 1921 the former minister Kristofer Lehmkuhl brought her to Bergen. During the German occupation she was called Westwärts. Today she trains cadets of the Norwegian navy and young people.
+de Das deutsche Schulschiff ging nach dem Ersten Weltkrieg an Großbritannien. 1921 holte der frühere Minister Kristofer Lehmkuhl es nach Bergen. Während der deutschen Besatzung hieß es Westwärts. Heute bildet es Kadetten der norwegischen Marine und junge Leute aus.
+look The breadth is 12.6 metres. The hull of 84 metres is an estimate. | Die Breite ist 12,6 Meter. Der Rumpf von 84 Metern ist geschätzt.
+see https://sail.nl/en/ships/statsraad-lehmkuhl SAIL Amsterdam, Statsraad Lehmkuhl
+
+= find:padua | sail | russia | 1926
+name Kruzenshtern, once Padua | Krusenstern, früher Padua
+built 1926 | Tecklenborg, Geestemünde | Tecklenborg, Geestemünde
+rig Four-masted bark, 3,400 square metres of sail | Viermastbark, 3.400 Quadratmeter Segel
+fate Training ship at Kaliningrad | Schulschiff in Kaliningrad
+en The Padua was the last cargo ship with four masts to be built. She made 17 voyages for Laeisz until 1941, to Chile and Australia. In 1946 she went to the Soviet Union and was named after the first Russian to sail round the world.
+de Die Padua war der letzte Frachtsegler mit vier Masten, der gebaut wurde. Bis 1941 machte sie 17 Reisen für Laeisz, nach Chile und Australien. 1946 kam sie an die Sowjetunion und erhielt den Namen des ersten russischen Weltumseglers.
+unsure part
+look Over all she measures 114.5 metres and is 14 metres broad. The hull of 95 metres is an estimate. The model shows her as the Kruzenshtern, with the painted ports. | Über alles misst sie 114,5 Meter, bei 14 Metern Breite. Der Rumpf von 95 Metern ist geschätzt. Das Modell zeigt sie als Krusenstern mit den gemalten Pforten.
+see https://www.bgarf.ru/en/kruzenshtern/about/ Baltic Fishing Fleet State Academy, Kruzenshtern
+
+= find:elcano | sail | spain | 1927
+name Juan Sebastián de Elcano | Juan Sebastián de Elcano
+built 1927 | Echevarrieta y Larrinaga, Cadiz | Echevarrieta y Larrinaga, Cádiz
+rig Schooner with four masts and square sails on the foremast | Schoner mit vier Masten und Rahsegeln am Fockmast
+crew 197 | 197
+fate Training ship of the Spanish Navy | Schulschiff der spanischen Marine
+en Named after the man who brought the first ship round the world, she has trained Spain’s naval officers since 1928. Her masts bear the names of the training ships before her: Blanca, Almansa, Asturias and Nautilus.
+de Benannt nach dem Mann, der das erste Schiff um die Welt nach Hause brachte, bildet sie seit 1928 Spaniens Marineoffiziere aus. Ihre Masten tragen die Namen früherer Schulschiffe: Blanca, Almansa, Asturias und Nautilus.
+look Over all she measures 113.1 metres and is 13 metres broad. The hull of 94 metres is an estimate. | Über alles misst sie 113,1 Meter, bei 13 Metern Breite. Der Rumpf von 94 Metern ist geschätzt.
+see https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/buquessuperficie/prefLang-en/14Buqueescuela Armada Española, Juan Sebastián de Elcano
+
+= find:vespucci | sail | italy | 1931
+name Amerigo Vespucci | Amerigo Vespucci
+built 1931 | Castellammare di Stabia | Castellammare di Stabia
+rig Three masts, full-rigged, 24 sails of hemp, about 2,800 square metres | Drei Masten, Vollschiff, 24 Segel aus Hanf, etwa 2.800 Quadratmeter
+crew 278, up to 480 with cadets | 278, mit Kadetten bis zu 480
+fate Training ship of the Italian Navy | Schulschiff der italienischen Marine
+en Francesco Rotundi designed the training ship like a warship of the early 19th century. The two white bands stand for two decks of guns. Many call her the most beautiful ship in the world.
+de Francesco Rotundi entwarf das Schulschiff wie ein Kriegsschiff des frühen 19. Jahrhunderts. Die beiden weißen Streifen stehen für zwei Kanonendecks. Viele nennen sie das schönste Schiff der Welt.
+look The ship measures 101 metres with the bowsprit, 70 at the waterline, and is about 15 metres broad. The hull of 82 metres is an estimate. The gilded carving is not shown. | Mit Bugspriet misst das Schiff 101 Meter, in der Wasserlinie 70, bei etwa 15 Metern Breite. Der Rumpf von 82 Metern ist geschätzt. Das vergoldete Schnitzwerk ist nicht gezeigt.
+see https://www.marina.difesa.it/noi-siamo-la-marina/pilastro-operativo/mezzi/forze-navali/Pagine/Vespucci_ENG.aspx Marina Militare, Amerigo Vespucci
+
+= find:danmark1933 | sail | denmark | 1933
+name Training ship Danmark | Schulschiff Danmark
+built 1933 | Nakskov | Nakskov
+rig Three masts, full-rigged, 26 sails, 1,632 square metres | Drei Masten, Vollschiff, 26 Segel, 1.632 Quadratmeter
+fate Training ship for the Danish merchant fleet | Schulschiff der dänischen Handelsflotte
+en The Danmark was in the United States when Germany occupied Denmark in 1940. From 1941 to 1945 her Danish crew trained American sailors on her. Today 80 young women and men sail with her each year.
+de Die Danmark war in den Vereinigten Staaten, als Deutschland 1940 Dänemark besetzte. Von 1941 bis 1945 bildete ihre dänische Mannschaft auf ihr amerikanische Seeleute aus. Heute fahren jedes Jahr 80 junge Frauen und Männer mit.
+unsure part
+look The model has the size of her hull, 59.8 by 10 metres. | Das Modell hat die Größe ihres Rumpfs, 59,8 mal 10 Meter.
+see https://lex.dk/Skoleskibet_Danmark Lex, Skoleskibet Danmark
+
+= find:eagle1936 | sail | usa | 1936
+name USCGC Eagle, once Horst Wessel | USCGC Eagle, früher Horst Wessel
+built 1936 | Blohm & Voss, Hamburg | Blohm & Voss, Hamburg
+rig Bark with three masts, 23 sails, about 2,070 square metres | Dreimastbark, 23 Segel, etwa 2.070 Quadratmeter
+crew 58 and up to 150 cadets | 58 und bis zu 150 Kadetten
+fate Training ship of the US Coast Guard at New London | Schulschiff der US-Küstenwache in New London
+en The German navy built her as a sister of the Gorch Fock. In 1946 she went to the United States as reparation, and the Coast Guard sailed her across the Atlantic with the help of her German crew.
+de Die deutsche Marine baute sie als Schwesterschiff der Gorch Fock. 1946 kam sie als Reparation an die Vereinigten Staaten, und die Küstenwache segelte sie mit Hilfe ihrer deutschen Mannschaft über den Atlantik.
+unsure part
+look Over all she measures 90 metres and is 11.9 metres broad. The hull of 81 metres is an estimate. The slanting red stripe of the Coast Guard is not shown. | Über alles misst sie 90 Meter, bei 11,9 Metern Breite. Der Rumpf von 81 Metern ist geschätzt. Der schräge rote Streifen der Küstenwache fehlt.
+link gorchfock
+see https://uscga.edu/wp-content/uploads/2022/02/eagle-press-kit.pdf US Coast Guard Academy, Eagle
+
+= find:sagres | sail | portugal | 1937
+name Sagres, once Albert Leo Schlageter | Sagres, früher Albert Leo Schlageter
+built 1937 | Blohm & Voss, Hamburg | Blohm & Voss, Hamburg
+rig Bark with three masts, about 1,970 square metres of sail | Dreimastbark, etwa 1.970 Quadratmeter Segel
+fate Training ship of the Portuguese Navy | Schulschiff der portugiesischen Marine
+en The third sister of the Gorch Fock was taken by the United States after the war and sailed for Brazil as the Guanabara from 1948. Since 1962 she has been Portuguese. Her sails bear the red cross of the Order of Christ, like those of Vasco da Gama.
+de Das dritte Schiff nach der Gorch Fock nahmen nach dem Krieg die Vereinigten Staaten. Ab 1948 fuhr es als Guanabara für Brasilien, seit 1962 für Portugal. Seine Segel tragen das rote Kreuz des Christusordens wie die von Vasco da Gama.
+unsure part
+look Over all she measures 89.5 metres and is 12 metres broad. The hull of 81 metres is an estimate. | Über alles misst sie 89,5 Meter, bei 12 Metern Breite. Der Rumpf von 81 Metern ist geschätzt.
+link gorchfock
+see https://www.sail.nl/en/ships/nrp-sagres SAIL Amsterdam, NRP Sagres
+
+= find:gorchfock1958 | sail | germany | 1958
+name Gorch Fock of 1958 | Gorch Fock von 1958
+built 1958 | Blohm & Voss, Hamburg | Blohm & Voss, Hamburg
+rig Bark with three masts, 23 sails, about 1,800 square metres | Dreimastbark, 23 Segel, etwa 1.800 Quadratmeter
+crew 80 to 161 and up to 141 cadets | 80 bis 161 und bis zu 141 Kadetten
+fate Training ship of the German Navy at Kiel | Schulschiff der Deutschen Marine in Kiel
+en The young West German navy ordered a new Gorch Fock after the plans of the old one. She entered service on 17 December 1958. Every officer of the navy learns to climb her masts. Repairs begun in 2015 took almost six years and cost far more than planned.
+de Die junge Bundesmarine bestellte eine neue Gorch Fock nach den Plänen der alten. Am 17. Dezember 1958 kam sie in Dienst. Jeder Offizier der Marine lernt, in ihre Masten zu steigen. Eine Reparatur, die 2015 begann, dauerte fast sechs Jahre und kostete weit mehr als geplant.
+unsure part
+look Over all she measures 89.3 metres and is 12 metres broad. The hull of 81 metres is an estimate. | Über alles misst sie 89,3 Meter, bei 12 Metern Breite. Der Rumpf von 81 Metern ist geschätzt.
+link gorchfock
+see https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/segelschulschiff-gorch-fock Bundeswehr, Segelschulschiff Gorch Fock
+
+= war:Friedrich Wilhelm zu Pferde | line | germany | 1681 | 1693
+model 50 dutch1670 oakBlue brandenburg 10
+size 38.1 x 10.4
+guns 50
+built 1681 | Pillau, finished at Königsberg | Pillau, fertiggestellt in Königsberg
+crew 300 in 1687, 160 in 1692 | 300 im Jahr 1687, 160 im Jahr 1692
+fate Burnt off Cape Spartel, Morocco, on 1 November 1693 | Am 1. November 1693 vor Kap Spartel in Marokko verbrannt
+en The largest warship of the small navy of Brandenburg, named after the Great Elector on horseback. She came to Emden in 1685 and guarded merchant ships. In 1692 she sailed to Africa and the West Indies. She did not come home from that voyage.
+de Das größte Kriegsschiff der kleinen brandenburgischen Marine, benannt nach dem Großen Kurfürsten zu Pferde. 1685 kam es nach Emden und schützte Handelsschiffe. 1692 segelte es nach Afrika und in die Karibik. Von dieser Reise kehrte es nicht zurück.
+unsure part
+look The model has her length and breadth on a Dutch hull of her time. The carved horseman at her stern is not shown. | Das Modell hat ihre Länge und Breite auf einem niederländischen Rumpf ihrer Zeit. Der geschnitzte Reiter am Heck ist nicht gezeigt.
+see https://threedecks.org/index.php?display_type=show_ship&id=17557 Three Decks, Friedrich Wilhelm zu Pferde
+
+= war:La Réale | galley | france | 1694 | 1720
+model reale - spain bourbon
+size 57 x 12
+guns 5
+rig Two masts with lateen sails, 48 oars | Zwei Masten mit Lateinsegeln, 48 Riemen
+crew About 400 rowers and 150 soldiers and officers | Etwa 400 Ruderer und 150 Soldaten und Offiziere
+fate Taken out of service in 1720 | 1720 außer Dienst gestellt
+en The flagship of the galleys of Louis XIV, meant above all to show his splendour in the Mediterranean. Convicts and forced men pulled the oars. The gilded carvings of her stern are kept in the Musée national de la Marine in Paris. The corps of the galleys was dissolved in 1748.
+de Das Flaggschiff der Galeeren Ludwigs XIV., das im Mittelmeer vor allem seinen Glanz zeigen sollte. Sträflinge und Gezwungene zogen die Riemen. Die vergoldeten Schnitzereien des Hecks bewahrt das Musée national de la Marine in Paris. 1748 wurde das Korps der Galeeren aufgelöst.
+look The model has her length, her 48 oars and five guns. The breadth of 12 metres is taken over the frame of the oars. The figures of the stern are simplified. Another source counts 800 people aboard. | Das Modell hat ihre Länge, 48 Riemen und fünf Kanonen. Die Breite von 12 Metern ist über den Ruderrahmen gerechnet. Die Figuren am Heck sind vereinfacht. Eine andere Quelle zählt 800 Menschen an Bord.
+see https://www.actu-juridique.fr/culture/vogue-la-reale/ Actu-Juridique, Vogue la Réale
+see https://musee-hardelot.fr/hpi-la-reale.html Musée d’Hardelot, La Réale
+see https://mnm.webmuseo.com/ws/musee-national-marine/app/collection/record/9729 Musée national de la Marine, model of the Réale
+
+= war:Valmy | line | france | 1847 | 1891
+model 120 french1800 white1 french 16
+size 63.9 x 17.04
+guns 116
+built 1847 | Designed by Paul-Marie Leroux | Entworfen von Paul-Marie Leroux
+fate Broken up in 1891 | 1891 abgewrackt
+en The last great three-decker of France and the only one of her class finished as a pure sailing ship. She was a flagship in the Crimean War. From 1863 she trained the young officers of the navy at Brest under the name Borda, until 1890.
+de Der letzte große Dreidecker Frankreichs und der einzige seiner Klasse, der als reines Segelschiff fertig wurde. Im Krimkrieg war er Flaggschiff. Von 1863 bis 1890 bildete er in Brest unter dem Namen Borda die jungen Offiziere der Marine aus.
+unsure part
+look The model has her length at the waterline and her breadth on a French hull of about 1800; her own sides were straighter. | Das Modell hat ihre Länge in der Wasserlinie und ihre Breite auf einem französischen Rumpf um 1800. Ihre eigenen Seiten waren gerader.
+see https://acbx41.over-blog.com/2016/08/valmy-vaisseau-de-120-canons.html Blog acbx41, Valmy, vaisseau de 120 canons
+
+= find:pinta | sail | spain | 1492
+name Pinta | Pinta
+rig Three masts | Drei Masten
+en One of the three ships with which Columbus crossed the Atlantic in 1492, and the fastest of them. Martín Alonso Pinzón commanded her. On 12 October 1492 a sailor aboard her, Rodrigo de Triana, was the first to see land.
+de Eines der drei Schiffe, mit denen Kolumbus 1492 den Atlantik überquerte, und das schnellste. Martín Alonso Pinzón führte es. Am 12. Oktober 1492 sah der Matrose Rodrigo de Triana von Bord aus als Erster Land.
+unsure part
+look No picture or measure of the ship survives. Length and breadth follow the estimate of the historian Carla Rahn Phillips, the rig is that of the Niña after her change in the Canaries. | Weder Bild noch Maße des Schiffs sind erhalten. Länge und Breite folgen der Schätzung der Historikerin Carla Rahn Phillips, die Takelung ist die der Niña nach dem Umbau auf den Kanaren.
+link nina
+see http://columbuslandfall.com/ccnav/ships.shtml Columbus Navigation, Columbus’s Ships
+
+= find:botafogo | sail | portugal | 1534 | 1550
+name São João Baptista, called Botafogo | São João Baptista, genannt Botafogo
+built 1534 | Portugal | Portugal
+en The great galleon of Portugal was thought the strongest warship of her time; 366 bronze guns are named, most of them surely small. In 1535 she led the attack on Tunis for Charles V under the Infante Luís. Her ram is said to have broken the chain before La Goletta. Botafogo means spitfire.
+de Die große Galeone Portugals galt als stärkstes Kriegsschiff ihrer Zeit. Genannt werden 366 bronzene Geschütze, die meisten sicher klein. 1535 führte sie unter dem Infanten Luís den Angriff auf Tunis für Karl V. an. Ihr Sporn soll die Kette vor La Goletta gesprengt haben. Botafogo heißt Feuerspeier.
+unsure part
+look No measures of the ship are known. The size of the model is an estimate for about 1,000 tons, and it shows fewer guns. | Maße des Schiffs sind nicht bekannt. Die Größe des Modells ist für etwa 1.000 Tonnen geschätzt, und es zeigt weniger Geschütze.
+see http://espacoememoria.blogspot.com/2014/06/o-galeao-sao-joao-baptista-de-alcunha-o.html Espaço e Memória, O galeão São João Baptista
+see https://techhistorian.com/largest-galleon-ever-built/ Tech Historian, largest galleon ever built
+
+= find:jesuslubeck | sail | england | 1544 | 1568
+name Jesus of Lübeck | Jesus von Lübeck
+rig Four masts | Vier Masten
+fate Lost in the fight of San Juan de Ulúa, Mexico, on 23 September 1568 | Am 23. September 1568 im Gefecht von San Juan de Ulúa in Mexiko verloren
+en Henry VIII bought the great ship of 700 tons for his navy. Queen Elizabeth lent her to John Hawkins, who carried about 600 enslaved Africans to South America on his voyage of 1564. On the next voyage he anchored in a Mexican harbour, where a Spanish fleet attacked. Of six English ships only the Minion and the Judith came away.
+de Heinrich VIII. kaufte das große Schiff von 700 Tonnen für seine Flotte. Königin Elisabeth lieh es John Hawkins, der auf seiner Fahrt von 1564 etwa 600 versklavte Afrikaner nach Südamerika brachte. Auf der nächsten Fahrt ankerte er in einem mexikanischen Hafen, wo ihn eine spanische Flotte angriff. Von sechs englischen Schiffen entkamen nur die Minion und die Judith.
+unsure part
+look No measures of the ship were found. The model has the size of the Mary Rose, which was about as large. | Maße des Schiffs haben sich nicht gefunden. Das Modell hat die Größe der Mary Rose, die etwa gleich groß war.
+link maryrose
+see https://www.worldhistory.org/John_Hawkins/ World History Encyclopedia, John Hawkins
+see https://www.loc.gov/collections/sir-francis-drake/articles-and-essays/drake-biography/the-unfortunate-voyage/ Library of Congress, The Unfortunate Voyage
+
+= find:heemskerck | sail | netherlands | 1638
+name Heemskerck | Heemskerck
+built 1638 | Probably Amsterdam, for the East India Company | Wohl Amsterdam, für die Ostindien-Kompanie
+rig Three masts | Drei Masten
+crew 60 | 60
+en Abel Tasman’s flagship. With this armed yacht and the fluyt Zeehaen he left Batavia in August 1642, sighted Tasmania on 24 November and New Zealand on 13 December. Such yachts were small, fast warships of the Company that scouted and carried a little cargo.
+de Das Flaggschiff von Abel Tasman. Mit dieser bewaffneten Jacht und der Fleute Zeehaen verließ er im August 1642 Batavia, sichtete am 24. November Tasmanien und am 13. Dezember Neuseeland. Solche Jachten waren kleine, schnelle Kriegsschiffe der Kompanie, die erkundeten und etwas Fracht trugen.
+unsure part
+look The model has her size, 106 by 24 Amsterdam feet, about 30 by 6.8 metres. The colours are estimates. | Das Modell hat ihre Größe, 106 mal 24 Amsterdamer Fuß, etwa 30 mal 6,8 Meter. Die Farben sind geschätzt.
+link fluyt
+see https://artitec.nl/de-heemskerck/ Artitec, De Heemskerck
+see https://paperspast.natlib.govt.nz/periodicals/TPRSNZ1895-28.2.5.1.15 National Library of New Zealand, Transactions 1895
+
+= find:astrolabe1811 | sail | france | 1811 | 1851
+name Astrolabe of Dumont d’Urville | Astrolabe von Dumont d’Urville
+built 1811 | A storeship, first named Coquille | Ein Lastschiff, zuerst Coquille genannt
+rig Three masts | Drei Masten
+en As the Coquille she sailed round the world under Duperrey from 1822 to 1825. Renamed after the lost ship of La Pérouse, she went out under Dumont d’Urville, who found the place of that wreck at Vanikoro in 1828. From 1837 to 1840 she sailed with the Zélée to the Antarctic, where he named Adélie Land after his wife.
+de Als Coquille umsegelte sie von 1822 bis 1825 unter Duperrey die Welt. Nach dem verschollenen Schiff von La Pérouse umbenannt, fuhr sie unter Dumont d’Urville, der 1828 bei Vanikoro die Stelle jenes Schiffbruchs fand. Von 1837 bis 1840 segelte sie mit der Zélée in die Antarktis, wo er das Adélieland nach seiner Frau benannte.
+look The model has her size, 31 by 8.7 metres, and her 14 guns. The colours are estimates. | Das Modell hat ihre Größe, 31 mal 8,7 Meter, und ihre 14 Kanonen. Die Farben sind geschätzt.
+link boussole
+see https://www.patrimoine-histoire.fr/Maquettes/Astrolabe.htm Patrimoine-Histoire, L’Astrolabe de Dumont d’Urville
+see https://www.maritime-museum.org/upper-deck/lastrolabe-2/ Maritime Museum, L’Astrolabe
+
+= find:lightning1854 | sail | britain | 1854 | 1869
+name Lightning | Lightning
+built 1854 | Donald McKay, East Boston | Donald McKay, East Boston
+rig Three masts, full-rigged | Drei Masten, Vollschiff
+fate Burnt at Geelong, Australia, on 31 October 1869 while loading wool | Am 31. Oktober 1869 beim Laden von Wolle in Geelong in Australien verbrannt
+en On 1 March 1854, on her first voyage, the log gave a run of 436 sea miles in one day, the longest noted by a sailing ship until then. McKay had built her in Boston for the Black Ball Line of Liverpool. On 16 voyages she took about 5,600 people to Victoria and came home with gold and wool.
+de Am 1. März 1854 verzeichnete das Logbuch auf ihrer ersten Reise 436 Seemeilen an einem Tag, mehr als je zuvor bei einem Segelschiff. McKay hatte sie in Boston für die Black Ball Line aus Liverpool gebaut. Auf 16 Reisen brachte sie etwa 5.600 Menschen nach Victoria und kam mit Gold und Wolle zurück.
+look The model has her size, 226 by 44 feet. The colours are estimates. | Das Modell hat ihre Größe, 226 mal 44 Fuß. Die Farben sind geschätzt.
+link flyingcloud
+see https://collections.museumsvictoria.com.au/items/1346739 Museums Victoria, model of the Lightning
+see http://www.bruzelius.info/Nautica/Ships/Clippers/Lightning(1854).html Lars Bruzelius, Lightning
+
+= find:taeping | sail | britain | 1863 | 1871
+name Taeping | Taeping
+built 1863 | Robert Steele, Greenock | Robert Steele, Greenock
+rig Three masts, full-rigged | Drei Masten, Vollschiff
+fate Wrecked on Ladd Reef in the South China Sea on 22 September 1871 | Am 22. September 1871 auf dem Ladd-Riff im Südchinesischen Meer gestrandet
+en In the great tea race of 1866 she and the Ariel left Foochow at the end of May and reached London on the same evening, 99 days later. They docked within half an hour of each other. In 1867 the Taeping was the first ship home with the new tea.
+de Beim großen Teerennen von 1866 verließen sie und die Ariel Ende Mai Futschou und erreichten London 99 Tage später am selben Abend. Sie machten innerhalb einer halben Stunde fest. 1867 war die Taeping mit dem neuen Tee als erstes Schiff zu Hause.
+look The model has her size, 183 feet 7 inches by 31 feet 1 inch. The colours are estimates. | Das Modell hat ihre Größe, 183 Fuß 7 Zoll mal 31 Fuß 1 Zoll. Die Farben sind geschätzt.
+link ariel1865
+see http://www.bruzelius.info/Nautica/Ships/Clippers/Taeping(1863).html Lars Bruzelius, Taeping
+
+= find:potosi1895 | sail | germany | 1895 | 1925
+name Potosi | Potosi
+built 1895 | J. C. Tecklenborg, Geestemünde | J. C. Tecklenborg, Geestemünde
+rig Five-masted bark | Fünfmastbark
+fate Her coal caught fire off Patagonia on 16 September 1925 as the Chilean Flora; an Argentine cruiser sank the wreck on 19 October | Als chilenische Flora geriet am 16. September 1925 vor Patagonien ihre Kohle in Brand; ein argentinischer Kreuzer versenkte das Wrack am 19. Oktober
+en The first five-masted bark of the shipping company Laeisz, whose ships all had names with P. Under Robert Hilgendorf she fetched nitrate from Chile round Cape Horn. In 1914 she was held in Valparaíso and never sailed for Laeisz again.
+de Die erste Fünfmastbark der Reederei Laeisz, deren Schiffe alle Namen mit P trugen. Unter Robert Hilgendorf holte sie um Kap Hoorn Salpeter aus Chile. 1914 wurde sie in Valparaíso festgehalten und fuhr nie wieder für Laeisz.
+unsure part
+look The model has her size, 111.6 by 15.1 metres. The colours are those of the Laeisz ships. | Das Modell hat ihre Größe, 111,6 mal 15,1 Meter. Die Farben sind die der Laeisz-Schiffe.
+link preussen
+see https://bob.plord.net/Ships/MS-2/Germany/Potosi.html Bob Plord, Potosi
+
+= find:pommern1903 | sail | finland | 1903
+name Pommern | Pommern
+built 1903 | J. Reid & Co., Port Glasgow, as Mneme | J. Reid & Co., Port Glasgow, als Mneme
+rig Four-masted bark, 28 sails, 3,240 square metres | Viermastbark, 28 Segel, 3.240 Quadratmeter
+crew 26 | 26
+fate Museum ship in Mariehamn on Åland since 1953 | Seit 1953 Museumsschiff in Mariehamn auf Åland
+en She carried nitrate from Chile for German owners and from 1923 wheat from Australia for Gustaf Erikson of Åland. His children gave her to the town of Mariehamn. Her museum calls her the only four-masted bark in the world that is still in her original state.
+de Für deutsche Eigner trug sie Salpeter aus Chile und ab 1923 Weizen aus Australien für Gustaf Erikson von Åland. Seine Kinder schenkten sie der Stadt Mariehamn. Ihr Museum nennt sie die einzige Viermastbark der Welt, die noch im ursprünglichen Zustand ist.
+look The model has her size, 94.7 by 13.2 metres, and flies the Finnish flag. The colours are estimates. | Das Modell hat ihre Größe, 94,7 mal 13,2 Meter, und führt die finnische Flagge. Die Farben sind geschätzt.
+link pamir
+see https://www.pommern.ax/en/tall-ship-pommern/ Pommern, Tall ship Pommern
+see https://www.rmg.co.uk/collections/objects/rmgc-object-67312 Royal Museums Greenwich, Pommern
+
+= find:niobe1913 | sail | germany | 1913 | 1932
+name Niobe, training ship | Niobe, Segelschulschiff
+built 1913 | Frederikshavn, Denmark, as the four-masted schooner Morten Jensen | Frederikshavn in Dänemark, als Viermastschoner Morten Jensen
+rig Three masts after 1923, 16 sails, 953 square metres | Drei Masten ab 1923, 16 Segel, 953 Quadratmeter
+crew 34 and 65 to 80 cadets | 34 und 65 bis 80 Kadetten
+fate Capsized in a squall in the Fehmarn Belt on 26 July 1932 | Am 26. Juli 1932 im Fehmarnbelt in einer Bö gekentert
+en The training ship of the German navy was struck by a sudden squall on the way from Kiel to Warnemünde and sank within minutes. 69 men died, 40 were saved by the steamer Theresia L. M. Russ. The Gorch Fock of 1933 was built after this disaster to be much safer.
+de Das Schulschiff der Reichsmarine wurde auf dem Weg von Kiel nach Warnemünde von einer plötzlichen Bö getroffen und sank in wenigen Minuten. 69 Männer starben, 40 rettete der Dampfer Theresia L. M. Russ. Nach diesem Unglück wurde 1933 die viel sicherere Gorch Fock gebaut.
+unsure part
+look The model has the size after the conversion, 46.1 by 9.2 metres. How the sails were divided among the masts is an estimate, and so is the colour. | Das Modell hat die Größe nach dem Umbau, 46,1 mal 9,2 Meter. Die Verteilung der Segel auf die Masten ist geschätzt, ebenso die Farbe.
+link gorchfock
+see https://kiel-wiki.de/Niobe Kiel-Wiki, Niobe
+see https://www.baken-net.de/niobe.htm Baken-Net, Niobe

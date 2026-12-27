@@ -4,6 +4,40 @@ The tab Art holds 229 works by 136 artists and unknown masters, from the sixth c
 
 The same works are events of History of the World. The theme **Culture and art** shows them all. The other themes show them once "Art and music" is chosen among the topics of the page Events, which is off at first. A search that finds nothing else also finds them while the switch is off.
 
+## The museum
+
+The works hang in twenty halls, by period and school. `data/art/hang.txt` names the halls with the colour of their wall, their frame and introduction, and below each its works in the order in which they hang, with kind and size. `python3 scripts/art_hang.py` puts this into `public/art/art.json`. A new work needs a line there.
+
+- `src/museums.js` lists the museums of the site. The section on the start page and the row at the top of each museum (`museumNav`) come from it. A new museum needs a line there and the row on its page.
+- `src/museum.js` and `src/museum.css` build halls, labels, plinths, glass cases and the plan of the halls for any section. `src/art.js` adds frames and sizes, `src/pictureZoom.js` the enlarging in the large view, `src/trueSize.js` the drawing beside a visitor or a hand.
+- The slider beside the plan of the halls (`sizeSlider` in `src/museum.js`) makes everything on show in all museums, and in the gallery of ships, from 60 to 180 percent of the usual size. It sets `--show` on the page. A style sheet that gives a thing in a hall its size multiplies it with `--show`, and `--stand` follows a little for plinths and gaps. The size is kept for the next visit.
+- On the wall a larger work is a larger picture, but evened out (`onTheWall` in `src/art.js`). The true proportion stands on the page of the work.
+- The page of a work and the large view show it as in the hall, but large and without the room: in its frame, or free on a plinth or under glass, with its label. The works below it stand and hang the same way (`display` in `src/museum.js`, for any section).
+- Statues, vessels and most altarpieces are freed from the background of their photograph by `scripts/art_cut.py`, small for the halls and up to 1200 pixels for their pages. Outlines drawn by hand help where the program fails, and doors taken at a slant are set straight. The credit says that the picture is cut out. Paintings with arches lose the blank corners of their photograph, and diptychs and triptychs get a frame for each panel (`PANELS`). The cut pictures stay under the licence of the photograph. What cannot be cut out cleanly stands there as a model: the Pergamon Altar, Trajan's Column, the pulpit in Pisa, the Angelic Salutation and the Altar of the Holy Blood.
+- Frames are drawn for the period and are not those of the museums. Wall paintings sit in a moulding of plaster.
+- Sizes are given as height by width. On 27 December 2026 they were compared with Wikidata: 166 agree within 3.5 percent. Where Wikidata has none or another one, the size is shown only if a museum or the easel texts below support it, or the picture shows that Wikidata means the frame, one panel, another version or has exchanged height and width. All others carry `~` and only decide how large the work hangs.
+
+### Works in 3D
+
+What cannot be freed from its photograph, or is too large for one, stands as a model that visitors turn by hand. The photograph is one tap away.
+
+- `src/artModels.js` lists these works by their id and holds the view of a page: `ID:async()=>(await import('./sculptures/NAME.js')).build()`. In `data/art/hang.txt` such a work is a statue (`o`).
+- `build()` gives `{group,box,look:[angle,height,zoom],level,note,sources,stops,ready,dispose}`: metres, y up, standing on y=0, with materials of its own. `level` is one of `src/certainty.js`. `note` (English, German) says what is measured, reconstructed and simplified, `sources` are pairs of text and address.
+- `stops` are the details that "Look around" goes through: `{name,text,eye,at}`, or `path(t)` that gives `{eye,at}` for t from 0 to 1 and `long` in milliseconds.
+- A work with many parts can also give, all optional: `chapter` for its stops (then "All parts" lists them and the text stands below the picture), `more` (what research says or doubts), `place` (link and its text), `count`, `state`; and for the model `pick(ray)` (which stop a tap opens), `focus(index)` and `states:{list,now,show(id)}`.
+- `src/artStage.js` shows a model. It draws only when something moves and the shadows once. A model with textures that arrive later calls what it was given in `ready(redraw)`.
+- `scripts/art-model-pictures.mjs` draws the pictures for the halls and lists from the model. Run `scripts/art_hang.py` afterwards.
+- `src/sculptures/kit.js` has what models share: marble, mouldings, Ionic columns, walls in relief, statues. Figures are carved by `scripts/sculpt`: `figure.py` builds bodies, clothes, horses, wings and snakes from distances, `poses.py` puts them into poses, and one file per work (`pergamon.py`) places them and writes `public/art/models`. A relief is two pictures, the directions of its surface and its heights.
+- Pergamon Altar: measures after Hoepfner (1996) and the museums, listed on its page. The figures follow the types and the order on the frieze, they are no copies of the slabs. `python3 scripts/sculpt/pergamon.py` takes two to three minutes, `--fast` is for a look, `--roof` for the roof figures only.
+- Pulpit in Pisa (`pisa.py`): 4.65 m high, reliefs of 85 by 113 cm, the rest read off photographs. Angelic Salutation (`stoss.py`): painted wood. `paint()` gives each part of a figure a number, and `PALETTE` in `stoss.js` its colour.
+- Altar of the Holy Blood (`riemenschneider.py`): about 9 m high, limewood without paint. `crumple()` breaks the robes into sharp folds and gives the wood seven shades, dark in the depths.
+- Trajan's Column: `src/sculptures/trajan.js` builds it, `trajanScenes.js` holds the texts of 155 scenes and 13 parts in both languages, `trajanBand.json` where scenes and ledges lie, `public/art/trajan` the pictures. The scripts are not in the repository, they lie in the project files (`tools/trajans-column`).
+  - Measures: base 6.155 m, shaft 26.5 m, 35.07 m to the platform, drums, 185 steps and windows after Martines and Coulston in *Columna Traiani* (2017) and the University of St Andrews. The windows of the stair served as a check of the winding: they fall within a few centimetres of their place.
+  - Relief: the photographs of Conrad Cichorius (1896 to 1900) after plaster casts, in the public domain, from the reprint scanned as [TrajansColumn](https://archive.org/details/TrajansColumn). Only his photographs are used, no text or other picture of that book. They are joined into one band. The depth is worked out from the light, so it is an estimate. From afar one picture serves all, near by 93 sharper ones load as needed, at most 22 at a time, 10 on phones.
+  - Base and capital: engravings by Piranesi (Image courtesy of the University of Tokyo General Library, cut out and changed) and, for three sides, by Pietro Santi Bartoli (1672, Getty Research Institute). Which of his pictures belongs to which side is a guess.
+  - Estimated: eagles, both statues, the inner core of the stair, Trajan's height.
+  - Scenes are numbered as Cichorius did. Texts are our own, after his commentary, Pollen (1874), Coulston and Cassius Dio.
+
 ## At the easel
 
 Under "At the easel" an artist paints one of the works, layer by layer, while the story, the pigments and a map stand beside it. `src/ateliers/index.js` lists these works by their id, and a file each holds chapters, layers and the studio. `src/atelier.js` shows the scene and `src/painting.js` paints: it works out how each layer looks from the finished picture and uncovers it with computed brush strokes. The link is `#art?paint=ID`. `src/paintersAtWork.js` is the row that shows the painters on the start page and above the works and artists of this section, where Vermeer comes first. In lists and on the page of an artist a brush marks the paintings that have a studio, and there a tap on the picture opens it.
@@ -14,9 +48,9 @@ Under "At the easel" an artist paints one of the works, layer by layer, while th
 
 ### Add a painting
 
-1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people. If there is none, use the portrait of the Art section: `left` or `right` in `studios.json` adds a wall beside it, `stand` a wooden easel, `fade` blends the edge into the wall and `oval` fills the corners of an oval portrait.
+1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people. If there is none, use the portrait of the Art section: `left` or `right` in `studios.json` adds a wall beside it, `stand` a wooden easel, `fade` blends the edge into the wall, `oval` and `arch` fill the corners of an oval or arched portrait, and `dots` blurs those of an engraving, which also makes the file smaller.
 2. Describe the cutout, the arm and the canvas in `data/art/ateliers/studios.json` and the layers in `regions.json`, then run `scripts/ateliers/studio.py` and `parts.py`. They write `public/art/atelier/ID`, `src/ateliers/rooms.json` and `src/ateliers/outlines`.
-3. Write the chapters in `src/ateliers/NAME.js` with `story()` and add the work to `src/ateliers/index.js`, also to `easels` for the start page. Then make its two covers there with `scripts/ateliers/covers.mjs` and look at them, some studios need a view of their own.
+3. Write the chapters in `src/ateliers/NAME.js` with `story()`, with `detail` or `details` for the note "Good to know" below a chapter: size, technique and place of the picture in the first, then only knowledge that the chapter does not give. Add the work to `src/ateliers/index.js`, also to `easels` for the start page. Then make its two covers there with `scripts/ateliers/covers.mjs` and look at them, some studios need a view of their own.
 4. `node --test src/atelier.test.js` finds missing layers, pictures and texts. Look at every chapter, above all at the arm.
 
 ### Studios and sources of the other paintings
@@ -64,6 +98,28 @@ The studio pictures come from Wikimedia Commons and are changed. All are in the 
 | David | Self-portrait, 1794 | Fondation Napoléon, University of Utah Pressbooks |
 | Turner | Self-portrait, c. 1799 | National Gallery |
 | Constable | Portrait by Daniel Gardner, 1796, photograph by Stephencdickson, CC BY-SA 4.0 | National Gallery |
+| Bellini | Portrait of the Art section, `public/art/artists` | National Gallery |
+| Giorgione | Portrait of the Art section, `public/art/artists` | Finestre sull'Arte |
+| Michelangelo | Portrait of the Art section, `public/art/artists` | National Geographic, Colalucci (University of Bologna) |
+| Cranach | Portrait of the Art section, `public/art/artists` | Cranach Digital Archive (DE_KSVC_M417) |
+| Tintoretto | Portrait of the Art section, `public/art/artists` | Save Venice |
+| Veronese | Portrait of the Art section, `public/art/artists` | The Art Post Blog |
+| Arcimboldo | Portrait of the Art section, `public/art/artists` | Skokloster Castle |
+| Fontana | Portrait of the Art section, `public/art/artists` | Antiques Trade Gazette (second portrait, 2023) |
+| Carracci | Portrait of the Art section, `public/art/artists` | Apollo Magazine |
+| van Dyck | Portrait of the Art section, `public/art/artists` | The History of Art, after Ducos, Louvre 2023 |
+| Steen | Portrait of the Art section, `public/art/artists` | Smarthistory |
+| Murillo | Portrait of the Art section, `public/art/artists` | DailyArt Magazine |
+| Claude | Portrait of the Art section, `public/art/artists` | National Gallery |
+| Chardin | Portrait of the Art section, `public/art/artists` | National Gallery |
+| Fragonard | Portrait of the Art section, `public/art/artists` | Wallace Collection, Artnet |
+| Liotard | Portrait of the Art section, `public/art/artists` | Apollo Magazine, Meer |
+| Gainsborough | Portrait of the Art section, `public/art/artists` | National Gallery (Egerton 2000) |
+| Kauffmann | Portrait of the Art section, `public/art/artists` | The Art Story, Bavarian State Painting Collections |
+| Menzel | Portrait of the Art section, `public/art/artists` | Staatliche Museen zu Berlin, Art at Berlin |
+| Bryullov | Portrait of the Art section, `public/art/artists` | Russian Museum, Russian Life |
+
+**Good to know.** Sizes, materials and most facts of the notes come from the museums: National Gallery (catalogues by Campbell 1998, Egerton 2000 and Foister 2024 for van Eyck, Hogarth, Stubbs, Wright, Constable, Turner and Holbein), Uffizi, Louvre (Focus on the Mona Lisa, restoration of Liberty), Metropolitan Museum, National Gallery of Art, Prado, Rijksmuseum (Operation Night Watch), Mauritshuis, Kunsthistorisches Museum, Bavarian State Painting Collections, Wallace Collection, Malmaison, Musée de l'Armée, Staatliche Museen zu Berlin, Kunst Museum Winterthur, Tate, Tretyakov Gallery Magazine and C2RMF (press file on the Burial at Ornans). Besides these: Finestre sull'Arte (plants of the Primavera, after Moggi), Smarthistory, DailyArt Magazine, The Eclectic Light Company, Dictionary of Pastellists, The History of Art and The Moscow Times. Well-known events, such as thefts, loans and later copies, are from general knowledge and were not checked one by one.
 | Géricault | Portrait by Horace Vernet, c. 1822 | Paris Atlas |
 | Delacroix | Self-portrait, c. 1837 | The History of Art, Smithsonian Magazine |
 | Spitzweg | Self-portrait, c. 1842 | Bavarian State Painting Collections, Berliner Zeitung |

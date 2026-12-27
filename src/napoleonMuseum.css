@@ -1,0 +1,147 @@
+/* The Napoleon museum. museum.css has the halls and plinths. Here stand the entrance, the frames and the page of a piece (.nmPiece). */
+#napoleon{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface);--gilt:linear-gradient(135deg,#f0d68c,#a97a26 30%,#e3bf66 52%,#8d6118 78%,#d9b159)}
+#napoleon[open]{display:flex;flex-direction:column}
+#napoleon [hidden]{display:none!important}
+#napoleon>:is(header,nav,.nmTools,.hallPlan){flex:none}
+#napoleon h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#napoleon.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#napoleon section{padding:0;border:0}
+#napoleon .hallHead h2{display:block}
+.nmTools{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.nmTools input{flex:0 1 280px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.nmTools [role=status]{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.nmWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#dcd9d1,#14130f)}
+.nmNone{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+
+/* The entrance: green silk of the Empire style with golden bees, and four objects on a ledge. */
+.nmDoor{position:relative;overflow:clip;color:#f6edd6;background:radial-gradient(ellipse 60% 85% at 50% 55%,#2e6d4ecc,#0000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23d8b45a' opacity='.34'%3E%3Cg id='b'%3E%3Cellipse cx='18' cy='20' rx='2' ry='5'/%3E%3Ccircle cx='18' cy='13.4' r='1.7'/%3E%3Cellipse cx='14.4' cy='20.5' rx='1.6' ry='4.6' transform='rotate(28 14.4 17)'/%3E%3Cellipse cx='21.6' cy='20.5' rx='1.6' ry='4.6' transform='rotate(-28 21.6 17)'/%3E%3C/g%3E%3Cuse href='%23b' x='36' y='36'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(#0f3a29,#1d5a40)}
+.nmDoor>div:first-child{max-width:760px;margin:auto;padding:36px 24px 4px;text-align:center}
+#napoleon .nmDoor h2{display:block;height:auto;margin:0 0 12px;font:normal 44px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.nmDoor p{margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.nmWaysIn{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+#napoleon .nmWaysIn button{height:38px;padding:0 15px;border:1px solid #e3c473a6;border-radius:19px;background:#0a2a1db8;color:#f6e6b8;font-size:13px;font-weight:570}
+#napoleon .nmWaysIn button:hover{background:#14442fe6;border-color:#f3dc98}
+.nmLedge{display:flex;justify-content:center;align-items:end;gap:6px 52px;padding:14px 20px 0;background:linear-gradient(#0000 calc(100% - 46px),#f1eadc 0 calc(100% - 38px),#c9bfa9 0 calc(100% - 34px),#e3dac6 0)}
+#napoleon .nmLedge button{flex:0 1 200px;min-width:0;flex-direction:column;justify-content:end;gap:0;height:auto;padding:0;border-radius:2px;color:#2f261c;background:none}
+.nmLedge img{display:block;width:auto;max-width:100%;height:auto;max-height:230px;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 5px #0007);transition:transform .25s}
+@media(hover:hover){.nmLedge button:hover img{transform:translateY(-3px)}}
+.nmLedge span{display:grid;place-items:center;height:46px;padding-top:9px;font:normal 15px/1.1 var(--serif);text-align:center}
+
+/* The battles of a war as a line of dots, light for the Allies and gold for Napoleon */
+.nmCourse{max-width:1180px;padding:18px 24px 30px;margin:auto;color:inherit}
+.nmCourse ol{display:flex;margin:0;padding:0 0 6px;list-style:none;overflow-x:auto;scrollbar-width:thin}
+.nmCourse li{flex:1 0 86px;position:relative;text-align:center}
+.nmCourse li:before{content:"";position:absolute;left:0;right:0;top:6px;border-top:2px solid;opacity:.35}
+.nmCourse li:first-child:before{left:50%}.nmCourse li:last-child:before{right:50%}
+.nmCourse a{position:relative;display:block;padding:22px 3px 6px;color:inherit;font-size:13px;font-weight:570;text-decoration:none}
+.nmCourse a:hover{text-decoration:underline}
+.nmCourse small{display:block;font-size:12px;font-weight:400;opacity:.8}
+.nmCourse a:before,.nmCourse p span:before{content:"";box-sizing:border-box;width:14px;height:14px;border:2px solid #26241f;border-radius:50%;background:#fff}
+.nmCourse a:before{position:absolute;left:calc(50% - 7px);top:0}
+.nmCourse .his a:before,.nmCourse span.his:before{background:#d9a93a}
+.nmCourse p{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:8px 0 0!important;font-size:12.5px!important}
+.nmCourse p span{display:inline-flex;align-items:center;gap:6px}
+
+/* Gilded frames. --ratio is width by height of the picture, and all paintings get about the same area. */
+.nmFrame{box-sizing:border-box;padding:11px;background:var(--gilt);box-shadow:0 10px 18px -5px #0009,0 1px 2px #0007,inset 0 0 0 1px #5e3f0c80,inset 0 0 0 9px #7b551a40;line-height:0}
+.nmFrame img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #3b270a,0 0 6px #000b}
+.hall .nmFrame{width:calc(clamp(190px,300px*pow(var(--ratio),.5),420px)*var(--show));max-width:calc(100vw - 40px)}
+.hall .nmPortrait{width:calc(clamp(118px,178px*pow(var(--ratio),.5),190px)*var(--show));padding:8px}
+#napoleon .hallWall .exhibitLabel{max-width:max(180px,calc(220px*var(--show)))}
+.nmSheet{box-sizing:border-box;width:calc(620px*var(--show));max-width:calc(100vw - 40px);padding:14px;background:#f3ecd9;border:9px solid #3d2a1c;box-shadow:0 10px 18px -5px #0009}
+.nmSheet svg{display:block;width:100%;height:auto}
+#napoleon .hallFloor{--row:390px;--floorTone:#7b5f45}
+#napoleon .hallFloor .exhibit{padding-inline:calc(12px*var(--stand))}
+.nmWall .hallFloor img.exhibitThing{width:auto;height:auto;max-width:min(calc(270px*var(--show)),calc(100vw - 40px));max-height:calc(var(--high) - var(--base));object-fit:contain;object-position:bottom}
+#napoleon .hallFloor .exhibitLabel{align-self:center;width:calc(228px*var(--show));max-width:calc(100vw - 32px);min-width:0}
+
+.nmPiece{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);height:100%;background:var(--surface)}
+.nmShow{position:relative;display:grid;place-items:center;min-width:0;min-height:0;container-type:size;background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 24%),#0000),linear-gradient(color-mix(in oklab,var(--wall),#000 24%),color-mix(in oklab,var(--wall),#000 44%))}
+.nmFrame.large{--pad:clamp(10px,2cqw,22px);padding:var(--pad);width:min(92cqw,calc(90cqh*var(--ratio)));max-width:1680px}
+.nm-person .nmFrame.large{width:min(86cqw,calc(86cqh*var(--ratio)),560px)}
+.nmStage{position:absolute;inset:0;overflow:hidden}
+.nmStage canvas{display:block;width:100%;height:100%;cursor:grab;outline-offset:-3px}
+.nmStage canvas:active{cursor:grabbing}
+.nmWait{position:absolute;inset:0;display:grid;place-items:center}
+.nmWait img{max-width:70%;max-height:70%;width:auto;height:auto;opacity:.5;filter:blur(1px)}
+.nmKeys{display:flex;align-items:center;justify-content:center;gap:10px}
+.nmArms{position:absolute;left:0;right:0;bottom:14px;flex-wrap:wrap}
+#napoleon .nmKeys button{height:42px;padding:0 16px;gap:8px;border-radius:21px;border:1px solid #ffffff38;background:#0f1a1cd9;color:#f1f4f0;font-size:13px;font-weight:570}
+#napoleon .nmKeys button.icon{width:42px;padding:0}
+#napoleon .nmKeys button:hover:not(:disabled){background:#26383be6}
+#napoleon .nmKeys button:disabled{opacity:.4}
+.nmDots{min-width:48px;text-align:center;color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
+
+.nmTold{overflow:auto;padding:16px 26px 26px}
+.nmWays{display:flex;align-items:center;gap:4px;margin:0 -8px 16px}
+#napoleon .nmHome{height:auto;min-height:34px;padding:4px 10px 4px 5px;gap:8px;font-size:12.5px;font-weight:570;text-align:left}
+.nmHome i{display:grid;place-items:center;flex:none;min-width:24px;height:24px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
+#napoleon .nmTold h2{display:block;height:auto;margin:0;font:normal 33px/1.12 var(--serif);letter-spacing:-.6px;overflow-wrap:break-word;text-wrap:balance}
+.nmTold p{margin:13px 0 0;font-size:15.5px;line-height:1.62;text-wrap:pretty}
+#napoleon .nmTold .nmWhat{margin-top:9px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.nmLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.nmLinks:empty{display:none}
+#napoleon .nmLink{display:inline-flex;align-items:center;gap:8px;height:auto;min-height:38px;box-sizing:border-box;padding:6px 13px;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent);font-size:13px;font-weight:570;line-height:1.25;text-align:left;text-decoration:none}
+#napoleon .nmLink:hover{border-color:var(--accent);background:var(--tint)}
+.nmLink svg{flex:none;width:17px;height:17px}
+#napoleon .nmTold .nmSource{margin-top:24px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.nmSource a{color:inherit;overflow-wrap:anywhere}
+.nmSource svg{width:11px;height:11px;margin-left:3px}
+#napoleon .nmTold a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Minard's chart: brown on the way there and black on the way back, as on his sheet. */
+.nmChart line{stroke-linecap:round}
+.nmChart .out{stroke:#d9a975}
+.nmChart .back{stroke:#2a2522}
+.nmChart .nmIdle{opacity:.17}
+.nmChart .cold{fill:none;stroke:#3c6c9a;stroke-width:1.6}
+.nmChart circle.cold{fill:#3c6c9a;stroke:none}
+.nmChart text{font:15px/1 var(--serif);fill:#41352a;text-anchor:middle}
+.nmChart .town{paint-order:stroke;stroke:#f3ecd9;stroke-width:4px;stroke-linejoin:round}
+.nmChart .degrees{font:12px/1 system-ui,sans-serif;fill:#2d5c88}
+.nmChart .now{fill:#b3261e;stroke:#fff;stroke-width:2.5}
+.nm-march .nmShow{container-type:normal}
+.nmMarch{display:grid;gap:14px;width:min(94%,1180px)}
+.nmMarch .nmChart{display:block;width:100%;height:auto;max-height:calc(100dvh - 250px);background:#f3ecd9;border:10px solid #3d2a1c;box-sizing:border-box;box-shadow:0 14px 22px -8px #000a}
+.nmSlide{min-width:0;overflow-x:auto;scrollbar-width:none}
+.nmMen{margin:0;color:#fff;text-align:center;font-size:17px}
+.nmMen b{font:normal 40px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+.nmMen small{display:block;margin-top:3px;font-size:13.5px;color:#ffffffc9}
+.nmStep{min-height:170px}
+#napoleon .nmTold h3{margin:20px 0 0;font:normal 22px/1.2 var(--serif)}
+.nmStep p{margin-top:8px}
+.nmSteps{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+#napoleon .nmSteps button{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:8px;width:100%;height:auto;min-height:40px;padding:7px 8px;border:0;border-radius:6px;background:none;color:var(--text);font-size:13px;font-weight:450;text-align:left}
+#napoleon .nmSteps button:hover{background:var(--tint)}
+#napoleon .nmSteps [aria-current]{background:var(--tint);color:var(--accent);font-weight:600}
+.nmSteps small{color:var(--muted);font-size:12px}
+.nmSteps b{font-weight:600;font-variant-numeric:tabular-nums}
+
+@media(max-width:800px){
+  .nmTools{padding:8px 12px}
+  .nmTools input{flex:1}
+  .nmDoor>div:first-child{padding:26px 18px 4px}
+  #napoleon .nmDoor h2{font-size:31px}
+  .nmDoor p{font-size:14.5px}
+  #napoleon .nmWaysIn button{height:36px;padding:0 12px;font-size:12.5px}
+  .nmLedge{gap:4px 22px;padding-inline:14px}
+  .nmLedge button:nth-child(n+4){display:none}
+  .nmLedge img{max-height:140px}
+  .nmLedge span{font-size:13px}
+  .hall .nmFrame{width:calc(clamp(150px,220px*pow(var(--ratio),.5),320px)*var(--show))}
+  .hall .nmPortrait{width:calc(clamp(96px,136px*pow(var(--ratio),.5),150px)*var(--show))}
+  #napoleon .hallWall .exhibitLabel{max-width:max(142px,calc(150px*var(--show)))}
+  #napoleon .hallFloor{--row:300px}
+  .nmWall .hallFloor img.exhibitThing{max-width:min(calc(158px*var(--show)),calc(100vw - 40px))}
+  #napoleon .hallFloor .exhibitLabel{width:calc(158px*var(--show))}
+  .nmPiece{display:block;height:auto}
+  .nmShow{height:min(52dvh,420px)}
+  .nm-march .nmShow{height:auto;padding:16px 0 14px}
+  .nmTold{padding:12px 18px 26px}
+  #napoleon .nmTold h2{font-size:28px}
+  .nmMen b{font-size:31px}
+  .nmMarch .nmChart{border-width:5px}
+  .nmSlide .nmChart{width:760px;max-height:none}
+  .nmStep{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.nmLedge img{transition:none}}

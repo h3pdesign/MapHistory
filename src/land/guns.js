@@ -52,8 +52,9 @@ export const guns={
   'gb-light':{cal:.105,barrel:3.885,wheel:.9,high:1.05,back:.28,paint:['#5a6347'],tilt:.35,mount:'box',trail:3.1,recoil:'both',tyre:'rubber',track:1.45,brake:'double',disc:true},
   'us-m777':{cal:.155,barrel:6.1,wheel:1,high:1.05,back:.25,paint:['#7c7657'],tilt:.35,mount:'split',trail:3.2,recoil:'both',tyre:'rubber',track:2.2,brake:'double'}
 }
-export function buildGun(id,fine=1){
-  const g=guns[id],k=landKit(fine),{at,add,loft,box,bar,tube,ball,turned,ring,made}=k,P=[g.paint.length>1&&fine===1?g.paint:g.paint[0],'paint'],R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel
+/** The light gun that stands on the battlefields. The fine one of the register comes from fineGuns.js, which the battles need not load. */
+export function buildGun(id,fine=.34){
+  const g=guns[id],k=landKit(fine),{at,add,loft,box,bar,tube,ball,turned,ring,made}=k,P=[g.paint[0],'paint'],R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel
   const wheel=(x,z,r,tyre,s)=>at([x,r,z],[0,0,0],()=>{
     if(tyre==='wood'){
       ring([0,0,0],r-.035,.036,P,[],56);ring([0,0,0],r-.007,.016,dark,[],56)

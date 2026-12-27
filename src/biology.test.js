@@ -1,0 +1,99 @@
+import {woman} from './biology/woman.js'
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {Box3} from 'three'
+import {animals,halls} from './biology/animals.js'
+import {models,planOf} from './biology/models.js'
+import {creature} from './biology/creature.js'
+import {layers,parts} from './biology/anatomy.js'
+import {beginnings,touches} from './biology/touchList.js'
+import {makers} from './biology/lifeModels.js'
+import {models as lifeList,organs,weeks} from './biology/lifeTexts.js'
+
+const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
+const events=new Set(readdirSync(new URL('../data/',import.meta.url)).filter(f=>f.startsWith('chronology')).flatMap(f=>read('../data/'+f).split('\n')).map(row=>{const [head,en]=row.split('|');return head.replace('~','').split(' ')[0]+' '+en}))
+
+test('every animal has a hall, a story in two languages, a source, a model and a picture',()=>{
+  const stills=JSON.parse(read('./biology/stills.json'))
+  assert.equal(new Set(animals.map(a=>a.id)).size,animals.length)
+  for(const {id,hall,name,what,text,size,source,href,event} of animals){
+    assert.ok(halls.some(h=>h.id===hall),id)
+    for(const pair of [name,what,text,size])assert.ok(pair.length===2&&pair.every(s=>s?.length>1),id)
+    assert.ok(source&&/^https:\/\//.test(href)&&!/wikipedia/.test(href),id)
+    assert.ok(models[id],id+' has no model')
+    assert.equal(stills[id]?.length,2,id+' has no picture')
+    assert.ok(existsSync(new URL(`../public/biology/animals/${id}.webp`,import.meta.url)),id)
+    if(event)assert.ok(events.has(event),id+': no event '+event)
+  }
+  assert.deepEqual(Object.keys(models).sort(),animals.map(a=>a.id).sort())
+})
+
+test('every model builds, moves and stays finite',()=>{
+  for(const {id} of animals){
+    const animal=creature(planOf(id),{fine:34})
+    animal.turn(1.3,1,1)
+    const box=new Box3().setFromObject(animal.group,true)
+    assert.ok([...box.min.toArray(),...box.max.toArray()].every(v=>Number.isFinite(v)&&Math.abs(v)<40),id)
+    // What walks stands on the ground.
+    if(!planOf(id).sea&&!planOf(id).air)assert.ok(Math.abs(animal.box.min.y)<animal.box.max.y*.06,id+' hovers at '+animal.box.min.y)
+  }
+})
+
+test('coats have their hairs, and an animal passes smoothly from standing to running',()=>{
+  for(const id of ['marengo','hachiko','dolly','cherami','mammoth','trex']){
+    const animal=creature(planOf(id),{fine:34,hairs:400}),[skin,hair]=animal.group.children,bones=skin.skeleton.bones,was=bones.map(b=>b.rotation.z)
+    assert.equal(!!hair,id!=='trex',id)
+    if(hair){assert.ok(hair.geometry.instanceCount>20,id);assert.ok([...hair.geometry.attributes.root.array,...hair.geometry.attributes.way.array].every(Number.isFinite),id)}
+    for(let i=0;i<240;i++){
+      animal.turn(i/60,Math.min(2,i/40),0,1/60)
+      bones.forEach((b,k)=>{assert.ok(Math.abs(b.rotation.z-was[k])<.45,id+': '+b.name+' jerks');was[k]=b.rotation.z})
+    }
+  }
+})
+
+test('every part of the body has its shape and every shape its text',()=>{
+  const index=JSON.parse(read('../public/biology/body/index.json'))
+  for(const {id} of layers)assert.deepEqual(index[id].map(row=>row[0]).sort(),parts.filter(p=>p.layer===id).map(p=>p.id).sort(),id)
+  for(const {id,name,text} of parts)assert.ok([...name,...text].every(s=>s?.length>1),id)
+})
+
+test('the woman is shaped from the measured man: wider arch and hips, narrower shoulders, no point torn away',()=>{
+  const wider=(x,y,z,layer='bones')=>woman(x,y,z,layer)[0]/x
+  assert.ok(wider(.035,.765,.07)>1.1&&wider(.13,1.33,.07)<.9&&wider(.12,.9,.05)>1)
+  assert.ok(woman(0,1.6,.1,'bones')[0]===0)
+  for(const layer of ['skin','muscles','bones','organs','blood'])for(let y=.01;y<1.64;y+=.01)for(let x=.005;x<.34;x+=.005){
+    const a=woman(x,y,.08,layer),b=woman(x+.001,y+.001,.081,layer)
+    assert.ok(a.every(Number.isFinite)&&Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.006,`${layer} ${x} ${y}`)
+  }
+})
+
+test('every exhibit is drawn, named in two languages, and leads to a part of the body',()=>{
+  for(const [list,file] of [[touches,'touch'],[beginnings,'beginning']]){
+    const code=read(`./biology/${file}.js`)
+    for(const {id,title,hint,organ} of list){
+      assert.ok(code.includes(`export function ${id}(s){`),id)
+      assert.ok([...title,...hint].length===4,id)
+      if(organ)assert.ok(parts.some(p=>p.id===organ),organ)
+    }
+  }
+})
+
+test('the discoveries about the body lead to entries of the museum of science',()=>{
+  const source=[['bodyWing','found'],['lifeWing','lifeFound']].map(([file,list])=>read(`./biology/${file}.js`).split(`const ${list}=[[`)[1].split(']]')[0]).join('],['),keys=[...source.matchAll(/(?:^|\[)'(-?\d+ (?:[^'\\]|\\')+)',/g)].map(m=>m[1].replaceAll("\\'","'"))
+  assert.ok(keys.length>=15)
+  const entries=new Set(JSON.parse(read('../public/science/science.json')).rows.map(r=>r[0]+' '+r[1]))
+  for(const key of keys)assert.ok(entries.has(key),key)
+})
+
+test('every model of the beginning of life builds, and each number on it has a text in two languages',()=>{
+  for(const {id,parts:own,steps} of lifeList){
+    const model=id==='child'?makers.child(weeks.slice(1))():makers[id](),shown=new Set
+    for(let i=0;i<(id==='child'?weeks.length-1:steps?.length||1);i+=id==='child'?5:1){model.jump?.(i);for(const [part,at] of Object.entries(model.marks)){assert.ok(own.includes(part)&&at.every(Number.isFinite),id+' '+part);shown.add(part)}}
+    assert.deepEqual([...shown].sort(),[...own].sort(),id)
+    const box=new Box3().setFromObject(model.group);assert.ok([...box.min.toArray(),...box.max.toArray()].every(Number.isFinite),id)
+  }
+  const drawn=[...read('./biology/lifeWing.js').matchAll(/\[\d+,\d+,'(\w+)'\]/g)].map(m=>m[1])
+  assert.ok(drawn.length>20)
+  for(const id of [...drawn,...lifeList.flatMap(m=>m.parts)])assert.ok(organs[id]?.length===4&&organs[id].every(s=>s.length>1),id)
+})

@@ -1,7 +1,10 @@
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Rotate3d,X} from 'lucide'
 import {language} from './i18n.js'
+import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
+import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import {portrait} from './explorers.js'
 import {nameOf,views} from './aviationMap.js'
 import {craft,craftBy,craftOf,craftPicture,crewOf,firmOf,firms,people,personOf} from './aviationData.js'
@@ -28,7 +31,7 @@ const image=(p,alt='')=>Object.assign(make('img'),{src:craftPicture(p.id),alt,lo
 /** Opens the overview. start is a view, an id of src/aviationData.js, or what place() kept. */
 export function openAviationOverview(root,{visit},start='aircraft'){
   const el=make('dialog','ordersOverview raidsOverview aviationOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),total=make('span')
-  const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const backText=make('span'),back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),backText),close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='aircraft',open=null,stage=null,turn=0,scrolled=0
   el.tabIndex=body.tabIndex=-1
   heading.id='aviationTitle'
@@ -75,7 +78,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     return [make('p','overviewLead',t('Men and women who dared to be the first, in the order of their great flights. Several paid with their lives.','Männer und Frauen, die sich als Erste trauten, in der Reihenfolge ihrer großen Flüge. Mehrere bezahlten mit dem Leben.')),
       make('div','firmTiles',...people.map(p=>press('firmTile',()=>visitPage(p),make('span','firmYears',String(p.year)),make('strong','',nameOf(p)),make('small','',t(...p.land)),p.craft.length>0&&make('span','firmCraft',...flownBy(p).map(c=>image(c))))))]
   }
-  function quiet(){stage?.dispose();stage=null;turn++}
+  function quiet(){leaveFullScreen();stage?.dispose();stage=null;turn++}
   const visitPage=what=>{leaving();page(what)}
   const page=what=>(craftOf(what.id)?planePage:what.kind==='P'?crewPage:firmPage)(what)
   const order=()=>craftOf(open.id)?groups.flatMap(([g])=>craft.filter(p=>p.group===g).sort((a,b)=>a.year-b.year)):open.kind==='P'?people:firms.filter(f=>f.kind===open.kind)
@@ -116,10 +119,11 @@ export function openAviationOverview(root,{visit},start='aircraft'){
       links:p.links.map(([name,url])=>link(name,url))}))
     show(p,about)
     const own=turn
-    Promise.all([import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{planeStage},{buildEarlyPlane}])=>{
+    import('./airRegister.js').then(({planeSure})=>about.querySelector('h2').after(sureMark(...planeSure(p.id))))
+    Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildEarlyPlane}])=>{
       if(own!==turn||!host.isConnected)return
       stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.year,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
-      host.classList.add('ready');hint.hidden=false
+      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}),fullScreenButton(host));host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }
   function firmPage(f){
@@ -138,11 +142,12 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     show(p,about)
   }
   const step=by=>{const all=order(),next=all[all.indexOf(open)+by];if(next)page(next)}
+  const shut=detailPage({name:'aviation',view:el,open:()=>!back.hidden&&'page',close:()=>choose(view)})
   el.onkeydown=e=>{
-    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();goBack()}
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();shut()||goBack()}
     else if(open&&!e.target.closest('canvas')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>{quiet();el.remove()})
   // What the way back shows again.
   el.place=()=>{

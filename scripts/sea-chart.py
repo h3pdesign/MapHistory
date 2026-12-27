@@ -173,6 +173,8 @@ CHARTS = {
                       note='South Atlantic', names=[(120, 250, 'East Falkland'), (150, 128, 'Port Stanley'), (330, 760, 'South Atlantic')]),
     'riverplate': dict(metres=640, height=760, west=-57.05, north=-33.75, degree=(91800, 111200), outline=True, miles=40, title=['RIVER PLATE', '13 to 17 December 1939'], at=(880, 560), rose=(560, 600), wind=135,
                        note='South Atlantic, off Uruguay', names=[(250, 90, 'Uruguay'), (95, 185, 'Montevideo'), (330, 245, 'Punta del Este'), (110, 330, 'Río de la Plata'), (760, 330, 'South Atlantic')]),
+    'bismarck': dict(metres=1800, height=1240, west=-40, north=66, degree=(62250, 111200), outline=True, net=2.5, miles=200, title=['HUNT FOR THE BISMARCK', '24 to 27 May 1941'], at=(400, 1060), rose=(960, 420), wind=315,
+                     note='North Atlantic', names=[(655, 62, 'Iceland'), (205, 62, 'Denmark Strait'), (1110, 790, 'Ireland'), (1080, 530, 'Hebrides'), (660, 560, 'North Atlantic'), (1050, 1130, 'Bay of Biscay')]),
     'midway': dict(metres=420, height=1060, west=-180.95, north=31.95, degree=(95800, 111200), outline=True, miles=50, title=['MIDWAY', '4 to 7 June 1942'], at=(180, 700), rose=(160, 890), wind=135,
                    note='Pacific Ocean, north of Midway', names=[(800, 960, 'Midway'), (520, 760, 'Pacific Ocean')]),
     'leyte': dict(metres=1010, height=1290, west=118.7, north=20.05, degree=(107730, 111200), outline=True, miles=100, title=['LEYTE GULF', '24 and 25 October 1944'], at=(1010, 420), rose=(1090, 590), wind=60,
@@ -290,8 +292,10 @@ def draw(name, c, folder):
     for path in c.get('lines', []):
         d.line([(x * K, y * K) for x, y in path], fill=(*INK, 230), width=2 * K)
     if 'degree' in c:
+        # A line every half degree, on charts of an ocean every `net` degrees
+        net = c.get('net', .5)
         for k in range(-1, 20):
-            east, north = ceil(c['west']) + k / 2, floor(c['north']) - k / 2
+            east, north = ceil(c['west'] / net / 2) * net * 2 + k * net, floor(c['north'] / net / 2) * net * 2 - k * net
             for axis, at in ((0, spot((east, 0))[0]), (1, spot((0, north))[1])):
                 if 9 * K < at < (W, H)[axis] - 9 * K:
                     d.line([(at, 9 * K), (at, H - 9 * K)] if axis == 0 else [(9 * K, at), (W - 9 * K, at)], fill=(*INK, 60 if k % 2 == 0 else 28), width=K)

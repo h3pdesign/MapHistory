@@ -1,9 +1,9 @@
-#start{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#start{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #start[open]{display:flex;flex-direction:column}
 #start>header{flex:none;height:var(--head)}
 #start .page{flex:1;min-height:0;overflow:auto}
 #start .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-.hero{color:#fff;background:linear-gradient(90deg,#0c2b32 0,#0c2b32f5 34%,#0c2b32a8 62%,#0c2b3240),url(/start/header.webp) 60% 45%/cover #0c2b32}
+.hero{color:#fff;background:linear-gradient(90deg,var(--hero) 0,color-mix(in srgb,var(--hero) 96.1%,transparent) 34%,color-mix(in srgb,var(--hero) 65.9%,transparent) 62%,color-mix(in srgb,var(--hero) 25.1%,transparent)),url(/start/header.webp) 60% 45%/cover var(--hero)}
 .hero .wrap{padding:42px 0 32px}
 .hero h1{max-width:620px;margin:0;font:normal 46px/1.1 var(--serif);letter-spacing:-1px;text-wrap:balance}
 .hero p{max-width:520px;margin:14px 0 26px;font-size:16px;line-height:1.55;color:#dfe9e7}
@@ -13,12 +13,27 @@
 .hero input{flex:1;min-width:0;height:100%;padding:0 11px;border:0;outline:0;background:none;font-size:15px}
 .hero form button{height:38px;padding:0 18px;background:var(--fill);color:#fff}
 .hero form button:hover{background:var(--accent-deep)}
+/* The window with results lies over the page below the field. */
+.hero form{position:relative}
+.hero .searchResults{position:absolute;z-index:5;top:calc(100% + 8px);left:0;width:min(560px,100vw - 48px);max-height:min(62dvh,560px);overflow:auto;overscroll-behavior:contain;padding:8px 0;background:var(--surface);border-radius:11px;color:var(--text);box-shadow:var(--floating);outline:0}
+@media(pointer:coarse) and (max-height:500px){#start:has(.searchResults:not([hidden])){padding-bottom:0!important}#start:has(.searchResults:not([hidden]))>header{display:none}}
+.searchResults .resultGroup+.resultGroup{margin-top:4px;padding-top:4px;border-top:1px solid var(--edge)}
+#start .searchResults h2{display:flex;justify-content:space-between;margin:0;padding:8px 16px 4px;font-size:12.5px;font-weight:650;color:var(--muted);letter-spacing:0}
+#start .searchResults h2 span{font-weight:500}
+.searchResults ul{margin:0;padding:0;list-style:none}
+.searchResults a{display:block;padding:7px 16px;color:var(--text);text-decoration:none}
+.hero .searchResults a:is(:hover,:focus-visible){background:var(--tint);outline:0;box-shadow:none}
+.searchResults strong{display:block;font-size:14px;font-weight:600}
+.searchResults small{display:block;margin-top:1px;font-size:12.5px;color:var(--muted)}
+.searchResults .allResults{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent)}
+.hero form .allResults svg{width:15px;height:15px;color:inherit}
+.hero .searchResults p{margin:0;padding:10px 16px;font-size:14px;color:var(--muted)}
 .hero dl{display:flex;flex-wrap:wrap;gap:16px 40px;margin:28px 0 0}
 .hero dl div{display:flex;flex-direction:column-reverse;gap:3px}
 .hero dt{font-size:13px;color:#c9d8d5}
 .hero dd{margin:0;font-size:21px;font-weight:640;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
 .sectionCards{display:flex;flex-direction:column;gap:20px;padding:28px 0 26px}
-.sectionCards section{padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sectionCards section{scroll-margin-top:76px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .cover{display:block;overflow:hidden;background:var(--night)}
 .cover img{display:block;width:100%;height:100%;object-fit:cover}
 .battles .cover img{filter:var(--map-tone)}
@@ -30,13 +45,35 @@
 :is(#start,#art) h2 svg{margin-left:8px;vertical-align:-2px;width:17px;height:17px;color:var(--accent);transition:transform .15s}
 :is(#start,#art) h2 a:hover svg{transform:translateX(3px)}
 .sectionCards p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+/* The day's events beside a random discovery. */
+.today{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.today h2 small{margin-left:6px;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.today a{--shade:color-mix(in srgb,var(--tone),#fff var(--lift));color:var(--text);text-decoration:none}
+.today .days{padding:14px 12px 14px 20px}
+.today .days[hidden]{display:none}
+.today ul{display:flex;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.today li{flex:1 1 0;min-width:0;min-height:88px;border-radius:3px 8px 8px 3px}
+.today li:empty{background:var(--tint)}
+.today li a{display:block;height:100%;padding:8px 10px 9px 12px;border-left:3px solid var(--shade);border-radius:inherit;background:color-mix(in srgb,var(--shade) 6%,var(--surface))}
+.today li a:hover{background:color-mix(in srgb,var(--shade) 14%,var(--surface))}
+.today :is(small,strong,span){display:block;line-height:1.3}
+.today h2 small{display:inline}
+.today a small{font-size:12px;font-weight:550;color:var(--shade);font-variant-numeric:tabular-nums}
+.today strong{margin:3px 0;font-size:13.5px;font-weight:600;overflow-wrap:break-word}
+.today span{font-size:12px;color:var(--muted)}
+.surprise{display:flex;flex-direction:column;gap:8px;padding:14px 20px 14px 14px;background:var(--tint)}
+.surprise a{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr}
+.surprise img{grid-row:1/4;width:104px;height:78px;margin-right:12px;border-radius:7px;object-fit:cover}
+.surprise a>:not(img){grid-column:2}
+.surprise a:hover strong{color:var(--accent)}
+.surprise button{height:32px;border:1px solid var(--line);background:var(--surface);font-size:13px}
+.surprise button svg{width:15px;height:15px}
+.surprise button span{font-size:inherit;color:inherit}
 /* History, expeditions and battles hold long lists. One group shows at a time, in its own colour. */
 .wide{display:grid;grid-template-columns:auto minmax(0,1fr)}
 .wide .cover{width:236px;height:104px;margin:18px 0 0 20px;border-radius:8px}
-.wide.history .cover{grid-column:1/-1;position:relative;width:auto;height:240px;margin:0;border-radius:0}
-.history .cover img{position:absolute;inset:0}
 .wide .head{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;padding:18px 22px 0}
-.wide.history .head{grid-column:1/-1}
+.wide[data-stage] .head{grid-column:1/-1}
 .head nav{display:flex;flex:none;gap:8px}
 .head nav a{padding:8px 13px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:570;white-space:nowrap;color:var(--text);text-decoration:none}
 .head nav a:hover{border-color:var(--accent);color:var(--accent)}
@@ -48,6 +85,51 @@
 .groupTabs [aria-selected=true]{color:var(--shade);box-shadow:inset 0 -3px var(--shade)}
 .groupTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(min-width:761px){.groupTabs{flex-wrap:wrap}.groupTabs button{padding:0 9px}}
+/* The large picture above the cards, see startStage.js. Its words lie on the lower edge, on phones below it. */
+#start .stage{grid-column:1/-1;position:relative;margin-top:16px;background:var(--hero);color:#fff}
+#start .stage .view{display:block;position:relative;overflow:hidden;aspect-ratio:20/9;color:#fff;text-decoration:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#start .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;aspect-ratio:auto;border-radius:0;background:none;padding:0;pointer-events:none}
+#start .stage .told{position:absolute;left:0;right:0;bottom:0;padding:90px 150px 20px 24px;background:linear-gradient(transparent,color-mix(in srgb,var(--hero) 82%,transparent) 58%,color-mix(in srgb,var(--hero) 94%,transparent))}
+#start .told>*{display:block}
+#start .told strong{margin:0;max-width:none;white-space:normal;color:#fff;font:normal 34px/1.15 var(--serif);letter-spacing:-.4px}
+#start .told strong span{white-space:nowrap}
+#start .told strong svg{width:22px;height:22px;margin-left:10px;vertical-align:-1px;transition:transform .15s}
+#start .stage .view:hover strong svg{transform:translateX(4px)}
+#start .told small{margin-top:3px;font-size:14px;font-weight:550;color:#ffffffd9}
+#start .told>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;max-width:860px;min-height:3em;margin-top:6px;font-size:14.5px;line-height:1.5;color:#ffffffde}
+#start .stage .view:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.turns{position:absolute;right:18px;bottom:20px;display:flex;gap:8px}
+#start .turns button{width:44px;height:44px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--hero) 55%,transparent);box-shadow:inset 0 0 0 1px #ffffff5c;color:#fff}
+#start .turns button:hover{background:var(--fill)}
+/* Tables of the battles and portraits stand on a wall of the museums. */
+#start .stage:is(.tables,.figures) .view{aspect-ratio:auto;height:470px;background:radial-gradient(70% 90% at 50% 38%,var(--lobbyLit),var(--lobby))}
+#start .stage:is(.tables,.figures) img{object-fit:contain;object-position:50% 50%}
+#start .stage.tables img{inset:18px 0 auto;height:335px}
+#start .stage.tables .told{padding-top:40px;background:linear-gradient(transparent,color-mix(in srgb,var(--hero) 70%,transparent))}
+#start .stage.figures .view{height:400px}
+#start .stage.figures img{inset:0 7% 0 auto;width:36%;height:auto;max-height:100%;margin:auto 0;top:24px;bottom:24px;height:calc(100% - 48px)}
+#start .stage.figures .told{top:0;right:44%;display:flex;flex-direction:column;justify-content:center;padding:24px 0 24px 40px;background:none}
+#start .stage.figures .told>span{-webkit-line-clamp:7;margin-top:14px;font-size:16px;line-height:1.55}
+#start .stage.figures .told strong{font-size:42px}
+/* Cards with small pictures, in one to three rows that scroll sideways together. */
+.wide .shelf:not([hidden]){grid-template:repeat(3,auto)/none;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/5);gap:8px;padding:16px 20px 18px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
+.wide .shelf.rows2:not([hidden]){grid-template-rows:repeat(2,auto)}
+.wide .shelf.rows1:not([hidden]){grid-template-rows:auto;grid-auto-columns:minmax(0,1fr)}
+.shelf li{scroll-snap-align:start}
+.wide .shelf a{flex-direction:row;align-items:center;justify-content:start;gap:11px;min-height:64px;padding:6px 10px 6px 6px;border:0;border-radius:9px;background:var(--soft)}
+.wide .shelf a:hover{background:color-mix(in srgb,var(--shade,var(--accent)) 14%,var(--surface))}
+.wide .shelf .now{background:color-mix(in srgb,var(--shade,var(--accent)) 14%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--shade,var(--accent))}
+.shelf img{flex:none;width:70px;height:52px;border-radius:6px;object-fit:cover;object-position:50% 20%}
+.shelf span{min-width:0}
+.shelf :is(strong,small){display:block}
+.shelf strong{font-weight:600}
+.wide .shelf small{margin-top:3px;color:var(--shade,var(--muted))}
+:is(.monks,.battles) .now strong{color:var(--accent)}
+:is(.monks,.battles) .now img{outline:2px solid var(--accent);outline-offset:2px}
+/* Sections of one subject under tabs, see tabbed() in start.js. */
+.bundle{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.bundle .groupTabs{margin-top:4px}
+.bundle section{border:0;border-radius:0}
 .groupTabs span{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .wide ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:16px 20px 20px;list-style:none}
 .wide ul[hidden]{display:none}
@@ -69,6 +151,7 @@
 /* Emperors, consuls and shoguns: portraits in squares. */
 .rulers li{flex-basis:118px}
 .rulers img{aspect-ratio:1;background:var(--sunken);object-fit:cover}
+.monks img.cutOut{background:none;border-radius:0;object-fit:contain;object-position:bottom}
 /* Cities in 3D: three large views side by side, one below the other on phones. */
 .cities3d .head{grid-column:1/-1}
 .cities3d ol{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:16px 20px 20px;list-style:none}
@@ -80,9 +163,56 @@
 .cities3d :is(strong,small){display:inline-block}
 .cities3d.wide small{font-size:13px;color:var(--muted)}
 .cities3d li span{display:block;margin-top:3px;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--muted)}
+/* The museums: large framed pictures on the wall of their entrance halls, the first one twice as large. On phones one card at a time, to swipe. */
+#start .museums{display:block;padding:20px 22px 22px;border-color:var(--lobby);background:radial-gradient(90% 120% at 50% 0,var(--lobbyLit),var(--lobby) 70%);color:#fff}
+.museums .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+#start .museums h2{margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px;color:#fff}
+.museums li{grid-column:span var(--wide)}
+@media(max-width:1000px){.museums li{grid-column:span var(--narrow)}}
+.museums .head p{margin:0;font-size:14px;color:#ffffffc4}
+.museums ul{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:26px 24px;margin:18px 0 0;padding:0;list-style:none}
+#start .museums .house{display:block;height:auto;padding:0;border:0;background:none;color:#fff;text-decoration:none;white-space:normal}
+.museums img{display:block;box-sizing:border-box;width:100%;aspect-ratio:16/10;object-fit:cover;border:9px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 8px 14px -4px #000a;transition:filter .15s}
+.museums .house:hover img{filter:brightness(1.08)}
+.museums .house:hover strong{text-decoration:underline;text-underline-offset:3px}
+.museums strong{display:block;margin-top:13px;font-size:18px;font-weight:640;line-height:1.3}
+.museums .house span{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height:1.45;color:#ffffffc4}
+.museums nav{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:7px}
+#start .museums nav a{display:inline-block;height:auto;padding:3px 0;border:0;background:none;font-size:14px;font-weight:550;color:#ffe9bd;text-decoration:none}
+#start .museums nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.museums a:focus-visible{outline:2px solid #ffe9bd;outline-offset:3px}
+@media(min-width:701px){
+  .museums li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:30px}
+  #start .museums li:first-child .house{display:contents}
+  .museums li:first-child img{grid-row:1/-1;aspect-ratio:2;border-width:12px}
+  .museums li:first-child strong{grid-area:2/2;margin:0;font:normal clamp(24px,3vw,36px)/1.15 var(--serif)}
+  .museums li:first-child .house span{grid-area:3/2;margin-top:10px;font-size:16px}
+  .museums li:first-child nav{grid-area:4/2;align-content:start;margin-top:12px}
+}
+@media(max-width:700px){
+  #start .museums{padding:16px 0 14px}
+  .museums .head{padding:0 16px}
+  .museums ul{display:flex;gap:14px;margin-top:14px;padding:0 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none}
+  .museums li{flex:0 0 88%;scroll-snap-align:start}
+  .museums img{aspect-ratio:4/3}
+  .museums strong{font-size:20px}
+  #start .museums nav a{padding:7px 0}
+}
+.cities3d .model{background:var(--tint);object-fit:contain}
+.cities3d.row ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
+.cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
+.cities3d.row strong{margin-top:8px;font-size:14px}
+/* The battles as tables, in two rows that scroll sideways together. */
+.wide.battles ul:not([hidden]){grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:214px;justify-content:start;gap:14px 12px;padding:16px 20px 18px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
+.wide.battles li{scroll-snap-align:start}
+.battles.cities3d img{aspect-ratio:2;box-sizing:border-box;padding:6px 8px 0;object-fit:contain;background:radial-gradient(75% 90% at 50% 40%,color-mix(in srgb,var(--shade) 7%,var(--surface)),color-mix(in srgb,var(--shade) 24%,var(--surface)))}
+.wide.battles .few:not([hidden]){grid-template-rows:auto}
+.battles.cities3d.wide li a{display:flex;flex-flow:row wrap;justify-content:start;align-items:baseline;gap:0 7px}
+.battles.cities3d strong{max-width:calc(100% - 50px);margin-right:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.battles.cities3d small{white-space:nowrap}
 .engines .engineDrawing{aspect-ratio:16/10;border-radius:8px;touch-action:auto}
 .engines .engineDrawing .part{cursor:inherit}
-@media(max-width:700px){.cities3d ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cities3d ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}.cities3d li{flex:0 0 78%;scroll-snap-align:start}.cities3d.row li{flex-basis:62%}}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
 :is(.sectionCards,#art) .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
 .feature .show{position:relative}
@@ -108,6 +238,15 @@
 .feature li a{display:block;color:inherit;text-decoration:none}
 .feature li img{display:block;width:100%;height:96px;border-radius:7px;object-fit:cover;object-position:50% 25%;transition:filter .15s}
 .feature .now img{outline:2px solid #e9b45f;outline-offset:2px}
+.castles3d .about nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px}
+.castles3d .about nav a{color:#e9c890;text-underline-offset:3px}
+.castles3d .map{grid-column:1/-1;position:relative;display:block;aspect-ratio:20/9;overflow:hidden;color:#e4d8c4}
+.castles3d .map img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .15s}
+.castles3d .map:hover img{filter:brightness(1.08)}
+.castles3d .map span{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 14px;background:linear-gradient(#17130f00,#17130fe6);font-size:14px}
+.castles3d .map strong{display:block;font:normal 23px/1.3 var(--serif);color:#fff}
+.castles3d li{flex-basis:196px}
+.castles3d li img{height:122px;object-position:50%}
 .feature li a:hover img{filter:brightness(1.16)}
 .feature li strong,.feature li small{display:block;overflow:hidden;font-size:12.5px;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
 .feature li strong{margin-top:7px}
@@ -131,16 +270,12 @@
 .zeppelins ul{scrollbar-color:#76788a transparent}
 .zeppelins li img{height:86px;object-position:50%}
 .zeppelins li small{color:#bdbbc2}
-#start .register{background:#2f3428;border-color:light-dark(#2f3428,#525a45);color:#f1eee2}
-.register .cover{background:#cfd6c8}
-.register .cover span{background:linear-gradient(#20251a00,#20251ae6);color:#e4e3d3}
-.register p{color:#cfd0bf}
-.register nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
-#start .register nav a{color:#f1eee2}
-.register ul{scrollbar-color:#767d66 transparent}
-.register li img{height:84px;background:linear-gradient(#e9ebe2,#c2c9b8);object-position:50%}
-.register li small{color:#b9bca8}
-.shipDetails .cover img{object-position:50% 78%}
+.firing .cover,.firing li img{background:linear-gradient(#2b3547,#8a6a5c 70%,#c98f5a)}
+.firing .cover span{background:linear-gradient(#17130f00,#17130fe6)}
+.firing li img{object-position:50%}
+:is(.firing,.seaBattles) nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
+#start :is(.firing,.seaBattles) nav a{color:#f3ebdd}
+.shipDetails .cover img{object-position:50% 30%}
 .shipDetails .cover span{background:linear-gradient(#17130f00,#17130fe6 55%)}
 .shipDetails nav{margin-top:14px;font-size:13.5px}
 #start .shipDetails nav a{color:#f3ebdd}
@@ -173,14 +308,6 @@
 #start .civilisations nav a{color:#eef3ec}
 .civilisations .about{padding-bottom:20px!important}
 /* Science and discoveries. */
-.science .cover{background:#1d2b45}
-.science .cover span{background:linear-gradient(#0f1f2600,#0f1f26e6);color:#dbe6df}
-.science p{color:#c9d3cf}
-.science nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
-#start .science nav a{color:#eef1ea}
-.science ul{scrollbar-color:#5b7280 transparent}
-.science li img{height:84px;object-position:50% 40%;background:#e9eeeb}
-.science li small{color:#a9bab6}
 .sectionCards .worldwars{background:linear-gradient(100deg,#2b2419,#1e2a31);border-color:light-dark(#2b2419,#4a4437);color:#f1ede4}
 .worldwars .cover{background:#c3d6da}
 .worldwars .cover span{background:linear-gradient(#1f1d1800,#1f1d18e6);color:#e4ddd0}
@@ -242,6 +369,13 @@
   #start .support{flex-direction:column;align-items:stretch}
   .support ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .wide ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .today{grid-template-columns:minmax(0,1fr)}
+  .today .days{padding-right:20px}
+  .today ul{margin-inline:-20px;padding-inline:20px;overflow-x:auto;scrollbar-width:none;scroll-padding:20px;scroll-snap-type:x proximity}
+  .today li{flex:1 0 190px;min-height:107px;scroll-snap-align:start}
+  .surprise{flex-direction:row;align-items:center;min-height:76px;padding:10px 20px}
+  .surprise img{width:72px;height:54px}
+  .surprise button{flex:none;height:44px;padding:0 13px}
   .archive.flat{grid-auto-flow:row}
   .four{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .research ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -251,26 +385,33 @@
   .support ul{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
   .support li a{padding:0 8px}
   #start .wrap{width:calc(100% - 32px)}
-  .hero{background-image:linear-gradient(#0c2b32e8,#0c2b32c4),url(/start/header.webp)}
+  .hero{background-image:linear-gradient(color-mix(in srgb,var(--hero) 91%,transparent),color-mix(in srgb,var(--hero) 76.9%,transparent)),url(/start/header.webp)}
   .hero .wrap{padding:32px 0 28px}
   .hero h1{font-size:33px;letter-spacing:-.6px}
   .hero p{font-size:15px;margin:11px 0 20px}
-  .hero dl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .hero dl{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .hero dl div{justify-content:flex-end}
   .hero dd{font-size:17px}
+  .hero dl div:nth-child(2) dd{font-size:15px;line-height:21px;letter-spacing:-.6px;white-space:nowrap}
   .sectionCards,.cards{gap:14px}
   .sectionCards{padding-top:18px}
   .cards{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
   .flat section{flex-direction:column}
   :is(.sectionCards,#art) .feature{grid-template-columns:minmax(0,1fr)}
   .feature .cover{height:200px}
+  .castles3d .map{margin-top:14px;aspect-ratio:4/3}
   .feature .about{padding:16px 16px 4px}
   :is(#start,#art) .feature h2{font-size:24px}
   .feature .all{display:block;margin-top:14px;text-align:center}
   .feature ul{padding:14px 16px 12px;scroll-padding:16px}
   .cards .cover,.flat .cover{flex:none;height:104px}
   .genealogy .cover img{object-position:50% 12%}
+  .today .days{padding:12px 16px}
+  .today ul{margin-inline:-16px;padding-inline:16px;scroll-padding:16px}
+  .surprise{min-height:92px;padding:10px 16px}
+  .surprise button{width:44px;padding:0}
+  .surprise button span{display:none}
   .wide .cover{grid-column:1/-1;width:auto;height:96px;margin:0;border-radius:0}
-  .wide.history .cover{height:140px}
   .monks ol{padding:12px 16px;scroll-padding:16px}
   .monks li{flex-basis:124px}
   .rulers li{flex-basis:108px}
@@ -278,7 +419,23 @@
   .head nav a{flex:1;padding:10px 8px;text-align:center}
   .groupTabs{margin-top:12px;padding:0 8px}
   .groupTabs button{height:44px}
-  .wide ul{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 12px 14px}
+  /* Long lists are swept sideways, five to a column. */
+  .wide ul{grid-template:repeat(5,minmax(52px,auto))/none;grid-auto-flow:column;grid-auto-columns:44%;padding:12px 12px 14px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:12px}
+  .wide li{scroll-snap-align:start}
+  #start .stage .view{aspect-ratio:auto}
+  #start .stage .view::before{content:'';display:block;aspect-ratio:3/2}
+  #start .stage img{height:auto;aspect-ratio:3/2;inset:0 0 auto}
+  #start .stage .told,#start .stage.tables .told,#start .stage.figures .told{position:static;display:block;padding:12px 16px 16px;background:none}
+  #start .stage .told strong,#start .stage.figures .told strong{padding-right:104px;font-size:25px}
+  #start .stage .told>span,#start .stage.figures .told>span{-webkit-line-clamp:4;height:6em;margin-top:6px;font-size:14.5px;line-height:1.5}
+  #start .stage:is(.tables,.figures) .view{height:auto}
+  #start .stage.tables img{inset:10px 0 auto;height:auto}
+  #start .stage.figures img{inset:14px 0 auto;width:100%;height:auto;margin:0;max-height:min(58vw,300px)!important}
+  .turns{bottom:auto;right:12px;top:calc((100vw - 32px)*2/3 + 8px)}
+  .wide .shelf:not([hidden]){grid-auto-columns:68%;padding:12px 12px 14px;scroll-padding:12px;scrollbar-width:none}
+  .wide .shelf.rows1:not([hidden]){grid-auto-columns:78%}
   .about{padding:15px 16px}
   .about li a{padding:9px 0}
 }
+/* A phone held sideways shows the backdrop beside its camera. */
+#start::backdrop{background:var(--page)}

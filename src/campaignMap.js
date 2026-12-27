@@ -45,6 +45,18 @@ export function twins(campaigns){
   }
 }
 
+// How far lanes of their own may move ships off their course, in degrees. Farther out they would sail over land.
+const ASIDE=.01
+
+// The part of a line from where it first comes near the map to where it leaves it for good, and how long the line is before it.
+export function cropped(trace,w,h,by=40){
+  const near=i=>{const [a,b]=trace[i],[c,d]=trace[i+1];return Math.max(a,c)>-by&&Math.min(a,c)<w+by&&Math.max(b,d)>-by&&Math.min(b,d)<h+by}
+  let first=0,last=trace.length-2,before=0
+  while(first<=last&&!near(first)){before+=Math.hypot(trace[first+1][0]-trace[first][0],trace[first+1][1]-trace[first][1]);first++}
+  while(last>first&&!near(last))last--
+  return [first>last?[]:trace.slice(first,last+2),before]
+}
+
 const VOYAGES=100
 // From how many pixels per degree each route shows while many campaigns share the map. The longest advance
 // of each campaign comes first, then the others, retreats last. A route waits until there is room between
@@ -80,11 +92,11 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short,told,unit=1000})=>{
       data={title,sides,short,told,campaigns:campaigns.map(c=>{
-        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points))
+        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points)),most=Math.max(1,...lane)
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
           const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,told,stops:[file,c.id,n],points:courses[n].points}
-          return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
+          return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],most,colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}
       twins(data.campaigns)
@@ -150,7 +162,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       if(open<=0||!seen(r))continue
       const until=passed(r)
       if(until===null)continue
-      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
+      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*Math.min(width*1.4,r.kind==='s'?ASIDE*size/r.most:Infinity)
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
         const spot=at[2]>0&&[at[0]+aside,at[1]+aside]
@@ -177,29 +189,37 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       // The arrowhead points along the last stretch of the line.
       for(let i=trace.length-2;i>=0;i--){[bx,by]=trace[i];if(Math.hypot(ex-bx,ey-by)>width*3.2)break}
       const long=Math.hypot(ex-bx,ey-by)||1,ux=(ex-bx)/long,uy=(ey-by)/long,head=Math.max(5,wide*2.6)*less,arrow=r.kind!=='f'&&until===Infinity
-      const path=()=>{
+      // Close to a city most of a route lies far outside the map, where drawing it would only take time.
+      const [line,before]=view.plan?cropped(trace,view.w,view.h):[trace,0],ends=arrow&&line.at(-1)===trace.at(-1)
+      if(!line.length)continue
+      const path=ctx=>{
         ctx.beginPath()
-        trace.forEach(([x,y],i)=>{
-          if(arrow&&i&&(x-ex)*ux+(y-ey)*uy>-head*.8&&Math.hypot(x-ex,y-ey)<head)return
+        line.forEach(([x,y],i)=>{
+          if(ends&&i&&(x-ex)*ux+(y-ey)*uy>-head*.8&&Math.hypot(x-ex,y-ey)<head)return
           i?ctx.lineTo(x,y):ctx.moveTo(x,y)
         })
-        if(arrow)ctx.lineTo(ex-ux*head*.8,ey-uy*head*.8)
+        if(ends)ctx.lineTo(ex-ux*head*.8,ey-uy*head*.8)
       }
-      const tip=grow=>{
+      const tip=(ctx,grow)=>{
         const h=head+grow,b=head*.56+grow
         ctx.beginPath()
         ctx.moveTo(ex+ux*grow,ey+uy*grow)
         ctx.lineTo(ex-ux*h-uy*b,ey-uy*h+ux*b);ctx.lineTo(ex-ux*h+uy*b,ey-uy*h-ux*b)
         ctx.closePath();ctx.fill()
       }
-      ctx.globalAlpha=solid*open*(calm?.75+.05*near:.95)
-      ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.3+.2*near:2.4)*less;ctx.setLineDash([])
-      path();ctx.stroke()
-      if(arrow)tip(1.3*less)
-      ctx.globalAlpha=solid*open*.95
-      ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash(((data.told?TOLD:dashes[r.kind])||[]).map(d=>d*less))
-      path();ctx.stroke();ctx.setLineDash([])
-      if(arrow)tip(0)
+      const paint=(ctx,by)=>{
+        ctx.globalAlpha=by*solid*open*(calm?.75+.05*near:.95)
+        ctx.strokeStyle=ctx.fillStyle=halo;ctx.lineWidth=width+(calm?1.3+.2*near:2.4)*less;ctx.setLineDash([])
+        path(ctx);ctx.stroke()
+        if(ends)tip(ctx,1.3*less)
+        ctx.globalAlpha=by*solid*open*.95
+        ctx.strokeStyle=ctx.fillStyle=r.colour;ctx.lineWidth=width;ctx.setLineDash(((data.told?TOLD:dashes[r.kind])||[]).map(d=>d*less));ctx.lineDashOffset=before
+        path(ctx);ctx.stroke();ctx.setLineDash([]);ctx.lineDashOffset=0
+        if(ends)tip(ctx,0)
+      }
+      paint(ctx,1)
+      // The ground of a city plan hides the route, so it shows faintly over the plan again.
+      if(view.plan)view.over?.push(ctx=>{ctx.lineJoin=ctx.lineCap='round';paint(ctx,.35)})
     }
     ctx.restore()
   }
@@ -304,7 +324,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         draw()
         // Its times arrive a moment later. By then the person may have chosen something else.
         if(campaign?.days&&api.playDays)owner.voyage(campaign).then(entry=>{
-          if(owner.focused(campaign))api.playDays({name:campaign.name,...entry,show:owner.tick,leave:()=>owner.tick(null)})
+          if(owner.focused(campaign))api.playDays({name:campaign.name,days:campaign.days,...entry,show:owner.tick,leave:()=>owner.tick(null)})
         }).catch(error=>console.error(error))
       }
       return b
@@ -317,6 +337,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
     mark()
     list.append(...buttons)
     api.playable?.(file,id=>buttons.find(b=>b.campaign?.days?.join()===file+','+id)?.click())
+    api.playable?.('journey',id=>buttons.find(b=>b.campaign?.id===id)?.click())
     const sides=offers.flatMap(([c,map])=>map.sides(c)).filter(([,name],i,all)=>all.findIndex(s=>s[1]===name)===i)
     key.append(...sides.map(([colour,...name])=>{const s=make('span',name[german]);s.style.setProperty('--tone',colour);return s}))
     const kinds=new Set(offers.flatMap(([c])=>c.routes.map(r=>r.kind)))

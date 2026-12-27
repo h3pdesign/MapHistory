@@ -141,7 +141,7 @@ A s | Miles lands on Puerto Rico | Miles landet auf Puerto Rico | July 1898 | Ju
 S s | Cervera’s squadron to Santiago | Cerveras Geschwader nach Santiago | Apr–May 1898 | April–Mai 1898 | São Vicente -25.0,16.9; Martinique -61.1,14.6; Curaçao -68.95,12.1; Santiago de Cuba -75.87,19.96
 = whitefleet | 1907-1909 | -100,5,1 | 1907–09 Great White Fleet | 1907–09 Große Weiße Flotte
 A s | Round South America to San Francisco | Um Südamerika nach San Francisco | Dec 1907–May 1908 | Dez. 1907–Mai 1908 | Hampton Roads -76.2,36.95; Port of Spain -61.6,10.65; Rio de Janeiro -43.1,-23.0; Punta Arenas -70.85,-53.2; Callao -77.2,-12.05; Magdalena Bay -112.1,24.5; San Francisco -122.55,37.78
-A s | Across the Pacific | Über den Pazifik | July–Nov 1908 | Juli–Nov. 1908 | San Francisco -122.55,37.78; Honolulu -157.87,21.28; Auckland -185.2,-36.8; Sydney -208.7,-33.85; Melbourne -215.1,-37.95; Albany -242.1,-35.05; Manila -239.15,14.55; Yokohama -220.3,35.4; Manila -239.15,14.55
+A s | Across the Pacific | Über den Pazifik | July–Nov 1908 | Juli–Nov. 1908 | San Francisco -122.55,37.78; Honolulu -157.87,21.28; Auckland -185.2,-36.8; -187.2,-34.2; Sydney -208.7,-33.85; Melbourne -215.1,-37.95; Albany -242.1,-35.05; Manila -239.15,14.55; Yokohama -220.3,35.4; Manila -239.15,14.55
 A s | Home through the Suez Canal | Heimfahrt durch den Suezkanal | Dec 1908–Feb 1909 | Dez. 1908–Feb. 1909 | Manila 120.85,14.55; Colombo 79.8,6.95; Suez 32.55,29.9; Port Said 32.35,31.3; Gibraltar -5.4,36.1; Hampton Roads -76.2,36.95
 + canada/klondike | S=T
 + ww1/west1918

@@ -1,15 +1,17 @@
 // Packs the 3D cities of the website for Apple TV: for each of their periods the ground, the monuments, the places of the
 // houses and trees, and the outlines that are painted on the ground. The shaders of the walls become Metal code.
+import {cityPlaces} from './tv-stories.mjs'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {deflateRawSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
 import {startCities} from '../src/startCities.js'
+import {cityOf} from '../src/links.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // The cities of the website's start page, in its order.
-export const inThree=startCities.map(([link])=>link.slice(1).replace('-3d',''))
+export const inThree=startCities.map(([link])=>cityOf(link))
 
 // The website builds a city in one long function. It stops here before anything goes to the graphics card.
 const turns=[
@@ -18,7 +20,7 @@ const turns=[
   ['trackpad(canvas,','void ('],
   ['world.add(new T.Mesh(geometry(water),plaster))','city.wet=water'],
   ['new OrbitControls(','new T.NoControls('],
-  ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:clear(),heart})\n    const swap=(object,made)=>{`],
+  ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:[...paved(),...clear()],heart})\n    const swap=(object,made)=>{`],
   ["import * as T from 'three'","import * as Three from 'three'\nconst T={...Three,NoRenderer:globalThis.CityRenderer,NoControls:globalThis.CityControls}"]
 ]
 async function bundle(){
@@ -36,6 +38,12 @@ async function bundle(){
     build:{write:false,target:'esnext',minify:false,cssCodeSplit:false,lib:{entry:src+'cityView.js',formats:['es']},rollupOptions:{output:{codeSplitting:false}}}
   })
   return made[0].output.find(o=>o.type==='chunk').code
+}
+
+// The app draws every house on its own, so the blocks of src/greekHouses.js are given to it house by house.
+function single(h){
+  const na=Math.max(1,Math.round(h.l/11.2)),nb=h.w<17?1:2
+  return Array.from({length:na*nb},(_,n)=>{const a=((n%na+.5)/na-.5)*h.l,b=((Math.floor(n/na)+.5)/nb-.5)*h.w;return {...h,x:h.x+a*h.ux-b*h.uz,z:h.z+a*h.uz+b*h.ux,l:h.l/na,w:h.w/nb,tint:(h.tint+n*.37)%1,shape:(h.shape+n*.61)%1}})
 }
 
 /** A sheet of single colours: enough to mark where houses may stand. */
@@ -81,9 +89,9 @@ class Plot {
 async function wallShader(M,file){
   const shader={uniforms:{},vertexShader:'',fragmentShader:'#include <color_fragment>'}
   M.material({}).onBeforeCompile(shader)
-  const code=shader.fragmentShader.replace(/varying [^;]+;/,'').replace('#include <color_fragment>','\nvoid paint()'),[helpers,pattern]=code.split('void paint()')
-  const metal=s=>s.replace(/\bvec([234])\b/g,'float$1').replace(/\bmod\(/g,'fmod(').replace(/\bsmoothstep\(/g,'ramp(').replace(/\bdiscard;/g,'{discard_fragment();return;}')
-    .replace(/int kind=[^;]+;/,'').replace(/float tall=[^;]+;/,'').replace(/vPattern\.xy/g,'at')
+  const code=shader.fragmentShader.replace(/varying [^;]+;/g,'').replace(/\n *(GLOW|WASH)\(.*\);$/gm,'').replace('#include <color_fragment>','\nvoid paint()'),[helpers,pattern]=code.split('void paint()')
+  const metal=s=>s.replace(/\bvec([234])\b/g,'float$1').replace(/\bmod\(/g,'fmod(').replace(/\bsmoothstep\(/g,'ramp(').replace(/\batan\(/g,'atan2(').replace(/\bdiscard;/g,'{discard_fragment();return;}')
+    .replace('float3 site=vSite;','').replace(/float2 lean=[^;]+;/,'').replace(/int kind=[^;]+;/,'').replace(/float tall=[^;]+;/,'').replace(/vPattern\.xy/g,'at')
   const left=/vPattern|#include|texture2D|gl_/.exec(metal(pattern))
   if(left||!/int kind=/.test(pattern)||!/float tall=/.test(pattern))throw Error('Shader code not known to the TV app: '+left?.[0])
   const base=await readFile(new URL('../TV/City.metal.in',import.meta.url),'utf8'),fields={vertexShader:'',fragmentShader:'#include <map_fragment>',uniforms:{}}
@@ -101,7 +109,7 @@ function weave(m,from,to){
     for(let k=0;k<3;k++)out.writeFloatLE(m.at[i*3+k],o+k*4)
     for(let k=0;k<3;k++)out.writeInt8(m.normal[i*4+k],o+12+k)
     for(let k=0;k<3;k++)out[o+16+k]=m.colour[i*4+k]
-    // The kind of the pattern lies between 0 and 17 with a fraction, so 12 bits behind the point are enough.
+    // The kind of the pattern lies between 0 and 44 with a fraction, so 12 bits behind the point are enough.
     out[o+15]=Math.floor(m.pattern[i*3+2]+.001);out[o+19]=Math.round((m.pattern[i*3+2]+.001-out[o+15])*250)
     out.writeFloatLE(m.pattern[i*3],o+20);out.writeFloatLE(m.pattern[i*3+1],o+24)
   }
@@ -159,7 +167,7 @@ export async function packCities(out,shaders){
           return {item:i,solid:block,...(named?{top:near(item.top??land.at(...item.spot))}:{}),paved:item.kind==='a'&&item.rank!==9||['temple','baths','bathsDome','court'].includes(kind),...(height?{height}:{}),...(source?{source:sources.findIndex(s=>s[1]===source[1])}:{})}
         })
         await pack(`-${n}.heights`,words(Array.from(land.heights,v=>v*20)))
-        await pack(`-${n}.houses`,words(list.flatMap(h=>[h.x*grid,h.z*grid,h.ux*32000,h.uz*32000,h.l*100,h.w*100,h.h*100,h.tint*32000,h.shape*32000])))
+        await pack(`-${n}.houses`,words((style==='greek'?list.flatMap(single):list).flatMap(h=>[h.x*grid,h.z*grid,h.ux*32000,h.uz*32000,h.l*100,h.w*100,h.h*100,h.tint*32000,h.shape*32000])))
         await pack(`-${n}.trees`,words([...squares.values()].flatMap(q=>q.trees.flatMap(([x,z,,h,k])=>[x*grid,z*grid,h*100,k*32000]))))
         periods.unshift({year:y,name,style:style==='huts'?0:style==='greek'?1:style==='northern'?3:2,rows,town:town_?flat(town_):[],clear:clear.map(([,,ink,ring])=>({ink,ring:flat(ring)}))})
       }
@@ -180,6 +188,8 @@ export async function packCities(out,shaders){
         id,name:city.name,usual:city.usual,about:say(city.about),credit:city.sources.map(s=>s[0]),sources,streams:city.streams||{},green:got.green,middle:got.heart.map(near),fog:city.fog||[5500,19000],haze:city.haze||'#d5dfe2',grid,...(town?{town:true}:{}),...(city.fields?{fields:true}:{}),...(light?{light}:{}),river:lift,
         ground:{nx:ground.nx,ny:ground.ny,x:land.x1,z:land.z1,far:!!land.far},
         sights:city.sights.map(([name,lon,lat,far,turn,first,tilt])=>({name,at:got.place(lon,lat).map(near),far,turn,...(Number.isFinite(first)?{first}:{}),...(tilt===undefined?{}:{tilt})})),
+        // Where a guided story stands, by the longitude and latitude of its step.
+        places:Object.fromEntries((await cityPlaces(id)).map(at=>[at,got.place(...at.split(',').map(Number)).map(near)])),
         solids:solid.map(s=>s.row),items:order.map(i=>used.get(i)),periods
       }))
       console.log(`City in 3D: ${id}, ${periods.length} periods, ${known.size} monuments`)

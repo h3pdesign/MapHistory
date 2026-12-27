@@ -5,6 +5,7 @@ import {Mesh,areas,frame,house,houses,inside,models} from './cityModel.js'
 import {rome3d} from './rome3d.js'
 import {athens3d} from './athens3d.js'
 import {paris3d} from './paris3d.js'
+import {dresden3d} from './dresden3d.js'
 import {unpackTown} from './cityTown.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
 const plan=JSON.parse(await open('plans/rome.json'))
@@ -12,16 +13,16 @@ const metre=111195,wide=metre*Math.cos(41.892*Math.PI/180)
 const ringOf=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push([(x/1e6-12.4875)*wide,(41.892-y/1e6)*metre])}return out.slice(0,-1)}
 
 test('every model of Rome names a monument of the plan and becomes a sound body',()=>{
-  const items=new Map(plan.items.map(i=>[i[5],i]))
-  for(const [name,[kind,height]] of Object.entries(rome3d.models)){
+  const items=new Map(plan.items.map(i=>[i[5],i])),shapes={...models,...rome3d.shapes}
+  for(const [name,[kind,height,,more]] of Object.entries(rome3d.models)){
     const item=items.get(name)
     assert.ok(item,name+' is not in the plan')
-    assert.ok(models[kind],name+' '+kind)
+    assert.ok(shapes[kind],name+' '+kind)
     const parts=areas(item[10].map(ringOf)),mesh=new Mesh()
     if(kind==='none')continue
     assert.ok(parts.length,name+' has no outline')
-    models[kind](mesh,parts,height,20,{})
-    assert.ok(mesh.size>0&&mesh.size<12000,name+' '+mesh.size)
+    shapes[kind](mesh,parts,height,20,{year:320,...more})
+    assert.ok(mesh.size>0&&mesh.size<20000,name+' '+mesh.size)
     const {x,z,l}=frame(parts[0].ring)
     let top=-Infinity
     for(let i=0;i<mesh.count*3;i+=3){
@@ -64,13 +65,18 @@ test('every model of Athens names a monument of the plan and becomes a sound bod
       const parts=areas(item[10].map(rings)),mesh=new Mesh()
       mesh.posts=new Mesh()
       draw(mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at)})
-      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<16000,name+' '+(mesh.size+mesh.posts.size))
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<32000,name+' '+(mesh.size+mesh.posts.size))
       let top=-Infinity
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i+=3){assert.ok(Number.isFinite(at[i]+at[i+1]+at[i+2]),name);top=Math.max(top,at[i+1])}
-      if(kind!=='rampart'&&!(more.until>year))assert.ok(Math.abs(top-20-height)<Math.max(3,height*.2),`${name} is ${top-20} m high`)
+      if(kind!=='acropolis'&&!(kind==='opisthodomos'&&year>-480)&&!(more.until>year))assert.ok(Math.abs(top-20-height)<Math.max(3,height*.2),`${name} is ${top-20} m high`)
     }
   }
   for(const [name,lon,lat] of athens3d.sights)assert.ok(lon>west&&lon<east&&lat>south&&lat<north,name[0])
+})
+test('Greek houses stay light and stand on the ground',()=>{
+  const h={x:10,z:-20,ux:.8,uz:.6,l:46,w:24,h:6,tint:.37,shape:.5},ground=(x,z)=>20+x*.05,sizes=[0,1,2].map(near=>{const mesh=new Mesh();house(mesh,h,ground,'greek',near);for(let i=0;i<mesh.count*3;i++)assert.ok(Number.isFinite(mesh.at[i]));return mesh.size/8})
+  assert.ok(sizes[0]<32&&sizes[2]<130,sizes.join())
+  const edges=new Mesh();house(null,h,ground,'greek',2,edges);assert.ok(edges.size>0)
 })
 test('the ground of Athens has its hills, its rock and the sea',async()=>{
   const {file,nx,ny,west,south,east,north,far:{cells,reach}}=athens3d.ground,data=await open(file),n=cells+2*reach+1
@@ -89,6 +95,16 @@ test('Paris in 3D has its monuments, houses and ground',async()=>{
     assert.ok(kind==='none'||{...models,...paris3d.shapes}[kind],name+': '+kind)
     assert.ok(height>=0&&height<110,name)
   }
+  const items=new Map((await read('paris')).items.map(i=>[i[5],i])),k=Math.cos((ground.south+ground.north)/360*Math.PI)*metre,place=(lon,lat)=>[(lon-(ground.west+ground.east)/2)*k,((ground.south+ground.north)/2-lat)*metre]
+  const rings=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push(place(x/1e6,y/1e6))}return out.slice(0,-1)}
+  for(const [name,[kind,height,,more={}]] of Object.entries(known)){
+    const item=items.get(name),parts=item?areas(item[10].map(rings)):[]
+    if(kind==='none'||!parts.length)continue
+    const mesh=new Mesh();mesh.posts=new Mesh()
+    const {dome}=more;({...models,...paris3d.shapes})[kind](mesh,parts,height,20,{ground:()=>20,year:1700,spot:place(item[7],item[8]),...more,centre:dome?place(...dome):more.at&&place(...more.at),domeRadius:dome?.[2]})
+    assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<16000,name+' '+(mesh.size+mesh.posts.size))
+    for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),name)
+  }
   for(const name of Object.keys(housed))assert.ok(names.has(name)&&new RegExp(paris3d.bridges).test(name),name)
   for(const [name,lon,lat] of sights)assert.ok(lon>ground.west&&lon<ground.east&&lat>ground.south&&lat<ground.north,name[0])
   for(const [year] of periods)assert.ok(year>=span[0]&&year<=span[1])
@@ -96,5 +112,33 @@ test('Paris in 3D has its monuments, houses and ground',async()=>{
   assert.equal((await open(ground.file)).length,2*(ground.nx*ground.ny+n*n))
   const data=await open('plans/paris-town.dem'),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length)),at=year=>houses.filter(h=>h.first<=year&&h.last>=year).length
   assert.ok(at(1610)>25000&&at(1700)>at(1610)&&at(1789)>at(1700)&&trees.length>10000)
+  assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
+})
+test('Dresden in 3D has its monuments, houses and ground',async()=>{
+  const read=async name=>JSON.parse(await open('plans/'+name+'.json')),town=await read('dresden-town'),{ground,models:known,shapes,sights,periods,span,common}=dresden3d
+  const drawn=new Set(town.items.filter(i=>i[5]&&i[10].length).map(i=>i[5])),all=[...(await read('dresden')).items.filter(i=>!drawn.has(i[5])||i[10].length),...town.items],names=new Set(all.map(i=>i[5]))
+  const k=Math.cos((ground.south+ground.north)/360*Math.PI)*metre,place=(lon,lat)=>[(lon-(ground.west+ground.east)/2)*k,((ground.south+ground.north)/2-lat)*metre]
+  const rings=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push(place(x/1e6,y/1e6))}return out.slice(0,-1)}
+  for(const [name,[kind,height]] of [...Object.entries(known),...Object.entries(common)]){
+    assert.ok(names.has(name)||common[name],name);assert.ok(kind==='none'||{...models,...shapes}[kind],name+': '+kind);assert.ok(height>=0&&height<110,name)
+  }
+  for(const item of all){
+    const [kind,height,,more={}]=known[item[5]]||common[item[0]]||['none'],parts=areas(item[10].map(rings).filter(r=>r.length>2))
+    if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue
+    for(const year of [1755,1930]){
+      const mesh=new Mesh();mesh.posts=new Mesh();({...models,...shapes})[kind](mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at),slopes:town.roofs[item[5]]})
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<130000,item[5]+' '+(mesh.size+mesh.posts.size))
+      for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),item[5])
+    }
+  }
+  for(const [name,lon,lat] of sights)assert.ok(lon>ground.west&&lon<ground.east&&lat>ground.south&&lat<ground.north,name[0])
+  for(const [year] of periods)assert.ok(year>=span[0]&&year<=span[1])
+  const n=ground.far.cells+2*ground.far.reach+1
+  assert.equal((await open(ground.file)).length,2*(ground.nx*ground.ny+n*n))
+  const data=await open('plans/dresden-town.dem'),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length)),at=year=>houses.filter(h=>h.first<=year&&h.last>=year).length
+  assert.ok(at(1755)>5000&&at(1880)>at(1800)&&at(1930)>18000&&trees.length>10000)
+  // Most houses have their place from the map of 1938, and every house says what is known of it.
+  assert.ok(houses.every(h=>dresden3d.known[h.sure])&&houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
+  assert.ok(town.blocks.length>500&&town.blocks.every(([first,...rings])=>first>=1700&&rings.length&&rings.every(r=>r.length>5&&r.length%2===0)))
   assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
 })

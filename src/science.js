@@ -1,14 +1,23 @@
-import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Lightbulb,Map as MapIcon,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,DoorOpen,Map as MapIcon,Route,X} from 'lucide'
+import {museumNav,sizeSlider} from './museum.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {links} from './links.js'
 import {areas} from './maps.js'
 import {yearName} from './civilisationYears.js'
-import {cultures,fields,filtersOf,matching,periods,placeOf} from './scienceData.js'
+import {cultures,fields,filtersOf,halls,leads,matching,periods,placeOf,within} from './scienceData.js'
+import {labOf} from './scienceLabs.js'
+import {doors,foundOut,hallOf,laboratory,stand,starDoor,table,welcome,workshop} from './scienceMuseum.js'
+import {benches} from './workshop/list.js'
+import {exhibitOf} from './exhibits/list.js'
+import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {fetch} from './files.js'
+import {sharper} from './sharper.js'
 import './science.css'
 
-// Science and discoveries: a timeline with a row for each field, cards with pictures, and a page for each entry.
+// Science and discoveries as a museum: an entrance with the plan of the halls, the laboratory, paths and a timeline, a hall for each
+// field (src/scienceMuseum.js), cards with pictures, and a page for each entry and path.
 // The rows are described in scripts/science.py.
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
 const make=(tag,name='',...parts)=>{
@@ -22,8 +31,20 @@ const link=(name,href,...parts)=>Object.assign(make('a',name,...parts),{href})
 const outside=(href,...parts)=>Object.assign(link('',href,...parts),{target:'_blank',rel:'noopener'})
 const fieldOf=row=>fields.find(({id})=>id===row[2]),cultureOf=row=>cultures.find(({id})=>id===row[3])
 const title=row=>t(row[1],row[5]),when=row=>yearName(row[0],row[6],language==='de'),key=row=>row[0]+' '+row[1]
+// --tone is a field's colour for symbols and small text, --solid the ground for white ones.
+const paint=(node,{colour})=>{
+  node.style.setProperty('--tone',colour)
+  node.style.setProperty('--solid',colour.match(/#\w+/)[0])
+  return node
+}
+const badge=({icon})=>make('span','sciBadge',createElement(icon))
+const load=async name=>{
+  const response=await fetch(`./science/${name}.json`,{cache:'no-cache'})
+  if(!response.ok)throw Error(t('Could not load the discoveries','Entdeckungen nicht verfügbar'))
+  return response.json()
+}
 const event=(year,name)=>links.history+'?event='+encodeURIComponent(year+' '+name)
-// Cards that a period shows before the rest is asked for.
+// Places for cards that a period shows before the rest is asked for. The large card takes two.
 const FIRST=12
 
 export function createScience(leave){
@@ -34,13 +55,23 @@ export function createScience(leave){
   page.tabIndex=-1
   const detail=make('dialog','sciEntry')
   detail.tabIndex=-1
-  el.append(header,page,detail)
+  // The open lab, which takes the place of the museum while a bench is in use.
+  const lab=make('div','sciPage sciWorkshop')
+  lab.tabIndex=-1
+  lab.hidden=true
+  // The great astronomers, a museum of their own inside this one.
+  const sky=make('div','sciPage starHall')
+  sky.tabIndex=-1
+  sky.hidden=true
+  el.append(header,page,lab,sky,detail)
   document.body.append(el)
   musicButton(header)
   languageButton(header)
   // What the page shows, which stays when the language changes.
-  const shown={field:'',culture:'',words:'',entry:null,open:new Set}
-  let rows,credits,chart,results,bar,found=[]
+  const shown={field:'',culture:'',words:'',entry:null,path:'',all:false,open:new Set,bench:'',try:'',setup:'',star:''}
+  // Credits, what followed and how things were found out load with the first hall or entry that is opened.
+  let rows,paths,credits,followed,measured,more,chart,results,bar,room,standing,greeting,desk,working,found=[]
+  const known=()=>more||=Promise.all([load('pictures'),load('followed'),load('measured')]).then(files=>{[credits,followed,measured]=files}).catch(error=>{more=null;throw error})
 
   const image=(row,name)=>{
     const source=row[4]||row[18],box=make('span',name+(row[4]?'':row[18]?' drawn':' empty'))
@@ -50,21 +81,108 @@ export function createScience(leave){
   }
   function tell(){
     const query=new URLSearchParams
+    if(shown.bench){
+      query.set('bench',shown.bench)
+      for(const k of ['try','setup'])if(shown[k])query.set(k,shown[k])
+    }
+    if(shown.star)query.set(shown.star==='all'?'astronomers':'astronomer',shown.star==='all'?'':shown.star)
     if(shown.field)query.set('field',shown.field)
     if(shown.culture)query.set('culture',shown.culture)
+    if(shown.path)query.set('path',shown.path)
     if(shown.entry)query.set('entry',key(shown.entry))
-    el.dispatchEvent(new CustomEvent('sciencechange',{detail:String(query)}))
+    el.dispatchEvent(new CustomEvent('sciencechange',{detail:String(query).replace(/astronomers=(?=&|$)/,'astronomers')}))
   }
   function choose(change){
     Object.assign(shown,change)
     refresh()
     tell()
   }
+  // Through a door, which is a step for the back button.
+  function enter(field){
+    leaving()
+    bar.querySelector('input').value=''
+    choose({field,culture:'',words:'',all:false})
+    page.scrollTo({top:0,behavior:'instant'})
+    page.focus({preventScroll:true})
+  }
+  function openLab(lab){
+    open(rows.find(row=>key(row)===lab.entries[0]),true)
+  }
+  const openExhibit=own=>open(rows.find(row=>key(row)===own.entry))
+  // The open lab. use is {try} for a known experiment or {setup} for one of the reader's own.
+  async function openWorkshop(id,use={}){
+    const bench=benches.find(own=>own.id===id),field=fields.find(own=>own.id===bench.field)
+    closeWorkshop()
+    Object.assign(shown,{bench:id,try:'',setup:'',...use,entry:null,path:''})
+    const mine=working={},host=make('div','wsBench',make('p','wsWait',t('The table is being laid …','Der Tisch wird aufgebaut …')))
+    page.hidden=true;lab.hidden=false
+    paint(lab,field).replaceChildren(make('div','wsHead',make('div','',make('h2','',t('The open lab','Das offene Labor')),make('p','',of(bench.text))),
+      make('nav','',benches.map(own=>{const b=button('',()=>{if(own.id!==id)openWorkshop(own.id)},of(own.name));if(own.id===id)b.setAttribute('aria-current','true');return paint(b,fields.find(({id})=>id===own.field))}))),host,
+      make('p','wsEnd',t('The simulations calculate with known laws and measured constants, but leave out much that disturbs a real experiment. They are no instructions for experiments at home.','Die Simulationen rechnen mit bekannten Gesetzen und gemessenen Konstanten, lassen aber vieles weg, was einen echten Versuch stört. Sie sind keine Anleitung für Versuche zu Hause.')))
+    lab.scrollTop=0
+    tell()
+    try{
+      const [{openBench},{default:code}]=await Promise.all([import('./workshop/shell.js'),bench.load()])
+      if(working!==mine)return
+      // On a phone the row of benches is wider than the screen.
+      const row=lab.querySelector('nav'),here=row.querySelector('[aria-current]')
+      row.scrollLeft=here.offsetLeft-row.offsetLeft-20
+      mine.table=openBench(host,code,{setup:shown.setup,preset:shown.try,rests:()=>detail.open||!el.open,open:name=>open(rows.find(row=>key(row)===name)),
+        changed:({preset='',setup=''})=>{Object.assign(shown,{try:preset,setup});if(!detail.open)tell()}})
+    }catch(error){
+      console.error(error)
+      if(working===mine)host.replaceChildren(make('p','wsWait',t('The table could not be laid. ','Der Tisch ließ sich nicht aufbauen. '),button('labKey',()=>openWorkshop(id,{try:shown.try,setup:shown.setup}),t('Try again','Noch einmal'))))
+    }
+  }
+  // Leaves the lab and the astronomers for the museum.
+  function closeWorkshop(){
+    working?.table?.dispose()
+    working=null
+    shown.bench=shown.star=''
+    lab.hidden=sky.hidden=true;page.hidden=false
+    lab.replaceChildren();sky.replaceChildren()
+  }
+  const enterWorkshop=(id,use)=>{leaving();openWorkshop(id,use);lab.focus({preventScroll:true})}
+  // The great astronomers: all of them, or the page of one.
+  async function openSky(id='all',top=true){
+    closeWorkshop()
+    Object.assign(shown,{star:id,entry:null,path:''})
+    const mine=working={},step=action=>(...given)=>{leaving();action(...given);sky.focus({preventScroll:true})}
+    page.hidden=true;sky.hidden=false
+    tell()
+    try{
+      const {astronomers}=await import('./astronomers.js')
+      await astronomers(sky,id,{show:step(openSky),all:step(()=>openSky()),home:step(()=>{closeWorkshop();refresh();tell()}),openLab,openEntry:name=>open(rows.find(row=>key(row)===name))},()=>working===mine)
+      if(top&&working===mine)sky.scrollTo({top:0,behavior:'instant'})
+    }catch(error){
+      console.error(error)
+      if(working===mine)sky.replaceChildren(make('p','wsWait',t('The hall could not be opened. ','Der Saal ließ sich nicht öffnen. '),button('labKey',()=>openSky(id),t('Try again','Noch einmal'))))
+    }
+  }
+  const enterSky=()=>{leaving();openSky();sky.focus({preventScroll:true})}
+  // A hall stays as it is while only the words or the culture change.
+  function furnish(){
+    const id=shown.field&&!shown.culture&&!shown.words.trim()?shown.field:'',sign=id&&id+language
+    if(standing?.sign===sign)return
+    standing?.hall?.dispose()
+    const mine=standing={sign}
+    room.replaceChildren()
+    page.querySelector('.sciNext')?.remove()
+    if(!id)return
+    const build=()=>{
+      if(standing!==mine)return
+      const field=halls.find(own=>own.id===id)
+      mine.hall=hallOf(field,{rows:rows.filter(row=>within(row,id)),measured:measured||{},view:row=>[image(row,'sciBoardPicture'),when(row),title(row)],open,enter,rests:()=>detail.open||!el.open||!sky.hidden,openLab,openExhibit,enterSky})
+      room.replaceChildren(paint(mine.hall.el,field))
+      results.after(mine.hall.ways)
+    }
+    known().then(build,build)
+  }
 
   // The timeline. Dots of one field that would touch are set off up and down.
-  function paint(){
+  function draw(){
     if(!chart?.isConnected||!chart.clientWidth)return
-    const wide=chart.clientWidth>=720,left=wide?118:34,right=10,lane=wide?32:26,top=24,width=chart.clientWidth,height=top+lane*fields.length+6
+    const wide=chart.clientWidth>=720,left=wide?136:34,right=10,lane=wide?32:26,top=24,width=chart.clientWidth,height=top+lane*fields.length+6
     const svg=(tag,attributes,...parts)=>{
       const node=document.createElementNS('http://www.w3.org/2000/svg',tag)
       for(const [name,value] of Object.entries(attributes))node.setAttribute(name,value)
@@ -81,13 +199,11 @@ export function createScience(leave){
     const dots=[]
     fields.forEach((field,i)=>{
       const y=top+lane*(i+.5)
-      picture.append(svg('line',{x1:left,x2:width-right,y1:y,y2:y,class:'lane'}))
-      if(wide)picture.append(svg('text',{x:0,y:y+4,class:'name'+(shown.field&&shown.field!==field.id?' off':'')},of(field.name)))
-      else{
-        const sign=createElement(field.icon)
-        for(const [name,value] of Object.entries({x:6,y:y-8,width:16,height:16,style:'color:'+field.colour}))sign.setAttribute(name,value)
-        picture.append(sign)
-      }
+      picture.append(svg('line',{x1:left,x2:width-right,y1:y,y2:y,class:'lane',style:'stroke:'+field.colour}))
+      if(wide)picture.append(svg('text',{x:26,y:y+4,class:'name'+(shown.field&&shown.field!==field.id&&shown.field!=='atoms'?' off':'')},of(field.name)))
+      const sign=createElement(field.icon)
+      for(const [name,value] of Object.entries({x:wide?0:6,y:y-8,width:16,height:16,style:'color:'+field.colour}))sign.setAttribute(name,value)
+      picture.append(sign)
       const last=[],space=radius*1.75,offsets=[0,-space,space,-2*space,2*space].filter(o=>Math.abs(o)+radius<lane/2+1)
       for(const row of rows)if(row[2]===field.id){
         const at=x(row[0]),spot=Math.max(0,offsets.findIndex((_,k)=>last[k]===undefined||at-last[k]>=space))
@@ -121,40 +237,58 @@ export function createScience(leave){
     chart.style.height=height+'px'
   }
 
-  function card(row){
-    const field=fieldOf(row),box=button('sciCard',()=>open(row),image(row,'sciPicture'),
-      make('span','sciWhen',createElement(field.icon),when(row)),make('strong','',title(row)),make('span','sciWho',row[15].length?row[15].map(of).join(', '):t(row[9],row[10])))
-    box.style.setProperty('--tone',field.colour)
-    return make('li','',box)
+  function card(row,lead=false){
+    const field=fieldOf(row),picture=image(row,'sciPicture')
+    picture.append(badge(field))
+    const box=button('sciCard',()=>open(row),picture,make('span','',make('span','sciWhen',when(row)),make('strong','',title(row)),
+      make('span','sciWho',row[15].length?row[15].map(of).join(', '):t(row[9],row[10])),lead?make('span','sciLeadText',t(row[11],row[12])):null))
+    return make('li',lead?'lead':'',paint(box,field))
   }
+  const pathOf=id=>paths.find(([own])=>own===id),steps=path=>path[6].map(([year,name])=>rows.find(row=>row[0]===year&&row[1]===name))
+  const pathCard=path=>paint(button('sciPath',()=>openPath(path[0]),badge(fields.find(({id})=>id===path[1])),make('span','',make('strong','',t(path[2],path[3])),make('span','',t(path[4],path[5]))),make('small','',t(`${path[6].length} steps`,`${path[6].length} Stationen`))),fields.find(({id})=>id===path[1]))
   function about(){
-    const field=fields.find(({id})=>id===shown.field),culture=cultures.find(({id})=>id===shown.culture),box=make('div','sciAbout')
+    const field=halls.find(({id})=>id===shown.field),culture=cultures.find(({id})=>id===shown.culture),box=make('div','sciAbout')
     for(const item of [field,culture]){
       if(!item)continue
       const more=[...(item.links||[]).map(([href,...name])=>link('',href,of(name))),
         item.civ?link('','#civilisations?civ='+item.civ,t('Their technology compared with others','Ihre Technik im Vergleich mit anderen')):null,
         item===field?link('',links.inventions,t('Gallery of inventions','Galerie der Erfindungen')):null]
-      box.append(make('div','',make('h2','',of(item.name)),item.text?make('p','',of(item.text)):null,make('p','sciMore',more)))
+      // In its hall a field has its name and text on the wall already.
+      const alone=item===field&&!culture&&!shown.words.trim()
+      const part=make('div',item===field&&!alone?'sciBand':'',item===field&&!alone?createElement(field.icon):null,make('h2','',alone?t('The collection','Die Sammlung'):of(item.name)),item.text&&!alone?make('p','',of(item.text)):null,make('p','sciMore',more))
+      box.append(item===field?paint(part,field):part)
     }
     return box.childElementCount?box:''
   }
   function refresh(){
     found=matching(rows,shown)
     const plain=!shown.field&&!shown.culture&&!shown.words.trim()
-    for(const chip of bar.querySelectorAll('.sciFields button'))chip.setAttribute('aria-pressed',String(chip.dataset.id===shown.field))
+    page.classList.toggle('entrance',plain)
+    furnish()
+    for(const chip of bar.querySelectorAll('.sciFields button')){
+      const on=!!shown.field&&chip.dataset.id===shown.field
+      chip.setAttribute('aria-pressed',String(on))
+      if(on)chip.parentNode.scrollLeft=chip.offsetLeft-chip.parentNode.offsetLeft-60
+    }
     bar.querySelector('select').value=shown.culture
     bar.querySelector('.sciCount').textContent=found.length===1?t('1 entry','1 Eintrag'):t(`${found.length} entries`,`${found.length} Einträge`)
     const parts=[about()]
+    if(plain&&!shown.all){
+      results.replaceChildren(button('sciAll sciWhole',()=>{choose({all:true});results.querySelector('.sciCard')?.focus({preventScroll:true})},t(`Show the whole collection, ${rows.length} entries by period`,`Die ganze Sammlung zeigen, ${rows.length} Einträge nach Zeit`)))
+      draw()
+      return
+    }
     periods.forEach(([from,to,name,text],i)=>{
       const own=found.filter(([year])=>year>=from&&year<=to)
       if(!own.length)return
-      const all=!plain||shown.open.has(i)||own.length<=FIRST+2,list=make('ul','sciCards',(all?own:own.slice(0,FIRST)).map(card))
-      const section=make('section','sciPeriod',make('div','sciHead',make('h2','',of(name)),make('small','',`${yearName(from,true,language==='de')} – ${i<periods.length-1?yearName(to,true,language==='de'):t('today','heute')}`),make('p','',of(text))),list)
+      const all=!plain||shown.open.has(i)||own.length<=FIRST+2,lead=plain&&own.find(([,name])=>name===leads[i]),first=lead?[lead,...own.filter(row=>row!==lead)]:own,few=lead?FIRST-1:FIRST
+      const list=make('ul','sciCards',(all?first:first.slice(0,few)).map(row=>card(row,row===lead)))
+      const section=make('section','sciPeriod',make('div','sciHead',make('h2','',of(name)),make('small','',`${yearName(from,true,language==='de')} – ${i<periods.length-1?yearName(to,true,language==='de'):t('today','heute')} · ${own.length===1?t('1 entry','1 Eintrag'):t(`${own.length} entries`,`${own.length} Einträge`)}`),make('p','',of(text))),list)
       if(!all){
         const rest=button('sciAll',()=>{
           shown.open.add(i)
-          list.append(...own.slice(FIRST).map(card))
-          list.children[FIRST].firstChild.focus()
+          list.append(...first.slice(few).map(row=>card(row)))
+          list.children[few].firstChild.focus()
           rest.remove()
         },t(`Show all ${own.length}`,`Alle ${own.length} zeigen`))
         section.append(rest)
@@ -163,25 +297,62 @@ export function createScience(leave){
     })
     if(!found.length)parts.push(make('p','sciNone',t('Nothing fits these filters. ','Zu diesen Filtern passt nichts. '),button('',()=>{bar.querySelector('input').value='';choose({field:'',culture:'',words:''})},t('Show everything','Alles zeigen'))))
     results.replaceChildren(...parts.filter(Boolean))
-    paint()
+    draw()
   }
 
   // One entry with its picture, text, source and everything that belongs to it.
-  function open(row){
+  // Who comes for the experiment finds it above the text.
+  function open(row,trying=false){
     shown.entry=row
+    detail.classList.toggle('trying',trying)
+    if(shown.path&&!steps(pathOf(shown.path)).includes(row))shown.path=''
+    if(!measured)known().then(()=>{if(shown.entry)fill()},()=>{})
+    show()
+  }
+  function openPath(id){
+    Object.assign(shown,{path:id,entry:null})
+    show()
+  }
+  function show(){
     fill()
     if(!detail.open)detail.showModal()
     detail.focus({preventScroll:true})
     detail.scrollTop=0
-    paint()
+    draw()
     tell()
   }
+  ()=>Object.assign(button('icon',()=>detail.close(),createElement(X)),{title:t('Close','Schließen'),ariaLabel:t('Close','Schließen')})
+  function fillPath(){
+    clearDesk()
+    const path=pathOf(shown.path),field=fields.find(({id})=>id===path[1]),stops=steps(path)
+    detail.setAttribute('aria-label',t(path[2],path[3]))
+    paint(detail,field).replaceChildren(
+      make('div','sciBar',make('span','',t(`Path with ${stops.length} steps`,`Pfad mit ${stops.length} Stationen`)),closing()),
+      make('div','sciPathHead',createElement(field.icon),make('h2','',t(path[2],path[3])),make('p','',t(path[4],path[5]))),
+      make('ol','sciSteps',stops.map((row,i)=>paint(make('li','',button('',()=>open(row),image(row,'sciPicture'),make('span','',make('span','sciWhen',when(row)),make('strong','',title(row)),make('span','',t(path[6][i][2],path[6][i][3]))))),fieldOf(row)))))
+  }
+  const clearDesk=()=>{desk?.end();desk=null}
+  // The experiment or exhibit of an entry goes on when its page is filled again.
+  function deskOf(row){
+    const lab=labOf(key(row)),own=!lab&&exhibitOf(key(row)),sign=(lab||own)&&(lab||own).id+language
+    if(desk&&desk.sign===sign)return desk.node
+    clearDesk()
+    if(own){
+      const one=stand(own,{rests:()=>!detail.open})
+      desk={sign,end:one.dispose,node:make('div','sciDesk',one.el)}
+      return desk.node
+    }
+    if(!lab)return null
+    const bench=table(()=>!detail.open)
+    desk={sign,end:bench.clear,node:make('div','sciDesk',bench.el)}
+    bench.put(lab,!lab.space||detail.classList.contains('trying'))
+    return desk.node
+  }
   function fill(){
-    const row=shown.entry
-    if(!row)return
-    const field=fieldOf(row),culture=cultureOf(row),order=found.includes(row)?found:rows,at=order.indexOf(row),picture=image(row,'sciLarge')
-    detail.style.setProperty('--tone',field.colour)
-    detail.setAttribute('aria-label',title(row))
+    const row=shown.entry,path=shown.path&&pathOf(shown.path)
+    if(!row)return path&&fillPath()
+    const field=fieldOf(row),culture=cultureOf(row),order=path?steps(path):found.includes(row)?found:rows,at=order.indexOf(row),picture=image(row,'sciLarge')
+    paint(detail,field).setAttribute('aria-label',title(row))
     const step=(to,icon,label)=>{
       const b=button('icon',()=>open(to),createElement(icon))
       b.disabled=!to
@@ -189,8 +360,11 @@ export function createScience(leave){
       b.setAttribute('aria-label',label)
       return b
     }
-    const filter=(name,change)=>button('sciTag',()=>{detail.close();choose({field:'',culture:'',words:'',...change});bar.querySelector('input').value='';toResults()},name)
-    const credit=row[4]&&credits.pictures[row[4].slice(8,-5)],shows=make('div','sciShows',picture)
+    const filter=(name,change)=>button('sciTag',()=>{detail.close();if(change.field)return enter(change.field);choose({field:'',culture:'',words:'',...change});bar.querySelector('input').value='';toResults()},name)
+    const credit=row[4]&&credits?.pictures[row[4].slice(8,-5)],shows=make('div','sciShows',picture)
+    // The card's picture is there at once, the large one follows. A small file keeps its own size.
+    if(credit?.[3])sharper(picture.firstChild,'./science/large/'+row[4].slice(8,-5)+'.avif')
+    else if(credit)picture.classList.add('small')
     if(credit)shows.append(make('p','sciCredit',t('Picture: ','Bild: '),outside('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(credit[0].replaceAll(' ','_')),credit[0].replace(/\.\w+$/,'')),credit[1]?' · '+credit[1]:'',' · ',credits.licences[credit[2]][1]?outside(credits.licences[credit[2]][1],credits.licences[credit[2]][0]):t('Public domain','Gemeinfrei')))
     // The simplified drawing explains the machine that the picture shows.
     if(row[4]&&row[18])shows.append(Object.assign(make('img','sciDrawing'),{src:'./'+row[18],alt:t('Simplified drawing','Vereinfachte Zeichnung')}))
@@ -198,13 +372,17 @@ export function createScience(leave){
     const listed=(name,items)=>items.length?[make('h3','',name),make('ul','sciTies',items.map(item=>make('li','',item)))]:[]
     const tie=(node,year,name,reason)=>{node.append(make('small','',year),make('span','',make('b','',name),reason?make('span','',reason):null));return node}
     const own=([year,name])=>rows.find(other=>other[0]===year&&other[1]===name),themes=areas.filter(({id})=>row[19].includes(id)&&!'AUMn9'.includes(id))
+    const how=measured?.[key(row)],tried=deskOf(row)
     detail.replaceChildren(
-      make('div','sciBar',step(order[at-1],ChevronLeft,t('Earlier entry','Früherer Eintrag')),step(order[at+1],ChevronRight,t('Later entry','Späterer Eintrag')),make('span','',`${at+1} / ${order.length}`),Object.assign(button('icon',()=>detail.close(),createElement(X)),{title:t('Close','Schließen'),ariaLabel:t('Close','Schließen')})),
-      make('div','sciBody',shows,make('div','sciText',
-        make('p','sciWhen',createElement(field.icon),when(row)+' · '+t(row[9],row[10])),
+      make('div','sciBar',step(order[at-1],ChevronLeft,t('Earlier entry','Früherer Eintrag')),step(order[at+1],ChevronRight,t('Later entry','Späterer Eintrag')),make('span','',`${at+1} / ${order.length}`),path?button('sciWay',()=>openPath(path[0]),createElement(Route),make('span','',t(path[2],path[3]))):make('span','sciField',createElement(field.icon),of(field.name)),closing()),
+      make('div','sciBody'+(tried?' withDesk':''),shows,make('div','sciText',
+        make('p','sciWhen',when(row)+' · '+t(row[9],row[10])),
         make('h2','',title(row)),
         people.length?make('p','sciPeople',row[15].map(of).join(', ')):null,
         make('p','sciTold',t(row[11],row[12])),
+        how?foundOut(how):null),
+        tried,make('div','sciText sciRest',
+        followed?.[key(row)]?make('div','sciFollowed',make('h3','',t('What followed','Was daraus wurde')),make('p','',of(followed[key(row)]))):null,
         make('p','sciTags',filter(of(field.name),{field:field.id}),filter(of(culture.name),{culture:culture.id})),
         link('sciOpen',event(row[0],row[1]),createElement(MapIcon),t('Show on the map','Auf der Karte zeigen')),
         listed(t('Connected with','Verbunden mit'),row[16].map(([year,en,de,why,warum,here])=>{
@@ -212,17 +390,19 @@ export function createScience(leave){
           return tie(other?button('',()=>open(other)):link('',event(year,en)),yearName(year,true,language==='de'),t(en,de),t(why,warum))
         })),
         listed(people.length===1?t('More by '+row[15][0][0],'Mehr von '+row[15][0][1]):t('More by the same people','Mehr von denselben Menschen'),same.map(other=>tie(button('',()=>open(other)),when(other),title(other)))),
+        listed(t('On these paths','Auf diesen Pfaden'),paths.filter(other=>other!==path&&steps(other).includes(row)).map(other=>tie(button('',()=>openPath(other[0])),t(`${other[6].length} steps`,`${other[6].length} Stationen`),t(other[2],other[3])))),
         themes.length?[make('h3','',t('Part of these themes','Teil dieser Themen')),make('p','sciMore',themes.map(({id,name})=>link('','#history?area='+encodeURIComponent(id),of(name))))]:null,
         make('p','sciSource',t('Source: ','Quelle: '),outside(row[13],(row[14]||new URL(row[13]).hostname.replace(/^www\./,''))+' ↗︎')))))
   }
   // The event comes late, when another entry may be open already.
-  detail.addEventListener('close',()=>{if(detail.open)return;shown.entry=null;paint();if(el.open)tell()})
+  detail.addEventListener('close',()=>{if(detail.open)return;clearDesk();Object.assign(shown,{entry:null,path:''});draw();if(el.open)tell()})
   detail.addEventListener('click',e=>{if(e.target===detail)detail.close()})
   detail.addEventListener('keydown',e=>{
     const side={ArrowLeft:0,ArrowRight:1}[e.key]
-    if(side===undefined)return
+    // Sliders and models in space use the same keys.
+    if(side===undefined||e.target.closest('.labBench'))return
     e.preventDefault()
-    detail.querySelectorAll('.sciBar button')[side].click()
+    if(shown.entry)detail.querySelectorAll('.sciBar button')[side].click()
   })
 
   const toResults=(behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth')=>page.scrollTo({top:results.offsetTop-bar.offsetHeight,behavior})
@@ -233,19 +413,19 @@ export function createScience(leave){
     back.setAttribute('aria-label',back.title)
     const years=rows.map(([year])=>year),greek=rows.filter(row=>row[3]==='greek'||row[3]==='roman').length
     const hero=make('div','sciHero',make('div','',make('div','',make('small','',`${yearName(years[0],false,language==='de')} – ${years.at(-1)}`),make('h2','',heading.textContent),
-      make('p','',t(`How people learned what the world is made of: ${rows.length} discoveries and inventions with pictures and sources, ${greek} of them by Greeks and Romans. Every entry also stands on the map.`,`Wie Menschen lernten, woraus die Welt besteht: ${rows.length} Entdeckungen und Erfindungen mit Bildern und Quellen, ${greek} davon von Griechen und Römern. Jeder Eintrag steht auch auf der Karte.`)),
-      make('p','sciWays',link('',links.history+'?area=ś',createElement(MapIcon),t('On the map','Auf der Karte')),link('',links.inventions,createElement(Lightbulb),t('Gallery of inventions','Galerie der Erfindungen')),link('',links.civilisations,createElement(ArrowRight),t('Civilisations compared','Kulturen im Vergleich')))),
+      make('p','',t(`How people learned what the world is made of: ${rows.length} discoveries and inventions from nine fields, with pictures and sources. ${greek} of them were made by Greeks and Romans. Every entry also stands on the map.`,`Wie Menschen lernten, woraus die Welt besteht: ${rows.length} Entdeckungen und Erfindungen aus neun Gebieten, mit Bildern und Quellen. ${greek} davon gelangen Griechen und Römern. Jeder Eintrag steht auch auf der Karte.`)),
+      make('p','sciWays',link('',links.history+'?area=ś',createElement(MapIcon),t('On the map','Auf der Karte')),link('',links.civilisations,createElement(ArrowRight),t('Civilisations compared','Kulturen im Vergleich')))),
       make('div','sciWall',['Dürer draws a rhinoceros he never saw','Antikythera mechanism','The largest flower in the world','Copernicus places the Sun at the centre','Butterflies in disguise','The first picture of a black hole'].map(name=>rows.find(row=>row[1]===name)).filter(Boolean).map(row=>{
         const b=button('',()=>open(row),image(row,''))
         b.title=title(row)
         b.setAttribute('aria-label',title(row))
         return b
       }))))
-    const chips=make('div','sciFields',[{id:'',name:['All fields','Alle Gebiete']},...fields].map(({id,name,icon,colour})=>{
-      const b=button('',()=>choose({field:id}),icon?createElement(icon):null,of(name))
+    const chips=make('div','sciFields',[{id:'',name:['Entrance','Eingang']},...halls].map(field=>{
+      const {id,name,icon}=field
+      const b=button('',()=>enter(id),createElement(icon||DoorOpen),of(name))
       b.dataset.id=id
-      if(colour)b.style.setProperty('--tone',colour)
-      return b
+      return icon?paint(b,field):b
     }))
     const select=make('select','',new Option(t('All cultures','Alle Kulturen'),''),cultures.map(({id,name})=>new Option(`${of(name)} (${rows.filter(row=>row[3]===id).length})`,id)))
     select.setAttribute('aria-label',t('Culture','Kultur'))
@@ -254,48 +434,61 @@ export function createScience(leave){
     search.setAttribute('aria-label',search.placeholder)
     const count=make('span','sciCount')
     count.setAttribute('aria-live','polite')
-    bar=make('div','sciFilters',make('div','',chips,make('div','sciTools',select,search,count)))
+    bar=make('div','sciFilters',make('div','',chips,make('div','sciTools',select,search,count,sizeSlider(page,'.sciTry,.sciStand,.sciBenchCard,.sciCard,.sciBoard'))))
     chart=make('div','sciChart')
     results=make('div','sciResults')
-    page.replaceChildren(hero,make('section','sciTime',make('h2','',t('Every entry in time','Alle Einträge in der Zeit')),make('p','',t('Each dot is an entry. Periods with many entries take more room.','Jeder Punkt ist ein Eintrag. Zeiten mit vielen Einträgen bekommen mehr Platz.')),chart),bar,results,
+    room=make('div','sciRoom')
+    standing?.hall?.dispose()
+    standing=null
+    greeting?.dispose()
+    greeting=welcome(()=>detail.open||!el.open,openExhibit)
+    page.replaceChildren(museumNav('science'),hero,bar,doors(rows,paint,enter),greeting.el,starDoor(enterSky),workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
+      make('section','sciPaths',make('h2','',t('Paths through the discoveries','Pfade durch die Entdeckungen')),make('p','',t('Ten stories, each told step by step.','Zehn Geschichten, jede Schritt für Schritt erzählt.')),make('div','',paths.map(pathCard))),
+      make('section','sciTime',make('h2','',t('Every entry in time','Alle Einträge in der Zeit')),make('p','',t('Each dot is an entry. Periods with many entries take more room.','Jeder Punkt ist ein Eintrag. Zeiten mit vielen Einträgen bekommen mehr Platz.')),chart),results,
       make('section','sciNotes',make('h2','',t('About this page','Zu dieser Seite')),
+        make('p','',t('The experiments are simplified models. They show the idea and leave out much, such as friction and measuring errors. Values marked “then” are given in today’s units.','Die Experimente sind vereinfachte Modelle. Sie zeigen den Gedanken und lassen vieles weg, etwa Reibung und Messfehler. Werte unter „Damals“ stehen in heutigen Einheiten.')),
         make('p','',t('Early years are often estimates, marked with “c.”. Portraits of ancient and medieval people were made much later and show what artists imagined. The culture stands for the language and world in which someone worked, not for a modern nation.','Frühe Jahre sind oft geschätzt und mit „um“ gekennzeichnet. Bildnisse von Menschen aus Antike und Mittelalter entstanden viel später und zeigen, was Künstler sich vorstellten. Die Kultur steht für die Sprache und Welt, in der jemand arbeitete, nicht für eine heutige Nation.')),
-        make('p','',t('Every entry names its source. The pictures come from Wikimedia Commons, each with its author and licence, and the simplified drawings from MapHistory.','Jeder Eintrag nennt seine Quelle. Die Bilder stammen von Wikimedia Commons, jeweils mit Urheber und Lizenz, die vereinfachten Zeichnungen von MapHistory.'))))
+        make('p','',t('Every entry names its source. The pictures come from Wikimedia Commons, each with its author and licence, and the simplified drawings from Orbiseum.','Jeder Eintrag nennt seine Quelle. Die Bilder stammen von Wikimedia Commons, jeweils mit Urheber und Lizenz, die vereinfachten Zeichnungen von Orbiseum.'))))
     refresh()
     fill()
   }
-  new ResizeObserver(paint).observe(page)
-  onLanguage(()=>{if(rows)render()})
+  new ResizeObserver(draw).observe(page)
+  onLanguage(()=>{if(!rows)return;render();if(shown.star)openSky(shown.star,false);if(shown.bench)openWorkshop(shown.bench,{try:shown.try,setup:shown.setup})})
   // Links lead away from a place that the back button shows again.
   el.place=()=>{
     const was={...shown,open:new Set(shown.open)}
     return ()=>{
       if(!rows)return
-      Object.assign(shown,was,{entry:null})
+      closeWorkshop()
+      Object.assign(shown,was,{entry:null,path:'',bench:'',star:''})
+      if(detail.open)detail.close()
       render()
+      if(was.bench)openWorkshop(was.bench,{try:was.try,setup:was.setup})
+      if(was.star)openSky(was.star)
+      shown.path=was.path
       if(was.entry)open(was.entry)
-      else tell()
+      else if(was.path)openPath(was.path)
+      else if(!was.bench&&!was.star)tell()
     }
   }
   el.start=async address=>{
-    if(!rows){
-      const [data,pictures]=await Promise.all(['science','pictures'].map(async name=>{
-        const response=await fetch(`./science/${name}.json`,{cache:'no-cache'})
-        if(!response.ok)throw Error(t('Could not load the discoveries','Entdeckungen nicht verfügbar'))
-        return response.json()
-      }))
-      rows=data.rows
-      credits=pictures
-    }
-    const {field,culture,entry}=filtersOf(address,rows)
+    if(!rows)({rows,paths}=await load('science'))
+    const {field,culture,entry,path}=filtersOf(address,rows,paths),asked=new URLSearchParams(address.split('?')[1]),bench=benches.find(({id})=>id===asked.get('bench'))
     if(detail.open)detail.close()
-    Object.assign(shown,{field,culture,words:'',entry:null})
+    closeWorkshop()
+    Object.assign(shown,{field,culture,words:'',entry:null,path:'',all:false})
     render()
     if(!el.open)el.showModal()
-    paint()
+    if(bench)openWorkshop(bench.id,{try:asked.get('try')||'',setup:asked.get('setup')||''})
+    else if(asked.has('astronomers')||asked.get('astronomer'))openSky(asked.get('astronomer')||'all')
+    draw()
     page.scrollTo({top:0,behavior:'instant'})
-    if(field||culture)toResults('instant')
-    if(entry)open(entry)
+    if(culture)toResults('instant')
+    shown.path=path
+    if(entry)open(entry,/[?&]lab=/.test(address))
+    else if(path)openPath(path)
   }
+  const closing=closeButton({name:'science',view:el,watch:[lab,sky],area:()=>lab.hidden?sky:lab,open:()=>shown.bench?'bench':shown.star==='all'?'astronomers':shown.star&&'astronomer',
+    close(){if(shown.star&&shown.star!=='all')return openSky();closeWorkshop();refresh();tell()}})
   return el
 }

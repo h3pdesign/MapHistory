@@ -5,13 +5,23 @@ python3 scripts/science.py [FOLDER]          with FOLDER also the pictures, whic
 
 The entries stand in data/science.txt, their texts, sources, places and links in public/history. Run it after
 scripts/history.py. With FOLDER it fetches the files named in data/science-pictures.txt from Wikimedia Commons, only
-those in the public domain or under CC0, CC BY or CC BY-SA, writes public/science/NAME.webp and puts their authors and
-licences into public/science/pictures.json. Answers and downloads stay in FOLDER.
+those in the public domain or under CC0, CC BY or CC BY-SA, and writes public/science/NAME.webp for the cards and
+public/science/large/NAME.avif for the page of an entry, unless the file on Commons is hardly larger than the card. Their
+authors and licences go into public/science/pictures.json, with a 1 behind those that have a large picture. Answers and
+downloads stay in FOLDER.
 
 Columns of a row: year, English title, field, culture, picture or 0, German title, 1 if the year is exact, longitude,
 latitude, place in English and German, text in English and German, address and name of the source, people [English,
 German], links to other events [year, English title, German title, reason in English and German, 1 for an entry of this
 section], 1 for an invention, drawing or 0, marks of its themes.
+
+Paths, from data/science-paths.txt: id, field, name and text in English and German, steps [year, English title, sentence in
+English and German]. What followed from an entry, from data/science-followed.txt, goes into public/science/followed.json,
+{year and title: [English, German]}, which the page loads when an entry is opened.
+
+How it was found out, from data/science-measured.txt, goes into public/science/measured.json: {year and title: {ask, how,
+found: [English, German], formula: [formula, its signs in English and German], value: [then in English and German, today in
+English and German]}}, where formula and value may be missing.
 """
 import json,re,sys,unicodedata
 from pathlib import Path
@@ -31,10 +41,9 @@ def read(kind):
 
 def pictures(cache,chosen):
     from concurrent.futures import ThreadPoolExecutor
-    from PIL import Image
-    from portraits import FREE,commons,fetch,plain
-    Image.MAX_IMAGE_PIXELS = None
-    found = commons(cache,list(dict.fromkeys(chosen.values())),500)
+    from portraits import FREE,commons,fetch,plain,scan
+    found = commons(cache,list(dict.fromkeys(chosen.values())),1280)
+    (folder/'large').mkdir(exist_ok=True)
     licences,shown = [],{}
     def save(item):
         name,file = item
@@ -42,18 +51,24 @@ def pictures(cache,chosen):
         meta = info['extmetadata']
         licence = meta['LicenseShortName']['value']
         assert FREE.match(licence),(file,licence)
-        picture = Image.open(fetch(cache,info,True)).convert('RGBA')
-        picture = Image.alpha_composite(Image.new('RGBA',picture.size,'white'),picture).convert('RGB')
-        picture.thumbnail((480,480))
-        picture.save(folder/(name+'.webp'),quality=58,method=6)
+        picture = scan(fetch(cache,info,True),info)
+        # A card is 4 to 3 and crops the picture, so the picture has to cover 480 by 360 pixels.
+        cover = max(480/picture.width,360/picture.height)
+        card = picture.resize((round(picture.width*cover),round(picture.height*cover)),1) if cover<1 else picture
+        card.save(folder/(name+'.webp'),quality=58,method=6)
+        large = folder/'large'/(name+'.avif')
+        picture.thumbnail((880,1120),1)
+        sharper = picture.width>card.width*1.2
+        if sharper:picture.save(large,quality=50)
+        else:large.unlink(missing_ok=True)
         author = plain(re.sub(r'\(?\S+@\S+\)?','',meta.get('Artist',{}).get('value','')))
         author = re.sub(r'No machine-readable author provided\. (.+?) assumed.*',r'\1',author).replace(' ,',',')
-        return name,info['title'],author,[licence,meta.get('LicenseUrl',{}).get('value','')]
+        return name,info['title'],author,[licence,meta.get('LicenseUrl',{}).get('value','')],sharper
     with ThreadPoolExecutor(3) as pool:
-        for name,title,author,licence in pool.map(save,chosen.items()):
+        for name,title,author,licence,sharper in pool.map(save,chosen.items()):
             if licence not in licences:licences.append(licence)
-            shown[name] = [title,author,licences.index(licence)]
-    for file in folder.glob('*.webp'):
+            shown[name] = [title,author,licences.index(licence),*[1]*sharper]
+    for file in [*folder.glob('*.webp'),*folder.glob('large/*')]:
         if file.stem not in chosen:file.unlink()
     write('pictures',{'licences':licences,'pictures':shown})
 
@@ -81,5 +96,35 @@ for (year,title),(field,culture,people) in entries.items():
         [[index[j][0],index[j][9],index[j][10],*why,int((index[j][0],index[j][9]) in entries)] for j,*why in sorted(ties or [])],
         int('9' in marks),f'inventions/{drawing}.svg' if type(drawing) is str else 0,marks.replace('ś','')])
 rows.sort(key=lambda row:row[0])
-write('science',{'rows':rows})
+def known(year,title,name):
+    assert (int(year),title) in entries,(name,year,title)
+paths = []
+for first,*rest in lines('science-paths.txt'):
+    if first[0]=='=':paths.append([first[1:].strip(),*rest,[]])
+    else:
+        known(first,rest[0],'science-paths.txt')
+        paths[-1][-1].append([int(first),*rest])
+followed = {}
+for year,title,english,german in lines('science-followed.txt'):
+    known(year,title,'science-followed.txt')
+    followed[f'{year} {title}'] = [english,german]
+measured,entry,kinds = {},None,{'?':('ask',2),'~':('how',2),'!':('found',2),'f':('formula',3),'m':('value',4)}
+for line in (root/'data'/'science-measured.txt').read_text().splitlines():
+    if not line or line[0]=='#':continue
+    mark,rest = line[0],line[2:]
+    if mark=='=':
+        year,title = rest.split('|')
+        known(year,title,'science-measured.txt')
+        assert f'{year} {title}' not in measured,title
+        entry = measured[f'{year} {title}'] = {}
+        continue
+    name,count = kinds[mark]
+    # P(A|B) has a line of its own in it.
+    parts = [part.replace('\0','|') for part in re.sub(r'(?<=[(]\w)\|(?=\w[)])','\0',rest).split('|')]
+    assert len(parts)==count,(line,len(parts))
+    entry[name] = parts
+for key,entry in measured.items():assert {'ask','how','found'}<=set(entry),key
+write('science',{'rows':rows,'paths':paths})
+write('followed',followed)
+write('measured',measured)
 print(len(rows),'entries,',len(chosen),'pictures,',(folder/'science.json').stat().st_size,'bytes')

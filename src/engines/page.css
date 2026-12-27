@@ -19,6 +19,7 @@
 .engineDrawing .flow{fill:none;stroke-width:3;stroke-linecap:round;pointer-events:none}
 .engineDrawing .live{stroke:#b23c12}
 .engineDrawing .spent{stroke:#54788f}
+.engineDrawing .current{stroke:#ffd84a}
 .engineDrawing .water{stroke:#fff}
 .engineDrawing .smoke{stroke:#d9cfc6b0;stroke-width:5}
 .engineDrawing .spray{stroke-width:1.6}
@@ -47,8 +48,13 @@
 #atlas .enginePlay{height:36px;padding:0 14px;background:var(--fill);color:#fff}
 #atlas .enginePlay:hover{background:var(--accent-deep);color:#fff}
 .engineSide{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;min-width:0}
-.engineTour{padding:14px 16px;border-radius:12px;background:var(--tint)}
-.engineText{min-height:212px}
+.engineTour{position:relative;padding:14px 16px;border-radius:12px;background:var(--tint)}
+.touring .engineText{min-height:212px}
+.touring .engineText h3{padding-right:30px}
+#atlas .engineLeave{position:absolute;right:8px;top:8px;width:34px;height:34px;padding:0;background:none}
+#atlas .enginePage:not(.touring) :is(.engineSteps,.engineLeave,.engineNav button:not(.engineGuide)){display:none}
+#atlas .enginePage:not(.touring) .engineNav{margin-top:12px}
+#atlas .engineAct{height:36px;padding:0 14px;border:1px solid var(--edge);background:var(--surface);color:var(--accent)}
 #atlas .engineText h3{margin:0 0 7px;font:normal 20px/1.25 var(--serif)}
 #atlas .engineText p{margin:0;font-size:14px;line-height:1.58}
 .engineSteps{display:flex;gap:5px;margin:12px 0 10px}
@@ -86,13 +92,16 @@
   .engineControls{grid-template-columns:auto minmax(0,1fr) auto}
   #atlas .engineControls label:has(input[type=range]){grid-column:1/-1}
   #atlas .engineControls label:has(input[type=checkbox]){grid-area:1/3}
-  /* The tour stands right below the drawing, before the controls. */
+  /* The controls stand right below the drawing. During the tour its text comes first. */
   .engineMain,.engineSide{display:contents}
   .engineMain>*,.engineSide>*{order:3}
   .enginePaper{order:0}
   #atlas .engineKey{order:1;margin-top:-10px}
-  .engineTour{order:2}
-  .engineText{min-height:0}
+  .engineControls{order:2}
+  .touring .engineTour{order:2}
+  .touring .engineControls{order:3}
+  .touring .engineText{min-height:0}
+  #atlas .engineAct{grid-column:1/-1}
   .engineControls{margin:0}
   .engineGauges{margin:0}
 }
@@ -108,7 +117,7 @@
   .engineGauges div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:5px 0}
   .engineGauges strong{font-size:14px}
   .engineTour{padding:12px 14px}
-  .engineText{min-height:190px}
+  .touring .engineText{min-height:190px}
   .engineParts{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 6px}
   #atlas .engineParts button{padding:4px;font-size:12.5px}
 }

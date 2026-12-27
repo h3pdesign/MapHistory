@@ -1,0 +1,57 @@
+// The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
+import {Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,FlaskConical,Flower2,Globe,Landmark,Lightbulb,Map as MapIcon,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Ruler,Scale,Shield,Ship,Signpost,Sunrise,Swords,createElement} from 'lucide'
+import {language,onLanguage} from './i18n.js'
+import {lookDots} from './looks.js'
+import {links} from './links.js'
+import {museums} from './museums.js'
+
+const t=(en,de)=>language==='de'?de:en
+// Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
+export const groups=[
+  [['Museums','Museen'],[
+    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,worldwars:Flower2,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']]]],
+  [['Maps and journeys','Karten und Reisen'],[
+    [Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
+    [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],
+    [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[CalendarDays,links.start+'?today',['On this day','An diesem Tag']]]],
+  [['Models in 3D','Modelle in 3D'],[
+    [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Columns3,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],[Landmark,'#dresden-city-3d',['Dresden before 1945','Dresden vor 1945']],
+    [Cog,links.history+'?specials=running',['Machines at work','Maschinen in Bewegung']],[Ruler,links.compare,['Compare sizes','Größen vergleichen']]]],
+  [['Peoples and powers','Völker und Mächte'],[
+    [Anchor,links.navies,['Navies compared','Flotten im Vergleich']],[Shield,links.armies,['Armies compared','Armeen im Vergleich']],
+    [Network,links.genealogy,['Rulers and family trees','Herrscher und Stammbäume']],[Plane,links.aviation,['Early aviation','Frühe Luftfahrt']],
+    [Scale,links.civilisations,['Civilisations compared','Kulturen im Vergleich']],[Music,links.music,['Music','Musik']]]]
+]
+
+/** Builds the menu into the bar of a view. open(button,current) shows it below, or on phones above, the button. */
+export function siteMenu(bar){
+  const box=document.createElement('div')
+  box.className='siteMenu'
+  box.popover='auto'
+  const dots=lookDots()
+  onLanguage(()=>{
+    box.setAttribute('role','group')
+    box.setAttribute('aria-label',t('All sections','Alle Bereiche'))
+    box.innerHTML=`<a class="seek" href="${links.start}?search">${createElement(Search).outerHTML}${t('Search everything','Alles durchsuchen')}</a>`+groups.map(([name,rows])=>`<div><h2>${t(...name)}</h2><ul>${rows.map(([icon,to,names])=>`<li><a href="${to}">${createElement(icon).outerHTML}${t(...names)}</a></li>`).join('')}</ul></div>`).join('')
+    box.querySelector('.seek').after(dots)
+  })
+  box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})
+  // The arrow keys walk through the links.
+  box.addEventListener('keydown',e=>{
+    const step={ArrowDown:1,ArrowUp:-1}[e.key],all=[...box.querySelectorAll('a')]
+    if(!step)return
+    e.preventDefault()
+    all.at((all.indexOf(document.activeElement)+step)%all.length).focus()
+  })
+  bar.append(box)
+  return {box,open(button,current){
+    const here=links[current]
+    for(const a of box.querySelectorAll('a')){
+      if(a.getAttribute('href')===here)a.setAttribute('aria-current','page')
+      else a.removeAttribute('aria-current')
+    }
+    box.showPopover()
+    const {left,right}=button.getBoundingClientRect(),room=innerWidth-box.offsetWidth-12
+    box.style.left=Math.max(12,Math.min(room,(left+right-box.offsetWidth)/2))+'px'
+  }}
+}

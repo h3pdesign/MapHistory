@@ -5,6 +5,7 @@
 # date | @word more [| key]             a common event in both languages, the words stand in scripts/ships.mjs under `common`
 # Voyages and battles of the atlas have a section of their own on the page, so they need no line here.
 
+@kalmar https://kalmarlansmuseum.se/kronan/tekniska-data/ Kalmar County Museum, Kronan, technical data
 @vasa-time https://www.vasamuseet.se/en/explore/vasa-history/timeline Vasa Museum, Timeline
 @l1 https://archive.org/details/in.ernet.dli.2015.284368 Halton Stirling Lecky, The King’s Ships, vol. 1 (1913)
 @l2 https://archive.org/details/in.ernet.dli.2015.284369 Halton Stirling Lecky, The King’s Ships, vol. 2 (1913)
@@ -162,6 +163,65 @@
 @nsm3 https://archive.org/details/navalstaffmonographsvol3 Naval Staff Monographs, vol. 3
 
 # Ships of the voyages
+@how-HMS_Dreadnought https://www.historyofwar.org/articles/weapons_HMS_Dreadnought.html History of War, HMS Dreadnought
+@how-HMS_Queen_Elizabeth https://www.historyofwar.org/articles/weapons_HMS_Queen_Elizabeth.html History of War, HMS Queen Elizabeth
+@how-HMS_Majestic https://www.historyofwar.org/articles/weapons_HMS_Majestic.html History of War, HMS Majestic
+@how-HMS_Triumph https://www.historyofwar.org/articles/weapons_HMS_Triumph.html History of War, HMS Triumph
+@how-HMS_Canopus https://www.historyofwar.org/articles/weapons_HMS_Canopus.html History of War, HMS Canopus
+@how-HMS_Ocean https://www.historyofwar.org/articles/weapons_HMS_Ocean.html History of War, HMS Ocean
+@how-HMS_Goliath https://www.historyofwar.org/articles/weapons_HMS_Goliath.html History of War, HMS Goliath
+@how-HMS_Audacious https://www.historyofwar.org/articles/weapons_HMS_Audacious.html History of War, HMS Audacious
+@how-HMAS_Australia https://www.historyofwar.org/articles/weapons_HMAS_Australia.html History of War, HMAS Australia
+@how-HMAS_Sydney https://www.historyofwar.org/articles/weapons_HMAS_Sydney.html History of War, HMAS Sydney
+@how-SMS_Goeben https://www.historyofwar.org/articles/weapons_SMS_Goeben.html History of War, SMS Goeben
+@how-SMS_Emden https://www.historyofwar.org/articles/weapons_SMS_Emden.html History of War, SMS Emden
+@how-SMS_Konigsberg https://www.historyofwar.org/articles/weapons_SMS_Konigsberg.html History of War, SMS Königsberg
+@how-SMS_Blucher https://www.historyofwar.org/articles/weapons_SMS_Blucher.html History of War, SMS Blücher
+@how-SMS_Hindenburg https://www.historyofwar.org/articles/weapons_SMS_Hindenburg.html History of War, SMS Hindenburg
+@how-SMS_Magdeburg https://www.historyofwar.org/articles/weapons_SMS_Magdeburg.html History of War, SMS Magdeburg
+@how-Nevada https://www.historyofwar.org/articles/weapons_Nevada.html History of War, Nevada
+@how-Colorado_BB_45 https://www.historyofwar.org/articles/weapons_Colorado_BB_45.html History of War, Colorado BB 45
+@how-North_Carolina_BB55 https://www.historyofwar.org/articles/weapons_North_Carolina_BB55.html History of War, North Carolina
+@how-Washington_BB_56 https://www.historyofwar.org/articles/weapons_Washington_BB_56.html History of War, Washington BB 56
+@how-South_Dakota_BB57 https://www.historyofwar.org/articles/weapons_South_Dakota_BB57.html History of War, South Dakota
+@how-Alabama_BB60 https://www.historyofwar.org/articles/weapons_Alabama_BB60.html History of War, Alabama
+@how-Missouri_BB63 https://www.historyofwar.org/articles/weapons_Missouri_BB63.html History of War, Missouri
+@how-Alaska_CB1 https://www.historyofwar.org/articles/weapons_Alaska_CB1.html History of War, Alaska
+@how-Augusta_CA31 https://www.historyofwar.org/articles/weapons_Augusta_CA31.html History of War, Augusta
+@how-Indianapolis_CA35 https://www.historyofwar.org/articles/weapons_Indianapolis_CA35.html History of War, Indianapolis
+@how-San_Francisco_CA38 https://www.historyofwar.org/articles/weapons_San_Francisco_CA38.html History of War, San Francisco
+@how-Brooklyn_CL40 https://www.historyofwar.org/articles/weapons_Brooklyn_CL40.html History of War, Brooklyn
+@how-Phoenix_CL46 https://www.historyofwar.org/articles/weapons_Phoenix_CL46.html History of War, Phoenix
+@how-Baltimore_CA68 https://www.historyofwar.org/articles/weapons_Baltimore_CA68.html History of War, Baltimore
+@how-shokaku https://www.historyofwar.org/articles/weapons_shokaku.html History of War, Shokaku
+@how-shoho https://www.historyofwar.org/articles/weapons_shoho.html History of War, Shoho
+@how-ryujo https://www.historyofwar.org/articles/weapons_ryujo.html History of War, Ryujo
+@how-hosho https://www.historyofwar.org/articles/weapons_hosho.html History of War, Hosho
+@how-junyo https://www.historyofwar.org/articles/weapons_junyo.html History of War, Junyo
+@how-hiyo https://www.historyofwar.org/articles/weapons_hiyo.html History of War, Hiyo
+@how-taiho https://www.historyofwar.org/articles/weapons_taiho.html History of War, Taiho
+@how-shinano https://www.historyofwar.org/articles/weapons_shinano.html History of War, Shinano
+@mutsu https://www.combinedfleet.com/Mutsu.htm Combined Fleet, record of the Mutsu
+@takao https://www.combinedfleet.com/takao_t.htm Combined Fleet, record of the Takao
+@potemkin https://www.newworldencyclopedia.org/entry/Russian_battleship_Potemkin New World Encyclopedia, Russian battleship Potemkin
+@mutiny https://www.historytoday.com/archive/months-past/mutiny-potemkin History Today, Mutiny on the Potemkin
+@poltava https://www.navypedia.org/ships/russia/ru_bb_poltava.htm Navypedia, Poltava class
+@makarov https://www.encyclopedia.com/people/history/historians-miscellaneous-biographies/stepan-osipovich-makarov Encyclopedia.com, Stepan Makarov
+@varyag https://www.navypedia.org/ships/russia/ru_cr_varyag.htm Navypedia, Varyag
+@varyag2 https://dawlishchronicles.com/the-varyag-at-chemulpo-1904-a-last-stand-and-a-strange-afterlife/ Dawlish Chronicles, the Varyag at Chemulpo
+@viribus https://viribusunitis.ca/viribus-unitis-class Viribus Unitis, the battleships of the Viribus Unitis class
+@averof https://averof.hellenicnavy.gr/en/battleship-g-averof/history/launching-and-extra-features/ Hellenic Navy, launch of the Georgios Averof
+@averof2 https://averof.hellenicnavy.gr/en/battleship-g-averof/history/the-naval-battle-of-elli/ Hellenic Navy, the naval battle of Elli
+@averof3 https://averof.hellenicnavy.gr/en/battleship-g-averof/history/decommissioning-poros-faliro/ Hellenic Navy, the last years of the Georgios Averof
+@niels https://www.navypedia.org/ships/denmark/dk_bb_niels_iuel.htm Navypedia, Niels Iuel
+@niels2 https://www.navalhistory.dk/English/History/1939_1945/Niels_Juel_attack_1943.htm Danish Naval History, the attack on the Niels Iuel
+@littorio https://www.regiamarina.net/battleships-littorio-or-vittorio-veneto-class/ Regia Marina, battleships of the Littorio class
+@u5971 https://uboat.net/allies/warships/ship/5971.html uboat.net, Richelieu
+@u5973 https://uboat.net/allies/warships/ship/5973.html uboat.net, Dunkerque
+@u4068 https://uboat.net/allies/warships/ship/4068.html uboat.net, HMS Nelson
+@u4065 https://uboat.net/allies/warships/ship/4065.html uboat.net, HMS Repulse
+@u3258 https://uboat.net/allies/warships/ship/3258.html uboat.net, HMS Illustrious
+@belfast https://royalnavyhistory.com/ships/hms-belfast-c35/ Royal Navy History, HMS Belfast
 
 = endeavour endeavour
 1764 | Built at Whitby by Fishburn as the collier Earl of Pembroke | In Whitby bei Fishburn als Kohlenschiff Earl of Pembroke gebaut
@@ -3291,3 +3351,1178 @@
 = polarstern awi2m
 1982-12-09 | Enters service | Wird in Dienst gestellt
 2026-08-26 | Reaches two million nautical miles | Erreicht zwei Millionen Seemeilen
+
+= dreadnought how-HMS_Dreadnought
+1905-10 | @laid
+1906-02-10 | @launch
+1906-12 | Completed | Fertiggestellt
+1914-08 | Flagship of the Fourth Battle Squadron at Scapa Flow | Flaggschiff des 4. Schlachtgeschwaders in Scapa Flow
+1915-03-18 | Rams and sinks the submarine U 29 | Rammt und versenkt U 29
+1916-05 | Moved to Sheerness as flagship of the Third Battle Squadron | Als Flaggschiff des 3. Schlachtgeschwaders nach Sheerness verlegt
+1918-07 | @paid
+1921 | @sold
+
+= queen-elizabeth-1915 how-HMS_Queen_Elizabeth
+1913-10-16 | @launch
+1914-12 | @commission
+1915-02..1915-05 | At the Dardanelles | Vor den Dardanellen
+1917-02 | Flagship of the Grand Fleet under Beatty | Flaggschiff der Grand Fleet unter Beatty
+1918-11-15 | The surrender of the German fleet is signed on board | An Bord wird die Übergabe der deutschen Flotte unterschrieben
+1937-08..1941-01 | Rebuilt | Umgebaut
+1941-05-25 | Sails with the Formidable to attack the airfield of Scarpanto during the battle of Crete | Läuft während der Schlacht um Kreta mit der Formidable zum Angriff auf den Flugplatz von Scarpanto aus
+1941-12-19 | Mined by Italian divers at Alexandria | Von italienischen Kampfschwimmern in Alexandria mit einer Mine getroffen
+1948 | @sold
+
+= majestic-1895 how-HMS_Majestic
+1895 | Flagship of the Channel Fleet until 1903 | Flaggschiff der Kanalflotte bis 1903
+1914-10 | Escorts the first Canadian troops across the Atlantic | Begleitet die ersten kanadischen Truppen über den Atlantik
+1914-12-15..1914-12-16 | Shells German batteries on the Belgian coast | Beschießt deutsche Batterien an der belgischen Küste
+1915-02-26 | One of the first three warships inside the Dardanelles | Eines der ersten drei Kriegsschiffe in den Dardanellen
+1915-03-18 | Takes part in the attempt to force the straits | Beim Versuch dabei, die Meerenge zu erzwingen
+1915-05-27 | Torpedoed by U 21 off Cape Helles | Vor Kap Helles von U 21 torpediert
+
+= triumph how-HMS_Triumph
+1903-01-15 | @launch Vickers, Barrow
+1913-04 | Sent to Hong Kong | Nach Hongkong entsandt
+1915-02-19 | Shells the forts at the entrance to the Dardanelles | Beschießt die Forts am Eingang der Dardanellen
+1915-03-18 | Takes part in the attempt to force the straits | Beim Versuch dabei, die Meerenge zu erzwingen
+1915-05-25 | Torpedoed by U 21, 73 dead | Von U 21 torpediert, 73 Tote
+
+= canopus-1899 how-HMS_Canopus
+1899 | Completed, serves in the Mediterranean until 1903 | Fertiggestellt, bis 1903 im Mittelmeer
+1914-10 | Ordered south to join Admiral Cradock | Nach Süden zu Admiral Cradock beordert
+1914-12-08 | Fires the first shots of the Battle of the Falkland Islands | Feuert die ersten Schüsse der Schlacht bei den Falklandinseln
+1915-03-18 | Takes part in the attempt to force the Dardanelles | Beim Versuch dabei, die Dardanellen zu erzwingen
+1916 | @paid
+
+= ocean how-HMS_Ocean
+1898-07-05 | @launch
+1914-10-23 | Brings Indian troops to Bahrain | Bringt indische Truppen nach Bahrain
+1914-12-29 | Enters the Suez Canal to defend Egypt | Läuft zur Verteidigung Ägyptens in den Suezkanal ein
+1915-03-01 | Shells the Turkish forts | Beschießt die türkischen Forts
+1915-03-18 | Sunk by a mine | Durch eine Mine gesunken
+
+= goliath-1900 how-HMS_Goliath
+1898-03-23 | @launch
+1914-11-28 | Shells Dar es Salaam | Beschießt Daressalam
+1915-03-07 | Off the Rufiji Delta to watch the Königsberg | Vor dem Rufiji-Delta, um die Königsberg zu bewachen
+1915-04-25 | Supports the landing on Gallipoli | Unterstützt die Landung auf Gallipoli
+1915-05-13 | Torpedoed by a Turkish destroyer, 570 dead | Von einem türkischen Zerstörer torpediert, 570 Tote
+
+= audacious-1913 how-HMS_Audacious
+1912-09-14 | @launch Cammell Laird, Birkenhead
+1914-08 | Joins the Grand Fleet | Zur Grand Fleet
+1914-10-27 | Sunk by a mine off the north of Ireland | Vor Nordirland durch eine Mine gesunken
+
+= australia how-HMAS_Australia
+1911-10-25 | @launch John Brown, Clydebank
+1913-06 | Completed | Fertiggestellt
+1914-08-30 | At the occupation of German Samoa | Bei der Besetzung von Deutsch-Samoa
+1914-09-11..1914-09-15 | At the capture of Rabaul | Bei der Einnahme von Rabaul
+1915-02-17 | Joins the Grand Fleet at Rosyth | Stößt in Rosyth zur Grand Fleet
+1916-04-22 | Collides with the New Zealand and misses Jutland | Kollidiert mit der New Zealand und verpasst die Skagerrakschlacht
+1924-04-12 | Scuttled off Sydney | Vor Sydney versenkt
+
+= sydney how-HMAS_Sydney
+1912-08-29 | @launch
+1913-06 | Completed | Fertiggestellt
+1914-11-01 | Leaves Australia with the first troop convoy | Verlässt Australien mit dem ersten Truppengeleitzug
+1914-11-09 | Defeats the Emden at the Cocos Islands | Besiegt die Emden bei den Kokosinseln
+1919-03 | Returns to Australia | Kehrt nach Australien zurück
+1928 | @paid
+
+= goeben how-SMS_Goeben
+1911-03-28 | @launch Blohm & Voss, Hamburg
+1912-10 | Sent to the Mediterranean | Ins Mittelmeer entsandt
+1914-08-04 | Shells Philippeville in Algeria | Beschießt Philippeville in Algerien
+1914-08-10 | Arrives at the Dardanelles | Erreicht die Dardanellen
+1914-10-29 | Shells Sevastopol | Beschießt Sewastopol
+1914-12-26 | Hits two mines off the Bosporus | Läuft vor dem Bosporus auf zwei Minen
+1918-01-20 | Sinks two monitors, then hits three mines and runs aground | Versenkt zwei Monitore, trifft dann auf drei Minen und läuft auf Grund
+1918-01-26 | Towed to safety | In Sicherheit geschleppt
+1971 | @sold
+
+= emden-1909 how-SMS_Emden
+1914-07-31 | Leaves Tsingtau | Verlässt Tsingtau
+1914-08-04 | Captures the Russian steamer Ryazan | Bringt den russischen Dampfer Rjasan auf
+1914-08-13 | Sent alone into the Indian Ocean | Allein in den Indischen Ozean entsandt
+1914-09-22 | Shells the oil tanks of Madras | Beschießt die Öltanks von Madras
+1914-10-28 | Sinks the Russian cruiser Zhemchug at Penang | Versenkt vor Penang den russischen Kreuzer Schemtschug
+1914-11-09 | Beaten by HMAS Sydney at the Cocos Islands | Bei den Kokosinseln von der Sydney besiegt
+
+= konigsberg-1907 how-SMS_Konigsberg
+1905-12-12 | @launch
+1914-07-31 | Leaves Dar es Salaam | Verlässt Daressalam
+1914-08-06 | Captures the City of Winchester | Bringt die City of Winchester auf
+1914-09-20 | Sinks HMS Pegasus at Zanzibar | Versenkt vor Sansibar die Pegasus
+1914-10-30 | Found in the Rufiji Delta | Im Rufiji-Delta entdeckt
+1915-07-06 | First attack by two monitors | Erster Angriff zweier Monitore
+1915-07-11 | Scuttled after the second attack | Nach dem zweiten Angriff selbst versenkt
+
+= blucher-1910 how-SMS_Blucher
+1908-04-11 | @launch
+1910-03-24 | Completed | Fertiggestellt
+1914-11-03 | At the raid on the English coast near Yarmouth | Beim Vorstoß an die englische Küste bei Yarmouth
+1914-12-16 | Shells Hartlepool | Beschießt Hartlepool
+1915-01-24 | Sunk at the Dogger Bank, 260 survivors picked up | An der Doggerbank versenkt, 260 Überlebende gerettet
+
+= hindenburg how-SMS_Hindenburg
+1913 | @laid
+1915-08-01 | @launch
+1917-05 | @commission
+1918-11 | Interned at Scapa Flow | In Scapa Flow interniert
+1919-06-21 | Scuttled by her crew | Von der Besatzung selbst versenkt
+1930-07 | Raised | Gehoben
+
+= magdeburg how-SMS_Magdeburg
+1911-05-13 | @launch AG Weser, Bremen
+1912-08-20 | Completed | Fertiggestellt
+1914-08-26 | Runs aground in the Baltic | Strandet in der Ostsee
+1914-10-13 | Her code book reaches the British | Ihr Signalbuch gelangt zu den Briten
+
+= maine d4
+1888-10-17 | @laid
+1889-11-18 | @launch
+1895-09-17 | @commission
+1898-02-15 | Blows up in the harbour of Havana | Explodiert im Hafen von Havanna
+1912-03-16 | The raised wreck is sunk at sea | Das gehobene Wrack wird auf See versenkt
+
+= olympia d5
+1891-06-17 | @laid Union Iron Works, San Francisco
+1892-11-05 | @launch
+1895-02-05 | @commission
+1898-05-01 | Leads the attack in the Battle of Manila Bay | Führt den Angriff in der Schlacht in der Bucht von Manila
+1921-10-25 | Leaves Le Havre with the Unknown Soldier | Verlässt Le Havre mit dem Unbekannten Soldaten
+
+= texas d7
+1911-04-17 | @laid Newport News Shipbuilding
+1912-05-18 | @launch
+1914-03-12 | @commission
+1944-06-06 | Shells the coast of Normandy on D-Day | Beschießt am D-Day die Küste der Normandie
+1944-06-25 | Hit by a German battery at Cherbourg | Vor Cherbourg von einer deutschen Batterie getroffen
+1945 | @stars 5
+1948-04-21 | Handed to the state of Texas as a memorial | Dem Staat Texas als Denkmal übergeben
+
+= nevada d5
+1912-11-04 | @laid Fore River, Quincy
+1914-07-11 | @launch
+1916-03-11 | @commission
+1941-12-07 | Gets under way at Pearl Harbor and is beached | Kommt in Pearl Harbor in Fahrt und wird auf Grund gesetzt
+1944-06-06 | Shells the coast of Normandy on D-Day | Beschießt am D-Day die Küste der Normandie
+1945-03-27 | Hit by a kamikaze off Okinawa, 11 dead | Vor Okinawa von einem Kamikaze getroffen, 11 Tote | how-Nevada
+1948-07-31 | Sunk as a target off Hawaii | Vor Hawaii als Zielschiff versenkt
+
+= oklahoma d5
+1912-10-26 | @laid New York Shipbuilding, Camden
+1914-03-23 | @launch
+1916-05-02 | @commission
+1941-12-07 | Capsizes at Pearl Harbor | Kentert in Pearl Harbor
+1944-09-01 | @paid
+1947-05-17 | Sinks under tow in the Pacific | Sinkt beim Schleppen im Pazifik
+
+= arizona d1
+1914-03-16 | @laid New York Navy Yard
+1915-06-19 | @launch
+1916-10-17 | @commission
+1918-12-12 | Goes to meet President Wilson on his way to the peace conference | Fährt Präsident Wilson auf dem Weg zur Friedenskonferenz entgegen
+1941-12-07 | Blows up at Pearl Harbor | Explodiert in Pearl Harbor
+
+= colorado d2
+1921-03-22 | @launch New York Shipbuilding, Camden
+1923-08-30 | @commission
+1944-07-24 | Hit by 22 shells off Tinian | Vor Tinian von 22 Granaten getroffen | how-Colorado_BB_45
+1944-11-27 | Hit by two kamikazes in Leyte Gulf | Im Golf von Leyte von zwei Kamikazes getroffen | how-Colorado_BB_45
+1959 | @sold | how-Colorado_BB_45
+
+= north-carolina d5
+1937-10-27 | @laid New York Naval Shipyard
+1940-06-13 | @launch
+1941-04-09 | @commission
+1942-08-24 | Guards the Enterprise in the Battle of the Eastern Solomons | Schützt die Enterprise in der Schlacht bei den östlichen Salomonen
+1942-09-15 | Torpedoed by the submarine I 19 | Vom U-Boot I 19 torpediert
+1961 | Museum ship at Wilmington | Museumsschiff in Wilmington | how-North_Carolina_BB55
+
+= washington d8
+1938-06-14 | @laid Philadelphia Navy Yard
+1940-06-01 | @launch
+1941-05-15 | @commission
+1942-03 | Sent to the British Home Fleet | Zur britischen Home Fleet entsandt
+1942-11-15 | Sinks the Kirishima off Guadalcanal | Versenkt vor Guadalcanal die Kirishima
+1947-06-27 | @paid
+1961 | @sold | how-Washington_BB_56
+
+= south-dakota d6
+1939-07-05 | @laid New York Shipbuilding, Camden
+1941-06-07 | @launch
+1942-03-20 | @commission
+1942-10-26 | Guards the Enterprise in the Battle of Santa Cruz | Schützt die Enterprise in der Schlacht bei den Santa-Cruz-Inseln
+1942-11-15 | Badly hit in the night battle off Guadalcanal | In der Nachtschlacht vor Guadalcanal schwer getroffen
+1945-08-29 | Enters Tokyo Bay as flagship of Admiral Nimitz | Läuft als Flaggschiff von Admiral Nimitz in die Bucht von Tokio ein | how-South_Dakota_BB57
+1962 | @sold | how-South_Dakota_BB57
+
+= massachusetts d4
+1939-07-20 | @laid Bethlehem Steel, Quincy
+1941-09-23 | @launch
+1942-05-12 | @commission
+1942-11-08 | Duel with the Jean Bart at Casablanca | Duell mit der Jean Bart vor Casablanca
+1947-03-27 | @paid
+1965 | Museum ship at Fall River | Museumsschiff in Fall River
+
+= alabama-1942 d1
+1940-02-01 | @laid Norfolk Navy Yard | how-Alabama_BB60
+1942-02-16 | @launch
+1942-08-16 | @commission
+1943-08 | Assigned to the Pacific Fleet | Zur Pazifikflotte versetzt
+1944-06-19 | First to detect the Japanese attack in the Philippine Sea | Erfasst als erste den japanischen Angriff in der Philippinensee | how-Alabama_BB60
+1964 | Museum ship at Mobile | Museumsschiff in Mobile | how-Alabama_BB60
+
+= missouri d4
+1941-01-06 | @laid New York Naval Shipyard
+1944-01-29 | @launch
+1944-06-11 | @commission
+1945-04-11 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945-09-02 | Japan surrenders on board | Japan kapituliert an Bord
+1955-02-26 | @paid
+1986 | In service again | Wieder im Dienst | how-Missouri_BB63
+1992-03-31 | Taken out of service for the last time | Zum letzten Mal außer Dienst gestellt | how-Missouri_BB63
+1997 | Becomes a museum ship at Pearl Harbor | Wird Museumsschiff in Pearl Harbor | how-Missouri_BB63
+
+= alaska d1
+1941-12-17 | @laid New York Shipbuilding, Camden | how-Alaska_CB1
+1943-08-15 | @launch
+1944-06-17 | @commission
+1945-01-13 | Joins the Pacific Fleet at Pearl Harbor | Stößt in Pearl Harbor zur Pazifikflotte
+1945-03-28 | Shells Minami Daito near Okinawa | Beschießt Minami Daito bei Okinawa | how-Alaska_CB1
+1947-02-17 | @paid | how-Alaska_CB1
+1960-06-01 | @struck | how-Alaska_CB1
+1960-06-30 | @sold
+
+= houston d3
+1928-05-01 | @laid Newport News
+1929-09-07 | @launch
+1930-06-17 | @commission
+1942-02-04 | Loses a turret to a bomb in the Flores Sea | Verliert in der Floressee einen Turm durch eine Bombe
+1942-02-27 | Battle of the Java Sea | Schlacht in der Javasee
+1942-03-01 | Sunk in the Sunda Strait | In der Sundastraße versenkt
+
+= chicago d2
+1928-09-10 | @laid Mare Island Navy Yard
+1930-04-10 | @launch
+1931-03-09 | @commission
+1942-08-09 | Torpedoed in the Battle of Savo Island | In der Schlacht vor Savo torpediert
+1943-01-30 | Sunk off Rennell Island | Vor Rennell versenkt
+
+= augusta d1
+1928-07-02 | @laid Newport News
+1930-02-01 | @launch
+1931-01-30 | @commission
+1933-11-09 | Flagship at Shanghai | Flaggschiff in Shanghai
+1941-08 | Roosevelt and Churchill meet off Newfoundland | Roosevelt und Churchill treffen sich vor Neufundland | how-Augusta_CA31
+1942-11-08 | Flagship at the landing in Morocco | Flaggschiff bei der Landung in Marokko | how-Augusta_CA31
+1944-06-06 | Flagship off the American beaches on D-Day | Flaggschiff vor den amerikanischen Stränden am D-Day | how-Augusta_CA31
+1959-11-09 | @sold | how-Augusta_CA31
+
+= indianapolis how-Indianapolis_CA35
+1930-03-31 | @laid New York Shipbuilding, Camden
+1931-11-07 | @launch
+1932-11-15 | @commission
+1945-03-31 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945-07-26 | Brings parts of the atomic bomb to Tinian | Bringt Teile der Atombombe nach Tinian
+1945-07-30 | Torpedoed by the submarine I 58 | Vom U-Boot I 58 torpediert
+
+= san-francisco-1934 d6
+1931-09-09 | @laid Mare Island Navy Yard
+1933-03-09 | @launch
+1934-02-10 | @commission
+1942-10-11 | Flagship in the Battle of Cape Esperance | Flaggschiff in der Schlacht vor Kap Esperance
+1942-11-13 | Badly damaged in the night battle off Guadalcanal | In der Nachtschlacht vor Guadalcanal schwer beschädigt
+1945 | @stars 17
+1959-03-01 | @struck | how-San_Francisco_CA38
+
+= quincy d5
+1933-11-15 | @laid Bethlehem Steel, Quincy
+1935-06-19 | @launch
+1936-06-09 | @commission
+1942-08-07 | Shells Guadalcanal before the landing | Beschießt Guadalcanal vor der Landung
+1942-08-09 | Sunk in the Battle of Savo Island | In der Schlacht vor Savo versenkt
+
+= brooklyn d1
+1936-11-30 | @launch New York Navy Yard
+1937-09-30 | @commission
+1942-11-08 | Supports the landing in Morocco | Unterstützt die Landung in Marokko | how-Brooklyn_CL40
+1943-07-10 | Supports the landing on Sicily | Unterstützt die Landung auf Sizilien | how-Brooklyn_CL40
+1947-01-03 | @paid | how-Brooklyn_CL40
+1951 | Sold to Chile and renamed O'Higgins | An Chile verkauft und in O'Higgins umbenannt | how-Brooklyn_CL40
+1992-11-03 | Sinks on the way to the breakers | Sinkt auf dem Weg zum Abbruch | how-Brooklyn_CL40
+
+= phoenix-1938 d5
+1935-04-15 | @laid New York Shipbuilding, Camden
+1938-03-13 | @launch
+1938-10-03 | @commission
+1941-12-07 | Leaves Pearl Harbor unharmed | Verlässt Pearl Harbor unbeschädigt
+1945 | @stars 9
+1946-07-03 | @paid
+1951-10-17 | In service in Argentina as 17 de Octubre, later General Belgrano | In Argentinien als 17 de Octubre im Dienst, später General Belgrano | how-Phoenix_CL46
+1982-05-02 | Sunk by HMS Conqueror, 323 dead | Von der Conqueror versenkt, 323 Tote | how-Phoenix_CL46
+
+= helena d3
+1939-09-18 | @commission
+1941-12-07 | Torpedoed at Pearl Harbor | In Pearl Harbor torpediert
+1942-10-11 | Battle of Cape Esperance | Schlacht vor Kap Esperance
+1942-11-13 | Night battle off Guadalcanal | Nachtschlacht vor Guadalcanal
+1943-07-06 | Sunk in Kula Gulf | Im Golf von Kula versenkt
+
+= wichita d8
+1935-10-28 | @laid Philadelphia Navy Yard
+1937-11-16 | @launch
+1939-02-16 | @commission
+1942-11-08 | Hit by a coastal battery off Casablanca | Vor Casablanca von einer Küstenbatterie getroffen
+1944-10-25 | Helps to sink the Chiyoda | Hilft, die Chiyoda zu versenken
+1945 | @stars 13
+1959-03-01 | @struck
+
+= juneau d3
+1940-05-27 | @laid Federal Shipbuilding, Kearny
+1941-10-25 | @launch
+1942-02-14 | @commission
+1942-10-26 | Guards the Hornet in the Battle of Santa Cruz | Schützt die Hornet in der Schlacht bei den Santa-Cruz-Inseln
+1942-11-13 | Blows up off San Cristobal | Explodiert vor San Cristobal
+
+= baltimore d1
+1942-07-28 | @launch Bethlehem Steel, Fore River
+1943-04-15 | @commission
+1944-07-21 | Takes President Roosevelt to Pearl Harbor | Bringt Präsident Roosevelt nach Pearl Harbor | how-Baltimore_CA68
+1956-05-31 | @paid | how-Baltimore_CA68
+
+= lexington-1927 d4
+1921-01-08 | Laid down as a battlecruiser, Fore River, Quincy | Kiellegung als Schlachtkreuzer, Fore River, Quincy
+1925-10-03 | @launch
+1927-12-14 | @commission
+1941-12-05 | Leaves Pearl Harbor with aircraft for Midway | Verlässt Pearl Harbor mit Flugzeugen für Midway
+1942-05-08 | Sunk in the Battle of the Coral Sea | In der Schlacht im Korallenmeer versenkt
+
+= saratoga-1927 d6
+1920-09-25 | Laid down as a battlecruiser, New York Shipbuilding, Camden | Kiellegung als Schlachtkreuzer, New York Shipbuilding, Camden
+1925-04-07 | @launch
+1927-11-16 | @commission
+1942-08-24 | Her aircraft sink the Ryūjō | Ihre Flugzeuge versenken die Ryūjō
+1945-02-21 | Hit by kamikazes off Iwo Jima | Vor Iwojima von Kamikazes getroffen
+1945 | @stars 7
+1946-07-25 | Sunk by the second atomic bomb at Bikini | Durch die zweite Atombombe vor Bikini versenkt
+
+= shokaku how-shokaku
+1937-12-12 | @laid
+1939-06-01 | @launch
+1941-08-08 | Completed | Fertiggestellt
+1941-12-07 | Her aircraft attack Pearl Harbor | Ihre Flugzeuge greifen Pearl Harbor an
+1942-05-08 | Hit by bombs in the Battle of the Coral Sea | In der Schlacht im Korallenmeer von Bomben getroffen
+1942-10-26 | Flagship of Admiral Nagumo in the Battle of Santa Cruz | Flaggschiff von Admiral Nagumo in der Schlacht bei den Santa-Cruz-Inseln
+1944-06-19 | Torpedoed in the Battle of the Philippine Sea | In der Schlacht in der Philippinensee torpediert
+
+= shoho how-shoho
+1935-06-01 | Launched as the submarine tender Tsurugizaki | Stapellauf als U-Boot-Tender Tsurugizaki
+1942-01-26 | Commissioned as a carrier | Als Träger in Dienst gestellt
+1942-05-07 | Sunk in the Battle of the Coral Sea, 203 survivors | In der Schlacht im Korallenmeer versenkt, 203 Überlebende
+
+= ryujo how-ryujo
+1931-04-02 | @launch
+1933-05-09 | Completed | Fertiggestellt
+1941-12 | Covers the landings in the Philippines | Deckt die Landungen auf den Philippinen
+1942-04 | Raids the Bay of Bengal | Vorstoß in den Golf von Bengalen
+1942-08-24 | Sunk by aircraft of the Saratoga | Von Flugzeugen der Saratoga versenkt
+
+= hosho how-hosho
+1920-12-16 | @laid
+1921-11-13 | @launch
+1922-12-16 | Completed | Fertiggestellt
+1923 | Her small island is removed | Der kleine Aufbau an Deck wird entfernt
+1947 | @scrap
+
+= junyo how-junyo
+1941-06-26 | @launch
+1942-05-05 | Completed | Fertiggestellt
+1942-06 | Attacks Dutch Harbor in the Aleutians | Greift Dutch Harbor auf den Aleuten an
+1942-10-26 | Battle of Santa Cruz | Schlacht bei den Santa-Cruz-Inseln
+1943-11 | Torpedoed off the coast of Japan | Vor der japanischen Küste torpediert
+1944-06-20 | Hit by two bombs in the Philippine Sea | In der Philippinensee von zwei Bomben getroffen
+1947 | @scrap
+
+= hiyo how-hiyo
+1941-06-24 | @launch
+1942-07-31 | Completed | Fertiggestellt
+1944-06-20 | Sunk in the Battle of the Philippine Sea | In der Schlacht in der Philippinensee versenkt
+
+= taiho how-taiho
+1943-04-07 | @launch
+1944-03-07 | Completed | Fertiggestellt
+1944-06-19 | Torpedoed by the Albacore and lost in an explosion hours later | Von der Albacore torpediert und Stunden später durch eine Explosion verloren
+
+= shinano how-shinano
+1940-05 | Laid down as a battleship | Kiellegung als Schlachtschiff
+1942-06 | To be completed as a carrier | Soll als Träger fertig gebaut werden
+1944-10-08 | @launch
+1944-11-19 | Completed | Fertiggestellt
+1944-11-29 | Torpedoed by the submarine Archerfish | Vom U-Boot Archerfish torpediert
+
+= mutsu mutsu
+1918-06-01 | @laid
+1920-05-31 | @launch
+1921-10-24 | @commission
+1934..1936 | Rebuilt at Yokosuka | Umbau in Yokosuka
+1943-06-08 | Blows up at anchor | Explodiert vor Anker
+
+= takao takao
+1927-04-28 | @laid
+1930-05-12 | @launch
+1932-05-31 | Completed | Fertiggestellt
+1944-10-23 | Torpedoed by the Darter | Von der Darter torpediert
+1945-07-31 | Damaged by mines of the midget submarine XE 3 | Durch Minen des Kleinst-U-Boots XE 3 beschädigt
+1946-10-29 | Sunk by the British | Von den Briten versenkt
+
+= potemkin potemkin
+1898-10-10 | @laid
+1900-10-09 | @launch
+1905-06-27 | Mutiny in the Black Sea | Meuterei im Schwarzen Meer | mutiny
+1905-07-08 | Surrendered at Constanța | Übergabe in Constanța | mutiny
+1905-10 | Renamed Panteleimon | In Panteleimon umbenannt
+1919-04 | The British wreck her engines at Sevastopol | Die Briten zerstören in Sewastopol ihre Maschinen
+1923 | @scrap
+
+= petropavlovsk poltava
+1892-05-19 | @laid
+1894-11-09 | @launch
+1904-02-09 | Battle of Port Arthur | Seegefecht vor Port Arthur
+1904-04-13 | Sunk by a mine, Admiral Makarov is killed | Durch eine Mine gesunken, Admiral Makarow kommt um | makarov
+
+= varyag varyag
+1899-05-22 | @laid Cramp, Philadelphia
+1899-10-31 | @launch
+1901 | In Russian service | In russischem Dienst
+1904-02-09 | Fight off Chemulpo, scuttled in the harbour | Gefecht vor Chemulpo, im Hafen selbst versenkt
+1916-04-04 | Back from Japan, where she was called Soya | Zurück aus Japan, wo sie Soya hieß
+1920 | Runs aground on the way to the breakers | Strandet auf dem Weg zum Abbruch | varyag2
+
+= viribus-unitis viribus
+1910-07-24 | @laid
+1911-06-24 | @launch
+1912-12-05 | @commission
+1918-11-01 | Sunk at Pola by two Italian swimmers | In Pola von zwei italienischen Kampfschwimmern versenkt
+
+= szent-istvan viribus
+1912-01-29 | @laid
+1914-01-17 | @launch
+1915-11-17 | @commission
+1918-06-10 | Torpedoed by the Italian boat MAS 15 | Vom italienischen Boot MAS 15 torpediert
+
+= georgios-averof averof
+1910-03-12 | @launch
+1912-12-16 | Battle of Elli, 3 December by the Greek calendar of the time | Seeschlacht von Elli, nach dem damaligen griechischen Kalender am 3. Dezember | averof2
+1945 | Takes the regent Damaskinos to Thessaloniki and Rhodes | Bringt den Regenten Damaskinos nach Thessaloniki und Rhodos | averof3
+1952 | @paid | averof3
+1985-10 | Moored at Faliro as a museum | Liegt als Museum in Faliro | averof3
+
+= niels-juel-1923 niels
+1914-09-21 | @laid
+1918-07-03 | @launch
+1923-05-23 | Completed | Fertiggestellt
+1943-08-29 | Beached after German air attacks | Nach deutschen Luftangriffen auf Strand gesetzt | niels2
+1945-05-03 | Sunk at Eckernförde as the German Nordland | Als deutsche Nordland bei Eckernförde versenkt
+
+= vittorio-veneto littorio
+1934-10-28 | @laid
+1937 | @launch
+1940-04-28 | Delivered at Trieste | In Triest übergeben
+1941-03-28 | Hit by an air torpedo at Cape Matapan | Vor Kap Matapan von einem Lufttorpedo getroffen
+1943-06-05 | Hit by bombs at La Spezia | In La Spezia von Bomben getroffen
+1943-09 | Sails to Malta after the armistice | Fährt nach dem Waffenstillstand nach Malta
+1948-01-03 | @paid
+
+= littorio littorio
+1937-08-22 | @launch Ansaldo, Genoa
+1940-05-06 | @commission
+1940-11-12 | Hit by torpedoes at Taranto | In Tarent von Torpedos getroffen
+1943-07 | Renamed Italia | In Italia umbenannt
+1948-06-01 | @struck
+
+= roma littorio
+1938-09-18 | @laid
+1940-06-09 | @launch
+1942-06-14 | Completed | Fertiggestellt
+1943-09-09 | Sunk by German glide bombs off Sardinia | Vor Sardinien von deutschen Gleitbomben versenkt
+
+= richelieu u5971
+1935-10-22 | @laid Arsenal de Brest
+1939-01-17 | @launch
+1940-06-18 | Escapes from Brest to Dakar | Entkommt von Brest nach Dakar
+1940-07-08 | Damaged by a British attack at Dakar | Bei einem britischen Angriff in Dakar beschädigt
+1943-02..1943-10 | Refitted in New York | Umbau in New York
+1944-04-19 | Shells Sabang with the British Eastern Fleet | Mit der britischen Ostflotte am Angriff auf Sabang beteiligt
+1956 | @paid
+1968 | @scrap
+
+= dunkerque u5973
+1932-12-24 | @laid Arsenal de Brest
+1935-10-02 | @launch
+1937-04-15 | @commission
+1940-07-03 | Shelled by the Royal Navy at Mers el-Kébir | In Mers-el-Kébir von der Royal Navy beschossen
+1940-07-06 | Damaged again by an explosion alongside | Durch eine Explosion längsseits erneut beschädigt
+1942-11-27 | Scuttled at Toulon | In Toulon selbst versenkt
+1959 | @sold
+
+= nelson u4068
+1922-12-28 | @laid Armstrong, Newcastle
+1925-09-03 | @launch
+1927-09-10 | @commission
+1939-10-30 | Attacked by U 56, the torpedoes fail | Von U 56 angegriffen, die Torpedos versagen
+1939-12-04 | Badly damaged by a mine off Loch Ewe | Vor Loch Ewe durch eine Mine schwer beschädigt
+1947-10-20 | @paid
+1948-03-19 | @sold
+
+= repulse-1916 u4065
+1915-01-25 | @laid John Brown, Clydebank
+1916-01-08 | @launch
+1916-08-18 | @commission
+1940-04-09 | Off Norway with the Renown | Mit der Renown vor Norwegen
+1941-12-10 | Sunk off Malaya with the Prince of Wales | Mit der Prince of Wales vor Malaya versenkt
+
+= belfast-1939 belfast
+1938-03-17 | @launch Harland & Wolff, Belfast
+1939-08-05 | @commission
+1939-11-21 | Badly damaged by a magnetic mine | Durch eine Magnetmine schwer beschädigt
+1943-12-26 | Battle of the North Cape | Schlacht am Nordkap
+1944-06-06 | Shells the coast of Normandy on D-Day | Beschießt am D-Day die Küste der Normandie
+1963 | @reserve
+1971-10 | Museum ship in London | Museumsschiff in London
+
+= illustrious-1940 u3258
+1937-04-27 | @laid Vickers-Armstrongs, Barrow
+1939-04-05 | @launch
+1940-05-25 | @commission
+1940-11-11 | Her Swordfish attack Taranto | Ihre Swordfish greifen Tarent an
+1941-01-10 | Badly damaged by German dive bombers off Malta | Vor Malta von deutschen Sturzkampfflugzeugen schwer beschädigt
+1941-05..1941-12 | Repaired at Norfolk in Virginia | Reparatur in Norfolk in Virginia
+1942-05 | At the landing on Madagascar | Bei der Landung auf Madagaskar
+1945-04-09 | Damaged by a kamikaze attack off Okinawa | Vor Okinawa bei einem Kamikaze-Angriff beschädigt
+1954-12 | @reserve
+1956-11-03 | @sold
+
+# Famous submarines, destroyers and boats
+@nautilusorg https://ussnautilus.org/the-turtle/ Submarine Force Museum, The Turtle
+@gsh https://geschichte-s-h.de/brandtaucher/ Gesellschaft für Schleswig-Holsteinische Geschichte, Brandtaucher
+@nhhun https://www.history.navy.mil/research/histories/ship-histories/confederate_ships/h-l-hunley.html Naval History and Heritage Command, H. L. Hunley
+@uspro https://www.usni.org/magazines/proceedings/2007/april/our-archive-uss-holland-ss-1 Proceedings, USS Holland
+@neu9 https://naval-encyclopedia.com/ww1/germany/u9-class.php Naval Encyclopedia, U 9 class
+@neu31 https://naval-encyclopedia.com/ww1/germany/u-31-class.php Naval Encyclopedia, U 31 class
+@rne11 https://rnsubs.co.uk/boats/subs/e-class/e11.html Barrow Submariners Association, HMS E11
+@rnuph https://rnsubs.co.uk/boats/subs/u-class/upholder.html Barrow Submariners Association, HMS Upholder
+@dwah https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wahoo-i.html Dictionary of American Naval Fighting Ships, Wahoo
+@npsur https://www.navypedia.org/ships/france/fr_ss_surcouf.htm Navypedia, Surcouf
+@npb1 https://www.navypedia.org/ships/japan/jap_ss_b1.htm Navypedia, B1 type submarines
+@npsto https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, STo type submarines
+@nps9 https://www.navypedia.org/ships/russia/ru_ss_sixbis.htm Navypedia, IX-bis series submarines
+@ubsc https://uboat.net/italian_submarines/boats/110 uboat.net, Scirè
+@rnorz https://rnsubs.co.uk/boats/subs/the-9th-foltilla/orzel.html Barrow Submariners Association, Orzeł
+@dgw https://www.history.navy.mil/research/histories/ship-histories/danfs/g/george-washington-iii.html Dictionary of American Naval Fighting Ships, George Washington
+@npk19 https://www.navypedia.org/ships/russia/ru_ss_k19.htm Navypedia, K-19
+@rncon https://rnsubs.co.uk/index.php?PageID=925 Barrow Submariners Association, HMS Conqueror
+@npkur https://www.navypedia.org/ships/russia/ru_ss_k148.htm Navypedia, project 949A
+@bw212 https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/u-boot-klasse-212-a Bundeswehr, U-Boot-Klasse 212 A
+@ne26 https://naval-encyclopedia.com/ww1/uk/26-knotters.php Naval Encyclopedia, the 26-knotters
+@dward https://www.history.navy.mil/research/histories/ship-histories/danfs/w/ward.html Dictionary of American Naval Fighting Ships, Ward
+@hwcam https://www.historyofwar.org/articles/weapons_USS_Buchanan_DD131_HMS_Campbeltown.html History of War, USS Buchanan and HMS Campbeltown
+@bncam https://www.beachesofnormandy.com/articles/The_greatest_raid_of_all/?id=d93d423bdd Beaches of Normandy Tours, The greatest raid of all
+@ubpio https://uboat.net/allies/warships/ship/5423.html uboat.net, ORP Piorun
+@pwpt https://pacificwrecks.com/ship/ptboat/PT-109.html Pacific Wrecks, PT-109
+@nemas https://naval-encyclopedia.com/ww1/italy/motoscafo-armato-silurante.php Naval Encyclopedia, MAS boats
+@nhmtb https://www.nationalhistoricships.org.uk/register/486/mtb-102 National Historic Ships, MTB 102
+
+= turtle nautilusorg
+1775 | Built by David Bushnell at Westbrook in Connecticut | Von David Bushnell in Westbrook in Connecticut gebaut
+1776-09-06..1776-09-07 | Ezra Lee attacks HMS Eagle off New York by night, the screw does not hold in her bottom | Ezra Lee greift nachts vor New York die HMS Eagle an, die Schraube fasst nicht in ihrem Boden
+
+= brandtaucher gsh
+1850-12-18 | @launch
+1851-02-01 | Sinks in Kiel harbour, the three men escape after about six hours | Sinkt im Kieler Hafen, die drei Männer entkommen nach etwa sechs Stunden
+1887-07-05 | Found again | Wiedergefunden
+1972 | Comes to the museum in Dresden | Kommt in das Museum in Dresden
+
+= h-l-hunley nhhun
+1863 | Built at Mobile | In Mobile gebaut
+1863-08-29 | Sinks at Charleston, five men die | Sinkt in Charleston, fünf Mann sterben
+1863-10-15 | Sinks again, Horace Hunley dies with the whole crew | Sinkt erneut, Horace Hunley stirbt mit der ganzen Besatzung
+1864-02-17 | Sinks USS Housatonic and does not return | Versenkt die USS Housatonic und kehrt nicht zurück
+1995-04 | Wreck found | Wrack gefunden
+2000-08-08 | Raised | Gehoben
+
+= holland uspro
+1897 | @launch
+1900-04-11 | Bought by the US Navy for 150,000 dollars | Für 150.000 Dollar von der US-Marine gekauft
+1900-10-12 | @commission
+1910-11-21 | @paid
+1913-06-18 | @sold
+
+= u-9-1910 neu9
+1910-02-22 | @launch
+1910-04-18 | @commission
+1914-09-22 | Sinks the cruisers Aboukir, Hogue and Cressy | Versenkt die Kreuzer Aboukir, Hogue und Cressy
+1914-10-15 | Sinks the cruiser Hawke | Versenkt den Kreuzer Hawke
+1919 | Broken up at Morecambe | In Morecambe abgebrochen
+
+= u-35-1914 neu31
+1914-04-18 | @launch
+1914-11-03 | @commission
+1915-11 | Lothar von Arnauld de la Perière takes command | Lothar von Arnauld de la Perière übernimmt das Kommando
+1919..1920 | Broken up at Blyth | In Blyth abgebrochen
+
+= e11 rne11
+1914-04-23 | @launch
+1914-09-19 | Completed | Fertiggestellt
+1915-05-18..1915-05-19 | Passes the Dardanelles under Martin Nasmith | Durchbricht unter Martin Nasmith die Dardanellen
+1915-08-08 | Sinks the battleship Barbaros Hayreddin | Versenkt das Linienschiff Barbaros Hayreddin
+1921-03 | Sold at Malta | In Malta verkauft
+
+= upholder rnuph
+1939-10-30 | @laid
+1940-10-31 | Completed | Fertiggestellt
+1941-09-18 | Sinks the troopships Neptunia and Oceania | Versenkt die Truppentransporter Neptunia und Oceania
+1942-04-14 | Lost off Tripoli with 33 men | Vor Tripolis mit 33 Mann verloren
+
+= wahoo dwah
+1941-06-28 | @laid
+1942-02-14 | @launch
+1942-05-15 | @commission
+1943-10-11 | Lost in La Pérouse Strait | In der La-Pérouse-Straße verloren
+2006-07-28 | Wreck found | Wrack gefunden
+
+= surcouf npsur
+1927-12 | @laid
+1929-10-18 | @launch
+1934-05 | Completed | Fertiggestellt
+1940-07-03 | Boarded by the British at Plymouth, four men die | In Plymouth von den Briten geentert, vier Mann sterben
+1941-12-24 | With the Free French at Saint-Pierre and Miquelon | Mit den Freien Franzosen vor Saint-Pierre und Miquelon
+1942-02-18..1942-02-19 | Lost in the Caribbean with 130 men | In der Karibik mit 130 Mann verloren
+
+= i-19 npb1
+1938-03-15 | @laid
+1939-09-16 | @launch
+1941-04-28 | Completed | Fertiggestellt
+1942-09-15 | Sinks the carrier Wasp, hits the North Carolina and the O’Brien | Versenkt den Träger Wasp, trifft die North Carolina und die O’Brien
+1943-11-25 | Sunk by USS Radford west of Makin | Westlich von Makin durch die USS Radford versenkt
+
+= i-400 npsto
+1943-01 | @laid
+1944-01-18 | @launch
+1944-12 | Completed | Fertiggestellt
+1945-06-12 | Attack on the Panama Canal called off | Angriff auf den Panamakanal abgesagt
+1945-08 | Surrendered | Übergeben
+1946-06-04 | Sunk by the US Navy off Oahu | Von der US-Marine vor Oahu versenkt
+2013-08 | Wreck found | Wrack gefunden
+
+= s-13-1941 nps9
+1938-10 | @laid
+1939-04-25 | @launch
+1941-07 | Completed | Fertiggestellt
+1945-01-30 | Sinks the Wilhelm Gustloff | Versenkt die Wilhelm Gustloff
+1945-02 | Sinks the Steuben | Versenkt die Steuben
+1956 | @struck
+
+= scire ubsc
+1937-01-30 | @laid
+1938-01-06 | @launch
+1938-04-25 | @commission
+1941-12-19 | Her divers disable HMS Valiant and HMS Queen Elizabeth at Alexandria | Ihre Taucher setzen in Alexandria die HMS Valiant und die HMS Queen Elizabeth außer Gefecht
+1942-08-10 | Sunk off Haifa by HMS Islay, 60 dead | Vor Haifa durch die HMS Islay versenkt, 60 Tote
+
+= orzel rnorz
+1936-08-14 | @laid
+1938-01-15 | @launch
+1939-02-02 | @commission
+1939-09-17..1939-09-18 | Escapes from internment at Tallinn | Flieht aus der Internierung in Tallinn
+1940-04-08 | Sinks the troopship Rio de Janeiro off Lillesand | Versenkt vor Lillesand den Truppentransporter Rio de Janeiro
+1940-05-23 | Leaves for her last patrol | Läuft zu ihrer letzten Fahrt aus
+
+= george-washington-1959 dgw
+1957-11-01 | @laid
+1959-06-09 | @launch
+1959-12-30 | @commission
+1960-07-20 | First launch of a Polaris missile from under water | Erster Start einer Polaris-Rakete unter Wasser
+1961-01-21 | Ends the first patrol after 66 days | Beendet nach 66 Tagen die erste Patrouille
+1985-01-24 | @paid
+
+= k-19 npk19
+1958-10-17 | @laid
+1959-10-11 | @launch
+1960-11-12 | Completed | Fertiggestellt
+1961-07-04 | The cooling of a reactor fails, eight men die within days | Die Kühlung eines Reaktors fällt aus, acht Mann sterben in wenigen Tagen
+1972 | A fire kills 28 men | Ein Brand tötet 28 Mann
+1990-04 | @struck
+
+= conqueror rncon
+1967-12-05 | @laid
+1969-08 | @launch
+1971-11-09 | @commission
+1982-05-02 | Sinks the Argentine cruiser General Belgrano | Versenkt den argentinischen Kreuzer General Belgrano
+1990-08-02 | @paid
+
+= kursk npkur
+1990-03-22 | @laid
+1994-05-16 | @launch
+1994-12-30 | Completed | Fertiggestellt
+2000-08-12 | Sinks in the Barents Sea after two explosions, 118 dead | Sinkt nach zwei Explosionen in der Barentssee, 118 Tote
+
+= u-31-2005 bw212
+2005-10-19 | @commission
+
+= havock ne26
+1892-07 | @laid
+1893-08-12 | @launch
+1893-10-28 | 26.78 knots on trials | 26,78 Knoten bei der Probefahrt
+1894-01 | Completed | Fertiggestellt
+1899..1900 | New boilers, now with three funnels | Neue Kessel, nun mit drei Schornsteinen
+1912-05-14 | @sold
+
+= ward dward
+1918-05-15 | @laid
+1918-06-01 | @launch
+1918-07-24 | @commission
+1941-12-07 | Sinks a midget submarine off Pearl Harbor | Versenkt vor Pearl Harbor ein Kleinst-U-Boot
+1943 | Rebuilt as a fast transport | Zum schnellen Transporter umgebaut
+1944-12-07 | Hit by a kamikaze in Ormoc Bay and sunk by USS O’Brien | In der Bucht von Ormoc von einem Kamikaze getroffen und von der USS O’Brien versenkt
+
+= campbeltown hwcam
+1918-06-29 | @laid
+1919-01-02 | @launch
+1919-01-20 | Commissioned as USS Buchanan | Als USS Buchanan in Dienst gestellt
+1940-09-09 | Handed over to the Royal Navy | An die Royal Navy übergeben
+1942-03-28 | Rams the dock gate at Saint-Nazaire at 1:34 and explodes about noon | Rammt um 1:34 Uhr das Docktor von Saint-Nazaire und explodiert gegen Mittag | bncam
+
+= piorun ubpio
+1939-07-26 | Laid down as HMS Nerissa | Als HMS Nerissa auf Kiel gelegt
+1940-05-07 | @launch
+1940-11-04 | Commissioned by the Polish navy | Von der polnischen Marine in Dienst gestellt
+1941-05-26 | Finds the Bismarck and keeps in contact for about an hour | Findet die Bismarck und hält etwa eine Stunde Fühlung
+1944-06 | In the fight off the Île de Batz | Im Gefecht vor der Île de Batz
+1946 | Given back to Britain, now HMS Noble | An Großbritannien zurückgegeben, nun HMS Noble
+1955-12 | Broken up at Dunston | In Dunston abgebrochen
+
+= pt-109 pwpt
+1942-03-04 | @laid
+1942-06-20 | @launch
+1942-07-19 | Completed | Fertiggestellt
+1943-08-02 | Cut in two by the destroyer Amagiri in Blackett Strait | In der Blackett-Straße vom Zerstörer Amagiri durchschnitten
+1943-08-08 | The survivors are rescued | Die Überlebenden werden gerettet
+2002-05 | Robert Ballard finds a torpedo tube of the boat | Robert Ballard findet ein Torpedorohr des Boots
+
+= mas-15 nemas
+1916 | Built at Venice | In Venedig gebaut
+1918-06-10 | Luigi Rizzo sinks the battleship Szent István off Premuda | Luigi Rizzo versenkt vor Premuda das Schlachtschiff Szent István
+1936 | Shown in the Vittoriano at Rome | Im Vittoriano in Rom ausgestellt
+
+= mtb-102 nhmtb
+1937 | Built by Vosper at Portsmouth | Von Vosper in Portsmouth gebaut
+1940-05..1940-06 | Eight crossings to Dunkirk, flagship of Admiral Wake-Walker | Acht Fahrten nach Dünkirchen, Flaggschiff von Admiral Wake-Walker
+1943 | Handed to the army and named Vimy | An die Armee übergeben und Vimy genannt
+
+# Ships never finished or only planned
+@u-gn-h https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/index.html German Navy, Battleship H
+@u-ww2-bv https://ww2db.com/facility.php?q=210 World War II Database, Blohm und Voss
+@u-ne-mack https://naval-encyclopedia.com/ww1/germany/mackensen-class-battlecruiser.php Naval Encyclopedia, Mackensen class
+@u-np-yorck https://www.navypedia.org/ships/germany/ger_bb_ersatz_york.htm Navypedia, Ersatz Yorck class
+@u-gn-b https://www.german-navy.de/kriegsmarine/ships/carrier/flugzeugtragerb/history.html German Navy, Aircraft carrier B
+@u-np-lion https://navypedia.org/ships/uk/brit_bb1_lion42.htm Navypedia, Lion class
+@u-ib-bb49 https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/bb49cl.htm US Naval Historical Center, South Dakota class
+@u-np-lex https://www.navypedia.org/ships/usa/us_bb_lexington.htm Navypedia, Lexington class
+@u-da-bb47 https://www.history.navy.mil/research/histories/ship-histories/danfs/w/washington--battleship-no--47-.html Dictionary of American Naval Fighting Ships, Washington (Battleship No. 47)
+@u-hw-ky https://www.historyofwar.org/articles/weapons_USS_Kentucky_BB66.html History of War, USS Kentucky
+@u-ns-58 https://www.navysite.de/cv/cv58.htm NavySite, USS United States (CVA 58)
+@u-ne-tosa https://naval-encyclopedia.com/ww1/japan/tosa-class-battleship.php Naval Encyclopedia, Tosa class
+@u-np-amagi https://www.navypedia.org/ships/japan/jap_bb_amagi.htm Navypedia, Amagi class
+@u-np-soyuz https://www.navypedia.org/ships/russia/ru_bb_sovetskiy_soyuz.htm Navypedia, Sovetskiy Soyuz class
+@u-np-kron https://www.navypedia.org/ships/russia/ru_bb_kronshtadt.htm Navypedia, Kronshtadt class
+@u-ri-82 https://russianships.info/eng/warships/project_82.htm Russianships.info, Project 82
+@u-np-izm https://www.navypedia.org/ships/russia/ru_bb_izmail.htm Navypedia, Izmail class
+@u-np-uly https://navypedia.org/ships/russia/ru_cv_ulyanovsk.htm Navypedia, Ulyanovsk
+@u-np-car https://navypedia.org/ships/italy/it_bb_caracciolo.htm Navypedia, Francesco Caracciolo class
+@u-mf-aq https://www.militaryfactory.com/ships/detail.php?ship_id=aquila-italian-aircraft-carrier Military Factory, Aquila
+@u-np-vv https://www.navypedia.org/ships/italy/it_bb_vittorio_veneto.htm Navypedia, Vittorio Veneto class
+@u-np-norm https://www.navypedia.org/ships/france/fr_bb_normandie.htm Navypedia, Normandie class
+@u-np-jof https://navypedia.org/ships/france/fr_cv_joffre.htm Navypedia, Joffre class
+@u-np-sal https://navypedia.org/ships/greece/gr_bb_salamis.htm Navypedia, Salamis
+@u-np-p https://navypedia.org/ships/germany/ger_bb_p.htm Navypedia, battlecruisers O, P and Q
+@u-gn-h44 https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/designs/h44/index.html German Navy, design H 44
+@u-np-xi https://navypedia.org/ships/germany/ger_ss_xi.htm Navypedia, type XI submarines
+@u-ne-g3 https://naval-encyclopedia.com/ww1/uk/g3-class-battlecruiser.php Naval Encyclopedia, G3 class
+@u-ne-n3 https://naval-encyclopedia.com/ww1/uk/n3-class-battleships.php Naval Encyclopedia, N3 class
+@u-gs-inc https://www.globalsecurity.org/military/world/europe/history/hms-incomparable-specs.htm GlobalSecurity.org, HMS Incomparable
+@u-gb-mal https://navygeneralboard.com/the-malta-class-the-carriers-that-never-were/ Navy General Board, The Malta class
+@u-gs-cva https://www.globalsecurity.org/military/world/europe/history/cva-01-hms-queen-elizabeth.htm GlobalSecurity.org, CVA-01
+@u-aam https://albertaaviationmuseum.com/operation-habbakuk-the-iceberg-aircraft-carrier/ Alberta Aviation Museum, Operation Habbakuk
+@u-hw-mon https://www.historyofwar.org/articles/weapons_montana_class_battleships.html History of War, Montana class battleships
+@u-da-mon https://www.history.navy.mil/research/histories/ship-histories/danfs/m/montana-bb67.html Dictionary of American Naval Fighting Ships, Montana (BB-67)
+@u-ib-til https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/s-file/s584117c.htm US Naval Historical Center, design IV-2 of 30 January 1917
+@u-np-kii https://navypedia.org/ships/japan/jap_bb_kii.htm Navypedia, Kii class
+@u-ne-jap https://naval-encyclopedia.com/ww2/japan/battleships.php Naval Encyclopedia, Japanese battleships
+@u-ne-lyon https://naval-encyclopedia.com/ww1/france/lyon-class-battleship.php Naval Encyclopedia, Lyon class
+@u-me-als https://medium.com/@wows_historians/paper-ships-battleship-alsace-4b9ed3109151 Paper ships: Battleship Alsace
+@u-vu https://viribusunitis.ca/preliminary-designs---ersatz Viribus Unitis, designs of the Ersatz Monarch class
+@u-wr-1047 https://warshipsresearch.blogspot.com/2017/05/the-dutch-never-built-battle-cruiser-at.html Warships Research, the Dutch battlecruiser design
+
+= battleship-h u-gn-h
+1939-07-15 | @laid-at Hamburg
+1939-09-30 | Work suspended | Bau eingestellt
+1941-11-25 | Order to break up the steel on the slip | Befehl, den Stahl auf der Helling zu verschrotten | u-ww2-bv
+
+= h-44 u-gn-h44
+1944 | Design study | Entwurfsstudie
+
+= battlecruiser-o u-np-p
+1939-08-08 | The third ship, Q, is ordered | Das dritte Schiff, Q, wird bestellt
+1939-09 | Orders cancelled | Aufträge gestrichen
+
+= aircraft-carrier-b u-gn-b
+1938 | @laid-at Kiel
+1939-09-19 | Work stopped | Bau eingestellt
+1940-02-28 | Breaking up begins and takes four months | Der Abbruch beginnt und dauert vier Monate
+
+= u-112 u-np-xi
+1939-01-17 | Ordered from Deschimag at Bremen | Bei der Deschimag in Bremen bestellt
+1939-09-15 | Suspended | Zurückgestellt | u-np-xi
+1940-05 | Order cancelled | Auftrag gestrichen | u-np-xi
+
+= mackensen u-ne-mack
+1915-01-30 | @laid-at Hamburg
+1917-04-21 | @launch
+1919-11-17 | @struck
+1922 | Broken up at Kiel | In Kiel abgebrochen
+
+= ersatz-yorck u-np-yorck
+1916-07 | @laid-at Hamburg
+1918 | Work given up | Bau aufgegeben
+1919-11 | Sold unfinished | Unfertig verkauft
+
+= lion u-np-lion
+1939-06-01 | Her sister Temeraire is laid down at Birkenhead | Kiellegung der Schwester Temeraire in Birkenhead
+1939-07-04 | @laid
+1939-10 | Work suspended | Bau zurückgestellt
+1945 | Cancelled | Gestrichen
+
+= g3 u-ne-g3
+1921-10-24 | Ordered | Bestellt
+1921-11-18 | Suspended | Zurückgestellt
+1922-02-21 | Cancelled | Gestrichen
+
+= n3 u-ne-n3
+1922-02 | Cancelled | Gestrichen
+
+= incomparable u-gs-inc
+1915 | Designed for Lord Fisher | Für Lord Fisher entworfen
+
+= malta-1943 u-gb-mal
+1943-07 | Ordered | Bestellt
+1945-12 | Cancelled | Gestrichen
+
+= cva-01 u-gs-cva
+1963 | Construction approved | Bau genehmigt
+1966-02 | Cancelled | Gestrichen
+
+= habakkuk u-aam
+1943 | A model of ice is built on Patricia Lake in Canada | Ein Modell aus Eis entsteht auf dem Patricia Lake in Kanada
+1943-10 | The project ends | Das Projekt endet
+
+= south-dakota-1920 u-ib-bb49
+1920-03 | @laid
+1922-02 | Work stopped | Bau eingestellt
+1923-10 | Sold for breaking up | Zum Abbruch verkauft
+
+= constellation-1920 u-np-lex
+1920-08-18 | @laid-at Newport News
+1922-02 | Work stopped | Bau eingestellt
+1923-08-17 | Cancelled | Gestrichen
+
+= washington-1919 u-da-bb47
+1919-06-30 | @laid-at Camden
+1921-09-01 | @launch
+1922-02-08 | Work stopped at 75.9 per cent | Bau bei 75,9 Prozent eingestellt
+1924-11-25 | Sunk as a target | Als Zielschiff versenkt
+
+= tillman-iv-2 u-ib-til
+1917-01-30 | Date of the drawing | Datum der Zeichnung
+
+= montana u-hw-mon
+1942-05-20 | Construction suspended | Bau zurückgestellt
+1943-07-21 | Cancelled | Gestrichen | u-da-mon
+
+= kentucky u-hw-ky
+1940-09-09 | Ordered | Bestellt
+1946-08 | Work stopped | Bau eingestellt
+1948-08 | Work goes on for a time | Der Bau geht zeitweise weiter
+1950-01-20 | Floated out of the dock unfinished | Unfertig ausgedockt
+1956 | Her bow repairs the Wisconsin | Ihr Bug repariert die Wisconsin
+1958 | Sold for breaking up | Zum Abbruch verkauft
+
+= united-states-1949 u-ns-58
+1949-04-18 | @laid-at Newport News
+1949-04-23 | Construction cancelled | Bau gestrichen
+
+= tosa u-ne-tosa
+1920-02-16 | @laid-at Nagasaki
+1921-12-18 | @launch
+1922-02-05 | Work stopped | Bau eingestellt
+1925-02 | Scuttled after tests with shells and mines | Nach Versuchen mit Granaten und Minen versenkt
+
+= amagi u-np-amagi
+1920-12-16 | @laid-at Yokosuka
+1923-09-01 | Wrecked by the great earthquake | Durch das große Erdbeben zerstört
+
+= kii u-np-kii
+1921-10-12 | Ordered | Bestellt
+1924-04 | Cancelled | Gestrichen
+
+= no-13 u-ne-jap
+1923-11 | Cancelled | Gestrichen
+
+= a-150 u-ne-jap
+1938..1939 | First studies | Erste Studien
+1941 | Plans almost finished, then put off | Pläne fast fertig, dann zurückgestellt
+
+= izmail u-np-izm
+1913-12-19 | @laid
+1915-06-22 | @launch
+1917-12 | Work suspended | Bau eingestellt
+
+= sovetsky-soyuz u-np-soyuz
+1938-07-31 | @laid-at Leningrad
+1941-09 | Work suspended | Bau zurückgestellt
+1948-06 | Cancelled | Gestrichen
+
+= kronshtadt u-np-kron
+1939-11-30 | @laid-at Leningrad
+1941 | Work suspended at about 12 per cent | Bau bei etwa 12 Prozent eingestellt
+
+= stalingrad u-ri-82
+1951-12-31 | Laid down at Nikolayev | Kiellegung in Nikolajew
+1953-06-26 | Work stopped | Bau eingestellt
+
+= ulyanovsk u-np-uly
+1988-11-25 | Laid down at Nikolayev | Kiellegung in Nikolajew
+1991-11 | Work stopped at about 20 per cent | Bau bei etwa 20 Prozent eingestellt
+1992-02 | Breaking up begins | Der Abbruch beginnt
+
+= francesco-caracciolo u-np-car
+1914-10-16 | @laid
+1920-05-12 | @launch
+1921-01 | Cancelled | Gestrichen
+
+= impero u-np-vv
+1938-05-14 | Laid down at Genoa | Kiellegung in Genua
+1939-11-15 | @launch
+1943-09 | Seized by German troops | Von deutschen Truppen beschlagnahmt
+1945-02-20 | Sunk at Trieste by aircraft | In Triest von Flugzeugen versenkt
+
+= aquila u-mf-aq
+1941 | Rebuilding of the liner Roma begins at Genoa | Umbau des Passagierschiffs Roma beginnt in Genua
+1943-09-08 | Work stops with the armistice | Mit dem Waffenstillstand endet der Bau
+1944-06-16 | Damaged by bombs | Durch Bomben beschädigt
+1945-04-19 | Attacked by Italian divers so that she could not block the harbour | Angriff italienischer Kampfschwimmer, damit sie den Hafen nicht sperren kann
+1946 | Raised | Gehoben
+1952 | @scrap
+
+= normandie-1913 u-np-norm
+1913-04-18 | @laid-at Saint-Nazaire
+1914-10-19 | @launch
+1924..1925 | @scrap
+
+= lyon u-ne-lyon
+1914-08 | Given up at the outbreak of war | Bei Kriegsausbruch aufgegeben
+
+= alsace u-me-als
+1940-04-15 | Construction approved | Bau genehmigt
+
+= joffre u-np-jof
+1938-11-26 | @laid-at Saint-Nazaire
+
+= salamis u-np-sal
+1913-07-23 | @laid-at Hamburg
+1914-11-11 | @launch
+1914-12-31 | Work suspended | Bau eingestellt
+1932-04 | Contract cancelled | Vertrag aufgehoben
+
+= ersatz-monarch u-vu
+1914-07 | Final design | Endgültiger Entwurf
+
+= design-1047 u-wr-1047
+1940-04 | Last version of the design | Letzte Fassung des Entwurfs
+1940-05 | The German invasion ends the plan | Der deutsche Einmarsch beendet den Plan
+
+# Civil vessels
+@civ-sw https://www.shippingwondersoftheworld.com/drottning_victoria.html Shipping Wonders of the World, Drottning Victoria
+@civ-sj https://www.simplonpc.co.uk/SJ.html Simplon Postcards, Swedish Railways ferries
+@civ-fn https://forgotten-ny.com/2015/12/john-f-kennedy-ferry/ Forgotten New York, John F. Kennedy ferry
+@civ-si https://siferry.com/past-vessels-3/ Staten Island Ferry, past vessels
+@civ-rl https://www.therecordlive.com/story/2022/02/23/news/made-in-orange-jfk-ferry-bought-by-big-apple-celebs/31340.html The Record, Made in Orange
+@civ-es https://www.estline.ee/en/boats/estonia EstLine, Estonia
+@civ-er https://estoniaferrydisaster.net/estonia%20final%20report/2.5.htm Report on the loss of the Estonia, general description
+@civ-sr https://aaav.com/sr-n4-cross-channel-hovercraft/ AAAV, SR.N4 cross-Channel hovercraft
+@civ-cc https://www.ship-technology.com/projects/costa-concordia-cruise-ship/ Ship Technology, Costa Concordia
+@civ-ic https://ships.fyi/ships/icon-of-the-seas Ships.fyi, Icon of the Seas
+@civ-vi https://www.nationalhistoricships.org.uk/register/3007/viola-dias National Historic Ships UK, Viola
+@civ-ac https://www.nationalhistoricships.org.uk/register/628/arctic-corsair National Historic Ships UK, Arctic Corsair
+@civ-ft https://emuseum.aberdeencity.gov.uk/objects/99213/fairtry Aberdeen Archives, Gallery & Museums, Fairtry
+@civ-ld https://localsidejapan.com/lucky-dragon-daigo-fukuryu-maru-tokyo/ Local Side Japan, The Lucky Dragon No. 5
+@civ-d5 https://d5f.org/en Daigo Fukuryu Maru Exhibition Hall
+@civ-sa https://www.visitvestfold.com/en/attraction/the-whale-catcher-southern-actor Visit Vestfold, Southern Actor
+@civ-st https://picturestocktonarchive.com/2007/09/01/southern-actor/ Picture Stockton Archive, Southern Actor, for the measures
+@civ-he https://theclio.com/entry/824 Clio, Steam tug Hercules
+@civ-sf https://www.dsm.museum/en/museum/exhibits/deep-sea-salvage-tug-seefalke German Maritime Museum, Seefalke
+@civ-sh https://www.h-m-v.de/en/models/special-purpose-ships/salvage-tug-seefalke-1924/ HMV, Seefalke
+@civ-jh https://www.1931fireboat.org Fireboat John J. Harvey
+@civ-cd https://www.capecodfd.com/pages%20special/Fireboats_FDNY_H6_Hist-1914-1938.htm Cape Cod Fire Department, New York fireboats
+@civ-hm https://www.a-d-k.de/20030810_101010-Seenotkreuzer+Hermann+Marwede.htm A-D-K, Hermann Marwede
+@civ-se https://www.seenotretter.de/crews-stationen/deutsche-bucht-helgoland DGzRS, station Helgoland
+@civ-am https://www.lighthousefriends.com/light.asp?ID=587 Lighthouse Friends, Ambrose lightship
+@civ-el https://cuxpedia.de/index.php?title=Feuerschiff_Elbe_1 Cuxpedia, Feuerschiff Elbe 1
+@civ-me https://www.geomar.de/en/discover/100-years-meteor-expedition GEOMAR, 100 years Meteor expedition
+@civ-ca https://thesea.org/jacques-cousteau-calypso/ TheSea.org, Calypso
+@civ-gl https://deepseadrilling.org/about.htm Deep Sea Drilling Project, about
+@civ-gu https://library.ucsd.edu/dc/object/bb3618821j UC San Diego Library, Glomar Challenger, for the measures
+@civ-rw https://digitalnz.org/stories/647868e1a468ae00467765a4 DigitalNZ, Bombing of Rainbow Warrior
+
+= drottning-victoria civ-sw
+1909 | Enters service between Sassnitz and Trelleborg | Dienst zwischen Sassnitz und Trelleborg beginnt | civ-sj
+1953 | Her funnels are made wider | Die Schornsteine werden breiter gebaut | civ-sj
+1968 | Scrapped | Abgewrackt | civ-sj
+
+= john-f-kennedy civ-fn
+1963 | Ordered together with two sister ferries | Zusammen mit zwei Schwesterfähren bestellt | civ-rl
+1964 | Launched in Texas | In Texas vom Stapel gelassen | civ-rl
+1965 | Enters service in New York | Dienst in New York beginnt | civ-si
+1988 | Seen in the film Working Girl | Im Film „Die Waffen der Frauen“ zu sehen | civ-rl
+2021-08 | Retired after 57 years | Nach 57 Jahren außer Dienst | civ-rl
+2022-01 | Sold at auction | Versteigert | civ-rl
+
+= estonia civ-es
+1980-06-29 | First voyage as Viking Sally between Turku and Stockholm | Erste Fahrt als Viking Sally zwischen Turku und Stockholm
+1990 | Renamed Silja Star, then Wasa King | Umbenannt in Silja Star, dann Wasa King
+1993-02-02 | First voyage as Estonia between Tallinn and Stockholm | Erste Fahrt als Estonia zwischen Tallinn und Stockholm
+1994-09-28 | Sinks in the Baltic, 852 people die | Sinkt in der Ostsee, 852 Menschen sterben
+
+= the-princess-margaret civ-sr
+1968-08-01 | First crossing from Dover to Boulogne | Erste Fahrt von Dover nach Boulogne
+1978-09..1979-05 | Lengthened at Cowes | In Cowes verlängert
+1985-03-30 | Strikes the breakwater of Dover, four passengers die | Prallt gegen die Mole von Dover, vier Fahrgäste sterben
+2000-10-01 | Last crossing | Letzte Überfahrt
+2018-03-09 | Scrapping begins at Lee-on-the-Solent | Beginn der Verschrottung in Lee-on-the-Solent
+
+= costa-concordia civ-cc
+2004-01-19 | Ordered | Bestellt
+2005-09-02 | Launched | Stapellauf
+2006-06-30 | Handed over | Übergeben
+2006-07-14 | First voyage | Erste Reise
+2012-01-13 | Runs aground off the island of Giglio and turns over | Läuft vor der Insel Giglio auf Grund und kentert
+
+= icon-of-the-seas civ-ic
+2023-11 | Handed over in Turku | In Turku übergeben
+2024-01-27 | First voyage from Miami | Erste Reise ab Miami
+
+= viola civ-vi
+1906 | Built for the fishing fleet of Hull | Für die Fischereiflotte von Hull gebaut
+1914..1919 | Armed patrol vessel in the First World War | Bewaffnetes Wachschiff im Ersten Weltkrieg
+1919 | Sold to Norway and renamed Kapduen | Nach Norwegen verkauft und in Kapduen umbenannt
+1924 | Renamed Dias, whaling off the coast of Africa | Umbenannt in Dias, Walfang vor der Küste Afrikas
+1964 | Laid up at Grytviken, South Georgia | In Grytviken auf Südgeorgien aufgelegt
+1974 | Sinks at her mooring | Sinkt an ihrem Liegeplatz
+2004 | Refloated and examined | Wieder schwimmfähig gemacht und untersucht
+2025-11 | The plan to bring her home to Hull is given up | Der Plan, sie nach Hull heimzuholen, wird aufgegeben
+
+= arctic-corsair civ-ac
+1960 | Built for the Boyd Line of Hull | Für die Boyd Line in Hull gebaut
+1973 | Lands a record catch of cod and haddock from the White Sea | Bringt einen Rekordfang an Kabeljau und Schellfisch aus dem Weißen Meer
+1978 | Converted for herring and mackerel | Für Hering und Makrele umgebaut
+1985 | Fishes for cod again | Fischt wieder auf Kabeljau
+1988 | Laid up | Aufgelegt
+1993 | Bought by the city of Hull as a museum ship | Von der Stadt Hull als Museumsschiff gekauft
+2019-08 | Moved for a full repair | Zur gründlichen Instandsetzung verlegt
+
+= fairtry civ-ft
+1954-04-19 | Trial voyage | Probefahrt
+1954-04-29 | Completed | Fertiggestellt
+1959 | Renamed Fairtry 1 | Umbenannt in Fairtry 1
+1969 | Sold to Panama and renamed Joy 2 | Nach Panama verkauft und in Joy 2 umbenannt
+1985 | Scrapped | Abgewrackt
+
+= daigo-fukuryu-maru civ-ld
+1947 | Built for bonito fishing | Für den Bonitofang gebaut
+1954-03-01 | Ash of the hydrogen bomb Castle Bravo falls on the boat | Asche der Wasserstoffbombe Castle Bravo fällt auf das Boot
+1954-09 | The radio operator Aikichi Kuboyama dies | Der Funker Aikichi Kuboyama stirbt
+1967 | Taken out of service and left on a rubbish island | Außer Dienst, auf einer Müllinsel zurückgelassen
+1976-06-10 | Her exhibition hall opens in Tokyo | Ihre Ausstellungshalle in Tokio wird eröffnet
+
+= southern-actor civ-sa
+1950 | Built in England for whaling in the Antarctic | In England für den Walfang in der Antarktis gebaut
+1962 | Last Antarctic season | Letzte Fangzeit in der Antarktis
+1989 | Saved from a Spanish scrapyard and brought to Sandefjord | Vor dem Abwracken in Spanien gerettet und nach Sandefjord gebracht
+1999 | Receives the Norwegian heritage award | Erhält den norwegischen Preis für Kulturerbe
+
+= hercules civ-he
+1907 | Built for the Red Stack fleet | Für die Red-Stack-Flotte gebaut
+1924 | Sold, moves railway cars across San Francisco Bay | Verkauft, bringt Eisenbahnwagen über die Bucht von San Francisco
+1975 | Taken over for preservation | Zur Erhaltung übernommen
+1977 | The National Park Service begins to restore her | Der National Park Service beginnt die Restaurierung
+1986 | Becomes a national landmark | Wird nationales Denkmal
+
+= seefalke civ-sf
+1924-09-27 | Launched | Stapellauf | civ-sh
+1924-11-01 | Enters service at Wesermünde | Dienst in Wesermünde beginnt | civ-sh
+1942 | Receives new and stronger engines | Erhält neue, stärkere Motoren
+1950 | Raised, repaired and back in service | Gehoben, instand gesetzt und wieder im Dienst
+1970 | Museum ship at Bremerhaven | Museumsschiff in Bremerhaven
+
+= john-j-harvey civ-jh
+1931-12-17 | Acceptance trials | Abnahmefahrt | civ-cd
+1932 | Helps to fight the fire at the Cunard pier | Hilft beim Brand am Pier der Cunard-Linie
+1942 | Fights the fire on the liner Normandie | Bekämpft den Brand des Dampfers Normandie
+1994 | Out of service | Außer Dienst
+2001-09-11 | Called back, pumps water for 80 hours | Zurückgerufen, pumpt 80 Stunden lang Wasser
+
+= hermann-marwede civ-hm
+2003 | Enters service, stationed at Helgoland | Dienst auf Helgoland beginnt
+
+= ambrose civ-am
+1907 | Built for just under 100,000 dollars | Für knapp 100.000 Dollar gebaut
+1908 | Marks the Ambrose Channel off New York | Bezeichnet den Ambrose-Kanal vor New York
+1921 | Receives a radio beacon, two-way radio and a submarine bell | Erhält Funkfeuer, Sprechfunk und Unterwasserglocke
+1932 | Diesel engine, relief lightship | Dieselmotor, Ersatz-Feuerschiff
+1936 | Scotland station off New Jersey | Station Scotland vor New Jersey
+1942..1944 | Examines ships during the war | Prüft im Krieg einlaufende Schiffe
+
+= elbe-1 civ-el
+1948-11-08 | Enters service | Indienststellung
+1948-11-09 | First anchored at the mouth of the Elbe | Erstmals vor der Elbe ausgelegt
+1988-04-22 | Out of service | Außer Dienst
+1990-06-03 | Opens as a museum ship at Cuxhaven | Als Museumsschiff in Cuxhaven eröffnet
+
+= meteor civ-me
+1925-04-16 | Leaves Wilhelmshaven for the South Atlantic | Verlässt Wilhelmshaven in den Südatlantik
+1927-06-02 | Returns after 777 days, 512 of them at sea | Kehrt nach 777 Tagen zurück, davon 512 auf See
+
+= calypso-1950 civ-ca
+1942-03-21 | Launched in Seattle as a minesweeper | Als Minensucher in Seattle vom Stapel gelassen
+1943-02 | In the Royal Navy, stationed at Malta | In der britischen Marine, stationiert auf Malta
+1950-03 | Ferry between Malta and Gozo | Fähre zwischen Malta und Gozo
+1950-07 | Leased to Cousteau for one franc a year | Für einen Franc im Jahr an Cousteau verliehen
+1996-01 | Rammed by a barge and sunk at Singapore, later raised | In Singapur von einem Lastkahn gerammt und versenkt, später gehoben
+2017-09-12 | A fire in Turkey damages the new timber | Ein Feuer in der Türkei beschädigt das neue Holz
+
+= glomar-challenger civ-gl
+1967-10-18 | Keel laid | Kiellegung
+1968-03-23 | Launched at Orange, Texas | Stapellauf in Orange in Texas
+1968-08-11 | The drilling project takes her over | Das Bohrprojekt übernimmt sie
+1983-11-11 | Last voyage ends after 96 expeditions | Die letzte Fahrt endet nach 96 Expeditionen
+
+= rainbow-warrior civ-rw
+1955 | Built as the research trawler Sir William Hardy | Als Forschungstrawler Sir William Hardy gebaut
+1977 | Bought by Greenpeace in London | Von Greenpeace in London gekauft
+1978-05-02 | Launched again as Rainbow Warrior | Läuft als Rainbow Warrior neu vom Stapel
+1985-05 | Carries the people of Rongelap away from their contaminated atoll | Bringt die Bewohner von Rongelap von ihrem verstrahlten Atoll fort
+1985-07-10 | Sunk by two mines at Auckland | Durch zwei Minen in Auckland versenkt
+1987-12-12 | Sunk as an artificial reef near the Cavalli Islands | Als künstliches Riff bei den Cavalli-Inseln versenkt

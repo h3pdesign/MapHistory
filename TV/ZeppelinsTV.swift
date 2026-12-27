@@ -11,7 +11,7 @@ struct ZeppelinStart: Hashable {
         guard link.hasPrefix("#zeppelins") else {return nil}
         let asked=URLComponents(string:"?"+(link.split(separator:"?").dropFirst().first ?? ""))?.queryItems ?? []
         func value(_ name:String)->String? {asked.first { $0.name==name }?.value}
-        self.init(list:value("list") ?? "flights",item:value("flight") ?? value("ship") ?? value("person"),fly:asked.contains { $0.name=="fly" })
+        self.init(list:value("list") ?? (value("ship") != nil ? "ships":value("person") != nil ? "people":"flights"),item:value("flight") ?? value("ship") ?? value("person"),fly:asked.contains { $0.name=="fly" })
     }
 }
 
@@ -30,6 +30,9 @@ struct ZeppelinData: Decodable, Sendable {
         let picture,credit,group,ship,year,journey:String?
         let km,long:Double?
         let told:[Stop]?
+        struct Mooring:Decodable,Sendable {let name,text:[String]}
+        /// How the airship was held at the stops of a flight.
+        let held:[Mooring]?
         let life:[Moment]?
         let facts:[Fact]
         var small:[String] {years ?? year.map { [$0,$0] } ?? ["",""]}
@@ -44,7 +47,7 @@ struct ZeppelinData: Decodable, Sendable {
     static let shared:ZeppelinData?=CollectionFiles.read("zeppelins/index")
     static let lists=[("flights",["Flyovers","Rundflüge"]),("ships",["Airships","Luftschiffe"]),("people",["People","Menschen"])]
     /// The colours of src/zeppelins/scene.js, darker for white ground.
-    static let tones=["early":"#b98500","airline":"#2f8f58","war":"#c0432f","ocean":"#2c74b8","today":"#7d55b0"]
+    static let tones=["early":"#b98500","airline":"#2f8f58","war":"#c0432f","ocean":"#2c74b8","others":"#a8427a","today":"#7d55b0"]
     func list(_ id:String)->[Item] {id=="ships" ? ships:id=="people" ? people:flights}
     func home(_ item:String)->String? {Self.lists.map(\.0).first { list($0).contains { $0.id==item } }}
 }
@@ -474,6 +477,12 @@ struct ZeppelinsTV: View {
                     if let ship=item.ship,let s=model.data.ships.first(where:{ $0.id==ship }) {
                         Heading(text:tr("The ship","Das Schiff"))
                         Button {open(model,s)} label: {HStack {Text(tr(s.name));Spacer();Text(tr(s.length ?? ["",""])).font(.small).opacity(0.8)}}.buttonStyle(.tv(.row)).accessibilityIdentifier("shipOfFlight")
+                    }
+                    if let held=item.held,!held.isEmpty {
+                        Heading(text:tr("How she was held","So wurde sie gehalten"))
+                        ForEach(held,id:\.text) { stop in
+                            Reading {Text("\(Text(tr(stop.name)+".").fontWeight(.semibold)) \(tr(stop.text))").fixedSize(horizontal:false,vertical:true)}
+                        }
                     }
                     let own=model.data.flights.filter { $0.ship==item.id }
                     if !own.isEmpty {

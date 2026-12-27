@@ -1,0 +1,140 @@
+#castles{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+#castles[open]{display:grid;grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr) 372px}
+#castles:not(.one)[open]{display:flex;flex-direction:column}
+#castles:not(.one)>:not(.shipWall){flex:none}
+#castles>.shipWall{flex:1}
+#castles:not(.one)>:is(.castleStage,.castlePage),#castles.one>:is(.museumNav,.shipTools,.hallPlan,.shipWall){display:none}
+/* The halls of the museum. museum.css has walls and plinths. */
+.shipWall.inHalls{padding:0;background:light-dark(#dcd9d1,#14130f)}
+.shipWall.inHalls>:is(.shipLead,.shipTiles),.shipWall:not(.inHalls)>.castleHalls{display:none}
+#castles .hallHead h2{display:block}
+#castles .hallFloor{--row:470px;--base:150px;--floorTone:#7b5f45}
+#castles .hallFloor .exhibit{padding-inline:calc(14px*var(--stand))}
+/* The pictures of the tables are 640 x 600, the table stands at their foot. */
+#castles .hallFloor img.exhibitThing{width:calc(330px*var(--show));height:auto;max-width:calc(100vw - 40px);max-height:none;margin-bottom:5px}
+#castles .hallFloor img.flat{aspect-ratio:8/5;object-fit:cover;border:9px solid #59402b;box-sizing:border-box}
+#castles .hallFloor .exhibitLabel{align-self:center;width:calc(340px*var(--show));max-width:calc(100vw - 32px)}
+#castles .hallWall{align-items:start;gap:44px calc(34px*var(--stand))}
+#castles .hallWall .exhibit{justify-content:start;width:calc(286px*var(--show));max-width:calc(100vw - 40px)}
+#castles .hallWall img{width:100%;height:auto;box-sizing:border-box;border:10px solid #3b2c20;border-radius:1px;box-shadow:0 8px 16px #0006,inset 0 0 0 1px #0006}
+#castles .hallWall .exhibitLabel{width:100%;max-width:none;gap:3px;padding:9px 12px 10px}
+#castles .hallWall .exhibitLabel strong{font-size:14px}
+#castles .hallWall .exhibitLabel small{font-size:12.5px;line-height:1.45}
+#castles .hallWall .exhibitLabel small:last-child{font-size:11.5px;font-weight:600;color:#7a5a2c}
+/* The entrance: four castles on a ledge before a dark wall. */
+.castleDoor{overflow:clip;color:#f3efe6;background:radial-gradient(ellipse 60% 80% at 50% 62%,#5f6f78,#0000),linear-gradient(#1b2329,#36444c)}
+.castleDoor>div:first-child{max-width:720px;margin:auto;padding:36px 24px 0;text-align:center}
+#castles .castleDoor h2{display:block;height:auto;margin:0 0 12px;font:normal 44px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.castleDoor p{margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.castleRow{display:flex;justify-content:center;align-items:end;gap:6px 26px;padding:0 20px;background:linear-gradient(#0000 calc(100% - 46px),#f1eadc 0 calc(100% - 38px),#c9bfa9 0 calc(100% - 34px),#e3dac6 0)}
+#castles .castleRow button{flex:0 1 320px;min-width:0;flex-direction:column;justify-content:end;gap:0;height:auto;padding:0;border-radius:2px;color:#2f261c;background:none}
+.castleRow img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px #0007);transition:transform .25s}
+@media(hover:hover){.castleRow button:hover img{transform:translateY(-3px)}}
+.castleRow span{display:grid;place-items:center;height:46px;padding-top:9px;font:normal 15px/1.1 var(--serif);text-align:center}
+.castleHalls .nothing{padding:60px 20px;text-align:center;color:var(--muted)}
+#castles [hidden]{display:none!important}
+#castles header{grid-column:1/-1}
+#castles h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#castles.tabbed header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#castles section{padding:0;border:0}
+#castles :is(button,a,summary,input):focus-visible,.castleView canvas:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* The picture looks the same in both settings. */
+.castleStage{color-scheme:light;container-type:size;position:relative;min-width:0;min-height:0;overflow:hidden;background:#aebfcb;color:#fff}
+.castleView{position:absolute;inset:0;background:center/cover}
+.castleView canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.castleView canvas:active{cursor:grabbing}
+.castleNames{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#castles .castleNames button{position:absolute;left:0;top:0;height:auto;padding:3px 8px;border-radius:7px;background:#10151dc7;color:#fff;font-size:12px;font-weight:570;line-height:1.3;white-space:nowrap;pointer-events:auto}
+.castleWait{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;padding:10px 18px;border-radius:20px;background:#10151dd9;font-size:14px;font-weight:570;text-align:center}
+.castleSwitches{position:absolute;top:14px;right:14px;display:flex;gap:6px}
+.castleZoom{position:absolute;right:14px;top:62px;display:grid;gap:4px}
+#castles :is(.castleSwitches,.castleZoom) button{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 13px;border:1px solid #ffffff3d;border-radius:18px;background:#10151dd9;color:#fff;font-size:13px;font-weight:570}
+#castles :is(.castleSwitches,.castleZoom) button:hover{background:#26303de6}
+#castles .castleSwitches [aria-pressed=true]{background:#f2f4f7;color:#10151d;border-color:#f2f4f7}
+#castles :is(.castleZoom button,.castleFull){width:36px;padding:0}
+.castleFull span{display:none}
+#castles .castleLight:not([hidden]){position:absolute;left:14px;top:14px;display:flex;padding:3px;border:1px solid #ffffff3d;border-radius:19px;background:#10151dd9}
+#castles .castleLight button{display:grid;place-items:center;width:36px;height:30px;padding:0;border-radius:15px;color:#fff}
+#castles .castleLight button:hover{background:#ffffff24}
+#castles .castleLight [aria-pressed=true]{background:#f2f4f7;color:#10151d}
+.castleLight svg{width:16px;height:16px}
+:is(.castleSwitches,.castleZoom) svg{flex:none;width:16px;height:16px}
+.castleCuts{position:absolute;left:14px;top:60px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:min(420px,calc(100% - 320px));padding:9px 10px;border:1px solid #ffffff2e;border-radius:14px;background:#10151de6}
+#castles .castleCuts button{height:28px;padding:0 10px;border:1px solid #ffffff3d;border-radius:14px;color:#fff;font-size:12.5px;font-weight:570}
+#castles .castleCuts [aria-pressed=true]{background:#f2f4f7;color:#10151d}
+#castles .castleCuts input{width:100%;margin:2px 0;accent-color:#ffc24a}
+.castleTimes{position:absolute;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:safe center;gap:6px;overflow-x:auto;scrollbar-width:none}
+#castles .castleTimes button{flex:0 1 auto;display:grid;align-content:center;gap:1px;min-width:118px;height:auto;min-height:46px;padding:6px 13px;border:1px solid #ffffff3d;border-radius:12px;background:#10151dd9;color:#fff;text-align:left;white-space:normal;line-height:1.25}
+#castles .castleTimes button:hover{background:#26303de6}
+#castles .castleTimes [aria-pressed=true]{background:#f2f4f7;color:#10151d;border-color:#f2f4f7}
+.castleTimes b{font-size:13.5px;font-weight:660;font-variant-numeric:tabular-nums}
+.castleTimes span{font-size:12px}
+.castleTold{position:absolute;left:14px;bottom:88px;width:min(380px,calc(100% - 28px));padding:13px 44px 14px 16px;border:1px solid #ffffff2e;border-radius:14px;background:#10151dee;font-size:14px;line-height:1.5}
+.castleTold strong{display:block;font:normal 20px/1.2 var(--serif)}
+.castleTold p{margin:5px 0 0;color:#e4e9ef}
+#castles .castleShut{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:32px;height:32px;padding:0;color:#fff}
+.castleShut svg{width:17px;height:17px}
+.castlePage{min-height:0;overflow:auto;overscroll-behavior:contain;padding:18px 22px 40px;border-left:1px solid var(--line);font-size:14px;line-height:1.55}
+.castlePage:focus{outline:0}
+#castles .castlePage h2{display:block;height:auto;margin:2px 0 6px;font:normal 30px/1.15 var(--serif);letter-spacing:-.3px;text-wrap:balance}
+#castles .castlePage h3{margin:20px 0 8px;font:620 13.5px/1.3 inherit;font-size:13.5px}
+.castlePage p{margin:0 0 12px}
+.castlePage a{color:var(--accent)}
+.castlePage a svg{width:13px;height:13px;vertical-align:-2px}
+.castleKicker{margin:0!important;font-size:12.5px;font-weight:600;color:var(--accent)}
+.castleLead{font:17px/1.4 var(--serif);color:var(--muted)}
+.castleNow{padding:12px 14px;border-radius:12px;background:var(--tint)}
+.castleNow small{display:block;font-size:12.5px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.castleNow strong{font-size:15px;font-weight:630}
+.castleNow p{margin:4px 0 0}
+.castleSights,.castleActions{display:flex;flex-wrap:wrap;gap:6px}
+#castles :is(.castleSights,.castleActions) button{display:flex;align-items:center;gap:6px;height:auto;min-height:34px;padding:5px 12px;border:1px solid var(--edge);border-radius:17px;font-size:13px;font-weight:570;text-align:left;white-space:normal}
+#castles :is(.castleSights,.castleActions) button:hover{background:var(--tint)}
+:is(.castleSights,.castleActions) svg{flex:none;width:15px;height:15px;color:var(--accent)}
+.castleStory{margin-top:18px}
+.castleActions{margin:18px 0}
+.castlePage details{padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.castlePage summary{margin-bottom:8px;cursor:pointer;font-weight:600}
+.castleSources{color:var(--muted)}
+.castleTiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#castles .castleTiles button{display:grid;align-content:start;gap:1px;height:auto;padding:0 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-align:left;white-space:normal;line-height:1.35}
+#castles .castleTiles button:hover{border-color:var(--accent)}
+.castleTiles img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:6px;background:var(--sunken)}
+.castleTiles :is(strong,small){padding:0 10px}
+.castleTiles strong{font-size:13.5px;font-weight:620}
+.castleTiles small{font-size:12px;color:var(--muted)}
+/* Full screen: only the picture with its controls, clear of the notch and the bar of a phone. */
+#castles[open].immersive{display:block;overflow:hidden}
+#castles.immersive>:not(.castleStage){display:none}
+#castles.immersive .castleStage{height:100%;min-height:0}
+#castles.immersive :is(.castleSwitches,.castleZoom,.castleCuts,.castleLight){margin:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+@container (max-width:720px){
+  #castles .castleSwitches button{width:36px;padding:0}
+  .castleSwitches span{display:none}
+  .castleCuts{width:calc(100% - 152px)}
+  .castleTimes{justify-content:flex-start}
+  #castles .castleTimes button{flex:none;max-width:168px}
+}
+@media(max-width:900px){
+  /* The castle stays above, the text scrolls below it. */
+  #castles.one[open]{display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+  #castles.one>*{flex:none}
+  #castles header{position:sticky;top:0;z-index:3}
+  .castleStage{height:min(66dvh,140vw);min-height:340px;scroll-margin-top:var(--head)}
+  .castlePage{overflow:visible;border:0;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+}
+@media(max-width:900px) and (max-height:480px){
+  /* A strip of the text stays in reach: a swipe on the picture only turns the castle. */
+  .castleStage{height:calc(100dvh - var(--head) - var(--tabs) - 48px);min-height:0}
+}
+@media(max-width:700px){
+  #castles .castleDoor h2{font-size:32px}
+  .castleRow{flex-wrap:wrap;padding-top:10px;background:none}
+  #castles .castleRow button{flex:0 1 calc(50% - 13px);color:inherit}
+  .castleRow span{height:auto;padding:9px 0 14px}
+  #castles .hallFloor img.exhibitThing{width:calc(162px*var(--show))}
+  #castles .hallFloor .exhibitLabel{width:calc(168px*var(--show))}
+  #castles .hallFloor{--row:320px;--base:140px}
+  #castles .hallWall .exhibit{width:calc(300px*var(--show))}
+}
+@media(prefers-reduced-motion:reduce){.castleRow img{transition:none}}

@@ -1,10 +1,12 @@
 // Pictures for the overview of all models (src/models.js) of what no other gallery shows: the aircraft of the sea battles from
-// src/aircraft.js, the rockets and spacecraft of src/moon/craft.js and the cities in 3D. They go to public/models/NAME.webp.
+// src/aircraft.js and src/planes/more, the rockets and spacecraft of src/moon/craft.js and the cities in 3D. They go to public/models/NAME.webp.
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/model-pictures.mjs         draws what is missing, or only those named
 import {createRequire} from 'node:module'
 import {mkdir,readdir,writeFile} from 'node:fs/promises'
 import {createServer} from 'vite'
+import {cityLink} from '../src/links.js'
+import {morePlanes} from '../src/planes/more/data.js'
 import {cities,craft,navalPlanes,rockets} from '../src/modelsData.js'
 let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
@@ -13,7 +15,7 @@ const folder=new URL('../public/models/',import.meta.url),named=process.argv.sli
 await mkdir(folder,{recursive:true})
 const there=new Set((await readdir(folder)).map(f=>f.replace(/\.webp$/,'')))
 const wanted=(kind,list)=>list.map(([id])=>[kind,id]).filter(([,id])=>named.length?named.includes(kind+'-'+id):!there.has(kind+'-'+id))
-const left=[...wanted('plane',navalPlanes),...wanted('rocket',rockets),...wanted('craft',craft)],views=wanted('city',cities)
+const left=[...wanted('plane',[...navalPlanes,...morePlanes.map(p=>[p.id])]),...wanted('rocket',rockets),...wanted('craft',craft)],views=wanted('city',cities)
 const server=await createServer({server:{port:5398},logLevel:'error',optimizeDeps:{include:['three']}});await server.listen()
 const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 const save=(name,data)=>writeFile(new URL(name+'.webp',folder),Buffer.from(data.split(',')[1],'base64'))
@@ -26,7 +28,7 @@ for(const [kind,id] of left)await save(kind+'-'+id,await page.evaluate(async ([k
   c.imageSmoothingQuality='high'
   // Drawn three times as large and made smaller, so that lines stay fine.
   if(kind==='plane'){
-    const {planeStage}=await import('/src/planeStage.js'),{navalPlane}=await import('/src/airModel.js'),stage=planeStage(host,navalPlane(id),{still:true})
+    const {planeStage}=await import('/src/planeStage.js'),{buildAir}=await import('/src/airModel.js'),stage=planeStage(host,buildAir('air-'+id),{still:true})
     stage.view(36,17,.95)
     c.drawImage(stage.canvas,0,0,432,288)
     stage.dispose()
@@ -44,7 +46,7 @@ for(const [,id] of views){
   // Steps from the view of the whole city towards its middle.
   const near=6
   const city=await browser.newPage({viewport:{width:1296,height:864}})
-  await city.goto(server.resolvedUrls.local[0]+'#'+id+'-3d')
+  await city.goto(server.resolvedUrls.local[0]+cityLink(id))
   await city.waitForFunction(()=>{const wait=document.querySelector('.cityWait');return wait&&(wait.hidden||!wait.textContent)},null,{timeout:240000})
   await city.addStyleTag({content:'.cityScene{position:fixed!important;inset:0!important}body *{visibility:hidden!important}.cityScene>canvas:first-child{visibility:visible!important}'})
   await city.waitForTimeout(9000)

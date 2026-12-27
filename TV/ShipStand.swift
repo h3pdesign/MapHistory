@@ -15,6 +15,33 @@ struct StandParts: @unchecked Sendable {
         let land:Bool?
         /// Middle, width and height of the name plate.
         let plate:[Double]
+        /// The guns of a tank, a gun or an aircraft, or those of a ship built from plans with the corners that run in.
+        let battery:StandGuns.Battery?
+        let side:[StandGuns.Side]?
+        let runs:[StandGuns.Run]?
+        let still:Int?
+        /// Propellers with their axles, at the end of the index. Those of a car or a train on the ground stand still until its engine runs.
+        let props:[Prop]?
+        let parked:Bool?
+        struct Prop:Decodable {let at,way:[Double];let from,count:Int}
+        /// Of a car or a train: what stands still, the panes, and the wheels and rods with their places on the way of one round.
+        let fixed:[Part]?
+        let glass:Part?
+        let moves:[Move]?
+        /// How fast she rolls, in metres a second.
+        let pace:Double?
+        /// The parts of an invention in the order in which they are drawn: solid, shining, glass and halos.
+        let items:[Item]?
+        /// Of an animal or the human body: the parts of its skin, each with the first of its bones. The places of the bones come for each picture.
+        let skin:[Skin]?
+        struct Skin:Decodable {let from,count,row:Int;let mesh:String?}
+        /// Little of it moves, so its shadow is drawn once.
+        let steady:Bool?
+        /// From where it is seen first: angle, height and size.
+        let look:[Double]?
+        struct Part:Decodable {let from,count:Int}
+        struct Item:Decodable {let from,count,rank:Int;let picture:String?}
+        struct Move:Decodable {let from,count:Int;let round:Double;let places:[Double]}
     }
     var meshes:[String:Mesh]=[:]
     var pictures:[String:CGImage]=[:]
@@ -33,6 +60,8 @@ struct StandParts: @unchecked Sendable {
         let box:[Double]?
         let size:[Double]?
         let form:[String:String]?
+        /// The file with her guns.
+        var arms:String?
         /// An aircraft of the bombing war.
         var plane:String?
         /// A Zeppelin of src/airships.js.
@@ -46,6 +75,11 @@ struct StandParts: @unchecked Sendable {
     private static let hours=(CollectionFiles.read("sea/kits") as SeaPlan.Kits?)?.hours ?? []
 
     let spec:Spec
+    /// The guns, if she has any that can fire.
+    private(set) var guns:StandGuns?
+    /// Until when the guns are being loaded again.
+    private(set) var loading=false
+    @ObservationIgnored private var loaded=0.0
     private(set) var parts:StandParts?
     private(set) var frame=0
     @ObservationIgnored private(set) var light=SeaLight()
@@ -57,6 +91,45 @@ struct StandParts: @unchecked Sendable {
     @ObservationIgnored private var zoom=0.9
     @ObservationIgnored private var want=(angle:28.0,height:13.0,zoom:0.9)
     @ObservationIgnored private var time=2.0
+    /// Lets the propellers run fast while the engine is heard.
+    @ObservationIgnored var driven=false
+    @ObservationIgnored private var spin=0.0
+    /// Where the parts of an invention are now, and its sheets that were painted anew.
+    @ObservationIgnored private(set) var live:[Float]=[]
+    @ObservationIgnored var fresh:[String:CGImage]=[:]
+    @ObservationIgnored var moved=false
+    /// The light in the room is switched off, so that one sees what glows by itself.
+    var night=false {didSet {moved=true}}
+    /// What came after the first time, such as another layer of the body.
+    @ObservationIgnored var added:StandParts?
+    /// The place that the view goes to: how far it lies from the middle, and where it is now.
+    @ObservationIgnored private var aim:SIMD3<Double>?
+    @ObservationIgnored private var place:SIMD3<Double>?
+    @ObservationIgnored private var first=(angle:28.0,height:13.0,zoom:0.9)
+    @ObservationIgnored private var turned=0.0
+    @ObservationIgnored private var gone=0.0
+    /// What is drawn in places of its own: the parts that fire, and the propellers.
+    var ranges:[StandGuns.Range] {
+        if let f=parts?.facts,let fixed=f.fixed {
+            let rest=matrix_identity_float4x4
+            return fixed.map { StandGuns.Range(from:$0.from,count:$0.count,place:rest) }+(f.props ?? []).map(placed)+(f.moves ?? []).map(placed)
+        }
+        let armed=guns?.ranges ?? []
+        guard let props=parts?.facts?.props,let first=props.map(\.from).min() else {return armed}
+        return (armed.isEmpty ? [StandGuns.Range(from:0,count:first,place:matrix_identity_float4x4)]:armed)+props.map(placed)
+    }
+    private func placed(_ p:StandParts.Facts.Prop)->StandGuns.Range {
+        let at=SIMD3(p.at[0],p.at[1],p.at[2]),turn=simd_double4x4(simd_quatd(angle:turned,axis:simd_normalize(SIMD3(p.way[0],p.way[1],p.way[2]))))
+        var there=matrix_identity_double4x4,back=there
+        there.columns.3=SIMD4(at,1);back.columns.3=SIMD4(-at,1)
+        return StandGuns.Range(from:p.from,count:p.count,place:View3D.single(there*turn*back))
+    }
+    /// Between two of the places that src/tv/stand.js worked out.
+    private func placed(_ m:StandParts.Facts.Move)->StandGuns.Range {
+        let n=m.places.count/6,at=(gone/m.round-(gone/m.round).rounded(.down))*Double(n),i=min(n-1,Int(at)),k=at-Double(i),j=(i+1)%n
+        let v=(0..<6).map { Float(m.places[i*6+$0]*(1-k)+m.places[j*6+$0]*k) }
+        return StandGuns.Range(from:m.from,count:m.count,place:simd_float4x4(columns:(SIMD4(v[0],v[1],0,0),SIMD4(v[2],v[3],0,0),SIMD4(0,0,1,0),SIMD4(v[4],v[5],0,1))))
+    }
 
     convenience init?(_ model:String) {
         guard let spec=Self.specs[model] else {return nil}
@@ -66,6 +139,29 @@ struct StandParts: @unchecked Sendable {
     convenience init?(airship:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,airship:airship))}
     convenience init?(land:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,land:land))}
     convenience init?(early:String) {self.init(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil,early:early))}
+    /// An invention of src/tv/invention.js, whose parts come later.
+    static func invention()->ShipStand? {ShipStand(Spec(name:nil,model:nil,steel:nil,row:nil,flags:nil,length:nil,beam:nil,wide:nil,box:nil,size:nil,form:nil))}
+    /// What is new of an invention. The first time all of it comes.
+    func take(_ new:StandParts) {
+        for (name,image) in new.pictures {fresh[name]=image}
+        if let data=new.meshes["live"]?.points {
+            live=data.withUnsafeBytes { Array($0.bindMemory(to:Float.self)) }
+            if (new.facts ?? parts?.facts)?.steady != true {moved=true}
+        }
+        guard let f=new.facts else {return}
+        if let look=f.look,look.count==3 {
+            first=(look[0],look[1],min(1.4,0.94*look[2]))
+            want=first
+            if parts==nil {(angle,height,zoom)=first}
+        }
+        var all=new
+        if let old=parts {
+            all.meshes.merge(old.meshes) { new,_ in new }
+            all.pictures.merge(old.pictures) { new,_ in new }
+            added=new
+        }
+        set(up:all,f)
+    }
     private init?(_ spec:Spec) {
         self.spec=spec
         // Late morning with few clouds, as the register of the website has it.
@@ -80,7 +176,7 @@ struct StandParts: @unchecked Sendable {
         light.wind=SIMD2(Float(-sin(wind)),Float(cos(wind)))
     }
     /// Has the stand made, with the name of the ship on its plate.
-    func build(title:String,sub:String) async {
+    func build(title:String,sub:String,year:Int?=nil) async {
         var order:[String:Any]=["title":title,"sub":sub]
         if let plane=spec.plane {order["plane"]=plane}
         else if let airship=spec.airship {order["airship"]=airship}
@@ -91,23 +187,53 @@ struct StandParts: @unchecked Sendable {
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
+        set(up:made,f,year)
+    }
+    private func set(up made:StandParts,_ f:StandParts.Facts,_ year:Int?=nil) {
         let air=f.air==true,tall=f.box[4],middle=SIMD3(f.mid,air ? 0:tall*0.42,0)
         let reach=(air ? f.length*0.62:simd_length(SIMD3(f.land==true ? max(f.long,f.box[3]-f.box[0])/2:f.long/2,tall*0.55,f.land==true ? max(f.wide,f.box[5]-f.box[2])/2:f.wide/2)))*1.04
         let sun=SIMD3(Double(light.sun.x),Double(light.sun.y),Double(light.sun.z)),cast=View3D.flat(reach,1,reach*4)*View3D.look(middle+sun*reach*2,middle)
         shadowView=View3D.single(cast)
         light.shadowFrom=View3D.single(simd_double4x4(SIMD4(0.5,0,0,0),SIMD4(0,-0.5,0,0),SIMD4(0,0,1,0),SIMD4(0.5,0.5,0,1))*cast)
         light.shadowOn=1
+        if let year {
+            guns=StandGuns(f,arms:spec.arms.flatMap { CollectionFiles.read("sea/"+$0) },year:year)
+            // Smoke drifts slowly past a model on the ground, however large it is.
+            if f.battery != nil {light.wind=SIMD2(Float(-f.length*0.012),Float(f.length*0.004))}
+        }
         parts=made
+    }
+    /// Fires the guns, those of a ship on the side that is seen.
+    func fire() {
+        guard let guns,!loading else {return}
+        loaded=time+guns.fire(time,seen:light.eye.z<0 ? -1:1)
+        loading=true
+    }
+    /// Goes near a part: its place, how near, the angle and the height. Without them, back to the whole.
+    func aim(_ at:[Double]) {
+        guard at.count==6 else {aim=nil;reset();return}
+        turning=false
+        aim=SIMD3(at[0],at[1],at[2])
+        want=(angle+remainder(at[4]-angle,360),at[5],at[3])
     }
     func turn(_ by:Double,_ up:Double) {
         turning=false
         want.angle+=by;want.height=min(83,max(-1.5,want.height+up))
     }
-    func zoom(by k:Double) {turning=false;want.zoom=min(6,max(0.6,want.zoom*k))}
+    func zoom(by k:Double) {turning=false;want.zoom=min(aim==nil ? 6:12,max(0.6,want.zoom*k))}
     func reset() {
-        want=(angle+remainder(28-angle,360),13,0.9)
+        want=(angle+remainder(first.angle-angle,360),first.height,first.zoom)
         turning = !UIAccessibility.isReduceMotionEnabled
     }
+    #if DEBUG
+    @ObservationIgnored private var frozen=false
+    /// Fires and stops the time so many seconds later, for a photograph.
+    func rehearse(_ seconds:Double) {
+        fire()
+        for _ in 0..<Int(seconds*60) {time+=1.0/60;guns?.tick(time)}
+        frozen=true
+    }
+    #endif
     var closest:Bool {want.zoom>=5.9}
 
     func tick(_ dt:Double,_ input:PadInput) {
@@ -117,12 +243,28 @@ struct StandParts: @unchecked Sendable {
             turn((input.turn.dx+input.move.dx)*dt*70,-(input.turn.dy+input.move.dy)*dt*45)
             zoom(by:exp(input.zoom*dt*1.6))
         }
-        if !still {time+=dt}
+        #if DEBUG
+        let dt=frozen ? 0:dt
+        #endif
+        if !still || guns?.busy==true || loading {time+=min(0.05,dt)}
+        if loading,time>=loaded {loading=false}
+        if let guns {
+            guns.tick(time)
+            light.shot=guns.shot;light.flash=guns.flash;light.flashAt=guns.flashAt
+        }
         if turning {want.angle+=4.2*dt}
+        if f.props != nil,!still {
+            let past=min(0.05,dt),parked=f.parked==true
+            spin+=((driven ? 1:0)-spin)*min(1,past*0.9)
+            gone+=past*spin*(f.pace ?? 0)
+            turned=(turned+past*((parked ? 0:1.4)+(parked ? 9:22)*spin)).truncatingRemainder(dividingBy:2*Double.pi)
+        }
         let k=still ? 1:1-exp(-dt*6)
         angle+=(want.angle-angle)*k;height+=(want.height-height)*k;zoom*=pow(want.zoom/zoom,k)
-        let middle=SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0),aspect=max(0.1,stage.width/max(1,stage.height)),field=27*Double.pi/180
-        let far=distance(f,middle,aspect,tan(field/2)*0.96)/zoom,a=angle*Double.pi/180,e=height*Double.pi/180
+        let centre=SIMD3(f.mid,(f.box[4]-f.sea-f.high)*0.47,0),aspect=max(0.1,stage.width/max(1,stage.height)),field=27*Double.pi/180
+        let middle=(place ?? centre)+((aim ?? centre)-(place ?? centre))*k
+        place=middle
+        let far=distance(f,centre,aspect,tan(field/2)*0.96)/zoom,a=angle*Double.pi/180,e=height*Double.pi/180
         let eye=middle+SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e))*far
         light.projection=View3D.single(View3D.perspective(field,aspect,f.length*0.01,f.length*30))
         light.view=View3D.single(View3D.look(eye,middle))
@@ -131,7 +273,7 @@ struct StandParts: @unchecked Sendable {
     }
     /// The distance from which the whole model fits into the picture, as she stands at first.
     private func distance(_ f:StandParts.Facts,_ middle:SIMD3<Double>,_ aspect:Double,_ tall:Double)->Double {
-        let a=28*Double.pi/180,e=13*Double.pi/180,towards=SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e)),right=SIMD3(cos(a),0,-sin(a)),above=simd_cross(towards,right)
+        let a=28*Double.pi/180,e=first.height*Double.pi/180,towards=SIMD3(sin(a)*cos(e),sin(e),cos(a)*cos(e)),right=SIMD3(cos(a),0,-sin(a)),above=simd_cross(towards,right)
         let low = -f.sea-f.high,top=f.box[4],rig=f.beam*1.25,l=f.length,edge=f.lip*2.6
         func far(_ corners:[SIMD3<Double>])->Double {
             corners.reduce(l*0.4) { far,p in

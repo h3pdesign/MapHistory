@@ -1,0 +1,30 @@
+dialog.oldMaps{width:min(1240px,96vw);max-width:none}
+dialog.oldMaps[open]{display:flex;flex-direction:column;height:92dvh;max-height:92dvh;overflow:hidden}
+.oldMaps .panel-title{flex:none}
+.oldMaps #contents{display:flex;flex-direction:column;flex:1;min-height:0;padding:0}
+.mapFilters{flex:none;display:flex;align-items:center;gap:10px;padding:10px 20px;font-size:13px;color:var(--muted)}
+.mapFilters select{width:auto;flex:0 1 220px;min-width:0}
+.mapFilters span{margin-left:auto;white-space:nowrap}
+.oldMaps .hallPlan{flex:none;border-top:1px solid var(--line)}
+.mapHalls{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;outline:none}
+.mapHalls .hallHead{padding-top:30px}
+.mapHalls .hallWall{padding-top:22px;gap:calc(38px*var(--stand)) calc(40px*var(--stand))}
+/* The generic rules for dialogs would grey the lettering on the wall and on the labels. */
+#contents .hallHead small{color:var(--quiet);font-size:13px}
+#contents .hallHead p{color:var(--ink);font-size:15px;margin:6px 0 0}
+#contents .exhibitLabel small{font-size:11.5px;line-height:1.35;color:#5a544a}
+/* A sheet on a mat in a wooden moulding, lit from above. Gilt before 1800, walnut in the 19th century, black after it. */
+.mapFrame{--a:#4b443f;--b:#26211f;--c:#141110;box-sizing:border-box;width:calc(var(--w)*var(--show)*1px);max-width:100%;padding:17px;background:#f3eee2;
+  border:9px solid;border-color:var(--a) var(--b) var(--c);box-shadow:0 0 0 1px #0005,0 12px 18px -5px #0009,0 3px 5px #0006,inset 0 2px 5px #0007}
+.mapFrame.gilt{--a:#e3c27a;--b:#b98d43;--c:#8a6327}
+.mapFrame.walnut{--a:#80583a;--b:#5d3d27;--c:#41291a}
+.mapFrame img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #0003}
+.exhibit[aria-current] .mapFrame{outline:2px solid var(--spot);outline-offset:4px}
+.exhibit[aria-current] .exhibitLabel small:last-child{color:#0b5a48;font-weight:650}
+@media(max-width:760px){
+  dialog.oldMaps{width:100vw}
+  dialog.oldMaps[open]{height:100dvh;max-height:100dvh;border-radius:0}
+  .mapFilters{padding:8px 12px;gap:7px}
+  .mapFrame{width:calc(var(--w)*var(--show)*.95px);padding:12px;border-width:7px}
+  .mapHalls .hallHead{padding-top:22px}
+}

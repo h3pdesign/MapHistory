@@ -1,0 +1,143 @@
+# Pictures of the Napoleon museum (src/napoleonMuseum.js), read by scripts/napoleon_museum.py: name | file on Wikimedia Commons | crop as left top right bottom in parts of the picture.
+# "work" starts the paintings, which also get a large file, "person" the portraits.
+[work]
+lodi | Battle of Lodi, 10 May 1796 (by Louis-François Lejeune).jpg
+arcole | 1801 Antoine-Jean Gros - Bonaparte on the Bridge at Arcole.jpg
+pyramids | Baron Antoine-Jean Gros-Battle Pyramids 1810.jpg
+sphinx | Bonaparte ante la Esfinge, por Jean-Léon Gérôme.jpg
+cairo | Girodet.jpg
+jaffa | Antoine-Jean Gros - Bonaparte Visiting the Plague Victims of Jaffa.jpeg
+delaroche-alps | Bonaparte franchissant les Alpes - Paul Delaroche - Musée du Louvre Peintures RF 1982 75.jpg
+first-consul | (Montauban) Napoléon Bonaparte en 1e consul - Jean-Auguste-Dominique Ingres.jpg
+saint-domingue | January Suchodolski - Legionaries at San Domingo - MP 2606 - National Museum in Warsaw (cropped) (cropped).jpg
+coronation | Le Sacre de Napoléon - Jacques-Louis David - Musée du Louvre Peintures INV 3699 ; MR 1437.jpg
+legion | Debret - Premiere distribution des decorations de la Legion d'honneur.jpg
+study | The Emperor Napoleon in His Study at the Tuileries, by Jacques-Louis David (1812) - National Gallery of Art (Samuel H. Kress Foundation).jpg
+marriage | Napoleon Marie Louise Marriage1.jpeg
+rome-garden | Rouget - Le Roi de Rome dans le jardin des Tuileries (1811-1832).jpg
+bivouac | Bivouac on the Eve of the Battle of Austerlitz, 1st December 1805.PNG
+austerlitz | La bataille d'Austerlitz. 2 decembre 1805 (François Gérard).jpg
+berlin | Charles Meynier - Entrée de Napoléon à Berlin. 27 octobre 1806.jpg
+eylau | Napoleon on the Battlefield of Eylau (Antoine-Jean Gros).jpg
+friedland | 1807, Friedland.jpg
+tilsit | Tilsitz 1807.JPG | .012 .012 .985 .985
+wagram | Napoleon Wagram.jpg
+trafalgar | Turner, The Battle of Trafalgar (1822).jpg
+redoutable | Combat du 29 vendémaire an 14.jpg
+second-of-may | El dos de mayo de 1808 en Madrid.jpg
+somosierra | Louis-François Lejeune - Battle of Somosierra, November 30, 1808.jpg
+saragossa | Suchodolski Assault on Saragossa.jpg
+borodino | Vereshchagin Napoleon near Borodino.jpg
+retreat | Napoleons retreat from Moscow by Adolph Northen.jpg
+berezina | Przejście armii Napoleona przez Berezynę, 1866.jpg | .02 .035 .95 .96
+leipzig | Declaration of victory after the Battle of Leipzig, 1813 (by Johann Peter Krafft).jpg
+campaign-1814 | Jean-Louis-Ernest Meissonier-Campagne de France.jpg
+clichy | La Barrière de Clichy. Défense de Paris, le 30 mars 1814 - Horace Vernet - Musée du Louvre Peintures RF 126.jpg
+fontainebleau | Hippolyte Paul Delaroche (1797-1856) - Napoleon at Fontainebleau, 31 March 1814 - RCIN 405838 - Royal Collection.jpg
+return | Retour de Napoleon d' Isle d'Elbe, by Charles de Steuben.jpg
+waterloo | Battle of Waterloo 1815.PNG
+bellerophon | Napoleon on Board the Bellerophon - Sir William Quiller Orchardson.jpg
+dictating | Napoleon Las Casas.jpg
+deathbed | Napoleon death-Charles von Steuben-IMG 1512.JPG
+# The wars of liberation
+auszug | Auszug der ostpreussischen Landwehr ins Feld 1813.jpg
+volksopfer | Volksopfer 1813 by Arthur Kampf.jpg | .02 .015 .985 .968
+rogau | Arthur Kampf - Einsegnung von Lützows Schwarzen Freiwilligen in der Kirche zu Rogau bei Zobten in Schlesien im Jahre 1813 - 931 - Staatliche Kunsthalle Karlsruhe.jpg | .005 .005 .995 .985
+vorposten | Georg Friedrich Kersting - Theodor Körner, Friedrich Friesen und Heinrich Hartmann auf Vorposten (1815).jpg
+kranzwinderin | Georg Friedrich Kersting - Die Kranzwinderin (1815).jpg
+stegen | Ludwig von Herterich - Johanna Stegen - 8534 - Bavarian State Painting Collections.jpg | .012 .015 .985 .975
+abschied | Johann Peter Krafft - Der Abschied des Landwehrmannes - 2242 - Kunsthistorisches Museum.jpg
+hanau | Vernet-Battle of Hanau.jpg
+chasseur | Der Chasseur im Walde - Caspar David Friedrich.jpg
+katzbach | KaempfferKatzbachschlacht.jpg
+grossbeeren | Knotel-Battle of Grossbeeren.jpg
+kaub | Wilhelm Camphausen - Bluechers Rheinuebergang bei Kaub.png
+congress | Congresso de Viena, 1819.jpg
+wartburg | Wartburg-Studentenzug-1817.jpg
+heimkehr | Johann Peter Krafft - Die Heimkehr des Landwehrmannes - 2243 - Kunsthistorisches Museum.jpg
+germania | Nürnberg — GNM 2013-09-07 Mattes (108).JPG | .06 .02 .87 .9
+[person]
+carlo | Carlo Maria Bonaparte.jpg
+letizia | Letizia Bonaparte by Robert Lefèvre.jpg
+josephine | Baron François Gérard - Joséphine in coronation costume - Google Art Project.jpg
+marielouise | L'impératriceMarie-Louise.jpg
+napoleon2 | Michael Moritz Daffinger - Der Herzog von Reichstadt - 2085 - Österreichische Galerie Belvedere.jpg
+joseph | Joseph Bonaparte (by Wicar).jpg
+lucien | Fabre - Lucien Bonaparte.jpg
+elisa | Portrait of Elisa Bonaparte.jpg
+louis | LouisBonaparte Holland.jpg
+pauline | Pauline Bonaparte princesse Borghese.jpg
+caroline | Caroline Bonaparte (1782-1839) (A).jpg
+jerome | King Jerome Bonaparte.jpg
+eugene | Eugène de Beauharnais, vice-roi d'Italie (Stockholm, Oscar II Foundation).jpg
+hortense | Hortense de Beauharnais.jpg
+berthier | Louis-Alexandre Berthier, Prince de Neufchâtel et de Wagram, maréchal de France (1753-1815).jpg
+murat | Murat2.jpg
+moncey | Marechal Moncey.jpg
+jourdan | JEAN BAPTISTE JOURDAN (1762-1833).jpg
+massena | Renault - André Masséna, duc de Rivoli, prince d'Essling, maréchal de France (1756-1817).jpg
+augereau | Belloc - Le maréchal Charles Pierre François Augereau, duc de Castiglione.jpg
+bernadotte | CarlXIVJohnSweden.jpg
+soult | Soult2.jpg
+lannes | Jean lannes.jpg
+mortier | Dubufe - Marshal Mortier.jpg
+ney | Marechal Ney.jpg
+davout | Louis nicolas davout.jpg
+bessieres | Jean-Baptiste Bessières.jpg
+lefebvre | François-Joseph Lefebvre.png
+serurier | Jean Mathieu Philibert Sérurier (1792).jpg
+victor | Claude-Victor Perrin.jpg
+oudinot | Nicolas Charles Oudinot by Robert Lefèvre.jpg
+marmont | Marmont.jpg
+suchet | Gault - Le maréchal Suchet, duc d'Albufera (1770-1826).jpg
+saintcyr | Laurent de Gouvion-Saint-Cyr.jpg
+poniatowski | Prince Jozef Poniatowski, by Josef Grassi.jpg
+talleyrand | Charles Maurice de Talleyrand-Périgord by François Gérard, 1808.jpg
+fouche | Fouché Joseph Duke of Otranto.jpg
+cambaceres | Jean-Jacques-Régis de Cambacérès.jpg | .12 .1 .88 .9
+larrey | Anne-Louis Girodet-Trioson 005.jpg
+champollion | Leon Cogniet - Jean-Francois Champollion.jpg
+walewska | Maria z Łączyńskich Walewska.jpg
+toussaint | Général Toussaint Louverture.jpg
+wellington | Sir Arthur Wellesley, 1st Duke of Wellington.jpg
+blucher | Peter Edward Stroehling - Porträt Gebhard Leberecht von Blücher.jpg
+alexander | Emperor Alexander I of Russia by Alexander Molinari 1813.png | .15 .1 .85 .84
+francis | Francis II, Holy Roman Emperor by Friedrich von Amerling 003.jpg
+frederickwilliam | Friedrich Wilhelm III of Prussia - Lawrence 1814-18.jpg
+luise | Grassi, Josef Mathias - Luise von Mecklenburg-Strelitz.jpg
+kutuzov | Kutuzov by Volkov.jpg
+charles | Thomas-Lawrence Archduke-Charles-of-Austria.jpg
+metternich | Klemens von Metternich by Lawrence.jpg
+pitt | OlderPittThe Younger crop.jpg
+stael | Marie Eléonore Godefroid - Portrait of Mme de Staël.jpg
+hofer | Andreas Hofer Kupferstich Riepenhausen.jpg
+pius | Jacques-Louis David 018.jpg
+lowe | Sir Hudson Lowe (page 8 crop).jpg
+empecinado | Juan Martín Díez, el Empecinado by Goya.jpg
+agustina | Agustina de Aragón (Juan Gálvez).jpg
+brune | Guillaume Marie-Anne, comte de Brune, maréchal de France (1763-1815).jpg
+kellermann | François Christophe Kellermann.png
+perignon | Dominique-Catherine Pérignon.jpg
+macdonald | MacDonald par Antoine Jean Gros.jpg
+grouchy | EMMANUEL DE GROUCHY(1766-1847).jpg
+nelson | HoratioNelson1.jpg
+denon | Vivant Denon par Robert Lefèvre (1809).jpg
+# The wars of liberation
+schill | Ferdinand von Schill.png
+stein | LWL Museum für Kunst und Kultur-Rincklake-Freiherr vom Stein DSC5902.jpg | .1 .08 .9 .93
+hardenberg | Charles Augustus, Prince Hardenberg (1750–1822), after Thomas Lawrence.jpg
+scharnhorst | Johann Friedrich Bury - Bildnis des Generals von Scharnhorst.jpg
+gneisenau | August von Gneisenau.jpg
+clausewitz | Clausewitz.jpg
+yorck | Ludwig Yorck von Wartenburg.jpg | .01 .012 .99 .99
+arndt | Ernst Moritz Arndt.jpg
+jahn | Friedrich Ludwig Jahn.jpg
+luetzow | Adolf von Lützow (cropped).png
+koerner | Emma Sophie Körner Halbbildnis Theodor Körner.jpg
+friesen | Friedrich Friesen.jpg
+prochaska | Eleonore Prochaska.jpg
+schwarzenberg | Karl-Philipp zu Schwarzenberg (8166128).jpg
+barclay | Barclay1829.jpg
+wittgenstein | Pjotr-christianowitsch-wittgenstein.jpg
+buelow | Friedrich Wilhelm Bülow.jpg
+saxony | Fryderyk August I.jpg

@@ -82,7 +82,7 @@
 @media(max-width:850px){
   .battleTop{gap:5px}
   #battleMode,#plateOnly{padding:0 7px;font-size:11px}
-  .reliefTools{left:6px;bottom:6px}
+  .reliefTools{left:6px;bottom:6px;flex-wrap:wrap;gap:0 10px;max-width:calc(100% - 84px)}
 }
 #battle .detailControls [aria-pressed=true]{background:var(--fill);color:white}
 .markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}
@@ -159,6 +159,11 @@
 
 .battleTop [hidden]{display:none}
 #battleChoice{width:auto;height:36px;padding-block:0;font-weight:inherit;letter-spacing:inherit;cursor:pointer}
+/* Ways from the battle to the map and the models. */
+.battleWays{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.battlePanel .battleWays>*{flex:1 1 auto;display:flex;align-items:center;justify-content:flex-start;gap:7px;height:auto;min-height:36px;padding:6px 10px;border:1px solid var(--edge);border-radius:8px;font-size:12.5px;font-weight:600;line-height:1.25;color:var(--text);text-align:left;text-decoration:none}
+.battlePanel .battleWays>*:hover{background:var(--tint)}
+.battleWays svg{flex:none;width:16px;height:16px;color:var(--accent)}
 .battleTotals div{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:10px 0}
 .battleTotals b{margin-left:-2px}
 .battleTotals i{width:12px;height:12px;border-radius:3px;align-self:center}
@@ -197,7 +202,7 @@
 .atSea .battleKey .hull{fill:#33505a}
 .atSea .battleKey .masts{fill:none;stroke:#fff;stroke-width:.7}
 .atSea .reliefField{background:#8ea7b3}
-.reliefTools #seaLook{width:auto;max-width:190px}
+.reliefTools :is(#seaLook,#battleLand){width:auto;max-width:190px}
 .reliefTools button{width:28px;height:28px;border-radius:6px}
 .reliefTools button svg{width:16px;height:16px}
 .reliefTools button[aria-pressed=true]{background:var(--fill);color:#fff}

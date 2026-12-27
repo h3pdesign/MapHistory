@@ -1,0 +1,441 @@
+# Famous ironclads, steam warships and steamers that no battle or journey of the atlas brings along, built by scripts/ships.mjs.
+# The lines are those of data/liners.txt, docs/ships.md explains the words of `form`.
+
+@np-glo https://navypedia.org/ships/france/fr_bb_gloire.htm Navypedia, Gloire
+@np-mag https://navypedia.org/ships/france/fr_bb_magenta.htm Navypedia, Magenta
+@np-cap https://navypedia.org/ships/uk/brit_bb_captain.html Navypedia, Captain
+@np-dev https://www.navypedia.org/ships/uk/brit_bb1_devastation.html Navypedia, Devastation
+@np-inf https://navypedia.org/ships/uk/brit_bb1_inflexible.html Navypedia, Inflexible
+@np-dui https://www.navypedia.org/ships/italy/it_bb_duilio80.htm Navypedia, Duilio
+@np-kow https://navypedia.org/ships/germany/ger_bb_koenig_wilhelm.htm Navypedia, König Wilhelm
+@np-hua https://navypedia.org/ships/chile/chi_bb_huascar.htm Navypedia, Huáscar
+@nhs-war https://nationalhistoricships.org.uk/register/501/hms-warrior National Historic Ships, HMS Warrior
+@nhs-tur https://www.nationalhistoricships.org.uk/register/138/turbinia National Historic Ships, Turbinia
+@usni-gw https://www.usni.org/magazines/naval-history/2022/august/glorie-and-warrior Naval History, Gloire and Warrior
+@usni-cai https://www.usni.org/magazines/naval-history/1996/february/uss-cairo-museum Naval History, U.S.S. Cairo Museum
+@usni-cle https://www.usni.org/magazines/proceedings/1957/august/clermont-and-beginnings-steam Proceedings, The Clermont and the beginnings of steam
+@usni-sul https://www.usni.org/magazines/naval-history/2009/august/death-river Naval History, Death on the River
+@rmg-cap https://rmg.co.uk/collections/objects/rmgc-object-66975 Royal Museums Greenwich, HMS Captain
+@rmg-cpt https://www.rmg.co.uk/collections/objects/rmgc-object-15244 Royal Museums Greenwich, The turret ship HMS Captain
+@rmg-inf https://www.rmg.co.uk/collections/objects/rmgc-object-66073 Royal Museums Greenwich, HMS Inflexible
+@rmg-dev https://www.rmg.co.uk/collections/objects/rmgc-object-66997 Royal Museums Greenwich, HMS Devastation
+@arm-hua https://www.armada.cl/tradicion-e-historia/unidades-historicas/h/monitor-huascar Armada de Chile, Monitor Huáscar
+@sur-hua https://www.elsur.cl/impresa/2024/05/21/full/cuerpo-principal/6 El Sur, El legendario Huáscar
+@rm-esm https://revistamarina.cl/revistas/2009/3/campos.pdf Revista de Marina, Corbeta Esmeralda
+@est-iqu https://www.diarioestrategia.cl/texto-diario/mostrar/5892518/combate-naval-iquique-cronologia-gesta-21-mayo Diario Estrategia, Combate naval de Iquique
+@per-iqu https://elperuano.pe/noticia/296261-combate-naval-de-iquique-a-147-anos-de-la-gesta-heroica-y-humanitaria-de-miguel-grau El Peruano, Combate naval de Iquique
+@how-tin https://www.historyofwar.org/articles/weapons_ting_yuen.html History of War, Ting Yuen
+@nps-cai https://home.nps.gov/places/u-s-s-cairo.htm National Park Service, USS Cairo
+@nps-qui https://www.nps.gov/vick/learn/historyculture/uss-cairo-gunboat.htm National Park Service, USS Cairo Quick Facts
+@nh-ala https://history.navy.mil/research/histories/ship-histories/confederate_ships/alabama.html Naval History and Heritage Command, Alabama
+@eoa-ala https://encyclopediaofalabama.org/article/h-973 Encyclopedia of Alabama, CSS Alabama
+@ns-kea https://www.navsource.net/archives/09/86/86176.htm NavSource, Kearsarge
+@vw-nem https://www.victorianweb.org/victorian/history/empire/opiumwars/nemesis.html The Victorian Web, Nemesis
+@hrv-cle https://www.hudsonrivervalley.org/documents/d/guest/fultonclermont Hudson River Valley Institute, Fulton’s Clermont
+@si-sav https://si.edu/object/rigged-model-auxiliary-steamship-savannah:nmah_844188 Smithsonian, Auxiliary Steamship Savannah
+@eb-sav https://www.ebsco.com/research-starters/history/savannah-crosses-atlantic EBSCO, Savannah Crosses the Atlantic
+@ah-slo https://www.americanheritage.com/flames-hell-gate American Heritage, Flames in Hell Gate
+@ms-sel https://motorship.com/100-years-of-motor-ships/409890.article The Motorship, 100 years of motor ships
+@dhm-sel https://www.dhm.de/mediathek/en/web/ship-types/milestones-in-the-history-of-european-shipbuilding/20-diesel-motor-ship/ Deutsches Historisches Museum, Diesel motor ship
+@nh-exo https://history.navy.mil/research/histories/ship-histories/danfs/p/president-warfield.html Naval History and Heritage Command, President Warfield
+@sc-exo https://shipscribe.com/usnaux/IX3/IX169.html Shipscribe, President Warfield
+@hm-exo https://encyclopedia.ushmm.org/content/en/article/exodus-1947 United States Holocaust Memorial Museum, Exodus 1947
+
+= liner:clermont | steam | usa | 1807 | 1814
+name North River Steamboat (Clermont) | North River Steamboat (Clermont)
+type River paddle steamer | Fluss-Raddampfer
+size 45.7 x 4
+built 1807 | New York, Charles Brownne | New York, Charles Brownne
+form bow=sharp stern=cruiser free=1.3 sheer=.15 hull=#2f2c28 foot=#3a2d24 line=#d9cdb0 flag=union name= funnels=52:7.4:.8 rake=0 masts=17f:10,80q:12 wheels=56:2.3 box=none tiers=8-30:1:.8,68-88:1:.8 bridge=none ports=0
+rig Steam engine by Boulton and Watt, two open paddle wheels, two masts | Dampfmaschine von Boulton und Watt, zwei offene Schaufelräder, zwei Masten
+crew 14 passengers paid for the first regular trip | 14 Fahrgäste zahlten für die erste regelmäßige Fahrt
+fate Taken out of service in 1814, her end is not known | 1814 außer Dienst gestellt, ihr Ende ist nicht bekannt
+en Robert Fulton’s steamboat was the first to earn money. She went from New York to Albany in 32 hours, for which the sloops of the Hudson usually took four days. The name Clermont, after the estate of his partner Livingston, came later.
+de Robert Fultons Dampfschiff war das erste, das Geld verdiente. Es fuhr in 32 Stunden von New York nach Albany, wofür die Segler auf dem Hudson meist vier Tage brauchten. Der Name Clermont, nach dem Gut seines Partners Livingston, kam später auf.
+look Shown as in her first year, with open wheels. Hull, wheels and engine follow descriptions, the houses on deck are assumed. | Gezeigt wie im ersten Jahr, mit offenen Rädern. Rumpf, Räder und Maschine folgen Beschreibungen, die Aufbauten sind angenommen.
+from usni-cle
+1807-08-17 | Left New York for Albany and stopped at Livingston’s estate after 24 hours | Abfahrt von New York nach Albany, nach 24 Stunden Halt am Gut Livingstons
+1807-09-04 | Regular service between New York and Albany began with 14 passengers | Beginn des regelmäßigen Dienstes zwischen New York und Albany mit 14 Fahrgästen
+1814 | @paid | hrv-cle
+
+= liner:savannah-1819 | steam | usa | 1819 | 1821
+name Savannah | Savannah
+type Sailing ship with a steam engine | Segelschiff mit Dampfmaschine
+size 30 x 7.9
+built 1818 | New York | New York
+form bow=clipper free=2.7 sheer=.7 hull=#26241f foot=#6b3a2a ribbon=#d9cdb0:.72 flag=union funnels=59:4.6:.75 rake=0 masts=15q:22,46q:27,78q:25 wheels=57:2.45 box=none bridge=none ports=0 boats=1:0:24:40 tiers=
+rig Three masts with square sails, steam engine and two paddle wheels that could be folded and taken on deck | Drei Masten mit Rahsegeln, Dampfmaschine und zwei Schaufelräder, die man zusammenklappen und an Deck nehmen konnte
+crew 32 berths for passengers, but none dared to come along | 32 Plätze für Fahrgäste, doch keiner wagte mitzufahren
+fate Wrecked on Fire Island in 1821 | 1821 vor Fire Island gestrandet
+en The Savannah was the first ship with a steam engine to cross the Atlantic. She steamed for only about 100 hours of the 29 days and sailed the rest. A British revenue cutter saw the smoke and came to help, thinking she was on fire.
+de Die Savannah war das erste Schiff mit Dampfmaschine, das den Atlantik überquerte. Nur etwa 100 Stunden der 29 Tage fuhr sie unter Dampf, sonst segelte sie. Ein britischer Zollkutter sah den Rauch und wollte helfen, weil er sie in Brand glaubte.
+from si-sav
+1819-05-22 | Left Savannah in Georgia for Liverpool, without passengers or cargo | Abfahrt von Savannah in Georgia nach Liverpool, ohne Fahrgäste und Ladung
+1819-06-20 | Arrived in Liverpool after 29 days | Ankunft in Liverpool nach 29 Tagen | eb-sav
+1819-08-13 | In the Baltic, on the way to Stockholm and Saint Petersburg | In der Ostsee, unterwegs nach Stockholm und Sankt Petersburg
+1820-10 | Sailed between New York and Savannah without her engine | Fahrten zwischen New York und Savannah ohne Maschine
+1821-11-05 | Wrecked on Fire Island near New York | Vor Fire Island bei New York gestrandet
+
+= liner:nemesis-1839 | steam | britain | 1840 | 1852
+name Nemesis | Nemesis
+type Iron paddle warship | Eisernes Rad-Kriegsschiff
+size 56.1 x 8.8
+built 1839 | Birkenhead, John Laird | Birkenhead, John Laird
+form bow=clipper free=2.5 sheer=.6 hull=#1d1f22 foot=#6b3a2a ribbon=#e4dac0:.72 flag=britain name= funnels=47:10:1.3 rake=0 masts=24f:22,72f:24 wheels=55:2.75 pivots=85:.08:0,14:.08:180 bridge=none ports=0 boats=1:0:28:38
+rig Two steam engines of 120 horsepower together, two paddle wheels, two masts with fore-and-aft sails | Zwei Dampfmaschinen mit zusammen 120 PS, zwei Schaufelräder, zwei Masten mit Schratsegeln
+crew About half the men of a corvette of 18 guns | Etwa halb so viele Leute wie auf einer Korvette mit 18 Kanonen
+fate Last heard of in Burma in the early 1850s | Zuletzt Anfang der 1850er Jahre in Birma erwähnt
+en The East India Company sent this flat iron steamer to China in secret. In the First Opium War she went up shallow rivers against wind and tide, towed boats full of soldiers and destroyed junks and forts that could not reach her.
+de Die Ostindien-Kompanie schickte diesen flachen eisernen Dampfer heimlich nach China. Im Ersten Opiumkrieg fuhr er gegen Wind und Strömung flache Flüsse hinauf, schleppte Boote voller Soldaten und zerstörte Dschunken und Forts, die ihn nicht erreichen konnten.
+from vw-nem
+1839 | Launched on the Mersey for the Secret Committee of the East India Company | Stapellauf am Mersey für den Geheimausschuss der Ostindien-Kompanie
+1840 | Left Liverpool, said to be bound for Odessa | Abfahrt von Liverpool, angeblich nach Odessa
+1841-01-07 | Landed 600 sepoys at the forts of Chuenpi and shelled them | Landete 600 Sepoys an den Forts von Chuenpi und beschoss sie
+1841-05 | Found the landing place from which General Gough took Canton | Fand den Landeplatz, von dem aus General Gough Kanton einnahm
+
+= liner:esmeralda-1855 | frigate | chile | 1856 | 1879
+name Esmeralda | Esmeralda
+type Steam corvette | Dampfkorvette
+size 54.9 x 9.75
+measure bp
+built 1855 | Northfleet on the Thames, Pitcher | Northfleet an der Themse, Pitcher
+form bow=clipper stern=counter free=4.7 sheer=.8 hull=#1b1d20 foot=#6b3a2a band=2.2:3.7:#e9e2d0 lid=#1b1d20 gallery=1 flag=chile name=Esmeralda funnels=57:8.5:1.6 rake=.03 masts=18f:30,48y:37,79y:34 guns=18-80:8:2.9:.08 pivots=90:.08:0 hammocks=20-80 bridge=none ports=0 boats=2:0:28:42
+rig Three masts, steam engine with a screw | Drei Masten, Dampfmaschine mit Schraube
+fate Sunk by the Huáscar off Iquique on 21 May 1879 | Am 21. Mai 1879 vor Iquique von der Huáscar versenkt
+en The old wooden corvette lay off Iquique with worn-out boilers when the Peruvian ironclad Huáscar came. Captain Arturo Prat did not surrender, leapt on the enemy’s deck and fell. The ship sank after the third ramming, and he became the hero of Chile.
+de Die alte hölzerne Korvette lag mit verbrauchten Kesseln vor Iquique, als das peruanische Panzerschiff Huáscar kam. Kapitän Arturo Prat ergab sich nicht, sprang auf das feindliche Deck und fiel. Nach dem dritten Rammstoß sank das Schiff, und er wurde der Held Chiles.
+from rm-esm
+1854-10-23 | Ordered from Pitcher of Northfleet for 23,000 pounds | Bei Pitcher in Northfleet für 23.000 Pfund bestellt
+1855-09-15 | @launch
+1856-06-10 | First trials under steam | Erste Probefahrt unter Dampf
+1879-05-21 | Rammed three times by the Huáscar off Iquique, sank at 12.10 with her flags flying | Vor Iquique dreimal von der Huáscar gerammt, sank um 12.10 Uhr mit wehenden Flaggen | est-iqu
+1879-05-21 | The Huáscar took 62 survivors on board | Die Huáscar nahm 62 Überlebende an Bord | per-iqu
+
+= liner:gloire-1860 | armour | france | 1860 | 1879
+name Gloire | Gloire
+type Ironclad frigate | Panzerfregatte
+size 80.4 x 17
+built 1859 | Toulon, design by Dupuy de Lôme | Toulon, Entwurf von Dupuy de Lôme
+form bow=straight stern=counter free=5.6 sheer=.25 hull=#22262a foot=#5d2a22 lid=#22262a flag=france name=La_Gloire funnels=57:9.5:2.7 rake=0 masts=18f:27,47f:32,79y:31 guns=13-85:17:2.3:.085 armour=2-98:4.6 pivots=91:.085:0,9:.085:180 towers=36:1.7:2.2 hammocks=14-86 bridge=none ports=0 boats=2:0:24:42
+rig Steam engine with one screw, light rig on three masts, later a full rig | Dampfmaschine mit einer Schraube, leichte Takelung an drei Masten, später voll getakelt
+fate Struck from the list in 1879, broken up | 1879 aus der Liste gestrichen, abgebrochen
+en France’s Gloire was the first ironclad built for the open sea. Twelve centimetres of iron covered her wooden hull, and shells no longer went through. At one stroke all wooden ships of the line were out of date, and Britain answered with the Warrior.
+de Frankreichs Gloire war das erste Panzerschiff für die hohe See. Zwölf Zentimeter Eisen bedeckten ihren hölzernen Rumpf, und Granaten drangen nicht mehr durch. Mit einem Schlag waren alle hölzernen Linienschiffe veraltet, und Großbritannien antwortete mit der Warrior.
+look Shown with her first light rig. | Gezeigt mit ihrer ersten leichten Takelung.
+from np-glo
+1858-05 | @laid
+1859-11-24 | @launch-at Toulon
+1860-08 | @commission
+1879-12 | @struck
+
+= liner:warrior-1861 | armour | britain | 1861 | 1883
+name HMS Warrior | HMS Warrior
+type Armoured frigate | Panzerfregatte
+size 118.6 x 17.8
+built 1860 | Blackwall, Thames Ironworks | Blackwall, Thames Ironworks
+form bow=clipper stern=counter free=6.6 sheer=.7 hull=#17191c foot=#5d2a22 lid=#17191c ribbon=#e9e2d0:.83 gallery=1 flag=white name= funnels=61:9.5:2.5,49:9.5:2.5 rake=0 livery=yellow masts=19y:44,43y:53,78y:50 guns=15-83:17:2.9:.09 armour=22-78:5.4 pivots=91:.09:0,8:.09:180 hammocks=14-84 catwalks=36:2.6:2.4 bridge=none ports=0 boats=3:0:22:40 cowls=0
+rig Steam engine by Penn with one screw, three masts with full rig, 14 knots under steam | Dampfmaschine von Penn mit einer Schraube, drei voll getakelte Masten, 14 Knoten unter Dampf
+fate Kept as a museum ship in Portsmouth | Museumsschiff in Portsmouth
+en Britain’s answer to the Gloire was larger, faster and built all of iron. She could outrun what she could not outgun, and never fired a shot in anger. After fifty years as an oil jetty she was restored and lies in Portsmouth today.
+de Großbritanniens Antwort auf die Gloire war größer, schneller und ganz aus Eisen. Sie konnte jedem davonfahren, den sie nicht niederkämpfen konnte, und feuerte nie einen Schuss im Krieg. Nach fünfzig Jahren als Ölsteg wurde sie restauriert und liegt heute in Portsmouth.
+from nhs-war
+1861 | @commission
+1863 | Shown round the ports, more than 300,000 people came on board in 12 weeks | In den Häfen gezeigt, über 300.000 Menschen kamen in 12 Wochen an Bord | usni-gw
+1871 | Moved to the coastguard and the reserve | Zur Küstenwache und Reserve versetzt
+1883 | Last voyage under her own steam, to Portsmouth | Letzte Fahrt aus eigener Kraft, nach Portsmouth
+1904-04 | Floating workshop of the torpedo school as Vernon III | Schwimmende Werkstatt der Torpedoschule als Vernon III
+1929 | Oil jetty at Pembroke Dock, as hulk C77 | Ölsteg in Pembroke Dock, als Hulk C77
+1983..1987 | Restored at Hartlepool | In Hartlepool restauriert
+1987 | Museum ship in Portsmouth | Museumsschiff in Portsmouth
+
+= liner:magenta-1862 | armour | france | 1862 | 1875
+name Magenta | Magenta
+type Ironclad with two gun decks | Panzerschiff mit zwei Batteriedecks
+size 92 x 17.3
+built 1861 | Brest | Brest
+form bow=ram sprit=1 stern=counter free=8.3 sheer=.4 ram=3 hull=#22262a foot=#5d2a22 lid=#22262a gallery=1 band=5.3:7:#e9e2d0 flag=france name=Magenta funnels=57:11:2.8 rake=0 masts=18y:37,47y:46,79y:43 guns=24-76:13:3:.095,22-78:13:5.9:.085 armour=26-74:7.2,2-26:2.6,74-98:2.6 pivots=91:.11:0,9:.09:180 hammocks=16-84 bridge=none ports=0 boats=3:0:22:42
+rig Steam engine with one screw, three masts | Dampfmaschine mit einer Schraube, drei Masten
+crew 706 men | 706 Mann
+fate Burnt and blew up at Toulon on 31 October 1875 | Am 31. Oktober 1875 in Toulon ausgebrannt und explodiert
+en Magenta and her sister Solférino were the only seagoing ironclads with two gun decks, and among the first to carry a ram. A fire in the galley at night ended her career: after almost three hours the powder blew up.
+de Magenta und ihre Schwester Solférino waren die einzigen Hochsee-Panzerschiffe mit zwei Batteriedecks und gehörten zu den ersten mit einem Rammsporn. Ein nächtlicher Brand in der Küche beendete ihre Laufbahn: Nach fast drei Stunden flog das Pulver in die Luft.
+from np-mag
+1859-06-22 | @laid
+1861-06-22 | @launch-at Brest
+1862-05 | @commission
+1875-10-31 | Fire in the wardroom galley, blew up at Toulon after 175 minutes | Brand in der Offiziersküche, nach 175 Minuten in Toulon explodiert
+
+= liner:cairo | armour | usa | 1862 | 1862
+name USS Cairo | USS Cairo
+type River ironclad | Fluss-Panzerschiff
+size 53.3 x 15.6
+built 1861 | Mound City, Illinois, James B. Eads | Mound City, Illinois, James B. Eads
+form bow=straight stern=cruiser free=.85 sheer=.1 hull=#1d1f21 foot=#3a2d24 house=#2b2e31 flag=union name=Cairo casemate=5-88:2.9:2.1:3:2 guns=26-74:4:1.95:.09 funnels=66:9.5:1.35 aside=3.1 rake=0 masts= towers=82:1.7:1.7 bridge=none ports=0 boats=1:1:24:42 lid=#2b2e31
+rig Steam engines, one paddle wheel inside the hull at the stern, 6 knots | Dampfmaschinen, ein Schaufelrad innen am Heck, 6 Knoten
+crew 251 men | 251 Mann
+fate Sunk by a mine on 12 December 1862, raised in 1964, now in Vicksburg | Am 12. Dezember 1862 durch eine Mine versenkt, 1964 gehoben, heute in Vicksburg
+en The Cairo was one of seven ironclads which James Eads built for the Mississippi within a few months. She was the first ship ever sunk by a mine that was fired by electricity. Mud kept her for a hundred years, and today she stands in Vicksburg with the belongings of her crew.
+de Die Cairo war eines von sieben Panzerschiffen, die James Eads in wenigen Monaten für den Mississippi baute. Sie war das erste Schiff, das eine elektrisch gezündete Mine versenkte. Der Schlamm bewahrte sie hundert Jahre, und heute steht sie mit der Habe ihrer Mannschaft in Vicksburg.
+from nps-cai
+1862-01-16 | @commission | nps-qui
+1862-02 | Took part in the occupation of Clarksville and Nashville | An der Besetzung von Clarksville und Nashville beteiligt
+1862-06-06 | Battle of Memphis against a Confederate river fleet | Schlacht von Memphis gegen eine Flussflotte der Konföderierten
+1862-12-12 | Sunk by a mine in the Yazoo within twelve minutes, nobody died | Im Yazoo durch eine Mine in zwölf Minuten versenkt, niemand starb
+1964-12-12 | The last part raised | Der letzte Teil gehoben | usni-cai
+1977 | Brought to Vicksburg National Military Park | In den Militärpark von Vicksburg gebracht
+
+= liner:kearsarge | frigate | usa | 1862 | 1894
+name USS Kearsarge | USS Kearsarge
+type Screw sloop | Schraubensloop
+size 61.4 x 10.3
+built 1861 | Portsmouth Navy Yard, Kittery | Marinewerft Portsmouth, Kittery
+form bow=clipper stern=counter free=4.3 sheer=.9 hull=#1b1d20 foot=#6b3a2a flag=union name=Kearsarge funnels=53:8.6:1.7 rake=.03 masts=20f:34,47y:42,78y:39 guns=34-62:2:6.1:.08 pivots=68:.14:90,40:.14:90,89:.055:0 bridge=none ports=0 boats=2:0:24:40
+rig Three masts, steam engine with one screw, 11 knots | Drei Masten, Dampfmaschine mit einer Schraube, 11 Knoten
+crew 163 men | 163 Mann
+fate Wrecked on Roncador Reef on 2 February 1894 | Am 2. Februar 1894 auf dem Roncador-Riff gestrandet
+en The Kearsarge hunted the Confederate raider Alabama for two years and met her off Cherbourg. Chains hung over her side protected engine and boilers, and her two great pivot guns decided the fight within an hour.
+de Die Kearsarge jagte den konföderierten Kaperkreuzer Alabama zwei Jahre lang und stellte ihn vor Cherbourg. Ketten an der Bordwand schützten Maschine und Kessel, und ihre zwei großen Drehgeschütze entschieden das Gefecht in einer Stunde.
+from ns-kea
+1861-09-11 | @launch
+1862-01-24 | @commission
+1862-02 | Blockaded the raider Sumter at Gibraltar | Blockierte den Kaperkreuzer Sumter in Gibraltar
+1864-06-19 | Sank the Alabama off Cherbourg | Versenkte die Alabama vor Cherbourg
+1873..1886 | In Asia, the North Atlantic, the Mediterranean and Africa | In Asien, im Nordatlantik, im Mittelmeer und in Afrika
+1894-02-02 | Wrecked on Roncador Reef, the crew was saved | Auf dem Roncador-Riff gestrandet, die Mannschaft wurde gerettet
+
+= liner:alabama | frigate | confederate | 1862 | 1864
+name CSS Alabama | CSS Alabama
+type Screw sloop, commerce raider | Schraubensloop, Handelsstörer
+size 67.1 x 9.7
+built 1862 | Birkenhead, Laird | Birkenhead, Laird
+form bow=clipper stern=counter free=4.1 sheer=.95 hull=#1b1d20 foot=#6b3a2a flag=confederate name=Alabama funnels=54:7.4:1.6 rake=.05 masts=18f:34,46y:42,77y:40 guns=26-70:3:5.8:.08 pivots=62:.09:90,36:.1:90 catwalks=50:2.4:1.8 bridge=none ports=0 boats=2:0:22:40
+rig Three masts, steam engine with a screw that could be lifted out of the water | Drei Masten, Dampfmaschine mit einer Schraube, die man aus dem Wasser heben konnte
+crew 146 men | 146 Mann
+fate Sunk by the Kearsarge off Cherbourg on 19 June 1864 | Am 19. Juni 1864 vor Cherbourg von der Kearsarge versenkt
+en Built secretly in England, the Alabama burnt or took more than sixty merchant ships of the northern states in 21 months, from the Azores to the East Indies. Britain later had to pay damages for letting her sail.
+de Heimlich in England gebaut, verbrannte oder kaperte die Alabama in 21 Monaten mehr als sechzig Handelsschiffe der Nordstaaten, von den Azoren bis Ostindien. Großbritannien musste später Schadenersatz zahlen, weil es sie auslaufen ließ.
+from nh-ala
+1862-07-29 | Left Liverpool as Enrica, without guns | Verließ Liverpool als Enrica, ohne Geschütze
+1862-08-24 | Commissioned off the Azores | Vor den Azoren in Dienst gestellt
+1863-01 | Sank the gunboat Hatteras off Texas | Versenkte das Kanonenboot Hatteras vor Texas | eoa-ala
+1864-06-11 | Put into Cherbourg for repairs | Zur Reparatur in Cherbourg eingelaufen
+1864-06-19 | Sunk by the Kearsarge, at least 28 of her men died | Von der Kearsarge versenkt, mindestens 28 Mann starben | eoa-ala
+1984 | The wreck was found about seven miles off Cherbourg | Das Wrack wurde etwa sieben Meilen vor Cherbourg gefunden | eoa-ala
+
+= liner:sultana-1863 | steam | usa | 1863 | 1865
+name Sultana | Sultana
+type Mississippi steamboat | Mississippidampfer
+size 79.2 x 12.8
+built 1863 | Cincinnati | Cincinnati
+form bow=straight stern=cruiser free=1.35 sheer=.6 hull=#eee9dc foot=#5d4634 house=#f3efe4 flag=union year=1863 name=Sultana port=Cincinnati tiers=6-90:1:.98:2,8-84:1:.95:2,18-74:1:.42:2 kinds=o,o,h front=2 bridge=68 funnels=79:14:1.35 aside=3.1 rake=0 masts= wheels=41:4.6 box=#f3efe4 ports=0 boats=1:2:24:36
+rig Two paddle wheels, four boilers | Zwei Schaufelräder, vier Kessel
+crew Allowed to carry 376 passengers, more than 2,100 were on board at the end | Zugelassen für 376 Fahrgäste, zuletzt waren über 2.100 an Bord
+fate Blew up and burnt above Memphis on 27 April 1865 | Am 27. April 1865 oberhalb von Memphis explodiert und ausgebrannt
+en The worst shipwreck in the history of the United States hardly made the news, for Lincoln had just been murdered. The Sultana was bringing some 2,000 freed prisoners of war home when her boilers burst at night. Between 1,200 and 1,800 people died.
+de Das schwerste Schiffsunglück der Vereinigten Staaten ging in den Nachrichten fast unter, denn Lincoln war gerade ermordet worden. Die Sultana brachte rund 2.000 befreite Kriegsgefangene nach Hause, als nachts ihre Kessel platzten. Zwischen 1.200 und 1.800 Menschen starben.
+from usni-sul
+1863-01-03 | @launch
+1865-04-24 | Left Vicksburg in the evening with about 2,000 freed prisoners | Abfahrt aus Vicksburg am Abend mit rund 2.000 befreiten Gefangenen
+1865-04-27 | The boilers burst about two in the morning, the wreck sank near Mound City | Gegen zwei Uhr morgens platzten die Kessel, das Wrack sank bei Mound City
+
+= liner:huascar | armour | peru | 1866 | 1897
+name Huáscar | Huáscar
+type Turret ship | Turmschiff
+size 57.9 x 10.7
+measure bp
+built 1865 | Birkenhead, Laird | Birkenhead, Laird
+form bow=ram stern=counter free=2 sheer=.35 ram=1.8 hull=#5f6568 foot=#5d2a22 turret=#5f6568 flag=peru name=Huáscar fore=88 poop=14 rise=1.7 turrets=67:3.3:2.5:.127:90:2 pivots=9:.06:180 funnels=50:9:2.1 rake=0 masts=33f:27,78y:27 tripod=1 towers=57:1.2:2.7 catwalks=46:3.4:2.2 armour=2-98:1.5 bridge=none ports=0 boats=2:0:24:42 livery=black
+rig One screw, two masts, 12 knots | Eine Schraube, zwei Masten, 12 Knoten
+crew 170 men | 170 Mann
+fate Museum ship in Talcahuano, Chile | Museumsschiff in Talcahuano, Chile
+en Under Miguel Grau the small Peruvian turret ship held up the whole Chilean fleet for months in 1879. At Angamos two larger ironclads trapped her, Grau fell, and Chile took her as a prize. Both nations honour her today.
+de Unter Miguel Grau hielt das kleine peruanische Turmschiff 1879 monatelang die ganze chilenische Flotte auf. Bei Angamos stellten es zwei größere Panzerschiffe, Grau fiel, und Chile nahm es als Beute. Beide Völker ehren es heute.
+from np-hua
+1865-10-07 | @launch-at Birkenhead
+1866-01-20 | Left Liverpool for the Pacific | Abfahrt von Liverpool in den Pazifik | sur-hua
+1877-05 | Seized by officers who rose against President Prado, later given back | Von Offizieren im Aufstand gegen Präsident Prado gekapert, später zurückgegeben | sur-hua
+1879-05-21 | Rammed and sank the Esmeralda off Iquique | Rammte und versenkte vor Iquique die Esmeralda | sur-hua
+1879-10-08 | Taken by the Chilean ironclads Cochrane and Blanco Encalada at Angamos | Bei Angamos von den chilenischen Panzerschiffen Cochrane und Blanco Encalada genommen
+1897 | A boiler burst at Talcahuano, out of service afterwards | In Talcahuano platzte ein Kessel, danach außer Dienst | arm-hua
+
+= liner:konig-wilhelm | armour | germany | 1869 | 1921
+name König Wilhelm | König Wilhelm
+type Armoured frigate | Panzerfregatte
+size 112.2 x 18.3
+built 1868 | Blackwall, Thames Ironworks, design by Reed | Blackwall, Thames Ironworks, Entwurf von Reed
+form bow=ram sprit=1 stern=counter free=6.7 sheer=.4 ram=2.6 hull=#1b1d20 foot=#5d2a22 lid=#1b1d20 band=2.1:4.1:#e9e2d0 gallery=1 flag=navy1871 name=König_Wilhelm livery=yellow funnels=59:9.5:2.8,49:9.5:2.8 rake=0 masts=18y:40,42y:49,79y:46 guns=28-74:9:3.1:.12 armour=2-98:4.8 pivots=90:.105:0,12:.105:150:4 hammocks=16-84 catwalks=35:2.6:2.2 bridge=none ports=0 boats=3:0:21:39
+rig One screw, three masts with full rig, 14.7 knots | Eine Schraube, drei voll getakelte Masten, 14,7 Knoten
+crew 730 men | 730 Mann
+en Laid down for the Sultan and bought by Prussia on the slip, she was the largest ship of the German navy for more than twenty years. In 1878 she rammed the Grosser Kurfürst of her own squadron in the Channel because the helm was put over the wrong way.
+de Für den Sultan begonnen und von Preußen auf der Helling gekauft, war sie über zwanzig Jahre das größte Schiff der deutschen Marine. 1878 rammte sie im Ärmelkanal, weil das Ruder falsch gelegt wurde, die Großer Kurfürst aus dem eigenen Geschwader.
+look Shown with her first full rig, before the rebuilding of 1895 and 1896. | Gezeigt mit der ersten vollen Takelung, vor dem Umbau von 1895 und 1896.
+from np-kow
+1865 | Laid down as Fatikh for the Ottoman Empire | Als Fatikh für das Osmanische Reich auf Kiel gelegt
+1868-04-25 | @thames
+1869-02-20 | @commission
+1878 | Collision with the Grosser Kurfürst, then rebuilt at Wilhelmshaven until 1882 | Zusammenstoß mit der Großer Kurfürst, danach Umbau in Wilhelmshaven bis 1882
+1895..1896 | Rebuilt as a large cruiser by Blohm & Voss | Umbau zum Großen Kreuzer bei Blohm & Voss
+1904-05 | Harbour ship | Hafenschiff
+1907 | School ship of the Naval Academy | Schulschiff der Marineschule
+
+= liner:captain-1870 | armour | britain | 1870 | 1870
+name HMS Captain | HMS Captain
+type Masted turret ship | Getakeltes Turmschiff
+size 97.5 x 16.2
+measure bp
+built 1869 | Birkenhead, Laird, design by Cowper Coles | Birkenhead, Laird, Entwurf von Cowper Coles
+form bow=ram sprit=1 stern=counter free=2.3 sheer=.3 ram=1.6 hull=#1b1d20 foot=#5d2a22 turret=#e9e2d0 flag=white name= fore=85 poop=16 rise=3 tiers=42-58:1:.5:1 turrets=70:3.8:2.6:.15:90:2:0:2.4,33:3.8:2.6:.15:-90:2:0:2.4 pivots=91:.09:0,8:.09:180 flying=14-87:5.6:4.2 funnels=54:11:3.2 livery=yellow rake=0 masts=20y:44,45y:54,78y:50 tripod=1 armour=2-98:2 bridge=none ports=0 boats=2:0:24:40
+rig Two screws, three tripod masts with the largest sails of the fleet | Zwei Schrauben, drei Dreibeinmasten mit den größten Segeln der Flotte
+crew 500 men | 500 Mann
+fate Capsized off Cape Finisterre on 7 September 1870 | Am 7. September 1870 vor Kap Finisterre gekentert
+en Captain Cowper Coles got his turret ship against the advice of the navy’s own designer. She came out too heavy, so that her deck lay only two metres above the sea, and still carried a full rig. A gale at night turned her over. Coles and 471 others drowned.
+de Kapitän Cowper Coles setzte sein Turmschiff gegen den Rat des Konstrukteurs der Marine durch. Es wurde zu schwer, sodass das Deck nur zwei Meter über dem Wasser lag, und trug trotzdem volle Takelung. Ein nächtlicher Sturm warf es um. Coles und 471 andere ertranken.
+from np-cap
+1867-01-30 | @laid-at Birkenhead
+1869-03-27 | @launch
+1870-04 | @commission | rmg-cpt
+1870-09-07 | Capsized in a gale soon after midnight, 472 men died | Kurz nach Mitternacht im Sturm gekentert, 472 Mann starben | rmg-cap
+
+= liner:devastation | armour | britain | 1873 | 1907
+name HMS Devastation | HMS Devastation
+type Mastless turret ship | Mastloses Turmschiff
+size 93.6 x 19
+built 1871 | Portsmouth, design by Edward Reed | Portsmouth, Entwurf von Edward Reed
+form bow=ram stern=counter free=1.5 sheer=.5 ram=2 hull=#1b1d20 foot=#5d2a22 turret=#e9e2d0 flag=white name= fore=84 rise=1.6 tiers=20-80:1:.74:3,38-62:1:.4:2 kinds=a,h turrets=72:4.5:2.7:.15:0:2,28:4.5:2.7:.15:180:2 flying=37-63:7.4:6 funnels=58:9.4:3,43:9.4:3 livery=yellow rake=0 masts=50p:32 derricks=0 armour=2-98:1.3 bridge=none ports=0 towers=54:1.4:2.6 boats=2:2:39:49
+rig Two screws, no sails, one mast for signals, 13.8 knots | Zwei Schrauben, keine Segel, ein Signalmast, 13,8 Knoten
+crew 358 men | 358 Mann
+fate Sold for breaking up in May 1908 | Im Mai 1908 zum Abbruch verkauft
+en The Devastation was the first seagoing capital ship without sails. Two turrets with two guns each, a low hull and all masts gone: her shape led straight to the battleships of the next eighty years.
+de Die Devastation war das erste große Kriegsschiff für die hohe See ohne Segel. Zwei Türme mit je zwei Geschützen, ein niedriger Rumpf und keine Takelung mehr: Ihre Form führte geradewegs zu den Schlachtschiffen der nächsten achtzig Jahre.
+from np-dev
+1869-11-12 | @laid-at Portsmouth
+1871-07-12 | @launch
+1873-04-19 | @commission
+1892 | New engines and 25.4 cm breech-loaders | Neue Maschinen und Hinterlader von 25,4 cm
+1907 | @struck
+1908-05 | @sold
+
+= liner:duilio-1880 | armour | italy | 1880 | 1909
+name Duilio | Duilio
+type Turret battleship | Turm-Panzerschiff
+size 109.2 x 19.7
+built 1876 | Castellammare di Stabia, design by Benedetto Brin | Castellammare di Stabia, Entwurf von Benedetto Brin
+form bow=ram stern=counter free=3.2 sheer=.3 ram=2.4 hull=#6f777b foot=#4d2f28 turret=#6f777b flag=italy1861 name=Duilio fore=76 poop=26 rise=2.4 tiers=32-71:1:.98:1,34-43:1:.4:1,58-68:1:.4:1 kinds=a,h,h turrets=56:4.6:2.6:.225:90:2:4.3:6,46:4.6:2.6:.225:-90:2:-4.3:6 flying=36-66:6.4:4.5 funnels=65:11:3,37:11:3 livery=yellow rake=0 masts=51p:36 derricks=0 armour=30-72:5.4,2-30:1.4,72-98:1.4 bridge=none ports=1 boats=2:0:10:24
+rig Two screws, one military mast, 15 knots | Zwei Schrauben, ein Gefechtsmast, 15 Knoten
+fate Taken out of service in 1909, then a floating coal and oil store | 1909 außer Dienst gestellt, danach schwimmendes Kohle- und Öllager
+en Young Italy could not build many ships and so built the strongest. Each of the Duilio’s four guns weighed 100 tons and fired a shell of about 45 centimetres. A small torpedo boat waited in a dock inside her stern.
+de Das junge Italien konnte nicht viele Schiffe bauen und baute deshalb die stärksten. Jedes der vier Geschütze der Duilio wog 100 Tonnen und feuerte Granaten von 45 Zentimetern. In einem Dock im Heck wartete ein kleines Torpedoboot.
+from np-dui
+1873-01-06 | @laid
+1876-05-08 | @launch-at Castellammare di Stabia
+1880-01-06 | @commission
+1909-06 | @struck
+
+= liner:inflexible-1881 | armour | britain | 1881 | 1903
+name HMS Inflexible | HMS Inflexible
+type Turret battleship | Turm-Panzerschiff
+size 104.9 x 22.9
+built 1876 | Portsmouth | Portsmouth
+form bow=ram sprit=1 stern=counter free=3.1 sheer=.3 ram=2.2 hull=#1b1d20 foot=#5d2a22 turret=#e9e2d0 flag=white name= tiers=2-41:1:.4:2,59-97:1:.4:2,41-59:1:.3:1 kinds=h,h,h turrets=57:5.1:2.7:.203:0:2:5.6,43:5.1:2.7:.203:180:2:-5.6 flying=22-78:6:5 funnels=60:11:3,40:11:3 aside=0 livery=yellow rake=0 masts=26y:45,73y:46 armour=33-67:2.7 towers=53:1.3:5.2 bridge=none ports=0 boats=3:1:10:32
+rig Two screws, two masts with sails until 1885 | Zwei Schrauben, bis 1885 zwei Masten mit Segeln
+crew 440 men | 440 Mann
+fate Sold for breaking up in 1903 | 1903 zum Abbruch verkauft
+en Britain’s answer to the Duilio carried armour of 61 centimetres, the thickest ever put on a ship, and two turrets side by side that could fire past the narrow houses. She was the first warship with electric light. Her captain was John Fisher.
+de Großbritanniens Antwort auf die Duilio trug 61 Zentimeter Panzer, mehr als je ein anderes Schiff, und zwei versetzte Türme, die an den schmalen Aufbauten vorbei feuern konnten. Sie war das erste Kriegsschiff mit elektrischem Licht. Ihr Kommandant war John Fisher.
+from np-inf
+1874-02-24 | @laid-at Portsmouth
+1876-04-27 | @launch
+1881-10-18 | @commission
+1882-07-11 | Bombardment of Alexandria, fired 88 shells of 16 inches | Beschießung von Alexandria, 88 Granaten von 40,6 cm verschossen | rmg-inf
+1885 | The sails were taken off | Die Takelung wurde entfernt
+1903-09 | @sold
+
+= liner:dingyuan | armour | china | 1885 | 1895
+name Dingyuan | Dingyuan
+type Turret battleship | Turm-Panzerschiff
+size 93.9 x 18
+built 1881 | Stettin, Vulcan | Stettin, Vulcan
+form bow=ram stern=counter free=3.6 sheer=.3 ram=2 hull=#4a4d50 foot=#5d2a22 turret=#e9e2d0 flag=china name=定遠 fore=80 poop=20 rise=2.4 tiers=34-72:1:.72:2,40-52:1:.4:1 kinds=a,h turrets=66:4.2:2.3:.152:0:2:4:6.3,60:4.2:2.3:.152:0:2:-4:6.3,90:1.9:2:.075:0:1,10:1.9:2:.075:180:1 flying=46-72:7.6:4.6 funnels=52:10.5:2.8,44:10.5:2.8 livery=yellow rake=0 masts=33p:33,73p:33 derricks=0 armour=30-72:3,2-30:1,72-98:1 bridge=none ports=1 boats=2:0:21:33 towers=69:1.2:3.4
+rig Two screws, two military masts, 14 to 15 knots | Zwei Schrauben, zwei Gefechtsmasten, 14 bis 15 Knoten
+crew 350 men | 350 Mann
+fate Torpedoed at Weihaiwei in February 1895 and given up | Im Februar 1895 in Weihaiwei torpediert und aufgegeben
+en The flagship of China’s Beiyang fleet came from Stettin and was stronger than any ship of Japan. On the Yalu she took some 200 hits and still fought on. Torpedo boats caught her at anchor in Weihaiwei, and with her China’s new navy was lost.
+de Das Flaggschiff der chinesischen Beiyang-Flotte kam aus Stettin und war stärker als jedes japanische Schiff. Am Yalu erhielt es etwa 200 Treffer und kämpfte weiter. Torpedoboote trafen es vor Anker in Weihaiwei, und mit ihm ging Chinas neue Marine verloren.
+from how-tin
+1881-12-28 | @launch-at Stettin
+1885-07-03 | Left for China, held back until then by the war with France | Abfahrt nach China, bis dahin wegen des Krieges mit Frankreich zurückgehalten
+1894-09-17 | Battle of the Yalu, about 200 hits, 14 dead | Schlacht am Yalu, etwa 200 Treffer, 14 Tote
+1895-02-05 | Hit by a torpedo boat at Weihaiwei and beached | In Weihaiwei von einem Torpedoboot getroffen und auf Strand gesetzt
+
+= liner:general-slocum | steam | usa | 1891 | 1904
+name General Slocum | General Slocum
+type Excursion paddle steamer | Ausflugs-Raddampfer
+size 80.5 x 11.3
+built 1891 | New York | New York
+form bow=straight stern=cruiser free=1.9 sheer=.7 hull=#f0ece0 foot=#5d2a22 house=#f3efe4 flag=usa name=General_Slocum port=New_York tiers=3-95:1:.99:3,5-90:1:.96:3,58-76:1:.3:1 kinds=o,o,h front=3 bridge=80 funnels=54:11:1.7 aside=2.1 livery=buffblack rake=0 masts=14p:17,85p:22 derricks=0 wheels=47:4.7 box=#f3efe4 ports=0 boats=3:2:12:38
+rig Two paddle wheels of 9.4 metres | Zwei Schaufelräder von 9,4 Metern
+crew Certified for 2,500 passengers | Zugelassen für 2.500 Fahrgäste
+fate Burnt in the East River on 15 June 1904, rebuilt as a barge, sank in 1911 | Am 15. Juni 1904 im East River ausgebrannt, zum Lastkahn umgebaut, 1911 gesunken
+en A German Lutheran parish of New York had hired the steamer for its summer outing, mostly women and children. Fire broke out, the hoses burst and the life belts were rotten. 1,021 people died, and Little Germany in Manhattan never recovered.
+de Eine deutsche lutherische Gemeinde in New York hatte den Dampfer für ihren Sommerausflug gemietet, vor allem Frauen und Kinder. Feuer brach aus, die Schläuche platzten, die Schwimmwesten waren morsch. 1.021 Menschen starben, und Kleindeutschland in Manhattan erholte sich nie.
+from ah-slo
+1891-04-18 | @launch
+1904-06-15 | Burnt with 1,358 people on board, beached at North Brother Island, 1,021 died | Mit 1.358 Menschen an Bord ausgebrannt, bei North Brother Island auf Strand gesetzt, 1.021 starben
+1911-12 | Sank off Atlantic City as the barge Maryland | Als Lastkahn Maryland vor Atlantic City gesunken
+
+= liner:turbinia | steam | britain | 1894 | 1907
+name Turbinia | Turbinia
+type Experimental steam turbine vessel | Versuchsschiff mit Dampfturbinen
+size 31.6 x 2.74
+built 1894 | Wallsend, Brown & Hood, design by Charles Parsons | Wallsend, Brown & Hood, Entwurf von Charles Parsons
+form bow=straight stern=cruiser free=1.05 sheer=.35 hull=#e9e6dc foot=#7a2f22 flag=britain name=Turbinia funnels=47:3.4:1 livery=buff rake=0 masts=80p:5.5 derricks=0 tiers= towers=64:.6:1.3 bridge=none ports=0
+rig Three steam turbines, three shafts with nine screws, more than 34 knots at best | Drei Dampfturbinen, drei Wellen mit neun Schrauben, bestenfalls über 34 Knoten
+fate In the Discovery Museum, Newcastle | Im Discovery Museum, Newcastle
+en Charles Parsons showed his turbine uninvited: at the naval review of 1897 the little Turbinia raced through the lines of the greatest fleet in the world, and no patrol boat could catch her. Ten years later turbines drove the largest liners and battleships.
+de Charles Parsons führte seine Turbine ungebeten vor: Bei der Flottenschau von 1897 raste die kleine Turbinia durch die Reihen der größten Flotte der Welt, und kein Wachboot holte sie ein. Zehn Jahre später trieben Turbinen die größten Dampfer und Schlachtschiffe an.
+from nhs-tur
+1894-08-02 | @launch
+1896-12 | Reached 29.6 knots with three turbines and new screws | Mit drei Turbinen und neuen Schrauben 29,6 Knoten erreicht
+1897-04 | 32.76 knots, the fastest vessel in the world | 32,76 Knoten, das schnellste Schiff der Welt
+1897-06 | Shown at the naval review for the Queen’s Diamond Jubilee | Bei der Flottenschau zum Diamantenen Thronjubiläum gezeigt
+1907-01-11 | Badly damaged by a ship launched from the other bank of the Tyne | Von einem Schiff beschädigt, das am anderen Ufer des Tyne vom Stapel lief
+1959 | Both halves of the hull put together again in Newcastle | Beide Hälften des Rumpfs in Newcastle wieder vereint
+
+= liner:selandia-1912 | steam | denmark | 1912 | 1942
+name Selandia | Selandia
+type Diesel motor ship | Motorschiff
+size 112.8 x 16.2
+built 1911 | Copenhagen, Burmeister & Wain | Kopenhagen, Burmeister & Wain
+form bow=straight stern=counter free=4.6 sheer=1.1 hull=#1b1d20 foot=#8c2f25 flag=denmark name=Selandia port=København fore=88 poop=8 rise=2.3 tiers=36-60:1:.98:2,39-58:1:.82:3,44-56:1:.6:3 kinds=p,o,h bridge=56 funnels= masts=22p:32,42p:33,77p:33 house=#f3efe4 boats=2:3 cowls=2 ports=2
+rig Two diesel engines of 1,250 horsepower each, two screws, no funnel | Zwei Dieselmotoren mit je 1.250 PS, zwei Schrauben, kein Schornstein
+crew 20 passengers in the first class | 20 Fahrgäste in der ersten Klasse
+fate Sank in January 1942 as the Finnish Tornator | Im Januar 1942 als finnische Tornator gesunken
+en The Selandia was the first large motor ship on the ocean. She had no funnel, for the exhaust of her diesel engines left through a mast. People in the harbours thought her unfinished, but within a generation motors replaced steam.
+de Die Selandia war das erste große Motorschiff auf dem Ozean. Sie hatte keinen Schornstein, denn die Abgase ihrer Dieselmotoren zogen durch einen Mast ab. In den Häfen hielt man sie für unfertig, doch binnen einer Generation löste der Motor den Dampf ab.
+from ms-sel
+1911-11 | @launch-at Copenhagen
+1912-02 | First voyage, from Copenhagen to Bangkok | Erste Fahrt, von Kopenhagen nach Bangkok
+1936 | Sold to Panama and renamed Norseman | Nach Panama verkauft und in Norseman umbenannt
+1940 | Sold to Finland and renamed Tornator | Nach Finnland verkauft und in Tornator umbenannt
+1942-01 | Sank | Gesunken
+
+= liner:exodus-1947 | steam | usa | 1928 | 1952
+name Exodus 1947 (President Warfield) | Exodus 1947 (President Warfield)
+type Coastal passenger steamer, refugee ship | Küsten-Fahrgastdampfer, Flüchtlingsschiff
+size 100.6 x 17.2
+built 1928 | Wilmington, Delaware, Pusey and Jones | Wilmington, Delaware, Pusey and Jones
+form bow=straight stern=cruiser free=2.6 sheer=1 hull=#d8d3c4 foot=#5d2a22 house=#e6e0d0 flag=zionist year=1928 name=Exodus_1947 tiers=4-93:1:.99:3,7-88:1:.92:4,12-82:1:.7:3 kinds=p,m,h bridge=80 funnels=52:9:3.4 livery=dark rake=.03 masts=88p:27,10p:21 derricks=0 boats=4:3:24:72 davits=radial cowls=3 ports=1
+rig Steam engine with one screw, 17 knots | Dampfmaschine mit einer Schraube, 17 Knoten
+crew About 4,500 refugees in July 1947 | Rund 4.500 Flüchtlinge im Juli 1947
+fate Burnt at Haifa in 1952 | 1952 in Haifa ausgebrannt
+en The worn-out night steamer from Chesapeake Bay carried some 4,500 survivors of the Holocaust from France towards Palestine. The British navy boarded her, and three people died. The refugees were sent back as far as Hamburg, which turned opinion in the world.
+de Der ausgediente Nachtdampfer von der Chesapeake Bay brachte rund 4.500 Überlebende des Holocaust von Frankreich in Richtung Palästina. Die britische Marine enterte ihn, drei Menschen starben. Man schickte die Flüchtlinge bis nach Hamburg zurück, und die Stimmung in der Welt schlug um.
+look Shown in July 1947 with the later flag of Israel, then the flag of the Zionist movement. | Gezeigt im Juli 1947 mit der späteren Flagge Israels, damals Flagge der zionistischen Bewegung.
+from nh-exo
+1928 | Night steamer between Baltimore and Norfolk | Nachtdampfer zwischen Baltimore und Norfolk
+1942-09-25 | Attacked by a U-boat on the way to Britain, dodged a torpedo | Auf dem Weg nach Großbritannien von einem U-Boot angegriffen, wich einem Torpedo aus
+1944-07 | Station ship at Omaha Beach in Normandy | Stationsschiff am Omaha Beach in der Normandie
+1946-11-09 | Sold to a company that acted for the Haganah | An eine Firma verkauft, die für die Hagana handelte
+1947-07-12 | Took refugees on board at Sète | Nahm in Sète Flüchtlinge an Bord
+1947-07-18 | Boarded by the British navy, three people died | Von der britischen Marine geentert, drei Menschen starben | hm-exo
+1952-08-26 | Burnt down to the waterline at Haifa | In Haifa bis zur Wasserlinie abgebrannt

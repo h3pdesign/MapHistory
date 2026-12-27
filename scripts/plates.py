@@ -5,7 +5,8 @@ python3 scripts/plates.py [FOLDER]          with FOLDER also the pictures, needs
 
 Reads data/invention-plates.txt, which describes its own format, and checks that every event exists. plates.json maps
 "year title of the event" to a list of drawings in the form that src/technicalDrawing.js takes. With FOLDER, scans that are
-not yet there are fetched from Google Patents and Wikimedia Commons, cut and written as WebP. Without it the pictures stay.
+not yet there are fetched from the US patent office and Wikimedia Commons, cut and written as WebP. Without it the pictures stay.
+It also cuts the pages of data/invention-patents.txt for the cards of the inventions, public/inventions/us<number>.webp.
 Run it after scripts/history.py.
 """
 import hashlib,json,re,shutil,sqlite3,subprocess,sys,urllib.parse
@@ -15,7 +16,7 @@ root = Path(__file__).resolve().parents[1]
 out = root/'public/inventions/plates'
 cache = Path(sys.argv[1]) if len(sys.argv)>1 else None
 known = {f'{year} {title}' for year,title in sqlite3.connect(root/'public/history/events.sqlite').execute('SELECT year,title_en FROM events')}
-WIDEST = 1100
+WIDEST = 1400
 
 def get(url,path):
     subprocess.run(['curl','-sLf','-m','60','--retry','3','--retry-delay','3','-A','data-build/1.0','-o',str(path),url],check=True)
@@ -24,16 +25,17 @@ def scan(name):
     patent = re.fullmatch(r'US(\d+) (\d+)',name)
     if patent:
         number,page = patent.groups()
-        path = cache/f'US{number}-{page}.png'
+        path,whole = cache/f'US{number}-{page}.png',cache/f'{number}.pdf'
+        if not whole.exists():get(f'https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/{int(number):07d}',whole)
         if not path.exists():
-            get(f'https://patents.google.com/patent/US{number}A/en',cache/'page.html')
-            get(re.search(r'https://patentimages[^"]*\.pdf',(cache/'page.html').read_text(errors='ignore'))[0],cache/'scan.pdf')
-            subprocess.run(['pdftoppm','-r','300','-gray','-f',page,'-l',page,'-singlefile','-png',cache/'scan.pdf',path.with_suffix('')],check=True)
+            subprocess.run(['pdftoppm','-scale-to-x','2320','-scale-to-y','-1','-gray','-f',page,'-l',page,'-singlefile','-png',whole,path.with_suffix('')],check=True)
         return path
-    path = cache/hashlib.md5(name.encode()).hexdigest()
-    if not path.exists():get('https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/'+urllib.parse.quote(name)+'&width=960',path)
+    from portraits import commons,fetch,scan as opened
+    info = commons(cache,[name],1280)[name]
+    path = cache/(hashlib.md5(name.encode()).hexdigest()+'.png')
+    if not path.exists():opened(fetch(cache,info,True),info).save(path)
     return path
-def write(name,cut,path):
+def write(name,cut,path,widest=WIDEST):
     from PIL import Image,ImageChops,ImageDraw
     image = Image.open(scan(name))
     # Scans of patents are black on white. Colour stays only where a sheet is coloured or its paper has a tone.
@@ -49,7 +51,7 @@ def write(name,cut,path):
         left,top,right,bottom = dark.getbbox()
         image = image.crop((max(0,left*8-24),max(0,top*8-24),min(image.width,right*8+24),min(image.height,bottom*8+24)))
     image = image.rotate(-int(turn),expand=True)
-    image.thumbnail((WIDEST,WIDEST))
+    image.thumbnail((widest,widest))
     image.save(path,quality=72,method=6)
 
 plates,pictures = {},set()
@@ -73,6 +75,11 @@ for block in re.split(r'^= ',(root/'data/invention-plates.txt').read_text(),flag
     elif cache:write(name,fields.get('cut'),out/picture)
     assert (out/picture).exists(),picture
     pictures.add(picture)
+if cache:
+    for line in (root/'data/invention-patents.txt').read_text().splitlines():
+        if line and line[0]!='#':
+            number,_,page,cut = line.split('|')[2:]
+            write(f'US{number} {page}',cut,out.parent/f'us{number}.webp',1000)
 for path in out.iterdir():
     if path.suffix!='.json' and path.name not in pictures:path.unlink()
 (out/'plates.json').write_text(json.dumps(plates,ensure_ascii=False,separators=(',',':')))

@@ -1,13 +1,12 @@
 @import '@fontsource-variable/inter/index.css';
+@import './looks.css';
 
-/* Shared by all views. The colours follow the light or dark setting of the device: light-dark(light,dark).
+/* Shared by all views. The colours follow the light or dark setting of the device: light-dark(light,dark). They stand in looks.css, with the other looks.
    --accent is for text, lines and signs, --fill for areas with white text on them. Panels and cards lie on --surface.
    color-mix(in srgb,var(--tone),#fff var(--lift)) makes a colour of a topic readable as text on dark. */
-:root{
+:root{--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23819089' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   color-scheme:light dark;
-  --text:light-dark(#18231f,#e6edea);--muted:light-dark(#5a6864,#a3b1ac);--accent:light-dark(#116654,#7fcdb7);--fill:light-dark(#116654,#1b7561);--accent-deep:light-dark(#0b4d40,#238a73);--tint:light-dark(#e9f2ee,#24403a);
-  --surface:light-dark(#fff,#1c2624);--sunken:#2a3633;--lift:0%;--depth:80%;
-  --line:light-dark(#e3e7e5,#32403c);--edge:light-dark(#ccd5d0,#465650);--night:#133e44;--serif:Georgia,'Times New Roman',serif;
+  --lift:0%;--depth:80%;--serif:Georgia,'Times New Roman',serif;
   --raised:0 1px 2px #14282012,0 4px 14px #1428200f;--floating:0 2px 6px #0a20281f,0 14px 40px #0a20282e;
   font:14px 'Inter Variable',sans-serif;color:var(--text);
   --pad:20px;--column:292px;--panel:calc(var(--column) + var(--pad));--head:64px
@@ -16,6 +15,11 @@
 @media(prefers-color-scheme:dark){:root{--lift:45%;--depth:50%}}
 /* Safari would enlarge texts on a phone held sideways. */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.toStart :is(main,dialog.view:not(#start)){visibility:hidden}
+/* index.html holds the regional maps. Until the first view is there, only the name stands above an empty page, and a line runs below it when that takes long. */
+:is(.toStart,:root:not(.ready)) :is(main,body>header>:not(.brand)){visibility:hidden}
+:root:not(.ready) body>header::after{content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 0;animation:firstLoad 8s .8s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes firstLoad{to{transform:scaleX(.95)}}
 body{margin:0;overflow:hidden;background:var(--surface)}
 button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:550;border-radius:8px;padding:0;transition:background .15s,color .15s}
@@ -23,6 +27,21 @@ button:hover{background:var(--tint);color:var(--accent)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 svg{width:18px;height:18px;stroke-width:1.8;flex:none}
+/* The mark that says how sure something is, see certainty.js. The pair of ids only makes these rules stronger than those of the page around it. */
+:is(#sure #sure,.sureMark){display:inline-flex;gap:5px;width:auto;min-width:0;min-height:0;height:26px;padding:0 9px 0 7px;border:1px solid var(--edge);border-radius:13px;background:var(--surface);color:var(--text);font:550 12px 'Inter Variable',sans-serif;letter-spacing:0;white-space:nowrap}
+:is(#sure #sure,h2+.sureMark){margin-top:7px}
+:is(#sure #sure,.sureSign){width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;color:var(--accent)}
+:is(#sure #sure,.surePanel){position:fixed;inset:auto;margin:0;width:min(330px,calc(100vw - 16px));max-height:min(420px,70dvh);overflow:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:var(--floating);font:13px/1.45 'Inter Variable',sans-serif;letter-spacing:0;text-align:left;white-space:normal}
+:is(#sure #sure,.surePanel) small{display:block;color:var(--muted);font-size:12px}
+:is(#sure #sure,.surePanel) strong{display:flex;align-items:center;gap:7px;margin-top:2px;font-size:16px;font-weight:650}
+:is(#sure #sure,.surePanel) p{margin:6px 0 0;font:inherit;color:inherit;max-width:none}
+:is(#sure #sure,.surePart){margin-top:7px;padding-top:7px;border-top:1px solid var(--line)}
+:is(#sure #sure,.surePart) summary{cursor:pointer;font-weight:600}
+:is(#sure #sure,.surePart) b{display:inline-flex;align-items:center;gap:5px;float:right;margin-left:8px;color:var(--muted);font-size:12px;font-weight:500}
+:is(#sure #sure,.surePart) p{margin-top:4px}
+:is(#sure #sure,.surePanel) .sureKey{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;padding-top:9px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+:is(#sure #sure,.sureKey) span{display:inline-flex;align-items:center;gap:5px}
+:is(#sure #sure,.sureKey) [aria-current]{color:var(--text);font-weight:650}
 .icon{width:32px;height:32px;color:var(--muted);flex:none}
 .spacer{flex:1}
 header{height:var(--head);display:flex;align-items:center;gap:12px;padding:0 var(--pad);border-bottom:1px solid var(--line);position:relative;z-index:2;background:var(--surface)}
@@ -32,7 +51,7 @@ header{height:var(--head);display:flex;align-items:center;gap:12px;padding:0 var
 #help svg{width:21px;height:21px}
 #region,.primary,.outline{padding:0 15px;height:38px;font-size:13px;letter-spacing:-.1px}
 #region{padding:0 10px;font-size:14px;min-width:0}
-#region span,#title,#demName,.model span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#region span,.place strong,#title,#demName,.model span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .collections{display:flex;gap:2px;margin-left:4px}
 .collections button{height:38px;padding:0 12px;font-size:13px;white-space:nowrap;color:var(--muted)}
 .collections button:hover{color:var(--accent)}
@@ -40,7 +59,7 @@ header{height:var(--head);display:flex;align-items:center;gap:12px;padding:0 var
 header>.outline,header>#export{flex:none}
 @media(max-width:1180px){.collections span,#import span{display:none}.collections button,#import{padding:0 10px}}
 #region svg:first-child{color:var(--accent)}
-#export svg:last-child,#region svg:last-child,.map-name svg{width:15px;height:15px}
+#export svg:last-child,#region svg:last-child{width:15px;height:15px}
 .primary{background:var(--fill);color:white}
 .primary:hover{background:var(--accent-deep);color:white}
 .outline{border:1px solid var(--edge);background:var(--surface)}
@@ -49,11 +68,11 @@ header>.outline,header>#export{flex:none}
 #beta:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:1490px){#beta span{display:none}#beta{padding:0 10px}}
 @media(max-width:760px){#beta{display:none}}
-main{height:calc(100dvh - var(--head));position:relative;background:radial-gradient(ellipse at 60% 45%,light-dark(#fafbfa,#26312e),light-dark(#eaeeec,#161e1c) 80%)}
+main{height:calc(100dvh - var(--head));position:relative;background:radial-gradient(ellipse at 60% 45%,var(--mapGlow),var(--mapGround) 80%)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--raised)}
 aside,#openPanel,#sources{position:absolute;left:var(--pad)}
 aside{width:var(--column);top:var(--pad);max-height:calc(100% - var(--pad) - 48px);overflow:auto;scrollbar-width:thin}
-.panel-title,h2,label,.map-name,.model{display:flex;align-items:center;gap:9px}
+.panel-title,h2,label,.model{display:flex;align-items:center;gap:9px}
 .panel-title{padding:0 19px;height:55px;font-weight:650;font-size:16px;letter-spacing:-.45px}
 .panel-title>svg{width:20px;height:20px}
 .panel-title button,h2 button{margin-right:-7px}
@@ -63,24 +82,46 @@ h2>svg{color:var(--accent)}
 h2 button{margin-left:auto}
 #eye{margin-left:0}
 #demInfo svg{width:16px}
-#mapSelect{display:block;position:relative;border:1px solid var(--line);margin-top:14px;width:100%;overflow:hidden}
-#preview{width:100%;height:clamp(72px,11vh,116px);display:block;object-fit:cover;object-position:50% 50%}
-#year,#count,output{font-size:12px;line-height:21px;border-radius:5px;font-weight:610}
-#year,#mapCount{position:absolute;top:9px;left:9px;background:var(--surface);padding:0 7px;box-shadow:0 1px 4px #2222}
-#mapCount{left:auto;right:9px;border-radius:5px;color:var(--accent);font-size:12px;line-height:21px}
-#mapCount:empty,#year:empty,#preview[hidden]{display:none}
-.map-name{padding:11px 12px;justify-content:space-between;font-size:13px}
+#mapSelect{width:100%;min-height:56px;padding:6px 11px 6px 6px;gap:11px;border:1px solid var(--edge);text-align:left}
+#mapSelect>svg{width:16px;height:16px;flex:none;color:var(--muted)}
+#preview{width:52px;height:44px;flex:none;border-radius:5px;object-fit:cover}
+.place{flex:1;min-width:0;line-height:1.3}
+.place strong{display:block;font-size:14.5px;font-weight:640;letter-spacing:-.2px}
+.place small,#sheetHead small{display:block;font-size:12px;font-weight:450;color:var(--muted)}
+#sheets{display:flex;gap:7px;min-height:79px;margin:12px -19px 0;padding:3px 19px 4px;overflow-x:auto;scrollbar-width:none}
+#sheets button{flex:1 0 58px;max-width:84px;flex-direction:column;justify-content:start;gap:4px;font-size:11px;font-weight:560;line-height:1.2;color:var(--muted);font-variant-numeric:tabular-nums}
+#sheets button:hover{background:none;color:var(--accent)}
+#sheets img{width:100%;height:50px;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px var(--edge)}
+#sheets [aria-pressed=true]{color:var(--accent);font-weight:680}
+#sheets [aria-pressed=true] img{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
+#sheets .beside img{outline:2px dashed var(--accent);outline-offset:1px}
+#sheetHead{display:flex;align-items:center;gap:2px;margin-top:11px}
+#sheetHead div{flex:1;min-width:0;line-height:1.35}
+#title{display:block;font-size:13.5px;font-weight:620}
+#count,output{font-size:12px;line-height:21px;border-radius:5px;font-weight:610}
+#preview[hidden]{display:none}
 label{font-size:13px;margin:15px 0 0;font-weight:470;min-height:21px}
 label svg{width:16px;height:16px;color:var(--muted)}
 output{margin-left:auto;color:var(--accent);background:var(--tint);padding:0 7px;font-variant-numeric:tabular-nums}
-input[type=range]{display:block;appearance:none;margin:11px 0 4px;width:100%;border-radius:8px;background:linear-gradient(to right,var(--fill) var(--pct),light-dark(#e2e8e4,#3b4945) var(--pct));height:5px;cursor:pointer}
+input[type=range]{display:block;appearance:none;margin:11px 0 4px;width:100%;border-radius:8px;background:linear-gradient(to right,var(--fill) var(--pct),var(--track) var(--pct));height:5px;cursor:pointer}
 input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;border:2px solid white;background:var(--fill);box-shadow:0 0 1px 1px #13453640,0 2px 3px #18272021}
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;border:2px solid white;background:var(--fill)}
-input[type=checkbox]{appearance:none;margin:0 0 0 auto;background:light-dark(#cbd2cf,#4c5b56);border-radius:20px;width:33px;height:19px;padding:3px;cursor:pointer}
+input[type=checkbox]{appearance:none;margin:0 0 0 auto;background:var(--off);border-radius:20px;width:33px;height:19px;padding:3px;cursor:pointer}
 input[type=checkbox]:checked{background:var(--fill)}
 input[type=checkbox]:before{display:block;content:'';border-radius:50%;width:13px;height:13px;background:white;box-shadow:0 1px 2px #1125}
 input[type=checkbox]:checked:before{transform:translateX(14px)}
-#demName{margin-top:7px;color:var(--muted);font-size:12px}
+/* A part of the panel that folds away, with its state in the heading. */
+.part{padding:0 19px;border-top:1px solid var(--line)}
+.part summary{display:flex;align-items:center;gap:9px;height:46px;font-size:14px;font-weight:640;letter-spacing:-.23px;cursor:pointer;list-style:none}
+.part summary::-webkit-details-marker{display:none}
+.part summary svg{width:18px;height:18px;color:var(--accent)}
+.part summary svg:last-child{width:15px;height:15px;color:var(--muted);transition:transform .2s}
+.part[open] summary svg:last-child{transform:rotate(180deg)}
+.part[open]{padding-bottom:18px}
+.part #count{margin-left:auto}
+.demRow{display:flex;align-items:center;gap:6px}
+.demRow span{flex:1;min-width:0}
+#demName{color:var(--muted);font-size:12px}
 #gain+label{margin-top:22px}
 #count{background:var(--tint);color:var(--muted);padding:0 7px;line-height:19px}
 #addModel{border:1px dashed var(--edge);width:100%;height:37px;margin-top:14px;font-size:13px;color:var(--accent)}
@@ -132,11 +173,11 @@ a{color:var(--accent)}
 form{display:flex;flex-direction:column;gap:14px}
 form label{margin:0;justify-content:space-between}
 input[type=text],input[type=number],select{padding:8px 10px;border:1px solid var(--edge);border-radius:8px;width:55%;background:var(--surface)}
-select{appearance:none;padding-right:28px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23819089' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;cursor:pointer;text-overflow:ellipsis}
+select{appearance:none;padding-right:28px;background:var(--surface) var(--chevron) no-repeat right 9px center;cursor:pointer;text-overflow:ellipsis}
 select:hover{border-color:#9fb0a8}
 @media(max-height:770px){
   :root{--pad:16px;--head:60px}
-  section{padding-block:14px}.panel-title{height:47px}label,#mapSelect,#addModel{margin-top:11px}#preview{height:68px}
+  section{padding-block:14px}.panel-title{height:47px}label,#addModel{margin-top:11px}
   #gain+label{margin-top:17px}
 }
 @media(max-width:1050px){
@@ -163,7 +204,7 @@ select:hover{border-color:#9fb0a8}
 body.native{--head:0px}
 .native header{display:none}
 .native #expand{display:none}
-.native .card{background:light-dark(#ffffffea,#1c2624ea);backdrop-filter:blur(18px);border-radius:16px}
+.native .card{background:color-mix(in srgb,var(--surface) 91.8%,transparent);backdrop-filter:blur(18px);border-radius:16px}
 #view #dots{position:absolute;inset:0;pointer-events:none}
 .extra{padding-block:15px}
 .extra label,.siteRow{margin:0;min-height:23px;font-size:13px;font-weight:560}
@@ -175,7 +216,7 @@ body.native{--head:0px}
 #browse svg:last-child{width:13px}
 #siteCount,#legendCount{background:var(--tint);color:var(--accent);padding:3px 6px;font-size:11px;border-radius:6px}
 #credits{position:absolute;bottom:47px;left:calc(var(--panel) + 15px);right:72px;display:flex;align-items:start;gap:3px;flex-direction:column;pointer-events:none;font-size:10px;color:light-dark(#314640,var(--text));line-height:1.35}
-#credits span{background:light-dark(#fffffff2,#1c2624f2);padding:3px 6px;border-radius:5px}
+#credits span{background:color-mix(in srgb,var(--surface) 94.9%,transparent);padding:3px 6px;border-radius:5px}
 #credits a{pointer-events:auto}
 .filters,.siteActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .filters input,.filters select{min-width:0;width:100%;height:39px;font-size:13px}
@@ -191,8 +232,7 @@ body.native{--head:0px}
 @media(max-height:870px){
   aside section{padding-block:13px}
   .panel-title{height:46px}
-  #preview{height:69px}
-  #mapSelect,label,#addModel{margin-top:10px}
+  label,#addModel{margin-top:10px}
   #gain+label{margin-top:17px}
 }
 @media(max-width:760px){#credits{bottom:68px;left:10px;font-size:9px}.siteActions button{font-size:12px;padding:0 6px}}
@@ -232,6 +272,8 @@ button.languageChoice,#atlas button.languageChoice,#battle button.languageChoice
 @media(max-width:460px){header .brand{display:none}.tools button{padding-inline:7px}.tools button span{font-size:11px}}
 @media(max-width:510px){header{padding-inline:6px;gap:3px}header .outline,header #region,.collections button{padding:0 7px}.collections{gap:0;margin:0}#help{margin:0}}
 #message{position:fixed;inset:auto auto 55px 50%;margin:0;border:0;overflow:visible}
+.newer.newer.newer{position:fixed;z-index:9;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:auto;height:42px;padding:0 17px;border:0;border-radius:21px;background:#233a33;color:#fff;font-size:13.5px;font-weight:570;white-space:nowrap;box-shadow:0 4px 18px #0007}
+.newer svg{width:16px;height:16px}
 /* On a phone held sideways the map tools stand side by side below the compass. */
 @media(max-height:480px) and (orientation:landscape){#navigation{display:flex;align-items:end;bottom:58px}#navigation .card:not(button){display:flex}#navigation button+button{border-top:0;border-left:1px solid var(--line);border-radius:0 10px 10px 0}}
 /* The app for iPhone, iPad and Vision Pro shows its sign until the first view is open, not the empty map behind it. */

@@ -92,7 +92,7 @@ TeugnHausen 12.01 48.88 Teugn and Hausen~Teugn und Hausen
 AbensbergTown 11.85 48.81 Abensberg
 LandshutTown 12.15 48.54 Landshut
 Eggmuhl 12.18 48.84 Eggmühl
-RegensburgTown 12.1 49.01 Regensburg
+RegensburgTown 12.098 49.0175 Regensburg
 EbelsbergTown 14.33 48.25 Ebelsberg · Linz
 PiaveRiver 12.32 45.83 Piave
 AspernField 16.5 48.21 Aspern and Essling~Aspern und Eßling

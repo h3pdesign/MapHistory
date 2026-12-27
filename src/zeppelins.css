@@ -17,7 +17,7 @@
 .zepList nav{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 8px 24px;scrollbar-gutter:stable}
 #zeppelins .zepGroup h2{display:flex;align-items:center;gap:8px;height:auto;margin:14px 8px 4px;font:620 12.5px/1.3 inherit;font-size:12.5px;color:var(--muted)}
 .zepGroup i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--dot)}
-.early{--dot:#d99a16}.airline{--dot:#2f9e6b}.war{--dot:#cf4636}.ocean{--dot:#3b7fd4}.today{--dot:#8b63d6}.person{--dot:#8a929c}
+.early{--dot:#d99a16}.airline{--dot:#2f9e6b}.war{--dot:#cf4636}.ocean{--dot:#3b7fd4}.others{--dot:#c25a94}.today{--dot:#8b63d6}.person{--dot:#8a929c}
 .zepGroup ul,.zepLinks,.zepLife{margin:0;padding:0;list-style:none}
 #zeppelins .zepGroup button{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 8px;width:100%;height:auto;min-height:32px;padding:6px 8px;border-radius:7px;text-align:left;white-space:normal;line-height:1.3}
 #zeppelins .zepGroup button:hover{background:var(--tint)}
@@ -195,6 +195,10 @@
     .zepPhase{flex:1 1 120px}
     .zepTrack{order:9;flex:1 0 100%}
     .zepTold{bottom:118px}
+    .zepSwitches{top:58px;left:14px;right:auto}
     #zeppelins .zepModes button{padding:0 7px}
   }
 }
+.zepFleet{margin:8px 0 18px}.zepFleet table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35}
+.zepFleet :is(th,td){padding:5px 8px 5px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.zepFleet th{color:var(--muted);font-weight:600}.zepFleet td:nth-child(3){white-space:nowrap}
+.zepFleet button{padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:700;text-align:left;cursor:pointer}

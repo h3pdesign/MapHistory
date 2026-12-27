@@ -49,6 +49,11 @@ enum AtlasData {
     static var hunts:[Hunt] {file.voyages}
     static let areas=groups.flatMap(\.areas)
     static func area(_ id:String)->Area? {areas.first { $0.id==id }}
+    /// The theme that tells most closely of an event, as closestTheme() of src/related.js: of those it belongs to, the one with the shortest time.
+    static func theme(of event:Event)->String {
+        areas.compactMap { a in (a.span ?? a.years).map { (a.id,$0) } }.filter { event.groups.contains($0.0) && event.year>=$0.1[0] && event.year<=$0.1[1] }
+            .min { $0.1[1]-$0.1[0]<$1.1[1]-$1.1[0] }?.0 ?? "A"
+    }
     static let charts=file.maps.map { group in (name:group.name,charts:group.maps.map { Chart(id:$0.id,credit:$0.credit,name:$0.label,vector:true) }) }
     /// Closest zoom at a place. The boxes hold west, south, east and north.
     static func closest(_ lon:Double,_ lat:Double)->Double {
@@ -111,6 +116,10 @@ final class DrawnMap {
     func stand(_ order:String) async->StandParts? {
         await withCheckedContinuation { done in engine.stand(order) { done.resume(returning:$0) } }
     }
+    func table(_ order:String) {engine.table(order)}
+    func tableAct(_ order:String) {engine.tableAct(order)}
+    func tableClose() {engine.tableClose()}
+    func tableFrame() async->TableShot {await withCheckedContinuation { done in engine.tableFrame { done.resume(returning:$0) } }}
     func technology(_ order:String) async->CGImage? {await withCheckedContinuation { done in engine.technology(order) { done.resume(returning:$0) } }}
     /// The map of a World War, "ww1" or "ww2", on one of its days.
     func war(_ war:String,at:Int,world:Bool,german:Bool,size:CGSize) async->CGImage? {
@@ -131,13 +140,6 @@ final class DrawnMap {
     func sheet(_ order:String) async->String? {
         await withCheckedContinuation { done in engine.sheet(order) { done.resume(returning:$0) } }
     }
-    func engine(_ id:String,german:Bool) async->[EngineDrawing.Row]? {
-        await withCheckedContinuation { done in engine.engine("{\"id\":\"\(id)\",\"german\":\(german)}") { done.resume(returning:$0) } }
-    }
-    func engineFrame(_ order:String) async->EngineFrame? {
-        await withCheckedContinuation { done in engine.engineFrame(order) { done.resume(returning:$0) } }
-    }
-    func engineRest() {engine.engineRest()}
     func closeCard() {if card != nil {card=nil;engine.closeCard()}}
     func pick(_ found:@escaping @MainActor @Sendable (Bool)->Void) {
         engine.pick { hit in Task { @MainActor in found(hit) } }

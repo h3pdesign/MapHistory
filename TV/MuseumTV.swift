@@ -1,0 +1,469 @@
+import SwiftUI
+
+/// A museum of the website with its halls, packed by scripts/tv-museums.mjs.
+struct MuseumData: Decodable, Sendable {
+    /// Something on show. Its picture keeps its shape, and go names the page of the app that tells more.
+    struct Item:Decodable,Sendable {
+        let picture,frame:String?
+        let ratio:Double?
+        let name:[String]
+        let lines:[[String]]
+        let go:[String]
+        /// Of a ground plan: where it lies, how many metres it is wide and which years to show.
+        let at:[Double]?
+        let wide:Double?
+        let years:[Int]?
+    }
+    struct Quote:Decodable,Sendable {let text,from:[String]}
+    /// A way to another page of the app.
+    struct Link:Decodable,Sendable {let name,go:[String]}
+    /// A book on the shelf of a hall: its spine, whose it is, and the page it opens.
+    struct Book:Decodable,Sendable {let written,colour,label,binding:String;let title,who,go:[String];let year:Int;let high,thick:Double}
+    struct Fight:Decodable,Sendable {let when,go:[String];let name:String;let his:Bool}
+    struct Hall:Decodable,Sendable {
+        let title:[String]
+        let wall:String
+        let dates,text:[String]?
+        let hanging:[Item]?
+        let standing,coins,others:[Item]?
+        let quotes:[Quote]?
+        let books:[Book]?
+        /// The battles of a war in their order.
+        let course:[Fight]?
+        let consuls:Bool?
+        /// The rows of the hall, from the wall to the showcase.
+        var rows:[[Item]] {[hanging,standing,coins,others].map { $0 ?? [] }}
+    }
+    struct Wing:Decodable,Sendable,Identifiable {
+        let id:String
+        let tab:[String]
+        let title,text,note:[String]?
+        let halls:[Hall]
+    }
+    struct Room:Decodable,Sendable {let kind,path:String;let at:[Double]?;let name,text:[String]?}
+    struct Pattern:Decodable,Sendable,Identifiable {let id,path:String;let name,about:[String];let rooms:[Room]}
+    struct Part:Decodable,Sendable {let from:Double;let kind,picture:String;let what:[String]}
+    struct Day:Decodable,Sendable {let name,about:[String];let parts:[Part]}
+    struct Hour:Decodable,Sendable,Identifiable {let id,tone:String;let name:[String]}
+    struct Office:Decodable,Sendable {let name,text:[String]}
+    let title:[String]
+    let views:[Wing]
+    let models:[Pattern]?
+    let days:[Day]?
+    let hours:[Hour]?
+    let offices:[Office]?
+    let biology:Biology?
+    let elements:[ElementCase]?
+    let elementHalls:[ElementHall]?
+}
+extension MuseumData {
+    /// A page of the app by its kind and what it shows.
+    @MainActor static func page(_ go:[String])->Destination? {
+        guard go.count>1 else {return nil}
+        switch go[0] {
+        case "rome","shoguns": return .lineage(.init(file:go[0],person:go[1]))
+        case "historian": return .historians(.init(person:go[1]))
+        case "order": return .orders(.init(order:go[1]))
+        case "animal": return .table(.init(kind:"animal",id:go[1]))
+        case "battle": return .battle(go[1])
+        case "castle": return .castle(go[1],part:go.count>2 ? go[2]:nil)
+        case "astronomer": return .astronomer(go[1])
+        case "science": return .science(.init(entry:go[1]))
+        case "napoleon": return .napoleon(go[1])
+        case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
+        case "napoleon-march": return .museum("napoleon",view:"march")
+        case "object","element","chemistry","lab","mix": return .table(.init(kind:go[0],id:go[1]))
+        case "bench": return .bench(go[1])
+        case "unit": return .ships(.init(ship:go[1]))
+        case "art": return .art(.init(work:go[1]))
+        case "event": return go.count>2 ? .history(area:go[1],event:Int(go[2])):nil
+        case "map": return .maps(go[1]+"/"+(go.count>2 ? go[2]:"0"))
+        default: return nil
+        }
+    }
+}
+extension MuseumData.Link {
+    @MainActor var page:Destination? {MuseumData.page(go)}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb"][go[0]] ?? "photo.artframe"}
+}
+extension MuseumData.Item {
+    @MainActor var page:Destination? {
+        switch go.first {
+        case "plan":
+            guard let at,at.count>1,let wide,let years,years.count>1 else {return nil}
+            // The plan fills about half of the picture.
+            let zoom=min(1.2e5,1.6e7/max(100,wide))
+            return .history(area:OrdersData.area,look:.init(from:years[0],to:years[1],at:at+[zoom]))
+        default: return MuseumData.page(go)
+        }
+    }
+}
+
+/// The halls of a museum, one below the other in the colour of their walls.
+struct MuseumTV: View {
+    let id:String
+    let view:String?
+    @State private var data:MuseumData?
+    @State private var missing=false
+    @State private var open=""
+    @AppStorage("languageDE") private var de=Lang.preferred
+    private var tr:Lang {Lang(de:de)}
+
+    var body: some View {
+        VStack(alignment:.leading,spacing:18) {
+            if let data,let wing=data.views.first(where:{ $0.id==open }) ?? data.views.first {
+                HStack(alignment:.firstTextBaseline,spacing:14) {
+                    Text(tr(data.title)).font(.story(48)).padding(.trailing,20)
+                    ForEach(data.views) { one in
+                        Button(tr(one.tab)) {open=one.id}.buttonStyle(.tv(on:one.id==wing.id)).accessibilityIdentifier("wing "+one.id)
+                    }
+                    if id=="castles" {NavigationLink(value:Destination.models(.init(group:"castles"))) {Label(tr("All as a gallery","Alle als Galerie"),systemImage:"square.grid.3x2")}.buttonStyle(.tv).accessibilityIdentifier("gallery")}
+                    Spacer()
+                    MusicButton(tr:tr)
+                }.padding(.horizontal,90).focusSection()
+                switch wing.id {
+                case "day": MonasteryDay(data:data,tr:tr)
+                case "body": if let own=data.biology {BodyWing(data:own,tr:tr)}
+                case "life": if let own=data.biology {LifeWing(data:own,tr:tr)}
+                case "lines": AstronomerChain(tr:tr)
+                case "march": MarchWing(tr:tr)
+                case "fontane": FontaneRoom(tr:tr)
+                case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
+                case "mix": MixWing(wing:wing,tr:tr)
+                case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
+                default: Halls(wing:wing,tr:tr).id(wing.id)
+                }
+            }else if missing {ContentUnavailableView(tr("Museum not available","Museum nicht verfügbar"),systemImage:"exclamationmark.triangle").frame(maxWidth:.infinity,maxHeight:.infinity)}
+            else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
+        }
+        .padding(.top,50).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
+        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .task {
+            guard data==nil else {return}
+            let id=id
+            guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
+            open=view ?? read.views.first?.id ?? ""
+            data=read
+            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
+        }
+    }
+}
+
+private struct Halls: View {
+    let wing:MuseumData.Wing
+    let tr:Lang
+    @FocusState private var focused:String?
+    /// A hall must not have the same id as its button above, or the page scrolls to the button.
+    private struct Room:Identifiable {let index:Int;var id:String {"room \(index)"}}
+    var body: some View {
+        ScrollViewReader { reader in
+            ScrollView(.horizontal) {
+                HStack(spacing:12) {
+                    ForEach(wing.halls.indices,id:\.self) { i in
+                        Button {withAnimation {reader.scrollTo(Room(index:i).id,anchor:.top)}} label: {
+                            HStack(spacing:10) {
+                                Circle().fill(Color(hex:wing.halls[i].wall)).frame(width:16,height:16)
+                                Text("\(i+1)").foregroundStyle(.secondary).monospacedDigit()
+                                Text(tr(wing.halls[i].title).components(separatedBy:": ")[0])
+                            }
+                        }.buttonStyle(.tv).accessibilityIdentifier("hall \(i+1)")
+                    }
+                }.padding(.horizontal,90).padding(.vertical,10)
+            }.scrollIndicators(.hidden).focusSection()
+            ScrollView {
+                LazyVStack(alignment:.leading,spacing:0) {
+                    if let text=wing.text {
+                        VStack(alignment:.leading,spacing:8) {
+                            if let title=wing.title {Text(tr(title)).font(.story(38))}
+                            Text(tr(text)).font(.system(size:26)).foregroundStyle(Color.quiet).frame(maxWidth:1400,alignment:.leading)
+                        }.padding(.horizontal,90).padding(.bottom,26)
+                    }
+                    ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],number:room.index+1,tr:tr,focused:$focused) }
+                    if let note=wing.note {Reading {Text(tr(note)).foregroundStyle(Color.quiet)}.padding(.horizontal,74).padding(.vertical,30)}
+                }.padding(.bottom,40)
+            }.focusSection()
+        }
+    }
+}
+
+/// A room: what it is about, then a row for the wall, one for the floor and one for the showcase.
+private struct HallView: View {
+    let hall:MuseumData.Hall
+    let number:Int
+    let tr:Lang
+    @FocusState.Binding var focused:String?
+    var body: some View {
+        VStack(alignment:.leading,spacing:22) {
+            HStack(alignment:.firstTextBaseline,spacing:20) {
+                Text("\(number)").font(.story(30)).opacity(0.65)
+                Text(tr(hall.title)).font(.story(42)).accessibilityAddTraits(.isHeader)
+                if let dates=hall.dates {Text(tr(dates)).font(.small).opacity(0.8).monospacedDigit()}
+                Spacer()
+                if hall.consuls==true {
+                    NavigationLink(value:Destination.lineage(.init(view:"consuls"))) {Label(tr("Consuls year by year","Konsuln Jahr für Jahr"),systemImage:"list.bullet")}.buttonStyle(.tv).focused($focused,equals:"\(number) consuls")
+                }
+            }.padding(.horizontal,90).focusSection()
+            if let text=hall.text {Text(tr(text)).font(.system(size:25)).lineSpacing(4).opacity(0.92).frame(maxWidth:1450,alignment:.leading).fixedSize(horizontal:false,vertical:true).padding(.horizontal,90)}
+            if let course=hall.course {Course(battles:course,tr:tr)}
+            if let quotes=hall.quotes,!quotes.isEmpty {
+                HStack(alignment:.top,spacing:24) {
+                    ForEach(quotes.indices,id:\.self) { i in
+                        VStack(alignment:.leading,spacing:10) {
+                            Text("“"+tr(quotes[i].text)+"”").font(.story(24)).fixedSize(horizontal:false,vertical:true)
+                            Text(tr(quotes[i].from)).font(.system(size:19)).opacity(0.75)
+                        }.foregroundStyle(Color(hex:"#3b2a17")).padding(22).frame(maxWidth:560,alignment:.leading).background(Color(hex:"#e9d9b0"))
+                    }
+                }.padding(.horizontal,90)
+            }
+            ForEach(hall.rows.indices,id:\.self) { row in if !hall.rows[row].isEmpty {shelf(row,hall.rows[row])} }
+            if let books=hall.books {BookShelf(books:books,tr:tr)}
+        }
+        .padding(.vertical,40).foregroundStyle(.white)
+        .background {LinearGradient(colors:[Color(hex:hall.wall).mix(with:.white,by:0.06),Color(hex:hall.wall).mix(with:.black,by:0.22)],startPoint:.top,endPoint:.bottom)}
+    }
+    private func shelf(_ row:Int,_ items:[MuseumData.Item])->some View {
+        ScrollView(.horizontal) {
+            LazyHStack(alignment:.bottom,spacing:row==1 ? 30:40) {
+                ForEach(items.indices,id:\.self) { i in
+                    let key="\(number) \(row) \(i)"
+                    NavigationLink(value:items[i].page) {Exhibit(item:items[i],row:row,tr:tr)}
+                        .buttonStyle(ExhibitButton()).focused($focused,equals:key)
+                        .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier("exhibit "+items[i].go[1])
+                }
+            }.frame(height:Exhibit.shelf(items,row),alignment:.bottom).padding(.horizontal,90).padding(.vertical,24)
+        }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
+    }
+}
+
+/// The battles of a war as a line of dots, light for the Allies and gold for Napoleon. Each leads to its place on the map or its table.
+private struct Course: View {
+    let battles:[MuseumData.Fight]
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:14) {
+            ScrollView(.horizontal) {
+                HStack(spacing:0) {
+                    ForEach(battles.indices,id:\.self) { i in
+                        let b=battles[i]
+                        NavigationLink(value:MuseumData.page(b.go)) {
+                            VStack(spacing:6) {
+                                dot(b.his)
+                                Text(tr(b.when)).font(.system(size:19)).opacity(0.85)
+                                Text(b.name).font(.system(size:22,weight:.semibold))
+                            }.lineLimit(1).fixedSize().frame(minWidth:132)
+                        }
+                        .buttonStyle(ExhibitButton())
+                        // The line runs behind the dots from the first to the last.
+                        .background(alignment:.top) {
+                            HStack(spacing:0) {
+                                Rectangle().opacity(i==0 ? 0:0.4)
+                                Rectangle().opacity(i==battles.count-1 ? 0:0.4)
+                            }.frame(height:3).padding(.top,20)
+                        }
+                        .accessibilityLabel(tr(b.when)+", "+b.name+", "+won(b.his)).accessibilityIdentifier("fight \(i+1)")
+                    }
+                }.padding(.horizontal,90).padding(.vertical,12)
+            }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
+            HStack(spacing:34) {
+                ForEach([true,false],id:\.self) { his in HStack(spacing:10) {dot(his);Text(won(his))} }
+            }.font(.system(size:20)).padding(.horizontal,90).accessibilityHidden(true)
+        }
+    }
+    private func won(_ his:Bool)->String {his ? tr("Napoleon wins","Napoleon siegt"):tr("The Allies win","Die Verbündeten siegen")}
+    private func dot(_ his:Bool)->some View {Circle().fill(his ? Color(hex:"#d9a93a"):.white).strokeBorder(Color(hex:"#26241f"),lineWidth:3).frame(width:22,height:22)}
+}
+private struct Exhibit: View {
+    let item:MuseumData.Item
+    let row:Int
+    let tr:Lang
+    /// Pictures of any shape take about the same area, and no figure is much taller than its neighbours.
+    static func height(_ item:MuseumData.Item,_ row:Int)->Double {
+        let ratio=item.ratio ?? 0.7
+        if item.go[0]=="castle" {return row==0 ? 264:300}
+        return switch row {
+        case 0: min(330,270/ratio.squareRoot())
+        case 1: ["battle","animal"].contains(item.go[0]) ? 250:item.go[0]=="order" ? 330:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())
+        case 2: 170
+        default: 0
+        }
+    }
+    /// The height of a whole row with frames and names. A lazy row would take that of its first piece, and taller ones would cover the text above.
+    static func shelf(_ items:[MuseumData.Item],_ row:Int)->CGFloat? {
+        row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+(row==0 && items.first?.go[0]=="castle" ? 285:175)
+    }
+    var body: some View {
+        let told=["battle","astronomer","writer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal",part=row==0 && item.go[0]=="castle"
+        let high=Self.height(item,row),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
+        VStack(spacing:0) {
+            if row<3 {
+                if let picture=item.picture {
+                    framed(DrawingImage(file:picture,size:640,ground:.clear).frame(width:high*ratio,height:high))
+                }else {
+                    Text(tr(item.name).prefix(1)).font(.story(110)).foregroundStyle(.white.opacity(0.55)).frame(width:row==0 ? high*ratio:170,height:row==0 ? high:230).background(.white.opacity(0.08),in:UnevenRoundedRectangle(topLeadingRadius:85,topTrailingRadius:85))
+                }
+                if row==1 {
+                    // The plinth, or the floor below the feet of a figure
+                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || ["battle","castle"].contains(item.go[0]) ? high*ratio*0.92:figure ? 190:150,height:figure || animal || item.go[0]=="castle" ? 14:46)
+                }
+            }
+            VStack(spacing:3) {
+                Text(tr(item.name)).font(.system(size:22,weight:.semibold)).lineLimit(2)
+                ForEach(item.lines.indices,id:\.self) { Text(tr(item.lines[$0])).font(.system(size:18)).opacity(0.85).lineLimit(part && $0==0 ? 7:told && $0==item.lines.count-1 ? 3:2,reservesSpace:part ? $0==0:told && $0==item.lines.count-1) }
+            }.multilineTextAlignment(.center).minimumScaleFactor(0.85).padding(.top,14).padding(.horizontal,8).padding(.bottom,10).frame(width:max(wide,230)).frame(minHeight:row==3 ? 76:112,alignment:.top)
+        }
+    }
+    @ViewBuilder private func framed(_ picture:some View)->some View {
+        switch item.frame {
+        case "scroll": picture.padding(.horizontal,16).padding(.vertical,34).background(LinearGradient(colors:[Color(hex:"#8a7a4e"),Color(hex:"#6f6340")],startPoint:.top,endPoint:.bottom)).overlay(alignment:.bottom) {Capsule().fill(Color(hex:"#2a1c12")).frame(height:12).padding(.horizontal,-10)}.shadow(radius:8,y:6)
+        case nil: picture.shadow(color:.black.opacity(0.35),radius:9,y:6)
+        case let frame?:
+            let tone=frame=="gilt" ? "#b8924a":frame=="walnut" ? "#5b3a22":frame=="plan" ? "#4a3826":frame=="panel" ? "#8f6c34":"#1d1d1d"
+            picture.background(Color(hex:"#f4ecd8")).padding(4).background(Color(hex:tone).mix(with:.black,by:0.35)).padding(12).background(LinearGradient(colors:[Color(hex:tone).mix(with:.white,by:0.18),Color(hex:tone)],startPoint:.topLeading,endPoint:.bottomTrailing)).shadow(color:.black.opacity(0.45),radius:10,y:8)
+        }
+    }
+}
+private struct ExhibitButton: ButtonStyle {
+    func makeBody(configuration:Configuration)->some View {Face(configuration:configuration)}
+    private struct Face: View {
+        let configuration:Configuration
+        @Environment(\.isFocused) private var focused
+        var body: some View {
+            configuration.label.padding(10)
+                .background {RoundedRectangle(cornerRadius:16).fill(.white.opacity(focused ? 0.16:0)).strokeBorder(.white.opacity(focused ? 0.95:0),lineWidth:4)}
+                .scaleEffect(configuration.isPressed ? 0.99:focused ? 1.05:1)
+                .animation(.easeOut(duration:0.15),value:focused)
+        }
+    }
+}
+
+/// Three patterns of a monastery. The room that has the focus is marked in the plan and told.
+private struct MonasteryPlans: View {
+    let models:[MuseumData.Pattern]
+    let tr:Lang
+    @State private var chosen=0
+    @State private var room=0
+    @FocusState private var focused:Int?
+    private static let fills=["h":"#7fb0b3","o":"#a9bd83","A":"#cfd6a4","x":"#a88a62","t":"#b04a33","f":"#77675a"]
+    private static func rank(_ kind:String)->Int {kind=="t" ? 0:kind=="o" ? 2:1}
+    var body: some View {
+        if models.indices.contains(chosen) {
+            let model=models[chosen],numbered=model.rooms.indices.filter { model.rooms[$0].name != nil }.sorted { (Self.rank(model.rooms[$0].kind),$0)<(Self.rank(model.rooms[$1].kind),$1) }
+            VStack(alignment:.leading,spacing:20) {
+                Text(tr("Three patterns, drawn for this museum. No house looked exactly like this.","Drei Muster, für dieses Museum gezeichnet. Kein Haus sah genau so aus.")).font(.system(size:25)).foregroundStyle(Color.quiet)
+                HStack(spacing:14) {
+                    ForEach(models.indices,id:\.self) { i in Button(tr(models[i].name)) {chosen=i;room=0}.buttonStyle(.tv(on:i==chosen)).accessibilityIdentifier("pattern "+models[i].id) }
+                }.focusSection()
+                HStack(alignment:.top,spacing:44) {
+                    VStack(alignment:.leading,spacing:16) {
+                        Canvas { ctx,size in draw(&ctx,size.width/400,model,numbered) }.frame(width:900,height:675).clipShape(RoundedRectangle(cornerRadius:14)).accessibilityHidden(true)
+                    }
+                    ScrollView {
+                        VStack(alignment:.leading,spacing:8) {
+                            Text(tr(model.about)).font(.system(size:22)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true).padding(.bottom,10)
+                            ForEach(numbered.indices,id:\.self) { i in
+                                let one=model.rooms[numbered[i]]
+                                Button {room=i} label: {
+                                    VStack(alignment:.leading,spacing:6) {
+                                        HStack(spacing:14) {Text("\(i+1)").monospacedDigit().opacity(0.6).frame(width:34,alignment:.trailing);Text(tr(one.name ?? [""]))}
+                                        if i==room,let text=one.text {Text(tr(text)).font(.system(size:21)).opacity(0.9).multilineTextAlignment(.leading).fixedSize(horizontal:false,vertical:true).padding(.leading,48).accessibilityIdentifier("roomText")}
+                                    }.frame(maxWidth:.infinity,alignment:.leading)
+                                }.buttonStyle(RoomButton()).focused($focused,equals:i).accessibilityIdentifier("room \(i+1)")
+                            }
+                        }.padding(14)
+                    }.padding(-14).focusSection()
+                }
+            }.padding(.horizontal,90).frame(maxWidth:.infinity,alignment:.leading)
+            .onChange(of:focused) {_,now in if let now {room=now}}
+        }
+    }
+    private func draw(_ ctx:inout GraphicsContext,_ scale:Double,_ model:MuseumData.Pattern,_ numbered:[Int]) {
+        ctx.scaleBy(x:scale,y:scale)
+        ctx.fill(Path(CGRect(x:0,y:0,width:400,height:300)),with:.color(Color(hex:"#dfe3c4")))
+        ctx.fill(Path(CGPath.svg(model.path)),with:.color(Color(hex:"#efe5c8")))
+        let picked=numbered.indices.contains(room) ? numbered[room]:-1
+        for (i,one) in model.rooms.enumerated() {
+            let path=Path(CGPath.svg(one.path))
+            ctx.fill(path,with:.color(Color(hex:Self.fills[one.kind] ?? "#a88a62")),style:FillStyle(eoFill:true))
+            ctx.stroke(path,with:.color(i==picked ? Color(hex:"#116654"):.black.opacity(0.35)),lineWidth:i==picked ? 3:0.7)
+        }
+        for (n,i) in numbered.enumerated() {
+            guard let place=model.rooms[i].at,place.count>1 else {continue}
+            let at=CGPoint(x:place[0],y:place[1]),on=i==picked
+            ctx.fill(Path(ellipseIn:CGRect(x:at.x-7,y:at.y-7,width:14,height:14)),with:.color(on ? Color(hex:"#116654"):.white))
+            ctx.draw(Text("\(n+1)").font(.system(size:8,weight:.bold)).foregroundStyle(on ? .white:.black),at:at)
+        }
+        ctx.stroke(Path(CGPath.svg("M22 34V18M17 24L22 17L27 24")),with:.color(.black.opacity(0.7)),lineWidth:1.4)
+    }
+}
+private struct RoomButton: ButtonStyle {
+    func makeBody(configuration:Configuration)->some View {Face(configuration:configuration)}
+    private struct Face: View {
+        let configuration:Configuration
+        @Environment(\.isFocused) private var focused
+        var body: some View {
+            configuration.label.font(.system(size:24,weight:.medium)).foregroundStyle(focused ? .white:Color.ink).padding(.horizontal,16).padding(.vertical,10)
+                .background(focused ? Color.accent:.clear,in:RoundedRectangle(cornerRadius:12))
+        }
+    }
+}
+
+/// The day of monks and nuns by the hour. Left and right move the clock.
+private struct MonasteryDay: View {
+    let data:MuseumData
+    let tr:Lang
+    @State private var now=9.0
+    var body: some View {
+        let days=data.days ?? [],hours=data.hours ?? [],night=now<6 || now>=19
+        ScrollView {
+            VStack(alignment:.leading,spacing:24) {
+                Text(tr("Move the clock and see what monks and nuns were doing. Bells divided the day, and hours were counted from sunrise, so all times are approximate and differed from house to house.","Bewegen Sie die Uhr und sehen Sie, was Mönche und Nonnen gerade taten. Glocken teilten den Tag, und man zählte die Stunden ab Sonnenaufgang. Alle Zeiten sind daher ungefähr und waren von Haus zu Haus verschieden.")).font(.system(size:24)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
+                VStack(alignment:.leading,spacing:18) {
+                    Button {now=(now+1).truncatingRemainder(dividingBy:24)} label: {
+                        HStack(spacing:24) {
+                            Image(systemName:"chevron.left")
+                            Text(clock).font(.story(46)).monospacedDigit().frame(width:150)
+                            bar(share:now/24)
+                            Image(systemName:"chevron.right")
+                        }.frame(maxWidth:.infinity,minHeight:64)
+                    }.buttonStyle(.tv).onMoveCommand { way in
+                        if way == .left {now=max(0,now-0.25)} else if way == .right {now=min(23.75,now+0.25)}
+                    }.accessibilityLabel(tr("Time of day","Uhrzeit")).accessibilityValue(clock).accessibilityIdentifier("dayClock")
+                    ForEach(days.indices,id:\.self) { i in
+                        let day=days[i],part=day.parts.last { $0.from<=now } ?? day.parts[0],hour=hours.first { $0.id==part.kind }
+                        HStack(alignment:.center,spacing:30) {
+                            DrawingImage(file:part.picture,size:400,ground:.clear).frame(width:90,height:178).opacity(part.kind=="s" ? 0.45:1)
+                            VStack(alignment:.leading,spacing:8) {
+                                HStack(alignment:.firstTextBaseline,spacing:18) {Text(tr(day.name)).font(.story(30));Text(tr(day.about)+".").font(.system(size:20)).opacity(0.75)}
+                                HStack(spacing:14) {
+                                    Text(tr(hour?.name ?? [""])).font(.system(size:20,weight:.semibold)).foregroundStyle(.white).padding(.horizontal,14).padding(.vertical,5).background(Color(hex:hour?.tone ?? "#666666"),in:Capsule())
+                                    Text(tr(part.what)).font(.system(size:25)).accessibilityIdentifier("dayPart \(i)")
+                                }
+                                GeometryReader { room in
+                                    ForEach(day.parts.indices,id:\.self) { k in
+                                        let to=k+1<day.parts.count ? day.parts[k+1].from:24
+                                        Rectangle().fill(Color(hex:hours.first { $0.id==day.parts[k].kind }?.tone ?? "#666666")).frame(width:(to-day.parts[k].from)/24*room.size.width).offset(x:day.parts[k].from/24*room.size.width)
+                                    }
+                                    Rectangle().fill(.white).frame(width:5,height:40).shadow(radius:3).offset(x:now/24*room.size.width-2,y:-7)
+                                }.frame(height:26)
+                            }
+                        }.accessibilityElement(children:.contain)
+                    }
+                    HStack(spacing:26) {ForEach(hours) { hour in HStack(spacing:8) {Circle().fill(Color(hex:hour.tone)).frame(width:16,height:16);Text(tr(hour.name)).font(.system(size:20))} }}
+                }.padding(30).foregroundStyle(night ? .white:Color.ink).background(night ? Color(hex:"#1f2b3f"):Color(hex:"#f4ecd8"),in:RoundedRectangle(cornerRadius:22)).animation(.easeInOut(duration:0.4),value:night)
+                Text(tr("Who did what","Wer was tat")).font(.story(36))
+                let offices=data.offices ?? []
+                LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:16,alignment:.top),count:2),alignment:.leading,spacing:6) {
+                    ForEach(offices.indices,id:\.self) { i in Reading {Text(tr(offices[i].name)).font(.system(size:26,weight:.semibold));Text(tr(offices[i].text)).foregroundStyle(Color.quiet)} }
+                }.padding(.horizontal,-16)
+                Text(tr("After the Rule of Benedict, F. A. Gasquet, English Monastic Life (1904), and the Catholic Encyclopedia (1908).","Nach der Regel Benedikts, F. A. Gasquet, English Monastic Life (1904), und der Catholic Encyclopedia (1908).")).font(.system(size:19)).foregroundStyle(Color.quiet)
+            }.padding(.horizontal,90).padding(.top,10).padding(.bottom,60)
+        }.focusSection()
+    }
+    private var clock:String {String(format:"%d:%02d",Int(now),Int((now*60).rounded())%60)}
+    private func bar(share:Double)->some View {
+        GeometryReader { room in
+            Capsule().fill(.primary.opacity(0.18)).frame(height:10).frame(maxHeight:.infinity)
+            Capsule().fill(.primary).frame(width:max(10,share*room.size.width),height:10).frame(maxHeight:.infinity)
+        }.frame(height:30)
+    }
+}

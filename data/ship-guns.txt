@@ -6,12 +6,13 @@
 #   weapons, separated by ";": number x calibre place. Calibre: 15in, 38cm, 75mm, 32pdr, 36livre (French), 36libra (Spanish), 36/30/24pdr for mixed ones. ?x24pdr: number not known.
 #   An empty source: written from general reference knowledge, not yet compared with a source; the page says so.
 #   place: 4t2 four twin turrets (joined by "+"), c casemates, s single mounts, aa anti-aircraft, tt torpedo tubes, lower middle upper spar main ends: decks of a ship under sail.
-#   ~80 planes: aircraft. ram: a ram at the bow.
+#   ~80 planes: aircraft, 120 mines: mines. ram: a ram at the bow.
 
 @vasamuseet https://www.vasamuseet.se/en/explore/vasa-history/machine-of-war Vasa Museum, A machine of war
 @james1716 https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, gun establishment of 1716
 @jamesfr https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, table of the French navy
 @jamesfrig https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, on the armament of frigates
+@victory https://www.gutenberg.org/ebooks/40847 A Short History of H.M.S. Victory, Portsmouth 1891
 @clowes3 https://archive.org/details/royalnavyhistory03clowuoft William Laird Clowes, The Royal Navy, vol. 3, p. 334, gun establishments of 1762 and 1792
 @janejapan https://archive.org/details/cu31924030895795 Fred T. Jane, The Imperial Japanese Navy, 1904
 @an02 https://archive.org/details/brasseysnavala1902brasuoft Brassey’s Naval Annual 1902
@@ -41,6 +42,35 @@
 @clowes2 https://archive.org/details/royalnavyhistory02clowuoft William Laird Clowes, The Royal Navy, vol. 2, gun establishment of 1677
 @james2 https://archive.org/details/navalhistoryofgr02jameuoft William James, The Naval History of Great Britain, vol. 2, p. 51, guns of the Spanish ships taken at Cape St Vincent
 @tuxen https://archive.org/details/dendanskeognorsk00tuxe J. C. Tuxen, Den danske og norske Sømagt, 1875
+@hw-dreadnought https://www.historyofwar.org/articles/weapons_HMS_Dreadnought.html History of War, HMS Dreadnought
+@hw-majestic https://www.historyofwar.org/articles/weapons_HMS_Majestic.html History of War, HMS Majestic
+@hw-canopus https://www.historyofwar.org/articles/weapons_HMS_Canopus.html History of War, HMS Canopus
+@hw-triumph https://www.historyofwar.org/articles/weapons_HMS_Triumph.html History of War, HMS Triumph
+@hw-sydney https://www.historyofwar.org/articles/weapons_HMAS_Sydney.html History of War, HMAS Sydney
+@hw-emden https://www.historyofwar.org/articles/weapons_SMS_Emden.html History of War, SMS Emden
+@hw-konigsberg https://www.historyofwar.org/articles/weapons_SMS_Konigsberg.html History of War, SMS Königsberg
+@hw-magdeburg https://www.historyofwar.org/articles/weapons_SMS_Magdeburg.html History of War, SMS Magdeburg
+@hw-hindenburg https://www.historyofwar.org/articles/weapons_SMS_Hindenburg.html History of War, SMS Hindenburg
+@hw-blucher https://www.historyofwar.org/articles/weapons_SMS_Blucher.html History of War, SMS Blücher
+@hw-nevada https://www.historyofwar.org/articles/weapons_USS_Nevada.html History of War, USS Nevada
+@hw-arizona https://www.historyofwar.org/articles/weapons_USS_Arizona.html History of War, USS Arizona
+@hw-nc https://www.historyofwar.org/articles/weapons_USS_North_Carolina_BB55.html History of War, USS North Carolina
+@hw-sd https://www.historyofwar.org/articles/weapons_USS_Alabama_BB60.html History of War, USS Alabama
+@hw-alaska https://www.historyofwar.org/articles/weapons_USS_Alaska_CB1.html History of War, USS Alaska
+@hw-brooklyn https://www.historyofwar.org/articles/weapons_USS_Brooklyn_CL40.html History of War, USS Brooklyn
+@hw-wichita https://www.historyofwar.org/articles/weapons_USS_Wichita_CA45.html History of War, USS Wichita
+@hw-baltimore https://www.historyofwar.org/articles/weapons_USS_Baltimore_CA68.html History of War, USS Baltimore
+@hw-shoho https://www.historyofwar.org/articles/weapons_shoho.html History of War, Shoho
+@hw-ryujo https://www.historyofwar.org/articles/weapons_ryujo.html History of War, Ryujo
+@hw-hosho https://www.historyofwar.org/articles/weapons_hosho.html History of War, Hosho
+@hw-junyo https://www.historyofwar.org/articles/weapons_junyo.html History of War, Junyo
+@hw-taiho https://www.historyofwar.org/articles/weapons_taiho.html History of War, Taiho
+@hw-shinano https://www.historyofwar.org/articles/weapons_shinano.html History of War, Shinano
+@npoltava https://www.navypedia.org/ships/russia/ru_bb_poltava.htm Navypedia, Poltava class
+@nvaryag https://www.navypedia.org/ships/russia/ru_cr_varyag.htm Navypedia, Varyag
+@nniels https://www.navypedia.org/ships/denmark/dk_bb_niels_iuel.htm Navypedia, Niels Iuel
+@nwepotemkin https://www.newworldencyclopedia.org/entry/Russian_battleship_Potemkin New World Encyclopedia, Russian battleship Potemkin
+@averof https://averof.hellenicnavy.gr/en/battleship-g-averof/history/launching-and-extra-features/ Hellenic Navy, the Georgios Averof
 < england line | 1660 | 1699 | 100 | clowes2 | 26x42pdr lower;28x18pdr middle;44x6pdr upper;2x3pdr ends
 < england line | 1660 | 1699 | 90 | clowes2 | 26x32pdr lower;26x18pdr middle;36x6pdr upper;2x3pdr ends
 < england line | 1660 | 1699 | 70 | clowes2 | 26x32pdr lower;26x12pdr upper;14x6pdr ends;4x3pdr ends
@@ -202,7 +232,7 @@ norfolk dorsetshire | Norfolk-class heavy cruiser | Schwerer Kreuzer der Norfolk
 suffolk | Kent-class heavy cruiser of the County type | Schwerer Kreuzer der Kent-Klasse, County-Typ | 1941 |  | 8x8in 4t2;8x4in aa
 ark-royal | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1941 | ark | 16x4.5in 8t2;~60 planes
 victorious | Illustrious-class aircraft carrier | Flugzeugträger der Illustrious-Klasse | 1941 |  | 16x4.5in 8t2;~36 planes
-cossack | Tribal-class destroyer | Zerstörer der Tribal-Klasse | 1939 |  | 8x4.7in 4t2;4x21in tt
+cossack maori zulu sikh | Tribal-class destroyer | Zerstörer der Tribal-Klasse | 1939 |  | 8x4.7in 4t2;4x21in tt
 
 akagi | Aircraft carrier, single ship, begun as a battlecruiser | Flugzeugträger, Einzelschiff, als Schlachtkreuzer begonnen | 1942 | akagi | 6x20cm c;12x12cm aa;~63 planes
 kaga | Aircraft carrier, single ship, begun as a battleship | Flugzeugträger, Einzelschiff, als Schlachtschiff begonnen | 1942 |  | 10x20cm c;16x12.7cm aa;~72 planes
@@ -234,9 +264,9 @@ mogami | Mogami-class cruiser with a deck for seaplanes | Kreuzer der Mogami-Kla
 noshiro yahagi | Agano-class light cruiser | Leichter Kreuzer der Agano-Klasse | 1944 | oni222 | 6x15.2cm 3t2;4x8cm aa;8x61cm tt
 oyodo | Light cruiser, single ship | Leichter Kreuzer, Einzelschiff | 1944 | oni222 | 6x15.5cm 2t3;8x10cm 4t2
 
-~astoria | New Orleans-class heavy cruiser | Schwerer Kreuzer der New-Orleans-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+~neworleans43 | New Orleans-class heavy cruiser | Schwerer Kreuzer der New-Orleans-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
 atlanta | Atlanta-class light cruiser | Leichter Kreuzer der Atlanta-Klasse | 1942 | danfs | 16x5in 8t2;8x21in tt
-~northampton | Northampton-class heavy cruiser | Schwerer Kreuzer der Northampton-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+~northampton42 | Northampton-class heavy cruiser | Schwerer Kreuzer der Northampton-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
 pensacola | Pensacola-class heavy cruiser | Schwerer Kreuzer der Pensacola-Klasse | 1942 | danfs | 10x8in 2t3+2t2;8x5in aa
 portland | Portland-class heavy cruiser | Schwerer Kreuzer der Portland-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
 ~yorktown | Yorktown-class aircraft carrier | Flugzeugträger der Yorktown-Klasse | 1942 | danfs | 8x5in aa;~75 planes
@@ -246,7 +276,7 @@ benham | Benham-class destroyer | Zerstörer der Benham-Klasse |  |  |
 monaghan | Farragut-class destroyer | Zerstörer der Farragut-Klasse | 1942 | danfs | 5x5in s;8x21in tt
 monssen | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | danfs | 5x5in s;10x21in tt
 ~fletcher | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1944 | danfs | 5x5in s;10x21in tt
-~cleveland | Cleveland-class light cruiser | Leichter Kreuzer der Cleveland-Klasse | 1944 | danfs | 12x6in 4t3;12x5in 6t2
+~cleveland43 | Cleveland-class light cruiser | Leichter Kreuzer der Cleveland-Klasse | 1944 | danfs | 12x6in 4t3;12x5in 6t2
 california tennessee | Tennessee-class battleship | Schlachtschiff der Tennessee-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
 mississippi | New Mexico-class battleship | Schlachtschiff der New-Mexico-Klasse | 1944 | danfs | 12x14in 4t3
 pennsylvania | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-Klasse | 1944 | danfs | 12x14in 4t3;16x5in 8t2
@@ -257,6 +287,48 @@ pennsylvania | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-K
 ~casablanca | Casablanca-class escort carrier | Geleitträger der Casablanca-Klasse | 1944 | danfs | 1x5in s;~28 planes
 ~butler | John C. Butler-class destroyer escort | Geleitzerstörer der John-C.-Butler-Klasse | 1944 | danfs | 2x5in s;3x21in tt
 ~ptboat | Patrol torpedo boat | Schnellboot vom Typ PT |  |  |
+
+# Finds and named ships without a journey or battle
+salaminia | Sacred trireme of Athens | Heilige Triere Athens
+paralos | Sacred trireme of Athens | Heilige Triere Athens
+samaina | Bireme, a Greek warship with two banks of oars | Bireme, ein griechisches Kriegsschiff mit zwei Ruderreihen
+marsala | Punic galley | Punische Galeere
+praeneste | Bireme, a Roman warship with two banks of oars | Bireme, ein römisches Kriegsschiff mit zwei Ruderreihen
+trajanscolumn | Bireme, a Roman warship with two banks of oars | Bireme, ein römisches Kriegsschiff mit zwei Ruderreihen
+athenonix | Roman trireme | Römische Triere
+olympias | Replica of an Athenian trireme | Nachbau einer athenischen Triere
+nydam | Rowed ship of the Iron Age | Ruderschiff der Eisenzeit
+oseberg | Viking ship for sail and oars | Wikingerschiff für Segel und Riemen
+gokstad | Seagoing Viking ship | Seetüchtiges Wikingerschiff
+ladby | Longship, a Norse warship | Langschiff, ein Kriegsschiff der Nordleute
+hedeby1 | Longship, a Norse warship | Langschiff, ein Kriegsschiff der Nordleute
+hedeby3 | Knarr, a Norse cargo ship | Knorr, ein Frachtschiff der Nordleute
+skuldelev1 | Knarr, a Norse cargo ship | Knorr, ein Frachtschiff der Nordleute
+skuldelev2 | Great longship, a Norse warship | Großes Langschiff, ein Kriegsschiff der Nordleute
+skuldelev3 | Norse coastal trader | Küstenfrachter der Nordleute
+skuldelev5 | Small longship, a Norse warship | Kleines Langschiff, ein Kriegsschiff der Nordleute
+skuldelev6 | Norse fishing boat | Fischerboot der Nordleute
+roskilde6 | Great longship, a Norse warship | Großes Langschiff, ein Kriegsschiff der Nordleute
+khufu | Royal ship of the Old Kingdom | Königsschiff des Alten Reichs
+uluburun | Merchant ship of the Bronze Age | Handelsschiff der Bronzezeit
+kyrenia | Greek merchant ship | Griechisches Handelsschiff
+mora | Norman longship | Normannisches Langschiff
+bremencog | Cog, a Hanseatic cargo ship | Kogge, ein Frachtschiff der Hanse
+gracedieu | Great ship of the king | Großes Schiff des Königs
+gribshunden | Carrack, flagship of the king | Karacke, Flaggschiff des Königs
+greatharry | Carrack, a great warship | Karacke, ein großes Kriegsschiff
+adler | Galleon | Galeone
+duyfken | Jacht, a small fast ship | Jacht, ein kleines schnelles Schiff
+mayflower | English merchant ship | Englisches Handelsschiff
+batavia | Dutch East Indiaman | Niederländischer Ostindienfahrer
+gotheborg | Swedish East Indiaman | Schwedischer Ostindienfahrer
+america1851 | Racing schooner | Rennschoner
+flyingcloud | Clipper | Klipper
+cuttysark | Tea clipper | Teeklipper
+preussen | Five-masted full-rigged ship | Fünfmastvollschiff
+peking | Four-masted bark | Viermastbark
+gorchfock | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
+bluenose | Fishing and racing schooner | Fischerei- und Rennschoner
 
 # Ships of the journeys
 egyptian | Seagoing ship of ancient Egypt | Seeschiff des alten Ägypten
@@ -298,8 +370,10 @@ koch | Koch, a Russian ship for the ice | Kotsche, ein russisches Schiff für da
 strug | Strug, a Russian river boat | Strug, ein russisches Flussboot
 frederik | Flat-bottomed ship with sails and oars | Flachbodenschiff mit Segeln und Riemen
 lineship | Fourth-rate ship of the line, 60 guns | Linienschiff vierten Ranges, 60 Kanonen
+stgabriel | Small decked sailing ship | Kleines gedecktes Segelschiff
 packet | Brig, called a packet boat, 14 guns | Brigg, Paketboot genannt, 14 Kanonen
 endeavour | Bark, a former Whitby collier | Bark, ein früheres Kohlenschiff aus Whitby
+victory-1795 |  |  | 1778 | victory | 30x32pdr lower;30x24pdr middle;32x12pdr upper;12x12pdr ends
 vasa | Two-decked warship (regal ship), 64 guns | Kriegsschiff mit zwei Batteriedecks (Regalschiff), 64 Kanonen | 1628 | vasamuseet | 24x24pdr lower;24x24pdr upper;8x3pdr;2x1pdr
 resolution | Sloop of war, a former Whitby collier, 12 guns | Kriegssloop, ein früheres Kohlenschiff aus Whitby, 12 Kanonen
 frenchship | Storeship of the French navy | Versorgungsschiff der französischen Marine
@@ -364,6 +438,7 @@ icebreaker | Icebreaker | Eisbrecher
 bowring | Motor ship, strengthened for the ice | Motorschiff, für das Eis verstärkt
 polarstern | Research icebreaker | Forschungseisbrecher
 nautilus | Nuclear submarine | Atom-U-Boot
+triton | Nuclear submarine with radar | Atom-U-Boot mit Radar
 trieste | Bathyscaphe | Bathyscaph
 kontiki | Balsa raft | Balsafloß
 ra | Papyrus boat | Papyrusboot
@@ -444,3 +519,362 @@ krona-1676 | | | 1676 | tuxen | 34x36/30/24/12pdr lower;36x24pdr middle;36x12pdr
 fredericus-iv elephant-1710 | | | 1709 | tuxen | ?x36pdr lower
 dannebroge justitia tre-lover-1710 prinds-christian-1710 sophia-hedevig wenden dronning-louisa haffru beskjermer ebenetzer | | | 1709 | tuxen | ?x24pdr lower
 santisima-trinidad-1797 | Four-decked ship of the line, 136 guns | Vierdecker-Linienschiff, 136 Kanonen | 1797 | james2 | 30x36libra lower;32x18libra middle;32x12libra upper;32x8libra spar
+~dreadnought | Dreadnought, the first of her kind | Dreadnought, das erste Schiff dieser Art | 1906 | hw-dreadnought | 10x12in 5t2;24x12pdr s;5x18in tt
+~majestic | Majestic-class battleship | Linienschiff der Majestic-Klasse | 1895 | hw-majestic | 4x12in 2t2;12x6in c;16x12pdr s;5x18in tt
+~canopus | Canopus-class battleship | Linienschiff der Canopus-Klasse | 1899 | hw-canopus | 4x12in 2t2;12x6in c;10x12pdr s;4x18in tt
+~triumph | Swiftsure-class battleship | Linienschiff der Swiftsure-Klasse | 1904 | hw-triumph | 4x10in 2t2;14x7.5in c;14x14pdr s;2x18in tt
+sydney | Chatham-class light cruiser | Leichter Kreuzer der Chatham-Klasse | 1913 | hw-sydney | 8x6in s;2x21in tt
+goeben | Moltke-class battlecruiser | Großer Kreuzer der Moltke-Klasse | 1914 | an14 | 10x28cm 5t2;12x15cm c;4x50cm tt
+~emden08 | Dresden-class light cruiser | Kleiner Kreuzer der Dresden-Klasse | 1909 | hw-emden | 10x10.5cm s;8x5cm s;2x45cm tt
+konigsberg-1907 | Königsberg-class light cruiser of 1905 | Kleiner Kreuzer der Königsberg-Klasse von 1905 | 1907 | hw-konigsberg | 10x10.5cm s;8x5cm s;2x45cm tt
+~magdeburg | Magdeburg-class light cruiser | Kleiner Kreuzer der Magdeburg-Klasse | 1912 | hw-magdeburg | 12x10.5cm s;2x50cm tt
+~hindenburg | Derfflinger-class battlecruiser | Großer Kreuzer der Derfflinger-Klasse | 1917 | hw-hindenburg | 8x30.5cm 4t2;14x15cm c;4x8.8cm aa;4x60cm tt
+~blucher | Large armoured cruiser, single ship | Großer Panzerkreuzer, Einzelschiff | 1910 | hw-blucher | 12x21cm 6t2;8x15cm c;16x8.8cm s;4x45cm tt
+~maine | Second-class battleship, single ship | Linienschiff zweiter Klasse, Einzelschiff | 1895 | danfs | 4x10in 2t2;6x6in s
+~olympia | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1895 | danfs | 4x8in 2t2;10x5in s
+~texas | New York-class battleship | Schlachtschiff der New-York-Klasse | 1914 | danfs | 10x14in 5t2;21x5in c;4x21in tt
+~nevada | Nevada-class battleship | Schlachtschiff der Nevada-Klasse | 1916 | hw-nevada | 10x14in 2t3+2t2;21x5in c;2x21in tt
+~arizona | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-Klasse | 1916 | hw-arizona | 12x14in 4t3;22x5in c;2x21in tt
+~northcarolina | North Carolina-class battleship | Schlachtschiff der North-Carolina-Klasse | 1941 | hw-nc | 9x16in 3t3;20x5in 10t2
+~southdakota | South Dakota-class battleship | Schlachtschiff der South-Dakota-Klasse | 1942 | hw-sd | 9x16in 3t3;20x5in 10t2
+~alaska | Alaska-class large cruiser | Großer Kreuzer der Alaska-Klasse | 1944 | hw-alaska | 9x12in 3t3;12x5in 6t2;56x40mm aa
+~brooklyn43 ~stlouis43 | Brooklyn-class light cruiser | Leichter Kreuzer der Brooklyn-Klasse | 1938 | hw-brooklyn | 15x6in 5t3;8x5in aa
+~wichita | Heavy cruiser, single ship | Schwerer Kreuzer, Einzelschiff | 1939 | hw-wichita | 9x8in 3t3;8x5in aa
+~baltimore43 | Baltimore-class heavy cruiser | Schwerer Kreuzer der Baltimore-Klasse | 1943 | hw-baltimore | 9x8in 3t3;12x5in 6t2;48x40mm aa
+juneau | Atlanta-class light cruiser | Leichter Kreuzer der Atlanta-Klasse | 1942 | danfs | 16x5in 8t2;8x21in tt
+indianapolis | Portland-class heavy cruiser | Schwerer Kreuzer der Portland-Klasse | 1942 | danfs | 9x8in 3t3;8x5in aa
+~lexington | Lexington-class aircraft carrier | Flugzeugträger der Lexington-Klasse | 1927 | danfs | 8x8in 4t2;12x5in aa;~78 planes
+~shokaku | Shokaku-class aircraft carrier | Flugzeugträger der Shōkaku-Klasse | 1944 | oni222 | 16x12.7cm 8t2;~72 planes
+~shoho | Zuiho-class light aircraft carrier | Leichter Flugzeugträger der Zuihō-Klasse | 1942 | hw-shoho | 8x12.7cm 4t2;~30 planes
+~ryujo | Light aircraft carrier, single ship | Leichter Flugzeugträger, Einzelschiff | 1941 | hw-ryujo | 8x12.7cm 4t2;22x25mm aa;48 planes
+~hosho | Light aircraft carrier, single ship | Leichter Flugzeugträger, Einzelschiff | 1922 | hw-hosho | 4x5.5in s;2x3in aa;21 planes
+~junyo | Junyo-class aircraft carrier | Flugzeugträger der Junyō-Klasse | 1942 | hw-junyo | 12x12.7cm 6t2;24x25mm aa;53 planes
+~taiho | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1944 | hw-taiho | 12x10cm 6t2;51x25mm aa;~60 planes
+~shinano | Aircraft carrier, single ship | Flugzeugträger, Einzelschiff | 1944 | hw-shinano | 16x12.7cm 8t2;145x25mm aa;47 planes
+mutsu | Nagato-class battleship | Schlachtschiff der Nagato-Klasse | 1942 | oni41 | 8x16in 4t2;8x12.7cm aa
+takao | Takao-class heavy cruiser | Schwerer Kreuzer der Takao-Klasse | 1942 | oni41 | 10x20.3cm 5t2
+~potemkin | Battleship, single ship | Linienschiff, Einzelschiff | 1905 | nwepotemkin | 4x12in 2t2;16x6in c;14x75mm s;5x15in tt
+~petropavlovsk | Poltava-class battleship | Linienschiff der Poltawa-Klasse | 1899 | npoltava | 4x12in 2t2;8x15.2cm 4t2+4t1;2x45cm tt;4x38.1cm tt
+~varyag | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1901 | nvaryag | 12x15.2cm s;12x75mm s;6x38.1cm tt
+~viribus | Tegetthoff-class battleship | Schlachtschiff der Tegetthoff-Klasse | 1912 | an14 | 12x30.5cm 4t3;12x15cm c
+~averof | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1911 | averof | 4x23.4cm 2t2;8x19cm 4t2;14x75mm s;3x45cm tt
+~nielsjuel | Coast defence ship, single ship | Küstenpanzerschiff, Einzelschiff | 1923 | nniels | 10x14.9cm s;4x57mm aa;2x45cm tt
+~veneto | Littorio-class battleship | Schlachtschiff der Littorio-Klasse | 1940 |  | 9x38.1cm 3t3;12x15.2cm 4t3;12x9cm aa
+~richelieu | Richelieu-class battleship | Schlachtschiff der Richelieu-Klasse | 1940 |  | 8x38cm 2t4;9x15.2cm 3t3;12x10cm aa
+~dunkerque | Dunkerque-class battleship | Schlachtschiff der Dunkerque-Klasse | 1937 |  | 8x33cm 2t4;16x13cm 3t4+2t2
+nelson | Nelson-class battleship | Schlachtschiff der Nelson-Klasse | 1927 | kbismarck | 9x16in 3t3;12x6in 6t2
+~repulse | Renown-class battlecruiser | Schlachtkreuzer der Renown-Klasse | 1941 | renown | 6x15in 3t2;12x4in s;8x4in aa
+~belfast | Edinburgh-class light cruiser | Leichter Kreuzer der Edinburgh-Klasse | 1939 |  | 12x6in 4t3;12x4in 6t2;6x21in tt
+illustrious-1940 | Illustrious-class aircraft carrier | Flugzeugträger der Illustrious-Klasse | 1940 |  | 16x4.5in 8t2;~36 planes
+
+# Famous submarines, destroyers and boats
+@uspro https://www.usni.org/magazines/proceedings/2007/april/our-archive-uss-holland-ss-1 Proceedings, USS Holland
+@neu9 https://naval-encyclopedia.com/ww1/germany/u9-class.php Naval Encyclopedia, U 9 class
+@neu31 https://naval-encyclopedia.com/ww1/germany/u-31-class.php Naval Encyclopedia, U 31 class
+@rne11 https://rnsubs.co.uk/boats/subs/e-class/e11.html Barrow Submariners Association, HMS E11
+@rnuph https://rnsubs.co.uk/boats/subs/u-class/upholder.html Barrow Submariners Association, HMS Upholder
+@dwah https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wahoo-i.html Dictionary of American Naval Fighting Ships, Wahoo
+@npsur https://www.navypedia.org/ships/france/fr_ss_surcouf.htm Navypedia, Surcouf
+@npb1 https://www.navypedia.org/ships/japan/jap_ss_b1.htm Navypedia, B1 type submarines
+@npsto https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, STo type submarines
+@nps9 https://www.navypedia.org/ships/russia/ru_ss_sixbis.htm Navypedia, IX-bis series submarines
+@somsc http://www.sommergibili.com/scire.htm Sommergibili.com, Scirè
+@rnorz https://rnsubs.co.uk/boats/subs/the-9th-foltilla/orzel.html Barrow Submariners Association, Orzeł
+@dgw https://www.history.navy.mil/research/histories/ship-histories/danfs/g/george-washington-iii.html Dictionary of American Naval Fighting Ships, George Washington
+@rncon https://rnsubs.co.uk/index.php?PageID=925 Barrow Submariners Association, HMS Conqueror
+@bw212 https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/u-boot-klasse-212-a Bundeswehr, U-Boot-Klasse 212 A
+@ne26 https://naval-encyclopedia.com/ww1/uk/26-knotters.php Naval Encyclopedia, the 26-knotters
+@dward https://www.history.navy.mil/research/histories/ship-histories/danfs/w/ward.html Dictionary of American Naval Fighting Ships, Ward
+@hwcam https://www.historyofwar.org/articles/weapons_USS_Buchanan_DD131_HMS_Campbeltown.html History of War, USS Buchanan and HMS Campbeltown
+@ubpio https://uboat.net/allies/warships/ship/5423.html uboat.net, ORP Piorun
+@pwpt https://pacificwrecks.com/ship/ptboat/PT-109.html Pacific Wrecks, PT-109
+@nemas https://naval-encyclopedia.com/ww1/italy/motoscafo-armato-silurante.php Naval Encyclopedia, MAS boats
+@nhmtb https://www.nationalhistoricships.org.uk/register/486/mtb-102 National Historic Ships, MTB 102
+
+~turtle76 | One-man submarine | Einmann-Tauchboot | 1776
+~brandtaucher | Experimental submarine | Versuchs-Tauchboot | 1851
+~hunley | Submarine driven by hand | Unterseeboot mit Handantrieb | 1864
+~holland1900 | Submarine, first of the US Navy | Unterseeboot, das erste der US-Marine | 1900 | uspro | 1x18in tt;1x8in s
+~u9 | U 9-class submarine | U-Boot der U-9-Klasse | 1910 | neu9 | 4x45cm tt;1x3.7cm s
+~u35 | U 31-class submarine | U-Boot der U-31-Klasse | 1914 | neu31 | 4x50cm tt;1x8.8cm s
+~e11 | E-class submarine | Unterseeboot der E-Klasse | 1914 | rne11 | 5x45cm tt;1x12pdr s
+~upholder | U-class submarine | Unterseeboot der U-Klasse | 1940 | rnuph | 4x21in tt;1x3in s
+~gato42 | Gato-class submarine | Unterseeboot der Gato-Klasse | 1942 | dwah | 10x21in tt;1x3in s;2x20mm aa
+~surcouf | Cruiser submarine, single ship | U-Kreuzer, Einzelschiff | 1934 | npsur | 2x20.3cm 1t2;2x37mm aa;8x55cm tt;4x40cm tt
+~i19 | B1-type submarine | Unterseeboot des Typs B1 | 1941 | npb1 | 6x53cm tt;1x14cm s;2x25mm aa
+~i400 | Submarine aircraft carrier of the Sen Toku type | Unterseeischer Flugzeugträger des Typs Sen Toku | 1944 | npsto | 8x53cm tt;1x14cm s;10x25mm aa;3 planes
+~s13 | S-class submarine, series IX-bis | Unterseeboot der S-Klasse, Serie IX-bis | 1941 | nps9 | 6x53cm tt;1x10cm s;1x45mm aa
+~scire | Adua-class submarine, carrier of manned torpedoes | Unterseeboot der Adua-Klasse, Träger bemannter Torpedos | 1938 | somsc | 6x53cm tt
+~orzel | Orzeł-class submarine | Unterseeboot der Orzeł-Klasse | 1939 | rnorz | 12x55cm tt;1x10.5cm s;2x40mm aa
+~gwash | George Washington-class missile submarine | Raketen-U-Boot der George-Washington-Klasse | 1959 | dgw | 6x21in tt
+~k19 | Project 658 missile submarine | Raketen-U-Boot des Projekts 658 | 1961
+~conqueror | Churchill-class nuclear submarine | Atom-U-Boot der Churchill-Klasse | 1971 | rncon | 6x21in tt
+~kursk | Project 949A cruise missile submarine | U-Boot mit Marschflugkörpern, Projekt 949A | 1994
+~u212 | Type 212 A submarine | U-Boot der Klasse 212 A | 2005 | bw212 | 6x53.3cm tt
+~havock93 | Torpedo boat destroyer, the first of her kind | Torpedobootzerstörer, der erste seiner Art | 1894 | ne26 | 1x12pdr s;3x6pdr s;3x45cm tt
+~ward18 | Wickes-class destroyer | Zerstörer der Wickes-Klasse | 1941 | dward | 4x4in s;2x3in aa;12x21in tt
+~campbeltown42 | Town-class destroyer, rebuilt as an explosive ship | Zerstörer der Town-Klasse, zum Sprengschiff umgebaut | 1942 | hwcam | 1x12pdr s;8x20mm aa
+~piorun40 | N-class destroyer | Zerstörer der N-Klasse | 1941 | ubpio | 6x12cm 3t2;1x4in aa;5x21in tt
+~pt109 | Elco motor torpedo boat | Schnellboot der Elco-Werft | 1943 | pwpt | 1x37mm s;1x20mm aa;4x21in tt
+~mas15 | Motor torpedo boat | Schnellboot | 1918 | nemas | 2x45cm tt
+~mtb102 | Motor torpedo boat, prototype | Schnellboot, Prototyp | 1940 | nhmtb | 2x21in tt
+
+# Ships never finished or only planned
+@u-hw-ky https://www.historyofwar.org/articles/weapons_USS_Kentucky_BB66.html History of War, USS Kentucky
+@u-np-vv https://www.navypedia.org/ships/italy/it_bb_vittorio_veneto.htm Navypedia, Vittorio Veneto class
+@u-gn-h https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/index.html German Navy, Battleship H
+@u-ne-mack https://naval-encyclopedia.com/ww1/germany/mackensen-class-battlecruiser.php Naval Encyclopedia, Mackensen class
+@u-np-yorck https://www.navypedia.org/ships/germany/ger_bb_ersatz_york.htm Navypedia, Ersatz Yorck class
+@u-np-lion https://navypedia.org/ships/uk/brit_bb1_lion42.htm Navypedia, Lion class
+@u-ib-bb49 https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/bb49cl.htm US Naval Historical Center, South Dakota class
+@u-np-lex https://www.navypedia.org/ships/usa/us_bb_lexington.htm Navypedia, Lexington class
+@u-da-bb47 https://www.history.navy.mil/research/histories/ship-histories/danfs/w/washington--battleship-no--47-.html Dictionary of American Naval Fighting Ships, Washington (Battleship No. 47)
+@u-ns-58 https://www.navysite.de/cv/cv58.htm NavySite, USS United States (CVA 58)
+@u-ne-tosa https://naval-encyclopedia.com/ww1/japan/tosa-class-battleship.php Naval Encyclopedia, Tosa class
+@u-np-amagi https://www.navypedia.org/ships/japan/jap_bb_amagi.htm Navypedia, Amagi class
+@u-np-soyuz https://www.navypedia.org/ships/russia/ru_bb_sovetskiy_soyuz.htm Navypedia, Sovetskiy Soyuz class
+@u-np-kron https://www.navypedia.org/ships/russia/ru_bb_kronshtadt.htm Navypedia, Kronshtadt class
+@u-ri-82 https://russianships.info/eng/warships/project_82.htm Russianships.info, Project 82
+@u-np-izm https://www.navypedia.org/ships/russia/ru_bb_izmail.htm Navypedia, Izmail class
+@u-np-uly https://navypedia.org/ships/russia/ru_cv_ulyanovsk.htm Navypedia, Ulyanovsk
+@u-np-car https://navypedia.org/ships/italy/it_bb_caracciolo.htm Navypedia, Francesco Caracciolo class
+@u-mf-aq https://www.militaryfactory.com/ships/detail.php?ship_id=aquila-italian-aircraft-carrier Military Factory, Aquila
+@u-np-norm https://www.navypedia.org/ships/france/fr_bb_normandie.htm Navypedia, Normandie class
+@u-np-jof https://navypedia.org/ships/france/fr_cv_joffre.htm Navypedia, Joffre class
+@u-np-sal https://navypedia.org/ships/greece/gr_bb_salamis.htm Navypedia, Salamis
+@u-np-p https://navypedia.org/ships/germany/ger_bb_p.htm Navypedia, battlecruisers O, P and Q
+@u-gn-h44 https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/designs/h44/index.html German Navy, design H 44
+@u-np-xi https://navypedia.org/ships/germany/ger_ss_xi.htm Navypedia, type XI submarines
+@u-ne-g3 https://naval-encyclopedia.com/ww1/uk/g3-class-battlecruiser.php Naval Encyclopedia, G3 class
+@u-ne-n3 https://naval-encyclopedia.com/ww1/uk/n3-class-battleships.php Naval Encyclopedia, N3 class
+@u-gs-inc https://www.globalsecurity.org/military/world/europe/history/hms-incomparable-specs.htm GlobalSecurity.org, HMS Incomparable
+@u-gb-mal https://navygeneralboard.com/the-malta-class-the-carriers-that-never-were/ Navy General Board, The Malta class
+@u-gs-cva https://www.globalsecurity.org/military/world/europe/history/cva-01-hms-queen-elizabeth.htm GlobalSecurity.org, CVA-01
+@u-aam https://albertaaviationmuseum.com/operation-habbakuk-the-iceberg-aircraft-carrier/ Alberta Aviation Museum, Operation Habbakuk
+@u-hw-mon https://www.historyofwar.org/articles/weapons_montana_class_battleships.html History of War, Montana class battleships
+@u-ib-til https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/s-file/s584117c.htm US Naval Historical Center, design IV-2 of 30 January 1917
+@u-np-kii https://navypedia.org/ships/japan/jap_bb_kii.htm Navypedia, Kii class
+@u-ne-jap https://naval-encyclopedia.com/ww2/japan/battleships.php Naval Encyclopedia, Japanese battleships
+@u-ne-lyon https://naval-encyclopedia.com/ww1/france/lyon-class-battleship.php Naval Encyclopedia, Lyon class
+@u-me-als https://medium.com/@wows_historians/paper-ships-battleship-alsace-4b9ed3109151 Paper ships: Battleship Alsace
+@u-vu https://viribusunitis.ca/preliminary-designs---ersatz Viribus Unitis, designs of the Ersatz Monarch class
+@u-wr-1047 https://warshipsresearch.blogspot.com/2017/05/the-dutch-never-built-battle-cruiser-at.html Warships Research, the Dutch battlecruiser design
+~h39 | H-class battleship, design of 1939 | Schlachtschiff der H-Klasse, Entwurf von 1939 | 1939 | u-gn-h | 8x40.6cm 4t2;12x15cm 6t2;16x10.5cm 8t2
+~h44 | H-class battleship, design study of 1944 | Schlachtschiff der H-Klasse, Studie von 1944 | 1944 | u-gn-h44 | 8x50.8cm 4t2
+~o38 | O-class battlecruiser | Schlachtkreuzer der O-Klasse | 1939 | u-np-p | 6x38cm 3t2;6x15cm 3t2;8x10.5cm 4t2
+~u112 | Type XI B cruiser submarine | U-Kreuzer vom Typ XI B | 1939 | u-np-xi | 4x12.7cm 2t2;2x3.7cm aa;1x2cm aa;6x53.3cm tt
+~mackensen | Mackensen-class battlecruiser | Großer Kreuzer der Mackensen-Klasse | 1915 | u-ne-mack | 8x35cm 4t2;14x15cm c;8x8.8cm aa
+~ersatzyorck | Ersatz-Yorck-class battlecruiser | Großer Kreuzer der Ersatz-Yorck-Klasse | 1916 | u-np-yorck | 8x38cm 4t2;12x15cm c;8x8.8cm aa
+~lion39 | Lion-class battleship, design of 1938 | Schlachtschiff der Lion-Klasse, Entwurf von 1938 | 1939 | u-np-lion | 9x16in 3t3;16x5.25in 8t2;48x2pdr aa
+~g3 | G3-class battlecruiser | Schlachtkreuzer der G3-Klasse | 1921 | u-ne-g3 | 9x16in 3t3;16x6in 8t2
+~n3 | N3-class battleship | Schlachtschiff der N3-Klasse | 1921 | u-ne-n3 | 9x18in 3t3;16x6in 8t2
+~incomparable | Large battlecruiser, design for Admiral Fisher | Großer Schlachtkreuzer, Entwurf für Admiral Fisher | 1915 | u-gs-inc | 6x20in 3t2;15x4in 5t3;4x3in aa;8x21in tt
+~malta | Malta-class aircraft carrier | Flugzeugträger der Malta-Klasse | 1943 | u-gb-mal | ~90 planes
+~cva01 | Fleet aircraft carrier, project CVA-01 | Flottenflugzeugträger, Projekt CVA-01 | 1963 | u-gs-cva | ~45 planes
+~habakkuk | Aircraft carrier of ice, project Habakkuk | Flugzeugträger aus Eis, Projekt Habakuk | 1943 | u-aam | ~300 planes
+~sodak20 | South Dakota-class battleship of 1920 | Schlachtschiff der South-Dakota-Klasse von 1920 | 1920 | u-ib-bb49 | 12x16in 4t3;16x6in c
+~constellation20 | Lexington-class battlecruiser, design of 1919 | Schlachtkreuzer der Lexington-Klasse, Entwurf von 1919 | 1920 | u-np-lex | 8x16in 4t2;16x6in c;4x3in aa;8x21in tt
+~washington21 | Colorado-class battleship, never finished | Schlachtschiff der Colorado-Klasse, nie fertiggestellt | 1919 | u-da-bb47 | 8x16in 4t2
+~tillman | Maximum battleship, design IV-2 | Größtmögliches Schlachtschiff, Entwurf IV-2 | 1917 | u-ib-til | 15x18in 5t3
+~montana | Montana-class battleship | Schlachtschiff der Montana-Klasse | 1940 | u-hw-mon | 12x16in 4t3;20x5in 10t2;32x40mm aa;20x20mm aa
+~states58 | Aircraft carrier for heavy bombers, CVA-58 | Flugzeugträger für schwere Bomber, CVA-58 | 1949 | u-ns-58 | 8x5in s;6x3in aa;~55 planes
+~tosa | Tosa-class battleship | Schlachtschiff der Tosa-Klasse | 1920 | u-ne-tosa | 10x41cm 5t2;20x14cm c;4x7.6cm aa
+~amagi | Amagi-class battlecruiser | Schlachtkreuzer der Amagi-Klasse | 1920 | u-np-amagi | 10x41cm 5t2;16x14cm c;4x12cm aa;8x61cm tt
+kii | Kii-class battleship | Schlachtschiff der Kii-Klasse | 1921 | u-np-kii | 10x41cm 5t2;16x14cm c;4x12cm aa;8x61cm tt
+~no13 | No. 13-class battleship | Schlachtschiff der Klasse Nr. 13 | 1922 | u-ne-jap | 8x46cm 4t2;16x14cm c;8x12cm aa;8x61cm tt
+~a150 | Design A-150 battleship, Super Yamato | Schlachtschiff, Entwurf A-150, Super-Yamato | 1941 | u-ne-jap | 6x51cm 3t2
+~izmail | Izmail-class battlecruiser | Schlachtkreuzer der Ismail-Klasse | 1913 | u-np-izm | 12x35.6cm 4t3;24x13cm c
+~soyuz | Sovetsky Soyuz-class battleship, project 23 | Schlachtschiff der Sowjetski-Sojus-Klasse, Projekt 23 | 1938 | u-np-soyuz | 9x40.6cm 3t3;12x15.2cm 6t2;12x10cm 6t2;32x3.7cm aa
+~kronshtadt | Kronshtadt-class battlecruiser, project 69 | Schlachtkreuzer der Kronstadt-Klasse, Projekt 69 | 1939 | u-np-kron | 9x30.5cm 3t3;8x15.2cm 4t2;8x10cm 4t2;28x3.7cm aa
+~stalingrad | Stalingrad-class heavy cruiser, project 82 | Schwerer Kreuzer der Stalingrad-Klasse, Projekt 82 | 1951 | u-ri-82 | 9x30.5cm 3t3;12x13cm 6t2;24x4.5cm aa;40x2.5cm aa
+~ulyanovsk | Nuclear-powered aircraft carrier, project 1143.7 | Flugzeugträger mit Atomantrieb, Projekt 1143.7 | 1988 | u-np-uly | ~71 planes
+~caracciolo | Francesco Caracciolo-class battleship | Schlachtschiff der Francesco-Caracciolo-Klasse | 1914 | u-np-car | 8x38.1cm 4t2;12x15.2cm c;8x10.2cm aa;8x45cm tt
+~aquila | Aircraft carrier, rebuilt from a liner | Flugzeugträger, Umbau eines Passagierschiffs | 1941 | u-mf-aq | 8x13.5cm s;12x6.5cm aa;132x2cm aa;~50 planes
+~normandie14 | Normandie-class battleship | Schlachtschiff der Normandie-Klasse | 1913 | u-np-norm | 12x34cm 3t4;24x13.9cm c
+~lyon | Lyon-class battleship | Schlachtschiff der Lyon-Klasse | 1914 | u-ne-lyon | 16x34cm 4t4;24x13.9cm c
+~gascogne | Alsace-class battleship, design with nine guns | Schlachtschiff der Alsace-Klasse, Entwurf mit neun Geschützen | 1940 | u-me-als | 9x38cm 3t3
+~joffre | Joffre-class aircraft carrier | Flugzeugträger der Joffre-Klasse | 1938 | u-np-jof | 8x13cm 4t2;~40 planes
+~salamis | Greek battleship, built in Germany | Griechisches Schlachtschiff, in Deutschland gebaut | 1913 | u-np-sal | 8x35.6cm 4t2;12x15.2cm c;12x7.6cm s;5x50cm tt
+~ersatzmonarch | Ersatz-Monarch-class battleship | Schlachtschiff der Ersatz-Monarch-Klasse | 1914 | u-vu | 10x35cm 2t3+2t2;14x15cm c;8x9cm s;12x9cm aa;6x53.3cm tt
+~design1047 | Dutch battlecruiser, design 1047 | Niederländischer Schlachtkreuzer, Entwurf 1047 | 1940 | u-wr-1047 | 9x28.3cm 3t3;12x12cm 6t2;14x4cm 7t2;8x2cm aa
+aircraft-carrier-b | Graf Zeppelin-class aircraft carrier | Flugzeugträger der Graf-Zeppelin-Klasse | 1938 | |
+kentucky | Iowa-class battleship | Schlachtschiff der Iowa-Klasse | 1950 | u-hw-ky | 9x16in 3t3
+impero | Littorio-class battleship | Schlachtschiff der Littorio-Klasse | 1940 | u-np-vv | 9x38.1cm 3t3
+
+# Russian and Soviet ships of src/russianClasses.js
+@npnovg https://www.navypedia.org/ships/russia/ru_bb_novgorod.htm Navypedia, Novgorod
+@neruptr https://naval-encyclopedia.com/ww1/russia/petr-velikiy.php Naval Encyclopedia, Petr Velikiy
+@nprur95 https://www.navypedia.org/ships/russia/ru_cr_riurik.htm Navypedia, Rurik
+@nprossiya https://www.navypedia.org/ships/russia/ru_cr_rossiya.htm Navypedia, Rossiya
+@npgromo https://www.navypedia.org/ships/russia/ru_cr_gromoboy.htm Navypedia, Gromoboi
+@nptses https://www.navypedia.org/ships/russia/ru_bb_tsesarevich.htm Navypedia, Tsesarevich
+@npbayan https://www.navypedia.org/ships/russia/ru_cr_bayan.htm Navypedia, Bayan
+@npask https://navypedia.org/ships/russia/ru_cr_askold.htm Navypedia, Askold
+@npbog https://www.navypedia.org/ships/russia/ru_cr_bogatyr.htm Navypedia, Bogatyr
+@npnov01 https://navypedia.org/ships/russia/ru_cr_novik.htm Navypedia, Novik
+@lsozsok https://laststandonzombieisland.com/tag/sokol-class-destroyer/ Last Stand on Zombie Island, Sokol-class destroyers
+@npdelf http://www.navypedia.org/ships/russia/ru_ss_no113.htm Navypedia, Delfin
+@nprur09 https://www.navypedia.org/ships/russia/ru_cr_ryurik.htm Navypedia, Rurik
+@neandr https://naval-encyclopedia.com/ww1/russia/pervozvanny-class-battleships.php Naval Encyclopedia, Pervozvanny class
+@npnov13 https://www.navypedia.org/ships/russia/ru_dd_novik.htm Navypedia, Novik
+@npgang https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+@npmar https://navypedia.org/ships/russia/ru_bb_imperatritsa_maria.htm Navypedia, Imperatritsa Mariya class
+@nebars https://naval-encyclopedia.com/ww1/russia/submarines.php Naval Encyclopedia, Russian submarines
+@npkrab http://www.navypedia.org/ships/russia/ru_ss_krab.htm Navypedia, Krab
+~novgorod74 | Round coast defence ship | Rundes Küstenpanzerschiff | 1874 | npnovg | 2x279mm s;2x87mm s
+~petr77 | Turret ship, single ship | Turmschiff, Einzelschiff | 1877 | neruptr | 4x305mm 2t2
+~rurik95 | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1895 | nprur95 | 4x203mm s;16x152mm c;6x120mm s;10x47mm s;12x37mm s;6x38cm tt
+~rossiya | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1897 | nprossiya | 4x203mm s;16x152mm c;12x75mm s;20x47mm s;18x37mm s;5x38cm tt
+~gromoboi | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1899 | npgromo | 4x203mm c;16x152mm c;24x75mm s;12x47mm s;18x37mm s;4x38cm tt
+~retvizan | Battleship, single ship | Linienschiff, Einzelschiff | 1902
+~tsesarevich | Battleship, single ship | Linienschiff, Einzelschiff | 1903 | nptses | 4x305mm 2t2;12x152mm 6t2;20x75mm s;20x47mm s;8x37mm s;4x38.1cm tt
+~bayan | Bayan-class armoured cruiser | Panzerkreuzer der Bajan-Klasse | 1902 | npbayan | 2x203mm 2t1;8x152mm c;20x75mm s;8x47mm s;2x37mm s;2x38.1cm tt
+~askold | Protected cruiser, single ship | Geschützter Kreuzer, Einzelschiff | 1902 | npask | 12x152mm s;12x75mm s;2x63mm s;8x47mm s;2x37mm s;6x38.1cm tt
+bogatyr | Bogatyr-class protected cruiser | Geschützter Kreuzer der Bogatyr-Klasse | 1902 | npbog | 4x152mm 2t2;8x152mm s;12x75mm s;8x47mm s;10x37mm s;4x38.1cm tt
+~novik01 | Fast small cruiser, single ship | Schneller kleiner Kreuzer, Einzelschiff | 1901 | npnov01 | 6x120mm s;6x47mm s;2x37mm s;5x38.1cm tt
+~steregushchy03 | Destroyer of the enlarged Sokol class | Zerstörer der vergrößerten Sokol-Klasse | 1904 | lsozsok | 1x3in s;3x47mm s;2x15in tt
+~delfin | Submarine, single boat | Unterseeboot, Einzelboot | 1904 | npdelf | 2x38.1cm tt
+~rurik09 | Armoured cruiser, single ship | Panzerkreuzer, Einzelschiff | 1909 | nprur09 | 4x254mm 2t2;8x203mm 4t2;20x120mm c;4x47mm s;2x45cm tt
+~andrei | Andrei Pervozvanny-class battleship | Linienschiff der Andrei-Perwoswanny-Klasse | 1911 | neandr | 4x12in 2t2;8x8in 4t2;6x8in c;12x120mm c;2x47mm s
+~novik13 | Destroyer, first of a large series | Zerstörer, der erste einer großen Serie | 1913 | npnov13 | 4x102mm s;8x45cm tt
+~gangut | Gangut-class dreadnought | Großkampfschiff der Gangut-Klasse | 1914 | npgang | 12x305mm 4t3;16x120mm c;4x47mm s;4x45cm tt
+~mariya | Imperatritsa Mariya-class dreadnought | Großkampfschiff der Imperatriza-Marija-Klasse | 1915 | npmar | 12x305mm 4t3;20x130mm c;4x75mm s;4x47mm s;4x45cm tt
+~bars15 | Bars-class submarine | Unterseeboot der Bars-Klasse | 1915 | nebars | 4x457mm tt;1x63mm s;1x37mm s
+~krab | Minelaying submarine, single boat | U-Minenleger, Einzelboot | 1915 | npkrab | 4x45cm tt;1x37mm s
+
+# Soviet and later Russian ships of src/sovietClasses.js
+@npadnak https://www.navypedia.org/ships/russia/ru_cr_admiral_nakhimov.htm Navypedia, Admiral Nakhimov class
+@nesovcr https://naval-encyclopedia.com/ww2/ussr/cruisers.php Naval Encyclopedia, Soviet cruisers
+@npkirov https://www.navypedia.org/ships/russia/ru_cr_kirov.htm Navypedia, Kirov class
+@npgorky http://www.navypedia.org/ships/russia/ru_cr_maxim_gorkiy.htm Navypedia, Maxim Gorky class
+@nplening https://www.navypedia.org/ships/russia/ru_dd_leningrad.htm Navypedia, Leningrad class
+@nptash https://www.navypedia.org/ships/russia/ru_dd_tashkent.htm Navypedia, Tashkent
+@npgnev https://www.navypedia.org/ships/russia/ru_dd_gnevnyy.htm Navypedia, Gnevny class
+@npstor https://www.navypedia.org/ships/russia/ru_dd_storozhevoy.htm Navypedia, Storozhevoy class
+@npurag https://navypedia.org/ships/russia/ru_es_uragan.htm Navypedia, Uragan class
+@npdek https://navypedia.org/ships/russia/ru_ss_di.htm Navypedia, Series I submarines
+@npl3 https://www.navypedia.org/ships/russia/ru_ss_lii.htm Navypedia, Series II submarines
+@nesovss https://naval-encyclopedia.com/ww2/ussr/submarines.php Naval Encyclopedia, Soviet submarines
+@npk21 http://www.navypedia.org/ships/russia/ru_ss_kxiv.htm Navypedia, Series XIV submarines
+@npmo4 https://www.navypedia.org/ships/russia/ru_cf_mo4.htm Navypedia, MO-4 type
+@npg5 https://www.navypedia.org/ships/russia/ru_cf_g5.htm Navypedia, G-5 type
+@np1124 https://www.navypedia.org/ships/russia/ru_cf_1124.htm Navypedia, project 1124
+~marat | Gangut-class dreadnought, rebuilt | Großkampfschiff der Gangut-Klasse, umgebaut | 1939 | npgang | 12x305mm 4t3;16x120mm c;6x76mm aa;4x45cm tt
+~parizhskaya | Gangut-class dreadnought, rebuilt | Großkampfschiff der Gangut-Klasse, umgebaut | 1939 | npgang | 12x305mm 4t3;16x120mm c;6x76mm aa;4x45cm tt
+~chervona | Svetlana-class light cruiser | Leichter Kreuzer der Swetlana-Klasse | 1927 | npadnak | 15x130mm s;4x75mm aa
+~kavkaz | Light cruiser, single ship | Leichter Kreuzer, Einzelschiff | 1932 | nesovcr | 4x180mm 4t1;4x100mm aa;4x45mm aa;4x12.7mm aa;12x533mm tt
+~kirov38 | Kirov-class cruiser, project 26 | Kreuzer der Kirow-Klasse, Projekt 26 | 1938 | npkirov | 9x180mm 3t3;6x100mm aa;6x45mm aa;4x12.7mm aa;6x533mm tt
+~gorky | Maxim Gorky-class cruiser, project 26bis | Kreuzer der Maxim-Gorki-Klasse, Projekt 26bis | 1940 | npgorky | 9x180mm 3t3;6x100mm aa;9x45mm aa;4x12.7mm aa;6x533mm tt
+~leningrad | Leningrad-class flotilla leader | Flottillenführer der Leningrad-Klasse | 1936 | nplening | 5x130mm s;2x76mm aa;2x45mm aa;4x12.7mm aa;8x533mm tt
+~tashkent | Flotilla leader, single ship | Flottillenführer, Einzelschiff | 1941 | nptash | 6x130mm 3t2;6x37mm aa;6x12.7mm aa;9x533mm tt
+~gnevny | Gnevny-class destroyer, project 7 | Zerstörer der Gnewny-Klasse, Projekt 7 | 1938 | npgnev | 4x130mm s;2x76mm aa;2x45mm aa;2x12.7mm aa;6x533mm tt
+~storozhevoy | Storozhevoy-class destroyer, project 7U | Zerstörer der Storoschewoi-Klasse, Projekt 7U | 1941 | npstor | 4x130mm s;2x76mm aa;3x45mm aa;4x12.7mm aa;6x533mm tt
+~uragan | Uragan-class guard ship | Wachschiff der Uragan-Klasse | 1930 | npurag | 2x102mm s;3x450mm tt
+~dekabrist | Submarine, series I | Unterseeboot, Serie I | 1930 | npdek | 8x533mm tt;1x102mm s;1x37mm aa
+~l3 | Minelaying submarine, series II | U-Minenleger, Serie II | 1933 | npl3 | 6x533mm tt;1x102mm s;1x45mm aa
+~shch307 | Shchuka-class submarine, series V-bis-2 | Unterseeboot der Schtschuka-Klasse, Serie V-bis-2 | 1935 | nesovss | 6x533mm tt;2x45mm s
+~m35 | Malyutka-class submarine, series XII | Unterseeboot der Maljutka-Klasse, Serie XII | 1941 | nesovss | 2x533mm tt;1x45mm s
+~k21 | Cruiser submarine, series XIV | U-Kreuzer, Serie XIV | 1940 | npk21 | 10x533mm tt;2x100mm s;2x45mm aa
+~mo4 | Small submarine chaser | Kleiner U-Boot-Jäger | 1936 | npmo4 | 2x45mm s;2x12.7mm aa
+~g5 | Motor torpedo boat | Torpedoschnellboot | 1934 | npg5 | 2x533mm tt
+~bk1124 | Armoured river boat | Gepanzertes Flussboot | 1936 | np1124 | 2x76mm 2t1
+
+# Soviet and later Russian ships of src/coldWarClasses.js
+@npsverd https://www.navypedia.org/ships/russia/ru_cr_sverdlov.htm Navypedia, Sverdlov class
+@npskor https://www.navypedia.org/ships/russia/ru_dd_smelyy.htm Navypedia, Skory class
+@npgroz https://www.navypedia.org/ships/russia/ru_cr_groznyy.htm Navypedia, Grozny class
+@npkash https://www.navypedia.org/ships/russia/ru_dd_komsomolets_ukrainy.htm Navypedia, Komsomolets Ukrainy class
+@npmosk https://www.navypedia.org/ships/russia/ru_cr_moskva.htm Navypedia, Moskva class
+@npkara https://www.navypedia.org/ships/russia/ru_cr_nikoayev.htm Navypedia, Nikolayev class
+@npkiev https://www.navypedia.org/ships/russia/ru_cv_kiev.htm Navypedia, Kiev class
+@npkuzn https://www.navypedia.org/ships/russia/ru_cv_kuznetsov.htm Navypedia, Admiral Kuznetsov
+@npkir80 https://www.navypedia.org/ships/russia/ru_cr_kirov80.htm Navypedia, Kirov class
+@npslav https://www.navypedia.org/ships/russia/ru_cr_slava.htm Navypedia, Slava class
+@ntudal https://www.naval-technology.com/projects/udaloy-class/ Naval Technology, Udaloy class
+@ntsovr https://www.naval-technology.com/projects/sovremenny/ Naval Technology, Sovremenny class
+@npkriv https://www.navypedia.org/ships/russia/ru_es_bditelnyy.htm Navypedia, Bditelny class
+@npkomar https://www.navypedia.org/ships/russia/ru_cf_r63.htm Navypedia, project 183R
+@nposa https://www.navypedia.org/ships/russia/ru_cf_r141.htm Navypedia, project 205
+@nps61 https://www.navypedia.org/ships/russia/ru_ss_s61.htm Navypedia, project 613
+@npb94 https://www.navypedia.org/ships/russia/ru_ss_b94.htm Navypedia, project 641
+@npk3 https://www.navypedia.org/ships/russia/ru_ss_k3.htm Navypedia, project 627
+@npk137 https://www.navypedia.org/ships/russia/ru_ss_k137.htm Navypedia, project 667A
+@npk64 https://www.navypedia.org/ships/russia/ru_ss_k64.htm Navypedia, project 705
+@npk278 https://www.navypedia.org/ships/russia/ru_ss_k278.htm Navypedia, project 685
+@npk284 https://www.navypedia.org/ships/russia/ru_ss_k284.htm Navypedia, project 971
+@nptk208 https://www.navypedia.org/ships/russia/ru_ss_tk208.htm Navypedia, project 941
+~kutuzov | Sverdlov-class cruiser, project 68bis | Kreuzer der Swerdlow-Klasse, Projekt 68bis | 1954 | npsverd | 12x152mm 4t3;12x100mm aa;32x37mm aa;10x533mm tt
+~skory | Skory-class destroyer, project 30bis | Zerstörer der Skory-Klasse, Projekt 30bis | 1950 | npskor | 4x130mm 2t2;2x85mm aa;7x37mm aa;10x533mm tt
+~grozny | Kynda-class missile cruiser, project 58 | Raketenkreuzer der Kynda-Klasse, Projekt 58 | 1962 | npgroz | 4x76mm 2t2;6x533mm tt
+~smetlivy | Kashin-class destroyer, project 61 | Zerstörer der Kashin-Klasse, Projekt 61 | 1969 | npkash | 4x76mm 2t2;5x533mm tt
+~moskva67 | Helicopter cruiser, project 1123 | Hubschrauberkreuzer, Projekt 1123 | 1967 | npmosk | 4x57mm 2t2;10x533mm tt
+~kerch | Kara-class cruiser, project 1134B | Kreuzer der Kara-Klasse, Projekt 1134B | 1974 | npkara | 4x76mm 2t2;24x30mm aa;10x533mm tt
+~kiev | Aircraft-carrying cruiser, project 1143 | Flugzeugkreuzer, Projekt 1143 | 1975 | npkiev | 4x76mm 2t2
+~kuznetsov | Aircraft carrier, project 11435 | Flugzeugträger, Projekt 11435 | 1990 | npkuzn | 36x30mm aa
+~kirov80 | Nuclear missile cruiser, project 1144 | Atomgetriebener Raketenkreuzer, Projekt 1144 | 1980 | npkir80 | 2x100mm s
+~moskva82 | Slava-class missile cruiser, project 1164 | Raketenkreuzer der Slawa-Klasse, Projekt 1164 | 1982 | npslav | 2x130mm 1t2;36x30mm aa;10x533mm tt
+~udaloy | Udaloy-class destroyer, project 1155 | Zerstörer der Udaloi-Klasse, Projekt 1155 | 1980 | ntudal | 2x100mm s;8x533mm tt
+~sovremenny | Sovremenny-class destroyer, project 956 | Zerstörer der Sowremenny-Klasse, Projekt 956 | 1980 | ntsovr | 4x130mm 2t2;4x533mm tt
+~krivak | Krivak-class guard ship, project 1135 | Wachschiff der Krivak-Klasse, Projekt 1135 | 1973 | npkriv | 4x76mm 2t2;8x533mm tt
+~komar | Komar-class missile boat, project 183R | Raketenschnellboot der Komar-Klasse, Projekt 183R | 1959 | npkomar | 2x25mm aa
+~osa | Osa-class missile boat, project 205 | Raketenschnellboot der Osa-Klasse, Projekt 205 | 1960 | nposa | 4x30mm aa
+~s363 | Whiskey-class submarine, project 613 | Unterseeboot der Whiskey-Klasse, Projekt 613 | 1957 | nps61 | 6x533mm tt
+~b59 | Foxtrot-class submarine, project 641 | Unterseeboot der Foxtrot-Klasse, Projekt 641 | 1961 | npb94 | 10x533mm tt
+~k3 | November-class nuclear submarine, project 627 | Atom-U-Boot der November-Klasse, Projekt 627 | 1958 | npk3 | 8x533mm tt
+~k219 | Yankee-class missile submarine, project 667A | Raketen-U-Boot der Yankee-Klasse, Projekt 667A | 1971 | npk137 | 4x533mm tt;2x400mm tt
+~k64 | Alfa-class nuclear submarine, project 705 | Atom-U-Boot der Alfa-Klasse, Projekt 705 | 1971 | npk64 | 6x533mm tt
+~k278 | Nuclear submarine for great depths, project 685 | Atom-U-Boot für große Tiefen, Projekt 685 | 1983 | npk278 | 6x533mm tt
+~k284 | Akula-class nuclear submarine, project 971 | Atom-U-Boot der Akula-Klasse, Projekt 971 | 1984 | npk284 | 8x533mm tt
+~tk208 | Typhoon-class missile submarine, project 941 | Raketen-U-Boot der Typhoon-Klasse, Projekt 941 | 1981 | nptk208 | 6x533mm tt
+~yermak | Arctic icebreaker | Arktischer Eisbrecher | 1899
+~krassin | Arctic icebreaker | Arktischer Eisbrecher | 1917
+~lenin59 | Nuclear icebreaker | Atomeisbrecher | 1959
+~arktika | Nuclear icebreaker of the Arktika class | Atomeisbrecher der Arktika-Klasse | 1975
+# Merchant ships and other civil vessels
+@asmejob https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/engineering%20history/landmarks/98-ss-jeremiah-o-brien-1943.pdf ASME, Landmark brochure of the Jeremiah O’Brien (PDF)
+~gluckauf | Oil tanker | Öltanker | 1886
+~robin | Steam coaster | Küstendampfer | 1890
+~montblanc | Tramp steamer | Trampdampfer | 1899
+~liberty | Liberty ship | Liberty-Schiff | 1943 | asmejob | 1x5in s;1x3in s;8x20mm aa
+~pendleton | T2 tanker | T2-Tanker | 1944
+~idealx | First container ship, rebuilt T2 tanker | Erstes Containerschiff, umgebauter T2-Tanker | 1956
+~gatewaycity | First cellular container ship | Erstes Vollcontainerschiff | 1957
+~fitzgerald | Ore freighter of the Great Lakes | Erzfrachter der Großen Seen | 1958
+~capsandiego | General cargo ship | Stückgutfrachter | 1962
+~savannah62 | Nuclear cargo and passenger ship | Atomgetriebenes Fracht- und Fahrgastschiff | 1962
+~methaneprincess | Liquid gas carrier | Flüssiggastanker | 1964
+~torreycanyon | Supertanker | Supertanker | 1959
+~elbeexpress | Container ship of the first generation | Containerschiff der ersten Generation | 1968
+~jahreviking | Supertanker, the longest ship ever built | Supertanker, das längste je gebaute Schiff | 1979
+~exxonvaldez | Oil tanker | Öltanker | 1986
+~bergestahl | Ore carrier | Erzfrachter | 1986
+~emma | Container ship | Containerschiff | 2006
+~mozah | Liquid gas carrier of the Q-Max size | Flüssiggastanker der Größe Q-Max | 2008
+~valebrasil | Ore carrier of the Valemax size | Erzfrachter der Größe Valemax | 2011
+~fremantle | Car carrier | Autotransporter | 2013
+~dali | Container ship | Containerschiff | 2015
+~evergiven | Container ship | Containerschiff | 2018
+~mscirina | Container ship | Containerschiff | 2023
+
+# Civil vessels
+~drottning | Train ferry | Eisenbahnfähre | 1909
+~jfk | Passenger and car ferry | Personen- und Autofähre | 1965
+~estonia | Car ferry | Autofähre | 1980
+~margaret | Hovercraft ferry | Luftkissenfähre | 1968
+~concordia | Cruise ship | Kreuzfahrtschiff | 2006
+~icon | Cruise ship | Kreuzfahrtschiff | 2023
+~viola | Steam trawler | Dampftrawler | 1906
+~corsair | Side trawler | Seitentrawler | 1960
+~fairtry | Factory stern trawler | Heckfabriktrawler | 1954
+~fukuryu | Wooden tuna boat | Hölzernes Thunfischboot | 1947
+~actor | Whale catcher | Walfangboot | 1950
+~hercules | Ocean tug | Hochseeschlepper | 1907
+~seefalke | Ocean salvage tug | Hochsee-Bergungsschlepper | 1924
+~harvey | Fireboat | Feuerlöschboot | 1931
+~marwede | Sea rescue cruiser | Seenotrettungskreuzer | 2003
+~ambrose | Lightship | Feuerschiff | 1907
+~elbe1 | Lightship | Feuerschiff | 1948
+~meteor25 | Research and survey ship | Forschungs- und Vermessungsschiff | 1925
+~calypso | Research ship | Forschungsschiff | 1950
+~glomar | Drilling and research ship | Bohr- und Forschungsschiff | 1968
+~rainbow | Campaign ship | Aktionsschiff | 1978

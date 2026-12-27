@@ -1,18 +1,23 @@
 // Packs the 3D sea battles of the website for Apple TV: ship models, flags, coasts and the course of every ship.
 // The shaders become Metal code, so the water, sky, ships and smoke stay those of the website.
+import {noise as pelt,relief as pelts} from '../src/biology/creature.js'
+import {kinds as tissues} from '../src/biology/tissue.js'
 import {mkdir,readFile,writeFile as write} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
 import {loadBattle} from '../src/battles/index.js'
 import {sceneFleet} from '../src/seaScenes.js'
+import {battleDrive,motorOf} from '../src/motors.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
-const inner={'shipModel.js':'export {classes,row,pitch}','seaLight.js':'export {hours}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders,AFT} from './shipStage.js'
+const inner={'shipModel.js':'export {classes,row,pitch}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders,AFT} from './shipStage.js'
 export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
 export {classes,modelOf,lookOf,formOf,ownKind,row,pitch} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
-export {isSteel,steelYard,steelPoints} from './steelShip.js'
+export {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
+export {craftFittings} from './craftFittings.js'
+export {plans} from './smallCraftPlans.js'
 export {planeLength} from './aircraft.js'
 export {isOared,armsOf} from './oaredShip.js'
 export {seaArrows} from './seaArrows.js'`}
@@ -76,13 +81,13 @@ async function sources(){
 
 // Metal ---------------------------------------------------------------------------
 const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['float4x4','uShadowFrom'],...['uSun','uSunColour','uZenith','uHorizon','uEye','uFlashAt'].map(n=>['float3',n]),
-  ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
+  ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float4','uShot'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
 const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop'],['float','uPitch']]
 const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged'],uSide:['texture2d<float>',5,'edged'],uCloth:['texture2d<float>',6,'edged']}
-const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
-const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
-const once=a=>a.filter((v,i)=>a.findIndex(w=>w.name===v.name)===i)
-const struct=(name,fields)=>`struct ${name} {${fields.map(([t,n,k])=>`${t} ${n}${k?`[${k}]`:''};`).join(' ')}};\n`
+export const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
+export const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
+export const once=a=>a.filter((v,i)=>a.findIndex(w=>w.name===v.name)===i)
+export const struct=(name,fields)=>`struct ${name} {${fields.map(([t,n,k])=>`${t} ${n}${k?`[${k}]`:''};`).join(' ')}};\n`
 function body(source,ship){
   let s=source.replace(/(flat )?(varying|attribute|uniform) [^;]+;(\s*\/\/[^\n]*)?/g,'').replace(/precision \w+ \w+;/g,'').replace(/\bmodelMatrix\*/g,'')
     .replace(/#include <tonemapping_fragment>/g,'gl_FragColor.rgb=filmic(gl_FragColor.rgb*uExposure);').replace(/#include <colorspace_fragment>/g,'gl_FragColor.rgb=display(gl_FragColor.rgb);')
@@ -98,6 +103,12 @@ function body(source,ship){
   s=s.replace(/\buView\b/g,'view_')
   if(ship)for(const [,n] of kitFields)s=s.replace(new RegExp('\\b'+n+'\\b','g'),'kit_.'+n)
   return s
+}
+/** The app draws barrels, wheels and propellers of a stand one by one, each with a view of its own, and the shadow with that of the sun. */
+const moving=material=>{
+  const of='projectionMatrix*viewMatrix*vec4(vWorld,1.)'
+  if(material.vertexShader.split(of).length!==2)throw Error('The shader of src/shipStage.js has changed, see moving() in scripts/tv-sea.mjs')
+  return {...material,vertexShader:'uniform mat4 uView;'+material.vertexShader.replace(of,'uView*vec4(vWorld,1.)')}
 }
 /** One vertex and one fragment function. given: what a vertex holds, in the order of the packed file; each: what an instance holds. */
 function metal(name,material,given,each=[],{ship=false,flip=false,points=false}={}){
@@ -120,7 +131,7 @@ ${body(vertexOnly(v),ship).replace(/#define LINES/,'')}
 };
 struct Fragment {
 constant Light &light_;${ship?' constant Kit &kit_;':''} ${maps.map(([n,[t]])=>`${t} ${n};`).join(' ')}
-${varying.map(q=>`${q.type} ${q.name};`).join(' ')} bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+${varying.map(q=>`${q.type} ${q.name};`).join(' ')} bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 ${body(f,ship)}
 };
 ${lines?'#undef LINES\n':''}vertex Out ${name}Vertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],${each.length?'const device Each *all [[buffer(1)]],':''}${heads},constant float4x4 &view_ [[buffer(4)]]) {
@@ -132,7 +143,7 @@ ${lines?'#undef LINES\n':''}vertex Out ${name}Vertex(uint id [[vertex_id]],uint 
 }
 fragment float4 ${name}Ink(Out in [[stage_in]],bool front [[front_facing]],${points?'float2 spot [[point_coord]],':''}${heads}${maps.map(([n,[t,i]])=>`,${t} ${n} [[texture(${i})]]`).join('')}) {
   Fragment m{light_,${ship?'kit_,':''}${maps.map(q=>q[0]).join(',')}};
-  ${varying.map(q=>`m.${q.name}=in.${q.name};`).join('')}m.gl_FrontFacing=front;${points?'m.gl_PointCoord=spot;':''}
+  ${varying.map(q=>`m.${q.name}=in.${q.name};`).join('')}m.gl_FrontFacing=front;m.gl_FragCoord=in.place;${points?'m.gl_PointCoord=spot;':''}
   m.paint();
   return m.gl_FragColor;
 }
@@ -155,18 +166,11 @@ const card={vertexShader:'attribute vec3 position;attribute vec2 uv;varying vec2
   fragmentShader:'varying vec2 vUv2;uniform sampler2D uSide;void main(){gl_FragColor=texture2D(uSide,vUv2);\n#include <colorspace_fragment>\n}'}
 const shadow={vertexShader:card.vertexShader,fragmentShader:'varying vec2 vUv2;void main(){float r=(length(vUv2-.5)*128.-10.)/54.;gl_FragColor=vec4(0.,0.,0.,r<.55?mix(.62,.32,clamp(r/.55,0.,1.)):mix(.32,0.,clamp((r-.55)/.45,0.,1.)));}'}
 const ground={vertexShader:'attribute vec3 position;varying vec2 vUv2;void main(){vUv2=position.xy*.5+.5;gl_Position=vec4(position.xy,.99999,1.);}',
-  fragmentShader:'varying vec2 vUv2;void main(){vec2 p=(vUv2-vec2(.5,.7))/vec2(1.2,.9);gl_FragColor=vec4(mix(vec3(.973,.98,.976),vec3(.875,.91,.91),clamp(length(p),0.,1.)),1.);}'}
+  fragmentShader:'varying vec2 vUv2;void main(){vec2 p=(vUv2-vec2(.5,.7))/vec2(1.2,.9);gl_FragColor=vec4(mix(mix(vec3(.973,.98,.976),vec3(.875,.91,.91),clamp(length(p),0.,1.)),mix(vec3(.106,.133,.149),vec3(.043,.059,.071),clamp(length(p),0.,1.)),uRain),1.);}'}
 // The light functions that a vertex shader never calls would need textures there.
 const vertexOnly=s=>s
-const head=`// Made by scripts/tv-sea.mjs from the sea shaders in src. Change those, not this file.
-#include <metal_stdlib>
-using namespace metal;
-namespace sea {
-constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
-constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
-constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
-${struct('Light',lightFields)}${struct('Kit',kitFields)}
-static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
+/** What the shaders of the website call and Metal does not have. */
+export const helpers=`static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
 static float glmod(float a,float b) {return a-b*floor(a/b);}
 static float3 glmod(float3 a,float3 b) {return a-b*floor(a/b);}
 template<typename T> static T greaterThanOf(T a,T b) {return T(a>b);}
@@ -184,6 +188,15 @@ static float3 filmic(float3 c) {
     return saturate(back*c);
 }
 `
+const head=`// Made by scripts/tv-sea.mjs from the sea shaders in src. Change those, not this file.
+#include <metal_stdlib>
+using namespace metal;
+namespace sea {
+constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
+constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
+constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
+${struct('Light',lightFields)}${struct('Kit',kitFields)}
+${helpers}`
 
 /** out is the folder of the packed files, shaders the file for the Metal code. Either can be left out. */
 export async function packSea(out,battles,shaders,models={},measured={}){
@@ -217,7 +230,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     }
     const steps=a=>{let last=0;return Buffer.from(Int32Array.from(a,v=>{const by=v-last;last=v;return by}).buffer)}
     const f3='float3',hull=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aHome'],['float','aBillow'],['colour','aColour'],['bytes','aId']],rope=[[f3,'position'],['colour','aColour'],['bytes','aId']]
-    const berth=['iPlace','iTurn','iTrim','iFall','iTop','iSet'].map(n=>['float4',n]),yard=M.shipYard(scene,light,1)
+    const berth=['iPlace','iTurn','iTrim','iFall','iTop','iSet'].map(n=>['float4',n]),shot={value:new T.Vector4(-1,0,0,0)},yard=M.shipYard(scene,light,1,shot)
     // Of the hulls by navy and time only those that a battle or the register shows.
     const shown=new Set([...battles.flatMap(b=>b.sea.ships),...Object.values(models),...Object.values(measured)].map(s=>M.modelOf[M.formOf(s)]?.[0]))
     const kinds=Object.fromEntries(Object.entries(M.classes).filter(([name,c])=>!c.form||shown.has(name)).map(([name])=>[name,Object.entries(M.modelOf).find(([,[n]])=>n===name)[0]]))
@@ -250,7 +263,14 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     }
     // Steel ships: one model for each class that sails in a battle.
     const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
-    const own={value:null},steel=M.steelYard(scene,light,1,own,own),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
+    // Flags that the sheet does not have are painted into the model, as in src/shipStage.js and src/smallCraft.js.
+    const painted=new Set(Object.values(models).filter(m=>m.flag==='own').map(m=>m.kind)),near=(kit,c,name)=>{
+      const flag=c.flies||M.plans[name]?.banner?.[0]
+      if(!painted.has(name)||!flag)return
+      const {ensign:[x,y,z=0],flag:h}=M.steelPoints(name)
+      M.craftFittings(kit).banner(flag,[x,y+h/2,z],h)
+    }
+    const own={value:null},steel=M.steelYard(scene,light,1,own,own,shot,{near}),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
     // The register shows more of them than the battles.
     for(const {kind} of Object.values(models))if(kind&&M.isSteel(kind))classes.add(kind)
     // The planes over a battle come from the same yard, with their bombs and torpedoes.
@@ -291,6 +311,8 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       M.rainfall(scene,light);code+=metal('rain',last().material,[[f3,'position'],['float','aEnd']])
       M.lanterns(scene,light,1);code+=metal('lantern',last().material,[['float4','position']],[],{points:true})
       M.seaSmoke(scene,light,1);code+=metal('smoke',last().material,corner,puff)
+      // The guns of a stand fire before a light page, on which their clouds are thicker.
+      M.seaSmoke(scene,light,1,true);code+=metal('cloud',last().material,corner,puff)
       M.seaArrows(scene,light,1);code+=metal('arrow',last().material,[['float','aTail']],[['float4','aFrom'],['float4','aGo']])
       const corners=[[f3,'position'],[f3,'normal'],['float2','uv'],[f3,'aColour'],['float','aKind']],{stand,resin}=M.standShaders
       // The skins of the early aircraft on their stands, as sheet() of src/earlyPlaneModel.js paints them: linen over ribs, corrugated metal, sheets of metal, and letters without a ground.
@@ -300,6 +322,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
   else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,smoothstep(.35,1.1,f));gloss=.7;}
   else if(kind==10){vec2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=vec2(1.-smoothstep(.008+f.x*.4,.02+f.x*1.2,g.x),1.-smoothstep(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-smoothstep(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){vec4 s=texture2D(uSide,q);if(s.a<.5)discard;c=s.rgb;gloss=.2;}
+  else if(kind==18)gloss=1.6;
   else if(kind>=12){
     // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
     int k=kind-12;vec2 qx=dFdx(q),qy=dFdy(q),size=vec2(.875/6.,.875);
@@ -313,9 +336,62 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
   }
 `+plain)
-      const shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+vertexShader,fragmentShader})
-      code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
-      code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:resin[1]},[[f3,'position'],[f3,'normal'],['float','aLift']])
+      // The clear lacquer of the cars mirrors the sky, more so at its edges.
+      const mirror='  if(kind==6){vec3 r=reflect(-view,n);',end='  gl_FragColor=vec4(colour,1.);'
+      if(stand[1].split(mirror).length!==2||stand[1].split(end).length!==2)throw Error('Mirror or end not found in the shader of the stand')
+      stand[1]=stand[1].replace(mirror,'  if(kind==18){vec3 r=reflect(-view,n);colour+=skyColour(vec3(r.x,abs(r.y),r.z))*(.05+.6*edge);}\n'+mirror)
+      const pane=[stand[0],stand[1].replace(end,'  gl_FragColor=vec4(colour,clamp(q.x+.5*edge,0.,1.));')]
+      // The recoil of the models built from plans, what was found of a wreck and the dry inside of its hull are left out in the app.
+      const bare=code=>code.replace(/#ifdef (GUNS|FINDS|OPEN)[^]*?#endif\n/g,''),shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+bare(vertexShader),fragmentShader:bare(fragmentShader)})
+      code+=metal('stand',moving(shaded(stand)),corners)+metal('pane',moving(shaded(pane)),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
+      // The parts of an invention, see src/tv/invention.js: each has its place, its colour, light of its own and the lamp that shines on it.
+      // Kind 20 is a sheet of paper or glass with a picture, 21 a picture that shines by itself, 22 a halo that faces the viewer.
+      const swap=(code,...pairs)=>pairs.reduce((code,[from,to])=>{if(code.split(from).length!==2)throw Error('Not found in the shader of the stand: '+from);return code.replace(from,()=>to)},code)
+      const used=[swap(bare(stand[0]),['void main(){','attribute vec4 iX,iY,iZ,iTint,iGlow,iLamp,iShine;varying vec4 vGlow,vLamp,vShine;varying float vRough;\nvoid main(){'],
+        ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));if(aKind>21.5){vec3 at=vec3(iX.w,iY.w,iZ.w),f=normalize(uEye-at),r=normalize(cross(vec3(0.,1.,0.),f));if(aKind!=23.&&aKind!=25.)p=at+r*position.x*iX.x+cross(f,r)*position.y*iY.y;}vGlow=iGlow;vRough=iTint.w-1.;vLamp=iLamp;vShine=iShine;'],
+        ['vec3 n=normal;','vec3 n=vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal));'],['vColour=aColour;','vColour=aColour*iTint.xyz;']),
+        swap(bare(stand[1]),['int kind=int(vKind+.5);','int kind=int(vKind+.5);if(kind>20&&kind!=23&&kind!=25){vec4 s=texture2D(uSide,vUv2);gl_FragColor=kind==24?vec4(display(vColour),1.)*s.a*vGlow.w:vec4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}'],
+          ['void main(){','varying vec4 vGlow,vLamp,vShine;varying float vRough;\nvoid main(){'],
+          ['  else if(kind==18)gloss=1.6;','  else if(kind==20){c*=texture2D(uSide,q).rgb;gloss=.05;}\n  else if(kind==23)gloss=1.6;\n  else if(kind==25){vec4 s=texture2D(uSide,q);c*=s.rgb/max(s.a,.02);gloss=.05;}\n  else if(kind==18)gloss=1.6;'],
+          // Metal shows the room it stands in more than its own colour: a dark floor, bright walls and windows above.
+          ['vec3 colour=c*(','vec3 colour=(kind==6?.4:1.)*c*('],
+          ['colour+=c*skyColour(vec3(r.x,abs(r.y),r.z))*.55;','float dim=max(vRough-.1,0.)*.45,pane=smoothstep(.45-dim,.7+dim*.6,r.y)*smoothstep(.15-dim,.5+dim,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);colour*=vRough>0.?.55:1.;colour+=(vRough>0.?1.25:1.)*c*(mix(uHorizon*(.06+dim*.4),uHorizon*.55+uZenith*.35,smoothstep(-.35-dim,.8+dim,r.y))+pane*uHorizon*.55);'],
+          ['  colour+=uHorizon*edge*gloss*.1','  float seen=1.;if(kind==23){vec3 r=reflect(-view,n);float rim=pow(1.-max(dot(n,view),0.),2.2),pane=smoothstep(.45,.6,r.y)*smoothstep(.2,.4,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);seen=clamp(mix(vGlow.w,.75,rim)+pane*.22,0.,1.);colour+=(uHorizon*.35+uZenith*.2)*(rim+pane);}\n  if(vRough>0.&&kind==0){vec3 r=reflect(-view,n);colour+=skyColour(vec3(r.x,abs(r.y),r.z))*(.04+.5*edge)*(1.-min(vRough,1.));}\n  colour+=uHorizon*edge*gloss*.1'],
+          [end,`  vec3 lamp=vLamp.xyz-vWorld;float away=max(length(lamp),.04);
+  if(kind==25)seen=texture2D(uSide,q).a*vGlow.w;colour+=vGlow.xyz*(kind==20||kind==25?texture2D(uSide,q).rgb:vec3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
+  gl_FragColor=vec4(colour,kind==23||kind==25?seen:vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));`])]
+      code+=metal('used',moving({vertexShader:used[0],fragmentShader:used[1]}),corners,['iX','iY','iZ','iTint','iGlow','iLamp','iShine'].map(n=>['float4',n]))
+      // The animals of the museum of biology and the human body, see src/tv/creature.js: a corner follows up to three bones, and coats are drawn as in
+      // src/biology/creature.js. Each bone has its place, a colour with the size of the coat, light of its own and how clear it is.
+      const coats=['fur','wool','shaggy','hide','scale','feather','wet'],hairy=coats.map((name,i)=>{if(!pelts[name])throw Error('No coat '+name);return pelts[name].replace('coat(vec3 p)','coat'+i+'(vec3 p)')}).join('\n')
+      // After the coats come the tissues of the body, see src/biology/tissue.js. A smooth one is an organ with less relief.
+      const inside=['fibre','organ','bone','skin','organ'],insides=inside.map(name=>tissues[name]),made=inside.slice(0,4).map((name,i)=>insides[i][0].replace('coat(vec3 p)','tissue'+i+'(vec3 p)')).join('\n')
+      const skinned=[swap(bare(stand[0]),['void main(){','attribute vec4 aBone,aWeight,iX,iY,iZ,iTint,iGlow;varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\nvoid main(){'],
+        ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));vGlow=iGlow;vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;'],
+        ['vec3 n=normal;','vec3 n=normalize(vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal))+1e-6);'],['vColour=aColour;','vGrain=aColour*2.-1.;vColour=(aBone.w==37.?vec3(1.):aColour*aColour)*iTint.xyz;'],['vKind=aKind;','vKind=aBone.w;'],['vUv2=uv;','vUv2=vec2(0.);']),
+        swap(bare(stand[1]),['void main(){',`varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\n${pelt}\n${hairy}\n${made}
+float coat(int k,vec3 p){return ${coats.map((_,i)=>`k==${i}?coat${i}(p):`).join('')}${inside.map((_,i)=>i<4?`k==${coats.length+i}?tissue${i}(p):`:'tissue1(p)').join('')};}\nvoid main(){`],
+          ['  else if(kind==18)gloss=1.6;',`  else if(kind>=30){
+    int k=kind-30;float far=1.-smoothstep(.45,2.,length(fwidth(vRest))),high=mix(.5,coat(k,vRest),far);
+    if(k<7){c*=.72*(k==6?.92+.16*high:.66+.62*high);gloss=k==6?1.1:k==3||k==4?.3:.1;through=k<3?.12:0.;}
+    else{
+      c*=${insides.map(([,shade],i)=>(i<4?`k==${coats.length+i}?`:'')+shade+'*high').join(':')};gloss=k==9||k==10?.12:.8;through=k==10?.1:0.;
+      if(vShiny>.01){vec3 v=vRest*.13+n3(vRest*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;c=mix(c,vec3(.42,.03,.05),net*vShiny*far);}
+    }
+    if(far>.02){
+      vec3 slope=vec3(coat(k,vRest+vec3(.2,0.,0.)),coat(k,vRest+vec3(0.,.2,0.)),coat(k,vRest+vec3(0.,0.,.2)))-coat(k,vRest);
+      vec3 lean=vec3(dot(vBentX,slope),dot(vBentY,slope),dot(vBentZ,slope))*(k==6?.4:k==5?.9:k==0?1.1:k<7?1.7:k==11?.13:k==8?.5:k==7?.95:k==9?.55:.3)*far;
+      n=normalize(n-lean+n*dot(n,lean));
+    }
+  }
+  else if(kind==0)gloss=.1+vShiny*1.8;
+  else if(kind==18)gloss=1.6;`],
+          [end,'  colour+=vGlow.xyz;\n  gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w*(.25+1.6*pow(1.-abs(dot(n,view)),2.)),0.,1.));'])]
+      const bones=metal('skin',moving({vertexShader:skinned[0],fragmentShader:skinned[1]}),[[f3,'position'],[f3,'normal'],['colour','aColour'],['bytes','aBone'],['bytes','aWeight']],['iX','iY','iZ','iTint','iGlow'].map(n=>['float4',n]))
+      const single=/m\.(i[XYZ])=all\[nth\]\.\1;/g,one=/m\.(iTint|iGlow)=all\[nth\]\.\1;/g
+      if(bones.match(single)?.length!==3||bones.match(one)?.length!==2)throw Error('Bones not found in the shader of the skin')
+      code+=bones.replace(single,(_,n)=>`m.${n}=(float4(all[points[id].aBone.x].${n})*m.aWeight.x+float4(all[points[id].aBone.y].${n})*m.aWeight.y+float4(all[points[id].aBone.z].${n})*m.aWeight.z)/255;`).replace(one,(_,n)=>`m.${n}=all[points[id].aBone.x].${n};`)
+      code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:bare(resin[1])},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)
       M.seaLand(scene,light,some.sea,some.sea.ships,some.units,{metres:some.sea.metres,height:some.plan.height})
@@ -364,10 +440,15 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       if(shoal)await writeFile(file+'.shoal',Buffer.from(shoal.data))
       const number=Object.fromEntries(units.map((u,i)=>[u,i])),code=Object.fromEntries(ships.map((s,i)=>[s.code,i])),at=p=>typeof p==='string'?{ship:code[p]}:{x:(p[0]-600)*metres,z:(p[1]-height/2)*metres}
       const oars=c=>{const {kind}=ships[code[c]];return M.isOared(kind)&&M.pointsOf(kind).oars}
+      // What is heard of the nearest ship and aircraft, for PassingSound in TV/MotorSound.swift. Ships that sound alike share one order.
+      const drives=[],heard=m=>{if(!m)return null;const order=JSON.stringify(m),i=drives.indexOf(order);return i<0?drives.push(order)-1:i}
+      const sounds=ships.map((s,i)=>s.kind==='fort'?null:heard(battleDrive(s.kind,units[i][1],{y:data.year,steam:M.isSteel(s.kind),oars:M.isOared(s.kind),length:(M.isSteel(s.kind)?M.steelPoints(s.kind):M.pointsOf(M.formOf(s))).length})))
+      const motors=Object.fromEntries([...new Set((sea.planes||[]).map(p=>p[2].split('*')[0]))].map(kind=>[kind,heard(motorOf('air-'+kind))]).filter(([,i])=>i!==null))
       await writeFile(file+'.sea.json',JSON.stringify({
+        drives,sounds,motors,
         step,start,gale,approach,flight,wind:sea.wind,winds:sea.winds,anchored:!!sea.anchored,...sea.fireArrows&&{fireArrows:true},
         rams:sea.grapples.filter(g=>oars(g[2])&&oars(g[3])).map(([from,to,a,b])=>[from,to,code[a],code[b]]),lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
-        pace:sea.pace??null,scenes:scenes?.map(s=>({long:s[2]*60,away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),...sea.oil&&{oil:true},
+        pace:sea.pace??null,scenes:scenes?.map(s=>({long:s[2]*60,away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),...sea.oil&&{oil:true},...sea.founder&&{founder:sea.founder},...sea.stars&&{stars:sea.stars.map(([from,to,c])=>[from,to,code[c]])},
         planes:sea.planes?.map(([from,to,what,act,home,target,{from:bearing,...more}={}])=>{const [kind,count='1']=what.split('*');return {from,to,kind,act,count:+count,size:M.planeLength(kind),home:code[home]??null,target:code[target]??null,bearing,...more,fore:!!more.fore}}),
         nations,ensigns:ensigns.map(ensign),jack:flagName(jack),waves:M.waves(sea.swell).map(w=>w.slice(0,4)),sky:sea.sky,moon:sea.moon??null,
         ships:ships.map((s,i)=>{
@@ -391,6 +472,21 @@ export async function packSea(out,battles,shaders,models={},measured={}){
         views:sea.views.map(([p,...rest])=>typeof p==='string'&&!rest.length?{...at(p),name:null}:{...at(rest[0]),name:data.say(p),view:rest.slice(1)})
       }))
     }
+    // The guns of a stand, one file for each kind of ship.
+    const armed=new Map(),arms=async(spec,own)=>{
+      if(spec.model!=='battle')return
+      const steely=M.isSteel(spec.kind),kind=steely||M.isOared(spec.kind)?spec.kind:own||M.formOf({kind:spec.kind,hull:spec.hull}),r=v=>+v.toFixed(3)
+      if(!armed.has(kind)){
+        if(!steely){yard.begin();yard.add(kind,2,{x:0,y:0,z:0,q:{x:0,y:0,z:0,w:1},nation:0,trim:[0,0,0,0],fall:[0,0,0,0],top:[0,0,0,0],set:[0,0,0,0]})}
+        const guns=steely?M.steelGuns(kind):yard.guns(kind,2),name='guns-'+kind
+        armed.set(kind,guns.length?name:undefined)
+        if(guns.length)await writeFile(out+'/sea/'+name+'.json',JSON.stringify(steely?{turrets:guns.map(g=>({x:r(g.x),z:r(g.z),dir:r(g.dir),reach:r(g.reach),cal:r(g.cal),light:!!g.light,mouths:g.mouths.map(m=>m.map(r))}))}
+          :{side:guns.map(g=>({at:g.at.map(r),way:g.way.map(r),cal:r(g.cal),home:g.home.map(r)}))}))
+      }
+      return armed.get(kind)
+    }
+    if(out)for(const spec of Object.values(models))spec.arms=await arms(spec)
+    if(out)for(const [id,spec] of Object.entries(measured))spec.arms=await arms(spec,single[id].kind)
     if(out)await writeFile(out+'/sea/stands.json',JSON.stringify(Object.fromEntries([...Object.entries(models).map(([key,spec])=>[key,standOf(M,spec,flagName)]),...Object.entries(measured).map(([id,spec])=>['own-'+id,standOf(M,spec,flagName,single[id])])])))
     await writeFile(out+'/sea/kits.json',JSON.stringify({kits,hours:M.hours,flags:[sheet.width,sheet.height],noise:noise.width}))
     T.Object3D.prototype.add=add
@@ -399,10 +495,12 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 /** How a ship of the register stands: a vessel of the expeditions by her name, an ocean liner by her size and form, or the model of a battle as modelOfSpec() of src/shipStage.js sets it. */
 function standOf(M,spec,flagName,single){
   if(spec.model==='voyage')return {name:spec.name}
-  if(spec.model==='liner')return {name:spec.name,size:spec.size,form:spec.form}
+  if(spec.model==='fine')return {name:spec.kind}
+  if(spec.model==='liner')return {name:spec.name,size:spec.size,form:Object.fromEntries(Object.entries(spec.form).map(([name,value])=>[name,String(value)]))}
   const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
-  if(spec.flag){
+  // The flag 'own' is not on the sheet but painted into the model, as src/shipStage.js does it.
+  if(spec.flag&&spec.flag!=='own'){
     const flown=name=>M.streaming(flagName(name),...M.AFT),cell=flown(spec.flag)
     flags.push([...three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1])
     if(p.oars&&p.masts[1])flags.push([p.masts[1][0],p.masts[1][1]+.4,0,2,cell,2])
@@ -412,7 +510,7 @@ function standOf(M,spec,flagName,single){
   const row=steel?[...at,0,...straight,0,0,0,0]:[...at,(spec.nation||0)+scale/2,...straight,
     ...oared?[.3,.8,look,0]:[.32,.85,look,0],0,0,0,0,0,0,0,oared?1:.9,...!oared?[1,1,1,0]:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]]
   const masts=Math.max(...p.masts.map(m=>m[1]),p.height||0),fore=!steel&&!p.oars?.2:steel?.03:.08
-  return {model:single?.file||model,steel,row,flags,length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box:[-p.length*.54,-2,-p.beam*.6,p.length*(.5+fore),Math.max(masts,p.length*.12)*1.03,p.beam*.6]}
+  return {model:single?.file||model,arms:spec.arms,steel,row,flags,length:p.length,beam:p.beam,wide:p.oars?p.beam*2.9:0,box:[-p.length*.54,-2,-p.beam*.6,p.length*(.5+fore),Math.max(masts,p.length*.12)*1.03,p.beam*.6]}
 }
 // Alone, it only brings the shaders up to date before the app is compiled.
 if(process.argv[1]===fileURLToPath(import.meta.url))await packSea(null,[await loadBattle('nile')],process.argv[2])

@@ -10,11 +10,11 @@ EnlHanover 9.735 52.372 Hanover~Hannover
 EnlSedan 4.94 49.702 Sedan
 EnlRotterdam 4.48 51.922 Rotterdam
 EnlHalle 11.97 51.483 Halle an der Saale
-EnlBreslau 17.033 51.11 Wrocław~Breslau
+EnlBreslau 17.033 51.11 Breslau · Wrocław
 EnlJena 11.586 50.927 Jena
 EnlMarburg 8.77 50.81 Marburg
 EnlKonigsberg 20.51 54.706 Königsberg
-EnlDanzig 18.653 54.349 Gdańsk~Danzig
+EnlDanzig 18.653 54.349 Danzig · Gdańsk
 EnlHamburg 9.993 53.55 Hamburg
 EnlWittenberg 12.645 51.866 Wittenberg
 EnlWismar 11.465 53.891 Wismar
@@ -42,7 +42,7 @@ EnlDresden 13.738 51.051 Dresden
 EnlSoroe 11.557 55.43 Sorø
 EnlAltona 9.935 53.549 Altona
 EnlKassel 9.492 51.313 Kassel
-EnlSiegersdorf 15.53 51.83 Podbrzezie Dolne~Nieder-Siegersdorf
+EnlSiegersdorf 15.53 51.83 Nieder-Siegersdorf · Podbrzezie Dolne
 EnlQuedlinburg 11.142 51.788 Quedlinburg
 EnlVienna 16.367 48.208 Vienna~Wien
 EnlShama -1.63 5.01 Shama, Gold Coast~Shama, Goldküste
@@ -93,7 +93,7 @@ EnlHaarlem 4.6 52.33 Hartekamp near Haarlem~Hartekamp bei Haarlem
 EnlStockholm 18.07 59.325 Stockholm
 EnlMoscow 37.617 55.756 Moscow~Moskau
 EnlFreiberg 13.343 50.918 Freiberg
-EnlStettin 14.553 53.425 Szczecin~Stettin
+EnlStettin 14.553 53.425 Stettin · Szczecin
 EnlIlimsk 103.87 56.75 Ilimsk
 EnlBergen 5.324 60.395 Bergen
 EnlCopenhagen 12.575 55.679 Copenhagen~Kopenhagen

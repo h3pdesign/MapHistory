@@ -1,0 +1,71 @@
+# Pictures of the museum of the Enlightenment (src/enlightenmentMuseum.js): name | file on Wikimedia Commons | left top right bottom, if cropped.
+# scripts/enlightenment_museum.py fetches them. The portraits of the people come from scripts/enlightenment.py and scripts/weimar.py.
+[work]
+principia | Prinicipia-title.png
+newton-voltaire | Voltaire Philosophy of Newton frontispiece.jpg
+tafelrunde | Adolph-von-Menzel-Tafelrunde.jpg
+mendelssohn-visit | Moritz Daniel Oppenheim--Lavater and Lessing Visit Moses Mendelssohn--1856--Magnes Collection.jpg
+monatsschrift | Berlinische Monatsschrift 1783 Titel.jpg
+kant-table | Kant doerstling2.jpg
+minerva | Minerva als Symbol der Toleranz.jpg
+encyclopedie | Encyclopedie frontispice full.jpg
+candide | Candide1759.jpg
+dinner | Un dîner de philosophes.Jean Huber.jpg
+geoffrin-salon | Anicet-Charles-Gabriel Lemonnier - In the Salon of Madame Geoffrin in 1755 - WGA12652.jpg
+lavoisiers | David - Portrait of Monsieur Lavoisier and His Wife.jpg
+amo-title | Antonius Guilielmus Amo Dissertation 1734.jpg
+rights | Declaration of the Rights of Man and of the Citizen in 1789.jpg
+tennis-court | Le Serment du Jeu de paume.jpg
+nantes | Noyades de Nantes.jpg
+liberty-tree | Freiheitsbaum-Mainz-1793.jpg
+orrery | Wright of Derby, The Orrery.jpg
+telescope | 40 foot telescope 120 cm 48 inch reflecting telescope William Herschel.png
+equiano-book | Olaudah Equiano, frontpiece from The Interesting Narrative of the Life of Olaudah Equiano.png
+linnaeus-sami | Carolus Linnaeus by Hendrik Hollander 1853.jpg
+beccaria-book | Dei delitti e delle pene, edizione VI, frontespizio.jpg
+franklin-kite | Benjamin West, English (born America) - Benjamin Franklin Drawing Electricity from the Sky - Google Art Project.jpg
+independence | Declaration of Independence (1819), by John Trumbull.jpg
+wheatley-book | Houghton AC85.Aℓ245.Zy773w - Wheatley, frontispiece - cropped.jpg
+campagna | Johann Heinrich Wilhelm Tischbein - Goethe in the Roman Campagna - Google Art Project.jpg
+musenhof | Oer-Weimarer Musenhof.jpg
+# Schiller's room
+schiller-simanowiz | Friedrich Schiller by Ludovike Simanowiz.jpg
+schiller-graff | Anton Graff - Friedrich Schiller.jpg
+schiller-reading | Heideloff01.jpg
+schiller-flight | Stieler Flucht Schiller Streicher@Schillerhaus Weimar.jpg
+schiller-bill | Uraufführung Die Räuber 1782.jpg
+schiller-mannheim | Friedrich August Pecht Friedrich Schiller verlässt das Mannheimer Theater.jpg
+schiller-loschwitz | Die Gartenlaube (1897) b 520.jpg
+schiller-goethe | Johann Christian Reinhart - Goethe und Schiller im Gespräch.jpg
+schiller-study | Schiller-Wohnhaus Weimar@Arbeitszimmer.JPG
+schiller-deathbed | Ferdinand Carl Christian Jagemann Schiller auf dem Totenbette 1805.jpeg
+schiller-cutout | Schiller lesend.jpg
+schiller-monument | Goethe- und Schiller-Denkmal (Weimar)-2.jpg
+[person]
+karl-moor | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Karl Moor aus Die Räuber, Lazarus Gottlieb Sichling.jpg | 0.136 0.094 0.867 0.771
+franz-moor | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Franz Moor aus Die Räuber, Johann Leonhard Raab.jpg | 0.121 0.085 0.879 0.776
+amalia | Amalia aus Schillers Räuber.jpg
+fiesco | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Fiesco aus Die Verschwörung des Fiesco zu Genua, Karl Moritz Lämmel.jpg | 0.134 0.09 0.869 0.769
+leonore | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Leonore aus Die Verschwörung des Fiesco, Conrad Geyer.jpg | 0.128 0.094 0.867 0.774
+doria | Friedrich Pecht, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Andreas Doria aus Die Verschwörung des Fiesco, Georges François Louis Jaquemot.jpg | 0.132 0.101 0.858 0.776
+luise | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Luise Miller aus Kabale und Liebe, Konrad Conrad Geyer gestochen.jpg | 0.13 0.088 0.875 0.763
+ferdinand | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Ferdinand aus Kabale und Liebe, Konrad Conrad Geyer gestochen.jpg | 0.13 0.094 0.877 0.772
+milford | Lady Milford aus Kabale und Liebe.jpg
+philip | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Don Carlos, Johann Leonhard Raab gestochen.jpg | 0.139 0.106 0.861 0.769
+posa | Marquis Posa aus Don Carlos.jpg
+elisabeth-valois | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Elisabeth von Valois aus Don Carlos, M Lämmel Carl Karl Moritz Lemmel.jpg | 0.117 0.088 0.878 0.762
+wallenstein | Wallenstein aus Schillers Wallenstein.jpg
+thekla | Thekla aus Schillers Wallenstein.jpg
+max | Max Piccolomini aus Schillers Wallenstein.jpg
+maria | Maria Stuart aus Maria Stuart.jpg
+elizabeth | Königin Elisabeth aus Maria Stuart.jpg
+mortimer | Mortimer aus Maria Stuart.jpg
+johanna | Friedrich Pecht, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Johanna aus Die Jungfrau von Orléans, Georg Goldberg.jpg | 0.134 0.092 0.868 0.769
+charles | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Karl VII. aus Die Jungfrau von Orleans, Lazarus Gottlieb Sichling.jpg | 0.131 0.092 0.862 0.767
+talbot | Friedrich Pecht, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Talbot aus Die Jungfrau von Orléans, Veit Froer.jpg | 0.117 0.094 0.867 0.774
+isabella | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Donna Isabella aus Die Braut von Messina, Konrad Conrad Geyer gestochen.jpg | 0.134 0.106 0.848 0.772
+beatrice | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Beatrice aus Die Braut von Messina, Albrecht Fürchtegott Schultheiss.jpg | 0.127 0.103 0.86 0.772
+cesar | Arthur von Ramberg gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Don Cesar aus Die Braut von Messina, Konrad Conrad Geyer gestochen.jpg | 0.121 0.099 0.859 0.778
+tell | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Wilhelm Tell aus Wilhelm Tell, Johann Leonhard Raab.jpg | 0.119 0.09 0.876 0.769
+walter-tell | Friedrich Pecht gez, Schiller-Galerie, Friedrich von Schiller, Sammelbild, Stahlstich um 1859, Tell's Knabe aus Wilhelm Tell, Carl Arnold Gonzenbach.jpg | 0.116 0.088 0.868 0.765
+gessler | Gessler aus Wilhelm Tell.jpg

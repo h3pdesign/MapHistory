@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {markRuns,part,start} from './partMarks.js'
 
 // Tools for building a ship model out of planks, spars, sails and lines. The bow points to +x, starboard is +z, the water
 // lies at y 0, all in metres. src/voyageModels.js uses them; the shader of src/shipStage.js reads aKind.
@@ -12,10 +13,13 @@ const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4
 export const tint=(hex,k=1)=>{const h=hex.length<5?[...hex.slice(1)].map(q=>q+q).join(''):hex.slice(1);return [0,2,4].map(i=>linear(parseInt(h.slice(i,i+2),16)/255)*k)}
 
 export function modelKit(){
-  const pos=[],nor=[],uv=[],col=[],kind=[],index=[],rope=[],ropeCol=[]
+  const pos=[],nor=[],uv=[],col=[],kind=[],index=[],rope=[],ropeCol=[],marks=markRuns()
+  start()
   let pen={kind:PAINT,colour:[.3,.3,.3]}
-  const using=(next,draw)=>{const old=pen;pen={...pen,...next};draw();pen=old}
+  // Cloth and decks are named by what they are drawn with, the rest by the builders.
+  const using=(next,draw)=>{const old=pen;pen={...pen,...next};next.kind===CLOTH?part('sail',draw):next.kind===DECK?part('deck',draw):draw();pen=old}
   function vertex(p,n,t=[p[0],p[2]]){
+    marks.note(pos.length/3)
     pos.push(...p);nor.push(...n);uv.push(...t);col.push(...pen.colour);kind.push(pen.kind)
     return pos.length/3-1
   }
@@ -82,9 +86,9 @@ export function modelKit(){
     }
     const mesh=new T.BufferGeometry(),lines=rope.length?new T.BufferGeometry():null
     for(const [name,list,size] of [['position',pos,3],['normal',nor,3],['uv',uv,2],['aColour',col,3],['aKind',kind,1]])mesh.setAttribute(name,new T.Float32BufferAttribute(list,size))
-    mesh.setIndex(index)
+    mesh.setIndex(index);mesh.userData.marks=marks.list;start()
     if(lines){lines.setAttribute('position',new T.Float32BufferAttribute(rope,3));lines.setAttribute('aColour',new T.Float32BufferAttribute(ropeCol,3))}
     return {mesh,lines}
   }
-  return {using,vertex,index,face,sheet,prism,rect,box,ring,tube,spar,bar,ball,line,made}
+  return {using,vertex,index,face,sheet,prism,rect,box,ring,tube,spar,bar,ball,line,made,size:()=>pos.length/3}
 }

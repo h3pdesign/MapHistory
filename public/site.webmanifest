@@ -1,6 +1,6 @@
 {
-  "name": "MapHistory",
-  "short_name": "MapHistory",
+  "name": "Orbiseum",
+  "short_name": "Orbiseum",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

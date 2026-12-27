@@ -5,6 +5,7 @@ import {trail,writeAlong} from './routeLabels.js'
 import {soften} from './planEdges.js'
 import {cathedrals} from './cathedralPlans.js'
 import {softFrame} from './softEdge.js'
+import {gates} from './joinRoads.js'
 import {around,drawAround,fading,openEdges,openEnds,softGround} from './landscape.js'
 import {castlePlans} from './castlePlans.js'
 import {normalize} from './historyPanel.js'
@@ -20,6 +21,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   from   the zoom from which it is drawn there, if not that of the churches
 //   hides  names of parts of that city which this plan shows in more detail
 //   old    earlier names, each until a year
+//   led    true if the last earlier name leads in the lists, with that of today behind it, as for the German towns of Prussia
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   straight  walls that run straight from corner to corner, not in a curve
@@ -29,7 +31,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   wide   true if the plan is so large that it shows from further away, as do its boundaries and the names of its districts
 //   also   more buttons within the plan, each a name and a view
 // A map that draws some parts of a city itself lists their English names in view.without.
-export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],gulf:['The Gulf','Persischer Golf'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],northamerica:['North America','Nordamerika'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],loire:['Castles of the Loire','Schlösser der Loire'],castlesDenmark:['Castles of Denmark','Burgen und Schlösser in Dänemark'],castlesRhine:['Castles along the Rhine','Burgen am Rhein'],castlesGermany:['Castles of Germany','Burgen und Schlösser in Deutschland'],castlesFrance:['Castles of France','Burgen und Schlösser in Frankreich'],castlesBritain:['Castles of Britain and Ireland','Burgen und Schlösser der Britischen Inseln'],castlesLow:['Castles of the Low Countries','Burgen und Schlösser der Niederlande und Belgiens'],castlesIberia:['Castles of Spain and Portugal','Burgen und Schlösser in Spanien und Portugal'],castlesItaly:['Castles of Italy','Burgen und Schlösser in Italien'],castlesAlps:['Castles of the Alps','Burgen und Schlösser der Alpenländer'],castlesCentral:['Castles of Central Europe','Burgen und Schlösser in Ostmitteleuropa'],castlesBalkans:['Castles of the Balkans','Burgen auf dem Balkan'],castlesNorth:['Castles of Scandinavia and Finland','Burgen und Schlösser in Schweden, Norwegen und Finnland'],castlesEast:['Castles of the Baltic and Eastern Europe','Burgen und Schlösser im Baltikum und in Osteuropa'],castlesCrusaders:['Castles of the crusades','Burgen der Kreuzzugszeit'],cathedrals:['Gothic churches','Gotische Kirchen'],australia:['Australia','Australien']}
+export const regions={italy:['Italy','Italien'],malta:['Malta','Malta'],greece:['Greece and the Adriatic','Griechenland und Adria'],east:['The East','Der Osten'],gulf:['The Gulf','Persischer Golf'],egypt:['Egypt','Ägypten'],mesopotamia:['Mesopotamia','Mesopotamien'],persia:['Persia','Persien'],africa:['North Africa','Nordafrika'],west:['Western Europe','Westeuropa'],north:['Central Europe','Mitteleuropa'],nordic:['Scandinavia','Skandinavien'],eastern:['Eastern Europe','Osteuropa'],maya:['The Maya','Die Maya'],mexico:['Aztecs and central Mexico','Azteken und Zentralmexiko'],inca:['The Inca','Die Inka'],northamerica:['North America','Nordamerika'],siam:['Khmer Empire and Thailand','Khmer-Reich und Thailand'],hansecoast:['Hanseatic towns: the coast','Hansestädte: Küste'],hansesaxony:['Hanseatic towns: Saxony to Silesia','Hansestädte: Sachsen bis Schlesien'],hansewest:['Hanseatic towns: Westphalia and Rhine','Hansestädte: Westfalen und Rhein'],hansenl:['Hanseatic towns: Netherlands and Meuse','Hansestädte: Niederlande und Maas'],monasteries:['Monasteries','Klöster'],loire:['Castles of the Loire','Schlösser der Loire'],castlesDenmark:['Castles of Denmark','Burgen und Schlösser in Dänemark'],castlesRhine:['Castles along the Rhine','Burgen am Rhein'],castlesGermany:['Castles of Germany','Burgen und Schlösser in Deutschland'],castlesFrance:['Castles of France','Burgen und Schlösser in Frankreich'],castlesBritain:['Castles of Britain and Ireland','Burgen und Schlösser der Britischen Inseln'],castlesLow:['Castles of the Low Countries','Burgen und Schlösser der Niederlande und Belgiens'],castlesIberia:['Castles of Spain and Portugal','Burgen und Schlösser in Spanien und Portugal'],castlesItaly:['Castles of Italy','Burgen und Schlösser in Italien'],castlesAlps:['Castles of the Alps','Burgen und Schlösser der Alpenländer'],castlesCentral:['Castles of Central Europe','Burgen und Schlösser in Ostmitteleuropa'],castlesBalkans:['Castles of the Balkans','Burgen auf dem Balkan'],castlesNorth:['Castles of Scandinavia and Finland','Burgen und Schlösser in Schweden, Norwegen und Finnland'],castlesEast:['Castles of the Baltic and Eastern Europe','Burgen und Schlösser im Baltikum und in Osteuropa'],castlesCrusaders:['Castles of the crusades','Burgen der Kreuzzugszeit'],cathedrals:['Gothic churches','Gotische Kirchen'],fareast:['East Asia','Ostasien'],india:['India','Indien'],australia:['Australia','Australien']}
 // Regions that share one folded part of the list where there are several of them.
 const families=[[/^hanse/,['Hanseatic towns','Hansestädte']],[/^(loire|castles)/,['Castles and palaces','Burgen und Schlösser']]]
 // These are no cities, or belong together for another reason than their place.
@@ -117,7 +119,7 @@ export const cities=[
   {id:'fontenay',region:'monasteries',name:['Fontenay Abbey','Abtei Fontenay'],view:[4.3891,47.6397,77000],box:[4.38,47.633,4.398,47.645],span:[1118,2026],usual:1250},
   {id:'montsaintmichel',region:'monasteries',name:['Mont-Saint-Michel','Mont-Saint-Michel'],view:[-1.5112,48.6358,50000],box:[-1.522,48.629,-1.501,48.643],span:[708,2026],usual:1450},
   {id:'saintgall',region:'monasteries',name:['Saint Gall','Sankt Gallen'],view:[9.377,47.4235,50000],box:[9.366,47.416,9.389,47.431],span:[612,2026],usual:1780},
-  {id:'maulbronn',region:'monasteries',name:['Maulbronn','Maulbronn'],view:[8.8126,49.0011,56000],box:[8.803,48.994,8.824,49.008],span:[1147,2026],usual:1530},
+  {id:'maulbronn',region:'monasteries',name:['Maulbronn Monastery','Kloster Maulbronn'],view:[8.8126,49.0011,56000],box:[8.803,48.994,8.824,49.008],span:[1147,2026],usual:1530},
   {id:'lorsch',region:'monasteries',name:['Lorsch','Lorsch'],note:['church and cloister drawn after their size','Kirche und Klausur nach ihrer Größe gezeichnet'],view:[8.5695,49.6536,56000],box:[8.555,49.645,8.582,49.662],span:[767,2026],usual:1150},
   {id:'corvey',region:'monasteries',name:['Corvey','Corvey'],view:[9.4097,51.7783,37000],box:[9.396,51.77,9.424,51.787],span:[822,2026],usual:1750},
   {id:'melk',region:'monasteries',name:['Melk Abbey','Stift Melk'],view:[15.3326,48.2285,44000],box:[15.322,48.22,15.346,48.236],span:[985,2026],usual:1750},
@@ -216,9 +218,9 @@ export const cities=[
   {id:'nuremberg',region:'north',name:['Nuremberg','Nürnberg'],view:[11.078,49.454,3300],box:[11.03,49.425,11.126,49.483],span:[1050,2026],usual:1500},
   {id:'frankfurt',region:'north',name:['Frankfurt','Frankfurt am Main'],view:[8.682,50.111,2300],box:[8.619,50.082,8.745,50.14],span:[794,2026],usual:1750},
   {id:'luebeck',region:'north',name:['Lübeck','Lübeck'],view:[10.686,53.867,3300],box:[10.646,53.844,10.726,53.89],span:[1143,2026],usual:1400},
-  {id:'dresden',region:'north',name:['Dresden','Dresden'],view:[13.74,51.053,2300],box:[13.676,51.024,13.804,51.082],span:[1206,2026],usual:1750},
+  {id:'dresden',region:'north',name:['Dresden','Dresden'],view:[13.74,51.053,2300],box:[13.676,51.024,13.804,51.082],span:[1206,2026],usual:1750,relief:[1750,1944]},
   {id:'zittau',region:'north',name:['Zittau','Zittau'],view:[14.807,50.897,9500],box:[14.77,50.875,14.85,50.918],span:[1238,2026],usual:1750},
-  {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
+  {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],led:true,view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
   {id:'hedeby',region:'nordic',name:['Hedeby','Haithabu'],view:[9.567,54.4918,7500],box:[9.5,54.468,9.63,54.526],span:[750,2026],usual:980},
   {id:'dybbol',region:'nordic',name:['Dybbøl redoubts','Düppeler Schanzen'],view:[9.7545,54.9075,5000],box:[9.674,54.867,9.816,54.945],span:[1862,2026],usual:1864,days:{year:siegeYear,moments}},
   {id:'krakow',region:'eastern',name:['Kraków','Krakau'],view:[19.938,50.06,2300],box:[19.882,50.031,19.994,50.089],span:[850,2026],usual:1500},
@@ -236,7 +238,7 @@ export const cities=[
   {id:'valletta',region:'malta',name:['Valletta','Valletta'],view:[14.5135,35.8955,2300],box:[14.487,35.874,14.54,35.911],span:[1274,2026],usual:1750},
   {id:'mdina',region:'malta',name:['Mdina','Mdina'],old:[[870,'Melite','Melite']],view:[14.4015,35.8845,4000],box:[14.387,35.874,14.414,35.892],span:[-700,2026],usual:1750},
   {id:'flensburg',region:'nordic',name:['Flensburg','Flensburg'],view:[9.4365,54.7886,5700],box:[9.395,54.765,9.477,54.809],span:[1170,2026],usual:1600},
-  {id:'gdansk',region:'hansecoast',name:['Gdańsk','Gdańsk'],old:[[1945,'Danzig','Danzig']],view:[18.6531,54.3497,5000],box:[18.601,54.324,18.699,54.374],span:[980,2026],usual:1400},
+  {id:'gdansk',region:'hansecoast',name:['Gdańsk','Gdańsk'],old:[[1945,'Danzig','Danzig']],led:true,view:[18.6531,54.3497,5000],box:[18.601,54.324,18.699,54.374],span:[980,2026],usual:1400},
   {id:'bremen',region:'hansecoast',name:['Bremen','Bremen'],view:[8.8028,53.0773,7500],box:[8.690,53.045,8.860,53.145],land:'#829b67',span:[787,2026],usual:1400,also:[['The harbours','Die Häfen',8.768,53.099,3600]]},
   {id:'visby',region:'nordic',name:['Visby','Visby'],view:[18.2937,57.6408,6600],box:[18.242,57.617,18.35,57.667],span:[950,2026],usual:1400},
   {id:'dortmund',region:'hansewest',name:['Dortmund','Dortmund'],view:[7.4643,51.5139,8500],box:[7.429,51.492,7.505,51.536],span:[880,2026],usual:1400},
@@ -245,14 +247,14 @@ export const cities=[
   {id:'soest',region:'hansewest',name:['Soest','Soest'],view:[8.1083,51.5717,7100],box:[8.068,51.551,8.144,51.595],span:[836,2026],usual:1400},
   {id:'dorpat',region:'hansecoast',name:['Tartu','Tartu'],old:[[1918,'Dorpat','Dorpat']],view:[26.7191,58.3809,8500],box:[26.678,58.358,26.768,58.402],span:[1030,2026],usual:1400},
   {id:'greifswald',region:'hansecoast',name:['Greifswald','Greifswald'],view:[13.3792,54.0965,8500],box:[13.341,54.074,13.421,54.118],span:[1241,2026],usual:1400},
-  {id:'stettin',region:'hansecoast',name:['Szczecin','Szczecin'],old:[[1945,'Stettin','Stettin']],view:[14.5579,53.4249,8500],box:[14.521,53.402,14.599,53.446],span:[800,2026],usual:1700},
+  {id:'stettin',region:'hansecoast',name:['Szczecin','Szczecin'],old:[[1945,'Stettin','Stettin']],led:true,view:[14.5579,53.4249,8500],box:[14.521,53.402,14.599,53.446],span:[800,2026],usual:1700},
   {id:'stralsund',region:'hansecoast',name:['Stralsund','Stralsund'],view:[13.0907,54.3135,8000],box:[13.05,54.294,13.13,54.338],span:[1234,2026],usual:1400},
   {id:'deventer',region:'hansenl',name:['Deventer','Deventer'],view:[6.1579,52.2533,8500],box:[6.122,52.23,6.198,52.274],span:[768,2026],usual:1400},
   {id:'kampen',region:'hansenl',name:['Kampen','Kampen'],view:[5.9169,52.5574,7200],box:[5.879,52.537,5.955,52.581],span:[1200,2026],usual:1400},
   {id:'zwolle',region:'hansenl',name:['Zwolle','Zwolle'],view:[6.0934,52.5121,8500],box:[6.055,52.49,6.131,52.534],span:[1040,2026],usual:1400},
-  {id:'elblag',region:'hansecoast',name:['Elbląg','Elbląg'],old:[[1945,'Elbing','Elbing']],view:[19.3985,54.159,8500],box:[19.356,54.136,19.436,54.18],span:[1237,2026],usual:1400},
-  {id:'torun',region:'hansecoast',name:['Toruń','Toruń'],old:[[1920,'Thorn','Thorn']],view:[18.6086,53.0109,8500],box:[18.566,52.988,18.644,53.032],span:[1236,2026],usual:1400},
-  {id:'breslau',region:'hansesaxony',name:['Wrocław','Wrocław'],old:[[1945,'Breslau','Breslau']],view:[17.0349,51.1101,6200],box:[16.996,51.087,17.07,51.131],span:[940,2026],usual:1400},
+  {id:'elblag',region:'hansecoast',name:['Elbląg','Elbląg'],old:[[1945,'Elbing','Elbing']],led:true,view:[19.3985,54.159,8500],box:[19.356,54.136,19.436,54.18],span:[1237,2026],usual:1400},
+  {id:'torun',region:'hansecoast',name:['Toruń','Toruń'],old:[[1920,'Thorn','Thorn']],led:true,view:[18.6086,53.0109,8500],box:[18.566,52.988,18.644,53.032],span:[1236,2026],usual:1400},
+  {id:'breslau',region:'hansesaxony',name:['Wrocław','Wrocław'],old:[[1945,'Breslau','Breslau']],led:true,view:[17.0349,51.1101,6200],box:[16.996,51.087,17.07,51.131],span:[940,2026],usual:1400},
   {id:'kalmar',region:'nordic',name:['Kalmar','Kalmar'],view:[16.3605,56.6622,4600],box:[16.323,56.642,16.409,56.686],span:[1180,2026],usual:1680},
   {id:'rostock',region:'hansecoast',name:['Rostock','Rostock'],view:[12.1385,54.0895,8500],box:[12.1,54.067,12.18,54.111],span:[1200,2026],usual:1400},
   {id:'wismar',region:'hansecoast',name:['Wismar','Wismar'],view:[11.4636,53.8924,8500],box:[11.426,53.869,11.506,53.913],span:[1226,2026],usual:1400},
@@ -282,7 +284,7 @@ export const cities=[
   {id:'windau',region:'hansecoast',name:['Ventspils','Ventspils'],old:[[1918,'Windau','Windau']],view:[21.5631,57.3965,8500],box:[21.534,57.38,21.6,57.412],span:[1378,2026],usual:1400},
   {id:'anklam',region:'hansecoast',name:['Anklam','Anklam'],view:[13.6874,53.8565,8500],box:[13.658,53.84,13.718,53.872],span:[1264,2026],usual:1400},
   {id:'demmin',region:'hansecoast',name:['Demmin','Demmin'],view:[13.0342,53.9074,8500],box:[13.002,53.892,13.064,53.924],span:[1236,2026],usual:1400},
-  {id:'kolberg',region:'hansecoast',name:['Kołobrzeg','Kołobrzeg'],old:[[1945,'Kolberg','Kolberg']],view:[15.5753,54.1757,8500],box:[15.545,54.16,15.607,54.192],span:[1255,2026],usual:1400},
+  {id:'kolberg',region:'hansecoast',name:['Kołobrzeg','Kołobrzeg'],old:[[1945,'Kolberg','Kolberg']],led:true,view:[15.5753,54.1757,8500],box:[15.545,54.16,15.607,54.192],span:[1255,2026],usual:1400},
   {id:'stargard',region:'hansecoast',name:['Stargard','Stargard'],view:[15.0449,53.3382,8500],box:[15.016,53.321,15.076,53.353],span:[1140,2026],usual:1400},
   {id:'wolgast',region:'hansecoast',name:['Wolgast','Wolgast'],view:[13.7772,54.0547,8500],box:[13.746,54.038,13.808,54.07],span:[1282,2026],usual:1400},
   {id:'arnhem',region:'hansenl',name:['Arnhem','Arnheim'],view:[5.9089,51.9802,8500],box:[5.881,51.963,5.939,51.995],span:[893,2026],usual:1400},
@@ -293,8 +295,8 @@ export const cities=[
   {id:'roermond',region:'hansenl',name:['Roermond','Roermond'],view:[5.9885,51.1936,8500],box:[5.957,51.18,6.015,51.212],span:[1130,2026],usual:1400},
   {id:'stavoren',region:'hansenl',name:['Stavoren','Stavoren'],view:[5.3606,52.8829,8500],box:[5.329,52.867,5.389,52.899],span:[1068,2026],usual:1400},
   {id:'zutphen',region:'hansenl',name:['Zutphen','Zutphen'],view:[6.1964,52.1425,8500],box:[6.166,52.125,6.224,52.157],span:[890,2026],usual:1400},
-  {id:'braniewo',region:'hansecoast',name:['Braniewo','Braniewo'],old:[[1945,'Braunsberg','Braunsberg']],view:[19.8264,54.383,8500],box:[19.793,54.366,19.855,54.398],span:[1284,2026],usual:1400},
-  {id:'chelmno',region:'hansecoast',name:['Chełmno','Chełmno'],old:[[1920,'Kulm','Kulm']],view:[18.4232,53.3492,8500],box:[18.394,53.333,18.454,53.365],span:[1253,2026],usual:1400},
+  {id:'braniewo',region:'hansecoast',name:['Braniewo','Braniewo'],old:[[1945,'Braunsberg','Braunsberg']],led:true,view:[19.8264,54.383,8500],box:[19.793,54.366,19.855,54.398],span:[1284,2026],usual:1400},
+  {id:'chelmno',region:'hansecoast',name:['Chełmno','Chełmno'],old:[[1920,'Kulm','Kulm']],led:true,view:[18.4232,53.3492,8500],box:[18.394,53.333,18.454,53.365],span:[1253,2026],usual:1400},
   {id:'duisburg',region:'hansewest',name:['Duisburg','Duisburg'],view:[6.7613,51.4349,8500],box:[6.732,51.419,6.79,51.451],span:[883,2026],usual:1400},
   {id:'neuss',region:'hansewest',name:['Neuss','Neuss'],view:[6.6929,51.1979,8500],box:[6.664,51.182,6.722,51.214],span:[850,2026],usual:1400},
   {id:'wesel',region:'hansewest',name:['Wesel','Wesel'],view:[6.6148,51.657,8500],box:[6.583,51.641,6.641,51.673],span:[800,2026],usual:1400},
@@ -404,18 +406,18 @@ export const cities=[
   {id:'lemsal',region:'hansecoast',name:['Limbaži','Limbaži'],old:[[1918,'Lemsal','Lemsal']],view:[24.7139,57.5151,8500],box:[24.688,57.503,24.738,57.527],span:[1385,2026],usual:1405},
   {id:'roop',region:'hansecoast',name:['Straupe','Straupe'],old:[[1918,'Roop','Roop']],view:[24.9473,57.3476,8500],box:[24.921,57.336,24.971,57.36],span:[1356,2026],usual:1400},
   {id:'wolmar',region:'hansecoast',name:['Valmiera','Valmiera'],old:[[1918,'Wolmar','Wolmar']],view:[25.425,57.5388,8500],box:[25.401,57.527,25.451,57.551],span:[1323,2026],usual:1400},
-  {id:'belgard',region:'hansecoast',name:['Białogard','Białogard'],old:[[1945,'Belgard','Belgard']],view:[15.9906,54.0048,8500],box:[15.967,53.993,16.013,54.017],span:[1102,2026],usual:1400},
-  {id:'cammin',region:'hansecoast',name:['Kamień Pomorski','Kamień Pomorski'],old:[[1945,'Cammin','Cammin']],view:[14.7701,53.9727,8500],box:[14.746,53.96,14.792,53.984],span:[1107,2026],usual:1400},
-  {id:'damm',region:'hansecoast',name:['Szczecin-Dąbie','Szczecin-Dąbie'],old:[[1945,'Damm','Damm']],view:[14.6656,53.3956,8500],box:[14.644,53.385,14.69,53.409],span:[1260,2026],usual:1400},
-  {id:'gollnow',region:'hansecoast',name:['Goleniów','Goleniów'],old:[[1945,'Gollnow','Gollnow']],view:[14.8285,53.5637,8500],box:[14.805,53.552,14.851,53.576],span:[1290,2026],usual:1400},
-  {id:'greifenberg',region:'hansecoast',name:['Gryfice','Gryfice'],old:[[1945,'Greifenberg','Greifenberg']],view:[15.1988,53.9144,8500],box:[15.176,53.903,15.222,53.927],span:[1262,2026],usual:1400},
-  {id:'koeslin',region:'hansecoast',name:['Koszalin','Koszalin'],old:[[1945,'Köslin','Köslin']],view:[16.1818,54.1904,8500],box:[16.159,54.178,16.205,54.202],span:[1292,2026],usual:1400},
+  {id:'belgard',region:'hansecoast',name:['Białogard','Białogard'],old:[[1945,'Belgard','Belgard']],led:true,view:[15.9906,54.0048,8500],box:[15.967,53.993,16.013,54.017],span:[1102,2026],usual:1400},
+  {id:'cammin',region:'hansecoast',name:['Kamień Pomorski','Kamień Pomorski'],old:[[1945,'Cammin','Cammin']],led:true,view:[14.7701,53.9727,8500],box:[14.746,53.96,14.792,53.984],span:[1107,2026],usual:1400},
+  {id:'damm',region:'hansecoast',name:['Szczecin-Dąbie','Szczecin-Dąbie'],old:[[1945,'Damm','Damm']],led:true,view:[14.6656,53.3956,8500],box:[14.644,53.385,14.69,53.409],span:[1260,2026],usual:1400},
+  {id:'gollnow',region:'hansecoast',name:['Goleniów','Goleniów'],old:[[1945,'Gollnow','Gollnow']],led:true,view:[14.8285,53.5637,8500],box:[14.805,53.552,14.851,53.576],span:[1290,2026],usual:1400},
+  {id:'greifenberg',region:'hansecoast',name:['Gryfice','Gryfice'],old:[[1945,'Greifenberg','Greifenberg']],led:true,view:[15.1988,53.9144,8500],box:[15.176,53.903,15.222,53.927],span:[1262,2026],usual:1400},
+  {id:'koeslin',region:'hansecoast',name:['Koszalin','Koszalin'],old:[[1945,'Köslin','Köslin']],led:true,view:[16.1818,54.1904,8500],box:[16.159,54.178,16.205,54.202],span:[1292,2026],usual:1400},
   {id:'pasewalk',region:'hansecoast',name:['Pasewalk','Pasewalk'],view:[13.9895,53.5054,8500],box:[13.966,53.492,14.012,53.516],span:[1276,2026],usual:1400},
-  {id:'ruegenwalde',region:'hansecoast',name:['Darłowo','Darłowo'],old:[[1945,'Rügenwalde','Rügenwalde']],view:[16.4107,54.4218,8500],box:[16.388,54.41,16.434,54.434],span:[1312,2026],usual:1400},
-  {id:'schlawe',region:'hansecoast',name:['Sławno','Sławno'],old:[[1945,'Schlawe','Schlawe']],view:[16.6796,54.3629,8500],box:[16.656,54.351,16.702,54.375],span:[1317,2026],usual:1400},
-  {id:'stolp',region:'hansecoast',name:['Słupsk','Słupsk'],old:[[1945,'Stolp','Stolp']],view:[17.0316,54.4662,8500],box:[17.008,54.455,17.054,54.479],span:[1265,2026],usual:1400},
-  {id:'treptow',region:'hansecoast',name:['Trzebiatów','Trzebiatów'],old:[[1945,'Treptow on the Rega','Treptow an der Rega']],view:[15.2667,54.0627,8500],box:[15.243,54.051,15.289,54.075],span:[1180,2026],usual:1400},
-  {id:'wollin',region:'hansecoast',name:['Wolin','Wolin'],old:[[1945,'Wollin','Wollin']],view:[14.6158,53.8435,8500],box:[14.592,53.832,14.638,53.856],span:[965,2026],usual:1400},
+  {id:'ruegenwalde',region:'hansecoast',name:['Darłowo','Darłowo'],old:[[1945,'Rügenwalde','Rügenwalde']],led:true,view:[16.4107,54.4218,8500],box:[16.388,54.41,16.434,54.434],span:[1312,2026],usual:1400},
+  {id:'schlawe',region:'hansecoast',name:['Sławno','Sławno'],old:[[1945,'Schlawe','Schlawe']],led:true,view:[16.6796,54.3629,8500],box:[16.656,54.351,16.702,54.375],span:[1317,2026],usual:1400},
+  {id:'stolp',region:'hansecoast',name:['Słupsk','Słupsk'],old:[[1945,'Stolp','Stolp']],led:true,view:[17.0316,54.4662,8500],box:[17.008,54.455,17.054,54.479],span:[1265,2026],usual:1400},
+  {id:'treptow',region:'hansecoast',name:['Trzebiatów','Trzebiatów'],old:[[1945,'Treptow on the Rega','Treptow an der Rega']],led:true,view:[15.2667,54.0627,8500],box:[15.243,54.051,15.289,54.075],span:[1180,2026],usual:1400},
+  {id:'wollin',region:'hansecoast',name:['Wolin','Wolin'],old:[[1945,'Wollin','Wollin']],led:true,view:[14.6158,53.8435,8500],box:[14.592,53.832,14.638,53.856],span:[965,2026],usual:1400},
   {id:'bolsward',region:'hansenl',name:['Bolsward','Bolsward'],view:[5.5227,53.063,8500],box:[5.501,53.05,5.545,53.074],span:[1038,2026],usual:1400},
   {id:'doesburg',region:'hansenl',name:['Doesburg','Doesburg'],view:[6.1347,52.0145,8500],box:[6.112,52.003,6.156,52.027],span:[1237,2026],usual:1400},
   {id:'elburg',region:'hansenl',name:['Elburg','Elburg'],view:[5.8339,52.4483,8500],box:[5.812,52.436,5.856,52.46],span:[1392,2026],usual:1412},
@@ -456,12 +458,61 @@ export const cities=[
   {id:'uslar',region:'hansesaxony',name:['Uslar','Uslar'],view:[9.6361,51.6595,8500],box:[9.613,51.647,9.657,51.671],span:[1006,2026],usual:1400},
   {id:'dubai',region:'gulf',name:['Dubai','Dubai'],view:[55.245,25.185,800],box:[55.081,25.04,55.42,25.32],span:[1800,2026],usual:2026,also:[['Old Dubai on the creek','Das alte Dubai am Creek',55.3,25.267,5000],['Palm Jumeirah','Palm Jumeirah',55.135,25.115,1800]]},
   {id:'abudhabi',region:'gulf',name:['Abu Dhabi','Abu Dhabi'],view:[54.42,24.465,800],box:[54.28,24.36,54.63,24.58],span:[1761,2026],usual:2026,also:[['Abu Dhabi: fort and Corniche','Abu Dhabi: Fort und Corniche',54.355,24.488,5000],['Saadiyat Island','Insel Saadiyat',54.42,24.54,2600]]},
-  {id:'newyork',region:'northamerica',name:['New York','New York'],old:[[1664,'New Amsterdam','Neu-Amsterdam']],view:[-73.99,40.735,1700],box:[-74.05,40.66,-73.9,40.88],span:[1625,2026],usual:2026},
+  {id:'newyork',region:'northamerica',name:['New York','New York'],old:[[1664,'New Amsterdam','Neu-Amsterdam']],view:[-73.99,40.735,1700],wide:true,note:['growth between 1897 and 1947 partly estimated','Wachstum zwischen 1897 und 1947 teils geschätzt'],box:[-74.262,40.493,-73.698,40.922],span:[1625,2026],usual:2026,steps:[1625,1664,1776,1811,1835,1860,1888,1898,1925,1947,1970,2001,2026]},
   {id:'boston',region:'northamerica',name:['Boston','Boston'],view:[-71.063,42.354,3000],box:[-71.148,42.312,-71.002,42.394],span:[1630,2026],usual:2026},
   {id:'washington',region:'northamerica',name:['Washington','Washington'],view:[-77.025,38.895,2400],box:[-77.1,38.842,-76.95,38.972],span:[1751,2026],usual:2026},
+  {id:'sanfrancisco',region:'northamerica',name:['San Francisco','San Francisco'],old:[[1847,'Yerba Buena','Yerba Buena']],view:[-122.428,37.779,2700],box:[-122.56,37.689,-122.315,37.851],span:[1776,2026],usual:2026,steps:[1776,1799,1845,1851,1857,1876,1893,1906,1915,1936,1947,1965,1991,2026]},
   {id:'sydney',region:'australia',name:['Sydney','Sydney'],view:[151.2085,-33.8655,2300],box:[151.172,-33.895,151.246,-33.837],span:[1788,2026],usual:1900},
   {id:'marrakesh',straight:true,region:'africa',name:['Marrakesh','Marrakesch'],view:[-7.9905,31.6265,2600],box:[-8.038,31.582,-7.947,31.658],span:[1070,2026],usual:1600},
-  {id:'beijing',region:'east',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
+  {id:'cairo',region:'egypt',name:['Cairo','Kairo'],old:[[969,'Babylon and Fustat','Babylon und Fustat']],view:[31.252,30.035,3000],box:[31.198,29.988,31.302,30.082],span:[150,2026],usual:1500},
+  {id:'damascus',region:'east',name:['Damascus','Damaskus'],old:[[-300,'Dimashq','Dimaschq']],view:[36.309,33.511,7000],box:[36.265,33.485,36.341,33.539],span:[-950,2026],usual:1200},
+  {id:'baghdad',region:'mesopotamia',name:['Baghdad','Bagdad'],view:[44.378,33.34,2900],box:[44.326,33.3,44.444,33.39],span:[762,2026],usual:1200},
+  {id:'tehran',region:'persia',name:['Tehran','Teheran'],view:[51.42,35.683,2600],box:[51.363,35.64,51.473,35.73],span:[1554,2026],usual:1880},
+  {id:'bangkok',region:'siam',name:['Bangkok','Bangkok'],old:[[1782,'Thonburi','Thonburi']],view:[100.497,13.752,2800],box:[100.452,13.712,100.544,13.792],span:[1500,2026],usual:1850},
+  {id:'melbourne',region:'australia',name:['Melbourne','Melbourne'],view:[144.965,-37.815,2600],box:[144.906,-37.855,145.02,-37.775],span:[1837,2026],usual:1900},
+  {id:'philadelphia',region:'northamerica',name:['Philadelphia','Philadelphia'],view:[-75.155,39.95,2800],box:[-75.219,39.917,-75.101,39.989],span:[1682,2026],usual:1790},
+  {id:'chicago',region:'northamerica',name:['Chicago','Chicago'],view:[-87.63,41.878,2300],box:[-87.698,41.826,-87.566,41.934],span:[1803,2026],usual:1900},
+  {id:'villemarie',region:'northamerica',name:['Montreal','Montreal'],old:[[1705,'Ville-Marie','Ville-Marie']],view:[-73.558,45.505,3400],box:[-73.618,45.471,-73.502,45.543],span:[1642,2026],usual:1760},
+  {id:'ottawa',region:'northamerica',name:['Ottawa','Ottawa'],old:[[1855,'Bytown','Bytown']],view:[-75.7,45.423,3400],box:[-75.748,45.393,-75.646,45.451],span:[1827,2026],usual:1916},
+  {id:'quebec',region:'northamerica',name:['Quebec','Quebec'],view:[-71.209,46.8115,6000],box:[-71.258,46.785,-71.166,46.839],span:[1608,2026],usual:1759},
+  {id:'tokyo',region:'fareast',name:['Tokyo','Tokio'],old:[[1868,'Edo','Edo']],view:[139.765,35.685,2200],box:[139.689,35.64,139.821,35.73],span:[1457,2026],usual:1850},
+  {id:'kyoto',region:'fareast',name:['Kyoto','Kyoto'],old:[[1100,'Heian-kyō','Heian-kyō']],view:[135.755,35.008,2300],box:[135.698,34.96,135.812,35.06],span:[794,2026],usual:1600},
+  {id:'seoul',region:'fareast',name:['Seoul','Seoul'],old:[[1910,'Hanyang','Hanyang'],[1945,'Keijō','Keijō']],view:[126.985,37.572,2800],box:[126.928,37.532,127.032,37.604],span:[1394,2026],usual:1700},
+  {id:'bern',region:'north',name:['Bern','Bern'],view:[7.448,46.948,6500],box:[7.406,46.925,7.49,46.971],span:[1191,2026],usual:1650},
+  {id:'zurich',region:'north',name:['Zurich','Zürich'],old:[[400,'Turicum','Turicum']],view:[8.541,47.372,6000],box:[8.495,47.343,8.587,47.401],span:[-80,2026],usual:1650},
+  {id:'basel',region:'north',name:['Basel','Basel'],old:[[374,'Basilia','Basilia']],view:[7.589,47.558,6000],box:[7.546,47.533,7.632,47.583],span:[-30,2026],usual:1650},
+  {id:'geneva',region:'north',name:['Geneva','Genf'],old:[[400,'Genava','Genava']],view:[6.147,46.203,6500],box:[6.103,46.176,6.191,46.23],span:[-58,2026],usual:1650,land:'#6f9468'},
+  {id:'augsburg',region:'north',name:['Augsburg','Augsburg'],old:[[450,'Augusta Vindelicum','Augusta Vindelicum']],view:[10.898,48.369,5500],box:[10.857,48.342,10.939,48.396],span:[-8,2026],usual:1600},
+  {id:'leipzig',region:'north',name:['Leipzig','Leipzig'],old:[[1165,'Libzi','Libzi']],view:[12.375,51.34,5500],box:[12.317,51.309,12.433,51.371],span:[1015,2026],usual:1750},
+  {id:'stuttgart',region:'north',name:['Stuttgart','Stuttgart'],view:[9.18,48.776,6500],box:[9.132,48.748,9.228,48.806],span:[950,2026],usual:1700},
+  {id:'thehague',region:'west',name:['The Hague','Den Haag'],view:[4.307,52.08,5500],box:[4.248,52.049,4.366,52.111],span:[1230,2026],usual:1680},
+  {id:'delft',region:'west',name:['Delft','Delft'],view:[4.357,52.012,8000],box:[4.325,51.994,4.389,52.03],span:[1075,2026],usual:1650},
+  {id:'palermo',region:'italy',name:['Palermo','Palermo'],old:[[-254,'Ziz','Ziz'],[831,'Panormus','Panormus'],[1072,'Balarm','Balarm']],view:[13.361,38.116,4800],box:[13.321,38.087,13.401,38.145],span:[-734,2026],usual:1150},
+  {id:'rouen',region:'west',name:['Rouen','Rouen'],old:[[500,'Rotomagus','Rotomagus']],view:[1.092,49.441,6500],box:[1.051,49.418,1.133,49.464],span:[1,2026],usual:1431},
+  {id:'uppsala',region:'nordic',name:['Uppsala','Uppsala'],old:[[1273,'Östra Aros','Östra Aros']],view:[17.636,59.862,8000],box:[17.582,59.839,17.69,59.885],span:[1100,2026],usual:1750},
+  {id:'reims',region:'west',name:['Reims','Reims'],old:[[400,'Durocortorum','Durocortorum']],view:[4.033,49.254,6000],box:[3.992,49.229,4.074,49.279],span:[-80,2026],usual:1429},
+  {id:'cambridge',region:'west',name:['Cambridge','Cambridge'],old:[[410,'Duroliponte','Duroliponte'],[1066,'Grantebrycge','Grantebrycge']],view:[0.119,52.205,7500],box:[0.078,52.182,0.16,52.228],span:[70,2026],usual:1669},
+  {id:'york',region:'west',name:['York','York'],old:[[600,'Eboracum','Eboracum'],[866,'Eoforwic','Eoforwic'],[1066,'Jorvik','Jorvik']],view:[-1.081,53.96,7000],box:[-1.121,53.938,-1.041,53.982],span:[71,2026],usual:1190},
+  {id:'regensburg',region:'north',name:['Regensburg','Regensburg'],old:[[450,'Castra Regina','Castra Regina']],view:[12.097,49.018,7000],box:[12.056,48.996,12.138,49.04],span:[179,2026],usual:1663},
+  {id:'wittenberg',region:'north',name:['Wittenberg','Wittenberg'],view:[12.645,51.867,8500],box:[12.616,51.852,12.674,51.882],span:[1180,2026],usual:1547},
+  {id:'pavia',region:'italy',name:['Pavia','Pavia'],old:[[568,'Ticinum','Ticinum']],view:[9.157,45.186,7500],box:[9.126,45.166,9.188,45.206],span:[-89,2026],usual:1360},
+  {id:'delhi',region:'india',name:['Delhi','Delhi'],old:[[1533,'Firozabad','Firozabad'],[1857,'Shahjahanabad','Shahjahanabad']],view:[77.23,28.635,2300],box:[77.169,28.574,77.291,28.69],span:[1320,2026],usual:1857},
+  {id:'honolulu',region:'northamerica',name:['Honolulu','Honolulu'],view:[-157.86,21.306,4500],box:[-157.899,21.276,-157.817,21.338],span:[1809,2026],usual:1893},
+  {id:'pyongyang',region:'fareast',name:['Pyongyang','Pjöngjang'],view:[125.755,39.028,3200],box:[125.702,38.988,125.808,39.068],span:[427,2026],usual:1894},
+  {id:'strasbourg',region:'west',name:['Strasbourg','Straßburg'],old:[[500,'Argentoratum','Argentoratum']],view:[7.75,48.582,5000],box:[7.701,48.555,7.799,48.609],span:[-12,2026],usual:1681},
+  {id:'calcutta',region:'india',name:['Kolkata','Kalkutta'],old:[[2000,'Calcutta','Kalkutta']],view:[88.348,22.565,2700],box:[88.308,22.52,88.396,22.61],span:[1690,2026],usual:1850},
+  {id:'bologna',region:'italy',name:['Bologna','Bologna'],old:[[500,'Bononia','Bononia']],view:[11.343,44.494,6500],box:[11.305,44.469,11.381,44.519],span:[-189,2026],usual:1530},
+  {id:'thessaloniki',region:'greece',name:['Thessaloniki','Thessaloniki'],old:[[1430,'Thessalonica','Thessalonike'],[1912,'Selanik','Selanik']],view:[22.948,40.635,5500],box:[22.91,40.608,22.986,40.662],span:[-315,2026],usual:390},
+  {id:'portsmouth',region:'west',name:['Portsmouth','Portsmouth'],view:[-1.095,50.8,6000],box:[-1.138,50.773,-1.052,50.827],span:[1180,2026],usual:1805},
+  {id:'kassel',region:'north',name:['Kassel','Kassel'],view:[9.495,51.314,6500],box:[9.449,51.289,9.541,51.339],span:[1150,2026],usual:1762},
+  {id:'leiden',region:'west',name:['Leiden','Leiden'],view:[4.493,52.159,8000],box:[4.455,52.139,4.531,52.179],span:[1050,2026],usual:1650},
+  {id:'roskilde',region:'nordic',name:['Roskilde','Roskilde'],view:[12.08,55.643,9500],box:[12.048,55.627,12.112,55.659],span:[980,2026],usual:1157},
+  {id:'nanjing',region:'fareast',name:['Nanjing','Nanjing'],old:[[589,'Jiankang','Jiankang'],[1368,'Jinling','Jinling']],view:[118.79,32.045,2100],box:[118.726,31.987,118.854,32.103],span:[229,2026],usual:1400},
+  {id:'gaza',region:'east',name:['Gaza','Gaza'],view:[34.462,31.508,7500],box:[34.426,31.479,34.498,31.537],span:[-1500,2026],usual:1799},
+  {id:'tripolilibya',region:'africa',name:['Tripoli','Tripolis'],old:[[640,'Oea','Oea']],view:[13.182,32.895,6500],box:[13.146,32.872,13.218,32.918],span:[-500,2026],usual:1804},
+  {id:'messina',region:'italy',name:['Messina','Messina'],old:[[-490,'Zancle','Zankle'],[830,'Messana','Messana']],view:[15.553,38.192,6500],box:[15.521,38.165,15.585,38.219],span:[-730,2026],usual:1190},
+  {id:'xian',region:'fareast',name:['Xi’an','Xi’an'],old:[[1369,'Chang’an','Chang’an']],view:[108.945,34.255,2300],box:[108.884,34.223,109.006,34.313],span:[583,2026],usual:750},
+  {id:'beijing',region:'fareast',name:['Beijing','Peking'],old:[[1153,'Nanjing of the Liao','Nanjing der Liao'],[1215,'Zhongdu','Zhongdu'],[1267,'Yanjing','Yanjing'],[1369,'Dadu','Dadu'],[1403,'Beiping','Beiping']],view:[116.388,39.916,2300],box:[116.29,39.84,116.47,40],span:[938,2026],usual:1750},
   {id:'athens',relief:[-600,600],region:'greece',name:['Athens','Athen'],view:[23.725,37.9735,2300],box:[23.615,37.92,23.75,37.995],span:[-800,2026],usual:-410},
   {id:'sparta',region:'greece',name:['Sparta','Sparta'],view:[22.4285,37.079,2600],box:[22.405,37.03,22.46,37.095],span:[-800,600],usual:250},
   {id:'giza',region:'egypt',name:['Giza','Gizeh'],view:[31.1328,29.9762,7500],box:[31.115,29.96,31.15,29.99],span:[-2600,640],usual:-2480},
@@ -507,8 +558,8 @@ export const cities=[
 // The smaller sites of Egypt, each with its main temple or what is known to have stood there. All are in one file.
 export const egyptBox=[24.6,21.8,36.2,31.75]
 const parts={d:['Delta','Delta'],m:['Memphis to the Faiyum','Memphis bis Faijum'],c:['Middle Egypt','Mittelägypten'],u:['Upper Egypt','Oberägypten'],n:['Nubia','Nubien'],o:['Oases and deserts','Oasen und Wüsten']}
-const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
-const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',land:'#d1c2a6',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',stone:'#5d4034',rail:'#4b4f58',fresh:'#ffb000'}
+const theme={credit:'Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
+const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',land:'#d1c2a6',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',limit:'#8a2a17',fringe:'#8a6c3f',stone:'#5d4034',rail:'#4b4f58',fresh:'#ffb000'}
 const fills={r:ink.street,h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94',j:'#c98f62',A:'#e6cd8c',F:'#e9cfa6',V:'#f8ebd2',P:'#5a2c20',T:'#7a2a1c'}
 // Quarters take these in turn, so that neighbours differ.
 const quarters=['#b9737c','#c79a4b','#7d9a72','#7f8fb0']
@@ -516,13 +567,13 @@ const quarters=['#b9737c','#c79a4b','#7d9a72','#7f8fb0']
 // main vessel, ribs of the vaults, piers and towers.
 const order='gvhijoBaArekdqxbtmsnpfcluwFVLPT',indoors='FVLP'
 // Screen pixels per degree from which names of each rank show, and from which plans show at all.
-const steps=[3500,9000,17000,34000,150000,400000],near=1400,wideNear=1000,afar=.28,few=8,most=30,church=90000
+const steps=[3500,9000,17000,34000,150000,400000],near=1400,wideNear=1000,early=.57,afar=.28,few=8,most=30,church=90000
 // Here the lines of water are aqueducts, drawn like those outside the city. Elsewhere they are rivers and canals.
 const aqueducts=new Set(['rome','constantinople','caesarea','split','aquincum','merida'])
 const serif='Georgia,"Times New Roman",serif',long=400
 // How wide a street or wall is on the screen.
 const streetWide=(rank,metre)=>Math.max(1,Math.min(14,[16,9,6,5][rank]*metre))
-const wallWide=metre=>Math.max(1.6,Math.min(6,4*metre))
+const wallWide=metre=>Math.max(1.9,Math.min(6,4*metre))
 // The pieces of a line within the map, so that a name finds its middle there.
 function inside(line,w,h){
   const out=[]
@@ -554,6 +605,11 @@ export function yearShown({span:[first,last],usual},years){
   return to-from>long&&from<=usual&&to>=usual?usual:Math.min(to,last)
 }
 export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until)?.slice(1)||name)[german]
+// The name in a list of plans.
+export function listName(plan,year,german){
+  const name=nameIn(plan,year,german),before=plan.led&&plan.old.at(-1)[1+german]
+  return before&&before!==name?`${before} (${name})`:name
+}
 // Whether something stood in a year or at any time until a later one.
 export const stands=([,,from,to],year,until=year)=>(from??-Infinity)<=until&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
@@ -601,6 +657,23 @@ function cutAt({items,unit=1e6},box){
   }
   return cut
 }
+// The year from which the frame of a plan cuts through the town as it is today, or nothing. Such a plan has a file with the
+// town beyond its frame, see scripts/suburbs.py, which goes by the same rule.
+export function cutSince({items,unit=1e6},box){
+  let since=null
+  for(const [kind,rank,first,last,,,,,,,areas] of items)if(kind==='g'&&rank===9&&last===null){
+    let cut=0
+    for(const numbers of areas){
+      const points=flat(numbers,unit),n=points.length
+      for(let i=0;i<n;i++){
+        const axis=i%2,other=i+1-2*axis,on=v=>Math.abs(v-box[axis])<4e-6?0:Math.abs(v-box[axis+2])<4e-6?2:-1,side=on(points[i])
+        if(side>=0&&side===on(points[(i+2)%n]))cut+=Math.abs(points[other]-points[(other+2)%n])/(box[3-axis]-box[1-axis])
+      }
+    }
+    if(cut>.03)since=Math.min(since??Infinity,first??-Infinity)
+  }
+  return since
+}
 // What the card of a part says.
 export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
 // faded: also with the ends of streets apart, see landscape.js.
@@ -621,6 +694,12 @@ export function unpack(items,unit=1e6,straight=false,faded=false,wide=false){
 const ancient=[-12,20,50,58]
 const old=(years)=>!years||years[0]<=640&&years[1]>=-2500
 
+// How strong the parts of a plan are at so many times the zoom from which it is the map of the place. First its ground takes
+// over from the outline of the city or grows out of the map, then its waters and walls follow, then its streets and houses.
+const ramp=(v,from,to)=>{const t=Math.max(0,Math.min(1,(v-from)/(to-from)));return t*t*(3-2*t)}
+export const arriving=(near,since=1)=>({ground:since*ramp(near,early,1),frame:since*ramp(near,.72,1.2),detail:since*ramp(near,.85,1.65)})
+const EASE=350
+
 export function plans(draw){
   const files={},at=[0,0,0],fight=siege(draw)
   let siegePanel=null
@@ -635,25 +714,67 @@ export function plans(draw){
     }
     return files[name]
   }
-  const city=(data,{box,straight,wide})=>({cut:cutAt(data,box),items:unpack(data.items,data.unit,straight,true,wide),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
+  const items=(data,{box,straight,wide})=>({cut:cutAt(data,box),beyond:cutSince(data,box),bare:data.items.some(([kind,rank])=>kind==='g'&&rank===8),items:unpack(data.items,data.unit,straight,true,wide),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
   const cell=data=>data.map(site=>({items:unpack(site.items),ruins:[{years:[],rings:[],walls:site.walls.map(w=>shape(w,1e6))}],plain:site.plain.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))}))}))
   const sizeOf=view=>view.projection.scale()*Math.PI/180,seenFrom=c=>c.wide?wideNear:near
-  // The city whose plan fills the view.
-  function here(view){
+  // The city whose plan fills the view, or with `soon` the one whose plan begins to show.
+  function here(view,soon){
+    const by=soon?early:1,size=sizeOf(view)/by
     // The buttons of the siege are there only while its year is among the visible ones.
     if(siegePanel){
       const {part,year}=siegePanel,away=Boolean(view.years)&&stage?.year!==year&&(view.years[0]>year||view.years[1]<year)
       if(part.hidden!==away)part.hidden=away
     }
-    if(sizeOf(view)<wideNear)return null
-    if(stage&&!stage.plan.site&&sizeOf(view)>=seenFrom(stage.plan)&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since,rows:stage.rows,growth:stage.growth}
+    if(size<wideNear)return null
+    if(stage&&!stage.plan.site&&size>=seenFrom(stage.plan)&&within(stage.plan.box,view.lon,view.lat,.02))return {...cities.find(c=>c.id===stage.plan.id),year:stage.year,since:stage.since,rows:stage.rows,growth:stage.growth}
     // Two plans of one place, such as Aquincum and Budapest, follow each other.
     const beside=by=>{
-      const found=cities.filter(c=>sizeOf(view)>=seenFrom(c)&&within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),far=({view:[lon,lat]})=>Math.hypot(lon-view.lon,lat-view.lat)
+      const found=cities.filter(c=>size>=seenFrom(c)&&within(c.box,view.lon,view.lat,by)&&yearShown(c,view.years)!==null),far=({view:[lon,lat]})=>Math.hypot(lon-view.lon,lat-view.lat)
       // Castles can lie so close together that their plans overlap.
       return found.some(c=>!c.inside&&(c.region.startsWith('castles')||c.region==='loire'))?found.sort((a,b)=>far(a)-far(b))[0]:found[0]
     },found=beside(0)||beside(.02)
     return found?{...found,year:yearShown(found,view.years)}:null
+  }
+  // How exact the parts of a plan are that stand in its year, as 0 known outline, 1 simplified, 2 uncertain.
+  // The answer lasts until the plan or its year changes.
+  let sorted={}
+  function certain({id,year,rows}){
+    const items=files[id]?.items||[]
+    if(sorted.items!==items||sorted.year!==year||sorted.rows!==rows)sorted={items,year,rows,list:items.filter(i=>rows?rows.has(i.row):stands(i.row,year)).map(i=>i.certainty)}
+    return sorted.list
+  }
+  // The city whose plan is drawn, and how far it has arrived. Once drawn it stays while a part of it is in view, and a file that
+  // arrives late appears gently.
+  let led=null,ease=0
+  // For the roads and railways of the maps: ends are the main streets that leave the town of this year, with its grounds, and
+  // tracks tells where the plan has railways of its own, as a frame with the sides at which it fades out.
+  let known={}
+  function lead(view){
+    let city=here(view,true)
+    if(!city&&led){
+      const c=led.city,size=sizeOf(view),[w,s,e,n]=known.id===c.id&&known.far?.box||c.box,wide=Math.hypot(view.w,view.h)/2/size,year=yearShown(c,view.years)
+      if(year!==null&&size>=seenFrom(c)*early&&Math.abs(view.lat-(s+n)/2)<wide+(n-s)/2&&Math.abs(view.lon-(w+e)/2)*Math.cos(view.lat*Math.PI/180)<wide+(e-w)/2)city={...cities.find(o=>o.id===c.id),year}
+    }
+    if(!city){led=null;return null}
+    if(led?.city.id!==city.id)led={since:0}
+    led.city=city
+    if(file(city.id,data=>items(data,city))&&!led.since)led.since=performance.now()
+    const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,past=!led.since?0:calm?1:Math.min(1,(performance.now()-led.since)/EASE+.05)
+    if(led.since&&past<1&&!ease)ease=setTimeout(()=>{ease=0;draw()},16)
+    return {city,...arriving(sizeOf(view)/seenFrom(city),past),...joints(city)}
+  }
+  function joints(city){
+    const data=files[city.id],{id,year,rows}=city
+    if(!data)return {}
+    const far=further({...data,city,year})
+    if(known.data!==data||known.year!==year||known.rows!==rows||known.far!==far){
+      const now=data.items.filter(i=>shown(i,{year,rows})),grounds=now.filter(i=>i.kind==='g'&&i.rank!==8)
+      known={id,data,year,rows,far,ways:{
+        grounds,ends:gates(grounds,now.filter(i=>i.kind==='r')),box:city.box,
+        tracks:now.some(i=>i.kind==='e')?far?[far.box,[true,true,true,true],.3]:[city.box,data.cut]:null
+      }}
+    }
+    return {ways:known.ways}
   }
   // The churches in view that lie on the plan of a city, once there is room for their piers.
   const churchesOn=(host,view)=>{
@@ -686,18 +807,17 @@ export function plans(draw){
   }
   const shown=({row,name},{year,years,without,rows})=>!without?.includes(name[0])&&(rows?rows.has(row):years?stands(row,...years):year===undefined||stands(row,year))
   const added=(item,part)=>item.row[2]!==null&&item.row[2]>part.since&&shown(item,part)
-  function scene(view){
+  function scene(view,main=here(view)){
     const size=sizeOf(view),list=temples(view)
-    const main=here(view)
     if(size<near/3||!main&&!within(ancient,view.lon,view.lat))return list
     if(main){
       const host=main.inside&&cities.find(c=>c.id===main.inside),inner=churchesOn(host?host.id:main.id,view).filter(c=>c.id!==main.id&&main.year>=c.span[0]&&main.year<=c.span[1])
-        .map(c=>({hides:c.hides,box:c.from&&c.box,data:file(c.id,data=>city(data,c))})).filter(c=>c.data)
+        .map(c=>({hides:c.hides,box:c.from&&c.box,data:file(c.id,data=>items(data,c))})).filter(c=>c.data)
       const named=new Set([...inner,main].flatMap(c=>c.hides||[])),boxes=[...inner,main.from&&main].map(c=>c?.box).filter(Boolean)
       // Shapes without a name that lie wholly on the ground of a castle are the simpler ones of the city too.
       const hides=({kind,name,points:[x,y],half})=>name[0]?named.has(name[0]):'fbxw'.includes(kind)&&boxes.some(([w,s,e,n])=>x>w&&x<e&&y-half>s&&y+half<n)
-      if(host){const data=file(host.id,data=>city(data,host));if(data)list.push({...data,year:main.year,city:host,hides})}
-      const data=file(main.id,data=>city(data,main))
+      if(host){const data=file(host.id,data=>items(data,host));if(data)list.push({...data,year:main.year,city:host,hides})}
+      const data=file(main.id,data=>items(data,main))
       if(data)list.push({...data,year:main.year,since:main.since,rows:main.rows,growth:main.growth,city:main,without:view.without,hides:host?null:hides})
       for(const {data} of inner)list.push({...data,year:main.year,since:main.since})
     }
@@ -722,29 +842,48 @@ export function plans(draw){
     const [w,s,e,n]=city.box,x=(w+e)/2,y=(s+n)/2,box=[x-(e-w)/2*AROUND,y-(n-s)/2*AROUND,x+(e-w)/2*AROUND,y+(n-s)/2*AROUND]
     return {data,box}
   }
+  // The town beyond the frame of its plan, in the years in which the frame cuts through it.
+  function further(part){
+    const {city,year,beyond,growth}=part
+    if(beyond===null||beyond===undefined||year<beyond||growth||city.inside||landed(city))return
+    return file('beyond/'+city.id,({box,since,...rest})=>{
+      const data=around(rest)
+      return {box,data,ground:{kind:'g',certainty:0,areas:data.g||[],lines:[]},water:{kind:'h',certainty:0,areas:data.h||[],lines:[]}}
+    })
+  }
   const fought=({city,year})=>city?.days?.year===year
   function base(screen,view){
-    const list=scene(view),city=list.filter(part=>part.city),others=list.filter(part=>!part.city)
+    const list=scene(view,view.plan?.city||null),city=list.filter(part=>part.city),others=list.filter(part=>!part.city)
     // Rivers and suburbs go on beyond a plan, so it fades out at its border.
     if(city.length){
       const wide=land(city[0])
-      if(wide){const {ctx,finish}=softFrame(screen,view,wide.box,[true,true,true,true],.4);drawAround(ctx,view,wide.data,strength(view.alpha)*Math.min(1,(sizeOf(view)-near)/1200+.25),ink);finish()}
-      const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city);finish()
+      if(wide){const {ctx,finish}=softFrame(screen,view,wide.box,[true,true,true,true],.4);drawAround(ctx,view,wide.data,strength(view.alpha)*view.plan.detail,ink);finish()}
+      // Where the frame cuts through the town, its ground goes on to the edge of the town, with the main roads and waters
+      // around it. Only the streets of the plan end at the frame.
+      const far=further(city[0])
+      if(far){
+        // Bare land beside a coarse coast is known only within the frame.
+        if(city[0].bare){const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city,'bare');finish()}
+        const {ctx,finish}=softFrame(screen,view,far.box,[true,true,true,true],.3);paint(ctx,view,city,far);drawAround(ctx,view,far.data,strength(view.alpha)*view.plan.detail,ink);finish()
+      }
+      const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city,far?null:undefined);finish()
       if(fought(city[0]))fight.base(screen,view)
     }
     if(others.length)paint(screen,view,others)
   }
   // The open edges of the grounds that stand, kept until others do.
   const open=new WeakMap()
-  function edgesOf(part,ground){
+  function edgesOf(part,ground,far){
     const {items}=part,key=ground.map(i=>items.indexOf(i)).join()+(part.year!==undefined?'':'*')
     let known=open.get(items)
     if(!known)open.set(items,known=new Map())
-    if(!known.has(key))known.set(key,openEdges(ground,items.filter(i=>shown(i,part))))
+    if(!known.has(key))known.set(key,openEdges(ground,[...items.filter(i=>shown(i,part)),...far?[far.water]:[]]))
     return known.get(key)
   }
-  function paint(ctx,view,list){
-    const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),fade=Math.min(1,list.some(part=>part.city?.wide)?(size-wideNear)/400+.25:(size-near)/1200+.25)
+  // far: draw only the grounds, with that of today taken from the town beyond the frame. Null: draw all but the grounds. 'bare': only bare land.
+  function paint(ctx,view,list,far){
+    const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),came=list.some(part=>part.city)?view.plan:arriving(size/near)
+    let fade=came.detail
     ctx.save()
     // While the globe moves, thousands of round corners and narrow kerbs would cost more than all the rest.
     ctx.lineCap=view.moving?'butt':'round'
@@ -779,32 +918,48 @@ export function plans(draw){
       let bare=true
       const remains=()=>{
         bare=false
+        fade=came.detail
         ctx.setLineDash([])
         for(const part of ruins){
           if(year!==undefined&&!stands(part.years,year))continue
-          if(size>4000&&trace(part.rings,ring)){fill(fills.x,.55);stroke(ink.stone,edge*.7,.8)}
-          if(size>6000&&trace(part.walls,solidLine))stroke(ink.stone,Math.min(2.2,.4+size/40000),.8)
+          const old=ramp(size,3400,5200),walls=ramp(size,5000,7500)
+          if(old&&trace(part.rings,ring)){fill(fills.x,.55*old);stroke(ink.stone,edge*.7,.8*old)}
+          if(walls&&trace(part.walls,solidLine))stroke(ink.stone,Math.min(2.2,.4+size/40000),.8*walls)
         }
         for(const {kind,rings} of plain)if(trace(rings,ring)){fill(fills[kind],.7);stroke(ink.stone,edge*.7)}
       }
       // The ground of a city is drawn as one, below all but the bare land.
-      const ground=city&&items.filter(i=>i.kind==='g'&&i.rank!==8&&i.areas.length&&shown(i,part)&&!part.hides?.(i))
+      const ground=city&&far!==null&&far!=='bare'&&items.filter(i=>i.kind==='g'&&i.rank!==8&&!(far&&i.rank===9&&i.row[3]===null&&(i.row[2]??-Infinity)<=part.beyond)&&i.areas.length&&shown(i,part)&&!part.hides?.(i))
+      if(far?.ground&&part===list[0])ground.push(far.ground)
       let grounded=!ground?.length
       const lay=()=>{
         grounded=true
+        fade=came.ground
         ctx.globalAlpha=solid*fade*.9
-        softGround(ctx,view,ground,edgesOf(part,ground),item=>part.growth&&part.since!=null&&added(item,part)?spreading(part.growth,ink.ground):ink.ground)
+        // A castle passes into its fields. A town ends at a clear line.
+        const limits=edgesOf(part,ground,far),clear=!landed(city)&&!part.growth
+        softGround(ctx,view,ground,limits,item=>part.growth&&part.since!=null&&added(item,part)?spreading(part.growth,ink.ground):ink.ground,clear?.5:0)
+        // Parks, villages and ragged suburbs get a quieter one, and so does the town of today beyond its plan, small pieces only from closer up.
+        const wide=Math.min(2.6,1.3+size/9000)
+        ctx.setLineDash([])
+        if(clear&&trace(limits.flatMap(([width,lines,limit])=>(far||!limit)&&width*metre>2?lines:[]),solidLine))stroke(ink.fringe,wide*.75,.85)
+        if(clear&&!far&&trace(limits.flatMap(([,lines,limit])=>limit?lines:[]),solidLine)){
+          if(!view.moving)stroke(ink.halo,wide+2.6,.7)
+          stroke(ink.limit,wide,.85)
+        }
       }
       for(const item of items){
         const {kind,certainty,areas,lines}=item
-        if(!shown(item,part)||part.hides?.(item))continue
+        if(!shown(item,part)||part.hides?.(item)||far!==undefined&&(far?kind!=='g'||(far==='bare')!==(item.rank===8):kind==='g'))continue
         if(!grounded&&kind!=='g')lay()
+        fade=kind==='g'?came.ground:'hiwBj'.includes(kind)?came.frame:came.detail
+        if(!fade)continue
         if(kind==='g'&&item.rank!==8&&city){
           if(part.since!=null&&!part.growth&&added(item,part)&&trace(areas,ring))stroke(ink.fresh,1.6)
           continue
         }
         // Remains without a name lie on the ground and below the monuments.
-        if(bare&&order.indexOf(kind)>order.indexOf('r'))remains()
+        if(bare&&order.indexOf(kind)>order.indexOf('r')){const own=fade;remains();fade=own}
         ctx.setLineDash(certainty===2?[5,4]:[])
         // What a stage of the development adds stands out.
         const late=part.since!=null&&added(item,part)
@@ -815,9 +970,9 @@ export function plans(draw){
           else if(kind==='h'){
             // Water that the sea of the map continues has lines where its shores are.
             fill(ink.water,1)
-            if(!lines.length)stroke(ink.shore,.8)
-          }else if(kind==='j')fill(item.tint,.3)
-          else if(kind==='B'){ctx.setLineDash([9,5]);stroke(ink.halo,3.4,.7);stroke(ink.district,1.5,.9)}
+            if(!lines.length)stroke(ink.shore,1.1)
+          }else if(kind==='j'){fill(item.tint,.3);if(!view.moving)stroke(item.tint,1.4,.75)}
+          else if(kind==='B'){ctx.setLineDash([9,5]);stroke(ink.halo,4,.8);stroke(ink.district,1.9,1)}
           else if(kind==='i'){fill(ink.ground,item.name[0]?.95:1);if(item.name[0])stroke(ink.edge,1)}
           else if(kind==='v'){fill(fills.v,.34);stroke(fills.v,1.2,.8)}
           else if(kind==='w')stroke(ink.wall,Math.max(1.2,Math.min(5,3*metre)))
@@ -863,7 +1018,7 @@ export function plans(draw){
             stroke(...pen)
             ends(item,...pen)
           }
-          else if(kind==='w'){stroke(ink.halo,Math.max(3,Math.min(9,6*metre)),.8);stroke(ink.wall,wallWide(metre))}
+          else if(kind==='w'){stroke(ink.halo,Math.max(3.8,Math.min(9.5,6*metre)),.95);stroke(ink.wall,wallWide(metre))}
           else if(kind==='e')stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
           else stroke(ink.stone,Math.max(1.2,Math.min(4,3*metre)))
           if(late)stroke(ink.fresh,kind==='r'?Math.max(1.2,streetWide(item.rank,metre)*.4):2)
@@ -871,7 +1026,7 @@ export function plans(draw){
       }
       ctx.setLineDash([])
       if(!grounded)lay()
-      if(bare)remains()
+      if(bare&&!far)remains()
     }
     ctx.restore()
   }
@@ -886,11 +1041,16 @@ export function plans(draw){
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
     // The caption comes first, so that it always has its place.
     const main=list.findLast(l=>l.city),only=list.length===1&&list[0].site,temple=list.length===1&&list[0].years&&list[0].name[german]
-    const text=main&&fought(main)?nameIn(main.city,main.year,german)+' · '+fight.caption(german):main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:temple&&size>4000?`${temple} · ${pale[german]}`:''
+    const text=main&&fought(main)?nameIn(main.city,main.year,german)+' · '+fight.caption(german):main?caption(main.city,german)+(main.year<2000&&further(main)?[' · outskirts as today',' · Außenbezirke wie heute'][german]:''):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:temple&&size>4000?`${temple} · ${pale[german]}`:''
     if(text){
       ctx.font=`italic 13px ${serif}`
-      // Beside the compass of a narrow map there is room for half of it.
-      const parts=ctx.measureText(text).width>w-180?text.split(/ · (?=pale|blass)/):[text]
+      // Beside the compass of a narrow map it takes several lines.
+      const parts=[]
+      for(const word of text.split(' ')){
+        const line=parts.length?parts.at(-1)+' '+word:word
+        if(parts.length&&ctx.measureText(line).width<=w-180)parts[parts.length-1]=line
+        else parts.push(word)
+      }
       parts.forEach((part,i)=>{
         const wide=ctx.measureText(part).width,y=22+i*17
         boxes.push([w/2-wide/2-4,y-10,w/2+wide/2+4,y+10])
@@ -974,7 +1134,7 @@ export function plans(draw){
     if(!found.length)return
     const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})
     const button=(c,name,view)=>{
-      const b=make('button',name||nameIn(c,span[1],german))
+      const b=make('button',name||listName(c,span[1],german))
       b.onclick=()=>{
         // A map that ends before the city got its later name shows the older one.
         if(yearShown(c,api.years())===null||nameIn(c,span[1],0)!==c.name[0])api.setYears(Math.max(c.span[0],span[0]),Math.min(c.span[1],span[1]))
@@ -1043,5 +1203,5 @@ export function plans(draw){
   }
   // The year in which a city is drawn, null outside its span.
   const yearOf=(plan,years)=>stage?.plan.id===plan.id?stage.year:yearShown(plan,years)
-  return {base,places,controls,here,yearOf,covers,nearest,setStage(next){stage=next;fight.go(next?.moment)}}
+  return {base,places,controls,here,certain,lead,yearOf,covers,nearest,setStage(next){stage=next;fight.go(next?.moment)}}
 }

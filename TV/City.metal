@@ -21,7 +21,7 @@ static float ramp(float a,float b,float x) {float k=saturate((x-a)/(b-a));return
 static float3 display(float3 c) {return select(pow(max(c,.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
 /// The light on a surface: the sky from above, the ground from below, and the sun with its shadows.
 static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,depth2d<float> shade) {
-    const float3 sky=float3(.7913,.8632,.956)*1.9f,earth=float3(.3515,.2623,.1384)*1.9f;
+    const float3 sky=float3(.6240,.7454,.9131)*1.45f,earth=float3(.3325,.2423,.1248)*1.45f;
     float facing=saturate(dot(side,sun)),seen=1;
     if(facing>0) {
         float4 q=light.shadow*float4(place+side*light.reach/900,1);
@@ -29,10 +29,10 @@ static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,dept
         if(all(abs(q.xy)<1)&&q.z<1) {
             float step=1.f/shade.get_width(),sum=0;
             for(int i=0;i<4;i++) sum+=shade.sample_compare(dark,at+(float2(i&1,i>>1)*1.4f-.7f)*step,q.z-.0004f);
-            seen=1-.75f*(1-sum/4);
+            seen=1-.9f*(1-sum/4);
         }
     }
-    return ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+float3(1,.8714,.6376)*2.6f*facing*seen);
+    return ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+float3(1,0.8632,0.6724)*3.3f*facing*seen);
 }
 static float4 veiled(float3 colour,float3 place,constant Light &light) {
     float far=dot(place-light.eye,normalize(float3(light.view[0].w,light.view[1].w,light.view[2].w)));
@@ -89,13 +89,30 @@ fragment float4 cityVeilInk(Veil in [[stage_in]],constant float &left [[buffer(0
     return float4(old.sample(sampler(filter::linear),in.at).rgb,left);
 }
 
+/// How far the look slips along a wall for each metre that it goes in behind it, in units of the pattern.
+static float2 leaning(float3 eye,float2 p) {
+    float3 a=dfdx(eye),b=dfdy(eye),n=cross(a,b),way=normalize(eye);
+    float area=dot(n,n),into=dot(way,n)/sqrt(max(area,1e-20f));
+    if(area<1e-12f||abs(into)<.08f) return float2(0);
+    float3 slip=(way-n*dot(way,n)/area)/abs(into);
+    float u=dot(cross(b,n),slip)/dot(cross(b,n),a),v=dot(cross(n,a),slip)/dot(cross(n,a),b);
+    return dfdx(p)*u+dfdy(p)*v;
+}
 struct Colour {float3 rgb;};
 struct Painter {
-    float2 at;int kind;float tall;Colour diffuseColor;
+    float2 at;int kind;float tall;Colour diffuseColor;float3 site;float2 lean;
 float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(float2(p.x,p.y-spring))-half_;}
       float chance(float2 p){return fract(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
+      // Soft spots without a pattern, from 0 to 1.
+      float grain(float2 p){float2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(chance(i),chance(i+float2(1.,0.)),f.x),mix(chance(i+float2(0.,1.)),chance(i+1.),f.x),f.y);}
+      // How far a point lies outside a pointed arch: two circles whose middles are the feet of the arch.
+      float ogive(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(float2(abs(p.x)+half_,p.y-spring))-2.*half_;}
+      // A standing figure of the height 1, seen from the front.
+      float person(float2 p){return max(step(p.y,.8)*step(0.,p.y)*step(abs(p.x),.2-.09*abs(p.y-.62)),step(length(p-float2(0.,.89)),.1));}
     void paint() {
 {
+        
+        
         
         
         float2 p=at,wide=fwidth(p),cell=floor(p);
@@ -106,11 +123,16 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
         float up=step(0.,p.y),k=1.,edge=max(soft.x,soft.y);
         float3 paint=diffuseColor.rgb;
         #define WITHIN(at_,half_) (1.-ramp((half_)-soft.x,(half_)+soft.x,abs(at_)))
+        // Walls get darker where they meet the ground.
+        float base_=mix(.8,1.,clamp(p.y*2.2,0.,1.));
         #define BAND(at_,from_,to_) (ramp((from_)-wide.y,(from_)+wide.y,at_)*(1.-ramp((to_)-wide.y,(to_)+wide.y,at_)))
         if(kind==1){
-          float hole=WITHIN(c.x,.15)*BAND(c.y,.32,.72),trim=WITHIN(c.x,.21)*BAND(c.y,.27,.78);
-          k=mix(.92,1.+.1*trim-.7*hole-.12*BAND(c.y,.93,.98),far*up);
-        }else if(kind==2||kind==4||kind==7||kind==14){
+          // The side and the sill of an opening catch the light, its depth stays dark.
+          float hole=WITHIN(c.x,.15)*BAND(c.y,.32,.72),deep,trim=WITHIN(c.x,.21)*BAND(c.y,.27,.78);
+          float2 s=c+lean*.35;
+          deep=step(abs(s.x),.15)*step(.32,s.y)*step(s.y,.72);
+          k=mix(.92,(1.+.1*trim+.08*trim*step(c.y,.32))*(1.-hole*mix(s.y<.32?.05:s.x<0.?.18:.4,.78,deep))-.12*BAND(c.y,.93,.98),far*up)*base_;
+        }else if(kind==2||kind==4||kind==7||kind==14||kind==18){
           float half_=min(kind==4?.36:kind==14?.34:.31,tall*.4),top=tall*(kind==4?.92:kind==14?.86:.8);
           float d=arch(q,half_,top-half_);
           if(kind==4){if(d<0.){discard_fragment();return;}k=1.-.14*far*(1.-ramp(.0,.05,d-.02));}
@@ -123,21 +145,37 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
               k=mix(.84,1.+.08*ring_-(.62-.3*bar)*hole-.1*BAND(c.y,.94,.985)*up,far);
             }else{
               // Inside an arch it gets darker towards the top.
-              k=mix(.76,1.+.1*ring_-(.56+.2*c.y)*hole-.14*BAND(c.y,.93,.98)*up,far);
-              if(kind==7){
+              float2 s=q+lean*float2(1.,tall)*1.2;
+              float back_=step(arch(s,half_,top-half_),0.)*step(0.,s.y),side_=s.y<0.?.12:abs(s.x)<half_?.5:s.x<0.?.16:.42;
+              k=mix(.76,1.+.1*ring_-hole*mix(side_,.66+.16*c.y,back_)-.14*BAND(c.y,.93,.98)*up,far)*base_;
+              if(kind==18){float2 g=float2(q.x,q.y-tall*.12)/(tall*.44);k=mix(k,.92-.22*step(.02,g.x),max(person(g),step(abs(q.x),.1)*step(q.y,tall*.12))*hole*far);}
+              if(kind==7||kind==18){
                 float post=1.-WITHIN(c.x,.415),line=1.-WITHIN(c.x,.4);
                 k=mix(.8,k+up*(.13*post*step(c.y,.86)-.16*(line-post)*step(c.y,.86)+.08*step(.86,c.y)-.16*BAND(c.y,.85,.872)),far);
               }
             }
           }
-        }else if(kind==3){
+        }else if(kind==3||kind==27){
           float2 g=float2(p.x/.95,p.y/1.25),slab=floor(g);
           float roll=abs(fract(g.x)-.5),near_=clamp(1.6-2.2*max(wide.x,wide.y),0.,1.);
-          k=mix(.97,(.84+.22*ramp(.12,.5,roll))*(.93+.14*chance(slab))*(1.-.13*step(.88,fract(g.y))),near_)*(.95+.1*chance(floor(p/float2(9.,5.))));
+          if(kind==27||paint.b>paint.r){
+            // Slates and flat tiles: small, flat, every row shifted by half of one.
+            float2 t=float2(p.x/.5,p.y/.36);t.x+=.5*step(.5,fract(floor(t.y)*.5));
+            float fine=clamp(1.5-1.1*max(wide.x/.5,wide.y/.36),0.,1.);
+            k=mix(.97,(.9+.2*chance(floor(t)))*(1.-.2*max(step(.86,fract(t.y)),step(.92,fract(t.x)))),fine)*(.93+.14*chance(floor(p/float2(5.,3.))));
+          }else{
+            // Tiles burnt darker or paler, a ridge of round ones between the flat ones, each row in the shadow of the next.
+            float luck=chance(slab);
+            paint*=mix(float3(1.),mix(float3(.8,.82,.86),float3(1.12,1.1,1.02),luck),near_*.75);
+            k=mix(.93,(.72+.38*ramp(.1,.42,roll))*(1.-.3*step(.9,fract(g.y))-.12*step(fract(g.y),.12)),near_);
+          }
         }else if(kind==5){
           float near_=clamp(1.6-2.2*wide.y,0.,1.);
           k=mix(.9,.8+.24*step(.45,fract(p.y*.55)),near_)*(1.-.12*step(.48,abs(fract(p.y/11.)-.5)));
           k=mix(k,1.06,step(p.x,.8)*step(.3,near_)*.7);
+          // Doors to the stairs below the seats.
+          float2 g=float2(abs(p.x-3.),abs(fract(p.y/11.)*11.-6.5));
+          k*=1.-.6*step(g.x,.75)*step(g.y,1.1)*near_;k*=1.+.12*step(g.x,1.05)*step(.75,g.x)*step(g.y,1.4)*near_;
         }else if(kind==6){
           float gap=WITHIN(c.x,.27)*step(c.y,.86);
           k=mix(.62,1.-.68*gap,far);
@@ -157,6 +195,10 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
         }else if(kind==13){
           float2 g=float2(p.x+.5*fmod(cell.y,2.),p.y);
           k=mix(.98,(.95+.08*chance(floor(g)))*(1.-.12*max(step(.95,fract(g.x)),step(.92,fract(g.y)))),far);
+        }else if(kind==31){
+          // Dressed stone: every block weathers in its own way, and pale joints show between dark blocks.
+          float2 g=float2(p.x+.5*fmod(cell.y,2.),p.y);float luck=chance(floor(g)),joint=max(step(.96,fract(g.x)),step(.91,fract(g.y))),near_=clamp(1.7-2.6*wide.y,0.,1.);
+          k=mix(.97,(.84+.24*luck-.2*step(.93,luck))*mix(1.,paint.r<.36?1.3:.84,joint*near_),far);
         }else if(kind==15){
           // The band of pictures that winds around a column.
           float turn=p.y+p.x,near_=clamp(1.6-2.6*fwidth(p.y),0.,1.);
@@ -171,16 +213,214 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float3 near_=paint*(1.-.07*chance(cell+7.));
           near_=mix(near_,paint*float3(.62,.4,.32),shop*step(c.y,.3)*.75);
           near_=mix(near_,mix(paint*.16,wood*1.3,step(luck,.3)),shop*open_);near_=mix(near_,wood*1.7,shop*lintel);
-          near_=mix(near_,paint*.2,upper*hole);near_=mix(near_,wood*1.6,upper*shut);
-          near_*=1.-.13*BAND(c.y,.95,1.1)*up;
+          float2 s=c+lean*.3;
+          near_=mix(near_,paint*mix(s.y<.34?.8:s.x<0.?.72:.42,.13,step(abs(s.x),.13)*step(.34,s.y)*step(s.y,.74)),upper*hole);near_=mix(near_,wood*1.6,upper*shut);
+          near_*=(1.-.13*BAND(c.y,.95,1.1)*up)*base_;
           paint=mix(paint*.88,near_,far);
+        }else if(kind==30){
+          // A house of ancient Rome: shops with a small window above their wide doors, flats with larger ones under flat arches of brick.
+          float luck=chance(cell),shop=step(p.y,1.)*up,upper=step(1.,p.y),bricks=step(paint.b*3.5,paint.r),fine=clamp(1.7-26.*max(wide.x,wide.y),0.,1.);
+          float3 wood=mix(float3(.15,.075,.035),float3(.09,.05,.03),step(.6,luck)),pale=float3(.62,.5,.33),wall_=paint*(1.-.06*chance(cell+7.));
+          // Thin courses of brick with pale joints; plaster has a painted foot.
+          float2 row_=float2(p.x*9.+.5*step(.5,fract(p.y*24.)),p.y*48.);
+          wall_*=mix(1.,mix(1.,(.9+.2*chance(floor(row_)))*(1.+.16*step(.8,fract(row_.y))),fine),bricks);
+          wall_=mix(wall_,paint*float3(.6,.33,.26),(1.-bricks)*shop*step(c.y,.3)*.85);
+          float low=.3+.02*step(.5,luck),wide_=mix(.14,.19,step(.55,chance(cell+2.)))*step(.06,luck),high=.74-.05*step(.8,luck);
+          // The arch over an opening is flat and rises a little towards its middle.
+          float rise_=high+.05*(1.-c.x*c.x/.05),arch_=WITHIN(c.x,.25)*step(high+.02,c.y)*(1.-ramp(rise_+.05,rise_+.05+wide.y,c.y))*upper;
+          wall_=mix(wall_,mix(wall_*1.12,wall_*mix(1.,.8+.4*step(.5,fract(c.x*22.)),fine),bricks),arch_*step(.06,luck));
+          float hole=WITHIN(c.x,wide_)*BAND(c.y,low,high)*upper,sill=WITHIN(c.x,wide_+.05)*BAND(c.y,low-.035,low)*upper*step(.06,luck);
+          float2 s=c+lean*.4;
+          float in_=step(abs(s.x),wide_)*step(low,s.y)*step(s.y,high),bar=max(step(abs(s.x),.014),step(abs(s.y-low-(high-low)*.62),.016));
+          float3 near_=mix(wall_,pale,sill*.8);
+          near_=mix(near_,mix(wall_*(s.y<low?.85:s.x<0.?.75:.4),mix(float3(.028,.024,.022),wood*1.5,bar*(.35+.65*fine)),in_),hole);
+          float shut=WITHIN(abs(c.x)-wide_-.06,.055)*BAND(c.y,low,high)*step(.5,luck)*upper;
+          near_=mix(near_,mix(wood*1.5,float3(.1,.14,.09),step(.86,luck))*(1.-.35*step(.55,fract(c.y*20.))*fine),shut);
+          // Below: a beam of wood or stone, boards that slide in a groove, the door beside them, and the dark room behind.
+          float gate_=step(luck,.8),half_=mix(.13,.37,gate_),door_=WITHIN(c.x,half_)*BAND(c.y,-1.,.62)*shop,beam_=WITHIN(c.x,half_+.05)*BAND(c.y,.62,.69)*shop;
+          float2 d=c+lean*.5;
+          float inner=step(abs(d.x),half_)*step(d.y,.62),board=max(step(.36,luck)*step(c.x,half_*(luck*1.6-1.)),1.-gate_);
+          float3 room=mix(float3(.025,.019,.015),wood*.9,step(d.y,.24)*step(d.x,.12)*gate_);room=mix(room,float3(.2,.1,.05),step(abs(d.y-.42),.012)*step(.02,d.x)*fine);
+          near_=mix(near_,mix(mix(wall_*(d.x<0.?.7:.35),room,inner),wood*1.7*(1.-.35*step(.86,fract(c.x*18.))*fine),board),door_);
+          near_=mix(near_,mix(wood*1.5,pale,bricks),beam_);
+          float loft_=WITHIN(c.x,.075)*BAND(c.y,.76,.88)*shop*gate_;
+          near_=mix(near_,float3(.03,.026,.024),loft_);
+          near_*=(1.+.1*BAND(c.y,.965,1.1)-.17*BAND(c.y,.93,.965)*up)*base_;
+          paint=mix(paint*mix(.82,.88,bricks),near_,far);
+        }else if(kind==17){
+          // Small waves.
+          float wave=sin(p.x*.9+sin(p.y*.37)*2.)*sin(p.y*1.3+sin(p.x*.21)*2.);
+          k=1.+.1*wave*clamp(1.5-wide.x,0.,1.)+.05*sin(p.x*.06+sin(p.y*.045)*2.);
+        }else if(kind==19){
+          // Reliefs in a gable. tall says how many figures stand on each side of the middle.
+          float room=1.-abs(cell.x+.5)/(tall*2.),luck=chance(float2(cell.x,3.));
+          float2 g=float2(c.x*(1.-.3*luck)+(luck-.5)*.12,p.y/max(.12,room*.86));g.x/=max(.3,room*3.);
+          float figure=person(float2(g.x*1.2,g.y)),shade=person(float2(g.x*1.2-.09,g.y-.02));
+          k=mix(.9,mix(.76-.2*shade*(1.-figure),1.12-.16*step(.05,g.x),figure*step(.14,room)),clamp(1.6-2.*wide.x,0.,1.));
+        }else if(kind==20){
+          // Doric beams in their colours: grooved blocks in blue, between them figures on red.
+          float near_=clamp(1.6-3.*wide.x,0.,1.),band=BAND(c.y,.47,.87),block_=1.-step(.38,fract(p.x)),groove=step(.72,abs(sin(fract(p.x)*24.8)));
+          float2 g=float2((fract(p.x)-.69)*1.9,(c.y-.48)/.36);
+          float3 blue=float3(.1,.17,.33),red=float3(.42,.13,.08),field=mix(red,paint*1.05,person(g));
+          paint=mix(paint*.86,mix(paint*(1.-.16*BAND(c.y,.41,.46)-.2*BAND(c.y,.87,.9)),mix(field,blue*(1.-.45*groove),block_),band),near_);
+          paint=mix(paint,red,near_*BAND(c.y,.425,.45)*.8);
+        }else if(kind==21||kind==25){
+          // Tall windows with small panes. 21: in frames of stone, on walls of brick with chains of stone. 25: houses, with shutters and shops.
+          bool home=kind==25;
+          float luck=chance(cell),shop=home?step(p.y,1.)*up:0.,half_=home?.18:.17,low=home?.24:.14,high=home?.8:.8;
+          float3 stone=float3(.69,.6,.42),wall_=paint*(1.-.05*chance(cell+7.));
+          if(!home&&paint.r>paint.b*3.){wall_=mix(wall_*(.93+.14*chance(floor(float2(p.x*9.,p.y*26.)))),stone,step(.4+.035*step(.5,fract(p.y*5.)),abs(c.x)));wall_=mix(wall_,stone,BAND(c.y,.9,1.1));}
+          float frame_=WITHIN(c.x,half_+.055)*BAND(c.y,low-.05,high+.07),hole=WITHIN(c.x,half_)*BAND(c.y,low,high);
+          float bar=max(step(abs(c.x+lean.x*.22),.016),max(step(.9,fract((c.x+lean.x*.22+half_)/half_*2.)),step(.88,fract((c.y+lean.y*.22-low)/(high-low)*(home?4.:5.)))));
+          // Panes and bars show only from close up. From further away a window is one dark tone.
+          float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
+          float3 glass=mix(float3(.06,.068,.072),mix(float3(.035,.045,.055),float3(.16,.2,.23),step(.6,chance(floor(float2(c.x/half_*2.,c.y*6.))+cell*9.))*.5),pane);
+          float3 near_=mix(wall_,home?wall_*1.12:stone*1.08,frame_);
+          near_*=1.-.22*WITHIN(c.x,half_+.075)*BAND(c.y,high+.07,high+.1);
+          // The panes lie behind the wall.
+          float2 s=c+lean*.22;
+          near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.8:.45),mix(glass,home?float3(.5,.46,.38):float3(.56,.52,.42),mix(.2,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high)),hole);
+          near_=mix(near_,near_*.45,hole*BAND(c.y,high-.05,high+.02));
+          if(home){
+            float3 wood=luck<.35?float3(.16,.08,.04):luck<.6?float3(.1,.15,.1):luck<.8?float3(.13,.17,.2):float3(.3,.12,.07);
+            float shut=WITHIN(abs(c.x)-half_-.075,.07)*BAND(c.y,low,high)*step(.45,luck)*step(1.,p.y);
+            near_=mix(near_,wood*(1.4-.4*step(.5,fract(c.y*22.))),shut);
+            // At street level a door or the open front of a shop below its sign.
+            float open_=WITHIN(c.x,luck<.5?.2:.38)*BAND(c.y,-1.,.68),sign_=WITHIN(c.x,.42)*BAND(c.y,.7,.82)*step(.5,luck);
+            near_=mix(near_,mix(wall_,luck<.5?wood*1.5*(1.-.3*step(.9,fract(c.x*10.))):mix(float3(.045,.03,.02),wood*2.2,step(c.y,.2)),open_),shop);
+            near_=mix(near_,wood*2.6,sign_*shop);
+          }else near_*=1.-.09*step(.9,fract(p.y*6.))*step(p.y,1.)*(1.-frame_);
+          near_*=(1.+.07*BAND(c.y,.94,1.1)-.2*BAND(c.y,.9,.935)*up)*base_;
+          paint=mix(paint*(home?.88:.84),near_,far);
+        }else if(kind==22||kind==26){
+          float half_=min(kind==26?.46:.35,tall*.4),top=tall*(kind==26?.97:.9),spring=max(top-1.732*half_,tall*.12),d=ogive(q,half_,spring);
+          float hole=(1.-ramp(-edge,edge,d))*step(kind==26?0.:tall*.1,q.y)*up;
+          if(kind==22){
+            // Pointed windows: two lights and a round one above them.
+            float a=ogive(float2(abs(q.x)-half_*.5,q.y),half_*.4,spring-half_*.12),ring_=length(float2(q.x,q.y-spring-half_*.72))-half_*.3;
+            float open_=(1.-ramp(-edge,edge,min(a,ring_)))*step(tall*.13,q.y)*up;
+            // Stained glass is dark from outside.
+            float3 glass=mix(float3(.03,.04,.06),float3(.06,.04,.045),step(.66,chance(floor(q*14.)+cell)))*(1.+.9*chance(floor(q*14.)));
+            // The high openings of a belfry have slats and no glass.
+            glass=mix(glass,float3(.05,.045,.04)*(.5+step(.45,fract(q.y*9.))),step(2.6,tall));
+            float moulding=(1.-ramp(-edge,edge,d-.075))-(1.-ramp(-edge,edge,d-.035));
+            float3 near_=paint*(1.+.05*hole-.28*moulding-.2*(hole-open_)*step(.02,a)-.15*BAND(c.y,.95,.985)*up);
+            paint=mix(paint*.78,mix(near_*base_,glass,open_),far);
+          }else{
+            // A portal: rows of figures around a relief of the last judgement, and doors of wood below it.
+            float inner=half_*.62,e=ogive(q,inner,spring),rows=fract((d+half_)*18.),lintel=spring*.98;
+            float relief_=person(float2(fract(q.x*16.)-.5,fract((q.y-lintel)*7.)));
+            float3 near_=paint*(.62+.4*step(.45,rows))*(1.-.3*step(.6,fract(q.y*9.+q.x*3.)));
+            near_=mix(near_,paint*(.66+.4*relief_),step(e,0.)*step(lintel,q.y));
+            near_=mix(near_,float3(.2,.07,.035)*(1.-.4*step(.88,fract(abs(q.x)/inner*4.))),step(abs(q.x),inner)*step(q.y,lintel)*step(.02,abs(q.x)));
+            paint=mix(paint,mix(paint,near_,hole),far);
+          }
+        }else if(kind==23){
+          // A rose window: twelve petals within, twenty-four around them.
+          float2 v=(p-.5)*2.;float r=length(v);
+          if(r>1.){discard_fragment();return;}
+          float n=r>.56?24.:12.,s=abs(fract(atan2(v.y,v.x)/6.28319*n)-.5)*2.,bar=(1.-s)*r*3.1416/n;
+          float open_=step(.03,bar)*step(.045,abs(r-.56))*step(.05,abs(r-.17))*step(r,.88-.05*s*s);
+          float3 glass=mix(float3(.035,.045,.085),float3(.085,.04,.05),step(.5,fract(floor(atan2(v.y,v.x)/6.28319*n)*.5)))*(.7+.7*chance(floor(v*18.)));
+          float near_=clamp(1.7-30.*wide.x,0.,1.);
+          paint=mix(paint*mix(1.,.6,step(r,.9)),mix(paint*(1.+.08*step(.92,r)),glass,open_),near_);
+        }else if(kind==28||kind==29){
+          // 28: plaster, windows with small panes, shops of wood. 29: dressed stone, arches at street level, windows in frames.
+          bool cut_=kind==29;
+          float luck=chance(cell),own=chance(float2(floor(p.x/7.),3.)),level_=cell.y,shop=step(level_,.5)*up,high=min(.84,cut_?.86:.8)-.025*min(level_,6.);
+          float half_=cut_?.2:.19,low=cut_?.13:.2;
+          float3 pale=cut_?paint*1.1:float3(.74,.68,.55),wall_=paint*(cut_?1.:.94+.1*grain(p*float2(1.7,2.3)));
+          // Joints between the stones.
+          if(cut_){float2 s=float2(p.x*3.4,p.y*7.);s.x+=.5*step(.5,fract(floor(s.y)*.5));float close_=clamp(1.5-3.*max(wide.x*3.4,wide.y*7.),0.,1.);wall_*=(1.-.13*close_*max(step(.93,fract(s.x)),step(.9,fract(s.y))))*(.95+.09*chance(floor(s))*close_);}
+          // The head of a window is a flat arch in stone and straight in plaster.
+          float bow=cut_?.045*(1.-c.x*c.x/(half_*half_)):0.,frame_=WITHIN(c.x,half_+.045)*BAND(c.y,low-.035,high+bow+.05),hole=WITHIN(c.x,half_)*BAND(c.y,low,high+bow);
+          float2 s=c+lean*.2;
+          float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
+          float bar=max(step(abs(s.x),.017),max(step(.86,fract((s.x+half_)/half_*2.)),step(.86,fract((s.y-low)/(high-low)*5.))));
+          float3 glass=mix(float3(.055,.062,.066),mix(float3(.03,.038,.045),float3(.15,.19,.21),step(.62,chance(floor(float2(s.x/half_*2.,s.y*7.))+cell*9.))*.6),pane);
+          float3 near_=mix(wall_,pale,frame_*(cut_?.75:.5));
+          near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.78:.42),mix(glass,float3(.42,.39,.33),mix(.16,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high+bow)),hole);
+          near_=mix(near_,near_*.5,hole*BAND(c.y,high+bow-.05,high+bow+.02));
+          // A rail of iron or wood before the window.
+          near_=mix(near_,cut_?float3(.03,.028,.026):float3(.16,.1,.06),WITHIN(c.x,half_+.01)*max(BAND(c.y,low+.2,low+.225),BAND(c.y,low,low+.21)*step(.72,fract(c.x*26.))*pane)*step(.5,level_));
+          if(!cut_){
+            // Shutters on some houses, on all their windows.
+            float3 wood=own<.55?float3(.3,.25,.18):own<.75?float3(.14,.17,.14):float3(.2,.11,.07);
+            near_=mix(near_,wood*(1.3-.35*step(.5,fract(c.y*20.))),WITHIN(abs(c.x)-half_-.07,.062)*BAND(c.y,low,high)*step(own,.42)*step(.12,luck)*step(.5,level_));
+          }
+          // At street level: shops with a counter below a beam, or arches of stone, and here and there a door.
+          bool door=luck<.3;
+          float3 timber=own<.3?float3(.16,.09,.05):own<.55?float3(.09,.13,.1):own<.8?float3(.2,.07,.045):float3(.1,.12,.15);
+          float arch_=arch(float2(c.x,c.y*tall),door?.24:.36,(door?.24:.36)*.9+tall*.28),mouth=cut_?(1.-ramp(-edge,edge,arch_)):WITHIN(c.x,door?.2:.41)*BAND(c.y,-1.,.7);
+          float3 inner=door?timber*(1.1-.3*step(.9,fract(c.x*9.))):c.y<.24?timber*1.5*(1.-.25*step(.9,fract(c.x*7.))):mix(float3(.035,.026,.02),float3(.2,.17,.12),step(.88,fract(c.x*8.+.5))*.6);
+          float3 street_=mix(wall_,pale,cut_?(1.-ramp(-edge,edge,arch_-.05))*.6:0.);
+          street_=mix(street_,inner*(1.-.5*BAND(c.y,.6,.72)),mouth);
+          if(!cut_)street_=mix(street_,timber*1.8,WITHIN(c.x,.5)*BAND(c.y,.7,.83)*step(luck,.86));
+          near_=mix(near_,street_,shop);
+          // Bands between the storeys, soot and rain below the sills.
+          near_*=(1.+.08*BAND(c.y,.95,1.1)-.16*BAND(c.y,.92,.95)*up)*base_*(1.-.1*WITHIN(c.x,half_)*BAND(c.y,-.1,low)*(1.-shop));
+          paint=mix(paint*(cut_?.86:.84),near_,far);
+        }else if(kind==24){
+          // Leaves in tufts.
+          float2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);
+          float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
+          k=mix(.96,.66+.36*tuft+.3*leaf,near_);
+        }else if(kind==40){
+          // A procession in relief on blue: riders, chariots and people on foot, one after another.
+          float luck=chance(float2(cell.x,5.)),near_=clamp(1.6-2.*wide.x,0.,1.);
+          float2 g=float2(c.x*1.5+(luck-.5)*.2,c.y*1.06),b=float2(c.x-.02,c.y-.4);
+          float man=person(float2(g.x*1.25,g.y)),steed=max(max(step(length(b*float2(1.,2.1)),.33),step(abs(abs(b.x)-.24)+.12*b.y,.055)*step(c.y,.42)),step(length(float2((b.x-.32)*1.2-(b.y-.18)*.5,b.y-.2)*float2(2.2,1.)),.2)),up_=person(float2((c.x+.04)*2.1,(c.y-.42)*1.75));
+          float shape_=luck<.55?max(steed,up_):man;
+          float3 ground=paint.b>paint.r?paint*.8:mix(paint,float3(.12,.2,.36),.75);
+          paint=mix(mix(ground,float3(.7,.63,.52),.5),mix(ground,float3(.74,.67,.55)*(.82+.2*chance(floor(g*9.)+cell)),shape_*up),near_);
+        }else if(kind==41){
+          // Bare limestone: grey and yellow spots, cracks, thin layers.
+          float w=max(wide.x,wide.y),big=grain(p*.13),mid=grain(p*.6+3.),small=grain(p*2.7);
+          float2 g=float2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)+.7*float2(grain(p*.5),grain(p*.5+5.)),s=float2(g.x*.16+.37*floor(g.y*.33),g.y*.33),cut=abs(fract(s)-.5);
+          float gap=max(ramp(.485,.498,cut.x),ramp(.47,.495,cut.y))*step(.35,chance(floor(s+.5)));
+          paint=mix(paint,paint*float3(1.1,1.,.86),ramp(.45,.8,big));
+          k=.84+.2*mid+.1*(chance(floor(s))-.5)+clamp(1.4-.9*w,0.,1.)*(.24*(small-.5)-.22*gap);
+        }else if(kind>=42&&kind<=44){
+          // Greek houses, p.y in metres above the floor: a base of stone, plaster on clay bricks. 42: few openings, high up. 43: towards the yard. 44: none.
+          float upper=step(2.9,p.y);cell.y=upper*3.+1.;
+          float luck=chance(cell),near_=clamp(1.5-3.*max(wide.x,wide.y*.5),0.,1.),x_=c.x*2.5;
+          float y_=p.y-upper*2.85,rough=grain(float2(p.x*2.5+cell.x*3.,p.y)*1.3);
+          float2 s=float2(p.x*3.4+.5*step(.5,fract(p.y*1.25)),p.y*2.5);
+          float3 stone=float3(.42,.37,.28)*(.75+.5*chance(floor(s)))*(1.-.4*max(step(.93,fract(s.x)),step(.88,fract(s.y))));
+          float3 brick=float3(.4,.27,.16)*(1.-.35*max(step(.95,fract(p.x*5.5+.5*step(.5,fract(p.y*4.)))),step(.86,fract(p.y*8.))));
+          float3 wall_=paint*(.9+.16*rough);
+          wall_=mix(wall_,brick,step(.86,rough)*step(p.y,2.6)*.7);
+          wall_=mix(wall_,stone,step(p.y,.55+.12*rough));
+          float w_=0.,lo=0.,hi=0.;
+          if(kind==42){if(upper>.5){if(luck>.38){w_=.3;lo=1.35;hi=2.05;}}else if(luck>.8){w_=.2;lo=1.95;hi=2.35;}}
+          else if(kind==43){if(upper>.5){if(luck>.3){w_=.42;lo=.85;hi=2.;}}else if(luck>.45){w_=.5;hi=2.05;}else if(luck>.12){w_=.36;lo=1.;hi=1.95;}}
+          if(w_>0.){
+            float2 g=float2(x_,y_)+lean*.2;
+            float hole=step(abs(x_),w_)*step(lo,y_)*step(y_,hi),rim=step(abs(x_),w_+.12)*step(lo-.1,y_)*step(y_,hi+.14);
+            float3 wood=luck<.6?float3(.17,.085,.045):luck<.85?float3(.13,.13,.08):float3(.27,.09,.05);
+            wall_=mix(wall_,wood*1.5,rim);
+            float back_=step(abs(g.x),w_)*step(lo,g.y)*step(g.y,hi),shut=step(.55,fract(luck*17.))*(1.-.35*step(.9,fract(x_*5.)));
+            wall_=mix(wall_,mix(paint*.3,shut>.1?wood*shut:float3(.045,.035,.028),back_),hole);
+          }
+          paint=mix(paint*(kind==43?.86:.93),wall_,near_);
+        }
+        // Rain, dust and moss: streaks down the walls, spots and lichen on the roofs. No two buildings wear alike.
+        if(kind!=17&&kind!=24){
+          float spots=grain(float2(dot(site.xz,float2(.31,.23)),site.y*.3+dot(site.xz,float2(-.11,.17))));
+          if(kind==3||kind==27){
+            float moss=ramp(.55,.95,grain(site.xz*.45)*.6+grain(site.xz*1.9)*.5);
+            paint=mix(paint*(.8+.36*spots),paint.b>paint.r?float3(.16,.18,.13):float3(.17,.14,.085),moss*(paint.b>.42?.12:.5));
+          }else{
+            float streak=grain(site.xz*2.3)*(.35+.65*grain(float2(site.y*.22,dot(site.xz,float2(.13,.19)))));
+            paint*=mix(float3(1.),float3(.7,.66,.6),.6*streak*clamp(1.5-.35*length(fwidth(site)),0.,1.))*(.93+.2*spots);
+          }
         }
         diffuseColor.rgb=paint*k;
       }
     }
 };
 fragment float4 cityWallInk(Wall in [[stage_in]],bool front [[front_facing]],constant Light &light [[buffer(1)]],depth2d<float> shade [[texture(0)]]) {
-    Painter p{in.pattern,in.kind,in.tall,{in.ink}};
+    Painter p{in.pattern,in.kind,in.tall,{in.ink},in.at,leaning(in.at-light.eye,in.pattern)};
     p.paint();
     float3 side=normalize(in.side);
     return veiled(lit(p.diffuseColor.rgb,front ? side:-side,in.at,light,shade),in.at,light);

@@ -199,7 +199,7 @@ export function weimarMap(draw,theme='weimar'){
       key.append(span)
     }
     const show=(lon,lat,a,b,zoom)=>{api.setYears(a,b);api.camera(lon,lat,zoom);draw()}
-    peoplePanel(host,data,{
+    const open=peoplePanel(host,data,{
       title:['People','Personen'],first,chosen,
       choose(i){
         chosen=i
@@ -216,6 +216,7 @@ export function weimarMap(draw,theme='weimar'){
     })
     host.append(heading,list,key)
     campaigns.controls(host,api)
+    api.playable?.('person',key=>{const i=data.people.findIndex(p=>p[0]===key);if(i>=0)open(i)})
   }
   return {load,base,places,controls}
 }

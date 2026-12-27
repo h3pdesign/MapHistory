@@ -154,11 +154,11 @@ export function picture(next){
     return {credit:'',ready:true,canvas:canvas.canvas.id}
   }
   if(lat>50)view.islands=islands(view,draw)
-  if(history){view.city=ground.here(view);view.covers=ground.covers(view)}
+  if(history){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
   if(zoom>1.8){
     ctx.save()
     if(theme?.rivers)outside(theme.rivers,view)
-    if(view.city)outside(view.city.box,view)
+    if(view.plan?.detail===1)outside(view.plan.city.box,view)
     streams(view,zoom,river)
     ctx.restore()
   }
@@ -201,10 +201,10 @@ export function ship(name,wide,left,style){
 
 export {stand} from './stand.js'
 export {war} from './wars.js'
+export {closeTable,openTable,tableAct,tableFrame} from './table.js'
 export {technology} from './civilisations.js'
 export {sheet,shipWords} from './sheet.js'
 export {act as moonAct,arrived,frame as moonFrame,moon,moonRest} from './moon.js'
-export {engine,engineFrame,engineRest} from './engines.js'
 export {zeppelins,zeppelinsAct,zeppelinsFrame,zeppelinsRest} from './zeppelins.js'
 
 // The buttons and keys of the maps -----------------------------------------------------------------
@@ -247,7 +247,7 @@ const api={
   // A campaign that plays by day and hour. The app has the clock and sends it with each view.
   playDays(next){
     sailing=next
-    say({voyage:{count:++voyageCount,name:next.name,clock:next.clock,byDay:next.byDay,moments:next.moments.map(([at,en,de,text,german,view])=>({at,name:[en,de],text:[text,german],view}))}})
+    say({voyage:{count:++voyageCount,name:next.name,clock:next.clock,byDay:next.byDay,moments:next.moments.map(([at,en,de,text,german,view,scene])=>({at,name:[en,de],text:[text,german],view,scene}))}})
   },
   playable(file,run){
     playable.set(file,run)

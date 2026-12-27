@@ -1,4 +1,4 @@
-// Packs the map code of the website into one file for JavaScriptCore on Apple TV, with a list of the regions and maps.
+// Packs the map code of the website, and the running engines, into files for JavaScriptCore on Apple TV, with a list of the regions and maps.
 import {copyFile,mkdir,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import vm from 'node:vm'
@@ -13,17 +13,51 @@ const shipPages=Object.entries(specials).map(([id,{load}],i)=>{
   return {id,line:`import {createSpecial as s${i}} from ${JSON.stringify(src+page.slice(2))}`,name:'s'+i}
 })
 const shipModule=shipPages.map(p=>p.line).join('\n')+'\nexport default {'+shipPages.map(p=>JSON.stringify(p.id)+':'+p.name).join(',')+'}'
+/** Packs the running engines into a small file of their own. */
+export async function packRunner(out){
+  const made=await build({configFile:false,logLevel:'warn',root:src,publicDir:false,
+    build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/engines.js',formats:['iife'],name:'engines'}}})
+  await writeFile(out+'/engines.js',made[0].output[0].code)
+}
+/** The program that builds the castles in 3D, for TV/CastleBuilder.swift. */
+export const packBuilder=out=>packOne('castles',out+'/builder.js')
+/** The program that builds woods, villages and troops of the land battles, for TV/FieldBuilder.swift. */
+export const packFields=out=>packOne('fields',out+'/fields.js')
+async function packOne(name,file){
+  const made=await build({configFile:false,logLevel:'warn',root:src,publicDir:false,
+    build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/'+name+'.js',formats:['iife'],name}}})
+  await writeFile(file,made[0].output[0].code)
+}
+/** The program of the sounds, for TV/MotorSound.swift. It has a queue of its own there and needs no worker. */
+export async function packMotors(out){
+  const worker="new Worker(new URL('./motorWorker.js',import.meta.url),{type:'module'})"
+  const made=await build({configFile:false,logLevel:'warn',root:src,publicDir:false,
+    plugins:[{name:'motors',enforce:'pre',transform(code,id){
+      if(!id.endsWith('/motorSound.js'))return null
+      if(!code.includes(worker))throw Error('src/motorSound.js has changed, see scripts/tv-maps.mjs')
+      return code.replace(worker,'null')
+    }}],
+    build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/motors.js',formats:['iife'],name:'motors'}}})
+  await writeFile(out+'/motors.js',made[0].output[0].code)
+}
 export async function packMaps(out){
   const made=await build({
     configFile:false,logLevel:'warn',root:src,publicDir:false,
     plugins:[{name:'tv',enforce:'pre',
-      resolveId(id){
+      resolveId(id,from){
         if(id.endsWith('/cityView.js'))return '\0none'
         if(id.endsWith('/shipDrawing.js'))return '\0ship'
         if(id==='ship-pages')return '\0pages'
+        if(/\/sound\.js$/.test(id)&&from?.includes('/inventions/'))return src+'tv/inventionSound.js'
+        // The keys to other pages of the site would bring all of them along.
+        if(/\/links\.js$/.test(id)&&from?.includes('/chemistry/'))return '\0links'
+        // Experiments in space need WebGL, and the app shows them not.
+        if(/\/labs\/(space|instruments)\.js$/.test(id))return '\0space'
       },
+      // The map of the castles only names those in 3D. Their models have a file of their own, see packBuilder.
+      transform:(code,id)=>/\/castles\/lists\/\w+\.js$/.test(id)?code.replace(/\(\)=>import\([^)]*\)/g,'null'):null,
       // The drawings of a ship come without the page around them, see src/tv/sheet.js.
-      load:id=>id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':id==='\0pages'?shipModule:null
+      load:id=>id==='\0space'?'export {}':id==='\0links'?'export const links={},openLink=()=>{}':id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':id==='\0pages'?shipModule:null
     }],
     build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/maps.js',formats:['iife'],name:'atlas'}}
   })

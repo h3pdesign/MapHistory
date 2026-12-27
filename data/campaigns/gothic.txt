@@ -21,7 +21,7 @@ R j | Louis IX fetches the Crown of Thorns | Ludwig IX. holt die Dornenkrone | 1
 
 = bonneuil | 1287 | 10,54,8 | 1287 Étienne de Bonneuil to Uppsala | 1287 Étienne de Bonneuil nach Uppsala
 M j | Bonneuil leaves Paris with his companions | Bonneuil verlässt Paris mit seinen Gesellen | 1287 | 1287 | Paris 2.35,48.853; Rouen 1.095,49.44; Bruges 3.224,51.205
-M s | By sea to Sweden | Über See nach Schweden | 1287 | 1287 | Bruges 3.224,51.205; Stockholm 18.07,59.325
+M s | By sea to Sweden | Über See nach Schweden | 1287 | 1287 | Bruges 3.224,51.205; - 19.3,59.2; Stockholm 18.07,59.325
 M j | Up Lake Mälaren to Uppsala | Über den Mälarsee nach Uppsala | 1287 | 1287 | Stockholm 18.07,59.325; Uppsala 17.633,59.858
 
 = arras | 1344 | 9.5,47,14 | 1344 Matthias of Arras to Prague | 1344 Matthias von Arras nach Prag

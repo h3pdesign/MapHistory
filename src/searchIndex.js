@@ -1,0 +1,110 @@
+// Everything that the search on the start page looks through. Each entry: names in both languages, a line below the
+// name, a link, and further words that find it.
+import {battles} from './battles/index.js'
+import {areas} from './maps.js'
+import {links} from './links.js'
+import {records} from './records.js'
+import {normalize} from './historyPanel.js'
+import {fetch} from './files.js'
+import {castles3d} from './castles/index.js'
+import {regions} from './regions.js'
+import germanNames from './de.json' with {type:'json'}
+import {stories} from './stories/index.js'
+
+const pages=[
+  ['Museums','Museen',links.start+'?museums','museum hall saal art kunst science wissenschaft inventions erfindungen'],
+  ['Guided stories','Geführte Geschichten',links.start+'?stories','tour'],['On this day','An diesem Tag',links.start+'?today','today heute jahrestag anniversary'],
+  ['Maps in 3D','Karten in 3D',links.maps,'terrain relief gelande'],['Research','Forschung',links.research,'archaeology archaologie'],['Family trees of rulers','Stammbäume der Herrscher',links.genealogy,'genealogy genealogie kings konige emperors kaiser'],
+  ['Artworks and painters','Kunstwerke und Maler',links.art,'art kunst painting gemalde'],['Composers and music','Komponisten und Musik',links.music,''],['Fly to the Moon','Zum Mond fliegen',links.moon,'moon landing mondlandung apollo space raumfahrt'],
+  ['Zeppelin flyovers','Zeppelinflüge',links.zeppelins,'airships luftschiffe'],['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen',links.ships,'museum register models modelle cars autos trains züge lokomotiven tanks panzer cannons kanonen soldiers soldaten'],
+  ['Museum of the World Wars','Museum der Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg holocaust armenians armenier resistance widerstand home front heimatfront'],['The bombing war','Der Bombenkrieg',links.worldwars+'?hall=bombing','air raids luftangriffe blitz firestorm feuersturm luftkrieg museum'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
+  ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Museum of inventions','Museum der Erfindungen',links.inventions,'inventors erfinder machines maschinen engines motoren computers'],['Machines at work','Maschinen in Bewegung',links.history+'?specials=running','engines motoren museum'],
+  ['Museum of the Enlightenment','Museum der Aufklärung',links.aufklaerung,'aufklarung kant voltaire lessing mendelssohn philosophy philosophie'],['Schiller’s room','Schillers Zimmer',links.aufklaerung+'?schiller','rauber robbers wallenstein tell paper theatre papiertheater'],['The French Revolution: promise and deed','Die Französische Revolution: Wort und Tat',links.aufklaerung+'?revolution','georg forster mainz terror guillotine human rights menschenrechte jakobiner jacobins'],['The circle of Weimar and Jena','Der Kreis von Weimar und Jena',links.aufklaerung+'?circle','goethe schiller herder wieland romantics romantiker schlegel'],
+  ['Museum of writers','Museum der Schriftsteller',links.writers,'literature literatur poets dichter books bucher novels romane'],
+  ['Museum of monks and nuns','Museum der Mönche und Nonnen',links.orders+'&orders=cards','monasteries monastery kloster orders orden'],['Museum of old maps','Museum der alten Karten',links.maps+'?all','cartography kartographie'],['Open lab','Offenes Labor',links.science+'?bench=light','experiments experimente laboratory museum'],['The great astronomers','Die großen Astronomen',links.science+'?astronomers','astronomy astronomie sky himmel museum'],
+  ['Museum of the slave trade','Museum des Sklavenhandels',links.slavetrade,'slavery sklaverei enslaved versklavte atlantic atlantik arab islam sahara zanzibar sansibar middle passage abolition statistics statistik'],
+  ['Napoleon museum','Napoleon-Museum',links.napoleon,'bonaparte emperor kaiser marshals marschalle grande armee josephine waterloo hat hut wars of liberation befreiungskriege freiheitskriege 1813 lutzow iron cross eisernes kreuz'],
+  ['Museum of biology','Museum der Biologie',links.biology,'animals tiere dinosaurs dinosaurier anatomy anatomie human body mensch korper'],['Beginning of life','Beginn des Lebens',links.biology+'?part=life','reproduction fortpflanzung sexual intercourse geschlechtsverkehr sex pregnancy schwangerschaft birth geburt embryo fetus cycle zyklus period regel contraception verhutung womb gebarmutter penis vagina twins zwillinge'],['Museum of chemistry','Museum der Chemie',links.chemistry,'elements elemente periodic table periodensystem atoms atome chemie'],['Chemistry laboratory','Chemielabor',links.chemistry+'?part=lab','experiments experimente chemical lab labor'],['Combine elements','Elemente kombinieren',links.chemistry+'?part=mix','reactions reaktionen compounds verbindungen mix mischen what happens was passiert alloys legierungen'],['Museum of battles','Museum der Schlachten',links.battlefields,'war krieg diorama table model tischmodell tin soldiers zinnsoldaten'],['Museum of castles and palaces','Museum der Burgen und Schlösser',links.castles,'castle burg schloss palace ritter knights fortress festung 3d'],['Parts of a castle','Teile einer Burg',links.castles+'?hall=parts','keep bergfried gatehouse torhaus drawbridge zugbrucke portcullis fallgitter battlements zinnen siege belagerung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Museum of rulers and historians','Museum der Herrscher und Historiker',links.rulers,'emperors consuls kaiser konsuln shoguns shogune herodotus herodot busts busten coins munzen caesar augustus roman romisch'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
+]
+const also={ľ:'longitude navigation chronometer harrison greenwich prime meridian nullmeridian laengengrad breitengrad seeuhr zeitball',ť:'global trade handel container slave trade sklavenhandel silk road seidenstrasse columbian exchange kolumbianischer austausch',2:'world war ii ww2',1:'world war i ww1',R:'roman empire romisches reich rome rom',G:'ancient greece griechenland',V:'vikings wikinger',E:'pharaohs pharaonen'}
+// Ships are often searched with the prefix of their navy, which the register leaves out.
+const prefixes={britain:'hms',england:'hms',usa:'uss',germany:'sms kms'}
+const entry=(names,note,to,more='')=>({names,note,to,words:normalize([...names,more].join(' '))})
+const json=file=>fetch('./'+file+'.json').then(r=>{if(!r.ok)throw Error(file);return r.json()})
+const bce=y=>y<0?[-y+' BCE',-y+' v. Chr.']:[String(y),String(y)]
+const span=(from,to)=>to&&to!==from?[0,1].map(i=>bce(from)[i]+' – '+bce(to)[i]):bce(from)
+const both=(a,b)=>[0,1].map(i=>a[i]+' · '+b[i])
+
+/** The groups in their order of appearance. load() gives the entries, each file is read once. */
+export const sources=[
+  {id:'themes',name:['Themes','Themen'],load:async()=>[
+    ...areas.filter(a=>a.id!=='A').map(a=>entry(a.name,['Theme with map and events','Thema mit Karte und Ereignissen'],'#history?area='+a.id,also[a.id])),
+    ...stories.map(s=>entry(s.name,['Guided story','Geführte Geschichte'],links.story+'?id='+s.id,'story geschichte tour')),
+    ...regions.map(r=>entry([r.name,germanNames[r.name]||r.name],['Old maps in 3D','Alte Karten in 3D'],links.maps+'?region='+r.id,r.maps.map(m=>m.name+' '+m.maker).join(' '))),
+    ...castles3d.map(c=>entry(c.name,c.list==='monasteries'?['Monastery in 3D','Kloster in 3D']:['Castle in 3D','Burg in 3D'],c.link,c.place.join(' '))),
+    ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},
+  {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9])+'&found',words:r.text,weight:r[4],loose:true}))},
+  {id:'battles',name:['Battles in 2D and 3D','Schlachten in 2D und 3D'],load:async()=>battles.map(b=>entry(b.name,both(b.date,b.place),'#'+b.id,[...b.place,...b.sides,b.year,'battle schlacht'].join(' ')))},
+  {id:'models',name:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],async load(){
+    const [ships,air,land,rail,cars]=await Promise.all([json('ships/index'),import('./airRegister.js'),import('./land/register.js'),import('./trains/data.js'),import('./cars/data.js')])
+    const own=new Set(ships)
+    return [...ships,...air.planeModels,...cars.carModels,...rail.trainModels,...land.landModels].map(s=>({...entry(s.n,span(s.y,s.z),links.ships+'?ship='+encodeURIComponent(s.id),s.k==='tank'?'tank panzer':s.k==='car'?'car auto':s.land?.rail?'train railway locomotive zug eisenbahn lokomotive':own.has(s)?prefixes[s.c]:''),weight:s.s?2:1}))
+  }},
+  {id:'flights',name:['Space and zeppelins','Raumfahrt und Zeppeline'],async load(){
+    const [moon,zeppelins]=await Promise.all([json('moon/missions'),json('zeppelins/zeppelins')])
+    return [...moon.missions.map(m=>entry(m.n,both([m.a.slice(0,4),m.a.slice(0,4)],m.t),links.moon+'?mission='+m.id)),
+      ...zeppelins.flights.map(f=>entry(f.n,[f.y,f.y],links.zeppelins+'?flight='+f.id)),
+      ...zeppelins.ships.map(s=>entry(s.n,[s.no+' · '+s.a.slice(0,4),s.no+' · '+s.a.slice(0,4)],links.zeppelins+'?ship='+s.id,s.no)),
+      ...zeppelins.people.map(p=>entry(p.n,p.y,links.zeppelins+'?person='+p.id))]
+  }},
+  {id:'journeys',name:['Journeys','Reisen'],load:async()=>(await (await import('./catalogue.js')).expeditions()).map(r=>entry([r.en,r.de],[r.people+' · '+r.years,r.people+' · '+r.years.replace('BCE','v. Chr.').replace('c. ','ca. ')],links.expeditions+'?route='+r.id,r.people))},
+  {id:'art',name:['Art and music','Kunst und Musik'],async load(){
+    const {people,works}=await json('art/art'),section=id=>people[id].kind==='musician'?links.music:links.art
+    const role={artist:['Artist','Künstler'],musician:['Musician','Musiker']}
+    return [...Object.entries(people).filter(([,p])=>p.b[0]).map(([id,p])=>({...entry(p.n,role[p.kind],section(id)+'?person='+id),weight:1})),
+      ...works.map(w=>entry(w.n,both(people[w.by].n,bce(w.y)),links.art+'?work='+w.id,people[w.by].n.join(' ')))]
+  }},
+  {id:'writers',name:['Writers and books','Schriftsteller und Bücher'],load:async()=>(await json('writers/writers')).writers.flatMap(w=>[
+    {...entry(w.name,both(['Writer','Schriftsteller'],bce((w.born||w.died)[0])),links.writers+'?writer='+w.id,w.land.join(' ')+' poet dichter'),weight:1},
+    ...w.works.map(([[year],written,other])=>entry(w.hall===10?[written,other||written]:[other||written,written],both(w.name,bce(year)),links.writers+'?writer='+w.id,[written,...w.name].join(' ')))])},
+  {id:'science',name:['Science','Wissenschaft'],async load(){
+    const [{rows},{people}]=await Promise.all([json('science/science'),json('science/astronomers')])
+    return [...people.map(([id,en,de,[born]])=>({...entry([en,de],both(['Astronomy','Astronomie'],bce(born)),links.science+'?astronomer='+id,'astronomer astronomie'),weight:1})),
+      ...rows.map(r=>entry([r[1],r[5]],both(bce(r[0]),[r[9],r[10]]),links.science+'?entry='+encodeURIComponent(r[0]+' '+r[1])))]
+  }},
+  {id:'biology',name:['Biology','Biologie'],async load(){
+    const [{animals},{layers,parts}]=await Promise.all([import('./biology/animals.js'),import('./biology/anatomy.js')])
+    return [...animals.map(a=>entry(a.name,a.what,links.biology+'?animal='+a.id,'animal tier')),...parts.map(p=>entry(p.name,both(['Human body','Menschlicher Körper'],layers.find(l=>l.id===p.layer).name),links.biology+'?organ='+p.id,'anatomy anatomie'))]
+  }},
+  {id:'chemistry',name:['Chemistry','Chemie'],async load(){
+    const [{elements},{experiments}]=await Promise.all([import('./chemistry/elements.js'),import('./chemistry/labList.js')])
+    return [...elements.map(e=>entry(e.name,both([`${e.sign}, element ${e.number}`,`${e.sign}, Element ${e.number}`],e.shown),links.chemistry+'?element='+e.sign,e.sign+' element')),...experiments.map(own=>entry(own.title,own.ask,links.chemistry+'?lab='+own.id,'experiment labor laboratory chemistry chemie'))]
+  }},
+  {id:'napoleon',name:['Napoleon museum','Napoleon-Museum'],async load(){
+    const {pieces}=await import('./napoleonMuseum/halls.js')
+    return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,[p.year,p.year]),links.napoleon+'?piece='+p.id,'napoleon'))
+  }},
+  {id:'worldwars',name:['Museum of the World Wars','Museum der Weltkriege'],async load(){
+    const {pieces}=await import('./worldWars/halls.js')
+    return [...pieces.values()].map(p=>entry(p.name,p.hall.title,links.worldwars+'?piece='+p.id,'world war weltkrieg '+p.year))
+  }},
+  {id:'slavetrade',name:['Museum of the slave trade','Museum des Sklavenhandels'],async load(){
+    const {pieces}=await import('./slaveTradeMuseum/halls.js')
+    return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,p.year),links.slavetrade+'?piece='+p.id,'slave trade sklavenhandel'))
+  }},
+  {id:'aufklaerung',name:['Museum of the Enlightenment','Museum der Aufklärung'],async load(){
+    const [{works},{plays,poems},{load}]=await Promise.all([import('./enlightenmentMuseum/halls.js'),import('./enlightenmentMuseum/schillerTexts.js'),import('./enlightenmentMuseum/people.js')]),{journeys,people}=await load(),two=pair=>[pair[0],pair[1]||pair[0]]
+    return [...[...people.values()].map(p=>({...entry(p.name,both(['Person','Person'],p.dates||span(p.born,p.died)),links.aufklaerung+'?person='+p.id),weight:1})),...[...works.values()].map(w=>entry(two(w.name),both(two(w.by),two(w.year)),links.aufklaerung+'?work='+w.id,'aufklarung')),...journeys.map(j=>entry(j.name,both(['Journey','Reise'],span(...j.years)),links.aufklaerung+'?journey='+j.id,'travel')),
+      ...plays.map(p=>entry(p.title,['Play by Schiller','Stück von Schiller'],links.aufklaerung+'?schiller&play='+p.id,'theatre theater')),...poems.map(p=>entry(p.title,['Poem by Schiller','Gedicht von Schiller'],links.aufklaerung+'?schiller','ballade'))]
+  }},
+  // The family trees are large and wait for the first letter that is typed.
+  {id:'rulers',name:['Rulers','Herrscher'],late:true,async load(){
+    const {thrones,people}=await json('genealogy/genealogy'),found=new Map
+    for(const {name,rulers} of thrones)for(const [id,from,to,en] of rulers){
+      const old=found.get(id),reign=both(name,span(from,to))
+      if(old)old.words+=' '+normalize(name.join(' '))
+      else found.set(id,{...entry([en,people[id]?.de||en],reign,links.genealogy+'?person='+id,[...name,...people[id]?.l?.slice(1)||[]].join(' ')),weight:to-from})
+    }
+    return [...found.values()]
+  }}
+]

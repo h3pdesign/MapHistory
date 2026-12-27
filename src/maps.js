@@ -1,4 +1,4 @@
-import {relatedTo} from './related.js'
+import {closestTheme,relatedTo} from './related.js'
 
 // Every file in src/maps describes one drawn map. Its drawing code and data load when it is chosen.
 //   id        also names the preview public/<id>.webp
@@ -48,6 +48,7 @@ import {relatedTo} from './related.js'
 // Where the data of a map end in a straight line, src/softEdge.js fades its colours out.
 // places must add the space that it uses to boxes itself, because further maps can follow.
 // A region without a map of its own needs only id, year, group and area.
+// Every map also needs a line in borderSure.js, which says how sure its borders are.
 const entries=Object.values(import.meta.glob('./maps/*.js',{eager:true,import:'default'})).sort((a,b)=>a.year-b.year)
 export const maps=entries.filter(m=>m.load)
 export const groups={ancient:['Antiquity','Antike'],medieval:['Middle Ages','Mittelalter'],modern:['Modern era','Neuzeit']}
@@ -73,6 +74,8 @@ export const covering=id=>{
   return ([year,,,,,lon,lat])=>!!box&&!!span&&year>=span[0]&&year<=span[1]&&lon>=box[0]&&lat>=box[1]&&lon<=box[2]&&lat<=box[3]
 }
 const dated=entries.filter(m=>m.area)
+/** The theme that opens with an event of the database. */
+export const themeFor=row=>closestTheme(dated,row)
 export const areaGroups=[
   {name:['Overview','Überblick'],areas:[
     {id:'A',name:['All regions','Alle Regionen'],view:[20,36,2],years:[100,200]},
@@ -81,7 +84,7 @@ export const areaGroups=[
   ]},
   ...Object.entries(themes).map(([id,[name,tone]])=>{
     const found=dated.filter(m=>era(m)===id)
-    return {name,tone,areas:found.map(m=>m.area),spans:found.map(m=>m.span||m.area.years)}
+    return {name,tone,maps:found.map(m=>m.id),areas:found.map(m=>m.area),spans:found.map(m=>m.span||m.area.years)}
   })
 ].filter(group=>group.areas.length)
 export const areas=areaGroups.flatMap(group=>group.areas)

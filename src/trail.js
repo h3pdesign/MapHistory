@@ -27,6 +27,16 @@ export function createTrail({history,location,capture,restore,busy,first,changed
       changed()
     },
     back(){at?history.back():first()},
+    // The X of a detail page: back past further pages of the same kind to what the first was opened from. Without such a step, fallback() shows it, which is none either.
+    closeDetail(fallback){
+      const now=capture()
+      let step=at-1
+      while(places[step]&&places[step].id===now?.id&&places[step].detail===now.detail)step--
+      if(places[step])return history.go(step-at)
+      fresh=true
+      setTimeout(()=>{fresh=false})
+      fallback()
+    },
     /** Follows the back and forward buttons of the browser. */
     follow(state){
       if(state?.step===undefined||state.step===at)return
@@ -38,11 +48,18 @@ export function createTrail({history,location,capture,restore,busy,first,changed
   }
 }
 
+/** A view that was still loading when another one was chosen must not come up over it: it opens only when wanted() agrees. */
+export function onlyWhen(dialog,wanted){
+  const show=dialog.showModal
+  dialog.showModal=()=>{if(wanted())show.call(dialog)}
+}
+
 let trail
 export const startTrail=options=>trail=createTrail(options)
 /** Call it before the person's choice changes what a view shows, so that the back button can return there. */
 export const leaving=()=>trail?.leaving()
 export const goBack=()=>trail?.back()
+export const closeDetail=fallback=>trail?trail.closeDetail(fallback):fallback()
 export function backButton(){
   const button=document.createElement('button')
   button.type='button'

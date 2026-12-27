@@ -7,6 +7,7 @@ import {ease} from './steady.js'
 // sea.planes: [from, to, 'kind*number', what they do, their ship, target, {…}] with times in phases. What they do:
 //   dive      from height, one after the other. `at` seconds to the first bomb, `every` seconds between them, `from` the bearing they come from, `hits` the numbers of those that hit
 //   torpedo   low and side by side, `at` seconds to the drop; hits as above
+//             `along` where they hit, from -.5 at the stern to .5 at the bow
 //   crash     a dive that ends on the target, or beside it unless listed in `hits`
 //   patrol    circles over their ship: `high` and `wide` in metres
 //   chase     behind the flight listed before them
@@ -15,6 +16,9 @@ import {ease} from './steady.js'
 // `down`: [number, seconds before the bomb or drop] of planes shot down, `apart` metres between planes, `flak:0` no fire from the ships.
 const rad=Math.PI/180,clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,k)=>a+(b-a)*k
 const odd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7+1.7)*43758.5453;return v-Math.floor(v)}
+
+// Planes that carry their torpedo in sight: where it hangs, from the point between the wheels
+const slung={swordfish:[1.9,1.35,0]},under=new T.Vector3()
 
 /** A smooth way through [second, x, y, z]. */
 function track(points){
@@ -69,7 +73,7 @@ export function airWing(flights,{place:ship,points,seconds}){
         }else{way=track([at(hit-42,3000,o.high),at(hit-12,980,o.high*.8,jig(6)*80),at(hit-5,380,o.high*.32,jig(6)*30),at(hit,0,y)]);gone=hit}
       }else if(act==='torpedo'){
         const apart=o.apart||95,drop=o.at+Math.abs(k-(n-1)/2)*.8+jig(1)*2,run=38,aim=place(target,phase(drop+run)),near=place(target,phase(drop+12)),p=points(target),bearing=(o.from+180)*rad,d=[Math.sin(bearing),-Math.cos(bearing)],side=(k-(n-1)/2)*apart+jig(2)*30,right=o.hits.includes(k),h=aim.h*rad
-        const along=right?(.2-odd(k,3)*.4)*p.length:Math.sign(side||1)*(p.length*.6+30+odd(k,5)*150),x=aim.x+Math.sin(h)*along,z=aim.z-Math.cos(h)*along,start=[near.x-d[0]*820-d[1]*side,near.z-d[1]*820+d[0]*side]
+        const along=right?(o.along??.2-odd(k,3)*.4)*p.length:Math.sign(side||1)*(p.length*.6+30+odd(k,5)*150),x=aim.x+Math.sin(h)*along,z=aim.z-Math.cos(h)*along,start=[near.x-d[0]*820-d[1]*side,near.z-d[1]*820+d[0]*side]
         const at=(t,ahead,high,wide=0)=>[t,start[0]+d[0]*ahead-d[1]*wide,high,start[1]+d[1]*ahead+d[0]*wide],speed=o.speed||66
         way=track([at(drop-60,-60*speed,150+jig(4)*30),at(drop-24,-24*speed,48+jig(4)*8),at(drop-5,-5*speed,26),at(drop,0,24),at(drop+7,7*speed,30),at(drop+13,13*speed,58+jig(5)*16,Math.sign(side||1)*25),at(drop+24,24*speed,62,Math.sign(side||1)*260),at(drop+60,58*speed,150,Math.sign(side||1)*1500)])
         const len=Math.hypot(x-start[0],z-start[1])
@@ -127,6 +131,8 @@ export function airWing(flights,{place:ship,points,seconds}){
             }
             if(deck&&deck.free<1){const still=facing(at,[at[0]+Math.sin(deck.h),at[1],at[2]-Math.cos(deck.h)]);turned=turned?still.slerp(turned,deck.free):still}
             add(w.kind,at,turned)
+            // The torpedo hangs in sight until it is dropped.
+            const hold=slung[w.kind];if(hold&&!(p.loose&&s>=p.loose.from)){const [x,y,z]=under.fromArray(hold).applyQuaternion(turned||facing(at,at)).toArray();add('torpedo',[at[0]+x,at[1]+y,at[2]+z],turned)}
           }
           const l=p.loose
           if(l&&s>=l.from&&s<l.to)add(l.kind,l.at(s),facing(l.at(s-.05),l.at(s+.05)))

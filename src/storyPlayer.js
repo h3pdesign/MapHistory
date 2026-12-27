@@ -1,0 +1,169 @@
+import {createElement,ChevronLeft,ChevronRight,Pause,Play,Undo2,X} from 'lucide'
+import {language,onLanguage} from './i18n.js'
+import {links,openLink} from './links.js'
+import {hasPro} from './pro.js'
+import {stepTime,stories} from './stories/index.js'
+import './story.css'
+
+const t=(en,de)=>language==='de'?de:en
+const german=()=>Number(language==='de')
+
+/**
+ * The bar of a guided story below the views. Each step of src/stories opens a view that exists anyway.
+ * show(link,address) opens it, sets the address of the step and resolves once the view is there.
+ */
+export function storyPlayer(show){
+  const el=document.createElement('div')
+  el.className='storyBar'
+  el.setAttribute('role','region')
+  el.innerHTML='<div class="storyWay"><i></i></div><div class="storyHead"><small></small><button type="button" data-play></button><button type="button" data-prev></button><button type="button" data-next></button><button type="button" data-close></button></div><div class="storyText" aria-live="polite" tabindex="0"><h2></h2><p></p></div><nav class="storyOn"></nav><button type="button" class="storyBack"></button>'
+  const q=s=>el.querySelector(s),play=q('[data-play]'),next=q('[data-next]'),text=q('.storyText'),way=q('.storyWay i')
+  for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
+  // at: the step that is shown. going: the story moves on by itself. away: the person looks at something else.
+  let story=null,steps=[],at=0,going=false,away=false,timer,turn=0
+  const root=document.documentElement,still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
+  const address=()=>`${links.story}?id=${story.id}&step=${at+1}`
+
+  // A view is a modal dialog, and only what is inside it can be used. So the bar moves into the one on top.
+  function settle(){
+    const host=[...document.querySelectorAll('dialog.view[open],.inventionGallery[open]')].at(-1)||document.body
+    if(!story||el.parentElement===host)return
+    const held=el.contains(document.activeElement)&&document.activeElement
+    host.append(el)
+    if(held)held.focus({preventScroll:true})
+  }
+  const watch=new MutationObserver(settle)
+
+  function halt(){
+    clearTimeout(timer)
+    way.getAnimations().forEach(a=>a.cancel())
+  }
+  // The time to read a step runs from when its view is there.
+  function run(){
+    halt()
+    if(!going||away||document.hidden)return
+    const time=stepTime(steps[at],german())
+    way.animate({transform:[`scaleX(${at/steps.length})`,`scaleX(${(at+1)/steps.length})`]},{duration:time})
+    timer=setTimeout(()=>at<steps.length-1?step(at+1):pause(),time)
+  }
+  function pause(){
+    going=false
+    halt()
+    sign()
+  }
+  function sign(){
+    play.replaceChildren(createElement(going?Pause:Play))
+    play.title=going?'Pause':t('Play on','Weiter abspielen')
+    play.setAttribute('aria-label',play.title)
+  }
+  function label(){
+    if(!story)return
+    const i=german(),{name,when,text:words}=steps[at],last=at===steps.length-1
+    el.setAttribute('aria-label',t('Story: ','Geschichte: ')+story.name[i])
+    q('small').textContent=`${at+1}/${steps.length} · ${story.name[i]}`
+    q('h2').replaceChildren(name[i],Object.assign(document.createElement('span'),{textContent:when[i]}))
+    q('p').textContent=words[i]
+    way.style.transform=`scaleX(${(at+1)/steps.length})`
+    q('[data-prev]').disabled=!at
+    next.disabled=last
+    for(const [part,...words] of [['prev','Previous step','Voriger Schritt'],['next','Next step','Nächster Schritt'],['close','End the story','Geschichte beenden']]){
+      const b=q(`[data-${part}]`)
+      b.title=words[i]
+      b.setAttribute('aria-label',b.title)
+    }
+    // After the last step: the next story, and where this one goes on.
+    const following=stories[(stories.findIndex(s=>s.id===story.id)+1)%stories.length]
+    q('.storyOn').setAttribute('aria-label',t('Go on','Weiter'))
+    q('.storyOn').replaceChildren(...!last?[]:[[t('Next story: ','Nächste Geschichte: ')+following.name[i],`${links.story}?id=${following.id}`],...story.more.map(([words,link])=>[words[i],link])].map(([textContent,link])=>
+      Object.assign(document.createElement('button'),{type:'button',textContent,onclick:()=>openLink(link)})))
+    q('.storyBack').replaceChildren(createElement(Undo2),t('Back to the story: ','Zurück zur Geschichte: ')+name[i])
+    sign()
+  }
+  function mark(){
+    el.classList.toggle('away',away)
+    root.classList.toggle('telling',!!story&&!away)
+    root.classList.toggle('aside',!!story&&away)
+    root.classList.toggle('told',!!story&&!away&&at===steps.length-1)
+  }
+  async function step(index){
+    const mine=++turn
+    halt()
+    at=Math.max(0,Math.min(steps.length-1,index))
+    away=false
+    mark()
+    label()
+    text.scrollTop=0
+    const {to,flat}=steps[at]
+    el.classList.add('loading')
+    // Without Pro the apps show the map instead of asking for it in the middle of a story.
+    await show(hasPro()?to:flat||to.replace(/-3d\b/,''),address())
+    if(mine!==turn)return
+    el.classList.remove('loading')
+    settle()
+    run()
+  }
+  function close(){
+    if(!story)return
+    turn++
+    going=away=false
+    halt()
+    story=null
+    mark()
+    watch.disconnect()
+    el.remove()
+  }
+  function begin(which,list){
+    story=which
+    steps=list
+    watch.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
+  }
+  play.onclick=()=>{
+    if(going)return pause()
+    going=true
+    sign()
+    if(at===steps.length-1)step(0)
+    else run()
+  }
+  q('[data-prev]').onclick=()=>step(at-1)
+  next.onclick=()=>step(at+1)
+  q('.storyBack').onclick=()=>openLink(address())
+  q('[data-close]').onclick=close
+  // Whoever looks around in a view takes the time they need.
+  for(const event of ['pointerdown','wheel','keydown'])document.addEventListener(event,e=>{
+    if(story&&going&&e.isTrusted&&!el.contains(e.target))pause()
+  },{capture:true,passive:true})
+  document.addEventListener('visibilitychange',()=>{if(story&&going)run()})
+  onLanguage(label)
+  return {
+    async open(which,number){
+      const mine=++turn,list=(await which.load()).default
+      if(mine!==turn)return
+      begin(which,list)
+      going=!still()
+      await step(number-1)
+    },
+    /** The person opens another view. The start page ends the story, elsewhere a button leads back to it. */
+    wander(home){
+      if(!story)return
+      if(home)return close()
+      turn++
+      pause()
+      away=true
+      el.classList.remove('loading')
+      mark()
+    },
+    place:()=>story&&{story,steps,at,away},
+    /** The way back: the view is there again already. */
+    resume(was){
+      if(!was)return close()
+      turn++
+      begin(was.story,was.steps)
+      ;({at,away}=was)
+      going=false
+      halt()
+      mark()
+      label()
+      settle()
+    }
+  }
+}

@@ -6,6 +6,13 @@ export const anguissola=story('anguissola',{
   work:'anguissola-the-chess-game',outline,line:'#33261c',
   artist:['Sofonisba Anguissola','Sofonisba Anguissola'],title:['The Chess Game','Das Schachspiel'],
   parts:['ground','landscape','oak','lucia','europa','minerva','maid','faces','board'],primed:['#cbb896','#b5a07c'],under:[[42,32,22],[92,72,50],[150,124,88],[206,184,146]],
+  details:{
+    0:['Oil on canvas, 72 by 97 centimetres. It belongs to the Raczyński Foundation and hangs in the National Museum in Poznań.','Öl auf Leinwand, 72 mal 97 Zentimeter. Das Bild gehört der Raczyński-Stiftung und hängt im Nationalmuseum in Posen.'],
+    1:['She sends drawings to Rome, and her father writes to Michelangelo to thank him for his advice. The sheet with the crying boy still exists. It is in Naples.','Sie schickt Zeichnungen nach Rom, und der Vater dankt Michelangelo brieflich für seinen Rat. Das Blatt mit dem weinenden Jungen gibt es noch. Es liegt in Neapel.'],
+    4:['Lucia became a painter as well, and so did Europa. Minerva wrote and studied Latin. Lucia died young, before she was thirty.','Auch Lucia wurde Malerin, ebenso Europa. Minerva schrieb und lernte Latein. Lucia starb jung, noch vor ihrem dreißigsten Jahr.'],
+    5:['Lucia holds a queen she has just taken. Around 1500 the queen had become the strongest piece on the board. In Italy people called it the game of the mad queen.','Lucia hält eine geschlagene Dame in der Hand. Um 1500 war die Dame zur stärksten Figur geworden. In Italien sprach man vom Schach der wütenden Dame.'],
+    7:['In 1823 Count Atanazy Raczyński bought the picture in Paris. Before that it had belonged to Lucien Bonaparte, a brother of Napoleon.','1823 kaufte Graf Athanasius Raczyński das Bild in Paris. Davor hatte es Lucien Bonaparte gehört, einem Bruder Napoleons.']
+  },
   chapters:[
     ['c. 1532','room','ground',[cremona],
       ['Six sisters and a brother','Sechs Schwestern und ein Bruder'],

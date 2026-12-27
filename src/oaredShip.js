@@ -80,7 +80,7 @@ function workshop(detail){
 }
 
 /** Lines of a hull: s runs from -.5 at the stern to .5 at the bow, keel and top give heights in metres. */
-function lines({L,B,keel,top,bow=[.1,2,.8],stern=[-.15,2,.1],blunt=0,full=.5,flare=0,rake=0,aft=0}){
+export function lines({L,B,keel,top,bow=[.1,2,.8],stern=[-.15,2,.1],blunt=0,full=.5,flare=0,rake=0,aft=0}){
   const plan=s=>s>bow[0]?blunt+(1-blunt)*(1-((s-bow[0])/(.5-bow[0]))**bow[1])**bow[2]:s<stern[0]?1-(1-stern[2])*((stern[0]-s)/(.5+stern[0]))**stern[1]:1
   const section=v=>(1-(1-Math.min(1,v/full))**2.2)**.55+Math.max(0,v-full)/(1-full)*flare
   const half=(s,y)=>{const a=keel(s),b=top(s);return B/2*Math.max(0,plan(Math.max(-.5,Math.min(.5,s))))*section(Math.max(0,Math.min(1,(y-a)/(b-a||1))))}
@@ -511,6 +511,8 @@ export const oaredClasses={
   galley:{...venice,L:41.5,B:5.1,frame:3.65,oars:25,spur:5,foreTo:.415,foreWide:2.9,guns:5,poopWide:2.5,masts:[[.05,19.5,27,10],[.29,13,16,5]]},
   // A flagship: longer, four men to an oar, three lanterns on the stern
   lantern:{...venice,L:47,B:5.8,high:1.3,frameAt:1.75,poop:1.3,frame:4.1,oars:28,spur:5.5,foreTo:.415,foreWide:3.2,guns:5,poopWide:3,lanterns:3,crew:4,masts:[[.05,22,31,12],[.29,14.5,18,6]]},
+  // The Réale of Louis XIV, 1694: 57 m with spur and stern, 48 oars, five guns over the bow
+  reale:{...venice,L:49.5,B:6.4,high:1.4,frameAt:1.85,poop:1.5,frame:4.6,oars:24,oar:12.5,spur:6,foreTo:.415,foreWide:3.4,guns:5,poopWide:3.3,lanterns:3,crew:5,masts:[[.05,23,33,12],[.29,15.5,20,6]]},
   // Turkish galleys were lower and lighter, with one mast and no raised fighting platform of note
   turk:{...venice,L:40.5,B:4.9,high:1.05,frameAt:1.4,fore:1.05,poop:.8,frame:3.5,oars:25,spur:5.6,foreTo:.405,foreWide:2.6,guns:3,poopWide:2.4,tent:coat.first,masts:[[.07,18.5,27,10]],men:{helm:[.72,.7,.62],arms:'bow',colours:[[.05,.2,.12],[.42,.07,.045],[.5,.42,.2],[.1,.16,.3]]}},
   galliot:{...venice,L:29,B:3.9,high:.95,frameAt:1.25,fore:.8,poop:.65,frame:2.8,oars:18,crew:2,oar:9,spur:4,foreTo:.4,foreWide:2,guns:1,poopWide:1.9,tent:coat.first,masts:[[.07,14.5,20,8]],men:{helm:[.72,.7,.62],arms:'bow',colours:[[.05,.2,.12],[.42,.07,.045],[.5,.42,.2]]}},
@@ -542,7 +544,7 @@ export const oaredModels={...Object.fromEntries(Object.keys(oaredClasses).map(k=
 /** Colours of the fleets, the numbers of `coat` in shipModel.js. */
 export const oaredLooks={greek:7,phoenician:8,ionian:9,roman:10,punic:11,antony:12,cleopatra:13,venice:14,spain:15,papal:16,ottoman:17,malta:18,tudor:19,tudorRed:20,armada:21,merchant:22,korea:23,japan:24}
 /** What each kind fights with: arrows and rams, guns over the bow, or guns along the side. */
-const arms={trireme:'arrows',phoenician:'arrows',quinquereme:'arrows',corvus:'arrows',polyreme:'arrows',liburnian:'arrows',transport:'arrows',galley:'bow',lantern:'bow',turk:'bow',galliot:'bow',galleass:'all',sekibune:'shot',atakebune:'shot'}
+const arms={trireme:'arrows',phoenician:'arrows',quinquereme:'arrows',corvus:'arrows',polyreme:'arrows',liburnian:'arrows',transport:'arrows',galley:'bow',lantern:'bow',reale:'bow',turk:'bow',galliot:'bow',galleass:'all',sekibune:'shot',atakebune:'shot'}
 export const isOared=kind=>kind in oaredModels
 export const armsOf=kind=>arms[kind]||'side'
 /** Points on a ship in its own metres, like pointsOf in shipModel.js. */

@@ -5,6 +5,7 @@ import {readingTime} from './readingTime.js'
 import {coasts,techMap} from './techMap.js'
 import {steps,yearName} from './civilisationYears.js'
 import {leaving} from './trail.js'
+import {onEscape} from './closeDetail.js'
 import {links} from './links.js'
 import {fetch} from './files.js'
 import './civilisations.css'
@@ -311,6 +312,8 @@ export function createCivilisations(leave){
   }
   const watch=new ResizeObserver(()=>drawMap())
   watch.observe(page)
+  // Escape closes the open field of the table before the view.
+  onEscape(el,()=>{if(!shown.cell)return false;openCell(null);return true})
   el.addEventListener('close',halt)
   document.addEventListener('visibilitychange',()=>{if(document.hidden)halt()})
   onLanguage(()=>{if(data)render()})

@@ -64,7 +64,7 @@ M r 1238 | Back to the steppe | Zurück in die Steppe | spring 1238 | Frühjahr 
 M a 1239-1240 | Against Chernigov and Kiev | Gegen Tschernigow und Kiew | 1239–1240 | 1239–1240 | Don 40,49.5; Pereyaslav 31.45,50.07; Chernigov 31.3,51.49; Kiev 30.52,50.45
 
 = europe | 1241-1242 | 21,48,5 | Poland and Hungary 1241–42 | Polen und Ungarn 1241–42
-M a 1241 | Northern army | Nördliches Heer | Jan–Apr 1241 | Jan.–April 1241 | Kiev 30.52,50.45; Volodymyr 24.32,50.85; Sandomierz 21.75,50.68; Chmielnik 20.75,50.61; Kraków 19.94,50.06; Wrocław 17.03,51.11; Legnica 16.24,51.15; Moravia 17.25,49.6; Esztergom 18.74,47.8
+M a 1241 | Northern army | Nördliches Heer | Jan–Apr 1241 | Jan.–April 1241 | Kiev 30.52,50.45; Volodymyr 24.32,50.85; Sandomierz 21.75,50.68; Chmielnik 20.75,50.61; Kraków 19.94,50.06; Breslau 17.03,51.11; Liegnitz 16.24,51.15; Moravia 17.25,49.6; Esztergom 18.74,47.8
 M a 1241 | Batu and Sübedei | Batu und Sübedei | Mar–Apr 1241 | März–April 1241 | Kiev 30.52,50.45; Halych 24.7,49.09; Verecke Pass 23.17,48.81; Pest 19.06,47.5; Mohi 20.93,47.98
 M a 1241 | Southern army | Südliches Heer | Mar–Apr 1241 | März–April 1241 | Halych 24.7,49.09; Siret 26.6,47.2; Sibiu 24.15,45.8; Várad 21.93,47.05; Pest 19.06,47.5
 M a 1241-1242 | Winter across the Danube | Im Winter über die Donau | Dec 1241–1242 | Dez. 1241–1242 | Pest 19.06,47.5; Esztergom 18.74,47.8; Zagreb 15.98,45.81; Trogir 16.25,43.52
@@ -105,7 +105,8 @@ Y s 1281 | Southern fleet | Südliche Flotte | 1281 | 1281 | Ningbo 121.9,29.95;
 Y a 1277-1287 | Into Burma | Nach Birma | 1277–1287 | 1277–1287 | Dali 100.16,25.69; Yongchang 99.16,25.11; Tagaung 96,23.5; Pagan 94.86,21.17
 Y a 1284-1285 | Toghon to Thăng Long | Toghon nach Thăng Long | 1285 | 1285 | Yongzhou 108.37,22.82; Lạng Sơn 106.76,21.85; Thăng Long 105.84,21.04
 Y r 1288 | Retreat from Đại Việt | Rückzug aus Đại Việt | 1288 | 1288 | Thăng Long 105.84,21.04; Vạn Kiếp 106.4,21.15; Bạch Đằng 106.75,20.85
-Y s 1292-1293 | Fleet to Java | Flotte nach Java | 1292–1293 | 1292–1293 | Quanzhou 118.65,24.8; Paracels 112,17; Champa 109.8,13; Natuna 108,4.5; Karimata 108.8,-1.5; Tuban 112.06,-6.85; Kediri 112.02,-7.82
+Y s 1292-1293 | Fleet to Java | Flotte nach Java | 1292–1293 | 1292–1293 | Quanzhou 118.65,24.8; Paracels 112,17; Champa 109.8,13; Natuna 108,4.5; Karimata 108.8,-1.5; Tuban 112.06,-6.85
+Y a 1293 | From Tuban to Kediri | Von Tuban nach Kediri | 1293 | 1293 | Tuban 112.06,-6.85; Kediri 112.02,-7.82
 
 = syria | 1281-1303 | 39,35,5 | Ilkhans in Syria 1281–1303 | Ilchane in Syrien 1281–1303
 I a 1281 | Möngke Temür | Möngke Temür | 1281 | 1281 | Kayseri 35.49,38.72; Aleppo 37.16,36.2; Homs 36.72,34.73

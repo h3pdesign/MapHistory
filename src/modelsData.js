@@ -18,9 +18,10 @@ export const navalPlanes=[
   ['f4f',['Grumman F4F Wildcat'],fighter,'usa','midway'],['f6f',['Grumman F6F Hellcat'],fighter,'usa','leyte'],['sbd',['Douglas SBD Dauntless'],dive,'usa','midway'],['sb2c',['Curtiss SB2C Helldiver'],dive,'usa','leyte'],
   ['tbd',['Douglas TBD Devastator'],torpedo,'usa','midway'],['tbf',['Grumman TBF Avenger'],torpedo,'usa','midway'],['b26',['Martin B-26 Marauder'],['Medium bomber','Mittlerer Bomber'],'usa','midway'],
   ['zero',['Mitsubishi A6M2 Zero'],fighter,'japan','midway'],['zero44',['Mitsubishi A6M5 Zero'],fighter,'japan','leyte'],['val',['Aichi D3A (Val)'],dive,'japan','midway'],['judy',['Yokosuka D4Y (Judy)'],dive,'japan','leyte'],['kate',['Nakajima B5N (Kate)'],torpedo,'japan','midway'],
+  ['swordfish',['Fairey Swordfish'],torpedo,'britain','bismarck'],
   ['seafox',['Fairey Seafox'],['Seaplane of a cruiser','Wasserflugzeug eines Kreuzers'],'britain','riverplate'],['ar196',['Arado Ar 196'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'germany','riverplate'],
   ['kingfisher',['Vought OS2U Kingfisher'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'usa','leyte'],
   ['jake',['Aichi E13A (Jake)'],['Seaplane of battleships and cruisers','Wasserflugzeug der Schlachtschiffe und Kreuzer'],'japan','leyte']
 ]
 /** The cities of src/cityView.js. */
-export const cities=[['rome',['Rome','Rom'],['Ancient Rome, building by building','Das antike Rom, Gebäude für Gebäude']],['athens',['Athens','Athen'],['Ancient Athens, building by building','Das antike Athen, Gebäude für Gebäude']],['paris',['Paris','Paris'],['Paris from 1610 to 1789, building by building','Paris von 1610 bis 1789, Gebäude für Gebäude']]]
+export const cities=[['rome',['Rome','Rom'],['Ancient Rome, building by building','Das antike Rom, Gebäude für Gebäude']],['athens',['Athens','Athen'],['Ancient Athens, building by building','Das antike Athen, Gebäude für Gebäude']],['paris',['Paris','Paris'],['Paris from 1610 to 1789, building by building','Paris von 1610 bis 1789, Gebäude für Gebäude']],['dresden',['Dresden','Dresden'],['Dresden from 1750 to 1944, building by building','Dresden von 1750 bis 1944, Gebäude für Gebäude']]]

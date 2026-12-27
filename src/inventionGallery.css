@@ -1,28 +1,48 @@
-#atlas .inventionGallery[open]{width:min(1180px,96vw);height:92dvh;max-width:none;max-height:none;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
+#atlas .inventionGallery[open]{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
 #atlas .inventionGallery [hidden]{display:none}
-.inventionGallery header{display:flex;align-items:center;gap:10px;padding:14px 18px 10px}
-.inventionGallery header h2{margin:0;font:normal 24px/1.18 var(--serif);letter-spacing:-.4px}
-.inventionGallery header span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-#atlas .inventionGallery [data-all]{padding:0 11px;background:var(--tint);color:var(--accent)}
-.galleryTabs{padding:12px 18px 8px}
-.galleryTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:4px 18px 12px;border-bottom:1px solid var(--line)}
-.galleryTools select{flex:0 1 230px;min-width:0;max-width:260px;height:36px;padding:0 8px;border:1px solid var(--edge);border-radius:8px;background:var(--surface)}
-.galleryTools input{flex:1 1 220px;max-width:320px;height:36px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--surface)}
-.galleryWall{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));grid-auto-rows:max-content;align-content:start;gap:12px;padding:16px 18px}
-/* Tiles outside the view are not laid out, which keeps more than a thousand of them light. */
-#atlas .galleryWall button{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:3px;padding:8px;border:1px solid var(--line);border-radius:12px;text-align:left;line-height:1.3;content-visibility:auto;contain-intrinsic-size:auto 184px}
-#atlas .galleryWall button:hover{border-color:var(--accent)}
-.galleryWall img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:4px}
-.galleryWall .noPicture{display:block;width:100%;aspect-ratio:8/5;border-radius:6px;margin-bottom:4px;background:var(--tint)}
-.galleryWall.inventors :is(img,.noPicture){aspect-ratio:1;object-fit:cover;object-position:50% 20%}
-#atlas .galleryWall.inventors button{contain-intrinsic-size:auto 230px}
-.galleryWall.fairs img{object-fit:cover}
-.galleryWall strong{font-weight:620;overflow-wrap:anywhere}
-.galleryWall small{font-size:11px;font-weight:450;color:var(--muted)}
+#atlas .inventionGallery>header{flex:none;z-index:auto;height:var(--head);border-bottom:1px solid var(--line)}
+#atlas .galleryWall .hall{padding:0;border:0}
+/* Without the globe behind it, the arrow leads back. */
+#atlas.pageOnly .inventionGallery:not(.near)>header [data-close]{display:none}
+.inventionGallery>.museumNav{flex:none}
+.inventionGallery>header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.inventionGallery>header>span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#atlas .inventionGallery [data-all]{padding:0 12px 0 9px;gap:7px;background:var(--tint);color:var(--accent)}
+.campaigns.galleryTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#atlas .galleryTabs button{flex:none}
+.galleryTools{flex:none;display:flex;align-items:center;gap:10px;padding:10px 18px}
+.galleryTools input{flex:0 1 280px;min-width:130px;height:36px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--surface)}
+#atlas .galleryTools .campaigns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+#atlas .galleryTools .campaigns button{flex:none}
+.inventionGallery .hallPlan{flex:none;border-top:1px solid var(--line)}
+.galleryWall{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#1d2523}
+.galleryWall>p{padding:40px;color:#fff}
+/* On a wide wall the lettering keeps the middle, as the exhibits do. */
+.galleryWall .hallHead{margin-inline:auto;width:min(1240px,100%);max-width:none;box-sizing:border-box}
+.galleryWall .hallHead p{max-width:720px}
+.galleryWall :is(.hallWall,.hallFloor){padding-inline:max(30px,50% - 640px)}
+/* A frame of dark wood and a mount. --w and --h are the sides of the picture. */
+.framed{--grow:1;position:relative;display:block;box-sizing:content-box;width:calc(var(--w)*var(--grow)*1px);height:calc(var(--h)*var(--grow)*1px);padding:12px;background:light-dark(#f4f0e6,#cfcabd);border:7px solid #2b2019;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 10px 16px -4px #0009,0 2px 3px #0006;box-sizing:content-box}
+.galleryWall .hallWall .framed{--grow:var(--show)}
+.framed img{display:block;width:100%;height:100%;object-fit:contain;box-shadow:0 0 0 1px #0002}
+.framed.paper img{mix-blend-mode:multiply;box-shadow:none}
+.framed:is(.screen,.portrait) img{object-fit:cover}
+.framed.portrait img{object-position:50% 20%}
+.framed.blank{background:repeating-linear-gradient(45deg,#e9e4d8 0 8px,#ded8ca 8px 16px)}
+/* Machines run on a screen in the wall. */
+.framed.screen{padding:0;border:9px solid #14181a;border-radius:5px}
+:is(.framed,.atWork)>i{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#17443b;box-shadow:0 2px 6px #0008}
+:is(.framed,.atWork)>i svg{width:16px;height:16px;fill:currentColor}
+.hall .hallFloor .turns{width:min(314px*var(--show),100%)}
+.turns .exhibitThing{width:100%;height:auto;object-fit:contain;margin-bottom:-4px}
+.turns .exhibitLabel small:last-child{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;color:#17614f;font-weight:600}
+.turns .exhibitLabel small svg{width:14px;height:14px}
+#atlas .cabinet .exhibit{justify-content:start;gap:0;background:light-dark(#f8f5ee,#d9d5ca);box-shadow:0 2px 5px #0007;content-visibility:auto;contain-intrinsic-size:auto 186px}
+.cabinet .framed{width:100%;height:auto;aspect-ratio:8/5;box-sizing:border-box;padding:8px;border:0;box-shadow:none}
+#atlas .inventionGallery.near .galleryOne{flex:1}
 #atlas :is(.inventionGallery,.galleryOne):focus{outline:none}
 #atlas .galleryOne{flex:1;margin:0;padding:8px 18px 20px}
 #atlas .galleryOne section{max-width:640px;margin:0 auto}
-#atlas .galleryOne .inventionDrawing img{height:min(340px,38dvh)}
 #atlas .galleryOne .galleryPhoto img{width:auto;max-width:100%;padding:0;border:0}
 #atlas .galleryOne .connected :is(a,small){margin:2px 0}
 .inventionGallery footer{display:flex;justify-content:space-between;gap:8px;padding:10px 18px;border-top:1px solid var(--line)}
@@ -43,15 +63,69 @@
 .lifeLinks span{display:grid;gap:2px}
 #atlas .placeBody .lifeLinks small{padding:0;font-weight:450;color:var(--muted)}
 #atlas .lifeSources :is(a,small){display:block;margin:4px 0}
+/* An invention: its wall on the left, everything about it on the right. */
+#atlas .galleryOne.exhibited{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);padding:0;overflow:hidden}
+#atlas .exhibited>section{max-width:none;margin:0;padding:30px 34px 34px;overflow:auto;overscroll-behavior:contain}
+#atlas .exhibited>section>h2{font:normal 32px/1.12 var(--serif);letter-spacing:-.5px;text-wrap:balance}
+#atlas .exhibited>section>p{font-size:15px;line-height:1.62}
+#atlas .exhibited .battleLinks{flex-wrap:wrap}
+#atlas .exhibited .sheetFacts{flex:1 1 100%;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:2px 0 8px;font-size:14px;line-height:1.45}
+#atlas .exhibited .sheetFacts dt{color:var(--muted)}
+#atlas .exhibited .sheetFacts dd{margin:0}
+#atlas .exhibited .modelNote{flex:1 1 100%;margin:2px 0 12px;font-weight:450;line-height:1.45;color:var(--muted)}
+.onShow{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0;min-height:0;overflow:auto;padding:24px;background:radial-gradient(ellipse 60% 55% at 50% 42%,#fff3d84d,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 12%),var(--paint) 60%,color-mix(in oklab,var(--paint),#000 24%))}
+.onShow .framed{--grow:1.75;flex:none;padding:22px;border-width:11px}
+.onShow .framed.screen{padding:0}
+.onShow .framed img{height:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important}
+.onShow .framed figcaption{display:none}
+.onShow .technicalDrawing{width:min(820px,100%);max-height:100%;box-sizing:border-box;margin:0}
+.showCredit{margin:0;font-size:11.5px;color:#ffffffc4;text-align:center}
+.showCredit a{color:inherit}
+#atlas .onShow .atWork{position:relative;display:block;height:auto;padding:0;background:none;border-radius:6px}
+.atWork>i{inset:auto 26px 26px auto;width:62px;height:62px}
+.atWork>i svg{width:28px;height:28px}
+.onStand{position:absolute;inset:0}
+.onStand>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10%;box-sizing:border-box}
+.onStand.ready>img{display:none}
+.onStand canvas:not(.useScreen,.useDraw,.useInset canvas){position:absolute;inset:0;width:100%!important;height:100%!important;outline-offset:-4px;touch-action:none;cursor:grab}
+#atlas .onStand .gunTools{z-index:1}
+@media(max-width:560px){#atlas .onStand .gunTools small{color:#fff;text-shadow:0 1px 3px #0009}}
+#atlas .onStand .setGoing{position:absolute;z-index:1;right:18px;bottom:18px;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;background:#fff;color:#17443b;box-shadow:0 3px 12px #0006}
+.onStand .setGoing svg{width:16px;height:16px;fill:currentColor}
+@media(max-width:900px){
+  #atlas .inventionGallery[open]:has(.sections){padding-bottom:var(--tabs)}
+  #atlas .galleryOne.exhibited{display:block;overflow:auto}
+  .onShow{height:min(46dvh,420px);padding:14px;box-sizing:border-box}
+  .onShow:has(.technicalDrawing){height:auto}
+  #atlas .exhibited>section{padding:20px 18px 26px;overflow:visible}
+  #atlas .exhibited>section>h2{font-size:27px}
+  .onShow .framed{--grow:1.05;padding:14px;border-width:9px}
+}
 @media(max-width:650px){
-  #atlas .inventionGallery[open]{width:100vw;height:100dvh;border-radius:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-  .galleryWall{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
-  .galleryTabs{padding:10px 12px 8px}
-  .galleryTools{padding:4px 12px 10px}
-  .galleryTools :is(input,select){flex:1 1 0;min-width:0;max-width:none;font-size:16px}
-  .galleryTools .campaigns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px}
-  #atlas .galleryTools .campaigns button{flex:none;min-height:34px}
-  .inventionGallery :is(header,footer){padding-inline:12px}
+  #atlas .inventionGallery[open]{padding-top:env(safe-area-inset-top);box-sizing:border-box}
+  .galleryTools{padding:8px 12px}
+  .galleryTools input{flex:0 0 118px;min-width:0;font-size:16px}
+  .galleryTools:not(:has(.campaigns:not([hidden]))) input{flex:1}
+  #atlas .galleryTools .campaigns button{min-height:34px}
+  #atlas .inventionGallery>header{padding:8px 12px!important}
+  .inventionGallery>header>span{display:none}
+  .inventionGallery>header [data-close]{margin-left:auto}
+  .galleryTools{flex-wrap:wrap;gap:8px}
+  .galleryTools .galleryTabs{flex:0 0 100%}
+  #atlas .galleryTools .galleryTabs~.campaigns{flex:1 1 0;min-width:0}
+  .near>header>span{display:block}
+  #atlas .near>header>:is(.musicChoice,.languageChoice){display:none}
+  .galleryTabs{flex:1}
+  .galleryWall .framed{padding:calc(7px*min(1,var(--show)));border-width:5px}
+  .galleryWall .hallWall .framed{--grow:calc(.56*var(--show))}
+  .galleryWall .framed.screen{padding:0}
+  .galleryWall :is(.hallWall,.hallFloor){padding-inline:10px}
+  .galleryWall .hallWall{gap:26px 12px}
+  .galleryWall .hallWall .exhibit{width:min(100%,(50% - 6px)*var(--show))}
+  .galleryWall .hallFloor{--row:310px}
+  .hall .hallFloor .turns{width:min(100%,50%*var(--show))}
+  .hallFloor .turns .exhibitLabel{min-width:0}
+  .inventionGallery footer{padding-inline:12px}
   #atlas .inventionGallery footer button{padding:0 9px}
   #atlas .placeBody.galleryOne section:has(>.inventionDrawing){display:grid;grid-template-columns:minmax(0,1fr)}
   #atlas .placeBody.galleryOne section>.inventionDrawing+p{grid-column:1}

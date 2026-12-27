@@ -13,7 +13,7 @@ SevVersailles 2.121 48.805 Versailles
 SevFortBull -75.503 43.224 Fort Bull
 SevMinorca 4.55 39.80 Off Minorca~Vor Menorca
 SevPortMahon 4.306 39.865 Fort St Philip, Minorca~Fort St. Philip, Menorca
-SevCalcutta 88.338 22.565 Calcutta~Kalkutta
+SevCalcutta 88.3475 22.5716 Calcutta~Kalkutta
 SevOswego -76.514 43.462 Oswego
 SevDresden 13.738 51.051 Dresden
 SevLobositz 14.033 50.513 Lobositz

@@ -7,6 +7,7 @@ import {personPage} from './personPage.js'
 import {box,throneTree} from './familyTree.js'
 import {dateText,forest,joined,spanText,yearOf} from './lineageData.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import './ordersOverview.css'
 import './lineage.css'
 
@@ -40,11 +41,14 @@ export function load(name){
   return loaded.get(name)
 }
 
+// Ratings and figures of the rulers. Without them the pages show the rest.
+const profilesOf=data=>data.profiles??=import('./rulerProfile.js').then(m=>m.openProfiles(data)).catch(error=>{console.error(error);data.profiles=null;return null})
+
 /** Opens the people of the region `area`. start is a view, the key of a person, or what place() kept. */
 export async function openLineage(root,area,start='cards'){
   const theme=maps.find(map=>map.area?.id===area&&map.lineage)
   if(!theme)return
-  const data=await load(theme.lineage[0]),{people,groups,offices,extra}=data
+  const data=await load(theme.lineage[0]),profiles=await profilesOf(data),{people,groups,offices,extra}=data
   const words=pair=>pair?.[language==='de'?1:0]||pair?.[0]||'',name=p=>words(p.name),groupOf=p=>groups.find(g=>g.id===p.group)
   const holders=[...people.values()].filter(p=>p.ruler)
   const tone=(el,p)=>{el.style.setProperty('--tone',(p.color?p:groupOf(p))?.color||'#8a9691');return el}
@@ -60,7 +64,7 @@ export async function openLineage(root,area,start='cards'){
 
   const el=make('dialog','ordersOverview lineage'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),count=make('span')
   const back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),t('All','Alle'))
-  const close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='cards',open='',search='',office='',scrolled=0
   el.tabIndex=body.tabIndex=-1
   heading.id='lineageTitle'
@@ -173,14 +177,24 @@ export async function openLineage(root,area,start='cards'){
       [p.partners?.length>1?t('Partners','Ehen und Verbindungen'):t('Partner','Ehe oder Verbindung'),list((p.partners||[]).map(same))],[t('Children','Kinder'),list(kids)],[t('Adopted','Adoptierte'),list(heirs)],
       ...(p.list?extra.facts(p,context):[])
     ].filter(fact=>fact&&fact[1])
-    const portrait=p.picture?[Object.assign(picture(p),{alt:words(p.picture.caption)||name(p),loading:'eager'}),make('figcaption','',words(p.picture.caption)&&make('span','',words(p.picture.caption)+'. '),make('small','',
-      ...[p.picture.author&&p.picture.author+' · ',(p.picture.licence==='Public domain'?t('Public domain','Gemeinfrei'):p.picture.licence)+' · ',link('Wikimedia Commons',p.picture.url)].filter(Boolean)))]
+    const cut=p.picture&&profiles?.has(p)&&profiles.cut(p),shown=p.picture&&Object.assign(picture(p),{alt:words(p.picture.caption)||name(p),loading:'eager'})
+    if(cut)shown.src=cut
+    const portrait=p.picture?[cut?make('div','rulerStage'+(/Coin/.test(p.picture.caption[0])?' coin':''),shown):shown,make('figcaption','',words(p.picture.caption)&&make('span','',words(p.picture.caption)+'. '),make('small','',
+      ...[p.picture.author&&p.picture.author+' · ',(p.picture.licence==='Public domain'?t('Public domain','Gemeinfrei'):p.picture.licence)+' · ',cut&&t('cut out','freigestellt')+' · ',link('Wikimedia Commons',p.picture.url)].filter(Boolean)))]
       :[make('div','lineNone',make('b','',name(p).replace(/^\P{L}+/u,'')[0])),make('figcaption','',words(p.nopicture)||t('No portrait of this person has been found that is certain and free to use.','Ein gesichertes und frei nutzbares Bildnis dieser Person wurde nicht gefunden.'))]
-    const events=(p.events||[]).map(([year,en,de])=>press('',()=>{openLink(`#history?area=${encodeURIComponent(area)}&event=${encodeURIComponent(year+' '+en)}`);el.close()},createElement(MapPin),`${date(String(year))} · ${t(en,de||en)}`))
+    const onEvent=(year,en)=>{openLink(`#history?area=${encodeURIComponent(area)}&event=${encodeURIComponent(year+' '+en)}`);el.close()}
+    const events=(p.events||[]).map(([year,en,de])=>press('',()=>onEvent(year,en),createElement(MapPin),`${date(String(year))} · ${t(en,de||en)}`))
     const about=tone(make('div','personPage orderPage linePage'),p)
     about.append(...personPage({portrait,dates:[p.terms&&words(offices[chief(p)]),head(p)].filter(Boolean).join(' '),name:name(p),text:p.text?words(p.text):p.list?extra.about(p,context):[],facts,
       extra:events.length?[make('section','',make('h3','',t('Events on the map','Ereignisse auf der Karte')),make('div','personLinks',...events))]:[],
       links:[...(p.sources||[]).map(([label,url])=>link(label,url)),...(p.wd?[link('Wikidata','https://www.wikidata.org/wiki/'+p.wd)]:[])]}))
+    if(profiles?.has(p)){
+      // Name and figures first, then the board over the whole width, then family, dates and events.
+      const {intro,board}=profiles.page(p,{t,make,press,words,name,face,date,visit,event:onEvent}),told=about.querySelector('.personText'),more=make('div','personText rulerMore',...told.querySelectorAll(':scope>:is(dl,section,.personLinks)'))
+      about.classList.add('rulerPage')
+      told.append(...intro)
+      about.append(board,more)
+    }
     if(p.native)about.querySelector('.personText h2').append(make('small','lineNative',p.native))
     body.replaceChildren(about)
     body.scrollTop=0
@@ -198,14 +212,15 @@ export async function openLineage(root,area,start='cards'){
     body.focus({preventScroll:true})
   }
   const step=by=>{const row=line(people.get(open)),at=row.indexOf(open),next=at<0?undefined:row[at+by];if(next)page(next)}
+  const shut=detailPage({name:'lineage',view:el,open:()=>!back.hidden&&'page',close:()=>el.closest('#rulers')?el.close():choose(view)})
   el.onkeydown=e=>{
     // Escape leads back. Left to the browser, it can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault();e.stopPropagation()
-      goBack()
+      shut()||goBack()
     }else if(open&&['ArrowLeft','ArrowRight'].includes(e.key)&&!e.target.closest('.lineScroll')){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>el.remove())
   // What the way back shows again.
   el.place=()=>{

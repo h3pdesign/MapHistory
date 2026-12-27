@@ -1,0 +1,145 @@
+/* The museum of monks and nuns: halls, model plans and the day by the hour, inside the overview of the orders. */
+.ordersOverview .museumNav{flex:none}
+#atlas .ordersMuseum.page[open]{inset:0;width:100vw;height:100dvh;margin:0;padding:0;border-radius:0}
+@media(max-width:900px){#atlas .ordersMuseum.page[open]{padding-bottom:var(--tabs)}}
+#atlas .ordersMuseum.page>header{flex:none;z-index:auto;height:var(--head);border-bottom:1px solid var(--line)}
+.ordersMuseum.page>.overviewHead>:is(.goBack,.overviewBack[hidden]~.icon){display:none!important}
+#atlas .ordersOverview .museumNav a{text-decoration:none}
+.ordersOverview.halls .overviewBody{padding:0}
+.ordersOverview.halls .overviewTools{padding:10px 20px;border-bottom:1px solid var(--line)}
+.ordersOverview.halls .hallPlan{position:sticky;top:0;z-index:3}
+#atlas .ordersOverview .hallPlan button{height:34px;min-height:0}
+/* The place that a button of the plan scrolls to must not lie below the plan. */
+.ordersOverview .hall{scroll-margin-top:50px}
+.ordersOverview .hallFloor{--row:372px}
+.orderFigure svg{display:block;height:226px;width:auto}
+#atlas .ordersOverview .orderFigure svg{height:calc(226px*var(--show));width:auto;stroke-width:1}
+.ordersOverview .hallFloor .exhibitLabel{min-width:calc(150px*var(--stand));max-width:calc(176px*var(--stand));min-height:92px}
+#atlas .ordersOverview .hallFloor .exhibit{padding-inline:8px}
+.ordersOverview .hallFloor .exhibitLabel{border-top:3px solid #0000}
+.planFrame{padding:7px;background:linear-gradient(135deg,#6b4c33,#3e2a1b);box-shadow:0 9px 15px -4px #000a,inset 0 0 0 1px #fff2}
+.planFrame img{display:block;width:216px;height:auto;aspect-ratio:4/3;background:#f4ecd8}
+.ordersOverview .hallWall{gap:26px 34px;padding-bottom:34px}
+.ordersOverview .hallWall .exhibitLabel{max-width:230px}
+.hallChips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:12px 40px 6px}
+.hallChips>small{margin-right:5px;font-size:13px;color:var(--quiet)}
+#atlas .hallChips .orderChip{background:light-dark(#f8f5ee,#d9d5ca);border-color:#0000;color:#22201c}
+#atlas .hallChips .orderChip:hover{background:#fff;color:#22201c}
+.hallChips .orderChip>span:last-child{display:grid}
+.hallChips .orderChip small{font-size:11px;font-weight:450;color:#5a544a}
+.halls .planFrame img{width:calc(216px*var(--show));max-width:100%}
+/* On a wide wall the plans hang beside the text, so that the figures below come into view. */
+@media(min-width:1000px){
+  .ordersOverview.halls .hall{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;padding-top:30px}
+  .halls .hallHead{padding:0 26px 8px 40px}
+  .halls .hallChips{grid-row:2;align-content:start;padding:8px 26px 14px 40px}
+  .halls .hallWall{grid-column:2;grid-row:1/3;flex-wrap:nowrap;gap:24px;padding:6px 40px 20px 0}
+  .ordersOverview.halls .hallWall .planFrame img{width:calc(168px*min(var(--show),1.2))}
+  .halls .hallWall .exhibitLabel{max-width:182px}
+  .halls .hallFloor{grid-column:1/-1;grid-row:3}
+  .halls .hall:after{grid-column:1/-1}
+}
+.halls .hallHead h2{font-size:30px!important}
+.hall.empty .hallChips{padding-bottom:34px}
+.ordersOverview.halls .overviewNone{padding:0 20px}
+/* Both figures of an order on its page. */
+.habitPair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#atlas .habitPair svg{display:block;width:100%;height:min(330px,44dvh)}
+#atlas .habitPair:has(span:only-child) svg{height:min(440px,50dvh)}
+.orderPage figcaption p{margin:0 0 9px;font-size:13px;line-height:1.5}
+.planRow{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:16px}
+#atlas .planRow .exhibit{display:grid;justify-content:start;height:auto;padding:0;background:none;text-align:left;color:inherit}
+.planRow .planFrame img{width:100%}
+.planRow .exhibitLabel{padding:8px 0 0;background:none;box-shadow:none;color:inherit}
+.planRow .exhibitLabel small{color:var(--muted)}
+.planHall .hallHead h2{font-size:25px!important}
+.planHall{margin:0 -20px}
+.hallFloor:has(.solidHouse){--row:440px;--base:150px}
+.hallFloor img.solidHouse{width:290px;height:auto;max-width:calc(100vw - 60px);max-height:none}
+.hallFloor img.solidHouse+.exhibitLabel{align-self:center;width:300px;max-width:calc(100vw - 52px)}
+@media(max-width:700px){.hallFloor img.solidHouse{width:240px}}
+.planRow img.solidHouse{width:100%;height:auto}
+.planHall:first-of-type{margin-top:16px}
+/* Model plans */
+#atlas .modelBox{padding:0;border:0}
+.segments{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:11px;background:light-dark(#eef2f0,#243230)}
+#atlas .segments button{height:38px;padding:0 14px;border-radius:8px;font-size:13.5px;font-weight:570;color:var(--muted)}
+#atlas .segments [aria-pressed=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px #0003}
+.modelStage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,1fr);gap:26px;margin-top:14px;align-items:start}
+.modelRight>p{margin:0 0 12px;font-size:14px;line-height:1.55}
+#atlas .modelPlan>svg{display:block;width:100%;height:auto;max-height:64dvh;border-radius:10px;stroke:none;stroke-width:0;fill:none}
+.modelPlan .ground{fill:#dfe3c2}
+.modelPlan .yard{fill:#f1e6c9;stroke:#7a2a1c;stroke-width:2.6;stroke-linejoin:round}
+.modelPlan :is(.kx,.kt,.kf){stroke:#3d2a20;stroke-width:1}
+.modelPlan .kA{stroke:#8a6c3f;stroke-width:1}
+.modelPlan .walk{fill:none;stroke:#8a6c3f;stroke-width:.8;stroke-dasharray:1.6 2.4}
+.modelPlan [data-room]{cursor:pointer}
+.modelPlan [data-room]:hover :is(rect,path):not(.walk){filter:brightness(1.13)}
+.modelPlan .on :is(rect,path):not(.walk){stroke:#ffb000;stroke-width:3}
+.modelPlan circle{fill:#fffaf0;stroke:#3d2a20;stroke-width:.8}
+.modelPlan .on circle{fill:#ffb000}
+.modelPlan text{font:600 9px var(--serif);text-anchor:middle;fill:#22170f}
+.modelPlan .north{stroke:#3d2a20;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.roomText{min-height:104px;padding:13px 2px 0}
+.roomText h4{margin:0 0 4px;font:normal 20px/1.2 var(--serif)}
+.roomText p{max-width:640px;margin:0;font-size:14.5px;line-height:1.55}
+.roomList{display:grid;gap:1px;margin:0;padding:0;list-style:none}
+#atlas .roomList button{display:flex;align-items:center;justify-content:start;gap:10px;width:100%;height:auto;min-height:36px;padding:4px 8px;border-radius:7px;font-size:14px;font-weight:520;text-align:left;color:var(--text)}
+#atlas .roomList [aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.roomList i{display:grid;place-items:center;flex:none;width:23px;height:23px;border:1px solid var(--edge);border-radius:50%;font:normal 12.5px/1 var(--serif)}
+/* The day */
+.dayBox{--paper:light-dark(#f7efdc,#2b2f33);--pen:light-dark(#2a2118,#f1ece0);--soft:light-dark(#6d5f4c,#c5bcaa);max-width:1000px;padding:20px 24px;border-radius:14px;background:var(--paper);color:var(--pen);transition:background .4s,color .4s}
+.dayBox.night{--paper:#1a2338;--pen:#f1ece0;--soft:#b3bcd0}
+.dayTime{display:flex;align-items:center;gap:20px}
+#atlas .dayTime output{min-width:92px;padding:0;background:none;color:inherit;font:normal 38px/1 var(--serif);font-variant-numeric:tabular-nums lining-nums}
+#atlas .dayTime input{flex:1;min-width:0;height:36px;margin:0;padding:0;border:0;-webkit-appearance:none;appearance:none;border-radius:6px;cursor:pointer;background:linear-gradient(90deg,#1a2338,#3c4f7c 23%,#e9a35b 28%,#8fc1e3 36% 68%,#e9a35b 77%,#3c4f7c 82%,#1a2338) center/100% 12px no-repeat}
+#atlas .dayTime input::-webkit-slider-runnable-track{height:36px;background:none}
+#atlas .dayTime input::-moz-range-track{background:none}
+#atlas .dayTime input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin:5px 0;border:3px solid #fff;border-radius:50%;background:#d39a2c;box-shadow:0 1px 5px #0008}
+#atlas .dayTime input::-moz-range-thumb{width:20px;height:20px;border:3px solid #fff;border-radius:50%;background:#d39a2c;box-shadow:0 1px 5px #0008}
+.dayRow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--pen),#0000 84%)}
+#atlas .dayRow{border-bottom:0}
+.dayTime+.dayRow{margin-top:14px}
+#atlas .dayFigure svg{display:block;width:100%;height:172px;stroke-width:1;transition:opacity .3s}
+#atlas .dayFigure.asleep svg{opacity:.4}
+.dayRow h3{margin:0;font:normal 20px/1.2 var(--serif)}
+.dayRow p{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.dayNow{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:46px;margin:9px 0}
+.dayNow small{padding:3px 9px;border-radius:10px;background:var(--tone);color:#fff;font-size:12px;font-weight:600}
+.dayNow strong{font-size:15.5px;font-weight:600}
+.dayBar{position:relative;height:22px;border-radius:5px;overflow:hidden;cursor:pointer}
+.dayBar i{position:absolute;inset:0 auto 0 0;box-shadow:inset -1px 0 #fff5}
+.dayBar b{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px #000a}
+.dayKey{display:flex;flex-wrap:wrap;gap:6px 16px;padding-top:12px;font-size:12.5px;color:var(--soft)}
+.dayKey span{display:flex;align-items:center;gap:6px}
+.dayKey i{width:12px;height:12px;border-radius:3px}
+.officeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px 30px;margin:14px 0 6px}
+#atlas .officeGrid section{padding:12px 0 0;border:0;border-top:1px solid var(--line)}
+.officeGrid h4{margin:0 0 4px;font:normal 18px/1.2 var(--serif)}
+.officeGrid p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+@media(max-width:700px){
+  .ordersMuseum>.overviewHead>h2:not(:empty){flex:1;font-size:22px}
+  .ordersMuseum>.overviewHead>h2:not(:empty)~[role=status]{display:none}
+  .ordersOverview.halls .overviewTools{padding:8px 14px}
+  #atlas .overviewTabs{overflow-x:auto;scrollbar-width:none}
+  #atlas .overviewTabs button{flex:none;padding:0 10px}
+  .ordersOverview .hallFloor{--row:300px}
+  #atlas .ordersOverview .orderFigure svg{height:calc(172px*var(--show))}
+  .ordersOverview .hallFloor .exhibitLabel{min-width:calc(132px*var(--stand));max-width:calc(150px*var(--stand))}
+  .planFrame{padding:5px}
+  .planFrame img{width:138px}
+  .halls .planFrame img{width:calc(138px*var(--show))}
+  .hallChips{padding:8px 18px 4px}
+  .planHall{margin-inline:-14px}
+  .modelStage{grid-template-columns:minmax(0,1fr);gap:14px}
+  .segments{display:flex}
+  #atlas .segments button{flex:1 1 auto;padding:0 8px;font-size:12.5px}
+  .planRow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dayBox{margin-inline:-14px;padding:16px 14px;border-radius:0}
+  .dayTime{gap:12px}
+  #atlas .dayTime output{min-width:78px;font-size:31px}
+  .dayRow{grid-template-columns:66px minmax(0,1fr);gap:12px}
+  #atlas .dayFigure svg{height:124px}
+  .dayNow{min-height:66px;align-content:start}
+}
+@media(prefers-reduced-motion:reduce){.dayBox,#atlas .dayFigure svg{transition:none}}

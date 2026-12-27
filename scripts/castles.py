@@ -1,7 +1,7 @@
 """Rebuild public/castles/map.json, the castles and palaces of Europe, from data/castles.txt.
 
 The file describes its own format. The points come from src/castlePlans.js, those of castles without a plan of their own
-from data/castles-points.txt.
+from data/castles-points.txt. A castle in 3D without a plan of its own has its id behind the plan.
 """
 import json
 import re
@@ -21,6 +21,8 @@ for key,lon,lat in re.findall(rf"^  \['(\w+)','\w+','[^']+','[^']+',\d+,\d+,{num
     assert key not in at,key
     at[key] = [float(lon),float(lat),key]
 
+models = {key for path in (root/'src/castles/lists').glob('*.js') for key in re.findall(r"^  \['\w+','(\w+)',",path.read_text(),re.M)}
+
 castles,keys,compared = [],set(),{}
 for count,line in enumerate((root/'data/castles.txt').read_text().splitlines(),1):
     if not line.strip() or line[0] in '#=':continue
@@ -38,11 +40,12 @@ for count,line in enumerate((root/'data/castles.txt').read_text().splitlines(),1
         dates = [(kind,int(year),int(bool(about))) for kind,year,about in (re.fullmatch(r'([BSFORX])(\d+)(~?)',state).groups() for state in states)]
         assert [year for _,year,_ in dates]==sorted(year for _,year,_ in dates)
         lon,lat,*plan = at[key]
-        castles.append([int(rank),dates,lon,lat,name,german,en,de,compared.get(key,''),plan[0] if plan else ''])
+        castles.append([int(rank),dates,lon,lat,name,german,en,de,compared.get(key,''),plan[0] if plan else '',*([key] if key in models and plan!=[key] else [])])
     except (AssertionError,ValueError,AttributeError,KeyError) as error:
         raise SystemExit(f'castles.txt:{count}: {error or "wrong format"}\n{line}')
 assert set(compared)<=keys and set(at)==keys,set(compared)-keys|set(at)^keys
 castles.sort(key=lambda c:c[0])
-text = json.dumps(castles,ensure_ascii=False,separators=(',',':'))+'\n'
+# A line for each castle, so that branches which add different ones merge without a conflict.
+text = '[\n'+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in castles)+'\n]\n'
 (out/'map.json').write_text(text)
 print(len(castles),'castles,',len(text)//1024+1,'KB')

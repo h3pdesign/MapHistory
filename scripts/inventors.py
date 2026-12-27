@@ -9,11 +9,13 @@ history globe that data/inventors.txt names. Besides:
 
   works   [group,rank,first,last or 0,1 if destroyed then,longitude,latitude,en,de,people,text,German text,source,address]
   sources by person: [name,address] pairs
+  large   people with a larger portrait
 
 fairs.json lists [year,title of the event,name,German name,first day,last day,millions of visits,picture or 0], where a
-picture is [title of the file on Commons,author,licence,its address].
+picture is [name in public/inventors,title of the file on Commons,author,licence,its address,1 if there is a larger one].
 With FOLDER it asks Wikidata for the picture of each person and Wikimedia Commons for the licences, keeps only pictures in
-the public domain or under CC0, CC BY and CC BY-SA, and writes public/art/people/KEY.webp and public/inventors/YEAR.webp.
+the public domain or under CC0, CC BY and CC BY-SA, and writes public/art/people/KEY.webp and public/inventors/YEAR.webp for
+the walls and larger ones to public/inventors/large for the pages.
 Answers and downloads stay in FOLDER. data/art/portraits.txt holds choices made by hand.
 Run it after scripts/history.py.
 """
@@ -111,7 +113,7 @@ assert len({frozenset(m[1]) for m in meetings})==len(meetings),'a link stands tw
 for (year,title),who in shared.items():
     found = db.execute('SELECT longitude,latitude,title_en,title_de,description_en,description_de,source,source_url FROM events WHERE year=? AND title_en=?',(year,title)).fetchall()
     assert len(found)==1,(year,title)
-    meetings.append([year,who,*found[0][:6],found[0][6] or 'MapHistory',found[0][7]])
+    meetings.append([year,who,*found[0][:6],found[0][6] or 'Orbiseum',found[0][7]])
 meetings.sort(key=lambda m:m[0])
 
 out = root/'public/inventors'
@@ -120,18 +122,19 @@ def older(name,of):
     file = out/name
     return of(json.loads(file.read_text())) if file.exists() else {}
 pictures = older('map.json',lambda data:data['pictures'])
-views = older('fairs.json',lambda data:{f'{f[0]} {f[1]}':f[7] for f in data})
+views = older('fairs.json',lambda data:{f'{f[0]} {f[1]}':f[7] and f[7][:5] for f in data})
 fairs = []
 for line in lines('fairs.txt'):
     year,title,en,de,first,last,visits,file = line.split('|')
     assert db.execute('SELECT count(*) FROM events WHERE year=? AND title_en=?',(year,title)).fetchone()==(1,),line
     fairs.append([int(year),title,en,de,first,last,float(visits or 0),file])
 
-def files(folder,wanted,size,target,quality,halves=(),width=330):
-    """The free pictures among wanted, {key:file on Commons}, saved as target(key), with their credits.
+def files(folder,wanted,size,target,quality,large,halves=(),width=960):
+    """The free pictures among wanted, {key:file on Commons}, saved as target(key) and, within the size large, in
+    public/inventors/large, with their credits.
     Of the stereo cards in halves only the left picture stays."""
-    from PIL import Image
-    from portraits import FREE,commons,fetch,plain
+    from portraits import FREE,commons,fetch,plain,scan
+    (out/'large').mkdir(exist_ok=True)
     answers = commons(folder,sorted(set(wanted.values())),width)
     found = {}
     for key,name in wanted.items():
@@ -142,12 +145,16 @@ def files(folder,wanted,size,target,quality,halves=(),width=330):
         if not path:
             print('no picture',key,name,licence)
             continue
-        picture = Image.open(path).convert('RGB')
+        picture = scan(path,info)
         if key in halves:
             wide,high = picture.size
             picture = picture.crop((wide*.07,high*.06,wide*.49,high*.94))
-        picture.thumbnail(size,1)
-        picture.save(target(key),quality=quality,method=6)
+        small = picture.copy()
+        small.thumbnail(size,1)
+        small.save(target(key),quality=quality,method=6)
+        picture.thumbnail(large,1)
+        if picture.width>small.width*1.2:picture.save(out/'large'/(key+'.avif'),quality=50)
+        else:(out/'large'/(key+'.avif')).unlink(missing_ok=True)
         author = plain(meta.get('Artist',''))
         found[key] = [info['title'],'' if 'uploader' in author else author,licence,meta.get('LicenseUrl','')]
     return found
@@ -166,7 +173,7 @@ def portraits(folder):
         if 'FilePath/' in row['i']:chosen.setdefault(names[row['p']],urllib.parse.unquote(row['i'].split('FilePath/')[1]))
     target = root/'public/art/people'
     target.mkdir(parents=True,exist_ok=True)
-    return files(folder,{k:v for k,v in chosen.items() if k not in skip},(320,420),lambda key:target/(key+'.webp'),72)
+    return files(folder,{k:v for k,v in chosen.items() if k not in skip},(320,420),lambda key:target/(key+'.webp'),72,(680,900))
 
 plain_name = lambda name:unicodedata.normalize('NFD',name).encode('ascii','ignore').decode().lower()
 slug = lambda f:f'{f[0]}-'+re.sub(r'\W+','-',plain_name(f[2].split(',')[0].rsplit(' ',1)[0]))
@@ -174,12 +181,14 @@ if len(sys.argv)>1:
     pictures = portraits(sys.argv[1])
     large = os.path.join(sys.argv[1],'fairs')
     os.makedirs(large,exist_ok=True)
-    got = files(large,{slug(f):f[7].lstrip('<') for f in fairs if f[7]},(560,420),lambda key:out/(key+'.webp'),62,{slug(f) for f in fairs if f[7][:1]=='<'},960)
+    got = files(large,{slug(f):f[7].lstrip('<') for f in fairs if f[7]},(560,420),lambda key:out/(key+'.webp'),62,(1280,960),{slug(f) for f in fairs if f[7][:1]=='<'},1280)
     views = {f'{f[0]} {f[1]}':[slug(f),*got[slug(f)]] for f in fairs if slug(f) in got}
+has_large = lambda key:(out/'large'/(key+'.avif')).exists()
+views = {key:[*view,int(has_large(view[0]))] for key,view in views.items() if view}
 def save(name,data):
     text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
     (out/name).write_text(text)
     print(name,len(text)//1024+1,'KB')
-save('map.json',dict(groups=list(GROUPS.values()),people=people,places=places,meetings=meetings,pictures=pictures,works=works,sources=sources))
+save('map.json',dict(groups=list(GROUPS.values()),people=people,places=places,meetings=meetings,pictures=pictures,works=works,sources=sources,large=[key for key in pictures if has_large(key)]))
 save('fairs.json',[[*f[:7],views.get(f'{f[0]} {f[1]}',0)] for f in fairs])
 print(len(people),'people,',len(works),'works,',len(meetings),'links and events,',len(pictures),'portraits,',len(fairs),'fairs,',len(views),'pictures of fairs')

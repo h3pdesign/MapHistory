@@ -22,11 +22,25 @@ export function through(times,values){
 }
 /** Heading in degrees from the way a ship makes. A ship that has stopped keeps her last one. */
 export function headingOf(way,t){
-  for(const least of [.06,.008])for(let back=0;back<60;back+=1){
+  let slow
+  for(let back=0;back<60;back+=1){
     const a=way(t-back-.4),b=way(t-back+.4),d=Math.hypot(b[0]-a[0],b[1]-a[1])
-    if(d>least)return Math.atan2(b[0]-a[0],a[1]-b[1])/rad
+    if(d>.06)return Math.atan2(b[0]-a[0],a[1]-b[1])/rad
+    if(d>.008)slow??=[a,b]
   }
-  return 0
+  return slow?Math.atan2(slow[1][0]-slow[0][0],slow[0][1]-slow[1][1])/rad:0
+}
+// Many ships keep their place beside the same one and ask for its heading at the same times, so it is remembered.
+const headings=new WeakMap()
+function leading(way,t){
+  if(!headings.has(way))headings.set(way,new Map())
+  const known=headings.get(way)
+  let h=known.get(t)
+  if(h===undefined){
+    if(known.size>40000)known.clear()
+    known.set(t,h=headingOf(way,t))
+  }
+  return h
 }
 
 const blend=(a,b,from,to)=>t=>{const k=smooth(from,to,t);if(!k)return a(t);if(k===1)return b(t);const p=a(t),q=b(t);return [p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]}
@@ -90,7 +104,7 @@ export function sailing(lat,lon,last){
     all(codes,text,mix=1){const t=text.trim().split(' ')[0],m=clock(t),w=log(text,[0,0]);for(const c of list(codes)){const [x,y]=ways[c](m);change(c,q=>{const p=w(q);return [p[0]+x,p[1]+y]},m,mix)}},
     /** Ships that keep their place beside another one: kilometres ahead and to starboard. */
     beside(code,other,ahead,right,from,mix=20){
-      const lead=ways[other],way=t=>{const [x,y]=lead(t),h=headingOf(lead,t)*rad;return [x+Math.sin(h)*ahead+Math.cos(h)*right,y-Math.cos(h)*ahead+Math.sin(h)*right]}
+      const lead=ways[other],way=t=>{const [x,y]=lead(t),h=leading(lead,t)*rad;return [x+Math.sin(h)*ahead+Math.cos(h)*right,y-Math.cos(h)*ahead+Math.sin(h)*right]}
       change(code,way,from?clock(from):0,mix)
     },
     /** She keeps a bearing and distance from another, whatever that one steers. */
@@ -99,9 +113,9 @@ export function sailing(lat,lon,last){
 
 /**
  * A battle that plays in scenes. plan: rows of [start of the phase, moment of the scene, its place in the phase, minutes shown, ship in the middle, nearest enemy, metres to her, ships left out, ships the map shows].
- * chart: {metres, height, west, north} of the drawn chart. fire: [from, to, "AAA-BBB CCC-DDD"] by the clock; gone, burning, blast and sinking take clocks too, or phases as numbers: a sinking takes minutes, the best part of a scene.
+ * chart: {metres, height, west, north} of the drawn chart. fire: [from, to, "AAA-BBB CCC-DDD"] by the clock; gone, since, burning, blast and sinking take clocks too, or phases as numbers: a sinking takes minutes, the best part of a scene.
  */
-export function steamBattle({plan,chart,sail,fire,gone={},blast={},burning={},sinking={},fights,types={},sea,...rest}){
+export function steamBattle({plan,chart,sail,fire,gone={},blast={},burning={},sinking={},since={},fights,types={},sea,...rest}){
   const min=clock,knots=plan.flatMap(([from,moment,part],k)=>part?[[k,min(from)],[k+part,min(moment)]]:[[k,min(from)]]),minute=through(knots.map(k=>k[0]),knots.map(k=>k[1])),end=plan.length-1
   // A clock, or a phase as it is
   const at=text=>{if(typeof text==='number')return text;const want=min(text);let a=0,b=end;for(let i=0;i<40;i++){const m=(a+b)/2;minute(m)<want?a=m:b=m}return Math.round(b*1e4)/1e4}
@@ -113,7 +127,7 @@ export function steamBattle({plan,chart,sail,fire,gone={},blast={},burning={},si
   }))
   const times=all=>Object.fromEntries(Object.entries(all).map(([code,v])=>[code,Array.isArray(v)?[at(v[0]),at(v[1]),...v.slice(2)]:at(v)]))
   const beams=sea.beams?.flatMap(([from,to,pairs])=>pairs.split(' ').map(p=>[at(from),at(to),...p.split('-')]))
-  return seaBattle({...rest,paths,gone:times(gone),blast:times(blast),fire:times(burning),sinking:times(sinking),types:Object.fromEntries(Object.entries(types).flatMap(([type,kinds])=>kinds.split(' ').map(k=>[k,type]))),
+  return seaBattle({...rest,paths,gone:times(gone),since:times(since),blast:times(blast),fire:times(burning),sinking:times(sinking),types:Object.fromEntries(Object.entries(types).flatMap(([type,kinds])=>kinds.split(' ').map(k=>[k,type]))),
     plan:{height,drawn:true,chart:true,...rest.plan},grapples:[],
     guns:fire.flatMap(([from,to,pairs])=>pairs.split(' ').map(p=>[at(from),at(to),...p.split('-')].join(' '))).join(';'),
     fights:fights.map(([from,to,spot,...more])=>[at(from),at(to),...onChart(place(...spot)),...more]),

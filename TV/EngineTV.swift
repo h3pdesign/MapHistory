@@ -3,21 +3,25 @@ import SwiftUI
 /// The running engines with their words, packed by scripts/tv-engines.mjs from src/engines.
 struct EngineData: Decodable, Sendable {
     struct Part:Decodable,Sendable,Identifiable {let id:String;let name,text:[String]}
-    /// A step of the tour: middle and width of the view, the parts in focus, the speed, and the place in the round to start from.
+    /// A step of the tour: middle and width of the view, the parts in focus, and the speed.
     struct Step:Decodable,Sendable {
         let view:[Double]
         let parts:[String]
         let speed:Double
         let name,text:[String]
-        let at:Double?
+        /// Whether it starts from a place of its own.
+        let jumps:Bool
     }
-    struct Speed:Decodable,Sendable {let value:Double;let name:String}
+    struct Speed:Decodable,Sendable {let value:Double;let name:[String]}
     struct Load:Decodable,Sendable {let name:[String];let most,least:Double;let unit:String}
     struct Colour:Decodable,Sendable {let colour:String;let name:[String]}
     struct Gauge:Decodable,Sendable {let name,unit:[String];let digits:Int}
     struct Chart:Decodable,Sendable {
         struct Mark:Decodable,Sendable {let at:Double;let name:String;let line:[String]?}
         let highest:Double
+        let unit:String
+        /// An open curve runs along time or place. The area below it is filled.
+        let open:Bool
         let marks:[Mark]
         let words:[[String]]
         let about:[String]
@@ -29,8 +33,11 @@ struct EngineData: Decodable, Sendable {
         let words,picture:String
         /// The drawing among the specials that shows the engine too.
         let drawing:String?
-        /// Name and sentence on the start page.
-        let start,about,intro,note,more:[String]
+        /// The part of the drawing for a small picture: left, top, width and height.
+        let cut:[Double]
+        /// What turning by hand does.
+        let hand:[String]
+        let intro,note,more:[String]
         let sources:[String]
         let speed:Double
         let speeds:[Speed]
@@ -70,9 +77,13 @@ struct EngineData: Decodable, Sendable {
     @ObservationIgnored private(set) var view:[Double]
     @ObservationIgnored private var goal:[Double]?
     @ObservationIgnored private var busy=false
+    @ObservationIgnored private let runner=EngineRunner()
+    /// A picture of the start page: a part of the drawing alone.
+    let cover:Bool
     @ObservationIgnored private var still=false
     /// What the next picture has to follow besides the clock.
     @ObservationIgnored private var turned:Double?
+    @ObservationIgnored private var jumped:Int?
     @ObservationIgnored private var loaded:Double?
     @ObservationIgnored private var first=true
     @ObservationIgnored private var left=0.0
@@ -80,10 +91,10 @@ struct EngineData: Decodable, Sendable {
     /// What the text of the open step says, for the time that it stays.
     @ObservationIgnored private var tr=Lang(de:false)
 
-    init(_ engine:EngineData.Engine) {
-        self.engine=engine
+    init(_ engine:EngineData.Engine,cover:Bool=false) {
+        self.engine=engine;self.cover=cover
         speed=engine.speed
-        view=engine.tour[0].view
+        view=cover ? [engine.cut[0]+engine.cut[2]/2,engine.cut[1]+engine.cut[3]/2,engine.cut[2]]:engine.tour[0].view
     }
     private var whole:[Double] {engine.tour[0].view}
     var part:EngineData.Part? {engine.parts.first { $0.id==picked }}
@@ -94,7 +105,7 @@ struct EngineData: Decodable, Sendable {
         self.tr=tr
         still=UIAccessibility.isReduceMotionEnabled
         if drawing==nil {playing = !still}
-        guard let rows=await DrawnMap.shared.engine(engine.id,german:tr.de),!Task.isCancelled else {return}
+        guard let rows=await runner.open(engine.id,german:tr.de,cover:cover),!Task.isCancelled else {return}
         drawing=EngineDrawing(rows)
         assert(drawing != nil,"No drawing of "+engine.id)
         first=true
@@ -110,7 +121,7 @@ struct EngineData: Decodable, Sendable {
         let next=engine.tour[step]
         aim(next.view)
         speed=next.speed
-        if let at=next.at {turned=at}
+        if next.jumps {jumped=i;turned=nil}
         // As long as its text takes to read: see src/readingTime.js.
         left=max(9,3+0.06*Double(tr(next.text).count))
     }
@@ -130,7 +141,7 @@ struct EngineData: Decodable, Sendable {
     func turn(by share:Double) {
         play(false)
         let to=(turned ?? turn)+share
-        turned=to-to.rounded(.down)
+        turned=to-to.rounded(.down);jumped=nil
     }
     func load(by:Double) {
         load=max(engine.load.least,min(engine.load.most,load+by))
@@ -154,6 +165,20 @@ struct EngineData: Decodable, Sendable {
     func all() {aim(whole)}
     var closest:Bool {(goal ?? view)[2]<=71}
 
+    /// The next picture of a cover.
+    func run(_ dt:Double) {
+        guard drawing != nil,!busy,!still else {return}
+        busy=true
+        Task {
+            let shown=drawing
+            if let next=await runner.moves("{\"by\":\(min(0.05,dt)),\"speed\":\(speed),\"brief\":true}"),shown===drawing {
+                shown?.change(next.changes)
+                frame+=1
+            }
+            busy=false
+        }
+    }
+
     func tick(_ dt:Double,_ input:PadInput) {
         let dt=min(0.1,dt)
         if input.move != .zero {move(input.move.dx*dt*0.7,input.move.dy*dt*0.7)}
@@ -170,14 +195,15 @@ struct EngineData: Decodable, Sendable {
             if left<=0 {if step<engine.tour.count-1 {go(step+1)} else {guided=false}}
         }
         slow+=dt
-        guard drawing != nil,!busy,playing || first || turned != nil || loaded != nil else {return}
+        guard drawing != nil,!busy,playing || first || turned != nil || jumped != nil || loaded != nil else {return}
         var order="{\"by\":\(playing ? dt:0),\"speed\":\(speed)"
         if let turned {order+=",\"to\":\(turned)"}
+        if let jumped {order+=",\"step\":\(jumped)"}
         if let loaded {order+=",\"load\":\(loaded)"}
-        first=false;turned=nil;loaded=nil;busy=true
+        first=false;turned=nil;jumped=nil;loaded=nil;busy=true
         Task {
             let shown=drawing
-            if let next=await DrawnMap.shared.engineFrame(order+"}"),shown===drawing {
+            if let next=await runner.frame(order+"}"),shown===drawing {
                 shown?.change(next.changes)
                 now=next
                 if let last=next.loop {loop=last}
@@ -254,7 +280,6 @@ struct EngineTV: View {
         .onChange(of:model.guided) {UIApplication.shared.isIdleTimerDisabled=model.guided}
         .onDisappear {
             UIApplication.shared.isIdleTimerDisabled=false
-            DrawnMap.shared.engineRest()
         }
     }
     private func close() {full=false;focus("full")}
@@ -305,9 +330,9 @@ struct EngineTV: View {
             HStack(spacing:12) {
                 Button {model.play(!model.playing)} label: {Image(systemName:model.playing ? "pause.fill":"play.fill").frame(width:44)}
                     .buttonStyle(.tv(.prominent)).accessibilityLabel(model.playing ? tr("Stop","Anhalten"):tr("Start","Starten")).accessibilityIdentifier("enginePlay")
-                IconButton(title:tr("Turn back by hand","Von Hand zurückdrehen"),icon:"arrow.counterclockwise") {model.turn(by:-1.0/48)}
-                IconButton(title:tr("Turn on by hand","Von Hand weiterdrehen"),icon:"arrow.clockwise") {model.turn(by:1.0/48)}.accessibilityIdentifier("engineTurn")
-                Choice(title:tr("Speed","Tempo"),value:$model.speed,options:engine.speeds.map { ($0.value,$0.value==1 ? tr("Real speed","Echtes Tempo"):tr($0.name+" speed",$0.name+" Tempo")) },shown:tr("Speed ","Tempo ")+(engine.speeds.first { $0.value==model.speed }?.name ?? ""))
+                IconButton(title:tr(engine.hand)+tr(": back",": zurück"),icon:"arrow.counterclockwise") {model.turn(by:-1.0/48)}
+                IconButton(title:tr(engine.hand)+tr(": on",": weiter"),icon:"arrow.clockwise") {model.turn(by:1.0/48)}.accessibilityIdentifier("engineTurn")
+                Choice(title:tr("Speed","Tempo"),value:$model.speed,options:engine.speeds.map { ($0.value,tr($0.name)) },shown:engine.speeds.first { $0.value==model.speed }.map { tr($0.name) } ?? "")
                 Rectangle().fill(Color.hairline).frame(width:1,height:44)
                 IconButton(title:tr("Less: ","Weniger: ")+tr(engine.load.name),icon:"minus") {model.load(by:-bit)}.disabled(model.load<=engine.load.least)
                 VStack(spacing:0) {
@@ -380,7 +405,7 @@ struct EngineTV: View {
                         }.accessibilityElement(children:.combine)
                     }
                 }.accessibilityIdentifier("engineGauges")
-                Heading(text:tr("Pressure in the cylinder during one round","Druck im Zylinder während einer Runde"))
+                Heading(text:tr("Diagram","Diagramm"))
                 EngineChart(model:model,chart:engine.chart,tr:tr).frame(height:290)
                 Reading {Text(tr(engine.chart.about)).foregroundStyle(Color.quiet)}
             }.padding(.bottom,60)
@@ -402,6 +427,19 @@ struct EngineTV: View {
     }
 }
 
+/// A canvas that paints again for each picture. The painter itself stays the same while the engine moves, and SwiftUI may then keep the old picture,
+/// so the number of the picture is part of what it compares and is read while it paints.
+private struct EngineCanvas: View {
+    let frame:Int
+    let paint:(inout GraphicsContext,CGSize)->Void
+    var body: some View {
+        Canvas(opaque:false,rendersAsynchronously:false) { [frame] ctx,size in
+            // Never true. It keeps the number in the painter.
+            guard frame>=0 else {return}
+            paint(&ctx,size)
+        }
+    }
+}
 /// Draws the engine as it stands, with numbers that keep their size.
 private struct EngineSheet: View {
     let model:EngineModel
@@ -409,14 +447,13 @@ private struct EngineSheet: View {
     /// Room at the lower edge that the text covers.
     let foot:Double
     var body: some View {
-        let _=model.frame
-        Canvas(opaque:false,rendersAsynchronously:false) { ctx,size in
-            let view=model.view,k=min(size.width/view[2],(size.height-foot)/(view[2]*565/960)),focus=model.focus
+        EngineCanvas(frame:model.frame) { ctx,size in
+            let view=model.view,k=model.cover ? max(size.width/view[2],size.height/model.engine.cut[3]):min(size.width/view[2],(size.height-foot)/(view[2]*565/960)),focus=model.cover ? []:model.focus
             let turn=CGAffineTransform(translationX:size.width/2,y:(size.height-foot)/2).scaledBy(x:k,y:k).translatedBy(x:-view[0],y:-view[1])
             var sheet=ctx
             sheet.concatenate(turn)
             drawing.draw(&sheet,focus:focus)
-            guard model.numbers,let signs=model.now?.signs else {return}
+            guard model.numbers,!model.cover,let signs=model.now?.signs else {return}
             let accent=Color(hex:"#116654"),r=17.0
             for (i,part) in model.engine.parts.enumerated() where signs.indices.contains(i) && signs[i].count==2 {
                 let at=CGPoint(x:signs[i][0],y:signs[i][1]).applying(turn),on=focus.contains(part.id),circle=Path(ellipseIn:CGRect(x:at.x-r,y:at.y-r,width:2*r,height:2*r))
@@ -428,14 +465,43 @@ private struct EngineSheet: View {
         }.accessibilityHidden(true)
     }
 }
+/// An engine that runs in a small picture, as on the start page of the website. The picture stays until the drawing is ready, and rests out of view.
+struct EngineCover: View {
+    let engine:EngineData.Engine
+    let seen:Bool
+    @State private var model:EngineModel
+    @State private var clock=FrameClock()
+    @State private var skipped=0.0
+    init(engine:EngineData.Engine,seen:Bool) {self.engine=engine;self.seen=seen;_model=State(initialValue:EngineModel(engine,cover:true))}
+    var body: some View {
+        ZStack {
+            if let drawing=model.drawing {
+                Color(hex:"#f8f4ea")
+                EngineSheet(model:model,drawing:drawing,foot:0)
+            }else {DrawingImage(file:engine.picture,size:700,ground:.clear)}
+        }
+        .task(id:seen) {
+            clock.stop()
+            guard seen,!UIAccessibility.isReduceMotionEnabled else {return}
+            if model.drawing==nil {await model.open(Lang(de:false))}
+            guard !Task.isCancelled else {return}
+            // Thirty pictures a second are enough at this size.
+            clock.tick={ dt in
+                skipped+=dt
+                if skipped>0.03 {model.run(skipped);skipped=0}
+            }
+            clock.start()
+        }
+        .onDisappear {clock.stop()}
+    }
+}
 /// The diagram of an indicator: pressure in the cylinder against the place of the piston.
 private struct EngineChart: View {
     let model:EngineModel
     let chart:EngineData.Chart
     let tr:Lang
     var body: some View {
-        let _=model.frame
-        Canvas { ctx,size in
+        EngineCanvas(frame:model.frame) { ctx,size in
             let left=52.0,right=size.width-8,top=16.0,foot=size.height-40,hot=Color(hex:"#b23c12"),pale=Color(hex:"#ee8650")
             func place(_ p:[Double])->CGPoint {CGPoint(x:left+p[0]*(right-left),y:foot-p[1]/chart.highest*(foot-top))}
             func line(_ points:[[Double]])->Path {Path { path in path.addLines(points.map(place)) }}
@@ -449,15 +515,18 @@ private struct EngineChart: View {
                 }
                 if !mark.name.isEmpty {write(mark.name,CGPoint(x:left-8,y:y),.trailing)}
             }
-            write("bar",CGPoint(x:0,y:top-14),.topLeading)
+            write(chart.unit,CGPoint(x:0,y:top-14),.topLeading)
             write(tr(chart.words[0]),CGPoint(x:left,y:foot+8),.topLeading);write(tr(chart.words[1]),CGPoint(x:right,y:foot+8),.topTrailing)
             var loop=line(model.loop)
-            loop.closeSubpath()
-            ctx.fill(loop,with:.color(pale.opacity(0.2)));ctx.stroke(loop,with:.color(pale.opacity(0.55)),lineWidth:2.5)
+            var area=loop
+            if chart.open,let from=model.loop.first,let to=model.loop.last {area.addLine(to:place([to[0],0]));area.addLine(to:place([from[0],0]))}
+            else {loop.closeSubpath()}
+            area.closeSubpath()
+            ctx.fill(area,with:.color(pale.opacity(0.2)));ctx.stroke(loop,with:.color(pale.opacity(0.55)),lineWidth:2.5)
             guard let now=model.now else {return}
             ctx.stroke(line(now.trace),with:.color(hot),style:StrokeStyle(lineWidth:4,lineJoin:.round))
             let dot=place(now.at)
             ctx.fill(Path(ellipseIn:CGRect(x:dot.x-7,y:dot.y-7,width:14,height:14)),with:.color(hot))
-        }.accessibilityLabel(tr("Diagram of the pressure","Diagramm des Drucks"))
+        }.accessibilityElement().accessibilityLabel(tr("Diagram","Diagramm")).accessibilityIdentifier("engineChart")
     }
 }

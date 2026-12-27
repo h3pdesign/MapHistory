@@ -18,7 +18,7 @@ import shapely
 from shapely.geometry import shape
 from shapely.ops import unary_union
 from colonial import build, coast
-from sealanes import way
+from sealanes import lead
 
 JAVA = 'Jawa Timur|Jawa Tengah|Jawa Barat|Jakarta Raya|Banten|Yogyakarta'
 # Country, provinces of today, and the years of the Company and of the Crown.
@@ -34,9 +34,7 @@ def lanes(text):
     for row in text.strip().splitlines():
         *head, stops = row.split('|')
         stops = [tuple(map(float, p.split(','))) for p in stops.split()]
-        course = stops[:1]
-        for a, b in zip(stops, stops[1:]):
-            course += [*way(a, b), b]
+        course = lead(stops)[0]
         kind = 'e' if head[0].startswith('Enslaved') else 't'
         yield '|'.join([*head[:3], kind, *head[3:], ' '.join(f'{x:.3f},{y:.3f}' for x, y in course)])
 

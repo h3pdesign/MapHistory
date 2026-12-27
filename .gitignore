@@ -5,3 +5,8 @@ build/
 xcuserdata/
 *.xcuserstate
 __pycache__/
+# Written by scripts/ships.mjs before every build and test
+/public/ships/index.json
+/public/ships/details.json
+/public/ships/history.json
+/public/ships/models.json

@@ -4,8 +4,15 @@ import {Canvas,Path,flush} from './canvas.js'
 
 const native=globalThis.native
 // Tells when the elements changed, so that the app shows them anew.
-let changed=()=>{}
-export const onChange=run=>{changed=run}
+let tell=()=>{},muted=false
+const changed=()=>{if(!muted)tell()}
+export const onChange=run=>{tell=run}
+/** Runs something whose elements the maps do not show, so that nothing is told of them. */
+export function apart(run){
+  const before=muted
+  muted=true
+  try{return run()}finally{muted=before}
+}
 export const pressable=new Map()
 let count=0
 
@@ -21,6 +28,7 @@ class Element{
     this.dataset={}
     this.attributes={}
     this.className=''
+    if(tag==='input')this.value=''
     this.key=++count
   }
   get hidden(){return !!this.veiled}
@@ -46,12 +54,15 @@ class Element{
     const names=()=>this.className.split(' ').filter(Boolean)
     return {
       contains:name=>names().includes(name),
+      toggle:(name,on=!names().includes(name))=>{this.className=[...names().filter(n=>n!==name),...on?[name]:[]].join(' ')},
       add:(...more)=>{this.className=[...new Set([...names(),...more])].join(' ')},
       remove:(...less)=>{this.className=names().filter(n=>!less.includes(n)).join(' ')}
     }
   }
   click(){this.onclick?.()}
   append(...nodes){this.childNodes.push(...this.take(nodes));changed()}
+  // The icon set adds its lines with this.
+  appendChild(node){this.append(node);return node}
   prepend(...nodes){this.childNodes.unshift(...this.take(nodes));changed()}
   before(...nodes){
     const home=this.parent
@@ -60,6 +71,29 @@ class Element{
     home.childNodes.splice(home.childNodes.indexOf(this),0,...added)
     changed()
   }
+  after(...nodes){
+    const next=this.nextSibling,home=this.parent
+    if(next)next.before(...nodes)
+    else home?.append(...nodes)
+  }
+  get nextSibling(){return this.parent?.childNodes[this.parent.childNodes.indexOf(this)+1]||null}
+  get firstChild(){return this.childNodes[0]||null}
+  contains(node){return node===this||this.children.some(child=>child.contains(node))}
+  focus(){}
+  setPointerCapture(){}
+  addEventListener(kind,run){(this.heard??={})[kind]=[...(this.heard[kind]||[]),run]}
+  /** Lets an element hear an event as a browser does: first by its own handler, then by those that were added. */
+  hear(kind,more={}){
+    const event={type:kind,target:this,button:0,pointerId:1,isPrimary:true,pointerType:'touch',preventDefault(){},stopPropagation(){},...more}
+    this['on'+kind]?.(event)
+    for(const run of this.heard?.[kind]||[])run(event)
+  }
+  // Only what stands on a table has a size, see src/tv/table.js.
+  get clientWidth(){return this.room?.[0]??this.parent?.clientWidth??0}
+  get clientHeight(){return this.room?.[1]??this.parent?.clientHeight??0}
+  getBoundingClientRect(){return {left:0,top:0,width:this.clientWidth,height:this.clientHeight}}
+  // Of a slider.
+  get valueAsNumber(){return parseFloat(this.value)}
   replaceChildren(...nodes){
     for(const node of this.childNodes)if(node instanceof Element)node.parent=null
     this.childNodes=[]
@@ -73,8 +107,12 @@ class Element{
   }
   setAttribute(name,value){this.attributes[name]=String(value);changed()}
   getAttribute(name){return this.attributes[name]??null}
-  // Only the forms in use: a class, or the name of an element.
+  /** All with a class. */
+  querySelectorAll(wanted){return this.children.flatMap(child=>[...child.className.split(' ').includes(wanted.slice(1))?[child]:[],...child.querySelectorAll(wanted)])}
+  // Only the forms in use: a class, or the name of an element, or one of these within another.
   querySelector(wanted){
+    const cut=wanted.indexOf(' ')
+    if(cut>0)return this.querySelector(wanted.slice(0,cut))?.querySelector(wanted.slice(cut+1))||null
     for(const child of this.children){
       if(wanted[0]==='.'?child.className.split(' ').includes(wanted.slice(1)):child.tagName===wanted)return child
       const deeper=child.querySelector(wanted)
@@ -158,7 +196,7 @@ const window=globalThis
 Object.assign(globalThis,{
   window,Path2D:Path,Element,
   Image:function(){return image()},Option:function(text,value){return Object.assign(make('option'),{textContent:text,value})},
-  document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),body:make('body')},
+  document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),hidden:false,addEventListener(){},removeEventListener(){},body:make('body')},
   navigator:{language:'en'},location:{hash:'',search:''},
   addEventListener(){},removeEventListener(){},
   // Links to other sections of the website, see src/links.js.
