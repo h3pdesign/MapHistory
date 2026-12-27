@@ -112,7 +112,7 @@ export async function openProfiles(data){
         bar.style.setProperty('--mean',average[i]*10+'%')
         list.append(make('li','c'+i+(mark===null?' none':''),icon(signs[i]),make('span','',words(titles[i])),make('strong','',mark===null?'–':String(mark)),bar))
       })
-      return [list,make('p','rulerKey',make('i'),t('Marks from 0 to 10. The line marks the mean of all rated rulers.','Noten von 0 bis 10. Der Strich zeigt das Mittel aller bewerteten Herrscher.'))]
+      return [list,make('p','rulerKey',make('i'),t('Marks from 0 to 10, our own judgement and no measurement. The line marks the mean of all rated rulers.','Noten von 0 bis 10, unser eigenes Urteil und keine Messung. Der Strich zeigt das Mittel aller bewerteten Herrscher.'))]
     }
     function choice(){
       const group=make('div','rulerWeights',make('span','',t('What counts most?','Was zählt am meisten?')))

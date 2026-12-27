@@ -3,13 +3,20 @@ const dice=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647
 const grid=(n,files,file,rank)=>Array.from({length:n},(_,i)=>{const r=Math.floor(i/files),k=i%files,rows=Math.ceil(n/files),last=r===rows-1?n-files*r:files;return [((rows-1)/2-r)*rank,(k-(last-1)/2)*file]})
 const loose=(n,wide,deep,seed)=>{const r=dice(seed);return Array.from({length:n},(_,i)=>[(r()-.5)*deep,((i+.5)/n-.5)*wide+(r()-.5)*.8])}
 const made=new Map()
-/** shape: line, column, square, open, block, horse, trot, tanks, boats, crew */
+/** Whether a place on the plan lies on a bridge [x, y, x, y], where troops march in a narrow file. */
+export function onBridge(bridge,[x,y]){
+  if(!bridge)return false
+  const [a,b,c,d]=bridge,dx=c-a,dy=d-b,long=Math.hypot(dx,dy),k=((x-a)*dx+(y-b)*dy)/long,off=Math.abs((x-a)*dy-(y-b)*dx)/long
+  return k>-22&&k<long+12&&off<7
+}
+/** shape: line, column, file, square, open, block, horse, trot, tanks, boats, crew */
 export function ranks(shape,n){
   const key=shape+n
   if(made.has(key))return made.get(key)
   let list
   if(shape==='line')list=grid(n,Math.ceil(n/3),.52,.8)
   else if(shape==='column')list=grid(n,6,.62,.95)
+  else if(shape==='file')list=grid(n,3,.6,.92)
   else if(shape==='block')list=grid(n,Math.ceil(Math.sqrt(n*1.6)),.62,.62)
   else if(shape==='horse')list=grid(n,Math.ceil(n/2),1.05,2)
   else if(shape==='trot')list=grid(n,3,1.15,2.1)

@@ -84,7 +84,7 @@ const carried={
   marathon:[[null],[null]],cannae:[[null],['signum']],hastings:[['wyvern'],['gonfanon']],agincourt:[[[/King|Henry|main|centre/i,'royal'],'george'],[[/van|first/i,'oriflamme'],'lilies']],
   lutzen:[[[/Yellow/,'swedeYellow'],[/Green|Bernhard/,'swedeGreen'],[/White|Thurn|Wilhelm/,'swedeWhite'],'swedeBlue'],[[/Croats|cuirassiers|Waldstein|Colloredo|Baden/,'imperial'],'burgundy']],
   nordlingen:[[[/Weimar|Bernhard|Taupadel/,'swedeGreen'],[/Württemberg|Pfuhl/,'swedeYellow'],[/Thurn|Rosen/,'swedeWhite'],'swedeBlue'],[[/Bavarian|Werth/,'bavaria'],[/Imperial|Croats|Piccolomini|Siege|Salm|Leslie/,'imperial'],'burgundy']],
-  rivoli:[['republic'],['austria']],pyramids:[['republic'],['mamluk']],marengo:[['republic'],['austria']],
+  lodi:[['republic'],['austria']],rivoli:[['republic'],['austria']],pyramids:[['republic'],['mamluk']],marengo:[['republic'],['austria']],
   austerlitz:[empire,[[/Kienmayer|Kolowrat|Liechtenstein/,'austria'],'russia']],jena:[empire,corps],eylau:[empire,['russia'],corps],friedland:[empire,['russia']],aspern:[empire,['austria']],wagram:[empire,['austria']],
   salamanca:[islanders,empire],vitoria:[[[/Spanish/,'spain'],'empire1804'],islanders],borodino:[[[/Poles|Poniatowski/,'poland'],[/Westphal/,'westphalia'],'empire1812'],[[/Guard|Tuchkov|Raevsky/,'russiaRed'],'russia']],
   dresden:[tricolor,allies],leipzig:[[[/Poniatowski/,'poland'],'empire1812'],allies],ligny:[['empire1815'],corps],waterloo:[[[/Nassau/,'nassau'],'britain'],['empire1815'],corps],
