@@ -120,7 +120,7 @@ ${body(vertexOnly(v),ship).replace(/#define LINES/,'')}
 };
 struct Fragment {
 constant Light &light_;${ship?' constant Kit &kit_;':''} ${maps.map(([n,[t]])=>`${t} ${n};`).join(' ')}
-${varying.map(q=>`${q.type} ${q.name};`).join(' ')} bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+${varying.map(q=>`${q.type} ${q.name};`).join(' ')} bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragCoord; float4 gl_FragColor; bool gone_;
 ${body(f,ship)}
 };
 ${lines?'#undef LINES\n':''}vertex Out ${name}Vertex(uint id [[vertex_id]],uint nth [[instance_id]],const device Point *points [[buffer(0)]],${each.length?'const device Each *all [[buffer(1)]],':''}${heads},constant float4x4 &view_ [[buffer(4)]]) {
@@ -132,7 +132,7 @@ ${lines?'#undef LINES\n':''}vertex Out ${name}Vertex(uint id [[vertex_id]],uint 
 }
 fragment float4 ${name}Ink(Out in [[stage_in]],bool front [[front_facing]],${points?'float2 spot [[point_coord]],':''}${heads}${maps.map(([n,[t,i]])=>`,${t} ${n} [[texture(${i})]]`).join('')}) {
   Fragment m{light_,${ship?'kit_,':''}${maps.map(q=>q[0]).join(',')}};
-  ${varying.map(q=>`m.${q.name}=in.${q.name};`).join('')}m.gl_FrontFacing=front;${points?'m.gl_PointCoord=spot;':''}
+  ${varying.map(q=>`m.${q.name}=in.${q.name};`).join('')}m.gl_FrontFacing=front;m.gl_FragCoord=in.place;${points?'m.gl_PointCoord=spot;':''}
   m.paint();
   return m.gl_FragColor;
 }

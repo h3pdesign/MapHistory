@@ -18,7 +18,12 @@ No sound is a recording. The browser works all of them out from the data of the 
 - **Aircraft** add the beat of the propeller tips, and tanks the links of their tracks, softer on rubber.
 - **Steam.** Paddle wheels, engines with pistons, turbines, turbines with electric drive and a reactor differ in the beat of the pistons, the whine and the turns of the screws. Merchant ships and liners sound their horn as they start, lower for a longer ship.
 - **Sails and oars.** Water along the hull, wind in the rigging and creaking timber, by the length of the ship.
+- **Bows and crossbows** have the falling tone of the string and its slap, the air along the arrow, the strike far off, then the quiver, the nock on the string and the wood as it bends; the crossbow also clicks as the nut takes the string.
 - **Guns** sound by calibre, powder and speed of the shell. Fixed and flexible machine guns of aircraft and tanks fire at the rate of their own type.
+
+## iPhone on silent
+
+An iPhone on silent mutes sounds that a page makes itself. **Fire**, **Engine**, **Under way** and switching on the loudspeaker of a battle are heard all the same, because `ready(true)` in [gunSound.js](../src/gunSound.js) asks for the way of playing that videos have (`navigator.audioSession`). The sound that a battle brings along by itself keeps quiet on silent. WebKit has `audioSession` [from iOS 17 on](https://bugs.webkit.org/show_bug.cgi?id=237322); older ones follow the switch in every case. While such a sound plays, music from another app pauses.
 
 ## Adding a vehicle
 
@@ -31,6 +36,7 @@ A unit of a land battle that is no infantry, cavalry or artillery needs a line i
 ## Sources and limits
 
 - Looked up: [Maybach tank engines](https://www.panzerworld.com/german-armor-engines), [turns of U-boat screws](http://www.uboatarchive.net/KTB/KTBNotesPropulsion.htm), [Daimler-Benz boat and airship diesels](https://oldmachinepress.com/), [Junkers engines and the G 38](https://www.all-aero.com/), [Somua S 35](https://www.historyofwar.org/), [Char B1 bis and Japanese tanks](https://tanks-encyclopedia.com/), [pitch of ships' horns](https://www.law.cornell.edu/cfr/text/33/86.01).
+- The engines of the 33 tanks and armoured cars added on 27 December 2026 are named after [historyofwar.org](https://www.historyofwar.org/), except those of the T-54, T-62 and Ho-Ni I; their litres and turns are from general knowledge.
 - From general knowledge and not checked one by one: the other engines, sizes and gears of propellers, lengths of track links, speeds of shells, rates of fire, and turns at idle.
 - Where the engine of a boat is not certain, only its kind is named, such as "Diesel engine". The register calls S 2 to S 5 diesel boats; early German motor torpedo boats partly ran on petrol, and this is open.
 - A steamship's machinery follows from her type and year unless her page names it, so a single ship can differ. Where a page leaves it open, the line says that the engine is not known.

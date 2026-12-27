@@ -82,7 +82,7 @@
 @media(max-width:850px){
   .battleTop{gap:5px}
   #battleMode,#plateOnly{padding:0 7px;font-size:11px}
-  .reliefTools{left:6px;bottom:6px}
+  .reliefTools{left:6px;bottom:6px;flex-wrap:wrap;gap:0 10px;max-width:calc(100% - 84px)}
 }
 #battle .detailControls [aria-pressed=true]{background:var(--fill);color:white}
 .markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}
@@ -197,7 +197,7 @@
 .atSea .battleKey .hull{fill:#33505a}
 .atSea .battleKey .masts{fill:none;stroke:#fff;stroke-width:.7}
 .atSea .reliefField{background:#8ea7b3}
-.reliefTools #seaLook{width:auto;max-width:190px}
+.reliefTools :is(#seaLook,#battleLand){width:auto;max-width:190px}
 .reliefTools button{width:28px;height:28px;border-radius:6px}
 .reliefTools button svg{width:16px;height:16px}
 .reliefTools button[aria-pressed=true]{background:var(--fill);color:#fff}

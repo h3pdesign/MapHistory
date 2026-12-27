@@ -15,7 +15,7 @@ EmEnglishHarbour -61.763 17.007 English Harbour, Antigua
 EmMadras 80.287 13.0797 Madras · Fort St George~Madras · Fort St. George
 EmHalifax -63.573 44.646 Halifax
 EmLunenburg -64.31 44.377 Lunenburg
-EmCalcutta 88.338 22.557 Calcutta~Kalkutta
+EmCalcutta 88.347 22.567 Calcutta~Kalkutta
 EmQuebec -71.207 46.812 Quebec
 EmGibraltar -5.345 36.14 Gibraltar
 EmPenang 100.342 5.42 George Town, Penang

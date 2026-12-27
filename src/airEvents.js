@@ -9,6 +9,8 @@ export const airEvents={
   '1911 Curtiss seaplane':'Curtiss-Wasserflugzeug',
   '1913 Four-engined aircraft':'Viermotoriges Flugzeug',
   '1914 The first airline with aeroplanes':'Die erste Fluglinie mit Flugzeugen',
+  '1917 Gotha bombers hit Folkestone':'Gotha-Bomber treffen Folkestone',
+  '1918 The Red Baron is shot down':'Der Rote Baron wird abgeschossen',
   '1919 Junkers F 13 airliner':'Verkehrsflugzeug Junkers F 13',
   '1919 Mail from Toulouse to Casablanca':'Post von Toulouse nach Casablanca',
   '1919 Paris to London and Brussels by Goliath':'Mit der Goliath nach London und Brüssel',

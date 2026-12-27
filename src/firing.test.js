@@ -4,6 +4,8 @@ import {delayOf,runBack} from './firing.js'
 import {buildLand} from './land/build.js'
 import {landModels} from './land/register.js'
 import {unitForms} from './land/unitForms.js'
+import {archery,poseAt} from './land/archery.js'
+import {bowSounds} from './bowSound.js'
 import {steelGuns} from './steelShip.js'
 
 // The forms paint their cloth and camouflage on a canvas, which node does not have.
@@ -27,10 +29,28 @@ test('every tank and gun with a barrel can fire',()=>{
   assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),[])
   assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),[])
 })
-test('every unit has a form without a hole in its numbers',()=>{
+test('every unit has a form without a hole in its numbers, and a man who shoots or strikes',()=>{
   const before=globalThis.document
   globalThis.document={createElement:()=>paint}
-  for(const s of landModels.filter(s=>unitForms[s.id])){const {box}=buildLand(s.id);assert.ok([...box.min,...box.max].every(Number.isFinite),s.id)}
+  for(const s of landModels.filter(s=>unitForms[s.id])){
+    const {box,muzzles=[]}=buildLand(s.id);assert.ok([...box.min,...box.max].every(Number.isFinite),s.id)
+    assert.ok(muzzles.length&&muzzles.every(m=>[...m.at,...m.way].every(Number.isFinite)),s.id+' cannot attack')
+  }
+  globalThis.document=before
+})
+test('archers move without a jump from the shot back to where they stood',()=>{
+  const before=globalThis.document
+  globalThis.document={createElement:()=>paint}
+  for(const [kind,plan] of Object.entries(archery)){
+    let last=2
+    for(let s=plan.ring;s<=plan.long;s+=1/60){const at=poseAt(plan,s);assert.ok(at>=last-.12&&at-last<.4,`${kind} ${s}: ${last} ${at}`);last=at}
+    assert.equal(poseAt(plan,0),0);assert.ok(plan.sounds.every(([s,name])=>s<plan.every&&bowSounds.includes(name)),kind)
+    const man=buildLand(kind==='bow'?'longbowman':'crossbowman').parts.find(p=>p.kind==='act')
+    assert.equal(plan.run.at(-1)[3],man.poses-1);assert.ok(plan.long<=plan.every)
+    // Every pose has the same shapes as the first one, with as many corners.
+    const count=i=>[...man.redraw(i)].map(([key,g])=>{assert.ok(g.attributes.position.array.every(Number.isFinite));return key+g.attributes.position.count}).join()
+    const first=count(0);for(let i=1;i<man.poses-1;i++)assert.equal(count(i),first,`${kind} ${i}`)
+  }
   globalThis.document=before
 })
 test('warships of steel and U-boats with a deck gun know their guns',()=>{

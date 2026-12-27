@@ -3,7 +3,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Tools for the models of soldiers, tanks and cannons. x points forward, y up, z to the right hand, all in metres.
-const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94}}
+const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1}}
 const v=p=>p.isVector3?p.clone():new T.Vector3(...p)
 /** A seeded row of numbers, so that a model looks the same each time. */
 export const dice=seed=>{let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
@@ -42,6 +42,8 @@ const S=256,sheets={
   mail:[.15,2,c=>{c.fillStyle='#4b4b4b';c.fillRect(0,0,S,S);c.lineWidth=3.4;const n=16,d=S/n;for(let j=-1;j<=n*1.34;j++)for(let i=-1;i<=n;i++){const x=(i+(j%2?.5:0))*d+d/2,y=j*d*.75;c.strokeStyle='#8d8d8d';c.beginPath();c.arc(x,y,d*.52,0,7);c.stroke();c.strokeStyle='#ffffff';c.beginPath();c.arc(x,y,d*.52,3.6,5.8);c.stroke()}}],
   scale:[.16,2.2,c=>{const n=6,d=S/n,h=S/8;for(let j=8;j>=-1;j--)for(let i=-1;i<=n;i++){const x=(i+(j&1?.5:0))*d,y=S-(j+1)*h,g=c.createLinearGradient(0,y,0,y+h*1.5);g.addColorStop(0,'#777');g.addColorStop(.6,'#ddd');g.addColorStop(1,'#fff');c.fillStyle=g;c.strokeStyle='#3c3c3c';c.lineWidth=2.5;c.beginPath();c.moveTo(x+1,y);c.lineTo(x+1,y+h*.9);c.quadraticCurveTo(x+d/2,y+h*1.9,x+d-1,y+h*.9);c.lineTo(x+d-1,y);c.closePath();c.fill();c.stroke()}}],
   // The dark sett of the Highland regiments: blue, black and green
+  // Rosettes of a jaguar: broken dark rings round a brown middle, drawn over the edges so that the sheet repeats
+  jaguar:[.24,.5,c=>{c.fillStyle='#fff';c.fillRect(0,0,S,S);for(let i=0;i<25;i++){const x=(i%5+.5*(Math.floor(i/5)%2)+.35)*S/5,y=(Math.floor(i/5)+.5)*S/5,r=15+3*Math.sin(i*7.3);for(const dx of [0,-S])for(const dy of [0,-S]){c.fillStyle='#b98658';c.beginPath();c.arc(x+dx,y+dy,r*.8,0,7);c.fill();c.fillStyle='#1c130d';for(let j=0;j<5;j++){const a=j*1.257+i;c.beginPath();c.ellipse(x+dx+r*Math.cos(a),y+dy+r*Math.sin(a),7,4.5,a+1.57,0,7);c.fill()}}}}],
   tartan:[.15,.4,c=>{const lay=(at,w,colour,a)=>{c.globalAlpha=a;c.fillStyle=colour;c.fillRect(at,0,w,S);c.fillRect(0,at,S,w)};c.fillStyle='#2a4470';c.fillRect(0,0,S,S);lay(0,70,'#15181c',.55);lay(128,86,'#2f6d45',.62);for(const at of [80,96,112,122,216,232])lay(at,6,'#0e1013',.65);c.globalAlpha=.12;c.fillStyle='#000';for(let i=0;i<S;i+=3)c.fillRect(i,0,1,S)}]
 }
 function sheet(finish){
@@ -179,11 +181,25 @@ export function landKit(fine=1){
   const ring=(centre,r,thick,look,turn=[],n=32)=>at(centre,turn,()=>add(new T.TorusGeometry(r,thick,fine<1?4:8,sides(n)),look))
   // What src/firing.js needs. A part is a group of shapes with meshes of its own, so that it can move: kind slide runs back with
   // the barrel, stay does not roll with the gun, wheel turns, rocket flies off. A part in another part and models seen small have none.
-  function moving(kind,draw,more){
-    if(part!==null||fine<1)return draw()
+  function moving(kind,draw,more,inside=false){
+    if(part!==null&&!inside||fine<1)return draw()
+    const around=part
     part=parts.length;parts.push({kind,...more})
     draw()
-    part=null
+    part=around
+  }
+  /** Arms with bow or crossbow. draw(i) draws the same shapes in each pose of src/land/archery.js; all but the first are drawn when the man shoots for the first time. */
+  function acts(draw,kind,poses){
+    if(part!==null||fine<1)return draw(0)
+    const from=place,own=parts.length,turned=new T.Matrix3().setFromMatrix4(place)
+    moving('act',()=>{muzzle([0,0,0],0,'act');draw(0)},{act:kind,poses:poses.length,arrow:poses.map(p=>p.arrow&&[spot(p.arrow[0]),v(p.arrow[1]).applyMatrix3(turned).normalize().toArray()]),redraw(i){
+      const kept=[...bins],before=[place,part]
+      bins.clear();place=from;part=own;draw(i)
+      const shapes=new Map([...bins].map(([key,list])=>{const g=mergeGeometries(list);list.forEach(q=>q.dispose());return [key,g]}))
+      bins.clear();for(const [key,list] of kept)bins.set(key,list)
+      ;[place,part]=before
+      return shapes
+    }})
   }
   const spot=p=>v(p).applyMatrix4(place).toArray(),way=()=>new T.Vector3(1,0,0).transformDirection(place).toArray()
   /** The barrel and what recoils with it, run metres back along x. */
@@ -194,6 +210,11 @@ export function landKit(fine=1){
   const flies=draw=>moving('rocket',draw,{way:way()})
   /** The mouth of a barrel that points along x, with its calibre. kind: gun, burst for one that fires fast, mg or rocket. */
   function muzzle(p,cal,kind='gun'){muzzles.push({at:spot(p),way:way(),cal,kind,part})}
+  // Weapons that need no powder. An arm with its weapon swings around the shoulder by an angle (once: as in a throw), a spear is
+  // thrust forward along x, and what is shot or thrown flies off along x: an arrow, a stone, a spear or a bomb.
+  const swings=(shoulder,turn,once,draw)=>moving('swing',()=>{muzzle(shoulder,0,once?'cast':'swing');draw()},{at:spot(shoulder),axis:new T.Vector3(0,0,1).transformDirection(place).toArray(),turn})
+  const thrusts=(run,draw)=>moving('thrust',()=>{muzzle([0,0,0],0,'thrust');draw()},{way:way(),run})
+  const darts=(kind,draw,named=true)=>moving('dart',()=>{if(named)muzzle([0,0,0],0,kind);draw()},{way:way(),of:kind},true)
   function made(scale=1){
     const group=new T.Group(),surfaces={},materials={}
     for(const [key,list] of bins){
@@ -202,7 +223,7 @@ export function landKit(fine=1){
       const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
       const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
-      mesh.userData.part=of
+      mesh.userData.part=of;mesh.userData.key=key
       group.add(mesh);trash.push(geometry,material);if(camo&&map)trash.push(map)
     }
     for(const {map} of Object.values(surfaces))trash.push(map)
@@ -210,7 +231,7 @@ export function landKit(fine=1){
     const box=new T.Box3().setFromObject(group),foot=new T.Box3(),p=new T.Vector3(),low=box.min.y+(box.max.y-box.min.y)*.25
     // The base carries what stands on the ground. Lances and gun barrels reach beyond it.
     for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3)if(all[i+1]*scale<low)foot.expandByPoint(p.fromArray(all,i).multiplyScalar(scale))}
-    return {group,parts,muzzles,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
+    return {group,parts,muzzles,scale,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
-  return {at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,made}
+  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,swings,thrusts,darts,acts,made}
 }

@@ -19,11 +19,11 @@ const steps=[3.4,9,24,60,150]
 const ICE=40
 export const groups={
   arctic:[
-    ['Northwest Passage','Nordwestpassage',1576,1944,'frobisher hudson baffin parry ross-boothia franklin rae mcclure gjoa st-roch'],
-    ['Northeast Passage','Nordostpassage',1553,1925,'willoughby barentsz dezhnev vega jeannette toll vilkitsky maud'],
+    ['Northwest Passage','Nordwestpassage',1576,1944,'frobisher davis hudson baffin munk parry ross-boothia franklin rae mcclure mcclintock gjoa st-roch'],
+    ['Northeast Passage','Nordostpassage',1553,1925,'willoughby barentsz dezhnev bering-1728 chelyuskin vega jeannette toll vilkitsky maud'],
     ['Greenland and the Inuit','Grönland und die Inuit',980,1931,'viking-erik vinland qitdlarssuaq greenland peary-greenland rasmussen wegener'],
     ['Towards the North Pole','Zum Nordpol',1827,1969,'parry-pole payer nares greely nansen fram sverdrup cagni henson herbert'],
-    ['Aircraft and drifting ice','Luftfahrt und Eisdrift',1893,2020,'fram andree karluk n25 norge wilkins-arctic italia papanin nautilus mosaic']
+    ['Aircraft and drifting ice','Luftfahrt und Eisdrift',1893,2020,'fram andree karluk stefansson n25 norge wilkins-arctic italia papanin nautilus mosaic']
   ],
   antarctica:[
     ['Around the ice','Rund um das Eis',1772,1843,'resolution bellingshausen weddell biscoe durville wilkes ross-antarctic'],

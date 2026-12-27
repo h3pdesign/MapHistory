@@ -1,5 +1,4 @@
 import {landKit} from './kit.js'
-import {fineGun} from './fineGuns.js'
 
 // Steel guns from the end of the 19th century on, drawn from their measures in metres: cal is the calibre, barrel the whole tube, wheel the height of the wheels, high the place of the barrel above the ground.
 // axles is the distance of a pair of axles from the middle. back is the part of the barrel behind the trunnions, recoil where its cylinders lie, shield [width, height, lower edge, slope], trail its length, mount its kind, brake the kind of muzzle brake.
@@ -53,9 +52,8 @@ export const guns={
   'gb-light':{cal:.105,barrel:3.885,wheel:.9,high:1.05,back:.28,paint:['#5a6347'],tilt:.35,mount:'box',trail:3.1,recoil:'both',tyre:'rubber',track:1.45,brake:'double',disc:true},
   'us-m777':{cal:.155,barrel:6.1,wheel:1,high:1.05,back:.25,paint:['#7c7657'],tilt:.35,mount:'split',trail:3.2,recoil:'both',tyre:'rubber',track:2.2,brake:'double'}
 }
-/** The fine gun for the register comes from fineGuns.js; what follows here is the light one that stands on the battlefields. */
-export function buildGun(id,fine=1){
-  if(fine===1)return fineGun(id,guns[id])
+/** The light gun that stands on the battlefields. The fine one of the register comes from fineGuns.js, which the battles need not load. */
+export function buildGun(id,fine=.34){
   const g=guns[id],k=landKit(fine),{at,add,loft,box,bar,tube,ball,turned,ring,made}=k,P=[g.paint[0],'paint'],R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel
   const wheel=(x,z,r,tyre,s)=>at([x,r,z],[0,0,0],()=>{
     if(tyre==='wood'){

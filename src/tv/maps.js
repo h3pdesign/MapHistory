@@ -154,11 +154,11 @@ export function picture(next){
     return {credit:'',ready:true,canvas:canvas.canvas.id}
   }
   if(lat>50)view.islands=islands(view,draw)
-  if(history){view.city=ground.here(view);view.covers=ground.covers(view)}
+  if(history){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
   if(zoom>1.8){
     ctx.save()
     if(theme?.rivers)outside(theme.rivers,view)
-    if(view.city)outside(view.city.box,view)
+    if(view.plan?.detail===1)outside(view.plan.city.box,view)
     streams(view,zoom,river)
     ctx.restore()
   }

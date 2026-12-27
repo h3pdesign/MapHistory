@@ -1,0 +1,40 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync,statSync} from 'node:fs'
+import {castles3d} from './castles/index.js'
+import {raise} from './castles/view.js'
+import {sectionOf} from './links.js'
+
+const file=name=>new URL('../public/'+name,import.meta.url)
+const plans=new Set(JSON.parse(readFileSync(file('castles/map.json'),'utf8')).map(c=>c.at(-1)))
+const both=text=>Array.isArray(text)&&text.length===2&&text.every(s=>typeof s==='string'&&s)
+
+for(const entry of castles3d)test(`${entry.id}: texts, pictures and masonry of the castle in 3D`,async()=>{
+  assert.ok(plans.has(entry.plan),entry.plan+' is not in data/castles.txt')
+  assert.ok(sectionOf(entry.link)&&[entry.name,entry.place,entry.about].every(both))
+  for(const name of [entry.picture,`castles/${entry.id}.webp`])assert.ok(existsSync(file(name)),`${name}: run node scripts/castle-pictures.mjs ${entry.id}`)
+  assert.ok(statSync(file(entry.picture)).size<120e3)
+  const castle=await entry.load(),land=readFileSync(file(`castles/${entry.id}.dem`))
+  assert.equal(land.length,2*(97*97+65*65),`run python3 scripts/castle_land.py ${entry.id}`)
+  assert.equal(castle.id,entry.id)
+  assert.ok(castle.stages.some(s=>s[0]===castle.usual)&&castle.stages.every((s,i,a)=>(!i||s[0]>a[i-1][0])&&both(s[1])&&both(s[2])))
+  assert.ok(castle.sights.every(s=>both(s[0])&&(s[1]===null||s.slice(1,5).flat().every(Number.isFinite))&&(!s[5]||castle.stages.some(q=>q[0]===s[5]))))
+  assert.ok(castle.cuts.every(c=>both(c[0])&&c.slice(1).flat(3).every(Number.isFinite)))
+  assert.ok([...castle.story,castle.about,...castle.themes.map(t=>t[1])].every(both)&&castle.sources.every(s=>s[1].startsWith('https://')))
+  const {sheets,count}=raise(castle,land.buffer.slice(land.byteOffset,land.byteOffset+land.length))
+  assert.ok(count<420e3,`${count} triangles`)
+  for(const s of sheets){
+    let bad=0
+    for(let i=0;i<s.n*3;i++)bad+=!Number.isFinite(s.at[i])
+    assert.equal(bad,0)
+  }
+  // Every body is closed, so the areas of its faces cancel out. Otherwise a cut through the castle fills wrongly.
+  for(const s of sheets.filter(s=>!s.loose)){
+    const sum=[0,0,0],p=s.at
+    for(let t=0;t<s.n*3;t+=9){
+      const [a,b,c,d,e,f]=[p[t+3]-p[t],p[t+4]-p[t+1],p[t+5]-p[t+2],p[t+6]-p[t],p[t+7]-p[t+1],p[t+8]-p[t+2]]
+      sum[0]+=(b*f-c*e)/2;sum[1]+=(c*d-a*f)/2;sum[2]+=(a*e-b*d)/2
+    }
+    assert.ok(Math.hypot(...sum)<.05,`${s.part} ${s.span}: ${sum.map(v=>v.toFixed(2))}`)
+  }
+})

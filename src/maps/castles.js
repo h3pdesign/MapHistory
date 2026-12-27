@@ -7,6 +7,7 @@ export default {
   // The castles lie over the maps of their time and never replace them.
   span:[860,2026],box:[-10,31,45,64],over:true,aqueducts:false,
   related:['medieval','crusades','templars','gallia','hundred','renaissance','leonardo','louis','germany','prussia','habsburg','denmark','britain','roses','stuart','normandy','netherlands','switzerland','gothic','thirty','russia'],
+  overview:['#castles','Castles in 3D','Burgen in 3D'],
   // The plans need a closer zoom than towns do.
   closeUps:castleCloseUps,
   load:()=>import('../castlesMap.js').then(m=>draw=>m.castlesMap(draw))
