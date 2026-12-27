@@ -37,6 +37,9 @@ import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
 import {startFace,startLarge,startLineages} from './startLineages.js'
 import {startToday} from './startToday.js'
+import {fleetsPreview} from './fleetsPreview.js'
+import {seaWars} from './voyages.js'
+import './fleetsPreview.css'
 import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
 import './start.css'
@@ -267,6 +270,10 @@ export function createStart(go){
         <a class="all" href="${links.castles}">${t('Enter the museum','Das Museum betreten')}</a><nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${hall('parts')}">${t('Parts of a castle','Teile einer Burg')}</a><a href="${hall('rhine')}">${t('On the Rhine','Am Rhein')}</a><a href="${hall('loire')}">${t('Châteaux of France','Schlösser Frankreichs')}</a></nav></div>
       <a class="map" href="${castleMap}"><img src="./start/themes/castles.avif" alt="" loading="lazy"><span><strong>${t('The map of castles','Die Karte der Burgen')}</strong> ${t(`${counted.castles} castles and palaces from the Atlantic to the Holy Land, many as small models`,`${counted.castles} Burgen und Schlösser vom Atlantik bis ins Heilige Land, viele als kleine Modelle`)}</span></a>
       <ul aria-label="${t('Castles','Burgen')}">${row.map(c=>`<li><a href="${c.link}"><img src="${c.picture}" alt="" loading="lazy"><strong>${t(...c.name)}</strong><small>${spanText(c.years)}</small></a></li>`).join('')}</ul></section>`
+    const fleets=`<section class="feature fleets"><div class="sailing"></div>
+      <div class="about">${title({name:t('Fleets in motion','Flotten in Bewegung'),to:links.fleets})}
+        <p>${t('The great squadrons of the Seven Years’ War, at anchor or at sea, day by day, with the names and guns of their ships. Play the war, or choose another voyage.','Die großen Geschwader des Siebenjährigen Krieges, vor Anker oder auf See, Tag für Tag, mit Namen und Kanonen ihrer Schiffe. Spielen Sie den Krieg ab, oder wählen Sie eine andere Fahrt.')}</p></div>
+      <div class="about"><a class="all" href="${links.fleets}">${t('Open the map of ships','Karte der Schiffe öffnen')}</a><nav aria-label="${t('Wars and voyages','Kriege und Fahrten')}">${seaWars.slice(1).map(({id,name})=>`<a href="${links.fleets}?war=${id}">${t(...name)}</a>`).join('')}</nav></div></section>`
     const invention=event=>links.history+'?inventions='+encodeURIComponent(event)
     const engine=id=>links.history+'?specials='+id
     const engines=`<section class="wide cities3d row engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}
@@ -322,7 +329,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=houses+'<section class="studio"></section><section class="today"></section>'+first+castles+told
+    q('.sectionCards').innerHTML=houses+'<section class="studio"></section><section class="today"></section>'+first+castles+fleets+told
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
@@ -337,6 +344,7 @@ export function createStart(go){
     today.render()
     q('.studio').replaceWith(painters.el)
     painters.render()
+    q('.sailing').replaceWith(fleetsPreview(t,()=>language))
     runEngines(q('.engines'))
     signFlight()
     setStages()

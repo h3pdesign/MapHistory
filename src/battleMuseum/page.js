@@ -3,7 +3,7 @@ import {battles,battleOf,loadBattle,unarmed} from '../battles/index.js'
 import {openLink} from '../links.js'
 import {language,t as shared} from '../i18n.js'
 import {button,make,of,t} from '../biology/parts.js'
-import {hallOf,moments} from './halls.js'
+import {hallOf,moments,voyages} from './halls.js'
 import stills from './stills.json'
 
 export const still=({id},loading='lazy')=>Object.assign(new Image(...stills[id]),{src:`./battles/tables/${id}.webp`,alt:'',loading,decoding:'async'})
@@ -17,7 +17,7 @@ export function battlePage(id,{visit,home}){
   const link=(href,icon,...words)=>Object.assign(make('a','bfLink',createElement(icon),...words),{href})
   const told=make('div','bfTold',make('div','bfWays',button('bfHome',home,make('i','',String(room.number)),of(room.title)),make('span','spacer'),step(room.battles[at-1],ArrowLeft),step(room.battles[at+1],ArrowRight)),
     make('h2','',title),make('p','bfWhen',of(own.date),make('br'),of(own.place),make('br'),of(own.sides)),make('p','bfOutcome',of(own.outcome)),
-    make('div','bfLinks',link(`#${id}-3d`,Rotate3d,own.sea?t('The battle in 3D','Die Schlacht in 3D'):t('The battlefield in 3D','Das Schlachtfeld in 3D')),link('#'+id,MapIcon,t('Plan, phase by phase','Plan, Phase für Phase')),button('bfLink',onMap,createElement(Globe),t('On the world map','Auf der Weltkarte'))),
+    make('div','bfLinks',link(`#${id}-3d`,Rotate3d,own.sea?t('The battle in 3D','Die Schlacht in 3D'):t('The battlefield in 3D','Das Schlachtfeld in 3D')),link('#'+id,MapIcon,t('Plan, phase by phase','Plan, Phase für Phase')),button('bfLink',onMap,createElement(Globe),t('On the world map','Auf der Weltkarte')),voyages[id]?link(voyages[id],Ship,t('The fleets on the map, day by day','Die Flotten auf der Karte, Tag für Tag')):''),
     story)
   const el=make('article','bfBattle',make('div','bfShow',host,keys),told)
   el.style.setProperty('--wall',room.wall)

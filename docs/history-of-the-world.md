@@ -47,6 +47,7 @@ Addresses that were added for stories work everywhere:
 |---|---|
 | `#history?area=R&event=KEY&years=-57--47&zoom=2.4` | an event, with the years of the timeline and the zoom of the globe |
 | `#history?area=2&days=ww2:bismarck&moment=3` | ships by day and hour at one moment |
+| `#fleets?war=bismarck&moment=3` | the map of ships in motion, with a war or voyage of [voyages.js](../src/voyages.js). `#fleets` alone plays the Seven Years’ War |
 | `#rome-3d?year=-44&at=12.4738,41.8957` | a city in 3D in one year, looking at one place |
 | `#bismarck-3d?phase=8&play` | a battle from one phase on, playing |
 | `#napoleon?piece=march&step=8` | the march on Moscow at its eighth step |

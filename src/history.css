@@ -246,7 +246,9 @@
  #atlas .eraRow button{font-size:11px;padding:0 5px}
  #eraRails span{display:none}
  /* The play button gives up its word to make room. */
- #atlas #eraRails:not([hidden])~#eraPlay{font-size:0;gap:0;padding:0 9px}
+ #atlas :is(#eraRails:not([hidden])~#eraPlay,.dayPlayer [data-play]){font-size:0;gap:0;padding:0 9px}
+ #atlas .dayPlayer .eraRow select:not([hidden]){flex:1 1 0}
+ .dayPlayer .spacer{flex:none}
 }
 /* Full screen keeps the timeline below the map until it is put away. A city in 3D has a bar of its own there. */
 #atlas.immersive .historyDock{grid-column:1;grid-row:2;padding-bottom:calc(12px + env(safe-area-inset-bottom))}

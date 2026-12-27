@@ -404,7 +404,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   }
   const self={
     load,base,places,controls,settle,pick,voyage,
-    tick(minutes){clock=focus?minutes:null;draw()},
+    tick(minutes){self.clock(minutes);draw()},
+    // Sets the clock for a caller that draws by itself, see fleetsPreview.js.
+    clock(minutes){clock=focus?minutes:null},
     focused:campaign=>focus?.campaign===campaign,
     chosen:()=>focus?.campaign,
     follow:run=>{mark=run},
