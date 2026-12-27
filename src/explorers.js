@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {language} from './i18n.js'
 import {fetch} from './files.js'
 
@@ -12,6 +13,8 @@ export function explorers(){
     return response.json()
   }).catch(error=>{stored=null;throw error})
 }
+// Under the mouse and in the large view the picture comes from its larger file, where there is one.
+const enlarged=(picture,key,[,,,,,large])=>enlargeable(picture,large&&`./expeditions/large/${key}.avif`)
 export const summary=([,en,de])=>t(en,de)
 export function face(key){
   const small=image(key+'-s')
@@ -30,7 +33,7 @@ function credit([file,author,licence,en,de],licences){
 /** The picture of a journey with its credit, for the pages of other sections. */
 export function portrait(id){
   const picture=image(id),caption=make('figcaption')
-  explorers().then(({pictures,licences})=>{picture.alt=t(...pictures[id].slice(3));caption.append(credit(pictures[id],licences))}).catch(error=>console.error(error))
+  explorers().then(({pictures,licences})=>{picture.alt=t(...pictures[id].slice(3));enlarged(picture,id,pictures[id]);caption.append(credit(pictures[id],licences))}).catch(error=>console.error(error))
   return [picture,caption]
 }
 // A section that fills itself, or stays hidden for a journey without a text.
@@ -47,7 +50,7 @@ export function explorer(id){
       const [,,,en,de]=pictures[key],picture=image(key)
       picture.alt=t(en,de)
       picture.onload=()=>section.classList.toggle('broad',picture.naturalWidth>picture.naturalHeight*1.1)
-      section.prepend(picture)
+      section.prepend(enlarged(picture,key,pictures[key]))
       section.append(credit(pictures[key],licences))
     }
     section.hidden=false

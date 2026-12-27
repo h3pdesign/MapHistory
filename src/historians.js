@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Play,X} from 'lucide'
 import {language} from './i18n.js'
 import {read} from './vectorMap.js'
@@ -163,10 +164,14 @@ export async function openHistorians(root,actions,start='cards'){
   function stage(i){
     const [key]=people[i],[kind,width,height]=shapes[key]||[],{native}=people[i][11]
     if(!pictures[key])return make('div','rulerStage papyrusName',make('span','',native))
-    if(kind!=='bust')return make('div','historianLarge',picture(i,true))
+    if(kind!=='bust'){
+      const whole=picture(i,true)
+      enlargeable(whole.querySelector('img'))
+      return make('div','historianLarge',whole)
+    }
     const image=Object.assign(new Image(width,height),{alt:name(i),src:`./lineages/cut/historians/${key}.webp`})
     image.style.setProperty('--tall',Math.round(height*1.15)+'px')
-    return make('div','rulerStage',image)
+    return make('div','rulerStage',enlargeable(image,'./art/people/'+key+'.webp'))
   }
   const visitPage=i=>{leaving();page(i)}
   function page(i){

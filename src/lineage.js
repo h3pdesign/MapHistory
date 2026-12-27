@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,X} from 'lucide'
 import {language} from './i18n.js'
 import {fetch} from './files.js'
@@ -178,6 +179,8 @@ export async function openLineage(root,area,start='cards'){
       ...(p.list?extra.facts(p,context):[])
     ].filter(fact=>fact&&fact[1])
     const cut=p.picture&&profiles?.has(p)&&profiles.cut(p),shown=p.picture&&Object.assign(picture(p),{alt:words(p.picture.caption)||name(p),loading:'eager'})
+    // Of a picture that was cut out, the whole one is shown.
+    if(shown)enlargeable(shown,cut&&shown.src)
     if(cut)shown.src=cut
     const portrait=p.picture?[cut?make('div','rulerStage'+(/Coin/.test(p.picture.caption[0])?' coin':''),shown):shown,make('figcaption','',words(p.picture.caption)&&make('span','',words(p.picture.caption).replace(/\.$/,'')+'. '),make('small','',
       ...[p.picture.author&&p.picture.author+' · ',(p.picture.licence==='Public domain'?t('Public domain','Gemeinfrei'):p.picture.licence)+' · ',cut&&t('cut out','freigestellt')+' · ',link('Wikimedia Commons',p.picture.url)].filter(Boolean)))]

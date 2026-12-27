@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ArrowLeft,ArrowRight,Globe} from 'lucide'
 import {language} from './i18n.js'
 import {links} from './links.js'
@@ -47,10 +48,11 @@ const load=async name=>{
 }
 
 /** The portrait of a person in a frame, or a star where there is no free picture. */
-function framed(person){
+function framed(person,large){
   const box=make('span','starFrame'+(person[16]?'':' blank'))
   if(person[16])box.append(Object.assign(make('img'),{src:`./science/people/${person[0]}.webp`,alt:'',loading:'lazy',decoding:'async',width:384,height:480}))
-  else box.append(svg('svg',{viewBox:'0 0 80 100','aria-hidden':'true'},svg('path',{d:'M40 22C42 44 46 48 66 50C46 52 42 56 40 78C38 56 34 52 14 50C34 48 38 44 40 22Z'})),make('i','',nameOf(person)))
+  if(person[16]&&large)enlargeable(Object.assign(box.firstChild,{alt:nameOf(person)}))
+  else if(!person[16])box.append(svg('svg',{viewBox:'0 0 80 100','aria-hidden':'true'},svg('path',{d:'M40 22C42 44 46 48 66 50C46 52 42 56 40 78C38 56 34 52 14 50C34 48 38 44 40 22Z'})),make('i','',nameOf(person)))
   return box
 }
 /** Who learned from whom, as a chart of stars from left to right in time. */
@@ -113,7 +115,7 @@ function page(host,{people,licences},maps,person,{show,all,openLab,openEntry}){
   const door=(other,before)=>other&&button(before?'before':'after',()=>show(other[0]),before&&createElement(ArrowLeft),make('span','',make('small','',before?t('Before','Davor'):t('Next','Weiter')),nameOf(other)),!before&&createElement(ArrowRight))
   const room=rooms[person[5]-1]
   const own=make('div','personPage starPerson',...personPage({
-    portrait:[framed(person),credit],dates:lived(person),name:nameOf(person),text:[t(person[7],person[8]),t(person[9],person[10])],
+    portrait:[framed(person,true),credit],dates:lived(person),name:nameOf(person),text:[t(person[7],person[8]),t(person[9],person[10])],
     heading:t('In the history of the world','In der Geschichte der Welt'),works,
     extra:[maps?.[person[0]]&&lifeMap(person[11],maps[person[0]]),
       tools.length&&make('section','starTools',make('h3','',t('Try it yourself','Selbst ausprobieren')),make('div','',tools.map(lab=>labCard(lab,openLab)))),

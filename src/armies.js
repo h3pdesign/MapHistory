@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ArrowLeft,ArrowRight} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
@@ -117,7 +118,7 @@ export function createArmies(leave){
   function people(){
     const w=wars[war],all=generals[w.id]
     const box=section('armyGenerals',t('The generals','Die Generale'),t('A choice of the best known commanders. Tap a battle to see it above.','Eine Auswahl der bekanntesten Befehlshaber. Ein Tipp auf eine Schlacht zeigt sie weiter oben.'))
-    for(const id of w.armies)box.append(paint(make('div','armyPeople',make('h3','',flag(id),of(names[id])),make('div','',all[id].map(g=>make('article','',Object.assign(make('img'),{src:`army/generals/${g.id}.webp`,alt:'',loading:'lazy',width:200,height:240}),
+    for(const id of w.armies)box.append(paint(make('div','armyPeople',make('h3','',flag(id),of(names[id])),make('div','',all[id].map(g=>make('article','',enlargeable(Object.assign(make('img'),{src:`army/generals/${g.id}.webp`,alt:of(g.n),loading:'lazy',width:200,height:240})),
       make('div','',make('strong','',of(g.name)),make('small','',`${g.born}–${g.died}`),make('p','',of(g.text)),g.battles.length?make('p','armyChips',g.battles.map(b=>button('',()=>{leaving();jump('battle-'+b)},of(w.battles.find(x=>x.id===b).name).split(',')[0]))):null))))),id))
     const credits=w.armies.flatMap(id=>all[id]).map(g=>{const [file,author,licence,address]=portraits[g.id];return make('li','',of(g.name)+': ',outward(file.replace(/\.\w+$/,''),'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_'))),author&&', '+author,', ',address?outward(licence,address):licence)})
     box.append(make('details','',make('summary','',t('Sources of the portraits','Quellen der Bildnisse')),make('p','navyNote',t('All from Wikimedia Commons, cut to the head.','Alle von Wikimedia Commons, auf den Kopf zugeschnitten.')),make('ul','armyCredits',credits)))

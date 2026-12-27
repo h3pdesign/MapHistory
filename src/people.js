@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {language} from './i18n.js'
 
 // The people of a theme beside its map: portrait, life, homes, meetings, and the others they met. A script such as
@@ -26,6 +27,7 @@ function face(data,i,{act,large=false}={}){
   if(data.pictures[key]){
     const image=Object.assign(new Image(),{alt:'',decoding:'async',loading:'lazy',draggable:false,src:'./art/people/'+key+'.webp'})
     image.onerror=()=>{image.remove();letters()}
+    if(large){image.alt=t(data.people[i][4],data.people[i][5]);enlargeable(image)}
     host.append(image)
   }else letters()
   if(!large){
