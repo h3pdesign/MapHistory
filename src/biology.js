@@ -26,10 +26,10 @@ export function createBiology(leave){
   document.body.append(el)
   musicButton(header);languageButton(header)
 
-  // state: wing, animal (its page is open), chosen and shown (the part and the layers of the body), words (of the search)
+  // state: wing, animal (its page is open), chosen, shown and form (the part, the layers and the shape of the body), words (of the search)
   let state={wing:'animals',words:''},live,rooms=[],door
   const rests=()=>!el.open||document.hidden
-  const tell=()=>el.dispatchEvent(new CustomEvent('biologychange',{detail:state.animal?'animal='+state.animal:state.wing==='body'?'part=body'+(state.chosen?'&organ='+state.chosen:''):state.wing==='life'?'part=life':''}))
+  const tell=()=>el.dispatchEvent(new CustomEvent('biologychange',{detail:state.animal?'animal='+state.animal:state.wing==='body'?'part=body'+(state.form==='woman'?'&body=woman':'')+(state.chosen?'&organ='+state.chosen:''):state.wing==='life'?'part=life':''}))
   function visit(id){leaving();enter({wing:'animals',animal:id})}
   function home(){
     const {animal}=state,room=animals.find(a=>a.id===animal)?.hall
@@ -54,7 +54,7 @@ export function createBiology(leave){
     wall.dataset.wing=state.wing
     plan.el.hidden=state.wing!=='animals'||!!state.animal
     if(state.wing==='body'){
-      live=bodyWing({chosen:state.chosen,shown:state.shown,rests,choose(chosen,shown){Object.assign(state,{chosen,shown});tell()}})
+      live=bodyWing({chosen:state.chosen,shown:state.shown,form:state.form,rests,choose(chosen,shown,form){Object.assign(state,{chosen,shown,form});tell()}})
       wall.replaceChildren(...live.els)
     }else if(state.wing==='life'){
       live=lifeWing({rests,body(organ){leaving();enter({wing:'body',chosen:organ})}})
@@ -102,12 +102,12 @@ export function createBiology(leave){
   // A closed museum draws nothing and holds no model.
   el.addEventListener('close',()=>{live?.dispose();live=null;wall.replaceChildren()})
   el.place=()=>{const was={...state};return ()=>enter(was)}
-  /** Opens #biology, with ?animal=ID, ?hall=ID or ?part=body, there with &organ=ID and &layers=bones,blood, or ?part=life. */
+  /** Opens #biology, with ?animal=ID, ?hall=ID or ?part=body, there with &body=woman, &organ=ID and &layers=bones,blood, or ?part=life. */
   el.start=async link=>{
     const query=new URLSearchParams(link.split('?')[1]),animal=query.get('animal'),organ=query.get('organ')
     if(!el.open)el.showModal()
     if(animals.some(a=>a.id===animal))enter({wing:'animals',animal})
-    else if(query.get('part')==='body'||parts.some(p=>p.id===organ))enter({wing:'body',chosen:organ||'',shown:query.get('layers')?.split(',').filter(id=>['skin','muscles','bones','organs','blood','brain'].includes(id))||undefined})
+    else if(query.get('part')==='body'||parts.some(p=>p.id===organ))enter({wing:'body',chosen:organ||'',form:query.get('body')==='woman'?'woman':'man',shown:query.get('layers')?.split(',').filter(id=>['skin','muscles','bones','organs','blood','brain'].includes(id))||undefined})
     else if(query.get('part')==='life')enter({wing:'life'})
     else{
       enter({wing:'animals'})
