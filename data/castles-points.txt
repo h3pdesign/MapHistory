@@ -24,3 +24,4 @@ caputh 13.00020 52.34900
 glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
 lyngvig 8.10364 56.04972
+voelkerschlachtdenkmal 12.41325 51.31236
