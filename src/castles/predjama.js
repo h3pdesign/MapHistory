@@ -1,17 +1,41 @@
 import {caps} from './caps.js'
 import {face,facesOf,mason} from './facade.js'
 import {fronts} from './fronts.js'
-import {ASHLAR,BRICK,CLOTH,GLASS,LEAVES,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,WOOD} from './kit.js'
+import {ASHLAR,BRICK,CLOTH,GLASS,LEAVES,PAVING,PLAIN,PLASTER,ROCK,RUBBLE,SLATE,WOOD} from './kit.js'
 import {props} from './props.js'
 import {chance,nearest} from './ruin.js'
-import {COLS,FROM,LETTERS,ROWS,UNIT,ZERO} from './rocks/predjama.js'
+import * as cliff from './rocks/predjama.js'
 
 // Places are [x, y] in metres to the east and to the north of 45.8158 N, 14.12673 E. Level 0 is the threshold of the gate.
 // Walls, windows, roofs, cave and cliff were measured in 45 photographs that were solved together, to about 10 cm on the walls.
 const R=([x,y])=>[x,-y],WHITE='#ebe6da',LIME='#ddd8cb',OLD='#d2cab7',STONE='#b3aea2',SHINGLE='#77736c',DARKWOOD='#4a3b30'
 const soft=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
-/** Depths of the cliff: u runs to the right as seen from the village, w into the rock. */
-const rock=(()=>{const g=[];let first=0;for(const row of ROWS){let p=first;const r=[];for(const c of row){p+=LETTERS.indexOf(c)-ZERO;r.push(p*UNIT)}first=Math.round(r[0]/UNIT);g.push(r)}return g})(),N=rock.length
+// Smooth noise from -1 to 1.
+const grain=(a,b,s)=>{const i=Math.floor(a),j=Math.floor(b),t=soft(0,1,a-i),v=soft(0,1,b-j);return (chance(i,j,s)*(1-t)+chance(i+1,j,s)*t)*(1-v)+(chance(i,j+1,s)*(1-t)+chance(i+1,j+1,s)*t)*v}
+const along=(list,u)=>{let i=0;while(i<list.length-2&&list[i+1][0]<u)i++;const [a,b]=list[i],[c,d]=list[i+1];return b+(d-b)*Math.max(0,Math.min(1,(u-a)/(c-a)))}
+/** The rim of the great cave [u, height], read in a photograph, and the depth of the wall around it. */
+const RIM=[[-25,8],[-25.2,19.2],[-25.8,24.1],[-24.9,27.1],[-22.5,28.6],[-20.3,29.1],[-18.1,28.3],[-15.9,26.9],[-14,24.8],[-11.8,23.4],[-9.1,22.6],[-5.9,21.8],[-3.5,19.8],[-1.3,17.6],[.4,15.7],[2.2,14],[3.9,13],[4,8]],BROW=[[-36,2],[-30,2],[-24,0],[-18,-2],[-12,-2.8],[-6,-2.5],[0,-2],[6,-1.5],[12,-2.5],[20,-1]]
+const ROOFS=[[-9,11.8],[.6,7],[2.2,3.5],[7.4,-5]],EAVES=[[-9,19],[.6,17.8],[2.2,14.6],[7.4,14.6]]
+/** Metres inside the rim, negative outside. */
+const inside=(u,y)=>{let d=99,odd=false;for(let i=0;i<RIM.length;i++){const [a,b]=RIM[i],[c,e]=RIM[(i+1)%RIM.length],t=Math.max(0,Math.min(1,((u-a)*(c-a)+(y-b)*(e-b))/((c-a)**2+(e-b)**2)));d=Math.min(d,Math.hypot(u-a-(c-a)*t,y-b-(e-b)*t));if(b>y!==e>y&&u<(c-a)*(y-b)/(e-b)+a)odd=!odd}return odd?d:-d}
+/** Depths of the cliff: u runs to the right as seen from the village, w into the rock. Beside the measured part the wall leans back into the hill. */
+const FROM=[-96,-36],COLS=161,wall=(()=>{
+  const g=[],{LETTERS,ZERO,UNIT}=cliff;let first=0;for(const row of cliff.ROWS){let p=first;const r=[];for(const c of row){p+=LETTERS.indexOf(c)-ZERO;r.push(p*UNIT)}first=Math.round(r[0]/UNIT);g.push(r)}
+  const pick=(l,i)=>l[Math.max(0,Math.min(l.length-1,i))],curve=(a,b,c,d,t)=>b+.5*t*(c-a+t*(2*a-5*b+4*c-d+t*(3*(b-c)+d-a)))
+  return (u,y)=>{
+    const a=Math.max(0,Math.min(cliff.COLS-1,u-cliff.FROM[0])),b=Math.max(0,Math.min(g.length-1,y-FROM[1])),i=Math.floor(a),j=Math.floor(b),row=j=>{const r=pick(g,j);return curve(pick(r,i-1),pick(r,i),pick(r,i+1),pick(r,i+2),a-i)}
+    let w=curve(row(j-1),row(j),row(j+1),row(j+2),b-j)
+    if(u>-34&&u<14&&y>11&&y<40){
+      const brow=along(BROW,u),d=inside(u,y),hole=(a,b,p,q,deep)=>deep*(1-soft(.55,1,Math.hypot((u-a)/p,(y-b)/q)))
+      if(d>0)w=brow+Math.min(2.6*d**.9,Math.max(8.5,w-brow))+hole(-15.9,20,2.6,8,9)+hole(-4.8,15,4.4,4.4,7)+hole(-23.6,18,1.2,3,3);else w+=(Math.min(w,brow+.3)-w)*(1-soft(6,11,-d))*soft(12.5,16,y)
+      // Room for the backs of the roofs.
+      if(u>-9.5&&u<7.6)w+=Math.max(0,along(ROOFS,u)-w)*(1-soft(0,1.4,y-along(EAVES,u)))
+      w+=hole(-31.8,36.8,1.7,1.9,5)
+    }
+    const right=soft(27,60,u),left=soft(-62,-92,u);if(right)w+=(Math.max(w,-8+Math.max(0,y-4)*.9)-w)*right;else if(left)w+=(Math.max(w,10+Math.max(0,y+26)*.8)-w)*left
+    return w
+  }
+})(),N=cliff.ROWS.length,rock=Array.from({length:N},(_,j)=>Array.from({length:COLS},(_,i)=>wall(FROM[0]+i,FROM[1]+j)))
 const [CU,SU]=[Math.cos(58/57.29578),Math.sin(58/57.29578)],turned=(x,y)=>[x*CU+y*SU,-x*SU+y*CU],back=(u,w)=>[u*CU-w*SU,u*SU+w*CU]
 const depth=(u,j)=>{const a=Math.max(0,Math.min(COLS-1.001,u-FROM[0])),i=Math.floor(a),t=a-i;return rock[j][i]*(1-t)+rock[j][i+1]*t}
 /** The first height from y upwards at which there is air at a place, or nothing. */
@@ -27,10 +51,10 @@ function land(x,z,natural){
   let h=lay(x,y)
   // The wooded slope above the road, the road itself, the meadow below it.
   if(left&&x>15)h=way+Math.max(0,off-2.4)*(1.15-.5*soft(40,90,x));else if(off<14)h=h+(way-h)*(at<4?0:1-soft(2.4,5,off))
-  if(off<2.2)h=way
+  if(off<2.2)h=way-(left?0:3*soft(.8,1.9,off)*soft(20,30,x)*(1-soft(56,64,x)))
   if(u>FROM[0]&&u<FROM[0]+COLS-1){
     const e=Math.min(1,(u-FROM[0])/14,(FROM[0]+COLS-1-u)/14)
-    if(depth(u,Math.max(0,Math.min(N-1,Math.round(h-FROM[1]))))<w){const s=[[0,0],[2.5,0],[-2.5,0],[0,-3.5],[0,2.5],[2,-3],[-2,-3]].map(([a,b])=>air(u+a,w+b,h)).filter(v=>v!==undefined);h=s.length?Math.max(h-6,Math.min(...s)-2.2):natural;if(e<1&&w>14)h=natural*(1-e)+h*e}
+    if(depth(u,Math.max(0,Math.min(N-1,Math.round(h-FROM[1]))))<w){const side=Math.max(soft(36,56,u),soft(-70,-88,u)),s=[[0,0],[2.5,0],[-2.5,0],[0,-3.5],[0,2.5],[2,-3],[-2,-3]].map(([a,b])=>air(u+a,w+b,h)).filter(v=>v!==undefined);h=s.length?Math.max(h-6,Math.min(...s)-2.2+2.9*side):natural;if(e<1&&w>14)h=natural*(1-e)+h*e}
   }else if(w>8)h=natural*soft(8,40,w)+h*(1-soft(8,40,w))
   // The ditch below the drawbridge, the gate and the place in front of it stay free.
   if(x>7&&x<20&&y>-1&&y<7)h=Math.min(h,-1.6);else if(x>=20&&x<36&&y<5.5-(x-20)*.45)h=Math.min(h,.05)
@@ -142,17 +166,34 @@ function build(k,ground){
   })
 
   /* ---- The cliff ---- */
-  const top=N-1,row=j=>rock[Math.max(0,Math.min(top,j))],cell=(i,j)=>row(j)[Math.max(0,Math.min(COLS-1,i))],jag=(i,j)=>cell(i,j)+.13*chance(i+7,j*3+1),at=(i,j)=>{const [x,y]=back(FROM[0]+i,jag(i,j));return [x,FROM[1]+j,-y]}
-  const steep=(i,j)=>{const dx=(cell(i+2,j)-cell(i-2,j))/4,dy=(cell(i,j+2)-cell(i,j-2))/4;return dy/Math.hypot(1,dx,dy)},normal=(i,j)=>{const dx=(jag(i+1,j)-jag(i-1,j))/2,dy=(jag(i,j+1)-jag(i,j-1))/2,l=Math.hypot(1,dx,dy);return [(CU*dx+SU)/l,dy/l,-(SU*dx-CU)/l]}
-  // Smooth noise along the wall: narrow stripes from above to below, wide patches, and grain.
-  const grain=(a,b,s)=>{const i=Math.floor(a),j=Math.floor(b),t=soft(0,1,a-i),v=soft(0,1,b-j);return (chance(i,j,s)*(1-t)+chance(i+1,j,s)*t)*(1-v)+(chance(i,j+1,s)*(1-t)+chance(i+1,j+1,s)*t)*v},hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),pale=hex('#b4b3ad'),grey=hex('#7f8388'),dark=hex('#54585d'),ochre=hex('#ad9a78'),moss=hex('#76875a'),gloom=hex('#33312f')
-  const inks2=rock.map((r,j)=>r.map((v,i)=>{
-    const u=FROM[0]+i,y=FROM[1]+j,s=grain(u*.8+.6*Math.sin(y*.13),y*.05,1)*.7+grain(u*.13,y*.1,2)*.4+.12*chance(i,j),lean=steep(i,j)
-    let c=s>0?mix(grey,pale,Math.min(1,s*2.4)):mix(grey,dark,Math.min(1,-s*2.6));c=mix(c,ochre,(1-soft(-2,12,y))*(1-soft(-14,-6,u))*soft(-.15,.4,grain(u*.4,y*.05,5))*.75)
-    c=mix(c,gloom,soft(5,24,v-Math.min(cell(i,j+6),cell(i,j+14),cell(i,j+22)))*(1-soft(.35,.7,lean)));c=mix(c,moss,soft(y>30?.16:.45,y>30?.5:.75,lean+(y>30?.3:.14)*grain(u*.35,y*.3,7))*(y>13&&y<31&&u>-26&&u<4?0:.85));return '#'+c.map(n=>Math.round(n).toString(16).padStart(2,'0')).join('')}))
-  k.using({...story(['The cliff','Die Felswand'],['The limestone wall is about 120 metres high. Rain has drawn grey, white and ochre stripes on it.','Die Kalkwand ist etwa 120 Meter hoch. Der Regen hat graue, weiße und ockerfarbene Streifen darauf gezogen.']),kind:PLASTER,loose:true},()=>{
-    const c=(i,j)=>[at(i,j),[i,j,inks2[j][i]],normal(i,j)],one=(...q)=>k.tri(...q.map(v=>v[0]),q.map(v=>v[1]),q.map(v=>v[2]))
-    for(let j=0;j<top;j++)for(let i=0;i<COLS-1;i++){const [p0,p1,p2,p3]=[c(i,j),c(i+1,j),c(i+1,j+1),c(i,j+1)];if((i+j)%2){one(p0,p1,p2);one(p0,p2,p3)}else{one(p0,p1,p3);one(p1,p2,p3)}}
+  // Between the measured metres the rock is broken by hand: blocks along beds that fall to the right, clefts between them, small stones.
+  const top=N-1,cell=(i,j)=>rock[Math.max(0,Math.min(top,j))][Math.max(0,Math.min(COLS-1,i))],at=(i,j)=>{const [x,y]=back(FROM[0]+i,cell(i,j));return [x,FROM[1]+j,-y]}
+  const steep=(i,j)=>{const dx=(cell(i+2,j)-cell(i-2,j))/4,dy=(cell(i,j+2)-cell(i,j-2))/4;return dy/Math.hypot(1,dx,dy)}
+  /** The block around a place: [its own number, how near its edge, how its face slants there]. */
+  const block_=(a,b,s)=>{const i=Math.floor(a),j=Math.floor(b);let d=9,e=9,n=0,m=0;for(let p=i-1;p<=i+1;p++)for(let q=j-1;q<=j+1;q++){const x=a-p-.5-.45*chance(p,q,s),y=b-q-.5-.45*chance(p,q,s+1),l=Math.hypot(x,y);if(l<d){e=d;d=l;n=chance(p,q,s+2);m=x*chance(p,q,s+3)+y*(chance(p,q,s+4)-.35)}else if(l<e)e=l}return [n,1-soft(0,.14,e-d),m]}
+  const smooth=(u,y)=>soft(-62,-54,u)*(1-soft(-20,-14,u))*(1-soft(-5,2,y)),near=(u,y)=>soft(-34,-30,u)*(1-soft(14,19,u))*soft(-9,-5,y)*(1-soft(13,20,y))
+  const relief=(u,y)=>{
+    const a=u*.9+y*.42+grain(u*.2,y*.2,11)*1.5,b=y*.9-u*.42+grain(u*.17,y*.23,12)*1.6,[n,e,t]=block_(a/7,b/4,20),[m,f,g]=block_(a/2.6,b/1.7,30),rough=soft(-.35,.75,grain(u*.07,y*.07,13)*.6+.55*soft(-24,-38,u)+.45*soft(34,50,y)+.4*soft(24,40,u)),still=1-.78*smooth(u,y)
+    return {rough,cleft:Math.max(e*.8,f*rough),block:n,m,w:((n*.35+t*(.55+1.1*rough)+e*.3+.4*grain(u*.12,y*.16,14))*still+(m*.36+g*1.1+f*.25)*(.15+rough)*still+.12*grain(u*1.4,y*1.4,15)*(.3+rough))*(1-Math.max(.7*near(u,y),u>-34&&u<14&&y>11&&y<40?.85*(1-soft(1,4,Math.abs(inside(u,y)))):0))+.1}
+  }
+  const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),pale=hex('#b9bab6'),grey=hex('#858e99'),dark=hex('#58606b'),ochre=hex('#a98f62'),moss=hex('#5d6a3e'),gloom=hex('#24262a')
+  const S=.6,across=Math.floor((COLS-1)/S),up=Math.floor(top/S),place=(i,j)=>[FROM[0]+(i+.3*chance(i,j,41))*S,FROM[1]+(j+.3*chance(i,j,42))*S],spots=Array.from({length:up+1},(_,j)=>Array.from({length:across+1},(_,i)=>{const [u,y]=place(i,j),o=relief(u,y),w=wall(u,y)+o.w,[a,b]=back(u,w);return {...o,u,y,w,p:[a,y,-b]}}))
+  for(let j=0;j<=up;j++)for(let i=0;i<=across;i++){
+    const o=spots[j][i],{u,y}=o,q=(a,b)=>spots[Math.max(0,Math.min(up,j+b))][Math.max(0,Math.min(across,i+a))].w,dx=(q(1,0)-q(-1,0))/2/S,dy=(q(0,1)-q(0,-1))/2/S,l=Math.hypot(1,dx,dy),lean=dy/l;o.n=[(CU*dx+SU)/l,dy/l,-(SU*dx-CU)/l]
+    const tone=o.rough*.62+.35*grain(u*.31,y*.27,2)+.3*o.m*o.rough+.12*o.block-.2;let c=tone>0?mix(grey,pale,Math.min(1,tone)):mix(grey,dark,Math.min(1,-tone*1.5))
+    // Water has drawn stripes on the smooth wall below the castle, and a few on the brow of the cave.
+    const wet=smooth(u,y),run=grain(u*1.1+.5*Math.sin(y*.2),y*.06,1),under=(1-soft(-4,5,y))*soft(-46,-24,u)*(1-soft(4,14,u));if(wet)c=mix(c,run>0?pale:dark,wet*Math.min(1,Math.abs(run)*1.3));c=mix(c,ochre,under*soft(-.15,.55,grain(u*.35,y*.16,5))*.8)
+    c=mix(c,dark,o.cleft*.55);const d=u>-34&&u<14&&y>11&&y<40?o.w-along(BROW,u)-1:0;if(d>1)c=mix(c,gloom,soft(5,19,d)*.93);if(u<-38&&u>-52&&y<-22)c=mix(c,gloom,soft(12,16,o.w))
+    c=mix(c,moss,soft(.42,.72,lean+.34*grain(u*.75,y*.75,7)+.22*grain(u*.13,y*.13,8)+(y>44?.04:-.22))*(d>1?0:.9)*(1-near(u,y)));o.ink='#'+c.map(n=>Math.round(n).toString(16).padStart(2,'0')).join('')
+  }
+  k.using({...story(['The cliff','Die Felswand'],['The limestone wall is about 120 metres high. Rain has drawn grey, white and ochre stripes on it.','Die Kalkwand ist etwa 120 Meter hoch. Der Regen hat graue, weiße und ockerfarbene Streifen darauf gezogen.']),kind:ROCK,loose:true},()=>{
+    const one=(...q)=>{
+      // A part of the normal of the face itself keeps the edges of the blocks sharp.
+      const [a,b,c]=q.map(o=>o.p),s=b.map((v,i)=>v-a[i]),t=c.map((v,i)=>v-a[i]),n=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]],l=Math.hypot(...n)||1
+      k.tri(a,b,c,q.map(o=>[o.u,o.y,o.ink]),q.map(o=>{const m=o.n.map((v,i)=>v+n[i]/l*.4),e=Math.hypot(...m)||1;return m.map(v=>v/e)}))
+    }
+    const low=spots.map(r=>r.map(({p})=>ground(p[0],p[2])>p[1]+1.5))
+    for(let j=0;j<up;j++)for(let i=0;i<across;i++){if(low[j][i]&&low[j][i+1]&&low[j+1][i]&&low[j+1][i+1])continue;const [a,b,c,d]=[spots[j][i],spots[j][i+1],spots[j+1][i+1],spots[j+1][i]];if(Math.abs(a.w-c.w)<Math.abs(b.w-d.w)){one(a,b,c);one(a,c,d)}else{one(a,b,d);one(b,c,d)}}
   })
 
   /* ---- Bridge, road and valley ---- */
@@ -161,7 +202,7 @@ function build(k,ground){
     for(const y of [1.65,4.65]){const [x,z]=R([18.9,y]);k.using({ink:'#8b8982',kind:ASHLAR},()=>{k.solid(ccw([[x-.36,z-.36],[x+.36,z-.36],[x+.36,z+.36],[x-.36,z+.36]]),-1,1.05);k.cone(x,z,.42,.05,1.05,3,4)})}
     const wall=(pts,h,low,t=.5)=>{for(let i=1;i<pts.length;i++){const f=F(pts[i-1],pts[i]);k.using({ink:'#a29d90',kind:RUBBLE,loose:true},()=>{const [a,b]=[pts[i-1],pts[i]],q=(e,o,y)=>P(f,e?f.long:0,y,o),A=a[2]??0,B=b[2]??0;for(const [o1,flip] of [[0,0],[-t,1]]){const r=[q(0,o1,A+low),q(1,o1,B+low),q(1,o1,B+h),q(0,o1,A+h)];k.quad(...(flip?r.reverse():r))}k.quad(q(0,.05,A+h),q(1,.05,B+h),q(1,-t-.05,B+h),q(0,-t-.05,A+h))});}}
     const edge=[[17.4,-.05,0],[18.6,-.35,.1],[22,-1.5,.2],[27,-2.7,.3],[31,-4.3,.3],[36,-6.9,.3],[42.6,-13.8,.3],[54,-19.6,-.8],[66,-30.8,-1.8]];wall(edge,1.15,-6.5);wall([[18.6,4.65,0],[18.7,9.5,.1]],1,-2)
-    k.using({ink:'#a7a297',kind:PAVING,loose:true},()=>{k.lid(ring([[18.8,-.2],[22,-1.3],[27,-2.5],[31,-4.1],[36,-6.6],[39.5,-4],[33,.6],[28,2.6],[22.5,4.6],[18.8,6]]),.34);for(let i=4;i<ROAD.length-1;i++){const [a,b]=[ROAD[i],ROAD[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*1.9,(b[0]-a[0])/l*1.9],c=Math.ceil(l/4);for(let j=0;j<c;j++){const q=(t,s)=>{const x=a[0]+(b[0]-a[0])*t+n[0]*s,y=a[1]+(b[1]-a[1])*t+n[1]*s;return [x,ground(x,-y)+.2,-y]};k.quad(q(j/c,-1),q((j+1.1)/c,-1),q((j+1.1)/c,1),q(j/c,1))}}})
+    k.using({ink:'#a7a297',kind:PAVING,loose:true},()=>{k.lid(ring([[18.8,-.2],[22,-1.3],[27,-2.5],[31,-4.1],[36,-6.6],[39.5,-4],[33,.6],[28,2.6],[22.5,4.6],[18.8,6]]),.34);for(let i=4;i<ROAD.length-1;i++){const [a,b]=[ROAD[i],ROAD[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*1.9,(b[0]-a[0])/l*1.9],c=Math.ceil(l/4);for(let j=0;j<c;j++){const q=(t,s)=>{const x=a[0]+(b[0]-a[0])*t+n[0]*s,y=a[1]+(b[1]-a[1])*t+n[1]*s;return [x,HIGH[i]+(HIGH[i+1]-HIGH[i])*t+.2,-y]};k.quad(q(j/c,-1),q((j+1.1)/c,-1),q((j+1.1)/c,1),q(j/c,1))}}})
     for(const [x,y] of [[24,.8],[28.5,-1.4],[34,-2.6],[38,-7],[21,2.6]])p.person(x,-y,undefined,{y:.34});p.person(-16.5,16.2,undefined,{y:8.95});p.person(-14.6,16.8,undefined,{y:8.95})
   })
   // Woods on the hill, beside the road and across the valley; bushes on the ledges.
@@ -169,17 +210,27 @@ function build(k,ground){
   const tree=(x,y,h,fir,g=stand(x,y))=>p.tree(x,-y,{y:g-.4,h,kind:fir?'spruce':Math.hypot(x-20,y+20)<75?'round':'crown',ink:fir?firs[Math.floor(k.roll()*3)]:inks[Math.floor(k.roll()*5)]})
   for(let i=0;i<5200;i++){
     const a=k.roll()*6.2832,d=20+k.roll()**.9*430,x=Math.cos(a)*d,y=Math.sin(a)*d-20,[u,w]=turned(x,y),off=nearest(ROAD,x,y).d,g=stand(x,y),low=lay(x,y)
-    const hill=u>FROM[0]+3&&u<FROM[0]+COLS-9&&w>rock[60][Math.max(0,Math.min(COLS-1,Math.round(u-FROM[0])))]&&g>46,right=x>21&&off>5&&y>ROAD.reduce((s,q)=>Math.abs(q[0]-x)<Math.abs(s[0]-x)?q:s)[1]+4&&(d<150||k.roll()<.5),west=x<-16-(y+60)*.2&&y<-44&&low>-19||u<FROM[0]+4&&x<-30,far=d>190&&(x<20||y>-60)
+    const hill=u>FROM[0]+3&&u<FROM[0]+COLS-6&&w>rock[60][Math.max(0,Math.min(COLS-1,Math.round(u-FROM[0])))]&&g>46,right=x>21&&off>5&&y>ROAD.reduce((s,q)=>Math.abs(q[0]-x)<Math.abs(s[0]-x)?q:s)[1]+4&&(d<150||k.roll()<.5),west=x<-16-(y+60)*.2&&y<-44&&low>-19||u<FROM[0]+4&&x<-30,far=d>190&&(x<20||y>-60)
     if(hill||right||west||far)tree(x,y,(hill?8:13)+k.roll()*9,k.roll()<(west?.75:hill?.35:.5),g)
   }
-  for(let i=0;i<2600;i++){const c=Math.floor(k.roll()*(COLS-30))+4,j=4+Math.floor(k.roll()*(top-6)),l=steep(c,j),y=FROM[1]+j,u=FROM[0]+c;if(l<(y>30?.3:.5)||u>-29&&u<6&&y>-2&&y<31)continue;const [x,h,z]=at(c,j),r=.5+k.roll()*.9;p.tree(x,z,{y:h-r*.4,h:r*1.5,kind:'bush',ink:inks[Math.floor(k.roll()*5)]})}
+  // The hill above the wall is a wood down to its edge; on the ledges stand bushes and small trees in groups.
+  for(let u=FROM[0]+4;u<FROM[0]+COLS-3;u+=5)for(let j=60;j<=top;j+=1){
+    const i=Math.round(u-FROM[0]),l=steep(i,j),y=FROM[1]+j,w=cell(i,j)+k.roll()*2;if(l<.8||k.roll()>.3+.1*soft(30,60,w)||u>-38&&u<-21&&y>58&&l<.93)continue
+    const [a,b]=back(u+(k.roll()-.5)*5,w);tree(a,b,5+soft(20,50,w)*6+k.roll()*5,k.roll()<.12+.3*soft(-20,-60,u),y)
+  }
+  // Trees grow over the seam where the wall runs into the slope on the right.
+  for(let i=0;i<75;i++){const u=33+k.roll()*20,h=8+k.roll()*64,[a,b]=back(u,wall(u,h)-1-k.roll()*6);if(b>12)tree(a,b,6+k.roll()*6,k.roll()<.2)}
+  for(let i=0;i<5200;i++){
+    const c=3+Math.floor(k.roll()*(COLS-8)),j=6+Math.floor(k.roll()*(top-8)),l=steep(c,j),y=FROM[1]+j,u=FROM[0]+c,[x,h,z]=at(c,j);const thick=grain(u*.16,y*.2,9)+.5*k.roll();if((u<-31&&y>1&&y<34?l<.04||thick<.42:l<(y>40?.42:.5))||l>.93||thick<.12||near(u,y)>.1||inside(u,y)>-1.5||Math.hypot(u+31.8,y-37)<5||ground(x,z)>h+1)continue
+    const r=.5+k.roll()**2*1.7;p.tree(x,z,r>1.6?{y:h-.6,h:3+k.roll()*3.5,kind:'crown',ink:inks[Math.floor(k.roll()*5)]}:{y:h-r*.4,h:r*1.5,kind:'bush',ink:inks[Math.floor(k.roll()*5)]})
+  }
   for(const [x,y,r] of [[3,-3.6,1.6],[5.4,-3,1.9],[8,-3.4,1.5],[0,-5,1.7],[-2.6,-7.6,1.6],[11,-3.6,1.7],[13.6,-3,1.3],[-1,-11,2],[2.4,-8.6,2.2],[6.4,-7.4,2],[17,-4,1.5],[-4,-15,1.8],[-6.5,-21,1.7],[1,-16,2.2],[30,-9,2],[10,-9,1.6],[14,-7.5,1.8],[20,-5,1.4],[24,-7,1.6],[4,-13,2]])for(let i=0;i<3;i++){const a=x+(k.roll()-.5)*r*2,b=y+(k.roll()-.5)*r*2;p.tree(a,-b,{y:stand(a,b)-.5,h:r*(1+.7*k.roll()),kind:'bush',ink:inks[Math.floor(k.roll()*5)]})}
 }
 
 const spot=(x,h,y)=>[x,h,-y]
 export const castle={
   id:'predjama',name:['Predjama Castle','Höhlenburg Predjama (Lueg)'],place:['near Postojna, Slovenia','bei Postojna, Slowenien'],spot:[14.12673,45.8158],zero:514,dem:'predjama',usual:2025,seed:29,reach:110,farthest:1300,
-  field:[10,30,300,300],shade:[0,0,120],soil:{uGrass:'#739642',uDry:'#87984f',uSoil:'#7b7156',uRock:'#8b8c8a',uTree:'#3f5a33'},sun:[150,46],air:['#8fb2d4','#dfe6e8'],
+  field:[10,30,300,300],shade:[0,0,120],soil:{uGrass:'#739642',uDry:'#87984f',uSoil:'#7b7156',uRock:'#7d8460',uTree:'#3f5a33'},sun:[150,46],air:['#8fb2d4','#dfe6e8'],
   stages:[[2025,['Today','Heute'],['The castle after the restorations of the 1960s and the 1990s.','Die Burg nach den Restaurierungen der 1960er- und der 1990er-Jahre.']]],
   home:[spot(-7,9,-3),121,2,84],mini:{view:[spot(-6,14,-2),142,10,150],foot:-12},sights:[
     [['Gate and drawbridge','Tor und Zugbrücke'],spot(14,6,3.4),112,6,34],[['Palas with the painted arms','Palas mit dem gemalten Wappen'],spot(-6,6,-8),118,2,30],[['Tower in the cave','Turm in der Höhle'],spot(-14,15,-12),140,4,44],[['Great cave with the refuge','Große Höhle mit der Zuflucht'],spot(-18,23,-5),132,-3,46],
@@ -188,7 +239,7 @@ export const castle={
     ['Erazem Lueger held the castle from 1478. He is said to have killed the marshal Pappenheim at the court in Vienna in 1483. Emperor Frederick III sent Gašper Ravbar, the captain of Trieste, against him, and Erazem fell in the siege of 1484. That a traitor showed the besiegers the place with the thinnest walls is a legend.','Erasmus Lueger hatte die Burg seit 1478. 1483 soll er am Hof in Wien den Marschall Pappenheim getötet haben. Kaiser Friedrich III. schickte Gašper Ravbar, den Hauptmann von Triest, gegen ihn, und Erasmus fiel bei der Belagerung von 1484. Dass ein Verräter den Belagerern die Stelle mit den dünnsten Mauern zeigte, ist eine Sage.'],
     ['Johann Cobenzl took the castle as a pledge in 1567 and bought it in 1589. He gave it the look it has today. The painted arms bear the year 1570, the portal of the tower 1583.','Johann Cobenzl nahm die Burg 1567 als Pfand und kaufte sie 1589. Er gab ihr das heutige Aussehen. Das gemalte Wappen trägt das Jahr 1570, das Portal des Turms 1583.'],
     ['The Windischgrätz family owned the castle from 1846 to 1945. After that it became a museum. The architect Nataša Štupar Šumi led the restoration from 1962 to 1968.','Von 1846 bis 1945 gehörte die Burg der Familie Windischgrätz. Danach wurde sie Museum. Die Architektin Nataša Štupar Šumi leitete die Restaurierung von 1962 bis 1968.']],
-  themes:[],about:['A Renaissance castle in the mouth of a cave, halfway up a cliff of about 120 metres. Walls, windows, roofs and rock were measured in 45 photographs. The dark ends of the caves, the backs of the walls and the woods are estimated.','Ein Renaissanceschloss im Mund einer Höhle, auf halber Höhe einer Felswand von etwa 120 Metern. Mauern, Fenster, Dächer und Fels wurden in 45 Fotos ausgemessen. Die dunklen Enden der Höhlen, die Rückseiten der Mauern und der Wald sind geschätzt.'],
+  themes:[],about:['A Renaissance castle in the mouth of a cave, halfway up a cliff of about 120 metres. Walls, windows, roofs and rock were measured in 45 photographs. The small blocks and clefts of the rock are drawn freely, the dark ends of the caves, the backs of the walls and the woods are estimated.','Ein Renaissanceschloss im Mund einer Höhle, auf halber Höhe einer Felswand von etwa 120 Metern. Mauern, Fenster, Dächer und Fels wurden in 45 Fotos ausgemessen. Die kleinen Blöcke und Klüfte im Fels sind frei gezeichnet, die dunklen Enden der Höhlen, die Rückseiten der Mauern und der Wald sind geschätzt.'],
   sources:[['ZRC SAZU: Plemiška dediščina na Slovenskem, Predjama','https://plemiska-dediscina.zrc-sazu.si/gradovi/predjama-jama/'],['Predjama Castle: history','https://predjama-castle.org/history/'],['OpenStreetMap and Overture Maps, ODbL','https://www.openstreetmap.org/copyright'],['Copernicus DEM GLO-30, © DLR e.V. 2010-2014 and Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']],
   land,build
 }
