@@ -1,7 +1,7 @@
 import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
-import {language,onLanguage,languageButton,t as label} from './i18n.js'
+import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
-import {battles,wars,yearText} from './battles/index.js'
+import {battles,yearText} from './battles/index.js'
 import './battles/tones.js'
 import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
@@ -20,9 +20,10 @@ import {museums} from './museums.js'
 import {stories} from './stories/index.js'
 import {castles3d} from './castles/index.js'
 import {startOrders} from './startOrders.js'
-import {startHistorians} from './startHistorians.js'
+import {startBusts,startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
+import {startPeriods} from './startPeriods.js'
 import {startScience} from './startScience.js'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
@@ -32,7 +33,7 @@ import {startSeaBattles} from './startSeaBattles.js'
 import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
-import {startLineages} from './startLineages.js'
+import {startFace,startLineages} from './startLineages.js'
 import {startToday} from './startToday.js'
 import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
@@ -50,13 +51,7 @@ export const spanText=([from,to])=>{
 }
 const inGerman=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years
 const atlasSheets=[['spruner500','c. 500','Spruner'],['janvier1762','1762','Janvier'],['europe1812','1812','Andriveau-Goujon'],['sduk1844','1844','SDUK'],['rand1912','1912','Rand McNally']]
-// Wars with few battles share a tab.
-const warTabs=()=>{
-  const groups=wars.map(({name,short,tone,first,fits})=>({name:short?t(...short):label(name),tone,first,rows:battles.filter(fits)})).filter(g=>g.rows.length)
-  const late=groups.filter(({rows})=>rows[0].year>1865),years=late.flatMap(g=>g.rows.map(b=>b.year))
-  return [...groups.filter(g=>!late.includes(g)),...late.length?[{name:Math.min(...years)+'–'+Math.max(...years),tone:late[0].tone,rows:late.flatMap(g=>g.rows)}]:[]]
-    .map(g=>({...g,rows:g.rows.map(b=>[b.name[language==='de'?1:0],yearText(b.year,language==='de'),'#'+b.id])}))
-}
+const battleTabs=()=>startPeriods.map(({name,tone,first,fits})=>({name:t(...name),tone,first,rows:battles.filter(fits).sort((a,b)=>a.year-b.year)})).filter(tab=>tab.rows.length)
 // What the random discovery may show at once, by kind. Of the battles since 1914 only those that have a picture on this page anyway.
 const discoveries=()=>[
   battles.filter(b=>b.year<1914||startSeaBattles.includes(b.id)).map(b=>({kind:['Battle','Schlacht'],name:b.name,years:()=>yearText(b.year,language==='de'),to:'#'+b.id,image:`./battles/${b.id}-thumb.webp`})),
@@ -86,8 +81,8 @@ const sections=()=>[
     more:[[t('All expeditions','Alle Expeditionen'),'?list']],
     tabs:journeyGroups.map(({name,tone,first,rows})=>({name:t(...name),tone,first,rows:rows.map(([id,years,en,de=en])=>[t(en,de),inGerman(years),'?route='+id])}))},
   {id:'battles',name:t('Battles','Schlachten'),
-    text:t('Old plans, real terrain and the open sea, animated phase by phase.','Alte Pläne, echtes Gelände und offene See, Phase für Phase animiert.'),
-    more:[[t('All battles','Alle Schlachten'),'']],tabs:warTabs()},
+    text:t(`${battles.length} battles as table models, each animated phase by phase on old plans, real terrain and the open sea.`,`${battles.length} Schlachten als Tischmodelle, jede Phase für Phase animiert auf alten Plänen, in echtem Gelände und auf offener See.`),
+    more:[[t('Museum of battles','Museum der Schlachten'),links.battlefields],[t('All battles','Alle Schlachten'),'']],tabs:battleTabs()},
   {id:'genealogy',row:'people',name:t('Rulers and family trees','Herrscher und Stammbäume'),
     text:t('Who ruled Europe from 324 to today, with parents, marriages and children.','Wer Europa von 324 bis heute regierte, mit Eltern, Ehen und Kindern.'),
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
@@ -180,12 +175,14 @@ export function createStart(go){
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
     const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
+    const list=(id,rows)=>rows.map(([text,years,to])=>`<li><a href="${address(id,to)}">${text}<small>${years}</small></a></li>`).join('')
+    const tables=(id,rows)=>rows.map(b=>`<li><a href="#${b.id}"><img src="./battles/tables/${b.id}.webp" alt="" loading="lazy"><strong>${t(...b.name)}</strong> <small>${yearText(b.year,language==='de')}</small></a></li>`).join('')
     const wide=section=>{
-      const {id,name,text,more,tabs}=section,open=Math.min(opened[id]??=Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
-      return `<section class="wide ${id}">${cover(id)}
+      const {id,name,text,more,tabs}=section,pictures=id==='battles',open=Math.min(opened[id]??=Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
+      return `<section class="wide ${id}${pictures?' cities3d row':''}">${pictures?'':cover(id)}
         <div class="head"><div>${title(section)}<p>${text}</p></div><nav aria-label="${name}">${more.map(([text,to])=>`<a href="${address(id,to)}">${text}</a>`).join('')}</nav></div>
         <div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${tabs.map(({name,tone,rows},i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}<span>${rows.length}</span></button>`).join('')}</div>
-        ${tabs.map(({tone,rows},i)=>`<ul role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}" style="--tone:${tone}"${i===open?'':' hidden'}>${rows.map(([text,years,to])=>`<li><a href="${address(id,to)}">${text}<small>${years}</small></a></li>`).join('')}</ul>`).join('')}</section>`
+        ${tabs.map(({tone,rows},i)=>`<ul role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${rows.length<6?' class="few"':''} style="--tone:${tone}"${i===open?'':' hidden'}>${(pictures?tables:list)(id,rows)}</ul>`).join('')}</section>`
     }
     const card=section=>{
       const {id,kicker,lead,text,rows}=section
@@ -273,7 +270,7 @@ export function createStart(go){
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:links.rulers+'?wing=historians'})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
         <nav aria-label="${t('Historians','Historiker')}">${[['journeys','Journeys','Reisen'],['references','Passages','Textstellen'],['time','Timeline','Zeitleiste']].map(([id,en,de])=>`<a href="${historian(id)}">${t(en,de)}</a>`).join('')}<a href="${links.historians}">${t('On the map','Auf der Karte')}</a></nav></div>
-      <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img src="./art/people/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
+      <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img${startBusts.includes(id)?` class="cutOut" src="./lineages/cut/historians/${id}.webp"`:` src="./art/people/${id}.webp"`} alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
     const warCard=([to,image,years,...name])=>`<li><a href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${years}</small></a></li>`
     const worldwars=`<section class="feature worldwars"><a class="cover" href="${links.worldwars}">${picture('worldwars')}<span>${t('Europe in September 1916 and November 1942','Europa im September 1916 und im November 1942')}</span></a>
       <div class="about">${title({name:t('The World Wars','Die Weltkriege'),to:links.worldwars})}
@@ -290,12 +287,14 @@ export function createStart(go){
         <p>${t('The great raids of 1940 to 1945 on the map, and how much of each city lay in ruins at the end.','Die großen Angriffe von 1940 bis 1945 auf der Karte, und wie viel von jeder Stadt am Ende in Trümmern lag.')}</p>
         <a class="all" href="${links.raids}">${t('Open the map','Karte öffnen')}</a><nav aria-label="${t('More on the bombing war','Mehr zum Bombenkrieg')}"><a href="${raid('cities')}">${t('All cities','Alle Städte')}</a><a href="${raid('months')}">${t('Month by month','Monat für Monat')}</a><a href="${raid('raids')}">${t('Great raids','Große Angriffe')}</a><a href="${raid('aircraft')}">${t('Aircraft in 3D','Flugzeuge in 3D')}</a></nav></div>
       <ul aria-label="${t('Cities','Städte')}">${startRaids.map(([en,de,share,exact])=>`<li><a href="${raid(de)}">${ring(share,exact)}<strong>${t(en,de)}</strong></a></li>`).join('')}</ul></section>`
-    const ruled=startLineages.map(({area,file,name,text,views,people})=>{
+    const ruled=startLineages.map(lineage=>{
+      const {area,name,text,views,people}=lineage
       const to=id=>`${links.history}?area=${area}&lineage=${id}`
+      const face=key=>{const [file,cut]=startFace(lineage,key);return `<img${cut?' class="cutOut"':''} src="./lineages/${file}.webp" alt="" loading="lazy">`}
       return `<section class="wide monks rulers"><div class="head"><div>${title({name:t(...name),to:links.rulers+(area==='R'?'':'?wing=shoguns')})}
         <p>${t(...text)}</p></div>
         <nav aria-label="${t(...name)}">${views.map(([id,en,de])=>`<a href="${to(id)}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=${area}">${t('On the map','Auf der Karte')}</a></nav></div>
-      <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
+      <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}">${face(key)}<strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     })
     // Sections of one subject share a place, each under a tab of its own: [name, colour, section]. Pictures behind a closed tab are not loaded.
     const tabbed=(id,name,all)=>{
