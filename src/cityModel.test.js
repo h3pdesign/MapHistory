@@ -89,6 +89,16 @@ test('Paris in 3D has its monuments, houses and ground',async()=>{
     assert.ok(kind==='none'||{...models,...paris3d.shapes}[kind],name+': '+kind)
     assert.ok(height>=0&&height<110,name)
   }
+  const items=new Map((await read('paris')).items.map(i=>[i[5],i])),k=Math.cos((ground.south+ground.north)/360*Math.PI)*metre,place=(lon,lat)=>[(lon-(ground.west+ground.east)/2)*k,((ground.south+ground.north)/2-lat)*metre]
+  const rings=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push(place(x/1e6,y/1e6))}return out.slice(0,-1)}
+  for(const [name,[kind,height,,more={}]] of Object.entries(known)){
+    const item=items.get(name),parts=item?areas(item[10].map(rings)):[]
+    if(kind==='none'||!parts.length)continue
+    const mesh=new Mesh();mesh.posts=new Mesh()
+    const {dome}=more;({...models,...paris3d.shapes})[kind](mesh,parts,height,20,{ground:()=>20,year:1700,spot:place(item[7],item[8]),...more,centre:dome?place(...dome):more.at&&place(...more.at),domeRadius:dome?.[2]})
+    assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<16000,name+' '+(mesh.size+mesh.posts.size))
+    for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),name)
+  }
   for(const name of Object.keys(housed))assert.ok(names.has(name)&&new RegExp(paris3d.bridges).test(name),name)
   for(const [name,lon,lat] of sights)assert.ok(lon>ground.west&&lon<ground.east&&lat>ground.south&&lat<ground.north,name[0])
   for(const [year] of periods)assert.ok(year>=span[0]&&year<=span[1])

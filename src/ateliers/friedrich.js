@@ -7,6 +7,13 @@ export const friedrich=story('friedrich',{
   work:'friedrich-wanderer-above-the-sea-of-fog',outline,line:'#4a3a2c',
   artist:['Caspar David Friedrich','Caspar David Friedrich'],title:['Wanderer above the Sea of Fog','Der Wanderer über dem Nebelmeer'],
   parts:['ground','mist','hills','rock','man'],primed:['#e6dcc6','#d8ccb2'],under:[[70,58,46],[128,108,84],[186,166,136],[226,212,186]],
+  details:{
+    0:['Oil on canvas, 94.8 by 74.8 centimetres. It hangs in the Hamburger Kunsthalle.','Öl auf Leinwand, 94,8 mal 74,8 Zentimeter. Das Bild hängt in der Hamburger Kunsthalle.'],
+    1:['The Kaiserkrone is what is left of a table mountain above the village of Schöna. Today a painters’ trail with signs leads past the places he drew.','Die Kaiserkrone ist der Rest eines Tafelbergs über dem Dorf Schöna. Heute führt ein Malerweg mit Tafeln an den Orten vorbei, die er zeichnete.'],
+    3:['The horizon runs exactly behind the man’s heart and chest, and the slopes on both sides fall towards him. So all lines meet in a person, not in a mountain.','Der Horizont läuft genau hinter der Brust des Mannes, und die Hänge auf beiden Seiten fallen auf ihn zu. Alle Linien treffen sich also in einem Menschen, nicht in einem Berg.'],
+    6:['Friedrich did not invent the figure seen from behind, but nobody used it so often. It asks us to step into its place.','Friedrich hat die Rückenfigur nicht erfunden, aber niemand setzte sie so oft ein. Sie lädt uns ein, an ihre Stelle zu treten.'],
+    7:['No letter and no list from his lifetime mentions the picture. It came to light only in the 20th century, in the art trade.','Kein Brief und keine Liste aus seiner Lebenszeit nennt das Bild. Es tauchte erst im 20. Jahrhundert im Kunsthandel auf.']
+  },
   chapters:[
     ['1774','room','ground',[greifswald,copenhagen,dresden],
       ['A chandler’s son from the Baltic','Ein Seifensiedersohn von der Ostsee'],

@@ -4,8 +4,8 @@ import {ShapeUtils,Vector2} from 'three'
 // south, y up. All parts go into one list of triangles, so that a whole city needs only a few draw calls. The pattern of
 // a wall or roof comes from the shader in cityView.js, by the third number of `pattern`: the kind, and behind the point a
 // tenth of how much taller than wide one bay is, so that arches stay round.
-export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16
-export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567'}
+export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16,WATER=17,STATUES=18,FIGURES=19,TRIGLYPHS=20,FRENCH=21,GOTHIC=22,ROSE=23,LEAVES=24,CASEMENT=25,PORTAL=26
+export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567',brickwork:'#a9583f',timber:'#b7a07b'}
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
@@ -139,7 +139,10 @@ export function pediment(m,f,a0,a1,b0,b1,y,rise,roof='tile',ink='marble',field='
   for(const [a,s] of [[a1,1],[a0,-1]]){
     const q=(b,h)=>p(a,b,h),n=(b,h)=>p(a-s*deep,b,h),flip=(...v)=>s>0?v:v.reverse()
     m.quad(...flip(q(b1,y),q(mid,top-t),q(mid,top),q(b1,low)),ink);m.quad(...flip(q(mid,top-t),q(b0,y),q(b0,low),q(mid,top)),ink)
-    m.tri(...flip(n(b1,y),n(b0,y),n(mid,top-t*.5)),field)
+    // Reliefs fill the field. X tells the pattern how many figures stand on each side of the middle.
+    const X=(b1-b0)/2/(rise*.3),u=s*X
+    if(field==='relief'&&rise>1.6)m.tri(...flip(n(b1,y),n(b0,y),n(mid,top-t*.5)),field,FIGURES+Math.min(9.5,X/2)/10,...flip([-u,0],[u,0],[0,1]))
+    else m.tri(...flip(n(b1,y),n(b0,y),n(mid,top-t*.5)),field)
     m.quad(...flip(q(b1,y),n(b1,y),n(mid,top-t),q(mid,top-t)),ink);m.quad(...flip(q(mid,top-t),n(mid,top-t),n(b0,y),q(b0,y)),ink)
     m.quad(...flip(q(b1,y+.05),q(b0,y+.05),n(b0,y+.05),n(b1,y+.05)),ink)
   }
@@ -173,7 +176,7 @@ export function column(m,x,z,r,y0,y1,ink='marble',n=8,fine=true){
   m=m.posts||m
   if(fine)drum(m,x,z,r*1.4,r*1.15,y0,y0+r*.7,ink,n)
   drum(m,x,z,r,r*.86,y0,y1-cap,ink,n,fine?FLUTES:PLAIN,n)
-  drum(m,x,z,r*.86,r*1.5,y1-cap,y1,ink,n)
+  drum(m,x,z,r*.86,r*1.5,y1-cap,y1,ink,n,fine?FLUTES:PLAIN,n)
 }
 // Columns between two points, with the beam that they carry.
 export function colonnade(m,[ax,az],[bx,bz],y0,y1,gap=4.2,ink='marble',r=.42){
@@ -195,14 +198,16 @@ export function extrude(m,{ring,holes},y0,y1,wall,roof=wall,kind=PLAIN,bay=3,sto
   holes.forEach(h=>walls(h,false))
   if(roof)lid(m,{ring,holes},y1,roof)
 }
-export function lid(m,{ring,holes=[]},y,ink,slab=0){
+export function lid(m,{ring,holes=[]},y,ink,slab=0,pattern=SLABS){
   const flat=r=>r.map(([x,z])=>new Vector2(x,z)),all=[ring,...holes].flat(),f=slab?frame(ring):null
   for(const face of ShapeUtils.triangulateShape(flat(ring),holes.map(flat))){
     const [a,b,c]=face.map(i=>[all[i][0],y,all[i][1]]),up=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])>0
-    const kind=slab?SLABS+.1:PLAIN,s=v=>f?[((v[0]-f.x)*f.ux+(v[2]-f.z)*f.uz)/slab,((v[2]-f.z)*f.ux-(v[0]-f.x)*f.uz)/slab]:[0,0]
+    const kind=slab?pattern+.1:PLAIN,s=v=>f?[((v[0]-f.x)*f.ux+(v[2]-f.z)*f.uz)/slab,((v[2]-f.z)*f.ux-(v[0]-f.x)*f.uz)/slab]:[0,0]
     up?m.tri(a,b,c,ink,kind,s(a),s(b),s(c)):m.tri(a,c,b,ink,kind,s(a),s(c),s(b))
   }
 }
+// Still water: the pattern counts metres.
+export const pool=(m,part,y)=>lid(m,part,y,'water',1,WATER)
 // A wall with openings, seen from the front and drawn along the first direction, b0 to b1 thick.
 export function pierced(m,f,a0,a1,b0,b1,y0,y1,holes,ink){
   const outline=[[a0,y0],[a1,y0],[a1,y1],[a0,y1]]
@@ -253,7 +258,7 @@ function podiumTemple(m,f,h,y,{roof='tile',wall='marble'}={}){
   const top=y+eave+beam+.5,rise=y+h-top
   pediment(m,f,-l/2-.7,l/2+.7,-w/2-.7,w/2+.7,top,rise,roof,wall)
   // Figures on the corners and the ridge of the front.
-  for(const [b,q,tall] of [[0,top+rise-.2,h*.075],[-w/2-.3,top+.5,h*.055],[w/2+.3,top+.5,h*.055]]){const [x,,z]=put(f,l/2+.2,b,0);drum(m,x,z,tall*.3,tall*.12,q,q+tall*.75,'bronze',6);drum(m,x,z,tall*.16,0,q+tall*.7,q+tall,'bronze',6)}
+  for(const [b,q,tall] of [[0,top+rise-.2,h*.1],[-w/2-.3,top+.5,h*.075],[w/2+.3,top+.5,h*.075]]){const [x,,z]=put(f,l/2+.2,b,0);statue(m,x,z,q,tall,'bronze',{fine:tall>2.4,turn:Math.atan2(f.ux,f.uz)})}
   // The altar stands before the steps.
   const [x,,z]=put(f,l/2+steps*run+Math.min(6,l*.12),0,0);box(m,{...f,x,z},-1.4,1.4,-2.2,2.2,y-2,y+1.5,wall);cornice(m,{...f,x,z},-1.4,1.4,-2.2,2.2,y+1.5,.25,.3)
 }
@@ -289,10 +294,10 @@ export const corners=(f,a0,a1,b0,b1)=>[[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(([a,
 function bathBlock(m,f,h,y,south,domed){
   const {l,w}=f,low=h*.5,storeys=h>24?2:1,g=south>0?f:back(f)
   // From here on the hot room lies on the side of growing b. Two yards for exercise and the pool are open to the sky.
-  const yards=[-1,1].map(s=>corners(g,s*l*.31-l*.085,s*l*.31+l*.085,-w*.2,w*.17)),pool=corners(g,-l*.13,l*.13,-w*.43,-w*.27)
-  extrude(m,{ring:corners(g,-l/2,l/2,-w/2,w/2),holes:[...yards,pool]},y-skirt,y+low,'plaster',null,LATTICE,Math.max(5,l/24),low/storeys,y)
-  extrude(m,{ring:corners(g,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5),holes:[...yards,pool]},y+low-.9,y+low,'marble','terrace')
-  lid(m,{ring:pool},y+.6,'water')
+  const yards=[-1,1].map(s=>corners(g,s*l*.31-l*.085,s*l*.31+l*.085,-w*.2,w*.17)),basin=corners(g,-l*.13,l*.13,-w*.43,-w*.27)
+  extrude(m,{ring:corners(g,-l/2,l/2,-w/2,w/2),holes:[...yards,basin]},y-skirt,y+low,'plaster',null,LATTICE,Math.max(5,l/24),low/storeys,y)
+  extrude(m,{ring:corners(g,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5),holes:[...yards,basin]},y+low-.9,y+low,'marble','terrace')
+  pool(m,{ring:basin},y+.6)
   for(const yard of yards){lid(m,{ring:yard},y+.5,'sand');const c=frame(yard),q=corners(c,-c.l/2+3.4,c.l/2-3.4,-c.w/2+3.4,c.w/2-3.4),o=corners(c,-c.l/2,c.l/2,-c.w/2,c.w/2);for(let i=0;i<4;i++){const j=(i+1)%4;colonnade(m,q[i],q[j],y+.5,y+low*.62,4);m.quad([o[j][0],y+low*.72,o[j][1]],[o[i][0],y+low*.72,o[i][1]],[q[i][0],y+low*.62,q[i][1]],[q[j][0],y+low*.62,q[j][1]],'tile',TILES,20,3)}}
   // The great hall with its three vaults and the buttresses that hold them.
   const hl=Math.min(l*.3,62),hw=Math.min(w*.24,27),up=y+h*.84
@@ -309,12 +314,35 @@ function bathBlock(m,f,h,y,south,domed){
     for(let i=0;i<12;i++){const t=(i+.5)/12*tau;box(m,{x:x+r*Math.cos(t),z:z+r*Math.sin(t),ux:Math.cos(t),uz:Math.sin(t)},-.5,1.6,-.8,.8,y-skirt,y+h*.66,'plaster')}
   }else{drum(m,x,z,r,r,y-skirt,y+h*.62,'plaster',24,LATTICE,10,2,-skirt/h*3.2);drum(m,x,z,r+.5,r+.5,y+h*.6,y+h*.62,'marble',24);drum(m,x,z,r+.5,0,y+h*.62,y+h*.76,'tile',24)}
 }
+const spot2=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
 export const at2=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {x,z}}
 export const each=draw=>(m,parts,h,y,o)=>parts.forEach((part,i)=>draw(m,part,h,o.under?o.under(part.ring):y,o,i,parts))
-// A bronze four-horse chariot, as small shapes.
+// A round limb between two points, r0 thick at the first and r1 at the other.
+export function limb(m,a,b,r0,r1,ink,n=5){
+  const d=b.map((v,i)=>v-a[i]),l=Math.hypot(...d)||1,[x,y,z]=d.map(v=>v/l),k=Math.hypot(x,z)
+  const u=k<.01?[1,0,0]:[z/k,0,-x/k],v=[y*u[2]-z*u[1],z*u[0]-x*u[2],x*u[1]-y*u[0]]
+  const at=(o,r,i)=>{const t=i/n*tau,c=r*Math.cos(t),s=r*Math.sin(t);return o.map((q,j)=>q+u[j]*c+v[j]*s)}
+  for(let i=0;i<n;i++)m.quad(at(a,r0,i),at(a,r0,i+1),at(b,r1,i+1),at(b,r1,i),ink)
+}
+// A walking horse of the height h at its head, looking to growing b.
+export function horse(m,f,y,h,ink='bronze',lift=0){
+  const p=(a,b,q)=>put(f,a*h,b*h,y+q*h),part=(a,b,r0,r1,n)=>limb(m,a,b,r0*h,r1*h,ink,n)
+  part(p(0,-.33,.52),p(0,-.24,.56),.03,.12,6);part(p(0,-.24,.56),p(0,.2,.56),.12,.115,6);part(p(0,.2,.56),p(0,.32,.62),.115,.05,6)
+  part(p(0,.22,.6),p(0,.38,.9),.1,.055,5);part(p(0,.36,.95),p(0,.54,.8),.055,.028,5);part(p(0,-.32,.55),p(0,-.4,.2),.03,.012,3)
+  for(const [a,b,up] of [[-.07,-.25,0],[.07,-.2,0],[-.07,.2,0],[.07,.22,lift]]){part(p(a,b,.5),p(a,b+.03+up*.14,.27+up*.12),.05,.03,4);part(p(a,b+.03+up*.14,.27+up*.12),p(a,b+up*.08,up*.12),.028,.024,4)}
+}
+// A bronze four-horse chariot.
 export function chariot(m,f,y,h){
-  for(let i=0;i<4;i++){const s={...f,...at2(f,(i-1.5)*h*.42,0)};box(m,s,-h*.09,h*.09,-h*.1,h*.62,y+h*.3,y+h*.62,'bronze');box(m,s,-h*.08,h*.08,h*.52,h*.78,y+h*.55,y+h*.95,'bronze');for(const b of [-.04,.52])box(m,s,-h*.05,h*.05,b*h,(b+.09)*h,y,y+h*.32,'bronze')}
-  box(m,f,-h*.35,h*.35,-h*.7,-h*.3,y+h*.1,y+h*.5,'bronze');const [x,,z]=put(f,0,-h*.5,0);statue(m,x,z,y+h*.3,h)
+  for(let i=0;i<4;i++)horse(m,{...f,...at2(f,(i-1.5)*h*.36,h*.28)},y,h*.98,'bronze',i%2)
+  const [x,,z]=put(f,0,-h*.48,0);box(m,f,-h*.3,h*.3,-h*.62,-h*.26,y+h*.2,y+h*.26,'bronze');box(m,f,-h*.3,h*.3,-h*.32,-h*.26,y+h*.26,y+h*.6,'bronze')
+  for(const s of [-1,1]){box(m,f,s*h*.29-h*.02,s*h*.29+h*.02,-h*.62,-h*.26,y+h*.26,y+h*.48,'bronze');limb(m,put(f,s*h*.32,-h*.44,y+h*.2),put(f,s*h*.37,-h*.44,y+h*.2),h*.2,h*.2,'bronze',8)}
+  statue(m,x,z,y+h*.26,h*.95)
+}
+// A ruler on horseback, on a high base. f: its first direction runs across, the second is that of the ride.
+export function rider(m,f,y,h,low=y-3){
+  const foot=h*.42,top=y+foot,tall=h*.44,[x,,z]=put(f,0,-tall*.02,0)
+  box(m,f,-h*.17,h*.17,-h*.3,h*.3,low,y+foot*.12,'marble');box(m,f,-h*.13,h*.13,-h*.25,h*.25,y+foot*.12,top,'marble',null,ASHLAR,1.2,.8);cornice(m,f,-h*.13,h*.13,-h*.25,h*.25,top-.25,.2,.25)
+  horse(m,f,top,tall,'bronze',1);statue(m,x,z,top+tall*.5,h-foot-tall*.5,'bronze',{turn:Math.atan2(-f.uz,f.ux)})
 }
 // An arch of honour: columns on both faces, a moulding, and an upper wall with the inscription.
 function honour(m,f,h,y,holes,posts,group){
@@ -327,16 +355,25 @@ function honour(m,f,h,y,holes,posts,group){
   }
   if(group)chariot(m,f,y+h,h*.15)
 }
-export function statue(m,x,z,y,h,ink='bronze'){
-  drum(m,x,z,h*.11,h*.15,y,y+h*.55,ink,8);drum(m,x,z,h*.15,h*.09,y+h*.55,y+h*.84,ink,8);dome(m,x,z,h*.075,y+h*.9,h*.1,ink,8);drum(m,x,z,h*.05,h*.075,y+h*.84,y+h*.9,ink,8)
+// A standing figure in a long robe: height, half its breadth and depth. The small ones of gables and roofs have fewer parts.
+const figure=[[0,.13,.11],[.05,.115,.1],[.3,.108,.092],[.47,.1,.085],[.6,.09,.075],[.73,.122,.085],[.81,.115,.068],[.845,.045,.045],[.87,.042,.045],[.905,.054,.062],[.955,.05,.058],[1,.012,.014]]
+const small=[[0,.13,.11],[.5,.098,.085],[.73,.125,.085],[.83,.085,.055],[.87,.045,.05],[.94,.056,.062],[1,.012,.014]]
+export function statue(m,x,z,y,h,ink='bronze',{turn=0,fine=h>2.6}={}){
+  const rows=fine?figure:small,n=fine?9:6,first=m.count,c=Math.cos(turn),s=Math.sin(turn)
+  const at=(u,q,v)=>[x+(u*c+v*s)*h,y+q*h,z+(v*c-u*s)*h],ring=([q,a,b],i)=>at(a*Math.cos(i/n*tau),q,-b*Math.sin(i/n*tau))
+  for(let j=1;j<rows.length;j++)for(let i=0;i<n;i++)m.quad(ring(rows[j-1],i),ring(rows[j-1],i+1),ring(rows[j],i+1),ring(rows[j],i),ink,fine&&j<7?FLUTES:PLAIN,1,1,0,i)
+  m.round(first,x,z)
+  if(!fine)return
+  const arm=(...points)=>{for(let i=1;i<points.length;i++)limb(m,at(...points[i-1]),at(...points[i]),h*(.036-.006*i),h*(.03-.006*i),ink,5)}
+  arm([.11,.785,0],[.175,.655,.03],[.215,.76,.13]);arm([-.11,.785,0],[-.15,.63,.02],[-.07,.55,.1])
 }
 export const ringLid=(m,x,z,r0,r1,y,ink,n=64)=>{for(let i=0;i<n;i++){const p=(t,r)=>[x+r*Math.cos(t/n*tau),y,z-r*Math.sin(t/n*tau)];m.quad(p(i,r0),p(i+1,r0),p(i+1,r1),p(i,r1),ink)}}
 // Storeys of arches with half columns, a moulding above each. The last one may be a closed wall with small windows.
-function orders(y,h,n,bay,attic){
+function orders(y,h,n,bay,attic,figures){
   const out=[],each=h/(n+(attic?.95:0))
   for(let i=0;i<n+(attic?1:0);i++){
     const top=i===n?h:each*(i+1)
-    out.push([0,y+top-.9,'marble',i===n?ATTIC:ORDER,bay,1],[-.8,y+top-.7,'marble'],[-.8,y+top,'marble'],[0,y+top,'marble'])
+    out.push([0,y+top-.9,'marble',i===n?ATTIC:figures&&i?STATUES:ORDER,bay,1],[-.8,y+top-.7,'marble'],[-.8,y+top,'marble'],[0,y+top,'marble'])
   }
   return out
 }
@@ -344,11 +381,11 @@ const battlement=(m,f,a0,a1,b,y,ink='brick')=>{for(const s of [1,-1])m.quad(put(
 export const models={
   none(){},
   paving:each((m,part,h,y)=>lid(m,part,y+.4,'paving',3)),
-  water:each((m,part,h,y)=>lid(m,part,y+.5,'water')),
-  block:each((m,part,h,y)=>extrude(m,part,y-skirt,y+h,'marble','stone')),
+  water:each((m,part,h,y)=>pool(m,part,y+.5)),
+  block:each((m,part,h,y)=>{extrude(m,part,y-skirt,y+h-.5,'marble',null,ASHLAR,2.2,.9,y);extrude(m,part,y+h-.5,y+h,'marble','stone')}),
   basin:each((m,part,h,y)=>{
     const [x,z]=middle(part.ring),grown=part.ring.map(([a,b])=>{const l=Math.hypot(a-x,b-z);return [a+(a-x)/l*7,b+(b-z)/l*7]})
-    extrude(m,{ring:grown,holes:[part.ring]},y-skirt,y+h,'stone','paving');lid(m,part,y+1,'water')
+    extrude(m,{ring:grown,holes:[part.ring]},y-skirt,y+h,'stone','paving');pool(m,part,y+1)
   }),
   hall:each((m,part,h,y)=>{
     const f=frame(part.ring),{l,w}=f,top=y+h*.76,p=(a,b,q)=>put(f,a,b,q)
@@ -357,7 +394,21 @@ export const models={
     const d=Math.min(2.2,w*.12),t=Math.min(6,h*.3);for(const s of [1,-1]){const a=s*(l/2+.35);m.quad(p(a,s*d,y),p(a,-s*d,y),p(a,-s*d,y+t),p(a,s*d,y+t),'bronze')}
   }),
   vault:each((m,part,h,y)=>{const f=frame(part.ring);box(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y-skirt,y+h*.7,'brick',null,ARCADE,6,h*.7,y);cornice(m,f,-f.l/2,f.l/2,-f.w/2,f.w/2,y+h*.7-.5,.4,.5);pediment(m,f,-f.l/2-.4,f.l/2+.4,-f.w/2-.4,f.w/2+.4,y+h*.7,h*.3,'tile','brick','brick')}),
-  arcade:each((m,part,h,y)=>{const n=Math.max(1,Math.round(h/8));extrude(m,part,y-skirt,y+h-1.2,'stone',null,ORDER,6,(h-1.2)/n,y);extrude(m,part,y+h-1.2,y+h,'marble','paving')}),
+  arcade:each((m,part,h,y)=>{const n=Math.max(1,Math.round(h/8));extrude(m,part,y-skirt,y+h-1.2,'stone',null,ORDER,6,(h-1.2)/n,y);extrude(m,part,y+h-1.2,y+h,'marble',null);lid(m,part,y+h-.9,'paving',2.4)}),
+  // The senate house: smooth walls, one door, three windows above it and a porch before the front.
+  curia:each((m,part,h,y,o)=>{
+    // It looks southwest onto the Comitium.
+    const west=g=>g.uz-g.ux,f=[side,back,g=>back(side(g))].reduce((best,turn)=>{const g=turn(frame(part.ring));return west(g)>west(best)?g:best},frame(part.ring))
+    const {l,w}=f,top=y+h*.78,a=l/2+.06,p=(b,q)=>put(f,a,b,q),hole=(b,r,q0,q1,ink)=>{m.quad(p(b+r+.35,q0-.3),p(b-r-.35,q0-.3),p(b-r-.35,q1+.4),p(b+r+.35,q1+.4),'marble');const c=q=>put(f,a+.05,q[0],q[1]);m.quad(c([b+r,q0]),c([b-r,q0]),c([b-r,q1]),c([b+r,q1]),ink)}
+    box(m,f,-l/2,l/2,-w/2,w/2,y-skirt,top,'plaster',null,ASHLAR,2.4,.9,y);box(m,f,-l/2-.2,l/2+.2,-w/2-.2,w/2+.2,y-2,y+4.4,'marble',null,ASHLAR,2.4,1.1,y);cornice(m,f,-l/2,l/2,-w/2,w/2,top,.7,.8)
+    pediment(m,f,-l/2-.8,l/2+.8,-w/2-.8,w/2+.8,top+.8,h*.22-.8,'tile','marble','plaster')
+    for(const b of [-1,0,1])hole(b*w*.24,1.5,y+h*.46,y+h*.64,'shade')
+    for(const s of [-1,1])for(const e of [-1,1])box(m,f,e*(l/2-1.4)-1.4,e*(l/2-1.4)+1.4,s>0?w/2:-w/2-1.1,s>0?w/2+1.1:-w/2,y-skirt,top,'plaster')
+    // The porch and its columns.
+    const e=l/2+4.4;box(m,f,l/2,e+.6,-w/2,w/2,y-skirt,y+.9,'marble');for(let i=0;i<8;i++){const [x,,z]=put(f,e-.4,-w/2+.8+(w-1.6)*i/7,0);column(m,x,z,.42,y+.9,y+h*.32,'marble',10)}
+    box(m,f,l/2,e+.2,-w/2,w/2,y+h*.32,y+h*.37,'marble',null,FRIEZE,1.1,h*.05);m.quad(put(f,l/2,-w/2-.4,y+h*.44),put(f,l/2,w/2+.4,y+h*.44),put(f,e+.7,w/2+.4,y+h*.37),put(f,e+.7,-w/2-.4,y+h*.37),'tile',TILES,w,5)
+    const door=(b,q)=>put(f,l/2+.35,b,q);m.quad(door(2,y+.9),door(-2,y+.9),door(-2,y+h*.27),door(2,y+h*.27),'bronze',ASHLAR,2,4)
+  }),
   court:each((m,part,h,y,o,i,parts)=>{
     // Temples inside the colonnade of the plan.
     if(i&&part.ring.length===4&&parts[0].holes.length&&inside(parts[0].ring,...middle(part.ring))){podiumTemple(m,frame(part.ring),Math.max(h,15),y);return}
@@ -438,8 +489,12 @@ export const models={
     const deep=inner?(f.w-inner.w)/2:f.w*.33
     const way=d=>Array.from({length:n},(_,i)=>{const t=i/n*tau,[x,,z]=put(f,(f.l/2-d)*Math.cos(t),-(f.w/2-d)*Math.sin(t),0);return [x,z]})
     const bay=h>40?6.8:5
-    loft(m,way,[[0,y-skirt],[0,y,'stone'],...orders(y,h,h>40?3:2,bay,h>40),[2,y+h,'marble'],[2.1,y+h*.9,'stone'],[deep*.18,y+h*.88,'tile'],[deep*.2,y+h*.7,'marble',COLUMNS,4],[deep*.95,y+h*.08,'seat',SEATS],[deep,y+h*.08,'marble'],[deep+.1,y,'red']])
+    // Walls and walks divide the seats: wooden ones on top, two blocks of stone, and broad steps for the chairs of the senators.
+    const blocks=[[deep*.34,y+h*.6,'timber',SEATS],[deep*.35,y+h*.52,'marble',WINDOWS,4,1],[deep*.38,y+h*.515,'paving'],[deep*.6,y+h*.31,'seat',SEATS],[deep*.605,y+h*.27,'marble',WINDOWS,5,1],[deep*.63,y+h*.265,'paving'],[deep*.86,y+h*.13,'seat',SEATS],[deep*.865,y+h*.11,'marble'],[deep*.95,y+h*.085,'marble',SEATS]]
+    loft(m,way,[[0,y-skirt],[0,y,'stone'],...orders(y,h,h>40?3:2,bay,h>40,h>40),[2,y+h,'marble'],[2.1,y+h*.9,'stone'],[deep*.18,y+h*.88,'tile'],[deep*.2,y+h*.7,'marble',COLUMNS,4],...(h>40?blocks:[[deep*.95,y+h*.08,'seat',SEATS]]),[deep,y+h*.08,'marble'],[deep+.1,y,'red']])
     lid(m,{ring:way(deep-.5)},y+.4,'sand')
+    // The gates of the emperor and of the officials, on the short axis, carry chariots.
+    if(h>40)for(const s of [-1,1]){const g={...f,...at2(f,0,s*(f.w/2+1.2))},d=s>0?g:back(g);box(m,d,-4.6,4.6,-1.6,2.6,y-skirt,y+h*.25,'marble');pierced(m,d,-4.6,4.6,2.6,2.9,y-1,y+h*.25,[[0,2.4,y+h*.19]],'marble');cornice(m,d,-4.6,4.6,-1.6,2.9,y+h*.25,.4,.7);for(const a of [-3.6,3.6]){const [x,,z]=put(d,a,3.4,0);column(m,x,z,.5,y,y+h*.25,'marble',10)}chariot(m,{...d,...at2(d,0,.8)},y+h*.25+.7,3.4)}
     // Masts that held the awning.
     if(h>40)way(.6).forEach(([x,z])=>drum(m,x,z,.35,.25,y+h*.93,y+h+5,'wood',3))
   },
@@ -470,12 +525,22 @@ export const models={
     const way=d=>{const r=w/2-d,list=[[-l/2,-r]]
       for(let i=0;i<=n;i++){const t=-Math.PI/2+i/n*Math.PI;list.push([c+r*Math.cos(t),r*Math.sin(t)])}
       list.push([-l/2,r]);return list.map(([a,b])=>{const [px,,pz]=put(f,a,b,0);return [px,pz]}).reverse()}
-    loft(m,way,[[0,y-skirt],...(h>9?orders(y,h,h>18?3:2,6):[[0,y,'stone'],[0,y+h,'stone',ARCADE,6,1]]),[2,y+h,'marble'],[deep*.96,y+h*.1,'seat',SEATS],[deep,y+h*.1,'marble'],[deep+.1,y,'stone']],false)
+    loft(m,way,[[0,y-skirt],...(h>9?orders(y,h,h>18?3:2,6):[[0,y,'stone'],[0,y+h,'stone',ARCADE,6,1]]),[2,y+h,'marble'],...(h>18?[[2.1,y+h*.93,'stone'],[deep*.15,y+h*.9,'tile'],[deep*.16,y+h*.74,'marble',COLUMNS,4],[deep*.5,y+h*.44,'timber',SEATS],[deep*.505,y+h*.4,'marble',WINDOWS,5,1],[deep*.54,y+h*.395,'paving']]:[]),[deep*.96,y+h*.1,'seat',SEATS],[deep,y+h*.1,'marble'],[deep+.1,y,'stone']],false)
     lid(m,{ring:way(deep-.5)},y+.4,'sand')
     // Starting gates, the barrier with its turning posts, and the obelisks.
     if(h>9)box(m,f,-l/2-7,-l/2+7,-w/2,w/2,y-skirt,y+Math.min(9,h*.4),'marble','tile',ORDER,6,Math.min(9,h*.4),y)
     if(o.spina===false)return
-    box(m,f,-l*.28,l*.28,-2.5,2.5,y,y+1.6,'marble');for(const e of [-1,1]){const [px,,pz]=put(f,e*l*.295,0,0);drum(m,px,pz,2.4,.3,y,y+8,'gold',8)}
+    const great=h>18,half=great?3.8:2.5,top=y+Math.min(1.6,h*.2),cone=Math.min(7,h*.6)
+    box(m,f,-l*.28,l*.28,-half,half,y,top,'marble',great?'paving':'marble')
+    // Three gilded cones on a round base at each end.
+    for(const e of [-1,1]){const [px,,pz]=put(f,e*l*.295,0,0);drum(m,px,pz,half+1,half+1,y,top,'marble',18);disc(m,px,pz,half+1,top,'marble',18);for(const [a,b] of [[e*1.7,0],[-e*.9,1.7],[-e*.9,-1.7]]){const [x,,z]=put(f,e*l*.295+a,b,0);drum(m,x,z,1.1,.25,top,top+cone,'gold',10);dome(m,x,z,.42,top+cone-.1,.8,'gold',8)}}
+    if(great){
+      // Basins of water, and between them shrines, statues on columns, and the seven eggs and dolphins that counted the laps.
+      for(const [a,b] of [[-.27,-.235],[-.2,-.165],[-.08,-.02],[.06,.12],[.165,.2],[.235,.27]]){pool(m,{ring:corners(f,l*a,l*b,-half+1,half-1)},top+.12);for(const s of [-1,1])box(m,f,l*a,l*b,s*(half-.7)-.3,s*(half-.7)+.3,top,top+.5,'marble')}
+      for(const [a,tall] of [[-.22,9],[-.145,11],[.135,11],[.22,9]]){const [x,,z]=put(f,l*a,0,0);box(m,{...f,x,z},-1.1,1.1,-1.1,1.1,top,top+1.2,'marble');column(m,x,z,.5,top+1.2,top+tall,'red',10);statue(m,x,z,top+tall,3.2,'gold')}
+      for(const [a,eggs] of [[-.115,true],[.035,false]]){const g={...f,...at2(f,l*a,0)};for(const e of [-3.4,3.4])for(const b of [-1.2,1.2]){const [x,,z]=put(g,e,b,0);column(m,x,z,.3,top,top+5,'marble',8)}box(m,g,-3.9,3.9,-1.6,1.6,top+5,top+5.6,'marble');for(let i=0;i<7;i++)eggs?dome(m,...spot2(g,(i-3)*1.05,0),.36,top+5.6,.95,'marble',8):limb(m,put(g,(i-3)*1.05,-.7,top+5.7),put(g,(i-3)*1.05,.7,top+6.7),.3,.08,'bronze',5)}
+      for(const a of [-.185,.18]){const g={...f,...at2(f,l*a,0)};box(m,g,-1.7,1.7,-1.5,1.5,top,top+3,'marble',null,ASHLAR,1.2,.6);gable(m,g,-2,2,-1.8,1.8,top+3,1.1)}
+    }
     for(const [a,tall] of o.obelisks||[])models.obelisk(m,null,tall,y+1.6,{at:put(f,l*a,0,0)})
   },
   baths:(m,parts,h,y,o)=>{
@@ -495,8 +560,8 @@ export const models={
     const inner=frame(yard.holes[0]),da=(l-inner.l)/2,db=(w-inner.w)/2
     const hall=(g,a,b,rl,rw)=>{if(Math.min(rl,rw)<4)return;box(m,g,a-rl,a+rl,b-rw,b+rw,y+h*.5,y+h*.86,'plaster',null,LATTICE,6,h*.3,y+h*.54);cornice(m,g,a-rl,a+rl,b-rw,b+rw,y+h*.86-.5,.5,.6);pediment(m,g,a-rl-.6,a+rl+.6,b-rw-.6,b+rw+.6,y+h*.86,h*.14)}
     for(const s of [-1,1]){hall(f,s*(l/2-da/2),0,da/2-1.2,w*.15);hall(side(f),s*(w/2-db/2),0,db/2-1.2,l*.12)}
-    const pool=corners(inner,-inner.l*.2,inner.l*.2,-inner.w*.14,inner.w*.14),rim=corners(inner,-inner.l*.2-1,inner.l*.2+1,-inner.w*.14-1,inner.w*.14+1)
-    extrude(m,{ring:rim,holes:[pool]},y-1,y+1,'marble');lid(m,{ring:pool},y+.7,'water')
+    const basin=corners(inner,-inner.l*.2,inner.l*.2,-inner.w*.14,inner.w*.14),rim=corners(inner,-inner.l*.2-1,inner.l*.2+1,-inner.w*.14-1,inner.w*.14+1)
+    extrude(m,{ring:rim,holes:[basin]},y-1,y+1,'marble');pool(m,{ring:basin},y+.7)
   }),
   sheds:each((m,part,h,y)=>{
     const f=frame(part.ring),n=Math.round(f.l/9.7),step=f.l/n
@@ -571,7 +636,7 @@ export const models={
 export const area2=ring=>Math.abs(area(ring))
 export const turnTo=(f,[x,z])=>x*f.ux+z*f.uz<0?back(f):f
 const cypress=[.24,.34,.2],crown=[[.3,.41,.22],[.33,.45,.24]],bush=[[.37,.48,.28],[.42,.53,.31]]
-function trees(m,x,z,r,y,n,h){for(let i=0;i<n;i++)drum(m,x+r*Math.cos(i/n*tau),z+r*Math.sin(i/n*tau),1.5,0,y,y+h,cypress,6)}
+function trees(m,x,z,r,y,n,h){for(let i=0;i<n;i++)tree(m,x+r*Math.cos(i/n*tau),z+r*Math.sin(i/n*tau),y,h*1.3,.1+i*.01)}
 
 /* Lines */
 // Points every few metres along a line, each with the direction there.
@@ -635,7 +700,8 @@ export function aqueduct(m,line,h,ground){
   }
 }
 // half: half the width of the roadway.
-export function bridge(m,line,river,ground,wood,half=4.2){
+// refuges: half-round bays for people on foot above every pier.
+export function bridge(m,line,river,ground,wood,half=4.2,refuges=false){
   const [a,b]=[line[0],line.at(-1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]),f={x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,ux:(b[0]-a[0])/l,uz:(b[1]-a[1])/l}
   const y=Math.max(river+7,Math.min(river+11,(ground(...a)+ground(...b))/2+1)),long=l/2+14,ink=wood?'wood':'stone',p=(e,s,q)=>put(f,e*long,s*half,q),n=Math.max(2,Math.round(2*long/22)),wide=2*long/n
   for(const s of [1,-1]){
@@ -646,9 +712,10 @@ export function bridge(m,line,river,ground,wood,half=4.2){
   // Piers with a sharp edge against the current.
   for(let i=1;i<n;i++){
     const u=-long+i*wide,t=wide*.12,q=(da,b,h)=>put(f,u+da,b,h),h=river+(y-river)*.45
-    for(const s of [1,-1]){const v=[q(-t,s*half,river-3),q(t,s*half,river-3),q(0,s*(half+2.8),river-3)],w=v.map(([x,,z])=>[x,h,z]);for(const [c,d] of s>0?[[0,2],[2,1]]:[[2,0],[1,2]])m.quad(v[c],v[d],w[d],w[c],ink,ASHLAR,2,5);s>0?m.tri(w[0],w[2],w[1],ink):m.tri(w[0],w[1],w[2],ink)}
+    for(const s of [1,-1]){const v=[q(-t,s*half,river-3),q(t,s*half,river-3),q(0,s*(half+2.8),river-3)],w=v.map(([x,,z])=>[x,h,z]);for(const [c,d] of s>0?[[0,2],[2,1]]:[[2,0],[1,2]])m.quad(v[c],v[d],w[d],w[c],ink,ASHLAR,2,5);s>0?m.tri(w[0],w[2],w[1],ink):m.tri(w[0],w[1],w[2],ink)
+      if(refuges){const [x,,z]=put(f,u,s*half,0),r=t*1.05;drum(m,x,z,r*.7,r,h-1,h+2.2,ink,14);drum(m,x,z,r,r,h+2.2,y+1.3,ink,14,ASHLAR,10,(y-h)/.9);disc(m,x,z,r,y+.32,'paving',14)}}
   }
-  m.quad(p(-1,1,y+.3),p(1,1,y+.3),p(1,-1,y+.3),p(-1,-1,y+.3),'paving')
+  m.quad(p(-1,1,y+.3),p(1,1,y+.3),p(1,-1,y+.3),p(-1,-1,y+.3),wood?'wood':'paving',SLABS,Math.round(long),Math.round(half))
   return y
 }
 
@@ -703,7 +770,7 @@ const fronts=['#d9cbaa','#cdbb95','#e0d4b8','#c9b592','#d3c09a','#bfa98a'].map(h
 // A narrow house of a northern city: high roof, its ridge or its gable to the street, chimneys on the walls between neighbours.
 function townhouse(m,f,h,low,y,tint,shape,near){
   const wall=fronts[Math.floor(tint*97)%fronts.length],roof=shape>.8?slates[Math.floor(tint*31)%3]:northern[Math.floor(tint*61)%northern.length],g=shape<.38&&f.w>f.l?side(f):f,{l,w}=g
-  const rise=Math.min(6.5,w*.46),bays=v=>Math.max(1,Math.round(v/2.6)),floors=h/Math.max(1,Math.round(h/3.1)),kind=near?HOUSE:WINDOWS
+  const rise=Math.min(6.5,w*.46),bays=v=>Math.max(1,Math.round(v/2.6)),floors=h/Math.max(1,Math.round(h/3.1)),kind=near?CASEMENT:WINDOWS
   const p=(a,b,q)=>put(g,a*l/2,b*w/2,q),face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,y+h),p(a,b,y+h),wall,kind,bays(long),h/floors,(low-y)/floors,Math.floor(tint*50)*7)
   face(-1,1,1,1,l);face(1,-1,-1,-1,l);face(1,1,1,-1,w);face(-1,-1,-1,1,w)
   gable(m,g,-l/2,l/2,-w/2-(near?.4:0),w/2+(near?.4:0),y+h,rise,roof,wall)
@@ -743,6 +810,12 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2){
       m.quad(eave[j],eave[i],top[i],top[j],roof,TILES,long,d*.6);m.quad(in_[i],in_[j],top[j],top[i],roof,TILES,long,d*.6)
       m.quad(n[i],n[j],in_[j],in_[i],ink,skin,Math.max(1,Math.round((long-2*d)/3.2)),h/floor,0,3)
     }
+    if(greek&&near>1&&w>12){
+      // A porch on wooden posts along one side of the yard.
+      const g=shape<.4?f:back(f),a=l/2-d,b=w/2-d,c=b-Math.min(2.2,b*.7),q=y+h*.62
+      m.quad(put(g,-a,c,q),put(g,-a,b,q+.7),put(g,a,b,q+.7),put(g,a,c,q),roof,TILES,2*a,2.2)
+      for(let i=0;i<4;i++){const [px,,pz]=put(g,(i/3-.5)*(2*a-.6),c+.15,0);drum(m,px,pz,.16,.14,y,q,'wood',4)}
+    }
     balcony()
     return
   }
@@ -759,10 +832,27 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2){
   }else{block(-l/2,l/2,-w/2,w/2,h);cover(-l/2,l/2,-w/2,w/2,h,rise)}
   balcony()
 }
+// Rings of leaves around a trunk: height and radius of each. Its light is that of a round body, so that no edges show.
+function foliage(m,x,z,rows,n,ink,seed){
+  const first=m.count,low=rows[0][0],high=rows.at(-1)[0],mid=(low+high)/2,tall=(high-low)/2,wide=Math.max(...rows.map(r=>r[1]))
+  const at=(j,i)=>{const [y,r]=rows[j],t=(i%n+j*.5)/n*tau,q=r*(1+.17*Math.sin(seed*50+i%n*2.4+j*1.7));return [x+q*Math.cos(t),y,z-q*Math.sin(t)]}
+  for(let j=1;j<rows.length;j++){const from=rows[j][0]-low,h=rows[j][0]-rows[j-1][0];for(let i=0;i<n;i++)m.quad(at(j-1,i),at(j-1,i+1),at(j,i+1),at(j,i),ink,LEAVES,wide*tau/n,from,from-h,i*wide*tau/n)}
+  for(let i=first;i<m.count;i++){
+    const u=(m.at[i*3]-x)/wide,v=(m.at[i*3+1]-mid)/tall*.8+.15,w=(m.at[i*3+2]-z)/wide,l=Math.hypot(u,v,w)||1
+    m.normal[i*4]=Math.round(u/l*127);m.normal[i*4+1]=Math.round(v/l*127);m.normal[i*4+2]=Math.round(w/l*127)
+  }
+}
 export function tree(m,x,z,y,h,kind,near=2){
   // From afar a tree is a small cone or cap.
   if(!near){const pine=kind>=.35&&kind<.6;drum(m,x,z,kind<.35?h*.13:h*.36,0,pine?y+h*.66:y+h*.1,y+h*.95,kind<.35?cypress:pine?crown[1]:bush[1],4);return}
-  if(kind<.35)drum(m,x,z,h*.13,0,y,y+h,cypress,5)
-  else if(kind<.6){drum(m,x,z,h*.03,h*.03,y,y+h*.7,'wood',3);drum(m,x,z,h*.12,h*.42,y+h*.66,y+h*.76,crown[0],6);drum(m,x,z,h*.42,0,y+h*.76,y+h,crown[1],6)}
-  else{drum(m,x,z,h*.2,h*.34,y,y+h*.4,bush[0],6);drum(m,x,z,h*.34,0,y+h*.4,y+h*.85,bush[1],6)}
+  const rows=list=>list.map(([a,r])=>[y+h*a,h*r]),fine=near>1
+  if(kind<.35)foliage(m,x,z,rows(fine?[[.04,.05],[.18,.115],[.5,.125],[.82,.065],[1,.004]]:[[.02,.08],[.35,.13],[1,.004]]),fine?6:5,cypress,kind)
+  else if(kind<.6){
+    // The umbrella of a pine on its bare trunk.
+    drum(m,x,z,h*.03,h*.022,y,y+h*.7,'wood',fine?5:3)
+    foliage(m,x,z,rows(fine?[[.64,.1],[.7,.36],[.8,.43],[.93,.27],[1,.02]]:[[.66,.12],[.77,.42],[1,.03]]),fine?8:6,crown[kind<.47?0:1],kind)
+  }else{
+    drum(m,x,z,h*.035,h*.025,y,y+h*.3,'wood',fine?4:3)
+    foliage(m,x,z,rows(fine?[[.16,.12],[.32,.31],[.54,.36],[.76,.25],[.9,.03]]:[[.14,.18],[.45,.35],[.88,.03]]),fine?7:6,bush[kind<.8?0:1],kind)
+  }
 }

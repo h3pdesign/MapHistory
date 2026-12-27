@@ -6,6 +6,13 @@ export const zurbaran=story('zurbaran',{
   work:'zurbaran-agnus-dei',outline,line:'#d8c8a4',
   artist:['Francisco de Zurbarán','Francisco de Zurbarán'],title:['Agnus Dei','Agnus Dei'],
   parts:['ground','table','lamb','horns','legs'],primed:['#6e5238','#54402c'],under:[[22,17,13],[66,50,36],[128,104,76],[208,188,150]],
+  details:{
+    0:['Oil on canvas, 37.3 by 62 centimetres. It hangs in the Prado in Madrid. The back still bears the wax seals of King Ferdinand VII.','Öl auf Leinwand, 37,3 mal 62 Zentimeter. Das Bild hängt im Prado in Madrid. Auf der Rückseite kleben noch die Wachssiegel von König Ferdinand VII.'],
+    1:['Painters in Seville also painted the wooden figures of saints that carvers made. So Zurbarán learned to make flat things look as if one could take hold of them.','Maler in Sevilla bemalten auch die Holzfiguren der Bildschnitzer. So lernte Zurbarán, Flaches so zu malen, dass man danach greifen möchte.'],
+    3:['The animal is between eight and twelve months old. Until the 18th century Spain guarded its merino sheep strictly and let almost none leave the country.','Das Tier ist acht bis zwölf Monate alt. Bis ins 18. Jahrhundert hütete Spanien seine Merinoschafe streng und ließ kaum eines aus dem Land.'],
+    4:['The writer Antonio Palomino tells of a collector who owned such a lamb by Zurbarán. He valued it more than a hundred living ones.','Der Schriftsteller Antonio Palomino erzählt von einem Sammler, der so ein Lamm von Zurbarán besaß. Es war ihm lieber als hundert lebendige.'],
+    6:['When a halo and a few words were added, the still life became a holy picture. The Prado takes its own version, without both, for the finest of all.','Mit einem Heiligenschein und ein paar Worten wurde aus dem Stillleben ein Andachtsbild. Der Prado hält seine Fassung ohne beides für die schönste.']
+  },
   chapters:[
     ['1598','room','ground',[fuente,seville],
       ['A shopkeeper’s son from Extremadura','Ein Krämersohn aus der Extremadura'],

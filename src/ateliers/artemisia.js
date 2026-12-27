@@ -6,6 +6,13 @@ export const artemisia=story('artemisia',{
   work:'artemisia-self-portrait-as-the-allegory-of-painting',outline,line:'#e2cfa8',
   artist:['Artemisia Gentileschi','Artemisia Gentileschi'],title:['Self-Portrait as the Allegory of Painting','Selbstbildnis als Allegorie der Malerei'],
   parts:['ground','skin','hair','sleeve','lace','bodice','table'],primed:['#7a5c3e','#5f452d'],under:[[26,19,14],[70,51,35],[134,106,76],[214,188,150]],
+  details:{
+    0:['Oil on canvas, 98.6 by 75.2 centimetres. It belongs to the Royal Collection in Britain.','Öl auf Leinwand, 98,6 mal 75,2 Zentimeter. Das Bild gehört der britischen Königlichen Sammlung.'],
+    2:['She learned to read and write only as a grown woman in Florence. Letters by her found in 2011 show a clever business woman, who was often in debt.','Lesen und Schreiben lernte sie erst als Erwachsene in Florenz. 2011 gefundene Briefe zeigen eine kluge Geschäftsfrau, die oft Schulden hatte.'],
+    3:['The silk changes from green to violet. For the handbook such cloth stood for the many colours a painter commands.','Die Seide wechselt von Grün zu Violett. Im Handbuch steht ein solcher Stoff für die vielen Farben, über die ein Maler gebietet.'],
+    4:['She leans on a stone for grinding colours. Paint did not come in tubes. Every morning a helper rubbed powder and oil together on such a slab.','Sie stützt sich auf einen Reibstein. Farbe kam nicht aus der Tube. Jeden Morgen rieb ein Gehilfe auf so einer Platte Pulver und Öl zusammen.'],
+    6:['Below the palette stand the letters A.G.F.: Artemisia Gentileschi made this. In 2023 another picture from her time in London, Susanna, was recognised in the King’s stores.','Unter der Palette stehen die Buchstaben A.G.F.: Artemisia Gentileschi hat es gemacht. 2023 erkannte man im Lager des Königs ein weiteres Bild aus ihrer Londoner Zeit, eine Susanna.']
+  },
   chapters:[
     ['1593','room','ground',[rome],
       ['Trained by her father','Beim Vater gelernt'],

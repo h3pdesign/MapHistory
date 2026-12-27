@@ -6,6 +6,13 @@ export const friedrichMonk=story('friedrichMonk',{
   work:'friedrich-the-monk-by-the-sea',outline,line:'#4a3a2c',
   artist:['Caspar David Friedrich','Caspar David Friedrich'],title:['The Monk by the Sea','Der Mönch am Meer'],
   parts:['ground','light','gloom','sea','dune','monk'],primed:['#cdb48f','#b99c76'],under:[[24,28,42],[56,66,98],[112,124,160],[184,196,214]],
+  details:{
+    0:['Oil on canvas, 1.10 by 1.715 metres. It hangs in the Alte Nationalgalerie in Berlin beside the Abbey among Oak Trees.','Öl auf Leinwand, 1,10 mal 1,715 Meter. Das Bild hängt in der Alten Nationalgalerie in Berlin neben der Abtei im Eichwald.'],
+    1:['Visitors to his studio saw the picture change over two years. Once there was a moon in the sky, once a morning star. In the end he took out everything that tells a story.','Besucher sahen, wie sich das Bild über zwei Jahre veränderte. Einmal stand ein Mond am Himmel, einmal der Morgenstern. Am Ende nahm er alles weg, was etwas erzählt.'],
+    2:['The horizon runs straight from edge to edge, and nothing holds it at the sides. In 1810 that was a shock. The eye finds no place to rest.','Der Horizont läuft gerade von Rand zu Rand, und nichts hält ihn an den Seiten. 1810 war das ein Schock. Das Auge findet keinen Halt.'],
+    5:['In the Abbey a coffin is carried through the snow. Some therefore see in the pair one story: first the monk thinks of death, then he is buried.','Auf der Abtei wird ein Sarg durch den Schnee getragen. Manche sehen in dem Paar darum eine Geschichte: Erst denkt der Mönch an den Tod, dann wird er begraben.'],
+    6:['The text in the newspaper was begun by Clemens Brentano and Achim von Arnim. Kleist changed it so much that they complained. The most famous words are his.','Den Text für die Zeitung begannen Clemens Brentano und Achim von Arnim. Kleist änderte ihn so stark, dass sie sich beschwerten. Die berühmtesten Worte sind von ihm.']
+  },
   chapters:[
     ['1808','room','ground',[greifswald,dresden],
       ['Two pictures from one roll','Zwei Bilder von einer Rolle'],
