@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
-import {addressOf} from './startToday.js'
+import {addressOf,kindOf} from './startToday.js'
 
 const read=async name=>JSON.parse(await readFile(new URL('../'+name,import.meta.url)))
 const {pages}=await read('public/history/manifest.json')
@@ -39,4 +39,8 @@ test('the widget shows the same events as the start page',async()=>{
 test('an event opens on the globe and a birth from the family trees there',()=>{
   assert.equal(addressOf([1912,'Sinking of the Titanic']),'#history?event=1912%20Sinking%20of%20the%20Titanic')
   assert.equal(addressOf([1830,'Birth of Franz Joseph I','','','','l',0,'Q51056']),'#genealogy?person=Q51056')
+})
+test('only a birth is called one',()=>{
+  assert.equal(kindOf([1500,'Birth of Charles V','','','','d'])[0],'Birth')
+  assert.equal(kindOf([1919,'Treaty of Saint-Germain','','','','d'])[0],'Event')
 })

@@ -10,6 +10,8 @@ const topics={b:['Battle','Schlacht','#bb3826'],w:['Naval battle','Seeschlacht',
   i:['Science','Wissen','#1166af'],d:['Birth','Geburt','#ba5074'],l:['Life','Lebensweg','#994c17'],c:['Culture','Kultur','#997216'],t:['Saga','Saga','#8e2a7e']}
 /** Address of an event on the globe, or of a ruler in the family trees. */
 export const addressOf=([year,title,,,,,,person])=>person?links.genealogy+'?person='+person:links.history+'?event='+encodeURIComponent(year+' '+title)
+// The archive also files some treaties and deaths under births.
+export const kindOf=([,title,,,,topic])=>topic==='d'&&!/\bbirth\b|\bborn\b/i.test(title)?['Event','Ereignis']:topics[topic]
 const yearOf=y=>Math.abs(y)+(y<0?t(' BCE',' v. Chr.'):y<1000?t(' CE',' n. Chr.'):'')
 const any=list=>list[Math.floor(Math.random()*list.length)]
 
@@ -64,7 +66,7 @@ export function startToday(groups){
     do{
       if(great&&Math.random()<.5){
         const row=any(great),[year,en,de,place,ort,topic]=row
-        found={kind:topics[topic],name:[en,de],years:()=>yearOf(year)+' · '+t(place,ort),to:addressOf(row),tone:topics[topic][2]}
+        found={kind:kindOf(row),name:[en,de],years:()=>yearOf(year)+' · '+t(place,ort),to:addressOf(row),tone:topics[topic][2]}
       }else found=any(any(groups))
     }while(found.to===last)
     discover()
