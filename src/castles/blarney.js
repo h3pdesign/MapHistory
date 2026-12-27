@@ -30,10 +30,17 @@ function more(k,ground,p){
         ...rows(south,[[5.5,[5.6],big],[12.9,[5.4],three],[16.9,[5.6],three],[21.2,[5.8],two]]),
         ...rows(east,[[6.8,[7.6,14.8],two],[13.8,[9],two],[17.6,[8.7],two],[21.4,[8.2,14.4],two],[9.2,[20.4],thin],[11.2,[13.2],{...thin,h:.8}],[12.4,[20],thin],[13.2,[15.2],{...thin,h:1.9}],[15.6,[19.7],thin],[16.4,[16.4],thin],[18.8,[15.8,19.4],thin],[21.8,[19.5],thin]]),
         ...rows(west,[[8,[6,13.4],two],[13.4,[12.6,17.4],three],[17.6,[11.4,17],two],[21.2,[9.4,16.6],two],[5,[3.4],thin],[10.6,[4],thin],[15.4,[3.4],thin]]),
-        ...rows(north,[[4,[3.2],thin],[8.4,[3,9.4],thin],[12.6,[3.4,9.6],two],[17,[3.2,9.2],two],[21,[6.4],thin]])]})
+        ...rows(north,[[21.2,[4.2],{...two,w:.38,h:2.2}],[20,[10.6],{...two,w:.42,h:1.7}],[18,[2,8.2],thin],[17.4,[4],thin],[13.4,[2,4],{...thin,h:1.6}],[12.8,[6],{...big,w:.75,h:.65}],[12.4,[8.3],thin],[11.6,[10.9],{...thin,h:1.6}],[10,[5.9],{...big,w:.9,h:.6}],[9.3,[2,8.3],thin],[8.6,[4],thin],[6.9,[8.2],{...thin,h:.8}],[5.9,[2,3.9],thin],[4.4,[6.1],{...big,w:1.2,h:1.1}],[5.5,[9],{...big,w:.7,h:1.4}],[3.8,[12.1],{...big,w:.75,h:.75}],[1,[3.4],{...two,w:.3,h:.95}],[-.8,[4.8],{...thin,w:.42,h:2.6}]])]})
       crest(south,-.75,2*E+.75,W);crest(east,-.75,15.6,W);crest(west,5.8,2*N+.75,W)
-      // The older tower at the northern end: walls straight up, their battlements low and worn.
-      crest(east,15.3,2*N,W-.05,{out:0,high:2.6,step:2.8,corbels:false});crest(north,0,2*E,W-.05,{out:0,high:2.6,step:2.8,corbels:false});crest(west,0,6.1,W-.05,{out:0,high:2.6,step:2.8,corbels:false})
+      // The older tower at the northern end: its battlements are broken, highest at the corner in the north-east.
+      const worn=(p,q,tops)=>{const [a,b]=[g(...p),g(...q)];line(a,b,.7,tops.map(([t,h])=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,W+h]),{rag:.35,step:.75,foot:W-.05})}
+      worn([4.6,E-.35],[N,E-.35],[[0,2.6],[.3,1.7],[.5,3.4],[.8,4.4],[1,4.8]]);worn([N-.35,E],[N-.35,-E],[[0,4.8],[.13,4.4],[.2,3.6],[.27,2.2],[.34,2],[.39,3.6],[.5,3.8],[.56,2.8],[.62,1.3],[.8,1.2],[.9,1.6],[1,2.4]]);worn([N,.35-E],[-5,.35-E],[[0,2.4],[.2,1.4],[.6,2],[1,2.4]])
+      // The capped head of a stair, and the bay window of the Earl’s bedroom on its three corbels.
+      const [cx,cz]=g(N-4.2,-3.4);k.solid(arc(cx,cz,1.25,0,360,10),W-.05,W+3.4);k.cone(cx,cz,1.4,.35,W+3.4,W+4.5,10)
+      const bay=(a,b,o,i=.2)=>[north.at(a,o),north.at(b,o),north.at(b,i),north.at(a,i)],pane={...two,n:3,w:.42,h:1.5,back:'dark',deep:.3,sill:false,hood:undefined}
+      loose(TRIM,PLAIN,()=>{k.solid(bay(9.6,11.6,1.95),4.6,7.8,{openings:rows(face(north.at(9.6,1.95),north.at(11.6,1.95)),[[5.95,[1],pane]])});k.solid(bay(9.45,11.75,2.1),7.8,8.05);k.solid(bay(9.5,11.7,2.05),5.6,5.75)
+        for(const u of [9.75,10.6,11.45]){const v=(d,o,h)=>{const [x,z]=north.at(u+d,o);return [x,h,z]},l0=v(-.08,1.1,2.8),l1=v(.08,1.1,2.8),p0=v(-.16,1.9,4.4),p1=v(.16,1.9,4.4),r0=v(-.16,.8,4.62),r1=v(.16,.8,4.62),t0=v(-.16,1.9,4.62),t1=v(.16,1.9,4.62);k.quad(l0,l1,p1,p0);k.quad(p0,p1,t1,t0);tri(l1,r1,p1);tri(r1,t1,p1);tri(l0,p0,r0);tri(r0,p0,t0)}})
+      loose(ROOF,SLATE,()=>k.solid(bay(9.5,11.7,2.05),8.05,8.6))
       // A chimney with an arch stands on the walk.
       const c=frame(...g(.4,4.6),345.1);k.solid(rect(c,2,.8),W,W+2.6);for(const s of [-.75,.75])k.solid(rect(frame(...at(c,s,0),345.1),.5,.8),W+2.6,W+4);k.solid(rect(c,2.2,.95),W+4,W+4.4)
     })
@@ -52,7 +59,7 @@ function more(k,ground,p){
       loose(TRIM,PLAIN,()=>{k.band(top,0,k.lengthOf(top,true),-.5,.22,13.8,14.2,{closed:true});k.band(top,0,k.lengthOf(top,true),-.05,.12,13.2,13.35,{closed:true})});u({ink:'#8f9c8b',kind:PLAIN},()=>k.cone(x,z,2.2,.2,14.2,14.5,16))
       // What stands of the house: a tall stump beside the stairs and the bowed end above the slope.
       line([20.8,-6.8],[16.6,-5.2],1.5,[[20.8,-6.8,9.4],[18.4,-5.9,8],[16.6,-5.2,3.4]],{rag:.5,step:.8,windows:[[18.6,-6,-2.6,1,2.6,'rect']]})
-      const bow=[[8,-14.2],[8.6,-17],[9.9,-18.1],[13,-18.8],[15.3,-18.1],[16.6,-16.1],[17.2,-12.6],[17.7,-9],[20.4,-7.4]],tops=[1.8,2.8,3.6,4,3.4,2.6,2,1.8,2.6];for(let i=0;i<bow.length-1;i++){const [a,b]=[bow[i],bow[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],e=.3/l;line([a[0]-(b[0]-a[0])*e,a[1]-(b[1]-a[1])*e],[b[0]+(b[0]-a[0])*e,b[1]+(b[1]-a[1])*e],.9,[[...a,tops[i]],[...b,tops[i+1]]],{rag:.7,step:.9,sink:2.6,windows:l>3&&i<7?[[...mid,-1.6,1,2,'rect']]:[]})}
+      const bow=[[8,-14.2],[8.6,-17],[9.9,-18.1],[13,-18.8],[15.3,-18.1],[16.6,-16.1],[17.2,-12.6],[17.7,-9],[20.4,-7.4]],tops=[2.4,3.6,4.4,4.8,4.6,4.2,3,2.4,2.6];for(let i=0;i<bow.length-1;i++){const [a,b]=[bow[i],bow[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],e=.3/l;line([a[0]-(b[0]-a[0])*e,a[1]-(b[1]-a[1])*e],[b[0]+(b[0]-a[0])*e,b[1]+(b[1]-a[1])*e],.9,[[...a,tops[i]],[...b,tops[i+1]]],{rag:.7,step:.9,sink:2.6,windows:i===3?[[...mid,ground(13,-19.6)+.3,1.3,2.4,'round','dark']]:[]})}
       // The wall that holds the yard above the lower lawn in the east.
       line([15.4,5.2],[16.2,.6],1.3,[[15.4,5.2,6.2],[16.2,.6,3.6]],{rag:.5,step:.9,sink:4});line([16.2,.8],[17,-5],1.3,[[16.2,.8,3.2],[17,-5,.8]],{rag:.5,step:.9,sink:4});line([17,-4.8],[17.7,-9.4],1.2,[[17,-4.8,.8],[17.7,-9,1.6]],{rag:.5,step:.9,sink:4})
       line([5.6,-7.2],[5.3,-11.6],1,[[5.6,-7.2,5],[5.3,-11.6,3.4]],{rag:.5});line([5.3,-11.6],[8.4,-12.6],1,[[5.3,-11.6,3.4],[8.4,-12.6,4.2]],{rag:.5})
@@ -65,14 +72,14 @@ function more(k,ground,p){
     })
   })
   // The rock below the northern and western side.
-  u({ink:'#8d877b',kind:PLAIN},()=>{for(const [x,z,l,w,t,h] of [[-5,-9,9,5,75,-.4],[2,-11.4,8,5,75,-1],[-11,-1,7,5,345,-1.4],[-9,8,8,4.6,345,-1.8],[-9.6,-6,6,5,30,-.8]])crag(x,z,l,w,t,Math.min(ground(x,z),-6)-2.5,h,{lean:.35,n:9,rows:4,tip:.5})})
+  u({ink:'#8d877b',kind:PLAIN},()=>{for(const [x,z,l,w,t,h] of [[-5,-9.5,9,5.4,75,-1.6],[2.5,-12.4,8,5,75,-1.8],[-1,-14.5,6,3.4,60,-5],[-9,-13,5,4,20,-6],[-11,-1,7,5,345,-1.4],[-9,8,8,4.6,345,-1.8],[-11,-7,6,5,30,-2.4]])crag(x,z,l,w,t,Math.min(ground(x,z),-6)-6,h,{lean:.35,n:11,rows:6,tip:.55})})
   for(const q of [[14.8,16.4],[16,17],[23,18],[-4,24],[30,-2],[-3,-25],[8,-22]])person(...q)
 }
 
 export const castle=surveyed({
   id:'blarney',name:['Blarney Castle','Blarney Castle'],place:['Ireland','Irland'],spot:[-8.5709,51.9291],zero:45,survey:200,reach:140,office:'ie',seed:13,woods:[420,.04],
   // For scripts/castle_lidar.py, which reads this line as JSON.
-  scan:{"own":[[-13,-13],[2,-22],[16,-22],[28,-10],[24,2],[22,10],[12,18],[-2,21],[-8,18]],"rise":[[2,4,0.4],[-1,20,0.2],[12,18,0],[17,13,-0.1],[23,14,-1.4],[15,1,0],[15.4,-6,-0.4],[18.6,0,-5],[19,-6,-5.2],[20,6,-3.4],[24,2,-5.4],[28,-8,-5.8],[14,-12,-1.6],[14,-20,-6],[24,-14,-6],[4,-9,-1.6],[-9,-6,-3.4],[-11,8,-3],[-9,18,-0.8],[-6,-14,-7.6],[6,-20,-8.4],[-16,0,-6.6],[-20,14,-3.6],[-3,-24,-9.6],[22,-23,-8.6],[37,-17,-7.4],[47,-23,-7.4],[-37,-18,-9.4],[-60,-14,-9.4],[-60,2,-7.4],[-26,-5,-7.6],[-27,22,-2],[-55,30,-1.6],[0,40,1],[30,34,-1.4],[52,40,-1.6],[52,10,-5.6],[63,0,-6],[40,0,-6],[34,14,-4.4],[60,-30,-11],[20,-37,-13],[-10,-40,-13.6],[-24,-32,-13.6],[-62,-30,-14],[0,-54,-11.4],[30,-56,-10.6],[60,-60,-9.6],[-40,-60,-14.2],[-40,60,2],[20,70,2.4]],"paving":[[[-3,18],[10,17],[20,12],[24,20],[8,23],[-3,23]]]},
+  scan:{"own":[[-13,-13],[2,-22],[16,-22],[28,-10],[24,2],[22,10],[12,18],[-2,21],[-8,18]],"rise":[[2,4,0.4],[-1,20,0.2],[12,18,0],[17,13,-0.1],[23,14,-1.4],[15,1,0],[15.4,-6,-0.4],[18.6,0,-5],[19,-6,-5.2],[20,6,-3.4],[24,2,-5.4],[28,-8,-5.8],[14,-12,-1.6],[14,-21,-12.6],[25,-15,-9.4],[4,-9,-1.4],[-9,-6,-3.4],[-11,8,-3],[-9,18,-0.8],[-5,-17,-12.4],[6,-21,-12.8],[-16,0,-6.6],[-20,14,-3.6],[-3,-25,-13.4],[22,-24,-12.6],[37,-18,-10],[47,-23,-9.4],[-37,-18,-12.4],[-60,-14,-11.4],[-60,2,-7.4],[-26,-5,-8.6],[-27,22,-2],[-55,30,-1.6],[0,40,1],[30,34,-1.4],[52,40,-1.6],[52,10,-5.6],[63,0,-6],[40,0,-6],[34,14,-4.4],[60,-30,-13],[20,-37,-14.2],[-10,-40,-14.4],[-24,-32,-14.4],[-62,-30,-14],[0,-54,-14],[30,-56,-13.6],[60,-60,-13],[-40,-60,-14.2],[-40,60,2],[20,70,2.4]],"paving":[[[-3,18],[10,17],[20,12],[24,20],[8,23],[-3,23]]]},
   soil:{uGrass:'#5e8038',uDry:'#83924f',uSoil:'#7a705a',uRock:'#8b8579',uTree:'#436030',uPath:'#aca492'},air:['#86a9c9','#dfe6e8'],sun:[205,40],
   clear:(x,z)=>z>-14&&z<64&&x>-16&&x<60&&!(z<10&&x<16),
   look:{wall:['#cfc6b1',PLAIN],roof:['#5f6468',SLATE],trim:'#e8e2d2',eaves:.3,windows:{wide:1,high:1.4,every:3.2,story:2.8}},more,
@@ -80,13 +87,13 @@ export const castle=surveyed({
   stages:[[2025,['Today','Heute'],['The tower of the MacCarthy on its rock, with the ruins of a later house beside it.','Der Turm der MacCarthy auf seinem Felsen, daneben die Ruinen eines späteren Hauses.']]],
   home:[[8,9,3],140,2,66],mini:{view:[[4,8,2],150,22,110],foot:-14},
   sights:[
-    [['Entrance in the south','Eingang im Süden'],[6,11,10],168,3,48],[['East side and the Court','Ostseite und The Court'],[11,8,-2],80,4,60],[['From the river','Vom Fluss'],[2,6,0],12,2,84],[['West side on the rock','Westseite auf dem Fels'],[0,8,4],272,4,66],
+    [['Entrance in the south','Eingang im Süden'],[6,11,10],168,3,48],[['East side and the Court','Ostseite und The Court'],[11,8,-2],80,4,60],[['From the river','Vom Fluss'],[4,5,-6],30,-4,74],[['West side on the rock','Westseite auf dem Fels'],[0,8,4],272,4,66],
     [['Battlements with the Blarney Stone','Zinnen mit dem Stein von Blarney'],[4,24,12],175,24,34],[['Stair tower with brick lantern','Treppenturm mit Ziegellaterne'],[20,5,-8],100,4,34],[['From above','Von oben'],[4,4,0],160,55,130]
   ],
   story:[
     ['Cormac MacCarthy, lord of Muskerry, built the present castle in 1446. Two older ones are said to have stood here, the first of timber. Queen Elizabeth I is said to have called the endless polite excuses of its lord nothing but Blarney, and the word came to mean flattering talk.','Cormac MacCarthy, Herr von Muskerry, baute die heutige Burg 1446. Zwei ältere sollen hier gestanden haben, die erste aus Holz. Königin Elisabeth I. soll die endlosen höflichen Ausreden ihres Herrn „Blarney“ genannt haben, und das Wort steht seither für schmeichelnde Rede.'],
     ['In 1646 Lord Broghill took the castle with his guns for the English Parliament. The MacCarthy got it back and lost it for good after the battle of the Boyne in 1690. The Jefferyes family bought it in the early 18th century. Through marriage it came to the Colthurst family, who built Blarney House nearby in 1874.','1646 nahm Lord Broghill die Burg mit seinen Kanonen für das englische Parlament ein. Die MacCarthy erhielten sie zurück und verloren sie nach der Schlacht am Boyne 1690 endgültig. Anfang des 18. Jahrhunderts kaufte sie die Familie Jefferyes. Durch Heirat kam sie an die Familie Colthurst, die 1874 in der Nähe Blarney House baute.']
   ],
-  about:['Outlines come from OpenStreetMap. No open laser scan could be read for this place, so heights are scaled from photographs, one to two metres off, and the rock and the ground are estimated. The south and east sides and the stair tower follow photographs, most windows of the other two sides are estimated. The inside of the tower is only an empty shaft here.','Die Umrisse stammen aus OpenStreetMap. Für diesen Ort ließ sich kein offener Laserscan lesen, daher sind die Höhen aus Fotografien abgemessen, auf ein bis zwei Meter genau, und Fels und Gelände sind geschätzt. Süd- und Ostseite sowie der Treppenturm folgen Fotografien, die meisten Fenster der beiden anderen Seiten sind geschätzt. Das Innere des Turms ist hier nur ein leerer Schacht.'],
+  about:['Outlines come from OpenStreetMap. No open laser scan could be read for this place, so heights are scaled from photographs, one to two metres off, and the rock and the ground are estimated. The south, east and north sides and the stair tower follow photographs, most windows of the west side are estimated. The inside of the tower is only an empty shaft here.','Die Umrisse stammen aus OpenStreetMap. Für diesen Ort ließ sich kein offener Laserscan lesen, daher sind die Höhen aus Fotografien abgemessen, auf ein bis zwei Meter genau, und Fels und Gelände sind geschätzt. Süd-, Ost- und Nordseite sowie der Treppenturm folgen Fotografien, die meisten Fenster der Westseite sind geschätzt. Das Innere des Turms ist hier nur ein leerer Schacht.'],
   sources:[['Blarney Castle, history and tour','https://blarneycastle.ie/pages/explore-blarney-castle'],['Journal of the Cork Historical and Archaeological Society, 1896','https://www.corkhist.ie/wp-content/uploads/jfiles/1896/b1896-086.pdf']]
 })
