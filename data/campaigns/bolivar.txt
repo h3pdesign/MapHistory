@@ -146,13 +146,14 @@ V a 1821 | Urdaneta | Urdaneta | April–June 1821 | April–Juni 1821 | Maracai
 S r 1821 | La Torre’s retreat | La Torres Rückzug | June 1821 | Juni 1821 | Carabobo -68.17,10.01; Valencia -68.01,10.18; PuertoCabello -68.01,10.48
 
 = quito1822 | 1821-1822 | -78.3,0.3,30 | 1821–22 Sucre and Bolívar free Quito | 1821–22 Sucre und Bolívar befreien Quito
-V s 1821 | Sucre by sea to Guayaquil | Sucre auf See nach Guayaquil | April–May 1821 | April–Mai 1821 | Popayán -76.61,2.44; Cali -76.53,3.44; Buenaventura -77.08,3.88; -78.6,3.2; -80.8,0.8; -81.4,-1.6; -80.6,-2.9; Guayaquil -79.88,-2.19
+V s 1821 | Sucre by sea to Guayaquil | Sucre auf See nach Guayaquil | April–May 1821 | April–Mai 1821 | Buenaventura -77.08,3.88; -78.6,3.2; -80.8,0.8; -81.4,-1.6; -80.6,-2.9; Guayaquil -79.88,-2.19
 V a 1821 | Sucre’s first advance | Sucres erster Vorstoß | August–September 1821 | August–September 1821 | Guayaquil -79.88,-2.19; Yaguachi -79.69,-2.10; Ambato -78.62,-1.25
 V a 1822 | Sucre to Pichincha | Sucre zum Pichincha | January–May 1822 | Januar–Mai 1822 | Guayaquil -79.88,-2.19; Machala -79.96,-3.26; Saraguro -79.24,-3.62; Cuenca -79.00,-2.90; Riobamba -78.65,-1.67; Ambato -78.62,-1.25; Latacunga -78.62,-0.93; Pichincha -78.53,-0.22; Quito -78.51,-0.22
 P a 1822 | Peruvian and Argentine division | Peruanische und argentinische Division | January–May 1822 | Januar–Mai 1822 | Trujillo -79.03,-8.11; Piura -80.63,-5.19; Loja -79.20,-3.99; Saraguro -79.24,-3.62; Cuenca -79.00,-2.90; Riobamba -78.65,-1.67
 V a 1822 | Bolívar over Bomboná | Bolívar über Bomboná | January–June 1822 | Januar–Juni 1822 | Bogotá -74.07,4.60; Cali -76.53,3.44; Popayán -76.61,2.44; Patía -77.05,2.10; Bomboná -77.47,1.18; Pasto -77.28,1.21; Ibarra -78.12,0.35; Quito -78.51,-0.22
 V a 1822 | Bolívar to Guayaquil | Bolívar nach Guayaquil | July 1822 | Juli 1822 | Quito -78.51,-0.22; Latacunga -78.62,-0.93; Ambato -78.62,-1.25; Riobamba -78.65,-1.67; Yaguachi -79.69,-2.10; Guayaquil -79.88,-2.19
 A s 1822 | San Martín to the meeting | San Martín zum Treffen | July 1822 | Juli 1822 | Callao -77.15,-12.06; -79.8,-8.6; -81.8,-5; -80.8,-3; Guayaquil -79.88,-2.19
+V a 1821 | Sucre to the Pacific coast | Sucre zur Pazifikküste | April 1821 | April 1821 | Popayán -76.61,2.44; Cali -76.53,3.44; Buenaventura -77.08,3.88
 
 = intermedios1823 | 1822-1823 | -72.5,-16.5,24 | 1822–23 Defeats in southern Peru | 1822–23 Niederlagen in Südperu
 A s | Alvarado’s landing | Alvarados Landung | October–December 1822 | Oktober–Dezember 1822 | Callao -77.15,-12.06; -77.8,-14.5; -74,-18.6; Arica -70.33,-18.48
