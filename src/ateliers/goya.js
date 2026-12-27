@@ -6,6 +6,13 @@ export const goya=story('goya',{
   work:'goya-the-third-of-may-1808',outline,line:'#e2d6bc',
   artist:['Francisco de Goya','Francisco de Goya'],title:['The Third of May 1808','Der 3. Mai 1808'],
   parts:['ground','hill','city','floor','crowd','dead','soldiers','martyr','lantern'],primed:['#8a5f42','#6e4831'],under:[[26,20,16],[62,45,32],[122,94,64],[204,180,134]],
+  details:{
+    0:['Oil on canvas, 2.68 by 3.47 metres. It hangs in the Prado in Madrid beside its companion, the 2nd of May.','Öl auf Leinwand, 2,68 mal 3,47 Meter. Das Bild hängt im Prado in Madrid neben seinem Gegenstück, dem 2. Mai.'],
+    1:['The place is the hill of Príncipe Pío. The dead lay there for days, until monks buried 43 of them. Their little cemetery near the river still exists.','Der Ort ist der Hügel Príncipe Pío. Die Toten lagen dort tagelang, bis Mönche 43 von ihnen begruben. Ihr kleiner Friedhof am Fluss besteht noch.'],
+    3:['At the same time Goya made more than eighty etchings, the Disasters of War. He never dared to publish them. They came out in 1863, 35 years after his death.','Zur selben Zeit schuf Goya mehr als achtzig Radierungen, die Schrecken des Krieges. Er wagte nie, sie herauszugeben. Sie erschienen erst 1863, 35 Jahre nach seinem Tod.'],
+    6:['Goya had stayed at court under the French king and had even painted a medallion for him. After the war he had to answer for it before a commission, which cleared him.','Goya war unter dem französischen König am Hof geblieben und hatte sogar ein Medaillon für ihn gemalt. Nach dem Krieg musste er sich dafür verantworten und wurde freigesprochen.'],
+    7:['Until 2008 the missing pieces at the left edge were simply filled with a red-brown tone, as a memory of the war. Then they were painted in after old photographs.','Bis 2008 waren die Fehlstellen am linken Rand nur rotbraun gefüllt, als Erinnerung an den Krieg. Dann ergänzte man sie nach alten Fotografien.']
+  },
   chapters:[
     ['1746','room','ground',[fuendetodos,madrid],
       ['From Aragon to the king’s court','Aus Aragón an den Hof des Königs'],

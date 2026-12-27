@@ -6,6 +6,13 @@ export const rubens=story('rubens',{
   work:'rubens-the-honeysuckle-bower',outline,line:'#3a2a1e',
   artist:['Peter Paul Rubens','Peter Paul Rubens'],title:['The Honeysuckle Bower','Die Geißblattlaube'],
   parts:['ground','leaves','grass','peter','isabella','skirt','head','hands'],primed:['#cdb88e','#b39c70'],under:[[34,28,20],[80,64,42],[142,114,76],[208,180,136]],
+  details:{
+    0:['Oil on canvas, later glued onto wood, 178 by 136.5 centimetres. It hangs in the Alte Pinakothek in Munich.','Öl auf Leinwand, später auf Holz geklebt, 178 mal 136,5 Zentimeter. Das Bild hängt in der Alten Pinakothek in München.'],
+    1:['The bride’s father, Jan Brant, was a friend of Rubens’ brother Philip and a lover of ancient books. Philip was married to a sister of Isabella’s mother.','Der Brautvater Jan Brant war ein Freund von Rubens’ Bruder Philipp und liebte antike Bücher. Philipp war mit einer Schwester von Isabellas Mutter verheiratet.'],
+    2:['In German honeysuckle is called Jelängerjelieber: the longer, the dearer. The plant blooms in June, but the wedding was in October.','Im Deutschen heißt Geißblatt auch Jelängerjelieber, und das passt genau. Es blüht im Juni, die Hochzeit aber war im Oktober.'],
+    5:['A year earlier such a couple would have been painted on two panels, each alone. Rubens puts them into one picture, in the open air and full length, as was done for princes.','Ehepaare malte man sonst meist auf zwei Tafeln, jeden für sich. Rubens setzt sie in ein Bild, ins Freie und in ganzer Figur wie Fürsten.'],
+    6:['In 1630, aged 53, he marries again: Hélène Fourment, sixteen. He paints her many times, but never again himself as young and open as here.','1630, mit 53, heiratet er wieder: Hélène Fourment, sechzehn. Er malt sie oft, sich selbst aber nie wieder so jung und offen wie hier.']
+  },
   chapters:[
     ['1608','room','ground',[antwerp,mantua,rome],
       ['Home from Italy','Heim aus Italien'],

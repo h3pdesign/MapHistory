@@ -6,6 +6,13 @@ export const raphael=story('raphael',{
   work:'raphael-sistine-madonna',outline,line:'#40301f',
   artist:['Raphael','Raffael'],title:['Sistine Madonna','Sixtinische Madonna'],
   parts:['ground','curtain','clouds','sixtus','barbara','cloak','robe','madonna','child','angels'],primed:['#e6dcc8','#d6c9b0'],under:[[58,44,32],[112,90,66],[168,144,112],[222,206,178]],
+  details:{
+    0:['Oil on canvas, about 2.70 by 2.01 metres. It hangs in the Gemäldegalerie Alte Meister in Dresden, on a wall of its own.','Öl auf Leinwand, etwa 2,70 mal 2,01 Meter. Das Bild hängt in der Gemäldegalerie Alte Meister in Dresden, an einer eigenen Wand.'],
+    1:['It has nothing to do with the Sistine Chapel. The name comes from Saint Sixtus, a pope of the third century who died for his faith. His relics were kept in Piacenza.','Mit der Sixtinischen Kapelle hat es nichts zu tun. Der Name kommt vom heiligen Sixtus, einem Papst des 3. Jahrhunderts, der für seinen Glauben starb. Seine Reliquien lagen in Piacenza.'],
+    2:['The sill at the bottom belongs to our world. On it stand the tiara and the elbows of the angels. So the vision seems to begin right behind the altar.','Die Brüstung unten gehört zu unserer Welt. Auf ihr stehen die Tiara und die Ellbogen der Engel. So beginnt die Erscheinung scheinbar gleich hinter dem Altar.'],
+    5:['No sketch for the whole picture has come down to us. That is rare with Raphael, who usually prepared everything on paper.','Keine Skizze für das ganze Bild ist erhalten. Das ist selten bei Raffael, der sonst alles auf Papier vorbereitete.'],
+    7:['For the monks in Piacenza a copy was painted, which still hangs in their church. In 1822 Jakob Schlesinger traced the original in full size, and German Romantics revered it like a relic.','Für die Mönche in Piacenza wurde eine Kopie gemalt, die noch in ihrer Kirche hängt. 1822 pauste Jakob Schlesinger das Original in voller Größe ab. Die deutschen Romantiker verehrten es wie eine Reliquie.']
+  },
   chapters:[
     ['1483','room','ground',[urbino,florence,rome],
       ['A painter’s son from Urbino','Ein Malersohn aus Urbino'],

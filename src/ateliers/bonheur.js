@@ -6,6 +6,13 @@ export const bonheur=story('bonheur',{
   work:'bonheur-the-horse-fair',outline,line:'#3a2a1c',
   artist:['Rosa Bonheur','Rosa Bonheur'],title:['The Horse Fair','Der Pferdemarkt'],
   parts:['ground','trees','ground2','far','dark','bay','rear','grey','men'],primed:['#d8ccb4','#c6b898'],under:[[44,33,24],[96,76,54],[152,128,94],[212,192,156]],
+  details:{
+    0:['Oil on canvas, 2.45 by 5.07 metres. It hangs in the Metropolitan Museum in New York.','Öl auf Leinwand, 2,45 mal 5,07 Meter. Das Bild hängt im Metropolitan Museum in New York.'],
+    1:['A doctor had to support the permit, and it was good for six months. One of 1857 still exists. The rule itself was lifted only in 2013.','Die Erlaubnis musste ein Arzt mittragen, und sie galt sechs Monate. Eine von 1857 ist noch erhalten. Die Vorschrift selbst wurde erst 2013 aufgehoben.'],
+    3:['The Percherons pulled the omnibuses of Paris. Every coach needed several teams a day. The market was a kind of car dealer for the whole city.','Percherons zogen die Pferdebusse von Paris. Jeder Wagen brauchte am Tag mehrere Gespanne. Der Markt war so etwas wie ein Autohändler für die ganze Stadt.'],
+    6:['For the engraver she painted a smaller version, 1.20 metres high. It hangs in the National Gallery in London. The dealer Ernest Gambart made the picture famous with prints.','Für den Kupferstecher malte sie eine kleinere Fassung, 1,20 Meter hoch. Sie hängt in der National Gallery in London. Der Händler Ernest Gambart machte das Bild mit Drucken berühmt.'],
+    7:['In 1889 Buffalo Bill came to Paris with his show. She drew his riders and bison and painted him on his white horse.','1889 kam Buffalo Bill mit seiner Schau nach Paris. Sie zeichnete seine Reiter und Bisons und malte ihn auf seinem Schimmel.']
+  },
   chapters:[
     ['1822','room','ground',[bordeaux,paris],
       ['A girl who draws animals','Ein Mädchen, das Tiere zeichnet'],

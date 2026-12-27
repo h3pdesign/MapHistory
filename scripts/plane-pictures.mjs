@@ -25,7 +25,7 @@ async function worker(){
         // Drawn three times as large and made smaller, so that lines stay fine.
         host.style.cssText=`width:${w*3}px;height:${h*3}px`
         const stage=planeStage(host,buildPlane(id),{still:true})
-        kind==='wall'?stage.view(36,17,.95):stage.above()
+        kind==='wall'?stage.view(36,17,id==='me262'?.85:.95):stage.above()
         const small=Object.assign(document.createElement('canvas'),{width:w,height:h}),c=small.getContext('2d')
         c.imageSmoothingQuality='high';c.drawImage(stage.canvas,0,0,w,h);stage.dispose()
         return small.toDataURL('image/webp',kind==='wall'?.8:.86)

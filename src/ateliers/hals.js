@@ -7,6 +7,13 @@ export const hals=story('hals',{
   artist:['Frans Hals','Frans Hals'],title:['The Laughing Cavalier','Der lachende Kavalier'],
   maps:['holland'],
   parts:['ground','coat','sleeve','collar','lace','face','hat'],primed:['#c8b18a','#ae966c'],under:[[28,26,24],[72,64,52],[134,118,92],[206,188,154]],
+  details:{
+    0:['Oil on canvas, 83 by 67 centimetres. It hangs in the Wallace Collection in London. In Latin stands on it: aged 26, in the year 1624.','Öl auf Leinwand, 83 mal 67 Zentimeter. Das Bild hängt in der Wallace Collection in London. Auf Latein steht darauf: im Alter von 26, im Jahr 1624.'],
+    2:['Black was the most expensive colour for cloth, and Haarlem lived from cloth. A buyer there could tell at a glance what such a sash had cost.','Schwarz war die teuerste Farbe für Stoff, und Haarlem lebte vom Tuch. Ein Käufer dort sah sofort, was so eine Schärpe gekostet hatte.'],
+    3:['Among the signs are also the staff and the winged hat of Mercury, the god of merchants, and horns of plenty. They speak for a man of business who hopes for luck.','Unter den Zeichen sind auch Stab und Flügelhut von Merkur, dem Gott der Kaufleute, und Füllhörner. Sie passen zu einem Geschäftsmann, der auf Glück hofft.'],
+    5:['We look up at him a little, and his arm comes towards us. That gives him his pride. At normal height the picture would tell a much quieter story.','Wir sehen ein wenig zu ihm auf, und sein Arm kommt uns entgegen. Das macht ihn so stolz. Auf Augenhöhe wäre das Bild viel stiller.'],
+    7:['The title came up only around 1888, in the press. By the will of the family the Wallace Collection lent nothing for more than a hundred years. In 2023 the Cavalier travelled for the first time.','Der Titel kam erst um 1888 auf. Mehr als hundert Jahre verlieh die Wallace Collection nach dem Willen der Familie nichts. 2023 ging der Kavalier zum ersten Mal auf Reisen.']
+  },
   chapters:[
     ['1585','room','ground',[antwerp,haarlem],
       ['Refugees from the south','Flüchtlinge aus dem Süden'],

@@ -6,6 +6,13 @@ export const stubbs=story('stubbs',{
   work:'stubbs-whistlejacket',outline,line:'#4a3826',
   artist:['George Stubbs','George Stubbs'],title:['Whistlejacket','Whistlejacket'],
   parts:['ground','tail','body','legs','head'],primed:['#d2c6a6','#beb08a'],under:[[44,30,18],[96,66,38],[152,116,72],[212,186,140]],
+  details:{
+    0:['Oil on canvas, 2.92 by 2.46 metres. It hangs in the National Gallery in London.','Öl auf Leinwand, 2,92 mal 2,46 Meter. Das Bild hängt in der National Gallery in London.'],
+    1:['He was foaled in Northumberland in 1749, a grandson of the famous Godolphin Arabian. At York he beat a horse called Brutus by one length, for a stake of 2,000 guineas.','Er kam 1749 in Northumberland zur Welt, ein Enkel des berühmten Godolphin Arabian. In York schlug er um eine Länge den Hengst Brutus, und es ging um 2000 Guineen.'],
+    2:['In 1772 Horace Walpole noted that George III was to have sat on it, until Rockingham went over to the opposition. No other source says so.','1772 notierte Horace Walpole, dass George III. darauf sitzen sollte, bis Rockingham zur Opposition ging. Keine andere Quelle sagt das.'],
+    3:['No loom was wide enough. The canvas is sewn together from two pieces, with a seam 64 centimetres from the left edge.','Kein Webstuhl war breit genug. Die Leinwand ist aus zwei Stücken genäht, die Naht läuft 64 Zentimeter vom linken Rand.'],
+    5:['Tiny splashes of grey-brown paint lie all over the ground. They come from Stubbs himself, who worked fast on this huge surface.','Über den ganzen Grund verteilt liegen winzige graubraune Farbspritzer. Sie stammen von Stubbs selbst, der auf dieser riesigen Fläche schnell arbeitete.']
+  },
   chapters:[
     ['1756','room','ground',[liverpool,horkstow],
       ['Eighteen months with dead horses','Achtzehn Monate mit toten Pferden'],

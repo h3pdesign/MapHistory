@@ -7,6 +7,13 @@ export const carriera=story('carriera',{
   work:'carriera-self-portrait-as-an-old-woman',outline,line:'#3a332d',chalk:true,
   artist:['Rosalba Carriera','Rosalba Carriera'],title:['Self-Portrait as an Old Woman','Selbstbildnis im Alter'],
   parts:['ground','cloak','skin','hair','laurel'],primed:['#98a3aa','#848f97'],under:[[52,50,50],[104,102,102],[152,154,156],[206,204,200]],
+  details:{
+    0:['Pastel on paper, about 31 by 25 centimetres. It belongs to the Gallerie dell’Accademia in Venice.','Pastell auf Papier, etwa 31 mal 25 Zentimeter. Das Bild gehört den Gallerie dell’Accademia in Venedig.'],
+    1:['In a letter of 1719 she tells what bound her chalks: tailor’s chalk and ground shells instead of gum. Too much glue makes a stick hard, too little makes it crumble.','In einem Brief von 1719 verrät sie, was ihre Stifte bindet: Schneiderkreide und gemahlene Muscheln statt Gummi. Zu viel Leim macht den Stift hart, zu wenig lässt ihn bröseln.'],
+    2:['Her sister Giovanna helped her with backgrounds and clothes and travelled with her to Paris. When Giovanna died in 1738, Rosalba did not work for months.','Ihre Schwester Giovanna half bei Hintergrund und Kleidern und reiste mit nach Paris. Als Giovanna 1738 starb, arbeitete Rosalba monatelang nicht.'],
+    3:['A pastel does not yellow, because there is no oil in it. Her colours are as fresh as on the first day, as long as nobody shakes the sheet.','Ein Pastell vergilbt nicht, denn es enthält kein Öl. Ihre Farben sind frisch wie am ersten Tag, solange niemand das Blatt erschüttert.'],
+    6:['The operation for cataract was in May 1749. The doctor pushed the cloudy lens aside with a needle, without anaesthetic. A second try helped only briefly.','Die Operation am grauen Star war im Mai 1749. Der Arzt schob die trübe Linse mit einer Nadel zur Seite, ohne Betäubung. Ein zweiter Versuch half nur kurz.']
+  },
   chapters:[
     ['1673','room','ground',[venice],
       ['Lace and snuffboxes','Spitze und Tabakdosen'],

@@ -5,6 +5,7 @@ import {steps} from './islandMap.js'
 import {groups,periods} from './aviationMap.js'
 import {craft,craftBy,craftOf,crewOf,firmOf,firms,people} from './aviationData.js'
 import {earlyPlaneForms} from './earlyPlaneForms.js'
+import {liners} from './planes/index.js'
 const json=async file=>JSON.parse(await readFile(new URL('../public/'+file+'.json',import.meta.url),'utf8'))
 const events=async()=>{
   const {pages}=await json('history/manifest'),list=new Map
@@ -23,10 +24,10 @@ test('every place of early aviation has a kind, both languages, sources and page
   for(const f of firms)assert.ok(named.has(f.id),f.id)
 })
 test('every aircraft has a model, a picture, both languages, a source and an event of the theme',async()=>{
-  const list=await events()
-  assert.deepEqual(craft.map(p=>p.id).sort(),Object.keys(earlyPlaneForms).sort())
+  const list=await events(),forms={...earlyPlaneForms,...liners}
+  assert.deepEqual(craft.map(p=>p.id).sort(),Object.keys(forms).sort())
   for(const p of craft){
-    const form=earlyPlaneForms[p.id]
+    const form=forms[p.id]
     if(p.span)assert.ok(Math.abs(p.span-form.span)<.35,p.id+' span')
     if(p.length)assert.ok(Math.abs(p.length-form.L)<.5,p.id+' length')
     for(const pair of [p.role,p.text,p.engine,p.built].filter(Boolean))assert.ok(pair.length===2&&pair.every(Boolean),p.id)
