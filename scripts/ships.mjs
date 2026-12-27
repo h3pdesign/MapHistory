@@ -11,6 +11,7 @@ import '../src/unbuiltClasses.js'
 import '../src/sovietClasses.js'
 import '../src/coldWarClasses.js'
 import '../src/merchantClasses.js'
+import '../src/civilClasses.js'
 import '../src/navies/index.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {landModels} from '../src/land/register.js'
@@ -227,7 +228,7 @@ const history={},classes=[]
   const sources=new Map,yards=new Map,lost=new Map(lines('data/kriegsmarine-uboats-lost.txt').map(l=>{const [name,...rest]=cells(l);return [name,rest]}))
   const say=(date,de)=>{const [y,m,d]=date.split('-');return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'long',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y}
   const both=text=>{const [en,de=en]=text.split(' / ');return [en,de]}
-  const twice=[],elder=new Set(hand.filter(h=>h.key.startsWith('steel:')).map(h=>slug(h.key.slice(6)))) // their pages keep their addresses
+  const twice=[],elder=new Set(hand.filter(h=>/^(steel|war):/.test(h.key)).map(h=>slug(h.key.replace(/^\w+:/,'')))) // their pages keep their addresses
   for(const [navy,file] of [['navy','data/kriegsmarine.txt'],...fs.readdirSync(new URL('../data/navies',import.meta.url)).filter(f=>f.endsWith('-classes.txt')).sort().map(f=>[f.slice(0,-12),'data/navies/'+f])]){
   const own=navy==='navy',words=own?ends:{...ends}
   let group,country=own&&'germany',flag=own&&'german1938'
@@ -247,7 +248,7 @@ const history={},classes=[]
     const [named,yard,launched,commissioned,fate,older]=cells(line),name=named.replace(/^~/,''),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const id=name!==named||used.has(slug(name))||!own&&elder.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
+    const dated=slug(name)+'-'+(since||year.slice(0,4)),id=name!==named||used.has(slug(name))||!own&&elder.has(slug(name))?used.has(dated)?dated+'-'+country:dated:slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
     const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,navy+'-'+book])},see=[...new Set([group.book,group.end])].map(b=>sources.get(b)),steps=[]
     if(launched)row(launched,common.launch,own&&/^U \d/.test(name)?'np':group.book)
     if(commissioned)row(commissioned,common.commission,own&&/^U \d/.test(name)?'np':group.book)
@@ -288,7 +289,7 @@ for(const h of hand.filter(h=>h.key.startsWith('war:'))){
   h.done=true
   const name=h.key.slice(4),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),size=h.size?.map(Number),[kind,hull,look,flag,ports]=h.model,british=['white','oldWhite'].includes(flag)
   if(hull!=='-'&&!modelOf[hull+' '+kind]||!(look in lookOf))fail('No such model: '+h.key)
-  const model={model:'battle',kind,look,...(hull!=='-'&&{hull}),...(flag!=='-'&&{flag}),...(british&&{jack:'jack'}),...(size&&{own:[...size,+ports||0]})}
+  const model={model:'battle',kind,look,...(hull!=='-'&&{hull}),...(flag!=='-'&&{flag}),...(british&&{jack:'jack'}),...(size&&!isOared(kind)&&{own:[...size,+ports||0]})}
   add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,g:h.guns&&+h.guns[0],p:pictureOf(model)},{...facts(h),guns:h.guns&&+h.guns[0],model,...typeOf(id)})
 }
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)

@@ -21,6 +21,7 @@ const i52=boat({L:108.7,B:9.3,deep:5.1,tower:[.56,10.5,1.35,4.6],guns:[[.4,1],[.
 // The hangars of the I-7 lie in the deck behind the tower
 const i7=boat({L:109.3,B:9.1,deep:5.3,tower:[.575,11,1.5,4.8],guns:[[.67,0]],more:{hangar:[[.36,.45,.95,3,1],[.36,.45,-.95,3,1]],crane:[.33,1.5,3,6]}})
 const i68=boat({L:104.7,B:8.2,deep:4.6,tower:[.565,9.6,1.25,4.4],guns:[[.65,0]],reach:4.6})
+const i153=boat({L:100.6,B:7.98,deep:4.8,tower:[.56,9,1.25,4.2],guns:[[.65,0]],reach:4.8})
 const i1=boat({L:94.1,B:9.04,deep:5.4,tower:[.555,9.6,1.35,4.4],guns:[[.4,1],[.655,0]]})
 const i121=boat({L:85.2,B:7.4,deep:4.4,high:2.6,tower:[.56,8,1.15,3.8],guns:[[.66,0]],more:{lids:[[.2,0,3.2,1.1],[.28,0,1,.9],[.33,0,3.2,1.1]]}})
 const ro35=boat({L:79,B:7,deep:4,high:2.4,tower:[.56,7,1.1,3.8],guns:[[.65,0]],reach:3.4})
@@ -39,4 +40,4 @@ const ha201=fast({L:53,B:4,deep:3.4,high:1.5,tower:[.56,5,.75,2.9]})
 const ha19=sub({L:23.9,B:1.85,deep:1.85,top:4.4,flag:.6,paint:[.05,.055,.058],form:2,round:1,hull:body(.925,.32,-1.53,{fore:.2,aft:.42,full:2.2,lean:1.7,bow:[-.25,-.95],stern:[-.45,-.75]}),deckHigh:.32,seams:[.2,.36,.5,.64,.8],sails:[{at:.54,low:oval(2,.42),h:1.35,y:.25}],
   poles:[[.8,0,1.55,3.3,.05,'peri']],staff:[.3,1.9],fins:[[.0,.06,-1.35,.05,.04]],planes:[[.03,-.6,.1,.7,.8]],screws:[[-.012,-.6,0,.4,4]],wires:[[[.53,1.5,0],[.97,.05,0]],[[.49,1.5,0],[.08,-.1,0]]]})
 
-export const boatsBelow={i1,i7,i9,i13,i16,i52,i68,i121,i201,ha201,ha19,ro35,ro60,ro100}
+export const boatsBelow={i153,i1,i7,i9,i13,i16,i52,i68,i121,i201,ha201,ha19,ro35,ro60,ro100}
