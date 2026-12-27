@@ -82,7 +82,7 @@ export async function add(data){
     return [make('p','overviewLead',t('Two consuls led Rome each year and gave the year its name. Under the emperors others took over after some months; of these the list has only those whose year is known. For the first two centuries of the Republic the ancient lists themselves are uncertain.','Zwei Konsuln führten Rom jeweils ein Jahr lang und gaben dem Jahr seinen Namen. Unter den Kaisern übernahmen nach einigen Monaten andere; von ihnen nennt die Liste nur die, deren Jahr bekannt ist. Für die ersten zwei Jahrhunderte der Republik sind schon die antiken Listen unsicher.')),tools,rows]
   }
   return {
-    id:'consuls',name:['Consuls','Konsuln'],rulers:['Emperors','Kaiser'],order,view,
+    id:'consuls',name:['Consuls','Konsuln'],rulers:['Emperors','Kaiser'],order,years,notes,view,
     about(p,{t}){
       const ys=held.get(p.key),n=ys.length,gens=p.gens?.[0]
       return t(`${gens?`From the ${gens} family. `:''}Consul${n>1?` ${n===2?'twice':n+' times'}`:''}. The sources used here tell no more about this person.`,`${gens?`Aus der Familie der ${gens}. `:''}${n>1?`${n===2?'Zweimal':n+'-mal'} Konsul`:'Konsul'}. Mehr berichten die hier benutzten Quellen nicht.`)

@@ -2,10 +2,9 @@ import './mapHalls.css'
 import {language,t} from './i18n.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {rooms,shapes} from './regionStories.js'
-import {byAge,regions,smallFile} from './regions.js'
+import {ages,byAge,kinds,makerOf,regions,smallFile} from './regions.js'
 
 const colours=['#7a3f4b','#35606b','#6d6a45','#5a4a63','#8f5236','#4b5563']
-const kinds=[['','All landscapes'],['mountain','Mountains'],['city','Cities'],['coast','Coasts and islands'],['country','Countryside']]
 const orders=[['place','By landscape'],['old','By age, oldest first'],['new','By age, newest first'],['maker','By maker']]
 let kind='',order='place'
 
@@ -40,11 +39,11 @@ export function mapHalls(host,{current,open}){
     const of=test=>list.filter(test),de=language==='de'?2:1
     if(order==='place')return regions.map(r=>({title:t(r.name),wall:rooms[r.id][0],text:rooms[r.id][de],place:t(r.country),list:of(x=>x.r===r)}))
     if(order==='maker'){
-      const makers=Map.groupBy(list,x=>x.m.maker),single=of(x=>makers.get(x.m.maker).length===1)
+      const makers=Map.groupBy(list,x=>makerOf(x.m)),single=of(x=>makers.get(makerOf(x.m)).length===1)
       return [...[...makers].filter(([,own])=>own.length>1).sort((a,b)=>b[1].length-a[1].length).map(([name,own])=>({title:t(name),list:own})),{title:t('Other makers'),list:single}]
     }
-    const ages=[['Before 1800',0,1800],['19th century',1800,1900],['20th century',1900,2000]].map(([name,from,to])=>({title:t(name),list:of(x=>x.m.made>=from&&x.m.made<to)}))
-    return order==='old'?ages:ages.reverse().map(g=>({...g,list:g.list.reverse()}))
+    const periods=ages.map(([name,from,to])=>({title:t(name),list:of(x=>x.m.made>=from&&x.m.made<to)}))
+    return order==='old'?periods:periods.reverse().map(g=>({...g,list:g.list.reverse()}))
   }
   function draw(){
     kind=byKind.value

@@ -138,6 +138,7 @@ export function dayPlayer(dock,{camera}){
     place:()=>voyage?.days?{file:voyage.days[0],id:voyage.days[1],now}:null,
     return(place){back=place},
     // next has the name of the campaign, its file and id as days, its clock and moments, byDay where no hours are known, a link to a scene in 3D as the last of a moment, show(minutes) and leave(). It plays at once,
+    // stands still at the moment with the number at if there is one,
     // unless the person prefers less motion.
     open(next){
       close()
@@ -152,6 +153,7 @@ export function dayPlayer(dock,{camera}){
       back=null
       if(place?.moment>=0)return go(place.moment)
       if(place){at=-1;return show(place.now)}
+      if(next.at>=0)return go(next.at)
       go(0)
       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)start()
     }
