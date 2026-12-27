@@ -16,11 +16,11 @@ import {steamers} from './steamerModels.js'
 export const sizes={
   egyptian:[22,5.4],trader:[19,6.2],corbita:[27,8],liburnian:[30,5],phoenician:[26,4.4],trireme:[36,4.6],sewn:[22,6.4],dhow:[23,6.6],embassy:[30,8.5],redseal:[36,8.6],bezaisen:[22,7],junk:[32,8.6],treasure:[70,17],longship:[27,4.9],knarr:[16,4.8],rusboat:[18,3.4],
   round:[26,8.4],caravel:[21,6.4],roundcaravel:[23,7],santamaria:[21,7],nina:[18,5.6],carrack:[27,8.6],nau:[35,11],saogabriel:[26,8.4],matthew:[20,6.1],victoria:[21,6.9],dauphine:[24.5,7],englishcarrack:[27,7.8],galleon:[36,10.4],goldenhind:[24,6.4],bautista:[35,11],gabriel:[14,4],
-  halvemaen:[21.3,5.3],vasa:[47.7,11.7],dutchship:[28,7],indiaman:[45,10.5],englishship:[27,7],koch:[19,6],strug:[18,4.6],frederik:[36,11],lineship:[43.9,12.2],packet:[24.4,6.7],endeavour:[32.3,8.9],resolution:[33.7,10.8],frenchship:[41,8.9],etoile:[34,8.8],corvette:[38,9.7],spanishship:[33.3,8.8],bounty:[27.7,7.4],
+  halvemaen:[21.3,5.3],vasa:[47.7,11.7],dutchship:[28,7],duyfken:[19.9,6],indiaman:[45,10.5],englishship:[27,7],koch:[19,6],strug:[18,4.6],frederik:[36,11],lineship:[43.9,12.2],packet:[24.4,6.7],stgabriel:[18.3,6.1],endeavour:[32.3,8.9],resolution:[33.7,10.8],frenchship:[41,8.9],etoile:[34,8.8],corvette:[38,9.7],spanishship:[33.3,8.8],bounty:[27.7,7.4],
   investigator:[30.6,8.7],discoverer:[30.2,8.6],ship:[36,9.5],oldship:[32,8.8],russianship:[37,9.6],rurik:[24,6.7],brig:[23,6.9],hecla:[32,8.8],victory:[26,6.2],beagle:[27.5,7.5],vincennes:[38.7,10.6],erebus:[32,8.8],erebus1845:[32,8.8],investigator1850:[36,8.6],whaler:[33,8.5],novara:[51,14.3],tegetthoff:[38.3,7.3],
   challenger:[61,12.3],alert:[48.8,9.8],vega:[43.4,8.4],jeannette:[43.3,7.6],proteus:[57,9],fram:[39,11],framdrift:[39,11],belgica:[35.9,7.6],southerncross:[44.5,9.3],zarya:[43,8.4],discovery:[52.4,10.3],gauss:[46,11],antarctic:[42,8.6],argentine:[46.4,7.6],scotia:[42.7,8.8],francais:[32,7.5],pourquoipas:[40,9.2],
   nimrod:[41.6,8.2],kainan:[30.5,7.8],deutschland:[48.5,9],karluk:[39.3,7],endurance:[43.9,7.6],aurora:[50.3,9.3],maud:[36.5,12.3],gjoa:[21.3,6.1],spray:[11.2,4.3],stroch:[31.8,7.6],schooner:[24,6.4],gypsymoth:[16.5,3.2],suhaili:[9.8,3.4],mazurek:[9.5,2.7],brendan:[11,2.4],
-  steamer:[75,10],sailsteamer:[60,8.6],paddler:[45,6.6],nilesteamer:[35,6],dahabeah:[25,4.6],liner:[141,17],icebreaker:[49.7,11],bowring:[64.8,11.2],polarstern:[117.9,25],nautilus:[97.5,8.5],trieste:[18.1,3.5],kontiki:[13.7,5.5],ra:[12,5],tigris:[18,6],hokulea:[19,5.3],heretique:[4.6,1.9],
+  steamer:[75,10],sailsteamer:[60,8.6],paddler:[45,6.6],nilesteamer:[35,6],dahabeah:[25,4.6],liner:[141,17],icebreaker:[49.7,11],bowring:[64.8,11.2],polarstern:[117.9,25],nautilus:[97.5,8.5],triton:[136.4,11.3],trieste:[18.1,3.5],kontiki:[13.7,5.5],ra:[12,5],tigris:[18,6],hokulea:[19,5.3],heretique:[4.6,1.9],
   birch:[7.5,1.3],dugout:[9,1.1],rowboat:[7,1.9],whaleboat:[8.7,1.9],launch:[7,2.1],caird:[6.9,2.1],powell:[4.9,1.3],brigantine:[16,4.4],ladyalice:[12.2,1.8],titanic:[269,28.2],carpathia:[165,19.7]
 }
 const PX=10.24,TOP=56 // the side of a hull is painted on a sheet of 2048 by 1024, in the units of the drawings
@@ -645,7 +645,7 @@ function bathyscaphe(kit,look,id,[L,B]){
   return {L,B,height:y+r+3,plain:true,dry:true}
 }
 const builders={sailing,longship,galley,egyptian,junk,dhow,boat,canoe,reed,raft,doubleCanoe,dinghy,submarine,bathyscaphe,barge}
-const without={egyptian:'egyptian',kontiki:'raft',hokulea:'doubleCanoe',heretique:'dinghy',nautilus:'submarine',trieste:'bathyscaphe'}
+const without={egyptian:'egyptian',kontiki:'raft',hokulea:'doubleCanoe',heretique:'dinghy',nautilus:'submarine',triton:'submarine',trieste:'bathyscaphe'}
 const usual={sailing:[30,8],longship:[20,4.5],galley:[30,4.6],junk:[30,8],dhow:[22,6],boat:[8,2],canoe:[7,1.2],reed:[12,5]}
 const norway=[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],stars=[['#b22234','#fff','#b22234','#fff','#b22234'],{}]
 // Single ships that are built from plans of their own, not from a drawing in ships.js.

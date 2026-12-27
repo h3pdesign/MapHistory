@@ -311,7 +311,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
       const side=camera.position.z<0?-1:1,turning=ship.guns.train?trained>.99&&Math.sign(aim)===side?.05:2:.02
       salvo={from:time,side,aim:trained?aim:side*1.45,trained,turning,start:time+turning+.05,fired:false}
       if(ship.shot)ship.shot.x=-1
-      gunSound.ready();last=performance.now();request()
+      gunSound.ready(true);last=performance.now();request()
       return turning+ship.guns.rest
     },
     measures:{length:L,beam:B,height:box.max.y},

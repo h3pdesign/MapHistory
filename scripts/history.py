@@ -134,14 +134,14 @@ for line in lines('chronology*.txt'):
     events.append((year,int(when.startswith('~')),''.join(k for k in AREAS if k in groups),kind[0].lower(),level,*places[key],*text,url,credit,trip,None))
 # Each expedition starts at its first stop and keeps its route ID for the globe.
 trips=set()
-BRITISH='cabot willoughby frobisher drake hudson endeavour tupaia resolution discovery bounty bounty-launch bounty-pitcairn mackenzie park bungaree darwin franklin mcclure livingstone rae wallace burke kingsley jenkinson fitch coryat dampier anson vancouver stanhope lander burton-mecca burton-speke speke stuart baker challenger stanley blunt marsden bell johnson hearne mackenzie-1789 thompson franklin-1819 clapperton sturt eyre livingstone-last cameron kinthup stein mallory chichester'.split()
-ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus hearne mackenzie-1789 franklin-1819 transglobe'.split()
+BRITISH='cabot willoughby frobisher drake hudson endeavour tupaia resolution discovery bounty bounty-launch bounty-pitcairn mackenzie park bungaree darwin franklin mcclure livingstone rae wallace burke kingsley jenkinson fitch coryat dampier anson vancouver stanhope lander burton-mecca burton-speke speke stuart baker challenger stanley blunt marsden bell johnson hearne mackenzie-1789 thompson franklin-1819 clapperton sturt eyre livingstone-last cameron kinthup stein mallory chichester davis cavendish raleigh wallis laing fraser mcclintock stanley-1871 giles doughty younghusband'.split()
+ARCTIC='pytheas viking-ottar viking-erik vinland frobisher barentsz hudson dezhnev bering franklin rae greenland gjoa willoughby baffin parry ross-boothia mcclure payer nares vega jeannette greely fram sverdrup toll vilkitsky maud st-roch norge nautilus hearne mackenzie-1789 franklin-1819 transglobe cortereal davis munk bering-1728 chelyuskin mcclintock stefansson'.split()
 ANTARCTIC='resolution mawson bellingshausen weddell biscoe durville wilkes ross-antarctic belgica borchgrevink scott-discovery drygalski nordenskjold scotia charcot charcot-2 nimrod shirase filchner ross-sea challenger transglobe'.split()
-AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki musa pombeiros clapperton livingstone-last schweinfurth cameron'.split()
-RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim yermak kodayu'.split()
+AFRICAN='battuta bruce park livingstone caillie lander barth burton-speke speke baker tinne rohlfs nachtigal stanley brazza serpapinto teleki musa pombeiros clapperton livingstone-last schweinfurth cameron leo paez laing stanley-1871 meyer marchand'.split()
+RUSSIAN='nikitin dezhnev bering russland bellingshausen toll vilkitsky hedin-1899 jenkinson olearius poyarkov milescu benyovszky krusenstern kotzebue przhevalsky marsden mannerheim yermak kodayu moskvitin atlasov bering-1728 chelyuskin kozlov'.split()
 AIRSHIPS='zeppelin norge italia l59-africa lz126-atlantic graf-america graf-orient graf-brazil graf-arctic hindenburg'.split()
-FLIGHTS='alcock lindbergh southerncross johnson beinhorn earhart n25 wilkins-arctic wilkins-antarctic byrd ellsworth'.split()
-SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson battuta-china'.split()
+FLIGHTS='alcock lindbergh southerncross johnson beinhorn earhart n25 wilkins-arctic wilkins-antarctic byrd ellsworth rosssmith worldflight'.split()
+SILKROAD='changchun carpini rubruck polo sauma polo-return battuta-steppe odoric schiltberger clavijo jenkinson battuta-china songyun hyecho marignolli'.split()
 # Roman expeditions also belong to the peoples they reached.
 ROMAN={'roman-petronius':'F','roman-nile':'F','roman-balbus':'F','roman-agisymba':'F','roman-taprobane':'J','roman-muziris':'J','roman-seres':'C','roman-china':'C','roman-cattigara':'y'}
 with sqlite3.connect((root/'public/expeditions/expeditions.sqlite').as_uri()+'?mode=ro',uri=True) as archive:
@@ -745,7 +745,7 @@ def lines_of(pattern):
                 year,name,*rest=line.split('|')
                 yield number[int(year),name],rest
 extra={i:[0,[]] for i,r in enumerate(events) if '9' in r[2]}
-for i,(patent,year) in lines_of('invention-patents.txt'):extra[i][0]=[int(patent),int(year)]
+for i,(patent,year,*_) in lines_of('invention-patents.txt'):extra[i][0]=[int(patent),int(year)]
 for i,(name,) in lines_of('invention-drawings*.txt'):extra[i][0]=extra[i][0] or name
 assert all(drawing for drawing,_ in extra.values()),[events[i][:1]+events[i][9:10] for i,(drawing,_) in extra.items() if not drawing]
 for i,(year,name,en,de) in (*lines_of('invention-links*.txt'),*lines_of('saga-links.txt')):
