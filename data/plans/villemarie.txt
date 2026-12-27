@@ -81,7 +81,7 @@ x|2|1887|||New York Life Insurance Building|Édifice New York Life Insurance|at:
 x|2|2000|||Saint-Lambert||l:-73.50720,45.49920
 x|1|1687|||Saint-Sulpice Seminary|Vieux Séminaire de Saint-Sulpice|at:-73.556853,45.504077,1355
 t|2|1920|||Montreal Masonic Memorial Temple||at:-73.582872,45.494695,1245
-s|2|1920|||Mount Royal Arena||at:-73.586756,45.519071,3535
+s|2|1920|2000||Mount Royal Arena||at:-73.586756,45.519071,3535
 s|2|1928|||Outremont Theatre|Théâtre Outremont|at:-73.608405,45.520024,995
 t|2|1911|||Saint-Viateur d'Outremont Church|Saint-Viateur|at:-73.599058,45.51702,1302
 t|2|1903|||Saint-Jean-Baptiste Church|Saint-Jean-Baptiste|at:-73.57954,45.521279,2506
