@@ -25,7 +25,7 @@ const forms={
  * @param bunkers places of the strongpoints
  */
 export function works(scene,uniforms,{at,line,bunkers}){
-  const lots={hedgehog:[],ramp:[],gate:[],bunker:[]},steps=[],[solid,shadow]=materials(uniforms,false),trash=[solid,shadow]
+  const lots={hedgehog:[],ramp:[],gate:[],bunker:[]},steps=[],meshes=[],[solid,shadow]=materials(uniforms,false),trash=[solid,shadow]
   // One place for each unit of the line, with the way out to sea
   for(let i=1;i<line.length;i++){
     const [x,y]=line[i-1],[dx,dy]=[line[i][0]-x,line[i][1]-y],long=Math.hypot(dx,dy)
@@ -54,8 +54,8 @@ export function works(scene,uniforms,{at,line,bunkers}){
       g.setAttribute('iAt',iAt);g.setAttribute('iTint',iTint);g.instanceCount=list.length
       const mesh=new T.Mesh(g,material)
       mesh.frustumCulled=false;mesh.renderOrder=order
-      scene.add(mesh);trash.push(g)
+      scene.add(mesh);trash.push(g);meshes.push(mesh)
     }
   }
-  return {dispose(){for(const x of trash)x.dispose()}}
+  return {show(on){for(const m of meshes)m.visible=on},dispose(){for(const x of trash)x.dispose()}}
 }
