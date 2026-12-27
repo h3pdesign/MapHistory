@@ -49,6 +49,8 @@ export function battleSound({year,sea=false}){
       if(!on||document.hidden||!room(count,1.2+cal*3))return
       for(let k=0;k<count;k++){const bore=cal*(.92+Math.random()*.16);gunSound.play({cal:bore,gun:sail?{pounds:poundsOf(bore),make,lock}:undefined,black,far:metres,pan,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})}
     },
+    /** Before gunpowder: some arrows, or the noise of arms and shields, by the names of src/bowSound.js. */
+    cold(kind,metres,pan=0){if(on&&!document.hidden&&room(1,.8))for(let k=0;k<3;k++)gunSound.play({cold:kind,cal:.01,far:metres,pan,loud:.4,delay:k*(.05+Math.random()*.09)})},
     /** Muskets and rifles of one fight. */
     muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({year,far:metres,pan,loud:.5})},
     /**

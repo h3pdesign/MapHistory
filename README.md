@@ -36,7 +36,7 @@ MapHistory is an interactive atlas for the browser, the Mac and Apple TV. It joi
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Battles.</strong> More than 100 battles from Salamis in 480 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Some 70 are sea battles, among them <a href="https://h3pdesign.github.io/MapHistory/#lepanto-3d">Lepanto</a>, <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> and <a href="https://h3pdesign.github.io/MapHistory/#hamptonroads-3d">Hampton Roads</a>.</p>
+<p><strong>Battles.</strong> More than 100 battles from Marathon in 490 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Some 70 are sea battles, among them <a href="https://h3pdesign.github.io/MapHistory/#lepanto-3d">Lepanto</a>, <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> and <a href="https://h3pdesign.github.io/MapHistory/#hamptonroads-3d">Hampton Roads</a>.</p>
 </td>
 </tr>
 <tr>

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {access,readFile,readdir} from 'node:fs/promises'
 import {forest,joined} from './lineageData.js'
-import {startLineages} from './startLineages.js'
+import {startFace,startLineages} from './startLineages.js'
 
 const root=new URL('../public/',import.meta.url)
 const read=async file=>JSON.parse(await readFile(new URL(file,root),'utf8'))
@@ -84,8 +84,9 @@ test('trees joined by marriages hold everybody once, below somebody named before
   }
 })
 test('the start page shows people and pictures that exist',async()=>{
-  for(const {file:name,people} of startLineages){
+  for(const lineage of startLineages){
+    const {file:name,people}=lineage
     const known=new Set((await read(`lineages/${name}.json`)).people.map(p=>p.key))
-    for(const [key] of people){assert.ok(known.has(key),key);await access(new URL(`lineages/${name}/${key}-s.webp`,root))}
+    for(const [key] of people){assert.ok(known.has(key),key);await access(new URL(`lineages/${startFace(lineage,key)[0]}.webp`,root))}
   }
 })
