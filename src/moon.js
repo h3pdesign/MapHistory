@@ -4,6 +4,7 @@ import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {fetch} from './files.js'
 import {holding} from './holding.js'
 import {gunSound} from './gunSound.js'
@@ -298,5 +299,6 @@ export function createMoon(leave){
     return go(['moon','earth','journey'].includes(view)?view:'moon',null,false)
   }
   el.scene=()=>scene
+  closeButton({name:'moon',view:el,watch:[page],area:()=>innerWidth>900?page:q('.moonStage'),open:()=>(current||mode==='flight')&&'flight',close:back})
   return el
 }

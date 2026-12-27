@@ -17,3 +17,4 @@ stelmo 14.5188 35.9019 valletta
 stangelo 14.5179 35.892 valletta
 stockholmpalace 18.0717 59.3268
 lichtenstein 9.25811 48.40645
+karlsfried 14.79256 50.83477

@@ -1,4 +1,4 @@
-import {readFile} from 'node:fs/promises'
+import {readdir,readFile} from 'node:fs/promises'
 import {createTrail,onlyWhen} from './trail.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
@@ -12,7 +12,8 @@ function browser(state=null){
     pushState(s){entries.length=++i;entries.push(s)},
     replaceState(s){entries[i]=s},
     back(){i--;trail.follow(entries[i])},
-    forward(){i++;trail.follow(entries[i])}
+    forward(){i++;trail.follow(entries[i])},
+    go(by){i+=by;trail.follow(entries[i])}
   }
   let view='start',opening=false
   const shown=[]
@@ -87,4 +88,34 @@ test('the regional maps in index.html stay hidden until the first view is there'
   const [main,style]=await Promise.all(['main.js','style.css'].map(f=>readFile(new URL(f,import.meta.url),'utf8')))
   assert.match(main,/finally\(\(\)=>\{\s*document\.documentElement\.classList\.add\('ready'\)/)
   assert.match(style,/:root:not\(\.ready\)\) :is\(main,/)
+})
+// A place as src/main.js keeps it: the view, and the kind of detail page that is open in it.
+const hall={id:'art',detail:''},work=n=>({id:'art',detail:'art:work',n}),castle={id:'castles',detail:'castles:castle'}
+test('the X of a detail page leads past others of its kind to what the first was opened from',async()=>{
+  const b=browser(),none=()=>assert.fail('there is a step to go back to')
+  b.open(hall);await tick()
+  b.open(work(1));await tick()
+  b.open(work(2));await tick()
+  b.open(castle);await tick()
+  b.trail.closeDetail(none)
+  assert.equal(b.view.n,2)
+  b.trail.closeDetail(none)
+  assert.equal(b.view,hall)
+  assert.equal(b.trail.at,1)
+})
+test('a detail page opened by its address closes to its hall, which is no step',async()=>{
+  let closed=0
+  const d=browser({step:3})
+  d.trail.closeDetail(()=>{closed++;d.open(hall)})
+  assert.equal(closed,1)
+  assert.equal(d.trail.at,3)
+  assert.equal(d.entries.length,1)
+})
+test('every museum closes its detail pages with the shared X',async()=>{
+  const src=new URL('./',import.meta.url)
+  // Rulers show their people in the overviews, which have an X of their own. The museum of old maps has no such page, the astronomers belong to science.
+  for(const file of (await readdir(src)).filter(f=>f.endsWith('.js')&&!/test|^(museum|rulers|mapHalls|astronomers)\b/.test(f))){
+    const text=await readFile(new URL(file,src),'utf8')
+    if(/museumNav\('/.test(text))assert.match(text,/closeDetail\.js/,file)
+  }
 })

@@ -1,6 +1,7 @@
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
-import {Award,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,FlaskConical,Globe,Landmark,Lightbulb,Map as MapIcon,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,createElement} from 'lucide'
+import {Award,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,FlaskConical,Globe,Landmark,Lightbulb,Map as MapIcon,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Ruler,Scale,Shield,Ship,Signpost,Sunrise,Swords,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
+import {lookDots} from './looks.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
 
@@ -8,7 +9,7 @@ const t=(en,de)=>language==='de'?de:en
 // Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
 export const groups=[
   [['Museums','Museen'],[
-    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,chemistry:Atom,battlefields:Swords,writers:BookOpen,castles:Castle,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']]]],
+    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']]]],
   [['Maps and journeys','Karten und Reisen'],[
     [Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],
@@ -27,10 +28,12 @@ export function siteMenu(bar){
   const box=document.createElement('div')
   box.className='siteMenu'
   box.popover='auto'
+  const dots=lookDots()
   onLanguage(()=>{
     box.setAttribute('role','group')
     box.setAttribute('aria-label',t('All sections','Alle Bereiche'))
     box.innerHTML=`<a class="seek" href="${links.start}?search">${createElement(Search).outerHTML}${t('Search everything','Alles durchsuchen')}</a>`+groups.map(([name,rows])=>`<div><h2>${t(...name)}</h2><ul>${rows.map(([icon,to,names])=>`<li><a href="${to}">${createElement(icon).outerHTML}${t(...names)}</a></li>`).join('')}</ul></div>`).join('')
+    box.querySelector('.seek').after(dots)
   })
   box.addEventListener('click',e=>{if(e.target.closest('a'))box.hidePopover()})
   // The arrow keys walk through the links.

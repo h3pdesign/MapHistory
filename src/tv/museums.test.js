@@ -8,6 +8,8 @@ import {landModels} from '../land/register.js'
 import {packMuseums} from '../../scripts/tv-museums.mjs'
 import {groups as families} from '../ordersMap.js'
 import {regions} from '../regions.js'
+import {labs} from '../scienceLabs.js'
+import {benches} from '../workshop/list.js'
 
 test('every exhibit of the TV museums has its picture and a page to open',async()=>{
   const out=await mkdtemp(tmpdir()+'/museums-'),read=async file=>JSON.parse(await readFile('public/'+file)),museums={},painted=new Set()
@@ -30,6 +32,19 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   assert.equal(ways.filter(({go})=>go[0]==='event').length,7)
   for(const {name,go:[kind,id,event]} of ways)assert.ok(name.every(Boolean)&&(kind==='event'?+event>0:known[kind].has(id)),kind+' '+id)
   assert.equal(march.steps.length,9)
+  // The museum of chemistry: all elements and experiments, with facts in both languages and links that lead somewhere.
+  const chemistry=museums['chemistry/tables'],signs=new Set(chemistry.filter(t=>t.kind==='element').map(t=>t.id)),discoveries=new Set((await read('science/science.json')).rows.map(([year,title])=>year+' '+title))
+  delete museums['chemistry/tables']
+  Object.assign(known,{element:signs,chemistry:new Set(chemistry.filter(t=>t.kind==='chemistry').map(t=>t.id)),bench:new Set(benches.map(b=>b.id)),lab:new Set(labs.filter(l=>!l.space).map(l=>l.id))})
+  assert.equal(signs.size,118);assert.equal(known.chemistry.size,9)
+  for(const t of chemistry){
+    assert.ok(existsSync(out+'/'+t.picture),t.id)
+    assert.ok([t.name,t.ask,t.text,...t.facts?.flatMap(f=>[f.name,f.value])||[]].every(pair=>pair.length===2&&pair.every(word=>word&&!/undefined|NaN/.test(word))),t.id)
+    for(const {name,go:[kind,id]} of t.links)assert.ok(name.every(Boolean)&&(kind==='science'?discoveries.has(id):known[kind].has(id)),kind+' '+id)
+  }
+  const fact=(sign,name)=>chemistry.find(t=>t.id===sign).facts.find(f=>f.name[0]===name)?.value
+  assert.deepEqual(fact('U','Half-life of form 238'),['4.5 billion years','4,5 Milliarden Jahre']);assert.deepEqual(fact('Hg','Melts at'),['-38.8 °C','-38,8 °C'])
+  assert.equal(museums.chemistry.elements.length,118);assert.equal(new Set(museums.chemistry.elements.map(e=>e.at.join())).size,118)
   for(const {views} of Object.values(museums))for(const {id,halls} of views)for(const hall of halls){
     assert.match(hall.wall,/^#[\da-f]{6}$/,id+' '+hall.title)
     for(const item of [hall.hanging,hall.standing,hall.coins,hall.others].flat().filter(Boolean)){

@@ -4,6 +4,7 @@ import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {fetch,locate} from './files.js'
 import {app} from './app.js'
 import {holding} from './holding.js'
@@ -347,5 +348,6 @@ export function createZeppelins(leave){
     if(list!=='ships')settle()
   }
   el.scene=()=>scene
+  closeButton({name:'zeppelins',view:el,watch:[page],area:()=>innerWidth>900?page:q('.zepStage'),open:()=>current&&'story',close:back})
   return el
 }

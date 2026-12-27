@@ -19,7 +19,7 @@ import {startCities} from './startCities.js'
 import {cityOf,sectionOf} from './links.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
-import {museums} from './museums.js'
+import {museums,nextMuseum} from './museums.js'
 import {mixCastles} from './startCastles.js'
 import {castles3d} from './castles/index.js'
 import {startComputers} from './startComputers.js'
@@ -135,6 +135,16 @@ test('every museum has a picture, both languages and links into the site',async(
     for(const link of [to,...more.map(([,link])=>link)])assert.ok(sectionOf(link),link)
     await stat(new URL('../public/'+image,import.meta.url))
   }
+})
+test('every museum takes its turn as the large one, never twice in a row',()=>{
+  const seen=new Set()
+  for(let last,i=0;i<museums.length;i++){
+    const next=nextMuseum(last,()=>i/museums.length)
+    assert.notEqual(next.id,last)
+    seen.add((last=next.id))
+  }
+  assert.ok(seen.size>1)
+  for(const {id} of museums)assert.ok(museums.some((m,i)=>nextMuseum(undefined,()=>i/museums.length).id===id),id)
 })
 test('the castles, computers and benches on the start page exist, with a picture',async()=>{
   const pictures=[...castles3d.map(c=>c.picture),...startComputers.map(([event])=>exhibits[event]?.picture),...benches.map(({id})=>`./science/labs/bench-${id}.webp`)]

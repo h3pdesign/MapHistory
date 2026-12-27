@@ -4,6 +4,8 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 
 // What lies in the show cases: a model for each element, built from a few kinds of things. Lengths are free, y is up and the thing stands on y=0.
 const TAU=2*Math.PI
+/** How finely lumps and broken pieces are divided. The TV app takes less, see src/tv/invention.js. */
+export const fine={share:1}
 /** Chance that is the same on each visit. */
 const dice=seed=>()=>{seed=(seed*16807+11)%2147483647;return seed/2147483647}
 const shade=(hex,by)=>'#'+new T.Color(hex).offsetHSL(0,0,by).getHexString()
@@ -13,6 +15,7 @@ const glow=(color,power=1.6)=>new T.MeshStandardMaterial({color:'#111',emissive:
 /** Glass: nearly nothing seen straight on, bright where it curves away. */
 function glass(color='#dff3f2',clear=.09){
   const own=new T.MeshStandardMaterial({color,roughness:.06,metalness:0,transparent:true,depthWrite:false,side:T.DoubleSide,envMapIntensity:1.6})
+  own.userData.clear=clear
   own.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`float rim=pow(1.-abs(dot(normalize(vViewPosition),normal)),2.2);diffuseColor.a=mix(${clear.toFixed(3)},.8,rim);\n#include <opaque_fragment>`)}
   return own
 }
@@ -32,7 +35,7 @@ function halo(color,size,power=.55){
 /** Uneven surface, the same for the same place, so that seams stay closed. */
 const waves=(x,y,z,s)=>Math.sin(x*2.1+s)*Math.cos(y*2.7-s*1.3)+Math.sin(z*3.3+x*1.7+s*2)*.6+Math.sin(x*6.1+y*5.3+z*4.7+s)*.28+Math.sin(y*11+z*9.3-x*8+s*3)*.13
 function lump(r,seed=1,{rough=.16,flat=[1,.72,.86],detail=5,pits=0}={}){
-  const g=new T.IcosahedronGeometry(1,detail*6),p=g.attributes.position,v=new T.Vector3
+  const g=new T.IcosahedronGeometry(1,Math.round(detail*6*fine.share)),p=g.attributes.position,v=new T.Vector3
   for(let i=0;i<p.count;i++){
     v.fromBufferAttribute(p,i)
     let k=1+rough*waves(v.x,v.y,v.z,seed)
@@ -50,7 +53,7 @@ function smooth(g){
 }
 /** A broken piece: a ball from which flat faces were struck, with a fine grain. */
 function shard(r,seed,{flat=[1,.75,.8],faces=20,grain=.012,detail=18}={}){
-  const g=new T.IcosahedronGeometry(1,detail),p=g.attributes.position,v=new T.Vector3,next=dice(seed),cuts=[]
+  const g=new T.IcosahedronGeometry(1,Math.round(detail*fine.share)),p=g.attributes.position,v=new T.Vector3,next=dice(seed),cuts=[]
   for(let i=0;i<faces;i++){const h=1-2*(i+.5)/faces,a=i*2.4+next()*1.5,w=Math.sqrt(1-h*h);cuts.push([new T.Vector3(Math.cos(a)*w,h+(next()-.5)*.3,Math.sin(a)*w).normalize(),.62+next()*.24])}
   for(let i=0;i<p.count;i++){
     v.fromBufferAttribute(p,i)

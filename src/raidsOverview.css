@@ -13,7 +13,7 @@
 .raidCity>span:last-child{display:grid;gap:3px;font-size:12.5px;font-weight:450;line-height:1.35;color:var(--muted)}
 .raidCity strong{font-size:15px;font-weight:650;color:var(--text);overflow-wrap:anywhere}
 .raidFacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin:18px 0 6px}
-.raidFacts div{padding:13px 15px;border-radius:11px;background:light-dark(#f3f6f4,#243230)}
+.raidFacts div{padding:13px 15px;border-radius:11px;background:var(--soft)}
 .raidFacts strong,.raidFacts span{display:block}
 .raidFacts strong{font:normal 22px/1.2 var(--serif)}
 .raidFacts span{margin-top:4px;font-size:12.5px;line-height:1.4;color:var(--muted)}

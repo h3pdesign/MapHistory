@@ -2,6 +2,7 @@ import {createElement,ArrowLeft} from 'lucide'
 import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {cabinet} from './chemistry/cabinet.js'
 import {elementPage,still} from './chemistry/elementPage.js'
@@ -122,5 +123,6 @@ export function createChemistry(leave){
       rooms.find(r=>r.id===query.get('hall'))?.el.scrollIntoView()
     }
   }
+  closeButton({name:'chemistry',view:el,watch:[wall],open:()=>state.element?'element':state.lab&&'lab',close:home})
   return el
 }

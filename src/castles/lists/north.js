@@ -4,7 +4,7 @@ const sweden=['Sweden','Schweden']
 const norway=['Norway','Norwegen']
 const finland=['Finland','Finnland']
 const lithuania=['Lithuania','Litauen']
-const netherlands=['Netherlands','Niederlande']
+const netherlands=['Netherlands','Niederlande'],belgium=['Belgium','Belgien']
 const estonia=['Estonia','Estland']
 const latvia=['Latvia','Lettland']
 export default [
@@ -38,5 +38,8 @@ export default [
   ['turaida','turaida',['Turaida Castle','Burg Turaida'],latvia,[1214,1214],['A brick castle of 1214 high above the river Gauja: a round tower of thirty-seven metres, a clock tower with a timber gallery and ruins on a wooded spur.','Eine Backsteinburg von 1214 hoch über dem Fluss Gauja: ein runder Turm von siebenunddreißig Metern, ein Uhrturm mit Holzgalerie und Ruinen auf einem bewaldeten Bergsporn.'],()=>import('../turaida.js')],
   ['narva','narva',['Hermann Castle, Narva','Hermannsfeste in Narva'],estonia,[1256,1346],['The white tower of Tall Hermann above the border river Narva, facing the Russian fortress of Ivangorod on the other bank.','Der weiße Turm Langer Hermann über dem Grenzfluss Narva, gegenüber der russischen Festung Iwangorod am anderen Ufer.'],()=>import('../narva.js')],
   ['muiderslot','muiden',['Muiderslot','Muiderslot'],netherlands,[1285,1370],['The moated castle of the counts of Holland at the mouth of the Vecht: four round towers, a stepped gable and gardens laid out in squares.','Die Wasserburg der Grafen von Holland an der Mündung der Vecht: vier Rundtürme, ein Treppengiebel und Gärten in Quadraten.'],()=>import('../muiderslot.js')],
-  ['dehaar','dehaar',['De Haar Castle','Kasteel de Haar'],netherlands,[1892,1912],['A castle raised from a ruin by Pierre Cuypers from 1892, with outer court, chapel, moats and formal gardens.','Ein Schloss, ab 1892 von Pierre Cuypers aus einer Ruine errichtet, mit Vorhof, Kapelle, Gräben und Ziergärten.'],()=>import('../dehaar.js')]
+  ['dehaar','dehaar',['De Haar Castle','Kasteel de Haar'],netherlands,[1892,1912],['A castle raised from a ruin by Pierre Cuypers from 1892, with outer court, chapel, moats and formal gardens.','Ein Schloss, ab 1892 von Pierre Cuypers aus einer Ruine errichtet, mit Vorhof, Kapelle, Gräben und Ziergärten.'],()=>import('../dehaar.js')],
+  ['loevestein','loevestein',['Loevestein','Loevestein'],netherlands,[1361,1575],['The castle where Hugo Grotius escaped in a chest for books, with two square towers in its moat, a soldiers\' village and star-shaped ramparts.','Die Burg, aus der Hugo Grotius in einer Bücherkiste entkam: zwei quadratische Türme im Wassergraben, ein Soldatendorf und sternförmige Wälle.'],()=>import('../loevestein.js')],
+  ['doorwerth','doorwerth',['Doorwerth Castle','Kasteel Doorwerth'],netherlands,[1280,1560],['A moated castle on the Lower Rhine with a tall onion tower, turrets, painted shutters and a gatehouse of 1640, restored after the war.','Eine Wasserburg am Niederrhein mit hohem Zwiebelturm, Türmchen, bemalten Läden und einem Torhaus von 1640, nach dem Krieg wiederhergestellt.'],()=>import('../doorwerth.js')],
+  ['gravensteen','gravensteen',['Gravensteen','Gravensteen'],belgium,[1180,1225],['The castle of the counts of Flanders in the middle of Ghent: a great keep inside an oval wall with two dozen turrets.','Die Burg der Grafen von Flandern mitten in Gent: ein mächtiger Wohnturm in einer ovalen Mauer mit zwei Dutzend Türmchen.'],()=>import('../gravensteen.js')]
 ]

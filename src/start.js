@@ -1,5 +1,6 @@
 import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
+import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
 import {battles,yearText} from './battles/index.js'
 import './battles/tones.js'
@@ -16,7 +17,7 @@ import {startRegister} from './startRegister.js'
 import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
-import {museums} from './museums.js'
+import {museums,nextMuseum} from './museums.js'
 import {stories} from './stories/index.js'
 import {castles3d} from './castles/index.js'
 import {startOrders} from './startOrders.js'
@@ -89,13 +90,13 @@ const sections=()=>[
     rows:[['england','England'],['france','France','Frankreich'],['empire','Empire and Germany','Reich und Deutschland'],['russia','Russia','Russland']].map(([id,en,de=en])=>[t(en,de),'?throne='+id])},
   {id:'enlightenment',row:'people',name:t('The Enlightenment','Die Aufklärung'),
     text:t('Kant, Lessing, Voltaire and 76 others: where they lived, met and quarrelled.','Kant, Lessing, Voltaire und 76 andere: wo sie lebten, sich trafen und stritten.'),
-    rows:[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])},
+    rows:[[t('Museum: ten halls and 31 journeys','Museum: zehn Säle und 31 Reisen'),links.aufklaerung],...[['1740-1758','Voltaire and the king','Voltaire und der König'],['1751-1772','Encyclopédie and salons','Encyclopédie und Salons'],['1770-1783','Reform and revolt','Reform und Aufstand'],['1784-1804','What is Enlightenment?','Was ist Aufklärung?']].map(([years,en,de])=>[t(en,de),links.enlightenment+'&years='+years])]},
   {id:'music',row:'people',name:t('Music','Musik'),
     text:t('Composers and musicians with portraits, main works and music to hear.','Komponisten und Musiker mit Bildnissen, Hauptwerken und Hörproben.'),
     rows:[[t('All musicians','Alle Musiker'),''],['Johann Sebastian Bach','?person=bach'],['Wolfgang Amadeus Mozart','?person=mozart'],['Ludwig van Beethoven','?person=beethoven']]},
   {id:'weimar',row:'people',name:t('Goethe, Schiller and their circle','Goethe, Schiller und ihr Kreis'),
     text:t('Who met whom, where and when: poets, thinkers and scholars, with their stories.','Wer wen wo und wann traf: Dichter, Denker und Gelehrte, mit ihren Geschichten.'),
-    rows:[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])},
+    rows:[[t('Schiller’s room in the museum','Schillers Zimmer im Museum'),links.aufklaerung+'?schiller'],...[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])]},
   {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),
@@ -133,18 +134,19 @@ export function createStart(go){
     </div></div>
     <div class="wrap sectionCards"></div>
     ${donations.length||touchApp?'<section class="wrap support"></section>':''}
+    <section class="wrap support looks"></section>
     <footer class="wrap"></footer></div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
+  lookCards(el.querySelector('.looks'))
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
   // Chosen once, so that they stay when the language changes or the page is drawn again.
   const shownCastles=mixCastles(castles3d)
-  // One museum opens the section with a large picture, another one on each visit. Only those whose picture is large enough take turns.
-  const openers=museums.filter(m=>m.opens),opener=openers[Math.floor(Math.random()*openers.length)]
-  const shownMuseums=[opener,...museums.filter(m=>m!==opener)]
+  // One museum opens the section with a large picture, another one on each visit.
+  let opener=nextMuseum()
   // Below it the others fill every row: four and three abreast, or three and two on a tablet. In twelfths of the width.
   const rest=museums.length-1,share=(k,many)=>12/(k>rest-(many-1)*((many-rest%many)%many)?many-1:many)
   const painters=paintersAtWork(),today=startToday(discoveries())
@@ -162,6 +164,8 @@ export function createStart(go){
     cover.href=links.moon+'?mission='+id+'&fly'
     cover.querySelector('span').innerHTML=`<strong>${name}</strong> ${t(...text)}`
   }
+  const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({to,image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
+        <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))
     q('h1').textContent=t(...subtitle)
@@ -243,8 +247,7 @@ export function createStart(go){
       <ol>${stories.map(({id,image,minutes,steps,name,text})=>`<li><a href="${links.story}?id=${id}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
-      <ul>${shownMuseums.map(({to,image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
-        <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')}</ul></section>`
+      <ul>${houseList()}</ul></section>`
     const gallery=(to='')=>links.ships+'?view=gallery'+to
     const models=`<section class="wide cities3d row gallery"><div class="head"><div>${title({name:t('Gallery of ships and vehicles','Galerie der Schiffe und Fahrzeuge'),to:gallery()})}
         <p>${t(`All models at a glance, to search, sort and filter: thousands of ships, ${counted.planes} aircraft, ${counted.cars} cars, ${counted.trains} trains and ${counted.tanks} tanks.`,`Alle Modelle auf einen Blick, zum Suchen, Sortieren und Filtern: Tausende Schiffe, ${counted.planes} Flugzeuge, ${counted.cars} Autos, ${counted.trains} Züge und ${counted.tanks} Panzer.`)}</p></div>
@@ -306,7 +309,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=houses+'<section class="today"></section>'+first+castles+told+'<section class="studio"></section>'
+    q('.sectionCards').innerHTML=houses+'<section class="studio"></section><section class="today"></section>'+first+castles+told
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
@@ -375,6 +378,17 @@ export function createStart(go){
     choose(next)
     next.focus()
   })
+  // Called while the page is still hidden, and not on the way back to it, so that nothing changes before the person's eyes.
+  el.visit=()=>{
+    const key='maphistory.museum'
+    let last=opener.id
+    try{last=localStorage.getItem(key)||last}catch{}
+    opener=nextMuseum(last)
+    try{localStorage.setItem(key,opener.id)}catch{}
+    const list=q('.museums ul')
+    list.innerHTML=houseList()
+    list.scrollLeft=0
+  }
   startSearch(q('form'),go)
   // There is nothing behind the start page to return to.
   el.addEventListener('cancel',e=>e.preventDefault())
