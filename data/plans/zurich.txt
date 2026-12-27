@@ -37,7 +37,7 @@ r|1|1230|||Niederdorfstrasse||road:Niederdorfstrasse
 r|1|1230|||Rennweg||road:Rennweg
 r|1|1887|||Quaibrücke||road:Quaibrücke
 x|1|1916|||Cabaret Voltaire||l:8.543523,47.371910
-x|1|1398|||Town Hall|Rathaus|l:8.542062,47.371730
+x|1|1698|||Town Hall|Rathaus|l:8.542062,47.371730
 # Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
 x|0|1914|||University of Zurich|Universität Zürich|at:8.548335,47.374782,6915
 s|0|2007|||Letzigrund||at:8.502637,47.382797,20686

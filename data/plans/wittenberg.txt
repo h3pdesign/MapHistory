@@ -15,7 +15,7 @@ w|0|1545|1873|~|Fortress of Wittenberg|Festung Wittenberg|line:12.63565,51.86763
 w|1|1323|1873||Elster Gate|Elstertor|l:12.653593,51.864392
 x|0|1520|||Luther Oak: here Luther burnt the papal bull|Luthereiche: Hier verbrannte Luther die Bannbulle|l:12.654467,51.864032
 x|1|1536|||Melanchthon’s house|Melanchthonhaus|l:12.651408,51.864707
-x|1|1502|1815||Leucorea, the university|Leucorea, die Universität|l:12.650389,51.865381
+x|1|1502|1817||Leucorea, the university|Leucorea, die Universität|l:12.650389,51.865381
 x|1|1505|||Cranach’s house and workshop|Cranachs Haus und Werkstatt|l:12.643107,51.866460
 x|1|1523|||Town hall|Rathaus|l:12.645000,51.867270
 x|2|1508|||Augustinian monastery|Augustinerkloster|l:12.652865,51.864572
@@ -31,7 +31,7 @@ b|1|1489||~|Castle|Schloss|at:12.637674,51.866066,1702
 x|0|1859|||Railway station|Hauptbahnhof|l:12.66220,51.86760
 a|1|1293|||Market|Markt|at:12.643481,51.866429,2975
 x|0|1841|1877||Alter Bahnhof Wittenberg||l:12.62670,51.86880
-t|0|1794|||Kirche unbefleckte Empfängnis|Unbefleckte Empfängnis|at:12.645121,51.868644,247
+t|0|1869|||Kirche unbefleckte Empfängnis|Unbefleckte Empfängnis|at:12.645121,51.868644,247
 o|0|2008|||Luthergarten Wittenberg||at:12.640064,51.864756,10367
 t|0|1377|||Fronleichnamskapelle||at:12.645018,51.866285,86
 x|0|2000|||Elbebrücke Wittenberg (rail)|Elbebrücke Wittenberg (Eisenbahn)|l:12.65190,51.85720
