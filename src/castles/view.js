@@ -46,7 +46,7 @@ vec3 mirrored(vec3 at,vec3 up){
   vec3 eye=normalize(at-cameraPosition),d=reflect(eye,up);d.y=abs(d.y);vec3 k=heaven(d,uHigh,uLow,uGlow,uSun);
   if(uStill.z>0.&&abs(at.y-uStill.x)<.4){vec2 spot=gl_FragCoord.xy*uStill.zw;vec4 there=textureLod(uMirror,vec2(spot.x,1.-spot.y)+up.xz*vec2(.1,.25),0.);
 #ifdef TONE_MAPPING
-k=mix(k,toneMapping(there.rgb),there.a);
+k=mix(k,toneMapping(there.rgb),min(there.a,1.));
 #endif
 }
   return k;
