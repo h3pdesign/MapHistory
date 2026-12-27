@@ -161,7 +161,8 @@
 }
 .cities3d .model{background:var(--tint);object-fit:contain}
 .stories img{object-position:50% 22%}
-@media(min-width:1000px){.cities3d.stories ol{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:701px){.cities3d.four ol{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cities3d:is(.stories,.four) ol{grid-template-columns:repeat(4,1fr)}}
 .cities3d.row ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
 .cities3d.row.castles3d li{flex-basis:288px}

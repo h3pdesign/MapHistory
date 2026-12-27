@@ -6,8 +6,10 @@ export function openLink(hash){
   dispatchEvent(new CustomEvent('openlink',{detail:hash}))
 }
 // Cities of src/plans.js that a link such as #rome-3d opens in 3D, with ?year=-44 in that year and &at=12.47,41.89 near that place.
-const reliefs=['rome','athens','paris']
-export const cityOf=hash=>reliefs.find(id=>hash.slice(1).split('?')[0]===id+'-3d')
+const reliefs=['rome','athens','paris','dresden']
+/** Dresden's own link belongs to its battle of 1813. */
+export const cityLink=id=>'#'+id+(battles.some(b=>b.id===id)?'-city-3d':'-3d')
+export const cityOf=hash=>reliefs.find(id=>hash.split('?')[0]===cityLink(id))
 /** Section that a link such as #jena-3d or #research?region=aarhus belongs to. */
 export function sectionOf(hash){
   const id=hash.slice(1).split('?')[0]

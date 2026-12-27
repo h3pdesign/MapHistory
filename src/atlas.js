@@ -40,7 +40,7 @@ import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
-import {openLink} from './links.js'
+import {cityLink,openLink} from './links.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
 import {planSure,sureMark,weakest} from './certainty.js'
@@ -335,7 +335,7 @@ export function createAtlas(){
     solid.plan=plan
     solid.span=city.span
     host.classList.add('solid')
-    link('#'+id+'-3d')
+    link(cityLink(id))
     draw()
   }
   // The flat plan comes back where the 3D view was, or at once where the map moves elsewhere.
@@ -346,7 +346,7 @@ export function createAtlas(){
     function leave(){
       solid=null
       host.classList.remove('solid')
-      if(location.hash==='#'+view.id+'-3d')link('#history')
+      if(location.hash===cityLink(view.id))link('#history')
       chronicle.limitStages(null)
       draw()
     }
