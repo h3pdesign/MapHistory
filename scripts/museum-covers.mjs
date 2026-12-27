@@ -56,6 +56,16 @@ const rooms={
     {x:1228,top:806,high:225,volumes:[
       {w:50,h:208,colour:'#24405e',title:'Emma',author:'Austen',kind:'cloth'},{w:54,h:220,colour:'#6a3319',label:'#5b1512',title:'Pride/and/Prejudice',author:'Austen'},{w:46,h:200,colour:'#245038',title:'Persuasion',author:'Austen',kind:'cloth'},
       {w:52,h:214,colour:'#4b1f2d',label:'#1d1a18',title:'Mansfield/Park',author:'Austen'},{w:50,h:204,colour:'#8a5a2c',label:'#23442f',title:'Sense and/Sensibility',author:'Austen'}]}]},
+  // Schiller between Voltaire and Lessing, before them the books of the Encyclopédie.
+  aufklaerung:{wall:['#4f5a86','#1b2040'],floor:['#5e4a38','#20170f'],plinth:'#8a6a44',light:'#ffe7b4',table:true,pieces:[
+    {image:'art/people/voltaire.webp',frame:true,x:352,top:215,high:265},
+    {image:'aufklaerung/schiller-graff.webp',frame:true,x:800,top:160,high:400},
+    {image:'art/people/lessing.webp',frame:true,x:1248,top:215,high:265},
+    {x:384,top:806,high:222,volumes:['I','II','III','IV','V','VI'].map(tome=>({w:50,h:220,colour:'#6b3a22',label:'#5b1512',title:'Encyclo-/pédie',author:'Tome '+tome}))},
+    {x:812,top:810,high:150,lying:true,volumes:[{w:50,h:326,colour:'#6a2428',label:'#17301f',title:'Don Karlos'},{w:42,h:296,colour:'#243f58',label:'#5b1512',title:'Die Räuber',shift:7},{w:38,h:270,colour:'#7a6030',label:'#33271f',title:'Wallenstein',shift:-8}]},
+    {x:1226,top:806,high:222,volumes:[
+      {w:50,h:206,colour:'#24503a',label:'#5b1512',title:'Laokoon',author:'Lessing'},{w:54,h:220,colour:'#4b1f35',label:'#1d1a18',title:'Nathan/der Weise',author:'Lessing'},{w:46,h:200,colour:'#e0cfa6',title:'Emilia/Galotti',author:'Lessing',kind:'vellum'},
+      {w:52,h:214,colour:'#6b4a1f',label:'#1d2a3d',title:'Minna von/Barnhelm',author:'Lessing'},{w:46,h:202,colour:'#7c241c',label:'#17301f',title:'Miß Sara/Sampson',author:'Lessing'}]}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},

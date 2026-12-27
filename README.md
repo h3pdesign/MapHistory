@@ -26,7 +26,7 @@ Orbiseum, called MapHistory until December 2026, is an interactive atlas for the
 </td>
 <td width="50%" valign="top">
 <a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a>, <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a> and <a href="https://h3pdesign.github.io/MapHistory/#paris-3d">Paris around 1700</a> also open in 3D, and so do <a href="https://h3pdesign.github.io/MapHistory/#castles">great castles</a>, stage by stage and cut open.</p>
+<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a>, <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a>, <a href="https://h3pdesign.github.io/MapHistory/#paris-3d">Paris around 1700</a> and <a href="https://h3pdesign.github.io/MapHistory/#dresden-city-3d">Dresden before 1945</a> also open in 3D, and so do <a href="https://h3pdesign.github.io/MapHistory/#castles">great castles</a>, stage by stage and cut open.</p>
 </td>
 </tr>
 <tr>
@@ -116,6 +116,7 @@ The **Start** tab or the Orbiseum logo returns to the start page. Each section a
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
 | Museum of battles: a table model of every battle | [`#battlefields`](https://h3pdesign.github.io/MapHistory/#battlefields) |
 | Napoleon museum: paintings, objects in 3D, the 26 marshals and the march on Moscow | [`#napoleon`](https://h3pdesign.github.io/MapHistory/#napoleon) |
+| Museum of the Enlightenment: ten halls, 31 journeys to travel along and Schiller's room with a paper theatre | [`#aufklaerung`](https://h3pdesign.github.io/MapHistory/#aufklaerung) |
 | Museum of writers: portraits, books and a room for Theodor Fontane | [`#writers`](https://h3pdesign.github.io/MapHistory/#writers) |
 | Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
 | Museum of chemistry: all 118 elements in 3D and a laboratory | [`#chemistry`](https://h3pdesign.github.io/MapHistory/#chemistry) |
@@ -158,6 +159,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
 | [Museum of chemistry](docs/chemistry.md) | The elements and the laboratory: sources of all values, how the specimens are made, and how to add an experiment |
+| [Museum of the Enlightenment](docs/enlightenment-museum.md) | Halls, journeys and Schiller's room: where people, pictures and texts come from, and how to add one |
 | [Museum of writers](docs/writers.md) | Who is shown, sources, how to add a writer, Fontane's room |
 | [Museum of biology](docs/biology.md) | Famous animals, the human body and the beginning of life: sources, how the models are made, and how to add an animal |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
@@ -182,6 +184,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 | Source | Used for | Licence |
 | --- | --- | --- |
+| [Meilenblätter](https://kosm.geoinformation.htw-dresden.de/) of about 1781, through HTW Dresden | Built-up ground of old Dresden in 3D | Old map, no terms stated |
 | [ALPAGE](https://alpage.huma-num.fr), plans of Philibert Vasserot 1810–1836, through [Stanford](https://purl.stanford.edu/kk239hv5615) | Streets and houses of old Paris in 3D | ODbL |
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through [Overture Maps](https://docs.overturemaps.org/attribution/) | Monuments, city plans, rivers, sites, modern maps | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
 | [Ancient World Mapping Center](https://github.com/AWMC/geodata) | Roman provinces, frontiers, canals, aqueducts | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |

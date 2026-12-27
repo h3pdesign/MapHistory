@@ -19,6 +19,9 @@ Where a survey shows the houses ("vasserot" in the text file), each stands on it
 VASSEROT_VOIES as shapefiles from https://purl.stanford.edu/kk239hv5615 and https://purl.stanford.edu/db591kz1574 (ALPAGE, ODbL),
 which also need pyshp and pyproj. Elsewhere each street gets a row of narrow houses on both sides, most with a wing or a second
 house in the yard behind. Those are invented; only the streets, squares and the outline of the settled ground are known.
+
+A city with `timed` in its file, so far Dresden, grows and is built anew within its years: each monument, street and rampart
+clears the houses on its ground when it comes, and gives the ground free when it goes. See quarters().
 """
 import json
 import math
@@ -58,7 +61,7 @@ class Town:
         self.x1, self.z1 = (g['east'] - self.lon0) * self.k, (g['north'] - self.lat0) * METRES
         self.plan = plans.City(name)
         self.random = np.random.default_rng(1700)
-        self.items, self.shapes, self.streets, self.zones, self.rows, self.surveyed = [], [], [], [], [], []
+        self.items, self.shapes, self.streets, self.zones, self.rows, self.surveyed, self.blocks = [], [], [], [], [], [], []
 
     def flat(self, shape):
         """Degrees to metres from the middle, x to the east and z to the south."""
@@ -96,10 +99,12 @@ class Town:
             if text == 'vasserot':
                 self.survey()
                 continue
-            shapes = [self.part(p) for p in text.split('+')]
+            shapes = [self.part(p) for p in text.strip().split('+')]
             first, last = (int(v) if v else None for v in (first, last))
             whole = self.flat(unary_union(shapes))
-            if kind == 'S':
+            if self.city.get('timed') and kind in 'BZH':
+                self.blocks.append((kind, whole, int(rank or 0) / 9, first, last, float(english or 0), german))
+            elif kind == 'S':
                 self.streets.append(whole)
             elif kind == 'Z':
                 self.zones.append((whole, int(rank) / 9, first, last, german == 'roads'))
@@ -169,6 +174,10 @@ class Town:
     def build(self):
         self.read()
         self.wide, self.high = int(2 * self.x1), int(2 * self.z1)
+        if self.city.get('timed'):
+            houses = self.quarters()
+            print(len(houses), 'houses')
+            return self.save(houses, self.trees(None, None, houses))
         first, last = self.city['span']
         taken = np.zeros((self.high, self.wide), bool)
         # Width of the roadway by the rank of a street, and the space around a monument.
@@ -335,17 +344,191 @@ class Town:
         trees = self.trees(dense, only, houses)
         self.save(houses, trees)
 
+    def quarters(self):
+        """Houses along the edges of surveyed blocks (B), along the streets of quarters that are gone (Z), and on the plans of today (H)."""
+        random, (first, last), shape_ = self.random, self.city['span'], (self.high, self.wide)
+        # Ground that is never free, or only until or since a year.
+        taken, until, since = np.zeros(shape_, bool), np.full(shape_, 9999, 'i2'), np.zeros(shape_, 'i2')
+
+        def claim(shape, by, start, end):
+            start, end = start or 0, end or 9999
+            if end <= first or start >= last or shape.is_empty:
+                return
+            rows, columns, inside = self.mask(shape, by)
+            if start <= first and end >= last:
+                taken[rows, columns] |= inside
+            if start > first:
+                until[rows, columns] = np.where(inside, np.minimum(until[rows, columns], start), until[rows, columns])
+            if end < last:
+                since[rows, columns] = np.where(inside, np.maximum(since[rows, columns], end), since[rows, columns])
+
+        wide, ways, ground = [16, 11, 8, 7], [], []
+        for kind, rank, start, end, name, shape in self.shapes:
+            if kind == 'r':
+                claim(shape, 11 if re.match(self.city['bridges'], name or '-') else wide[min(rank, 3)] / 2, start, end)
+                merged = shapely.line_merge(shape) if shape.geom_type == 'MultiLineString' else shape
+                if (end or 9999) >= last and not re.match(self.city['bridges'], name or '-'):
+                    ways += [(p, wide[min(rank, 3)], start or 0) for p in shapely.get_parts(merged) if p.geom_type == 'LineString']
+            elif kind == 'g' and shape.area:
+                ground.append((start or 0, shape))
+            elif kind == 'h':
+                claim(shape, 9 if shape.area else 3, start, end)
+            elif kind == 'e':
+                claim(shape, 12, start, end)
+            elif shape.area and kind not in 'gjv' and not (kind == 'f' and rank == 9):
+                whole = shape if kind in 'aohfn' else unary_union([Polygon(p.exterior) for p in shapely.get_parts(shape) if p.geom_type == 'Polygon'])
+                claim(whole, 1 if kind in 'ao' else 3, start, end)
+        for shape, offsets, start, end in self.rows:
+            claim(shape, 2 if offsets.startswith('grove') else max(abs(float(v)) for v in offsets.split(',')) + 3, start, end)
+        houses = []
+
+        def put(x, z, ux, uz, long, broad, tall, start, end=None, spare=.06):
+            j, i = self.spots(x, z, ux, uz, long, broad)
+            if taken[j, i].mean() > spare:
+                return False
+            # A few squares at the edge do not count.
+            old, new = np.sort(since[j, i], axis=None), np.sort(until[j, i], axis=None)
+            cut = int(old.size * spare)
+            start, stop = max(start, int(old[-1 - cut])), min(end or 9999, int(new[cut]))
+            if stop <= start + 3 or start > last or stop < first:
+                return False
+            if stop < 9999:
+                since[j, i] = np.maximum(since[j, i], stop)
+            else:
+                taken[j, i] = True
+            houses.append((x, z, ux, uz, long, broad, tall, start, stop if stop < 9999 else None))
+            return True
+
+        def front(line, fronts, deep, tall, full, start, end, inward=1, gap=0.):
+            """A row of houses along a line, on its right or, with inward -1, on its left. full: how often a wing and a house in the yard follow."""
+            points = np.array(line.coords)
+            for (ax, az), (bx, bz) in zip(points, points[1:]):
+                length = math.hypot(bx - ax, bz - az)
+                if length < 4.5:
+                    continue
+                ux, uz, at = (bx - ax) / length, (bz - az) / length, 0.
+                while at < length - 4:
+                    wide_ = min(random.choice(fronts) * random.uniform(.88, 1.14), length - at)
+                    if length - at - wide_ < 5:
+                        wide_ = length - at
+                    if wide_ < 4.4:
+                        break
+                    if wide_ > 28:
+                        wide_ /= 2
+                    d = deep * random.uniform(.9, 1.1)
+                    x, z = ax + ux * (at + wide_ / 2) - uz * inward * d / 2, az + uz * (at + wide_ / 2) + ux * inward * d / 2
+                    if not (abs(x) < self.x1 - 40 and abs(z) < self.z1 - 40):
+                        at += 10
+                        continue
+                    h = tall * random.uniform(.86, 1.12)
+                    if put(x, z, ux, uz, wide_, d, h, start, end):
+                        if random.random() < full:
+                            run, thin, lean = random.uniform(6, 13), random.uniform(4, 5.5), random.choice([-1, 1]) * (wide_ - 5) / 2
+                            off = inward * (d / 2 + run / 2)
+                            if put(x + ux * lean - uz * off, z + uz * lean + ux * off, -uz, ux, run, thin, h * random.uniform(.6, .9), start, end, .02) and random.random() < full:
+                                rear = random.uniform(6, 9)
+                                off = inward * (d / 2 + run + rear / 2)
+                                put(x - uz * off, z + ux * off, ux, uz, wide_, rear, h * random.uniform(.5, .9), start, end, .02)
+                        at += wide_ + (gap * random.uniform(.6, 1.5) if gap else 0)
+                    else:
+                        at += 2.5
+
+        def outline(part, by):
+            """The edge of a ground, run so that its inside lies on the right."""
+            inner = part.buffer(-by, join_style='mitre')
+            for p in shapely.get_parts(inner):
+                if p.geom_type == 'Polygon' and p.area > 30:
+                    for i, ring in enumerate((p.exterior, *p.interiors)):
+                        yield LineString(ring.coords if ring.is_ccw == (i == 0) else ring.coords[::-1])
+
+        # The larger ground first. What is too narrow for two rows becomes one house after the other.
+        for _, shape, full, start, end, tall, _ in sorted((b for b in self.blocks if b[0] == 'B'), key=lambda b: -b[1].area):
+            for part in shapely.get_parts(shape):
+                if part.geom_type != 'Polygon':
+                    continue
+                broad = 2 * part.area / part.length
+                if broad < 9:
+                    for x, z, ux, uz, long, thin in self.split(part):
+                        put(x, z, ux, uz, long, thin, tall * random.uniform(.8, 1.1), start, end, .2)
+                    continue
+                deep = min(12.5, broad * .8)
+                for line in outline(part, .3):
+                    front(line.simplify(1), [6.5, 7.5, 9, 11, 14] if full > .5 else [9, 12, 16], deep, tall, full, start, end)
+        print(len(houses), 'on surveyed blocks')
+        for _, shape, full, start, end, tall, how in (b for b in self.blocks if b[0] == 'Z'):
+            for way, broad, opened in sorted(ways, key=lambda w: (-w[1], -w[0].length)):
+                for part in shapely.get_parts(way.intersection(shape)):
+                    if part.geom_type != 'LineString' or part.length < 12:
+                        continue
+                    built, far = max(opened, start), end - start
+                    for side in (1, -1):
+                        line = part.simplify(1).offset_curve(side * (broad / 2 + (6 if how == 'villas' else 1.2)))
+                        for piece in shapely.get_parts(line):
+                            # Each stretch of some 60 metres was built at one time.
+                            for at in np.arange(0, piece.length, 60):
+                                bit, when = shapely.ops.substring(piece, at, min(piece.length, at + 60)), int(built + random.uniform(0, max(4, far)))
+                                when = min(when, 1906)
+                                if how == 'villas':
+                                    front(bit, [13, 15, 18], 14, tall, 0, when, None, side, 9)
+                                else:
+                                    front(bit, [14, 17, 20, 24], 12.5, tall, full * .8, when, None, side)
+            # Workshops and houses in the yards, in line with the nearest street.
+            if how != 'villas':
+                near = shapely.STRtree([w[0] for w in ways])
+                west, north, east, south = shape.bounds
+                for x in np.arange(west, east, 17):
+                    for z in np.arange(north, south, 17):
+                        px, pz = x + random.uniform(-4, 4), z + random.uniform(-4, 4)
+                        if random.random() > full * .62 or not shape.contains(Point(px, pz)):
+                            continue
+                        way = ways[near.nearest(Point(px, pz))][0]
+                        at = way.project(Point(px, pz))
+                        p, q = way.interpolate(max(0, at - 2)), way.interpolate(at + 2)
+                        length = math.hypot(q.x - p.x, q.y - p.y) or 1
+                        ux, uz = ((q.x - p.x) / length, (q.y - p.y) / length) if length > .5 else (1, 0)
+                        if random.random() < .5:
+                            ux, uz = -uz, ux
+                        put(px, pz, ux, uz, random.uniform(9, 19), random.uniform(6.5, 10), tall * random.uniform(.35, .85), min(1906, int(random.uniform(start + 4, end + 12))), None, .02)
+        print(len(houses), 'with those along the streets')
+        lost = unary_union([b[1] for b in self.blocks if b[0] == 'Z'])
+        shapely.prepare(lost)
+        ground = sorted((g for g in ground if g[0] < last), key=lambda g: g[0])
+        for _, shape in ground:
+            shapely.prepare(shape)
+        for _, area_, *_ in (b for b in self.blocks if b[0] == 'H'):
+            rows, shapes, _ = self.plan.layers['building']
+            for row, shape in zip(rows, shapes):
+                if 'Polygon' not in shape.geom_type:
+                    continue
+                shape = shapely.make_valid(self.flat(shape))
+                size, at = shape.area, shape.representative_point()
+                box = shape.minimum_rotated_rectangle
+                # Slabs and halls came later.
+                if not 45 < size < 620 or not area_.contains(at) or lost.contains(at) or box.length > 110:
+                    continue
+                reached = next((y for y, g in ground if g.contains(at)), None)
+                if reached is None:
+                    continue
+                start = min(1906, max(1780, reached) + int(random.uniform(2, 28)))
+                height = row.get('height')
+                tall = height * .82 if height and 5 < height < 24 else (15 if size > 130 else 6) * random.uniform(.8, 1.15)
+                for x, z, ux, uz, long, broad in self.split(shape):
+                    put(x, z, ux, uz, long, broad, tall, start, None, .25)
+        self.taken = taken | (until < 9999) | (since > 0)
+        return houses
+
     def place(self, lon, lat):
         return (lon - self.lon0) * self.k, (self.lat0 - lat) * METRES
 
     def trees(self, dense, only, houses):
         random, out, taken = self.random, [], self.taken
         for shape, how, start, end in self.rows:
-            if how == 'grove':
+            if how.startswith('grove'):
+                gap = float(how[5:] or 7.5)
                 for part in shapely.get_parts(shape):
                     west, north, east, south = part.bounds
-                    for x in np.arange(west, east, 7.5):
-                        for z in np.arange(north, south, 7.5):
+                    for x in np.arange(west, east, gap):
+                        for z in np.arange(north, south, gap):
                             px, pz = x + random.uniform(-1.5, 1.5), z + random.uniform(-1.5, 1.5)
                             if part.contains(Point(px, pz)):
                                 out.append((px, pz, random.uniform(9, 14), start, end))
@@ -391,7 +574,7 @@ class Town:
         out = {}
         for kind, _, start, end, name, shape in self.shapes:
             model = self.city['models'].get(name)
-            if not name or not shape.area or not model or model[0] not in ('palace', 'church', 'domed') or (end or 9999) < self.city['span'][0]:
+            if not name or not shape.area or not model or model[0] not in ('palace', 'church', 'domed', *self.city.get('roofed', [])) or (end or 9999) < self.city['span'][0]:
                 continue
             shape = shapely.make_valid(shape.buffer(.3, join_style='mitre').buffer(-.3, join_style='mitre').simplify(.35))
             corners, faces, index = [], [], {}
@@ -419,9 +602,9 @@ class Town:
 
     def save(self, houses, trees):
         rows = np.zeros(len(houses), dtype=[('x', '<i2'), ('z', '<i2'), ('turn', 'u1'), ('l', 'u1'), ('w', 'u1'), ('h', 'u1'), ('first', 'u1'), ('last', 'u1')])
-        for i, (x, z, ux, uz, long, broad, tall, start) in enumerate(houses):
+        for i, (x, z, ux, uz, long, broad, tall, start, *end) in enumerate(houses):
             turn = math.atan2(uz, ux) % math.pi / math.pi * 256
-            rows[i] = (round(x * 4), round(z * 4), round(turn) % 256, round(long * 8), round(broad * 8), min(255, round(tall * 8)), year(int(start)), NONE)
+            rows[i] = (round(x * 4), round(z * 4), round(turn) % 256, round(long * 8), round(broad * 8), min(255, round(tall * 8)), year(int(start)), year(end[0] if end else None, True))
         green = np.zeros(len(trees), dtype=[('x', '<i2'), ('z', '<i2'), ('h', 'u1'), ('first', 'u1'), ('last', 'u1'), ('_', 'u1')])
         for i, (x, z, tall, start, end) in enumerate(trees):
             green[i] = (round(x * 4), round(z * 4), min(255, round(tall * 8)), year(start), year(end, True), 0)

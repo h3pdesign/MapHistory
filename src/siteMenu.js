@@ -1,5 +1,5 @@
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
-import {Award,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,FlaskConical,Globe,Landmark,Lightbulb,Map as MapIcon,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,createElement} from 'lucide'
+import {Award,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,FlaskConical,Globe,Landmark,Lightbulb,Map as MapIcon,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Ruler,Scale,Shield,Ship,Signpost,Sunrise,Swords,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
@@ -8,13 +8,13 @@ const t=(en,de)=>language==='de'?de:en
 // Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
 export const groups=[
   [['Museums','Museen'],[
-    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,chemistry:Atom,battlefields:Swords,writers:BookOpen,castles:Castle,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']]]],
+    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']]]],
   [['Maps and journeys','Karten und Reisen'],[
     [Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],
     [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[CalendarDays,links.start+'?today',['On this day','An diesem Tag']]]],
   [['Models in 3D','Modelle in 3D'],[
-    [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Columns3,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],
+    [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Columns3,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],[Landmark,'#dresden-city-3d',['Dresden before 1945','Dresden vor 1945']],
     [Cog,links.history+'?specials=running',['Machines at work','Maschinen in Bewegung']],[Ruler,links.compare,['Compare sizes','Größen vergleichen']]]],
   [['Peoples and powers','Völker und Mächte'],[
     [Swords,links.worldwars,['The World Wars','Die Weltkriege']],[Anchor,links.navies,['Navies compared','Flotten im Vergleich']],[Shield,links.armies,['Armies compared','Armeen im Vergleich']],

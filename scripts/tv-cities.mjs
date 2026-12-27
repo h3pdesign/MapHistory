@@ -6,10 +6,11 @@ import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
 import {startCities} from '../src/startCities.js'
+import {cityOf} from '../src/links.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // The cities of the website's start page, in its order.
-export const inThree=startCities.map(([link])=>link.slice(1).replace('-3d',''))
+export const inThree=startCities.map(([link])=>cityOf(link))
 
 // The website builds a city in one long function. It stops here before anything goes to the graphics card.
 const turns=[
@@ -18,7 +19,7 @@ const turns=[
   ['trackpad(canvas,','void ('],
   ['world.add(new T.Mesh(geometry(water),plaster))','city.wet=water'],
   ['new OrbitControls(','new T.NoControls('],
-  ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:clear(),heart})\n    const swap=(object,made)=>{`],
+  ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:[...paved(),...clear()],heart})\n    const swap=(object,made)=>{`],
   ["import * as T from 'three'","import * as Three from 'three'\nconst T={...Three,NoRenderer:globalThis.CityRenderer,NoControls:globalThis.CityControls}"]
 ]
 async function bundle(){
