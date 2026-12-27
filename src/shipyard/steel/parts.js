@@ -31,7 +31,7 @@ export const furnish={
 /** Words in a room, broken into lines and made as large as they fit. */
 export const label=([,x,x2,y,y2,text])=>{
   const w=x2-x,h=y2-y,parts=text.split(' ')
-  let best={s:0}
+  let best={s:0,rows:[]}
   for(let n=1;n<=parts.length;n++){
     const lines=Array.from({length:n},()=>[]),most=text.length/n+1
     let i=0
