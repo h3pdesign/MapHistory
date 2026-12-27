@@ -153,7 +153,7 @@ craft.sub=(kit,c,detail)=>{
       for(let i=1;i<loop.length;i++){const a=loop[i-1],b=loop[i];using({kind:5,colour:[.2,.2,.18]},()=>face([a,b,[b[0],y+h,b[2]],[a[0],y+h,a[2]]],null,[a[0]+b[0]-2*X(p)+l,0,a[2]+b[2]]))}
       fit.railing(loop.filter((_,i)=>i%3===0),{heights:[h*.5,h+.03],step:1.2})}
     start('funnel')
-    if(c.funnel){const [p,r,y0,y1]=c.funnel,x=X(p);steel(()=>{turned([x,y0-.2,0],[x,y1,0],[[0,r*1.25],[.06,r*1.2],[.08,r],[.985,r*.92],[1,r]],18);ball([x,y0+.05,0],r*1.4,12);for(const s of [1,-1])line([x,y1-.6,0],[x-1.6,y0,s*1])},shade(.8));using({colour:blackTone},()=>turned([x,y1-.01,0],[x,y1+.005,0],[[0,r*.85],[1,.01]],16))}
+    for(const [p,r,y0,y1] of [c.funnel,c.second].filter(Boolean)){const x=X(p);steel(()=>{turned([x,y0-.2,0],[x,y1,0],[[0,r*1.25],[.06,r*1.2],[.08,r],[.985,r*.92],[1,r]],18);ball([x,y0+.05,0],r*1.4,12);for(const s of [1,-1])line([x,y1-.6,0],[x-1.6,y0,s*1])},shade(.8));using({colour:blackTone},()=>turned([x,y1-.01,0],[x,y1+.005,0],[[0,r*.85],[1,.01]],16))}
     start('mast')
     if(c.mastsDown)steel(()=>{for(const [a,b] of [[.16,.42],[.72,.93]])turned([X(a),top(a)+.2,-.55],[X(b),top(b)+.2,-.3],[[0,.09],[1,.05]],8)},rail)
     for(const [p,h] of c.tallMasts||[])steel(()=>{const x=X(p),f=top(p);turned([x,f-.1,0],[x,h,0],[[0,.13],[.5,.1],[.51,.075],[1,.035]],10);box(x,f,0,.5,.12,.4,.06)},rail)
@@ -164,6 +164,7 @@ craft.sub=(kit,c,detail)=>{
     for(const [p,reach,back,y] of c.guns||[]){const x=X(p);using({mount:[x,0,back?Math.PI:0,2.4]},()=>fit.deckGun([x,y,0],reach,draw=>using({kick:reach>3?45:20},draw),{big:reach>4.4}));if(fine)steel(()=>hoop([x,y+.02,0],[1.25,0,0],[0,0,Math.min(1.25,read(c.casing,p)*.95)],.02,24,4),shade(.7))}
     for(const [p,y,way,barrels,z=0] of c.aa||[])fit.gun20([X(p),y,z],way,{barrels,lift:.25})
     for(const [t,d] of [[c.turret,1],[c.after,-1]])if(t)twin(t,d)
+    if(c.big){const [p,y,l,r]=c.big,x=X(p);using({kick:70},()=>steel(()=>turned([x,y,0],[x+l,y+l*.03,0],[[0,r*1.5],[.02,r*1.6],[.3,r*1.5],[.32,r*1.15],[.62,r],[.94,r*.72],[.96,r*.86],[1,r*.84]],22)))} // the one great gun of the M class
     start('hangar')
     for(const h of c.hangar||[])hangar(h)
     start('catapult')
