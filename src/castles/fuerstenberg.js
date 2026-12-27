@@ -3,7 +3,6 @@ import {face,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
 import {arc,CLOTH,DARK,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,WATER,within,WOOD} from './kit.js'
-import {chance} from './ruin.js'
 
 // The ruin of Fürstenberg above Rheindiebach. The survey knows only the plain keep: all is drawn by hand on the measured heights, after photographs from every side and from the air.
 const STONE='#90877a',PALE='#a49785',PINK='#d9b9a0',TRIM='#c4a58c'
@@ -11,11 +10,7 @@ const story=(name,text)=>({item:{name,text}}),P=([x,z],y)=>[x,y,z],KEEP=[.1,-.5]
 function draw(k,ground,p){
   const m=mason(k,{stone:STONE,trim:TRIM,roof:'#4d535b',metal:'#3e4247'}),{block,loose}=m,R=roofer(k,m,{ink:'#4d535b',edge:'#5b6167'}),S=battler(k,m,R,{stone:STONE,trim:TRIM,shade:'#4c443b',lead:'#777468',ground})
   const hole=(a=.5,b=.9,more)=>({n:1,w:a,h:b,gap:.1,kind:'round',over:false,sill:false,deep:0,frame:[PALE,.14],bars:null,...more}),dress=(f,list)=>m.dress(f.part(0,f.long,.05),list)
-  /** Patches of old plaster with torn edges on a surface at(u, v) of nu by nv pieces; much(u, v) from 0 to 1 is their share. */
-  const plaster=(at,nu,nv,much,seed=0)=>k.using({ink:PINK,kind:PLASTER},()=>{
-    const blob=(i,j)=>.5+.27*chance(Math.floor(i/3),Math.floor(j/3),seed)+.23*chance(i,j,seed+1),q=(i,j)=>at((i+.38*chance(i,j,seed+2)*(i%nu?1:0))/nu,(j+.38*chance(i,j,seed+3)*(j%nv?1:0))/nv)
-    for(let i=0;i<nu;i++)for(let j=0;j<nv;j++)if(blob(i,j)<much((i+.5)/nu,(j+.5)/nv))k.polygon([q(i,j),q(i+1,j),q(i+1,j+1),q(i,j+1)])
-  })
+  const plaster=(at,nu,nv,much,seed=0)=>S.patches(at,nu,nv,much,{ink:PINK,kind:PLASTER,seed})
   const ivy=(x,z,r,y0,y1,ink='#5f7a3c')=>loose(ink,LEAVES,()=>{k.cone(x,z,r*.8,r,y0,y0+(y1-y0)*.45,8);k.cone(x,z,r,r*.25,y0+(y1-y0)*.45,y1,8)})
 
   k.using(story(['Keep','Bergfried'],['The round keep of 1219 tapers towards the top and is about 26 metres high. Much of its old plaster still clings to the slate stones. The door lay high above the court.','Der runde Bergfried von 1219 verjüngt sich nach oben und ist etwa 26 Meter hoch. An den Schiefersteinen haftet noch viel alter Putz. Die Tür lag hoch über dem Hof.']),()=>{
