@@ -47,6 +47,8 @@ struct MuseumData: Decodable, Sendable {
     let hours:[Hour]?
     let offices:[Office]?
     let biology:Biology?
+    let elements:[ElementCase]?
+    let elementHalls:[ElementHall]?
 }
 extension MuseumData {
     /// A page of the app by its kind and what it shows.
@@ -62,7 +64,8 @@ extension MuseumData {
         case "science": return .science(.init(entry:go[1]))
         case "napoleon": return .napoleon(go[1])
         case "napoleon-march": return .museum("napoleon",view:"march")
-        case "object": return .table(.init(kind:"object",id:go[1]))
+        case "object","element","chemistry","lab": return .table(.init(kind:go[0],id:go[1]))
+        case "bench": return .bench(go[1])
         case "unit": return .ships(.init(ship:go[1]))
         case "art": return .art(.init(work:go[1]))
         case "event": return go.count>2 ? .history(area:go[1],event:Int(go[2])):nil
@@ -73,7 +76,7 @@ extension MuseumData {
 }
 extension MuseumData.Link {
     @MainActor var page:Destination? {MuseumData.page(go)}
-    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d"][go[0]] ?? "photo.artframe"}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","science":"lightbulb"][go[0]] ?? "photo.artframe"}
 }
 extension MuseumData.Item {
     @MainActor var page:Destination? {
@@ -115,6 +118,7 @@ struct MuseumTV: View {
                 case "life": if let own=data.biology {LifeWing(data:own,tr:tr)}
                 case "lines": AstronomerChain(tr:tr)
                 case "march": MarchWing(tr:tr)
+                case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
                 default: Halls(wing:wing,tr:tr).id(wing.id)
                 }

@@ -274,6 +274,7 @@ final class SeaCanvas: MTKView {
     private func draw(_ stand:ShipStand,_ booth:Booth,_ facts:StandParts.Facts) {
         guard let pass=currentRenderPassDescriptor,let drawable=currentDrawable,let command=queue?.makeCommandBuffer() else {return}
         var light=stand.light
+        if stand.night {light.sunColour*=0.03;light.zenith*=0.05;light.horizon*=0.05;light.rain=1}
         func set(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4,scale:Double=1) {
             var view=view
             light.scale=Float(scale);light.span=Float(facts.length)
