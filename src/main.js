@@ -136,7 +136,7 @@ const openers={
   async history(link){
     if(query(link).has('event')){
       const [event,area,years,zoom]=['event','area','years','zoom'].map(k=>query(link).get(k))
-      return openAtlas(true,false,[event,area,years?.match(yearSpan)?.slice(1).map(Number),+zoom])
+      return openAtlas(true,false,[event,area,years?.match(yearSpan)?.slice(1).map(Number),+zoom,query(link).has('found')])
     }
     if(isPage(link))return openPage(query(link))
     await openAtlas(true)
