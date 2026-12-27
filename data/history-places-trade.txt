@@ -1,0 +1,32 @@
+TrAkkad 44.1 33.1 Akkad, site not found~Akkad, Lage unbekannt
+TrGaza 34.45 31.51 Gaza
+TrBerenike 35.476 23.911 Berenike
+TrBaltic 19.95 54.88 Amber coast of Sambia~Bernsteinküste des Samlands
+TrMelaka 102.247 2.194 Melaka~Malakka
+TrIsabela -71.08 19.888 La Isabela, Hispaniola
+TrFuzhou 119.47 25.99 Fuzhou, Pagoda Anchorage~Fuzhou, Pagodenreede
+TrHoorn 5.06 52.638 Hoorn
+TrLloyds -.082 51.51 London, Tower Street
+TrLiverpool -2.991 53.401 Liverpool, Old Dock~Liverpool, Altes Dock
+TrOuidah 2.085 6.324 Ouidah
+TrKilwa 39.52 -8.958 Kilwa
+TrCaribbean -77.9 17.9 Sea south of Jamaica~Meer südlich von Jamaika
+TrValongo -43.187 -22.897 Rio de Janeiro, Valongo Wharf~Rio de Janeiro, Valongo-Kai
+TrChincha -76.4 -13.641 Chincha Islands~Chincha-Inseln
+TrMobile -88.0 30.78 Mobile River, Alabama
+TrZanzibar 39.191 -6.163 Zanzibar~Sansibar
+TrWestminster -.125 51.499 Westminster
+TrPortChalmers 170.624 -45.813 Port Chalmers
+TrGeestemunde 8.58 53.53 Geestemünde
+TrPanama -79.68 9.12 Panama Canal~Panamakanal
+TrGeneva 6.15 46.224 Geneva, Palais des Nations~Genf, Palais des Nations
+TrRotterdam 4.4 51.89 Rotterdam, Eemhaven
+TrSuez 32.4 30.33 Suez Canal, Great Bitter Lake~Sueskanal, Großer Bittersee
+TrDuisburg 6.73 51.44 Duisburg
+TrDhaka 90.257 23.846 Savar near Dhaka~Savar bei Dhaka
+TrEverGiven 32.58 30.018 Suez Canal, km 151~Sueskanal, Kilometer 151
+TrLongBeach -118.21 33.72 Los Angeles and Long Beach~Los Angeles und Long Beach
+TrBaltimore -76.528 39.217 Baltimore, Francis Scott Key Bridge~Baltimore, Francis-Scott-Key-Brücke
+TrWhiteHouse -77.037 38.898 Washington, White House~Washington, Weißes Haus
+TrSupremeCourt -77.004 38.891 Washington, Supreme Court~Washington, Oberster Gerichtshof
+TrYantai 121.4 37.75 Yantai
