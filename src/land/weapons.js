@@ -1,4 +1,6 @@
 import {brace} from './archery.js'
+import {named} from '../partMarks.js'
+weapon=named('weapon',weapon)
 
 // Swords, spears, bows and firearms of the soldiers. Each is drawn lying along x with the first hand at the origin; sizes in metres.
 const steel=['#aeb4b8','metal'],bronze=['#b98a43','metal'],brass=['#d0a545','metal'],gun=['#3c4145','metal'],walnut=['#5a3822','wood'],ash=['#9a7447','wood'],black=['#1b1b1d','leather'],hide=['#6d4526','leather'],white=['#e9e5da','cloth'],dark=['#0b0b0c','rubber']

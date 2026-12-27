@@ -957,6 +957,47 @@ final class RemoteTests: XCTestCase {
         sleep(4)
         snapshot("Notre-Dame")
     }
+    /// A castle with building stages is cut open, and a part of it is chosen in full screen.
+    func testCastles() {
+        let app=launch("castles/krak")
+        let year=app.buttons.matching(NSPredicate(format:"label CONTAINS 'Baybars'")).firstMatch
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:40))
+        XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
+        focus(year,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH '1271'")).firstMatch.waitForExistence(timeout:10))
+        let cut=app.buttons["Along the castle"]
+        for _ in 0..<25 where !(cut.exists && cut.hasFocus) {remote.press(.down);usleep(250_000)}
+        XCTAssertTrue(cut.exists && cut.hasFocus)
+        remote.press(.select)
+        sleep(3)
+        snapshot("Krak cut open")
+        remote.press(.select)
+        focus(app.buttons["View"],.up,in:app)
+        remote.press(.select)
+        let full=app.buttons["Full screen"]
+        XCTAssertTrue(full.waitForExistence(timeout:10))
+        focus(full,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(full.waitForNonExistence(timeout:10))
+        sleep(2)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Krak in full screen")
+    }
+    /// The gallery of the castles leads to each of them.
+    func testCastleGallery() {
+        let app=launch("models/castles")
+        XCTAssertTrue(app.staticTexts["modelCount"].waitForExistence(timeout:30))
+        let first=app.buttons.matching(NSPredicate(format:"label BEGINSWITH 'Krak des Chevaliers'")).firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:20))
+        focus(first,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Glacis and towers"].waitForExistence(timeout:20))
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["modelCount"].waitForExistence(timeout:10))
+    }
     /// Whether the picture of an element changes by itself. What it says of itself is not enough: an engine once ran on while its drawing stood still.
     private func moves(_ element:XCUIElement,line:UInt=#line) {
         let before=element.screenshot().pngRepresentation

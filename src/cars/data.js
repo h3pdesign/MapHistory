@@ -1,5 +1,7 @@
 // Famous cars for the register (src/shipRegister.js), in the shape of planeModels in src/airRegister.js. An id is that of the model in src/cars/models with car- before it.
 // facts: engine, hp, kmh, long, wide, high (metres), kg, built, by. More on them: docs/cars.md.
+import {recordingSource} from './recordings.js'
+
 const look=['Wheelbase and wheels follow the sources. The lines of the body were read from photographs by eye, so single measures can be off by about three per cent. The underside and small parts inside are simplified, and the colour is only an example.','Radstand und Räder folgen den Quellen. Die Linien der Karosserie sind nach Fotos geschätzt, einzelne Maße können daher um etwa drei Prozent abweichen. Unterseite und kleine Teile im Innern sind vereinfacht, die Farbe ist nur ein Beispiel.']
 const more=(en,de)=>[look[0]+' '+en,look[1]+' '+de]
 const events={'1886 Benz presents a motor car':'Benz präsentiert den Motorwagen','1888 Bertha Benz drives to Pforzheim':'Bertha Benz fährt nach Pforzheim','1908 Ford Model T':'Ford Modell T','1913 Moving assembly line':'Fließband','1938 Hitler lays the first stone of the Volkswagen works':'Hitler legt den Grundstein des Volkswagenwerks','1955 The millionth Beetle':'Der millionste Käfer'}
@@ -76,7 +78,7 @@ const list=[
     look,sources:[['August Horch Museum, Zwickau','https://www.horch-museum.de/trabant-museum.php'],['Trabant 601, history of a cult car (Ostdeutsche Zeitung)','https://ostdeutsche-zeitung.de/zwickau/ost-dna/trabant-601-geschichte-zwickau-kult-ost-dna-807-807'],['Technical data of the Trabant 601 (IFA-Tours)','https://www.ifa-tours.de/board/forum/thread/75-technische-daten-trabant-601/']]}
 ]
 export const carModels=list.sort((a,b)=>a.y-b.y).map(({id,n,c,y,z,a,type,facts,text,look,events:happened,links=[],sources})=>({id:'car-'+id,n:[n[0],n[1]||n[0]],c,k:'car',y,...z&&{z},a,type,picture:`./cars/${id}.webp`,s:true,l:facts.long,
-  land:{car:true,facts,text,look,links,sources,...happened&&{events:happened,german:Object.fromEntries(happened.map(e=>[e,events[e]]))}}}))
+  land:{car:true,facts,text,look,links,sources:[...sources,recordingSource(id)].filter(Boolean),...happened&&{events:happened,german:Object.fromEntries(happened.map(e=>[e,events[e]]))}}}))
 /** The rows of facts on the page of a car. */
 export function carFacts({facts:f},t,number){
   const say=v=>v&&t(v[0],v[1]||v[0]),of=(v,unit)=>v&&number(v)+unit

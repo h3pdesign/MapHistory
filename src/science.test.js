@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {sectionOf} from './links.js'
 import {startFields,startScience} from './startScience.js'
+import {labOf,labs,labsIn} from './scienceLabs.js'
+import {parsed} from './formula.js'
 import {cultures,fields,filtersOf,leads,matching,periods,placeOf} from './scienceData.js'
 const root=new URL('../',import.meta.url)
 const read=async name=>JSON.parse(await readFile(new URL('public/'+name+'.json',root)))
@@ -58,4 +60,28 @@ test('paths, follow-ups and large entries name entries that exist',async()=>{
 test('every field has a colour of its own, the same on the start page',()=>{
   assert.equal(new Set(fields.map(({colour})=>colour)).size,fields.length)
   assert.deepEqual(startFields,fields.map(({id,name,colour})=>[id,...name,colour.match(/#\w+/g)[1]]))
+})
+test('every experiment belongs to entries, has a still and can be loaded',async()=>{
+  const known=new Map(rows.map(row=>[row[0]+' '+row[1],row]))
+  assert.equal(new Set(labs.map(({id})=>id)).size,labs.length)
+  for(const lab of labs){
+    for(const entry of lab.entries)assert.ok(known.has(entry),entry)
+    assert.equal(labOf(lab.entries[0]),lab,lab.id+' shares its first entry')
+    assert.equal(known.get(lab.entries[0])[2],lab.field,lab.id)
+    assert.ok(lab.title.length===2&&lab.ask.length===2,lab.id)
+    await stat(new URL(`public/science/labs/${lab.id}.webp`,root))
+  }
+  for(const {id} of fields)assert.ok(labsIn(id).length>1,id)
+  assert.equal(filtersOf('#science?lab=gears',rows).entry[1],'Antikythera mechanism')
+})
+test('what was measured names entries, in both languages, with formulas that can be drawn',async()=>{
+  const known=new Set(rows.map(row=>row[0]+' '+row[1])),measured=await read('science/measured')
+  for(const [name,{ask,how,found,formula,value}] of Object.entries(measured)){
+    assert.ok(known.has(name),name)
+    for(const pair of [ask,how,found])assert.ok(pair.length===2&&pair.every(Boolean),name)
+    if(formula){assert.ok(parsed(formula[0]),name);assert.equal(!formula[1],!formula[2],name)}
+    if(value){assert.ok(value[0]&&value[1],name);assert.equal(!value[2],!value[3],name)}
+  }
+  assert.deepEqual(parsed('a=\\frac{b_1}{2}'),['mrow',['mi','a'],['mo','='],['mfrac',['msub',['mi','b'],['mn','1']],['mn','2']]])
+  assert.throws(()=>parsed('\\frac{a}{b'))
 })

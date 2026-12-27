@@ -2,6 +2,7 @@ import {modelKit,mix,tint,PAINT,WOOD,CLOTH,METAL} from './modelKit.js'
 import {range,between,hemp,rope,iron,pine} from './shipParts.js'
 import {partsOf,person} from './sailModels.js'
 import {drawnLines} from './skuldelevLines.js'
+import {start} from './partMarks.js'
 
 // The five Skuldelev ships, built plank by plank after the reconstructions of the Viking Ship Museum in Roskilde. docs/ships.md
 // names the source of every measure and what is only estimated. The bow points to +x, starboard is +z, the water lies at y 0.
@@ -215,10 +216,12 @@ export function skuldelevModel(name){
     kit.prism(ring(1),ring(.8),y,u=>y+mix(.22,.06,Math.min(1,Math.abs(u-mast)/(u<mast?mast-a:b-mast))))
   }))
 
+  start('mast')
   /* ---- what no wreck kept: mast, yard and side rudder ---- */
   const gunwale=(x,side)=>at(n,x,side),deckAt=x=>at(spec.biti,x,1)?.[1]??0,thin=L*.0042+.03
   part(0,()=>{
     wood(pine,()=>kit.spar([mast,floorTop()+.05,0],[mast,rig.top,0],thin*1.35,thin*.72,12))
+    start('rudder')
     const x=ends[0][n][0]*.76,p=gunwale(x,1),z=p[2]+.13,head=p[1]+.42,foot=-under-.28,wide=L*.013+.16,k=.09
     const shape=[[-.05,head],[.05,head],[.05,p[1]-.25],[.1,.12],[wide*.42,foot+.18],[wide*.3,foot],[-wide*.5,foot+.03],[-wide*.62,foot+.35],[-.12,.15],[-.05,p[1]-.25]].map(([d,y])=>[x+d-(p[1]-y)*k,y])
     wood('#8a5c30',()=>{
@@ -229,9 +232,11 @@ export function skuldelevModel(name){
     })
     paint(rope,()=>kit.bar(range(13,i=>{const a=i/6*Math.PI;return [x+Math.cos(a)*.085,p[1]-.04+Math.sin(a)*.02,z-.02+Math.sin(a)*.09]}),.014,4))
   })
+  start('hull')
   const hullEnd=kit.index.length
 
   /* ---- all that follows is left out of the view of what was found ---- */
+  start('mast')
   // The yard is braced round a little, so that the sail does not hide the ship.
   const high=rig.area/rig.wide,turn=.3,cos=Math.cos(turn),sin=Math.sin(turn),swing=(d,y,z)=>[mast+thin+d*cos-z*sin,y,z*cos+d*sin]
   const cloth=(u,v)=>{const z=(u-.5)*rig.wide*mix(1,1.03,v);return swing(.06+rig.wide*.13*Math.sin(Math.PI*(.12+.88*v))**.8*(1-(2*u-1)**2*.62),rig.yard-.1-v*high+(v>.9?.35*(1-(2*u-1)**2)*(v-.9)*10:0),z)}
@@ -253,6 +258,7 @@ export function skuldelevModel(name){
   cord([mast-thin,rig.yard+.1,0],[mast-L*.13,deckAt(mast-2)+.1,.25],stay*.8)
   paint(rope,()=>kit.bar(range(9,i=>{const a=i/8*2*Math.PI;return swing(-thin+Math.cos(a)*thin*1.9,rig.yard-.05,Math.sin(a)*thin*1.9)}),.03,5))
 
+  start('deck')
   // Loose deck planks on the lower beams
   wood(spruce,()=>{for(const [a,b] of spec.decks)for(let f=a;f<b;f++){
     const p=beamAt(f,spec.biti),q=beamAt(f+1,spec.biti);if(!p||!q)continue
@@ -261,6 +267,7 @@ export function skuldelevModel(name){
   }})
   if(spec.thwarts)wood(tint(spec.colour,1.35),()=>{for(const f of whole(spec.thwarts)){const p=beamAt(f,spec.biti);if(p&&f)kit.box(p.x,p.y+.27,0,.19,.035,inside(p.x,p.y+.23)*2)}})
 
+  start('oar')
   // Oars through their ports in the upper strake
   const coats=['#7a3b2a','#2e4a66','#8a8053','#5a3f2a','#6a6a4a'],hats=['helmet',null,'cap',null]
   const portAt=(x,side)=>{const a=at(n-1,x,side),b=at(n,x,side);return between(a,b,.42)}
@@ -272,6 +279,7 @@ export function skuldelevModel(name){
     hole(p,side);wood('#d2aa70',()=>{kit.spar(a,q,.03,.026,6);blade(between(p,q,.8),end,.065)})
     const seat=beamAt(spec.rowers[0]+i,spec.biti);person(kit,x+.3,seat.y+.3,a[2]*.92,coats[(i*3+(side>0?1:0))%5],{sit:true,hold:true,dir:-1,hat:hats[(i+(side>0?2:0))%4],legs:'#5b4a3a'})
     if(spec.shields){
+      start('shield')
       // Between two oars
       const x=p[0]+gap/2,g=gunwale(x,side),r=spec.shields/2,c=[x,g[1]+.1,g[2]+side*(thick+.05)],face=(q,o)=>range(20,k=>[c[0]+Math.cos(k/10*Math.PI)*q,c[1]+Math.sin(k/10*Math.PI)*q,c[2]+side*o]),[one,two]=[['#b3382a','#e0b545'],['#e0b545','#26262a']][i%2]
       paint(one,()=>kit.spar([c[0],c[1],c[2]],[c[0],c[1],c[2]+side*.02],r,r,20))
@@ -280,15 +288,19 @@ export function skuldelevModel(name){
       kit.using({kind:METAL,colour:tint('#b9b4a6')},()=>kit.ball(c[0],c[1],c[2]+side*.03,.075,.075,.055,8))
     }
   })
+  start('oar')
   if(spec.oars)wood('#c9a067',()=>range(spec.oars,i=>{const x=mast+(i%2?-1:1)*L*.02,z=(i%2?-1:1)*(B*.27+.09*(i>>1)),y=deckAt(place(spec.decks[1][0]))+.07+.05*(i>>1);kit.spar([x-L*.21,y,z],[x+L*.16,y,z],.028,.026,6);blade([x+L*.14,y,z],[x+L*.22,y,z*.93],.06)}))
+  start('hull')
   // A tendril is carved outside on the sixth strake to port, between frames 5A and 6A.
   if(spec.carved)wood('#e6c98d',()=>kit.bar(range(41,i=>{const u=i/40,x=mix(place(-6),place(-5),u),a=at(5,x,-1),b=at(6,x,-1),p=between(a,b,.5+.26*Math.sin(u*9.5)+.1*Math.sin(u*23));p[2]-=thick;return p}),k=>.011*Math.sin(Math.PI*mix(.12,.95,k)),4))
 
+  start('cargo')
   if(spec.cargo){
     const y=-under+.3,k=B/4.8,l=Math.min(3.4,L*.16)
     for(const [x,z,s] of [[-.75,.5,1],[-.7,-.45,.9],[.55,.55,.9],[.6,-.5,1],[1.05,0,.8]])paint(['#a08457','#8c7348','#b39a6b'][Math.round(s*10)%3],()=>{kit.box(mast+x*l*.75,y,z*B*.42,.95*k+.2,.75*k*s,.75*k+.1,{cut:.1})})
     for(const [x,z] of [[-.25,.62],[-.2,-.6],[1.15,.62]])parts.barrel(mast+x*l*.75,y,z*B*.42,.2+.07*k);parts.coil(place(spec.decks[1][0])+.5,deckAt(place(spec.decks[1][0]))+.05,.2,.2)
   }
+  start('deck')
   const steer=ends[0][n][0]*.76+.55,stand=(f,z,i,more)=>{const x=place(f),b=beamAt(f,spec.biti);if(b)person(kit,x,b.y+.03,Math.sign(z)*Math.min(Math.abs(z),b.z*.7),coats[i%5],{hat:hats[i%4],skirt:true,legs:'#5b4a3a',...more})}
   stand(frame(steer),.2,1,{hold:true,dir:1})
   const [aft,fore]=[spec.decks[0],spec.decks.at(-1)];for(let i=1;i<spec.crew;i++){const back=i%2,k=(i>>1)/Math.max(1,spec.crew>>1);stand(spec.rowers?back?spec.rowers[0]-1-(i>>1):spec.rowers[1]+(i>>1):back?mix(aft[0]+1,aft[1],k):mix(fore[0]+.3,fore[1]-.6,k),(i%3-1)*.5||.35,i,{arm:i===2,dir:i%3?1:-1})}

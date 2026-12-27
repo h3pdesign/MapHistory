@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {battles,loadBattle} from './battles/index.js'
-import {gunBadge,gunBand} from './shipGuns.js'
+import {gunBadge,gunBand,gunWords} from './shipGuns.js'
 import {listed,shipsOf,vessels,flies} from './ships.js'
 import {sectionOf} from './links.js'
 import {voyageModel} from './voyageModels.js'
@@ -74,7 +74,7 @@ test('every ship names her type in both languages, and guns can be read',()=>{
     assert.ok(d.type?.length===2&&d.type.every(Boolean),`${id} has no type`)
     if(d.arms!=null)assert.ok(arms[d.arms],id)
   }
-  for(const {w} of arms)for(const text of w)assert.match(text,/^(ram|~?\d+ planes|(\d+|\?)x[\d./]+(in|cm|mm|pdr|livre|libra)( (c|s|aa|tt|lower|middle|upper|spar|main|ends|\d+t[1-4](\+\d+t[1-4])*))?)$/)
+  for(const {w} of arms)for(const text of w)assert.match(text,/^(ram|~?\d+ (planes|mines)|(\d+|\?)x[\d./]+(in|cm|mm|pdr|livre|libra)( (c|s|aa|tt|lower|middle|upper|spar|main|ends|\d+t[1-4](\+\d+t[1-4])*))?)$/)
   assert.deepEqual(ships['victory-1795'].type,['First-rate ship of the line, 100 guns','Linienschiff ersten Ranges, 100 Kanonen'])
   assert.equal(ships.bismarck.type[0],'Bismarck-class battleship')
 })
@@ -99,7 +99,8 @@ test('measured ships carry their own length, beam and source into the model',()=
     const [length,beam,ports]=d.model.own
     assert.ok(length>20&&length<65&&length/beam>3&&length/beam<5&&ports>=0&&ports<18,`${id} ${d.model.own}`)
     assert.deepEqual(d.size,[length,beam])
-    assert.match(d.measured[1],/^https:/)
+    // Ships from data/navies/sailing-ships.txt name the source of their measures among their other sources.
+    assert.match((d.measured||d.see[0])[1],/^https:/,id)
   }
 })
 
@@ -163,4 +164,12 @@ test('the Wunderwaffen stand in the group that their mark names',()=>{
 test('the packing for the Apple TV can read the parts of the register',()=>{
   const line=readFileSync(new URL('./shipRegister.js',import.meta.url),'utf8').match(/^const parts=(\{ships:.*\})$/m)
   assert.ok(Function('kinds','return '+line[1])({tank:[]}).units,'scripts/tv-collections.mjs knows only kinds in this line')
+})
+test('every armament can be put into words in both languages',()=>{
+  const {arms}=JSON.parse(readFileSync('public/ships/details.json','utf8'))
+  for(const [id,{w}] of Object.entries(arms))for(const text of w)for(const l of [0,1]){
+    let words
+    assert.doesNotThrow(()=>{words=gunWords(text,(...both)=>both[l],n=>n.toLocaleString(['en','de'][l]))},`${id}: ${text}`)
+    assert.ok(!/undefined|NaN/.test(words.join(' ')),`${id}: ${text}: ${words}`)
+  }
 })
