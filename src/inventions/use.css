@@ -19,6 +19,10 @@
 .inUse .labTold{margin:0;font-size:13.5px;line-height:1.5;min-height:0}
 .useField{flex:1 1 220px;display:grid;gap:4px;margin:0;font-size:13px;color:inherit}
 #atlas .useField input{width:100%;height:38px;box-sizing:border-box;padding:0 11px;border:1px solid #ffffff3d;border-radius:8px;font-size:16px;color:#fff;background:#ffffff14}
+.useBits{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;flex:1 1 100%}
+#atlas .useBits button{height:36px;padding:0;border:1px solid #ffffff3d;border-radius:6px;font-size:11.5px;color:#c8d4d2;background:linear-gradient(#0000 50%,#ffffff2e 50%);touch-action:manipulation}
+#atlas .useBits [aria-pressed=true]{color:#1d1605;background:linear-gradient(#e3b95a 50%,#8a6a28 50%)}
+#atlas .useScreen{display:block;flex:1 1 100%;width:100%;height:auto;border-radius:8px;background:#04100a}
 .useInset{position:absolute;z-index:1;top:14px;right:14px;width:min(172px,32%);margin:0;pointer-events:none}
 #atlas .useInset canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid #d8b765;border-radius:8px;box-sizing:border-box;background:#0a0f11;box-shadow:0 4px 16px #0007}
 #atlas .useInset.round canvas{border-radius:50%}
@@ -31,6 +35,7 @@
   #atlas .inUse .labScreen{flex:none;height:min(44dvh,400px)}
   #atlas .inUse .labPanel{grid-template-columns:minmax(0,1fr);max-height:none;padding:14px 16px}
   .inUse .labControls{grid-row:auto}
+  .useBits{grid-template-columns:repeat(8,minmax(0,1fr))}
   .inUse .labTold{min-height:4.5em}
   #atlas .inUse :is(.labChoice button,.labKey){height:42px}
 }
