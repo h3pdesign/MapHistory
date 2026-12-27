@@ -23,6 +23,8 @@ const planes={
   kingfisher:{L:10.2,look:usa44,float:1,body:[[0,.2,.2,3.2],[.2,.56,.56,3.2],[1.1,.6,.62,3.2],[2.6,.52,.78,3.2],[6,.38,.62,3.25],[10.2,.05,.2,3.45]],wing:[2.3,2.5,2,10.9,2.75,.35],tail:[8.3,1.6,1.1,4,3.45],fin:[8,2,1.1,5],glass:[2.5,6.6,.4,4.45]},
   jake:{L:11.3,look:green,floats:1,body:[[0,.2,.2,3.1],[.3,.66,.66,3.1],[1.5,.7,.72,3.1],[3,.55,.78,3.15],[6.5,.4,.62,3.2],[11,.05,.2,3.4]],wing:[2.5,2.5,1.9,14.5,2.75,.35],tail:[9,1.6,1.1,4.6,3.6],fin:[8.7,2,1.2,4.9],glass:[2.8,6.4,.42,4.35]},
   ar196:{L:11,look:{top:[.13,.16,.13],side:[.16,.2,.2],under:[.36,.42,.45],mark:'cross'},floats:1,body:[[0,.2,.2,3.1],[.3,.66,.66,3.1],[1.5,.7,.72,3.1],[3,.55,.78,3.15],[6.5,.4,.62,3.2],[11,.05,.2,3.4]],wing:[2.5,2.5,1.9,12.4,2.75,.35],tail:[9,1.6,1.1,4.6,3.6],fin:[8.7,2,1.2,4.9],glass:[2.8,6.4,.42,4.35]},
+  emily:{L:28,look:green,pods:[[4.9,4.6,2.6],[9.6,4.8,2.7]],body:[[0,.15,.5,2.3],[1.4,1,1.5,2.3],[5.5,1.5,2.3,2.6],[12.6,1.4,2.15,2.8],[18,.85,1.35,3.5],[25,.35,.65,4.4],[28,.06,.25,4.7]],wing:[7.6,4.6,1.9,38,5,.5],tail:[24,2.8,1.7,12,5.8],fin:[23,4.2,2.2,8.8],glass:[3.2,6.4,.9,5]},
+  farman:{L:8,look:{top:[.42,.38,.27],under:[.42,.38,.27],mark:'sun'},floats:1,body:[[0,.1,.1,3.1],[.6,.35,.45,3.1],[3,.4,.5,3.1],[4,.2,.25,3.2],[8,.04,.06,3.5]],wing:[2,1.6,1.6,11,2.8,.05],upper:[2,1.6,1.6,14,4.6,.05],tail:[7,1.3,1.1,3.4,3.8],fin:[7,1.2,1,4.8]},
   bomb:{L:2,arm:1},torpedo:{L:5.5,arm:1}
 }
 // American types in British service
@@ -32,7 +34,7 @@ export const planeLength=kind=>planes[kind].L*enlarged
 
 /** One aircraft: detail 0 is a shape for the distance. */
 export function buildPlane(name,detail){
-  const c=planes[name],pos=[],nor=[],col=[],index=[],n=[6,10,16][detail]
+  const c=planes[name],pos=[],nor=[],col=[],index=[],n=[6,10,16][Math.min(detail,2)]
   const sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
   const nose=c.L*.42,put=(p,m,k)=>{pos.push((nose-p[0])*enlarged,p[1]*enlarged,p[2]*enlarged);nor.push(...m);col.push(...k);return pos.length/3-1}
   // Points are [metres behind the nose, height, starboard]. The side that faces away from `inner` is the outside.
@@ -71,7 +73,7 @@ export function buildPlane(name,detail){
   // Propeller
   if(detail)for(let k=0;k<3;k++){const q=k/3*2*Math.PI+.4,r=1.55,y=c.body[0][3],d=[Math.sin(q),Math.cos(q)],e=[Math.cos(q)*.11,-Math.sin(q)*.11];face([[-.12,y+e[0],e[1]],[-.12,y+d[0]*r+e[0],d[1]*r+e[1]],[-.12,y+d[0]*r-e[0],d[1]*r-e[1]],[-.12,y-e[0],-e[1]]],[.03,.03,.03],[9,y,0])}
   // Engines on the wings
-  if(c.pods)for(const s of [1,-1])round([[3.1,.1,.1,2.9],[3.3,.75,.75,2.9],[4.8,.8,.8,2.9],[7.6,.6,.65,2.95],[10,.08,.1,3]],skin,s*c.pods)
+  if(c.pods)for(const s of [1,-1])for(const [z,x=0,y=0] of typeof c.pods==='number'?[[c.pods]]:c.pods)round([[3.1,.1,.1,2.9],[3.3,.75,.75,2.9],[4.8,.8,.8,2.9],[7.6,.6,.65,2.95],[10,.08,.1,3]].map(([a,b,h,at])=>[a+x,b,h,at+y]),skin,s*z)
   // Undercarriage that stays out, floats and struts
   const box=(x,y,z,l,h,w,k)=>{const at=(i,j,m)=>[x+l/2*i,y+h/2*j,z+w/2*m],mid=[x,y,z];for(const s of [1,-1]){face([at(s,-1,-1),at(s,1,-1),at(s,1,1),at(s,-1,1)],k,mid);face([at(-1,s,-1),at(1,s,-1),at(1,s,1),at(-1,s,1)],k,mid);face([at(-1,-1,s),at(1,-1,s),at(1,1,s),at(-1,1,s)],k,mid)}}
   if(c.spats)for(const s of [1,-1]){box(3.1,1.15,s*1.9,.9,1.4,.3,under);round([[2.4,.05,.1,.5],[2.9,.24,.42,.5],[3.6,.2,.36,.55],[4.4,.04,.1,.7]],()=>under,s*1.9)}
