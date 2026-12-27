@@ -766,7 +766,7 @@ for name in sorted({drawing for drawing,_ in extra.values() if type(drawing) is 
     (pictures/file.name).write_text(file.read_text().replace('viewBox="0 0 240 150">','viewBox="0 0 240 150">'+style,1))
 # The same pictures for the Apple TV app, which cannot show SVG. scripts/drawings.mjs makes the WebP files.
 def picture(drawing):
-    if type(drawing) is str:return drawing+'.webp','MapHistory'
+    if type(drawing) is str:return drawing+'.webp','Orbiseum'
     return f'us{drawing[0]}.webp',f'US patent {drawing[0]:,} ({drawing[1]})'
 write(pictures/'list.json',[[events[i][0],events[i][9],*picture(drawing)] for i,(drawing,_) in extra.items() if drawing])
 # What a page needs to browse all inventions: the subjects of data/invention-subjects.txt, periods, and for each invention

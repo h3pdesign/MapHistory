@@ -150,7 +150,7 @@ export function catalogue(openRoute,showRoutes){
   play.onclick=()=>{dialog.close();openRoute(selection())}
   q('.archiveClose').onclick=()=>dialog.close()
   q('.archiveDB').onclick=async()=>{
-    try{download(await (await load('expeditions.sqlite')).blob(),'MapHistory-expeditions.sqlite','application/vnd.sqlite3')}
+    try{download(await (await load('expeditions.sqlite')).blob(),'Orbiseum-expeditions.sqlite','application/vnd.sqlite3')}
     catch{status.textContent=text('Download failed','Download fehlgeschlagen')}
   }
   return async(all=false)=>{

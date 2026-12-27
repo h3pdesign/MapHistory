@@ -88,7 +88,7 @@ final class ProStore {
         do {
             try await AppStore.sync()
             await refresh()
-            message=isUnlocked ? ["MapHistory Pro has been restored.","MapHistory Pro wurde wiederhergestellt."]:
+            message=isUnlocked ? ["Orbiseum Pro has been restored.","Orbiseum Pro wurde wiederhergestellt."]:
                 ["No earlier Pro purchase was found for this Apple Account.","Für diesen Apple Account wurde kein früherer Pro-Kauf gefunden."]
         }catch StoreKitError.userCancelled {
         }catch {
@@ -135,7 +135,7 @@ final class ProStore {
             return
         }
         if transaction.productID==Self.supportID {
-            message=["Thank you for supporting MapHistory!","Danke für die Unterstützung von MapHistory!"]
+            message=["Thank you for supporting Orbiseum!","Danke für die Unterstützung von Orbiseum!"]
         }else {
             // Entitlements also cover refunds and changes in Family Sharing.
             await refresh()
@@ -143,7 +143,7 @@ final class ProStore {
                 // A new purchase can appear in currentEntitlements only a moment later.
                 if transaction.productID==Self.proID {
                     isUnlocked=true
-                    message=["Thank you! MapHistory Pro is unlocked.","Danke! MapHistory Pro ist freigeschaltet."]
+                    message=["Thank you! Orbiseum Pro is unlocked.","Danke! Orbiseum Pro ist freigeschaltet."]
                 }else if transaction.productID==Self.trialID {
                     updateTrial(Self.end(of:transaction))
                     if isTrialActive {message=["Your free trial has started.","Dein kostenloser Test hat begonnen."]}
@@ -183,12 +183,12 @@ enum ProText {
                      "Das ganze Geschichtsarchiv, alle Karten, Reisen, regionalen Karten, die Forschung und alle Schlachten auf der 2D-Karte bleiben kostenlos."]
     static let trial=["Try free for \(ProStore.trialDays) days","\(ProStore.trialDays) Tage kostenlos testen"]
     static let restore=["Restore purchases","Käufe wiederherstellen"]
-    static let tip=["A one-time tip supports the work on MapHistory. It doesn’t unlock anything.","Ein einmaliges Trinkgeld unterstützt die Arbeit an MapHistory. Es schaltet nichts frei."]
+    static let tip=["A one-time tip supports the work on Orbiseum. It doesn’t unlock anything.","Ein einmaliges Trinkgeld unterstützt die Arbeit an Orbiseum. Es schaltet nichts frei."]
     /// Said before the trial starts: how long it is and what follows.
     static var trialTerms:[String] {
         let price=ProStore.shared.pro?.displayPrice
-        return ["All of Pro for \(ProStore.trialDays) days. The trial ends by itself and costs nothing. Afterwards, Pro features need MapHistory Pro\(price.map { " for \($0)" } ?? ""), paid once.",
-                "Alles aus Pro für \(ProStore.trialDays) Tage. Der Test endet von selbst und kostet nichts. Danach brauchen die Pro-Funktionen MapHistory Pro\(price.map { " für \($0)" } ?? ""), einmalig bezahlt."]
+        return ["All of Pro for \(ProStore.trialDays) days. The trial ends by itself and costs nothing. Afterwards, Pro features need Orbiseum Pro\(price.map { " for \($0)" } ?? ""), paid once.",
+                "Alles aus Pro für \(ProStore.trialDays) Tage. Der Test endet von selbst und kostet nichts. Danach brauchen die Pro-Funktionen Orbiseum Pro\(price.map { " für \($0)" } ?? ""), einmalig bezahlt."]
     }
     static var unlock:[String] {
         let store=ProStore.shared

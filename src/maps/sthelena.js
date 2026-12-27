@@ -1,6 +1,6 @@
 export default {
   id:'sthelena',year:1815,theme:'countries',group:'modern',label:['1502 to today · St Helena and Napoleon’s exile','1502 bis heute · St. Helena und Napoleons Exil'],
-  author:'OpenStreetMap · Copernicus · MapHistory',credit:'© OpenStreetMap / Overture Maps / Copernicus DEM (© DLR, Airbus) / MapHistory',
+  author:'OpenStreetMap · Copernicus · Orbiseum',credit:'© OpenStreetMap / Overture Maps / Copernicus DEM (© DLR, Airbus) / Orbiseum',
   source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#st-helena',
   area:{id:'ĥ',name:['St Helena','St. Helena'],view:[-5.712,-15.965,900]},
   // The sites lie over the maps of their time and never replace them.

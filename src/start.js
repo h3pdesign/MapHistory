@@ -39,6 +39,7 @@ import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
 import './start.css'
 import {fetch} from './files.js'
+import {subtitle} from './name.js'
 
 const t=(en,de)=>language==='de'?de:en
 const number=n=>n.toLocaleString(language==='de'?'de':'en')
@@ -163,7 +164,7 @@ export function createStart(go){
   }
   function render(){
     el.setAttribute('aria-label',t('Start page','Startseite'))
-    q('h1').textContent=t('The history of the world, on maps','Die Geschichte der Welt auf Karten')
+    q('h1').textContent=t(...subtitle)
     q('.hero p').textContent=t('Follow events, expeditions and battles across globes, historical maps and real terrain.','Verfolgen Sie Ereignisse, Expeditionen und Schlachten auf Globen, historischen Karten und echtem Gelände.')
     input.placeholder=t('Event, person or place','Ereignis, Person oder Ort')
     input.setAttribute('aria-label',t('Search the history of the world','Weltgeschichte durchsuchen'))
@@ -321,12 +322,12 @@ export function createStart(go){
     runEngines(q('.engines'))
     signFlight()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
-    if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support MapHistory','MapHistory unterstützen')}</h2>
+    if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support Orbiseum','Orbiseum unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
       <ul>${donations.map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul>`
     // The Mac app has its Pro screen in the app menu.
     if(touchApp){
-      q('.support').innerHTML=`<div><h2>MapHistory Pro</h2>
+      q('.support').innerHTML=`<div><h2>Orbiseum Pro</h2>
         <p>${t('Battles and cities in 3D, the development of cities, import and export. Everything else is free.','Schlachten und Städte in 3D, die Entwicklung der Städte, Import und Export. Alles andere ist kostenlos.')}</p></div>
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})

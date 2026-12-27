@@ -10,7 +10,7 @@ const look={
 }
 export default {
   id:'normandy',year:1075,group:'medieval',label:['799–1204 · Normandy and the Norman Conquest','799–1204 · Normandie und normannische Eroberung'],
-  author:'Atlas de l’Ancien Régime · Cliopatria · MapHistory',credit:'T. Fressin (CC BY-SA 4.0) · Cliopatria (CC BY 4.0) · Natural Earth · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#normandy-and-the-norman-conquest',
+  author:'Atlas de l’Ancien Régime · Cliopatria · Orbiseum',credit:'T. Fressin (CC BY-SA 4.0) · Cliopatria (CC BY 4.0) · Natural Earth · Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#normandy-and-the-norman-conquest',
   area:{id:'ù',name:['Normandy','Normandie'],view:[-.3,50,30]},
   span:[799,1204],box:[-11,42.2,9.2,59.6],routes:'normandy',
   related:['vikings','sicily','britain','gallia','medieval','crusades','christianity','orders','hundred'],empire:'line',

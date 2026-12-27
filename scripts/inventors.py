@@ -113,7 +113,7 @@ assert len({frozenset(m[1]) for m in meetings})==len(meetings),'a link stands tw
 for (year,title),who in shared.items():
     found = db.execute('SELECT longitude,latitude,title_en,title_de,description_en,description_de,source,source_url FROM events WHERE year=? AND title_en=?',(year,title)).fetchall()
     assert len(found)==1,(year,title)
-    meetings.append([year,who,*found[0][:6],found[0][6] or 'MapHistory',found[0][7]])
+    meetings.append([year,who,*found[0][:6],found[0][6] or 'Orbiseum',found[0][7]])
 meetings.sort(key=lambda m:m[0])
 
 out = root/'public/inventors'

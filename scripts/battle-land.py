@@ -48,7 +48,7 @@ lands = {
         river=['5 410,560 400,500 420,440 440,400 430,320 400,300', '6 0,790 60,740 120,690 170,630 260,590 300,570 410,556', '4 960,416 985,350 900,270 800,250', '4 480,470 510,400 560,345']),
     'marengo': dict(town=['60,205 90,200 130,250 112,290 66,292', '34,325 60,312 104,316 128,350 124,384 98,400 44,392 28,360', '576,290 602,280 606,340 582,336'],
         wood=['300,10 340,10 420,130 430,160 400,150 345,90', '340,10 530,30 530,90 470,110 440,130 400,60', '520,110 560,110 590,125 630,120 640,170 620,205 590,195 540,170', '240,220 320,205 330,230 270,250', '100,620 150,600 180,630 110,670', '85,740 140,745 150,790 100,790', '240,300 320,300 320,315 240,330', '170,500 230,520 330,510 260,545 175,540'],
-        river=['15 0,320 30,290 60,240 72,190 110,140 170,112 210,112 255,150 275,195 340,205 440,195 480,150 500,120 550,85 540,30 580,18 700,5', '14 275,205 235,215 235,250 270,262 290,240 320,232 330,300 300,318 230,325 210,350 225,385 270,400 275,440 245,470 160,490 150,520 180,550 220,540 215,515 250,495 300,490 330,510 310,550 270,565 240,620 190,630 160,675 100,695 80,770 100,810 160,825 200,875', '5 470,500 455,440 448,390 455,345 505,300', '4 505,410 520,370 565,310 575,240'],
+        river=['15 0,320 30,290 60,240 72,190 110,140 170,112 210,112 255,150 275,195 340,205 440,195 480,150 500,120 550,85 540,30 580,18 700,5', '14 275,205 235,215 235,250 270,262 290,240 320,232 330,300 300,318 230,325 210,350 225,385 270,400 275,440 245,470 160,490 150,520 180,550 220,540 215,515 250,495 300,490 330,510 310,550 270,565 240,620 190,630 160,675 100,695 80,770 100,810 160,825 200,875', '5 470,500 455,440 448,390 455,345 505,300 512,240 502,180 512,122', '4 505,410 520,370 565,310 575,240'],
         village='455,45,14* 420,160,12* 545,14,9* 450,522,11* 510,615,13* 625,695,15* 708,775,14* 740,740,10* 790,185,12 735,155,8 905,240,8 1010,230,8 1090,585,11* 1076,652,10* 820,690,10 700,332,8 870,284,6 380,692,7 210,50,5 365,466,6 426,620,5 780,390,5 700,700,6 1170,405,7 50,625,9 175,740,5 65,150,6 1045,340,6 1030,415,6 690,495,5 940,555,5 320,740,5 430,745,5'),
     'austerlitz': dict(town=['60,96 110,90 140,120 130,160 60,150', '1040,325 1068,325 1072,392 1030,396'],
         wood=['20,10 60,8 80,60 40,66', '480,10 520,20 530,70 490,60', '640,40 690,40 700,80 640,86', '1010,110 1080,190 1200,180 1200,310 1110,240 1010,260 960,200', '1110,20 1190,30 1190,110 1130,80', '920,380 1010,400 1000,460 930,440 900,420', '350,320 392,320 380,380 350,372', '20,170 60,190 50,230 20,220', '160,250 200,240 198,380 170,390', '110,400 150,400 140,470 110,460', '100,620 140,610 150,650 110,665', '60,730 100,700 160,800 160,870 120,870', '520,580 600,560 600,620 530,620', '640,500 670,520 670,570 640,575', '900,10 980,30 960,90 900,80'],
@@ -209,15 +209,40 @@ def land(name):
         houses = np.maximum(houses, np.clip(1.25 - reach, 0, 1) * .8 * (reach < 1))
         if item.endswith('*'):
             churches.append((px, py))
-    rivers = Image.new('L', shape[::-1])
+    rivers, streams = Image.new('L', shape[::-1]), []
     for text in spec.get('river', []):
         width, rest = text.split(' ', 1)
         line = points(rest)
         # corners rounded by Chaikin's cuts
         for _ in range(3):
             line = [line[0]] + [((a[0] * k + b[0] * (4 - k)) / 4, (a[1] * k + b[1] * (4 - k)) / 4) for a, b in zip(line, line[1:]) for k in (3, 1)] + [line[-1]]
-        ImageDraw.Draw(rivers).line(line, fill=1, width=int(width), joint='curve')
+        if int(width) < 9:
+            streams.append((int(width), line))
+        else:
+            ImageDraw.Draw(rivers).line(line, fill=1, width=int(width), joint='curve')
     water = water | (np.asarray(rivers) > 0) | (soft(fill(shape, spec.get('sea', [])), 2) > .5)
+    # A stream that begins or ends in the open grows thin there, one that meets other water, a town or the edge does not.
+    for width, line in streams:
+        ImageDraw.Draw(rivers).line(line, fill=1, width=width, joint='curve')
+    whole = np.asarray(rivers) > 0
+    for width, line in streams:
+        line = np.array(line)
+        for end in (line, line[::-1]):
+            px, py = end[0]
+            others = [o for w, o in streams if not np.array_equal(o, line) and np.min(np.hypot(*(np.array(o) - end[0]).T)) < 14]
+            near = water[max(0, int(py) - 9):int(py) + 10, max(0, int(px) - 9):int(px) + 10]
+            built = houses[max(0, int(py) - 30):int(py) + 30, max(0, int(px) - 30):int(px) + 30]
+            if others or near.any() or (built > .2).any() or min(px, py, shape[1] - px, shape[0] - py) < 9:
+                continue
+            way = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(end, axis=0).T))])
+            long = min(110, way[-1] / 2)
+            rub, thin = Image.new('L', shape[::-1]), Image.new('L', shape[::-1])
+            fine = [(np.interp(d, way, end[:, 0]), np.interp(d, way, end[:, 1])) for d in np.arange(0, long, 2)]
+            ImageDraw.Draw(rub).line(fine, fill=1, width=width + 3)
+            for k, (a0, b0) in enumerate(zip(fine, fine[1:])):
+                ImageDraw.Draw(thin).line([a0, b0], fill=1, width=max(1, round(width * (k * 2 + 8) / long)))
+            whole = whole & (np.asarray(rub) == 0) | (np.asarray(thin) > 0)
+    water = water | whole
     wood = wood & ~fill(shape, spec.get('cut', [])) & ~water & (houses < .15)
     houses = np.where(water | (houses < .2), 0, houses)
     return a, wood, houses, water, churches
