@@ -49,6 +49,20 @@ test('the model of the Victory has her guns and measures',()=>{
     assert.ok(p.every(Number.isFinite))
   }finally{globalThis.document=beside}
 })
+test('the Skuldelev ships have their measures and tell what was found',()=>{
+  const beside=globalThis.document,c=new Proxy({},{get:(o,k)=>o[k]||(()=>({addColorStop(){}})),set:(o,k,v)=>(o[k]=v,true)})
+  globalThis.document={createElement:()=>({getContext:()=>c})}
+  try{
+    for(const [name,states] of [['skuldelev1',[0,.5]],['skuldelev2',[0,.5,1]],['skuldelev3',[0,1]],['skuldelev5',[0,.5,1]],['skuldelev6',[0,.5]]]){
+      const {mesh,finds,water,length,beam}=voyageModel(name),p=mesh.getAttribute('position'),hull=new Set(mesh.index.array.slice(0,finds.end)),xs=[...hull].map(i=>p.getX(i))
+      assert.ok(p.array.every(Number.isFinite),name)
+      assert.ok(Math.abs(Math.max(...xs)-Math.min(...xs)-length)<.2,name)
+      assert.equal(finds.parts.length,p.count)
+      assert.deepEqual([...new Set([...hull].map(i=>finds.parts[i]))].sort(),states,name)
+      assert.ok(water.every(Number.isFinite)&&Math.max(...water)*2<beam&&water[16]*2>beam*.6,name)
+    }
+  }finally{globalThis.document=beside}
+})
 test('the ships have a section of their own and a cover on the start page',()=>{
   assert.equal(sectionOf('#ships?ship=fram'),'ships')
   assert.ok(existsSync(new URL('../public/start/ships.webp',import.meta.url)))
