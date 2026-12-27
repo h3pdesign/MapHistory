@@ -214,6 +214,18 @@ export function landKit(fine=1){
   // thrust forward along x, and what is shot or thrown flies off along x: an arrow, a stone, a spear or a bomb.
   const swings=(shoulder,turn,once,draw)=>moving('swing',()=>{muzzle(shoulder,0,once?'cast':'swing');draw()},{at:spot(shoulder),axis:new T.Vector3(0,0,1).transformDirection(place).toArray(),turn})
   const thrusts=(run,draw)=>moving('thrust',()=>{muzzle([0,0,0],0,'thrust');draw()},{way:way(),run})
+  // The engines from before the cannon move by a cycle: state(seconds) tells how everything stands, and a pose makes of it the place of a part,
+  // as a matrix, or null while it is not seen. The part is drawn around its own origin. At 0 the engine is ready to shoot.
+  let play=null
+  const cycle=c=>{play=c}
+  function moves(pose,draw){
+    const base=place,around=part
+    if(fine<1||known){const here=pose(rest());if(here){place=base.clone().multiply(here);draw()}}
+    else{part=parts.length;parts.push({kind:'motion',base,pose});place=new T.Matrix4();draw()}
+    place=base;part=around
+  }
+  // local gives a place on the ground, as seen from the present origin.
+  const rest=()=>play.state(0),local=p=>v(p).applyMatrix4(place.clone().invert()).toArray()
   const darts=(kind,draw,named=true)=>moving('dart',()=>{if(named)muzzle([0,0,0],0,kind);draw()},{way:way(),of:kind},true)
   function made(scale=1){
     const group=new T.Group(),surfaces={},materials={}
@@ -223,6 +235,7 @@ export function landKit(fine=1){
       const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
       const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
+      if(parts[of]?.kind==='motion'){mesh.matrixAutoUpdate=false;mesh.matrix.multiplyMatrices(parts[of].base,parts[of].pose(play.state(0)))}
       mesh.userData.part=of;mesh.userData.key=key
       group.add(mesh);trash.push(geometry,material);if(camo&&map)trash.push(map)
     }
@@ -230,8 +243,8 @@ export function landKit(fine=1){
     group.scale.setScalar(scale);group.updateMatrixWorld(true)
     const box=new T.Box3().setFromObject(group),foot=new T.Box3(),p=new T.Vector3(),low=box.min.y+(box.max.y-box.min.y)*.25
     // The base carries what stands on the ground. Lances and gun barrels reach beyond it.
-    for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3)if(all[i+1]*scale<low)foot.expandByPoint(p.fromArray(all,i).multiplyScalar(scale))}
-    return {group,parts,muzzles,scale,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
+    for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3){p.fromArray(all,i);if(!mesh.matrixAutoUpdate)p.applyMatrix4(mesh.matrix);p.multiplyScalar(scale);if(p.y<low)foot.expandByPoint(p)}}
+    return {group,cycle:play,parts,muzzles,scale,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
-  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,swings,thrusts,darts,acts,made}
+  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,swings,thrusts,darts,acts,cycle,rest,moves,local,made}
 }
