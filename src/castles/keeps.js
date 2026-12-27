@@ -1,4 +1,4 @@
-import {arc,area,PAVING,PLAIN,TILES} from './kit.js'
+import {arc,area,PAVING,PLAIN,TILES,WOOD} from './kit.js'
 import {face} from './facade.js'
 
 // Parts of the castles of England, Wales, Scotland and Ireland that are drawn wall by wall over a laser scan: bodies whose windows are
@@ -53,6 +53,31 @@ export function keeps(k,m,{trim,lead='#9aa1a4',tile='#8f5f48',crest={breast:.75,
   const tent=(ring,y,[x,z],peak,o)=>skirt(ring,y,ring.map(()=>[x,z]),peak,o)
   /** A way right through a body between two places of its sides: the openings of both sides, each half as deep. */
   const passage=(a,b,y,kind,w,h)=>{const d=Math.hypot(a[0]-b[0],a[1]-b[1])/2+.02;return [[a,y,kind,w,h,d,'open'],[b,y,kind,w,h,d,'open']]}
+  /**
+   * A curtain wall along places [x, z, foot, top]. mid: a place inside, which tells the outer side; thick: its width, all of it on the
+   * inner side; crown: battlements on the outer edge; slits: metres between two loops, `eye` metres below the walk.
+   */
+  function curtain(path,{mid=[0,0],thick=2,out=.4,crown=true,c={},slits=0,eye=1.6,win=loop(),walk=['#8f897c',PAVING],back=false}={}){
+    for(let i=0;i<path.length-1;i++){
+      let [a,b]=[path[i],path[i+1]];const dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<.05)continue
+      let n=[dz/l,-dx/l];if(n[0]*((a[0]+b[0])/2-mid[0])+n[1]*((a[1]+b[1])/2-mid[1])<0){n=[-n[0],-n[1]];[a,b]=[b,a]}
+      // Neighbours overlap a little, so that no gap opens at a corner.
+      const e=Math.min(thick*.3,.7)/l,A=[a[0]-(b[0]-a[0])*e,a[1]-(b[1]-a[1])*e],B=[b[0]+(b[0]-a[0])*e,b[1]+(b[1]-a[1])*e],y=(a[3]+b[3])/2+(i%2)*.012,f=face(a,b).n[0]*n[0]+face(a,b).n[1]*n[1]>0?face(a,b):face(b,a)
+      const ring=[A,B,[B[0]-n[0]*thick,B[1]-n[1]*thick],[A[0]-n[0]*thick,A[1]-n[1]*thick]],count=slits?Math.max(1,Math.round(l/slits)):0
+      k.solid(ring,Math.min(a[2],b[2]),y,{out,top:walk,openings:l>2.4&&count?on(f,[[y-eye-win.h,Array.from({length:count},(_,j)=>(j+.5)/count),win]]):[]})
+      const line=(p,q)=>[f.at(p),f.at(q)].reverse()
+      if(crown)k.parapet(line(0,l),y,{...crest,loops:false,closed:false,...c})
+      if(back){const g=line(0,l).reverse().map(p=>[p[0]-n[0]*thick,p[1]-n[1]*thick]);k.parapet(g,y,{...crest,loops:false,closed:false,breast:.5,high:.02,merlon:5,gap:.01,...c.back})}
+    }
+  }
+  /** A bridge of planks from a to b, [x, z, y], with rails on both sides and posts down to y0. */
+  function planks(a,b,wide,y0,{ink='#7d6d58',step=4,high=1.15}={}){
+    loose(ink,WOOD,()=>{
+      const l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*wide/2,(b[0]-a[0])/l*wide/2],at=(t,s,h)=>[a[0]+(b[0]-a[0])*t+n[0]*s,a[2]+(b[2]-a[2])*t+h,a[1]+(b[1]-a[1])*t+n[1]*s],m=Math.max(1,Math.round(l/2))
+      k.beam(at(0,0,-.1),at(1,0,-.1),wide,.18)
+      for(const s of [-1,1]){for(const h of [.4,.75,high])k.beam(at(0,s,h),at(1,s,h),.07,.1);for(let i=0;i<=m;i++)k.beam(at(i/m,s,-.2),at(i/m,s,high),.1);for(let i=1,c=Math.floor(l/step);i<c;i++){const p=at(i/c,s*.8,-.2);k.beam([p[0],y0,p[2]],p,.28)}}
+    })
+  }
   const paved=(ring,y0,y1,ink='#a89d89')=>k.solid(ring,y0,y1,{top:[ink,PAVING]})
-  return {sidesOf,on,mull,lancet,loop,door,body,turret,skirt,onto,tent,passage,paved,crest,top}
+  return {sidesOf,on,mull,lancet,loop,door,body,turret,skirt,onto,tent,passage,paved,curtain,planks,crest,top}
 }
