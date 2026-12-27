@@ -170,7 +170,7 @@ struct TodayView: View {
                 .widgetURL(first.link)
             }
         } else {
-            Text("MapHistory")
+            Text("Orbiseum")
         }
     }
 }

@@ -1,4 +1,4 @@
-name: Publish MapHistory
+name: Publish Orbiseum
 on:
   push:
     branches: [main]

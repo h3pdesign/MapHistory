@@ -64,7 +64,9 @@ export function animalStage(host,{id,label,rests,told,still=false,ground=true}={
       const all=on?box.clone().union(new Box3().setFromObject(figure)):box
       s.fit(all);s.look(all,viewOf(id))
     },
-    view:(angle,height=8)=>s.look(box,[angle,height,1]),
+    // For scripts: a close look at a place of the picture, u and v from 0 to 1.
+    near(u,v,zoom){s.camera.setViewOffset(1e3,1e3,(u-.5/zoom)*1e3,(v-.5/zoom)*1e3,1e3/zoom,1e3/zoom)},
+    view:(angle,height=8,fly=true)=>s.look(box,[angle,height,1],fly),
     paint(t=0,on=0,go=0){animal.turn(t,on,go);draw()},
     step:turn,draw,dispose:s.dispose}
 }

@@ -53,15 +53,15 @@ export function hullOf(ship){
   const under=[[to,water],...[...stern,...stem].filter(p=>p[1]<water).reverse(),[from,water]]
   /** The figures of the finished drawing. */
   function check(){
-    let plane=0,volume=0,mid=0,beam=0
+    let plane=0,volume=0,mid=0,beam=0,afloat=0
     const step=1,h=water/32
     for(let x=step/2;x<L;x+=step){
-      plane+=2*waterHalf(x)*step
+      plane+=2*waterHalf(x)*step;afloat=Math.max(afloat,2*waterHalf(x))
       let a=0
       for(let z=h/2;z<water;z+=h){const w=2*half(x,z);a+=w*h;beam=Math.max(beam,w)}
       volume+=a*step;mid=Math.max(mid,a);beam=Math.max(beam,2*waterHalf(x),2*deckHalf(x))
     }
-    return {length:Math.max(...outline.map(p=>p[0]))-Math.min(...outline.map(p=>p[0])),waterline:to-from,beam,plane,volume,mass:volume*1.025,block:volume/((to-from)*beam*water),midship:mid/(beam*water)}
+    return {length:Math.max(...outline.map(p=>p[0]))-Math.min(...outline.map(p=>p[0])),waterline:to-from,beam,afloat,plane,volume,mass:volume*1.025,block:volume/((to-from)*beam*water),midship:mid/(beam*water)}
   }
   return {L,X,F,water,deck,deckHalf,waterHalf,half,keel,camber,deckLine,outline,under,from,to,check,breaks}
 }

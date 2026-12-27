@@ -14,9 +14,11 @@ import {endInvention,invention,moveInvention} from './invention.js'
 import {heard} from './inventionSound.js'
 import {closeLife,moveLife,openLife} from './life.js'
 import {beginnings,touches} from '../biology/touchList.js'
+import {openDesk} from './workshop.js'
+import {benches} from '../workshop/list.js'
 
 const native=globalThis.native,make=(tag,name)=>Object.assign(document.createElement(tag),{className:name})
-let host,table=null,turn=0,waiting=[],nodes=new Map(),told='',said='',mark=-1,made=[],held=null
+let host,table=null,desk=null,turn=0,waiting=[],nodes=new Map(),told='',said='',mark=-1,made=[],held=null
 /** What a browser has for things that move. The other scenes of the app have their own, so it is set for each picture. */
 // The short tones of the exhibits. The app makes them, see TV/ToneSound.swift.
 let tones=[]
@@ -47,7 +49,7 @@ export function closeTable(){
   endInvention();endCreature();closeBody();closeLife();heard();typing=null;tick=0;facts=null;seenBefore=new Map()
   for(const canvas of made)canvas.width=1
   flush()
-  table=null;held=null;tones=[];made=[];nodes=new Map();told=said='';mark=-1
+  table=desk=null;held=null;tones=[];made=[];nodes=new Map();told=said='';mark=-1
 }
 // Of an invention: what is still to be typed, the time of the last picture, what the app has to know of the model, and the small pictures beside it.
 // Kinds of models that stand as such in the picture: how each moves on, and how it is cleared away.
@@ -58,14 +60,22 @@ const staged=kind=>kind==='exhibit'||kind==='touch'
 const touching=id=>{const early=beginnings.some(e=>e.id===id);return {...(early?beginnings:touches).find(e=>e.id===id),load:()=>early?import('../biology/beginning.js'):import('../biology/touch.js')}}
 /** text holds {kind:'lab', 'exhibit', 'touch', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
 export function openTable(text){
-  const {kind,id,title,sub,german,wide,high,dense}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
+  const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
   closeTable()
-  if(!own)return
+  if(!own&&kind!=='bench')return
   kindOf=kind
   if(language!==lang)setLanguage(lang)
   take()
   globalThis.devicePixelRatio=dense
-  const mine=turn,name=own.title[+german]
+  const mine=turn
+  // A bench of the open laboratory has a page of its own, see workshop.js.
+  if(kind==='bench'){
+    benches.find(own=>own.id===id).load().then(code=>{
+      if(mine===turn)within(()=>{host=make('div','');host.room=[wide,high];desk=openDesk(host,code.default,{preset,saved})})
+    }).catch(error=>{console.error(error);if(mine===turn)said='lost'})
+    return
+  }
+  const name=own.title[+german]
   own.load().then(code=>{
     if(mine!==turn)return
     within(()=>{
@@ -120,6 +130,13 @@ function describe(){
 /** Lets the time go on to now. Gives the canvas if it was painted anew, and the list beside it if that has changed. */
 export function tableFrame(){
   if(said==='lost'){said='';return {lost:true}}
+  if(desk){
+    const now=performance.now(),past=tick?Math.min(.05,(now-tick)/1000):.016
+    tick=now
+    const out=within(()=>desk.frame(past))
+    flush()
+    return out
+  }
   if(!table)return {}
   take()
   const now=performance.now(),runs=waiting
@@ -171,7 +188,8 @@ function frameOf(now){
  * take, move and drop for a grip, point for a press on the picture. x and y are shares of the picture.
  */
 export function tableAct(text){
-  const {key,act,value,x=0,y=0}=JSON.parse(text),node=nodes.get(key)
+  const order=JSON.parse(text),{key,act,value,x=0,y=0}=order,node=nodes.get(key)
+  if(desk){within(()=>desk.act(order));return}
   if(!table)return
   take()
   within(()=>{

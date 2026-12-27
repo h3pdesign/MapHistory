@@ -12,7 +12,7 @@ const look={
 }
 export default {
   id:'sicily',year:1150,group:'medieval',label:['999–1250 · Normans in Sicily and southern Italy','999–1250 · Normannen in Sizilien und Süditalien'],
-  author:'MapHistory after Treccani, OpenHistoricalMap and Cliopatria',credit:'Borders: OpenHistoricalMap (ODbL) and Cliopatria (CC BY 4.0)',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#normans-in-sicily-and-southern-italy',
+  author:'Orbiseum after Treccani, OpenHistoricalMap and Cliopatria',credit:'Borders: OpenHistoricalMap (ODbL) and Cliopatria (CC BY 4.0)',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#normans-in-sicily-and-southern-italy',
   area:{id:'ò',name:['Norman Sicily','Normannisches Sizilien'],view:[14.5,39.3,20]},
   span:[999,1250],box:[4,30.5,31,47.5],routes:'sicily',
   related:['normandy','medieval','byzantium','caliphates','crusades','templars','germany','christianity','orders','vikings','africa'],empire:'line',

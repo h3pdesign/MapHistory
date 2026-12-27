@@ -80,14 +80,14 @@ function lanceOf(fine){
   if(fine!==false)list.push([bar([.12,2.55,.16],[.12,2.72,.16],.026,.002,4),steel,BODY,way])
   return list
 }
-function outline({head='shako',arms='musket',legs='#d9d3c2',tunic,shield,face}){
+function outline({bare,head='shako',arms='musket',legs='#d9d3c2',tunic,shield,face}){
   const b=puppet()
   b.add(rod([0,.48,-.055],[0,0,-.055],.056,.05),legs,LEFT).add(rod([0,.48,.055],[0,0,.055],.056,.05),legs,RIGHT)
   b.add(trunkOf(.42,.82,.1),tunic||COAT).add(topOf(.88),skin).add(topOf(.98),dome[head])
   if(shield&&arms!=='bow')b.add(...shieldOf(shield,face,false))
   if(bladed(arms))for(const part of weapon(arms,false))b.add(...part)
   else if(arms==='pike')b.add(rod([.1,.02,.06],[.1,2.6,.06],.012),wood,BODY,move(-.35,.72,0,-1.35))
-  else if(arms==='flag')b.add(rod([.1,.1,.03],[.1,1.85,.03],.016),wood).add(new T.PlaneGeometry(.62,.46,3,1).translate(-.21,1.58,.03),FLAG,FLAG)
+  else if(arms==='flag'){if(!bare)b.add(rod([.1,.1,.03],[.1,1.85,.03],.016),wood).add(new T.PlaneGeometry(.62,.46,3,1).translate(-.21,1.58,.03),FLAG,FLAG)}
   else b.add(rod([-.05,.5,.1],[-.33,1.55,.1],.02,.01),wood,BODY,rod([-.05,.76,.06],[.95,.82,.05],.02,.01))
   return b.made()
 }
@@ -127,7 +127,8 @@ function hat(b,kind,y=.93,x=0,fine=true){
 }
 const long={musket:.86,rifle:.76,short:.62}
 /** arms: musket, rifle, short, pike, flag, spear, sword or bow. tunic: the cloth where it has not the colour of the army, face the same of the shield, arm of the sleeves. */
-function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=white,trim='#d8b25a',epaulettes=false,skirt=true,fine=true,tunic,shield,face,arm:sleeve,boot=black}){
+/** bare: the bearer of a flag without staff and cloth, which battleBanners.js draws. */
+function man({bare,head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=white,trim='#d8b25a',epaulettes=false,skirt=true,fine=true,tunic,shield,face,arm:sleeve,boot=black}){
   const b=puppet(),cloth=tunic||COAT
   for(const [z,part] of [[-.055,LEFT],[.055,RIGHT]]){
     b.add(bar([0,.48,z],[.005,.09,z],.05,.036,fine?6:4),legs,part)
@@ -166,6 +167,7 @@ function man({head='shako',arms='musket',legs='#d9d3c2',pack='#8a6a45',belts=whi
     b.add(bar([.1,.02,.06],[.1,2.5,.06],.011,.009,4),wood,BODY,move(-.35,.72,0,-1.35)).add(new T.ConeGeometry(.024,.12,4).translate(.1,2.55,.06),steel,BODY,move(-.35,.72,0,-1.35))
   }else if(arms==='flag'){
     b.add(arm([0,.76,.1],[.1,.62,.05]),cloth).add(arm([0,.76,-.1],[.1,.78,.0]),cloth)
+    if(bare)return b.made()
     b.add(bar([.1,.1,.03],[.1,1.85,.03],.014,.011,5),wood)
     const banner=new T.PlaneGeometry(.62,.46,fine?8:4,2).translate(-.31,1.58,.03)
     b.add(banner.translate(.1,0,0),FLAG,FLAG)
@@ -337,7 +339,7 @@ const most=2200
  * @param dress for each army {foot, horse, legs, coat, arms, pikes, trim, epaulettes, tunic, shield, face, arm, boot, lance, bard, flags}, bow holds what is different for its archers
  * @param kinds what is needed: a set of foot, bow, pike, flag, horse, tank, boat, ship
  */
-export function troops(scene,uniforms,{colours,dress,kinds,phone}){
+export function troops(scene,uniforms,{colours,dress,kinds,phone,bare}){
   const shared={...uniforms},made=[],bins={}
   const materials=buoy=>{
     const own={...shared,uBuoy:{value:buoy}}
@@ -380,7 +382,7 @@ ${finish}}`})
     if(kinds.has('bow'+a)){const own={...d,...d.bow};bin('bow'+a,figure({head:own.foot,arms:'bow',legs:own.legs,belts:null,pack:null,trim:own.trim,tunic:own.tunic,arm:own.arm,boot:own.boot}),ashore,room)}
     if(kinds.has('foot'+a)){
       bin('foot'+a,figure({...old,shield:d.shield,head:d.foot,arms:d.arms,legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,room)
-      if(d.flags!==false)bin('flag'+a,figure({...old,head:d.foot,arms:'flag',legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,60)
+      if(d.flags!==false)bin('flag'+a,figure({...old,bare,head:d.foot,arms:'flag',legs:d.legs,belts:d.belts,pack:d.pack,skirt:d.skirt,trim:d.trim,epaulettes:d.epaulettes}),ashore,60)
       if(d.pikes)bin('pike'+a,figure({head:d.foot,arms:'pike',legs:d.legs,belts:null,pack:null,skirt:true}),ashore,room)
     }
     if(kinds.has('horse'+a))for(const [i,colour] of ['#5a3b26','#3a2a20','#7a6450'].entries())bin('horse'+a+i,level=>level===2?mounted({head:d.horse||d.foot,legs:d.legs,horse:colour,tunic:d.tunic,lance:d.lance}):rider({tunic:d.tunic,lance:d.lance,bard:d.bard,head:d.horse||d.foot,legs:d.legs,trim:d.trim,belts:d.belts,horse:colour,fine:!level}),ashore,400)

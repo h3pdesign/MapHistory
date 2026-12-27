@@ -24,6 +24,8 @@ struct TableState: Decodable, Equatable, Sendable {
         /// It works as long as it is held down.
         let hold:Bool?
         let keys:[Key]?
+        /// On a bench of the open laboratory: a symbol, and a short text or the name of a picture.
+        let icon,small:String?
         var id:Int {key}
     }
     var told:String?
@@ -46,12 +48,21 @@ struct TableShot: @unchecked Sendable {
     let insets:[Inset]?
     /// Where the view goes on a model.
     let aim:[Double]?
+    /// Of a bench of the open laboratory: what is on the page, a setup to keep, and whether the pointer holds a part.
+    let desk:DeskState?
+    let readings:DeskReadings?
+    let keep:String?
+    let held:Bool
     init(_ said:[AnyHashable:Any],image:CGImage?,parts:StandParts,insets:[Inset]?) {
         self.image=image;self.parts=parts;self.insets=insets
         state=(said["state"] as? String).flatMap { try? JSONDecoder().decode(TableState.self,from:Data($0.utf8)) }
         tones=(said["tones"] as? [[String:Any]] ?? []).map(Tone.init)
         grips=Dictionary((said["grips"] as? [[Double]] ?? []).map { (Int($0[0]),Array($0.dropFirst())) },uniquingKeysWith:{ a,_ in a })
         aim=said["aim"] as? [Double]
+        desk=(said["desk"] as? String).flatMap { try? JSONDecoder().decode(DeskState.self,from:Data($0.utf8)) }
+        readings=(said["readings"] as? String).flatMap { try? JSONDecoder().decode(DeskReadings.self,from:Data($0.utf8)) }
+        keep=said["keep"] as? String
+        held=said["held"] as? Bool ?? false
         lost=said["lost"] as? Bool ?? false
     }
 }
@@ -383,7 +394,7 @@ private struct HoldStyle: ButtonStyle {
     }
 }
 /// A slider for the remote: left and right move it while it has the focus.
-private struct SlideRow: View {
+struct SlideRow: View {
     let control:TableState.Control
     let tr:Lang
     let move:(Double)->Void

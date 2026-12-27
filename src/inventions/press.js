@@ -66,7 +66,7 @@ export function draw(k,s){
 }
 /** Sets a line of type and prints it as often as one likes. */
 export function use(b,m){
-  let text='MAPHISTORY',going=false,sheets=0,heard=0
+  let text='ORBISEUM',going=false,sheets=0,heard=0
   m.s.text=true
   // The face of the page is seen from the side of the type: its right is towards -z, its top away from the hinge.
   const lay=new T.Matrix4().makeBasis(new T.Vector3(0,0,-1),new T.Vector3(1,0,0),new T.Vector3(0,-1,0)),page=m.sheet(.4,.43,1200),type=m.sheet(.36,.33,900,{side:T.BackSide,metalness:.5,roughness:.5})
