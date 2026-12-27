@@ -18,7 +18,7 @@ const pages=[
   ['Artworks and painters','Kunstwerke und Maler',links.art,'art kunst painting gemalde'],['Composers and music','Komponisten und Musik',links.music,''],['Fly to the Moon','Zum Mond fliegen',links.moon,'moon landing mondlandung apollo space raumfahrt'],
   ['Zeppelin flyovers','Zeppelinflüge',links.zeppelins,'airships luftschiffe'],['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen',links.ships,'museum register models modelle cars autos trains züge lokomotiven tanks panzer cannons kanonen soldiers soldaten'],
   ['The World Wars','Die Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
-  ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Castles in 3D','Burgen in 3D',links.castles,'castle burg ritter knights fortress festung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Museum of rulers and historians','Museum der Herrscher und Historiker',links.rulers,'emperors consuls kaiser konsuln shoguns shogune herodotus herodot busts busten coins munzen caesar augustus roman romisch'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
+  ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Museum of biology','Museum der Biologie',links.biology,'animals tiere dinosaurs dinosaurier anatomy anatomie human body mensch korper'],['Castles in 3D','Burgen in 3D',links.castles,'castle burg ritter knights fortress festung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Museum of rulers and historians','Museum der Herrscher und Historiker',links.rulers,'emperors consuls kaiser konsuln shoguns shogune herodotus herodot busts busten coins munzen caesar augustus roman romisch'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
 ]
 const also={ť:'global trade handel container slave trade sklavenhandel silk road seidenstrasse columbian exchange kolumbianischer austausch',2:'world war ii ww2',1:'world war i ww1',R:'roman empire romisches reich rome rom',G:'ancient greece griechenland',V:'vikings wikinger',E:'pharaohs pharaonen'}
 // Ships are often searched with the prefix of their navy, which the register leaves out.
@@ -59,6 +59,10 @@ export const sources=[
       ...works.map(w=>entry(w.n,both(people[w.by].n,bce(w.y)),links.art+'?work='+w.id,people[w.by].n.join(' ')))]
   }},
   {id:'science',name:['Science','Wissenschaft'],load:async()=>(await json('science/science')).rows.map(r=>entry([r[1],r[5]],both(bce(r[0]),[r[9],r[10]]),links.science+'?entry='+encodeURIComponent(r[0]+' '+r[1])))},
+  {id:'biology',name:['Biology','Biologie'],async load(){
+    const [{animals},{layers,parts}]=await Promise.all([import('./biology/animals.js'),import('./biology/anatomy.js')])
+    return [...animals.map(a=>entry(a.name,a.what,links.biology+'?animal='+a.id,'animal tier')),...parts.map(p=>entry(p.name,both(['Human body','Menschlicher Körper'],layers.find(l=>l.id===p.layer).name),links.biology+'?organ='+p.id,'anatomy anatomie'))]
+  }},
   // The family trees are large and wait for the first letter that is typed.
   {id:'rulers',name:['Rulers','Herrscher'],late:true,async load(){
     const {thrones,people}=await json('genealogy/genealogy'),found=new Map

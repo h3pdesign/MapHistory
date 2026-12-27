@@ -24,7 +24,7 @@ NAMES = """Electorate of Trier|Trier|Trier
 Principality of Mingrelia|Mingrelia|Mingrelien
 County of Maine|Maine|Maine
 Duchy of Luxembourg|Luxembourg|Luxemburg
-Duchy of Głogów|Głogów|Glogau
+Duchy of Głogów|Glogau|Glogau
 House of Wittelsbach|Wittelsbach|Wittelsbach
 Republic of Pisa|Pisa|Pisa
 Ahi Republic|Ahis of Ankara|Achis von Ankara
@@ -89,8 +89,8 @@ Livonian Brothers of the Sword|Brothers of the Sword|Schwertbrüderorden
 Duchy of Silesia|Silesia|Schlesien
 Duchy of Greater Poland|Greater Poland|Großpolen
 Duchy of Sandomierz|Sandomierz|Sandomir
-Duchy of Wrocław|Wrocław|Breslau
-Duchy of Opole|Opole|Oppeln
+Duchy of Wrocław|Breslau|Breslau
+Duchy of Opole|Oppeln|Oppeln
 Duchy of Pomerania|Pomerania|Pommern
 Duchy of Styria|Styria|Steiermark
 Khwarezmid Dynasty|Khwarazm|Choresmien

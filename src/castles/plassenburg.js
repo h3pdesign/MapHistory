@@ -246,6 +246,7 @@ export const castle=surveyed({
     [9,-40,{...plain,bands:(x,y,z)=>Math.hypot(x-6.7,z+35)<1.5?[]:null,wall:[RED,ASHLAR],roof:[OLD,TILES]}],
     [23,9,{...plain,bands:()=>[],roof:['#6a7077',SLATE]}]
   ]},more,
+  about:['Roofs and the ground come from the official 3D survey of today. The walls of the upper castle, its court, the towers and gates are drawn by hand after photographs; small heights and the carvings of the court are estimated. The survey does not show the inside.','Dächer und Gelände stammen aus der amtlichen 3D-Vermessung von heute. Die Mauern der Hochburg, ihr Hof, die Türme und Tore sind von Hand nach Fotografien gezeichnet, kleine Höhen und die Bildwerke des Hofs sind geschätzt. Das Innere zeigt die Vermessung nicht.'],
   stages:[[2025,['Today','Heute'],['The castle of the margraves above Kulmbach, without the outer works that were blown up in 1806.','Die Burg der Markgrafen über Kulmbach, ohne die Außenwerke, die ab 1806 gesprengt wurden.']]],
   home:[[-25,6,5],200,22,270],
   sights:[[['Beautiful Court','Schöner Hof'],[-62,10,30],130,50,100],[['From the town','Von der Stadt'],[-60,8,20],245,8,230],[['Lower court','Unterer Hof'],[5,4,0],110,42,130],[['From above','Von oben'],[-20,0,10],180,60,330]],
