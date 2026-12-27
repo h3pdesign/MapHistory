@@ -7,6 +7,13 @@ export const leyster=story('leyster',{
   artist:['Judith Leyster','Judith Leyster'],title:['Self-Portrait','Selbstbildnis'],
   parts:['ground','easel','player','dress','sleeve','collar','cap','face','hand','palette'],primed:['#a5937b','#8e7c65'],under:[[34,27,21],[84,68,51],[146,126,100],[212,196,168]],
   towns:[[4.3124,52.08,'The Hague','Den Haag'],[4.497,52.16,'Leiden']],
+  details:{
+    0:['Oil on canvas, 74.6 by 65 centimetres. It hangs in the National Gallery of Art in Washington, a gift of Mr and Mrs Robert Woods Bliss.','Öl auf Leinwand, 74,6 mal 65 Zentimeter. Das Bild hängt in der National Gallery of Art in Washington, ein Geschenk des Ehepaars Bliss.'],
+    1:['At the lower left, under the red skirt, a piece of the canvas is missing. It was replaced long ago by a finer cloth. In the restoration of 1992 the patch was kept.','Unten links, unter dem roten Rock, fehlt ein Stück Leinwand. Es wurde vor langer Zeit durch feineres Gewebe ersetzt. Bei der Restaurierung 1992 blieb der Flicken.'],
+    2:['In her left hand are about twenty brushes, a palette and a cloth. Nobody needs that many for a fiddler. She is showing off, and does it with a wink.','In der linken Hand hält sie etwa zwanzig Pinsel, eine Palette und ein Tuch. So viele braucht niemand für einen Geiger. Sie gibt an, und das mit Augenzwinkern.'],
+    4:['The pupil who ran away was called Willem Woutersz. His mother was to pay eight guilders and paid four. Hals had to pay a fine as well.','Der entlaufene Schüler hieß Willem Woutersz. Seine Mutter sollte acht Gulden zahlen und zahlte vier. Auch Hals musste eine Strafe zahlen.'],
+    7:['The scholar Cornelis Hofstede de Groot found the mark on the Merry Couple in the Louvre. On this self-portrait it was Abraham Bredius who recognised her.','Der Forscher Cornelis Hofstede de Groot fand das Zeichen auf dem Lustigen Paar im Louvre. Auf diesem Selbstbildnis erkannte sie Abraham Bredius.']
+  },
   chapters:[
     ['1609','room','ground',[haarlem,utrecht],
       ['Named after a brewery','Nach einer Brauerei benannt'],

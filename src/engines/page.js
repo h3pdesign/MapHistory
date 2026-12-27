@@ -65,7 +65,8 @@ function show(section,machine,{t,make,drawing,name}){
     const [where,,pace,,,english,german,at]=tour[step]
     goal=[...where]
     setSpeed(pace)
-    if(at!==undefined)engine.turnTo((start+at*cycle)%cycle)
+    if(typeof at==='function')at(s)
+    else if(at!==undefined)engine.turnTo((start+at*cycle)%cycle)
     next=performance.now()+readingTime(t(english,german),9000)
     if(still){view=goal;goal=null}
     tell()
@@ -103,7 +104,7 @@ function show(section,machine,{t,make,drawing,name}){
   const range=(max,value,at)=>Object.assign(document.createElement('input'),{type:'range',min:0,max,step:at,value})
   const fill=input=>input.style.setProperty('--pct',(input.value-input.min)/(input.max-input.min)*100+'%')
   const pace=document.createElement('select')
-  pace.append(...speeds.filter(([v])=>v>=machine.slowest).map(([v,words])=>new Option(v===1?t('Real speed','Echtes Tempo'):t(words+' speed',words+' Tempo'),v)))
+  pace.append(...(machine.speeds?.map(([v,en,de])=>[v,t(en,de),true])||speeds.filter(([v])=>v>=machine.slowest)).map(([v,words,full])=>new Option(full?words:v===1?t('Real speed','Echtes Tempo'):t(words+' speed',words+' Tempo'),v)))
   const setSpeed=v=>{speed=v;pace.value=v}
   pace.onchange=()=>{speed=+pace.value}
   const hand=range(cycle*360/TAU,0,1),{load:{label,key:loaded,max,unit='',least=0}}=machine,load=range(max,s[loaded],1),driven=make('output')
@@ -114,7 +115,7 @@ function show(section,machine,{t,make,drawing,name}){
   const numbers=Object.assign(document.createElement('input'),{type:'checkbox',checked:matchMedia('(min-width: 900px)').matches})
   const count=()=>signs.toggleAttribute('hidden',!numbers.checked)
   numbers.onchange=count
-  const controls=el('div','engineControls',run,field(t('Speed','Tempo'),pace),field(t('Turn by hand','Von Hand drehen'),hand),field(t(...label),load,driven),field(t('Numbers','Nummern'),numbers))
+  const controls=el('div','engineControls',run,field(t('Speed','Tempo'),pace),field(t(...machine.hand||['Turn by hand','Von Hand drehen']),hand),field(t(...label),load,driven),field(t('Numbers','Nummern'),numbers))
 
   const list=el('div','engineParts',...parts.map(([id,,en,de],i)=>{
     const b=button(null,t(en,de),()=>{pick(id);if(picked)text.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'})})
@@ -130,8 +131,8 @@ function show(section,machine,{t,make,drawing,name}){
     return value
   })
   const number=(v,digits)=>v.toLocaleString(t('en','de'),{minimumFractionDigits:digits,maximumFractionDigits:digits})
-  const {highest,marks:levels,words:[left,right],about}=machine.chart,chart=el('figure','engineChart'),X=v=>34+v*216,Y=p=>112-p/highest*98
-  chart.innerHTML=`<svg viewBox="0 0 262 140" role="img" aria-label="${t('Pressure in the cylinder during one round','Druck im Zylinder während einer Runde')}"><path class="axis" d="M34 8V112H254"/>${levels.map(([p,words,line])=>(line?`<path class="air" d="M34 ${Y(p)}H254"/><text x="252" y="${Y(p)-4}" text-anchor="end">${t(...line)}</text>`:'')+(words?`<text x="29" y="${Y(p)+3}" text-anchor="end">${words}</text>`:'')).join('')}<text x="34" y="126">${t(...left)}</text><text x="252" y="126" text-anchor="end">${t(...right)}</text><text x="8" y="60" transform="rotate(-90 8 60)" text-anchor="middle">bar</text><path class="loop"/><path class="trace"/><circle r="3.500"/></svg>`
+  const {highest,marks:levels,words:[left,right],about,unit:scale='bar',open}=machine.chart,chart=el('figure','engineChart'),X=v=>34+v*216,Y=p=>112-p/highest*98
+  chart.innerHTML=`<svg viewBox="0 0 262 140" role="img" aria-label="${t('Diagram','Diagramm')}"><path class="axis" d="M34 8V112H254"/>${levels.map(([p,words,line])=>(line?`<path class="air" d="M34 ${Y(p)}H254"/><text x="252" y="${Y(p)-4}" text-anchor="end">${t(...line)}</text>`:'')+(words?`<text x="29" y="${Y(p)+3}" text-anchor="end">${words}</text>`:'')).join('')}<text x="34" y="126">${t(...left)}</text><text x="252" y="126" text-anchor="end">${t(...right)}</text><text x="8" y="60" transform="rotate(-90 8 60)" text-anchor="middle">${scale}</text><path class="loop"/><path class="trace"/><circle r="3.500"/></svg>`
   chart.append(make('figcaption',t(...about)))
   const loop=chart.querySelector('.loop'),trace=chart.querySelector('.trace'),dot=chart.querySelector('circle')
   const line=points=>points.length?'M'+points.filter((_,i)=>!(i%4)||i===points.length-1).map(([x,p])=>X(x).toFixed(1)+' '+Y(p).toFixed(1)).join('L'):''
@@ -151,7 +152,8 @@ function show(section,machine,{t,make,drawing,name}){
     if(performance.now()-slow<120&&playing)return
     slow=performance.now()
     machine.gauges.forEach(([,,read,digits],i)=>{values[i].textContent=number(read(s),digits)})
-    if(s.last)loop.setAttribute('d',line(s.last)+'Z')
+    // An open curve runs along time or place, so the area below it is filled.
+    if(s.last)loop.setAttribute('d',line(s.last)+(open?`L${X(s.last.at(-1)[0])} 112H${X(s.last[0][0])}Z`:'Z'))
     trace.setAttribute('d',line(s.trace))
     const [x,p]=s.trace.at(-1)||s.last?.at(-1)||[0,0]
     dot.setAttribute('cx',X(x));dot.setAttribute('cy',Y(p))
