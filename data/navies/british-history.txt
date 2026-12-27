@@ -955,3 +955,48 @@
 
 = halsted british-fca2
 1944-06-11 | Loses her bow to a German torpedo off Normandy | Verliert vor der Normandie durch einen deutschen Torpedo den Bug
+
+# Motor torpedo boats
+= cmb-4 british-cmb4
+1917-04-07 | Attacks German destroyers off Zeebrugge | Greift vor Zeebrügge deutsche Zerstörer an
+1919-06-17 | Sinks the cruiser Oleg off Kronstadt. Lieutenant Augustus Agar receives the Victoria Cross | Versenkt vor Kronstadt den Kreuzer Oleg. Leutnant Augustus Agar erhält das Victoria-Kreuz
+2011 | On display in the Imperial War Museum, Duxford | Im Imperial War Museum in Duxford ausgestellt
+
+= cmb-7 british-balt
+1919-08-18 | Guards the entrance of Kronstadt during the raid | Sichert während des Angriffs die Einfahrt von Kronstadt
+
+= cmb-79 british-balt
+1919-08-18 | Sinks the depot ship Pamiat Azova in the harbour of Kronstadt and is lost | Versenkt im Hafen von Kronstadt das Wohnschiff Pamjat Asowa und geht verloren
+
+= cmb-331 british-cmb331
+2021 | On display in the Explosion Museum, Gosport | Im Explosion Museum in Gosport ausgestellt
+
+= mtb-71 british-mtb71
+1939-07-28 | Laid down for Norway | Für Norwegen auf Kiel gelegt
+1941-11 | Gets a Norwegian crew | Bekommt eine norwegische Besatzung
+1942-02-12 | Searches for the German battleships during the Channel Dash and is damaged | Sucht beim Kanaldurchbruch die deutschen Schlachtschiffe und wird beschädigt
+2021 | On display in the Explosion Museum, Gosport | Im Explosion Museum in Gosport ausgestellt
+
+= mtb-219 british-mtb219
+1942-02-12 | Attacks the Scharnhorst, Gneisenau and Prinz Eugen in the Channel | Greift im Kanal die Scharnhorst, Gneisenau und Prinz Eugen an
+2025-06 | Waits at Gosport for her restoration | Wartet in Gosport auf die Restaurierung
+
+= mgb-81 british-mgb81
+1943-09 | Renumbered MTB 416 | Heißt nun MTB 416
+1944-06-23 | Attacks a convoy that leaves Cherbourg | Greift einen Geleitzug an, der Cherbourg verlässt
+1958 | Seized for smuggling | Wegen Schmuggels beschlagnahmt
+2002 | Rebuilt, now at Portsmouth | Wieder aufgebaut, heute in Portsmouth
+
+= mgb-314 british-mgb314
+1941-12-31 | First of several secret trips to Brittany with agents | Erste von mehreren geheimen Fahrten mit Agenten in die Bretagne
+1942-03-28 | Leads the raid on Saint-Nazaire with Commander Ryder on board. William Savage at her gun receives the Victoria Cross after his death | Führt mit Commander Ryder an Bord den Angriff auf Saint-Nazaire. William Savage an ihrem Geschütz erhält nach seinem Tod das Victoria-Kreuz
+
+= mtb-718 british-mtb718
+1944 | Lands agents in Brittany and Norway and brings refugees back | Setzt Agenten in der Bretagne und in Norwegen ab und holt Flüchtlinge zurück
+1945-08-08 | End of her service | Ende des Dienstes
+
+= sgb-7 british-sgb7
+1942-06-19 | Attacks a German convoy in the Bay of the Seine and is sunk by her own charges | Greift in der Seinebucht einen deutschen Geleitzug an und wird durch die eigenen Sprengladungen versenkt
+
+= grey-goose british-denny
+1952 | Rebuilt with gas turbines until 1954 | Bis 1954 auf Gasturbinen umgebaut
