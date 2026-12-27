@@ -82,7 +82,7 @@
 @media(max-width:850px){
   .battleTop{gap:5px}
   #battleMode,#plateOnly{padding:0 7px;font-size:11px}
-  .reliefTools{left:6px;bottom:6px}
+  .reliefTools{left:6px;bottom:6px;flex-wrap:wrap;gap:0 10px;max-width:calc(100% - 84px)}
 }
 #battle .detailControls [aria-pressed=true]{background:var(--fill);color:white}
 .markerPicker{display:flex;align-items:center;gap:12px;margin:0 6px;font-size:12px;font-weight:650}

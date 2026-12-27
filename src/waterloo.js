@@ -13,6 +13,7 @@ import {fleetOf} from './fleet.js'
 import {sceneFleet} from './seaScenes.js'
 import {yearText} from './battles/index.js'
 import {gunsOf} from './battles/guns.js'
+import {along} from './battles/path.js'
 import './waterloo.css'
 
 // Play one battle. Data modules live in src/battles.
@@ -70,14 +71,7 @@ function shipGlyph(type){
 // Waterloo ends at phase 13 for most routes. Later phases show direction arrows only.
 const lastKey=unit=>unit[5]??13
 function position(unit,t){
-  const path=unit[3]
-  if(t<0||t>lastKey(unit))return null
-  const next=path.findIndex(([phase])=>phase>t)
-  if(next===0)return null
-  if(next<0)return path.at(-1).slice(1)
-  const [a,x,y]=path[next-1],[b,u,v]=path[next]
-  const k=(t-a)/(b-a)
-  return [x+(u-x)*k,y+(v-y)*k]
+  return t<0||t>lastKey(unit)?null:along(unit[3],t)
 }
 
 // The part of a wide plan where the battle is: centre and width.
@@ -144,7 +138,8 @@ export function createBattle(data,battles,choose){
         <label><span>View</span> <select id="seaLook"><option value="follow">Follow the battle</option>${sea.views.map(([name,at],i)=>`<option value="${i}">${at?name:units[fleet.index[name]][2]}</option>`).join('')}<option value="free" hidden>Free view</option></select></label>
         <label><input id="seaNames" type="checkbox" checked>Names</label>`:`
         <label>Relief <select id="battleGain">${[1,4,8,12,16].map(n=>`<option${n===data.gain?' selected':''}>${n}</option>`).join('')}</select>×</label>
-        <label><input id="battleContours" type="checkbox">Contours</label>`}
+        <label><input id="battleContours" type="checkbox">Contours</label>
+        <label><input id="battleLand" type="checkbox" checked>Landscape</label>`}
       </div>
       <div class="detailControls">
         <button aria-label="Zoom in">${icon(Plus)}</button>
@@ -209,25 +204,36 @@ export function createBattle(data,battles,choose){
   // Land battles draw in pixels: wide is the width of the plan, scale the size of the signs.
   let wide=1200,scale=1,nameSize=14
   const grow=zoom=>zoom**.22
-  const screen=p=>!relief.hidden?terrain.project(p):sea?p.slice(0,2):[p[0]*wide/1200,p[1]*wide/1200]
+  const screen=(p,up=0)=>!relief.hidden?terrain.project(p,up):sea?p.slice(0,2):[p[0]*wide/1200,p[1]*wide/1200]
   const mode3D=sea?'3D sea view':'3D terrain'
-  // In 3D the batteries stand on the terrain as small guns. They grow faster with the zoom than the signs, which move above them.
-  const guns=sea?[]:gunsOf(data),gunOf=new Map(guns.map(([i],k)=>[i,k]))
-  const gunSize=()=>Math.min(190,50*zoomed()**.55)*(narrow.matches?.8:1)
-  let gunsDrawn
-  function gunState(k){
-    const unit=units[guns[k][0]],at=place(unit,t)
+  // In 3D the units stand on the terrain as small figures, below their signs.
+  const guns=sea?[]:gunsOf(data)
+  const fightOf=([,,name],t)=>clashes.find(([from,to,,,sector])=>t>=from&&t<to&&t>=(joins[name]??0)&&sectors[sector].includes(name))
+  /** What a unit does now: where it stands and where it looks. */
+  function unitState(i){
+    const unit=units[i],at=place(unit,t)
     if(!at)return null
-    // A battery points where it fires, or where it fires next or fired last.
-    const wait=([from,to])=>t<from?from-t:t>=to?t-to+.01:0
-    const shots=barrages.filter(b=>b[2]===unit).sort((a,b)=>wait(a)-wait(b))
-    let target=shots[0]?.[3]
-    if(!target){
-      const others=units.filter(u=>u[0]!==unit[0]).map(u=>place(u,t)).filter(Boolean)
-      target=others.length?[0,1].map(k=>others.reduce((sum,p)=>sum+p[k],0)/others.length):[at[0]+1,at[1]]
+    const next=place(unit,Math.min(lastKey(unit),t+.01)),dx=next[0]-at[0],dy=next[1]-at[1],speed=Math.hypot(dx,dy)*100,fight=fightOf(unit,t),square=unit[4]&&t>=(unit[4][0]??7)&&t<(unit[4][1]??11)
+    let toward
+    if(unit[1]==='Artillery'||unit[1]==='Ships'){
+      // A battery points where it fires, or where it fires next or fired last.
+      const wait=([from,to])=>t<from?from-t:t>=to?t-to+.01:0
+      toward=barrages.filter(b=>b[2]===unit).sort((a,b)=>wait(a)-wait(b))[0]?.[3]
+      if(unit[1]==='Ships')toward=speed>4?[at[0]+dx,at[1]+dy]:[at[0]+60,at[1]+22]
+    }else if(fight&&speed<30&&Math.hypot(fight[2]-at[0],fight[3]-at[1])>9)toward=[fight[2],fight[3]]
+    else if(speed>2)toward=[at[0]+dx,at[1]+dy]
+    if(!toward){
+      let near=1e9
+      units.forEach(other=>{
+        const p=other[0]!==unit[0]&&(place(other,t)||other[3][0].slice(1)),far=p?Math.hypot(p[0]-at[0],p[1]-at[1]):1e9
+        if(far<near){near=far;toward=p}
+      })
     }
-    return {place:at,target,size:gunSize()}
+    return {place:at,toward:toward||[at[0]+1,at[1]],moving:speed>1.5,fight:!!fight,square}
   }
+  const play3D={guns,state:unitState,time:()=>t,playing:()=>!!frame,pace:()=>5.5/Number(speed.value),
+    shots:()=>barrages.filter(([from,to])=>t>=from&&t<to).map(([, ,unit,target])=>({unit:order.get(unit),target,ship:unit[1]==='Ships'})),
+    fights:()=>clashes.filter(([from,to])=>t>=from&&t<to).map(([, ,x,y])=>[x,y])}
   const directions=layer.querySelectorAll('.pursuit g')
   function action(){
     directions.forEach((g,i)=>{
@@ -246,7 +252,7 @@ export function createBattle(data,battles,choose){
       const g=fights[i]
       g.style.display=t>=from&&t<to&&!(sea&&!relief.hidden)?'':'none'
       if(g.style.display)return
-      g.setAttribute('transform','translate('+screen([x,y]).join(' ')+')'+' scale('+(sea?ink:scale)+')')
+      g.setAttribute('transform','translate('+screen([x,y],relief.hidden?0:terrain.tall('Infantry')*3).join(' ')+')'+' scale('+(sea?ink:relief.hidden?scale:scale*.72)+')')
       g.children[1].setAttribute('r',14+3*Math.sin(t*22))
     })
     barrages.forEach(([from,to,unit,target],i)=>{
@@ -254,13 +260,14 @@ export function createBattle(data,battles,choose){
       g.style.display=t>=from&&t<to&&!(sea&&!relief.hidden)?'':'none'
       if(g.style.display)return
       const start=screen(place(unit,t)),end=screen(sea?place(target,t):target)
-      const path='M'+start.join(' ')+'L'+end.join(' ')
+      // In 3D the shot flies in an arc.
+      const flat=relief.hidden,gun=place(unit,t),top=flat?null:screen([0,1].map(k=>(gun[k]+target[k])/2),Math.hypot(target[0]-gun[0],target[1]-gun[1])*.22)
+      const path='M'+start.join(' ')+(flat?'L':'Q'+top.join(' ')+' ')+end.join(' ')
       const [,outline,line,shot]=g.children
       outline.setAttribute('d',path)
       line.setAttribute('d',path)
       const k=(t*4)%1
-      shot.setAttribute('cx',start[0]+(end[0]-start[0])*k)
-      shot.setAttribute('cy',start[1]+(end[1]-start[1])*k)
+      for(const [i,name] of ['cx','cy'].entries())shot.setAttribute(name,flat?start[i]+(end[i]-start[i])*k:(1-k)*(1-k)*start[i]+2*k*(1-k)*top[i]+k*k*end[i])
     })
   }
   // Ground an army holds, with round corners. Between two phases one outline grows into the next.
@@ -469,12 +476,8 @@ export function createBattle(data,battles,choose){
       if(!pos){if(i===selected)select(-1);return}
       let point
       if(!sea){
-        point=screen(pos)
-        if(!relief.hidden&&gunOf.has(i)){
-          const size=gunSize()
-          boxes.push({x:point[0],y:point[1]-size*.08,radius:size*.52,high:size*.42})
-          point[1]-=size*.5+11*scale
-        }
+        point=relief.hidden?screen(pos):screen(pos,terrain.tall(route[1]))
+        if(!relief.hidden)point[1]-=13*scale
         node.setAttribute('transform','translate('+point.join(' ')+') scale('+scale+')')
         points[i]=point
       }else if(relief.hidden){
@@ -487,11 +490,11 @@ export function createBattle(data,battles,choose){
       const next=place(route,Math.min(lastKey(route),t+.001))
       const moving=next&&(sea?Math.hypot(next[0]-pos[0],next[1]-pos[1])>.008:next[0]!==pos[0]||next[1]!==pos[1])
       const down=sea&&t>=(sea.ships[i].struck??99)
-      const fight=!down&&clashes.find(([from,to,,,sector])=>t>=from&&t<to&&t>=(joins[name]??0)&&sectors[sector].includes(name))
+      const fight=!down&&fightOf(route,t)
       const firing=barrages.some(([from,to,u])=>u===units[i]&&t>=from&&t<to)
       const activity=[down?tr('Flag struck'):'',moving&&!(sea&&(fight||firing))?tr('Moving'):'',fight?tr('Engaging')+' · '+tr(fight[4]):firing?tr('Firing'):''].filter(Boolean).join(' · ')||tr('Holding')
       if(moving&&!sea){
-        const [a,b]=point,[c,d]=screen(next)
+        const [a,b]=relief.hidden?point:screen(pos),[c,d]=screen(next)
         node.querySelector('.moving').setAttribute('transform','translate(19 -14) rotate('+Math.atan2(d-b,c-a)*180/Math.PI+')')
       }
       if(node.dataset.type!==type||node.dataset.activity!==activity){
@@ -509,11 +512,7 @@ export function createBattle(data,battles,choose){
       }
     })
     if(!sea){placeSigns(points,boxes);placeNames(boxes)}
-    // The terrain is drawn again only when a battery has moved or turned.
-    if(guns.length&&!relief.hidden){
-      const now=JSON.stringify(guns.map((_,k)=>gunState(k)))
-      if(now!==gunsDrawn){gunsDrawn=now;terrain.redraw()}
-    }
+    if(!sea&&!relief.hidden)terrain.redraw()
   }
   // Names of ships, the most important first, where they do not cover one another.
   const rank=units.map((u,i)=>i).sort((a,b)=>weight(b)-weight(a))
@@ -588,17 +587,17 @@ export function createBattle(data,battles,choose){
         if(sea)terrain=await openSea()
         else{
           const {battleTerrain}=await import('./battleTerrain.js')
-          terrain=await battleTerrain(relief,get('.field img'),refresh,data,guns.map(([i,id])=>[id,colours[units[i][0]]]),gunState)
-          // A tap on a gun opens the report of its battery, after the tap has closed the one before.
+          terrain=await battleTerrain(relief,get('.field img'),()=>{if(terrain&&!frame)refresh()},data,battles.find(b=>b.id===data.id),play3D)
+          // A tap on the figures of a unit opens its report, after the tap has closed the one before.
           relief.querySelector('canvas').addEventListener('click',e=>{
             if(!tapped)return
-            const box=e.target.getBoundingClientRect(),near=guns.map(([i],k)=>{
-              const state=gunState(k)
-              if(!state)return [i,9]
-              const [x,y]=screen(state.place)
-              return [i,Math.hypot(e.clientX-box.left-x,(e.clientY-box.top-y)*1.3)/state.size]
+            const box=e.target.getBoundingClientRect(),reach=Math.max(16,terrain.manPixels()*3),near=units.map((unit,i)=>{
+              const at=place(unit,t)
+              if(!at)return [i,1e9]
+              const [x,y]=screen(at,terrain.tall(unit[1])/2)
+              return [i,Math.hypot(e.clientX-box.left-x,(e.clientY-box.top-y)*1.3)]
             }).sort((a,b)=>a[1]-b[1])[0]
-            if(near?.[1]<.55)pin(near[0])
+            if(near?.[1]<reach)pin(near[0])
           })
         }
         if(!el.isConnected)return terrain.dispose()
@@ -683,9 +682,7 @@ export function createBattle(data,battles,choose){
   plus.onclick=()=>terrain.zoom(1.4)
   minus.onclick=()=>terrain.zoom(1/1.4)
   reset.onclick=()=>{terrain.reset();if(sea)get('#seaLook').value='follow'}
-  if(!sea)get('#battleGain').onchange=get('#battleContours').onchange=()=>{
-    terrain.set(+get('#battleGain').value,get('#battleContours').checked)
-  }
+  if(!sea)for(const id of ['#battleGain','#battleContours','#battleLand'])get(id).onchange=()=>terrain.set(+get('#battleGain').value,get('#battleContours').checked,get('#battleLand').checked)
   // The guns are heard while the battle plays, in step with the shots that leave each battery on the map.
   const fought=battles.find(b=>b.id===data.id).year,sound=battleSound({year:fought,sea:!!sea}),loud=get('#battleSound')
   function hear(){frame&&gunSound.on?sound.start(!!sea&&!relief.hidden):sound.stop()}
