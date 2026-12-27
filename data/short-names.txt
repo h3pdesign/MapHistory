@@ -773,3 +773,33 @@ Rex and Conte di Savoia | Rex, Savoia | Rex, Savoia
 The Great Britain to Melbourne | Great Britain | Great Britain
 Secret voyage of the Queen Elizabeth | Queen Elizabeth | Queen Elizabeth
 Last voyage of the Waratah | Waratah | Waratah
+Brass and cloth for gold | Brass for gold | Messing gegen Gold
+Brazilian sugar to Lisbon | Brazilian sugar | Brasilianischer Zucker
+Calcutta to Guyana and Trinidad | Calcutta to Guyana | Kalkutta – Guyana
+Chinese junks to Manila | Junks to Manila | Dschunken nach Manila
+Cloth, guns and metal from Liverpool | Cloth and guns | Stoffe und Waffen
+Containers round the Cape | Round the Cape | Um das Kap
+Containers, Shanghai to Los Angeles | To Los Angeles | Nach Los Angeles
+Containers, Shanghai to New York by Panama | To New York | Nach New York
+Containers, Shanghai to Rotterdam by Suez | To Rotterdam | Nach Rotterdam
+Cotton from New Orleans to Liverpool | American cotton | Amerikanische Baumwolle
+Cotton and pepper from India | Cotton and pepper | Baumwolle und Pfeffer
+Freight trains from Chongqing to Duisburg | Trains to Duisburg | Güterzüge nach Duisburg
+Horses, cattle and sugar cane go west | Horses and cattle | Pferde und Rinder
+Iron ore from Australia to China | Australian ore | Australisches Erz
+Iron ore from Brazil to China | Brazilian ore | Brasilianisches Erz
+Jamaican sugar to Liverpool | Jamaican sugar | Zucker aus Jamaika
+Kilwa and Zanzibar to Muscat | Zanzibar to Muscat | Sansibar – Maskat
+London to Bombay through the canal | London to Bombay | London – Bombay
+Luanda to Rio de Janeiro | Luanda to Rio | Luanda – Rio
+Machine-made cloth to Calcutta | Machine-made cloth | Maschinenstoffe
+Mozambique to Rio de Janeiro | Mozambique to Rio | Mosambik – Rio
+New York to San Francisco | Through Panama | Durch Panama
+People sold to the north | Sahara slave trade | Sklavenhandel der Sahara
+Plantation rubber from Malaya | Malayan rubber | Kautschuk aus Malaya
+Sea otter furs for Canton | Sea otter furs | Seeotterfelle
+Sweet potatoes for Fujian | Sweet potatoes | Süßkartoffeln
+Silk and porcelain back to Acapulco | Manila galleon | Manila-Galeone
+The ship of Belitung | Ship of Belitung | Schiff von Belitung
+Tea steamers from Shanghai | Tea steamers | Teedampfer
+Saltpetre from Iquique to Hamburg | Saltpetre | Salpeter
