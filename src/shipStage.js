@@ -10,6 +10,8 @@ import './submarineModel.js'
 import './famousCraft.js'
 import './unbuiltModel.js'
 import './unbuiltClasses.js'
+import './sovietClasses.js'
+import {craftFittings} from './craftFittings.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
@@ -214,7 +216,9 @@ function modelOfSpec(spec,{scene,light,title,year}){
       // The bare hull as the wreck kept it, lifted out of the water so that its bottom is seen
       finds:finds&&{text:finds.text,keys:[1,.5,0].map(v=>finds.parts.includes(v)),show(on){uniforms.uFinds.value=+on;v.mesh.setDrawRange(0,on?finds.end:Infinity);mesh.position.y=on?finds.lift:0;if(lines)lines.visible=!on}},update(){},dispose(){flags?.dispose();v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
-  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot,steelFittings)
+  // Flags that the sheet does not have are painted into the model.
+  const rigged=(kit,c,ship)=>{if(c.flies)craftFittings(kit).banner(c.flies,[p.ensign[0],p.ensign[1]+p.flag/2,p.ensign[2]],p.flag);return steelFittings(kit,c,ship)}
+  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot,rigged)
   const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),cell=cellOf(spec.flag),jack=cellOf(spec.jack)
   if(steel)steel.add(spec.kind,3,{...flat,aim:0,trained:0})
   yard.end();steel&&steel.end()

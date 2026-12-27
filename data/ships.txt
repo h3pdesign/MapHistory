@@ -3532,3 +3532,239 @@ de Das erste Unterseeboot, das als Minenleger entworfen wurde. Michail Naljotow 
 look The model follows published measures. Its shape is estimated from descriptions. | Das Modell folgt veröffentlichten Maßen. Die Form ist nach Beschreibungen geschätzt.
 see http://www.navypedia.org/ships/russia/ru_ss_krab.htm Navypedia, Krab
 see https://naval-encyclopedia.com/ww1/russia/krab.php Naval Encyclopedia, Krab
+
+# Soviet and later Russian warships that fought in none of the 3D battles, models in src/sovietClasses.js
+= steel:Marat | armour | russia | 1921
+model marat
+built 1911 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam turbines, 23 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 23 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+fate Bow destroyed by German bombers at Kronstadt on 23 September 1941, scrapped in 1953 | Bug am 23. September 1941 in Kronstadt von deutschen Bombern zerstört, 1953 verschrottet
+en She entered service in 1914 as the Petropavlovsk and was named after the French revolutionary Marat in 1921. In September 1941 her guns helped to hold the Germans off Leningrad. A one-ton bomb from a Ju 87 blew off her bow, and 326 men died with her captain Ivanov. She sank to the bottom of the shallow harbour, but the two after turrets fired again from October 1941 until June 1944.
+de Sie kam 1914 als Petropawlowsk in Dienst und erhielt 1921 den Namen des französischen Revolutionärs Marat. Im September 1941 halfen ihre Geschütze, die Deutschen vor Leningrad aufzuhalten. Eine Eintonnenbombe einer Ju 87 riss ihr den Bug ab, mit Kapitän Iwanow starben 326 Männer. Sie sackte im flachen Hafen auf den Grund, doch die beiden hinteren Türme feuerten von Oktober 1941 bis Juni 1944 wieder.
+look The model shows her about 1939, with the tower round the foremast and the funnel bent aft. Tower and funnel are estimated from descriptions. | Das Modell zeigt sie um 1939, mit dem Turm um den Vormast und dem nach hinten gezogenen Schornstein. Turm und Schornstein sind nach Beschreibungen geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+see https://en.topwar.ru/187309-geroicheskaja-borba-linkora-marat.html Military Review, The heroic struggle of the battleship Marat
+
+= steel:Parizhskaya Kommuna | armour | russia | 1921
+model parizhskaya
+name Parizhskaya Kommuna | Parischskaja Kommuna
+built 1911 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam turbines, 23 knots. Twelve 30.5 cm guns in four turrets | Dampfturbinen, 23 Knoten. Zwölf 30,5-cm-Geschütze in vier Türmen
+fate Struck from the list in 1956 | 1956 aus der Liste gestrichen
+en The Sevastopol of 1914, renamed after the Paris Commune in 1921. In the winter of 1929 to 1930 she sailed from the Baltic to the Black Sea and stayed there as its only battleship. Bulges against torpedoes made her 32.5 metres broad. In 1943 she got her old name back.
+de Die Sewastopol von 1914, 1921 nach der Pariser Kommune umbenannt. Im Winter 1929 auf 1930 fuhr sie von der Ostsee ins Schwarze Meer und blieb dort das einzige Schlachtschiff. Wülste gegen Torpedos machten sie 32,5 Meter breit. 1943 bekam sie ihren alten Namen zurück.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_bb_sevastopol.htm Navypedia, Sevastopol class
+
+= steel:Chervona Ukraina | cruiser | russia | 1927
+model chervona
+name Chervona Ukraina | Tscherwona Ukraina
+built 1915 | Nikolayev, Russud | Nikolajew, Russud
+rig Steam turbines, 29.8 knots. Fifteen 13 cm guns | Dampfturbinen, 29,8 Knoten. Fünfzehn 13-cm-Geschütze
+fate Sunk by German dive bombers at Sevastopol on 12 November 1941, raised in 1947 | Am 12. November 1941 vor Sewastopol von deutschen Sturzkampfbombern versenkt, 1947 gehoben
+en Begun for the Tsar as the Admiral Nakhimov and finished by the Soviet Union after twelve years. She fought for Odessa and Sevastopol in 1941. Stukas caught her at the Count’s Pier in Sevastopol. Her guns were brought ashore and went on firing from the land front.
+de Für den Zaren als Admiral Nachimow begonnen und nach zwölf Jahren von der Sowjetunion fertiggestellt. 1941 kämpfte sie um Odessa und Sewastopol. Stukas trafen sie an der Grafskaja-Pier in Sewastopol. Ihre Geschütze kamen an Land und wurden dort für die Verteidigung der Küste eingesetzt.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_admiral_nakhimov.htm Navypedia, Admiral Nakhimov class
+see https://en.topwar.ru/189093-boevye-korabli-krejsera-krasnye-svetlany-kotorym-ne-povezlo.html Military Review, Red Svetlanas
+
+= steel:Krasny Kavkaz | cruiser | russia | 1932
+model kavkaz
+name Krasny Kavkaz | Krasny Kawkas
+built 1916 | Nikolayev, Russud | Nikolajew, Russud
+rig Steam turbines, 29 knots. Four 18 cm guns in single turrets | Dampfturbinen, 29 Knoten. Vier 18-cm-Geschütze in Einzeltürmen
+crew 850 | 850
+fate Target ship, sunk in 1952 in trials of missiles | Zielschiff, 1952 bei der Erprobung von Raketen versenkt
+en A sister of the Chervona Ukraina, finished to a new plan with only four guns, but in turrets and with a very long range. On 29 December 1941 she moored in the harbour of Feodosiya under fire to land troops and was hit again and again; 27 of her crew died. Bombs nearly sank her days later. In April 1942 she became a Guards ship.
+de Eine Schwester der Tscherwona Ukraina, nach neuem Plan mit nur vier Geschützen fertiggestellt, dafür in Türmen und mit sehr großer Reichweite. Ende Dezember 1941 legte sie unter Feuer im Hafen von Feodossija an, um Truppen zu landen, und wurde immer wieder getroffen; 27 Mann der Besatzung starben. Tage später wäre sie nach Bombentreffern fast gesunken. Im April 1942 wurde sie Gardeschiff.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_krasny_kavkaz.htm Navypedia, Krasny Kavkaz
+see https://en.topwar.ru/189093-boevye-korabli-krejsera-krasnye-svetlany-kotorym-ne-povezlo.html Military Review, Red Svetlanas
+see https://naval-encyclopedia.com/ww2/ussr/cruisers.php Naval Encyclopedia, Soviet cruisers
+
+= steel:Kirov | cruiser | russia | 1938
+model kirov38
+name Kirov | Kirow
+built 1936 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Steam turbines, 35 knots. Nine 18 cm guns in three turrets | Dampfturbinen, 35 Knoten. Neun 18-cm-Geschütze in drei Türmen
+crew 734 | 734
+fate Training ship from 1961, struck from the list in 1974 | Ab 1961 Schulschiff, 1974 aus der Liste gestrichen
+en The first large warship laid down in the Soviet Union. In August 1941 she led the fleet out of Tallinn through the minefields to Kronstadt. During the siege of Leningrad she fired from the Neva. In April 1942 bombs and a shell killed 86 of her crew.
+de Das erste große Kriegsschiff, das in der Sowjetunion auf Kiel gelegt wurde. Im August 1941 führte sie die Flotte aus Tallinn durch die Minenfelder nach Kronstadt. Während der Belagerung Leningrads feuerte sie von der Newa aus. Im April 1942 töteten Bomben und eine Granate 86 Mann der Besatzung.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cr_kirov.htm Navypedia, Kirov class
+see https://naval-encyclopedia.com/ww2/ussr/kirov-class-cruisers.php Naval Encyclopedia, Kirov-class cruisers
+
+= steel:Maxim Gorky | cruiser | russia | 1940
+model gorky
+name Maxim Gorky | Maxim Gorki
+built 1938 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Steam turbines, 35 knots. Nine 18 cm guns in three turrets | Dampfturbinen, 35 Knoten. Neun 18-cm-Geschütze in drei Türmen
+crew 897 | 897
+fate Struck from the list in 1959 | 1959 aus der Liste gestrichen
+en An improved Kirov with a tower for a bridge in place of the heavy mast. In June 1941, in the first days of the war, a mine tore off her bow. She was given a new one and from Leningrad supported the troops with her guns until the siege was broken in 1944.
+de Eine verbesserte Kirow mit einem Brückenturm statt des schweren Mastes. Im Juni 1941, in den ersten Kriegstagen, riss ihr eine Mine den Bug ab. Sie bekam einen neuen und unterstützte die Truppen von Leningrad aus, bis der Belagerungsring 1944 gesprengt war.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see http://www.navypedia.org/ships/russia/ru_cr_maxim_gorkiy.htm Navypedia, Maxim Gorky class
+see https://naval-encyclopedia.com/ww2/ussr/kirov-class-cruisers.php Naval Encyclopedia, Kirov-class cruisers
+
+= steel:Leningrad | destroyer | russia | 1936
+model leningrad
+built 1933 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 36 knots, 43 on trials. Five 13 cm guns, eight torpedo tubes | Dampfturbinen, 36 Knoten, auf Probefahrt 43. Fünf 13-cm-Geschütze, acht Torpedorohre
+crew 250 | 250
+fate Target ship from 1958 | Ab 1958 Zielschiff
+en The first of six flotilla leaders, large destroyers that were to lead the others. In 1941 she laid mines in the Gulf of Finland and fired on the German advance. In November a mine that exploded beside her stopped both turbines. In early 1944 she fired about 650 shells to help break the siege of the city she was named after.
+de Der erste von sechs Flottillenführern, großen Zerstörern, die die anderen anführen sollten. 1941 legte sie Minen im Finnischen Meerbusen und beschoss den deutschen Vormarsch. Im November setzte eine Mine, die neben ihr hochging, beide Turbinen außer Gefecht. Anfang 1944 feuerte sie etwa 650 Granaten, um die Belagerung der Stadt zu sprengen, deren Namen sie trug.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_leningrad.htm Navypedia, Leningrad class
+see https://naval-encyclopedia.com/ww2/ussr/leningrad-class-destroyer.php Naval Encyclopedia, Leningrad-class destroyer leader
+
+= steel:Tashkent | destroyer | russia | 1939
+model tashkent
+name Tashkent | Taschkent
+built 1937 | Livorno, OTO | Livorno, OTO
+rig Steam turbines, 43.5 knots on trials. Six 13 cm guns in twin turrets, nine torpedo tubes | Dampfturbinen, 43,5 Knoten auf Probefahrt. Sechs 13-cm-Geschütze in Zwillingstürmen, neun Torpedorohre
+crew 250 | 250
+fate Sunk by German bombers in Novorossiysk on 2 July 1942 | Am 2. Juli 1942 in Noworossijsk von deutschen Bombern versenkt
+en Built in Italy and one of the fastest warships of her time. On the night of 26 to 27 June 1942 she was the last large ship to break into besieged Sevastopol. She left with women, children, wounded and rolls of canvas from the burning Panorama of the siege of 1854. Dive bombers chased her for hours. She came through with a jammed rudder and a flooded bow, and was sunk in harbour five days later.
+de In Italien gebaut und eines der schnellsten Kriegsschiffe ihrer Zeit. In der Nacht zum 27. Juni 1942 gelangte sie als letztes großes Schiff in das belagerte Sewastopol. Sie nahm Frauen, Kinder, Verwundete und Bahnen des Panoramabildes der Belagerung von 1854 mit, das gebrannt hatte. Sturzkampfbomber verfolgten sie. Mit klemmendem Ruder und vollgelaufenem Bug kam sie durch und wurde fünf Tage später im Hafen versenkt.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_tashkent.htm Navypedia, Tashkent
+see https://segodnia.ru/content/313915 Segodnia, How the Tashkent saved the Panorama (Russian)
+
+= steel:Gremyashchy | destroyer | russia | 1938
+model gnevny
+name Gremyashchy | Gremjaschtschi
+built 1937 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 37 knots. Four 13 cm guns, six torpedo tubes | Dampfturbinen, 37 Knoten. Vier 13-cm-Geschütze, sechs Torpedorohre
+crew 246 | 246
+fate Withdrawn from the fleet in 1956 | 1956 aus der Flotte genommen
+en One of 29 destroyers of project 7. With the Northern Fleet she met the Allied convoys to Murmansk and Archangel. She is credited with 63 convoys escorted, 112 air attacks fought off and 14 aircraft shot down. On 1 March 1943 she became a Guards ship.
+de Einer von 29 Zerstörern des Projekts 7. In der Nordflotte nahm sie die alliierten Geleitzüge nach Murmansk und Archangelsk in Empfang. Ihr werden 63 begleitete Geleitzüge, 112 abgewehrte Luftangriffe und 14 abgeschossene Flugzeuge zugeschrieben. Am 1. März 1943 wurde sie Gardeschiff.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_gnevnyy.htm Navypedia, Gnevny class
+see https://wiki.lesta.ru/ru/%D0%93%D1%80%D0%B5%D0%BC%D1%8F%D1%89%D0%B8%D0%B9 Lesta, Gremyashchy (Russian)
+
+= steel:Soobrazitelny | destroyer | russia | 1941
+model storozhevoy
+name Soobrazitelny | Soobrasitelny
+built 1939 | Nikolayev, 61 Kommunar | Nikolajew, 61 Kommunar
+rig Steam turbines, 36 knots. Four 13 cm guns, six torpedo tubes | Dampfturbinen, 36 Knoten. Vier 13-cm-Geschütze, sechs Torpedorohre
+crew 207 to 273 | 207 bis 273
+fate Rescue ship from 1956 | Ab 1956 Rettungsschiff
+en A destroyer of project 7U, with the boilers set apart in two groups so that one hit could not stop the ship. That is why she has two funnels, while the Gremyashchy has one. She joined the Black Sea Fleet in the month of the German attack and outlived the war, while nine of the eighteen ships of her class were lost.
+de Ein Zerstörer des Projekts 7U. Die Kessel standen in zwei getrennten Gruppen, damit nicht ein Treffer das Schiff lahmlegte. Deshalb hat sie zwei Schornsteine, die Gremjaschtschi nur einen. Sie kam im Monat des deutschen Angriffs zur Schwarzmeerflotte und überstand den Krieg, während neun der achtzehn Schiffe der Klasse verloren gingen.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_dd_storozhevoy.htm Navypedia, Storozhevoy class
+see https://naval-encyclopedia.com/ww2/ussr/storozhevoi-class.php Naval Encyclopedia, Storozhevoi class
+
+= steel:Uragan | destroyer | russia | 1930
+model uragan
+built 1928 | Leningrad, Zhdanov Yard | Leningrad, Schdanow-Werft
+rig Steam turbines, 24 to 26 knots. Two 10.2 cm guns, three torpedo tubes | Dampfturbinen, 24 bis 26 Knoten. Zwei 10,2-cm-Geschütze, drei Torpedorohre
+crew 85 | 85
+fate Struck from the list in 1949 | 1949 aus der Liste gestrichen
+en The first of eighteen guard ships, small escorts between destroyer and minesweeper. All carried names of storms and weather, Uragan means hurricane. They were the first class of surface warships designed and built in the Soviet Union.
+de Das erste von achtzehn Wachschiffen, kleinen Geleitschiffen zwischen Zerstörer und Minensucher. Alle hießen nach Stürmen und Wetter, Uragan bedeutet Orkan. Sie waren die erste Klasse von Überwasserkriegsschiffen, die in der Sowjetunion entworfen und gebaut wurde.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_es_uragan.htm Navypedia, Uragan class
+see https://www.globalsecurity.org/military//world//russia//2.htm GlobalSecurity, Uragan type
+
+= steel:Dekabrist (D-1) | submarine | russia | 1930
+model dekabrist
+name Dekabrist (D-1) | Dekabrist (D-1)
+built 1928 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Diesel-electric, 14 knots on the surface, 9 under water. Eight torpedo tubes, one 10.2 cm gun | Dieselelektrisch, 14 Knoten über, 9 unter Wasser. Acht Torpedorohre, ein 10,2-cm-Geschütz
+crew 47 | 47
+fate Lost with all 55 aboard in Motovsky Bay on 13 November 1940 | Am 13. November 1940 mit allen 55 Mann in der Motowski-Bucht verloren
+en The first submarine designed in the Soviet Union, by Boris Malinin and his bureau in Leningrad. Her name recalls the officers who rose against the Tsar in December 1825. She was lost in a practice dive, and nobody knows why. Her sister D-2 is a museum in Saint Petersburg.
+de Das erste in der Sowjetunion entworfene Unterseeboot, von Boris Malinin und seinem Büro in Leningrad. Der Name erinnert an die Offiziere, die sich im Dezember 1825 gegen den Zaren erhoben. Sie ging bei einer Tauchübung verloren, warum, weiß niemand. Ihr Schwesterboot D-2 ist Museum in Sankt Petersburg.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://navypedia.org/ships/russia/ru_ss_di.htm Navypedia, Series I submarines
+see https://en.topwar.ru/22461-podvodnye-lodki-tipa-dekabrist.html Military Review, Decembrist-class submarines
+
+= steel:L-3 Frunzovets | submarine | russia | 1933
+model l3
+name L-3 Frunzovets | L-3 Frunsowez
+built 1931 | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Diesel-electric, 14.8 knots on the surface, 8.5 under water. Six torpedo tubes, 20 mines, one 10.2 cm gun | Dieselelektrisch, 14,8 Knoten über, 8,5 unter Wasser. Sechs Torpedorohre, 20 Minen, ein 10,2-cm-Geschütz
+crew 54 | 54
+fate Broken up in 1971, conning tower kept in Moscow | 1971 abgebrochen, der Turm steht in Moskau
+en A minelayer of the Baltic Fleet. Mines slid out of two tunnels in her stern. Most of the ships credited to her ran on them. On the night of 16 April 1945 Vladimir Konovalov torpedoed the transport Goya off the Bay of Danzig. She sank in minutes with refugees and soldiers aboard. About 7,000 died, only 183 were saved.
+de Ein Minenleger der Baltischen Flotte. Die Minen glitten aus zwei Tunneln im Heck. Die meisten Schiffe, die man ihr zuschreibt, liefen darauf. In der Nacht des 16. April 1945 torpedierte Wladimir Konowalow vor der Danziger Bucht den Transporter Goya. Er sank in Minuten, an Bord waren Flüchtlinge und Soldaten. Etwa 7000 starben, nur 183 wurden gerettet.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_lii.htm Navypedia, Series II submarines
+see https://en.topwar.ru/94039-samaya-krupnaya-pobeda-sovetskih-podvodnikov.html Military Review, The biggest victory of the Soviet submariners
+
+= steel:Shch-307 | submarine | russia | 1935
+model shch307
+name Shch-307 | Schtsch-307
+built 1934 | Leningrad, Baltic Works | Leningrad, Baltische Werft
+rig Diesel-electric. Six torpedo tubes, two 4.5 cm guns | Dieselelektrisch. Sechs Torpedorohre, zwei 4,5-cm-Geschütze
+crew 40 | 40
+fate Charging station from 1948, struck in 1957, conning tower kept in Moscow | Ab 1948 Ladestation, 1957 gestrichen, der Turm steht in Moskau
+en One of the Shchuka boats, the pikes, the most numerous class of medium submarines in the Soviet fleet. On 10 August 1941, west of the island of Dagö, she torpedoed the German submarine U-144. Her conning tower stands in the park of the Memorial of Victory in Moscow.
+de Eines der Schtschuka-Boote, der Hechte, der größten Klasse mittlerer Unterseeboote der sowjetischen Flotte. Am 10. August 1941 torpedierte sie westlich der Insel Dagö das deutsche Unterseeboot U 144. Ihr Turm steht im Park der Siegesgedenkstätte in Moskau.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://uboat.net/allies/warships/ship/5054.html uboat.net, ShCh-307
+see https://naval-encyclopedia.com/ww2/ussr/submarines.php Naval Encyclopedia, Soviet submarines
+
+= steel:M-35 | submarine | russia | 1941
+model m35
+built 1940 | Gorky, Krasnoye Sormovo | Gorki, Krasnoje Sormowo
+rig Diesel-electric, one screw, 13.5 knots on the surface, 7.7 under water. Two torpedo tubes, one 4.5 cm gun | Dieselelektrisch, eine Schraube, 13,5 Knoten über, 7,7 unter Wasser. Zwei Torpedorohre, ein 4,5-cm-Geschütz
+fate Struck from the list in 1956 | 1956 aus der Liste gestrichen
+en A Malyutka, a baby: 44.5 metres long, with two torpedoes and none to reload. These boats guarded the coasts. M-35 made many attacks on barges and convoys off Romania, the Crimea and Ukraine between 1941 and 1944. Most of her torpedoes missed.
+de Eine Maljutka, ein Kleines: 44,5 Meter lang, mit zwei Torpedos und keinem zum Nachladen. Solche Boote bewachten die Küsten. M-35 griff von 1941 bis 1944 vor Rumänien, der Krim und der Ukraine oft Leichter und Geleitzüge an. Die meisten Torpedos gingen vorbei.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://uboat.net/allies/warships/ship/4950.html uboat.net, M-35
+see https://naval-encyclopedia.com/ww2/ussr/submarines.php Naval Encyclopedia, Soviet submarines
+
+= steel:K-21 | submarine | russia | 1940
+model k21
+built 1939 | Leningrad, Sudomekh | Leningrad, Sudomech
+rig Diesel-electric, 22.5 knots on the surface, 10.3 under water. Ten torpedo tubes, 20 mines, two 10 cm guns | Dieselelektrisch, 22,5 Knoten über, 10,3 unter Wasser. Zehn Torpedorohre, 20 Minen, zwei 10-cm-Geschütze
+crew 66 | 66
+fate Museum in Severomorsk | Museum in Seweromorsk
+en A cruiser submarine, the largest and fastest Soviet type of the war. On 5 July 1942 Nikolai Lunin met the Tirpitz on her way to convoy PQ 17, fired at her and reported her position. He believed he had hit, but the German ship was undamaged. The boat is a memorial today, part of her is a museum.
+de Ein U-Kreuzer, der größte und schnellste sowjetische Typ des Krieges. Am 5. Juli 1942 traf Nikolai Lunin auf die Tirpitz, die zum Geleitzug PQ 17 lief, schoss auf sie und meldete ihren Standort. Er glaubte an einen Treffer, doch das deutsche Schiff blieb unbeschädigt. Heute ist das Boot Denkmal, ein Teil davon Museum.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see http://www.navypedia.org/ships/russia/ru_ss_kxiv.htm Navypedia, Series XIV submarines
+see https://murmansk.travel/en/places/670 Murmansk Travel, K-21
+
+= steel:MO-4 submarine chaser | boat | russia | 1936
+model mo4
+name MO-4 submarine chaser | U-Jäger MO-4
+built 1935 | Leningrad | Leningrad
+rig Three petrol engines, 25.5 knots. Two 4.5 cm guns, two machine guns, depth charges | Drei Benzinmotoren, 25,5 Knoten. Zwei 4,5-cm-Geschütze, zwei Maschinengewehre, Wasserbomben
+crew 21 | 21
+en The small hunters, called midges by their crews, had a hull of three layers of pine and stood a great deal of damage. They hunted submarines, swept and laid mines, escorted convoys and landed troops on every Soviet coast. In 1943 MO-065 became famous for guarding the transport Achilleon through air attacks although she had some 200 holes herself.
+de Die kleinen Jäger, von den Besatzungen Mücken genannt, hatten einen Rumpf aus drei Lagen Kiefernholz und vertrugen viel. Sie jagten Unterseeboote, räumten und legten Minen, begleiteten Geleitzüge und landeten Truppen an allen sowjetischen Küsten. MO-065 wurde 1943 berühmt, weil sie den Transporter Achilleon durch Luftangriffe brachte, obwohl sie selbst etwa 200 Treffer hatte.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cf_mo4.htm Navypedia, MO-4 type
+see https://en.topwar.ru/33943-malye-ohotniki-mo-4-moshki.html Military Review, Small hunters MO-4
+
+= steel:G-5 motor torpedo boat | boat | russia | 1934
+model g5
+name G-5 motor torpedo boat | Torpedoschnellboot G-5
+built 1933 | Leningrad | Leningrad
+rig Two petrol engines, about 50 knots. Two torpedoes | Zwei Benzinmotoren, etwa 50 Knoten. Zwei Torpedos
+crew 6 to 7 | 6 bis 7
+en The office of the aircraft designer Andrei Tupolev drew her like the float of a seaplane and built her of light metal. The torpedoes lay in troughs at the stern and slid out backwards. Then the boat had to turn away quickly, because they ran after her. About 300 were built, 73 were lost in the war.
+de Das Büro des Flugzeugbauers Andrei Tupolew zeichnete sie wie den Schwimmer eines Wasserflugzeugs und baute sie aus Leichtmetall. Die Torpedos lagen in Rinnen am Heck und glitten nach hinten hinaus. Dann musste das Boot schnell abdrehen, denn sie liefen ihm nach. Etwa 300 wurden gebaut, 73 gingen im Krieg verloren.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cf_g5.htm Navypedia, G-5 type
+see https://warhistory.org/article/soviet-g5-torpedo-boat WarHistory.org, Soviet G-5 torpedo boat
+
+= steel:Armoured boat of project 1124 | boat | russia | 1936
+model bk1124
+name Armoured boat of project 1124 | Panzerboot des Projekts 1124
+built 1936 | Zelenodolsk | Selenodolsk
+rig Two engines, 21 knots. Two 76 mm guns in tank turrets, machine guns | Zwei Motoren, 21 Knoten. Zwei 76-mm-Geschütze in Panzertürmen, Maschinengewehre
+crew 17 | 17
+en A tank for the river: engines, fuel, magazine and bridge lay behind armour, and the guns stood in the turrets of the T-34. She needed only 80 centimetres of water. In 1942 armoured boats crossed the Volga to Stalingrad night after night with troops, ammunition and food.
+de Ein Panzer für den Fluss: Motoren, Treibstoff, Munition und Brücke lagen hinter Panzerplatten, die Geschütze standen in Türmen des T-34. Sie brauchte nur 80 Zentimeter Wasser. 1942 fuhren Panzerboote Nacht für Nacht mit Soldaten, Munition und Verpflegung über die Wolga nach Stalingrad.
+look The shape follows published measures and descriptions, not a yard plan. | Die Form folgt veröffentlichten Maßen und Beschreibungen, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_cf_1124.htm Navypedia, project 1124
+see https://warhistory.org/article/bronekater-bk-1124bk-1125-armored-patrol-boats WarHistory.org, Bronekater BK 1124
