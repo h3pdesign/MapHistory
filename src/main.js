@@ -275,6 +275,11 @@ const setLink=hash=>{
 let section
 // History, expeditions and each battle choose their music themselves.
 const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500]}
+// What the browser tab and its history say for each section.
+const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
+  genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],
+  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Castles in 3D','Burgen in 3D']}
+const nameTab=()=>{document.title=titles[section]?titles[section][language==='de'?1:0]+' · MapHistory':t('MapHistory · The history of the world, on maps')}
 resumeMusic()
 function enter(id){
   if(scenes[id]){
@@ -283,6 +288,7 @@ function enter(id){
   }
   section=id
   markSection(id)
+  nameTab()
   showBack()
 }
 // Adds the back button and the shared tabs to a view. One that closes on its own leads back too.
@@ -561,7 +567,7 @@ function regionLabels(){
 }
 onLanguage(()=>{
   renderLabels()
-  document.title=t('MapHistory · 3D terrain viewer')
+  nameTab()
   app?.postMessage({language})
   if(d){regionLabels();mapLabels();refreshModels();update()}
 })
@@ -738,7 +744,7 @@ $('sources').onclick=$('demInfo').onclick=()=>{
   <p><a href="https://commons.wikimedia.org/wiki/File:Århus_1873.JPG" target="_blank">Århus 1873</a>, scan by Sten Porse, cropped and georeferenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>.</p>
   <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
 }
-$('help').onclick=()=>modal('Viewer guide',`<p><b>Explore</b><br>Scroll to zoom. Hold Shift and scroll to rotate the 3D terrain or globe. Drag to move the map. Right-drag or choose Orbit to turn and tilt it. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or turn with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
+$('help').onclick=()=>modal('Guide to the maps',`<p><b>Explore</b><br>Scroll to zoom. Hold Shift and scroll to rotate the 3D terrain or globe. Drag to move the map. Right-drag or choose Orbit to turn and tilt it. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or turn with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
 <p><b>Compare maps</b><br>Choose a region, then click the historic map thumbnail in Layers to change the year. Choose Inspect current map to see the sheet on its own. Scroll or pinch to zoom, drag to move and double-click or double-tap to toggle detail. Areas outside a partial sheet show the terrain. Use 1× for natural elevation.</p>
 <p><b>Archaeology</b><br>Turn on the layer and use Site legend on the map to select categories. Choose None first to isolate a category. Click Archaeology in Layers to search and filter by period.</p>
 <p><b>Compare with today</b><br>Switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>

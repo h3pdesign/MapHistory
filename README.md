@@ -160,7 +160,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [The Moon](docs/moon.md) | Flights, landing sites, pictures and heights, and how to add a mission |
 | [Zeppelins](docs/zeppelins.md) | Flyovers, airships, sources, and how to add a flight |
 | [Early aviation](docs/aviation.md) | Aircraft, airlines, places, sources and limits |
-| [Regional maps](docs/regional-maps.md) | Using the terrain viewer, archaeological records, import, export, and sheet sources |
+| [Regional maps](docs/regional-maps.md) | Working with the 3D terrain, archaeological records, import, export, and sheet sources |
 | [Research](docs/research.md) | Study regions, data, methods and research questions |
 | [Apps for Apple devices](docs/apps.md) | Building, features and controls |
 
