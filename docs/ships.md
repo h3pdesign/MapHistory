@@ -29,7 +29,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Contents and limits
 
-- 3,609 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,948 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -71,7 +71,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `hull`, `foot`, `white`, `line`, `belt`, `ribbon` | colour of hull and waterline, height of a white upper strake, coloured lines |
 | `fore`, `poop`, `rise`, `ends` | where forecastle and poop begin and end, their height and colour |
 | `tiers` | houses as from-to : storeys : width in parts of the beam : roundness in front |
-| `kinds` | what each storey of a house is, a letter for each, houses separated by commas: `p` plated side, `h` house with windows, `o` open promenade, `m` promenade half behind glass, `g` behind glass, `b` balconies, `r` recess for the boats; without it the year decides |
+| `kinds` | what each storey of a house is, a letter for each, houses separated by commas: `p` plated side, `h` house with windows, `o` open promenade, `m` promenade half behind glass, `g` behind glass, `b` balconies, `r` recess for the boats, `a` armour without windows; without it the year decides |
 | `year`, `name`, `port` | year of the look, usually that of the first voyage; name on the bows; home port under the name on the stern, only where it is known; `_` stands for a space |
 | `front`, `house`, `bridge` | usual roundness, colour of the houses, place of the bridge or `none` |
 | `funnels`, `tall`, `thick`, `rake`, `oval`, `aside`, `cap` | place : height : length, usual size, slope, shape, twin funnels side by side, `fins` or `lattice` |
@@ -79,10 +79,10 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `masts` | place with rig (`p` pole, `y` furled yards, `q` square sails, `f` fore-and-aft sail) : height; `mast` and `spars` for usual height and colour, `derricks=0` for none |
 | `boats`, `boat` | number on each side : house they stand on : from : to; their colour |
 | `davits`, `gantries`, `cranes` | `radial`, `welin`, `gravity` or `slung`, usually by the year; girder davits as place : house; places of cranes in pairs |
-| `wheels`, `box` | paddle wheels as place : radius, colour of their boxes |
+| `wheels`, `box` | paddle wheels as place : radius, colour of their boxes or `none` for open wheels |
 | `cowls`, `ports`, `pools`, `flag` | ventilators, rows of portholes, pools, ensign from `ensigns` in linerParts.js |
 
-To add a liner, add an entry to liners.txt, run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
+To add a liner, add an entry to liners.txt (other steamers go into steamships.txt), run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
 
 ## Ironclads and steam warships
 
@@ -96,8 +96,12 @@ The words of the liners apply, and these come in addition. Places count from 0 a
 | `pivots` | single guns on deck: place : bore : bearing : distance from the middle |
 | `turrets` | place : radius : height : bore : bearing : guns : distance from the middle : height of the foot |
 | `towers`, `catwalks`, `flying`, `hammocks` | conning towers, bridges across, a flying deck along the ship, hammock nettings |
+| `casemate` | armoured box with sloping sides, from-to : height : slope : guns ahead : guns astern |
 | `ram`, `sprit`, `gallery` | length of the ram, bowsprit, stern gallery |
+| `tripod` | `1` for masts that stand on three legs |
 | `band`, `armour` | painted strakes as low : high : colour; plates of the armour as from-to : height |
+
+Famous ironclads and steamers that no battle or journey brings along, from Fulton’s North River Steamboat of 1807 to the Exodus 1947, are in [steamships.txt](../data/steamships.txt), in the same form as liners.txt, each with sources. HMS Warrior, Gloire, Captain, Devastation, Inflexible, Duilio, Huáscar, Dingyuan and Alabama are among them.
 
 Length, beam and number of guns are those of the ship; the places of masts, funnels and ports follow pictures and are approximate.
 
