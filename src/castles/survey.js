@@ -71,6 +71,7 @@ export function measured(k,ground,data,{parts=[],without,openings,...style}){
   for(const b of data){
     const s={...style,...styled.get(b),windows:(styled.get(b)||{windows:style.windows}).windows===null?null:{...style.windows,...styled.get(b)?.windows}}
     if(b.skip)continue
+    if(s.town&&!styled.has(b))s.wall=[s.town[Math.abs(Math.round(b.points[0][0]*7+b.points[0][2]*3))%s.town.length],s.wall[1]]
     // A long and narrow outline is a wall around a court, not a house.
     const edge=b.foot.reduce((n,r)=>n+r.reduce((m,p,i)=>m+Math.hypot(p[0]-r.at(i-1)[0],p[1]-r.at(i-1)[1]),0),0),size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0)
     if(size/edge<1.25&&edge>30)s.windows=s.battle=null
@@ -221,6 +222,7 @@ const OFFICES={
   sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
   wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],
   eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey'],
+  us:['U.S. Geological Survey, 3D Elevation Program, laser scan of 2018, public domain, from NOAA Digital Coast','https://coast.noaa.gov/digitalcoast/'],
   // No open scan: heights near the castle are estimates in its `scan` line, the land further out comes from a satellite survey.
   ie:['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space, provided under Copernicus by the European Union and ESA','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']
 }
@@ -248,9 +250,9 @@ export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
       // Trees stand where the survey saw them, the near ones finer.
       const water=areas.filter(a=>a[0]===1).map(a=>a[1]),wet=(x,z)=>water.some(r=>within(r[0],x,z)&&!r.slice(1).some(q=>within(q,x,z)))
       for(const [x,z,h] of trees)if(!castle.clear?.(x,z)&&!wet(x,z))grow(x,z,h,trees.length>400&&Math.hypot(x,z)>park*1.3)
-      // The town further away: outlines with a height, from scripts/castle_lidar.py.
+      // The town further away: outlines with a height, from scripts/castle_lidar.py. look.flat: flat roofs, look.town: colours of the walls, there and near the castle.
       const [ink,made]=look?.wall||[]
-      for(const [kind,[r]] of areas)if(kind>9){const h=kind-10,y=Math.min(...r.map(q=>ground(...q))),four=r.length===4;k.using({ink,kind:made,loose:true},()=>k.solid(r,y-1,y+h*(four?.7:.95),{top:[look.roof?.[0]||'#5f656b',SLATE],under:false}));if(four){const [a,b]=[0,1].map(i=>Math.hypot(r[i+1][0]-r[i][0],r[i+1][1]-r[i][1])),i=a>b?0:1,f=frame((r[0][0]+r[2][0])/2,(r[0][1]+r[2][1])/2,Math.atan2(r[i+1][0]-r[i][0],r[i][1]-r[i+1][1])*57.2958);k.using({ink:look.roof?.[0]||'#5f656b',kind:SLATE,loose:true},()=>k.roof(f,Math.max(a,b),Math.min(a,b),y+h*.7,h*.3,{hip:Math.min(a,b)*.4,over:.2}))}}
+      for(const [kind,[r]] of areas)if(kind>9){const h=kind-10,y=Math.min(...r.map(q=>ground(...q))),four=r.length===4&&!look.flat;k.using({ink:look.town?look.town[Math.floor(roll()*look.town.length)]:ink,kind:made,loose:true},()=>k.solid(r,y-1,y+h*(four?.7:.95),{top:look.flat||[look.roof?.[0]||'#5f656b',SLATE],under:false}));if(four){const [a,b]=[0,1].map(i=>Math.hypot(r[i+1][0]-r[i][0],r[i+1][1]-r[i][1])),i=a>b?0:1,f=frame((r[0][0]+r[2][0])/2,(r[0][1]+r[2][1])/2,Math.atan2(r[i+1][0]-r[i][0],r[i][1]-r[i+1][1])*57.2958);k.using({ink:look.roof?.[0]||'#5f656b',kind:SLATE,loose:true},()=>k.roof(f,Math.max(a,b),Math.min(a,b),y+h*.7,h*.3,{hip:Math.min(a,b)*.4,over:.2}))}}
       for(const [kind,[r]] of areas)if(kind===3){const y=ground(...r[0]);k.using({ink:['#7d5a62','#8a7a4a','#5f7040'][Math.floor(roll()*3)],kind:LEAVES,loose:true},()=>k.solid(r,y-.4,y+.35,{under:false}))}
       for(let i=0,left=woods[0];i<woods[0]*6&&left>0;i++){
         const a=roll()*6.2832,d=(trees.length?250:park)+roll()**.8*430,x=Math.cos(a)*d,z=Math.sin(a)*d
