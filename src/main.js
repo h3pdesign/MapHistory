@@ -143,6 +143,7 @@ const openers={
       const [event,area,years,zoom]=['event','area','years','zoom'].map(k=>query(link).get(k))
       return openAtlas(true,false,[event,area,years?.match(yearSpan)?.slice(1).map(Number),+zoom])
     }
+    if(isPage(link))return openPage(query(link))
     await openAtlas(true)
     const city=cityOf(link)
     if(city){
@@ -154,28 +155,6 @@ const openers={
       return atlas.openDays(query(link).get('area'),file,id,+query(link).get('moment'))
     }
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
-    const wall=['inventions','inventors','fairs','specials'].find(id=>query(link).has(id))
-    if(wall)return atlas.openGallery(wall,query(link).get(wall))
-    if(query(link).has('orders')){
-      pick('historyArea','ú')
-      return (await import('./ordersMap.js')).openOverview(query(link).get('orders')||'cards')
-    }
-    if(query(link).has('historians')){
-      pick('historyArea','ģ')
-      return atlas.openHistorians(query(link).get('historians')||'cards')
-    }
-    if(query(link).has('raids')){
-      pick('historyArea','ĉ')
-      return (await import('./raidsMap.js')).openRaids(query(link).get('raids')||'cities')
-    }
-    if(query(link).has('aviation')){
-      pick('historyArea','ă')
-      return (await import('./aviationMap.js')).openAviation(query(link).get('aviation')||'aircraft')
-    }
-    if(query(link).has('lineage')){
-      pick('historyArea',area)
-      return (await import('./lineage.js')).openLineage($('atlas'),area,query(link).get('lineage')||'cards')
-    }
     if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').match(yearSpan)?.slice(1).map(Number)||[],query(link).get('at'))
     if(area){
       atlas.find(words||'')
@@ -293,12 +272,35 @@ async function openArt(link){
   }
   await art.start(link)
 }
+// The museum of inventions and the overviews lie in the view of the globe, but need no map. They open without it.
+const pages=['inventions','inventors','fairs','specials','orders','historians','raids','aviation','lineage','page']
+const isPage=link=>link.startsWith(links.history+'?')&&!query(link).has('event')&&pages.some(id=>query(link).has(id))
+async function openPage(asked){
+  await needAtlas()
+  const id=pages.find(id=>asked.has(id)),key=asked.get(id)||undefined,root=$('atlas')
+  // An overview leads to a place on the map of its theme.
+  const toMap=(area,...years)=>async()=>{
+    await openAtlas(true)
+    await atlas.openYears(area,...years)
+  }
+  // page alone waits for what trail.js brings back.
+  await atlas.openPage({
+    orders:async()=>(await import('./ordersMap.js')).openOverview(root,key,toMap('ú',300,2026)),
+    historians:()=>atlas.openHistorians(key||'cards'),
+    raids:async()=>(await import('./raidsMap.js')).openRaids(root,key,toMap('ĉ',1940,1945)),
+    aviation:async()=>(await import('./aviationMap.js')).openAviation(root,key,toMap('ă',1783,1939)),
+    lineage:async()=>(await import('./lineage.js')).openLineage(root,asked.get('area'),key)
+  }[id]??(id==='page'?undefined:()=>atlas.openGallery(id,key)))
+}
 async function openAtlas(historyMode,surprise,event){
+  await needAtlas()
+  await atlas.open(historyMode,surprise,event)
+}
+async function needAtlas(){
   if(!atlas){
     atlas=(await import('./atlas.js')).createAtlas()
     adopt(document.querySelector('#atlas'),'.atlasBar')
   }
-  await atlas.open(historyMode,surprise,event)
 }
 const views=()=>[...document.querySelectorAll('dialog.view')]
 const pick=(id,value)=>{
@@ -405,8 +407,8 @@ async function go(id,link=links[id],then,back=false){
     return
   }finally{ opening-- }
   if(turn!==request)return
-  // The options in a link describe how a view opened, not what it shows later. The museum of inventions keeps its address.
-  if(!/^#history\?(inventions|inventors|fairs|specials)\b/.test(link)&&/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
+  // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
+  if((!isPage(link)||query(link).has('page'))&&/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
@@ -416,7 +418,7 @@ function capture(){
   const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
-  return {id,story:teller?.place(),async restore(){
+  return {id,page:back?.page,story:teller?.place(),async restore(){
     await back?.()
     for(const [e,left,top] of scrolled)e.scrollTo({left,top,behavior:'instant'})
   }}
@@ -425,7 +427,7 @@ async function restore(place,address){
   const id=place?.id||sectionOf(address)||'start'
   if(!place)return go(id,address||links.start,()=>{})
   const turn=request+1
-  await go(id,links[id],place.restore,true)
+  await go(id,links[id]+(place.page?'?page':''),place.restore,true)
   if(turn===request){
     setLink(address||links.start)
     teller?.resume(place.story)

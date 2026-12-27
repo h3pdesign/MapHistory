@@ -50,7 +50,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   host.append(el)
   // The site's name and tabs, as every view has them. The Mac app has its own toolbar.
   const bar=el.querySelector('header'),brand=host.querySelector('.brand')
-  bar.prepend(backButton(),...brand?[brand.cloneNode(true),sectionTabs(id=>id==='history'?q('[data-close]').click():openLink(links[id]))]:[])
+  bar.prepend(backButton(),...brand?[brand.cloneNode(true),sectionTabs(id=>id==='history'&&!host.classList.contains('pageOnly')?q('[data-close]').click():openLink(links[id]))]:[])
   const q=s=>el.querySelector(s),wall=q('.galleryWall'),one=q('.galleryOne'),foot=q('footer'),search=q('input'),tabs=q('.galleryTabs'),chips=q('.galleryTabs~.campaigns'),status=q('[role=status]')
   const plan=hallPlan(wall,()=>t('Halls','Säle'))
   wall.before(plan.el)
@@ -471,7 +471,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       await enter(id)
       if(language!==now){language=now;labels()}
       // The person may have left while it loaded.
-      if(!host.open||!host.classList.contains('historical'))return
+      if(!host.open||!host.matches('.historical,.pageOnly'))return
       if(!el.open)el.showModal()
       // The keys belong to the gallery now. A focus on the search would open the keyboard of a phone.
       el.focus()

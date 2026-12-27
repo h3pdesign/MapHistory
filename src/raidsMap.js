@@ -76,19 +76,26 @@ const story=({raf,us,raids})=>{
 
 let desk,arrive
 const arrived=new Promise(done=>{arrive=done})
-/** Opens the overview once the map has loaded: 'cities', 'months', 'raids', 'aircraft', the German name of a town or the id of an aircraft. */
-export async function openRaids(start){
-  await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
-  return desk?.overview(start)
+/** Opens the overview: 'cities', 'months', 'raids', 'aircraft', the German name of a town or the id of an aircraft. It needs no map. toMap() brings that once the overview leads to it. */
+export async function openRaids(root,start,toMap){
+  const [{openRaidsOverview},data]=await Promise.all([import('./raidsOverview.js'),facts()]),then=async act=>{await toMap();await arrived;act()}
+  return openRaidsOverview(root,data,{visit:c=>then(()=>desk.visit(c)),play:()=>then(()=>desk.play())},start)
 }
+const facts=()=>read('bombing/map').then(found=>{
+  const cities=found.cities.map(townOf),raids=found.raids.map(raidOf)
+  for(const r of raids){
+    r.town=cities[r.city];r.year=dateOf(r.day).getUTCFullYear()
+    r.craft=planesOf(r.force,dateOf(r.day).toISOString().slice(0,10))
+  }
+  return {cities,raids,months:found.months}
+})
 export function raidsMap(draw){
   const at=[0,0,0],ground=worldWarMap(draw,'ww2',1939,true)
   let data,loading,clock=null,chosen=null,left=0,flying=[]
   // What the person shows: a disc for each town, and the zones of destruction around them.
   const layers={marks:true,zones:true}
   function load(){
-    return loading??=Promise.all([read('bombing/map'),ground.load()]).then(([found])=>{
-      const cities=found.cities.map(townOf),raids=found.raids.map(raidOf)
+    return loading??=Promise.all([facts(),ground.load()]).then(([{cities,raids,months}])=>{
       for(const c of cities){
         c.spot=course([[c.lon,c.lat]])
         const nature=c.share===null?['Bombed place','Bombardierter Ort']:[`Bombed city, ${shareText(c.share,c.exact)} of dwellings destroyed`,`Bombardierte Stadt, ${shareText(c.share,c.exact)} der Wohnungen zerstört`]
@@ -96,15 +103,15 @@ export function raidsMap(draw){
           record:[c.lon,c.lat,c.names[0],[],['',0,0,''],nature,story(c).concat('https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#bombing-of-germany'),[]]}
       }
       for(const r of raids){
-        const c=cities[r.city],year=dateOf(r.day).getUTCFullYear()
-        r.craft=planesOf(r.force,dateOf(r.day).toISOString().slice(0,10));r.line=flight(r.from,[c.lon,c.lat]);r.town=c;r.year=year
+        const {town:c,year}=r
+        r.line=flight(r.from,[c.lon,c.lat])
         r.about={names:r.names,years:[year,year],get dates(){const text=dayText(r.day);return [text,text]},colour:forces[r.force][0],side:forces[r.force].slice(1),kind:'l',points:[...r.line.points],text:r.text}
       }
       // An app without pictures keeps the dots.
       if(typeof Image==='function')for(const id of new Set(raids.flatMap(r=>[...r.craft.bombers,...r.craft.escorts])))sprite(id,draw)
       // Great towns come first and keep their place, small ones fill the gaps.
       const order=[...cities].sort((a,b)=>b.people*(1+b.share/40)-a.people*(1+a.share/40)||b.raf+b.us-a.raf-a.us)
-      data={cities,raids,months:found.months,order}
+      data={cities,raids,months,order}
     }).catch(error=>{loading=null;throw error})
   }
   async function card(section,c){

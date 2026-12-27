@@ -52,11 +52,15 @@ export function house({orders,list,chunks},id,i){
 // The buttons of the map, once they are there. The overview opens over them and answers to them.
 let desk,arrive
 const arrived=new Promise(done=>{arrive=done})
-/** Opens the overview once the map has loaded: 'cards', 'tree', 'ways' or the key of an order. */
-export async function openOverview(start){
-  await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
-  return desk?.overview(start)
+/** Opens the overview: 'cards', 'tree', 'ways' or the key of an order. It needs no map. toMap() brings that once the overview leads to it. */
+export async function openOverview(root,start,toMap){
+  const [{openOrders},map]=await Promise.all([import('./ordersOverview.js'),facts()]),then=async act=>{await toMap();await arrived;act()}
+  return openOrders(root,{map,groups,colours:orderColours(map.orders,groups),show:k=>then(()=>desk.show(k)),visit:item=>then(()=>desk.visit(item))},start)
 }
+const facts=()=>read('orders/map').then(data=>({total:data.total,dated:data.dated,orders:data.orders,best:data.best.map(([kind,first,last,lon,lat,name,german,text,about])=>({
+  kind,first,last,spot:course([[lon,lat]]),
+  place:{names:[name,german],points:[lon,lat],record:[lon,lat,name,[['f',first,9,about,''],...(last?[['x',last,9,0,'']]:[])],['',0,0,''],data.orders[kind].slice(1,3),text]}
+}))}))
 /** Shows the houses of one order alone, by its English name. For the Apple TV app, which has an overview of its own. */
 export async function chooseOrder(name,move=true){
   await arrived
@@ -66,11 +70,8 @@ export function ordersMap(draw){
   const at=[0,0,0],from=[0,0,0],hidden=new Set(),pictures=new Map(),shapes={},routes=campaignMap(draw,'orders',4)
   let map,colours,loading,chosen=-1
   function load(){
-    return loading??=Promise.all([read('orders/map'),routes.load()]).then(([data])=>{
-      map={total:data.total,dated:data.dated,orders:data.orders,best:data.best.map(([kind,first,last,lon,lat,name,german,text,about])=>({
-        kind,first,last,spot:course([[lon,lat]]),
-        place:{names:[name,german],points:[lon,lat],record:[lon,lat,name,[['f',first,9,about,''],...(last?[['x',last,9,0,'']]:[])],['',0,0,''],data.orders[kind].slice(1,3),text]}
-      }))}
+    return loading??=Promise.all([facts(),routes.load()]).then(([found])=>{
+      map=found
       colours=orderColours(map.orders,groups)
       read('orders/sites').then(list=>{
         map.list=list;map.chunks=unpack(list)
@@ -226,8 +227,7 @@ export function ordersMap(draw){
     }
     const overview=async start=>{
       try{
-        await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,
-          show(k){desk.choose(k);setTimeout(()=>desk.about.scrollIntoView({block:'center'}),400)},visit(item){desk.choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)}},start)
+        await (await import('./ordersOverview.js')).openOrders(host.closest('dialog')||document.body,{map,groups,colours,show:k=>desk.show(k),visit:item=>desk.visit(item)},start)
       }catch(error){console.error(error);all.textContent=german?'Übersicht nicht verfügbar':'Overview not available'}
     }
     const all=button(make('div'),german?'Übersicht aller Orden':'Overview of all orders',()=>{leaving();overview('cards')})
@@ -264,7 +264,9 @@ export function ordersMap(draw){
         :`Each order has a colour of its own, each family a sign. ${count(map.total)} houses. More appear as you zoom in. For ${count(map.dated)} the year of foundation is known. The others have a pale sign and show once their order exists.`),
       journeys,make('div','atlasHeading',german?'Gebiete':'Areas'),views)
     choose(chosen,false)
-    desk={choose,about,overview,names:map.orders.map(order=>order[1])}
+    desk={choose,names:map.orders.map(order=>order[1]),
+      show(k){choose(k);setTimeout(()=>about.scrollIntoView({block:'center'}),400)},
+      visit(item){choose(item.kind,false);api.setYears(item.first,item.last||2026);api.camera(...item.place.points,400)}}
     arrive()
     routes.controls(journeys,api)
   }
