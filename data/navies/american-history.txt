@@ -370,3 +370,588 @@
 
 = munda american-danfs
 1945 | @stars 1
+
+= huntington d3
+1903-04-18 | @launch Newport News Shipbuilding
+1905-02-23 | @commission
+1916-11-11 | Renamed from West Virginia to Huntington | Von West Virginia in Huntington umbenannt
+1920-09-01 | @paid
+1930-08-30 | @sold
+
+= pueblo d5
+1903-04-25 | @launch William Cramp, Philadelphia
+1905-01-19 | @commission
+1916-11-09 | Renamed from Colorado to Pueblo | Von Colorado in Pueblo umbenannt
+1927-09-28 | @paid
+1930-10-02 | @sold
+
+= frederick d2
+1903-09-12 | @launch Newport News Shipbuilding
+1905-04-18 | @commission
+1916-11-09 | Renamed from Maryland to Frederick | Von Maryland in Frederick umbenannt
+1922-02-14 | @paid
+1929-11-13 | @struck
+
+= south-dakota-acr-9 d6
+1904-07-21 | @launch Union Iron Works, San Francisco
+1908-01-27 | @commission
+1920-06-07 | Renamed Huron | In Huron umbenannt
+1927-06-17 | @paid
+1930-02-11 | @sold
+
+= seattle d6
+1905-03-18 | @launch New York Shipbuilding, Camden
+1906-08-07 | @commission
+1916-11-09 | Renamed from Washington to Seattle | Von Washington in Seattle umbenannt
+1946-06-28 | @paid
+1946-12-03 | @sold
+
+= north-carolina-acr-12 d5
+1906-10-06 | @launch Newport News Shipbuilding
+1908-05-07 | @commission
+1920-06-07 | Renamed Charlotte | In Charlotte umbenannt
+1921-02-18 | @paid
+1930-09-29 | @sold
+
+= montana-acr-13 d4
+1906-12-15 | @launch Newport News Shipbuilding
+1908-07-21 | @commission
+1920-06-07 | Renamed Missoula | In Missoula umbenannt
+1921-02-02 | @paid
+1930-07-15 | @struck
+
+= st-louis-c-20 d6
+1905-05-06 | @launch Neafie & Levy, Philadelphia
+1906-08-18 | @commission
+1922-03-03 | @paid
+1930-08-13 | @sold
+
+= milwaukee-c-21 d4
+1904-09-10 | @launch Union Iron Works, San Francisco
+1906-12-10 | @commission
+1917-01-13 | Run aground and lost | Gestrandet und verloren
+1919-08-05 | @sold
+
+= charleston-c-22 d2
+1904-01-23 | @launch Newport News Shipbuilding
+1905-10-17 | @commission
+1923-12-04 | @paid
+1930-03-06 | @sold
+
+= chester-cl-1 d2
+1907-06-26 | @launch Bath Iron Works
+1908-04-25 | @commission
+1921-06-10 | @paid
+1930-05-13 | @sold
+
+= birmingham-cl-2 d1
+1907-05-29 | @launch Fore River Shipbuilding, Quincy
+1908-04-11 | @commission
+1910-11-14 | The first aircraft ever to start from a ship takes off from her deck | Zum ersten Mal startet ein Flugzeug von einem Schiff, von ihrem Deck
+1923-12-01 | @paid
+1930-05-13 | @sold
+
+= salem d6
+1907-07-27 | @launch Fore River Shipbuilding, Quincy
+1908-08-01 | @commission
+1921-08-16 | @paid
+1930-02-11 | @sold
+
+= columbia-c-12 d2
+1892-07-26 | @launch William Cramp, Philadelphia
+1894-04-23 | @commission
+1921-06-29 | @paid
+1922-01-26 | @sold
+
+= minneapolis-c-13 d4
+1893-08-12 | @launch William Cramp, Philadelphia
+1894-12-13 | @commission
+1921-03-15 | @paid
+1921-08-05 | @sold
+
+= denver-c-14 d2
+1902-06-21 | @launch Neafie & Levy, Philadelphia
+1904-05-17 | @commission
+1931-02-14 | @paid
+
+= des-moines d2
+1902-09-20 | @launch Fore River Shipbuilding, Quincy
+1904-03-05 | @commission
+1921-04-09 | @paid
+1930-03-11 | @sold
+
+= chattanooga d2
+1903-03-07 | @launch Crescent Shipyard, Elizabeth
+1904-10-11 | @commission
+1921-07-19 | @paid
+1930-03-08 | @sold
+
+= galveston d3
+1903-07-23 | @launch William R. Trigg, Richmond
+1905-02-15 | @commission
+1930-09-02 | @paid
+1933-09-13 | @sold
+
+= tacoma d7
+1903-06-02 | @launch Union Iron Works, San Francisco
+1904-01-30 | @commission
+1924-01-16 | Run aground and lost | Gestrandet und verloren
+
+= cleveland-c-19 d2
+1901-09-28 | @launch Bath Iron Works
+1903-11-02 | @commission
+1929-11-01 | @paid
+1930-03-07 | @sold
+
+= omaha d5
+1920-12-14 | @launch Todd Dry Dock, Tacoma
+1923-02-24 | @commission
+1941-11-06 | Captures the German blockade runner Odenwald | Bringt den deutschen Blockadebrecher Odenwald auf
+1945-11-01 | @paid
+1945-11-28 | @struck
+1945 | @stars 1
+
+= milwaukee d4
+1921-03-24 | @launch Todd Dry Dock, Tacoma
+1923-06-20 | @commission
+1944-04-20 | Lent to the Soviet Union as the Murmansk | Als Murmansk an die Sowjetunion verliehen
+1949-12-10 | @sold
+
+= cincinnati d2
+1921-05-23 | @launch Todd Dry Dock, Tacoma
+1924-01-01 | @commission
+1945-11-01 | @paid
+
+= raleigh-1922 d6
+1922-10-25 | @launch Bethlehem Steel, Quincy
+1924-02-06 | @commission
+1941-12-07 | Torpedoed at Pearl Harbor | In Pearl Harbor torpediert
+1945-11-02 | @paid
+1945 | @stars 3
+1946-02-27 | @sold
+
+= detroit-1922 d2
+1922-06-29 | @launch Bethlehem Steel, Quincy
+1923-07-31 | @commission
+1945-09-01 | Enters Tokyo Bay for the surrender of Japan | Läuft zur Kapitulation Japans in die Bucht von Tokio ein
+1945 | @stars 6
+1946-01-11 | @paid
+1946-02-27 | @sold
+
+= richmond d6
+1921-09-29 | @launch William Cramp, Philadelphia
+1923-07-02 | @commission
+1943-03-26 | Flagship in the battle of the Komandorski Islands | Flaggschiff in der Schlacht bei den Kommandeurinseln
+1945-12-21 | @paid
+1945 | @stars 2
+1946-12-18 | @sold
+
+= concord d2
+1921-12-15 | @launch William Cramp, Philadelphia
+1923-11-03 | @commission
+1945-12-12 | @paid
+1945 | @stars 1
+
+= trenton d7
+1923-04-16 | @launch William Cramp, Philadelphia
+1924-04-19 | @commission
+1945-12-20 | @paid
+1945 | @stars 1
+1946-01-21 | @struck
+
+= memphis d4
+1924-04-17 | @launch William Cramp, Philadelphia
+1925-02-04 | @commission
+1927-06-11 | Brings Charles Lindbergh home to Washington after his flight to Paris | Bringt Charles Lindbergh nach seinem Flug nach Paris heim nach Washington
+1945-12-17 | @paid
+1946-01-08 | @struck
+
+= chester-1929 d2
+1929-07-03 | @launch New York Shipbuilding, Camden
+1930-06-24 | @commission
+1945 | @stars 11
+1946-06-10 | @paid
+1959-08-11 | @sold
+
+= new-orleans d5
+1933-04-12 | @launch New York Navy Yard
+1934-02-15 | @commission
+1942-11-30 | A torpedo tears off her bow off Tassafaronga | Vor Tassafaronga reißt ihr ein Torpedo den Bug ab
+1945 | @stars 16
+1947-02-10 | @paid
+1959-09-22 | @sold
+
+= tuscaloosa d7
+1933-11-15 | @launch New York Shipbuilding, Camden
+1934-08-17 | @commission
+1939-12-19 | Picks up the crew of the German liner Columbus | Nimmt die Besatzung des deutschen Passagierdampfers Columbus auf
+1945 | @stars 7
+1946-02-13 | @paid
+1959-06-25 | @sold
+
+= philadelphia-1936 d5
+1936-11-17 | @launch Philadelphia Navy Yard
+1937-09-23 | @commission
+1945 | @stars 5
+1947-02-03 | @paid
+1951 | Sold to Brazil | An Brasilien verkauft
+
+= honolulu d3
+1937-08-26 | @launch New York Navy Yard
+1938-06-15 | @commission
+1944-10-20 | Hit by an aerial torpedo off Leyte | Vor Leyte von einem Lufttorpedo getroffen
+1945 | @stars 8
+1947-02-03 | @paid
+
+= st-louis-1938 d6
+1938-04-15 | @launch Newport News Shipbuilding
+1939-05-19 | @commission
+1941-12-07 | Escapes from Pearl Harbor during the attack | Entkommt während des Angriffs aus Pearl Harbor
+1945 | @stars 11
+1951-01-22 | @struck
+1951-01 | Sold to Brazil | An Brasilien verkauft
+
+= san-diego d6
+1941-07-26 | @launch Bethlehem Steel, Quincy
+1942-01-10 | @commission
+1945-08-27 | First large Allied warship in Tokyo Bay | Erstes großes alliiertes Kriegsschiff in der Bucht von Tokio
+1945 | @stars 15
+1959-03-01 | @struck
+
+= san-juan d6
+1941-09-06 | @launch Bethlehem Steel, Quincy
+1942-02-28 | @commission
+1945 | @stars 13
+1946-11-09 | @paid
+
+= oakland d5
+1942-10-23 | @launch Bethlehem Steel, San Francisco
+1943-07-17 | @commission
+1945 | @stars 9
+1959-03-01 | @struck
+
+= reno d6
+1942-12-23 | @launch Bethlehem Steel, San Francisco
+1943-12-28 | @commission
+1944-11-03 | Torpedoed by a submarine off the Philippines | Vor den Philippinen von einem U-Boot torpediert
+1945 | @stars 3
+1959-03-01 | @struck
+
+= flint d2
+1944-01-25 | @launch Bethlehem Steel, San Francisco
+1944-08-31 | @commission
+1945 | @stars 4
+1947-05-06 | @paid
+
+= tucson d7
+1944-09-03 | @launch Bethlehem Steel, San Francisco
+1945-02-03 | @commission
+1945 | @stars 1
+1949-06-11 | @paid
+
+= cleveland d2
+1941-11-01 | @launch New York Shipbuilding, Camden
+1942-06-15 | @commission
+1943-11-02 | In the battle of Empress Augusta Bay | In der Schlacht in der Kaiserin-Augusta-Bucht
+1945 | @stars 13
+1947-02-07 | @paid
+1960-02-18 | @sold
+
+= montpelier d4
+1942-02-12 | @launch New York Shipbuilding, Camden
+1942-09-09 | @commission
+1943-11-02 | In the battle of Empress Augusta Bay | In der Schlacht in der Kaiserin-Augusta-Bucht
+1945 | @stars 13
+1947-01-24 | @paid
+1959-03-01 | @struck
+
+= santa-fe d6
+1942-06-10 | @launch New York Shipbuilding, Camden
+1942-11-24 | @commission
+1945-03-19 | Lies alongside the burning carrier Franklin and saves her men | Liegt längsseits des brennenden Trägers Franklin und rettet dessen Männer
+1945 | @stars 13
+1946-10-19 | @paid
+1959-11-09 | @sold
+
+= mobile d4
+1942-05-15 | @launch Newport News Shipbuilding
+1943-03-24 | @commission
+1945 | @stars 11
+1947-05-09 | @paid
+1959-03-01 | @struck
+
+= vincennes-cl-64 d7
+1943-07-17 | @launch Bethlehem Steel, Quincy
+1944-01-21 | @commission
+1945 | @stars 6
+1946-09-10 | @paid
+1966-04-01 | @struck
+
+= pasadena d5
+1943-12-28 | @launch Bethlehem Steel, Quincy
+1944-06-08 | @commission
+1945-09-02 | Present at the surrender in Tokyo Bay | Bei der Kapitulation in der Bucht von Tokio
+1945 | @stars 5
+1950-01-12 | @paid
+
+= springfield d6
+1944-03-09 | @launch Bethlehem Steel, Quincy
+1944-09-09 | @commission
+1945 | @stars 2
+1974-05-15 | @paid
+
+= topeka d7
+1944-08-19 | @launch Bethlehem Steel, Quincy
+1944-12-23 | @commission
+1945 | @stars 2
+1969-06 | @paid | american-nhc
+1973-12 | @struck | american-nhc
+
+= biloxi d1
+1943-02-23 | @launch Newport News Shipbuilding
+1943-08-31 | @commission
+1945-03-27 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945 | @stars 9
+1946-10-29 | @paid
+
+= houston-cl-81 d3
+1943-06-19 | @launch Newport News Shipbuilding
+1943-12-20 | @commission
+1944-10-14 | Hit by an aerial torpedo off Formosa, and by another two days later | Vor Formosa von einem Lufttorpedo getroffen, zwei Tage später von einem zweiten
+1945 | @stars 3
+1947-12-15 | @paid
+1959-03-01 | @struck
+
+= providence d5
+1944-12-28 | @launch Bethlehem Steel, Quincy
+1945-05-15 | @commission
+1973-08 | @paid | american-nhc
+1980 | @sold
+
+= vicksburg d7
+1943-12-14 | @launch Newport News Shipbuilding
+1944-06-12 | @commission
+1945 | @stars 2
+1947-06-30 | @paid
+1962-10-01 | @struck
+
+= duluth d2
+1944-01-13 | @launch Newport News Shipbuilding
+1944-09-18 | @commission
+1945 | @stars 2
+1949-06-25 | @paid
+1960-11-14 | @sold
+
+= miami d4
+1942-12-08 | @launch William Cramp, Philadelphia
+1943-12-28 | @commission
+1945 | @stars 6
+1947-06-30 | @paid
+
+= astoria-cl-90 d1
+1943-03-06 | @launch William Cramp, Philadelphia
+1944-05-17 | @commission
+1945 | @stars 5
+1949-07-01 | @paid
+
+= oklahoma-city d5
+1944-02-20 | @launch William Cramp, Philadelphia
+1944-12-22 | @commission
+1945 | @stars 2
+1979-12 | @paid | american-nhc
+1982-08 | @struck | american-nhc
+
+= amsterdam d1
+1944-04-25 | @launch Newport News Shipbuilding
+1945-01-08 | @commission
+1945 | @stars 1
+1947-06-30 | @paid
+
+= portsmouth d5
+1944-09-20 | @launch Newport News Shipbuilding
+1945-06-25 | @commission
+1949-06-15 | @paid
+
+= wilkes-barre d8
+1943-12-24 | @launch New York Shipbuilding, Camden
+1944-07-01 | @commission
+1945 | @stars 4
+1947-10-09 | @paid
+1971-01-15 | @struck
+
+= atlanta-cl-104 d1
+1944-02-06 | @launch New York Shipbuilding, Camden
+1944-12-03 | @commission
+1945 | @stars 2
+1949-07-01 | @paid
+
+= dayton d2
+1944-03-19 | @launch New York Shipbuilding, Camden
+1945-01-07 | @commission
+1945 | @stars 1
+1949-03-01 | @paid
+1961-12-18 | @sold
+
+= boston d1
+1942-08-26 | @launch Bethlehem Steel, Quincy
+1943-06-30 | @commission
+1945 | @stars 10
+1970-05 | @paid | american-nhc
+1975-03 | @sold | american-nhc
+
+= quincy-ca-71 d5
+1943-06-23 | @launch Bethlehem Steel, Quincy
+1943-12-15 | @commission
+1945 | @stars 4
+1954-07 | @paid | american-nhc
+1974-08 | @sold | american-nhc
+
+= saint-paul d6
+1944-09-16 | @launch Bethlehem Steel, Quincy
+1945-02-17 | @commission
+1971-04 | @paid | american-nhc
+1980-01 | @sold | american-nhc
+
+= columbus-1944 d2
+1944-11-30 | @launch Bethlehem Steel, Quincy
+1945-06-08 | @commission
+1975-01 | @paid | american-nhc
+1977-08 | @sold | american-nhc
+
+= helena-ca-75 d3
+1945-04-28 | @launch Bethlehem Steel, Quincy
+1945-09-04 | @commission
+1963-06 | @paid | american-nhc
+1974-10 | @sold | american-nhc
+
+= bremerton d1
+1944-07-02 | @launch New York Shipbuilding, Camden
+1945-04-29 | @commission
+1960-07 | @paid | american-nhc
+1974-07 | @sold | american-nhc
+
+= fall-river d2
+1944-08-13 | @launch New York Shipbuilding, Camden
+1945-07-01 | @commission
+1947-10-31 | @paid
+
+= macon d4
+1944-10-15 | @launch New York Shipbuilding, Camden
+1945-08-26 | @commission
+1961-03-10 | @paid
+
+= los-angeles d4
+1944-08-20 | @launch Philadelphia Navy Yard
+1945-07-22 | @commission
+1963-11 | @paid | american-nhc
+1975-05 | @sold | american-nhc
+
+= chicago-ca-136 d2
+1944-08-20 | @launch Philadelphia Navy Yard
+1945-01-10 | @commission
+1945 | @stars 1
+
+= rochester d6
+1891-12-02 | @launch William Cramp, Philadelphia
+1893-08-01 | @commission
+1898-07-03 | Flagship in the campaign of Santiago | Flaggschiff im Feldzug um Santiago
+1911-02-16 | Renamed from New York to Saratoga | Von New York in Saratoga umbenannt
+1917-12-01 | Renamed Rochester | In Rochester umbenannt
+1933-04-29 | @paid
+1941-12 | Scuttled in Subic Bay | In der Bucht von Subic selbst versenkt
+
+= brooklyn-acr-3 d1
+1895-10-02 | @launch William Cramp, Philadelphia
+1896-12-01 | @commission
+1898-07-03 | In the battle of Santiago | In der Seeschlacht vor Santiago
+1921-03-09 | @paid
+1921-12-20 | @sold
+
+= pittsburgh-acr-4 d5
+1903-08-22 | @launch William Cramp, Philadelphia
+1905-03-09 | @commission
+1911-01-18 | Eugene Ely lands the first aircraft on a ship | Eugene Ely landet als Erster mit einem Flugzeug auf einem Schiff
+1912-08-27 | Renamed from Pennsylvania to Pittsburgh | Von Pennsylvania in Pittsburgh umbenannt
+1931-07-10 | @paid
+1931-12-21 | @sold
+
+= san-diego-acr-6 d2
+1904-04-28 | @launch Union Iron Works, San Francisco
+1907-08-01 | @commission
+1914-09-01 | Renamed from California to San Diego | Von California in San Diego umbenannt
+1918-07-19 | Sunk off Fire Island | Vor Fire Island versenkt
+
+= memphis-acr-10 d7
+1904-12-03 | @launch William Cramp, Philadelphia
+1906-07-17 | @commission
+1916-05-25 | Renamed from Tennessee to Memphis | Von Tennessee in Memphis umbenannt
+1916-08-29 | Thrown ashore at Santo Domingo | Vor Santo Domingo an Land geworfen
+
+= marblehead d4
+1923-10-09 | @launch William Cramp, Philadelphia
+1924-09-08 | @commission
+1942-02-04 | Badly damaged by bombs in the Java Sea | In der Javasee von Bomben schwer beschädigt
+1942-05-04 | Reaches New York by way of Ceylon and South Africa | Erreicht über Ceylon und Südafrika New York
+1944-08-15 | Shells the coast of southern France | Beschießt die Küste Südfrankreichs
+1945 | @stars 2
+1945-11-01 | @paid
+
+= salt-lake-city d6
+1929-01-23 | @launch New York Shipbuilding, Camden
+1929-12-11 | @commission
+1942-10-11 | In the night battle off Cape Esperance | In der Nachtschlacht vor Kap Esperance
+1943-03-26 | Lies dead in the water off the Komandorski Islands | Liegt bei den Kommandeurinseln bewegungslos im Wasser
+1945 | @stars 11
+1948-05-25 | Sunk as a target | Als Zielschiff versenkt
+
+= savannah d6
+1937-05-08 | @launch New York Shipbuilding, Camden
+1938-03-10 | @commission
+1942-11-08 | Covers the landing in Morocco | Deckt die Landung in Marokko
+1943-09-11 | Hit by a guided bomb off Salerno | Vor Salerno von einer Lenkbombe getroffen
+1945 | @stars 3
+1947-02-03 | @paid
+1959-03-01 | @struck
+
+= nashville d5
+1937-10-02 | @launch New York Shipbuilding, Camden
+1938-06-06 | @commission
+1942-04-18 | Sinks a picket boat during the raid on Tokyo | Versenkt beim Angriff auf Tokio ein Wachboot
+1944-12-13 | Hit by a kamikaze off Negros | Vor Negros von einem Kamikaze getroffen
+1945 | @stars 10
+1946-06-24 | @paid
+1951-01-09 | Sold to Chile | An Chile verkauft
+
+= boise d1
+1936-12-03 | @launch Newport News Shipbuilding
+1938-08-12 | @commission
+1942-10-11 | Badly hit in the battle of Cape Esperance | In der Schlacht vor Kap Esperance schwer getroffen
+1943-07-10 | Shells the coast at the landing in Sicily | Beschießt bei der Landung auf Sizilien die Küste
+1944-10-25 | In the battle of Surigao Strait | In der Schlacht in der Straße von Surigao | american-nhc
+1945 | @stars 11
+1946-07-01 | @paid
+1951-01-11 | Sold to Argentina | An Argentinien verkauft
+
+= canberra-ca-70 d2
+1943-04-19 | @launch Bethlehem Steel, Quincy
+1943-10-14 | @commission
+1944-10-13 | Hit by an aerial torpedo off Formosa | Vor Formosa von einem Lufttorpedo getroffen
+1945 | @stars 7
+1956-06 | Back in service as a missile cruiser | Als Raketenkreuzer wieder in Dienst | american-nhc
+1970-02 | @paid | american-nhc
+1980-07 | @sold | american-nhc
+
+= pittsburgh-ca-72 d5
+1944-02-22 | @launch Bethlehem Steel, Quincy
+1944-10-10 | @commission
+1945-03-19 | Tows the burning carrier Franklin | Schleppt den brennenden Träger Franklin
+1945-06-05 | Loses her bow in a typhoon | Verliert in einem Taifun den Bug
+1945 | @stars 2
+1956-08 | @paid | american-nhc
+
+= little-rock d4
+1944-08-27 | @launch William Cramp, Philadelphia
+1945-06-17 | @commission
+1960-06 | Back in service as a missile cruiser | Als Raketenkreuzer wieder in Dienst | american-nhc
+1976-11 | @paid | american-nhc
+1977-06 | Becomes a museum in Buffalo | Wird Museum in Buffalo | american-nhc
