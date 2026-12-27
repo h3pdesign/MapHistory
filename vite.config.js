@@ -1,9 +1,9 @@
-import {createHash} from 'node:crypto'
 import {readdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {join} from 'node:path'
 import {promisify} from 'node:util'
 import {gzip} from 'node:zlib'
-import {movable,packable} from './src/files.js'
+import {packable} from './src/files.js'
+import {movables} from './scripts/movables.mjs'
 import {counts} from './scripts/counts.mjs'
 import {startTexts} from './scripts/start-texts.mjs'
 import {sharpPictures} from './scripts/sharp.mjs'
@@ -26,13 +26,6 @@ export async function dropUnused(folder,published){
   const drawings=(await readdir(join(folder,'inventions'))).filter(file=>/\.webp$/.test(file)&&!/^us\d+\.webp$/.test(file))
   await Promise.all(drawings.map(file=>rm(join(folder,'inventions',file))))
   if(!published)await rm(join(folder,'articles'),{recursive:true,force:true})
-}
-// The files that may lie on the second website, each with a hash of its content.
-export async function movables(folder){
-  const found={}
-  for(const file of (await readdir(folder,{recursive:true})).filter(file=>movable.test(file)).sort())
-    found[file]=createHash('sha1').update(await readFile(join(folder,file))).digest('hex')
-  return found
 }
 // Which files the second website lacks or holds in another version. They stay on the main one until it has caught up.
 export const missing=(files,there)=>Object.keys(files).filter(file=>files[file]!==there[file])
