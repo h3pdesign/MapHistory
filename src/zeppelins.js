@@ -1,5 +1,6 @@
 import {createElement,ArrowLeft,ArrowUpRight,Camera,Cloud,Globe,Maximize,Minimize,Minus,Pause,Plane,Play,Plus,RotateCcw,Route,Search,Tag} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
+import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
@@ -146,7 +147,7 @@ export function createZeppelins(leave){
     }
     if(x.size){
       const [long,wide,gas]=x.size,flights=data.flights.filter(f=>f.ship===x.id),bar=(text,m)=>{const s=make('span');s.style.width=m/245*100+'%';return [make('em','',`${text}, ${number(m,1)} m`),s]}
-      return fill(top(t('Gallery','Galerie')),make('p','zepKicker',of(groups.find(g=>g[0]===x.g)[1])),make('h2','',of(x.n)),make('p','zepLead',of(x.t)),
+      return fill(top(t('Gallery','Galerie')),make('p','zepKicker',of(groups.find(g=>g[0]===x.g)[1])),make('h2','',of(x.n)),make('p','',sureMark('model','estimated',['The model follows the published length and diameter and photographs. Small parts are simplified.','Das Modell folgt der veröffentlichten Länge, dem Durchmesser und Fotos. Kleine Teile sind vereinfacht.'])),make('p','zepLead',of(x.t)),
         x.pic&&picture(photo(x),t(`Photograph of ${x.n[0]}`,`Foto von ${x.n[1]}`),x.pic[1]),make('p','',of(x.p)),
         flights.length&&make('h3','',t('Follow her flights','Fahrten zum Mitfliegen')),flights.length&&make('ul','zepLinks',...flights.map(f=>make('li','',button('',()=>fly(f),icon(Play),make('span','',of(f.n)),make('small','',f.y))))),
         make('div','zepSize',...bar(of(x.n),long),...bar('Airbus A380',72.7)),

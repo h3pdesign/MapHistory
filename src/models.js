@@ -33,7 +33,7 @@ const groups={
   ordnance:[['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],'#ships?part=ordnance'],
   ancient:[['Soldiers of antiquity','Soldaten der Antike'],'#ships?part=units'],
   units:[['Soldiers from 632 to 1989','Soldaten von 632 bis 1989'],'#ships?part=units'],
-  planes:[['Aircraft','Flugzeuge'],'#history?area=ĉ&raids=aircraft'],
+  planes:[['Aircraft','Flugzeuge'],'#ships?part=planes'],
   airships:[['Airships','Luftschiffe'],'#zeppelins?list=ships','whole'],
   cars:[['Cars','Autos'],'#ships?part=cars'],
   trains:[['Trains','Züge'],'#ships?part=trains'],
@@ -100,6 +100,7 @@ export function createModels(leave){
       return b
     }))
     q('.shipLead').textContent=t('Everything this atlas shows as a model: ships on their stands, tanks, cannons and soldiers, aircraft, airships, cars, trains, rockets and landers, the machines that drove them, castles, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe auf ihren Sockeln, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Autos, Züge, Raketen und Landegeräte, die Maschinen, die sie antrieben, Burgen, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
+    q('.shipLead').append(' ',button('',()=>openLink('#compare'),t('Compare the sizes of two models','Zwei Modelle in der Größe vergleichen')))
     filter()
   }
   let loading

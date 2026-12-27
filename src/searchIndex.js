@@ -7,13 +7,15 @@ import {records} from './records.js'
 import {normalize} from './historyPanel.js'
 import {fetch} from './files.js'
 import {castles3d} from './castles/index.js'
+import {stories} from './stories/index.js'
 
 const pages=[
+  ['Guided stories','Geführte Geschichten',links.start+'?stories','tour'],['On this day','An diesem Tag',links.start+'?today','today heute jahrestag anniversary'],
   ['Maps in 3D','Karten in 3D',links.maps,'terrain relief gelande'],['Research','Forschung',links.research,'archaeology archaologie'],['Family trees of rulers','Stammbäume der Herrscher',links.genealogy,'genealogy genealogie kings konige emperors kaiser'],
   ['Artworks and painters','Kunstwerke und Maler',links.art,'art kunst painting gemalde'],['Composers and music','Komponisten und Musik',links.music,''],['Fly to the Moon','Zum Mond fliegen',links.moon,'moon landing mondlandung apollo space raumfahrt'],
   ['Zeppelin flyovers','Zeppelinflüge',links.zeppelins,'airships luftschiffe'],['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen',links.ships,'register models modelle cars autos trains züge lokomotiven tanks panzer cannons kanonen soldiers soldaten'],
   ['The World Wars','Die Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
-  ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Castles in 3D','Burgen in 3D',links.castles,'castle burg ritter knights fortress festung'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
+  ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Castles in 3D','Burgen in 3D',links.castles,'castle burg ritter knights fortress festung'],['Compare the sizes of models','Größen von Modellen vergleichen',links.compare,'true scale side by side maßstab größenvergleich size comparison'],['Expeditions','Expeditionen',links.expeditions,'explorers entdecker journeys reisen']
 ]
 const also={2:'world war ii ww2',1:'world war i ww1',R:'roman empire romisches reich rome rom',G:'ancient greece griechenland',V:'vikings wikinger',E:'pharaohs pharaonen'}
 // Ships are often searched with the prefix of their navy, which the register leaves out.
@@ -28,6 +30,7 @@ const both=(a,b)=>[0,1].map(i=>a[i]+' · '+b[i])
 export const sources=[
   {id:'themes',name:['Themes','Themen'],load:async()=>[
     ...areas.filter(a=>a.id!=='A').map(a=>entry(a.name,['Theme with map and events','Thema mit Karte und Ereignissen'],'#history?area='+a.id,also[a.id])),
+    ...stories.map(s=>entry(s.name,['Guided story','Geführte Geschichte'],links.story+'?id='+s.id,'story geschichte tour')),
     ...castles3d.map(c=>entry(c.name,['Castle in 3D','Burg in 3D'],c.link,c.place.join(' '))),
     ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},
   {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9]),words:r.text,weight:r[4],loose:true}))},

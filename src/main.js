@@ -100,13 +100,18 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles
+let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles,compare
 const query=link=>new URLSearchParams(link.split('?')[1])
+// Years before Christ have a minus, as in -44--31.
+const yearSpan=/^(-?\d+)-(-?\d+)$/
 const openers={
   async start(link){
     start??=adopt((await import('./start.js')).createStart(go),'header')
     start.showModal()
-    if(query(link).has('search'))start.querySelector('[type=search]').select()
+    const asked=query(link)
+    if(asked.has('search'))start.querySelector('[type=search]').select()
+    // The menu leads to these two sections, which have no view of their own.
+    for(const id of ['today','stories'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
   maps(link){ startMaps(query(link).get('region')) },
   async battles(link){
@@ -115,15 +120,25 @@ const openers={
       adopt(document.querySelector('#battles'),'.battleTop')
     }
     const [id,relief]=link.slice(1).split('?')[0].split('-'),phase=query(link).get('phase')
-    if(id&&id!=='battles')return battle.show(id,!!relief,phase===null?undefined:+phase)
+    if(id&&id!=='battles')return battle.show(id,!!relief,phase===null?undefined:+phase,query(link).has('play'))
     document.querySelector('#battle[open]')?.close()
     battle.overview()
   },
   async history(link){
-    if(query(link).has('event'))return openAtlas(true,false,[query(link).get('event'),query(link).get('area')])
+    if(query(link).has('event')){
+      const [event,area,years,zoom]=['event','area','years','zoom'].map(k=>query(link).get(k))
+      return openAtlas(true,false,[event,area,years?.match(yearSpan)?.slice(1).map(Number),+zoom])
+    }
     await openAtlas(true)
     const city=cityOf(link)
-    if(city)return atlas.openRelief({id:city})
+    if(city){
+      const at=query(link).get('at')?.split(',').map(Number)
+      return atlas.openRelief({id:city,year:+query(link).get('year')||undefined,at:at?.every(Number.isFinite)&&at.length===2?at:undefined})
+    }
+    if(query(link).has('days')){
+      const [file,id]=query(link).get('days').split(':')
+      return atlas.openDays(query(link).get('area'),file,id,+query(link).get('moment'))
+    }
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     const wall=['inventions','inventors','fairs','specials'].find(id=>query(link).has(id))
     if(wall)return atlas.openGallery(wall,query(link).get(wall))
@@ -147,8 +162,7 @@ const openers={
       pick('historyArea',area)
       return (await import('./lineage.js')).openLineage($('atlas'),area,query(link).get('lineage')||'cards')
     }
-    // Years before Christ have a minus, as in -44--31.
-    if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').match(/^(-?\d+)-(-?\d+)$/)?.slice(1).map(Number)||[],query(link).get('at'))
+    if(query(link).has('years'))return atlas.openYears(area,...query(link).get('years').match(yearSpan)?.slice(1).map(Number)||[],query(link).get('at'))
     if(area){
       atlas.find(words||'')
       pick('historyArea',area)
@@ -222,6 +236,13 @@ const openers={
     }
     await castles.start(link)
   },
+  async compare(link){
+    if(!compare){
+      compare=adopt((await import('./compare.js')).createCompare(()=>go('ships')),'header')
+      compare.addEventListener('comparechange',({detail})=>{if(compare.open&&section==='compare')setLink(links.compare+'?'+detail)})
+    }
+    await compare.start(link)
+  },
   async zeppelins(link){
     if(!zeppelins){
       zeppelins=adopt((await import('./zeppelins.js')).createZeppelins(()=>go('start')),'header')
@@ -275,11 +296,11 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800]}
 // What the browser tab and its history say for each section.
 const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
   genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],
-  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Castles in 3D','Burgen in 3D']}
+  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Castles in 3D','Burgen in 3D'],compare:['Compare sizes','Größen vergleichen']}
 const nameTab=()=>{document.title=titles[section]?titles[section][language==='de'?1:0]+' · MapHistory':t('MapHistory · The history of the world, on maps')}
 resumeMusic()
 function enter(id){
@@ -331,14 +352,32 @@ function adopt(el,bar){
   if(el.id==='questions')el.querySelector('header').after(studyTabs(go))
   return el
 }
+// A guided story leads through the views below its own bar, see src/storyPlayer.js. steered: the story itself opens the next view.
+let teller,steered=false
+async function tell(link,fresh){
+  const [{storyPlayer},{stories}]=await Promise.all([import('./storyPlayer.js'),import('./stories/index.js')])
+  const story=stories.find(s=>s.id===query(link).get('id'))
+  if(!story)return go('start',links.start+'?stories')
+  if(fresh)trail.leaving(true)
+  teller??=storyPlayer(async(to,address)=>{
+    steered=true
+    const opened=go(sectionOf(to),to,()=>{})
+    steered=false
+    await opened
+    setLink(address)
+  })
+  await teller.open(story,Number(query(link).get('step'))||1)
+}
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],castles:['castles'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],castles:['castles'],compare:['compare'],maps:[]}
 // Views where the tab that is open already changes nothing.
 const steady=['start','history','expeditions','maps','research','questions','genealogy']
 // then() completes a view on the way back, which is no new step. back: it brings an earlier state of the view.
 async function go(id,link=links[id],then,back=false){
+  if(id==='story')return tell(link,!then).catch(e=>notice(e.message,7000))
   if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
   const turn=++request,previous=section
+  if(!steered)teller?.wander(id==='start')
   enter(id)
   setLink(link)
   opening++
@@ -360,10 +399,10 @@ async function go(id,link=links[id],then,back=false){
 function capture(){
   if(!section)return
   const id=section,region=d?.id
-  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
+  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
-  return {id,async restore(){
+  return {id,story:teller?.place(),async restore(){
     await back?.()
     for(const [e,left,top] of scrolled)e.scrollTo({left,top,behavior:'instant'})
   }}
@@ -373,7 +412,10 @@ async function restore(place,address){
   if(!place)return go(id,address||links.start,()=>{})
   const turn=request+1
   await go(id,links[id],place.restore,true)
-  if(turn===request)setLink(address||links.start)
+  if(turn===request){
+    setLink(address||links.start)
+    teller?.resume(place.story)
+  }
 }
 const showBack=()=>document.documentElement.classList.toggle('atStart',!trail.at&&section==='start')
 const trail=startTrail({history,location,capture,restore,busy:()=>opening>0,first:()=>go('start',links.start,()=>{}),changed:()=>showBack()})

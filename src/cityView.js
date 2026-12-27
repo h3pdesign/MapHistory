@@ -9,6 +9,7 @@ import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {fieldsOf,readTown} from './cityTown.js'
 import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,boughs,random,rider,tree,wall} from './cityModel.js'
+import {sureMark} from './certainty.js'
 import './cityView.css'
 import {fetch} from './files.js'
 
@@ -442,7 +443,7 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
     title(q('[data-hide]'),t('Close','Schließen'));title(info,t('About this view','Über diese Ansicht'))
     title(play,playing?'Pause':t('Play the development','Entwicklung abspielen'))
     q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
-    sights.replaceChildren(info,...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
+    sights.replaceChildren(info,sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
       if(year<first)choose(city.usual)
       world?.look(lon,lat,far,turn)
     })))

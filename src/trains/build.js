@@ -8,8 +8,10 @@ export const trainForms={...steamers,...motors}
 const gauges={siemens:.48,darjeeling:.61,d51:1.067,garratt:1,russianE:1.524}
 
 /** The model of a train by its id, such as rail-mallard, for src/planeStage.js. run(seconds) lets wheels and rods move on, at the pace that is heard, but no faster than the eye can follow. */
-export function buildTrain(entry,fine=1){
+export function buildTrain(entry,fine=1,{bare}={}){
   const id=entry.slice(5),k=railKit(gauges[id],fine)
+  // Without the rails the measures are those of the train alone.
+  if(bare)k.track=()=>{}
   trainForms[id](k)
   const {cycle,...model}=k.made(),speed=Math.min(9,motorOf(entry).pace),movers=model.group.children.filter(m=>model.parts[m.userData.part]?.kind==='motion').map(m=>[m,model.parts[m.userData.part]])
   let gone=0
