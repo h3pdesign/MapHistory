@@ -4,8 +4,10 @@ python3 scripts/ateliers/studio.py FOLDER [ID ...]        needs numpy and OpenCV
 
 FOLDER holds the pictures named in data/art/ateliers/studios.json, docs/art-and-music.md lists where they come from.
 Paths with public/ are pictures of the Art section. All points are pixels of the cut picture at the given width; left
-and right add space beside it, where points may lie as well, oval fills the corners of an oval portrait with its ground, stand
-puts the canvas on a wooden easel, fade blends the edge of the picture with the wall over so many pixels. Writes
+and right add space beside it, where points may lie as well, oval fills the corners of an oval portrait with its ground,
+arch those above an arch of the given part of the height, stand
+puts the canvas on a wooden easel, fade blends the edge of the picture with the wall over so many pixels,
+dots blurs those of an engraving by so much. Writes
   room.webp    the studio, with canvas painted over in the colour of its ground (cover, or else canvas)
   front.webp   white where something stands before the canvas: hard as drawn, soft found by GrabCut near the line
 and the scene for src/studio.js, with the four corners in which the painting fits on the canvas of the given ratio.
@@ -39,9 +41,13 @@ def blend(a,b,m):f=m.astype(np.float32)[...,None]/255;return (a*(1-f)+b*f).round
 for name in sys.argv[2:] or ALL:
     c=ALL[name];f=c['file'];i=cv2.imread(str(ROOT/f if f.startswith('public/') else IN/f));h,w=i.shape[:2];x0,y0,x1,y1=c['crop']
     i=i[int(y0*h):int(y1*h),int(x0*w):int(x1*w)];W=c['width'];i=cv2.resize(i,(W,round(i.shape[0]*W/i.shape[1])),interpolation=cv2.INTER_AREA if i.shape[1]>W else cv2.INTER_CUBIC)
+    if 'dots' in c:i=cv2.GaussianBlur(i,(0,0),c['dots'])
     if 'light' in c:i=np.clip(i.astype(np.float32)*c['light'],0,255).astype(np.uint8)
-    if c.get('oval'):
-        z=np.full(i.shape[:2],255,np.uint8);cv2.ellipse(z,(i.shape[1]//2,i.shape[0]//2),(i.shape[1]//2-9,i.shape[0]//2-9),0,0,360,0,-1);i=cv2.inpaint(i,cv2.dilate(z,np.ones((3,3))),5,cv2.INPAINT_TELEA)
+    if c.get('oval') or c.get('arch'):
+        z=np.full(i.shape[:2],255,np.uint8);arch=round(c.get('arch',0)*i.shape[0]);b,m=i.shape[1]//2-(26 if arch else 9),i.shape[0]//2
+        cv2.ellipse(z,(i.shape[1]//2,arch+26 if arch else m),(b,arch or m-9),0,0,360,0,-1)
+        if arch:z[arch+26:]=0
+        i=cv2.inpaint(i,cv2.dilate(z,np.ones((3,3))),5,cv2.INPAINT_TELEA)
         i=blend(i,cv2.GaussianBlur(i,(0,0),24),cv2.GaussianBlur(z,(0,0),3))
     left=c.get('left',0);i=widened(i,left,c.get('right',0),c.get('fade',0));H,W=i.shape[:2];move=lambda q:[[x+left,y] for x,y in q]
     fill=lambda q,m:cv2.fillPoly(m,[(np.float32(move(q))*16).round().astype(np.int32)],255,cv2.LINE_AA,4)

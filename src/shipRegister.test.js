@@ -115,6 +115,13 @@ test('guns have one scale of colours',()=>{
   assert.equal(gunBadge(0,['12x15cm 6t2','8x38cm 4t2']).words[0],'8 × 38 cm')
 })
 
+test('no two groups of steel ships use the same name for a class',async()=>{
+  const seen=new Map()
+  for(const [file,name] of [['steelClasses','steel'],['ironclads','ironclads'],['pacificClasses','pacific'],['atlanticClasses','atlantic'],['kriegsmarineClasses','kriegsmarine']])for(const key of Object.keys((await import('./'+file+'.js'))[name])){
+    assert.ok(!seen.has(key),`${key} stands in ${seen.get(key)} and ${file}`)
+    seen.set(key,file)
+  }
+})
 test('every steel ship has a place and a height for her flag',async()=>{
   const {isSteel,steelPoints}=await import('./steelShip.js')
   for(const kind of new Set(Object.values(ships).map(s=>s.model?.kind).filter(k=>k&&isSteel(k)))){

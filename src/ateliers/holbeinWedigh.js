@@ -6,6 +6,13 @@ export const holbeinWedigh=story('holbeinWedigh',{
   work:'holbein-hermann-von-wedigh',outline,line:'#26221d',
   artist:['Hans Holbein the Younger','Hans Holbein der Jüngere'],title:['Hermann von Wedigh','Hermann von Wedigh'],
   parts:['ground','table','coat','fur','shirt','hair','face','hat','hands','gloves','book'],primed:['#d8cfbc','#c3b89f'],under:[[26,26,24],[70,66,56],[128,114,92],[202,184,152]],
+  details:{
+    0:['Oil and gold on oak, 42 by 32 centimetres, with a narrow strip added at the bottom. The panel belongs to the Metropolitan Museum in New York.','Öl und Gold auf Eichenholz, 42 mal 32 Zentimeter, unten mit einem schmalen Streifen ergänzt. Die Tafel gehört dem Metropolitan Museum in New York.'],
+    1:['The Steelyard was a town within the town: its own wharf, halls, scales and laws, close to London Bridge. Holbein painted several of its men, and each could show friends at home how he looked.','Der Stalhof war eine Stadt in der Stadt: eigener Kai, eigene Hallen, Waagen und Gesetze, nahe der London Bridge. Holbein malte mehrere seiner Männer, und jeder konnte so der Heimat zeigen, wie er aussah.'],
+    3:['Such a black needed several baths of dye, often with woad blue below. It was the colour of rich townspeople who wished to look serious.','Ein solches Schwarz brauchte mehrere Färbebäder, oft über blauem Waid. Es war die Farbe reicher Bürger, die ernst wirken wollten.'],
+    4:['Nobody has ever doubted that Holbein painted this portrait. That is rare for him, for he was copied early and often.','Niemand hat je bezweifelt, dass Holbein dieses Bildnis malte. Das ist bei ihm selten, denn er wurde früh und oft kopiert.'],
+    5:['In the play by Terence the line begins: flattery makes friends. It may be a motto, or a compliment to a painter who does not flatter.','Bei Terenz beginnt der Vers so: Nachgiebigkeit schafft Freunde. Vielleicht ist es ein Wahlspruch, vielleicht ein Lob für einen Maler, der nicht schmeichelt.']
+  },
   chapters:[
     ['1532','room','ground',[basel,cologne,london],
       ['Back to England','Zurück nach England'],
