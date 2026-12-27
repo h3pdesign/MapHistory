@@ -1,0 +1,63 @@
+import * as beasts from './beasts.js'
+import * as wild from './wild.js'
+
+// How each animal of animals.js looks: its plan, and from where it is seen first ([angle,height,nearness]).
+const {scaled}=beasts
+const side=[28,7,1]
+export const models={
+  bucephalus:[()=>beasts.horse({colour:'#1c1613',mane:'#0c0908',legs:'#0d0a08',star:true})],
+  surus:[()=>beasts.elephant({tusks:.55})],
+  geese:[()=>wild.goose()],
+  abulabbas:[()=>beasts.elephant({tusks:.8})],
+  hanno:[()=>scaled(beasts.elephant({white:true,tusks:.3}),.47)],
+  clara:[()=>beasts.rhino()],
+  marengo:[()=>scaled(beasts.horse({colour:'#b9b4ab',mane:'#d5d1c7',legs:'#6d6862'}),.93)],
+  barry:[()=>beasts.dog({colour:'#8a4a22',belly:'#efe8da',size:.62,thick:1.18,ears:'drop',muzzle:.75,socks:'#efe8da',mask:'#5c3018'})],
+  bobby:[()=>beasts.dog({colour:'#59544c',belly:'#8d8577',size:.3,thick:1.35,long:1.45,muzzle:.7,ears:'drop',shag:2,fur:.022})],
+  hachiko:[()=>beasts.dog({colour:'#c9ab80',belly:'#efe5d0',size:.64,thick:1.15,muzzle:.75,curl:true,shag:1})],
+  balto:[()=>beasts.dog({colour:'#1f1c1b',belly:'#3a3431',size:.56,thick:1.15,muzzle:.85,curl:true,shag:1,socks:'#d8cfbf'})],
+  cherami:[()=>wild.pigeon(),[35,8,1]],
+  jumbo:[()=>scaled(beasts.elephant({african:true,tusks:.5}),1.12)],
+  zarafa:[()=>beasts.giraffe(),[32,4,1]],
+  hans:[()=>beasts.horse({colour:'#2b1c15',mane:'#0f0b09',legs:'#0f0b09',blaze:true})],
+  wojtek:[()=>wild.bear({colour:'#7a5636',size:.92,hump:.07})],
+  mochadick:[()=>wild.spermWhale({white:true}),[32,4,1]],
+  koko:[()=>wild.gorilla(),[40,6,1]],
+  laika:[()=>beasts.dog({colour:'#e6dccb',belly:'#efe8da',size:.35,mask:'#5b3a25',ears:'up',paint(x,y,z,q,up){if(up>.2&&x<-.2)q.lerp(beasts.tone('#5b3a25'),.8*beasts.part(.2,.6,up))}})],
+  felicette:[()=>beasts.cat({colour:'#23201f'}),[38,8,1]],
+  ham:[()=>wild.chimp({suit:true,size:.85}),[40,6,1]],
+  dolly:[()=>beasts.sheep()],
+  trex:[()=>wild.tyrannosaurus()],
+  triceratops:[()=>wild.triceratops(),[38,8,1]],
+  stegosaurus:[()=>wild.stegosaurus()],
+  diplodocus:[()=>wild.diplodocus(),[36,7,1]],
+  iguanodon:[()=>wild.iguanodon()],
+  ichthyosaur:[()=>wild.ichthyosaur(),[30,8,1]],
+  plesiosaur:[()=>wild.plesiosaur(),[34,20,1]],
+  pteranodon:[()=>wild.pteranodon(),[38,28,1]],
+  archaeopteryx:[()=>wild.archaeopteryx(),[38,26,1]],
+  megalodon:[()=>wild.megalodon(),[35,4,1]],
+  mammoth:[()=>beasts.elephant({wool:true,colour:'#5b3820'}),[32,6,1]],
+  smilodon:[()=>wild.smilodon()],
+  irishelk:[()=>wild.elk(),[42,6,1]],
+  woollyrhino:[()=>beasts.rhino({wool:true})],
+  aurochs:[()=>wild.aurochs(),[38,8,1]],
+  megatherium:[()=>wild.sloth()],
+  cavebear:[()=>wild.bear({colour:'#4a3322',size:1.18,hump:.12})],
+  dodo:[()=>wild.dodo()],
+  greatauk:[()=>wild.greatAuk(),[42,6,1]],
+  seacow:[()=>wild.seaCow(),[32,8,1]],
+  moa:[()=>wild.moa()],
+  quagga:[()=>scaled(beasts.quagga(),.84)],
+  martha:[()=>wild.pigeon({wild:true}),[35,8,1]],
+  thylacine:[()=>wild.thylacine()],
+  george:[()=>wild.tortoise(),[34,8,1]],
+  bluewhale:[()=>wild.blueWhale(),[30,5,1]],
+  coelacanth:[()=>wild.coelacanth(),[24,6,1]],
+  platypus:[()=>wild.platypus(),[34,18,1]],
+  komodo:[()=>wild.komodo(),[34,14,1]],
+  emperor:[()=>wild.penguin(),[42,5,1]],
+  panda:[()=>wild.bear({panda:true,size:.82}),[36,7,1]]
+}
+export const planOf=id=>models[id][0]()
+export const viewOf=id=>models[id][1]||side
