@@ -1,4 +1,5 @@
 import {areaGroups,areas,closest,covering,maps,overviewOf,related,themeFor} from './maps.js'
+import {placeLabel} from './placeLabel.js'
 import {renamed} from './renamedEvents.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
@@ -1254,7 +1255,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
       // Among the inventors a single invention goes by its own name.
       const named=area.value==='ŝ'&&r[2].includes('9')&&(chosen||alone)
-      const label=clip(ctx,named?title(r):place(r).split(' · ').at(zoom>400?-1:0),named?170:130),wide=ctx.measureText(label).width
+      const label=clip(ctx,named?title(r):placeLabel(place(r),zoom>400),named?170:130),wide=ctx.measureText(label).width
       for(const [left,mid] of [[x+half+5,y],[x-half-5-wide,y],[x-wide/2,y+half+10],[x-wide/2,y-half-10]]){
         const box=[left-3,mid-8,left+wide+3,mid+8]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue

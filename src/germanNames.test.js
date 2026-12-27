@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {cities,listName} from './plans.js'
+import {placeLabel} from './placeLabel.js'
 import {renamed} from './renamedEvents.js'
 
 const file=name=>readFile(new URL('../'+name,import.meta.url),'utf8'),json=async name=>JSON.parse(await file('public/'+name+'.json'))
@@ -30,4 +31,10 @@ test('links to the older titles of events lead to an event',async()=>{
   const titles=new Set
   for(let i=0;i<8;i++)for(const r of await json('history/index-'+i))titles.add(r[0]+' '+r[9])
   for(const [old,now] of Object.entries(renamed)){assert.ok(titles.has(now),now);assert.ok(!titles.has(old),old)}
+})
+test('close up the marker of an event keeps the German name of the town',()=>{
+  assert.equal(placeLabel('Marienburg · Malbork'),'Marienburg')
+  assert.equal(placeLabel('Danzig · now Gdańsk'),'Danzig')
+  assert.equal(placeLabel('Zittau · Town Hall'),'Town Hall')
+  assert.equal(placeLabel('Zittau · Town Hall',false),'Zittau')
 })
