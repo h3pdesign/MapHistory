@@ -1,6 +1,6 @@
 # The Moon and early space flight
 
-The [section on the Moon](https://h3pdesign.github.io/MapHistory/#moon) shows 54 flights between 1957 and 2026: every landing with people and every soft landing of a machine, some failed ones, the first satellites, Vostok 1 and the Mercury flights. It has a globe of the Moon, the landing sites from close up, all journeys at once, and each flight in 3D.
+The [section on the Moon](https://orbiseum.com/#moon) shows 54 flights between 1957 and 2026: every landing with people and every soft landing of a machine, some failed ones, the first satellites, Vostok 1 and the Mercury flights. It has a globe of the Moon, the landing sites from close up, all journeys at once, and each flight in 3D.
 
 Links: `#moon?mission=apollo11` for one flight, `&fly` starts it, `#moon?view=earth` or `view=journey` for the other globes, `&list=people`, `early`, `now` or `all` for a part of the list.
 
