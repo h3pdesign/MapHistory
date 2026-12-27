@@ -213,7 +213,10 @@ const openers={
     await moon.start(link)
   },
   async worldwars(link){
-    worldwars??=adopt((await import('./worldWars.js')).createWorldWars(()=>go('start')),'header')
+    if(!worldwars){
+      worldwars=adopt((await import('./worldWars.js')).createWorldWars(()=>go('start')),'header')
+      worldwars.addEventListener('piecechange',({detail})=>{if(worldwars.open&&section==='worldwars')setLink(links.worldwars+(detail&&'?'+detail))})
+    }
     await worldwars.start(link)
   },
   async science(link){
@@ -387,7 +390,7 @@ const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815]
 // What the browser tab and its history say for each section.
 const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
   genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],
-  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Museum of castles and palaces','Museum der Burgen und Schlösser'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller'],aufklaerung:['Museum of the Enlightenment','Museum der Aufklärung'],slavetrade:['Museum of the slave trade','Museum des Sklavenhandels']}
+  worldwars:['Museum of the World Wars','Museum der Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Museum of castles and palaces','Museum der Burgen und Schlösser'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller'],aufklaerung:['Museum of the Enlightenment','Museum der Aufklärung'],slavetrade:['Museum of the slave trade','Museum des Sklavenhandels']}
 const nameTab=()=>{const name=pageTitles[alone]||titles[section];document.title=name?name[language==='de'?1:0]+' · '+siteName:siteName+' · '+subtitle[language==='de'?1:0]}
 resumeMusic()
 function enter(id){
@@ -488,7 +491,7 @@ async function go(id,link=links[id],then,back=false){
   if(turn!==request)return
   if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
-  if((!isPage(link)||query(link).has('page'))&&/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
+  if((!isPage(link)||query(link).has('page'))&&/^#(start|history|forster|maps|art|music|models|civilisations)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.

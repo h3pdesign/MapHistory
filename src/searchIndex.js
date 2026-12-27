@@ -17,7 +17,7 @@ const pages=[
   ['Maps in 3D','Karten in 3D',links.maps,'terrain relief gelande'],['Research','Forschung',links.research,'archaeology archaologie'],['Family trees of rulers','Stammbäume der Herrscher',links.genealogy,'genealogy genealogie kings konige emperors kaiser'],
   ['Artworks and painters','Kunstwerke und Maler',links.art,'art kunst painting gemalde'],['Composers and music','Komponisten und Musik',links.music,''],['Fly to the Moon','Zum Mond fliegen',links.moon,'moon landing mondlandung apollo space raumfahrt'],
   ['Zeppelin flyovers','Zeppelinflüge',links.zeppelins,'airships luftschiffe'],['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen',links.ships,'museum register models modelle cars autos trains züge lokomotiven tanks panzer cannons kanonen soldiers soldaten'],
-  ['The World Wars','Die Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
+  ['Museum of the World Wars','Museum der Weltkriege',links.worldwars,'world war ii world war i ww1 ww2 erster zweiter weltkrieg holocaust armenians armenier resistance widerstand home front heimatfront'],['The bombing war','Der Bombenkrieg',links.worldwars+'?hall=bombing','air raids luftangriffe blitz firestorm feuersturm luftkrieg museum'],['Navies compared','Flotten im Vergleich',links.navies,'fleet marine'],['Armies compared','Armeen im Vergleich',links.armies,''],
   ['Civilisations and their technology','Kulturen und ihre Technik',links.civilisations,'writing schrift iron eisen wheel rad'],['Science and discoveries','Wissenschaft und Entdeckungen',links.science,'medicine medizin plants pflanzen animals tiere'],['Museum of inventions','Museum der Erfindungen',links.inventions,'inventors erfinder machines maschinen engines motoren computers'],['Machines at work','Maschinen in Bewegung',links.history+'?specials=running','engines motoren museum'],
   ['Museum of the Enlightenment','Museum der Aufklärung',links.aufklaerung,'aufklarung kant voltaire lessing mendelssohn philosophy philosophie'],['Schiller’s room','Schillers Zimmer',links.aufklaerung+'?schiller','rauber robbers wallenstein tell paper theatre papiertheater'],['The French Revolution: promise and deed','Die Französische Revolution: Wort und Tat',links.aufklaerung+'?revolution','georg forster mainz terror guillotine human rights menschenrechte jakobiner jacobins'],['The circle of Weimar and Jena','Der Kreis von Weimar und Jena',links.aufklaerung+'?circle','goethe schiller herder wieland romantics romantiker schlegel'],
   ['Museum of writers','Museum der Schriftsteller',links.writers,'literature literatur poets dichter books bucher novels romane'],
@@ -83,6 +83,10 @@ export const sources=[
   {id:'napoleon',name:['Napoleon museum','Napoleon-Museum'],async load(){
     const {pieces}=await import('./napoleonMuseum/halls.js')
     return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,[p.year,p.year]),links.napoleon+'?piece='+p.id,'napoleon'))
+  }},
+  {id:'worldwars',name:['Museum of the World Wars','Museum der Weltkriege'],async load(){
+    const {pieces}=await import('./worldWars/halls.js')
+    return [...pieces.values()].map(p=>entry(p.name,p.hall.title,links.worldwars+'?piece='+p.id,'world war weltkrieg '+p.year))
   }},
   {id:'slavetrade',name:['Museum of the slave trade','Museum des Sklavenhandels'],async load(){
     const {pieces}=await import('./slaveTradeMuseum/halls.js')
