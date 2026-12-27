@@ -11,6 +11,5 @@ export const touches=[
 ]
 export const beginnings=[
   {id:'cycle',title:['A cycle of 28 days','Ein Zyklus von 28 Tagen'],hint:['Move the knob through the days.','Schieben Sie den Knopf durch die Tage.']},
-  {id:'journey',title:['The first ten days','Die ersten zehn Tage'],hint:['Move the knob from the meeting of the cells to the womb.','Schieben Sie den Knopf vom Treffen der Zellen bis zur Gebärmutter.']},
-  {id:'growth',title:['Forty weeks','Vierzig Wochen'],hint:['Move the knob through the weeks. They are counted from the last period, two weeks before conception.','Schieben Sie den Knopf durch die Wochen. Gezählt wird ab der letzten Regel, zwei Wochen vor der Zeugung.']}
+  {id:'journey',title:['The first ten days','Die ersten zehn Tage'],hint:['Move the knob from the meeting of the cells to the womb.','Schieben Sie den Knopf vom Treffen der Zellen bis zur Gebärmutter.']}
 ]
