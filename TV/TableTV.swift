@@ -21,6 +21,8 @@ struct TableState: Decodable, Equatable, Sendable {
         let shown,text:String?
         let low,high,step,value:Double?
         let on,off,main:Bool?
+        /// It works as long as it is held down.
+        let hold:Bool?
         let keys:[Key]?
         var id:Int {key}
     }
@@ -37,8 +39,13 @@ struct TableShot: @unchecked Sendable {
     /// Middle and size of each grip as shares of the width of the picture, by its key.
     let grips:[Int:[Double]]
     let lost:Bool
-    init(_ said:[AnyHashable:Any],image:CGImage?) {
-        self.image=image
+    /// What stands beside an invention: the view through a lens, a screen, or a sheet to draw on.
+    struct Inset {let name:String;let round,draw:Bool;let image:CGImage}
+    /// Only what is new: the parts of an invention, and what stands beside it.
+    let parts:StandParts
+    let insets:[Inset]?
+    init(_ said:[AnyHashable:Any],image:CGImage?,parts:StandParts,insets:[Inset]?) {
+        self.image=image;self.parts=parts;self.insets=insets
         state=(said["state"] as? String).flatMap { try? JSONDecoder().decode(TableState.self,from:Data($0.utf8)) }
         tones=(said["tones"] as? [[String:Any]] ?? []).map(Tone.init)
         grips=Dictionary((said["grips"] as? [[Double]] ?? []).map { (Int($0[0]),Array($0.dropFirst())) },uniquingKeysWith:{ a,_ in a })
@@ -48,13 +55,16 @@ struct TableShot: @unchecked Sendable {
 
 @MainActor @Observable final class TableModel {
     /// What the remote moves in the picture: a grip, or a pointer that presses.
-    enum Hand:Equatable {case grip(Int),pointer}
+    enum Hand:Equatable {case grip(Int),pointer,turn}
     private(set) var image:CGImage?
     private(set) var state=TableState()
     private(set) var grips:[Int:[Double]]=[:]
     private(set) var lost=false
     private(set) var hand:Hand?
     private(set) var pointer=CGPoint(x:0.5,y:0.5)
+    private(set) var insets:[TableShot.Inset]=[]
+    /// The model of an invention.
+    let stand:ShipStand?
     /// Height of the picture for its width.
     let shape:Double
     @ObservationIgnored private var busy=false
@@ -67,12 +77,13 @@ struct TableShot: @unchecked Sendable {
 
     init(_ table:ScienceData.Table) {
         self.table=table
-        shape=table.kind=="lab" ? Self.high/Self.wide:320.0/480
+        stand=table.kind=="invention" ? ShipStand.invention():nil
+        shape=table.kind != "exhibit" ? Self.high/Self.wide:320.0/480
     }
     func open(_ tr:Lang) {
-        let wide=table.kind=="lab" ? Self.wide:480
+        let wide=table.kind != "exhibit" ? Self.wide:480
         open=true;lost=false;state=TableState();hand=nil
-        DrawnMap.shared.table("{\"kind\":\"\(table.kind)\",\"id\":\"\(table.id)\",\"german\":\(tr.de),\"wide\":\(wide),\"high\":\(Self.high),\"dense\":\(TablePage.wide/wide)}")
+        send(["kind":table.kind,"id":table.id,"title":tr(table.name),"sub":table.when.map { tr($0) } ?? "","german":tr.de,"wide":wide,"high":Self.high,"dense":TablePage.wide/wide]) {DrawnMap.shared.table($0)}
     }
     func close() {
         guard open else {return}
@@ -83,9 +94,12 @@ struct TableShot: @unchecked Sendable {
     private func act(_ act:String,_ key:Int?=nil,value:Any?=nil,x:Double=0,y:Double=0) {
         var order:[String:Any]=["act":act,"x":x,"y":y]
         order["key"]=key;order["value"]=value
-        guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8) else {return}
-        DrawnMap.shared.tableAct(text)
+        send(order) {DrawnMap.shared.tableAct($0)}
     }
+    private func send(_ order:[String:Any],_ done:(String)->Void) {
+        if let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8) {done(text)}
+    }
+    func hold(_ key:Int,_ down:Bool) {act(down ? "down":"up",key)}
     func press(_ key:Int) {act("press",key)}
     func write(_ key:Int,_ text:String) {act("write",key,value:text)}
     /// A slider goes over its whole length in about twenty presses, but never by less than one step.
@@ -102,20 +116,28 @@ struct TableShot: @unchecked Sendable {
         if case .grip(let key)=hand {act("drop",key)}
         hand=nil
     }
-    func steer(_ dx:Double,_ dy:Double) {ahead.dx+=dx;ahead.dy+=dy}
+    func steer(_ dx:Double,_ dy:Double) {
+        if hand == .turn {stand?.turn(-dx*440,-dy*200)} else {ahead.dx+=dx;ahead.dy+=dy}
+    }
     func select() {
-        if hand == .pointer {act("point",x:pointer.x,y:pointer.y)} else {letGo()}
+        switch hand {
+        case .pointer: act("point",x:pointer.x,y:pointer.y)
+        case .turn: if stand?.closest==true {stand?.reset()} else {stand?.zoom(by:1.5)}
+        default: letGo()
+        }
     }
     func tick(_ dt:Double,_ input:PadInput) {
         guard open else {return}
-        if let hand {
+        stand?.tick(dt,input)
+        if let hand,hand != .turn {
             steer(input.move.dx*dt*0.7,-input.move.dy*dt*0.7)
             let k=min(1,dt*14),dx=ahead.dx*k,dy=ahead.dy*k
             ahead.dx-=dx;ahead.dy-=dy
             if abs(dx)+abs(dy)>1e-5 {
                 switch hand {
                 case .grip(let key): act("move",key,x:dx,y:dy)
-                case .pointer: pointer=CGPoint(x:min(1,max(0,pointer.x+dx)),y:min(1,max(0,pointer.y+dy/shape)))
+                case .pointer: pointer=CGPoint(x:min(1,max(0,pointer.x+dx)),y:min(1,max(0,pointer.y+dy/(stand==nil ? shape:1))))
+                case .turn: break
                 }
             }
         }
@@ -126,6 +148,8 @@ struct TableShot: @unchecked Sendable {
             busy=false
             guard open else {return}
             if let made=shot.image {image=made}
+            if let new=shot.insets {insets=new}
+            stand?.take(shot.parts)
             if let new=shot.state,new != state {state=new}
             if shot.grips != grips {grips=shot.grips}
             if shot.lost {lost=true}
@@ -142,8 +166,9 @@ struct TableTV: View {
     var body: some View {
         let tr=Lang(de:de)
         Group {
-            if let data=ScienceData.shared,let i=data.tables.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
-                let table=data.tables[i],near=data.tables.filter { $0.halls[0]==table.halls[0] },at=near.firstIndex { $0.kind==table.kind && $0.id==table.id } ?? 0
+            let list=start.kind=="invention" ? ScienceData.inventions:ScienceData.shared?.tables ?? []
+            if let data=ScienceData.shared,let i=list.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
+                let table=list[i],near=list.filter { $0.halls[0]==table.halls[0] },at=near.firstIndex { $0.kind==table.kind && $0.id==table.id } ?? 0
                 TablePage(table:table,data:data,place:(at,near.count),tr:tr) { way in
                     guard near.indices.contains(at+way) else {return}
                     start=TableStart(kind:near[at+way].kind,id:near[at+way].id)
@@ -192,15 +217,20 @@ struct TablePage: View {
                 ScrollView {
                     VStack(alignment:.leading,spacing:16) {
                         ForEach(model.state.controls ?? []) {control($0)}
+                        if let stand=model.stand,stand.parts != nil {
+                            Button {last = -2;model.take(.turn)} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
+                                .buttonStyle(.tv).focused($focused,equals:-2).accessibilityIdentifier("turnTable")
+                        }
                         if model.state.point==true {
-                            Button {last = -1;model.take(.pointer)} label: {Label(tr("Point at the picture","Auf das Bild zeigen"),systemImage:"hand.point.up.left")}
+                            Button {last = -1;model.take(.pointer)} label: {Label(model.stand==nil ? tr("Point at the picture","Auf das Bild zeigen"):tr("Draw","Zeichnen"),systemImage:"hand.point.up.left")}
                                 .buttonStyle(.tv).focused($focused,equals:-1).accessibilityIdentifier("tablePoint")
                         }
                         if let told=model.state.told,!told.isEmpty,told != tr(table.ask) {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
+                        if let note=table.note {Text(tr(note)).font(.system(size:20)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
                     }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
                 }.padding(-14).focusSection().disabled(steering)
                 .overlay(alignment:.bottom) {
-                    if let hand=model.hand {Hint(text:hand == .pointer ? tr("Arrows move · Select presses · Back ends","Pfeile bewegen · Auswählen drückt · Zurück beendet"):tr("Arrows move · Select lets go","Pfeile bewegen · Auswählen lässt los"))}
+                    if let hand=model.hand,hand != .turn {Hint(text:hand == .pointer ? tr("Arrows move · Select presses · Back ends","Pfeile bewegen · Auswählen drückt · Zurück beendet"):tr("Arrows move · Select lets go","Pfeile bewegen · Auswählen lässt los"))}
                 }
             }
         }
@@ -231,6 +261,9 @@ struct TablePage: View {
             if table.sound==true {
                 Button {GunSound.shared.toggle()} label: {Label(tr("Sound","Ton"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}.buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0")
             }
+            if let event=table.event {
+                NavigationLink(value:Destination.inventions(.init(event:event))) {Label(tr("The invention","Die Erfindung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")
+            }
             if let entry=table.entries.first.map({ data.entries[$0] }) {
                 NavigationLink(value:Destination.science(.init(entry:"\(entry.year) \(entry.name[0])"))) {Label(tr("The discovery","Die Entdeckung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")
             }
@@ -238,7 +271,8 @@ struct TablePage: View {
     }
     private var picture:some View {
         ZStack {
-            RadialGradient(colors:[Color(hex:table.kind=="lab" ? "#0e191d":"#2b3a3f"),Color(hex:table.kind=="lab" ? "#0e191d":"#141e22")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:640)
+            if let stand=model.stand {machine(stand)}
+            else {RadialGradient(colors:[Color(hex:table.kind=="lab" ? "#0e191d":"#2b3a3f"),Color(hex:table.kind=="lab" ? "#0e191d":"#141e22")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:640)}
             if let image=model.image {Image(decorative:image,scale:1).resizable()}
             else if model.lost {Text(tr("This experiment could not be opened.","Dieses Experiment ließ sich nicht öffnen.")).foregroundStyle(.white)}
             GeometryReader { room in
@@ -247,18 +281,45 @@ struct TablePage: View {
                     let on=model.hand == .grip(key) || model.hand==nil && focused==key
                     Circle().strokeBorder(Color.white.opacity(on ? 1:0.35),lineWidth:on ? 5:2).frame(width:at[2]*w,height:at[2]*w).position(x:at[0]*w,y:at[1]*w)
                 }
-                if model.hand == .pointer {
+                if model.hand == .pointer,model.stand==nil {
                     Image(systemName:"plus.circle").font(.system(size:54,weight:.light)).foregroundStyle(.white).shadow(color:.black,radius:4).position(x:model.pointer.x*w,y:model.pointer.y*room.size.height)
                 }
             }
         }
         .clipShape(RoundedRectangle(cornerRadius:18))
         .mapRemote(steering) {model.steer($0*0.045,$1*0.045)} select: {
-            let ends=model.hand != .pointer
+            let ends=model.hand != .pointer && model.hand != .turn
             model.select()
             if ends {again()}
-        } hold: {} exit: {model.letGo();again()}
+        } hold: {if model.hand == .turn {model.stand?.zoom(by:1/1.5)}} exit: {model.letGo();again()}
         .accessibilityElement(children:steering ? .contain:.ignore).accessibilityLabel(tr(table.name)).accessibilityIdentifier("tablePicture")
+    }
+    /// The model of an invention, and what is seen beside it.
+    private func machine(_ stand:ShipStand)->some View {
+        ZStack(alignment:.topTrailing) {
+            RadialGradient(colors:[Color(hex:"#f8faf9"),Color(hex:"#dfe8e8")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:900)
+            if stand.parts != nil {StandPicture(stand:stand,frame:stand.frame)}
+            else if let picture=table.picture,!model.lost {DrawingImage(file:picture,size:432,ground:.clear)}
+            HStack(alignment:.top,spacing:14) {
+                ForEach(model.insets.indices,id:\.self) { i in
+                    let inset=model.insets[i],drawing=inset.draw && model.hand == .pointer,high=drawing ? 560.0:inset.image.width>inset.image.height*2 ? 170:210.0
+                    VStack(spacing:6) {
+                        Image(decorative:inset.image,scale:1).resizable().aspectRatio(contentMode:.fit).frame(height:high)
+                            .overlay {
+                                if drawing {
+                                    GeometryReader { room in
+                                        Image(systemName:"plus.circle").font(.system(size:44,weight:.light)).foregroundStyle(Color.accent).position(x:model.pointer.x*room.size.width,y:model.pointer.y*room.size.height)
+                                    }
+                                }
+                            }
+                            .clipShape(RoundedRectangle(cornerRadius:inset.round ? high/2:10)).overlay {RoundedRectangle(cornerRadius:inset.round ? high/2:10).strokeBorder(Color(hex:"#d8b765"),lineWidth:4)}
+                        if inset.name.count<40 {Text(inset.name).font(.system(size:18)).foregroundStyle(Color.ink)}
+                    }.accessibilityElement(children:.ignore).accessibilityLabel(inset.name)
+                }
+            }.padding(18)
+        }.overlay(alignment:.bottom) {
+            if model.hand == .turn {Hint(text:tr("Arrows turn · Select goes closer · Hold goes back · Back ends","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück beendet")).padding(.bottom,-22)}
+        }
     }
     private func again() {
         Task {
@@ -280,6 +341,8 @@ struct TablePage: View {
             }
         case "grip":
             Button {last=c.key;model.take(.grip(c.key))} label: {Label(c.name,systemImage:"hand.draw")}.buttonStyle(.tv(.row)).focused($focused,equals:c.key).accessibilityIdentifier("tableGrip")
+        case "button" where c.hold==true:
+            Button(c.name) {}.buttonStyle(HoldStyle(main:c.main==true) {model.hold(c.key,$0)}).focused($focused,equals:c.key).disabled(c.off==true).accessibilityIdentifier("tableHold")
         case "button":
             Button(c.name) {model.press(c.key)}.buttonStyle(.tv(c.main==true ? .prominent:.plain,on:c.on==true)).focused($focused,equals:c.key).disabled(c.off==true).accessibilityIdentifier("tableButton")
         case "field":
@@ -291,6 +354,14 @@ struct TablePage: View {
     }
 }
 
+/// A button that tells when it is pressed and when it is let go, such as a telegraph key.
+private struct HoldStyle: ButtonStyle {
+    let main:Bool
+    let hold:(Bool)->Void
+    func makeBody(configuration:Configuration)->some View {
+        TVButton(look:main ? .prominent:.plain,on:configuration.isPressed).makeBody(configuration:configuration).onChange(of:configuration.isPressed) { _,down in hold(down) }
+    }
+}
 /// A slider for the remote: left and right move it while it has the focus.
 private struct SlideRow: View {
     let control:TableState.Control

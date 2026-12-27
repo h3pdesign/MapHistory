@@ -157,10 +157,10 @@ cities='''
 1|Rostock||12.14,54.09|h
 1|Wismar||11.46,53.89|h
 1|Greifswald||13.38,54.1|h
-1|Szczecin|Stettin|14.56,53.43|h
-1|Gdańsk|Danzig|18.65,54.35|h
-1|Toruń|Thorn|18.6,53.01|h
-1|Elbląg|Elbing|19.4,54.16|h
+1|Stettin||14.56,53.43|h
+1|Danzig||18.65,54.35|h
+1|Thorn||18.6,53.01|h
+1|Elbing||19.4,54.16|h
 1|Königsberg||20.51,54.71|h
 1|Riga||24.11,56.95|h s
 1|Reval||24.75,59.44|h
@@ -204,7 +204,7 @@ cities='''
 1|Innsbruck||11.39,47.27|
 1|Salzburg||13.04,47.8|s
 1|Graz||15.44,47.07|
-1|Wrocław|Breslau|17.03,51.11|
+1|Breslau||17.03,51.11|
 1|Poznań|Posen|16.93,52.41|
 1|Gniezno|Gnesen|17.6,52.54|s
 1|Warsaw|Warschau|21.01,52.25|

@@ -51,13 +51,14 @@ export function modelTools(model,{id,drive,guns=false}){
       if(playEvent){const played=running=playEvent(drive,gunSound.out(),id,{alive,done(){if(running===played){running=null;show()}}});return}
       const loops=await allLoops(drive,id)
       if(running!==own||!alive())return
-      running=motor(drive,gunSound.out(),id,{loops,alive})
+      running=motor(drive,gunSound.out(),id,{loops,alive,turned:model.turned?.()})
       running.start()
+      model.drive?.(true,running,drive)
     },createElement(icon),name)
     const show=()=>{
       const on=!!running
       name.textContent=on?say('Stop','Stopp'):label
-      start.setAttribute('aria-pressed',on);what.hidden=!on;model.drive?.(on)
+      start.setAttribute('aria-pressed',on);what.hidden=!on;model.drive?.(on,running,drive)
     }
     what.textContent=driveText(drive,say,n=>n.toLocaleString(language==='de'?'de':'en'))
     if(drive.recording)what.append(say('. Recording: ','. Aufnahme: ')+say(...drive.recording.what))

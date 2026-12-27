@@ -26,12 +26,12 @@ function woven({position:p,normal:n,uv:t,aColour:c,aKind:k}){
 }
 // The oldest Apple TV takes pictures of this size. A larger one would end the app, so rather leave the still picture on the page.
 const LARGEST=8192
-function show(name,{canvas:{id,width,height}}){
+export function show(name,{canvas:{id,width,height}}){
   if(Math.max(width,height)>LARGEST)throw Error(`The picture ${name} is too large: ${width} by ${height}`)
   native.paint(name,id)
 }
-const give=(name,{attributes,index})=>native.mesh(name,woven(attributes),Uint32Array.from(index.array))
-function plate(text,sub){
+export const give=(name,{attributes,index})=>native.mesh(name,woven(attributes),Uint32Array.from(index.array))
+export function plate(text,sub){
   const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=192
   const c=canvas.getContext('2d'),g=c.createLinearGradient(0,0,1024,192);g.addColorStop(0,'#c9a24a');g.addColorStop(.45,'#efd58c');g.addColorStop(1,'#b98f38')
   c.fillStyle=g;c.fillRect(0,0,1024,192);c.strokeStyle='#6d4f16';c.lineWidth=5;c.strokeRect(14,14,996,164)
@@ -60,7 +60,8 @@ function water(mid,long,wide,sea,L,open){
   native.mesh('water',Float32Array.from(points),Uint32Array.from(index))
 }
 // How the skins of src/earlyPlaneModel.js look, in the shader that scripts/tv-sea.mjs makes for the stand. Their pattern repeats, so the shader draws it.
-const LINEN=8,RIDGED=9,SHEETS=10,LETTERS=11,LACQUER=18,repeats=1000
+const LINEN=8,RIDGED=9,SHEETS=10,LETTERS=11,repeats=1000
+export const LACQUER=18
 const skin=m=>m.bumpMap?RIDGED:m.metalness>.5?SHEETS:LINEN
 // What fires on a stand. The parts of a model that move lie one after the other at the end of its index, so that the app can draw each in its own place.
 const inOrder=meshes=>[...meshes].sort((a,b)=>(a.userData.part??-1)-(b.userData.part??-1))
@@ -142,8 +143,9 @@ function hangar({plane,early,airship,land,title,sub}){
 }
 // The fine sheets of src/land/kit.js for cloth, leather, fur, mail, scales and tartan, told apart by their relief. All of them lie side by side
 // on the picture 'cloth', each with a border of its own repeat, and the shader that scripts/tv-sea.mjs makes lays them over the colour.
-const reliefs=[.7,.5,1.4,2,2.2,.4],FINE=12,CELL=256,EDGE=16
-function sheets(parts){
+export const reliefs=[.7,.5,1.4,2,2.2,.4],FINE=12
+const CELL=256,EDGE=16
+export function sheets(parts){
   const strip=document.createElement('canvas'),c=strip.getContext('2d'),laid=new Set
   strip.width=CELL*reliefs.length;strip.height=CELL
   for(const {material:m} of parts)if(m.bumpMap&&!laid.has(m.map.image)){

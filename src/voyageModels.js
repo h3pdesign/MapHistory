@@ -177,7 +177,7 @@ function flagAt(kit,[x,y,z],size,map,pole){
   kit.using({kind:CLOTH,colour:[1,1,1]},()=>kit.sheet(16,6,(u,v)=>[x-.99*u*size*1.5,y-v*size-u*u*size*.16,z-.12*u*size*1.5+Math.sin(u*7.5)*size*.13*u],map))
   if(pole)kit.using({kind:WOOD,colour:pine},()=>kit.spar([x,y-pole,z],[x,y+.12*size,z],Math.max(.025,size*.035)))
 }
-funnel=named('funnel',funnel);shipsBoat=named('boat',shipsBoat);flagAt=named('flag',flagAt)
+funnel=named('funnel',funnel,(_,x,y0,y1,l,w,{rake=0})=>({mouth:[x-rake*(y1-y0),y1,0,l/2]}));shipsBoat=named('boat',shipsBoat);flagAt=named('flag',flagAt)
 function funnel(kit,x,y0,y1,l,w,{colour='#d9b45a',top='#22201f',band,rake=0}){
   const h=y1-y0,lean=-rake*h,part=(a,b,style,more=0)=>kit.using({kind:PAINT,colour:tint(style)},()=>kit.tube(x+lean*a,0,l/2+more,w/2+more,y0+h*a,y0+h*b,{lid:false,lean:lean*(b-a),n:28}))
   part(0,.8,colour);part(.8,1,top,.02);if(band)part(.5,.66,band,.03)

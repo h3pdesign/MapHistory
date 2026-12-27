@@ -17,6 +17,8 @@ export function part(kind,draw,more){
   current={kind,n:++count,...more}
   try{return draw()}finally{current=old}
 }
+/** A funnel: mouth is where its smoke comes out, [x, y, z, half length], for src/plume.js. */
+export const startFunnel=(...mouth)=>start('funnel',{mouth})
 export const named=(kind,fn,more)=>(...a)=>part(kind,()=>fn(...a),more?.(...a))
 /** Names the tools of a table: {funnel:'funnel',boat:'boat davits'}, each part with the tools that draw it. */
 export function namedAll(names,tools){

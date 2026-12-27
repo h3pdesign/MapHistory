@@ -200,7 +200,7 @@ towns = [row.split('|') for row in '''0|16.373,48.208|Vienna|Wien|c|
 1|15.978,45.815|Zagreb|Agram|c|
 1|16.608,49.195|Brno|Brünn|f|
 1|17.25,49.594|Olomouc|Olmütz|f|
-1|17.032,51.11|Wrocław|Breslau|c|
+1|17.032,51.11|Breslau|Breslau|c|
 1|19.94,50.061|Kraków|Krakau|c|
 1|24.03,49.842|Lviv|Lemberg|c|1256
 1|25.935,48.292|Chernivtsi|Czernowitz|c|1408

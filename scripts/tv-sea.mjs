@@ -342,6 +342,19 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       // The recoil of the models built from plans, what was found of a wreck and the dry inside of its hull are left out in the app.
       const bare=code=>code.replace(/#ifdef (GUNS|FINDS|OPEN)[^]*?#endif\n/g,''),shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+bare(vertexShader),fragmentShader:bare(fragmentShader)})
       code+=metal('stand',moving(shaded(stand)),corners)+metal('pane',moving(shaded(pane)),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
+      // The parts of an invention, see src/tv/invention.js: each has its place, its colour, light of its own and the lamp that shines on it.
+      // Kind 20 is a sheet of paper or glass with a picture, 21 a picture that shines by itself, 22 a halo that faces the viewer.
+      const swap=(code,...pairs)=>pairs.reduce((code,[from,to])=>{if(code.split(from).length!==2)throw Error('Not found in the shader of the stand: '+from);return code.replace(from,()=>to)},code)
+      const used=[swap(bare(stand[0]),['void main(){','attribute vec4 iX,iY,iZ,iTint,iGlow,iLamp,iShine;varying vec4 vGlow,vLamp,vShine;\nvoid main(){'],
+        ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));if(aKind>21.5){vec3 at=vec3(iX.w,iY.w,iZ.w),f=normalize(uEye-at),r=normalize(cross(vec3(0.,1.,0.),f));p=at+(r*position.x+cross(f,r)*position.y)*iX.x;}vGlow=iGlow;vLamp=iLamp;vShine=iShine;'],
+        ['vec3 n=normal;','vec3 n=vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal));'],['vColour=aColour;','vColour=aColour*iTint.xyz;']),
+        swap(bare(stand[1]),['int kind=int(vKind+.5);','int kind=int(vKind+.5);if(kind>20){vec4 s=texture2D(uSide,vUv2);gl_FragColor=vec4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}'],
+          ['void main(){','varying vec4 vGlow,vLamp,vShine;\nvoid main(){'],
+          ['  else if(kind==18)gloss=1.6;','  else if(kind==20){c*=texture2D(uSide,q).rgb;gloss=.05;}\n  else if(kind==18)gloss=1.6;'],
+          [end,`  vec3 lamp=vLamp.xyz-vWorld;float away=max(length(lamp),.04);
+  colour+=vGlow.xyz*(kind==20?texture2D(uSide,q).rgb:vec3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
+  gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));`])]
+      code+=metal('used',moving({vertexShader:used[0],fragmentShader:used[1]}),corners,['iX','iY','iZ','iTint','iGlow','iLamp','iShine'].map(n=>['float4',n]))
       code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:bare(resin[1])},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)

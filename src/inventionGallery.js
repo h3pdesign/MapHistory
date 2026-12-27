@@ -1,3 +1,4 @@
+import {placeLabel} from './placeLabel.js'
 import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,Map as MapIcon,MapPin,Play,Pointer,Square,Rotate3d,X} from 'lucide'
 import './inventionGallery.css'
 import {fetch} from './files.js'
@@ -270,7 +271,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
         })),
         part(t('Linked with','Verbunden mit'),'lifeLinks',others.map(m=>{
           const other=data.people[m[1].find(n=>n!==i)],b=make('button'),words=make('span'),src=data.pictures[other[0]]
-          words.append(make('strong',t(other[4],other[5])),make('small',t(m[4],m[5]).split(' · ').at(-1)+' · '+m[0]),make('small',t(m[6],m[7])))
+          words.append(make('strong',t(other[4],other[5])),make('small',placeLabel(t(m[4],m[5]))+' · '+m[0]),make('small',t(m[6],m[7])))
           b.append(src?Object.assign(new Image(),{loading:'lazy',alt:'',src:'./art/people/'+other[0]+'.webp'}):make('i'),words)
           b.onclick=()=>follow('inventors',item=>item.person===other)
           return b

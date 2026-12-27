@@ -8,6 +8,8 @@ import {makeBench} from '../labs/bench.js'
 import {labs} from '../scienceLabs.js'
 import {exhibits} from '../exhibits/list.js'
 import {HIGH,WIDE,stage} from '../exhibits/stage.js'
+import {endInvention,invention,moveInvention} from './invention.js'
+import {heard} from './inventionSound.js'
 
 const native=globalThis.native,make=(tag,name)=>Object.assign(document.createElement(tag),{className:name})
 let host,table=null,turn=0,waiting=[],nodes=new Map(),told='',said='',mark=-1,made=[],held=null
@@ -38,15 +40,19 @@ function within(run){
 export function closeTable(){
   turn++
   within(()=>table?.dispose())
+  endInvention();heard();typing=null;tick=0;facts=null;seenBefore=new Map()
   for(const canvas of made)canvas.width=1
   flush()
   table=null;held=null;tones=[];made=[];nodes=new Map();told=said='';mark=-1
 }
-/** text holds {kind:'lab' or 'exhibit',id,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
+// Of an invention: what is still to be typed, the time of the last picture, what the app has to know of the model, and the small pictures beside it.
+let kindOf='',typing=null,tick=0,facts=null,seenBefore=new Map()
+/** text holds {kind:'lab', 'exhibit' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
 export function openTable(text){
-  const {kind,id,german,wide,high,dense}=JSON.parse(text),lang=german?'de':'en',own=kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
+  const {kind,id,title,sub,german,wide,high,dense}=JSON.parse(text),lang=german?'de':'en',own=kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
   closeTable()
   if(!own)return
+  kindOf=kind
   if(language!==lang)setLanguage(lang)
   take()
   globalThis.devicePixelRatio=dense
@@ -55,8 +61,9 @@ export function openTable(text){
     if(mine!==turn)return
     within(()=>{
       host=make('div','')
-      host.room=kind==='lab'?[wide,high]:[wide,wide*HIGH/WIDE]
-      if(kind==='lab')code(table=makeBench(host,name))
+      host.room=kind!=='exhibit'?[wide,high]:[wide,wide*HIGH/WIDE]
+      if(kind==='invention')facts=code(table=makeBench(host,name))
+      else if(kind==='lab')code(table=makeBench(host,name))
       else{
         told=own.hint[+german]
         code[id](table=stage(host,{label:name,tell:next=>{if(table?.touched)told=next}}))
@@ -77,14 +84,15 @@ function control(node){
     const input=node.querySelector('input')
     return {kind:'slider',key:keyed(input),name:words(node.querySelector('label')),shown:words(node.querySelector('output')),low:+input.min,high:+input.max,step:+input.step||1,value:input.valueAsNumber,off:!!input.disabled||undefined}
   }
-  if(name.includes('labChoice'))return {kind:'choice',key:node.key,name:attributes['aria-label']||'',keys:node.children.filter(k=>!gone(k)).map(k=>({key:keyed(k),name:words(k),on:attributes['aria-label']?k.attributes['aria-pressed']==='true':undefined,off:!!k.disabled||undefined}))}
+  if(tag==='canvas')return null
+  if(name.includes('labChoice')||name==='useBits')return {kind:'choice',key:node.key,name:attributes['aria-label']||'',keys:node.children.filter(k=>!gone(k)).map(k=>({key:keyed(k),name:words(k),on:attributes['aria-label']?k.attributes['aria-pressed']==='true':undefined,off:!!k.disabled||undefined}))}
   if(tag==='button')return {kind:'button',key:keyed(node),name:words(node),main:name.includes('main')||undefined,off:!!node.disabled||undefined,on:attributes['aria-pressed']==='true'||undefined,hold:!!node.onpointerdown||undefined}
   const field=node.querySelector('input')
   if(field?.type==='text')return {kind:'field',key:keyed(field),name:words(node),text:field.value,most:field.maxLength}
   const text=words(node)
   return text?{kind:'text',key:node.key,name:text}:null
 }
-const sheets=()=>host?.querySelector('canvas')
+const sheets=()=>host?.querySelector('canvas'),drawings=()=>host.children[1].children[0].children.filter(n=>n.tagName==='canvas')
 function describe(){
   if(!table)return {}
   nodes=new Map()
@@ -97,7 +105,7 @@ function describe(){
     told:panel.children.filter(n=>n.className==='labTold').map(words).join(),
     controls:[...rest.flatMap(control),...controls.childNodes.map(control)].filter(c=>c&&(!c.keys||c.keys.length)),
     readings:readings.children.filter(n=>!gone(n)).map(n=>n.children.map(words)),
-    point:!!(canvas?.onclick||canvas?.heard?.click)||undefined
+    point:!!(canvas?.onclick||canvas?.heard?.click||drawings().some(n=>n.onpointerdown))||undefined
   }
 }
 /** Lets the time go on to now. Gives the canvas if it was painted anew, and the list beside it if that has changed. */
@@ -108,6 +116,7 @@ export function tableFrame(){
   const now=performance.now(),runs=waiting
   waiting=[]
   within(()=>{for(const run of runs)run(now)})
+  if(kindOf==='invention')return frameOf(now)
   const state=JSON.stringify(describe()),canvas=sheets(),fresh=drawn(),out={}
   if(fresh!==mark&&canvas){flush();mark=drawn();out.canvas=canvas.canvas.id}
   if(state!==said)out.state=said=state
@@ -120,6 +129,31 @@ export function tableFrame(){
   return out
 }
 
+/** An invention: its parts move, letters are typed one after the other, and the small pictures beside it come when they are painted anew. */
+function frameOf(now){
+  const past=tick?Math.min(.05,(now-tick)/1000):.016,out={}
+  tick=now
+  within(()=>{
+    if(typing&&now>=typing.next){
+      const {node,text}=typing
+      if(typing.at<text.length){node.value=text.slice(0,++typing.at);node.oninput?.({target:node});typing.next=now+130}
+      else{typing=null;node.hear('keydown',{key:'Enter'})}
+    }
+    out.moved=moveInvention(past)
+  })
+  const state=JSON.stringify(describe())
+  if(state!==said)out.state=said=state
+  const sounds=heard()
+  if(sounds.length)out.tones=sounds
+  if(facts){out.facts=JSON.stringify(facts);facts=null}
+  // Beside the model: what is seen through a lens, the screen of a computer, or a sheet to draw on.
+  const beside=host.children[0].children.filter(n=>n.className.startsWith('useInset')&&!gone(n)).map(n=>({node:n.children[0],name:words(n.children[1]),round:n.className.includes('round')}))
+  beside.push(...drawings().map(node=>({node,name:node.attributes['aria-label'],round:false})))
+  const fresh=beside.filter(({node:{key,canvas:{marks}}})=>{const old=seenBefore.get(key);seenBefore.set(key,marks);return old!==marks})
+  if(fresh.length){flush();out.insets=beside.map(({node,name,round})=>({id:node.canvas.id,name,round,draw:!!node.onpointerdown}))}
+  return out
+}
+
 /**
  * text holds {key,act,value,x,y}. act is press, slide or write for the controls, down and up for a button that is held,
  * take, move and drop for a grip, point for a press on the picture. x and y are shares of the picture.
@@ -129,6 +163,8 @@ export function tableAct(text){
   if(!table)return
   take()
   within(()=>{
+    const sheet=act==='point'&&drawings().find(n=>n.onpointerdown)
+    if(sheet){sheet.room=[sheet.width,sheet.height];sheet.hear('pointerdown',{clientX:x*sheet.width,clientY:y*sheet.height});return}
     if(act==='point'){sheets()?.hear('click',{clientX:x*host.clientWidth,clientY:y*host.clientHeight});return}
     if(!node||node.disabled)return
     if(act==='slide'){
@@ -136,6 +172,10 @@ export function tableAct(text){
       const low=+node.min,step=+node.step||1
       node.value=+(low+Math.round((Math.min(+node.max,Math.max(low,value))-low)/step)*step).toFixed(6)
       node.oninput?.({target:node})
+    }else if(act==='write'&&kindOf==='invention'){
+      const more=value.startsWith(node.value)
+      typing={node,text:value,at:more?node.value.length:0,next:0}
+      if(!more){node.value='';node.oninput?.({target:node})}
     }else if(act==='write'){node.value=value;node.oninput?.({target:node})}
     else if(act==='press'){if(node.onpointerdown){node.hear('pointerdown');node.hear('pointerup')}node.hear('click')}
     else if(act==='down')node.hear('pointerdown')

@@ -128,7 +128,7 @@ NavPlayaHonda 119.85 15.35 Off Playa Honda~Vor Playa Honda
 NavGibraltar3 -5.3 36.0 Strait of Gibraltar~Straße von Gibraltar
 NavSaintMartinDeRé -1.45 46.2 Off Saint-Martin-de-Ré~Vor Saint-Martin-de-Ré
 NavHormuz 56.35 26.95 Off Hormuz~Vor Hormus
-NavOliwa 18.75 54.42 Off Oliwa~Vor Oliva
+NavOliwa 18.75 54.42 Off Oliva · Oliwa~Vor Oliva · Oliwa
 NavTheAbrolhos -36.5 -18.0 Off the Abrolhos~Vor den Abrolhos
 NavSlaak 4.14 51.655 The Slaak~Slaak
 NavLiaoluoBay 118.38 24.4 Liaoluo Bay~Bucht von Liaoluo

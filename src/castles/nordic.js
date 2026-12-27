@@ -126,7 +126,9 @@ export function nordic(k,m,{brick='#b06a50',pale='#d9cdb8',copper='#6f9c86',tile
   const boulder=(x,z,s,y)=>{k.cone(x,z,s*.75,s,y,y+s*.45,7,{under:false,over:false});k.cone(x,z,s,s*.45,y+s*.45,y+s*1.05,7,{under:false})}
   /** A piece of a roof between points [x, y, z], in either order. */
   const slope=(ink,...q)=>{const [a,b,c]=q,y=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);k.using({ink,kind:TILES},()=>k.polygon(y>0?q:[...q].reverse()))}
-  return {patches,boulder,slope,gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
+  /** The frame of a small roof whose ridge runs into the wall of a face: u along it, o out of it, the middle of the ridge. */
+  const inwards=(f,u,o)=>face(f.at(u,o),f.at(u,o-1)).frame(0,0)
+  return {inwards,patches,boulder,slope,gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
 }
 /** Ground around water: rings of water, its bed and how wide the bank is. Gives a function (x, z, height of the land). */
 export function lakes(rings,{water,deep=2,bank=3}){

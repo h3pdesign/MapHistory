@@ -2,7 +2,7 @@
 // Metres; +x points to the bow, starboard is +z, the water lies at y 0. p counts from the bow (0) to the stern (1).
 import {craft} from './steelShip.js'
 import {craftFittings,darkTone,rail} from './craftFittings.js'
-import {start} from './partMarks.js'
+import {start,startFunnel} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{const k=clamp(v);return k*k*(3-2*k)}
 const read=(list,p)=>{const k=Math.max(1,list.findIndex(s=>s[0]>=p)),b=list.at(-1)[0]<p?list.length-1:k,a=list[b-1],z=list[b];return mix(a[1],z[1],clamp((p-a[0])/(z[0]-a[0]||1)))}
 const white=[.62,.62,.58],yellow=[.55,.38,.05],glass=[.02,.03,.04]
@@ -51,7 +51,7 @@ craft.wide=(kit,c,detail)=>{
   }
   start('funnel')
   // Funnels and round towers: [p, z, half length, half breadth, foot, top, black cap, taper]
-  for(const [p,z,a,b,y,t,cap,taper=.9] of c.stacks||[]){steel(()=>tube(X(p),z,a,b,high+y,high+t,{taper,n:26,lid:!cap}));if(cap)using({kind:0,colour:darkTone},()=>{tube(X(p),z,a*taper*1.03,b*taper*1.03,high+t-1.4,high+t,{n:26,lid:false});tube(X(p),z,a*taper*.8,b*taper*.8,high+t-1.4,high+t-.6,{n:20})})}
+  for(const [p,z,a,b,y,t,cap,taper=.9] of c.stacks||[]){if(cap)startFunnel(X(p),high+t,z,a*taper);else start('tower');steel(()=>tube(X(p),z,a,b,high+y,high+t,{taper,n:26,lid:!cap}));if(cap)using({kind:0,colour:darkTone},()=>{tube(X(p),z,a*taper*1.03,b*taper*1.03,high+t-1.4,high+t,{n:26,lid:false});tube(X(p),z,a*taper*.8,b*taper*.8,high+t-1.4,high+t-.6,{n:20})})}
   for(const [p,z,y,r] of c.domes||[])using({kind:0,colour:[.5,.5,.47]},()=>ball([X(p),high+y,z],r,22,1))
   for(const [p,z,foot,t,arms=[]] of c.poles||[])steel(()=>{spar([X(p),high+foot,z],[X(p),high+t,z],.42,.12,8);for(const [y,w] of arms){spar([X(p),high+y,z-w],[X(p),high+y,z+w],.09,.09,5);spar([X(p),high+y-2,z],[X(p),high+y,z+w*.7],.06,.06,4);spar([X(p),high+y-2,z],[X(p),high+y,z-w*.7],.06,.06,4)}},shade(.7))
   start('radar')
