@@ -2,6 +2,7 @@ import {createElement,ArrowRight,Cake,Calendar,Coins,Crown,Flag,Hammer,Handshake
 import {fetch} from './files.js'
 import {dated,kinship,spanText,yearOf} from './lineageData.js'
 import {criteria,means,moment,place,score,views,yearsOf} from './rulerScore.js'
+import {afters,ends,feel,known,results,says,short,starts,titles,views2,why} from './rulerWords.js'
 import {consulProfile} from './consulProfile.js'
 import './rulerProfile.css'
 
@@ -10,21 +11,6 @@ import './rulerProfile.css'
 // files and rulerScore.js is the model. Consuls have the same page with marks of their own, compared only with each other, and
 // a few cards more from consulProfile.js.
 const signs=[Swords,Scale,Coins,Handshake,Landmark,Sprout]
-const titles=[['War','Krieg'],['Administration and law','Verwaltung und Recht'],['Finances','Finanzen'],['Politics','Politik'],['Buildings and culture','Bauten und Kultur'],['What came after','Nachfolge und Erbe']]
-const short=[['War','Krieg'],['Law','Recht'],['Money','Geld'],['Politics','Politik'],['Culture','Kultur'],['Legacy','Erbe']]
-const views2={even:['All alike','Alles gleich'],war:['War','Krieg'],peace:['Peace','Frieden'],legacy:['Lasting works','Bleibendes']}
-const ends={natural:['Natural death','Natürlicher Tod'],murdered:['Murdered','Ermordet'],executed:['Put to death','Hingerichtet'],battle:['Fell in battle','In der Schlacht gefallen'],suicide:['Took their own life','Selbsttötung'],captivity:['Died in captivity','In Gefangenschaft gestorben'],accident:['Accident','Unfall'],disputed:['Disputed','Umstritten']}
-const afters={deified:['Raised to the gods after death','Nach dem Tod vergöttlicht'],condemned:['Memory condemned after death','Andenken nach dem Tod geächtet'],both:['Raised to the gods and also condemned','Vergöttlicht und auch geächtet']}
-const results={won:['Won','Gewonnen'],lost:['Lost','Verloren'],open:['Undecided','Unentschieden']}
-const starts=[['very easy','sehr leicht'],['easy','leicht'],['normal','normal'],['hard','schwer'],['desperate','verzweifelt']]
-const known=[['thin','dünn'],['fair','mittel'],['good','gut']]
-const why={
-  child:['No rating: a child or youth in whose name others governed.','Keine Wertung: ein Kind oder Jugendlicher, in dessen Namen andere regierten.'],
-  others:['No rating: others governed in this ruler’s name.','Keine Wertung: In diesem Namen regierten andere.'],
-  junior:['No rating: only a junior emperor, who never ruled alone.','Keine Wertung: nur Unterkaiser, der nie selbst regierte.'],
-  short:['No rating: the rule was too short for a fair judgement.','Keine Wertung: Die Herrschaft war zu kurz für ein gerechtes Urteil.'],
-  unknown:['No rating: too little is known about this rule.','Keine Wertung: Über diese Herrschaft ist zu wenig bekannt.']
-}
 const load=async path=>{
   const response=await fetch(path,{cache:'no-cache'})
   if(!response.ok)throw Error(path)
@@ -65,18 +51,7 @@ export async function openProfiles(data){
     const more=p.list&&data.extra?consulProfile(p,one,data,{...tools,card}):null
     const about=text=>dated(text).about,from=terms[0][0],to=terms.at(-1)[1]
 
-    // Nobody ruled as a consul: what counts there is the time from the first high command or office to the last.
-    const say=consul?{
-      years:['in public life','im öffentlichen Leben'],long:['Years in public life','Jahre im öffentlichen Leben'],rated:['rated consuls','bewerteten Konsuln'],
-      short:['A short career proves little.','Eine kurze Laufbahn beweist wenig.'],start:['The times were','Die Zeiten waren'],
-      marks:['The line marks the mean of all rated consuls.','Der Strich zeigt das Mittel aller bewerteten Konsuln.'],quiet:['No great battle under this command is known.','Unter diesem Befehl ist keine große Schlacht bekannt.'],
-      strip:['Every rated consul by result, with Sulla and Caesar. A tap on a face opens the page.','Alle bewerteten Konsuln nach Ergebnis, dazu Sulla und Caesar. Ein Tipp auf ein Gesicht öffnet die Seite.']
-    }:{
-      years:['in power','an der Macht'],long:['Years in power','Jahre an der Macht'],rated:['rated rulers','bewerteten Herrschern'],
-      short:['A short rule proves little.','Eine kurze Herrschaft beweist wenig.'],start:['Conditions at the start were','Die Lage beim Antritt war'],
-      marks:['The line marks the mean of all rated rulers.','Der Strich zeigt das Mittel aller bewerteten Herrscher.'],quiet:['No great battle is known from this rule.','Aus dieser Herrschaft ist keine große Schlacht bekannt.'],
-      strip:['Every rated ruler by result. A tap on a face opens the page.','Alle bewerteten Herrscher nach Ergebnis. Ein Tipp auf ein Gesicht öffnet die Seite.']
-    }
+    const say=says[consul?'consul':'ruler']
 
     // The figures of the reign.
     function tiles(){
@@ -159,14 +134,14 @@ export async function openProfiles(data){
     }
 
     function popularity(){
-      const feel=mark=>words(mark<=1?['hated','verhasst']:mark<=3?['disliked','unbeliebt']:mark<=6?['divided','geteilt']:mark<=8?['liked','beliebt']:['revered','verehrt'])
+      const felt=mark=>words(feel(mark))
       const list=make('ul','rulerVoices',...one.voices.map((mark,i)=>{
         const bar=make('i','rulerLean',make('b'))
         if(mark!==null){
           bar.style.setProperty('--from',Math.min(mark,5)*10+'%')
           bar.style.setProperty('--wide',Math.max(1.5,Math.abs(mark-5)*10)+'%')
         }
-        return make('li',mark===null?'none':mark<5?'cold':'warm',make('span','',words(ratings.voices[i])),bar,make('strong','',mark===null?t('unknown','unbekannt'):feel(mark)))
+        return make('li',mark===null?'none':mark<5?'cold':'warm',make('span','',words(ratings.voices[i])),bar,make('strong','',mark===null?t('unknown','unbekannt'):felt(mark)))
       })),after=ratings.after[p.key]
       return card('popular',t('How popular?','Wie beliebt?'),make('p','rulerPoles',icon(ThumbsDown),make('span'),icon(ThumbsUp)),list,after&&make('p','rulerAfter',icon(Star),words(afters[after])+'.'),
         make('p','rulerQuiet',t('Our own judgement from general knowledge, no survey or measurement.','Unser eigenes Urteil nach allgemeinem Wissen, keine Umfrage oder Messung.')))
