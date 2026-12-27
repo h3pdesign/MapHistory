@@ -102,16 +102,22 @@ function body(k,ground,b,s,covered,cut){
     const clip=(r,at,side)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[1]-at)*side,b=(q[1]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[p.map((v,j)=>v+(q[j]-v)*t)]:[]]})
     return own.flatMap(([to,ink,kind],i)=>{let r=f.rings[0];if(i)r=clip(r,own[i-1][0],1);if(i<own.length-1)r=clip(r,to,-1);return r.length>2?[[{...f,rings:[r]},{ink,kind:kind??wall.kind}]]:[]})
   }
-  /** A wall with openings, in strips from one column of them to the next. */
+  /** A wall with openings, cut into strips and floors until each piece has one of them: many holes in one piece are not always cut out. */
   const open=(f,list,[ux,uz],d)=>{
-    const place=(u,v)=>[u*ux+f.n[0]*d,v,u*uz+f.n[2]*d],all=list.map(([[x,z],y,...o])=>[x*ux+z*uz,y,...o]).sort((a,b)=>a[0]-b[0]),cuts=all.map(([u,v,kind,w,h])=>outline(kind,w,h).map(([a,b])=>[a+u,b+v])),strips=[]
-    all.forEach(([u,,,w],i)=>{const last=strips.at(-1);if(last&&u-w/2<last[1]+.02){last[1]=Math.max(last[1],u+w/2);last[2].push(cuts[i])}else strips.push([u-w/2,u+w/2,[cuts[i]]])})
-    const clip=(ring,at,side)=>ring.flatMap((p,i)=>{const q=ring[(i+1)%ring.length],a=(p[0]-at)*side,b=(q[0]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[[at,p[1]+(q[1]-p[1])*t]]:[]]})
-    strips.forEach(([,to,holes],i)=>{
-      let ring=f.rings[0].map(p=>[p[0]*ux+p[2]*uz,p[1]]);if(i)ring=clip(ring,(strips[i-1][1]+strips[i][0])/2,1);if(i<strips.length-1)ring=clip(ring,(to+strips[i+1][0])/2,-1)
+    const place=(u,v)=>[u*ux+f.n[0]*d,v,u*uz+f.n[2]*d],all=list.map(([[x,z],y,...o])=>[x*ux+z*uz,y,...o]),cuts=all.map(([u,v,kind,w,h])=>outline(kind,w,h).map(([a,b])=>[a+u,b+v]))
+    const clip=(ring,at,side,e)=>ring.flatMap((p,i)=>{const q=ring[(i+1)%ring.length],a=(p[e]-at)*side,b=(q[e]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[p.map((v,j)=>j===e?at:v+(q[j]-v)*t)]:[]]})
+    const fill=(ring,holes)=>{
       const points=[ring,...holes].flat(),v=r=>r.map(p=>new Vector2(...p))
       for(const t of ShapeUtils.triangulateShape(v(ring),holes.map(v))){let [a,b,c]=t.map(j=>points[j]);if((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])<0)[b,c]=[c,b];k.tri(place(...a),place(...b),place(...c),[a,b,c])}
-    })
+    }
+    const part=(ring,holes,e,stuck)=>{
+      if(holes.length<2)return fill(ring,holes)
+      const spans=holes.map(h=>[Math.min(...h.map(p=>p[e])),Math.max(...h.map(p=>p[e])),h]).sort((a,b)=>a[0]-b[0]),groups=[]
+      for(const [from,to,h] of spans){const last=groups.at(-1);if(last&&from<last[1]+.02){last[1]=Math.max(last[1],to);last[2].push(h)}else groups.push([from,to,[h]])}
+      if(groups.length<2)return stuck?fill(ring,holes):part(ring,holes,1-e,true)
+      groups.forEach(([from,to,own],i)=>{let r=ring;if(i)r=clip(r,(groups[i-1][1]+from)/2,1,e);if(i<groups.length-1)r=clip(r,(to+groups[i+1][0])/2,-1,e);part(r,own,1-e,false)})
+    }
+    part(f.rings[0].map(p=>[p[0]*ux+p[2]*uz,p[1]]),cuts,0,false)
     all.forEach((o,i)=>k.closed(place,[-f.n[0],-f.n[2]],o,cuts[i]))
   }
   const along=n=>{const l=Math.hypot(n[0],n[2])||1;return [n[2]/l,-n[0]/l]}
