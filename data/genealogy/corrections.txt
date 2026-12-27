@@ -82,3 +82,26 @@ died Q350498 1155-06-10 # Sigurd II of Norway
 born Q1060796 1604-03-19 # John IV of Portugal
 died Q468672 1377-07-27 # Frederick III the Simple
 born Q61277 1468-06-30 # John, Elector of Saxony
+
+# Couples and parents found wrong while marriages and lovers were looked through, 27 December 2026
+apart Q53449 Q15728323 # Jadwiga of Poland: a man born in 1956
+apart Q53449 Q16453722 # Jadwiga of Poland: a man born in 1950
+apart Q218186 Q4503359 # Vytautas: a woman born in 1961
+apart Q130752 Q72941 # Elizabeth of Russia: Charles Augustus died before the wedding
+apart Q313005 Q1445064 # Sigurd the Crusader: Ingeborg of Kyiv was the wife of Canute Lavard
+father Q141610376 Q434760 # Catherine, daughter of Canute Lavard
+mother Q3562315 - # Æthelstan of Kent: Osburh was the wife of Æthelwulf, not of Ecgberht
+father Q813280 - # Beatrice d'Este: daughter of Ercole I d'Este, brought up by her grandfather Ferdinand
+father Q675107 - # Charles August: only adopted by Charles XIII of Sweden
+mother Q29042590 - # Holmfrid: Sigrid was the mother of Olof, not his partner
+father Q76300388 - # Hicha: not a daughter of Conrad I
+father Q266756 - # Adela of Pfalzel: Dagobert II as her father is a legend
+mother Q15615597 Q2616032 # Sviatopolk, son of Mstislav I: his first wife
+father Q4959926 - # Christina: not a known daughter of William the Lion
+mother Q23622001 Q687018 # Zorica: Elizabeth, queen of Serbia, not Saint Elizabeth
+mother Q23502661 Q231794 # Mary, daughter of Charles V of France and his queen
+mother Q106809 Q265723 # Wolfgang of Bavaria
+mother Q3745059 Q257579 # Filippo de' Medici
+mother Q5941258 Q229816 # António, son of Manuel I
+mother Q23542781 Q156045 # Carlos, son of Manuel I
+mother Q8560101 Q157834 # Dinis, son of John III of Portugal
