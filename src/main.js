@@ -101,7 +101,7 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles,compare
+let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles,compare,rulers
 const query=link=>new URLSearchParams(link.split('?')[1])
 // Years before Christ have a minus, as in -44--31.
 const yearSpan=/^(-?\d+)-(-?\d+)$/
@@ -153,6 +153,10 @@ const openers={
     if(query(link).has('historians')){
       pick('historyArea','ģ')
       return atlas.openHistorians(query(link).get('historians')||'cards')
+    }
+    if(query(link).has('home')){
+      pick('historyArea','ģ')
+      return (await import('./historiansMap.js')).showHistorian(query(link).get('home'))
     }
     if(query(link).has('raids')){
       pick('historyArea','ĉ')
@@ -247,6 +251,13 @@ const openers={
     }
     await compare.start(link)
   },
+  async rulers(link){
+    if(!rulers){
+      rulers=adopt((await import('./rulers.js')).createRulers(()=>go('start')),'header')
+      rulers.addEventListener('wingchange',({detail})=>{if(rulers.open&&section==='rulers')setLink(links.rulers+(detail==='rome'?'':'?wing='+detail))})
+    }
+    await rulers.start(link)
+  },
   async zeppelins(link){
     if(!zeppelins){
       zeppelins=adopt((await import('./zeppelins.js')).createZeppelins(()=>go('start')),'header')
@@ -300,11 +311,11 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800],rulers:['R',-100,300]}
 // What the browser tab and its history say for each section.
 const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
   genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],
-  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Castles in 3D','Burgen in 3D'],compare:['Compare sizes','Größen vergleichen']}
+  worldwars:['The World Wars','Die Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Castles in 3D','Burgen in 3D'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker']}
 const nameTab=()=>{document.title=titles[section]?titles[section][language==='de'?1:0]+' · MapHistory':t('MapHistory · The history of the world, on maps')}
 resumeMusic()
 function enter(id){
@@ -373,7 +384,7 @@ async function tell(link,fresh){
   await teller.open(story,Number(query(link).get('step'))||1)
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],castles:['castles'],compare:['compare'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],castles:['castles'],compare:['compare'],rulers:['rulers'],maps:[]}
 // Views where the tab that is open already changes nothing.
 const steady=['start','history','expeditions','maps','research','questions','genealogy']
 // then() completes a view on the way back, which is no new step. back: it brings an earlier state of the view.
@@ -403,7 +414,7 @@ async function go(id,link=links[id],then,back=false){
 function capture(){
   if(!section)return
   const id=section,region=d?.id,sheet=region&&{map:map?.id,compare:mapTimes?.place()}
-  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
+  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
     battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,story:teller?.place(),async restore(){
