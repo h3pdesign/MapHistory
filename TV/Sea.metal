@@ -2678,7 +2678,7 @@ void paint(){
     #ifndef LINES
   vN=n;
   #endif
-  vGrain=aColour*2.-1.;vColour=(aBone.w==37.?float3(1.):aColour*aColour)*iTint.xyz;vWorld=(float4(p,1.)).xyz;gl_Position=view_*float4(vWorld,1.);
+  vGrain=aColour*2.-1.;vColour=(aBone.w==37.||aBone.w==40.?float3(1.):aColour*aColour)*iTint.xyz;vWorld=(float4(p,1.)).xyz;gl_Position=view_*float4(vWorld,1.);
 }
 };
 struct Fragment {
@@ -2751,7 +2751,9 @@ float tissue0(float3 p){float3 g=normalize(vGrain+1e-5);float l=dot(p,g);float3 
 float tissue1(float3 p){return n3(p*.22)*.4+n3(p*.9)*.3+n3(p*3.1)*.3;}
 float tissue2(float3 p){return n3(p*.16)*.5+n3(p*1.1)*.2+ramp(.2,.42,n3(p*4.2))*.3;}
 float tissue3(float3 p){return n3(p*.3)*.35+(1.-abs(n3(p*2.6)-.5)*2.)*.65;}
-float coat(int k,float3 p){return k==0?coat0(p):k==1?coat1(p):k==2?coat2(p):k==3?coat3(p):k==4?coat4(p):k==5?coat5(p):k==6?coat6(p):k==7?tissue0(p):k==8?tissue1(p):k==9?tissue2(p):k==10?tissue3(p):tissue1(p);}
+
+float tissue5(float3 p){float w=n3(p*.05)*3.;return n3(p*float3(1.,.035,1.)+w)*.6+n3(p*float3(3.1,.06,3.1)+w)*.4;}
+float coat(int k,float3 p){return k==0?coat0(p):k==1?coat1(p):k==2?coat2(p):k==3?coat3(p):k==4?coat4(p):k==5?coat5(p):k==6?coat6(p):k==7?tissue0(p):k==8?tissue1(p):k==9?tissue2(p):k==10?tissue3(p):k==12?tissue5(p):tissue1(p);}
 void paint(){
     int kind=int(vKind+.5);
   float3 c=vColour,n=normalize(vN),view=normalize(light_.uEye-vWorld);
@@ -2783,12 +2785,26 @@ void paint(){
     int k=kind-30;float far=1.-ramp(.45,2.,length(fwidth(vRest))),high=mix(.5,coat(k,vRest),far);
     if(k<7){c*=.72*(k==6?.92+.16*high:.66+.62*high);gloss=k==6?1.1:k==3||k==4?.3:.1;through=k<3?.12:0.;}
     else{
-      c*=k==7?.7+.5*high:k==8?.8+.36*high:k==9?.76+.3*high:k==10?.88+.2*high:.8+.36*high;gloss=k==9||k==10?.12:.8;through=k==10?.1:0.;
+      c*=k==7?.7+.5*high:k==8?.8+.36*high:k==9?.76+.3*high:k==10?.88+.2*high:k==11?.8+.36*high:.45+1.1*high;gloss=k==9||k==10?.12:k==12?.4:.8;through=k==10?.1:0.;if(k==10){float3 rest=vRest*0.000900+float3((vGrain.x*.5+.5)*.12-.0602353,(vGrain.y*.5+.5)*.12-.0098824,(vGrain.z*.5+.5)*.12-.0602353),dye=c;float wet=0.;const float3 nailAt[20]={float3(0.32520,0.73490,0.16090),float3(0.30770,0.67270,0.17720),float3(0.27700,0.66420,0.18540),float3(0.24970,0.67590,0.18630),float3(0.22090,0.68810,0.17420),float3(-0.32650,0.73510,0.16110),float3(-0.30890,0.67280,0.17710),float3(-0.27840,0.66410,0.18550),float3(-0.25060,0.67580,0.18650),float3(-0.22250,0.68800,0.17420),float3(-0.08530,0.01200,0.22340),float3(0.08410,0.01200,0.22330),float3(-0.10600,0.00800,0.22910),float3(0.10500,0.00840,0.22860),float3(-0.12030,0.00590,0.22200),float3(0.11930,0.00570,0.22200),float3(-0.13350,0.00340,0.20830),float3(0.13200,0.00360,0.20790),float3(-0.14330,0.00240,0.18980),float3(0.14240,0.00210,0.18940)};const float4 nailWay[20]={float4(0.36400,-0.83500,0.41300,0.00710),float4(0.14600,-0.60600,0.78200,0.00530),float4(0.07300,-0.57200,0.81700,0.00580),float4(0.06400,-0.39100,0.91800,0.00530),float4(-0.09200,-0.67000,0.73600,0.00430),float4(-0.39700,-0.79700,0.45500,0.00720),float4(-0.14600,-0.60500,0.78300,0.00560),float4(-0.10500,-0.57600,0.81100,0.00570),float4(0.00900,-0.38700,0.92200,0.00550),float4(0.10300,-0.67100,0.73400,0.00410),float4(-0.33500,-0.08200,0.93800,0.00680),float4(0.37300,-0.05500,0.92600,0.00680),float4(-0.27700,-0.18700,0.94200,0.00350),float4(0.24100,-0.12400,0.96200,0.00350),float4(-0.02800,-0.10800,0.99400,0.00350),float4(0.01900,-0.16500,0.98600,0.00350),float4(-0.17300,-0.29600,0.93900,0.00260),float4(0.12100,-0.24400,0.96200,0.00270),float4(-0.12300,-0.16700,0.97800,0.00180),float4(0.17800,-0.12800,0.97600,0.00190)};const float4 nailUp[20]={float4(0.75400,0.00400,-0.65700,0.00610),float4(0.18400,-0.76000,-0.62400,0.00460),float4(0.10300,-0.81000,-0.57700,0.00510),float4(0.14900,-0.90600,-0.39700,0.00460),float4(-0.10100,-0.72900,-0.67700,0.00380),float4(-0.75500,0.00100,-0.65600,0.00620),float4(-0.18400,-0.76100,-0.62300,0.00490),float4(-0.14600,-0.79700,-0.58600,0.00500),float4(0.02100,-0.92200,-0.38700,0.00480),float4(0.11200,-0.72500,-0.67900,0.00350),float4(0.03500,0.99400,0.10000,0.00850),float4(-0.04800,0.99600,0.07900,0.00850),float4(0.00000,0.98100,0.19500,0.00440),float4(-0.01600,0.99100,0.13200,0.00440),float4(0.00300,0.99400,0.10800,0.00440),float4(-0.00100,0.98600,0.16500,0.00440),float4(-0.01800,0.95500,0.29700,0.00330),float4(0.00600,0.96900,0.24600,0.00330),float4(0.00300,0.98600,0.16900,0.00230),float4(-0.01200,0.99100,0.13300,0.00230)};
+{float3 p=float3(abs(rest.x),rest.yz);float2 b=(p.xy-float2(.088,1.198))/.0125,c=(p.xy-float2(.036,1.5))/.02;float knee=(p.y-.45)/.035,r=dot(b,b),smile=1.-pow(p.x/.027,2.),lip=p.y-1.4702;
+float lips=smile<0.||p.z<.15?0.:ramp(-.0078*sqrt(smile),-.0055*sqrt(smile),lip)*(1.-ramp(.0045*sqrt(smile),.0066*sqrt(smile)-.0012*exp(-pow(p.x/.004,2.)),lip)),nipple=exp(-r*r*r)*step(.12,p.z),warm=exp(-dot(c,c))*step(.14,p.z)*.5+exp(-knee*knee)*step(.08,p.z)*step(p.x,.2)*.35+(1.-ramp(.66,.76,p.y))*step(.215,p.x)*.4+(1.-ramp(0.,.05,p.y))*ramp(.1,.2,p.z)*.4;
+dye*=mix(float3(1.),float3(.8,.5,.47),clamp(lips*.8+nipple*.7+warm*.55,0.,1.));wet=lips*.45;
+if(p.z>.13&&p.x>.014&&p.x<.046&&abs(p.y-1.5275)<.012){
+  // The open eyes: white, brown iris, pupil, and the dark line of the lashes.
+  float t=clamp((p.x-.0152)/.0278,0.,1.),arc=pow(4.*t*(1.-t),.62),up=1.5252+.0028*t+.0058*arc,low=1.5252+.0028*t-.0042*arc,e=max(fwidth(p.y),.0002);
+  float open=ramp(low-e,low+e,p.y)*(1.-ramp(up-e,up+e,p.y))*step(.004,arc),far=length((p.xy-float2(.0292,1.5277))),iris=1.-ramp(.0056-e,.0056+e,far);
+  float3 eye=mix(float3(.74,.69,.64),mix(float3(.2,.1,.045),float3(.42,.24,.1),ramp(.0022,.0052,far)*(.7+.3*sin(atan2(p.y-1.5277,p.x-.0292)*28.))),iris);eye*=1.-(1.-ramp(.0021-e,.0021+e,far))*.93;eye*=.55+.45*ramp(0.,.0028,up-p.y);
+  dye=mix(dye,eye,open);wet=max(wet,open);
+  dye*=1.-.75*(1.-ramp(.0003,.0011,abs(p.y-up-.0003)))*ramp(.0,.25,arc);dye*=1.-.3*(1.-ramp(.0002,.0008,abs(p.y-low)))*ramp(.3,.7,arc);
+}}if(rest.y<.05||(rest.y<.9&&abs(rest.x)>.2))for(int i=0;i<20;i++){float3 d=rest-nailAt[i];if(dot(d,d)>.0004)continue;float3 way=nailWay[i].xyz,up=nailUp[i].xyz;float v=dot(d,way)/nailWay[i].w,u=dot(d,cross(way,up))/nailUp[i].w;if(dot(d,up)<-.0045)continue;
+  float tip=v>0.?.75:1.,edge=pow(abs(u),3.)+pow(abs(v)*mix(1.,.95,tip),3.),e=.06,on=1.-ramp(1.-e,1.+e,edge);
+  dye*=1.-.3*(1.-ramp(.0,.35,abs(edge-1.08)));dye=mix(dye,mix(mix(float3(.83,.55,.48),float3(.86,.67,.6),1.-ramp(-.75,-.5,v+u*u*.3)),float3(.86,.77,.68),ramp(.62,.74,v+u*u*.15)),on*.6);wet=max(wet,on*.35);}
+c=dye;gloss+=wet*.8;}
       if(vShiny>.01){float3 v=vRest*.13+n3(vRest*.3)*.7;float net=(1.-ramp(.0,.045,abs(n3(v)-.5)))*.8+(1.-ramp(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;c=mix(c,float3(.42,.03,.05),net*vShiny*far);}
     }
     if(far>.02){
       float3 slope=float3(coat(k,vRest+float3(.2,0.,0.)),coat(k,vRest+float3(0.,.2,0.)),coat(k,vRest+float3(0.,0.,.2)))-coat(k,vRest);
-      float3 lean=float3(dot(vBentX,slope),dot(vBentY,slope),dot(vBentZ,slope))*(k==6?.4:k==5?.9:k==0?1.1:k<7?1.7:k==11?.13:k==8?.5:k==7?.95:k==9?.55:.3)*far;
+      float3 lean=float3(dot(vBentX,slope),dot(vBentY,slope),dot(vBentZ,slope))*(k==6?.4:k==5?.9:k==0?1.1:k<7?1.7:k==11?.13:k==8?.5:k==7?.95:k==9?.55:k==12?1.5:.3)*far;
       n=normalize(n-lean+n*dot(n,lean));
     }
   }
