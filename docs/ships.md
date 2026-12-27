@@ -151,7 +151,7 @@ Clench nails, deck planks, ropes, cargo, crew and where one plank meets the next
 - [draw.js](../src/resolution/draw.js) makes every sheet from these numbers. [A test](../src/resolution/resolution.test.js) compares them with the dimensions written on the plans.
 - [detail.js](../src/resolution/detail.js) adds the small work (nails, joints, knees, blocks, tackles, furniture) and [fittings.js](../src/resolution/fittings.js) the enlarged pieces. Most of it is usual for the time and marked so.
 - `ink` in [pen.js](../src/resolution/pen.js) turns any sheet into a black and white line drawing. The page has a switch for it, off at first.
-- `feature` in [shipSpecials.js](../src/shipSpecials.js) gives the ship the large place above all others in the register. After a change of the side view, take its picture `public/ships/resolution/feature.webp` anew: left half in colour, right half as line drawing.
+- The start page shows `public/ships/resolution/feature.webp`. After a change of the side view, take it anew: left half in colour, right half as line drawing.
 - [texts.js](../src/resolution/texts.js) explains each part, says whether it is on the plan, named in the records, worked out or only usual for the time, and gives the source.
 - Not certain: some digits in the table of masts and yards, the exact look after the alterations at Sheerness, the gun deck (no plan known), which ports had no gun, and all colours and contents.
 

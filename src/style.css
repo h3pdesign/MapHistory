@@ -3,7 +3,7 @@
 /* Shared by all views. The colours follow the light or dark setting of the device: light-dark(light,dark).
    --accent is for text, lines and signs, --fill for areas with white text on them. Panels and cards lie on --surface.
    color-mix(in srgb,var(--tone),#fff var(--lift)) makes a colour of a topic readable as text on dark. */
-:root{
+:root{--chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23819089' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   color-scheme:light dark;
   --text:light-dark(#18231f,#e6edea);--muted:light-dark(#5a6864,#a3b1ac);--accent:light-dark(#116654,#7fcdb7);--fill:light-dark(#116654,#1b7561);--accent-deep:light-dark(#0b4d40,#238a73);--tint:light-dark(#e9f2ee,#24403a);
   --surface:light-dark(#fff,#1c2624);--sunken:#2a3633;--lift:0%;--depth:80%;
@@ -132,7 +132,7 @@ a{color:var(--accent)}
 form{display:flex;flex-direction:column;gap:14px}
 form label{margin:0;justify-content:space-between}
 input[type=text],input[type=number],select{padding:8px 10px;border:1px solid var(--edge);border-radius:8px;width:55%;background:var(--surface)}
-select{appearance:none;padding-right:28px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23819089' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;cursor:pointer;text-overflow:ellipsis}
+select{appearance:none;padding-right:28px;background:var(--surface) var(--chevron) no-repeat right 9px center;cursor:pointer;text-overflow:ellipsis}
 select:hover{border-color:#9fb0a8}
 @media(max-height:770px){
   :root{--pad:16px;--head:60px}
