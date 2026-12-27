@@ -270,3 +270,7 @@ SciYorktown -73.8 41.21 Yorktown Heights
 SciZagreb 15.977 45.815 Zagreb
 SciZhenjiang 119.45 32.2 Zhenjiang
 SciZurich 8.543 47.371 Zurich~Zürich
+SciMuchHoole -2.80 53.70 Much Hoole
+SciTusculanum 12.27 55.74 Vridsløsemagle near Copenhagen~Vridsløsemagle bei Kopenhagen
+SciJaipur 75.825 26.925 Jaipur
+SciBirr -7.918 53.097 Birr, Ireland~Birr, Irland

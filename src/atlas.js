@@ -736,7 +736,7 @@ export function createAtlas(){
     if(!historical)followIce()
     // After a search the found events stand on the plain relief, or on an old sheet that the person chose.
     const layer=!bare&&!(historical&&chronicle.sifting())&&blend&&drawn[selectedChart]
-    let view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    let view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[],over:[]}
     if(layer&&lat>50)view.islands=islands(view,draw)
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
@@ -813,7 +813,10 @@ export function createAtlas(){
       if(layer)frost.base(on,view)
       else if(!historical&&!bare)frost.base(on,{...view,alpha:1})
       if(layer){withRoads(view);layer.base(on,view);view.roads(on)}
-      if(historical&&layer){outlines.base(on,view);waters.base(on,view);wall.base(on,view);greatwall.base(on,view);ground.base(on,view)}
+      if(historical&&layer){outlines.base(on,view);waters.base(on,view);wall.base(on,view);greatwall.base(on,view);ground.base(on,view)
+        // What crosses a city goes on over its plan.
+        if(view.over.length){on.save();view.over.forEach(paint=>paint(on));on.restore()}
+      }
       stale=false
       if(!reused)kept=null
       if(!reused&&historical&&layer&&!view.moving&&!developed&&!comparison&&performance.now()-spent>4)keep(beneath)

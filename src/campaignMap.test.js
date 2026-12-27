@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {lanes,overlaps,room,twins} from './campaignMap.js'
+import {cropped,lanes,overlaps,room,twins} from './campaignMap.js'
 import {smooth} from './curve.js'
 test('smooth routes pass through every place without large detours',()=>{
   const places=[2.35,48.86,8.4,49,10,48.4,16.4,48.2,16.76,49.13],line=smooth(places)
@@ -84,4 +84,11 @@ test('without routes a map keeps only its front lines and their taps',async()=>{
     assert.deepEqual(drawn(true),['Front'])
     assert.deepEqual(drawn(false),['Advance','Front'])
   }finally{globalThis.fetch=fetched}
+})
+
+test('of a route only the part near the map is drawn, with its dashes in place',()=>{
+  const trace=[[-900,50],[-500,50],[50,50],[80,50],[700,50],[900,50]]
+  assert.deepEqual(cropped(trace,100,100),[[[-500,50],[50,50],[80,50],[700,50]],400])
+  assert.deepEqual(cropped([[-900,50],[-500,50]],100,100)[0],[])
+  assert.deepEqual(cropped([[-900,50],[900,50]],100,100),[[[-900,50],[900,50]],0])
 })
