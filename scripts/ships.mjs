@@ -5,6 +5,7 @@ import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
 import {finds} from '../src/shipFinds.js'
 import {steelSize} from '../src/steelShip.js'
+import '../src/famousCraft.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {modelOf} from '../src/shipModel.js'
 import {isOared} from '../src/oaredShip.js'
@@ -249,7 +250,7 @@ const history={},classes=[]
   }
   if(lost.size)fail('No such boats: '+[...lost.keys()])
 }
-// Large warships that fought in none of the battles above. They come last, so a ship with the same name keeps its address.
+// Warships that fought in none of the battles above. They come last, so a ship with the same name keeps its address.
 for(const h of hand.filter(h=>h.key.startsWith('steel:'))){
   h.done=true
   const name=h.key.slice(6),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}

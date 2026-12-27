@@ -105,7 +105,7 @@ export function craftFittings(kit){
   }
   /** The 2 cm gun C/30 or C/38 on its pillar: place, floor, bearing. */
   function gun20([x,y,z],way=0,{shield=false,barrels=1,lift=.09}={}){
-    const c=Math.cos(way),s=Math.sin(way),at=(f,h,q)=>[x+f*c-q*s,y+h,z+f*s+q*c],list=barrels===1?[0]:barrels===2?[.13,-.13]:[.27,-.27],rows=barrels===4?[0,.32]:[0],up=(f,h)=>h+f*lift
+    const c=Math.cos(way),s=Math.sin(way),at=(f,h,q)=>[x+f*c-q*s,y+h,z+f*s+q*c],list=barrels===1?[0]:barrels===2?[.13,-.13]:barrels===3?[.2,0,-.2]:[.27,-.27],rows=barrels===4?[0,.32]:[0],up=(f,h)=>h+f*lift
     steel(()=>{
       turned(at(0,0,0),at(0,.95,0),barrels===4?[[0,.55],[.08,.52],[.1,.42],[.5,.36],[1,.3]]:[[0,.3],[.06,.29],[.08,.17],[.6,.115],[.85,.13],[1,.16]],14)
       for(const q of [1,-1])spar(at(0,.9,q*.06),at(0,1.12,q*(barrels===1?.12:.3)),.035,.03,5)
@@ -157,5 +157,27 @@ export function craftFittings(kit){
       box(x+.12*k,y+.05,z+s*.62*k,.5*k,.04,.3*k,.05)
     }})
   }
-  return {steel,turned,ball,pipe,hoop,swept,railing,ladder,bollards,chock,hatch,lid,anchor,buoy,man,gun20,gun37,deckGun}
+  /** A skin given by a place for u and v from 0 to 1. Outward lies on the right of u when v runs down the starboard side; tone paints each point. */
+  function sheet(nu,nv,place,tone){
+    const e=.002,first=[]
+    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
+      const u=i/nu,v=j/nv,a=place(Math.min(1,u+e),v),b=place(Math.max(0,u-e),v),p=place(u,Math.min(1,v+e)),q=place(u,Math.max(0,v-e)),s=a.map((w,k)=>w-b[k]),t=p.map((w,k)=>w-q[k])
+      const m=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]],l=Math.hypot(...m)||1,o=place(u,v);if(tone)kit.tint(tone(o,u));first.push(vertex(o,m.map(w=>w/l),[o[0],o[1]]))
+    }
+    for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+nu+1;index.push(first[a],first[b],first[a+1],first[a+1],first[b],first[b+1])}
+  }
+  /** Flags that the sheet of src/seaView.js does not have, painted as faces: hoist at the top of the staff, height. They stream aft. */
+  function banner(name,[x,y,z],h){
+    const w=h*1.6,at=(u,v,e=0)=>[x-u*w,y-v*h-.1*h*u*Math.sin(u*2.4),z-.1*w*u-.045*w*Math.sin(u*8)+e],red=[.42,.02,.025],white=[.62,.6,.55],blue=[.03,.055,.2],gold=[.6,.4,.05],black=[.012,.012,.013]
+    const patch=(colour,u0,u1,v0,v1,e=0)=>using({kind:5,colour},()=>{const n=Math.max(1,Math.round((u1-u0)*10));for(const s of e?[1,-1]:[0])for(let i=0;i<n;i++){const a=mix(u0,u1,i/n),b=mix(u0,u1,(i+1)/n);face([at(a,v0,s*e),at(b,v0,s*e),at(b,v1,s*e),at(a,v1,s*e)],null,[0,0,s||1])}})
+    const shape=(colour,list,e)=>using({kind:5,colour},()=>{for(const s of [1,-1])for(let i=1;i<list.length-1;i++)face([list[0],list[i],list[i+1]].map(([u,v])=>at(u,v,s*e)),null,[0,0,s])})
+    const star=(u,v,r,colour,e)=>{for(let k=0;k<5;k++){const p=(a,q)=>[u+q*Math.sin(a)*h/w,v-q*Math.cos(a)],a=k*2*Math.PI/5;shape(colour,[p(a,r),p(a+Math.PI/5,r*.4),[u,v],p(a-Math.PI/5,r*.4)],e)}}
+    const stripes=()=>{for(let k=0;k<13;k++)patch(k%2?white:red,0,1,k/13,(k+1)/13)}
+    if(name==='poland'){patch(white,0,1,0,.5);patch(red,0,1,.5,1);shape(red,[[.4,.08],[.6,.08],[.6,.3],[.5,.42],[.4,.3]],.012);shape(white,[[.43,.14],[.57,.14],[.54,.3],[.5,.36],[.46,.3]],.02)}
+    else if(name==='soviet'){patch(white,0,1,0,.8);patch([.12,.3,.5],0,1,.8,1);star(.26,.42,.27,red,.012);const c=[.72,.4];for(let k=0;k<9;k++){const p=(a,r)=>[c[0]+r*Math.cos(a)*h/w,c[1]+r*Math.sin(a)],a=-1.4+k*.4,b=a+.4;shape(red,[p(a,.2),p(b,.2),p(b,.15),p(a,.15)],.012)}shape(red,[[.62,.62],[.65,.65],[.78,.33],[.75,.3]],.014);shape(red,[[.7,.3],[.8,.24],[.83,.34],[.73,.4]],.016)}
+    else if(name==='germany'){patch(black,0,1,0,1/3);patch(red,0,1,1/3,2/3);patch(gold,0,.84,2/3,1);patch(gold,.84,1,2/3,1);shape(gold,[[.34,.2],[.56,.2],[.56,.56],[.45,.78],[.34,.56]],.012);shape(black,[[.45,.28],[.53,.36],[.49,.6],[.45,.68],[.41,.6],[.37,.36]],.02)}
+    else if(name==='union1775'){stripes();patch(blue,0,.42,0,.54,.012);patch(white,0,.42,.21,.33,.018);patch(white,.17,.25,0,.54,.018);patch(red,0,.42,.24,.3,.024);patch(red,.19,.23,0,.54,.024)}
+    else{stripes();patch(blue,0,.42,0,.54,.012);for(let j=0;j<5;j++)for(let i=0;i<6;i++)star(.035+i*.07,.055+j*.108,.03,white,.02)}
+  }
+  return {sheet,banner,steel,turned,ball,pipe,hoop,swept,railing,ladder,bollards,chock,hatch,lid,anchor,buoy,man,gun20,gun37,deckGun}
 }

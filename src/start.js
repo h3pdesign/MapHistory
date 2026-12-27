@@ -11,6 +11,7 @@ import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {journeyGroups} from './startJourneys.js'
 import {startCities} from './startCities.js'
+import {castles3d} from './castles/index.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
@@ -200,7 +201,7 @@ export function createStart(go){
       <ul aria-label="${t('Aircraft','Flugzeuge')}">${startAviation.map(([id,en,de,year])=>`<li><a href="${plane(id)}"><img src="./aviation/planes/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const register=`<section class="feature register"><a class="cover" href="${links.ships}">${picture('register')}<span>${t('From the Spartan phalanx to the Zeppelin','Von der Phalanx Spartas bis zum Zeppelin')}</span></a>
       <div class="about">${title({name:t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),to:links.ships})}
-        <p>${t('Thousands of ships, 69 aircraft, 20 airships, 85 tanks and armoured cars, 144 guns and engines of war since antiquity and 86 units of soldiers, each a model to turn, with facts and sources.','Tausende Schiffe, 69 Flugzeuge, 20 Luftschiffe, 85 Panzer und Spähwagen, 144 Geschütze seit der Antike und 86 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen.')}</p>
+        <p>${t('Thousands of ships, 89 aircraft, 20 airships, 85 tanks and armoured cars, 144 guns and engines of war since antiquity and 110 units of soldiers, each a model to turn, with facts and sources.','Tausende Schiffe, 89 Flugzeuge, 20 Luftschiffe, 85 Panzer und Spähwagen, 144 Geschütze seit der Antike und 110 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen.')}</p>
         <a class="all" href="${links.ships}">${t('Open the register','Register öffnen')}</a><nav aria-label="${t('Parts of the register','Teile des Registers')}">${[['?part=ships','Ships','Schiffe'],['?part=planes','Aircraft','Flugzeuge'],['?part=airships','Airships','Luftschiffe'],['?type=tank','Tanks','Panzer'],['?type=cannon','Cannons','Kanonen'],['?type=greek','Greeks','Griechen'],['?type=roman','Romans','Römer'],['?part=units','All soldiers','Alle Soldaten']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}<a href="${links.models}">${t('All models of the atlas','Alle Modelle des Atlas')}</a></nav></div>
       <ul aria-label="${t('Models','Modelle')}">${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):years[0]<0?year(years[0]):years[0]}</small></a></li>`).join('')}</ul></section>`
     const gun=id=>links.ships+'?ship='+id
@@ -217,7 +218,7 @@ export function createStart(go){
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('resolution')}"><img src="./ships/resolution/feature.webp" alt="" loading="lazy"><span>${t('Cook’s Resolution, drawn after the plans of 1771','Cooks Resolution, gezeichnet nach den Plänen von 1771')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
-        <p>${t('Eleven ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Elf Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
+        <p>${t('Twelve ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Zwölf Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
         <a class="all" href="${drawn('resolution')}">${t('Open the Resolution','Die Resolution öffnen')}</a><nav aria-label="${t('More on the ships','Mehr zu den Schiffen')}"><a href="${links.ships}">${t('All ships','Alle Schiffe')}</a></nav></div>
       <ul aria-label="${t('Ships','Schiffe')}">${startShipDetails.map(([id,name,year])=>`<li><a href="${drawn(id)}"><img src="./ships/${id}/cover.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const order=id=>links.orders+'&orders='+id
@@ -228,6 +229,10 @@ export function createStart(go){
     const cities3d=`<section class="wide cities3d"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
         <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const castles=`<section class="wide cities3d castles3d"><div class="head"><div>${title({name:t('Castles in 3D','Burgen in 3D'),to:links.castles})}
+        <p>${t('Walk around great castles, see them grow stage by stage and cut them open to look into halls, cellars and stables.','Gehen Sie um große Burgen herum, sehen Sie zu, wie sie Stufe um Stufe wachsen, und schneiden Sie sie auf, um in Säle, Keller und Ställe zu blicken.')}</p></div>
+        <nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${links.castles}">${t(`All ${castles3d.length} castles in 3D`,`Alle ${castles3d.length} Burgen in 3D`)}</a><a href="${links.history}?area=ã">${t('514 castles on the map','514 Burgen auf der Karte')}</a></nav></div>
+      <ol>${castles3d.slice(0,3).map(c=>`<li><a href="${c.link}"><img src="${c.picture}" alt="" loading="lazy"><strong>${t(...c.name)}</strong><small>${spanText(c.years)}</small><span>${t(...c.about)}</span></a></li>`).join('')}</ol></section>`
     const engine=id=>links.history+'?specials='+id
     const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}
         <p>${t('Seven machines that changed the world, cut open and running, from Watt to Diesel.','Sieben Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung, von Watt bis Diesel.')}</p></div></div>
@@ -272,7 +277,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+engines+cities3d+others[0]+moon
+    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'+castles+engines+cities3d+others[0]+moon
       +tabbed('models',t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),[
         [t('All models','Alle Modelle'),'#5d7a28',register],[t('Fire the guns','Feuer frei'),'#a3402f',firing],[t('Ships in detail','Schiffe im Detail'),'#1a6c80',shipDetails],
         [t('Ocean liners','Ozeanliner'),'#2a6099',liners],[t('Early aviation','Frühe Luftfahrt'),'#8f5b10',aviation],['Zeppelin'+t('s','e'),'#64509c',flyovers]])

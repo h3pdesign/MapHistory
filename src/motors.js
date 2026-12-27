@@ -30,6 +30,8 @@ const engines={
   wright:['Wright','I4',3.3,1090,500,{out:'stub'}],antoinette:['Antoinette 8V','V8',8,1100,450,{out:'stub'}],anzani:['Anzani','W3',3.4,1400,500,{air:1,out:'stub',angles:[0,.4167,.5833]}],d2:['Mercedes D II','I6',9.5,1400,350,{out:'open'}],
   curtiss:['Curtiss V-8','V8',8.2,1100,450,{out:'stub'}],roberts:['Roberts','I6',6,1200,450,{two:1,out:'open'}],argus:['Argus','I4',7,1250,400,{out:'open'}],renault12:['Renault 12F','V12',22,1600,400,{out:'open'}],salmson:['Salmson 9Z','R9',18.7,1600,400,{out:'open'}],
   bmw3:['BMW IIIa','I6',19.1,1400,350,{out:'open'}],puma:['Siddeley Puma','I6',18.8,1400,350,{out:'open'}],eagle8:['Rolls-Royce Eagle VIII','V12',20.3,1800,450,{out:'open'}],eagle9:['Rolls-Royce Eagle IX','V12',20.3,1800,450,{out:'open'}],
+  oberursel1:['Oberursel U I','R9',16.3,1200,500,{air:1,out:'open'}],oberursel2:['Oberursel Ur II','R9',15.1,1300,500,{air:1,out:'open'}],leRhone9c:['Le Rhône 9C','R9',10.9,1200,500,{air:1,out:'open'}],clerget:['Clerget 9B','R9',16.3,1250,500,{air:1,out:'open'}],monosoupape:['Gnome Monosoupape','R9',12.8,1200,600,{air:1,out:'open'}],
+  d3:['Mercedes D III','I6',14.8,1400,350,{out:'open'}],d4:['Mercedes D IVa','I6',21.7,1400,350,{out:'open'}],benz4:['Benz Bz IV','I6',18.8,1400,350,{out:'open'}],raf1a:['RAF 1a','V8',8.8,1800,450,{air:1,out:'open'}],beardmore:['Beardmore','I6',16.6,1350,350,{out:'open'}],viper:['Wolseley Viper','V8',11.8,2000,500,{out:'pipe'}],falcon:['Rolls-Royce Falcon III','V12',14.2,2200,450,{out:'pipe'}],
   whirlwind5:['Wright Whirlwind J-5C','R9',12.9,1800,500,{air:1,out:'stub'}],whirlwind6:['Wright Whirlwind J-6','R9',15.9,2000,500,{air:1,out:'open'}],wasp:['Pratt & Whitney Wasp','R9',22,2100,500,{air:1,out:'open'}],waspJunior:['Pratt & Whitney Wasp Junior','R9',16.1,2300,500,{air:1,out:'open'}],
   l5:['Junkers L 5','I6',22.9,1450,350,{out:'open'}],l8:['Junkers L 8','I6',22.9,2100,450,{out:'open'}],l88:['Junkers L 88','V12',45.8,1870,400,{out:'open'}],gipsy:['de Havilland Gipsy I','I4',5.2,2100,600,{air:1,out:'open'}],gipsySix:['de Havilland Gipsy Six','I6',9.2,2350,600,{air:1,out:'open'}],
   hispano12:['Hispano-Suiza 12','V12',27,2000,500,{out:'stub'}],hispano9:['Hispano-Suiza 9V','R9',29.9,2000,500,{air:1,out:'open'}],jupiterS:['Siemens-Jupiter','R9',28.7,1900,450,{air:1,out:'open'}],jupiter:['Bristol Jupiter','R9',28.7,2000,450,{air:1,out:'open'}],pegasus:['Bristol Pegasus','R9',28.7,2250,500,{air:1,out:'open'}],
@@ -72,6 +74,8 @@ const planes={
   goliath:['salmson',2,2,2.8,1],f13:['bmw3',1,2,2.9,1],f3:['puma',1,2,2.9,1],wal:['eagle9',2,4,3.2,.6],f7:['whirlwind6',3,2,2.8,1],ford:['wasp',3,2,2.9,1],vimy:['eagle8',2,4,3.2,.6],spirit:['whirlwind5',1,2,2.7,1],bremen:['l5',1,2,3.1,1],moth:['gipsy',1,2,2,1],electra:['waspJunior',2,2,2.6,1],vega:['wasp',1,2,2.8,1],
   late28:['hispano12',1,2,3.3,.6],dox:['jupiterS',12,4,3.3,.5],g38:[['l88','l8'],[2,2],4,4.1,.45],hp42:['jupiter',4,4,3.4,.66],ju52:['bmw132',3,2,2.9,1],b247:['wasp',2,3,3,.67],rapide:['gipsySix',2,2,2,1],s42:['hornet',4,3,3.5,.67],m130:['twinWasp',4,3,3.5,.67],dc3:['cyclone9',2,3,3.5,.69],c47:['twinWasp',2,3,3.5,.5625],
   d338:['hispano9',3,3,3.2,.67],empire:['pegasus',4,3,3.8,.5],fw200:['bmw132',4,3,3.3,.62],b314:['cyclone14',4,3,4.5,.5625],
+  eindecker:['oberursel1',1,2,2.4,1,0,450],albatros:['d3',1,2,2.8,1,0,450],pfalz:['d3',1,2,2.8,1,0,450],dreidecker:['oberursel2',1,2,2.6,1,0,450],fokkerd7:['d3',1,2,2.8,1,0,450],halberstadt:['d3',1,2,2.8,1,600,450],junkersj1:['benz4',1,2,2.9,1,600,450],rumpler:['d4',1,2,3,1,600,450],gotha:['d4',2,2,3.1,1,600],staaken:['maybachMb',4,2,4.2,.55,600],
+  be2c:['raf1a',1,4,2.8,.5,550],dh2:['monosoupape',1,4,2.5,1,550],fe2b:['beardmore',1,4,2.8,1,550],pup:['leRhone9c',1,2,2.6,1,0,500],triplane:['clerget',1,2,2.7,1,0,500],camel:['clerget',1,2,2.6,1,0,500],se5a:['viper',1,2,2.4,1,550,500],bristol:['falcon',1,2,2.8,.59,550,500],dh4:['eagle8',1,4,3,.6,550,500],hp400:['eagle8',2,4,3.2,.6,550],
   lancaster:['merlin',4,3,4,.42,1150],halifax:['hercules',4,3,4,.44,1150],stirling:['hercules',4,3,4.1,.44,1150],wellington:['hercules',2,3,3.8,.44,1150],mosquito:['merlin',2,3,3.7,.42,1150,600],b17:['cyclone9',4,3,3.5,.5625,750],b24:['twinWasp',4,3,3.5,.5625,750],
   p47:['doubleWasp',1,4,3.9,.5,750,750],p38:['allison',2,3,3.5,.5,750,700],p51:['packard',1,4,3.4,.479,750,750],bf109:['db605',1,3,3,.59,900,700],bf110:['db605',2,3,3,.59,1500,650],fw190:['bmw801',1,3,3.3,.54,900,700],ju88:['jumo211',2,3,3.6,.6,1500,520],he111:['jumo211',2,3,3.5,.6,1050,520],me262:['jet',2,0,0,0,0,650],
   f4f:['twinWasp',1,3,3,.67,500,750],f6f:['doubleWasp',1,3,4,.5,500,750],sbd:['cyclone9',1,3,3.3,.67,1200,600],sb2c:['cyclone14',1,4,3.7,.5625,1200,600],tbd:['twinWasp',1,3,3.3,.67,1200,600],tbf:['cyclone14',1,3,4,.5625,800,800],b26:['doubleWasp',2,4,4.1,.5,800,750],
@@ -104,12 +108,12 @@ function turns(plant,k,y,length){
  * How a ship moves. rig is the text on her page, kind the name of her model. Gives {drive:'motor'|'steam'|'sail'|'oars'|'drift', …} for src/motorSound.js.
  */
 export function shipDrive({id='',k,y,kind='',rig='',length=60}){
-  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,horn:/liner|steam|auxiliary/.test(k)&&y>1845&&kind!=='nautilus'}
+  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,horn:/liner|steam|auxiliary/.test(k)&&y>1845&&!['nautilus','triton'].includes(kind)}
   if(own)return {drive:'motor',engines:[engineOf(...own)],at:'sea',...size}
   if(k==='galley'||/oars/i.test(rig)&&k==='boat')return {drive:'oars',sails:!/^Oars, /.test(rig),...size}
   if(kind==='trieste')return {drive:'drift',deep:true,...size}
   if(k==='boat')return {drive:/sail|mast/i.test(rig)?'sail':'drift',...size}
-  if(kind==='nautilus')return {drive:'steam',plant:'nuclear',rpm:190,...size}
+  if(['nautilus','triton'].includes(kind))return {drive:'steam',plant:'nuclear',rpm:190,...size}
   if(/gas turbines/i.test(rig))return {drive:'motor',engines:[engineOf('fastDiesel',4)],at:'sea',pods:true,...size}
   if(/^(?!Steam).*diesel|motor ship/i.test(rig)&&!/ or steam/.test(rig))return {drive:'motor',engines:[engineOf(length>140?'shipDiesel':'auxDiesel',/Four/.test(rig)?4:2)],at:'sea',...size}
   const sails=/line|frigate|small|sail/.test(k)&&!/steam engine|and an engine|a small motor/i.test(rig)

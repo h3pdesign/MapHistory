@@ -1,7 +1,7 @@
 # The cities whose built-up area has about a million people or more today, for scripts/outlines.py, which says how to write a line.
 # From the populations of towns in OpenStreetMap (Overture Maps, release 2026-12-16.0), without those that stand for a province or a district.
 # Added by hand: areas whose main town alone has fewer people, such as Lisbon or Boston, and cities without a population there, such as Lima.
-San Francisco||-122.42|37.77|x
+San Francisco||-122.42|37.77|x|sanfrancisco
 Taipei|Taipeh|121.564|25.0375
 Manila||120.98|14.5904
 Seoul||126.978|37.5667||seoul
