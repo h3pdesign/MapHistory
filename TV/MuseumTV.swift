@@ -78,6 +78,11 @@ extension MuseumData {
         case "enlightenment": return .enlightenment(go[1])
         case "enlightenment-room": return .museum("enlightenment",view:go[1])
         case "area": return .history(area:go[1])
+        case "warpiece": return .warPiece(go[1])
+        case "wars": return .wars(.init(view:go[1]))
+        case "raids": return .raids(.init(view:go[1]))
+        case "museum": return .museum(go[1])
+        case "link": return Destination(link:go[1])
         case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
         case "napoleon-march": return .museum("napoleon",view:"march")
         case "object","element","chemistry","lab","mix": return .table(.init(kind:go[0],id:go[1]))
@@ -92,7 +97,7 @@ extension MuseumData {
 }
 extension MuseumData.Link {
     @MainActor var page:Destination? {MuseumData.page(go)}
-    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb","area":"map","slavetrade":"doc.text.image","enlightenment":"point.topleft.down.to.point.bottomright.curvepath","enlightenment-room":"door.left.hand.open","writer":"book"][go[0]] ?? "photo.artframe"}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb","area":"map","slavetrade":"doc.text.image","enlightenment":"point.topleft.down.to.point.bottomright.curvepath","enlightenment-room":"door.left.hand.open","writer":"book","wars":"map","museum":"building.columns","raids":"airplane","link":"arrow.right.circle"][go[0]] ?? "photo.artframe"}
 }
 extension MuseumData.Item {
     @MainActor var page:Destination? {
@@ -161,7 +166,7 @@ struct MuseumTV: View {
     }
 }
 
-private struct Halls: View {
+struct Halls: View {
     let wing:MuseumData.Wing
     let tr:Lang
     @FocusState private var focused:String?

@@ -19,6 +19,8 @@ struct NapoleonPiece: Decodable, Sendable, Identifiable {
     let about:[[String]]
     let links:[MuseumData.Link]
     static let all:[NapoleonPiece]=CollectionFiles.read("museums/napoleon-pieces") ?? []
+    /// The photographs of the museum of the World Wars, packed by scripts/tv-wars.mjs.
+    static let wars:[NapoleonPiece]=CollectionFiles.read("museums/worldwars-pieces") ?? []
 }
 
 /// Ways from a piece to other pages of the app.
@@ -41,15 +43,16 @@ struct MuseumLinks: View {
 /// The page of a painting or a portrait, on the wall of its hall.
 struct NapoleonTV: View {
     @State private var id:String
+    private let wars:Bool
     @AppStorage("languageDE") private var de=Lang.preferred
-    init(id:String) {_id=State(initialValue:id)}
+    init(id:String,wars:Bool=false) {_id=State(initialValue:id);self.wars=wars}
     var body: some View {
-        let tr=Lang(de:de),all=NapoleonPiece.all
+        let tr=Lang(de:de),all=wars ? NapoleonPiece.wars:NapoleonPiece.all
         Group {
             if let at=all.firstIndex(where:{ $0.id==id }) {page(all[at],at,all,tr)}
             else {ContentUnavailableView(tr("Page not available","Seite nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
-            .onAppear {Music.shared.set(.init(area:"N",from:1800,to:1815))}
+            .onAppear {Music.shared.set(wars ? .init(area:"1",from:1914,to:1918):.init(area:"N",from:1800,to:1815))}
     }
     private func page(_ p:NapoleonPiece,_ at:Int,_ all:[NapoleonPiece],_ tr:Lang)->some View {
         // The picture is as large as its wall lets it be; a portrait is never drawn much larger than its file.
@@ -57,7 +60,9 @@ struct NapoleonTV: View {
         return HStack(spacing:0) {
             ZStack {
                 RadialGradient(colors:[Color(hex:p.wall).mix(with:.white,by:0.2),Color(hex:p.wall).mix(with:.black,by:0.15)],center:.center,startRadius:0,endRadius:800)
-                GiltFrame {DrawingImage(file:p.picture,size:1800,ground:.clear).frame(width:high*p.ratio,height:high)}.id(p.id)
+                if wars {
+                    DrawingImage(file:p.picture,size:1800,ground:.clear).frame(width:high*p.ratio,height:high).padding(16).background(Color(hex:"#1d1c1a"),ignoresSafeAreaEdges:[]).shadow(color:.black.opacity(0.5),radius:18,y:14).id(p.id)
+                }else {GiltFrame {DrawingImage(file:p.picture,size:1800,ground:.clear).frame(width:high*p.ratio,height:high)}.id(p.id)}
             }.frame(width:1120).accessibilityElement().accessibilityLabel(tr(p.name))
             VStack(alignment:.leading,spacing:18) {
                 HStack(spacing:14) {

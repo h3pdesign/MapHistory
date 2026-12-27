@@ -126,6 +126,13 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
   }
   assert.ok(voyage.count>before)
   assert.deepEqual(errors,[])
+  // The small maps of the World Wars, on a canvas with a size of its own: the first call loads, the next one draws.
+  for(const war of ['ww1','ww2']){
+    const order=JSON.stringify({war,at:8,frame:'europe',german:false,wide:757,high:443,dense:2.8}),before=count
+    atlas.war(order)
+    for(let i=0;i<5;i++)await new Promise(done=>setImmediate(done))
+    assert.equal(atlas.war(order),true,war+' '+errors.join(' '));assert.ok(count>before)
+  }
 })
 
 test('the Apple TV bundle of the engines draws and moves every machine of the website',async t=>{
