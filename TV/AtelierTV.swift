@@ -56,7 +56,7 @@ import SwiftUI
     /// Seconds a chapter lasts, so that it can be read.
     private func length(_ i:Int)->Double {
         let s=story.steps[i],n=german ? 1:0
-        return max(9,3+0.06*Double(s.title[n].count+s.text[n].count+s.easel[n].count))
+        return max(9,3+0.06*Double(s.title[n].count+s.text[n].count+s.easel[n].count+(s.detail?[n].count ?? 0)))
     }
     var share:Double {min(1,time/length(step))}
     func go(_ i:Int) {
@@ -246,8 +246,14 @@ struct AtelierPage: View {
                     Text(tr(step.year)).font(.caption24).foregroundStyle(Color.accent)
                     Text(tr(step.title)).font(.story(40)).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("chapter")
                     Text(tr(step.text)).font(.system(size:26)).lineSpacing(5).fixedSize(horizontal:false,vertical:true)
+                    if let detail=step.detail {
+                        VStack(alignment:.leading,spacing:3) {
+                            Text(tr(model.step==0 ? ["The painting","Das Bild"]:["Good to know","Gut zu wissen"])).font(.system(size:20,weight:.semibold)).foregroundStyle(Color.accent)
+                            Text(tr(detail)).font(.system(size:22)).lineSpacing(3).fixedSize(horizontal:false,vertical:true).accessibilityIdentifier("chapterDetail")
+                        }.padding(.top,6)
+                    }
                 }.padding(.top,10)
-                map(step).frame(minHeight:220,maxHeight:.infinity)
+                map(step).frame(minHeight:150,maxHeight:.infinity)
                 if let note=step.origin==true ? ["The lines show where the material came from, not its route.","Die Linien zeigen die Herkunft des Materials, nicht seinen Weg."]:step.note {
                     Text(tr(note)).font(.system(size:19)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)
                 }

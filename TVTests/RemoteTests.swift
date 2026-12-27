@@ -631,6 +631,7 @@ final class RemoteTests: XCTestCase {
         remote.press(.playPause)
         sleep(1)
         XCTAssertEqual(play.label,"Play")
+        XCTAssertTrue(app.staticTexts["chapterDetail"].exists,"The words on the painting are missing")
         let first=chapter.label
         focus(app.buttons["nextChapter"],.right,in:app)
         remote.press(.select);remote.press(.select)
