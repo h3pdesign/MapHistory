@@ -3,7 +3,21 @@ import {shapes,materials,lean} from './battleGrowth.js'
 
 // What was built on a beach against a landing: rows of obstacles before the high-water line, and bunkers behind it.
 // They are drawn larger than they were, like the troops. One unit of the plan at Omaha is 7.3 m.
+// And the wooden bridge of a battle for a river, as long as it was but broad enough for the figures.
 const iron='#5a4f46',wood='#6e5c45',concrete='#a29d90'
+export const bridgeWide=17
+/** A bridge along x with its middle on the ground there, in units of the plan: [body, colour] for each part. */
+export function bridgeParts(long,wide=bridgeWide){
+  const list=[],box=(l,h,w,x,y,z,colour)=>list.push([new T.BoxGeometry(l,h,w).translate(x,y,z),colour]),n=Math.round(long/7),bays=Math.round(long/9)
+  // Planks in two tones, then the rails and the piles in rows
+  for(let i=0;i<n;i++)box(long/n*.93,.35,wide,(i+.5)/n*long-long/2,.1,0,i%2?'#9a7d57':'#8d714d')
+  for(const z of [-1,1]){
+    box(long,.6,.5,0,-.35,z*wide*.42,'#5f4a33');box(long,.3,.3,0,2.3,z*wide*.49,'#7b6040')
+    for(let i=0;i<=bays;i++){const x=(i/bays-.5)*long*.99;box(.4,2.4,.4,x,1.2,z*wide*.49,'#6b5238');box(.8,9,.8,x,-4.6,z*wide*.44,'#54412d')}
+  }
+  for(let i=0;i<=bays;i++)box(.7,.7,wide*.96,(i/bays-.5)*long*.99,-.9,0,'#54412d')
+  return list
+}
 const beam=(s,from,to,thick,colour)=>{
   const a=new T.Vector3(...from),b=new T.Vector3(...to),way=b.clone().sub(a)
   return s.add(new T.BoxGeometry(thick,way.length(),thick).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),way.clone().normalize())).translate(...a.add(b).multiplyScalar(.5).toArray()),colour)
@@ -23,9 +37,10 @@ const forms={
 /**
  * @param line the high-water line from west to east in units of the plan, the sea north of it
  * @param bunkers places of the strongpoints
+ * @param bridge its two ends [x, y, x, y]
  */
-export function works(scene,uniforms,{at,line,bunkers}){
-  const lots={hedgehog:[],ramp:[],gate:[],bunker:[]},steps=[],meshes=[],[solid,shadow]=materials(uniforms,false),trash=[solid,shadow]
+export function works(scene,uniforms,{at,line=[],bunkers=[],bridge}){
+  const lots={hedgehog:[],ramp:[],gate:[],bunker:[],bridge:[]},steps=[],meshes=[],[solid,shadow]=materials(uniforms,false),trash=[solid,shadow]
   // One place for each unit of the line, with the way out to sea
   for(let i=1;i<line.length;i++){
     const [x,y]=line[i-1],[dx,dy]=[line[i][0]-x,line[i][1]-y],long=Math.hypot(dx,dy)
@@ -46,10 +61,15 @@ export function works(scene,uniforms,{at,line,bunkers}){
     const near=steps.reduce((a,b)=>Math.hypot(b[0]-x,b[1]-y)<Math.hypot(a[0]-x,a[1]-y)?b:a)
     lots.bunker.push([x,y,Math.atan2(near[3],near[2])])
   }
-  const size={hedgehog:1.7,ramp:1.8,gate:1.9,bunker:4}
+  if(bridge){const [x,y,x1,y1]=bridge;lots.bridge.push([(x+x1)/2,(y+y1)/2,Math.atan2(y1-y,x1-x)])}
+  const size={hedgehog:1.7,ramp:1.8,gate:1.9,bunker:4,bridge:1}
   for(const name in lots){
-    const s=shapes();forms[name](s)
-    const solidForm=s.made(),list=lots[name],iAt=new T.InstancedBufferAttribute(new Float32Array(list.flatMap(([x,y,turn])=>[...at([x,y]),size[name],turn])),4),iTint=new T.InstancedBufferAttribute(new Float32Array(list.length*3).fill(1),3)
+    const list=lots[name]
+    if(!list.length)continue
+    const s=shapes()
+    if(name==='bridge')for(const part of bridgeParts(Math.hypot(bridge[2]-bridge[0],bridge[3]-bridge[1])+4))s.add(...part)
+    else forms[name](s)
+    const solidForm=s.made(),iAt=new T.InstancedBufferAttribute(new Float32Array(list.flatMap(([x,y,turn])=>[...at([x,y]),size[name],turn])),4),iTint=new T.InstancedBufferAttribute(new Float32Array(list.length*3).fill(1),3)
     for(const [g,material,order] of [[solidForm,solid,0],[lean(solidForm,true),shadow,1]]){
       g.setAttribute('iAt',iAt);g.setAttribute('iTint',iTint);g.instanceCount=list.length
       const mesh=new T.Mesh(g,material)

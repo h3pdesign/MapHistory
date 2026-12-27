@@ -2,9 +2,11 @@ import * as T from 'three'
 import {fetch} from '../files.js'
 import {along} from '../battles/path.js'
 import {airAt,sceneOf} from '../battles/scenes.js'
+import {onBridge} from '../battles/ranks.js'
+import {bridgeParts,bridgeWide} from '../battleWorks.js'
 import {apart,clamp,dice,frame,many,rad,smooth} from './table.js'
 import {cloth,clothForm,eagled,flagFor} from '../battles/flags.js'
-import {boat,cannon,craft,eagleTop,flame,foot,house,parachute,pole,rider,tank,tree,wool} from './tin.js'
+import {boat,cannon,craft,eagleTop,flame,foot,house,painted,parachute,pole,rider,tank,tree,wool} from './tin.js'
 
 // A land battle on a table, twelve units wide: the measured heights, woods, villages and water of the 3D battle as a painted landscape,
 // and the formations of src/battles as tin figures where they stood in each phase.
@@ -41,8 +43,9 @@ export async function landTable(data,{text,first}){
   const last=u=>u[5]??13,at=(u,t)=>t>last(u)?null:along(u[3],Math.max(start,t))
   // The part of the plan where the troops stand in any phase
   // Single troops that come from far away or flee do not widen it.
-  let x0,y0,x1,y1
-  {
+  // look.table names the part itself where one spot decided everything.
+  let [x0,y0,x1,y1]=look.table||[]
+  if(!look.table){
     const xs=[],ys=[],sort=list=>list.sort((a,b)=>a-b)
     for(const u of units)for(let t=start;t<=end;t+=.5){const p=at(u,t);if(p&&(clashes.some(([from,to])=>t>=from-.5&&t<=to))){xs.push(p[0]);ys.push(p[1])}}
     sort(xs);sort(ys);x0=xs[xs.length*.04|0];x1=xs[xs.length*.96|0];y0=ys[ys.length*.04|0];y1=ys[ys.length*.96|0]
@@ -117,6 +120,10 @@ export async function landTable(data,{text,first}){
   }
   // Churches stand where the plan has one: a point of pure green in the picture of the land.
   if(look.houses!=='mud'&&!look.old)for(let i=0;i<cover.data.length;i+=4)if(cover.data[i+1]===255&&!cover.data[i]&&!cover.data[i+2]){const [x,z]=to([(i/4%cover.width+.5)/cover.width*1200,((i/4/cover.width|0)+.5)/cover.height*H]);if(Math.abs(x)<W/2-.15&&Math.abs(z)<D/2-.15){for(let k=homes.length;k--;)if(Math.hypot(homes[k].x-x,homes[k].z-z)<.2)homes.splice(k,1);homes.push({x,z,size:.17,turn:.2,church:true});for(const [dx,dz,turn] of [[.2,.13,1.2],[-.19,.16,.1],[.08,-.2,.3]]){const X=x+dx,Z=z+dz;if(Math.abs(X)<W/2-.12&&Math.abs(Z)<D/2-.12&&covered(...plan2(X,Z),2)<90&&homes.every(o=>o.church||Math.hypot(o.x-X,o.z-Z)>.17))homes.push({x:X,z:Z,size:.14,turn})}}}
+  if(look.works?.bridge){
+    const [a,b,c,d]=look.works.bridge,[x,z]=to([(a+c)/2,(b+d)/2]),long=Math.hypot(c-a,d-b)+4
+    many(group,keep(painted(bridgeParts(long,Math.max(bridgeWide,.42*F/k)))),matt,[[x,ground(x,z),z,-Math.atan2(d-b,c-a),k]])
+  }
   // The figures: for each kind of figure and army one form
   const shapes=new Map(),dressOf=a=>look.dress[a]||look.dress[0]
   function shape(kind,a){
@@ -142,15 +149,17 @@ export async function landTable(data,{text,first}){
       if(!Array.isArray(goal)||goal.length!==2||typeof goal[0]!=='number'){let near=1e9;for(const q of all)if(q.u[0]!==u[0]){const f=Math.hypot(q.p[0]-p[0],q.p[1]-p[1]);if(f<near){near=f;goal=q.p}}}
       o.turn=goal&&typeof goal[0]==='number'?-Math.atan2(goal[1]-p[1],goal[0]-p[0]):0
     }
+    for(const o of all)if(onBridge(look.works?.bridge,o.p)&&o.u[1]==='Infantry')o.fixed=[o.x,o.z]
     apart(all,[W-.3,D-.3])
+    for(const o of all)if(o.fixed)[o.x,o.z]=o.fixed
     // All flags stream with the same wind, so that they can be read from the front.
     const r=dice(97+i),flown=new Map(),tops=[],hoist=(key,[X,Y,V],turn,size,high)=>{const c=Math.cos(turn),s=Math.sin(turn),x=X+(pole.x*c+pole.z*s)*size,z=V+(-pole.x*s+pole.z*c)*size,y=Y+(high-.03)*size;if(!flown.has(key))flown.set(key,[]);flown.get(key).push([x,y,z,.16+(r()-.5)*.3,size*.95]);if(eagled(key))tops.push([x,Y+high*size,z,.16,size*1.15])}
     for(const o of all){
-      const {u:[a,type],x,z:Z,turn}=o,c=Math.cos(turn),s=Math.sin(turn),place=(f,w)=>{const X=clamp(x+f*c+w*s,-W/2+.06,W/2-.06),V=clamp(Z-f*s+w*c,-D/2+.06,D/2-.06);return [X,ground(X,V),V]},[n,m]=files[type]||files.Infantry,d=dressOf(a)
+      const {u:[a,type],x,z:Z,turn}=o,c=Math.cos(turn),s=Math.sin(turn),place=(f,w)=>{const X=clamp(x+f*c+w*s,-W/2+.06,W/2-.06),V=clamp(Z-f*s+w*c,-D/2+.06,D/2-.06);return [X,ground(X,V),V]},[n,m]=o.fixed?[3,5]:files[type]||files.Infantry,d=dressOf(a)
       const horse=type==='Cavalry',key=flagFor(id,o.u),gap=F*(type==='Armour'?.42:horse?.2:type==='Artillery'?.4:.15),rank=F*(horse?.47:.19)
       if(type==='Ships'){const p=place(0,0);p[1]=Math.max(p[1],0);put('ship',0,[...p,turn+.35,.3]);continue}
       // Those still on the water sit in their boats.
-      if(type!=='Artillery'&&covered(...plan2(x,Z),2)>128&&look.works){for(const w of [-.28,0,.28]){const p=place((w?-.12:.1),w);p[1]=Math.max(p[1],0)+.01;put('boat',a,[...p,turn,.27])}continue}
+      if(type!=='Artillery'&&covered(...plan2(x,Z),2)>128&&look.works?.line){for(const w of [-.28,0,.28]){const p=place((w?-.12:.1),w);p[1]=Math.max(p[1],0)+.01;put('boat',a,[...p,turn,.27])}continue}
       for(let j=0;j<m;j++)for(let f=0;f<n;f++){
         const flag=key&&(type==='Infantry'||type==='Airborne'||horse)&&j===(horse?0:1)&&f===n>>1,kind=horse?(flag&&key!=='signum'?'guide':'horse'):type==='Artillery'?'gun':type==='Armour'?'tank':type==='Archers'?'bow':flag?key==='signum'?key:'flag':d.pikes&&j&&f%2?'pike':'man'
         const p=place(((m-1)/2-j)*rank+(r()-.5)*.02*F,(f-(n-1)/2)*gap+(r()-.5)*.018*F)

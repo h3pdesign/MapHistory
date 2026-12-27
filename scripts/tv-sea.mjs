@@ -353,6 +353,9 @@ export async function packSea(out,battles,shaders,models={},measured={}){
         swap(bare(stand[1]),['int kind=int(vKind+.5);','int kind=int(vKind+.5);if(kind>20){vec4 s=texture2D(uSide,vUv2);gl_FragColor=vec4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}'],
           ['void main(){','varying vec4 vGlow,vLamp,vShine;\nvoid main(){'],
           ['  else if(kind==18)gloss=1.6;','  else if(kind==20){c*=texture2D(uSide,q).rgb;gloss=.05;}\n  else if(kind==18)gloss=1.6;'],
+          // Metal shows the room it stands in more than its own colour: a dark floor, bright walls and windows above.
+          ['vec3 colour=c*(','vec3 colour=(kind==6?.4:1.)*c*('],
+          ['colour+=c*skyColour(vec3(r.x,abs(r.y),r.z))*.55;','float pane=smoothstep(.45,.7,r.y)*smoothstep(.15,.5,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);colour+=c*(mix(uHorizon*.1,uHorizon*.55+uZenith*.35,smoothstep(-.35,.8,r.y))+pane*uHorizon*.55);'],
           [end,`  vec3 lamp=vLamp.xyz-vWorld;float away=max(length(lamp),.04);
   colour+=vGlow.xyz*(kind==20?texture2D(uSide,q).rgb:vec3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
   gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));`])]

@@ -165,7 +165,6 @@
 @media(min-width:1000px){.cities3d:is(.stories,.four) ol{grid-template-columns:repeat(4,1fr)}}
 .cities3d.row ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
-.cities3d.row.castles3d li{flex-basis:288px}
 .cities3d.row strong{margin-top:8px;font-size:14px}
 /* The battles as tables, in two rows that scroll sideways together. */
 .wide.battles ul:not([hidden]){grid-template:repeat(2,auto)/none;grid-auto-flow:column;grid-auto-columns:214px;justify-content:start;gap:14px 12px;padding:16px 20px 18px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
@@ -177,7 +176,7 @@
 .battles.cities3d small{white-space:nowrap}
 .engines .engineDrawing{aspect-ratio:16/10;border-radius:8px;touch-action:auto}
 .engines .engineDrawing .part{cursor:inherit}
-@media(max-width:700px){.cities3d ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}.cities3d li{flex:0 0 78%;scroll-snap-align:start}.cities3d.row li,.cities3d.row.castles3d li{flex-basis:62%}}
+@media(max-width:700px){.cities3d ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}.cities3d li{flex:0 0 78%;scroll-snap-align:start}.cities3d.row li{flex-basis:62%}}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
 :is(.sectionCards,#art) .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
 .feature .show{position:relative}
@@ -203,6 +202,10 @@
 .feature li a{display:block;color:inherit;text-decoration:none}
 .feature li img{display:block;width:100%;height:96px;border-radius:7px;object-fit:cover;object-position:50% 25%;transition:filter .15s}
 .feature .now img{outline:2px solid #e9b45f;outline-offset:2px}
+.castles3d .about nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px}
+.castles3d .about nav a{color:#e9c890;text-underline-offset:3px}
+.castles3d li{flex-basis:196px}
+.castles3d li img{height:122px;object-position:50%}
 .feature li a:hover img{filter:brightness(1.16)}
 .feature li strong,.feature li small{display:block;overflow:hidden;font-size:12.5px;font-weight:600;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
 .feature li strong{margin-top:7px}

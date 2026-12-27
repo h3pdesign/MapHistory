@@ -3,6 +3,8 @@
 import * as T from 'three'
 import {buildInvention} from '../inventions/index.js'
 import {start} from '../inventions/use.js'
+import {buildObject} from '../napoleonMuseum/models.js'
+import {say} from '../labs/bench.js'
 import {modelKit,tint,METAL,PAINT,SIDE,WOOD} from '../modelKit.js'
 import {flush} from './canvas.js'
 import {FINE,LACQUER,give,plate,reliefs,sheets,show} from './stand.js'
@@ -17,7 +19,20 @@ let model=null,items=[],off=null,lamps=[],numbers=null,before=null,painted=new M
 
 /** Builds the model and gives what the app needs to know of it. bench is that of src/labs/bench.js. */
 export async function invention(id,title,sub){
-  const made=await buildInvention(id)
+  return stand(await buildInvention(id),title,sub)
+}
+/** An object of the Napoleon museum. Only the arms of the telegraph can be moved. */
+export async function object(id,title,sub){
+  const made=await buildObject(id)
+  // The beam of the telegraph and its arms rise far above the mast.
+  if(made.send)made.box.max.y+=.6
+  made.use=bench=>{
+    if(made.send)for(const [i,...words] of [[1,'One arm','Ein Arm'],[0,'Beam','Balken'],[2,'Other arm','Anderer Arm']])bench.button(say(...words),()=>made.send(i,1))
+    return made.run
+  }
+  return stand(made,title,sub)
+}
+function stand(made,title,sub){
   return bench=>{
     endInvention()
     model=made

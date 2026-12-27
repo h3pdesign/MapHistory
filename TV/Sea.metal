@@ -2617,11 +2617,11 @@ void paint(){
   else c*=.9+.2*grain.z;
     float lit=sunlit(vWorld+n*.0035*light_.uSpan),d=dot(n,light_.uSun);
   float3 ambient=mix(light_.uHorizon*float3(.26,.28,.28),light_.uZenith*.45+light_.uHorizon*.5,n.y*.5+.5);
-  float3 colour=c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
+  float3 colour=(kind==6?.4:1.)*c*(light_.uSunColour*(max(d,0.)*lit+max(-d,0.)*through*mix(.45,1.,lit))+ambient*(1.+through*.25));
   float edge=pow(1.-max(dot(n,view),0.),4.);
   colour+=light_.uSunColour*pow(max(dot(n,normalize(light_.uSun+view)),0.),kind==6?60.:30.)*gloss*lit*.12;
   if(kind==18){float3 r=reflect(-view,n);colour+=skyColour(float3(r.x,abs(r.y),r.z))*(.05+.6*edge);}
-  if(kind==6){float3 r=reflect(-view,n);colour+=c*skyColour(float3(r.x,abs(r.y),r.z))*.55;}
+  if(kind==6){float3 r=reflect(-view,n);float pane=ramp(.45,.7,r.y)*ramp(.15,.5,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);colour+=c*(mix(light_.uHorizon*.1,light_.uHorizon*.55+light_.uZenith*.35,ramp(-.35,.8,r.y))+pane*light_.uHorizon*.55);}
   colour+=light_.uHorizon*edge*gloss*.1+c*flashAt(vWorld)*float3(1.2,.6,.2);
   #ifdef LINES
   colour=c*(light_.uSunColour*.35+light_.uHorizon*.5);
