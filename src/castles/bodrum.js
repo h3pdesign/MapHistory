@@ -14,6 +14,7 @@ const WEST=[[-43,-31,17.5],[-78.4,43.4,17.5]],SOUTH=[[-69,59.4,19],[-51,66.4,20.
 const MAIN=[...WEST,[-84.6,52.4],...SOUTH,...EAST,...NORTHEAST.slice(1),...NORTH.slice(1,-1)].map(p=>p.slice(0,2)),TOP=[[-9,20],[45,34],[45,86],[-9,76]]
 const BATTERY=[[-84,50],[-91.4,60.6],[-53.2,73.4],[-51,66.6],[-69,59.4]],MOAT=[[-43.4,-31.6],[-78.6,43],[-88,40],[-98,20],[-59,-39],[-52,-52],[-36,-60],[4,-42],[14,-56],[32,-61],[84,-39],[80,-28],[29,-48.6],[18.6,-46.6],[5.2,-29],[-31,-47],[-44.6,-41.8],[-48.4,-34]]
 export function land(x,z,natural){
+  if(Math.hypot(x,z)>=890&&natural<1)return -8
   if(!within(COAST,x,z)&&Math.hypot(x,z)<900)return -1.2-Math.min(6,apart(COAST,x,z)*.16)
   if(within(MAIN,x,z)){const d=within(TOP,x,z)?0:apart(TOP,x,z);return apart(MAIN,x,z)<3?3:Math.max(12,25-d*.37)}
   if(within(BATTERY,x,z))return 4
