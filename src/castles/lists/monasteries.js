@@ -1,0 +1,6 @@
+// Monasteries. Their plans stand in src/plans.js, for the map of castles does not show them.
+export default [
+  ['montsaintmichel','montsaintmichel',['Mont-Saint-Michel','Mont-Saint-Michel'],['France','Frankreich'],[1023,1897],['An abbey stacked on a rock in the sea: three storeys of Gothic halls, a village on the slope and walls that held out for eleven years.','Eine Abtei, auf einen Felsen im Meer getürmt: drei Geschosse gotischer Säle, ein Dorf am Hang und Mauern, die elf Jahre standhielten.'],()=>import('../montsaintmichel.js')],
+  ['maulbronn','maulbronn',['Maulbronn Monastery','Kloster Maulbronn'],['Germany','Deutschland'],[1147,1588],['A Cistercian abbey with everything still in place: church, cloister, fountain house and a farm court of half-timbered houses.','Eine Zisterzienserabtei, bei der noch alles steht: Kirche, Kreuzgang, Brunnenhaus und ein Wirtschaftshof mit Fachwerkhäusern.'],()=>import('../maulbronn.js')],
+  ['melk','melk',['Melk Abbey','Stift Melk'],['Austria','Österreich'],[1702,1736],['A Baroque palace of the Benedictines on a rock above the Danube, with twin towers, a dome and a front 362 metres long.','Ein barockes Schloss der Benediktiner auf einem Felsen über der Donau, mit zwei Türmen, Kuppel und einer 362 Meter langen Front.'],()=>import('../melk.js')]
+]

@@ -1503,8 +1503,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     else if(place?.length===2&&place.every(Number.isFinite))camera(...place,40)
   }
   // The ground plan of a castle in 3D, or its surroundings if it has none.
-  async function openCastle(id){
-    const [place]=await Promise.all([import('./castleNear.js').then(m=>m.castleOnMap(id)),openYears('ã')])
+  async function openCastle(id,theme='ã'){
+    const [place]=await Promise.all([import('./castleNear.js').then(m=>m.castleOnMap(id)),openYears(theme)])
     if(!visible||!place)return
     if(place.plan)openPlan(place.plan)
     else camera(...place.points,400)

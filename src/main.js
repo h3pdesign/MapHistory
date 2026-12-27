@@ -153,7 +153,7 @@ const openers={
       const [file,id]=query(link).get('days').split(':')
       return atlas.openDays(query(link).get('area'),file,id,+query(link).get('moment'))
     }
-    if(query(link).has('castle'))return atlas.openCastle(query(link).get('castle'))
+    if(query(link).has('castle'))return atlas.openCastle(query(link).get('castle'),query(link).get('area')||undefined)
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     if(query(link).has('home')){
       pick('historyArea','ģ')
