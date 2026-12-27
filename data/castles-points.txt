@@ -9,3 +9,4 @@ valkhof 5.8703 51.848 nijmegen
 montoire 0.8572 47.75
 orangerieschloss 13.0298 52.4053 potsdam
 escorial -4.1475 40.5891 escorial
+tomar -8.41895 39.6036 tomar
