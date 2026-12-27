@@ -219,10 +219,10 @@ const OFFICES={
 
 /**
  * A castle from the survey. look: the style for measured(); woods: [number of trees, share of firs]; more: draws what the survey
- * leaves out, with (k, ground, props, buildings); level: the ground inside a ring, [[ring, height]]; office: the state, if not Bavaria.
+ * leaves out, with (k, ground, props, buildings); level: the ground inside a ring, [[ring, height]], the height also a function of (x, z, natural); office: the state, if not Bavaria.
  */
 export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
-  const land=(x,z,natural)=>{for(const [ring,y] of level||[])if(within(ring,x,z))return y;return natural}
+  const land=(x,z,natural)=>{for(const [ring,y] of level||[])if(within(ring,x,z))return typeof y==='function'?y(x,z,natural):y;return natural}
   return {
     usual:castle.stages.at(-1)[0],seed:5,reach:120,dem:castle.id,farthest:1200,haze:.0001,air:['#7fa8d2','#dbe4e8'],sun:[215,42],
     soil:{uGrass:'#586f3b',uDry:'#78854c',uSoil:'#776c55',uRock:'#8f8a7f',uTree:'#3a5230'},land,themes:[['A',['Germany','Deutschland']]],

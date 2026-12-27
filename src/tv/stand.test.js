@@ -7,10 +7,12 @@ import {packMaps} from '../../scripts/tv-maps.mjs'
 import {planeModels} from '../airRegister.js'
 import {airships} from '../airships.js'
 import {landModels} from '../land/register.js'
+import {trainModels} from '../trains/data.js'
+import {carModels} from '../cars/data.js'
 import {sizes} from '../voyageModels.js'
 
 // A stand whose drawing fails leaves only the still picture on the page, without a word to anybody.
-test('the Apple TV app can build every tank, gun, unit, aircraft and vessel on her stand',async t=>{
+test('the Apple TV app can build every tank, gun, unit, aircraft, train, car and vessel on her stand',async t=>{
   const out=await mkdtemp(tmpdir()+'/tv-')
   t.after(()=>rm(out,{recursive:true}))
   await packMaps(out)
@@ -23,7 +25,7 @@ test('the Apple TV app can build every tank, gun, unit, aircraft and vessel on h
   vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
   const atlas=vm.runInContext('atlas',world),failed=[],slow=[]
   // All of them take two minutes, so the build tries every sixth on land. ALL=1 node --test src/tv/stand.test.js takes them all.
-  const all=process.env.ALL,orders=[...landModels.filter((m,i)=>all||i%6===0).map(m=>({land:m.id})),...planeModels.map(m=>({land:m.id})),...Object.keys(airships).map(id=>({land:'air-'+id})),...Object.keys(sizes).map(name=>({name}))]
+  const all=process.env.ALL,orders=[...landModels.filter((m,i)=>all||i%6===0).map(m=>({land:m.id})),...planeModels.map(m=>({land:m.id})),...Object.keys(airships).map(id=>({land:'air-'+id})),...[...trainModels,...carModels].map(m=>({land:m.id})),...Object.keys(sizes).map(name=>({name}))]
   assert.ok(orders.length>250)
   for(const order of orders){
     meshes=new Set();paints=new Set();lost=false

@@ -18,10 +18,33 @@ import numpy as np
 from PIL import Image
 from art_hang import ROOT,read
 
-# Pale parts keep more of a soft mask, and what is left of a rock or pedestal goes: x and y as shares of the picture.
+# Pale parts keep more of a soft mask, and what is left of a rock, a wall or a lamp goes: x and y in hundredths of the picture.
 SOFT={'phidias-athena-parthenos':.12}
-AWAY={'exekias-dionysus-cup':[[(0,.9),(.62,.9),(.62,1),(0,1)],[(.9,.2),(1,.2),(1,.8),(.9,.8)]],
- 'giovanni-pulpit-of-santandrea':[[(0,0),(.2,0),(.2,.3),(.215,.42),(.215,.52),(0,.52)]]}
+AWAY={
+ 'exekias-dionysus-cup':['0,90 62,90 62,100 0,100','90,20 100,20 100,80 90,80'],
+ 'giovanni-pulpit-of-santandrea':['0,0 20,0 20,30 21.5,42 21.5,52 0,52','20.5,21 23.4,21 23.8,23.4 21.5,24.8 20.5,24.5','70.6,17 74,17 74,21 71.5,20 70.6,19.3','69.3,52.5 71.2,52 71.2,57 68.4,57 68.4,54','81,74 100,74 100,83 86,83 81.5,79','0,95 100,95 100,100 0,100'],
+ 'bernini-apollo-and-daphne':['0,92.3 12,92.3 46,95 55,95 90,92.3 100,92 100,100 0,100','20,59 23.8,59 24,61.5 26.5,63 26.5,69 20,69'],
+ 'lysippos-farnese-hercules':['41,84 52.4,84 52.4,88 50,91.9 41,91.9'],
+ 'houdon-voltaire-seated':['84,75 96.5,75.3 96.5,84.3 85,84.8 84.3,80'],
+ 'cellini-perseus-with-the-head-of-medusa':['52.8,41 100,5 100,13.5 53,45','51,15 51,22 53,24 56.5,22.8 59.5,19 64.5,12.5 65,9 60,10'],
+}
+# Pedestals, rocks and pillars that the program takes for the room, drawn by hand.
+ALSO={
+ 'cellini-perseus-with-the-head-of-medusa':['34,90 67,89.5 70,100 31,100'],
+ 'lysippos-farnese-hercules':['76,57 82,57 87,70 75,70','64,70 88,70 91,73 92,76.5 62,76.5','52,76.5 57,76.2 62,74.6 75,75 88,75 92,76.5 93,80 94,84 95.5,86 96,89 96.3,91.5 95.7,100 20,100 20,96.5 24,94.5 30,95 31,91.5 40,92 50,92 52,89 53,86 53,82 51.5,79'],
+ 'ancient-laocoon-and-his-sons':['8.6,97.6 8.6,93.6 10.8,92.2 10.8,88 12.3,86.5 12.3,83 17,82.6 17.2,80.5 24,79 25,75 29,70.5 52,72 55.5,72 55.5,82 61.2,82.3 61.2,89 87,89.5 90.6,93.6 90.4,97.6'],
+ 'houdon-voltaire-seated':['66,78 80,73 83,75.5 84,80 84.8,85 70,86','4.3,70.5 10,70.4 11,71.5 16,70.4 19,78.5 26,85 80,86 85,84.9 95.6,84.6 96.2,86 95.2,89.7 88,91 80,92 70,93.7 60,95 50,96 33,97.9 30,95 20,86.7 10,78.7 4.3,74.2'],
+ 'phidias-athena-parthenos':['8.5,47 10.5,45.4 21.7,45.5 21.5,47.4 20.2,49.5 20.2,53.5 20.3,60 21.3,75 22.3,88 25,91.2 33,88.4 36,89.5 75,90 90,88.5 94,87.5 95,91 96.2,94.6 96.4,100 9.5,100 8.5,96 9.3,94.3 12,93 11.8,91 13.4,88 12.6,75 12,60 11.3,54 10.5,50'],
+ 'giovanni-pulpit-of-santandrea':['13.8,80.3 24,77.5 40,76.5 60,75 78.8,77 80.5,81 85,83.8 84,85.5 79.5,88.5 77,94.2 75.8,94.7 21,94.2 16.7,86.5'],
+ 'michelangelo-pieta':['10.5,77 11,74.5 20,72.5 26,71 40,78 70,79 77,76 84,77.5 85.5,81 87.5,84 90,85 90,87 12,86.8 10.5,83.5','16.3,57.8 21,58.5 23,60 22,71 20.3,69 18.6,62.5','75,57.5 82,58 82.4,62 80,66 82,70 76,72'],
+ 'ancient-the-four-tetrarchs':['65,76 71,76 71,70 75.5,70 76.2,73 80,75.3 86.5,75.8 88.2,78.5 88,80.8 84.5,83 81,86.2 80.5,87.8 75,89.5 69.5,91 60,92.3 60,88'],
+ 'bernini-apollo-and-daphne':['60,87.5 77,86.5 81.5,90 80,91 60,93','14,90.7 22,90.4 50,92 84,90.5 88.2,90.8 88.2,91.6 56,94.2 52,93.8 46,94.3 12.2,91.2'],
+}
+# Pale marble before the dark: all that is brighter than a number, within an outline.
+BRIGHT={
+ 'lysippos-apoxyomenos-the-scraper':(38,'0,0 100,0 100,100 0,100'),
+ 'bernini-apollo-and-daphne':(92,'56,8 62,5 67,3 70,3 78,7 81,10 80,13 77,14 70,20 66,21 58,19.5 58,17 54.5,14'),
+}
 CROP={'simone-annunciation':.965}
 # Hangings on a plain ground, which goes as it does around altarpieces.
 PLAIN={'medieval-the-lady-and-the-unicorn'}
@@ -30,9 +53,15 @@ def soft(work,folder):
     p=np.array(Image.open(folder/(work+'.png')).convert('RGBA'))
     a=p[...,3].astype(np.float32)/255
     h,w=a.shape
-    for shape in AWAY.get(work,[]):cv2.fillPoly(a,[np.array([(x*w,y*h) for x,y in shape],np.int32)],0)
+    for shape in AWAY.get(work,[]):cv2.fillPoly(a,[points(shape,w,h).astype(np.int32)],0)
     low=SOFT.get(work,.42)
     a=np.clip((a-low)/.46,0,1)
+    # The program leaves no colours where it sees the room.
+    if work in BRIGHT or work in ALSO:p[...,:3]=photograph(work)
+    if work in BRIGHT:
+        low,shape=BRIGHT[work];area=np.zeros((h,w),np.float32);cv2.fillPoly(area,[points(shape,w,h).astype(np.int32)],1)
+        a=np.maximum(a,area*np.clip((cv2.GaussianBlur(p[...,:3],(3,3),0).max(2).astype(np.float32)-low)/22,0,1))
+    for shape in ALSO.get(work,[]):cv2.fillPoly(a,[points(shape,w,h).astype(np.int32)],1,cv2.LINE_AA)
     # Specks and pieces of the room are smaller than the work.
     n,labels,stats,_=cv2.connectedComponentsWithStats((a>.5).astype(np.uint8))
     kept=np.isin(labels,[k for k in range(1,n) if stats[k,4]>stats[1:,4].max()*.03])
@@ -73,6 +102,7 @@ OUTLINE={
 }
 # What shows through the work: holes in the outline.
 HOLES={
+ 'medieval-bamberg-horseman':['31,60.7 36,59.9 45,60.2 52.5,59.8 53.4,62 52.5,70 52.8,75.2 36,75.9 34.5,74 31.5,70.5 28.5,67 28,64.5','20,68 23,66 23.5,68.5 28,71 31,75 31,76.1 21,76.1 19,73 18.5,70','57,61 58.8,60.5 58.3,66 59.2,73 58.7,74.6 57,74 56.1,71 56.4,66'],
  'ancient-boxer-at-rest':['47,51.3 58.3,50.8 61.1,52.5 60.7,57.5 61.4,61.5 60.8,63.9 53,62 50.6,60.6 50,57.5 48,53.3','52.1,31 55.1,36 56,38.8 56.3,41.6 53,41.9 45.6,42 45.6,38.5 49,35.2 51.2,32'],
  'canova-psyche-revived-by-cupids-kiss':['31.4,41 34,40.7 36.8,39.3 37.9,39.7 38.7,43.5 37.5,46 36.4,47.6 35.6,51 33.5,50 30.6,48 30.4,45','41.8,46 44.2,44.6 45.7,43.4 47.6,43.3 48.3,46 46.7,50.2 45.7,52.2 43.6,49.7 43,47.5','39.8,63.5 40.4,66 41.2,69.3 36.4,71.6 31.5,75 28,77.5 26,78.3 28.2,76.4 29.5,74 32.5,71.4 36.4,66.4','90.2,82.5 100,81.5 100,90 90,88','17,78 23,80.8 23.6,84.5 17,90'],
  'grunewald-isenheim-altarpiece':['24,70 79,70 79,71.5 24,71.5'],
