@@ -44,7 +44,7 @@ export function modelParts(stage,entry,figure){
   const card=make('div','partCard'),list=make('div','partKinds')
   let part=null
   card.hidden=true;card.setAttribute('aria-live','polite');list.setAttribute('role','group')
-  const marks=stage.parts.open(bodyOf(entry),hit=>choose(hit))
+  let marks=stage.parts.open(bodyOf(entry),hit=>choose(hit))
   function choose(next){
     part=next
     card.hidden=!part
@@ -56,7 +56,9 @@ export function modelParts(stage,entry,figure){
     card.scrollIntoView({block:'nearest'})
     stage.parts.light(m=>mark?m===mark?partWords[kind].family==='body'?.4:.62:0:m.kind===kind?.55:0)
   }
-  kindButtons(list,marks,t('Tap a part of the model, or choose one:','Tippen Sie auf ein Teil des Modells oder wählen Sie eines:'),choose);pressKind(list)
+  const offer=()=>{kindButtons(list,marks,t('Tap a part of the model, or choose one:','Tippen Sie auf ein Teil des Modells oder wählen Sie eines:'),choose);pressKind(list)}
+  offer()
+  stage.parts.changed=now=>{choose(null);marks=now;offer()}
   figure.firstElementChild.after(card);figure.append(list)
   figure.addEventListener('keydown',e=>{if(e.key==='Escape'&&part){e.preventDefault();e.stopPropagation();choose(null)}})
 }
