@@ -66,8 +66,10 @@ CAMPAIGNS=[
     ('raids','4,52.6,14','Raids on Britain 1915–1918','Angriffe auf Großbritannien 1915–1918',['yarmouth1915','london1915','mathy1915','strasser1918'],True),
     ('africa','27,30,5','To Africa 1917','Nach Afrika 1917',['africa1917'],True),
     ('berlin','11,50,14','Friedrichshafen to Berlin 1919','Friedrichshafen–Berlin 1919',['berlin1919'],False),
+    ('r34','-38,50,3','R 34 to America 1919','R 34 nach Amerika 1919',['atlantic1919'],False),
     ('ocean','-35,40,2.4','Across the Atlantic 1924–1937','Über den Atlantik 1924–1937',['america1924','america1928','hindenburg1937'],True),
     ('graf','20,40,1.4','Voyages of the Graf Zeppelin','Reisen des Graf Zeppelin',['orient1929','world1929','brazil1930','arctic1931'],True),
+    ('pole','-170,80,3','Over the North Pole 1926','Über den Nordpol 1926',['pole1926'],True),
     ('chicago','-40,20,1.6','To Chicago 1933','Nach Chicago 1933',['chicago1933'],False),
     ('radar','3,54.5,9','The last voyage 1939','Die letzte Reise 1939',['radar1939'],False),
 ]

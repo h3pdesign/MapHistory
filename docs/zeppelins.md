@@ -1,6 +1,6 @@
 # Zeppelins and airships
 
-The [zeppelin section](https://h3pdesign.github.io/MapHistory/#zeppelins) follows 18 flights between 1900 and 1939 in 3D over the relief of the Earth, shows 46 airships as models on a stand, and tells the lives of the ships and of six people.
+The [zeppelin section](https://h3pdesign.github.io/MapHistory/#zeppelins) follows 20 flights between 1900 and 1939 in 3D over the relief of the Earth, shows 46 airships as models on a stand, and tells the lives of the ships and of six people.
 
 Links: `#zeppelins?flight=orient1929` for one flight, `&fly` starts it, `?ship=lz129` and `?person=eckener` for the others, `?list=ships` or `?list=people` for a list.
 
@@ -37,7 +37,7 @@ The models: [airships.js](../src/airships.js) holds the measures of each ship, i
 ## Limits
 
 - Places, days and times come from the sources. Between them the way is drawn by hand. Reports of the raids often contradict each other, and the crews did not always know where they were.
-- Ships, their height and the mountains are drawn much larger than they were. Clouds, fields, woods and the finest grain of the ground are made up.
+- Ships, their height and the mountains are drawn much larger than they were. Clouds, fields, woods and the finest grain of the ground are made up. On the flight of the Norge snow and pack ice are drawn too; the floes are made up and the edge of the ice is a rough curve.
 - Day and night follow the time of the place. On journeys of several weeks it stays day.
 - The models follow published measures and photographs. Fittings such as struts, windows, engines, ladders and guns are placed by general knowledge and not after plans of the single ship. The same goes for the inside: number and place of rings, cells, tanks, cabins and furniture are estimated from the type. The ships of 1936 to 1940 carried swastikas on their fins. The models leave them out, and the texts say so.
 - The heights of the masts in Seville and Akron and of the low mast at Lakehurst in 1928 are estimated. For Staaken, Leningrad, Tempelhof, Rio in 1933 and Chicago no source says how the ship was held, so only a ground crew is shown. The shape of every mast and shed is simple.

@@ -323,7 +323,7 @@ struct Section: Identifiable {
     private static var zeppelins:Section {
         let data=ZeppelinData.shared
         return Section(id:"zeppelins",title:["Zeppelins","Zeppeline"],
-                text:["Fly along with the giants of the air: 18 flights over the landscape in 3D, 46 airships as models and the people behind them.","Mitfliegen mit den Riesen der Luft: 18 Fahrten über die Landschaft in 3D, 46 Luftschiffe als Modelle und die Menschen dahinter."],
+                text:["Fly along with the giants of the air: 20 flights over the landscape in 3D, 46 airships as models and the people behind them.","Mitfliegen mit den Riesen der Luft: 20 Fahrten über die Landschaft in 3D, 46 Luftschiffe als Modelle und die Menschen dahinter."],
                 route:.zeppelins(.init()),entries:[
                     Entry(title:["All airships","Alle Luftschiffe"],route:.zeppelins(.init(list:"ships"))),Entry(title:["The people","Die Menschen"],route:.zeppelins(.init(list:"people"))),
                     Entry(title:["On the map","Auf der Karte"],route:.history(area:ZeppelinData.area))]

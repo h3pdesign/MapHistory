@@ -24,7 +24,7 @@ const groups=[
 ]
 const cameras=[['follow',['Behind','Hinten'],['Behind the ship','Hinter dem Schiff']],['side',['Side','Seite'],['From the side','Von der Seite']],['front',['Front','Vorn'],['From the front','Von vorn']],['high',['Above','Oben'],['From high above','Von hoch oben']],['cabin',['Gondola','Gondel'],['From the gondola','Aus der Gondel']],['map',['Route','Route'],['The whole route','Die ganze Route']]]
 /** The history globe shows some of the flights as expeditions of Discovering the World. */
-const journeys={world1929:'zeppelin',africa1917:'l59-africa',america1924:'lz126-atlantic',america1928:'graf-america',orient1929:'graf-orient',brazil1930:'graf-brazil',arctic1931:'graf-arctic',hindenburg1937:'hindenburg',norge:'norge',italia:'italia'}
+const journeys={world1929:'zeppelin',africa1917:'l59-africa',america1924:'lz126-atlantic',america1928:'graf-america',orient1929:'graf-orient',brazil1930:'graf-brazil',arctic1931:'graf-arctic',hindenburg1937:'hindenburg',norge:'norge',pole1926:'norge',italia:'italia'}
 const number=(v,digits=0)=>v.toLocaleString(language==='de'?'de':'en',{maximumFractionDigits:digits})
 /** 1917-11-21 08:30 in words, as exact as it is given. */
 export function moment(s,lang=language){
@@ -230,7 +230,7 @@ export function createZeppelins(leave){
     pace.title=t('Speed','Tempo')
     range.setAttribute('aria-label',t('Moment of the flight','Zeitpunkt der Fahrt'))
     const held=holding(range)
-    range.oninput=()=>{scene.pause(true);scene.seek(range.value/1000*scene.playing.p.total)}
+    range.oninput=()=>{const at=range.value/1000;scene.pause(true);scene.seek(at*scene.playing.p.total)}
     name.textContent=of(f.n);shown=null
     const again=button('zepAgain',()=>{scene.seek(0);scene.pause(false)},icon(RotateCcw))
     again.title=t('From the beginning','Von vorn');again.setAttribute('aria-label',again.title)

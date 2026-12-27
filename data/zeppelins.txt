@@ -3,7 +3,8 @@
 # = id|number|group|name|German name|first flight|end|length m|diameter m|gas m3|engines|engines in German|km/h|people|people in German|picture and its source or -|source|address
 #   group: early, airline, war, ocean, others (ships of other builders), today, with the country behind it unless it is Germany. The models are in src/airships.js under the same id.
 # > id|airship|name|German name|years|kilometres|picture and its source or -|source|address     a flight
-#   war after the id: a raid. loop after the id: the flight can go on from its end.
+#   war after the id: a raid. loop after the id: the flight can go on from its end. gmt: all times are Greenwich time.
+#   ice: snow and pack ice of spring around the Pole, its edge drawn roughly.
 # @ id|name|German name|born and died|years in German|picture and its source|source|address     a person
 # s source|address                a further source
 # t English|German                 one line below the name
@@ -501,6 +502,37 @@ p L 70 leads five airships across the North Sea in daylight. A lightship off Nor
 . 2.5 53.25 Off the Norfolk coast~Vor der Küste von Norfolk|1918-08-05 20:10|They wait for the dark, but the lightship has already reported them.|Sie warten auf die Dunkelheit, doch das Feuerschiff hat sie schon gemeldet.
 . 0.95 53.05 Off Wells-next-the-Sea~Vor Wells-next-the-Sea|1918-08-05 22:20|Egbert Cadbury and Robert Leckie meet L 70 at 5,000 metres. A few shots are enough, and she falls burning into the sea with 22 men.|Egbert Cadbury und Robert Leckie treffen in 5.000 Metern Höhe auf L 70. Wenige Schüsse genügen, und sie stürzt mit 22 Mann brennend ins Meer.
 
+> atlantic1919 gmt|r34|First to America|Als Erste nach Amerika|1919|5800|-|E. M. Maitland, The Log of H.M.A. R 34, 1920|https://archive.org/details/logofhmarjourney00maitrich
+t The R 34 crosses the Atlantic from east to west|Die R 34 überquert den Atlantik von Ost nach West
+p No aircraft has yet flown from Europe to America against the wind when Major George Scott takes the British airship out. Her course is drawn after the positions in the log of General Maitland, who was on board. The times are Greenwich time.|Noch kein Luftfahrzeug ist gegen den Wind von Europa nach Amerika gefahren, als Major George Scott mit dem britischen Luftschiff aufbricht. Der Kurs folgt den Positionen im Bordbuch von General Maitland, der mitfuhr. Die Zeiten sind Greenwicher Zeit.
+. -2.72 55.99 East Fortune|1919-07-02 01:42|In the middle of the night the ground crew lets go. The ship is heavy with petrol.|Mitten in der Nacht lässt die Haltemannschaft los. Das Schiff ist schwer von Benzin.
+m hangar|At 1.23 the men have walked her out of her shed.|Um 1.23 Uhr haben die Männer sie aus der Halle geführt.
+. -3.42 56.02 Rosyth
+. -4.43 55.88 Inchinnan|1919-07-02 02:55|She passes over the works where she was built. Soon the air above Loch Lomond gives her some bumps.|Sie fährt über die Werft, in der sie gebaut wurde. Bald rütteln sie Böen über dem Loch Lomond.
+. -5.0 55.93
+. -6.2 55.4 Rathlin
+. -7.24 55.47 Inishtrahull|1919-07-02 05:25|The last land for more than two days.|Das letzte Land für mehr als zwei Tage.
+. -10.67 55.37
+. -16.2 54.2 The Atlantic~Atlantik|1919-07-02 14:00|A stowaway is found between the gas cells: William Ballantyne, who had to give up his place. Soon a kitten turns up in the keel as well.|Zwischen den Gaszellen findet sich ein blinder Passagier: William Ballantyne, der seinen Platz hatte abgeben müssen. Bald taucht im Kiel auch ein Kätzchen auf.
+. -18 53.83
+. -30.25 52.67 Mid-Atlantic~Mitten im Atlantik|1919-07-03 04:20|Tea is boiled over the exhaust pipe of an engine. The crew sleeps in hammocks in the keel.|Tee kocht über dem Auspuffrohr eines Motors. Die Besatzung schläft in Hängematten im Kiel.
+. -39.7 51.27
+. -43.5 50.8 In the squall~In der Sturmbö|1919-07-03 19:10|Wind of 45 knots, then a severe squall. The petrol goes down faster than planned.|Wind von 45 Knoten, dann eine schwere Bö. Das Benzin schwindet schneller als geplant.
+. -49.45 50.08 Iceberg~Eisberg|1919-07-04 07:00|A large iceberg drifts below.|Unten treibt ein großer Eisberg.
+. -53.4 48.2 Newfoundland~Neufundland|1919-07-04 12:50|Land! Over Trinity Bay she reaches America and crosses the island in fog.|Land! Über der Trinity Bay erreicht sie Amerika und überquert die Insel im Nebel.
+. -55.83 47.07 Fortune
+. -56.2 46.8 Saint-Pierre
+. -60.4 47.25 Cape Breton
+. -60.9 45.4
+. -61.9 45.0
+. -63.6 45.35
+. -65 45.25 Bay of Fundy|1919-07-05 14:45|A violent squall throws the ship 700 feet up and down. Destroyers put to sea from Boston, in case she runs dry.|Eine heftige Bö wirft das Schiff über 200 Meter auf und ab. Zerstörer laufen aus Boston aus, falls ihr das Benzin ausgeht.
+. -66.6 43.9
+. -69.8 41.7
+. -71.9 41.07 Montauk
+. -73.61 40.74 Mineola|1919-07-06 13:54|It is 9.54 in the morning in New York. Major Pritchard jumps with a parachute to direct the ground crew. After 108 hours and 12 minutes she lands with about 140 gallons of petrol, some 640 litres.|In New York ist es 9.54 Uhr. Major Pritchard springt mit dem Fallschirm ab, um die Haltemannschaft anzuleiten. Nach 108 Stunden und 12 Minuten landet sie mit rund 640 Litern Benzin.
+m crew|There is no shed for her here. Men hold her in the open.|Eine Halle gibt es hier für sie nicht. Männer halten sie im Freien.
+
 > berlin1919|lz120|The daily airship to Berlin|Das tägliche Luftschiff nach Berlin|1919|600|v57a Vissering 1922|Vissering, Zeppelin. The Story of a Great Achievement, 1922|https://www.gutenberg.org/ebooks/32570
 t Six hours with breakfast by the window|Sechs Stunden mit Frühstück am Fenster
 p One day north, the next day south, for a hundred days. By train the journey takes a night and a day. The way is drawn freely.|Einen Tag nach Norden, am nächsten nach Süden, hundert Tage lang. Mit der Bahn dauert die Reise eine Nacht und einen Tag. Der Weg ist frei gezeichnet.
@@ -532,6 +564,24 @@ m hangar|She rests in her shed at the works. Men lead her out and in by hand; th
 . -74.0 40.71 New York|1924-10-15 07:00|Three times around the skyscrapers. Traffic stands still.|Dreimal um die Wolkenkratzer. Der Verkehr steht still.
 . -74.32 40.03 Lakehurst|1924-10-15 09:56|After 81 hours the ropes fall. President Coolidge speaks of an angel of peace.|Nach 81 Stunden fallen die Seile. Präsident Coolidge spricht von einem Engel des Friedens.
 m hangar high|She goes into the great shed of the navy. Its high mast of 49 metres stands beside it, but she does not use it.|Sie kommt in die große Halle der Marine. Daneben steht deren hoher Mast von 49 Metern, den sie nicht benutzt.
+
+> pole1926 gmt ice|norge|Over the North Pole|Über den Nordpol|1926|5150|-|Fram Museum. The Norge flight, 1926|https://frammuseum.no/en/polar-history/expeditions/the-norge-flight-1926/
+s Smithsonian National Air and Space Museum. First flight over the North Pole|https://airandspace.si.edu/stories/editorial/first-flight-over-north-pole
+t The Norge from Svalbard to Alaska|Die Norge von Spitzbergen nach Alaska
+p Roald Amundsen, Lincoln Ellsworth and Umberto Nobile set out from Svalbard across a sea that no one has seen. The way beyond the Pole and over the Bering Strait is drawn after the few places that are known, the edge of the ice is estimated. The times are Greenwich time.|Roald Amundsen, Lincoln Ellsworth und Umberto Nobile brechen von Spitzbergen über ein Meer auf, das noch niemand gesehen hat. Der Weg hinter dem Pol und über der Beringstraße ist nach den wenigen bekannten Orten gezeichnet, der Rand des Eises ist geschätzt. Die Zeiten sind Greenwicher Zeit.
+. 11.9 78.93 Ny-Ålesund|1926-05-11 09:55|Sixteen men and Nobile’s dog Titina leave Kings Bay.|Sechzehn Männer und Nobiles Hündin Titina verlassen die Kings Bay.
+m hangar|A hangar of 110 metres with walls of canvas and a mast 35 metres high wait for her here. The mast still stands.|Eine 110 Meter lange Halle mit Wänden aus Segeltuch und ein 35 Meter hoher Mast stehen hier bereit. Der Mast steht noch.
+. 11 84
+. 0 90 North Pole~Nordpol|1926-05-12 01:25|The flags of Norway, the United States and Italy fall onto the ice. Amundsen and Oscar Wisting are the first to have reached both poles.|Die Flaggen Norwegens, der USA und Italiens fallen auf das Eis. Amundsen und Oscar Wisting haben als Erste beide Pole erreicht.
+. -157.5 85 Polar sea~Polarmeer|1926-05-12 08:30|Thick fog. It freezes to the ship, and the propellers throw lumps of ice against the envelope. The crew mends it from the keel.|Dichter Nebel. Er gefriert am Schiff, und die Propeller schleudern Eisstücke gegen die Hülle. Die Mannschaft flickt sie vom Kiel aus.
+. -157.5 74
+. -160 70.65 Wainwright|1926-05-13 06:45|Land below! It is the coast of Alaska.|Unten ist Land! Es ist die Küste Alaskas.
+. -166.5 68.6
+. -171.2 67.05 Off Siberia~Vor Sibirien|1926-05-13 18:00|A gale has carried them over the Bering Strait, probably as far as Cape Serdtse-Kamen in Siberia.|Ein Sturm hat sie über die Beringstraße getragen, wohl bis zum Kap Serdze-Kamen in Sibirien.
+. -167.2 66.4
+. -168.0 65.65 Cape Prince of Wales|1926-05-14 03:30|The wind shakes the ship as she rounds the westernmost point of Alaska’s mainland.|Der Wind schüttelt das Schiff, als es die westlichste Spitze des Festlands von Alaska umrundet.
+. -166.9 65.3
+. -166.36 65.26 Teller|1926-05-14 07:30|After about 72 hours she comes down on the ice of the bay. The gas is let out, and the ship never flies again.|Nach rund 72 Stunden geht sie auf dem Eis der Bucht nieder. Das Gas wird abgelassen, und das Schiff fährt nie wieder.
 
 > america1928|lz127|The first paying guests across the Atlantic|Die ersten zahlenden Gäste über den Atlantik|1928|9926|cap3 Library of Congress, National Photo Company|Airships.net. LZ 127 Graf Zeppelin|https://www.airships.net/lz127-graf-zeppelin/
 t A torn fin over the ocean|Eine zerrissene Flosse über dem Ozean

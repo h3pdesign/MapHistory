@@ -187,7 +187,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     // Light
     const space=smoothstep(high,250,1600),p=playing&&mode==='flight'?playing.p:null
     let up=.72,round=3.5,day=1
-    if(p&&space<1){const clock=p.clock(playing.t);if(clock!==null){const [a,b]=sunAt(clock,place(c)[1]);day=smoothstep(a,-.2,.03);up=Math.max(a,.09);round=b;if(day<.5){up=.6;round=b+Math.PI}}}
+    if(p&&space<1){const clock=p.clock(playing.t);if(clock!==null){const [lon,lat]=place(c),[a,b]=sunAt(clock+(p.f.gmt?lon*4:0),lat);day=smoothstep(a,-.2,.03);up=Math.max(a,.09);round=b;if(day<.5){up=.6;round=b+Math.PI}}}
     day=lerp(day,1,space);up=lerp(up,.95,space)
     // The evening of 6 May 1937, a quarter past seven
     if(p&&p.fire!==null){const late=smoothstep(playing.t,p.fire-30000,p.fire-8000)*(1-space);up=lerp(up,.13,late);round=lerp(round,4.6,late);day=lerp(day,1,late)}
@@ -204,6 +204,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},language=()=>
     const flying=p&&view!=='map'
     ground.veil.visible=show.clouds&&!!flying&&space<.5
     U.cloudy.value=ground.veil.visible?1-space:0
+    U.ice.value=(p?.f||chosen)?.ice?1:0
     if(p)U.clouds.value=R/(p.least*.62),U.cloudHigh.value=Math.max(2.2,Math.min(base.h*.45,scale*.07))
     // Ship
     U.shipSize.value.set(0,1)
