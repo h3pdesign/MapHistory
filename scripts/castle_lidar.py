@@ -82,6 +82,7 @@ SCANS = {
     'beaumaris': wales('29_260376_20220319', '29_260375_20220319', '29_261376_20220319'),
     'tower': england('TQ3080'),
     'windsor': england('SU9575'),
+    'dover': england('TR3040'),
 }
 R = 2  # squares per metre
 
