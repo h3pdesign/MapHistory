@@ -32,9 +32,9 @@ Every theme and region opens with an introduction in English and German: a text 
 The texts are in `data/introductions.txt`. After a change, run `python3 scripts/introductions.py`. A new region needs an entry there, and an event that is renamed in the database must be renamed there too. The tests check both.
 
 ## Guided stories
-A story (`#story?id=augustus&step=4`) leads through views that exist anyway. `src/storyPlayer.js` draws the bar below the view, `src/stories/` holds the stories. The step moves on by itself after the time it takes to read it. A touch, a key or the wheel in the view pauses it. Whoever opens another section finds a button back to the story. With reduced motion nothing moves on by itself.
+A story (`#story?id=augustus&step=4`) leads through views that exist anyway. `src/storyPlayer.js` draws the bar below the view, `src/stories/` holds the stories. The step moves on by itself after the time it takes to read it. A touch, a key or the wheel in the view pauses it. Whoever opens another section finds a button back to the story. With reduced motion nothing moves on by itself. During a story the History map has no side panel and no timeline, and the card of the event shows only its title. The last step offers the next story and two links to go on.
 
-A new story needs an entry in `src/stories/index.js` and a file with its steps:
+A new story needs an entry in `src/stories/index.js` and a file with its steps (`more` holds the two links of the ending):
 
 - `name`, `when`, `text`: English and German. Keep the text to three or four short sentences, because a phone shows about 250 characters without scrolling.
 - `to`: the address of any view. `src/stories/stories.test.js` checks that the event, phase, moment, ship, work or city exists.
@@ -49,6 +49,7 @@ Addresses that were added for stories work everywhere:
 | `#history?area=2&days=ww2:bismarck&moment=3` | ships by day and hour at one moment |
 | `#rome-3d?year=-44&at=12.4738,41.8957` | a city in 3D in one year, looking at one place |
 | `#bismarck-3d?phase=8&play` | a battle from one phase on, playing |
+| `#napoleon?piece=march&step=8` | the march on Moscow at its eighth step |
 
 ## How sure is this?
 

@@ -509,7 +509,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     },
     // key is a person, a special, the event of a machine, or year and English title of an invention.
     async open(now,id='inventions',key=''){
-      if(el.open&&current)return follow(id,item=>item.row===key&&!item.engine||item.special?.file===key)
+      if(el.open&&current)return follow(id,item=>(item.row===key||!item.special&&item.row&&item.row[0]+' '+item.row[9]===key)&&!item.engine||item.special?.file===key)
       await enter(id)
       if(language!==now){language=now;labels()}
       // The person may have left while it loaded.
