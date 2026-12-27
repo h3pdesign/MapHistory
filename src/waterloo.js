@@ -629,7 +629,7 @@ export function createBattle(data,battles,choose){
   async function openSea(){
     const {seaView}=await import('./seaView.js')
     const view=get('#seaLook')
-    const made=seaView(relief,{data,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:(far,big,gun)=>{if(frame)big?sound.blast(far):gun?.muskets?sound.muskets(far):sound.guns(far,gun||{cal:.2,count:1})},changed:names})
+    const made=seaView(relief,{data,year:fought,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:(far,big,gun)=>{if(frame)big?sound.blast(far):gun?.muskets?sound.muskets(far):sound.guns(far,gun||{cal:.2,count:1})},engine:sound.engine,changed:names})
     view.onchange=()=>{
       if(view.value==='follow')return made.look('follow')
       const [at,...rest]=sea.views[+view.value]
