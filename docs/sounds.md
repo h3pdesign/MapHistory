@@ -53,4 +53,4 @@ A unit of a land battle that is no infantry, cavalry or artillery needs a line i
 - Of the troop carriers of D-Day only the main type is heard: Dakotas for the American landings and the 3rd Parachute Brigade, Stirlings for the 5th Parachute and the 6th Airlanding Brigade. Halifaxes and Albemarles flew too. The tanks at Omaha are heard as Shermans with the radial engine, those of the 21st Panzer Division as Panzer IV. All this is from general knowledge.
 - Steps a minute, the drum on the march, the piper, whistle and drum of the rowers, the first bells and boatswain's calls, the horses' irons, and how bombs and shells sound follow general knowledge and were not looked up one by one. The melodies are made up. A drum stands for the infantry of a whole period, though not every regiment drummed alike.
 - How loud the parts are against each other is an estimate.
-- Apple TV has none of these sounds yet.
+- Apple TV has these sounds at the models, worked out by the same code (`src/tv/motors.js`, `TV/MotorSound.swift`), but not yet in the battles. There the propellers do not turn faster with the engine.
