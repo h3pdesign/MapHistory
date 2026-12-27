@@ -37,8 +37,9 @@ INDEX,NOTES = 2048,64
 # ħ Hawaii, ţ Tahiti and the Society Islands, ð Norse Iceland and Greenland, ď Danish and Brandenburg colonies, ē East India Company,
 # ŏ Moon missions and early space flight, ģ Greek and Roman historians, ś science and discoveries, ń technology of the civilisations.
 # ŭ U-boats in both World Wars, ł famous ocean liners, ĉ bombing of Germany, ž Zeppelins and airships, ă early aviation.
+# ť world trade.
 # þ Norse sagas. Þ is no region but marks what only a saga tells.
-AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉłžśńă'
+AREAS = 'EGRMUSCYZIDVNW12PLKBHJFOTQ345X70689rgpasiecdhfbkmnzuvqyojtwñäöüélåçøêóôúîëûßáõòíàùèïìãæâýŵœŝŷŧđřāĥħţðďĝēŕþÞŏŭąģĉłžśńăť'
 snapshot = root / 'data/history-vision.json'
 parser = argparse.ArgumentParser()
 parser.add_argument('--vision',type=Path)

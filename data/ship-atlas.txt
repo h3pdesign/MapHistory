@@ -5,6 +5,7 @@
 * submarine germany 1935 1945 | ŭ2d
 * - germany 1920 1945 | 2d
 * liner - 1838 2026 | ł
+* cargo - 1886 2026 | ť
 * armour japan 1920 1945 | 2j
 * cruiser japan 1920 1945 | 2j
 * carrier japan 1920 1945 | 2j
@@ -247,3 +248,7 @@
 1945 Battle of Okinawa | formidable-1939 indefatigable
 1942 British landing on Madagascar | ramillies-1916
 1942 Operation Torch | furious-1925 argus formidable-1939 duke-of-york
+1886 The Glückauf, first modern oil tanker | gluckauf
+2021 The Ever Given blocks the Suez Canal | ever-given
+2024 The Dali brings down a bridge in Baltimore | dali
+1956 Container ship | ideal-x
