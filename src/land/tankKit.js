@@ -211,5 +211,5 @@ export function tankKit(paint,{joint='weld',tread='cleat'}={}){
     // Dischargers for smoke
     for(const [x,y,z] of pots)for(let i=0;i<3;i++)bar([x+i*.09,y,z],[x+.08+i*.09,y+.15,z+Math.sign(z)*.05],.04,iron,.04,12)
   }
-  return {...k,equip,P,iron,dark,steel,rust,wood,canvas,glass,body,tower,round,cast,wheel,track,running,blocks,stud,shield,mount,seam,bogie,gun,mg,star,cross,hatch,cupola,lamp,exhaust,fender,tools,grille,slit,rivets,hull}
+  return {...k,equip,arm,P,iron,dark,steel,rust,wood,canvas,glass,body,tower,round,cast,wheel,track,running,blocks,stud,shield,mount,seam,bogie,gun,mg,star,cross,hatch,cupola,lamp,exhaust,fender,tools,grille,slit,rivets,hull}
 }
