@@ -15,6 +15,7 @@
 .shipTools [role=status]{flex:1;font-size:12.5px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
 .shipPeriods{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 :is(#ships,#models) .shipPeriods button{flex:none;height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:12.5px;font-weight:570}
+.shipNations small{margin-left:6px;font-size:11.5px;font-weight:450;opacity:.72;font-variant-numeric:tabular-nums}
 .shipParts{padding-bottom:2px}
 :is(#ships,#models) .shipParts button{height:36px;border-radius:8px;font-size:13.5px}
 :is(#ships,#models) .shipPeriods [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
