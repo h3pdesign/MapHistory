@@ -59,3 +59,22 @@ enterprise-cvn-80 | Gerald R. Ford-class aircraft carrier | Flugzeugträger der 
 doris-miller | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2034 | navyfact | ~75 planes
 william-j-clinton | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2040 | navyfact | ~75 planes
 george-w-bush | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2043 | navyfact | ~75 planes
+@navyfact https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/ US Navy, fact file on aircraft carriers
+@navysite https://www.navysite.de/cvn/cvn65.html Unofficial US Navy Site, USS Enterprise
+enterprise-cvn-65 | Aircraft carrier with nuclear engines | Flugzeugträger mit Atomantrieb | 1964 | navysite | ~85 planes
+nimitz | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1975 | navyfact | ~60 planes
+dwight-d-eisenhower | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1977 | navyfact | ~60 planes
+carl-vinson | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1982 | navyfact | ~60 planes
+theodore-roosevelt | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1986 | navyfact | ~60 planes
+abraham-lincoln | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1989 | navyfact | ~60 planes
+george-washington-cvn-73 | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1992 | navyfact | ~60 planes
+john-c-stennis | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1995 | navyfact | ~60 planes
+harry-s-truman | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1998 | navyfact | ~60 planes
+ronald-reagan | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 2003 | navyfact | ~60 planes
+george-h-w-bush | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 2009 | navyfact | ~60 planes
+gerald-r-ford | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2017 | navyfact | ~75 planes
+john-f-kennedy-cvn-79 | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+enterprise-cvn-80 | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+doris-miller | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+william-j-clinton | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+george-w-bush | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
