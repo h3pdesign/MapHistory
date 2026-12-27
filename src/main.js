@@ -1,10 +1,10 @@
-import {regions} from './regions.js'
+import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
 import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {resumeMusic,setScene} from './music.js'
 import './style.css'
 import { archaeology } from './sites.js'
-import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical} from 'lucide'
+import {Landmark, ChevronRight, Database, createElement, Layers, Map, MapPin, MapPinned, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, Eye, EyeOff, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X, Trash2, Settings2, FileImage, Globe, Check, LocateFixed, FlaskConical, Columns2, Play, Images} from 'lucide'
 import { readDEM, dimensions } from './geo.js'
 import { viewer,readModel } from './viewer.js'
 import { save, demCredit } from './export.js'
@@ -16,7 +16,7 @@ import {app,macApp as native,touchApp} from './app.js'
 import {withPro} from './pro.js'
 import {fetch} from './files.js'
 
-const icons={FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
+const icons={Columns2,Play,Images,FlaskConical,Landmark,ChevronRight,Globe,Layers, Map, MapPin, ChevronDown, PanelLeftClose, Upload, Download, CircleHelp, MountainSnow, Mountain, Sun, ChartNoAxesGantt, Box, Plus, Minus, Info, Orbit, Hand, Ruler, Maximize, RotateCcw, Crosshair, X}
 const $=id=>document.getElementById(id)
 const dialog=document.querySelector('dialog')
 document.documentElement.lang=language
@@ -55,12 +55,14 @@ async function run(action) {
   finally { busy=false }
 }
 function modal(title,html='') {
+  dialog.classList.remove('oldMaps')
   $('dialogTitle').textContent=t(title)
   $('contents').innerHTML=html
   translateTemplate($('contents'))
   if(!dialog.open) dialog.showModal()
 }
-function choice(icon,title,detail,action) {
+// icon is a sign, or the address of a small picture.
+function choice(icon,title,detail,action,current) {
   const b=document.createElement('button')
   b.className='choice'
   const text=document.createElement('span')
@@ -68,7 +70,16 @@ function choice(icon,title,detail,action) {
   const sub=document.createElement('small')
   sub.textContent=t(detail)
   text.append(sub)
-  b.append(createElement(icon),text)
+  if(typeof icon==='string'){
+    const small=document.createElement('img')
+    small.src=icon
+    small.alt=''
+    b.append(small,text)
+    if(current){
+      b.setAttribute('aria-current','true')
+      b.append(createElement(Check))
+    }
+  }else b.append(createElement(icon),text)
   b.onclick=()=>{dialog.close(); run(action)}
   $('contents').append(b)
 }
@@ -113,7 +124,10 @@ const openers={
     // The menu leads to these two sections, which have no view of their own.
     for(const id of ['today','stories'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
-  maps(link){ startMaps(query(link).get('region')) },
+  maps(link){
+    const asked=query(link)
+    startMaps(asked.get('region'),{map:asked.get('map'),compare:asked.get('compare'),play:asked.has('play'),all:asked.has('all')})
+  },
   async battles(link){
     if(!battle){
       battle=(await import('./napoleon.js')).createNapoleon(notice,el=>adopt(el,'.battleTop'))
@@ -398,9 +412,9 @@ async function go(id,link=links[id],then,back=false){
 // What brings the present view back as it is: its own state and how far each part is scrolled.
 function capture(){
   if(!section)return
-  const id=section,region=d?.id
+  const id=section,region=d?.id,sheet=region&&{map:map?.id,compare:mapTimes?.place()}
   const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
-    battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region)}[id]?.()
+    battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,story:teller?.place(),async restore(){
     await back?.()
@@ -448,16 +462,21 @@ if(!native){
   document.querySelector('header').prepend(backButton())
   document.querySelector('header .brand').after(sectionTabs(go))
 }
-let mapsReady=false,mapsStarted=false,wanted
-function startMaps(id){
+let mapsReady=false,mapsStarted=false,wanted,options={},mapTimes
+// options: map is the sheet, compare the picture beside it ('today' or a sheet), play runs through the years, all opens the list of old maps.
+function startMaps(id,asked){
   wanted=id||wanted
+  if(asked)options=asked
   if(!mapsReady)return
   const region=regions.find(r=>r.id===wanted)
+  const how=options
   wanted=null
+  options={}
   if(!mapsStarted){
     mapsStarted=true
-    run(()=>preset(region||regions[0]))
-  }else if(region&&region.id!==d?.id)run(()=>changeRegion(()=>preset(region)))
+    run(()=>preset(region||regions[0],how))
+  }else if(region&&region.id!==d?.id)run(()=>changeRegion(()=>preset(region,how)))
+  else if(d&&(how.map||how.compare||how.play||how.all))run(()=>arrive(how))
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const first=sectionOf(location.hash)||'start'
@@ -492,10 +511,12 @@ if(native){
 
 let d,map,visible=true
 function update() {
-  settings.blend=$('modern').checked && d?.modern ? +$('blend').value/100 : 0
+  settings.blend=$('modern').checked && d?.second==='today' ? +$('blend').value/100 : 0
   $('modernOptions').hidden=!$('modern').checked
   $('modernAlpha').textContent=$('blend').value+'%'
-  $('osmCredit').hidden=!settings.blend
+  const today=d?.second==='today'&&(settings.blend||settings.divide!=null||settings.fade)
+  $('osmCredit').hidden=!today||!!d.sky
+  $('skyCredit').hidden=!today||!d.sky
   $('ofmCredit').hidden=!d?.id
   $('wmsCredit').hidden=!!d?.id
   settings.shade=$('shade').checked
@@ -557,7 +578,7 @@ async function imageLayer(meta,blob,bounds,region) {
   img.close()
   return {...meta,canvas}
 }
-const sheetURL=meta=>'./'+meta.id+(meta.partial||meta.webp?'.webp':'.jpg')
+const sheetURL=meta=>'./'+sheetFile(meta)
 async function presetMap(meta,bounds) {
   return imageLayer(meta,await (await load(sheetURL(meta))).blob(),bounds,bounds)
 }
@@ -581,6 +602,7 @@ function showMap(layer) {
   mapLabels()
   $('preview').classList.toggle('imported',!!map?.file)
   $('preview').hidden=!map
+  mapTimes?.sheet()
   $('preview').src=map ? (map.id?sheetURL(map):thumbnail(map.canvas)) : './mark.svg'
   $('inspect').disabled=!map
   $('opacity').disabled=$('eye').disabled=!map
@@ -595,8 +617,9 @@ function showRegion(data,layer) {
   sites.region(data)
   $('modern').checked=false
   $('modern').disabled=false
+  $('browse').parentElement.hidden=!!d.sky
   regionLabels()
-  $('demName').textContent=d.coastal?'Copernicus DEM · 30 m':d.nx+' × '+d.ny+' · GeoTIFF'
+  $('demName').textContent=d.id?'Copernicus DEM · 30 m':d.nx+' × '+d.ny+' · GeoTIFF'
 
   refreshModels()
   showMap(layer)
@@ -606,6 +629,7 @@ function regionLabels(){
   const name=d.id?t(d.name):d.name
   native?.postMessage(name)
   document.querySelector('#region span').textContent=name
+  $('modernName').textContent=t(d.sky?'Satellite picture':'Modern map')
   $('contours').title=d.interval+' '+t('m interval')
 }
 onLanguage(()=>{
@@ -614,15 +638,53 @@ onLanguage(()=>{
   app?.postMessage({language})
   if(d){regionLabels();mapLabels();refreshModels();update()}
 })
-async function preset(r) {
+async function preset(r,how={}) {
   notice(t('Loading')+' '+t(r.name)+'…',0)
-  const data=await readDEM(await (await load('./'+r.id+'.tif')).arrayBuffer())
-  showRegion({...r,...data,coastal:true},await presetMap(r.maps[0],data.bounds))
+  loadTimes()
+  const data=await readDEM(await (await load('./'+terrainFile(r))).arrayBuffer())
+  // The new landscapes have steep valleys, which more smoothing would fill.
+  showRegion({...r,...data,coastal:!r.inland,smoothing:r.sky?1:undefined},await presetMap(sheetOf(r,how.map)||r.maps[0],data.bounds))
+  if(how.compare||how.play||how.all)await arrive({...how,map:null})
+}
+const sheetOf=(r,id)=>id?r.maps.find(m=>m.id===id||m.id===r.id+'/'+id):null
+// Comparing, the journey through the years and the list of old maps load behind the first view.
+let timesReady
+const loadTimes=()=>timesReady??=import('./mapTimes.js').then(({createMapTimes})=>{
+  mapTimes=createMapTimes({view,update,showMap,second,dialog,modal,mobile,panel,run,notice,
+    region:()=>d,map:()=>map,away:()=>section!=='maps',
+    layer:m=>m.id?presetMap(m,d.bounds):m,
+    open:(r,m)=>r.id===d?.id?presetMap(m,d.bounds).then(showMap):changeRegion(()=>preset(r,{map:m.id}))})
+}).catch(e=>console.error(e))
+async function arrive({map:id,compare,play,all}){
+  await loadTimes()
+  if(!mapTimes)return
+  const sheet=sheetOf(d,id)
+  if(sheet&&sheet.id!==map?.id)showMap(await presetMap(sheet,d.bounds))
+  if(play)mapTimes.play()
+  else if(compare)await mapTimes.compare(compare==='today'?compare:sheetOf(d,compare)?.id||'today')
+  if(all)mapTimes.gallery()
+}
+// The second picture on the terrain: 'today' or another sheet of the region. False when something newer was asked for.
+async function second(id){
+  const target=d
+  target.asked=id
+  if(target.second===id)return true
+  const {width,depth,bounds}=target
+  let layer
+  if(id==='today'){
+    const scale=1700/Math.max(width,depth)
+    const url=target.id?'./'+todayFile(target):'https://ows.terrestris.de/osm/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OSM-WMS&STYLES=&SRS=EPSG:4326&BBOX='+bounds.join(',')+'&WIDTH='+Math.max(1,Math.round(scale*width))+'&HEIGHT='+Math.max(1,Math.round(scale*depth))+'&FORMAT=image/jpeg'
+    layer=await imageLayer({modern:true},await (await load(url)).blob(),bounds,bounds)
+  }else layer=await presetMap(target.maps.find(m=>m.id===id),bounds)
+  if(d!==target||target.asked!==id)return false
+  view.setImage(layer.canvas,'modern')
+  target.second=id
+  return true
 }
 async function modernMap(){
   const target=d
   if(!target)return
-  if(!target.id&&!target.modern){
+  if(!target.id&&target.second!=='today'){
     modal('Modern map','<p>For imported terrain, the modern map service at terrestris receives the region bounds. Your terrain and map files stay on this device.</p>')
     $('modern').checked=false
     choice(Globe,'Request modern map','Send only this region’s bounding box and image dimensions',()=>{
@@ -635,17 +697,11 @@ async function modernMap(){
   return requestModern(target)
 }
 async function requestModern(target){
-  if(!$('modern').checked || target.modern)return update()
+  mapTimes?.stop()
+  if(!$('modern').checked)return update()
   $('modern').disabled=true
-  try {
-    const {width,depth,bounds,id}=target
-    const scale=1700/Math.max(width,depth)
-    const url=id?'./'+id+'-modern.webp':'https://ows.terrestris.de/osm/service?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OSM-WMS&STYLES=&SRS=EPSG:4326&BBOX='+bounds.join(',')+'&WIDTH='+Math.max(1,Math.round(scale*width))+'&HEIGHT='+Math.max(1,Math.round(scale*depth))+'&FORMAT=image/jpeg'
-    const result=await imageLayer({modern:true},await (await load(url)).blob(),bounds,bounds)
-    if(d!==target)return
-    view.setImage(result.canvas,'modern')
-    target.modern=true
-  } catch {
+  try { await second('today') }
+  catch {
     if(d===target){$('modern').checked=false;notice('Modern map unavailable for this extent.')}
   } finally {
     if(d===target){$('modern').disabled=false;update()}
@@ -659,7 +715,8 @@ function changeRegion(action) {
 }
 $('region').onclick=()=>{
   modal('Region')
-  regions.forEach(r=>choice(r.id===d?.id?Check:Mountain,r.name,t(r.id==='rugen'?'Germany':'Denmark')+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r))))
+  choice(Images,'All old maps',regions.reduce((n,r)=>n+r.maps.length,0)+' '+t('maps')+' · '+t('sort by age, landscape or maker'),()=>mapTimes?.gallery())
+  regions.forEach(r=>choice('./'+smallFile(r.maps[0]),r.name,t(r.country)+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r)),r.id===d?.id))
   if(native)choice(BookOpenText,'Research questions','Social hierarchy in the Neolithic · Tests and results',()=>go('questions'))
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
 }
@@ -671,7 +728,8 @@ $('inspect').onclick=()=>run(inspect)
 $('mapSelect').onclick=()=>{
   if(!d)return
   modal('Historic map')
-  for(const m of d.maps) choice((m.id?m.id===map?.id:m===map)?Check:Map,m.name,t(m.year||'Imported overlay')+(m.partial?' · '+t('Partial coverage'):'')+(m.id==='city1670'?' · '+t('Approximate illustration'):''),async()=>showMap(m.id?await presetMap(m,d.bounds):m))
+  for(const m of d.maps) choice(m.id?'./'+smallFile(m):m===map?Check:Map,m.name,t(m.year||'Imported overlay')+(m.partial?' · '+t('Partial coverage'):'')+(m.id==='city1670'?' · '+t('Approximate illustration'):''),async()=>showMap(m.id?await presetMap(m,d.bounds):m),!!m.id&&m.id===map?.id)
+  choice(Images,'All old maps','Every landscape · sort by age, landscape or maker',()=>mapTimes?.gallery())
   if(map)choice(Maximize,'Inspect current map','Scroll or pinch to zoom · Double-click for detail',inspect)
   if(d.id==='aarhus')choice(Globe,'Find regional sheets','Danish survey maps · External archives',()=>modal('Regional surveys of Aarhus',`
     <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗︎</a></p>
@@ -785,12 +843,13 @@ $('sources').onclick=$('demInfo').onclick=()=>{
   <p>Public domain · P.H. Resen’s <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg" target="_blank">1670 illustration</a> and the <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg" target="_blank">1796 plan</a>. City sheets use two church landmarks. All alignments are approximate.</p>
   <p>Klimadatastyrelsen · Trap <a href="https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_(1858-1870).jpg" target="_blank">1858, A. Hecht</a>. Cropped and georeferenced under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
   <p><a href="https://commons.wikimedia.org/wiki/File:Århus_1873.JPG" target="_blank">Århus 1873</a>, scan by Sten Porse, cropped and georeferenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>.</p>
+  <p><b>Landscapes in America and France</b><br><a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">US Geological Survey</a>, public domain. US Coast Survey 1859 and Montresor’s plan of New York from the <a href="https://www.loc.gov/maps/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division</a>. French sheets: <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN</a>, Licence Ouverte 2.0. Cassini’s map: Archives nationales and IGN. Satellite pictures contain modified Copernicus Sentinel data 2023–2025. <a href="https://github.com/h3pdesign/MapHistory/blob/main/docs/regional-maps.md#landscapes-in-america-and-france" target="_blank" rel="noopener">Sources of each sheet</a></p>
   <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
 }
 $('help').onclick=()=>modal('Guide to the maps',`<p><b>Explore</b><br>Scroll to zoom. Hold Shift and scroll to rotate the 3D terrain or globe. Drag to move the map. Right-drag or choose Orbit to turn and tilt it. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or turn with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>
 <p><b>Compare maps</b><br>Choose a region, then click the historic map thumbnail in Layers to change the year. Choose Inspect current map to see the sheet on its own. Scroll or pinch to zoom, drag to move and double-click or double-tap to toggle detail. Areas outside a partial sheet show the terrain. Use 1× for natural elevation.</p>
 <p><b>Archaeology</b><br>Turn on the layer and use Site legend on the map to select categories. Choose None first to isolate a category. Click Archaeology in Layers to search and filter by period.</p>
-<p><b>Compare with today</b><br>Switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>
+<p><b>Compare with today</b><br>Choose Compare and drag the line between an old map and today, or between two old maps. Through the years plays the sheets from the oldest to today. Or switch on Modern map and adjust its opacity. Open Archaeology to search, filter and download the database. Numbered circles group sites near each other on screen. Select a record to centre it.</p>
 <p><b>Measure and mark</b><br>Select two points for horizontal distance. Click A or B to clear. Select Pin and click the terrain to add a marker. Click its name to edit or delete it. Press Escape to return to navigation.</p>
 <p><b>Import and export</b><br>Load terrain first, then a map or model. The model settings control scale, orientation and placement. Export before reloading or replacing the region. All files are local to this session.</p>${app?'':`<p><b>Mac and Apple TV beta</b><br><a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">Join on TestFlight</a></p>`}`)
 $('expand').onclick=async()=>{
@@ -800,7 +859,10 @@ $('expand').onclick=async()=>{
 }
 window.onkeydown=e=>{
   if(atlas?.visible)return
-  if(!dialog.open && e.key==='Escape') view.tool('pan')
+  if(!dialog.open && e.key==='Escape'){
+    mapTimes?.stop()
+    view.tool('pan')
+  }
 }
 mapsReady=true
 if(native||section==='maps')startMaps()
