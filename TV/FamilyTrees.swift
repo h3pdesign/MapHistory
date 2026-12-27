@@ -24,6 +24,10 @@ struct Genealogy: Decodable, Sendable {
         let c:[String]?
         let p,q:Int?
         let e:[Int]?
+        /// Sex, whether the parentage is disputed, and what historians dispute, in both languages.
+        let s:String?
+        let z:Int?
+        let x:[String]?
         /// Language, name in it, further names for the search.
         let l:[String]?
         var others:[String] {Array((l ?? []).dropFirst())}
@@ -54,8 +58,12 @@ struct Genealogy: Decodable, Sendable {
 
 /// Who stands in a tree and where, from src/familyTree.js.
 struct FamilyDrawing: Decodable, Sendable {
-    struct Box:Decodable,Sendable {let id:String;let x,y:Double}
-    struct Line:Decodable,Sendable {let kind:String;let points:[[Double]]}
+    /// A number of children: in marriage, outside it, or open where the other parent or a marriage is unknown.
+    struct Count:Decodable,Sendable {let kind:String;let n,doubt:Int}
+    /// Husband, wife or lover of a ruler. Without a name the other parent is unknown, or the children came before the marriage.
+    struct Union:Decodable,Sendable {let kind:String;let who:String?;let before:Bool?;let others:Int;let count:Count}
+    struct Box:Decodable,Sendable {let id:String;let x,y:Double;let high:Double?;let rows:[Union]?;let counts:[Count]?;let outside:Bool?}
+    struct Line:Decodable,Sendable {let kind:String;let points:[[Double]];let lover:Bool?}
     var width=0.0,height=0.0
     var boxes:[Box]=[]
     var lines:[Line]=[]
@@ -84,7 +92,9 @@ struct Portraits: Decodable, Sendable {
         return ([own.author,name]+(licence[0].hasPrefix("CC") ? [address]:[])+["commons.wikimedia.org/wiki/File:"+own.file]).filter { !$0.isEmpty }.joined(separator:" · ")
     }
 }
-struct Couple: Decodable, Sendable {let partner:String?;let first,last:Int?;let children:[String]}
+struct Couple: Decodable, Sendable {let partner:String?;let first,last:Int?;let children:[String];let lover:Bool?;let counts:[FamilyDrawing.Count]}
+/// The children of a person, and how many of them have no box.
+struct ChildSum: Decodable, Sendable {let married,outside,open,doubt,apart:Int}
 
 /// Runs the layout of the website, packed by scripts/tv-collections.mjs. After loading it is used on the main thread only.
 private final class FamilyLayout: @unchecked Sendable {
@@ -257,6 +267,21 @@ private final class FamilyLayout: @unchecked Sendable {
     func tone(house:Int?)->String? {house.flatMap { tones.indices.contains($0) ? tones[$0]:nil }}
     func tone(_ id:String)->String? {tone(house:reigns[id]?.first { $0.house != nil }?.house)}
     func couples(_ id:String)->[Couple] {layout?.ask("couples",id) ?? []}
+    /// Who stands in a line of a ruler's box.
+    func other(_ row:FamilyDrawing.Union,of id:String,_ tr:Lang)->String {
+        if let who=row.who {return data?.people[who]?.name(tr) ?? ""}
+        if row.before==true {return tr("before marriage","vor der Ehe")}
+        return data?.people[id]?.s=="f" ? tr("father unknown","Vater unbekannt"):tr("mother unknown","Mutter unbekannt")
+    }
+    func told(_ row:FamilyDrawing.Union,of id:String,_ tr:Lang)->String {other(row,of:id,tr)+", "+row.count.told(tr)}
+    /// A box in words, for VoiceOver.
+    func told(_ box:FamilyDrawing.Box,_ tr:Lang)->String {
+        var words=[data?.people[box.id]?.name(tr) ?? "",life(box.id,tr)]
+        for row in box.rows ?? [] {words.append(told(row,of:box.id,tr))}
+        for count in box.counts ?? [] {words.append(count.told(tr))}
+        return words.joined(separator:", ")
+    }
+    func sum(_ id:String)->ChildSum? {layout?.ask("sum",id)}
     func siblings(_ id:String)->[String] {
         var found:[String]=[]
         for parent in [data?.people[id]?.f,data?.people[id]?.m].compactMap(\.self) {
@@ -311,6 +336,15 @@ private final class FamilyLayout: @unchecked Sendable {
             if parts.count>2 {words=tr("\(parts[2]) ","\(parts[2]). ")+words}
         }
         return (text.hasPrefix("~") ? tr("c. ","um "):"")+words
+    }
+}
+
+extension FamilyDrawing.Count {
+    var text:String {[n>0 || doubt==0 ? (n==0 ? "–":String(n)):"",doubt>0 ? "\(doubt)?":""].filter { !$0.isEmpty }.joined(separator:"+")}
+    func told(_ tr:Lang)->String {
+        let where_=switch kind {case "married": tr("in marriage","in der Ehe");case "outside": tr("outside marriage","außerhalb der Ehe");default: tr("with the other parent or a marriage unknown","mit unbekanntem anderem Elternteil oder ungeklärter Ehe")}
+        let all=[n>0 ? "\(n) "+where_:"",doubt>0 ? "\(doubt) "+tr("disputed","umstritten"):""].filter { !$0.isEmpty }
+        return all.isEmpty ? tr("no children known","keine Kinder bekannt"):tr("Children: ","Kinder: ")+all.joined(separator:", ")
     }
 }
 

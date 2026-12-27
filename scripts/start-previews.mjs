@@ -84,8 +84,10 @@ for(const chart of ['spruner500','janvier1762','europe1812','sduk1844','rand1912
 // Themes without a map of their own that would show the routes of every war.
 const crowded=['steam','diesel','rockets']
 // The view of each city, a button of its page.
-const sights={'city-paris':'Île de la Cité','city-rome':'Colosseum','city-athens':'Acropolis','city-dresden':'Old town from the Elbe'}
-lists.cities=startCities.map(([hash,id])=>[id,hash,sights[id]])
+const sights={'city-paris':'Île de la Cité','city-rome':'Forum','city-athens':'Acropolis','city-dresden':'Old town from the Elbe'}
+// Rome stands in the year with most of the columns on its Forum.
+const years={'city-rome':320}
+lists.cities=startCities.map(([hash,id])=>[id,years[id]?`${hash}?year=${years[id]}`:hash,sights[id]])
 const wanted=process.argv.slice(2),jobs=[]
 for(const [folder,rows] of Object.entries(lists)){
   const city=folder==='cities'

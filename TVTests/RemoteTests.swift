@@ -2313,6 +2313,8 @@ final class RemoteTests: XCTestCase {
         remote.press(.up);arrive("Henry VII")
         remote.press(.down);sleep(1)
         snapshot("Family tree")
+        // The box names his wives and lovers with the number of their children.
+        XCTAssertTrue(box("Henry VIII").label.contains("in marriage"),box("Henry VIII").label)
         remote.press(.select)
         sleep(1)
         XCTAssertTrue(app.buttons["family"].hasFocus)
@@ -2323,6 +2325,8 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Family of '")).firstMatch.exists)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
         snapshot("Family")
+        // It is the family of his sister Mary, who had no children with the king of France.
+        XCTAssertTrue(box("Louis XII").label.contains("no children known"),box("Louis XII").label)
         remote.press(.menu);sleep(2)
         XCTAssertTrue(app.staticTexts["Rulers of England"].exists)
         // The list names the rulers of another year.
@@ -2335,6 +2339,60 @@ final class RemoteTests: XCTestCase {
         remote.press(.select);sleep(2)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
         snapshot("Ruler of another year")
+    }
+    /// A story moves from step to step, lets people look around and leads on at its end.
+    func testStories() {
+        let app=launch("story/bismarck/2")
+        let step=app.staticTexts["storyStep"],play=app.buttons["storyPlay"]
+        XCTAssertTrue(step.waitForExistence(timeout:20))
+        XCTAssertEqual(step.label,"Out of the Baltic")
+        sleep(1)
+        XCTAssertTrue(play.hasFocus)
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(play.label,"Play on")
+        focus(app.buttons["storyNext"],.right,in:app)
+        // The ships sail on to the next moment on the same map.
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(step.label,"A picture from the air")
+        remote.press(.select);sleep(4)
+        XCTAssertEqual(step.label,"The pride of the navy")
+        XCTAssertTrue(app.descendants(matching:.any)["storyShip"].exists)
+        snapshot("A ship in a story")
+        focus(app.buttons["storyAround"],.right,in:app)
+        remote.press(.select);sleep(3)
+        XCTAssertTrue(app.staticTexts["shipName"].waitForExistence(timeout:10))
+        for _ in 0..<3 where !step.exists {remote.press(.menu);sleep(2)}
+        XCTAssertEqual(step.label,"The pride of the navy")
+        XCTAssertEqual(play.label,"Play on")
+    }
+    func testStoryEnd() {
+        let app=launch("story/augustus/13")
+        let step=app.staticTexts["storyStep"]
+        XCTAssertTrue(step.waitForExistence(timeout:20))
+        focus(app.buttons["storyNext"],.right,in:app)
+        remote.press(.select);sleep(1);remote.press(.select);sleep(4)
+        XCTAssertEqual(step.label,"A city of marble")
+        snapshot("The last step")
+        XCTAssertTrue(app.buttons["storyFollowing"].hasFocus)
+        remote.press(.select);sleep(3)
+        XCTAssertEqual(step.label,"The ship")
+        // By itself the story moves on.
+        let next=app.staticTexts.matching(NSPredicate(format:"identifier == 'storyStep' AND label == 'Out of the Baltic'")).firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout:45))
+        snapshot("The next story")
+    }
+    /// Lovers and their children stand apart from the marriages, and the card counts all children.
+    func testLovers() {
+        let app=launch("genealogy",["-person","Q38370"])
+        func box(_ name:String)->XCUIElement {app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND label BEGINSWITH %@",name)).firstMatch}
+        XCTAssertTrue(box("Elizabeth Blount").waitForExistence(timeout:20))
+        XCTAssertTrue(box("Elizabeth Blount").label.contains("1 outside marriage"),box("Elizabeth Blount").label)
+        XCTAssertTrue(box("Jane Seymour").label.contains("1 in marriage"),box("Jane Seymour").label)
+        sleep(1);remote.press(.select);sleep(1)
+        for _ in 0..<9 {remote.press(.down);usleep(400_000)}
+        XCTAssertTrue(app.staticTexts["Number of children"].exists)
+        XCTAssertTrue(app.staticTexts["Outside marriage"].exists)
+        snapshot("The card of Henry VIII")
     }
     /// An event leads to the family of its ruler, and from there an event leads to the map.
     func testRulersOnTheMap() {

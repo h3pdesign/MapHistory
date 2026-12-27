@@ -98,31 +98,45 @@ j|2||640||Velabrum|Velabrum|l:12.4835,41.8898
 j|2||640||Velia|Velia|l:12.4895,41.8920
 j|2||640||Emporium|Emporium|l:12.4715,41.8800
 # Forum Romanum
-a|0|-600|850||Forum Romanum||poly:12.48465,41.89262 12.48605,41.89200 12.48585,41.89175 12.48440,41.89235
+a|0|-600|850||Forum Romanum||poly:12.48444,41.89237 12.48550,41.89201 12.48557,41.89196 12.48586,41.89185 12.48591,41.89198 12.48604,41.89216 12.48609,41.89222 12.48609,41.89230 12.48546,41.89259 12.48534,41.89272 12.48512,41.89259 12.48486,41.89279 12.48468,41.89271 12.48450,41.89263 12.48454,41.89252
 x|1|-29|||Curia Iulia||osm:Curia Iulia
-x|2|-338|640|~|Rostra||rect:12.48460,41.89262,24,10,28
+x|2|-44|640||Rostra||rect:12.48466,41.89260,24,12,25
 x|1|203|||Arch of Septimius Severus|Septimius-Severus-Bogen|osm:Arco di Settimio Severo@12.4847,41.8928
-x|1|-46|640||Basilica Iulia||temple:12.48474,41.89193,101,49,120
-x|1|-179|640||Basilica Aemilia||temple:12.48614,41.89267,96,32,128
-t|1|-497|||Temple of Saturn|Saturntempel|temple:12.48423,41.89242,36,22,25
-t|1|-367|640|~|Temple of Concord|Concordiatempel|temple:12.48428,41.89284,45,24,26
-t|2|87|||Temple of Vespasian|Vespasianstempel|temple:12.48394,41.89268,33,22,118
+x|1|-46|640||Basilica Iulia||temple:12.48483,41.89196,101,49,114.5
+x|1|-179|640||Basilica Aemilia||temple:12.48608,41.89255,97,47,122
+t|1|-497|||Temple of Saturn|Saturntempel|temple:12.48410,41.89241,36,22.5,35
+t|1|-367|640|~|Temple of Concord|Concordiatempel|rect:12.48425,41.89289,45,24,33+rect:12.48445,41.89279,34,14,33
+t|2|87|||Temple of Vespasian|Vespasianstempel|temple:12.48390,41.89274,33,22,123
 x|1|-78|||Tabularium||osm:Palazzo Senatorio
-t|1|-484|||Temple of Castor|Castortempel|temple:12.48570,41.89172,50,30,27
-t|2|-29|640||Temple of the Deified Caesar|Tempel des Divus Iulius|temple:12.48624,41.89196,27,26,118
-x|3|-19|640||Arch of Augustus|Augustusbogen|osm:Arco di Augusto
-x|2|-600|640||Regia||rect:12.48652,41.89190,27,12,118
+t|1|-484|||Temple of Castor|Castortempel|temple:12.48564,41.89171,50,30,24
+t|2|-29|640||Temple of the Deified Caesar|Tempel des Divus Iulius|temple:12.48612,41.89200,30,24,122
+x|3|-19|640|~|Arch of Augustus|Augustusbogen|rect:12.48596,41.89189,17.7,5.2,32
+x|2|-600|640||Regia||rect:12.48644,41.89191,24,16,122
 t|1|-600|640||Temple of Vesta|Vestatempel|circle:12.48622,41.89170,15
-x|1|-600|640||House of the Vestals|Haus der Vestalinnen|court:12.48682,41.89133,110,46,118,12
-t|1|141|||Temple of Antoninus and Faustina|Tempel des Antoninus und der Faustina|osm:Tempio di Antonino e Faustina@12.4866,41.8921
+x|1|-600|640||House of the Vestals|Haus der Vestalinnen|court:12.48678,41.89136,104,46,114,12
+t|1|141|||Temple of Antoninus and Faustina|Tempel des Antoninus und der Faustina|rect:12.48673,41.89219,43,21,32
 t|2|307|||Temple of Romulus|Romulustempel|osm:Tempio di Romolo
 x|0|312|||Basilica of Maxentius|Maxentiusbasilika|temple:12.48845,41.89190,100,65,118
 t|0|135|850||Temple of Venus and Roma|Tempel der Venus und der Roma|court:12.48978,41.89077,145,100,108,6+rect:12.48978,41.89077,100,46,108
 x|1|81|||Arch of Titus|Titusbogen|osm:Arco di Tito
-x|3|-570|640||Lapis Niger||rect:12.48505,41.89277,10,9,30
+x|3|-570|640||Lapis Niger||rect:12.48505,41.89270,5,4.5,138
 x|3|-184|-52|~|Basilica Porcia||rect:12.48478,41.89300,30,20,30
-x|3|608|||Column of Phocas|Phokassäule|circle:12.48476,41.89246,8
+x|3|608|||Column of Phocas|Phokassäule|circle:12.48485,41.89245,8
 x|3|-445|640||Lacus Curtius||rect:12.48512,41.89232,10,8,118
+a|2|-600|640|~|Comitium||rect:12.48510,41.89278,30,22,138
+x|2|-600|-52|?|Curia Hostilia||rect:12.48505,41.89311,26,20,138
+x|3|-338|-45|?|Republican Rostra|Republikanische Rostra|rect:12.48507,41.89265,14,5,138
+x|2|-169|-54|~|Basilica Sempronia||temple:12.48483,41.89195,92,44,114.5
+x|3|-20|640|?|Golden Milestone|Goldener Meilenstein|circle:12.48457,41.89254,3|Milliarium Aureum|Milliarium Aureum
+x|3|203|640||Umbilicus Romae||circle:12.48459,41.89270,4.6|the middle of the city|die Mitte der Stadt
+x|2|303|640|~|Five-Column Monument|Fünfsäulendenkmal|rect:12.48462,41.89262,21,3,25|for ten years of the four emperors|für zehn Jahre der vier Kaiser
+x|2|303|640||Honorary columns|Ehrensäulen|rect:12.48470,41.89240,4.2,4.2,115+rect:12.48482,41.89236,4.2,4.2,115+rect:12.48495,41.89230,4.2,4.2,115+rect:12.48506,41.89224,4.2,4.2,115+rect:12.48520,41.89220,4.2,4.2,115+rect:12.48532,41.89216,4.2,4.2,115+rect:12.48545,41.89212,4.2,4.2,115
+x|3|91|96|?|Equestrian statue of Domitian|Reiterstandbild Domitians|rect:12.48537,41.89229,11.8,5.9,114
+x|3|334|640|~|Equestrian statue of Constantine|Reiterstandbild Konstantins|rect:12.48559,41.89209,8,5,114
+x|3|-300|640|~|Shrine of Venus Cloacina|Schrein der Venus Cloacina|circle:12.48543,41.89256,2.4
+x|3|-168|640|~|Lacus Iuturnae||rect:12.48594,41.89156,10,10,24
+x|3|16|640|~|Arch of Tiberius|Tiberiusbogen|rect:12.48430,41.89231,9,6.3,24
+x|3|367||~|Portico of the Dii Consentes|Portikus der Dii Consentes|poly:12.48373,41.89241 12.48369,41.89257 12.48375,41.89266 12.48370,41.89269 12.48363,41.89258 12.48367,41.89240
 x|3|-20|640||Horrea Agrippiana||rect:12.48505,41.89084,55,45,30
 x|3|80|640|~|Horrea Vespasiani||rect:12.48765,41.89105,60,50,28
 # Capitol
