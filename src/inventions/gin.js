@@ -1,3 +1,6 @@
+import {num,say} from '../labs/bench.js'
+import {knock,wake} from './sound.js'
+import {turning} from './use.js'
 import {across,brass,dark,drum,gone,iron,oak,pale,place,steel} from './tools.js'
 export const motion=['Turn the crank','Kurbel drehen'],look=[34,20,1]
 const cotton=['#f6f2e8','fur'],seed=['#4a3a26','leather'],W=.46
@@ -35,4 +38,14 @@ export function draw(k){
   for(let i=0;i<14;i++)k.moves(t=>{const n=t*.9+i/14,f=n%1,at=n-f;if(t<f/.9)return gone();return place(-.46-f*.45,.98+f*.35-f*f*1.15,Math.sin(i*4+at)*.32,[f*4,0,i],.6+f*.5)},()=>tuft(0,0,0,.042))
   for(let i=0;i<8;i++)k.moves(t=>{const n=t*.8+i/8,f=n%1;if(t<f/.8)return gone();return place(.27+f*.24,.82+f*.04-f*f*.6,Math.sin(i*5+n-f)*.34,[f*6,f*3,0])},()=>k.ball([0,0,0],[.014,.01,.01],seed,{n:7}))
   for(const s of [-1,1])for(const [x,y] of [A,B])across(k,drum(s*(W+.03)-.035,s*(W+.03)+.035,.034),brass,[x,y,0],18)
+}
+export function use(b,m){
+  let hours=0,beat=0
+  const time=b.reading(say('Hours of work','Arbeitsstunden')),gin=b.reading(say('With the gin','Mit der Maschine')),hand=b.reading(say('By hand','Von Hand'))
+  b.tell(say('Wire teeth pull the fibres through bars so close that no seed can follow. The brushes sweep them off. It made cotton pay, and slavery in the American South grew with it.','Drahtzähne ziehen die Fasern durch Stäbe, so eng, dass kein Samen folgen kann. Die Bürsten streifen sie ab. Baumwolle wurde dadurch einträglich, und mit ihr wuchs die Sklaverei im Süden der USA.'))
+  // Whitney wrote of fifty pounds a day with the machine. One pound a day by hand is the figure usually given.
+  return turning(b,m,say('Turn the crank','Kurbel drehen'),{max:2.5,step:.1,where:[.26,.98,.76],reach:0.2,show:v=>num(v*23)+say(' a minute',' je Minute')},(past,now)=>{
+    hours+=past*now*.25;time(num(hours,1));gin(num(hours*2.3,1)+' kg');hand(num(hours*.045,2)+' kg')
+    if((beat+=past*now)>.33){beat=0;knock({f:1300,long:.05,loud:.12})}
+  })
 }
