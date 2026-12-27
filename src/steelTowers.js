@@ -12,6 +12,11 @@ const bows={
   veneto:[6,2.4,.4],richelieu:[5.4,2.1,.4],dunkerque:[4.8,2,.4],'freighter tanker liner30 depot':[2.6,2,.9]
 }
 
+// Ornaments on the bow: the chrysanthemum of Japan, or the colour of the shield between gilded scrolls
+const crests=[['flower','fuji shikishima mikasa asama izumo yakumo azuma kasuga nisshin kirishima nagato fuso ise yamato musashi tone mogami mogami44 takao myoko nagara agano akagi kaga soryu hiryu zuikaku shokaku zuiho shoho chitose2 ryujo hosho junyo taiho shinano'],
+  [[.02,.035,.16],'olympia maine'],[[.5,.4,.1],'borodino oslyabya petropavlovsk potemkin varyag aurora oleg svetlana'],
+  [[.6,.6,.57],'braunschweig deutschland nassau helgoland kaiser konig tann moltke seydlitz derfflinger hindenburg scharnhorst blucher emden08'],[[.3,.012,.012],'viribus nielsjuel'],[[.015,.05,.2],'averof']]
+
 /** Parts of a tower for a ship of this length. at: place of its middle, foot and top: heights. The parts are fields of a class, see src/steelShip.js. */
 function parts(L,at){
   const p={forms:[],drums:[],finders:[],struts:[],lamps:[]},f=x=>at-x/L
@@ -68,14 +73,56 @@ const towers={
   alaska:c=>round(c.L,{at:.4,foot:16.8,top:34,r:2.1,decks:[24.6,28,31.2],arms:[4],radar:1}),
   veneto:c=>round(c.L,{at:.375,foot:13.6,top:32,r:3.3,decks:[21,24.4,27.6,30.6],house:[15,13],arms:[3.6,2.6]}),
   richelieu:c=>round(c.L,{at:.4,foot:13,top:29,r:3.4,decks:[19.6,22.8,26,28.6],house:[14,14],arms:[6.8,4,2.8]}),
+  hood41:c=>storeys(c.L,{at:.352,foot:12.8,top:26,n:5,l:13,w:12,left:.72,over:.9,arm:2.6}),
+  belfast:c=>storeys(c.L,{at:.33,foot:12.4,top:23.6,n:4,l:12,w:11,left:.78,over:.6,arm:2.2}),
+  'norfolk41 dorsetshire41 suffolk41':c=>storeys(c.L,{at:.315,foot:13,top:23.4,n:4,l:11,w:10,left:.76,over:.6,arm:2}),
+  exeter:c=>storeys(c.L,{at:.318,foot:12.2,top:22,n:4,l:9.6,w:9,left:.78,over:.6,arm:1.9}),
+  ajax:c=>storeys(c.L,{at:.302,foot:11.6,top:21,n:4,l:9.4,w:8.6,left:.78,over:.6,arm:1.9}),
+  'cleveland baltimore':c=>storeys(c.L,{at:.36,foot:12.4,top:24,n:4,l:12,w:9.6,left:.7,over:.9,arm:2}),
+  'brooklyn wichita':c=>storeys(c.L,{at:.34,foot:12.2,top:23,n:4,l:11.4,w:9.6,left:.72,over:.9,arm:2}),
+  atlanta:c=>storeys(c.L,{at:.318,foot:14.6,top:23,n:3,l:9.6,w:8,left:.75,over:.8,arm:1.8}),
+  nuernberg35:c=>storeys(c.L,{at:.33,foot:11,top:21.6,n:4,l:10.4,w:8.6,left:.7,over:.9,arm:2.4}),
+  renown41:c=>storeys(c.L,{at:.337,foot:13,top:29,n:5,l:14,w:13,left:.8,over:.8,arm:2.6}),
+  tennessee:c=>storeys(c.L,{at:.375,foot:15.8,top:31,n:5,l:12,w:10,left:.62,over:1,arm:3.4}),
   dunkerque:c=>round(c.L,{at:.4,foot:13,top:28,r:3.2,decks:[19.4,22.4,25.4,27.6],house:[13,13],arms:[6,3.6,2.6]})
 }
+// Islands of the carriers: place, foot, top, storeys, length, width, half the length of the range-finder
+const islands={
+  yorktown:[.408,20.4,31,4,15,6.4,2],essex:[.425,21.3,32,4,16,7,2.2],lexington:[.437,22.4,33,4,13,7.6,2.4],
+  victorious41:[.44,21.2,32,4,15,6.6,1.8],ark41:[.457,22.4,33.4,4,14,6.2,1.8],zeppelin38:[.422,22.6,33,4,15,6.6,2.6],
+  akagi:[.438,19.4,28.4,4,8.4,5,1.6],kaga:[.316,20.6,30,4,8.4,4.8,1.6],soryu:[.367,16.6,26,4,8,4.8,1.6],hiryu:[.502,17.2,26.6,4,8.2,5,1.6],'zuikaku shokaku':[.35,17.6,27.4,4,9.4,5,1.7],
+  junyo:[.45,22,32,4,12,5.6,1.8],taiho:[.45,22.2,33,4,14,6.2,2],shinano:[.45,22.8,34,4,14,6.6,2],
+  independence:[.335,15.8,24,3,7,3.4,.9],casablanca:[.285,13.6,22,3,7.4,3.8,.9]
+}
+/** Guns beside the flight deck on platforms of their own, light ones along the galleries between them, and the doors of the hangar. */
+function carrier(c){
+  const {wide,high,us,from,to}=c.flight,w=wide/2,tubs=[],beside=(f,z)=>f<from+.08||f>to-.05?z*.9:z
+  const guns=c.guns.map(g=>{
+    const [f,z,y,...more]=g
+    if(Math.abs(z)<w*.4||y>=high-.2||y<high-6.5)return g
+    const big=/^(u5|j5a|b45|j8s)$/.test(g[4]),at=Math.sign(z)*(w+(big?1.9:1.4)),floor=g[4]==='j8s'?y:high-(big?2.9:2.2)
+    if(g[4]==='j8s')return g
+    tubs.push([f,at,floor,big?3.2:2]);return [f,at,floor,...more]
+  })
+  for(let f=from+.09;f<to-.05;f+=us?.052:.075)for(const s of [1,-1]){
+    if([...tubs,...guns].some(t=>Math.sign(t[1])===s&&Math.abs(t[0]-f)*c.L<7)||c.flight.trunks?.some(t=>s===Math.sign(t[2])&&Math.abs(t[0]-f)*c.L<9))continue
+    const z=beside(f,s*(w+1.1));tubs.push([f,z,high-2,1.35]);guns.push([f,z,high-2,s*90,us?'m20':'a25'])
+  }
+  return {...c,guns,tubs,doors:c.open&&[c.flight.hangar[0]+.05,c.flight.hangar[1]-.05]}
+}
+for(const [names,[at,foot,top,n,l,w,arm]] of Object.entries(islands))towers[names]=c=>storeys(c.L,{at,foot,top,n,l,w,left:.84,over:.7,arm})
 /** Gives the classes in the list their bows and towers. */
 export function refit(steel){
   for(const [names,[clipper,...rise]] of Object.entries(bows))for(const name of names.split(' '))steel[name]={...steel[name],clipper,rise}
+  for(const [crest,names] of crests)for(const name of names.split(' '))if(steel[name])steel[name]={...steel[name],crest}
   for(const [names,tower] of Object.entries(towers))for(const name of names.split(' ')){
-    const c=steel[name],p=tower(c),foot=Math.min(...p.forms.map(f=>f[0])),at=p.finders[0][0]
+    const c=steel[name];if(!c)throw Error('No class '+name)
+    const p=tower(c),foot=Math.min(...p.forms.map(f=>f[0])),at=p.finders[0][0]
+    // Tall houses further aft become towers too.
+    const far=c.houses.filter(([a,b])=>Math.abs((a+b)/2-at)*c.L>16),tall=c.flight?[]:far.filter(([,,w,,h])=>h>5.5&&w<13)
+    for(const [a,b,w,y,h] of tall)for(const [key,list] of Object.entries(storeys(c.L,{at:(a+b)/2,foot:y,top:y+h,n:Math.max(2,Math.round(h/2.8)),l:(b-a)*c.L,w,left:.82,over:.6,arm:1.9})))p[key].push(...list)
     // The tower takes the place of the plain blocks above its foot.
-    steel[name]={...c,...Object.fromEntries(Object.entries(p).map(([key,list])=>[key,[...c[key]||[],...list]])),houses:c.houses.filter(([a,b,,y])=>y<foot-.2||Math.abs((a+b)/2-at)*c.L>16),bridge:[at,foot,0]}
+    steel[name]={...c,...Object.fromEntries(Object.entries(p).map(([key,list])=>[key,[...c[key]||[],...list]])),houses:c.houses.filter(h=>!tall.includes(h)&&(h[3]<foot-.2||far.includes(h))),bridge:[at,foot,0]}
   }
+  for(const [name,c] of Object.entries(steel))if(c.flight)steel[name]=carrier(c)
 }

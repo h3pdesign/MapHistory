@@ -217,7 +217,7 @@
 1944 Battle of the Philippine Sea | taiho hiyo shokaku junyo alabama-1942
 1945 Japan signs the surrender | missouri south-dakota
 1946 Atomic tests at Bikini | saratoga-1927 nevada
-1982 HMS Conqueror sinks the General Belgrano | phoenix-1938
+1982 HMS Conqueror sinks the General Belgrano | phoenix-1938 conqueror
 1807 Fulton's steamboat | clermont
 1859 Ironclad La Gloire | gloire-1860
 1864 Kearsarge sinks the Alabama | kearsarge alabama
@@ -231,3 +231,11 @@
 1897 Turbinia at Spithead | turbinia
 1912 Selandia, an ocean ship without a funnel | selandia-1912
 1947 The refugee ship Exodus 1947 is turned back | exodus-1947
+1775 Turtle submarine | turtle
+1851 Brandtaucher submarine | brandtaucher
+1864 Submarine Hunley sinks the Housatonic | h-l-hunley
+1897 Holland submarine | holland
+1945 The Wilhelm Gustloff sinks | s-13-1941
+1941 A torpedo cripples the Bismarck | piorun
+1918 Luigi Rizzo sinks the Szent István | mas-15
+1940 Evacuation from Dunkirk | mtb-102
