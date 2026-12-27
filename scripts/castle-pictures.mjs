@@ -47,13 +47,12 @@ if(!small&&!views&&!onlyParts)await each(chosen.map(({id})=>({id,file:`public/ca
   d.imageSmoothingQuality='high';d.drawImage(all,x0,y0,w,h,(640-w*k)/2,600-h*k,w*k,h*k)
   return out.toDataURL('image/webp',.8)
 })
-if(onlyParts)await each(parts.filter(p=>!wanted.length||wanted.includes(p.id)).map(({id,castle,sight})=>({id:castle.id,part:{sight},file:`public/castles/parts/${id}.webp`})),async({id,part})=>{
-  const [{castleStage},{castles3d},{placeOf}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js'),import('/src/castles/halls.js')]),castle=await castles3d.find(c=>c.id===id).load(),{cut,...view}=placeOf(castle,part)
-  Object.defineProperty(window,'devicePixelRatio',{value:2,configurable:true})
+if(onlyParts)await each(parts.filter(p=>!wanted.length||wanted.includes(p.id)).map(({id,castle,sight})=>({id:castle.id,part:{id,sight},file:`public/castles/parts/${id}.webp`})),async({id,part})=>{
+  const [{castleStage},{castles3d},{placeOf},{drawPart}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js'),import('/src/castles/halls.js'),import('/scripts/castleTable/part.js')]),castle=await castles3d.find(c=>c.id===id).load(),{cut,...view}=placeOf(castle,part)
   const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer())
-  stage.show(false);if(view[5])stage.setYear(view[5]);if(cut)stage.setCut([cut[1],cut[2]]);stage.setSun(view[6]);stage.look(cut?cut[3]:[view[1],view[2],view[3],view[4]],true);stage.paint()
-  const out=Object.assign(document.createElement('canvas'),{width:640,height:440}),c=out.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(stage.canvas,0,0,640,440);stage.dispose()
-  return out.toDataURL('image/webp',.8)
+  stage.show(false);if(view[5])stage.setYear(view[5]);if(cut)stage.setCut([cut[1],cut[2]])
+  const out=drawPart(stage,part.id,cut&&[cut[1],cut[2]]);stage.dispose()
+  return out.toDataURL('image/webp',.82)
 })
 if(!tables&&!onlyParts)for(const {id} of chosen){
   for(const [file,width,height,bare] of [[`public/start/castle-${id}.webp`,960,600,false],[`public/castles/${id}.webp`,960,720,true]].slice(small?1:0,views?1:2)){

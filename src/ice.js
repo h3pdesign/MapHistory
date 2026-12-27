@@ -93,7 +93,7 @@ export function iceSwitch(change){
     return {span,en,de}
   })
   input.type='checkbox'
-  Object.assign(link,{href:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#ice-of-both-poles',target:'_blank',rel:'noopener'})
+  Object.assign(link,{href:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#ice-of-both-poles',target:'_blank',rel:'noopener'})
   by.append(link)
   label.append(input,name)
   key.className='campaignKey iceKey'

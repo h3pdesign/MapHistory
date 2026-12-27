@@ -7,7 +7,7 @@ import content from '../forschungsfragen/fragen.json' with {type:'json'}
 import results from '../forschungsfragen/ergebnisse/ergebnisse.json' with {type:'json'}
 import './questions.css'
 
-const folder='https://github.com/h3pdesign/MapHistory/tree/main/forschungsfragen'
+const folder='https://github.com/h3pdesign/Orbiseum/tree/main/forschungsfragen'
 const words={
   de:{title:'Forschungsfragen',back:'Zurück zu Orbiseum',overview:'Überblick',question:'Frage',result:'Ergebnis',joint:'p, gemeinsam korrigiert',expect:'Bei Hierarchie zu erwarten',counter:'Gegenerklärung',
     finding:'Befund',meaning:'Bedeutung für die Leitfrage',limits:'Grenzen',checks:'Gegenproben',check:'Gegenprobe',ref:'Manuskript',map:'Region in der Forschungsansicht öffnen',svg:'Abbildung · SVG',gaps:'Noch nicht prüfbar',method:'Methode und Quellen',

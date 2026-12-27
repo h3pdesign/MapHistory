@@ -90,6 +90,7 @@ export function build(k,ground){
         k.solid(box(2,13.6,13.4,22),-.1,7.6,{holes:[box(2.7,14.4,12.6,21.4)],openings:[door([3.4,13.6],1.4,2.6),...[6.4,8.8,11.2].map(x=>[[x,13.6],1.7,'pointed',1.2,4,.6,'glass'])]})
         u(tiled,()=>k.roof(frame(7.7,17.8,90),11.4,8.4,7.6,3.6,{over:.3,gable:{ink:stone,kind:1}}))
         loose({ink:oak,kind:WOOD},()=>{for(let x=3.4;x<12.6;x+=2.2){k.beam([x,7.4,14.2],[x,7.4,21.5],.28);k.beam([x,7.4,14.4],[x,10.8,17.8],.22);k.beam([x,7.4,21.3],[x,10.8,17.8],.22);k.beam([x,5.4,14.5],[x,7.4,16.2],.2);k.beam([x,5.4,21.2],[x,7.4,19.4],.2)}for(const [x,l,z] of [[11.6,5,17.8]]){k.beam([x,.85,z-l/2],[x,.85,z+l/2],1,.08);for(const s of [-1,1])k.beam([x,0,z+s*2],[x,.85,z+s*2],.5,.1)}for(const z of [16.2,19.4]){k.beam([4.4,.8,z],[10,.8,z],.8,.07);for(const s of [-.75,.75])k.beam([4.4,.45,z+s],[10,.45,z+s],.28,.06)}})
+        loose({ink:'#a08f74',kind:PAVING},()=>k.lid(box(2.7,14.4,12.6,21.4),.03))
         loose({ink:'#c0672f',kind:CLOTH},()=>k.beam([12.55,3,16],[12.55,3,19.6],.05,2.4))
       })
       named(['Kitchen','Küche'],['It also rose to the roof, with two fireplaces six metres wide between them and the oven in the wall.','Auch sie reichte bis unter das Dach, mit zwei großen Kaminen und dem Ofen in der Mauer.'],()=>{

@@ -381,7 +381,7 @@ def places():
         if kind or note[0]:
             card.append(SORTS.get(kind,['Town','Stadt']))
             text=[note[g] or (f'Venezianisch von {first} bis {last}.' if g else f'Venetian from {first} to {last}.') if kind else note[g] for g in (0,1)]
-            card.append([*text,PAGES.get(page) or (TREC+page if page else 'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#republic-of-venice')])
+            card.append([*text,PAGES.get(page) or (TREC+page if page else 'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#republic-of-venice')])
             place=[int(rank),lon,lat,en,de or en,later,anders,kind,first,last,card]
         else:place=[int(rank),lon,lat,en,de or en,later,anders,kind,first,last]
         out.append(place);spans[en].append((first,last,place))

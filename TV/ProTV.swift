@@ -69,7 +69,7 @@ struct ProTV: View {
                     Text(tr(ProText.tip)).font(.small).foregroundStyle(Color.quiet)
                 }
                 if let message=store.message {Text(tr(message)).font(.label).foregroundStyle(Color.accent)}
-                Text(tr("Terms of Use: ","Nutzungsbedingungen: ")+"apple.com/legal/internet-services/itunes/dev/stdeula\n"+tr("Privacy: ","Datenschutz: ")+"h3pdesign.github.io/MapHistory/privacy.html")
+                Text(tr("Terms of Use: ","Nutzungsbedingungen: ")+"apple.com/legal/internet-services/itunes/dev/stdeula\n"+tr("Privacy: ","Datenschutz: ")+"orbiseum.com/privacy.html")
                     .font(.system(size:18)).foregroundStyle(Color.quiet).padding(.top,12)
             }
             .multilineTextAlignment(.center).fixedSize(horizontal:false,vertical:true)
