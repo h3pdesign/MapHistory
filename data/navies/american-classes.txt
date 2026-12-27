@@ -5,6 +5,7 @@
 
 @danfs https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volumes 1 to 8
 @cvs https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+@nhc https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/shusn-no/ca-no.htm US Navy, Naval Historical Center, cruisers in photographs
 % nn | Newport News | Newport News
 % nyn | New York Navy Yard | New York, Marinewerft
 % nysb | Camden, New York Shipbuilding | Camden, New York Shipbuilding
@@ -22,10 +23,19 @@
 % sun | Chester, Sun Shipbuilding | Chester, Sun Shipbuilding
 % fed | Kearny, Federal Shipbuilding | Kearny, Federal Shipbuilding
 % ohio | Lorain, American Ship Building | Lorain, American Ship Building
+% neaf | Philadelphia, Neafie & Levy | Philadelphia, Neafie & Levy
+% cres | Elizabeth, New Jersey, Crescent Shipyard | Elizabeth (New Jersey), Crescent Shipyard
+% trigg | Richmond, Virginia, William R. Trigg | Richmond (Virginia), William R. Trigg
+% taco | Tacoma, Todd Dry Dock | Tacoma, Todd Dry Dock
+% besf | San Francisco, Bethlehem Steel | San Francisco, Bethlehem Steel
 + atom | Sunk in the atomic tests at Bikini | Bei den Atomversuchen vor Bikini versenkt
 + fired | Sunk as a target | Als Zielschiff versenkt
 + helo | Handed over to Spain as the Dédalo | Als Dédalo an Spanien übergeben
 + franc | Handed over to France as the Bois Belleau | Als Bois Belleau an Frankreich übergeben
+
++ wreck | Run aground and lost | Gestrandet und verloren
++ murm | Lent to the Soviet Union as the Murmansk | Als Murmansk an die Sowjetunion verliehen
++ brazil | Sold to Brazil | An Brasilien verkauft
 
 ! usa usa
 = armour | indiana95 | Indiana-class battleship | Schlachtschiff der Indiana-Klasse | 106.9 x 21.1 | 473 | danfs
@@ -245,3 +255,165 @@ rig Paddle steamer, 18 knots | Raddampfer, 18 Knoten
 
 ? The paddle steamer Greater Buffalo, rebuilt like the Wolverine for training pilots on Lake Michigan. | Der Raddampfer Greater Buffalo, wie die Wolverine umgebaut, um auf dem Michigansee Piloten auszubilden.
 Sable | ohio | 1924 | 1943-05-08 | paid 1945-11-07, struck 1945-11-28
+
+! usa usa
+= cruiser | pittsburgh | Pennsylvania-class armoured cruiser | Panzerkreuzer der Pennsylvania-Klasse | 153.6 x 21.2 | 829 | danfs
+rig Steam engines, 22 knots | Dampfmaschinen, 22 Knoten
+arms 4x8in 2t2;14x6in;18x3in;2x18in tt
+? As large as the battleships of their day, but faster. On one of them the first aircraft ever landed on a ship in 1911. When new battleships needed the names of states, they were renamed after cities. | So groß wie die Schlachtschiffe ihrer Zeit, aber schneller. Auf einem von ihnen landete 1911 zum ersten Mal ein Flugzeug auf einem Schiff. Als neue Schlachtschiffe die Namen der Staaten brauchten, wurden sie nach Städten umbenannt.
+Huntington | nn | 1903-04-18 | 1905-02-23 | paid 1920-09-01, sold 1930-08-30
+Pueblo | cramp | 1903-04-25 | 1905-01-19 | paid 1927-09-28, sold 1930-10-02
+Frederick | nn | 1903-09-12 | 1905-04-18 | paid 1922-02-14, struck 1929-11-13
+South Dakota (ACR-9) | union | 1904-07-21 | 1908-01-27 | paid 1927-06-17, sold 1930-02-11
+
+= cruiser | seattle | Tennessee-class armoured cruiser | Panzerkreuzer der Tennessee-Klasse | 153.8 x 22.2 | 859 | danfs
+rig Steam engines, 22 knots | Dampfmaschinen, 22 Knoten
+arms 4x10in 2t2;16x6in;22x3in;4x21in tt
+? The last and strongest American armoured cruisers. In the First World War they took troopships across the Atlantic and brought the soldiers home. | Die letzten und stärksten amerikanischen Panzerkreuzer. Im Ersten Weltkrieg geleiteten sie Truppentransporter über den Atlantik und brachten die Soldaten heim.
+Seattle | nysb | 1905-03-18 | 1906-08-07 | paid 1946-06-28, sold 1946-12-03
+North Carolina (ACR-12) | nn | 1906-10-06 | 1908-05-07 | paid 1921-02-18, sold 1930-09-29
+Montana (ACR-13) | nn | 1906-12-15 | 1908-07-21 | paid 1921-02-02, struck 1930-07-15
+
+= cruiser | stlouis05 | St. Louis-class cruiser | Kreuzer der St.-Louis-Klasse | 129.8 x 20.1 | 673 | danfs
+rig Steam engines, 22 knots | Dampfmaschinen, 22 Knoten
+arms 14x6in;18x3in
+? Large cruisers with four funnels and many light guns, out of date soon after they were finished. In 1917 and 1918 they escorted convoys. | Große Kreuzer mit vier Schornsteinen und vielen leichten Geschützen, schon bald nach der Fertigstellung veraltet. 1917 und 1918 sicherten sie Geleitzüge.
+St. Louis (C-20) | neaf | 1905-05-06 | 1906-08-18 | paid 1922-03-03, sold 1930-08-13
+Milwaukee (C-21) | union | 1904-09-10 | 1906-12-10 | wreck 1917-01-13, sold 1919-08-05
+Charleston (C-22) | nn | 1904-01-23 | 1905-10-17 | paid 1923-12-04, sold 1930-03-06
+
+= cruiser | chester08 | Chester-class scout cruiser | Spähkreuzer der Chester-Klasse | 129 x 14.4 | 359 | danfs
+rig Steam engines or turbines, 24 knots | Dampfmaschinen oder Turbinen, 24 Knoten
+arms 2x5in;6x3in;2x21in tt
+? Three fast scouts, each with a different engine, so that the Navy could compare them. In the First World War they escorted convoys to Gibraltar and the Azores. | Drei schnelle Aufklärer, jeder mit einem anderen Antrieb, damit die Marine sie vergleichen konnte. Im Ersten Weltkrieg sicherten sie Geleitzüge nach Gibraltar und zu den Azoren.
+Chester (CL-1) | bath | 1907-06-26 | 1908-04-25 | paid 1921-06-10, sold 1930-05-13
+Birmingham (CL-2) | fore | 1907-05-29 | 1908-04-11 | paid 1923-12-01, sold 1930-05-13
+Salem | fore | 1907-07-27 | 1908-08-01 | paid 1921-08-16, sold 1930-02-11
+
+= cruiser | columbia94 | Protected cruiser | Geschützter Kreuzer | 125.9 x 17.7 | 475 | danfs
+rig Steam engines, 23 knots | Dampfmaschinen, 23 Knoten
+arms 1x8in;2x6in;8x4in;4x18in tt
+? Built to hunt fast liners in war, and so she looked like one from afar. Three screws made her one of the fastest ships of 1894. In the First World War she guarded convoys. | Gebaut, um im Krieg schnelle Passagierdampfer zu jagen, deshalb sah sie von fern selbst wie einer aus. Drei Schrauben machten sie zu einem der schnellsten Schiffe von 1894. Im Ersten Weltkrieg sicherte sie Geleitzüge.
+Columbia (C-12) | cramp | 1892-07-26 | 1894-04-23 | paid 1921-06-29, sold 1922-01-26
+
+= cruiser | minneapolis94 | Protected cruiser | Geschützter Kreuzer | 125.9 x 17.7 | 477 | danfs
+rig Steam engines, 23 knots | Dampfmaschinen, 23 Knoten
+arms 1x8in;2x6in;8x4in;4x18in tt
+? Sister of the Columbia, with two funnels instead of four. | Schwester der Columbia, mit zwei statt vier Schornsteinen.
+Minneapolis (C-13) | cramp | 1893-08-12 | 1894-12-13 | paid 1921-03-15, sold 1921-08-05
+
+= cruiser | denver04 | Denver-class cruiser | Kreuzer der Denver-Klasse | 94.1 x 13.4 | 339 | danfs
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 10x5in;8x57mm
+? Small, slow cruisers for service in distant harbours. In the First World War they escorted convoys. | Kleine, langsame Kreuzer für den Dienst in fernen Häfen. Im Ersten Weltkrieg sicherten sie Geleitzüge.
+Denver (C-14) | neaf | 1902-06-21 | 1904-05-17 | paid 1931-02-14
+Des Moines | fore | 1902-09-20 | 1904-03-05 | paid 1921-04-09, sold 1930-03-11
+Chattanooga | cres | 1903-03-07 | 1904-10-11 | paid 1921-07-19, sold 1930-03-08
+Galveston | trigg | 1903-07-23 | 1905-02-15 | paid 1930-09-02, sold 1933-09-13
+Tacoma | union | 1903-06-02 | 1904-01-30 | wreck 1924-01-16
+Cleveland (C-19) | bath | 1901-09-28 | 1903-11-02 | paid 1929-11-01, sold 1930-03-07
+
+! usa usa48
+= cruiser | omaha | Omaha-class light cruiser | Leichter Kreuzer der Omaha-Klasse | 169.3 x 16.9 | 458 | danfs
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+arms 10x6in;8x3in aa;6x21in tt;2 planes
+? Designed in the First World War as scouts, with some of their guns in casemates one above the other. In the Second they hunted blockade runners in the South Atlantic and fought in the Aleutians. | Im Ersten Weltkrieg als Aufklärer entworfen, ein Teil der Geschütze stand in Kasematten übereinander. Im Zweiten jagten sie im Südatlantik Blockadebrecher und kämpften vor den Aleuten.
+Omaha | taco | 1920-12-14 | 1923-02-24 | paid 1945-11-01, struck 1945-11-28
+Milwaukee | taco | 1921-03-24 | 1923-06-20 | murm 1944-04-20, sold 1949-12-10
+Cincinnati | taco | 1921-05-23 | 1924-01-01 | paid 1945-11-01
+Raleigh | beth | 1922-10-25 | 1924-02-06 | paid 1945-11-02, sold 1946-02-27
+Detroit | beth | 1922-06-29 | 1923-07-31 | paid 1946-01-11, sold 1946-02-27
+Richmond | cramp | 1921-09-29 | 1923-07-02 | paid 1945-12-21, sold 1946-12-18
+Concord | cramp | 1921-12-15 | 1923-11-03 | paid 1945-12-12
+Trenton | cramp | 1923-04-16 | 1924-04-19 | paid 1945-12-20, struck 1946-01-21
+Memphis | cramp | 1924-04-17 | 1925-02-04 | paid 1945-12-17, struck 1946-01-08
+
+> pensacola43 pensacola
+
+= cruiser | northampton45 | Northampton-class heavy cruiser | Schwerer Kreuzer der Northampton-Klasse | 183 x 20.1 | 621 | danfs
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 9x8in 3t3;8x5in aa;4 planes
+? Light on armour to stay within the 10,000 tons of the Washington treaty, with a hangar round the after funnel. Three of the six were lost in 1942 and 1943. | Schwach gepanzert, um in den 10.000 Tonnen des Washingtoner Vertrags zu bleiben, mit einer Flugzeughalle um den hinteren Schornstein. Drei der sechs gingen 1942 und 1943 verloren.
+Chester | nysb | 1929-07-03 | 1930-06-24 | paid 1946-06-10, sold 1959-08-11
+> northampton42 northampton louisville
+> portland43 portland
+
+= cruiser | neworleans43 | New Orleans-class heavy cruiser | Schwerer Kreuzer der New-Orleans-Klasse | 179.2 x 18.8 | 708 | danfs
+rig Turbines, 32.7 knots | Turbinen, 32,7 Knoten
+arms 9x8in 3t3;8x5in aa;4 planes
+? Shorter than the cruisers before them and far better armoured. Three were lost in a single night off Savo Island. | Kürzer als die Kreuzer davor und weit besser gepanzert. Drei gingen in einer einzigen Nacht vor Savo verloren.
+New Orleans | nyn | 1933-04-12 | 1934-02-15 | paid 1947-02-10, sold 1959-09-22
+Tuscaloosa | nysb | 1933-11-15 | 1934-08-17 | paid 1946-02-13, sold 1959-06-25
+> neworleans43 astoria vincennes-1942 minneapolis
+
+= cruiser | brooklyn43 | Brooklyn-class light cruiser | Leichter Kreuzer der Brooklyn-Klasse | 185.4 x 18.8 | 868 | danfs
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 15x6in 5t3;8x5in aa;4 planes
+? Fifteen quick-firing guns in five triple turrets, the answer to the Japanese Mogami. After the war most of them were sold to Brazil, Chile and Argentina. | Fünfzehn schnell feuernde Geschütze in fünf Drillingstürmen, die Antwort auf die japanische Mogami. Nach dem Krieg gingen die meisten an Brasilien, Chile und Argentinien.
+Philadelphia | phil | 1936-11-17 | 1937-09-23 | paid 1947-02-03, brazil 1951
+Honolulu | nyn | 1937-08-26 | 1938-06-15 | paid 1947-02-03
+
+= cruiser | stlouis43 | Brooklyn-class light cruiser | Leichter Kreuzer der Brooklyn-Klasse | 185.4 x 18.8 | 868 | danfs
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 15x6in 5t3;8x5in 4t2;4 planes
+? Built like the Brooklyn, but with the 5 inch guns in twin turrets. During the attack on Pearl Harbor the St. Louis cast off and reached the open sea. | Gebaut wie die Brooklyn, aber mit den 12,7-cm-Geschützen in Zwillingstürmen. Während des Angriffs auf Pearl Harbor legte die St. Louis ab und erreichte die offene See.
+St. Louis | nn | 1938-04-15 | 1939-05-19 | struck 1951-01-22, brazil 1951-01
+
+= cruiser | atlanta42 | Atlanta-class light cruiser | Leichter Kreuzer der Atlanta-Klasse | 165.1 x 16.2 | 623 | danfs
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 16x5in 8t2;8x21in tt
+? Light, fast ships with sixteen 5 inch guns against aircraft. The first two were lost off Guadalcanal, the San Diego and San Juan guarded carriers to the end of the war. | Leichte, schnelle Schiffe mit sechzehn 12,7-cm-Geschützen gegen Flugzeuge. Die ersten beiden gingen vor Guadalcanal verloren, San Diego und San Juan schützten bis Kriegsende Träger.
+San Diego | beth | 1941-07-26 | 1942-01-10 | struck 1959-03-01
+San Juan | beth | 1941-09-06 | 1942-02-28 | paid 1946-11-09
+> atlanta42 atlanta
+
+= cruiser | oakland43 | Oakland-class light cruiser | Leichter Kreuzer der Oakland-Klasse | 165.1 x 16.2 | 623 | danfs
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 12x5in 6t2;16x40mm aa;8x21in tt
+? The Atlanta once more, but with more light guns in place of the two turrets on her sides. | Noch einmal die Atlanta, aber mit mehr leichten Geschützen anstelle der beiden Türme an den Seiten.
+Oakland | besf | 1942-10-23 | 1943-07-17 | struck 1959-03-01
+Reno | besf | 1942-12-23 | 1943-12-28 | struck 1959-03-01
+Flint | besf | 1944-01-25 | 1944-08-31 | paid 1947-05-06
+Tucson | besf | 1944-09-03 | 1945-02-03 | paid 1949-06-11
+
+= cruiser | cleveland43 | Cleveland-class light cruiser | Leichter Kreuzer der Cleveland-Klasse | 185.9 x 20.2 | 992 | danfs nhc
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 12x6in 4t3;12x5in 6t2;28x40mm aa;4 planes
+? One of the largest classes of cruisers ever built, 27 ships. They came to the Pacific from 1943, fought at night in the Solomons and then guarded the fast carriers. Not one was lost. | Eine der größten Kreuzerklassen, die je gebaut wurden, 27 Schiffe. Ab 1943 kamen sie in den Pazifik, kämpften nachts vor den Salomonen und schützten dann die schnellen Träger. Keiner ging verloren.
+Cleveland | nysb | 1941-11-01 | 1942-06-15 | paid 1947-02-07, sold 1960-02-18
+Montpelier | nysb | 1942-02-12 | 1942-09-09 | paid 1947-01-24, struck 1959-03-01
+Santa Fe | nysb | 1942-06-10 | 1942-11-24 | paid 1946-10-19, sold 1959-11-09
+Mobile | nn | 1942-05-15 | 1943-03-24 | paid 1947-05-09, struck 1959-03-01
+Vincennes (CL-64) | beth | 1943-07-17 | 1944-01-21 | paid 1946-09-10, struck 1966-04-01
+Pasadena | beth | 1943-12-28 | 1944-06-08 | paid 1950-01-12
+Springfield | beth | 1944-03-09 | 1944-09-09 | paid 1974-05-15
+Topeka | beth | 1944-08-19 | 1944-12-23 | paid 1969-06, struck 1973-12
+Biloxi | nn | 1943-02-23 | 1943-08-31 | paid 1946-10-29
+Houston (CL-81) | nn | 1943-06-19 | 1943-12-20 | paid 1947-12-15, struck 1959-03-01
+Providence | beth | 1944-12-28 | 1945-05-15 | paid 1973-08, sold 1980
+Vicksburg | nn | 1943-12-14 | 1944-06-12 | paid 1947-06-30, struck 1962-10-01
+Duluth | nn | 1944-01-13 | 1944-09-18 | paid 1949-06-25, sold 1960-11-14
+Miami | cramp | 1942-12-08 | 1943-12-28 | paid 1947-06-30
+Astoria (CL-90) | cramp | 1943-03-06 | 1944-05-17 | paid 1949-07-01
+Oklahoma City | cramp | 1944-02-20 | 1944-12-22 | paid 1979-12, struck 1982-08
+Amsterdam | nn | 1944-04-25 | 1945-01-08 | paid 1947-06-30
+Portsmouth | nn | 1944-09-20 | 1945-06-25 | paid 1949-06-15
+Wilkes-Barre | nysb | 1943-12-24 | 1944-07-01 | paid 1947-10-09, struck 1971-01-15
+Atlanta (CL-104) | nysb | 1944-02-06 | 1944-12-03 | paid 1949-07-01
+Dayton | nysb | 1944-03-19 | 1945-01-07 | paid 1949-03-01, sold 1961-12-18
+> cleveland43 birmingham-1944 columbia denver
+
+= cruiser | baltimore43 | Baltimore-class heavy cruiser | Schwerer Kreuzer der Baltimore-Klasse | 205.3 x 21.6 | 1,142 / 1142 | danfs nhc
+rig Turbines, 33 knots | Turbinen, 33 Knoten
+arms 9x8in 3t3;12x5in 6t2;48x40mm aa;4 planes
+? The largest class of heavy cruisers ever built, no longer bound by any treaty. Fourteen were finished. Several later carried missiles. | Die größte Klasse Schwerer Kreuzer, die je gebaut wurde, von keinem Vertrag mehr beschränkt. Vierzehn wurden fertig. Mehrere trugen später Raketen.
+Boston | beth | 1942-08-26 | 1943-06-30 | paid 1970-05, sold 1975-03
+Quincy (CA-71) | beth | 1943-06-23 | 1943-12-15 | paid 1954-07, sold 1974-08
+Saint Paul | beth | 1944-09-16 | 1945-02-17 | paid 1971-04, sold 1980-01
+Columbus | beth | 1944-11-30 | 1945-06-08 | paid 1975-01, sold 1977-08
+Helena (CA-75) | beth | 1945-04-28 | 1945-09-04 | paid 1963-06, sold 1974-10
+Bremerton | nysb | 1944-07-02 | 1945-04-29 | paid 1960-07, sold 1974-07
+Fall River | nysb | 1944-08-13 | 1945-07-01 | paid 1947-10-31
+Macon | nysb | 1944-10-15 | 1945-08-26 | paid 1961-03-10
+Los Angeles | phil | 1944-08-20 | 1945-07-22 | paid 1963-11, sold 1975-05
+Chicago (CA-136) | phil | 1944-08-20 | 1945-01-10 |
