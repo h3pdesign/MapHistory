@@ -18,7 +18,7 @@ function more(k,ground,p,data){
   pave(data,ring([[-34,-14],[-14,-14],[0,-9],[46,-7],[46,-12],[-2,-15],[-14,-20],[-30,-18]]))
   k.using({ink:WALL,kind:RUBBLE},()=>{
     const T=logis(k,D,inks),H=logis(k,HD,inks),L=logis(k,LD,inks)
-    gate(k,T);upper(k,T);square(k,T);long(k,H,T);logis(k,L);walls(k,T)
+    gate(k,T);upper(k,T);square(k,T);long(k,H,T);house(k,L);walls(k,T)
   })
 }
 
@@ -112,7 +112,7 @@ function long(k,h,t){
 }
 
 const DW={w:1.55,h:1.9,cross:1,side:.5,head:.5,top:'ped',crest:1.5,vase:true,foot:.35}
-function logis(k,t){
+function house(k,t){
   const {loose,block}=t
   k.using(story(['Renaissance house','Renaissancehaus'],['Built around 1529 for Claude de Rieux and Suzanne de Bourbon. The court front has decoration of the early Renaissance, the structure behind it is still Gothic. The house was restored between 2013 and 2015.','Um 1529 für Claude de Rieux und Suzanne de Bourbon gebaut. Die Hofseite trägt Schmuck der frühen Renaissance, der Bau dahinter ist noch gotisch. Zwischen 2013 und 2015 wurde das Haus instand gesetzt.']),()=>{
     const a=-5.6,b=4.7,N=-12.2,S=15.4,EAVE=8.9,E=t.east(b,N,S),W=t.west(a,N,S),o={cross:1,hood:'none',rim:.18,cols:4,rows:4},op=[]

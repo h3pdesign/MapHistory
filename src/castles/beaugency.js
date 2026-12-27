@@ -23,7 +23,7 @@ function more(k,ground,p,data){
     /** Slopes of slate over such an outline. */
     const skin=(pts,v0,v1,over=.2)=>k.using({ink:SLATES,kind:SLATE},()=>{for(let i=0;i<pts.length-1;i++){const [[a,b],[c,d]]=[pts[i],pts[i+1]],q=[at(a,b+.1,v0-over),at(c,d+.1,v0-over),at(c,d+.1,v1+over),at(a,b+.1,v1+over)],l=q.map(([x,y,z])=>[x,y-.16,z]);t.o.up(...q);k.polygon(l);k.polygon([...l].reverse());for(let j=0;j<4;j++){const n=(j+1)%4;k.quad(q[j],q[n],l[n],l[j]);k.quad(q[n],q[j],l[j],l[n])}}})
     const all=[k,t,{flat,prism,skin}]
-    logis(...all);west(...all);chapel(...all);gallery(...all);tower(...all);keep(k,t,ruins(k,ground));church(k)
+    house(...all);west(...all);chapel(...all);gallery(...all);tower(...all);keep(k,t,ruins(k,ground));church(k)
     for(const [u,v,h] of [[33,-13,11],[-6,52,15],[-23,20,13]]){const [x,z]=P(u,v);p.tree(x,z,{h,kind:'round',ink:'#5c7340'})}
     // Garden below the north front, shrubs before the gallery.
     t.loose('#4f6d37',LEAVES,()=>{k.solid(box(-14,-37.4,14.6,-36.2),-1.4,1);k.solid(ring([[13,-36],[14.4,-36],[15,-21],[13.8,-21]]),-1.4,1.3);const [x,z]=P(4,-26);k.cone(x,z,.9,1,-.8,1,9);k.cone(x,z,1,.05,1,6.5,9)
@@ -34,7 +34,7 @@ function more(k,ground,p,data){
 }
 const lit=(o={})=>({cross:1,rows:5,cols:4,hood:'none',rim:.16,...o})
 
-function logis(k,t,{flat}){
+function house(k,t,{flat}){
   const {loose,block}=t,W=-13.3,E=14.2,N=-19.1,S=-8.8,Y=14.2
   k.using(story(['House of Dunois','Logis des Dunois'],['The tall house over the garden was enlarged for Dunois from about 1452 to 1460 and changed again around 1520. Parts of its walls are older, with traces of Romanesque windows.','Das hohe Haus über dem Garten wurde für Dunois von etwa 1452 bis 1460 vergrößert und um 1520 nochmals verändert. Teile der Mauern sind älter und zeigen Reste romanischer Fenster.']),()=>{
     const n=t.north(N,W,E),s=t.south(S,W,E),w=t.west(W,N,S),op=[]

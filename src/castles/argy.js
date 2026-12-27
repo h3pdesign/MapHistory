@@ -142,7 +142,7 @@ function corners(k,t){
 
 export const castle=surveyed({
   id:'argy',name:['Château d’Argy','Schloss Argy'],place:['Argy, France','Argy, Frankreich'],spot:[1.436,46.9388],zero:120,survey:200,office:'fr',park:150,reach:230,woods:[60,0.25],themes:[['5',['Gothic','Gotik']]],
-  clear:(x,z)=>Math.hypot(x,z)>190||clearOf([...BARE,ring([[-34,-18],[23.5,-22],[21,14],[12,34],[-34,34]])])(x,z),
+  clear:(x,z)=>Math.hypot(x,z)>190||clearOf([...BARE,ring([[-34,-18],[23.5,-22],[21,14],[12,34],[-34,34]]),[[-72,36],[-34,-8],[24,38],[-52,58]]])(x,z),
   look:{loose:true,wall:['#d9cfba',6],trim:'#e2d8c4',windows:{wide:.95,high:1.3,every:7,story:3.4},parts:[]},
   more,
   about:['The ground, the outlines and most heights come from the laser survey of the French mapping agency. The front of the keep, its side to the court, the arcades, the south front of the long house and the west end are drawn by hand after photographs, to about half a metre. The tips of the round roofs are taken from photographs. Estimated are the north and east sides, the court front of the long house and the small carvings, which are only hinted at. The inside is not shown.','Gelände, Umrisse und die meisten Höhen stammen aus der Laservermessung des französischen Kartenamts. Die Front des Wohnturms, seine Hofseite, die Arkaden, die Südfront des langen Hauses und das Westende sind von Hand nach Fotografien gezeichnet, auf etwa einen halben Meter genau. Die Spitzen der runden Dächer sind aus Fotografien genommen. Geschätzt sind die Nord- und Ostseiten, die Hoffront des langen Hauses und die kleinen Verzierungen, die nur angedeutet sind. Das Innere fehlt.'],
