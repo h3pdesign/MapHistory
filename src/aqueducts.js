@@ -11,7 +11,7 @@ const arched=260
 const last=640,serif='Georgia,"Times New Roman",serif'
 // A bright channel on a row of arches, unlike the rivers, roads and routes.
 export const ink={line:'#0073c4',water:'#4fd0ff',wall:'#063e6b',text:'#04467c',halo:'#fbf5e4',paper:'#fff'}
-const project='https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#aqueducts'
+const project='https://github.com/h3pdesign/Orbiseum/blob/main/docs/history-of-the-world.md#aqueducts'
 const periods={
   c:['Archaic or Classical Greek','Archaisch oder klassisch griechisch'],h:['Hellenistic','Hellenistisch'],
   b:['Hellenistic or Roman','Hellenistisch oder römisch'],r:['Roman','Römisch'],l:['Late Roman','Spätrömisch']

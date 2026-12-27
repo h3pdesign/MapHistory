@@ -1,6 +1,6 @@
 export default {
   id:'enlightenment',year:1784,theme:'culture',group:'modern',label:['1687–1804 · The Enlightenment','1687–1804 · Die Aufklärung'],
-  author:'Orbiseum · Deutsche Biographie · Stanford Encyclopedia of Philosophy',credit:'Orbiseum / Deutsche Biographie / SEP',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#the-enlightenment',
+  author:'Orbiseum · Deutsche Biographie · Stanford Encyclopedia of Philosophy',credit:'Orbiseum / Deutsche Biographie / SEP',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#the-enlightenment',
   area:{id:'ą',name:['The Enlightenment','Aufklärung'],view:[8.5,50,10],years:[1750,1784]},
   closeUps:[[-9.5,36,31,60.5,480]],
   // The people lie over the maps of their time and never replace them.

@@ -515,7 +515,7 @@ export function createGenealogy(leave){
     search.setAttribute('aria-label',search.placeholder)
     choice.setAttribute('aria-label',t('Throne','Thron'))
     scroll.setAttribute('aria-label',t('Family tree','Stammbaum'))
-    q('.rulerList>small').innerHTML=`${t('People and dates:','Personen und Daten:')} <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>, CC0. ${t('Early dates are often estimates.','Frühe Daten sind oft geschätzt.')} <a href="https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#rulers-and-family-trees" target="_blank" rel="noopener">${t('Sources and limits','Quellen und Grenzen')}</a>`
+    q('.rulerList>small').innerHTML=`${t('People and dates:','Personen und Daten:')} <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a>, CC0. ${t('Early dates are often estimates.','Frühe Daten sind oft geschätzt.')} <a href="https://github.com/h3pdesign/Orbiseum/blob/main/docs/history-of-the-world.md#rulers-and-family-trees" target="_blank" rel="noopener">${t('Sources and limits','Quellen und Grenzen')}</a>`
     if(!data)return
     choice.replaceChildren(Object.assign(new Option(t('Choose a throne','Thron wählen'),''),{disabled:true,hidden:true}),...data.thrones.map(({id,name})=>new Option(t(...name),id)))
     if(state.throne){

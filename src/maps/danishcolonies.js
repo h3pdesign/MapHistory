@@ -1,7 +1,7 @@
 export default {
   id:'danishcolonies',year:1755,theme:'countries',group:'modern',label:['1616 to today · Danish and Brandenburg colonies','1616 bis heute · Dänische und Brandenburger Kolonien'],
   author:'OpenStreetMap · Copernicus · Cliopatria · Orbiseum',credit:'© OpenStreetMap / Overture Maps / Copernicus DEM (© DLR, Airbus) / Cliopatria / Orbiseum',
-  source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#danish-and-brandenburg-colonies',
+  source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#danish-and-brandenburg-colonies',
   area:{id:'ď',name:['Danish and Brandenburg colonies','Dänische und Brandenburger Kolonien'],view:[-20,25,2]},
   // The sites lie over the maps of their time and never replace them.
   span:[1616,2026],box:[-90,-60,130,84],over:true,aqueducts:false,routes:'danishcolonies',
