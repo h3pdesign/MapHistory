@@ -28,6 +28,7 @@ The Museum of castles and palaces (Museum der Burgen und Schlösser), `#castles`
 - On its plinth stands a square piece of its land, sawn off and framed (`scripts/castleTable/table.js`, `node scripts/castle-pictures.mjs --tables <id>`). The piece follows from `home` and `mini`. If it cuts through the castle or shows too much land, add `table:[x,z,half the width in metres,bearing]` to the file of the castle. A castle without this picture hangs there as a framed view.
 - Hall 1 explains the parts of a castle. Each is a sight or cut of one castle, found by its English name, so a renamed sight needs the new name in `parts`. `--parts` draws the pictures: the part cut out in colour with its shadow, the rest of the castle dimmed and in lines that fade out. What belongs to a part is an outline in metres in `scripts/castleTable/part.js` (`ring`, with `low` and `high` if it is cut in height); a new part needs one there.
 - Addresses: `#castles?castle=ID`, `?hall=ID`, `?part=ID`.
+- The small map beside each castle (`src/castleWhere.js`) finds its place by itself. It shows coast, rivers, borders and towns of today from [Natural Earth](https://www.naturalearthdata.com) (public domain), written to `public/castles/around.json` by `scripts/castle_around.py`. Only a castle far from all others needs that script again; the tests say so.
 
 ## France
 
