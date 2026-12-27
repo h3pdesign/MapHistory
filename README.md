@@ -149,6 +149,8 @@ The **Start** tab or the Orbiseum logo returns to the start page. Each section a
 | Regional maps, import and export | [`#maps`](https://orbiseum.com/#maps) |
 | Research and its questions | [`#research`](https://orbiseum.com/#research), [`#questions`](https://orbiseum.com/#questions) |
 
+Orbiseum is made by Hilthart Pedersen. The other apps are at [apps-h3p.com](https://apps-h3p.com), and more projects on the [GitHub profile](https://github.com/h3pdesign).
+
 ## Run it locally
 
 You need Node.js and a browser with WebGL 2.
