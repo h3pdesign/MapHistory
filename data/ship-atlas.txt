@@ -5,6 +5,7 @@
 * submarine germany 1935 1945 | ŭ2d
 * - germany 1920 1945 | 2d
 * liner - 1838 2026 | ł
+* cargo - 1886 2026 | ť
 * armour japan 1920 1945 | 2j
 * cruiser japan 1920 1945 | 2j
 * carrier japan 1920 1945 | 2j
@@ -239,3 +240,7 @@
 1941 A torpedo cripples the Bismarck | piorun
 1918 Luigi Rizzo sinks the Szent István | mas-15
 1940 Evacuation from Dunkirk | mtb-102
+1886 The Glückauf, first modern oil tanker | gluckauf
+2021 The Ever Given blocks the Suez Canal | ever-given
+2024 The Dali brings down a bridge in Baltimore | dali
+1956 Container ship | ideal-x

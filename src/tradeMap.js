@@ -34,7 +34,7 @@ export const cargo=[
   ['t',[-1320,'Uluburun','Uluburun',20,'uluburun'],[-68,'Wreck of Giens','Wrack von Giens',400,'-68 Wreck of La Madrague de Giens'],[100,'Average Roman ship','Römisches Schiff, Mittel',75,'corbita'],
     [1350,'Cog of Elbing','Kogge von Elbing',200,'bremencog'],[1639,'Fluyt Zeehaen','Fleute Zeehaen',600,'1595 The fluyt, a ship made for freight'],[1866,'Ariel, tea alone','Ariel, nur der Tee',558,'1866 The great tea race'],
     [2020,'Sea Maranhao','Sea Maranhao',400000,'2020 400,000 tonnes of ore in one ship']],
-  ['TEU',[1956,'Ideal X','Ideal X',58,'1956 Container ship'],[1966,'Fairland','Fairland',226,'1966 The first containers reach Rotterdam'],[1972,'Largest of 1972','Größtes von 1972',2400],[2006,'Emma Mærsk','Emma Mærsk',12500],[2023,'MSC Irina','MSC Irina',24346]]
+  ['TEU',[1956,'Ideal X','Ideal X',58,'ideal-x'],[1966,'Fairland','Fairland',226,'1966 The first containers reach Rotterdam'],[1972,'Largest of 1972','Größtes von 1972',2400],[2006,'Emma Mærsk','Emma Mærsk',12500,'emma-maersk'],[2023,'MSC Irina','MSC Irina',24346,'msc-irina']]
 ]
 const map=islandMap({file:'trade/map',groups,periods,places,wide:60,mended:false,alone:true,routes:'trade',note:count=>[
   `${count} places. Colours of routes tell what was carried. Courses at sea join the ports by the usual winds and are approximate, except where a card names a ship.`,
@@ -43,9 +43,11 @@ export const tradeMap=draw=>{
   const own=map(draw)
   return {...own,
     controls(host,api){
-      own.controls(host,api)
       const german=Number(language==='de'),make=(tag,name,text='')=>Object.assign(document.createElement(tag),{className:name,textContent:text})
-      const list=make('ol','ribandList cargoList')
+      const more=make('div','campaigns'),list=make('ol','ribandList cargoList')
+      more.append(Object.assign(make('button','',['Merchant ships as models','Handelsschiffe als Modelle'][german]),{type:'button',onclick:()=>openLink('#ships?type=cargo')}))
+      host.append(more)
+      own.controls(host,api)
       for(const [unit,...rows] of cargo){
         const most=Math.log(rows.at(-1)[3])
         for(const [year,en,de,amount,to] of rows){
