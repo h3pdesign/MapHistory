@@ -1,6 +1,6 @@
 # Journeys of the Enlightenment. The format is described in scripts/campaigns.py.
 # Stations are places named in the sources of data/enlightenment.txt. The lines between them are schematic.
-# Frederick II: Carlyle, History of Friedrich II, vols. 7-21. His wars are "again": prussia.txt and sevenyears.txt have all armies.
+# Frederick II: Carlyle, History of Friedrich II, vols. 7-21; 1768, 1772 and 1773 Rödenbeck. His wars are "again": prussia.txt and sevenyears.txt have all armies.
 title | Journeys | Reisen
 side A | #b0391c | German Aufklärung | Deutsche Aufklärung
 side F | #2c4f9e | French philosophes | Französische Philosophen
@@ -112,9 +112,19 @@ F j | Madame Geoffrin by way of Vienna to Warsaw | Madame Geoffrin über Wien na
 = beccaria | 1766 | 6,47.3,30 | 1766 Beccaria to Paris | 1766 Beccaria nach Paris
 R j | Beccaria and Alessandro Verri to Paris | Beccaria und Alessandro Verri nach Paris | October 1766 | Oktober 1766 | Milan 9.19,45.465; Turin 7.686,45.07; Mont Cenis 6.9,45.26; Lyon 4.83,45.76; Paris 2.337,48.857
 
+= frederick1768 | 1768 | 9.6,52.2,40 | 1768 Frederick visits his niece in Holland | 1768 Friedrich besucht die Nichte in Holland
+K j 1768 | Reviews on the way west | Heerschauen auf dem Weg nach Westen | 1–13 June 1768 | 1.–13. Juni 1768 | Potsdam 13.058,52.4; Brandenburg 12.55,52.41; Pietzpuhl 11.83,52.2; Magdeburg 11.63,52.13; Salzdahlum 10.59,52.2; Hanover 9.735,52.372; Minden 8.917,52.289; Brackwede 8.51,51.99; Lippstadt 8.345,51.674; Hamm 7.82,51.68; Wesel 6.62,51.658
+K j 1768 | To Het Loo | Nach Het Loo | 13–15 June 1768 | 13.–15. Juni 1768 | Wesel 6.62,51.658; Cleves 6.14,51.79; Het Loo 5.946,52.234
+K j 1768 | Home through Westphalia | Heim durch Westfalen | 15–20 June 1768 | 15.–20. Juni 1768 | Het Loo 5.946,52.234; Emmerich 6.245,51.833; Wesel 6.62,51.658; Lünen 7.522,51.616; Hamm 7.82,51.68; Lippstadt 8.345,51.674; Bielefeld 8.532,52.021; Minden 8.917,52.289; Brunswick 10.524,52.264; Salzdahlum 10.59,52.2; Potsdam 13.058,52.4
+
 = frederick1769 | 1769-1770 | 15.6,51,34 | 1769 Frederick meets the emperor | 1769 Friedrich trifft den Kaiser
 K j 1769 | Joseph II at Neisse | Joseph II. in Neiße | August 1769 | August 1769 | Potsdam 13.058,52.4; Breslau 17.033,51.11; Neisse 17.334,50.474
 K j 1770 | Return visit in Moravia | Gegenbesuch in Mähren | September 1770 | September 1770 | Neisse 17.334,50.474; Mährisch-Neustadt 17.121,49.771
+
+= frederick1772 | 1772-1773 | 16.4,53.2,40 | 1772 Frederick in West Prussia | 1772 Friedrich in Westpreußen
+K j 1772 | Before the partition | Vor der Teilung | 30 May–11 June 1772 | 30. Mai–11. Juni 1772 | Potsdam 13.058,52.4; Marienwerder 18.93,53.735; Kulm 18.43,53.35; Fordon 18.17,53.15; Bromberg 18,53.123; Driesen 15.83,52.84; Potsdam 13.058,52.4
+K j 1773 | Through the new province | Durch die neue Provinz | 1–9 June 1773 | 1.–9. Juni 1773 | Potsdam 13.058,52.4; Stargard 15.04,53.337; Neustettin 16.7,53.71; Konitz 17.56,53.7; Marienburg 19.03,54.04; Elbing 19.4,54.156; Marienwerder 18.93,53.735; Graudenz 18.75,53.484
+K j 1773 | Home by Bromberg | Heim über Bromberg | 12–14 June 1773 | 12.–14. Juni 1773 | Graudenz 18.75,53.484; Schwetz 18.45,53.41; Bromberg 18,53.123; Schneidemühl 16.74,53.15; Landsberg 15.24,52.737; Potsdam 13.058,52.4
 
 = diderot | 1773-1774 | 16,54,10 | 1773 Diderot to Petersburg | 1773 Diderot nach Petersburg
 F j | Diderot to Catherine II | Diderot zu Katharina II. | June–October 1773 | Juni–Oktober 1773 | Paris 2.337,48.857; The Hague 4.3,52.08; Düsseldorf 6.776,51.226; Leipzig 12.375,51.34; Dresden 13.738,51.051; Königsberg 20.51,54.706; Riga 24.106,56.949; Narva 28.19,59.377; St Petersburg 30.305,59.941

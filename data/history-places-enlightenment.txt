@@ -131,3 +131,5 @@ EnlNeisse 17.334 50.474 Neisse · Nysa~Neiße · Nysa
 EnlUnicov 17.121 49.771 Mährisch-Neustadt · Uničov
 EnlFehrbellin 12.765 52.812 Rhinluch near Fehrbellin~Rhinluch bei Fehrbellin
 EnlTinz 16.93 50.89 Gross-Tinz · Tyniec nad Ślęzą~Groß Tinz · Tyniec nad Ślęzą
+EnlLoo 5.946 52.234 Het Loo Palace~Schloss Het Loo
+EnlMarienwerder 18.93 53.735 Marienwerder · Kwidzyn

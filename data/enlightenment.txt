@@ -257,6 +257,7 @@ meet 1766 Madame Geoffrin visits her king | geoffrin joseph2
 meet 1767 Mendelssohn’s Phaedon | mendelssohn
 meet 1768 Winckelmann is murdered | winckelmann
 meet 1768 Reimarus dies with a secret | reimarus
+meet 1768 Frederick visits the Oranges at Het Loo | frederick
 meet 1769 Lavater demands that Mendelssohn convert | lavater mendelssohn
 meet 1769 Frederick receives Joseph II at Neisse | frederick joseph2
 meet 1770 Herder visits Lessing | herder lessing
@@ -266,6 +267,7 @@ meet 1770 Frederick visits Joseph II in Moravia | frederick joseph2
 meet 1771 Sophie von La Roche opens her house | laroche wieland
 meet 1772 Pombal reforms the university | pombal
 meet 1772 First Partition of Poland | frederick
+meet 1772 Frederick plans a province not yet his | frederick
 meet 1773 The poems of Phillis Wheatley | wheatley
 meet 1773 Diderot and the empress | diderot catherine grimm
 meet 1774 Basedow opens the Philanthropin | basedow
