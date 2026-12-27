@@ -12,3 +12,4 @@ marmorpalais 13.0699 52.4123 potsdam
 charlottenhof 13.0257 52.3962 potsdam
 escorial -4.1475 40.5891 escorial
 tomar -8.41895 39.6036 tomar
+blarney -8.57090 51.92910
