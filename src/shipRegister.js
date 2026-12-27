@@ -58,8 +58,9 @@ export const known={periods,kinds,countries,builds}
 /** The mark of a model that was never finished or only planned, nothing for one that was built. */
 export const buildMark=b=>b&&make('span','buildMark mark'+b,t(...builds[b]))
 // The parts of the register: name and the kinds that belong to it.
-const parts={ships:[['Ships','Schiffe'],Object.keys(kinds).slice(0,Object.keys(kinds).indexOf('tank'))],planes:[['Aircraft','Flugzeuge'],['pioneer','record','airliner','fighter','bomber','scout','special','naval']],airships:[['Airships','Luftschiffe'],['airship']],arms:[['Tanks and guns','Panzer und Geschütze'],['tank','cannon']],ordnance:[['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],['torpedo','mine','bomb','rocket','shell']],units:[['Soldiers','Soldaten'],['greek','roman','ancient','medieval','foot','horse']],wonder:[wonderName,[]]}
-// The Wunderwaffen are taken from all other parts.
+const parts={ships:[['Ships','Schiffe'],Object.keys(kinds).slice(0,Object.keys(kinds).indexOf('tank'))],planes:[['Aircraft','Flugzeuge'],['pioneer','record','airliner','fighter','bomber','scout','special','naval']],airships:[['Airships','Luftschiffe'],['airship']],arms:[['Tanks and guns','Panzer und Geschütze'],['tank','cannon']],ordnance:[['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],['torpedo','mine','bomb','rocket','shell']],units:[['Soldiers','Soldaten'],['greek','roman','ancient','medieval','foot','horse']]}
+// The Wunderwaffen are taken from all other parts. They stand on a line of their own, because scripts/tv-collections.mjs reads the one above.
+parts.wonder=[wonderName,[]]
 const inPart=(s,part)=>!part||(part==='wonder'?wonders.has(s.id):parts[part][1].includes(s.k))
 const partOf=s=>Object.keys(parts).find(id=>parts[id][1].includes(s.k))
 // Models measured on plans or photographs of the very ship: what the look rests on, and where the plans are.

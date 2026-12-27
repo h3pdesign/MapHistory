@@ -146,3 +146,7 @@ test('the Wunderwaffen stand in the group that their mark names',()=>{
   assert.ok([...wonders].every(id=>all.has(id)))
   assert.equal(wonders.size,wonderGroups.flatMap(g=>g[1]).length)
 })
+test('the packing for the Apple TV can read the parts of the register',()=>{
+  const line=readFileSync(new URL('./shipRegister.js',import.meta.url),'utf8').match(/^const parts=(\{ships:.*\})$/m)
+  assert.ok(Function('kinds','return '+line[1])({tank:[]}).units,'scripts/tv-collections.mjs knows only kinds in this line')
+})
