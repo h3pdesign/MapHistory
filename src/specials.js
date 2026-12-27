@@ -15,7 +15,7 @@ export function specialItems(specials,known,normalize,date){
       words:normalize([en,de,...rest.slice(0,4),row[7],row[8],row[9],row[10]].join(' '))}]:[]
   }))]
 }
-export const running=['running','','Machines at work','Maschinen in Bewegung','Seven machines that changed the world, cut open and running: steam engine, locomotive, steel converter, dynamo, turbine, petrol and diesel engine. Slow them down, turn them by hand, follow a tour or tap a part.','Sieben Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung: Dampfmaschine, Lokomotive, Stahlkonverter, Dynamo, Turbine, Benzin- und Dieselmotor. Machen Sie sie langsamer, drehen Sie sie von Hand, folgen Sie dem Rundgang oder tippen Sie auf ein Teil.']
+export const running=['running','','Machines at work','Maschinen in Bewegung','Engines, tools and works that changed the world, cut open and running, from the pendulum clock to the jet engine. Slow them down, turn them by hand, move the sliders or tap a part. A tour explains each.','Motoren, Werkzeuge und Technik, die die Welt veränderten, aufgeschnitten und in Bewegung, von der Pendeluhr bis zum Strahltriebwerk. Machen Sie sie langsamer, drehen Sie sie von Hand, bewegen Sie die Regler oder tippen Sie auf ein Teil. Ein Rundgang erklärt jede.']
 /** Name and introduction above the machines of each special on the wall. */
 export const specialHeads=(specials,{t,make})=>[running,...specials].map(([id,,en,de,english,german])=>{
   const el=make('div')
