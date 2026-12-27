@@ -222,4 +222,6 @@ export const eventNames={
   '1944 Battle of Saipan':'Schlacht um Saipan',
   '1944 Battle of the Scheldt':'Schlacht an der Scheldemündung',
   '1950 The Pusan Perimeter':'Der Pusan-Perimeter',
+  '1941 Germany invades the Soviet Union':'Deutscher Überfall auf die Sowjetunion',
+  '1945 Battle of Manila':'Schlacht um Manila',
 }

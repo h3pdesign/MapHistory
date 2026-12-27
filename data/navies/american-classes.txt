@@ -1,0 +1,4 @@
+# Ships by class: United States. For sisters that share type, size, crew and guns. Format as in data/kriegsmarine.txt, and besides:
+# ! country flag                    what the classes below belong to, may stand several times
+# + word | English | Deutsch        one more word for what became of a ship, beside `ends` in scripts/ships.mjs
+# The keys of sources and yards count for this file only; data/navies/american-history.txt names a source of this file as american-key.

@@ -9,11 +9,12 @@ import {storeys,withTower} from './steelTowers.js'
 import {missileGuns} from './missileShip.js'
 const at=(base,more)=>({...base,...more}),flies='soviet'
 /** The same entry on both sides of the ship: the second number is the distance from the middle. */
-const pair=(p,z,...rest)=>[[p,z,...rest],[p,-z,...rest]],sides=(type,p,z,y)=>[[type,p,z,y,90],[type,p,-z,y,-90]]
+export const pair=(p,z,...rest)=>[[p,z,...rest],[p,-z,...rest]]
+const sides=(type,p,z,y)=>[[type,p,z,y,90],[type,p,-z,y,-90]]
 const grey={grey:[.21,.236,.255],hull:[.185,.21,.228],deck:[.17,.062,.042]}
 const deckAt=(list,p)=>{const i=Math.max(1,list.findIndex(s=>s[0]>=p)),[a,u]=list[i-1],[b,v]=list[i];return u+(v-u)*(p-a)/(b-a)}
 /** guns: [type, p, z, floor, bearing]. mast is the height of the highest mast, ensign [p, height, z, foot of its staff]. */
-function missile({guns=[],mast,ensign,...c}){
+export function missile({guns=[],mast,ensign,...c}){
   const [p=.995,y,z=0,foot]=ensign||[],end=deckAt(c.sheer,1),x=q=>(.5-q)*c.L,flag=Math.max(.7,Math.min(3,c.L*.017))
   // Navigation radars stand on the fore side of their mast.
   const radars=(c.radars||[]).map(([kind,q,z,h,...rest])=>{const m=kind==='bar'&&(c.towers||[]).find(([f,,,,y0,y1])=>Math.abs(f-q)<.02&&h>=y0&&h<y1);return [kind,m?m[0]-(m[2]/2*(1-(1-(m[6]??.3))*(h-m[4])/(m[5]-m[4]))+.25)/c.L:q,z,h,...rest]})

@@ -1,0 +1,1 @@
+# Types and guns: France and Italy. Format as in data/ship-guns.txt. Its sources may be used here.
