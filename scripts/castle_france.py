@@ -28,6 +28,8 @@ import castle_survey as survey
 
 ZONE = 2154
 GROUND, SURFACE = (f'IGNF_LIDAR-HD_{n}_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93' for n in ('MNT', 'MNS'))
+# Heights of the ground and of every surface from aerial pictures, where the laser has not flown yet (Josselin).
+OLDER = {GROUND: 'ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES', SURFACE: 'ELEVATION.ELEVATIONGRIDCOVERAGE.HIGHRES.MNS'}
 PHOTO, INFRARED = 'HR.ORTHOIMAGERY.ORTHOPHOTOS', 'ORTHOIMAGERY.ORTHOPHOTOS.IRC'
 HALF = 270  # metres around the castle that are fetched
 
@@ -52,6 +54,8 @@ def sheet(layer, x, y, step):
             SERVICE='WMS', VERSION='1.3.0', REQUEST='GetMap', LAYERS=layer, STYLES='', CRS=f'EPSG:{ZONE}', WIDTH=n, HEIGHT=n, FORMAT=form,
             BBOX=f'{x - HALF},{y - HALF},{x + HALF},{y + HALF}'))
         rows = np.moveaxis(np.asarray(Image.open(io.BytesIO(data)).convert('RGB')), 2, 0) if 'ORTHOPHOTOS' in layer else np.frombuffer(data, '<f4').reshape(1, n, n)
+        if layer in OLDER and (rows < -9000).mean() > .5:  # not flown by laser yet
+            return sheet(OLDER[layer], x, y, step)
         with rasterio.open(file, 'w', driver='GTiff', width=n, height=n, count=len(rows), dtype=rows.dtype, crs=f'EPSG:{ZONE}', transform=from_origin(x - HALF, y + HALF, step, step)) as out:
             out.write(rows)
     return file

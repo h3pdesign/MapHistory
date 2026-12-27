@@ -1,4 +1,6 @@
 import {saxon} from './saxonModels.js'
+import {augustus} from './augustus.js'
+import {saxonHouse} from './saxonHouses.js'
 
 // Dresden from the years after the Seven Years' War back to 1750, and on to the last year before the raids of 13 to 15 February
 // 1945; it opens around 1930. See src/rome3d.js and src/paris3d.js for what each entry means. The outlines and years come from
@@ -6,7 +8,7 @@ import {saxon} from './saxonModels.js'
 //   timed   its houses come, change and go within its years, see scripts/cityhouses.py
 //   known   what the houses in the file of the town are drawn after, in the order of their number `sure`: colour and words
 //   hour    the hour it opens with; windows: share of them lit in the evening; lamps: how bright the street lamps are in a year
-//   paved   ground of streets and squares: first and last year, colour, outline
+//   paved   ground of streets and squares: first and last year, colour, outline, and whether it hides the ways of the plan
 //   roofed  kinds of models whose roof rises from every edge of the outline
 //   common  the models of unnamed buildings, by the kind of the plan
 //   turn    direction of a building or of its choir, clockwise from north, for src/saxonModels.js; at is its middle
@@ -21,9 +23,10 @@ export const dresden3d={
   id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:saxon,town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
   river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
+  crossings:{'Augustus Bridge':(m,way,river,ground,year)=>augustus(m,way,river,ground,year,year<1850||year>=1910&&year<1925?'sandstone':'sooty')},
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,
-  houses:()=>({kind:'northern'}),clear:[],
+  houses:()=>({kind:'northern'}),house:saxonHouse,clear:[],
   // Oil lamps, then gas from 1828, then electric light in the main streets.
   hour:16.25,windows:.42,lamps:year=>year<1828?.45:year<1890?.8:1,
   known:[
@@ -36,13 +39,15 @@ export const dresden3d={
   paved:[
     [1750,1820,'#c6b893',[[13.7337,51.0541],[13.7331,51.0500],[13.7346,51.0477],[13.7414,51.0481],[13.7450,51.0505],[13.7462,51.0516],[13.7450,51.0532],[13.7400,51.0538],[13.7365,51.0549]]],
     [1821,1944,'#c1b594',[[13.7326,51.0546],[13.7325,51.0500],[13.7342,51.0471],[13.7420,51.0474],[13.7462,51.0502],[13.7475,51.0520],[13.7452,51.0530],[13.7400,51.0537],[13.7385,51.0545],[13.7355,51.0554]]],
-    [1750,1944,'#bcb18e',[[13.7365,51.0597],[13.7407,51.0571],[13.7440,51.0573],[13.7480,51.0583],[13.7476,51.0605],[13.7455,51.0628],[13.7410,51.0626]]]
+    [1750,1944,'#bcb18e',[[13.7365,51.0597],[13.7407,51.0571],[13.7440,51.0573],[13.7480,51.0583],[13.7476,51.0605],[13.7455,51.0628],[13.7410,51.0626]]],
+    // The quay below Brühl's Terrace, laid out from 1852 to 1857.
+    [1857,1944,'#b3a88f',[[13.7389,51.0543],[13.7390,51.0535],[13.7434,51.0533],[13.7435,51.0535],[13.7454,51.0539],[13.7476,51.0532],[13.7480,51.0535],[13.7455,51.0541],[13.7430,51.0540],[13.7402,51.0543]],true]
   ],walls:{default:[8,null,'sandstone',0]},
   roofed:['house','hall','residence','academy','japanese'],
   common:{f:['bulwark',6.5,null,{keep:true,turn:147.6,at:[13.73393,51.05305]}],a:['none',0],k:['none',0],n:['none',0],x:['house',14],b:['house',15],s:['house',17],t:['parish',24,null,{ridge:20}]},
   sights:[
     [['Whole city','Ganze Stadt'],13.7395,51.0535,3300,-12,,.86],
-    [['Old town from the Elbe','Altstadt von der Elbe'],13.7392,51.0528,900,195,,1.2],
+    [['Old town from the Elbe','Altstadt von der Elbe'],13.7392,51.0535,560,143,,1.44],
     [['Frauenkirche','Frauenkirche'],13.7413,51.0519,330,35,,1.12],
     [['Hofkirche and palace','Hofkirche und Schloss'],13.7372,51.0531,420,215,,1.12],
     [['Zwinger','Zwinger'],13.73385,51.0530,430,30,,.95],
@@ -61,6 +66,7 @@ export const dresden3d={
     'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:104.4,at:[13.741584,51.051952]}],
     'Dresden Cathedral':['hofkirche',86,known.hofkirche,{turn:64,at:[13.73735,51.0535]}],
     'Residence Palace':['residence',100,known.views,{turn:8,at:[13.73695,51.05261]}],
+    'George Gate (Georgenbau)':['georgenbau',54.5,known.views,{turn:23.7,at:[13.73798,51.05302]}],
     'Zwinger':['zwinger',35.1,null,{shade:false,turn:147.6,at:[13.73393,51.05305]}],
     'Old Masters gallery':['gallery',36,null,{turn:148,at:[13.73468,51.05337]}],
     'First Semper theatre':['opera',36,null,{turn:110,first:true,at:[13.7357,51.0544]}],
@@ -87,9 +93,10 @@ export const dresden3d={
     'Arsenal (Zeughaus)':['house',18,null,tile],'Albertinum':['house',27,null,{tint:'sooty',roof:'copper'}],
     'Dresden Academy of Fine Arts':['academy',44,null,{at:[13.74295,51.05262]}],
     'Sekundogenitur':['house',17,null,{base:116.5,...copper,tint:'sandstone'}],'Brühl Palace':['house',21,null,{base:115}],
-    'Walls of Brühl’s Terrace':['terrace',5,null,{keep:true,base:111.5}],'Belvedere':['house',13,null,{base:116.5,tint:'sandstone',...copper}],
+    'Walls of Brühl’s Terrace':['terrace',5,null,{keep:true,base:111.5,stairs:240}],'Belvedere':['house',13,null,{base:116.5,tint:'sandstone',...copper}],
     'Johanneum (Stables)':['house',21,null,{tint:'sandstone'}],'Taschenbergpalais':['house',28],'Coselpalais':['house',27],'Landhaus (Parliament)':['house',22],
     'Diet building (Ständehaus)':['hall',46,null,{turn:112,at:[13.73932,51.0531],ridge:26,roof:'copper',towers:[[-17,-24,5,46,'crown']]}],
+    'Building site of the Diet':['none',0],'Stairs of Brühl’s Terrace':['none',0],
     'New Town Hall':['hall',100.3,known.hall,{turn:115,at:[13.74052,51.04802],ridge:29,roof:'tile',towers:[[27.6,-13.3,8,100.3,'council']]}],
     'Town Hall of the Altstadt':['house',24],'New Town Hall of the Neustadt':['house',21],'Gewandhaus':['house',24],'Old Gewandhaus':['house',16,null,tile],
     'Schinkelwache (Altstadt Guard House)':['guardhouse',12.3,null,{turn:131,at:[13.73577,51.05318]}],

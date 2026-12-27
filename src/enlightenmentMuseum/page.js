@@ -2,6 +2,7 @@ import {ArrowLeft,ArrowRight,BookOpen,createElement,Globe,Route} from 'lucide'
 import {button,make,of,t} from '../biology/parts.js'
 import {links} from '../links.js'
 import {years} from '../people.js'
+import {fought,results} from './battles.js'
 import {halls,works} from './halls.js'
 import {hung} from './people.js'
 import {chip,commons,credit,eventLink,faceOf,framed,licensed,link,lived,oval,second,tale,unseen} from './parts.js'
@@ -46,19 +47,33 @@ export const journeyChip=(j,house)=>{
   el.style.setProperty('--tone',j.colour)
   return el
 }
+const swords='M-8-8L6 6M8-8L-6 6M-8 3l5 5M8 3l-5 5'
+/** The battles someone commanded on a map of their own, coloured by their result. */
+function battlePart(p,own){
+  const map=travelMap({colour:p.colour,face:faceOf(p),sign:swords,legs:[],stops:own.map(({meeting:m,day,result,place})=>({at:m.at,name:of(place),tone:results[result][2],when:`${of(day)} ${m.year}, ${of(results[result])}`,
+    tales:[{title:of(m.name),text:of(m.text),href:eventLink(m.year,m.name[0])}]}))},{key:t('In command','Unter seinem Befehl'),year:own[own.length>>1].meeting.year})
+  const sums=make('p','amResults',Object.entries(results).map(([key,result])=>{
+    const n=own.filter(b=>b.result===key).length,el=n>0&&make('span','',make('i'),`${n} ${of(result)}`)
+    if(el)el.style.setProperty('--own',result[2])
+    return el
+  }))
+  return {map,el:section(t('Battles','Schlachten'),sums,map.el)}
+}
 export function personPage(id,house){
   const p=house.people.get(id),at=hung.indexOf(id),near=key=>{const o=house.people.get(key);return o&&[()=>house.visit({person:key}),of(o.name)]}
   const {way,left}=lifeWay(p),map=travelMap(way,{key:t('A life','Ein Leben'),year:p.homes[Math.floor(p.homes.length/2)]?.from})
+  const own=house.journeys.filter(j=>j.who.includes(id)),wars=fought(p),battles=wars.length>0&&battlePart(p,wars),rest=left.filter(m=>!wars.some(w=>w.meeting===m))
   const met=[...new Set(p.meetings.flatMap(m=>m.who))].filter(key=>key!==id),often=key=>p.meetings.filter(m=>m.who.includes(key)).length
   met.sort((a,b)=>often(b)-often(a))
-  const own=house.journeys.filter(j=>j.who.includes(id)),on=[...works.values()].filter(w=>w.people.includes(id))
+  const on=[...works.values()].filter(w=>w.people.includes(id))
   const el=make('article','amPerson',
     make('div','amHero',ways(homeButton(house,String(halls.indexOf(p.hall)+1),of(p.hall.title)),at>=0&&near(hung[at-1]),at>=0&&near(hung[at+1])),
       make('div','amHeroIn',unseen[id]?framed(unseen[id]):oval(p,'eager'),make('div','',make('h2','',of(p.name)),make('p','amWhat',lived(p)),make('p','',of(p.text)),
         make('div','amLinks',link(`${links.history}?area=${p.area}&person=${id}`,Globe,t('On the globe','Auf dem Globus')),writers.includes(id)&&link(links.writers+'?writer='+id,BookOpen,t('In the museum of writers','Im Museum der Schriftsteller')))))),
     own.length>0&&section(t('Journeys','Reisen'),make('div','amTrips',own.map(j=>journeyChip(j,house)))),
     section(t('Places of a life','Orte eines Lebens'),map.el),
-    left.length>0&&section(t('Elsewhere','Anderswo'),make('div','amTaleList',left.map(m=>tale(m,eventLink(m.year,m.name[0]))))),
+    battles&&battles.el,
+    rest.length>0&&section(t('Elsewhere','Anderswo'),make('div','amTaleList',rest.map(m=>tale(m,eventLink(m.year,m.name[0]))))),
     p.stories.length>0&&section(t('Stories','Geschichten'),make('div','amTaleList',p.stories.map(s=>tale(s)))),
     met.length>0&&section(t('People met','Begegnungen'),make('div','amChips',met.map(key=>{const n=often(key);return chip(house.people.get(key),()=>house.visit({person:key}),n>1&&t(n+' times',n+'-mal'))}))),
     on.length>0&&section(t('In the museum','Im Museum'),make('div','amThumbs',on.map(w=>button('amThumb',()=>house.visit({work:w.id}),framed(w.id),make('span','',second(w.name)))))))
@@ -68,10 +83,10 @@ export function personPage(id,house){
     el.append(section(t('Portrait','Bildnis'),make('p','amSource',shows.length?of(shows)+', ':'',author?author+', ':'',licensed(licence),', ',commons(file))))
   }
   el.style.setProperty('--wall',p.hall.wall)
-  return {el,dispose:map.dispose}
+  return {el,dispose(){map.dispose();if(battles)battles.map.dispose()}}
 }
 
-const parts=[[['Enlightenment','Aufklärung'],j=>j.area==='ą'],[['Schiller','Schiller'],j=>j.who[0]==='schiller'],[['Goethe, Weimar and the Romantics','Goethe, Weimar und die Romantiker'],()=>true]]
+const parts=[[['Enlightenment','Aufklärung'],j=>j.area==='ą'&&j.who[0]!=='frederick'],[['Frederick the Great','Friedrich der Große'],j=>j.who[0]==='frederick'],[['Schiller','Schiller'],j=>j.who[0]==='schiller'],[['Goethe, Weimar and the Romantics','Goethe, Weimar und die Romantiker'],()=>true]]
 /** One journey, or the map with all of them. */
 export function journeyPage(id,house){
   const all=house.journeys,j=all.find(j=>j.id===id),visit=id=>house.visit(id?{journey:id}:{journeys:true})
