@@ -401,6 +401,7 @@ const rows=[
   ['lagranja','castlesIberia','La Granja de San Ildefonso','La Granja de San Ildefonso',1721,1900,-4.00468,40.89764,208,-4.021,40.886,-3.991,40.909],
   ['guimaraes','castlesIberia','Guimarães Castle','Burg Guimarães',950,1900,-8.2904,41.44791,81,-8.2997,41.4411,-8.2813,41.4549],
   ['almourol','castlesIberia','Almourol Castle','Burg Almourol',1171,1900,-8.38391,39.46195,74,-8.393,39.4551,-8.375,39.4689],
+  ['belem','castlesIberia','Tower of Belém','Turm von Belém',1514,1900,-9.21595,38.69155,90,-9.2199,38.6886,-9.212,38.6946],
   ['pena','castlesIberia','Pena Palace','Palácio da Pena',1839,1900,-9.3907,38.7876,101,-9.3996,38.7807,-9.3818,38.7945],
   ['moorishcastle','castlesIberia','Castle of the Moors, Sintra','Maurenburg, Sintra',850,1900,-9.3893,38.7925,123,-9.3982,38.7856,-9.3804,38.7994],
   ['sintra','castlesIberia','Sintra National Palace','Nationalpalast Sintra',1281,1900,-9.39067,38.79776,70,-9.3994,38.7906,-9.3816,38.8044],
