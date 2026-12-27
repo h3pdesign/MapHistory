@@ -19,6 +19,7 @@ import {driveOf,driveText,fielded} from '../src/motors.js'
 import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packModels} from './tv-models.mjs'
+import {packBiology} from './tv-biology.mjs'
 import {packMuseums} from './tv-museums.mjs'
 import {packSea} from './tv-sea.mjs'
 import {packGuns} from './tv-guns.mjs'
@@ -410,6 +411,7 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
     })})
 }
 await packMuseums({out,save,pair,families,run,sips})
+await packBiology({out,save,copy,known,run,sips})
 // Painters at work. TV/EaselPicture.swift and TV/AtelierTV.swift do for the app what src/painting.js, studio.js and atelier.js do.
 {
   const stories=[],pair=v=>Array.isArray(v)?v:[v,v]

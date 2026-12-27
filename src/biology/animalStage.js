@@ -4,7 +4,7 @@ import {planOf,viewOf} from './models.js'
 import {space} from './space.js'
 
 // A person of 1.75 m, to tell the size of an animal.
-const person={fine:110,bones:{body:['',0,1,0]},coat:{kind:'fur',size:.01},chains:[
+export const person={fine:110,bones:{body:['',0,1,0]},coat:{kind:'fur',size:.01},chains:[
   ['body',.05,'#fff',[0,.94,0,.115,1.35],[0,1.12,0,.1,1.35],[0,1.34,0,.115,1.5]],['body',.03,'#fff',[0,1.4,0,.055],[.01,1.52,0,.052]],['body',.02,'#fff',[.015,1.6,0,.088],[.02,1.66,0,.092]],
   ['body',.03,'#fff',[0,1.4,.17,.052],[-.01,1.12,.23,.04],[.03,.88,.25,.03],[.05,.78,.25,.034]],['body',.04,'#fff',[0,.92,.09,.09],[.01,.52,.1,.058],[-.02,.12,.1,.042]],['body',.02,'#fff',[-.03,.045,.1,.045],[.13,.03,.11,.03]]]}
 
