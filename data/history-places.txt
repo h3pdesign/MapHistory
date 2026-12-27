@@ -177,7 +177,8 @@ Como 9.083 45.81 Como
 Trafalgar -6.26 36.29 Off Cape Trafalgar~Vor Kap Trafalgar
 Austerlitz 16.76 49.13 Austerlitz
 Borodino 35.82 55.52 Borodino
-Leipzig 12.41 51.312 Leipzig
+Leipzig 12.3745 51.3397 Leipzig
+LeipzigBattle 12.41 51.312 Leipzig
 Darlington -1.55 54.53 Darlington
 Brussels 4.352 50.847 Brussels~Brüssel
 Dublin -6.26 53.35 Dublin
@@ -355,6 +356,7 @@ Bethlehem 35.207 31.704 Bethlehem
 MonteCassino 13.814 41.49 Monte Cassino
 Medina2 39.61 24.47 Medina
 Baghdad 44.36 33.34 Baghdad~Bagdad
+BaghdadEast 44.392 33.341 Baghdad~Bagdad
 Pisa 10.4 43.716 Pisa
 Assisi 12.61 43.07 Assisi
 Naples 14.2573 40.8511 Naples~Neapel
