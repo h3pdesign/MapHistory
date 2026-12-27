@@ -1,6 +1,6 @@
 # Forschungsfragen: Etablierung sozialer Hierarchie in der Jungsteinzeit
 
-Elf prüfbare Fragen zur Dissertation „Soziale Räume und Strukturen“, ausgewertet mit realen, offenen Daten. Im Browser: [Forschungsfragen](https://h3pdesign.github.io/MapHistory/#questions).
+Elf prüfbare Fragen zur Dissertation „Soziale Räume und Strukturen“, ausgewertet mit realen, offenen Daten. Im Browser: [Forschungsfragen](https://orbiseum.com/#questions).
 
 - [REGELN.md](REGELN.md): Fragen, Erwartungen und Prüfregeln, vor der Auswertung festgelegt
 - [ERGEBNISSE.md](ERGEBNISSE.md): Ergebnisse mit Abbildungen
