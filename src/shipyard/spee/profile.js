@@ -1,5 +1,6 @@
 // All that stands above the deck of the Admiral Graf Spee, seen from starboard and traced on sheet 14 (longitudinal section) of the yard's plans of 1934.
-// Not on that sheet and placed after photographs: catapult and aeroplane, the boats, and the 10.5 cm guns that replaced the 8.8 cm guns of the plan.
+// Not on that sheet: catapult, aeroplane and the boats beside them follow the building plan of R. J. Wittwer, and the 10.5 cm guns that replaced
+// the 8.8 cm guns of the plan are placed after photographs.
 import {area,many,part} from '../../resolution/pen.js'
 import {big} from '../scharnhorst/profile.js'
 import {tracer} from '../steel/profile.js'
@@ -16,7 +17,7 @@ export const profile=kit=>{
   const director=(x,foot,y=0)=>[p.wall('directors',[x-26,388+y,x+26,foot],{round:1}),p.wall('directors',[x-26,388+y,x-20,379+y,x+20,379+y,x+26,388+y],{f:p.dim,w:.4}),p.wall('directors',[x-19,358+y,x+20,379+y],low),p.lines('directors',[361,366,372].map(z=>[x-23,z+y,x+23,z+y]),{w:.9}),slab('directors',x-28,x+27,377+y,2.5),p.wall('directors',[x-21,323+y,x+21,358+y],{f:p.pale,w:.6}),p.ball('directors',x,334+y,.32,{f:p.glass}),p.lines('directors',[[x-21,327+y,x+21,327+y]])]
 
   /* ---- catapult and aeroplane, mainmast on the after side of the funnel ---- */
-  add(p.wall('catapult',[655,451,690,487],{f:p.dim}),p.wall('catapult',[535,438,808,438,804,445,793,451,550,451,539,445],{f:p.pale}),p.lines('catapult',Array.from({length:17},(_,i)=>[545+i*15,450,553+i*15,439])),kit.plane('ar196',89.1,16.22,0))
+  add(p.wall('catapult',[502,398,581,439],{f:p.pale,round:1}),p.wall('catapult',[495,390,588,398],{f:p.dim}),p.wall('catapult',[424,374,659,390],{f:p.pale}),p.lines('catapult',Array.from({length:10},(_,i)=>i%2?[424+i*23.5,376,447.5+i*23.5,388]:[424+i*23.5,388,447.5+i*23.5,376]),{w:.5}),p.wall('catapult',[420,372,663,375],{f:p.dim}),kit.plane('ar196',83.1,18.55,0))
   add(p.wall('masts',[762,-62,767,-62,769,118,771,118,771,300,760,300,760,118,763,118],{f:p.dim,w:.4}),p.shape('masts',[752,117,772,121],p.dim))
   add(p.lines('aerials',[[1124,121,1264,124],[771,118,1122,122]],{w:.3}))
   /* ---- after superstructure with its conning position ---- */
@@ -29,7 +30,7 @@ export const profile=kit=>{
   add(p.wall('funnel',[803,397,854,397,861,399,861,417,803,417],{w:.45}),p.lines('funnel',[[803,403,860,404],[803,409,860,409]],{w:.45}))
   /* ---- houses round funnel and tower ---- */
   add(p.wall(H,[833,441,942,441,942,470,946,480,953,488,822,488,830,479,833,470]),p.wall(H,[942,441,1390,441,1390,488,953,488,946,480,942,470],{dark:.06}),p.ports(H,460,[858,885,915,1085,1255,1290,1350]),p.doors(H,[[1068,488],[1245,488],[1330,488]]))
-  add(g.launch(612,760,416,440),g.launch(948,1112,418,440),p.rail('rails',[945,441,1125,441]))
+  add(g.launch(391,585,414,438),g.launch(948,1112,418,440),p.rail('rails',[945,441,1125,441]))
   add(slab('platforms',738,833,438),p.wall('platforms',[833,440,944,440,953,442,944,445,833,445],low),slab('platforms',944,1240,440),p.rail('rails',[738,438,833,440]),p.ladder(H,723,486,740,441),director(778,487),g.flak(893,440,1))
   /* ---- the tower ---- */
   add(p.wall('masts',[1128,-8,1131,-8,1133,148,1127,148],{f:p.dim,w:.35}),p.shape('masts',[1125,-10,1134,-8],p.dim))

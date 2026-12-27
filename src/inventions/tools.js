@@ -16,3 +16,13 @@ export const across=(k,rows,look,centre=[0,0,0],n=28)=>k.turned(rows,look,{centr
 export const drum=(from,to,r)=>[[from,0],[from,r],[to,r],[to,0]]
 /** A clamp for a wire: a brass post with a round screw. */
 export const post=(k,x,y,z,s=1)=>upright(k,[[0,0],[0,.035],[.02,.035],[.03,.018],[.07,.018],[.08,.03],[.11,.03],[.12,.01],[.13,.01],[.14,.026],[.165,.026],[.17,0]].map(([h,r])=>[h*s,r*s]),brass,[x,y,z],16)
+// Capital letters and figures as lines on a grid two wide and four high: pairs of x and y.
+const strokes={A:'001420 0222',B:'000414231202 12211000',C:'241403011020',D:'00041423211000',E:'24040020 0212',F:'240400 0212',G:'2414030110202212',H:'0004 2024 0222',I:'1014',J:'24211001',K:'0004 240220',L:'040020',M:'0004122420',N:'00042024',O:'10010314232110',P:'000414231202',Q:'10010314232110 1120',R:'000414231202 1220',S:'24140312211000',T:'0424 1014',U:'0401102124',V:'041024',W:'0400122024',X:'0024 0420',Y:'041224 1210',Z:'04240020',2:'0414230020',3:'042412211000',4:'10140121',5:'24040212211000',6:'24030110211202',7:'042410',8:'1203142312 1201102112',9:'00212314031222','-':'0222',',':'1100','.':'1011','?':'0314231211 1011'}
+/** A letter that lies flat around a place, size metres high. */
+export function letter(k,sign,[x,y,z],size,look){
+  const u=size/4
+  for(const line of strokes[sign].split(' ')){
+    const p=line.match(/../g).map(([a,b])=>[(a-1)*u,(b-2)*u])
+    p.slice(1).forEach(([a,b],i)=>{const [A,B]=p[i];k.box([x+(a+A)/2,y,z-(b+B)/2],[Math.hypot(a-A,b-B)+u*.5,size*.06,u*.6],look,[0,Math.atan2(b-B,a-A),0])})
+  }
+}
