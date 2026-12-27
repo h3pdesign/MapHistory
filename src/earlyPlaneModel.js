@@ -1,5 +1,4 @@
 import * as T from 'three'
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {earlyPlaneForms} from './earlyPlaneForms.js'
 import {buildPlane} from './planeModel.js'
 import {liners} from './planes/index.js'
@@ -7,6 +6,7 @@ import {earlyPlaneDetails} from './earlyPlaneDetails.js'
 import {warPlaneForms} from './warPlaneForms.js'
 import {warFittings} from './warPlaneParts.js'
 import {airscrew,person,pit,star,stay,wheel} from './earlyPlaneParts.js'
+import {merged,named,stamped,start} from './partMarks.js'
 
 // Aircraft from the first gliders to the airliners of 1939 as models: cloth and corrugated metal, struts, wires, floats and wheels.
 // src/earlyPlaneForms.js holds the measures of each in metres. x counts from the nose to the tail, y up, z to starboard.
@@ -82,7 +82,7 @@ export function buildEarlyPlane(id,{sharp=1}={}){
     const {uv,position:{count}}=geometry.attributes
     if(!uv)geometry.setAttribute('uv',new T.Float32BufferAttribute(new Float32Array(count*2),2))
     if(!geometry.index)geometry.setIndex(Array.from({length:count},(_,i)=>i))
-    heaps.get(material).push(geometry)
+    heaps.get(material).push(stamped(geometry))
   }
   const mirrored=(z,run)=>{for(const s of z?[1,-1]:[1])run(s)}
   function solid(points,index,uv){
@@ -280,27 +280,37 @@ export function buildEarlyPlane(id,{sharp=1}={}){
   }
   const kit={form,middle,at,add,own,plain,solid,body,blade,bar,ball,patch,field,flank,crown,floorOf,onWing,truss,windows,letters,group,props,muzzles}
   const pits=(form.cockpits||[]).map(c=>Array.isArray(c)?{x:c[0],z:c[2],long:c[3],wide:c[4],screen:c[5]??.22}:c)
+  start('fuselage')
   ;(form.bodies||[]).forEach((b,i)=>body({...b,holes:pits.filter(p=>(p.of||0)===i).map(p=>[p.x,p.z||0,p.long,p.wide])}))
+  start('wing')
   for(const w of form.wings||[])for(const side of [1,-1])blade(w,{side})
+  start('fin')
   for(const f of form.fins||[])mirrored(f.z,s=>blade({camber:0,thick:.07,...f,r:f.s},{upright:true,z:s*(f.z||0)}))
+  start('engine')
   for(const e of form.engines||[])engine(e)
+  start('airscrew')
   for(const [x,y,z,r,blades=2,name='prop'] of form.props||[])mirrored(z,s=>propeller({x,y,z:s*z,r,blades,name}))
+  start('gear')
   for(const [x,y,z,long,wide,high,skin] of form.spats||[])mirrored(z,s=>ball([x,y,s*z],1,skin,[long,high,wide]))
+  start('struts')
   for(const c of form.cells||[])cell(c)
   for(const c of form.trusses||[])truss(c)
   // Struts and wires: [x, y, z, x, y, z, radius, material], on both sides unless both ends lie in the middle.
   for(const [a,b,c,d,e,f,r=.03,name='steel'] of form.struts||[])mirrored(c||f,s=>bar([a,b,s*c],[d,e,s*f],r,name,8,r>.02?1.6:1))
   for(const [a,b,c,d,e,f] of form.wires||[])mirrored(c||f,s=>stay(kit,[a,b,s*c],[d,e,s*f]))
+  start()
   for(const {p,z=0,r=.03,name='wood'} of form.tubes||[])mirrored(z,s=>add(new T.TubeGeometry(new T.CatmullRomCurve3(p.map(([x,y])=>at([x,y,s*z]))),40,r,8),name))
   for(const w of form.wheels||[])wheel(kit,w)
   for(const p of form.people||[])person(kit,p)
   for(const l of form.lines||[])line(l)
+  start('windows')
   for(const w of form.windows||[])windows(w)
+  start()
   for(const p of pits)pit(kit,p)
   earlyPlaneDetails[id]?.(kit);if(form.war)warFittings(kit)
   for(const l of form.letters||[])letters(l)
   for(const [material,list] of heaps){
-    const g=own(mergeGeometries(list));for(const part of list)part.dispose()
+    const g=own(merged(list));for(const part of list)part.dispose()
     const mesh=new T.Mesh(g,material);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
   }
   // The post of the stand reaches up between the wheels or floats to the body.

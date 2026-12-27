@@ -1,4 +1,5 @@
 import {isPlane,buildPlane,enlarged} from './aircraft.js'
+import {named,start} from './partMarks.js'
 
 // Fine parts of the steel warships, for the model that turns on its stand in the ships register. The 3D battles show them only on the one ship seen up close.
 // They are what ships of the time commonly had. Where a plan shows more, a class draws it itself. Metres: x ahead, y up, z to starboard.
@@ -9,6 +10,8 @@ const canvas=[.33,.32,.28],wood=[.27,.19,.11],brass=[.4,.29,.1],white=[.62,.62,.
 
 export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late}){
   const {using,vertex,index,face,prism,box,ring,tube,spar,line}=kit,small=!!c.small,size=small?.62:1
+  // Their names, see src/partMarks.js
+  boat=named('boat',boat);davits=named('davit',davits);cowl=named('cowl',cowl);hatch=named('hatch',hatch);reel=named('reel',reel);raft=named('raft',raft);man=named('crew',man);lamp=named('searchlight',lamp);fence=named('rail',fence);rungs=named('ladder',rungs);stairs=named('ladder',stairs)
   const thin=(a,b,r=.04,n=3)=>spar(a,b,r,r,n)
   const bar=(points,r,n=5)=>points.slice(1).forEach((p,i)=>spar(points[i],p,r,r,n))
   /** A smooth skin over rows of points. */
@@ -83,7 +86,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     using({colour:black},()=>face(row(Math.PI/2,r*k*.93).map(p=>[p[0]-.04*c,p[1],p[2]-.04*s]),null,[c,0,s]))
     loop([x+r*1.3*c,y+h+r*1.3,z+r*1.3*s],[0,1,0],[-s,0,c],r*k,r*k,.045*Math.max(.7,r*1.6),12,4)
   }
-  const mushroom=(x,y,z,r=.3)=>turned(x,y,z,[[r*.6,0],[r*.6,r*1.5],[r*1.15,r*1.55],[r,r*2],[r*.4,r*2.4]],8)
+  const mushroom=named('cowl',(x,y,z,r=.3)=>turned(x,y,z,[[r*.6,0],[r*.6,r*1.5],[r*1.15,r*1.55],[r,r*2],[r*.4,r*2.4]],8))
   function hatch(x,y,z,l,w,how){
     box(x,y,z,l+.2,.45,w+.2,.12)
     if(how==='glass'){ // a skylight with two sloping rows of panes
@@ -94,7 +97,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       prism(e,e.map(p=>p[0]>x?[p[0]-l*.55,p[1]]:p),y+.45,y+2.1);using({colour:dark},()=>box(x-l/2-.02,y+.5,z,.05,1.45,w*.66))
     }else{using({colour:canvas},()=>box(x,y+.45,z,l,.1,w,.08));using({colour:dark},()=>{for(const s of [1,-1])for(const q of [-.3,0,.3])box(x+q*l,y+.2,z+s*(w/2+.13),.1,.2,.08)})}
   }
-  const bollards=(x,y,z)=>{box(x,y,z,1.5,.1,.5,.1);for(const d of [.42,-.42])turned(x+d,y+.1,z,[[.17,0],[.15,.5],[.22,.55],[.2,.68]],8)}
+  const bollards=named('bollard',(x,y,z)=>{box(x,y,z,1.5,.1,.5,.1);for(const d of [.42,-.42])turned(x+d,y+.1,z,[[.17,0],[.15,.5],[.22,.55],[.2,.68]],8)})
   function reel(x,y,z,r=.5,w=1.1){for(const s of [1,-1]){spar([x,y+r*1.15,z+s*w/2],[x,y+r*1.15,z+s*(w/2+.05)],r,r,12);thin([x-.35,y,z+s*(w/2+.12)],[x,y+r*1.15,z+s*(w/2+.12)],.05);thin([x+.35,y,z+s*(w/2+.12)],[x,y+r*1.15,z+s*(w/2+.12)],.05)}using({colour:[.2,.17,.12]},()=>spar([x,y+r*1.15,z-w/2],[x,y+r*1.15,z+w/2],r*.72,r*.72,12))}
   const locker=(x,y,z,l=1.3,w=.6)=>{box(x,y+.08,z,l,.8,w,.05);using({colour:dark},()=>box(x,y+.6,z,l+.04,.05,w+.04))}
   /** A float of cork, flat or leaning against a wall. */
@@ -261,6 +264,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       })
       using({kind:5,colour:c.crest},()=>face([at(-.22,.6,.13),at(.52,.6,.13),at(.45,-.22,.13),at(.15,-.52,.13),at(-.16,-.22,.13)],null,out))
     }
+    start('anchor')
     // Anchors in their hawse pipes and the cables to the capstans
     for(const s of [1,-1]){
       const f=small?.03:.034,p=point(f,top(f)-(small?1:2),s),q=point(f+.012,top(f)-(small?1:2),s),out=unit([-(q[2]-p[2])*s*Math.sign(p[0]-q[0])||.2,0,s]),k=small?.5:1
@@ -278,6 +282,7 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
       using({colour:dark},()=>{for(const g of [.012,.05,.16,.93,.985]){const e=point(g,top(g),s);for(const d of [.28,-.28])turned(e[0]+d,e[1]+.02,e[2]-s*.3,[[.12,0],[.09,.2],[.15,.3]],8)}})
     }
     if(c.flight)return
+    start('deck')
     // Hatches, skylights, ventilators, reels and lockers wherever the deck is clear
     const kinds=small?['hatch','vents','reel','locker']:['hatch','glass','vents','hood','reel','vents','hatch','lockers'];let k=0
     for(let f=.105;f<.965;f+=small?.03:.0165)for(const z of [0,1,-1]){
@@ -313,12 +318,14 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
     // Aircraft ranged aft for a strike, the lightest foremost, and one on its way to the bow
     const many=Math.min(14,Math.floor((a-b)*.42/6.4)),range2=range(many,i=>[wing[Math.min(wing.length-1,Math.floor(i/many*wing.length))],b+15+(many-1-i)*6.4,(i%2?1:-1)*wide*.235]),built=new Map
     for(const [name,x0,z] of wing.length?[...range2,[wing[0],mix(b,a,.74),0]]:[])if(isPlane(name)){
+      start('aircraft')
       if(!built.has(name))built.set(name,buildPlane(name,1).mesh)
       const mesh=built.get(name),[p,n,k]=['position','normal','aColour'].map(q=>mesh.getAttribute(q)),by=1/enlarged;let low=Infinity
       for(let i=0;i<p.count;i++)low=Math.min(low,p.getY(i));const first=kit.count()
       using({kind:5},()=>{for(let i=0;i<p.count;i++){using({colour:[k.getX(i),k.getY(i),k.getZ(i)]},()=>vertex([x0+p.getX(i)*by,high+.05+(p.getY(i)-low)*by,z+p.getZ(i)*by],[n.getX(i),n.getY(i),n.getZ(i)]))}})
       for(const i of mesh.index.array)index.push(first+i)
     }
+    start('flightdeck')
     for(const mesh of built.values())mesh.dispose()
     let seed=7;const random=()=>(seed=seed*16807%2147483647)/2147483647,shirts=us?[[.5,.4,.03],[.05,.12,.4],[.45,.04,.04],[.4,.4,.38],[.1,.3,.08]]:[[.5,.49,.45],[.3,.26,.17]]
     for(let i=0;i<46;i++)man(mix(a-20,b+10,random()),high+.05,(random()*2-1)*w*.8,random()*6.3,shirts[i%shirts.length],shirts[i%shirts.length],[.06,.08,.13])

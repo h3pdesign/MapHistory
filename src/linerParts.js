@@ -1,4 +1,5 @@
 import {tint,mix,PAINT,DECK,WINDOWS,CLOTH,WOOD,METAL} from './modelKit.js'
+import {namedAll} from './partMarks.js'
 
 // Fittings of the steamers in src/linerModels.js: boats and davits, ventilators, winches, hatches, funnels, anchors, people.
 // Sizes are metres. `s` is the side of the ship, 1 to starboard and -1 to port.
@@ -108,7 +109,7 @@ export function partsOf(kit){
       for(let k=0;k<n;k++){const p=a.map((v,j)=>mix(v,b[j],k/n));kit.line(p,[p[0],p[1]+high,p[2]],colour)}
     }
   }
-  return {painted,metal,brass,hoop,cowl,mushroom,bollards,capstan,winch,hatch,skylight,dome,bench,deckChair,person,ring,boat,lifeboat,anchor,lattice,crane,gantry,shrouds,rail}
+  return namedAll({cowl:'cowl mushroom',bollard:'bollards',capstan:'capstan winch',hatch:'hatch',skylight:'skylight dome',seat:'bench deckChair',crew:'person',buoy:'ring',boat:'boat lifeboat',anchor:'anchor',crane:'crane gantry',rigging:'shrouds',rail:'rail'},{painted,metal,brass,hoop,cowl,mushroom,bollards,capstan,winch,hatch,skylight,dome,bench,deckChair,person,ring,boat,lifeboat,anchor,lattice,crane,gantry,shrouds,rail})
 }
 
 /** Canvas for the side of a hull and, on its lower quarter, the letters of her name. */
