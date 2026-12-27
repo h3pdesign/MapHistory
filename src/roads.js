@@ -44,7 +44,7 @@ const states=[
 const gone=state=>state===1||state===7
 // The registers and the part of the map that each belongs to: west, south, east, north.
 const areas={remains:[-11,49,2,56],sweden:[10,55,25,70]}
-const project='https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#roads-of-europe'
+const project='https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#roads-of-europe'
 const registers={
   h:id=>({credit:'Historic England',source:id?'https://www.heritagegateway.org.uk/Gateway/Results_Single.aspx?uid='+id+'&resourceID=19191':project}),
   l:id=>({credit:'Historic England',source:'https://historicengland.org.uk/listing/the-list/list-entry/'+id}),

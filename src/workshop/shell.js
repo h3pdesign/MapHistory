@@ -289,7 +289,7 @@ export function openBench(host,bench,{setup,preset,open,changed,rests}){
   const kept=()=>{try{return JSON.parse(localStorage.getItem(KEEP+bench.id))}catch{return null}}
   const toast=(b,text)=>{const s=b.querySelector('span'),was=s.textContent;s.textContent=text;setTimeout(()=>{s.textContent=was},1600)}
   const saving=sign(Save,say('Save','Merken'),()=>{let text=say('Saved here','Hier gemerkt');try{localStorage.setItem(KEEP+bench.id,JSON.stringify(writeSetup(bench,state)))}catch{text=say('Not possible','Nicht möglich')}toast(saving,text);list()})
-  const sharing=sign(Link2,say('Copy link','Link kopieren'),async()=>{let text=say('Copied','Kopiert');try{await navigator.clipboard.writeText('https://h3pdesign.github.io/MapHistory/#science?bench='+bench.id+(known&&JSON.stringify(state)===known.sign?'&try='+known.id:'&setup='+encodeURIComponent(writeSetup(bench,state))))}catch{text=say('Not possible','Nicht möglich')}toast(sharing,text)})
+  const sharing=sign(Link2,say('Copy link','Link kopieren'),async()=>{let text=say('Copied','Kopiert');try{await navigator.clipboard.writeText('https://orbiseum.com/#science?bench='+bench.id+(known&&JSON.stringify(state)===known.sign?'&try='+known.id:'&setup='+encodeURIComponent(writeSetup(bench,state))))}catch{text=say('Not possible','Nicht möglich')}toast(sharing,text)})
   bar.append(bench.live?go:'',bench.live?speed:'',sign(RotateCcw,say('From the start','Von vorn'),()=>{if(bench.live){rebuild()}else lay(known?bench.presets.find(({id})=>id===known.id):null)}),undo,saving,sharing)
   function list(){
     const own=kept()

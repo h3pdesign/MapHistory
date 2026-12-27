@@ -12,7 +12,7 @@ test('source links lead to headings of the README and docs',async()=>{
   let count=0
   for(const file of files){
     const text=await readFile(new URL('src/'+file,root),'utf8')
-    for(const [link,page='README.md',id] of text.matchAll(/github\.com\/h3pdesign\/MapHistory(?:\/blob\/main\/([\w./-]+\.md))?(?:#([\w-]+))?(?=['"`)\s])/g)){
+    for(const [link,page='README.md',id] of text.matchAll(/github\.com\/h3pdesign\/(?:MapHistory|Orbiseum)(?:\/blob\/main\/([\w./-]+\.md))?(?:#([\w-]+))?(?=['"`)\s])/g)){
       count++
       known[page]??=await headings(page).catch(()=>null)
       if(!known[page]||id&&!known[page].has(id))broken.push(`${file}: ${link}`)
