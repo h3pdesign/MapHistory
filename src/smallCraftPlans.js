@@ -260,11 +260,15 @@ const mo4={boat:1,water:.36,deep:1.3,wooden:1,clean:1,rake:1.4,back:.1,entry:.42
 const g5={boat:1,water:.24,deep:.7,clean:1,rake:1.2,back:.05,entry:.6,stern:.86,transom:1,knuckle:[.3,.97],scuttles:[],rubbing:[.95],rail:[.44,.55,4],deckColour:[.15,.175,.19],houses:[[0,1.75,[[.34,.25],[.36,.6],[.42,.82],[.53,.82],[.55,.65]],{rail:0,ports:false}],[1.7,2.45,nose(.43,.5,.66),{round:3,rail:0,glass:[1.95,.3,.3]}]],
   slabs:[],tubes:[[.77,.72,1.15,180,7,.29,{fish:1}]],masts:[[.525,1.7,4.1,.2,{r:.035,yards:[[3.3,.5]],hoist:2,shrouds:[-.7]}]],twins:[[.535,0,1.85,170]],boxes:[[.62,0,0,1.6,.8,.45],[.72,0,0,1.4,.5,.4]],cowls:[[.58,.5,0,.6,.12]],hatches:[[.27,0,.6,.6],[.6,0,.6,.5]],exhausts:[[.66,.55],[.7,.55]],
   men:[[.505,.22,1.7,0,'hands',1],[.512,-.3,1.7,-20,'glasses']],buoys:[],wires:[[[.53,3.9],[.985,0],0],[[.525,3.9],[.02,0],0]]}
+// Project 30bis: a hull without a step, twin turrets, two banks of five tubes
+const skory=at(leningrad,{guns:{r13t:'z15t',r85:'z15t'},houses:[[0,7.8,nose(.165,.31,3),{}],[7.8,10.2,nose(.21,.295,2.7),{}],[10.2,12.4,nose(.218,.27,2.4,1.5),{round:3,glass:[11.3,.45,.45]}],[0,5.2,[.34,.45,2.4]],[0,5.2,[.52,.62,2.3]],[0,5.4,[.695,.79,2.6]]],
+  slabs:[[10.2,[[.223,3],[.229,4.6],[.268,4.6],[.273,3]],{wall:1.1,posts:[[.26,4.1]],foot:7.8}]],funnels:[[.4,5.2,3,5.2,15.4,1.4,'cap',.5],[.565,5,2.9,5.2,14.4,1.2,'cap',.4]],banks:[[.48,0,0,0,5,7.6],[.652,0,0,180,5,7.6]],directors:[[.25,0,12.4,'uk'],[.232,1.2,12.4,'compass']],light:[[.355,2,5.2,60,'37'],[.44,2,5.2,90,'37'],[.61,2,5.2,120,'37']],
+  drums:[[.625,0,0,7.2,.5]],lamps:[[.545,0,7.2,.55,180]],masts:[[.306,0,29,1.2,{r:.19,cut:19,legs:[[.326,2,0,18]],yards:[[19.4,3.4],[22.6,1.8]],tops:[[18,.9]],meet:18.4,hoist:12.4,shrouds:[-5]}],[.685,0,18,.5,{r:.13,yards:[[15.4,2]],shrouds:[-2,1.4]}]],wires:[[[.312,28],[.688,17.4],.9],[[.306,28],[.02,0],0]]})
 // Armoured river boat of project 1124: a flat box of armour with two tank turrets and the conning tower between them
 const bk1124={boat:1,water:.2,deep:.6,clean:1,rake:.8,back:.3,entry:.3,stern:.86,transom:1,scuttles:[],rubbing:[.95],rail:[.44,.58,4],deckColour:[.115,.14,.1],houses:[[0,1.4,[[.21,.9],[.225,1.25],[.78,1.25],[.795,.9]],{rail:0,ports:false}],[1.4,2.55,nose(.43,.555,.85),{round:3,rail:0,glass:[2.05,.16,.4]}],[2.55,3.05,[.5,.55,.5,.15],{rail:0,ports:false}]],
   slabs:[],masts:[[.565,1.4,5.2,.2,{r:.045,yards:[[4,.7]],hoist:2.2,shrouds:[-.8]}]],twins:[[.525,0,3.05,0],[.63,0,1.45,180]],boxes:[[.4,0,1.4,1,.8,.3],[.65,.7,1.4,.8,.5,.25]],hatches:[[.12,0,.6,.6],[.88,0,.7,.7]],cowls:[[.6,.8,1.4,.5,.13],[.68,.8,1.4,.5,.13]],exhausts:[[.97,.4]],men:[[.84,.8,0,160]],buoys:[[.49,1,1.9]],wires:[[[.57,5],[.985,0],0]]}
 
 export const plans={fletcher,sims,benham,porter,sumner,butler,ptboat,kagero,fubuki,akizuki,destroyer:boat1905,ruDestroyer:boat1905,steregushchy03:boat1905,novik13,acasta,mclass,leader,cossack41,v25,v1,g41:v25,
   z1934,z1936,z1936b:z1936,z1936a,t1923,t1924:t1923,t1935,t1937:t1935,t1939,f1935,m1935,m1940,m1943:m1940,s1940,s1939,s1933,s1931:s1933,r41,r2,r17:r41,r130,r218:r130,
-  gnevny,storozhevoy,leningrad,tashkent,uragan,mo4,g5,bk1124,
+  gnevny,storozhevoy,leningrad,tashkent,uragan,mo4,g5,bk1124,skory,
   havock93,ward18,campbeltown42,piorun40,pt109,mas15,mtb102}

@@ -111,6 +111,8 @@ craft.sub=(kit,c,detail)=>{
   function gear(){
     // Under the water: fins with their rudders, hydroplanes, screws
     for(const [a,b,y0,y1,w] of c.fins||[])steel(()=>{const up=y1>1,x0=X(a),x1=X(b),lean=(x1-x0)*.3;for(const s of [1,-1])face([[x0,y0,s*w*.3],[x1,y0,s*w],[x1-(up?lean:0),y1,s*w*.7],[x0,y1,s*w*.3]],null,[0,0,s]);face([[x1,y0,w],[x1-(up?lean:0),y1,w*.7],[x1-(up?lean:0),y1,-w*.7],[x1,y0,-w]],null,[1,0,0]);face([[x0,y1,w*.3],[x1-(up?lean:0),y1,w*.7],[x1-(up?lean:0),y1,-w*.7],[x0,y1,-w*.3]],null,[0,1,0]);face([[x0,y0,w*.3],[x0,y1,w*.3],[x0,y1,-w*.3],[x0,y0,-w*.3]],null,[-1,0,0])},y1>1?paint:below)
+    // Pod of a towed sonar on the tail fin: place, height, length, radius
+    if(c.pod){const [p,y,l,r]=c.pod;steel(()=>turned([X(p)-l*.55,y,0],[X(p)+l*.45,y,0],[[0,.02],[.18,r*.5],[.45,r*.95],[.75,r],[.93,r*.6],[1,.02]],fine?20:10))}
     for(const [p,y,z0,z1,chord] of c.planes||[])for(const s of [1,-1])blade(X(p),y,z0,z1,chord,s,y>.2?paint:below)
     for(const [p,y,z0,z1,chord] of c.wings||[])for(const s of [1,-1])blade(X(p),y,z0,z1,chord,s,paint,.11)
     if(c.xfins){const [p,y,span,chord]=c.xfins,x=X(p);for(const a of [.25,.75,1.25,1.75].map(k=>k*Math.PI)){const u=[Math.cos(a),Math.sin(a)],q=(e,r,w)=>[x+e,y+u[1]*r-u[0]*w,u[0]*r+u[1]*w];steel(()=>{for(const s of [1,-1])face([q(chord/2,.2,s*.1),q(chord*.25,span,s*.05),q(-chord/2,span,s*.02),q(-chord/2,.2,s*.04)],null,[0,-u[0]*s,u[1]*s])},Math.sin(a)>0?paint:below)}}
