@@ -1,0 +1,97 @@
+# Coats of arms of the houses: name of the house in thrones.txt | file on Wikimedia Commons
+# Houses that died out before about 1150, when arms began, have none. Some old houses were given arms only by later heralds, which is marked with "later".
+# Lancaster, York and Tudor bore the arms of England, so their roses stand here. The Rurikids have the sign on the coins of Yaroslav the Wise.
+Capetians|Arms of the Kings of France (France Ancien).svg
+Valois|Arms of France (France Moderne).svg
+Bourbon|France moderne.svg
+Bonaparte|Arms of the French Empire.svg
+Orléans|Arms of the House of Orléans.svg
+Valois-Burgundy|Arms of Philippe le Bon.svg
+Normandy|Arms of William the Conqueror (1066-1087).svg|later
+Blois|Blason région fr Champagne-Ardenne.svg
+Plantagenet|Royal Arms of England (1198-1340).svg
+Lancaster|Lancashire rose.svg
+York|Yorkshire rose.svg
+Tudor|Tudor Rose.svg
+Stuart|Arms of Stewart.svg
+Orange-Nassau|Blason Nassau-Orange.svg
+Hanover|Royal Hanover Inescutcheon.svg
+Saxe-Coburg and Gotha|Blason Duché de Saxe-Cobourg et Gotha.svg
+Windsor|Arms of the United Kingdom.svg
+Dunkeld|Royal arms of Scotland.svg
+Balliol|Balliol arms.svg
+Bruce|Arms of Bruce.svg
+Estridsen|National Coat of arms of Denmark no crown.svg
+Griffin|POL województwo zachodniopomorskie COA.svg
+Wittelsbach|Wittelsbach Arms.svg
+Oldenburg|BlasonChristian Ier (1143-1167), comte d'Oldenbourg.svg
+Sverre|Coat of arms of Norway (1924) no crown.svg
+Bonde|Arms of the house of Bonde (1).svg
+Holstein-Gottorp|Holstein Arms.svg
+Bernadotte|Shield of arms of Sweden.svg
+Mecklenburg|Mecklenburg Arms.svg
+Vasa|Arms of the House of Vasa.svg
+Palatinate-Zweibrücken|Palatinate Arms.svg
+Hesse|Arms of the house of Hesse (1200-1450).svg
+Nassau-Weilburg|Blason Nassau-Weilbourg.svg
+Grimaldi|Blason Monaco.svg
+Jiménez|Blason Royaume Navarre.svg
+Burgundy (Ivrea)|Royal Coat of Arms of the Crown of Castile (1230-1284).svg
+Trastámara|Royal Coat of Arms of the Crown of Castile (15th Century).svg
+Habsburg|Counts of Habsburg Arms.svg
+Barcelona|Aragon Arms.svg
+Évreux|Arms of Louis dEvereux.svg
+Foix|Blason du comté de Foix.svg
+Albret|Armoiries Albret.svg
+Savoy|Blason duche fr Savoie.svg
+Burgundy (Portugal)|Brasão de armas do reino de Portugal (1139).svg
+Aviz|Brasao de Aviz.svg
+Braganza|Coat of arms of the House of Braganza.svg
+Hauteville|Coat of Arms of the House of Hauteville (according to Agostino Inveges).svg|later
+Hohenstaufen|Armoiries Famille Hohenstaufen.svg
+Anjou|Blason comte fr Anjou.svg
+Valois-Anjou|Blason duche fr Anjou (moderne).svg
+Murat|Coat of Arms of Joachim Murat as King of Naples (Lesser).svg
+Medici|Coat of arms of the House of Medici.svg
+Habsburg-Lorraine|Arms of the House of Habsburg-Lorraine - Tripartite.svg
+Welf|Arms of Welf ancient.png
+Holland|Counts of Holland Arms.svg
+Nassau|Blason famille de Nassau.svg
+Luxembourg|Arms of the Counts of Luxembourg.svg
+Hohenzollern|Wappen Hohenzollern 2.svg
+Babenberg|Austria coat of arms simple.svg
+Přemyslid|Přemyslovci erb.svg
+Wettin|Coat of arms of Saxony.svg
+Württemberg|Wuerttemberg Arms.svg
+Liechtenstein|Lesser arms of Liechtenstein.svg
+Gorizia|Arms of the house of Gorizia.svg
+Poděbrady|Kunstadt-Wappen3b Sm.png
+Jagiellon|COA family pl Jagiellon.svg
+Árpád|Hungary Arms.svg
+Hunyadi|Coa Hungary Family Hunyadi.svg
+Zápolya|Coa Hungary Family Szapolyai.svg
+Piast|POL Przemysł II 1295 COA.svg
+Báthory|Coa Hungary Family Báthory.svg
+Wiśniowiecki|POL COA Korybut.svg
+Sobieski|POL COA Janina.svg
+Leszczyński|POL COA Wieniawa.svg
+Poniatowski|POL COA Ciołek.svg
+Gediminids|COA of Gediminaičiai dynasty Lithuania.svg
+Rurikids|Coin of Yaroslav the Wise (reverse).svg
+Romanov|House of Romanoff.svg|later
+Holstein-Gottorp-Romanov|Blason Rus Romanov-Holstein-Gottorp.svg
+Laskaris|Lascaris-Arms.svg
+Palaiologos|Palaiologos-Dynasty-Eagle.svg
+Asen|Coat of arms of the Second Bulgarian Empire.svg|later
+Shishman|Coat of Arms of the Emperor of Bulgaria (by Conrad Grünenberg).png
+Battenberg|Arms of Battenberg-Mountbatten.svg
+Nemanjić|Coat of Arms of Nemanjić Dynasty.svg|later
+Lazarević|Coat of arms of Moravian Serbia.svg
+Branković|Coat of arms of Branković family (small).svg
+Karađorđević|Coat of arms of the Karadjordjevic Dynasty.svg
+Obrenović|Coat of Arms of the Obrenovic Royal Family.png
+Petrović-Njegoš|Coat of arms of the House of Petrović-Njegoš (alt).svg
+Cuza|Cuza family coat of arms (Hagi-Mosco version).svg
+Hohenzollern-Sigmaringen|Coat of Arms of Hohenzollern-Sigmaringen.svg
+Wied|Arms of the house of Wied-Neuwied.svg
+Zogu|Great Arms of the House of Zogu.png

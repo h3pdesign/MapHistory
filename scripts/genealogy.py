@@ -12,7 +12,7 @@ FOLDER, so that a second run needs no network. Writes public/genealogy/genealogy
   houses   [en, de] pairs, named by position in rulers
   people   by Wikidata id: n name, de German name if it differs, s sex (m or f), b and d birth and death as
            YYYY[-MM-DD] in the calendar of the time, ~ for about, f father, m mother, o marriages [[person, first, last]],
-           c children, p and q index of the places of birth and death, e events [index in the list of events]
+           c children, r key in the museum of rulers (#rulers), x [en, de] what historians dispute, p and q index of the places of birth and death, e events [index in the list of events]
   places   [en, de, longitude, latitude]
   events   [year, English title, German title, regions] of the events in public/history that name a person
 
@@ -99,6 +99,9 @@ def corrections():
     for line in open(os.path.join(ROOT,'data/genealogy/corrections.txt')):
         line=line.split('#')[0].split()
         if line and line[0]=='skip':ignored.add(('skip',line[1],int(line[2])))
+        elif line and line[0]=='apart':ignored|={('apart',line[1],line[2]),('apart',line[2],line[1])}
+        elif line and line[0]=='wed':
+            for a,b in((1,2),(2,1)):fixes['wed',line[a],line[b]]=[int(y) for y in line[3:]]+[None]*(5-len(line))
         elif line:fixes[line[0],line[1]]=None if line[2]=='-' else line[2]
     return fixes,ignored
 
@@ -183,7 +186,7 @@ def main(folder):
     married=collections.defaultdict(dict)
     def wed(ids):
         for r in ask_all(folder,ids,MARRIED):
-            if r['o'][:1]!='Q':continue
+            if r['o'][:1]!='Q' or ('apart',r['p'],r['o']) in ignored:continue
             y=lambda k:int(r[k][:4]) if re.match(r'\d{4}-',r.get(k,'')) else None
             old=married[r['p']].get(r['o'],[None,None])
             married[r['p']][r['o']]=[old[0] or y('a'),old[1] or y('z')]
@@ -203,6 +206,7 @@ def main(folder):
     keep|={p for c in offspring if c in keep for p in parents[c].values()}
     family(keep)
     wed(keep)
+    for what,*pair in [k for k in fixes if k[0]=='wed']:married[pair[0]][pair[1]]=fixes[what,*pair]
     keep={i for i in keep if real(i)}
     dates=collections.defaultdict(lambda:{'b':set(),'d':set()})
     for k,prop in(('b','P569'),('d','P570')):
@@ -234,7 +238,7 @@ def main(folder):
             q=parents[i].get(k)
             if q in keep:p[k]=q
         for k in'pq':
-            if k in where[i]:p[k]=used.setdefault(where[i][k],len(used))
+            if k in where[i] and ({'p':'birthplace','q':'deathplace'}[k],i) not in fixes:p[k]=used.setdefault(where[i][k],len(used))
     # Years that cannot be true together. A child far too old, or born after the death of a parent, loses that
     # parent. Otherwise the years are guesses, and the one that is not known to the day is left out.
     doubts=[]
@@ -277,6 +281,13 @@ def main(folder):
             other=next((r for r in back if r[0]==i),None)
             if other is None:back.append([i,*row[1:]])
             elif len(other)<len(row):other[1:]=row[1:]
+    for line in open(os.path.join(ROOT,'data/genealogy/notes.txt')):
+        if line[0]!='#':
+            person,*note=[x.strip() for x in line.split('|')]
+            people[person]['x']=note
+    with open(os.path.join(ROOT,'public/lineages/rome.json')) as f:
+        for p in json.load(f)['people']:
+            if p.get('wd') in people:people[p['wd']]['r']=p['key']
     result=dict(thrones=thrones,houses=houses,people=people,places=[places[w] for w in used],events=[])
     link(result,ignored)
     out=os.path.join(ROOT,'public/genealogy')
