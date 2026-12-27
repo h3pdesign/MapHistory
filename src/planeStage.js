@@ -37,8 +37,10 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
   const grow=group.scale.x,tilt=group.rotation.z,rolling=parts.some(p=>p.kind==='wheel')&&!parts.some(p=>p.kind==='slide'),roll=size*.05/grow
   const meshes=parts.map((_,i)=>group.children.filter(m=>m.userData.part===i)),turn=new T.Vector3(),axle=new T.Vector3(0,0,1)
   // Heavy guns first, machine guns last
-  const order=[...muzzles].sort((a,b)=>(a.kind==='mg')-(b.kind==='mg')||(muzzles.some(m=>m.kind==='rocket')?0:b.cal-a.cal)),rockets=order.filter(m=>m.kind==='rocket').length,guns=order.filter(m=>m.kind==='gun').length
+  const bare=muzzles.filter(m=>!m.cal),order=muzzles.filter(m=>m.cal).sort((a,b)=>(a.kind==='mg')-(b.kind==='mg')||(muzzles.some(m=>m.kind==='rocket')?0:b.cal-a.cal)),rockets=order.filter(m=>m.kind==='rocket').length,guns=order.filter(m=>m.kind==='gun').length
   const flies=s=>s<=0?0:size*2.6*s*s
+  // Arrows, stones, spears and bombs: speed, how fast they rise and fall, and how long they are seen (or until the bomb bursts)
+  const darts={arrow:[24,.6,.6],stone:[20,1,.6],spear:[12,1.4,.9],bomb:[1.3,3,1.64]},pull=5,soar=(p,s)=>{const [fast,up]=darts[p.of];return p.way.map((v,i)=>v*fast*s+(i===1?up*s-pull*s*s/2:0))}
   let now=0,shots=[],over=0
   function fire(){
     let t=now+.05,heard=0
@@ -58,7 +60,20 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
       if(m.kind==='rocket')t+=Math.max(.14,Math.min(.7,5/rockets))
       else if(m.kind==='gun')t+=guns>4?.13:.75
     }
-    shots=list;over=Math.max(...list.map(s=>s.when))+(rolling?3.4:rockets?3:1.8)
+    // Swords, spears and bows, one man a little after the other
+    let turn=now-.12,release=0
+    for(const m of bare){
+      const thrown=darts[m.kind],strikes=m.kind==='swing'||m.kind==='thrust'?2:1
+      if(!thrown||m.kind==='arrow')turn+=.17+Math.random()*.06
+      if(m.kind==='cast')release=turn+.12
+      const when=thrown&&m.kind!=='arrow'?release:turn
+      for(let i=0;i<strikes;i++)list.push({part:m.part,when:when+i*1.15,cal:0}),gunSound.play({cold:m.kind,cal:.01,delay:when+i*1.15-now})
+      if(m.kind==='bomb'){
+        const at=new T.Vector3(...m.at).add(new T.Vector3(...soar(parts[m.part],thrown[2]))).applyMatrix4(group.matrixWorld).toArray(),bang=when+thrown[2]
+        smoke.shot({at,way:[0,1,0],cal:.022*grow},bang);gunSound.play({cal:.09,delay:bang-now,loud:.8})
+      }
+    }
+    shots=list;over=Math.max(...list.map(s=>s.when))+(rolling?3.4:rockets?3:bare.length?2.2:1.8)
     return over-now
   }
   function step(past){
@@ -72,8 +87,14 @@ function battery(scene,{group,muzzles,parts=[],footed},size,year,{speed,mg,burst
       const mine=shots.filter(s=>s.part===i)
       for(const mesh of meshes[i]){
         if(p.kind==='stay')mesh.position.x=roll*back
-        if(p.kind==='wheel'){const a=roll*back/p.r;mesh.rotation.z=a;turn.set(...p.at).applyAxisAngle(axle,a);mesh.position.set(...p.at).sub(turn)}
+        if(p.kind==='wheel'){const a=roll*back/p.r;axle.set(0,0,1);mesh.rotation.z=a;turn.set(...p.at).applyAxisAngle(axle,a);mesh.position.set(...p.at).sub(turn)}
         if(p.kind==='slide'){const k=mine.reduce((m,s)=>Math.max(m,s.cal<.06?runBack(now-s.when,.03,0,.1):runBack(now-s.when,.09,.05,.95)),0);mesh.position.set(...p.way).multiplyScalar(-p.run*k)}
+        if(p.kind==='swing'||p.kind==='thrust'){
+          const k=mine.reduce((m,s)=>Math.max(m,runBack(now-s.when,.15,.07,.75)),0)
+          if(p.kind==='thrust')mesh.position.set(...p.way).multiplyScalar(p.run*k)
+          else{const a=p.turn*k;axle.set(...p.axis);mesh.quaternion.setFromAxisAngle(axle,a);mesh.position.set(...p.at).sub(turn.set(...p.at).applyAxisAngle(axle,a))}
+        }
+        if(p.kind==='dart'&&mine.length){const s=Math.max(0,now-mine[0].when),here=now>=over;mesh.visible=here||s<darts[p.of][2];mesh.position.set(...soar(p,here?0:s))}
         if(p.kind==='rocket'&&mine.length){
           // A new one lies in its place once all are gone.
           const s=now-mine[0].when,gone=s>1.1&&now<over;mesh.visible=!gone;mesh.position.set(...p.way).multiplyScalar(gone||now>=over?0:flies(s)/grow)
@@ -150,7 +171,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
-    canvas,view,armed:!!guns,
+    canvas,view,armed:!!guns,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
     /** Lets the propellers run fast while the engine is heard. */
     drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */

@@ -108,12 +108,18 @@ void main(){
   vec3 c=vC*(.72+.35*a.z+.25*b.z),n=normalize(vN);
 #ifdef HILLS
   // Woods and scrub in patches, bare rock and earth where it is steep.
-  vec4 w=texture2D(uNoise,vWorld.xz*.00071+.3),d=texture2D(uNoise,vWorld.xz*.0113+vWorld.y*.013);
-  float scrub=smoothstep(.36,.6,w.x*.4+a.x*.3+d.y*.3);
-  c=mix(c,vec3(.016,.03,.012)*(.6+b.z*.8),scrub*.85*smoothstep(3.,9.,vWorld.y));
+  vec4 w=texture2D(uNoise,vWorld.xz*.00071+.3),d=texture2D(uNoise,vWorld.xz*.0113+vWorld.y*.013),t=texture2D(uNoise,vWorld.xz*.09+vWorld.y*.06);
+  float near=smoothstep(2600.,500.,length(uEye-vWorld));
+  // Dry grass and green grass, then trees that stand closer together inside a wood than at its edge.
+  c=mix(c,c*vec3(1.45,1.2,.85),smoothstep(.45,.75,w.w*.6+a.w*.4)*.8);
+  float scrub=smoothstep(.47,.6,w.z*.45+a.w*.3+d.z*.25+(t.z-.5)*.3*near)*smoothstep(3.,9.,vWorld.y);
+  c=mix(c,vec3(.02,.036,.014)*(.55+b.z*.6+(t.z-.35)*1.1*near),scrub*.88);
   c=mix(c,vec3(.2,.175,.13)*(.7+.6*b.x),smoothstep(.93,.8,n.y+(d.z-.5)*.2)*(1.-scrub*.7)*.75);
 #endif
   c=mix(c,vec3(.36,.31,.2),smoothstep(1.4,.3,vWorld.y)*.7);
+  // Surf runs up and down the beach.
+  float reach=.75+.45*sin(uTime*.7+a.z*9.+vWorld.x*.02)+(b.w-.5)*1.1;
+  c=mix(c,vec3(.62,.64,.62),smoothstep(reach,reach-.35,vWorld.y)*(.35+.5*b.w)*clamp(uSwell,.35,1.));
   float lit=sunlit(vWorld+n*.4);
   c*=uSunColour*max(dot(n,uSun),0.)*lit+uZenith*.4+uHorizon*.4+flashAt(vWorld)*vec3(.5,.22,.06);
   gl_FragColor=vec4(inHaze(c,vWorld),1.);

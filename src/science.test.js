@@ -2,11 +2,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {sectionOf} from './links.js'
-import {startScience} from './startScience.js'
-import {cultures,fields,filtersOf,matching,periods,placeOf} from './scienceData.js'
+import {startFields,startScience} from './startScience.js'
+import {cultures,fields,filtersOf,leads,matching,periods,placeOf} from './scienceData.js'
 const root=new URL('../',import.meta.url)
 const read=async name=>JSON.parse(await readFile(new URL('public/'+name+'.json',root)))
-const {rows}=await read('science/science'),{pictures,licences}=await read('science/pictures')
+const {rows,paths}=await read('science/science'),{pictures,licences}=await read('science/pictures')
 const files=(await readdir(new URL('public/history/',root))).filter(file=>/^index-\d+\.json$/.test(file))
 const events=new Map((await Promise.all(files.map(file=>read('history/'+file.slice(0,-5))))).flat().map(row=>[row[0]+' '+row[9],row]))
 
@@ -38,9 +38,24 @@ test('the periods hold every entry and the timeline never runs backwards',()=>{
 })
 test('addresses and search choose entries',()=>{
   assert.equal(sectionOf('#science?culture=greek'),'science')
-  assert.deepEqual(filtersOf('#science?culture=greek&field=none',rows),{field:'',culture:'greek',entry:null})
+  assert.deepEqual(filtersOf('#science?culture=greek&field=none',rows),{field:'',culture:'greek',path:'',entry:null})
   assert.equal(filtersOf('#science?entry='+encodeURIComponent('-100 Antikythera mechanism'),rows).entry[1],'Antikythera mechanism')
+  assert.equal(filtersOf('#science?path=light',rows,paths).path,'light')
   assert.ok(matching(rows,{culture:'greek'}).every(row=>row[3]==='greek'))
   assert.ok(matching(rows,{words:'durer'}).some(row=>row[1].startsWith('Dürer')))
   assert.equal(matching(rows,{words:'xyzzy'}).length,0)
+})
+test('paths, follow-ups and large entries name entries that exist',async()=>{
+  const known=new Set(rows.map(row=>row[0]+' '+row[1])),followed=await read('science/followed')
+  assert.equal(new Set(paths.map(([id])=>id)).size,paths.length)
+  for(const [id,field,,,,,steps] of paths){
+    assert.ok(fields.some(own=>own.id===field)&&steps.length>4,id)
+    for(const [i,[year,name,en,de]] of steps.entries())assert.ok(known.has(year+' '+name)&&en&&de&&(!i||year>=steps[i-1][0]),id+': '+name)
+  }
+  for(const [name,texts] of Object.entries(followed))assert.ok(known.has(name)&&texts.length===2,name)
+  leads.forEach((name,i)=>assert.ok(rows.some(row=>row[1]===name&&row[0]>=periods[i][0]&&row[0]<=periods[i][1]),name))
+})
+test('every field has a colour of its own, the same on the start page',()=>{
+  assert.equal(new Set(fields.map(({colour})=>colour)).size,fields.length)
+  assert.deepEqual(startFields,fields.map(({id,name,colour})=>[id,...name,colour.match(/#\w+/g)[1]]))
 })

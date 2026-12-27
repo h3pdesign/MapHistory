@@ -14,6 +14,10 @@ Columns of a row: year, English title, field, culture, picture or 0, German titl
 latitude, place in English and German, text in English and German, address and name of the source, people [English,
 German], links to other events [year, English title, German title, reason in English and German, 1 for an entry of this
 section], 1 for an invention, drawing or 0, marks of its themes.
+
+Paths, from data/science-paths.txt: id, field, name and text in English and German, steps [year, English title, sentence in
+English and German]. What followed from an entry, from data/science-followed.txt, goes into public/science/followed.json,
+{year and title: [English, German]}, which the page loads when an entry is opened.
 """
 import json,re,sys,unicodedata
 from pathlib import Path
@@ -88,5 +92,18 @@ for (year,title),(field,culture,people) in entries.items():
         [[index[j][0],index[j][9],index[j][10],*why,int((index[j][0],index[j][9]) in entries)] for j,*why in sorted(ties or [])],
         int('9' in marks),f'inventions/{drawing}.svg' if type(drawing) is str else 0,marks.replace('ś','')])
 rows.sort(key=lambda row:row[0])
-write('science',{'rows':rows})
+def known(year,title,name):
+    assert (int(year),title) in entries,(name,year,title)
+paths = []
+for first,*rest in lines('science-paths.txt'):
+    if first[0]=='=':paths.append([first[1:].strip(),*rest,[]])
+    else:
+        known(first,rest[0],'science-paths.txt')
+        paths[-1][-1].append([int(first),*rest])
+followed = {}
+for year,title,english,german in lines('science-followed.txt'):
+    known(year,title,'science-followed.txt')
+    followed[f'{year} {title}'] = [english,german]
+write('science',{'rows':rows,'paths':paths})
+write('followed',followed)
 print(len(rows),'entries,',len(chosen),'pictures,',(folder/'science.json').stat().st_size,'bytes')

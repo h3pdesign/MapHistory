@@ -15,21 +15,22 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Aircraft and airships
 
-`#ships?part=planes` shows 69 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
+`#ships?part=planes` shows 89 aircraft, `#ships?part=airships` 20 airships. [airRegister.js](../src/airRegister.js) gathers them, so a new one of these themes appears by itself. Only its country may be missing there; `src/land/register.test.js` says so. The address of one is `#ships?ship=air-` and its id, such as `#ships?ship=air-spirit`.
 
 - Texts, figures and sources are those of [early aviation](aviation.md), the [bombing of Germany](historical-maps.md#bombing-of-germany) and the [Zeppelins](zeppelins.md).
 - The 16 aircraft of the sea battles have theirs in [navalPlaneData.js](../src/navalPlaneData.js), mostly after History of War. Figures of the Avenger's speed and range were not found there and are left out, as are some of the early Zero. Her size stands on the poster below.
 - Naval aircraft have two models. The battles in 3D fly the small ones of [aircraft.js](../src/aircraft.js), because many are in the air at once. The register, the overview and the Apple TV show the fine ones of [navalPlaneForms.js](../src/navalPlaneForms.js), with engine, glazing, crew, dive brakes, guns, bombs and lettering from [navalPlaneParts.js](../src/navalPlaneParts.js).
 - The fine ones are measured on recognition posters of the U.S. Navy from the war (public domain, archive.org): [Dauntless](https://archive.org/details/ARP-028), [Avenger](https://archive.org/details/ARP-024) [Helldiver](https://archive.org/details/ARP-023), [Wildcat](https://archive.org/details/ARP-021), [Hellcat](https://archive.org/details/ARP-018), [Zero](https://archive.org/details/ARP-101), [Marauder](https://archive.org/details/ARP-006), [Aichi D3A](https://archive.org/details/ARP-107), [Nakajima B5N](https://archive.org/details/ARP-105), [Kingfisher](https://archive.org/details/ARP-037), [Arado 196](https://archive.org/details/ARP-091) and [Swordfish](https://archive.org/details/ARP-050). The Yokosuka D4Y and the Aichi E13A follow drawings in the [TAIC manual](https://archive.org/details/japanese-aircraft-performance-characteristics-taic-manual) of 1945 (pages 206B-4 and 205A-4). The posters give the D3A and B5N about 40 cm more length than the books of today. `drawings` in navalPlaneData.js names the one of each type. No drawing from all sides was found for the Devastator and the Seafox, so their outlines follow their known size and general knowledge. The poster of the Marauder shows the later version with longer wings, that of the Zero the early one; `otherVersion` lists both, and the page says so. Cockpit, engine and small fittings of all are general knowledge and simplified; paint and numbers show a typical aircraft.
+- The 20 German and British aircraft of the First World War have their texts and figures in [warPlaneData.js](../src/warPlaneData.js), their measures in [warPlaneForms.js](../src/warPlaneForms.js) and rotary engines, guns, landing gear, crosses and roundels in [warPlaneParts.js](../src/warPlaneParts.js). They are built by [earlyPlaneModel.js](../src/earlyPlaneModel.js). Only length and span are taken from the sources; all other measures, paint and most numbers follow general knowledge. Pictures: `node scripts/early-plane-pictures.mjs <id>`. Speeds of the Albatros, the D.VII and the D.H.4 are left out, because the pages used give none or one that does not fit the engine. Dunning's landing, the folding wings of the O/400 and the crew's work in the F.E.2b are general knowledge.
 - A new fine model: its form in navalPlaneForms.js, its drawing in `drawings`. `second` holds the lines of the lower wing of a biplane, which is drawn in `extra`. Then `node scripts/model-pictures.mjs plane-<id>`.
 - The 28 aircraft from 1930 on, those of the bombing of Germany and the airliners from the H.P.42 to the Boeing 314, have fine models too, in [src/planes](../src/planes), with the same parts. Seventeen are measured on posters of the same series, named in [drawings.js](../src/planes/drawings.js); ten of these show an earlier or a military version. No free drawing from all sides was found for the B-17, Me 262, H.P.42, Dragon Rapide, Electra, Boeing 247, Dewoitine 338, S-42, China Clipper, Empire and Boeing 314: outline after length, span and general knowledge. The Ju 88 is the night fighter G, the numbers on the fins of the P-51 and P-47 are invented. Draw their pictures with `node scripts/plane-pictures.mjs <id>` or `node scripts/early-plane-pictures.mjs`.
 - To keep the models light, `joined` puts all parts with a similar shine into one mesh with the colours in its points. Aim for at most 30 meshes, 65,000 triangles for a fighter and 110,000 for a large aircraft.
 - The first years of the Bf 109 G, Ju 88 and He 111 and that of the A6M5 are general knowledge.
-- Well-known aircraft without a model yet: the fighters of the First World War, the Spitfire, the Hurricane, the Ju 87 and the aircraft of the Soviet Union.
+- Well-known aircraft without a model yet: French aircraft of the First World War, the Spitfire, the Hurricane, the Ju 87 and the aircraft of the Soviet Union.
 
 ## Contents and limits
 
-- 3,609 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,948 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -71,7 +72,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `hull`, `foot`, `white`, `line`, `belt`, `ribbon` | colour of hull and waterline, height of a white upper strake, coloured lines |
 | `fore`, `poop`, `rise`, `ends` | where forecastle and poop begin and end, their height and colour |
 | `tiers` | houses as from-to : storeys : width in parts of the beam : roundness in front |
-| `kinds` | what each storey of a house is, a letter for each, houses separated by commas: `p` plated side, `h` house with windows, `o` open promenade, `m` promenade half behind glass, `g` behind glass, `b` balconies, `r` recess for the boats; without it the year decides |
+| `kinds` | what each storey of a house is, a letter for each, houses separated by commas: `p` plated side, `h` house with windows, `o` open promenade, `m` promenade half behind glass, `g` behind glass, `b` balconies, `r` recess for the boats, `a` armour without windows; without it the year decides |
 | `year`, `name`, `port` | year of the look, usually that of the first voyage; name on the bows; home port under the name on the stern, only where it is known; `_` stands for a space |
 | `front`, `house`, `bridge` | usual roundness, colour of the houses, place of the bridge or `none` |
 | `funnels`, `tall`, `thick`, `rake`, `oval`, `aside`, `cap` | place : height : length, usual size, slope, shape, twin funnels side by side, `fins` or `lattice` |
@@ -79,10 +80,10 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `masts` | place with rig (`p` pole, `y` furled yards, `q` square sails, `f` fore-and-aft sail) : height; `mast` and `spars` for usual height and colour, `derricks=0` for none |
 | `boats`, `boat` | number on each side : house they stand on : from : to; their colour |
 | `davits`, `gantries`, `cranes` | `radial`, `welin`, `gravity` or `slung`, usually by the year; girder davits as place : house; places of cranes in pairs |
-| `wheels`, `box` | paddle wheels as place : radius, colour of their boxes |
+| `wheels`, `box` | paddle wheels as place : radius, colour of their boxes or `none` for open wheels |
 | `cowls`, `ports`, `pools`, `flag` | ventilators, rows of portholes, pools, ensign from `ensigns` in linerParts.js |
 
-To add a liner, add an entry to liners.txt, run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
+To add a liner, add an entry to liners.txt (other steamers go into steamships.txt), run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
 
 ## Ironclads and steam warships
 
@@ -96,8 +97,12 @@ The words of the liners apply, and these come in addition. Places count from 0 a
 | `pivots` | single guns on deck: place : bore : bearing : distance from the middle |
 | `turrets` | place : radius : height : bore : bearing : guns : distance from the middle : height of the foot |
 | `towers`, `catwalks`, `flying`, `hammocks` | conning towers, bridges across, a flying deck along the ship, hammock nettings |
+| `casemate` | armoured box with sloping sides, from-to : height : slope : guns ahead : guns astern |
 | `ram`, `sprit`, `gallery` | length of the ram, bowsprit, stern gallery |
+| `tripod` | `1` for masts that stand on three legs |
 | `band`, `armour` | painted strakes as low : high : colour; plates of the armour as from-to : height |
+
+Famous ironclads and steamers that no battle or journey brings along, from Fulton’s North River Steamboat of 1807 to the Exodus 1947, are in [steamships.txt](../data/steamships.txt), in the same form as liners.txt, each with sources. HMS Warrior, Gloire, Captain, Devastation, Inflexible, Duilio, Huáscar, Dingyuan and Alabama are among them.
 
 Length, beam and number of guns are those of the ship; the places of masts, funnels and ports follow pictures and are approximate.
 
@@ -107,9 +112,11 @@ Length, beam and number of guns are those of the ship; the places of masts, funn
 
 The button **Fire** fires the guns of the side that is seen. Ships under sail fire a broadside from the bow aft. Steel ships train their turrets first, then the heavy guns fire before the lighter ones. The guns come from the drawing itself: `yard.guns` in [shipModel.js](../src/shipModel.js), `steelGuns` in [steelShip.js](../src/steelShip.js), `guns` in [voyageModels.js](../src/voyageModels.js) and [uboats.js](../src/uboats.js). A ship without guns in her drawing has no button. Flash, smoke and sound are shared with the tanks and cannons, see [armies.md](armies.md). Calibres are read from the drawn barrels, so they are rough. The button **Engine** or **Under way** lets the ship be heard, see [sounds.md](sounds.md).
 
-The start page shows some of the firing models. They are listed in [startFiring.js](../src/startFiring.js), and `node scripts/firing-pictures.mjs` draws their pictures into `public/start/firing`. No picture there shows the ensign of the Kriegsmarine.
+The start page shows some of the firing models. They are listed in [startFiring.js](../src/startFiring.js), and `node scripts/firing-pictures.mjs` draws their pictures into `public/start/firing`. No picture there shows the ensign of the Kriegsmarine. `node scripts/register-cover.mjs` draws the picture of the register, `public/start/register.webp`, from six models.
 
 ## Adding a ship
+
+A ship without a journey or battle, such as a find or a replica: add its measures and look to [shipFinds.js](../src/shipFinds.js), its text to `ships.txt` under `= find:<name>` and its type to `ship-guns.txt`. The Viking ships of Oseberg, Gokstad, Ladby, Hedeby, Skuldelev and Roskilde, the named ancient biremes and triremes and famous ships such as the Bremen cog, Mayflower, Cutty Sark and Preussen are made this way. No measures were found yet for Hedeby 2, Hedeby 4 and the boat-chamber grave of Hedeby.
 
 1. A journey: add the vessel to `vessels` and `lists` in ships.js. The model follows from the drawing. Give its length and beam in `sizes` of voyageModels.js.
 2. A sea battle: nothing to do. New battles bring their ships. A new kind of wooden ship needs a line in [ship-types.txt](../data/ship-types.txt).
@@ -229,6 +236,8 @@ A ship has a folder there with four files:
 - Destroyers, torpedo boats, minesweepers, S-boats, R-boats and PT boats: [smallCraft.js](../src/smallCraft.js) draws them from the deck plans in [smallCraftPlans.js](../src/smallCraftPlans.js) and is loaded only with the turning model. The Fletcher class is measured on the [Booklet of General Plans of the Sigsbee, 1944](https://archive.org/details/dd502bogp1944). The other types follow published descriptions and photographs, so places of small things are estimated. Plans of the [Sims](https://archive.org/details/dd412bogp1939), [Benham](https://archive.org/details/dd404bogp1944) and [John C. Butler](https://archive.org/details/dejohncbutlerbogp1944v1) exist, but have not been read yet. `trim()` in [steelClasses2.js](../src/steelClasses2.js) gives the simpler models the same line of the deck.
 - Detail 2.5 is a medium version of these small craft (3,000 to 14,000 triangles instead of up to 62,000) without crew, seams and small fittings. It needs smallCraft.js; other ships give their level 2 instead.
 - A class in [steelShip.js](../src/steelShip.js) can carry outlines from a plan: `lines` (half breadth at the deck and at the water), `forms` (houses; `glass`, `slab`, `open`), `drums` (upright round parts), `struts`, `finders`, `craft` (boats), `plane` or `aircraft`, `tubes4`, `sheer` (line of the deck). Turret outlines come from `germanTurrets` and `japaneseTurrets`. Places count from the bow as a share of the length.
+- [capitalClasses.js](../src/capitalClasses.js) holds large warships that fight in none of the battles, from the Majestic to the Taiho. [steelTowers.js](../src/steelTowers.js) gives the classes since about 1920 their leaning stems, rising decks and bridge towers with platforms, windows and directors. It also moves the guns of the carriers onto platforms beside the flight deck (`tubs`), opens the hangar doors of those with `open`, and names the ornaments on the bow (`crest`). Both are estimated from published measures and photographs, not from plans.
+- `= steel:Name` in [data/ships.txt](../data/ships.txt) makes a page for a ship that is in no battle; `model` names its class and flag.
 - On the stand (detail 3) [steelFittings.js](../src/steelFittings.js) adds what is too small for a battle: ladders, gratings and pipes of the funnels, sights and hatches of the turrets, open shields with breech, bridge fittings, boats with thwarts and davits, anchors, cables, rails, vents, crew, nets and arrester wires. They are the usual ones of the time, placed where the deck is free. `flight.wing` names the aircraft ranged on a carrier. Battles use details 0 to 2 and do not load this file.
 - What the look of a model rests on stands in `measuredModels` in [shipRegister.js](../src/shipRegister.js).
 - When a model changes, delete its picture in public/ships/models and run `node scripts/ship-pictures.mjs`.

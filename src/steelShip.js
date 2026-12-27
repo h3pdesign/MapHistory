@@ -6,6 +6,8 @@ import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
 import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
+import {capital,capitalLate,capitalGuns} from './capitalClasses.js'
+import {refit} from './steelTowers.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
@@ -13,14 +15,15 @@ import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns}
+refit(steel)
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
 /** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
 export const craft={}
-const late=new Set([pacific,atlantic,kriegsmarine].flatMap(list=>Object.values(list))) // ships of the Second World War
+const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
 // How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.
@@ -186,6 +189,7 @@ function build(c,detail,fittings,name){
   })
 
   // Superstructure, conning tower and bridge
+  if(c.flight)pen.over=c.island||0
   for(const [a,b,w,y,h] of c.houses||[]){
     const l=(b-a)*L,x=X((a+b)/2)
     box(x,y+sheer((a+b)/2),0,l,h,w,Math.min(w*.28,l*.2),{lidKind:2})
@@ -243,7 +247,7 @@ function build(c,detail,fittings,name){
   const wings=[]
   if(c.bridge){
     let y=by
-    if(!c.small)tube(X(bf)+4.2*small,0,2.6*small,2.6*small,y-3.2,y+1.6) // conning tower
+    if(!c.small&&!c.flight)tube(X(bf)+4.2*small,0,2.6*small,2.6*small,y-3.2,y+1.6) // conning tower
     for(let k=0;k<levels;k++){
       const w=(11.5-2.2*k)*small,l=(7-1.1*k)*small
       wings.push([X(bf)-k*.7,y+2.5*Math.max(.8,small)+.18,l+1.6,c.flight?w*.8:Math.min(B*.92,w+(k?1.5:5*small)),w])
@@ -251,12 +255,12 @@ function build(c,detail,fittings,name){
       using({kind:2,colour:c.paint?.flight?paint.deck:[.25,.19,.12]},()=>box(X(bf)-k*.7,y+2.5*Math.max(.8,small),0,l+1.6,.18,c.flight?w*.8:Math.min(B*.92,w+(k?1.5:5*small)),1))
       y+=2.5*Math.max(.8,small)+.18
     }
-    if(detail){
+    if(detail&&levels){
       using({colour:[.3,.3,.28]},()=>box(X(bf)-levels*.6,y,0,4.4*small,1.05,6.4*small,.8,{lid:false})) // canvas round the upper bridge
       if(fit&&levels)fit.bridge(wings,[X(bf)-levels*.6,y,6.4*small]);else box(X(bf)-levels*.6,y,0,1.2,1.5,1.2);if(detail>1){spar([X(bf)-1,y,0],[X(bf)-1,y+2.2,0],.14);using({colour:dark},()=>{spar([X(bf)-1,y+2.2,-1.8*small],[X(bf)-1,y+2.2,1.8*small],.22)})}
     }
     // Searchlights on the wings of the bridge
-    if(detail&&!c.small)for(const z of [1,-1])for(const [x,h] of [[X(bf)-1.5,by+2.7],[X(c.funnels.at(-1)[0])-5.5,c.funnels.at(-1)[3]*.55]]){if(fit){fit.lamp(x,h-.1,z*4.4*small,h>by+3?Math.PI-.5*z:.35*z);if(h>by+3)spar([x,top(.6)+1,z*4.4*small],[x,h-.2,z*4.4*small],.28);continue}using({colour:[.3,.31,.31]},()=>spar([x-.6,h+1.2,z*4.4*small],[x+.5,h+1.2,z*4.4*small],.75,.75,10));spar([x,h-(h>by+3?h-top(.6)-3:0),z*4.4*small],[x,h+.7,z*4.4*small],.22)}
+    if(detail&&!c.small&&!c.flight)for(const z of [1,-1])for(const [x,h] of [[X(bf)-1.5,by+2.7],[X(c.funnels.at(-1)[0])-5.5,c.funnels.at(-1)[3]*.55]]){if(fit){fit.lamp(x,h-.1,z*4.4*small,h>by+3?Math.PI-.5*z:.35*z);if(h>by+3)spar([x,top(.6)+1,z*4.4*small],[x,h-.2,z*4.4*small],.28);continue}using({colour:[.3,.31,.31]},()=>spar([x-.6,h+1.2,z*4.4*small],[x+.5,h+1.2,z*4.4*small],.75,.75,10));spar([x,h-(h>by+3?h-top(.6)-3:0),z*4.4*small],[x,h+.7,z*4.4*small],.22)}
   }
 
   // Funnels with casing, cap, steam pipes and stays
@@ -341,7 +345,7 @@ function build(c,detail,fittings,name){
   })
   // Wireless aerials between the mastheads
   if(detail&&tips.length>1&&!c.old)for(const z of detail>1?[-2.2,-.8,.8,2.2]:[-1.5,1.5]){const k=B/27;line([tips[0][0],tips[0][1]-1.5,z*k],[tips[1][0],tips[1][1]-1.5,z*k],[.12,.12,.12])}
-  using({colour:[.4,.36,.28]},()=>{spar([X(.992),deckAt(.99),0],[X(1.006),deckAt(.99)+(c.small?3.5:7),0],.09);spar([X(.008),deckAt(.01),0],[X(.004),deckAt(.01)+(c.small?2.6:5),0],.08)})
+  if(!c.flight)using({colour:[.4,.36,.28]},()=>{spar([X(.992),deckAt(.99),0],[X(1.006),deckAt(.99)+(c.small?3.5:7),0],.09);spar([X(.008),deckAt(.01),0],[X(.004),deckAt(.01)+(c.small?2.6:5),0],.08)})
 
   pen={...pen,over:0}
   // Turrets and guns. Everything of a mounting turns about its centre in the shader, and the barrels can run back.
@@ -414,6 +418,7 @@ function build(c,detail,fittings,name){
     if(!detail)continue
     // German cranes were bent like a goose neck; British ships used a derrick at the mast.
     if(c.german){const z=side*B*.3,base=top(f);let was=[x,base,z];tube(x,z,.7,.7,base,base+5);for(let k=1;k<=6;k++){const w=k/6*Math.PI*.62,p=[x-9*Math.sin(w)*.75,base+5+8.5*Math.sin(w*.8),z+side*(1-Math.cos(w))*4.5];spar(k===1?[x,base+5,z]:was,p,.42-.03*k);was=p}line(was,[was[0],was[1]-4,was[2]])}
+    else if(f>.9){tube(x,0,.7,.6,top(f),top(f)+3.2,{n:12});const g=[x-10,top(f)+7.4,side*3];spar([x,top(f)+3,0],g,.3,.16,6);line([x,top(f)+3.4,0],g);line(g,[g[0],g[1]-3.4,g[2]])} // for the aircraft at the stern
     else{spar([x,top(f)+3,0],[x-15,top(f)+13,0],.32,.18);line([x-15,top(f)+13,0],[X(c.masts[0][0]),c.masts[0][3]-3,0])}
   }
   // Torpedo tubes on both sides of the deck: place, off the centre line, angle, how many (four if not told)
@@ -434,6 +439,22 @@ function build(c,detail,fittings,name){
     for(const f of lifts)mark(rect(X(f),0,14,13),(paint.flight||[.3,.25,.17]).map(v=>v*.72))
     if(us)for(let x=a-12;x>b+12;x-=9)mark(rect(x,0,5,.5),[.5,.5,.48])
     else{for(const z of [-w*.8,w*.8])mark(rect((a+b)/2,z,(a-b)*.86,.35),[.55,.54,.5]);mark(ring(a-L*.09,0,w*.62,w*.62,28),[.55,.54,.5]);using({kind:5,colour:[.42,.035,.03]},()=>face(ring(a-L*.09,0,w*.56,w*.56,28).map(([x,z])=>[x,high+.09,z]),null,[0,1,0]))}
+    // Gun platforms beside the deck on brackets: place, off the centre line, height of the floor, radius
+    for(const [f,z,y,r] of c.tubs||[]){
+      const s=Math.sign(z),x=X(f),in2=s*Math.min(half(f,Math.min(y,top(f))),w)*.96,edge=[[x+r,z],...Array.from({length:detail>1?9:4},(_,i,n=detail>1?8:3)=>[x+r*Math.cos(i/n*Math.PI),z+s*r*Math.sin(i/n*Math.PI)]),[x-r,z]],floor=[[x+r*1.15,in2],...edge,[x-r*1.15,in2]]
+      prism(floor,floor,y-.35,y);using({kind:0,colour:dark},()=>face(floor.map(([a,b])=>[a,y-.35,b]),null,[0,-1,0]))
+      for(let i=0;i<edge.length-1;i++){const [a,b]=edge[i],[a2,b2]=edge[i+1];if(Math.hypot(a2-a,b2-b)>.01)face([[a,y,b],[a2,y,b2],[a2,y+1.05,b2],[a,y+1.05,b]],null,[(a+a2)/2-x,0,(b+b2)/2-z])}
+      if(detail)for(const d of [.7,-.7])spar([x+d*r,y-.3,z+s*r*.6],[x+d*r,y-2.2-r*.5,in2],.16,.16,4)
+    }
+    // Doors along the sides of the hangar, some rolled up
+    if(detail&&c.doors){
+      const foot=Math.min(top(.3),top(.7))+.3,tall=high-2-foot,q=Math.min(B*.92,wide*.94)/2+.05,[from2,to2]=c.doors,many=Math.round((to2-from2)*L/12)
+      for(const s of [1,-1])for(let i=0;i<many;i++){
+        const x=X(from2+(i+.5)/many*(to2-from2)),open=(i*7+(s>0?2:0))%5<2
+        using({colour:open?[.022,.025,.03]:paint.grey.map(v=>v*.72)},()=>box(x,foot,s*q,9,tall,.12))
+        if(detail>1)using({colour:paint.grey},()=>{for(const d of [4.8,-4.8])box(x+d,foot-.3,s*(q+.1),.4,tall+.7,.35);if(!open)for(let k=1;k<6;k++)box(x,foot+tall*k/6,s*(q+.07),9,.07,.06)})
+      }
+    }
     // Funnels bent down over the side
     for(const [f,l,z] of trunks)using({colour:paint.funnel},()=>{let was=[X(f),high-3.4,z-Math.sign(z)*4];for(const [out,down] of [[1.5,-3.2],[5,-4.4],[7,-7.5]]){const p=[X(f),high+down,z-Math.sign(z)*4+Math.sign(z)*out];spar(was,p,l/2);was=p}})
     if(fit)fit.flightDeck()
@@ -476,11 +497,12 @@ const recoil=`
 const vertexShader=(lines,shot)=>`
 ${lines?'':'attribute vec4 aMount;attribute float aKind;'}
 attribute vec3 aColour;
-attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, trim of the water
+attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, how much of her is still missing
 uniform mat4 uView;
 varying vec3 vWorld,vNormal2,vColour,vBody;
 varying vec2 vUv2;
 flat varying vec3 vWhat; // kind, damage, half shown
+flat varying float vShow;
 ${common}
 ${shot?shotDelay:''}
 vec3 spin(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
@@ -497,7 +519,7 @@ void main(){
     p.xz-=aMount.xy;p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=vec2(c*n.x-s*n.z,s*n.x+c*n.z);
   }
   #endif
-  vBody=p;vWhat=vec3(kind,iState.z,iPlace.w);
+  vBody=p;vWhat=vec3(kind,iState.z,iPlace.w);vShow=iState.w;
   vNormal2=spin(n,iTurn);
   vWorld=spin(p,iTurn)+iPlace.xyz;
   vColour=aColour;
@@ -508,10 +530,12 @@ const fragmentShader=`
 varying vec3 vWorld,vNormal2,vColour,vBody;
 varying vec2 vUv2;
 flat varying vec3 vWhat;
+flat varying float vShow;
 uniform float uLength,uTop;
 ${common}${shade}
 void main(){
   ${cut}
+  if(vShow<-.004&&fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))))>1.+vShow)discard;
   int kind=int(vWhat.x+.5);float damage=vWhat.y;
   vec3 c=vColour,n=normalize(vNormal2),view=normalize(uEye-vWorld);
   if(!gl_FrontFacing)n=-n;
@@ -566,19 +590,39 @@ void main(){
   #ifdef LINES
   colour=c*(uSunColour*.4+uHorizon*.5);
   #endif
-  gl_FragColor=vec4(inHaze(colour,vWorld),1.);
+  float thick=1.;
+  #ifdef LINES
+  thick=clamp(260.*gl_FragCoord.w,.12,1.); // a line is never thinner than a point of the screen, so far away it covers only part of it
+  #endif
+  gl_FragColor=vec4(inHaze(colour,vWorld),thick);
   ${finish}
 }`
 
 const slots=['iPlace','iTurn','iState']
+/** The model that turns on its stand (level 3) or the medium one of a small craft (2.5), as geometry. Nothing if there is none. */
+export const fineSteel=(name,detail,fittings)=>detail>2.5||craft.fine?.[name]?build(steel[name],detail,fittings,name):{}
+/** Has the finer models built by a worker, one after the other. done(name and level, mesh, lines) */
+function fineBuilder(done){
+  const revive=g=>{
+    if(!g)return null
+    const made=new T.BufferGeometry()
+    for(const [name,array,size,norm] of g.parts)made.setAttribute(name,new T.BufferAttribute(array,size,norm))
+    if(g.index)made.setIndex(new T.BufferAttribute(g.index,1))
+    return made
+  }
+  let worker=null
+  try{worker=new Worker(new URL('./fineShipWorker.js',import.meta.url),{type:'module'});worker.onmessage=({data:[key,mesh,lines]})=>done(key,revive(mesh),revive(lines));worker.onerror=()=>{worker=null}}catch{}
+  return {ask:(...what)=>worker?.postMessage(what),end:()=>worker?.terminate()}
+}
 /** All steel ships of a scene: two draws for each class and level of detail. */
 export function steelYard(scene,light,most,view,shadowView,shot,fittings){
-  const kits=new Map()
+  const kits=new Map(),fine=new Map()
+  let builder
   function kit(name,detail){
-    if(detail===2.5&&!craft.fine?.[name])detail=2 // only small craft have a medium version
+    if(detail===2.5&&!craft.fine?.[name]&&!fine.get(name+detail))detail=2 // only small craft have a medium version
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):build(c,detail,fittings,name)
+    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):fine.get(key)||build(c,detail,fittings,name)
     const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
@@ -587,12 +631,12 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
       g.setIndex(geometry.index)
       for(const s of slots)g.setAttribute(s,store[s])
       g.instanceCount=0
-      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader,side:T.DoubleSide}))
+      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader,side:T.DoubleSide,alphaToCoverage:line}))
       o.frustumCulled=false
       scene.add(o)
       return o
     }
-    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&part(lines,T.LineSegments,true),count:0}
+    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&(detail||air)&&part(lines,T.LineSegments,true),count:0}
     if(detail){
       const {uShadow,uShadowFrom,...rest}=uniforms
       made.cast=new T.Mesh(made.hull.geometry,new T.ShaderMaterial({uniforms:{...rest,uView:shadowView},vertexShader:vertexShader(false),side:T.DoubleSide,
@@ -603,11 +647,30 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
     return made
   }
   return {
+    /** Is the finer model of a class there, level 3 or 2.5? The first question has it built, and only the last few are kept. */
+    refined(name,detail){
+      if(!steel[name])return false
+      const key=name+detail
+      if(!fine.has(key)){
+        fine.set(key,null)
+        builder??=fineBuilder((key,mesh,lines)=>{if(fine.has(key))fine.set(key,mesh&&{mesh,lines})})
+        builder.ask(key,name,detail)
+        const made=[...fine].filter(([,made])=>made)
+        if(made.length>6){
+          const old=made[0][0],k=kits.get(old)
+          fine.delete(old);kits.delete(old)
+          if(k)for(const o of [k.hull,k.rope,k.cast])if(o){scene.remove(o);o.geometry.dispose();o.material.dispose()}
+        }
+      }
+      const made=fine.get(key)
+      if(made){fine.delete(key);fine.set(key,made)}
+      return !!made
+    },
     begin(){for(const k of kits.values())k.count=0},
-    /** half: 0 the whole ship, 1 only her fore part, -1 only her after part. aim: bearing of the target from the bow in radians, trained 0 to 1. */
-    add(name,detail,{x,y,z,q,half=0,aim=0,trained=0,damage=0}){
+    /** half: 0 the whole ship, 1 only her fore part, -1 only her after part. aim: bearing of the target from the bow in radians, trained 0 to 1. show: below 1 only so many of her points are drawn, while one model takes the place of another. */
+    add(name,detail,{x,y,z,q,half=0,aim=0,trained=0,damage=0,show=1}){
       const k=kit(name,detail),i=k.count++
-      k.store.iPlace.setXYZW(i,x,y,z,half);k.store.iTurn.setXYZW(i,q.x,q.y,q.z,q.w);k.store.iState.setXYZW(i,aim,trained,damage,0)
+      k.store.iPlace.setXYZW(i,x,y,z,half);k.store.iTurn.setXYZW(i,q.x,q.y,q.z,q.w);k.store.iState.setXYZW(i,aim,trained,damage,show-1)
     },
     end(){
       for(const k of kits.values()){
@@ -616,7 +679,7 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
       }
     },
     casters:()=>[...kits.values()].filter(k=>k.cast&&k.count).map(k=>k.cast),
-    dispose(){for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
+    dispose(){builder?.end();for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
   }
 }
 

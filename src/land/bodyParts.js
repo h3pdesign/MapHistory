@@ -87,9 +87,10 @@ export function foot(k,kind,look,skin,turn=0,side=1,laced=true){
   at([0,0,0],[0,0,turn],()=>{
     const lean=x=>x>.05?side*(x-.05)*-.09:0,part=(grow,look)=>loft(rows.map(([x,w,h])=>Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2,c=Math.cos(a),s=Math.sin(a);return [x+(x>.1?grow:x<-.05?-grow:0),low+.01+Math.max(0,(h+grow)*(s*.5+.5)**.82-(s<-.6?.004:0)),lean(x)+(w+grow)*Math.sign(c)*Math.abs(c)**.8*(1-Math.max(0,s)*.25)]})),look,{smooth:true})
     const plate=(y0,y1,x0,x1,grow,look)=>{const edge=y=>Array.from({length:30},(_,i)=>{const a=i/30*Math.PI*2,x=(x0+x1)/2+Math.cos(a)*(x1-x0)/2,w=(x>.03?.049-.9*Math.max(0,x-.13)**1.4:.038+Math.max(0,x)*.33)+grow;return [x,y,lean(x)+Math.sin(a)*w]});loft([edge(y0),edge(y1)],look)}
-    if(kind==='sandal'){
-      part(-.003,skin);plate(low,low+.012,-.082,.198,.003,sole)
+    if(kind==='sandal'||kind==='bare'){
+      part(-.003,skin);if(kind==='sandal')plate(low,low+.012,-.082,.198,.003,sole)
       for(let i=0;i<5;i++)ball([.183-i*i*.0035,low+.022,lean(.18)-side*(.028-i*.0155)*-1],[.018,.011,i===0?.0115:.0078],skin,{n:8})
+      if(kind==='bare')return
       const over=(x,h,w,tilt=0)=>tube([[x,low+.012,lean(x)-w],[x+tilt,low+h*.7,lean(x)-w*.92],[x+tilt,low+h+.004,lean(x)],[x+tilt,low+h*.7,lean(x)+w*.92],[x,low+.012,lean(x)+w]],[[.007,.003],[.007,.003],[.007,.003],[.007,.003],[.007,.003]],hide,{n:6,across:[1,0,0]})
       over(.13,.058,.05);over(.095,.072,.047);over(.06,.094,.044,-.012);over(.03,.118,.042,-.02);tube([[.15,low+.05,lean(.14)],[.1,low+.075,0],[.055,low+.1,0],[.03,low+.125,0]],[.004,.004,.004,.004],hide,{n:6})
       if(laced)for(const y of [.002,.035,.068])k.ring([0,y,0],.045+(y>.05?.004:0),.0045,hide,[Math.PI/2,0,0],22);tube([[-.075,low+.02,0],[-.06,low+.07,0],[-.045,.03,0],[-.05,.07,0]],[[.02,.004],[.022,.004],[.014,.004],[.01,.004]],hide,{n:8})

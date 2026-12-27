@@ -24,13 +24,34 @@ export function arm({kit,parts,L,B,px,at,deck,rim,edge,wide,roof,place,rail,o}){
     if(wheel)metal(()=>{for(const s of [1,-1])for(const d of [.2,-.2])kit.spar([x+s*cal*2.9,y+.18,z+d*l],[x+s*cal*3.8,y+.18,z+d*l],.18,.18,8)},gunmetal)
     const a=[x,y+h,z-side*l*.42],m=barrel(a,[0,.03,side],l,cal);guns.push({at:m,way:[0,.03,side],cal,home:[x,y,z]})
   }
+  // An armoured box with sloping sides on a low hull: from-to : height : slope : guns ahead : guns astern
+  const box=list(o.casemate)[0],inside=s=>box&&s>=box.a&&s<=box.b
+  if(box){
+    const [span,h,lean,ahead=0,astern=0]=box;[box.a,box.b]=span.split('-').map(q=>Number(q)/100)
+    const a=px(box.a*100),b=px(box.b*100),low=deck((a+b)/2),n=24,w=x=>wide(x)*.99,xs=Array.from({length:n+1},(_,i)=>mix(a,b,i/n)),q=(x,side,v)=>[x+(x===a?1:x===b?-1:0)*lean*v,low+h*v,side*Math.max(.3,w(x)-lean*v)]
+    box.at=(s,y,side,out=0)=>{const x=px(s*100),v=(y-low)/h;return [x,y,side*(w(x)-lean*v+out)]}
+    painted(o.house||'#34373a',()=>{
+      for(const side of [1,-1])for(let i=0;i<n;i++)kit.face([q(xs[i],side,0),q(xs[i+1],side,0),q(xs[i+1],side,1),q(xs[i],side,1)],null,[0,lean,side*h])
+      for(const [x,way] of [[a,-1],[b,1]])kit.face([q(x,1,0),q(x,-1,0),q(x,-1,1),q(x,1,1)],null,[way*h,lean,0])
+      // The seams of the plates and their bolts
+      for(const side of [1,-1])for(let i=0;i<=n;i+=1)kit.spar(q(xs[i],side,.02),q(xs[i],side,.98),.05,.05,4)
+      for(const x of [a,b])for(let k=-4;k<5;k++){const e=q(x,1,.02),f=q(x,1,.98);kit.spar([e[0],e[1],e[2]*k/4.2],[f[0],f[1],f[2]*k/4.2],.05,.05,4)}
+    })
+    painted(tint('#a08a62'),()=>{for(let i=0;i<n;i++){const [c,d]=[q(xs[i],1,1),q(xs[i+1],1,1)];kit.face([c,d,[d[0],d[1],-d[2]],[c[0],c[1],-c[2]]],null,[0,1,0])}},DECK)
+    // Guns through the end walls
+    for(const [x,way,count] of [[b,1,ahead],[a,-1,astern]])for(let i=0;i<count;i++){
+      const v=.42,z=count>1?mix(-.55,.55,i/(count-1))*w(x):0,e=q(x,1,v),cal=.1,on=(k,y,c)=>[e[0]+k*way-(y/h*lean)*way,e[1]+y,z+c]
+      metal(()=>kit.face([on(.04,-.55,-.6),on(.04,-.55,.6),on(.04,.55,.6),on(.04,.55,-.6)],null,[way*h,lean,0]),hollow)
+      const home=on(0,0,0);recoils(home,()=>{const m=barrel(on(-1,0,0),[way,.03,0],2,cal);guns.push({at:m,way:[way,.03,0],cal,home})})
+    }
+  }
   // Rows of guns: from-to : number on each side : height over the water : bore. Above the deck they stand in the open.
   for(const [span,n,y,cal=.1] of list(o.guns)){
     const [a,b]=span.split('-').map(q=>Number(q)/100)
     for(let i=0;i<n;i++)for(const side of [1,-1]){
-      const s=n>1?mix(a,b,i/(n-1)):(a+b)/2,x=px(s*100),open=y>rim(s)-.45,floor=open?deck(x):y-(.5+cal*2.4)
+      const s=n>1?mix(a,b,i/(n-1)):(a+b)/2,x=px(s*100),open=!inside(s)&&y>rim(s)-.45,floor=open?deck(x):y-(.5+cal*2.4)
       if(open){const z=side*(wide(x)-Math.max(1.6,cal*17)*.3);recoils([x,floor,z],()=>carriage(x,floor,z,side,cal));for(const d of [-1,1])kit.line([x+d*cal*2,floor+.6,z],[x+d*1.1,floor+.7,side*(wide(x)-.05)],rope);continue}
-      const p=place(s,y,side),w=.42+cal*2.2,h=.44+cal*2,q=(dx,dy,out)=>{const e=place(s+dx/L,y+dy,side,out);return e}
+      const wall=inside(s)?box.at:place,p=wall(s,y,side),w=.42+cal*2.2,h=.44+cal*2,q=(dx,dy,out)=>{return wall(s+dx/L,y+dy,side,out)}
       metal(()=>kit.face([q(-w,-h,.03),q(w,-h,.03),q(w,h,.03),q(-w,h,.03)],null,[0,0,side]),hollow)
       painted(o.lid||'#7a2f22',()=>{const hinge=h+.08;kit.prism([q(-w,hinge,0),q(w,hinge,0),q(w,hinge,1.5*h),q(-w,hinge,1.5*h)].map(v=>[v[0],v[2]]),[q(-w,hinge,0),q(w,hinge,0),q(w,hinge,1.5*h),q(-w,hinge,1.5*h)].map(v=>[v[0],v[2]]),p[1]+hinge,p[1]+hinge+.09)})
       const l=1.1+cal*7,home=[p[0],y,p[2]];recoils(home,()=>{const m=barrel([p[0],y,p[2]-side*l*.45],[0,.03,side],l,cal);guns.push({at:m,way:[0,.03,side],cal,home})})

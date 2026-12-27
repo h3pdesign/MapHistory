@@ -90,7 +90,7 @@ def scan(path,info):
     Image.MAX_IMAGE_PIXELS=None
     picture=Image.open(path).convert('RGBA')
     picture=Image.alpha_composite(Image.new('RGBA',picture.size,'white'),picture).convert('RGB')
-    if picture.width>info['width']:picture=picture.resize((info['width'],info['height']),1)
+    if info['mime']!='image/svg+xml' and picture.width>info['width']:picture=picture.resize((info['width'],info['height']),1)
     return picture
 
 def square(picture,cascades,given,side=80):
