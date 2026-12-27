@@ -6,7 +6,9 @@ and ridges from the scan), waters, roads and trees, and the outlines of the
 town up to 900 m away as areas of the kind 10 + height in metres. The castle itself is drawn by hand in its own file after the same scan;
 the file has a line `scan:{"own":[[x,z],...],...}`, in JSON: own, a ring inside which no house or tree is placed; ledges, rings and
 lines [[x,z],...] of steep walls on whose sides the ground must not be smoothed; paving, rings of yards and streets; lawns, rings of
-grass within the paving; keep, points of trees within the ring.
+grass within the paving; keep, points of trees within the ring; rise, for a castle without an open scan: points [x, z, height above
+level 0] of the ground, estimated by hand. Further out than 60 m from them the ground is that of castle_land.py, houses get heights by
+their size, and trees stand in the woods of the map.
 
 Sources: Scottish Public Sector LiDAR, Open Government Licence v3.0, https://remotesensingdata.gov.scot, read from the bucket
 srsp-open-data. Welsh Government LiDAR 2020-2023, Open Government Licence v3.0; the layer
@@ -33,6 +35,7 @@ from rasterio.transform import from_origin
 from rasterio.warp import reproject, transform_bounds
 from rasterio.windows import from_bounds
 from scipy import ndimage
+from scipy.interpolate import griddata
 from shapely import make_valid, unary_union
 from shapely.geometry import Polygon, box
 from shapely.ops import transform
@@ -107,6 +110,47 @@ def scan(files, here, size=520):
     return out
 
 
+def estimated(name, points, zero, read, size=520):
+    """Surface and ground of a castle without a scan, see `rise` above."""
+    n = size * R
+    side = (np.arange(n) + .5) / R - size / 2
+    x, z = np.meshgrid(side, side)
+    wide = np.fromfile(root / f'public/castles/{name}.dem', '<i2')[:97 * 97].reshape(97, 97) / 10
+    ground = ndimage.map_coordinates(ndimage.gaussian_filter(wide, .8), [z / 30 + 48, x / 30 + 48], order=1, mode='nearest')
+    spots = np.array(points, float)
+    near = griddata(spots[:, :2], spots[:, 2] + zero, (x, z), method='linear')
+    outside = ~np.isfinite(near)
+    far, at = ndimage.distance_transform_edt(outside, return_indices=True)
+    share = np.clip(far / R / 60, 0, 1)
+    share = share * share * (3 - 2 * share)
+    ground = ndimage.gaussian_filter(near[tuple(at)] * (1 - share) + ground * share, 1.2 * R)
+
+    def drawn(shape):
+        return rasterize([shape], (n, n), transform=from_origin(-size / 2, size / 2, 1 / R, 1 / R)).astype(bool)
+    here = box(-size / 2, -size / 2, size / 2, size / 2)
+    for _, shape in read('water'):
+        if 'Polygon' in shape.geom_type and shape.intersects(here):
+            ground -= 1.2 * np.clip(ndimage.distance_transform_edt(drawn(shape)) / R / 2.5, 0, 1)
+    top = ground.copy()
+    dice = np.random.default_rng(7)
+    for row, shape in read('land'):
+        if row['class'] in ('wood', 'forest') and 'Polygon' in shape.geom_type:
+            inside = drawn(shape) if shape.intersects(here) else np.zeros((1, 1), bool)
+            for i, j in np.argwhere(inside[::8 * R, ::8 * R]) * 8 * R if inside.any() else []:
+                i, j = (int(np.clip(v + dice.integers(-2 * R, 2 * R), 6 * R, n - 6 * R)) for v in (i, j))
+                part = np.s_[i - 5 * R:i + 5 * R, j - 5 * R:j + 5 * R]
+                reach = np.hypot(x[part] - x[i, j], z[part] - z[i, j])
+                top[part] = np.maximum(top[part], ground[part] + dice.uniform(9, 15) * np.clip(1.2 - reach / 4.5, 0, 1))
+    for row, shape in read('building'):
+        if not shape.intersects(here) or shape.area < 20:
+            continue
+        inside = drawn(shape)
+        if inside.any():
+            eaves = row['height'] * .7 if row['height'] else min(7, 2.6 + shape.area ** .5 / 6)
+            top[inside] = ground[inside].min() + eaves + np.minimum(ndimage.distance_transform_edt(inside)[inside] / R * .8, 4.5)
+    return top.astype('float32'), ground.astype('float32')
+
+
 def house(shape, top, ground, drawn, zero):
     """A closed body for one house: (points, faces)."""
     inside = drawn([shape.buffer(-.8)]) & np.isfinite(top)
@@ -162,7 +206,12 @@ def main(names):
         own = Polygon([(x, -z) for x, z in plan['own']])
         here = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +datum=WGS84'  # datum, not ellps: else the 90 m between the British grid and GPS are lost
         local = Transformer.from_crs(4326, here, always_xy=True)
-        top, ground = (scan(files, here) for files in SCANS[name])
+
+        def read(kind):
+            file = Path(os.environ.get('CASTLE_AROUND', '/tmp/castle-around')) / f'{name}_{kind}.parquet'
+            for row in parquet.read_table(file).to_pylist() if file.exists() else []:
+                yield row, transform(lambda a, b: local.transform(a, b), shapely.from_wkb(row['geometry']))
+        top, ground = estimated(name, plan['rise'], zero, read) if 'rise' in plan else (scan(files, here) for files in SCANS[name])
         hole = ~np.isfinite(ground)
         if hole.any():
             print(name, f'{hole.mean():.1%} of the ground has no height')
@@ -186,10 +235,6 @@ def main(names):
         close = ndimage.map_coordinates(sharp, np.meshgrid(rows, rows, indexing='ij'), order=0, mode='nearest')
         out = list(np.diff(np.round(close.ravel() * 10).astype(int), prepend=0))
 
-        def read(kind):
-            file = Path(os.environ.get('CASTLE_AROUND', '/tmp/castle-around')) / f'{name}_{kind}.parquet'
-            for row in parquet.read_table(file).to_pylist() if file.exists() else []:
-                yield row, transform(lambda a, b: local.transform(a, b), shapely.from_wkb(row['geometry']))
         frame, edge = box(-246, -246, 246, 246), box(-240, -240, 240, 240)
         feet, found, town = [], [], []
         for row, shape in read('building'):

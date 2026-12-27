@@ -128,7 +128,7 @@
 .museums .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 #start .museums h2{margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px;color:#fff}
 .museums .head p{margin:0;font-size:14px;color:#ffffffc4}
-.museums ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin:16px 0 0;padding:0;list-style:none}
+.museums ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:16px 0 0;padding:0;list-style:none}
 #start .museums .house{display:block;height:auto;padding:0;border:0;background:none;color:#fff;text-decoration:none;white-space:normal}
 .museums img{display:block;box-sizing:border-box;width:100%;aspect-ratio:16/10;object-fit:cover;border:6px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 8px 14px -4px #000a;transition:filter .15s}
 .museums .house:hover img{filter:brightness(1.08)}

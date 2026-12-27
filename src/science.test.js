@@ -4,6 +4,7 @@ import {readFile,readdir,stat} from 'node:fs/promises'
 import {sectionOf} from './links.js'
 import {startScience} from './startScience.js'
 import {labOf,labs,labsIn} from './scienceLabs.js'
+import {exhibits,exhibitsIn} from './exhibits/list.js'
 import {benches} from './workshop/list.js'
 import {expected,ratio} from './workshop/heredity.js'
 import {arrival} from './workshop/earthquakes.js'
@@ -150,4 +151,15 @@ test('readings make a table, and curves through them are found',()=>{
   assert.deepEqual(ticks(0,10).all,[0,2,4,6,8,10])
   const row=(length,mass)=>({length:{kind:'set',value:length},mass:{kind:'set',value:mass},time:{kind:'read',value:length*2}})
   assert.deepEqual(columnsOf([row(1,5),row(2,5)]),['length','time'])
+})
+
+test('every exhibit stands in a hall, belongs to an entry and can be opened',async()=>{
+  const {rows}=JSON.parse(await readFile(new URL('../public/science/science.json',import.meta.url),'utf8')),known=new Set(rows.map(row=>row[0]+' '+row[1]))
+  for(const {id} of halls)assert.ok(exhibitsIn(id).length>=3,id)
+  assert.equal(new Set(exhibits.map(({id})=>id)).size,exhibits.length)
+  for(const {id,hall,entry,title,hint,load} of exhibits){
+    assert.ok(halls.some(own=>own.id===hall)&&known.has(entry),id)
+    for(const pair of [title,hint])assert.ok(pair.length===2&&pair.every(Boolean),id)
+    assert.equal(typeof (await load())[id],'function',id)
+  }
 })

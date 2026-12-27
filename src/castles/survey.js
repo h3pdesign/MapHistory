@@ -50,7 +50,7 @@ const newell=r=>{let x=0,y=0,z=0;r.forEach((a,i)=>{const b=r[(i+1)%r.length];x+=
 
 /**
  * Draws the buildings of a survey. style: wall and roof [ink, kind], trim ink, windows {kind, wide, high, every, story, from,
- * frame}, chimneys and dormers true, battle: breastwork on flat roofs. parts: [[x, z, style of the building there, with name and
+ * frame}, chimneys and dormers true, eaves: how far the cornices stand out, a number or (x, y, z) => number, 0 for none, battle: breastwork on flat roofs. parts: [[x, z, style of the building there, with name and
  * text, windows: null for none]]; skip: true leaves it out, span: years. loose: neighbours only, left out of the small picture
  * on the map. without: a ring, buildings that begin in it are left out. openings: (k, ground, data) => real windows and doors in
  * the measured walls, in the form that solid() of kit.js takes and rows() of facade.js gives.
@@ -131,7 +131,8 @@ function body(k,ground,b,s,covered,cut){
         // Only an edge above a wall, not a ridge.
         const n=walls.find(w=>w.rings[0].some(p=>Math.abs(p[1]-a[1])<.03&&Math.hypot(p[0]-a[0],p[2]-a[2])<.03)&&w.rings[0].some(p=>Math.abs(p[1]-c[1])<.03&&Math.hypot(p[0]-c[0],p[2]-c[2])<.03))?.n
         if(!n)return
-        const o=(s.eaves||.32)/2,q=[n[0]*o,n[2]*o];k.beam([a[0]+q[0],a[1]-.1,a[2]+q[1]],[c[0]+q[0],c[1]-.1,c[2]+q[1]],o*2,.3)
+        const wide=typeof s.eaves==='function'?s.eaves((a[0]+c[0])/2,a[1],(a[2]+c[2])/2):s.eaves||.32,o=wide/2;if(!wide)return
+        const q=[n[0]*o,n[2]*o];k.beam([a[0]+q[0],a[1]-.1,a[2]+q[1]],[c[0]+q[0],c[1]-.1,c[2]+q[1]],o*2,.3)
       })
     })
   }
@@ -211,7 +212,9 @@ const OFFICES={
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
   sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
   wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],
-  eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey']
+  eng:['Environment Agency, LIDAR Composite, Crown copyright, Open Government Licence v3.0','https://environment.data.gov.uk/survey'],
+  // No open scan: heights near the castle are estimates in its `scan` line, the land further out comes from a satellite survey.
+  ie:['Copernicus DEM GLO-30, DLR e.V. and Airbus Defence and Space, provided under Copernicus by the European Union and ESA','https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM']
 }
 
 /**
