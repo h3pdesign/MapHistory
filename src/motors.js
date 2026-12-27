@@ -63,6 +63,7 @@ const engines={
   // Cars
   benz1886:['Benz','I1',.95,400,150,{out:'pipe'}],bugatti:['Bugatti','I8',2,5500,900,{out:'open'}],vw1200:['Volkswagen','F4',1.2,3600,800,{air:1}],m198:['Mercedes-Benz M 198','I6',3,5800,800,{}],citroenDs:['Citroën','I4',1.9,4500,750,{out:'quiet'}],
   cadillac390:['Cadillac','V8',6.4,4800,500,{banks:'01001101',out:'quiet'}],bmcA:['BMC A','I4',.85,5500,850,{}],jaguarXk:['Jaguar XK','I6',3.8,5500,700,{}],porsche901:['Porsche 901','F6',2,6100,900,{air:1}],
+  royce40:['Rolls-Royce 40/50','I6',7,1200,250,{out:'quiet'}],citroen2cv:['Citroën','F2',.375,3500,700,{air:1}],colombo:['Ferrari 250','V12',3,7500,1000,{out:'open'}],ford289:['Ford 289','V8',4.7,4400,600,{banks:'01001101'}],trabant:['Trabant P 60','I2',.595,4200,900,{two:1,air:1}],
   // Trains
   bmwRail:['BMW VI','V12',46.9,1500,400,{out:'open'}],go5:['Maybach GO 5','V12',42.4,1400,500,{diesel:1,out:'pipe',big:1}],winton201:['Winton 201-A','I8',65.9,750,300,{diesel:1,two:1,blower:.04,out:'pipe',big:1}],emd567:['EMD 567','V16',148.7,800,275,{diesel:1,two:1,blower:.05,out:'pipe',big:1}],
   md650:['Maybach MD 650','V12',64.5,1500,550,{diesel:1,blower:.05,out:'pipe',big:1}],deltic:['Napier Deltic','D18',88,1500,600,{diesel:1,two:1,blower:.05,out:'open',big:1}],valenta:['Paxman Valenta','V12',79,1500,750,{diesel:1,blower:.14,out:'pipe',big:1}],
@@ -129,7 +130,7 @@ const chime=[311,370,466,622],trains={
   zeppelin:{engine:['bmwRail',1],prop:{blades:2,wide:2.8,gear:.62},pace:45,joints:15},hamburger:{engine:['go5',2],electric:true,pace:40,joints:15,cry:[370,466]},zephyr:{engine:['winton201',1],electric:true,pace:35,joints:11.9,cry:[277,349]},f7:{engine:['emd567',1],electric:true,pace:22,joints:11.9,cry:chime},
   v200:{engine:['md650',2],pace:30,joints:30,cry:[[370],[660]]},tee:{engine:['md650',2],pace:36,joints:30,cry:[[370],[660]]},deltic:{engine:['deltic',2],electric:true,pace:38,joints:18.3,cry:[[311],[370]]},hst:{engine:['valenta',1],electric:true,pace:54,cry:[[311],[370]]}
 }
-const cars={benz:'benz1886',modelt:'fordT',bugatti35:'bugatti',beetle:'vw1200',sl300:'m198',ds19:'citroenDs',eldorado:'cadillac390',mini:'bmcA',etype:'jaguarXk',p911:'porsche901'}
+const cars={benz:'benz1886',modelt:'fordT',bugatti35:'bugatti',beetle:'vw1200',sl300:'m198',ds19:'citroenDs',eldorado:'cadillac390',mini:'bmcA',etype:'jaguarXk',p911:'porsche901',silverghost:'royce40',cv2:'citroen2cv',samba:'vw1200',gto250:'colombo',mustang:'ford289',trabant:'trabant'}
 
 // Ships whose engines are known by their kind of model
 const boats={

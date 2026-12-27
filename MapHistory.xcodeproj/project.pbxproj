@@ -16,6 +16,7 @@
 		14004980671780D63E8E03EA /* MapHistoryMobile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01A8FE8B4BB14298B8D0D94D /* MapHistoryMobile.swift */; };
 		1B2CF5A73615303F920BB886 /* ShipData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1185537A5A0F419A7A7C83A1 /* ShipData.swift */; };
 		1C0F39A5E661211A3706F583 /* QuestionsTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8DC45E3F340AE13EB12451 /* QuestionsTV.swift */; };
+		1C6125EC153FA850D0138267 /* today.json in Resources */ = {isa = PBXBuildFile; fileRef = 16EB5A2DAC49AC520D37AC5E /* today.json */; };
 		1D2C374F8D234D7A08C2B2FA /* CityGround.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00EA2F31D0EA27EFDE6FFB72 /* CityGround.swift */; };
 		1D44033E37DB9EA9B9DB559F /* MoonTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FA5656A26F20AA3FE6E039 /* MoonTV.swift */; };
 		21DB153222259460016FE7C9 /* BattleGuns.swift in Sources */ = {isa = PBXBuildFile; fileRef = C78649C6FB1EC363B660165C /* BattleGuns.swift */; };
@@ -44,6 +45,7 @@
 		5F2762AD6A0D57299FA66FAE /* SeaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D678D63D39403BF827AEB551 /* SeaView.swift */; };
 		62727DD43B47D6CADAACD630 /* MapCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF00EED5434A8AAF8A0815C6 /* MapCanvas.swift */; };
 		62B69D0AB3E70D4E1288DD19 /* SheetDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19A70BF775378C029013F9CD /* SheetDrawing.swift */; };
+		63322BAEA85906EE540C4A85 /* MapHistoryWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB0B500D7690ED015FB0D8D3 /* MapHistoryWidget.swift */; };
 		69B17993CE9AB3228E344D90 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D4843BBF2B00FC667329AAC2 /* Assets.xcassets */; };
 		6D1D21EEBEA434388BC25800 /* events.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = E4E4237C366EB860B6C6EB72 /* events.sqlite */; };
 		712EAEED0D56E1ACE380B522 /* MapHistory.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 6F9A272FDE019B0CF26FC6C9 /* MapHistory.storekit */; };
@@ -94,9 +96,11 @@
 		D6EBC2607E936D024654D8E5 /* expeditions.sqlite in Resources */ = {isa = PBXBuildFile; fileRef = A70C49BED8CD27D970DF718C /* expeditions.sqlite */; };
 		D8AC21EDF6DAD551168D23A2 /* AirWing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3759A0D23A3BBD7CD37C529C /* AirWing.swift */; };
 		DC6AD54FDCB3708C110B5A00 /* FamilyTrees.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32B30C42DC5C2768BD861C3 /* FamilyTrees.swift */; };
+		DEFA3DB08D1A9E2645ED3481 /* MapHistoryWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EE2602B0FED63D2037D60623 /* MapHistoryWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		DF3A7EDB39FE0FCE2A2DA9CA /* LineageTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C994C7E5F608736DA34AB94 /* LineageTV.swift */; };
 		E2F2828FE376C50301AFFE59 /* ShipStand.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A7E2D47715B3D14965D929 /* ShipStand.swift */; };
 		E591A464D3B5225B9FAC79B4 /* MapHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A272BEC276DCA570433A3A23 /* MapHistory.swift */; };
+		EB13B4BE85C83F1C2D7C3D45 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 148F0E491421344BF3DF5DB4 /* PrivacyInfo.xcprivacy */; };
 		EB8B0F0BD22391F7AFEF1AD6 /* ShipDetailTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A3A82E66AEC30EDA5CA6892 /* ShipDetailTV.swift */; };
 		ED5859D4246190E6F4410BBE /* TerrainModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC1E1E0718D7ED072DD24A09 /* TerrainModel.swift */; };
 		F0BEAF2A0F17A27003C8BC1B /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38F81FB07B51435F97CDCA17 /* ProStore.swift */; };
@@ -135,9 +139,27 @@
 			remoteGlobalIDString = AED0D2B568EFB99E414EB6F2;
 			remoteInfo = MapHistoryTV;
 		};
+		EF2B7EA5D6FA42B27D475805 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8199881AB67768903BA6E85B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 37990B041DD9188A24C72E82;
+			remoteInfo = MapHistoryWidget;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		2B2FFCF66AC633D48F8CDDE2 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DEFA3DB08D1A9E2645ED3481 /* MapHistoryWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		7A387F84CB02EDD6A458B494 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -163,7 +185,9 @@
 		0EBF3FB607A04F1F6C630C23 /* ProScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProScreen.swift; sourceTree = "<group>"; };
 		1185537A5A0F419A7A7C83A1 /* ShipData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipData.swift; sourceTree = "<group>"; };
 		147DA246BCFBE3774796D327 /* CivilisationsTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CivilisationsTV.swift; sourceTree = "<group>"; };
+		148F0E491421344BF3DF5DB4 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		162CA1D4D0527D40F33A2E43 /* AviationTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AviationTV.swift; sourceTree = "<group>"; };
+		16EB5A2DAC49AC520D37AC5E /* today.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = today.json; sourceTree = "<group>"; };
 		19A70BF775378C029013F9CD /* SheetDrawing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SheetDrawing.swift; sourceTree = "<group>"; };
 		1A2A88E821F60CD82F113701 /* ResearchTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResearchTV.swift; sourceTree = "<group>"; };
 		1D365B5267A22F6632FBA55F /* NaviesTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaviesTV.swift; sourceTree = "<group>"; };
@@ -233,6 +257,7 @@
 		C78649C6FB1EC363B660165C /* BattleGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleGuns.swift; sourceTree = "<group>"; };
 		C872EB302AB42F27F4888CCD /* SeaScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeaScene.swift; sourceTree = "<group>"; };
 		C9063E70AD7DE1BAB46C5ADC /* CityTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTV.swift; sourceTree = "<group>"; };
+		CB0B500D7690ED015FB0D8D3 /* MapHistoryWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapHistoryWidget.swift; sourceTree = "<group>"; };
 		CB858E4143C26F96BEFC0B94 /* MapHistory.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapHistory.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFAE0307A9FE6E11BA7AB95E /* Archive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Archive.swift; sourceTree = "<group>"; };
 		D4843BBF2B00FC667329AAC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -250,6 +275,7 @@
 		EAA298C0375816C15E4EAA6C /* StandGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandGuns.swift; sourceTree = "<group>"; };
 		EBE9B1C677A90FCF8CE54890 /* EaselPicture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EaselPicture.swift; sourceTree = "<group>"; };
 		ED207CBBC4D12781C12DDE8A /* ArmiesTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArmiesTV.swift; sourceTree = "<group>"; };
+		EE2602B0FED63D2037D60623 /* MapHistoryWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = MapHistoryWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		F118D1914B4279BB0E65BA86 /* ScienceTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScienceTV.swift; sourceTree = "<group>"; };
 		FA3518D8CE804DB8E3D1BD38 /* ShipGuns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShipGuns.swift; sourceTree = "<group>"; };
 		FC7037CE0F3E3D38B28C3B9D /* DrawnMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawnMap.swift; sourceTree = "<group>"; };
@@ -270,6 +296,7 @@
 				AB905EC5B1075F002A824D4C /* TV */,
 				7B312F6A56E2B4E7C6332250 /* TVTests */,
 				88E3D6C14C4EA996A16C786B /* Watch */,
+				C62754C58B9EA095CE0E2DE1 /* Widget */,
 				67EBB217B81A918C357EF410 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -306,6 +333,7 @@
 				6C916DB4CD968B287A70A408 /* MapHistoryTVTests.xctest */,
 				B6F6229589B3B66A10D92024 /* MapHistoryVision.app */,
 				B6AB79D0B9AE5ABFD22490E5 /* MapHistoryWatch.app */,
+				EE2602B0FED63D2037D60623 /* MapHistoryWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -455,9 +483,38 @@
 			path = Pro;
 			sourceTree = "<group>";
 		};
+		C62754C58B9EA095CE0E2DE1 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				CB0B500D7690ED015FB0D8D3 /* MapHistoryWidget.swift */,
+				148F0E491421344BF3DF5DB4 /* PrivacyInfo.xcprivacy */,
+				16EB5A2DAC49AC520D37AC5E /* today.json */,
+			);
+			name = Widget;
+			path = iOS/Widget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		37990B041DD9188A24C72E82 /* MapHistoryWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB9D2666197DB9C4EF93F2AA /* Build configuration list for PBXNativeTarget "MapHistoryWidget" */;
+			buildPhases = (
+				B93FEA7D9164AEF1B0A65EE4 /* Sources */,
+				D9F9B0752B39978797AF0665 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MapHistoryWidget;
+			packageProductDependencies = (
+			);
+			productName = MapHistoryWidget;
+			productReference = EE2602B0FED63D2037D60623 /* MapHistoryWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		39838714E3E72FD667815C39 /* MapHistory */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = D19A750819D5F48F94F303CF /* Build configuration list for PBXNativeTarget "MapHistory" */;
@@ -559,6 +616,7 @@
 			buildPhases = (
 				23BD22AA03DA1BB99140DEA7 /* Sources */,
 				024E5B9B88D156742E5FABE3 /* Resources */,
+				2B2FFCF66AC633D48F8CDDE2 /* Embed Foundation Extensions */,
 				7A387F84CB02EDD6A458B494 /* Embed Watch Content */,
 				228B7843CCB4C643EE7468B5 /* Bundle MapHistory viewer */,
 			);
@@ -566,6 +624,7 @@
 			);
 			dependencies = (
 				B3CA9C1CB5D592C10BE5B195 /* PBXTargetDependency */,
+				5304D65ACECD9B40C6A19BF1 /* PBXTargetDependency */,
 			);
 			name = MapHistoryMobile;
 			packageProductDependencies = (
@@ -602,6 +661,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					37990B041DD9188A24C72E82 = {
+						DevelopmentTeam = CS727NF72U;
+						ProvisioningStyle = Automatic;
+					};
 					39838714E3E72FD667815C39 = {
 						DevelopmentTeam = CS727NF72U;
 					};
@@ -648,6 +711,7 @@
 				96F8C83313E1BF97734459E7 /* MapHistoryTVTests */,
 				65D4BF2B2B2BB888CA9E80C3 /* MapHistoryTests */,
 				D324D0D46AB9BA61F8C1663E /* MapHistoryMobile */,
+				37990B041DD9188A24C72E82 /* MapHistoryWidget */,
 				F5D3864B1582B9040E8DB19C /* MapHistoryVision */,
 				77A33AD1155CA81D8D81A48A /* MapHistoryWatch */,
 			);
@@ -716,6 +780,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				353D57EC6BC64180B7CBFD32 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D9F9B0752B39978797AF0665 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EB13B4BE85C83F1C2D7C3D45 /* PrivacyInfo.xcprivacy in Resources */,
+				1C6125EC153FA850D0138267 /* today.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -951,6 +1024,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B93FEA7D9164AEF1B0A65EE4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				63322BAEA85906EE540C4A85 /* MapHistoryWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		F0617293073F73028325918E /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -966,6 +1047,11 @@
 			isa = PBXTargetDependency;
 			target = 39838714E3E72FD667815C39 /* MapHistory */;
 			targetProxy = 460F409CC610F5BF46458DE9 /* PBXContainerItemProxy */;
+		};
+		5304D65ACECD9B40C6A19BF1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 37990B041DD9188A24C72E82 /* MapHistoryWidget */;
+			targetProxy = EF2B7EA5D6FA42B27D475805 /* PBXContainerItemProxy */;
 		};
 		6C970A5EED2D77CBD69BFFCA /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -1212,6 +1298,32 @@
 			};
 			name = Release;
 		};
+		82B657E7A851CFA0AD5A8048 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 14;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Widget/Widget.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		82EE2F107EE43490CBBDC1A2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -1231,6 +1343,32 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MapHistory.app/Contents/MacOS/MapHistory";
 			};
 			name = Debug;
+		};
+		86EC9089A6D794061CD7A291 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 14;
+				DEVELOPMENT_TEAM = CS727NF72U;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iOS/Widget/Widget.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MapHistory;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.h3pdesign.MapHistory.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
 		};
 		BA4B88F0B02E8969717F6067 /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -1472,6 +1610,15 @@
 			buildConfigurations = (
 				C4EA63BE42E242605ADB1793 /* Debug */,
 				BA4B88F0B02E8969717F6067 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CB9D2666197DB9C4EF93F2AA /* Build configuration list for PBXNativeTarget "MapHistoryWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				82B657E7A851CFA0AD5A8048 /* Debug */,
+				86EC9089A6D794061CD7A291 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

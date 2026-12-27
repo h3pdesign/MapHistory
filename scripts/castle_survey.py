@@ -11,18 +11,19 @@ and of trees (x, z, height). Last the ways and yards on PAVED x PAVED squares of
 starting with grass, each row filled up.
 All are little-endian 16-bit numbers. src/castles/survey.js draws them.
 
-Sources: the open 3D buildings (LoD2), the 1 m terrain model (DGM1), the 20 cm surface model (DOM20) and the aerial picture
-(DOP40) of the Bavarian surveying office, CC BY 4.0,
-www.geodaten.bayern.de. The tiles stay in the folder CASTLE_TILES, else /tmp/castle-tiles. Waters, and ways under trees: Overture Maps
+Sources: the open 3D buildings (LoD2), the terrain model, the surface model and the aerial pictures of the surveying office of
+the state that `office` names in src/castles/<castle>.js, else of Bavaria; OFFICES below reads them. The tiles stay in the folder CASTLE_TILES, else /tmp/castle-tiles. Waters, and ways under trees: Overture Maps
 and OpenStreetMap, ODbL, as <castle>_<segment, water, land, land_use>.parquet in the folder CASTLE_AROUND; paved yards are the
 spaces that the buildings enclose.
 Needs numpy, rasterio, pyproj, shapely, pyarrow, scipy and lxml.
 """
+import io
 import math
 import os
 import re
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -41,24 +42,146 @@ from shapely.geometry import Polygon, box
 from shapely.ops import transform
 
 root = Path(__file__).resolve().parents[1]
-os.environ.setdefault('GDAL_DISABLE_READDIR_ON_OPEN', 'EMPTY_DIR')
+for setting, value in dict(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', GDAL_HTTP_MAX_RETRY='5', GDAL_HTTP_RETRY_DELAY='2').items():
+    os.environ.setdefault(setting, value)
 cache = Path(os.environ.get('CASTLE_TILES', '/tmp/castle-tiles'))
 HEAD = 97 * 97 + 65 * 65
 CLOSE, STEP = 201, 2.5
 PAVED = 1000
-BAVARIA = 'https://download1.bayernwolke.de/a/'
 
 
-def fetch(path):
-    file = cache / path.rsplit('/', 1)[1]
+def fetch(url, name=None):
+    file = cache / (name or url.rsplit('/', 1)[1])
     if not file.exists():
         cache.mkdir(exist_ok=True, parents=True)
-        part = file.with_suffix('.part')
-        with urllib.request.urlopen(BAVARIA + path, timeout=300) as answer, part.open('wb') as out:
+        part = file.with_name(file.name + '.part')
+        with urllib.request.urlopen(url, timeout=300) as answer, part.open('wb') as out:
             while block := answer.read(1 << 20):
                 out.write(block)
         part.rename(file)
     return file
+
+
+class Distant(io.RawIOBase):
+    """A file on a server, of which only the parts that are needed are read."""
+    def __init__(self, url):
+        self.url, self.place, self.size = url, 0, 1
+        with self.ask(0, 0) as answer:
+            self.size = int(answer.headers['Content-Range'].split('/')[1])
+
+    def ask(self, first, last):
+        return urllib.request.urlopen(urllib.request.Request(self.url, headers={'Range': f'bytes={first}-{last}'}), timeout=120)
+
+    def seekable(self):
+        return True
+
+    def readable(self):
+        return True
+
+    def tell(self):
+        return self.place
+
+    def seek(self, offset, whence=0):
+        self.place = (0, self.place, self.size)[whence] + offset
+        return self.place
+
+    def readinto(self, room):
+        if self.place >= self.size:
+            return 0
+        with self.ask(self.place, min(self.size, self.place + len(room)) - 1) as answer:
+            block = answer.read()
+        room[:len(block)] = block
+        self.place += len(block)
+        return len(block)
+
+
+def packed(url, wanted):
+    """Files of an archive on a server whose name holds one of the wanted words."""
+    note = cache / (re.sub(r'\W', '_', url)[-90:] + '.names')
+    if not note.exists():
+        cache.mkdir(exist_ok=True, parents=True)
+        # Mecklenburg sends only whole archives.
+        source = fetch(url, re.sub(r'.*file=', '', url)) if 'file=' in url else io.BufferedReader(Distant(url), 1 << 22)
+        with zipfile.ZipFile(source) as archive:
+            names = [n for n in archive.namelist() if n.endswith(('.gml', '.xml', '.tif', '.xyz')) and not n.endswith('.aux.xml') and any(w in n for w in wanted)]
+            for name in names:
+                file = cache / name.rsplit('/', 1)[-1]
+                if not file.exists():
+                    part = file.with_name(file.name + '.part')
+                    part.write_bytes(archive.read(name))
+                    part.rename(file)
+        note.write_text('\n'.join(n.rsplit('/', 1)[-1] for n in names))
+    return [cache / n for n in note.read_text().split() if n]
+
+
+def window(url, name, x, y, reach=265):
+    """An answer of a map or coverage service for a square around a place."""
+    box_ = dict(w=x - reach, s=y - reach, e=x + reach, n=y + reach)
+    return fetch(url.format(**{k: round(v) for k, v in box_.items()}), f'{name}_{x:.0f}_{y:.0f}.tif')
+
+
+def pictured(url, name, x, y, zone, reach=265, size=1325):
+    """The same for a picture of a map service, which carries no place."""
+    w, s, e, n = (round(v) for v in (x - reach, y - reach, x + reach, y + reach))
+    raw = fetch(url.format(w=w, s=s, e=e, n=n, size=size), f'{name}_{w}_{s}.png')
+    file = raw.with_suffix('.tif')
+    if not file.exists():
+        with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=size, height=size, count=3, dtype='uint8', crs=zone, transform=from_origin(w, n, (e - w) / size, (n - s) / size)) as out:
+            out.write(data.read([1, 2, 3]))
+    return file
+
+
+def listed(folder, start):
+    """A file whose name goes on with the year of its flight."""
+    index = fetch(folder, re.sub(r'\W', '_', folder) + '.html').read_text()
+    return next(iter(re.findall(f'href="({start}[^"]*[.](?:tif|jp2))"', index)), None)
+
+
+BAVARIA, SAXONY = 'https://download1.bayernwolke.de/a/', 'https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/'
+SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.de/geobasis/daten/'
+RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
+COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
+MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
+
+
+def each(x, y, reach, size, odd=0):
+    return sorted((e + odd, n) for e, n in tiles(x - odd * 1000, y, reach, size))
+
+
+def swabia(kind, x, y, reach):
+    pick = {f'_{e}_{n}_1_' for e, n in each(x, y, reach, 1)}
+    return [f for e, n in each(x, y, reach, 2, 1) for f in packed(SWABIA + kind.format(f'32_{e}_{n}_2_bw.zip'), pick) if any(p in f.name for p in pick)]
+
+
+def rhine(kind, start, x, y, reach, size=1):
+    found = [(kind, listed(RHINE + kind, start.format(e, n))) for e, n in each(x, y, reach, size)]
+    # The pictures are large, so only parts of them are read.
+    return [f'/vsicurl/{RHINE}{folder}{name}' if name.endswith('.jp2') else fetch(RHINE + folder + name) for folder, name in found if name]
+
+
+# For each state: the zone of its grid, and where its houses, ground, surface and picture lie around a place.
+OFFICES = {
+    'by': (25832, lambda x, y, r: [fetch(f'{BAVARIA}lod2/citygml/{e}_{n}.gml') for e, n in each(x, y, r, 2)],
+           lambda x, y: [fetch(f'{BAVARIA}dgm/dgm1/{e}_{n}.tif') for e, n in each(x, y, 270, 1)],
+           lambda x, y: [f'/vsicurl/{BAVARIA}dom20/DOM/32{e}_{n}_20_DOM.tif' for e, n in each(x, y, 255, 1)],
+           lambda x, y: [f'/vsicurl/{BAVARIA}dop40/data/32{e}_{n}.tif' for e, n in each(x, y, 255, 1)]),
+    'bw': (25832, lambda x, y, r: swabia('lod2/LoD2_{}', x, y, r), lambda x, y: swabia('dgm/dgm1_{}', x, y, 270),
+           lambda x, y: swabia('dom1/dom1_{}', x, y, 255), lambda x, y: swabia('dop20/dop20rgb_{}', x, y, 255)),
+    'rp': (25832, lambda x, y, r: [fetch(f'{RHINE}geb3dlo/current/gml/LoD2_32_{e}_{n}_2_RP.gml') for e, n in each(x, y, r, 2)],
+           lambda x, y: rhine('dgm1/current/tif/', 'dgm1_32_{}_{}_', x, y, 270), lambda x, y: rhine('dom1/current/tif/', 'dom1_32_{}_{}_', x, y, 255),
+           lambda x, y: rhine('dop20rgb/current/jp2/', 'dop20rgb_32_{}_{}_', x, y, 255, 2)),
+    'bb': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 1) for f in packed(f'{MARK}3d_gebaeude/lod2_gml/lod2_33{e}-{n}.zip', ['_geb.gml'])],
+           lambda x, y: [f for e, n in each(x, y, 270, 1) for f in packed(f'{MARK}dgm/tif/dgm_33{e}-{n}.zip', ['.tif'])],
+           lambda x, y: [f for e, n in each(x, y, 255, 1) for f in packed(f'{MARK}bdom/tif/bdom_33{e}-{n}.zip', ['.tif'])],
+           lambda x, y: [f for e, n in each(x, y, 255, 1) for f in packed(f'{MARK}dop/rgbi_tif/dop_33{e}-{n}.zip', ['.tif'])]),
+    'sn': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{SAXONY}AyJqXpJAZJXomCb/lod2_33{e}_{n}_2_sn_citygml.zip', ['.gml'])],
+           lambda x, y: [f for e, n in each(x, y, 270, 2) for f in packed(f'{SAXONY}JCcXyifaNdLDnxZ/dgm1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
+           lambda x, y: [f for e, n in each(x, y, 255, 2) for f in packed(f'{SAXONY}S6wwnFwX7882sZm/dom1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
+           lambda x, y: [pictured('https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest' + MAP.format('sn_dop_020', 25833), 'dop_sn', x, y, 25833)]),
+    'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
+           lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
+           lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
+}
 
 
 def tiles(x, y, reach, size):
@@ -66,11 +189,11 @@ def tiles(x, y, reach, size):
     return {(int((x + a) // (size * 1000)) * size, int((y + b) // (size * 1000)) * size) for a in (-reach, reach) for b in (-reach, reach)}
 
 
-def buildings(x, y, reach):
+def buildings(files, x, y, reach):
     """Closed bodies near a place: [(kind, [rings of (east, north, height)])]."""
     out = []
-    for e, n in tiles(x, y, reach + 60, 2):
-        tree = etree.parse(str(fetch(f'lod2/citygml/{e}_{n}.gml')), etree.XMLParser(huge_tree=True))
+    for file in files:
+        tree = etree.parse(str(file), etree.XMLParser(huge_tree=True))
         for body in tree.getroot().iter('{*}Building', '{*}BuildingPart'):
             faces = []
             for number, kind in enumerate(('RoofSurface', 'WallSurface', 'GroundSurface', 'ClosureSurface')):
@@ -90,18 +213,18 @@ def buildings(x, y, reach):
 WAYS = {'footway': 22, 'path': 16, 'steps': 24, 'track': 28, 'service': 34, 'cycleway': 24, 'pedestrian': 45, 'living_street': 50, 'residential': 55}
 
 
-def above(path, tile, x, y, here, bands, how):
-    """A picture of the land around, 1250 x 1250 squares of 40 cm, from tiles of one kilometre."""
+def above(files, zone, here, bands, how):
+    """A picture of the land around, 1250 x 1250 squares of 40 cm, from the tiles there."""
     out = np.full((len(bands), 1250, 1250), np.nan, 'float32')
-    for e, n in tiles(x, y, 255, 1):
+    for file in files:
         part = np.full_like(out, np.nan)
-        with rasterio.open(f'/vsicurl/{BAVARIA}{path}/{tile.format(e, n)}') as data:
-            reproject(rasterio.band(data, bands), part, dst_transform=from_origin(-250, 250, .4, .4), dst_crs=here, dst_nodata=np.nan, resampling=how)
+        with rasterio.open(file, **({'overview_level': 0} if str(file).endswith('.jp2') else {})) as data:
+            reproject(rasterio.band(data, bands), part, src_crs=zone, dst_transform=from_origin(-250, 250, .4, .4), dst_crs=here, dst_nodata=np.nan, resampling=how)
         out = np.where(np.isfinite(part), part, out)
     return out
 
 
-def around(name, lon, lat, x, y, feet, close):
+def around(name, office, lon, lat, x, y, feet, close):
     """Ways, waters, trees and the colours of the roofs within the close grid. feet: outlines of each building."""
     frame_ = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +ellps=GRS80'
     here = Transformer.from_crs(4326, frame_, always_xy=True)
@@ -148,9 +271,11 @@ def around(name, lon, lat, x, y, feet, close):
     def drawn(shapes):
         shapes = [s for s in shapes if not s.is_empty]
         return rasterize(shapes, size, transform=grid).astype(bool) if shapes else np.zeros(size, bool)
-    colour = above('dop40/data', '32{}_{}.tif', x, y, frame_, [1, 2, 3], Resampling.bilinear)
-    high = above('dom20/DOM', '32{}_{}_20_DOM.tif', x, y, frame_, [1], Resampling.max)[0]
-    high -= ndimage.map_coordinates(close, np.mgrid[:1250, :1250] * .16, order=1, mode='nearest')
+    zone, _, _, top, picture = OFFICES[office]
+    colour = above(picture(x, y), zone, frame_, [1, 2, 3], Resampling.bilinear)
+    high = above(top(x, y), zone, frame_, [1], Resampling.max)[0]
+    if office != 'mv':
+        high -= ndimage.map_coordinates(close, np.mgrid[:1250, :1250] * .16, order=1, mode='nearest')
     house = drawn([houses.buffer(1.6)])
     # Trees: tops of what stands higher than 3 m beside the buildings, one every six metres.
     leafy = np.where(house | ~np.isfinite(high) | (high > 45), 0, high)
@@ -205,15 +330,17 @@ def main(names):
         zero = float(re.search(r'zero:([-\d.]+)', text)[1])
         reach = float(re.search(r'survey:([\d.]+)', text)[1])
         here = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +ellps=GRS80'
-        x, y = Transformer.from_crs(4326, 25832, always_xy=True).transform(lon, lat)
-        local, grid = Transformer.from_crs(25832, here, always_xy=True), Transformer.from_crs(here, 25832, always_xy=True)
+        office = (re.search(r"office:'(\w+)'", text) or [0, 'by'])[1]
+        zone, houses, land = OFFICES[office][:3]
+        x, y = Transformer.from_crs(4326, zone, always_xy=True).transform(lon, lat)
+        local, grid = Transformer.from_crs(zone, here, always_xy=True), Transformer.from_crs(here, zone, always_xy=True)
         # The ground, from the terrain model without houses and trees.
         side = (np.arange(CLOSE) - (CLOSE - 1) / 2) * STEP
         east, south = np.meshgrid(side, side)
         gx, gy = grid.transform(east, -south)
         close = np.full(gx.shape, np.nan)
-        for e, n in tiles(x, y, side[-1] + 20, 1):
-            with rasterio.open(fetch(f'dgm/dgm1/{e}_{n}.tif')) as data:
+        for file in land(x, y):
+            with rasterio.open(file) as data:
                 band = data.read(1, masked=True).astype(float).filled(np.nan)
                 col, row = ~data.transform * (gx, gy)
                 col, row = np.floor(col).astype(int), np.floor(row).astype(int)
@@ -221,7 +348,7 @@ def main(names):
                 close[good] = band[row[good], col[good]]
         assert np.isfinite(close).all(), 'the terrain model leaves holes'
         out = list(np.diff(np.round(close.ravel() * 10).astype(int), prepend=0))
-        found = buildings(x, y, reach)
+        found = buildings(houses(x, y, reach + 60), x, y, reach)
         # Long walls of a town may leave the space that the numbers cover.
         found = [faces for faces in found if all(math.hypot(p[0] - x, p[1] - y) < 325 for _, rings in faces for p in rings[0])]
         out.append(len(found))
@@ -237,7 +364,7 @@ def main(names):
                     body += [len(ring), *numbers]
             out += [len(points), len(faces), *(v for p in points for v in p), *body]
         feet = [[make_valid(Polygon([local.transform(*p[:2]) for p in rings[0]])) for kind, rings in faces if kind == 2 and len(rings[0]) > 2] for faces in found]
-        out += around(name, lon, lat, x, y, feet, close)
+        out += around(name, office, lon, lat, x, y, feet, close)
         file = root / f'public/castles/{name}.dem'
         base = np.fromfile(file, '<i2')[:HEAD]
         assert max(map(abs, out)) < 32768, 'too far from the middle'

@@ -7,9 +7,12 @@ const WOODEN='#b98d5d',SEAT='#a8605a',LINEN='#fbf8ee',COAL='#4b4642',thin={w:.25
 const keelBoat=[[-4.65,2.3],[-4.5,1.4],[-4.1,.55],[-3.3,.12],[0,0],[3.3,.12],[4.1,.55],[4.5,1.4],[4.65,2.3],[3.2,2.02],[0,1.9],[-3.2,2.02]]
 const chair=(x,z,s)=>line([[x+s*.2,z],[x+s*.2,z+.42],[x-s*.2,z+.42],[x-s*.2,z+.9]],{w:.3,c:SEAT})
 const people=(a,b,z,step)=>span(a,b,step).map(q=>man(q,z+.05))
+/** Places of the furnaces in a boiler, four or three, in shares of its radius. */
+const FIRES=[[-.66,.98],[-.24,.62],[.24,.62],[.66,.98]]
+export const THREE=[[-.56,.86],[0,.56],[.56,.86]]
 /** A coal-fired boiler from its end: shell, furnaces and tubes. */
-export const boilerEnd=(y,z,r,w=.5,fine)=>[ring(y,z+r,r,{f:'#efe3dc',w}),ring(y,z+r,r*.95,{w:w*.4}),fine?areas(span(-9,9,1).flatMap(i=>span(0,8,1).map(k=>[y+i*r*.083,z+r*1.12+k*r*.083])).filter(([a,b])=>Math.hypot(a-y,b-z-r)<r*.86&&Math.abs(Math.abs(a-y)-r*.29)>r*.05).map(([a,b])=>arc(a,b,r*.028,r*.028,0,Math.PI*2,8)),BOOT,{w:0}):many(span(-3,3,1).map(i=>[[y+i*r*.2,z+r*1.15],[y+i*r*.2,z+r*(1.8-Math.abs(i)*.09)]]),{w:w*1.4,c:DIM}),
-  [[-.66,.98],[-.24,.62],[.24,.62],[.66,.98]].map(([a,b])=>{const u=y+a*r,v=z+b*r-r*.18;return [ring(u,v,r*.2,{f:HEAT,w:w*.8}),ring(u,v,r*.09,{f:BOOT,w:w*.4}),fine?[many([[[u-r*.19,v-r*.02],[u+r*.19,v-r*.02]]],{w:w*.8}),box(u-r*.1,v+r*.01,u+r*.1,v+r*.12,'#e98b4a',{w:w*.5})]:'']})]
+export const boilerEnd=(y,z,r,w=.5,fine,fires=FIRES)=>[ring(y,z+r,r,{f:'#efe3dc',w}),ring(y,z+r,r*.95,{w:w*.4}),fine?areas(span(-9,9,1).flatMap(i=>span(0,8,1).map(k=>[y+i*r*.083,z+r*1.12+k*r*.083])).filter(([a,b])=>Math.hypot(a-y,b-z-r)<r*.86&&Math.abs(Math.abs(a-y)-r*.29)>r*.05).map(([a,b])=>arc(a,b,r*.028,r*.028,0,Math.PI*2,8)),BOOT,{w:0}):many(span(-3,3,1).map(i=>[[y+i*r*.2,z+r*1.15],[y+i*r*.2,z+r*(1.8-Math.abs(i)*.09)]]),{w:w*1.4,c:DIM}),
+  fires.map(([a,b])=>{const u=y+a*r,v=z+b*r-r*.18;return [ring(u,v,r*.2,{f:HEAT,w:w*.8}),ring(u,v,r*.09,{f:BOOT,w:w*.4}),fine?[many([[[u-r*.19,v-r*.02],[u+r*.19,v-r*.02]]],{w:w*.8}),box(u-r*.1,v+r*.01,u+r*.1,v+r*.12,'#e98b4a',{w:w*.5})]:'']})]
 /** The same boiler from the side. ends: 2 is fired from both ends. */
 export const boilerSide=(x,x2,z,d,ends=2)=>[box(x,z,x2,z+d,'#efe3dc',{w:.5}),many([.25,.5,.75].map(k=>[[x+(x2-x)*k,z],[x+(x2-x)*k,z+d]]),{w:.35}),many([.42,.5,.58,.66,.74].map(k=>[[x+.7,z+d*k],[x2-(ends>1?.7:1.3),z+d*k]]),{w:.2,c:DIM}),
   (ends>1?[[x,1],[x2,-1]]:[[x2,-1]]).map(([q,s])=>[area([[q,z+d*.18],[q+s*(x2-x)*.3,z+d*.18],[q+s*(x2-x)*.3,z+d*.33],[q,z+d*.33]],HEAT,{w:.35}),area([[q,z+d*.38],[q-s*.45,z+d*.5],[q-s*.45,z+d],[q,z+d]],PALE,{w:.4})])]
@@ -39,18 +42,18 @@ export const across={
 export const davits=(x,z,l=9.3)=>part('boats',area(keelBoat.map(([a,b])=>[x+a*l/9.3,z+.7+b*.72]),'#f1eee4',{w:.55}),line(keelBoat.slice(-3).concat([keelBoat[0]]).map(([a,b])=>[x+a*l/9.3,z+.45+b*.72]),{w:.35,c:WOODEN}),both(s=>line([[x+s*(l/2+.35),z-3],[x+s*(l/2+.35),z+2.5],[x+s*(l/2+.05),z+3.3],[x+s*(l/2-1),z+3.6]],{w:.9,c:BOOT})),both(s=>line([[x+s*(l/2-1),z+3.6],[x+s*(l/2-1),z+2.1]],{w:.35})))
 /** A cowl on its pipe, its mouth to the bow. */
 export const cowl=(x,z,h=3.6)=>part('cowls',box(x-.75,z,x+.35,z+h*.55,'#efe9da',{w:.4}),area([[x-.75,z+h*.5],[x-.55,z+h*.82],[x-.1,z+h*.97],[x+.45,z+h],[x+.45,z+h*.5]],'#efe9da',{w:.4}),line([[x+.45,z+h],[x+.45,z+h*.5]],{w:1.1,c:'#c9472a'}))
-export const cowlAbove=(x,y)=>part('cowls',ring(x-.2,y,.62,{f:'#efe9da',w:.4}),box(x,y-.62,x+.5,y+.62,'#c9472a',{w:.3}))
+export const cowlAbove=(x,y,mouth='#c9472a')=>part('cowls',ring(x-.2,y,.62,{f:'#efe9da',w:.4}),box(x,y-.62,x+.5,y+.62,mouth,{w:.3}))
 /** Dome of glass from above. */
 export const domeAbove=(x,x2,w)=>part('dome',area(arc((x+x2)/2,0,(x2-x)/2,w),'#c8d7dc',{w:.5}),many(span(0,11,1).map(i=>{const t=i*Math.PI/6;return [[(x+x2)/2,0],[(x+x2)/2+(x2-x)/2*Math.cos(t),w*Math.sin(t)]]}),{w:.2}))
 /** The last sheet: a boiler from its end and its side, the propellers, a lifeboat, a funnel and the rudder, each at its own scale. */
-export const details=({boiler:[len,d],blades,r,funnel,rudder})=>({ship})=>{
-  const big=(k,x,y,...inner)=>`<g transform="translate(${n(x)} ${n(y)}) scale(${n(k*10)/10})">${inner.flat(9).join('')}</g>`,f=funnel,base=r+.6
+export const details=({boiler:[len,d],blades,r,small=r,funnel,paint='#c9472a',fires,rudder})=>({ship})=>{
+  const big=(k,x,y,...inner)=>`<g transform="translate(${n(x)} ${n(y)}) scale(${n(k*10)/10})">${inner.flat(9).join('')}</g>`,f=funnel,k3=Math.min(8.5,22.5/r),k6=Math.min(4.6,52/Math.max(...rudder.map(q=>q[1])))
   const round=(...q)=>arc(...q,0,Math.PI*2,64)
   return sheet([0,0,2360,1290],ship.name,[
-    big(9,330,600,[part('boiler',boilerEnd(0,0,d/2,.22,true)),man(d/2+.9,0),ruler(-d/2,-.35,5,1,.12,1.6)]),
+    big(9,330,600,[part('boiler',boilerEnd(0,0,d/2,.22,true,fires)),man(d/2+.9,0),ruler(-d/2,-.35,5,1,.12,1.6)]),
     big(9,720,600,[part('boiler',boilerSide(0,len,0,d,2)),man(len+1.3,0),many([[[-.9,0],[len+2.4,0]]],{w:.3})]),
-    ...blades.map((k,i)=>big(8.5,330+i*570,1180,[part('propeller',screw(0,base,r,k)),man(r+.9,0)])),
+    ...blades.map((k,i)=>{const q=i?small:r;return big(k3,330+i*570,1180,[part('propeller',screw(0,q+.6,q,k)),man(q+.9,0)])}),
     big(7,1880,480,[part('boats',area(keelBoat,'#e6cfa3',{w:.35}),many([.45,.8,1.15,1.5].map(z=>span(-4.4,4.4,.8).map(q=>[q*(.9+z*.05),z+(q/4.4)**4*.42])),{w:.15}),many(span(-3.6,3.6,.9).map(q=>[[q,1.95],[q,2.3]]),{w:.2}),both(s=>[line([[s*5,-2],[s*5,2.4],[s*4.85,3.1],[s*4.4,3.6],[s*3.6,3.8]],{w:.7,c:BOOT}),many([[[s*3.6,3.8],[s*3.55,2.1]],[[s*3.75,3.75],[s*3.7,2.1]]],{w:.18})])),many([[[-5.4,-2],[7,-2]]],{w:.3}),man(6.2,-2),ruler(-5,-2.5,10,2,.14,2)]),
-    big(6.2,1530,1130,[part('funnel',area(round(0,3,f[0]/2,f[1]/2),'#c9472a',{w:.4}),area(round(0,3,f[0]/2-.25,f[1]/2-.25),PALE,{w:.3}),area(round(0,3,f[0]/2-.75,f[1]/2-.75),BOOT,{w:.3})),man(f[0]/2+1,3-f[1]/2),ruler(-f[0]/2,2.6-f[1]/2,5,1,.14,2)]),
-    big(4.6,2080,1180,[part('rudder',area(rudder.map(([a,b])=>[a-5,b]),DIM,{w:.3}),many([3,5,7].map(z=>[[-2.2,z],[1.8,z]]),{w:.2})),man(5.6,0)])])
+    big(6.2,1530,1130,[part('funnel',area(round(0,3,f[0]/2,f[1]/2),paint,{w:.4}),area(round(0,3,f[0]/2-.25,f[1]/2-.25),PALE,{w:.3}),area(round(0,3,f[0]/2-.75,f[1]/2-.75),BOOT,{w:.3})),man(f[0]/2+1,3-f[1]/2),ruler(-f[0]/2,2.6-f[1]/2,5,1,.14,2)]),
+    big(k6,2080,1180,[part('rudder',area(rudder.map(([a,b])=>[a-5,b]),DIM,{w:.3}),many([.3,.5,.7].map(k=>{const z=k*Math.max(...rudder.map(q=>q[1])),xs=rudder.flatMap(([a,b],i)=>{const [c,d]=rudder[(i+1)%rudder.length];return (b>z)!==(d>z)?[a+(c-a)*(z-b)/(d-b)-5]:[]});return xs.map(x=>[x,z])}),{w:.2})),man(5.6,0)])])
 }
