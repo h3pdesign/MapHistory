@@ -12,7 +12,7 @@ import {hullOf,lineAt} from './hull.js'
  * holds: rooms [part, from, to, floor, ceiling, fill, from abreast, to abreast, name]. platforms: [part, [[x, z], ...], width of the line].
  * walls: the skins in the side, {at, lean, list: [[x, y], ...], to}, from inside, wallFill: what lies outside each of them.
  * levels: [{name, id, z, hull: true or edge: [[x, half breadth], ...] or also outline: a form that is not the same on both sides, rooms, bare: no guns}, ...] per row of the sheet with the decks.
- * plates: armour [part, from, to, foot, top, mm, inset at the foot, inset at the top], deckPlates [part, from, to, height, mm, slope: [width, foot, inset at the foot]].
+ * plates: armour [part, from, to, foot, top, mm, inset at the foot, inset at the top], deckPlates [part, from, to, height, mm, slope: [width, foot, inset at the foot], 'low' if it lies under another one, half breadth by place if it does not reach the side].
  * sideRooms: more rooms like holds, off the middle and so only in the cross-section.
  * beside(x): what lies outside the shell on one side only, in the cross-section.
  * For liners: topHolds: rooms in the houses, like holds. furnish, across: what stands in a room by its fill, from the side and in the cross-section. funnelMarks: rings on the funnels
@@ -147,7 +147,7 @@ export function steelDraw(ship){
       const z=lineAt(list,x);if(z<low+.3||z>top-.5)continue
       const e=W(z);inner.push(part(id,line([[-e,z],[e,z]],{w,c:w>.9?BOOT:INK})))
     }
-    for(const [id,a,b,z,mm,slope] of deckPlates)if(x>=a&&x<=b){const e=edge&&!slope&&walls.at(-1).to>=z?W(z):W(z),t=Math.max(.06,mm/1000);inner.push(part(id,slope?[area([[-e+slope[0],z],[e-slope[0],z],[e-slope[0],z-t],[-e+slope[0],z-t]],BOOT,thin),both(s=>area([[s*(e-slope[0]),z],[s*(W(slope[1])-(slope[2]||0)),slope[1]],[s*(W(slope[1])-(slope[2]||0)),slope[1]-t],[s*(e-slope[0]),z-t]],BOOT,thin))]:area([[-e,z],[e,z],[e,z-t],[-e,z-t]],BOOT,thin)))}
+    for(const [id,a,b,z,mm,slope,,reach] of deckPlates)if(x>=a&&x<=b){const e=Math.min(W(z),reach?.(x)??99),t=Math.max(.06,mm/1000);inner.push(part(id,slope?[area([[-e+slope[0],z],[e-slope[0],z],[e-slope[0],z-t],[-e+slope[0],z-t]],BOOT,thin),both(s=>area([[s*(e-slope[0]),z],[s*(W(slope[1])-(slope[2]||0)),slope[1]],[s*(W(slope[1])-(slope[2]||0)),slope[1]-t],[s*(e-slope[0]),z-t]],BOOT,thin))]:area([[-e,z],[e,z],[e,z-t],[-e,z-t]],BOOT,thin)))}
     const inset=(v,z)=>typeof v==='function'?Math.max(0,W(z)-v(x,z)):v
     for(const [id,a,b,z,z2,mm,low1=0,low2=0,,mm2=mm] of plates)if(x>=a&&x<=b&&z2>low){const y1=W(Math.max(z,low+.1))-inset(low1,z),y2=W(z2)-inset(low2,z2);inner.push(part(id,both(s=>area([[s*y1,Math.max(z,low)],[s*y2,z2],[s*(y2-mm/1000),z2],[s*(y1-mm2/1000),Math.max(z,low)]],BOOT,thin))))}
     inner.push(part('crew',(ship.bunks||[]).filter(b=>x>b[0]&&x<b[1]).map(([,,z])=>both(s=>span(gun?gun.d[1]*.55:1.6,Math.max(0,W(z)-1.6),2.2).map(y=>[line([[s*y,z],[s*y,z+1.8]],{w:.3}),box(s*y-.6,z+.45,s*y+.6,z+.6,'#e6cfa3',{w:.25}),box(s*y-.6,z+1.25,s*y+.6,z+1.4,'#e6cfa3',{w:.25})])))))
@@ -242,7 +242,7 @@ export function steelDraw(ship){
       many(forms.filter(f=>f.how==null).map(f=>[[f.edge[0][0],f.z],[f.edge[0][0],f.z2],[f.edge.at(-1)[0],f.z2],[f.edge.at(-1)[0],f.z],[f.edge[0][0],f.z]]).concat(funnels.map(f=>[[f.x-f.l/2,f.foot],[f.x+f.rake-f.l/2,f.top],[f.x+f.rake+f.l/2,f.top],[f.x+f.l/2,f.foot]])),{w:.35,c:DIM}),
       (ship.boxes||[]).map(([id,a,b,z,z2,mm])=>part(id,box(a,z,b,z2,shade(mm),{w:.5}),sign((a+b)/2,(z+z2)/2,mm,Math.min(14,(b-a)*22/String(mm).length,(z2-z)*9)))),
       `<g transform="translate(0 ${n((m+2.5)*10)})">${[area(mirror(along(waterHalf,h.from,h.to,2)),PAPER,{w:.7}),
-        deckSet.map(([id,a,b,z,mm])=>part(id,area(mirror(along(x=>Math.max(0,waterHalf(x)-.2),Math.max(a,h.from),Math.min(b,h.to),2)),shade(mm),{w:.6}),words(clear(a,b),-.5,mm,{s:Math.min(17,(b-a)*6),c:mm>=140?'#fff':INK}))),
+        deckSet.map(([id,a,b,z,mm,,,reach])=>part(id,area(mirror(along(x=>Math.max(0,reach?.(x)??waterHalf(x)-.2),Math.max(a,h.from),Math.min(b,h.to),2)),shade(mm),{w:.6}),words(clear(a,b),-.5,mm,{s:Math.min(17,(b-a)*6),c:mm>=140?'#fff':INK}))),
         walls.length&&ship.thick.torpedo?part('torpedo',many(both(s=>walls[ship.torpedoWall||0].list.map(([x,y])=>[x,s*y])),{w:1.2,c:BOOT}),words(L*.42,-waterHalf(L*.42)+1.6,ship.thick.torpedo,{s:14})):'',
         main.map((g,i)=>part('barbette',ring(g.x,0,pits.find(p=>p.gun===i)?.r||g.d[1]/2,{f:shade(200),w:.5}),ring(g.x,0,(pits.find(p=>p.gun===i)?.r||g.d[1]/2)-.3,{f:PAPER,w:.4}))),
         [[320,'300 mm +'],[220,'200 +'],[145,'140 +'],[110,'100 +'],[80,'60 +'],[20,'20 +']].map(([mm,t],i)=>[box(L*.2+i*25,-m+2.6,L*.2+5+i*25,-m+.1,shade(mm),{w:.5}),words(L*.2+6+i*25,-m+.5,t,{s:18,anchor:'start'})])
