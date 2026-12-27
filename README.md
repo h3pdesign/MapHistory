@@ -212,7 +212,11 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 ## Sources and licences
 
-© 2026 Hilthart Pedersen for the design, texts and code of Orbiseum. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views. The main ones are:
+© 2026 Hilthart Pedersen for the design, texts and code of Orbiseum. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views.
+
+Created with the help of [Claude Code](https://claude.com/claude-code) (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.
+
+The main sources are:
 
 | Source | Used for | Licence |
 | --- | --- | --- |
