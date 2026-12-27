@@ -106,7 +106,7 @@ struct QuestionsTV: View {
         Reading {
             Text(tr("Method and sources","Methode und Quellen")).font(.story(44))
             Text(tr(data.method))
-            Text("github.com/h3pdesign/MapHistory · forschungsfragen").foregroundStyle(Color.quiet)
+            Text("github.com/h3pdesign/Orbiseum · forschungsfragen").foregroundStyle(Color.quiet)
         }
         ForEach(data.sources,id:\.self) { source in Reading {Text(source)} }
     }
