@@ -3903,3 +3903,220 @@
 1945-04-09 | Damaged by a kamikaze attack off Okinawa | Vor Okinawa bei einem Kamikaze-Angriff beschädigt
 1954-12 | @reserve
 1956-11-03 | @sold
+
+# Famous submarines, destroyers and boats
+@nautilusorg https://ussnautilus.org/the-turtle/ Submarine Force Museum, The Turtle
+@gsh https://geschichte-s-h.de/brandtaucher/ Gesellschaft für Schleswig-Holsteinische Geschichte, Brandtaucher
+@nhhun https://www.history.navy.mil/research/histories/ship-histories/confederate_ships/h-l-hunley.html Naval History and Heritage Command, H. L. Hunley
+@uspro https://www.usni.org/magazines/proceedings/2007/april/our-archive-uss-holland-ss-1 Proceedings, USS Holland
+@neu9 https://naval-encyclopedia.com/ww1/germany/u9-class.php Naval Encyclopedia, U 9 class
+@neu31 https://naval-encyclopedia.com/ww1/germany/u-31-class.php Naval Encyclopedia, U 31 class
+@rne11 https://rnsubs.co.uk/boats/subs/e-class/e11.html Barrow Submariners Association, HMS E11
+@rnuph https://rnsubs.co.uk/boats/subs/u-class/upholder.html Barrow Submariners Association, HMS Upholder
+@dwah https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wahoo-i.html Dictionary of American Naval Fighting Ships, Wahoo
+@npsur https://www.navypedia.org/ships/france/fr_ss_surcouf.htm Navypedia, Surcouf
+@npb1 https://www.navypedia.org/ships/japan/jap_ss_b1.htm Navypedia, B1 type submarines
+@npsto https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, STo type submarines
+@nps9 https://www.navypedia.org/ships/russia/ru_ss_sixbis.htm Navypedia, IX-bis series submarines
+@ubsc https://uboat.net/italian_submarines/boats/110 uboat.net, Scirè
+@rnorz https://rnsubs.co.uk/boats/subs/the-9th-foltilla/orzel.html Barrow Submariners Association, Orzeł
+@dgw https://www.history.navy.mil/research/histories/ship-histories/danfs/g/george-washington-iii.html Dictionary of American Naval Fighting Ships, George Washington
+@npk19 https://www.navypedia.org/ships/russia/ru_ss_k19.htm Navypedia, K-19
+@rncon https://rnsubs.co.uk/index.php?PageID=925 Barrow Submariners Association, HMS Conqueror
+@npkur https://www.navypedia.org/ships/russia/ru_ss_k148.htm Navypedia, project 949A
+@bw212 https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/u-boot-klasse-212-a Bundeswehr, U-Boot-Klasse 212 A
+@ne26 https://naval-encyclopedia.com/ww1/uk/26-knotters.php Naval Encyclopedia, the 26-knotters
+@dward https://www.history.navy.mil/research/histories/ship-histories/danfs/w/ward.html Dictionary of American Naval Fighting Ships, Ward
+@hwcam https://www.historyofwar.org/articles/weapons_USS_Buchanan_DD131_HMS_Campbeltown.html History of War, USS Buchanan and HMS Campbeltown
+@bncam https://www.beachesofnormandy.com/articles/The_greatest_raid_of_all/?id=d93d423bdd Beaches of Normandy Tours, The greatest raid of all
+@ubpio https://uboat.net/allies/warships/ship/5423.html uboat.net, ORP Piorun
+@pwpt https://pacificwrecks.com/ship/ptboat/PT-109.html Pacific Wrecks, PT-109
+@nemas https://naval-encyclopedia.com/ww1/italy/motoscafo-armato-silurante.php Naval Encyclopedia, MAS boats
+@nhmtb https://www.nationalhistoricships.org.uk/register/486/mtb-102 National Historic Ships, MTB 102
+
+= turtle nautilusorg
+1775 | Built by David Bushnell at Westbrook in Connecticut | Von David Bushnell in Westbrook in Connecticut gebaut
+1776-09-06..1776-09-07 | Ezra Lee attacks HMS Eagle off New York by night, the screw does not hold in her bottom | Ezra Lee greift nachts vor New York die HMS Eagle an, die Schraube fasst nicht in ihrem Boden
+
+= brandtaucher gsh
+1850-12-18 | @launch
+1851-02-01 | Sinks in Kiel harbour, the three men escape after about six hours | Sinkt im Kieler Hafen, die drei Männer entkommen nach etwa sechs Stunden
+1887-07-05 | Found again | Wiedergefunden
+1972 | Comes to the museum in Dresden | Kommt in das Museum in Dresden
+
+= h-l-hunley nhhun
+1863 | Built at Mobile | In Mobile gebaut
+1863-08-29 | Sinks at Charleston, five men die | Sinkt in Charleston, fünf Mann sterben
+1863-10-15 | Sinks again, Horace Hunley dies with the whole crew | Sinkt erneut, Horace Hunley stirbt mit der ganzen Besatzung
+1864-02-17 | Sinks USS Housatonic and does not return | Versenkt die USS Housatonic und kehrt nicht zurück
+1995-04 | Wreck found | Wrack gefunden
+2000-08-08 | Raised | Gehoben
+
+= holland uspro
+1897 | @launch
+1900-04-11 | Bought by the US Navy for 150,000 dollars | Für 150.000 Dollar von der US-Marine gekauft
+1900-10-12 | @commission
+1910-11-21 | @paid
+1913-06-18 | @sold
+
+= u-9-1910 neu9
+1910-02-22 | @launch
+1910-04-18 | @commission
+1914-09-22 | Sinks the cruisers Aboukir, Hogue and Cressy | Versenkt die Kreuzer Aboukir, Hogue und Cressy
+1914-10-15 | Sinks the cruiser Hawke | Versenkt den Kreuzer Hawke
+1919 | Broken up at Morecambe | In Morecambe abgebrochen
+
+= u-35-1914 neu31
+1914-04-18 | @launch
+1914-11-03 | @commission
+1915-11 | Lothar von Arnauld de la Perière takes command | Lothar von Arnauld de la Perière übernimmt das Kommando
+1919..1920 | Broken up at Blyth | In Blyth abgebrochen
+
+= e11 rne11
+1914-04-23 | @launch
+1914-09-19 | Completed | Fertiggestellt
+1915-05-18..1915-05-19 | Passes the Dardanelles under Martin Nasmith | Durchbricht unter Martin Nasmith die Dardanellen
+1915-08-08 | Sinks the battleship Barbaros Hayreddin | Versenkt das Linienschiff Barbaros Hayreddin
+1921-03 | Sold at Malta | In Malta verkauft
+
+= upholder rnuph
+1939-10-30 | @laid
+1940-10-31 | Completed | Fertiggestellt
+1941-09-18 | Sinks the troopships Neptunia and Oceania | Versenkt die Truppentransporter Neptunia und Oceania
+1942-04-14 | Lost off Tripoli with 33 men | Vor Tripolis mit 33 Mann verloren
+
+= wahoo dwah
+1941-06-28 | @laid
+1942-02-14 | @launch
+1942-05-15 | @commission
+1943-10-11 | Lost in La Pérouse Strait | In der La-Pérouse-Straße verloren
+2006-07-28 | Wreck found | Wrack gefunden
+
+= surcouf npsur
+1927-12 | @laid
+1929-10-18 | @launch
+1934-05 | Completed | Fertiggestellt
+1940-07-03 | Boarded by the British at Plymouth, four men die | In Plymouth von den Briten geentert, vier Mann sterben
+1941-12-24 | With the Free French at Saint-Pierre and Miquelon | Mit den Freien Franzosen vor Saint-Pierre und Miquelon
+1942-02-18..1942-02-19 | Lost in the Caribbean with 130 men | In der Karibik mit 130 Mann verloren
+
+= i-19 npb1
+1938-03-15 | @laid
+1939-09-16 | @launch
+1941-04-28 | Completed | Fertiggestellt
+1942-09-15 | Sinks the carrier Wasp, hits the North Carolina and the O’Brien | Versenkt den Träger Wasp, trifft die North Carolina und die O’Brien
+1943-11-25 | Sunk by USS Radford west of Makin | Westlich von Makin durch die USS Radford versenkt
+
+= i-400 npsto
+1943-01 | @laid
+1944-01-18 | @launch
+1944-12 | Completed | Fertiggestellt
+1945-06-12 | Attack on the Panama Canal called off | Angriff auf den Panamakanal abgesagt
+1945-08 | Surrendered | Übergeben
+1946-06-04 | Sunk by the US Navy off Oahu | Von der US-Marine vor Oahu versenkt
+2013-08 | Wreck found | Wrack gefunden
+
+= s-13-1941 nps9
+1938-10 | @laid
+1939-04-25 | @launch
+1941-07 | Completed | Fertiggestellt
+1945-01-30 | Sinks the Wilhelm Gustloff | Versenkt die Wilhelm Gustloff
+1945-02 | Sinks the Steuben | Versenkt die Steuben
+1956 | @struck
+
+= scire ubsc
+1937-01-30 | @laid
+1938-01-06 | @launch
+1938-04-25 | @commission
+1941-12-19 | Her divers disable HMS Valiant and HMS Queen Elizabeth at Alexandria | Ihre Taucher setzen in Alexandria die HMS Valiant und die HMS Queen Elizabeth außer Gefecht
+1942-08-10 | Sunk off Haifa by HMS Islay, 60 dead | Vor Haifa durch die HMS Islay versenkt, 60 Tote
+
+= orzel rnorz
+1936-08-14 | @laid
+1938-01-15 | @launch
+1939-02-02 | @commission
+1939-09-17..1939-09-18 | Escapes from internment at Tallinn | Flieht aus der Internierung in Tallinn
+1940-04-08 | Sinks the troopship Rio de Janeiro off Lillesand | Versenkt vor Lillesand den Truppentransporter Rio de Janeiro
+1940-05-23 | Leaves for her last patrol | Läuft zu ihrer letzten Fahrt aus
+
+= george-washington-1959 dgw
+1957-11-01 | @laid
+1959-06-09 | @launch
+1959-12-30 | @commission
+1960-07-20 | First launch of a Polaris missile from under water | Erster Start einer Polaris-Rakete unter Wasser
+1961-01-21 | Ends the first patrol after 66 days | Beendet nach 66 Tagen die erste Patrouille
+1985-01-24 | @paid
+
+= k-19 npk19
+1958-10-17 | @laid
+1959-10-11 | @launch
+1960-11-12 | Completed | Fertiggestellt
+1961-07-04 | The cooling of a reactor fails, eight men die within days | Die Kühlung eines Reaktors fällt aus, acht Mann sterben in wenigen Tagen
+1972 | A fire kills 28 men | Ein Brand tötet 28 Mann
+1990-04 | @struck
+
+= conqueror rncon
+1967-12-05 | @laid
+1969-08 | @launch
+1971-11-09 | @commission
+1982-05-02 | Sinks the Argentine cruiser General Belgrano | Versenkt den argentinischen Kreuzer General Belgrano
+1990-08-02 | @paid
+
+= kursk npkur
+1990-03-22 | @laid
+1994-05-16 | @launch
+1994-12-30 | Completed | Fertiggestellt
+2000-08-12 | Sinks in the Barents Sea after two explosions, 118 dead | Sinkt nach zwei Explosionen in der Barentssee, 118 Tote
+
+= u-31-2005 bw212
+2005-10-19 | @commission
+
+= havock ne26
+1892-07 | @laid
+1893-08-12 | @launch
+1893-10-28 | 26.78 knots on trials | 26,78 Knoten bei der Probefahrt
+1894-01 | Completed | Fertiggestellt
+1899..1900 | New boilers, now with three funnels | Neue Kessel, nun mit drei Schornsteinen
+1912-05-14 | @sold
+
+= ward dward
+1918-05-15 | @laid
+1918-06-01 | @launch
+1918-07-24 | @commission
+1941-12-07 | Sinks a midget submarine off Pearl Harbor | Versenkt vor Pearl Harbor ein Kleinst-U-Boot
+1943 | Rebuilt as a fast transport | Zum schnellen Transporter umgebaut
+1944-12-07 | Hit by a kamikaze in Ormoc Bay and sunk by USS O’Brien | In der Bucht von Ormoc von einem Kamikaze getroffen und von der USS O’Brien versenkt
+
+= campbeltown hwcam
+1918-06-29 | @laid
+1919-01-02 | @launch
+1919-01-20 | Commissioned as USS Buchanan | Als USS Buchanan in Dienst gestellt
+1940-09-09 | Handed over to the Royal Navy | An die Royal Navy übergeben
+1942-03-28 | Rams the dock gate at Saint-Nazaire at 1:34 and explodes about noon | Rammt um 1:34 Uhr das Docktor von Saint-Nazaire und explodiert gegen Mittag | bncam
+
+= piorun ubpio
+1939-07-26 | Laid down as HMS Nerissa | Als HMS Nerissa auf Kiel gelegt
+1940-05-07 | @launch
+1940-11-04 | Commissioned by the Polish navy | Von der polnischen Marine in Dienst gestellt
+1941-05-26 | Finds the Bismarck and keeps in contact for about an hour | Findet die Bismarck und hält etwa eine Stunde Fühlung
+1944-06 | In the fight off the Île de Batz | Im Gefecht vor der Île de Batz
+1946 | Given back to Britain, now HMS Noble | An Großbritannien zurückgegeben, nun HMS Noble
+1955-12 | Broken up at Dunston | In Dunston abgebrochen
+
+= pt-109 pwpt
+1942-03-04 | @laid
+1942-06-20 | @launch
+1942-07-19 | Completed | Fertiggestellt
+1943-08-02 | Cut in two by the destroyer Amagiri in Blackett Strait | In der Blackett-Straße vom Zerstörer Amagiri durchschnitten
+1943-08-08 | The survivors are rescued | Die Überlebenden werden gerettet
+2002-05 | Robert Ballard finds a torpedo tube of the boat | Robert Ballard findet ein Torpedorohr des Boots
+
+= mas-15 nemas
+1916 | Built at Venice | In Venedig gebaut
+1918-06-10 | Luigi Rizzo sinks the battleship Szent István off Premuda | Luigi Rizzo versenkt vor Premuda das Schlachtschiff Szent István
+1936 | Shown in the Vittoriano at Rome | Im Vittoriano in Rom ausgestellt
+
+= mtb-102 nhmtb
+1937 | Built by Vosper at Portsmouth | Von Vosper in Portsmouth gebaut
+1940-05..1940-06 | Eight crossings to Dunkirk, flagship of Admiral Wake-Walker | Acht Fahrten nach Dünkirchen, Flaggschiff von Admiral Wake-Walker
+1943 | Handed to the army and named Vimy | An die Armee übergeben und Vimy genannt

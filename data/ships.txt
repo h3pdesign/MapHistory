@@ -239,6 +239,13 @@ rig Three masts, square sails and a lateen mizzen | Drei Masten, Rahsegel und ei
 en Around 1600 the Dutch sailed everywhere: Barentsz into the ice of Novaya Zemlya, Houtman to Java, Van Noort round the world, Le Maire past Cape Horn. Their ships were plain, roomy and cheap to sail.
 de Um 1600 fuhren die Niederländer überallhin: Barentsz ins Eis von Nowaja Semlja, Houtman nach Java, Van Noort um die Welt, Le Maire um Kap Hoorn. Ihre Schiffe waren schlicht, geräumig und mit wenig Leuten zu segeln.
 
+= duyfken | sail | netherlands
+rig Three masts, square sails and one lateen sail | Drei Masten, Rahsegel und ein Lateinersegel
+en The Duyfken, the little dove, was a small ship of about 60 tons. Under Willem Janszoon she reached the north of Australia early in 1606 and charted some 300 kilometres of the coast of Cape York. A replica was launched at Fremantle in 1999.
+de Die Duyfken, das Täubchen, war ein kleines Schiff von etwa 60 Tonnen. Unter Willem Janszoon erreichte sie Anfang 1606 den Norden Australiens und kartierte rund 300 Kilometer der Küste von Kap York. 1999 lief in Fremantle ein Nachbau vom Stapel.
+look Measures of the replica, as no plan of the ship is known. | Maße des Nachbaus, denn ein Plan des Schiffs ist nicht bekannt.
+see https://www.sea.museum/en/whats-on/our-fleet/duyfken Australian National Maritime Museum, Duyfken
+
 = *indiaman | sail | netherlands
 rig Three masts, 24 to 40 guns | Drei Masten, 24 bis 40 Kanonen
 crew 200 to 300 | 200 bis 300
@@ -277,6 +284,15 @@ crew About 400, few of whom survived the voyage | Etwa 400, von denen nur wenige
 fate Broken up in 1769 | 1769 abgewrackt
 en George Anson sailed round the world in the Centurion from 1740 to 1744. Scurvy and storms killed most of the men who had left with his squadron. Off the Philippines he took the treasure ship from Acapulco with more than a million pieces of eight.
 de George Anson umsegelte mit der Centurion von 1740 bis 1744 die Erde. Skorbut und Stürme töteten die meisten Männer seines Geschwaders. Vor den Philippinen nahm er das Schatzschiff aus Acapulco mit mehr als einer Million Silberpesos.
+
+= stgabriel | small | russia
+built 1728 | Lower Kamchatka | Untere Kamtschatka
+rig Mainmast with square sails, small mizzen | Großmast mit Rahsegeln, kleiner Besan
+crew 44 | 44
+en Bering’s men built the St Gabriel on the Kamchatka river, with ropes and iron hauled across Siberia. In summer 1728 she sailed through the strait between Asia and America. Fog hid the American shore. In 1732 Gvozdev reached Alaska in her.
+de Berings Leute bauten die St. Gabriel am Fluss Kamtschatka, mit Tauen und Eisen, die sie durch Sibirien geschleppt hatten. Im Sommer 1728 fuhr sie durch die Meerenge zwischen Asien und Amerika. Nebel verbarg das amerikanische Ufer. 1732 erreichte Gwosdew mit ihr Alaska.
+unsure part
+see https://runeberg.org/vjberingen/0051.html Peter Lauridsen, Vitus Bering
 
 = packet | small | russia
 built 1740 | Okhotsk | Ochotsk
@@ -807,6 +823,15 @@ crew About 105 | Etwa 105
 fate Museum ship in Groton | Museumsschiff in Groton
 en The first submarine with a nuclear engine could stay under water for weeks. On 3 August 1958 she passed under the ice at the North Pole, the first ship ever to reach it.
 de Das erste Unterseeboot mit Kernantrieb konnte wochenlang unter Wasser bleiben. Am 3. August 1958 fuhr es unter dem Eis am Nordpol hindurch, als erstes Schiff überhaupt.
+
+= triton | steam | usa
+built 1959 | Groton, Connecticut | Groton, Connecticut
+rig Two nuclear reactors and steam turbines | Zwei Kernreaktoren und Dampfturbinen
+crew 159 by design | 159 nach Entwurf
+fate Out of service in 1969, later broken up | 1969 außer Dienst, später abgewrackt
+en From February to May 1960 the Triton sailed round the world under water, on the track of Magellan. Captain Edward Beach started and ended the circle at the rocks of St Peter and St Paul in the Atlantic. She was built to watch the sky with a large radar.
+de Von Februar bis Mai 1960 fuhr die Triton unter Wasser um die Welt, auf der Bahn Magellans. Kapitän Edward Beach begann und schloss den Kreis bei den Felsen von St. Peter und St. Paul im Atlantik. Gebaut war sie, um mit einem großen Radar den Himmel zu überwachen.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/t/triton-v.html US Navy, Dictionary of American Naval Fighting Ships, Triton
 
 = trieste | boat | usa
 built 1953 | Castellammare di Stabia | Castellammare di Stabia
@@ -2248,6 +2273,316 @@ de Roskilde 6 ist mit etwa 36 Metern das längste Wikingerschiff, das bisher gef
 look Only the bottom survives. Breadth and number of oars are the museum’s first estimates, and the upper hull, shields and sail are drawn after other longships. | Nur der Boden ist erhalten. Breite und Zahl der Riemen sind erste Schätzungen des Museums, oberer Rumpf, Schilde und Segel folgen anderen Langschiffen.
 see https://www.vikingeskibsmuseet.dk/en/professions/education/the-longships/findings-of-longships-from-the-viking-age/roskilde-6 Viking Ship Museum Roskilde, Roskilde 6
 
+# Famous submarines, destroyers and boats that are in no battle of the app. Models: src/famousCraft.js
+
+= steel:Turtle | submarine | usa | 1776
+model turtle76
+built 1775 | Westbrook, Connecticut | Westbrook, Connecticut
+rig Two screws turned by hand, a mine on a line | Zwei handgedrehte Schrauben, eine Mine an der Leine
+crew 1 | 1
+fate Lost near Fort Lee in 1776, when the British sank the sloop that carried her | 1776 bei Fort Lee verloren, als die Briten die Schaluppe versenkten, die sie trug
+en The first submarine that went to war was an egg of oak with iron hoops. One man sat inside, let in water to dive and turned the screws himself. In September 1776 Ezra Lee came under the British flagship off New York but could not fix his mine. It drifted away and exploded.
+de Das erste Unterseeboot, das in den Krieg zog, war ein Ei aus Eiche mit Eisenreifen. Ein Mann saß darin, ließ zum Tauchen Wasser ein und drehte die Schrauben selbst. Im September 1776 kam Ezra Lee vor New York unter das britische Flaggschiff, konnte seine Mine aber nicht befestigen. Sie trieb davon und explodierte.
+look No plan survives. Shape and size follow descriptions and later replicas. | Kein Plan ist erhalten. Form und Größe folgen Beschreibungen und späteren Nachbauten.
+see https://ussnautilus.org/the-turtle/ Submarine Force Museum, The Turtle
+see https://connecticuthistory.org/david-bushnell-and-his-revolutionary-submarine/ ConnecticutHistory.org, David Bushnell and his revolutionary submarine
+
+= steel:Brandtaucher | submarine | holstein | 1851
+model brandtaucher holstein
+built 1850 | Kiel, Schweffel & Howaldt, design by Wilhelm Bauer | Kiel, Schweffel & Howaldt, Entwurf von Wilhelm Bauer
+rig One screw, turned by two men with a hand wheel | Eine Schraube, von zwei Männern mit einem Handrad gedreht
+crew 3 | 3
+fate In the military history museum in Dresden | Im Militärhistorischen Museum in Dresden
+en Wilhelm Bauer wanted to break the Danish blockade of Schleswig-Holstein from below. On a deep dive in Kiel harbour the thin hull gave way. Bauer waited with his two men until the pressure inside let them open the hatch, and all three came up alive. She is the oldest submarine that survives.
+de Wilhelm Bauer wollte die dänische Blockade Schleswig-Holsteins von unten brechen. Bei einem tiefen Tauchgang im Kieler Hafen gab der dünne Rumpf nach. Bauer wartete mit seinen beiden Männern, bis der Druck im Inneren die Luke freigab, und alle drei kamen lebend nach oben. Sie ist das älteste erhaltene Unterseeboot.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://geschichte-s-h.de/brandtaucher/ Gesellschaft für Schleswig-Holsteinische Geschichte, Brandtaucher
+
+= steel:H. L. Hunley | submarine | confederate | 1864
+model hunley confederate
+built 1863 | Mobile, Park & Lyons | Mobile, Park & Lyons
+rig One screw, turned by the crew with a long crank. A charge on a spar | Eine Schraube, von der Mannschaft mit einer langen Kurbel gedreht. Eine Sprengladung an einer Stange
+crew 8 | 8
+fate In the Warren Lasch Conservation Center, North Charleston | Im Warren Lasch Conservation Center, North Charleston
+en The Hunley was the first submarine that sank a warship. She had already drowned two crews when eight men took her out of Charleston on 17 February 1864. Their charge sank the Housatonic, and five sailors died. The boat never came back. She was found in 1995 with her crew still inside.
+de Die Hunley war das erste Unterseeboot, das ein Kriegsschiff versenkte. Zwei Mannschaften waren schon in ihr ertrunken, als acht Männer am 17. Februar 1864 aus Charleston ausliefen. Ihre Ladung versenkte die Housatonic, fünf Seeleute starben. Das Boot kam nie zurück. 1995 wurde es mit seiner Mannschaft gefunden.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.history.navy.mil/research/histories/ship-histories/confederate_ships/h-l-hunley.html Naval History and Heritage Command, H. L. Hunley
+see https://encyclopediaofalabama.org/article/h-l-hunley/ Encyclopedia of Alabama, H. L. Hunley
+
+= steel:Holland | submarine | usa | 1900
+model holland1900 usa
+built 1897 | Elizabeth, New Jersey, design by John P. Holland | Elizabeth, New Jersey, Entwurf von John P. Holland
+rig Petrol engine above water, electric motor below. One torpedo tube and a dynamite gun | Benzinmotor über Wasser, Elektromotor unter Wasser. Ein Torpedorohr und eine Dynamitkanone
+crew 7 | 7
+fate Shown for some years, broken up about 1932 | Einige Jahre ausgestellt, um 1932 abgebrochen
+en The Irish-born teacher John Philip Holland built boat after boat before one satisfied the navy. She ran on petrol at the surface and on batteries below, and she dived by steering down. Most submarines of the next fifty years worked in much the same way.
+de Der in Irland geborene Lehrer John Philip Holland baute Boot um Boot, bis eines die Marine überzeugte. Über Wasser lief es mit Benzin, darunter mit Batterien, und es tauchte, indem es nach unten steuerte. Ganz ähnlich arbeiteten die meisten U-Boote der nächsten fünfzig Jahre.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.usni.org/magazines/proceedings/2007/april/our-archive-uss-holland-ss-1 Proceedings, USS Holland
+see https://www.globalsecurity.org/military/systems/ship/ss-1-specs.htm GlobalSecurity.org, SS-1 Holland
+
+= steel:U 9 | submarine | germany | 1910
+model u9 germanWar
+built 1910 | Danzig, imperial yard | Danzig, Kaiserliche Werft
+rig Paraffin engines and electric motors. Four 45 cm torpedo tubes | Petroleummotoren und Elektromotoren. Vier 45-cm-Torpedorohre
+crew About 29 | Etwa 29
+fate Broken up at Morecambe in 1919 | 1919 in Morecambe abgebrochen
+en On 22 September 1914 Otto Weddigen sank three British armoured cruisers within about an hour and a half, because each stopped to help the last. About 1,450 men died. Until that morning few admirals had taken submarines seriously. The tall pipe behind the tower let out the smoke of her engines and folded down before a dive.
+de Am 22. September 1914 versenkte Otto Weddigen in etwa anderthalb Stunden drei britische Panzerkreuzer, weil jeder anhielt, um dem vorigen zu helfen. Etwa 1450 Mann starben. Bis zu diesem Morgen hatten wenige Admirale U-Boote ernst genommen. Das hohe Rohr hinter dem Turm führte die Abgase der Motoren ab und wurde vor dem Tauchen umgelegt.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://naval-encyclopedia.com/ww1/germany/u9-class.php Naval Encyclopedia, U 9 class
+
+= steel:U 35 | submarine | germany | 1914
+model u35 germanWar
+built 1914 | Kiel, Germaniawerft | Kiel, Germaniawerft
+rig Diesel engines and electric motors. Four torpedo tubes, one 8.8 cm gun | Dieselmotoren und Elektromotoren. Vier Torpedorohre, ein 8,8-cm-Geschütz
+crew 35 | 35
+fate Handed over to Britain and broken up at Blyth | An Großbritannien übergeben und in Blyth abgebrochen
+en No submarine sank more ships: more than 220 of them, over half a million tons, most in the Mediterranean. Her best known commander, Lothar von Arnauld de la Perière, usually stopped steamers with the gun, let the crews take to the boats and then sank the ships.
+de Kein Unterseeboot versenkte mehr Schiffe: über 220 mit mehr als einer halben Million Tonnen, die meisten im Mittelmeer. Ihr bekanntester Kommandant, Lothar von Arnauld de la Perière, hielt Dampfer meist mit dem Geschütz an, ließ die Mannschaften in die Boote gehen und versenkte dann die Schiffe.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://naval-encyclopedia.com/ww1/germany/u-31-class.php Naval Encyclopedia, U 31 class
+
+= steel:E11 | submarine | britain | 1914
+model e11 white
+built 1914 | Barrow, Vickers | Barrow, Vickers
+rig Diesel engines and electric motors. Five 45 cm torpedo tubes | Dieselmotoren und Elektromotoren. Fünf 45-cm-Torpedorohre
+crew 31 | 31
+fate Sold at Malta in 1921 | 1921 in Malta verkauft
+en In May 1915 Martin Nasmith took E11 past the mines and nets of the Dardanelles into the Sea of Marmara. On her patrols there she sank more than 80 vessels, among them an old battleship, and stopped much of the traffic to the Turkish army at Gallipoli. Nasmith received the Victoria Cross.
+de Im Mai 1915 führte Martin Nasmith E11 an den Minen und Netzen der Dardanellen vorbei ins Marmarameer. Auf ihren Fahrten dort versenkte sie mehr als 80 Fahrzeuge, darunter ein altes Linienschiff, und störte den Nachschub der türkischen Armee auf Gallipoli. Nasmith erhielt das Victoria Cross.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://rnsubs.co.uk/boats/subs/e-class/e11.html Barrow Submariners Association, HMS E11
+see https://www.navypedia.org/ships/uk/brit_ss_e1.htm Navypedia, E class submarines
+
+= steel:Upholder | submarine | britain | 1940
+model upholder white
+built 1940 | Barrow, Vickers-Armstrongs | Barrow, Vickers-Armstrongs
+rig Diesel-electric. Four torpedo tubes, one 3 inch gun | Dieselelektrisch. Vier Torpedorohre, ein 7,6-cm-Geschütz
+crew 33 | 33
+fate Lost off Tripoli on 14 April 1942, cause not certain | Am 14. April 1942 vor Tripolis verloren, Ursache nicht sicher
+en From Malta the small Upholder fought the convoys to Rommel’s army. Under David Wanklyn she sank almost 130,000 tons, among it two large troopships in one night, a destroyer and submarines. No other British submarine of the war sank as much. In April 1942 she did not return.
+de Von Malta aus bekämpfte die kleine Upholder die Geleitzüge zu Rommels Armee. Unter David Wanklyn versenkte sie fast 130.000 Tonnen, darunter zwei große Truppentransporter in einer Nacht, einen Zerstörer und Unterseeboote. Kein anderes britisches Unterseeboot des Krieges versenkte so viel. Im April 1942 kehrte sie nicht zurück.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://rnsubs.co.uk/boats/subs/u-class/upholder.html Barrow Submariners Association, HMS Upholder
+
+= steel:Wahoo | submarine | usa | 1942
+model gato42 usa48
+built 1942 | Mare Island, navy yard | Mare Island, Marinewerft
+rig Diesel-electric. Ten torpedo tubes | Dieselelektrisch. Zehn Torpedorohre
+crew 60, later more | 60, später mehr
+fate Sunk in La Pérouse Strait on 11 October 1943 | Am 11. Oktober 1943 in der La-Pérouse-Straße versenkt
+en Submarines like the Wahoo cut Japan off from oil and food. Dudley Morton even took her into the harbour of Wewak, and his bold way of fighting changed the whole force. After the war 19 ships were credited to her. She was lost with all hands on the way out of the Sea of Japan.
+de Unterseeboote wie die Wahoo schnitten Japan von Öl und Nahrung ab. Dudley Morton fuhr mit ihr sogar in den Hafen von Wewak, und seine kühne Art zu kämpfen veränderte die ganze Waffe. Nach dem Krieg wurden ihr 19 Schiffe zuerkannt. Auf dem Weg aus dem Japanischen Meer ging sie mit allen Mann verloren.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wahoo-i.html Dictionary of American Naval Fighting Ships, Wahoo
+see https://www.oneternalpatrol.com/uss-wahoo-238-loss.htm On Eternal Patrol, The loss of USS Wahoo
+
+= steel:Surcouf | submarine | france | 1934
+model surcouf french
+built 1929 | Cherbourg, naval yard | Cherbourg, Marinewerft
+rig Diesel-electric. Two 20.3 cm guns, twelve torpedo tubes, one seaplane | Dieselelektrisch. Zwei 20,3-cm-Geschütze, zwölf Torpedorohre, ein Wasserflugzeug
+crew 118 | 118
+fate Lost in the Caribbean in February 1942, perhaps rammed by a freighter | Im Februar 1942 in der Karibik verloren, vielleicht von einem Frachter gerammt
+en The largest submarine of her time carried the guns of a heavy cruiser in a watertight turret and a small seaplane in a hangar behind the bridge. She was meant to hunt merchant ships far from home. After 1940 she sailed for the Free French, until she vanished with 130 men on the way to Panama.
+de Das größte Unterseeboot seiner Zeit trug die Geschütze eines Schweren Kreuzers in einem wasserdichten Turm und ein kleines Wasserflugzeug in einem Hangar hinter der Brücke. Es sollte fern der Heimat Handelsschiffe jagen. Nach 1940 fuhr es für die Freien Franzosen, bis es mit 130 Mann auf dem Weg nach Panama verschwand.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.navypedia.org/ships/france/fr_ss_surcouf.htm Navypedia, Surcouf
+see https://www.globalsecurity.org/military/world/europe/history/fs-surcouf.htm GlobalSecurity.org, Surcouf
+
+= steel:I-19 | submarine | japan | 1941
+model i19 japan
+built 1939 | Kobe, Mitsubishi | Kobe, Mitsubishi
+rig Diesel-electric. Six torpedo tubes, one seaplane on a catapult | Dieselelektrisch. Sechs Torpedorohre, ein Wasserflugzeug auf einem Katapult
+crew 101 | 101
+fate Sunk west of Makin on 25 November 1943, 105 dead | Am 25. November 1943 westlich von Makin versenkt, 105 Tote
+en On 15 September 1942 one salvo of six torpedoes did more damage than almost any other of the war. Some hit the aircraft carrier Wasp, which burnt and was lost. The others ran on for miles and struck the battleship North Carolina and the destroyer O’Brien.
+de Am 15. September 1942 richtete ein Fächer aus sechs Torpedos mehr Schaden an als fast jeder andere des Krieges. Einige trafen den Flugzeugträger Wasp, der ausbrannte und verloren ging. Die anderen liefen meilenweit weiter und trafen das Schlachtschiff North Carolina und den Zerstörer O’Brien.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.navypedia.org/ships/japan/jap_ss_b1.htm Navypedia, B1 type submarines
+see https://pacificwrecks.com/sub/I-19.html Pacific Wrecks, I-19
+
+= steel:I-400 | submarine | japan | 1944
+model i400 japan
+built 1944 | Kure, naval yard | Kure, Marinewerft
+rig Diesel-electric. Three Seiran bombers in a hangar, eight torpedo tubes | Dieselelektrisch. Drei Seiran-Bomber im Hangar, acht Torpedorohre
+crew 144 | 144
+fate Sunk by the US Navy off Oahu on 4 June 1946 | Am 4. Juni 1946 von der US-Marine vor Oahu versenkt
+en The I-400 was the largest submarine before the nuclear age. A watertight hangar held three bombers with folded wings, which a catapult threw off over the bow. They were to destroy the locks of the Panama Canal, but the plan was given up and the war ended before they fought.
+de Die I-400 war das größte Unterseeboot vor dem Atomzeitalter. In einem wasserdichten Hangar standen drei Bomber mit gefalteten Flügeln, die ein Katapult über den Bug schleuderte. Sie sollten die Schleusen des Panamakanals zerstören, doch der Plan wurde aufgegeben, und der Krieg endete, bevor sie kämpften.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, STo type submarines
+see https://www.soest.hawaii.edu/HURL/I-400.php Hawaii Undersea Research Laboratory, I-400
+
+= steel:S-13 | submarine | russia | 1941
+model s13
+built 1939 | Gorky, Krasnoye Sormovo | Gorki, Krasnoje Sormowo
+rig Diesel-electric. Six torpedo tubes, one 10 cm gun | Dieselelektrisch. Sechs Torpedorohre, ein 10-cm-Geschütz
+crew 46 | 46
+fate Struck from the list in 1956 | 1956 aus der Liste gestrichen
+en In the icy night of 30 January 1945 Alexander Marinesko torpedoed the liner Wilhelm Gustloff off Pomerania. She was crowded with refugees, wounded and soldiers. Between 6,000 and 9,000 people are thought to have died, more than in any other sinking. Days later the S-13 sank the Steuben with almost 4,000 aboard.
+de In der eisigen Nacht des 30. Januar 1945 torpedierte Alexander Marinesko vor Pommern den Dampfer Wilhelm Gustloff. Er war mit Flüchtlingen, Verwundeten und Soldaten überfüllt. Vermutlich starben 6000 bis 9000 Menschen, mehr als bei jedem anderen Schiffsuntergang. Tage später versenkte S-13 die Steuben mit fast 4000 Menschen an Bord.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_sixbis.htm Navypedia, IX-bis series submarines
+see https://www.nationalww2museum.org/war/articles/sinking-wilhelm-gustloff National WWII Museum, The sinking of the Wilhelm Gustloff
+
+= steel:Scirè | submarine | italy | 1938
+model scire italy1861
+built 1938 | La Spezia, OTO | La Spezia, OTO
+rig Diesel-electric. Three cylinders for manned torpedoes on deck | Dieselelektrisch. Drei Behälter für bemannte Torpedos an Deck
+fate Sunk off Haifa on 10 August 1942 | Am 10. August 1942 vor Haifa versenkt
+en Under Junio Valerio Borghese the Scirè carried manned torpedoes, slow craft that two divers rode, to the harbours of the enemy. On 19 December 1941 six divers entered Alexandria and laid charges under two British battleships, which were out of action for months. The gun was taken off to make room for the cylinders.
+de Unter Junio Valerio Borghese trug die Scirè bemannte Torpedos, langsame Fahrzeuge, auf denen zwei Taucher ritten, vor die Häfen des Gegners. Am 19. Dezember 1941 drangen sechs Taucher in Alexandria ein und legten Ladungen unter zwei britische Schlachtschiffe, die monatelang ausfielen. Für die Behälter wurde das Geschütz entfernt.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see http://www.sommergibili.com/scire.htm Sommergibili.com, Scirè
+
+= steel:Orzeł | submarine | poland | 1939
+model orzel
+built 1938 | Vlissingen, De Schelde | Vlissingen, De Schelde
+rig Diesel-electric. Twelve torpedo tubes, one 10.5 cm gun | Dieselelektrisch. Zwölf Torpedorohre, ein 10,5-cm-Geschütz
+crew 60 | 60
+fate Lost after 23 May 1940, cause unknown | Nach dem 23. Mai 1940 verloren, Ursache unbekannt
+en When Poland fell, neutral Estonia held the Orzeł at Tallinn. In the night her crew broke out, and after weeks at sea she reached Britain. On 8 April 1940 she sank a German troopship off Norway, a first sign of the invasion that began the next morning. She never returned from her last patrol.
+de Als Polen fiel, hielt das neutrale Estland die Orzeł in Tallinn fest. In der Nacht brach ihre Besatzung aus, und nach Wochen auf See erreichte sie Großbritannien. Am 8. April 1940 versenkte sie vor Norwegen einen deutschen Truppentransporter, ein erstes Zeichen für den Angriff am nächsten Morgen. Von ihrer letzten Fahrt kehrte sie nicht zurück.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://rnsubs.co.uk/boats/subs/the-9th-foltilla/orzel.html Barrow Submariners Association, Orzeł
+see https://ww2db.com/ship_spec.php?ship_id=255 World War II Database, Orzeł
+
+= steel:George Washington | submarine | usa | 1959
+model gwash
+built 1959 | Groton, Electric Boat | Groton, Electric Boat
+rig Nuclear reactor and turbines. 16 Polaris missiles | Kernreaktor und Turbinen. 16 Polaris-Raketen
+crew 120 | 120
+fate Taken out of service in 1985, broken up by 1998 | 1985 außer Dienst gestellt, bis 1998 abgebrochen
+en She was the first submarine that could carry ballistic nuclear missiles across the ocean and fire them from under water. The 16 Polaris rockets stood in two rows behind the sail. Hidden in the sea, such boats could answer any first strike, and so they became the core of deterrence.
+de Sie war das erste Unterseeboot, das ballistische Atomraketen über den Ozean tragen und unter Wasser abfeuern konnte. Die 16 Polaris-Raketen standen in zwei Reihen hinter dem Turm. Im Meer verborgen, konnten solche Boote jeden Erstschlag beantworten und wurden so zum Kern der Abschreckung.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/g/george-washington-iii.html Dictionary of American Naval Fighting Ships, George Washington
+
+= steel:K-19 | submarine | russia | 1961
+model k19
+built 1959 | Severodvinsk | Sewerodwinsk
+rig Two nuclear reactors. Three missiles in the sail | Zwei Kernreaktoren. Drei Raketen im Turm
+crew 104 | 104
+fate Struck from the list in 1990 | 1990 aus der Liste gestrichen
+en The first Soviet nuclear submarine with ballistic missiles was built in a hurry. On 4 July 1961 the cooling of a reactor failed at sea. Men went in without proper protection to lay a new pipe, saved the boat and died of the radiation. The three launching tubes stand in the long sail.
+de Das erste sowjetische Atom-U-Boot mit ballistischen Raketen wurde in Eile gebaut. Am 4. Juli 1961 fiel auf See die Kühlung eines Reaktors aus. Männer gingen ohne richtigen Schutz hinein, um eine neue Leitung zu legen, retteten das Boot und starben an der Strahlung. Die drei Startrohre stehen im langen Turm.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_k19.htm Navypedia, K-19
+
+= steel:Conqueror | submarine | britain | 1971
+model conqueror white
+built 1969 | Birkenhead, Cammell Laird | Birkenhead, Cammell Laird
+rig Nuclear reactor and turbines. Six torpedo tubes | Kernreaktor und Turbinen. Sechs Torpedorohre
+crew 103 | 103
+fate Taken out of service in 1990, laid up at Devonport | 1990 außer Dienst gestellt, aufgelegt in Devonport
+en On 2 May 1982, in the Falklands War, the Conqueror sank the cruiser General Belgrano with torpedoes, and 323 men died. She is the only nuclear submarine that has torpedoed a ship in war. The Argentine navy then kept its large ships near the coast.
+de Am 2. Mai 1982 versenkte die Conqueror im Falklandkrieg den Kreuzer General Belgrano mit Torpedos, 323 Mann starben. Sie ist das einzige Atom-U-Boot, das im Krieg ein Schiff torpediert hat. Die argentinische Marine hielt ihre großen Schiffe danach in Küstennähe.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+link phoenix-1938
+see https://rnsubs.co.uk/index.php?PageID=925 Barrow Submariners Association, HMS Conqueror
+see https://www.seaforces.org/marint/Royal-Navy/Submarine/Churchill-class.htm Seaforces, Churchill class
+
+= steel:Kursk | submarine | russia | 1994
+model kursk russian
+built 1994 | Severodvinsk | Sewerodwinsk
+rig Two nuclear reactors. 24 cruise missiles | Zwei Kernreaktoren. 24 Marschflugkörper
+crew 118 on her last voyage | 118 auf der letzten Fahrt
+fate Sank in the Barents Sea on 12 August 2000 | Am 12. August 2000 in der Barentssee gesunken
+en During an exercise a torpedo exploded in the bow of the Kursk, and about two minutes later others went up. She sank to 108 metres. The whole crew of 118 died, some of them only hours later in the stern. Foreign help was accepted late, and the grief of the families was seen around the world.
+de Bei einer Übung explodierte im Bug der Kursk ein Torpedo, etwa zwei Minuten später folgten andere. Sie sank auf 108 Meter Tiefe. Die ganze Besatzung von 118 Mann starb, einige erst Stunden später im Heck. Fremde Hilfe wurde erst spät angenommen, und die Trauer der Familien ging um die Welt.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.navypedia.org/ships/russia/ru_ss_k148.htm Navypedia, project 949A
+see https://bellona.org/news/nuclear-issues/accidents-and-incidents/2000-10-kursk-the-various-theories Bellona, Kursk, the various theories
+
+= steel:U 31 | submarine | germany | 2005
+model u212
+rig Diesel engine, electric motor and fuel cells. Six torpedo tubes | Dieselmotor, Elektromotor und Brennstoffzellen. Sechs Torpedorohre
+crew 28 | 28
+fate In service | Im Dienst
+en U 31 can draw her power under water from fuel cells that burn hydrogen with oxygen. They make almost no noise and need no air from above, so she can stay down for weeks without a reactor. The rudders form an X, which helps her in the shallow Baltic.
+de U 31 kann ihren Strom unter Wasser aus Brennstoffzellen gewinnen, die Wasserstoff mit Sauerstoff verbinden. Sie sind fast lautlos und brauchen keine Luft von oben, daher kann das Boot ohne Reaktor wochenlang getaucht bleiben. Die Ruder bilden ein X, das hilft in der flachen Ostsee.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/u-boot-klasse-212-a Bundeswehr, U-Boot-Klasse 212 A
+
+= steel:Havock | destroyer | britain | 1894
+model havock93 white
+built 1893 | Poplar, Yarrow | Poplar, Yarrow
+rig Steam engines, two screws, more than 26 knots | Dampfmaschinen, zwei Schrauben, über 26 Knoten
+crew 46 | 46
+fate Sold in 1912 | 1912 verkauft
+en Fast torpedo boats threatened every battle fleet, so the Royal Navy ordered larger and faster boats to destroy them. The Havock was the first. The curved deck at the bow let the sea run off. From such boats grew the destroyers of both World Wars.
+de Schnelle Torpedoboote bedrohten jede Schlachtflotte, daher bestellte die Royal Navy größere und schnellere Boote, um sie zu zerstören. Die Havock war das erste. Das gewölbte Deck am Bug ließ die See ablaufen. Aus solchen Booten wurden die Zerstörer beider Weltkriege.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://naval-encyclopedia.com/ww1/uk/26-knotters.php Naval Encyclopedia, the 26-knotters
+see https://www.battleships-cruisers.co.uk/hms_hornet.htm Battleships-Cruisers.co.uk, HMS Havock and Hornet
+
+= steel:Ward | destroyer | usa | 1941
+model ward18 usa48
+built 1918 | Mare Island, navy yard | Mare Island, Marinewerft
+rig Turbines, 35 knots. Four 4 inch guns, twelve torpedo tubes | Turbinen, 35 Knoten. Vier 10,2-cm-Geschütze, zwölf Torpedorohre
+fate Sunk in Ormoc Bay on 7 December 1944 | Am 7. Dezember 1944 in der Bucht von Ormoc gesunken
+en The Ward was on the slip for only 17 days. On 7 December 1941, about an hour before the air attack, she fired the first American shots of the war against Japan and sank a midget submarine off Pearl Harbor. Three years later to the day a kamikaze hit her. The captain who had to finish her off was William Outerbridge, who had commanded her that first morning.
+de Die Ward lag nur 17 Tage auf der Helling. Am 7. Dezember 1941, etwa eine Stunde vor dem Luftangriff, gab sie die ersten amerikanischen Schüsse des Krieges gegen Japan ab und versenkte vor Pearl Harbor ein Kleinst-U-Boot. Auf den Tag drei Jahre später traf sie ein Kamikaze. Der Kapitän, der ihr den Rest geben musste, war William Outerbridge, der sie an jenem ersten Morgen befehligt hatte.
+look The deck follows the plan of her sister Wickes in the US Navy’s Booklet of General Plans. Heights and rig follow photographs. | Das Deck folgt dem Plan ihres Schwesterschiffs Wickes im Booklet of General Plans der US-Marine. Höhen und Takelage folgen Fotografien.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/w/ward.html Dictionary of American Naval Fighting Ships, Ward
+
+= steel:Campbeltown | destroyer | britain | 1942
+model campbeltown42 white
+built 1919 | Bath, Bath Iron Works | Bath, Bath Iron Works
+rig Turbines. About 4.5 tons of explosives in the bow | Turbinen. Etwa 4,5 Tonnen Sprengstoff im Bug
+fate Blown up at Saint-Nazaire on 28 March 1942 | Am 28. März 1942 in Saint-Nazaire gesprengt
+en Only the dock at Saint-Nazaire could take the Tirpitz on the Atlantic coast. The old American destroyer lost two funnels and had the others cut askew to look like a German boat. She rammed the gate, and hours later her hidden charge tore it open. Of 612 men 169 died. The dock was useless for the rest of the war.
+de Nur das Dock von Saint-Nazaire konnte an der Atlantikküste die Tirpitz aufnehmen. Der alte amerikanische Zerstörer verlor zwei Schornsteine, die anderen wurden schräg geschnitten, damit er wie ein deutsches Boot aussah. Er rammte das Tor, Stunden später riss die verborgene Ladung es auf. Von 612 Mann starben 169. Das Dock war für den Rest des Krieges unbrauchbar.
+look The hull follows the plan of her sister Wickes. The changes for the raid follow photographs. | Der Rumpf folgt dem Plan ihres Schwesterschiffs Wickes. Die Umbauten für den Angriff folgen Fotografien.
+see https://www.historyofwar.org/articles/weapons_USS_Buchanan_DD131_HMS_Campbeltown.html History of War, USS Buchanan and HMS Campbeltown
+see https://www.beachesofnormandy.com/articles/The_greatest_raid_of_all/?id=d93d423bdd Beaches of Normandy Tours, The greatest raid of all
+
+= steel:Piorun | destroyer | poland | 1941
+model piorun40
+built 1940 | Clydebank, John Brown | Clydebank, John Brown
+rig Turbines, 36 knots. Six 12 cm guns | Turbinen, 36 Knoten. Sechs 12-cm-Geschütze
+crew About 200 | Etwa 200
+fate Broken up at Dunston in 1955 | 1955 in Dunston abgebrochen
+en The Polish navy sailed on from British ports after 1939. In the evening of 26 May 1941 the Piorun sighted the crippled Bismarck. Commander Eugeniusz Pławski closed in alone and exchanged fire with the battleship for about an hour. She later fought off Italy and Normandy, and after the war she went back to Britain.
+de Die polnische Marine fuhr nach 1939 von britischen Häfen aus weiter. Am Abend des 26. Mai 1941 sichtete die Piorun die manövrierunfähige Bismarck. Kommandant Eugeniusz Pławski lief allein näher heran und lieferte sich etwa eine Stunde lang ein Feuergefecht mit dem Schlachtschiff. Später kämpfte sie vor Italien und der Normandie, nach dem Krieg ging sie an Großbritannien zurück.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://uboat.net/allies/warships/ship/5423.html uboat.net, ORP Piorun
+see https://enumi.pl/en/articles/207/Piorun_Destroyer Enumi, Piorun destroyer
+
+= steel:PT 109 | coast | usa | 1943
+model pt109 usa48
+built 1942 | Bayonne, Elco | Bayonne, Elco
+rig Three petrol engines, about 40 knots. Four torpedoes | Drei Benzinmotoren, etwa 40 Knoten. Vier Torpedos
+crew 13 on her last night | 13 in der letzten Nacht
+fate Rammed in the Solomon Islands on 2 August 1943 | Am 2. August 1943 bei den Salomonen gerammt
+en The commander of this wooden boat was Lieutenant John F. Kennedy. After the collision, which killed two men, the others swam for hours to a small island, and Kennedy towed a burnt sailor with him. The islanders Eroni Kumana and Biuku Gasa found them and carried out their message.
+de Kommandant dieses Holzboots war Leutnant John F. Kennedy. Nach dem Zusammenstoß, bei dem zwei Mann starben, schwammen die anderen stundenlang zu einer kleinen Insel, und Kennedy zog einen verbrannten Matrosen mit. Die Inselbewohner Eroni Kumana und Biuku Gasa fanden sie und überbrachten ihre Nachricht.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://pacificwrecks.com/ship/ptboat/PT-109.html Pacific Wrecks, PT-109
+
+= steel:MAS 15 | coast | italy | 1918
+model mas15 italy1861
+built 1916 | Venice, SVAN | Venedig, SVAN
+rig Petrol engines, 25 knots. Two torpedoes | Benzinmotoren, 25 Knoten. Zwei Torpedos
+crew 8 | 8
+fate In the Vittoriano, Rome | Im Vittoriano, Rom
+en At dawn on 10 June 1918 Luigi Rizzo met the Austro-Hungarian fleet off the island of Premuda. His boat of 16 metres slipped between the escorts and hit the battleship Szent István with two torpedoes. She capsized before a film camera, and the breakout of the fleet was called off.
+de Im Morgengrauen des 10. Juni 1918 traf Luigi Rizzo vor der Insel Premuda auf die österreichisch-ungarische Flotte. Sein 16 Meter langes Boot schlüpfte zwischen den Sicherungsbooten hindurch und traf das Schlachtschiff Szent István mit zwei Torpedos. Es kenterte vor laufender Kamera, und der Ausbruch der Flotte wurde abgesagt.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://naval-encyclopedia.com/ww1/italy/motoscafo-armato-silurante.php Naval Encyclopedia, MAS boats
+
+= steel:MTB 102 | coast | britain | 1940
+model mtb102 white
+built 1937 | Portsmouth, Vosper | Portsmouth, Vosper
+rig Three petrol engines, 48 knots. Two torpedoes | Drei Benzinmotoren, 48 Knoten. Zwei Torpedos
+fate Preserved at Lowestoft | In Lowestoft erhalten
+en With 48 knots this boat was the fastest warship of its day in the Royal Navy. She crossed to Dunkirk eight times and served as flagship of Admiral Wake-Walker when his destroyer was gone. In 1944 she carried Churchill and Eisenhower past the ships that waited for D-Day.
+de Mit 48 Knoten war dieses Boot zu seiner Zeit das schnellste Kriegsschiff der Royal Navy. Es fuhr achtmal nach Dünkirchen und diente als Flaggschiff von Admiral Wake-Walker, als dessen Zerstörer verloren war. 1944 fuhr es Churchill und Eisenhower an den Schiffen vorbei, die auf den D-Day warteten.
+look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+see https://www.nationalhistoricships.org.uk/register/486/mtb-102 National Historic Ships, MTB 102
+
 = find:khufu | boat | egypt | -2560
 name Ship of King Khufu | Schiff des Königs Cheops
 rig Oars and steering oars, no mast | Riemen und Steuerriemen, kein Mast
@@ -2340,14 +2675,6 @@ de Lübeck legte das große Kriegsschiff 1565 für seinen Krieg gegen Schweden a
 look The ship measured 78.3 metres over all with her long beak. The hull of 62 metres and the number of masts are estimates. | Über alles maß das Schiff mit dem langen Galion 78,3 Meter. Der Rumpf von 62 Metern und die Zahl der Masten sind geschätzt.
 see https://www.arbeitskreis-historischer-schiffbau.de/mitglieder/modelle/adler-von-luebeck/ Arbeitskreis historischer Schiffbau, Adler von Lübeck
 unsure part
-
-= find:duyfken | sail | netherlands | 1606
-name Duyfken | Duyfken
-rig Three masts, square sails and one lateen sail | Drei Masten, Rahsegel und ein Lateinersegel
-en The Duyfken, the little dove, was a small ship of about 60 tons. Under Willem Janszoon she reached the north of Australia early in 1606 and charted some 300 kilometres of the coast of Cape York. A replica was launched at Fremantle in 1999.
-de Die Duyfken, das Täubchen, war ein kleines Schiff von etwa 60 Tonnen. Unter Willem Janszoon erreichte sie Anfang 1606 den Norden Australiens und kartierte rund 300 Kilometer der Küste von Kap York. 1999 lief in Fremantle ein Nachbau vom Stapel.
-look Measures of the replica, as no plan of the ship is known. | Maße des Nachbaus, denn ein Plan des Schiffs ist nicht bekannt.
-see https://www.sea.museum/en/whats-on/our-fleet/duyfken Australian National Maritime Museum, Duyfken
 
 = find:mayflower | sail | england | 1620
 name Mayflower | Mayflower

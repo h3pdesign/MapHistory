@@ -194,7 +194,7 @@ WWViennaBelvedere 16.381 48.192 Vienna~Wien
 WWBerlinChancery 13.383 52.512 Berlin
 WWWarsawGhettoWall 20.99 52.243 Warsaw Ghetto~Warschauer Ghetto
 WWBucharest41 26.10 44.44 Bucharest~Bukarest
-WWTripoli 13.19 32.89 Tripoli~Tripolis
+WWTripoli 13.183 32.8945 Tripoli~Tripolis
 WWSofia 23.32 42.70 Sofia
 WWBelgradePalace 20.47 44.81 Belgrade~Belgrad
 WWZagreb 15.98 45.81 Zagreb

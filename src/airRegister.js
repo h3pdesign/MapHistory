@@ -1,8 +1,10 @@
 import {craft,craftPicture,crewOf} from './aviationData.js'
 import {planePicture,planes} from './planeData.js'
+import {warPlanePicture,warPlanes} from './warPlaneData.js'
 import {navalPlanes} from './modelsData.js'
-import {drawings,navalFacts,otherVersion} from './navalPlaneData.js'
+import {drawings,navalFacts,otherVersion,poster} from './navalPlaneData.js'
 import {airEvents} from './airEvents.js'
+import {morePlanes} from './planes/more/data.js'
 import {modelDrawings,otherModel} from './planes/drawings.js'
 
 // Aircraft and airships for the register (src/shipRegister.js), in the shape of landModels in src/land/register.js. Texts and figures stay where their
@@ -19,6 +21,7 @@ const naval=['This is the small model that flies in the sea battle, with length 
 const measured=[['The outline is measured on a drawing of the U.S. Navy from the war (see the sources), which shows the type from three sides. Cockpit, engine and small parts are added after general knowledge of the type and simplified. Paint, letters and numbers show a typical aircraft, not a certain one.','Der Umriss ist nach einer Zeichnung der US-Marine aus dem Krieg gemessen (siehe Quellen), die das Muster von drei Seiten zeigt. Cockpit, Motor und kleine Teile sind nach allgemeiner Kenntnis des Musters ergänzt und vereinfacht. Anstrich, Buchstaben und Nummern zeigen ein typisches Flugzeug, kein bestimmtes.'],
   ['Length and span follow the sources. No free drawing of the type from all sides was found, so its outline follows general knowledge of the type. Paint, letters and numbers show a typical aircraft, not a certain one.','Länge und Spannweite folgen den Quellen. Eine freie Zeichnung des Musters von allen Seiten fand sich nicht, der Umriss folgt daher allgemeiner Kenntnis des Musters. Anstrich, Buchstaben und Nummern zeigen ein typisches Flugzeug, kein bestimmtes.'],
   ['The outline is measured on a drawing of the U.S. Navy from the war (see the sources) that shows another version of the type. Wings and details are adjusted to this one after general knowledge. Cockpit, engine and small parts are simplified. Paint, letters and numbers show a typical aircraft, not a certain one.','Der Umriss ist nach einer Zeichnung der US-Marine aus dem Krieg gemessen (siehe Quellen), die eine andere Ausführung zeigt. Flügel und Einzelheiten sind nach allgemeiner Kenntnis an diese angepasst. Cockpit, Motor und kleine Teile sind vereinfacht. Anstrich, Buchstaben und Nummern zeigen ein typisches Flugzeug, kein bestimmtes.']]
+const war=['Length and span follow the sources, all other measures general knowledge of the type and the eye. '+plain[0],'Länge und Spannweite folgen den Quellen, alle anderen Maße allgemeiner Kenntnis des Musters und dem Augenmaß. '+plain[1]]
 const ships=['The model follows the published length and diameter and photographs. Small parts are simplified.','Das Modell folgt der veröffentlichten Länge, dem Durchmesser und Fotos. Kleine Teile sind vereinfacht.']
 const later=[' It is the night fighter Ju 88 G with radial engines; engines and guns in the table are those of an earlier version.',' Es ist der Nachtjäger Ju 88 G mit Sternmotoren; Motoren und Bewaffnung in der Tabelle sind die einer früheren Ausführung.']
 const shape=(id,plain)=>id in modelDrawings?measured[otherModel.includes(id)?2:modelDrawings[id]?0:1].map((s,i)=>id==='ju88'?s+later[i]:s):plain,withDrawing=p=>named(modelDrawings[p.id]?[...p.links,modelDrawings[p.id]]:p.links)
@@ -26,13 +29,17 @@ const german=(look,c,year)=>c==='germany'&&year>1934?look.map((s,i)=>s+crosses[i
 const known=events=>({events,german:Object.fromEntries((events||[]).map(e=>[e,airEvents[e]]))})
 const named=list=>list.map(([name,url])=>[[name].flat(),url])
 
-/** The aircraft of the early aviation, of the bombing war and of the sea battles. */
+/** The aircraft of the early aviation, of the First World War, of the bombing war and of the sea battles. */
 export const planeModels=[
   ...craft.map(p=>({id:'air-'+p.id,n:[p.name,p.german||p.name],c:lands[p.id],k:kindOf[p.group],y:p.year,a:'ă',type:p.role,picture:craftPicture(p.id),
     land:{air:true,facts:p,text:p.text,...known(p.event&&[p.event]),sources:withDrawing(p),look:german(shape(p.id,early),lands[p.id],p.year),
       links:[...crewOf(p.id).map(f=>[[f.name,f.german||f.name],'#history?area=ă&aviation='+f.id]),p.trip&&[['Follow the flight stop by stop','Den Flug Station für Station verfolgen'],'#forster?route='+p.trip],[['Page in Early aviation','Seite in der Frühen Luftfahrt'],'#history?area=ă&aviation='+p.id]].filter(Boolean)}})),
+  ...warPlanes.map(p=>({id:'air-'+p.id,n:[p.name,p.name],c:sides[p.side],k:p.kind,y:p.since,a:'1',type:p.role,picture:warPlanePicture(p.id),
+    land:{air:true,facts:p,text:p.text,...known(p.events),sources:named(p.links),look:war,links:[]}})),
   ...planes.map(p=>({id:'air-'+p.id,n:[p.name,p.name],c:sides[p.side],k:/ighter|Jet/.test(p.role[0])?'fighter':'bomber',y:p.since||since[p.id],a:'ĉ2',type:p.role,picture:planePicture(p.id),
     land:{air:true,facts:p,text:p.text,sources:withDrawing(p),look:german(shape(p.id,plain),sides[p.side],p.since||since[p.id]),links:[[['In the bombing of Germany','Im Bombenkrieg über Deutschland'],'#history?area=ĉ&raids='+p.id]]}})),
+  ...morePlanes.map(p=>({id:'air-'+p.id,n:[p.name].flat().length>1?p.name:[p.name,p.name],c:p.c,k:p.kind,y:p.since,a:'2',type:p.role,picture:`./models/plane-${p.id}.webp`,
+    land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),look:german(measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
   ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:'2n',type,picture:`./models/plane-${id}.webp`,
     land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),look:german(id in drawings?measured[otherVersion.includes(id)?2:drawings[id]?0:1]:naval,c,f.since),links:[]}}})
 ].map(p=>({...p,s:true,l:p.land.facts.length}))

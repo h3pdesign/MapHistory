@@ -46,7 +46,6 @@ export const finds={
     masts:[{x:30,top:46,wide:26,lateen:true},{x:56,top:26,wide:36,lateen:true},{x:98,top:-4,wide:58,square:3,nest:36,pole:12},{x:148,top:16,wide:42,square:2,nest:30,pole:10}]})),
   adler:under([62,14.5],sailing({build:'galleon',hull:{colour:'#7a4d2a',bands:[[2,5,'#b3322c'],[9,4,'#f0ead8'],[15,3,'#b3322c']],ports:[{down:18,n:11,size:3.8},{down:26,n:12,size:4}]},jibs:0,sprit:[200,82],flag:flags.poland,top:flags.poland,
     masts:[{x:30,top:42,wide:28,lateen:true},{x:54,top:26,wide:36,lateen:true},{x:96,top:0,wide:56,square:3,nest:42},{x:144,top:14,wide:44,square:2,nest:34}]})),
-  duyfken:under([19.9,6],galleon({hull:edges.dutch,sign:flags.dutch,colour:'#8f6233',bands:[[2,5,'#2f5f8f'],[8,3,'#e8bf45']],ports:3})),
   mayflower:under([32.3,7.6],galleon({hull:edges.english,sign:flags.england,colour:'#8a5c30',bands:[[2,4,'#3f7a4a'],[8,3,'#d9c08a'],[13,3,'#7a2f22']],ports:4,tint:'#e4d6b2'})),
   batavia:under([45.3,10.5],galleon({hull:{...edges.indiaman,ports:[{down:12,n:8,size:3.6},{down:20,n:11,size:4}]},sign:flags.dutch,colour:'#82552b',bands:[[2,6,'#2f7a5a'],[9,3,'#e8c45a'],[14,3,'#b3322c'],[26,4,'#22180f']]})),
   gotheborg:under([40.9,11],full({hull:edges.twodecker,sign:flags.sweden,colour:'#a8733a',bands:[[2,5,'#2a4a7a'],[8,3,'#e0b545'],[24,4,'#23211f']],ports:{down:18,n:10,size:4.2},n:3,clear:16,tint:'#e9dfc2'}),{beak:1}),

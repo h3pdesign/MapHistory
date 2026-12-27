@@ -15,15 +15,7 @@ function submarine(kit,c,detail){
     const s=z<0?3:7,down=Math.max(0,t-y),fade=.93+.12*noise(x*.23,s)+.05*noise(x*1.7,s+1),streak=Math.max(0,noise(x*2.9,s+2)-.62)*2.2*Math.min(1,down*3)*Math.max(0,1-down/1.5),wet=Math.max(0,1-Math.max(0,y-.12)/.3)
     const c=base.map(v=>v*fade*(1-.45*wet)),rust=[.17,.1,.06],k=streak*.38;return c.map((v,i)=>mix(v,rust[i]*(1-.3*wet),k))
   }
-  // Skins given by a place for u and v
-  function skin(nu,nv,place,tone){
-    const e=.002,first=[]
-    for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){
-      const u=i/nu,v=j/nv,a=place(Math.min(1,u+e),v),b=place(Math.max(0,u-e),v),p=place(u,Math.min(1,v+e)),q=place(u,Math.max(0,v-e)),s=a.map((w,k)=>w-b[k]),t=p.map((w,k)=>w-q[k])
-      const m=[s[1]*t[2]-s[2]*t[1],s[2]*t[0]-s[0]*t[2],s[0]*t[1]-s[1]*t[0]],l=Math.hypot(...m)||1,o=place(u,v);if(tone)kit.tint(tone(o,u));first.push(vertex(o,m.map(w=>w/l),[o[0],o[1]]))
-    }
-    for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i,b=a+nu+1;index.push(first[a],first[b],first[a+1],first[a+1],first[b],first[b+1])}
-  }
+  const skin=fit.sheet
   const flush=form.flush
   // One side of a cross-section from the edge of the deck to the keel: [half breadth, height]
   const side=p=>{

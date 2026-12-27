@@ -3,7 +3,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Tools for the models of soldiers, tanks and cannons. x points forward, y up, z to the right hand, all in metres.
-const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94}}
+const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1}}
 const v=p=>p.isVector3?p.clone():new T.Vector3(...p)
 /** A seeded row of numbers, so that a model looks the same each time. */
 export const dice=seed=>{let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
@@ -42,6 +42,8 @@ const S=256,sheets={
   mail:[.15,2,c=>{c.fillStyle='#4b4b4b';c.fillRect(0,0,S,S);c.lineWidth=3.4;const n=16,d=S/n;for(let j=-1;j<=n*1.34;j++)for(let i=-1;i<=n;i++){const x=(i+(j%2?.5:0))*d+d/2,y=j*d*.75;c.strokeStyle='#8d8d8d';c.beginPath();c.arc(x,y,d*.52,0,7);c.stroke();c.strokeStyle='#ffffff';c.beginPath();c.arc(x,y,d*.52,3.6,5.8);c.stroke()}}],
   scale:[.16,2.2,c=>{const n=6,d=S/n,h=S/8;for(let j=8;j>=-1;j--)for(let i=-1;i<=n;i++){const x=(i+(j&1?.5:0))*d,y=S-(j+1)*h,g=c.createLinearGradient(0,y,0,y+h*1.5);g.addColorStop(0,'#777');g.addColorStop(.6,'#ddd');g.addColorStop(1,'#fff');c.fillStyle=g;c.strokeStyle='#3c3c3c';c.lineWidth=2.5;c.beginPath();c.moveTo(x+1,y);c.lineTo(x+1,y+h*.9);c.quadraticCurveTo(x+d/2,y+h*1.9,x+d-1,y+h*.9);c.lineTo(x+d-1,y);c.closePath();c.fill();c.stroke()}}],
   // The dark sett of the Highland regiments: blue, black and green
+  // Rosettes of a jaguar: broken dark rings round a brown middle, drawn over the edges so that the sheet repeats
+  jaguar:[.24,.5,c=>{c.fillStyle='#fff';c.fillRect(0,0,S,S);for(let i=0;i<25;i++){const x=(i%5+.5*(Math.floor(i/5)%2)+.35)*S/5,y=(Math.floor(i/5)+.5)*S/5,r=15+3*Math.sin(i*7.3);for(const dx of [0,-S])for(const dy of [0,-S]){c.fillStyle='#b98658';c.beginPath();c.arc(x+dx,y+dy,r*.8,0,7);c.fill();c.fillStyle='#1c130d';for(let j=0;j<5;j++){const a=j*1.257+i;c.beginPath();c.ellipse(x+dx+r*Math.cos(a),y+dy+r*Math.sin(a),7,4.5,a+1.57,0,7);c.fill()}}}}],
   tartan:[.15,.4,c=>{const lay=(at,w,colour,a)=>{c.globalAlpha=a;c.fillStyle=colour;c.fillRect(at,0,w,S);c.fillRect(0,at,S,w)};c.fillStyle='#2a4470';c.fillRect(0,0,S,S);lay(0,70,'#15181c',.55);lay(128,86,'#2f6d45',.62);for(const at of [80,96,112,122,216,232])lay(at,6,'#0e1013',.65);c.globalAlpha=.12;c.fillStyle='#000';for(let i=0;i<S;i+=3)c.fillRect(i,0,1,S)}]
 }
 function sheet(finish){

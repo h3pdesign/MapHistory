@@ -3,6 +3,7 @@ import {buildPlane} from './planeModel.js'
 import {buildEarlyPlane} from './earlyPlaneModel.js'
 import {planeForms} from './planeForms.js'
 import {navalPlaneForms} from './navalPlaneForms.js'
+import {moreForms} from './planes/more/index.js'
 import {buildPlane as buildNaval,isPlane} from './aircraft.js'
 import {airships,buildAirship} from './airships.js'
 
@@ -22,5 +23,5 @@ export function navalPlane(id,fine=true){
 /** The model of an entry of src/airRegister.js by its id, such as air-spirit, for src/planeStage.js. */
 export function buildAir(entry,fine=true){
   const id=entry.slice(4)
-  return Object.hasOwn(airships,id)?buildAirship(id,fine):isPlane(id)?navalPlane(id,fine):Object.hasOwn(planeForms,id)?buildPlane(id,fine?{}:{sharp:.75}):buildEarlyPlane(id,fine?{}:{sharp:.75})
+  return Object.hasOwn(airships,id)?buildAirship(id,fine):isPlane(id)?navalPlane(id,fine):Object.hasOwn(planeForms,id)?buildPlane(id,fine?{}:{sharp:.75}):Object.hasOwn(moreForms,id)?buildPlane(moreForms[id],fine?{}:{sharp:.75}):buildEarlyPlane(id,fine?{}:{sharp:.75})
 }

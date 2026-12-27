@@ -1,0 +1,160 @@
+# Bologna from Roman Bononia to today.
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+# Built-up ground, water and streets
+g|9|-189|450|~|-||poly:11.336444,44.491032 11.336444,44.497777 11.346782,44.497777 11.346782,44.491032
+g|9|450|1945|~|-||poly:11.340100,44.491752 11.339974,44.496518 11.345269,44.496608 11.345648,44.491842
+g|9|900|1945|~|-||poly:11.336822,44.494360 11.337579,44.497148 11.341109,44.498317 11.345143,44.498317 11.349304,44.496968 11.351573,44.494270 11.350564,44.490403 11.347728,44.488424 11.343000,44.488964 11.337957,44.491032
+g|9|1200|1945|~|-||poly:11.337957,44.504792 11.344828,44.503982 11.352834,44.502364 11.356238,44.500655 11.356994,44.494000 11.357309,44.490133 11.356364,44.484557 11.348043,44.485546 11.339596,44.486401 11.329951,44.490673 11.328375,44.494854 11.326989,44.499261 11.333355,44.502544
+g|9|1889|1945|~|-||poly:11.337957,44.504792 11.331653,44.508389 11.324089,44.502094 11.321567,44.494899 11.329951,44.490673 11.328375,44.494854 11.326989,44.499261 11.333355,44.502544+poly:11.344828,44.503982 11.346782,44.511087 11.359390,44.511087 11.366954,44.499396 11.365693,44.485906 11.356364,44.484557 11.357309,44.490133 11.356238,44.500655 11.352834,44.502364
+g|9|1945|||-||built:bologna_today,30
+h|0|||~|-||waters:1500
+r|3|-189||~|-||net:11.336444,44.491032 11.336444,44.497777 11.346782,44.497777 11.346782,44.491032
+r|3|1000||~|-||net:11.336822,44.494360 11.337579,44.497148 11.341109,44.498317 11.345143,44.498317 11.349304,44.496968 11.351573,44.494270 11.350564,44.490403 11.347728,44.488424 11.343000,44.488964 11.337957,44.491032 - poly:11.336444,44.491032 11.336444,44.497777 11.346782,44.497777 11.346782,44.491032 - poly:11.340100,44.491752 11.339974,44.496518 11.345269,44.496608 11.345648,44.491842
+r|3|1200||~|-||net:11.337957,44.504792 11.344828,44.503982 11.352834,44.502364 11.356238,44.500655 11.356994,44.494000 11.357309,44.490133 11.356364,44.484557 11.348043,44.485546 11.339596,44.486401 11.329951,44.490673 11.328375,44.494854 11.326989,44.499261 11.333355,44.502544 - poly:11.336444,44.491032 11.336444,44.497777 11.346782,44.497777 11.346782,44.491032 - poly:11.340100,44.491752 11.339974,44.496518 11.345269,44.496608 11.345648,44.491842 - poly:11.336822,44.494360 11.337579,44.497148 11.341109,44.498317 11.345143,44.498317 11.349304,44.496968 11.351573,44.494270 11.350564,44.490403 11.347728,44.488424 11.343000,44.488964 11.337957,44.491032
+r|3|1900||~|-||net:11.337957,44.504792 11.331653,44.508389 11.324089,44.502094 11.321567,44.494899 11.329951,44.490673 11.328375,44.494854 11.326989,44.499261 11.333355,44.502544 - poly:11.336444,44.491032 11.336444,44.497777 11.346782,44.497777 11.346782,44.491032 - poly:11.340100,44.491752 11.339974,44.496518 11.345269,44.496608 11.345648,44.491842 - poly:11.336822,44.494360 11.337579,44.497148 11.341109,44.498317 11.345143,44.498317 11.349304,44.496968 11.351573,44.494270 11.350564,44.490403 11.347728,44.488424 11.343000,44.488964 11.337957,44.491032 - poly:11.337957,44.504792 11.344828,44.503982 11.352834,44.502364 11.356238,44.500655 11.356994,44.494000 11.357309,44.490133 11.356364,44.484557 11.348043,44.485546 11.339596,44.486401 11.329951,44.490673 11.328375,44.494854 11.326989,44.499261 11.333355,44.502544+net:11.344828,44.503982 11.346782,44.511087 11.359390,44.511087 11.366954,44.499396 11.365693,44.485906 11.356364,44.484557 11.357309,44.490133 11.356238,44.500655 11.352834,44.502364 - poly:11.336444,44.491032 11.336444,44.497777 11.346782,44.497777 11.346782,44.491032 - poly:11.340100,44.491752 11.339974,44.496518 11.345269,44.496608 11.345648,44.491842 - poly:11.336822,44.494360 11.337579,44.497148 11.341109,44.498317 11.345143,44.498317 11.349304,44.496968 11.351573,44.494270 11.350564,44.490403 11.347728,44.488424 11.343000,44.488964 11.337957,44.491032 - poly:11.337957,44.504792 11.344828,44.503982 11.352834,44.502364 11.356238,44.500655 11.356994,44.494000 11.357309,44.490133 11.356364,44.484557 11.348043,44.485546 11.339596,44.486401 11.329951,44.490673 11.328375,44.494854 11.326989,44.499261 11.333355,44.502544
+r|2|1850|||-||net:main
+e|3|1859|||-||net:rail
+h|1|1191|||Canale di Reno|Reno-Kanal|l:11.339218,44.499036
+w|1|450|1100|~|Wall of selenite|Mauer aus Selenit|line:11.340100,44.491752 11.339974,44.496518 11.345269,44.496608 11.345648,44.491842 11.340100,44.491752
+w|0|1180|1400|~|Second wall (Torresotti)|Zweite Mauer (Torresotti)|line:11.336822,44.494360 11.337579,44.497148 11.341109,44.498317 11.345143,44.498317 11.349304,44.496968 11.351573,44.494270 11.350564,44.490403 11.347728,44.488424 11.343000,44.488964 11.337957,44.491032 11.336822,44.494360
+w|0|1327|1902||Third wall|Dritte Mauer|line:11.337957,44.504792 11.344828,44.503982 11.352834,44.502364 11.356238,44.500655 11.356994,44.494000 11.357309,44.490133 11.356364,44.484557 11.348043,44.485546 11.339596,44.486401 11.329951,44.490673 11.328375,44.494854 11.326989,44.499261 11.333355,44.502544 11.337957,44.504792|Brick wall with twelve gates, pulled down from 1902 on. Ten gates stand.|Backsteinmauer mit zwölf Toren, ab 1902 abgetragen. Zehn Tore stehen noch.
+f|1|1330|1511|~|Castle of Galliera|Burg Galliera|l:11.346026,44.503173
+v|0|1943|1955|~|Destroyed by bombs, 1943 to 1945|Durch Bomben zerstört, 1943 bis 1945|poly:11.334175,44.505691 11.344261,44.505242 11.344261,44.500295 11.337957,44.496698 11.334175,44.498497 11.331653,44.502094
+j|0|-189|||Old City|Altstadt|l:11.344261,44.492651
+j|1|1088|||University quarter|Universitätsviertel|l:11.350564,44.496968
+r|0|-189|||Via Emilia (Via Rizzoli and Via Ugo Bassi)|Via Emilia (Via Rizzoli und Via Ugo Bassi)|road:Via Ugo Bassi+road:Via Francesco Rizzoli
+r|1|1200|||Strada Maggiore||road:Strada Maggiore
+r|1|1200|||Via San Vitale||road:Via San Vitale
+r|1|1888|||Via dell'Indipendenza||road:Via dell'Indipendenza
+x|0|1563|||Archiginnasio, seat of the university|Archiginnasio, Sitz der Universität|l:11.342874,44.492921
+# Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
+t|0|1390|||San Petronio||at:11.343032,44.492736,7589
+a|0|1200|||Piazza Maggiore||at:11.343049,44.493656,8435
+x|1|1859|||Central station (bomb of 2 August 1980)|Hauptbahnhof (Bombe vom 2. August 1980)|at:11.341752,44.505936,628
+b|1|1246||~|Palazzo Re Enzo||at:11.343297,44.494376,1503
+s|0|1763|||Teatro Comunale|Teatro Comunale di Bologna|at:11.35059,44.49649,1511
+t|0|1228|||Basilica of San Domenico|Basilika San Domenico|at:11.344605,44.489466,4490
+t|1|1184|||Cathedral of St. Peter|Dom San Pietro|at:11.343438,44.495744,3561
+x|0|1200|||Palazzo del Podestà||at:11.343224,44.494084,1099
+x|1|1336|||Palazzo d'Accursio||at:11.342467,44.494305,186
+t|1|450||~|Santo Stefano Church|Basilika Santo Stefano|at:11.348715,44.492029,589
+x|0|1501|||Palazzo dei Banchi||at:11.343882,44.493614,1365|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+a|0|1200|||Piazza Santo Stefano||at:11.348291,44.492145,2673
+t|1|1267|||San Giacomo Maggiore||at:11.349288,44.495561,1668
+x|1|1201|||Palazzo dei Notai||at:11.342496,44.493435,553|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+x|0|1119|||Asinelli Tower|Asinelli-Turm|l:11.34671,44.49413
+t|1|1516|||Santi Bartolomeo e Gaetano||at:11.347106,44.493994,141
+w|1|1327|||Porta Saragozza||at:11.329992,44.490523,447
+t|1|1263|||Basilica of Saint Francis|S. Francesco|at:11.335647,44.494764,1321
+x|1|1551|||Palazzo Bentivoglio||at:11.348468,44.498197,115
+t|1|1227|||San Martino||at:11.34684,44.49711,1154
+o|1|1568|||Orto botanico dell'Università di Bologna||at:11.353486,44.500532,19850
+t|1|1601|||Sanctuary of Santa Maria della Vita|Santa Maria della Vita|at:11.344615,44.493437,547|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+x|1|1501|||Palazzo Magnani||at:11.348736,44.495701,1188|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|1|1367|||Collegio di Spagna||l:11.33815,44.49059
+t|1|1346|||Basilica di Santa Maria dei Servi|Basilica Santa Maria dei Servi|at:11.352634,44.491613,1108
+x|1|1109|||Garisenda tower|Torre della Garisenda|l:11.34655,44.49431
+b|1|1549|||Palazzo Poggi, academy and university|Palazzo Poggi, Akademie und Universität|at:11.351718,44.496478,1016
+x|1|1601|||Palazzo Davia Bargellini||at:11.351848,44.492372,916|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+t|1|1401|||San Giovanni in Monte||at:11.348092,44.490668,303|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|1|1301|||Palazzo Pepoli||l:11.34667,44.49256|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+t|1|1928|||Synagogue of  Bologna|Synagoge|at:11.336675,44.493404,160
+x|1|1501|||Palazzo Ghislardi Fava|Palazzo Ghisilardi-Fava|at:11.341933,44.496311,825|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|1|1501|||Palazzo Malvezzi Campeggi||at:11.34885,44.495875,1440|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+w|1|1327|||Porta Castiglione||at:11.348265,44.485538,83
+w|1|1661|||Porta Galliera||at:11.344758,44.504083,337
+w|1|1327|||Porta San Donato||at:11.356411,44.498419,201
+t|1|1101|||San Procolo||at:11.341195,44.489132,2501|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
+t|1|1300|||Corpus Domini||at:11.339563,44.488964,355
+x|1|1501|||Palazzo Albergati||at:11.3342,44.4898,1348|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+s|1|1954|||PalaDozza||at:11.332232,44.499894,3930
+x|1|1701|||Palazzo Hercolani||at:11.353572,44.491026,2585|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+x|1|1801|||Palazzo di Residenza della Cassa di Risparmio|Palazzo della Cassa di Risparmio|at:11.346013,44.491798,765|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+x|2|1601|||Palazzo Pepoli Campogrande||at:11.346169,44.492693,990|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+t|2|1601|||Santissimo Salvatore||at:11.338948,44.493849,1395|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+t|2|1101|||Basilica of St. Mary Major|Basilika Santa Maria Maggiore|at:11.341681,44.498062,732|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
+x|2|2001|||Bologna Zanolini railway station|Bahnhof Bologna Zanolini|at:11.359477,44.497561,697
+w|2|1327|||Porta San Felice||at:11.327231,44.499243,75
+w|2|1677|||Porta delle Lame||at:11.333311,44.50234,163
+w|2|1327|||Porta Mascarella||at:11.352684,44.502121,56
+w|2|1327|||Porta Maggiore||at:11.357213,44.490066,75
+w|2|1327|||Porta San Vitale||at:11.356821,44.494003,66
+b|2|1801|||Villa Spada||at:11.315964,44.489127,257|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+t|2|1401|||Madonna del Baraccano||at:11.353701,44.484972,754
+x|2|1501|||Palazzo Bolognini Amorini Salina||at:11.347594,44.492614,1894|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|2|1601|||Palazzo Caprara||at:11.34026,44.493771,876|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+t|2|1501|||San Giorgio in Poggiale||at:11.339268,44.497433,366|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|2|1501|||Palazzo Torfanini||at:11.341557,44.496885,157|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|2|1101|||Torre degli Azzoguidi||at:11.344348,44.495213,76|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
+t|2|1701|||Oratory of San Filippo Neri||at:11.342051,44.496659,320|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+x|2|1301|||Torre dei Prendiparte||at:11.344632,44.495327,117|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+x|2|1701|||Palazzo Aldrovandi||at:11.341661,44.497597,1051|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+x|2|1401|||Palazzo Felicini|Palazzo Felicini poi Pallavicini Fibbia|at:11.341987,44.498431,1204|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|2|1501|||Palazzo Malvezzi de' Medici||at:11.348256,44.495245,728|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|2|1201|||Palazzo Grassi||at:11.345374,44.49742,573|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+x|2|1501|||Palazzo Fantuzzi||l:11.35044,44.49428|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+o|2|1801|||Park of Montagnola||at:11.3466,44.502332,53037|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+t|2|1965|||Fiera District in Bologna, Italy||at:11.366314,44.511141,1327
+b|2|1801|||Villa Aldini||at:11.330204,44.481475,803|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+s|2|1801|||Teatro Duse||at:11.34831,44.488533,3656|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+o|2|1801|||Giardini Margherita||at:11.352675,44.482212,253396|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+t|2|1601|||Former church of San Barbaziano||at:11.337687,44.492328,422|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+x|2|1501|||Palazzo Ranuzzi||at:11.343363,44.487945,478|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|2|1701|||Palazzo Zambeccari||at:11.340474,44.491528,425|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+x|2|1501|||Palazzo Legnani Pizzardo|Palazzo Legnani-Pizzardi|l:11.34172,44.49104|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|2|1601|||Chiesa di Santa Lucia||at:11.347723,44.489574,1713|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+t|2|1501|||Santi Gregorio e Siro||at:11.339352,44.496043,585|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|2|1501|||San Nicolò di San Felice||at:11.334358,44.496935,961|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|2|1008||~|San Colombano||at:11.340928,44.496611,46
+x|2|2008|||Palazzo Bonaccorso||l:11.34017,44.50958
+t|2|1401|||Madonna di Galliera||at:11.342491,44.496699,525|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|2|1908|||Palazzina Majani||at:11.342473,44.495505,307
+t|2|1101|||San Benedetto Church||at:11.344307,44.501706,603|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
+x|2|1987|||Bologna Rimesse railway station||l:11.37350,44.49400
+t|2|1201|||San Giuseppe Sposo||at:11.326195,44.489346,506|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+x|2|1401|||Palazzo Marescotti Brazzetti||at:11.339407,44.491273,2024|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|2|1401|||Palazzo Sanuti Bevilacqua||at:11.341246,44.490632,2288|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|2|1701|||Palazzo Belloni||at:11.337018,44.493194,1287|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+t|2|1601|||Santa Maria delle Muratelle||at:11.337558,44.490153,356|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+x|2|1401|||Palazzo Cospi||at:11.34632,44.490506,980|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|2|1801|||Palazzo della Banca d'Italia|Palazzo della Banca d’Italia|at:11.343559,44.491003,1491|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+t|2|1793|||Oratory of San Giovanni Battista dei Fiorentini||at:11.342891,44.491909,1478
+t|2|1501|||San Giovanni Battista dei Celestini||at:11.341726,44.492009,260|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|2|1501|||Santa Maria della Carità||at:11.331375,44.497534,363|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|2|1701|||San Giuliano||at:11.355442,44.485075,565|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+t|2|1501|||Church of San Mattia||at:11.33422,44.493278,439|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|2|1601|||Chiesa di Sant'Isaia||at:11.334245,44.493967,210|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+x|2|1466|||Palazzo Dall’Armi Marescalchi||at:11.339586,44.494154,326
+t|2|1701|||Santa Maria della Visitazione al Ponte delle Lame||at:11.335372,44.498442,428|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+t|2|1601|||Oratorio di San Carlo||at:11.341002,44.501169,373|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+x|2|1301|||Palazzo della Mercanzia||at:11.346534,44.49349,311|14th century, source gives no year|14. Jahrhundert, Quelle nennt kein Jahr
+t|3|1701|||Church of St. Michael||at:11.349474,44.493641,260|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+x|3|1501|||Palazzo Dal Monte||at:11.342061,44.497238,488|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+b|3|1401||~|Palazzo degli Strazzaroli||at:11.346026,44.494467,506|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+s|3|1801|||Arena del Sole||at:11.343542,44.499699,827|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|3|1501|||Palazzo Bonasoni||at:11.342256,44.498189,3265|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|3|1501|||Palazzo Leoni||at:11.347187,44.496787,202|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+t|3|1291|||Santa Maria Maddalena||at:11.354016,44.497482,48
+t|3|1801|||San Girolamo dell'Arcoveggio||at:11.342212,44.517779,191|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+t|3|1898|||Basilica di Sant'Antonio||at:11.359124,44.486121,936
+b|3|1701|||Villa Aldrovandi Mazzacorati||at:11.369888,44.469647,903|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+t|3|1334|||Chiesa di San Girolamo alla Certosa|Kirche San Girolamo alla Certosa|at:11.307084,44.497838,312
+b|3|1601|||Villa Ghigi||l:11.32669,44.47679|17th century, source gives no year|17. Jahrhundert, Quelle nennt kein Jahr
+t|3|1201|||Santa Apollonia di Mezzaratta||at:11.334603,44.482446,732|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+a|3|1201|||Piazza San Domenico||at:11.344069,44.489773,5027|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+x|3|1201|||Torre dei Galluzzi||at:11.342176,44.491823,74|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+b|3|1701|||Palazzo Zagnoni||at:11.346599,44.49001,425|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+x|3|1501|||Palazzo Sanguinetti||at:11.350292,44.492817,2705|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+s|3|1801|1944||Teatro del Corso||l:11.34957,44.49057|19th century, source gives no year|19. Jahrhundert, Quelle nennt kein Jahr
+b|3|1401||~|Casa Saraceni||at:11.346136,44.491217,1197|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+t|3|1401|||Santa Cristina della Fondazza||at:11.354489,44.488061,474|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+x|3|1501|||Torre degli Scappi||at:11.343078,44.495163,312|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|3|1901|||Palazzo Ronzani||at:11.34452,44.494304,747|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+x|3|1901|||Negozio di arredamento Gavina||l:11.34541,44.49514|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
+x|3|1101|||Torre dei Guidozagni||at:11.344997,44.495986,44|12th century, source gives no year|12. Jahrhundert, Quelle nennt kein Jahr
+x|3|1501|||Palazzo Bolognetti||at:11.346299,44.493373,266|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|3|1201|||Palazzo Sampieri Talon||at:11.348786,44.493473,434|13th century, source gives no year|13. Jahrhundert, Quelle nennt kein Jahr
+t|3|1701|||Church of San Bartolomeo di Reno||at:11.341778,44.498892,373|18th century, source gives no year|18. Jahrhundert, Quelle nennt kein Jahr
+t|3|1501|||Teatro Contavalli||at:11.347329,44.497247,606|16th century, source gives no year|16. Jahrhundert, Quelle nennt kein Jahr
+x|3|1401|||Palazzo Martinetti-Rossi|Palazzo Martinetti Rossi|at:11.351762,44.494302,165|15th century, source gives no year|15. Jahrhundert, Quelle nennt kein Jahr
+s|3|1901|||Ippodromo Arcoveggio||at:11.348039,44.517099,133|20th century, source gives no year|20. Jahrhundert, Quelle nennt kein Jahr
