@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {joined} from './navalPlaneParts.js'
 import {planeForms} from './planeForms.js'
+import {markRuns,named,stamped,start} from './partMarks.js'
 
 // Aircraft of the bombing war as models. src/planeForms.js holds the measures of each in metres. The skin gets its paint from
 // four drawn sheets: from above, from below, and from both sides. x counts from the nose to the tail, y up, z to starboard.
@@ -43,7 +44,7 @@ export function buildPlane(id,{sharp=1}={}){
     dark:plain('#15181a'),black:plain('#1d1f20',{roughness:.7}),steel:plain('#6b7072',{metalness:.7,roughness:.35}),tip:plain('#e2b21f'),frame:plain(paint.frame||paint.top[0]),
     inner:plain('#2c3a30',{side:T.DoubleSide}),spinner:plain(paint.spinner||'#1d1f20'),engine:plain('#3a3d3e',{metalness:.6,roughness:.45})
   }
-  const add=(geometry,material)=>{const mesh=new T.Mesh(own(geometry),material);mesh.castShadow=mesh.receiveShadow=material!==materials.glass;group.add(mesh);return mesh}
+  const add=(geometry,material)=>{const mesh=new T.Mesh(own(stamped(geometry)),material);mesh.castShadow=mesh.receiveShadow=material!==materials.glass;group.add(mesh);return mesh}
   function solid(points,index){
     const g=new T.BufferGeometry(),flat=points.flatMap(p=>at(...p))
     // Every shape is closed, so the sign of its volume tells whether its triangles face outwards.
@@ -70,9 +71,10 @@ export function buildPlane(id,{sharp=1}={}){
       // A wing goes by the way its own triangle faces, so that no colour runs around its edge. The fine bodies take the side sheets nearly to the top.
       const over=flat?(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a))-(p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a)):up
       const key=flat||Math.abs(up)>(form.draw?.93:.66)?(over>0?'top':'under')+(flat&&bare&&form.second?'Bare':''):(out>0?'right':'left')+(bare?'Bare':'')
-      const bucket=buckets[key]??={pos:[],nor:[],uv:[]}
+      const bucket=buckets[key]??={pos:[],nor:[],uv:[],marks:markRuns()}
       let parts=[[a,b,c].map(v=>[middle-p.getX(v),p.getY(v),p.getZ(v),...rear.has(v+(over>0?'t':'u'))?rear.get(v+(over>0?'t':'u')).clone().normalize().toArray():[n.getX(v),n.getY(v),n.getZ(v)]])]
       if(!bare)for(const hole of form.holes||[])parts=parts.flatMap(t=>outside(t,hole))
+      bucket.marks.note(bucket.pos.length/3)
       for(const [x,y,z,...way] of parts.flat()){bucket.pos.push(middle-x,y,z);bucket.nor.push(...way);bucket.uv.push(...sheets.uv(key,x,y,z))}
     }
     g.dispose()
@@ -161,12 +163,17 @@ export function buildPlane(id,{sharp=1}={}){
       muzzles.push({at:at(x+dx*(r+.85),y+dy*(r+.85)+lift,z+s),way:[-dx,dy,0],cal:.013,kind:'mg'})
     }
   }
+  start('fuselage')
   skin(...rings(form.body,{square:form.square||2,around:form.around||36,close:form.open?'tail':true}))
   for(const s of [1,-1]){
+    start('wing')
     skin(...blade(form.wing,{thick:form.thick||.16,round:form.round??1,side:s}),false,!!form.draw)
+    start('tailplane')
     if(form.tail)skin(...blade(form.tail,{thick:.11,round:form.tailRound??.6,side:s}),false,!!form.draw)
   }
+  start('fin')
   for(const {z=0,s,start=0,round=.5,bare} of form.fins)for(const side of z?[1,-1]:[1])skin(...blade(s,{thick:.1,round,start,upright:true,z:side*z}),bare)
+  start('radar')
   // Aerials of a night fighter's radar
   if(form.radar){
     const {x,y,wide,high,long=.9}=form.radar
@@ -175,9 +182,11 @@ export function buildPlane(id,{sharp=1}={}){
       for(const k of [.35,1])rod([lerp(x+.5,x-long,k),y+v*high*lerp(.5,1,k)-.3,s*wide*lerp(.5,1,k)],[lerp(x+.5,x-long,k),y+v*high*lerp(.5,1,k)+.3,s*wide*lerp(.5,1,k)],.016,materials.steel)
     }
   }
-  form.extra?.({form,at,add,own,plain,solid,rings,blade,skin,rod,cabin,turret,materials,muzzles,group,props})
-  for(const [key,{pos,nor,uv}] of Object.entries(buckets)){
+  start()
+  form.extra?.({form,at,add,own,plain,solid,rings,blade,skin,rod,cabin:named('cockpit',cabin),turret:named('gunturret',turret),materials,muzzles,group,props})
+  for(const [key,{pos,nor,uv,marks}] of Object.entries(buckets)){
     const g=new T.BufferGeometry()
+    g.userData.marks=marks.list
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
     add(g,skins[key])
   }

@@ -1,5 +1,6 @@
 import {landKit} from './kit.js'
 import {gunKit} from './gunKit.js'
+import {named} from '../partMarks.js'
 
 // Guns that need a form of their own: the first ones, bombards, ship guns, mortars, the heaviest guns, anti-aircraft guns and rockets. All measures in metres, the calibre is the first number of each barrel.
 const iron=['#2b2b2c','iron'],steel=['#7b8085','metal'],bronze=['#a97b3c','metal'],old=['#80704a','iron'],black=['#14130f','iron'],rubber=['#23231f','rubber'],oak=['#8a6540','wood'],dark=['#5b4128','wood'],stone=['#a9a498','paint'],rope=['#c4ad7c','fur'],earth=['#8b8b84','paint']
@@ -11,7 +12,7 @@ export function parts(k){
   return {
     kit,
     /** A smooth or stepped barrel along x with an open mouth. rows run from the breech to the muzzle at x; every corner stays sharp. */
-    barrel(rows,cal,look,n=44,kind,grooves=0){const m=rows.at(-1)[0];k.muzzle([m,0,0],cal,kind);crisp([...rows,[m,cal*.53]],look,{n});kit.bore(m,cal,look,{grooves:cal<.03?0:grooves,deep:1.4,edge:.06})},
+    barrel:named('barrel',(rows,cal,look,n=44,kind,grooves=0)=>{const m=rows.at(-1)[0];k.muzzle([m,0,0],cal,kind);crisp([...rows,[m,cal*.53]],look,{n});kit.bore(m,cal,look,{grooves:cal<.03?0:grooves,deep:1.4,edge:.06})}),
     wheel(p,r,look,{n=12,s=1,rim=.05,hub=.1,tyre=iron}={}){
       const free=!(r>.3&&Math.abs(p[1]-r)<.15)
       if(r>.3)kit.wheel(p,s,look[1]==='wood'?{kind:'cart',r,n,w:rim*1.5,look,strakes:true,bands:tyre,free}:{kind:'wood',r,n,w:rim*1.4,look,tyre,free})

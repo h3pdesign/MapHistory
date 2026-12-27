@@ -1,6 +1,7 @@
 // Small fittings of ships of the missile age and merchant ships, for the model that turns on its stand: seams and marks of the hull, doors, scuttles and pipes of the houses, stages and
 // ladders of the masts, hatches, ventilators, lockers and crew on the open deck. src/missileShip.js calls it after the parts of the class. They are what ships of the time commonly had and
 // follow no plan, so nothing here is a fact about one ship. Metres and places as in missileShip.js.
+import {start} from './partMarks.js'
 import {craftFittings,darkTone,blackTone} from './craftFittings.js'
 const mix=(a,b,k)=>a+(b-a)*k,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),glass=[.02,.03,.04],pale=[.58,.58,.55],red=[.3,.028,.02]
 
@@ -44,6 +45,7 @@ export function outfit(kit,c,hull){
   const free=(x,z,r,y)=>!taken.some(([a,b,u,v,y0,y1])=>x+r>a&&x-r<b&&z+r>u&&z-r<v&&y>=y0-1.2&&y<y1-.05)
 
   // Plates of the side: welded seams, the bar below the edge of the deck, draught marks and outlets
+  start('hull')
   if(hull){
     const {skin,deck,worn,edge}=hull,at=(p,y,s,out=.025)=>{const q=skin(p,y,s);return [q[0],q[1],q[2]+s*out]},n=Math.min(110,Math.round(L*.7)),low=edge+.6
     const strip=(p0,p1,y,s,h,out,k)=>{const a=at(p0,y(p0),s,out),b=at(p1,y(p1),s,out),d=at(p1,y(p1)-h,s,out),e=at(p0,y(p0)-h,s,out);paintIn(shade(k,worn(a)),()=>face([a,b,d,e],null,[0,0,s]))}
@@ -65,6 +67,7 @@ export function outfit(kit,c,hull){
   }
 
   // Houses: joints of the storeys, doors, scuttles, pipes, ventilators, hose boxes, a ladder and gear on the roof
+  start('house')
   for(const [p,z,l,w,y,h,lean=[],panes=0,colour=grey] of c.houses||[]){
     if(h<1.9||l<4||w<2.4||panes===4)continue
     const [ahead=0,astern=0,side=0]=lean,x=X(p),wall=(s,k)=>z+s*(w/2-side*k/h),x0=k=>x-l/2+astern*k/h,x1=k=>x+l/2-ahead*k/h,storeys=Math.max(1,Math.round(h/2.7)),high=h/storeys,clear=(u,s,y)=>!taken.some(([a,b,c0,d,y0,y1])=>u>a+.05&&u<b-.05&&wall(s,1)+s*.3>c0&&wall(s,1)+s*.3<d&&y>y0-.2&&y<y1&&!(b-a===l&&d-c0===w))
@@ -96,6 +99,7 @@ export function outfit(kit,c,hull){
   }
 
   // Masts: joints, stages with rails and small aerials, a ladder up the after face, signal halyards from the yards
+  start('mast')
   for(const [p,z,l,w,y,t,share=.3,open,given=[]] of c.towers||[]){
     const x=X(p),high=t-y;if(high<5)continue
     const part=k=>mix(1,share,k),ring=(k,g)=>{const s=part(k);return [[x+l/2*s+g,z-w/2*s-g],[x+l/2*s+g,z+w/2*s+g],[x-l/2*s-g,z+w/2*s+g],[x-l/2*s-g,z-w/2*s-g]]}
@@ -115,6 +119,7 @@ export function outfit(kit,c,hull){
     for(const [h,half] of yards)for(const s of [1,-1])for(const k of [.62,.8,.97])line([x,h,z+s*half*k],[x-l*.5-1.5-k*2,y+.8,z+s*(half*k*.8+.6)],[.3,.29,.26])
   }
   // Funnels: joints, a stage below the cap, a ladder
+  start('funnel')
   for(const [p,z,l,w,y,t,lean=0,cap=1.6,colour=grey,,round] of c.stacks||[]){
     if(t-y<4||l<2)continue;const at=k=>X(p)-lean*k,q=k=>round?1:1-.12*k
     if(!round)using({kind:0,colour:shade(.84,colour)},()=>{for(const k of [.24,.5,.74]){const a=l/2*q(k)+.04,b=w/2*q(k)+.04,e=Math.min(a,b)*.45,o=[[a-e,-b],[a,-b+e],[a,b-e],[a-e,b],[-a+e,b],[-a,b-e],[-a,-b+e],[-a+e,-b]].map(([u,v])=>[at(k)+u,z+v]);prism(o,o,mix(y,t,k)-.04,mix(y,t,k)+.04)}})
@@ -124,6 +129,7 @@ export function outfit(kit,c,hull){
 
   // The open deck of a warship: a waterway along the side, hatches, ventilators, lockers, hose reels, and men at work
   if(!hull||plain)return
+  start('deck')
   const {skin,deck}=hull,half=p=>Math.abs(skin(p,deck(p),1)[2])
   if(c.boat){ // a fast boat: small hatches, ventilators, handrails along the house, cable on the forecastle
     let k=0;for(let p=.06;p<.97;p+=1.5/L)for(const f of [0,.62,-.62]){const x=X(p),y=deck(p),z=f*half(p);if(!free(x,z,.42,y)||f&&random()<.5)continue;hold(x,z,1.1,.9,y-.5,1.2);if(k++%2)steel(()=>turned([x,y,z],[x,y+.42,z],[[0,.08],[.5,.08],[.52,.19],[.85,.17],[1,.04]],9));else fit.hatch([x,y,z],.66,.6,.14)}
