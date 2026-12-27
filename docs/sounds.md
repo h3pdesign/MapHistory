@@ -18,6 +18,7 @@ No sound is a recording. The browser works all of them out from the data of the 
 - **Aircraft** add the beat of the propeller tips, and tanks the links of their tracks, softer on rubber.
 - **Steam.** Paddle wheels, engines with pistons, turbines, turbines with electric drive and a reactor differ in the beat of the pistons, the whine and the turns of the screws. Merchant ships and liners sound their horn as they start, lower for a longer ship.
 - **Sails and oars.** Water along the hull, wind in the rigging and creaking timber, by the length of the ship.
+- **Bows and crossbows** have the falling tone of the string and its slap, the air along the arrow, the strike far off, then the quiver, the nock on the string and the wood as it bends; the crossbow also clicks as the nut takes the string.
 - **Guns** sound by calibre, powder and speed of the shell. Fixed and flexible machine guns of aircraft and tanks fire at the rate of their own type.
 
 ## Adding a vehicle

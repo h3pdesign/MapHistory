@@ -4,7 +4,8 @@ import {horse} from './horse.js'
 import {foot,hand,head} from './bodyParts.js'
 import {dice,landKit} from './kit.js'
 import {shield} from './shields.js'
-import {weapon} from './weapons.js'
+import {arrow,weapon} from './weapons.js'
+import {archery} from './archery.js'
 
 // Soldiers as painted figures on a base, in groups of one to six. The dress of each unit stands in src/land/unitForms.js.
 // A figure looks towards +x, its right hand is at +z. It is 1.75 m tall.
@@ -230,10 +231,11 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
     if(o.epaulettes)sided(s=>{const c=cloth(o.epaulettes);strap([[1.507,1.57*s],[1.485,1.57*s],[1.448,1.57*s]],.05,c,{d:.007,steps:2});ball([0,1.466,.188*s],[.062,.016,.046],c,{n:16});tube([[.055,1.475,.17*s],[.045,1.476,.215*s],[0,1.476,.235*s],[-.045,1.476,.215*s],[-.055,1.475,.17*s]],Array(5).fill(.009),c,{n:7,steps:3});for(let i=0;i<19;i++){const a=-.2+i/18*(Math.PI+.4),x=.06*Math.cos(a),z=(.188+.048*Math.sin(a))*s;bar([x,1.468,z],[x*1.05,1.405,z+.01*s],.0048,c,.0056,5)}})
     if(o.wings)sided(s=>{const c=cloth(o.wings);tube([[.06,1.44,.16*s],[.045,1.462,.2*s],[0,1.47,.225*s],[-.045,1.462,.2*s],[-.06,1.44,.16*s]],[[.004,.02],[.005,.026],[.005,.03],[.005,.026],[.004,.02]],c,{n:7,steps:3})})
     // Arms: the hands go where the weapon needs them.
-    const hold=o.free?{...holds[o.hold],l:[[-.01,1.16,-.27],[.07,.93,-.235]]}:holds[o.hold||'shoulder'],[start,end]=hold.w,line=end.map((v,i)=>v-start[i]),reach=Math.hypot(...line)
+    const hold=o.free?{...holds[o.hold],l:[[-.01,1.16,-.27],[.07,.93,-.235]]}:holds[o.hold||'shoulder'],[start,end]=hold.w
     // What the weapon does in a fight. Who marches with it upright does nothing.
     const busy=!['carry','upright','shoulder'].includes(o.hold||'shoulder'),act=['sword','sabre','straight','kukri','staff','axe','katana','khopesh','longsword','falx','macuahuitl'].includes(o.arms)||o.hold==='twohand'?'swing':o.arms==='eagle'||busy&&['spear','sarissa','lance','pike','iklwa','longpike','kopia','halberd','poleaxe'].includes(o.arms)?'thrust':busy&&['javelin','dart','pilum','stickgrenade','sling'].includes(o.arms)?'cast':null
-    const bowed=['bow','longbow','horsebow','yumi'].includes(o.arms),arm=(side,[e,h])=>{
+    const bowed=['bow','longbow','horsebow','yumi'].includes(o.arms),arm=(side,[e,h],[start,end]=hold.w,free=false)=>{
+      const line=end.map((v,i)=>v-start[i]),reach=Math.hypot(...line)
       const top=[0,1.43,.09*side],s=[0,1.395,.168*side],bareArm=o.sleeves==='bare',look=bareArm?flesh:cloth(o.sleeves||o.coat),inner=Math.PI/2,creased=limbCreases(seed*3+side+5,.56,inner,o.modern?.0085:.007,15),short=o.half?limbCreases(seed+side,.6,inner,.005,9):null,rounded=(u,w)=>.005*bell(u,.42,.08)*Math.abs(Math.cos(w))+.004*bell(u,.2,.08)
       if(bareArm||o.half)tube([top,s,mix(s,e,.55),e,mix(e,h,.3),mix(e,h,.93)],[[.036,.045],[.056,.06],[.05,.053],[.04,.042],[.043,.044],[.026,.022]],flesh,{n:16,steps:5,relief:rounded})
       if(o.pteruges)k.frame(s,e.map((v,i)=>v-s[i]),[1,0,0],()=>{for(let i=0;i<11;i++){const a=i/11*TAU,q=o.half?.082:.069;at([.05,q*Math.cos(a),q*Math.sin(a)],[a,0,0],()=>{box([0,0,0],[.13,.006,.034],o.pteruges);box([.052,.0035,0],[.012,.002,.034],o.muscle?['#d9b04a','cloth']:['#8a2c26','cloth'])})}})
@@ -247,12 +249,19 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
       if(o.harness){ball(e,[.056,.056,.05],steel,{n:14});at([e[0],e[1],e[2]+.05*side],[0,0,0],()=>turned([[0,.045],[.004,.05],[.012,.02],[.016,0]],steel,{turn:[0,-Math.PI/2*side,0],n:18}));const g=mix(e,h,.72);tube([g,mix(e,h,.93)],[[.054,.056],[.038,.04]],steel,{n:16,steps:2})}
       if(o.slashes){const c=cloth(o.slashes);for(const [p,q,r] of [[s,e,.078],[e,h,.062]]){const at1=mix(p,q,.15),at3=mix(p,q,p===s?.92:.7);tube([at1,mix(p,q,.5),at3],[[r*.8,r*.8],[r,r],[r*.72,r*.72]],look,{n:20,steps:5,relief:(u,w)=>.004*Math.cos(w*8)});k.frame(at1,q.map((v,i)=>v-p[i]),[0,1,0],()=>{const l=Math.hypot(...at3.map((v,i)=>v-at1[i]));for(let i=0;i<8;i++){const a=i/8*TAU+.39,P=(x,d)=>[x*l,d*Math.cos(a),d*Math.sin(a)];tube([P(.12,r*.84),P(.5,r*1.03),P(.88,r*.78)],[.003,.009,.003],c,{n:6,steps:4})}})}}
       if(o.tails){const m=mix(s,e,.8);for(let i=0;i<9;i++){const a=i/9*TAU;tube([[m[0]+.045*Math.cos(a),m[1],m[2]+.045*Math.sin(a)],[m[0]+.075*Math.cos(a),m[1]-.07,m[2]+.075*Math.sin(a)],[m[0]+.07*Math.cos(a),m[1]-.17,m[2]+.07*Math.sin(a)]],[.012,.016,.003],[o.tails,'fur'],{n:6,steps:3})}}
-      const along=h.reduce((v,q,i)=>v+(q-start[i])*line[i],0)/reach,off=Math.hypot(...h.map((q,i)=>q-start[i]-line[i]/reach*along)),armed=o.arms&&off<.075&&along>-.1,holding=bowed||o.arms==='sling'&&side>0?[0,1,0]:armed?line:side<0&&o.shield?[0,1,0]:side<0&&riding?[0,.2,1]:null
-      hand(k,armed&&!bowed?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','iklwa','axe','katana','longpike','kopia','staff','eagle','khopesh','longsword','falx','halberd','poleaxe','macuahuitl'].includes(o.arms)?.014:o.arms==='javelin'||o.arms==='dart'?.01:.019)
+      const along=h.reduce((v,q,i)=>v+(q-start[i])*line[i],0)/reach,off=Math.hypot(...h.map((q,i)=>q-start[i]-line[i]/reach*along)),armed=free||o.arms&&off<.075&&along>-.1,holding=bowed||o.arms==='sling'&&side>0?[0,1,0]:armed?line:side<0&&o.shield?[0,1,0]:side<0&&riding?[0,.2,1]:null
+      hand(k,armed&&!bowed&&!free?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','iklwa','axe','katana','longpike','kopia','staff','eagle','khopesh','longsword','falx','halberd','poleaxe','macuahuitl'].includes(o.arms)?.014:o.arms==='javelin'||o.arms==='dart'?.01:.019)
+    }
+    // Archers and crossbowmen shoot, take a new arrow and draw again
+    const archer=o.hold==='draw'&&bowed?'bow':o.hold==='aim'&&o.arms==='crossbow'?'crossbow':null
+    if(archer){
+      const poses=archery[archer].poses(hold,o),[{arrow:[nock,way]}]=poses
+      k.acts(i=>{const p=poses[i];arm(1,p.r,p.w,p.free);arm(-1,p.l,p.w);weapon(k,o.arms,...p.w,null,null,p.pull)},archer,poses)
+      arrow(k,nock,way,archer==='bow'?Math.hypot(...nock.map((v,i)=>hold.w[0][i]+(i?0:.1)-v)):0)
     }
     const both=o.hold==='twohand',fight=()=>{arm(1,hold.r);if(both)arm(-1,hold.l);if(o.arms)weapon(k,o.arms,start,end,o.sling&&strapLook(o.sling),act)}
-    if(!both)arm(-1,hold.l)
-    if(act==='swing'||act==='cast')k.swings([0,1.395,.168],hold.r[1][1]>1.4?-1.25:o.arms==='staff'?-.5:.9,act==='cast',fight);else fight()
+    if(!both&&!archer)arm(-1,hold.l)
+    if(archer){}else if(act==='swing'||act==='cast')k.swings([0,1.395,.168],hold.r[1][1]>1.4?-1.25:o.arms==='staff'?-.5:.9,act==='cast',fight);else fight()
     if(o.spare)for(let i=0;i<o.spare;i++)bar([hold.l[1][0]-.03,hold.l[1][1]-.5,hold.l[1][2]+.05+i*.02],[hold.l[1][0]+.05+i*.03,hold.l[1][1]+.75,hold.l[1][2]+.03+i*.03],.008,ash,.008,6)
     // Full plate: knees and elbows with their wings, shoulders and hoops below the waist
     if(o.harness){sided(s=>{for(let i=0;i<4;i++)tube([[.075-i*.004,1.455-i*.036,(.13+i*.024)*s],[0,1.478-i*.036,(.17+i*.024)*s],[-.085+i*.004,1.455-i*.036,(.13+i*.024)*s]],[[.012,.028],[.02,.03],[.012,.028]],steel,{n:10,steps:4,across:[0,.7,-.7*s]})})
@@ -260,7 +269,9 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
     if(o.pavise)shield(k,'gerrhon',{shieldColour:o.pavise,mark:o.pavise},[.62,.62,-.12],[0,0,-.06])
     if(o.shield)shield(k,o.shield,o,[hold.l[1][0]+(o.shield==='round'?.06:-.03),hold.l[1][1]+(o.shieldUp??.02),hold.l[1][2]],[0,o.shieldTurn??.35,0])
     if(o.slungShield)at([-.2,1.2,0],[0,Math.PI,0],()=>shield(k,o.slungShield,o,[0,0,0],[0,0,0]))
-    if(o.quiver){tube([[-.17,1.0,.1],[-.175,1.25,.01],[-.17,1.5,-.08]],[[.042,.036],[.052,.044],[.054,.046]],hide,{n:16,steps:3});for(const t of [.05,.5,.95])ring([-.17,1.0+.5*t,.1-.18*t],.054,.004,bronze,[Math.PI/2-.36,0,0],18);over(-1,hide,.022,.008);for(let i=0;i<7;i++){const x=-.17+(roll()-.5)*.06,z=-.08+(roll()-.5)*.06;bar([x,1.45,z],[x,1.6,z-.05],.0035,ash,.0035,5);for(let j=0;j<3;j++)k.frame([x,1.55,z-.035],[0,1,-.36],[Math.cos(j*2.1),0,Math.sin(j*2.1)],()=>box([.02,.009,0],[.055,.014,.0012],white))}}
+    if(o.quiver){tube([[-.17,1.0,-.1],[-.175,1.25,-.01],[-.17,1.5,.08]],[[.042,.036],[.052,.044],[.054,.046]],hide,{n:16,steps:3});for(const t of [.05,.5,.95])ring([-.17,1.0+.5*t,-.1+.18*t],.054,.004,bronze,[Math.PI/2+.36,0,0],18);over(1,hide,.022,.008);for(let i=0;i<7;i++){const x=-.17+(roll()-.5)*.06,z=.08+(roll()-.5)*.06;bar([x,1.45,z],[x,1.6,z+.05],.0035,ash,.0035,5);for(let j=0;j<3;j++)k.frame([x,1.55,z+.035],[0,1,.36],[Math.cos(j*2.1),0,Math.sin(j*2.1)],()=>box([.02,.009,0],[.055,.014,.0012],white))}}
+    // Bolts in a case of leather at the belt
+    if(o.bolts){tube([[-.045,.84,.215],[-.05,.95,.225],[-.05,1.03,.23]],[[.045,.024],[.05,.027],[.055,.03]],hide,{n:14,steps:3});for(let i=0;i<6;i++)bar([-.085+i*.014,.95,.23],[-.088+i*.015,1.085,.234+(i%2)*.008],.005,ash,.005,6)}
     if(o.grenades)sided(s=>{for(let i=0;i<2;i++){const a=(.55+i*.4)*s,p=on(1.0,a,.028);bar([p[0],.84,p[2]],[p[0],1.03,p[2]],.0105,ash,.0095,8);turned([[0,0],[0,.02],[.008,.033],[.1,.033],[.105,.028],[.105,0]],gun,{centre:[p[0],1.03,p[2]],turn:[0,0,Math.PI/2],n:14})}})
     if(o.bombs)sided(s=>{for(let i=0;i<o.bombs;i++){const a=(1.15+i*.24)*s;stand(.985,a,()=>{ball([.02,0,0],[.021,.028,.021],[o.bombLook||'#4b5138','iron'],{n:10});for(const y of [-.012,0,.012])ring([.02,y,0],.0205,.0016,[o.bombLook||'#4b5138','iron'],[Math.PI/2,0,0],12);bar([.02,.026,0],[.02,.04,0],.006,steel,.006,6)},.01)}})
     // Head
