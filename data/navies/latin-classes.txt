@@ -18,6 +18,52 @@
 @elena https://www.navypedia.org/ships/italy/it_bb_regina_elena.htm Navypedia, Regina Elena class
 @bon https://www.navypedia.org/ships/italy/it_bb_ammiraglio_di_saint_bon.htm Navypedia, Ammiraglio di Saint Bon class
 @miraglia https://www.navypedia.org/ships/italy/it_cv_giuseppe_miraglia.htm Navypedia, Giuseppe Miraglia
+@gambetta https://www.navypedia.org/ships/france/fr_cr_leon_gambetta.htm Navypedia, Léon Gambetta class
+@michelet https://www.navypedia.org/ships/france/fr_cr_jules_michelet.htm Navypedia, Jules Michelet
+@renan https://www.navypedia.org/ships/france/fr_cr_ernest_renan.htm Navypedia, Ernest Renan
+@quinet https://www.navypedia.org/ships/france/fr_cr_edgar_quinet.htm Navypedia, Edgar Quinet class
+@gloire https://www.navypedia.org/ships/france/fr_cr_gloire.htm Navypedia, Gloire class
+@gueydon https://www.navypedia.org/ships/france/fr_cr_gueydon.htm Navypedia, Gueydon class
+@dupleix https://www.navypedia.org/ships/france/fr_cr_dupleix.htm Navypedia, Dupleix class
+@jeanne02 https://www.navypedia.org/ships/france/fr_cr_jeanne_darc.htm Navypedia, Jeanne d’Arc of 1899
+@charner https://www.navypedia.org/ships/france/fr_cr_amiral_charner.htm Navypedia, Amiral Charner class
+@pothuau https://www.navypedia.org/ships/france/fr_cr_pothuau.htm Navypedia, Pothuau
+@entrecasteaux https://www.navypedia.org/ships/france/fr_cr_d_entrecasteaux.htm Navypedia, D’Entrecasteaux
+@chateaurenault https://www.navypedia.org/ships/france/fr_cr_chateaurenault.htm Navypedia, Châteaurenault
+@guichen https://www.navypedia.org/ships/france/fr_cr_guichen.htm Navypedia, Guichen
+@jurien https://www.navypedia.org/ships/france/fr_cr_jurien_de_la_gravier.htm Navypedia, Jurien de la Gravière
+@friant https://www.navypedia.org/ships/france/fr_cr_friant.htm Navypedia, Friant class
+@assas https://www.navypedia.org/ships/france/fr_cr_d_assas.htm Navypedia, D’Assas class
+@descartes https://www.navypedia.org/ships/france/fr_cr_descartes.htm Navypedia, Descartes class
+@estrees https://www.navypedia.org/ships/france/fr_cr_d_estrees.htm Navypedia, D’Estrées class
+@linois https://www.navypedia.org/ships/france/fr_cr_linois.htm Navypedia, Linois class
+@duquesne https://www.navypedia.org/ships/france/fr_cr_duquesne.htm Navypedia, Duquesne class
+@suffren27 https://www.navypedia.org/ships/france/fr_cr_suffren.htm Navypedia, Suffren class
+@algerie https://www.navypedia.org/ships/france/fr_cr_algerie.htm Navypedia, Algérie
+@duguay https://www.navypedia.org/ships/france/fr_cr_duguay_trouin.htm Navypedia, Duguay-Trouin class
+@jeanne30 https://www.navypedia.org/ships/france/fr_cr_jeanne_darc2.htm Navypedia, Jeanne d’Arc of 1930
+@bertin https://www.navypedia.org/ships/france/fr_cr_emile_bertin.htm Navypedia, Émile Bertin
+@galisson https://www.navypedia.org/ships/france/fr_cr_la_galissoniere.htm Navypedia, La Galissonnière class
+@pluton https://www.navypedia.org/ships/france/fr_cr_pluton.htm Navypedia, Pluton
+@pisa https://www.navypedia.org/ships/italy/it_cr_pisa.htm Navypedia, Pisa class
+@sangiorgio https://www.navypedia.org/ships/italy/it_cr_san_giorgio.htm Navypedia, San Giorgio class
+@garibaldi https://www.navypedia.org/ships/italy/it_cr_giuseppe_garibaldi.htm Navypedia, Giuseppe Garibaldi class
+@pisani https://www.navypedia.org/ships/italy/it_cr_vettor_pisani.htm Navypedia, Vettor Pisani class
+@polo https://www.navypedia.org/ships/italy/it_cr_marco_polo.htm Navypedia, Marco Polo
+@puglia https://www.navypedia.org/ships/italy/it_cr_umbria.htm Navypedia, Umbria class
+@piemonte https://www.navypedia.org/ships/italy/it_cr_piemonte.htm Navypedia, Piemonte
+@libia https://www.navypedia.org/ships/italy/it_cr_libia.htm Navypedia, Libia
+@quarto https://www.navypedia.org/ships/italy/it_cr_quarto.htm Navypedia, Quarto
+@bixio https://www.navypedia.org/ships/italy/it_cr_bixio.htm Navypedia, Nino Bixio class
+@trento https://www.navypedia.org/ships/italy/it_cr_trento.htm Navypedia, Trento class
+@bolzano https://www.navypedia.org/ships/italy/it_cr_bolzano.htm Navypedia, Bolzano
+@zara https://www.navypedia.org/ships/italy/it_cr_zara.htm Navypedia, Zara class
+@giussano https://www.navypedia.org/ships/italy/it_cr_giussano.htm Navypedia, Alberto di Giussano class
+@cadorna https://www.navypedia.org/ships/italy/it_cr_cadorna.htm Navypedia, Luigi Cadorna class
+@montecuccoli https://www.navypedia.org/ships/italy/it_cr_montecuccoli.htm Navypedia, Raimondo Montecuccoli class
+@aosta https://www.navypedia.org/ships/italy/it_cr_duca_daosta.htm Navypedia, Duca d’Aosta class
+@abruzzi https://www.navypedia.org/ships/italy/it_cr_abruzzi.htm Navypedia, Duca degli Abruzzi class
+@regolo https://www.navypedia.org/ships/italy/it_cr_regolo.htm Navypedia, Capitani Romani class
 
 % brest | Brest, naval yard | Brest, Marinewerft
 % lorient | Lorient, naval yard | Lorient, Marinewerft
@@ -33,11 +79,22 @@
 % venice | Venice, naval yard | Venedig, Marinewerft
 % ansaldo | Genoa, Ansaldo | Genua, Ansaldo
 % odero | Genoa, Odero | Genua, Odero
+% orlando | Livorno, Orlando, later OTO | Livorno, Orlando, später OTO
+% stt | Trieste, Stabilimento Tecnico, later CRDA | Triest, Stabilimento Tecnico, später CRDA
+% muggiano | Muggiano near La Spezia, OTO | Muggiano bei La Spezia, OTO
+% ancona | Ancona, Cantieri Navali Riuniti | Ancona, Cantieri Navali Riuniti
+% palermo | Palermo, Cantieri Navali Riuniti | Palermo, Cantieri Navali Riuniti
+% elswick | Newcastle, Armstrong, Elswick yard | Newcastle, Armstrong, Werft Elswick
+% taranto | Taranto, naval yard | Tarent, Marinewerft
 
 + hulk | Turned into a hulk | Zum Hulk gemacht
 + train | Turned into a training ship | Zum Schulschiff umgebaut
 + boom | Exploded in harbour | Im Hafen explodiert
 + wreck | Wrecked and given up | Gestrandet und aufgegeben
++ quarters | Turned into an accommodation ship | Zum Wohnschiff gemacht
++ chariot | Sunk in harbour by human torpedoes | Im Hafen durch bemannte Torpedos versenkt
++ trooper | Turned into a troop transport | Zum Truppentransporter umgebaut
++ again | Sunk a second time by aircraft | Durch Flugzeuge zum zweiten Mal versenkt
 
 ! france french
 
@@ -128,6 +185,198 @@ arms 2x27.4cm 2t1; 1x13.9cm 1t1;4x13.9cm c;2x13.9cm s; 12x4.7cm s; 2x45cm tt
 ? Her after deck lay almost at the water, to give the guns of enemies nothing to aim at. A small turret fires over a larger one, the first of this kind on a battleship. She shelled Kum Kale in 1915. | Ihr Achterdeck lag fast am Wasser, um den Geschützen der Gegner kein Ziel zu bieten. Ein kleiner Turm schießt über einen größeren hinweg, der erste dieser Art auf einem Linienschiff. 1915 beschoss sie Kum Kale.
 Henri IV | cherbourg | 1899-08-23 | 1903-09 | struck 1920
 
+= cruiser | gambetta | Armoured cruiser, Léon Gambetta class | Panzerkreuzer, Léon Gambetta-Klasse | 146.5 x 21.4 | 728 | gambetta
+rig Piston engines, 22.5 knots | Kolbenmaschinen, 22,5 Knoten
+arms 4x19.4cm 2t2; 12x16.5cm 6t2;4x16.5cm c; 24x4.7cm s; 2x45cm tt
+? Large cruisers with four funnels in two groups and their medium guns in twin turrets along the sides. A torpedo from the submarine of Georg von Trapp sank the Léon Gambetta at the mouth of the Adriatic. 684 men died, among them Admiral Sénès. | Große Kreuzer mit vier Schornsteinen in zwei Gruppen und der Mittelartillerie in Doppeltürmen an den Seiten. Ein Torpedo vom U-Boot Georg von Trapps versenkte die Léon Gambetta am Ausgang der Adria. 684 Mann starben, unter ihnen Admiral Sénès.
+Léon Gambetta | brest | 1902-10-26 | 1905-07 | sub 1915-04-27
+Jules Ferry | cherbourg | 1903-08-23 | 1905-09 | struck 1927
+Victor Hugo | lorient | 1904-03-30 | 1907-04-16 | struck 1928-01
+
+= cruiser | michelet | Armoured cruiser | Panzerkreuzer | 146.5 x 21.4 | 770 | michelet
+rig Piston engines, 22.5 knots | Kolbenmaschinen, 22,5 Knoten
+arms 4x19.4cm 2t2; 8x16.5cm 8t1;4x16.5cm c; 24x4.7cm s; 2x45cm tt
+? A sister of the Léon Gambetta with longer guns, mounted singly. After the war she trained cadets on long voyages. | Ein Schwesterschiff der Léon Gambetta mit längeren, einzeln aufgestellten Geschützen. Nach dem Krieg bildete sie auf langen Reisen Kadetten aus.
+Jules Michelet | lorient | 1905-08-31 | 1908-11 | target 1937-05-08
+
+= cruiser | renan | Armoured cruiser | Panzerkreuzer | 159 x 21.4 | 824 | renan
+rig Piston engines, 23 knots | Kolbenmaschinen, 23 Knoten
+arms 4x19.4cm 2t2; 8x16.5cm 8t1;4x16.5cm c; 16x6.5cm s; 8x4.7cm s; 2x45cm tt
+? Longer than her predecessors for more speed, with six funnels in two groups of three. In August 1914 she took part in the search for the Goeben. | Für mehr Geschwindigkeit länger als ihre Vorgänger, mit sechs Schornsteinen in zwei Dreiergruppen. Im August 1914 war sie an der Suche nach der Goeben beteiligt.
+Ernest Renan | penhoet | 1906-06-03 | 1909-02 | train 1927, target 1931
+
+= cruiser | quinet | Armoured cruiser, Edgar Quinet class | Panzerkreuzer, Edgar Quinet-Klasse | 158.9 x 21.5 | 892 | quinet
+rig Piston engines, 23 knots | Kolbenmaschinen, 23 Knoten
+arms 10x19.4cm 2t2+6t1;4x19.4cm c; 20x6.5cm s; 2x45cm tt
+? The last and strongest French armoured cruisers, with fourteen guns of one size. In 1922 the Edgar Quinet carried refugees from burning Smyrna. The Waldeck-Rousseau was flagship in the Black Sea after the war. | Die letzten und stärksten französischen Panzerkreuzer, mit vierzehn Geschützen eines Kalibers. 1922 brachte die Edgar Quinet Flüchtlinge aus dem brennenden Smyrna. Die Waldeck-Rousseau war nach dem Krieg Flaggschiff im Schwarzen Meer.
+Edgar Quinet | brest | 1907-09-21 | 1911-01 | beach 1930-01-04
+Waldeck-Rousseau | lorient | 1908-03-04 | 1911-08-08 | hulk 1936-06
+
+= cruiser | aube | Armoured cruiser, Gloire class | Panzerkreuzer, Gloire-Klasse | 139.8 x 20.2 | 615 | gloire
+rig Piston engines, 21.5 knots | Kolbenmaschinen, 21,5 Knoten
+arms 2x19.4cm 2t1; 4x16.5cm 4t1;4x16.5cm c; 6x10cm s; 18x4.7cm s; 2x45cm tt
+? Five sisters for the squadrons in the Channel and the Atlantic. The Sully struck a rock in the Bay of Hạ Long after eight months of service. In the First World War the others guarded the western Channel and convoys. | Fünf Schwestern für die Geschwader im Kanal und im Atlantik. Die Sully lief nach acht Monaten Dienst in der Hạ-Long-Bucht auf einen Felsen. Im Ersten Weltkrieg bewachten die anderen den westlichen Kanal und Geleitzüge.
+Gloire | lorient | 1900-06-27 | 1904-04-28 | struck 1922
+Marseillaise | brest | 1900-07-14 | 1903 | struck 1929
+Sully | seyne | 1901-06-04 | 1904-06 | wreck 1905-09-30
+Condé | lorient | 1902-03-12 | 1904-08-12 | quarters 1933-02, air 1944
+Amiral Aube | penhoet | 1902-05-09 | 1904-04-17 | struck 1922-04
+
+= cruiser | gueydon | Armoured cruiser, Gueydon class | Panzerkreuzer, Gueydon-Klasse | 138 x 19.4 | 566 | gueydon
+rig Piston engines, 21 knots | Kolbenmaschinen, 21 Knoten
+arms 2x19.4cm 2t1; 8x16.5cm c; 4x10cm s; 16x4.7cm s; 2x45cm tt
+? Cruisers for the colonies and for war on trade. The Montcalm hunted Admiral Spee in the Pacific in 1914. The Dupetit-Thouars was torpedoed by U 62 while she guarded an American convoy. | Kreuzer für die Kolonien und den Handelskrieg. Die Montcalm jagte 1914 im Pazifik Admiral Spee. Die Dupetit-Thouars wurde von U 62 torpediert, als sie einen amerikanischen Geleitzug schützte.
+Montcalm | seyne | 1900-03-27 | 1902-03-24 | struck 1926-10
+Gueydon | lorient | 1899-09-20 | 1903-09-01 | hulk 1935-07
+Dupetit-Thouars | toulon | 1901-07-05 | 1905-08-28 | sub 1918-08-07
+
+= cruiser | dupleix | Armoured cruiser, Dupleix class | Panzerkreuzer, Dupleix-Klasse | 130 x 17.8 | 531 | dupleix
+rig Piston engines, 21 knots | Kolbenmaschinen, 21 Knoten
+arms 8x16.5cm 4t2; 4x10cm s; 10x4.7cm s; 2x45cm tt
+? Lighter cruisers for distant stations, with eight guns in four twin turrets. The Kléber ran on a mine of UC 61 off Brest. | Leichtere Kreuzer für ferne Stationen, mit acht Geschützen in vier Doppeltürmen. Die Kléber lief vor Brest auf eine Mine von UC 61.
+Dupleix | rochefort | 1900-04-28 | 1903 | struck 1919
+Desaix | loire | 1901-03-21 | 1904 | struck 1921-06
+Kléber | gironde | 1902-09-20 | 1904 | mine 1917-06-27
+
+= cruiser | jeanne02 | Armoured cruiser | Panzerkreuzer | 145.4 x 19.4 | 651 | jeanne02
+rig Piston engines, 21.8 knots | Kolbenmaschinen, 21,8 Knoten
+arms 2x19.4cm 2t1; 14x13.9cm s; 16x4.7cm s; 2x45cm tt
+? Six funnels and a very long hull, a favourite of the picture postcards. She did not reach the speed she was built for. In the First World War she served in the Channel and off Syria, before and after it she trained cadets. | Sechs Schornsteine und ein sehr langer Rumpf, ein Liebling der Ansichtskarten. Die geplante Geschwindigkeit erreichte sie nicht. Im Ersten Weltkrieg diente sie im Kanal und vor Syrien, davor und danach bildete sie Kadetten aus.
+Jeanne d’Arc | toulon | 1899-06-08 | 1902 | struck 1933-02
+
+= cruiser | charner | Armoured cruiser, Amiral Charner class | Panzerkreuzer, Amiral Charner-Klasse | 110 x 14 | 393 | charner
+rig Piston engines, 19 knots | Kolbenmaschinen, 19 Knoten
+arms 2x19.4cm 2t1; 6x13.9cm 6t1; 4x6.5cm s; 4x4.7cm s; 4x45cm tt
+? Small cruisers with a long ram and sides that lean far inwards. In February 1916 the Amiral Charner sank within two minutes off Beirut after a torpedo from U 21. One man of more than 400 was found alive on a raft five days later. | Kleine Kreuzer mit langem Rammsporn und stark nach innen geneigten Seiten. Im Februar 1916 sank die Amiral Charner vor Beirut nach einem Torpedo von U 21 in zwei Minuten. Einer von mehr als 400 Mann wurde fünf Tage später lebend auf einem Floß gefunden.
+Amiral Charner | rochefort | 1893-03-18 | 1894 | sub 1916-02-08
+Latouche-Tréville | brest | 1892-10-08 | 1895-05 | struck 1920-09
+Bruix | rochefort | 1894-08-03 | 1896-05 | struck 1920-06
+
+= cruiser | pothuau | Armoured cruiser | Panzerkreuzer | 113 x 15.3 | 459 | pothuau
+rig Piston engines, 19 knots | Kolbenmaschinen, 19 Knoten
+arms 2x19.4cm 2t1; 8x13.9cm c;2x13.9cm s; 10x4.7cm s; 8x3.7cm s; 4x45cm tt
+? She took part in the review at Spithead for Queen Victoria’s jubilee in 1897. In the First World War she served in Cameroon and carried balloons, later she trained gunners. | 1897 nahm sie an der Flottenschau in Spithead zum Jubiläum Königin Victorias teil. Im Ersten Weltkrieg diente sie vor Kamerun und trug Ballone, später bildete sie Kanoniere aus.
+Pothuau | seyne | 1895-09-19 | 1897-01 | train 1919, struck 1927-11
+
+= cruiser | entrecasteaux | Protected cruiser | Geschützter Kreuzer | 120 x 17.8 | 559 | entrecasteaux
+rig Piston engines, 19.2 knots | Kolbenmaschinen, 19,2 Knoten
+arms 2x24cm 2t1; 12x13.9cm c; 12x4.7cm s; 6x3.7cm s; 6x45cm tt
+? Flagship in East Asia. In February 1915 her guns helped to repel the Turkish attack on the Suez Canal. Belgium used her as a floating barracks at Bruges in the 1920s. | Flaggschiff in Ostasien. Im Februar 1915 halfen ihre Geschütze, den türkischen Angriff auf den Sueskanal abzuwehren. In den 1920er Jahren nutzte Belgien sie in Brügge als Wohnschiff.
+D’Entrecasteaux | seyne | 1896-06-12 | 1899 | train 1919, struck 1922-10, hulk 1923, scrap 1942
+
+= cruiser | chateaurenault | Protected cruiser | Geschützter Kreuzer | 135 x 17 | 604 | chateaurenault
+rig Piston engines, 24 knots | Kolbenmaschinen, 24 Knoten
+arms 2x16.5cm s; 6x13.9cm s; 10x4.7cm s
+? Built to hunt merchant ships and made to look like a liner herself. She sank as a troop transport off Cephalonia after two torpedoes from UC 38. All her soldiers were saved, and the submarine was sunk. | Für die Jagd auf Handelsschiffe gebaut und selbst einem Passagierdampfer nachgebildet. Als Truppentransporter sank sie vor Kefalonia nach zwei Torpedos von UC 38. Alle Soldaten wurden gerettet, das U-Boot wurde versenkt.
+Châteaurenault | seyne | 1898-05-12 | 1902-09 | sub 1917-12-14
+
+= cruiser | guichen | Protected cruiser | Geschützter Kreuzer | 139 x 17 | 604 | guichen
+rig Piston engines, 23.5 knots | Kolbenmaschinen, 23,5 Knoten
+arms 2x16.5cm s; 6x13.9cm s; 10x4.7cm s; 5x3.7cm s; 2x45cm tt
+? A raider with three screws and two pairs of funnels far apart. In September 1915 she helped to carry Armenians from Musa Dagh to safety. | Ein Handelsstörer mit drei Schrauben und zwei weit auseinander stehenden Schornsteinpaaren. Im September 1915 half sie, Armenier vom Musa Dağı in Sicherheit zu bringen.
+Guichen | loire | 1897-10-26 | 1899-01-01 | trooper 1917, struck 1921-11
+
+= cruiser | jurien | Protected cruiser | Geschützter Kreuzer | 137 x 15 | 463 | jurien
+rig Piston engines, 22.9 knots | Kolbenmaschinen, 22,9 Knoten
+arms 8x16.5cm s; 10x4.7cm s; 2x45cm tt
+? The last large French protected cruiser. In the First World War she served with the fleet that closed the Adriatic. | Der letzte große französische geschützte Kreuzer. Im Ersten Weltkrieg diente sie bei der Flotte, die die Adria sperrte.
+Jurien de la Gravière | lorient | 1899-06-26 | 1903 | struck 1921-07
+
+= cruiser | friant | Protected cruiser, Friant class | Geschützter Kreuzer, Friant-Klasse | 97 x 13 | 339 | friant
+rig Piston engines, 18.7 knots | Kolbenmaschinen, 18,7 Knoten
+arms 6x16.5cm s; 4x10cm s; 4x4.7cm s; 11x3.7cm s; 2x35cm tt
+? Second-class cruisers with three funnels close together. Two of the three sisters were out of service before the war, the Friant served in the Atlantic and off Africa. | Kreuzer zweiter Klasse mit drei eng stehenden Schornsteinen. Zwei der drei Schwestern waren vor dem Krieg außer Dienst, die Friant diente im Atlantik und vor Afrika.
+Friant | brest | 1893-04-17 | 1895-04 | hulk 1918, struck 1920-06
+
+= cruiser | chayla | Protected cruiser, D’Assas class | Geschützter Kreuzer, D’Assas-Klasse | 99 x 13.7 | 370 | assas
+rig Piston engines, 20 knots | Kolbenmaschinen, 20 Knoten
+arms 6x16.5cm s; 4x10cm s; 10x4.7cm s; 9x3.7cm s; 2x45cm tt
+? A slightly larger version of the Friant. Both served in the Red Sea and the Indian Ocean during the war. | Eine etwas größere Fassung der Friant. Beide dienten im Krieg im Roten Meer und im Indischen Ozean.
+Du Chayla | cherbourg | 1895-11-10 | 1898-02 | struck 1921
+Cassard | cherbourg | 1896-05-27 | 1898-02 | train 1922, struck 1924
+
+= cruiser | descartes | Protected cruiser | Geschützter Kreuzer | 99 x 13 | 383 | descartes
+rig Piston engines, 19.5 knots | Kolbenmaschinen, 19,5 Knoten
+arms 4x16.5cm s; 10x10cm s; 8x4.7cm s; 4x3.7cm s; 2x45cm tt
+? In 1914 she searched the Caribbean for German raiders and merchant ships. Two collisions with steamers damaged her during the war. | 1914 suchte sie in der Karibik nach deutschen Hilfskreuzern und Handelsschiffen. Zwei Zusammenstöße mit Dampfern beschädigten sie im Krieg.
+Descartes | loire | 1894-09-27 | 1896-07 | struck 1920-05
+
+= cruiser | estrees | Protected cruiser | Geschützter Kreuzer | 95 x 12 | 235 | estrees
+rig Piston engines, 20.5 knots | Kolbenmaschinen, 20,5 Knoten
+arms 2x13.9cm s; 4x10cm s; 8x4.7cm s; 2x3.7cm s
+? A small, fast cruiser. In the war she watched the coasts of Syria and the Red Sea. | Ein kleiner, schneller Kreuzer. Im Krieg bewachte sie die Küsten Syriens und des Roten Meeres.
+D’Estrées | rochefort | 1897-10-27 | 1899 | struck 1922-10
+
+= cruiser | lavoisier | Protected cruiser | Geschützter Kreuzer | 100.6 x 10.6 | 201 | linois
+rig Piston engines, 20.5 knots | Kolbenmaschinen, 20,5 Knoten
+arms 4x13.9cm s; 2x10cm s; 8x4.7cm s; 2x45cm tt
+? The last of three light cruisers with mild lines and two funnels. She protected the fishermen off Iceland and Newfoundland before the war. | Der letzte von drei leichten Kreuzern mit schlankem Rumpf und zwei Schornsteinen. Vor dem Krieg schützte sie die Fischer vor Island und Neufundland.
+Lavoisier | rochefort | 1897-04-17 | 1898-04 | paid 1919-08, struck 1920
+
+= cruiser | duquesne | Heavy cruiser, Duquesne class | Schwerer Kreuzer, Duquesne-Klasse | 191 x 19 | 605 | duquesne
+rig Steam turbines, 33.7 knots | Dampfturbinen, 33,7 Knoten
+arms 8x20.3cm 4t2; 8x7.5cm aa; 8x3.7cm aa; 6x55cm tt
+? The first French heavy cruisers after the Washington treaty: fast, but almost without armour. They lay at Alexandria from 1940 to 1943 and then joined the Allies. | Die ersten französischen schweren Kreuzer nach dem Vertrag von Washington: schnell, aber fast ohne Panzer. Von 1940 bis 1943 lagen sie in Alexandria, dann schlossen sie sich den Alliierten an.
+Duquesne | brest | 1925-12-17 | 1927-12-06 | struck 1955-07-02
+Tourville | lorient | 1926-08-24 | 1928-12-01 | struck 1962-03-08
+
+= cruiser | suffren27 | Heavy cruiser, Suffren class | Schwerer Kreuzer, Suffren-Klasse | 196 x 20 | 605 | suffren27
+rig Steam turbines, 32 knots | Dampfturbinen, 32 Knoten
+arms 8x20.3cm 4t2; 8x7.5cm aa; 8x3.7cm aa; 12x55cm tt
+? Slower than the Duquesne in exchange for armour. She was at Alexandria when France fell and stayed there until 1943. | Zugunsten einer Panzerung langsamer als die Duquesne. Als Frankreich fiel, lag sie in Alexandria und blieb dort bis 1943.
+Suffren | brest | 1927-05-03 | 1930-01-01 | hulk 1962-12
+
+= cruiser | colbert | Heavy cruiser, Suffren class | Schwerer Kreuzer, Suffren-Klasse | 194.2 x 19.4 | 605 | suffren27
+rig Steam turbines, 32 knots | Dampfturbinen, 32 Knoten
+arms 8x20.3cm 4t2; 8x9cm aa; 8x3.7cm aa; 6x55cm tt
+? Each of the class was a little better protected than the one before. In June 1940 three of them shelled Genoa and Vado. All three were sunk by their crews at Toulon. | Jedes Schiff der Klasse war etwas besser geschützt als das vorige. Im Juni 1940 beschossen drei von ihnen Genua und Vado. Alle drei wurden in Toulon von ihren Besatzungen versenkt.
+Colbert | brest | 1928-04-20 | 1931-03-04 | scut 1942-11-27
+Foch | brest | 1929-04-24 | 1931-09-15 | scut 1942-11-27
+Dupleix | brest | 1930-10-09 | 1932-07-20 | scut 1942-11-27, again 1944
+
+= cruiser | algerie | Heavy cruiser | Schwerer Kreuzer | 186.2 x 20 | 616 | algerie
+rig Steam turbines, 31 knots | Dampfturbinen, 31 Knoten
+arms 8x20.3cm 4t2; 12x10cm 6t2; 8x3.7cm aa; 6x55cm tt
+? Often called one of the best heavy cruisers built within the treaty limits, with real armour, a tower in place of the tripod and a single funnel. In June 1940 she was the flagship when French cruisers shelled Vado and Genoa. She burned for twenty days after her crew had sunk her at Toulon. | Oft einer der besten schweren Kreuzer innerhalb der Vertragsgrenzen genannt, mit echtem Panzer, einem Turm statt des Dreibeinmasts und nur einem Schornstein. Im Juni 1940 war sie Flaggschiff beim Beschuss von Vado und Genua. Nach der Selbstversenkung in Toulon brannte sie zwanzig Tage.
+Algérie | brest | 1932-05-21 | 1934-09-15 | scut 1942-11-27
+
+= cruiser | duguay | Light cruiser, Duguay-Trouin class | Leichter Kreuzer, Duguay-Trouin-Klasse | 181.6 x 17.2 | 578 | duguay
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+arms 8x15.5cm 4t2; 4x7.5cm aa; 12x55cm tt
+? The first French cruisers built after the First World War, among the first anywhere with all guns in turrets one above the other. The Lamotte-Picquet beat a Thai squadron at Koh Chang in January 1941, the Primauguet was lost against American ships off Casablanca. | Die ersten französischen Kreuzer nach dem Ersten Weltkrieg, weltweit unter den ersten mit allen Geschützen in überhöhten Türmen. Die Lamotte-Picquet schlug im Januar 1941 bei Koh Chang ein thailändisches Geschwader, die Primauguet ging vor Casablanca gegen amerikanische Schiffe verloren.
+Duguay-Trouin | brest | 1923-08-14 | 1926-09-10 | struck 1952-03
+Lamotte-Picquet | lorient | 1924-03-21 | 1926-10-01 | air 1945-01-12
+Primauguet | brest | 1924-05-21 | 1926-09-01 | both 1942-11-08
+
+= cruiser | jeanne30 | Training cruiser | Schulkreuzer | 170 x 17.7 | 506 | jeanne30
+rig Steam turbines, 25 knots | Dampfturbinen, 25 Knoten
+arms 8x15.5cm 4t2; 4x7.5cm aa; 2x55cm tt; ~2 planes
+? Built to take 176 cadets around the world, with long decks like a liner. In the war she lay in the West Indies until 1943, then she brought the first French troops to Corsica. Cadets sailed in her until 1964. | Gebaut, um 176 Kadetten um die Welt zu bringen, mit langen Decks wie ein Passagierschiff. Im Krieg lag sie bis 1943 auf den Westindischen Inseln, danach half sie, die französischen Truppen nach Korsika zu bringen. Bis 1964 fuhren Kadetten auf ihr.
+Jeanne d’Arc | penhoet | 1930-02-14 | 1931-09-14 | struck 1964-07
+
+= cruiser | bertin | Light cruiser and minelayer | Leichter Kreuzer und Minenleger | 177 x 16 | 567 | bertin
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+arms 9x15.2cm 3t3; 4x9cm aa; 6x55cm tt
+? She made 39.7 knots on trials. In 1940 she carried the gold of the Bank of France to Halifax, and with a second load on board she went on to Martinique, where the gold stayed until the end of the war. | Auf Probefahrt lief sie 39,7 Knoten. 1940 brachte sie das Gold der Bank von Frankreich nach Halifax, und mit einer zweiten Ladung fuhr sie weiter nach Martinique, wo das Gold bis Kriegsende blieb.
+Émile Bertin | penhoet | 1933-05-09 | 1935-01-28 | struck 1959-10
+
+= cruiser | galisson | Light cruiser, La Galissonnière class | Leichter Kreuzer, La Galissonnière-Klasse | 179.5 x 17.5 | 540 | galisson
+rig Steam turbines, 31 knots | Dampfturbinen, 31 Knoten
+arms 9x15.2cm 3t3; 8x9cm 4t2; 4x55cm tt; ~2 planes
+? Six compact cruisers with nine guns, a hangar and a broad flat stern over which seaplanes were hauled aboard. Three were sunk by their crews at Toulon. The other three broke through to Dakar in 1940 and later fired on the coast of Normandy and the south of France. | Sechs gedrungene Kreuzer mit neun Geschützen, einem Hangar und breitem, flachem Heck, über das Seeflugzeuge an Bord gezogen wurden. Drei versenkten ihre Besatzungen in Toulon. Die anderen drei brachen 1940 nach Dakar durch und beschossen später die Küsten der Normandie und Südfrankreichs.
+La Galissonnière | lorient | 1933-11-18 | 1936-04-01 | scut 1942-11-27
+Jean de Vienne | brest | 1935-07-31 | 1937-02-10 | scut 1942-11-27
+Marseillaise | loire | 1935-07-17 | 1937-10-10 | scut 1942-11-27
+Gloire | gironde | 1935-09-28 | 1937-11-15 | struck 1958-01
+Montcalm | seyne | 1935-10-26 | 1937-11-15 | struck 1969-12
+Georges Leygues | penhoet | 1936-03-24 | 1937-11-15 | struck 1959-11
+
+= cruiser | pluton | Minelaying cruiser | Minenkreuzer | 152.5 x 15.6 | 424 | pluton
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+arms 4x13.9cm s; 4x7.5cm aa; 10x3.7cm aa
+? She could carry 290 mines or 1,000 soldiers. In September 1939 her mines exploded while they were unloaded at Casablanca, and more than 200 people died. | Sie konnte 290 Minen oder 1000 Soldaten tragen. Im September 1939 explodierten ihre Minen beim Ausladen in Casablanca, mehr als 200 Menschen starben.
+Pluton | lorient | 1929-04-10 | 1931-10-01 | boom 1939-09
+
 ! italy italy1861
 
 = armour | cavour | Dreadnought battleship, Cavour class | Dreadnought-Schlachtschiff, Cavour-Klasse | 176.1 x 28 | 1,235 / 1235 | an15
@@ -157,3 +406,140 @@ rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
 arms 4x10.2cm s; ~20 planes
 ? Begun as the train ferry Città di Messina and finished with two hangars and two catapults. In the war she carried spare aircraft to the battleships, and for a long time she was the only ship of the Italian navy built to carry aircraft. | Als Eisenbahnfähre Città di Messina begonnen und mit zwei Hangars und zwei Katapulten vollendet. Im Krieg brachte sie Ersatzflugzeuge zu den Schlachtschiffen, und lange war sie das einzige Schiff der italienischen Marine, das für Flugzeuge gebaut war.
 Giuseppe Miraglia | spezia | 1923-12-20 | 1927 | struck 1950
+
+= cruiser | pisa | Armoured cruiser, Pisa class | Panzerkreuzer, Pisa-Klasse | 140.5 x 21 | 687 | pisa
+rig Piston engines, 23 knots | Kolbenmaschinen, 23 Knoten
+arms 4x25.4cm 2t2; 8x19cm 4t2; 16x7.6cm s; 3x45cm tt
+? Strongly armed for armoured cruisers. Their sister, paid for by the merchant Georgios Averof, became the pride of the Greek navy and is preserved at Athens. UB 14 with a German crew sank the Amalfi off Venice. | Für Panzerkreuzer stark bewaffnet. Ihre vom Kaufmann Georgios Averof bezahlte Schwester wurde der Stolz der griechischen Marine und ist bei Athen erhalten. UB 14 mit deutscher Besatzung versenkte die Amalfi vor Venedig.
+Pisa | orlando | 1907-09-15 | 1909-09-01 | train 1925, struck 1937-04
+Amalfi | odero | 1908-05-05 | 1909-09-01 | sub 1915-07-07
+
+= cruiser | sangiorgio | Armoured cruiser, San Giorgio class | Panzerkreuzer, San Giorgio-Klasse | 140.8 x 21 | 705 | sangiorgio
+rig Piston engines, San Marco steam turbines, 23.2 knots | Kolbenmaschinen, San Marco Dampfturbinen, 23,2 Knoten
+arms 4x25.4cm 2t2; 8x19cm 4t2; 18x7.6cm s; 3x45cm tt
+? Two pairs of funnels with a mast between them. In 1940 the old San Giorgio lay in the harbour of Tobruk as a floating battery, and her crew sank her when the city fell. The San Marco was the first large Italian ship with turbines and later a target steered by radio. | Zwei Schornsteinpaare mit einem Mast dazwischen. 1940 lag die alte San Giorgio als schwimmende Batterie im Hafen von Tobruk, und ihre Besatzung versenkte sie, als die Stadt fiel. Die San Marco war das erste große italienische Schiff mit Turbinen und später ein über Funk gesteuertes Zielschiff.
+San Giorgio | castel | 1908-07-27 | 1910-07-01 | scut 1941-01-22
+San Marco | castel | 1908-12-20 | 1911-02-07 | scut 1944
+
+= cruiser | garibaldi | Armoured cruiser, Giuseppe Garibaldi class | Panzerkreuzer, Giuseppe Garibaldi-Klasse | 111.8 x 18.2 | 555 | garibaldi
+rig Piston engines, 20 knots | Kolbenmaschinen, 20 Knoten
+arms 1x25.4cm 1t1; 2x20.3cm 1t2; 10x15.2cm c;4x15.2cm s; 10x7.6cm s; 6x4.7cm s; 4x45cm tt
+? The most successful warship design of its day: Italy sold sisters to Argentina and Spain, and two went to Japan as Kasuga and Nisshin. The Austrian U 4 sank the Garibaldi off Dubrovnik in July 1915. | Der erfolgreichste Kriegsschiffsentwurf seiner Zeit: Italien verkaufte Schwestern an Argentinien und Spanien, zwei gingen als Kasuga und Nisshin nach Japan. Das österreichische U 4 versenkte die Garibaldi im Juli 1915 vor Dubrovnik.
+Giuseppe Garibaldi | ansaldo | 1899-06-29 | 1901-01 | sub 1915-07-18
+Varese | orlando | 1899-08-06 | 1901-04 | train 1920, struck 1923-01
+Francesco Ferruccio | venice | 1902-04-23 | 1905-09 | train 1919, struck 1930-04
+
+= cruiser | pisani | Armoured cruiser, Vettor Pisani class | Panzerkreuzer, Vettor Pisani-Klasse | 105.7 x 18 | 486 | pisani
+rig Piston engines, 19 knots | Kolbenmaschinen, 19 Knoten
+arms 8x15.2cm c;4x15.2cm s; 6x12cm s; 14x5.7cm s; 4x45cm tt
+? Forerunners of the Garibaldi class without heavy guns. On board the Carlo Alberto Guglielmo Marconi received wireless signals across half of Europe in 1902. | Vorläufer der Garibaldi-Klasse ohne schwere Geschütze. An Bord der Carlo Alberto empfing Guglielmo Marconi 1902 Funkzeichen über halb Europa hinweg.
+Carlo Alberto | spezia | 1896-09-23 | 1898-05-01 | trooper 1918, struck 1920-06
+Vettor Pisani | spezia | 1895-08-14 | 1899-04-01 | struck 1920-01
+
+= cruiser | polo | Armoured cruiser | Panzerkreuzer | 106.1 x 14.7 | 402 | polo
+rig Piston engines, 17.8 knots | Kolbenmaschinen, 17,8 Knoten
+arms 6x15.2cm s; 10x12cm s; 9x5.7cm s; 5x45cm tt
+? The first Italian armoured cruiser. She spent years in East Asia and in 1918 became a troop transport. | Der erste italienische Panzerkreuzer. Sie verbrachte Jahre in Ostasien und wurde 1918 Truppentransporter.
+Marco Polo | castel | 1892-10-27 | 1894-07-21 | trooper 1918-04, struck 1922-01-05
+
+= cruiser | piemonte | Protected cruiser | Geschützter Kreuzer | 97.8 x 11.6 | 257 | piemonte
+rig Piston engines, 22 knots | Kolbenmaschinen, 22 Knoten
+arms 2x15.2cm s; 10x12cm s; 10x5.7cm s; 3x45cm tt
+? When new, the fastest cruiser in the world and the first large ship with quick-firing guns only. In 1912 she destroyed Turkish gunboats at Kunfuda in the Red Sea. | Als Neubau der schnellste Kreuzer der Welt und das erste große Schiff nur mit Schnellfeuergeschützen. 1912 zerstörte sie bei Kunfuda im Roten Meer türkische Kanonenboote.
+Piemonte | elswick | 1888-08-23 | 1889-08 | struck 1920-05
+
+= cruiser | puglia | Protected cruiser, Umbria class | Geschützter Kreuzer, Umbria-Klasse | 88.3 x 12.1 | 278 | puglia
+rig Piston engines, 20 knots | Kolbenmaschinen, 20 Knoten
+arms 4x15.2cm s; 6x12cm s; 8x5.7cm s; 2x45cm tt
+? Six small cruisers for the colonies, of which these served in the First World War. The bow of the Puglia stands among cypresses above Lake Garda, a gift of the navy to the poet Gabriele D’Annunzio. | Sechs kleine Kreuzer für die Kolonien, von denen diese im Ersten Weltkrieg dienten. Der Bug der Puglia steht zwischen Zypressen über dem Gardasee, ein Geschenk der Marine an den Dichter Gabriele D’Annunzio.
+Liguria | ansaldo | 1893-06-08 | 1894-12 | sold 1921-05
+Elba | castel | 1893-08-12 | 1896-02 | sold 1920-01
+Puglia | taranto | 1898-09-22 | 1901-05 | struck 1923-03
+
+= cruiser | libia | Protected cruiser | Geschützter Kreuzer | 111.8 x 14.5 | 314 | libia
+rig Piston engines, 22.9 knots | Kolbenmaschinen, 22,9 Knoten
+arms 2x15.2cm s; 8x12cm s; 8x4.7cm s; 2x45cm tt
+? Ordered by Turkey as the Drama and taken by Italy when war broke out between the two in 1911. From 1921 to 1923 she sailed around the world. | Von der Türkei als Drama bestellt und von Italien übernommen, als 1911 zwischen beiden Krieg ausbrach. Von 1921 bis 1923 fuhr sie um die Welt.
+Libia | ansaldo | 1912-11-11 | 1913-03-25 | struck 1937-03
+
+= cruiser | quarto | Scout cruiser | Aufklärungskreuzer | 131.6 x 12.8 | 247 | quarto
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+arms 6x12cm s; 6x7.6cm s; 2x45cm tt
+? Small, simple and very fast, she fought in the Adriatic for the whole war and remained in service until 1938. Her name recalls the beach near Genoa from which Garibaldi’s Thousand sailed. | Klein, schlicht und sehr schnell, kämpfte sie den ganzen Krieg in der Adria und blieb bis 1938 im Dienst. Ihr Name erinnert an den Strand bei Genua, von dem Garibaldis Zug der Tausend aufbrach.
+Quarto | venice | 1911-08-19 | 1913-03-31 | struck 1939-01
+
+= cruiser | bixio | Scout cruiser, Nino Bixio class | Aufklärungskreuzer, Nino-Bixio-Klasse | 140.3 x 13 | 296 | bixio
+rig Steam turbines, 27 knots | Dampfturbinen, 27 Knoten
+arms 6x12cm s; 6x7.6cm s; 2x45cm tt
+? Larger than the Quarto, but slower and less reliable. They hunted Austrian ships in the Adriatic. | Größer als die Quarto, aber langsamer und anfälliger. Sie jagten österreichische Schiffe in der Adria.
+Nino Bixio | castel | 1911-12-30 | 1914-05-05 | struck 1929-03
+Marsala | castel | 1912-03-24 | 1914-08-04 | struck 1927-11
+
+= cruiser | trento | Heavy cruiser, Trento class | Schwerer Kreuzer, Trento-Klasse | 197 x 20.6 | 781 | trento
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+arms 8x20.3cm 4t2; 16x10cm 8t2; 8x53.3cm tt; ~3 planes
+? Long and fast, with little armour and a catapult built into the forecastle. Off Matapan and in the battles for the Malta convoys they led the scouting force. The Trento fell to a submarine after an aircraft torpedo had stopped her. | Lang und schnell, mit wenig Panzer und einem in die Back eingebauten Katapult. Vor Matapan und in den Kämpfen um die Malta-Geleitzüge führten sie die Aufklärung. Die Trento fiel einem U-Boot zum Opfer, nachdem ein Lufttorpedo sie gestoppt hatte.
+Trento | orlando | 1927-10-04 | 1929-04-03 | sub 1942-06-15
+Trieste | stt | 1926-10-24 | 1928-12-21 | air 1943-04-10
+
+= cruiser | bolzano | Heavy cruiser | Schwerer Kreuzer | 196.9 x 20.6 | 725 | bolzano
+rig Steam turbines, 36 knots | Dampfturbinen, 36 Knoten
+arms 8x20.3cm 4t2; 16x10cm 8t2; 8x53.3cm tt; ~2 planes
+? A faster version of the Trento. British submarines hit her in 1941 and 1942, and after the second time she never sailed again. In 1944 Italian and British divers sank her at La Spezia, so that the Germans could not block the harbour with her. | Eine schnellere Fassung der Trento. Britische U-Boote trafen sie 1941 und 1942, nach dem zweiten Mal fuhr sie nie wieder. 1944 versenkten italienische und britische Taucher sie in La Spezia, damit die Deutschen den Hafen nicht mit ihr sperren konnten.
+Bolzano | ansaldo | 1932-08-31 | 1933-08-19 | chariot 1944-06-22
+
+= cruiser | zara | Heavy cruiser, Zara class | Schwerer Kreuzer, Zara-Klasse | 182.8 x 20.6 | 841 | zara
+rig Steam turbines, 32 knots | Dampfturbinen, 32 Knoten
+arms 8x20.3cm 4t2; 16x10cm 8t2; 8x3.7cm aa; ~2 planes
+? The best protected heavy cruisers of their time. In the night off Cape Matapan British battleships with radar caught the Zara and the Fiume by surprise while they came to help the crippled Pola. All three were lost, with more than 2,000 men. | Die am besten geschützten schweren Kreuzer ihrer Zeit. In der Nacht vor Kap Matapan überraschten britische Schlachtschiffe mit Radar die Zara und die Fiume, die der bewegungsunfähigen Pola helfen wollten. Alle drei gingen verloren, mit mehr als 2000 Mann.
+Zara | muggiano | 1930-04-27 | 1931-10-20 | ship 1941-03-29
+Fiume | stt | 1930-04-27 | 1931-11-23 | ship 1941-03-29
+Pola | orlando | 1931-12-05 | 1932-12-21 | ship 1941-03-29
+Gorizia | orlando | 1930-12-28 | 1932-12-23 | hit 1943-04-10, scut 1943-09-08, chariot 1944-06-26
+
+= cruiser | giussano | Light cruiser, Alberto di Giussano class | Leichter Kreuzer, Alberto di Giussano-Klasse | 169.3 x 15.5 | 520 | giussano
+rig Steam turbines, 36.5 knots | Dampfturbinen, 36,5 Knoten
+arms 8x15.2cm 4t2; 6x10cm 3t2; 8x3.7cm aa; 4x53.3cm tt; ~2 planes
+? The first Condottieri, made to catch the large French destroyers. They paid for their speed with thin sides. The Bartolomeo Colleoni was lost against HMAS Sydney off Crete, two others burned off Cape Bon with fuel in cans on their decks. | Die ersten Condottieri, gebaut, um die großen französischen Zerstörer einzuholen. Ihre Geschwindigkeit bezahlten sie mit dünnen Seiten. Die Bartolomeo Colleoni ging vor Kreta gegen HMAS Sydney verloren, zwei andere verbrannten vor Kap Bon mit Treibstoffkanistern an Deck.
+Alberto di Giussano | ansaldo | 1930-04-27 | 1931-02-05 | ship 1941-12-13
+Alberico da Barbiano | ansaldo | 1930-08-23 | 1931-06-09 | ship 1941-12-13
+Bartolomeo Colleoni | ansaldo | 1930-12-21 | 1932-02-10 | ship 1940-07-19
+Giovanni delle Bande Nere | castel | 1930-04-27 | 1931-04 | sub 1942-04-01
+
+= cruiser | cadorna | Light cruiser, Luigi Cadorna class | Leichter Kreuzer, Luigi Cadorna-Klasse | 169.3 x 15.5 | 544 | cadorna
+rig Steam turbines, 36.5 knots | Dampfturbinen, 36,5 Knoten
+arms 8x15.2cm 4t2; 6x10cm 3t2; 4x53.3cm tt; ~2 planes
+? Steadier than the first group, with a lower bridge. The Armando Diaz was torpedoed on the way to Tripoli and took 484 men with her. | Stabiler als die erste Gruppe, mit niedrigerer Brücke. Die Armando Diaz wurde auf dem Weg nach Tripolis torpediert, 484 Mann starben.
+Luigi Cadorna | stt | 1931-09-30 | 1933-08-11 | struck 1951-05
+Armando Diaz | muggiano | 1932-07-10 | 1933-04-29 | sub 1941-02-25
+
+= cruiser | montecuccoli | Light cruiser, Raimondo Montecuccoli class | Leichter Kreuzer, Raimondo Montecuccoli-Klasse | 182.2 x 16.6 | 650 | montecuccoli
+rig Steam turbines, 37 knots | Dampfturbinen, 37 Knoten
+arms 8x15.2cm 4t2; 6x10cm 3t2; 8x3.7cm aa; 4x53.3cm tt; ~2 planes
+? The third group, now with real armour and a round tower like a cone. The Montecuccoli fought off Pantelleria in June 1942, and a mast of hers stands at Perugia. American bombers sank the Muzio Attendolo at Naples. | Die dritte Gruppe, nun mit echtem Panzer und einem runden, kegelförmigen Turm. Die Montecuccoli kämpfte im Juni 1942 vor Pantelleria, einer ihrer Masten steht in Perugia. Amerikanische Bomber versenkten die Muzio Attendolo in Neapel.
+Raimondo Montecuccoli | ansaldo | 1934-08-02 | 1935-06-30 | struck 1964-06
+Muzio Attendolo | stt | 1934-09-09 | 1935-08-07 | air 1942-12-04
+
+= cruiser | aosta | Light cruiser, Duca d’Aosta class | Leichter Kreuzer, Duca d’Aosta-Klasse | 186.9 x 17.5 | 694 | aosta
+rig Steam turbines, 36.5 knots | Dampfturbinen, 36,5 Knoten
+arms 8x15.2cm 4t2; 6x10cm 3t2; 8x3.7cm aa; 6x53.3cm tt; ~2 planes
+? Both survived the war and were handed over as reparations. The Soviet Black Sea Fleet used the Duca d’Aosta as the Kerch, the Greek navy the Eugenio di Savoia as the Elli. | Beide überstanden den Krieg und wurden als Reparation übergeben. Die sowjetische Schwarzmeerflotte nutzte die Duca d’Aosta als Kertsch, die griechische Marine die Eugenio di Savoia als Elli.
+Emanuele Filiberto Duca d’Aosta | orlando | 1934-04-22 | 1935-07-13 | ussr 1949-03
+Eugenio di Savoia | ansaldo | 1935-03-16 | 1936-01-16 | gr 1951-07
+
+= cruiser | abruzzi | Light cruiser, Duca degli Abruzzi class | Leichter Kreuzer, Duca degli Abruzzi-Klasse | 187 x 18.9 | 692 | abruzzi
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+arms 10x15.2cm 2t3+2t2; 8x10cm 4t2; 8x3.7cm aa; 6x53.3cm tt; ~4 planes
+? The last and best of the Condottieri, with ten guns and thick armour. The Giuseppe Garibaldi was rebuilt from 1957 to 1961 as the first guided missile cruiser in Europe and served until 1971. | Die letzten und besten Condottieri, mit zehn Geschützen und starkem Panzer. Die Giuseppe Garibaldi wurde von 1957 bis 1961 zum ersten Lenkwaffenkreuzer Europas umgebaut und diente bis 1971.
+Luigi di Savoia Duca degli Abruzzi | muggiano | 1936-04-21 | 1937-12-01 | struck 1961-04
+Giuseppe Garibaldi | stt | 1936-04-21 | 1937-12-20 | struck 1976-11
+
+= cruiser | regolo | Light cruiser, Capitani Romani class | Leichter Kreuzer, Capitani Romani-Klasse | 142.9 x 14.4 | 418 | regolo
+rig Steam turbines, 40 knots | Dampfturbinen, 40 Knoten
+arms 8x13.5cm 4t2; 8x3.7cm aa; 8x2cm aa; 8x53.3cm tt
+? Twelve were laid down as fast ocean scouts and named after Roman commanders, but few were finished. With radar the Scipione Africano beat British motor torpedo boats in the Strait of Messina in July 1943. | Zwölf wurden als schnelle Aufklärer für den Ozean begonnen und nach römischen Feldherren benannt, doch nur wenige wurden fertig. Mit Radar schlug die Scipione Africano im Juli 1943 britische Schnellboote in der Straße von Messina.
+Attilio Regolo | orlando | 1940-08-28 | 1942-05-14 | fr 1948-08
+Scipione Africano | orlando | 1941-01-12 | 1943-04-23 | fr 1948-08
+Pompeo Magno | ancona | 1941-08-24 | 1943-06-04 | struck 1980
+Giulio Germanico | castel | 1941-07-26 | | scut 1943-09-28, raised 1947, struck 1971
+Ulpio Traiano | palermo | 1942-11-30 | | chariot 1943-01-03
