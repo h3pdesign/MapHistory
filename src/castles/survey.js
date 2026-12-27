@@ -256,7 +256,7 @@ export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
       for(const [kind,[r]] of areas)if(kind===3){const y=ground(...r[0]);k.using({ink:['#7d5a62','#8a7a4a','#5f7040'][Math.floor(roll()*3)],kind:LEAVES,loose:true},()=>k.solid(r,y-.4,y+.35,{under:false}))}
       for(let i=0,left=woods[0];i<woods[0]*6&&left>0;i++){
         const a=roll()*6.2832,d=(trees.length?250:park)+roll()**.8*430,x=Math.cos(a)*d,z=Math.sin(a)*d
-        if(trees.length&&Math.max(Math.abs(x),Math.abs(z))<246||castle.clear?.(x,z)||houses(x,z)||steep(x,z)>1.1)continue
+        if(trees.length&&Math.max(Math.abs(x),Math.abs(z))<246||castle.clear?.(x,z)||castle.sea&&ground(x,z)<castle.sea.y+.3||houses(x,z)||steep(x,z)>1.1)continue
         left--;grow(x,z,9+roll()*12,true)
       }
     }
