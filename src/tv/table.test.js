@@ -6,6 +6,7 @@ import vm from 'node:vm'
 import {packMaps} from '../../scripts/tv-maps.mjs'
 import {labs} from '../scienceLabs.js'
 import {exhibits} from '../exhibits/list.js'
+import {modelled} from '../napoleonMuseum/models.js'
 import {looks} from '../inventions/index.js'
 
 // The Apple TV app runs the experiments without a browser. Here each is opened there, and every control is used once.
@@ -20,7 +21,7 @@ test('every flat experiment, every exhibit and every invention can be used in th
   }})
   vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
   const atlas=vm.runInContext('atlas',world),rest=()=>new Promise(done=>setTimeout(done,6)),act=order=>atlas.tableAct(JSON.stringify(order))
-  for(const [kind,list] of [['lab',labs.filter(({space})=>!space)],['exhibit',exhibits],['invention',Object.keys(looks).map(id=>({id}))]])for(const {id} of list){
+  for(const [kind,list] of [['lab',labs.filter(({space})=>!space)],['exhibit',exhibits],['invention',Object.keys(looks).map(id=>({id}))],['object',modelled.map(id=>({id}))]])for(const {id} of list){
     lost=false;errors=[]
     let state,facts
     painted=0
@@ -33,11 +34,12 @@ test('every flat experiment, every exhibit and every invention can be used in th
     }
     atlas.openTable(JSON.stringify({kind,id,title:id,sub:'1900',german:id.length%2===0,wide:kind==='lab'?660:480,high:412,dense:1.7}))
     await look()
-    assert.ok(state?.controls?.length,id+' has no controls')
-    assert.ok(state.told,id+' says nothing')
+    // Most objects of the Napoleon museum are only turned.
+    if(kind!=='object'||id==='chappe')assert.ok(state?.controls?.length,id+' has no controls')
+    if(kind!=='object')assert.ok(state.told,id+' says nothing')
     assert.ok(painted,id+' is not drawn')
-    if(kind==='invention')assert.ok(facts.items.length&&facts.box.every(Number.isFinite),id+' has no model')
-    for(let i=0;i<state.controls.length;i++){
+    if(kind==='invention'||kind==='object')assert.ok(facts.items.length&&facts.box.every(Number.isFinite),id+' has no model')
+    for(let i=0;i<(state?.controls?.length||0);i++){
       const c=state.controls[i]
       if(c.kind==='slider')for(const value of [c.low,c.high,(c.low+c.high)/2]){act({key:c.key,act:'slide',value});await look()}
       else if(c.kind==='grip')for(const order of [{act:'take'},{act:'move',x:.06,y:.03},{act:'move',x:-.2,y:.1},{act:'drop'}]){act({key:c.key,...order});await look()}

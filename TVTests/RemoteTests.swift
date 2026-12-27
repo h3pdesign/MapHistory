@@ -859,6 +859,48 @@ final class RemoteTests: XCTestCase {
         sleep(3)
         snapshot("An event of his life")
     }
+    func testNapoleon() {
+        var app=launch("museum/napoleon")
+        let picture=app.buttons["exhibit letizia"].firstMatch,name=app.staticTexts["pieceName"].firstMatch
+        XCTAssertTrue(picture.waitForExistence(timeout:60),"the halls")
+        focus(picture,.down,in:app)
+        snapshot("Hall of the young general")
+        remote.press(.select)
+        XCTAssertTrue(name.waitForExistence(timeout:20),"the page of a picture")
+        app=launch("museum/napoleon")
+        for (hall,first) in [(3,"delaroche-alps"),(6,"berthier"),(7,"larrey"),(12,"march")] {
+            let button=app.buttons["hall \(hall)"].firstMatch
+            XCTAssertTrue(app.buttons["hall 1"].firstMatch.waitForExistence(timeout:60))
+            focus(button,.right,in:app)
+            remote.press(.select)
+            sleep(3)
+            snapshot("Hall \(hall)")
+            XCTAssertTrue(app.buttons["exhibit "+first].firstMatch.exists,"hall \(hall) is on the screen")
+        }
+        app=launch("museum/napoleon/march")
+        let men=app.descendants(matching:.any)["marchMen"].firstMatch,last=app.buttons["marchStep 9"].firstMatch
+        XCTAssertTrue(men.waitForExistence(timeout:60),"the march")
+        focus(app.buttons["marchStep 1"].firstMatch,.down,in:app)
+        focus(last,.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        XCTAssertTrue(men.label.contains("10,000"),men.label)
+        snapshot("The march on Moscow")
+        app=launch("object/chappe")
+        let arm=app.buttons["tableButton"].firstMatch
+        XCTAssertTrue(arm.waitForExistence(timeout:60),"the telegraph")
+        XCTAssertTrue(arm.wait(for:\.hasFocus,toEqual:true,timeout:10))
+        remote.press(.select)
+        sleep(3)
+        snapshot("The telegraph")
+        for object in ["eagle","column","code","camp-bed","star"] {
+            app=launch("object/"+object)
+            let turn=app.buttons["turnTable"].firstMatch
+            XCTAssertTrue(turn.waitForExistence(timeout:60),object)
+            XCTAssertTrue(turn.wait(for:\.hasFocus,toEqual:true,timeout:10),object+" can be turned at once")
+            snapshot("Object "+object)
+        }
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch

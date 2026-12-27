@@ -4,6 +4,7 @@ import {mkdtemp,readFile,readdir} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {test} from 'node:test'
 import {battles} from '../battles/index.js'
+import {landModels} from '../land/register.js'
 import {packMuseums} from '../../scripts/tv-museums.mjs'
 import {groups as families} from '../ordersMap.js'
 import {regions} from '../regions.js'
@@ -11,18 +12,31 @@ import {regions} from '../regions.js'
 test('every exhibit of the TV museums has its picture and a page to open',async()=>{
   const out=await mkdtemp(tmpdir()+'/museums-'),read=async file=>JSON.parse(await readFile('public/'+file)),museums={},painted=new Set()
   const events=new Map((await Promise.all((await readdir('public/history')).filter(f=>/^index-\d+\.json$/.test(f)).map(f=>read('history/'+f)))).flat().map((row,i)=>[row[0]+row[9],i+1]))
-  await packMuseums({out,known:events,families,sips:'',pair:text=>[text,text],save:(name,data)=>{museums[name.slice(8)]=JSON.parse(JSON.stringify(data))},run:async(tool,how)=>{if(how.includes('--out'))painted.add(how.at(-1).slice(out.length+1))}})
+  await packMuseums({out,known:events,families,sips:'',pair:text=>[text,text],save:(name,data)=>{museums[name.replace('museums/','')]=JSON.parse(JSON.stringify(data))},run:async(tool,how)=>{if(how.includes('--out'))painted.add(how.at(-1).slice(out.length+1))}})
   const keys=async file=>new Set((await read(file)).people.map(p=>p.key||p[0])),consuls=JSON.stringify(await read('lineages/rome-consuls.json'))
   const known={rome:await keys('lineages/rome.json'),shoguns:await keys('lineages/shoguns.json'),historian:await keys('historians/map.json'),order:new Set((await read('orders/overview.json')).map(way=>way[0])),battle:new Set(battles.map(b=>b.id)),astronomer:new Set((await read('science/astronomers.json')).people.map(p=>p[0]))}
   let shown=0
   const stars=museums['astronomers-people'];delete museums['astronomers-people']
+  // The Napoleon museum: a page for each picture, and links that lead somewhere.
+  const pieces=museums['napoleon-pieces'],tables=museums['napoleon/tables'],march=museums['napoleon/march'],own=new Map(museums.napoleon.views[0].halls.flatMap(hall=>[...hall.hanging,...hall.standing]).map(item=>[item.go[1],item]))
+  for(const name of ['napoleon-pieces','napoleon/tables','napoleon/march'])delete museums[name]
+  Object.assign(known,{napoleon:new Set(pieces.map(p=>p.id)),object:new Set(tables.map(p=>p.id)),unit:new Set(landModels.map(m=>m.id)),art:new Set((await read('art/art.json')).works.map(w=>w.id)),'napoleon-march':new Set(['march'])})
+  assert.equal(pieces.length+tables.length,103+7)
+  for(const p of [...pieces,...tables]){
+    assert.ok(own.has(p.id)&&existsSync(out+'/'+p.picture),p.id)
+    assert.ok([p.name,p.text,...p.about||[p.ask]].every(pair=>pair.length===2&&pair.every(Boolean)),p.id)
+  }
+  const ways=[...pieces,...tables,...march.steps,march].flatMap(p=>p.links)
+  assert.equal(ways.filter(({go})=>go[0]==='event').length,7)
+  for(const {name,go:[kind,id,event]} of ways)assert.ok(name.every(Boolean)&&(kind==='event'?+event>0:known[kind].has(id)),kind+' '+id)
+  assert.equal(march.steps.length,9)
   for(const {views} of Object.values(museums))for(const {id,halls} of views)for(const hall of halls){
     assert.match(hall.wall,/^#[\da-f]{6}$/,id+' '+hall.title)
     for(const item of [hall.hanging,hall.standing,hall.coins,hall.others].flat().filter(Boolean)){
       const [kind,key,sheet]=item.go,{picture}=item
       shown++
       assert.ok(item.name.length===2&&item.lines.every(line=>line.length===2&&line.every(Boolean)),key)
-      assert.ok(!picture||painted.has(picture)||existsSync(out+'/'+picture)||existsSync('public/'+picture)||/^orders\//.test(picture),picture)
+      assert.ok(!picture||painted.has(picture)||existsSync(out+'/'+picture)||existsSync('public/'+picture)||/^(orders|ships)\//.test(picture),picture)
       if(kind==='map')assert.ok(regions.find(r=>r.id===key).maps[sheet],key)
       else if(kind==='plan')assert.ok(item.wide>0&&item.years[0]<=item.years[1]&&item.at.length===2,key)
       else assert.ok(known[kind].has(key)||kind==='rome'&&consuls.includes('"'+key+'"'),kind+' '+key)
