@@ -15,6 +15,8 @@ const border=line([[1.4,.17],[1.3,.152],[1.2,.153],[1.1,.166],[1,.185],[.9,.196]
 // The middle of arm and leg: height, sideways, forward.
 const arm=line([[1.4,.16,.075],[1.33,.165,.073],[1.28,.178,.072],[1.2,.195,.066],[1.12,.207,.058],[1.05,.215,.06],[.98,.229,.07],[.9,.241,.09],[.84,.253,.11],[.74,.272,.145],[.66,.265,.172]])
 const leg=line([[.84,.1,.09],[.75,.105,.083],[.65,.1,.095],[.55,.088,.09],[.45,.074,.072],[.4,.077,.067],[.3,.08,.08],[.2,.08,.076],[.1,.077,.063],[0,.09,.08]])
+// How far the lower belly of the measured man stands out and goes back, down to the pubic bone.
+const belly=line([[1.03,0],[.96,.008],[.91,.018],[.87,.0185],[.83,.011],[.8,0]])
 const slim={bones:[.93,.95],muscles:[.84,.9],skin:[.86,.96]},rest=[.9,.94]
 /** Where a point of the measured man lies in the woman. */
 export function woman(x,y,z,layer){
@@ -44,14 +46,30 @@ export function woman(x,y,z,layer){
     // Hips and seat are rounder, the belly is flatter.
     Z-=.01*exp(-(((y-.82)/.07)**2)-((a0-.065)/.05)**2)*step(.03,-.01,z)
     Z-=.022*exp(-(((y-1.02)/.13)**2)-(x/.1)**2)*step(.15,.2,z)
+    if(y>.8&&y<1.03&&!far)Z-=belly(y)*step(.115,.02,a0)*step(.08,.14,z)
     if(!far)a+=.008*exp(-(((y-.79)/.09)**2))*step(.1,.16,a0)
   }
   return [sign(x)*a*.945,Y*.945,.01+(Z-.01)*.95]
+}
+/** Takes the folds of the measured man out of belly, waist and groin: points move to the middle of their neighbours. */
+function smooth(to,corners,at){
+  const much=new Float32Array(at.length/3),sum=new Float32Array(at.length),many=new Uint16Array(much.length)
+  for(let i=0;i<much.length;i++){const x=abs(at[i*3]),y=at[i*3+1],z=at[i*3+2];if(y>.74&&y<1.17&&x<border(y)-.01)much[i]=step(.74,.79,y)*step(1.17,1.1,y)*step(-.01,.05,z)}
+  for(const i of corners)many[i]+=2
+  for(let t=0;t<24;t++){
+    sum.fill(0)
+    for(let k=0;k<corners.length;k+=3){
+      const a=corners[k],b=corners[k+1],c=corners[k+2];if(!much[a]&&!much[b]&&!much[c])continue
+      for(let o=0;o<3;o++){const p=to[a*3+o],q=to[b*3+o],r=to[c*3+o];sum[a*3+o]+=q+r;sum[b*3+o]+=p+r;sum[c*3+o]+=p+q}
+    }
+    for(let i=0;i<much.length;i++)if(much[i])for(let o=0;o<3;o++)to[i*3+o]+=(sum[i*3+o]/many[i]-to[i*3+o])*much[i]*.6
+  }
 }
 /** The points and light of a mesh in the shape of the woman, as the difference to the man. */
 export function change(g,layer){
   const at=g.attributes.position.array,n=g.attributes.normal.array,to=new Float32Array(at.length)
   for(let i=0;i<at.length;i+=3)to.set(woman(at[i],at[i+1],at[i+2],layer),i)
+  if(layer==='skin'&&g.index)smooth(to,g.index.array,at)
   const other=g.clone();other.attributes.position.array.set(to);other.computeVertexNormals()
   const m=other.attributes.normal.array;for(let i=0;i<to.length;i++){to[i]-=at[i];m[i]-=n[i]}
   return [to,m]

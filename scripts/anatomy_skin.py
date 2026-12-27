@@ -40,6 +40,12 @@ parts,count=nd.label(body);body=parts==1+np.argmax(nd.sum(body,parts,range(1,cou
 soft=nd.gaussian_filter(body.astype(np.float32),1.0)
 near=np.exp(-((X/75)**2+((Z-720)/75)**2)**2)*(Y<-60)
 soft=soft*(1-near)+nd.gaussian_filter(body.astype(np.float32),4)*near
+# The scan was made lying down, with the thighs pressed together. A gap opens below the crotch, wider at the front and back.
+middle=(Y+66+(Z-600)*.1)/78;crotch=718+24*np.minimum(middle**2,1.5);under=crotch-Z
+gap=np.where(under>0,(1-np.exp(-np.abs(under)/24))*(9+9*middle**2),-1.5*np.abs(under))
+soft=np.where(Z>430,np.minimum(soft,np.clip(.5+(np.abs(X)-gap)/(2.5*STEP),0,1)),soft)
+near=np.exp(-((X/60)**2+((Z-712)/45)**2)**2)*(Y<-30)
+soft=soft*(1-near)+nd.gaussian_filter(soft,2)*near
 p,f,_,_=marching_cubes(soft,.5)
 out=trimesh.Trimesh(p*STEP+low,f[:,::-1],process=True)
 if out.volume<0:out.invert()
