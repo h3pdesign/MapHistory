@@ -338,14 +338,14 @@ export function castleKit(seed=7){
     turn(r,r*.94,y0+cap*.8,y1-cap);turn(r*.98,r*1.5,y1-cap,y1-cap*.3);solid(rect(frame(x,z),r*3.1,r*3.1),y1-cap*.32,y1)
   }
   /** A round body from the radius r0 below to r1 above, 0 for a point. */
-  function cone(x,z,r0,r1,y0,y1,n=24,{under=true,lift=0}={}){
+  function cone(x,z,r0,r1,y0,y1,n=24,{under=true,over=true,lift=0}={}){
     const slope=Math.hypot(r0-r1,y1-y0),e=(y1-y0)/slope,h=(r0-r1)/slope,p=(i,r,y)=>[x+r*Math.sin(i/n*tau),y,z-r*Math.cos(i/n*tau)],m=i=>[Math.sin(i/n*tau)*e,h,-Math.cos(i/n*tau)*e],wide=Math.max(r0,r1)*tau/n
     for(let i=0;i<n;i++){
       const a=i,b=i+1
       if(r1>.001)quad(p(b,r0,y0),p(a,r0,y0),p(a,r1,y1),p(b,r1,y1),[[-b*wide,0],[-a*wide,0],[-a*wide,slope],[-b*wide,slope]],[m(b),m(a),m(a),m(b)])
       else tri(p(b,r0,y0),p(a,r0,y0),[x,y1+lift,z],[[-b*wide,0],[-a*wide,0],[-(a+.5)*wide,slope]],[m(b),m(a),m(a+.5)])
       if(under)tri([x,y0,z],p(a,r0,y0),p(b,r0,y0),flat([[x,y0,z],p(a,r0,y0),p(b,r0,y0)]))
-      if(r1>.001)tri([x,y1,z],p(b,r1,y1),p(a,r1,y1),flat([[x,y1,z],p(b,r1,y1),p(a,r1,y1)]))
+      if(over&&r1>.001)tri([x,y1,z],p(b,r1,y1),p(a,r1,y1),flat([[x,y1,z],p(b,r1,y1),p(a,r1,y1)]))
     }
   }
   /** A saddle roof on a rectangle: ridge along the frame, over the walls by `over`, gables of stone. hip: slopes at both ends too. */

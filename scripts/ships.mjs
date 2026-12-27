@@ -1,5 +1,6 @@
 // Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/steamships.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
-// Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
+// These files are not in the repository, because every change of any ship rewrites them. npm writes them before each build, test and dev server.
+// After adding a ship, a journey or a sea battle run node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
 import fs from 'node:fs'
 import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
