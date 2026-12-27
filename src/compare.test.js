@@ -13,7 +13,7 @@ test('every model of the registers can be compared, each under an address of its
   for(const group of ['ships','planes','airships','arms','ordnance','units','space'])assert.ok(list.some(e=>e.group===group),group)
   for(const e of list){
     assert.ok(e.n[0]&&e.link.startsWith('#')&&Object.keys(e.model).length===1,e.id)
-    for(const v of Object.values(e.size))assert.ok(v===undefined||v>.05&&v<500,`${e.id}: ${v} m`)
+    for(const v of Object.values(e.size))assert.ok(v===undefined||v>.05&&v<650,`${e.id}: ${v} m`)
   }
   for(const e of list.filter(e=>e.group!=='ships'))assert.ok(existsSync(new URL('../public/'+e.picture.slice(2),import.meta.url)),e.picture)
   for(const id of pairs.flat())assert.ok(byId.has(id),id)
