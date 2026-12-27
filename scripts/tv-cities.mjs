@@ -39,6 +39,12 @@ async function bundle(){
   return made[0].output.find(o=>o.type==='chunk').code
 }
 
+// The app draws every house on its own, so the blocks of src/greekHouses.js are given to it house by house.
+function single(h){
+  const na=Math.max(1,Math.round(h.l/11.2)),nb=h.w<17?1:2
+  return Array.from({length:na*nb},(_,n)=>{const a=((n%na+.5)/na-.5)*h.l,b=((Math.floor(n/na)+.5)/nb-.5)*h.w;return {...h,x:h.x+a*h.ux-b*h.uz,z:h.z+a*h.uz+b*h.ux,l:h.l/na,w:h.w/nb,tint:(h.tint+n*.37)%1,shape:(h.shape+n*.61)%1}})
+}
+
 /** A sheet of single colours: enough to mark where houses may stand. */
 class Plot {
   constructor(){this.w=this.h=1;this.style={};this.path=[]}
@@ -102,7 +108,7 @@ function weave(m,from,to){
     for(let k=0;k<3;k++)out.writeFloatLE(m.at[i*3+k],o+k*4)
     for(let k=0;k<3;k++)out.writeInt8(m.normal[i*4+k],o+12+k)
     for(let k=0;k<3;k++)out[o+16+k]=m.colour[i*4+k]
-    // The kind of the pattern lies between 0 and 27 with a fraction, so 12 bits behind the point are enough.
+    // The kind of the pattern lies between 0 and 44 with a fraction, so 12 bits behind the point are enough.
     out[o+15]=Math.floor(m.pattern[i*3+2]+.001);out[o+19]=Math.round((m.pattern[i*3+2]+.001-out[o+15])*250)
     out.writeFloatLE(m.pattern[i*3],o+20);out.writeFloatLE(m.pattern[i*3+1],o+24)
   }
@@ -160,7 +166,7 @@ export async function packCities(out,shaders){
           return {item:i,solid:block,...(named?{top:near(item.top??land.at(...item.spot))}:{}),paved:item.kind==='a'&&item.rank!==9||['temple','baths','bathsDome','court'].includes(kind),...(height?{height}:{}),...(source?{source:sources.findIndex(s=>s[1]===source[1])}:{})}
         })
         await pack(`-${n}.heights`,words(Array.from(land.heights,v=>v*20)))
-        await pack(`-${n}.houses`,words(list.flatMap(h=>[h.x*grid,h.z*grid,h.ux*32000,h.uz*32000,h.l*100,h.w*100,h.h*100,h.tint*32000,h.shape*32000])))
+        await pack(`-${n}.houses`,words((style==='greek'?list.flatMap(single):list).flatMap(h=>[h.x*grid,h.z*grid,h.ux*32000,h.uz*32000,h.l*100,h.w*100,h.h*100,h.tint*32000,h.shape*32000])))
         await pack(`-${n}.trees`,words([...squares.values()].flatMap(q=>q.trees.flatMap(([x,z,,h,k])=>[x*grid,z*grid,h*100,k*32000]))))
         periods.unshift({year:y,name,style:style==='huts'?0:style==='greek'?1:style==='northern'?3:2,rows,town:town_?flat(town_):[],clear:clear.map(([,,ink,ring])=>({ink,ring:flat(ring)}))})
       }

@@ -48,7 +48,10 @@ function landscape(ground,buffer,k){
     }
   }
   const heights=start.slice(),near=grid(heights,nx,ny,x1,z1)
-  const at=far?(x,z)=>Math.abs(x)<x1&&Math.abs(z)<z1?near(x,z):Math.max(0,far.at(x,z)):near
+  const ground_=far?(x,z)=>Math.abs(x)<x1&&Math.abs(z)<z1?near(x,z):Math.max(0,far.at(x,z)):near
+  // A city may shape the ground of a year itself. Then `cover` gives the height of what it draws there with finer lines.
+  let cover
+  const at=(x,z)=>cover?.(x,z)??ground_(x,z)
   // A hollow in a slope, as deep as y in the middle and up to y+h at its rim.
   function carve([cx,cz],r0,r,y,h){
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
@@ -70,7 +73,7 @@ function landscape(ground,buffer,k){
     for(const c of cells)if(start[c]>river+.5)heights[c]=mean
     return mean
   }
-  return {at,level,carve,far,x1,z1,dx,dz,heights,reset(){heights.set(start)}}
+  return {at,level,carve,far,x1,z1,dx,dz,heights,reset(){heights.set(start);cover=null},form(shape,o){const was=grid(start,nx,ny,x1,z1);cover=shape({heights,nx,ny,dx,dz,x1,z1,ground:was,...o})}}
 }
 
 // New buildings rise out of the ground one after another. birth: when one starts, as a part of `spread`, and how far below
@@ -345,13 +348,52 @@ function material(options,clock,light){
           vec2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);
           float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
           k=mix(.96,.66+.36*tuft+.3*leaf,near_);
+        }else if(kind==40){
+          // A procession in relief on blue: riders, chariots and people on foot, one after another.
+          float luck=chance(vec2(cell.x,5.)),near_=clamp(1.6-2.*wide.x,0.,1.);
+          vec2 g=vec2(c.x*1.5+(luck-.5)*.2,c.y*1.06),b=vec2(c.x-.02,c.y-.4);
+          float man=person(vec2(g.x*1.25,g.y)),steed=max(max(step(length(b*vec2(1.,2.1)),.33),step(abs(abs(b.x)-.24)+.12*b.y,.055)*step(c.y,.42)),step(length(vec2((b.x-.32)*1.2-(b.y-.18)*.5,b.y-.2)*vec2(2.2,1.)),.2)),up_=person(vec2((c.x+.04)*2.1,(c.y-.42)*1.75));
+          float shape_=luck<.55?max(steed,up_):man;
+          vec3 ground=paint.b>paint.r?paint*.8:mix(paint,vec3(.12,.2,.36),.75);
+          paint=mix(mix(ground,vec3(.7,.63,.52),.5),mix(ground,vec3(.74,.67,.55)*(.82+.2*chance(floor(g*9.)+cell)),shape_*up),near_);
+        }else if(kind==41){
+          // Bare limestone: grey and yellow spots, cracks, thin layers.
+          float w=max(wide.x,wide.y),big=grain(p*.13),mid=grain(p*.6+3.),small=grain(p*2.7);
+          vec2 g=vec2(.8*p.x-.6*p.y,.6*p.x+.8*p.y)+.7*vec2(grain(p*.5),grain(p*.5+5.)),s=vec2(g.x*.16+.37*floor(g.y*.33),g.y*.33),cut=abs(fract(s)-.5);
+          float gap=max(smoothstep(.485,.498,cut.x),smoothstep(.47,.495,cut.y))*step(.35,chance(floor(s+.5)));
+          paint=mix(paint,paint*vec3(1.1,1.,.86),smoothstep(.45,.8,big));
+          k=.84+.2*mid+.1*(chance(floor(s))-.5)+clamp(1.4-.9*w,0.,1.)*(.24*(small-.5)-.22*gap);
+        }else if(kind>=42&&kind<=44){
+          // Greek houses, p.y in metres above the floor: a base of stone, plaster on clay bricks. 42: few openings, high up. 43: towards the yard. 44: none.
+          float upper=step(2.9,p.y);cell.y=upper*3.+1.;
+          float luck=chance(cell),near_=clamp(1.5-3.*max(wide.x,wide.y*.5),0.,1.),x_=c.x*2.5;
+          float y_=p.y-upper*2.85,rough=grain(vec2(p.x*2.5+cell.x*3.,p.y)*1.3);
+          vec2 s=vec2(p.x*3.4+.5*step(.5,fract(p.y*1.25)),p.y*2.5);
+          vec3 stone=vec3(.42,.37,.28)*(.75+.5*chance(floor(s)))*(1.-.4*max(step(.93,fract(s.x)),step(.88,fract(s.y))));
+          vec3 brick=vec3(.4,.27,.16)*(1.-.35*max(step(.95,fract(p.x*5.5+.5*step(.5,fract(p.y*4.)))),step(.86,fract(p.y*8.))));
+          vec3 wall_=paint*(.9+.16*rough);
+          wall_=mix(wall_,brick,step(.86,rough)*step(p.y,2.6)*.7);
+          wall_=mix(wall_,stone,step(p.y,.55+.12*rough));
+          float w_=0.,lo=0.,hi=0.;
+          if(kind==42){if(upper>.5){if(luck>.38){w_=.3;lo=1.35;hi=2.05;}}else if(luck>.8){w_=.2;lo=1.95;hi=2.35;}}
+          else if(kind==43){if(upper>.5){if(luck>.3){w_=.42;lo=.85;hi=2.;}}else if(luck>.45){w_=.5;hi=2.05;}else if(luck>.12){w_=.36;lo=1.;hi=1.95;}}
+          if(w_>0.){
+            vec2 g=vec2(x_,y_)+lean*.2;
+            float hole=step(abs(x_),w_)*step(lo,y_)*step(y_,hi),rim=step(abs(x_),w_+.12)*step(lo-.1,y_)*step(y_,hi+.14);
+            vec3 wood=luck<.6?vec3(.17,.085,.045):luck<.85?vec3(.13,.13,.08):vec3(.27,.09,.05);
+            wall_=mix(wall_,wood*1.5,rim);
+            float back_=step(abs(g.x),w_)*step(lo,g.y)*step(g.y,hi),shut=step(.55,fract(luck*17.))*(1.-.35*step(.9,fract(x_*5.)));
+            wall_=mix(wall_,mix(paint*.3,shut>.1?wood*shut:vec3(.045,.035,.028),back_),hole);
+            GLOW(hole*(1.-.75*step(.1,shut))*.8,1.);
+          }
+          paint=mix(paint*(kind==43?.86:.93),wall_,near_);
         }
         // Rain, dust and moss: streaks down the walls, spots and lichen on the roofs. No two buildings wear alike.
         if(kind!=17&&kind!=24){
           float spots=grain(vec2(dot(site.xz,vec2(.31,.23)),site.y*.3+dot(site.xz,vec2(-.11,.17))));
           if(kind==3||kind==27){
             float moss=smoothstep(.55,.95,grain(site.xz*.45)*.6+grain(site.xz*1.9)*.5);
-            paint=mix(paint*(.8+.36*spots),paint.b>paint.r?vec3(.16,.18,.13):vec3(.17,.14,.085),moss*.5);
+            paint=mix(paint*(.8+.36*spots),paint.b>paint.r?vec3(.16,.18,.13):vec3(.17,.14,.085),moss*(paint.b>.42?.12:.5));
           }else{
             float streak=grain(site.xz*2.3)*(.35+.65*grain(vec2(site.y*.22,dot(site.xz,vec2(.13,.19)))));
             paint*=mix(vec3(1.),vec3(.7,.66,.6),.6*streak*clamp(1.5-.35*length(fwidth(site)),0.,1.))*(.93+.2*spots);
@@ -853,6 +895,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     for(const item of now)item.bridge=item.kind==='r'&&crossing.test(item.name[0])
     const grounds=now.filter(i=>i.kind==='g'),town_=town?null:(grounds.filter(g=>g.parts[0]&&inside(g.parts[0].ring,...heart)).at(-1)||grounds.at(-1))?.parts[0]?.ring
     land.reset()
+    if(city.form)land.form(city.form,{place,year:y0})
     // Large sites are levelled first, so that a temple stands on the terrace of its court.
     for(const item of now)if(item.more.stages)item.model.height=(item.more.stages.find(([until])=>y0<until)||[0,item.more.full??=item.model.height])[1]
     const built=now.filter(i=>i.parts.length&&!'ghoij'.includes(i.kind)&&i.model.kind!=='none')
