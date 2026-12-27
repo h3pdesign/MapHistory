@@ -180,7 +180,9 @@ const OFFICES={
   rp:['GeoBasis-DE / LVermGeoRP, dl-de/by-2-0, changed','https://lvermgeo.rlp.de/'],
   bb:['GeoBasis-DE/LGB, dl-de/by-2-0, changed','https://geobasis-bb.de/'],
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
-  mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/']
+  mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
+  // Read by scripts/castle_france.py.
+  fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/']
 }
 
 /**
