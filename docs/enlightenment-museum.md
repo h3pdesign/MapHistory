@@ -14,7 +14,7 @@
 
 - Lives, meetings and stories: the sources of the two themes, named with each of them.
 - Schiller's life, flight and later journeys: Calvin Thomas, [The Life and Works of Friedrich Schiller](https://www.gutenberg.org/ebooks/9403) (1901).
-- Lines from the plays and poems: the texts of Schiller at [Project Gutenberg](https://www.gutenberg.org/ebooks/author/289). The two lines from *Don Karlos* and *Maria Stuart* and most of *Der Handschuh* and *Nänie* were written from memory and not compared word by word. The English versions are our own and plain on purpose.
+- Lines from the plays and poems: the texts of Schiller at [Project Gutenberg](https://www.gutenberg.org/ebooks/author/289). The line from *Don Karlos* and parts of *Der Handschuh* and *Nänie* were written from memory and not compared word by word. The English versions are our own and plain on purpose.
 - Pictures: Wikimedia Commons, with maker and licence at each picture.
 
 The other texts, among them what is said about the paintings and about what really happened behind the plays, were written from general knowledge and not compared with a source one by one.

@@ -83,8 +83,8 @@ export const sources=[
     return [...pieces.values()].map(p=>entry(p.name,p.role||p.what||both(p.painter,[p.year,p.year]),links.napoleon+'?piece='+p.id,'napoleon'))
   }},
   {id:'aufklaerung',name:['Museum of the Enlightenment','Museum der Aufklärung'],async load(){
-    const [{works},{plays,poems},{load}]=await Promise.all([import('./enlightenmentMuseum/halls.js'),import('./enlightenmentMuseum/schillerTexts.js'),import('./enlightenmentMuseum/people.js')]),{journeys}=await load(),two=pair=>[pair[0],pair[1]||pair[0]]
-    return [...[...works.values()].map(w=>entry(two(w.name),both(two(w.by),two(w.year)),links.aufklaerung+'?work='+w.id,'aufklarung')),...journeys.map(j=>entry(j.name,both(['Journey','Reise'],span(...j.years)),links.aufklaerung+'?journey='+j.id,'travel')),
+    const [{works},{plays,poems},{load}]=await Promise.all([import('./enlightenmentMuseum/halls.js'),import('./enlightenmentMuseum/schillerTexts.js'),import('./enlightenmentMuseum/people.js')]),{journeys,people}=await load(),two=pair=>[pair[0],pair[1]||pair[0]]
+    return [...[...people.values()].map(p=>({...entry(p.name,both(['Person','Person'],p.dates||span(p.born,p.died)),links.aufklaerung+'?person='+p.id),weight:1})),...[...works.values()].map(w=>entry(two(w.name),both(two(w.by),two(w.year)),links.aufklaerung+'?work='+w.id,'aufklarung')),...journeys.map(j=>entry(j.name,both(['Journey','Reise'],span(...j.years)),links.aufklaerung+'?journey='+j.id,'travel')),
       ...plays.map(p=>entry(p.title,['Play by Schiller','Stück von Schiller'],links.aufklaerung+'?schiller&play='+p.id,'theatre theater')),...poems.map(p=>entry(p.title,['Poem by Schiller','Gedicht von Schiller'],links.aufklaerung+'?schiller','ballade'))]
   }},
   // The family trees are large and wait for the first letter that is typed.
