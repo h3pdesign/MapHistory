@@ -778,3 +778,55 @@ bogatyr | Bogatyr-class protected cruiser | Geschützter Kreuzer der Bogatyr-Kla
 ~mo4 | Small submarine chaser | Kleiner U-Boot-Jäger | 1936 | npmo4 | 2x45mm s;2x12.7mm aa
 ~g5 | Motor torpedo boat | Torpedoschnellboot | 1934 | npg5 | 2x533mm tt
 ~bk1124 | Armoured river boat | Gepanzertes Flussboot | 1936 | np1124 | 2x76mm 2t1
+
+# Soviet and later Russian ships of src/coldWarClasses.js
+@npsverd https://www.navypedia.org/ships/russia/ru_cr_sverdlov.htm Navypedia, Sverdlov class
+@npskor https://www.navypedia.org/ships/russia/ru_dd_smelyy.htm Navypedia, Skory class
+@npgroz https://www.navypedia.org/ships/russia/ru_cr_groznyy.htm Navypedia, Grozny class
+@npkash https://www.navypedia.org/ships/russia/ru_dd_komsomolets_ukrainy.htm Navypedia, Komsomolets Ukrainy class
+@npmosk https://www.navypedia.org/ships/russia/ru_cr_moskva.htm Navypedia, Moskva class
+@npkara https://www.navypedia.org/ships/russia/ru_cr_nikoayev.htm Navypedia, Nikolayev class
+@npkiev https://www.navypedia.org/ships/russia/ru_cv_kiev.htm Navypedia, Kiev class
+@npkuzn https://www.navypedia.org/ships/russia/ru_cv_kuznetsov.htm Navypedia, Admiral Kuznetsov
+@npkir80 https://www.navypedia.org/ships/russia/ru_cr_kirov80.htm Navypedia, Kirov class
+@npslav https://www.navypedia.org/ships/russia/ru_cr_slava.htm Navypedia, Slava class
+@ntudal https://www.naval-technology.com/projects/udaloy-class/ Naval Technology, Udaloy class
+@ntsovr https://www.naval-technology.com/projects/sovremenny/ Naval Technology, Sovremenny class
+@npkriv https://www.navypedia.org/ships/russia/ru_es_bditelnyy.htm Navypedia, Bditelny class
+@npkomar https://www.navypedia.org/ships/russia/ru_cf_r63.htm Navypedia, project 183R
+@nposa https://www.navypedia.org/ships/russia/ru_cf_r141.htm Navypedia, project 205
+@nps61 https://www.navypedia.org/ships/russia/ru_ss_s61.htm Navypedia, project 613
+@npb94 https://www.navypedia.org/ships/russia/ru_ss_b94.htm Navypedia, project 641
+@npk3 https://www.navypedia.org/ships/russia/ru_ss_k3.htm Navypedia, project 627
+@npk137 https://www.navypedia.org/ships/russia/ru_ss_k137.htm Navypedia, project 667A
+@npk64 https://www.navypedia.org/ships/russia/ru_ss_k64.htm Navypedia, project 705
+@npk278 https://www.navypedia.org/ships/russia/ru_ss_k278.htm Navypedia, project 685
+@npk284 https://www.navypedia.org/ships/russia/ru_ss_k284.htm Navypedia, project 971
+@nptk208 https://www.navypedia.org/ships/russia/ru_ss_tk208.htm Navypedia, project 941
+~kutuzov | Sverdlov-class cruiser, project 68bis | Kreuzer der Swerdlow-Klasse, Projekt 68bis | 1954 | npsverd | 12x152mm 4t3;12x100mm aa;32x37mm aa;10x533mm tt
+~skory | Skory-class destroyer, project 30bis | Zerstörer der Skory-Klasse, Projekt 30bis | 1950 | npskor | 4x130mm 2t2;2x85mm aa;7x37mm aa;10x533mm tt
+~grozny | Kynda-class missile cruiser, project 58 | Raketenkreuzer der Kynda-Klasse, Projekt 58 | 1962 | npgroz | 4x76mm 2t2;6x533mm tt
+~smetlivy | Kashin-class destroyer, project 61 | Zerstörer der Kashin-Klasse, Projekt 61 | 1969 | npkash | 4x76mm 2t2;5x533mm tt
+~moskva67 | Helicopter cruiser, project 1123 | Hubschrauberkreuzer, Projekt 1123 | 1967 | npmosk | 4x57mm 2t2;10x533mm tt
+~kerch | Kara-class cruiser, project 1134B | Kreuzer der Kara-Klasse, Projekt 1134B | 1974 | npkara | 4x76mm 2t2;24x30mm aa;10x533mm tt
+~kiev | Aircraft-carrying cruiser, project 1143 | Flugzeugkreuzer, Projekt 1143 | 1975 | npkiev | 4x76mm 2t2
+~kuznetsov | Aircraft carrier, project 11435 | Flugzeugträger, Projekt 11435 | 1990 | npkuzn | 36x30mm aa
+~kirov80 | Nuclear missile cruiser, project 1144 | Atomgetriebener Raketenkreuzer, Projekt 1144 | 1980 | npkir80 | 2x100mm s
+~moskva82 | Slava-class missile cruiser, project 1164 | Raketenkreuzer der Slawa-Klasse, Projekt 1164 | 1982 | npslav | 2x130mm 1t2;36x30mm aa;10x533mm tt
+~udaloy | Udaloy-class destroyer, project 1155 | Zerstörer der Udaloi-Klasse, Projekt 1155 | 1980 | ntudal | 2x100mm s;8x533mm tt
+~sovremenny | Sovremenny-class destroyer, project 956 | Zerstörer der Sowremenny-Klasse, Projekt 956 | 1980 | ntsovr | 4x130mm 2t2;4x533mm tt
+~krivak | Krivak-class guard ship, project 1135 | Wachschiff der Krivak-Klasse, Projekt 1135 | 1973 | npkriv | 4x76mm 2t2;8x533mm tt
+~komar | Komar-class missile boat, project 183R | Raketenschnellboot der Komar-Klasse, Projekt 183R | 1959 | npkomar | 2x25mm aa
+~osa | Osa-class missile boat, project 205 | Raketenschnellboot der Osa-Klasse, Projekt 205 | 1960 | nposa | 4x30mm aa
+~s363 | Whiskey-class submarine, project 613 | Unterseeboot der Whiskey-Klasse, Projekt 613 | 1957 | nps61 | 6x533mm tt
+~b59 | Foxtrot-class submarine, project 641 | Unterseeboot der Foxtrot-Klasse, Projekt 641 | 1961 | npb94 | 10x533mm tt
+~k3 | November-class nuclear submarine, project 627 | Atom-U-Boot der November-Klasse, Projekt 627 | 1958 | npk3 | 8x533mm tt
+~k219 | Yankee-class missile submarine, project 667A | Raketen-U-Boot der Yankee-Klasse, Projekt 667A | 1971 | npk137 | 4x533mm tt;2x400mm tt
+~k64 | Alfa-class nuclear submarine, project 705 | Atom-U-Boot der Alfa-Klasse, Projekt 705 | 1971 | npk64 | 6x533mm tt
+~k278 | Nuclear submarine for great depths, project 685 | Atom-U-Boot für große Tiefen, Projekt 685 | 1983 | npk278 | 6x533mm tt
+~k284 | Akula-class nuclear submarine, project 971 | Atom-U-Boot der Akula-Klasse, Projekt 971 | 1984 | npk284 | 8x533mm tt
+~tk208 | Typhoon-class missile submarine, project 941 | Raketen-U-Boot der Typhoon-Klasse, Projekt 941 | 1981 | nptk208 | 6x533mm tt
+~yermak | Arctic icebreaker | Arktischer Eisbrecher | 1899
+~krassin | Arctic icebreaker | Arktischer Eisbrecher | 1917
+~lenin59 | Nuclear icebreaker | Atomeisbrecher | 1959
+~arktika | Nuclear icebreaker of the Arktika class | Atomeisbrecher der Arktika-Klasse | 1975

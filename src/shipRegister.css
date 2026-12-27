@@ -169,7 +169,9 @@
   .shipTiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .shipTile :is(strong,small){padding:0 9px}
   .shipBar{padding:8px 14px}
-  .shipBar button span{max-width:11ch}
+  /* Beside the way back there is room for signs only. */
+  .shipBar .all{white-space:nowrap}
+  .shipBar button:not(.all) span{position:absolute;clip-path:inset(50%)}
   .shipPage{gap:14px;padding:14px 14px 32px}
   .shipStage{height:clamp(200px,56vw,70dvh)}
   .shipStage.low{height:clamp(180px,42vw,70dvh)}

@@ -17,6 +17,7 @@ father Q342520 Q333627 # Bermudo II: son of Ordoño III, not Ordoño IV
 father Q1752172 Q343088 # Haakon Magnusson: son of Magnus II, raised by Tore
 father Q41628 Q41600 # John II Komnenos: son of Alexios I
 born Q312398 ~1477 # Thomas Boleyn: a mistake for his grandfather's time
+born Q51056 1830-08-18 # Franz Joseph I: the item also gives 18 September
 skip Q295824 1365 # Peter I of Cyprus
 mother Q452284 - # Lucia Migliaccio: Doreta Borgia was only four years older
 father Q41657 - # Romanos III: Marianos Argyros died before his birth, he was an earlier relative

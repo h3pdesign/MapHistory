@@ -64,7 +64,7 @@ craft.wide=(kit,c,detail)=>{
   for(const [p,side,l,h,y] of c.doors||[]){const v=.7+.3*(y+h/2-main)/(high-1.1-main),q=place(side)((p-from)/(to-from),clamp(v))[2];using({kind:0,colour:[.03,.032,.035]},()=>box(X(p),y,q,l,h,.5,.1))}
   // Aircraft, [kind, p, z, bearing in degrees]: straight, swept or propeller
   for(const [type,p,z,way] of c.aircraft||[]){
-    const t=way*Math.PI/180,y0=up(p),at=(f,y,q)=>[X(p)+f*Math.cos(t)-q*Math.sin(t),y0+y,z+f*Math.sin(t)+q*Math.cos(t)],[l,w,sweep,chord,colour]={swept:[17,11.6,4.4,4.6,[.3,.32,.33]],bomber:[23,15,6,5.6,[.42,.42,.4]],flanker:[21,14.7,5,6,[.2,.29,.38]],straight:[12,12.6,.5,2.6,[.05,.075,.13]],prop:[9.5,12,.4,2.4,[.13,.14,.1]]}[type],r=l*.055
+    const t=way*Math.PI/180,y0=up(p),at=(f,y,q)=>[X(p)+f*Math.cos(t)-q*Math.sin(t),y0+y,z+f*Math.sin(t)+q*Math.cos(t)],[l,w,sweep,chord,colour]={swept:[17,11.6,4.4,4.6,[.3,.32,.33]],bomber:[23,15,6,5.6,[.42,.42,.4]],flanker:[21,14.7,5,6,[.2,.29,.38]],straight:[12,12.6,.5,2.6,[.05,.075,.13]],prop:[9.5,12,.4,2.4,[.13,.14,.1]],yak:[15.5,7.3,2.4,3.6,[.06,.1,.17]]}[type],r=l*.055
     using({kind:0,colour},()=>{
       turned(at(-l/2,1.9,0),at(l/2,1.8,0),[[0,r*.7],[.2,r],[.6,r*1.05],[.8,r*.75],[1,.05]],fine?9:6)
       for(const s of [1,-1]){

@@ -42,6 +42,7 @@ import {withPro} from './pro.js'
 import {leaving} from './trail.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
+import {planSure,sureMark,weakest} from './certainty.js'
 
 const journeys={
   endeavour:['1. Reise · Endeavour','1768–1771','#0063cd',165,-18,1],
@@ -125,7 +126,7 @@ export function createAtlas(){
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
       </div>
-      <details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details>
+      <div class="mapBase"><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList"><div id="tripExplorer"></div>
@@ -295,27 +296,35 @@ export function createAtlas(){
   }
   // here is true if the view starts where the map is, or the centre, scale and direction of another. Otherwise it shows the whole city.
   const openRelief=(city,here)=>withPro(()=>showRelief(city,here))
-  async function showRelief({id},here=false){
-    if(solid?.id===id)return here?undefined:solid.home()
+  // year and at, a longitude and latitude, come from a link.
+  async function showRelief({id,year:asked,at},here=false){
+    if(asked)chronicle.closeCard()
+    const goTo=([from,to])=>{if(asked)chronicle.setYears(Math.max(from,asked-25)||1,Math.min(to,asked))}
+    if(solid?.id===id){
+      goTo(solid.span)
+      return at?solid.look(...at):here?undefined:solid.home()
+    }
     leaving()
     closeRelief(true)
-    const asked=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
-    if(asked!==reliefAsked||!historical)return
+    const turn=reliefAsked,plan=cities.find(c=>c.id===id),{cityFile,openCity}=await import('./cityView.js'),city=await cityFile(id)
+    if(turn!==reliefAsked||!historical)return
     cancelFlight()
     cancelAnimationFrame(righting)
     hideEntry()
     if(!here){[lon,lat,zoom]=plan.view;turnTo(0)}
     // The timeline goes to a time that the city has in 3D.
     chronicle.limitStages(city.span)
+    goTo(city.span)
     const year=ground.yearOf(plan,chronicle.years())
     const outside=year===null||year<city.span[0]||year>city.span[1]
     // Some cities have a usual year of their own in 3D.
-    if(city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
+    if(!asked&&city.usual!==plan.usual&&(outside||ground.yearOf({...plan,usual:city.usual},chronicle.years())===city.usual))chronicle.setYears(city.usual-25,city.usual)
     else if(outside)chronicle.setYears(...city.span)
-    const from=here===true?{lon,lat,scale:mapScale(),turned}:here||null
+    const from=at?{lon:at[0],lat:at[1],scale:.8,turned:0}:here===true?{lon,lat,scale:mapScale(),turned}:here||null
     solid=openCity({host,id,city,year:ground.yearOf(plan,chronicle.years())??plan.usual,from,
       setYear:year=>chronicle.setYears(Math.max(city.span[0],year-25)||1,year),turned:showTurn,ready:draw})
     solid.plan=plan
+    solid.span=city.span
     host.classList.add('solid')
     link('#'+id+'-3d')
     draw()
@@ -496,6 +505,36 @@ export function createAtlas(){
     get('routeKey').textContent=language==='de'?'━━ See   ┅┅ Land / Eis   ··· Hafen / Luft   ┅· Fluss':'━━ Sea   ┅┅ Land / ice   ··· Port / air   ┅· River'
     get('atlasTitle').textContent=historical?(language==='de'?'Weltgeschichte':'History of the World'):'Discovering the World'
     get('switchAtlas').replaceChildren(historical?'Discovering the World':language==='de'?'Weltgeschichte':'History of the World',createElement(ArrowRight))
+  }
+  // How sure the plan or the borders in view are, see certainty.js. The mark changes only with what it says.
+  let surely='',borderSure,asking
+  function markSure(view,layer){
+    const year=view?.years?.[1],city=view?.city,plan=city&&planSure(ground.certain(city))
+    let mark=null,key=''
+    if(plan){mark=['plan',plan.level,plan.why];key=city.id+plan.why[0]}
+    else if(view&&!city&&view.years){
+      // Its texts follow after the first picture of the map.
+      if(!borderSure){asking??=import('./borderSure.js').then(m=>{borderSure=m.borderSure;draw()}).catch(()=>{asking=null});return}
+      // Of all maps together those count whose lands lie at one of these points of the view.
+      const spots=layer.drawn?[.5,.1,.3,.7,.9].flatMap(y=>[.5,.1,.3,.7,.9].map(x=>view.projection.invert([x*view.w,y*view.h]))).filter(Boolean):[]
+      const inSight=({land,box})=>!box||spots.some(([x,y])=>{const [w,s,e,n]=land||box;return x>=w&&x<=e&&y>=s&&y<=n})
+      const found=(layer.drawn?.().filter(inSight)||[charts[selectedChart]]).map(map=>({map,...borderSure(map.id,Math.min(year,map.span?.[1]??year),!!layer.drawn)})).filter(b=>b.level)
+      if(found.length===1)mark=['borders',found[0].level,found[0].why]
+      else if(found.length){
+        // Maps with the same words stand together.
+        const parts=[]
+        for(const {map,level,why} of found){
+          const name=map.area?.name||map.label,same=parts.find(p=>p.level===level&&String(p.why)===String(why))
+          if(same)same.names.push(name);else parts.push({names:[name],level,why})
+        }
+        mark=['borders',weakest(found.map(b=>b.level)),parts.length===1?parts[0].why:null,parts.length>1&&parts]
+      }
+      key=found.map(b=>b.map.id+b.level+b.why).join()
+    }
+    key+=language
+    if(key===surely)return
+    surely=key
+    get('sure').replaceChildren(...mark?[sureMark(...mark)]:[])
   }
   // The sources show at first, as OpenStreetMap asks, and fold away after a few seconds or once the map moves.
   const foot=el.querySelector('.mapFoot')
@@ -724,6 +763,7 @@ export function createAtlas(){
       if(historical&&layer){outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
     }
     spent-=performance.now()
+    if(!view.moving)markSure(historical&&layer?view:null,layer)
     if(layer?.credit&&get('credit').textContent!==layer.credit())get('credit').textContent=layer.credit()
     const key=get('routeKey')
     key.hidden=historical?!comparison||view.noRoutes:!lines.length
@@ -1917,7 +1957,7 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     // surprise: begin with a journey at random, unless the view is already open.
     async open(historyMode=false,surprise=false,event){
       surprise&&=!el.open||historical
