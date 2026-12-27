@@ -7,7 +7,7 @@ import {fromGrid} from '../src/relief.js'
 import {promisify} from 'node:util'
 import {execFile} from 'node:child_process'
 import {deflateRaw,deflateRawSync} from 'node:zlib'
-import {bands as gunBands,gunBadge,gunBand} from '../src/shipGuns.js'
+import {bands as gunBands,gunBadge,gunBand,gunWords} from '../src/shipGuns.js'
 import {battles,loadBattle,wars} from '../src/battles/index.js'
 import {journeyGroups} from '../src/startJourneys.js'
 import {fleetOf} from '../src/fleet.js'
@@ -270,10 +270,10 @@ let shipNames
   const events=shipEvents.map(([year,name,titel])=>{const event=known.get(year+name);if(!event)throw Error('Unknown event of a ship: '+year+' '+name);return {event,year,name:[name,titel]}})
   const orders=Function(source.match(/^const orders=\{.*\}$/m)[0]+';return orders')()
   // The guns as gunSection() there lists them: number, kind and place of each, and where that comes from. Ships of a class share one list.
-  const guns=source.match(/^  const countWords=\[[\s\S]*?(?=^  const section=)/m)
+  const guns=source.match(/^  function gunSection\([\s\S]*?(?=^  const section=)/m)
   if(!guns)throw Error('Guns of the ships register not found as expected')
   const lists=[],listed=new Map,{arms:weapons}=await load('public/ships/details.json')
-  const armed=['en','de'].map(l=>Function('t','number','make','section','outward',guns[0]+'return gunSection')((en,de)=>l==='de'?de:en,n=>n.toLocaleString(l),
+  const armed=['en','de'].map(l=>Function('gunWords','t','number','make','section','outward',guns[0]+'return gunSection')(gunWords,(en,de)=>l==='de'?de:en,n=>n.toLocaleString(l),
     (tag,name,...inside)=>({tag,inside}),(title,list,note)=>({lines:(list?.inside||[]).map(({inside:[n,text]})=>[n.inside[0],text.inside[0],text.inside[1]?.inside?.[0]||'']),note:note.inside.filter(Boolean).join('')}),text=>text))
   // The colour of a ship's guns: 6 for the most or heaviest to 1, see src/shipGuns.js.
   const badgeOf=(count,list)=>{const b=gunBadge(count,list);return b&&{level:b.level,steel:b.scale==='steel'||undefined,text:b.words,rank:b.scale==='sail'?1e6+b.value*100:b.value*100+parseInt(b.words[0])}}
