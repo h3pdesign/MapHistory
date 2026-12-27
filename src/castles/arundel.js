@@ -106,7 +106,7 @@ function more(k,ground,p){
   })
   // Pond in the quadrangle, clipped yews and the garden of the northern bailey.
   const el=(x,z,a,b,t,n=24)=>Array.from({length:n},(_,i)=>{const e=i/n*6.2832,u0=Math.cos(e)*a,v=Math.sin(e)*b,c=Math.cos(t),s=Math.sin(t);return [x+u0*c-v*s,z+u0*s+v*c]})
-  u({ink:'#c9bfa6',kind:PLAIN},()=>k.solid(el(8,5.6,4.4,3,.95).reverse(),-.6,.36,{yard:[el(8,5.6,3.9,2.5,.95)]}));u({ink:'#5f8580',kind:WATER},()=>k.lid(el(8,5.6,4,2.6,.95),.2))
+  u({ink:'#c9bfa6',kind:PLAIN},()=>k.solid(el(8,5.6,4.4,3,.95).reverse(),-.6,.36,{holes:[el(8,5.6,3.9,2.5,.95)]}));u({ink:'#5f8580',kind:WATER},()=>k.lid(el(8,5.6,4,2.6,.95),.2))
   loose('#36502f',LEAVES,()=>{for(let i=0;i<14;i++){const e=i/14*6.2832,q=el(9,8,24,13,.95,14)[i],y=ground(...q);void e;k.cone(q[0],q[1],1,.75,y-.2,y+.9,9);k.cone(q[0],q[1],.75,.05,y+.9,y+1.5,9)}
     for(let i=0;i<7;i++)for(let j=0;j<4;j++){if(i===3)continue;const x=-107+i*5.4+j*.3,z=-176+j*5.2,y=ground(x,z);k.cone(x,z,1.7,1.5,y-.3,y+1.3,10);k.cone(x,z,1.5,.1,y+1.3,y+2.1,10)}})
   for(const [x,z] of [[-4,-8],[0,2],[-20,-2],[-18,0],[24,20],[28,24],[-66,-6],[-44,-20],[-80,-120],[-76,-122],[-90,-150],[40,84],[42,85]])p.figure?.(x,z)
