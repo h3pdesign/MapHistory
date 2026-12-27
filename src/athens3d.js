@@ -17,6 +17,8 @@ export const athens3d={
   id:'athens',name:['Athens','Athen'],span:[-600,600],usual:-410,shapes:{...greek,...acropolis},form,
   // far: the grid of the country around, 24 cells over the fine ground and 100 more on every side.
   ground:{file:'plans/athens.dem',west:23.698,south:37.955,east:23.752,north:37.997,nx:394,ny:390,far:{cells:24,reach:100}},
+  // Late in the afternoon the columns throw long shadows. There were no street lamps, and little light behind the windows.
+  hour:17,windows:.14,
   heart:[23.7262,37.9738],country:'#b3b07f',fog:[6500,22000],
   // Brooks, by their width in metres.
   streams:{Ilissos:6,Eridanos:2.5},
@@ -24,7 +26,7 @@ export const athens3d={
   gates:/Gate$|^Dipylon above/,squareGates:true,
   sights:[
     [['Whole city','Ganze Stadt'],23.7258,37.9733,2050,25,,1.1],
-    [['Acropolis','Akropolis'],23.7264,37.9716,560,55],
+    [['Acropolis','Akropolis'],23.7257,37.97165,300,42,,1.22],
     [['Parthenon','Parthenon'],23.7266,37.9715,230,125,-447],
     [['Propylaia','Propyläen'],23.7252,37.9717,190,75,-437],
     [['Erechtheion','Erechtheion'],23.72645,37.9721,120,-35,-421],

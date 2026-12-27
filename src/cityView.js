@@ -333,7 +333,8 @@ function material(options,clock,light){
           k=.84+.2*mid+.1*(chance(floor(s))-.5)+clamp(1.4-.9*w,0.,1.)*(.24*(small-.5)-.22*gap);
         }else if(kind>=42&&kind<=44){
           // Greek houses, p.y in metres above the floor: a base of stone, plaster on clay bricks. 42: few openings, high up. 43: towards the yard. 44: none.
-          float upper=step(2.9,p.y),luck=chance(vec2(cell.x,upper*3.+1.)),near_=clamp(1.5-3.*max(wide.x,wide.y*.5),0.,1.),x_=c.x*2.5;
+          float upper=step(2.9,p.y);cell.y=upper*3.+1.;
+          float luck=chance(cell),near_=clamp(1.5-3.*max(wide.x,wide.y*.5),0.,1.),x_=c.x*2.5;
           float y_=p.y-upper*2.85,rough=grain(vec2(p.x*2.5+cell.x*3.,p.y)*1.3);
           vec2 s=vec2(p.x*3.4+.5*step(.5,fract(p.y*1.25)),p.y*2.5);
           vec3 stone=vec3(.42,.37,.28)*(.75+.5*chance(floor(s)))*(1.-.4*max(step(.93,fract(s.x)),step(.88,fract(s.y))));
@@ -351,6 +352,7 @@ function material(options,clock,light){
             wall_=mix(wall_,wood*1.5,rim);
             float back_=step(abs(g.x),w_)*step(lo,g.y)*step(g.y,hi),shut=step(.55,fract(luck*17.))*(1.-.35*step(.9,fract(x_*5.)));
             wall_=mix(wall_,mix(paint*.3,shut>.1?wood*shut:vec3(.045,.035,.028),back_),hole);
+            GLOW(hole*(1.-.75*step(.1,shut))*.8,1.);
           }
           paint=mix(paint*(kind==43?.86:.93),wall_,near_);
         }
