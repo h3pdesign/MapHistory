@@ -1,0 +1,40 @@
+/* The register of ships and vehicles as a museum. Halls, plinths, labels and drawers come from museum.css. */
+.shipMuseum{grid-row:3;min-height:0;display:flex;flex-direction:column}
+.shipMuseum .hallPlan{flex:none}
+.shipHalls{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#1d2523}
+.shipHalls>.nothing{padding:60px 24px;text-align:center;color:#fff}
+.shipHalls>.wonderLead{margin:0;padding:22px max(24px,50% - 620px);background:var(--surface)}
+.shipHalls .hallHead{margin-inline:auto;width:min(1240px,100%);max-width:none;box-sizing:border-box}
+.shipHalls .hallHead p{max-width:720px}
+.shipHalls :is(.hallWall,.hallFloor){padding-inline:max(24px,50% - 640px)}
+.shipHalls .hallFloor{--row:410px}
+#ships .hallFloor .exhibitThing{width:calc(372px*var(--share,1));max-width:none;max-height:none;height:auto;margin:0 -28px -10px}
+.shipHalls .hallFloor .exhibitLabel{width:244px;box-sizing:border-box}
+.shipHalls .exhibitLabel .buildMark{justify-self:center;margin-top:4px;color:#fff;background:#8a4b08}
+.shipHalls .exhibitLabel .mark2{background:#3c4f8f}
+#ships .shipHalls .plan{width:264px;height:auto;padding:8px;box-sizing:border-box;border:6px solid #2b2118;background:#fbf7ec;box-shadow:0 5px 12px #0007}
+#ships .hallHead :is(.enterWing,.shipLinks){grid-column:2;margin-top:10px;justify-self:start}
+#ships .hallHead:not(:has(.hallNo)) .shipLinks{margin-top:14px}
+#ships .hallHead :is(.enterWing,.shipLinks button){height:auto;min-height:36px;padding:6px 14px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font-size:13.5px;font-weight:600}
+#ships .hallHead :is(.enterWing,.shipLinks button):hover{background:#fff;border-color:#fff;color:#1d2523}
+#ships .hallHead .shipLinks svg{color:inherit}
+#ships .hallHead :is(.enterWing,.shipLinks button):focus-visible{outline-color:var(--spot)}
+#ships .cabinet .exhibit{justify-content:start;gap:0;height:auto;padding:0;background:light-dark(#f8f5ee,#d9d5ca);box-shadow:0 2px 5px #0007;content-visibility:auto;contain-intrinsic-size:auto 186px}
+#ships .cabinet .exhibitThing{width:100%;height:auto}
+#ships .cabinet .drawerMore{grid-column:1/-1;justify-self:center;height:38px;padding:0 18px;border:1px solid #ffffff80;background:none;color:#fff;font-weight:600}
+.shipViews{display:flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+#ships .shipViews button{display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:0;border-radius:0;font-size:13px;font-weight:600}
+.shipViews svg{width:15px;height:15px}
+#ships .shipViews [aria-pressed=true]{background:var(--fill);color:#fff}
+@media(max-width:900px){
+  .shipHalls :is(.hallWall,.hallFloor){padding-inline:6px}
+  .shipHalls .hallFloor{--row:282px}
+  /* Two models stand side by side, on narrow phones too. */
+  .shipHalls .hallFloor .exhibit{flex:0 1 min(50%,210px);box-sizing:border-box}
+  #ships .hallFloor .exhibitThing{width:calc((100% + 34px)*var(--share,1));margin:0 -17px -7px}
+  .shipHalls .hallFloor .exhibitLabel{width:100%;min-width:0;height:112px}
+  .shipHalls .hallWall{gap:22px 10px}
+  .shipHalls .hallWall .exhibit{width:calc(50% - 10px)}
+  #ships .shipHalls .plan{width:100%;padding:4px;border-width:4px}
+  #ships .hallHead :is(.enterWing,.shipLinks){grid-column:1/-1}
+}
