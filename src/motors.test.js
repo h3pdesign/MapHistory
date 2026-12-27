@@ -8,13 +8,14 @@ import {eventSound} from './eventSound.js'
 import {tankShot} from './tankSound.js'
 import {landModels} from './land/register.js'
 import {airshipModels,planeModels} from './airRegister.js'
+import {carModels} from './cars/data.js'
 import {battles,loadBattle} from './battles/index.js'
 import {isSteel} from './steelShip.js'
 import {isOared} from './oaredShip.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../public/ships/'+name,import.meta.url),'utf8'))
 const {ships,classes}=read('details.json'),english=en=>en,say=m=>driveText(m,english,String)
-const vehicles=[...landModels.filter(s=>s.k==='tank'),...planeModels,...airshipModels(JSON.parse(readFileSync(new URL('../public/zeppelins/zeppelins.json',import.meta.url),'utf8')))]
+const vehicles=[...landModels.filter(s=>s.k==='tank'),...carModels,...planeModels,...airshipModels(JSON.parse(readFileSync(new URL('../public/zeppelins/zeppelins.json',import.meta.url),'utf8')))]
 /** The strength of one frequency in a sound. */
 function strength(d,hertz){let a=0,b=0;const n=Math.min(d.length,loopRate*2);for(let i=0;i<n;i++){const p=2*Math.PI*hertz*i/loopRate,w=d[i]*Math.sin(Math.PI*i/n)**2;a+=w*Math.cos(p);b+=w*Math.sin(p)}return Math.hypot(a,b)}
 function sound(loops,name){
@@ -26,7 +27,7 @@ function sound(loops,name){
     assert.ok(Math.abs(data[0]-data.at(-1))<=step*1.01+.02,`${name} jumps where the loop begins again`)
   }
 }
-test('every tank, aircraft and airship of the register has its engine in src/motors.js',()=>{
+test('every tank, car, aircraft and airship of the register has its engine in src/motors.js',()=>{
   assert.deepEqual(vehicles.filter(s=>!driveOf(s)).map(s=>s.id),[],'These vehicles have no sound. Add a line for each to src/motors.js, see docs/sounds.md, "Adding a vehicle"')
   for(const s of vehicles)assert.ok(!/undefined|NaN/.test(say(driveOf(s))),`${s.id}: ${say(driveOf(s))}`)
   assert.equal(driveOf(landModels.find(s=>s.k==='cannon')),undefined)

@@ -210,7 +210,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     const past=Math.min(.05,(now-last)/1000);last=now
     if(!shown||document.hidden)return
     spin+=((driven?1:0)-spin)*Math.min(1,past*.9)
-    if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*(1.4+22*spin)
+    if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*((plane.parked?0:1.4)+(plane.parked?9:22)*spin)
     if(guns&&(!calm||guns.busy()))guns.step(past)
     if(guns?.high)widen(guns.high(),past)
     controls.update();draw()

@@ -55,6 +55,9 @@ const engines={
   // Airships
   nl1:['Daimler N','I4',3,700,300,{out:'pipe'}],daimler4:['Daimler','I4',14,1100,350,{out:'pipe'}],maybachAz:['Maybach AZ','I6',20.5,1200,350,{out:'pipe'}],maybachCx:['Maybach C-X','I6',22.7,1300,350,{out:'pipe'}],maybachHs:['Maybach HSLu','I6',22.7,1400,350,{out:'pipe'}],maybachMb:['Maybach Mb IVa','I6',23.1,1400,350,{out:'pipe'}],
   vl1:['Maybach VL 1','V12',33.3,1400,350,{out:'pipe'}],vl2:['Maybach VL 2','V12',33.3,1600,350,{out:'pipe'}],db602:['Daimler-Benz DB 602','V16',88.5,1400,350,{diesel:1,out:'pipe'}],lycoming:['Lycoming IO-360','F4',5.9,2500,700,{air:1,out:'quiet'}],
+  // Cars
+  benz1886:['Benz','I1',.95,400,150,{out:'pipe'}],bugatti:['Bugatti','I8',2,5500,900,{out:'open'}],vw1200:['Volkswagen','F4',1.2,3600,800,{air:1}],m198:['Mercedes-Benz M 198','I6',3,5800,800,{}],citroenDs:['Citroën','I4',1.9,4500,750,{out:'quiet'}],
+  cadillac390:['Cadillac','V8',6.4,4800,500,{banks:'01001101',out:'quiet'}],bmcA:['BMC A','I4',.85,5500,850,{}],jaguarXk:['Jaguar XK','I6',3.8,5500,700,{}],porsche901:['Porsche 901','F6',2,6100,900,{air:1}],
   // Boats and ships
   f46:['Germaniawerft F 46','I6',345,470,160,{diesel:1,out:'pipe',big:1}],f46a9:['Germaniawerft F 46','I9',518,470,160,{diesel:1,out:'pipe',big:1}],man8:['MAN M8V 40/46','I8',462,470,160,{diesel:1,out:'pipe',big:1}],man9:['MAN M9V 40/46','I9',520,470,160,{diesel:1,out:'pipe',big:1}],man6:['MAN M6V 40/46','I6',347,520,180,{diesel:1,out:'pipe',big:1}],
   mwm127:['MWM RS 127 S','I6',50,1000,300,{diesel:1,big:1}],mwm134:['MWM RS 134 S','I6',90,850,280,{diesel:1,big:1}],deutz17:['Deutz','I8',22,1500,500,{diesel:1}],launchDiesel:[['Diesel engine','Dieselmotor'],'I6',70,900,300,{diesel:1,big:1}],boatDiesel:[['Diesel engine','Dieselmotor'],'V12',60,1500,400,{diesel:1,out:'pipe',big:1}],
@@ -99,6 +102,8 @@ const planes={
   zero:['sakae',1,3,2.9,.69,900,520],zero44:['sakae',1,3,3.05,.583,900,500],val:['kinsei',1,3,3.2,.7,700,900],judy:['atsuta',1,3,3.2,.64,900,900],kate:['sakae',1,3,3.2,.69,700,700],swordfish:['pegasus',1,3,3.4,.5,600,850],seafox:['rapier',1,2,2.7,.39,600,600],ar196:['bmw132',1,3,3.3,.62,1050,520],kingfisher:['waspJunior',1,2,2.6,1,1200,600],jake:['kinsei',1,3,3.1,.7,700,700]
 }
 const airships={lz1:['nl1',2],lz3:['daimler4',2],lz4:['daimler4',2],lz7:['daimler4',3],lz10:['maybachAz',3],lz11:['maybachAz',3],lz17:['maybachAz',3],lz18:['maybachCx',4],lz24:['maybachCx',3],lz38:['maybachCx',4],lz45:['maybachCx',4],lz62:['maybachHs',6],lz104:['maybachHs',5],lz112:['maybachMb',7],lz120:['maybachMb',4],lz126:['vl1',5],lz127:['vl2',5],lz129:['db602',4],lz130:['db602',4],nt:['lycoming',3]}
+
+const cars={benz:'benz1886',modelt:'fordT',bugatti35:'bugatti',beetle:'vw1200',sl300:'m198',ds19:'citroenDs',eldorado:'cadillac390',mini:'bmcA',etype:'jaguarXk',p911:'porsche901'}
 
 // Ships whose engines are known by their kind of model
 const boats={
@@ -165,8 +170,9 @@ function ordnanceDrive({id,k,y,land:{facts:f}}){
   const mm=number(f.mm)||number(f.wide)*10||110,size=Math.min(1,mm/420)
   return y<1850?{drive:'event',kind:'shot',size,way:/chain|bar/.test(key)?key:/grape|canister/.test(key)?'swarm':'',burst:key==='spherical'}:{drive:'event',kind:'shell',size,ring:/^(88|75us|76us|15in|38cm|16in|46cm)$/.test(key),burst:key==='75fr'?'air':''}
 }
-/** What is heard of a tank, an aircraft or an airship by its id in the register, or undefined for what has no motor and no wings. */
+/** What is heard of a tank, a car, an aircraft or an airship by its id in the register, or undefined for what has no motor and no wings. */
 export function motorOf(id){
+  if(id.startsWith('car-')){const e=cars[id.slice(4)];return e&&{drive:'motor',engines:[engineOf(e,1)]}}
   const air=id.startsWith('air-'),key=air?id.slice(4):id
   if(!air&&tanks[key]){
     const [e,n,link,v,mg,more]=tanks[key]
@@ -229,4 +235,4 @@ export function driveText(m,t,number){
   if(m.drive==='event')return {bomb:t('Heard from about 260 m aside','Zu hören aus etwa 260 m Abstand'),atom:t('Heard from afar','Zu hören aus der Ferne'),mine:t('Heard close by','Zu hören aus der Nähe'),shot:t('Heard near the goal','Zu hören nahe dem Ziel'),shell:t('Heard near the goal','Zu hören nahe dem Ziel'),rocket:t('Heard near the start','Zu hören nahe dem Start'),buzz:t('The engine falls silent before the dive','Der Antrieb verstummt vor dem Sturz'),late:t('Faster than sound: it strikes before it is heard','Schneller als der Schall: erst der Einschlag, dann das Geräusch')}[m.kind]
   return m.drive==='oars'?t('Oars','Ruder')+({pipe:t(', a piper gives the beat',', ein Flötenspieler gibt den Takt'),whistle:t(', a whistle gives the beat',', eine Pfeife gibt den Takt'),drum:t(', a drum gives the beat',', eine Trommel gibt den Takt')}[m.beat]||''):m.drive==='sail'?t('Wind in sails and ropes','Wind in Segeln und Tauwerk'):m.drive==='glide'?t('Wind on cloth, no engine','Wind am Tuch, kein Motor'):m.deep?t('Electric motors under water','Elektromotoren unter Wasser'):t('Water along the hull','Wasser am Rumpf')
 }
-export const known={engines,tanks,planes,airships}
+export const known={engines,tanks,cars,planes,airships}

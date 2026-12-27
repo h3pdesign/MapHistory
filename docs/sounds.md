@@ -1,6 +1,6 @@
 # Sounds of the vehicles
 
-Every tank, aircraft, airship, ship, unit, torpedo, mine, bomb, missile and shell of the register has its own sound. Cannons are heard as they fire. The buttons **Engine** (motors, steam, jets), **Under way** (sails, oars, gliders), **March**, **Gallop**, **Run**, **Drop**, **Shot**, **Flight** and **Explosion** on the stage of a model start it, and a line beside them names what is heard. In a 3D sea battle the nearest aircraft and the nearest ship are heard while it plays. In the land battles tanks are heard while they roll, aircraft until their troops have landed, and ships off the coast, on the map and in 3D.
+Every tank, car, aircraft, airship, ship, unit, torpedo, mine, bomb, missile and shell of the register has its own sound. Cannons are heard as they fire. The buttons **Engine** (motors, steam, jets), **Under way** (sails, oars, gliders), **March**, **Gallop**, **Run**, **Drop**, **Shot**, **Flight** and **Explosion** on the stage of a model start it, and a line beside them names what is heard. In a 3D sea battle the nearest aircraft and the nearest ship are heard while it plays. In the land battles tanks are heard while they roll, aircraft until their troops have landed, and ships off the coast, on the map and in 3D.
 
 No sound is a recording. The browser works all of them out from the data of the real machine when they are wanted, so there is no file to load. Nobody has compared them by ear with a running original, and they cannot be as rich as one.
 
@@ -39,7 +39,7 @@ An iPhone on silent mutes sounds that a page makes itself. **Fire**, **Engine**,
 
 ## Adding a vehicle
 
-A new tank, aircraft or airship needs one line under its id in `tanks`, `planes` or `airships` of `motors.js`, and its engine in `engines` if it is new. Nation, year, weight (`t`) and speed (`kmh`) of a tank are taken from its facts, so a new one gets tracks, gears and pace of its own without more work. A fan of unusual size is `fan` on its engine. A ship needs nothing: her machinery is read from her type, year and the text on her page. Kinds of motor boats and U-boats stand in `boats`.
+A new tank, car, aircraft or airship needs one line under its id in `tanks`, `cars`, `planes` or `airships` of `motors.js`, and its engine in `engines` if it is new. Nation, year, weight (`t`) and speed (`kmh`) of a tank are taken from its facts, so a new one gets tracks, gears and pace of its own without more work. A fan of unusual size is `fan` on its engine. A ship needs nothing: her machinery is read from her type, year and the text on her page. Kinds of motor boats and U-boats stand in `boats`.
 
 A unit of a land battle that is no infantry, cavalry or artillery needs a line in `fielded` of `motors.js`, by battle and English name. `null` stands for one without an engine.
 

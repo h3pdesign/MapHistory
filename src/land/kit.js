@@ -3,7 +3,9 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 
 // Tools for the models of soldiers, tanks and cannons. x points forward, y up, z to the right hand, all in metres.
-const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1}}
+const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1},
+  // For cars: clear lacquer over paint, chrome and glass that is seen through
+  lacquer:{clearcoat:.75,clearcoatRoughness:.04,roughness:.42,metalness:.05},metallic:{clearcoat:.8,clearcoatRoughness:.04,roughness:.32,metalness:.55},chrome:{metalness:1,roughness:.09},glass:{transparent:true,opacity:.18,roughness:.04,metalness:.2,depthWrite:false},lens:{transparent:true,opacity:.42,roughness:.06,metalness:.1,depthWrite:false},gem:{roughness:.14,transparent:true,opacity:.9},shade:{roughness:1}}
 const v=p=>p.isVector3?p.clone():new T.Vector3(...p)
 /** A seeded row of numbers, so that a model looks the same each time. */
 export const dice=seed=>{let s=seed;return ()=>(s=(s*16807)%2147483647)/2147483647}
@@ -161,8 +163,9 @@ export function landKit(fine=1){
     g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.normalize()));g.translate(...a.add(b).multiplyScalar(.5).toArray())
     add(g,look,d)
   }
-  /** A soft tube along places. radii: one for each place, a number or [across, deep]. relief: metres to add at a part of the length (0 to 1) and an angle. */
+  /** A soft tube along places. radii: one number for all, or one for each place, a number or [across, deep]. relief: metres to add at a part of the length (0 to 1) and an angle. */
   function tube(places,radii,look,{n=12,steps=4,across=[0,0,1],relief}={}){
+    if(typeof radii==='number')radii=places.map(()=>radii)
     const curve=new T.CatmullRomCurve3(places.map(v),false,'centripetal'),many=(places.length-1)*steps,rings=[]
     for(let i=0;i<=many;i++){
       const u=i/many,k=u*(places.length-1),j=Math.min(places.length-2,Math.floor(k)),f=k-j,e=f*f*(3-2*f),r=[0,1].map(m=>{const of=q=>Array.isArray(q)?q[m]:q;return of(radii[j])*(1-e)+of(radii[j+1])*e})
@@ -232,9 +235,9 @@ export function landKit(fine=1){
     for(const [key,list] of bins){
       const [colour,finish,of]=JSON.parse(key),look=JSON.stringify([colour,finish]),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]&&(!known||known.includes(finish))?surfaces[finish]||=sheet(finish):null,map=materials[look]?null:camo?camouflage(colour):fineOnes?.map||null
       // The stage is bright. Cloth and paint are toned down for it, so that they keep their colour.
-      const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
+      const Kind=finishes[finish]?.clearcoat?T.MeshPhysicalMaterial:T.MeshStandardMaterial,material=materials[look]||=new Kind({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:finish==='lacquer'||finish==='metallic'?.68:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
-      const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
+      const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=!(material.opacity<.5)
       if(parts[of]?.kind==='motion'){mesh.matrixAutoUpdate=false;mesh.matrix.multiplyMatrices(parts[of].base,parts[of].pose(play.state(0)))}
       mesh.userData.part=of;mesh.userData.key=key
       group.add(mesh);trash.push(geometry,material);if(camo&&map)trash.push(map)
