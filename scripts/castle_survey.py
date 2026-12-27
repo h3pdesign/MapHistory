@@ -141,6 +141,15 @@ def austria(kind, x, y, reach=300):
     return file
 
 
+def gridded(raw, zone):
+    """A list of points as a picture that names its grid, or nothing of it is found."""
+    file = raw.with_suffix('.tif')
+    if not file.exists():
+        with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=data.width, height=data.height, count=1, dtype='float32', crs=zone, transform=data.transform) as out:
+            out.write(data.read(1), 1)
+    return file
+
+
 def pictured(url, name, x, y, zone, reach=265, size=1325):
     """The same for a picture of a map service, which carries no place."""
     w, s, e, n = (round(v) for v in (x - reach, y - reach, x + reach, y + reach))
@@ -161,6 +170,7 @@ def listed(folder, start):
 BAVARIA, SAXONY = 'https://download1.bayernwolke.de/a/', 'https://geocloud.landesvermessung.sachsen.de/public.php/dav/files/'
 SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.de/geobasis/daten/'
 RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
+BERLIN = 'https://gdi.berlin.de/'
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
 
@@ -209,6 +219,10 @@ OFFICES = {
            lambda x, y: [f for e, n in each(x, y, 270, 1) for f in packed(f'{MARK}dgm/tif/dgm_33{e}-{n}.zip', ['.tif'])],
            lambda x, y: [f for e, n in each(x, y, 255, 1) for f in packed(f'{MARK}bdom/tif/bdom_33{e}-{n}.zip', ['.tif'])],
            lambda x, y: [f for e, n in each(x, y, 255, 1) for f in packed(f'{MARK}dop/rgbi_tif/dop_33{e}-{n}.zip', ['.tif'])]),
+    'be': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 1) for f in packed(f'{BERLIN}data/a_lod2/atom/LoD2_{e}_{n}.zip', ['.xml'])],
+           lambda x, y: [f for e, n in each(x, y, 270, 2) for f in packed(f'{BERLIN}data/dgm1/atom/DGM1_{e}_{n}.zip', ['.xyz'])],
+           lambda x, y: [gridded(f, 25833) for e, n in each(x, y, 255, 2) for f in packed(f'{BERLIN}data/bdom/atom/{e}_{n}.zip', ['.xyz'])],
+           lambda x, y: [pictured(f'{BERLIN}services/wms/dop_2025_fruehjahr' + MAP.format('dop_2025', 25833), 'dop_be', x, y, 25833)]),
     'sn': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{SAXONY}AyJqXpJAZJXomCb/lod2_33{e}_{n}_2_sn_citygml.zip', ['.gml'])],
            lambda x, y: [f for e, n in each(x, y, 270, 2) for f in packed(f'{SAXONY}JCcXyifaNdLDnxZ/dgm1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
            lambda x, y: [f for e, n in each(x, y, 255, 2) for f in packed(f'{SAXONY}S6wwnFwX7882sZm/dom1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],

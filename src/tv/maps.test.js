@@ -115,6 +115,16 @@ test('the Apple TV bundle lists the regions and draws a map with its buttons',as
     while(jobs.length)atlas.ring(jobs.shift())
   }
   assert.ok(voyage)
+  // Whole squadrons, playing and at rest.
+  const before=voyage.count
+  atlas.play('sevenyears','fleets')
+  for(let i=0;i<20;i++){
+    voyage=posts.findLast(p=>p.voyage)?.voyage
+    atlas.picture({...hunt,chart:'sevenyears',years:[1755,1762],extent:[1753,1763],...voyage.count>before&&{voyage:voyage.count,clock:voyage.moments[17].at}})
+    await new Promise(done=>setImmediate(done))
+    while(jobs.length)atlas.ring(jobs.shift())
+  }
+  assert.ok(voyage.count>before)
   assert.deepEqual(errors,[])
 })
 

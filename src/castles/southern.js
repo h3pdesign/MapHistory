@@ -6,6 +6,7 @@ export function southern(k,ground){
   const {roll}=k,loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw)
   /** An umbrella pine: a bare trunk that forks under a flat crown. */
   function pine(x,z,h=11+roll()*4,{y=ground(x,z)-.2,ink=['#5f6b4b','#68734f','#566346'][Math.floor(roll()*3)]}={}){
+    if(k.plant({x,y,z,h,kind:'pine',ink},20))return
     const lean=[(roll()-.5)*h*.14,(roll()-.5)*h*.14],a=[x,y,z],b=[x+lean[0]*.5,y+h*.58,z+lean[1]*.5],r=h*(.3+roll()*.08),n=5
     loose('#7b6350',WOOD,()=>{k.beam(a,b,h*.036);for(let i=0;i<n;i++){const t=i/n*6.28+roll();k.beam(b,[b[0]+Math.sin(t)*r*.6,y+h*.79,b[2]+Math.cos(t)*r*.6],h*.016)}})
     loose(ink,LEAVES,()=>{for(let i=0;i<=n;i++){const t=i/n*6.28+roll()*.6,d=i<n?r*.56:0,q=r*(i<n?.56:.66),cx=b[0]+Math.sin(t)*d,cz=b[2]+Math.cos(t)*d,c=y+h*(.8+roll()*.05);k.cone(cx,cz,q*.72,q,c-h*.06,c,7);k.cone(cx,cz,q,q*.66,c,c+h*.08,7,{under:false});k.cone(cx,cz,q*.66,0,c+h*.08,c+h*.14,7,{under:false})}})

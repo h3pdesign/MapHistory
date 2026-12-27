@@ -76,7 +76,8 @@ export function cutWall(k,ring,openings,place,inward){
   openings.forEach((o,i)=>k.closed(place,inward,o,cuts[i]))
 }
 
-export function castleKit(seed=7){
+/** forest: gather standard trees in a list for src/trees.js, instead of triangles. */
+export function castleKit(seed=7,{forest=false}={}){
   const sheets=new Map()
   let s=seed,sheet,ink='#d2bd94',kind=ASHLAR,tone=1,span='',item=null,loose=false,part='solid'
   const roll=()=>(s=(s*16807)%2147483647)/2147483647
@@ -502,5 +503,8 @@ export function castleKit(seed=7){
     for(let i=0;i<4;i++){const e=c[i],g=c[(i+1)%4];quad(p(a,...g),p(a,...e),p(b,...e),p(b,...g),[[0,0],[0,w],[l,w],[l,0]])}
     quad(...c.map(e=>p(a,...e)));quad(...[...c].reverse().map(e=>p(b,...e)))
   }
-  return {solid,closed,lid,band,parapet,corbels,boxes,vault,column,cone,roof,stairs,box,beam,plate,water,sweep,tri,quad,polygon,flip,using:holding,roll,lengthOf,sheets,count:()=>[...sheets.values()].reduce((n,q)=>n+q.n/3,0)}
+  const trees=forest?[]:null
+  /** Adds a tree {x, y, z, h, kind, ink} to the list. False: there is none, draw it. used: how many random numbers its drawing takes, so that all that follows stays as it is. */
+  const plant=(tree,used=0)=>{if(!trees)return false;for(let i=0;i<used;i++)roll();trees.push({...tree,span:sheet.span});return true}
+  return {trees,plant,solid,closed,lid,band,parapet,corbels,boxes,vault,column,cone,roof,stairs,box,beam,plate,water,sweep,tri,quad,polygon,flip,using:holding,roll,lengthOf,sheets,count:()=>[...sheets.values()].reduce((n,q)=>n+q.n/3,0)}
 }

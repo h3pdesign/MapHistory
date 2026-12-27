@@ -13,6 +13,7 @@ import {stories} from './stories/index.js'
 
 const pages=[
   ['Museums','Museen',links.start+'?museums','museum hall saal art kunst science wissenschaft inventions erfindungen'],
+  ['Fleets in motion','Flotten in Bewegung',links.fleets,'ships schiffe squadrons geschwader seven years war siebenjahriger krieg voyages fahrten navy marine'],
   ['Guided stories','Geführte Geschichten',links.start+'?stories','tour'],['On this day','An diesem Tag',links.start+'?today','today heute jahrestag anniversary'],
   ['Maps in 3D','Karten in 3D',links.maps,'terrain relief gelande'],['Research','Forschung',links.research,'archaeology archaologie'],['Family trees of rulers','Stammbäume der Herrscher',links.genealogy,'genealogy genealogie kings konige emperors kaiser'],
   ['Artworks and painters','Kunstwerke und Maler',links.art,'art kunst painting gemalde'],['Composers and music','Komponisten und Musik',links.music,''],['Fly to the Moon','Zum Mond fliegen',links.moon,'moon landing mondlandung apollo space raumfahrt'],

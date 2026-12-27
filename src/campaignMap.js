@@ -2,7 +2,9 @@ import {SEA,rounded} from './curve.js'
 import {language} from './i18n.js'
 import {writeAlong} from './routeLabels.js'
 import {reached,trackOf} from './voyages.js'
-import {shipSize} from './shipSize.js'
+import {shipSize,shipStyle} from './shipSize.js'
+import {drawSprite,drawWake,singleShip} from './shipSprites.js'
+import {drawSquadrons,restOf} from './squadrons.js'
 import {SHIP,drawShip,keel,sailingIn} from './ships.js'
 import {begin,free,tappable,read,shape,slim,strength,vectors,write} from './vectorMap.js'
 
@@ -48,6 +50,9 @@ export function twins(campaigns){
 // How far lanes of their own may move ships off their course, in degrees. Farther out they would sail over land.
 const ASIDE=.01
 
+// Whether a ship is on her way at a time, not waiting.
+const under=({keys},time)=>keys.some(([minutes,way],i)=>i&&time>keys[i-1][0]&&time<minutes&&way-keys[i-1][1]>1e-6)
+
 // The part of a line from where it first comes near the map to where it leaves it for good, and how long the line is before it.
 export function cropped(trace,w,h,by=40){
   const near=i=>{const [a,b]=trace[i],[c,d]=trace[i+1];return Math.max(a,c)>-by&&Math.min(a,c)<w+by&&Math.max(b,d)>-by&&Math.min(b,d)<h+by}
@@ -58,6 +63,8 @@ export function cropped(trace,w,h,by=40){
 }
 
 const VOYAGES=100
+// Minutes for which the cross of a lost squadron stays.
+const LOST=45*1440
 // From how many pixels per degree each route shows while many campaigns share the map. The longest advance
 // of each campaign comes first, then the others, retreats last. A route waits until there is room between
 // those before it: each cell of two degrees holds one line for every 22 pixels of its width. In a war at home
@@ -110,7 +117,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   function visible(years,together){
     settle(years)
     if(focus)return [focus.campaign]
-    const all=data.campaigns.filter(c=>!(together&&(c.shared||c.again))&&(!years||overlaps(c.years,years)))
+    const all=data.campaigns.filter(c=>!c.squadrons&&!(together&&(c.shared||c.again))&&(!years||overlaps(c.years,years)))
     return all.length>most?all.filter(c=>lead.includes(c.id)):all
   }
   function pick(next){
@@ -127,6 +134,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       const r=campaign.routes[n]
       r.track??=trackOf(r.places,r.points,times)
       r.lost=lost
+      if(entry.ships?.[n])r.crew={count:entry.ships[n][0],ships:entry.ships[n][1]}
     }
     return entry
   }
@@ -134,7 +142,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   function passed(r){
     if(clock===null||!r.track)return Infinity
     const end=r.track.keys.at(-1)[0]
-    if(clock>end&&(r.kind==='l'||focus.campaign.routes.some(o=>o!==r&&o.track&&o.names[0]===r.names[0]&&o.track.keys[0][0]>=end&&o.track.keys[0][0]<=clock)))r.gone=true
+    // Squadrons leave the map once nothing more is known of them, and a cross marks for some weeks where one was lost.
+    if(r.crew)r.gone=clock>end+(r.lost?LOST:0)
+    else if(clock>end&&(r.kind==='l'||focus.campaign.routes.some(o=>o!==r&&o.track&&o.names[0]===r.names[0]&&o.track.keys[0][0]>=end&&o.track.keys[0][0]<=clock)))r.gone=true
     else r.gone=false
     return reached(r.track,clock)
   }
@@ -161,7 +171,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       const open=!calm||!r.need?1:Math.min(1,(size/r.need-1)*6)
       if(open<=0||!seen(r))continue
       const until=passed(r)
-      if(until===null)continue
+      if(until===null||r.crew&&r.gone)continue
       const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*Math.min(width*1.4,r.kind==='s'?ASIDE*size/r.most:Infinity)
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
@@ -179,7 +189,8 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         r.ship=trace.at(-1)
         // Its bow points where it sails. On a course due north or south it stays as it was.
         const back=trace.findLast(p=>Math.abs(p[0]-r.ship[0])>3)
-        if(back)r.left=back[0]>r.ship[0]
+        if(back){r.left=back[0]>r.ship[0];r.way=[r.ship[0]-back[0],r.ship[1]-back[1]]}
+        r.sailing=under(r.track,clock)
       }
       if(trace.length<2)continue
       r.trace=trace
@@ -223,14 +234,54 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
     }
     ctx.restore()
   }
+  // Whole squadrons, where they are at the hour of the player, otherwise where they lay longest in the visible years.
+  function squadrons(ctx,view,boxes,campaign){
+    if(!campaign.routes[0].crew){
+      campaign.coming??=voyage(campaign).then(draw).catch(error=>{campaign.coming=null;console.error(error)})
+      return
+    }
+    const {size,place}=begin(ctx,view),fleet=[]
+    for(const r of campaign.routes){
+      if(!r.crew||hidden.has(r.side)||clock===null&&view.years&&!overlaps(r.years,view.years))continue
+      const until=clock===null?reached(r.track,restOf(r.track)):passed(r)
+      if(until===null||clock!==null&&r.gone)continue
+      const v=vectors(r,view.globe),turn=place.turn?.(r),spot=i=>{place(v,i*3,at,turn);return at[2]>0?[at[0],at[1]]:null}
+      const first=Math.floor(until),a=spot(first),b=spot(Math.min(v.length/3-1,first+1))
+      if(!a||!b)continue
+      r.ship=a.map((from,k)=>from+(b[k]-from)*(until-first))
+      const far=p=>p&&Math.hypot(p[0]-r.ship[0],p[1]-r.ship[1])>3
+      // Her bow points along the way she came, or before the start where she will go.
+      let i=first
+      while(i>=0&&!far(spot(i)))i--
+      if(i>=0)r.way=spot(i).map((from,k)=>r.ship[k]-from)
+      else{
+        i=first+1
+        while(i<v.length/3&&!far(spot(i)))i++
+        r.way=i<v.length/3?spot(i).map((to,k)=>to-r.ship[k]):[1,0]
+      }
+      r.sailing=clock!==null&&under(r.track,clock)
+      r.sunk=clock!==null&&r.lost&&clock>=r.track.keys.at(-1)[0]
+      fleet.push(r)
+    }
+    drawSquadrons(ctx,view,fleet,boxes,{size,british:r=>data.sides[r.side][1].startsWith('Britain'),redraw:draw})
+  }
   // The ships of a campaign that plays, with their names. A cross marks one that is lost.
   // Each stands above its place on the course, unless another ship is already there. Then its place alone is marked.
-  function ships(ctx,shown,boxes,{w,h,scale,dpr=devicePixelRatio||1}){
-    const german=Number(language==='de'),wide=(w<600?46:58)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],drawn=[]
+  function ships(ctx,shown,boxes,{w,h,projection,dpr=devicePixelRatio||1}){
+    const scale=projection.scale(),german=Number(language==='de'),wide=(w<600?46:58)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],drawn=[],sunk=r=>r.lost&&clock>=r.track.keys.at(-1)[0]
     for(const r of shown)boxes.push([r.ship[0]-7,r.ship[1]-7,r.ship[0]+7,r.ship[1]+7])
     for(const r of shown){
       const name=sailingIn(r.names[0]),[x,y]=r.ship
       r.above=0
+      r.model=shipStyle()==='solid'?singleShip(r.names[0]):null
+      if(r.model&&!sunk(r)){
+        const long=(w<600?120:165)*shipSize(scale)*r.model.size,box=[x-long*.3,y-long*.14,x+long*.3,y+long*.12]
+        if(!free(drawn,box)){r.model=null;continue}
+        drawn.push(box)
+        r.model.wide=long
+        continue
+      }
+      r.model=null
       if(!name||r.lost&&clock>=r.track.keys.at(-1)[0])continue
       const [,v]=keel(name),box=[x-wide*.46,y-tall*Math.min(v,.95),x+wide*.46,y-6]
       if(!free(drawn,box))continue
@@ -241,12 +292,15 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
     ctx.textBaseline='middle';ctx.textAlign='left'
     ctx.font='700 12.5px Georgia,"Times New Roman",serif'
     for(const r of shown){
-      const [x,y]=r.ship,sunk=r.lost&&clock>=r.track.keys.at(-1)[0]
+      const [x,y]=r.ship
       ctx.beginPath()
-      if(sunk){
+      if(sunk(r)){
         ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5)
         ctx.strokeStyle=halo;ctx.lineWidth=6;ctx.stroke()
         ctx.strokeStyle=r.colour;ctx.lineWidth=3;ctx.stroke()
+      }else if(r.model){
+        if(r.sailing)drawWake(ctx,x,y,r.model.wide,r.way||[1,0])
+        drawSprite(ctx,r.model.key,x,y,r.model.wide,r.way||[1,0],draw)
       }else{
         ctx.arc(x,y,r.above?3.4:5,0,7)
         ctx.fillStyle=r.colour;ctx.fill()
@@ -254,7 +308,8 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         if(r.above)drawShip(ctx,sailingIn(r.names[0]),x,y,wide,r.left,dpr)
       }
       const name=r.names[german],long=ctx.measureText(name).width
-      for(const [left,mid] of [[x+10,y],[x-10-long,y],[x-long/2,y+15],[x-long/2,y-15-r.above],[x+10,y-13],[x+10,y+13],[x-10-long,y-13],[x-10-long,y+13],[x+34,y-20],[x-34-long,y-20],[x+14,y+27],[x+14,y-27-r.above],[x-14-long,y+27],[x-14-long,y-27-r.above]]){
+      const beside=r.model?[[x-long/2,y+r.model.wide*.2+9],[x-long/2,y-r.model.wide*.26-9],[x+r.model.wide*.42+4,y],[x-r.model.wide*.42-4-long,y]]:[]
+      for(const [left,mid] of [...beside,[x+10,y],[x-10-long,y],[x-long/2,y+15],[x-long/2,y-15-r.above],[x+10,y-13],[x+10,y+13],[x-10-long,y-13],[x-10-long,y+13],[x+34,y-20],[x-34-long,y-20],[x+14,y+27],[x+14,y-27-r.above],[x-14-long,y+27],[x-14-long,y-27-r.above]]){
         const box=[left-2,mid-7,left+long+2,mid+7]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2||!free(boxes,box))continue
         boxes.push(box)
@@ -274,7 +329,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
     const type=size<14?11:12.5
     // The main route of each campaign chooses its place first.
     const all=routes(campaigns,view)
-    if(clock!==null)ships(ctx,all.filter(r=>r.ship),boxes,view)
+    const fleets=focus?focus.campaign.squadrons&&focus.campaign:!view.together&&!view.noRoutes&&!view.plan&&data.campaigns.find(c=>c.squadrons)
+    if(fleets)squadrons(ctx,view,boxes,fleets)
+    else if(clock!==null)ships(ctx,all.filter(r=>r.ship),boxes,view)
     const shown=all.filter(r=>r.trace&&(clock===null||!r.track)).sort((a,b)=>(a.need||0)-(b.need||0))
     for(const r of shown){
       const trace=r.trace
@@ -324,7 +381,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
         draw()
         // Its times arrive a moment later. By then the person may have chosen something else.
         if(campaign?.days&&api.playDays)owner.voyage(campaign).then(entry=>{
-          if(owner.focused(campaign))api.playDays({name:campaign.name,days:campaign.days,...entry,show:owner.tick,leave:()=>owner.tick(null)})
+          if(owner.focused(campaign))api.playDays({name:campaign.name,days:campaign.days,squadrons:campaign.squadrons,...entry,show:owner.tick,leave:()=>owner.tick(null)})
         }).catch(error=>console.error(error))
       }
       return b
@@ -347,7 +404,9 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   }
   const self={
     load,base,places,controls,settle,pick,voyage,
-    tick(minutes){clock=focus?minutes:null;draw()},
+    tick(minutes){self.clock(minutes);draw()},
+    // Sets the clock for a caller that draws by itself, see fleetsPreview.js.
+    clock(minutes){clock=focus?minutes:null},
     focused:campaign=>focus?.campaign===campaign,
     chosen:()=>focus?.campaign,
     follow:run=>{mark=run},

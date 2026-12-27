@@ -220,6 +220,8 @@
 #atlas .stageText button{display:inline;min-height:0;margin-right:14px;padding:2px 0;font-size:13px;font-weight:450;text-align:left;color:var(--accent)}
 #atlas .stageText .daySee{float:right;margin:0 0 4px 12px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:8px;background:var(--fill);color:#fff;font-weight:600}
 .daySee svg{width:15px;height:15px}
+#atlas .dayPlayer .eraRow select:not([hidden]){flex:0 1 auto;min-width:0;height:30px;padding:0 6px;border:1px solid var(--edge);border-radius:9px;font-size:13px;text-overflow:ellipsis}
+.dayPlayer .eraRow strong{flex:none}
 .dayPlayer input[type=range]{display:block;flex:none;width:100%;margin:8px 0 0}
 .dayPlayer .stageStrip{margin-top:2px}
 #atlas .dayPlayer .stageStrip button{min-width:96px}
@@ -244,7 +246,9 @@
  #atlas .eraRow button{font-size:11px;padding:0 5px}
  #eraRails span{display:none}
  /* The play button gives up its word to make room. */
- #atlas #eraRails:not([hidden])~#eraPlay{font-size:0;gap:0;padding:0 9px}
+ #atlas :is(#eraRails:not([hidden])~#eraPlay,.dayPlayer [data-play]){font-size:0;gap:0;padding:0 9px}
+ #atlas .dayPlayer .eraRow select:not([hidden]){flex:1 1 0}
+ .dayPlayer .spacer{flex:none}
 }
 /* Full screen keeps the timeline below the map until it is put away. A city in 3D has a bar of its own there. */
 #atlas.immersive .historyDock{grid-column:1;grid-row:2;padding-bottom:calc(12px + env(safe-area-inset-bottom))}

@@ -29,7 +29,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 </td>
 <td width="50%" valign="top">
 <a href="https://orbiseum.com/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://orbiseum.com/#rome-3d">Rome</a>, <a href="https://orbiseum.com/#athens-3d">Athens</a>, <a href="https://orbiseum.com/#paris-3d">Paris around 1700</a> and <a href="https://orbiseum.com/#dresden-city-3d">Dresden before 1945</a> also open in 3D, and so do <a href="https://orbiseum.com/#castles">great castles</a>, stage by stage and cut open.</p>
+<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline.</p>
 </td>
 </tr>
 <tr>
@@ -61,7 +61,17 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 </td>
 <td width="50%" valign="top">
 <a href="https://orbiseum.com/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>
-<p><strong>Artists at work.</strong> Watch more than 40 paintings grow stroke by stroke, from van Eyck to Turner, with the story of artist and work beside them. More rooms hold more than 220 <a href="https://orbiseum.com/#art">works of art</a> and some 70 <a href="https://orbiseum.com/#music">musicians</a> with music to hear.</p>
+<p><strong>Artists at work.</strong> Watch more than 60 paintings grow stroke by stroke, from van Eyck to Turner, with the story of artist and work beside them. More rooms hold more than 220 <a href="https://orbiseum.com/#art">works of art</a> and some 70 <a href="https://orbiseum.com/#music">musicians</a> with music to hear.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://orbiseum.com/#castles"><img src="docs/images/castles.webp" alt="Krak des Chevaliers, Neuschwanstein, the Alhambra and Chambord as models on a table"></a>
+<p><strong>Castles and palaces in 3D.</strong> <a href="https://orbiseum.com/#castles">Nearly 300 castles, palaces and monasteries</a> rebuilt from surveys and plans, from Krak des Chevaliers to Versailles. Walk around them at any hour of the day, follow their stages and cut some of them open.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://orbiseum.com/#dresden-city-3d"><img src="docs/images/dresden.webp" alt="The old town of Dresden around 1930 in 3D, seen from the Elbe"></a>
+<p><strong>Cities in 3D.</strong> Ancient <a href="https://orbiseum.com/#rome-3d">Rome</a> and <a href="https://orbiseum.com/#athens-3d">Athens</a>, <a href="https://orbiseum.com/#paris-3d">Paris around 1700</a> and <a href="https://orbiseum.com/#dresden-city-3d">Dresden from 1750 to 1944</a>, with their houses, monuments and rivers.</p>
 </td>
 </tr>
 <tr>
@@ -94,15 +104,15 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Science](https://orbiseum.com/#science) | Ten halls with experiments to try, from pendulum to atom, and the great astronomers |
 | [Inventions](https://orbiseum.com/#history?inventions) | From the plough to the computer, with models to turn, inventors and world’s fairs |
 | [Ships and vehicles](https://orbiseum.com/#ships?view=museum) | Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn |
-| [Battles](https://orbiseum.com/#battlefields) | A table model of every battle, with measured hills, tin soldiers and ships |
-| [Castles and palaces](https://orbiseum.com/#castles) | Table models in halls by age, and the parts of a castle |
-| [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals and the march on Moscow |
+| [Battles](https://orbiseum.com/#battlefields) | A table model of each of the 110 battles, with measured hills, tin soldiers and ships |
+| [Castles and palaces](https://orbiseum.com/#castles) | Nearly 300 models on tables in halls by age, and what each part of a castle was for |
+| [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals, the march on Moscow and the wars of liberation |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
-| [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | Christian orders with their habits, their monasteries and their day by the hour |
+| [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | 99 Christian orders with their habits, their monasteries and their day by the hour |
 | [World Wars](https://orbiseum.com/#worldwars) | 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead |
 | [Slave trade](https://orbiseum.com/#slavetrade) | The trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved |
 | [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 31 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
-| [Writers](https://orbiseum.com/#writers) | Portraits, books and a room for Theodor Fontane |
+| [Writers](https://orbiseum.com/#writers) | 68 writers with portraits and books in ten halls, and a room for Theodor Fontane |
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
 | [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |
 | [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
@@ -202,7 +212,11 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 ## Sources and licences
 
-© 2026 Hilthart Pedersen for the design, texts and code of Orbiseum. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views. The main ones are:
+© 2026 Hilthart Pedersen for the design, texts and code of Orbiseum. Maps, data and pictures from others keep the rights and licences of their sources, as listed in the documentation and in the views.
+
+Created with the help of [Claude Code](https://claude.com/claude-code) (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.
+
+The main sources are:
 
 | Source | Used for | Licence |
 | --- | --- | --- |

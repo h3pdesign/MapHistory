@@ -374,7 +374,7 @@ x|1|1776|||Landhaus (Parliament)|Landhaus|osm:Landhaus|Built by Krubsacius in 17
 x|1|1565|1744|?|Powder tower|Pulverturm|circle:13.7423,51.0523,18
 b|2|1765|||Coselpalais||osm:Coselpalais|Built on the site of the old powder tower, destroyed in 1945, rebuilt by 2000.|An der Stelle des alten Pulverturms gebaut, 1945 zerstört, bis 2000 wieder aufgebaut.
 b|1|1736|||Marcolini Palace|Palais Brühl-Marcolini|osm:Palais Brühl-Marcolini|Garden palace of Count Brühl from 1736, of Count Marcolini from 1774, hospital since 1849.|Ab 1736 Gartenpalais des Grafen Brühl, ab 1774 des Grafen Marcolini, seit 1849 Krankenhaus.
-x|2|1833|||Schinkelwache (Altstadt Guard House)|Schinkelwache (Altstädter Wache)|l:13.7364,51.0536
+x|2|1833|||Schinkelwache (Altstadt Guard House)|Schinkelwache (Altstädter Wache)|l:13.7358,51.0532
 x|1|1907|||Diet building (Ständehaus)|Ständehaus|at:13.73966,51.05306,3000
 x|1|1897|||Ministry of Finance|Finanzministerium|at:13.7446,51.0568,5000
 x|1|1904|||State Chancellery|Staatskanzlei|at:13.7483,51.0570,5000
