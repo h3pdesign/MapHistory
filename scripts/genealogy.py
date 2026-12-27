@@ -12,7 +12,8 @@ FOLDER, so that a second run needs no network. Writes public/genealogy/genealogy
   houses   [en, de] pairs, named by position in rulers
   people   by Wikidata id: n name, de German name if it differs, s sex (m or f), b and d birth and death as
            YYYY[-MM-DD] in the calendar of the time, ~ for about, f father, m mother, o marriages [[person, first, last]],
-           c children, r key in the museum of rulers (#rulers), x [en, de] what historians dispute, p and q index of the places of birth and death, e events [index in the list of events]
+           c children, r key in the museum of rulers (#rulers), x [en, de] what historians dispute,
+           l [language, name in it, further names], p and q index of the places of birth and death, e events [index in the list of events]
   places   [en, de, longitude, latitude]
   events   [year, English title, German title, regions] of the events in public/history that name a person
 
@@ -227,7 +228,7 @@ def main(folder):
         if names[i]['de']!=p['n']:p['de']=names[i]['de']
         if names[i]['s']:p['s']=names[i]['s']
         for k,word in(('b','born'),('d','died')):
-            options=sorted(dates[i][k],key=lambda t:(year(t),-len(t)))
+            options=sorted(dates[i][k],key=lambda t:(year(t),-len(t),t))
             if (word,i) in fixes:options=[fixes[word,i]] if fixes[word,i] else []
             if not options:continue
             # Of several death years, the one nearest to the end of the reign.
@@ -285,6 +286,9 @@ def main(folder):
         if line[0]!='#':
             person,*note=[x.strip() for x in line.split('|')]
             people[person]['x']=note
+    for line in open(os.path.join(ROOT,'data/genealogy/own-names.txt')):
+        person,*own=[x.strip() for x in line.split('#')[0].split('|')]
+        if person in people:people[person]['l']=own
     with open(os.path.join(ROOT,'public/lineages/rome.json')) as f:
         for p in json.load(f)['people']:
             if p.get('wd') in people:people[p['wd']]['r']=p['key']
@@ -295,7 +299,7 @@ def main(folder):
     with open(os.path.join(out,'genealogy.json'),'w') as f:json.dump(result,f,ensure_ascii=False,separators=(',',':'))
     links={}
     for person,p in people.items():
-        for e in p.get('e',[]):links.setdefault('%d %s'%tuple(result['events'][e][:2]),[]).append([person,p['n'],p.get('de',p['n'])])
+        for e in p.get('e',[]):links.setdefault('%d %s'%tuple(result['events'][e][:2]),[]).append([person,p['n'],p.get('de',p['n']),*p.get('l',[])[1:2]])
     with open(os.path.join(out,'links.json'),'w') as f:json.dump(links,f,ensure_ascii=False,separators=(',',':'))
     with open(os.path.join(folder,'doubts.json'),'w') as f:json.dump(doubts,f,ensure_ascii=False)
     print(len(people),'people,',len(rulers),'rulers,',len(used),'places,',len(result['events']),'events,',len(doubts),'doubts')

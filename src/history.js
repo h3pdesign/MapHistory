@@ -889,8 +889,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     const box=make('div'),list=make('div')
     box.className='connected'
     list.className='campaigns'
-    list.append(...found.map(([id,en,de])=>{
-      const b=make('button',t(en,de))
+    list.append(...found.map(([id,en,de,own])=>{
+      const b=make('button',t(en,de)+(own&&own!==t(en,de)?' · '+own:''))
       b.prepend(createElement(Crown))
       b.onclick=()=>{stop();openLink('#genealogy?person='+id)}
       return b

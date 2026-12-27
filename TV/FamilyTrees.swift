@@ -24,6 +24,10 @@ struct Genealogy: Decodable, Sendable {
         let c:[String]?
         let p,q:Int?
         let e:[Int]?
+        /// Language, name in it, further names for the search.
+        let l:[String]?
+        var others:[String] {Array((l ?? []).dropFirst())}
+        var own:String? {others.first}
         func name(_ tr:Lang)->String {tr(n,de ?? n)}
     }
     struct Place:Decodable,Sendable {
@@ -138,7 +142,7 @@ private final class FamilyLayout: @unchecked Sendable {
         var lands:[String:[String]]=[:]
         for throne in data.thrones {for reign in throne.rulers {lands[reign.person,default:[]]+=throne.name}}
         // Rulers first, then in the order of birth.
-        let index=data.people.map { id,p in (id:id,terms:Archive.normalize(([p.n,p.de ?? ""]+(lands[id] ?? [])).joined(separator:" ")),rank:lands[id]==nil ? 1:0,born:Self.year(p.b) ?? 9999) }
+        let index=data.people.map { id,p in (id:id,terms:Archive.normalize(([p.n,p.de ?? ""]+(p.others)+(lands[id] ?? [])).joined(separator:" ")),rank:lands[id]==nil ? 1:0,born:Self.year(p.b) ?? 9999) }
             .sorted { ($0.rank,$0.born,$0.id)<($1.rank,$1.born,$1.id) }.map { (id:$0.id,terms:$0.terms) }
         let events=((try? Archive.events()) ?? []).map { ("\($0.year) \($0.title[0])",$0.id) }
         return Loaded(data:data,portraits:CollectionFiles.read("genealogy/portraits"),layout:layout,index:index,archive:Dictionary(events,uniquingKeysWith:{ a,_ in a }))
