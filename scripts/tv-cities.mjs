@@ -82,7 +82,7 @@ class Plot {
 async function wallShader(M,file){
   const shader={uniforms:{},vertexShader:'',fragmentShader:'#include <color_fragment>'}
   M.material({}).onBeforeCompile(shader)
-  const code=shader.fragmentShader.replace(/varying [^;]+;/g,'').replace('#include <color_fragment>','\nvoid paint()'),[helpers,pattern]=code.split('void paint()')
+  const code=shader.fragmentShader.replace(/varying [^;]+;/g,'').replace(/\n *(GLOW|WASH)\(.*\);$/gm,'').replace('#include <color_fragment>','\nvoid paint()'),[helpers,pattern]=code.split('void paint()')
   const metal=s=>s.replace(/\bvec([234])\b/g,'float$1').replace(/\bmod\(/g,'fmod(').replace(/\bsmoothstep\(/g,'ramp(').replace(/\batan\(/g,'atan2(').replace(/\bdiscard;/g,'{discard_fragment();return;}')
     .replace('float3 site=vSite;','').replace(/float2 lean=[^;]+;/,'').replace(/int kind=[^;]+;/,'').replace(/float tall=[^;]+;/,'').replace(/vPattern\.xy/g,'at')
   const left=/vPattern|#include|texture2D|gl_/.exec(metal(pattern))
