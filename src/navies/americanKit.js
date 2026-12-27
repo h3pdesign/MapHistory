@@ -12,5 +12,5 @@ export const fitted=(c,{net,more=[],rafts=[],whips=[],nests=[]})=>{
   for(const [a,b,z,y] of rafts)for(let x=a;x<=b-2;x+=3){for(const [u,v] of [[[x,y],[x+2.2,y]],[[x+2.2,y],[x+2.2,y+.9]],[[x+2.2,y+.9],[x,y+.9]],[[x,y+.9],[x,y]]])struts.push([[f(u[0]),z,u[1]],[f(v[0]),z,v[1]],.13]);for(const q of [.5,1.1,1.7])struts.push([[f(x+q),z,y],[f(x+q),z,y+.9],.03])}
   for(const [x,z,y,h] of whips){struts.push([[f(x),z,y],[f(x),z*1.06,y+h],.07,.025]);drums.push([f(x),z,y,y+.5,.16,.16])}
   for(const [x,z,y] of nests){drums.push([f(x),z,y,y+1.1,1.25,1.25,'open']);for(const s of z?[1,-1]:[1])guns.push([f(x),s*z+(c.island||0),y+.1,s*90,'q28'])}
-  return {...c,struts:[...c.struts||[],...struts],drums:[...c.drums||[],...drums],guns:[...c.guns,...guns]}
+  return {...c,walls:1,struts:[...c.struts||[],...struts],drums:[...c.drums||[],...drums],guns:[...c.guns,...guns]}
 }

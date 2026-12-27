@@ -1,5 +1,6 @@
 import {edges,sailing} from './shipArt.js'
 import {rigs} from './ships.js'
+import {tallShips} from './navies/sailing.js'
 
 // Ships of the register that belong to no journey and no battle: finds in graves and harbours, named ships of the ancient
 // world and later replicas. data/ships.txt has their texts under `= find:<name>`. size is length and beam in metres.
@@ -56,5 +57,6 @@ export const finds={
   preussen:under([122,16.2],clipper('#1d1f22',[[5,4,'#efe9d8'],[28,14,'#8f2f26']],[36,66,96,126,154],{n:6,wide:31,top:22,wood:'#c99a52'}),{...sharp,entry:.34,vh:.38,up:.74}),
   peking:under([96,14.4],clipper('#1d1f22',[[5,4,'#efe9d8'],[28,14,'#8f2f26']],[38,74,110,146],{bark:true,n:6,wide:36,top:12,wood:'#c99a52'}),{...sharp,entry:.34,vh:.38,up:.8}),
   gorchfock:under([73.6,12],clipper('#f3f1ea',[[28,14,'#8f2f26']],[46,92,138],{bark:true,n:5,wide:42,top:4,wood:'#d6a552'}),{...sharp,entry:.4,vh:.38,up:.64}),
-  bluenose:under([43.6,8.2],twoMasts({schooner:true,colour:'#191b1e',bands:[[1.5,1.6,'#e8c04a'],[21,16,'#8f2f26']],sign:flags.red}),{...sharp,entry:.55})
+  bluenose:under([43.6,8.2],twoMasts({schooner:true,colour:'#191b1e',bands:[[1.5,1.6,'#e8c04a'],[21,16,'#8f2f26']],sign:flags.red}),{...sharp,entry:.55}),
+  ...tallShips({flags,sharp,under,clipper,carrack,galleon,full,twoMasts,sailing})
 }

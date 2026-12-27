@@ -85,7 +85,7 @@ const northampton=(war,{L=183,B=20.1}={})=>{
     k.boom(104.4,11.4,97.6,28.6)
     k.davits(76.4,B/2-.6,d+1.6,7.9);crowd(k,d,8.8,76,96);crowd(k,9.9,5.4,50,58);crowd(k,k.top(155),3,154,172)
   })
-  return war?fitted(c,{net:[33.6,2.4],more:[[34.6,33,1]],rafts:[[-22,-14,5.4,7.4],[46,60,5.2,5]],whips:[[8,3.4,8.8,10],[46,3.2,10.6,9]]}):c
+  return war?fitted(c,{net:[33.6,2.4],more:[[34.6,33,1]],rafts:[[-22,-14,5.4,7.4],[46,60,5.2,5]],whips:[[8,3.4,8.8,10],[46,3.2,10.6,9]]}):{...c,walls:1}
 }
 
 /** New Orleans class after the plans of 1933 with what the war added */
