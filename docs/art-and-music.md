@@ -12,7 +12,7 @@ The works hang in twenty halls, by period and school. `data/art/hang.txt` names 
 - On the wall a larger work is a larger picture, but evened out (`onTheWall` in `src/art.js`). The true proportion stands on the page of the work.
 - Statues, vessels and some altarpieces are freed from the background of their photograph by `scripts/art_cut.py`, for the wall only. Their pages show the photograph as it is, with author and licence. The cut pictures stay under the licence of the photograph. What cannot be cut out cleanly, or belongs to a building, hangs as a photograph.
 - Frames are drawn for the period and are not those of the museums.
-- Sizes without a note (`~`) are shown. Those of the paintings at the easel come from the sources below, the others are from general knowledge and only their proportions were compared with the pictures.
+- Sizes are given as height by width. On 27 December 2026 they were compared with Wikidata: 166 agree within 3.5 percent. Where Wikidata has none or another one, the size is shown only if a museum or the easel texts below support it, or the picture shows that Wikidata means the frame, one panel, another version or has exchanged height and width. All others carry `~` and only decide how large the work hangs.
 
 ## At the easel
 

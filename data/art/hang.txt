@@ -2,30 +2,30 @@
 # =colour of the wall|frame|title|German title|years|German years|introduction|German introduction
 # work|kind|height|width in centimetres. ~ before the height marks a size that is only good enough for hanging and is not shown.
 =#41616f|stone|Greece|Griechenland|c. 570 to 130 BCE|um 570 bis 130 v. Chr.|Gods, athletes and heroes. In four centuries sculptors go from the stiff youth of marble to bodies that turn, tire and suffer. Many of the bronzes are lost and survive only as Roman copies in stone.|Götter, Athleten und Helden. In vier Jahrhunderten gelangen die Bildhauer vom starren Jüngling aus Marmor zu Körpern, die sich drehen, ermüden und leiden. Viele Bronzen sind verloren und nur als römische Kopien in Stein erhalten.
-phidias-parthenon-frieze|r|102|175
+phidias-parthenon-frieze|r|~102|175
 ancient-pergamon-altar|v|~900|1350
 ancient-calf-bearer|o|165
 ancient-peplos-kore|o|120
-exekias-ajax-and-achilles-at-play|c|61
+exekias-ajax-and-achilles-at-play|c|~61
 exekias-dionysus-cup|c|~30
 euphronios-euphronios-krater|c|46
 ancient-kritios-boy|o|117
 ancient-charioteer-of-delphi|o|180
 ancient-the-god-from-artemision|o|209
-ancient-riace-bronzes|o|198
+ancient-riace-bronzes|o|~198
 myron-discobolus|o|155
 polykleitos-doryphoros-the-spear-bearer|o|212
-phidias-athena-parthenos|o|105
+phidias-athena-parthenos|o|~105
 praxiteles-hermes-and-the-infant-dionysus|o|215
-lysippos-apoxyomenos-the-scraper|o|205
+lysippos-apoxyomenos-the-scraper|o|~205
 lysippos-farnese-hercules|o|317
-ancient-barberini-faun|o|215
-ancient-dying-gaul|o|93
-ancient-winged-victory-of-samothrace|o|512
+ancient-barberini-faun|o|~215
+ancient-dying-gaul|o|~93
+ancient-winged-victory-of-samothrace|o|~512
 ancient-boxer-at-rest|v|128
 ancient-venus-de-milo|o|204
 =#8a3a2d|stone|Etruria and Rome|Etrurien und Rom|c. 520 BCE to 300 CE|um 520 v. Chr. bis 300 n. Chr.|Rome collects Greek art, copies it and puts it to work: emperors ride, gesture and conquer in marble and bronze. The painted walls and portraits show the people behind the monuments.|Rom sammelt griechische Kunst, kopiert sie und stellt sie in seinen Dienst: Kaiser reiten, gebieten und siegen in Marmor und Bronze. Bemalte Wände und Bildnisse zeigen die Menschen hinter den Denkmälern.
-ancient-alexander-mosaic|f|272|513
+ancient-alexander-mosaic|f|~272|513
 ancient-paintings-of-the-villa-of-the-mysteries|f|~230|286
 ancient-terentius-neo-and-his-wife|f|~65|59
 ancient-mummy-portraits-of-fayum|v|~100|104
@@ -37,12 +37,12 @@ ancient-augustus-of-prima-porta|o|204
 ancient-portland-vase|c|24.5
 ancient-gemma-augustea|c|19
 ancient-antinous-mondragone|o|95
-ancient-marcus-aurelius-on-horseback|o|424
+ancient-marcus-aurelius-on-horseback|o|~424
 ancient-the-four-tetrarchs|o|~130
 =#2c3b59|gothic|Books, thrones and cathedrals|Bücher, Throne und Dome|715 to 1500|715 bis 1500|North of the Alps art lives in monasteries, then in cathedrals and at courts. Monks fill parchment with colour, and stone figures begin to look like people one might meet.|Nördlich der Alpen lebt die Kunst in Klöstern, dann in Kathedralen und an Höfen. Mönche füllen Pergament mit Farbe, und Figuren aus Stein sehen allmählich aus wie Menschen, denen man begegnen könnte.
 medieval-lindisfarne-gospels|b|36.5|27.5
 medieval-book-of-kells|b|33|25
-medieval-ebbo-gospels|b|26|21
+medieval-ebbo-gospels|b|~26|21
 medieval-gero-cross|v|~288|185
 medieval-bronze-doors-of-hildesheim|v|472|227
 medieval-bayeux-tapestry|t|~50|46
@@ -53,12 +53,12 @@ medieval-codex-manesse|b|35.5|25
 sluter-well-of-moses|v|~400
 limbourg-tres-riches-heures|b|29|21
 medieval-wilton-diptych|p|53|74
-medieval-the-lady-and-the-unicorn|t|377|473
-medieval-lewis-chessmen|c|10
+medieval-the-lady-and-the-unicorn|t|~377|473
+medieval-lewis-chessmen|c|~10
 =#2f5347|gothic|Gold grounds|Goldgründe|1131 to 1411|1131 bis 1411|Behind the saints of Byzantium and Italy shines heaven itself, in leaf gold. In Padua Giotto paints the sky blue instead, and gives his figures weight and grief.|Hinter den Heiligen von Byzanz und Italien leuchtet der Himmel selbst, in Blattgold. In Padua malt Giotto ihn stattdessen blau und gibt seinen Figuren Gewicht und Trauer.
 medieval-our-lady-of-vladimir|p|104|69
 medieval-deesis-mosaic-in-hagia-sophia|f|~400|315
-nicola-pulpit-in-the-pisa-baptistery|v|465
+nicola-pulpit-in-the-pisa-baptistery|v|~465
 cimabue-santa-trinita-maesta|n|385|223
 giovanni-pulpit-of-santandrea|v|455
 giotto-lamentation-of-christ|f|185|200
@@ -70,9 +70,9 @@ rublev-trinity|p|142|114
 =#b9b2a0|cassetta|Florence in the 1400s|Florenz im 15. Jahrhundert|1425 to 1490|1425 bis 1490|Bankers pay, and a small city reinvents art. Masaccio builds rooms out of lines, Donatello casts the first free-standing nude since antiquity, and Botticelli brings back the old gods.|Bankiers zahlen, und eine kleine Stadt erfindet die Kunst neu. Masaccio baut Räume aus Linien, Donatello gießt den ersten frei stehenden Akt seit der Antike, und Botticelli holt die alten Götter zurück.
 masaccio-the-tribute-money|f|247|597
 masaccio-holy-trinity|f|667|317
-angelico-annunciation-in-san-marco|f|230|321
+angelico-annunciation-in-san-marco|f|~230|321
 uccello-the-battle-of-san-romano|p|182|323
-ghiberti-gates-of-paradise|v|506|287
+ghiberti-gates-of-paradise|v|~506|287
 piero-flagellation-of-christ|p|58.4|81.5
 lippi-madonna-with-child-and-two-angels|p|95|63.5
 piero-federico-da-montefeltro-and-battista-sforza|p|47|66
@@ -86,7 +86,7 @@ leonardo-the-last-supper|f|460|880
 leonardo-lady-with-an-ermine|p|54.8|40.3
 leonardo-mona-lisa|p|77|53
 leonardo-vitruvian-man|s|34.6|25.5
-raphael-the-school-of-athens|f|500|770
+raphael-the-school-of-athens|f|~500|770
 raphael-sistine-madonna|p|269.5|201
 michelangelo-the-creation-of-adam|f|280|570
 michelangelo-the-last-judgment|f|1370|1200
@@ -99,7 +99,7 @@ mantegna-lamentation-over-the-dead-christ|p|68|81
 bellini-doge-leonardo-loredan|p|61.6|45.1
 giorgione-the-tempest|p|83|73
 bellini-the-feast-of-the-gods|p|170.2|188
-titian-assumption-of-the-virgin|p|690|360
+titian-assumption-of-the-virgin|p|668|344
 titian-charles-v-at-muhlberg|p|335|283
 tintoretto-miracle-of-the-slave|p|415|541
 veronese-the-wedding-at-cana|p|677|994
@@ -114,7 +114,7 @@ parmigianino-madonna-with-the-long-neck|p|216|132
 bronzino-eleanor-of-toledo-and-her-son|p|115|96
 anguissola-the-chess-game|p|72|97
 clouet-pierre-quthe-apothecary|p|91|70
-giambologna-fountain-of-neptune|v|320
+giambologna-fountain-of-neptune|v|~320
 greco-the-burial-of-the-count-of-orgaz|p|480|360
 arcimboldo-rudolf-ii-as-vertumnus|p|70|58
 fontana-antonietta-gonsalvus|p|57|46
@@ -125,7 +125,7 @@ cellini-perseus-with-the-head-of-medusa|o|~420
 eyck-ghent-altarpiece|p|375|520
 eyck-the-arnolfini-portrait|p|82.2|60
 weyden-the-descent-from-the-cross|p|204.5|261.5
-memling-the-last-judgment|p|242|360
+memling-the-last-judgment|p|~242|360
 goes-portinari-altarpiece|p|253|586
 memling-shrine-of-saint-ursula|v|87|91
 bosch-the-garden-of-earthly-delights|p|205.5|384.9
@@ -142,9 +142,9 @@ riemenschneider-altar-of-the-holy-blood|v|~900
 durer-melencolia-i|s|24|18.5
 durer-the-rhinoceros|s|23.5|29.8
 grunewald-isenheim-altarpiece|v|~500
-stoss-angelic-salutation|v|372|320
+stoss-angelic-salutation|v|~372|320
 durer-the-four-apostles|p|212.8|152
-cranach-martin-luther|p|39|26
+cranach-martin-luther|p|~39|26
 altdorfer-the-battle-of-alexander-at-issus|p|158.4|120.3
 holbein-hermann-von-wedigh|p|42.2|32.4
 holbein-the-ambassadors|p|207|209.5
@@ -211,9 +211,9 @@ david-the-death-of-marat|p|165|128
 canova-psyche-revived-by-cupids-kiss|v|155|168
 david-napoleon-crossing-the-alps|p|259|221
 messerschmidt-the-vexed-man|o|39.4
-houdon-voltaire-seated|o|138
+houdon-voltaire-seated|o|~138
 falconet-the-bronze-horseman|o|~530
-schadow-the-princesses-luise-and-friederike|o|172
+schadow-the-princesses-luise-and-friederike|o|~172
 thorvaldsen-jason-with-the-golden-fleece|o|242
 =#3c5069|empire|Night, sea and fog|Nacht, Meer und Nebel|1806 to 1857|1806 bis 1857|In Dresden, Copenhagen, Munich and Saint Petersburg painters look inward. A monk stands before nothing but sea and sky, and a poet writes under an umbrella in bed.|In Dresden, Kopenhagen, München und Sankt Petersburg schauen die Maler nach innen. Ein Mönch steht vor nichts als Meer und Himmel, und ein Dichter schreibt im Bett unter einem Regenschirm.
 runge-the-hulsenbeck-children|p|131.5|143.5
@@ -234,7 +234,7 @@ goya-the-third-of-may-1808|p|268|347
 gericault-the-raft-of-the-medusa|p|491|716
 delacroix-the-massacre-at-chios|p|419|354
 delacroix-liberty-leading-the-people|p|260|325
-rude-the-departure-of-the-volunteers|v|1160
+rude-the-departure-of-the-volunteers|v|~1160
 =#566b5f|gilt|Light over England|Licht über England|1794 to 1853|1794 bis 1853|Blake sees visions, Constable clouds, and Turner a train in the rain. A generation later the young Pre-Raphaelites paint every leaf in front of the open sky.|Blake sieht Visionen, Constable Wolken und Turner einen Zug im Regen. Eine Generation später malen die jungen Präraffaeliten jedes Blatt unter freiem Himmel.
 blake-the-ancient-of-days|s|23.3|16.8
 constable-the-hay-wain|p|130.2|185.4
