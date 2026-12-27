@@ -33,7 +33,7 @@ export function land(x,z,natural,year){
 
 export function build(k,ground){
   const p=props(k,ground),{person,horse,tree,rock,banner,tent,trebuchet,lean,barrel,well,cart,loose}=p,u=k.using,{roll}=k
-  const stone='#cfc5b0',pale='#d8cdb6',warm='#c8b18a',white='#d6cfc0',basalt='#77736b',floor=['#b5a98f',PAVING],roofs=['#bdb39d',PAVING]
+  const stone='#cfc5b0',pale='#d8cdb6',warm='#cdbf9f',white='#d6cfc0',basalt='#77736b',floor=['#b5a98f',PAVING],roofs=['#bdb39d',PAVING]
   // Stones stained by rain and iron, and pale ones put in later: courses a finger's breadth before the wall. taken: heights with openings.
   const stains=(ring,a,b,taken=[],share=1)=>{
     const long=k.lengthOf(ring),n=Math.round(long*(b-a)/20*share),inks=['#cbb791','#bcb19b','#dad0bd','#d0bf9f','#b5ac99','#d6ccb8','#c3b79e']
