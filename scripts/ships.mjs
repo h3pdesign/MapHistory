@@ -49,7 +49,7 @@ for(const line of [...lines('data/ships.txt'),...navies('ships'),...liners]){
   else e[field]=cells(rest)
 }
 const types=new Map(lines('data/ship-types.txt').flatMap(l=>{const [kinds,...rest]=cells(l);return kinds.split(' ').map(k=>[k,rest])}))
-const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
+const weapons=(text,line)=>text.split(';').map(w=>/^(ram|(~?\d+|\?)( planes| mines|x\S+( \S+)?))$/.test(w.trim())?w.trim():fail('Not a weapon: '+w+' in '+line))
 // Exact types and guns, see the first lines of data/ship-guns.txt
 const gunSource=new Map,usual=[],exact=new Map,glossary=[],arms=[]
 for(const line of [...lines('data/ship-guns.txt'),...navies('guns')]){
