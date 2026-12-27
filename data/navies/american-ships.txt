@@ -1002,7 +1002,7 @@ crew 59 | 59
 fate Sold for scrap on 18 June 1948, her tower stands at Portsmouth | Am 18. Juni 1948 zum Abbruch verkauft, ihr Turm steht in Portsmouth
 en As the Squalus she sank on a trial dive on 23 May 1939 because an air valve had stayed open, and 26 men drowned. A diving bell brought the other 33 up from 74 metres, the first rescue of its kind. Raised and renamed Sailfish, she sank the carrier Chuyo in a typhoon in December 1943. Aboard the Chuyo were prisoners from the Sculpin, the boat that had found the Squalus.
 de Als Squalus sank sie am 23. Mai 1939 bei einem Tauchversuch, weil ein Luftventil offen geblieben war, und 26 Mann ertranken. Eine Taucherglocke holte die anderen 33 aus 74 Metern Tiefe, die erste Rettung dieser Art. Gehoben und als Sailfish wieder in Dienst, versenkte sie im Dezember 1943 im Taifun den Flugzeugträger Chuyo. An Bord der Chuyo waren Gefangene von der Sculpin, dem Boot, das die Squalus gefunden hatte.
-look Measured on the general plans of the Seawolf of 1944: tower, round gun platforms, periscopes and gun. The shape of the hull under water is estimated. | Vermessen auf den Übersichtsplänen der Seawolf von 1944: Turm, runde Geschützplattformen, Sehrohre und Geschütz. Die Form des Rumpfs unter Wasser ist geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
 
 = steel:Swordfish | submarine | usa | 1939
@@ -1013,7 +1013,7 @@ crew 59 | 59
 fate Lost off Okinawa in January 1945 with 89 men | Im Januar 1945 vor Okinawa mit 89 Mann verloren
 en On 16 December 1941 she sank the Atsutasan Maru, the first Japanese merchant ship lost to an American submarine. In February 1942 she brought President Manuel Quezon of the Philippines and his family out of besieged Manila Bay. She was lost while she was to photograph the beaches of Okinawa.
 de Am 16. Dezember 1941 versenkte sie die Atsutasan Maru, das erste japanische Handelsschiff, das ein amerikanisches U-Boot traf. Im Februar 1942 brachte sie den philippinischen Präsidenten Manuel Quezon und seine Familie aus der belagerten Bucht von Manila. Sie ging verloren, als sie die Strände von Okinawa fotografieren sollte.
-look Measured on the general plans of the Seawolf of 1944: tower, round gun platforms, periscopes and gun. The shape of the hull under water is estimated. | Vermessen auf den Übersichtsplänen der Seawolf von 1944: Turm, runde Geschützplattformen, Sehrohre und Geschütz. Die Form des Rumpfs unter Wasser ist geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
 see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
 
@@ -1025,7 +1025,7 @@ crew 59 | 59
 fate Probably sunk by an American destroyer escort on 3 October 1944 | Am 3. Oktober 1944 wahrscheinlich von einem amerikanischen Geleitzerstörer versenkt
 en She sank 18 ships in fourteen patrols and carried ammunition to besieged Corregidor. On 3 October 1944 a Japanese submarine torpedoed the Shelton near Morotai. The Rowell hunted the attacker and hit a submarine that sent signals nobody understood. It was in all likelihood the Seawolf, with 100 men aboard.
 de Sie versenkte auf vierzehn Fahrten 18 Schiffe und brachte Munition in das belagerte Corregidor. Am 3. Oktober 1944 torpedierte ein japanisches U-Boot bei Morotai die Shelton. Die Rowell jagte den Angreifer und traf ein U-Boot, das Zeichen gab, die niemand verstand. Es war aller Wahrscheinlichkeit nach die Seawolf mit 100 Mann an Bord.
-look Measured on the general plans of the Seawolf of 1944: tower, round gun platforms, periscopes and gun. The shape of the hull under water is estimated. | Vermessen auf den Übersichtsplänen der Seawolf von 1944: Turm, runde Geschützplattformen, Sehrohre und Geschütz. Die Form des Rumpfs unter Wasser ist geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
 
 = steel:Tautog | submarine | usa | 1940
@@ -1230,7 +1230,7 @@ crew 81 | 81
 fate Preserved at Pearl Harbor | Erhalten in Pearl Harbor
 en Launched on the first anniversary of the attack and called the Pearl Harbor Avenger. In nine patrols she sank 16 ships. One of them was the Tsushima Maru, which carried schoolchildren away from Okinawa in August 1944. The crew did not know it. About 1,500 people died.
 de Am ersten Jahrestag des Angriffs vom Stapel gelaufen und Rächer von Pearl Harbor genannt. Auf neun Fahrten versenkte sie 16 Schiffe. Eines davon war die Tsushima Maru, die im August 1944 Schulkinder von Okinawa wegbrachte. Die Besatzung wusste es nicht. Etwa 1500 Menschen starben.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://www.bowfin.org/ Pacific Fleet Submarine Museum, Pearl Harbor
 
 = steel:Skate (SS-305) | submarine | usa | 1943
@@ -1241,7 +1241,7 @@ crew 81 | 81
 fate Sunk as a target on 5 October 1948 | Am 5. Oktober 1948 als Zielschiff versenkt
 en On Christmas Day 1943 she hit the giant battleship Yamato with a torpedo and put her in dock for months. In February 1944 she sank the cruiser Agano. She survived both atomic explosions at Bikini in 1946, the first with a wrecked upper deck, and sailed away under her own power.
 de Am ersten Weihnachtstag 1943 traf sie das Riesenschlachtschiff Yamato mit einem Torpedo und brachte es für Monate ins Dock. Im Februar 1944 versenkte sie den Kreuzer Agano. 1946 überstand sie vor Bikini beide Atomexplosionen, die erste mit zerstörtem Oberdeck, und fuhr mit eigener Kraft davon.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
 see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
 
@@ -1253,7 +1253,7 @@ crew 81 | 81
 fate Sunk by her own torpedo in the Formosa Strait on 24 October 1944 with 78 men | Am 24. Oktober 1944 in der Formosastraße vom eigenen Torpedo versenkt, 78 Tote
 en Richard O’Kane led her on five patrols, and in nine months she sank 24 ships by the count made after the war. Her last torpedo ran in a circle and hit her. Nine men lived, some of whom had climbed out of the wreck at 55 metres with breathing lungs. O’Kane came home from a prison camp and received the Medal of Honor.
 de Richard O’Kane führte sie auf fünf Fahrten, und in neun Monaten versenkte sie nach der Zählung der Nachkriegszeit 24 Schiffe. Ihr letzter Torpedo lief im Kreis und traf sie selbst. Neun Mann überlebten, einige von ihnen waren mit Tauchrettern aus dem Wrack in 55 Metern Tiefe aufgestiegen. O’Kane kam aus dem Gefangenenlager heim und erhielt die Medal of Honor.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, volume 7
 see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
 
@@ -1265,7 +1265,7 @@ crew 81 | 81
 fate Preserved at Muskogee, Oklahoma | Erhalten in Muskogee, Oklahoma
 en In four nights of February 1945 she sank three Japanese submarines off the Philippines, found by the pulses of their own radar. No other submarine has done the like. She lies in a meadow at Muskogee, hundreds of kilometres from the sea.
 de In vier Nächten des Februars 1945 versenkte sie vor den Philippinen drei japanische U-Boote, die sie an den Impulsen ihres Radars erkannte. Kein anderes U-Boot hat Ähnliches erreicht. Sie liegt auf einer Wiese in Muskogee, Hunderte Kilometer vom Meer.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
 
 = steel:Archerfish | submarine | usa | 1943
@@ -1276,7 +1276,7 @@ crew 81 | 81
 fate Sunk as a target on 19 October 1968 | Am 19. Oktober 1968 als Zielschiff versenkt
 en On 29 November 1944 she hit the carrier Shinano with four torpedoes on the first voyage of the giant. She was built on the hull of a third Yamato, and no submarine has ever sunk a larger ship. Japan had kept her so secret that the Navy would not at first believe the report. From 1960 the Archerfish measured the sea bed with a crew of volunteers without wives.
 de Am 29. November 1944 traf sie den Flugzeugträger Shinano auf dessen erster Fahrt mit vier Torpedos. Er war auf dem Rumpf einer dritten Yamato gebaut, und kein U-Boot hat je ein größeres Schiff versenkt. Japan hatte ihn so geheim gehalten, dass die Marine die Meldung zuerst nicht glauben wollte. Ab 1960 vermaß die Archerfish mit einer Besatzung aus ledigen Freiwilligen den Meeresboden.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, volume 1
 
 = steel:Sealion (SS-315) | submarine | usa | 1944
@@ -1287,7 +1287,7 @@ crew 81 | 81
 fate Sunk as a target on 8 July 1978 | Am 8. Juli 1978 als Zielschiff versenkt
 en Named after the first submarine lost in the war. On 21 November 1944 she sank the Kongo, the only battleship that an American submarine sank, and wrote the names of the four men killed in the first Sealion on her torpedoes. In September she had torpedoed a ship that carried prisoners of war and came back to pull 54 of them from the sea.
 de Nach dem ersten im Krieg verlorenen U-Boot benannt. Am 21. November 1944 versenkte sie die Kongo, das einzige Schlachtschiff, das ein amerikanisches U-Boot versenkte. Auf ihren Torpedos standen die Namen der vier Toten der ersten Sealion. Im September hatte sie ein Schiff mit Kriegsgefangenen torpediert und kam zurück, um 54 von ihnen aus dem Meer zu ziehen.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
 
 = steel:Cochino | submarine | usa | 1945
@@ -1298,7 +1298,7 @@ crew 81 | 81
 fate Sunk off Norway on 26 August 1949 after a battery explosion | Am 26. August 1949 nach einer Batterieexplosion vor Norwegen gesunken
 en Rebuilt with a snorkel and large batteries, she went to the edge of the Barents Sea to listen to Soviet signals. In a storm her battery caught fire and exploded. The Tusk took off the crew after fourteen hours, but seven men died in the sea.
 de Mit Schnorchel und großen Batterien umgebaut, fuhr sie an den Rand der Barentssee, um sowjetische Signale abzuhören. Im Sturm fing ihre Batterie Feuer und explodierte. Die Tusk nahm nach vierzehn Stunden die Besatzung auf, doch sieben Mann kamen im Meer um.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, volume 2
 see https://history.navy.mil/research/library/online-reading-room/title-list-alphabetically/u/united-states-submarine-losses/introduction.html US Navy, United States Submarine Losses, World War II
 
@@ -1310,7 +1310,7 @@ crew 81 | 81
 fate Preserved at San Francisco | Erhalten in San Francisco
 en Three days after an attack on a convoy she came back to the place in September 1944 and found men on rafts, British and Australian prisoners from the Burma railway whose ship had been sunk. She took 73 of them aboard. She lies at Fisherman’s Wharf in San Francisco.
 de Drei Tage nach einem Angriff auf einen Geleitzug kam sie im September 1944 an die Stelle zurück und fand Männer auf Flößen, britische und australische Gefangene von der Burma-Eisenbahn, deren Schiff versenkt worden war. Sie nahm 73 von ihnen auf. Sie liegt an der Fisherman’s Wharf in San Francisco.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
 
 = steel:Parche | submarine | usa | 1943
@@ -1321,7 +1321,7 @@ crew 81 | 81
 fate Sold for scrap in 1970, her bridge stands at Pearl Harbor | 1970 zum Abbruch verkauft, ihre Brücke steht in Pearl Harbor
 en Before dawn on 31 July 1944 Lawson Ramage sent his men below and stayed on the bridge alone with a few. In 46 minutes he fired 19 torpedoes in the middle of a convoy whose ships tried to ram him. He was the first living submarine captain to receive the Medal of Honor. The boat survived both explosions at Bikini.
 de Vor dem Morgen des 31. Juli 1944 schickte Lawson Ramage seine Leute nach unten und blieb fast allein auf der Brücke. In 46 Minuten schoss er mitten in einem Geleitzug 19 Torpedos, während die Schiffe ihn zu rammen versuchten. Er war der erste lebende U-Boot-Kommandant mit der Medal of Honor. Das Boot überstand beide Explosionen vor Bikini.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, volume 5
 
 = steel:Razorback | submarine | usa | 1944
@@ -1332,7 +1332,7 @@ crew 81 | 81
 fate Preserved at North Little Rock, Arkansas | Erhalten in North Little Rock, Arkansas
 en She lay in Tokyo Bay at the surrender of Japan. Rebuilt after the war, she went to Turkey in 1970 and served there as the Muratreis until 2001. No fleet submarine was in service for longer. In 2004 the town of North Little Rock brought her home across the Atlantic.
 de Sie lag bei der Kapitulation Japans in der Bucht von Tokio. Nach dem Krieg umgebaut, kam sie 1970 in die Türkei und diente dort bis 2001 als Muratreis. Kein Flotten-U-Boot war länger im Dienst. 2004 holte die Stadt North Little Rock sie über den Atlantik heim.
-look Measured on the general plans of the Balao class of 1945 (Roncador): tower, platforms, periscopes, guns and the line of the deck. The shape of the hull under water and small fittings are estimated. | Vermessen auf den Übersichtsplänen der Balao-Klasse von 1945 (Roncador): Turm, Plattformen, Sehrohre, Geschütze und Deckslinie. Die Form des Rumpfs unter Wasser und kleine Ausrüstung sind geschätzt.
+look The guns of the single boats differed and changed during the war. | Die Geschütze der einzelnen Boote waren verschieden und wechselten im Krieg.
 see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, volume 6
 
 = steel:Torsk | submarine | usa | 1944
