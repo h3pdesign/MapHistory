@@ -115,6 +115,11 @@ test('the map frames all points, bends its ways and keeps names off each other',
     legs.forEach((points,i)=>{for(const [k,n] of [[0,0],[-1,-1]])assert.deepEqual(points.at(k),j.legs[i].points.at(n),j.id)})
     for(const [x,y] of legs.flat().map(projection))assert.ok(x>40&&x<760&&y>40&&y<460,j.id)
   }
+  // So do the ways between the homes of all lives, also where two homes follow each other in one town.
+  for(const p of people.values()){
+    const legs=p.homes.slice(1).map((h,i)=>({points:[p.homes[i].at,h.at]}))
+    legs.forEach(({points},i)=>{const line=curved(legs,i);assert.ok(line.length>1,p.id);assert.deepEqual([line[0],line.at(-1)],points,p.id)})
+  }
   // Two legs that meet at a stop go on in one direction there.
   const [a1,b1]=[0,1].map(i=>curved([{points:[[8,50],[10,50]]},{points:[[10,50],[10,52]]}],i)),turn=(p,q)=>Math.atan2(q[1]-p[1],(q[0]-p[0])*Math.cos(50*Math.PI/180))
   assert.ok(Math.abs(turn(a1.at(-2),a1.at(-1))-turn(b1[0],b1[1]))<.35)
