@@ -33,7 +33,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Two models side by side
 
-`#compare?a=ID&b=ID` shows any two models at their true size: ships, aircraft, airships, tanks, guns, torpedoes, bombs and shells, soldiers, rockets and spacecraft. The page of each model in the register has a button for it. [compareData.js](../src/compareData.js) makes the list from the registers, so a new model appears by itself, [compareStage.js](../src/compareStage.js) draws and [compare.js](../src/compare.js) is the page.
+`#compare?a=ID&b=ID` shows any two models at their true size: ships, aircraft, airships, trains, tanks, guns, torpedoes, bombs and shells, soldiers, rockets and spacecraft. The page of each model in the register has a button for it. [compareData.js](../src/compareData.js) makes the list from the registers, so a new model appears by itself, [compareStage.js](../src/compareStage.js) draws and [compare.js](../src/compare.js) is the page.
 
 - All models are in metres. Land models are enlarged on their stands, which is taken back. A ship whose published size is more than 1 % off its model, because it borrows that of a sister or of its type, is drawn out to the published length and, over 3 %, beam. Submarines keep the beam of the model, lengths between the perpendiculars and estimated sizes change nothing.
 - The camera has no perspective, so the ruler holds everywhere in the picture. One square of the grid is 1, 10 or 100 m. The orange figures are 1.75 m tall.

@@ -20,7 +20,7 @@ const make=(tag,name='',...parts)=>{
 const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:action})
 const figure=(n,digits)=>n.toLocaleString(language==='de'?'de':'en',{maximumFractionDigits:digits,minimumFractionDigits:0})
 const metres=n=>figure(n,n<10?2:1)+' m'
-const groups={ships:['Ships','Schiffe'],planes:['Aircraft','Flugzeuge'],airships:['Airships','Luftschiffe'],arms:['Tanks and guns','Panzer und Geschütze'],ordnance:['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],units:['Soldiers','Soldaten'],space:['Space','Raumfahrt']}
+const groups={ships:['Ships','Schiffe'],planes:['Aircraft','Flugzeuge'],airships:['Airships','Luftschiffe'],trains:['Trains','Züge'],arms:['Tanks and guns','Panzer und Geschütze'],ordnance:['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],units:['Soldiers','Soldaten'],space:['Space','Raumfahrt']}
 const looks={over:['Overview','Übersicht'],side:['Side','Seite'],above:['Above','Oben'],front:['Front','Vorn']}
 const MOST=60
 
