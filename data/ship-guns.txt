@@ -6,7 +6,7 @@
 #   weapons, separated by ";": number x calibre place. Calibre: 15in, 38cm, 75mm, 32pdr, 36livre (French), 36libra (Spanish), 36/30/24pdr for mixed ones. ?x24pdr: number not known.
 #   An empty source: written from general reference knowledge, not yet compared with a source; the page says so.
 #   place: 4t2 four twin turrets (joined by "+"), c casemates, s single mounts, aa anti-aircraft, tt torpedo tubes, lower middle upper spar main ends: decks of a ship under sail.
-#   ~80 planes: aircraft. ram: a ram at the bow.
+#   ~80 planes: aircraft, 120 mines: mines. ram: a ram at the bow.
 
 @vasamuseet https://www.vasamuseet.se/en/explore/vasa-history/machine-of-war Vasa Museum, A machine of war
 @james1716 https://archive.org/details/navalhistoryofgr01jameuoft William James, The Naval History of Great Britain, vol. 1, gun establishment of 1716

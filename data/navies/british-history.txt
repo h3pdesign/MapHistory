@@ -192,7 +192,7 @@
 = biter british-ave
 1945-04-09 | Goes to France as the Dixmude | Geht als Dixmude an Frankreich
 
-= archer british-arc
+= archer-1939 british-arc
 1943-05-23 | Her Swordfish sink U 752, the first success with rockets against a submarine | Ihre Swordfish versenken U 752, der erste Erfolg mit Raketen gegen ein U-Boot
 
 = colossus british-col
