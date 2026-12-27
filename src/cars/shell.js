@@ -114,7 +114,7 @@ export function coach(kit){
       const own=list.filter(t=>t>=breaks[z]&&t<=breaks[z+1]),mid=(breaks[z]+breaks[z+1])/2,active=holes.filter(h=>h.a<mid&&h.b>mid).sort((x,y)=>x.low(mid)-y.low(mid))
       const edges=[from,...active.flatMap(h=>[h.low,h.high]),to]
       for(let i=0;i<edges.length;i+=2)for(let c=0;c<s.cuts.length-1;c++){
-        const lo=s.cuts[c],hi=s.cuts[c+1],clamp=v=>Math.min(hi,Math.max(lo,v)),ends=own.map(t=>[clamp(edges[i](t)),clamp(edges[i+1](t))]),most=Math.max(...ends.map(([a,b])=>b-a))
+        const lo=s.cuts[c],hi=s.cuts[c+1],clamp=v=>Math.min(hi,Math.max(lo,v)),ends=own.map(t=>[clamp(edges[i](t)),clamp(Math.min(edges[i+1](t),to(t)))]),most=Math.max(...ends.map(([a,b])=>b-a))
         if(most<1e-3)continue
         const rows=Math.max(1,Math.ceil(most*dense))
         // Each piece reaches a little under its neighbour, which may have another number of rows, so that no gap opens.
