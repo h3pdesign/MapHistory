@@ -103,3 +103,8 @@
 2022|The Webb telescope looks back 13 billion years|1990|Hubble Space Telescope|Webb sees with warmth what Hubble cannot see with light.|Webb sieht mit Wärme, was Hubble mit Licht nicht sehen kann.
 1999|420,000 years of air in the ice|1896|Arrhenius calculates global warming|The ice confirms the link between gas and warmth.|Das Eis bestätigt den Zusammenhang von Gas und Wärme.
 1958|Keeling measures the air on Mauna Loa|1999|420,000 years of air in the ice|The curve goes on where the ice ends.|Die Kurve geht weiter, wo das Eis endet.
+1859|Maxwell finds a law in the crowd of molecules|1877|Boltzmann explains why time has a direction|Boltzmann went on with Maxwell’s law of chance.|Boltzmann führte Maxwells Gesetz des Zufalls weiter.
+1897|Thomson discovers the electron|1910|Millikan weighs the charge of the electron|Thomson knew only charge divided by mass. With Millikan’s number both are known.|Thomson kannte nur Ladung geteilt durch Masse. Mit Millikans Zahl kennt man beide.
+1897|Thomson discovers the electron|1927|Electrons behave like waves|The father found the particle, the son its wave.|Der Vater fand das Teilchen, der Sohn seine Welle.
+1913|Bohr’s model of the atom|1922|Stern and Gerlach split a beam of silver|The two lines seemed to prove Bohr right, by a lucky coincidence.|Die zwei Linien schienen Bohr recht zu geben, durch einen glücklichen Zufall.
+1926|Schrödinger publishes his wave equation|1927|Electrons behave like waves|A year after the equation the waves were seen.|Ein Jahr nach der Gleichung sah man die Wellen.

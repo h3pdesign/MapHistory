@@ -21,6 +21,7 @@ import {packCities} from './tv-cities.mjs'
 import {packModels} from './tv-models.mjs'
 import {packSea} from './tv-sea.mjs'
 import {packGuns} from './tv-guns.mjs'
+import {packLandscapes} from './tv-fields.mjs'
 import {gunsOf} from '../src/battles/guns.js'
 import {calibreOf} from '../src/battleSound.js'
 import {packLineages} from './tv-lineages.mjs'
@@ -587,7 +588,7 @@ function course({units,sea,phases,de={}},fleet){
     return {track:tracks[i],struck,since,label:[label,de[label]||label],weight:(flag?3:0)+({'Three-decker':2,'Two-decker':1,Battleship:1.5,Battlecruiser:2,Cruiser:.5}[units[i][1]]||0)+(known.has(code)?4:0)}
   }
 }
-const atSea=[],onLand=new Set()
+const atSea=[],onLand=new Set(),fields=[]
 for(const {id} of battles){
   const data=await loadBattle(id),{phases,units,records,clashes,sectors,joins,barrages,plan,sea}=data
   const fleet=sea&&fleetOf(data),ship=sea&&course(data,fleet)
@@ -596,6 +597,7 @@ for(const {id} of battles){
     return [text,data.de?.[text]||de[text]||text]
   }
   if(sea)atSea.push({...data,id,fleet,say})
+  else fields.push({data:{...data,id},entry:battles.find(b=>b.id===id)})
   // The gun that stands for a battery in 3D.
   const guns=new Map(sea?[]:gunsOf(data))
   guns.forEach(gun=>onLand.add(gun))
@@ -650,6 +652,7 @@ for(const {id} of battles){
 const afloat=(await load('public/ships/details.json')).ships
 await packSea(out,atSea,null,await load('public/ships/models.json'),Object.fromEntries(Object.entries(afloat).filter(([,d])=>d.model?.own).map(([id,d])=>[id,d.model])))
 await packGuns(out,[...onLand])
+await packLandscapes(out,fields)
 await packCities(out)
 await packCastles(out)
 

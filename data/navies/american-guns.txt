@@ -11,3 +11,32 @@ new-mexico idaho | New Mexico-class battleship | Schlachtschiff der New-Mexico-K
 ~longisland | Escort carrier | Geleitträger | 1941 | danfs | 1x5in;~21 planes
 ~bogue | Bogue-class escort carrier | Geleitträger der Bogue-Klasse | 1942 | danfs | 2x5in aa;~24 planes
 ~wolverine | Training carrier | Schulträger | 1942 | danfs
+~newyork93 | Armoured cruiser | Panzerkreuzer | 1909 | danfs | 4x8in 2t2;8x5in
+~brooklyn96 | Armoured cruiser | Panzerkreuzer | 1896 | danfs | 8x8in 4t2;12x5in;5x18in tt
+~pittsburgh | Pennsylvania-class armoured cruiser | Panzerkreuzer der Pennsylvania-Klasse | 1905 | danfs | 4x8in 2t2;14x6in;18x3in;2x18in tt
+~seattle | Tennessee-class armoured cruiser | Panzerkreuzer der Tennessee-Klasse | 1906 | danfs | 4x10in 2t2;16x6in;22x3in;4x21in tt
+~omaha | Omaha-class light cruiser | Leichter Kreuzer der Omaha-Klasse | 1941 | danfs | 10x6in;8x3in aa;6x21in tt
+~pensacola43 | Pensacola-class heavy cruiser | Schwerer Kreuzer der Pensacola-Klasse | 1942 | danfs | 10x8in 2t3+2t2;8x5in aa
+fanning-dd-37 | Paulding- or Monaghan-class destroyer | Zerstörer der Paulding- oder Monaghan-Klasse | 1912 | danfs | 5x3in;6x18in tt
+jacob-jones-dd-61 | Destroyer, thousand-tonner | Zerstörer der Tausend-Tonnen-Klassen | 1916 | danfs | 4x4in;8x18in tt
+greer | Wickes-class destroyer | Zerstörer der Wickes-Klasse | 1918 | danfs | 4x4in;1x3in aa;12x21in tt
+roper | Wickes-class destroyer | Zerstörer der Wickes-Klasse | 1919 | danfs | 4x4in;1x3in aa;12x21in tt
+borie | Clemson-class destroyer | Zerstörer der Clemson-Klasse | 1920 | danfs | 4x4in;1x3in aa;12x21in tt
+edsall-dd-219 | Clemson-class destroyer | Zerstörer der Clemson-Klasse | 1920 | danfs | 4x4in;1x3in aa;12x21in tt
+stewart-dd-224 | Clemson-class destroyer | Zerstörer der Clemson-Klasse | 1920 | danfs | 4x4in;1x3in aa;12x21in tt
+reuben-james-dd-245 | Clemson-class destroyer | Zerstörer der Clemson-Klasse | 1920 | danfs | 4x4in;1x3in aa;12x21in tt
+shaw-dd-373 | Mahan-class destroyer | Zerstörer der Mahan-Klasse | 1936 | danfs | 5x5in;12x21in tt
+kearny | Benson- or Gleaves-class destroyer | Zerstörer der Benson- oder Gleaves-Klasse | 1940 | danfs | 4x5in;10x21in tt
+corry | Benson- or Gleaves-class destroyer | Zerstörer der Benson- oder Gleaves-Klasse | 1941 | danfs | 4x5in;10x21in tt
+obannon | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1942 | danfs | 5x5in;10x40mm aa;10x21in tt
+kidd | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1943 | danfs | 5x5in;10x40mm aa;10x21in tt
+the-sullivans | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1943 | danfs | 5x5in;10x40mm aa;10x21in tt
+william-d-porter | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1943 | danfs | 5x5in;10x40mm aa;10x21in tt
+cassin-young | Fletcher-class destroyer | Zerstörer der Fletcher-Klasse | 1943 | danfs | 5x5in;10x40mm aa;10x21in tt
+laffey-dd-724 | Allen M. Sumner-class destroyer | Zerstörer der Allen-M.-Sumner-Klasse | 1944 | danfs | 6x5in 3t2;12x40mm aa;10x21in tt
+hugh-w-hadley | Allen M. Sumner-class destroyer | Zerstörer der Allen-M.-Sumner-Klasse | 1944 | danfs | 6x5in 3t2;12x40mm aa;10x21in tt
+buckley | Buckley-class destroyer escort | Geleitzerstörer der Buckley-Klasse | 1943 | danfs | 3x3in;4x28mm aa;3x21in tt
+england | Buckley-class destroyer escort | Geleitzerstörer der Buckley-Klasse | 1943 | danfs | 3x3in;4x28mm aa;3x21in tt
+stewart-de-238 | Edsall-class destroyer escort | Geleitzerstörer der Edsall-Klasse | 1943 | danfs | 3x3in;2x40mm aa;3x21in tt
+mason | Evarts-class destroyer escort | Geleitzerstörer der Evarts-Klasse | 1944 | danfs | 3x3in;4x28mm aa;9x20mm aa
+slater | Cannon-class destroyer escort | Geleitzerstörer der Cannon-Klasse | 1944 | danfs | 3x3in;2x40mm aa;3x21in tt

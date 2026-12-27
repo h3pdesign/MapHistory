@@ -10,13 +10,16 @@ grass within the paving; keep, points of trees within the ring.
 
 Sources: Scottish Public Sector LiDAR, Open Government Licence v3.0, https://remotesensingdata.gov.scot, read from the bucket
 srsp-open-data. Welsh Government LiDAR 2020-2023, Open Government Licence v3.0; the layer
-geonode:welsh_government_lidar_tile_catalogue_2020_2023 of https://datamap.gov.wales gives the names of its tiles. Overture Maps and OpenStreetMap, ODbL, as <castle>_<building, water, segment>.parquet in the folder
+geonode:welsh_government_lidar_tile_catalogue_2020_2023 of https://datamap.gov.wales gives the names of its tiles. Environment
+Agency LIDAR Composite 2022, Open Government Licence v3.0, https://environment.data.gov.uk/survey, tiles of 5 km. Overture Maps and OpenStreetMap, ODbL, as <castle>_<building, water, segment>.parquet in the folder
 CASTLE_AROUND. Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
 import json
 import os
 import re
 import sys
+import urllib.request
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -51,6 +54,25 @@ def wales(*tiles):
     return [[WALES.format(kind, 'wg_del_' + t) for t in tiles] for kind in ('dsm', 'dtm')]
 
 
+ENGLAND = 'https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_{}/2022/1/{}'
+
+
+def england(*tiles):
+    return [[ENGLAND.format(kind, t) for t in tiles] for kind in ('first_return_dsm', 'dtm')]
+
+
+def opened(file):
+    """An English file comes as a zip and is kept in the folder CASTLE_AROUND."""
+    if 'environment.data.gov.uk' not in file:
+        return rasterio.open('/vsicurl/' + file if file.startswith('http') else file)
+    kept = Path(os.environ.get('CASTLE_AROUND', '/tmp/castle-around')) / ('_'.join(file.split('/')[-4::3]) + '.zip')
+    if not kept.exists():
+        with urllib.request.urlopen(file, timeout=300) as answer:
+            kept.write_bytes(answer.read())
+    name = next(n for n in zipfile.ZipFile(kept).namelist() if n.lower().endswith('.tif'))
+    return rasterio.open(f'/vsizip/{kept}/{name}')
+
+
 # Surface and ground of each castle, the first file that holds a value counts.
 SCANS = {
     'edinburghcastle': scotland(5, 'NT27SE', 'NT27SW'),
@@ -58,6 +80,8 @@ SCANS = {
     'caernarfon': wales('29_247362_20220318', '29_248362_20220318'),
     'harlech': wales('27_258331_20220111', '30_257331_20220320', '20_258330_20220111', '30_257330_20220320'),
     'beaumaris': wales('29_260376_20220319', '29_260375_20220319', '29_261376_20220319'),
+    'tower': england('TQ3080'),
+    'windsor': england('SU9575'),
 }
 R = 2  # squares per metre
 
@@ -67,7 +91,7 @@ def scan(files, here, size=520):
     n = size * R
     out = np.full((n, n), np.nan, 'float32')
     for file in files:
-        with rasterio.open('/vsicurl/' + file if file.startswith('http') else file) as data:
+        with opened(file) as data:
             h = size / 2 + 5
             window = from_bounds(*transform_bounds(here, data.crs, -h, -h, h, h), data.transform).round_offsets().round_lengths()
             part = data.read(1, window=window, boundless=True, fill_value=-9999).astype('float32')

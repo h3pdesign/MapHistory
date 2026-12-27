@@ -1,10 +1,11 @@
-import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,DoorOpen,Lightbulb,Map as MapIcon,Route,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,DoorOpen,Map as MapIcon,Route,X} from 'lucide'
+import {museumNav} from './museum.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {links} from './links.js'
 import {areas} from './maps.js'
 import {yearName} from './civilisationYears.js'
-import {cultures,fields,filtersOf,leads,matching,periods,placeOf} from './scienceData.js'
+import {cultures,fields,filtersOf,halls,leads,matching,periods,placeOf,within} from './scienceData.js'
 import {labOf} from './scienceLabs.js'
 import {doors,foundOut,hallOf,laboratory,table,workshop} from './scienceMuseum.js'
 import {benches} from './workshop/list.js'
@@ -13,7 +14,7 @@ import {fetch} from './files.js'
 import {sharper} from './sharper.js'
 import './science.css'
 
-// Science and discoveries as a museum: an entrance with the plan of nine halls, the laboratory, paths and a timeline, a hall for each
+// Science and discoveries as a museum: an entrance with the plan of the halls, the laboratory, paths and a timeline, a hall for each
 // field (src/scienceMuseum.js), cards with pictures, and a page for each entry and path.
 // The rows are described in scripts/science.py.
 const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
@@ -115,6 +116,9 @@ export function createScience(leave){
     try{
       const [{openBench},{default:code}]=await Promise.all([import('./workshop/shell.js'),bench.load()])
       if(working!==mine)return
+      // On a phone the row of benches is wider than the screen.
+      const row=lab.querySelector('nav'),here=row.querySelector('[aria-current]')
+      row.scrollLeft=here.offsetLeft-row.offsetLeft-20
       mine.table=openBench(host,code,{setup:shown.setup,preset:shown.try,rests:()=>detail.open||!el.open,open:name=>open(rows.find(row=>key(row)===name)),
         changed:({preset='',setup=''})=>{Object.assign(shown,{try:preset,setup});if(!detail.open)tell()}})
     }catch(error){
@@ -141,8 +145,8 @@ export function createScience(leave){
     if(!id)return
     const build=()=>{
       if(standing!==mine)return
-      const field=fields.find(own=>own.id===id)
-      mine.hall=hallOf(field,{rows:rows.filter(row=>row[2]===id),measured:measured||{},view:row=>[image(row,'sciBoardPicture'),when(row),title(row)],open,enter,rests:()=>detail.open||!el.open,openLab})
+      const field=halls.find(own=>own.id===id)
+      mine.hall=hallOf(field,{rows:rows.filter(row=>within(row,id)),measured:measured||{},view:row=>[image(row,'sciBoardPicture'),when(row),title(row)],open,enter,rests:()=>detail.open||!el.open,openLab})
       room.replaceChildren(paint(mine.hall.el,field))
       results.after(mine.hall.ways)
     }
@@ -170,7 +174,7 @@ export function createScience(leave){
     fields.forEach((field,i)=>{
       const y=top+lane*(i+.5)
       picture.append(svg('line',{x1:left,x2:width-right,y1:y,y2:y,class:'lane',style:'stroke:'+field.colour}))
-      if(wide)picture.append(svg('text',{x:26,y:y+4,class:'name'+(shown.field&&shown.field!==field.id?' off':'')},of(field.name)))
+      if(wide)picture.append(svg('text',{x:26,y:y+4,class:'name'+(shown.field&&shown.field!==field.id&&shown.field!=='atoms'?' off':'')},of(field.name)))
       const sign=createElement(field.icon)
       for(const [name,value] of Object.entries({x:wide?0:6,y:y-8,width:16,height:16,style:'color:'+field.colour}))sign.setAttribute(name,value)
       picture.append(sign)
@@ -217,7 +221,7 @@ export function createScience(leave){
   const pathOf=id=>paths.find(([own])=>own===id),steps=path=>path[6].map(([year,name])=>rows.find(row=>row[0]===year&&row[1]===name))
   const pathCard=path=>paint(button('sciPath',()=>openPath(path[0]),badge(fields.find(({id})=>id===path[1])),make('span','',make('strong','',t(path[2],path[3])),make('span','',t(path[4],path[5]))),make('small','',t(`${path[6].length} steps`,`${path[6].length} Stationen`))),fields.find(({id})=>id===path[1]))
   function about(){
-    const field=fields.find(({id})=>id===shown.field),culture=cultures.find(({id})=>id===shown.culture),box=make('div','sciAbout')
+    const field=halls.find(({id})=>id===shown.field),culture=cultures.find(({id})=>id===shown.culture),box=make('div','sciAbout')
     for(const item of [field,culture]){
       if(!item)continue
       const more=[...(item.links||[]).map(([href,...name])=>link('',href,of(name))),
@@ -379,14 +383,14 @@ export function createScience(leave){
     const years=rows.map(([year])=>year),greek=rows.filter(row=>row[3]==='greek'||row[3]==='roman').length
     const hero=make('div','sciHero',make('div','',make('div','',make('small','',`${yearName(years[0],false,language==='de')} – ${years.at(-1)}`),make('h2','',heading.textContent),
       make('p','',t(`How people learned what the world is made of: ${rows.length} discoveries and inventions from nine fields, with pictures and sources. ${greek} of them were made by Greeks and Romans. Every entry also stands on the map.`,`Wie Menschen lernten, woraus die Welt besteht: ${rows.length} Entdeckungen und Erfindungen aus neun Gebieten, mit Bildern und Quellen. ${greek} davon gelangen Griechen und Römern. Jeder Eintrag steht auch auf der Karte.`)),
-      make('p','sciWays',link('',links.history+'?area=ś',createElement(MapIcon),t('On the map','Auf der Karte')),link('',links.inventions,createElement(Lightbulb),t('Gallery of inventions','Galerie der Erfindungen')),link('',links.civilisations,createElement(ArrowRight),t('Civilisations compared','Kulturen im Vergleich')))),
+      make('p','sciWays',link('',links.history+'?area=ś',createElement(MapIcon),t('On the map','Auf der Karte')),link('',links.civilisations,createElement(ArrowRight),t('Civilisations compared','Kulturen im Vergleich')))),
       make('div','sciWall',['Dürer draws a rhinoceros he never saw','Antikythera mechanism','The largest flower in the world','Copernicus places the Sun at the centre','Butterflies in disguise','The first picture of a black hole'].map(name=>rows.find(row=>row[1]===name)).filter(Boolean).map(row=>{
         const b=button('',()=>open(row),image(row,''))
         b.title=title(row)
         b.setAttribute('aria-label',title(row))
         return b
       }))))
-    const chips=make('div','sciFields',[{id:'',name:['Entrance','Eingang']},...fields].map(field=>{
+    const chips=make('div','sciFields',[{id:'',name:['Entrance','Eingang']},...halls].map(field=>{
       const {id,name,icon}=field
       const b=button('',()=>enter(id),createElement(icon||DoorOpen),of(name))
       b.dataset.id=id
@@ -405,8 +409,8 @@ export function createScience(leave){
     room=make('div','sciRoom')
     standing?.hall?.dispose()
     standing=null
-    page.replaceChildren(hero,bar,doors(rows,paint,enter),workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
-      make('section','sciPaths',make('h2','',t('Paths through the discoveries','Pfade durch die Entdeckungen')),make('p','',t('Nine stories, each told step by step.','Neun Geschichten, jede Schritt für Schritt erzählt.')),make('div','',paths.map(pathCard))),
+    page.replaceChildren(museumNav('science'),hero,bar,doors(rows,paint,enter),workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
+      make('section','sciPaths',make('h2','',t('Paths through the discoveries','Pfade durch die Entdeckungen')),make('p','',t('Ten stories, each told step by step.','Zehn Geschichten, jede Schritt für Schritt erzählt.')),make('div','',paths.map(pathCard))),
       make('section','sciTime',make('h2','',t('Every entry in time','Alle Einträge in der Zeit')),make('p','',t('Each dot is an entry. Periods with many entries take more room.','Jeder Punkt ist ein Eintrag. Zeiten mit vielen Einträgen bekommen mehr Platz.')),chart),results,
       make('section','sciNotes',make('h2','',t('About this page','Zu dieser Seite')),
         make('p','',t('The experiments are simplified models. They show the idea and leave out much, such as friction and measuring errors. Values marked “then” are given in today’s units.','Die Experimente sind vereinfachte Modelle. Sie zeigen den Gedanken und lassen vieles weg, etwa Reibung und Messfehler. Werte unter „Damals“ stehen in heutigen Einheiten.')),

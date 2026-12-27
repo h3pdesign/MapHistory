@@ -487,3 +487,337 @@
 1939-11-13 | Damaged by a mine in the Thames estuary, 24 dead | In der Themsemündung durch eine Mine beschädigt, 24 Tote
 1941-01-14 | Damaged by a mine again | Erneut durch eine Mine beschädigt
 1943-04-10 | Stops the blockade runner Irene and saves 157 men | Stellt den Blockadebrecher Irene und rettet 157 Mann
+
+# Destroyers, escorts, submarines, armed liners
+@armidale https://uboat.net/allies/warships/ship/3686.html uboat.net, HMAS Armidale
+
+= swift british-dswi
+1917-04-21 | With the Broke, beats six German torpedo boats off Dover at night | Schlägt nachts mit der Broke sechs deutsche Torpedoboote vor Dover
+
+= lance british-dlaf
+1914-08-05 | Fires the first British shot of the war, at the minelayer Königin Luise | Gibt auf den Minenleger Königin Luise den ersten britischen Schuss des Krieges ab
+
+= lennox british-dlaf
+1914-10-17 | Helps to sink four German torpedo boats off Texel | Hilft vor Texel, vier deutsche Torpedoboote zu versenken
+
+= verdun british-dvvv
+1920-11-10 | Carries the Unknown Warrior from Boulogne to Dover | Bringt den Unbekannten Soldaten von Boulogne nach Dover
+
+= vanoc british-dvvv
+1941-03-17 | Rams and sinks U 100 of Joachim Schepke, found by radar in the dark | Rammt und versenkt U 100 von Joachim Schepke, im Dunkeln mit Radar gefunden
+
+= warwick british-dwww
+1918-04-23 | Flagship of Admiral Keyes in the raid on Zeebrugge | Flaggschiff von Admiral Keyes beim Angriff auf Zeebrugge
+
+= walker british-dwww
+1941-03-17 | Forces U 99 of Otto Kretschmer to the surface and takes him prisoner | Zwingt U 99 von Otto Kretschmer an die Oberfläche und nimmt ihn gefangen
+
+= wakeful british-dwww
+1940-05-29 | Hit by a torpedo boat with about 600 soldiers from Dunkirk on board, nearly all die | Mit rund 600 Soldaten aus Dünkirchen an Bord von einem Schnellboot getroffen, fast alle sterben
+
+= waterhen british-dwww
+1941-06-30 | The first Australian warship lost in the war, on the supply run to Tobruk | Das erste im Krieg verlorene australische Kriegsschiff, auf der Versorgungsfahrt nach Tobruk
+
+= voyager british-dwww
+1942-09-23 | Runs aground at Betano on Timor while landing troops and has to be blown up | Läuft bei Betano auf Timor beim Landen von Truppen auf Grund und muss gesprengt werden
+
+= vampire british-dvam
+1942-04-09 | Sunk by Japanese aircraft with the carrier Hermes east of Ceylon | Mit dem Flugzeugträger Hermes östlich von Ceylon von japanischen Flugzeugen versenkt
+
+= acasta british-dabb
+1940-06-08 | Defends the carrier Glorious and hits the Scharnhorst with a torpedo before she sinks | Verteidigt den Flugzeugträger Glorious und trifft die Scharnhorst mit einem Torpedo, bevor sie sinkt
+
+= ardent british-dabb
+1940-06-08 | Lost in the defence of the carrier Glorious off Norway | Bei der Verteidigung des Flugzeugträgers Glorious vor Norwegen verloren
+
+= achates-1929 british-dabb
+1942-12-31 | Hides the convoy with smoke in the Barents Sea, though badly hit, until she sinks | Verbirgt in der Barentssee trotz schwerer Treffer den Geleitzug mit Rauch, bis sie sinkt
+
+= bulldog british-dabb
+1941-05-09 | Forces U 110 to the surface; her men bring out the Enigma machine and its code books | Zwingt U 110 an die Oberfläche; ihre Männer bergen die Enigma und die Schlüsselbücher
+
+= keith british-dabb
+1940-06-01 | Bombed off Dunkirk | Vor Dünkirchen bombardiert
+
+= skeena british-dabb
+1944-10-25 | Driven ashore by a storm in Iceland | Vom Sturm in Island an Land getrieben
+
+= daring british-dcdd
+1940-02-18 | The first British destroyer that a U-boat sank in the war | Der erste britische Zerstörer, den in diesem Krieg ein U-Boot versenkte
+
+= diamond british-dcdd
+1941-04-27 | Bombed with some 600 soldiers from Greece on board | Mit rund 600 Soldaten aus Griechenland an Bord bombardiert
+
+= duchess-1932 british-dcdd
+1939-12-12 | Run down in fog by the battleship Barham | Im Nebel vom Schlachtschiff Barham überfahren
+
+= electra british-deff
+1941-05-24 | Finds the three survivors of the Hood | Findet die drei Überlebenden der Hood
+1941-12-10 | Saves hundreds of men of the Prince of Wales | Rettet Hunderte Männer der Prince of Wales
+1942-02-27 | Sunk in the Java Sea | In der Javasee versenkt
+
+= express british-deff
+1941-12-10 | Goes alongside the sinking Prince of Wales and takes off her crew | Legt neben der sinkenden Prince of Wales an und nimmt ihre Besatzung auf
+
+= glowworm british-dghi
+1940-04-08 | Meets the heavy cruiser Admiral Hipper alone off Norway and rams her | Trifft vor Norwegen allein auf den Schweren Kreuzer Admiral Hipper und rammt ihn
+
+= gipsy british-dghi
+1939-11-21 | Sunk off Harwich by one of the first magnetic mines | Vor Harwich von einer der ersten Magnetminen versenkt
+
+= hunter-1936 british-dghi
+1940-04-10 | Sunk in the first battle of Narvik. The wreck was found in 2008 | In der ersten Schlacht bei Narvik versenkt. Das Wrack wurde 2008 gefunden
+
+= hotspur british-dghi
+1940-04-10 | Comes back from Narvik badly hit | Kehrt schwer getroffen aus Narvik zurück
+
+= havock-1936 british-dghi
+1940-04-10 | Blows up the supply ship Rauenfels on the way out of Narvik | Sprengt auf dem Rückweg aus Narvik den Versorger Rauenfels
+
+= hereward british-dghi
+1941-05-29 | Bombed near Crete with soldiers from Heraklion on board | Vor Kreta mit Soldaten aus Heraklion an Bord bombardiert
+
+= hardy british-dghl
+1940-04-10 | Leads five destroyers into Narvik in a snowstorm. Captain Warburton-Lee falls and receives the first Victoria Cross of the war | Führt fünf Zerstörer im Schneesturm nach Narvik. Kapitän Warburton-Lee fällt und erhält das erste Victoria-Kreuz des Krieges
+
+= harvester british-dbra
+1943-03-11 | Rams U 444, lies still with a broken shaft and is torpedoed | Rammt U 444, bleibt mit gebrochener Welle liegen und wird torpediert
+
+= gurkha-1937 british-dtri
+1940-04-09 | The first British destroyer sunk by aircraft in the war | Der erste britische Zerstörer, der in diesem Krieg von Flugzeugen versenkt wurde
+
+= mohawk british-dtri
+1941-04-16 | Torpedoed off the Kerkennah islands while an Italian convoy is destroyed | Vor den Kerkenna-Inseln torpediert, während ein italienischer Geleitzug vernichtet wird
+
+= punjabi british-dtri
+1942-05-01 | Cut in two by the battleship King George V in fog | Im Nebel vom Schlachtschiff King George V zerschnitten
+
+= eskimo british-dtri
+1940-04-13 | Loses her bow to a torpedo at Narvik and still comes home | Verliert bei Narvik durch einen Torpedo den Bug und kommt trotzdem heim
+
+= ashanti british-dtri
+1942-08-12 | Flagship of the escort in Operation Pedestal after the Nigeria is hit | Führt bei der Operation Pedestal das Geleit, nachdem die Nigeria getroffen ist
+
+= nubian british-dtri
+1941-03-29 | Sinks the crippled cruiser Pola with the Jervis off Cape Matapan | Versenkt mit der Jervis vor Kap Matapan den lahmen Kreuzer Pola
+
+= athabaskan british-dtri
+1944-04-29 | Torpedoed in a night battle off Brittany, 128 dead | In einem Nachtgefecht vor der Bretagne torpediert, 128 Tote
+
+= haida british-dtri
+1944-04-29 | Saves men of the Athabaskan at dawn, close to the enemy coast | Rettet im Morgengrauen dicht vor der feindlichen Küste Männer der Athabaskan
+1964-08 | Saved from scrap and later a museum in Hamilton, the last ship of the class | Vor dem Abbruch gerettet und später Museum in Hamilton, das letzte Schiff der Klasse
+
+= bataan-1944 british-dtri
+1950 | Fights off Korea | Kämpft vor Korea
+
+= kelly british-djkn
+1940-05-09 | Torpedoed by S 31 and towed home for 91 hours | Von S 31 torpediert und 91 Stunden lang heimgeschleppt
+1941-05-23 | Bombed off Crete. Captain Mountbatten survives; the film In Which We Serve follows her story | Vor Kreta bombardiert. Kapitän Mountbatten überlebt; der Film In Which We Serve folgt ihrer Geschichte
+
+= jervis british-djkn
+1941-04-16 | Leads the destruction of an Italian convoy off the Kerkennah islands | Führt die Vernichtung eines italienischen Geleitzugs vor den Kerkenna-Inseln
+
+= javelin british-djkn
+1940-11-29 | Loses bow and stern to German torpedoes and is rebuilt | Verliert durch deutsche Torpedos Bug und Heck und wird wieder aufgebaut
+
+= kingston-1939 british-djkn
+1942-03-22 | Hit by a shell of the battleship Littorio off Sirte | Vor Sirte von einer Granate des Schlachtschiffs Littorio getroffen
+
+= khartoum british-djkn
+1940-06-23 | Blows up after a fight with the submarine Torricelli in the Red Sea | Explodiert nach einem Kampf mit dem U-Boot Torricelli im Roten Meer
+
+= juno british-djkn
+1941-05-21 | Sinks within two minutes off Crete | Sinkt vor Kreta binnen zwei Minuten
+
+= laforey-1941 british-dlma
+1944-03-30 | Sunk by U 223 at the end of a hunt that lasted days; the submarine is lost as well | Am Ende einer tagelangen Jagd von U 223 versenkt; auch das U-Boot geht verloren
+
+= lookout-1940 british-dlma
+1945-03-18 | Fights two German torpedo boats off Genoa with the Meteor | Kämpft mit der Meteor vor Genua gegen deutsche Torpedoboote
+
+= lance-1940 british-dlma
+1941-11-09 | With Force K, destroys a whole Italian convoy at night | Vernichtet mit der Force K nachts einen ganzen italienischen Geleitzug
+
+= lively-1941 british-dlma
+1941-11-09 | With Force K, destroys a whole Italian convoy at night | Vernichtet mit der Force K nachts einen ganzen italienischen Geleitzug
+
+= onslow-1941 british-dopp
+1942-12-31 | Captain Sherbrooke holds off the Admiral Hipper in the Barents Sea, loses an eye and receives the Victoria Cross | Kapitän Sherbrooke hält in der Barentssee die Admiral Hipper auf, verliert ein Auge und erhält das Victoria-Kreuz
+
+= petard-1941 british-dopp
+1942-10-30 | Two of her men drown bringing up the code books of U 559 | Zwei ihrer Männer ertrinken beim Bergen der Schlüsselbücher von U 559
+1944-02-12 | Sinks the Japanese submarine I 27 with the Paladin | Versenkt mit der Paladin das japanische U-Boot I 27
+
+= penn british-dopp
+1942-08-15 | Brings the tanker Ohio into Malta, lashed to her side | Bringt den Tanker Ohio, an der Seite festgemacht, nach Malta
+
+= ledbury british-dhun
+1942-08-15 | Helps to bring the tanker Ohio into Malta | Hilft, den Tanker Ohio nach Malta zu bringen
+
+= bramham british-dhun
+1942-08-15 | Helps to bring the tanker Ohio into Malta | Hilft, den Tanker Ohio nach Malta zu bringen
+
+= savage british-dstw
+1943-12-26 | Hits the Scharnhorst with torpedoes off the North Cape | Trifft vor dem Nordkap die Scharnhorst mit Torpedos
+
+= saumarez british-dstw
+1945-05-16 | Leads the flotilla that sinks the Japanese cruiser Haguro | Führt die Flottille, die den japanischen Kreuzer Haguro versenkt
+1946-10-22 | Runs onto a mine in the Corfu Channel | Läuft im Kanal von Korfu auf eine Mine
+
+= volage-1943 british-dstw
+1946-10-22 | Loses her bow to a mine while she tows the Saumarez off Corfu | Verliert durch eine Mine den Bug, als sie vor Korfu die Saumarez schleppt
+
+= venus british-dstw
+1945-05-16 | Helps to sink the Japanese cruiser Haguro | Hilft, den japanischen Kreuzer Haguro zu versenken
+
+= starling british-ebl2
+1944-02-19 | Her support group under Captain Walker has sunk six U-boats in three weeks | Ihre Gruppe unter Kapitän Walker hat in drei Wochen sechs U-Boote versenkt
+
+= amethyst british-ebl2
+1949-04-20 | Shelled by Chinese guns on the Yangtze and held there | Auf dem Jangtse von chinesischen Geschützen beschossen und festgehalten
+1949-07-30 | Escapes down the river at night after 101 days | Entkommt nach 101 Tagen nachts flussabwärts
+
+= yarra british-egri
+1942-03-04 | Turns alone against three Japanese cruisers to save her convoy. Only 13 of 151 men survive | Stellt sich allein drei japanischen Kreuzern entgegen, um ihren Geleitzug zu retten. Nur 13 von 151 Mann überleben
+
+= parramatta british-egri
+1941-11-27 | Torpedoed off Tobruk, 138 dead | Vor Tobruk torpediert, 138 Tote
+
+= wellington british-egri
+1948 | Lies on the Thames in London as the hall of the ship masters | Liegt als Haus der Kapitäne auf der Themse in London
+
+= gladiolus british-eflo
+1940-07-01 | Sinks U 26, the first success of a corvette | Versenkt U 26, der erste Erfolg einer Korvette
+
+= bluebell british-eflo
+1945-02-17 | Blown apart by a torpedo off Murmansk, one man survives | Vor Murmansk von einem Torpedo zerrissen, ein Mann überlebt
+
+= sunflower british-eflo
+1943-05-05 | Rams and sinks one of the U-boats around convoy ONS 5 | Rammt und versenkt eines der U-Boote um den Geleitzug ONS 5
+
+= snowflake british-eflo
+1943-05-05 | Fights beside the Sunflower for convoy ONS 5 | Kämpft neben der Sunflower für den Geleitzug ONS 5
+
+= chambly british-eflo
+1941-09-10 | With the Moose Jaw, sinks U 501, the first success of the Canadian navy | Versenkt mit der Moose Jaw U 501, der erste Erfolg der kanadischen Marine
+
+= moose-jaw british-eflo
+1941-09-10 | Rams U 501, whose captain jumps over to her deck | Rammt U 501, dessen Kommandant auf ihr Deck springt
+
+= sackville british-eflo
+1985 | Becomes the naval memorial of Canada in Halifax, the last of the Flower class | Wird in Halifax zum Marinedenkmal Kanadas, die letzte der Flower-Klasse
+
+= oakville british-eflo
+1942-08-28 | Rams U 94 in the Caribbean; two of her men board the submarine | Rammt in der Karibik U 94; zwei ihrer Männer entern das U-Boot
+
+= charlottetown british-eflo
+1942-09-11 | Torpedoed in the St Lawrence | Im Sankt-Lorenz-Strom torpediert
+
+= armidale armidale
+1942-12-01 | Sunk by Japanese aircraft south of Timor, about 100 dead. Ordinary Seaman Teddy Sheean fires until the ship goes under | Südlich von Timor von japanischen Flugzeugen versenkt, rund 100 Tote. Der Matrose Teddy Sheean feuert, bis das Schiff untergeht
+
+= castlemaine british-ebat
+1971 | Becomes a museum ship in Williamstown | Wird Museumsschiff in Williamstown
+
+= ae1 british-se1
+1914-09-14 | Disappears off New Guinea with 35 men. The wreck was found in 2017 | Verschwindet mit 35 Mann vor Neuguinea. Das Wrack wurde 2017 gefunden
+
+= ae2 british-se1
+1915-04-25 | The first Allied submarine to pass the Dardanelles | Das erste alliierte U-Boot, das die Dardanellen durchbricht
+
+= e9 british-se9
+1914-09-13 | Under Max Horton, sinks the cruiser Hela, the first victim of a British submarine | Versenkt unter Max Horton den Kreuzer Hela, das erste Opfer eines britischen U-Boots
+
+= e14 british-se9
+1915-04-27 | Passes the Dardanelles; her captain Boyle receives the Victoria Cross | Durchbricht die Dardanellen; ihr Kommandant Boyle erhält das Victoria-Kreuz
+
+= e13 british-se9
+1915-08-19 | Shot at by German torpedo boats in Danish waters after she has run aground | Wird, in dänischem Gewässer aufgelaufen, von deutschen Torpedobooten beschossen
+
+= e19 british-se9
+1915-10-11 | Sinks four German ore ships off Sweden in one day | Versenkt vor Schweden an einem Tag vier deutsche Erzschiffe
+
+= k13 british-sk
+1917-01-29 | Sinks in the Gareloch with open air intakes. 48 men are saved after more than two days, 32 die | Sinkt mit offenen Luftschächten im Gareloch. 48 Mann werden nach mehr als zwei Tagen gerettet, 32 sterben
+
+= k17 british-sk
+1918-01-31 | Rammed in the night of collisions near May Island, in which two submarines of the class sink and about 100 men die | In der Nacht der Zusammenstöße bei der Insel May gerammt, in der zwei Boote der Klasse sinken und rund 100 Mann sterben
+
+= m2 british-sm
+1928 | Carries a small seaplane in a hangar in front of the tower | Trägt in einer Halle vor dem Turm ein kleines Wasserflugzeug
+1932-01-26 | Lost with all hands off Portland, the hangar door was open | Vor Portland mit der ganzen Besatzung verloren, das Hallentor stand offen
+
+= seal british-sgr
+1940-05-05 | Surrenders after a mine in the Kattegat has crippled her | Ergibt sich, nachdem eine Mine sie im Kattegat gelähmt hat
+
+= thunderbolt british-st1
+1939-06-01 | Sinks on her trials as the Thetis in Liverpool Bay, 99 dead | Sinkt als Thetis auf Probefahrt in der Bucht von Liverpool, 99 Tote
+1940-10-26 | Raised, repaired and put into service under a new name | Gehoben, repariert und unter neuem Namen in Dienst gestellt
+
+= triton-1937 british-st1
+1939-09-10 | Sinks the British submarine Oxley by mistake | Versenkt irrtümlich das britische U-Boot Oxley
+
+= thistle british-st1
+1940-04-10 | Torpedoed by U 4 off Norway | Vor Norwegen von U 4 torpediert
+
+= truant british-st1
+1940-04-09 | Torpedoes the cruiser Karlsruhe off Kristiansand | Torpediert vor Kristiansand den Kreuzer Karlsruhe
+
+= trident british-st1
+1942-02-23 | Hits the cruiser Prinz Eugen off Norway | Trifft vor Norwegen den Kreuzer Prinz Eugen
+
+= torbay-1940 british-st1
+1942-03-05 | Enters the harbour of Corfu; her captain Miers receives the Victoria Cross | Läuft in den Hafen von Korfu ein; ihr Kommandant Miers erhält das Victoria-Kreuz
+
+= turbulent-1941 british-st2
+1943-03 | Lost with Commander Linton, who receives the Victoria Cross after his death | Mit Kommandant Linton verloren, der nach seinem Tod das Victoria-Kreuz erhält
+
+= thrasher british-st2
+1942-02-16 | Two men remove unexploded bombs from her deck near Crete and receive the Victoria Cross | Zwei Männer entfernen vor Kreta Blindgänger von ihrem Deck und erhalten das Victoria-Kreuz
+
+= tally-ho british-st2
+1944-01-11 | Sinks the Japanese cruiser Kuma off Penang | Versenkt vor Penang den japanischen Kreuzer Kuma
+
+= truculent british-st2
+1950-01-12 | Rammed by the tanker Divina in the Thames estuary, 64 dead | In der Themsemündung vom Tanker Divina gerammt, 64 Tote
+
+= seraph british-sss
+1942-10-21 | Lands General Clark in Algeria for secret talks | Setzt General Clark für geheime Gespräche in Algerien ab
+1943-04-30 | Puts a body with false papers into the sea off Spain, the man who never was | Übergibt vor Spanien eine Leiche mit falschen Papieren dem Meer, den Mann, den es nie gab
+
+= storm british-sss
+1943-08 | Her captain Edward Young later writes One of Our Submarines | Ihr Kommandant Edward Young schreibt später One of Our Submarines
+
+= unbroken british-suu
+1942-08-13 | Hits the cruisers Bolzano and Muzio Attendolo with one salvo | Trifft mit einer Salve die Kreuzer Bolzano und Muzio Attendolo
+
+= urge british-suu
+1942-04-01 | Sinks the cruiser Giovanni dalle Bande Nere | Versenkt den Kreuzer Giovanni dalle Bande Nere
+
+= unique british-suu
+1941-08-20 | Sinks the troopship Esperia off Tripoli | Versenkt vor Tripolis den Truppentransporter Esperia
+
+= unbeaten british-suu
+1942-11-11 | Sunk by mistake by a British aircraft in the Bay of Biscay | In der Biskaya irrtümlich von einem britischen Flugzeug versenkt
+
+= umbra british-suu
+1942-06-15 | Sinks the crippled cruiser Trento | Versenkt den lahmen Kreuzer Trento
+
+= untamed british-suu
+1943-05-30 | Sinks in an exercise in the Clyde with her whole crew, is raised and renamed Vitality | Sinkt bei einer Übung im Clyde mit der ganzen Besatzung, wird gehoben und in Vitality umbenannt
+
+= venturer british-svv
+1945-02-09 | Sinks U 864 off Bergen while both are submerged, the only such case | Versenkt vor Bergen U 864, während beide getaucht sind, der einzige solche Fall
+
+= x6 british-sxx
+1943-09-22 | Lays her charges under the Tirpitz in the Kåfjord | Legt im Kåfjord ihre Ladungen unter die Tirpitz
+
+= x7 british-sxx
+1943-09-22 | Lays her charges under the Tirpitz and is lost on the way out | Legt ihre Ladungen unter die Tirpitz und geht auf dem Rückweg verloren
+
+= jervis-bay british-aamc
+1940-11-05 | Turns alone against the Admiral Scheer. Most of convoy HX 84 escapes; Captain Fegen receives the Victoria Cross after his death | Stellt sich allein der Admiral Scheer entgegen. Der größte Teil des Geleitzugs HX 84 entkommt; Kapitän Fegen erhält nach seinem Tod das Victoria-Kreuz
+
+= rawalpindi british-aamc
+1939-11-23 | Fights the Scharnhorst and the Gneisenau between Iceland and the Faroes for a quarter of an hour | Kämpft zwischen Island und den Färöern eine Viertelstunde gegen Scharnhorst und Gneisenau

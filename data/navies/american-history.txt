@@ -370,3 +370,2359 @@
 
 = munda american-danfs
 1945 | @stars 1
+
+= huntington d3
+1903-04-18 | @launch Newport News Shipbuilding
+1905-02-23 | @commission
+1916-11-11 | Renamed from West Virginia to Huntington | Von West Virginia in Huntington umbenannt
+1920-09-01 | @paid
+1930-08-30 | @sold
+
+= pueblo d5
+1903-04-25 | @launch William Cramp, Philadelphia
+1905-01-19 | @commission
+1916-11-09 | Renamed from Colorado to Pueblo | Von Colorado in Pueblo umbenannt
+1927-09-28 | @paid
+1930-10-02 | @sold
+
+= frederick d2
+1903-09-12 | @launch Newport News Shipbuilding
+1905-04-18 | @commission
+1916-11-09 | Renamed from Maryland to Frederick | Von Maryland in Frederick umbenannt
+1922-02-14 | @paid
+1929-11-13 | @struck
+
+= south-dakota-acr-9 d6
+1904-07-21 | @launch Union Iron Works, San Francisco
+1908-01-27 | @commission
+1920-06-07 | Renamed Huron | In Huron umbenannt
+1927-06-17 | @paid
+1930-02-11 | @sold
+
+= seattle d6
+1905-03-18 | @launch New York Shipbuilding, Camden
+1906-08-07 | @commission
+1916-11-09 | Renamed from Washington to Seattle | Von Washington in Seattle umbenannt
+1946-06-28 | @paid
+1946-12-03 | @sold
+
+= north-carolina-acr-12 d5
+1906-10-06 | @launch Newport News Shipbuilding
+1908-05-07 | @commission
+1920-06-07 | Renamed Charlotte | In Charlotte umbenannt
+1921-02-18 | @paid
+1930-09-29 | @sold
+
+= montana-acr-13 d4
+1906-12-15 | @launch Newport News Shipbuilding
+1908-07-21 | @commission
+1920-06-07 | Renamed Missoula | In Missoula umbenannt
+1921-02-02 | @paid
+1930-07-15 | @struck
+
+= st-louis-c-20 d6
+1905-05-06 | @launch Neafie & Levy, Philadelphia
+1906-08-18 | @commission
+1922-03-03 | @paid
+1930-08-13 | @sold
+
+= milwaukee-c-21 d4
+1904-09-10 | @launch Union Iron Works, San Francisco
+1906-12-10 | @commission
+1917-01-13 | Run aground and lost | Gestrandet und verloren
+1919-08-05 | @sold
+
+= charleston-c-22 d2
+1904-01-23 | @launch Newport News Shipbuilding
+1905-10-17 | @commission
+1923-12-04 | @paid
+1930-03-06 | @sold
+
+= chester-cl-1 d2
+1907-06-26 | @launch Bath Iron Works
+1908-04-25 | @commission
+1921-06-10 | @paid
+1930-05-13 | @sold
+
+= birmingham-cl-2 d1
+1907-05-29 | @launch Fore River Shipbuilding, Quincy
+1908-04-11 | @commission
+1910-11-14 | The first aircraft ever to start from a ship takes off from her deck | Zum ersten Mal startet ein Flugzeug von einem Schiff, von ihrem Deck
+1923-12-01 | @paid
+1930-05-13 | @sold
+
+= salem d6
+1907-07-27 | @launch Fore River Shipbuilding, Quincy
+1908-08-01 | @commission
+1921-08-16 | @paid
+1930-02-11 | @sold
+
+= columbia-c-12 d2
+1892-07-26 | @launch William Cramp, Philadelphia
+1894-04-23 | @commission
+1921-06-29 | @paid
+1922-01-26 | @sold
+
+= minneapolis-c-13 d4
+1893-08-12 | @launch William Cramp, Philadelphia
+1894-12-13 | @commission
+1921-03-15 | @paid
+1921-08-05 | @sold
+
+= denver-c-14 d2
+1902-06-21 | @launch Neafie & Levy, Philadelphia
+1904-05-17 | @commission
+1931-02-14 | @paid
+
+= des-moines d2
+1902-09-20 | @launch Fore River Shipbuilding, Quincy
+1904-03-05 | @commission
+1921-04-09 | @paid
+1930-03-11 | @sold
+
+= chattanooga d2
+1903-03-07 | @launch Crescent Shipyard, Elizabeth
+1904-10-11 | @commission
+1921-07-19 | @paid
+1930-03-08 | @sold
+
+= galveston d3
+1903-07-23 | @launch William R. Trigg, Richmond
+1905-02-15 | @commission
+1930-09-02 | @paid
+1933-09-13 | @sold
+
+= tacoma d7
+1903-06-02 | @launch Union Iron Works, San Francisco
+1904-01-30 | @commission
+1924-01-16 | Run aground and lost | Gestrandet und verloren
+
+= cleveland-c-19 d2
+1901-09-28 | @launch Bath Iron Works
+1903-11-02 | @commission
+1929-11-01 | @paid
+1930-03-07 | @sold
+
+= omaha d5
+1920-12-14 | @launch Todd Dry Dock, Tacoma
+1923-02-24 | @commission
+1941-11-06 | Captures the German blockade runner Odenwald | Bringt den deutschen Blockadebrecher Odenwald auf
+1945-11-01 | @paid
+1945-11-28 | @struck
+1945 | @stars 1
+
+= milwaukee d4
+1921-03-24 | @launch Todd Dry Dock, Tacoma
+1923-06-20 | @commission
+1944-04-20 | Lent to the Soviet Union as the Murmansk | Als Murmansk an die Sowjetunion verliehen
+1949-12-10 | @sold
+
+= cincinnati d2
+1921-05-23 | @launch Todd Dry Dock, Tacoma
+1924-01-01 | @commission
+1945-11-01 | @paid
+
+= raleigh-1922 d6
+1922-10-25 | @launch Bethlehem Steel, Quincy
+1924-02-06 | @commission
+1941-12-07 | Torpedoed at Pearl Harbor | In Pearl Harbor torpediert
+1945-11-02 | @paid
+1945 | @stars 3
+1946-02-27 | @sold
+
+= detroit-1922 d2
+1922-06-29 | @launch Bethlehem Steel, Quincy
+1923-07-31 | @commission
+1945-09-01 | Enters Tokyo Bay for the surrender of Japan | Läuft zur Kapitulation Japans in die Bucht von Tokio ein
+1945 | @stars 6
+1946-01-11 | @paid
+1946-02-27 | @sold
+
+= richmond d6
+1921-09-29 | @launch William Cramp, Philadelphia
+1923-07-02 | @commission
+1943-03-26 | Flagship in the battle of the Komandorski Islands | Flaggschiff in der Schlacht bei den Kommandeurinseln
+1945-12-21 | @paid
+1945 | @stars 2
+1946-12-18 | @sold
+
+= concord d2
+1921-12-15 | @launch William Cramp, Philadelphia
+1923-11-03 | @commission
+1945-12-12 | @paid
+1945 | @stars 1
+
+= trenton d7
+1923-04-16 | @launch William Cramp, Philadelphia
+1924-04-19 | @commission
+1945-12-20 | @paid
+1945 | @stars 1
+1946-01-21 | @struck
+
+= memphis d4
+1924-04-17 | @launch William Cramp, Philadelphia
+1925-02-04 | @commission
+1927-06-11 | Brings Charles Lindbergh home to Washington after his flight to Paris | Bringt Charles Lindbergh nach seinem Flug nach Paris heim nach Washington
+1945-12-17 | @paid
+1946-01-08 | @struck
+
+= chester-1929 d2
+1929-07-03 | @launch New York Shipbuilding, Camden
+1930-06-24 | @commission
+1945 | @stars 11
+1946-06-10 | @paid
+1959-08-11 | @sold
+
+= new-orleans d5
+1933-04-12 | @launch New York Navy Yard
+1934-02-15 | @commission
+1942-11-30 | A torpedo tears off her bow off Tassafaronga | Vor Tassafaronga reißt ihr ein Torpedo den Bug ab
+1945 | @stars 16
+1947-02-10 | @paid
+1959-09-22 | @sold
+
+= tuscaloosa d7
+1933-11-15 | @launch New York Shipbuilding, Camden
+1934-08-17 | @commission
+1939-12-19 | Picks up the crew of the German liner Columbus | Nimmt die Besatzung des deutschen Passagierdampfers Columbus auf
+1945 | @stars 7
+1946-02-13 | @paid
+1959-06-25 | @sold
+
+= philadelphia-1936 d5
+1936-11-17 | @launch Philadelphia Navy Yard
+1937-09-23 | @commission
+1945 | @stars 5
+1947-02-03 | @paid
+1951 | Sold to Brazil | An Brasilien verkauft
+
+= honolulu d3
+1937-08-26 | @launch New York Navy Yard
+1938-06-15 | @commission
+1944-10-20 | Hit by an aerial torpedo off Leyte | Vor Leyte von einem Lufttorpedo getroffen
+1945 | @stars 8
+1947-02-03 | @paid
+
+= st-louis-1938 d6
+1938-04-15 | @launch Newport News Shipbuilding
+1939-05-19 | @commission
+1941-12-07 | Escapes from Pearl Harbor during the attack | Entkommt während des Angriffs aus Pearl Harbor
+1945 | @stars 11
+1951-01-22 | @struck
+1951-01 | Sold to Brazil | An Brasilien verkauft
+
+= san-diego d6
+1941-07-26 | @launch Bethlehem Steel, Quincy
+1942-01-10 | @commission
+1945-08-27 | First large Allied warship in Tokyo Bay | Erstes großes alliiertes Kriegsschiff in der Bucht von Tokio
+1945 | @stars 15
+1959-03-01 | @struck
+
+= san-juan d6
+1941-09-06 | @launch Bethlehem Steel, Quincy
+1942-02-28 | @commission
+1945 | @stars 13
+1946-11-09 | @paid
+
+= oakland d5
+1942-10-23 | @launch Bethlehem Steel, San Francisco
+1943-07-17 | @commission
+1945 | @stars 9
+1959-03-01 | @struck
+
+= reno d6
+1942-12-23 | @launch Bethlehem Steel, San Francisco
+1943-12-28 | @commission
+1944-11-03 | Torpedoed by a submarine off the Philippines | Vor den Philippinen von einem U-Boot torpediert
+1945 | @stars 3
+1959-03-01 | @struck
+
+= flint d2
+1944-01-25 | @launch Bethlehem Steel, San Francisco
+1944-08-31 | @commission
+1945 | @stars 4
+1947-05-06 | @paid
+
+= tucson d7
+1944-09-03 | @launch Bethlehem Steel, San Francisco
+1945-02-03 | @commission
+1945 | @stars 1
+1949-06-11 | @paid
+
+= cleveland d2
+1941-11-01 | @launch New York Shipbuilding, Camden
+1942-06-15 | @commission
+1943-11-02 | In the battle of Empress Augusta Bay | In der Schlacht in der Kaiserin-Augusta-Bucht
+1945 | @stars 13
+1947-02-07 | @paid
+1960-02-18 | @sold
+
+= montpelier d4
+1942-02-12 | @launch New York Shipbuilding, Camden
+1942-09-09 | @commission
+1943-11-02 | In the battle of Empress Augusta Bay | In der Schlacht in der Kaiserin-Augusta-Bucht
+1945 | @stars 13
+1947-01-24 | @paid
+1959-03-01 | @struck
+
+= santa-fe d6
+1942-06-10 | @launch New York Shipbuilding, Camden
+1942-11-24 | @commission
+1945-03-19 | Lies alongside the burning carrier Franklin and saves her men | Liegt längsseits des brennenden Trägers Franklin und rettet dessen Männer
+1945 | @stars 13
+1946-10-19 | @paid
+1959-11-09 | @sold
+
+= mobile d4
+1942-05-15 | @launch Newport News Shipbuilding
+1943-03-24 | @commission
+1945 | @stars 11
+1947-05-09 | @paid
+1959-03-01 | @struck
+
+= vincennes-cl-64 d7
+1943-07-17 | @launch Bethlehem Steel, Quincy
+1944-01-21 | @commission
+1945 | @stars 6
+1946-09-10 | @paid
+1966-04-01 | @struck
+
+= pasadena d5
+1943-12-28 | @launch Bethlehem Steel, Quincy
+1944-06-08 | @commission
+1945-09-02 | Present at the surrender in Tokyo Bay | Bei der Kapitulation in der Bucht von Tokio
+1945 | @stars 5
+1950-01-12 | @paid
+
+= springfield d6
+1944-03-09 | @launch Bethlehem Steel, Quincy
+1944-09-09 | @commission
+1945 | @stars 2
+1974-05-15 | @paid
+
+= topeka d7
+1944-08-19 | @launch Bethlehem Steel, Quincy
+1944-12-23 | @commission
+1945 | @stars 2
+1969-06 | @paid | american-nhc
+1973-12 | @struck | american-nhc
+
+= biloxi d1
+1943-02-23 | @launch Newport News Shipbuilding
+1943-08-31 | @commission
+1945-03-27 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945 | @stars 9
+1946-10-29 | @paid
+
+= houston-cl-81 d3
+1943-06-19 | @launch Newport News Shipbuilding
+1943-12-20 | @commission
+1944-10-14 | Hit by an aerial torpedo off Formosa, and by another two days later | Vor Formosa von einem Lufttorpedo getroffen, zwei Tage später von einem zweiten
+1945 | @stars 3
+1947-12-15 | @paid
+1959-03-01 | @struck
+
+= providence d5
+1944-12-28 | @launch Bethlehem Steel, Quincy
+1945-05-15 | @commission
+1973-08 | @paid | american-nhc
+1980 | @sold
+
+= vicksburg d7
+1943-12-14 | @launch Newport News Shipbuilding
+1944-06-12 | @commission
+1945 | @stars 2
+1947-06-30 | @paid
+1962-10-01 | @struck
+
+= duluth d2
+1944-01-13 | @launch Newport News Shipbuilding
+1944-09-18 | @commission
+1945 | @stars 2
+1949-06-25 | @paid
+1960-11-14 | @sold
+
+= miami d4
+1942-12-08 | @launch William Cramp, Philadelphia
+1943-12-28 | @commission
+1945 | @stars 6
+1947-06-30 | @paid
+
+= astoria-cl-90 d1
+1943-03-06 | @launch William Cramp, Philadelphia
+1944-05-17 | @commission
+1945 | @stars 5
+1949-07-01 | @paid
+
+= oklahoma-city d5
+1944-02-20 | @launch William Cramp, Philadelphia
+1944-12-22 | @commission
+1945 | @stars 2
+1979-12 | @paid | american-nhc
+1982-08 | @struck | american-nhc
+
+= amsterdam d1
+1944-04-25 | @launch Newport News Shipbuilding
+1945-01-08 | @commission
+1945 | @stars 1
+1947-06-30 | @paid
+
+= portsmouth d5
+1944-09-20 | @launch Newport News Shipbuilding
+1945-06-25 | @commission
+1949-06-15 | @paid
+
+= wilkes-barre d8
+1943-12-24 | @launch New York Shipbuilding, Camden
+1944-07-01 | @commission
+1945 | @stars 4
+1947-10-09 | @paid
+1971-01-15 | @struck
+
+= atlanta-cl-104 d1
+1944-02-06 | @launch New York Shipbuilding, Camden
+1944-12-03 | @commission
+1945 | @stars 2
+1949-07-01 | @paid
+
+= dayton d2
+1944-03-19 | @launch New York Shipbuilding, Camden
+1945-01-07 | @commission
+1945 | @stars 1
+1949-03-01 | @paid
+1961-12-18 | @sold
+
+= boston d1
+1942-08-26 | @launch Bethlehem Steel, Quincy
+1943-06-30 | @commission
+1945 | @stars 10
+1970-05 | @paid | american-nhc
+1975-03 | @sold | american-nhc
+
+= quincy-ca-71 d5
+1943-06-23 | @launch Bethlehem Steel, Quincy
+1943-12-15 | @commission
+1945 | @stars 4
+1954-07 | @paid | american-nhc
+1974-08 | @sold | american-nhc
+
+= saint-paul d6
+1944-09-16 | @launch Bethlehem Steel, Quincy
+1945-02-17 | @commission
+1971-04 | @paid | american-nhc
+1980-01 | @sold | american-nhc
+
+= columbus-1944 d2
+1944-11-30 | @launch Bethlehem Steel, Quincy
+1945-06-08 | @commission
+1975-01 | @paid | american-nhc
+1977-08 | @sold | american-nhc
+
+= helena-ca-75 d3
+1945-04-28 | @launch Bethlehem Steel, Quincy
+1945-09-04 | @commission
+1963-06 | @paid | american-nhc
+1974-10 | @sold | american-nhc
+
+= bremerton d1
+1944-07-02 | @launch New York Shipbuilding, Camden
+1945-04-29 | @commission
+1960-07 | @paid | american-nhc
+1974-07 | @sold | american-nhc
+
+= fall-river d2
+1944-08-13 | @launch New York Shipbuilding, Camden
+1945-07-01 | @commission
+1947-10-31 | @paid
+
+= macon d4
+1944-10-15 | @launch New York Shipbuilding, Camden
+1945-08-26 | @commission
+1961-03-10 | @paid
+
+= los-angeles d4
+1944-08-20 | @launch Philadelphia Navy Yard
+1945-07-22 | @commission
+1963-11 | @paid | american-nhc
+1975-05 | @sold | american-nhc
+
+= chicago-ca-136 d2
+1944-08-20 | @launch Philadelphia Navy Yard
+1945-01-10 | @commission
+1945 | @stars 1
+
+= rochester d6
+1891-12-02 | @launch William Cramp, Philadelphia
+1893-08-01 | @commission
+1898-07-03 | Flagship in the campaign of Santiago | Flaggschiff im Feldzug um Santiago
+1911-02-16 | Renamed from New York to Saratoga | Von New York in Saratoga umbenannt
+1917-12-01 | Renamed Rochester | In Rochester umbenannt
+1933-04-29 | @paid
+1941-12 | Scuttled in Subic Bay | In der Bucht von Subic selbst versenkt
+
+= brooklyn-acr-3 d1
+1895-10-02 | @launch William Cramp, Philadelphia
+1896-12-01 | @commission
+1898-07-03 | In the battle of Santiago | In der Seeschlacht vor Santiago
+1921-03-09 | @paid
+1921-12-20 | @sold
+
+= pittsburgh-acr-4 d5
+1903-08-22 | @launch William Cramp, Philadelphia
+1905-03-09 | @commission
+1911-01-18 | Eugene Ely lands the first aircraft on a ship | Eugene Ely landet als Erster mit einem Flugzeug auf einem Schiff
+1912-08-27 | Renamed from Pennsylvania to Pittsburgh | Von Pennsylvania in Pittsburgh umbenannt
+1931-07-10 | @paid
+1931-12-21 | @sold
+
+= san-diego-acr-6 d2
+1904-04-28 | @launch Union Iron Works, San Francisco
+1907-08-01 | @commission
+1914-09-01 | Renamed from California to San Diego | Von California in San Diego umbenannt
+1918-07-19 | Sunk off Fire Island | Vor Fire Island versenkt
+
+= memphis-acr-10 d7
+1904-12-03 | @launch William Cramp, Philadelphia
+1906-07-17 | @commission
+1916-05-25 | Renamed from Tennessee to Memphis | Von Tennessee in Memphis umbenannt
+1916-08-29 | Thrown ashore at Santo Domingo | Vor Santo Domingo an Land geworfen
+
+= marblehead d4
+1923-10-09 | @launch William Cramp, Philadelphia
+1924-09-08 | @commission
+1942-02-04 | Badly damaged by bombs in the Java Sea | In der Javasee von Bomben schwer beschädigt
+1942-05-04 | Reaches New York by way of Ceylon and South Africa | Erreicht über Ceylon und Südafrika New York
+1944-08-15 | Shells the coast of southern France | Beschießt die Küste Südfrankreichs
+1945 | @stars 2
+1945-11-01 | @paid
+
+= salt-lake-city d6
+1929-01-23 | @launch New York Shipbuilding, Camden
+1929-12-11 | @commission
+1942-10-11 | In the night battle off Cape Esperance | In der Nachtschlacht vor Kap Esperance
+1943-03-26 | Lies dead in the water off the Komandorski Islands | Liegt bei den Kommandeurinseln bewegungslos im Wasser
+1945 | @stars 11
+1948-05-25 | Sunk as a target | Als Zielschiff versenkt
+
+= savannah d6
+1937-05-08 | @launch New York Shipbuilding, Camden
+1938-03-10 | @commission
+1942-11-08 | Covers the landing in Morocco | Deckt die Landung in Marokko
+1943-09-11 | Hit by a guided bomb off Salerno | Vor Salerno von einer Lenkbombe getroffen
+1945 | @stars 3
+1947-02-03 | @paid
+1959-03-01 | @struck
+
+= nashville d5
+1937-10-02 | @launch New York Shipbuilding, Camden
+1938-06-06 | @commission
+1942-04-18 | Sinks a picket boat during the raid on Tokyo | Versenkt beim Angriff auf Tokio ein Wachboot
+1944-12-13 | Hit by a kamikaze off Negros | Vor Negros von einem Kamikaze getroffen
+1945 | @stars 10
+1946-06-24 | @paid
+1951-01-09 | Sold to Chile | An Chile verkauft
+
+= boise d1
+1936-12-03 | @launch Newport News Shipbuilding
+1938-08-12 | @commission
+1942-10-11 | Badly hit in the battle of Cape Esperance | In der Schlacht vor Kap Esperance schwer getroffen
+1943-07-10 | Shells the coast at the landing in Sicily | Beschießt bei der Landung auf Sizilien die Küste
+1944-10-25 | In the battle of Surigao Strait | In der Schlacht in der Straße von Surigao | american-nhc
+1945 | @stars 11
+1946-07-01 | @paid
+1951-01-11 | Sold to Argentina | An Argentinien verkauft
+
+= canberra-ca-70 d2
+1943-04-19 | @launch Bethlehem Steel, Quincy
+1943-10-14 | @commission
+1944-10-13 | Hit by an aerial torpedo off Formosa | Vor Formosa von einem Lufttorpedo getroffen
+1945 | @stars 7
+1956-06 | Back in service as a missile cruiser | Als Raketenkreuzer wieder in Dienst | american-nhc
+1970-02 | @paid | american-nhc
+1980-07 | @sold | american-nhc
+
+= pittsburgh-ca-72 d5
+1944-02-22 | @launch Bethlehem Steel, Quincy
+1944-10-10 | @commission
+1945-03-19 | Tows the burning carrier Franklin | Schleppt den brennenden Träger Franklin
+1945-06-05 | Loses her bow in a typhoon | Verliert in einem Taifun den Bug
+1945 | @stars 2
+1956-08 | @paid | american-nhc
+
+= little-rock d4
+1944-08-27 | @launch William Cramp, Philadelphia
+1945-06-17 | @commission
+1960-06 | Back in service as a missile cruiser | Als Raketenkreuzer wieder in Dienst | american-nhc
+1976-11 | @paid | american-nhc
+1977-06 | Becomes a museum in Buffalo | Wird Museum in Buffalo | american-nhc
+
+= fanning-dd-37 d2
+1912-01-11 | @launch Newport News
+1912-06-21 | @commission
+1917-11-17 | Sinks the German submarine U 58 with the Nicholson and takes the crew prisoner | Versenkt mit der Nicholson das deutsche U-Boot U 58 und nimmt die Besatzung gefangen
+1924-06-07 | Lent to the Coast Guard against rum runners | Gegen Alkoholschmuggler an die Küstenwache verliehen
+1934-05-02 | @sold
+
+= jacob-jones-dd-61 d3
+1915-05-29 | @launch Camden, New York Shipbuilding
+1916-02-10 | @commission
+1917-10-19 | Saves 305 men of the British cruiser Orama | Rettet 305 Mann des britischen Kreuzers Orama
+1917-12-06 | Torpedoed by U 53 off the Scilly Isles, 64 dead | Vor den Scilly-Inseln von U 53 torpediert, 64 Tote
+
+= greer d3
+1918-08-01 | @launch Philadelphia, William Cramp
+1918-12-31 | @commission
+1941-09-04 | Exchange of torpedoes and depth charges with U 652 off Iceland | Torpedos und Wasserbomben im Gefecht mit U 652 vor Island
+1943-10-15 | Rams and sinks the American patrol yacht Moonstone by accident | Rammt und versenkt durch einen Unfall die amerikanische Patrouillenjacht Moonstone
+1945-07-19 | @paid
+1945-11-30 | @sold
+1945 | @stars 1
+
+= roper d6
+1918-08-17 | @launch Philadelphia, William Cramp
+1919-02-15 | @commission
+1942-04-14 | Sinks the German submarine U 85 off North Carolina | Versenkt vor North Carolina das deutsche U-Boot U 85
+1945-05-25 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945-09-15 | @paid
+1945-10-11 | @struck
+1945 | @stars 4
+
+= borie d1
+1919-10-04 | @launch Philadelphia, William Cramp
+1920-03-24 | @commission
+1943-11-01 | Rams and sinks the German submarine U 405 | Rammt und versenkt das deutsche U-Boot U 405
+1943-11-02 | Sunk by the Barry, too badly damaged to be towed | Von der Barry versenkt, zu schwer beschädigt zum Abschleppen
+1945 | @stars 3
+
+= edsall-dd-219 d2
+1920-07-29 | @launch Philadelphia, William Cramp
+1920-11-26 | @commission
+1942-01-20 | Helps three Australian corvettes to sink the submarine I-124 off Darwin | Hilft drei australischen Korvetten, vor Darwin das U-Boot I-124 zu versenken
+1942-02-27 | Saves 177 men of the Langley | Rettet 177 Mann der Langley
+1942-03-01 | Sunk south of Java after a fight against battleships | Südlich von Java nach einem Kampf gegen Schlachtschiffe versenkt
+1945 | @stars 2
+
+= stewart-dd-224 d6
+1920-03-04 | @launch Philadelphia, William Cramp
+1920-09-15 | @commission
+1942-02-20 | Badly damaged in the battle of Badung Strait | In der Schlacht in der Badungstraße schwer beschädigt
+1942-03-02 | Scuttled with her dock at Surabaya | In Surabaya mit ihrem Dock versenkt
+1943-02 | Raised by the Japanese, later Patrol Boat No. 102 | Von den Japanern gehoben, später Patrouillenboot 102
+1945-10-29 | Back in the American navy at Kure | In Kure wieder in der amerikanischen Marine
+1945 | @stars 2
+1946-05-24 | Sunk as a target off San Francisco | Vor San Francisco als Zielschiff versenkt
+
+= reuben-james-dd-245 d6
+1919-10-04 | @launch Camden, New York Shipbuilding
+1920-09-24 | @commission
+1941-10-31 | Torpedoed by U 552, the first American warship lost in the war | Von U 552 torpediert, das erste im Krieg verlorene amerikanische Kriegsschiff
+
+= shaw-dd-373 d6
+1935-10-28 | @launch Philadelphia Navy Yard
+1936-09-18 | @commission
+1941-12-07 | Her forward magazine blows up in dock at Pearl Harbor | Ihre vordere Munitionskammer explodiert im Dock in Pearl Harbor
+1942-10-26 | In the battle of the Santa Cruz Islands, sinks the crippled Porter | In der Schlacht bei den Santa-Cruz-Inseln, versenkt die verlorene Porter
+1945-10-02 | @paid
+1945 | @stars 11
+1946-07 | @scrap
+
+= kearny d3
+1940-03-09 | @launch Kearny, Federal Shipbuilding
+1940-09-13 | @commission
+1941-10-17 | Torpedoed by U 568 off Iceland, eleven dead | Vor Island von U 568 torpediert, elf Tote
+1945 | @stars 3
+1946-03-07 | @paid
+
+= corry d2
+1941-07-28 | @launch Charleston Navy Yard
+1941-12-18 | @commission
+1944-03-17 | Helps to sink the German submarine U 801 and saves 47 men | Hilft, das deutsche U-Boot U 801 zu versenken, und rettet 47 Mann
+1944-06-06 | Breaks in two and sinks off Utah Beach | Zerbricht und sinkt vor dem Strand Utah
+1945 | @stars 4
+
+= obannon d5
+1942-02-19 | @launch Bath Iron Works, Maine
+1942-06-26 | @commission
+1942-11-13 | Fights the battleship Hiei off Guadalcanal | Kämpft vor Guadalcanal gegen das Schlachtschiff Hiei
+1943-07-06 | In the battle of Kula Gulf | In der Schlacht im Golf von Kula
+1943-10-07 | In the night battle off Vella Lavella | In der Nachtschlacht vor Vella Lavella
+1945 | @stars 17
+
+= kidd d3
+1943-02-28 | @launch Kearny, Federal Shipbuilding
+1943-04-23 | @commission
+1945-04-11 | Hit by a kamikaze off Okinawa, 38 dead | Vor Okinawa von einem Kamikaze getroffen, 38 Tote
+1945 | @stars 4
+1946-12-10 | @reserve
+1964-06-19 | @paid
+1982 | Towed to Baton Rouge as a museum ship | Als Museumsschiff nach Baton Rouge geschleppt | american-nps
+
+= the-sullivans d7
+1943-02-06 | Renamed from Putnam to The Sullivans while still building | Noch im Bau von Putnam in The Sullivans umbenannt
+1943-04-04 | @launch San Francisco, Bethlehem Steel
+1943-09-30 | @commission
+1944-10-14 | Guards the torpedoed cruisers Canberra and Houston off Formosa | Schützt vor Formosa die torpedierten Kreuzer Canberra und Houston
+1945 | @stars 9
+1946-01-10 | @paid
+1965-01-07 | Taken out of service for good | Endgültig außer Dienst gestellt | american-sull
+1977 | Given to Buffalo as a memorial | Buffalo als Denkmal übergeben | american-sull
+
+= william-d-porter d8
+1942-09-27 | @launch Orange, Texas, Consolidated Steel
+1943-07-06 | @commission
+1943-11-14 | Fires a torpedo at the Iowa with President Roosevelt on board by mistake | Schießt versehentlich einen Torpedo auf die Iowa mit Präsident Roosevelt an Bord
+1945-06-10 | Sunk off Okinawa by a kamikaze that exploded beneath her, no dead | Vor Okinawa von einem Kamikaze versenkt, der unter ihr explodierte, keine Toten
+1945 | @stars 4
+
+= cassin-young d2
+1943-09-12 | @launch San Pedro, Bethlehem Steel
+1943-12-31 | @commission
+1945-04-12 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945-07-30 | Hit again off Okinawa, 22 dead | Vor Okinawa erneut getroffen, 22 Tote
+1945 | @stars 4
+1946-05-28 | @reserve
+1960-04-29 | @paid
+
+= laffey-dd-724 d4
+1943-11-21 | @launch Bath Iron Works, Maine
+1944-02-08 | @commission
+1944-06-06 | Off Utah Beach on D-Day | Am D-Day vor dem Strand Utah
+1945-04-16 | Survives the attack of 22 aircraft off Okinawa, 32 dead | Übersteht vor Okinawa den Angriff von 22 Flugzeugen, 32 Tote | american-patriots
+1945 | @stars 5
+1975 | Taken out of service | Außer Dienst gestellt | american-patriots
+
+= hugh-w-hadley d3
+1944-07-16 | @launch San Pedro, Bethlehem Steel
+1944-11-25 | @commission
+1945-05-11 | Shoots down 23 aircraft off Okinawa and is badly hit | Schießt vor Okinawa 23 Flugzeuge ab und wird schwer getroffen
+
+= buckley d1
+1943-01-09 | @launch Hingham, Bethlehem Steel
+1943-04-30 | @commission
+1944-05-06 | Rams and sinks the German submarine U 66 | Rammt und versenkt das deutsche U-Boot U 66
+1945-04-19 | Sinks a German submarine with the Reuben James | Versenkt mit der Reuben James ein deutsches U-Boot
+1945 | @stars 3
+1946-07-03 | @paid
+
+= england d2
+1943-09-26 | @launch San Francisco, Bethlehem Steel
+1943-12-10 | @commission
+1944-05-19 | Sinks the submarine I-16, the first of six in twelve days | Versenkt das U-Boot I-16, das erste von sechs in zwölf Tagen
+1944-05-31 | Shares in sinking the sixth, Ro-105 | Beteiligt am Untergang des sechsten, Ro-105
+1945-05-09 | Hit by a kamikaze off Okinawa, 37 dead | Vor Okinawa von einem Kamikaze getroffen, 37 Tote
+1945-10-15 | @paid
+1945 | @stars 10
+1946-11-26 | @sold
+
+= stewart-de-238 d6
+1942-11-22 | @launch Houston, Brown Shipbuilding
+1943-05-31 | @commission
+1972-10-01 | @struck
+
+= mason d4
+1943-11-17 | @launch Boston Navy Yard
+1944-03-20 | @commission
+1944-09-19 | Leaves New York with convoy NY 119 and meets heavy storms | Verlässt New York mit dem Geleitzug NY 119 und gerät in schwere Stürme | american-ww2
+1945-10 | Taken out of service | Außer Dienst gestellt | american-ww2
+1947 | @sold | american-ww2
+
+= slater d6
+1944-02-13 | @launch Tampa Shipbuilding
+1944-05-01 | @commission
+1951-03-01 | Handed over to Greece as the Aetos | Als Aetos an Griechenland übergeben
+1993-08 | Reaches New York from Crete | Erreicht von Kreta aus New York | american-slater
+1997 | Moves to Albany as a museum ship | Als Museumsschiff nach Albany verlegt | american-slater
+
+= bainbridge-dd-1 d1
+1901-08-27 | @launch Philadelphia, Neafie & Levy
+1902-11-24 | @commission
+1919-07-03 | @paid
+1920-01-03 | @sold
+
+= chauncey d2
+1901-10-26 | @launch Philadelphia, Neafie & Levy
+1902-11-20 | @commission
+1917-11-19 | Rammed at night by the steamer Rose west of Gibraltar and sunk, 21 dead | Nachts westlich von Gibraltar vom Dampfer Rose gerammt und gesunken, 21 Tote
+
+= barry-dd-2 d1
+1902-03-22 | @launch Philadelphia, Neafie & Levy
+1902-11-24 | @commission
+1919-06-28 | @paid
+1920-01-03 | @sold
+
+= dale-dd-4 d2
+1900-07-24 | @launch Richmond, Virginia, William R. Trigg
+1903-02-13 | @commission
+1919-07-09 | @paid
+1920-01-03 | @sold
+
+= decatur d2
+1900-09-26 | @launch Richmond, Virginia, William R. Trigg
+1902-05-19 | @commission
+1919-06-20 | @paid
+1920-01-03 | @sold
+
+= paulding d5
+1910-04-12 | @launch Bath Iron Works, Maine
+1910-09-29 | @commission
+1919-08 | @paid
+1934-06-28 | @struck
+
+= trippe-dd-33 d7
+1910-12-20 | @launch Bath Iron Works, Maine
+1911-03-23 | @commission
+1931-04-15 | @paid
+1934-07-05 | @struck
+
+= ammen d1
+1910-09-20 | @launch Camden, New York Shipbuilding
+1911-05-23 | @commission
+1919-12-11 | @paid
+1934 | Broken up | Abgebrochen
+
+= beale-dd-40 d1
+1912-04-30 | @launch Philadelphia, William Cramp
+1912-08-30 | @commission
+1934 | Broken up | Abgebrochen
+
+= jenkins-dd-42 d3
+1912-04-29 | @launch Bath Iron Works, Maine
+1912-06-15 | @commission
+1919-10-31 | @paid
+1935 | Broken up | Abgebrochen
+
+= henley-dd-39 d3
+1912-04-03 | @launch Quincy, Fore River
+1912-12-06 | @commission
+1919-12-12 | @paid
+
+= drayton-dd-23 d2
+1910-08-22 | @launch Bath Iron Works, Maine
+1910-10-29 | @commission
+1919-11-17 | @paid
+1935-06-28 | @sold
+
+= warrington-dd-30 d8
+1910-06-18 | @launch Philadelphia, William Cramp
+1911-03-20 | @commission
+1920-01-31 | @paid
+1935-03-20 | @struck
+
+= cassin-dd-43 d2
+1913-05-20 | @launch Bath Iron Works, Maine
+1913-08-09 | @commission
+1922-06-07 | @paid
+1934-08-22 | @sold
+
+= cummings-dd-44 d2
+1913-08-06 | @launch Bath Iron Works, Maine
+1913-09-19 | @commission
+1922-06-23 | @paid
+1934-08-22 | @sold
+
+= obrien-dd-51 d5
+1914-07-20 | @launch Philadelphia, William Cramp
+1915-05-22 | @commission
+1922-06-09 | @paid
+1935-04-23 | @sold
+
+= nicholson-dd-52 d5
+1914-08-19 | @launch Philadelphia, William Cramp
+1915-04-30 | @commission
+1922-05-26 | @paid
+1936-06-30 | @sold
+
+= mcdougal d4
+1914-04-22 | @launch Bath Iron Works, Maine
+1914-06-16 | @commission
+1922-05-26 | @paid
+1934-08-22 | @sold
+
+= cushing-dd-55 d2
+1915-01-16 | @launch Quincy, Fore River
+1915-08-21 | @commission
+1920-08-07 | @paid
+1936-06-30 | @sold
+
+= ericsson d2
+1914-08-22 | @launch Camden, New York Shipbuilding
+1915-08-14 | @commission
+1922-06-16 | @paid
+1934-08-22 | @sold
+
+= tucker-dd-57 d7
+1915-05-04 | @launch Quincy, Fore River
+1916-04-11 | @commission
+1921-05-16 | @paid
+1936-12-10 | @sold
+
+= conyngham-dd-58 d2
+1915-07-08 | @launch Philadelphia, William Cramp
+1916-01-21 | @commission
+1922-06-23 | @paid
+1934-08-22 | @sold
+
+= porter-dd-59 d5
+1915-08-26 | @launch Philadelphia, William Cramp
+1916-04-17 | @commission
+1922-06-23 | @paid
+1934-08-22 | @sold
+
+= wadsworth d8
+1915-04-29 | @launch Bath Iron Works, Maine
+1915-07-23 | @commission
+1936-06-30 | @sold
+1936-08 | Broken up | Abgebrochen
+
+= wainwright-dd-62 d8
+1915-06-12 | @launch Camden, New York Shipbuilding
+1916-05-12 | @commission
+1934-07-05 | @struck
+
+= sampson-dd-63 d6
+1916-03-04 | @launch Quincy, Fore River
+1916-06-27 | @commission
+1921-06-15 | @paid
+1936-09-08 | @sold
+
+= davis-dd-65 d2
+1916-08-15 | @launch Bath Iron Works, Maine
+1916-10-05 | @commission
+1922-06-20 | @paid
+1934-08-22 | @sold
+
+= allen d1
+1916-12-05 | @launch Bath Iron Works, Maine
+1917-01-24 | @commission
+1941-12-07 | At Pearl Harbor during the attack, the oldest American destroyer of the war | Beim Angriff in Pearl Harbor, der älteste amerikanische Zerstörer des Krieges
+1945-10-15 | @paid
+1945 | @stars 1
+1946-09-26 | @sold
+
+= shaw-dd-68 d6
+1916-12-09 | @launch Mare Island Navy Yard, California
+1917-04-09 | @commission
+1922-06-21 | @paid
+1934-08-22 | @sold
+
+= wickes d8
+1918-06-25 | @launch Bath Iron Works, Maine
+1918-07-31 | @commission
+1940-10-23 | Handed over to Britain as the Montgomery | Als Montgomery an Großbritannien übergeben
+1945 | @stars 1
+
+= little-dd-79 d4
+1917-11-11 | @launch Quincy, Fore River
+1918-04-06 | @commission
+1942-09-05 | Sunk by Japanese destroyers off Guadalcanal | Vor Guadalcanal von japanischen Zerstörern versenkt
+1945 | @stars 2
+
+= gregory d3
+1918-01-27 | @launch Quincy, Fore River
+1918-06-01 | @commission
+1942-09-05 | Sunk by Japanese destroyers off Guadalcanal beside the Little | Vor Guadalcanal neben der Little von japanischen Zerstörern versenkt
+1945 | @stars 2
+
+= stringham d6
+1918-03-30 | @launch Quincy, Fore River
+1918-07-02 | @commission
+1945-12-05 | @struck
+1945 | @stars 9
+1946-03 | Broken up | Abgebrochen
+
+= colhoun-dd-85 d2
+1918-02-21 | @launch Quincy, Fore River
+1918-06-13 | @commission
+1942-08-30 | Sunk by bombs off Guadalcanal | Vor Guadalcanal durch Bomben versenkt
+1945 | @stars 1
+
+= mckean d4
+1918-07-04 | @launch San Francisco, Union Iron Works
+1919-02-25 | @commission
+1943-11-17 | Sunk by an aerial torpedo off Bougainville | Vor Bougainville von einem Lufttorpedo versenkt
+1945 | @stars 4
+
+= gamble d3
+1918-05-11 | @launch Newport News
+1918-11-29 | @commission
+1945-02-18 | Crippled by two bombs off Iwo Jima | Vor Iwojima von zwei Bomben schwer beschädigt
+1945 | @stars 7
+
+= montgomery d4
+1918-03-23 | @launch Newport News
+1918-07-26 | @commission
+1944-10-17 | Strikes a mine off Ngulu and is not repaired | Läuft vor Ngulu auf eine Mine und wird nicht mehr repariert
+1945-04-23 | @paid
+1945 | @stars 4
+1946-03-11 | @sold
+
+= jacob-jones-dd-130 d3
+1918-11-20 | @launch Camden, New York Shipbuilding
+1919-10-20 | @commission
+1942-02-28 | Torpedoed by U 578 off Delaware Bay, only eleven men survive | Vor der Delaware-Bucht von U 578 torpediert, nur elf Mann überleben
+
+= dickerson d2
+1919-03-12 | @launch Camden, New York Shipbuilding
+1919-09-03 | @commission
+1945-04-02 | Hit by a kamikaze off Okinawa, sunk at sea two days later | Vor Okinawa von einem Kamikaze getroffen, zwei Tage später auf See versenkt
+1945-04-04 | Sunk by kamikazes | Von Kamikaze versenkt
+1945 | @stars 6
+
+= leary d4
+1918-12-18 | @launch Camden, New York Shipbuilding
+1919-12-05 | @commission
+1943-12-24 | Torpedoed by a German submarine in the North Atlantic | Im Nordatlantik von einem deutschen U-Boot torpediert
+1945 | @stars 1
+
+= schenck d6
+1919-04-23 | @launch Camden, New York Shipbuilding
+1919-10-30 | @commission
+1945 | @stars 1
+1946-05-17 | @paid
+1946-11-25 | @sold
+
+= palmer d5
+1918-08-18 | @launch Quincy, Fore River
+1918-11-22 | @commission
+1945-01-07 | Sunk by bombs in Lingayen Gulf while sweeping mines | Im Golf von Lingayen beim Minenräumen durch Bomben versenkt
+1945 | @stars 5
+
+= buchanan-dd-131 d1
+1919-01-02 | @launch Bath Iron Works, Maine
+1919-01-20 | @commission
+1940-09-09 | Handed over to Britain as the Campbeltown | Als Campbeltown an Großbritannien übergeben
+1942-03-28 | As the British Campbeltown rams the dock gate of Saint-Nazaire and blows it up | Rammt als britische Campbeltown das Docktor von Saint-Nazaire und sprengt es
+
+= breese d1
+1918-05-11 | @launch Newport News
+1918-10-23 | @commission
+1946-01-15 | @paid
+1946-05-16 | @sold
+
+= upshur d7
+1918-07-04 | @launch Philadelphia, William Cramp
+1918-12-23 | @commission
+1947-09-26 | @sold
+1948-04 | Broken up | Abgebrochen
+
+= bernadou d1
+1918-11-07 | @launch Philadelphia, William Cramp
+1919-05-19 | @commission
+1945-07-17 | @paid
+1945-11-30 | @sold
+1945 | @stars 5
+
+= cole d2
+1919-01-11 | @launch Philadelphia, William Cramp
+1919-06-19 | @commission
+1945-11-01 | @paid
+1945 | @stars 3
+1947-10-06 | @sold
+
+= dallas d2
+1919-05-31 | @launch Newport News
+1920-10-29 | @commission
+1945-07-28 | @paid
+1945-11-30 | @sold
+1945 | @stars 4
+
+= chandler d2
+1919-03-19 | @launch Philadelphia, William Cramp
+1919-09-05 | @commission
+1945-11-21 | @paid
+1945 | @stars 8
+1946-11-18 | @sold
+
+= southard d6
+1919-03-31 | @launch Philadelphia, William Cramp
+1919-09-24 | @commission
+1945-10-09 | Driven onto a reef off Okinawa by a typhoon and lost | Vor Okinawa von einem Taifun auf ein Riff getrieben und verloren
+1945-12-05 | @paid
+1945 | @stars 10
+
+= hovey d3
+1919-04-26 | @launch Philadelphia, William Cramp
+1919-10-02 | @commission
+1945-01-07 | Sunk by an aerial torpedo in Lingayen Gulf | Im Golf von Lingayen von einem Lufttorpedo versenkt
+1945 | @stars 8
+
+= long d4
+1919-04-26 | @launch Philadelphia, William Cramp
+1919-10-20 | @commission
+1945-01-06 | Hit by a kamikaze in Lingayen Gulf and lost | Im Golf von Lingayen von einem Kamikaze getroffen und verloren
+1945 | @stars 9
+
+= john-d-edwards d3
+1919-10-18 | @launch Philadelphia, William Cramp
+1920-04-06 | @commission
+1945-07-28 | @paid
+1945 | @stars 3
+1946-01 | @sold
+
+= parrott d5
+1919-11-25 | @launch Philadelphia, William Cramp
+1920-05-11 | @commission
+1944-05-02 | Sunk after a collision | Nach einer Kollision gesunken
+1945 | @stars 2
+1947-04-05 | @sold
+
+= bulmer d1
+1920-01-22 | @launch Philadelphia, William Cramp
+1920-08-16 | @commission
+1945 | @stars 2
+1946-08-16 | @paid
+1947-02-19 | @sold
+
+= pope-dd-225 d5
+1920-03-23 | @launch Philadelphia, William Cramp
+1920-10-27 | @commission
+1942-03-01 | Sunk by dive bombers in the Java Sea | In der Javasee von Sturzkampfbombern versenkt
+1945 | @stars 2
+
+= peary d5
+1920-04-06 | @launch Philadelphia, William Cramp
+1920-10-22 | @commission
+1942-02-19 | Sunk in the air raid on Darwin | Beim Luftangriff auf Darwin versenkt
+1945 | @stars 1
+
+= pillsbury-dd-227 d5
+1920-08-03 | @launch Philadelphia, William Cramp
+1920-12-15 | @commission
+1942-03 | Sunk by Japanese warships south of Java with her whole crew | Südlich von Java von japanischen Kriegsschiffen mit der ganzen Besatzung versenkt
+1945 | @stars 2
+
+= john-d-ford d3
+1920-09-02 | @launch Philadelphia, William Cramp
+1920-12-30 | @commission
+1945-11-02 | @paid
+1945 | @stars 4
+1947-10-05 | @sold
+
+= truxtun d7
+1920-09-28 | @launch Philadelphia, William Cramp
+1921-02-16 | @commission
+1942-02-18 | Driven ashore at Newfoundland in a storm and lost | Im Sturm an der Küste Neufundlands gestrandet und verloren
+
+= paul-jones d5
+1920-09-30 | @launch Philadelphia, William Cramp
+1921-04-19 | @commission
+1945-11-05 | @paid
+1945 | @stars 2
+1947-10-05 | @sold
+
+= sturtevant d6
+1920-07-29 | @launch Camden, New York Shipbuilding
+1920-09-21 | @commission
+1942-04-26 | Strikes American mines off Key West and sinks | Läuft vor Key West auf amerikanische Minen und sinkt
+
+= bainbridge-dd-246 d1
+1920-06-12 | @launch Camden, New York Shipbuilding
+1921-02-09 | @commission
+1945-07-21 | @paid
+1945-11-30 | @sold
+1945 | @stars 1
+
+= barry-dd-248 d1
+1920-10-28 | @launch Camden, New York Shipbuilding
+1920-12-28 | @commission
+1945-05-25 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945-06-21 | @paid
+1945 | @stars 4
+
+= belknap d1
+1919-01-14 | @launch Quincy, Fore River
+1919-04-28 | @commission
+1945-08-04 | @paid
+1945-11-30 | @sold
+1945 | @stars 3
+
+= thornton d7
+1919-03-02 | @launch Squantum, Bethlehem Shipbuilding
+1919-07-15 | @commission
+1945-04-05 | Damaged beyond repair in a collision | Bei einer Kollision irreparabel beschädigt
+1945-05-02 | @paid
+1945 | @stars 3
+
+= delphy d2
+1918-07-18 | @launch Squantum, Bethlehem Shipbuilding
+1918-11-30 | @commission
+1923-09-08 | Leads a column of destroyers onto the rocks of Honda Point, California; seven are lost | Führt eine Kolonne von Zerstörern auf die Felsen von Honda Point in Kalifornien, sieben gehen verloren
+
+= wasmuth d8
+1920-09-15 | @launch Mare Island Navy Yard, California
+1921-12-16 | @commission
+1942-12-29 | Two of her own depth charges break loose in a storm in the Aleutians and tear her apart | Zwei ihrer eigenen Wasserbomben reißen sich vor den Aleuten im Sturm los und zerreißen sie
+1945 | @stars 1
+
+= perry d5
+1921-10-29 | @launch Mare Island Navy Yard, California
+1922-08-07 | @commission
+1944-09-13 | Strikes a mine off Peleliu and sinks | Läuft vor Peleliu auf eine Mine und sinkt
+1945 | @stars 6
+
+= noa d5
+1919-06-28 | @launch Norfolk Navy Yard
+1921-02-15 | @commission
+1944-09-12 | Rammed by the destroyer Fullam off Peleliu and sunk | Vor Peleliu vom Zerstörer Fullam gerammt und gesunken
+1945 | @stars 5
+
+= alden d1
+1919-06-07 | @launch Philadelphia, William Cramp
+1919-11-24 | @commission
+1945-07-20 | @paid
+1945-11-30 | @sold
+1945 | @stars 3
+
+= barker d1
+1919-09-11 | @launch Philadelphia, William Cramp
+1919-12-27 | @commission
+1945-07-18 | @paid
+1945-11-30 | @sold
+1945 | @stars 2
+
+= clemson d2
+1918-09-05 | @launch Newport News
+1919-12-29 | @commission
+1945-10-12 | @paid
+1945 | @stars 9
+1946-11-21 | @sold
+
+= farragut d2
+1934-03-15 | @launch Quincy, Bethlehem Steel
+1934-06-18 | @commission
+1945-10-23 | @paid
+1945 | @stars 14
+1947-08-14 | @sold
+
+= dewey d2
+1934-07-28 | @launch Bath Iron Works, Maine
+1934-10-04 | @commission
+1945-10-19 | @paid
+1945 | @stars 13
+1946-12-20 | @sold
+
+= hull d3
+1934-01-31 | @launch New York Navy Yard
+1935-01-11 | @commission
+1944-12-18 | Capsizes in a typhoon in the Philippine Sea | Kentert in einem Taifun in der Philippinensee
+1945 | @stars 10
+
+= macdonough d4
+1934-08-22 | @launch Boston Navy Yard
+1935-03-15 | @commission
+1945-10-22 | @paid
+1945 | @stars 13
+1946-12-20 | @sold
+
+= worden d8
+1934-10-27 | @launch Bremerton, Puget Sound Navy Yard
+1935-01-15 | @commission
+1943-01-12 | Driven onto the rocks of Amchitka in the Aleutians and lost | Auf den Aleuten an die Felsen von Amchitka getrieben und verloren
+1945 | @stars 4
+
+= dale-dd-353 d2
+1935-01-23 | @launch New York Navy Yard
+1935-06-17 | @commission
+1945-10-16 | @paid
+1945 | @stars 12
+1946-12-20 | @sold
+
+= aylwin d1
+1934-07-10 | @launch Philadelphia Navy Yard
+1935-03-01 | @commission
+1945-10-06 | @paid
+1945 | @stars 13
+1946-12-20 | @sold
+
+= porter-dd-356 d5
+1935-12-12 | @launch Camden, New York Shipbuilding
+1936-08-25 | @commission
+1942-10-26 | Torpedoed in the battle of the Santa Cruz Islands and sunk | In der Schlacht bei den Santa-Cruz-Inseln torpediert und versenkt
+1945 | @stars 1
+
+= selfridge d6
+1936-04-18 | @launch Camden, New York Shipbuilding
+1936-11-25 | @commission
+1945-10-15 | @paid
+1945-11-01 | @struck
+1945 | @stars 4
+
+= moffett d4
+1935-12-11 | @launch Quincy, Bethlehem Steel
+1936-08-28 | @commission
+1945-11-02 | @paid
+1945 | @stars 2
+1947-05-16 | @sold
+
+= somers-dd-381 d6
+1937-03-13 | @launch Kearny, Federal Shipbuilding
+1937-12-01 | @commission
+1945-10-28 | @paid
+1945 | @stars 2
+1947-01-28 | @struck
+
+= warrington-dd-383 d8
+1937-05-15 | @launch Kearny, Federal Shipbuilding
+1938-02-09 | @commission
+1944-09-13 | Sinks in a hurricane off the Bahamas, 73 of 321 men are saved | Sinkt vor den Bahamas in einem Hurrikan, 73 von 321 Mann werden gerettet
+1945 | @stars 2
+
+= sampson-dd-394 d6
+1938-04-16 | @launch Bath Iron Works, Maine
+1938-08-19 | @commission
+1945-11-01 | @paid
+1945 | @stars 1
+1946-03-29 | @sold
+
+= davis-dd-395 d2
+1938-07-30 | @launch Bath Iron Works, Maine
+1938-11-09 | @commission
+1945-10-19 | @paid
+1945 | @stars 1
+1947-11-24 | @sold
+
+= jouett d3
+1938-09-24 | @launch Bath Iron Works, Maine
+1939-01-25 | @commission
+1945-11-01 | @paid
+1945 | @stars 3
+1946 | Broken up | Abgebrochen
+
+= mahan d4
+1935-10-15 | @launch Staten Island, Bethlehem Steel
+1936-09-18 | @commission
+1944-12-07 | Hit by three kamikazes in Ormoc Bay and sunk | In der Bucht von Ormoc von drei Kamikaze getroffen und versenkt
+1945 | @stars 5
+
+= cummings-dd-365 d2
+1935-12-11 | @launch Staten Island, United Shipyards
+1936-11-25 | @commission
+1945-12-14 | @paid
+1945 | @stars 7
+1947-07-17 | @sold
+
+= drayton-dd-366 d2
+1936-03-26 | @launch Bath Iron Works, Maine
+1936-09-01 | @commission
+1945-10-09 | @paid
+1945 | @stars 11
+1946-12-20 | @sold
+
+= lamson d4
+1936-06-17 | @launch Bath Iron Works, Maine
+1936-10-21 | @commission
+1945 | @stars 5
+1946-07-02 | Sunk in the atomic tests at Bikini | Bei den Atomversuchen vor Bikini versenkt
+
+= flusser d2
+1935-09-28 | @launch Kearny, Federal Shipbuilding
+1936-10-01 | @commission
+1945 | @stars 8
+1946-12-16 | @paid
+1948-01-06 | @sold
+
+= reid d6
+1936-01-11 | @launch Kearny, Federal Shipbuilding
+1936-11-02 | @commission
+1944-12-11 | Hit by kamikazes off Leyte and sunk within minutes | Vor Leyte von Kamikaze getroffen und binnen Minuten gesunken
+1945 | @stars 7
+
+= case d2
+1935-09-14 | @launch Boston Navy Yard
+1936-09-15 | @commission
+1945-12-13 | @paid
+1945 | @stars 7
+1947-12-31 | @sold
+
+= conyngham-dd-371 d2
+1934-09-14 | @launch Boston Navy Yard
+1936-11-04 | @commission
+1945 | @stars 14
+1946-12-20 | @paid
+
+= cassin-dd-372 d2
+1935-10-28 | @launch Philadelphia Navy Yard
+1936-08-21 | @commission
+1941-12-07 | Burns out in dry dock at Pearl Harbor and falls against the Downes | Brennt in Pearl Harbor im Dock aus und kippt gegen die Downes
+1945-12-17 | @paid
+1945 | @stars 6
+1947-11-25 | @sold
+
+= tucker-dd-374 d7
+1936-02-26 | @launch Norfolk Navy Yard
+1936-07-23 | @commission
+1942-08-04 | Strikes a mine at Espiritu Santo and sinks | Läuft vor Espiritu Santo auf eine Mine und sinkt
+1945 | @stars 1
+
+= downes d2
+1936-04-22 | @launch Norfolk Navy Yard
+1937-01-15 | @commission
+1941-12-07 | Burns out in dry dock at Pearl Harbor beside the Cassin | Brennt in Pearl Harbor im Dock neben der Cassin aus
+1945-12-17 | @paid
+1945 | @stars 4
+1947-11-18 | @sold
+
+= cushing-dd-376 d2
+1935-12-31 | @launch Bremerton, Puget Sound Navy Yard
+1936-08-28 | @commission
+1942-11-13 | Leads the American line in the night battle of Guadalcanal and is sunk | Führt in der Nachtschlacht vor Guadalcanal die amerikanische Linie und wird versenkt
+1945 | @stars 3
+
+= perkins d5
+1935-12-31 | @launch Bremerton, Puget Sound Navy Yard
+1936-09-18 | @commission
+1943-11-29 | Rammed by the Australian troopship Duntroon off New Guinea and sunk | Vor Neuguinea vom australischen Truppentransporter Duntroon gerammt und gesunken
+1945 | @stars 4
+
+= smith d6
+1936-02-20 | @launch Mare Island Navy Yard, California
+1936-09-19 | @commission
+1945 | @stars 6
+1946-06-28 | @paid
+1947-02-25 | @struck
+
+= preston d5
+1936-04-22 | @launch Mare Island Navy Yard, California
+1936-10-27 | @commission
+1942-11-14 | Sunk by gunfire in the second night battle of Guadalcanal | In der zweiten Nachtschlacht vor Guadalcanal durch Geschützfeuer versenkt
+1945 | @stars 2
+
+= dunlap d2
+1936-04-18 | @launch Staten Island, United Shipyards
+1937-06-12 | @commission
+1945-12-14 | @paid
+1945 | @stars 6
+1947-12-31 | @sold
+
+= fanning-dd-385 d2
+1936-09-18 | @launch Staten Island, United Shipyards
+1937-10-08 | @commission
+1945-12-14 | @paid
+1945 | @stars 4
+
+= bagley d1
+1936-09-03 | @launch Norfolk Navy Yard
+1937-06-12 | @commission
+1945 | @stars 12
+1946-06-14 | @paid
+1947-10-03 | @sold
+
+= blue d1
+1937-05-27 | @launch Norfolk Navy Yard
+1937-08-14 | @commission
+1942-08-22 | Torpedoed off Guadalcanal by a Japanese destroyer, scuttled the next day | Vor Guadalcanal von einem japanischen Zerstörer torpediert, am nächsten Tag aufgegeben
+1945 | @stars 5
+
+= helm d3
+1937-05-27 | @launch Norfolk Navy Yard
+1937-10-16 | @commission
+1945 | @stars 11
+1946-06-26 | @paid
+1947-10 | @sold
+
+= mugford d4
+1936-10-31 | @launch Boston Navy Yard
+1937-08-16 | @commission
+1945 | @stars 7
+1946-08-29 | @paid
+1948-03-22 | Sunk as a target | Als Zielschiff versenkt
+
+= ralph-talbot d6
+1936-10-31 | @launch Boston Navy Yard
+1937-10-14 | @commission
+1945 | @stars 12
+1946-08-29 | @paid
+1948-03-08 | Sunk as a target | Als Zielschiff versenkt
+
+= henley-dd-391 d3
+1937-01-12 | @launch Mare Island Navy Yard, California
+1937-08-14 | @commission
+1943-10-03 | Torpedoed by a Japanese submarine off New Guinea | Vor Neuguinea von einem japanischen U-Boot torpediert
+1945 | @stars 4
+
+= patterson d5
+1937-05-06 | @launch Bremerton, Puget Sound Navy Yard
+1937-09-22 | @commission
+1945-11-08 | @paid
+1945 | @stars 13
+1947-08-18 | @sold
+
+= jarvis d3
+1937-05-06 | @launch Bremerton, Puget Sound Navy Yard
+1937-10-27 | @commission
+1942-08-09 | Sunk by aircraft south of Guadalcanal with her whole crew | Südlich von Guadalcanal von Flugzeugen mit der ganzen Besatzung versenkt
+1945 | @stars 3
+
+= gridley d3
+1936-12-01 | @launch Quincy, Bethlehem Steel
+1937-06-24 | @commission
+1945 | @stars 10
+1946-04-18 | @paid
+1947-08-20 | @sold
+
+= craven d2
+1937-02-25 | @launch Quincy, Bethlehem Steel
+1937-09-02 | @commission
+1945 | @stars 9
+1946-04-19 | @paid
+1947-10-02 | @sold
+
+= mccall d4
+1937-11-20 | @launch San Francisco, Bethlehem Steel
+1938-06-22 | @commission
+1945-11-30 | @paid
+1945 | @stars 9
+1947-11-17 | @sold
+
+= maury d4
+1938-02-14 | @launch San Francisco, Bethlehem Steel
+1938-08-05 | @commission
+1945-10-19 | @paid
+1945 | @stars 16
+1946-06-13 | @sold
+
+= ellet d2
+1938-06-11 | @launch Kearny, Federal Shipbuilding
+1939-02-17 | @commission
+1945-10-29 | @paid
+1945 | @stars 10
+1947-08-01 | @sold
+
+= lang d4
+1938-08-27 | @launch Kearny, Federal Shipbuilding
+1939-03-30 | @commission
+1945-10-16 | @paid
+1945 | @stars 11
+1947-10-31 | Broken up | Abgebrochen
+
+= mayrant d4
+1938-05-14 | @launch Boston Navy Yard
+1939-09-19 | @commission
+1945 | @stars 3
+1946-08-28 | @paid
+1948-04-04 | Sunk as a target | Als Zielschiff versenkt
+
+= rowan d6
+1938-05-05 | @launch Norfolk Navy Yard
+1939-09-23 | @commission
+1943-09-11 | Torpedoed off Salerno by German boats, 202 dead | Vor Salerno von deutschen Schnellbooten torpediert, 202 Tote
+1945 | @stars 5
+
+= stack d6
+1938-05-05 | @launch Norfolk Navy Yard
+1939-11-20 | @commission
+1945 | @stars 12
+1948-04-24 | Sunk as a target | Als Zielschiff versenkt
+
+= sterett d6
+1938-10-27 | @launch Charleston Navy Yard
+1939-08-15 | @commission
+1945-11-02 | @paid
+1945 | @stars 12
+1947-02-25 | @struck
+
+= wilson d8
+1939-04-12 | @launch Bremerton, Puget Sound Navy Yard
+1939-07-05 | @commission
+1945 | @stars 11
+
+= sims d6
+1939-04-08 | @launch Bath Iron Works, Maine
+1939-08-01 | @commission
+1942-05-07 | Sunk by dive bombers in the Coral Sea | Im Korallenmeer von Sturzkampfbombern versenkt
+1945 | @stars 2
+
+= mustin d4
+1938-12-08 | @launch Newport News
+1939-09-15 | @commission
+1945 | @stars 13
+1946-08-29 | @paid
+1948-04-18 | Sunk as a target | Als Zielschiff versenkt
+
+= obrien-dd-415 d5
+1939-10-20 | @launch Boston Navy Yard
+1940-03-02 | @commission
+1942-10-19 | Breaks in two and sinks, a month after a torpedo hit south of Guadalcanal | Zerbricht und sinkt, einen Monat nach einem Torpedotreffer südlich von Guadalcanal
+1945 | @stars 1
+
+= walke d8
+1939-10-20 | @launch Boston Navy Yard
+1940-04-27 | @commission
+1942-11-15 | Sunk in the second night battle of Guadalcanal | In der zweiten Nachtschlacht vor Guadalcanal versenkt
+1945 | @stars 3
+
+= wainwright-dd-419 d8
+1939-06-01 | @launch Norfolk Navy Yard
+1940-04-15 | @commission
+1945 | @stars 7
+1946-08-29 | @paid
+1948-07-05 | Sunk as a target | Als Zielschiff versenkt
+
+= buck d1
+1939-05-22 | @launch Philadelphia Navy Yard
+1940-05-15 | @commission
+1943-10-09 | Torpedoed by a German submarine off Salerno | Vor Salerno von einem deutschen U-Boot torpediert
+1945 | @stars 3
+
+= roe d6
+1939-06-21 | @launch Charleston Navy Yard
+1940-01-05 | @commission
+1945-10-30 | @paid
+1945 | @stars 6
+1947-08 | @sold
+
+= benson d1
+1939-11-15 | @launch Quincy, Bethlehem Steel
+1940-07-25 | @commission
+1945 | @stars 4
+1946-03-18 | @paid
+1954-02-26 | Handed over to Taiwan | An Taiwan übergeben
+
+= mayo d4
+1940-03-26 | @launch Quincy, Bethlehem Steel
+1940-09-18 | @commission
+1945 | @stars 2
+1946-03-18 | @paid
+
+= gleaves d3
+1939-12-09 | @launch Bath Iron Works, Maine
+1940-06-14 | @commission
+1945 | @stars 5
+1946-05-08 | @paid
+
+= niblack d5
+1940-05-18 | @launch Bath Iron Works, Maine
+1940-08-01 | @commission
+1945 | @stars 5
+1947-06 | @paid
+1968-07-31 | @struck
+
+= lansdale d4
+1939-10-30 | @launch Boston Navy Yard
+1940-09-17 | @commission
+1944-04-20 | Sunk by torpedo aircraft off Algeria | Vor Algerien von Torpedofliegern versenkt
+1945 | @stars 4
+
+= hilary-p-jones d3
+1939-12-14 | @launch Charleston Navy Yard
+1940-09-06 | @commission
+1945 | @stars 4
+1947-02-06 | @paid
+1954-02-26 | Handed over to Taiwan | An Taiwan übergeben
+
+= plunkett d5
+1940-03-07 | @launch Kearny, Federal Shipbuilding
+1940-07-17 | @commission
+1945 | @stars 5
+1946-05-03 | @paid
+1959-02-16 | Handed over to Taiwan | An Taiwan übergeben
+
+= gwin d3
+1940-05-25 | @launch Boston Navy Yard
+1941-01-15 | @commission
+1943-07-13 | Torpedoed in the battle of Kolombangara and sunk | In der Schlacht bei Kolombangara torpediert und versenkt
+1945 | @stars 5
+
+= meredith-dd-434 d4
+1940-04-24 | @launch Boston Navy Yard
+1941-03-01 | @commission
+1942-10-15 | Sunk by aircraft on the way to Guadalcanal | Auf dem Weg nach Guadalcanal von Flugzeugen versenkt
+1945 | @stars 1
+
+= grayson d3
+1940-08-07 | @launch Charleston Navy Yard
+1941-02-14 | @commission
+1945 | @stars 13
+1947-02-04 | @paid
+
+= monssen-dd-436 d4
+1940-05-16 | @launch Bremerton, Puget Sound Navy Yard
+1941-03-14 | @commission
+1942-11-13 | Sunk by gunfire in the night battle of Guadalcanal | In der Nachtschlacht vor Guadalcanal durch Geschützfeuer versenkt
+1945 | @stars 4
+
+= woolsey d8
+1941-02-12 | @launch Bath Iron Works, Maine
+1941-05-07 | @commission
+1945 | @stars 7
+1971-07-01 | @struck
+1974-05-29 | @sold
+
+= nicholson-dd-442 d5
+1940-05-31 | @launch Boston Navy Yard
+1941-06-03 | @commission
+1945 | @stars 10
+1951-01-15 | Handed over to Italy | An Italien übergeben
+
+= ingraham d3
+1941-02-15 | @launch Charleston Navy Yard
+1941-07-17 | @commission
+1942-08-22 | Collides with the tanker Chemung in fog off Nova Scotia, only eleven men survive | Stößt vor Neuschottland im Nebel mit dem Tanker Chemung zusammen, nur elf Mann überleben
+
+= bristol-1940 d1
+1940-07-25 | @launch Kearny, Federal Shipbuilding
+1941-10-22 | @commission
+1943-10-13 | Torpedoed by a German submarine off Algeria | Vor Algerien von einem deutschen U-Boot torpediert
+1945 | @stars 3
+
+= ellyson d2
+1941-07-25 | @launch Kearny, Federal Shipbuilding
+1941-11-28 | @commission
+1954-10-19 | @paid
+1954-10-20 | Handed over to Japan | An Japan übergeben
+
+= emmons d2
+1941-08-23 | @launch Bath Iron Works, Maine
+1941-12-05 | @commission
+1945-04-06 | Hit by five kamikazes off Okinawa | Vor Okinawa von fünf Kamikaze getroffen
+1945 | @stars 4
+
+= laffey-dd-459 d4
+1941-10-30 | @launch San Francisco, Bethlehem Steel
+1942-03-31 | @commission
+1942-11-13 | Fights the battleship Hiei at the closest range off Guadalcanal and blows up | Kämpft vor Guadalcanal aus nächster Nähe gegen das Schlachtschiff Hiei und fliegt in die Luft
+1945 | @stars 3
+
+= aaron-ward d1
+1941-11-22 | @launch Kearny, Federal Shipbuilding
+1942-03-04 | @commission
+1943-04-07 | Sunk by dive bombers off Guadalcanal | Vor Guadalcanal von Sturzkampfbombern versenkt
+1945 | @stars 4
+
+= buchanan-dd-484 d1
+1941-11-22 | @launch Kearny, Federal Shipbuilding
+1942-03-21 | @commission
+1945 | @stars 15
+1946-05-21 | @paid
+1949-04-28 | Handed over to Turkey | An die Türkei übergeben
+
+= duncan d2
+1942-02-20 | @launch Kearny, Federal Shipbuilding
+1942-04-16 | @commission
+1942-10-12 | Sinks after the night battle off Cape Esperance | Sinkt nach der Nachtschlacht vor Kap Esperance
+1945 | @stars 1
+
+= lansdowne d4
+1942-02-20 | @launch Kearny, Federal Shipbuilding
+1942-04-29 | @commission
+1945 | @stars 12
+1946-05-02 | @paid
+1949-06-10 | Handed over to Turkey | An die Türkei übergeben
+
+= lardner d4
+1942-03-20 | @launch Kearny, Federal Shipbuilding
+1942-05-13 | @commission
+1945 | @stars 10
+1946-05-16 | @paid
+1949-06-10 | Handed over to Turkey | An die Türkei übergeben
+
+= farenholt d2
+1941-11-19 | @launch Staten Island, Bethlehem Steel
+1942-04-02 | @commission
+1945 | @stars 11
+1946-04-26 | @paid
+
+= carmick d2
+1942-03-08 | @launch Tacoma, Seattle-Tacoma Shipbuilding
+1942-12-28 | @commission
+1945 | @stars 3
+1954-02-13 | @paid
+
+= doyle d2
+1942-03-17 | @launch Tacoma, Seattle-Tacoma Shipbuilding
+1943-01-27 | @commission
+1945 | @stars 2
+1955-05-19 | @paid
+
+= frankford d2
+1942-05-17 | @launch Tacoma, Seattle-Tacoma Shipbuilding
+1943-03-31 | @commission
+1945 | @stars 2
+1946-03-04 | @paid
+
+= mccook d4
+1942-04-30 | @launch Tacoma, Seattle-Tacoma Shipbuilding
+1943-03-15 | @commission
+1945 | @stars 3
+1949-05-27 | @paid
+
+= barton-dd-599 d1
+1942-01-31 | @launch Quincy, Bethlehem Steel
+1942-05-29 | @commission
+1942-11-13 | Hit by two torpedoes in the night battle of Guadalcanal, breaks in two and sinks in seconds | In der Nachtschlacht vor Guadalcanal von zwei Torpedos getroffen, zerbricht und sinkt in Sekunden
+1945 | @stars 4
+
+= glennon d3
+1942-08-26 | @launch Kearny, Federal Shipbuilding
+1942-10-08 | @commission
+1944-06-10 | Lost off Normandy, two days after striking a mine | Vor der Normandie verloren, zwei Tage nach einem Minentreffer
+1945 | @stars 2
+
+= maddox-dd-622 d4
+1942-09-15 | @launch Kearny, Federal Shipbuilding
+1942-10-31 | @commission
+1943-07-10 | Sunk by a dive bomber off Gela in Sicily within two minutes | Vor Gela auf Sizilien von einem Sturzkampfbomber binnen zwei Minuten versenkt
+1945 | @stars 2
+
+= beatty d1
+1941-12-20 | @launch Charleston Navy Yard
+1942-05-07 | @commission
+1943-11-06 | Sunk by an aerial torpedo off Algeria | Vor Algerien von einem Lufttorpedo versenkt
+
+= turner d7
+1943-02-28 | @launch Kearny, Federal Shipbuilding
+1943-04-16 | @commission
+1944-01-03 | Blows up at anchor off New York | Fliegt vor New York vor Anker in die Luft
+
+= fletcher d2
+1942-05-03 | @launch Kearny, Federal Shipbuilding
+1942-06-30 | @commission
+1945 | @stars 15
+
+= radford d6
+1942-05-03 | @launch Kearny, Federal Shipbuilding
+1942-07-22 | @commission
+1945 | @stars 12
+1969-11-10 | @paid
+
+= jenkins-dd-447 d3
+1942-06-21 | @launch Kearny, Federal Shipbuilding
+1942-07-31 | @commission
+1945 | @stars 14
+
+= la-vallette d4
+1942-06-21 | @launch Kearny, Federal Shipbuilding
+1942-08-12 | @commission
+1945 | @stars 10
+1946-04-16 | @paid
+
+= nicholas d5
+1942-02-19 | @launch Bath Iron Works, Maine
+1942-06-04 | @commission
+1945 | @stars 16
+
+= chevalier d2
+1942-04-11 | @launch Bath Iron Works, Maine
+1942-07-20 | @commission
+1943-10-07 | Torpedoed in the night battle off Vella Lavella, sunk by her own side the next day | In der Nachtschlacht vor Vella Lavella torpediert, am nächsten Tag von eigener Seite versenkt
+1945 | @stars 3
+
+= strong d6
+1942-05-17 | @launch Bath Iron Works, Maine
+1942-08-07 | @commission
+1943-07-05 | Torpedoed in Kula Gulf from a great distance and sunk | Im Golf von Kula aus großer Entfernung torpediert und versenkt
+1945 | @stars 2
+
+= taylor d7
+1942-06-07 | @launch Bath Iron Works, Maine
+1942-08-28 | @commission
+1945 | @stars 15
+1969-07-02 | @struck
+
+= de-haven d2
+1942-06-28 | @launch Bath Iron Works, Maine
+1942-09-21 | @commission
+1943-02-01 | Sunk by dive bombers off Guadalcanal | Vor Guadalcanal von Sturzkampfbombern versenkt
+1945 | @stars 1
+
+= pringle d5
+1942-05-02 | @launch Charleston Navy Yard
+1942-09-15 | @commission
+1945-04-16 | Sunk by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze versenkt
+1945 | @stars 10
+
+= stanly d6
+1942-05-02 | @launch Charleston Navy Yard
+1942-10-15 | @commission
+1945 | @stars 9
+1946-10 | @paid
+1970-12-01 | @struck
+
+= hutchins d3
+1942-02-20 | @launch Boston Navy Yard
+1942-11-17 | @commission
+1945-11-30 | @paid
+1945 | @stars 6
+1948-01 | @sold
+
+= bullard d1
+1943-02-28 | @launch Kearny, Federal Shipbuilding
+1943-04-09 | @commission
+1945 | @stars 9
+1946-12-20 | @paid
+
+= foote d2
+1942-10-11 | @launch Bath Iron Works, Maine
+1942-12-22 | @commission
+1945 | @stars 4
+1946-04-18 | @paid
+
+= spence d6
+1942-10-27 | @launch Bath Iron Works, Maine
+1943-01-08 | @commission
+1944-12-18 | Capsizes in a typhoon in the Philippine Sea, 24 survivors | Kentert in einem Taifun in der Philippinensee, 24 Überlebende
+1945 | @stars 8
+
+= converse d2
+1942-08-30 | @launch Bath Iron Works, Maine
+1942-11-20 | @commission
+1945 | @stars 11
+1946-04-23 | @paid
+
+= thatcher d7
+1942-12-06 | @launch Bath Iron Works, Maine
+1943-02-10 | @commission
+1945-11-23 | @paid
+1945 | @stars 12
+1948-01-23 | @sold
+
+= brownson d1
+1942-09-24 | @launch Staten Island, Bethlehem Steel
+1943-02-03 | @commission
+1943-12-26 | Sunk by bombs off Cape Gloucester | Vor Kap Gloucester durch Bomben versenkt
+1945 | @stars 1
+
+= luce d4
+1943-03-06 | @launch Staten Island, Bethlehem Steel
+1943-06-21 | @commission
+1945-05-04 | Sunk by kamikazes off Okinawa | Vor Okinawa von Kamikaze versenkt
+1945 | @stars 5
+
+= abner-read d1
+1942-04-18 | @launch San Francisco, Bethlehem Steel
+1943-02-05 | @commission
+1943-08-18 | Loses her stern to a mine off Kiska | Verliert vor Kiska durch eine Mine das Heck
+1944-11-01 | Sunk by a kamikaze in Leyte Gulf | Im Golf von Leyte von einem Kamikaze versenkt
+1945 | @stars 4
+
+= bush d1
+1942-10-27 | @launch San Francisco, Bethlehem Steel
+1943-05-10 | @commission
+1945-04-06 | Hit by three kamikazes off Okinawa and sunk | Vor Okinawa von drei Kamikaze getroffen und versenkt
+1945 | @stars 7
+
+= evans d2
+1942-10-04 | @launch Chickasaw, Alabama, Gulf Shipbuilding
+1943-12-11 | @commission
+1945-05-11 | Hit by four kamikazes off Okinawa beside the Hugh W. Hadley | Vor Okinawa neben der Hugh W. Hadley von vier Kamikaze getroffen
+1945-11-07 | @paid
+1945 | @stars 5
+1947-02-11 | @sold
+
+= longshaw d4
+1943-06-04 | @launch Tacoma, Seattle-Tacoma Shipbuilding
+1943-12-04 | @commission
+1945-05-18 | Runs onto a reef off Naha on Okinawa and is shot to pieces from the shore | Läuft vor Naha auf Okinawa auf ein Riff und wird vom Land aus zerschossen
+1945 | @stars 9
+
+= morrison d4
+1943-07-04 | @launch Tacoma, Seattle-Tacoma Shipbuilding
+1943-12-18 | @commission
+1945-05-04 | Hit by four kamikazes off Okinawa and sunk, 152 dead | Vor Okinawa von vier Kamikaze getroffen und versenkt, 152 Tote
+1945 | @stars 8
+
+= charles-ausburne d2
+1942-03-16 | @launch Orange, Texas, Consolidated Steel
+1942-11-24 | @commission
+1943-11-25 | Leads Arleigh Burke's flotilla in the battle of Cape St. George | Führt Arleigh Burkes Flottille in der Schlacht vor Kap St. George
+1945 | @stars 11
+1946-04-18 | @paid
+
+= claxton d2
+1942-04-01 | @launch Orange, Texas, Consolidated Steel
+1942-12-08 | @commission
+1945 | @stars 8
+1946-04-18 | @paid
+
+= dyson d2
+1942-04-15 | @launch Orange, Texas, Consolidated Steel
+1942-12-30 | @commission
+1945 | @stars 11
+1947-03-31 | @paid
+
+= halligan d3
+1943-03-19 | @launch Boston Navy Yard
+1943-08-19 | @commission
+1945-03-26 | Strikes a mine off Okinawa and blows up | Läuft vor Okinawa auf eine Mine und fliegt in die Luft
+1945 | @stars 6
+
+= twiggs d7
+1943-04-07 | @launch Charleston Navy Yard
+1943-11-04 | @commission
+1945-06-16 | Hit by an aircraft with a torpedo off Okinawa and sunk | Vor Okinawa von einem Flugzeug mit Torpedo getroffen und versenkt
+1945 | @stars 4
+
+= callaghan d2
+1943-08-01 | @launch San Pedro, Bethlehem Steel
+1943-11-27 | @commission
+1945-07-28 | Sunk by a kamikaze off Okinawa, the last destroyer lost that way | Vor Okinawa von einem Kamikaze versenkt, der letzte so verlorene Zerstörer
+1945 | @stars 8
+
+= colhoun-dd-801 d2
+1944-04-10 | @launch Tacoma, Todd-Pacific
+1944-07-08 | @commission
+1945-04-06 | Hit by kamikazes off Okinawa while helping the Bush, and sunk | Vor Okinawa bei der Hilfe für die Bush von Kamikaze getroffen und versenkt
+1945 | @stars 1
+
+= little-dd-803 d4
+1944-05-22 | @launch Tacoma, Seattle-Tacoma Shipbuilding
+1944-08-19 | @commission
+1945-05-03 | Hit by several kamikazes off Okinawa and sunk within minutes | Vor Okinawa von mehreren Kamikaze getroffen und binnen Minuten gesunken
+1945 | @stars 2
+
+= allen-m-sumner d1
+1943-12-15 | @launch Kearny, Federal Shipbuilding
+1944-01-26 | @commission
+1945 | @stars 2
+
+= cooper d2
+1944-02-09 | @launch Kearny, Federal Shipbuilding
+1944-03-27 | @commission
+1944-12-03 | Torpedoed in Ormoc Bay, breaks in two and sinks within a minute | In der Bucht von Ormoc torpediert, zerbricht und sinkt binnen einer Minute
+1945 | @stars 1
+
+= moale d4
+1944-01-16 | @launch Kearny, Federal Shipbuilding
+1944-02-28 | @commission
+1945 | @stars 5
+
+= barton-dd-722 d1
+1943-10-10 | @launch Bath Iron Works, Maine
+1943-12-30 | @commission
+1945 | @stars 6
+
+= obrien-dd-725 d5
+1943-12-08 | @launch Bath Iron Works, Maine
+1944-02-25 | @commission
+1945 | @stars 6
+
+= meredith-dd-726 d4
+1943-12-21 | @launch Bath Iron Works, Maine
+1944-03-14 | @commission
+1944-06-09 | Sinks off Normandy, two days after striking a mine | Sinkt vor der Normandie, zwei Tage nach einem Minentreffer
+1945 | @stars 1
+
+= maddox-dd-731 d4
+1944-03-19 | @launch Bath Iron Works, Maine
+1944-06-02 | @commission
+1945 | @stars 4
+1964-08-02 | Fight with North Vietnamese torpedo boats in the Gulf of Tonkin | Gefecht mit nordvietnamesischen Torpedobooten im Golf von Tonkin
+
+= mannert-l-abele d4
+1944-04-23 | @launch Bath Iron Works, Maine
+1944-07-04 | @commission
+1945-04-12 | Sunk off Okinawa by a kamikaze and a manned rocket bomb, the first ship lost to one | Vor Okinawa von einem Kamikaze und einer bemannten Raketenbombe versenkt, das erste Opfer dieser Waffe
+1945 | @stars 2
+
+= drexler d2
+1944-09-03 | @launch Bath Iron Works, Maine
+1944-11-14 | @commission
+1945-05-28 | Hit by two kamikazes off Okinawa, sinks within 50 seconds | Vor Okinawa von zwei Kamikaze getroffen, sinkt binnen 50 Sekunden
+1945 | @stars 1
+
+= bates d1
+1943-06-06 | @launch Hingham, Bethlehem Steel
+1943-09-12 | @commission
+1945-05-25 | Sunk by kamikazes off Okinawa | Vor Okinawa von Kamikaze versenkt
+1945 | @stars 3
+
+= fechteler d2
+1943-04-22 | @launch Norfolk Navy Yard
+1943-07-01 | @commission
+1944-05-05 | Torpedoed by a German submarine in the western Mediterranean | Im westlichen Mittelmeer von einem deutschen U-Boot torpediert
+1945 | @stars 1
+
+= reuben-james-de-153 d6
+1943-02-06 | @launch Norfolk Navy Yard
+1943-04-01 | @commission
+1947-10-11 | @paid
+1971-03-01 | Sunk as a target | Als Zielschiff versenkt
+
+= rich d6
+1943-06-22 | @launch Bay City, Michigan, Defoe Shipbuilding
+1943-10-01 | @commission
+1944-06-08 | Sunk by mines off Normandy | Vor der Normandie durch Minen versenkt
+1945 | @stars 1
+
+= underhill d7
+1943-10-15 | @launch Hingham, Bethlehem Steel
+1943-11-15 | @commission
+1945-07-24 | Sunk by a Japanese manned torpedo off Luzon | Vor Luzon von einem japanischen bemannten Torpedo versenkt
+
+= blessman d1
+1943-06-19 | @launch Hingham, Bethlehem Steel
+1943-09-19 | @commission
+1945 | @stars 3
+1946-08-28 | @paid
+
+= borum d1
+1943-08-14 | @launch Orange, Texas, Consolidated Steel
+1943-11-30 | @commission
+1945 | @stars 1
+1946-06-15 | @paid
+
+= george d3
+1943-08-14 | @launch Bay City, Michigan, Defoe Shipbuilding
+1943-11-20 | @commission
+1945 | @stars 2
+1958-10-08 | @paid
+
+= raby d6
+1943-09-04 | @launch Bay City, Michigan, Defoe Shipbuilding
+1943-12-07 | @commission
+1945 | @stars 3
+1953-12-22 | @paid
+1968-06-01 | @struck
+
+= whitehurst d8
+1943-09-05 | @launch San Francisco, Bethlehem Steel
+1943-11-19 | @commission
+1945 | @stars 3
+1962-08-01 | @paid
+1971-04-28 | Sunk as a target | Als Zielschiff versenkt
+
+= francis-m-robinson d2
+1943-05-01 | @launch Philadelphia Navy Yard
+1944-01-15 | @commission
+1945 | @stars 1
+1960-06-20 | @paid
+
+= scott d6
+1943-04-03 | @launch Philadelphia Navy Yard
+1943-07-20 | @commission
+1947-03-03 | @paid
+1967-01-20 | @sold
+
+= ahrens d1
+1943-12-21 | @launch Hingham, Bethlehem Steel
+1944-02-12 | @commission
+1945 | @stars 2
+1946-06-24 | @paid
+
+= barr d1
+1943-12-28 | @launch Hingham, Bethlehem Steel
+1944-02-16 | @commission
+1945 | @stars 3
+1946-07-12 | @paid
+
+= edsall-de-129 d2
+1942-11-01 | @launch Orange, Texas, Consolidated Steel
+1943-04-10 | @commission
+1946-06-11 | @paid
+
+= pillsbury-de-133 d5
+1943-01-10 | @launch Orange, Texas, Consolidated Steel
+1943-06-07 | @commission
+1944-06-04 | Her men board the German submarine U 505 and capture it | Ihre Männer entern das deutsche U-Boot U 505 und erbeuten es
+1945 | @stars 5
+1960-06-20 | @paid
+1965-07-01 | @struck
+
+= pope-de-134 d5
+1943-01-12 | @launch Orange, Texas, Consolidated Steel
+1943-06-25 | @commission
+1945 | @stars 3
+1946-05-17 | @paid
+
+= flaherty d2
+1943-01-17 | @launch Orange, Texas, Consolidated Steel
+1943-06-26 | @commission
+1945 | @stars 4
+1946-06-17 | @paid
+
+= frederick-c-davis d2
+1943-01-24 | @launch Orange, Texas, Consolidated Steel
+1943-07-14 | @commission
+1945-04-24 | Torpedoed by a German submarine in the North Atlantic, two weeks before the end | Im Nordatlantik von einem deutschen U-Boot torpediert, zwei Wochen vor Kriegsende
+1945 | @stars 4
+
+= holder d3
+1943-11-27 | @launch Houston, Brown Shipbuilding
+1944-01-18 | @commission
+1944-04-11 | Damaged beyond repair by an aerial torpedo off Algeria | Vor Algerien von einem Lufttorpedo irreparabel beschädigt
+
+= fiske d2
+1943-03-14 | @launch Orange, Texas, Consolidated Steel
+1943-08-25 | @commission
+1944-08-02 | Torpedoed by a German submarine in the Atlantic | Im Atlantik von einem deutschen U-Boot torpediert
+1945 | @stars 1
+
+= chatelain d2
+1943-04-21 | @launch Orange, Texas, Consolidated Steel
+1943-09-22 | @commission
+1945 | @stars 5
+1946-06-14 | @paid
+
+= leopold d4
+1943-06-12 | @launch Orange, Texas, Consolidated Steel
+1943-10-18 | @commission
+1944-03-10 | Sinks south of Iceland after a torpedo hit from a German submarine | Sinkt südlich von Island nach dem Torpedotreffer eines deutschen U-Boots
+
+= menges d4
+1943-06-15 | @launch Orange, Texas, Consolidated Steel
+1943-10-26 | @commission
+1945 | @stars 2
+1947-01 | @paid
+
+= jacob-jones-de-130 d3
+1942-11-01 | @launch Orange, Texas, Consolidated Steel
+1943-04-29 | @commission
+1945 | @stars 4
+1946-07-26 | @paid
+
+= mosley d4
+1943-06-26 | @launch Orange, Texas, Consolidated Steel
+1943-10-30 | @commission
+1945 | @stars 2
+1946-03-15 | @paid
+
+= cannon d2
+1943-05-25 | @launch Wilmington, Delaware, Dravo
+1943-09-26 | @commission
+1944-12-19 | Handed over to Brazil | An Brasilien übergeben
+
+= bostwick d1
+1943-08-30 | @launch Wilmington, Delaware, Dravo
+1943-12-01 | @commission
+1945 | @stars 3
+1946-04-30 | @paid
+1948-12-14 | Handed over to Taiwan | An Taiwan übergeben
+
+= thomas d7
+1943-07-31 | @launch Wilmington, Delaware, Dravo
+1943-11-21 | @commission
+1945 | @stars 4
+1946-03 | @paid
+1948-10-29 | Handed over to Taiwan | An Taiwan übergeben
+
+= bronstein d1
+1943-11-14 | @launch Kearny, Federal Shipbuilding
+1943-12-13 | @commission
+1945-11-05 | @paid
+1945 | @stars 4
+1952-05-03 | Handed over to Uruguay | An Uruguay übergeben
+
+= atherton d1
+1943-05-27 | @launch Norfolk Navy Yard
+1943-08-29 | @commission
+1945-12-10 | @paid
+1945 | @stars 1
+1955-06-14 | Handed over to Japan | An Japan übergeben
+
+= eisele d2
+1943-06-29 | @launch Mare Island Navy Yard, California
+1943-10-18 | @commission
+1945-11-16 | @paid
+1945 | @stars 2
+1948-01-29 | @sold
+
+= bangust d1
+1943-06-06 | @launch Los Angeles, Western Pipe & Steel
+1943-10-30 | @commission
+1945 | @stars 11
+1946-11-17 | @paid
+1952-02-21 | Handed over to Peru | An Peru übergeben
+
+= harmon d3
+1943-07-25 | @launch Quincy, Bethlehem Steel
+1943-08-31 | @commission
+1945 | @stars 3
+1947-03-25 | @paid
+1965-08-01 | @struck
+
+= evarts d2
+1942-12-07 | @launch Boston Navy Yard
+1943-04-15 | @commission
+1945-10-02 | @paid
+1945 | @stars 1
+1946-07-12 | Broken up | Abgebrochen
+
+= austin d1
+1942-09-25 | @launch Mare Island Navy Yard, California
+1943-02-13 | @commission
+1945-12-21 | @paid
+
+= sederstrom d6
+1943-06-15 | @launch Mare Island Navy Yard, California
+1943-09-11 | @commission
+1945-11-15 | @paid
+1945 | @stars 5
+
+= gilmore d3
+1942-10-22 | @launch Mare Island Navy Yard, California
+1943-04-17 | @commission
+1945-12-29 | @paid
+1945 | @stars 1
+1947-02-01 | @sold
+
+= griswold d3
+1943-04-28 | @launch Boston Navy Yard
+1943-04-28 | @commission
+1945-11-19 | @paid
+1945 | @stars 3
+
+= cabana d2
+1943-03-10 | @launch Boston Navy Yard
+1943-07-09 | @commission
+1945 | @stars 7
+1946-01-09 | @paid
+1947-05-13 | @sold
+
+= wileman d8
+1942-12-19 | @launch Mare Island Navy Yard, California
+1943-06-11 | @commission
+1945-11-16 | @paid
+1945 | @stars 4
+1947-06-23 | Broken up | Abgebrochen
+
+= eversole d2
+1943-12-03 | @launch Houston, Brown Shipbuilding
+1944-03-21 | @commission
+1944-10-28 | Torpedoed by a Japanese submarine off Leyte | Vor Leyte von einem japanischen U-Boot torpediert
+1945 | @stars 2
+
+= shelton d6
+1943-12-18 | @launch Houston, Brown Shipbuilding
+1944-04-04 | @commission
+1944-10-03 | Torpedoed by a Japanese submarine off Morotai | Vor Morotai von einem japanischen U-Boot torpediert
+1945 | @stars 1
+
+= richard-m-rowell d6
+1943-11-17 | @launch Houston, Brown Shipbuilding
+1944-03-09 | @commission
+1945 | @stars 6
+1946-07-02 | @paid
+1968-06-30 | @struck
+
+= oberrender d5
+1944-01-18 | @launch Orange, Texas, Consolidated Steel
+1944-05-11 | @commission
+1945-05-09 | Damaged beyond repair by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze irreparabel beschädigt
+1945-07-11 | @paid
+1945 | @stars 3
+
+= ulvert-m-moore d7
+1944-03-07 | @launch Houston, Brown Shipbuilding
+1944-07-18 | @commission
+1945 | @stars 5
+1958-10-10 | @paid
+1966-07-13 | Sunk as a target | Als Zielschiff versenkt
+
+= walter-c-wann d8
+1944-01-19 | @launch Houston, Brown Shipbuilding
+1944-05-02 | @commission
+1945 | @stars 4
+1946-05-31 | @paid
+1968-06-30 | @struck
+
+= edmonds d2
+1943-12-17 | @launch Houston, Brown Shipbuilding
+1944-04-03 | @commission
+1945 | @stars 5
+1946-05-31 | @paid
+
+= le-ray-wilson d4
+1944-01-28 | @launch Houston, Brown Shipbuilding
+1944-05-10 | @commission
+1945 | @stars 4
+1959-01-30 | @paid
