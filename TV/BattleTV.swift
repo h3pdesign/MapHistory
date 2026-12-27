@@ -359,6 +359,7 @@ struct BattlesTV: View {
                     Text(tr("Battles","Schlachten")).font(.system(size:44,weight:.bold))
                     Text(verbatim:"\(BattleInfo.all.first?.yearText(tr) ?? "1794")–\(BattleInfo.all.last?.year ?? 1870)").font(.label).foregroundStyle(Color.quiet)
                     Spacer()
+                    NavigationLink(value:Destination.museum("battles")) {Label(tr("Museum","Museum"),systemImage:"building.columns")}.buttonStyle(.tv).accessibilityIdentifier("museum")
                     MusicButton(tr:tr,wide:true)
                 }
                 Text(tr("Battles on printed plans, real terrain and the sea. Choose one to follow it phase by phase.","Schlachten auf gedruckten Plänen, echtem Gelände und See. Eine auswählen und Phase für Phase verfolgen.")).font(.copy).foregroundStyle(Color.quiet)
