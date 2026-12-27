@@ -80,3 +80,10 @@ test('coats of arms belong to a house and have a file and a free licence',async(
   assert.equal(files.size,0)
   for(const [name] of licences)assert.match(name,/^(Public domain|CC0|No restrictions|CC BY(-SA)? [\d.]+( \w\w)?)$/)
 })
+
+test('links to the museum of rulers name a person there',async()=>{
+  const keys=new Set((await read('lineages/rome.json')).people.map(p=>p.key))
+  const asked=Object.values(people).filter(p=>p.r)
+  assert.ok(asked.length>20)
+  for(const p of asked)assert.ok(keys.has(p.r),p.n)
+})

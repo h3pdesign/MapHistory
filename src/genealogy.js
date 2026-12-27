@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ChevronLeft,Crown,Globe,List,MapPin,Maximize,Minus,Plus,Users,X} from 'lucide'
+import {createElement,ArrowLeft,ChevronLeft,Crown,Globe,Landmark,List,MapPin,Maximize,Minus,Plus,Users,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {areaGroups} from './maps.js'
@@ -380,6 +380,7 @@ export function createGenealogy(leave){
     const actions=make('div','actions')
     if(state.mode==='throne')actions.append(button('primary',()=>show({...state,mode:'family'}),icon(Users),t('Parents, partners, children','Eltern, Partner, Kinder')))
     else if(own.length)actions.append(button('primary',()=>show({mode:'throne',throne:own[0].throne,person:id}),icon(Crown),t('In the tree of ','Im Stammbaum: ')+t(...own[0].throne.name)))
+    if(p.r)actions.append(button('',()=>openLink('#rulers?person='+p.r),icon(Landmark),t('In the museum of rulers','Im Museum der Herrscher')))
     if(actions.childElementCount)parts.push(actions)
     if(p.x)block(t('What is uncertain','Was unsicher ist'),make('p','dispute',t(...p.x)))
     if(own.length)block(t('Reigns','Herrschaft'),own.map(({throne,from,to})=>{

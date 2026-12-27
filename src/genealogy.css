@@ -98,7 +98,7 @@
 #genealogy .personCard h2{font:normal 25px/1.18 var(--serif);letter-spacing:-.4px;text-wrap:balance}
 .personCard h3{margin:20px 0 6px;font-size:12px;font-weight:640;color:var(--muted)}
 .personCard .block+.block{margin-top:10px}
-.personCard .actions{margin:14px 0 0}
+.personCard .actions{display:grid;gap:8px;margin:14px 0 0}
 .personCard .primary{width:100%}
 .relative{width:100%;min-height:34px;padding:6px 8px;margin:0 -8px;width:calc(100% + 16px);justify-content:space-between;align-items:baseline;gap:12px;text-align:left;font-size:13px;font-weight:500;line-height:1.35}
 .relative small{flex:none;max-width:48%;text-align:right}

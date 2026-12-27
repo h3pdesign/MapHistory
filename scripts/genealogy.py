@@ -12,7 +12,7 @@ FOLDER, so that a second run needs no network. Writes public/genealogy/genealogy
   houses   [en, de] pairs, named by position in rulers
   people   by Wikidata id: n name, de German name if it differs, s sex (m or f), b and d birth and death as
            YYYY[-MM-DD] in the calendar of the time, ~ for about, f father, m mother, o marriages [[person, first, last]],
-           c children, x [en, de] what historians dispute, p and q index of the places of birth and death, e events [index in the list of events]
+           c children, r key in the museum of rulers (#rulers), x [en, de] what historians dispute, p and q index of the places of birth and death, e events [index in the list of events]
   places   [en, de, longitude, latitude]
   events   [year, English title, German title, regions] of the events in public/history that name a person
 
@@ -285,6 +285,9 @@ def main(folder):
         if line[0]!='#':
             person,*note=[x.strip() for x in line.split('|')]
             people[person]['x']=note
+    with open(os.path.join(ROOT,'public/lineages/rome.json')) as f:
+        for p in json.load(f)['people']:
+            if p.get('wd') in people:people[p['wd']]['r']=p['key']
     result=dict(thrones=thrones,houses=houses,people=people,places=[places[w] for w in used],events=[])
     link(result,ignored)
     out=os.path.join(ROOT,'public/genealogy')
