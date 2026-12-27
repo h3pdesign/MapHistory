@@ -1,1 +1,279 @@
 # Warships of both World Wars: United States. Format as in data/ships.txt.
+
+= steel:Oregon | armour | usa | 1896
+model indiana95 usa
+built 1893 | San Francisco, Union Iron Works | San Francisco, Union Iron Works
+rig Steam engines, 15 knots. Four 13 inch and eight 8 inch guns | Dampfmaschinen, 15 Knoten. Vier 33-cm- und acht 20,3-cm-Geschütze
+crew 473 | 473
+fate Broken up in Japan, 1956 | 1956 in Japan abgebrochen
+en When war with Spain threatened in 1898, she raced from San Francisco round Cape Horn to Florida, over 14,000 miles in 66 days. All America followed the voyage, and it won the argument for a canal through Panama. Off Santiago she helped to run down the Cristóbal Colón.
+de Als 1898 Krieg mit Spanien drohte, eilte sie von San Francisco um Kap Hoorn nach Florida, über 14.000 Meilen in 66 Tagen. Ganz Amerika verfolgte die Fahrt, und sie entschied den Streit um einen Kanal durch Panama. Vor Santiago half sie, die Cristóbal Colón zu stellen.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, vol. 5
+
+= steel:Utah | armour | usa | 1911
+model florida usa
+built 1909 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Turbines, 20.8 knots. Ten 12 inch guns | Turbinen, 20,8 Knoten. Zehn 30,5-cm-Geschütze
+crew 1,001 | 1001
+fate Sunk at Pearl Harbor on 7 December 1941 | Am 7. Dezember 1941 in Pearl Harbor versenkt
+en In 1918 she guarded convoys from Ireland. Later her guns were taken out, and she became a target ship that could be steered by radio. At Pearl Harbor Japanese airmen torpedoed her all the same, and she rolled over within minutes. The wreck still lies on the far side of Ford Island.
+de 1918 schützte sie von Irland aus Geleitzüge. Später nahm man ihr die Geschütze und machte sie zum Zielschiff, das sich über Funk steuern ließ. In Pearl Harbor torpedierten japanische Flieger sie trotzdem, und sie kenterte binnen Minuten. Das Wrack liegt noch heute auf der abgewandten Seite von Ford Island.
+look She is shown with her guns and basket masts, as in the First World War. | Gezeigt ist sie mit Geschützen und Gittermasten wie im Ersten Weltkrieg.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, vol. 7
+see https://archive.org/details/bb30bogp1923 US Navy, booklet of general plans, USS Florida, 1923
+
+= steel:Arkansas | armour | usa | 1912
+model arkansas usa48
+built 1911 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Turbines, 20.5 knots. Twelve 12 inch guns | Turbinen, 20,5 Knoten. Zwölf 30,5-cm-Geschütze
+crew 1,036 | 1036
+fate Sunk by an atomic bomb at Bikini on 25 July 1946 | Am 25. Juli 1946 vor Bikini durch eine Atombombe versenkt
+en The oldest American battleship of the Second World War. In 1918 she served with the British Grand Fleet. On D-Day she lay off Omaha Beach and fired at enemies for the first time in her life, later off Cherbourg, in the south of France and off Iwo Jima and Okinawa.
+de Das älteste amerikanische Schlachtschiff des Zweiten Weltkriegs. 1918 diente sie bei der britischen Grand Fleet. Am D-Day lag sie vor Omaha Beach und schoss zum ersten Mal in ihrem Leben auf Gegner, später vor Cherbourg, in Südfrankreich und vor Iwojima und Okinawa.
+look She is shown as in 1944, with one funnel and tripod masts. | Gezeigt ist sie wie 1944, mit einem Schornstein und Dreibeinmasten.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+see https://archive.org/details/bb33bogp1944 US Navy, booklet of general plans, USS Arkansas, 1944
+
+= steel:New York | armour | usa | 1914
+model texas usa48
+built 1912 | New York Navy Yard | New York, Marinewerft
+rig Steam engines, 21 knots. Ten 14 inch guns | Dampfmaschinen, 21 Knoten. Zehn 35,6-cm-Geschütze
+crew 1,042 | 1042
+fate Sunk as a target off Pearl Harbor on 8 July 1948 | Am 8. Juli 1948 vor Pearl Harbor als Zielschiff versenkt
+en She was the flagship of the American battleships that joined the British Grand Fleet at Scapa Flow in December 1917, and saw the German fleet surrender a year later. In the Second World War she fired on Morocco, Iwo Jima and Okinawa. She survived both atomic bombs at Bikini.
+de Sie war das Flaggschiff der amerikanischen Schlachtschiffe, die im Dezember 1917 in Scapa Flow zur britischen Grand Fleet stießen, und sah ein Jahr später die deutsche Flotte kapitulieren. Im Zweiten Weltkrieg beschoss sie Marokko, Iwojima und Okinawa. Beide Atombomben vor Bikini überstand sie.
+look She is shown after her rebuilding of 1926 to 1927, with one funnel and tripod masts. | Gezeigt ist sie nach dem Umbau von 1926 bis 1927, mit einem Schornstein und Dreibeinmasten.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, vol. 5
+
+= steel:New Mexico | armour | usa | 1918
+model idaho usa48
+built 1917 | New York Navy Yard | New York, Marinewerft
+rig Turbines with electric drive, 21 knots. Twelve 14 inch guns | Turbinen mit elektrischem Antrieb, 21 Knoten. Zwölf 35,6-cm-Geschütze
+crew 1,084 | 1084
+fate Sold for breaking up in 1947 | 1947 zum Abbruch verkauft
+en The first battleship in the world whose propellers were turned by electric motors. She escorted President Wilson home from the peace conference in 1919. In January 1945 a kamikaze struck her bridge off Luzon and killed her captain and a British general. She lay in Tokyo Bay when Japan surrendered.
+de Das erste Schlachtschiff der Welt, dessen Schrauben von Elektromotoren gedreht wurden. 1919 geleitete sie Präsident Wilson von der Friedenskonferenz heim. Im Januar 1945 traf vor Luzon ein Kamikaze ihre Brücke und tötete ihren Kommandanten und einen britischen General. Bei der Kapitulation Japans lag sie in der Bucht von Tokio.
+look She is shown after the plans of her sister Idaho of 1944. The New Mexico carried other light guns. | Gezeigt ist sie nach den Plänen ihres Schwesterschiffs Idaho von 1944. Die New Mexico trug andere leichte Geschütze.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, vol. 5
+see https://archive.org/details/bb40bogp1944 US Navy, booklet of general plans, USS New Mexico class, 1944
+
+= steel:Idaho | armour | usa | 1919
+model idaho usa48
+built 1917 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Turbines, 21 knots. Twelve 14 inch guns | Turbinen, 21 Knoten. Zwölf 35,6-cm-Geschütze
+crew 1,081 | 1081
+fate Sold for breaking up in 1947 | 1947 zum Abbruch verkauft
+en From the Aleutians to Okinawa she shelled one island after another ahead of the landings. Off Okinawa in April 1945 she shot down five kamikazes before one hit her. She was in Tokyo Bay for the surrender.
+de Von den Aleuten bis Okinawa beschoss sie vor den Landungen eine Insel nach der anderen. Vor Okinawa holte sie im April 1945 fünf Kamikazes vom Himmel, bevor einer sie traf. Zur Kapitulation lag sie in der Bucht von Tokio.
+look She is shown as in 1944. | Gezeigt ist sie wie 1944.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+see https://archive.org/details/bb40bogp1944 US Navy, booklet of general plans, USS New Mexico class, 1944
+
+= steel:Wisconsin | armour | usa | 1944
+model iowa usa48
+built 1943 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Turbines, 33 knots. Nine 16 inch guns | Turbinen, 33 Knoten. Neun 40,6-cm-Geschütze
+crew 1,921 | 1921
+fate Museum ship in Norfolk | Museumsschiff in Norfolk
+en The last battleship the United States finished. She guarded the carriers off Iwo Jima, Okinawa and Japan, fought off Korea and fired cruise missiles and shells in the Gulf War of 1991, almost fifty years after her launch.
+de Das letzte Schlachtschiff, das die Vereinigten Staaten fertigstellten. Sie schützte die Träger vor Iwojima, Okinawa und Japan, kämpfte vor Korea und verschoss im Golfkrieg von 1991 Marschflugkörper und Granaten, fast fünfzig Jahre nach ihrem Stapellauf.
+see https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, vol. 8
+
+= steel:Langley | carrier | usa | 1922
+model langley22 usa48
+built 1912 | Mare Island Navy Yard, as the collier Jupiter | Mare Island, Marinewerft, als Kohlentransporter Jupiter
+rig Turbine with electric drive, 15 knots. Four 5 inch guns, about 34 aircraft | Turbine mit elektrischem Antrieb, 15 Knoten. Vier 12,7-cm-Geschütze, etwa 34 Flugzeuge
+crew 468 | 468
+fate Bombed south of Java on 27 February 1942 and sunk by her escort | Am 27. Februar 1942 südlich von Java von Bomben getroffen und vom Begleitschutz versenkt
+en The first carrier of the United States, a collier with a deck on girders. On 17 October 1922 the first aircraft took off from her. Sailors called her the Covered Wagon. In 1937 she became a seaplane tender. In February 1942 she was to bring fighters to Java and did not arrive.
+de Der erste Flugzeugträger der Vereinigten Staaten, ein Kohlentransporter mit einem Deck auf Trägern. Am 17. Oktober 1922 startete von ihr das erste Flugzeug. Die Seeleute nannten sie Covered Wagon, Planwagen. 1937 wurde sie Seeflugzeugtender. Im Februar 1942 sollte sie Jagdflugzeuge nach Java bringen und kam nicht an.
+look She is shown as a carrier in the twenties, with two funnels that could be swung outboard. | Gezeigt ist sie als Träger in den zwanziger Jahren, mit zwei Schornsteinen, die sich nach außen klappen ließen.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
+see https://archive.org/details/cv1ga1922 US Navy, general arrangement of USS Langley, 1922
+
+= steel:Ranger | carrier | usa | 1934
+model ranger usa48
+built 1933 | Newport News | Newport News
+rig Turbines, 29 knots. Eight 5 inch guns, about 75 aircraft | Turbinen, 29 Knoten. Acht 12,7-cm-Geschütze, etwa 75 Flugzeuge
+crew 1,788 | 1788
+fate Sold for breaking up in January 1947 | Im Januar 1947 zum Abbruch verkauft
+en The first American ship planned as a carrier from the keel up. Her six small funnels folded down while aircraft landed. In November 1942 her aircraft covered the landing at Casablanca, in October 1943 they struck German ships off Bodø in Norway.
+de Das erste amerikanische Schiff, das von Anfang an als Flugzeugträger geplant war. Ihre sechs kleinen Schornsteine klappten zur Seite, wenn Flugzeuge landeten. Im November 1942 deckten ihre Flugzeuge die Landung bei Casablanca, im Oktober 1943 griffen sie vor Bodø in Norwegen deutsche Schiffe an.
+look She is shown with her 5 inch guns, as until 1943. | Gezeigt ist sie mit den 12,7-cm-Geschützen wie bis 1943.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+see https://archive.org/details/cv4bogp1944 US Navy, booklet of general plans, USS Ranger, 1944
+
+= steel:Wasp | carrier | usa | 1940
+model wasp40 usa48
+built 1939 | Quincy, Bethlehem Shipbuilding | Quincy, Bethlehem Shipbuilding
+rig Turbines, 29.5 knots. Eight 5 inch guns, about 80 aircraft | Turbinen, 29,5 Knoten. Acht 12,7-cm-Geschütze, etwa 80 Flugzeuge
+crew 2,367 | 2367
+fate Torpedoed by the submarine I 19 south of the Solomon Islands on 15 September 1942 | Am 15. September 1942 südlich der Salomonen vom U-Boot I 19 torpediert
+en Twice in the spring of 1942 she brought Spitfires within reach of besieged Malta. Churchill thanked her crew: "Who said a wasp couldn't sting twice?" In the same year she covered the landing on Guadalcanal. A single salvo of the I 19 hit her, the battleship North Carolina and a destroyer.
+de Zweimal brachte sie im Frühjahr 1942 Spitfires in Reichweite des belagerten Malta. Churchill dankte der Besatzung: „Wer sagt, dass eine Wespe nicht zweimal stechen kann?“ Im selben Jahr deckte sie die Landung auf Guadalcanal. Eine einzige Salve von I 19 traf sie, das Schlachtschiff North Carolina und einen Zerstörer.
+see https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, vol. 8
+see https://archive.org/details/cv7bogp1942 US Navy, booklet of general plans, USS Wasp, 1942
+
+= steel:Yorktown | carrier | usa | 1943
+model essex usa48
+built 1943 | Newport News | Newport News
+rig Turbines, 33 knots. Twelve 5 inch guns, about 90 aircraft | Turbinen, 33 Knoten. Zwölf 12,7-cm-Geschütze, etwa 90 Flugzeuge
+crew 3,448 | 3448
+fate Museum ship at Mount Pleasant, South Carolina | Museumsschiff in Mount Pleasant, South Carolina
+en Begun as the Bon Homme Richard and renamed after the carrier lost at Midway. The Fighting Lady, as a film of 1944 called her, fought from the Marshall Islands to Japan. In December 1968 she picked up the crew of Apollo 8, the first people who had flown round the Moon.
+de Als Bon Homme Richard begonnen und nach dem bei Midway verlorenen Träger umbenannt. Die Fighting Lady, wie sie ein Film von 1944 nannte, kämpfte von den Marshallinseln bis Japan. Im Dezember 1968 barg sie die Besatzung von Apollo 8, die ersten Menschen, die den Mond umrundet hatten.
+look She is shown as in the war. The angled deck came in the fifties. | Gezeigt ist sie wie im Krieg. Das Winkeldeck kam in den fünfziger Jahren.
+see https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, vol. 8
+see https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+
+= steel:Intrepid | carrier | usa | 1943
+model essex usa48
+built 1943 | Newport News | Newport News
+rig Turbines, 33 knots. Twelve 5 inch guns, about 90 aircraft | Turbinen, 33 Knoten. Zwölf 12,7-cm-Geschütze, etwa 90 Flugzeuge
+crew 3,448 | 3448
+fate Museum ship in New York | Museumsschiff in New York
+en Hardly another carrier was hit so often: once by a torpedo and several times by kamikazes. Each time she came back. Later she took part in recovering space capsules and served three times off Vietnam. Since 1982 she has been a museum on the Hudson.
+de Kaum ein anderer Träger wurde so oft getroffen: einmal von einem Torpedo und mehrmals von Kamikazes. Jedes Mal kehrte sie zurück. Später half sie, Raumkapseln zu bergen, und diente dreimal vor Vietnam. Seit 1982 ist sie ein Museum am Hudson.
+look She is shown as in the war. The angled deck came in the fifties. | Gezeigt ist sie wie im Krieg. Das Winkeldeck kam in den fünfziger Jahren.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+see https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+
+= steel:Hornet | carrier | usa | 1943
+model essex usa48
+built 1943 | Newport News | Newport News
+rig Turbines, 33 knots. Twelve 5 inch guns, about 90 aircraft | Turbinen, 33 Knoten. Zwölf 12,7-cm-Geschütze, etwa 90 Flugzeuge
+crew 3,448 | 3448
+fate Museum ship at Alameda | Museumsschiff in Alameda
+en Named after the carrier of the Doolittle Raid, she fought from the Marianas to Japan. In June 1945 a typhoon bent down the front of her flight deck. In July 1969 she took the crew of Apollo 11 on board after the first landing on the Moon.
+de Nach dem Träger des Doolittle-Angriffs benannt, kämpfte sie von den Marianen bis Japan. Im Juni 1945 drückte ein Taifun den vorderen Rand ihres Flugdecks herunter. Im Juli 1969 nahm sie nach der ersten Mondlandung die Besatzung von Apollo 11 an Bord.
+look She is shown as in the war. The angled deck came in the fifties. | Gezeigt ist sie wie im Krieg. Das Winkeldeck kam in den fünfziger Jahren.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+see https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+
+= steel:Franklin | carrier | usa | 1944
+model essex usa48
+built 1943 | Newport News | Newport News
+rig Turbines, 33 knots. Twelve 5 inch guns, about 90 aircraft | Turbinen, 33 Knoten. Zwölf 12,7-cm-Geschütze, etwa 90 Flugzeuge
+crew 3,448 | 3448
+fate Out of service since 1947, struck from the list in 1964 | Seit 1947 außer Dienst, 1964 aus der Liste gestrichen
+en On 19 March 1945, fifty miles off Japan, two bombs hit her while fuelled and armed aircraft stood on deck. More than 700 men died in fires and explosions. The rest saved the ship and took her to New York under her own power. No other American carrier was hurt so badly and stayed afloat.
+de Am 19. März 1945 trafen sie achtzig Kilometer vor Japan zwei Bomben, als betankte und bewaffnete Flugzeuge an Deck standen. Mehr als 700 Mann starben in Bränden und Explosionen. Die übrigen retteten das Schiff und fuhren es aus eigener Kraft nach New York. Kein anderer amerikanischer Träger wurde so schwer getroffen und blieb schwimmfähig.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, vol. 2
+see https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+
+= steel:Ticonderoga | carrier | usa | 1944
+model essex usa48
+built 1944 | Newport News | Newport News
+rig Turbines, 33 knots. Twelve 5 inch guns, about 90 aircraft | Turbinen, 33 Knoten. Zwölf 12,7-cm-Geschütze, etwa 90 Flugzeuge
+crew 3,448 | 3448
+fate Sold for breaking up, 1 September 1975 | Am 1. September 1975 zum Abbruch verkauft
+en Off Formosa two kamikazes set her on fire on 21 January 1945. Her captain had her listed on purpose so that burning petrol ran over the side. In August 1964 her aircraft took part in the clash in the Gulf of Tonkin that brought the United States into the Vietnam War.
+de Vor Formosa setzten sie am 21. Januar 1945 zwei Kamikazes in Brand. Ihr Kommandant gab dem Schiff absichtlich Schlagseite, damit brennendes Benzin über Bord lief. Im August 1964 waren ihre Flugzeuge an dem Zwischenfall im Golf von Tonkin beteiligt, der die Vereinigten Staaten in den Vietnamkrieg führte.
+look She is shown as in the war. The angled deck came in the fifties. | Gezeigt ist sie wie im Krieg. Das Winkeldeck kam in den fünfziger Jahren.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, vol. 7
+see https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+
+= steel:Bunker Hill | carrier | usa | 1943
+model essex usa48
+built 1942 | Quincy, Bethlehem Steel | Quincy, Bethlehem Steel
+rig Turbines, 33 knots. Twelve 5 inch guns, about 90 aircraft | Turbinen, 33 Knoten. Zwölf 12,7-cm-Geschütze, etwa 90 Flugzeuge
+crew 3,448 | 3448
+fate Struck from the list in 1966, broken up in 1973 | 1966 aus der Liste gestrichen, 1973 abgebrochen
+en From Rabaul to Okinawa she was in almost every carrier battle. On 11 May 1945 two kamikazes hit her within half a minute: 346 dead, 43 missing and 264 wounded. She reached home under her own power, but her aircraft never flew from her again.
+de Von Rabaul bis Okinawa war sie an fast jeder Trägerschlacht beteiligt. Am 11. Mai 1945 trafen sie binnen einer halben Minute zwei Kamikazes: 346 Tote, 43 Vermisste und 264 Verwundete. Aus eigener Kraft kam sie heim, doch Flugzeuge starteten nie wieder von ihr.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+see https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+
+= steel:Midway | carrier | usa | 1945
+model midway45 usa48
+built 1945 | Newport News | Newport News
+rig Turbines, 33 knots. Eighteen 5 inch guns, up to 130 aircraft | Turbinen, 33 Knoten. Achtzehn 12,7-cm-Geschütze, bis zu 130 Flugzeuge
+crew 4,104 | 4104
+fate Museum ship in San Diego | Museumsschiff in San Diego
+en Commissioned eight days after the surrender of Japan, she was the largest warship in the world for ten years. In 1975 she took refugees from Saigon on board, in 1991 she led carriers in the Gulf War. She has been a museum since 2004.
+de Acht Tage nach der Kapitulation Japans in Dienst gestellt, war sie zehn Jahre lang das größte Kriegsschiff der Welt. 1975 nahm sie Flüchtlinge aus Saigon an Bord, 1991 führte sie im Golfkrieg Flugzeugträger an. Seit 2004 ist sie ein Museum.
+look She is shown as built. Her deck was rebuilt twice later. | Gezeigt ist sie wie gebaut. Ihr Deck wurde später zweimal umgebaut.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
+see https://uss-bennington.org/essex.html USS Bennington, aircraft carriers of the US Navy
+
+= steel:Long Island | carrier | usa | 1941
+model longisland usa48
+built 1940 | Chester, Sun Shipbuilding | Chester, Sun Shipbuilding
+rig Diesel engines, 16.5 knots. One 5 inch gun, about 21 aircraft | Dieselmotoren, 16,5 Knoten. Ein 12,7-cm-Geschütz, etwa 21 Flugzeuge
+crew 970 | 970
+fate Taken out of service on 26 March 1946 | Am 26. März 1946 außer Dienst gestellt
+en The first escort carrier of the American navy: the cargo ship Mormacmail, rebuilt within 77 days in 1941. On 20 August 1942 she flew off the first fighters and dive bombers for the captured airfield on Guadalcanal. After the war she carried emigrants and served as a home for students in Rotterdam.
+de Der erste Geleitträger der amerikanischen Marine: der Frachter Mormacmail, 1941 in 77 Tagen umgebaut. Am 20. August 1942 starteten von ihr die ersten Jäger und Sturzbomber für den eroberten Flugplatz auf Guadalcanal. Nach dem Krieg fuhr sie Auswanderer und war Studentenheim in Rotterdam.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
+
+= steel:Bogue | carrier | usa | 1942
+model bogue usa48
+built 1942 | Tacoma, Seattle-Tacoma Shipbuilding | Tacoma, Seattle-Tacoma Shipbuilding
+rig Turbine, 18 knots. Two 5 inch guns, about 24 aircraft | Turbine, 18 Knoten. Zwei 12,7-cm-Geschütze, etwa 24 Flugzeuge
+crew 890 | 890
+fate Broken up in Japan, 1960 | 1960 in Japan abgebrochen
+en She led the first American group that hunted U-boats on its own, away from the convoys. Her aircraft and escorts sank thirteen submarines, among them the Japanese I 52, which was bringing gold and rubber to Germany.
+de Sie führte die erste amerikanische Gruppe, die auf eigene Faust abseits der Geleitzüge U-Boote jagte. Ihre Flugzeuge und Begleiter versenkten dreizehn, darunter das japanische I 52, das Gold und Kautschuk nach Deutschland bringen sollte.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+
+= steel:Block Island | carrier | usa | 1943
+model bogue usa48
+built 1942 | Seattle, Seattle-Tacoma Shipbuilding | Seattle, Seattle-Tacoma Shipbuilding
+rig Turbine, 18 knots. Two 5 inch guns, about 24 aircraft | Turbine, 18 Knoten. Zwei 12,7-cm-Geschütze, etwa 24 Flugzeuge
+crew 890 | 890
+fate Torpedoed by U 549 off the Canary Islands on 29 May 1944 | Am 29. Mai 1944 vor den Kanarischen Inseln von U 549 torpediert
+en The only American carrier lost in the Atlantic. Her aircraft had sunk two U-boats and helped to sink others. U 549 slipped through her screen and was itself sunk by her escorts the same evening. Most of the crew later served together on a new Block Island.
+de Der einzige amerikanische Träger, der im Atlantik verloren ging. Ihre Flugzeuge hatten zwei U-Boote versenkt und bei weiteren geholfen. U 549 schlüpfte durch die Sicherung und wurde am selben Abend selbst von den Begleitern versenkt. Der größte Teil der Besatzung diente später gemeinsam auf einer neuen Block Island.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+
+= steel:Guadalcanal | carrier | usa | 1943
+model casablanca usa48
+built 1943 | Vancouver, Washington, Kaiser | Vancouver (Washington), Kaiser
+rig Steam engines, 19 knots. One 5 inch gun, about 28 aircraft | Dampfmaschinen, 19 Knoten. Ein 12,7-cm-Geschütz, etwa 28 Flugzeuge
+crew 860 | 860
+fate Struck from the list on 27 May 1958 | Am 27. Mai 1958 aus der Liste gestrichen
+en On 4 June 1944 her group forced U 505 to the surface off West Africa. Sailors jumped on board the sinking boat, stopped the flooding and captured it with its code books. It was the first enemy ship the American navy had boarded and taken at sea since 1815. U 505 stands in a museum in Chicago today.
+de Am 4. Juni 1944 zwang ihre Gruppe vor Westafrika U 505 zum Auftauchen. Seeleute sprangen an Bord des sinkenden Bootes, stoppten den Wassereinbruch und erbeuteten es samt Schlüsselunterlagen. Es war das erste feindliche Schiff, das die amerikanische Marine seit 1815 auf See geentert hatte. U 505 steht heute in einem Museum in Chicago.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+
+= steel:Liscome Bay | carrier | usa | 1943
+model casablanca usa48
+built 1943 | Vancouver, Washington, Kaiser | Vancouver (Washington), Kaiser
+rig Steam engines, 19 knots. One 5 inch gun, about 28 aircraft | Dampfmaschinen, 19 Knoten. Ein 12,7-cm-Geschütz, etwa 28 Flugzeuge
+crew 860 | 860
+fate Torpedoed by the submarine I 175 off Makin on 24 November 1943 | Am 24. November 1943 vor Makin vom U-Boot I 175 torpediert
+en A torpedo set off the bombs stored on board, and she sank within 23 minutes with 644 men. Among the dead was Doris Miller, a cook who had fired at Japanese aircraft at Pearl Harbor and was the first Black American to receive the Navy Cross.
+de Ein Torpedo brachte die Bomben an Bord zur Explosion, und sie sank binnen 23 Minuten mit 644 Mann. Unter den Toten war Doris Miller, ein Koch, der in Pearl Harbor auf japanische Flugzeuge geschossen und als erster Schwarzer das Navy Cross erhalten hatte.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
+
+= steel:Ommaney Bay | carrier | usa | 1944
+model casablanca usa48
+built 1943 | Vancouver, Washington, Kaiser | Vancouver (Washington), Kaiser
+rig Steam engines, 19 knots. One 5 inch gun, about 28 aircraft | Dampfmaschinen, 19 Knoten. Ein 12,7-cm-Geschütz, etwa 28 Flugzeuge
+crew 860 | 860
+fate Lost after a kamikaze attack in the Sulu Sea on 4 January 1945 | Am 4. Januar 1945 nach einem Kamikaze-Angriff in der Sulusee verloren
+en On the way to the landing at Lingayen a bomber dived out of the sun on her unseen. Fires reached the torpedoes, and an American destroyer had to sink the wreck. 95 men died, two of them on a ship that came to help.
+de Auf dem Weg zur Landung bei Lingayen stürzte sich ein Bomber aus der Sonne unbemerkt auf sie. Das Feuer erreichte die Torpedos, und ein amerikanischer Zerstörer musste das Wrack versenken. 95 Mann starben, zwei davon auf einem Schiff, das zu Hilfe kam.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, vol. 5
+
+= steel:Bismarck Sea | carrier | usa | 1944
+model casablanca usa48
+built 1944 | Vancouver, Washington, Kaiser | Vancouver (Washington), Kaiser
+rig Steam engines, 19 knots. One 5 inch gun, about 28 aircraft | Dampfmaschinen, 19 Knoten. Ein 12,7-cm-Geschütz, etwa 28 Flugzeuge
+crew 860 | 860
+fate Sunk by two kamikazes off Iwo Jima on 21 February 1945 | Am 21. Februar 1945 vor Iwojima von zwei Kamikazes versenkt
+en Two aircraft hit her in the evening while she covered the landing on Iwo Jima. Petrol and ammunition exploded, and more than 300 men died. She was the last American carrier lost in the war.
+de Zwei Flugzeuge trafen sie am Abend, als sie die Landung auf Iwojima deckte. Benzin und Munition explodierten, mehr als 300 Mann starben. Sie war der letzte amerikanische Träger, der im Krieg verloren ging.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+
+= steel:Wolverine | carrier | usa | 1942
+model wolverine usa48
+built 1913 | Wyandotte, American Ship Building, as the Seeandbee | Wyandotte, American Ship Building, als Seeandbee
+rig Paddle steamer, 18 knots | Raddampfer, 18 Knoten
+crew 325 | 325
+fate Sold for breaking up in 1947 | 1947 zum Abbruch verkauft
+en A paddle steamer that had carried holiday makers across Lake Erie got a flight deck in 1942. Out of reach of U-boats, thousands of pilots learned to land on a ship on Lake Michigan, on her and on the Sable. She had no hangar, no lift and no guns.
+de Ein Raddampfer, der Ausflügler über den Eriesee gefahren hatte, erhielt 1942 ein Flugdeck. Außer Reichweite der U-Boote lernten auf ihm und der Sable Tausende Piloten auf dem Michigansee, auf einem Schiff zu landen. Er hatte weder Halle noch Aufzug noch Geschütze.
+look The paddle boxes under the flight deck are not shown. | Die Radkästen unter dem Flugdeck sind nicht dargestellt.
+see https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, vol. 8
+see https://archive.org/details/ix64bogp1943 US Navy, booklet of general plans, USS Wolverine, 1943

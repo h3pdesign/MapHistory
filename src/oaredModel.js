@@ -1,6 +1,7 @@
 import {modelKit,SIDE} from './modelKit.js'
 import {lines,oaredClasses,oaredModels} from './oaredShip.js'
 import {shipParts,sailPaint,REEFED as MARKED,SAIL,range,between,far,unit,mix,smooth,tint,iron,rope,hemp,dark,gold,pine,oak,planks,fresh,tar,bronze,canvasWhite,DECK,CLOTH,WOOD,METAL} from './shipParts.js'
+import {namedAll,start} from './partMarks.js'
 
 // Fine models for the ships register of the ships with oars, the galleons and their time, the ships of Korea and Japan, and of the
 // rowing boats and floating batteries of the battles. Measures come from src/oaredShip.js, small parts from src/shipParts.js. The
@@ -148,7 +149,7 @@ function yard(c,{look,low,high,extra,tone}){
     const S=p=>p.map(v=>v*scale);for(const g of parts.guns){g.at=S(g.at);g.home=S(g.home);g.cal*=scale}for(const r of parts.recoils)r[2]=S(r[2]);parts.recoil(made.mesh)
     return {...made,guns:parts.guns,side:skin.canvas,cloth:clothOf(look),length:c.L*scale,beam:beam*scale,wide:wide*scale,oars:!!oars,flags:{ensign:ensign&&S(ensign),jack:jack&&S(jack),size:Math.max(1.6,c.L*scale*.055)}}
   }
-  return {kit,parts,...kit,...parts,yard2:parts.yard,hull,first,second,colours,skin,canvas,random,panel,board,across,deck,sides,wale,bank,rower,roundShield,longShield,fighter,crowd,steering,square,lateen,streamer,shroud,finish}
+  return namedAll({oar:'bank',crew:'rower fighter crowd',shield:'roundShield longShield',rudder:'steering',sail:'square lateen',flag:'streamer',rigging:'shroud'},{kit,parts,...kit,...parts,yard2:parts.yard,hull,first,second,colours,skin,canvas,random,panel,board,across,deck,sides,wale,bank,rower,roundShield,longShield,fighter,crowd,steering,square,lateen,streamer,shroud,finish})
 }
 
 /* ---- warships of antiquity ---- */
@@ -163,6 +164,7 @@ function ancient(c,look,scale){
   for(const side of [1,-1])paint(fresh,()=>bar(range(25,i=>{const s=mix(-.4,.42,i/24);return [h.x(s,y(s)),y(s)-.04,side*edge(s)]}),.06,5))
   if(c.open){paint(oak,()=>{for(let i=0;i<=26;i++)box(mix(from,to,i/26)*L,deckAt-.16,0,.12,.13,wide*1.98)});w.using({kind:DECK,colour:planks},()=>{for(const s of [-.4,.36])box((s+.03)*L,deckAt-.08,0,L*.075,.1,c.open*2.2);box(0,.95,0,(to-from)*L*.94,.07,.62)})}
   if(boxed){
+    start('deck')
     // The oarbox stands out from the hull and carries the deck; the air for the rowers comes in under it.
     const low=c.boxLow,x0=from*L,x1=to*L
     for(const side of [1,-1]){
@@ -175,6 +177,7 @@ function ancient(c,look,scale){
     }
     const k=Math.round((x1-x0)/.98);for(const side of [1,-1]){for(let i=0;i<k;i++){const x=mix(x0,x1,(i+.5)/k);c.shields==='round'?w.roundShield([x,deckAt+.55,side*(out+.04)],side,.47,i%2?first:second,i%2?second:first,i):w.longShield([x,deckAt+.55,side*(out+.03)],side,i%2?first:second,i%2?second:first,.8,1)}w.railing([x0,deckAt,side*(out-.12)],[x1,deckAt,side*(out-.12)],{h:.98,n:Math.round(k/2),colour:oak,mid:true})}
   }else{
+    start('oar')
     // The outrigger on its brackets, with the rail for the oars of the highest level
     for(const side of [1,-1]){
       const x0=from*L,x1=to*L,r=c.rail
@@ -188,6 +191,7 @@ function ancient(c,look,scale){
       if(c.open){const m=c.levels[1];for(let i=0;i<m.n;i++){const x=mix(m.from,m.to,i/(m.n-1))*L-.42;w.rower(x,1.05,side*1.15,i*5+2)}}}
   }
   for(const q of c.levels)w.bank({thick:.045,blade:[.85,.2],...q,cap:deckAt-.25,sleeve:boxed||q!==c.levels.at(-1)})
+  start('ram')
   // Ram of cast bronze with three fins, its sheathing along keel and wales, and a small ram above
   paint(bronze,()=>{
     sheet(14,5,(q,v)=>{const a=q*Math.PI*2,k=1-.55*v;return [nose-2.4+4.1*v*R,-.12+Math.sin(a)*.5*k*R,Math.cos(a)*.42*k*R]});for(const k of [-.3,0,.3])for(const s of [1,-1])face([[nose-.6*R,-.12+k*R,0],[nose+.7*R,-.12+k*R,s*.46*R],[nose+2.45*R,-.12+k*R,s*.4*R],[nose+2.55*R,-.12+k*R,0]],null,[0,1,0])
@@ -195,30 +199,36 @@ function ancient(c,look,scale){
     for(const s of [1,-1])for(const v of [.12,-.35])bar([[nose-.9,v,s*.36*R],[nose-2.6,v+.05,s*(h.half(.43,.1)+.06)],[nose-4.6,v+.1,s*(h.half(.37,.1)+.06)]],.07,6)
     bar([[nose-.4,c.high*.8,0],[nose+.45,c.high*.84,0],[nose+1.05,c.high*.86,0]],k=>.19-.05*k,8);ball(nose+1.1,c.high*.87,0,.2,.2,.17,8);for(const s of [1,-1])bar([[nose+1,c.high*.95,s*.12],[nose+.85,c.high*1.02,s*.26],[nose+1.05,c.high*1.08,s*.32]],.035,5)
   },METAL)
+  start('ram')
   if(c.boar)paint(bronze,()=>{ // the snout, ears and tusks of a boar
     bar([[nose-1.2,.25,0],[nose+.5,.35,0],[nose+1.5,.2,0]],k=>.62-.3*k,12);spar([nose+1.45,.2,0],[nose+1.62,.19,0],.33,.33,12);for(const s of [1,-1]){bar([[nose-.35,.75,s*.3],[nose-.6,1.15,s*.42]],k=>.14*(1-.8*k),6);bar([[nose+1.1,.05,s*.25],[nose+1.25,.12,s*.45],[nose+1.2,.42,s*.5]],k=>.06*(1-.7*k),5);ball(nose+.35,.68,s*.33,.08,.08,.06,6)}
   },METAL)
   if(c.crocodile)paint(gold,()=>{for(const side of [1,-1]){ // the crocodile on the bow
     const at=(q,v)=>{const s=.4+q*.075,p=h.point(s,c.high*.55+v,side);return [p[0],p[1],p[2]+side*.1]};bar(range(15,i=>at(i/14,.12*Math.sin(i/14*5))),k=>.04+.15*Math.sin(Math.min(1,k*1.25)*Math.PI)**.8,7);bar([at(.97,.1),at(1.18,.16)],.06,5);bar([at(.97,.02),at(1.18,-.03)],.05,5);for(const q of [.35,.72])for(const d of [-.04,.05])bar([at(q,0),at(q+d,-.24),at(q+d+.03,-.27)],.04,4)
     for(let i=0;i<9;i++){const p=at(.12+i*.085,.2+.1*Math.sin((.12+i*.085)*5));ball(...p,.06,.08,.05,4)}}})
+  start('house')
   if(c.cabin){ // a curved cabin before the helmsman, with an arched roof
     const x0=-.36*L,x1=-.27*L,f=deckAt,b=wide*.72;for(const side of [1,-1])paint(first,()=>sheet(1,1,(a,v)=>[mix(x0,x1,a),f+v*1.1,side*b]));paint(second,()=>sheet(8,10,(a,v)=>{const g=v*Math.PI;return [mix(x0-.15,x1+.15,a),f+1.1+Math.sin(g)*.85,Math.cos(g)*(b+.08)]}));paint(gold,()=>{for(const x of [x0-.15,mix(x0,x1,.5),x1+.15])bar(range(11,i=>{const g=i/10*Math.PI;return [x,f+1.1+Math.sin(g)*.87,Math.cos(g)*(b+.1)]}),.05,5)})}
+  start('figurehead')
   // Stem that curls inward, the eyes, and a carved band behind them
   paint(hull,()=>bar([[nose-.75,-.4,0],[nose-.5,c.high*.3,0],[nose-.3,c.high*.75,0],[nose+.1,c.high+.6,0],[nose+.12,c.high+1.35,0],[nose-.2,c.high+1.95,0]],k=>.27-.12*k,8),WOOD)
   paint(gold,()=>{bar(range(17,i=>{const a=i/16*5.6,r=.42*(1-i/19);return [nose-.52-Math.cos(a)*-.32*(1-i/19),c.high+1.95+Math.sin(a)*r,0]}),k=>.13-.07*k,6);for(const side of [1,-1])bar(range(9,i=>{const s=mix(.36,.485,i/8),v=top(s)-.18,p=h.point(s,v,side);return [p[0],p[1],p[2]+side*.05]}),.04,5)})
   for(const side of [1,-1]){const s=.435,ey=c.high*.7,p=h.point(s,ey,side),q=h.point(s+.01,ey,side),yaw=Math.atan2(q[2]-p[2],q[0]-p[0]),at=(a,b,o)=>[p[0]+Math.cos(yaw)*a,ey+b,p[2]+Math.sin(yaw)*a+side*o]
     for(const [a,b,o,col] of [[.6,.3,.04,white],[.24,.24,.07,[.05,.12,.25]],[.11,.11,.09,[.01,.01,.012]]])paint(col,()=>sheet(14,2,(q,v)=>{const g=q*2*Math.PI;return at(Math.cos(g)*a*v,Math.sin(g)*b*v*(a>.5?1-.25*Math.abs(Math.cos(g)):1),o+.03*(1-v))}));paint(first,()=>bar(range(13,i=>{const k=i/6-1;return at(k*.68,.36*(1-k*k)+.03,.05)}),.04,5))}
+  start('stern')
   // The feathers of the stern, held by a round shield, with a pennon on its staff
   const t=top(-.5),x=h.x(-.5,t),fan=c.fan||1
   for(let i=0;i<6;i++){const r=(1.2+i*.27)*fan;paint(i%2?first:second,()=>bar(range(13,k=>{const a=mix(3.6,1.25-i*.07,k/12);return [x+1.15*fan+Math.cos(a)*r,t+.6+Math.sin(a)*r*1.15,(i-2.5)*.035]}),k=>.11*(1-.35*k)+.04*Math.sin(k*Math.PI),6));paint(gold,()=>ball(x+1.15*fan+Math.cos(1.25-i*.07)*r,t+.6+Math.sin(1.25-i*.07)*r*1.15,(i-2.5)*.035,.1,.1,.08,6))}
   for(const side of [1,-1]){w.roundShield([x+.62*fan,t+1.35*fan,side*.2],side,.36,first,gold,1);paint(oak,()=>{const a=[x+1.2,t-.2,side*.5];spar(a,[x-.5,t+2.2,side*.62],.045,.04,5);spar([a[0]+.55,a[1],a[2]],[x+.05,t+2.3,side*.62],.045,.04,5);for(let i=1;i<9;i++)spar(between(a,[x-.5,t+2.2,side*.62],i/9),between([a[0]+.55,a[1],a[2]],[x+.05,t+2.3,side*.62],i/9),.028,.028,4)})}
   paint(oak,()=>spar([x+1.9,t-.6,0],[x+1.5,t+3.4,0],.05,.03,6));w.streamer([x+1.5,t+3.25,0],2.4,first,.42)
+  start('deck')
   // Chair of the commander, helmsman, piper and lookout
   const g=y(-.4);paint(oak,()=>{box(-.385*L,g,0,.7,.45,.72);box(-.385*L-.32,g+.45,0,.09,.8,.72);for(const s of [1,-1])box(-.385*L+.02,g+.45,s*.33,.62,.3,.07)});w.figure(-.385*L,g+.45,0,{sit:true,coat:'#e8e0cc',belt:first,hat:null});w.figure(-.415*L+.25,y(-.42),.62,{coat:'#8f8468',legs:'#b98a64',hat:'cap',hold:true,skirt:true});w.figure(-.33*L,y(-.33),c.open?.95:.4,{coat:'#d9cfb4',legs:'#b98a64',hat:null,hold:true,skirt:true,dir:1});w.figure(.405*L,y(.4),.3,{coat:'#9a5a34',legs:'#b98a64',hat:null,arm:true,skirt:true})
   w.steering(-.41*L,c.high+.2,h.half(-.41,c.high)+.15,5)
   const clear=[[-.4,-.36],...(c.towers||[]).map(([s,a])=>[s-a/2/L-.012,s+a/2/L+.012]),...(c.engines||[]).map(s=>[s-1.8/L,s+1.6/L]),...c.corvus?[[.33,.42]]:[],...c.mast?[[(c.mastAt??.06)-.02,(c.mastAt??.06)+.02]]:[]]
   const men={shield:'round',arms:'spear',...c.men};if(c.open){let k=0;for(const side of [1,-1])for(let i=0;i<c.men.n/2;i++)w.fighter(mix(-.31,.35,(i+.3+.3*side)/(c.men.n/2))*L,deckAt+.02,side*mix(c.open+.35,wide-.35,(i*.37)%1),k++,{...men})}else w.crowd({from:-.34,to:.37,y:s=>y(s)+.02,wide:s=>edge(s)*.8,...men,clear})
   for(const [s,a,high] of c.towers||[]){
+    start('house')
     // Fighting towers of wood, painted like masonry
     const X=s*L,b=Math.min(a,wide*1.7),f=deckAt
     for(const side of [1,-1]){w.board(X-a/2,X+a/2,f,f+high,side*b*.48,side,'second');w.across(X+side*a*.5,f,f+high,-b*.48,b*.48,side,'second')}w.using({kind:DECK,colour:planks},()=>face([[X-a/2,f+high-.1,-b/2],[X+a/2,f+high-.1,-b/2],[X+a/2,f+high-.1,b/2],[X-a/2,f+high-.1,b/2]],null,[0,1,0]))
@@ -227,16 +237,19 @@ function ancient(c,look,scale){
     for(let i=0;i<5;i++)w.fighter(X+(i%3-1)*a*.27,f+high-.08,(i<3?-.24:.24)*b,i,{arms:'bow',colours:[[.45,.1,.06],[.5,.46,.36]],legs:'#b98a64'})
   }
   for(const s of c.engines||[]){
+    start('engineOfWar')
     // An arrow engine: two bundles of sinew in a frame, bow arms, slide and winch
     const X=s*L,f=deckAt;paint(oak,()=>{for(const a of range(3,i=>i*2.09+.5))spar([X+Math.cos(a)*.75,f,Math.sin(a)*.6],[X,f+1,0],.06,.06,5);spar([X-1.5,f+1.05,0],[X+1.4,f+1.35,0],.1,.1,4);box(X+.72,f+.95,0,.2,.14,1.05);box(X+.72,f+1.62,0,.2,.14,1.05);for(const z of [-.46,.46,-.16,.16])box(X+.72,f+1.02,z,.18,.66,.08);for(const side of [1,-1]){spar([X+.75,f+1.36,side*.3],[X+.15,f+1.36,side*1.3],.05,.035,5);line([X+.15,f+1.36,side*1.3],[X-.9,f+1.2,0],hemp)}spar([X-1.35,f+1.08,-.45],[X-1.35,f+1.08,.45],.06,.06,6);for(let i=0;i<3;i++){const a=i*Math.PI/3;for(const z of [-.45,.45])spar([X-1.35+Math.cos(a)*.32,f+1.08+Math.sin(a)*.32,z],[X-1.35-Math.cos(a)*.32,f+1.08-Math.sin(a)*.32,z],.025,.025,4)}})
     paint(hemp,()=>{for(const z of [-.31,.31])spar([X+.72,f+1,z],[X+.72,f+1.72,z],.1,.1,8)});paint(bronze,()=>{for(const z of [-.31,.31])for(const v of [.93,1.72])spar([X+.72,f+v,z],[X+.72,f+v+.06,z],.14,.14,10)},METAL);paint(iron,()=>spar([X-.6,f+1.28,0],[X+1.7,f+1.52,0],.025,.02,5));for(const z of [-.75,.7])w.figure(X-1.1,f,z,{coat:'#8a3a28',legs:'#b98a64',hat:'helmet',hold:true,skirt:true})
   }
+  start('mast')
   if(c.mast){
     const X=(c.mastAt??.06)*L,M=c.mast;paint(oak,()=>{box(X,deckAt,0,1,.35,1);spar([X,deckAt-.4,0],[X,M,0],.24,.13,12)},WOOD);paint(hemp,()=>{for(let v=deckAt+1.5;v<M*.85;v+=1.7)spar([X,v,0],[X,v+.2,0],.25,.24,10)});paint(gold,()=>ball(X,M+.1,0,.16,.2,.16,8));w.streamer([X,M-.2,0],3,second,.4)
     const side=wide*.97;w.square(X+.4,M*.9,M*.52,{low:deckAt+2.6,foot:M*.5,r:.14,to:[-.36*L,deckAt+.9,side*.8],sheets:[[X-3.6,deckAt+.3,side],[X+4,deckAt+.3,side]],lift:[X,M-.1,0]})
     for(const e of [1,-1])for(const d of [-3.4,-2.2,-1,1.2])w.shroud([X+d,deckAt+.05,e*side],[X,M*.91,e*.1]);cord([X,M*.95,0],[.44*L,c.high+1.1,0],.04);cord([X,M*.95,0],[-.42*L,y(-.42)+.2,.3],.035)
   }
   if(c.corvus){
+    start('corvus')
     // The boarding bridge of the Romans, hoisted against its pole (Polybius 1.22)
     const X=.36*L,f=deckAt,A=[X+.45,f+.35],Z=[X+2.6,f+10.4],d=unit([Z[0]-A[0],Z[1]-A[1]]),at=(k,o,z)=>[mix(A[0],Z[0],k)+d[1]*o,mix(A[1],Z[1],k)-d[0]*o,z]
     paint(oak,()=>{spar([X,f-.4,0],[X,f+7.3,0],.17,.14,12);box(X,f,0,1.4,.22,1.6);for(let i=0;i<34;i++){const k=(i+.5)/34;face([at(k-.0135,0,-.62),at(k+.0135,0,-.62),at(k+.0135,0,.62),at(k-.0135,0,.62)],null,[-1,0,0]);face([at(k-.0135,.07,-.62),at(k+.0135,.07,-.62),at(k+.0135,.07,.62),at(k-.0135,.07,.62)],null,[1,0,0])}for(const s of [1,-1]){spar(at(0,.1,s*.55),at(1,.1,s*.55),.07,.07,5);spar(at(.03,-.75,s*.62),at(.97,-.75,s*.62),.04,.04,5);for(let i=0;i<=12;i++)spar(at(.03+i*.078,0,s*.62),at(.03+i*.078,-.75,s*.62),.035,.035,4)}},WOOD)
@@ -252,13 +265,16 @@ function roundShip(c,look,scale){
   w.deck(h,y,-.47,-.2,{n:10});w.deck(h,y,.2,.46,{n:10});w.deck(h,()=>.7,-.24,.24,{n:12});for(const side of [1,-1])w.using({kind:DECK,colour:planks},()=>{for(let i=0;i<10;i++){const p=[i,i+1].map(j=>{const s=mix(-.2,.2,j/10);return [s*L,y(s),h.half(s,y(s))-.05]});face([[p[0][0],p[0][1],side*p[0][2]],[p[1][0],p[1][1],side*p[1][2]],[p[1][0],p[1][1],side*(p[1][2]-.7)],[p[0][0],p[0][1],side*(p[0][2]-.7)]],null,[0,1,0])}})
   paint(oak,()=>{for(let i=0;i<7;i++){const s=mix(-.2,.2,i/6);box(s*L,y(s)-.2,0,.22,.2,h.half(s,y(s))*1.96)}for(let i=0;i<=5;i++){const s=-.36+i*.145,p=top(s)-.55;box(s*L,p,0,.24,.24,(h.half(s,p)+.28)*2)}}) // beams that show through the side
   for(const x of [-.2,.2])paint(fresh,()=>{const z=h.half(x,1)*.97;face([[x*L,.7,-z],[x*L,.7,z],[x*L,y(x),z],[x*L,y(x),-z]],null,[x<0?1:-1,0,0])})
+  start('figurehead')
   // Stem, and the goose neck of the stern
   paint(hull,()=>{bar([[.47*L,.6,0],[.505*L,2.6,0],[.515*L,4.6,0],[.5*L,5.4,0]],k=>.22-.07*k,8);bar([[-.45*L,.6,0],[-.5*L,3,0],[-.505*L,4.8,0],[-.485*L,6,0]],k=>.24-.06*k,8)},WOOD);paint(gold,()=>{bar([[-.485*L,6,0],[-.468*L,6.8,0],[-.44*L,7.05,0],[-.42*L,6.7,0],[-.415*L,6.2,0]],k=>.17-.07*k,8);ball(-.413*L,6.1,0,.24,.18,.15,8);bar([[-.4*L-.25,6.05,0],[-.4*L+.2,5.9,0]],k=>.09-.06*k,5)})
   for(const side of [1,-1])for(const [a,b,o,col] of [[.42,.24,.03,white],[.16,.16,.06,[.01,.01,.012]]])paint(col,()=>{const p=h.point(.44,2.3,side),q=h.point(.45,2.3,side),g=Math.atan2(q[2]-p[2],q[0]-p[0]);sheet(12,1,(i,v)=>{const e=i*2*Math.PI;return [p[0]+Math.cos(g)*Math.cos(e)*a*v,2.3+Math.sin(e)*b*v,p[2]+Math.sin(g)*Math.cos(e)*a*v+side*o]})})
+  start('house')
   // Deckhouse with a roof of tiles, a lattice rail behind it
   const a=-.4*L,b=-.27*L,f=y(-.33),z=B*.23;for(const side of [1,-1]){w.board(a,b,f,f+1.8,side*z,side,'second');paint(dark,()=>box(mix(a,b,.35),f+.9,side*(z+.06),.45,.5,.04));paint(gold,()=>{for(const o of [-.26,.26])box(mix(a,b,.35)+o,f+.86,side*(z+.08),.05,.58,.05)})}w.across(a,f,f+1.8,-z,z,-1,'second');w.across(b,f,f+1.8,-z,z,1,'second');paint(dark,()=>box(b+.06,f,0,.05,1.5,.75))
   paint('#9a4a2c',()=>{for(const side of [1,-1]){face([[a-.3,f+1.75,side*(z+.35)],[b+.3,f+1.75,side*(z+.35)],[b+.3,f+2.5,0],[a-.3,f+2.5,0]],null,[0,1,side]);for(let i=0;i<=12;i++){const x=mix(a-.25,b+.25,i/12);spar([x,f+1.8,side*(z+.35)],[x,f+2.54,0],.055,.055,5)}}spar([a-.3,f+2.55,0],[b+.3,f+2.55,0],.09,.09,6)})
   w.railing([-.46*L,y(-.45),-1.2],[-.46*L,y(-.45),1.2],{h:1,colour:oak});w.steering(-.42*L,3.3,h.half(-.4,2.6)+.1,5.4)
+  start('cargo')
   // Horses in their stalls, tied by the head, with fodder
   const horse=(x,z,colour,way)=>{const g=.72,at=(p,q,r=0)=>[x+way*p,g+q,z+r];paint(colour,()=>{bar([at(-.75,1.18),at(-.4,1.24),at(.1,1.17),at(.55,1.24),at(.72,1.3)],k=>.3+.03*Math.cos(k*9),10);bar([at(.6,1.3),at(.95,1.72),at(1.08,1.98)],k=>.21-.08*k,8);bar([at(1.05,2),at(1.3,1.82),at(1.48,1.62)],k=>.13-.045*k,8);for(const s of [.15,-.15]){bar([at(.55,1.1,s),at(.58,.55,s),at(.55,.02,s)],k=>.1-.05*k,6);bar([at(-.62,1.15,s),at(-.78,.6,s),at(-.68,.02,s)],k=>.13-.08*k,6);ball(...at(1.02,2.14,s*.5),.03,.09,.03,5)}});paint([.02,.015,.012],()=>{bar([at(.5,1.55),at(.82,1.92),at(1,2.15)],.05,5);bar([at(-.95,1.25),at(-1.1,.95),at(-1.08,.5)],k=>.05+.03*k,5)});line(at(1.4,1.7),at(1.5,1.1),hemp)}
   for(let i=0;i<c.horses;i++){const x=(-.165+i*.052)*L,s=i%2?1:-1;horse(x,s*1.35,[[.2,.1,.05],[.32,.2,.1],[.1,.08,.07],[.45,.4,.33]][i%4],i%3?1:-1);paint(oak,()=>{for(const v of [.6,1.1])spar([x-1.2,.7+v,s*2.1],[x+1.2,.7+v,s*2.1],.05,.05,5)})}
@@ -266,6 +282,7 @@ function roundShip(c,look,scale){
   for(let i=0;i<4;i++)paint('#b39a56',()=>ball((-.2+.012*i)*L,.95,(i-1.5)*.7,.45,.32,.36,8))
   paint(oak,()=>{box(X,.7,0,1.1,.5,1.1);spar([X,.7,0],[X,M,0],.27,.14,12)},WOOD);paint(gold,()=>ball(X,M+.1,0,.15,.18,.15,8));w.streamer([X,M-.2,0],2.6,[.4,.08,.05],.36)
   const side=B*.47;w.square(X+.45,M*.9,M*.5,{low:4.9,foot:M*.48,r:.15,to:[-.4*L,4.4,side*.6],sheets:[[X-5,y(-.15)+.6,side],[X+4.6,y(.2)+.8,side*.9]],lift:[X,M-.1,0]})
+  start('mast')
   for(const e of [1,-1])for(const d of [-2.9,-1.9,-.9,1.4])w.shroud([X+d,top(X/L)-.1,e*side],[X,M*.91,e*.1]);cord([X,M*.95,0],[.5*L,5,0],.045);cord([X,M*.95,0],[-.44*L,y(-.44)+.2,.6],.04)
   for(const [s,q,o] of [[-.43,.8,{hold:true}],[-.24,-1.6,{arm:true}],[.27,.9,{}],[.33,-1,{hold:true}],[.4,.2,{arm:true}],[-.22,1.8,{}]])w.figure(s*L,y(s),q,{coat:['#d9cfb4','#8a4a30','#6d7a55'][Math.round(Math.abs(s*100))%3],legs:'#b98a64',hat:null,skirt:true,...o})
   for(const e of [1,-1])w.anchor([.42*L,3.7,e*(h.half(.42,3.4)+.15)],[.36*L,1.9,e*(h.half(.36,2)+.2)],{side:e});for(let i=0;i<3;i++)w.coil((.3+.03*i)*L,y(.32),-.5+i*.6)
@@ -279,6 +296,7 @@ function galley(c,look,scale){
   w.sides(h,keel,top,64,10);w.wale(h,s=>top(s)-.02,.09,first);w.wale(h,s=>top(s)-.34,.07,gold);w.wale(h,s=>mix(keel(s),top(s),.6),.07,hull.map(v=>v*.6))
   w.panel(6,4,(a,v)=>{const y=mix(keel(-.5),top(-.5),v),k=a*2-1;return [h.x(-.5,y),y,k*mix(.7,1,v)*h.half(-.5,top(-.5))]},[-1,0,0],{part:'first',base:0})
   w.deck(h,s=>Math.min(top(s)-.05,high+Math.max(0,top(s)-high)*.5),-.42,.46,{n:30})
+  start('oar')
   // The frame that carries the oars, on brackets, and the gangway between the benches
   for(const side of [1,-1]){
     paint(oak,()=>{box((x0+x1)/2,f-.12,side*frame,x1-x0,.26,.26);for(let i=0;i<=c.oars;i++){const x=mix(x0,x1,i/c.oars);bar([[x,f-.14,side*(frame-.08)],[x,f-.42,side*mix(frame,B*.48,.5)],[x,high-.55,side*(B*.47)]],.06,5)}},WOOD);paint(gold,()=>spar([x0,f-.02,side*(frame+.14)],[x1,f-.02,side*(frame+.14)],.035,.035,5))
@@ -299,9 +317,11 @@ function galley(c,look,scale){
     paint(fresh,()=>{const a=[x-.55,high+.42,side*.52],b=[x-.02,high+.42,side*B*.5];for(const d of [0,.07])face([[a[0],a[1]-d,a[2]],[a[0]+.32,a[1]-d,a[2]],[b[0]+.32,b[1]-d,b[2]],[b[0],b[1]-d,b[2]]],null,[0,d?-1:1,0]);face([[a[0],a[1],a[2]],[b[0],b[1],b[2]],[b[0],b[1]-.07,b[2]],[a[0],a[1]-.07,a[2]]],null,[-1,0,0]);spar([mix(a[0],b[0],.6)+.16,high,side*B*.34],[mix(a[0],b[0],.6)+.16,high+.38,side*B*.34],.06,.06,5);box(x+.45,high+.02,side*(B*.25+.2),.14,.12,B*.5-.6)})
     for(let k=0;k<c.crew;k++)w.rower(x-.36+k*.15,high+.45,side*(.86+k*(B*.5-1.05)/Math.max(1,c.crew-1)*.92),i*7+k*3+(side>0?1:0))
   }
+  start('ram')
   // Spur with its iron and carving
   const nose=.5*L,fy=high+c.fore,tip=[nose+c.spur,high+.95,0]
   paint(hull,()=>{for(const [d,r] of [[0,.36],[-.3,.26]])bar([[nose-2.6,high+.1+d,0],[nose,high+.42+d*.9,0],[tip[0]-(d?1.4:0),tip[1]+d*.4,0]],k=>r*(1-.62*k),8);for(const s of [1,-1])bar([[nose-2,high+.15,s*h.half(.45,high)*.9],[nose+.6,high+.4,s*.42],[nose+c.spur*.62,high+.74,s*.12]],.075,6)},WOOD);paint(iron,()=>{spar([tip[0]-.5,tip[1]-.05,0],[tip[0]+.35,tip[1]+.06,0],.15,.1,8)},METAL);paint(gold,()=>{for(const s of [1,-1])w.leaves(k=>[mix(nose-.6,nose+c.spur*.7,k),high+.5+.33*k,s*(.3-.16*k)],8,.24);ball(tip[0]-.75,tip[1]+.02,0,.3,.24,.22,8)})
+  start('house')
   // Forecastle
   const bow0=(to+.012)*L,bow1=c.foreTo*L,fw=c.foreWide
   if(big){
@@ -317,6 +337,7 @@ function galley(c,look,scale){
     const floor=high+.2;for(let i=0;i<c.guns;i++){const k=i?(i+1>>1)*(i%2?1:-1):0,z=k*.95,long=i?2.8:4.8,p=[bow1+.35,high+.78,z];paint(tint('#7a4426'),()=>{for(const s of [1,-1])box(p[0]-long*.5,floor,z+s*(i?.17:.29),long*.86,i?.42:.5,.1);box(p[0]-long*.5,floor-.04,z,long*.94,.12,i?.5:.8)});w.cannon(p,[1,.02,0],{long,cal:i?.09+.02*(i<3):.17,metal:bronze,carriage:false,run:false,out:.3})}
     for(let i=0;i<5;i++)w.figure(bow1-3.6+i%2*.8,high+.08,(i-2)*.95+.4,{coat:['#8a6a45','#7a3b2a','#c9bd9a'][i%3],legs:'#8d8468',hat:'cap',hold:i%2===0})
   }
+  start('stern')
   // Poop: carved sides, the steps, and the canopy on its hoops
   const p0=-.485*L,p1=(from-.012)*L,py=high+c.poop,pw=c.poopWide,rise=k=>py+.75+.55*(1-k),wideAt=k=>pw*mix(.86,1,k)
   w.using({kind:DECK,colour:planks},()=>face([[p0,py,-wideAt(0)],[p1,py,-pw],[p1,py,pw],[p0,py,wideAt(0)]],null,[0,1,0]))
@@ -331,6 +352,7 @@ function galley(c,look,scale){
   const C=(u,v,o=0)=>{const a=(v-.5)*2.7;return [mix(p0-.7,p1-.3,u),py+1.35+Math.cos(a)*(1.3+o)+.45*(1-u)-.16*Math.sin(Math.PI*u),Math.sin(a)*(pw*1.05+o)]}
   const stripes=look==='ottoman'?[first,[.6,.5,.2]]:look==='malta'?[first,white]:look==='papal'?[[.6,.45,.1],[.6,.55,.42]]:[first,second];for(let i=0;i<9;i++)paint(stripes[i%2],()=>sheet(1,14,(a,v)=>C((i+a)/9,v)),CLOTH);paint(gold,()=>{for(let i=0;i<=5;i++)bar(range(15,j=>C(i/5,j/14,-.04)),.045,5);for(const v of [0,1])bar(range(9,i=>C(i/8,v,.02)),.05,5);for(const s of [1,-1])for(let i=0;i<=5;i++){const p=C(i/5,s>0?1:0);spar([p[0],py+.7,s*pw],p,.045,.045,5)}});paint(stripes[1],()=>{for(const s of [0,1])for(let i=0;i<18;i++){const a=C(i/18,s),b=C((i+1)/18,s);face([a,b,[(a[0]+b[0])/2,Math.min(a[1],b[1])-.3,a[2]]],null,[0,0,s?1:-1])}},CLOTH)
   const lamps=c.lanterns??1;for(let i=0;i<lamps;i++){const z=(i-(lamps-1)/2)*1.7;w.lantern(p0-1.4,py+2.7+(i===1&&lamps>1?.6:0),z,lamps>1?.34:.3,[p0-.1,py+1.2,z*.7])}
+  start('rudder')
   // Rudder with its long tiller, men on the poop, soldiers on gangway and forecastle
   paint(oak,()=>{const a=h.x(-.5,.2)-.1;for(const s of [.09,-.09])face([[a+.9,-1.25,s],[a-.3,-1.2,s],[a-.75,high+.4,s],[a-.35,high+1,s],[a+.05,high+.9,s]],null,[0,0,s]);face([[a-.3,-1.2,-.09],[a-.3,-1.2,.09],[a-.75,high+.4,.09],[a-.75,high+.4,-.09]],null,[-1,0,0]);spar([a-.4,high+.95,0],[p0+1.6,py+.95,0],.07,.05,6)},WOOD);paint(iron,()=>{for(const y of [0,high*.8])box(h.x(-.5,y)-.35,y,0,.9,.1,.24)})
   const men=c.men,hat=look==='ottoman'?'turban':'#6d6f74',kind={legs:look==='ottoman'?'#c9bd9a':'#7a2f24',helm:hat,arms:men.arms,colours:men.colours}
@@ -342,6 +364,7 @@ function galley(c,look,scale){
     paint(pine,()=>spar([x,high-.2,0],[x,M,0],r,r*.55,12),WOOD);paint(oak,()=>{box(x,at+.1,0,.62,1.15,.46);box(x,high+.7,0,1.1,.3,1.1)});paint(hemp,()=>{for(let v=high+2.2;v<at-1;v+=1.8)spar([x,v,0],[x,v+.22,0],r*1.02,undefined,10)})
     if(c.top!==false&&!m){paint(second,()=>{sheet(14,3,(a,v)=>{const g=a*2*Math.PI,q=.36+.38*v**.6;return [x+Math.cos(g)*q,M*.93+.95*v,Math.sin(g)*q]})});paint(gold,()=>{for(const [v,q] of [[.02,.4],[.96,.75]])bar(range(17,i=>{const g=i/8*Math.PI;return [x+Math.cos(g)*q,M*.93+v,Math.sin(g)*q]}),.05,5)});paint(pine,()=>spar([x,M,0],[x,M+1.6,0],.07,.05,6))}
     const side=.45*(m%2?-1:1);w.lateen({x,at,long,clew:[x-clew,high+2.7],side,r:.17*Math.min(1.25,long/27),tackle:[Math.max(-.46*L,x-clew-2.4),high+1,side*3]})
+    start('mast')
     // The shrouds on the side of the sail are let go, as galleys did, because the yard lies outside them.
     for(let i=0,e=-Math.sign(side);i<6;i++)w.shroud([x+1.4-i*1.05,f+.1,e*(frame-.12)],[x,at+.3,e*.16],.032);cord([x,M*.95,0],[x+Math.min(M*.7,nose-x),high+.9,0],.035)
     w.streamer([x,M+(m?.2:1.5),0],long*.24,m%2?second:first,.55);staffs.push([x,M])
@@ -357,6 +380,7 @@ function galleon(c,look,scale){
   const side0=s=>Math.max(-1.3,keel(s)),narrow=y=>1-(y-waist)*.022,edge=(s,y)=>y<=top(s)?h.half(s,y):h.half(s,top(s))*narrow(y),P=(s,y,side,o=0)=>[h.x(s,y),y,side*(edge(s,y)+o)]
   w.sides(h,side0,top,64,14);const wale=[.045,.034,.026];for(const [k,r] of [[.03,.15],[.2,.09],[.5,.13],[.74,.08],[.99,.13]])w.wale(h,s=>mix(low(s),top(s),k),r*mix(.6,1,k0),k===.74?gold:wale)
   w.deck(h,s=>top(s)-1.15*Math.min(1,waist/3.6),-.49,.47,{n:40});const sill=1.15*Math.min(1,waist/3.6)
+  start('house')
   // Castles: walls above the sheer line, each with its deck, rails, pillars and a bulkhead
   const level=s=>{const q=c.castles.filter(([a,b])=>s>a&&s<b).reduce((m,e)=>Math.max(m,e[3]),0);return top(s)+(q?q-.95:-sill)}
   for(const [from,to,base,high,colour='chequer'] of c.castles){
@@ -374,11 +398,13 @@ function galleon(c,look,scale){
     }
     w.using({kind:DECK,colour:planks},()=>{for(let i=0;i<n;i++){const [p,q]=[i,i+1].map(j=>{const s=mix(from,to,j/n),y=top(s)+high-.95;return [h.x(s,y),y,edge(s,y)-.03]});face([[p[0],p[1],-p[2]],[q[0],q[1],-q[2]],[q[0],q[1],q[2]],[p[0],p[1],p[2]]],null,[0,1,0])}})
   }
+  start('cannon')
   // Swivels on the castles
   for(const [from,to,,high] of c.castles)if(high>2)for(const side of [1,-1])for(const k of [.25,.75]){const s=mix(Math.max(from,-.47),to,k);if(level(s)>top(s)+high-.9)continue;w.swivel(P(s,top(s)+high+.12,side),side)}
   // Bulwark of the waist with its cloths, and beams above with a netting
   const last=c.castles.filter(q=>q[0]<=-.5).reduce((a,q)=>Math.max(a,q[3]),0),sy=top(-.5),aft=Math.max(...c.castles.filter(q=>q[0]<=-.5).map(q=>q[1])),fore=Math.min(...c.castles.filter(q=>q[1]>.3).map(q=>q[0]))
   for(const side of [1,-1]){paint(oak,()=>{const m=Math.round((fore-aft)*L/1.3);for(let i=0;i<=m;i++){const s=mix(aft,fore,i/m),p=P(s,top(s),side);spar([p[0],p[1]-.1,p[2]],[p[0],p[1]+.8*k0,p[2]],.055,.05,5)}bar(range(13,i=>{const s=mix(aft,fore,i/12),p=P(s,top(s),side);return [p[0],p[1]+.82*k0,p[2]]}),.07,6)});for(let i=0;i<Math.round((fore-aft)*L/.9);i++){const n=Math.round((fore-aft)*L/.9),A=P(mix(aft,fore,i/n),top(mix(aft,fore,i/n)),side,.03),Z=P(mix(aft,fore,(i+1)/n),top(mix(aft,fore,(i+1)/n)),side,.03);paint(i%2?first:second,()=>face([[A[0],A[1]+.06,A[2]],[Z[0],Z[1]+.06,Z[2]],[Z[0],Z[1]+.76*k0,Z[2]],[A[0],A[1]+.76*k0,A[2]]],null,[0,0,side]))}}
+  start('stern')
   // The flat stern: planks below, painted works with windows above, gallery, arms and lantern
   const T=(k,y,o=0)=>[h.x(-.5,y)-o,y,k*edge(-.5,y)],ty=sy+last
   w.panel(8,10,(a,v)=>T(a*2-1,mix(.4,ty,v)),[-1,0,0],{part:'first',base:sy-1.8,tx:p=>p[2]});w.panel(6,5,(a,v)=>T(a*2-1,mix(-1.3,.42,v)),[-1,0,0],{part:'hull',tx:p=>p[2]})
@@ -386,11 +412,13 @@ function galleon(c,look,scale){
   {const y=sy+last*.9-(small?.5:0),r=.62*k0,p=T(0,y,.12);if(last>3){paint(armada?tint('#a52a1c'):tint('#a03024'),()=>ball(p[0],y-.35,0,.12,r,r*.8,10));paint(gold,()=>{bar(range(15,i=>{const a=i/7*Math.PI;return [p[0]-.06,y-.35+Math.sin(a)*r*1.05,Math.cos(a)*r*.86]}),.06,5);bar([[p[0]-.14,y-.35-r*.8,0],[p[0]-.14,y-.35+r*.8,0]],.05,5);bar([[p[0]-.14,y-.35,-r*.6],[p[0]-.14,y-.35,r*.6]],.05,5)})}}
   if(c.gallery){const y=sy-1.75,G=(k,o,v=0)=>{const p=T(k*1.04,y+v,o);return p};w.using({kind:DECK,colour:planks},()=>sheet(8,1,(a,v)=>G(a*2-1,v*1.35)));paint(gold,()=>{for(const [v,r] of [[0,.1],[.95,.085]])bar([G(-1,.1,v),...range(9,i=>G(i/4-1,1.35,v)),G(1,.1,v)],r,6);const n=Math.round(B*1.6);for(let i=0;i<=n;i++)bar(range(5,j=>G(i/n*2-1,1.35,.95*j/4)),k=>.035+.035*Math.sin(k*Math.PI),5)});paint(oak,()=>{for(let i=0;i<=5;i++){const k=i/2.5-1,a=T(k,y-1,.05),b=G(k,1.2);bar([a,between(a,b,.5).map((v,j)=>j===1?v-.15:v),b],.1,5)}});paint(first,()=>sheet(8,1,(a,v)=>G(a*2-1,1.32,.06+v*.8)))}
   w.lantern(T(0,ty)[0]-.95,ty+1.1,0,.42*Math.max(.6,k0),[T(0,ty)[0],ty-.1,0]);paint(oak,()=>{const x=y=>h.x(-.5,y);for(const s of [.14,-.14])face([[x(-1.3)+.05,-1.3,s],[x(-1.3)-1.5*k0,-1.3,s],[x(1)-1.05*k0,1,s],[x(sy-1.7)-.45,Math.max(1.6,sy-1.8),s],[x(sy-1.7),Math.max(1.6,sy-1.8),s]],null,[0,0,s]);face([[x(-1.3)-1.5*k0,-1.3,-.14],[x(-1.3)-1.5*k0,-1.3,.14],[x(1)-1.05*k0,1,.14],[x(1)-1.05*k0,1,-.14]],null,[-1,0,0])},WOOD);paint(iron,()=>{for(const y of [.35,1.35])box(h.x(-.5,y)-.35,y,0,1.1,.12,.34)})
+  start('figurehead')
   // Beakhead with rails, grating and beast
   const nose=h.x(.5,waist),beak=c.beak,ny=waist+sheer(.5),tipX=nose+beak,Q=(k,side,v)=>[mix(nose-1.3,tipX,k),mix(ny-1.3+v*1.35,ny-.35+v*.62,k)-.35*Math.sin(k*Math.PI)*(1-v*.4),side*mix(B*.17,.16,k**.8)*(v*.35+.65)]
   for(const side of [1,-1]){w.panel(10,3,(a,v)=>Q(a,side,v*.62),[0,0,side]);paint(gold,()=>{for(const v of [.62,1])bar(range(11,i=>Q(i/10,side,v)),.075*k0,6)});paint(oak,()=>{for(let i=0;i<=8;i++){const a=Q(i/8.5,side,.6),b=Q(i/8.5,side,1);bar([a,between(a,b,.5),b],k=>k0*(.04+.03*Math.sin(k*Math.PI)),5)}bar(range(11,i=>Q(i/10,side,0)),.1*k0,6)});if(!small)w.leaves(k=>Q(.1+.75*k,side,.3).map((v,i)=>i===2?v+side*.04:v),6,.26)}
   paint(fresh,()=>{for(let i=0;i<13;i++){const a=Q(i/13,1,.62);box(a[0],a[1]-.05,0,.11,.08,Math.abs(a[2])*2)}for(const z of [-.5,0,.5])bar(range(6,i=>{const a=Q(i/6,1,.62);return [a[0],a[1]+.05,z*Math.abs(a[2])*1.4]}),.045,4)})
   if(look==='merchant')paint(gold,()=>bar(range(15,i=>{const a=i/14*5.2,r=.42*k0*(1-i/18);return [tipX+.1+Math.sin(a)*r,ny+.4*k0-Math.cos(a)*r,0]}),k=>.12-.06*k,6));else w.lion(tipX+.2*k0,ny+.35*k0,2*Math.max(.55,k0),armada?tint('#b8842c'):undefined)
+  start('gunport')
   // Guns behind open ports
   for(const [y,count,from,to,size=1] of c.guns)for(const side of [1,-1])for(let i=0;i<count;i++){
     const s=mix(from,to,count>1?i/(count-1):0),gy=y+sheer(s)*.55,a=P(s,gy,side),q=Math.max(.62,Math.min(.95,size))*Math.max(.62,k0),t=[P(s-.5*q/L,gy,side),P(s+.5*q/L,gy,side)],u=(k,v,o)=>{const e=between(t[0],t[1],k);return [e[0],gy+v*q*.46,e[2]+side*o]}
@@ -398,6 +426,7 @@ function galleon(c,look,scale){
     if(size>.75){const A=u(-.03,1.12,.06),Z=u(1.03,1.12,.06),d=(p,o=0)=>[p[0],p[1]+.42*q+o,p[2]+side*.86*q];paint('#8a2a1c',()=>face([A,Z,d(Z),d(A)],null,[0,-1,side*.4]));paint(hull,()=>{face([A,Z,d(Z),d(A)].map((p,i)=>[p[0],p[1]+.07,p[2]]),null,[0,1,0]);face([d(A),d(Z),d(Z,.07),d(A,.07)],null,[0,0,side])});paint(iron,()=>{for(const k of [.22,.78])spar(between([A[0],A[1]+.08,A[2]],[Z[0],Z[1]+.08,Z[2]],k),between(d(A,.08),d(Z,.08),k),.03,.025,4)})}
     w.cannon([a[0],gy-.02,a[2]-side*.05],[0,0,side],{long:(size>.75?2.7:1.9)*Math.max(.6,k0),cal:(size>.75?.15:.1)*Math.max(.6,k0),metal:(i+(size>.75))%3?bronze:iron,carriage:false})
   }
+  start('deck')
   // The deck of the waist: hatches, boat, capstan, guns' crews
   const clear=[...c.masts.map(([s])=>[s-.02,s+.02]),...c.castles.flatMap(([a,b])=>[[a-.014,a+.014],[b-.014,b+.014]])],my=s=>top(s)-sill,wx=(aft+fore)/2+.015
   w.hatch(wx*L-(small?1:2.4),my(wx),0,small?1.1:1.8,small?1:1.6);if(!small){w.boat((wx+.07)*L,my(wx)+.5,0,Math.min(8,(fore-aft)*L*.6),Math.min(2.1,B*.2),{oars:6,strakes:css(first)});paint(oak,()=>{for(const d of [-1.8,1.8])box((wx+.07)*L+d,my(wx),0,.2,.55,1.6)});w.hatch((aft-.015-.05)*L,level(aft-.06),0,1.4,1.3);w.capstan((aft-.12)*L,level(aft-.12),0,{bars:false});w.belfry((fore+.02)*L,level(fore+.02),0);for(let i=0;i<5;i++)w.barrel((aft+.02)*L+.5+(i%2)*.7,my(aft),(i-2)*.75-.1,.3,i===4);for(const s of [aft+.05,fore-.03])for(const e of [1,-1])w.coil(s*L,my(s),e*B*.3)}
@@ -438,6 +467,7 @@ function eastern(c,look,scale){
   const w=yard({...c},{look,low:-1.6,high:low+(c.rise||1)+.3,tone:korea?tint('#c9a873'):tint('#e6d9ba')}),{paint,bar,ball,spar,box,face,sheet,tube,line,cord,pull,first,second,hull}=w,x0=from*L,x1=to*L,mid=(x0+x1)/2,long=x1-x0,base=low-.35,timber=c.timber
   w.sides(h,keel,top,56,9);for(const [s,e] of [[-.5,-1],...c.blunt?[[.5,1]]:[]])w.panel(6,5,(a,v)=>{const y=mix(keel(s),top(s),v);return [h.x(s,y),y,(a*2-1)*h.half(s,y)]},[e,0,0],{tx:p=>p[2]})
   for(const [k,r] of [[.98,.12],[.7,.06],[.45,.06]])w.wale(h,s=>mix(keel(s),top(s),k),r,timber.map(v=>v*(r>.1?.55:.75)));w.deck(h,s=>top(s)-.3,-.48,.46,{n:20});paint(timber.map(v=>v*.8),()=>{for(let i=0;i<9;i++){const s=mix(-.44,.42,i/8),y=mix(keel(s),top(s),.78);box(s*L,y,0,.26,.26,(h.half(s,y)+.16)*2)}},WOOD)
+  start('house')
   // The house over the oarsmen: posts, planks, doors for the oars, and the deck with its breastwork
   const bays=Math.round(long/1.55),post=i=>mix(x0,x1,i/bays)
   for(const side of [1,-1]){
@@ -449,8 +479,10 @@ function eastern(c,look,scale){
   for(const [x,e] of [[x0,-1],[x1,1]]){w.across(x,base,floor,-wide,wide,e,'hull');const n=6;for(let i=0;i<n;i++)w.across(x,floor+.05,floor+high,mix(-wide,wide,i/n)+.06,mix(-wide,wide,(i+1)/n)-.06,e,korea?i%2?'first':'second':i%3===1?'second':'hull');paint(timber.map(v=>v*.6),()=>{for(let i=0;i<=n;i++)box(x,base,mix(-wide,wide,i/n),.2,floor-base+high+.08,.18);for(const y of [floor-.06,floor+high+.05])spar([x,y,-wide-.1],[x,y,wide+.1],.1,.1,6)},WOOD);paint(dark,()=>box(x+e*.07,base+.05,0,.06,1.5,1.2))}
   w.using({kind:DECK,colour:planks},()=>face([[x0,floor,-wide],[x1,floor,-wide],[x1,floor,wide],[x0,floor,wide]],null,[0,1,0]))
   w.bank({n:c.oars,from:from+.03,to:to-.03,y:low+.1,z:wide,long:c.oar,inside:.25,thick:.075,blade:[1.8,.27],reach:.45})
+  start('cannon')
   if(c.guns)for(const side of [1,-1])for(let i=0;i<c.guns;i++){const x=mix(x0+1.7,x1-1.7,c.guns>1?i/(c.guns-1):.5);paint(dark,()=>box(x,floor+.5,side*(wide+.045),.5,.55,.05));w.cannon([x,floor+.8,side*wide],[0,0,side],{long:2.1,cal:.13,metal:bronze,carriage:false});paint(oak,()=>{box(x,floor,side*(wide-1.05),.55,.52,1.5);for(const d of [-.24,.24])box(x+d,floor+.5,side*(wide-1),.09,.3,1.2)})}
   if(c.curtain)for(const side of [1,-1]){const a=mix(x0,x1,.24),b=mix(x0,x1,.76),n=6;for(let i=0;i<n;i++){const p=mix(a,b,i/n),q=mix(a,b,(i+1)/n);paint(i%2?white:first,()=>sheet(5,3,(s,v)=>[mix(p,q,s),floor+high*(1-.86*v),side*(wide+.16+.05*Math.sin(s*Math.PI*3)*v)]),CLOTH);const x=(p+q)/2,y=floor+high*.52;paint(i%2?[.03,.03,.035]:white,()=>{bar(range(15,j=>{const g=j/7*Math.PI;return [x+Math.cos(g)*.33,y+Math.sin(g)*.33,side*(wide+.24)]}),.03,4);for(let j=0;j<3;j++){const g=j*2.094+Math.PI/2;ball(x+Math.cos(g)*.14,y+Math.sin(g)*.14,side*(wide+.24),.1,.1,.03,6)}})}}
+  start('house')
   // Tower of the commander under its tiled roof
   const [ts,ta,tb,th]=c.tower,tx=ts*L,fy=floor+th
   paint(second,()=>{for(const i of [1,-1])for(const j of [1,-1])tube(tx+i*ta*.45,j*tb*.45,.14,.14,floor,fy+2.1,{n:10});if(ta>5)for(const j of [1,-1])tube(tx,j*tb*.45,.13,.13,floor,fy+2.1,{n:10})});w.using({kind:DECK,colour:planks},()=>box(tx,fy-.15,0,ta,.18,tb));paint(first,()=>{for(const i of [1,-1]){box(tx+i*ta*.5,fy-.18,0,.12,.24,tb);box(tx,fy-.18,i*tb*.5,ta,.24,.12)}})
@@ -461,11 +493,14 @@ function eastern(c,look,scale){
       const r=E(1,0,1)[0]-x;spar([x-r-.15,y+H+.1,0],[x+r+.15,y+H+.1,0],.15,.15,8);for(const i of [1,-1]){bar([[x+i*r,y+H+.05,0],[x+i*(r+.25),y+H+.45,0],[x+i*(r+.05),y+H+.7,0]],k=>.13-.07*k,6);for(const s of [1,-1])bar(range(6,j=>{const v=1-j/5,p=up(E(i,s,v),1-v);p[1]+=.08;return p}),.09,5)}})
     paint(second,()=>{for(const s of [1,-1]){bar(range(9,i=>{const k=i/4-1;return up(E(k,s,.03),k).map((v,j)=>j===1?v-.12:v)}),.07,5);bar(range(9,i=>{const k=i/4-1;return up(E(s,k,.03),k).map((v,j)=>j===1?v-.12:v)}),.07,5)}});paint(dark,()=>sheet(4,4,(u,v)=>[x+(u*2-1)*(a/2+eave*.9),y-.03,(v*2-1)*(b/2+eave*.9)]))}
   roof(tx,fy+2.05,ta,tb,1.75,.85)
+  start('deck')
   // Commander with his drum
   w.figure(tx+.2,fy+.04,0,{coat:korea?'#8a2f24':'#1f2126',legs:korea?'#3a4a6a':'#1f2126',hat:korea?'#17161a':'cone',belt:gold,skirt:true,arm:true});paint(tint('#9a2f22'),()=>spar([tx-ta*.25,fy+.75,-tb*.26-.3],[tx-ta*.25,fy+.75,-tb*.26+.3],.42,.42,14));paint(white,()=>{for(const s of [1,-1])spar([tx-ta*.25,fy+.75,-tb*.26+s*.3],[tx-ta*.25,fy+.75,-tb*.26+s*.33],.38,.38,14)});w.figure(tx-ta*.25-.6,fy+.04,-tb*.26,{coat:'#4a5a78',legs:'#c9bd9a',hat:korea?'#17161a':'cone',hold:true})
   const clear=[[ts-ta/2/L-(c.walled?.01:.05),ts+ta/2/L+.01],...c.masts.map(m=>[m[0]-.02,m[0]+.02])],men={...c.men,helm:korea?'#201c1a':'cone',skirt:true,legs:korea?'#c9bd9a':'#23242b'};w.crowd({n:Math.round(c.fighters*.8),from:from+.03,to:to-.03,y:()=>floor+.02,wide:wide*.8,clear,...men});w.crowd({n:korea?5:3,from:to+.02,to:.44,y:s=>top(s)-.28,wide:B*.24,...men,arms:'none',clear:[]});w.figure(-.465*L,top(-.465)-.28,.2,{coat:'#6d5a40',legs:'#c9bd9a',hold:true,hat:'#26231f'})
+  start('flag')
   // Banners of the fleet along the breastwork
   for(const [i,s] of [-.4,-.22,.12,.27].entries())if(s>from&&s<to)for(const side of korea?[i%2?1:-1]:[1,-1]){const x=s*L,z=side*(wide-.1),t=floor+high+3.6;paint(oak,()=>{spar([x,floor,z],[x,t,z],.045,.035,6);if(!korea)spar([x,t-.05,z],[x-.75,t-.05,z],.03,.03,5)});if(korea)w.streamer([x,t-.4,z],1.7,i%2?first:[.5,.32,.05],1.05);else{paint(i%2?first:white,()=>sheet(2,7,(u,v)=>[x-.72*u,t-.1-2.5*v,z+.09*Math.sin(v*6+i)]),CLOTH);paint(i%2?white:[.03,.03,.035],()=>{for(const v of [.5,1.15])ball(x-.36,t-.1-v,z+.09*Math.sin(v/2.5*6+i),.21,.21,.05,8)})}}
+  start('figurehead')
   // Bow: the board with its painted face, the anchor beam; or the sharp stem
   if(c.blunt){const y0=low*.18,y1=low+.1,Z=h.half(.5,low),X=y=>h.x(.5,y)+.12;w.panel(6,3,(a,v)=>{const y=mix(y0,y1,v);return [X(y),y,(a*2-1)*Z*.92]},[1,0,0],{part:'first',base:y0,tx:p=>p[2]});if(korea){const y=mix(y0,y1,.55);paint(white,()=>{for(const s of [1,-1])ball(X(y)+.02,y+.35,s*.62,.1,.24,.32,8);for(let i=0;i<8;i++)box(X(y)+.05,y-.58,(i-3.5)*.2,.08,.2,.15)});paint([.01,.01,.012],()=>{for(const s of [1,-1]){ball(X(y)+.09,y+.33,s*.58,.06,.11,.12,6);bar([[X(y)+.08,y+.78,s*1.1],[X(y)+.1,y+.62,s*.6],[X(y)+.08,y+.5,s*.24]],.06,5)}});paint(second,()=>{ball(X(y)+.08,y-.02,0,.16,.2,.26,8);bar(range(13,i=>{const g=i/6*Math.PI;return [X(y)+.04,y-.48+Math.sin(g)*.24,Math.cos(g)*.98]}),.07,5)})}
     paint(oak,()=>{spar([.47*L,top(.47)+.35,-B*.5],[.47*L,top(.47)+.35,B*.5],.25,.25,8);for(const s of [1,-1])box(.47*L,top(.47)-.3,s*B*.3,.5,.8,.3)},WOOD);for(const s of [1,-1])w.anchor([.485*L,top(.47)+.1,s*B*.46],[.475*L+.7,.4,s*(h.half(.47,.8)+.9)],{side:s,stock:!korea})}
@@ -491,6 +526,7 @@ function boat(look){
   paint(oak,()=>{for(const side of [1,-1])for(let i=0;i<=18;i++){const s=mix(-.44,.42,i/18);bar(range(5,j=>{const p=h.point(s,mix(.1,top(s)-.05,j/4),side);return [p[0],p[1],p[2]-side*.05]}),.03,4)}})
   w.bank({n:7,from:-.27,to:.26,y:1.02,z:1.56,long:5.2,inside:.27,thick:.038,blade:[1,.17],reach:.18});for(const side of [1,-1])for(let i=0;i<7;i++)w.rower(mix(-.27,.26,i/6)*c.L-.42,.62,side*.78,i*3+(side>0?1:0))
   paint(fresh,()=>{for(let i=0;i<7;i++)box(mix(-.27,.26,i/6)*c.L-.42,.52,0,.28,.06,2.9);box(-4.35,.55,0,1,.07,2.3)})
+  start('cannon')
   // A light gun on its slide in the bow
   paint(oak,()=>{box(3.9,.62,0,2,.1,.62);for(const s of [1,-1])box(3.8,.72,s*.2,1.1,.26,.1)});w.cannon([4.9,1.12,0],[1,.02,0],{long:1.6,cal:.1,carriage:false,run:false,out:.25});for(const s of [1,-1])w.figure(3.3,.45,s*.72,{coat:s>0?'#e8dfc8':'#2f456f',legs:'#cfc4a6',hat:'#1b1a19',hold:s>0})
   w.figure(-4.55,.6,0,{sit:true,coat:'#2f456f',legs:'#cfc4a6',hat:'#1b1a19',hold:true});w.figure(-3.75,.42,.62,{coat:'#23304f',legs:'#ece5d2',hat:'bicorne',arm:true,skirt:true});w.barrel(-3.5,.2,-.6,.2);w.coil(2.6,.35,0,.22)

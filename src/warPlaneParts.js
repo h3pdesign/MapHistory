@@ -1,5 +1,9 @@
 import * as T from 'three'
 import {airscrew,block,gaps,hoop,inline,lathe,pipe,plate,seam,sides,star,stay,wheel} from './earlyPlaneParts.js'
+import {named} from './partMarks.js'
+// The parts that a tap on a model can name
+rotary=named('engine',rotary);six=named('engine',six);mg=named('mg',mg);ringGun=named('mg',ringGun);gear=named('gear',gear)
+decal=named('badge',decal)
 
 // What the aircraft of the First World War share: rotary engines under their hoods, machine guns, landing gear, crosses and roundels.
 // src/warPlaneForms.js says in `war` what each one has. k holds the tools of src/earlyPlaneModel.js; x counts from the nose, y up, z to starboard, in metres.

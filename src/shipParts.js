@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {mix,smooth,tint,PAINT,DECK,CLOTH,WOOD,METAL,REED} from './modelKit.js'
+import {namedAll} from './partMarks.js'
 
 // The small work of the fine ship models: guns on their carriages, shrouds with deadeyes, tops, yards, sails, boats, windows,
 // anchors and men. src/warshipModel.js, src/oaredModel.js and src/voyageModels.js put it where a ship needs it. The bow points to +x,
@@ -251,6 +252,6 @@ export function shipParts(kit,{u=1}={}){
     for(const [from,to,at] of recoils)for(let i=from;i<to;i++)home.set(at,index[i]*3)
     mesh.setAttribute('aHome',new T.Float32BufferAttribute(home,3))
   }
-  return {paint,cord,pull,slack,cannon,swivel,figure,boat,hatch,ladder,railing,wheel,binnacle,capstan,windlass,belfry,bell,chimney,skylight,barrel,coil,chest,lantern,anchor,deadeye,block,setUp,ratlines,top,off,TURN,yard,squareSail,hauledUp,furled,cloth,windows,leaves,lion,bust,hammocks,recoil,guns,recoils}
+  return namedAll({cannon:'cannon swivel',crew:'figure',boat:'boat',hatch:'hatch',ladder:'ladder',rail:'railing',helm:'wheel binnacle',capstan:'capstan windlass',bell:'belfry bell',funnel:'chimney',skylight:'skylight',cargo:'barrel chest',rope:'coil',lantern:'lantern',anchor:'anchor',rigging:'deadeye block setUp ratlines',mast:'top yard',sail:'squareSail hauledUp furled',windows:'windows',figurehead:'leaves lion bust',hammocks:'hammocks'},{paint,cord,pull,slack,cannon,swivel,figure,boat,hatch,ladder,railing,wheel,binnacle,capstan,windlass,belfry,bell,chimney,skylight,barrel,coil,chest,lantern,anchor,deadeye,block,setUp,ratlines,top,off,TURN,yard,squareSail,hauledUp,furled,cloth,windows,leaves,lion,bust,hammocks,recoil,guns,recoils})
 }
 export {mix,smooth,tint,PAINT,DECK,CLOTH,WOOD,METAL,REED}

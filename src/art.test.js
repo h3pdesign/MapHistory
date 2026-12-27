@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 
 const read=async path=>JSON.parse(await readFile(new URL('../public/'+path,import.meta.url)))
-const {licences,museums,people,works,pieces}=await read('art/art.json')
+const {licences,museums,people,works,pieces,halls}=await read('art/art.json')
 const {pages}=await read('history/manifest.json')
 const events=new Map((await Promise.all(Array.from({length:pages.length},(_,i)=>read(`history/index-${i}.json`)))).flat().map(r=>[r[0]+' '+r[9],r]))
 
@@ -34,4 +34,10 @@ test('every person names a source, and teachers are people of the collection',()
     if(!key.startsWith('anon-'))assert.match(p.src,/^https:\/\//,key)
     assert.ok((p.by||[]).every(id=>people[id]&&id!==key),key)
   }
+})
+test('every work hangs in one hall, has a size, and stands free of its background where the hall needs it',async()=>{
+  assert.deepEqual(halls.flatMap(h=>h.w).sort(),works.map(w=>w.id).sort())
+  for(const h of halls)assert.ok(/^#[0-9a-f]{6}$/.test(h.c)&&[h.n,h.d,h.t].every(texts=>texts.length===2&&texts.every(Boolean)),h.n[0])
+  for(const w of works)assert.ok(w.cm.every(v=>v>0)&&'pnmftsbrvoc'.includes(w.k)&&!!w.cut==='ocn'.includes(w.k),w.id)
+  assert.deepEqual((await readdir(new URL('../public/art/cut',import.meta.url))).sort(),works.filter(w=>w.cut).map(w=>w.id+'.webp').sort())
 })

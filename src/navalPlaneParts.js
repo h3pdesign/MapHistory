@@ -1,4 +1,10 @@
 import * as T from 'three'
+import {joinedMarks,named,stamped} from './partMarks.js'
+// The parts that a tap on a model can name
+radial=named('engine',radial);gills=named('engine',gills);airscrew=named('airscrew',airscrew);canopy=named('cockpit',canopy);tub=named('cockpit',tub)
+board=named('cockpit',board);airman=named('crew',airman);flexible=named('mg',flexible);fixed=named('mg',fixed);gunTurret=named('gunturret',gunTurret)
+exhausts=named('exhaust',exhausts);wheel=named('gear',wheel);well=named('gear',well);bomb=named('bomb',bomb);torpedo=named('torpedo',torpedo)
+float=named('float',float);lamps=named('headlamp',lamps);wires=named('wires',wires)
 
 // Parts that the fine models of the naval aircraft share: engines, glazing, crew, wheels, floats and weapons. Every function takes the tools
 // that buildPlane of src/planeModel.js hands to `extra` of a form. x counts from the nose to the tail, y up, z to starboard, all in metres.
@@ -61,7 +67,7 @@ export function radial(kit,{x,y=0,z=0,r,rows=1,cylinders=9,deep=.55,lip=.045,nos
 }
 /** A propeller with the barrels in which its blades turn. shape: breadth of a blade at the root, in the middle and near the tip, in parts of r. spinner null leaves the hub bare. */
 export function airscrew(kit,{x,y=0,z=0,r,blades=3,shape=[.055,.135,.105],spinner=[.19,.38],paint='#1d1f20',tip='#d9a81f',tipLong=.055,spin=1,back}){
-  const c=palette(kit),wheel=new T.Group(),piece=(g,m)=>{const mesh=new T.Mesh(kit.own(g),m);mesh.castShadow=mesh.receiveShadow=true;wheel.add(mesh)},skins=[kit.plain(paint,{roughness:.5}),kit.plain(tip)]
+  const c=palette(kit),wheel=new T.Group(),piece=(g,m)=>{const mesh=new T.Mesh(kit.own(stamped(g)),m);mesh.castShadow=mesh.receiveShadow=true;wheel.add(mesh)},skins=[kit.plain(paint,{roughness:.5}),kit.plain(tip)]
   const half=u=>r*.5*(u<.45?lerp(shape[0],shape[1],Math.sin(u/.45*Math.PI/2)):lerp(shape[1],shape[2],(u-.45)/.45))*Math.sqrt(Math.max(.03,1-Math.max(0,(u-.86)/.14)**2.4))
   function part(from,to,material){
     const rows=10,n=14,pos=[],index=[]
@@ -315,7 +321,7 @@ export function joined({group,...rest},trash){
         for(let i=0,n=corners(q);i<n;i++)index[to++]=count+(q.index?q.index.array[i]:i)
         count+=many
       }
-      g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setIndex(new T.BufferAttribute(index,1))
+      g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.setIndex(new T.BufferAttribute(index,1));g.userData.marks=joinedMarks(all)
       let paint=material
       if(tint){g.setAttribute('color',new T.BufferAttribute(tint,3));paint=material.clone();paint.color.set('#ffffff');paint.vertexColors=true;trash.push(paint)}
       const mesh=new T.Mesh(g,paint);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=list[0].receiveShadow
