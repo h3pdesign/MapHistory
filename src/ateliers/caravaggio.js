@@ -6,6 +6,13 @@ export const caravaggio=story('caravaggio',{
   work:'caravaggio-the-supper-at-emmaus',outline,line:'#d8b98a',
   artist:['Caravaggio','Caravaggio'],title:['The Supper at Emmaus','Das Abendmahl in Emmaus'],
   parts:['ground','wall','chair','cloth','keeper','cleophas','pilgrim','christ','food'],primed:['#5e4030','#483024'],under:[[22,18,16],[58,42,32],[116,88,64],[204,170,130]],
+  details:{
+    0:['Oil on canvas, 141 by 196 centimetres. It hangs in the National Gallery in London.','Öl auf Leinwand, 141 mal 196 Zentimeter. Das Bild hängt in der National Gallery in London.'],
+    1:['He scratched short lines into the wet ground with the end of the brush. They marked where a model had to sit when it came back the next day.','Mit dem Pinselstiel ritzte er kurze Linien in den feuchten Grund. Sie zeigten, wo ein Modell sitzen musste, wenn es am nächsten Tag wiederkam.'],
+    3:['Caravaggio moved the knee of one disciple behind the carpet, not in front of it. So nothing distracts from the arms.','Das Knie des einen Jüngers schob Caravaggio hinter den Teppich statt davor. So lenkt nichts von den Armen ab.'],
+    5:['The shadow of the basket on the cloth looks like a fish with a tail. The fish is an old sign for Christ. Whether that is meant or chance, nobody can say.','Der Schatten des Korbes auf dem Tuch sieht aus wie ein Fisch mit Schwanz. Der Fisch ist ein altes Zeichen für Christus. Ob das Absicht ist, kann niemand sagen.'],
+    6:['In 1606, after his flight, he painted the same supper again. That picture is in Milan. The basket is gone, Christ is older, and there is hardly any gesture.','1606, nach seiner Flucht, malte er dasselbe Mahl noch einmal. Das Bild ist in Mailand. Der Korb fehlt, Christus ist älter, und es gibt kaum eine Geste.']
+  },
   chapters:[
     ['1592','room','ground',[milan,rome],
       ['A young man from Lombardy','Ein junger Mann aus der Lombardei'],

@@ -3,6 +3,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {seaLight,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf,formOf,ownKind} from './shipModel.js'
 import {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
+import {steelFittings} from './steelFittings.js'
+import './uboatModel.js'
+import './smallCraft.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
@@ -10,6 +13,7 @@ import {flagLocker,flagOf,streaming} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
 import {voyageModel} from './voyageModels.js'
 import {linerModel} from './linerModels.js'
+import {warships,warshipFlags} from './warshipModels.js'
 
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
 // battles, the vessels of the expeditions from src/voyageModels.js, the famous liners from src/linerModels.js. All of them lie in the same light.
@@ -145,8 +149,9 @@ function turrets(guns,train){
 export const AFT=[-.99,-.12]
 function modelOfSpec(spec,{scene,light}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
-  if(spec.model!=='battle'){
-    const v=spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
+  const warship=spec.model==='battle'&&warships[spec.kind]
+  if(spec.model!=='battle'||warship){
+    const v=warship?linerModel(warship.size,{...warship.form,flag:warshipFlags[spec.flag]||'none'}):spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
     for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
     const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot}
     const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:recoil?{GUNS:1}:{},side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
@@ -154,14 +159,14 @@ function modelOfSpec(spec,{scene,light}){
     const box=new T.Box3().setFromBufferAttribute(v.mesh.getAttribute('position'))
     return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns),update(){},dispose(){v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
-  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot)
+  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot,steelFittings)
   const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),flown=name=>name in flagOf?streaming(flagOf[name],...AFT):undefined,cell=flown(spec.flag),jack=flown(spec.jack)
-  if(steel)steel.add(spec.kind,2,{...flat,aim:0,trained:0})
+  if(steel)steel.add(spec.kind,3,{...flat,aim:0,trained:0})
   else if(isOared(spec.kind))yard.add(spec.kind,2,{...flat,nation:spec.nation||0,trim:[.3,.8,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,1],set:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]})
   else yard.add(formOf(ship),2,{...flat,nation:spec.nation||0,trim:[.32,.85,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,.9],set:[1,1,1,0]})
   yard.end();steel&&steel.end()
   // Turrets are turned by drawing up the one ship of the yard again.
-  const train=(aim,trained)=>{steel.begin();steel.add(spec.kind,2,{...flat,aim,trained});steel.end()}
+  const train=(aim,trained)=>{steel.begin();steel.add(spec.kind,3,{...flat,aim,trained});steel.end()}
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
   flags.begin();if(cell!==undefined){
     flags.add(three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1);if(p.oars&&p.masts[1])flags.add([p.masts[1][0],p.masts[1][1]+.4,0],2,cell,2)
@@ -207,7 +212,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     Object.assign(camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*4});camera.position.copy(centre).addScaledVector(u.uSun.value,r*2);camera.lookAt(centre);camera.updateProjectionMatrix();camera.updateMatrixWorld()
     both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.shadow?.(both)
     u.uShadowFrom.value.multiplyMatrices(new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),both)
-    for(const m of ship.casters()){const c=spec.model!=='battle'?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
+    for(const m of ship.casters()){const c=spec.model!=='battle'||warships[spec.kind]?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
     castShadows=()=>{renderer.setRenderTarget(shadow);renderer.clear();renderer.render(shades,camera);renderer.setRenderTarget(null)}
     castShadows();u.uShadow.value=shadow.depthTexture;u.uShadowOn.value=1
   }

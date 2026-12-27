@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {joined} from './navalPlaneParts.js'
 import {planeForms} from './planeForms.js'
 
 // Aircraft of the bombing war as models. src/planeForms.js holds the measures of each in metres. The skin gets its paint from
@@ -160,58 +161,12 @@ export function buildPlane(id,{sharp=1}={}){
       muzzles.push({at:at(x+dx*(r+.85),y+dy*(r+.85)+lift,z+s),way:[-dx,dy,0],cal:.013,kind:'mg'})
     }
   }
-  function propeller({x,y,z,r,blades=3,wide=1,spin=1,hub=.24,cone=.5}){
-    const wheel=new T.Group(),piece=(g,m)=>{const mesh=new T.Mesh(own(g),m);mesh.castShadow=true;wheel.add(mesh)}
-    piece(new T.SphereGeometry(hub,20,12,0,2*Math.PI,0,Math.PI/2).rotateZ(-Math.PI/2).scale(cone/hub,1,1),materials.spinner)
-    for(let i=0;i<blades;i++){
-      const turn=i/blades*2*Math.PI+.35,build=(from,to,material)=>{
-        const points=[],index=[],cuts=8
-        for(let k=0;k<=cuts;k++){
-          const u=lerp(from,to,k/cuts),q=u*r,half=r*.052*wide*Math.min(1,.45+u*2.4)*Math.sqrt(Math.max(.02,1-Math.max(0,(u-.86)/.14)**2)),twist=.95-u*.62,cx=Math.sin(twist)*half,cz=Math.cos(twist)*half
-          points.push([cx,q,cz],[-cx,q,-cz],[cx*.1+.022*(1-u),q,cz*.1])
-          if(k)for(const [a,b] of [[0,1],[1,2],[2,0]]){const p=(k-1)*3;index.push(p+a,p+b,p+3+b,p+a,p+3+b,p+3+a)}
-        }
-        const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points.flat(),3));g.setIndex(index);g.computeVertexNormals()
-        g.rotateX(turn);piece(g,material)
-      }
-      build(.06,.93,materials.black);build(.93,1,materials.tip)
-    }
-    for(const m of [materials.black,materials.tip])m.side=T.DoubleSide
-    wheel.position.set(...at(x,y,z));wheel.userData.spin=spin
-    group.add(wheel);props.push(wheel)
-  }
-  function engine({z,y=0,x,l,r:[w,h],kind='I',prop,blades,wide,hub,cone,under}){
-    const shape={
-      R:[[0,.74],[.1,.9],[.35,1],[1.15,1],[1.25,.93],[l*.45,.9],[l*.75,.62],[l,.07]],
-      I:[[0,.4],[.12,.55],[.5,.78],[1.3,.95],[l*.45,1],[l*.7,.8],[l,.07]],
-      J:[[0,.66],[.12,.78],[.6,1],[l*.6,1],[l*.85,.78],[l,.5]]
-    }[kind].map(([at,k])=>[x+at,w*k,h*k,y+(kind==='I'&&at<.6?h*.12*(1-at):0)])
-    for(const s of z?[1,-1]:[1]){
-      skin(...rings(shape,{z:s*z,square:kind==='I'?2.5:2,around:28,close:kind==='I',fine:4}),true)
-      if(kind==='R'){
-        const disc=new T.CircleGeometry(w*.86,28).rotateY(Math.PI/2);disc.translate(...at(x+.3,y,s*z));add(disc,materials.dark)
-        for(let i=0;i<9;i++){const q=i/9*2*Math.PI;rod([x+.2,y+Math.sin(q)*w*.25,s*z+Math.cos(q)*w*.25],[x+.2,y+Math.sin(q)*w*.74,s*z+Math.cos(q)*w*.74],w*.12,materials.engine,10)}
-        add(new T.SphereGeometry(w*.3,16,10).translate(...at(x+.15,y,s*z)),materials.engine)
-        const lip=new T.TorusGeometry(w*.79,.045,8,36).rotateY(Math.PI/2).scale(1,h/w,1);add(lip.translate(...at(x,y,s*z)),paint.lip?plain(paint.lip):materials.frame)
-      }
-      if(kind==='J')for(const [px,k] of [[x+.25,.72],[x+l-.12,.52]]){const disc=new T.CircleGeometry(w*k,24).rotateY(Math.PI/2);add(disc.translate(...at(px,y,s*z)),materials.dark).material.side=T.DoubleSide;add(new T.ConeGeometry(w*.24,.55,16).rotateZ(px<x+1?-Math.PI/2:Math.PI/2).translate(...at(px+(px<x+1?-.1:.2),y,s*z)),materials.steel)}
-      // Exhausts along the side of an engine in line
-      if(kind==='I')for(const out of [1,-1])for(let i=0;i<6;i++)rod([x+.75+i*.2,y+h*.38,s*z+out*w*.86],[x+.9+i*.2,y+h*.34,s*z+out*(w*.86+.13)],.042,materials.engine,6)
-      if(under)skin(...rings([[x+.15,w*.35,h*.3,y-h*.72],[x+.3,w*.6,h*.38,y-h*.78],[x+1.4,w*.6,h*.36,y-h*.8],[x+2.6,w*.3,h*.15,y-h*.7]],{z:s*z,around:18,fine:3}),true)
-      if(prop)propeller({x:x-(kind==='R'?.28:.12),y:y+(kind==='I'?h*.12:0),z:s*z,r:prop,blades,wide,hub:hub??(kind==='R'?.17:w*.42),cone:cone??(kind==='R'?.3:.55)})
-    }
-  }
   skin(...rings(form.body,{square:form.square||2,around:form.around||36,close:form.open?'tail':true}))
   for(const s of [1,-1]){
     skin(...blade(form.wing,{thick:form.thick||.16,round:form.round??1,side:s}),false,!!form.draw)
     if(form.tail)skin(...blade(form.tail,{thick:.11,round:form.tailRound??.6,side:s}),false,!!form.draw)
   }
   for(const {z=0,s,start=0,round=.5,bare} of form.fins)for(const side of z?[1,-1]:[1])skin(...blade(s,{thick:.1,round,start,upright:true,z:side*z}),bare)
-  for(const {z,s,square} of form.pods||[])for(const side of z?[1,-1]:[1])skin(...rings(s,{z:side*z,square,around:24}),true)
-  for(const e of form.engines)engine(e)
-  for(const c of form.cabins||[])cabin(c)
-  for(const row of form.turrets||[])turret(row)
-  for(const [x,y,z,long,r=.03] of form.guns||[])for(const s of z?[1,-1]:[1]){rod([x,y,s*z],[x-long,y,s*z],r);muzzles.push({at:at(x-long,y,s*z),way:[1,0,0],cal:r>.05?.05:.02,kind:'burst'})}
   // Aerials of a night fighter's radar
   if(form.radar){
     const {x,y,wide,high,long=.9}=form.radar
@@ -220,14 +175,14 @@ export function buildPlane(id,{sharp=1}={}){
       for(const k of [.35,1])rod([lerp(x+.5,x-long,k),y+v*high*lerp(.5,1,k)-.3,s*wide*lerp(.5,1,k)],[lerp(x+.5,x-long,k),y+v*high*lerp(.5,1,k)+.3,s*wide*lerp(.5,1,k)],.016,materials.steel)
     }
   }
-  form.extra?.({form,at,add,own,plain,solid,rings,blade,skin,rod,cabin,turret,propeller,materials,muzzles,group,props})
-  if(form.mast)rod([form.mast[0],form.mast[1],0],[form.mast[0]+.15,form.mast[1]+form.mast[2],0],.03,materials.frame)
+  form.extra?.({form,at,add,own,plain,solid,rings,blade,skin,rod,cabin,turret,materials,muzzles,group,props})
   for(const [key,{pos,nor,uv}] of Object.entries(buckets)){
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
     add(g,skins[key])
   }
-  return {group,props,muzzles,length:L,span,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
+  const made={group,props,muzzles,length:L,span,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
+  return form.draw?joined(made,trash):made
 }
 
 /** The sheets of paint in one scale, and the place of a point on them. */
@@ -264,27 +219,6 @@ function drawSheets(form,sharp){
   // Weather on the paint
   for(const c of [top,below])for(let i=0;i<900;i++){c.fillStyle=i%2?'rgba(255,255,255,.025)':'rgba(0,0,0,.03)';const r=scale*(.1+random()*.5);c.fillRect(random()*wide,random()*deep,r*2.4,r*.4)}
   const line=(c,...points)=>{c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}
-  function panels(c){
-    c.strokeStyle=paint.metal?'rgba(40,46,50,.42)':'rgba(0,0,0,.26)';c.lineWidth=Math.max(1,scale*.014)
-    for(const [rows,step,flap] of [[form.wing,span/26,.74],[form.tail||[],span/22,.62]]){
-      if(!rows.length)continue
-      const last=rows.at(-1)[0]
-      for(const s of [1,-1]){
-        for(let z=step;z<last;z+=step){const r=mixed(rows,z);line(c,[X(r[1]),Z(s*z)],[X(r[1]+r[2]),Z(s*z)])}
-        for(const k of [.14,.42,flap])line(c,...Array.from({length:12},(_,i)=>{const z=last*i/11,r=mixed(rows,z);return [X(r[1]+r[2]*k),Z(s*z)]}))
-        // The gap before the ailerons and rudders is darker.
-        c.save();c.strokeStyle='rgba(0,0,0,.5)';c.lineWidth*=2
-        line(c,...Array.from({length:12},(_,i)=>{const z=last*(rows===form.wing?.52:.1)+last*(rows===form.wing?.42:.82)*i/11,r=mixed(rows,z);return [X(r[1]+r[2]*(flap+.04)),Z(s*z)]}))
-        c.restore()
-      }
-    }
-  }
-  if(!form.draw){panels(top);panels(below)}
-  // Soot behind the exhausts
-  for(const e of form.engines)if(e.kind!=='J')for(const s of e.z?[1,-1]:[1])for(const c of [top,below]){
-    const from=X(e.x+1.6),to=X(e.x+(e.l||5)+1.6)
-    for(const o of [-1,1]){const g=c.createLinearGradient(from,0,to,0);g.addColorStop(0,'rgba(18,15,12,.42)');g.addColorStop(1,'rgba(18,15,12,0)');c.fillStyle=g;c.fillRect(from,Z(s*e.z+o*e.r[0]*.62)-scale*.13,to-from,scale*.26)}
-  }
   // The sides take the colours of the top along the edge of the body.
   function side(name,s,marked){
     const c=sheet(name,high),row=Math.round(Z(s*form.body.reduce((m,r)=>Math.max(m,r[1]),0)*.8))
