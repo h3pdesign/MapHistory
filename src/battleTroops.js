@@ -327,6 +327,8 @@ ${finish}}`})
   if(kinds.has('boat'))bin('boat',level=>boat({fine:!level}),afloat,300)
   if(kinds.has('ship'))bin('ship',level=>warship({fine:!level}),afloat,40)
   return {
+    /** The figures at three levels, which the Apple TV app draws itself, see src/tv/fields.js. */
+    bins,
     begin(){for(const k in bins)for(const l of bins[k])l.n=0},
     /** One figure. level 0 draws every strap, 1 what shows from afar, 2 an outline. */
     put(kind,level,army,x,z,yaw,size,step,pace,aim,seed){

@@ -6,6 +6,7 @@ import {plans} from './smallCraftPlans.js'
 import './navies/centralPlans.js'
 import './navies/latinPlans.js'
 import './navies/japanesePlans.js'
+import './navies/americanPlans.js'
 import {steelFittings} from './steelFittings.js'
 import {start} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
