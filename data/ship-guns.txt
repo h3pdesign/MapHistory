@@ -259,6 +259,28 @@ pennsylvania | Pennsylvania-class battleship | Schlachtschiff der Pennsylvania-K
 ~butler | John C. Butler-class destroyer escort | Geleitzerstörer der John-C.-Butler-Klasse | 1944 | danfs | 2x5in s;3x21in tt
 ~ptboat | Patrol torpedo boat | Schnellboot vom Typ PT |  |  |
 
+# Finds and named ships without a journey or battle
+salaminia | Sacred trireme of Athens | Heilige Triere Athens
+paralos | Sacred trireme of Athens | Heilige Triere Athens
+samaina | Bireme, a Greek warship with two banks of oars | Bireme, ein griechisches Kriegsschiff mit zwei Ruderreihen
+marsala | Punic galley | Punische Galeere
+praeneste | Bireme, a Roman warship with two banks of oars | Bireme, ein römisches Kriegsschiff mit zwei Ruderreihen
+trajanscolumn | Bireme, a Roman warship with two banks of oars | Bireme, ein römisches Kriegsschiff mit zwei Ruderreihen
+athenonix | Roman trireme | Römische Triere
+olympias | Replica of an Athenian trireme | Nachbau einer athenischen Triere
+nydam | Rowed ship of the Iron Age | Ruderschiff der Eisenzeit
+oseberg | Viking ship for sail and oars | Wikingerschiff für Segel und Riemen
+gokstad | Seagoing Viking ship | Seetüchtiges Wikingerschiff
+ladby | Longship, a Norse warship | Langschiff, ein Kriegsschiff der Nordleute
+hedeby1 | Longship, a Norse warship | Langschiff, ein Kriegsschiff der Nordleute
+hedeby3 | Knarr, a Norse cargo ship | Knorr, ein Frachtschiff der Nordleute
+skuldelev1 | Knarr, a Norse cargo ship | Knorr, ein Frachtschiff der Nordleute
+skuldelev2 | Great longship, a Norse warship | Großes Langschiff, ein Kriegsschiff der Nordleute
+skuldelev3 | Norse coastal trader | Küstenfrachter der Nordleute
+skuldelev5 | Small longship, a Norse warship | Kleines Langschiff, ein Kriegsschiff der Nordleute
+skuldelev6 | Norse fishing boat | Fischerboot der Nordleute
+roskilde6 | Great longship, a Norse warship | Großes Langschiff, ein Kriegsschiff der Nordleute
+
 # Ships of the journeys
 egyptian | Seagoing ship of ancient Egypt | Seeschiff des alten Ägypten
 trader | Greek merchant sailing ship | Griechisches Handelsschiff

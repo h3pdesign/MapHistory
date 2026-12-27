@@ -1,8 +1,9 @@
-// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
+// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/steamships.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
 // Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
 import fs from 'node:fs'
 import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
+import {finds} from '../src/shipFinds.js'
 import {steelSize} from '../src/steelShip.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {modelOf} from '../src/shipModel.js'
@@ -16,9 +17,9 @@ const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/
 const slug=text=>plain(text).replace(/[ʻ’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const fail=text=>{throw Error(text)}
 
-// The famous liners bring their dated history along: `from` opens it, lines with a date and the sources go there.
+// The famous liners and steamships bring their dated history along: `from` opens it, lines with a date and the sources go there.
 const liners=[],past=lines('data/ship-history.txt')
-for(const line of lines('data/liners.txt')){
+for(const line of [...lines('data/liners.txt'),...lines('data/steamships.txt')]){
   if(line[0]==='@'||/^\d{4}/.test(line))past.push(line)
   else if(line.startsWith('from '))past.push(`= ${liners.findLast(l=>l[0]==='=').slice(8).split(' ')[0]} ${line.slice(5)}`)
   else liners.push(line)
@@ -164,6 +165,11 @@ for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
   h.done=true
   const name=h.key.slice(5),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
   add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model,battles:h.seen,...typeOf(slug(name),kind)})
+}
+for(const h of hand.filter(h=>h.key.startsWith('find:'))){
+  h.done=true
+  const id=h.key.slice(5),model={model:'fine',kind:id}
+  add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),size:finds[id].size,model,...typeOf(id)})
 }
 for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   h.done=true
