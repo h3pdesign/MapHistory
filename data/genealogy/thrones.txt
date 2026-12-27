@@ -305,8 +305,8 @@
 == denmark | Denmark | Dänemark | 6
 [Jelling|Jelling]
 936-958 Gorm the Old Q314490
-958-986 Harald Bluetooth Q201041
-986-1014 Sweyn Forkbeard Q181896
+958-987 Harald Bluetooth Q201041
+987-1014 Sweyn Forkbeard Q181896
 1014-1018 Harald II Q311011
 1018-1035 Cnut Q134128
 1035-1042 Harthacnut Q190091
@@ -326,14 +326,16 @@
 1157-1182 Valdemar I Q297194
 1182-1202 Canute VI Q359596
 1202-1241 Valdemar II Q157799
+# Crowned beside his father, died before him.
+1218-1231 Valdemar the Young Q481439
 1241-1250 Eric IV Q350226
 1250-1252 Abel Q27932
 1252-1259 Christopher I Q206315
 1259-1286 Eric V Q359588
 1286-1319 Eric VI Q359601
 1320-1326 Christopher II Q350186
-1326-1329 Valdemar III Q381082
-1329-1332 Christopher II Q350186
+1326-1330 Valdemar III Q381082
+1330-1332 Christopher II Q350186
 1340-1375 Valdemar IV Q216630
 1376-1387 Olaf II Q313879
 1387-1412 Margaret I Q202266
@@ -372,7 +374,16 @@
 931-933 Eric Bloodaxe Q213791
 934-961 Haakon the Good Q314477
 961-970 Harald Greycloak Q182680
+# The earls of Lade ruled under the Danish king.
+[Lade|Lade]
+975-995 Haakon Jarl Q31704
+[Fairhair|Schönhaar]
 995-1000 Olaf Tryggvason Q213801
+[Lade|Lade]
+1000-1012 Eric Haakonsson Q29017
+1000-1015 Sweyn Haakonsson Q31709
+1012-1015 Haakon Ericsson Q31721
+[Fairhair|Schönhaar]
 1015-1028 Olaf II Q208331
 [Jelling|Jelling]
 1028-1035 Cnut Q134128
@@ -814,14 +825,17 @@
 531-548 Theudis Q81171
 549-554 Agila I Q334791
 554-567 Athanagild Q313197
+568-572 Liuva I Q334801
 568-586 Liuvigild Q313065
 586-601 Reccared I Q313057
 601-603 Liuva II Q378355
 603-610 Witteric Q366966
+610-612 Gundemar Q334783
 612-621 Sisebut Q350656
 621-631 Suintila Q312913
 631-636 Sisenand Q334811
 636-639 Chintila Q334766
+639-642 Tulga Q378364
 642-653 Chindasuinth Q334796
 649-672 Recceswinth Q315447
 672-680 Wamba Q312600
@@ -947,6 +961,21 @@
 1416-1458 Alfonso V Q312304
 1458-1468 John II Q312328
 1468-1516 Ferdinand II Q12860
+[Habsburg|Habsburger]
+1516-1556 Charles V Q32500
+1556-1598 Philip II Q34417
+1598-1621 Philip III Q34464
+1621-1665 Philip IV Q691402
+1665-1700 Charles II Q36174
+[Bourbon|Bourbon]
+1700-1713 Philip V Q170467
+[Savoy|Savoyen]
+1713-1720 Victor Amadeus II Q209579
+[Habsburg|Habsburger]
+1720-1734 Charles VI Q150665
+[Bourbon|Bourbon]
+1734-1759 Charles III Q36234
+1759-1816 Ferdinand I Q312325
 
 == naples | Naples and the Two Sicilies | Neapel und beide Sizilien | U
 [Anjou|Anjou]
@@ -965,6 +994,21 @@
 1494-1495 Alfonso II Q436753
 1495-1496 Ferdinand II Q708932
 1496-1501 Frederick Q264060
+# Louis XII held Naples in the war of 1501-1504. From 1504 the kings of Spain ruled through viceroys.
+[Valois|Valois]
+1501-1503 Louis XII Q58514
+[Trastámara|Trastámara]
+1504-1516 Ferdinand II of Aragon Q12860
+[Habsburg|Habsburger]
+1516-1554 Charles V Q32500
+1554-1598 Philip II Q34417
+1598-1621 Philip III Q34464
+1621-1665 Philip IV Q691402
+1665-1700 Charles II Q36174
+[Bourbon|Bourbon]
+1700-1707 Philip V Q170467
+[Habsburg|Habsburger]
+1707-1734 Charles VI Q150665
 [Bourbon|Bourbon]
 1734-1759 Charles III Q36234
 1759-1825 Ferdinand I Q312325
@@ -1166,6 +1210,14 @@
 1253-1294 Louis II Q61467
 1294-1317 Rudolf I Q61211
 1294-1347 Louis IV Q57161
+# Bavaria was divided from 1349 to 1505. These are the dukes of the line that united it again, in Munich.
+1347-1375 Stephen II Q63178
+1375-1397 John II Q63291
+1397-1438 Ernest Q63163
+1397-1435 William III Q63156
+1438-1460 Albert III Q61796
+1460-1463 John IV Q62650
+1460-1467 Sigismund Q64312
 1465-1508 Albert IV Q60942
 1508-1550 William IV Q60936
 1550-1579 Albert V Q60907
@@ -1330,6 +1382,10 @@
 == hungary | Hungary | Ungarn | D
 [Árpád|Árpáden]
 895-907 Árpád Q210207
+# The three princes after Árpád and their years follow the later tradition. Only Fajsz is named in a source of his time.
+907-948 Zoltán Q218878
+948-955 Fajsz Q725483
+955-972 Taksony Q347935
 972-997 Géza Q298298
 997-1038 Stephen I Q177903
 [Orseolo|Orseolo]
@@ -1470,8 +1526,15 @@
 1236-1263 Mindaugas Q242436
 1263-1264 Treniota Q324506
 1264-1267 Vaišvilkas Q324500
+[Rurikids|Rurikiden]
+1267-1269 Shvarn Q324493
+[Mindaugas|Mindaugas]
 1270-1282 Traidenis Q638655
+[House unknown|Haus unbekannt]
+1282-1285 Daumantas Q638599
 [Gediminids|Gediminiden]
+1285-1291 Butigeidis Q638650
+1291-1295 Butvydas Q638646
 1295-1316 Vytenis Q557859
 1316-1341 Gediminas Q244852
 1341-1345 Jaunutis Q557916

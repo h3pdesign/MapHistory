@@ -113,7 +113,20 @@ export function nordic(k,m,{brick='#b06a50',pale='#d9cdb8',copper='#6f9c86',tile
       }
     })
   }
-  return {gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
+  const mix=(a,b)=>a+(b-a)*k.roll()
+  /** Bricks of other firings and old repairs, strewn over a part of a face, not over its openings (as `rows` gives them). */
+  function patches(f,u0,u1,y0,y1,many,open=[],{inks=['#a5715b','#b88d77','#b29179','#9f7463','#b88670'],inside=()=>true}={}){
+    const own=open.map(([[x,z],y,,w,h])=>[(x-f.at(0)[0])*f.d[0]+(z-f.at(0)[1])*f.d[1],y,w/2+.3,h,Math.abs((x-f.at(0)[0])*f.n[0]+(z-f.at(0)[1])*f.n[1])]).filter(o=>o[4]<.5)
+    for(let i=0;i<many;i++){
+      const w=mix(.22,.85),h=i%9?mix(.07,.16):mix(.2,.4),u=mix(u0,u1-w),y=mix(y0,y1-h)
+      if(inside(u,u+w,y,y+h)&&!own.some(([c,v,q,t])=>u+w>c-q&&u<c+q&&y+h>v-.3&&y<v+t+.5))loose(inks[i%inks.length],PLAIN,()=>sheet(f,[[u,y],[u+w,y],[u+w,y+h],[u,y+h]],.012))
+    }
+  }
+  /** A field stone, wider in its middle. */
+  const boulder=(x,z,s,y)=>{k.cone(x,z,s*.75,s,y,y+s*.45,7,{under:false,over:false});k.cone(x,z,s,s*.45,y+s*.45,y+s*1.05,7,{under:false})}
+  /** A piece of a roof between points [x, y, z], in either order. */
+  const slope=(ink,...q)=>{const [a,b,c]=q,y=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);k.using({ink,kind:TILES},()=>k.polygon(y>0?q:[...q].reverse()))}
+  return {patches,boulder,slope,gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
 }
 /** Ground around water: rings of water, its bed and how wide the bank is. Gives a function (x, z, height of the land). */
 export function lakes(rings,{water,deep=2,bank=3}){

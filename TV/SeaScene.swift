@@ -112,7 +112,11 @@ struct SeaPlan: Decodable {
     let founder:Double
     /// Star shells: from, to and the ship behind which they hang.
     let stars:[[Double]]
-    private enum CodingKeys:CodingKey {case planes,oil,founder,stars,scenes,pace,beams,rams,fireArrows,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
+    /// What is heard: the orders for src/tv/motors.js, which of them belongs to each ship, and to each kind of aircraft.
+    let drives:[String]
+    let sounds:[Int?]
+    let motors:[String:Int]
+    private enum CodingKeys:CodingKey {case drives,sounds,motors,planes,oil,founder,stars,scenes,pace,beams,rams,fireArrows,step,start,gale,wind,winds,approach,flight,size,anchored,lanterns,coast,shoal,nations,ensigns,jack,waves,sky,guns,moon,ships,shots,views}
     init(from decoder:Decoder) throws {
         let c=try decoder.container(keyedBy:CodingKeys.self)
         step=try c.decode(Double.self,forKey:.step);start=try c.decode(Double.self,forKey:.start)
@@ -127,6 +131,8 @@ struct SeaPlan: Decodable {
         planes=try c.decodeIfPresent([AirWing.Flight].self,forKey:.planes) ?? [];oil=try c.decodeIfPresent(Bool.self,forKey:.oil) ?? false
         founder=try c.decodeIfPresent(Double.self,forKey:.founder) ?? 0.32;stars=try c.decodeIfPresent([[Double]].self,forKey:.stars) ?? []
         beams=try c.decodeIfPresent([[Double]].self,forKey:.beams) ?? []
+        drives=try c.decodeIfPresent([String].self,forKey:.drives) ?? [];sounds=try c.decodeIfPresent([Int?].self,forKey:.sounds) ?? []
+        motors=try c.decodeIfPresent([String:Int].self,forKey:.motors) ?? [:]
         rams=try c.decodeIfPresent([[Double]].self,forKey:.rams) ?? [];fireArrows=try c.decodeIfPresent(Bool.self,forKey:.fireArrows) ?? false
         moonless=(try? c.decode(Bool.self,forKey:.moon))==false
         moon=moonless ? nil:try c.decodeIfPresent([[Double]].self,forKey:.moon)
@@ -214,6 +220,10 @@ final class SeaScene {
     @ObservationIgnored private(set) var shadowView:simd_float4x4?
     @ObservationIgnored var stage=CGSize(width:1300,height:700)
     @ObservationIgnored var boom:((GunSound.Shot,Double)->Void)?
+    /// Eight times a second while the battle plays: the ship and the aircraft nearest to the ear.
+    @ObservationIgnored var engine:(([PassingSound.Slot:PassingSound.Near])->Void)?
+    @ObservationIgnored private var heard:(plane:(kind:String,d:Double)?,ship:Int)=(nil,-1)
+    @ObservationIgnored private var heardAt=0.0
     @ObservationIgnored private var ships:[Ship?]=[]
     @ObservationIgnored private var pose=Pose()
     @ObservationIgnored private var want=Pose()
@@ -686,10 +696,18 @@ final class SeaScene {
         lastT=t
         for i in plan.ships.indices where plan.ships[i].steel==true {train(i,t,dt,jumped)}
         fleet(t,eye,target,far,size,dark,playing)
+        var plane:(kind:String,d:Double,near:Double,at:SIMD3<Double>)?
         air?.draw(t) { kind,at,turn in
             let d=simd_distance(at,eye),q=turn.vector
+            // The one heard before stays when another is about as near.
+            let near=d*(heard.plane?.kind==kind ? 0.7:1)
+            if near<min(700,plane?.near ?? 700),plan.motors[kind] != nil {plane=(kind,d,near,at)}
             guard d<9000 else {return}
             berths[Berth(name:kind,detail:d<240 ? 2:d<900 ? 1:0,steel:true),default:[]]+=[at.x,at.y,at.z,0,q.x,q.y,q.z,q.w,0,0,0,0].map(Float.init)
+        }
+        if playing,let engine {
+            let now=CACurrentMediaTime()
+            if now-heardAt>=0.12 {listen(plane.map { ($0.kind,$0.d,$0.at) },eye,now-heardAt,jumped,engine);heardAt=now}
         }
         wrecks(t);search(t,dark)
         // One shadow map around the ship or place in view
@@ -704,6 +722,34 @@ final class SeaScene {
             light.shadowOn=1
         }
         frame+=1
+    }
+
+    /// Which aircraft and which ship is nearest to the ear. Port of listen() in src/seaView.js.
+    private func listen(_ plane:(kind:String,d:Double,at:SIMD3<Double>)?,_ eye:SIMD3<Double>,_ past:Double,_ jumped:Bool,_ engine:([PassingSound.Slot:PassingSound.Near])->Void) {
+        func side(_ p:SIMD3<Double>)->Double {
+            let q=through*SIMD4(p,1)
+            return clamp(q.x/max(1e-6,abs(q.w)),-1,1)*0.7
+        }
+        var near:[PassingSound.Slot:PassingSound.Near]=[:]
+        if let plane,let i=plan.motors[plane.kind] {
+            // The pitch rises while an aircraft comes and falls as it goes.
+            var tune=1.0
+            if let was=heard.plane,was.kind==plane.kind,!jumped,past<0.5,abs(was.d-plane.d)<250*past {tune=clamp(1+(was.d-plane.d)/past/340,0.86,1.18)}
+            near[.air]=PassingSound.Near(id:"air-"+plane.kind,drive:plan.drives[i],far:plane.d,pan:side(plane.at),tune:tune)
+        }
+        heard.plane=plane.map { ($0.kind,$0.d) }
+        // Of two ships at about the same distance the one heard before stays.
+        let order=ships.compactMap { $0 }.map { (s:$0,d:simd_distance($0.at+SIMD3(0,15,0),eye)) }
+        var next = -1
+        if let first=order.min(by:{ $0.d<$1.d }) {
+            let last=order.first { $0.s.i==heard.ship },ship=last.map { $0.d<first.d*1.3 } == true ? last ?? first:first
+            if ship.d<420,ship.s.afloat,plan.sounds.indices.contains(ship.s.i),let i=plan.sounds[ship.s.i] {
+                next=ship.s.i
+                near[.sea]=PassingSound.Near(id:id+"-\(next)",drive:plan.drives[i],far:ship.d*0.55,pan:side(ship.s.at)*0.6/0.7)
+            }
+        }
+        heard.ship=next
+        engine(near)
     }
 
     /// Turrets follow the ship they fire at, or are about to, slowly.

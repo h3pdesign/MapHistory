@@ -11,9 +11,10 @@ import {hullOf,lineAt} from './hull.js'
  * asPlanned: every room stands only where it is given, otherwise rooms off the middle lie on both sides.
  * holds: rooms [part, from, to, floor, ceiling, fill, from abreast, to abreast, name]. platforms: [part, [[x, z], ...], width of the line].
  * walls: the skins in the side, {at, lean, list: [[x, y], ...], to}, from inside, wallFill: what lies outside each of them.
- * levels: [{name, id, z, hull: true or edge: [[x, half breadth], ...] or also outline: a form that is not the same on both sides, rooms}, ...] per row of the sheet with the decks.
+ * levels: [{name, id, z, hull: true or edge: [[x, half breadth], ...] or also outline: a form that is not the same on both sides, rooms, bare: no guns}, ...] per row of the sheet with the decks.
  * plates: armour [part, from, to, foot, top, mm, inset at the foot, inset at the top], deckPlates [part, from, to, height, mm, slope: [width, foot, inset at the foot]].
  * sideRooms: more rooms like holds, off the middle and so only in the cross-section.
+ * beside(x): what lies outside the shell on one side only, in the cross-section.
  * For liners: topHolds: rooms in the houses, like holds. furnish, across: what stands in a room by its fill, from the side and in the cross-section. funnelMarks: rings on the funnels
  * [from, to, colour] by share of the height. over(kit): drawn on top from above, onSide(kit): on the hull from the side. davits: extra draws the boats of the side view. details(kit): the last sheet for a ship without guns, who then has a sheet on armour only with thick.
  * profile(kit): all above the deck in the side view, traced on a yard plan with the pen of profile.js. Without it the forms of the 3D model are drawn.
@@ -171,7 +172,7 @@ export function steelDraw(ship){
       part('turret',gunFront(0,gun.z,gun.d,gun.own)),words(0,gun.z+gun.d[2]+1,pitHere?.name||'',{s:7})]
     const place=ship.place?.(x)||''
     return sheet([-260,-((ship.tall||ship.height)+3)*10,520,((ship.tall||ship.height)+3)*10+60],ship.name,[
-      area(shape,PAPER,{w:.6}),clip(key+'in',shape,inner),part('shell',line(pts,{w:1.1,c:INK}),line(pts.map(([y,z])=>[-y,z]),{w:1.1,c:INK})),
+      ship.beside?.(x)||'',area(shape,PAPER,{w:.6}),clip(key+'in',shape,inner),part('shell',line(pts,{w:1.1,c:INK}),line(pts.map(([y,z])=>[-y,z]),{w:1.1,c:INK})),
       ship.keels&&x>ship.keels[0]&&x<ship.keels[1]?part('keels',both(s=>{const z=ship.keels[2]||1.6;return area([[s*(W(z)-.1),z],[s*(W(z)+.5),z-.75],[s*(W(z-.5)-.1),z-.45]],DIM,thin)})):'',
       part('rudder',rudders.filter(r=>x>=r.x&&x<=r.x2).map(r=>(r.y?both(s=>s*r.y):[0]).map(y=>box(y-.28,r.z,y+.28,Math.min(low+.3,r.z2),DIM,{w:.6})))),
       part('propeller',screws.filter(q=>x>q.x-4&&x<q.x+14).map(q=>(q.y?both(s=>s*q.y):[0]).map(y=>screw(y,q.z,q.r,q.blades||3)))),
@@ -221,7 +222,7 @@ export function steelDraw(ship){
         q.hull&&walls.length&&walls[0].to>z?clip(`${key}w${r}${i}`,out,walls.map((w,k)=>{const lines=w.list.map(p=>p[0]).filter(x=>x>=a&&x<=b).sort((u,v)=>u-v).map(x=>[x,wallAt(w,x,z+.3)]),next=walls[k+1],o=lines.map(([x])=>[x,next?wallAt(next,x,z+.3):half(x,z)+.2]).reverse();return lines.length>1?part(ship.wallFill[k],both(s=>area([...lines,...o].map(([x,y])=>[x,s*y]),ship.wallFill[k]==='oil'?OIL:'#f8f6ef',{w:.4,o:ship.wallFill[k]==='oil'?.7:1}))):''})):'',
         clip(`${key}r${r}${i}`,out,rooms.map(p=>part(p[0],area(square(p[1],p[3],p[2],p[4]),tones[p[0]]||'#efe6cd',{w:.4})))),
         ringed.map(g=>part('barbette',ring(g.x,0,(pits.find(p=>main[p.gun]===g)?.r)||g.d[1]/2,{f:PAPER,w:.9}),ring(g.x,0,((pits.find(p=>main[p.gun]===g)?.r)||g.d[1]/2)-.45,{f:PAPER,w:.5}),q.hull?ring(g.x,0,pits.find(p=>main[p.gun]===g).stalk,{f:'#cdd6da',w:.5}):'')),
-        q.hull?'':guns.filter(g=>g.id!=='turret'&&Math.abs(g.z-z)<1.3&&g.x>a&&g.x<b).map(g=>part(g.id,ring(g.x,g.y,Math.max(.5,g.d[1]/2),{f:PALE,w:.4}))),
+        q.hull||q.bare?'':guns.filter(g=>g.id!=='turret'&&Math.abs(g.z-z)<1.3&&g.x>a&&g.x<b).map(g=>part(g.id,ring(g.x,g.y,Math.max(.5,g.d[1]/2),{f:PALE,w:.4}))),
         rooms.map(p=>p[5]?part(p[0],label(p)):''),q.more?.(kit)||''
       ].flat(9).join('')}${words((a+b)/2,wide+(q.hull?1.2:4),`${q.name} · ${n(z)} m`,{s:13})}</g>`
     })),man(left+3,y-3.4),scale(left+6,y-2.8,20,5)])
