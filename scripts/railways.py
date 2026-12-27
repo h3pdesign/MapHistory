@@ -11,26 +11,31 @@ SOURCES/items.pkl for the next run, and the tracks in tracks.pkl; delete both af
 Where OpenHistoricalMap has no track, straight lines join neighbouring stations of Wikidata. Such a stretch appears once
 stations on both sides of it were open, see opening().
 
-public/railways/map.json          the world in steps of about 14 km, for views from afar
+public/railways/map.json          the world in steps of about 2 km with few bends, for views from afar
 public/railways/mid/LON_LAT.json  ten by ten degrees in steps of about 2 km
 public/railways/near/LON_LAT.json five by five degrees with the full courses
   unit    steps per degree
   names   names of lines, English and German or one text for both
   about   [name or -1, year opened, year closed or 0, notes, source]: notes 1 narrow gauge, 2 high-speed,
           4 straight line between stations, 8 year estimated from few stations, 16 industrial or military.
+          32 main line, 64 second line, see rank(). Minor lines have neither.
           source is the number of a way in OpenHistoricalMap, "Q..." an item of Wikidata, or 0
   lines   [first year on the map, last year or 0, number in about, then the line]
-map.json also has cells, the files of mid and near.
+map.json holds main and second lines and all those opened by 1870, and cells, the files of the other folders.
+public/railways/stations/LON_LAT.json five by five degrees: [0 central or great junction, 1 junction, 2 other, first year,
+          last or 0, longitude and latitude in 1/10000 degrees, name, German name if it differs]
 public/railways/named.json        the lines of data/railways.txt, see great()
 """
-import collections,csv,heapq,json,math,pickle,re,subprocess,sys
+import collections,csv,heapq,json,math,multiprocessing,pickle,re,subprocess,sys
 from pathlib import Path
 import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.csgraph import dijkstra
 from scipy.spatial import cKDTree
 from realms import pack
 
 root,source=Path(__file__).parent.parent,Path(sys.argv[1])
-NARROW,FAST,STRAIGHT,ESTIMATE,WORKS=1,2,4,8,16
+NARROW,FAST,STRAIGHT,ESTIMATE,WORKS,MAIN,SECOND=1,2,4,8,16,32,64
 KM=111.195
 FIRST,TODAY=1750,2026
 
@@ -315,6 +320,9 @@ out=root/'public/railways'
 for old in out.glob('**/*.json'):old.unlink()
 # From afar the tracks become steps between the cells of a grid, each with its first opening and last closing. This joins
 # parallel tracks and keeps every year.
+def cell(p,step):
+    y=round(p[1]/step)
+    return round(p[0]*max(.2,math.cos(math.radians(y*step)))/step),y
 def steps(step):
     cells,links={},{}
     for item in items:
@@ -322,7 +330,7 @@ def steps(step):
         if notes&WORKS:continue
         previous=None
         for p in every(l,step*KM*.4):
-            y=round(p[1]/step);c=(round(p[0]*max(.2,math.cos(math.radians(y*step)))/step),y)
+            c=cell(p,step)
             if c==previous:continue
             # The first point in a cell stands for it.
             cells.setdefault(c,p)
@@ -334,18 +342,72 @@ def steps(step):
                     if last>f[1]:f[1:3]=[last,closed]
             previous=c
     return cells,links
-def grid(cells,links):
+def prune(links):
     # A step beside two others that lead the same way is not needed.
     near=collections.defaultdict(set)
     for s,o in links:near[s].add(o);near[o].add(s)
     for (s,o),f in list(links.items()):
         if any(links[min(s,m),max(s,m)][0]<=f[0] and links[min(o,m),max(o,m)][0]<=f[0] and links[min(s,m),max(s,m)][1]>=f[1] and links[min(o,m),max(o,m)][1]>=f[1] for m in near[s]&near[o]):
             del links[s,o];near[s].discard(o);near[o].discard(s)
+def grid(cells,links):
     groups=collections.defaultdict(list)
     for (s,o),(opened,last,closed,names,notes,by) in links.items():groups[opened,last,closed,tuple(names),notes,by].append([cells[s],cells[o]])
     return groups
+# How important a line is: main lines lie on the shortest ways between the great cities of data/million-cities.txt or belong
+# to data/railways.txt, second lines on those between the junctions of a region. Asked for several years, because the
+# shortest way changes as the network grows. A line keeps the best rank it ever had.
+def ways(task):
+    year,X,A,B,opened,last,far,cities=task
+    use=(opened<=year)&(last>year);ids=np.flatnonzero(use);a,b,cost=A[use],B[use],far[use];count=len(X)
+    degree=np.bincount(np.r_[a,b],minlength=count);active=np.flatnonzero(degree)
+    tree=cKDTree(X[active]);found={}
+    # Gaps of the data are crossed at a cost.
+    ends=np.flatnonzero(degree==1);near=tree.query_ball_point(X[ends],6)
+    gap=np.array([(e,active[k]) for e,ks in zip(ends,near) for k in ks if active[k]!=e]).reshape(-1,2)
+    index={(min(i,j),max(i,j)):k for i,j,k in zip(a.tolist(),b.tolist(),ids.tolist())}
+    i,j,w=np.r_[a,gap[:,0]],np.r_[b,gap[:,1]],np.r_[cost,3*np.linalg.norm(X[gap[:,0]]-X[gap[:,1]],axis=1)+.5]
+    order=np.argsort(-w);pair=dict(zip(zip(np.minimum(i,j)[order].tolist(),np.maximum(i,j)[order].tolist()),w[order].tolist()))
+    i,j=np.array(list(pair)).T;w=np.array(list(pair.values()))
+    G=csr_matrix((np.r_[w,w],(np.r_[i,j],np.r_[j,i])),shape=(count,count))
+    d,k=tree.query(cities,distance_upper_bound=12);great=np.unique(active[k[np.isfinite(d)]])
+    # The busiest place of each region, about 40 km apart.
+    busy=np.array([len(k) for k in tree.query_ball_point(X[active],6)])+3*degree[active];hubs=list(great);taken=np.zeros(len(active),bool)
+    for h in great:taken[tree.query_ball_point(X[h],25)]=True
+    for k in np.argsort(-busy,kind='stable'):
+        if taken[k] or degree[active[k]]==2:continue
+        hubs.append(active[k]);taken[tree.query_ball_point(X[active[k]],40)]=True
+    for rank,places,reach,each in ((MAIN,great,2500,2),(SECOND,np.array(hubs,int),250,1)):
+        for at in range(0,len(places),64):
+            some=places[at:at+64];far_,before=dijkstra(G,indices=some,limit=reach,return_predecessors=True)
+            for row,s in enumerate(some):
+                others=places[np.isfinite(far_[row,places])&(places!=s)]
+                if not len(others):continue
+                v=X[others]-X[s];direct=np.linalg.norm(v,axis=1);up=X[s]/6371;east=np.cross([0,0,1],up);east/=np.linalg.norm(east);north=np.cross(up,east)
+                side=((np.degrees(np.arctan2(v@north,v@east))+360)//45).astype(int)%8;got=collections.Counter()
+                for k in np.argsort(direct):
+                    if got[side[k]]>=each or far_[row,others[k]]>1.9*direct[k]+10:continue
+                    got[side[k]]+=1;n=others[k]
+                    while n!=s:
+                        m=before[row,n];link=index.get((min(m,n),max(m,n)))
+                        if link is not None and found.get(link)!=MAIN:found[link]=rank
+                        n=m
+    return year,found
+def rank(cells,links,ours):
+    main=list(cells);number={c:i for i,c in enumerate(main)};X=sphere([cells[c] for c in main]);keys=list(links)
+    ends=np.array([sorted((number[s],number[o])) for s,o in keys]);A,B=ends.T
+    opened,last,notes=(np.array([links[k][i] for k in keys]) for i in (0,1,4));far=np.linalg.norm(X[A]-X[B],axis=1)*np.where(notes&NARROW,1.6,1)*np.where(notes&STRAIGHT,1.1,1)
+    cities=sphere([tuple(map(float,l.split('|')[2:4])) for l in (root/'data/million-cities.txt').read_text().splitlines() if l and l[0]!='#'])
+    best={}
+    with multiprocessing.Pool(4) as pool:
+        for year,found in pool.imap_unordered(ways,[(y,X,A,B,opened,last,far,cities) for y in (2025,1990,1960,1935,1913,1890,1870,1855,1845,1835)]):
+            print(' ',year,'main',round(sum(far[k] for k,r in found.items() if r==MAIN)),'second',round(sum(far[k] for k,r in found.items() if r==SECOND)),'km')
+            for k,r in found.items():best[k]=min(r,best.get(k,r))
+    for k,r in best.items():links[keys[k]][4]|=r
+    for k in ours:
+        if k in links:links[k][4]=links[k][4]&~SECOND|MAIN
 def great(cells,links):
-    """The lines of data/railways.txt along the finer steps, each part with the year in which it opened."""
+    """The lines of data/railways.txt along the finer steps, each part with the year in which it opened, and the steps they use."""
+    used=set()
     beside=collections.defaultdict(dict)
     for (s,o),f in links.items():beside[s][o]=beside[o][s]=f[0]
     main=sorted(beside);X=sphere([cells[c] for c in main]);tree=cKDTree(X);out=[]
@@ -381,13 +443,13 @@ def great(cells,links):
                         if n not in came:heapq.heappush(heap,(d+dist(cells[c],cells[n])*4,n,c))
                 if goal is None:parts[last].append([a,b]);missing+=dist(a,b);continue
                 while came[goal] is not None:
-                    n=came[goal];y=beside[goal].get(n,TODAY);missing+=dist(cells[goal],cells[n])*(n not in beside[goal]);parts[y if first<=y<=last else last].append([cells[goal],cells[n]]);goal=n
+                    n=came[goal];y=beside[goal].get(n,TODAY);missing+=dist(cells[goal],cells[n])*(n not in beside[goal]);parts[y if first<=y<=last else last].append([cells[goal],cells[n]]);used.add((min(goal,n),max(goal,n)));goal=n
         lines=[[y,*pack(thin(c,.004),1000)] for y,p in sorted(parts.items()) for c in chains(p)]
         fact=[x.strip() for x in said['fact'][0].split('|')] if said['fact'] else ['','']
         link,who=(x.strip() for x in said['source'][0].split('|'))
         print(' ',en,len(lines),'parts',{y:round(sum(map(length,p))) for y,p in sorted(parts.items())},'without tracks',round(missing))
         out.append([id,first,last,[float(x) for x in view.split(',')],en,de,*fact,who,link,[[s.rsplit(' ',1)[0].strip() for s in way.split(';')] for way in said['via']],lines])
-    return out
+    return out,used
 def tiles(groups,wide):
     found=collections.defaultdict(lambda:collections.defaultdict(list))
     for key,pieces in groups.items():
@@ -401,19 +463,74 @@ def loose(groups):
         key=tuple(key)
         first.setdefault(key,by);joined[key]+=pieces
     return {(*key,first[key]):p for key,p in joined.items()}
-far=grid(*steps(.125))
-bare=collections.defaultdict(list)
-for (opened,last,closed,names,notes,by),p in far.items():bare[opened,last,0,('',''),0,0]+=p
-print('far',write(out/'map.json',join(bare,.03),50))
-index={'mid':[],'near':[]}
-fine=steps(.02)
-named=great(*fine)
-for cell,groups in tiles(join(loose(grid(*fine)),.004),10).items():
-    write(out/'mid'/f'{cell[0]}_{cell[1]}.json',groups,1000);index['mid'].append(cell)
-full=collections.defaultdict(list)
-for opened,last,closed,names,notes,by,l in items:full[opened,last,closed,tuple(names),notes,by].append(l)
-for cell,groups in tiles(join(loose(full),.0004),5).items():
-    write(out/'near'/f'{cell[0]}_{cell[1]}.json',groups,10000);index['near'].append(cell)
+cells,links=steps(.02)
+named,ours=great(cells,links)
+prune(links)
+rank(cells,links,ours)
+index={'mid':[],'near':[],'stations':[]}
+# From afar only the main and second lines, and all those of the first decades, when a short line was an event.
+far=collections.defaultdict(list)
+for (s,o),(opened,last,closed,names,notes,by) in links.items():
+    if notes&(MAIN|SECOND) or opened<=1870:far[opened,last,0,('',''),notes&(MAIN|SECOND),0].append([cells[s],cells[o]])
+print('far',write(out/'map.json',join(far,.03),50))
+for square,groups in tiles(join(loose(grid(cells,links)),.004),10).items():
+    write(out/'mid'/f'{square[0]}_{square[1]}.json',groups,1000);index['mid'].append(square)
+def level(line):
+    """The rank that most of a line has in the network."""
+    way=[cell(p,.02) for p in every(line,.02*KM*.4)];found=collections.Counter()
+    for a,b in zip(way,way[1:]):
+        if a!=b and (f:=links.get((min(a,b),max(a,b)))):found[f[4]&(MAIN|SECOND)]+=1
+    total=sum(found.values())
+    if not total:
+        # A track shorter than a cell is as important as the busiest step that leaves the cell.
+        return min((links[k][4]&(MAIN|SECOND) or 99 for k in beside[way[0]]),default=99)%99
+    return MAIN if found[MAIN]>=.4*total else SECOND if found[MAIN]+found[SECOND]>=.4*total else 0
+beside=collections.defaultdict(list)
+for k in links:beside[k[0]].append(k);beside[k[1]].append(k)
+full=collections.defaultdict(list);ranks=[]
+for opened,last,closed,names,notes,by,l in items:
+    ranks.append(0 if notes&WORKS else level(l));full[opened,last,closed,tuple(names),notes|ranks[-1],by].append(l)
+for square,groups in tiles(join(loose(full),.0004),5).items():
+    write(out/'near'/f'{square[0]}_{square[1]}.json',groups,10000);index['near'].append(square)
+
+# Stations of Wikidata with a year, beside a track. They stand from their opening, but not before the first track there.
+def stations():
+    year=lambda text:(m:=re.search(r'"(\d+)-',text)) and int(m[1])
+    place,start,end,name,degree={},{},{},collections.defaultdict(dict),collections.defaultdict(set)
+    for s,c in rows('coord','coord2'):
+        if m:=re.search(r'Point\((\S+) (\S+)\)',c):place.setdefault(s,(float(m[1]),float(m[2])))
+    for s,d,*_ in rows('open','open2'):
+        if (y:=year(d)) and 1803<=y<=TODAY:start[s]=min(y,start.get(s,9999))
+    for s,d,*_ in rows('ends','close'):
+        if y:=year(d):end[s]=max(y,end.get(s,0))
+    for s,o,*_ in rows('adj','adj2'):degree[s].add(o);degree[o].add(s)
+    plain=re.compile(r'\s*\([^)]*\)$|\s+(?:(?:rail|train)?\s?way)?\s*(?:train |rail |railroad )?(?:station|stop|halt|depot)$|^(?:Bahnhof|Haltepunkt|Haltestelle|Gare d[eu]s?|Estación de|Stazione di|Estação de)\s+|^Gare d[’\']',re.I)
+    def short(t):
+        for _ in range(3):t=plain.sub('',t).strip()
+        return t
+    for s,n in rows('name_mul','name2','name_en','name_de'):
+        if m:=re.match(r'"(.*)"@(\w+)$',n):name[s][m[2]]=short(m[1].replace('\\"','"'))
+    P,which=[],[]
+    for i,item in enumerate(items):
+        p=every(item[6],.6);P+=p;which+=[i]*len(p)
+    tree=cKDTree(sphere(P));known=[s for s in start if s in place and (name[s].get('en') or name[s].get('de') or name[s].get('mul'))]
+    found=collections.defaultdict(list);seen=set();count=0
+    for s,near in zip(known,tree.query_ball_point(sphere([place[s] for s in known]),.8)):
+        lines={which[i] for i in near}
+        if not lines:continue
+        n=name[s];en=n.get('en') or n.get('mul') or n.get('de');de=n.get('de') or en
+        first=max(start[s],min(items[i][0] for i in lines));last=max(items[i][1] for i in lines);last=min(last,end.get(s) or 9999)
+        x,y=place[s];key=(en,round(x,2),round(y,2))
+        if last<=first or key in seen:continue
+        seen.add(key);count+=1
+        kind=0 if len(degree[s])>4 or re.search(r'Hauptbahnhof|\bHbf|\bCentral\b',en+' '+de) else 1 if len(degree[s])>2 else 2
+        found[math.floor(x/5)*5,math.floor(y/5)*5].append([kind,first,0 if last==9999 else last,round(x*1e4),round(y*1e4),en,*([de] if de!=en else [])])
+    print('stations',count,'of',len(known))
+    (out/'stations').mkdir(exist_ok=True)
+    for square,list_ in found.items():
+        list_.sort(key=lambda r:(r[0],r[1],r[5]))
+        (out/'stations'/f'{square[0]}_{square[1]}.json').write_text(json.dumps(list_,ensure_ascii=False,separators=(',',':')));index['stations'].append(square)
+stations()
 data=json.loads((out/'map.json').read_text());data['cells']={k:sorted(v) for k,v in index.items()}
 (out/'map.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
 (out/'named.json').write_text(json.dumps(named,ensure_ascii=False,separators=(',',':')))
