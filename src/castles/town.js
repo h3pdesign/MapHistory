@@ -1,5 +1,5 @@
 import {ShapeUtils,Vector2} from 'three'
-import {FACADE,grow,PAVING,PLAIN,RUBBLE,SLATE,TILES} from './kit.js'
+import {FACADE,grow,PAVING,PLAIN,RUBBLE,SLATE,TILES,within} from './kit.js'
 
 // The town around a castle: real quays, parks, streets and outlines of houses from a file that scripts/castle_town.py writes to towns/.
 // The houses have one roof each and windows painted by the shader (FACADE), so that thousands of them stay light. A castle that uses
@@ -39,21 +39,24 @@ export function townOf(text){
 }
 
 /**
- * Draws a town. y: the height of its ground; sea: that of the water; clear(x, z): where the castle's own file draws everything; walls
+ * Draws a town. y: the height of its ground; sea: that of the water; clear(x, z): where the castle's own file draws everything; open: a ring where the land of
+ * the castle itself shows, for a park that is not flat; walls
  * and roofs: colours [ink] of fronts, [ink, kind] of roofs for narrow houses (tiles) and wide ones (flat); tree: that of props.js.
  */
-export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,ground='#a8a297',street='#77736e',lawn='#64803f',quay='#8f887c',tree,trees=600,
+export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,ground='#a8a297',street='#77736e',lawn='#64803f',quay='#8f887c',tree,trees=600,
   walls=['#d9cfb8','#c7a98a','#e2ddd0','#b98268','#cbbd9c','#d8c08e','#cfc6b6'],roofs=[['#a4583f',TILES],['#4a4a4f',SLATE],['#94523d',TILES]],flat=[['#4c4d52',SLATE],['#63666a',SLATE],['#5b5653',SLATE]]}={}){
   const loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw),chance=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
   const lid=([ring,...holes],h)=>{
     const v=r=>r.map(p=>new Vector2(...p)),all=[ring,...holes].flat()
     for(const f of ShapeUtils.triangulateShape(v(ring),holes.map(v))){const p=f.map(i=>[all[i][0],h,all[i][1]]),up=(p[1][2]-p[0][2])*(p[2][0]-p[0][0])-(p[1][0]-p[0][0])*(p[2][2]-p[0][2])>0,[a,b,c]=up?p:[p[0],p[2],p[1]];k.tri(a,b,c,[a,b,c].map(q=>[q[0],q[2]]))}
   }
-  loose(ground,PLAIN,()=>{for(const a of data.land)lid(a,y-.02)})
+  // Ponds inside the open ring are the castle's own.
+  const land=open?data.land.map(([ring,...holes])=>[ring,...holes.filter(h=>!h.some(p=>within(open,...p))),...within(ring,...open[0])?[open]:[]]):data.land
+  loose(ground,PLAIN,()=>{for(const a of land)lid(a,y-.02)})
   // Walls of stone where land meets water, not at the rim of the data.
   const rim=Math.max(...data.land.flat(2).map(p=>Math.hypot(...p)))*.985
-  loose(quay,RUBBLE,()=>{for(const r of data.land.flat())r.forEach((a,i)=>{const b=r[(i+1)%r.length];if(Math.hypot(...a)<rim||Math.hypot(...b)<rim)k.quad([a[0],sea-1.5,a[1]],[b[0],sea-1.5,b[1]],[b[0],y-.02,b[1]],[a[0],y-.02,a[1]])})})
-  loose(lawn,PLAIN,()=>{for(const a of data.green)if(!clear(...a[0][0]))lid(a,y+.01)})
+  loose(quay,RUBBLE,()=>{for(const r of land.flat())if(r!==open)r.forEach((a,i)=>{const b=r[(i+1)%r.length];if(Math.hypot(...a)<rim||Math.hypot(...b)<rim)k.quad([a[0],sea-1.5,a[1]],[b[0],sea-1.5,b[1]],[b[0],y-.02,b[1]],[a[0],y-.02,a[1]])})})
+  loose(lawn,PLAIN,()=>{for(const a of data.green)if(!clear(...a[0][0])&&!(open&&a[0].some(p=>within(open,...p))))lid(a,y+.01)})
   loose(street,PAVING,()=>{for(const [w,line] of data.streets)for(let i=0;i<line.length-1;i++){
     const [a,b]=[line[i],line[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.5||clear((a[0]+b[0])/2,(a[1]+b[1])/2))continue
     const u=[(b[0]-a[0])/l*w/2,(b[1]-a[1])/l*w/2],e=.35,p=(q,s,t)=>[q[0]+u[0]*s*e-u[1]*t,y+.004,q[1]+u[1]*s*e+u[0]*t]
