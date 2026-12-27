@@ -1,7 +1,7 @@
 export default {
   id:'trade',year:1866,theme:'sea',group:'modern',label:['World trade · 3000 BCE to today','Welthandel · 3000 v. Chr. bis heute'],
   author:'Orbiseum',credit:'Orbiseum',
-  source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#world-trade',
+  source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#world-trade',
   area:{id:'ť',name:['World trade','Welthandel'],view:[40,18,1.2],years:[-3000,2026]},
   // Ports, straits and routes lie over the borders of their time.
   span:[-3000,2026],over:true,routes:'trade',

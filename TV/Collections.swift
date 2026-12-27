@@ -530,7 +530,7 @@ struct CollectionHome: View {
     @State private var pages=Pages(CollectionHome.start)
     private var tr:Lang {Lang(de:de)}
     private static let sources=[
-        "github.com/h3pdesign/MapHistory · README · Sources, licences and map alignment",
+        "github.com/h3pdesign/Orbiseum · README · Sources, licences and map alignment",
         "Copernicus GLO-30 · produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
         "Globe relief · Terrain Tiles, registry.opendata.aws/terrain-tiles, among others SRTM, GMTED2010, ETOPO1 and EU-DEM. Shorelines · GSHHG, Wessel and Smith, LGPL. Rivers and land cover · Natural Earth.",
         "Ancient Egypt · monuments, river and lakes: © OpenStreetMap contributors, through Overture Maps, ODbL 1.0. Smaller sites: Pleiades datasets 4.1, CC BY 3.0. Flood plain: Terrain Tiles. Coast: GSHHG. Sites from all periods appear together.",
@@ -608,7 +608,7 @@ private struct PrivacyPolicy: View {
                             ForEach(policy.parts[i].text,id:\.self) {Text($0)}
                         }
                     }
-                    Reading {Text("h3pdesign.github.io/MapHistory/privacy.html")}
+                    Reading {Text("orbiseum.com/privacy.html")}
                 }
             }.frame(maxWidth:1300)
         }.foregroundStyle(Color.ink).padding(60)

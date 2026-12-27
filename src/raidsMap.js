@@ -102,7 +102,7 @@ export function raidsMap(draw){
         c.spot=course([[c.lon,c.lat]])
         const nature=c.share===null?['Bombed place','Bombardierter Ort']:[`Bombed city, ${shareText(c.share,c.exact)} of dwellings destroyed`,`Bombardierte Stadt, ${shareText(c.share,c.exact)} der Wohnungen zerstört`]
         c.place={names:c.names,points:[c.lon,c.lat],rank:0,show:section=>card(section,c),
-          record:[c.lon,c.lat,c.names[0],[],['',0,0,''],nature,story(c).concat('https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#bombing-of-germany'),[]]}
+          record:[c.lon,c.lat,c.names[0],[],['',0,0,''],nature,story(c).concat('https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#bombing-of-germany'),[]]}
       }
       for(const r of raids){
         const {town:c,year}=r

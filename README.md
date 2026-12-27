@@ -6,85 +6,108 @@
 
 **World history in maps and museums**
 
-Follow events, expeditions and battles across globes, historical maps and real terrain.
+Follow events, expeditions and battles across globes, historical maps and real terrain,
+and walk through museums of art, science, inventions, ships and life.
 
-[**Open Orbiseum**](https://h3pdesign.github.io/MapHistory/) · [Mac and Apple TV beta](https://testflight.apple.com/join/uv3X4rk4) · [Documentation](#documentation) · [Sources and licences](#sources-and-licences)
+[**orbiseum.com**](https://orbiseum.com/) · [Beta of the apps](https://testflight.apple.com/join/uv3X4rk4) · [Documentation](#documentation) · [Sources and licences](#sources-and-licences)
 
-<a href="https://h3pdesign.github.io/MapHistory/#history"><img src="docs/images/history.webp" alt="History of the World: a globe with the events, borders and sea routes of 1661 to 1742 above a timeline" width="900"></a>
+<a href="https://orbiseum.com/#history"><img src="docs/images/history.webp" alt="History of the World: a globe with the events, borders and sea routes of 1661 to 1742 above a timeline" width="900"></a>
 
 </div>
 
-Orbiseum, called MapHistory until December 2026, is an interactive atlas for the browser, the Mac and Apple TV. It joins one large event database with drawn historical maps, printed maps from the archives and modern elevation data. Everything is available in English and German. The website is free, has no ads and needs no account. Files you open stay on your computer.
+Orbiseum is an interactive atlas and a set of museums for the browser and Apple devices. One large event database joins drawn historical maps, printed maps from the archives and modern elevation data, and the museums show the things, people and works behind the events. Everything is available in English and German. The website is free, has no ads and needs no account. Files you open stay on your computer.
 
-## What it shows
+> Orbiseum was called **MapHistory** until December 2026. Old links to the website and to this repository still work.
+
+## The atlas
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
+<a href="https://orbiseum.com/#history?area=R"><img src="docs/images/roman.webp" alt="The Roman Empire with its provinces, roads and events"></a>
 <p><strong>History of the World.</strong> More than 15,000 events and journeys from the Ice Age to today, each with its source, on one timeline and more than 90 drawn maps: from Egypt, Rome and the Norse sagas to the Silk Road, the Hanse and the Cold War.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
-<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://h3pdesign.github.io/MapHistory/#rome-3d">Rome</a>, <a href="https://h3pdesign.github.io/MapHistory/#athens-3d">Athens</a>, <a href="https://h3pdesign.github.io/MapHistory/#paris-3d">Paris around 1700</a> and <a href="https://h3pdesign.github.io/MapHistory/#dresden-city-3d">Dresden before 1945</a> also open in 3D, and so do <a href="https://h3pdesign.github.io/MapHistory/#castles">great castles</a>, stage by stage and cut open.</p>
+<a href="https://orbiseum.com/#history?area=R"><img src="docs/images/rome.webp" alt="Plan of ancient Rome with its walls, forums and baths"></a>
+<p><strong>City plans.</strong> Over 1,100 plans of cities, castles, cathedrals and monasteries, from Babylon and Machu Picchu to Paris, New York and Stonehenge. Walls, streets and temples appear and vanish with the timeline. <a href="https://orbiseum.com/#rome-3d">Rome</a>, <a href="https://orbiseum.com/#athens-3d">Athens</a>, <a href="https://orbiseum.com/#paris-3d">Paris around 1700</a> and <a href="https://orbiseum.com/#dresden-city-3d">Dresden before 1945</a> also open in 3D, and so do <a href="https://orbiseum.com/#castles">great castles</a>, stage by stage and cut open.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#history?area=2"><img src="docs/images/second-world-war.webp" alt="Europe in the Second World War with borders, convoys and battles"></a>
+<a href="https://orbiseum.com/#history?area=2"><img src="docs/images/second-world-war.webp" alt="Europe in the Second World War with borders, convoys and battles"></a>
 <p><strong>Wars and campaigns.</strong> Borders that move with the years and the routes of armies and fleets, from Alexander to the World Wars.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
-<p><strong>Battles.</strong> More than 100 battles from Marathon in 490 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Some 70 are sea battles, among them <a href="https://h3pdesign.github.io/MapHistory/#lepanto-3d">Lepanto</a>, <a href="https://h3pdesign.github.io/MapHistory/#trafalgar-3d">Trafalgar</a> and <a href="https://h3pdesign.github.io/MapHistory/#hamptonroads-3d">Hampton Roads</a>.</p>
+<a href="https://orbiseum.com/#austerlitz-3d"><img src="docs/images/austerlitz.webp" alt="The battle of Austerlitz on 3D terrain with French and Allied units"></a>
+<p><strong>Battles.</strong> More than 100 battles from Marathon in 490 BC to D-Day in 1944, played phase by phase on plans, sea charts and in 3D. Some 70 are sea battles, among them <a href="https://orbiseum.com/#lepanto-3d">Lepanto</a>, <a href="https://orbiseum.com/#trafalgar-3d">Trafalgar</a> and <a href="https://orbiseum.com/#hamptonroads-3d">Hampton Roads</a>.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#forster"><img src="docs/images/expeditions.webp" alt="A globe with the three voyages of James Cook on a chart of 1784"></a>
+<a href="https://orbiseum.com/#forster"><img src="docs/images/expeditions.webp" alt="A globe with the three voyages of James Cook on a chart of 1784"></a>
 <p><strong>Discovering the World.</strong> More than 370 expeditions by sea, river, land, ice and air. Follow one stop by stop, or compare several.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#moon?mission=apollo17"><img src="docs/images/moon.webp" alt="The landing site of Apollo 17 with the drives of the rover"></a>
-<p><strong>The Moon.</strong> Fly along on more than 50 missions from Sputnik to Artemis II, see the landing sites up close and follow the <a href="https://h3pdesign.github.io/MapHistory/#moon?view=earth&amp;list=early">first satellites and the Mercury flights</a>.</p>
-<p><strong>Zeppelin flyovers.</strong> <a href="https://h3pdesign.github.io/MapHistory/#zeppelins">Follow the great airships</a> over the landscape, from the first ascent of 1900 to the last flight of the Hindenburg, with models of the ships and the lives of their people.</p>
-<p><strong>Early aviation.</strong> <a href="https://h3pdesign.github.io/MapHistory/#history?area=ă">The first flights, aircraft makers and airlines</a> until 1939 on the map, with <a href="https://h3pdesign.github.io/MapHistory/#history?area=ă&amp;aviation=aircraft">aircraft from Lilienthal’s glider to the ocean clippers</a> as models to turn.</p>
+<a href="https://orbiseum.com/#moon?mission=apollo17"><img src="docs/images/moon.webp" alt="The landing site of Apollo 17 with the drives of the rover"></a>
+<p><strong>The Moon.</strong> Fly along on more than 50 missions from Sputnik to Artemis II, see the landing sites up close and follow the <a href="https://orbiseum.com/#moon?view=earth&amp;list=early">first satellites and the Mercury flights</a>.</p>
+<p><strong>Zeppelin flyovers.</strong> <a href="https://orbiseum.com/#zeppelins">Follow the great airships</a> over the landscape, from the first ascent of 1900 to the last flight of the Hindenburg, with models of the ships and the lives of their people.</p>
+<p><strong>Early aviation.</strong> <a href="https://orbiseum.com/#history?area=ă">The first flights, aircraft makers and airlines</a> until 1939 on the map, with <a href="https://orbiseum.com/#history?area=ă&amp;aviation=aircraft">aircraft from Lilienthal’s glider to the ocean clippers</a> as models to turn.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795"><img src="docs/images/ship.webp" alt="HMS Victory cut open along the middle, with decks, guns and stores"></a>
-<p><strong>Greek and Roman historians.</strong> <a href="https://h3pdesign.github.io/MapHistory/#history?area=ģ&historians=cards">49 writers from Herodotus to Procopius</a> with their lives, works and journeys, and what they say about the events on the map. <a href="docs/historical-maps.md#greek-and-roman-historians">Sources and limits</a>.</p>
-<p><strong>Ships, vehicles and armies.</strong> 160 aircraft, 46 airships, 22 <a href="https://h3pdesign.github.io/MapHistory/#ships?part=cars">famous cars</a>, <a href="https://h3pdesign.github.io/MapHistory/#ships?part=trains">37 famous trains</a>, 250 tanks and armoured cars from 1914 to today, 150 guns and engines of war since antiquity, 110 units of soldiers from ancient Egypt to the 1980s, 76 torpedoes, bombs and shells and more than 3,900 <a href="https://h3pdesign.github.io/MapHistory/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://h3pdesign.github.io/MapHistory/#ships?special=victory-1795">Victory</a> and the <a href="https://h3pdesign.github.io/MapHistory/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
+<a href="https://orbiseum.com/#ships?special=victory-1795"><img src="docs/images/ship.webp" alt="HMS Victory cut open along the middle, with decks, guns and stores"></a>
+<p><strong>Ships, vehicles and armies.</strong> 160 aircraft, 46 airships, 22 <a href="https://orbiseum.com/#ships?part=cars">famous cars</a>, <a href="https://orbiseum.com/#ships?part=trains">37 famous trains</a>, 250 tanks and armoured cars from 1914 to today, 150 guns and engines of war since antiquity, 110 units of soldiers from ancient Egypt to the 1980s, 76 torpedoes, bombs and shells and more than 3,900 <a href="https://orbiseum.com/#ships">ships of the voyages and sea battles, and the famous ocean liners,</a> as coloured 3D models with facts and stories. Cook’s <a href="https://orbiseum.com/#ships?special=resolution">Resolution</a>, Nelson’s <a href="https://orbiseum.com/#ships?special=victory-1795">Victory</a> and the <a href="https://orbiseum.com/#ships?special=dannebrog">Dannebroge</a> are drawn in full detail after original plans.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>
-<p><strong>Artists at work.</strong> Watch more than 40 paintings grow stroke by stroke, from van Eyck to Turner, with the story of artist and work beside them. More rooms hold more than 220 <a href="https://h3pdesign.github.io/MapHistory/#art">works of art</a> and some 70 <a href="https://h3pdesign.github.io/MapHistory/#music">musicians</a> with music to hear.</p>
+<a href="https://orbiseum.com/#art?show=atelier"><img src="docs/images/artist.webp" alt="Vermeer’s Girl with a Pearl Earring while it is being painted, beside a map of Delft"></a>
+<p><strong>Artists at work.</strong> Watch more than 40 paintings grow stroke by stroke, from van Eyck to Turner, with the story of artist and work beside them. More rooms hold more than 220 <a href="https://orbiseum.com/#art">works of art</a> and some 70 <a href="https://orbiseum.com/#music">musicians</a> with music to hear.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#history?area=ú&amp;orders=cards"><img src="docs/images/orders.webp" alt="Overview of the Christian orders with their habits and founding years"></a>
-<p><strong>Monks, nuns and knights.</strong> Nearly 100 Christian orders with their habits, rules and <a href="https://h3pdesign.github.io/MapHistory/#history?area=ú&amp;orders=tree">family tree</a>, and their houses on the map.</p>
+<a href="https://orbiseum.com/#history?area=ú&amp;orders=cards"><img src="docs/images/orders.webp" alt="The museum of monks and nuns with figures of the orders in their habits"></a>
+<p><strong>Monks, nuns and knights.</strong> Nearly 100 Christian orders with their habits, rules and <a href="https://orbiseum.com/#history?area=ú&amp;orders=tree">family tree</a>, and their houses on the map.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>
+<a href="https://orbiseum.com/#maps"><img src="docs/images/aarhus.webp" alt="A map of Aarhus from around 1900 laid over 3D terrain"></a>
 <p><strong>Regional maps.</strong> Old maps of eleven landscapes on 3D terrain, from Aarhus and Rügen to the Grand Canyon, New York and Mont Blanc. Swipe between then and now or watch the years pass. Add your own maps, terrain and models, and export the result.</p>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/#research"><img src="docs/images/research.webp" alt="Dated Neolithic sites on a map of Zealand with a chart over time"></a>
+<a href="https://orbiseum.com/#research"><img src="docs/images/research.webp" alt="Dated Neolithic sites on a map of Zealand with a chart over time"></a>
 <p><strong>Research.</strong> Dated sites between 4000 and 1701 BCE in seven study regions, with figures and tables ready to export, and eleven questions on social hierarchy in the Neolithic.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://h3pdesign.github.io/MapHistory/"><img src="docs/images/start.webp" alt="The start page with search and a list of all sections"></a>
-<p><strong>One start page.</strong> Search the whole history, or choose a theme, battle, journey or study. From here also open the <a href="https://h3pdesign.github.io/MapHistory/#genealogy">family trees</a> of Europe’s rulers and more than 1,200 <a href="https://h3pdesign.github.io/MapHistory/#history?inventions">inventions</a> with their <a href="https://h3pdesign.github.io/MapHistory/#history?inventors">inventors</a>.</p>
+<a href="https://orbiseum.com/"><img src="docs/images/start.webp" alt="The start page with search and a list of all sections"></a>
+<p><strong>One start page.</strong> Search the whole history, or choose a theme, battle, journey or study. From here also open the <a href="https://orbiseum.com/#genealogy">family trees</a> of Europe’s rulers and more than 1,200 <a href="https://orbiseum.com/#history?inventions">inventions</a> with their <a href="https://orbiseum.com/#history?inventors">inventors</a>.</p>
 </td>
 </tr>
 </table>
 
-### On the phone
+## The museums
+
+| Museum | What you see |
+| --- | --- |
+| [Art](https://orbiseum.com/#art) | Paintings and statues in halls from Greece to modern times, and painters to watch at the easel |
+| [Science](https://orbiseum.com/#science) | Ten halls with experiments to try, from pendulum to atom, and the great astronomers |
+| [Inventions](https://orbiseum.com/#history?inventions) | From the plough to the computer, with models to turn, inventors and world’s fairs |
+| [Ships and vehicles](https://orbiseum.com/#ships?view=museum) | Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn |
+| [Battles](https://orbiseum.com/#battlefields) | A table model of every battle, with measured hills, tin soldiers and ships |
+| [Castles and palaces](https://orbiseum.com/#castles) | Table models in halls by age, and the parts of a castle |
+| [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals and the march on Moscow |
+| [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
+| [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | Christian orders with their habits, their monasteries and their day by the hour |
+| [World Wars](https://orbiseum.com/#worldwars) | 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead |
+| [Slave trade](https://orbiseum.com/#slavetrade) | The trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved |
+| [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 31 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
+| [Writers](https://orbiseum.com/#writers) | Portraits, books and a room for Theodor Fontane |
+| [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
+| [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |
+| [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
+
+## On the phone
 
 <p align="center">
 <img src="docs/images/phone-start.webp" alt="Start page on a phone" width="230">
@@ -98,41 +121,35 @@ Orbiseum, called MapHistory until December 2026, is an interactive atlas for the
 
 | | |
 | --- | --- |
-| **Web** | [h3pdesign.github.io/MapHistory](https://h3pdesign.github.io/MapHistory/), in any browser with WebGL 2 |
+| **Web** | [orbiseum.com](https://orbiseum.com/), in any browser with WebGL 2 |
+| **iPhone and iPad** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), iOS or iPadOS 18 or later |
 | **Mac** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), macOS 26 or later |
 | **Apple TV** | [TestFlight beta](https://testflight.apple.com/join/uv3X4rk4), tvOS 18 or later. Open the link on an iPhone or iPad signed in to the same App Store account, then install Orbiseum from TestFlight on the Apple TV |
 
-Apps for iPhone, iPad, Apple Vision Pro and Apple Watch are in this repository but not released yet. The website works on phones and tablets.
+The iPhone app brings an Apple Watch app along. An app for Apple Vision Pro is in this repository but not in the public beta yet. The website works on phones and tablets.
 
 The **Start** tab or the Orbiseum logo returns to the start page. Each section also has its own address:
 
 | Section | Address |
 | --- | --- |
-| History of the World | [`#history`](https://h3pdesign.github.io/MapHistory/#history) |
-| Discovering the World | [`#forster`](https://h3pdesign.github.io/MapHistory/#forster) |
-| Battles | [`#battles`](https://h3pdesign.github.io/MapHistory/#battles) |
-| Ships, vehicles and armies | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
-| Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
-| Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
-| Museum of battles: a table model of every battle | [`#battlefields`](https://h3pdesign.github.io/MapHistory/#battlefields) |
-| Museum of castles and palaces: table models in halls by age, and the parts of a castle | [`#castles`](https://h3pdesign.github.io/MapHistory/#castles) |
-| Napoleon museum: paintings, objects in 3D, the 26 marshals and the march on Moscow | [`#napoleon`](https://h3pdesign.github.io/MapHistory/#napoleon) |
-| Museum of the World Wars: 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead | [`#worldwars`](https://h3pdesign.github.io/MapHistory/#worldwars) |
-| Museum of the slave trade: the trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved | [`#slavetrade`](https://h3pdesign.github.io/MapHistory/#slavetrade) |
-| Museum of the Enlightenment: eleven halls, 31 journeys to travel along, Schiller's room with a paper theatre, a critical room on the French Revolution with Georg Forster, and the circle of Weimar and Jena year by year | [`#aufklaerung`](https://h3pdesign.github.io/MapHistory/#aufklaerung) |
-| Museum of writers: portraits, books and a room for Theodor Fontane | [`#writers`](https://h3pdesign.github.io/MapHistory/#writers) |
-| Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
-| Museum of chemistry: all 118 elements in 3D, a laboratory, and a table to combine them | [`#chemistry`](https://h3pdesign.github.io/MapHistory/#chemistry) |
-| All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
-| Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
-| Armies, land battles and generals compared | [`#armies`](https://h3pdesign.github.io/MapHistory/#armies) |
-| The Moon | [`#moon`](https://h3pdesign.github.io/MapHistory/#moon) |
-| Zeppelin flyovers | [`#zeppelins`](https://h3pdesign.github.io/MapHistory/#zeppelins) |
-| Early aircraft, makers and airlines | [`#history?area=ă&aviation=aircraft`](https://h3pdesign.github.io/MapHistory/#history?area=ă&aviation=aircraft) |
-| Art, artists at work and music | [`#art`](https://h3pdesign.github.io/MapHistory/#art), [`#art?show=atelier`](https://h3pdesign.github.io/MapHistory/#art?show=atelier), [`#music`](https://h3pdesign.github.io/MapHistory/#music) |
-| Rulers and family trees | [`#genealogy`](https://h3pdesign.github.io/MapHistory/#genealogy) |
-| Regional maps, import and export | [`#maps`](https://h3pdesign.github.io/MapHistory/#maps) |
-| Research and its questions | [`#research`](https://h3pdesign.github.io/MapHistory/#research), [`#questions`](https://h3pdesign.github.io/MapHistory/#questions) |
+| History of the World | [`#history`](https://orbiseum.com/#history) |
+| Discovering the World | [`#forster`](https://orbiseum.com/#forster) |
+| Battles | [`#battles`](https://orbiseum.com/#battles) |
+| Ships, vehicles and armies | [`#ships`](https://orbiseum.com/#ships) |
+| Civilisations and their technology | [`#civilisations`](https://orbiseum.com/#civilisations) |
+| Science and discoveries | [`#science`](https://orbiseum.com/#science) |
+| All models | [`#models`](https://orbiseum.com/#models) |
+| Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://orbiseum.com/#navies) |
+| Armies, land battles and generals compared | [`#armies`](https://orbiseum.com/#armies) |
+| The Moon | [`#moon`](https://orbiseum.com/#moon) |
+| Zeppelin flyovers | [`#zeppelins`](https://orbiseum.com/#zeppelins) |
+| Early aircraft, makers and airlines | [`#history?area=ă&aviation=aircraft`](https://orbiseum.com/#history?area=ă&aviation=aircraft) |
+| Art, artists at work and music | [`#art`](https://orbiseum.com/#art), [`#art?show=atelier`](https://orbiseum.com/#art?show=atelier), [`#music`](https://orbiseum.com/#music) |
+| Rulers and family trees | [`#genealogy`](https://orbiseum.com/#genealogy) |
+| Regional maps, import and export | [`#maps`](https://orbiseum.com/#maps) |
+| Research and its questions | [`#research`](https://orbiseum.com/#research), [`#questions`](https://orbiseum.com/#questions) |
+
+Orbiseum is made by Hilthart Pedersen. The other apps are at [apps-h3p.com](https://apps-h3p.com), and more projects on the [GitHub profile](https://github.com/h3pdesign).
 
 ## Run it locally
 

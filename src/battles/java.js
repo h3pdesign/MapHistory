@@ -48,5 +48,5 @@ export default seaBattle({
     ['The number of guns of Java is that of her class. The ship had been the French Renommée, taken off Tamatave in 1811.','Die Zahl der Geschütze der Java ist die ihrer Klasse. Das Schiff war die französische Renommée, 1811 vor Tamatave erobert.'],
     ['The chart was drawn for this map. 3D ships are typical of their size, the colours of their sides are assumed.','Die Karte wurde für diese Ansicht gezeichnet. Die 3D-Schiffe sind typisch für ihre Größe, die Farben der Bordwände angenommen.']
   ],
-  links:[['Roosevelt, The Naval War of 1812, part 1','https://archive.org/details/navalwarof1812or01roosiala'],['Battle of Tamatave on this map','https://h3pdesign.github.io/MapHistory/#tamatave-3d']]
+  links:[['Roosevelt, The Naval War of 1812, part 1','https://archive.org/details/navalwarof1812or01roosiala'],['Battle of Tamatave on this map','https://orbiseum.com/#tamatave-3d']]
 })
