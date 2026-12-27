@@ -10,6 +10,8 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     struct Stage:Decodable,Sendable {let year:Int;let name,text:[String]}
     struct Sight:Decodable,Sendable {let name:[String];let at:[Double];let from,up,far:Double;let year:Int?;let sun:[Double]?}
     struct Cut:Decodable,Sendable {let name:[String];let way:[Double];let place:Double;let look:View}
+    /// A part that the museum of castles explains, and the sight or cut that shows it.
+    struct Part:Decodable,Sendable {let id:String;let name,text:[String];let sight,cut:Int?}
     struct Soil:Decodable,Sendable {let uGrass,uDry,uSoil,uRock,uTree,uPath,uWater:String}
     struct Sea:Decodable,Sendable {let y:Double;let ink:String}
     let id:String
@@ -21,6 +23,7 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     let home:View
     let sights:[Sight]
     let cuts:[Cut]
+    let parts:[Part]
     let story:[[String]]
     let about:[String]
     /// Whether its walls come from an official survey.

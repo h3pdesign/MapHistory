@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {castles3d} from '../castles/index.js'
 import {existsSync} from 'node:fs'
 import {mkdtemp,readFile,readdir} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
@@ -26,7 +27,7 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   // The Napoleon museum: a page for each picture, and links that lead somewhere.
   const pieces=museums['napoleon-pieces'],tables=museums['napoleon/tables'],march=museums['napoleon/march'],own=new Map(museums.napoleon.views[0].halls.flatMap(hall=>[...hall.hanging,...hall.standing]).map(item=>[item.go[1],item]))
   for(const name of ['napoleon-pieces','napoleon/tables','napoleon/march'])delete museums[name]
-  Object.assign(known,{napoleon:new Set(pieces.map(p=>p.id)),object:new Set(tables.map(p=>p.id)),unit:new Set(landModels.map(m=>m.id)),art:new Set((await read('art/art.json')).works.map(w=>w.id)),'napoleon-march':new Set(['march'])})
+  Object.assign(known,{castle:new Set(castles3d.map(c=>c.id)),napoleon:new Set(pieces.map(p=>p.id)),object:new Set(tables.map(p=>p.id)),unit:new Set(landModels.map(m=>m.id)),art:new Set((await read('art/art.json')).works.map(w=>w.id)),'napoleon-march':new Set(['march'])})
   assert.equal(pieces.length+tables.length,portrayed.length+works.length+objects.length)
   for(const p of [...pieces,...tables]){
     assert.ok(own.has(p.id)&&existsSync(out+'/'+p.picture),p.id)
@@ -68,7 +69,7 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
       const [kind,key,sheet]=item.go,{picture}=item
       shown++
       assert.ok(item.name.length===2&&item.lines.every(line=>line.length===2&&line.every(Boolean)),key)
-      assert.ok(!picture||painted.has(picture)||existsSync(out+'/'+picture)||existsSync('public/'+picture)||/^(orders|ships)\//.test(picture),picture)
+      assert.ok(!picture||painted.has(picture)||existsSync(out+'/'+picture)||existsSync('public/'+picture)||existsSync('public/'+picture.replace('models/start-','start/'))||/^(orders|ships)\//.test(picture),picture)
       if(kind==='map')assert.ok(regions.find(r=>r.id===key).maps[sheet],key)
       else if(kind==='plan')assert.ok(item.wide>0&&item.years[0]<=item.years[1]&&item.at.length===2,key)
       else assert.ok(known[kind].has(key)||kind==='rome'&&consuls.includes('"'+key+'"'),kind+' '+key)
@@ -81,6 +82,8 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
     assert.ok(kin.every(other=>known.astronomer.has(other.id)),id)
     assert.ok(works.length&&(!dots||dots.length===places.length),id)
   }
+  // Every castle stands in one hall.
+  assert.deepEqual(museums.castles.views[0].halls.flatMap(hall=>hall.standing?.map(item=>item.go[1])||[]).sort(),castles3d.map(c=>c.id).sort())
   assert.equal(museums.orders.days.length,3)
   assert.ok(museums.orders.models.every(({rooms})=>rooms.every(room=>!room.name||room.at?.length===2)))
 })

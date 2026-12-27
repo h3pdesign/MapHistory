@@ -13,6 +13,8 @@ import {rooms,shapes} from '../src/regionStories.js'
 import {ages,byAge,makerOf,regions,smallFile} from '../src/regions.js'
 import {halls as romanHalls} from '../src/rulersHalls.js'
 import {battles as fought} from '../src/battles/index.js'
+import {castles3d} from '../src/castles/index.js'
+import {halls as castleHalls,parts as castleParts} from '../src/castles/halls.js'
 import {landModels,landPicture} from '../src/land/register.js'
 import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
 import {chart} from '../src/napoleonMuseum/march.js'
@@ -36,6 +38,7 @@ export async function packMuseums({out,save,pair,families,run,sips,known}){
   await save('museums/rulers',{title:['Rulers and historians','Herrscher und Historiker'],views:[await romans(out),await japanese(out),await writers(out)]})
   await save('museums/orders',await monasteries(out,families,run,sips))
   await save('museums/battles',await battles(out))
+  await save('museums/castles',await castles(out))
   await stars(out,save,known)
   await napoleon(out,save,known,run,sips)
   await chemistry(out,save)
@@ -49,6 +52,21 @@ async function battles(out){
   const count=battleHalls.reduce((sum,hall)=>sum+hall.battles.length,0)
   return {title:['Battles','Schlachten'],views:wings.map(([id,...tab])=>({id,tab,text:id==='sea'?undefined:[`${count} battles from antiquity to the Second World War, as table models with measured hills, tin soldiers and ships. Choose one to follow it phase by phase.`,`${count} Schlachten von der Antike bis zum Zweiten Weltkrieg, als Tischmodelle mit gemessenen Hügeln, Zinnsoldaten und Schiffen. Wählen Sie eine, um sie Phase für Phase zu verfolgen.`],
     halls:battleHalls.map(({title,dates,text,wall,battles})=>({title,dates,text,wall,standing:battles.filter(b=>id!=='sea'||b.sea).map(b=>({picture:`museums/battles/${b.id}.webp`,ratio:+(stills[b.id][0]/stills[b.id][1]).toFixed(3),name:b.name,lines:[b.date,b.sides],go:['battle',b.id]}))})).filter(hall=>hall.standing.length)}))}
+}
+/** A piece of land with every castle on its table, and in the first hall what the parts of a castle were for. */
+async function castles(out){
+  const folder='museums/castles/'
+  await mkdir(out+'/'+folder+'parts',{recursive:true})
+  // A castle whose table is not drawn yet hangs its view there, as on the website.
+  const tables=new Set((await readdir('public/castles/tables')).map(file=>file.replace('.webp','')))
+  await Promise.all([...tables].map(id=>copyFile(`public/castles/tables/${id}.webp`,`${out}/${folder}${id}.webp`)))
+  await Promise.all(castleParts.map(({id})=>copyFile(`public/castles/parts/${id}.webp`,`${out}/${folder}parts/${id}.webp`)))
+  const years=([from,to=from])=>from===to?String(from):from+'–'+to
+  return {title:['Museum of castles and palaces','Museum der Burgen und Schlösser'],views:[{id:'halls',tab:['Halls','Säle'],title:['Castles to walk around','Burgen zum Umrunden'],
+    text:[`${castles3d.length} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.`,`${castles3d.length} Burgen und Schlösser als Modelle auf dem Tisch, nachgebaut aus Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Jedes öffnet sich in 3D.`],
+    halls:[{title:['The parts of a castle','Die Teile einer Burg'],wall:'#8a7a5c',text:['What each wall, tower and ditch was for. Choose a picture to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Bild, um im Modell vor der echten Stelle zu stehen.'],
+      hanging:castleParts.map(({id,castle,name,text})=>({picture:`${folder}parts/${id}.webp`,ratio:+(640/440).toFixed(3),name,lines:[text,castle.name],go:['castle',castle.id,id]}))},
+    ...castleHalls.map(({title,dates,text,wall,castles})=>({title,dates,text,wall,standing:castles.map(c=>({picture:tables.has(c.id)?`${folder}${c.id}.webp`:`models/start-castle-${c.id}.webp`,ratio:tables.has(c.id)?1.067:1.5,name:c.name,lines:[c.place,[years(c.years),years(c.years)]],go:['castle',c.id]}))}))]}]}
 }
 /** The places of a life, their years as src/lifeMap.js writes them. */
 const lifePlaces=list=>list.map(([years,en,de,what,was])=>({when:both((l,t)=>years.replace(/~/g,t('c. ','um ')).replace(/(^|\s)-(\d+)/g,(_,gap,value)=>gap+value+t(' BCE',' v. Chr.')).replace(/^–/,t('until ','bis '))),name:[en,de],text:[what,was]}))

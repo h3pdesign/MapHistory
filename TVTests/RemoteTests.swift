@@ -1431,6 +1431,37 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// The museum of castles: a part of a castle in its hall, and a castle on its table.
+    func testCastleMuseum() {
+        let app=launch("museum/castles"),first=app.buttons["exhibit harlech"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        focus(first,.down,in:app)
+        snapshot("Parts of a castle")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["castlePart"].waitForExistence(timeout:30))
+        XCTAssertEqual(app.staticTexts["castlePart"].label,"Gatehouse")
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:40))
+        sleep(3)
+        snapshot("The gatehouse of Harlech")
+        remote.press(.menu)
+        XCTAssertTrue(first.waitForExistence(timeout:10))
+        let hall=app.buttons["hall 4"]
+        for _ in 0..<4 where !hall.hasFocus {remote.press(.up);usleep(300_000)}
+        focus(hall,.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("The great age of castles")
+        remote.press(.down)
+        sleep(1)
+        remote.press(.down)
+        sleep(1)
+        snapshot("A castle on its table")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Story"].waitForExistence(timeout:20))
+        // A cut shows a part too.
+        let cut=launch("castles/bodiam/building")
+        XCTAssertEqual(cut.staticTexts["castlePart"].waitForExistence(timeout:30) ? cut.staticTexts["castlePart"].label:"","Building site")
+    }
     /// The gallery of the castles leads to each of them.
     func testCastleGallery() {
         let app=launch("models/castles")
