@@ -304,7 +304,7 @@ class Town:
                 if rect is main:
                     houses.append((x, z, ux, uz, long, broad, tall_ or 12.5 * level, max(settled, min(when, 1740)), None, None, sure, MANSION, 0, 0))
                 elif not street:
-                    houses.append((x, z, ux, uz, long, broad, min(2 + 1.15 * min(long, broad), 5.5 if mansion else min(13, 3.1 * grown * .72)) * random.uniform(.75, 1.15), settled + 4, None, None, 1, YARD, 0, 0))
+                    houses.append((x, z, ux, uz, long, broad, max(2.6, min(2 + 1.15 * min(long, broad), 5.5 if mansion else min(13, 3.1 * grown * .72)) * random.uniform(.75, 1.15)), settled + 4, None, None, 1, YARD, 0, 0))
                 elif mansion:
                     houses.append((x, z, ux, uz, long, broad, 7.5 * level, max(settled, min(when, 1740)), None, None, 1, GATE, -1, 0))
                 else:
@@ -421,7 +421,7 @@ class Town:
             if taken[j, i].mean() > .04:
                 return False
             taken[j, i] = True
-            houses.append((x, z, ux, uz, long, broad, tall, start, None, None, 2, kind, street, 0))
+            houses.append((x, z, ux, uz, long, broad, max(2.6, tall), start, None, None, 2, kind, street, 0))
             return True
 
         ways = []

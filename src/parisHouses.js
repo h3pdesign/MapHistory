@@ -180,4 +180,6 @@ export const fronts=`else if(kind==28||kind==29){
           // Bands between the storeys, soot and rain below the sills.
           near_*=(1.+.08*BAND(c.y,.95,1.1)-.16*BAND(c.y,.92,.95)*up)*base_*(1.-.1*WITHIN(c.x,half_)*BAND(c.y,-.1,low)*(1.-shop));
           paint=mix(paint*(cut_?.86:.84),near_,far);
+          GLOW(max(hole*(1.-.75*bar*pane)*(1.-shop),door?0.:mouth*shop*step(.55,luck)*step(.24,c.y)*.8),1.);
+          WASH(p.y);
         }`
