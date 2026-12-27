@@ -188,6 +188,19 @@ export function landKit(fine=1){
     draw()
     part=around
   }
+  /** Arms with bow or crossbow. draw(i) draws the same shapes in each pose of src/land/archery.js; all but the first are drawn when the man shoots for the first time. */
+  function acts(draw,kind,poses){
+    if(part!==null||fine<1)return draw(0)
+    const from=place,own=parts.length,turned=new T.Matrix3().setFromMatrix4(place)
+    moving('act',()=>{muzzle([0,0,0],0,'act');draw(0)},{act:kind,poses:poses.length,arrow:poses.map(p=>p.arrow&&[spot(p.arrow[0]),v(p.arrow[1]).applyMatrix3(turned).normalize().toArray()]),redraw(i){
+      const kept=[...bins],before=[place,part]
+      bins.clear();place=from;part=own;draw(i)
+      const shapes=new Map([...bins].map(([key,list])=>{const g=mergeGeometries(list);list.forEach(q=>q.dispose());return [key,g]}))
+      bins.clear();for(const [key,list] of kept)bins.set(key,list)
+      ;[place,part]=before
+      return shapes
+    }})
+  }
   const spot=p=>v(p).applyMatrix4(place).toArray(),way=()=>new T.Vector3(1,0,0).transformDirection(place).toArray()
   /** The barrel and what recoils with it, run metres back along x. */
   const slides=(run,draw)=>moving('slide',draw,{way:way(),run})
@@ -201,7 +214,7 @@ export function landKit(fine=1){
   // thrust forward along x, and what is shot or thrown flies off along x: an arrow, a stone, a spear or a bomb.
   const swings=(shoulder,turn,once,draw)=>moving('swing',()=>{muzzle(shoulder,0,once?'cast':'swing');draw()},{at:spot(shoulder),axis:new T.Vector3(0,0,1).transformDirection(place).toArray(),turn})
   const thrusts=(run,draw)=>moving('thrust',()=>{muzzle([0,0,0],0,'thrust');draw()},{way:way(),run})
-  const darts=(kind,draw)=>moving('dart',()=>{muzzle([0,0,0],0,kind);draw()},{way:way(),of:kind},true)
+  const darts=(kind,draw,named=true)=>moving('dart',()=>{if(named)muzzle([0,0,0],0,kind);draw()},{way:way(),of:kind},true)
   function made(scale=1){
     const group=new T.Group(),surfaces={},materials={}
     for(const [key,list] of bins){
@@ -210,7 +223,7 @@ export function landKit(fine=1){
       const material=materials[look]||=new T.MeshStandardMaterial({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint'].includes(finish)?.62:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
       list.forEach(g=>g.dispose())
       const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=true
-      mesh.userData.part=of
+      mesh.userData.part=of;mesh.userData.key=key
       group.add(mesh);trash.push(geometry,material);if(camo&&map)trash.push(map)
     }
     for(const {map} of Object.values(surfaces))trash.push(map)
@@ -220,5 +233,5 @@ export function landKit(fine=1){
     for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3)if(all[i+1]*scale<low)foot.expandByPoint(p.fromArray(all,i).multiplyScalar(scale))}
     return {group,parts,muzzles,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
-  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,swings,thrusts,darts,made}
+  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,swings,thrusts,darts,acts,made}
 }
