@@ -4,9 +4,10 @@ Run scripts/castle_land.py first. Adds to public/castles/<castle>.dem the number
 laser scans: heights of the ground every 2.5 m, the houses around the castle as simple bodies (outlines from Overture Maps, eaves
 and ridges from the scan), waters, roads and trees, and the outlines of the
 town up to 900 m away as areas of the kind 10 + height in metres. The castle itself is drawn by hand in its own file after the same scan;
-the file has a line `scan:{"own":[[x,z],...],...}`, in JSON: own, a ring inside which no house or tree is placed; ledges, rings and
+the file has a line `scan:{"own":[[x,z],...],...}`, in JSON: own, a ring inside which no house or tree is placed; ledges, rings (the high side within) and
 lines [[x,z],...] of steep walls on whose sides the ground must not be smoothed; paving, rings of yards and streets; lawns, rings of
-grass within the paving; keep, points of trees within the ring; rise, for a castle without an open scan: points [x, z, height above
+grass within the paving; keep, points of trees within the ring;
+levels, [height or null, ring] of terraces that the model of the bare ground has cut away (null: the top of the scan); rise, for a castle without an open scan: points [x, z, height above
 level 0] of the ground, estimated by hand. Further out than 60 m from them the ground is that of castle_land.py, houses get heights by
 their size, and trees stand in the woods of the map.
 
@@ -50,11 +51,11 @@ def scotland(phase, *tiles, cell='50CM'):
     return [[SCOTLAND.format(folder, kind.lower(), t, cell, kind, end) for t in tiles] for kind in ('DSM', 'DTM')]
 
 
-WALES = 'https://dmwproductionblob.blob.core.windows.net/lidar-zips/2020-22/{0}/{1}{0}.tif'
+WALES = 'https://dmwproductionblob.blob.core.windows.net/lidar-zips/{2}/{0}/{1}{0}.tif'
 
 
-def wales(*tiles):
-    return [[WALES.format(kind, 'wg_del_' + t) for t in tiles] for kind in ('dsm', 'dtm')]
+def wales(*tiles, folder='2020-22'):
+    return [[WALES.format(kind, 'wg_del_' + t, folder) for t in tiles] for kind in ('dsm', 'dtm')]
 
 
 ENGLAND = 'https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_{}/2022/1/{}'
@@ -96,6 +97,12 @@ SCANS = {
     'blenheim': england('SP4015'),
     'hamptoncourt': england('TQ1565'),
     'balmoral': scotland(1, 'NO29', cell='1M'),
+    'corfe': england('SY9580'),
+    'kenilworth': england('SP2570'),
+    'pembroke': wales('35_198202_20201205', '35_197201_20201205', '35_197202_20201205', '35_198201_20201205', folder='2023-24'),
+    'raglan': wales('10_341207_20210227', '10_340207_20210227', '10_340208_20210227', '10_341208_20210227'),
+    'chepstow': wales('31_352194_20220401', '5_352193_20201224', '31_353194_20220401', '31_353193_20220401'),
+    'caerlaverock': scotland(3, 'NY06NW'),
 }
 R = 2  # squares per metre
 
@@ -230,6 +237,14 @@ def main(names):
             shapes = [s for s in shapes if not s.is_empty]
             return rasterize(shapes, (n, n), transform=drawn_at).astype(bool) if shapes else np.zeros((n, n), bool)
 
+        # Terraces that the model of the bare ground has cut away together with the walls: at a height, or null for the top of the scan.
+        for level, ring in plan.get('levels', []):
+            inside = drawn([Polygon([(x, -z) for x, z in ring])])
+            if level is None:
+                low = ndimage.minimum_filter(np.where(inside & np.isfinite(top), top, 1e4), 13)
+                ground = np.where(inside, ndimage.maximum_filter(np.where(low < 5e3, low, -1e4), 13), ground)
+            else:
+                ground = np.where(inside, level + zero, ground)
         side = (np.arange(CLOSE) - (CLOSE - 1) / 2) * STEP
         rows = (side + n / R / 2) * R - .5
         # Beside a steep wall a point takes the height of its own side, so that the step stays sharp under the wall.

@@ -20,7 +20,7 @@ const stairs=grow([...STEPS.map(([u,v,,w])=>P(u,v-w/2)),...[...STEPS].reverse().
 
 // The court is all gravel; the picture from above has shadows on it.
 const YARD=[P(-31.6,29.6),P(5.4,29.4),P(5.8,2.6),P(-24,-1.2),P(-35.6,-1),[2,-15.2],[-23,-31.6],[-24,-40],[-20,-45],[-30,-48],[-35,-42],[-31,-33],[-40.4,-14],[-34.8,-9],[-36,7.6],[-18,12],[-13.6,19],[-19,26],[-37.4,20.6],[-37.4,31],[-24,37]]
-function more(k,ground,p,data){pave(data,YARD);k.using({ink:STONE,kind:ASHLAR},()=>{const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:'#59616b'}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:LEAD}),kit={k,m,o,p,ground,r:ruins(k,ground),...tools(k,m,o)}
+function more(k,ground,p,data){pave(data,YARD);k.using({ink:STONE,kind:ASHLAR},()=>{const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:'#59616b'}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:LEAD,inlay:'#cbbfa4'}),kit={k,m,o,p,ground,r:ruins(k,ground),...tools(k,m,o)}
   river(kit);tower(kit);court(kit);chapel(kit);stables(kit);hagard(kit);terraces(kit)
 })}
 

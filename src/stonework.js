@@ -1,5 +1,5 @@
 import {ShapeUtils,Vector2} from 'three'
-import {BLOCKS,LATTICE,back,box,drum,loft,put,side} from './cityModel.js'
+import {BLOCKS,LATTICE,OPEN,back,box,drum,loft,put,side,skirt,statue} from './cityModel.js'
 
 // Tools for the fine baroque buildings of the cities in 3D: walls with real openings, mouldings, dormers, vases.
 // A frame f is a place with a direction: a runs along it, b to its right, which is also where a wall looks. m.posts takes the
@@ -15,12 +15,12 @@ export const arched=(a,w,y0,y1,rise=w,n=10)=>[[a-w,y0],[a+w,y0],...range(n+1,i=>
 export const square=(a,w,y0,y1)=>[[a-w,y0],[a+w,y0],[a+w,y1],[a-w,y1]]
 export const oval=(a,y,w,h,n=18)=>range(n,i=>[a+w*Math.cos(i/n*tau),y+h*Math.sin(i/n*tau)])
 // A flat piece of wall with holes. at(a,y,deep) places a point of it, so that the same wall can also be bent. Blocks are 1.5 metres long.
-export function face(m,at,outline,holes,ink){
+export function face(m,at,outline,holes,ink,kind=BLOCKS+.1){
   const v=r=>r.map(([a,y])=>new Vector2(a,y)),all=[outline,...holes].flat()
   for(const tri of ShapeUtils.triangulateShape(v(outline),holes.map(v))){
     let [p,q,r]=tri.map(i=>all[i]);if((q[0]-p[0])*(r[1]-p[1])-(r[0]-p[0])*(q[1]-p[1])<0)[q,r]=[r,q]
     const uv=([a,y])=>[a/1.5+90,y/.62+30]
-    m.tri(at(...p,0),at(...q,0),at(...r,0),ink,BLOCKS+.1,uv(p),uv(q),uv(r))
+    m.tri(at(...p,0),at(...q,0),at(...r,0),ink,kind,uv(p),uv(q),uv(r))
   }
 }
 // The sides of an opening, running inwards from one depth to another.
@@ -75,3 +75,24 @@ export function pieces(f,points){
   return points.slice(1).map(([a1,b1],i)=>{const [a0,b0]=points[i],t=Math.atan2(b1-b0,a1-a0);return {g:turned(move(f,(a0+a1)/2,(b0+b1)/2),t),l:Math.hypot(a1-a0,b1-b0)}})
 }
 export const arc=(a,b,r,t0,t1,n)=>range(n+1,i=>{const t=(t0+(t1-t0)*i/n)*Math.PI/180;return [a+r*Math.cos(t),b+r*Math.sin(t)]})
+export const at2=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
+// A moulding along a line of walls, mitred where it turns. The wall looks to the right of its line.
+export function mould(m,f,points,y,rows,ink){
+  const n=points.length,shut=Math.hypot(points[0][0]-points[n-1][0],points[0][1]-points[n-1][1])<.01
+  const look=points.slice(1).map(([a,b],i)=>{const [c,d]=points[i],l=Math.hypot(a-c,b-d);return [(d-b)/l,(a-c)/l]})
+  const out=points.map((_,i)=>{const p=look[i-1]||(shut?look[n-2]:look[0]),q=look[i]||(shut?look[0]:p),k=1+p[0]*q[0]+p[1]*q[1];return [(p[0]+q[0])/k,(p[1]+q[1])/k]})
+  pull(m,(i,v,deep)=>put(f,points[i][0]-out[i][0]*deep,points[i][1]-out[i][1]*deep,v),points.map((_,i)=>[i,0]),rows.map(([o,v,own])=>[o,v+y,own]),ink,ink)
+}
+// A railing of balusters on the edge of a roof, with posts.
+export function rail(m,g,l,y,ink,gap=5){
+  const at=flat(g,0),n=Math.max(1,Math.round(l/gap));box(m,g,-l/2,l/2,-.4,.05,y,y+.25,ink)
+  m.quad(at(-l/2,y+.25,.05),at(l/2,y+.25,.05),at(l/2,y+1,.05),at(-l/2,y+1,.05),ink,OPEN,Math.round(l/.42),1);m.quad(at(l/2,y+.25,.3),at(-l/2,y+.25,.3),at(-l/2,y+1,.3),at(l/2,y+1,.3),ink,OPEN,Math.round(l/.42),1)
+  box(m,g,-l/2,l/2,-.45,.12,y+1,y+1.2,ink);for(let i=0;i<=n;i++){const a=-l/2+l*i/n;box(m,g,Math.max(-l/2,a-.35),Math.min(l/2,a+.35),-.46,.14,y,y+1.25,ink)}
+}
+// The part of a wall below the ground, for a slope.
+export const sunk=(m,g,l,y,ink)=>m.quad(put(g,-l/2,.05,y-skirt),put(g,l/2,.05,y-skirt),put(g,l/2,.05,y),put(g,-l/2,.05,y),ink,BLOCKS,l/1.5,skirt/.62)
+// A niche with a figure, on a storey without windows.
+export function niche(m,g,a,foot,head,w,ink){
+  const at=flat(g,0),r=arched(a,w,foot,head),deep=.75;reveal(m,at,r,0,deep,ink);m.quad(at(a-w,foot,deep),at(a+w,foot,deep),at(a+w,head,deep),at(a-w,head,deep),ink)
+  const [x,z]=at2(g,a,-.25);statue(m.posts||m,x,z,foot,(head-foot)*.8,ink,{fine:true,turn:Math.atan2(g.ux,g.uz)+Math.PI/2});return r
+}

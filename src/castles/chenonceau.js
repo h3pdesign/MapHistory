@@ -18,7 +18,7 @@ const story=(name,text)=>({item:{name,text}})
 const EAVES=12.4,GROUND=[2,3.1],FIRST=[7.3,2.75]
 
 function more(k){k.using({ink:STONE,kind:PLASTER},()=>{
-  const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:LEAD}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:'#8a939c'})
+  const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:LEAD}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:'#8a939c',inlay:'#cbbfa4'})
   const {loose,block}=m
   /** A steep roof over any outline: every edge leans to the nearer end of the ridge, r or s. */
   const tent=(ring,r,s,y,top,over=.3)=>{
