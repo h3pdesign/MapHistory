@@ -1,7 +1,8 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {castleKit} from './kit.js'
+import {castleKit,WATER,within} from './kit.js'
 import {CLOSE,NEAR,plan,SIDE,survey} from './survey.js'
+import {air as airs,daylight,dome as heavens,haze} from '../daylight.js'
 
 // The picture of one castle. Stone, tiles and wood are painted by one shader from the kinds in kit.js. The land is a closed body
 // too, so a cut through castle and hill counts the faces behind the plane in the stencil: what lies in stone or earth there
@@ -34,22 +35,61 @@ float open(vec3 p,vec3 n){
 /** The colours of the land, where a castle has none of its own. */
 export const soil={uGrass:'#686f4a',uDry:'#958c6c',uSoil:'#85725a',uRock:'#98907f',uTree:'#465137',uPath:'#a3967c',uWater:'#4a6058'}
 
+// What glass and water mirror, and the lamps at night. Only here, not on Apple TV. The paint calls glaze(ink, colour, how much) where a
+// surface shines like water: there the sky, and in still water the castle, stand instead of the colour.
+const shine=`${airs}${haze}
+uniform vec3 uHigh,uLow,uGlow,uSun,uHaze;uniform float uLamps;uniform sampler2D uFeet,uMirror;uniform vec4 uStill;
+vec4 mirror;
+vec3 glaze(vec3 a,vec3 b,float w){mirror.a=w;return a;}
+vec3 mirrored(vec3 at,vec3 up){
+  vec3 eye=normalize(at-cameraPosition),d=reflect(eye,up);d.y=abs(d.y);vec3 k=heaven(d,uHigh,uLow,uGlow,uSun);
+  if(uStill.z>0.&&abs(at.y-uStill.x)<.4){vec2 spot=gl_FragCoord.xy*uStill.zw;vec4 there=textureLod(uMirror,vec2(spot.x,1.-spot.y)+up.xz*vec2(.1,.25),0.);
+#ifdef TONE_MAPPING
+k=mix(k,toneMapping(there.rgb),there.a);
+#endif
+}
+  return k;
+}`
+// After the light of the sun and the sky: glass that mirrors the sky by day and shines at dusk, lamps at the foot of the walls, leaves with the sun behind them.
+const wave='if(mirror.a>0.)mirror.rgb=mirrored(vAt,normalize(face+bend*.35));'
+const glowing=`
+if(kind==16.)mirror.rgb=mirrored(vAt,normalize(face+bend*.35));
+if(kind==15.||mirror.a>0.&&kind==17.){
+  vec3 eye=normalize(cameraPosition-vAt),up=normalize(face+vec3(soft(vWall*1.7)-.5,soft(vWall.yx*1.3+4.)-.5,soft(vWall*1.1+9.)-.5)*.07);float flat_=1.-max(dot(eye,up),0.),there_=kind==17.?mirror.a:1.;
+  vec3 back=reflect(-eye,up);vec3 seen_=back.y>-.05?heaven(back,uHigh,uLow,uGlow,uSun):uLow*.25;
+  mirror=vec4(seen_,(.16+.75*pow(flat_,4.))*there_*(1.-uLamps*.5));
+  // Which rooms are lit follows from the place, softly, so that no window is cut in two.
+  float who=kind==17.?hash(floor(vWall)+vInk.xy*40.):soft(vAt.xz*.16+floor(vAt.y/4.)*3.7);
+  glowed=vec3(1.,.55,.2)*uLamps*uLamps*there_*smoothstep(kind==17.?.62:.42,kind==17.?.66:.56,who)*(.75+.5*soft(vWall*2.3))*(kind==17.?.55:1.);
+}
+if(uLamps>.8&&kind!=15.&&kind!=16.&&kind!=13.){
+  // Lamps on the ground throw their light up the walls of the castle.
+  vec2 spot=(vAt.xz+face.xz*1.2-uField.xy)/uField.zw;vec2 rim=abs(spot)*2.;float up=vAt.y-textureLod(uFeet,spot*vec2(1.,-1.)+.5,0.).r;
+  float near_=1.-smoothstep(.62,.95,max(rim.x,rim.y)),wall=smoothstep(.95,.5,abs(face.y));
+  glowed+=ink*vec3(1.,.62,.3)*near_*wall*(kind==14.?.12:1.)*(.5*exp(-max(up,0.)/9.)+.26*exp(-max(up,0.)/34.))*(.75+.5*soft(vec2(vWall.x*.16,2.)));
+}`
+const leafy=`if(kind==14.){vec3 look_=normalize(vAt-cameraPosition);reflectedLight.directDiffuse+=ink*directionalLights[0].color*(.01+.13*pow(max(dot(look_,uSun),0.),3.))*air;}`
+
 /** Changes a Lambert material: paint gives the colour, `lit` how much light from the sky it gets, `bend` tilts the normal. */
-function painted(uniforms,{head='',varyings='',vertex='',paint,room=false}){
+function painted(uniforms,{head='',varyings='',vertex='',paint,room=false,after=''}){
   const mist=uniforms.uFade
   const material=new T.MeshLambertMaterial({color:'#fff'})
   material.onBeforeCompile=s=>{
     Object.assign(s.uniforms,uniforms)
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'out')}\n${head}`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>\nvAt=position;vFace=normal;${vertex}`)
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'in')}\n${noise}${sky}`)
-      .replace('#include <color_fragment>',`vec3 face=normalize(vFace),bend=vec3(0.);float air=${room?'.62':'open(vAt,face)'};${paint}\ndiffuseColor.rgb=ink;`)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'in')}\n${noise}${sky}${shine}`)
+      .replace('#include <color_fragment>',`mirror=vec4(0.);vec3 glowed=vec3(0.),face=normalize(vFace),bend=vec3(0.);float air=${room?'.62':'open(vAt,face)'};${paint}\ndiffuseColor.rgb=ink;`)
       .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>\nnormal=normalize(normal+(viewMatrix*vec4(bend,0.)).xyz);`)
-      .replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=air;reflectedLight.directDiffuse*=mix(.8,1.,air);')
+      .replace('#include <aomap_fragment>',`reflectedLight.indirectDiffuse*=air;reflectedLight.directDiffuse*=mix(.8,1.,air);${after}`)
+      .replace('#include <opaque_fragment>',`outgoingLight+=glowed${room?'+ink*vec3(1.,.66,.36)*uLamps*.5':''};\n#include <opaque_fragment>`)
+      // Sky and haze are painted as they shall look, so they come after the tone mapping.
+      .replace('#include <colorspace_fragment>',`if(mirror.a>0.)gl_FragColor.rgb=mix(gl_FragColor.rgb,mirror.rgb,mirror.a);\n#include <colorspace_fragment>`)
+      .replace('#include <fog_fragment>',`#ifdef USE_FOG\nvec3 far_=vAt-cameraPosition;float thick=veil(cameraPosition,vAt,uHaze);${mist?'thick=max(thick,smoothstep(uFade.x,uFade.y,length(vAt.xz)));':''}gl_FragColor.rgb=mix(gl_FragColor.rgb,linearToOutputTexel(vec4(horizon(normalize(far_),uLow,uGlow,uSun),1.)).rgb,thick);\n#endif`)
     // A castle with `fade` melts into the colour of the horizon between two distances from its middle.
-    if(mist)s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec2 uFade;').replace('#include <fog_fragment>','#include <fog_fragment>\n#ifdef USE_FOG\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,smoothstep(uFade.x,uFade.y,length(vAt.xz)));\n#endif')
+    if(mist)s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec2 uFade;')
   }
-  material.customProgramCacheKey=()=>paint.length+(room?'r':'')+(mist?'f':'')
+  material.customProgramCacheKey=()=>paint.length+'-'+after.length+(room?'r':'')+(mist?'f':'')
   return material
 }
 export const masonry=`
@@ -94,14 +134,14 @@ else if(kind==17.){
   vec2 q=abs(c-vec2(.5,mix(.5,.47,low)))-mix(vec2(.19,.27),vec2(.23,.33),low);float d=max(q.x,q.y),there=step(0.,vWall.y)*(1.-smoothstep(.3,.9,wide));
   ink*=.84+.18*big+.14*mid;ink*=1.-(1.-smoothstep(.03,.03+a,c.y))*.14*there;ink=mix(ink,ink*.72,1.-smoothstep(0.,.22,vWall.y));
   float frame=1.-smoothstep(.035,.035+a,d),pane=1.-smoothstep(-a*.5,a*.5,d),bar=1.-smoothstep(.012,.012+a,min(abs(c.x-.5),abs(c.y-.6)));
-  ink=mix(ink,vec3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(vec3(.035,.045,.055),vec3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,vec3(.62,.6,.54),pane*bar*there*.75);
+  ink=mix(ink,vec3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(vec3(.035,.045,.055),vec3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,vec3(.62,.6,.54),pane*bar*there*.75);ink=glaze(ink,ink,pane*there*(1.-bar*.75));
   ink*=1.-smoothstep(.3,.9,wide)*.22;
 }
 else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
   vec2 p=vAt.xz;vec3 eye=cameraPosition-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*vec2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*vec2(.34,.6)+swell*2.),w=cloud(p*1.3);
   ink*=.8+.2*cloud(p*.008)+.24*(swell-.5)+(.4*(chop-.5)+.3*(w-.5))*calm;
-  ink=mix(ink,vec3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
+  ink=glaze(ink,vec3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
   bend+=vec3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
 }
 `
@@ -119,7 +159,7 @@ ink=mix(ink,uTree*(.55+.5*mid),lies.b*.85*(1.-rocks));
 ink=mix(ink,uPath*(.8+.3*fine)*(.88+.24*mid),smoothstep(.35,.65,lies.r+(fine-.5)*.2)*.92);
 float wet=smoothstep(.4,.6,lies.g)*(1.-smoothstep(.1,.25,steep));
 air=mix(1.,air,.6);ink*=.78+.44*fine;
-if(wet>0.){float glance=pow(1.-max(normalize(cameraPosition-vAt).y,0.),4.);ink=mix(ink,mix(uWater*(.8+.4*mid),vec3(.55,.66,.74),glance*.8),wet);}
+if(wet>0.){float glance=pow(1.-max(normalize(cameraPosition-vAt).y,0.),4.);ink=mix(ink,uWater*(.8+.4*mid),wet);ink=glaze(ink,vec3(.55,.66,.74),glance*.8*wet);}
 bend+=(1.-wet*.8)*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
 `
 /** Heights around a castle from its .dem: gives height(x, z) above level 0. */
@@ -154,41 +194,70 @@ export function raise(castle,buffer){
   return {ground,around:data?.around,sheets:[...kit.sheets.values()].filter(s=>s.n),count:kit.count()}
 }
 
+/** The level of the largest still water of a castle and the box around it, or null. */
+function poolOf(sheets,sea,around,ground,reach){
+  if(sea)return {y:sea.y,box:new T.Box3(new T.Vector3(-3000,sea.y,-3000),new T.Vector3(3000,sea.y,3000))}
+  const levels=new Map(),v=new T.Vector3()
+  for(const s of sheets)for(let i=0;i<s.n;i+=3)if(s.colour[i*4+3]===WATER){
+    const a=s.at,k=i*3,size=Math.abs((a[k+3]-a[k])*(a[k+8]-a[k+2])-(a[k+6]-a[k])*(a[k+5]-a[k+2])),y=Math.round(a[k+1]*10)/10,l=levels.get(y)||{y:a[k+1],size:0,box:new T.Box3()}
+    l.size+=size;for(let j=0;j<9;j+=3)l.box.expandByPoint(v.set(a[k+j],a[k+j+1],a[k+j+2]));levels.set(y,l)
+  }
+  // Moats of a survey are painted on the land.
+  const wet=around?.areas.filter(([kind])=>kind===1).map(([,rings])=>rings)||[],step=Math.max(3,reach/45)
+  if(wet.length)for(let x=-reach*1.5;x<reach*1.5;x+=step)for(let z=-reach*1.5;z<reach*1.5;z+=step)if(wet.some(rings=>rings.reduce((odd,ring)=>odd!==within(ring,x,z),false))){
+    const y=ground(x,z),key=Math.round(y*2)/2,l=levels.get(key)||{y,size:0,box:new T.Box3()}
+    l.size+=step*step;l.box.expandByPoint(v.set(x,y,z));levels.set(key,l)
+  }
+  return [...levels.values()].sort((a,b)=>b.size-a.size).find(l=>l.size>200)||null
+}
 export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   const {ground,sheets,around}=raise(castle,buffer),reach=castle.reach||150
   const renderer=new T.WebGLRenderer({antialias:true,stencil:true,powerPreference:'high-performance'}),canvas=renderer.domElement
   renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=castle.bright||.98
   host.append(canvas);canvas.tabIndex=0
-  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1.5,1,30000),air=castle.air||['#8fb4d6','#dfe3dd']
-  scene.fog=new T.FogExp2(air[1],castle.haze||.000115)
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1.5,1,30000)
+  // The haze itself is painted by the materials; this only switches it on.
+  scene.fog=new T.FogExp2('#dfe3dd',castle.haze||.000115)
   const heights=new T.WebGLRenderTarget(MAP,MAP,{type:T.HalfFloatType,format:T.RedFormat,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true})
-  const field=castle.field||[0,0,reach*2,reach*2],uniforms={uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({...soil,...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null},...castle.fade&&{uFade:{value:new T.Vector2(...castle.fade)}}}
+  const field=castle.field||[0,0,reach*2,reach*2],feet=heights.clone(),still=new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:small?0:4}),way=new T.Vector3(),colours=Object.fromEntries(['uHigh','uLow','uGlow','uCloud','uCloudShade'].map(n=>[n,{value:new T.Color()}])),light={...colours,uSun:{value:way},uStars:{value:0}}
+  const uniforms={...light,uHaze:{value:new T.Vector3()},uLamps:{value:0},uFeet:{value:feet.texture},uMirror:{value:still.texture},uStill:{value:new T.Vector4()},uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({...soil,...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null},...castle.fade&&{uFade:{value:new T.Vector2(...castle.fade)}}}
   const keep=[],own=x=>{keep.push(x);return x}
   if(around){const t=own(new T.CanvasTexture(plan(around,small?1024:2048)));t.anisotropy=8;uniforms.uPlan.value=t}
 
-  // Light: a warm sun and the blue of the sky.
-  const [east,high]=castle.sun||[232,38],sun=new T.DirectionalLight('#fff0d6',3.1),way=new T.Vector3(),c=castle.shade||[0,0,reach*1.25]
-  // Bearing and height of the sun; some sights have a time of day of their own.
-  function setSun([from,up]=[east,high]){
-    if(way.w===from)return
-    way.set(Math.sin(from*rad)*Math.cos(up*rad),Math.sin(up*rad),-Math.cos(from*rad)*Math.cos(up*rad));way.w=from
-    sun.position.set(c[0],0,c[1]).addScaledVector(way,900);dirty=true
+  // Light by time of day, see src/daylight.js: sun or moon, and the sky. castle.sun, air and haze belong to the day.
+  const usual=castle.sun||[232,38],sun=new T.DirectionalLight(),around_=new T.HemisphereLight(),c=castle.shade||[0,0,reach*1.25]
+  const round_=n=>[...Array(n).keys()].map(i=>i*2*Math.PI/n),valley=Math.min(...[1,2,3].flatMap(k=>round_(12).map(a=>ground(c[0]+Math.sin(a)*reach*k,c[1]+Math.cos(a)*reach*k)))),foot=ground(c[0],c[1])
+  /** How high the hills stand in a direction, in degrees. A low sun has to come over them. */
+  const hills=from=>Math.max(...[1.6,2.2,3,4,5,6.5].map(k=>Math.atan2(ground(c[0]+Math.sin(from*rad)*reach*k,c[1]-Math.cos(from*rad)*reach*k)-foot,reach*k)/rad))
+  let time='day',given=null
+  const dim={value:1}
+  function setTime(id,own=given){
+    const day=id==='day',now=daylight(id,{from:castle.home[1],usual:own||usual,hills})
+    time=id;given=own
+    way.set(...now.way);sun.position.set(c[0],0,c[1]).addScaledVector(way,900);sun.color.set(now.sun);sun.intensity=now.strong
+    around_.color.set(now.sky);around_.groundColor.set(now.earth);around_.intensity=now.fill
+    for(const [n,colour] of [['uHigh',day&&castle.air?.[0]||now.high],['uLow',day&&castle.air?.[1]||now.low],['uGlow',now.glow],['uCloud',now.cloud],['uCloudShade',now.cloudShade]])colours[n].value.set(colour)
+    light.uStars.value=now.stars;uniforms.uLamps.value=now.lit;dim.value=1-now.lit*.8;uniforms.uHaze.value.set((castle.haze||.000115)*1.5*now.haze,now.mist*.0007,valley)
+    dirty=true
   }
+  /** The sun of a sight, [bearing, height], or none. It counts by day. */
+  const setSun=own=>{if((own||null)!==given)setTime(time,own||null)}
   let dirty=true
-  setSun();sun.target.position.set(c[0],0,c[1]);sun.castShadow=true
-  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:1500});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12
-  scene.add(sun,sun.target,new T.HemisphereLight('#c4d3e2','#a8957a',2.1))
-  const dome=new T.Mesh(own(new T.SphereGeometry(24000,24,16)),own(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{a:{value:new T.Color(air[0])},b:{value:new T.Color(air[1])},s:{value:way}},vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform vec3 a,b,s;${noise}void main(){vec3 d=normalize(v);float h=max(d.y,0.);vec3 k=mix(b,a,1.-exp(-h*4.2));vec2 q=d.xz/(h+.16);float w=smoothstep(.56,.82,cloud(q*.85+3.))*smoothstep(.0,.12,h);k=mix(k,vec3(1.),w*.55);k+=vec3(1.,.8,.5)*pow(max(dot(d,s),0.),9.)*.12;gl_FragColor=vec4(k,1.);
+  setTime('day');sun.target.position.set(c[0],0,c[1]);sun.castShadow=true
+  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:1500});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12;sun.shadow.radius=small?1.4:2.2
+  scene.add(sun,sun.target,around_)
+  const dome=new T.Mesh(own(new T.SphereGeometry(24000,24,16)),own(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:light,vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform vec3 uHigh,uLow,uGlow,uSun,uCloud,uCloudShade;uniform float uStars;${noise}${airs}${heavens}
+void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uCloud,uCloudShade,uStars),1.);
 #include <colorspace_fragment>
 }`})))
   dome.renderOrder=-6;scene.add(dome)
 
   // The castle.
   const clip=new T.Plane(new T.Vector3(-1,0,0),0),clips=[clip],group=new T.Group();scene.add(group)
-  const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:masonry}
+  const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:masonry,after:leafy+glowing}
   parts.head+='attribute vec2 wall;'
-  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true})),earth=own(painted(uniforms,{head:'',vertex:'',paint:land}))
+  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'})),earth=own(painted(uniforms,{head:'',vertex:'',paint:land,after:wave}))
   earth.onBeforeCompile=(old=>s=>{old(s);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uGrass,uDry,uSoil,uRock,uTree,uPath,uWater;uniform float uFields,uAround;uniform sampler2D uPlan;')})(earth.onBeforeCompile)
   inner.side=T.DoubleSide
   // Marks: 128 a room, 64 stone; the six bits below count.
@@ -199,13 +268,14 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   const tally=(geometry,order,room)=>[room?back:back7,room?front:front7].map(m=>{const mesh=new T.Mesh(geometry,m);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);return mesh})
   const sheet=new T.PlaneGeometry(60000,60000);own(sheet)
   const fill=(order,func,ref,mask,colour)=>{
-    const material=own(colour?new T.ShaderMaterial({side:T.DoubleSide,depthTest:false,uniforms:{ink:{value:new T.Color(colour[0])},line:{value:new T.Color(colour[1])},across:{value:new T.Vector3(0,0,1)}},vertexShader:'varying vec3 v;void main(){vec4 p=modelMatrix*vec4(position,1.);v=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`varying vec3 v;uniform vec3 ink,line,across;${noise}void main(){vec2 p=vec2(dot(v,across),v.y);float w=fwidth(p.x+p.y),f=abs(fract((p.x+p.y)/${colour[2]})-.5)*${colour[2]},k=1.-smoothstep(.05,.05+w*1.4,f);k*=min(1.,.16/max(w,.02));vec3 c=ink*(.86+.28*cloud(p*.7));${colour[3]||''}gl_FragColor=vec4(mix(c,line,k*.5),1.);
+    const material=own(colour?new T.ShaderMaterial({side:T.DoubleSide,depthTest:false,uniforms:{ink:{value:new T.Color(colour[0])},line:{value:new T.Color(colour[1])},across:{value:new T.Vector3(0,0,1)},dim},vertexShader:'varying vec3 v;void main(){vec4 p=modelMatrix*vec4(position,1.);v=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`varying vec3 v;uniform vec3 ink,line,across;uniform float dim;${noise}void main(){vec2 p=vec2(dot(v,across),v.y);float w=fwidth(p.x+p.y),f=abs(fract((p.x+p.y)/${colour[2]})-.5)*${colour[2]},k=1.-smoothstep(.05,.05+w*1.4,f);k*=min(1.,.16/max(w,.02));vec3 c=ink*(.86+.28*cloud(p*.7));${colour[3]||''}gl_FragColor=vec4(mix(c,line,k*.5)*dim,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`}):new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,depthTest:false,side:T.DoubleSide}))
     Object.assign(material,{stencilWrite:true,stencilRef:ref,stencilFunc:func,stencilFuncMask:mask,stencilWriteMask:255,stencilFail:T.KeepStencilOp,stencilZFail:T.KeepStencilOp,stencilZPass:T.ReplaceStencilOp})
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
+  const pool=!small&&poolOf(sheets,castle.sea,around,ground,reach)
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
     add('position',s.at,3);add('normal',s.normal,4,true);add('wall',s.uv,2);add('ink',s.colour,4,true)
@@ -244,9 +314,9 @@ vec2 p=vAt.xz,s=p*.045+cloud(p*.012)*2.;float swell=soft(s*vec2(1.,2.2)),chop=so
 vec3 up=normalize(vec3((swell-.5)*.05+(chop-.5)*.16*calm+(fine_-.5)*.2*(1.-smoothstep(30.,220.,d)),1.,(soft(s.yx+5.)-.5)*.05+(soft(p.yx*vec2(.4,.55)+9.)-.5)*.16*calm+(soft(p*2.3+3.)-.5)*.14*(1.-smoothstep(30.,220.,d))));
 vec3 ink=uTree*(.8+.16*cloud(p*.006)+.22*(swell-.5)+.3*(chop-.5)*calm);
 float glance=.04+.96*pow(1.-max(dot(eye,up),0.),4.5);vec3 back=reflect(-eye,up);
-ink=mix(ink,mix(vec3(.6,.68,.74),vec3(.3,.44,.6),clamp(back.y*1.6,0.,1.)),min(.85,glance));
-float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.9,.72)*(pow(glow,40.)*.09+pow(glow,260.)*near_*smoothstep(.5,.8,soft(p*3.1))*1.2);bend+=up-vec3(0.,1.,0.);`}))
-    water.onBeforeCompile=(old=>s=>{old(s);s.uniforms.uTree={value:new T.Color(castle.sea.ink||'#3f6470')};s.uniforms.uSun={value:way};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uTree,uSun;')})(water.onBeforeCompile);water.customProgramCacheKey=()=>'sea'+(castle.fade?'f':'')
+ink=glaze(ink,vec3(0.),min(.85,glance));
+float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.9,.72)*(pow(glow,40.)*.09+pow(glow,260.)*near_*smoothstep(.5,.8,soft(p*3.1))*1.2)*(1.-uLamps);bend+=up-vec3(0.,1.,0.);`,after:wave}))
+    water.onBeforeCompile=(old=>s=>{old(s);s.uniforms.uTree={value:new T.Color(castle.sea.ink||'#3f6470')};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uTree;')})(water.onBeforeCompile);water.customProgramCacheKey=()=>'sea'+(castle.fade?'f':'')
     const mesh=new T.Mesh(g,water);mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.userData.sea=true;scene.add(mesh);field_.userData.sea=mesh
   }
   const depth=new T.Mesh(sheet,own(new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,depthFunc:T.AlwaysDepth}))),wipe=new T.Mesh(sheet,own(new T.ShaderMaterial({colorWrite:false,side:T.DoubleSide,depthFunc:T.AlwaysDepth,vertexShader:'void main(){gl_Position=vec4(sign(position.xy),1.,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(0.);}'})))
@@ -263,10 +333,32 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     for(const m of hide)m.visible=false
     if(field_.userData.sea)field_.userData.sea.visible=false
     dome.visible=cutting.visible=false;scene.overrideMaterial=tallness;renderer.toneMapping=T.NoToneMapping;renderer.shadowMap.enabled=false
-    renderer.setClearColor(0,1);renderer.setRenderTarget(heights);renderer.clear();renderer.render(scene,above);renderer.setRenderTarget(null)
+    renderer.setClearColor(0,1);renderer.setRenderTarget(heights);renderer.clear();renderer.render(scene,above)
+    // The lamps at night stand on the ground.
+    if(uniforms.uLamps.value>.8){group.visible=false;renderer.setRenderTarget(feet);renderer.clear();renderer.render(scene,above);group.visible=true}
+    renderer.setRenderTarget(null)
     ;[scene.overrideMaterial,dome.visible,cutting.visible,renderer.toneMapping]=old;renderer.shadowMap.enabled=shadows
     for(const m of hide)m.visible=true
     if(field_.userData.sea)field_.userData.sea.visible=true
+  }
+
+  // Still water mirrors the castle: a second, smaller picture from below its surface. Phones only see the sky in it.
+  const under=new T.PerspectiveCamera(),view_=new T.Matrix4(),seen_=new T.Frustum(),plane=new T.Plane(),low=new T.Vector4(),corner=new T.Vector4(),glance=new T.Vector3()
+  function reflect_(){
+    uniforms.uStill.value.z=0
+    if(!pool||section||camera.position.y-pool.y>700||!seen_.setFromProjectionMatrix(view_.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)).intersectsBox(pool.box))return
+    const w=canvas.width>>1,h=canvas.height>>1
+    if(still.width!==w||still.height!==h)still.setSize(w,h)
+    camera.getWorldDirection(glance)
+    under.position.copy(camera.position);under.position.y=2*pool.y-camera.position.y;glance.y*=-1;under.lookAt(glance.add(under.position));under.updateMatrixWorld()
+    // Nothing below the water is drawn: the near plane of the picture lies on it.
+    const p=under.projectionMatrix.copy(camera.projectionMatrix),e=p.elements
+    plane.set(glance.set(0,1,0),-pool.y-.06).applyMatrix4(under.matrixWorldInverse);low.set(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant)
+    corner.set((Math.sign(low.x)+e[8])/e[0],(Math.sign(low.y)+e[9])/e[5],-1,(1+e[10])/e[14]);low.multiplyScalar(2/low.dot(corner));e[2]=low.x;e[6]=low.y;e[10]=low.z+1;e[14]=low.w
+    under.projectionMatrixInverse.copy(p).invert()
+    const sky_=dome.visible;dome.visible=false;lit.visible=false;uniforms.uMirror.value=null
+    renderer.setClearColor(0,0);renderer.setRenderTarget(still);renderer.clear();renderer.render(scene,under);renderer.setRenderTarget(null)
+    dome.visible=sky_;lit.visible=true;uniforms.uMirror.value=still.texture;uniforms.uStill.value.set(pool.y,0,1/canvas.width,1/canvas.height)
   }
 
   const controls=new OrbitControls(camera,canvas);Object.assign(controls,{enableDamping:true,dampingFactor:.09,minDistance:6,maxDistance:castle.farthest||1500,maxPolarAngle:Math.PI*.497,zoomToCursor:false,screenSpacePanning:false})
@@ -347,6 +439,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     // From behind the cut there is nothing to fill.
     if(section)cutting.visible=clip.distanceToPoint(camera.position)<0
     if(dirty){survey();renderer.shadowMap.needsUpdate=true;dirty=false}
+    camera.updateMatrixWorld();reflect_()
     renderer.render(scene,camera);onMove?.()
   }
   function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,small?1.75:2));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();ask()}
@@ -354,7 +447,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
   shown();look(castle.home,true)
   const spot=new T.Vector3()
   return {
-    canvas,castle,look,setYear,setCut,select,names,setSun,ask,paint,get chosen(){return chosen},get triangles(){return renderer.info.render.triangles},
+    canvas,castle,look,setYear,setCut,select,names,setSun,setTime:id=>{setTime(id);ask()},get time(){return time},ask,paint,get chosen(){return chosen},get triangles(){return renderer.info.render.triangles},
     /** Where a place is on the picture, or null behind the eye. */
     place(p){spot.set(...p).project(camera);return spot.z>1?null:[(spot.x+1)/2*host.clientWidth,(1-spot.y)/2*host.clientHeight,camera.position.distanceTo(new T.Vector3(...p))]},
     zoom(by){const v=camera.position.clone().sub(controls.target);v.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*by)));camera.position.copy(controls.target).add(v);controls.update();ask()},
@@ -371,6 +464,6 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     parts:()=>({scene,camera,renderer,ground,solid:[stone,inner,earth,...field_.userData.sea?[field_.userData.sea.material]:[]],dome,water:castle.sea?.y??-1e9}),
     /** Stops drawing while the page is hidden. */
     show(on){seen=on;if(on)ask()},
-    dispose(){seen=false;cancelAnimationFrame(asked);watch.disconnect();controls.dispose();heights.dispose();sun.shadow.map?.dispose();for(const x of keep)x.dispose();for(const m of [...lit.children])m.geometry.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
+    dispose(){seen=false;cancelAnimationFrame(asked);watch.disconnect();controls.dispose();heights.dispose();feet.dispose();still.dispose();sun.shadow.map?.dispose();for(const x of keep)x.dispose();for(const m of [...lit.children])m.geometry.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}
   }
 }
