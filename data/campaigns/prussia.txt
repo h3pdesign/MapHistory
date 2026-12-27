@@ -17,10 +17,10 @@ O a 1237-1240 | Along the lagoon | Am Haff entlang | 1239 | 1239 | Elbing 19.405
 O a 1255 | Ottokar of Bohemia | Ottokar von Böhmen | winter 1254–1255 | Winter 1254–1255 | Elbing 19.405,54.156; Balga 19.97,54.55; Königsberg 20.51,54.71
 O a 1277-1283 | Against the Sudovians | Gegen die Sudauer | 1277–1283 | 1277–1283 | Königsberg 20.51,54.71; Wehlau 21.23,54.62; Angerburg 21.74,54.21; Sudovia 22.6,54.15
 
-= grunwald | 1410 | 19.7,53.5,34 | 1410 Grunwald | 1410 Tannenberg
-L a | Jagiełło and Vytautas | Jagiełło und Witold | July 1410 | Juli 1410 | Czerwińsk 20.31,52.4; Lautenburg 19.9,53.24; Kauernik 19.55,53.39; Gilgenburg 19.92,53.45; Grunwald 20.095,53.485
-O a | Ulrich von Jungingen | Ulrich von Jungingen | July 1410 | Juli 1410 | Schwetz 18.45,53.41; Kauernik 19.55,53.39; Löbau 19.75,53.51; Grunwald 20.095,53.485
-L a | March on Marienburg | Zug zur Marienburg | July–September 1410 | Juli–September 1410 | Grunwald 20.095,53.485; Hohenstein 20.28,53.58; Osterode 19.965,53.7; Christburg 19.35,53.921; Marienburg 19.028,54.04
+= grunwald | 1410 | 19.7,53.5,34 | 1410 Tannenberg (Grunwald) | 1410 Tannenberg
+L a | Jagiełło and Vytautas | Jagiełło und Witold | July 1410 | Juli 1410 | Czerwińsk 20.31,52.4; Lautenburg 19.9,53.24; Kauernik 19.55,53.39; Gilgenburg 19.92,53.45; Tannenberg 20.095,53.485
+O a | Ulrich von Jungingen | Ulrich von Jungingen | July 1410 | Juli 1410 | Schwetz 18.45,53.41; Kauernik 19.55,53.39; Löbau 19.75,53.51; Tannenberg 20.095,53.485
+L a | March on Marienburg | Zug zur Marienburg | July–September 1410 | Juli–September 1410 | Tannenberg 20.095,53.485; Hohenstein 20.28,53.58; Osterode 19.965,53.7; Christburg 19.35,53.921; Marienburg 19.028,54.04
 O a | Heinrich von Plauen | Heinrich von Plauen | July 1410 | Juli 1410 | Schwetz 18.45,53.41; Marienwerder 18.93,53.735; Marienburg 19.028,54.04
 
 = elector1656 | 1656 | 19,53.2,20 | 1656 Warsaw | 1656 Warschau

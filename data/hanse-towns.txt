@@ -18,9 +18,9 @@
 1|N|Deventer|Deventer|||6.16,52.252|Q26296883|1417|774|1123
 1|N|Kampen|Kampen|||5.917,52.559|Q10014|3541|1227|1230
 1|N|Zwolle|Zwolle|||6.093,52.512|Q793|8866|1040|1230
-1|O|Elbląg|Elbing||Elbląg|19.396,54.158|Q104712|1750|1236|1246
+1|O|Elbing|Elbing|Elbląg|Elbląg|19.396,54.158|Q104712|1750|1236|1246
 1|O|Königsberg|Königsberg|Kaliningrad|Kaliningrad|20.511,54.709|Q4120832|3911|1255|1286
-1|O|Toruń|Thorn||Toruń|18.605,53.01|Q47554|7696||1236
+1|O|Thorn|Thorn|Toruń|Toruń|18.605,53.01|Q47554|7696||1236
 1|P|Breslau|Breslau|Wrocław|Wrocław|17.033,51.109|Q1799|981||1241
 1|P|Kraków|Krakau||Kraków|19.937,50.062|Q31487|4015||1257
 1|S|Kalmar|Kalmar|||16.366,56.664|Q26345|||
@@ -59,8 +59,8 @@
 2|N|Roermond|Roermond|||5.986,51.196|Q9783|6477|1130|1224
 2|N|Stavoren|Stavoren|||5.359,52.883|Q504867|7356||1068
 2|N|Zutphen|Zutphen|||6.195,52.141|Q109535|8853||1191
-2|O|Braniewo|Braunsberg||Braniewo|19.824,54.382|Q160814|941|1240|1254
-2|O|Chełmno|Kulm||Chełmno|18.424,53.349|Q161962|4135|966|1233
+2|O|Braunsberg|Braunsberg|Braniewo|Braniewo|19.824,54.382|Q160814|941|1240|1254
+2|O|Kulm|Kulm|Chełmno|Chełmno|18.424,53.349|Q161962|4135|966|1233
 2|R|Duisburg|Duisburg|||6.761,51.435|Q2100|1611|883|1145
 2|R|Neuss|Neuss|||6.693,51.198|Q2948|5304||1190
 2|R|Wesel|Wesel|||6.612,51.657|Q4011|8345|719|1241

@@ -1,4 +1,5 @@
 import {areaGroups,areas,closest,covering,maps,overviewOf,related,themeFor} from './maps.js'
+import {renamed} from './renamedEvents.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {platesOf} from './plates.js'
@@ -1469,6 +1470,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // An event with its card, on the map of its own theme if the link names no other.
   // years limits the timeline around it, zoom brings the map closer.
   async function openEvent(key,id,years,zoom){
+    key=renamed[key]||key
     const row=(await records().catch(()=>null))?.find(r=>r[0]+' '+r[9]===key)
     if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row),years)
     else if(!scope.length)await enter()
