@@ -469,7 +469,7 @@ export const cities=[
   {id:'melbourne',region:'australia',name:['Melbourne','Melbourne'],view:[144.965,-37.815,2600],box:[144.906,-37.855,145.02,-37.775],span:[1837,2026],usual:1900},
   {id:'philadelphia',region:'northamerica',name:['Philadelphia','Philadelphia'],view:[-75.155,39.95,2800],box:[-75.219,39.917,-75.101,39.989],span:[1682,2026],usual:1790},
   {id:'chicago',region:'northamerica',name:['Chicago','Chicago'],view:[-87.63,41.878,2300],box:[-87.698,41.826,-87.566,41.934],span:[1803,2026],usual:1900},
-  {id:'montreal',region:'northamerica',name:['Montreal','Montreal'],old:[[1705,'Ville-Marie','Ville-Marie']],view:[-73.558,45.505,3400],box:[-73.618,45.471,-73.502,45.543],span:[1642,2026],usual:1760},
+  {id:'villemarie',region:'northamerica',name:['Montreal','Montreal'],old:[[1705,'Ville-Marie','Ville-Marie']],view:[-73.558,45.505,3400],box:[-73.618,45.471,-73.502,45.543],span:[1642,2026],usual:1760},
   {id:'ottawa',region:'northamerica',name:['Ottawa','Ottawa'],old:[[1855,'Bytown','Bytown']],view:[-75.7,45.423,3400],box:[-75.748,45.393,-75.646,45.451],span:[1827,2026],usual:1916},
   {id:'quebec',region:'northamerica',name:['Quebec','Quebec'],view:[-71.209,46.8115,6000],box:[-71.258,46.785,-71.166,46.839],span:[1608,2026],usual:1759},
   {id:'tokyo',region:'fareast',name:['Tokyo','Tokio'],old:[[1868,'Edo','Edo']],view:[139.765,35.685,2200],box:[139.689,35.64,139.821,35.73],span:[1457,2026],usual:1850},
