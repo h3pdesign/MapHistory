@@ -1,6 +1,6 @@
 # Tanks, guns and soldiers
 
-The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 250 tanks and armoured cars from 1914 to the Leopard 2, 150 guns and engines of war since antiquity, 76 torpedoes, bombs and shells and 110 units of soldiers: the Greek world, Rome, the ancient East and the other enemies of both, warriors and soldiers from the first caliphs to Charles XII, and the armies from the Seven Years' War to the war in Afghanistan of the 1980s. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `ancient`, `medieval`, `foot` and `horse`, for the weapons `torpedo`, `mine`, `bomb`, `rocket` and `shell`, the parts `ships`, `arms`, `ordnance` and `units`.
+The register [Ships, vehicles and armies](https://orbiseum.com/#ships) holds, besides the [ships](ships.md), 250 tanks and armoured cars from 1914 to the Leopard 2, 150 guns and engines of war since antiquity, 76 torpedoes, bombs and shells and 110 units of soldiers: the Greek world, Rome, the ancient East and the other enemies of both, warriors and soldiers from the first caliphs to Charles XII, and the armies from the Seven Years' War to the war in Afghanistan of the 1980s. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `ancient`, `medieval`, `foot` and `horse`, for the weapons `torpedo`, `mine`, `bomb`, `rocket` and `shell`, the parts `ships`, `arms`, `ordnance` and `units`.
 
 ## Files
 
@@ -83,7 +83,7 @@ In the 3D view of a land battle each battery stands on the terrain as a small gu
 
 ## The armies compared
 
-[`#armies`](https://h3pdesign.github.io/MapHistory/#armies) sets the armies of four wars side by side, like the [navies](ships.md#the-navies-compared): strength, soldiers and weapons from the register, 59 land battles, 87 generals and the dead. `?war=1`, `2`, `seven` or `napoleon` opens a war.
+[`#armies`](https://orbiseum.com/#armies) sets the armies of four wars side by side, like the [navies](ships.md#the-navies-compared): strength, soldiers and weapons from the register, 59 land battles, 87 generals and the dead. `?war=1`, `2`, `seven` or `napoleon` opens a war.
 
 | File in `src` | What it holds |
 | --- | --- |
