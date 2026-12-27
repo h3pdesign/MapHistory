@@ -10,6 +10,7 @@ import {range,hemp} from './shipParts.js'
 import {partsOf,person,wales,clinker,bulwark,breaks,ports,stern,beak,shrouds,mast as mastOf,sailRopes,edgeRopes,deckWork,steeringOar,oars as oarsAlong} from './sailModels.js'
 import {linerModel} from './linerModels.js'
 import {steamers} from './steamerModels.js'
+import {named,start} from './partMarks.js'
 
 // Models of the ships of the expeditions for the ships register. They are built from what the drawings in src/ships.js
 // say (hull, bands, ports, masts, sails, funnels, flags), so a new vessel there gets its model by itself. `sizes` holds
@@ -176,6 +177,7 @@ function flagAt(kit,[x,y,z],size,map,pole){
   kit.using({kind:CLOTH,colour:[1,1,1]},()=>kit.sheet(16,6,(u,v)=>[x-.99*u*size*1.5,y-v*size-u*u*size*.16,z-.12*u*size*1.5+Math.sin(u*7.5)*size*.13*u],map))
   if(pole)kit.using({kind:WOOD,colour:pine},()=>kit.spar([x,y-pole,z],[x,y+.12*size,z],Math.max(.025,size*.035)))
 }
+funnel=named('funnel',funnel);shipsBoat=named('boat',shipsBoat);flagAt=named('flag',flagAt)
 function funnel(kit,x,y0,y1,l,w,{colour='#d9b45a',top='#22201f',band,rake=0}){
   const h=y1-y0,lean=-rake*h,part=(a,b,style,more=0)=>kit.using({kind:PAINT,colour:tint(style)},()=>kit.tube(x+lean*a,0,l/2+more,w/2+more,y0+h*a,y0+h*b,{lid:false,lean:lean*(b-a),n:28}))
   part(0,.8,colour);part(.8,1,top,.02);if(band)part(.5,.66,band,.03)
@@ -197,6 +199,7 @@ function sailing(kit,look,id,size){
   const wide=w=>Math.min(w*k*1.42,B*(form.yards||2.5))
   // Bowsprit with jib-boom
   let tip=null
+  start('bowsprit')
   if(sprit){
     const from=[hull.X1-L*.07,hull.top(.95)-.2,0];tip=[at(sprit[0])+L*.04,Math.max(bow[1]+L*.02,hull.top(1)+(deckPx(168)-sprit[1])*k*.62),0]
     const mid=from.map((a,i)=>mix(a,tip[i],.6));kit.using({kind:WOOD,colour:pine},()=>{kit.spar(from,mid,thick*1.15,thick*.95);kit.spar(from.map((a,i)=>mix(a,tip[i],.5)+(i===1?thick:0)),[tip[0],tip[1]+thick,0],thick*.6,thick*.32)})
@@ -204,6 +207,7 @@ function sailing(kit,look,id,size){
     // The low sail of older ships under the bowsprit
     if(build==='carrack'||build==='galleon'){const x=mix(from[0],tip[0],.72),y=mix(from[1],tip[1],.72);squareSail(kit,x-.3,y-L*.012,y-L*.09,B*.95,B*.95,{colour:shade,belly:.2,yard:thick*.5})}
   }
+  start('mast')
   // Masts, sails and rigging
   const old=/round|caravel|carrack|galleon/.test(build)&&id!=='lineship',{cord}=partsOf(kit)
   const heads=masts.map(m=>[at(m.x)-(m.rake||0)*k,Y(m.x,m.top),0])
@@ -250,10 +254,12 @@ function sailing(kit,look,id,size){
     }
   })
   // Headsails
+  start('bowsprit')
   if(sprit&&tip)for(let i=0;i<jibs;i++){
     const [hx,hy]=heads.at(-1),base=deckAt(at(lead.x)),reach=tip[0]-hx,head=[hx+reach*.06*(i+1),mix(base,hy,.86-i*.17),0],tack=[tip[0]-reach*.2*i-.2,tip[1]+.15-i*L*.004,0],a=u=>head.map((q,j)=>mix(q,tack[j],u))
     plainSail(kit,[a(.04),a(.97),head,[hx+reach*(.36-i*.1),Math.max(hull.h1,base)+L*.035,reach*.1]],{colour:lead.jib?tint(lead.jib):shade,belly:.06});kit.line(head,tack,rope)
   }
+  start('deck')
   for(const f of funnels){const x=at(f.x);funnel(kit,x,deckAt(x),deckAt(x)+(f.h||26)*k*.82,f.w*k*.95,f.w*k*.95,f)}
   fittings(kit,hull,{build,masts:masts.map(m=>at(m.x)),funnels:funnels.map(f=>at(f.x)),id,castle:build==='carrack'||build==='galleon'||build==='caravel',head:!!sprit,forms:form,spec})
   // Flags
@@ -349,6 +355,7 @@ function longship(kit,{beast,shields:guard,wide=1,colour='#7a4c28',sail='#f3e7cd
 function galley(kit,{colour='#6d3f20',stripe='#b3382a',eye,horse,sail='#f6edd6',mark,banks=2,top},id,size){
   const hull=hullOf(kit,{...drawn.galley,colour,bands:[[2,3.2,stripe]]},size,{vh:.34,entry:.36,full:1.8,transom:0,home:0,draught:.05}),{L,B}=hull,x=hull.at(104),y=hull.deckAt(0)
   mastWithSquare(kit,hull,x,L*.43,78*hull.k*.72,{colour:tint(sail),map:mark?MARKED:PLAIN,bottom:y+L*.09,r:L*.005+.05})
+  start('oar')
   // Outrigger and oars in banks
   for(const side of [1,-1])kit.using({kind:WOOD,colour:tint(colour)},()=>{for(let i=0;i<13;i++){const q=mix(-L*.33,L*.3,i/12),w=hull.half(hull.s(q),y);kit.spar([q,y*.7,side*w],[q,y+.25,side*(w+B*.13)],.05)}kit.bar([-.34,-.2,0,.2,.32].map(q=>[q*L,y+.28,side*(hull.half(q+.5,y)+B*.13)]),.09,6)})
   const n=banks>2?24:14;for(let b=0;b<banks;b++)oarsAlong(kit,hull,-L*.32+b*.35,L*.29+b*.35,n,{long:B*(.95-b*.1),y:y*(1-.24*b),colour:b?'#c79c62':'#e2bd82',seat:y-.05,men:b?undefined:i=>({coat:['#d9cfb2','#c9b78a','#b98a62'][i%3],legs:'#c58f68'})})
@@ -358,8 +365,10 @@ function galley(kit,{colour='#6d3f20',stripe='#b3382a',eye,horse,sail='#f6edd6',
     if(horse){const a=hull.X1-.1,b=hull.h1;kit.using({colour:tint('#a3702f')},()=>{kit.bar([[a,b-.5,0],[a+L*.012,b+L*.03,0],[a+L*.008,b+L*.058,0]],u=>L*.0125*(1.2-.45*u),8);kit.bar([[a+L*.004,b+L*.062,0],[a+L*.042,b+L*.044,0]],u=>L*.011*(1-.4*u),8);for(const s of [1,-1])kit.spar([a,b+L*.066,s*.1],[a-L*.004,b+L*.085,s*.14],.08,.01)})}
     else kit.bar([[hull.X1-.4,hull.h1-.4,0],[hull.X1+L*.008,hull.h1+L*.03,0],[hull.X1-L*.012,hull.h1+L*.045,0]],u=>L*.008*(1.1-.4*u),8)
   })
+  start('ram')
   // The ram at the waterline
   if(!horse||banks>2)kit.using({kind:METAL,colour:tint('#b0793a')},()=>{const a=hull.ends(.3)[1];for(const h of [.1,.35,.6])kit.spar([a-1.6,h,0],[a+L*.045,h*.6+.12,0],.2,.09)})
+  start('deck')
   if(eye)for(const s of [1,-1]){const p=hull.place(.925,hull.top(.92)*.55,s,.04),r=L*.012;kit.using({kind:PAINT,colour:tint('#f4efe2')},()=>kit.ball(...p,r*1.5,r*.8,.05));kit.using({kind:PAINT,colour:dark},()=>kit.ball(p[0],p[1],p[2]+s*.03,r*.55,r*.55,.05))}
   for(let i=0;i<(banks>2?14:9);i++)person(kit,mix(-L*.3,L*.36,i/(banks>2?13:8)),y+.03,(i%2?1:-1)*B*.07,['#8a2f22','#d9cfb2','#4a5a3a'][i%3],{hat:id==='phoenician'?'cap':'helmet',legs:'#c58f68',skirt:true,dir:1,arm:i%5===0})
   partsOf(kit).paint('#e0b545',()=>{for(let i=0;i<=4;i++)kit.bar(range(9,j=>{const a=(j/8-.5)*Math.PI;return [hull.X0+L*(.05+.0225*i),hull.deckAt(hull.X0+L*.1)+.42+1.3*Math.cos(a),B*.335*Math.sin(a)]}),.035,5)})

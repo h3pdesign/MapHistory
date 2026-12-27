@@ -1,6 +1,7 @@
 # Ships by class: Britain and the Commonwealth. For sisters that share type, size, crew and guns. Format as in data/kriegsmarine.txt, and besides:
 # ! country flag                    what the classes below belong to, may stand several times
 # + word | English | Deutsch        one more word for what became of a ship, beside `ends` in scripts/ships.mjs
+# ~Name | ...                      the address without a year belongs to a page outside the ships register, such as a tank
 # The keys of sources and yards count for this file only; data/navies/british-history.txt names a source of this file as british-key.
 @maj https://www.navypedia.org/ships/uk/brit_bb1_majestic.html Navypedia, Majestic class
 @can https://www.navypedia.org/ships/uk/brit_bb1_canopus.html Navypedia, Canopus class
@@ -295,7 +296,7 @@ Dasher | sunb | 1941-04-12 | 1942-07-01 | exp 1943-03-27
 rig Diesel engines, 16.5 knots | Dieselmotoren, 16,5 Knoten
 arms 3x4in;15x20mm aa;~16 planes
 ? The first escort carrier that the United States built for Britain | Der erste Geleitträger, den die Vereinigten Staaten für Großbritannien bauten
-Archer | sunb | 1939-12-14 | 1941-11-17 | sold 1945-03
+~Archer | sunb | 1939-12-14 | 1941-11-17 | sold 1945-03
 
 = carrier | activity42 | Escort carrier | Geleitträger | 156.1 x 20.2 | 375 | act
 rig Diesel engines, 18 knots | Dieselmotoren, 18 Knoten
@@ -365,3 +366,485 @@ arms 2x15in 1t2;8x4in 4t2;16x2pdr aa;20x20mm aa
 ? The last monitors. Two heavy guns to support landings | Die letzten Monitore. Zwei schwere Geschütze zur Unterstützung von Landungen
 Roberts | john | 1941-02-01 | 1941-10-27 | scrap 1965
 Abercrombie | vict | 1942-03-31 | 1943-05-05 | sold 1954
+
+# Cruisers
+@cbir https://www.navypedia.org/ships/uk/brit_cr_birmingham.htm Navypedia, Birmingham class
+@cbri https://www.navypedia.org/ships/uk/brit_cr_bristol.htm Navypedia, Bristol class
+@cdev https://www.navypedia.org/ships/uk/brit_cr_devonshire.htm Navypedia, Devonshire class of 1905
+@cwey https://www.navypedia.org/ships/uk/brit_cr_weymouth.htm Navypedia, Weymouth class
+@cmon https://www.navypedia.org/ships/uk/brit_cr_monmouth.htm Navypedia, Monmouth class
+@ccha https://www.navypedia.org/ships/uk/brit_cr_chatham.htm Navypedia, Chatham class
+@ccre https://www.navypedia.org/ships/uk/brit_cr_cressy.htm Navypedia, Cressy class
+@cdra https://www.navypedia.org/ships/uk/brit_cr_drake.htm Navypedia, Drake class
+@ceme https://www.navypedia.org/ships/uk/brit_cr_emerald.htm Navypedia, Emerald class
+@cdid https://www.navypedia.org/ships/uk/brit_cr_dido.htm Navypedia, Dido class
+@csou https://www.navypedia.org/ships/uk/brit_cr_southampton.htm Navypedia, Southampton class
+@cken https://www.navypedia.org/ships/uk/brit_cr_kent.htm Navypedia, Kent class
+@cfij https://www.navypedia.org/ships/uk/brit_cr_fiji.htm Navypedia, Fiji class
+@ccar https://www.navypedia.org/ships/uk/brit_cr_carlisle.htm Navypedia, Carlisle class
+@cabd https://www.navypedia.org/ships/uk/brit_crml_abdiel.htm Navypedia, Abdiel class
+@cdan https://www.navypedia.org/ships/uk/brit_cr_danae.htm Navypedia, Danae class
+@ccal https://www.navypedia.org/ships/uk/brit_cr_caledon.htm Navypedia, Caledon class
+@clea https://www.navypedia.org/ships/uk/brit_cr_leander.htm Navypedia, Leander class
+@chaw https://www.navypedia.org/ships/uk/brit_cr_hawkins.htm Navypedia, Hawkins class
+@clon https://www.navypedia.org/ships/uk/brit_cr_london.htm Navypedia, London class
+@cper https://www.navypedia.org/ships/uk/brit_cr_perth.htm Navypedia, Amphion class
+@cyor https://www.navypedia.org/ships/uk/brit_cr_york.htm Navypedia, York
+@cbel https://www.navypedia.org/ships/uk/brit_cr_bellona.htm Navypedia, Bellona class
+@ccer https://www.navypedia.org/ships/uk/brit_cr_ceres.htm Navypedia, Ceres class
+@cedi https://www.navypedia.org/ships/uk/brit_cr_edinburgh.htm Navypedia, Edinburgh class
+@cswi https://www.navypedia.org/ships/uk/brit_cr_swiftsure.htm Navypedia, Swiftsure class
+@cact https://www.navypedia.org/ships/uk/brit_cr_active.htm Navypedia, Active class
+@care https://www.navypedia.org/ships/uk/brit_cr_arethusa.htm Navypedia, Arethusa class of 1935
+@car1 https://www.navypedia.org/ships/uk/brit_cr_arethusa_1.htm Navypedia, Arethusa class of 1914
+@ccam https://www.navypedia.org/ships/uk/brit_cr_cambrian.htm Navypedia, Cambrian class
+@cblo https://www.navypedia.org/ships/uk/brit_cr_blonde.htm Navypedia, Blonde class
+@cpat https://www.navypedia.org/ships/uk/brit_cr_pathfinder.htm Navypedia, Pathfinder class
+@cpel https://www.navypedia.org/ships/uk/brit_cr_pelorus.htm Navypedia, Pelorus class
+@carr https://www.navypedia.org/ships/uk/brit_cr_arrogant.htm Navypedia, Arrogant class
+@cwar https://www.navypedia.org/ships/uk/brit_cr_warrior.htm Navypedia, Warrior class
+@cboa https://www.navypedia.org/ships/uk/brit_cr_boadicea.htm Navypedia, Boadicea class
+@cclp https://www.navypedia.org/ships/uk/brit_cr_calliope.htm Navypedia, Calliope class
+@ccrl https://www.navypedia.org/ships/uk/brit_cr_caroline.htm Navypedia, Caroline class
+@cast https://www.navypedia.org/ships/uk/brit_cr_astraea.htm Navypedia, Astraea class
+@chig https://www.historyofwar.org/articles/weapons_highflyer_class_cruisers.html History of War, Highflyer class
+@cman https://www.naval-history.net/xGM-Chrono-06CL-Manchester.htm Naval-History.Net, HMS Manchester
+@cadv https://www.naval-history.net/xGM-Chrono-07ML-HMS_Adventure.htm Naval-History.Net, HMS Adventure
+
+% shee | Sheerness, dockyard | Sheerness, Marinewerft
+% scot | Greenock, Scotts | Greenock, Scotts
+% hawt | Hebburn, Hawthorn Leslie | Hebburn, Hawthorn Leslie
+% logl | Glasgow, London and Glasgow Company | Glasgow, London & Glasgow
+% whit | Cowes, White | Cowes, White
+% thor | Southampton, Thornycroft | Southampton, Thornycroft
+% cock | Sydney, Cockatoo Island | Sydney, Cockatoo Island
+
++ wreck | Wrecked | Gestrandet
++ hulk | Hulk or depot ship | Hulk oder Depotschiff
++ part | Scuttled as a breakwater off Normandy | Als Wellenbrecher vor der Normandie versenkt
++ oz | Handed over to Australia | An Australien übergeben
++ ca | Handed over to Canada | An Kanada übergeben
++ nz | Handed over to New Zealand | An Neuseeland übergeben
++ ind | Handed over to India | An Indien übergeben
++ pak | Handed over to Pakistan | An Pakistan übergeben
++ peru | Sold to Peru | An Peru verkauft
++ china | Handed over to China | An China übergeben
++ pol | Handed over to Poland | An Polen übergeben
++ left | Badly damaged, never repaired | Schwer beschädigt, nie repariert
++ blockz | Sunk as a blockship at Ostend | Als Blockschiff vor Ostende versenkt
+
+! britain white
+
+= cruiser | goodhope | Armoured cruiser, Drake class | Panzerkreuzer, Drake-Klasse | 162.6 x 21.7 | 900 | cdra
+rig Triple expansion steam engines, 23 knots | Dreifach-Expansionsmaschinen, 23 Knoten
+arms 2x9.2in s;16x6in c;14x12pdr;2x18in tt
+? The fastest large cruisers of their time | Die schnellsten großen Kreuzer ihrer Zeit
+Drake | pemb | 1901-03-05 | 1903-01-13 | sub 1917-10-02
+Leviathan | john | 1901-07-03 | 1903-06-16 | sold 1920-03
+King Alfred | vick | 1901-10-28 | 1903-12-22 | sold 1920-01
+
+= cruiser | cressy01 | Armoured cruiser, Cressy class | Panzerkreuzer, Cressy-Klasse | 143.9 x 21.2 | 760 | ccre
+rig Triple expansion steam engines, 21 knots | Dreifach-Expansionsmaschinen, 21 Knoten
+arms 2x9.2in s;12x6in c;12x12pdr;2x18in tt
+? In 1914 old ships with crews of reservists and cadets. The sailors called their patrol off the Dutch coast the live bait squadron | 1914 alte Schiffe mit Reservisten und Kadetten. Die Matrosen nannten ihre Patrouille vor der niederländischen Küste das Geschwader der lebenden Köder
+Sutlej | john | 1899-11-18 | 1902-05-06 | hulk 1918
+Cressy | fair | 1899-12-04 | 1901-05-28 | sub 1914-09-22
+Aboukir | fair | 1900-05-16 | 1902-04-03 | sub 1914-09-22
+Hogue | vick | 1900-08-13 | 1902-11-19 | sub 1914-09-22
+Bacchante | john | 1901-02-21 | 1902-11-25 | sold 1920-07
+Euryalus | vick | 1901-05-20 | 1904-01-05 | sold 1920-07
+
+= cruiser | monmouth | Armoured cruiser, Monmouth class | Panzerkreuzer, Monmouth-Klasse | 141.3 x 20.1 | 678 | cmon
+rig Triple expansion steam engines, 23 knots | Dreifach-Expansionsmaschinen, 23 Knoten
+arms 14x6in 2t2+10t1;10x12pdr;2x18in tt
+? Built to protect trade, with many light guns and thin armour | Zum Schutz des Handels gebaut, mit vielen leichten Geschützen und dünnem Panzer
+Essex | pemb | 1901-08-29 | 1904-03-22 | sold 1921-11
+Lancaster | arms | 1902-03-22 | 1904-04-05 | sold 1920-03
+Donegal | fair | 1902-09-04 | 1903-11-05 | sold 1920-07
+Berwick | bear | 1902-09-20 | 1903-12-09 | sold 1920-07
+Cumberland | logl | 1902-12-16 | 1904-12-01 | sold 1921-05
+Suffolk | port | 1903-01-15 | 1904-05-21 | sold 1920-07
+
+= cruiser | hampshire | Armoured cruiser, Devonshire class | Panzerkreuzer, Devonshire-Klasse | 144.3 x 20.9 | 655 | cdev
+rig Triple expansion steam engines, 22 knots | Dreifach-Expansionsmaschinen, 22 Knoten
+arms 4x7.5in s;6x6in c;2x12pdr;18x3pdr;2x18in tt
+? An improved Monmouth with heavier guns at the ends | Eine verbesserte Monmouth mit schwereren Geschützen an den Enden
+Antrim | john | 1903-10-08 | 1905-06-23 | sold 1922-12
+Roxburgh | logl | 1904-01-19 | 1905-09-05 | sold 1921-11
+Argyll | scot | 1904-03-03 | 1905-12 | wreck 1915-10-28
+Devonshire | chat | 1904-04-30 | 1905-08-24 | sold 1921-05
+
+= cruiser | warrior | Armoured cruiser, Warrior class | Panzerkreuzer, Warrior-Klasse | 154 x 22.4 | 712 | cwar
+rig Triple expansion steam engines, 23 knots | Dreifach-Expansionsmaschinen, 23 Knoten
+arms 6x9.2in s;4x7.5in s;26x3pdr;3x18in tt
+? Large cruisers that the battlecruisers made old within two years | Große Kreuzer, die durch die Schlachtkreuzer in zwei Jahren veralteten
+~Achilles | arms | 1905-06-17 | 1907-04-22 | sold 1921-05
+Natal | vick | 1905-09-30 | 1907-03-05 | exp 1915-12
+
+= cruiser | highflyer99 | Protected cruiser, Highflyer class | Geschützter Kreuzer, Highflyer-Klasse | 113.4 x 16.5 | 450 | chig
+rig Triple expansion steam engines, 20 knots | Dreifach-Expansionsmaschinen, 20 Knoten
+arms 11x6in s;9x12pdr;6x3pdr;2x18in tt
+? Older cruisers for distant stations | Ältere Kreuzer für ferne Stationen
+Hermes | fair | 1898-04-07 | 1899-10 | sub 1914-10-31
+Highflyer | fair | 1898-06-04 | 1899-12 | sold 1921
+Hyacinth | logl | 1898-10-27 | 1900-09 | sold 1923
+
+= cruiser | pelorus97 | Small protected cruiser, Pelorus class | Kleiner geschützter Kreuzer, Pelorus-Klasse | 95.6 x 11.1 | 224 | cpel
+rig Triple expansion steam engines, 20 knots | Dreifach-Expansionsmaschinen, 20 Knoten
+arms 8x4in s;8x3pdr;2x18in tt
+? Light cruisers for the colonies, worn out by 1914 | Leichte Kreuzer für die Kolonien, 1914 schon verbraucht
+Pegasus | palm | 1897-03-04 | 1898-08 | ship 1914-09-20
+Pyramus | palm | 1897-05-15 | 1900 | sold 1920-01
+Psyche | devo | 1898-07-19 | 1900 | sold 1922-06
+
+= cruiser | astraea94 | Protected cruiser, Astraea class | Geschützter Kreuzer, Astraea-Klasse | 103.5 x 15.1 | 318 | cast
+rig Triple expansion steam engines, 19.5 knots | Dreifach-Expansionsmaschinen, 19,5 Knoten
+arms 2x6in s;8x4.7in s;10x6pdr;4x18in tt
+? Cruisers of the nineties that still served off East Africa and in the Red Sea | Kreuzer der neunziger Jahre, die noch vor Ostafrika und im Roten Meer dienten
+Astraea | devo | 1893-03-17 | 1895-11-05 | sold 1920-07
+Fox | port | 1893-06-15 | 1896-04-14 | sold 1920-07
+
+= cruiser | vindictive18 | Assault ship for Zeebrugge, before that a protected cruiser | Sturmschiff für Zeebrügge, vorher geschützter Kreuzer | 104.2 x 17.5 | 480 | carr
+rig Triple expansion steam engines, 19 knots | Dreifach-Expansionsmaschinen, 19 Knoten
+arms 1x11in s;2x7.5in s;2x6in s;2x2pdr
+? Shown as on the night of 23 April 1918, with howitzers and a false deck. Her eighteen gangways stood on the port side only, the model has them on both | Gezeigt wie in der Nacht des 23. April 1918, mit Haubitzen und einem falschen Deck. Ihre achtzehn Laufstege standen nur an Backbord, das Modell hat sie auf beiden Seiten
+Vindictive | chat | 1897-12-09 | 1900-07-04 | blockz 1918-05-10
+
+= cruiser | pathfinder05 | Scout cruiser, Pathfinder class | Aufklärungskreuzer, Pathfinder-Klasse | 115.5 x 11.8 | 268 | cpat
+rig Triple expansion steam engines, 25 knots | Dreifach-Expansionsmaschinen, 25 Knoten
+arms 10x12pdr;6x6pdr;2x18in tt
+? Leaders for destroyers | Führungsschiffe für Zerstörer
+Pathfinder | camm | 1904-07-16 | 1905-07-18 | sub 1914-09-05
+Patrol | camm | 1904-10-13 | 1905-09-26 | sold 1920-04
+
+= cruiser | boadicea09 | Scout cruiser, Boadicea class | Aufklärungskreuzer, Boadicea-Klasse | 123.4 x 12.5 | 317 | cboa
+rig Turbines, 25 knots | Turbinen, 25 Knoten
+arms 6x4in s;4x3pdr;2x18in tt
+? In the war with the battle squadrons, to carry signals. Later minelayers | Im Krieg bei den Schlachtgeschwadern, um Signale weiterzugeben. Später Minenleger
+Boadicea | pemb | 1908-05-14 | 1909-06 | sold 1926-07
+Bellona | pemb | 1909-03-20 | 1910-02 | sold 1921-05
+
+= cruiser | scout11 | Scout cruiser, Blonde class | Aufklärungskreuzer, Blonde-Klasse | 123.4 x 12.6 | 314 | cblo
+rig Turbines, 24.5 knots | Turbinen, 24,5 Knoten
+arms 10x4in s;4x3pdr;2x21in tt
+? The Boadicea with four more guns | Die Boadicea mit vier weiteren Geschützen
+Blanche | pemb | 1909-11-25 | 1910-11 | sold 1921-07
+Blonde | pemb | 1910-02-22 | 1911-05 | sold 1920-05
+
+= cruiser | scout11 | Scout cruiser, Active class | Aufklärungskreuzer, Active-Klasse | 123.8 x 12.6 | 321 to 325 / 321 bis 325 | cact
+rig Turbines, 25 knots | Turbinen, 25 Knoten
+arms 10x4in s;4x3pdr;2x18in tt
+? The last scouts. In 1914 they led destroyers from Harwich | Die letzten Aufklärer. 1914 führten sie Zerstörer aus Harwich
+Active | pemb | 1911-03-14 | 1911-12 | sold 1920-04
+Amphion | pemb | 1911-12-04 | 1913-03 | mine 1914-08-06
+Fearless | pemb | 1912-06-12 | 1913-10 | sold 1921-11
+
+= cruiser | glasgow | Light cruiser, Bristol class | Leichter Kreuzer, Bristol-Klasse | 138.1 x 14.3 | 480 | cbri
+rig Turbines, 25 knots | Turbinen, 25 Knoten
+arms 2x6in s;10x4in s;4x3pdr;2x18in tt
+? The first of the Towns, cruisers fast enough for the fleet and strong enough for the oceans | Die ersten der Towns: schnell genug für die Flotte, stark genug für die Ozeane
+Liverpool | vick | 1909-10-30 | 1910-10 | sold 1921-05
+Newcastle | arms | 1909-11-25 | 1910-09 | sold 1921-05
+Bristol | john | 1910-02-23 | 1910-12 | sold 1921-05
+
+= cruiser | town | Light cruiser, Weymouth class | Leichter Kreuzer, Weymouth-Klasse | 138.1 x 14.6 | 475 | cwey
+rig Turbines, 25 knots | Turbinen, 25 Knoten
+arms 8x6in s;4x3pdr;2x21in tt
+? The second group of the Towns, with 6 inch guns only | Die zweite Gruppe der Towns, nur mit 15,2-cm-Geschützen
+Weymouth | arms | 1910-11-18 | 1911-10 | sold 1928-10
+Dartmouth | vick | 1910-12-14 | 1911-10 | sold 1930-12
+
+= cruiser | town | Light cruiser, Chatham class | Leichter Kreuzer, Chatham-Klasse | 139.6 x 14.9 | 475 | ccha
+rig Turbines, 25.5 knots | Turbinen, 25,5 Knoten
+arms 8x6in s;4x3pdr;2x21in tt
+? The third group of the Towns, with a belt of armour | Die dritte Gruppe der Towns, mit einem Gürtelpanzer
+Chatham | chat | 1911-11-09 | 1912-12 | nz 1920, sold 1926-07
+! australia white
+Melbourne | camm | 1912-05-30 | 1913-01 | sold 1928-12
+
+= cruiser | town | Light cruiser, Chatham class | Leichter Kreuzer, Chatham-Klasse | 139.6 x 14.9 | 475 | ccha
+rig Turbines, 25.5 knots | Turbinen, 25,5 Knoten
+arms 8x6in s;4x3pdr;2x21in tt
+? The third group of the Towns, with a belt of armour | Die dritte Gruppe der Towns, mit einem Gürtelpanzer
+Brisbane | cock | 1915-09-30 | 1916-11 | sold 1936-06
+
+= cruiser | town | Light cruiser, Birmingham class | Leichter Kreuzer, Birmingham-Klasse | 141 x 15.2 | 480 | cbir
+rig Turbines, 25 knots | Turbinen, 25 Knoten
+arms 9x6in s;4x3pdr;2x21in tt
+? Built in Sydney and long delayed, because parts from Britain did not arrive in the war | In Sydney gebaut und lange verzögert, weil im Krieg Teile aus Großbritannien ausblieben
+Adelaide | cock | 1918-07-27 | 1922 | sold 1949-02
+! britain white
+
+= cruiser | town | Light cruiser, Birmingham class | Leichter Kreuzer, Birmingham-Klasse | 139.3 x 15.2 | 480 | cbir
+rig Turbines, 25.5 knots | Turbinen, 25,5 Knoten
+arms 9x6in s;4x3pdr;2x21in tt
+? The last group of the Towns, with a ninth gun on the forecastle | Die letzte Gruppe der Towns, mit einem neunten Geschütz auf der Back
+Lowestoft | chat | 1913-04-28 | 1914-04 | sold 1931-01
+
+= cruiser | arethusa | Light cruiser, Arethusa class | Leichter Kreuzer, Arethusa-Klasse | 132.9 x 11.9 | 276 to 282 / 276 bis 282 | car1
+rig Turbines, 28.5 knots | Turbinen, 28,5 Knoten
+arms 2x6in s;6x4in s;1x3pdr;4x21in tt
+? The first cruisers fired with oil alone, small and fast for the North Sea | Die ersten Kreuzer nur mit Ölfeuerung, klein und schnell für die Nordsee
+Aurora | devo | 1913-09-30 | 1914-09 | ca 1920, sold 1927-08
+Arethusa | chat | 1913-10-25 | 1914-08 | mine 1916-02-11
+Undaunted | fair | 1914-04-28 | 1914-08 | sold 1923-04
+Penelope | vick | 1914-08-25 | 1914-12 | sold 1924-10
+
+= cruiser | caroline | Light cruiser, Caroline class | Leichter Kreuzer, Caroline-Klasse | 135.9 x 12.6 | 301 | ccrl
+rig Turbines, 28.5 knots | Turbinen, 28,5 Knoten
+arms 2x6in s;8x4in s;1x3in aa;4x21in tt
+? The first of the C class, the eyes of the fleet | Die ersten der C-Klasse, die Augen der Flotte
+Carysfort | pemb | 1914-11-14 | 1915-06 | sold 1931-08
+Cleopatra | devo | 1915-01-14 | 1915-06 | sold 1931-06
+Conquest | chat | 1915-01-20 | 1915-06 | sold 1930-08
+
+= cruiser | calliope | Light cruiser, Calliope class | Leichter Kreuzer, Calliope-Klasse | 135.9 x 12.6 | 368 | cclp
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 2x6in s;8x4in s;1x3in aa;2x21in tt
+? Two funnels in place of three | Zwei Schornsteine statt drei
+Champion | hawt | 1915-05-29 | 1915-12 | sold 1934-07
+
+= cruiser | calliope | Light cruiser, Cambrian class | Leichter Kreuzer, Cambrian-Klasse | 135.9 x 12.6 | 368 | ccam
+rig Turbines, 28.5 knots | Turbinen, 28,5 Knoten
+arms 2x6in s;8x4in s;1x3in aa;2x21in tt
+? Sisters of the Calliope | Schwestern der Calliope
+Cambrian | pemb | 1916-03-03 | 1916-05 | sold 1934-07
+
+= cruiser | caledon17 | Light cruiser, Caledon class | Leichter Kreuzer, Caledon-Klasse | 137.2 x 13 | 400 to 437 / 400 bis 437 | ccal
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 5x6in s;2x3in aa;8x21in tt
+? Five guns on the middle line, all able to fire to both sides | Fünf Geschütze auf der Mittellinie, alle nach beiden Seiten brauchbar
+Caledon | camm | 1916-11-25 | 1917-03 | sold 1948-01
+Cassandra | vick | 1916-11-25 | 1917-06 | mine 1918-12-05
+Caradoc | scot | 1916-12-23 | 1917-06 | sold 1946-04
+Calypso | hawt | 1917-01-24 | 1917-06 | sub 1940-06-12
+
+= cruiser | ceres17 | Light cruiser, Ceres class | Leichter Kreuzer, Ceres-Klasse | 137.2 x 13.3 | 460 | ccer
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 5x6in s;2x3in aa;8x21in tt
+? The Caledon with a second gun above the first on the bow | Die Caledon mit einem zweiten Geschütz über dem ersten auf dem Bug
+Ceres | john | 1917-03-24 | 1917-06 | sold 1946-04
+Cardiff | fair | 1917-04-12 | 1917-07 | sold 1946-01
+Colombo | fair | 1918-12-18 | 1919-07 | sold 1948-01
+Capetown | camm | 1919-06-18 | 1922-04 | sold 1946-04
+
+= cruiser | carlisle40 | Anti-aircraft cruiser, C class | Flugabwehrkreuzer, C-Klasse | 137.2 x 13.3 | 460 | ccer
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 8x4in 4t2;4x2pdr 1t4;8x0.5in aa
+? Old light cruisers that became floating batteries against aircraft from 1935 on. The Coventry and the Curlew had ten single guns, the model shows the Curacoa | Alte leichte Kreuzer, ab 1935 zu schwimmenden Flugabwehrbatterien umgebaut. Coventry und Curlew hatten zehn einzelne Geschütze, das Modell zeigt die Curacoa
+Curacoa | pemb | 1917-05-05 | 1918-02 | coll 1942-10-02
+Curlew | vick | 1917-07-05 | 1917-12 | air 1940-05-26
+Coventry | swan | 1917-07-06 | 1918-02 | air 1942-09-14
+
+= cruiser | carlisle40 | Anti-aircraft cruiser, Carlisle class | Flugabwehrkreuzer, Carlisle-Klasse | 137.6 x 13.3 | 432 | ccar
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 8x4in 4t2;4x2pdr 1t4;8x0.5in aa
+? The last of the C class with a higher bow, rebuilt against aircraft in 1938 to 1940 | Die letzten der C-Klasse mit höherem Bug, 1938 bis 1940 gegen Flugzeuge umgebaut
+Carlisle | fair | 1918-07-09 | 1918-11 | left 1943-10-09, scrap 1948
+Calcutta | vick | 1918-07-09 | 1919-08 | air 1941-06-01
+Cairo | camm | 1918-11-19 | 1919-10 | sub 1942-08-12
+
+= cruiser | danae18 | Light cruiser, Danae class | Leichter Kreuzer, Danae-Klasse | 143.6 x 13.9 | 450 to 469 / 450 bis 469 | cdan
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+arms 6x6in s;3x4in aa;2x2pdr aa;12x21in tt
+? A longer C class with a sixth gun. In the Second World War mostly on distant oceans | Eine verlängerte C-Klasse mit einem sechsten Geschütz. Im Zweiten Weltkrieg meist auf fernen Meeren
+Danae | arms | 1918-01-26 | 1918-06 | pol 1944, sold 1948-01
+Dauntless | palm | 1918-04-10 | 1918-11 | sold 1946-02
+Dragon | scot | 1917-12-29 | 1918-08 | pol 1943-01-15, part 1944-07
+Delhi | arms | 1918-08-23 | 1919-05 | sold 1948-01
+Dunedin | arms | 1918-11-19 | 1919-09 | sub 1941-11-24
+Diomede | vick | 1919-04-29 | 1922-10 | sold 1946-04
+Durban | scot | 1919-05-29 | 1921-11 | part 1944-06-09
+Despatch | fair | 1919-09-24 | 1922-06 | sold 1946-04
+
+= cruiser | emerald26 | Light cruiser, Emerald class | Leichter Kreuzer, Emerald-Klasse | 173.7 x 16.6 | 450 | ceme
+rig Turbines, 33 knots | Turbinen, 33 Knoten
+arms 7x6in s;3x4in aa;2x2pdr aa;16x21in tt;~1 planes
+? With the engines of two destroyers the fastest cruisers of the fleet | Mit den Maschinen zweier Zerstörer die schnellsten Kreuzer der Flotte
+Emerald | arms | 1920-05-19 | 1926-01 | target 1947-10-24, sold 1948-06
+
+= cruiser | enterprise26 | Light cruiser, Emerald class | Leichter Kreuzer, Emerald-Klasse | 173.7 x 16.6 | 450 | ceme
+rig Turbines, 33 knots | Turbinen, 33 Knoten
+arms 7x6in 1t2+5t1;3x4in aa;2x2pdr aa;16x21in tt;~1 planes
+? The Emerald with a trial turret on the bow, the model for all later British cruiser turrets | Die Emerald mit einem Versuchsturm auf dem Bug, dem Vorbild aller späteren britischen Kreuzertürme
+Enterprise | john | 1919-12-23 | 1926-04 | sold 1946-04
+
+= cruiser | hawkins19 | Heavy cruiser, Hawkins class | Schwerer Kreuzer, Hawkins-Klasse | 184.4 x 19.8 | 712 | chaw
+rig Turbines, 30 knots | Turbinen, 30 Knoten
+arms 7x7.5in s;4x4in aa;6x21in tt
+? Built against German raiders. Their size led to the limit of 10,000 tons in the treaty of Washington | Gegen deutsche Handelsstörer gebaut. Nach ihrer Größe richtete sich die Grenze von 10.000 Tonnen im Vertrag von Washington
+Hawkins | chat | 1917-10-01 | 1919-07 | sold 1947-08
+Frobisher | devo | 1920-03-20 | 1924-09 | sold 1949-03
+Effingham | port | 1921-06-08 | 1925-07 | wreck 1940-05-18
+
+= cruiser | kent28 | Heavy cruiser, Kent class | Schwerer Kreuzer, Kent-Klasse | 192.6 x 20.8 | 685 to 710 / 685 bis 710 | cken
+rig Turbines, 31.5 knots | Turbinen, 31,5 Knoten
+arms 8x8in 4t2;8x4in 4t2;8x2pdr aa;8x21in tt;~1 planes
+? The first of the Counties, with high sides and a long range for the sea lanes of the Empire | Die ersten der Counties, mit hohen Bordwänden und großer Reichweite für die Seewege des Weltreichs
+Kent | chat | 1926-03-16 | 1928-06-22 | sold 1948
+! australia white
+Australia | john | 1927-03-17 | 1928-04-24 | sold 1955
+
+= cruiser | kent28 | Heavy cruiser, Kent class | Schwerer Kreuzer, Kent-Klasse | 192.6 x 20.8 | 819 | cken
+rig Turbines, 31.5 knots | Turbinen, 31,5 Knoten
+arms 8x8in 4t2;4x4in aa;8x2pdr aa;8x21in tt;~1 planes
+? One of the two large cruisers that Australia ordered in Scotland | Einer der beiden großen Kreuzer, die Australien in Schottland bestellte
+Canberra | john | 1927-05-31 | 1928-07-10 | ship 1942-08-09
+! britain white
+
+= cruiser | berwick38 | Heavy cruiser, Kent class, rebuilt | Schwerer Kreuzer, Kent-Klasse, umgebaut | 192.6 x 20.8 | 685 to 710 / 685 bis 710 | cken
+rig Turbines, 31.5 knots | Turbinen, 31,5 Knoten
+arms 8x8in 4t2;8x4in 4t2;8x2pdr aa;~3 planes
+? With the hangar that some of the class received from 1935 on | Mit der Flugzeughalle, die einige Schiffe der Klasse ab 1935 erhielten
+Berwick | fair | 1926-03-30 | 1928-02-15 | sold 1948
+Cumberland | vick | 1926-03-16 | 1928-01-23 | sold 1959
+Cornwall | devo | 1926-03-11 | 1928-05-08 | air 1942-04-05
+
+= cruiser | devonshire29 | Heavy cruiser, London class | Schwerer Kreuzer, London-Klasse | 192.7 x 20.1 | 700 | clon
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 8x8in 4t2;8x4in 4t2;16x2pdr aa;8x21in tt;~1 planes
+? The second group of the Counties | Die zweite Gruppe der Counties
+Devonshire | devo | 1927-10-22 | 1929-03-18 | sold 1954-06
+Shropshire | bear | 1928-07-05 | 1929-09-12 | oz 1943-06-25, sold 1954-07
+Sussex | hawt | 1928-02-22 | 1929-03-19 | sold 1950-01
+
+= cruiser | london41 | Heavy cruiser, London class, rebuilt | Schwerer Kreuzer, London-Klasse, umgebaut | 192.7 x 20.1 | 700 | clon
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 8x8in 4t2;8x4in 4t2;16x2pdr aa;8x21in tt;~3 planes
+? Rebuilt from 1939 to 1941 with two funnels and the bridge of a Fiji. No other ship of her class was changed as much | Von 1939 bis 1941 mit zwei Schornsteinen und der Brücke einer Fiji umgebaut. Kein anderes Schiff ihrer Klasse wurde so stark verändert
+London | port | 1927-09-14 | 1929-01-31 | sold 1950-01
+
+= cruiser | york30 | Heavy cruiser | Schwerer Kreuzer | 175.3 x 17.4 | 623 | cyor
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 6x8in 3t2;4x4in aa;2x2pdr aa;6x21in tt;~1 planes
+? A cheaper County with three turrets and a high bridge, half-sister of the Exeter | Eine billigere County mit drei Türmen und hoher Brücke, Halbschwester der Exeter
+York | palm | 1928-07-17 | 1930-05-01 | ruin 1941-05-22
+
+= cruiser | leander33 | Light cruiser, Leander class | Leichter Kreuzer, Leander-Klasse | 169 x 17 | 570 | clea
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 8x6in 4t2;8x4in 4t2;12x0.5in aa;8x21in tt;~1 planes
+? One broad funnel for all boilers. Sisters of the Ajax and the Achilles | Ein breiter Schornstein für alle Kessel. Schwestern der Ajax und der Achilles
+Leander | devo | 1931-09-24 | 1933-03-24 | sold 1949-12
+Orion | devo | 1932-11-24 | 1934-01-18 | sold 1949-07
+Neptune | port | 1933-01-31 | 1934-02-23 | mine 1941-12-19
+
+! australia white
+= cruiser | perth36 | Light cruiser, Amphion class | Leichter Kreuzer, Amphion-Klasse | 171.4 x 17.3 | 570 | cper
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 8x6in 4t2;8x4in 4t2;12x0.5in aa;8x21in tt;~1 planes
+? A Leander with two funnels, so that one hit could not stop all engines. All three went to Australia | Eine Leander mit zwei Schornsteinen, damit ein Treffer nicht alle Maschinen stoppte. Alle drei gingen an Australien
+Sydney | swan | 1934-09-22 | 1935-09-24 | ship 1941-11-19
+Perth | port | 1934-07-27 | 1936-07-06 | ship 1942-03-01
+Hobart | devo | 1934-10-09 | 1936-01-13 | struck 1960-02
+! britain white
+
+= cruiser | arethusa35 | Light cruiser, Arethusa class | Leichter Kreuzer, Arethusa-Klasse | 154.2 x 15.5 | 500 | care
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 6x6in 3t2;8x4in 4t2;8x0.5in aa;6x21in tt;~1 planes
+? The smallest modern cruisers, best known from the Mediterranean and Malta | Die kleinsten modernen Kreuzer, vor allem aus dem Mittelmeer und von Malta bekannt
+Arethusa | chat | 1934-03-06 | 1935-05-23 | sold 1949
+Galatea | scot | 1934-08-09 | 1935-08-14 | sub 1941-12-14
+Penelope | harb | 1935-10-15 | 1936-11-13 | sub 1944-02-18
+Aurora | port | 1936-08-20 | 1937-11-12 | china 1948-05
+
+= cruiser | southampton37 | Light cruiser, Southampton class | Leichter Kreuzer, Southampton-Klasse | 180.3 x 18.8 | 748 | csou
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 12x6in 4t3;8x4in 4t2;8x2pdr aa;6x21in tt;~3 planes
+? The Towns of the thirties, an answer to the Japanese Mogami with her many guns | Die Towns der dreißiger Jahre, die Antwort auf die japanische Mogami mit ihren vielen Geschützen
+Newcastle | vict | 1936-01-23 | 1937-03-05 | struck 1958-08
+Southampton | john | 1936-03-10 | 1937-03-06 | air 1941-01-11
+Glasgow | scot | 1936-06-20 | 1937-09-09 | sold 1958
+Sheffield | vict | 1936-07-23 | 1937-08-25 | struck 1964-09
+Birmingham | devo | 1936-09-01 | 1937-11-18 | sold 1960
+
+= cruiser | southampton37 | Light cruiser, Gloucester class | Leichter Kreuzer, Gloucester-Klasse | 180.3 x 19 | | cman
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 12x6in 4t3;8x4in 4t2;8x2pdr aa;6x21in tt;~3 planes
+? The second group of the Towns with more armour | Die zweite Gruppe der Towns mit mehr Panzer
+Liverpool | fair | 1937-03-24 | 1938-11-02 | scrap 1958
+Manchester | hawt | 1937-04-12 | 1938-08-04 | mtb 1942-08-13
+Gloucester | devo | 1937-10-19 | 1939-01-31 | air 1941-05-22
+
+= cruiser | edinburgh39 | Light cruiser, Edinburgh class | Leichter Kreuzer, Edinburgh-Klasse | 187 x 19.3 | 850 | cedi
+rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
+arms 12x6in 4t3;12x4in 6t2;16x2pdr aa;6x21in tt;~3 planes
+? Sister of the Belfast. The funnels stood unusually far aft | Schwester der Belfast. Die Schornsteine standen ungewöhnlich weit achtern
+Edinburgh | swan | 1938-03-31 | 1939-07-06 | ship 1942-05-02
+
+= cruiser | fiji40 | Light cruiser, Fiji class | Leichter Kreuzer, Fiji-Klasse | 169.3 x 18.9 | 730 to 920 / 730 bis 920 | cfij
+rig Turbines, 31.5 knots | Turbinen, 31,5 Knoten
+arms 12x6in 4t3;8x4in 4t2;8x2pdr aa;6x21in tt;~2 planes
+? The guns of a Southampton in a hull of 8,000 tons, named after colonies | Die Geschütze einer Southampton in einem Rumpf von 8.000 Tonnen, nach Kolonien benannt
+Fiji | john | 1939-05-31 | 1940-05-17 | air 1941-05-22
+Nigeria | vict | 1939-07-18 | 1940-09-23 | ind 1954
+Mauritius | swan | 1939-07-19 | 1941-01-01 | sold 1965-03
+Kenya | step | 1939-08-18 | 1940-09-27 | struck 1958-09
+Trinidad | devo | 1940-03-21 | 1941-10-14 | air 1942-05-15
+Jamaica | vick | 1940-11-16 | 1942-06-29 | sold 1960-12
+Gambia | swan | 1940-11-30 | 1942-02-21 | sold 1968-12
+Bermuda | john | 1941-09-11 | 1942-08-21 | sold 1965-08
+
+= cruiser | uganda43 | Light cruiser, Ceylon class | Leichter Kreuzer, Ceylon-Klasse | 169.3 x 18.9 | 730 to 920 / 730 bis 920 | cfij
+rig Turbines, 31.5 knots | Turbinen, 31,5 Knoten
+arms 9x6in 3t3;10x4in 5t2;12x2pdr aa;16x20mm aa;6x21in tt
+? A Fiji with one turret less and more guns against aircraft | Eine Fiji mit einem Turm weniger und mehr Flugabwehr
+Uganda | vict | 1941-08-07 | 1943-01-03 | ca 1944-10, struck 1956-06
+Newfoundland | swan | 1941-12-19 | 1943-01-20 | peru 1959-11
+Ceylon | step | 1942-07-30 | 1943-07-13 | peru 1959-12
+
+= cruiser | uganda43 | Light cruiser, Swiftsure class | Leichter Kreuzer, Swiftsure-Klasse | 169.3 x 19.2 | 855 to 960 / 855 bis 960 | cswi
+rig Turbines, 31.5 knots | Turbinen, 31,5 Knoten
+arms 9x6in 3t3;10x4in 5t2;16x2pdr aa;22x20mm aa;6x21in tt
+? The last British cruisers that came in time for the war | Die letzten britischen Kreuzer, die noch rechtzeitig zum Krieg kamen
+Swiftsure | vict | 1943-02-04 | 1944-06-22 | sold 1962-10
+! canada white
+Ontario | harb | 1943-07-29 | 1945-05-25 | struck 1958-10
+! britain white
+
+= cruiser | dido40 | Light cruiser for air defence, Dido class | Leichter Kreuzer zur Flugabwehr, Dido-Klasse | 156.1 x 15.4 | 480 to 530 / 480 bis 530 | cdid
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 10x5.25in 5t2;8x2pdr aa;8x0.5in aa;6x21in tt
+? Ten guns that could fire at ships and aircraft. For lack of turrets some began with four | Zehn Geschütze gegen Schiffe und Flugzeuge. Weil Türme fehlten, begannen einige mit vier
+Naiad | hawt | 1939-02-03 | 1940-07-24 | sub 1942-03-11
+Phoebe | fair | 1939-03-25 | 1940-09-30 | sold 1956-08
+Bonaventure | scot | 1939-04-19 | 1940-05-24 | sub 1941-03-31
+Hermione | step | 1939-05-18 | 1941-03-25 | sub 1942-06-16
+Euryalus | chat | 1939-06-06 | 1941-06-30 | struck 1954-09
+Dido | camm | 1939-07-18 | 1940-09-30 | sold 1957-07
+Cleopatra | hawt | 1940-03-27 | 1941-12-05 | struck 1953-02
+Sirius | port | 1940-09-18 | 1942-05-06 | struck 1949
+Argonaut | camm | 1941-09-06 | 1942-08-08 | sold 1955-11
+
+= cruiser | scylla42 | Light cruiser for air defence, Dido class | Leichter Kreuzer zur Flugabwehr, Dido-Klasse | 156.1 x 15.4 | 480 to 530 / 480 bis 530 | cdid
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 8x4.5in 4t2;1x4in;8x2pdr aa;10x20mm aa;6x21in tt
+? Finished with 4.5 inch guns, because the turrets of the class were not ready | Mit 11,4-cm-Geschützen fertiggestellt, weil die Türme der Klasse fehlten
+Scylla | scot | 1940-07-24 | 1942-06-12 | left 1944-06-23, sold 1950
+Charybdis | camm | 1940-09-17 | 1941-12-03 | ship 1943-10-23
+
+= cruiser | bellona43 | Light cruiser for air defence, Bellona class | Leichter Kreuzer zur Flugabwehr, Bellona-Klasse | 156.1 x 15.4 | 530 | cbel
+rig Turbines, 32 knots | Turbinen, 32 Knoten
+arms 8x5.25in 4t2;12x2pdr aa;12x20mm aa;6x21in tt
+? The second group of the Dido class with a lower bridge and upright funnels | Die zweite Gruppe der Dido-Klasse mit niedrigerer Brücke und aufrechten Schornsteinen
+Royalist | scot | 1942-05-30 | 1943-09-10 | nz 1956, sold 1967-11
+Diadem | hawt | 1942-08-26 | 1944-01-06 | pak 1956
+Black Prince | harb | 1942-08-27 | 1943-11-20 | nz 1946, struck 1961-11
+Spartan | vick | 1942-08-27 | 1943-08-10 | air 1944-01-29
+Bellona | fair | 1942-09-29 | 1943-10-29 | nz 1948, sold 1958-02
+
+= cruiser | abdiel41 | Fast minelayer, Abdiel class | Schneller Minenleger, Abdiel-Klasse | 127.4 x 12.2 | 242 to 246 / 242 bis 246 | cabd
+rig Turbines, 39.75 knots | Turbinen, 39,75 Knoten
+arms 6x4in 3t2;4x2pdr aa;8x0.5in aa
+? The fastest large ships of the navy. With 156 mines or, on lonely runs to Malta, with food, fuel and ammunition on the mine deck | Die schnellsten größeren Schiffe der Marine. Mit 156 Minen oder, auf einsamen Fahrten nach Malta, mit Lebensmitteln, Treibstoff und Munition auf dem Minendeck
+Abdiel | whit | 1940-04-23 | 1941-04-15 | mine 1943-09-10
+Latona | thor | 1940-08-20 | 1941-05-04 | air 1941-10-25
+Welshman | hawt | 1940-09-04 | 1941-08-25 | sub 1943-02-01
+Manxman | step | 1940-09-05 | 1941-06-20 | hulk 1962
+~Ariadne | step | 1943-02-16 | 1943-10-09 | sold 1963
+Apollo | hawt | 1943-04-05 | 1944-02-12 | struck 1961-04
+
+= cruiser | adventure27 | Minelayer | Minenleger | 164.6 x 17.9 | | cadv
+rig Turbines and diesel engines, 28 knots | Turbinen und Dieselmotoren, 28 Knoten
+arms 4x4.7in aa;8x2pdr aa
+? The first ship of the navy built from the start to lay mines, about 300 of them on a covered deck | Das erste Schiff der Marine, das von Anfang an zum Minenlegen gebaut wurde, mit etwa 300 Minen auf einem gedeckten Deck
+Adventure | devo | 1924-06-18 | 1927-05 | sold 1947-07

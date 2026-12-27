@@ -2,6 +2,7 @@ import {modelKit,SIDE} from './modelKit.js'
 import {measuresOf,shape} from './shipModel.js'
 import {carvings,frieze,royalGallery} from './shipCarving.js'
 import {shipParts,sailPaint,REEFED,SAIL,range,between,far,unit,mix,smooth,tint,iron,rope,hemp,dark,gold,pine,oak,planks,fresh,black,DECK,CLOTH,WOOD,METAL} from './shipParts.js'
+import {start} from './partMarks.js'
 
 // Fine models of warships under sail for the ships register. Hull, ports and masts have the measures of src/shipModel.js, so a ship
 // keeps the form of her navy and time from src/sailHulls.js; this file adds what a model on a table shows: open ports with their guns,
@@ -110,6 +111,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   }
   // Steps up the side and fenders
   if(!small)for(const side of [1,-1])paint(black,()=>{const s=quarter+.012;for(let y=.6;y<edge(s)-.3;y+=.42){const p=P(s,y,side,.02);if(ports.some(q=>s>q.a-.01&&s<q.b+.01&&y>q.low-.1&&y<q.high+.1))continue;box(p[0],p[1],p[2],.7*u,.07,.3*u)}})
+  start('gunport')
   for(const {x,y,w,h,deck,a,b,low,high:up} of ports)for(const side of [1,-1]){
     const s=x/L,k=[[a,low],[b,low],[b,up],[a,up]].map(([s,y])=>P(s,y,side,.02)),n=outward(s,y,side),deep=old?.34:.42
     paint('#8a2a1c',()=>{for(let j=0;j<4;j++){const p=k[j],q=k[(j+1)%4],i=v=>[v[0],v[1],v[2]-side*deep];face([p,q,i(q),i(p)],null,[[0,1,0],[-1,0,0],[0,-1,0],[1,0,0]][j])}})
@@ -128,6 +130,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   }
 
   /* ---- decks and the bulkheads between them ---- */
+  start('deck')
   const deck=(a,b,y0)=>using({kind:DECK,colour:planks},()=>{const xs=[a,...stations.filter(s=>s>a+.004&&s<b-.004),b].filter((s,i,all)=>!i||i===all.length-1||s-all[i-1]>.012);for(let i=0;i<xs.length-1;i++){const p=point(xs[i],y0,1),q=point(xs[i+1],y0,1);face([[p[0],p[1],p[2]-.02],[q[0],q[1],q[2]-.02],[q[0],q[1],.02-q[2]],[p[0],p[1],.02-p[2]]],null,[0,1,0])}})
   const zones=[];{let from=-.5;for(const s of [...cuts,.4985]){zones.push([from,s,level((from+s)/2)]);from=s}}
   for(const [a,b,y] of zones)deck(a,b,y)
@@ -148,9 +151,11 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
     if(!(s>.44)){railing([x-way*.1,b,-w(up)*.96],[x-way*.1,b,w(up)*.96],{h:Math.min(.95*u,1.1),baluster:old,colour:old?'#a9824a':black})
       for(const z of small?[.3]:[-.72,.72])ladder([x+way*1.5*u*(b-a)/2.4,a,z*w(low)],[x+way*.05,b,z*w(low)],.75*u,Math.max(4,Math.round((b-a)/(.26*u))))}
   }
+  start('stern')
   // The deck reaches out into the curve of the stern.
   const low=c.counter||1.2,out=(k,y)=>f.bulge*(1-k*k)*smooth(low,mix(low,high,.5),y),S=(k,y,o=0)=>{const p=point(-.5,y,1);return [p[0]-out(k,y)-o,p[1],k*p[2]]}
   using({kind:DECK,colour:planks},()=>{const y=level(-.5);sheet(10,1,(a,v)=>{const k=a*2-1,p=point(-.5,y,1),q=S(k,y);return [mix(p[0],q[0],v),p[1],q[2]]})})
+  start('deck')
   // Gangways along the waist, and beams with the boats
   const [w0,w1]=[X(quarter),X(fore)],waist=w1-w0
   if(!old&&c.upperPort)for(const side of [1,-1]){
@@ -169,6 +174,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   const E=(k,y)=>S(k,y),crownOf={round:k=>1-k*k,flat:k=>.62+.38*Math.cos(k*Math.PI)**2,horns:k=>.3+.7*(1-Math.min(1,Math.abs(k)*1.6)**2)+.5*Math.exp(-(((Math.abs(k)-.88)/.11)**2)),shoe:k=>Math.sqrt(Math.max(0,1-k**4))}[f.arch]
   const crest=f.crest,sternWall=look.old?look.work:black,crown=k=>high+crest*crownOf(k),R=(k,v,o=0)=>{const p=S(k,high,o);return [p[0]-crest*v*.2,p[1]+crest*crownOf(k)*v,p[2]]}
   paint(sternWall,()=>{sheet(14,16,(a,v)=>E(a*2-1,mix(low,high,v)));if(c.poop||c.upperPort)for(const o of [0,-.16])sheet(24,2,(a,v)=>R(a*2-1,v,o))})
+  start('stern')
   // Down to the keel, with planks up to the windows where the stern is square, else round
   paint(f.square?'#7a5a38':look.rich?look.wall:black,()=>sheet(4,8,(a,v)=>{const y=mix(-1.4,low+.05,v),p=point(-.5,y,1);return [p[0],p[1],p[2]*(1-a*2)]}))
   paint(sternWall,()=>sheet(10,2,(a,v)=>{const k=a*2-1,p=point(-.5,low,1),q=S(k,low+.3);return [mix(p[0],q[0],v),mix(p[1],q[1],v)-.02,k*p[2]]}))
@@ -209,10 +215,12 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   }else{ // small ships: a flat stern with a few windows
     const y=mix(low,high,.55);if(L>25)windows(S,-.6,.6,y-.28,y+.32,4,[-1,0,0],{panes:[2,2],wall:look.wall||black});paint(gold,()=>{for(const q of [y-.4,y+.45,high-.02])bar(range(9,i=>S(i/4-1,q,.04)),.045,5)})
   }
+  start('rudder')
   // Rudder with its irons
   {const a=point(-.5,-1.3,1),b=point(-.5,low+.5,1),z=.16;paint(black,()=>{for(const s of [1,-1])face([[a[0]+.1,a[1],s*z],[a[0]-1.35,a[1],s*z*.8],[mix(a[0],b[0],.6)-.95,mix(a[1],b[1],.55),s*z*.8],[b[0]-.55,b[1],s*z],[b[0]+.1,b[1],s*z]],null,[0,0,s]);face([[a[0]-1.35,a[1],-z*.8],[a[0]-1.35,a[1],z*.8],[mix(a[0],b[0],.6)-.95,mix(a[1],b[1],.55),z*.8],[mix(a[0],b[0],.6)-.95,mix(a[1],b[1],.55),-z*.8]],null,[-1,0,0]);face([[b[0]-.55,b[1],-z],[b[0]-.55,b[1],z],[b[0]+.1,b[1],z],[b[0]+.1,b[1],-z]],null,[0,1,0])});paint(iron,()=>{for(const k of [.35,.7]){const q=between(a,b,k);for(const s of [1,-1])box(q[0]-.2,q[1],s*(z+.03),1.4,.12,.05)}})}
 
   /* ---- the head ---- */
+  start('figurehead')
   const beakTop=c.beak||c.waist,stem=point(.5,c.waist*.8,1),tip=[stem[0]+L*f.head[0],c.waist*f.head[1]+sheer(.5),0],foot=point(.5,.2,1),up=point(.5,beakTop,1),lift=f.head[2]
   const bend=(a,b,d,k)=>a.map((v,i)=>(1-k)**2*v+2*k*(1-k)*b[i]+k*k*d[i]),[along,rise]=f.head[3]||[.62+.33*lift,.42-.32*lift],cut=k=>bend([foot[0],-.4,0],[foot[0]+(tip[0]-foot[0])*along,foot[1]+(tip[1]-foot[1])*rise,0],tip,k),brow=k=>bend([up[0]-.4,up[1]-.5,0],[(up[0]+tip[0])/2,Math.min(up[1],tip[1])-.4-1.5*Math.max(0,lift),0],[tip[0]-.3,tip[1],0],k),flat=k=>mix(.26,.13,k)*Math.min(1,L/45)
   paint(look.old?oak:black,()=>{for(const s of [1,-1])sheet(12,3,(a,v)=>{const p=between(cut(a),brow(a),v);return [p[0],p[1],s*flat(a)]});for(const e of [cut,brow])sheet(12,1,(a,v)=>{const p=e(a);return [p[0]+.01,p[1],(v*2-1)*flat(a)]});bar(range(9,i=>{const p=point(.5,mix(-1,beakTop,i/8),1);return [p[0],p[1],0]}),.26*Math.min(1,L/45),8)})
@@ -229,6 +237,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
     paint(fresh,()=>{const w=k=>Math.abs(point(.452,beakTop,1)[2])*(1-k)*.74+.15;for(let i=0;i<12;i++){const k=.06+i*.065,p=brow(k);box(p[0],p[1]-.02,0,.1,.07,w(k)*2)}for(const z of [-.75,-.4,.4,.75])bar(range(6,j=>{const k=.06+j*.145,p=brow(k);return [p[0],p[1]+.06,z*w(k)]}),.05,4)})
     const k=Math.min(1.25,L/42);if(f.carved)carvings[f.carved]({kit,parts,S,P,glazed:[...c.ports.slice(1),c.upperPort].filter(y=>y-.62>low),high,crest,tip,cut,brow,flat,half,rails:headRail});else if(f.lion)parts.lion(tip[0]+.25*k,tip[1]+.2*k,2*k,f.lion.map(v=>v*.9));else if(c.L>28)parts.bust(tip[0]+.1,tip[1]+.05*k,2.1*k,navy==='french'?{robe:'#e9e3d2',cloak:'#24408a'}:navy==='spanish'?{robe:'#c9983a',cloak:'#8c2f22'}:{cloak:'#8c2f22'});else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.34*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.28-Math.cos(w)*r,0]}),t=>.1-.05*t,6))
   }else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.24*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.2-Math.cos(w)*r,0]}),t=>.07-.03*t,6))
+  start('anchor')
   // Anchors: one catted at the bow, one lashed to the fore channel
   if(L>16)for(const side of [1,-1]){
     const s=.425,y=(c.beak?c.upper:beakTop)-.15,a=P(s,y,side),l=L*.085+.6,b=[a[0]+1.2*u,a[1]+.55*u,a[2]+side*1.5*u];paint(black,()=>spar([a[0]-1*u,a[1]-.05,a[2]-side*1.2*u],b,.17*u,.16*u,4));paint(gold,()=>ball(...b,.12*u,.18*u,.18*u,8))
@@ -237,6 +246,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
 
   /* ---- on deck ---- */
   const masts=c.masts.length===2?[.2,-.14]:places,clear=(s,d=.028)=>masts.every(m=>Math.abs(m-s)>d),D=s=>[s*L,deckAt(s)]
+  start('deck')
   for(const [s,kind2,l,w] of small?[[.08,'grate',1.7,1.3],[-.05,'ladder',1.1,.9],[-.25,'ladder',1.2,.9],[.29,'grate',1.2,1]]:[[.17,'grate',3,2.7],[.075,'ladder',2,2.4],[-.0,'grate',2.2,2.2],[-.095,'ladder',1.9,1.8],[-.17,'grate',2,1.6],[-.235,'ladder',1.7,1.5],[.275,'ladder',1.7,1.4],[.4,'grate',1.4,1.3]]){if(!clear(s,.02)||c.beak&&s>.44)continue;const [x,y]=D(s);hatch(x,y,0,l*u,w*u,kind2)}
   const helm=small?-.4:Math.max(-.29,(c.poop?f.at[1]:-.42)+.035);if(!old||year>1705){const [x,y]=D(helm);if(L<18)paint(fresh,()=>spar([-.47*L,y+.8*u,0],[-.38*L,y+1*u,.2*u],.06*u,.045*u,6));else{parts.wheel(x,y,0,{double:L>40});parts.binnacle(x+1.7*u,y)}}
   if(!small){const [x,y]=D(-.2);if(!old)parts.capstan(x,y,0,{bars:false});const [fx,fy]=D(fore+.018);parts.belfry(fx,fy,0,old?'#b8842c':'#b98d4a');const [gx,gy]=D(fore+.045);parts.chimney(gx,gy,0,1.5*u)
@@ -244,14 +254,17 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   }else{const [x,y]=D(.33);if(L>14)parts.windlass(x,y,Math.min(2.6*u,wide(.33)*1.2));if(L>24){const [gx,gy]=D(.255);parts.chimney(gx,gy,0,1.4*u)}const [a,b]=D(-.3);parts.skylight(a,b,0,1.6*u,1.1*u)}
   for(const m of masts)for(const s of [1,-1]){const q=m+.03,[x,y]=D(q);paint(oak,()=>{box(x,y,s*.8*u,.2*u,1*u,.2*u);if(s>0)box(x,y+.66*u,0,.14*u,.14*u,2.1*u)});for(let i=0;i<4;i++)parts.coil(x+.35*u,y,s*(.35+.55*i)*u,.2*u)}
   for(let i=0;i<(small?2:6);i++)for(const s of [1,-1]){const q=mix(quarter+.03,fore-.03,(i+.5)/(small?2:6)),[x,y]=D(q);paint([.02,.02,.022],()=>{for(let j=0;j<6;j++)ball(x+(j-2.5)*.17*u,y+.12*u,s*(wide(q)*.42),.075*u,.075*u,.075*u,6)});paint(oak,()=>box(x,y,s*wide(q)*.42,1.15*u,.09*u,.24*u))} // shot in its rack
+  start('funnel')
   if(c.funnel){const [s,h,r]=c.funnel,x=s*L,y=deckAt(s);paint([.045,.042,.04],()=>{tube(x,0,r,r,y,h,{n:28,lid:false});tube(x,0,r*1.15,r*1.15,y,y+.9,{n:28});for(const k of [.35,.7,.97])tube(x,0,r*1.05,r*1.05,mix(y,h,k),mix(y,h,k)+.18,{n:28,lid:false});spar([x-r-.2,y,0],[x-r-.2,h+.6,0],.14,.14,7)});paint([.004,.004,.004],()=>face(kit.ring(x,0,r*.96,r*.96,20).map(([a,b])=>[a,h-.4,b]),null,[0,1,0]))
     for(const z of [-1,1]){paint('#e9e2d0',()=>{tube(x+2.6,z*2,.3,.3,y,y+1.9,{n:10,lid:false});ball(x+2.75,y+2.1,z*2,.45,.42,.42,10)});for(const d of [-1,1])line([x,h*.86,0],[x+d*6,y+.6,z*B*.42],rope)}}
+  start('hammocks')
   // Hammocks in their nettings along the rails
   if(!old&&L>27)for(const side of [1,-1])for(const [a,b] of small?[[-.4,.4]]:[[quarter-.27,quarter-.008],[quarter+.008,fore-.008],[fore+.008,.44]])if(b-a>.04){const n=8,at=k=>{const s=mix(Math.max(a,c.poop?f.at[1]+.01:a),b,k),p=point(s,edge(s),side);return [p[0],p[1]+.1,p[2]-side*.24*Math.min(1,u)]};parts.hammocks(at,(b-a)*L)}
 
   /* ---- masts, rigging and sails ---- */
   const gear=[],anchorage=c.channel??(c.upperPort?c.waist-.15:c.waist-.32),royals=!old&&!c.lateen&&!c.foreAft&&L>27
   c.masts.forEach((M,m)=>{
+    start('mast')
     const s=masts[m],x=s*L,k=c.masts.length===2?[.97,1][m]:[.93,1,.7][m],mizzen=m===2,after=m===c.masts.length-1,y0=deckAt(s),tree=.43*M,cap=tree+.05*M,cross=.74*M,top2=cross+.03*M,r0=B*(mizzen?.019:.0265),r1=r0*.62,r2=r0*.36,X1=x+r0*.8+r1+.05,X2=X1+r1*.8+r2+.04,w=B*.165*k*(old?1:1.1)
     const n=c.L<18?3:Math.round((mizzen?4.4:6)*Math.sqrt(L/50))+1,spread=(mizzen?.062:.092)*L,feetX=range(n,i=>x+.35*u-spread*i/(n-1)),backs=small?1:2
     for(const side of [1,-1]){
@@ -277,6 +290,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
     if(old&&mizzen)yards[0]=yard([fronts[0]+.1,tree-.5*u,0],B*.42,thick[1],{horses:false,colour:'#5b3a22'}) // the bare yard that spreads the foot of the topsail
     gear.push({m,M,x,X1,X2,tree,cap,cross,top2,mizzen,after,y0,yards,k,r0})
   })
+  start('bowsprit')
   const last2=gear.at(-1),main=gear[1],V=gear[0]
   // Bowsprit, jib-boom, and the stays of the fore mast
   const root=[.46*L,c.upper+.6-(c.upperPort?0:.25)],slope=old?.6:c.foreAft?.3:.46,reach=L*(c.foreAft?.3:old?.44:.52),sprit=(k,up2=0,z=0)=>[root[0]+Math.cos(slope)*reach*k-Math.sin(slope)*up2,root[1]-.6+Math.sin(slope)*reach*k+Math.cos(slope)*up2,z],sr=B*.026,jr=B*.012
@@ -288,6 +302,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
     const o=sprit(.56,-sr-.3),a=yard([o[0],o[1],0],B*.42,.1,{horses:false,turn:.1,colour:'#5b3a22'}),[ex,ey]=sprit(.96,sr),h=.12*V.M;parts.squareSail(a,{low:o[1]-B*.3,a:B*.36,b:B*.38,belly:.18})
     if(!small){parts.top(ex,ey+.1,B*.055,{round:true,r:.1,rail:false});paint(pine,()=>spar([ex,ey-.3,0],[ex,ey+h*1.35,0],.13,.07,8));const b=yard([ex+.2,ey+h,0],B*.2,.06,{horses:false,turn:.1,colour:'#5b3a22'});parts.squareSail(b,{down:{o:sprit(.98,sr+.3),r:.02,l:B*.27},b:B*.25});for(const s of [1,-1])line([ex,ey+h*1.2,0],[ex-.6,ey,s*B*.05],rope)}
   }else if(L>30&&!c.funnel){const o=sprit(.46,-sr-.25),a=yard([o[0],o[1],0],B*.4,.11*u,{horses:false,turn:.08});parts.furled(a,{thick:.2*u});for(const s of [1,-1])pull(a.tip(s,.96),sprit(.57,.2))}
+  start('mast')
   // Stays
   const stay=(a,b,r=.05*u)=>{cord(a,b,r);if(!small)cord([a[0],a[1]+.5*u,0],[b[0]+.4*u,b[1]+.35*u,0],r*.7)}
   gear.forEach((g,i)=>{const p=gear[i-1];if(!p){stay([g.x,g.tree+.4,0],sprit(.4,sr),.055*u);cord([g.X1,g.cross,0],sprit(.56,sr+.1),.04*u);line([g.X2,.93*g.M,0],sprit(.98,sr+jr),rope);return}
@@ -330,6 +345,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
 
   /* ---- the men ---- */
   let turn=0;const shirts=old?['#8a6a45','#5b4a3a','#7a3b2a','#c9bd9a','#3f4a3f']:['#e8dfc8','#2f456f','#8f3b2e','#c9bd9a','#4b5a3c'],trousers=old?['#6a5a40','#8d8468','#4b4238']:['#cfc4a6','#8d8468','#e4dbc4'],[coat,guard]=coats[navy==='english'?'british':navy]||coats.british,hat=year<1690?'#2b2119':year<1795?'tricorne':'bicorne'
+  start('deck')
   const sailor=(s,z,more)=>{if(!clear(s,.012)||Math.abs(z)>wide(s)-.35*u)return;turn++;figure(s*L,deckAt(s),z,{coat:shirts[turn%5],legs:trousers[turn%3],hat:old?(turn%2?'#4a3826':'cap'):turn%3?'#1b1a19':null,dir:turn%2?1:-1,arm:turn%4===0,...more})}
   for(const p of ports)if(p.y>waistDeck&&(p.deck===9||!c.upperPort||p.x/L>quarter&&p.x/L<fore))for(const side of [1,-1])for(const [dx,dz] of small?[[.7,1.3]]:[[-.65,2],[1.1,2.2],[1.25,1.35]])sailor((p.x+dx*u)/L,side*(half(p.x/L,p.y)-dz*u))
   if(!small){for(const [s,z,arm] of [[helm+.05,-1.1],[helm+.055,.2,true],[helm+.09,1.5]])sailor(s,z*u,{coat,legs:'#ece5d2',hat,arm,skirt:!old||year>1680,belt:old?'#c9983a':undefined,dir:1});for(const z of [-.6,.6])sailor(helm-.012,z*u,{dir:1,hold:true})
@@ -337,6 +353,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
     for(let i=0;i<8;i++)sailor(mix(fore+.03,.43,i/7),(i%2?1:-1)*(1+i%3)*u);for(const g of gear)if(g.M>30)for(const [a,b] of [[-.3,.4],[.2,-.5]])figure(g.x+a*B*.15,g.tree+.17*u,b*B*.15,{coat:shirts[(g.m+3)%5],legs:trousers[g.m%3],hat:null})
   }else{sailor(-.36,-.5*u,{coat,legs:'#ece5d2',hat,arm:true});sailor(-.41,.35*u,{hold:true,dir:1});for(let i=0;i<Math.round(L/5);i++)sailor(mix(-.28,.36,i/Math.round(L/5)),(i%2?.55:-.6)*u)}
 
+  start('flag')
   const staff=[S(0,high)[0]-.3-(crest?crest*.2:0),high+sheer(-.5)+(old||c.lateen?6.4:0)*mix(1,u,.3)+(old||c.lateen?crest*.4:0),0],own=old||c.lateen||c.funnel;if(own)paint(pine,()=>spar([staff[0]+.25,point(-.5,high,1)[1]-.4,0],staff,.12*u,.07*u,7))
   const mesh=kit.made(),wideness=B*1.95;for(const g of [mesh.mesh,mesh.lines])g.scale(scale,scale,scale)
   const S1=p=>p.map(v=>v*scale);for(const g of guns){g.at=S1(g.at);g.home=S1(g.home);g.cal*=scale}for(const r of parts.recoils)r[2]=S1(r[2]);parts.recoil(mesh.mesh)
