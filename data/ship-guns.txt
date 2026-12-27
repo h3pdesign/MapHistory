@@ -830,3 +830,28 @@ bogatyr | Bogatyr-class protected cruiser | Geschützter Kreuzer der Bogatyr-Kla
 ~krassin | Arctic icebreaker | Arktischer Eisbrecher | 1917
 ~lenin59 | Nuclear icebreaker | Atomeisbrecher | 1959
 ~arktika | Nuclear icebreaker of the Arktika class | Atomeisbrecher der Arktika-Klasse | 1975
+# Merchant ships and other civil vessels
+@asmejob https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/engineering%20history/landmarks/98-ss-jeremiah-o-brien-1943.pdf ASME, Landmark brochure of the Jeremiah O’Brien (PDF)
+~gluckauf | Oil tanker | Öltanker | 1886
+~robin | Steam coaster | Küstendampfer | 1890
+~montblanc | Tramp steamer | Trampdampfer | 1899
+~liberty | Liberty ship | Liberty-Schiff | 1943 | asmejob | 1x5in s;1x3in s;8x20mm aa
+~pendleton | T2 tanker | T2-Tanker | 1944
+~idealx | First container ship, rebuilt T2 tanker | Erstes Containerschiff, umgebauter T2-Tanker | 1956
+~gatewaycity | First cellular container ship | Erstes Vollcontainerschiff | 1957
+~fitzgerald | Ore freighter of the Great Lakes | Erzfrachter der Großen Seen | 1958
+~capsandiego | General cargo ship | Stückgutfrachter | 1962
+~savannah62 | Nuclear cargo and passenger ship | Atomgetriebenes Fracht- und Fahrgastschiff | 1962
+~methaneprincess | Liquid gas carrier | Flüssiggastanker | 1964
+~torreycanyon | Supertanker | Supertanker | 1959
+~elbeexpress | Container ship of the first generation | Containerschiff der ersten Generation | 1968
+~jahreviking | Supertanker, the longest ship ever built | Supertanker, das längste je gebaute Schiff | 1979
+~exxonvaldez | Oil tanker | Öltanker | 1986
+~bergestahl | Ore carrier | Erzfrachter | 1986
+~emma | Container ship | Containerschiff | 2006
+~mozah | Liquid gas carrier of the Q-Max size | Flüssiggastanker der Größe Q-Max | 2008
+~valebrasil | Ore carrier of the Valemax size | Erzfrachter der Größe Valemax | 2011
+~fremantle | Car carrier | Autotransporter | 2013
+~dali | Container ship | Containerschiff | 2015
+~evergiven | Container ship | Containerschiff | 2018
+~mscirina | Container ship | Containerschiff | 2023

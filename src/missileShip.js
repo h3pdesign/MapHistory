@@ -6,8 +6,8 @@ import {craftFittings,darkTone,blackTone,rail} from './craftFittings.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
 const read=(list,p)=>{const i=Math.max(1,list.findIndex(s=>s[0]>=p)),b=list.at(-1)[0]<p?list.length-1:i,[a,u]=list[b-1],[z,v]=list[b];return mix(u,v,clamp((p-a)/(z-a||1)))}
 const white=[.6,.6,.57],glass=[.02,.03,.04]
-/** Length, breadth and height of a gun house, barrels, how far they reach, radius, how far it trains: the measures src/steelShip.js needs for the muzzles. */
-export const missileGuns={ak130:[7.6,5.2,3.6,2,5.4,.13,150],ak100:[5.2,3.9,3.2,1,4.4,.1,150],ak726:[5,4.4,2.6,2,3.2,.07,150],ak725:[4.6,3.9,2.3,2,2.6,.05,150],ak230:[2.4,2.2,1.7,2,1.5,.05,160],ak630:[2,1.9,2,1,1.3,.09,170],m25:[1.6,1.5,1.2,2,1.8,.05,170]}
+/** Length, breadth and height of a gun house, barrels, how far they reach, radius, how far it trains, 1 for an open mounting: the measures src/steelShip.js needs for the muzzles. */
+export const missileGuns={ak130:[7.6,5.2,3.6,2,5.4,.13,150],ak100:[5.2,3.9,3.2,1,4.4,.1,150],ak726:[5,4.4,2.6,2,3.2,.07,150],ak725:[4.6,3.9,2.3,2,2.6,.05,150],ak230:[2.4,2.2,1.7,2,1.5,.05,160],ak630:[2,1.9,2,1,1.3,.09,170],m25:[1.6,1.5,1.2,2,1.8,.05,170],open3:[2.4,1.9,1.9,1,3.4,.045,140,1],open5:[3.4,2.6,2.2,1,4.6,.075,140,1],open20:[1,1,1.7,1,1.4,.02,170,1]}
 
 /** Everything that stands on a deck. c.L and c.paint are needed, every list is optional. */
 function parts(kit,c,detail){
@@ -19,7 +19,7 @@ function parts(kit,c,detail){
   const block=(at,f0,f1,w,h0,h1,[ahead=0,astern=0,side=0]=[])=>{const p=(f,q)=>{const [x,,z]=at(f,0,q);return [x,z]},y=at(0,0,0)[1];prism([p(f1,-w/2),p(f1,w/2),p(f0,w/2),p(f0,-w/2)],[p(f1-ahead,-w/2+side),p(f1-ahead,w/2-side),p(f0+astern,w/2-side),p(f0+astern,-w/2+side)],y+h0,y+h1)}
   const missile=(a,b,r,colour=white)=>using({kind:0,colour},()=>{turned(a,b,[[0,r*.7],[.05,r],[.72,r],[.9,r*.6],[1,.01]],10);const d=b.map((v,i)=>v-a[i]);for(const k of [.1,.5])for(const s of [1,-1]){const o=a.map((v,i)=>v+d[i]*k),l=Math.hypot(d[0],d[2])||1,n=[-d[2]/l*r*2.6*s,0,d[0]/l*r*2.6*s];face([o,o.map((v,i)=>v+d[i]*.12),o.map((v,i)=>v+d[i]*.05+n[i])],null,[0,1,0])}})
 
-  // Houses: [p, z, length, breadth, foot, height, [front, back, sides] drawn in at the top, windows: 1 the bridge, 2 a row of scuttles, 3 rows of windows, colour]
+  // Houses: [p, z, length, breadth, foot, height, [front, back, sides] drawn in at the top, windows: 1 the bridge, 2 a row of scuttles, 3 rows of windows, 4 decks of balconies, colour]
   for(const [p,z,l,w,y,h,lean=[],panes=0,colour] of c.houses||[]){
     const [ahead=0,astern=0,side=0]=lean,x=X(p);steel(()=>prism([[x+l/2,z-w/2],[x+l/2,z+w/2],[x-l/2,z+w/2],[x-l/2,z-w/2]],[[x+l/2-ahead,z-w/2+side],[x+l/2-ahead,z+w/2-side],[x-l/2+astern,z+w/2-side],[x-l/2+astern,z-w/2+side]],y,y+h),colour)
     using({kind:0,colour:[...paint.deck]},()=>face([[x+l/2-ahead-.15,y+h+.03,z-w/2+side+.15],[x+l/2-ahead-.15,y+h+.03,z+w/2-side-.15],[x-l/2+astern+.15,y+h+.03,z+w/2-side-.15],[x-l/2+astern+.15,y+h+.03,z-w/2+side+.15]],null,[0,1,0]))
@@ -30,16 +30,21 @@ function parts(kit,c,detail){
     })
     if(panes===1)pane(h-1.55,.85,1.15,.92)
     if(panes===2)for(let k=1.3;k<h-.6;k+=2.7)pane(k,.34,2.3,.34,k<h-3)
+    if(panes===4)for(let k=.2;k<h-1;k+=2.9){
+      using({kind:0,colour:[.05,.075,.09]},()=>{for(const s of [1,-1])box(x,y+k+.25,z+s*(w/2-side*k/h+.02),l-ahead-astern-1.2,2,.06);box(x+l/2-ahead*k/h+.02,y+k+.25,z,.06,2,w-2*side-1.4)})
+      steel(()=>{for(const s of [1,-1]){box(x,y+k,z+s*(w/2-side*k/h+.35),l-ahead-astern-1,.2,.9);const m=Math.floor(l/(fine?3.4:8));for(let i=0;i<=m;i++)box(mix(x-l/2+astern+.6,x+l/2-ahead-.6,i/m),y+k,z+s*(w/2-side*k/h+.35),.14,2.7,.8)}},colour)
+      using({kind:6,colour:[.12,.2,.24]},()=>{for(const s of [1,-1])box(x,y+k+.2,z+s*(w/2-side*k/h+.78),l-ahead-astern-1.2,.95,.05)})
+    }
     if(panes===3)for(let k=1.2;k<h-.9;k+=2.6)pane(k,.75,1.9,.9)
     if(fine&&h>1.5&&l>3){const o=.12,q=[[x+l/2-ahead-o,y+h,z-w/2+side+o],[x+l/2-ahead-o,y+h,z+w/2-side-o],[x-l/2+astern+o,y+h,z+w/2-side-o],[x-l/2+astern+o,y+h,z-w/2+side+o]];railing([...q,q[0]],{step:2.6,heights:[.5,1],r:.022})}
   }
   // Round towers: [p, z, radius, foot, height, taper, colour]
   for(const [p,z,r,y,h,taper=1,colour] of c.drums||[])steel(()=>tube(X(p),z,r,r,y,y+h,{taper,n:fine?26:14}),colour)
-  // Funnels: [p, z, length, breadth, foot, top, lean aft, black cap, colour]
-  for(const [p,z,l,w,y,t,lean=0,cap=1.6,colour] of c.stacks||[]){
-    const o=(k,g=0)=>{const q=1-.12*k,x=X(p)-lean*k,a=l/2*q+g,b=w/2*q+g,e=Math.min(a,b)*.45;return [[x+a-e,z-b],[x+a,z-b+e],[x+a,z+b-e],[x+a-e,z+b],[x-a+e,z+b],[x-a,z+b-e],[x-a,z-b+e],[x-a+e,z-b]]},k=clamp(1-cap/(t-y))
-    steel(()=>prism(o(0),o(k),y,mix(y,t,k)),colour);using({kind:0,colour:blackTone},()=>{prism(o(k,.05),o(1,.05),mix(y,t,k),t);for(const s of [.5,-.5])tube(X(p)-lean+s*l*.42,z,Math.min(l*.17,w*.36),w*.34,t,t+.35,{n:14})})
-    if(fine)steel(()=>{for(const s of [1,-1])for(let i=0;i<4;i++)box(X(p)-lean*.3+(i-1.5)*l*.17,mix(y,t,.3),z+s*w*.485,l*.1,(t-y)*.16,.1)},shade(.45))
+  // Funnels: [p, z, length, breadth, foot, top, lean aft, black cap, colour, bands [from, to, colour] in parts of the height, 1 for a round funnel]
+  for(const [p,z,l,w,y,t,lean=0,cap=1.6,colour,bands=[],round] of c.stacks||[]){
+    const o=(k,g=0)=>{const q=round?1:1-.12*k,x=X(p)-lean*k,a=l/2*q+g,b=w/2*q+g,e=Math.min(a,b)*.45;if(round)return range(fine?28:14,i=>{const w=i/(fine?28:14)*2*Math.PI;return [x+a*Math.cos(w),z+b*Math.sin(w)]});return [[x+a-e,z-b],[x+a,z-b+e],[x+a,z+b-e],[x+a-e,z+b],[x-a+e,z+b],[x-a,z+b-e],[x-a,z-b+e],[x-a+e,z-b]]},k=clamp(1-cap/(t-y))
+    steel(()=>prism(o(0),o(k),y,mix(y,t,k)),colour);for(const [a,b,tone] of bands)steel(()=>prism(o(a,.04),o(b,.04),mix(y,t,a),mix(y,t,b)),tone);using({kind:0,colour:blackTone},()=>{prism(o(k,.05),o(1,.05),mix(y,t,k),t);for(const s of [.5,-.5])tube(X(p)-lean+s*l*.42,z,Math.min(l*.17,w*.36),w*.34,t,t+.35,{n:14})})
+    if(fine&&!round)steel(()=>{for(const s of [1,-1])for(let i=0;i<4;i++)box(X(p)-lean*.3+(i-1.5)*l*.17,mix(y,t,.3),z+s*w*.485,l*.1,(t-y)*.16,.1)},shade(.45))
   }
   // Masts: [p, z, length, breadth, foot, top, share of the size at the top, 1 for lattice, [[height, half breadth of a yard]]]
   for(const [p,z,l,w,y,t,share=.3,open,yards=[]] of c.towers||[]){
@@ -93,7 +98,8 @@ function parts(kit,c,detail){
   for(const [p,z,y,n,way=0,l=7.6] of c.fish||[]){const at=turnedTo(X(p),y,z,way);steel(()=>{turned(at(0,0,0),at(0,.55,0),[[0,1.1],[.6,1],[1,.8]],16);for(let i=0;i<n;i++){const row=n>3?i%2*.52:0,q=(i-(n-1)/2)*(n>3?.42:.68);turned(at(-l/2,.9+row,q),at(l/2,.9+row,q),[[0,.24],[.03,.31],[.94,.31],[.95,.35],[.99,.35],[1,.2]],12)}block(at,-l*.1,l*.06,n*.5+.5,.5,1.3)},shade(.95))}
   // Guns that fire on the button Fire: the mounts of the class
   for(const m of c.mounts||[]){
-    const [l,w,h,barrels,out,r,arc]=missileGuns[m.type],at=turnedTo(m.x,m.y,m.z,m.dir),spread=barrels===1?[0]:[-1,1]
+    const [l,w,h,barrels,out,r,arc,open]=missileGuns[m.type],at=turnedTo(m.x,m.y,m.z,m.dir),spread=barrels===1?[0]:[-1,1]
+    if(open){using({mount:[m.x,m.z,m.dir*rad,arc*rad]},()=>{const a=h*.72;steel(()=>{turned(at(0,0,0),at(0,a,0),[[0,w*.34],[.1,w*.32],[.2,w*.16],[1,w*.13]],14);block(at,-l*.3,l*.2,w*.4,a-.12,a+.16);for(const q of [1,-1]){const v=(f,h1,z)=>at(f,h1,z*q);for(const e of [1,-1])face([v(l*.24,a-h*.3,.12),v(l*.12,a-h*.3,w*.5),v(l*.04,a+h*.3,w*.42),v(l*.18,a+h*.34,.12)],null,[e,0,0])}},shade(.8));using({kick:r>.04?40:25+500},()=>steel(()=>turned(at(-l*.4,a,0),at(l*.2+out,a+out*.08,0),[[0,r*2.6],[.2,r*2.6],[.22,r*2],[.5,r*1.5],[1,r]],10),shade(.6)))});continue}
     using({mount:[m.x,m.z,m.dir*rad,arc*rad]},()=>{
       steel(()=>{
         if(m.type==='ak630'){turned(at(0,0,0),at(0,h,0),[[0,w*.5],[.5,w*.5],[.75,w*.42],[1,.05]],16);turned(at(0,h*.5,0),at(l*.42+out,h*.52+out*.07,0),[[0,.32],[.35,.3],[.4,.17],[1,.15]],12);return}
@@ -131,7 +137,8 @@ craft.missile=(kit,c,detail)=>{
   const noise=x=>{const v=Math.sin(x*127.1)*43758.5;return v-Math.floor(v)},worn=(o)=>{const y=o[1],band=c.band&&c.band.find(b=>y>=b[0]&&y<b[1]);if(y<(c.water??.5))return paint.water||[.2,.045,.035];if(!c.band&&y<(c.water??.5)+.55)return [.02,.021,.022];const base=band?band[2]:paint.hull;return base.map(v=>v*(.93+.07*Math.sin(o[0]*.31+y)*Math.sin(o[0]*.13)+.05*noise(Math.round(o[0]*.4)+Math.round(y*.5)*7)))}
   // Side, stern and deck. Steps of the deck are two places close to each other in c.sheer.
   const stations=[...new Set([...range(n+1,i=>{const k=i/n;return k<.5?k*k*.6+k*.7:1-((1-k)**2*.6+(1-k)*.7)}),...c.sheer.map(s=>s[0])])].sort((a,b)=>a-b),rows=[1,.92,.8,.66,.52,.38,.26]
-  const levels=p=>{const t=deck(p),w=(c.water??.5),marks=[w+.55,w+.549,w,w-.001,-1];return [...rows.map(k=>mix(w+.6,t,(k-.26)/.74)),...marks]}
+  // Edges of the coloured bands stay sharp.
+  const edges=[...new Set((c.band||[]).flatMap(b=>b.slice(0,2)))],levels=p=>{const t=deck(p),w=(c.water??.5),marks=[w+.55,w+.549,w,w-.001,-1];return [...rows.map(k=>mix(w+.6,t,(k-.26)/.74)),...edges.flatMap(y=>[y+.001,y-.001].map(v=>Math.max(w+.56,Math.min(t,v)))),...marks].sort((a,b)=>b-a)}
   for(const s of [1,-1])using({kind:0,colour:paint.hull},()=>{
     const {vertex,index}=kit,first=[],e=.0012,cols=stations.map(p=>levels(p)),m=cols[0].length
     for(let j=0;j<m;j++)stations.forEach((p,i)=>{const y=cols[i][j],q=Math.min(1-e,Math.max(e,p)),a=skin(q-e,y,s),b=skin(q+e,y,s),d=skin(q,y-.15,s),u=skin(q,y+.15,s),v=b.map((g,k)=>g-a[k]),w=u.map((g,k)=>g-d[k]),r=[v[1]*w[2]-v[2]*w[1],v[2]*w[0]-v[0]*w[2],v[0]*w[1]-v[1]*w[0]],l=(Math.hypot(...r)||1)*(r[2]*s<0?-1:1),o=skin(p,y,s);kit.tint(worn(o));first.push(vertex(o,r.map(g=>g/l),[o[0],o[1]]))})
@@ -153,6 +160,7 @@ craft.missile=(kit,c,detail)=>{
   }
   const [ex,ey,ez]=c.points.ensign,h=c.points.flag;steel(()=>{spar([ex+.02,c.points.foot,ez],[ex+.02,ey+h/2+.3,ez],.06,.04,6);if(!c.boat)spar([X(.012),deck(.012),0],[X(.012),deck(.012)+3.4,0],.05,.03,6)},rail)
   if(c.flies)fit.banner(c.flies,[ex,ey+h/2,ez],h)
+  return {skin,deck}
 }
 /** A carrier: ship and flight deck from src/unbuiltModel.js, all that stands on them from here. */
 craft.flattop=(kit,c,detail)=>{

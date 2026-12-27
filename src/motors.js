@@ -149,7 +149,7 @@ function turns(plant,k,y,length){
  * How a ship moves. rig is the text on her page, kind the name of her model. Gives {drive:'motor'|'steam'|'sail'|'oars'|'drift', …} for src/motorSound.js.
  */
 export function shipDrive({id='',k,y,kind='',rig='',length=60}){
-  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...signals(k,y,kind),horn:/liner|steam|auxiliary/.test(k)&&y>1845&&!['nautilus','triton'].includes(kind)}
+  const own=boats[kind]||/^uvii/.test(kind)&&['f46',2]||/^uix/.test(kind)&&['man9',2],size={length,...signals(k,y,kind),horn:/liner|steam|auxiliary|cargo/.test(k)&&y>1845&&!['nautilus','triton'].includes(kind)}
   if(own)return {drive:'motor',engines:[engineOf(...own)],at:'sea',...size}
   if(k==='galley'||/oars/i.test(rig)&&k==='boat')return {drive:'oars',beat:timeOf(k,kind,y),sails:!/^Oars, /.test(rig),...size}
   if(kind==='trieste')return {drive:'drift',deep:true,...size}
