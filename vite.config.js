@@ -4,6 +4,7 @@ import {join} from 'node:path'
 import {promisify} from 'node:util'
 import {gzip} from 'node:zlib'
 import {movable,packable} from './src/files.js'
+import {counts} from './scripts/counts.mjs'
 
 const pack=promisify(gzip)
 // Packs the data files in the build, so that the website stays under the 1 GB of GitHub Pages and the apps need less
@@ -49,6 +50,7 @@ async function second(site,folder){
 }
 let out,media
 export default {
+  define:{__COUNTS__:JSON.stringify(counts())},
   plugins:[{
     name:'pack-data',apply:'build',
     async config(){

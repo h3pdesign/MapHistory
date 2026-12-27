@@ -1,4 +1,5 @@
 import {Atom,Cog,Earth,FlaskConical,HeartPulse,Leaf,PawPrint,Pi,Telescope} from 'lucide'
+import {labs} from './scienceLabs.js'
 
 // Fields, cultures and periods of the science section. The entries come from scripts/science.py.
 // Fields: id, name, symbol, colour, what the field is about, and pages that belong to it. The nine colours stay apart for
@@ -87,10 +88,10 @@ export const placeOf=year=>{
   const i=Math.max(0,periods.findLastIndex(([from])=>year>=from)),[from,to]=periods[i]
   return starts[i]+shares[i]*Math.min(1,Math.max(0,(year-from)/(to+1-from)))
 }
-/** The filters of an address such as #science?culture=greek&field=plants. Unknown values are left out. */
+/** The filters of an address such as #science?culture=greek&field=plants. Unknown values are left out. ?lab=id leads to the entry of an experiment. */
 export function filtersOf(address,rows,paths=[]){
   const query=new URLSearchParams(address.split('?')[1]),known=(name,list)=>list.some(({id})=>id===query.get(name))?query.get(name):''
-  const entry=query.get('entry')
+  const entry=query.get('entry')||labs.find(({id})=>id===query.get('lab'))?.entries[0]
   return {field:known('field',fields),culture:known('culture',cultures),path:paths.find(([id])=>id===query.get('path'))?.[0]||'',entry:entry&&rows.find(row=>row[0]+' '+row[1]===entry)||null}
 }
 /** The entries that fit field, culture and search words, which may name people and places in both languages. */

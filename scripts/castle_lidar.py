@@ -9,7 +9,8 @@ lines [[x,z],...] of steep walls on whose sides the ground must not be smoothed;
 grass within the paving; keep, points of trees within the ring.
 
 Sources: Scottish Public Sector LiDAR, Open Government Licence v3.0, https://remotesensingdata.gov.scot, read from the bucket
-srsp-open-data. Overture Maps and OpenStreetMap, ODbL, as <castle>_<building, water, segment>.parquet in the folder
+srsp-open-data. Welsh Government LiDAR 2020-2023, Open Government Licence v3.0; the layer
+geonode:welsh_government_lidar_tile_catalogue_2020_2023 of https://datamap.gov.wales gives the names of its tiles. Overture Maps and OpenStreetMap, ODbL, as <castle>_<building, water, segment>.parquet in the folder
 CASTLE_AROUND. Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
 import json
@@ -43,9 +44,20 @@ def scotland(phase, *tiles):
     return [[SCOTLAND.format(folder, kind.lower(), t, kind, end) for t in tiles] for kind in ('DSM', 'DTM')]
 
 
+WALES = 'https://dmwproductionblob.blob.core.windows.net/lidar-zips/2020-22/{0}/{1}{0}.tif'
+
+
+def wales(*tiles):
+    return [[WALES.format(kind, 'wg_del_' + t) for t in tiles] for kind in ('dsm', 'dtm')]
+
+
 # Surface and ground of each castle, the first file that holds a value counts.
 SCANS = {
     'edinburghcastle': scotland(5, 'NT27SE', 'NT27SW'),
+    'stirling': scotland(4, 'NS79SE'),
+    'caernarfon': wales('29_247362_20220318', '29_248362_20220318'),
+    'harlech': wales('27_258331_20220111', '30_257331_20220320', '20_258330_20220111', '30_257330_20220320'),
+    'beaumaris': wales('29_260376_20220319', '29_260375_20220319', '29_261376_20220319'),
 }
 R = 2  # squares per metre
 
