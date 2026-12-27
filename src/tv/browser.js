@@ -4,8 +4,15 @@ import {Canvas,Path,flush} from './canvas.js'
 
 const native=globalThis.native
 // Tells when the elements changed, so that the app shows them anew.
-let changed=()=>{}
-export const onChange=run=>{changed=run}
+let tell=()=>{},muted=false
+const changed=()=>{if(!muted)tell()}
+export const onChange=run=>{tell=run}
+/** Runs something whose elements the maps do not show, so that nothing is told of them. */
+export function apart(run){
+  const before=muted
+  muted=true
+  try{return run()}finally{muted=before}
+}
 export const pressable=new Map()
 let count=0
 
@@ -60,6 +67,29 @@ class Element{
     home.childNodes.splice(home.childNodes.indexOf(this),0,...added)
     changed()
   }
+  after(...nodes){
+    const next=this.nextSibling,home=this.parent
+    if(next)next.before(...nodes)
+    else home?.append(...nodes)
+  }
+  get nextSibling(){return this.parent?.childNodes[this.parent.childNodes.indexOf(this)+1]||null}
+  get firstChild(){return this.childNodes[0]||null}
+  contains(node){return node===this||this.children.some(child=>child.contains(node))}
+  focus(){}
+  setPointerCapture(){}
+  addEventListener(kind,run){(this.heard??={})[kind]=[...(this.heard[kind]||[]),run]}
+  /** Lets an element hear an event as a browser does: first by its own handler, then by those that were added. */
+  hear(kind,more={}){
+    const event={type:kind,target:this,button:0,pointerId:1,isPrimary:true,pointerType:'touch',preventDefault(){},stopPropagation(){},...more}
+    this['on'+kind]?.(event)
+    for(const run of this.heard?.[kind]||[])run(event)
+  }
+  // Only what stands on a table has a size, see src/tv/table.js.
+  get clientWidth(){return this.room?.[0]??this.parent?.clientWidth??0}
+  get clientHeight(){return this.room?.[1]??this.parent?.clientHeight??0}
+  getBoundingClientRect(){return {left:0,top:0,width:this.clientWidth,height:this.clientHeight}}
+  // Of a slider.
+  get valueAsNumber(){return parseFloat(this.value)}
   replaceChildren(...nodes){
     for(const node of this.childNodes)if(node instanceof Element)node.parent=null
     this.childNodes=[]
