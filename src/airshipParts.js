@@ -4,7 +4,7 @@ import {named,merged,stamped} from './partMarks.js'
 // The parts that a tap on a model can name
 boat=named('gondola',boat);warCar=named('gondola',warCar);cabin=named('gondola',cabin);saloon=named('gondola',saloon);pod=named('enginecar',pod)
 gun=named('mg',gun);vanes=named('rudder',vanes);cross=named('fin',cross);boxes=named('fin',boxes);keel=named('keel',keel)
-lattice=named('keel',lattice);outrigger=named('airscrew',outrigger)
+lattice=named('keel',lattice);outrigger=named('airscrew',outrigger);basket=named('gondola',basket);spyBasket=named('gondola',spyBasket)
 
 // Gondolas, engine cars, fins and fittings of the airships of src/airships.js. x counts in metres from the nose to the stern, y up, z to starboard.
 // Every part carries its colour in its corners, so that a whole ship is one mesh of matt things, one of metal and one of glass, besides the hull and the propellers.
@@ -12,7 +12,7 @@ const TAU=2*Math.PI,rad=Math.PI/180,lerp=(a,b,u)=>a+(b-a)*u,clamp=v=>Math.min(1,
 const shades={
   frame:['#7f7d75',1],alloy:['#a3a9ab',1],steel:['#8d9499',1],wire:['#565b5e',1],engine:['#3c4042',1],brass:['#c9a24a',1],copper:['#a06a45',1],rust:['#5a4538',1],comb:['#5b5446',1],
   dark:['#1d1f21',0],glass:['#1f2c34',2],green:['#1f8a52',2],red:['#9c2a22',2],lamp:['#e9e4cf',2],white:['#dcdad0',0],wood:['#8a6238',0],floor:['#6b5236',0],leather:['#4c2f1b',0],canvas:['#8f8468',0],rubber:['#26272a',0],
-  skin:['#c99a78',0],coat:['#4d3c2a',0],suit:['#2c3140',0],trousers:['#2c3140',0],scarf:['#d8d2c0',0],hair:['#33231a',0],wicker:['#a88149',0],curtain:['#b9a98a',0]
+  skin:['#c99a78',0],coat:['#4d3c2a',0],suit:['#2c3140',0],trousers:['#2c3140',0],scarf:['#d8d2c0',0],hair:['#33231a',0],wicker:['#a88149',0],curtain:['#b9a98a',0],plane:['#b8bfc3',0],yellow:['#d9a520',0]
 }
 const kinds=[{roughness:.75,metalness:0},{roughness:.4,metalness:.55},{roughness:.1,metalness:.3}]
 
@@ -179,7 +179,7 @@ function gun(k,[x,y,z],side=0){
   k.bar([x,y,z],[x,y+.28,z],.025,'steel',7);k.bar(p(-.18),p(.32),.045,'dark',8);k.bar(p(.32),p(.92),.05,'engine',12);k.bar(p(.92),p(1.02),.02,'dark',8);k.bar(p(-.3),p(-.18),.02,'wood',6);k.bar([x-.1,y+.24,z+.1],[x+.1,y+.24,z+.1],.07,'canvas',10)
 }
 // A streamlined pod for one engine: radiator with shutters at the bow, exhaust pipes, struts, ladder and rails. big: the clad pods from 1924 on
-function pod(k,{x,deg,l,w,h,gap,prop,blades,pull,big,small}){
+function pod(k,{x,deg,l,w,h,gap,prop,blades,pull,big,small,both}){
   const [,cy,z]=k.rim(x,deg,gap+h/2),y=cy,X=u=>x+(u-.5)*l
   const form=[[0,.3],[.015,.46],[.05,.62],[.12,.8],[.24,.95],[.38,1],[.55,.97],[.72,.8],[.86,.53],[.95,.3],[1,.17]],rows=pull?form.map(([u,r])=>[1-u,r]).reverse():form,size=u=>{const i=Math.max(1,rows.findIndex(r=>r[0]>=u)),[a,b]=[rows[i-1],rows[i]];return lerp(a[1],b[1],(u-a[0])/(b[0]-a[0]))},square=2.5
   k.body({s:rows.map(([u,r])=>[X(u),w/2*r,h/2*r,y]),shift:z,square,around:k.fine?32:16,skin:big||small?'cover':'car'})
@@ -188,11 +188,12 @@ function pod(k,{x,deg,l,w,h,gap,prop,blades,pull,big,small}){
   // Shaft and propeller
   lathe(k,[X(end),y,z],[[-.1,.17*h/2.2],[.22,.1*h/2.2]].map(([a,r])=>[d*a,r]).sort((a,b)=>a[0]-b[0]),'alloy',14)
   airscrew(k,{x:X(end)+d*.3,y,z,r:prop,blades,wood:!small,hub:prop*.075,cone:small||big?prop*.13:undefined,way:deg<0?-1:1,wide:small?1.3:1.1})
+  if(both){lathe(k,[X(0)-.24,y,z],[[0,.1*h/2.2],[.34,.17*h/2.2]],'alloy',14);airscrew(k,{x:X(0)-.3,y,z,r:prop*1.12,blades,wood:true,hub:prop*.075,cone:prop*.13,way:deg<0?1:-1,wide:1.1})}
   // Struts to the hull with their feet on girders, and the ladder in its fairing
   const away=deg>=0?1:-1,t=big?.085:.05
   if(!small)for(const u of [.24,.66])for(const s of [1,-1]){const foot=on(u,Math.PI/2-s*.75);k.bar(foot,k.rim(X(u)+(u<.5?-1:1)*l*.1,deg+s*Math.min(16,58/Math.max(4,-k.rim(x,0,0)[1])*1.7),-.2),t,big?'cover':'frame',8,2.2);k.bar(foot,k.rim(X(u)+(u<.5?1:-1)*l*.12,deg+s*4,-.2),t*.8,big?'cover':'frame',8,2)}
   else for(const u of [.2,.75])for(const s of [1,-1])k.bar(on(u,Math.PI*(away>0?1:0)+s*.5),k.rim(X(u),deg+s*9,-.1),.05,'frame',8,1.6)
-  if(!pull&&!small)k.ball([X(.02),y,z],h*.17,'comb',[.3,1,1],18)
+  if(!pull&&!small&&!both)k.ball([X(.02),y,z],h*.17,'comb',[.3,1,1],18)
   if(small)return
   const windows=[[.3,.42],[.47,.59]];for(const s of [0,Math.PI])for(const [a,b] of windows){
     const q=(u,v)=>on(u,s?Math.PI-v:v,.03),g=[q(a,.18),q(b,.18),q(b,.5),q(a,.5)],net=[],index=[]
@@ -202,7 +203,7 @@ function pod(k,{x,deg,l,w,h,gap,prop,blades,pull,big,small}){
   if(!k.fine)return
   const ring=(u,r,name)=>{for(let i=0;i<24;i++)k.bar(on(u,i/24*TAU,.004),on(u,(i+1)/24*TAU,.004),r,name,3)}
   for(const u of [.13,.27,.45,.62,.78])ring(u,.011,'frame')
-  hoop(k,[X(pull?1:0)-(pull?-.01:.01),y,z],h*.18,.04,'alloy');if(!pull)for(let i=-3;i<=3;i++){const a=i*h*.045,b=Math.sqrt(Math.max(0,(h*.16)**2-a*a));k.bar([X(0)-.09,y-b,z+a],[X(0)-.09,y+b,z+a],.018,'alloy',4)}
+  if(!both)hoop(k,[X(pull?1:0)-(pull?-.01:.01),y,z],h*.18,.04,'alloy');if(!pull&&!both)for(let i=-3;i<=3;i++){const a=i*h*.045,b=Math.sqrt(Math.max(0,(h*.16)**2-a*a));k.bar([X(0)-.09,y-b,z+a],[X(0)-.09,y+b,z+a],.018,'alloy',4)}
   for(const s of [0,Math.PI]){
     for(let i=0;i<8;i++){const u=.63+i*.016;k.bar(on(u,s?Math.PI+.1:-.1,.012),on(u,s?Math.PI-.42:.42,.012),.022,'dark',4)}
     // Exhaust, blackened, along the upper side
@@ -236,6 +237,51 @@ function gear(k,[x,y,z],r,name='cover'){
 }
 export const cars={boat,warCar,pod,cabin}
 
+/** The open car of a ship without a frame, on ropes from a band around the hull, with two propellers beside it. */
+export function basket(k,{x,l,w,h,gap}){
+  const y0=k.rim(x,0,gap)[1],low=y0-h,s=shell(k,{x,y:low+h/2,l,w,h,p:3,tail:3,rows:[[0,.6,.86],[.1,.82,.94],[.4,1,1],[1,1,1]],name:'alloy',open:true}),floor=low+.15
+  band(k,s,1,.04,'wood',0,s.long,0);if(k.fine)for(let i=1;i<10;i++)upright(k,s,s.long*i/10,.014,'steel')
+  const deck=[];for(const side of [1,-1])for(let i=0;i<12;i++){const p=s.spot(s.long*(side>0?i:12-i)/12,.12,side);deck.push([p[0],floor,p[2]])}
+  plate(k,deck,.03,'floor')
+  // Ropes in a fan to the band, each split in two on its way
+  const n=k.fine?7:4,half=k.L*.24;let last
+  for(const side of [1,-1]){last=null;for(let i=0;i<n;i++){
+    const u=i/(n-1)*2-1,foot=s.spot(s.reach(x+u*l*.46),1,side),knot=[x+u*(l*.46+half*.42),y0+gap*.42,side*w*1.15];k.bar(foot,knot,.018,'canvas',4)
+    for(const e of [-1,1]){const top=k.rim(x+u*half+e*half/n*.5,side*62,.09);k.bar(knot,top,.012,'canvas',3);if(last)k.bar(last,top,.05,'seam',4);last=top}
+  }}
+  for(const e of [-1,1]){
+    const X=x+l*.12+e*1.1;inline(k,{x:X-.6,y:floor+.42,n:4,pitch:.24,r:.09,h:.4,l:1.15,base:.17,fins:0,jacket:'steel',cap:'brass',shaft:.2})
+    // Its propeller stands on a frame above the edge and is driven by a shaft
+    const hub=[x+l*.12+.1,low+h+1.5,e*(w/2+1.5)];airscrew(k,{x:hub[0]+.25,y:hub[1],z:hub[2],r:1.75,blades:4,wood:false,hub:.13,way:e,wide:1.4});lathe(k,hub,[[-.25,.05],[-.2,.13],[.2,.13],[.25,.05]],'alloy',14)
+    for(const a of [-.9,.9])k.bar([hub[0]+a,low+h,e*w*.48],hub,.035,'steel',7);k.bar([hub[0],low+h,-e*w*.3],hub,.03,'steel',7);k.bar([X,floor+.5,e*.1],hub,.026,'steel',6)
+  }
+  block(k,[x-l*.02,floor+.7,0],[.14,.9,w*.6],'comb')
+  if(k.fine){for(const [a,z] of [[-.4,.35],[-.33,-.35],[-.2,.3],[-.12,-.3],[.36,.2]])person(k,[x+a*l,floor+.92,z,'stand',a<-.25?'suit':'leather',[.4,.1]]);wheelOf(k,[x-l*.44,floor+.95,.1],.26);ladder(k,[x+l*.3,low+h,0],[x+l*.3,k.rim(x+l*.3,0,0)[1],0],.34,'canvas')}
+  cushion(k,[x,low+.05,0],w*.28)
+}
+/** The basket for a man who looked out below the clouds while the ship stayed in them. It hung far lower than here. */
+export function spyBasket(k,x){
+  const top=k.rim(x,0,-.1)[1],y=top-11,p=(a,b,c=0)=>[x+a,y+b,c];k.bar([x,top,0],p(0,1.1),.02,'wire',4)
+  k.body({s:[[x-1.1,.05,.06,y],[x-.9,.26,.28,y],[x-.3,.4,.42,y],[x+.4,.36,.36,y+.02],[x+1.3,.14,.14,y+.08],[x+1.7,.03,.04,y+.1]],around:18,skin:'wicker'})
+  for(const a of [-.5,.5])k.bar(p(a,.34),p(0,1.1),.014,'steel',4)
+  plate(k,[p(1.2,.05,-.6),p(1.2,.05,.6),p(1.75,.05,.5),p(1.75,.05,-.5)],.03,'canvas');plate(k,[p(1.2,0),p(1.25,.65),p(1.75,.6),p(1.75,0)],.03,'canvas')
+  if(k.fine){person(k,p(-.25,.32,0));for(const a of [-.7,-.1,.4])hoop(k,p(a,0),.4-Math.abs(a+.1)*.12,.02,'floor')}
+}
+/** A Sparrowhawk, 6.3 metres long, hanging from the trapeze below the hangar of the Akron or the Macon. */
+export function scoutPlane(k,x){
+  const top=k.rim(x,0,0)[1],y=top-6.2,p=(a,b,c=0)=>[x+a,y+b,c]
+  // The opening in the belly, in the shape of a T
+  for(const [a,l,w] of [[0,9,4.2],[-4.6,2.4,9]]){const g=[[a-l/2,-w/2],[a+l/2,-w/2],[a+l/2,w/2],[a-l/2,w/2]].map(([m,z])=>[x+m,k.rim(x+m,0,.05)[1],z]);plate(k,g,.05,'dark')}
+  for(const s of [1,-1]){k.bar([x-.9,top,s*1.1],p(0,1.75,s*.5),.05,'alloy',6);k.bar([x+1.4,top,s*1.1],p(0,1.75,s*.5),.05,'alloy',6)}
+  k.bar(p(0,1.75,-.7),p(0,1.75,.7),.045,'steel',6);k.bar(p(0,1.75),p(-.1,1.1),.04,'steel',6)
+  k.body({s:[[x-2.5,.42,.42,y],[x-2.3,.52,.52,y],[x-1.5,.46,.52,y],[x-.2,.42,.55,y+.02],[x+1.2,.3,.42,y+.05],[x+3.1,.08,.16,y+.12]],around:18,skin:'plane'})
+  airscrew(k,{x:x-2.62,y,z:0,r:1.35,blades:2,wood:false,hub:.1,way:-1})
+  const wing=(b,half,a)=>{for(const s of [1,-1])plate(k,[p(a,b,0),p(a,b+.12,s*half),p(a+1.05,b+.12,s*half),p(a+1.15,b,0)],.09,b>.5?'yellow':'plane')};wing(.92,3.85,-1.2);wing(-.42,3.6,-.6)
+  for(const s of [1,-1]){for(const e of [-.9,-.15]){k.bar(p(e+.2,-.4,s*2.5),p(e,.98,s*2.5),.03,'steel',5);k.bar(p(e,.2,s*.35),p(e,.92,s*.5),.025,'steel',5)}
+    k.bar(p(-1.1,-.4,s*.3),p(-1.3,-1.15,s*.85),.05,'plane',6);k.add(new T.TorusGeometry(.24,.1,8,18).translate(...k.at(p(-1.3,-1.2,s*.9)).toArray()),'rubber')
+    plate(k,[p(2.3,.15,0),p(2.5,.15,s*1.3),p(3.1,.15,s*1.2),p(3.1,.15,0)],.05,'plane')}
+  plate(k,[p(2.2,.2),p(2.7,1.05),p(3.2,.95),p(3.15,.15)],.05,'red');k.ball(p(-.05,.5),.2,'dark',[1.3,.7,1],10);person(k,p(-.05,.1,0))
+}
 /** The small rudders of LZ 1: a pair above and below its bow and one on each side of its stern. */
 export function vanes(k,xs){
   for(const x of xs)for(const s of [1,-1])for(const o of [-.55,.55]){
@@ -245,12 +291,12 @@ export function vanes(k,xs){
   }
 }
 /** Brackets at the hull that carry the propellers of the early ships, with the shaft from the engine and its gears. */
-export function outrigger(k,{x,deg,off,r,blades,from,wood}){
+export function outrigger(k,{x,deg,off,r,blades,from,wood,strong}){
   for(const s of [1,-1]){
     const c=k.rim(x,deg*s,off),drive=[c[0]+.18,c[1],c[2]]
     airscrew(k,{x:c[0]-.24,y:c[1],z:c[2],r,blades,wood,hub:r*.09,way:s,wide:wood?1:1.5})
     lathe(k,[c[0]-.16,c[1],c[2]],[[0,.05],[.04,.15],[.42,.15],[.52,.05]],'alloy',14)
-    for(const e of [-1,1])for(const q of [-1,1])k.bar(drive,k.rim(x+e*1.7,deg*s+q*7,-.1),.032,'frame',7,1.5)
+    for(const e of [-1,1])for(const q of [-1,1])k.bar(drive,k.rim(x+e*(strong?2.4:1.7),deg*s+q*7,-.1),strong?.09:.032,strong?'cover':'frame',7,strong?2.2:1.5)
     if(from){const a=[from[0],from[1],s*from[2]];k.bar(a,drive,.028,'steel',8);if(k.fine)for(const u of [.33,.66]){const p=a.map((v,i)=>lerp(v,drive[i],u));k.ball(p,.055,'brass',[1,1,1],8)}}
     if(k.fine)for(const e of [-1,1]){const p=k.rim(x+e*2.6,deg*s,-.05);k.bar(drive,p,.008,'wire',3)}
   }

@@ -7,7 +7,7 @@ import {specials} from './shipSpecials.js'
 import {cities,craft,navalPlanes,rockets} from './modelsData.js'
 
 const airNations={B:['Britain','Großbritannien'],A:['United States','Vereinigte Staaten'],D:['Germany','Deutschland']}
-const airGroups={early:['One of the first Zeppelins','Einer der ersten Zeppeline'],airline:['Airship of the first airline','Luftschiff der ersten Fluglinie'],war:['Airship of the First World War','Luftschiff des Ersten Weltkriegs'],ocean:['Airship across the oceans','Luftschiff über die Ozeane'],today:['Airship of today','Luftschiff von heute']}
+const airGroups={early:['One of the first Zeppelins','Einer der ersten Zeppeline'],airline:['Airship of the first airline','Luftschiff der ersten Fluglinie'],war:['Airship of the First World War','Luftschiff des Ersten Weltkriegs'],ocean:['Airship across the oceans','Luftschiff über die Ozeane'],others:['Airship of another builder','Luftschiff eines anderen Erbauers'],today:['Airship of today','Luftschiff von heute']}
 
 /** All models as {group,name,year,picture,link,about}, for src/models.js. known has the words of the ships register, land its tanks, guns, units and weapons (landModels of src/land/register.js), which Apple TV does not have, cars those of src/cars/data.js, trains those of src/trains/data.js, castles those of src/castles/index.js. kinds are the tiles that stand for the many ships of a type. */
 export function modelList({ships,airships,missions,machines,known,land=[],cars=[],trains=[],castles=[]}){
