@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {seaLight,common,shade,finish} from './seaLight.js'
 import {shipYard,pointsOf,lookOf,formOf,ownKind} from './shipModel.js'
 import {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
+import {steelFittings} from './steelFittings.js'
 import {isOared} from './oaredShip.js'
 import {firing,delayOf,shotDelay} from './firing.js'
 import {gunSound} from './gunSound.js'
@@ -154,14 +155,14 @@ function modelOfSpec(spec,{scene,light}){
     const box=new T.Box3().setFromBufferAttribute(v.mesh.getAttribute('position'))
     return {length:v.length,beam:v.beam,wide:v.wide,box,dry:v.dry,casters:()=>[mesh],shot:recoil&&shot.value,guns:broadsides(v.guns),update(){},dispose(){v.mesh.dispose();v.lines?.dispose();mesh.material.dispose();lines&&lines.material.dispose();side.dispose();cloth.dispose()}}
   }
-  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot)
+  const shot={value:new T.Vector4(-1,0,0,0)},yard=shipYard(scene,light,1,shot),flags=flagLocker(scene,light,6),steel=isSteel(spec.kind)&&steelYard(scene,light,1,yard.view,yard.shadowView,shot,steelFittings)
   const ship=spec.own?{kind:ownKind(formOf(spec),spec.own)}:{kind:spec.kind,hull:spec.hull},p=steel?steelPoints(spec.kind):pointsOf(formOf(ship)),flown=name=>name in flagOf?streaming(flagOf[name],...AFT):undefined,cell=flown(spec.flag),jack=flown(spec.jack)
-  if(steel)steel.add(spec.kind,2,{...flat,aim:0,trained:0})
+  if(steel)steel.add(spec.kind,3,{...flat,aim:0,trained:0})
   else if(isOared(spec.kind))yard.add(spec.kind,2,{...flat,nation:spec.nation||0,trim:[.3,.8,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,1],set:p.sails?[1,1,0,p.oars?.3:0]:[1,0,0,p.oars?.3:0]})
   else yard.add(formOf(ship),2,{...flat,nation:spec.nation||0,trim:[.32,.85,lookOf[spec.look]??0,0],fall:[0,0,0,0],top:[0,0,0,.9],set:[1,1,1,0]})
   yard.end();steel&&steel.end()
   // Turrets are turned by drawing up the one ship of the yard again.
-  const train=(aim,trained)=>{steel.begin();steel.add(spec.kind,2,{...flat,aim,trained});steel.end()}
+  const train=(aim,trained)=>{steel.begin();steel.add(spec.kind,3,{...flat,aim,trained});steel.end()}
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
   flags.begin();if(cell!==undefined){
     flags.add(three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1);if(p.oars&&p.masts[1])flags.add([p.masts[1][0],p.masts[1][1]+.4,0],2,cell,2)
