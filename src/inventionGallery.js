@@ -1,4 +1,4 @@
-import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,MapPin,Play,Pointer,Square,Rotate3d,X} from 'lucide'
+import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,Map as MapIcon,MapPin,Play,Pointer,Square,Rotate3d,X} from 'lucide'
 import './inventionGallery.css'
 import {fetch} from './files.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
@@ -388,6 +388,14 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       if(lab)links.append(opens('#science?lab='+lab.id,FlaskConical,t('Try it: ','Ausprobieren: ')+t(...lab.title)))
       if(model?.own)links.append(Object.assign(make('small',t(...(await import('./inventions/index.js')).looks[model.own])),{className:'modelNote'}))
       else if(model)links.append(opens(model.link,Rotate3d,t('More about this model','Mehr zu diesem Modell')))
+      // Leonardo's machines: the sheet, the purpose, whether it was ever built and whether it would work
+      const sheet=model?.own?.startsWith('leo-')&&(await import('./inventions/leonardoSheets.js')).sheets[model.own]
+      if(sheet){
+        const facts=make('dl')
+        facts.className='sheetFacts'
+        ;[['Drawing','Zeichnung'],['What for','Wozu'],['Built then?','Damals gebaut?'],['Would it work?','Würde es gehen?']].forEach((name,i)=>facts.append(make('dt',t(...name)),make('dd',t(...sheet[i]))))
+        links.prepend(facts,opens('#history?area=ó',MapIcon,t('Leonardo and his time','Leonardo und seine Zeit')))
+      }
       section.querySelector(':scope>p')?.after(links)
     }
   }
