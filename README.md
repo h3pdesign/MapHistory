@@ -116,6 +116,7 @@ The **Start** tab or the Orbiseum logo returns to the start page. Each section a
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
 | Museum of battles: a table model of every battle | [`#battlefields`](https://h3pdesign.github.io/MapHistory/#battlefields) |
 | Napoleon museum: paintings, objects in 3D, the 26 marshals and the march on Moscow | [`#napoleon`](https://h3pdesign.github.io/MapHistory/#napoleon) |
+| Museum of the World Wars: 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead | [`#worldwars`](https://h3pdesign.github.io/MapHistory/#worldwars) |
 | Museum of the Enlightenment: ten halls, 31 journeys to travel along and Schiller's room with a paper theatre | [`#aufklaerung`](https://h3pdesign.github.io/MapHistory/#aufklaerung) |
 | Museum of writers: portraits, books and a room for Theodor Fontane | [`#writers`](https://h3pdesign.github.io/MapHistory/#writers) |
 | Museum of biology: famous animals, the human body and the beginning of life | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
@@ -158,6 +159,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
+| [Museum of the World Wars](docs/world-wars-museum.md) | Its halls, the numbers of the dead, sources, rules, and how to add a picture or a theme |
 | [Museum of chemistry](docs/chemistry.md) | The elements and the laboratory: sources of all values, how the specimens are made, and how to add an experiment |
 | [Museum of the Enlightenment](docs/enlightenment-museum.md) | Halls, journeys and Schiller's room: where people, pictures and texts come from, and how to add one |
 | [Museum of writers](docs/writers.md) | Who is shown, sources, how to add a writer, Fontane's room |
