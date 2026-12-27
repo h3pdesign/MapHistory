@@ -12,6 +12,11 @@ import {labs} from '../src/scienceLabs.js'
 import {rooms,shapes} from '../src/regionStories.js'
 import {ages,byAge,makerOf,regions,smallFile} from '../src/regions.js'
 import {halls as romanHalls} from '../src/rulersHalls.js'
+import {battles as fought} from '../src/battles/index.js'
+import {landModels,landPicture} from '../src/land/register.js'
+import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
+import {chart} from '../src/napoleonMuseum/march.js'
+import {advance,celsius,cold,places as towns,retreat,steps,wings} from '../src/napoleonMuseum/minard.js'
 
 const load=async file=>JSON.parse(await readFile('public/'+file,'utf8')),both=run=>[run('en',(en,de)=>en),run('de',(en,de)=>de)]
 // The pages of the website bring style sheets and maps along that nothing here needs.
@@ -27,6 +32,7 @@ export async function packMuseums({out,save,pair,families,run,sips,known}){
   await save('museums/orders',await monasteries(out,families,run,sips))
   await save('museums/battles',await battles(out))
   await stars(out,save,known)
+  await napoleon(out,save,known,run,sips)
 }
 
 /** A table model of every battle on land and at sea. The exhibit leads to the page of the battle. */
@@ -67,6 +73,59 @@ async function stars(out,save,known){
       }),
       labs:tools.filter(id=>flat.has(id)),kin:kin.map(([id,...why])=>({id,why})),sources:sources.map(([name])=>name)}
   }))
+}
+
+/** The Napoleon museum: its halls, a page for each picture, the objects as models to turn, and Minard's chart of the march on Moscow in numbers. */
+async function napoleon(out,save,known,run,sips){
+  const pictures=await load('../src/napoleonMuseum/pictures.json'),folder='museums/napoleon/',own=[...pieces.values()],of=kind=>own.filter(p=>p.kind===kind),land=new Map(landModels.map(m=>[m.id,m]))
+  await mkdir(out+'/'+folder+'large',{recursive:true})
+  const copy=(from,to=from)=>copyFile('public/napoleon/museum/'+from,out+'/'+folder+to)
+  await Promise.all([...[...of('person'),...of('work')].map(({id})=>copy(id+'.webp')),...of('work').map(({id})=>copy(`large/${id}.avif`)),...of('object').map(({id})=>copy(`objects/${id}.webp`,`object-${id}.webp`))])
+  // The sheet on the wall. sips knows no style sheets, so the lines get the colours of src/napoleonMuseum.css here.
+  const sheet=out+'/'+folder+'march.svg'
+  await writeFile(sheet,`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 60 1000 460"><rect y="60" width="1000" height="460" fill="#f3ecd9"/>${chart(999,{words:false}).replaceAll('class="nmIdle"','opacity="0.17"').replaceAll('class="out"','stroke="#d9a975" stroke-linecap="round"').replaceAll('class="back"','stroke="#2a2522" stroke-linecap="round"')}</svg>`)
+  await run(sips,['-s','format','jpeg','-s','formatOptions','80',sheet,'--out',out+'/'+folder+'march.jpg']);await run('/bin/rm',[sheet])
+  const when=year=>year==='19th century'?[year,'19. Jahrhundert']:[year,year.replace('1840s','1840er Jahre').replace('c. ','um ')],same=text=>[text,text]
+  const goes=ref=>{
+    const [kind,id]=ref.includes(':')?ref.split(':'):['piece',ref]
+    return kind!=='piece'?[kind,id]:id==='march'?['napoleon-march',id]:pieces.get(id).kind==='object'?['object',id]:['napoleon',id]
+  }
+  const link=ref=>{
+    const go=goes(ref),name={battle:id=>fought.find(b=>b.id===id).name,unit:id=>land.get(id).n,art:()=>['In the museum of art','Im Museum der Kunst']}[go[0]]?.(go[1])||pieces.get(go[1]).name
+    return {name,go}
+  }
+  const event=id=>{
+    if(!onMap[id])return []
+    const query=new URLSearchParams(onMap[id].split('?')[1]),[year,...title]=query.get('event').split(' '),number=known.get(year+title.join(' '))
+    if(!number)throw Error('No event for the Napoleon museum: '+query.get('event'))
+    return [{name:['On the map','Auf der Karte'],go:['event',query.get('area'),String(number)]}]
+  }
+  const links=p=>[...(p.links||[]).map(link),...event(p.id)]
+  const item=ref=>{
+    const go=goes(ref),[kind,id]=go
+    if(kind==='battle'){const b=fought.find(b=>b.id===id),[w,h]=stills[id];return {picture:`museums/battles/${id}.webp`,ratio:+(w/h).toFixed(3),name:b.name,lines:[b.date,['Table model','Tischmodell']],go}}
+    if(kind==='unit')return {picture:`ships/land-${id}.webp`,ratio:1.5,name:land.get(id).n,lines:[['Model in 3D','Modell in 3D']],go}
+    const p=id==='march'?march:pieces.get(id)
+    if(id==='march')return {picture:folder+'march.jpg',ratio:+(1000/460).toFixed(3),frame:'walnut',name:p.name,lines:[p.what],go}
+    if(kind==='object')return {picture:`${folder}object-${id}.webp`,ratio:+(p.size[0]/p.size[1]).toFixed(3),name:p.name,lines:[['Object in 3D','Objekt in 3D']],go}
+    const [w,h]=pictures[id]
+    return {picture:folder+id+'.webp',ratio:+(w/h).toFixed(3),frame:'gilt',name:p.name,lines:p.kind==='person'?[same(p.years),p.role]:[p.painter,when(p.year)],go}
+  }
+  const stills=await load('../src/battleMuseum/stills.json')
+  await save('museums/napoleon',{title:['Napoleon museum','Napoleon-Museum'],views:[
+    {id:'halls',tab:['Halls','Säle'],title:['Napoleon and his time','Napoleon und seine Zeit'],text:['From a house in Ajaccio to an island in the South Atlantic: paintings and portraits, his hat and his camp bed, the soldiers and the battles on the table, and those who paid for it all.','Von einem Haus in Ajaccio zu einer Insel im Südatlantik: Gemälde und Porträts, sein Hut und sein Feldbett, die Soldaten und die Schlachten auf dem Tisch, und die, die für alles bezahlten.'],
+      halls:napoleonHalls.map(({title,dates,text,wall,hang,stand})=>({title,dates:same(dates),text,wall,hanging:hang.map(item),standing:stand.map(item)}))},
+    {id:'march',tab:march.name,halls:[]}
+  ]})
+  await save('museums/napoleon-pieces',[...pieces.values()].filter(p=>p.kind==='person'||p.kind==='work').map(p=>{
+    const [w,h,,author,licence]=pictures[p.id],work=p.kind==='work',size=n=>n.toFixed(2)
+    return {id:p.id,hall:[p.hall.number,p.hall.title],wall:p.hall.wall,name:p.name,picture:folder+(work?`large/${p.id}.avif`:p.id+'.webp'),ratio:+(w/h).toFixed(3),work:work||undefined,
+      about:work?[both(l=>p.painter[+(l==='de')]+', '+when(p.year)[+(l==='de')]),p.where,p.size&&both(l=>{const text=`${size(p.size[0])} × ${size(p.size[1])} m`;return l==='de'?text.replaceAll('.',','):text})].filter(Boolean):[same(p.years),p.role],
+      text:p.text,links:links(p),credit:both((l,t)=>t('Picture: ','Bild: ')+(author?author+', ':'')+(licence==='Public domain'?t('public domain','gemeinfrei'):licence)+', Wikimedia Commons')}
+  }))
+  await save('napoleon/tables',of('object').map(p=>({kind:'object',id:p.id,halls:['napoleon'],name:p.name,ask:p.what,when:p.what,entries:[],picture:`${folder}object-${p.id}.webp`,text:p.text,note:p.note,links:links(p)})))
+  await save('napoleon/march',{advance,retreat,wings,cold:cold.map(([lon,degrees,...date])=>({lon,degrees,celsius:celsius(degrees),date})),places:towns.map(([lon,lat,name])=>({at:[lon,lat],name:[name[0],name[1]||name[0]]})),
+    steps:steps.map(({day,men,date,title,text,links})=>({day,men,date,title,text,links:links.map(link)})),links:event('march')})
 }
 
 async function maps(out,pair){
