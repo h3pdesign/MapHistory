@@ -189,7 +189,7 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
   // A dome of flat sides: [[radius, height]…] from below, n sides, the first corner at the bearing turn. ribs: colour of its edges.
   const cupola=(x,z,list,{n=8,turn=22.5,ink=roof,kind=SLATE,ribs}={})=>{
     const rings=list.map(([r,y])=>arc(x,z,Math.max(r,.01),turn,turn+360,n).map(([a,b])=>[a,y,b]))
-    loose(ink,kind,()=>{for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++){const [a,b]=rings.slice(i-1,i+1),q=(j+1)%n;list[i][0]<.02?k.polygon([a[q],a[j],b[j]]):k.quad(a[q],a[j],b[j],b[q])}})
+    k.using({ink,kind,loose:'roof'},()=>{for(let i=1;i<rings.length;i++)for(let j=0;j<n;j++){const [a,b]=rings.slice(i-1,i+1),q=(j+1)%n;list[i][0]<.02?k.polygon([a[q],a[j],b[j]]):k.quad(a[q],a[j],b[j],b[q])}})
     if(ribs)loose(ribs,PLAIN,()=>{for(let i=1;i<rings.length;i++)rings[i].forEach((p,j)=>k.beam(rings[i-1][j],p,.16,.12))})
   }
   return {cupola,figure,vase,balustrade,pilaster,pillar,hood,oval,loose,block,ledge,arch,lights,rows,dress,frieze,buttress,finial,spire,crown,chimney,dormer,saddle,gable,steps,turret,quoins}
