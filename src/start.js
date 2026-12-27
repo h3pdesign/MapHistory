@@ -11,6 +11,7 @@ import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {journeyGroups} from './startJourneys.js'
 import {startCities} from './startCities.js'
+import {stories} from './stories/index.js'
 import {castles3d} from './castles/index.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
@@ -210,7 +211,7 @@ export function createStart(go){
         <p>${t('Turn a model and press Fire: a broadside rolls from bow to stern, turrets swing round, barrels run back and rockets leave their rails, with flash, smoke and thunder.','Drehen Sie ein Modell und drücken Sie auf Feuern: Eine Breitseite rollt vom Bug zum Heck, Türme schwenken, Rohre laufen zurück und Raketen verlassen ihre Schienen, mit Blitz, Rauch und Donner.')}</p>
         <a class="all" href="${gun(startFiring[0][0])}">${t('Fire a broadside','Eine Breitseite feuern')}</a><nav aria-label="${t('More guns','Mehr Geschütze')}">${[['?type=cannon','All cannons','Alle Kanonen'],['?type=tank','All tanks','Alle Panzer'],['?part=ships','All ships','Alle Schiffe']].map(([to,en,de])=>`<a href="${links.ships}${to}">${t(en,de)}</a>`).join('')}</nav></div>
       <ul aria-label="${t('Models that fire','Modelle, die feuern')}">${startFiring.map(([id,name,when])=>`<li><a href="${gun(id)}"><img src="./start/firing/${id}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${when}</small></a></li>`).join('')}</ul></section>`
-    const seaBattles=`<section class="feature seaBattles"><a class="cover" href="#bismarck-3d"><img src="./start/seabattles.webp" alt="" loading="lazy"><span>${t('The Hood opens fire, 24 May 1941','Die Hood eröffnet das Feuer, 24. Mai 1941')}</span></a>
+    const seaBattles=`<section class="feature seaBattles"><a class="cover" href="#bismarck-3d"><img src="./start/seabattles.webp" alt="" loading="lazy"><span>${t('The Bismarck fires at the Hood, 24 May 1941','Die Bismarck feuert auf die Hood, 24. Mai 1941')}</span></a>
       <div class="about">${title({name:t('Sea battles in 3D','Seeschlachten in 3D'),to:'#bismarck-3d'})}
         <p>${t('New: the hunt for the Bismarck, from the Denmark Strait and the Swordfish in the gale to the last battle. Sail along in the greatest battles at sea since Salamis, with the thunder of the guns.','Neu: die Jagd auf die Bismarck, von der Dänemarkstraße über die Swordfish im Sturm bis zum letzten Gefecht. Fahren Sie mit in den größten Seeschlachten seit Salamis, mit dem Donner der Geschütze.')}</p>
         <a class="all" href="#bismarck-3d">${t('Follow the hunt in 3D','Die Jagd in 3D verfolgen')}</a><nav aria-label="${t('More sea battles','Mehr Seeschlachten')}"><a href="${links.battles}">${t('All battles','Alle Schlachten')}</a><a href="${links.navies}">${t('The navies compared','Die Flotten im Vergleich')}</a></nav></div>
@@ -229,6 +230,9 @@ export function createStart(go){
     const cities3d=`<section class="wide cities3d"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
         <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const told=`<section class="wide cities3d stories"><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
+        <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
+      <ol>${stories.map(({id,image,minutes,steps,name,text})=>`<li><a href="${links.story}?id=${id}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const castles=`<section class="wide cities3d castles3d"><div class="head"><div>${title({name:t('Castles in 3D','Burgen in 3D'),to:links.castles})}
         <p>${t('Walk around great castles, see them grow stage by stage and cut them open to look into halls, cellars and stables.','Gehen Sie um große Burgen herum, sehen Sie zu, wie sie Stufe um Stufe wachsen, und schneiden Sie sie auf, um in Säle, Keller und Ställe zu blicken.')}</p></div>
         <nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${links.castles}">${t(`All ${castles3d.length} castles in 3D`,`Alle ${castles3d.length} Burgen in 3D`)}</a><a href="${links.history}?area=ã">${t('514 castles on the map','514 Burgen auf der Karte')}</a></nav></div>
@@ -277,7 +281,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+'<section class="studio"></section>'
+    q('.sectionCards').innerHTML=first+told+'<section class="studio"></section>'
       +tabbed('sights',t('Castles, cities and machines in 3D','Burgen, Städte und Maschinen in 3D'),[[t('Castles','Burgen'),'#6b7a2c',castles],[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines]])
       +others[0]+moon
       +tabbed('models',t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),[

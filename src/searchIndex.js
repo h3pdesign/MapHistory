@@ -7,6 +7,7 @@ import {records} from './records.js'
 import {normalize} from './historyPanel.js'
 import {fetch} from './files.js'
 import {castles3d} from './castles/index.js'
+import {stories} from './stories/index.js'
 
 const pages=[
   ['Maps in 3D','Karten in 3D',links.maps,'terrain relief gelande'],['Research','Forschung',links.research,'archaeology archaologie'],['Family trees of rulers','Stammbäume der Herrscher',links.genealogy,'genealogy genealogie kings konige emperors kaiser'],
@@ -28,6 +29,7 @@ const both=(a,b)=>[0,1].map(i=>a[i]+' · '+b[i])
 export const sources=[
   {id:'themes',name:['Themes','Themen'],load:async()=>[
     ...areas.filter(a=>a.id!=='A').map(a=>entry(a.name,['Theme with map and events','Thema mit Karte und Ereignissen'],'#history?area='+a.id,also[a.id])),
+    ...stories.map(s=>entry(s.name,['Guided story','Geführte Geschichte'],links.story+'?id='+s.id,'story geschichte tour')),
     ...castles3d.map(c=>entry(c.name,['Castle in 3D','Burg in 3D'],c.link,c.place.join(' '))),
     ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},
   {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9]),words:r.text,weight:r[4],loose:true}))},
