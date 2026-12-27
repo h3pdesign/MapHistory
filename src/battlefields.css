@@ -32,8 +32,8 @@
 
 #battlefields .hallFloor{--row:400px;--floorTone:#7b5f45}
 #battlefields .hallFloor .exhibit{padding-inline:calc(14px*var(--stand))}
-.bfWall .hallFloor img.exhibitThing{width:calc(310px*var(--show));height:auto;max-width:calc(100vw - 40px);max-height:none;margin-bottom:-7px}
-#battlefields .hallFloor .exhibitLabel{align-self:center;width:calc(250px*var(--stand))}
+.bfWall .hallFloor img.exhibitThing{width:calc(310px*var(--show));height:auto;max-width:calc(100vw - 40px);max-height:none;margin-bottom:5px}
+#battlefields .hallFloor .exhibitLabel{align-self:center;width:calc(324px*var(--show));max-width:calc(100vw - 32px)}
 
 .bfBattle{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);height:100%;background:var(--surface)}
 .bfShow{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 26%),#0000),linear-gradient(color-mix(in oklab,var(--wall),#000 28%),color-mix(in oklab,var(--wall),#000 55%))}
@@ -114,7 +114,7 @@
   .bfRow button:nth-child(n+3){display:none}
   #battlefields .hallFloor{--row:316px}
   .bfWall .hallFloor img.exhibitThing{width:calc(250px*var(--show))}
-  #battlefields .hallFloor .exhibitLabel{width:calc(206px*var(--stand))}
+  #battlefields .hallFloor .exhibitLabel{width:calc(262px*var(--show))}
   .bfBattle{display:block;height:auto}
   .bfShow{height:min(52dvh,400px)}
   .bfTold{padding:12px 18px 26px}

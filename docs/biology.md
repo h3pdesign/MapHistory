@@ -12,13 +12,14 @@
 ## Human body
 
 - Shapes: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution-Share Alike 2.1 Japan (https://doi.org/10.18908/lsdba.nbdc00837-000). They were measured from MRI scans of an adult man. The files in `public/biology/body` are simplified from them and stay under the same licence. The page names it.
-- `scripts/anatomy.mjs` sorts the shapes into the 100 parts of `src/biology/anatomy.js`, simplifies and packs them (1.1 MB in six layers, each loaded when it is shown). `scripts/anatomy_skin.py` closes the skin to a plain surface, like that of a mannequin.
-- Not in the model: the sexual organs, hair, small vessels, nerves of the limbs and lymph nodes.
+- `scripts/anatomy.mjs` sorts the shapes into the 100 parts of `src/biology/anatomy.js`, simplifies and packs them (2.7 MB in eight layers, each loaded when it is shown). `src/biology/tissue.js` adds fibres, vessels and grain in the shader, so they need no download. `scripts/anatomy_skin.py` closes the skin to a plain surface, like that of a mannequin.
+- Layers "Female organs" and "Male organs": only one of the two is shown at a time. The male inner organs were measured like the rest. The scanned person was a man, so `scripts/anatomy_female.mjs` shapes womb, tubes, ovaries and vagina by hand and places them in the same pelvis. They show the arrangement, not a measured woman.
+- Not in the model: the outer sexual organs (they are in the labelled sections of the third wing), hair, small vessels, nerves of the limbs and lymph nodes.
 - Heartbeat (70 a minute) and breath (14 a minute) are shown a little larger than life.
 
 ## Exhibits to touch
 
-`src/biology/touchList.js` lists them, `touch.js` draws the eight of the body and `beginning.js` the three on the beginning of life, on the stage that the museum of science uses (`src/exhibits/stage.js`). A new one needs a line in the list and a function of the same name.
+`src/biology/touchList.js` lists them, `touch.js` draws the eight of the body and `beginning.js` the two on the beginning of life, on the stage that the museum of science uses (`src/exhibits/stage.js`). A new one needs a line in the list and a function of the same name.
 
 They explain and do not measure. Numbers come from:
 
@@ -30,7 +31,9 @@ They explain and do not measure. Numbers come from:
 
 ## Beginning of life
 
-`src/biology/lifeWing.js`. Written like a biology book for schools. Rule: sexual intercourse is explained in words only, with no picture, model or animation of it. The organs are plain, numbered drawings.
+`src/biology/lifeWing.js`. Written like a biology book for schools. Rule: sexual intercourse is explained in words only, with no picture, model or animation of it. The organs are shown one by one, numbered, as models and as sections of the pelvis.
+
+- Models: `lifeModels.js` builds six of them (womb and ovaries, testicle and ducts, egg, sperm cell, first days, child in the womb), `lifeTexts.js` names their parts, `lifeViewer.js` shows them. `carve.js` turns a formula for a body into a mesh with clean cut edges, so nothing is downloaded. They are simplified and not scans.
 
 - Organs, cycle, sperm, fertilisation and birth: OpenStax, Anatomy and Physiology 2e, [27.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system), [27.2](https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system), [28.1](https://openstax.org/books/anatomy-and-physiology-2e/pages/28-1-fertilization), [28.4](https://openstax.org/books/anatomy-and-physiology-2e/pages/28-4-changes-during-pregnancy-labor-and-birth).
 - Lengths, weights and steps by week: [Cleveland Clinic](https://my.clevelandclinic.org/health/articles/fetal-development-stages-of-growth), turned from inches and pounds and rounded. Weeks count from the last period.

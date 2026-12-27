@@ -21,7 +21,10 @@ async function worker(){
   await page.goto(server.resolvedUrls.local[0]+'blank.html')
   for(let id;id=todo.shift();){
     const {url,w,h}=await page.evaluate(async id=>{
-      const [{diorama},{artStage}]=await Promise.all([import('/src/battleMuseum/diorama.js'),import('/src/artStage.js')]),W=1300,H=900,stage=artStage(document.querySelector('#host'),await diorama(id),{still:true})
+      const [{diorama},{artStage}]=await Promise.all([import('/src/battleMuseum/diorama.js'),import('/src/artStage.js')]),W=1300,H=900,model=await diorama(id)
+      // Seen from the front, so that they stand level on the plinths.
+      model.look=[0,33,1]
+      const stage=artStage(document.querySelector('#host'),model,{still:true})
       stage.paint()
       const all=Object.assign(document.createElement('canvas'),{width:W,height:H}),c=all.getContext('2d',{willReadFrequently:true})
       c.drawImage(stage.canvas,0,0,W,H);stage.dispose()

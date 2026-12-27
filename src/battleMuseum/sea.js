@@ -25,7 +25,7 @@ export async function seaTable(data,{text,first}){
   group.add(eye)
 
   // The water
-  const ripples=keep(rippled()),water=keep(new T.MeshPhysicalMaterial({color:'#1a4857',roughness:.2,normalMap:ripples,normalScale:new T.Vector2(.55,.55),clearcoat:.7,clearcoatRoughness:.12})),r0=dice(7)
+  const ripples=keep(rippled()),water=keep(new T.MeshPhysicalMaterial({color:'#1a4857',roughness:.2,normalMap:ripples,normalScale:new T.Vector2(.55,.55),clearcoat:.25,clearcoatRoughness:.3,specularIntensity:.45})),r0=dice(7)
   const NX=120,NZ=78,top=keep(new T.PlaneGeometry(W,D,NX,NZ).rotateX(-Math.PI/2)),pos=top.attributes.position,swell=long*.006,wave=(x,z)=>swell*(Math.sin(x/long*7+z/long*3)+.6*Math.sin(x/long*-4+z/long*9+1)+.4*Math.sin(x/long*15+2))*smooth(Math.min(W/2-Math.abs(x),D/2-Math.abs(z))/(long*.25))
   for(let i=0;i<pos.count;i++)pos.setY(i,wave(pos.getX(i),pos.getZ(i)))
   top.computeVertexNormals();const uv=top.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*W/long*.7,uv.getY(i)*D/long*.7)
