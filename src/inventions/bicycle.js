@@ -1,3 +1,5 @@
+import {num,say} from '../labs/bench.js'
+import {turning} from './use.js'
 import {across,black,brass,drum,iron,place,steel} from './tools.js'
 export const motion=['Ride','Fahren'],look=[24,9,1]
 const tyre=['#7d7a74','rubber'],hide=['#5c3a22','leather'],R=[-.52,.4],F=[.6,.44],C=[-.03,.33],RC=.098,RR=.05
@@ -42,4 +44,9 @@ export function draw(k){
   k.at([...R,0],[],()=>{for(let i=0;i<14;i++){const a=.35+i*.125;k.box([Math.cos(a+.3)*.43,Math.sin(a+.3)*.43,0],[.004,.056,.05],black,[0,0,a+.3])}})
   for(const [x,y] of [R,F])for(const s of [-1,1]){k.bar([x,y,s*.085],[x,.02,s*.2],.009,brass,.011,10);k.ball([x,y,s*.08],.018,brass,{n:12})}
   for(const [x] of [R,F])k.box([x,.012,0],[.06,.02,.46],brass)
+}
+export function use(b,m){
+  const RATE=24.8,WAY=5.0,pace=b.reading(say('Speed','Tempo')),way=b.reading(say('With one turn of the pedals','Mit einer Pedalumdrehung'))
+  way(num(WAY,1)+' m');b.tell(say('The chain turns the small wheel twice for each turn of the pedals. So the wheels can be low, and both feet reach the ground.','Die Kette dreht das Hinterrad zweimal bei jeder Umdrehung der Pedale. So können die Räder niedrig sein, und beide Füße reichen zum Boden.'))
+  return turning(b,m,say('Pedal','Treten'),{max:100/RATE,step:5/RATE,where:[.1,.25,.16],reach:0.14,show:v=>num(v*RATE)+say(' a minute',' je Minute')},(past,now)=>pace(num(now*RATE*WAY*.06)+' km/h'))
 }
