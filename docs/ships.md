@@ -145,6 +145,8 @@ Famous sailing ships from the Peter von Danzig to the Gorch Fock of 1958, among 
 3. Facts and a story: add an entry to ships.txt, whose first lines explain the format. `node scripts/ships.mjs --list --all` prints the ids of the ships of the battles.
 4. Run `node scripts/ships.mjs`, then `node scripts/ship-pictures.mjs`, which draws the pictures that are missing.
 
+The four files that ships.mjs writes (`index`, `details`, `history` and `models.json` in public/ships) are not in the repository, because every ship changes them and branches would collide there. `npm ci`, `npm run dev`, `npm test`, `npm run build` and the packing for Apple TV write them. Before a single test with `node --test src/…`, run `npm run ships` if ships changed.
+
 A special with drawings of its own for one ship is added in [shipSpecials.js](../src/shipSpecials.js).
 
 ## The five Skuldelev ships

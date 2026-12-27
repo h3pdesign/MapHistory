@@ -85,6 +85,8 @@ function smooth({values,nx,ny}){
   return src
 }
 
+// The ships register is not in the repository. ships.mjs writes it from data/.
+await run(process.execPath,['scripts/ships.mjs'])
 // World atlas
 for(const file of ['earth-height.png','roberts1784.webp','grenadiers.mp3'])await copy(file)
 await mkdir(out+'/music',{recursive:true})
