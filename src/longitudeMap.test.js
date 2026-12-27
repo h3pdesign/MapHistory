@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs'
 import {groups,misses,missed,pages,periods,zeros} from './longitudeMap.js'
 
 const read=file=>JSON.parse(readFileSync(new URL('../public/'+file,import.meta.url)))
+const astronomers=readFileSync(new URL('../data/astronomers.txt',import.meta.url),'utf8')
 const ids=new Set(read('ships/index.json').map(s=>s.id)),events=new Set()
 for(let i=0;i<read('history/manifest.json').pages.length;i++)for(const e of read(`history/index-${i}.json`))events.add(e[0]+' '+e[9])
 
@@ -18,7 +19,7 @@ test('longitude: every place has its kind, both languages, sources and pages tha
   }
   for(const [en,de,to] of Object.values(pages)){
     const query=new URLSearchParams(to.split('?')[1])
-    assert.ok(en&&de&&(query.has('ship')?ids.has(query.get('ship')):events.has(query.get('inventions')||query.get('event'))),to)
+    assert.ok(en&&de&&(query.has('ship')?ids.has(query.get('ship')):query.has('astronomer')?astronomers.includes(`\n@${query.get('astronomer')}|`):events.has(query.get('inventions')||query.get('event'))),to)
   }
 })
 

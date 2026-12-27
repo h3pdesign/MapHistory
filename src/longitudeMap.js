@@ -34,10 +34,10 @@ export const pages={
   lineship:['HMS Centurion','HMS Centurion','#ships?ship=lineship'],endeavour:['Endeavour','Endeavour','#ships?ship=endeavour'],
   resolution:['Resolution','Resolution','#ships?ship=resolution'],bounty:['Bounty','Bounty','#ships?ship=bounty'],
   sirius:['HMS Sirius','HMS Sirius','#ships?ship=sirius'],'great-eastern':['Great Eastern, which laid the cable','Great Eastern, die das Kabel legte','#ships?ship=great-eastern'],
-  galileo:['Galileo sees the moons of Jupiter','Galilei sieht die Jupitermonde','#history?area=ľ&event=1610%20Galileo%E2%80%99s%20Starry%20Messenger'],
-  huygens:['Huygens’ pendulum clock','Huygens’ Pendeluhr','#history?area=ľ&event=1656%20Huygens%27%20pendulum%20clock'],
-  cassini:['Cassini’s tables of the moons','Cassinis Tafeln der Monde','#history?area=ľ&event=1668%20Cassini%E2%80%99s%20tables%20of%20Jupiter%E2%80%99s%20moons'],
-  halley:['Halley sails to the ice','Halley fährt bis ans Eis','#history?area=ľ&event=1700%20Halley%20sails%20to%20the%20ice%20to%20measure%20the%20compass']
+  galileo:['Galileo Galilei','Galileo Galilei','#science?astronomer=galileo'],
+  huygens:['Christiaan Huygens','Christiaan Huygens','#science?astronomer=huygens'],
+  cassini:['Giovanni Domenico Cassini','Giovanni Domenico Cassini','#science?astronomer=cassini'],
+  halley:['Edmond Halley','Edmond Halley','#science?astronomer=halley']
 }
 // How far off a method was, in kilometres, with the event that tells of it. Seconds and degrees are turned into kilometres
 // at the latitude of the place. Sources: those of the events.
