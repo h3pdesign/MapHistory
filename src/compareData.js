@@ -34,13 +34,13 @@ export function compareList({ships,details,airships}){
   const facts=s=>({...details.ships[s.id],...details.classes[details.ships[s.id].as]})
   const land=landModels.map(s=>{
     const group=landGroups[s.k]||'units',[l,w,h]=s.land.facts.size||[group==='ordnance'?s.l||undefined:undefined]
-    return {id:s.id,n:s.n,group,kind:s.k,type:s.type,y:s.y,picture:landPicture(s.id),link:'#ships?ship='+s.id,model:{land:s.id},size:{l,w,h}}
+    return {id:s.id,n:s.n,group,kind:s.k,type:s.type,b:s.b,y:s.y,picture:landPicture(s.id),link:'#ships?ship='+s.id,model:{land:s.id},size:{l,w,h}}
   })
-  const air=[...planeModels,...airshipModels(airships)].map(s=>({id:s.id,n:s.n,group:s.k==='airship'?'airships':'planes',kind:s.k,type:s.type,y:s.y,picture:s.picture,link:'#ships?ship='+s.id,model:{air:s.id},size:{l:s.land.facts.length,w:s.land.facts.span||s.land.facts.wide}}))
+  const air=[...planeModels,...airshipModels(airships)].map(s=>({id:s.id,n:s.n,group:s.k==='airship'?'airships':'planes',kind:s.k,type:s.type,b:s.b,y:s.y,picture:s.picture,link:'#ships?ship='+s.id,model:{air:s.id},size:{l:s.land.facts.length,w:s.land.facts.span||s.land.facts.wide}}))
   return [
     ...ships.map(s=>{
       const d=facts(s),[l,w]=d.size||[]
-      return {id:s.id,n:s.n,group:'ships',kind:s.k,y:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,model:{ship:d.model},size:{l,w},between:!!d.between,rough:!!d.rough,known:!s.t&&!!d.story}
+      return {id:s.id,n:s.n,group:'ships',kind:s.k,b:s.b,y:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,model:{ship:d.model},size:{l,w},between:!!d.between,rough:!!d.rough,known:!s.t&&!!d.story}
     }),
     ...air,...land,
     ...rockets.map(([id,n,type])=>({id:'rocket-'+id,n,group:'space',kind:'launcher',type,picture:`./models/rocket-${id}.webp`,link:'#moon',model:{rocket:id},size:{}})),

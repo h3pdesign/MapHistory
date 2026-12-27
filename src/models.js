@@ -6,7 +6,7 @@ import {leaving} from './trail.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
 import {modelList} from './modelList.js'
-import {known} from './shipRegister.js'
+import {buildMark,known} from './shipRegister.js'
 import {landModels} from './land/register.js'
 import {castles3d} from './castles/index.js'
 import {century,tileWall} from './tileWall.js'
@@ -57,7 +57,7 @@ export function createModels(leave){
   function tile(m){
     const picture=Object.assign(new Image(432,288),{src:m.picture,alt:'',decoding:'async',loading:'lazy',className:groups[m.group][2]||''})
     const facts=[m.year!==undefined&&yearText({y:m.year}),m.land&&of(m.land)].filter(Boolean).join(' · ')
-    return button('shipTile',()=>openLink(m.link),picture,make('strong','',of(m.name)),facts&&make('small','',facts),m.about&&make('small','',of(m.about)),m.count&&make('small','',t(`${number(m.count)} ships`,`${number(m.count)} Schiffe`)),m.where&&make('small','',t(`Flies in the battle: ${of(m.where)}`,`Fliegt in der Schlacht: ${of(m.where)}`)))
+    return button('shipTile',()=>openLink(m.link),picture,buildMark(m.b),make('strong','',of(m.name)),facts&&make('small','',facts),m.about&&make('small','',of(m.about)),m.count&&make('small','',t(`${number(m.count)} ships`,`${number(m.count)} Schiffe`)),m.where&&make('small','',t(`Flies in the battle: ${of(m.where)}`,`Fliegt in der Schlacht: ${of(m.where)}`)))
   }
   const rows=tileWall({host:tiles,root:wall,more,tile})
   function filter(){
@@ -102,7 +102,7 @@ export function createModels(leave){
   let loading
   const load=()=>loading??=Promise.all(['ships/index','zeppelins/zeppelins','moon/missions','specials/specials'].map(n=>fetch(`./${n}.json`).then(r=>{if(!r.ok)throw Error(t('The models could not be loaded.','Die Modelle konnten nicht geladen werden.'));return r.json()}))).then(([ships,air,moon,machines])=>{
     ({kinds,list}=modelList({ships,airships:air.ships,missions:moon.missions,machines,known,land:landModels,castles:castles3d}))
-    for(const m of list)m.words=normalize([...m.name,...groups[m.group][0],...m.about||[],...m.land||[],...m.where||[],m.year??''].join(' '))
+    for(const m of list)m.words=normalize([...m.name,...groups[m.group][0],...m.about||[],...m.land||[],...m.where||[],...m.b?known.builds[m.b]:[],m.year??''].join(' '))
     onLanguage(render)
   }).catch(e=>{loading=null;throw e})
   search.oninput=order.onchange=filter

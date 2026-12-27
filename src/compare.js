@@ -41,7 +41,7 @@ export function createCompare(leave){
   musicButton(q('header'));languageButton(q('header'))
   q('[data-back]').append(createElement(ArrowLeft));q('.compareSwap').append(createElement(ArrowLeftRight));search.before(createElement(Search))
   let list=[],byId=new Map(),pair=[null,null],boxes=[null,null],stage=null,slot=0,group='',busy=0,failed=false,mine=0
-  const name=e=>of(e.n),kindText=e=>{const type=e.type?of(e.type):of(known.kinds[e.kind].slice(2));return [type,e.y!==undefined&&yearText({y:e.y})].filter(Boolean).join(' · ')}
+  const name=e=>of(e.n),kindText=e=>{const type=e.type?of(e.type):of(known.kinds[e.kind].slice(2));return [type,e.b&&of(known.builds[e.b]),e.y!==undefined&&yearText({y:e.y})].filter(Boolean).join(' · ')}
   const image=e=>Object.assign(new Image(432,288),{src:e.picture,alt:'',decoding:'async',loading:'lazy',className:e.night?'night':''})
   const measures=i=>boxes[i]&&measuresOf(pair[i],boxes[i])
 
