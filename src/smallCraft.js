@@ -8,7 +8,7 @@ import './navies/latinPlans.js'
 import './navies/japanesePlans.js'
 import './navies/americanPlans.js'
 import {steelFittings} from './steelFittings.js'
-import {start} from './partMarks.js'
+import {start,startFunnel} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
 const read=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,clamp((f-a)/(b-a||1)))}
 const sides=z=>Array.isArray(z)?z:z>0?[z,-z]:[z]
@@ -127,7 +127,7 @@ function draw(kit,c,ship,mounts,s,rich){
 
   // Funnels: place, length, breadth, foot, top, how far the top stands aft, style, how much the fore edge of the mouth is higher
   for(const [f,l,w,y0,y1,lean=0,how='plain',slope=0] of s.funnels||[]){
-    start('funnel')
+    startFunnel(X(f)-lean,y1,0,l/2)
     const x=X(f),n=rich?30:16,a=l/2,b=w/2,off=k=>x-lean*k,at=(y,g,t)=>{const k=(y-y0)/(y1-y0);return [off(k)+(a+g)*Math.cos(t),y+slope*Math.cos(t)*clamp((k-.55)/.45),(b+g)*Math.sin(t)]}
     const wall=(list,colour)=>using({kind:0,colour},()=>{for(let i=1;i<list.length;i++){const [y,g]=list[i-1],[h,e]=list[i],first=[];for(let j=0;j<=n;j++){const t=j/n*2*Math.PI,m=[b*Math.cos(t),0,a*Math.sin(t)],d=Math.hypot(...m),r=(g-e)/(Math.hypot(h-y,g-e)||1),v=m.map(v=>v/d*Math.sqrt(1-r*r*.98));v[1]=r*Math.sign(h-y||1);first.push(vertex(at(y,g,t),v,[t*a,y]),vertex(at(h,e,t),v,[t*a,h]))}for(let j=0;j<n;j++)index.push(first[2*j],first[2*j+1],first[2*j+2],first[2*j+2],first[2*j+1],first[2*j+3])}})
     const colour=paint.funnel||grey,h=y1-y0,black=s.top??1.1
