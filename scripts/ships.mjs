@@ -146,7 +146,7 @@ function add(id,row,more){
   index.push(clean({id,...row}));details[id]=clean(more)
 }
 // What was never finished or only planned, `builds` in src/shipRegister.js
-const stateOf=h=>h.state&&({begun:1,planned:2}[h.state]||fail('No such state: '+h.state))
+const stateOf=h=>h.state&&({begun:1,planned:2,building:3,future:4}[h.state]||fail('No such state: '+h.state))
 const facts=e=>e&&{built:e.built&&[Number(e.built[0])||e.built[0],...e.built.slice(1)],rig:e.rig,crew:e.crew,fate:e.fate,story:e.en&&[e.en,e.de],look:e.look,see:e.see,unsure:e.unsure,days:e.days,data:e.data,link:e.link,size:e.size?.map(Number)}
 for(const [name,[en,de]] of Object.entries(vessels)){
   const e=hand.find(h=>h.key===name)
