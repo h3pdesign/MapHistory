@@ -64,6 +64,10 @@ const rooms={
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
     {image:'battles/tables/austerlitz.webp',x:800,top:800,high:325,wide:720}]},
+  castles:{wall:['#5d7187','#1c2733'],floor:['#5a5348','#1c1915'],plinth:stone,light:'#fff1d6',pieces:[
+    {image:'castles/tables/krak.webp',x:410,top:560,high:330,wide:440},
+    {image:'castles/tables/chambord.webp',x:1190,top:560,high:330,wide:440},
+    {image:'castles/tables/neuschwanstein.webp',x:800,top:800,high:560,wide:660}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
     {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
