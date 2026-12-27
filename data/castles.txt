@@ -4,6 +4,7 @@
 # O castle of an order of knights or of the crusader states, R ruin, X gone. A year with ~ is approximate. The point comes from the plan or data/castles-points.txt.
 # A line with @ names a page and the castles whose dates were compared with it. The other castles have not been compared yet.
 @ https://lex.dk/Kronborg | kronborg
+@ https://www.kroneborg.dk/281/harritslevg%C3%A5rd | harridslevgaard
 @ https://denkongeligesamling.dk/koldinghus | koldinghus
 @ https://www.castlecollector.com/resources/locations/castles-denmark | rosenborg frederiksborg christiansborg amalienborg egeskov fredensborg
 @ https://www.visiteuropeancastles.com/denmark/best-castles-denmark/ | hammershus rosenholm valdemars marselisborg nyborg clausholm dragsholm frederiksberg eremitage
@@ -310,6 +311,7 @@ clausholm 2 S1693~ | Clausholm Castle | Schloss Clausholm | Conrad Reventlow bui
 ledreborg 2 S1739~ | Ledreborg | Schloss Ledreborg | Johan Ludvig Holstein built the palace from about 1740 to 1745, with terraces down to a stream. | Johan Ludvig Holstein baute das Schloss von etwa 1740 bis 1745, mit Terrassen hinab zu einem Bach.
 hesselagergaard 2 S1538 | Hesselagergård | Schloss Hesselagergård | Johan Friis, chancellor of Christian III, built it from about 1538 to 1550 with round gables after the Venetian fashion. | Johan Friis, Kanzler Christians III., baute es von etwa 1538 bis 1550 mit runden Giebeln nach venezianischer Art.
 broholm 2 S1642~ | Broholm | Schloss Broholm | A moated manor on Funen, rebuilt around 1642 and again in the 1850s. | Ein Wasserschloss auf Fünen, um 1642 und in den 1850er Jahren neu gebaut.
+harridslevgaard 2 S1606 | Harridslevgaard | Schloss Harridslevgaard | Breide Rantzau replaced the medieval castle with this red brick house in 1606. The windows in even rows and the shape of the side wings go back to 1753. | Breide Rantzau ersetzte 1606 die mittelalterliche Burg durch dieses rote Backsteinhaus. Die gleichmäßigen Fensterreihen und die Form der Seitenflügel gehen auf 1753 zurück.
 riberhus 1 B1115~ R1658~ | Riberhus | Riberhus | A royal castle beside the oldest town of Denmark. Mound and moat are left. | Eine Königsburg neben der ältesten Stadt Dänemarks. Hügel und Graben sind geblieben.
 gurre 2 B1361~ R1535~ | Gurre Castle | Burg Gurre | Valdemar IV died here in 1375. The ruin has a keep between four corner towers. | Waldemar IV. starb hier 1375. Die Ruine zeigt einen Wohnturm zwischen vier Ecktürmen.
 kastellet 1 F1662 | Kastellet | Kastellet | The citadel of Copenhagen, a pentagon with five bastions laid out by Henrik Rüse from 1662. | Die Zitadelle Kopenhagens, ein Fünfeck mit fünf Bastionen, ab 1662 von Henrik Rüse angelegt.

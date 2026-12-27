@@ -147,6 +147,7 @@ const rows=[
   ['ledreborg','castlesDenmark','Ledreborg','Schloss Ledreborg',1739,1900,11.95029,55.60544,200,11.9381,55.5985,11.9625,55.6123],
   ['hesselagergaard','castlesDenmark','Hesselagergård','Schloss Hesselagergård',1538,1900,10.76366,55.15848,70,10.7516,55.1516,10.7758,55.1654],
   ['broholm','castlesDenmark','Broholm','Schloss Broholm',1642,1900,10.72793,55.13717,91,10.7156,55.1348,10.7398,55.1486],
+  ['harridslevgaard','castlesDenmark','Harridslevgaard','Schloss Harridslevgaard',1606,1900,10.1021,55.5423,95,10.0958,55.5384,10.1086,55.5456],
   ['riberhus','castlesDenmark','Riberhus','Riberhus',1115,1175,8.75635,55.3307,110,8.7412,55.3256,8.7654,55.3394],
   ['gurre','castlesDenmark','Gurre Castle','Burg Gurre',1361,1421,12.50524,56.01936,60,12.4929,56.0125,12.5176,56.0263],
   ['kastellet','castlesDenmark','Kastellet','Kastellet',1662,1900,12.5938,55.6913,260,12.5869,55.687,12.6016,55.6952],
