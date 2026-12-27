@@ -36,7 +36,7 @@ const hash=n=>{const v=Math.sin(n*127.1+31.7)*43758.5453;return v-Math.floor(v)}
 
 function more(k,ground,p,data){
   const m=carpenter(k,{stone:STONE,trim:GREY,roof:SLATES,dark:'#3b3430',bar:'#4a4640'}),{loose,block}=m,u=(o,draw)=>k.using(o,draw),P=([x,z],y)=>[x,y,z],R=roofer(k,m,{ink:SLATES,edge:'#5b5f63',metal:'#8f8a7c'}),{tip}=R
-  data.around.trees=data.around.trees.filter(([x,z])=>edge(x,z)[0]>7&&!within(WALK,x,z)||!within(RING,x,z)&&edge(x,z)[0]>5).filter(([x,z])=>Math.hypot(x-78,z+76)>17)
+  data.around.trees=data.around.trees.filter(([x,z])=>edge(x,z)[0]>7&&!within(WALK,x,z)||!within(RING,x,z)&&edge(x,z)[0]>5).filter(([x,z])=>Math.hypot(x-78,z+76)>17&&!(z<-42&&z>-80&&Math.abs(x-80)<9))
   const item=(name,text,draw)=>u({item:{name,text}},draw)
   item(['Table mountain and walls','Tafelberg und Mauern'],['The rock falls away on all sides. A wall some 1,800 metres long follows its edge.','Der Fels fällt nach allen Seiten steil ab. Eine rund 1800 Meter lange Mauer folgt seiner Kante.'],rock)
   function rock(){
