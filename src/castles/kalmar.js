@@ -101,7 +101,7 @@ export function build(k,ground){
     const chimney=(p,turn,top,ink='#d0a88c')=>n.stack(...p,turn,RIDGE-2.6,top,{l:1.2,w:.85,ink})
     for(const [t,y,i] of [[.6,23.2],[.67,23.6,'#d9c3a0']])chimney(S.at(S.long*t,-4.5),S.turn,y,i);for(const t of [.12,.24,.36,.48])chimney(mid(r4,r5,t),30,23.6);chimney(mid(r3,r4,.5),60,22.6);chimney(mid(r2,r3,.35),130,22.6);for(const t of [.68,.8])chimney(mid(r5,r1,t),65,22.4)
     // Dormer with a hoist over the court.
-    const f=se.part(17.2,20,.1);loose('#6e2f2a',WOOD,()=>{k.solid([f.at(0),f.at(2.8),f.at(2.8,-3.6),f.at(0,-3.6)],14.2,17,{under:false});k.beam(n.at(f,1.4,17.7,-.5),n.at(f,1.4,17.7,1.3),.2)});loose('#2f2a28',PLAIN,()=>n.sheet(f,[[.7,14.4],[2.1,14.4],[2.1,16.4],[.7,16.4]],.03));k.using({ink:SLATE_,kind:PLAIN},()=>k.roof(f.frame(1.4,-1.8),3.9,2.8,17,1.3,{over:.25,gable:{ink:'#6e2f2a',kind:WOOD}}))
+    const f=se.part(17.2,20,.1);loose('#6e2f2a',WOOD,()=>{k.solid([f.at(0),f.at(2.8),f.at(2.8,-3.6),f.at(0,-3.6)],14.2,17,{under:false});k.beam(n.at(f,1.4,17.7,-.5),n.at(f,1.4,17.7,1.3),.2)});loose('#2f2a28',PLAIN,()=>n.sheet(f,[[.7,14.4],[2.1,14.4],[2.1,16.4],[.7,16.4]],.03));k.using({ink:SLATE_,kind:PLAIN},()=>k.roof(n.inwards(f,1.4,-1.8),3.9,2.8,17,1.3,{over:.25,gable:{ink:'#6e2f2a',kind:WOOD}}))
   })
 
   /* ---- Gate block and gables ---- */

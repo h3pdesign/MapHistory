@@ -50,7 +50,7 @@ export function build(k,ground){
   const stack=(p,turn,y,top,ink=BRICK,o={})=>n.stack(...p,turn,y,top,{l:1.1,w:.8,ink,...o})
   /* Gable of a dormer in the wall, with shoulders and a round top. */
   const crow=(f,u,y,{w=2.7,h=4.4,ink=BRICK}={})=>{const g=f.part(u-w/2,u+w/2,.06);brick(ink,()=>{k.solid([g.at(0),g.at(w),g.at(w,-.5),g.at(0,-.5)],y-.4,y+h*.42,{under:false,openings:rows(g,[[y+.15,[w/2],{...dark,w:1.4,h:1.35,bars:[4,3,IRONS]}]])});k.plate(g.frame(w/2,-.25),[[-w/2,y+h*.42],[w/2,y+h*.42],[w/2,y+h*.52],[w*.3,y+h*.6],[w*.24,y+h*.74],[w*.17,y+h*.78],...Array.from({length:7},(_,i)=>[Math.cos(i/6*Math.PI)*w*.17,y+h*.85+Math.sin(i/6*Math.PI)*w*.17]),[-w*.17,y+h*.78],[-w*.24,y+h*.74],[-w*.3,y+h*.6],[-w/2,y+h*.52]],[],.5)});disc(g,w/2,y+h*.62,.22);loose('#9c6f58',PLAIN,()=>{block(g,-.08,w+.08,y+h*.42,y+h*.46,.1);block(g,w*.2,w*.8,y+h*.57,y+h*.6,.08)})
-    k.using({ink:SHEET,kind:PLAIN},()=>k.roof(g.frame(w/2,-2.2),4,w*.7,y+h*.35,h*.22,{over:.1,gable:{ink:SHEET,kind:PLAIN}}))}
+    k.using({ink:SHEET,kind:PLAIN},()=>k.roof(n.inwards(g,w/2,-2.3),4,w*.7,y+h*.35,h*.22,{over:.1,gable:{ink:SHEET,kind:PLAIN}}))}
 
   /* ---- The inner castle ---- */
   const F=Object.fromEntries([['sw',0],['s',2],['e',5],['e2',6],['n',10]].map(([id,i])=>[id,face(shell[i],shell[(i+1)%13])])),C=court.map((p,i)=>face(court[(i+1)%7],p))
@@ -145,7 +145,7 @@ export function build(k,ground){
 
   /* ---- The outer court ---- */
   const sash={...white,w:1.35,h:2.6,bars:[2,4,WHITE]},square={...dark,w:1.2,h:1.7,frame:['#4a2d28',.1],bars:[2,3,'#4a2d28']}
-  const hut=(f,u,y,{w=1.5,h=1.3,ink=PAINT,back=2.2,deep=.6,glass=WHITE}={})=>{const g=f.part(u-w/2,u+w/2,-deep);loose(ink,PLAIN,()=>k.solid([g.at(0),g.at(w),g.at(w,-back),g.at(0,-back)],y,y+h,{under:false}));loose('#2c3338',PLAIN,()=>n.sheet(g,[[.2,y+.35],[w-.2,y+.35],[w-.2,y+h-.05],[.2,y+h-.05]],.03));loose(glass,PLAIN,()=>{k.beam(n.at(g,w/2,y+.35,.05),n.at(g,w/2,y+h-.05,.05),.07);for(const a of [.2,w-.2])k.beam(n.at(g,a,y+.35,.05),n.at(g,a,y+h-.05,.05),.08);for(const b of [.35,h/2+.15,h-.05])k.beam(n.at(g,.2,y+b,.05),n.at(g,w-.2,y+b,.05),.07)});k.using({ink:TILE,kind:TILES},()=>k.roof(g.frame(w/2,-back/2),back+.3,w,y+h,w*.42,{over:.15,gable:{ink,kind:PLAIN}}))}
+  const hut=(f,u,y,{w=1.5,h=1.3,ink=PAINT,back=2.2,deep=.6,glass=WHITE}={})=>{const g=f.part(u-w/2,u+w/2,-deep);loose(ink,PLAIN,()=>k.solid([g.at(0),g.at(w),g.at(w,-back),g.at(0,-back)],y,y+h,{under:false}));loose('#2c3338',PLAIN,()=>n.sheet(g,[[.2,y+.35],[w-.2,y+.35],[w-.2,y+h-.05],[.2,y+h-.05]],.03));loose(glass,PLAIN,()=>{k.beam(n.at(g,w/2,y+.35,.05),n.at(g,w/2,y+h-.05,.05),.07);for(const a of [.2,w-.2])k.beam(n.at(g,a,y+.35,.05),n.at(g,a,y+h-.05,.05),.08);for(const b of [.35,h/2+.15,h-.05])k.beam(n.at(g,.2,y+b,.05),n.at(g,w-.2,y+b,.05),.07)});k.using({ink:TILE,kind:TILES},()=>k.roof(n.inwards(g,w/2,-back/2),back+.3,w,y+h,w*.42,{over:.15,gable:{ink,kind:PLAIN}}))}
   story(['Wing on the lake','Flügel am See'],['The outer castle holds remains of the medieval building. This wing of pale brick faces the bay and the town of Mariefred.','Die Vorburg enthält Reste des mittelalterlichen Baus. Dieser Flügel aus hellem Backstein blickt auf die Bucht und die Stadt Mariefred.'],()=>{
     const f=face([60.2,-5],[29.3,-41.4]),d=9.5,g=face(f.at(f.long,-d),f.at(0,-d)),one=(u,v)=>[f.at(u),f.at(v),f.at(v,-d),f.at(u,-d)],step=11.5,us=[15,19.4,23.8,28.2,32.6,37,41.4,45.4]
     brick('#a97c66',()=>k.solid(one(0,step),-2,8.8,{under:false,openings:[...rows(f,[[6,[4,8],{...sash,h:2}],[2.4,[4,8],{...sash,h:2}]]),...rows(g,[[6,[f.long-9.8,f.long-7],{...dark,h:2}],[2.2,[f.long-9.8,f.long-7],{...dark,h:2.1}]])]}))
@@ -172,7 +172,7 @@ export function build(k,ground){
     const q=v=>12.9+v*5.2,a=w/2;loose(SAND,PLAIN,()=>block(t,-.35,w+.35,12.7,13.05,.3));scrolled(t,a,[[a*1.04,q(0)],[a*1.02,q(.12)],[a*.86,q(.2)],[a*.72,q(.34)],[a*.64,q(.5)],[a*.62,q(.62)],[a*.4,q(.72)],[a*.36,q(.84)],[a*.2,q(.94)]],{thick:.6,ink:SAND,curls:[[a*.86,q(.14),.36],[a*.52,q(.66),.26]],spikes:[[a*.98,q(.12),.7],[0,q(1),.8]],belts:[[q(0),a],[q(.62),a*.66]],cap:.18,tip:.6,over:.1})
     // Shields and helmets carved in relief.
     loose('#93897a',PLAIN,()=>{for(const s of [-.85,.85]){n.sheet(t,[[a+s-.55,q(.42)],[a+s-.5,q(.2)],[a+s,q(.08)],[a+s+.5,q(.2)],[a+s+.55,q(.42)]],.14);n.sheet(t,Array.from({length:8},(_,i)=>[a+s+Math.cos(i*.785)*.32,q(.5)+Math.sin(i*.785)*.32]),.12)}arch(t,a,q(.72),q(.72),.42,.12,.1,7)})
-    k.using({ink:TILE,kind:TILES},()=>k.roof(t.frame(w/2,-4.2),8,w,12.9,3.7,{over:.05,gable:{ink:'#b08064',kind:PLASTER}}));const m0=t.at(w/2,-1.2);banner(...m0,17,{h:8,wide:3,high:1.7,ink:'#2f5f9e',mark:'cross',markInk:'#e6c44a',turn:60})
+    k.using({ink:TILE,kind:TILES},()=>k.roof(n.inwards(t,w/2,-4.4),8,w,12.9,3.7,{over:.05,gable:{ink:'#b08064',kind:PLASTER}}));const m0=t.at(w/2,-1.2);banner(...m0,17,{h:8,wide:3,high:1.7,ink:'#2f5f9e',mark:'cross',markInk:'#e6c44a',turn:60})
   })
   story(['South-west wing','Südwestflügel'],['The long low wing towards the garden has dormers in its tiled roof and a scrolled gable over the court.','Der lange niedrige Flügel zum Garten hat Gauben im Ziegeldach und einen geschwungenen Giebel über dem Hof.'],()=>{
     const f=face([-33.2,-30],[7.4,19.8]),L=f.long,a=26,wide=15.3,slim=5.6,g=face([15.4,6.8],[-1.6,-15.5]),e=face([-1.6,-15.5],[-9.1,-9.8]),h=face(f.at(a,-slim),f.at(10,-slim))

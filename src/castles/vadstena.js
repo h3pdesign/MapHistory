@@ -57,7 +57,7 @@ export function build(k,ground){
     for(const t of [-1,1])for(const [q,o] of [[-50.8,-1],[-27,1]]){
       const e=q+o*.5,y=EAVES-.1,s0=t*W*.9,s1=t*52.6;up(SHEET,PLAIN,V(s0,e,y),V(s1,e,y),V(s1,-38.9,RIDGE),V(s0,-38.9,RIDGE))
       loose('#5d6b65',PLAIN,()=>{for(let i=0;i<=34;i++){const s=s0+(s1-s0)*i/34;k.beam(V(s,e,y+.03),V(s,-38.9,RIDGE+.03),.06,.09)}k.beam(V(s0,e,y),V(s1,e,y),.22,.2);if(o>0)k.beam(V(s0,-38.9,RIDGE),V(s1,-38.9,RIDGE),.34,.2)})
-      if(o>0)for(const s of [t*20,t*45]){const f=F([s-1.1,-29.6],[s+1.1,-29.6]);k.using({ink:GREY,kind:PLASTER},()=>k.solid([f.at(0),f.at(2.2),f.at(2.2,-3),f.at(0,-3)],28,31.4,{under:false}));loose('#26292a',PLAIN,()=>n.sheet(f,[[.6,29.7],[1.6,29.7],[1.6,31],[.6,31]],.03));k.using({ink:SHEET,kind:PLAIN},()=>k.roof(f.frame(1.1,-1.8),4,2.2,31.4,1.2,{over:.2,gable:{ink:GREY,kind:PLASTER}}))}
+      if(o>0)for(const s of [t*20,t*45]){const f=F([s-1.1,-29.6],[s+1.1,-29.6]);k.using({ink:GREY,kind:PLASTER},()=>k.solid([f.at(0),f.at(2.2),f.at(2.2,-3),f.at(0,-3)],28,31.4,{under:false}));loose('#26292a',PLAIN,()=>n.sheet(f,[[.6,29.7],[1.6,29.7],[1.6,31],[.6,31]],.03));k.using({ink:SHEET,kind:PLAIN},()=>k.roof(n.inwards(f,1.1,-1.8),4,2.2,31.4,1.2,{over:.2,gable:{ink:GREY,kind:PLASTER}}))}
     }
   })
   story(['Gables','Giebel'],['The two end gables are divided by pilasters and niches with statues, with scrolls and figures along the edges.','Die beiden Giebel an den Enden sind durch Pilaster und Nischen mit Statuen gegliedert, mit Voluten und Figuren an den Kanten.'],()=>{
