@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {gunzipSync} from 'node:zlib'
 import {battles,loadBattle} from './battles/index.js'
 import {gunBadge,gunBand,gunWords} from './shipGuns.js'
 import {listed,shipsOf,vessels,flies} from './ships.js'
@@ -172,4 +173,25 @@ test('every armament can be put into words in both languages',()=>{
     assert.doesNotThrow(()=>{words=gunWords(text,(...both)=>both[l],n=>n.toLocaleString(['en','de'][l]))},`${id}: ${text}`)
     assert.ok(!/undefined|NaN/.test(words.join(' ')),`${id}: ${text}: ${words}`)
   }
+})
+
+// A ship whose name is taken gets the year in its address. When a new one takes the plain name instead, old links open the wrong ship: put ~ before the new name in its classes file.
+// Addresses that were changed on purpose stand here, at best only until the change is published.
+const moved=new Set('somali somali-1917 verdun verdun-1928 acheron acheron-1929 venus venus-1935 garland garland-1935 duncan duncan-1901 scott scott-1917'.split(' '))
+/** Addresses of the published register that are gone or lead to a ship of another country or time */
+const takenOver=(before,now)=>{
+  const byId=new Map(now.map(s=>[s.id,s])),say=s=>s?`${s.n[0]}, ${s.c}, ${s.y}`:'no ship'
+  return before.filter(s=>{const t=byId.get(s.id);return !t||t.c!==s.c||Math.abs(t.y-s.y)>5}).map(s=>[s.id,`${s.id}: was ${say(s)}, now ${say(byId.get(s.id))}`])
+}
+test('an address keeps leading to the same ship',async t=>{
+  const ship=(id,c,y)=>({id,n:[id],c,y})
+  assert.deepEqual(takenOver([ship('duncan','britain',1903),ship('hood','britain',1920),ship('gone','usa',1942)],[ship('duncan','usa',1942),ship('hood','britain',1918)]).map(([id])=>id),['duncan','gone'])
+  let live
+  try{
+    const r=await fetch('https://h3pdesign.github.io/MapHistory/ships/index.json',{signal:AbortSignal.timeout(15000)})
+    if(!r.ok)throw Error(r.status)
+    const data=Buffer.from(await r.arrayBuffer())
+    live=JSON.parse(data[0]===0x1f?gunzipSync(data):data)
+  }catch(e){return t.skip('the published register cannot be read: '+e.message)}
+  assert.deepEqual(takenOver(live,index).filter(([id])=>!moved.has(id)).map(([,text])=>text),[])
 })

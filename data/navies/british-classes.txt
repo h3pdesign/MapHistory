@@ -2354,7 +2354,7 @@ Shamrock | doxf | 1918-08 | 1919 | scrap 1936
 Tactician | bear | 1918-08 | 1918-10 | scrap 1931
 Tintagel | swan | 1918-08 | 1918-12 | scrap 1932
 Seafire | john | 1918-08 | 1918-11 | scrap 1936
-Somme | fair | 1918-09 | 1918-11 | scrap 1932
+~Somme | fair | 1918-09 | 1918-11 | scrap 1932
 Sabre | step | 1918-09 | 1918-11 | scrap 1945
 Searcher | john | 1918-09 | 1918-11 | scrap 1938
 Serapis | denn | 1918-09 | 1919-03 | scrap 1934
