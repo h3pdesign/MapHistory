@@ -212,6 +212,7 @@ struct Section: Identifiable {
                 route:.museum("rulers"),entries:[
                     Entry(title:["Rulers and historians","Herrscher und Historiker"],route:.museum("rulers",view:"rome")),Entry(title:["Shoguns","Shōgune"],route:.museum("rulers",view:"shoguns")),
                     Entry(title:["Monks and nuns","Mönche und Nonnen"],route:.museum("orders")),Entry(title:["Daily life in a monastery","Alltag im Kloster"],route:.museum("orders",view:"day")),
+                    Entry(title:["Famous animals","Berühmte Tiere"],route:.museum("biology")),Entry(title:["The human body","Der menschliche Körper"],route:.museum("biology",view:"body")),Entry(title:["Beginning of life","Beginn des Lebens"],route:.museum("biology",view:"life")),
                     Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
                     Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions")),
                     Entry(title:["Ships and vehicles","Schiffe und Fahrzeuge"],route:.ships(.init()))])
@@ -486,7 +487,7 @@ struct CollectionHome: View {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
         }
-        if ["lab","exhibit","invention"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
+        if ["lab","exhibit","invention","animal","body","life","touch"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="laboratory" {return [.laboratory(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}

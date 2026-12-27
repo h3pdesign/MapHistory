@@ -12,6 +12,8 @@ export function string(context,at,out,{pitch=150,loud=1,long=.28}={}){
 const kinds={
   arrow:[.75,({tap,hiss})=>{string(...tap.at,{pitch:125,loud:.8});tap(0,420,.03,.55);hiss(.012,2900,900,.42,.34,.05)}],
   bolt:[.7,({tap,hiss})=>{tap(0,2300,.012,.5);string(...tap.at,{pitch:88,loud:1,long:.22});tap(.008,210,.07,1);tap(.016,900,.025,.5);hiss(.015,3400,1200,.3,.3,.03)}],
+  // Iron on iron and on a wooden shield
+  clash:[.6,({tap})=>{tap(0,240+Math.random()*120,.035,.8);const ring=2300+Math.random()*1500;tap(.006,ring,.045,.3);tap(.01,ring*1.52,.06,.16)}],
   // The arrow strikes far off
   hit:[.3,({tap})=>{tap(0,170,.05,.7);tap(.004,900,.015,.3)}],
   quiver:[.5,({tap,hiss})=>{hiss(0,1500,3200,.3,.16,.14);for(const [s,p] of [[.03,2100],[.09,1700],[.2,2500]])tap(s,p,.01,.12)}],

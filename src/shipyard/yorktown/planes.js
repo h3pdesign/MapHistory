@@ -1,12 +1,15 @@
 import {area,areas,line,many,ring} from '../../resolution/pen.js'
 import {BOOT,DIM,GLASS,PALE} from '../steel/parts.js'
 
-/** The three aircraft of the Yorktown at Midway, the two of the Saratoga in 1945 and two of those meant for the Graf Zeppelin in metres, nose at 0 and tail behind it: outlines simplified, length and span as published. */
+/** The three aircraft of the Yorktown at Midway, the Buffalo of the Lexington in 1941, the two of the Saratoga in 1945 and two of those meant for the Graf Zeppelin in metres, nose at 0 and tail behind it: outlines simplified, length and span as published. */
 const SEA=['#6f8496','#b4bdc2'],thin={w:.3}
 const types={
   wildcat:{l:8.8,span:11.6,fold:4.3,tilt:.2,
     body:[[0,1.5],[-.1,2.2],[-.6,2.45],[-2.3,2.55],[-4.7,2.5],[-7.3,2.15],[-7.6,2.2],[-8,3.25],[-8.5,3.3],[-8.8,2.6],[-8.75,1.9],[-8,1.7],[-6,1.35],[-3.6,.95],[-1.4,.9],[-.2,1.15]],glass:[[-2.3,2.55],[-2.7,3.05],[-3.7,3.1],[-4.7,2.5]],wheel:[-1.9,.33],
     top:[[0,.35],[-.15,.72],[-1.6,.76],[-1.7,5.5],[-2.1,5.8],[-3.1,5.75],[-3.6,.72],[-6.8,.4],[-7.1,2],[-7.4,2.1],[-8.1,2],[-8.2,.2],[-8.8,.05]]},
+  buffalo:{l:7.8,span:10.67,tilt:.22,
+    body:[[0,1.5],[-.1,2.25],[-.5,2.5],[-1.9,2.65],[-4.6,2.55],[-6.4,2.2],[-6.7,3.1],[-7.2,3.2],[-7.7,2.7],[-7.75,1.9],[-7,1.65],[-5,1.2],[-3.2,.85],[-1.3,.8],[-.2,1.05]],glass:[[-1.9,2.65],[-2.4,3.15],[-4.4,3.1],[-5.6,2.4]],wheel:[-1.6,.34],
+    top:[[0,.35],[-.15,.72],[-1.5,.76],[-1.6,2.4],[-2,5],[-2.5,5.33],[-3,5.1],[-3.5,2.4],[-3.6,.72],[-6,.38],[-6.2,1.9],[-6.5,2.05],[-7.1,1.95],[-7.2,.2],[-7.8,.05]]},
   dauntless:{l:10.1,span:12.7,tilt:.17,
     body:[[0,1.7],[-.1,2.35],[-1,2.6],[-2.6,2.65],[-6.4,2.6],[-8.7,2.4],[-9.1,3.6],[-9.7,3.65],[-10.1,2.9],[-10,2.1],[-8,1.75],[-5.4,1.3],[-3.2,1.05],[-1.2,1.05],[-.2,1.35]],glass:[[-2.6,2.65],[-3,3.2],[-6,3.2],[-6.5,2.6]],wheel:[-2.5,.4],bomb:[-3.2,.85],
     top:[[0,.35],[-.15,.7],[-2.5,.72],[-2.6,2.2],[-3.4,6],[-3.8,6.35],[-4.6,6.2],[-5,2.2],[-5.1,.7],[-8.4,.32],[-8.5,2.3],[-8.8,2.45],[-9.6,2.3],[-9.6,.2],[-10.1,.05]]},
