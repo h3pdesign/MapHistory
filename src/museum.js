@@ -68,6 +68,6 @@ export function museumNav(current){
   const t=(en,de)=>language==='de'?de:en
   nav.setAttribute('aria-label',t('Museums','Museen'))
   nav.innerHTML=`<a href="${links.start}?museums">${createElement(Landmark).outerHTML}${t('Museums','Museen')}</a>`
-    +museums.map(({id,short})=>`<a href="${links[id]}"${id===current?' aria-current="page"':''}>${t(...short)}</a>`).join('')
+    +museums.map(({id,to,short})=>`<a href="${to}"${id===current?' aria-current="page"':''}>${t(...short)}</a>`).join('')
   return nav
 }

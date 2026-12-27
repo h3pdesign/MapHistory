@@ -155,11 +155,7 @@ const openers={
     }
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     const wall=['inventions','inventors','fairs','specials'].find(id=>query(link).has(id))
-    if(wall){
-      await atlas.openGallery(wall,query(link).get(wall))
-      // The museum keeps its address, so that it can be shared.
-      return setLink(link)
-    }
+    if(wall)return atlas.openGallery(wall,query(link).get(wall))
     if(query(link).has('orders')){
       pick('historyArea','ú')
       return (await import('./ordersMap.js')).openOverview(query(link).get('orders')||'cards')
@@ -409,8 +405,8 @@ async function go(id,link=links[id],then,back=false){
     return
   }finally{ opening-- }
   if(turn!==request)return
-  // The options in a link describe how a view opened, not what it shows later.
-  if(/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
+  // The options in a link describe how a view opened, not what it shows later. The museum of inventions keeps its address.
+  if(!/^#history\?(inventions|inventors|fairs|specials)\b/.test(link)&&/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
