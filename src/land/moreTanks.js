@@ -42,6 +42,20 @@ function tankHunter(k,hundred=false){
   for(const s of mirror){star([.0,1.8,s*1.06],.17,'#d8d5c8',[-s*.34,0,0]);k.bar([-2.5,1.34,s*1.32],[-1.3,1.34,s*1.32],.14,P,.14,16);k.exhaust(-2.95,1.15,s*.45,.28,.09)}k.lamp(2.3,1.55,-.85,.08);k.grille(-2.5,-1.7,1.56,-.5,.5,6)
 }
 
+/** Wheels of the Valentine. */
+export function valentineWheels(k){
+  k.running({z:1.1,wide:.34,ends:[[-2.25,.68,.3],[2.25,.74,.28]],road:[-1.72,1.72],r:.31,y:.37,rollers:[-1.4,0,1.4],rollerY:.92,rollerR:.09,link:.11,style:'bolts'})
+  for(const s of mirror){for(const x of [-1.08,-.52,.52,1.08])k.wheel(x,.31,s*1.1,.25,.22,'bolts');for(const x of [-1.2,1.2]){k.bar([x-.45,.42,s*.92],[x+.45,.42,s*.92],.05,k.iron);k.bar([x,.45,s*.92],[x,.8,s*.88],.06,k.P)}}
+}
+/** Hull of the M10 with its sloping sides. */
+export function m10Hull(k){
+  const {body,P}=k
+  k.running(gear.sherman)
+  body([[-2.95,1.3],[-2.6,.55],[2.1,.45],[2.72,.7],[2.8,1.0],[2.35,1.2],[1.2,1.8],[-1.9,1.8],[-2.95,1.55]],[[.5,.92],[1.09,.92],[1.11,1.5],[1.8,1.05]])
+  for(const s of mirror){k.star([-.1,1.48,s*1.29],.24,'#e6e2d6',[-s*.6,0,0]);k.lamp(2.35,1.35,s*.95,.08);for(const x of [-1.4,-.4,.6])for(const y of [1.3,1.6])k.ball([x,y,s*(1.38-(y-1.3)*.65)],.035,P)}
+  k.hatch(1.05,1.83,.62,.22,.04);k.hatch(1.05,1.83,-.62,.22,.04);k.grille(-2.7,-2.0,1.74,-.8,.8,6)
+}
+
 export const moreTanks={
   panzer1:{paint:grey,draw(k){
     const {body,box,P,tower}=k
@@ -127,12 +141,9 @@ export const moreTanks={
     for(const s of mirror){k.star([-.15,1.85,s*.89],.2,'#e6e2d6',[-s*.05,0,0]);k.star([-.6,1.33,s*1.21],.15,'#e6e2d6',[-s*.45,0,0]);k.lamp(1.95,1.4,s*.85,.08)}k.grille(-2.35,-1.5,1.62,-.7,.7,8)
   }},
   m10:{tread:'rubber',paint:american,draw(k){
-    const {body,box,P}=k
-    k.running(gear.sherman)
-    body([[-2.95,1.3],[-2.6,.55],[2.1,.45],[2.72,.7],[2.8,1.0],[2.35,1.2],[1.2,1.8],[-1.9,1.8],[-2.95,1.55]],[[.5,.92],[1.09,.92],[1.11,1.5],[1.8,1.05]])
+    const {box,P}=k;m10Hull(k)
     openTurret(k,[[1.3,.42],[.95,.98],[-1.2,1.02],[-1.35,.8]],1.82,2.46,{top:.86});k.loft([-.42,.42].map(z=>[[1.05,1.86,z],[1.62,1.98,z],[1.5,2.36,z],[1.0,2.42,z]]),P);k.gun([1.5,2.16,0],2.35,.058,{collar:.1})
-    for(const s of mirror){box([-1.5,2.12,s*.45],[.5,.42,.75],P);k.star([-.1,1.48,s*1.29],.24,'#e6e2d6',[-s*.6,0,0]);k.lamp(2.35,1.35,s*.95,.08);for(const x of [-1.4,-.4,.6])for(const y of [1.3,1.6])k.ball([x,y,s*(1.38-(y-1.3)*.65)],.035,P)}
-    k.hatch(1.05,1.83,.62,.22,.04);k.hatch(1.05,1.83,-.62,.22,.04);k.bar([-1.2,2.45,0],[-1.2,2.85,0],.02,k.iron);k.mg([-1.5,2.87,0],1.3);k.grille(-2.7,-2.0,1.74,-.8,.8,6)
+    for(const s of mirror)box([-1.5,2.12,s*.45],[.5,.42,.75],P);k.bar([-1.2,2.45,0],[-1.2,2.85,0],.02,k.iron);k.mg([-1.5,2.87,0],1.3)
   }},
   hellcat:{tread:'rubber',paint:american,draw(k){
     const {body,box,P}=k
@@ -143,8 +154,7 @@ export const moreTanks={
   }},
   valentine:{joint:'rivet',paint:desert,draw(k){
     const {body,box,P,cast,round}=k
-    k.running({z:1.1,wide:.34,ends:[[-2.25,.68,.3],[2.25,.74,.28]],road:[-1.72,1.72],r:.31,y:.37,rollers:[-1.4,0,1.4],rollerY:.92,rollerR:.09,link:.11,style:'bolts'})
-    for(const s of mirror){for(const x of [-1.08,-.52,.52,1.08])k.wheel(x,.31,s*1.1,.25,.22,'bolts');for(const x of [-1.2,1.2]){k.bar([x-.45,.42,s*.92],[x+.45,.42,s*.92],.05,k.iron);k.bar([x,.45,s*.92],[x,.8,s*.88],.06,P)}}
+    valentineWheels(k)
     body([[-2.7,1.12],[-2.45,.45],[2.2,.42],[2.7,.78],[2.35,1.02],[1.45,1.15],[1.0,1.5],[-1.1,1.5],[-1.3,1.38],[-2.68,1.22]],[[.42,.85],[1.05,.88],[1.5,.84]]);k.fender(-2.65,2.65,1.1,1.12,.36)
     k.turned([[0,.72],[.36,.74],[.5,.68],[.54,0]],P,{centre:[0,1.5,0],turn:[0,0,Math.PI/2],n:36});box([-.66,1.78,0],[.4,.4,.9],P);k.turned([[-.1,.3],[.12,.3],[.16,.18],[.16,0]],P,{centre:[.68,1.78,0]});k.gun([.8,1.78,0],1.4,.034,{collar:.12});k.mg([.82,1.78,.17],.34);k.cupola(-.15,2.03,-.18,.28,.15)
     for(const s of mirror){box([.55,1.24,s*1.1],[.9,.2,.3],P);k.hatch(1.05,1.46,s*.35,.18,.04);k.lamp(2.2,1.24,s*.7,.08);k.rivets([-2.3,1.0,s*.885],[2.0,.95,s*.885],18)}k.grille(-2.5,-1.4,1.36,-.65,.65,8);k.exhaust(-1.9,1.25,1.12,1.0,.08)

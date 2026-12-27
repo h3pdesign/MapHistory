@@ -173,9 +173,19 @@ function pane(k,[x,y,z],n,w,h,kind,ink='#d8d2c2',sill=true){
   })
 }
 
+// The surveying offices of the German states, by `office` of a castle as in scripts/castle_survey.py, with the credit they ask for.
+const OFFICES={
+  by:['Bayerische Vermessungsverwaltung, CC BY 4.0','https://geodaten.bayern.de/opengeodata/'],
+  bw:['LGL Baden-Württemberg, www.lgl-bw.de, dl-de/by-2-0, changed','https://opengeodata.lgl-bw.de/'],
+  rp:['GeoBasis-DE / LVermGeoRP, dl-de/by-2-0, changed','https://lvermgeo.rlp.de/'],
+  bb:['GeoBasis-DE/LGB, dl-de/by-2-0, changed','https://geobasis-bb.de/'],
+  sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
+  mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/']
+}
+
 /**
  * A castle from the survey. look: the style for measured(); woods: [number of trees, share of firs]; more: draws what the survey
- * leaves out, with (k, ground, props, buildings); level: the ground inside a ring, [[ring, height]].
+ * leaves out, with (k, ground, props, buildings); level: the ground inside a ring, [[ring, height]]; office: the state, if not Bavaria.
  */
 export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
   const land=(x,z,natural)=>{for(const [ring,y] of level||[])if(within(ring,x,z))return y;return natural}
@@ -185,7 +195,7 @@ export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
     mini:{view:[[0,4,0],150,26,250],foot:-6},cover:castle.home,cuts:[],
     about:['Walls, roofs and the ground come from the official 3D survey of today. Trees and garden paths follow aerial pictures. Windows, dormers and chimneys are added by rule and do not match the real ones one by one; the colours of the walls are chosen after photographs. The survey does not show the inside.','Mauern, Dächer und Gelände stammen aus der amtlichen 3D-Vermessung von heute. Bäume und Gartenwege folgen Luftbildern. Fenster, Gauben und Kamine sind nach Regeln ergänzt und stimmen nicht einzeln mit den echten überein, die Farben der Mauern sind nach Fotografien gewählt. Das Innere zeigt die Vermessung nicht.'],
     ...castle,
-    sources:[...castle.sources,['Bayerische Vermessungsverwaltung, CC BY 4.0','https://geodaten.bayern.de/opengeodata/'],['OpenStreetMap and Overture Maps, ODbL','https://www.openstreetmap.org/copyright']],
+    sources:[...castle.sources,OFFICES[castle.office||'by'],['OpenStreetMap and Overture Maps, ODbL','https://www.openstreetmap.org/copyright']],
     build(k,ground,data=[]){
       const p=props(k,ground),{roll}=k
       measured(k,ground,data,look)

@@ -1,0 +1,31 @@
+# Adding a castle in 3D
+
+Every castle has a file of its own, `src/castles/<id>.js`, and one line in the list of its region in `src/castles/lists/`. Nothing else in the code names a castle, so several can be built at the same time.
+
+## What a castle should look like
+
+True to the original: each front drawn after photographs, window by window, with its gables, towers, roofs and figures, and the outline to scale. Windows set by rule and plain roofs are not enough. What is estimated is said in `about`. Good examples: `neuschwanstein.js` (towers and turrets), `mespelbrunn.js` (small moated castle), `linderhof.js` and `herrenchiemsee.js` (palaces with gardens). `krak.js`, `bodiam.js` and `conwy.js` have building stages and cuts through their rooms.
+
+## Steps
+
+1. **Plan and heights.** Best is an open survey with measured roofs (LoD2), ground (1 m) and surface. `scripts/castle_survey.py` reads those of six German states. Elsewhere take the outline from OpenStreetMap or a measured plan that is free to use, and heights from an open surface model or from photographs. Coordinates are metres: x to the east, z to the south, y above `zero`, which is a height above the sea.
+2. **The file.** `id`, `name`, `place`, `spot` [longitude, latitude], `zero`, `stages`, `home` and `sights` (views: [point], bearing, height angle, distance), `story`, `sources`, `about`; all texts in English and German. With a survey: `surveyed({survey: reach in metres, office, look, more})`, where `parts:[[x,z,{skip:true}]]` in `look` leaves out the measured building at that point and `more(k,ground)` draws it by hand. Without: `build(k,ground)`, as in `bodiam.js`.
+3. **The land.** `python3 scripts/castle_land.py <id>`, then with a survey `python3 scripts/castle_survey.py <id>`. Both write `public/castles/<id>.dem`.
+4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves.
+5. **Compare** views from every side with photographs, and correct.
+6. **Pictures.** `node scripts/castle-pictures.mjs <id>`; then the line in the list; then `node --test src/castles.test.js`.
+
+## Good to know
+
+- An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
+- The outline of a wall runs against the clock on the map.
+- Draw thin parts, gardens and people with `loose`: they need not be closed bodies, and the small picture on the map leaves them out.
+- Colours come out stronger than written, so choose pale ones.
+- Lasers miss thin points: spires are higher than the survey says.
+- A model stays under 420,000 triangles; most need 100,000 to 300,000. It loads only when it is opened.
+- The castle also needs a plan in `data/castles.txt`, which holds 514 already. `scripts/castles.py` builds `public/castles/map.json` from it.
+- Photographs are only looked at. Free licences count for plans and data, not for looking. Wikipedia is not a source.
+
+## Credits
+
+The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0.

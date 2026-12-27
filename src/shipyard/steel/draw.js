@@ -15,6 +15,7 @@ import {hullOf,lineAt} from './hull.js'
  * For liners: topHolds: rooms in the houses, like holds. furnish, across: what stands in a room by its fill, from the side and in the cross-section. funnelMarks: rings on the funnels
  * [from, to, colour] by share of the height. over(kit): drawn on top from above, onSide(kit): on the hull from the side. davits: extra draws the boats of the side view. details(kit): the last sheet for a ship without guns, who then has no sheet on armour.
  * profile(kit): all above the deck in the side view, traced on a yard plan with the pen of profile.js. Without it the forms of the 3D model are drawn.
+ * tall: height of the sheet with the cross-section, if the masts are much higher than what stands there. ownStaffs: the profile draws the flagstaffs.
  * bulkheads: places of the watertight walls. uptakes: outlines. pits: turrets with their floors. colours: paint of hull and houses.
  */
 const thin={w:.4},both=f=>[1,-1].map(f)
@@ -82,7 +83,7 @@ export function steelDraw(ship){
       ship.onSide?.(kit)||'',
       ship.degauss?part('degaussing',line(along(x=>deck(x)-ship.degauss,6,L-14,4),{w:.7,c:DIM})):'',
       ship.anchor?part('anchor',ship.anchor.map(([x,z])=>[ring(x,z+1.4,.5,{f:BOOT,w:.5}),box(x-.17,z-.6,x+.17,z+1.4,DIM,{w:.4}),area([[x-1.3,z+1],[x-1.1,z-.4],[x-.5,z-1],[x+.5,z-1],[x+1.1,z-.4],[x+1.3,z+1],[x+.7,z],[x+.35,z-.3],[x-.35,z-.3],[x-.7,z]],BOOT,{w:.5})])):'',
-      (ship.rails||[[0,L]]).map(([a,b])=>rail(a,b)),part('jack',line([[L-1.2,deck(L-1)],[L-.9,deck(L-1)+6]],{w:.6}),line([[1.2,deck(1)],[-.6,deck(1)+6]],{w:.7})),
+      (ship.rails||[[0,L]]).map(([a,b])=>rail(a,b)),ship.ownStaffs?'':part('jack',line([[L-1.2,deck(L-1)],[L-.9,deck(L-1)+6]],{w:.6}),line([[1.2,deck(1)],[-.6,deck(1)+6]],{w:.7})),
       sail?part('sea',area([...sea,[L+9,-1.6],[-9,-1.6]],BLUE,{w:0,o:.22}),line(sea,{w:.7,c:BLUE})):line([[-9,T],[L+9,T]],{w:.5,c:BLUE,dash:'6 4'}),
       man(ship.man??L*.86,deck(ship.man??L*.86)),scale(L*.3,-2.2,100,10)])
   }
@@ -166,7 +167,7 @@ export function steelDraw(ship){
       pitHere?[part('hoist',pitHere.floors.slice(0,-1).map((z,k)=>box(-pitHere.r*(k?.8:.88),pitHere.floors[k+1],pitHere.r*(k?.8:.88),z-.12,k%2?'#dde4e6':'#cdd6da',thin)),box(-pitHere.stalk,pitHere.foot,pitHere.stalk,pitHere.floors.at(-1),'#cdd6da',thin),span(0,gun.d[3]-1,1).map(i=>{const y=(i-(gun.d[3]-1)/2)*pitHere.stalk*.8;return box(y-.3,pitHere.foot+.2,y+.3,gun.z-.8,PALE,{w:.35})})),part('shells',pitHere.shells.flatMap(z=>both(s=>span(0,3,1).map(k=>shellAt(s*(pitHere.stalk+.45+k*.55),z+.08,ship.shell.r,ship.shell.l))))),part('charges',pitHere.charges.flatMap(z=>both(s=>span(0,3,1).map(k=>box(s*(pitHere.stalk+.5+k*.55)-.18,z+.15,s*(pitHere.stalk+.5+k*.55)+.18,z+1.5,'#c7ad5a',{w:.25})))))]:'',
       part('turret',gunFront(0,gun.z,gun.d,gun.own)),words(0,gun.z+gun.d[2]+1,pitHere?.name||'',{s:7})]
     const place=ship.place?.(x)||''
-    return sheet([-260,-(ship.height+3)*10,520,(ship.height+3)*10+60],ship.name,[
+    return sheet([-260,-((ship.tall||ship.height)+3)*10,520,((ship.tall||ship.height)+3)*10+60],ship.name,[
       area(shape,PAPER,{w:.6}),clip(key+'in',shape,inner),part('shell',line(pts,{w:1.1,c:INK}),line(pts.map(([y,z])=>[-y,z]),{w:1.1,c:INK})),
       ship.keels&&x>ship.keels[0]&&x<ship.keels[1]?part('keels',both(s=>{const z=ship.keels[2]||1.6;return area([[s*(W(z)-.1),z],[s*(W(z)+.5),z-.75],[s*(W(z-.5)-.1),z-.45]],DIM,thin)})):'',
       part('rudder',rudders.filter(r=>x>=r.x&&x<=r.x2).map(r=>(r.y?both(s=>s*r.y):[0]).map(y=>box(y-.28,r.z,y+.28,Math.min(low+.3,r.z2),DIM,{w:.6})))),
