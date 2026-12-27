@@ -2047,7 +2047,7 @@ void paint(){
     #ifndef LINES
   vN=n;
   #endif
-  vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=light_.projectionMatrix*light_.viewMatrix*float4(vWorld,1.);
+  vColour=aColour;vWorld=(float4(p,1.)).xyz;gl_Position=view_*float4(vWorld,1.);
 }
 };
 struct Fragment {

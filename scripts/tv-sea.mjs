@@ -100,6 +100,12 @@ function body(source,ship){
   if(ship)for(const [,n] of kitFields)s=s.replace(new RegExp('\\b'+n+'\\b','g'),'kit_.'+n)
   return s
 }
+/** The app draws barrels, wheels and propellers of a stand one by one, each with a view of its own, and the shadow with that of the sun. */
+const moving=material=>{
+  const of='projectionMatrix*viewMatrix*vec4(vWorld,1.)'
+  if(material.vertexShader.split(of).length!==2)throw Error('The shader of src/shipStage.js has changed, see moving() in scripts/tv-sea.mjs')
+  return {...material,vertexShader:'uniform mat4 uView;'+material.vertexShader.replace(of,'uView*vec4(vWorld,1.)')}
+}
 /** One vertex and one fragment function. given: what a vertex holds, in the order of the packed file; each: what an instance holds. */
 function metal(name,material,given,each=[],{ship=false,flip=false,points=false}={}){
   const {vertexShader:v,fragmentShader:f}=material,varying=once([...list(v,'varying'),...list(f,'varying')])
@@ -320,7 +326,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 `+plain)
       // The recoil of the models built from plans, what was found of a wreck and the dry inside of its hull are left out in the app.
       const bare=code=>code.replace(/#ifdef (GUNS|FINDS|OPEN)[^]*?#endif\n/g,''),shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+bare(vertexShader),fragmentShader:bare(fragmentShader)})
-      code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
+      code+=metal('stand',moving(shaded(stand)),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
       code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:bare(resin[1])},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)

@@ -248,7 +248,7 @@ final class SeaCanvas: MTKView {
             e.setVertexBytes(&view,length:64,index:4)
         }
         let spec=stand.spec,berth=spec.model.map { SeaScene.Berth(name:$0,detail:2,steel:spec.steel==true) },kit=berth.flatMap { kit($0) }
-        let hull=booth.meshes["ship"] ?? kit?.hull,name=kit==nil ? "stand":spec.steel==true ? "steel":"hull",guns=stand.guns,ranges=guns?.ranges ?? []
+        let hull=booth.meshes["ship"] ?? kit?.hull,name=kit==nil ? "stand":spec.steel==true ? "steel":"hull",guns=stand.guns,ranges=stand.ranges
         var row=(spec.row ?? []).map(Float.init)
         if spec.steel==true,let guns,row.count>9 {row[8]=Float(guns.aim);row[9]=Float(guns.trained)}
         func ship(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4) {
@@ -262,7 +262,7 @@ final class SeaCanvas: MTKView {
                 e.drawIndexedPrimitives(type:.triangle,indexCount:hull.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:0,instanceCount:1)
                 return
             }
-            // Barrels, wheels and rockets have places of their own.
+            // Barrels, wheels, rockets and propellers have places of their own.
             for part in ranges where part.count>0 {
                 var place=view*part.place
                 e.setVertexBytes(&place,length:64,index:4)

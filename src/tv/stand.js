@@ -87,6 +87,9 @@ function aircraft(made){
   paint.width=Math.max(8,...sheets.map(s=>s.width));paint.height=Math.max(8,sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height},0))
   const c=paint.getContext('2d'),all=[],ranges=[]
   sheets.forEach((s,i)=>c.drawImage(s,0,tops[i]))
+  // Propellers turn in the app, so each comes at the end with its axle.
+  const AXLE=1000
+  made.props?.forEach((wheel,i)=>wheel.traverse(part=>{if(part.isMesh)part.userData.part=AXLE+i}))
   made.group.traverse(part=>{if(part.isMesh)all.push(part)})
   inOrder(all).forEach(part=>{
     const of=part.userData.part??null,start=index.length
@@ -107,7 +110,12 @@ function aircraft(made){
   native.mesh('ship',Float32Array.from(rows),Uint32Array.from(index))
   flush()
   native.paint('side',c.canvas.id)
-  const {length,span,belly}=made,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges)
+  const turning=ranges.filter(([of])=>of>=AXLE).map(([of,from,count])=>{
+    const wheel=made.props[of-AXLE],e=wheel.matrixWorld.elements,a=wheel.parent.matrixWorld.elements,long=Math.hypot(a[0],a[1],a[2])||1
+    return {at:[e[12],e[13],e[14]],way:[a[0]/long,a[1]/long,a[2]/long],from,count}
+  })
+  const {length,span,belly}=made,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges.filter(([of])=>!(of>=AXLE)))
+  if(turning.length)Object.assign(arms,{props:turning,parked:!!made.parked})
   made.dispose()
   return {length,span,belly,box,arms}
 }
