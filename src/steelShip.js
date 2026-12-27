@@ -221,13 +221,14 @@ function build(c,detail,fittings,name){
   const plain=[.2,.21,.22],roof=c.paint?.roof||paint.deck
   let stage=0
   for(const [y,h,edge,how] of c.forms||[]){
-    // On the stand every second platform of a tower is a floor with a rail, stays below it and a lookout on each side, instead of a bulwark.
-    if(fit&&how==='open'&&!c.german&&stage++%2){fit.stage(edge.map(([f,w])=>[X(f),w]),y,h,roof);continue}
+    // On the stand every second platform of a tower is a floor with a rail, stays below it and a lookout on each side, instead of a bulwark. walls: they are all of steel, as on American ships since 1941.
+    if(fit&&how==='open'&&!c.german&&!c.walls&&stage++%2){fit.stage(edge.map(([f,w])=>[X(f),w]),y,h,roof);continue}
     for(let i=0;i<edge.length;i++){
     const [f,w]=edge[i],[g,v]=edge[i+1]||[f,0],x=X(f),x2=X(g),up=y+h
     for(const s of [1,-1])if(i<edge.length-1){const l=Math.hypot(x2-x,v-w);if(l>.01){
       const out=x2-x>.01?[w-v,0,s*(x2-x)]:[Math.sign(w-v),0,0],wall=[[x,y,s*w],[x2,y,s*v],[x2,up,s*v],[x,up,s*w]]
-      using(how==='glass'?{kind:3}:{},()=>face(wall,[[0,0],[l,0],[l,h],[0,h]],out))
+      // the panes of kind 3 lie between 1.25 and 2.05 m, a low room shows them in its middle
+      const low=how==='glass'?Math.max(0,1.65-h/2):0;using(how==='glass'?{kind:3}:{},()=>face(wall,[[0,low],[l,low],[l,low+h],[0,low+h]],out))
       if(detail>1&&how!=='open')line([x,up+.95,s*w],[x2,up+.95,s*v],plain)
       if(detail>1){
         const at=(q,b,z)=>[x+(x2-x)*q,b,s*(w+(v-w)*q)+s*z]
