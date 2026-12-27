@@ -1,14 +1,13 @@
 #atlas .inventionGallery[open]{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden;background:var(--surface)}
 #atlas .inventionGallery [hidden]{display:none}
-#atlas .inventionGallery>header{flex:none;z-index:auto;gap:10px;height:auto;padding:10px 18px!important;border:0}
+#atlas .inventionGallery>header{flex:none;z-index:auto;height:var(--head);border-bottom:1px solid var(--line)}
 #atlas .galleryWall .hall{padding:0;border:0}
 .inventionGallery>header h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .inventionGallery>header>span{flex:1;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #atlas .inventionGallery [data-all]{padding:0 12px 0 9px;gap:7px;background:var(--tint);color:var(--accent)}
 .campaigns.galleryTabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-.near .galleryTabs{display:none}
 #atlas .galleryTabs button{flex:none}
-.galleryTools{flex:none;display:flex;align-items:center;gap:10px;padding:0 18px 10px}
+.galleryTools{flex:none;display:flex;align-items:center;gap:10px;padding:10px 18px}
 .galleryTools input{flex:0 1 280px;min-width:130px;height:36px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--surface)}
 #atlas .galleryTools .campaigns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 #atlas .galleryTools .campaigns button{flex:none}
@@ -106,12 +105,16 @@
 }
 @media(max-width:650px){
   #atlas .inventionGallery[open]{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
-  .galleryTools{padding:0 12px 8px}
+  .galleryTools{padding:8px 12px}
   .galleryTools input{flex:0 0 118px;min-width:0;font-size:16px}
   .galleryTools:not(:has(.campaigns:not([hidden]))) input{flex:1}
   #atlas .galleryTools .campaigns button{min-height:34px}
   #atlas .inventionGallery>header{padding:8px 12px!important}
   .inventionGallery>header>span{display:none}
+  .inventionGallery [data-close]{margin-left:auto}
+  .galleryTools{flex-wrap:wrap;gap:8px}
+  .galleryTools .galleryTabs{flex:0 0 100%}
+  #atlas .galleryTools .galleryTabs~.campaigns{flex:1 1 0;min-width:0}
   .near>header>span{display:block}
   .galleryTabs{flex:1}
   .galleryWall .framed{--grow:.56;padding:7px;border-width:5px}

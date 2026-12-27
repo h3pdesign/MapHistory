@@ -1,7 +1,7 @@
 import {createElement,ChevronLeft,ChevronRight,Landmark,MapPin,Play,Square,Rotate3d,X} from 'lucide'
 import './inventionGallery.css'
 import {fetch} from './files.js'
-import {exhibit,hall,hallPlan} from './museum.js'
+import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {exhibits} from './exhibits.js'
 import {fairHalls,halls,machineWalls} from './halls.js'
 import {personPage} from './personPage.js'
@@ -11,7 +11,8 @@ import {livesOfInventors} from './details.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {enginePage,running,specialItems,specialPage} from './specials.js'
 import {engines} from './engines/list.js'
-import {openLink} from './links.js'
+import {links,openLink} from './links.js'
+import {sectionTabs} from './sections.js'
 
 // Joins the events with public/inventions/browse.json by year and English title, and with the photographs, original drawings,
 // models and running machines of the same invention. The page shows the sharp drawing, not its WebP copy.
@@ -41,14 +42,16 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   const el=make('dialog')
   el.className='inventionGallery'
   el.tabIndex=-1
-  el.innerHTML=`<header><button data-all></button><h2></h2><div class="campaigns galleryTabs" role="group"></div><span role="status"></span><button data-close></button></header>
-    <div class="galleryTools"><input type="search"><div class="campaigns" role="group"></div></div>
+  el.innerHTML=`<header><button data-all></button><h2></h2><span role="status"></span><button data-close></button></header>
+    <div class="galleryTools"><div class="campaigns galleryTabs" role="group"></div><input type="search"><div class="campaigns" role="group"></div></div>
     <div class="galleryWall"></div>
     <div class="galleryOne placeBody" tabindex="-1" hidden><section></section></div>
     <footer hidden><button data-by="-1"></button><button data-map></button><button data-by="1"></button></footer>`
   host.append(el)
-  el.querySelector('header').prepend(backButton())
-  const q=s=>el.querySelector(s),wall=q('.galleryWall'),one=q('.galleryOne'),foot=q('footer'),search=q('input'),tabs=q('.galleryTabs'),chips=q('.galleryTools .campaigns'),status=q('[role=status]')
+  // The site's name and tabs, as every view has them. The Mac app has its own toolbar.
+  const bar=el.querySelector('header'),brand=host.querySelector('.brand')
+  bar.prepend(backButton(),...brand?[brand.cloneNode(true),sectionTabs(id=>id==='history'?q('[data-close]').click():openLink(links[id]))]:[])
+  const q=s=>el.querySelector(s),wall=q('.galleryWall'),one=q('.galleryOne'),foot=q('footer'),search=q('input'),tabs=q('.galleryTabs'),chips=q('.galleryTabs~.campaigns'),status=q('[role=status]')
   const plan=hallPlan(wall,()=>t('Halls','Säle'))
   wall.before(plan.el)
   let rows,wallOf='inventions',items,rooms,periods,found=[],current=null,period=null,language=null,ready={},top=0,sections=new Map(),stage=null
@@ -132,7 +135,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       drawn.push({el,number:room.number,title:t(...room.title),wall:room.wall})
     })
     wall.className='galleryWall '+wallOf
-    wall.replaceChildren(...drawn.length?drawn.map(d=>d.el):[make('p',t('Nothing found. Try another word or period.','Nichts gefunden. Versuchen Sie ein anderes Wort oder einen anderen Zeitraum.'))])
+    wall.replaceChildren(museumNav('inventions'),...drawn.length?drawn.map(d=>d.el):[make('p',t('Nothing found. Try another word or period.','Nichts gefunden. Versuchen Sie ein anderes Wort oder einen anderen Zeitraum.'))])
     plan.el.hidden=drawn.length<2
     plan.draw(drawn)
   }
@@ -411,7 +414,10 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   search.oninput=()=>{draw();wall.scrollTop=0}
   q('[data-all]').onclick=()=>{leaving();overview()}
   q('[data-close]').onclick=()=>{leaving();el.close()}
-  el.addEventListener('close',quiet)
+  el.addEventListener('close',()=>{
+    quiet()
+    if(location.hash.startsWith(links.history+'?'))history.replaceState(history.state,'',links.history)
+  })
   q('[data-map]').onclick=()=>current.person?person(current.person[0]):show(current.row)
   const step=by=>open(found[found.indexOf(current)+by])
   for(const b of el.querySelectorAll('[data-by]'))b.onclick=()=>step(+b.dataset.by)

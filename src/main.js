@@ -110,8 +110,8 @@ const openers={
     start.showModal()
     const asked=query(link)
     if(asked.has('search'))start.querySelector('[type=search]').select()
-    // The menu leads to these two sections, which have no view of their own.
-    for(const id of ['today','stories'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
+    // The menu leads to these sections, which have no view of their own.
+    for(const id of ['today','stories','museums'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
   maps(link){ startMaps(query(link).get('region')) },
   async battles(link){
@@ -141,7 +141,11 @@ const openers={
     }
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     const wall=['inventions','inventors','fairs','specials'].find(id=>query(link).has(id))
-    if(wall)return atlas.openGallery(wall,query(link).get(wall))
+    if(wall){
+      await atlas.openGallery(wall,query(link).get(wall))
+      // The museum keeps its address, so that it can be shared.
+      return setLink(link)
+    }
     if(query(link).has('orders')){
       pick('historyArea','ú')
       return (await import('./ordersMap.js')).openOverview(query(link).get('orders')||'cards')
