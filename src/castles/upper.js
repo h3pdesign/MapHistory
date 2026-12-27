@@ -68,3 +68,18 @@ export function builder(k,ground,{stone='#a59a86',trim='#cfc6b4',roof='#77594a',
   return {m,R,B,u,item,P,low,sides,wall,row,house,cross,chevron,stack,annulus,flags,pane,loose,block,side,drum,F,spot,front,arc,frame,grow}
 }
 export {IRON,PLAIN,PLASTER,RUBBLE,SLATE,WOOD}
+
+/** What ruins need besides the broken walls (`B.ruin`) of a builder. frame: colour of the dressed stone around their openings. */
+export function broken({F,u:use,loose,block,B:{lump}},{frame,ink}={}){
+  /** What still stands above a broken wall along [x, z, top]: pieces [part, from, to, height]. */
+  const teeth=(path,list,thick)=>use({kind:RUBBLE,...ink&&{ink}},()=>{for(const [i,a,b,h] of list){const f=F(path[i],path[i+1]),y=u=>path[i][2]+(path[i+1][2]-path[i][2])*u/f.long;lump(f,a,b,Math.min(y(a),y(b))-.6,y((a+b)/2)+h,0,-thick)}})
+  /** Dressed stone around an opening of the wall from a to b, on both of its sides; bars: upright ones, cross: 1 for a level one. */
+  const framed=(a,b,u,y,w,h,thick,{bars=0,cross=0}={})=>loose(frame,PLAIN,()=>{
+    const f=F(a,b),L=f.long,both=(p,q,y0,y1,out)=>{block(f,p,q,y0,y1,out);block(F(b,a),L-q,L-p,y0,y1,thick+out,thick)}
+    for(const s of [-1,1])both(u+s*(w/2+.1)-.1,u+s*(w/2+.1)+.1,y-.15,y+h+.15,.05)
+    both(u-w/2-.2,u+w/2+.2,y+h,y+h+.2,.06);both(u-w/2-.25,u+w/2+.25,y-.2,y,.09)
+    for(let i=1;i<=bars;i++){const v=u-w/2+w*i/(bars+1);block(f,v-.06,v+.06,y,y+h,-thick*.4,-thick*.4-.12)}
+    if(cross)block(f,u-w/2,u+w/2,y+h*.62-.06,y+h*.62+.06,-thick*.4,-thick*.4-.12)
+  })
+  return {teeth,framed}
+}
