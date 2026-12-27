@@ -52,6 +52,12 @@ const shots={
     await page.mouse.move(700,700)
     await page.mouse.wheel(0,260)
   }],
+  castles:['#castles',desk],
+  dresden:['#dresden-city-3d',desk,async page=>{
+    await page.waitForSelector('.cityScene canvas',{timeout:90000})
+    await page.click('button:text-is("Old town from the Elbe")')
+    await page.waitForTimeout(8000)
+  }],
   aarhus:['#maps',desk],
   research:['#research',desk],
   'phone-start':['',phone],
