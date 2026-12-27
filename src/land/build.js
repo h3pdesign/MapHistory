@@ -3,6 +3,8 @@ import {buildUnit} from './soldiers.js'
 import {tanks as firstTanks,buildTank} from './tanks.js'
 import {moreTanks} from './moreTanks.js'
 import {newTanks} from './newTanks.js'
+import {earlyTanks} from './earlyTanks.js'
+import {earlyTanks2} from './earlyTanks2.js'
 import {wonderTanks} from './wonderTanks.js'
 import {wonderGuns} from './wonderForms.js'
 import {cannons} from './cannons.js'
@@ -16,7 +18,7 @@ import {oldGuns} from './oldGuns.js'
 import {heavyGuns} from './heavyGuns.js'
 import {buildOrdnance,ordnanceForms} from './ordnanceForms.js'
 
-const tanks={...firstTanks,...moreTanks,...newTanks,...wonderTanks}
+const tanks={...firstTanks,...moreTanks,...newTanks,...earlyTanks,...earlyTanks2,...wonderTanks}
 const own={...greatGuns,...engines,...trebuchets,...oldGuns,...heavyGuns,...wonderGuns}
 export const forms={...unitForms,...tanks,...cannons,...guns,...own,...ordnanceForms}
 /** The model of a unit, tank, cannon or weapon of src/land/data.js, for src/planeStage.js. */

@@ -28,7 +28,7 @@ function parts(L,at){
   return {p,f,room,drum,director}
 }
 /** Storeys with platforms between them, as on the ships of Japan and Britain. n storeys, l and w at the foot, the share left at the top, over: how far a platform stands out. */
-function storeys(L,{at,foot,top,n,l,w,left=.6,over=1.3,arm=3,glass=2,legs}){
+export function storeys(L,{at,foot,top,n,l,w,left=.6,over=1.3,arm=3,glass=2,legs}){
   const {p,room,drum,director}=parts(L,at),h=(top-foot)/n
   for(let i=0;i<n;i++){
     const y=foot+i*h,k=1-(1-left)*i/(n-1),a=l*k,b=w*k,shift=(l-a)*.12*(i%2?1:-.4)
@@ -44,7 +44,7 @@ function storeys(L,{at,foot,top,n,l,w,left=.6,over=1.3,arm=3,glass=2,legs}){
   return p
 }
 /** A round tower with platforms: the fast battleships of the United States, and those of Italy and France with their directors one above the other. */
-function round(L,{at,foot,top,r,decks,house=[13,11],arms,radar}){
+export function round(L,{at,foot,top,r,decks,house=[13,11],arms,radar}){
   const {p,room,drum,director}=parts(L,at),[l,w]=house
   room(foot,2.6,l,w);room(foot+2.6,1,l*.9,w*.92);room(foot+3.6,1.05,l*.9+.12,w*.92+.12,'glass');room(foot+4.65,.5,l*.9,w*.92);room(foot+5.05,1.05,l,w+2.6,'open')
   drum(l*.32,0,foot,6.4,2.1) // conning tower
@@ -95,7 +95,7 @@ const islands={
   independence:[.335,15.8,24,3,7,3.4,.9],casablanca:[.285,13.6,22,3,7.4,3.8,.9]
 }
 /** Guns beside the flight deck on platforms of their own, light ones along the galleries between them, and the doors of the hangar. */
-function carrier(c){
+export function carrier(c){
   const {wide,high,us,from,to}=c.flight,w=wide/2,tubs=[],beside=(f,z)=>f<from+.08||f>to-.05?z*.9:z
   const guns=c.guns.map(g=>{
     const [f,z,y,...more]=g
@@ -111,18 +111,20 @@ function carrier(c){
   return {...c,guns,tubs,doors:c.open&&[c.flight.hangar[0]+.05,c.flight.hangar[1]-.05]}
 }
 for(const [names,[at,foot,top,n,l,w,arm]] of Object.entries(islands))towers[names]=c=>storeys(c.L,{at,foot,top,n,l,w,left:.84,over:.7,arm})
+/** A class with its bridge tower p, which takes the place of the plain blocks above its foot. Tall houses further aft become towers too. */
+export function withTower(c,p){
+  const foot=Math.min(...p.forms.map(f=>f[0])),at=p.finders[0][0]
+  const far=c.houses.filter(([a,b])=>Math.abs((a+b)/2-at)*c.L>16),tall=c.flight?[]:far.filter(([,,w,,h])=>h>5.5&&w<13)
+  for(const [a,b,w,y,h] of tall)for(const [key,list] of Object.entries(storeys(c.L,{at:(a+b)/2,foot:y,top:y+h,n:Math.max(2,Math.round(h/2.8)),l:(b-a)*c.L,w,left:.82,over:.6,arm:1.9})))p[key].push(...list)
+  return {...c,...Object.fromEntries(Object.entries(p).map(([key,list])=>[key,[...c[key]||[],...list]])),houses:c.houses.filter(h=>!tall.includes(h)&&(h[3]<foot-.2||far.includes(h))),bridge:[at,foot,0]}
+}
 /** Gives the classes in the list their bows and towers. */
 export function refit(steel){
   for(const [names,[clipper,...rise]] of Object.entries(bows))for(const name of names.split(' '))steel[name]={...steel[name],clipper,rise}
   for(const [crest,names] of crests)for(const name of names.split(' '))if(steel[name])steel[name]={...steel[name],crest}
   for(const [names,tower] of Object.entries(towers))for(const name of names.split(' ')){
     const c=steel[name];if(!c)throw Error('No class '+name)
-    const p=tower(c),foot=Math.min(...p.forms.map(f=>f[0])),at=p.finders[0][0]
-    // Tall houses further aft become towers too.
-    const far=c.houses.filter(([a,b])=>Math.abs((a+b)/2-at)*c.L>16),tall=c.flight?[]:far.filter(([,,w,,h])=>h>5.5&&w<13)
-    for(const [a,b,w,y,h] of tall)for(const [key,list] of Object.entries(storeys(c.L,{at:(a+b)/2,foot:y,top:y+h,n:Math.max(2,Math.round(h/2.8)),l:(b-a)*c.L,w,left:.82,over:.6,arm:1.9})))p[key].push(...list)
-    // The tower takes the place of the plain blocks above its foot.
-    steel[name]={...c,...Object.fromEntries(Object.entries(p).map(([key,list])=>[key,[...c[key]||[],...list]])),houses:c.houses.filter(h=>!tall.includes(h)&&(h[3]<foot-.2||far.includes(h))),bridge:[at,foot,0]}
+    steel[name]=withTower(c,tower(c))
   }
   for(const [name,c] of Object.entries(steel))if(c.flight)steel[name]=carrier(c)
 }
