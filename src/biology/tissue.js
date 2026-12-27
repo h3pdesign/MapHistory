@@ -11,13 +11,17 @@ export const kinds={
   bone:['float coat(vec3 p){return n3(p*.16)*.5+n3(p*1.1)*.2+smoothstep(.2,.42,n3(p*4.2))*.3;}','.76+.3',.55],
   skin:['float coat(vec3 p){return n3(p*.3)*.35+(1.-abs(n3(p*2.6)-.5)*2.)*.65;}','.88+.2',.3]
 }
+// Lips, nipples, cheeks, elbows, knees, fingers and toes are redder, as places of the measured body.
+const blush=`{vec3 p=vec3(abs(vRest.x),vRest.yz);vec2 a=(p.xy-vec2(0.,1.4695))/vec2(.021,.0085),b=(p.xy-vec2(.088,1.198))/.0125,c=(p.xy-vec2(.036,1.5))/.02;a*=a;float knee=(p.y-.45)/.035,r=dot(b,b);
+float lips=exp(-a.x*a.x-a.y*a.y)*step(.15,p.z),nipple=exp(-r*r*r)*step(.12,p.z),warm=exp(-dot(c,c))*step(.14,p.z)*.5+exp(-knee*knee)*step(.08,p.z)*step(p.x,.2)*.35+(1.-smoothstep(.66,.76,p.y))*step(.215,p.x)*.5+(1.-smoothstep(0.,.05,p.y))*smoothstep(.1,.2,p.z)*.5;
+diffuseColor.rgb*=mix(vec3(1.),vec3(.8,.5,.47),clamp(lips*.75+nipple*.7+warm*.55,0.,1.));}`
 /** Gives a standard material the look of a tissue. size: width of its grain in units of the model. vessels: how clearly a net of blood vessels shows. */
 export function tissue(m,{kind='organ',size=.0012,vessels=0,deep=1}={}){
   const [coat,shade,relief]=kinds[kind],fibre=kind==='fibre'
   m.onBeforeCompile=s=>{
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'attribute vec3 grain;varying vec3 vGrain;':''}`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvRest=position;vBent=normalMatrix;${fibre?'vGrain=grain;':''}`)
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'varying vec3 vGrain;':''}float coatHigh,coatFar;vec3 coatAt;${noise}${coat}`)
-      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}${kind==='skin'?blush:''}`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.25,0,0)),coat(coatAt+vec3(0,.25,0)),coat(coatAt+vec3(0,0,.25)))-coat(coatAt);vec3 lean=vBent*slope*${(relief*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
   }

@@ -103,6 +103,8 @@ SCANS = {
     'raglan': wales('10_341207_20210227', '10_340207_20210227', '10_340208_20210227', '10_341208_20210227'),
     'chepstow': wales('31_352194_20220401', '5_352193_20201224', '31_353194_20220401', '31_353193_20220401'),
     'caerlaverock': scotland(3, 'NY06NW'),
+    'carisbrooke': england('SZ4585'),
+    'durhamcastle': england('NZ2540'),
 }
 R = 2  # squares per metre
 
