@@ -7,8 +7,9 @@ import {areas} from './maps.js'
 import {yearName} from './civilisationYears.js'
 import {cultures,fields,filtersOf,halls,leads,matching,periods,placeOf,within} from './scienceData.js'
 import {labOf} from './scienceLabs.js'
-import {doors,foundOut,hallOf,laboratory,table,workshop} from './scienceMuseum.js'
+import {doors,foundOut,hallOf,laboratory,stand,table,welcome,workshop} from './scienceMuseum.js'
 import {benches} from './workshop/list.js'
+import {exhibitOf} from './exhibits/list.js'
 import {leaving} from './trail.js'
 import {fetch} from './files.js'
 import {sharper} from './sharper.js'
@@ -64,7 +65,7 @@ export function createScience(leave){
   // What the page shows, which stays when the language changes.
   const shown={field:'',culture:'',words:'',entry:null,path:'',all:false,open:new Set,bench:'',try:'',setup:''}
   // Credits, what followed and how things were found out load with the first hall or entry that is opened.
-  let rows,paths,credits,followed,measured,more,chart,results,bar,room,standing,desk,working,found=[]
+  let rows,paths,credits,followed,measured,more,chart,results,bar,room,standing,greeting,desk,working,found=[]
   const known=()=>more||=Promise.all([load('pictures'),load('followed'),load('measured')]).then(files=>{[credits,followed,measured]=files}).catch(error=>{more=null;throw error})
 
   const image=(row,name)=>{
@@ -101,6 +102,7 @@ export function createScience(leave){
   function openLab(lab){
     open(rows.find(row=>key(row)===lab.entries[0]),true)
   }
+  const openExhibit=own=>open(rows.find(row=>key(row)===own.entry))
   // The open lab. use is {try} for a known experiment or {setup} for one of the reader's own.
   async function openWorkshop(id,use={}){
     const bench=benches.find(own=>own.id===id),field=fields.find(own=>own.id===bench.field)
@@ -146,7 +148,7 @@ export function createScience(leave){
     const build=()=>{
       if(standing!==mine)return
       const field=halls.find(own=>own.id===id)
-      mine.hall=hallOf(field,{rows:rows.filter(row=>within(row,id)),measured:measured||{},view:row=>[image(row,'sciBoardPicture'),when(row),title(row)],open,enter,rests:()=>detail.open||!el.open,openLab})
+      mine.hall=hallOf(field,{rows:rows.filter(row=>within(row,id)),measured:measured||{},view:row=>[image(row,'sciBoardPicture'),when(row),title(row)],open,enter,rests:()=>detail.open||!el.open,openLab,openExhibit})
       room.replaceChildren(paint(mine.hall.el,field))
       results.after(mine.hall.ways)
     }
@@ -305,16 +307,21 @@ export function createScience(leave){
       make('div','sciPathHead',createElement(field.icon),make('h2','',t(path[2],path[3])),make('p','',t(path[4],path[5]))),
       make('ol','sciSteps',stops.map((row,i)=>paint(make('li','',button('',()=>open(row),image(row,'sciPicture'),make('span','',make('span','sciWhen',when(row)),make('strong','',title(row)),make('span','',t(path[6][i][2],path[6][i][3]))))),fieldOf(row)))))
   }
-  const clearDesk=()=>{desk?.stand.clear();desk=null}
-  // The experiment of an entry goes on when its page is filled again.
+  const clearDesk=()=>{desk?.end();desk=null}
+  // The experiment or exhibit of an entry goes on when its page is filled again.
   function deskOf(row){
-    const lab=labOf(key(row)),sign=lab&&lab.id+language
+    const lab=labOf(key(row)),own=!lab&&exhibitOf(key(row)),sign=(lab||own)&&(lab||own).id+language
     if(desk&&desk.sign===sign)return desk.node
     clearDesk()
+    if(own){
+      const one=stand(own,{rests:()=>!detail.open})
+      desk={sign,end:one.dispose,node:make('div','sciDesk',one.el)}
+      return desk.node
+    }
     if(!lab)return null
-    const stand=table(()=>!detail.open)
-    desk={sign,stand,node:make('div','sciDesk',stand.el)}
-    stand.put(lab,!lab.space||detail.classList.contains('trying'))
+    const bench=table(()=>!detail.open)
+    desk={sign,end:bench.clear,node:make('div','sciDesk',bench.el)}
+    bench.put(lab,!lab.space||detail.classList.contains('trying'))
     return desk.node
   }
   function fill(){
@@ -341,16 +348,16 @@ export function createScience(leave){
     const listed=(name,items)=>items.length?[make('h3','',name),make('ul','sciTies',items.map(item=>make('li','',item)))]:[]
     const tie=(node,year,name,reason)=>{node.append(make('small','',year),make('span','',make('b','',name),reason?make('span','',reason):null));return node}
     const own=([year,name])=>rows.find(other=>other[0]===year&&other[1]===name),themes=areas.filter(({id})=>row[19].includes(id)&&!'AUMn9'.includes(id))
-    const how=measured?.[key(row)],stand=deskOf(row)
+    const how=measured?.[key(row)],tried=deskOf(row)
     detail.replaceChildren(
       make('div','sciBar',step(order[at-1],ChevronLeft,t('Earlier entry','Früherer Eintrag')),step(order[at+1],ChevronRight,t('Later entry','Späterer Eintrag')),make('span','',`${at+1} / ${order.length}`),path?button('sciWay',()=>openPath(path[0]),createElement(Route),make('span','',t(path[2],path[3]))):make('span','sciField',createElement(field.icon),of(field.name)),closing()),
-      make('div','sciBody'+(stand?' withDesk':''),shows,make('div','sciText',
+      make('div','sciBody'+(tried?' withDesk':''),shows,make('div','sciText',
         make('p','sciWhen',when(row)+' · '+t(row[9],row[10])),
         make('h2','',title(row)),
         people.length?make('p','sciPeople',row[15].map(of).join(', ')):null,
         make('p','sciTold',t(row[11],row[12])),
         how?foundOut(how):null),
-        stand,make('div','sciText sciRest',
+        tried,make('div','sciText sciRest',
         followed?.[key(row)]?make('div','sciFollowed',make('h3','',t('What followed','Was daraus wurde')),make('p','',of(followed[key(row)]))):null,
         make('p','sciTags',filter(of(field.name),{field:field.id}),filter(of(culture.name),{culture:culture.id})),
         link('sciOpen',event(row[0],row[1]),createElement(MapIcon),t('Show on the map','Auf der Karte zeigen')),
@@ -409,7 +416,9 @@ export function createScience(leave){
     room=make('div','sciRoom')
     standing?.hall?.dispose()
     standing=null
-    page.replaceChildren(museumNav('science'),hero,bar,doors(rows,paint,enter),workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
+    greeting?.dispose()
+    greeting=welcome(()=>detail.open||!el.open,openExhibit)
+    page.replaceChildren(museumNav('science'),hero,bar,doors(rows,paint,enter),greeting.el,workshop(paint,enterWorkshop),laboratory(paint,openLab),room,
       make('section','sciPaths',make('h2','',t('Paths through the discoveries','Pfade durch die Entdeckungen')),make('p','',t('Ten stories, each told step by step.','Zehn Geschichten, jede Schritt für Schritt erzählt.')),make('div','',paths.map(pathCard))),
       make('section','sciTime',make('h2','',t('Every entry in time','Alle Einträge in der Zeit')),make('p','',t('Each dot is an entry. Periods with many entries take more room.','Jeder Punkt ist ein Eintrag. Zeiten mit vielen Einträgen bekommen mehr Platz.')),chart),results,
       make('section','sciNotes',make('h2','',t('About this page','Zu dieser Seite')),
