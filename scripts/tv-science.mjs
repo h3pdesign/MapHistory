@@ -20,7 +20,7 @@ export async function packScience({out,save,copy,known}){
     return id
   }
   const index=new Map(rows.map(([year,name],i)=>[year+' '+name,i]))
-  await mkdir(out+'/science',{recursive:true})
+  await mkdir(out+'/science/labs',{recursive:true})
   await mkdir(out+'/inventions',{recursive:true})
   const entries=[]
   for(const [year,name,field,culture,picture,titel,exact,,,place,ort,text,words,,source,people,ties,,drawing,areas] of rows){

@@ -196,9 +196,12 @@ struct TablePage: View {
                             Button {last = -1;model.take(.pointer)} label: {Label(tr("Point at the picture","Auf das Bild zeigen"),systemImage:"hand.point.up.left")}
                                 .buttonStyle(.tv).focused($focused,equals:-1).accessibilityIdentifier("tablePoint")
                         }
-                        if let told=model.state.told,!told.isEmpty {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
+                        if let told=model.state.told,!told.isEmpty,told != tr(table.ask) {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
                     }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
                 }.padding(-14).focusSection().disabled(steering)
+                .overlay(alignment:.bottom) {
+                    if let hand=model.hand {Hint(text:hand == .pointer ? tr("Arrows move · Select presses · Back ends","Pfeile bewegen · Auswählen drückt · Zurück beendet"):tr("Arrows move · Select lets go","Pfeile bewegen · Auswählen lässt los"))}
+                }
             }
         }
         .padding(.horizontal,90).padding(.top,50).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
@@ -250,9 +253,6 @@ struct TablePage: View {
             }
         }
         .clipShape(RoundedRectangle(cornerRadius:18))
-        .overlay(alignment:.bottom) {
-            if let hand=model.hand {Hint(text:hand == .pointer ? tr("Arrows move · Select presses · Back ends","Pfeile bewegen · Auswählen drückt · Zurück beendet"):tr("Arrows move · Select lets go","Pfeile bewegen · Auswählen lässt los"))}
-        }
         .mapRemote(steering) {model.steer($0*0.045,$1*0.045)} select: {
             let ends=model.hand != .pointer
             model.select()
@@ -356,7 +356,8 @@ struct FormulaView: View {
         switch tag {
         case "mfrac" where parts.count==2:
             return VStack(spacing:size*0.12) {
-                view(parts[0],size*0.86)
+                // Above and below draw the same line, so that it is as long as the longer of them.
+                view(parts[0],size*0.86).overlay(alignment:.bottom) {Rectangle().frame(height:max(1.5,size*0.05)).offset(y:size*0.02+max(1.5,size*0.05))}
                 view(parts[1],size*0.86).overlay(alignment:.top) {Rectangle().frame(height:max(1.5,size*0.05)).offset(y:-size*0.1)}
             }.padding(.horizontal,size*0.1).alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center]+size*0.28 }
         case "msqrt":
