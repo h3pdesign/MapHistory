@@ -112,8 +112,9 @@ const loadStart=async()=>{
   start??=adopt(createStart(go),'header')
 }
 const openers={
-  async start(link){
+  async start(link,back){
     if(!start)await loadStart()
+    if(!back&&!start.open)start.visit()
     start.showModal()
     const asked=query(link)
     if(asked.has('search'))start.querySelector('[type=search]').select()
