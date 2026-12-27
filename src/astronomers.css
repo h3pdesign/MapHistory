@@ -1,0 +1,102 @@
+/* The great astronomers (src/astronomers.js), a part of the science section. */
+.starHall{background:light-dark(#f3f1ec,#10151b)}
+.starHead{color:#eef0f7;background:#0d1326 radial-gradient(#ffffff2b .8px,#0000 1.3px) 0 0/47px 41px}
+.starHead>div{width:min(1240px,100% - 48px);margin-inline:auto;padding:22px 0 14px}
+#science .starHome{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0;background:none;color:inherit;font-size:13.5px;font-weight:570;opacity:.85}
+#science .starHome:hover{opacity:1;background:none;text-decoration:underline;text-underline-offset:3px}
+.starHome svg{width:16px;height:16px}
+#science .starHead h2{height:auto;margin:6px 0 8px;font:normal 42px/1.1 var(--serif);letter-spacing:-.8px}
+.starHead p{max-width:70ch;margin:0;font-size:15.5px;line-height:1.55;color:#c9cfe0}
+/* The chart of stars and lines */
+.starChain{overflow-x:auto;color:#fff;background:#0d1326 radial-gradient(#ffffff2b .8px,#0000 1.3px) 0 0/47px 41px;scrollbar-color:#ffffff40 #0000}
+.starChart{position:relative;height:330px;margin-inline:auto}
+.starChart svg{position:absolute;inset:0}
+.starChart path{fill:none;stroke:#9fb4ff;stroke-opacity:.3;stroke-width:1.1;transition:stroke-opacity .15s}
+.starChart path.on{stroke:#ffd98a;stroke-opacity:1;stroke-width:1.8}
+#science .starChart button{position:absolute;display:grid;justify-items:center;gap:0;width:92px;height:auto;min-height:44px;margin:-9px 0 0 -46px;padding:0;background:none;color:#fff;font-size:12.5px;font-weight:570;line-height:1.2;white-space:nowrap}
+.starChart i{width:18px;height:18px;background:radial-gradient(circle,#fff 0 2.6px,#ffe9b8 3.2px,#ffd98a3d 5px,#ffd98a00 9px);transition:transform .15s}
+.starChart button:is(:hover,:focus-visible) i{transform:scale(1.7)}
+.starChart span,.starChart small{text-shadow:0 0 5px #0d1326,0 0 3px #0d1326,0 0 2px #0d1326}
+.starChart button:is(:hover,:focus-visible) span{color:#ffd98a}
+.starChart small{font-size:11px;font-weight:450;color:#aab4cf;font-variant-numeric:tabular-nums}
+/* Portraits in frames */
+.starFrame{display:block;box-sizing:border-box;aspect-ratio:4/5;padding:5px;background:#d9b765;border:6px solid;border-color:#b08d3f #8a6a28 #6b511d #a27f36;box-shadow:0 10px 16px -4px #0009,0 2px 3px #0006}
+.starFrame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;background:#222}
+.starFrame.blank{position:relative;background:#121a33;outline:3px solid #d9b765;outline-offset:-9px}
+.starFrame.blank svg{display:block;width:100%;height:78%;fill:#ffd98a}
+.starFrame.blank i{position:absolute;inset:auto 12px 14px;font:normal 14px/1.2 var(--serif);text-align:center;color:#f1e6c8}
+.starHall .hallWall .starFrame{width:calc(168px*var(--show));border-width:calc(7px*var(--stand))}
+.starHall .hallWall .exhibit{align-self:start;width:max(168px*var(--show),200px)}
+.starHall .exhibitLabel{max-width:none;width:200px}
+.starHall .exhibitLabel small+small{margin-top:3px;font-size:12px;line-height:1.35;color:#3d3932}
+.starHall .hallPlan{position:sticky;top:0;z-index:3}
+.starHall>.sciNotes{padding:22px 0 40px!important}
+#science .starHall .sciTry small,#science .starTools .sciTry small{color:var(--muted)}
+/* The page of one of them */
+.starBack{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;max-width:1240px;box-sizing:border-box;margin:0 auto;padding:12px 24px 0;font-size:13.5px;color:var(--muted)}
+#science .starBack .starHome{color:var(--accent);opacity:1}
+.starPerson .portrait{position:sticky;top:20px;align-self:start}
+.starPerson .portrait .starFrame{padding:9px;border-width:11px}
+.starPerson .portrait .starFrame.blank i{font-size:21px;bottom:34px}
+.starPerson figcaption{margin-top:12px;font-size:12px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.starPerson figcaption a{color:inherit}
+.starPerson .personText h2+p{font:normal 20px/1.4 var(--serif);text-wrap:pretty}
+.starPerson .personText section{margin-top:26px}
+.starPerson .personWorks li{align-items:baseline}
+.starPerson .personWorks li>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}
+.starPerson .personWorks p:empty{display:none}
+.starMap{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#cfdfe8,#16242f)}
+.starMap .land{fill:light-dark(#f4f1e8,#33403c);stroke:light-dark(#a9b8b9,#5b6d69);stroke-width:.8}
+.starMap .way{fill:none;stroke:var(--wall);stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round;stroke:light-dark(#5a3fb0,#c0aaff);stroke-opacity:.65}
+.starMap .pin{stroke:light-dark(#5a3fb0,#c0aaff);stroke-width:1.2}
+.starMap circle{fill:light-dark(#5a3fb0,#b49bff);stroke:light-dark(#fff,#16242f);stroke-width:1.5}
+.starMap text{fill:light-dark(#fff,#150d2e);font-size:12.5px;font-weight:700;text-anchor:middle}
+.starPlaces ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:place}
+.starPlaces li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);counter-increment:place}
+.starPlaces li:first-child{border:0}
+.starPlaces li::before{content:counter(place);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:light-dark(#5a3fb0,#b49bff);color:light-dark(#fff,#150d2e);font-size:12.5px;font-weight:700}
+.starPlaces strong{font-size:15px;font-weight:640}
+.starPlaces small{margin-left:9px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.starPlaces span{display:block;font-size:14px;line-height:1.5}
+.starTools>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+.starKins{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+#science .starKin{display:grid;grid-template-columns:54px minmax(0,1fr);justify-content:start;align-items:center;gap:13px;height:auto;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-align:left;white-space:normal}
+#science .starKin:hover{border-color:var(--accent)}
+.starKin .starFrame{width:54px;padding:2px;border-width:3px;box-shadow:none}
+.starKin .starFrame.blank{outline-width:1px;outline-offset:-4px}
+.starKin .starFrame.blank i{display:none}
+.starKin strong,.starKin small{display:block}
+.starKin strong{font-size:14.5px;font-weight:640;line-height:1.3}
+.starKin small{margin-top:2px;font-size:13px;font-weight:400;line-height:1.35;color:var(--muted)}
+.starSources p{font-size:13.5px}
+.starSources a{color:var(--accent)}
+.starHall>.sciNext{padding-bottom:36px}
+/* The way in, at the entrance and in the hall of astronomy (src/scienceMuseum.js) */
+#science .starDoor{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 34px;width:min(1240px,100% - 48px);height:auto;margin:26px auto 0;padding:24px 28px;border-radius:16px;color:#eef0f7;background:#0d1326 radial-gradient(#ffffff2b .8px,#0000 1.3px) 0 0/47px 41px;text-align:left;white-space:normal}
+#science .starDoor:hover{background-color:#151d38}
+.starDoor strong{display:block;font:normal 32px/1.12 var(--serif);letter-spacing:-.5px}
+.starDoor small{display:block;max-width:52ch;margin-top:7px;font-size:15px;font-weight:400;line-height:1.5;color:#c9cfe0}
+.starDoor b{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:14px;font-weight:600;color:#ffd98a}
+.starDoor b svg{width:16px;height:16px}
+.starDoor>span:last-child{display:flex}
+.starDoor img{display:block;width:74px;height:92px;object-fit:cover;border:3px solid #c8a24c;box-shadow:0 5px 12px #0009}
+.starDoor img+img{margin-left:-12px}
+.sciHall .starDoor{margin:0 40px 30px;width:auto;outline:1px solid #ffffff2e}
+.sciPage:not(.entrance)>.starDoor{display:none}
+@media(max-width:900px){
+  #science .starDoor{grid-template-columns:minmax(0,1fr);padding:22px 18px}
+  .starPerson .portrait{position:static}
+  .starPerson .portrait .starFrame{width:min(250px,70%)}
+}
+@media(max-width:640px){
+  .starHead>div{width:calc(100% - 32px)}
+  #science .starHead h2{font-size:31px}
+  #science .starDoor{width:100%;border-radius:0}
+  .sciHall .starDoor{width:auto;margin:0 16px 24px;border-radius:12px}
+  .starDoor img{width:15vw;max-width:74px;height:auto;aspect-ratio:4/5}
+  .starHall .hallWall{gap:30px 14px;padding-inline:14px}
+  .starHall .hallWall .exhibit{width:calc(50% - 7px)}
+  .starHall .hallWall .starFrame{width:min(100%,150px*var(--show))}
+  .starHall .exhibitLabel{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.starChart :is(i,path){transition:none}}

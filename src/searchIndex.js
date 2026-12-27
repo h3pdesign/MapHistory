@@ -37,7 +37,7 @@ export const sources=[
     ...regions.map(r=>entry([r.name,germanNames[r.name]||r.name],['Old maps in 3D','Alte Karten in 3D'],links.maps+'?region='+r.id,r.maps.map(m=>m.name+' '+m.maker).join(' '))),
     ...castles3d.map(c=>entry(c.name,['Castle in 3D','Burg in 3D'],c.link,c.place.join(' '))),
     ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},
-  {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9]),words:r.text,weight:r[4],loose:true}))},
+  {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9])+'&found',words:r.text,weight:r[4],loose:true}))},
   {id:'battles',name:['Battles in 2D and 3D','Schlachten in 2D und 3D'],load:async()=>battles.map(b=>entry(b.name,both(b.date,b.place),'#'+b.id,[...b.place,...b.sides,b.year,'battle schlacht'].join(' ')))},
   {id:'models',name:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],async load(){
     const [ships,air,land,rail,cars]=await Promise.all([json('ships/index'),import('./airRegister.js'),import('./land/register.js'),import('./trains/data.js'),import('./cars/data.js')])

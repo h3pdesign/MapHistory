@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {readFile} from 'node:fs/promises'
-import {cities,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
+import {readFile,readdir} from 'node:fs/promises'
+import {cities,cutSince,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
 import {cityOf,sectionOf} from './links.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
@@ -103,3 +103,19 @@ test('every smaller site of Egypt shows what stood there',async()=>{
 })
 // Quarries, mines, landings and whole oases, whose temples are sites of their own.
 const noTemple=['Tura','Hatnub','Wadi Hammamat','Wadi el-Hudi','Wadi Maghara','Ain Sukhna','Marsa Matruh','Farafra','Dakhla']
+
+test('every town that the frame of its plan cuts goes on beyond it',async()=>{
+  const files=new Set((await readdir(new URL('../public/plans/beyond/',import.meta.url))).map(f=>f.slice(0,-5)))
+  let count=0
+  for(const {id,box,region,inside} of cities){
+    if(inside||id==='krak'||/^(castles|loire|monasteries|cathedrals)/.test(region))continue
+    const since=cutSince(await read(id),box)
+    assert.equal(since!==null,files.has(id),id+': run scripts/suburbs.py')
+    if(since===null)continue
+    count++
+    const {since:year,box:[w,s,e,n],g}=await read('beyond/'+id)
+    assert.equal(year,since,id)
+    assert.ok(w<box[0]&&s<box[1]&&e>box[2]&&n>box[3]&&g.length,id)
+  }
+  assert.equal(count,files.size)
+})

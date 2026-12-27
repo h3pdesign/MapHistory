@@ -334,6 +334,10 @@ Castles and palaces. 507 castles of the theme [Castles and palaces](historical-m
 
 The ground of every plan thins out where it ends at no wall or shore, and streets that end in the open fade away, so that a plan passes into the land around it (`src/landscape.js`). Around castles and monasteries that stand by themselves lie the woods, meadows, fields, vineyards, waters, country roads and tracks **of today**, from the same map data, in every year (`public/plans/around`, built by `scripts/surroundings.py`). How the land looked in earlier centuries was not researched, and the caption of the map says so.
 
+Mostly from about 1950 on, the frame of a plan cuts through the town. There the ground goes on to the edge of the town, with the main roads, railways, rivers, lakes and woods around it (`public/plans/beyond`, 305 towns, built by `scripts/suburbs.py` from the same map data). Like the ground of the plan in those years, all of it is **of today**, and the caption says so for years before 2000. Smaller streets end at the frame. The largest cities reach beyond this land too and fade out there or pass into their [outline](historical-maps.md#outlines-of-great-cities).
+
+The roads of the maps are led to the streets of an open plan (`src/joinRoads.js`): a road moves by at most 600 m to the nearest main street that leaves the town, one whose course is certain by at most 150 m, and ends there. Where a plan has railways of its own, those of the map end as the plan begins. Routes of armies and voyages go on faintly across the plan.
+
 Monasteries. The outlines of churches, cloisters and houses that still stand are surveyed. What has vanished is placed by hand and drawn pale or dashed:
 
 - **Cluny** (910 to today, usual year 1140): the three abbey churches one after another, the great cloister, the wall with its towers and the town. Only the southern transept, some towers and the 18th-century buildings stand; the older churches follow their published size.
