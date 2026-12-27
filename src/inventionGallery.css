@@ -66,6 +66,9 @@
 #atlas .exhibited>section>h2{font:normal 32px/1.12 var(--serif);letter-spacing:-.5px;text-wrap:balance}
 #atlas .exhibited>section>p{font-size:15px;line-height:1.62}
 #atlas .exhibited .battleLinks{flex-wrap:wrap}
+#atlas .exhibited .sheetFacts{flex:1 1 100%;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin:2px 0 8px;font-size:14px;line-height:1.45}
+#atlas .exhibited .sheetFacts dt{color:var(--muted)}
+#atlas .exhibited .sheetFacts dd{margin:0}
 #atlas .exhibited .modelNote{flex:1 1 100%;margin:2px 0 12px;font-weight:450;line-height:1.45;color:var(--muted)}
 .onShow{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-width:0;min-height:0;overflow:auto;padding:24px;background:radial-gradient(ellipse 60% 55% at 50% 42%,#fff3d84d,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 12%),var(--paint) 60%,color-mix(in oklab,var(--paint),#000 24%))}
 .onShow .framed{--grow:1.75;flex:none;padding:22px;border-width:11px}

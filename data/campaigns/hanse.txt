@@ -55,7 +55,7 @@ L s 1368 | Ships of the Dutch and Prussian towns | Schiffe der niederländischen
 D s 1368 | Valdemar IV leaves Denmark | Waldemar IV. verlässt Dänemark | 1368 | 1368 | Copenhagen 12.62,55.69; off Møn 12.7,54.95; Pomerania 13.5,54.4
 
 = pirates1392 | 1392-1401 | 14,55.8,13 | 1392–1401 Victual Brothers | 1392–1401 Vitalienbrüder
-V s 1392-1394 | Food for besieged Stockholm | Lebensmittel für das belagerte Stockholm | 1392 – 1394 | 1392 – 1394 | Wismar 11.4,53.96; off Bornholm 15.4,55.4; Gotland 18.1,57.4; Stockholm 18.4,59.3
+V s 1392-1394 | Food for besieged Stockholm | Lebensmittel für das belagerte Stockholm | 1392 – 1394 | 1392 – 1394 | Wismar 11.4,53.96; off Bornholm 15.4,55.4; Gotland 18.1,57.4; - 19.3,59.2; Stockholm 18.4,59.3
 V s 1393 | Raid on Bergen | Überfall auf Bergen | 1393 | 1393 | Wismar 11.4,53.96; Fehmarn Belt 11.35,54.5; Great Belt 10.95,55.5; Skagen 10.8,57.95; Lindesnes 6.9,57.8; Bergen 5.25,60.4
 D s 1398 | The Teutonic Order takes Gotland | Der Deutsche Orden nimmt Gotland | March – April 1398 | März – April 1398 | Danzig 18.75,54.42; Hel 18.85,54.75; Visby 18.27,57.6
 L s 1400-1401 | Hamburg fleet to Heligoland | Hamburger Flotte nach Helgoland | 1400 or 1401 | 1400 oder 1401 | Hamburg 9.97,53.54; Elbe mouth 8.5,54.0; Heligoland 7.9,54.17
