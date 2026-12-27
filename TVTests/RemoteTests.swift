@@ -731,6 +731,51 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["entryName"].waitForExistence(timeout:10))
     }
 
+    /// Inventions as models: letters are enciphered, a slider makes a lamp glow, a telegraph key sounds as long as it is held, and the model turns.
+    func testInventionModels() {
+        var app=launch("invention/enigma")
+        let encipher=app.buttons["Encipher"]
+        XCTAssertTrue(encipher.waitForExistence(timeout:30))
+        focus(encipher,.down,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("Enigma at work")
+        let turn=app.buttons["turnTable"]
+        focus(turn,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:5))
+        for _ in 0..<4 {remote.press(.right)}
+        remote.press(.select)
+        sleep(2)
+        snapshot("Enigma turned")
+        remote.press(.menu)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForNonExistence(timeout:5))
+        focus(app.buttons["tableEntry"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["useInvention"].waitForExistence(timeout:15))
+        app=launch("invention/bulb")
+        let slider=app.buttons["tableSlider"].firstMatch
+        XCTAssertTrue(slider.waitForExistence(timeout:30))
+        focus(slider,.up,in:app)
+        for _ in 0..<12 {remote.press(.right)}
+        snapshot("Light bulb")
+        app=launch("invention/morse")
+        let key=app.buttons["tableHold"].firstMatch
+        XCTAssertTrue(key.waitForExistence(timeout:30))
+        focus(key,.down,in:app)
+        remote.press(.select,forDuration:1)
+        remote.press(.select)
+        sleep(1)
+        snapshot("Morse telegraph")
+        app=launch("invention/xray")
+        let on=app.buttons["Switch on"]
+        XCTAssertTrue(on.waitForExistence(timeout:30))
+        focus(on,.down,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("X-ray")
+    }
+
     /// The Christian orders: a card leads to its page, that to related orders and to the map, and Back returns step by step.
     func testMoon() {
         let app=launch("moon")

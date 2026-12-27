@@ -53,6 +53,7 @@ class Element{
     const names=()=>this.className.split(' ').filter(Boolean)
     return {
       contains:name=>names().includes(name),
+      toggle:(name,on=!names().includes(name))=>{this.className=[...names().filter(n=>n!==name),...on?[name]:[]].join(' ')},
       add:(...more)=>{this.className=[...new Set([...names(),...more])].join(' ')},
       remove:(...less)=>{this.className=names().filter(n=>!less.includes(n)).join(' ')}
     }
@@ -103,8 +104,10 @@ class Element{
   }
   setAttribute(name,value){this.attributes[name]=String(value);changed()}
   getAttribute(name){return this.attributes[name]??null}
-  // Only the forms in use: a class, or the name of an element.
+  // Only the forms in use: a class, or the name of an element, or one of these within another.
   querySelector(wanted){
+    const cut=wanted.indexOf(' ')
+    if(cut>0)return this.querySelector(wanted.slice(0,cut))?.querySelector(wanted.slice(cut+1))||null
     for(const child of this.children){
       if(wanted[0]==='.'?child.className.split(' ').includes(wanted.slice(1)):child.tagName===wanted)return child
       const deeper=child.querySelector(wanted)
@@ -188,7 +191,7 @@ const window=globalThis
 Object.assign(globalThis,{
   window,Path2D:Path,Element,
   Image:function(){return image()},Option:function(text,value){return Object.assign(make('option'),{textContent:text,value})},
-  document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),body:make('body')},
+  document:{createElement:make,createElementNS:(_,tag)=>make(tag),documentElement:make('html'),hidden:false,addEventListener(){},removeEventListener(){},body:make('body')},
   navigator:{language:'en'},location:{hash:'',search:''},
   addEventListener(){},removeEventListener(){},
   // Links to other sections of the website, see src/links.js.
