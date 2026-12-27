@@ -244,6 +244,8 @@ Data: `data/lineages/rome.txt` and `data/consuls`. After a change run `python3 s
 - Pictures, texts and dates are those of the overviews. The labels say where a coin or bust is no certain portrait, and people without a picture are named as such.
 - `scripts/lineage_cut.py` frees busts and coins from their photographs and writes `public/lineages/cut`. Its first lines say how to prepare a new bust. Look at each result.
 - `src/rulers.js` is the page, `src/rulersRome.js`, `src/rulersShoguns.js` and `src/rulersHistorians.js` build the wings, `src/rulersHalls.js` holds the halls of Rome.
+- **The page of a historian** (`src/historianProfile.js`) counts everything from the data: years told, books left, passages, events in his own lifetime, places, journey, and who used whom. `books` in `data/historians.txt` gives the number of books and those that survive whole or in large part, after the works' own texts and general knowledge. Works whose number is disputed, such as the Histories and Annals of Tacitus, have none. `native` is the name in Greek or Latin. `scripts/historians.py` also writes the small maps of the homes.
+- **The page of a shogun** shows who held the office before and after, with the kinship that `kinship()` in `src/lineageData.js` reads from fathers and adoptions. More distant kin is not named.
 
 ### Ratings of rulers
 
@@ -1314,6 +1316,14 @@ Arrows show the advances, retreats and voyages of 14 campaigns, from the French 
 - Routes: `data/campaigns/sevenyears.txt`. They join towns, forts and battlefields named in the same sources. The course between two stops, above all at sea, is approximate.
 
 The borders are those of 1756 only and stay the same for every campaign. In Germany they can be 10 to 30 km off, and the smaller Imperial states are merged. In North America the claims had no fixed limits, and most of the land was held by Native nations. The outlines in India are approximate. `scripts/sevenyears.py` rebuilds the map and `data/sevenyears-towns.txt` lists the towns.
+
+### Ships in motion
+
+`#fleets` plays the squadrons of both navies from April 1755 to October 1762 day by day, with 27 moments to stop at. A choice in the player leads to the other voyages: the hunt for the Bismarck, Titanic, Lusitania, Andrea Doria and U 47. The start page and the museum of battles show the same map as a small preview ([fleetsPreview.js](../src/fleetsPreview.js)). Its sea is a picture, drawn by `node scripts/start-previews.mjs fleets`.
+
+- **Ships.** 47 routes carry 377 named ships with their guns, 55 of them linked to the register. From afar one picture stands for a squadron, close up for each ship. The pictures come from the 3D models, `node scripts/ship-sprites.mjs` draws them into `public/ships/sprites`. They show the closest class of the navy, not the certain ship, and Spanish ships use the French pictures.
+- **Sources.** W. L. Clowes, *The Royal Navy*, vol. 3 (1898), G. Lacour-Gayet, *La marine militaire de la France sous le règne de Louis XV* (1902), and J. S. Corbett, *England in the Seven Years' War* (1907), all in the public domain. Days in port or in battle follow them where they are given. Courses and days between them are estimated, as are the places within a squadron. Only the squadrons that the sources describe are shown, not every ship of the two navies.
+- **Another war.** Give a campaign in `data/campaigns` the line `squadrons`, a time for each place and a line `ships` after each route, as `scripts/campaigns.py` describes. After that script has run, one entry with a `name` in [voyages.js](../src/voyages.js) adds it to the choice.
 
 ## French Revolution
 

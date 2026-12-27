@@ -1,3 +1,4 @@
+import {geoDistance,geoInterpolate} from 'd3-geo'
 import {createElement,Play,Pause,ChevronLeft,ChevronRight,Rotate3d,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {openLink} from './links.js'
@@ -12,13 +13,20 @@ const stamp=(minutes,options)=>new Intl.DateTimeFormat(language==='de'?'de':'en-
 const hour={hour:'2-digit',minute:'2-digit',hourCycle:'h23'}
 // Milliseconds on the way from one moment to the next, and to read it.
 const SAIL=4200,READ=4300
+// Fleets on several oceans sail longer, before a view that shows both places.
+const FAR=6500
+function between(a,b){
+  const [lon,lat]=geoInterpolate(a,b)(.5),wide=geoDistance(a,b)*180/Math.PI
+  return [lon,lat,Math.min(a[2],b[2],Math.max(1.3,240/(wide*1.5+12)))]
+}
 
-export function dayPlayer(dock,{camera}){
+// wars is what the player offers to choose from, choose(war) opens another one. See seaWars of src/voyages.js.
+export function dayPlayer(dock,{camera,wars=[],choose}){
   const el=make('div','','cityStages dayPlayer')
   el.hidden=true
-  el.innerHTML='<div class="eraRow"><strong></strong><div class="spacer"></div><button data-prev></button><button data-play></button><button data-next></button><button data-close></button></div><input type="range" step="1"><div class="stageStrip" role="group"></div><div class="stageText" aria-live="polite"></div>'
+  el.innerHTML='<div class="eraRow"><strong></strong><select></select><div class="spacer"></div><button data-prev></button><button data-play></button><button data-next></button><button data-close></button></div><input type="range" step="1"><div class="stageStrip" role="group"></div><div class="stageText" aria-live="polite"></div>'
   dock.append(el)
-  const q=s=>el.querySelector(s),strip=q('.stageStrip'),story=q('.stageText'),play=q('[data-play]'),scrub=q('input')
+  const q=s=>el.querySelector(s),strip=q('.stageStrip'),story=q('.stageText'),play=q('[data-play]'),scrub=q('input'),war=q('select')
   let voyage=null,now=0,at=-1,playing=0,back=null
   for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
   const last=()=>voyage.moments.length-1
@@ -34,7 +42,7 @@ export function dayPlayer(dock,{camera}){
     scrub.style.setProperty('--pct',(time-scrub.min)/(scrub.max-scrub.min)*100+'%')
     const when=stamp(time,{day:'numeric',month:'long',year:'numeric',...!voyage.byDay&&hour})
     scrub.setAttribute('aria-valuetext',when)
-    q('strong').textContent=when+' · '+t(...voyage.name)
+    q('strong').textContent=war.hidden?when+' · '+t(...voyage.name):when
     const next=Math.max(0,voyage.moments.findLastIndex(([minutes])=>minutes<=time))
     if(next!==at){
       at=next
@@ -51,15 +59,19 @@ export function dayPlayer(dock,{camera}){
     play.replaceChildren(createElement(Pause),'Pause')
     // From where the clock stands. A moment just reached stays for as long as it takes to read.
     let from=now,since=performance.now()+(!direct&&now===voyage.moments[at][0]?readingTime(story.textContent,READ):0)
+    let away=false
     const step=time=>{
       playing=requestAnimationFrame(step)
       const target=voyage.moments[direct?until:at+1]?.[0]
       if(time<since)return
-      const part=Math.min(1,(time-since)/SAIL)
+      const [here,there]=[voyage.moments[at],voyage.moments[at+1]]
+      if(voyage.squadrons&&!direct&&!away&&here[5]&&there[5]){away=true;camera(...between(here[5],there[5]))}
+      const part=Math.min(1,(time-since)/(voyage.squadrons?FAR:SAIL))
       show(from+(target-from)*ease(part),!direct)
       if(part<1)return
       if(direct)return pause()
       from=target
+      away=false
       since=time+readingTime(story.textContent,READ)
       if(at===last())pause()
     }
@@ -107,6 +119,10 @@ export function dayPlayer(dock,{camera}){
     strip.setAttribute('aria-label',t('Moments of the voyage','Momente der Fahrt'))
     scrub.setAttribute('aria-label',t('Day and hour','Tag und Stunde'))
     if(!voyage)return
+    war.setAttribute('aria-label',t('War or voyage','Krieg oder Fahrt'))
+    war.replaceChildren(...wars.map(w=>new Option(t(...w.name),w.id)))
+    war.hidden=!wars.some(w=>w.id===voyage.days?.[1])
+    war.value=voyage.days?.[1]
     strip.replaceChildren(...voyage.moments.map(([minutes,...names],i)=>{
       const b=make('button',voyage.byDay?stamp(minutes,{day:'numeric',month:'short',year:'2-digit'}):stamp(minutes,{day:'numeric',month:'short'})+', '+stamp(minutes,hour))
       b.title=names[Number(language==='de')]
@@ -129,6 +145,7 @@ export function dayPlayer(dock,{camera}){
   q('[data-prev]').onclick=()=>{pause();go(at-1)}
   q('[data-next]').onclick=()=>{pause();go(at+1)}
   q('[data-close]').onclick=close
+  war.onchange=()=>{const next=wars.find(w=>w.id===war.value);close();choose(next)}
   scrub.oninput=()=>{pause();show(Number(scrub.value))}
   onLanguage(labels)
   return {

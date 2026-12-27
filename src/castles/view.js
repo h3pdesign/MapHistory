@@ -2,6 +2,7 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {castleKit,WATER,within} from './kit.js'
 import {CLOSE,NEAR,plan,SIDE,survey} from './survey.js'
+import {forest,treePaint} from '../trees.js'
 import {air as airs,daylight,dome as heavens,haze} from '../daylight.js'
 
 // The picture of one castle. Stone, tiles and wood are painted by one shader from the kinds in kit.js. The land is a closed body
@@ -71,7 +72,7 @@ if(uLamps>.8&&kind!=15.&&kind!=16.&&kind!=13.){
 const leafy=`if(kind==14.){vec3 look_=normalize(vAt-cameraPosition);reflectedLight.directDiffuse+=ink*directionalLights[0].color*(.01+.13*pow(max(dot(look_,uSun),0.),3.))*air;}`
 
 /** Changes a Lambert material: paint gives the colour, `lit` how much light from the sky it gets, `bend` tilts the normal. */
-function painted(uniforms,{head='',varyings='',vertex='',paint,room=false,after=''}){
+function painted(uniforms,{head='',varyings='',vertex='',paint,room=false,after='',light}){
   const mist=uniforms.uFade
   const material=new T.MeshLambertMaterial({color:'#fff'})
   material.onBeforeCompile=s=>{
@@ -79,7 +80,7 @@ function painted(uniforms,{head='',varyings='',vertex='',paint,room=false,after=
     s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'out')}\n${head}`)
       .replace('#include <begin_vertex>',`#include <begin_vertex>\nvAt=position;vFace=normal;${vertex}`)
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vAt;varying vec3 vFace;${varyings.replace(/IN/g,'in')}\n${noise}${sky}${shine}`)
-      .replace('#include <color_fragment>',`mirror=vec4(0.);vec3 glowed=vec3(0.),face=normalize(vFace),bend=vec3(0.);float air=${room?'.62':'open(vAt,face)'};${paint}\ndiffuseColor.rgb=ink;`)
+      .replace('#include <color_fragment>',`mirror=vec4(0.);vec3 glowed=vec3(0.),face=normalize(vFace),bend=vec3(0.);float air=${room?'.62':light||'open(vAt,face)'};${paint}\ndiffuseColor.rgb=ink;`)
       .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>\nnormal=normalize(normal+(viewMatrix*vec4(bend,0.)).xyz);`)
       .replace('#include <aomap_fragment>',`reflectedLight.indirectDiffuse*=air;reflectedLight.directDiffuse*=mix(.8,1.,air);${after}`)
       .replace('#include <opaque_fragment>',`outgoingLight+=glowed${room?'+ink*vec3(1.,.66,.36)*uLamps*.5':''};\n#include <opaque_fragment>`)
@@ -187,11 +188,11 @@ export function gridLines(reach,wide=1e4){
   return [...out.slice(1).reverse().map(v=>-v),...out]
 }
 /** Builds a castle: sheets of triangles by years and the height of the ground. */
-export function raise(castle,buffer){
-  const heights=buffer?natural(buffer,castle.zero):()=>0,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed)
+export function raise(castle,buffer,options){
+  const heights=buffer?natural(buffer,castle.zero):()=>0,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed,options)
   const data=buffer&&survey(buffer)
   castle.build(kit,ground,data)
-  return {ground,around:data?.around,sheets:[...kit.sheets.values()].filter(s=>s.n),count:kit.count()}
+  return {ground,around:data?.around,sheets:[...kit.sheets.values()].filter(s=>s.n),trees:kit.trees||[],count:kit.count()}
 }
 
 /** The level of the largest still water of a castle and the box around it, or null. */
@@ -211,7 +212,7 @@ function poolOf(sheets,sea,around,ground,reach){
   return [...levels.values()].sort((a,b)=>b.size-a.size).find(l=>l.size>200)||null
 }
 export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
-  const {ground,sheets,around}=raise(castle,buffer),reach=castle.reach||150
+  const {ground,sheets,around,trees}=raise(castle,buffer,{forest:true}),reach=castle.reach||150
   const renderer=new T.WebGLRenderer({antialias:true,stencil:true,powerPreference:'high-performance'}),canvas=renderer.domElement
   renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=castle.bright||.98
@@ -260,6 +261,18 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
   const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'})),earth=own(painted(uniforms,{head:'',vertex:'',paint:land,after:wave}))
   earth.onBeforeCompile=(old=>s=>{old(s);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uGrass,uDry,uSoil,uRock,uTree,uPath,uWater;uniform float uFields,uAround;uniform sampler2D uPlan;')})(earth.onBeforeCompile)
   inner.side=T.DoubleSide
+  // The trees: leaves let the light of a low sun through, and the lamps of the castle reach those beside it.
+  const woods=trees.length?own(forest(renderer,trees,uniforms,{small,material:({fragment:_,...form})=>{
+    const m=painted(uniforms,{...form,light:'1.',after:leafy+`if(uLamps>.8){vec2 rim=abs((vAt.xz-uField.xy)/uField.zw)*2.;glowed+=ink*vec3(1.,.62,.3)*(1.-smoothstep(.62,.95,max(rim.x,rim.y)))*.05;}`})
+    m.onBeforeCompile=(old=>s=>{
+      old(s);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+treePaint.fragment)
+      // The shadow of a tree does not fall on itself: its flat picture would cut it in two.
+      s.vertexShader=s.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n#ifdef USE_SHADOWMAP\nworldPosition.xyz+=uSun*iAt.w*.8;\n#endif')
+    })(m.onBeforeCompile)
+    // Soft edges with the samples of the picture; its opacity stays as it is.
+    return Object.assign(m,{side:T.DoubleSide,alphaTest:.45,alphaToCoverage:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.ZeroFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor})
+  }})):null
+  if(woods)scene.add(woods.group)
   // Marks: 128 a room, 64 stone; the six bits below count.
   // Counting faces behind the plane, see above. The plane first writes its depth, which is wiped again before the picture.
   const count=(side,op,mask)=>own(Object.assign(new T.MeshBasicMaterial({side,colorWrite:false,depthWrite:false,depthFunc:T.GreaterDepth}),{stencilWrite:true,stencilFunc:T.AlwaysStencilFunc,stencilWriteMask:mask,stencilZPass:op}))
@@ -331,6 +344,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
   function survey(){
     const old=[scene.overrideMaterial,dome.visible,cutting.visible,renderer.toneMapping],hide=meshes.filter(m=>m.visible&&(m.userData.loose||m.userData.part!=='solid')),shadows=renderer.shadowMap.enabled
     for(const m of hide)m.visible=false
+    if(woods)woods.group.visible=false
     if(field_.userData.sea)field_.userData.sea.visible=false
     dome.visible=cutting.visible=false;scene.overrideMaterial=tallness;renderer.toneMapping=T.NoToneMapping;renderer.shadowMap.enabled=false
     renderer.setClearColor(0,1);renderer.setRenderTarget(heights);renderer.clear();renderer.render(scene,above)
@@ -339,6 +353,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     renderer.setRenderTarget(null)
     ;[scene.overrideMaterial,dome.visible,cutting.visible,renderer.toneMapping]=old;renderer.shadowMap.enabled=shadows
     for(const m of hide)m.visible=true
+    if(woods)woods.group.visible=true
     if(field_.userData.sea)field_.userData.sea.visible=true
   }
 
@@ -356,9 +371,9 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     plane.set(glance.set(0,1,0),-pool.y-.06).applyMatrix4(under.matrixWorldInverse);low.set(plane.normal.x,plane.normal.y,plane.normal.z,plane.constant)
     corner.set((Math.sign(low.x)+e[8])/e[0],(Math.sign(low.y)+e[9])/e[5],-1,(1+e[10])/e[14]);low.multiplyScalar(2/low.dot(corner));e[2]=low.x;e[6]=low.y;e[10]=low.z+1;e[14]=low.w
     under.projectionMatrixInverse.copy(p).invert()
-    const sky_=dome.visible;dome.visible=false;lit.visible=false;uniforms.uMirror.value=null
+    const sky_=dome.visible;dome.visible=false;lit.visible=false;woods?.plain(true);uniforms.uMirror.value=null
     renderer.setClearColor(0,0);renderer.setRenderTarget(still);renderer.clear();renderer.render(scene,under);renderer.setRenderTarget(null)
-    dome.visible=sky_;lit.visible=true;uniforms.uMirror.value=still.texture;uniforms.uStill.value.set(pool.y,0,1/canvas.width,1/canvas.height)
+    dome.visible=sky_;lit.visible=true;woods?.plain(false);uniforms.uMirror.value=still.texture;uniforms.uStill.value.set(pool.y,0,1/canvas.width,1/canvas.height)
   }
 
   const controls=new OrbitControls(camera,canvas);Object.assign(controls,{enableDamping:true,dampingFactor:.09,minDistance:6,maxDistance:castle.farthest||1500,maxPolarAngle:Math.PI*.497,zoomToCursor:false,screenSpacePanning:false})
@@ -371,11 +386,12 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
       for(const t of s.tally||[])t.visible=on
     }
     for(const m of soils){m.visible=m.userData.from<=year&&year<=m.userData.last;for(const t of m.userData.tally)t.visible=m.visible}
+    woods?.year(year)
   }
   function setYear(y){year=y;shown();dirty=true;select(null);ask()}
   function setCut(cut){
     section=cut;cutting.visible=!!cut
-    for(const m of [stone,inner,earth,...field_.userData.sea?[field_.userData.sea.material]:[]]){const next=cut?clips:null;if(!!m.clippingPlanes!==!!next){m.clippingPlanes=next;m.clipShadows=!!next;m.needsUpdate=true}}
+    for(const m of [stone,inner,earth,...woods?.materials||[],...field_.userData.sea?[field_.userData.sea.material]:[]]){const next=cut?clips:null;if(!!m.clippingPlanes!==!!next){m.clippingPlanes=next;m.clipShadows=!!next;m.needsUpdate=true}}
     if(cut){
       const [[x,z],at]=cut;clip.normal.set(-x,0,-z);clip.constant=at
       for(const m of counted){m.position.set(x*at,0,z*at);m.lookAt(x*(at+1),0,z*(at+1));m.material.uniforms?.across.value.set(z,0,x)}
@@ -439,7 +455,7 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     // From behind the cut there is nothing to fill.
     if(section)cutting.visible=clip.distanceToPoint(camera.position)<0
     if(dirty){survey();renderer.shadowMap.needsUpdate=true;dirty=false}
-    camera.updateMatrixWorld();reflect_()
+    camera.updateMatrixWorld();woods?.update(camera,canvas.height);reflect_()
     renderer.render(scene,camera);onMove?.()
   }
   function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,small?1.75:2));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();ask()}
@@ -455,13 +471,13 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     restore([p,t]){flight=null;camera.position.fromArray(p);controls.target.fromArray(t);controls.update();ask()},
     /** Only the castle above the height `foot`, without land and sky, for its picture on the map. */
     bare(foot){
-      paint();field_.visible=dome.visible=false;if(field_.userData.sea)field_.userData.sea.visible=false;scene.fog=null;renderer.setClearColor(0,0)
+      paint();field_.visible=dome.visible=false;if(woods)woods.group.visible=false;if(field_.userData.sea)field_.userData.sea.visible=false;scene.fog=null;renderer.setClearColor(0,0)
       for(const m of meshes)if(m.userData.loose===true)m.visible=false
       stone.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),-foot)];stone.side=T.DoubleSide;stone.needsUpdate=true
       renderer.render(scene,camera)
     },
     /** What scripts/castleTable/table.js needs to set the castle on a table, for its picture in the museum. */
-    parts:()=>({scene,camera,renderer,ground,solid:[stone,inner,earth,...field_.userData.sea?[field_.userData.sea.material]:[]],dome,water:castle.sea?.y??-1e9}),
+    parts:()=>({scene,camera,renderer,ground,solid:[stone,inner,earth,...woods?.materials||[],...field_.userData.sea?[field_.userData.sea.material]:[]],dome,water:castle.sea?.y??-1e9}),
     /** Stops drawing while the page is hidden. */
     show(on){seen=on;if(on)ask()},
     dispose(){seen=false;cancelAnimationFrame(asked);watch.disconnect();controls.dispose();heights.dispose();feet.dispose();still.dispose();sun.shadow.map?.dispose();for(const x of keep)x.dispose();for(const m of [...lit.children])m.geometry.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}

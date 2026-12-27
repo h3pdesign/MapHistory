@@ -1,6 +1,7 @@
 // Takes the large pictures of the start page again: one of each theme for public/start/themes, named after its file in
 // src/maps, one of each journey in src/startJourneys.js for public/start/journeys, and the cities of src/startCities.js. They
-// measure 1600 x 720 pixels. Themes, and journeys without a portrait, also get a small one for their card, NAME-s.avif.
+// measure 1600 x 720 pixels. The one named fleets is the sea on which the ships of src/fleetsPreview.js sail. Themes, and
+// journeys without a portrait, also get a small one for their card, NAME-s.avif.
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/start-previews.mjs [name ...]
 // Without names it takes those that are missing. Python with Pillow writes the AVIF files.
@@ -14,6 +15,7 @@ import {geoCentroid,geoOrthographic} from 'd3-geo'
 import {createServer} from 'vite'
 import {startCities} from '../src/startCities.js'
 import {faceless} from '../src/startJourneys.js'
+import {VIEW} from '../src/fleetsPreview.js'
 
 const {chromium}=createRequire(import.meta.url)('playwright')
 const run=promisify(execFile),size={width:1000,height:450}
@@ -29,7 +31,7 @@ const open=async (browser,hash)=>{
   const page=await browser.newPage({viewport:size,deviceScaleFactor:1.6,locale:'en-GB',reducedMotion:'reduce'})
   // Only here the camera of the globe is reached from outside, and journeys have bolder lines.
   const changes=[['async function restoreChart(was){',`window.shotCamera=to=>{if(to){cancelFlight();changeProjection(!to.flat);if('plain' in to){old.checked=!to.plain;sheet()}({lon,lat,zoom}=to);draw()}return {lon,lat,zoom,fit:middle?.fit}}
-  async function restoreChart(was){`],['const less=slim(scale*Math.PI/180,wide),width=wide*less','const less=1,width=wide*1.7']]
+  async function restoreChart(was){`],['const less=slim(scale*Math.PI/180,wide),width=wide*less','const less=1,width=wide*1.7'],['if(layer&&(!ground.places','if(!window.shotNameless&&layer&&(!ground.places']]
   await page.route(/\/src\/atlas\.js/,async route=>{
     const answer=await route.fetch()
     let body=await answer.text()
@@ -93,12 +95,13 @@ const sights={'city-paris':'Île de la Cité','city-rome':'Forum','city-athens':
 // Rome stands in the year with most of the columns on its Forum.
 const years={'city-rome':320}
 lists.cities=startCities.map(([hash,id])=>[id,years[id]?`${hash}?year=${years[id]}`:hash,sights[id]])
+lists.fleets=[['fleets','#history?area=7&years=1759-1759']]
 const wanted=process.argv.slice(2),jobs=[]
 for(const [folder,rows] of Object.entries(lists)){
-  const city=folder==='cities'
-  if(!city)await mkdir(new URL(`../public/start/${folder}/`,import.meta.url),{recursive:true})
+  const city=folder==='cities',fleets=folder==='fleets'
+  if(!city&&!fleets)await mkdir(new URL(`../public/start/${folder}/`,import.meta.url),{recursive:true})
   for(const [id,hash,sheet] of rows){
-    const file=new URL(city?`../public/start/${id}-large.avif`:`../public/start/${folder}/${id}.avif`,import.meta.url).pathname
+    const file=new URL(fleets?'../public/start/fleets.avif':city?`../public/start/${id}-large.avif`:`../public/start/${folder}/${id}.avif`,import.meta.url).pathname
     if(wanted.length?wanted.includes(id):!await stat(file).catch(()=>null))jobs.push({folder,id,hash,file,sheet})
   }
 }
@@ -116,6 +119,14 @@ async function take(page,{folder,id,file,sheet}){
     await page.waitForTimeout(8000)
     await page.evaluate(name=>[...document.querySelectorAll('.citySights button')].find(b=>b.textContent.trim()===name).click(),sheet)
     await page.waitForTimeout(12000)
+  }else if(folder==='fleets'){
+    await page.evaluate(({lon,lat,scale})=>{
+      const routes=document.querySelector('#allRoutes')
+      if(routes.checked)routes.click()
+      // Without names, which would lie below those of the fleets.
+      window.shotAlone=window.shotNameless=true
+      window.shotCamera({lon,lat,zoom:scale/window.shotCamera().fit})
+    },VIEW)
   }else if(folder==='themes'){
     await page.evaluate(([sheet,crowded])=>{
       const major=document.querySelector('#majorEvents'),search=document.querySelector('#historySearch')

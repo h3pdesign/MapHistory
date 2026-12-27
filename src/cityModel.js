@@ -924,8 +924,3 @@ export function tree(m,x,z,y,h,kind,near=2){
     foliage(m,x,z,rows(fine?[[.16,.12],[.32,.31],[.54,.36],[.76,.25],[.9,.03]]:[[.14,.18],[.45,.35],[.88,.03]]),fine?7:6,bush[kind<.8?0:1],kind)
   }
 }
-// Boughs of their own around the crown of a broad tree that is close.
-export function boughs(m,x,z,y,h,kind){
-  if(kind<.6)return
-  for(let i=0;i<4;i++){const a=(i+kind*7)/4*tau,r=h*.21,lift=y+h*(.1+.09*(i*7%4));foliage(m,x+r*Math.cos(a),z+r*Math.sin(a),[[.2,.05],[.3,.17],[.46,.19],[.6,.03]].map(([q,s])=>[lift+h*q,h*s]),6,bush[(i+(kind<.8?0:1))%2],kind+i)}
-}

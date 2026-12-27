@@ -69,6 +69,9 @@
 #castles .castleTimes button{flex:0 1 auto;display:grid;align-content:center;gap:1px;min-width:118px;height:auto;min-height:46px;padding:6px 13px;border:1px solid #ffffff3d;border-radius:12px;background:#10151dd9;color:#fff;text-align:left;white-space:normal;line-height:1.25}
 #castles .castleTimes button:hover{background:#26303de6}
 #castles .castleTimes [aria-pressed=true]{background:#f2f4f7;color:#10151d;border-color:#f2f4f7}
+/* Stays in place while the stages scroll by. */
+#castles .castleTimes .castleRise{position:sticky;left:0;z-index:1;flex:none;min-width:0;display:flex;align-items:center;gap:7px;background:#10151d}
+#castles .castleTimes .castleRise:hover{background:#26303d}
 .castleTimes b{font-size:13.5px;font-weight:660;font-variant-numeric:tabular-nums}
 .castleTimes span{font-size:12px}
 .castleTold{position:absolute;left:14px;bottom:88px;width:min(380px,calc(100% - 28px));padding:13px 44px 14px 16px;border:1px solid #ffffff2e;border-radius:14px;background:#10151dee;font-size:14px;line-height:1.5}

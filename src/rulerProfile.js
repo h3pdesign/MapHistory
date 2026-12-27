@@ -1,6 +1,6 @@
-import {createElement,Cake,Coins,Crown,Flag,Hammer,Handshake,Hourglass,Landmark,Map as Realm,MapPin,Scale,Send,Skull,Sprout,Star,Swords,ThumbsDown,ThumbsUp} from 'lucide'
+import {createElement,ArrowRight,Cake,Coins,Crown,Flag,Hammer,Handshake,Hourglass,Landmark,Map as Realm,MapPin,Scale,Send,Skull,Sprout,Star,Swords,ThumbsDown,ThumbsUp} from 'lucide'
 import {fetch} from './files.js'
-import {dated,yearOf} from './lineageData.js'
+import {dated,kinship,spanText,yearOf} from './lineageData.js'
 import {criteria,means,moment,place,score,views,yearsOf} from './rulerScore.js'
 import './rulerProfile.css'
 
@@ -51,6 +51,7 @@ export async function openProfiles(data){
     const german=t(0,1)===1,number=(n,digits=0)=>n.toLocaleString(german?'de':'en',{minimumFractionDigits:digits,maximumFractionDigits:digits})
     const icon=node=>createElement(node,{'aria-hidden':'true'}),one=rated.find(r=>r.key===p.key),terms=reign(p),years=yearsOf(terms)
     const card=(kind,title,...parts)=>make('section','rulerCard '+kind,make('h3','',title),...parts.flat())
+    const office=(p.terms||[]).filter(([id])=>id==='shogun').map(([,a,b])=>[a,b]),apart=office.length>0&&years-yearsOf(office)>1.5
     const about=text=>dated(text).about,from=terms[0][0],to=terms.at(-1)[1]
 
     // The figures of the reign.
@@ -58,7 +59,9 @@ export async function openProfiles(data){
       const list=make('ul','rulerTiles'),tile=(color,sign,value,label,note)=>list.append(make('li','c'+color,icon(sign),make('strong','',value),make('span','',label),note&&make('small','',note)))
       const long=years>=1.95?number(years<10?Math.round(years*2)/2:years,years<10&&Math.round(years*2)%2?1:0)+t(' years',' Jahre'):years>=.95?t('about 1 year','etwa 1 Jahr'):dated(from).month&&dated(to).month&&years>.12?Math.round(years*12)+t(' months',' Monate'):t('under a year','unter einem Jahr')
       const rank=p.ruler&&place(years,lengths)
-      tile(1,Hourglass,long,t('in power','an der Macht'),rank&&rank<=lengths.length/2&&t(`${rank}. longest of ${lengths.length}`,`Platz ${rank} von ${lengths.length}`))
+      // Some shoguns held the power before or after their years in the office.
+      const held=apart?Math.round(yearsOf(office)*2)/2:0,inOffice=apart&&t(`${number(held,held%1?1:0)} of them as shogun`,`${number(held,held%1?1:0)} davon als Shōgun`)
+      tile(1,Hourglass,long,t('in power','an der Macht'),inOffice||rank&&rank<=lengths.length/2&&t(`${rank}${['th','st','nd','rd'][rank%100>10&&rank%100<14?0:rank%10]||'th'} longest of ${lengths.length}`,`Platz ${rank} von ${lengths.length}`))
       if(p.born){
         // Where only the year is known, the age is the difference of the years and may be one too high.
         const exact=[p.born[0],from].every(d=>dated(d).month),age=Math.floor(moment(from)-moment(p.born[0])+1e-6)
@@ -74,7 +77,7 @@ export async function openProfiles(data){
       const end=ratings.end[p.key]
       if(end){
         const same=holders.filter(h=>ratings.end[h.key]===end).length
-        tile(0,end==='natural'?Sprout:Skull,words(ends[end]),t('how it ended','so endete es'),p.ruler&&end!=='disputed'&&t(`like ${same} of ${holders.length}`,`wie ${same} von ${holders.length}`))
+        tile(end==='natural'?'n':0,end==='natural'?Sprout:Skull,words(ends[end]),t('how it ended','so endete es'),p.ruler&&end!=='disputed'&&t(`like ${same} of ${holders.length}`,`wie ${same} von ${holders.length}`))
       }
       const after=ratings.after[p.key]
       if(after)tile(5,Star,words({deified:['Divine','Vergöttlicht'],condemned:['Condemned','Geächtet'],both:['Contested','Zwiespältig']}[after]),t('memory after death','Andenken nach dem Tod'),after==='both'&&t('divine and condemned','vergöttlicht und geächtet'))
@@ -163,6 +166,11 @@ export async function openProfiles(data){
         part.style.cssText=`left:${at(x)}%;width:${Math.max(.8,at(y)-at(x))}%`
         bar.append(part)
       }
+      if(apart)for(const [x,y] of office){
+        const part=make('i','inOffice')
+        part.style.cssText=`left:${at(x)}%;width:${Math.max(.8,at(y)-at(x))}%`
+        bar.append(part)
+      }
       const lanes=new Map()
       for(const [year,kind,,en,de] of one?.battles||[]){
         // The dot stands in the middle of its year, a second one of the same year above it.
@@ -180,7 +188,7 @@ export async function openProfiles(data){
       line.style.setProperty('--high',Math.max(0,...lanes.values()))
       line.append(bar,make('div','ages',...marks))
       const share=Math.round(years/(end-a)*100)
-      return card('lived',t('Life and rule','Leben und Herrschaft'),line,make('p','rulerQuiet',share?t(`${share} % of this life was spent in power.`,`${share} % dieses Lebens an der Macht.`):t('Less than one percent of this life was spent in power.','Weniger als ein Prozent dieses Lebens an der Macht.'),one?.battles&&' '+t('The dots are battles.','Die Punkte sind Schlachten.')))
+      return card('lived',t('Life and rule','Leben und Herrschaft'),line,make('p','rulerQuiet',share?t(`${share} % of this life was spent in power.`,`${share} % dieses Lebens an der Macht.`):t('Less than one percent of this life was spent in power.','Weniger als ein Prozent dieses Lebens an der Macht.'),apart&&' '+t('The light line marks the years as shogun.','Die helle Linie zeigt die Jahre als Shōgun.'),one?.battles&&' '+t('The dots are battles.','Die Punkte sind Schlachten.')))
     }
 
     // All rated rulers by their result, as faces stacked on a scale.
@@ -221,14 +229,41 @@ export async function openProfiles(data){
           row(t('Years in power','Jahre an der Macht'),one.years,rival.years,1),row(t('Battles won (of those listed)','Gewonnene Schlachten (der genannten)'),won(one),won(rival))))))
     }
 
+    // Who held the office before and after, and the terms of all on one line. A second term counts of its own.
+    function succession(){
+      if(data.name!=='shoguns'||!p.terms)return null
+      const all=holders.flatMap(h=>h.terms.map(([,a,b])=>({who:h,a,b}))).sort((x,y)=>moment(x.a)-moment(y.a)),own=all.map((term,i)=>term.who===p?i:-1).filter(i=>i>=0)
+      const low=moment(all[0].a),high=moment(all.at(-1).b),at=text=>(moment(text)-low)/(high-low)*100,line=make('div','officeLine'),group=h=>data.groups.find(g=>g.id===h.group)
+      const next=(term,title)=>{
+        if(!term)return make('div','heir none',make('small','',title),make('p','rulerQuiet',t('Nobody','Niemand')))
+        const kin=kinship(data.people,p,term.who)
+        return make('div','heir',make('small','',title),press('',()=>visit(term.who.key),face(term.who),make('span','',make('strong','',name(term.who)),make('span','',spanText(term.a,term.b,german?'de':'en')),kin&&make('em','',(german?'sein ':'his ')+words(kin)))))
+      }
+      const self=make('div','heir self',make('small','',t('in between','dazwischen')),make('div','',face(p),make('span','',make('strong','',name(p)),make('span','',own.map(i=>spanText(all[i].a,all[i].b,german?'de':'en')).join(', ')))))
+      self.firstChild.textContent=own.length>1?t(`Shogun ${own.map(i=>i+1).join(' and ')} in the line`,`Shōgun Nummer ${own.map(i=>i+1).join(' und ')} der Reihe`):t(`Shogun ${own[0]+1} in the line`,`Shōgun Nummer ${own[0]+1} der Reihe`)
+      for(const {who,a,b} of all){
+        const part=who===p?make('i','self'):press('',()=>visit(who.key))
+        part.style.cssText=`left:${at(a)}%;width:${Math.max(.3,at(b)-at(a))}%;--tone:${group(who).color}`
+        part.title=`${name(who)}, ${spanText(a,b,german?'de':'en')}`
+        // Everybody is reached with the buttons at the foot too, so the narrow parts stay out of the way of the keyboard.
+        if(who!==p){part.tabIndex=-1;part.setAttribute('aria-hidden','true')}
+        line.append(part)
+      }
+      const axis=make('div','axis',...[1200,1300,1400,1500,1600,1700,1800].map(year=>{const el=make('span','',String(year));el.style.left=at(String(year))+'%';return el}))
+      return card('heirs',t('From hand to hand','Von Hand zu Hand'),make('div','handed',next(all[own[0]-1],t('Before','Davor')),icon(ArrowRight),self,icon(ArrowRight),next(all[own.at(-1)+1],t('After','Danach'))),
+        line,axis,make('p','officeKey',...data.groups.filter(g=>g.id!=='-').map(g=>{const el=make('span',g.id===p.group?'own':'',make('i'),words(g.name));el.style.setProperty('--tone',g.color);return el})))
+    }
+
     function none(){
       const age=p.born&&moment(to)-moment(p.born[0]),kind=ratings.none[p.key]||(p.terms.every(([office])=>['caesar','consul','suffect'].includes(office))?'junior':age&&age<18?'child':years<.5&&dated(from).month?'short':'unknown')
       return card('unrated',t('How capable?','Wie fähig?'),make('p','',words(why[kind])))
     }
-    const board=make('div','rulerBoard')
+    const board=make('div','rulerBoard'),line=succession()
+    if(line)board.append(line)
     if(one){
       drawMeter();drawStrip();drawDuel()
-      board.append(card('ability',t('How capable?','Wie fähig?'),choice(),make('div','rulerAbility',meter,make('div','',...marks()))),make('div','rulerSide',popularity(),life()),battles(),
+      // A short list of battles goes over the whole width, below the two cards.
+      board.append(card('ability',t('How capable?','Wie fähig?'),choice(),make('div','rulerAbility',meter,make('div','',...marks()))),...(one.battles?.length>3?[make('div','rulerSide',popularity(),life()),battles()]:[popularity(),life(),battles()].filter(Boolean)),
         card('against',t('In comparison','Im Vergleich'),make('p','rulerQuiet',t('Every rated ruler by result. A tap on a face opens the page.','Alle bewerteten Herrscher nach Ergebnis. Ein Tipp auf ein Gesicht öffnet die Seite.')),strip,duel))
     }else board.append(none(),...[life()].filter(Boolean))
     const sides=one&&make('ul','rulerSides',make('li','plus',icon(ThumbsUp),make('span','',words(one.plus)+'.')),make('li','minus',icon(ThumbsDown),make('span','',words(one.minus)+'.')))

@@ -18,6 +18,7 @@ const turns=[
   ['new T.WebGLRenderer(','new T.NoRenderer('],
   ['dragMoves(controls)\n',''],
   ['trackpad(canvas,','void ('],
+  ['  const woods=cityTrees(renderer,light,phone);world.add(woods.group)\n',''],
   ['world.add(new T.Mesh(geometry(water),plaster))','city.wet=water'],
   ['new OrbitControls(','new T.NoControls('],
   ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:[...paved(),...clear()],heart})\n    const swap=(object,made)=>{`],

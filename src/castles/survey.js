@@ -207,6 +207,7 @@ const OFFICES={
   bw:['LGL Baden-Württemberg, www.lgl-bw.de, dl-de/by-2-0, changed','https://opengeodata.lgl-bw.de/'],
   rp:['GeoBasis-DE / LVermGeoRP, dl-de/by-2-0, changed','https://lvermgeo.rlp.de/'],
   bb:['GeoBasis-DE/LGB, dl-de/by-2-0, changed','https://geobasis-bb.de/'],
+  be:['Geoportal Berlin, dl-de/zero-2-0','https://gdi.berlin.de/'],
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
   // Read by scripts/castle_france.py.
