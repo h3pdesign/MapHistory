@@ -123,40 +123,48 @@
 .cities3d :is(strong,small){display:inline-block}
 .cities3d.wide small{font-size:13px;color:var(--muted)}
 .cities3d li span{display:block;margin-top:3px;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--muted)}
-/* The museums: framed pictures on the wall of their entrance halls, all in one row, on phones one below the other. */
+/* The museums: large framed pictures on the wall of their entrance halls, the first one twice as large. On phones one card at a time, to swipe. */
 #start .museums{display:block;padding:20px 22px 22px;border-color:#17443b;background:radial-gradient(90% 120% at 50% 0,#2f6a5d,#17443b 70%);color:#fff}
 .museums .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 #start .museums h2{margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px;color:#fff}
 .museums .head p{margin:0;font-size:14px;color:#ffffffc4}
-.museums ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:16px 0 0;padding:0;list-style:none}
+.museums ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;margin:18px 0 0;padding:0;list-style:none}
 #start .museums .house{display:block;height:auto;padding:0;border:0;background:none;color:#fff;text-decoration:none;white-space:normal}
-.museums img{display:block;box-sizing:border-box;width:100%;aspect-ratio:16/10;object-fit:cover;border:6px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 8px 14px -4px #000a;transition:filter .15s}
+.museums img{display:block;box-sizing:border-box;width:100%;aspect-ratio:16/10;object-fit:cover;border:9px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 8px 14px -4px #000a;transition:filter .15s}
 .museums .house:hover img{filter:brightness(1.08)}
 .museums .house:hover strong{text-decoration:underline;text-underline-offset:3px}
-.museums strong{display:block;margin-top:11px;font-size:15.5px;font-weight:640;line-height:1.3}
-.museums .house span{display:block;margin-top:3px;font-size:13px;font-weight:400;line-height:1.45;color:#ffffffc4}
+.museums strong{display:block;margin-top:13px;font-size:18px;font-weight:640;line-height:1.3}
+.museums .house span{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height:1.45;color:#ffffffc4}
 .museums nav{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:7px}
-#start .museums nav a{display:inline-block;height:auto;padding:3px 0;border:0;background:none;font-size:13px;font-weight:550;color:#ffe9bd;text-decoration:none}
+#start .museums nav a{display:inline-block;height:auto;padding:3px 0;border:0;background:none;font-size:14px;font-weight:550;color:#ffe9bd;text-decoration:none}
 #start .museums nav a:hover{text-decoration:underline;text-underline-offset:3px}
 .museums a:focus-visible{outline:2px solid #ffe9bd;outline-offset:3px}
-@media(max-width:700px){
-  #start .museums{padding:16px 16px 14px}
-  .museums ul{grid-template-columns:minmax(0,1fr);gap:14px}
-  .museums li{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:13px;grid-template-rows:auto 1fr}
-  #start .museums .house{display:contents}
-  .museums img{grid-row:1/3;border-width:4px;aspect-ratio:4/3}
-  .museums strong{margin:0}
-  .museums .house span{display:none}
-  .museums nav{margin-top:1px;align-content:start}
-  #start .museums nav a{padding:5px 0}
+@media(min-width:701px){
+  .museums li:first-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:30px}
+  #start .museums li:first-child .house{display:contents}
+  .museums li:first-child img{grid-row:1/-1;aspect-ratio:2;border-width:12px}
+  .museums li:first-child strong{grid-area:2/2;margin:0;font:normal clamp(24px,3vw,36px)/1.15 var(--serif)}
+  .museums li:first-child .house span{grid-area:3/2;margin-top:10px;font-size:16px}
+  .museums li:first-child nav{grid-area:4/2;align-content:start;margin-top:12px}
 }
+@media(max-width:700px){
+  #start .museums{padding:16px 0 14px}
+  .museums .head{padding:0 16px}
+  .museums ul{display:flex;gap:14px;margin-top:14px;padding:0 16px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:16px;scrollbar-width:none}
+  .museums li{flex:0 0 88%;scroll-snap-align:start}
+  .museums img{aspect-ratio:4/3}
+  .museums strong{font-size:20px}
+  #start .museums nav a{padding:7px 0}
+}
+.cities3d .model{background:var(--tint);object-fit:contain}
 .stories img{object-position:50% 22%}
-.engines ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
-.engines li{flex:0 0 212px;scroll-snap-align:start}
-.engines strong{margin-top:8px;font-size:14px}
+.cities3d.row ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
+.cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
+.cities3d.row.castles3d li{flex-basis:288px}
+.cities3d.row strong{margin-top:8px;font-size:14px}
 .engines .engineDrawing{aspect-ratio:16/10;border-radius:8px;touch-action:auto}
 .engines .engineDrawing .part{cursor:inherit}
-@media(max-width:700px){.cities3d ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}.cities3d li{flex:0 0 78%;scroll-snap-align:start}}
+@media(max-width:700px){.cities3d ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}.cities3d li{flex:0 0 78%;scroll-snap-align:start}.cities3d.row li,.cities3d.row.castles3d li{flex-basis:62%}}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
 :is(.sectionCards,#art) .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
 .feature .show{position:relative}
@@ -210,7 +218,7 @@
 .firing li img{object-position:50%}
 :is(.firing,.seaBattles) nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
 #start :is(.firing,.seaBattles) nav a{color:#f3ebdd}
-.shipDetails .cover img{object-position:50% 78%}
+.shipDetails .cover img{object-position:50% 30%}
 .shipDetails .cover span{background:linear-gradient(#17130f00,#17130fe6 55%)}
 .shipDetails nav{margin-top:14px;font-size:13.5px}
 #start .shipDetails nav a{color:#f3ebdd}
