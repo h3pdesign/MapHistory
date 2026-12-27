@@ -1,4 +1,4 @@
-import {start} from './partMarks.js'
+import {start,startFunnel} from './partMarks.js'
 // Ships of the American Civil War for src/steelShip.js: Monitor, Virginia, and the wooden steamers around them. Metres; the bow points to +x, starboard is +z, the water lies at y 0.
 // Measures from Ericsson, Porter, Brooke and Jones in Battles and Leaders of the Civil War I. The small steamers are typical forms of their size.
 // Gun types as in steelClasses.js: length, width, height, barrels, length and thickness of a barrel, room to either side in degrees.
@@ -143,8 +143,8 @@ function virginia(kit,c,detail){
   start('bridge')
   const pilot=cx+reach-1.2
   using({kind:4,colour:[.06,.057,.055]},()=>{tube(pilot,0,1.25,1.25,y1-.1,y1+1.05,{taper:.42});if(detail)using({kind:5,colour:[.003,.003,.003]},()=>{for(let k=0;k<4;k++){const w=k*TAU/4+.4;spar([pilot+.8*Math.cos(w),y1+.55,.8*Math.sin(w)],[pilot+1.02*Math.cos(w),y1+.55,1.02*Math.sin(w)],.09,.09,6)}})})
-  start('funnel')
   const [[fx,fh]]=c.points.funnels,shot=[[.4,6.1],[2.6,7.4],[3.9,5.3],[5.4,8.2],[1.4,8.7],[4.7,6.7]]
+  startFunnel(fx,fh,0,1.2)
   using({kind:0,colour:[.075,.068,.062]},()=>{
     tube(fx,0,1.2,1.2,y1-.1,fh,{lid:false,n:[10,18,28,40][detail]});tube(fx,0,1.32,1.32,fh-.5,fh,{lid:false,n:[10,18,28,40][detail]})
     if(detail){tube(fx,0,1.5,1.5,y1-.1,y1+.5,{lid:false});for(const y of [5.4,7.2])tube(fx,0,1.25,1.25,y,y+.16,{lid:false})}
@@ -215,6 +215,7 @@ function steamer(kit,c,detail){
   }
   start('funnel')
   for(const [x,high,r] of c.points.funnels){
+    startFunnel(x,high,0,r/2)
     const y=deckAt(x/L)
     using({kind:0,colour:[.045,.043,.042]},()=>{tube(x,0,r/2,r/2,y,high,{lid:false});tube(x,0,r/2+.08,r/2+.08,high-.5,high,{lid:false});if(detail){tube(x,0,r/2+.3,r/2+.3,y,y+1.1);using({colour:[.004,.004,.004]},()=>face(ring(x,0,r/2-.05,r/2-.05,14).map(([u,v])=>[u,high-.4,v]),null,[0,1,0]));spar([x-r/2-.2,y,0],[x-r/2-.2,high-.6,0],.09,.09,5);for(const s of [1,-1])for(const z of [1,-1])line([x,high-1.2,0],[x+s*r*2.4,y+1,z*B*.4],[.04,.04,.04])}})
   }

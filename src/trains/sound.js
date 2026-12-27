@@ -51,7 +51,7 @@ function motors({hz,whine,rods},run,name){
 }
 /** Puts the loops of a train with put() of src/motorSound.js. A train with a diesel engine has here its wheels, and the electric motors that turn them. */
 export function railLoops(m,name,put){
-  if(m.power==='steam'){put(()=>simmer(m,name),.42,.12);put(()=>chuffs(m,name),0,.95,.14,1)}
+  if(m.power==='steam'){put(()=>simmer(m,name),.42,.12);const beats=put(()=>chuffs(m,name),0,.95,.14,1);if(beats)beats.turns=m.turns}
   else if(m.power==='electric'){put(()=>motors(m,false,name),.4,.12);put(()=>motors(m,true,name),0,.8,.16,1)}
   else if(m.electric)put(()=>motors({hz:0,whine:330},true,name),0,.28,.16,1)
   put(()=>wheels(m,name),0,m.power==='steam'?.3:.5,.16,1)

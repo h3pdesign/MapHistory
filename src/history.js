@@ -381,7 +381,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(sifted)sift(!!search.value.trim())
     dropTrail()
     paintLanes()
-    draw()
+    routes.again()
   }
   function line(b,row){
     const c=categories[row[3]],badge=make('span'),text=make('span',title(row))
@@ -466,7 +466,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     card.style.setProperty('--tone',c[2])
     showCard(group,row)
     if(centre)camera(row[5],row[6],journey?1.7:focus?Math.max(4,Math.min(40,.6/spread(focus).angle)):Math.max(4,region().view[2]),journey?undefined:besideCard())
-    draw()
+    routes.again()
   }
   // Where the card covers the middle of a small map, the place stands in what stays free, beside the card or below it.
   // Its text comes later, so below counts with the greatest height.
@@ -520,7 +520,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       text.append(make('small',when(item)))
       b.append(badge,text)
     })
-    draw()
+    routes.again()
   }
   // The marker of an event covers the town below it. The card and the name beside the marker lead there.
   const below=({x,y,half,r})=>townUnder(routes.towns(),{x,y,half,names:[r[7],r[8]].map(name=>name.split(' · ')[0])})

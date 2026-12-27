@@ -1,4 +1,6 @@
-import {exhibit,hall,hallPlan,museumNav} from './museum.js'
+import {exhibit,hall,hallPlan,museumNav,showSize} from './museum.js'
+import {sharper} from './sharper.js'
+import {sharpName} from './sharpName.js'
 import {arrangeHall,hallOf,shipHalls} from './shipHalls.js'
 import './shipMuseum.css'
 
@@ -20,6 +22,8 @@ const wings={
   units:['#7c2f2a','Painted figures from the hoplite to the soldier of the Cold War.','Bemalte Figuren vom Hopliten bis zum Soldaten des Kalten Kriegs.'],
   wonder:['#44464f','German weapons of the last years of the war, and what became of them.','Deutsche Waffen der letzten Kriegsjahre und was aus ihnen wurde.']
 }
+// The small pictures that have a sharp one, see scripts/sharp.mjs.
+const sharp=new Set(__SHARP__)
 // How many cards a drawer shows at once.
 const step=48
 
@@ -33,6 +37,18 @@ export function shipMuseum(r){
   el.hidden=true
   // Drawers that stand open stay so when the halls are drawn again.
   const pulled=new Set
+  // Where the slider makes the models larger than their small pictures, those on plinths get a sharp one as they come into view.
+  const near=new IntersectionObserver(seen=>{
+    for(const {isIntersecting,target} of seen)if(isIntersecting){
+      near.unobserve(target)
+      sharper(target,'./ships/large/'+sharpName(target.getAttribute('src')))
+    }
+  },{root:scroller,rootMargin:'200px'})
+  function refine(){
+    near.disconnect()
+    if(showSize()>1)for(const img of scroller.querySelectorAll('.hallFloor img'))if(sharp.has(img.getAttribute('src'))&&img.width*devicePixelRatio>img.naturalWidth*1.1)near.observe(img)
+  }
+  addEventListener('museumsize',refine)
   const count=n=>n.toLocaleString(t('en','de')),models=n=>n===1?t('1 model','1 Modell'):t(`${count(n)} models`,`${count(n)} Modelle`)
   function shown(s,share=1){
     const img=Object.assign(new Image(432,288),{src:r.picture(s),alt:'',loading:'lazy',decoding:'async'}),b=exhibit({thing:img,label:[r.nameOf(s),`${r.span(s)} · ${t(...r.countries[s.c])}`,r.typeOf(s)],open:()=>r.show(s)})
@@ -114,6 +130,7 @@ export function shipMuseum(r){
     // In the lobby the parts of the register above are the way to the wings.
     plan.el.hidden=!drawn.length
     plan.draw(lobby||drawn.length<2?[]:drawn)
+    refine()
     return order
   }
   return {el,scroller,draw}

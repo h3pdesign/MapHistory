@@ -94,7 +94,7 @@ export function softEdge(screen,view,folder){
 }
 function softened(screen,view,folder){
   const plain={ctx:screen,finish(){}}
-  if(!edges[folder])return plain
+  if(!edges[folder]||screen.canvas.width<2)return plain
   const {place,seen,size}=begin(screen,view),across=Math.ceil(view.w/COARSE),down=Math.ceil(view.h/COARSE),near=[]
   stripsOf(folder).forEach((strip,n)=>{
     if(!seen(strip[0]))return
@@ -150,7 +150,7 @@ const ROUND=72,RINGS=14
 const uneven=(angle,seed)=>.45*Math.sin(3*angle+seed)+.33*Math.sin(5*angle+seed*2.3)+.22*Math.sin(9*angle+seed*4.1)
 export function softFrame(screen,view,[west,south,east,north],sides,part=.24){
   const plain={ctx:screen,finish(){}},{place}=begin(screen,view),{w,h}=view
-  if(!sides.some(Boolean))return plain
+  if(!sides.some(Boolean)||screen.canvas.width<2)return plain
   const spot=(lon,lat)=>{place(vectors({points:[lon,lat]},view.globe),0,at);return [at[0],at[1]]}
   const lon=(west+east)/2,lat=(south+north)/2,[cx,cy]=spot(lon,lat),[ex,ey]=spot(east,lat),[nx,ny]=spot(lon,north)
   // Half the frame to the east and to the north, on the screen. A side that is not cut off lies far away.

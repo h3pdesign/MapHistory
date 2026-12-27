@@ -638,6 +638,7 @@ export function createAtlas(){
       details:expeditionStops,
       towns:()=>scene.towns,
       stage:develop,
+      again,
       async play(id){const row=await findExpedition(id);if(row){leaving();await toMap();playArchive([row])}},
       async open(id){leaving();await toMap(false);return openExpedition(id)},
       relief:openRelief,
@@ -734,7 +735,8 @@ export function createAtlas(){
     if(turned)projection.angle(-turned)
     if(!historical)followIce()
     // After a search the found events stand on the plain relief, or on an old sheet that the person chose.
-    const layer=!bare&&!(historical&&chronicle.sifting())&&blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
+    const layer=!bare&&!(historical&&chronicle.sifting())&&blend&&drawn[selectedChart]
+    let view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     if(layer&&lat>50)view.islands=islands(view,draw)
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
@@ -753,6 +755,9 @@ export function createAtlas(){
     if(view.moving||turning&&passing)pause()
     else if(!turning){clearTimeout(rest);rest=0}
     const resting=afar&&slow&&!view.moving&&!turning
+    // When only an event or its card changed, the lands and borders beneath stay as they are.
+    const content=historical&&layer&&[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join()
+    const beneath=[content,camera,blend].join('|'),reused=!stale&&!view.moving&&!turning&&!developed&&!comparison&&kept===beneath
     if(!turning&&!resting)turner.drop()
     scene=view
     if(historical&&!view.city&&!bare)chronicle.moon.follow(view)
@@ -790,13 +795,28 @@ export function createAtlas(){
       ctx.lineJoin=ctx.lineCap='round'
     }
     let spent=performance.now()
+    if(reused){
+      ctx.save()
+      ctx.setTransform(1,0,0,1,0,0)
+      ctx.clearRect(0,0,canvas.width,canvas.height)
+      ctx.drawImage(copy,0,0)
+      ctx.restore()
+      ctx.lineJoin=ctx.lineCap='round'
+    }
     if(!turning){
-      below(ctx,view)
+      // Beneath a reused picture the maps draw on a single dot. They only note where their routes and towns lie, for the names
+      // and for taps, which costs the graphics card nothing.
+      const on=reused?dot:ctx
+      if(reused)dot.setTransform(dpr,0,0,dpr,0,0)
+      below(on,view)
       // The expeditions show the ice on the bare globe too.
-      if(layer)frost.base(ctx,view)
-      else if(!historical&&!bare)frost.base(ctx,{...view,alpha:1})
-      if(layer){withRoads(view);layer.base(ctx,view);view.roads(ctx)}
-      if(historical&&layer){outlines.base(ctx,view);waters.base(ctx,view);wall.base(ctx,view);greatwall.base(ctx,view);ground.base(ctx,view)}
+      if(layer)frost.base(on,view)
+      else if(!historical&&!bare)frost.base(on,{...view,alpha:1})
+      if(layer){withRoads(view);layer.base(on,view);view.roads(on)}
+      if(historical&&layer){outlines.base(on,view);waters.base(on,view);wall.base(on,view);greatwall.base(on,view);ground.base(on,view)}
+      stale=false
+      if(!reused)kept=null
+      if(!reused&&historical&&layer&&!view.moving&&!developed&&!comparison&&performance.now()-spent>4)keep(beneath)
     }
     spent-=performance.now()
     if(!view.moving)markSure(historical&&layer?view:null,layer)
@@ -883,7 +903,7 @@ export function createAtlas(){
       const marked=chronicle.route()&&!chronicle.route().place&&chronicle.route()
       if(marked)highlight(ctx,view,view.marks,marked)
       const boxes=chronicle.render(view,comparison?lines.length:0,zoom,ctx)
-      const shows=[selectedChart,view.years,view.noRoutes,view.noRoads,view.europeRoads,view.rails,view.ice,view.noSagas,...Object.values(view.faiths),view.noSmall&&[true,view.opened?.points],w,h,dpr,language].join(),free=[...boxes]
+      const shows=content,free=[...boxes]
       const parts=(ctx,view,boxes)=>{
         withRoads(view)
         const {base,places}=layer.parts?.(ctx,view,boxes)||{base:[()=>layer.base(ctx,view)],places:[()=>layer.places(ctx,view,boxes)]}
@@ -898,10 +918,15 @@ export function createAtlas(){
       if(layer&&!view.city)frost.places(ctx,view,boxes)
       if(layer&&(!ground.places(ctx,view,boxes)||layer.ownNames))layer.places(ctx,view,boxes)
       if(layer){tracks.places(ctx,view,boxes);ways.places(ctx,view,boxes);wall.places(ctx,view,boxes);greatwall.places(ctx,view,boxes);waters.places(ctx,view,boxes)}
-      cost=performance.now()-spent
-      settled=performance.now()
-      slow=cost>4
-      if(afar&&slow&&!view.moving)turner.prepare(view,dpr,shows,free,parts)
+      // A reused picture says nothing about how long the maps take.
+      if(!reused){
+        cost=performance.now()-spent
+        settled=performance.now()
+        slow=cost>4
+      }
+      // The picture for the next movement only changes with them, or with the route that stands out.
+      if(afar&&slow&&!view.moving&&!(reused&&marked===stressed))turner.prepare(view,dpr,shows,free,parts)
+      stressed=marked
       chronicle.aboutTown()
       if(trips){boxes.push(...fleet(ctx,boxes));named(boxes)}
       return
@@ -1035,7 +1060,17 @@ export function createAtlas(){
   let stood='',passed='',rest,slow=false,cost=0,settled=0,arrival=0
   const turner=turningPicture()
   function again(){if(!frame)frame=requestAnimationFrame(render)}
-  function draw(){clearTimeout(arrival);arrival=0;changing.touch();again()}
+  function draw(){stale=true;clearTimeout(arrival);arrival=0;changing.touch();again()}
+  // A copy of the lands and borders at rest, for when only the events above them change. draw() makes it out of date.
+  let stale=true,kept=null,stressed
+  const copy=document.createElement('canvas'),dot=Object.assign(document.createElement('canvas'),{width:1,height:1}).getContext('2d')
+  function keep(key){
+    if(copy.width!==canvas.width||copy.height!==canvas.height)Object.assign(copy,{width:canvas.width,height:canvas.height})
+    const on=copy.getContext('2d')
+    on.globalCompositeOperation='copy'
+    on.drawImage(canvas,0,0)
+    kept=key
+  }
   // Many maps arrive one after another. When drawing all of them takes long, those that arrive meanwhile share a picture.
   function arrived(){
     if(arrival)return
