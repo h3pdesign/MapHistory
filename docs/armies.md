@@ -1,17 +1,17 @@
 # Tanks, guns and soldiers
 
-The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 52 tanks of the World Wars, 144 guns and engines of war since antiquity and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
+The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 85 tanks and armoured cars from 1916 to the Leopard 2, 144 guns and engines of war since antiquity and 62 units of soldiers: the Greek world, Rome, and the armies from the Seven Years' War to the Second World War. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `foot` and `horse`, the parts `ships`, `arms` and `units`.
 
 ## Files
 
 | File in `src/land` | What it holds |
 | --- | --- |
-| `units.js`, `arms.js`, `moreGuns.js` | Facts and texts in both languages, keys of the sources, events and battles |
+| `units.js`, `arms.js`, `moreTankFacts.js`, `moreGuns.js` | Facts and texts in both languages, keys of the sources, events and battles |
 | `sources.js` | The sources with their addresses |
 | `unitForms.js` | Dress, arms and formation of each unit, in the words of `soldiers.js` |
 | `soldiers.js` | Draws figures, horses, headgear, weapons and shields |
 | `bodyParts.js` | Faces, hands, feet, blades and firearms of the figures |
-| `tanks.js`, `moreTanks.js`, `tankKit.js`, `tankFit.js` | Each tank from its own measures, the parts that all have in common, and the fittings of each one: tools, ropes, spare links, boxes, aerials |
+| `tanks.js`, `moreTanks.js`, `newTanks.js`, `tankKit.js`, `tankFit.js` | Each tank from its own measures, the parts that all have in common, and the fittings of each one: tools, ropes, spare links, boxes, aerials |
 | `cannons.js` | Guns on wooden carriages from calibre, length of barrel and height of wheels |
 | `guns.js` | Steel guns with recoil cylinders and shields |
 | `greatGuns.js` | Guns with a form of their own: bombards, ship guns, mortars, the heaviest guns, anti-aircraft guns, rockets |
@@ -32,7 +32,7 @@ In the 3D view of a land battle each battery stands on the terrain as a small gu
 
 ## How sure the models are
 
-- **Tanks** have the length, width and height of the sources. For the Tiger II, the IS-2, the Char B1 bis and the Type 97 no size was found in the sources used, and their pages give none. Plan of wheels, turret and gun follow what is generally known of the type. For the KV-2 one source gives a height of 3.94 m; the 3.25 m of another are used, which fit the drawings of the type. The width of the T-26 also comes from a second source. Several tanks have equipment that crews usually carried; places of tools, spare links and boxes are typical, not those of a certain vehicle. Fittings are simplified, and the paint is one that was in use. The track links, weld seams, rivets, suspension arms and bolts are drawn by `tankKit.js` for all tanks alike: `joint` says whether plates are welded or riveted, `tread` which kind of link the track has. The number of links and rivets is not counted from the original.
+- **Tanks and armoured cars** have the length, width and height of the sources. For the Tiger II, the IS-2, the Char B1 bis, the Type 97 and the FCM 36 no size was found in the sources used, and their pages give none. Plan of wheels, turret and gun follow what is generally known of the type. For the KV-2 one source gives a height of 3.94 m; the 3.25 m of another are used, which fit the drawings of the type. The width of the T-26 also comes from a second source. Several tanks have equipment that crews usually carried; places of tools, spare links and boxes are typical, not those of a certain vehicle. Fittings are simplified, and the paint is one that was in use. The track links, weld seams, rivets, suspension arms and bolts are drawn by `tankKit.js` for all tanks alike: `joint` says whether plates are welded or riveted, `tread` which kind of link the track has. The number of links and rivets is not counted from the original.
 - **Guns** follow calibre, length of barrel and height of wheels where a source gives them. The carriages show the common form of each army. The measures of the Prussian 6-pounder are those of the pattern of 1816.
 - **Later guns.** The length of the Prussian C/64 and of the coastal gun C/36 is estimated, as are most wheels and carriages of the 17th and 19th century. So are the barrels of the Armstrong gun, the mitrailleuse, Big Bertha (one source gives the length of the older Gamma howitzer), the 13-inch mortar and the Type 92, and wheels, trails and shields of nearly all guns of the World Wars.
 - **The first guns.** The pole and rests of the hand cannon, the block of the Loshult gun, the bed of the bombard and the beams below the Dardanelles gun are added after the usual form. The date of the hand cannon and its measures come from one handbook. The weight of Mons Meg and of the Swedish 3-pounder differs between sources.
