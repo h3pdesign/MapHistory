@@ -107,7 +107,7 @@ function inRing(area,x,y){
   return inside
 }
 const near=({centre:[a,b],reach},x,y)=>Math.abs(a-x)<reach&&Math.abs(b-y)<reach
-const holds=(areas,x,y)=>{let inside=false;for(const area of areas)if(near(area,x,y)&&inRing(area,x,y))inside=!inside;return inside}
+export const holds=(areas,x,y)=>{let inside=false;for(const area of areas)if(near(area,x,y)&&inRing(area,x,y))inside=!inside;return inside}
 // The parts of the outlines of the visible grounds that lie in the open, by the width in metres over which the
 // ground thins out there. It ends firmly at walls and shores, also at those drawn as an area with corners of their
 // own, and goes on where another ground follows. The third value tells whether it is the limit of a town of a simple shape,
@@ -201,7 +201,7 @@ const cover={m:['#a9bd6c',.3],f:['#d3bf78',.34],v:['#a99a4e',.36],o:['#8fa552',.
 // Its lines have few points and become curves here.
 export const around=data=>Object.fromEntries(Object.entries(data).map(([kind,rows])=>[kind,rows.map(row=>{
   let x=0,y=0
-  return measured(curved(row.map((v,i)=>(i%2?y+=v:x+=v)/1e5),{closed:!'lrp'.includes(kind)}),1e7)
+  return measured(curved(row.map((v,i)=>(i%2?y+=v:x+=v)/1e5),{closed:!'lrpe'.includes(kind),free:kind==='g'}),1e7)
 })]))
 export function drawAround(ctx,view,land,strength,ink){
   const {seen,ring,line,size}=begin(ctx,view),metre=size/METRES
@@ -226,5 +226,6 @@ export function drawAround(ctx,view,land,strength,ink){
     const wide=Math.max(1,Math.min(14,5*metre))
     stroke(ink.kerb,wide+1.4,.55);stroke(ink.street,wide,.9)
   }
+  if(path('e',item=>line(item,true)))stroke(ink.rail,Math.max(.8,Math.min(2.6,2*metre)),.75)
   ctx.restore()
 }

@@ -148,9 +148,14 @@ function softened(screen,view,folder){
 const ROUND=72,RINGS=14
 // How far the lines run in and out, the same for each plan at all times.
 const uneven=(angle,seed)=>.45*Math.sin(3*angle+seed)+.33*Math.sin(5*angle+seed*2.3)+.22*Math.sin(9*angle+seed*4.1)
-export function softFrame(screen,view,[west,south,east,north],sides,part=.24){
-  const plain={ctx:screen,finish(){}},{place}=begin(screen,view),{w,h}=view
-  if(!sides.some(Boolean)||screen.canvas.width<2)return plain
+export const softFrame=(screen,view,box,sides,part=.24)=>framed(screen,view,box,sides,part)
+// The reverse: what is drawn shows only as far as such a plan has faded out, so that its own streets or tracks take over
+// from those of the map. Nothing if the plan fills the view.
+export const aroundFrame=(screen,view,box,sides,part=.24)=>framed(screen,view,box,sides,part,true)
+function framed(screen,view,[west,south,east,north],sides,part,reverse=false){
+  const whole={ctx:screen,finish(){}},plain=reverse?null:whole,{place}=begin(screen,view),{w,h}=view
+  if(screen.canvas.width<2)return whole
+  if(!sides.some(Boolean))return plain
   const spot=(lon,lat)=>{place(vectors({points:[lon,lat]},view.globe),0,at);return [at[0],at[1]]}
   const lon=(west+east)/2,lat=(south+north)/2,[cx,cy]=spot(lon,lat),[ex,ey]=spot(east,lat),[nx,ny]=spot(lon,north)
   // Half the frame to the east and to the north, on the screen. A side that is not cut off lies far away.
@@ -175,6 +180,7 @@ export function softFrame(screen,view,[west,south,east,north],sides,part=.24){
     mask.scale(1/COARSE,1/COARSE)
     let left=1
     const rings=view.moving?RINGS/2:RINGS
+    if(reverse){mask.beginPath();mask.rect(-9,-9,w+18,h+18);mask.fill();mask.globalCompositeOperation='destination-out'}
     for(let i=0;i<=rings;i++){
       // From the innermost line outwards, all beyond it grows fainter.
       const rest=smooth(1-i/rings)
@@ -184,6 +190,7 @@ export function softFrame(screen,view,[west,south,east,north],sides,part=.24){
       outline(1-i/rings).forEach(([x,y],k)=>k?mask.lineTo(x,y):mask.moveTo(x,y))
       mask.closePath();mask.fill('evenodd')
     }
+    mask.globalCompositeOperation='source-over'
     layer.save()
     layer.globalAlpha=1
     layer.globalCompositeOperation='destination-out'

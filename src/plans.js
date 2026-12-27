@@ -5,6 +5,7 @@ import {trail,writeAlong} from './routeLabels.js'
 import {soften} from './planEdges.js'
 import {cathedrals} from './cathedralPlans.js'
 import {softFrame} from './softEdge.js'
+import {gates} from './joinRoads.js'
 import {around,drawAround,fading,openEdges,openEnds,softGround} from './landscape.js'
 import {castlePlans} from './castlePlans.js'
 import {normalize} from './historyPanel.js'
@@ -656,6 +657,23 @@ function cutAt({items,unit=1e6},box){
   }
   return cut
 }
+// The year from which the frame of a plan cuts through the town as it is today, or nothing. Such a plan has a file with the
+// town beyond its frame, see scripts/suburbs.py, which goes by the same rule.
+export function cutSince({items,unit=1e6},box){
+  let since=null
+  for(const [kind,rank,first,last,,,,,,,areas] of items)if(kind==='g'&&rank===9&&last===null){
+    let cut=0
+    for(const numbers of areas){
+      const points=flat(numbers,unit),n=points.length
+      for(let i=0;i<n;i++){
+        const axis=i%2,other=i+1-2*axis,on=v=>Math.abs(v-box[axis])<4e-6?0:Math.abs(v-box[axis+2])<4e-6?2:-1,side=on(points[i])
+        if(side>=0&&side===on(points[(i+2)%n]))cut+=Math.abs(points[other]-points[(other+2)%n])/(box[3-axis]-box[1-axis])
+      }
+    }
+    if(cut>.03)since=Math.min(since??Infinity,first??-Infinity)
+  }
+  return since
+}
 // What the card of a part says.
 export const openPart=(row,unit)=>({...unpack([row],unit)[0],theme})
 // faded: also with the ends of streets apart, see landscape.js.
@@ -696,7 +714,7 @@ export function plans(draw){
     }
     return files[name]
   }
-  const items=(data,{box,straight,wide})=>({cut:cutAt(data,box),items:unpack(data.items,data.unit,straight,true,wide),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
+  const items=(data,{box,straight,wide})=>({cut:cutAt(data,box),beyond:cutSince(data,box),bare:data.items.some(([kind,rank])=>kind==='g'&&rank===8),items:unpack(data.items,data.unit,straight,true,wide),ruins:data.ruins.map(([years,rings,walls])=>({years:[0,0,...years],rings:rings.flat().map(r=>shape(r,1e6)),walls:walls.map(w=>shape(w,1e6))}))})
   const cell=data=>data.map(site=>({items:unpack(site.items),ruins:[{years:[],rings:[],walls:site.walls.map(w=>shape(w,1e6))}],plain:site.plain.map(([kind,rings])=>({kind,rings:rings.map(r=>shape(r,1e6))}))}))
   const sizeOf=view=>view.projection.scale()*Math.PI/180,seenFrom=c=>c.wide?wideNear:near
   // The city whose plan fills the view, or with `soon` the one whose plan begins to show.
@@ -728,10 +746,13 @@ export function plans(draw){
   // The city whose plan is drawn, and how far it has arrived. Once drawn it stays while a part of it is in view, and a file that
   // arrives late appears gently.
   let led=null,ease=0
+  // For the roads and railways of the maps: ends are the main streets that leave the town of this year, with its grounds, and
+  // tracks tells where the plan has railways of its own, as a frame with the sides at which it fades out.
+  let known={}
   function lead(view){
     let city=here(view,true)
     if(!city&&led){
-      const c=led.city,size=sizeOf(view),[w,s,e,n]=c.box,wide=Math.hypot(view.w,view.h)/2/size,year=yearShown(c,view.years)
+      const c=led.city,size=sizeOf(view),[w,s,e,n]=known.id===c.id&&known.far?.box||c.box,wide=Math.hypot(view.w,view.h)/2/size,year=yearShown(c,view.years)
       if(year!==null&&size>=seenFrom(c)*early&&Math.abs(view.lat-(s+n)/2)<wide+(n-s)/2&&Math.abs(view.lon-(w+e)/2)*Math.cos(view.lat*Math.PI/180)<wide+(e-w)/2)city={...cities.find(o=>o.id===c.id),year}
     }
     if(!city){led=null;return null}
@@ -740,7 +761,20 @@ export function plans(draw){
     if(file(city.id,data=>items(data,city))&&!led.since)led.since=performance.now()
     const calm=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches,past=!led.since?0:calm?1:Math.min(1,(performance.now()-led.since)/EASE+.05)
     if(led.since&&past<1&&!ease)ease=setTimeout(()=>{ease=0;draw()},16)
-    return {city,...arriving(sizeOf(view)/seenFrom(city),past)}
+    return {city,...arriving(sizeOf(view)/seenFrom(city),past),...joints(city)}
+  }
+  function joints(city){
+    const data=files[city.id],{id,year,rows}=city
+    if(!data)return {}
+    const far=further({...data,city,year})
+    if(known.data!==data||known.year!==year||known.rows!==rows||known.far!==far){
+      const now=data.items.filter(i=>shown(i,{year,rows})),grounds=now.filter(i=>i.kind==='g'&&i.rank!==8)
+      known={id,data,year,rows,far,ways:{
+        grounds,ends:gates(grounds,now.filter(i=>i.kind==='r')),box:city.box,
+        tracks:now.some(i=>i.kind==='e')?far?[far.box,[true,true,true,true],.3]:[city.box,data.cut]:null
+      }}
+    }
+    return {ways:known.ways}
   }
   // The churches in view that lie on the plan of a city, once there is room for their piers.
   const churchesOn=(host,view)=>{
@@ -808,6 +842,15 @@ export function plans(draw){
     const [w,s,e,n]=city.box,x=(w+e)/2,y=(s+n)/2,box=[x-(e-w)/2*AROUND,y-(n-s)/2*AROUND,x+(e-w)/2*AROUND,y+(n-s)/2*AROUND]
     return {data,box}
   }
+  // The town beyond the frame of its plan, in the years in which the frame cuts through it.
+  function further(part){
+    const {city,year,beyond,growth}=part
+    if(beyond===null||beyond===undefined||year<beyond||growth||city.inside||landed(city))return
+    return file('beyond/'+city.id,({box,since,...rest})=>{
+      const data=around(rest)
+      return {box,data,ground:{kind:'g',certainty:0,areas:data.g||[],lines:[]},water:{kind:'h',certainty:0,areas:data.h||[],lines:[]}}
+    })
+  }
   const fought=({city,year})=>city?.days?.year===year
   function base(screen,view){
     const list=scene(view,view.plan?.city||null),city=list.filter(part=>part.city),others=list.filter(part=>!part.city)
@@ -815,21 +858,30 @@ export function plans(draw){
     if(city.length){
       const wide=land(city[0])
       if(wide){const {ctx,finish}=softFrame(screen,view,wide.box,[true,true,true,true],.4);drawAround(ctx,view,wide.data,strength(view.alpha)*view.plan.detail,ink);finish()}
-      const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city);finish()
+      // Where the frame cuts through the town, its ground goes on to the edge of the town, with the main roads and waters
+      // around it. Only the streets of the plan end at the frame.
+      const far=further(city[0])
+      if(far){
+        // Bare land beside a coarse coast is known only within the frame.
+        if(city[0].bare){const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city,'bare');finish()}
+        const {ctx,finish}=softFrame(screen,view,far.box,[true,true,true,true],.3);paint(ctx,view,city,far);drawAround(ctx,view,far.data,strength(view.alpha)*view.plan.detail,ink);finish()
+      }
+      const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city,far?null:undefined);finish()
       if(fought(city[0]))fight.base(screen,view)
     }
     if(others.length)paint(screen,view,others)
   }
   // The open edges of the grounds that stand, kept until others do.
   const open=new WeakMap()
-  function edgesOf(part,ground){
+  function edgesOf(part,ground,far){
     const {items}=part,key=ground.map(i=>items.indexOf(i)).join()+(part.year!==undefined?'':'*')
     let known=open.get(items)
     if(!known)open.set(items,known=new Map())
-    if(!known.has(key))known.set(key,openEdges(ground,items.filter(i=>shown(i,part))))
+    if(!known.has(key))known.set(key,openEdges(ground,[...items.filter(i=>shown(i,part)),...far?[far.water]:[]]))
     return known.get(key)
   }
-  function paint(ctx,view,list){
+  // far: draw only the grounds, with that of today taken from the town beyond the frame. Null: draw all but the grounds. 'bare': only bare land.
+  function paint(ctx,view,list,far){
     const {size,seen,line,ring,place}=begin(ctx,view),solid=strength(view.alpha),came=list.some(part=>part.city)?view.plan:arriving(size/near)
     let fade=came.detail
     ctx.save()
@@ -877,27 +929,28 @@ export function plans(draw){
         for(const {kind,rings} of plain)if(trace(rings,ring)){fill(fills[kind],.7);stroke(ink.stone,edge*.7)}
       }
       // The ground of a city is drawn as one, below all but the bare land.
-      const ground=city&&items.filter(i=>i.kind==='g'&&i.rank!==8&&i.areas.length&&shown(i,part)&&!part.hides?.(i))
+      const ground=city&&far!==null&&far!=='bare'&&items.filter(i=>i.kind==='g'&&i.rank!==8&&!(far&&i.rank===9&&i.row[3]===null&&(i.row[2]??-Infinity)<=part.beyond)&&i.areas.length&&shown(i,part)&&!part.hides?.(i))
+      if(far?.ground&&part===list[0])ground.push(far.ground)
       let grounded=!ground?.length
       const lay=()=>{
         grounded=true
         fade=came.ground
         ctx.globalAlpha=solid*fade*.9
         // A castle passes into its fields. A town ends at a clear line.
-        const limits=edgesOf(part,ground),clear=!landed(city)&&!part.growth
+        const limits=edgesOf(part,ground,far),clear=!landed(city)&&!part.growth
         softGround(ctx,view,ground,limits,item=>part.growth&&part.since!=null&&added(item,part)?spreading(part.growth,ink.ground):ink.ground,clear?.5:0)
-        // Parks, villages and ragged suburbs get a quieter one, small pieces only from closer up.
+        // Parks, villages and ragged suburbs get a quieter one, and so does the town of today beyond its plan, small pieces only from closer up.
         const wide=Math.min(2.6,1.3+size/9000)
         ctx.setLineDash([])
-        if(clear&&trace(limits.flatMap(([width,lines,limit])=>!limit&&width*metre>2?lines:[]),solidLine))stroke(ink.fringe,wide*.75,.85)
-        if(clear&&trace(limits.flatMap(([,lines,limit])=>limit?lines:[]),solidLine)){
+        if(clear&&trace(limits.flatMap(([width,lines,limit])=>(far||!limit)&&width*metre>2?lines:[]),solidLine))stroke(ink.fringe,wide*.75,.85)
+        if(clear&&!far&&trace(limits.flatMap(([,lines,limit])=>limit?lines:[]),solidLine)){
           if(!view.moving)stroke(ink.halo,wide+2.6,.7)
           stroke(ink.limit,wide,.85)
         }
       }
       for(const item of items){
         const {kind,certainty,areas,lines}=item
-        if(!shown(item,part)||part.hides?.(item))continue
+        if(!shown(item,part)||part.hides?.(item)||far!==undefined&&(far?kind!=='g'||(far==='bare')!==(item.rank===8):kind==='g'))continue
         if(!grounded&&kind!=='g')lay()
         fade=kind==='g'?came.ground:'hiwBj'.includes(kind)?came.frame:came.detail
         if(!fade)continue
@@ -973,7 +1026,7 @@ export function plans(draw){
       }
       ctx.setLineDash([])
       if(!grounded)lay()
-      if(bare)remains()
+      if(bare&&!far)remains()
     }
     ctx.restore()
   }
@@ -988,7 +1041,7 @@ export function plans(draw){
     ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round'
     // The caption comes first, so that it always has its place.
     const main=list.findLast(l=>l.city),only=list.length===1&&list[0].site,temple=list.length===1&&list[0].years&&list[0].name[german]
-    const text=main&&fought(main)?nameIn(main.city,main.year,german)+' · '+fight.caption(german):main?caption(main.city,german):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:temple&&size>4000?`${temple} · ${pale[german]}`:''
+    const text=main&&fought(main)?nameIn(main.city,main.year,german)+' · '+fight.caption(german):main?caption(main.city,german)+(main.year<2000&&further(main)?[' · outskirts as today',' · Außenbezirke wie heute'][german]:''):only&&size>4000?`${only.name} · ${german?'Überreste aller Zeiten':'remains of all periods'}`:temple&&size>4000?`${temple} · ${pale[german]}`:''
     if(text){
       ctx.font=`italic 13px ${serif}`
       // Beside the compass of a narrow map it takes several lines.
