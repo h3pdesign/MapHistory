@@ -56,6 +56,12 @@ export const terrainFile=r=>r.sky?'regional/'+r.id+'/terrain.tif':r.id+'.tif'
 export const todayFile=r=>r.sky?'regional/'+r.id+'/today.avif':r.id+'-modern.webp'
 export const sheetFile=m=>m.id.includes('/')?'regional/'+m.id+'.avif':m.id+(m.partial||m.webp?'.webp':'.jpg')
 export const smallFile=m=>'regional/'+(m.id.includes('/')?m.id:'small/'+m.id)+'-s.avif'
+export const todaySmall=r=>'regional/small/today-'+r.id+'.avif'
+// How the list and the museum of old maps can be narrowed down.
+export const kinds=[['','All landscapes'],['mountain','Mountains'],['city','Cities'],['coast','Coasts and islands'],['country','Countryside']]
+export const ages=[['Before 1800',0,1800],['19th century',1800,1900],['20th century',1900,2000]]
+// The office rather than the person, where both are named.
+export const makerOf=m=>m.maker.split(', ').at(-1)
 export const byAge=(a,b)=>a.made-b.made
 // Regions of the research view, by the file name of their data.
 export const studyRegions={SJA:'Zealand',ALT:'Altmark',WES:'Wessex',ORK:'Orkney',FAL:'Falbygden',WDE:'Western German corridor',RUG:'Rügen'}

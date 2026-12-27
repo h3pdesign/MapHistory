@@ -146,6 +146,8 @@ craft.sub=(kit,c,detail)=>{
       },shade(c.round?1.35:.95))
       if(kind==='peri'&&fine)using({kind:4,colour:[.1,.16,.2]},()=>box(x+r*.55,y1-.34,z,.03,.16,r*.7))
     }
+    // Platforms of the lookouts round the periscope supports: place, off the middle, height, radius
+    for(const [p,z,y,r] of c.nests||[]){steel(()=>{turned([X(p),y-.05,z],[X(p),y,z],[[0,r],[1,r]],20);for(const s of [1,-1])spar([X(p),y-.9,z],[X(p),y,z+s*r*.8],.035,.035,5)},shade(.9));if(fine)steel(()=>{for(const h of [.5,.95])hoop([X(p),y+h,z],[r,0,0],[0,0,r],.022,24,5);for(let i=0;i<8;i++){const a=i/8*TURN;spar([X(p)+r*Math.cos(a),y,z+r*Math.sin(a)],[X(p)+r*Math.cos(a),y+.95,z+r*Math.sin(a)],.02,.02,4)}},rail)}
     start('tower')
     // The bridge screen of canvas round its rails: place of its front, foot, height, length, half breadth
     if(c.screen){const [p,y,h,l,w]=c.screen,edge=smoothed([[0,.05],[l*.03,w*.45],[l*.12,w*.85],[l*.3,w],[l*.75,w],[l,w*.85]],3),loop=[...edge.toReversed().map(([a,b])=>[X(p)-a,y,-b]),...edge.map(([a,b])=>[X(p)-a,y,b])]
@@ -162,7 +164,8 @@ craft.sub=(kit,c,detail)=>{
     start('gun')
     // Guns: [place, reach of the barrel, 1 if it points aft, floor]
     for(const [p,reach,back,y] of c.guns||[]){const x=X(p);using({mount:[x,0,back?Math.PI:0,2.4]},()=>fit.deckGun([x,y,0],reach,draw=>using({kick:reach>3?45:20},draw),{big:reach>4.4}));if(fine)steel(()=>hoop([x,y+.02,0],[1.25,0,0],[0,0,Math.min(1.25,read(c.casing,p)*.95)],.02,24,4),shade(.7))}
-    for(const [p,y,way,barrels,z=0] of c.aa||[])fit.gun20([X(p),y,z],way,{barrels,lift:.25})
+    // Light guns; 40 barrels stand for one gun of 40 mm
+    for(const [p,y,way,barrels,z=0] of c.aa||[])if(barrels===40)fit.gun37([X(p),y,z],way,false);else fit.gun20([X(p),y,z],way,{barrels,lift:.25})
     for(const [t,d] of [[c.turret,1],[c.after,-1]])if(t)twin(t,d)
     if(c.big){const [p,y,l,r]=c.big,x=X(p);using({kick:70},()=>steel(()=>turned([x,y,0],[x+l,y+l*.03,0],[[0,r*1.5],[.02,r*1.6],[.3,r*1.5],[.32,r*1.15],[.62,r],[.94,r*.72],[.96,r*.86],[1,r*.84]],22)))} // the one great gun of the M class
     start('hangar')
@@ -195,7 +198,7 @@ craft.sub=(kit,c,detail)=>{
     for(const p of [.08,.16,.93,.96])if(clear(p))for(const s of [1,-1])fit.chock([X(p),top(p),s*(read(c.casing,p)-.1)],.8)
     if(!c.round){
       const p=.9,x=X(p),y=top(p);using({kind:0,colour:darkTone},()=>turned([x,y,0],[x,y+.45,0],[[0,.25],[.1,.21],[.3,.13],[.65,.12],[.85,.21],[1,.18]],14))
-      const q=.945,w=read(c.hull,q)*.9;if(top(q)>1.6)for(const s of [1,-1]){const y=top(q)*.55,z=s*Math.max(w*.8,read(c.casing,q)+.1);using({colour:blackTone},()=>box(X(q),y-.4,z-s*.12,1.1,.7,.12,.12));fit.anchor([X(q)+.1,y,z+s*.04],.6)}
+      const q=.945,w=read(c.hull,q)*.9;if(top(q)>1.6&&!c.bare)for(const s of [1,-1]){const y=top(q)*.55,z=s*Math.max(w*.8,read(c.casing,q)+.1);using({colour:blackTone},()=>box(X(q),y-.4,z-s*.12,1.1,.7,.12,.12));fit.anchor([X(q)+.1,y,z+s*.04],.6)}
       // Buoy with the telephone for a boat that cannot rise
       using({kind:5,colour:[.5,.46,.38]},()=>{const p=.3;if(clear(p))turned([X(p),top(p),0],[X(p),top(p)+.22,0],[[0,.38],[.6,.4],[1,.12]],16)})
     }else using({kind:5,colour:[.5,.5,.46]},()=>{for(let i=0;i<4;i++){const y=1.1+i*.5,p=c.fins?.[0];if(p?.[3]>y+.4)for(const s of [1,-1])box(X(mix(p[0],p[1],.72)),y,s*p[4]*.85,.34,.09,.03)}})

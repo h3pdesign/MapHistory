@@ -6,6 +6,10 @@
 * - germany 1920 1945 | 2d
 * liner - 1838 2026 | ł
 * cargo - 1886 2026 | ť
+* submarine usa 1954 1991 | ç
+* submarine russia 1954 1991 | ç
+* submarine britain 1954 1991 | ç
+* submarine france 1954 1991 | ç
 * armour japan 1920 1945 | 2j
 * cruiser japan 1920 1945 | 2j
 * carrier japan 1920 1945 | 2j

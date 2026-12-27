@@ -11,11 +11,11 @@ const band=(points,from,to)=>[[from,1],[to,-1]].reduce((list,[x,s])=>list.flatMa
  * The pen for side views that follow the outlines of a yard plan. A ship gives profile: kit => [...] and draws all above her deck from far to near.
  * Places are pixels of the plan as it was read, x to the right and y down: at.x is the place aboard at pixel 0, at.k the pixels in a metre,
  * at.base the row of the keel at pixel 0 and at.skew how far that row falls per pixel, because the sheets lie a little askew.
- * On a stretched sheet x may be a function from pixels to places and up the pixels in a metre of height.
+ * On a stretched sheet x may be a function from pixels to places and up the pixels in a metre of height, or a function (x, pixels above the base) => metres above the keel.
  * Outlines are flat lists x, y, x, y ...; four numbers are the corners of a box.
  */
 export function tracer({x:x0,k,base,skew=0,up=k},{paint,ship}){
-  const q=(x,y)=>[typeof x0==='function'?x0(x):x0+x/k,(base+skew*x-y)/up]
+  const q=(x,y)=>[typeof x0==='function'?x0(x):x0+x/k,typeof up==='function'?up(x,base+skew*x-y):(base+skew*x-y)/up]
   const pairs=l=>l.length===4?[[l[0],l[1]],[l[2],l[1]],[l[2],l[3]],[l[0],l[3]]]:span(0,l.length/2-1,1).map(i=>[l[2*i],l[2*i+1]])
   const path=l=>pairs(l).map(p=>q(...p)),open=l=>span(0,l.length/2-1,1).map(i=>q(l[2*i],l[2*i+1]))
   /** A wall. dark: how much it lies in shadow, round: shaded like a tube. */
