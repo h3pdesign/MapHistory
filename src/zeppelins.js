@@ -275,7 +275,8 @@ export function createZeppelins(leave){
     if(innerWidth<=900)q(list==='ships'?'.zepStage':'.zepList').scrollIntoView({block:'start'})
     return true
   }
-  function render(){
+  /** same: the language did not change, so the model may stay on its stand. */
+  function render(same){
     el.setAttribute('aria-label',t('The Zeppelins','Die Zeppeline'))
     q('h1').textContent=t('Zeppelins','Zeppeline')
     q('[data-back]').title=t('Back','Zurück')
@@ -296,7 +297,7 @@ export function createZeppelins(leave){
     else welcome()
     fillList()
     if(flying()&&current?.way){controls(current);player.update(scene.playing)}
-    if(model)onStand(current)
+    if(model&&same!==true)onStand(current)
     scene?.redraw()
   }
   let loading
@@ -312,7 +313,7 @@ export function createZeppelins(leave){
     scene=await createScene(stage,{language:()=>language,changed:p=>player.update?.(p),pick:f=>f!==current&&show(f)})
     scene.setFlights(data.flights,f=>shipOf(f).g)
     scene.setShow(kept)
-    render()
+    render(true)
   }).catch(e=>{console.warn(e);el.classList.add('flat');stage.replaceChildren(make('p','zepNothing',t('This device cannot draw the flyovers. The stories can still be read.','Dieses Gerät kann die Rundflüge nicht zeichnen. Die Geschichten lassen sich trotzdem lesen.')))})
   search.oninput=fillList
   q('[data-back]').onclick=()=>back()||leave()
