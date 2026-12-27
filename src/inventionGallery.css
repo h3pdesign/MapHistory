@@ -34,21 +34,8 @@
 .turns .exhibitThing{width:100%;height:auto;object-fit:contain;margin-bottom:-4px}
 .turns .exhibitLabel small:last-child{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;color:#17614f;font-weight:600}
 .turns .exhibitLabel small svg{width:14px;height:14px}
-/* The cabinet: a chest with a drawer for each period, a brass holder on each front. */
-.cabinet{margin:0 max(30px,50% - 610px) 0;padding:12px;background:linear-gradient(#0000,#0003),#59402b;border-radius:4px 4px 0 0;box-shadow:0 14px 20px #0006,inset 0 2px #ffffff2b}
-.cabinet details+details{margin-top:8px}
-.cabinet summary{display:grid;place-items:center;height:58px;list-style:none;cursor:pointer;border-radius:2px;background:linear-gradient(#fff1,#0002),#6d5037;box-shadow:inset 0 0 0 1px #0005,inset 0 2px 1px #ffffff26}
-.cabinet summary::-webkit-details-marker{display:none}
-.cabinet summary:hover{background:linear-gradient(#fff2,#0001),#775840}
-.cabinet summary:focus-visible{outline:2px solid #fff3d8;outline-offset:2px}
-.cabinet summary>span{display:flex;align-items:baseline;gap:10px;padding:5px 14px 6px;background:#f8f5ee;border:3px solid #b58f45;border-radius:3px;color:#22201c;box-shadow:0 1px 3px #0007}
-.cabinet summary strong{font-size:13px;font-weight:640;font-variant-numeric:tabular-nums}
-.cabinet summary small{font-size:12px;color:#5a544a}
-.cabinet details>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;padding:16px 14px 18px;background:linear-gradient(#0008,#0000 16px),#2f3f39;border-radius:0 0 3px 3px}
 #atlas .cabinet .exhibit{justify-content:start;gap:0;background:light-dark(#f8f5ee,#d9d5ca);box-shadow:0 2px 5px #0007;content-visibility:auto;contain-intrinsic-size:auto 186px}
-.cabinet .exhibit::before{display:none}
 .cabinet .framed{width:100%;height:auto;aspect-ratio:8/5;box-sizing:border-box;padding:8px;border:0;box-shadow:none}
-.cabinet .exhibitLabel{width:100%;max-width:none;background:none;box-shadow:none}
 #atlas .inventionGallery.near .galleryOne{flex:1}
 #atlas :is(.inventionGallery,.galleryOne):focus{outline:none}
 #atlas .galleryOne{flex:1;margin:0;padding:8px 18px 20px}
@@ -121,8 +108,6 @@
   .galleryWall .hallWall .exhibit{width:calc(50% - 6px)}
   .galleryWall .hallFloor{--row:310px}
   .hall .hallFloor .turns{width:50%}
-  .cabinet{margin-inline:10px;padding:8px}
-  .cabinet details>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px 8px}
   .inventionGallery footer{padding-inline:12px}
   #atlas .inventionGallery footer button{padding:0 9px}
   #atlas .placeBody.galleryOne section:has(>.inventionDrawing){display:grid;grid-template-columns:minmax(0,1fr)}

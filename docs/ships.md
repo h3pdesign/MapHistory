@@ -4,6 +4,12 @@ The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory
 
 The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
 
+## Museum and gallery
+
+The register opens as a museum. The switch at the top leads to the gallery with its groups, order and nationalities, and the choice is kept. `#ships?view=museum` and `#ships?view=gallery` open one of them, and a link with `order` opens the gallery. Search and filters work in both.
+
+The halls stand in `src/shipHalls.js`. A hall takes its models by kind and first year, so a new ship or vehicle appears by itself. A new kind needs a hall there, else `src/shipHalls.test.js` fails. The best known models stand on plinths, at first no more than a third from one nation, and the others lie in drawers by nation. Longer models are drawn larger, but not to scale. `src/shipMuseum.js` draws the halls with the parts of `src/museum.js`.
+
 ## All models
 
 [The overview](https://h3pdesign.github.io/MapHistory/#models) shows everything the atlas has as a model: the ships, the ships in full detail, aircraft, airships, rockets, spacecraft and rovers, the machines of the steam, diesel and rocket pages, the cities and the battles in 3D. Each tile leads to the place where the model is at home. Links: `#models?kind=airships`, `#models?order=year` or `name`, `#models?q=midway`.

@@ -7,6 +7,7 @@
      .hallFloor      .exhibit, .exhibit, … stand on plinths, every row on its own floor. --row is the height of a row.
    .exhibit          a button or link: .exhibitThing (picture, drawing or canvas), in .exhibitCase if it is under glass, and
                      .exhibitLabel (strong, small, span)
+   .cabinet          a chest of drawers at the end of a hall
    .hallPlan         the plan, one button for each hall */
 .hall{
   --wall:#5b6b66;--ink:#fff;--quiet:#ffffffc4;--spot:#fff3d8;--floorTone:#8d6b4a;--stone:#e6e1d6;
@@ -52,6 +53,19 @@
 
 .hall .exhibitCase{display:block;margin-bottom:9px;padding:20px 22px 0;border:1px solid #ffffff5c;border-bottom:0;border-radius:2px 2px 0 0;background:linear-gradient(112deg,#ffffff38,#fff0 26% 58%,#ffffff24 74%,#fff0)}
 .hallFloor .exhibitCase .exhibitThing{margin:0}
+/* The cabinet: a chest of details, a drawer each with its cards in a div, and a brass holder on each front. */
+.cabinet{margin:0 max(30px,50% - 610px) 0;padding:12px;background:linear-gradient(#0000,#0003),#59402b;border-radius:4px 4px 0 0;box-shadow:0 14px 20px #0006,inset 0 2px #ffffff2b}
+.cabinet details+details{margin-top:8px}
+.cabinet summary{display:grid;place-items:center;height:58px;list-style:none;cursor:pointer;border-radius:2px;background:linear-gradient(#fff1,#0002),#6d5037;box-shadow:inset 0 0 0 1px #0005,inset 0 2px 1px #ffffff26}
+.cabinet summary::-webkit-details-marker{display:none}
+.cabinet summary:hover{background:linear-gradient(#fff2,#0001),#775840}
+.cabinet summary:focus-visible{outline:2px solid #fff3d8;outline-offset:2px}
+.cabinet summary>span{display:flex;align-items:baseline;gap:10px;padding:5px 14px 6px;background:#f8f5ee;border:3px solid #b58f45;border-radius:3px;color:#22201c;box-shadow:0 1px 3px #0007}
+.cabinet summary strong{font-size:13px;font-weight:640;font-variant-numeric:tabular-nums}
+.cabinet summary small{font-size:12px;color:#5a544a}
+.cabinet details>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;padding:16px 14px 18px;background:linear-gradient(#0008,#0000 16px),#2f3f39;border-radius:0 0 3px 3px}
+.hall .cabinet .exhibit::before{display:none}
+.hall .cabinet .exhibitLabel{width:100%;max-width:none;background:none;box-shadow:none}
 /* What a search leaves empty. */
 :is(.hallWall,.hallFloor):not(:has(>.exhibit:not([hidden]))){display:none}
 
@@ -73,6 +87,8 @@
   .hallFloor .exhibitThing{max-height:calc(var(--row) - 142px)}
   .hallFloor .exhibitLabel{min-width:148px;min-height:96px;padding:9px}
   .exhibitLabel{max-width:160px}
+  .cabinet{margin-inline:10px;padding:8px}
+  .cabinet details>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px 8px}
   .hallPlan{padding:6px 10px}
 }
 @media(prefers-reduced-motion:reduce){.exhibitThing{transition:none}}
