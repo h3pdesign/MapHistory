@@ -1,5 +1,6 @@
 import {surveyed} from './survey.js'
 import {drum,face,facesOf,mason,side} from './facade.js'
+import {roofer} from './roofs.js'
 import {arc,DARK,frame,grow,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // Drawn by hand on the measured outline after photographs from both banks, from the air and from the court.
@@ -14,19 +15,7 @@ function draw(k,ground){
   const m=mason(k,{stone:WHITE,trim:RED,roof:ROOF,metal:'#3e4247'}),{rows,block,arch,loose}=m
   const west=face(W,S),north=face(N,W),gate=face(G,N),east=face(E,G),left=face(S,BOW),right=face(BOW,E),FOOT=-2.5
   const wall=(r,y0,y1,openings=[],o)=>k.solid(r,y0,y1,{openings,...o})
-  /** A level or leaning face, seen from above whatever way its corners run. */
-  const up=(points,mid)=>{let y=0;points.forEach((a,i)=>{const b=points[(i+1)%points.length];y+=(a[2]-b[2])*(a[0]+b[0])});if(mid){const [a,b,c]=points,u=b.map((v,i)=>v-a[i]),w=c.map((v,i)=>v-a[i]);y=(u[1]*w[2]-u[2]*w[1])*(a[0]-mid[0])+(u[2]*w[0]-u[0]*w[2])*2+(u[0]*w[1]-u[1]*w[0])*(a[2]-mid[1])}k.polygon(y>0?points:[...points].reverse())}
-  /** A roof that rises over a ring to a point: levels [share of the way to the point, height]. */
-  const peak=(ring,tip,levels)=>k.using({ink:ROOF,kind:SLATE},()=>{
-    const at=(p,[t,y])=>[p[0]+(tip[0]-p[0])*t,y,p[1]+(tip[1]-p[1])*t]
-    for(let i=0;i<levels.length-1;i++)ring.forEach((p,j)=>{const q=ring[(j+1)%ring.length],a=levels[i],b=levels[i+1];up(b[0]>=1?[at(p,a),at(q,a),at(q,b)]:[at(p,a),at(q,a),at(q,b),at(p,b)])})
-    loose(ROOF,PLAIN,()=>{for(const p of ring)for(let i=0;i<levels.length-1;i++)k.beam(at(p,levels[i]),at(p,levels[i+1]),.16,.12)})
-    k.lid(ring,levels[0][1]-.02,[],true)
-  })
-  const cornice=(ring,y,h=.22,out=.2)=>loose(DEEP,PLAIN,()=>k.band(ring,0,k.lengthOf(ring),-.05,out,y-h,y))
-  /** Many-sided pointed roof with a softly spread foot. */
-  const cap=(x,z,r,y0,y1,{n=8,turn=22.5,lip=.4}={})=>{const ring=arc(x,z,r+lip,turn,turn+360,n);cornice(arc(x,z,r,turn,turn+360,n),y0+.02,.25,lip*.6);peak(ring,[x,z],[[0,y0-.06],[.2,y0+(y1-y0)*.12],[.985,y1]]);tip(x,y1-.1,z,1.1)}
-  const tip=(x,y,z,h=1)=>loose('#3e4247',PLAIN,()=>{k.cone(x,z,.13,.05,y-.35,y+h*.3,7);k.cone(x,z,.05,.17,y+h*.28,y+h*.38,8);k.cone(x,z,.17,.04,y+h*.38,y+h*.52,8);k.cone(x,z,.04,.01,y+h*.5,y+h,5)})
+  const {up,peak,cornice,cap,tip}=roofer(k,m,{ink:ROOF,edge:DEEP})
   const small={n:1,w:.72,h:.85,kind:'rect',over:false,sill:false,deep:.45,frame:[RED,.22],bars:[2,2,DEEP]}
   const shutter={n:1,w:.95,h:1.05,kind:'rect',over:false,sill:false,deep:.2,back:'door'}
   const slit=(f,u,y,h=1.1,w=.11)=>[f.at(u),y,'slit',w,h,.5]
