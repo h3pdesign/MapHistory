@@ -63,6 +63,10 @@
 .groupTabs [aria-selected=true]{color:var(--shade);box-shadow:inset 0 -3px var(--shade)}
 .groupTabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 @media(min-width:761px){.groupTabs{flex-wrap:wrap}.groupTabs button{padding:0 9px}}
+/* Sections of one subject under tabs, see tabbed() in start.js. */
+.bundle{overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.bundle .groupTabs{margin-top:4px}
+.bundle section{border:0;border-radius:0}
 .groupTabs span{font-size:12px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
 .wide ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0;padding:16px 20px 20px;list-style:none}
 .wide ul[hidden]{display:none}
@@ -100,7 +104,7 @@
 .engines strong{margin-top:8px;font-size:14px}
 .engines .engineDrawing{aspect-ratio:16/10;border-radius:8px;touch-action:auto}
 .engines .engineDrawing .part{cursor:inherit}
-@media(max-width:700px){.cities3d ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.cities3d ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}.cities3d li{flex:0 0 78%;scroll-snap-align:start}}
 /* Artists at work. The row is dark in both modes, as the gallery it opens. */
 :is(.sectionCards,#art) .feature{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);background:#17130f;border-color:light-dark(#17130f,#3a3128);color:#f3ebdd}
 .feature .show{position:relative}
@@ -201,6 +205,7 @@
 .science p{color:#c9d3cf}
 .science nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px}
 #start .science nav a{color:#eef1ea}
+.science nav .field:before{content:'';display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:3px;background:var(--tone)}
 .science ul{scrollbar-color:#5b7280 transparent}
 .science li img{height:84px;object-position:50% 40%;background:#e9eeeb}
 .science li small{color:#a9bab6}

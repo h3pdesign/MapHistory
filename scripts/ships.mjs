@@ -1,4 +1,4 @@
-// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
+// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/steamships.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
 // Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
 import fs from 'node:fs'
 import {battleOf,battles,loadBattle} from '../src/battles/index.js'
@@ -16,9 +16,9 @@ const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/
 const slug=text=>plain(text).replace(/[ʻ’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const fail=text=>{throw Error(text)}
 
-// The famous liners bring their dated history along: `from` opens it, lines with a date and the sources go there.
+// The famous liners and steamships bring their dated history along: `from` opens it, lines with a date and the sources go there.
 const liners=[],past=lines('data/ship-history.txt')
-for(const line of lines('data/liners.txt')){
+for(const line of [...lines('data/liners.txt'),...lines('data/steamships.txt')]){
   if(line[0]==='@'||/^\d{4}/.test(line))past.push(line)
   else if(line.startsWith('from '))past.push(`= ${liners.findLast(l=>l[0]==='=').slice(8).split(' ')[0]} ${line.slice(5)}`)
   else liners.push(line)

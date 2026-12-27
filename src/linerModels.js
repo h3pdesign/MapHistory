@@ -74,7 +74,8 @@ export function linerModel([L,B],form,extra){
     for(let i=0;i<storeys;i++){
       const y=lift+rise*i/storeys,z=lift+rise*(i+1)/storeys,first=!i&&!under,floor=first?x=>Math.min(deck(x)-.1,z-1):y,h=x=>first?deck(x):y
       const kind=(kinds[n]||'')[i]||(nine||l<20||width<.8?'h':flush&&!n?'p':year<1922?'o':year<1934?'m':'g')
-      if(kind==='h'||kind==='p')kit.using({kind:WINDOWS,colour:tint(colour)},()=>kit.prism(walls,walls,floor,z,{lid:false}))
+      if(kind==='a')painted(o.hull,()=>kit.prism(walls,walls,floor,z,{lid:false})) // armour without windows
+      else if(kind==='h'||kind==='p')kit.using({kind:WINDOWS,colour:tint(colour)},()=>kit.prism(walls,walls,floor,z,{lid:false}))
       else{
         // The wall of the cabins stands back behind the deck, the fore end is plated.
         const inset=kind==='b'?1.7:kind==='r'?Math.min(4.4,B*.15):insetOf(B*width),inner=us.map(d=>[a+d,Math.max(.4,breadth(d,0)-inset)]),cut=kind==='r'?b-Math.max(nose*.5,2):kind==='m'?mix(a,b,.52):kind==='g'?a+back:b-Math.max(nose,5)
@@ -107,6 +108,8 @@ export function linerModel([L,B],form,extra){
     }
     const y=lift+rise+.04;tops.push({a,b,y,w:B*width,breadth:x=>breadth(Math.max(0,Math.min(l,x-a)),0),inset:insetOf(B*width)})
   })
+  // The sloping armoured box of warshipParts.js counts as a house
+  for(const [span,h,lean] of spots(o.casemate)){const [a,b]=span.split('-').map(px),w=x=>wide(x)*.99-lean;tops.push({a:a+lean,b:b-lean,y:deck((a+b)/2)+h,w:w((a+b)/2)*2,breadth:w,inset:0})}
   const roof=x=>tops.findLast(t=>t.a<=x&&t.b>=x)?.y??deck(x),covered=(x,y)=>tops.some(t=>t.y>y+.5&&x>t.a-1&&x<t.b+1)
   // Rails round every deck
   tops.forEach(t=>{const list=steps(Math.max(6,Math.round((t.b-t.a)/8)),u=>mix(t.a+.2,t.b-.1,u));for(const s of [1,-1])rail(list.map(x=>[x,t.y,s*(t.breadth(x)+.1)]));for(const x of [t.a+.2,t.b-.1]){const w=t.breadth(x)+.1;if(w>1)rail([[x,t.y,-w],[x,t.y,w]])}})
@@ -142,11 +145,11 @@ export function linerModel([L,B],form,extra){
       if(!smart)for(let k=1;k<6;k++){const a=k/6;ring(a-.0035,a+.0035,tone(a),1.016)}
       ring(.978,1.004,tone(.99),smart?1.015:1.035);painted('#0c0c0d',()=>{kit.tube(x3(.97),z,r*.95,r*oval*.95,y+h*.86,y+h*1.002,{n:24,lid:false});kit.tube(x3(.88),z,r*.94,r*oval*.94,y+h*.84,y+h*.86,{n:24})})
       // The casing below, with ventilators in its sides
-      painted(o.house||white,()=>{const c=kit.ring(x,z,r+(smart?1.8:.9),r*oval+(smart?1.4:.8),20);kit.prism(c,c,y,y+(smart?2.4:1.7),{lidKind:DECK,lidColour:tint('#a9a392')})})
+      painted(o.house||white,()=>{const c=kit.ring(x,z,r+(smart?1.8:.9),r*oval+(smart?1.4:.8),20);kit.prism(c,c,y,y+Math.min(h*.25,smart?2.4:1.7),{lidKind:DECK,lidColour:tint('#a9a392')})})
       // Steam pipes, whistle with its platform, ladder
       const run=(k,off,q,w,colour)=>painted(colour,()=>kit.spar([x+off,y,z+q],[x3(k)+off,y+h*k,z+q],w,w,6))
       if(!smart||year<1945){run(1.03,r*1.06+.12,0,.1+l*.018,tone(.6));if(year>1860)run(1.01,-r*1.06-.12,.35,.08+l*.012,tone(.6))}
-      if(year>1880&&index<2){const k=.72,u=x3(k)+r*1.02;painted(tone(k),()=>kit.box(u+.45,y+h*k-.3,z,1,.08,1.8));brass(()=>{for(const q of [-.45,.05,.5]){kit.tube(u+.45,z+q,.12,.12,y+h*k-.2,y+h*k+.35,{n:7});kit.tube(u+.45,z+q,.2,.2,y+h*k+.35,y+h*k+1.25,{n:8,taper:.9})}});rail([[u,y+h*k-.2,z-.9],[u+.95,y+h*k-.2,z-.9],[u+.95,y+h*k-.2,z+.9],[u,y+h*k-.2,z+.9]],{high:.9,rows:2})}
+      if(year>1880&&index<2&&h>5){const k=.72,u=x3(k)+r*1.02;painted(tone(k),()=>kit.box(u+.45,y+h*k-.3,z,1,.08,1.8));brass(()=>{for(const q of [-.45,.05,.5]){kit.tube(u+.45,z+q,.12,.12,y+h*k-.2,y+h*k+.35,{n:7});kit.tube(u+.45,z+q,.2,.2,y+h*k+.35,y+h*k+1.25,{n:8,taper:.9})}});rail([[u,y+h*k-.2,z-.9],[u+.95,y+h*k-.2,z-.9],[u+.95,y+h*k-.2,z+.9],[u,y+h*k-.2,z+.9]],{high:.9,rows:2})}
       for(const q of [-.22,.22])kit.line([x-r*.75,y+1.5,z+q+r*oval*.7],[x3(.98)-r*.75,y+h*.98,z+q+r*oval*.7],[.2,.18,.16]);for(let k=4;k<h*2;k++){const e=k/(h*2);kit.line([x3(e)-r*.75,y+h*e,z+r*oval*.7-.22],[x3(e)-r*.75,y+h*e,z+r*oval*.7+.22],[.2,.18,.16])}
       if(spec.disc)painted(spec.disc,()=>{for(const s of [1,-1])kit.spar([x3(.6),y+h*.6,z+s*r*oval*.96],[x3(.6),y+h*.6,z+s*(r*oval+.12)],l*.2,l*.2,20)})
       if(o.cap==='fins')painted(black,()=>{for(const s of [1,-1])for(const e of [0,.35])kit.face([[x-lean-r*1.1,y+h*.93+e,s*r*.4],[x-lean+r*.7,y+h*.99+e,s*r*.4],[x-lean+r*.1,y+h*1.02+e,s*B*.42],[x-lean-r*1.3,y+h*.97+e,s*B*.42]])})
@@ -185,7 +188,7 @@ export function linerModel([L,B],form,extra){
         const far=L*.05,q=x+d*far,z=B*.15;painted(spars,()=>{for(const s of [1,-1])kit.spar([x+d*.5,y+1.4,s*.7],[q,deck(q)+2.4,s*z],r*.55,r*.38,7)});for(const s of [1,-1]){kit.line([q-d*.4,deck(q)+2.5,s*z],on(.42),wire);kit.line([q-d*.4,deck(q)+2.4,s*z],[q-d*.6,deck(q),s*B*.36],rope)}
         painted('#8a7a5e',()=>kit.box(q-d*.6,deck(q),0,.25,2.2,z*2+.5))
       }
-      if(i===masts.length-1&&year>1885){const [u,v]=on(.4);painted(o.house||white,()=>{kit.tube(u+r+.45,0,.75,.6,v,v+1.25,{n:12,lid:false,taper:1.12});kit.tube(u+r+.45,0,.75,.6,v,v+.08,{n:12})});parts.person(u+r+.5,v+.1,0,0,true)}
+      if(i===masts.length-1&&year>1885&&h>12){const [u,v]=on(.4);painted(o.house||white,()=>{kit.tube(u+r+.45,0,.75,.6,v,v+1.25,{n:12,lid:false,taper:1.12});kit.tube(u+r+.45,0,.75,.6,v,v+.08,{n:12})});parts.person(u+r+.5,v+.1,0,0,true)}
       brass(()=>{const [u,v]=on(.68);kit.tube(u+r+.12,0,.2,.2,v,v+.5,{n:8});if(i===0){const [u2,v2]=on(.86);kit.tube(u2+r+.1,0,.18,.18,v2,v2+.45,{n:8})}})
       for(let k=1;k<h-y-2;k+=1.2)kit.line([x-lean*k/(h-y)-r*1.05,y+k,-.22],[x-lean*k/(h-y)-r*1.05,y+k,.22],[.25,.2,.14])
     }
@@ -204,6 +207,7 @@ export function linerModel([L,B],form,extra){
         if(rig!=='y')kit.sheet(10,8,(u,v)=>{const a=[x-.3-(reach-.4)*u,boom+.3+.5*u],b=[x-lean*.6-reach*.72*u,mix(y+(h-y)*.59,y+(h-y)*.7,u)];return [mix(a[0],b[0],v),mix(a[1],b[1],v),Math.sin(u*Math.PI)*Math.sin((.08+v*.86)*Math.PI)*B*.13]},(u,v)=>SAIL(u,1-v))
       },CLOTH)
     }
+    if(o.tripod)painted(spars,()=>{for(const s of [1,-1])kit.spar([x-h*.14,deck(x-h*.14),s*wide(x-h*.14)*.72],on(.58),r*.8,r*.62,9)})
     for(const s of [1,-1]){
       const n=sails?5:4,feet=steps(n-1,u=>{const q=x+L*.004-u*Math.max(2.2,L*.021);return [q,deck(q)+.15,s*(wide(q)-.05)]}).filter(([q,v])=>!covered(q,v)||sails),head=on(sails?.6:.8,s*.12)
       if(feet.length>2)parts.shrouds(feet,head,sails||h<30?.6:1.1);else for(const u of [0,1.2,2.4])kit.line([x-u-.5,y+.2,s*Math.min(4.5,B*.2)],head,rope)
@@ -225,27 +229,28 @@ export function linerModel([L,B],form,extra){
   if(line.length)kit.line(line[0][0],[-L/2+.6,deck(-L*.498)+.5,0],rope)
   // Paddle wheels: place : radius
   for(const [p,r=L*.068] of spots(o.wheels))for(const s of [1,-1]){
-    const x=px(Number(p)),z0=wide(x)-.1,w=B*.27,arc=steps(28,t=>[x+r*1.12*Math.cos(t*Math.PI),r*.42+r*.84*Math.sin(t*Math.PI)]),face=z0+w
-    painted(o.box||black,()=>{for(let i=0;i<28;i++)kit.face([[...arc[i],s*z0],[...arc[i+1],s*z0],[...arc[i+1],s*face],[...arc[i],s*face]],null,[Math.cos((i+.5)/28*Math.PI),Math.sin((i+.5)/28*Math.PI),0]);kit.face(arc.map(([u,v])=>[u,v,s*face]),null,[0,0,s])})
-    painted(gilt,()=>{
+    const x=px(Number(p)),z0=wide(x)-.1,w=B*.27,arc=steps(28,t=>[x+r*1.12*Math.cos(t*Math.PI),r*.42+r*.84*Math.sin(t*Math.PI)]),face=z0+w,bare=o.box==='none'
+    if(!bare)painted(o.box||black,()=>{for(let i=0;i<28;i++)kit.face([[...arc[i],s*z0],[...arc[i+1],s*z0],[...arc[i+1],s*face],[...arc[i],s*face]],null,[Math.cos((i+.5)/28*Math.PI),Math.sin((i+.5)/28*Math.PI),0]);kit.face(arc.map(([u,v])=>[u,v,s*face]),null,[0,0,s])})
+    if(!bare)painted(gilt,()=>{
       for(const k of [1,.93,.36])kit.bar(arc.map(([u,v])=>[x+(u-x)*k,r*.42+(v-r*.42)*k,s*(face+.03)]),k===1?.13:.06,5)
       for(let i=1;i<18;i++){const a=i/18*Math.PI;kit.spar([x+r*.42*Math.cos(a),r*.44+r*.31*Math.sin(a),s*(face+.04)],[x+r*1.03*Math.cos(a),r*.44+r*.77*Math.sin(a),s*(face+.04)],.05,.13,4)}
       kit.ball(x,r*.55,s*(face+.03),r*.2,r*.2,.12,10);for(let i=0;i<9;i++){const a=i/8*Math.PI;kit.spar([x,r*.5,s*(face+.06)],[x+r*.34*Math.cos(a),r*.44+r*.27*Math.sin(a),s*(face+.06)],.05,.03,4)}
     })
     // The guard round the box, the wheel with its floats below
     painted('#8a6a44',()=>{kit.box(x,r*.36,s*(z0+w*.5),r*3,.25,w*1.05);for(const e of [1,-1])kit.spar([x+e*r*1.45,r*.36,s*(z0+w*.9)],[x+e*r*1.45,.4,s*z0],.1,.1,5)},WOOD)
-    painted(o.foot,()=>{for(const k of [.12,.92])for(const g of [.98,.72])kit.bar(steps(20,t=>[x+r*g*Math.cos((t-1)*Math.PI),r*.42+r*g*.92*Math.sin((t-1)*Math.PI),s*(z0+w*k)]),.09,5);for(let i=1;i<12;i++){const a=(i/12-1)*Math.PI;for(const k of [.12,.92])kit.spar([x,r*.42,s*(z0+w*k)],[x+r*Math.cos(a),r*.42+r*.92*Math.sin(a),s*(z0+w*k)],.06,.06,4)}})
-    painted('#8a6a44',()=>{for(let i=1;i<12;i++){const a=(i/12-1)*Math.PI,c=[x+r*.88*Math.cos(a),r*.42+r*.81*Math.sin(a)],d=[Math.cos(a)*r*.12,Math.sin(a)*r*.12];kit.face([[c[0]-d[0],c[1]-d[1],s*(z0+w*.08)],[c[0]+d[0],c[1]+d[1],s*(z0+w*.08)],[c[0]+d[0],c[1]+d[1],s*(z0+w*.95)],[c[0]-d[0],c[1]-d[1],s*(z0+w*.95)]])}},WOOD)
-    rail(arc.slice(6,-6).map(([u,v])=>[u,v,s*(face-.1)]),{high:.9,rows:2})
+    const round=bare?2:1
+    painted(o.foot,()=>{for(const k of [.12,.92])for(const g of [.98,.72])kit.bar(steps(bare?40:20,t=>[x+r*g*Math.cos((t*round-1)*Math.PI),r*.42+r*g*.92*Math.sin((t*round-1)*Math.PI),s*(z0+w*k)]),.09,5);for(let i=1;i<12*round;i++){const a=(i/12-1)*Math.PI;for(const k of [.12,.92])kit.spar([x,r*.42,s*(z0+w*k)],[x+r*Math.cos(a),r*.42+r*.92*Math.sin(a),s*(z0+w*k)],.06,.06,4)}})
+    painted('#8a6a44',()=>{for(let i=1;i<12*round;i++){const a=(i/12-1)*Math.PI,c=[x+r*.88*Math.cos(a),r*.42+r*.81*Math.sin(a)],d=[Math.cos(a)*r*.12,Math.sin(a)*r*.12];kit.face([[c[0]-d[0],c[1]-d[1],s*(z0+w*.08)],[c[0]+d[0],c[1]+d[1],s*(z0+w*.08)],[c[0]+d[0],c[1]+d[1],s*(z0+w*.95)],[c[0]-d[0],c[1]-d[1],s*(z0+w*.95)]])}},WOOD)
+    if(!bare)rail(arc.slice(6,-6).map(([u,v])=>[u,v,s*(face-.1)]),{high:.9,rows:2})
   }
   if(o.wheels&&o.bridge==='none'){const x=px(parseFloat(o.wheels)),y=Number(spots(o.wheels)[0][1]||L*.068)*1.28;painted(white,()=>kit.box(x,y,0,1.7,.12,wide(x)*2+B*.1));for(const e of [-.8,.8])rail([[x+e,y+.12,-wide(x)-B*.04],[x+e,y+.12,wide(x)+B*.04]],{high:.95});parts.person(x,y+.12,B*.12,0,true)}
   // Hatches with their winches, or companions and a wheel on the small old ships
   const bare=(x,room)=>!tops.some(t=>x>t.a-room&&x<t.b+room)&&masts.every(([p])=>Math.abs(px(parseFloat(p))-x)>room*.6)&&(!o.wheels||L<90||Math.abs(x-px(parseFloat(o.wheels)))>room*2)&&funnels.every(([p])=>Math.abs(px(Number(p))-x)>L*.03)
-  for(let q=93,k=0;q>6;q-=year<1885&&L<130?6.5:5.2){const x=px(q),l=L*.026,y=deck(x);if(q>89||q<11||!bare(x,l*.9))continue
+  for(let q=93,k=0;q>6;q-=L<40&&year>1885?17:year<1885&&L<130?6.5:5.2){const x=px(q),l=L*.026,y=deck(x);if(q>89||q<11||!bare(x,l*.9))continue
     if(year<1885&&k++%2)parts.skylight(x,y,Math.min(3.2,l),B*.16,1*size+.2,teak)
     else{parts.hatch(x,y,Math.min(6,Math.max(2,l)),B*.24);if(year>1870&&L>90&&!navy)for(const s of [1,-1])parts.winch(x-l*.95,y,s*B*.2,size)}
   }
-  if(year<1870||tail<6&&L<100){const x=px(7),y=roof(x);painted(teak,()=>{for(const g of [0,.7]){kit.bar(steps(16,t=>[x+g,y+1.05+.72*Math.cos(t*2*Math.PI),.72*Math.sin(t*2*Math.PI)]),.05,5);for(let i=0;i<4;i++){const a=i*Math.PI/4;kit.spar([x+g,y+1.05+.95*Math.cos(a),.95*Math.sin(a)],[x+g,y+1.05-.95*Math.cos(a),-.95*Math.sin(a)],.035,.035,4)}}kit.box(x+.35,y,0,1,.75,.5)},WOOD);parts.person(x+1.2,y,.3,0,true);brass(()=>{kit.tube(x+2.4,0,.22,.22,y,y+1.05,{n:8});kit.ball(x+2.4,y+1.15,0,.22,.2,.22,8)})}
+  if(year<1870||tail<6&&L<100&&L>40){const x=px(7),y=roof(x);painted(teak,()=>{for(const g of [0,.7]){kit.bar(steps(16,t=>[x+g,y+1.05+.72*Math.cos(t*2*Math.PI),.72*Math.sin(t*2*Math.PI)]),.05,5);for(let i=0;i<4;i++){const a=i*Math.PI/4;kit.spar([x+g,y+1.05+.95*Math.cos(a),.95*Math.sin(a)],[x+g,y+1.05-.95*Math.cos(a),-.95*Math.sin(a)],.035,.035,4)}}kit.box(x+.35,y,0,1,.75,.5)},WOOD);parts.person(x+1.2,y,.3,0,true);brass(()=>{kit.tube(x+2.4,0,.22,.22,y,y+1.05,{n:8});kit.ball(x+2.4,y+1.15,0,.22,.2,.22,8)})}
   // Forecastle: windlass, chains, capstans, bollards, breakwater, anchors, crane and staff
   const gear=size*(L>200?1.25:1),front=x=>deck(px(x))
   for(const s of [1,-1]){
