@@ -126,3 +126,6 @@ face Q3656650 .76 .24 .48 # Irene Lekapene
 face Q3695445 .25 .24 .48 # Constantina
 face Q4534213 .49 .45 .28 # Gerberga
 face Q5056642 .62 .35 .32 # Gaudiosa
+face Q31704 .42 .28 .5 # Haakon Sigurdsson, earl of Lade
+face Q334801 .46 .27 .3 # Liuva I
+face Q218878 .42 .4 .35 # Zoltán
