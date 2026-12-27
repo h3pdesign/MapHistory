@@ -239,6 +239,13 @@ rig Three masts, square sails and a lateen mizzen | Drei Masten, Rahsegel und ei
 en Around 1600 the Dutch sailed everywhere: Barentsz into the ice of Novaya Zemlya, Houtman to Java, Van Noort round the world, Le Maire past Cape Horn. Their ships were plain, roomy and cheap to sail.
 de Um 1600 fuhren die Niederländer überallhin: Barentsz ins Eis von Nowaja Semlja, Houtman nach Java, Van Noort um die Welt, Le Maire um Kap Hoorn. Ihre Schiffe waren schlicht, geräumig und mit wenig Leuten zu segeln.
 
+= duyfken | sail | netherlands
+rig Three masts, square sails and one lateen sail | Drei Masten, Rahsegel und ein Lateinersegel
+en The Duyfken, the little dove, was a small ship of about 60 tons. Under Willem Janszoon she reached the north of Australia early in 1606 and charted some 300 kilometres of the coast of Cape York. A replica was launched at Fremantle in 1999.
+de Die Duyfken, das Täubchen, war ein kleines Schiff von etwa 60 Tonnen. Unter Willem Janszoon erreichte sie Anfang 1606 den Norden Australiens und kartierte rund 300 Kilometer der Küste von Kap York. 1999 lief in Fremantle ein Nachbau vom Stapel.
+look Measures of the replica, as no plan of the ship is known. | Maße des Nachbaus, denn ein Plan des Schiffs ist nicht bekannt.
+see https://www.sea.museum/en/whats-on/our-fleet/duyfken Australian National Maritime Museum, Duyfken
+
 = *indiaman | sail | netherlands
 rig Three masts, 24 to 40 guns | Drei Masten, 24 bis 40 Kanonen
 crew 200 to 300 | 200 bis 300
@@ -277,6 +284,15 @@ crew About 400, few of whom survived the voyage | Etwa 400, von denen nur wenige
 fate Broken up in 1769 | 1769 abgewrackt
 en George Anson sailed round the world in the Centurion from 1740 to 1744. Scurvy and storms killed most of the men who had left with his squadron. Off the Philippines he took the treasure ship from Acapulco with more than a million pieces of eight.
 de George Anson umsegelte mit der Centurion von 1740 bis 1744 die Erde. Skorbut und Stürme töteten die meisten Männer seines Geschwaders. Vor den Philippinen nahm er das Schatzschiff aus Acapulco mit mehr als einer Million Silberpesos.
+
+= stgabriel | small | russia
+built 1728 | Lower Kamchatka | Untere Kamtschatka
+rig Mainmast with square sails, small mizzen | Großmast mit Rahsegeln, kleiner Besan
+crew 44 | 44
+en Bering’s men built the St Gabriel on the Kamchatka river, with ropes and iron hauled across Siberia. In summer 1728 she sailed through the strait between Asia and America. Fog hid the American shore. In 1732 Gvozdev reached Alaska in her.
+de Berings Leute bauten die St. Gabriel am Fluss Kamtschatka, mit Tauen und Eisen, die sie durch Sibirien geschleppt hatten. Im Sommer 1728 fuhr sie durch die Meerenge zwischen Asien und Amerika. Nebel verbarg das amerikanische Ufer. 1732 erreichte Gwosdew mit ihr Alaska.
+unsure part
+see https://runeberg.org/vjberingen/0051.html Peter Lauridsen, Vitus Bering
 
 = packet | small | russia
 built 1740 | Okhotsk | Ochotsk
@@ -807,6 +823,15 @@ crew About 105 | Etwa 105
 fate Museum ship in Groton | Museumsschiff in Groton
 en The first submarine with a nuclear engine could stay under water for weeks. On 3 August 1958 she passed under the ice at the North Pole, the first ship ever to reach it.
 de Das erste Unterseeboot mit Kernantrieb konnte wochenlang unter Wasser bleiben. Am 3. August 1958 fuhr es unter dem Eis am Nordpol hindurch, als erstes Schiff überhaupt.
+
+= triton | steam | usa
+built 1959 | Groton, Connecticut | Groton, Connecticut
+rig Two nuclear reactors and steam turbines | Zwei Kernreaktoren und Dampfturbinen
+crew 159 by design | 159 nach Entwurf
+fate Out of service in 1969, later broken up | 1969 außer Dienst, später abgewrackt
+en From February to May 1960 the Triton sailed round the world under water, on the track of Magellan. Captain Edward Beach started and ended the circle at the rocks of St Peter and St Paul in the Atlantic. She was built to watch the sky with a large radar.
+de Von Februar bis Mai 1960 fuhr die Triton unter Wasser um die Welt, auf der Bahn Magellans. Kapitän Edward Beach begann und schloss den Kreis bei den Felsen von St. Peter und St. Paul im Atlantik. Gebaut war sie, um mit einem großen Radar den Himmel zu überwachen.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/t/triton-v.html US Navy, Dictionary of American Naval Fighting Ships, Triton
 
 = trieste | boat | usa
 built 1953 | Castellammare di Stabia | Castellammare di Stabia
@@ -2650,14 +2675,6 @@ de Lübeck legte das große Kriegsschiff 1565 für seinen Krieg gegen Schweden a
 look The ship measured 78.3 metres over all with her long beak. The hull of 62 metres and the number of masts are estimates. | Über alles maß das Schiff mit dem langen Galion 78,3 Meter. Der Rumpf von 62 Metern und die Zahl der Masten sind geschätzt.
 see https://www.arbeitskreis-historischer-schiffbau.de/mitglieder/modelle/adler-von-luebeck/ Arbeitskreis historischer Schiffbau, Adler von Lübeck
 unsure part
-
-= find:duyfken | sail | netherlands | 1606
-name Duyfken | Duyfken
-rig Three masts, square sails and one lateen sail | Drei Masten, Rahsegel und ein Lateinersegel
-en The Duyfken, the little dove, was a small ship of about 60 tons. Under Willem Janszoon she reached the north of Australia early in 1606 and charted some 300 kilometres of the coast of Cape York. A replica was launched at Fremantle in 1999.
-de Die Duyfken, das Täubchen, war ein kleines Schiff von etwa 60 Tonnen. Unter Willem Janszoon erreichte sie Anfang 1606 den Norden Australiens und kartierte rund 300 Kilometer der Küste von Kap York. 1999 lief in Fremantle ein Nachbau vom Stapel.
-look Measures of the replica, as no plan of the ship is known. | Maße des Nachbaus, denn ein Plan des Schiffs ist nicht bekannt.
-see https://www.sea.museum/en/whats-on/our-fleet/duyfken Australian National Maritime Museum, Duyfken
 
 = find:mayflower | sail | england | 1620
 name Mayflower | Mayflower

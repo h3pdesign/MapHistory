@@ -31,6 +31,7 @@ const holds={
       throw:{r:[[-.2,1.48,.36],[-.17,1.74,.32]],l:[[.1,1.25,-.28],[.28,1.18,-.24]],w:[[-.17,1.74,.32],[.2,1.86,.28]]},
       low:{r:[[-.15,1.18,.27],[.05,1.0,.27]],l:[[.03,1.17,-.26],[.2,1.12,-.2]],w:[[.05,1.0,.27],[.4,1.04,.25]]},
       pike:{r:[[-.17,1.2,.26],[-.02,1.04,.17]],l:[[.08,1.14,-.25],[.36,1.1,-.06]],w:[[-.02,1.04,.17],[.36,1.09,.1]]},
+      twohand:{r:[[-.03,1.5,.33],[.0,1.8,.19]],l:[[.19,1.4,-.2],[.2,1.61,.03]],w:[[.21,1.6,.04],[.0,1.81,.18]]},
       couch:{r:[[-.15,1.22,.3],[.09,1.14,.28]],l:[[.03,1.18,-.25],[.24,1.09,-.1]],w:[[.09,1.14,.28],[.6,1.13,.25]]},
       raise:{r:[[.03,1.55,.34],[.0,1.84,.28]],l:[[.03,1.18,-.25],[.24,1.09,-.1]],w:[[.0,1.84,.28],[.13,2.12,.27]]},
       carry:{r:[[-.06,1.17,.28],[.18,1.11,.25]],l:[[.03,1.18,-.25],[.24,1.09,-.1]],w:[[.18,1.11,.25],[.2,1.4,.24]]},
@@ -44,10 +45,13 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
   // Thin plates need no round edges.
   const pad=(centre,size,look,turn,r)=>Math.min(...size)<.012?box(centre,size,look,turn):k.pad(centre,size,look,turn,r)
   P.legs.forEach((leg,side)=>{
-    const mail=boots[1]==='mail'||boots[1]==='scale',look=bare?flesh:breeches,[h,n,f]=leg,out=side?-1:1,shin=q=>mix(n,f,q),kneeling=pose==='kneel'&&side===0,seat=riding?[h[0]-.03,h[1]-.01,h[2]*.4]:[h[0]-.01,h[1]+.085,h[2]*.55],behind=Math.PI/2
-    const creased=(bend,much,many)=>limbCreases(seed*2+side,bend,behind,much,many),calf=(u,w)=>.009*bell(u,.62,.09)*Math.max(0,Math.sin(w))+.004*bell(u,.45,.03)*Math.max(0,-Math.sin(w))**3-.003*bell(u,.5,.03)*Math.max(0,-Math.sin(w))
-    if(bare&&!o.greaves&&!o.gaiters)tube([h,mix(h,n,.55),n,shin(.3),shin(.62),f],[[.094,.1],[.076,.084],[.055,.058],[.05,.056],[.041,.044],[.032,.036]],flesh,{n:18,steps:5,relief:calf})
-    else if(!o.gaiters&&!o.high&&!o.greaves&&!o.puttees){
+    const mail=boots[1]==='mail'||boots[1]==='scale'||!!o.harness,look=bare?flesh:breeches,[h,n,f]=leg,out=side?-1:1,shin=q=>mix(n,f,q),kneeling=pose==='kneel'&&side===0,seat=riding?[h[0]-.03,h[1]-.01,h[2]*.4]:[h[0]-.01,h[1]+.085,h[2]*.55],behind=Math.PI/2
+    const creased=(bend,much,many)=>o.harness?undefined:limbCreases(seed*2+side,bend,behind,much,many),calf=(u,w)=>.009*bell(u,.62,.09)*Math.max(0,Math.sin(w))+.004*bell(u,.45,.03)*Math.max(0,-Math.sin(w))**3-.003*bell(u,.5,.03)*Math.max(0,-Math.sin(w))
+    if(bare&&!o.greaves&&!o.gaiters&&!(o.high&&!riding))tube([h,mix(h,n,.55),n,shin(.3),shin(.62),f],[[.094,.1],[.076,.084],[.055,.058],[.05,.056],[.041,.044],[.032,.036]],flesh,{n:18,steps:5,relief:calf})
+    else if(o.hose){
+      // Close hose of wool, one for each leg
+      tube([seat,h,mix(h,n,.5),n,shin(.35),shin(.7),f],[[.06,.06],[.096,.102],[.078,.084],[.06,.064],[.057,.064],[.046,.05],[.043,.048]],look,{n:18,steps:7,relief:creased(.42,.0025,10)})
+    }else if(!o.gaiters&&!o.high&&!o.greaves&&!o.puttees&&!o.stockings){
       // Trousers that fall on the shoe
       tube([seat,h,mix(h,n,.5),n,shin(.45),shin(.85),shin(1.02)],[[.06,.06],[.1,.106],[.087,.094],[.073,.08],[.069,.076],[.064,.072],[.066,.076]],look,{n:18,steps:7,relief:creased(.42,.007,15)})
       if(!mail)tube([h,n,shin(1)].map((p,i)=>[p[0],p[1],p[2]+out*[.1,.0745,.0655][i]]),[.0016,.0016,.0016],look,{n:4,steps:4})
@@ -67,10 +71,11 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
         for(let i=0;i<(o.leggings?7:11);i++){const t=o.leggings?.2+i*.105:-.05+i*.092,q=t<0?mix(n,h,-t):shin(t),w=t<.35?.0675-(t>0?t*.018:0):.0615-(t-.35)*.04;ball([q[0]+.004,q[1],q[2]+out*w],o.leggings?.0042:.0058,brass,{n:6})}
         tube([[f[0]+.028,f[1]+.02,f[2]],[f[0]+.07,f[1]-.024,f[2]],[f[0]+.105,f[1]-.05,f[2]]],[[.04,.02],[.04,.014],[.032,.004]],cloth(o.gaiters),{n:9,steps:3})
       }else{
-        const cavalry=riding&&!mail,topAt=mix(n,h,cavalry?.2:.1)
+        const boots=o.stockings?cloth(o.stockings):o.boots||black,cavalry=riding&&!mail,topAt=mix(n,h,cavalry?.2:.1)
         tube([cavalry?mix(n,h,.12):shin(.03),n,shin(.35),shin(.72),f].slice(cavalry?0:1),[[.084,.092],[.074,.08],[.064,.073],[.052,.057],[.05,.055]].slice(cavalry?0:1),boots,{n:18,steps:7,relief:mail?undefined:creased(.86,.0055,8)});if(cavalry)tube([mix(n,h,.05),topAt],[[.079,.087],[.09,.099]],boots,{n:18,steps:2});else if(!mail)tube([shin(-.02),shin(.03)],[[.076,.082],[.075,.081]],boots,{n:16,steps:1})
       }
     }
+    if(o.harness){ball(n,[.074,.07,.07],steel,{n:16});tube([mix(n,h,.16),mix(n,h,.1)],[[.09,.096],[.086,.092]],steel,{n:16,steps:1});at([n[0]+.01,n[1],n[2]+.062*out],[0,0,0],()=>turned([[0,.05],[.004,.055],[.014,.02],[.02,0]],steel,{turn:[0,-Math.PI/2*out,0],n:18}))}
     if(o.tails)for(let i=0;i<11;i++){const a=i/11*TAU,q=shin(.08);tube([[q[0]+.05*Math.cos(a),q[1],q[2]+.055*Math.sin(a)],[q[0]+.08*Math.cos(a),q[1]-.1,q[2]+.085*Math.sin(a)],[q[0]+.075*Math.cos(a),q[1]-.24,q[2]+.08*Math.sin(a)]],[.014,.019,.003],[o.tails,'fur'],{n:6,steps:3})}
     const back=side===0&&(pose==='charge'||pose==='step'),turn=kneeling?-1.05:back?-.2:0,place=kneeling?[f[0]-.02,.17,f[2]]:[f[0],riding?f[1]:Math.max(back?.135:.116,f[1]),f[2]]
     if(kneeling&&!bare)tube([shin(.8),place],[[.05,.05],[.045,.045]],o.high?boots:o.gaiters?cloth(o.gaiters):o.puttees?cloth(o.puttees):look,{n:12,steps:2})
@@ -129,8 +134,8 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
     if(o.phalerae){for(const h of [1.32,1.22,1.12])strap([-.95,-.4,0,.4,.95].map(a=>[h,a]),.018,hide,{d:.009});sided(s=>strap([[1.46,1.1*s],[1.36,.55*s],[1.2,.46*s],[1.06,.5*s]],.018,hide,{d:.01}));for(const h of [1.32,1.22,1.12])for(const a of [-.46,0,.46])stand(h,a,()=>{turned([[0,.027],[.004,.027],[.006,.021],[.004,.018],[.009,.01],[.011,0]],a?['#c9ccd0','metal']:['#d9b04a','metal'],{n:16})},.013);sided(s=>ring(on(1.415,.5*s,.018),.026,.0055,['#d9b04a','metal'],[0,Math.PI/2-.5*s,0],18))}
     if(o.pectoral){sided(s=>{strap([[1.38,.5*s],[1.45,.95*s],[1.475,1.57*s],[1.4,2.5*s],[1.3,2.95*s]],.026,hide)});strap([[1.24,.6],[1.23,1.57],[1.24,3.14],[1.23,4.71],[1.24,TAU-.6]],.026,hide);patch([[1.4,-.56,.56],[1.3,-.6,.6],[1.2,-.62,.62]],bronze,{d:.008,thick:.004,n:6,fold:false});for(const q of [.052,.036])ring(on(1.3,0,.0125),q,.0032,bronze,[0,Math.PI/2,0],24);stand(1.3,0,()=>turned([[0,.016],[.009,.01],[.011,0]],bronze,{n:12}),.011);for(const h of [1.382,1.218])for(const s of [-1,1])button(h,.5*s,.007,bronze,.012)}
     if(o.cuirass){
-      const shape=(h,q)=>{const t=(h-1)/.42,a=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));return .014+.02*Math.sin(Math.max(0,t)*2.3)+(Math.cos(q)>0?.012*bell(a,0,.14)*bell(h,1.17,.16):-.006*bell(a,Math.PI,.1))};g.body(steel,.99,1.43,{fold:false,relief:shape,n:52,step:.02});const at2=(h,a)=>shape(h,a)+.0015;for(const h of [1.004,1.415])for(let i=0;i<26;i++){const a=i/26*TAU;button(h,a,.0062,brass,at2(h,a))}
-      patch([[.998,0,TAU*.999],[.975,0,TAU*.999]],cloth('#a02a26'),{d:.016,thick:.006,n:40,fold:false});sided(s=>{strap([[1.36,.6*s],[1.43,.85*s],[1.478,1.5*s],[1.43,2.35*s]],.036,brass,{d:.036,thick:.005});for(let i=0;i<7;i++)button(1.37+i*.0155,(.62+i*.1)*s,.0068,brass,.042);button(1.36,.6*s,.014,brass,.04)});strap([0,1.57,3.14,4.71,TAU].map(a=>[1.055,a]),.022,hide,{d:.034,steps:8});stand(1.055,.04,()=>ring([0,0,0],.012,.0028,brass,[0,Math.PI/2,0],12),.047)
+      const shape=(h,q)=>{const t=(h-1)/.42,a=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));return .014+.02*Math.sin(Math.max(0,t)*2.3)+(Math.cos(q)>0?.012*bell(a,0,.14)*bell(h,1.17,.16):-.006*bell(a,Math.PI,.1))};g.body(steel,.99,1.43,{fold:false,relief:shape,n:52,step:.02});const at2=(h,a)=>shape(h,a)+.0015;for(const h of [1.004,1.415])for(let i=0;i<26;i++){const a=i/26*TAU;button(h,a,.0062,o.harness?steel:brass,at2(h,a))}
+      if(!o.harness)patch([[.998,0,TAU*.999],[.975,0,TAU*.999]],cloth('#a02a26'),{d:.016,thick:.006,n:40,fold:false});sided(s=>{strap([[1.36,.6*s],[1.43,.85*s],[1.478,1.5*s],[1.43,2.35*s]],.036,o.harness?hide:brass,{d:.036,thick:.005});for(let i=0;i<7;i++)button(1.37+i*.0155,(.62+i*.1)*s,o.harness?.003:.0068,brass,.042);button(1.36,.6*s,.014,brass,.04)});strap([0,1.57,3.14,4.71,TAU].map(a=>[1.055,a]),.022,hide,{d:.034,steps:8});stand(1.055,.04,()=>ring([0,0,0],.012,.0028,brass,[0,Math.PI/2,0],12),.047)
     }
     // Seams, lapels, buttons, lace and pockets of a coat
     const sewn=!armour&&!o.cuirass&&!tunic
@@ -199,6 +204,17 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
       sided(s=>{for(let i=0;i<5;i++){at([0,1.43-i*.06,(.215+i*.016)*s],[-.22*s,0,0],()=>{pad([0,0,0],[.27,.056,.012],look,[],.004);box([0,-.02,.0075*s],[.26,.006,.002],lace)})}strap([[1.36,.5*s],[1.44,.8*s],[1.478,1.5*s],[1.43,2.3*s]],.05,look,{d:.018})})
       for(const a of [0,1.57,3.14,4.71])for(let i=0;i<4;i++){const h=.975-i*.062;patch([[h,a-.62,a+.62],[h-.058,a-.66,a+.66]],look,{d:.03+i*.012,thick:.006,n:7,fold:false});patch([[h-.04,a-.6,a+.6],[h-.047,a-.6,a+.6]],lace,{d:.0375+i*.012,thick:.0015,n:7,fold:false})}
       strap([[1.0,0],[1.0,1.57],[1.0,3.14],[1.0,4.71],[1.0,TAU]],.03,cloth(o.sash||'#e9e5da'),{d:.028,steps:7})}
+    // Quilted cotton, sewn in lozenges
+    if(o.quilted)for(let i=0;i<22;i++)for(const s of [-1,1])seam([[1.44,i/22*TAU],[(1.44+hem)/2,i/22*TAU+s*.57],[hem+.03,i/22*TAU+s*1.14]],coat,.0026,.002)
+    // Woven stripes and discs on a late Roman tunic
+    if(o.woven){const c=cloth(o.woven);sided(s=>{for(const f of [0,Math.PI])strap([[1.46,f+.5*s],[1.3,f+.3*s],[1.1,f+.28*s]],.016,c,{d:.003,thick:.001});for(const f of [.42,Math.PI-.42]){const p=hem+.1;stand(p,f*s,()=>{turned([[0,.045],[.0025,.045],[.0025,0]],c,{n:20});ring([.003,0,0],.03,.003,coat,[0,Math.PI/2,0],18)},.004)}})}
+    // The stiff front of an Egyptian kilt; a cross sewn on the breast; loops with cartridges; a rig for magazines; a flak jacket
+    if(o.apronCloth)patch([[.985,-.3,.3],[hem+.08,-.26,.26],[hem-.03,-.06,.06]],cloth(o.apronCloth),{d:.018,thick:.006,n:6,steps:3})
+    if(o.chestCross){const c=cloth(o.chestCross);patch([[1.4,-.1,.1],[1.12,-.1,.1]],c,{d:o.cuirass?.05:.012,thick:.002,n:2,fold:false});patch([[1.3,-.36,.36],[1.245,-.36,.36]],c,{d:o.cuirass?.05:.0125,thick:.002,n:6,fold:false})}
+    if(o.cartridges)for(const s of o.cartridges===2?[-1,1]:[1]){over(s,hide,.05,.008);for(const [a,b] of [[[1.15,-.4*s],[1.3,.33*s]],[[1.3,.33*s],[1.42,.9*s]]])for(let i=0;i<9;i++){const t=(i+.5)/9,h=a[0]+(b[0]-a[0])*t,q=a[1]+(b[1]-a[1])*t,p=on(h,q,.018);bar([p[0]-.002,p[1]-.022,p[2]-.012*s],[p[0]+.002,p[1]+.026,p[2]+.014*s],.0052,brass,.0045,6)}}
+    if(o.flak){const c=cloth(o.flak);g.body(c,1.0,1.47,{d:.024,fold:false,relief:(h,a)=>.002*Math.sin(h*42),n:44,step:.03});seam([[1.46,.0],[1.2,.0],[1.0,.0]],c,.004,.027);sided(s=>{patch([[1.25,.32*s,.85*s],[1.1,.32*s,.85*s]],c,{d:.03,thick:.008,n:4,fold:false});strap([[1.36,.6*s],[1.44,.9*s],[1.478,1.5*s],[1.43,2.3*s]],.085,c,{d:.02,thick:.012})})}
+    if(o.belted){over(-1,cloth('#4a4632'),.03,.034);for(let i=0;i<26;i++){const t=i/25,h=1.42-.36*t,q=-.9+1.7*t,p=on(h,q,.046);bar([p[0]-.004,p[1]-.016,p[2]-.024],[p[0]+.004,p[1]+.016,p[2]+.024],.0055,brass,.003,6)}}
+    if(o.rig){const c=cloth(o.rig);strap([-1.3,-.6,0,.6,1.3].map(a=>[1.2,a]),.15,c,{d:.012,thick:.006});for(let i=-1.5;i<2;i++)stand(1.2,i*.36,()=>{pad([.024,0,0],[.036,.17,.062],c,[],.01);pad([.028,.05,0],[.036,.07,.066],c,[],.008);bar([.047,.025,-.008],[.047,.025,.008],.004,['#7a5a36','wood'],.004,6)},.014);sided(s=>strap([[1.28,.95*s],[1.4,1.05*s],[1.478,1.5*s],[1.4,2.4*s],[1.22,2.95*s]],.026,c,{d:.012}))}
     // Two frames of eagle feathers rise behind a Polish hussar.
     if(o.badgeCross){const c=cloth(o.badgeCross);patch([[1.37,-.5,-.36],[1.25,-.5,-.36]],c,{d:.02,thick:.002,n:2,fold:false});patch([[1.325,-.68,-.18],[1.3,-.68,-.18]],c,{d:.021,thick:.002,n:5,fold:false})}
     if(o.pinions)sided(s=>{const rod=Array.from({length:9},(_,i)=>{const t=i/8;return [-.2-.16*Math.sin(t*2.2)+.3*t*t,1.0+1.12*t,(.1+.03*t)*s]});tube(rod,Array(9).fill([.014,.011]),['#a02a26','paint'],{n:7,steps:2});for(let i=0;i<26;i++){const t=.16+i/25*.84,j=Math.min(7,Math.floor(t*8)),p=mix(rod[j],rod[j+1],t*8-j),a=.35+t*1.15;tube([p,[p[0]-.11*Math.cos(a-.6),p[1]+.11*Math.sin(a-.6),p[2]+.008*s],[p[0]-.2*Math.cos(a-.5),p[1]+.2*Math.sin(a-.5)-.01,p[2]+.016*s]],[[.003,.002],[.017,.002],[.006,.001]],[i%2?'#e9e5da':'#cfc8b8','fur'],{n:5,steps:3,across:[0,1,0]})}})
@@ -216,7 +232,7 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
     // Arms: the hands go where the weapon needs them.
     const hold=o.free?{...holds[o.hold],l:[[-.01,1.16,-.27],[.07,.93,-.235]]}:holds[o.hold||'shoulder'],[start,end]=hold.w,line=end.map((v,i)=>v-start[i]),reach=Math.hypot(...line)
     // What the weapon does in a fight. Who marches with it upright does nothing.
-    const busy=!['carry','upright','shoulder'].includes(o.hold||'shoulder'),act=['sword','sabre','straight','kukri','staff','axe','katana'].includes(o.arms)?'swing':o.arms==='eagle'||busy&&['spear','sarissa','lance','pike','iklwa','longpike','kopia'].includes(o.arms)?'thrust':busy&&['javelin','pilum','stickgrenade','sling'].includes(o.arms)?'cast':null
+    const busy=!['carry','upright','shoulder'].includes(o.hold||'shoulder'),act=['sword','sabre','straight','kukri','staff','axe','katana','khopesh','longsword','falx','macuahuitl'].includes(o.arms)||o.hold==='twohand'?'swing':o.arms==='eagle'||busy&&['spear','sarissa','lance','pike','iklwa','longpike','kopia','halberd','poleaxe'].includes(o.arms)?'thrust':busy&&['javelin','dart','pilum','stickgrenade','sling'].includes(o.arms)?'cast':null
     const bowed=['bow','longbow','horsebow','yumi'].includes(o.arms),arm=(side,[e,h])=>{
       const top=[0,1.43,.09*side],s=[0,1.395,.168*side],bareArm=o.sleeves==='bare',look=bareArm?flesh:cloth(o.sleeves||o.coat),inner=Math.PI/2,creased=limbCreases(seed*3+side+5,.56,inner,o.modern?.0085:.007,15),short=o.half?limbCreases(seed+side,.6,inner,.005,9):null,rounded=(u,w)=>.005*bell(u,.42,.08)*Math.abs(Math.cos(w))+.004*bell(u,.2,.08)
       if(bareArm||o.half)tube([top,s,mix(s,e,.55),e,mix(e,h,.3),mix(e,h,.93)],[[.036,.045],[.056,.06],[.05,.053],[.04,.042],[.043,.044],[.026,.022]],flesh,{n:16,steps:5,relief:rounded})
@@ -224,19 +240,23 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
       if(tunic&&bareArm&&!o.pteruges)tube([top,s,mix(s,e,.2),mix(s,e,.185)],[[.04,.049],[.063,.067],[.066,.07],[.056,.059]],cloth(o.coat),{n:18,steps:4})
       if(o.half)tube([top,s,mix(s,e,.55),mix(s,e,.8),mix(s,e,.78)],[[.042,.05],[.064,.067],[.068,.071],[.074,.078],[.06,.063]],look,{n:18,steps:5,relief:(u,w)=>short(u,w)+.004*u*Math.sin(w*5+seed)})
       if(!bareArm&&!o.half){
-        tube([top,s,mix(s,e,.5),e,mix(e,h,.45),mix(e,h,.89)],[[.04,.048],[.06,.065],[.058,.062],[.05,.053],[.045,.048],[.0385,.041]],look,{n:18,steps:8,relief:(u,w)=>creased(u,w)*Math.min(1,u*5)})
+        tube([top,s,mix(s,e,.5),e,mix(e,h,.45),mix(e,h,.89)],[[.04,.048],[.06,.065],[.058,.062],[.05,.053],[.045,.048],[.0385,.041]],look,{n:18,steps:8,relief:o.harness?undefined:(u,w)=>creased(u,w)*Math.min(1,u*5)})
         if(o.cuffs){const wide=cut==='open'?1.12:1,c0=mix(e,h,cut==='open'?.52:.66),c1=mix(e,h,.915);tube([c0,mix(c0,c1,.08),c1,mix(e,h,.905)],[[.05,.052],[.053*wide,.056*wide],[.0505*wide,.053*wide],[.037,.039]],cloth(o.cuffs),{n:18,steps:2});if(!riding||o.buttons)for(let i=0;i<3;i++){const q=mix(e,h,cut==='open'?.62+i*.1:.72+i*.075);ball([q[0],q[1],q[2]+(.0535*wide-(cut==='open'?0:.001))*side],[.007,.007,.0035],buttonLook,{n:7})}}
         else if(!mail)tube([mix(e,h,.83),mix(e,h,.905)],[.0425,.0415],look,{n:16,steps:1})
       }
+      if(o.harness){ball(e,[.056,.056,.05],steel,{n:14});at([e[0],e[1],e[2]+.05*side],[0,0,0],()=>turned([[0,.045],[.004,.05],[.012,.02],[.016,0]],steel,{turn:[0,-Math.PI/2*side,0],n:18}));const g=mix(e,h,.72);tube([g,mix(e,h,.93)],[[.054,.056],[.038,.04]],steel,{n:16,steps:2})}
       if(o.slashes){const c=cloth(o.slashes);for(const [p,q,r] of [[s,e,.078],[e,h,.062]]){const at1=mix(p,q,.15),at3=mix(p,q,p===s?.92:.7);tube([at1,mix(p,q,.5),at3],[[r*.8,r*.8],[r,r],[r*.72,r*.72]],look,{n:20,steps:5,relief:(u,w)=>.004*Math.cos(w*8)});k.frame(at1,q.map((v,i)=>v-p[i]),[0,1,0],()=>{const l=Math.hypot(...at3.map((v,i)=>v-at1[i]));for(let i=0;i<8;i++){const a=i/8*TAU+.39,P=(x,d)=>[x*l,d*Math.cos(a),d*Math.sin(a)];tube([P(.12,r*.84),P(.5,r*1.03),P(.88,r*.78)],[.003,.009,.003],c,{n:6,steps:4})}})}}
       if(o.tails){const m=mix(s,e,.8);for(let i=0;i<9;i++){const a=i/9*TAU;tube([[m[0]+.045*Math.cos(a),m[1],m[2]+.045*Math.sin(a)],[m[0]+.075*Math.cos(a),m[1]-.07,m[2]+.075*Math.sin(a)],[m[0]+.07*Math.cos(a),m[1]-.17,m[2]+.07*Math.sin(a)]],[.012,.016,.003],[o.tails,'fur'],{n:6,steps:3})}}
       const along=h.reduce((v,q,i)=>v+(q-start[i])*line[i],0)/reach,off=Math.hypot(...h.map((q,i)=>q-start[i]-line[i]/reach*along)),armed=o.arms&&off<.075&&along>-.1,holding=bowed||o.arms==='sling'&&side>0?[0,1,0]:armed?line:side<0&&o.shield?[0,1,0]:side<0&&riding?[0,.2,1]:null
-      hand(k,armed&&!bowed?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','iklwa','axe','katana','longpike','kopia','staff','eagle'].includes(o.arms)?.014:o.arms==='javelin'?.01:.019)
+      hand(k,armed&&!bowed?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','iklwa','axe','katana','longpike','kopia','staff','eagle','khopesh','longsword','falx','halberd','poleaxe','macuahuitl'].includes(o.arms)?.014:o.arms==='javelin'||o.arms==='dart'?.01:.019)
     }
-    const fight=()=>{arm(1,hold.r);if(o.arms)weapon(k,o.arms,start,end,o.sling&&strapLook(o.sling),act)}
-    arm(-1,hold.l)
+    const both=o.hold==='twohand',fight=()=>{arm(1,hold.r);if(both)arm(-1,hold.l);if(o.arms)weapon(k,o.arms,start,end,o.sling&&strapLook(o.sling),act)}
+    if(!both)arm(-1,hold.l)
     if(act==='swing'||act==='cast')k.swings([0,1.395,.168],hold.r[1][1]>1.4?-1.25:o.arms==='staff'?-.5:.9,act==='cast',fight);else fight()
     if(o.spare)for(let i=0;i<o.spare;i++)bar([hold.l[1][0]-.03,hold.l[1][1]-.5,hold.l[1][2]+.05+i*.02],[hold.l[1][0]+.05+i*.03,hold.l[1][1]+.75,hold.l[1][2]+.03+i*.03],.008,ash,.008,6)
+    // Full plate: knees and elbows with their wings, shoulders and hoops below the waist
+    if(o.harness){sided(s=>{for(let i=0;i<4;i++)tube([[.075-i*.004,1.455-i*.036,(.13+i*.024)*s],[0,1.478-i*.036,(.17+i*.024)*s],[-.085+i*.004,1.455-i*.036,(.13+i*.024)*s]],[[.012,.028],[.02,.03],[.012,.028]],steel,{n:10,steps:4,across:[0,.7,-.7*s]})})
+      for(let i=0;i<5;i++){const h=.985-i*.045;patch([[h,0,TAU*.999],[h-.052,0,TAU*.999]],steel,{d:.018+i*.007,thick:.004,n:40,fold:false})}}
     if(o.pavise)shield(k,'gerrhon',{shieldColour:o.pavise,mark:o.pavise},[.62,.62,-.12],[0,0,-.06])
     if(o.shield)shield(k,o.shield,o,[hold.l[1][0]+(o.shield==='round'?.06:-.03),hold.l[1][1]+(o.shieldUp??.02),hold.l[1][2]],[0,o.shieldTurn??.35,0])
     if(o.slungShield)at([-.2,1.2,0],[0,Math.PI,0],()=>shield(k,o.slungShield,o,[0,0,0],[0,0,0]))
