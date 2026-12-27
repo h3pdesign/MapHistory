@@ -22,6 +22,8 @@ async function worker(){
   for(let id;id=todo.shift();){
     const {url,w,h}=await page.evaluate(async id=>{
       const {animalStage}=await import('/src/biology/animalStage.js'),W=1100,H=900,stage=animalStage(document.querySelector('#host'),{id,still:true,ground:false})
+      // The stage takes the size of its host a moment later. Before that the picture would be blurred.
+      await new Promise(done=>setTimeout(done,250))
       stage.paint(.7,stage.info.sea||stage.info.air?.6:0)
       const all=Object.assign(document.createElement('canvas'),{width:W,height:H}),c=all.getContext('2d',{willReadFrequently:true})
       c.drawImage(stage.canvas,0,0,W,H);stage.dispose()
