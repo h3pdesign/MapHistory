@@ -15,7 +15,8 @@ True to the original: each front drawn after photographs, window by window, with
    Castles in Switzerland: `office:'ch'` reads ground, trees, ways and the houses around from swisstopo. The castle itself is drawn by hand in `more`; its measured roofs are in swissBUILDINGS3D 3.0, a geodatabase to download by map sheet. `chillon.js` is the example.
    Castles in Czechia: `office:'cz'` reads the same from ČÚZK. Its surface model of half a metre shows every roof and wall, so the castle is drawn after it by hand; `karlstejn.js` is the example.
    Castles in Austria: `office:'at'` reads ground, trees and surface from the laser scan of BEV (one metre, whole country); roofs and walls are drawn by hand after its surface model. `hochosterwitz.js` is the example.
-4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves. `parts(k,m)` in `src/castles/palace.js` adds what palaces need: pilasters, columns, groups of figures, masks, railings and long beams.
+   Castles in South Tyrol: `office:'bz'` reads ground, trees and surface from the province's laser survey of half a metre (CC0); `tyrol.js` is the example.
+4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves. `parts(k,m)` in `src/castles/palace.js` adds what palaces need: pilasters, columns, groups of figures, masks, railings and long beams. Plastered palaces of the 18th century (framed windows under a shallow arch, strips, mansard roofs with dormers, scrolled railings, arms) share `src/castles/electors.js`; `src/castles/engers.js` is the example.
 5. **Compare** views from every side with photographs, and correct.
 6. **Pictures.** `node scripts/castle-pictures.mjs <id>` draws the view, the small castle on the map and the castle on its table in the museum; then the line in the list; then `node --test src/castles.test.js`.
 
@@ -24,7 +25,7 @@ True to the original: each front drawn after photographs, window by window, with
 The Museum of castles and palaces (Museum der Burgen und Schlösser), `#castles`, shows them in halls (`src/castles/halls.js`). A new one finds its hall by itself: by its list (Rhine, Britain, crusaders), otherwise by the first of its years, the first year of building and not of the state shown. Name it in `also` of a hall if it belongs elsewhere.
 
 - On its plinth stands a square piece of its land, sawn off and framed (`scripts/castleTable/table.js`, `node scripts/castle-pictures.mjs --tables <id>`). The piece follows from `home` and `mini`. If it cuts through the castle or shows too much land, add `table:[x,z,half the width in metres,bearing]` to the file of the castle. A castle without this picture hangs there as a framed view.
-- Hall 1 explains the parts of a castle. Each is a sight or cut of one castle, found by its English name, so a renamed sight needs the new name in `parts`. `--parts` draws the pictures.
+- Hall 1 explains the parts of a castle. Each is a sight or cut of one castle, found by its English name, so a renamed sight needs the new name in `parts`. `--parts` draws the pictures: the part cut out in colour with its shadow, the rest of the castle dimmed and in lines that fade out. What belongs to a part is an outline in metres in `scripts/castleTable/part.js` (`ring`, with `low` and `high` if it is cut in height); a new part needs one there.
 - Addresses: `#castles?castle=ID`, `?hall=ID`, `?part=ID`.
 
 ## France
@@ -36,6 +37,10 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - `src/castles/valois.js` has what these castles share: `turned` for a plan that stands askew, windows with a cross of stone, dormers, chimneys inlaid with slate, steep and bell-shaped roofs, lanterns, stair towers. `chambord.js` is the pattern.
 - `arc` and `rect` of `kit.js` run with the clock; for faces that look outwards use `round` or turn the ring around.
 - The laser misses thin points and what was behind scaffolding.
+
+## Monasteries
+
+`src/castles/lists/monasteries.js` holds the monasteries. They work like castles, but their plan stands in `src/plans.js` (region `monasteries`) instead of `public/castles/map.json`. The hall "Monasteries", the museum of monks and nuns, the card of the house and the picture beside its plan on the map find them by that plan. `src/castles/abbey.js` has what churches need: houses by their corners, windows with tracery, buttresses, flyers, needles and dormers. The village of Mont-Saint-Michel follows the open laser surface: each house is a roof fitted to it, so its houses are written out in `montsaintmichel.js`.
 
 ## Good to know
 
@@ -52,12 +57,24 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - A castle in a cliff: `predjama.js`. 45 photographs were solved together, and the rock is a grid of depths behind an upright plane (`rocks/predjama.js`), so caves and overhangs are possible. Each corner has its own colour, the third entry behind u and v in `k.tri`.
 - A hill with long walls: `bellinzona.js`. All places are written in the metres of the Swiss grid, as read from relief and aerial picture, and turned once by `L`. `rampart` draws walls with plain or swallow-tail merlons, `rock` lays folded rock over a slope, and ways and lawns are set by hand in `data.around.paved`, where shadows had been taken for paths.
 - A fortress on a rock without a survey: `kamianets.js`. Heights from ten photographs. `wall` follows sloping, broken and mitred walls, `pointed` draws brick crowns under steep shingle roofs, the ground is laid through single heights with different sets inside and outside the walls, and a layered cliff keeps in front of the ground by itself.
+- A fortress of round and square towers with patterns set into its walls: `khotyn.js`. `line` lays strips along a bent row of faces, `flared` draws steep roofs with a flatter foot and closed eaves, `merlons` follow a path with sloping or pointed tops.
+- South Tyrol (`office:'bz'`) has an open laser survey of half a metre, land and surface. `tyrol.js` takes roofs and walls from it; the corners of those roofs gave the cameras of ten photographs, in which the windows were read. A roof whose gable stands upright needs `bare` in `cap`, or its eaves hang down before the wall.
 - Ruins: `ruins(k,ground)` in `src/castles/ruin.js` has walls with broken tops and windows one sees the sky through, breastworks and rocks. `spis.js` shows how. Its heights were measured without a survey, in air photographs over the plan of OpenStreetMap.
 - The castle also needs a plan in `data/castles.txt`, which holds over 500 already. `scripts/castles.py` builds `public/castles/map.json` from it. One that is only part of a town's plan gets its point and that plan in `data/castles-points.txt`.
 - Photographs are only looked at. Free licences count for plans and data, not for looking. Wikipedia is not a source.
 - Castles in a town: `drawTown(k,data,{…})` in `src/castles/town.js` draws the streets, quays, parks, trees and houses around the castle. `python3 scripts/castle_town.py ID FOLDER` writes the data to `src/castles/towns/ID.js` from Overture extracts of OpenStreetMap, about 90 KB packed for 1,600 houses; it loads with the castle and not before. `--skip "x,z,r …"` leaves out what the castle draws by hand, `clear(x,z)` keeps the town off the castle's own ground. On hills `y` is the castle's `ground`, then streets and houses follow the slope (`koldinghus.js`); on a flat plain it is a number, and `open` is the ring of a park with ground of its own (`rosenborg.js`). The windows are painted by the shader (kind `FACADE` in `kit.js`), so a house costs only its walls and roof. `amalienborg.js` and `christiansborg.js` show how.
 - Castles on a hill in a valley: `inValley(town,{river:HEIGHT},{…})` in `src/castles/valley.js` instead of `surveyed({…})` adds the river, the town below, woods and vineyards. The data come from `python3 scripts/castle_town.py ID FOLDER --valley --floors 2.6 --reach 1000`. All castles of the Rhine use it.
 - `fade:[from,to]` in a castle dissolves town and ground into the haze between these distances in metres, so that no edge shows. Castles without it look as before. The Apple TV app does not have it yet.
+
+## Light and air
+
+`src/daylight.js` holds the light of morning, day, evening and night for every castle: sun, sky, haze and mist, clouds and stars. `src/castles/view.js` paints with it, so a castle needs nothing for it.
+
+- `sun`, `air` and `haze` of a castle count by day, and the sun of a sight does too. In the morning and in the evening the sun takes, of the bearings it has in the course of the year, the one that falls most across the view `home`, and it stands above the hills around.
+- Glass (`GLASS`, `FACADE`) mirrors the sky and shines at dusk and at night. So draw windows with these kinds, not with dark paint. Dark openings (`DARK`) stay dark.
+- At night lamps light the walls inside `field` from the ground up.
+- Water (`WATER`, `sea`) mirrors the castle: the largest level surface of it is drawn a second time from below. Phones only mirror the sky.
+- Everything added to the paint after the light (`shine`, `glowing`) is not on Apple TV yet. There `glaze` mixes in a fixed colour.
 
 ## Apple TV
 

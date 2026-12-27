@@ -5,6 +5,7 @@ import {saxon} from './saxonModels.js'
 // data/plans/dresden.txt, what the plan leaves out from data/plans/dresden-town.txt. A city drawn in this way also has:
 //   timed   its houses come, change and go within its years, see scripts/cityhouses.py
 //   known   what the houses in the file of the town are drawn after, in the order of their number `sure`: colour and words
+//   hour    the hour it opens with; windows: share of them lit in the evening; lamps: how bright the street lamps are in a year
 //   paved   ground of streets and squares: first and last year, colour, outline
 //   roofed  kinds of models whose roof rises from every edge of the outline
 //   common  the models of unnamed buildings, by the kind of the plan
@@ -19,10 +20,12 @@ const tile={roof:'tile'},copper={roof:'copper'},gothic=(turn,ridge,towers,more)=
 export const dresden3d={
   id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:saxon,town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
-  river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[9000,30000],
+  river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,
   houses:()=>({kind:'northern'}),clear:[],
+  // Oil lamps, then gas from 1828, then electric light in the main streets.
+  hour:16.25,windows:.42,lamps:year=>year<1828?.45:year<1890?.8:1,
   known:[
     ['#2f7d6b','measured today, and on the map of 1938','heute vermessen und auf der Karte von 1938'],
     ['#3f74b5','drawn one by one on the map of 1938, height estimated','einzeln auf der Karte von 1938 gezeichnet, Höhe geschätzt'],
@@ -36,7 +39,7 @@ export const dresden3d={
     [1750,1944,'#bcb18e',[[13.7365,51.0597],[13.7407,51.0571],[13.7440,51.0573],[13.7480,51.0583],[13.7476,51.0605],[13.7455,51.0628],[13.7410,51.0626]]]
   ],walls:{default:[8,null,'sandstone',0]},
   roofed:['house','hall','residence','academy','japanese'],
-  common:{f:['bulwark',6.5,null,{keep:true}],k:['none',0],n:['none',0],x:['house',14],b:['house',15],s:['house',17],t:['parish',24,null,{ridge:20}]},
+  common:{f:['bulwark',6.5,null,{keep:true,turn:147.6,at:[13.73393,51.05305]}],k:['none',0],n:['none',0],x:['house',14],b:['house',15],s:['house',17],t:['parish',24,null,{ridge:20}]},
   sights:[
     [['Whole city','Ganze Stadt'],13.7395,51.0535,3300,-12,,.86],
     [['Old town from the Elbe','Altstadt von der Elbe'],13.7392,51.0528,900,195,,1.2],
@@ -55,10 +58,10 @@ export const dresden3d={
   ],
   periods:[[1755,['Before the Seven Years’ War','Vor dem Siebenjährigen Krieg']],[1800,['Fortress and suburbs','Festung und Vorstädte']],[1845,['Semper’s Dresden','Sempers Dresden']],[1880,['Growing city','Wachsende Stadt']],[1930,['Before the destruction','Vor der Zerstörung']]],
   models:{
-    'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:103,at:[13.741584,51.051952]}],
+    'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:104.4,at:[13.741584,51.051952]}],
     'Dresden Cathedral':['hofkirche',86,known.hofkirche,{turn:64,at:[13.73735,51.0535]}],
     'Residence Palace':['residence',100,known.views,{turn:8,at:[13.73695,51.05261]}],
-    'Zwinger':['zwinger',32,null,{turn:152,at:[13.73393,51.05305]}],
+    'Zwinger':['zwinger',35.1,null,{shade:false,turn:147.6,at:[13.73393,51.05305]}],
     'Old Masters gallery':['gallery',36,null,{turn:148,at:[13.73468,51.05337]}],
     'First Semper theatre':['opera',36,null,{turn:110,first:true,at:[13.7357,51.0544]}],
     'Semperoper':['opera',42.5,null,{turn:147,at:[13.73517,51.05453]}],

@@ -1,10 +1,10 @@
-import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,limb,pediment,put,rider,side,skirt,ringLid,ARCADE,ASHLAR,CASEMENT,FIGURES,FRENCH,GOTHIC,LATTICE,MERLONS,PORTAL,ROSE,SHINGLES,STATUES,WINDOWS} from './cityModel.js'
+import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,limb,pediment,put,rider,side,skirt,ringLid,ARCADE,ASHLAR,CASEMENT,FIGURES,FRENCH,GOTHIC,LATTICE,MERLONS,PORTAL,ROSE,SHINGLES,SLABS,STATUES,WINDOWS} from './cityModel.js'
 
 // Buildings of European cities from the Middle Ages to the 18th century, for src/cityView.js. The options come from the
 // city file, see src/paris3d.js. o.slopes is the roof from scripts/cityhouses.py: corners as x, z and distance from the eaves.
 const tau=Math.PI*2,STONE='limestone'
 // A direction clockwise from north as a frame around an outline: its first axis runs to the choir.
-function axisOf(ring,degrees){
+export function axisOf(ring,degrees){
   const a=degrees*Math.PI/180,ux=Math.sin(a),uz=-Math.cos(a)
   let a0=Infinity,a1=-Infinity,b0=Infinity,b1=-Infinity
   for(const [x,z] of ring){const p=x*ux+z*uz,q=-x*uz+z*ux;a0=Math.min(a0,p);a1=Math.max(a1,p);b0=Math.min(b0,q);b1=Math.max(b1,q)}
@@ -45,7 +45,7 @@ function attic(m,parts,top,o,most,pitch,tint,ink){
   if(!o.slopes)return
   const [corners]=o.slopes,ridge=[]
   for(let i=0;i<corners.length;i+=3)if(corners[i+2]/10*pitch>most*.75&&corners[i+2]>25)ridge.push([corners[i]/10,top+Math.min(most,corners[i+2]/10*pitch),corners[i+1]/10])
-  for(const [x,y,z] of spaced(ridge,17).slice(0,60)){const f={x,z,ux:1,uz:0};box(m,f,-1.3,1.3,-.5,.5,y-1.6,y+2.4,'brickwork',STONE);box(m,f,-1.45,1.45,-.65,.65,y+2,y+2.4,STONE)}
+  for(const [x,y,z] of spaced(ridge,17).slice(0,60)){const f={x,z,ux:1,uz:0};box(m,f,-1.3,1.3,-.5,.5,y-1.6,y+2.4,tint===STONE?'brickwork':tint,STONE);box(m,f,-1.45,1.45,-.65,.65,y+2,y+2.4,STONE)}
 }
 // The body of an outline with its roof, h to the ridge.
 function body(m,parts,h,y,o,{eave=.66,pitch=1.15,bay=4.2,storey=5.2,kind=FRENCH}={}){
@@ -124,7 +124,7 @@ export const european={
     for(const part of parts)extrude(m,part,y-skirt,y+low,STONE,o.slopes?null:ink,glass,5.5,low,y)
     if(o.slopes)slopes(m,o.slopes,y+low,o.plain?1.3:.55,o.plain?ridge*.3:ridge*.12,ink)
     if(!o.plain){
-      const west=-l/2+(o.towers?.some(t=>t[0]<-.35&&Math.abs(t[1])>.2)?l*.1:l*.015),east=l/2-half-w*.16,p=(a,b,q)=>put(f,a,b,q)
+      const west=-l/2+(o.towers?.some(t=>t[0]<-.35&&Math.abs(t[1])>.2&&!(t[5]>o.year))?l*.1:l*.015),east=l/2-half-w*.16,p=(a,b,q)=>put(f,a,b,q)
       box(m,f,west,east,-half,half,y+low-1,eave,STONE,null,glass,5.5,eave-y-low);gable(m,f,west,east,-half-.4,half+.4,eave,ridge*.3,ink,STONE)
       // The round end of the choir.
       for(let i=0;i<8;i++){
@@ -153,7 +153,8 @@ export const european={
         }
       }
     }
-    for(const [a,b,size,part,top] of o.towers||[]){
+    for(const [a,b,size,part,top,since] of o.towers||[]){
+      if(since>o.year)continue
       const s=w*size/2,t={...f,...mid(f,a*l,b*w)},tall=h*part,body_=top==='flat'?tall:tall*(top==='dome'?.86:.6)
       if(top==='flat'){
         // Below a wall with one window on each side, above it the tall double openings of the bells.
@@ -177,6 +178,24 @@ export const european={
     block(0,l/2,w*.36,h*.42,h*.62)
     for(const s of [-1,1]){block(s*l*.44,l*.06,w*.55,h*.6,h*.98);block(s*l*.2,l*.05,w*.42,h*.48,h*.74)}
     box(m,f,-11,11,-w*.55,w*.55,y-skirt,y+h*.62,STONE,STONE,FRENCH,4.4,h*.62/4,y);dome(m,f.x,f.z,11.5,y+h*.62,h*.3,'slate',16);drum(m,f.x,f.z,1.8,0,y+h*.9,y+h,'slate',8)
+  },
+  // The wall of a quay with its parapet along the shore, and the paved way behind it. The river lies on the side where the land falls.
+  quay:(m,way,river,ground)=>{
+    const long=way.slice(1).map((p,i)=>Math.hypot(p[0]-way[i][0],p[1]-way[i][1])),all=long.reduce((a,b)=>a+b,0),n=Math.max(2,Math.round(all/14)),deep=11
+    const at=d=>{let i=0;while(i<long.length-1&&d>long[i])d-=long[i++];const t=Math.min(1,d/(long[i]||1)),[a,b]=[way[i],way[i+1]];return [a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]}
+    const p=Array.from({length:n+1},(_,i)=>at(all*i/n)),dir=p.map((_,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(n,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/l,(b[1]-a[1])/l]})
+    let sum=0;p.forEach(([x,z],i)=>{const [u,v]=dir[i];sum+=ground(x-v*14,z+u*14)-ground(x+v*14,z-u*14)})
+    const s=sum>0?1:-1,q=(i,b,y)=>[p[i][0]-dir[i][1]*b*s,y,p[i][1]+dir[i][0]*b*s]
+    let tops=p.map((_,i)=>Math.max(river+4.5,...[6,deep,deep+4].map(b=>{const [x,,z]=q(i,b,0);return ground(x,z)}))+.15)
+    for(let k=0;k<3;k++)tops=tops.map((y,i)=>Math.max(y*.5,(tops[Math.max(0,i-1)]+y+tops[Math.min(n,i+1)])/3))
+    const face=(a,b,c,d,...rest)=>m.quad(...(s>0?[a,b,c,d]:[b,a,d,c]),...rest),out=-.4
+    for(let i=0;i<n;i++){
+      const j=i+1,l=all/n/1.6,h=tops[i]+1-river+2
+      m.quad(...(s>0?[q(j,out,river-2),q(i,out,river-2),q(i,out,tops[i]+1),q(j,out,tops[j]+1)]:[q(i,out,river-2),q(j,out,river-2),q(j,out,tops[j]+1),q(i,out,tops[i]+1)]),STONE,ASHLAR,l,h/.6)
+      face(q(j,out,tops[j]+1),q(i,out,tops[i]+1),q(i,.15,tops[i]+1),q(j,.15,tops[j]+1),STONE);face(q(i,.15,tops[i]),q(j,.15,tops[j]),q(j,.15,tops[j]+1),q(i,.15,tops[i]+1),STONE)
+      face(q(j,.15,tops[j]),q(i,.15,tops[i]),q(i,deep,tops[i]),q(j,deep,tops[j]),'paving',SLABS,all/n/1.4,8)
+      face(q(j,deep,tops[j]),q(i,deep,tops[i]),q(i,deep+3,tops[i]-1.6),q(j,deep+3,tops[j]-1.6),'paving')
+    }
   },
   // Eight round towers, joined by walls as high as themselves.
   bastille:(m,parts,h,y)=>{
@@ -211,7 +230,7 @@ const spot=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
 const mid=(f,a,b)=>{const [x,z]=spot(f,a,b);return {x,z}}
 const corner=(f,a,b)=>[[-a,-b],[a,-b],[a,b],[-a,b]].map(([p,q])=>spot(f,p,q))
 // A direction in degrees from north, as the frame of a horse and its rider.
-const ahead=(deg=180)=>{const a=deg*Math.PI/180;return {ux:-Math.cos(a),uz:-Math.sin(a)}}
+export const ahead=(deg=180)=>{const a=deg*Math.PI/180;return {ux:-Math.cos(a),uz:-Math.sin(a)}}
 function dormer(m,f,a,b,s,y){
   const p=(u,v,q)=>put(f,a+u*s,b-s*v,q);m.quad(p(-.75,0,y),p(.75,0,y),p(.75,0,y+1.9),p(-.75,0,y+1.9),STONE,CASEMENT,1,2,1,7)
   for(const e of [-1,1]){const w=[p(e*.75,0,y),p(e*.75,2,y),p(e*.75,2,y+1.9),p(e*.75,0,y+1.9)];m.quad(...(e>0?w:[w[1],w[0],w[3],w[2]]),'slate')}

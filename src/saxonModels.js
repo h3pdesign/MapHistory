@@ -1,5 +1,7 @@
-import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,horse,inside,lid,back,pediment,put,ringLid,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
+import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,horse,inside,lid,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
 import {european} from './europeanModels.js'
+import {frauenkirche} from './frauenkirche.js'
+import {zwinger} from './zwinger.js'
 
 // The great buildings of Dresden between 1750 and 1944, for src/dresden3d.js. Measures are metres from the middle `at` of a
 // building, along the direction `turn` (clockwise from north) and to its right. They come from the parts of the buildings in
@@ -55,6 +57,24 @@ function balustrade(m,part,y,ink,{gap=0,tall=2.6,high=1.1}={}){
   const inner=inset(part.ring,.7);extrude(m,{ring:[...inner].reverse(),holes:[]},y,y+high,ink,null)
   if(gap)for(const [x,z] of round(inset(part.ring,.35),gap)){box(m,{x,z,ux:1,uz:0},-.45,.45,-.45,.45,y,y+high+.35,ink);statue(m,x,z,y+high+.35,tall,ink,{fine:false})}
 }
+// A ring round a town, cut open where a building takes its place: from a0 to a1 along the frame, between b0 and b1 beside it.
+const opened=({ring,holes},f,a0,a1,b0,b1)=>{
+  const local=([x,z])=>[(x-f.x)*f.ux+(z-f.z)*f.uz,(z-f.z)*f.ux-(x-f.x)*f.uz]
+  // What is left of a ring outside the gap, with new ends on its two edges.
+  const rest=r=>{
+    const out=[]
+    r.forEach((p,i)=>{
+      const q=r[(i+1)%r.length],[a,b]=local(p),[c,d]=local(q);out.push([p,a>a0&&a<a1&&b>b0&&b<b1])
+      const cuts=[a0,a1].map(e=>(e-a)/(c-a)).filter(t=>t>0&&t<1&&b+(d-b)*t>b0&&b+(d-b)*t<b1).sort((u,v)=>u-v)
+      cuts.forEach(t=>out.push([[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],false,true]))
+    })
+    // Two new ends: the gap lies between them.
+    const ends=out.flatMap((e,i)=>e[2]?[i]:[]);if(ends.length!==2)return
+    const [i,j]=ends,inner=j===i+1||out.slice(i+1,j).some(e=>e[1]),from=inner?j:i,n=(inner?i-j+out.length:j-i)+1
+    return Array.from({length:n},(_,k)=>out[(from+k)%out.length][0])
+  }
+  const outer=rest(ring),k=holes.findIndex(rest);return outer&&k>=0?{ring:[...outer,...rest(holes[k])],holes:holes.filter((_,i)=>i!==k)}:{ring,holes}
+}
 const simple=({ring,holes},d=.9)=>({ring:thin(ring,d),holes:holes.map(h=>thin(h,d))})
 // Leaves out the smallest steps of an outline.
 function thin(ring,d){
@@ -84,50 +104,8 @@ const house=(m,parts,h,y,o)=>european.palace(m,parts.map(p=>simple(p,.6)),h,y,{t
 const drawn={
   ...european,
   house,
-  // Bähr's church of 1726 to 1743: a square with cut corners and round-headed windows, a tower at each corner, and the bell
-  // of stone that grows out of it.
-  frauenkirche:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),ink=stone(o),half=20.4,cut=12.4,at_=(a,b)=>at(f,a,b),ring=[[half,-cut],[half,cut],[cut,half],[-cut,half],[-half,cut],[-half,-cut],[-cut,-half],[cut,-half]].map(p=>at_(...p))
-    // The choir.
-    const apse=[[half-2,-8],...Array.from({length:9},(_,i)=>{const t=(i/8-.5)*Math.PI;return [half+Math.cos(t)*7.6,Math.sin(t)*8]}),[half-2,8]].map(p=>at_(...p))
-    extrude(m,{ring:apse,holes:[]},y-skirt,y+24,ink,null,LATTICE,4.6,13,y+3);lathe(m,...at_(half,0),[[8.6,y+24],[8.8,y+25.4,ink],[8.2,y+26,ink],[5.2,y+31.5,ink],[1.4,y+36,ink]],20)
-    extrude(m,{ring,holes:[]},y-skirt,y+24.2,ink);extrude(m,{ring:ring.map(([x,z])=>[f.x+(x-f.x)*1.012,f.z+(z-f.z)*1.012]),holes:[]},y-3,y+3,ink,ink,ASHLAR,2.2,.9)
-    for(const g of four(f)){
-      // Each front: a middle with a gable and three tall windows between pilasters.
-      box(m,g,-9,9,half-.5,half+.9,y-skirt,y+24.2,ink)
-      for(const a of [-8.4,-3.1,3.1,8.4])box(m,g,a-.75,a+.75,half,half+1.35,y+3,y+24.2,ink)
-      for(const a of [-5.75,0,5.75]){pane(m,g,a-1.5,a+1.5,half+1,y+4.6,y+13.4,ink,LATTICE);pane(m,g,a-1.5,a+1.5,half+1,y+15,y+22.4,ink,LATTICE)}
-      pane(m,g,-1.7,1.7,half+1.06,y,y+4.4,'shade');for(const a of [-10.9,10.9])pane(m,g,a-1.1,a+1.1,half+.06,y+5,y+20,ink,LATTICE,1,2)
-      box(m,g,-half*.62,half*.62,half-1,half+2,y+24.2,y+25.5,ink);box(m,g,-half*.6,half*.6,half-1,half+1.5,y+25.5,y+27.6,ink)
-      // The curved gable with its window.
-      const c=move(g,0,half+.3),n=10,p=(a,q)=>put(c,a,1,q),r=k=>{const t=k/n*Math.PI;return [8*Math.cos(t),y+27.6+6.4*Math.sin(t)]}
-      for(let k=0;k<n;k++){const [a,q]=r(k),[b,w]=r(k+1);m.tri(p(b,w),p(0,y+27.6),p(a,q),ink);m.quad(put(c,a,1,q),put(c,a,-5,q),put(c,b,-5,w),put(c,b,1,w),ink)}
-      pane(m,c,-1.7,1.7,1.08,y+28.4,y+32.6,ink,LATTICE)
-    }
-    extrude(m,{ring:ring.map(([x,z])=>[f.x+(x-f.x)*1.06,f.z+(z-f.z)*1.06]),holes:[]},y+24.2,y+25.4,ink);extrude(m,{ring,holes:[]},y+25.4,y+28,ink)
-    // The stairs at the corners, crowned with small towers.
-    for(const i of [-1,1])for(const j of [-1,1]){
-      const c=turned(move(f,i*15.4,j*15.4),Math.PI/4),[x,z]=[c.x,c.z]
-      box(m,c,-3.7,3.7,-3.7,3.7,y-skirt,y+28,ink);for(const g of four(c))for(const q of [5,12.5,19])pane(m,g,-.9,.9,3.78,y+q,y+q+3.6,ink,LATTICE)
-      storey(m,c,3.3,y+28,y+39.4,ink,{open:.42});for(const g of four(c)){const s=y+39.4;m.tri(put(g,-3.4,3.5,s),put(g,3.4,3.5,s),put(g,0,3.5,s+2),ink)}
-      lathe(m,x,z,[[3.6,y+39.4],[3,y+41.4,ink],[1.9,y+42.6,ink],[1.7,y+43,ink],[1.7,y+45.6,ink,ARCADE,6],[2,y+45.8,ink],...onion(1.5,y+45.8,3.2,ink)],10);cross(m,x,z,y+48.6,1.6,f)
-    }
-    // The stone bell: a hollow curve out of the square, then the steep dome with its ribs and windows.
-    const bell=[[18.4,y+28],[16.6,y+30.2,ink],[14.9,y+33.2,ink],[13.8,y+36.4,ink],[13.3,y+38.6,ink],[13.6,y+39.2,ink],[13.1,y+39.6,ink],[12.75,y+43.5,ink],[12.1,y+47.4,ink],[11.1,y+51.2,ink],[9.7,y+54.8,ink],[8,y+58,ink],[6.4,y+60.4,ink],[6.1,y+61.2,ink]]
-    lathe(m,f.x,f.z,bell,40)
-    const width=q=>{for(let i=1;i<bell.length;i++)if(q<=bell[i][1]-y){const [r0,a]=bell[i-1],[r1,b]=bell[i];return r0+(r1-r0)*(q+y-a)/(b-a)}return 6}
-    for(let i=0;i<8;i++){
-      const g=turned(f,(i+.5)/8*tau),e=turned(f,i/8*tau)
-      for(let q=39.6;q<60;q+=3.4){const u=Math.min(q+3.4,60.4),r0=width(q),r1=width(u),p=(b,r,v)=>put(g,b,r,y+v);m.quad(p(-.75,r0+.28,q),p(.75,r0+.28,q),p(.6,r1+.28,u),p(-.6,r1+.28,u),ink)}
-      for(const [q,s] of [[31.6,1.5],[41,1.35],[46,1.15],[50.8,.9]]){const r=width(q)+.5,back_=width(q+s*2.6)-.6;box(m,e,-s,s,back_,r,y+q,y+q+s*2.1,ink);pane(m,e,-s*.7,s*.7,r+.05,y+q+.2,y+q+s*1.95,ink,LATTICE);m.tri(put(e,-s*1.2,r+.1,y+q+s*2.1),put(e,s*1.2,r+.1,y+q+s*2.1),put(e,0,r+.1,y+q+s*2.9),ink);for(const k of [-1,1]){const v=[put(e,k*s*1.2,r+.1,y+q+s*2.1),put(e,k*s*1.2,back_-.5,y+q+s*2.1),put(e,0,back_-1.2,y+q+s*2.9),put(e,0,r+.1,y+q+s*2.9)];m.quad(...(k>0?v:v.reverse()),ink)}}
-    }
-    // The platform and the lantern, open on eight sides.
-    lathe(m,f.x,f.z,[[6.1,y+61.2],[7,y+62,ink],[7,y+63.2,ink,ARCADE,28],[6.6,y+63.3,ink]],28);disc(m,f.x,f.z,6.7,y+63.2,ink,28)
-    drum(m,f.x,f.z,2.7,2.7,y+63.2,y+72,'shade',12)
-    for(let i=0;i<8;i++){const g=turned(f,(i+.5)/8*tau);box(m,g,-.75,.75,3,4.9,y+63.2,y+72,ink);const e=turned(f,i/8*tau);pane(m,e,-1.4,1.4,4.1,y+69.4,y+72,ink)}
-    lathe(m,f.x,f.z,[[4.9,y+72],[5.5,y+72.9,ink],[4.7,y+73.4,ink],[4.9,y+75,'copper'],[4.6,y+77.4,'copper'],[3.4,y+79.8,'copper'],[1.9,y+81.6,'copper'],[1.2,y+83,'copper'],[1.3,y+84.2,'copper'],[.5,y+85.6,'copper']],16)
-    cross(m,f.x,f.z,y+85.2,h-85.2,f)
-  },
+  // Bähr's church of 1726 to 1743.
+  frauenkirche:(m,parts,h,y,o)=>frauenkirche(m,facing(o,parts),y,h,stone(o)),
   // Chiaveri's court church of 1739 to 1755: low aisles, a high nave with round ends, 78 figures and a tower of open storeys.
   hofkirche:(m,parts,h,y,o)=>{
     const f=facing(o,parts),ink=stone(o),low=simple(parts[0],1.4),tower=move(f,41,0),[x,z]=[tower.x,tower.z]
@@ -176,39 +154,8 @@ const drawn={
       })
     }
   },
-  // Pöppelmann's Zwinger of 1709 to 1728: galleries of one storey with figures on their edge, four long pavilions, two curved
-  // ones in the middle of the arcs, and the gate below the crown of Poland.
-  zwinger:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),ink=stone(o),top=9.4,wall=(g,a,b,y0,y1,bay=3.7,kind=FRENCH)=>{box(m,g,-a,a,-b,b,y0,y1,ink,null,kind,bay,y1-y0-1,y0);cornice(m,g,-a,a,-b,b,y1-.9,.45,.9,ink)}
-    for(const part of parts){
-      const p=simple(part,.8);extrude(m,p,y-skirt,y+top,ink,ink,LATTICE,3.7,top-1,y);rim(m,p.ring,.35,y+top-.9,y+top,ink)
-      balustrade(m,p,y+top,ink,{gap:10.5,tall:2.5});for(const c of p.holes)if(Math.abs(area(c))>900)balustrade(m,{ring:[...c]},y+top,ink,{gap:11,tall:2.5})
-    }
-    const body=(e,n,l,w,turn)=>{
-      const g={...facing({turn:turn},parts),x:f.x+e,z:f.z-n};wall(g,l/2,w/2,y-skirt,y+top);wall(g,l/2,w/2,y+top,y+15.4)
-      // A roof with a bend, and a gable in the middle of each long side.
-      const s=[[l/2+.3,w/2+.3,15.4],[l/2-1.8,w/2-1.8,18.4],[l/2-4.4,.4,20.4]];for(let i=1;i<3;i++){const [a0,b0,q0]=s[i-1],[a1,b1,q1]=s[i],c=(a,b)=>[[-a,-b],[a,-b],[a,b],[-a,b]];c(a0,b0).forEach((p,k)=>{const r=c(a0,b0)[(k+1)%4],u=c(a1,b1)[(k+1)%4],v=c(a1,b1)[k];m.quad(put(g,...r,y+q0),put(g,...p,y+q0),put(g,...v,y+q1),put(g,...u,y+q1),'copper')})}
-      for(const e_ of [g,back(g)]){const c=move(e_,0,w/2);m.tri(put(c,-4,.5,y+15.4),put(c,4,.5,y+15.4),put(c,0,.5,y+18.2),ink);for(const a of [-l/2+1,-5,5,l/2-1])statue(m,...at(c,a,-.2),y+15.4,2.6,ink,{fine:false})}
-    }
-    body(-19.6,-81.2,30.5,12,58);body(-5.2,67.4,30,12,58);body(57,-30.9,30,12,58);body(-80.2,18.3,30,12,58)
-    // Wallpavillon and Glockenspiel: a bundle of figures and tall windows.
-    for(const [a,b] of [[-100,18.6],[103.8,6]]){
-      const g=move(facing({...o,turn:152},parts),a,b),r=9.6,c=[]
-      for(let i=0;i<14;i++){const t=i/14*tau,k=i%2?.93:1;c.push(at(g,r*.72*k*Math.cos(t),r*k*Math.sin(t)))}
-      const ring=c.reverse();extrude(m,{ring,holes:[]},y-skirt,y+9.6,ink,ink,LATTICE,4,9,y);extrude(m,{ring:ring.map(([x,z])=>[g.x+(x-g.x)*.95,g.z+(z-g.z)*.95]),holes:[]},y+9.6,y+18,ink,ink,LATTICE,4,8.4)
-      for(const [x,z] of round(ring,4.3)){box(m,{x,z,ux:1,uz:0},-.55,.55,-.55,.55,y,y+9.8,ink);statue(m,x,z,y+9.8,2.6,ink,{fine:false});statue(m,g.x+(x-g.x)*.94,g.z+(z-g.z)*.94,y+18.6,2.4,ink,{fine:false})}
-      extrude(m,{ring,holes:[]},y+17.6,y+18.6,ink,ink);dome(m,g.x,g.z,r*.72,y+18.6,3.6,'copper',14);statue(m,g.x,g.z,y+22,3.6,ink)
-    }
-    // The Kronentor.
-    const g=move(f,5,75.8),[x,z]=[g.x,g.z]
-    for(const [s,y0,y1] of [[6.3,y-skirt,y+10.6],[5.4,y+10.6,y+19.6]]){
-      for(const c of four(g)){for(const e of [-1,1]){box(m,c,e*s-(e<0?0:s*.42),e*s+(e<0?s*.42:0),s*.55,s,y0,y1-1.1,ink);column(m,...at(c,e*s*.62,s+.55),.5,Math.max(y,y0),y1-1.1,ink,8)}box(m,c,-s,s,s*.6,s,y1-2.4,y1-1.1,ink)}
-      cornice(m,g,-s,s,-s,s,y1-1.1,1,1.1,ink);for(const i of [-1,1])for(const j of [-1,1])statue(m,...at(g,i*s*.95,j*s*.95),y1,2.5,ink,{fine:false})
-    }
-    lathe(m,x,z,[[5.6,y+19.6],[5.9,y+20.4,'copper'],[5.7,y+22,'copper'],[4.7,y+23.8,'copper'],[2.9,y+25,'copper'],[2.3,y+25.5,'gilt'],[2.6,y+26.6,'gilt'],[2.9,y+27.4,'gilt'],[1.8,y+28.6,'gilt'],[.5,y+29.4,'gilt'],[0,y+h,'gilt']],16)
-    for(let i=0;i<8;i++){const c=turned(g,i/8*tau);m.quad(put(c,-.22,6,y+20.4),put(c,.22,6,y+20.4),put(c,.16,3.1,y+25.1),put(c,-.16,3.1,y+25.1),'gilt')}
-    for(let i=0;i<4;i++)statue(m,...at(turned(g,(i+.5)/4*tau),0,3),y+25,2.4,'gilt',{fine:false})
-  },
+  // Pöppelmann's Zwinger of 1709 to 1728.
+  zwinger:(m,parts,h,y,o)=>zwinger(m,facing(o,parts),y,h,stone(o)),
   // Semper's gallery of 1847 to 1855, with an arch of triumph and a low dome in its middle.
   gallery:(m,parts,h,y,o)=>{
     const f=facing(o,parts),ink=stone(o),p=simple(parts[0],1.2),top=y+20.5
@@ -371,8 +318,8 @@ const drawn={
     wing(f,22.4,7.5);const g=side(f);for(const e of [-1,1])wing(move(g,0,e*18),17.6,5.6)
     for(const c of [f,back(f)]){const d=move(c,0,7.5);box(m,d,-6,6,-1,2.6,y-skirt,y+15.6,ink,ink,LATTICE,4,7.4,y);for(const a of [-5.4,-2,2,5.4]){column(m,...at(d,a,3.4),.45,y+7.4,y+14,ink,8);statue(m,...at(d,a,2.2),y+15.6,2.2,ink,{fine:false})}for(let i=0;i<5;i++)box(m,d,-8,8,2.6,8-i*1.1,y-2,y+i*.6+.6,ink)}
   },
-  // Ramparts of earth behind a wall of stone, with grass on their back.
-  bulwark:(m,parts,h,y,o)=>{for(const part of parts){const p=simple(part,1.2);extrude(m,p,y-skirt,y+h*.8,'sandstone',null,ASHLAR,3,1.5,y);extrude(m,p,y+h*.8,y+h,'earth','earth');rim(m,p.ring,.4,y+h*.72,y+h*.8,'sandstone')}},
+  // Ramparts of earth behind a wall of stone, with grass on their back. The long gallery of the Zwinger stands in their line.
+  bulwark:(m,parts,h,y,o)=>{const f=facing(o,parts);for(const part of parts){const p=opened(simple(part,1.2),f,-68,64,30,130);extrude(m,p,y-skirt,y+h*.8,'sandstone',null,ASHLAR,3,1.5,y);extrude(m,p,y+h*.8,y+h,'earth','earth');rim(m,p.ring,.4,y+h*.72,y+h*.8,'sandstone')}},
   terrace:(m,parts,h,y,o)=>{for(const part of parts){extrude(m,part,y-12,y+h,stone(o),'terrace',ASHLAR,3,1.2,y);balustrade(m,{ring:part.ring},y+h,stone(o))}},
   // Augustus the Strong as a Roman on a rearing horse, all gilded.
   goldenrider:(m,parts,h,y,o)=>{const f=facing(o,parts),g=side(f),foot=h*.42,t=h*.46;box(m,f,-2.6,2.6,-1.7,1.7,y-3,y+.8,'sandstone');box(m,f,-2.1,2.1,-1.2,1.2,y+.8,y+foot,'sandstone');cornice(m,f,-2.1,2.1,-1.2,1.2,y+foot-.4,.35,.4,'sandstone');horse(m,g,y+foot,t,'gilt',1.6);statue(m,...at(g,0,-.1),y+foot+t*.5,h-foot-t*.5,'gilt')},

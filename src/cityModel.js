@@ -1,11 +1,12 @@
 import {ShapeUtils,Vector2} from 'three'
+import {greekHouse} from './greekHouses.js'
 
 // Simple volumes for a city in 3D, drawn from the outlines of its plan. Everything is in metres: x to the east, z to the
 // south, y up. All parts go into one list of triangles, so that a whole city needs only a few draw calls. The pattern of
 // a wall or roof comes from the shader in cityView.js, by the third number of `pattern`: the kind, and behind the point a
 // tenth of how much taller than wide one bay is, so that arches stay round.
-export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16,WATER=17,STATUES=18,FIGURES=19,TRIGLYPHS=20,FRENCH=21,GOTHIC=22,ROSE=23,LEAVES=24,CASEMENT=25,PORTAL=26,SHINGLES=27
-export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#a86b51',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567',brickwork:'#a9583f',timber:'#b7a07b',sandstone:'#d2bd92',sooty:'#a99a7f',copper:'#7f9f8d',glass:'#8fa7ad',earth:'#8a9a5b'}
+export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16,WATER=17,STATUES=18,FIGURES=19,TRIGLYPHS=20,FRENCH=21,GOTHIC=22,ROSE=23,LEAVES=24,CASEMENT=25,PORTAL=26,SHINGLES=27,INSULA=30,BLOCKS=31
+export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#a86b51',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567',brickwork:'#a9583f',timber:'#b7a07b',sandstone:'#d2bd92',sooty:'#93877a',copper:'#7f9f8d',glass:'#8fa7ad',earth:'#8a9a5b'}
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
@@ -141,7 +142,7 @@ function eaves(m,f,a0,a1,b0,b1,y,rise,roof){
   }
   crest(m,p(a0,mid,top),p(a1,mid,top),f,roof)
 }
-function crest(m,a,b,{ux,uz},roof,r=.2){
+export function crest(m,a,b,{ux,uz},roof,r=.2){
   const q=([x,y,z],s,h)=>[x-uz*s*r,y+h,z+ux*s*r]
   for(const s of [1,-1]){const v=[q(a,s*1.3,-.12),q(b,s*1.3,-.12),q(b,0,r),q(a,0,r)];m.quad(...(s>0?v:v.reverse()),roof,TILES,1,Math.hypot(b[0]-a[0],b[2]-a[2]))}
 }
@@ -744,7 +745,7 @@ export function bridge(m,line,river,ground,wood,half=4.2,refuges=false){
 /* Houses fill what is left of the city. Nothing is known of most of them. */
 export function random(seed){return ()=>{seed=seed+0x6d2b79f5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 // free(x,z) is 1 where a house may stand, take fills the ground of one. streets are lines, tall(x,z) gives the usual height.
-export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
+export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1,sizes,gap=2.6}){
   const next=random(7),out=[],cell=60,wide=Math.ceil((x1-x0)/cell),ways=new Map()
   for(const line of streets)for(const p of along(line,12)){const k=Math.floor((p[0]-x0)/cell)+wide*Math.floor((p[1]-z0)/cell);ways.has(k)?ways.get(k).push(p):ways.set(k,[p])}
   // Houses turn to the nearest street.
@@ -762,19 +763,19 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
     for(let i=0;i<=nl;i++)for(let j=0;j<=nw;j++){const [x,,z]=put(f,(i/nl-.5)*f.l,(j/nw-.5)*f.w,0);if(!free(x,z))return false}
     return true
   }
-  const tryAt=(x,z,ux,uz,l,w)=>{
+  const tryAt=(x,z,ux,uz,l,w,to)=>{
     if(!free(x,z))return
     const f={x,z,ux,uz,l,w}
     if(!fits(f))return
-    take({...f,l:l+2.6,w:w+2.6})
-    if(next()<share)out.push({...f,h:tall(x,z)*(.72+next()*.5),tint:next(),shape:next()})
+    take({...f,l:l+gap,w:w+gap})
+    if(next()<share)out.push({...f,h:tall(x,z)*(.72+next()*.5),tint:next(),shape:next(),...(to?{to}:{})})
   }
-  const sizes=kind==='huts'?[[8,6]]:kind==='greek'?[[17,14],[14,12],[11,9],[8,7]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
+  sizes??=kind==='huts'?[[8,6]]:kind==='greek'?[[46,24],[34,23],[23,22],[23,11.5],[23,11.5],[11.5,11],[11.5,11],[8,7.5]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
   for(const [l0,w0] of sizes){
     // First along the streets, then in rows behind them.
     for(const line of streets)for(const [x,z,ux,uz] of along(line,l0+4))for(const s of [-1,1]){
       const l=l0*(.8+next()*.3),w=w0*(.85+next()*.3),d=s*(w/2+6)
-      tryAt(x-uz*d,z+ux*d,ux,uz,l,w)
+      tryAt(x-uz*d,z+ux*d,ux,uz,l,w,-s)
     }
     const step=(l0+w0)/2+3
     for(let z=z0;z<z1;z+=step)for(let x=x0;x<x1;x+=step){
@@ -786,7 +787,6 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
   }
   return out
 }
-const limed=['#e9dfc8','#e3d3b3','#dcc8a2','#eee4d0','#d8bd95'].map(hex)
 const walls=['#dcc8a6','#d4ba94','#caa780','#e3d7be','#c39c7e','#cfb08a','#ba8d70'].map(hex),roofs=['#ad7154','#a0674d','#b88263','#94604a','#b37c5d','#a5755b'].map(hex),thatch=[hex('#9a8253'),hex('#8a7449')]
 const fronts=['#d9cbaa','#cdbb95','#e0d4b8','#c9b592','#d3c09a','#bfa98a'].map(hex),northern=['#99604a','#8a5846','#a56f55','#7f5243','#9d6a52','#917060','#77594b','#a97c62'].map(hex),slates=['#6f7780','#7d858c','#666c74'].map(hex)
 // A narrow house of a northern city: high roof, its ridge or its gable to the street, chimneys on the walls between neighbours.
@@ -814,7 +814,11 @@ function townhouse(m,f,h,low,y,tint,shape,near,edges,known,ink,sure){
   }
   gable(m,g,-l/2,l/2,-w/2-(near?.4:0),w/2+(near?.4:0),y+h,rise,roof,wall,SHINGLES)
   if(!near)return
-  for(const s of tint<.5?[-1]:[-1,1])box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,stacks)
+  for(const s of tint<.5?[-1]:[-1,1]){
+    if(sure===undefined){box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,stacks);continue}
+    // Where houses are known one by one, their chimneys are slender, plastered or of brick, with a slab on top.
+    const c=s*(l/2-.6),b=(tint*7%1-.5)*w*.16,d=.38+(tint*13%1)*.3,q=y+h+rise+.7+(tint*29%1)*.5;box(m,g,c-.28,c+.28,b-d,b+d,y+h+rise*.6,q,tint*17%1>.4?trims:stacks,null);box(m,g,c-.36,c+.36,b-d-.08,b+d+.08,q,q+.14,trims)
+  }
   // Windows in the roof.
   if(near>1&&l>5&&g===f)for(const s of [-1,1])for(let i=0,n=l>8?2:1;i<n;i++){
     const a=(i-(n-1)/2)*l*.42,b=s*w*.33,q=y+h+rise*.2
@@ -824,13 +828,14 @@ function townhouse(m,f,h,low,y,tint,shape,near,edges,known,ink,sure){
 const nowhere={quad(){},tri(){},round(){}}
 // near: 0 the plain body for the distance, 1 fewer parts for phones, 2 everything.
 // edges: a list that gets the edges of roofs, corner stones and mouldings of the same house, and nothing else is drawn.
-// style: 'huts', 'northern' for narrow houses with high roofs, 'greek' for low houses around a yard with few windows to the street, or 'town' for those of Rome.
+// style: 'huts', 'northern' for narrow houses with high roofs, 'greek' for the blocks of greekHouses.js, or 'town' for those of Rome.
 export function house(m,{x,z,ux,uz,l,w,h,tint,shape,rise:known,sure},ground,style,near=2,edges,mark){
   if(edges)m=nowhere
-  const huts=style==='huts',greek=style==='greek',bay=greek?5:3.2,skin=greek?WINDOWS:HOUSE
+  if(style==='greek')return greekHouse(m,{x,z,ux,uz,l,w,h,tint,shape},ground,near,edges)
+  const huts=style==='huts',bay=3.2,skin=HOUSE
   const simple=near<2
   const f={x,z,ux,uz,l,w},at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
-  const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=greek?limed[Math.floor(tint*97)%limed.length]:walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
+  const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
   if(style==='northern')return townhouse(m,f,h,low,y,tint,shape,near,edges,known,mark,sure)
   const rise=huts?h*.5:Math.min(l,w)*.2,floor=h/Math.max(1,Math.round(h/3.4)),over=.6
   const front=(p0,p1,h1,long)=>{const up=v=>[v[0],y+h1,v[2]];m.quad(p0,p1,up(p1),up(p0),ink,skin,Math.max(1,Math.round(long/bay)),h1/floor,(low-y)/floor,Math.floor(tint*50)*7)}
@@ -842,14 +847,13 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape,rise:known,sure},ground,styl
     if(!edges||huts)return
     const m=edges
     box(m,f,-l/2-.1,l/2+.1,-w/2-.1,w/2+.1,low,y+.45,trims)
-    if(greek)return
     if(h>7)box(m,f,-l/2-.1,l/2+.1,-w/2-.1,w/2+.1,y+floor-.08,y+floor+.16,trims,null)
     for(const s of [1,-1])if((tint*41+s*.3)%1>.62){
       const g=s>0?f:back(f),a=(tint*17%1-.5)*l*.5,q=y+floor*.8,ink=cloths[Math.floor(tint*53)%4],c=[put(g,a-1.6,w/2+1.7,q-.7),put(g,a+1.6,w/2+1.7,q-.7),put(g,a+1.6,w/2+.05,q),put(g,a-1.6,w/2+.05,q)]
       m.quad(...c,ink);m.quad(...c.reverse(),ink)
     }
   }
-  if(!huts&&(greek?w>9.5&&shape<.8:w>17&&shape<.62)){
+  if(!huts&&w>17&&shape<.62){
     // A block around a yard, its roofs sloping to both sides.
     const d=w*.27
     if(!near){
@@ -863,12 +867,6 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape,rise:known,sure},ground,styl
       front(o[j],o[i],h,long)
       m.quad(eave[j],eave[i],top[i],top[j],roof,TILES,long,d*.6);m.quad(in_[i],in_[j],top[j],top[i],roof,TILES,long,d*.6)
       m.quad(n[i],n[j],in_[j],in_[i],ink,skin,Math.max(1,Math.round((long-2*d)/3.2)),h/floor,0,3)
-    }
-    if(greek&&near>1&&w>12){
-      // A porch on wooden posts along one side of the yard.
-      const g=shape<.4?f:back(f),a=l/2-d,b=w/2-d,c=b-Math.min(2.2,b*.7),q=y+h*.62
-      m.quad(put(g,-a,c,q),put(g,-a,b,q+.7),put(g,a,b,q+.7),put(g,a,c,q),roof,TILES,2*a,2.2)
-      for(let i=0;i<4;i++){const [px,,pz]=put(g,(i/3-.5)*(2*a-.6),c+.15,0);drum(m,px,pz,.16,.14,y,q,'wood',4)}
     }
     if(edges){
       box(edges,f,-l/2-over,l/2+over,-w/2-over,w/2+over,y+h-.35,y+h-.15,'wood',null)

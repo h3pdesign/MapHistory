@@ -164,6 +164,7 @@ RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dien
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
 
+TYROL = 'https://geoservices9.civis.bz.it/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&coverageId=p_bz-Elevation__Digital{}Model-0.5m&format=image/tiff&subset=E({{w}},{{e}})&subset=N({{s}},{{n}})'
 CZECH = 'https://ags.cuzk.gov.cz/arcgis{0}?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=5514&imageSR=5514&size={1},{1}&format={2}&f=image'
 
 
@@ -221,6 +222,8 @@ OFFICES = {
            lambda x, y: [pictured(CZECH.format('1/rest/services/ORTOFOTO/MapServer/export', 1500, 'png24'), 'dop_cz', x, y, 5514, 300, 1500)]),
     # Austria: the land and a surface model of one metre. There is no picture, so ways come from the map.
     'at': (3035, lambda x, y, r: [], lambda x, y: [austria('DTM', x, y)], lambda x, y: [austria('DSM', x, y)], lambda x, y: []),
+    # South Tyrol: the land and a surface model of half a metre, both CC0. There is no picture, so ways come from the map.
+    'bz': (25832, lambda x, y, r: [], lambda x, y: [window(TYROL.format('Terrain'), 'dtm_bz', x, y)], lambda x, y: [window(TYROL.format('Elevation'), 'dsm_bz', x, y)], lambda x, y: []),
     # Switzerland: the land only. Its measured roofs come as a geodatabase; the castle is drawn by hand after them.
     'ch': (2056, lambda x, y, r: [], lambda x, y: swiss('swissalti3d', '_0.5_2056_5728.tif', x, y, 270), lambda x, y: swiss('swisssurface3d-raster', '.tif', x, y, 255),
            lambda x, y: swiss('swissimage-dop10', '_0.1_2056.tif', x, y, 255)),

@@ -83,12 +83,16 @@ SCANS = {
     'caernarfon': wales('29_247362_20220318', '29_248362_20220318'),
     'harlech': wales('27_258331_20220111', '30_257331_20220320', '20_258330_20220111', '30_257330_20220320'),
     'beaumaris': wales('29_260376_20220319', '29_260375_20220319', '29_261376_20220319'),
+    'caerphilly': wales('3_315187_20201201', '3_315186_20201125'),
     'tower': england('TQ3080'),
     'windsor': england('SU9575'),
     'dover': england('TR3040'),
     'warwick': england('SP2560', 'SP2565'),
     'bamburgh': england('NU1530', 'NU1535'),
     'alnwick': england('NU1510'),
+    'leeds': england('TQ8050'),
+    'rochester': england('TQ7065'),
+    'arundel': england('TQ0005'),
 }
 R = 2  # squares per metre
 

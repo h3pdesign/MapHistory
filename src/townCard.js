@@ -175,6 +175,14 @@ export async function townCard(section,{about},open,{develops,develop,relief,shi
   about.place.show?.(section)
   if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
   const {ships=[],pages=[]}=about.place
+  // The cards of castles bring their link along.
+  if(plan?.region==='monasteries'&&!pages.length)import('./castles/index.js').then(m=>{
+    const three=m.castleOf(plan.id)
+    if(!three)return
+    const links=make('div','','tripLinks')
+    links.append(Object.assign(make('button',t('Show the monastery in 3D','Kloster in 3D zeigen'),'followRoute'),{onclick:()=>openLink(three.link)}))
+    foot.before(links)
+  }).catch(console.error)
   if(pages.length){
     const links=make('div','','tripLinks')
     links.append(...pages.map(([name,to])=>Object.assign(make('button',name,'followRoute'),{onclick:()=>openLink(to)})))

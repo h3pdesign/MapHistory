@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Plus,Scissors,Tag,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -12,6 +12,7 @@ import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {spanText} from './routeCard.js'
 import {century,grouped,tileWall} from './tileWall.js'
+import {times as hours} from './daylight.js'
 import './shipRegister.css'
 import './castles.css'
 
@@ -26,6 +27,7 @@ const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),
 const label=(b,text)=>{b.title=text;b.setAttribute('aria-label',text);return b}
 const icon=createElement
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss').replaceAll('ø','o').replaceAll('æ','ae')
+const suns={morning:Sunrise,day:Sun,evening:Sunset,night:Moon}
 const orders={hall:['In halls','In Sälen'],place:['By country','Nach Land'],year:['By year','Nach Jahr'],name:['By name','Nach Namen']}
 
 // The four that stand at the entrance.
@@ -39,11 +41,11 @@ export function createCastles(leave){
     <div class="shipTools"><input type="search"><select></select><span role="status"></span><div class="shipPeriods" role="group"></div></div>
     <div class="shipWall" tabindex="-1"><div class="castleHalls"></div><p class="shipLead"></p><div class="shipTiles"></div><button class="shipMore"></button></div>
     <section class="castleStage"><div class="castleView"></div><div class="castleNames"></div><p class="castleWait" role="status"></p>
-      <div class="castleSwitches" role="group"></div><div class="castleZoom"></div>
+      <div class="castleSwitches" role="group"></div><div class="castleZoom"></div><div class="castleLight" role="group" hidden></div>
       <div class="castleCuts" hidden></div><div class="castleTold" hidden></div><div class="castleTimes" role="group"></div></section>
     <article class="castlePage" tabindex="-1"></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),view=q('.castleView'),names=q('.castleNames'),wait=q('.castleWait'),switches=q('.castleSwitches'),cuts=q('.castleCuts'),told=q('.castleTold'),times=q('.castleTimes'),page=q('.castlePage')
+  const q=s=>el.querySelector(s),header=q('header'),view=q('.castleView'),names=q('.castleNames'),wait=q('.castleWait'),lights=q('.castleLight'),switches=q('.castleSwitches'),cuts=q('.castleCuts'),told=q('.castleTold'),times=q('.castleTimes'),page=q('.castlePage')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -54,7 +56,7 @@ export function createCastles(leave){
   const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=grouped(castles3d,c=>c.place[0]).sort((a,b)=>b[1].length-a[1].length).map(([,all])=>all[0].place)
   const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about)))})
   let land=''
-  let entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[]
+  let onMap,entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[],light='day'
 
   const whole=()=>el.classList.contains('immersive')
   function fullscreen(on){
@@ -75,9 +77,9 @@ export function createCastles(leave){
     const shown=halls.map(own=>({own,items:own.castles.filter(c=>found.includes(c))})).filter(h=>h.items.length).map(({own,items})=>({id:own.id,number:own.number,title:of(own.title),wall:own.wall,
       el:hall({number:own.number,title:of(own.title),dates:of(own.dates),text:of(own.text),wall:own.wall,standing:items.map(c=>exhibit({thing:table(c),label:[of(c.name),[of(c.place),spanText(c.years)].join(' · ')],open:()=>{leaving();show(c)}}))})}))
     if(all){
-      const title=t('The parts of a castle','Die Teile einer Burg'),wall='#8a7a5c'
-      shown.unshift({id:'parts',number:1,title,wall,el:hall({number:1,title,text:t('What each wall, tower and ditch was for. Choose a picture to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Bild, um im Modell vor der Stelle zu stehen.'),wall,
-        hanging:parts.map(p=>exhibit({thing:Object.assign(new Image(640,440),{src:p.picture,alt:'',decoding:'async',loading:'lazy'}),label:[of(p.name),of(p.text),of(p.castle.name)],open:()=>{leaving();visitPart(p)}}))})})
+      const title=t('The parts of a castle','Die Teile einer Burg'),wall='#75664b'
+      shown.unshift({id:'parts',number:1,title,wall,el:hall({number:1,title,text:t('What each wall, tower and ditch was for. Choose a part to stand before it in the model of its castle.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Teil aus, um im Modell der Burg davor zu stehen.'),wall,
+        hanging:parts.map(p=>exhibit({thing:Object.assign(new Image(900,760),{src:p.picture,alt:'',decoding:'async',loading:'lazy'}),label:[of(p.name),of(p.text),of(p.castle.name)],open:()=>{leaving();visitPart(p)}}))})})
     }
     const door=all&&make('section','castleDoor',make('div','',make('h2','',t('Museum of castles and palaces','Museum der Burgen und Schlösser')),
       make('p','',t(`${castles3d.length} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.`,`${castles3d.length} Burgen und Schlösser als Modelle auf dem Tisch, nachgebaut nach Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Jedes öffnet sich in 3D.`))),
@@ -137,6 +139,13 @@ export function createCastles(leave){
       one(Tag,t('Names','Namen'),named,()=>{named=!named;drawSwitches();drawNames()}),
       one(whole()?Minimize:Maximize,whole()?t('Exit full screen','Vollbild beenden'):t('Full screen','Vollbild'),null,()=>fullscreen(!whole())))
     switches.lastChild.classList.add('castleFull')
+  }
+  /** Morning, day, evening or night. It stays from castle to castle. */
+  function setLight(id){light=id;stage?.setTime(id);drawLights()}
+  function drawLights(){
+    lights.hidden=!stage
+    lights.setAttribute('aria-label',t('Time of day','Tageszeit'))
+    lights.replaceChildren(...Object.entries(suns).map(([id,sign])=>{const b=label(button('',()=>setLight(id),icon(sign)),of(hours[id].name));b.setAttribute('aria-pressed',String(id===light));return b}))
   }
   function setCut(next,move=true){
     cut=next
@@ -198,12 +207,12 @@ export function createCastles(leave){
     const room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
-      castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t('Whole castle','Ganze Burg')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
+      castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),entry.list==='monasteries'?t('Whole monastery','Ganzes Kloster'):t('Whole castle','Ganze Burg')),onMap&&button('',()=>openLink(`#history?area=${entry.list==='monasteries'?'ú':'ã'}&castle=${entry.id}`),icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
       castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
       make('div','castleActions',button('',()=>openLink('#history?area=ã'),icon(Globe),t('Castles on the map','Burgen auf der Karte')),...(castle?.themes||[]).map(([area,name])=>button('',()=>openLink('#history?area='+area),icon(MapIcon),of(name)))),
-      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
+      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','',t('The sun stands where it can stand at that hour in the course of the year. The lamps at the walls and the lit windows are made up.','Die Sonne steht dort, wo sie zu dieser Stunde im Lauf des Jahres stehen kann. Die Lampen an den Mauern und die hellen Fenster sind erfunden.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
       others.length&&make('h3','',t('Next in this hall','Als Nächstes in diesem Saal')),
       others.length&&make('div','castleTiles',...others.map(c=>button('',()=>{leaving();show(c)},Object.assign(new Image(),{src:c.picture,alt:'',loading:'lazy'}),make('strong','',of(c.name)),make('small','',of(c.place))))),
       make('div','castleActions',button('',()=>{leaving();gallery(room.id)},icon(Landmark),t(`Hall ${room.number}: `,`Saal ${room.number}: `)+of(room.title)),button('',()=>{leaving();gallery()},icon(LayoutGrid),t('All castles','Alle Burgen')))].filter(Boolean))
@@ -216,7 +225,7 @@ export function createCastles(leave){
     stage?.setSun(sight?.[6])
     stage?.look(sight?sight.slice(1,5):castle.home)
   }
-  function clear(){stage?.dispose();stage=null;labels=[];names.replaceChildren();told.hidden=true}
+  function clear(){stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
   async function show(next,at){
     const mine=++asked
     if(entry!==next){clear();castle=null;cut=null}
@@ -226,17 +235,17 @@ export function createCastles(leave){
       view.style.backgroundImage=`url(${entry.picture})`
       switches.replaceChildren();times.replaceChildren();cuts.hidden=true
       story();page.scrollTop=0
-      const [made,buffer,{castleStage}]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js')])
+      const [made,buffer,{castleStage},spot]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn)])
       if(mine!==asked||!el.open)return
-      castle=made;year=castle.stages.some(s=>s[0]===at)?at:castle.usual
+      castle=made;onMap=spot;year=castle.stages.some(s=>s[0]===at)?at:castle.usual
       story();drawTimes();tell()
       await new Promise(done=>setTimeout(done,30))
       if(mine!==asked||!el.open)return
       try{
         stage=castleStage(view,castle,buffer,{small:innerWidth<=900,onPick:tellPart,onMove:placeNames})
         stage.canvas.setAttribute('aria-label',t(`Model of ${castle.name[0]}. Drag to turn, two fingers or the wheel to come closer.`,`Modell von ${castle.name[1]}. Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern.`))
-        stage.setYear(year);wait.hidden=true;view.style.backgroundImage=''
-        drawSwitches();drawNames()
+        stage.setYear(year);stage.setTime(light);wait.hidden=true;view.style.backgroundImage=''
+        drawSwitches();drawLights();drawNames()
       }catch(e){
         console.warn(e)
         wait.textContent=t('This device cannot draw the castle in 3D.','Dieses Gerät kann die Burg nicht in 3D zeichnen.')
@@ -253,16 +262,16 @@ export function createCastles(leave){
     story()
     if(!castle)return
     drawTimes()
-    if(stage){drawSwitches();drawCuts();drawNames();tellPart(stage.chosen)}
+    if(stage){drawSwitches();drawLights();drawCuts();drawNames();tellPart(stage.chosen)}
   }
   onLanguage(render)
   el.addEventListener('close',()=>{asked++;fullscreen(false);clear();castle=null})
   document.addEventListener('visibilitychange',()=>stage?.show(!document.hidden))
   el.place=()=>{
-    const was=entry,at=year,c=cut,n=named,eye=stage?.state(),chosen=[search.value,order.value,land],top=q('.shipWall').scrollTop
+    const was=entry,at=year,c=cut,n=named,sky=light,eye=stage?.state(),chosen=[search.value,order.value,land],top=q('.shipWall').scrollTop
     return async()=>{
       if(!was){[search.value,order.value,land]=chosen;gallery();q('.shipWall').scrollTop=top;return}
-      named=n;await show(was,at);if(c)setCut(c,false);if(eye)stage?.restore(eye)
+      named=n;light=sky;await show(was,at);if(c)setCut(c,false);if(eye)stage?.restore(eye)
     }
   }
   /** Opens #castles, with ?castle=ID and &year, ?hall=ID, or ?part=ID for one of the parts of a castle. */

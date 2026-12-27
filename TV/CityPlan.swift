@@ -5,6 +5,8 @@ import simd
 struct CityPlan:Decodable,Sendable {
     struct Ground:Decodable,Sendable {let nx,ny:Int;let x,z:Double;let far:Bool}
     struct Sight:Decodable,Sendable {let name:[String];let at:[Double];let far,turn:Double;let first:Int?;let tilt:Double?}
+    /// Where guided stories stand, by the longitude and latitude of their steps.
+    let places:[String:[Double]]?
     struct Item:Decodable,Sendable {
         let name:[String]
         let kind:String
