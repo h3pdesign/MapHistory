@@ -1,34 +1,9 @@
-import {ShapeUtils,Vector2} from 'three'
 import {BLOCKS,LATTICE,back,box,disc,drum,loft,put,side,skirt} from './cityModel.js'
+import {tau,move,turned,four,range,arched,square,oval,face,reveal,glass,flat,pull,line,turn,urn,ball,balusters,dormer,stack,smooth} from './stonework.js'
 
 // George Bähr's Church of Our Lady in Dresden, 1726 to 1743. The plan follows the measured 3D model of the state survey (GeoSN,
 // LoD2); heights and openings were read in photographs of 1880 and 2005 whose cameras were solved with that plan.
 // Metres from the middle: a runs east to the choir, b to the right of it, heights count from the square.
-const tau=Math.PI*2,SQ=Math.SQRT1_2
-const move=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {...f,x,z}}
-const turned=(f,t)=>({...f,ux:f.ux*Math.cos(t)-f.uz*Math.sin(t),uz:f.uz*Math.cos(t)+f.ux*Math.sin(t)})
-const four=f=>[f,side(f),back(f),side(back(f))]
-const range=(n,draw)=>Array.from({length:n},(_,i)=>draw(i))
-
-/* Openings, as outlines in a wall: middle, half its width, foot, top. */
-const arched=(a,w,y0,y1,rise=w,n=10)=>[[a-w,y0],[a+w,y0],...range(n+1,i=>{const t=i/n*Math.PI;return [a+w*Math.cos(t),y1-rise+rise*Math.sin(t)]})]
-const square=(a,w,y0,y1)=>[[a-w,y0],[a+w,y0],[a+w,y1],[a-w,y1]]
-const oval=(a,y,w,h,n=18)=>range(n,i=>[a+w*Math.cos(i/n*tau),y+h*Math.sin(i/n*tau)])
-// A flat piece of wall with holes. at(a,y,deep) places a point of it, so that the same wall can also be bent. Blocks are 1.5 metres long.
-function face(m,at,outline,holes,ink){
-  const v=r=>r.map(([a,y])=>new Vector2(a,y)),all=[outline,...holes].flat()
-  for(const tri of ShapeUtils.triangulateShape(v(outline),holes.map(v))){
-    let [p,q,r]=tri.map(i=>all[i]);if((q[0]-p[0])*(r[1]-p[1])-(r[0]-p[0])*(q[1]-p[1])<0)[q,r]=[r,q]
-    const uv=([a,y])=>[a/1.5+90,y/.62+30]
-    m.tri(at(...p,0),at(...q,0),at(...r,0),ink,BLOCKS+.1,uv(p),uv(q),uv(r))
-  }
-}
-// The sides of an opening, running inwards from one depth to another.
-const reveal=(m,at,r,from,to,ink)=>r.forEach((p,i)=>{const q=r[(i+1)%r.length];m.quad(at(...p,from),at(...q,from),at(...q,to),at(...p,to),ink)})
-const pane=[.66,.68,.66]
-// Window panes with their bars. The pattern draws an arch whose edge hides behind the stone.
-const glass=(m,at,a,w,y0,y1,deep)=>{const u=w/.31,h=(y1-y0)*1.03/.86;m.quad(at(a-u/2,y0,deep),at(a+u/2,y0,deep),at(a+u/2,y0+h,deep),at(a-u/2,y0+h,deep),pane,LATTICE)}
-const flat=(f,b)=>(a,y,deep)=>put(f,a,b-deep,y)
 // The long windows: a shallow niche with a round head, in it a lower and an upper window.
 function tall(m,at,a,w,y,ink,niche=w+.85){
   const hole=arched(a,niche,y+6.75,y+20.4),low=square(a,w,y+7.85,y+12.65),high=arched(a,w,y+13.55,y+19.35)
@@ -52,16 +27,6 @@ function door(m,at,a,w,y0,y1,ink){
   return r
 }
 
-/* Mouldings: a profile [out, height] pulled along a line [a, lift]; the line may rise and fall as the cornices of this church do. */
-function pull(m,at,line,profile,ink,top='slate'){
-  for(let i=1;i<line.length;i++)for(let k=1;k<profile.length;k++){
-    const [a0,r0]=line[i-1],[a1,r1]=line[i],[o0,h0]=profile[k-1],[o1,h1,own]=profile[k],p=(a,r,o,h)=>at(a,h+r,-o)
-    m.quad(p(a0,r0,o0,h0),p(a1,r1,o0,h0),p(a1,r1,o1,h1),p(a0,r0,o1,h1),own?top:ink)
-  }
-  // Closed ends.
-  for(const [i,s] of [[0,1],[line.length-1,-1]]){const [a,r]=line[i],v=profile.map(([o,h])=>at(a,h+r,-o));for(let k=1;k<v.length-1;k++)s>0?m.tri(v[0],v[k],v[k+1],ink):m.tri(v[0],v[k+1],v[k],ink)}
-}
-const line=(a0,a1)=>[[a0,0],[a1,0]]
 const STRING=[[0,5.55],[.14,5.6],[.14,5.78],[.42,5.95],[.42,6.15],[0,6.75,1]]
 const ARCHITRAVE=[[0,21.15],[.12,21.2],[.12,21.55],[.3,21.75],[.3,21.9],[0,21.95]]
 const CORNICE=[[0,23.75],[.15,23.8],[.3,24.1],[.85,24.3],[.85,24.6],[1.1,24.85],[1.1,24.95],[-.4,25.5,1]]
@@ -75,31 +40,6 @@ function pilaster(m,at,a,w,y,ink){
   for(const s of [-.66,0,.66])leaf(a+s*w,y+19.5,w*.31,.62,.56);for(const s of [-.36,.36])leaf(a+s*w,y+19.95,w*.31,.6,.6)
   for(const s of [-1,1])for(const [r,q] of [[.27,0],[.14,.06]]){const c=range(8,i=>[a+s*(w-.06)+r*Math.cos(i/8*tau),y+20.68+r*Math.sin(i/8*tau)]);c.forEach((_,i)=>{const j=(i+1)%8;p.tri(at(a+s*(w-.06),y+20.68,-.62-q),at(...c[i],-.56-q),at(...c[j],-.56-q),ink);if(!q)p.quad(at(...c[i],-.2),at(...c[j],-.2),at(...c[j],-.56),at(...c[i],-.56),ink)})}
 }
-// A vase, a ball on its foot, balusters: turned bodies [radius, height].
-const turn=(m,x,z,y,rows,ink,n=8,bays=0)=>{for(let i=1;i<rows.length;i++)drum(m,x,z,rows[i-1][0],rows[i][0],y+rows[i-1][1],y+rows[i][1],ink,n,bays?BLOCKS:0,bays||n,rows[i][1]/.75,rows[i-1][1]/.75)}
-const urn=(m,f,a,b,y,h,ink)=>{const [x,,z]=put(f,a,b,0);turn(m,x,z,y,[[.2,0],[.2,.1],[.08,.18],[.3,.38],[.33,.5],[.16,.58],[.1,.66],[.2,.76],[.14,.9],[0,1]].map(([r,v])=>[r*h*.75,v*h]),ink,7)}
-const ball=(m,f,a,b,y,h,ink)=>{const [x,,z]=put(f,a,b,0);turn(m,x,z,y,[[.26,0],[.2,.2],[.13,.35],[.3,.55],[.27,.8],[0,1]].map(([r,v])=>[r*h,v*h]),ink,7)}
-// Balusters between two rails, b to b+deep.
-function balusters(m,f,a0,a1,b,y,h,ink,deep=.42,gap=.52){
-  const p=m.posts||m,n=Math.max(1,Math.round((a1-a0)/gap));box(m,f,a0,a1,b-deep,b,y,y+h*.18,ink);box(m,f,a0,a1,b-deep-.05,b+.05,y+h*.84,y+h,ink)
-  for(let i=0;i<n;i++){const [x,,z]=put(f,a0+(a1-a0)*(i+.5)/n,b-deep/2,0);turn(p,x,z,y,[[.1,.18],[.17,.38],[.08,.68],[.13,.84]].map(([r,v])=>[r,v*h]),ink,5)}
-}
-// A house on a roof or dome: window in front, hood above it as an arch or a gable, body running back.
-function dormer(m,f,b,back_,{w,open,y0,spring,top,out=.35,arch=true,glazed=true},ink,hood=ink){
-  const at=flat(f,b),n=8,rise=top-spring,head=arch?range(n+1,i=>{const t=i/n*Math.PI;return [w*Math.cos(t),spring+rise*Math.sin(t)]}):[[w,spring],[0,top],[-w,spring]]
-  const hole=arched(0,open,y0+.12,arch?top-(w-open)*.9:spring+.05,open,8)
-  face(m,at,[[-w,y0],[w,y0],...head],[hole],ink);reveal(m,at,hole,0,.4,ink)
-  if(glazed)glass(m,at,0,open,y0+.12,hole[2+4][1],.34)
-  else {const q=[-open,open];m.quad(at(q[0],y0,.3),at(q[1],y0,.3),at(q[1],top,.3),at(q[0],top,.3),'wood');for(let v=y0+.25;v<top-.3;v+=.24)(m.posts||m).quad(at(q[0],v,.26),at(q[1],v,.26),at(q[1],v+.12,.16),at(q[0],v+.12,.16),'timber')}
-  const deep=b-back_;m.quad(at(w,y0,0),at(w,y0,deep),at(w,spring,deep),at(w,spring,0),ink);m.quad(at(-w,y0,deep),at(-w,y0,0),at(-w,spring,0),at(-w,spring,deep),ink);m.quad(at(-w,y0,deep),at(w,y0,deep),at(w,y0,0),at(-w,y0,0),ink)
-  // The hood stands out over the front and follows its line.
-  const wide=(w+out)/w,edge=[[w+out,spring-.08],...head.map(([a,y])=>[a*wide,y+.28]),[-w-out,spring-.08]].filter((p,i,l)=>i===0||Math.hypot(p[0]-l[i-1][0],p[1]-l[i-1][1])>.02),under=edge.map(([a,y])=>[a,y-.24])
-  for(let i=1;i<edge.length;i++){const p=edge[i-1],q=edge[i],u=under[i-1],v=under[i];m.quad(at(...p,-out),at(...p,deep),at(...q,deep),at(...q,-out),hood);m.quad(at(...u,-out),at(...p,-out),at(...q,-out),at(...v,-out),ink);m.quad(at(...u,deep),at(...u,-out),at(...v,-out),at(...v,deep),ink)}
-}
-// An outline of eight sides, square with cut corners, turned with f.
-const eight=(f,half,cut)=>[[half,-cut],[half,cut],[cut,half],[-cut,half],[-half,cut],[-half,-cut],[-cut,-half],[cut,-half]].map(([a,b])=>{const [x,,z]=put(f,a,b,0);return [x,z]}).reverse()
-const stack=(m,f,rows,kind)=>{for(let i=1;i<rows.length;i++)loft(m,([h,c])=>eight(f,h,c),[[[rows[i-1][0],rows[i-1][1]],rows[i-1][2]],[[rows[i][0],rows[i][1]],rows[i][2],rows[i][3],kind,1.1,Math.max(1,(rows[i][2]-rows[i-1][2])/.6)]])}
-
 const FRONT=20,WALL=18.4,PAVILION=6.9,DIAGONAL=25.5,HALF=4.6,REACH=11.95
 export function frauenkirche(m,f,y,h,ink){
   const p=m.posts||m,lift=rows=>rows.map(([o,v,own])=>[o,v+y,own]),string=lift(STRING),architrave=lift(ARCHITRAVE),corn=lift(CORNICE),lead='slate'
@@ -236,10 +176,4 @@ function lantern(m,f,y,h,ink){
   stack(m,f,[c(4,76.2),c(3.65,77),c(3.3,77.5),c(3.32,78.3),c(3.5,79.4),c(3.55,80.4),c(3.35,81.3),c(2.8,82),c(2,82.5),c(1.5,82.65),c(1.95,82.8),c(1.95,83.15),c(1.1,83.6),c(.75,83.8),c(.68,85.3),c(.9,85.45),c(.9,85.75),c(.4,86.1),c(.25,86.5)])
   turn(m,x,z,y,[[.25,86.4],[.4,86.5],[.4,86.65],[.3,86.8],[.6,87.3],[.62,87.7],[.4,88.3],[.12,88.6]],'gilt',12)
   const t=.09,g=turned(f,Math.PI/2);box(m,g,-t,t,-t,t,y+88.5,y+h,'gilt');box(m,g,-.75,.75,-t,t,y+89.9,y+90.1,'gilt');for(const [a,v] of [[-.75,90],[.75,90],[0,h-.12]]){const s=.17;box(p,g,a-s,a+s,-t*1.4,t*1.4,y+v-s,y+v+s,'gilt')}
-}
-// Shares the light between triangles that meet in a corner of a curved roof.
-function smooth(m,from){
-  const sums=new Map(),key=i=>`${Math.round(m.at[i*3]*50)},${Math.round(m.at[i*3+1]*50)},${Math.round(m.at[i*3+2]*50)}`
-  for(let i=from;i<m.count;i++){const k=key(i),s=sums.get(k)||[0,0,0];for(let j=0;j<3;j++)s[j]+=m.normal[i*4+j];sums.set(k,s)}
-  for(let i=from;i<m.count;i++){const s=sums.get(key(i)),l=Math.hypot(...s)||1;for(let j=0;j<3;j++)m.normal[i*4+j]=Math.round(s[j]/l*127)}
 }
