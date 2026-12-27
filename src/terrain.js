@@ -40,7 +40,7 @@ varying vec2 tex;
 varying vec3 slope;
 varying float height;
 uniform sampler2D chart, modern;
-uniform float blend;
+uniform float blend, split, fade;
 uniform float opacity, low, high, interval;
 uniform bool shade, contours, coastal, enhanceInk;
 uniform vec3 tonePaper, toneInk;
@@ -70,6 +70,12 @@ void main(){
   vec3 color = mix(base,ink.rgb,amount);
   color *= mix(vec3(1.),ink.rgb,opacity*(1.-opacity)*ink.a*1.6);
   if(blend>0.) color=mix(color,texture2D(modern,tex).rgb,blend);
+  // The second picture right of a line on the screen, or fading in over the whole map.
+  float turn=split>=0. ? step(split,gl_FragCoord.x) : fade;
+  if(turn>0.){
+    vec4 second=texture2D(modern,tex);
+    color=mix(color,mix(base,second.rgb,second.a),turn);
+  }
   vec3 normal = normalize(slope);
   vec3 light = normalize(vec3(-.72,.8,-.52));
   float diffuse = dot(normal,light);
@@ -141,7 +147,7 @@ export function makeTerrain(d) {
   grid.computeVertexNormals()
   const uniforms = {
     gain:{value:1}, low:{value:min}, high:{value:max}, opacity:{value:0},
-    modern:{value:null}, blend:{value:0}, chart:{value:null}, contours:{value:false}, shade:{value:true},
+    modern:{value:null}, blend:{value:0}, split:{value:-1}, fade:{value:0}, chart:{value:null}, contours:{value:false}, shade:{value:true},
     interval:{value:10**Math.round(Math.log10(Math.max(1,(max-min)/12)))},
     coastal:{value:!!d.coastal},enhanceInk:{value:false},
     tonePaper:{value:new T.Vector3()},toneInk:{value:new T.Vector3()},toneColour:{value:-1},dim:{value:1}
@@ -169,6 +175,8 @@ export function makeTerrain(d) {
     uniforms.contours.value = settings.contours
     uniforms.opacity.value = settings.opacity
     uniforms.blend.value = settings.blend||0
+    uniforms.split.value = settings.split??-1
+    uniforms.fade.value = settings.fade||0
     rim.visible = !settings.flat
     const pos = rim.geometry.attributes.position
     for (let i=0; i<pos.count; i+=2) {
