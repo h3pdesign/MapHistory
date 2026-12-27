@@ -6,6 +6,12 @@ import {sources as warSources,themes,toll} from '../src/worldWarsData.js'
 import {between,lost,names,sources,wars} from '../src/naviesData.js'
 import {startWars} from '../src/startWars.js'
 import {packArmies} from './tv-armies.mjs'
+import {inBoth} from './tv-slavetrade.mjs'
+import {battles as fought} from '../src/battles/index.js'
+import {planeModels} from '../src/airRegister.js'
+import {landModels} from '../src/land/register.js'
+import {halls,pieces} from '../src/worldWars/halls.js'
+import {range,tables} from '../src/worldWars/toll.js'
 
 const load=async file=>JSON.parse(await readFile('public/'+file,'utf8'))
 /** Where an address of the website leads in the app: a kind, an id and the number of an event. */
@@ -19,6 +25,42 @@ function goal(href,known,area='A'){
   const title=asked.get('event'),cut=title.indexOf(' '),event=known.get(title.slice(0,cut)+title.slice(cut+1))
   if(!event)throw Error('The World Wars lead to an event that is not there: '+title)
   return {kind:'event',id:area,event}
+}
+const both=text=>Array.isArray(text)?text:[text,text]
+// The years of the pictures, as yearOf() in src/worldWars/page.js writes them.
+export const yearOf=year=>[year,year.replace('c. ','um ').replace('before ','vor ').replace(/^(\d+)s$/,'$1er Jahre')]
+/** The halls of the museum with their pictures. TV/WarsTV.swift shows them with the maps of the wars and the numbers of the dead. */
+export async function packWarHalls({out,save,known,texts}){
+  const pictures=JSON.parse(await readFile('src/worldWars/pictures.json','utf8')),stills=JSON.parse(await readFile('src/battleMuseum/stills.json','utf8')),folder='museums/worldwars/'
+  const cards=new Map(themes.flatMap(row=>row.cards).map(card=>[card[0],card])),ratio=([w,h])=>+(w/h).toFixed(3),hung=[...pieces.values()]
+  const small=({id})=>pictures[id][0]<=460&&pictures[id][1]<=560
+  await mkdir(out+'/'+folder+'large',{recursive:true})
+  await Promise.all(hung.flatMap(p=>[copyFile(`public/worldwars/museum/${p.id}.webp`,`${out}/${folder}${p.id}.webp`),...small(p)?[]:[copyFile(`public/worldwars/museum/large/${p.id}.avif`,`${out}/${folder}large/${p.id}.avif`)]]))
+  const model=['Model in 3D','Modell in 3D'],item=ref=>{
+    const [kind,id]=ref.includes(':')?ref.split(':'):['piece',ref]
+    if(kind==='battle'){const b=fought.find(b=>b.id===id);return {picture:`museums/battles/${id}.webp`,ratio:ratio(stills[id]),name:both(b.name),lines:[both(b.date),['Table model','Tischmodell']],go:['battle',id]}}
+    if(kind==='unit')return {picture:`ships/land-${id}.webp`,ratio:1.5,name:both(landModels.find(m=>m.id===id).n),lines:[model],go:['unit',id]}
+    if(kind==='plane'){const p=planeModels.find(p=>p.id==='air-'+id);return {picture:`ships/land-air-${id}.webp`,ratio:1.5,name:both(p.n),lines:[both(p.type),model],go:['unit','air-'+id]}}
+    const p=pieces.get(id)
+    return {picture:`${folder}${id}.webp`,ratio:ratio(pictures[id]),frame:'dark',name:both(p.name),lines:[yearOf(p.year)],go:['warpiece',id]}
+  }
+  const door=given=>{
+    const [href,,,years,name]=typeof given==='string'?cards.get(given):given
+    if(href.startsWith('#writers'))return {name,go:['museum','writers']}
+    if(!href.startsWith('#history'))return {name,go:['link',href]}
+    const to=goal(href,known)
+    return {name:to.kind==='area'?name.map(n=>n+', '+years):name,go:to.kind==='event'?['event','A',String(to.event)]:[to.kind,to.id]}
+  }
+  await save('museums/worldwars',{title:['Museum of the World Wars','Museum der Weltkriege'],views:[{id:'halls',tab:['Halls','Säle'],
+    text:['Two wars within one lifetime cost more than seventy million people their lives. This museum tells how they came about, how they were fought and what was done to people: in photographs, on maps and in the themes of this app.','Zwei Kriege innerhalb eines Menschenlebens kosteten mehr als siebzig Millionen Menschen das Leben. Dieses Museum erzählt, wie es dazu kam, wie sie geführt wurden und was Menschen angetan wurde: in Fotografien, auf Karten und in den Themen dieser App.'],
+    halls:halls.map(h=>({title:h.title,dates:both(h.dates),wall:h.wall,text:h.course===undefined?h.text:texts[h.course].text,hanging:h.hang.map(item),standing:h.stand.map(item),
+      links:[...h.course===undefined?[]:[{name:['The war on the map, day by day','Der Krieg auf der Karte, Tag für Tag'],go:['wars',String(h.course+1)]}],...h.toll?[{name:['The dead in numbers','Die Toten in Zahlen'],go:['wars','dead']}]:[],...h.doors.map(door)]}))}]})
+  await save('museums/worldwars-pieces',hung.map(p=>{
+    const [,,,author,licence]=pictures[p.id],free=licence==='Public domain'?['public domain','gemeinfrei']:[licence,licence],cut=p.event?.indexOf(' '),event=p.event&&known.get(p.event.slice(0,cut)+p.event.slice(cut+1))
+    if(p.event&&!event)throw Error('Unknown event of the museum of the World Wars: '+p.event)
+    return {id:p.id,hall:[p.hall.number,p.hall.title],wall:p.hall.wall,name:p.name,picture:small(p)?`${folder}${p.id}.webp`:`${folder}large/${p.id}.avif`,ratio:ratio(pictures[p.id]),work:!small(p)||undefined,
+      about:[yearOf(p.year)],text:p.text,links:event?[{name:['On the map','Auf der Karte'],go:['event','A',String(event)]}]:[],credit:['Picture: ','Bild: '].map((word,i)=>word+(author?author+', ':'')+free[i]+', Wikimedia Commons')}
+  }))
 }
 export async function packWars({out,save,known}){
   const texts=await load('worldwars/overview.json'),maps=await Promise.all(['ww1','ww2'].map(id=>load(id+'/stages.json')))
@@ -36,9 +78,13 @@ export async function packWars({out,save,known}){
       sides:Object.entries(sides).filter(([side])=>side!=='-').map(([id,[tone,...name]])=>({id,tone,name})),
       stages:stages.map(([date,en,de,held])=>({date,name:[en,de],sides:Object.keys(sides).filter(side=>side!=='-'&&Object.values(held).some(([,holder,...parts])=>holder===side||parts.some(([part])=>part===side)))})),
       chapters:texts[i].chapters.map(({events,...chapter})=>({...chapter,events:events.map(([title,...name])=>({event:goal('#history?event='+title,known).event,name}))}))})),
-    toll,themes:cards,sources:warSources.map(([name])=>name),
+    toll,tables:tables.map(({war,name,note,source,rows})=>{
+      const most=Math.max(...rows.map(r=>r[2]))
+      return {war,name,note,source:source[1],rows:rows.map(([who,low,high])=>({who,low:low/most,high:high/most,number:inBoth(()=>range(low,high))}))}
+    }),themes:cards,sources:warSources.map(([name])=>name),
     start:startWars.map(([href,,years,...name])=>({goal:goal(href,known),years,name}))
   })
+  await packWarHalls({out,save,known,texts})
   const page=await readFile('src/navies.js','utf8'),css=await readFile('src/navies.css','utf8')
   // The outlines of the ships, also those that the page builds for the age of sail.
   const hulls=Function(page.match(/^const hulls=\{[\s\S]*?(?=^const shipShape)/m)[0]+';return hulls')()

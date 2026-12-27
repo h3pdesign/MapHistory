@@ -13,7 +13,7 @@ export const tables=[
     [['Jews','Juden'],6000,6000],[['Soviet prisoners of war','Sowjetische Kriegsgefangene'],3300,3300],[['Poles who were not Jews','Nichtjüdische Polen'],1800,1800],[['Serbs, by the Ustasha','Serben, durch die Ustascha'],310,310],[['Sinti and Roma','Sinti und Roma'],250,500],[['Patients and disabled people','Kranke und Menschen mit Behinderungen'],250,300]]}
 ]
 const words=n=>n<1000?(n*1000).toLocaleString(language==='de'?'de':'en-GB'):(n/1000).toLocaleString(language==='de'?'de':'en-GB',{maximumFractionDigits:1})
-const range=(a,b)=>{const big=a>=1000&&b>=1000,one=v=>big?words(v):(v*1000).toLocaleString(language==='de'?'de':'en-GB');return (words(a)===words(b)?one(a):one(a)+'–'+one(b))+(big?t(' million',' Mio.'):'')}
+export const range=(a,b)=>{const big=a>=1000&&b>=1000,one=v=>big?words(v):(v*1000).toLocaleString(language==='de'?'de':'en-GB');return (words(a)===words(b)?one(a):one(a)+'–'+one(b))+(big?t(' million',' Mio.'):'')}
 export function tollBox(){
   const war=['ww1','ww2'],dots=toll.map(({soldiers,civilians},i)=>{
     const group=(count,name,...what)=>{

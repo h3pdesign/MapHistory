@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -116,6 +116,7 @@ enum Destination: Hashable {
         case .laboratory(let hall): LaboratoryTV(hall:hall)
         case .astronomer(let id): AstronomerTV(id:id)
         case .napoleon(let id): NapoleonTV(id:id)
+        case .warPiece(let id): NapoleonTV(id:id,wars:true)
         case .slaveTrade(let id): SlaveTradeTV(id:id)
         case .enlightenment(let open): EnlightenmentTV(open:open)
         case .writer(let id,let work): WriterTV(id:id,work:work)
@@ -282,8 +283,8 @@ struct Section: Identifiable {
         }
     }
     private static var wars:Section {
-        Section(id:"worldwars",title:["The World Wars","Die Weltkriege"],
-                text:["Both wars on one page: how the fronts moved, what happened when, how many died, and the way to every theme.","Beide Kriege auf einer Seite: wie sich die Fronten verschoben, was wann geschah, wie viele starben und der Weg zu jedem Thema."],
+        Section(id:"worldwars",title:["Museum of the World Wars","Museum der Weltkriege"],
+                text:["A museum with 22 halls, from the road to war to the memorials: photographs, how the fronts moved day by day, how many died, and the way to every theme.","Ein Museum mit 22 Sälen, vom Weg in den Krieg bis zu den Denkmälern: Fotografien, wie sich die Fronten Tag für Tag verschoben, wie viele starben und der Weg zu jedem Thema."],
                 route:.wars(.init()),entries:[
                     Entry(title:["The course of the First","Verlauf des Ersten"],route:.wars(.init(view:"1"))),Entry(title:["The course of the Second","Verlauf des Zweiten"],route:.wars(.init(view:"2"))),
                     Entry(title:["The dead","Die Toten"],route:.wars(.init(view:"dead"))),Entry(title:["All themes","Alle Themen"],route:.wars(.init(view:"themes")))]
@@ -501,7 +502,8 @@ struct CollectionHome: View {
         if parts.first=="raids" {return [.raids(.init(view:parts.count>1 ? String(parts[1]):"cities",city:UserDefaults.standard.string(forKey:"city"),plane:UserDefaults.standard.string(forKey:"plane")))]}
         if parts.first=="zeppelins" {return [.zeppelins(.init(list:parts.count>1 ? String(parts[1]):"flights",item:parts.count>2 ? String(parts[2]):nil,fly:UserDefaults.standard.bool(forKey:"fly")))]}
         if parts.first=="aviation" {return [.aviation(.init(view:parts.count>1 ? String(parts[1]):"aircraft",item:parts.count>2 ? String(parts[2]):nil))]}
-        if parts.first=="worldwars" {return [.wars(.init(view:parts.count>1 ? String(parts[1]):"1"))]}
+        if parts.first=="worldwars",parts.count>2 {return [.warPiece(String(parts[2]))]}
+        if parts.first=="worldwars" {return [.wars(.init(view:parts.count>1 ? String(parts[1]):"halls"))]}
         if parts.first=="navies" {return [.navies(.init(war:parts.count>2 ? String(parts[2]):"2",view:parts.count>1 ? String(parts[1]):"fleets"))]}
         if parts.first=="armies" {return [.armies(.init(war:parts.count>2 ? String(parts[2]):"2",view:parts.count>1 ? String(parts[1]):"strength"))]}
         if parts.first=="historians" {

@@ -1411,8 +1411,30 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(name.exists)
     }
     /// The World Wars: the next day on the map, a chapter with its event, and a theme.
+    func testWarHalls() {
+        var app=launch("worldwars")
+        for (hall,first) in [(1,"suttner"),(8,nil),(18,nil),(21,nil)] as [(Int,String?)] {
+            let button=app.buttons["hall \(hall)"]
+            XCTAssertTrue(app.buttons["hall 1"].waitForExistence(timeout:30))
+            if hall==1 {focus(button,.down,in:app)} else {focus(button,.right,in:app)}
+            remote.press(.select);sleep(3)
+            snapshot("Hall \(hall)")
+            if let first {XCTAssertTrue(app.buttons["exhibit "+first].exists)}
+        }
+        app=launch("worldwars/piece/suttner")
+        let name=app.staticTexts["pieceName"]
+        XCTAssertTrue(name.waitForExistence(timeout:20))
+        let before=name.label
+        focus(app.buttons["nextPiece"],.up,in:app)
+        remote.press(.select);sleep(2)
+        XCTAssertNotEqual(name.label,before)
+        snapshot("The next photograph")
+        app=launch("worldwars/dead")
+        for _ in 0..<4 {remote.press(.down);sleep(1)}
+        snapshot("The dead by country")
+    }
     func testWorldWars() {
-        let app=launch("worldwars")
+        let app=launch("worldwars/1")
         let map=app.otherElements["warMap"],day=app.staticTexts["warDay"]
         XCTAssertTrue(day.waitForExistence(timeout:30))
         expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:map)
@@ -1710,6 +1732,19 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["engine watt-engine"].hasFocus)
         snapshot("The wall with the engines")
     }
+    /// The flight over the North Pole goes over the pack ice of spring.
+    func testPackIce() {
+        let app=launch("zeppelins/flights/pole1926")
+        let fly=app.buttons["flyZeppelin"]
+        XCTAssertTrue(fly.waitForExistence(timeout:30))
+        sleep(3)
+        snapshot("The Arctic in spring")
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == 'flight follow'"),evaluatedWith:app.otherElements["zeppelinStage"])
+        waitForExpectations(timeout:30)
+        sleep(12)
+        snapshot("Over the pack ice")
+    }
     func testZeppelins() {
         let app=launch("zeppelins")
         let first=app.buttons["zeppelin first1900"]
@@ -1746,6 +1781,7 @@ final class RemoteTests: XCTestCase {
         let ship=app.buttons["wall lz3"]
         XCTAssertTrue(ship.waitForExistence(timeout:10))
         focus(ship,.right,in:app)
+        snapshot("The wall of airships")
         remote.press(.select)
         let model=app.otherElements["airshipModel"]
         XCTAssertTrue(model.waitForExistence(timeout:10))

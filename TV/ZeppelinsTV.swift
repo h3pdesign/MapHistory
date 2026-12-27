@@ -349,7 +349,7 @@ struct ZeppelinsTV: View {
 
     // The airships -----------------------------------------------------------------
     private func wall(_ model:ZeppelinModel)->some View {
-        VStack(alignment:.leading,spacing:0) {
+        ScrollView {
             LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:18),count:5),spacing:18) {
                 ForEach(model.data.ships) { s in
                     Button {open(model,s)} label: {
@@ -361,7 +361,8 @@ struct ZeppelinsTV: View {
                     }.buttonStyle(.tv(.row)).accessibilityIdentifier("wall "+s.id)
                 }
             }
-        }.padding(.horizontal,32).frame(maxHeight:.infinity).background(Color(hex:"#eef3f3")).focusSection()
+            .padding(.horizontal,32).padding(.vertical,40)
+        }.frame(maxHeight:.infinity).background(Color(hex:"#eef3f3")).focusSection()
     }
     private func hall(_ model:ZeppelinModel,_ ship:ZeppelinData.Item)->some View {
         ZStack {
