@@ -1,4 +1,5 @@
 import {greek} from './greekModels.js'
+import {acropolis,form,origin} from './acropolis.js'
 
 // The 3D view of ancient Athens, built like that of Rome: see src/rome3d.js for what each entry means. The outlines and
 // years come from data/plans/athens.txt, the ground from scripts/city3d.py, the Greek models from src/greekModels.js.
@@ -13,7 +14,7 @@ const RE=['Pauly-Wissowa','https://de.wikisource.org/wiki/RE:Athenai_1a'],known=
 }
 const wall=[9,known.walls,'plaster',52],wood='#b5b184',rock='#b9ad90',square='#d8caa6'
 export const athens3d={
-  id:'athens',name:['Athens','Athen'],span:[-600,600],usual:-410,shapes:greek,
+  id:'athens',name:['Athens','Athen'],span:[-600,600],usual:-410,shapes:{...greek,...acropolis},form,
   // far: the grid of the country around, 24 cells over the fine ground and 100 more on every side.
   ground:{file:'plans/athens.dem',west:23.698,south:37.955,east:23.752,north:37.997,nx:394,ny:390,far:{cells:24,reach:100}},
   heart:[23.7262,37.9738],country:'#b3b07f',fog:[6500,22000],
@@ -59,14 +60,14 @@ export const athens3d={
     [-550,null,square,[[23.7320,37.9687],[23.7342,37.9687],[23.7342,37.9701],[23.7320,37.9701]]]
   ],
   models:{
-    'Acropolis':['rampart',0],
-    'Parthenon':['temple',19.5,null,{cols:[8,17],front:80,roof:'marble',base:155,keep:true}],
+    'Acropolis':['acropolis',0,null,{at:origin,keep:true}],
+    'Parthenon':['parthenon',19.5,null,{at:origin,base:155,keep:true}],
     'Older temple (Hekatompedon)':['temple',14,null,{cols:[6,13],front:80,base:154.5,keep:true}],
-    'Old Temple of Athena':['temple',13,null,{cols:[6,12],front:80,base:153.5,keep:true}],
-    'Erechtheion':['erechtheion',12,null,{base:152,keep:true}],'Propylaia':['propylaia',14,null,{base:145,keep:true}],
-    'Temple of Athena Nike':['temple',7,null,{cols:[4,0],front:80,ionic:true,roof:'marble',base:146,keep:true}],
-    'Bronze Athena (Promachos)':['promachos',11,null,{base:149.5,keep:true}],
-    'House of the Arrhephoroi':['hall',6,null,{base:151,keep:true}],'Chalkotheke':['stoa',7,null,{front:350,base:151.5,keep:true}],
+    'Old Temple of Athena':['opisthodomos',13,null,{at:origin,base:153,keep:true}],
+    'Erechtheion':['erechtheion',12,null,{at:origin,base:152,keep:true}],'Propylaia':['propylaia',18,null,{at:origin,base:144.9,keep:true}],
+    'Temple of Athena Nike':['nike',7,null,{at:origin,base:143.8,keep:true}],
+    'Bronze Athena (Promachos)':['promachos',11,null,{base:149.4,keep:true}],
+    'House of the Arrhephoroi':['hall',6,null,{base:151,keep:true}],'Chalkotheke':['store',7.5,null,{at:origin,base:150.9,keep:true}],
     'Sanctuary of Zeus Polieus':['enclosure',5.5,null,{wall:2,front:80,inner:[4,0,8,5],altar:-7,base:154,keep:true}],
     'Sanctuary of Artemis Brauronia':['enclosure',2.4,null,{base:148.5,keep:true}],
     'Temple of Roma and Augustus':['round',9,null,{base:155,keep:true}],
