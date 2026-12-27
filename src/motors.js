@@ -29,6 +29,10 @@ const engines={
   v54:['V-54','V12',38.8,2000,500,{diesel:1,out:'open'}],v55:['V-55','V12',38.8,2000,500,{diesel:1,out:'open'}],avds:['Continental AVDS-1790','V12',29.4,2400,650,{diesel:1,air:1,blower:.03}],
   mb509:['Daimler-Benz MB 509','V12',44.5,2300,600,{out:'open'}],zundapp:['Zündapp','I2',.7,4500,1000,{two:1,air:1}],
   mb838:['MTU MB 838','V10',37.4,2200,600,{diesel:1,blower:.04}],mb873:['MTU MB 873','V12',47.6,2600,650,{diesel:1,blower:.05}],
+  // The first tanks and armoured cars, and those between the wars
+  rolls40:['Rolls-Royce','I6',7.4,1500,350,{out:'quiet'}],lanchester:['Lanchester','I6',4.8,2200,450,{}],austin:['Austin','I4',5.9,1500,400,{}],ehrhardt:['Daimler','I4',12,1000,350,{}],sunbeam:['Sunbeam','V12',15.9,2100,400,{out:'open'}],ricardo4:['Ricardo','I4',12.7,1200,350,{out:'pipe'}],libertyL12:['Liberty L-12','V12',27,1400,450,{out:'open',angles:[0,.0625,.1667,.2292,.3333,.3958,.5,.5625,.6667,.7292,.8333,.8958]}],
+  fordT:['Ford Model T','I4',2.9,1600,450,{}],beaver:['Beaver','I4',6.6,1300,400,{}],holt:['Holt','I4',14,800,300,{}],daimler60:['Daimler-Benz','I4',9,1200,350,{}],daimlerK:['Daimler-Benz','I6',31,1300,350,{out:'open'}],maybachM:['Maybach','I6',23,1200,350,{out:'pipe'}],fiatA12:['Fiat A.12','I6',21.7,1400,400,{out:'open'}],fiat304:['Fiat 304','I4',6.2,1700,450,{}],
+  ams18:['AMO/MS','I4',5.6,1800,500,{air:1}],siddeley8:['Armstrong Siddeley','V8',7.7,2000,500,{air:1}],siddeley4:['Armstrong Siddeley','F4',6.7,2200,600,{air:1}],siddeley12:['Armstrong Siddeley','V12',35.8,1500,450,{air:1,out:'open'}],
   // Aircraft
   wright:['Wright','I4',3.3,1090,500,{out:'stub'}],antoinette:['Antoinette 8V','V8',8,1100,450,{out:'stub'}],anzani:['Anzani','W3',3.4,1400,500,{air:1,out:'stub',angles:[0,.4167,.5833]}],d2:['Mercedes D II','I6',9.5,1400,350,{out:'open'}],
   curtiss:['Curtiss V-8','V8',8.2,1100,450,{out:'stub'}],roberts:['Roberts','I6',6,1200,450,{two:1,out:'open'}],argus:['Argus','I4',7,1250,400,{out:'open'}],renault12:['Renault 12F','V12',22,1600,400,{out:'open'}],salmson:['Salmson 9Z','R9',18.7,1600,400,{out:'open'}],
@@ -61,6 +65,9 @@ const engineOf=(id,count)=>{
 }
 // What a tank drives with, the length of one track link in metres ('r' behind it for links with rubber, 0 for wheels), and its guns: speed of the shell in m/s, machine-gun rounds a minute.
 const tanks={
+  'little-willie':['knight',1,.2],'mark4-female':['knight',1,.2,0,550],'gun-carrier':['knight',1,.2,634],mark8:['libertyL12',1,.24,411,500],mark9:['ricardo',1,.2,0,600],'medium-b':['ricardo4',1,.18,0,600],'medium-c':['ricardo',1,.19,0,600],skeleton:['beaver',2,.18,0,500],ford3ton:['fordT',2,.15,0,500],'holt-electric':['holt',1,.2,200,450,{electric:1}],
+  'tsar-tank':['sunbeam',2,0,0,600],lk2:['daimler60',1,.14,487,450],a7vu:['daimler165',2,.25,487,450],'k-wagen':['daimlerK',2,.3,465,450],char2c:['maybachM',2,.24,529,450],fiat2000:['fiatA12',1,.2,345,400],fiat3000:['fiat304',1,.15,0,600],t18:['ams18',1,.11,442,600],
+  'vickers-medium':['siddeley8',1,.13,564,500],vickers6ton:['siddeley4',1,.09,0,500],independent:['siddeley12',1,.14,564,500],'carden-loyd':['fordT',1,.05,0,500],christie1931:['libertyL12',1,.24,610,500],'rolls-royce':['rolls40',1,0,0,500],'lanchester-car':['lanchester',1,0,0,500],'austin-car':['austin',1,0,0,600],ehrhardt:['ehrhardt',1,0,0,450],
   mark1:['knight',1,.2,411,550],mark4:['knight',1,.2,411,550],mark5:['ricardo',1,.2,411,600],whippet:['tylor',2,.2,0,600],schneider:['schneider',1,.2,200,450],stchamond:['panhard',1,.22,529,450,{electric:1}],ft:['renault18',1,.25,388,450],a7v:['daimler165',2,.25,487,450],
   panzer1:['krupp305',1,.09,0,680],panzer2:['hl62',1,.1,780,850],pz38t:['praga',1,.104,741,550],panzer3:['hl120',1,.12,835,850],panzer4:['hl120',1,.12,750,850],stug3:['hl120',1,.12,750,850],hetzer:['pragaAc',1,.104,750,850],
   panther:['hl230',1,.15,925,850],jagdpanther:['hl230',1,.15,1000,850],tiger1:['hl210',1,.13,773,850],tiger2:['hl230',1,.3,1000,850],elefant:['hl120',2,.13,1000,850,{electric:1}],

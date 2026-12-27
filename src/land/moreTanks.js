@@ -1,4 +1,4 @@
-import {row,mirror,american,british,sand,german,grey,soviet,japanese,gear,rhomboid,heavySoviet,sherman} from './tanks.js'
+import {row,mirror,american,british,sand,german,grey,soviet,japanese,gear,heavySoviet,sherman} from './tanks.js'
 
 // More tanks, tank destroyers and assault guns, drawn as in tanks.js.
 const green=[soviet,'#465231'],desert=[sand,'#a88e58'],french=['#5f6b44','#8a7346','#6e4f32']
@@ -12,7 +12,7 @@ export function openTurret(k,half,y0,y1,{top=1,thick=.07,breech=.2,shells=5}={})
   for(const s of mirror){k.box([mx-.2,y0+.25,s*.42],[.3,.06,.3],k.canvas);for(let i=0;i<shells;i++)k.bar([half.at(-1)[0]+.2+i*.13,y0+.1,s*half[1][1]*.72],[half.at(-1)[0]+.2+i*.13,y0+.5,s*half[1][1]*.72],.045,['#a5823f','metal'],.03,10)}
 }
 /** Chassis after the Vickers six-ton tank: the T-26 and the 7TP. */
-function vickers(k){
+export function vickers(k){
   const {body,box,P}=k
   k.running({z:1.02,wide:.27,ends:[[1.95,.72,.3],[-1.95,.62,.28]],road:[-1.52,-1.18,-.72,-.38,.18,.52,.98,1.32],r:.15,y:.22,rollers:row(-1.35,1.2,4),rollerY:.95,rollerR:.1,link:.1,style:'bolts'})
   body([[-2.3,1.05],[-2.1,.42],[1.8,.4],[2.3,.75],[2.0,.95],[1.05,1.1],[.95,1.5],[-1.0,1.5],[-1.05,1.3],[-2.25,1.2]],[[.4,.8],[1.02,.82],[1.04,1.06],[1.5,1.04]])
@@ -43,7 +43,6 @@ function tankHunter(k,hundred=false){
 }
 
 export const moreTanks={
-  mark5:{joint:'rivet',tread:'plate',paint:'#6d6547',draw:k=>rhomboid(k,{male:true,cab:true})},
   panzer1:{paint:grey,draw(k){
     const {body,box,P,tower}=k
     k.running({z:.88,wide:.27,ends:[[1.62,.66,.27],[-1.55,.35,.28]],road:[-.92,-.35,.22,.92],r:.25,y:.31,rollers:[-.7,0,.7],rollerY:.86,rollerR:.08,link:.09,style:'bolts'})
