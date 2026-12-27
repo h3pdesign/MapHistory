@@ -21,6 +21,7 @@ import {moments,siege,year as siegeYear} from './dybbol.js'
 //   from   the zoom from which it is drawn there, if not that of the churches
 //   hides  names of parts of that city which this plan shows in more detail
 //   old    earlier names, each until a year
+//   led    true if the last earlier name leads in the lists, with that of today behind it, as for the German towns of Prussia
 //   region its place in the list of plans, one of `regions`
 //   note   what else the caption says
 //   straight  walls that run straight from corner to corner, not in a curve
@@ -219,7 +220,7 @@ export const cities=[
   {id:'luebeck',region:'north',name:['Lübeck','Lübeck'],view:[10.686,53.867,3300],box:[10.646,53.844,10.726,53.89],span:[1143,2026],usual:1400},
   {id:'dresden',region:'north',name:['Dresden','Dresden'],view:[13.74,51.053,2300],box:[13.676,51.024,13.804,51.082],span:[1206,2026],usual:1750},
   {id:'zittau',region:'north',name:['Zittau','Zittau'],view:[14.807,50.897,9500],box:[14.77,50.875,14.85,50.918],span:[1238,2026],usual:1750},
-  {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
+  {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],led:true,view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
   {id:'hedeby',region:'nordic',name:['Hedeby','Haithabu'],view:[9.567,54.4918,7500],box:[9.5,54.468,9.63,54.526],span:[750,2026],usual:980},
   {id:'dybbol',region:'nordic',name:['Dybbøl redoubts','Düppeler Schanzen'],view:[9.7545,54.9075,5000],box:[9.674,54.867,9.816,54.945],span:[1862,2026],usual:1864,days:{year:siegeYear,moments}},
   {id:'krakow',region:'eastern',name:['Kraków','Krakau'],view:[19.938,50.06,2300],box:[19.882,50.031,19.994,50.089],span:[850,2026],usual:1500},
@@ -237,7 +238,7 @@ export const cities=[
   {id:'valletta',region:'malta',name:['Valletta','Valletta'],view:[14.5135,35.8955,2300],box:[14.487,35.874,14.54,35.911],span:[1274,2026],usual:1750},
   {id:'mdina',region:'malta',name:['Mdina','Mdina'],old:[[870,'Melite','Melite']],view:[14.4015,35.8845,4000],box:[14.387,35.874,14.414,35.892],span:[-700,2026],usual:1750},
   {id:'flensburg',region:'nordic',name:['Flensburg','Flensburg'],view:[9.4365,54.7886,5700],box:[9.395,54.765,9.477,54.809],span:[1170,2026],usual:1600},
-  {id:'gdansk',region:'hansecoast',name:['Gdańsk','Gdańsk'],old:[[1945,'Danzig','Danzig']],view:[18.6531,54.3497,5000],box:[18.601,54.324,18.699,54.374],span:[980,2026],usual:1400},
+  {id:'gdansk',region:'hansecoast',name:['Gdańsk','Gdańsk'],old:[[1945,'Danzig','Danzig']],led:true,view:[18.6531,54.3497,5000],box:[18.601,54.324,18.699,54.374],span:[980,2026],usual:1400},
   {id:'bremen',region:'hansecoast',name:['Bremen','Bremen'],view:[8.8028,53.0773,7500],box:[8.690,53.045,8.860,53.145],land:'#829b67',span:[787,2026],usual:1400,also:[['The harbours','Die Häfen',8.768,53.099,3600]]},
   {id:'visby',region:'nordic',name:['Visby','Visby'],view:[18.2937,57.6408,6600],box:[18.242,57.617,18.35,57.667],span:[950,2026],usual:1400},
   {id:'dortmund',region:'hansewest',name:['Dortmund','Dortmund'],view:[7.4643,51.5139,8500],box:[7.429,51.492,7.505,51.536],span:[880,2026],usual:1400},
@@ -246,14 +247,14 @@ export const cities=[
   {id:'soest',region:'hansewest',name:['Soest','Soest'],view:[8.1083,51.5717,7100],box:[8.068,51.551,8.144,51.595],span:[836,2026],usual:1400},
   {id:'dorpat',region:'hansecoast',name:['Tartu','Tartu'],old:[[1918,'Dorpat','Dorpat']],view:[26.7191,58.3809,8500],box:[26.678,58.358,26.768,58.402],span:[1030,2026],usual:1400},
   {id:'greifswald',region:'hansecoast',name:['Greifswald','Greifswald'],view:[13.3792,54.0965,8500],box:[13.341,54.074,13.421,54.118],span:[1241,2026],usual:1400},
-  {id:'stettin',region:'hansecoast',name:['Szczecin','Szczecin'],old:[[1945,'Stettin','Stettin']],view:[14.5579,53.4249,8500],box:[14.521,53.402,14.599,53.446],span:[800,2026],usual:1700},
+  {id:'stettin',region:'hansecoast',name:['Szczecin','Szczecin'],old:[[1945,'Stettin','Stettin']],led:true,view:[14.5579,53.4249,8500],box:[14.521,53.402,14.599,53.446],span:[800,2026],usual:1700},
   {id:'stralsund',region:'hansecoast',name:['Stralsund','Stralsund'],view:[13.0907,54.3135,8000],box:[13.05,54.294,13.13,54.338],span:[1234,2026],usual:1400},
   {id:'deventer',region:'hansenl',name:['Deventer','Deventer'],view:[6.1579,52.2533,8500],box:[6.122,52.23,6.198,52.274],span:[768,2026],usual:1400},
   {id:'kampen',region:'hansenl',name:['Kampen','Kampen'],view:[5.9169,52.5574,7200],box:[5.879,52.537,5.955,52.581],span:[1200,2026],usual:1400},
   {id:'zwolle',region:'hansenl',name:['Zwolle','Zwolle'],view:[6.0934,52.5121,8500],box:[6.055,52.49,6.131,52.534],span:[1040,2026],usual:1400},
-  {id:'elblag',region:'hansecoast',name:['Elbląg','Elbląg'],old:[[1945,'Elbing','Elbing']],view:[19.3985,54.159,8500],box:[19.356,54.136,19.436,54.18],span:[1237,2026],usual:1400},
-  {id:'torun',region:'hansecoast',name:['Toruń','Toruń'],old:[[1920,'Thorn','Thorn']],view:[18.6086,53.0109,8500],box:[18.566,52.988,18.644,53.032],span:[1236,2026],usual:1400},
-  {id:'breslau',region:'hansesaxony',name:['Wrocław','Wrocław'],old:[[1945,'Breslau','Breslau']],view:[17.0349,51.1101,6200],box:[16.996,51.087,17.07,51.131],span:[940,2026],usual:1400},
+  {id:'elblag',region:'hansecoast',name:['Elbląg','Elbląg'],old:[[1945,'Elbing','Elbing']],led:true,view:[19.3985,54.159,8500],box:[19.356,54.136,19.436,54.18],span:[1237,2026],usual:1400},
+  {id:'torun',region:'hansecoast',name:['Toruń','Toruń'],old:[[1920,'Thorn','Thorn']],led:true,view:[18.6086,53.0109,8500],box:[18.566,52.988,18.644,53.032],span:[1236,2026],usual:1400},
+  {id:'breslau',region:'hansesaxony',name:['Wrocław','Wrocław'],old:[[1945,'Breslau','Breslau']],led:true,view:[17.0349,51.1101,6200],box:[16.996,51.087,17.07,51.131],span:[940,2026],usual:1400},
   {id:'kalmar',region:'nordic',name:['Kalmar','Kalmar'],view:[16.3605,56.6622,4600],box:[16.323,56.642,16.409,56.686],span:[1180,2026],usual:1680},
   {id:'rostock',region:'hansecoast',name:['Rostock','Rostock'],view:[12.1385,54.0895,8500],box:[12.1,54.067,12.18,54.111],span:[1200,2026],usual:1400},
   {id:'wismar',region:'hansecoast',name:['Wismar','Wismar'],view:[11.4636,53.8924,8500],box:[11.426,53.869,11.506,53.913],span:[1226,2026],usual:1400},
@@ -283,7 +284,7 @@ export const cities=[
   {id:'windau',region:'hansecoast',name:['Ventspils','Ventspils'],old:[[1918,'Windau','Windau']],view:[21.5631,57.3965,8500],box:[21.534,57.38,21.6,57.412],span:[1378,2026],usual:1400},
   {id:'anklam',region:'hansecoast',name:['Anklam','Anklam'],view:[13.6874,53.8565,8500],box:[13.658,53.84,13.718,53.872],span:[1264,2026],usual:1400},
   {id:'demmin',region:'hansecoast',name:['Demmin','Demmin'],view:[13.0342,53.9074,8500],box:[13.002,53.892,13.064,53.924],span:[1236,2026],usual:1400},
-  {id:'kolberg',region:'hansecoast',name:['Kołobrzeg','Kołobrzeg'],old:[[1945,'Kolberg','Kolberg']],view:[15.5753,54.1757,8500],box:[15.545,54.16,15.607,54.192],span:[1255,2026],usual:1400},
+  {id:'kolberg',region:'hansecoast',name:['Kołobrzeg','Kołobrzeg'],old:[[1945,'Kolberg','Kolberg']],led:true,view:[15.5753,54.1757,8500],box:[15.545,54.16,15.607,54.192],span:[1255,2026],usual:1400},
   {id:'stargard',region:'hansecoast',name:['Stargard','Stargard'],view:[15.0449,53.3382,8500],box:[15.016,53.321,15.076,53.353],span:[1140,2026],usual:1400},
   {id:'wolgast',region:'hansecoast',name:['Wolgast','Wolgast'],view:[13.7772,54.0547,8500],box:[13.746,54.038,13.808,54.07],span:[1282,2026],usual:1400},
   {id:'arnhem',region:'hansenl',name:['Arnhem','Arnheim'],view:[5.9089,51.9802,8500],box:[5.881,51.963,5.939,51.995],span:[893,2026],usual:1400},
@@ -294,8 +295,8 @@ export const cities=[
   {id:'roermond',region:'hansenl',name:['Roermond','Roermond'],view:[5.9885,51.1936,8500],box:[5.957,51.18,6.015,51.212],span:[1130,2026],usual:1400},
   {id:'stavoren',region:'hansenl',name:['Stavoren','Stavoren'],view:[5.3606,52.8829,8500],box:[5.329,52.867,5.389,52.899],span:[1068,2026],usual:1400},
   {id:'zutphen',region:'hansenl',name:['Zutphen','Zutphen'],view:[6.1964,52.1425,8500],box:[6.166,52.125,6.224,52.157],span:[890,2026],usual:1400},
-  {id:'braniewo',region:'hansecoast',name:['Braniewo','Braniewo'],old:[[1945,'Braunsberg','Braunsberg']],view:[19.8264,54.383,8500],box:[19.793,54.366,19.855,54.398],span:[1284,2026],usual:1400},
-  {id:'chelmno',region:'hansecoast',name:['Chełmno','Chełmno'],old:[[1920,'Kulm','Kulm']],view:[18.4232,53.3492,8500],box:[18.394,53.333,18.454,53.365],span:[1253,2026],usual:1400},
+  {id:'braniewo',region:'hansecoast',name:['Braniewo','Braniewo'],old:[[1945,'Braunsberg','Braunsberg']],led:true,view:[19.8264,54.383,8500],box:[19.793,54.366,19.855,54.398],span:[1284,2026],usual:1400},
+  {id:'chelmno',region:'hansecoast',name:['Chełmno','Chełmno'],old:[[1920,'Kulm','Kulm']],led:true,view:[18.4232,53.3492,8500],box:[18.394,53.333,18.454,53.365],span:[1253,2026],usual:1400},
   {id:'duisburg',region:'hansewest',name:['Duisburg','Duisburg'],view:[6.7613,51.4349,8500],box:[6.732,51.419,6.79,51.451],span:[883,2026],usual:1400},
   {id:'neuss',region:'hansewest',name:['Neuss','Neuss'],view:[6.6929,51.1979,8500],box:[6.664,51.182,6.722,51.214],span:[850,2026],usual:1400},
   {id:'wesel',region:'hansewest',name:['Wesel','Wesel'],view:[6.6148,51.657,8500],box:[6.583,51.641,6.641,51.673],span:[800,2026],usual:1400},
@@ -405,18 +406,18 @@ export const cities=[
   {id:'lemsal',region:'hansecoast',name:['Limbaži','Limbaži'],old:[[1918,'Lemsal','Lemsal']],view:[24.7139,57.5151,8500],box:[24.688,57.503,24.738,57.527],span:[1385,2026],usual:1405},
   {id:'roop',region:'hansecoast',name:['Straupe','Straupe'],old:[[1918,'Roop','Roop']],view:[24.9473,57.3476,8500],box:[24.921,57.336,24.971,57.36],span:[1356,2026],usual:1400},
   {id:'wolmar',region:'hansecoast',name:['Valmiera','Valmiera'],old:[[1918,'Wolmar','Wolmar']],view:[25.425,57.5388,8500],box:[25.401,57.527,25.451,57.551],span:[1323,2026],usual:1400},
-  {id:'belgard',region:'hansecoast',name:['Białogard','Białogard'],old:[[1945,'Belgard','Belgard']],view:[15.9906,54.0048,8500],box:[15.967,53.993,16.013,54.017],span:[1102,2026],usual:1400},
-  {id:'cammin',region:'hansecoast',name:['Kamień Pomorski','Kamień Pomorski'],old:[[1945,'Cammin','Cammin']],view:[14.7701,53.9727,8500],box:[14.746,53.96,14.792,53.984],span:[1107,2026],usual:1400},
-  {id:'damm',region:'hansecoast',name:['Szczecin-Dąbie','Szczecin-Dąbie'],old:[[1945,'Damm','Damm']],view:[14.6656,53.3956,8500],box:[14.644,53.385,14.69,53.409],span:[1260,2026],usual:1400},
-  {id:'gollnow',region:'hansecoast',name:['Goleniów','Goleniów'],old:[[1945,'Gollnow','Gollnow']],view:[14.8285,53.5637,8500],box:[14.805,53.552,14.851,53.576],span:[1290,2026],usual:1400},
-  {id:'greifenberg',region:'hansecoast',name:['Gryfice','Gryfice'],old:[[1945,'Greifenberg','Greifenberg']],view:[15.1988,53.9144,8500],box:[15.176,53.903,15.222,53.927],span:[1262,2026],usual:1400},
-  {id:'koeslin',region:'hansecoast',name:['Koszalin','Koszalin'],old:[[1945,'Köslin','Köslin']],view:[16.1818,54.1904,8500],box:[16.159,54.178,16.205,54.202],span:[1292,2026],usual:1400},
+  {id:'belgard',region:'hansecoast',name:['Białogard','Białogard'],old:[[1945,'Belgard','Belgard']],led:true,view:[15.9906,54.0048,8500],box:[15.967,53.993,16.013,54.017],span:[1102,2026],usual:1400},
+  {id:'cammin',region:'hansecoast',name:['Kamień Pomorski','Kamień Pomorski'],old:[[1945,'Cammin','Cammin']],led:true,view:[14.7701,53.9727,8500],box:[14.746,53.96,14.792,53.984],span:[1107,2026],usual:1400},
+  {id:'damm',region:'hansecoast',name:['Szczecin-Dąbie','Szczecin-Dąbie'],old:[[1945,'Damm','Damm']],led:true,view:[14.6656,53.3956,8500],box:[14.644,53.385,14.69,53.409],span:[1260,2026],usual:1400},
+  {id:'gollnow',region:'hansecoast',name:['Goleniów','Goleniów'],old:[[1945,'Gollnow','Gollnow']],led:true,view:[14.8285,53.5637,8500],box:[14.805,53.552,14.851,53.576],span:[1290,2026],usual:1400},
+  {id:'greifenberg',region:'hansecoast',name:['Gryfice','Gryfice'],old:[[1945,'Greifenberg','Greifenberg']],led:true,view:[15.1988,53.9144,8500],box:[15.176,53.903,15.222,53.927],span:[1262,2026],usual:1400},
+  {id:'koeslin',region:'hansecoast',name:['Koszalin','Koszalin'],old:[[1945,'Köslin','Köslin']],led:true,view:[16.1818,54.1904,8500],box:[16.159,54.178,16.205,54.202],span:[1292,2026],usual:1400},
   {id:'pasewalk',region:'hansecoast',name:['Pasewalk','Pasewalk'],view:[13.9895,53.5054,8500],box:[13.966,53.492,14.012,53.516],span:[1276,2026],usual:1400},
-  {id:'ruegenwalde',region:'hansecoast',name:['Darłowo','Darłowo'],old:[[1945,'Rügenwalde','Rügenwalde']],view:[16.4107,54.4218,8500],box:[16.388,54.41,16.434,54.434],span:[1312,2026],usual:1400},
-  {id:'schlawe',region:'hansecoast',name:['Sławno','Sławno'],old:[[1945,'Schlawe','Schlawe']],view:[16.6796,54.3629,8500],box:[16.656,54.351,16.702,54.375],span:[1317,2026],usual:1400},
-  {id:'stolp',region:'hansecoast',name:['Słupsk','Słupsk'],old:[[1945,'Stolp','Stolp']],view:[17.0316,54.4662,8500],box:[17.008,54.455,17.054,54.479],span:[1265,2026],usual:1400},
-  {id:'treptow',region:'hansecoast',name:['Trzebiatów','Trzebiatów'],old:[[1945,'Treptow on the Rega','Treptow an der Rega']],view:[15.2667,54.0627,8500],box:[15.243,54.051,15.289,54.075],span:[1180,2026],usual:1400},
-  {id:'wollin',region:'hansecoast',name:['Wolin','Wolin'],old:[[1945,'Wollin','Wollin']],view:[14.6158,53.8435,8500],box:[14.592,53.832,14.638,53.856],span:[965,2026],usual:1400},
+  {id:'ruegenwalde',region:'hansecoast',name:['Darłowo','Darłowo'],old:[[1945,'Rügenwalde','Rügenwalde']],led:true,view:[16.4107,54.4218,8500],box:[16.388,54.41,16.434,54.434],span:[1312,2026],usual:1400},
+  {id:'schlawe',region:'hansecoast',name:['Sławno','Sławno'],old:[[1945,'Schlawe','Schlawe']],led:true,view:[16.6796,54.3629,8500],box:[16.656,54.351,16.702,54.375],span:[1317,2026],usual:1400},
+  {id:'stolp',region:'hansecoast',name:['Słupsk','Słupsk'],old:[[1945,'Stolp','Stolp']],led:true,view:[17.0316,54.4662,8500],box:[17.008,54.455,17.054,54.479],span:[1265,2026],usual:1400},
+  {id:'treptow',region:'hansecoast',name:['Trzebiatów','Trzebiatów'],old:[[1945,'Treptow on the Rega','Treptow an der Rega']],led:true,view:[15.2667,54.0627,8500],box:[15.243,54.051,15.289,54.075],span:[1180,2026],usual:1400},
+  {id:'wollin',region:'hansecoast',name:['Wolin','Wolin'],old:[[1945,'Wollin','Wollin']],led:true,view:[14.6158,53.8435,8500],box:[14.592,53.832,14.638,53.856],span:[965,2026],usual:1400},
   {id:'bolsward',region:'hansenl',name:['Bolsward','Bolsward'],view:[5.5227,53.063,8500],box:[5.501,53.05,5.545,53.074],span:[1038,2026],usual:1400},
   {id:'doesburg',region:'hansenl',name:['Doesburg','Doesburg'],view:[6.1347,52.0145,8500],box:[6.112,52.003,6.156,52.027],span:[1237,2026],usual:1400},
   {id:'elburg',region:'hansenl',name:['Elburg','Elburg'],view:[5.8339,52.4483,8500],box:[5.812,52.436,5.856,52.46],span:[1392,2026],usual:1412},
@@ -604,6 +605,11 @@ export function yearShown({span:[first,last],usual},years){
   return to-from>long&&from<=usual&&to>=usual?usual:Math.min(to,last)
 }
 export const nameIn=({name,old=[]},year,german)=>(old.find(([until])=>year<until)?.slice(1)||name)[german]
+// The name in a list of plans.
+export function listName(plan,year,german){
+  const name=nameIn(plan,year,german),before=plan.led&&plan.old.at(-1)[1+german]
+  return before&&before!==name?`${before} (${name})`:name
+}
 // Whether something stood in a year or at any time until a later one.
 export const stands=([,,from,to],year,until=year)=>(from??-Infinity)<=until&&(to??Infinity)>=year
 const within=([w,s,e,n],lon,lat,by=0)=>lon>w-by&&lon<e+by&&lat>s-by&&lat<n+by
@@ -1128,7 +1134,7 @@ export function plans(draw){
     if(!found.length)return
     const make=(tag,text,className='')=>Object.assign(document.createElement(tag),{textContent:text,className})
     const button=(c,name,view)=>{
-      const b=make('button',name||nameIn(c,span[1],german))
+      const b=make('button',name||listName(c,span[1],german))
       b.onclick=()=>{
         // A map that ends before the city got its later name shows the older one.
         if(yearShown(c,api.years())===null||nameIn(c,span[1],0)!==c.name[0])api.setYears(Math.max(c.span[0],span[0]),Math.min(c.span[1],span[1]))

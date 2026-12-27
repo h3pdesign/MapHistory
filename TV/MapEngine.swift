@@ -146,6 +146,17 @@ final class MapEngine: @unchecked Sendable {
             $0.parts=StandParts()
         }
     }
+    /// An experiment or an exhibit of the science section, from src/tv/table.js.
+    func table(_ order:String) {add { _=$0.code?.invokeMethod("openTable",withArguments:[order]) }}
+    func tableAct(_ order:String) {add { _=$0.code?.invokeMethod("tableAct",withArguments:[order]) }}
+    func tableClose() {add { _=$0.code?.invokeMethod("closeTable",withArguments:[]) }}
+    /// Lets the time of the table go on, and gives what is new.
+    func tableFrame(done:@escaping @Sendable (TableShot)->Void) {
+        add {
+            let said=$0.code?.invokeMethod("tableFrame",withArguments:[])?.toDictionary() ?? [:]
+            done(TableShot(said,image:(said["canvas"] as? Int).flatMap($0.canvas.image)))
+        }
+    }
     /// The map of one technology, from src/tv/civilisations.js.
     func technology(_ order:String,done:@escaping @Sendable (CGImage?)->Void) {
         add {

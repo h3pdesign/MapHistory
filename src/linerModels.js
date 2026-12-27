@@ -2,7 +2,7 @@ import * as T from 'three'
 import {modelKit,tint,mix,smooth,SIDE} from './modelKit.js'
 import {partsOf,sideSheet,clothSheet,HULL,SAIL,ENSIGN,PAINT,DECK,WINDOWS,CLOTH,WOOD,white,black,buff,red,teak,gilt,deckWood,glass,rope,wire,railing} from './linerParts.js'
 import {arm} from './warshipParts.js'
-import {start} from './partMarks.js'
+import {start,startFunnel} from './partMarks.js'
 
 // Ocean liners and other steamers for the ships register, each built from her own length, beam, funnels, masts and houses.
 // The words of a form stand in data/liners.txt and are explained in docs/ships.md. Places along the ship count from 0 at
@@ -146,6 +146,7 @@ export function linerModel([L,B],form,extra){
   funnels.forEach(([p,h=tall,l=thick],index)=>{
     const x=px(Number(p)),y=roof(x)-.3,lean=h*Number(o.rake),r=l/2,side=Number(o.aside||0),smart=year>1927,x3=k=>x-lean*k
     for(const z of side?[side,-side]:[0]){
+      startFunnel(x-lean,y+h,z,r)
       const ring=(a,b,colour,grow=1)=>painted(colour,()=>kit.tube(x3(a),z,r*grow,r*oval*grow,y+h*a,y+h*b,{lean:-lean*(b-a),n:32,lid:false})),cut=spec.top?1-spec.top:1,tone=k=>k>cut?spec.cap||black:spec.colour
       ring(0,cut,spec.colour);if(cut<1)ring(cut,1,spec.cap||black,1.004);for(const [a,b,c] of spec.bands||[])ring(a,b,c,1.012)
       // Plates, overlapping hoops and the rim

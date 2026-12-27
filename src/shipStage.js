@@ -299,6 +299,8 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.minDistance=L*.12;controls.maxDistance=far*1.6;controls.update()
   }
   let w=0,h=0,frame=0,last=0,time=2,shown=true,at=[28,13,1],own=false;const both=new T.Matrix4()
+  // The smoke of her funnels while the engine is heard, made with the first start
+  let plume=null,steaming=false,run=0,gone=false
   // The guns. salvo is what is going on: the side, when the first gun fires and how far the turrets are trained.
   const stand=scene.children.filter(o=>!model.includes(o)),fire=ship.guns&&!still?firing(scene,light,{limit:L*.18,water:wide/2,most:1500}):null
   const black=ship.guns?.black||year<1892
@@ -343,6 +345,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   }
   function tick(now){
     frame=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!calm||fire&&busy())time+=dt
+    if(plume){run+=((steaming?1:0)-run)*Math.min(1,dt*.7);plume.step(time,run<.02&&!steaming?0:run,dt)}
     controls.update(dt);draw();if((!calm||fire&&busy())&&shown&&w)request()
   }
   const request=()=>{if(!frame&&!still)frame=requestAnimationFrame(tick)}
@@ -365,9 +368,20 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
       gunSound.ready(true);last=performance.now();request()
       return turning+ship.guns.rest
     },
+    /** Lets her funnels smoke while a steam engine is heard. line is what src/motors.js has on her. */
+    drive(on,_,line){
+      steaming=on&&line?.drive==='steam'&&line.plant!=='nuclear'
+      if(!steaming||calm||plume)return
+      import('./plume.js').then(({funnelsOf,shipPlume})=>{
+        if(plume||gone)return
+        // Of the Olympic, Titanic and Britannic the last funnel only aired the ship.
+        const all=funnelsOf(model),mouths=all.length===4&&/^(Olympic|Titanic|Britannic)\b/.test(title)?all.slice(0,3):all
+        if(mouths.length)plume=shipPlume(scene,light,{mouths,length:L,year,horn:line.horn,blow:L>150?2.2:1.4})
+      })
+    },
     /** For ships after a wreck: what of the hull was found. */
     finds:ship.finds&&{...ship.finds,show(on){ship.finds.show(on);castShadows();still?draw():request()}},
     measures:{length:L,beam:B,height:box.max.y},
     view(angle,height,zoom=1,turning=false){own=false;at=[angle,height,zoom];controls.autoRotate=turning&&!calm;fit(angle,height,zoom);still?draw():request()},
-    dispose(){cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();parts.dispose();fire?.dispose();gunSound.hush();load?.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
+    dispose(){gone=true;plume?.dispose();cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();parts.dispose();fire?.dispose();gunSound.hush();load?.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
 }

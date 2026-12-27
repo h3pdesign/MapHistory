@@ -1,4 +1,6 @@
 import {areaGroups,areas,closest,covering,maps,overviewOf,related,themeFor} from './maps.js'
+import {placeLabel} from './placeLabel.js'
+import {renamed} from './renamedEvents.js'
 import {placeCard} from './placeCard.js'
 import {inventionGallery} from './inventionGallery.js'
 import {platesOf} from './plates.js'
@@ -21,7 +23,7 @@ import {download} from './export.js'
 import {battleOf,phaseOf} from './battles/index.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
-import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
+import {byRank,cluster,mix,spread,firstFrom,pickLabels,periods,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
 import {readingTime} from './readingTime.js'
 import './history.css'
@@ -355,7 +357,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     selected=listed=routed=null
     dropTrail()
     paintLanes()
-    draw()
+    routes.again()
   }
   function line(b,row){
     const c=categories[row[3]],badge=make('span'),text=make('span',title(row))
@@ -435,7 +437,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     card.style.setProperty('--tone',c[2])
     showCard(group,row)
     if(centre)camera(row[5],row[6],journey?1.7:Math.max(4,region().view[2]),journey?undefined:besideCard())
-    draw()
+    routes.again()
   }
   // Where the card covers the middle of a small map, the place stands in what stays free, beside the card or below it.
   // Its text comes later, so below counts with the greatest height.
@@ -450,7 +452,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     placeCard(card,group,row,item=>date(item)+' · '+title(item),item=>{
       stop()
       choose(item,group,false)
-    },note,line)
+    },note,line,items=>periods(items)?.map(part=>[spanText([part[0][0],part.at(-1)[0]]),part]))
     aboutTown()
   }
   function openPlan(plan){
@@ -486,7 +488,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       text.append(make('small',when(item)))
       b.append(badge,text)
     })
-    draw()
+    routes.again()
   }
   // The marker of an event covers the town below it. The card and the name beside the marker lead there.
   const below=({x,y,half,r})=>townUnder(routes.towns(),{x,y,half,names:[r[7],r[8]].map(name=>name.split(' · ')[0])})
@@ -1253,7 +1255,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
       // Among the inventors a single invention goes by its own name.
       const named=area.value==='ŝ'&&r[2].includes('9')&&(chosen||alone)
-      const label=clip(ctx,named?title(r):place(r).split(' · ').at(zoom>400?-1:0),named?170:130),wide=ctx.measureText(label).width
+      const label=clip(ctx,named?title(r):placeLabel(place(r),zoom>400),named?170:130),wide=ctx.measureText(label).width
       for(const [left,mid] of [[x+half+5,y],[x-half-5-wide,y],[x-wide/2,y+half+10],[x-wide/2,y-half-10]]){
         const box=[left-3,mid-8,left+wide+3,mid+8]
         if(box[0]<2||box[2]>w-2||box[1]<2||box[3]>h-2)continue
@@ -1469,6 +1471,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   // An event with its card, on the map of its own theme if the link names no other.
   // years limits the timeline around it, zoom brings the map closer.
   async function openEvent(key,id,years,zoom){
+    key=renamed[key]||key
     const row=(await records().catch(()=>null))?.find(r=>r[0]+' '+r[9]===key)
     if(row)await visit(row,areas.some(a=>a.id===id)?id:row[2]===ART?ART:themeFor(row),years)
     else if(!scope.length)await enter()

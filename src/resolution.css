@@ -86,3 +86,17 @@
   .resSheet .p3{stroke-width:.6px}
   #ships .resolution .resSwitch button{height:auto;min-height:34px;padding:6px 12px;flex:1 1 0;white-space:normal;line-height:1.25}
 }
+/* The full screen button lies in the row of the zoom buttons, and the one that shows the whole sheet appears once it is zoomed. */
+#ships .resolution .resZoom .fullScreen{position:static;width:36px;height:36px;margin:0;border-radius:9px}
+.resPaper:not(.near) .resBack{display:none}
+.resDraw.wholeScreen{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.wholeScreen .resBar{flex:none;margin:0;padding:calc(10px + env(safe-area-inset-top)) 12px 0}
+.wholeScreen .resLeft{flex:1;display:flex;align-items:stretch;flex-direction:column;min-height:0}
+.wholeScreen .resOptions{padding-inline:12px}
+.wholeScreen .resKey{align-self:start;width:min(340px,calc(100% - 24px));margin-inline:12px}
+.wholeScreen .resPaper{flex:1;min-height:0;height:auto;max-height:none!important;border-width:1px 0 0;border-radius:0}
+.wholeScreen .resNote,.wholeScreen .resInfo:has(.resLegend){display:none}
+.wholeScreen .resInfo{position:absolute;top:auto;right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));width:min(340px,calc(100% - 24px));max-height:45%;padding:14px 16px;overflow:auto;background:var(--surface);box-shadow:0 6px 24px #0003}
+.wholeScreen .resZoom{inset:10px 10px auto auto;grid-auto-flow:row}
+@media(max-width:600px){.wholeScreen .resInfo{width:calc(100% - 24px);max-height:32%}}
+@media(max-height:560px){.wholeScreen .resMini{display:none}.wholeScreen .resInfo{right:calc(58px + env(safe-area-inset-right));max-height:64%}}

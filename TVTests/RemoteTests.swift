@@ -683,7 +683,7 @@ final class RemoteTests: XCTestCase {
 
     /// An aircraft lets hear her engine and a galley her oars, and both fall silent again.
     func testMotors() {
-        for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way")] {
+        for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way"),("rail-mallard","Under way"),("car-beetle","Engine")] {
             let app=launch("ships/"+id),motor=app.buttons["runMotor"]
             XCTAssertTrue(motor.waitForExistence(timeout:30),id)
             XCTAssertEqual(motor.label,name)
@@ -699,6 +699,36 @@ final class RemoteTests: XCTestCase {
             XCTAssertTrue(app.staticTexts["motorName"].waitForNonExistence(timeout:5),id)
             XCTAssertEqual(motor.value as? String,"0",id)
         }
+    }
+
+    /// The laboratory: a slider changes an experiment, a grip is moved in an exhibit and let go, and both lead to their discovery.
+    func testLaboratory() {
+        var app=launch("laboratory/physics")
+        XCTAssertTrue(app.buttons["table prism"].waitForExistence(timeout:20))
+        snapshot("Laboratory")
+        app=launch("lab/prism")
+        let slider=app.buttons["tableSlider"].firstMatch
+        XCTAssertTrue(slider.waitForExistence(timeout:30))
+        focus(slider,.up,in:app)
+        let before=slider.value as? String
+        remote.press(.right);remote.press(.right)
+        expectation(for:NSPredicate(format:"value != %@",before ?? ""),evaluatedWith:slider)
+        waitForExpectations(timeout:10)
+        snapshot("Prism")
+        app=launch("exhibit/phases")
+        let grip=app.buttons["tableGrip"].firstMatch
+        XCTAssertTrue(grip.waitForExistence(timeout:30))
+        focus(grip,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForExistence(timeout:5))
+        for _ in 0..<4 {remote.press(.down)}
+        XCTAssertTrue(app.staticTexts["tableTold"].waitForExistence(timeout:5))
+        snapshot("Phases")
+        remote.press(.select)
+        XCTAssertTrue(app.descendants(matching:.any)["fullMap"].firstMatch.waitForNonExistence(timeout:5))
+        focus(app.buttons["tableEntry"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["entryName"].waitForExistence(timeout:10))
     }
 
     /// The Christian orders: a card leads to its page, that to related orders and to the map, and Back returns step by step.

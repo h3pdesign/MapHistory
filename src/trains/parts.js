@@ -13,7 +13,9 @@ const glyphs={O:[round],0:[round],U:[[[0,1],[0,.2],[.18,0],[.47,0],[.65,.2],[.65
 export function railKit(gauge=1.435,fine=1){
   const k=landKit(fine),{add,at,box,bar,loft,moves}=k,round=n=>fine<1?Math.max(8,Math.round(n*fine)):n
   // Everything that moves follows the metres run.
-  k.cycle({state:d=>d})
+  k.cycle({state:d=>d,rolls:true})
+  // Where steam and smoke come out, for src/plume.js
+  const steam={chimneys:[],cocks:[],valve:null,whistle:null,driver:0}
   const across=gauge/2+.065,put=(g,z,look)=>{g.translate(0,0,z);add(g,look)}
   /** A body turned around an axle: rows of [z, radius]. */
   const spun=(rows,look,n=36,[x,y,z]=[0,0,0])=>{const g=new T.LatheGeometry(rows.map(([a,r])=>new T.Vector2(Math.max(r,.0001),a)),round(n));g.rotateX(Math.PI/2);g.translate(x,y,z);add(g,look)}
@@ -66,6 +68,7 @@ export function railKit(gauge=1.435,fine=1){
    */
   function engine({at:axles,r,c=.32,main=0,cyl,gear=true,spokes=14,tone=red,rim,rods=steel,wide,paint=black,chest='piston',box:frames=true,tilt=0,centre,coupled=true,pockets}){
     axles.forEach((x,i)=>wheelset(x,r,{spokes,tone,rim,crank:axles.length>1||cyl?c:0,weight:i===main?1.25:1,wide,centre,pockets}))
+    steam.driver=r
     const face=across+.065,near=face+.075,far=near+(axles.length>1?.085:0),xm=axles[main],dir=cyl&&cyl.x<xm?-1:1
     for(const s of flip){
       if(axles.length>1&&coupled)moves(d=>{const [x,y]=pin(0,r,c,s,d);return new T.Matrix4().makeTranslation(x,y,s*near)},()=>{
@@ -87,7 +90,7 @@ export function railKit(gauge=1.435,fine=1){
       const X=head(0),guide=[inner,inner-dir*(stroke*2+.5)]
       for(const q of [.17,-.17])box([(guide[0]+guide[1])/2,y+q,Z],[Math.abs(guide[0]-guide[1]),.035,.1],rods)
       box([guide[1],y+.1,Z*.86],[.05,.62,Math.abs(Z)*.3],paint)
-      cylinder(x,y,Z,cyl.r,l,paint,{chest,s,tilt:tilt*dir})
+      cylinder(x,y,Z,cyl.r,l,paint,{chest,s,tilt:tilt*dir});steam.cocks.push([x,y-cyl.r-.05,Z,l])
       if(gear){
         // Heusinger or Walschaerts gear: a second crank on the pin swings the link, which moves the valve.
         const e=.62*c,turn=Math.PI/2*dir,out=s*(far+.085),xl=xm+dir*Math.min(L*.62,1.75),yl=y+.12,yp=yl+.5
@@ -153,6 +156,7 @@ export function railKit(gauge=1.435,fine=1){
   }
   /** The chimney from y up to top. style: plain, cap (with a rim), balloon (for wood) or low. */
   function chimney(x,y,top,r,look=black,style='cap',rim=look){
+    steam.chimneys.push([x,top,style==='balloon'?r*1.7:r])
     const h=top-y,cut=[[h,r*.8],[h*.4,r*.78]]
     if(style==='balloon')vase([[-.1,r*1.5],[0,r*1.05],[h*.34,r],[h*.4,r*1.2],[h*.78,r*3],[h*.86,r*3.05],[h*.88,r*2.9],[h,r*2],[h,r*1.7],[h*.7,r*1.2]],look,[x,y,0],36)
     else vase(style==='plain'?[[-.12,r*1.5],[.03,r*1.06],[h,r],...cut]:[[-.12,r*1.6],[.04,r*1.08],[h*.8,r*.94],[h*.84,r*1.12],[h*.93,r*1.2],[h,r*1.12],...cut],look,[x,y,0],32)
@@ -300,5 +304,5 @@ export function railKit(gauge=1.435,fine=1){
       at+=wide(c)+.3
     }
   }
-  return namedAll({drivewheel:'engine',wheel:'wheelset',cylinder:'cylinder',buffer:'buffers knuckle',pilot:'pilot',headlamp:'lamp',boiler:'boiler',dome:'dome',chimney:'chimney',cab:'cab',coal:'heap',bogie:'bogie',rails:'track',pantograph:'pantograph',ladder:'ladder steps',lettering:'letters'},{...k,gauge,across,flip,spun,vase,sheet,rectangle,disc,wheelset,engine,cylinder,buffers,pilot,knuckle,lamp,boiler,dome,chimney,roof,cab,heap,bogie,track,skin,span,tip,pantograph,ladder,steps,sign,letters})
+  return namedAll({drivewheel:'engine',wheel:'wheelset',cylinder:'cylinder',buffer:'buffers knuckle',pilot:'pilot',headlamp:'lamp',boiler:'boiler',dome:'dome',chimney:'chimney',cab:'cab',coal:'heap',bogie:'bogie',rails:'track',pantograph:'pantograph',ladder:'ladder steps',lettering:'letters'},{...k,gauge,across,steam,flip,spun,vase,sheet,rectangle,disc,wheelset,engine,cylinder,buffers,pilot,knuckle,lamp,boiler,dome,chimney,roof,cab,heap,bogie,track,skin,span,tip,pantograph,ladder,steps,sign,letters})
 }

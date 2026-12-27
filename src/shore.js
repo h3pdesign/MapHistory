@@ -149,7 +149,8 @@ function noted(ctx,paint,quick){
 const island=r=>r.isle??=r.reach<ISLE&&(b=>b.length===1&&b[0].length===r.points.length)(banks(r.points))
 export function fit(ctx,view,draw,paint){
   const coast=shore(ctx,view,draw)
-  if(!coast)return paint(false)
+  // On a single dot nothing shows, see `dot` in atlas.js.
+  if(!coast||ctx.canvas.width<2)return paint(false)
   const quick=view.moving||view.passing,steps=noted(ctx,paint,quick),fills=steps.filter(s=>s.fill),lines=steps.filter(s=>s.stroke&&s.alpha)
   if(!steps.length)return
   if(other)return other(ctx,view,coast,steps,2*REACH,FOREIGN,island)
@@ -179,17 +180,18 @@ export function fit(ctx,view,draw,paint){
   for(const s of fills)if(s.alpha)within(gap,s,()=>gap.stroke(s.rough))
   gap.globalCompositeOperation='destination-out'
   for(const s of fills)if(!s.spread)within(gap,s,()=>gap.fill(s.path,s.rule))
-  // The two canvases of the open land take part in no visible edge, so a coarser grid does and saves time.
+  // The two canvases of the open land take part in no visible edge, so a coarser grid does and saves time,
+  // and one twice as coarse while the map moves close up.
   // Away from the coast only narrow gaps between lands count, such as the inner end of an inlet that the fine coast does not
   // know: all that lies further than REACH from the open land.
-  const open=canvas(4,ROUGH),inner=canvas(2),dots=ctx.getTransform().a,r=wide/2*dots*ROUGH
+  const dots=ctx.getTransform().a,rough=quick&&wide*dots>60?ROUGH/2:ROUGH,open=canvas(4,rough),inner=canvas(2),r=wide/2*dots*rough
   open.fillRect(0,0,view.w,view.h)
   open.globalCompositeOperation='destination-out'
   open.lineWidth=wide
   for(const s of fills)within(open,s,()=>{if(s.alpha)open.stroke(s.rough);if(!s.spread)open.fill(s.rough,s.rule)})
   // Wide open land is foreign land that this map leaves blank, and not a gap, up to the land beside it.
   const foreign=(n,area,far)=>{
-    const blank=canvas(n,ROUGH)
+    const blank=canvas(n,rough)
     lay(blank,open)
     blank.globalCompositeOperation='destination-in'
     blank.fill(area,'evenodd')

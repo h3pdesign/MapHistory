@@ -1,4 +1,5 @@
 import {begin,crowded,course,free,read,slim,spots,strength,town,vectors,write} from './vectorMap.js'
+import {placeLabel} from './placeLabel.js'
 import {campaignMap} from './campaignMap.js'
 import {unpack} from './megalithMap.js'
 import {language} from './i18n.js'
@@ -182,7 +183,7 @@ export function ordersMap(draw){
       }
     }
     for(const item of signs){
-      const area=label(item.place.names[german].split(' · ').at(-1),...item.at,large,size<40?11:12.5,colours[item.kind])
+      const area=label(placeLabel(item.place.names[german]),...item.at,large,size<40?11:12.5,colours[item.kind])
       if(area)item.mark.box=area
     }
     const list=!view.together&&size>=(chosen<0?300:60)&&view.spots?.find(group=>group.theme===view.theme)?.list

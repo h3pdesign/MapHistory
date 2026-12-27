@@ -1,5 +1,5 @@
 // Models in the section of the register on the start page: id in the register, picture, name, year or years.
-// Ships, aircraft, soldiers, tanks and guns take turns. The cover public/start/register.webp shows some of them.
+// Ships, aircraft, soldiers, tanks and guns take turns. They stand in the section of the gallery.
 const land=id=>'army/models/'+id
 export const startRegister=[
   ['tiger1',land('tiger1'),['Tiger I'],[1942]],['legionary',land('legionary'),['Roman legionary','Römischer Legionär'],[43,117]],['air-spirit','aviation/planes/spirit',['Spirit of St. Louis'],[1927]],['santamaria','ships/models/santamaria',['Santa María'],[1492]],['old-guard',land('old-guard'),['Old Guard','Alte Garde'],[1804,1815]],

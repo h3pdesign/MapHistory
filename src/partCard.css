@@ -14,8 +14,6 @@
 .partKinds button:is(#compare *,#ships *){flex:none;height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:17px;background:var(--surface);font-size:13px;font-weight:570}
 .partKinds [aria-pressed=true]:is(#compare *,#ships *){background:var(--fill);border-color:var(--fill);color:#fff}
 /* On the page of a model the buttons of its engine and guns lie at the bottom of the stage. */
-.shipPage figure:has(>.partCard){display:grid;grid-template-columns:minmax(0,1fr)}
 .shipPage .partCard{position:relative;inset:0;grid-area:1/1;align-self:start;margin:12px;max-height:calc(100% - 76px)}
-.shipPage .shipStage:has(+.partCard){grid-area:1/1}
 .shipPage .partKinds{margin-top:10px}
 @media(max-width:700px){.partCard:is(*,.shipPage *){position:relative;inset:0;grid-area:auto;width:100%;max-height:min(44dvh,300px);margin:8px 0 0;padding:10px 12px;box-shadow:none}}
