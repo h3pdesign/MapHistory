@@ -2,12 +2,17 @@
 # Fields: plants animals medicine astronomy mathematics physics chemistry earth technology.
 # Cultures: greek roman egyptian mesopotamian persian indian chinese islamic maya european american african other.
 # People are separated by ; and may have a German form after ~. scripts/history.py gives every event named here the mark ś.
+-1850|The volume of a cut-off pyramid|mathematics|egyptian|
+-1820|Women’s medicine on a papyrus from Lahun|medicine|egyptian|
 -1800|Plimpton 322, triangles in clay|mathematics|mesopotamian|
+-1700|The square root of two on a clay tablet|mathematics|mesopotamian|
 -1640|The Venus tablet of Ammisaduqa|astronomy|mesopotamian|
 -1600|The Edwin Smith Papyrus on wounds|medicine|egyptian|
 -1600|The Nebra sky disc|astronomy|european|
 -1550|The Ebers Papyrus, almost 900 remedies|medicine|egyptian|
 -1550|The Rhind Mathematical Papyrus|mathematics|egyptian|Ahmose
+-1465|A ceiling full of stars for Senenmut|astronomy|egyptian|
+-1455|A stone garden at Karnak|plants|egyptian|
 -800|Geometry for fire altars|mathematics|indian|Baudhayana
 -770|Greeks adapt the Phoenician alphabet|technology|greek|
 -687|MUL.APIN, the star list of Mesopotamia|astronomy|mesopotamian|
@@ -32,6 +37,7 @@
 -400|Hippocratic medicine|medicine|greek|Hippocrates~Hippokrates
 -380|The flying dove of Archytas|technology|greek|Archytas
 -370|Eudoxus models the sky with spheres|astronomy|greek|Eudoxus~Eudoxos
+-350|Babylon follows Jupiter with geometry|astronomy|mesopotamian|
 -345|Aristotle studies the animals of a lagoon|animals|greek|Aristotle~Aristoteles
 -340|Aristotle proves that the Earth is round|earth|greek|Aristotle~Aristoteles
 -335|Aristotle opens the Lyceum|animals|greek|Aristotle~Aristoteles
@@ -64,6 +70,7 @@
 -130|Hipparchus lists the stars|astronomy|greek|Hipparchus~Hipparchos
 -100|The Yellow Emperor’s book of medicine|medicine|chinese|
 -100|Antikythera mechanism|astronomy|greek|
+-100|The Nine Chapters|mathematics|chinese|
 -95|Floors warmed from below|technology|roman|Sergius Orata
 -95|Posidonius measures the tides at Gades|earth|greek|Posidonius~Poseidonios
 -80|Crateuas paints plants for the king|plants|greek|Crateuas~Krateuas;Mithridates VI~Mithridates VI.
@@ -77,6 +84,8 @@
 -46|Caesar shows Rome a giraffe|animals|roman|Caesar
 -45|Julian calendar takes effect|astronomy|roman|Julius Caesar;Sosigenes
 -37|Varro warns of creatures too small to see|medicine|roman|Varro
+-36|The earliest known Long Count date|astronomy|maya|
+-28|A black spot on the Sun|astronomy|chinese|
 -25|Concrete that sets under water|technology|roman|Vitruvius~Vitruv
 -25|A wagon that counts the miles|technology|roman|Vitruvius~Vitruv
 -10|King Juba names the euphorbia|plants|roman|Juba II~Juba II.;Euphorbus~Euphorbos
@@ -103,6 +112,7 @@
 97|Frontinus takes charge of Rome’s water|technology|roman|Frontinus
 98|Menelaus calculates on the sphere|mathematics|roman|Menelaus~Menelaos
 100|Water wheels keep a mine dry|technology|roman|
+100|Charaka’s book of the healing art|medicine|indian|Charaka
 105|Trajan’s bridge crosses the Danube|technology|roman|Apollodorus of Damascus~Apollodor von Damaskus
 110|Soranus teaches midwives|medicine|greek|Soranus~Soran
 120|Sixteen mills on one slope|technology|roman|
@@ -118,53 +128,87 @@
 300|Zosimus describes the art of distilling|chemistry|greek|Zosimus of Panopolis~Zosimos von Panopolis;Mary the Jewess~Maria die Jüdin
 320|Pappus saves Greek geometry|mathematics|greek|Pappus~Pappos
 320|A cup that changes its colour|chemistry|roman|
+400|Hypatia teaches in Alexandria|mathematics|greek|Hypatia
 480|Zu Chongzhi’s number for pi|mathematics|chinese|Zu Chongzhi
 499|Aryabhata’s astronomy|astronomy|indian|Aryabhata
 512|A herbal for Anicia Juliana|plants|greek|Dioscorides~Dioskurides;Anicia Juliana
 530|Philoponus lets two weights fall|physics|greek|John Philoponus~Johannes Philoponos
+575|Varahamihira compares five astronomies|astronomy|indian|Varahamihira
 628|Brahmagupta’s rules for zero|mathematics|indian|Brahmagupta
 640|Paul of Aegina sums up surgery|medicine|greek|Paul of Aegina~Paulos von Ägina
 640|The Cheomseongdae observatory|astronomy|other|
 678|Greek fire saves the capital|chemistry|greek|Callinicus~Kallinikos
+680|The oldest map of the whole sky|astronomy|chinese|
+683|A zero in a Khmer inscription|mathematics|other|
+724|China measures a line across the land|earth|chinese|Yi Xing;Nangong Yue
+725|Bede knows the tides of each harbour|earth|european|Bede~Beda
 800|Jabir’s art of the laboratory|chemistry|islamic|Jabir ibn Hayyan (Geber)
 820|Al-Khwarizmi's algebra|mathematics|islamic|al-Khwarizmi
+830|House of Wisdom in Baghdad|mathematics|islamic|
+850|Al-Jahiz and the Book of Animals|animals|islamic|Al-Jahiz~Al-Dschahiz
+855|Al-Kindi breaks secret writing by counting|mathematics|islamic|Al-Kindi
+890|Al-Dinawari and the Book of Plants|plants|persian|Al-Dinawari~Ad-Dinawari
 900|Al-Battani observes the sky|astronomy|islamic|al-Battani
 910|al-Razi tells smallpox from measles|medicine|persian|al-Razi (Rhazes)
 964|Al-Sufi's book of the stars|astronomy|persian|al-Sufi
+984|Ibn Sahl finds the law of the bent ray|physics|persian|Ibn Sahl
 1000|Al-Zahrawi's handbook of surgery|medicine|islamic|al-Zahrawi
 1005|Ibn Yunus completes his astronomical tables|astronomy|islamic|Ibn Yunus
 1018|al-Biruni measures the Earth from one mountain|earth|persian|al-Biruni
 1020|Ibn al-Haytham’s optics|physics|islamic|Ibn al-Haytham (Alhazen)
 1025|Avicenna’s Canon of Medicine|medicine|persian|Ibn Sina (Avicenna)
+1050|A triangle of numbers in China|mathematics|chinese|Jia Xian
 1054|A guest star shines by day|astronomy|chinese|
+1077|Constantine the African translates Arab medicine|medicine|european|Constantine the African~Constantinus Africanus
 1079|Omar Khayyam's calendar|astronomy|persian|Omar Khayyam~Omar Chayyam
 1088|Shen Kuo reads the past of the Earth|earth|chinese|Shen Kuo
+1090|Trota and the medicine of Salerno|medicine|european|Trota of Salerno~Trota von Salerno
+1121|Al-Khazini’s balance of wisdom|physics|persian|Al-Khazini~Al-Chazini
 1150|Bhaskara II’s mathematics|mathematics|indian|Bhaskara II
+1154|Al-Idrisi's world map|earth|islamic|Al-Idrisi
+1155|Hildegard describes the powers of nature|plants|european|Hildegard of Bingen~Hildegard von Bingen
 1202|Fibonacci's Liber Abaci|mathematics|european|Fibonacci
+1240|Ibn al-Baytar lists 1,400 remedies|plants|islamic|Ibn al-Baytar~Ibn al-Baitar
 1242|Ibn al-Nafis finds the path of blood through the lungs|medicine|islamic|Ibn al-Nafis
+1245|An emperor studies birds|animals|european|Frederick II~Friedrich II.
+1247|A judge explains how the dead tell the truth|medicine|chinese|Song Ci
+1247|Qin Jiushao and the riddle of the remainders|mathematics|chinese|Qin Jiushao
 1259|Observatory of Maragha|astronomy|persian|Nasir al-Din al-Tusi
+1260|Albertus Magnus looks for himself|plants|european|Albertus Magnus
+1269|A letter on the magnet from an army camp|physics|european|Peter Peregrinus~Petrus Peregrinus
 1300|The Dresden Codex calculates Venus|astronomy|maya|
+1303|Zhu Shijie solves equations with four unknowns|mathematics|chinese|Zhu Shijie
+1307|Al-Farisi explains the rainbow|physics|persian|Al-Farisi
 1316|Mondino opens the human body for his students|medicine|european|Mondino de Luzzi
+1360|Al-Khalili’s tables for the hours of prayer|astronomy|islamic|Al-Khalili~Al-Chalili
+1377|Oresme asks whether the Earth turns|physics|european|Nicole Oresme~Nikolaus von Oresme
 1400|Madhava adds up endless series|mathematics|indian|Madhava
+1424|Al-Kashi calculates pi to 16 places|mathematics|persian|Al-Kashi~Al-Kaschi
 1428|Ulugh Beg’s observatory|astronomy|persian|Ulugh Beg
 1511|Leonardo and the anatomist of Pavia|medicine|european|Leonardo da Vinci
 1515|Dürer draws a rhinoceros he never saw|animals|european|Albrecht Dürer
+1527|Paracelsus lectures in Basel|medicine|european|Paracelsus
 1530|Plants drawn as they really look|plants|european|Otto Brunfels;Hans Weiditz
+1536|Paré runs out of boiling oil|medicine|european|Ambroise Paré
 1542|Fuchs's illustrated herbal|plants|european|Leonhart Fuchs
 1543|Copernicus places the Sun at the centre|astronomy|european|Nicolaus Copernicus~Nikolaus Kopernikus
 1543|Vesalius' Fabrica|medicine|european|Andreas Vesalius
 1545|The botanic garden of Padua|plants|european|
+1545|Cardano's Ars Magna|mathematics|european|Gerolamo Cardano
 1551|Gessner’s book of all animals|animals|european|Conrad Gessner
 1552|An Aztec herbal|plants|american|Martín de la Cruz;Juan Badiano
 1555|The bones of a bird and of a man|animals|european|Pierre Belon
 1563|Garcia de Orta describes the plants of India|plants|european|Garcia de Orta
+1569|Mercator's world map|earth|european|Gerhard Mercator
 1571|Francisco Hernández collects the plants of Mexico|plants|european|Francisco Hernández
 1572|Tycho Brahe observes a new star|astronomy|european|Tycho Brahe
 1576|Tycho Brahe builds Uraniborg|astronomy|european|Tycho Brahe
 1583|Cesalpino sorts plants by their fruits|plants|european|Andrea Cesalpino
 1583|Galileo and the swinging pendulum|physics|european|Galileo Galilei
+1585|Stevin brings in the decimals|mathematics|european|Simon Stevin
 1588|Clusius receives two potatoes|plants|european|Carolus Clusius
 1590|Compound microscope|physics|european|
+1591|Viète calculates with letters|mathematics|european|François Viète
 1594|Tulips bloom in Leiden|plants|european|Carolus Clusius
 1596|Li Shizhen’s great book of remedies|plants|chinese|Li Shizhen
 1598|Dutch sailors meet the dodo|animals|european|
@@ -175,13 +219,19 @@
 1614|Napier's logarithms|mathematics|european|John Napier
 1619|Kepler's Harmonices Mundi|astronomy|european|Johannes Kepler
 1628|Harvey describes blood circulation|medicine|european|William Harvey
+1637|Descartes' Discourse on the Method|mathematics|european|René Descartes
 1638|Galileo's Two New Sciences|physics|european|Galileo Galilei
+1643|Torricelli's mercury barometer|physics|european|Evangelista Torricelli
+1648|Air grows thinner on the mountain|physics|european|Blaise Pascal;Florin Périer
 1654|A game of dice gives birth to probability|mathematics|european|Pierre de Fermat;Blaise Pascal
+1654|Guericke's vacuum demonstration at Regensburg|physics|european|Otto von Guericke
 1655|Huygens finds Titan and the ring of Saturn|astronomy|european|Christiaan Huygens
 1661|Malpighi sees the finest blood vessels|medicine|european|Marcello Malpighi
 1661|Boyle's The Sceptical Chymist|chemistry|european|Robert Boyle
 1662|Boyle’s law of air|physics|european|Robert Boyle;Robert Hooke
+1665|Hooke's Micrographia|plants|european|Robert Hooke
 1668|Maggots do not come from rotten meat|animals|european|Francesco Redi
+1668|Reflecting telescope|astronomy|european|Isaac Newton
 1669|The butterfly inside the caterpillar|animals|european|Jan Swammerdam
 1669|Brand discovers phosphorus|chemistry|european|Hennig Brand
 1669|Steno's principles of geology|earth|european|Nicolas Steno~Niels Stensen
@@ -191,33 +241,51 @@
 1676|Leeuwenhoek reports microorganisms|animals|european|Antonie van Leeuwenhoek
 1682|Grew looks inside plants|plants|european|Nehemiah Grew;Marcello Malpighi
 1684|Leibniz publishes the calculus|mathematics|european|Gottfried Wilhelm Leibniz
+1686|Halley draws a map of the winds|earth|european|Edmond Halley
 1687|Newton’s Principia|physics|european|Isaac Newton
 1694|Camerarius proves that plants have sexes|plants|european|Rudolf Jakob Camerarius
 1704|Newton’s Opticks|physics|european|Isaac Newton
+1705|Maria Sibylla Merian prints the insects of Suriname|animals|european|Maria Sibylla Merian
 1712|Kaempfer describes the ginkgo|plants|european|Engelbert Kaempfer
+1717|Lady Montagu sees smallpox beaten|medicine|other|Mary Wortley Montagu
+1718|The fixed stars move|astronomy|european|Edmond Halley
 1727|Hales measures the sap of plants|plants|european|Stephen Hales
 1728|Bradley proves that the Earth moves|astronomy|european|James Bradley
 1732|Linnaeus sets out for Lapland|plants|european|Carl Linnaeus~Carl von Linné
 1735|Linnaeus' Systema Naturae|animals|european|Carl Linnaeus~Carl von Linné
 1736|Euler's Königsberg bridges|mathematics|european|Leonhard Euler
+1736|Maupertuis measures the Earth in Lapland|earth|european|Pierre Louis Maupertuis
+1738|Bernoulli and the pressure of flowing water|physics|european|Daniel Bernoulli
 1740|The animal that grows back|animals|european|Abraham Trembley
 1741|Steller’s sea cow|animals|european|Georg Wilhelm Steller
+1742|Celsius scale|physics|european|Anders Celsius
 1747|Lind's scurvy trial|medicine|european|James Lind
+1748|Agnesi’s textbook of analysis|mathematics|european|Maria Gaetana Agnesi
 1749|Émilie du Châtelet finishes Newton|physics|european|Émilie du Châtelet
 1749|Buffon's Natural History|animals|european|Georges-Louis Leclerc de Buffon
+1752|Franklin's lightning rod|physics|american|Benjamin Franklin
 1753|Every plant gets two names|plants|european|Carl Linnaeus~Carl von Linné
 1754|Black finds a gas that is not air|chemistry|european|Joseph Black
 1758|Linnaeus orders the animals and names Homo sapiens|animals|european|Carl Linnaeus~Carl von Linné
 1759|Halley's Comet returns|astronomy|european|Edmond Halley;Alexis Clairaut
+1763|Bayes learns from what he sees|mathematics|european|Thomas Bayes;Richard Price
 1766|Cavendish collects hydrogen|chemistry|european|Henry Cavendish
+1769|The transit of Venus is observed on Tahiti|astronomy|european|James Cook;Charles Green
 1770|Banks and Solander at Botany Bay|plants|european|Joseph Banks;Daniel Solander;Sydney Parkinson
 1770|The first word for kangaroo|animals|european|James Cook;Joseph Banks
 1772|The apothecary Scheele finds oxygen|chemistry|european|Carl Wilhelm Scheele
+1774|Priestley isolates oxygen|chemistry|european|Joseph Priestley
 1779|Plants give off oxygen only in light|plants|european|Jan Ingenhousz
+1780|Artificial insemination|animals|european|Lazzaro Spallanzani
 1781|William Herschel identifies Uranus|astronomy|european|William Herschel~Wilhelm Herschel
+1781|Messier lists what is not a comet|astronomy|european|Charles Messier
+1783|The star that winks|astronomy|european|John Goodricke
 1785|Hutton's deep time|earth|european|James Hutton
+1785|Withering tests the foxglove|medicine|european|William Withering
 1786|Caroline Herschel finds a comet|astronomy|european|Caroline Herschel
 1786|Galvani's frog legs|physics|european|Luigi Galvani
+1787|Chladni makes sound visible|physics|european|Ernst Chladni
+1787|Saussure climbs Mont Blanc|earth|european|Horace-Bénédict de Saussure
 1789|Lavoisier’s new chemistry|chemistry|european|Antoine Lavoisier;Marie-Anne Lavoisier
 1793|Sprengel learns why flowers are bright|plants|european|Christian Konrad Sprengel
 1793|Bats find their way with their ears|animals|european|Lazzaro Spallanzani
@@ -234,10 +302,15 @@
 1811|Avogadro's hypothesis|chemistry|european|Amedeo Avogadro
 1812|Mary Anning uncovers a sea dragon|animals|european|Mary Anning;Joseph Anning
 1813|Letters for the elements|chemistry|european|Jöns Jacob Berzelius
+1814|Fraunhofer finds dark lines in sunlight|physics|european|Joseph von Fraunhofer
 1815|The map that changed geology|earth|european|William Smith
+1816|Sophie Germain wins a prize for vibrating plates|mathematics|european|Sophie Germain
+1816|Stethoscope|medicine|european|René Laennec
+1817|Humboldt draws lines of equal warmth|earth|european|Alexander von Humboldt
 1818|The largest flower in the world|plants|european|Joseph Arnold;Stamford Raffles
 1820|Ørsted links electricity and magnetism|physics|european|Hans Christian Ørsted
 1822|The stork with an arrow from Africa|animals|european|
+1822|Fourier takes heat apart into waves|mathematics|european|Joseph Fourier
 1824|The first dinosaur gets a name|animals|european|William Buckland;Gideon Mantell
 1824|Carnot asks what steam can do at best|physics|european|Sadi Carnot
 1826|David Douglas sends seeds from Oregon|plants|european|David Douglas
@@ -247,6 +320,7 @@
 1828|Wöhler makes urea|chemistry|european|Friedrich Wöhler
 1830|Lyell gives the Earth more time|earth|european|Charles Lyell
 1831|Brown names the nucleus of the cell|plants|european|Robert Brown
+1831|Faraday discovers electromagnetic induction|physics|european|Michael Faraday
 1835|Darwin on the Galápagos Islands|animals|european|Charles Darwin
 1837|The giant water lily of Guyana|plants|european|Robert Hermann Schomburgk
 1837|Agassiz speaks of an Ice Age|earth|european|Louis Agassiz
@@ -254,41 +328,57 @@
 1838|Bessel measures the distance of a star|astronomy|european|Friedrich Wilhelm Bessel
 1839|Owen deduces the moa from one bone|animals|european|Richard Owen
 1839|Animals are made of cells too|animals|european|Theodor Schwann
+1842|Doppler and the changing tone|physics|european|Christian Doppler
+1843|Anna Atkins prints algae with sunlight|plants|european|Anna Atkins
+1843|Lovelace's notes on the Analytical Engine|mathematics|european|Ada Lovelace
 1844|The last great auks|animals|european|
 1846|Neptune observed in Berlin|astronomy|european|Johann Gottfried Galle;Urbain Le Verrier
+1846|Ether anaesthesia|medicine|american|William Morton
 1847|The gorilla enters science|animals|american|Thomas Savage;Jeffries Wyman
 1847|Heat and work are the same thing|physics|european|James Prescott Joule;Julius Robert von Mayer;Hermann von Helmholtz
+1847|Maria Mitchell finds a comet from the roof|astronomy|american|Maria Mitchell
+1847|Semmelweis's handwashing|medicine|european|Ignaz Semmelweis
 1848|Hooker collects rhododendrons in the Himalaya|plants|european|Joseph Dalton Hooker
 1849|Robert Fortune smuggles the tea plant|plants|european|Robert Fortune
+1851|Foucault's pendulum|physics|european|Léon Foucault
 1854|Riemann bends space|mathematics|european|Bernhard Riemann
 1854|Snow maps the Broad Street cholera outbreak|medicine|european|John Snow
+1854|Boole turns logic into algebra|mathematics|european|George Boole
 1856|Eunice Foote warms carbon dioxide in the Sun|earth|american|Eunice Newton Foote;John Tyndall
 1856|Neanderthal fossil found|earth|european|Johann Carl Fuhlrott
 1858|Wallace’s letter from Ternate|animals|european|Alfred Russel Wallace;Charles Darwin
 1858|Virchow’s Cellular Pathology|medicine|european|Rudolf Virchow
+1858|Florence Nightingale draws the causes of death|medicine|european|Florence Nightingale
 1859|Welwitsch kneels before a desert plant|plants|european|Friedrich Welwitsch
 1859|On the Origin of Species|animals|european|Charles Darwin
+1859|Spectral analysis|chemistry|european|Gustav Kirchhoff;Robert Bunsen
 1861|A fungus killed the potatoes|plants|european|Heinrich Anton de Bary
 1861|Archaeopteryx, half reptile and half bird|animals|european|Hermann von Meyer
 1862|Butterflies in disguise|animals|european|Henry Walter Bates
 1865|Maxwell finds that light is electricity and magnetism|physics|european|James Clerk Maxwell
 1865|Kekulé dreams of a ring|chemistry|european|August Kekulé
 1865|Mendel presents his pea experiments|plants|european|Gregor Mendel
+1865|Lister begins antiseptic surgery|medicine|european|Joseph Lister
 1868|Helium is found on the Sun|astronomy|european|Jules Janssen;Norman Lockyer
 1869|Père David sees the giant panda|animals|chinese|Armand David
 1869|Mendeleev's periodic system|chemistry|european|Dmitri Mendeleev~Dmitri Mendelejew
+1872|HMS Challenger explores the deep sea|earth|european|Charles Wyville Thomson;John Murray
 1873|Hansen finds the leprosy bacillus|medicine|european|Gerhard Armauer Hansen
 1874|Some infinities are larger than others|mathematics|european|Georg Cantor
+1874|Molecules have a shape in space|chemistry|european|Jacobus van ’t Hoff
 1876|70,000 rubber seeds leave Brazil|plants|european|Henry Wickham
 1876|Koch identifies the anthrax bacillus|medicine|european|Robert Koch
 1877|The Bone Wars of Marsh and Cope|animals|american|Othniel Charles Marsh;Edward Drinker Cope
 1877|Schiaparelli maps Mars|astronomy|european|Giovanni Schiaparelli
+1877|Boltzmann explains why time has a direction|physics|european|Ludwig Boltzmann
 1878|A herd of dinosaurs in a coal mine|animals|european|Louis Dollo
 1881|The last wild horse gets its name|animals|european|Nikolai Przhevalsky~Nikolai Prschewalski;Ivan Polyakov~Iwan Poljakow
 1882|Koch finds the cause of tuberculosis|medicine|european|Robert Koch
 1885|Pasteur's rabies vaccine|medicine|european|Louis Pasteur
+1886|Hertz produces radio waves|physics|european|Heinrich Hertz
 1887|The experiment that found nothing|physics|american|Albert Michelson;Edward Morley
 1888|Cajal draws the cells of the brain|medicine|european|Santiago Ramón y Cajal
+1888|Sofia Kovalevskaya solves the spinning top|mathematics|european|Sofia Kovalevskaya~Sofja Kowalewskaja
 1894|The germ of the plague|medicine|european|Alexandre Yersin;Kitasato Shibasaburo
 1894|A lazy gas in the air|chemistry|european|William Ramsay;Lord Rayleigh
 1895|Röntgen discovers X-rays|physics|european|Wilhelm Conrad Röntgen
@@ -302,24 +392,36 @@
 1900|Mendel is discovered again|plants|european|Hugo de Vries;Carl Correns;Erich von Tschermak
 1900|Yellow fever comes from a mosquito|medicine|american|Walter Reed;Carlos Finlay
 1900|Planck's quantum hypothesis|physics|european|Max Planck
+1900|Hilbert sets the century 23 problems|mathematics|european|David Hilbert
 1901|The okapi, a giraffe of the forest|animals|african|Harry Johnston
 1901|Blood groups|medicine|european|Karl Landsteiner
+1901|Annie Cannon puts the stars in order|astronomy|american|Annie Jump Cannon
 1902|Tyrannosaurus rex comes to light|animals|american|Barnum Brown;Henry Fairfield Osborn
+1903|Tsvet separates the green of leaves|chemistry|european|Mikhail Tsvet~Michail Zwet
 1904|Nobel Prize for Ivan Pavlov|animals|european|Ivan Pavlov~Iwan Pawlow
 1905|Einstein’s remarkable year|physics|european|Albert Einstein
+1905|Nettie Stevens finds what makes a male|animals|american|Nettie Stevens
+1906|Alzheimer describes a strange disease|medicine|european|Alois Alzheimer
+1908|Perrin counts the atoms|physics|european|Jean Perrin
 1909|The strange animals of the Burgess Shale|earth|american|Charles Doolittle Walcott
 1909|The border below the Earth’s crust|earth|european|Andrija Mohorovičić
+1909|Haber's ammonia synthesis|chemistry|european|Fritz Haber
+1909|Salvarsan|medicine|european|Paul Ehrlich;Hata Sahachirō
 1910|A fly with white eyes|animals|american|Thomas Hunt Morgan
 1911|Electricity without resistance|physics|european|Heike Kamerlingh Onnes
 1911|Rutherford's nuclear atom|physics|european|Ernest Rutherford
+1911|Cloud chamber|physics|european|Charles Wilson
 1912|The dragons of Komodo|animals|european|Peter Ouwens;Jacques van Steyn van Hensbroek
 1912|Henrietta Leavitt finds a ruler for space|astronomy|american|Henrietta Swan Leavitt
 1912|Rays from space found in a balloon|physics|european|Victor Franz Hess
 1912|Wegener's continental drift|earth|european|Alfred Wegener
+1912|X-rays show the inside of crystals|physics|european|Max von Laue
 1913|A clerk from Madras writes to Cambridge|mathematics|indian|Srinivasa Ramanujan;G. H. Hardy
 1913|Bohr’s model of the atom|physics|european|Niels Bohr
+1913|Moseley gives every element its number|chemistry|european|Henry Moseley
 1914|Martha, the last passenger pigeon|animals|american|
 1915|Einstein’s general theory of relativity|physics|european|Albert Einstein
+1915|Alice Ball makes an oil into a medicine|chemistry|american|Alice Ball
 1918|Emmy Noether links symmetry and the laws of nature|mathematics|european|Emmy Noether
 1919|An eclipse proves Einstein right|astronomy|european|Arthur Eddington;Frank Dyson
 1921|Research begins at Zhoukoudian, home of Peking Man|earth|chinese|Johan Gunnar Andersson;Otto Zdansky
@@ -327,6 +429,7 @@
 1923|A nest of dinosaur eggs in the Gobi|animals|american|Roy Chapman Andrews
 1924|Hubble finds galaxies beyond our own|astronomy|american|Edwin Hubble
 1924|The child of Taung|earth|african|Raymond Dart
+1924|Bose counts light in a new way|physics|indian|Satyendra Nath Bose;Albert Einstein
 1925|Stars are made of hydrogen|astronomy|american|Cecilia Payne-Gaposchkin
 1925|Heisenberg finds quantum mechanics on Heligoland|physics|european|Werner Heisenberg
 1926|Vavilov seeks the homes of our crops|plants|european|Nikolai Vavilov~Nikolai Wawilow
@@ -334,58 +437,103 @@
 1927|A priest thinks out the Big Bang|astronomy|european|Georges Lemaître
 1928|Raman and the blue of the sea|physics|indian|C. V. Raman;K. S. Krishnan
 1928|Fleming discovers penicillin|medicine|european|Alexander Fleming
+1928|Dirac’s equation predicts antimatter|physics|european|Paul Dirac
+1929|The universe grows|astronomy|american|Edwin Hubble;Vesto Slipher;Milton Humason
 1930|Clyde Tombaugh finds Pluto|astronomy|american|Clyde Tombaugh
+1930|A student at sea calculates the death of stars|astronomy|indian|Subrahmanyan Chandrasekhar
+1930|Cyclotron|physics|american|Ernest Lawrence
 1931|Gödel finds the limits of proof|mathematics|european|Kurt Gödel
 1932|Chadwick discovers the neutron|physics|european|James Chadwick
 1933|Radio waves from the Milky Way|astronomy|american|Karl Jansky
+1933|Synthetic vitamin C|chemistry|european|Tadeus Reichstein
 1935|The goslings that follow Konrad Lorenz|animals|european|Konrad Lorenz
 1935|Yukawa predicts the meson|physics|other|Hideki Yukawa
+1935|Richter scale|earth|american|Charles Richter;Beno Gutenberg
 1936|Inge Lehmann finds the Earth’s inner core|earth|european|Inge Lehmann
 1936|The last thylacine dies|animals|other|
 1936|Turing's paper on computable numbers|mathematics|european|Alan Turing
+1937|Krebs finds the wheel that drives the cell|chemistry|european|Hans Krebs
 1938|A fish from the time of the dinosaurs|animals|african|Marjorie Courtenay-Latimer;J. L. B. Smith
 1938|Nuclear fission|physics|european|Otto Hahn;Lise Meitner;Fritz Straßmann
+1939|Pauling explains how atoms hold together|chemistry|american|Linus Pauling
 1940|Bats see with sound|animals|american|Donald Griffin;Robert Galambos
 1941|Milankovitch explains the ice ages|earth|european|Milutin Milankovitch~Milutin Milanković
+1944|Genes are made of DNA|medicine|american|Oswald Avery;Colin MacLeod;Maclyn McCarty
 1945|The dance of the bees|animals|european|Karl von Frisch
 1945|Dorothy Hodgkin sees the shape of penicillin|chemistry|european|Dorothy Crowfoot Hodgkin
 1946|The oldest animals, in the Ediacara Hills|earth|other|Reg Sprigg
 1948|A tree known only from fossils is alive|plants|chinese|Hu Xiansu;Zheng Wanjun
+1948|Shannon measures information|mathematics|american|Claude Shannon
+1949|Radiocarbon tells the age|chemistry|american|Willard Libby
 1950|Genes that jump in maize|plants|american|Barbara McClintock
 1953|How old is the Earth?|earth|american|Clair Patterson
 1953|The double helix|chemistry|european|James Watson;Francis Crick;Rosalind Franklin
+1953|Building blocks of life from a flask|chemistry|american|Stanley Miller;Harold Urey
 1955|Polio vaccine|medicine|american|Jonas Salk
+1956|The ghost particle is caught|physics|american|Frederick Reines;Clyde Cowan;Wolfgang Pauli
+1956|Madame Wu shows that nature knows left from right|physics|american|Chien-Shiung Wu
 1957|A pine older than the pyramids|plants|american|Edmund Schulman
 1957|Marie Tharp maps the floor of the sea|earth|american|Marie Tharp;Bruce Heezen
 1958|Keeling measures the air on Mauna Loa|earth|american|Charles David Keeling
+1959|Yalow measures the traces in the blood|medicine|american|Rosalyn Yalow;Solomon Berson
 1960|A chimpanzee makes a tool|animals|african|Jane Goodall
 1961|How plants turn air into sugar|plants|american|Melvin Calvin;Andrew Benson;James Bassham
+1962|Silent Spring|animals|american|Rachel Carson
 1963|Stripes on the sea floor prove that continents drift|earth|european|Fred Vine;Drummond Matthews;Lawrence Morley
+1963|A small error and the weather of chaos|mathematics|american|Edward Lorenz
+1964|Quarks, the smallest parts|physics|american|Murray Gell-Mann;George Zweig
 1965|The echo of the Big Bang|astronomy|american|Arno Penzias;Robert Wilson
 1967|Jocelyn Bell hears a star tick|astronomy|european|Jocelyn Bell Burnell;Antony Hewish
+1967|Margulis finds bacteria inside our cells|animals|american|Lynn Margulis
+1967|A heart beats in another body|medicine|african|Christiaan Barnard
 1970|Wheat for the hungry world|plants|american|Norman Borlaug
 1970|Whales sing|animals|american|Roger Payne;Katy Payne;Scott McVay
+1970|Vera Rubin and the invisible matter|astronomy|american|Vera Rubin;Kent Ford
 1972|A herb against malaria|plants|chinese|Tu Youyou
 1973|Genes moved between species|medicine|american|Herbert Boyer;Stanley Cohen
 1974|Lucy, 3.2 million years old|earth|african|Donald Johanson;Tom Gray
+1975|Mandelbrot measures the rough world|mathematics|american|Benoit Mandelbrot
+1976|Four colours are enough for every map|mathematics|american|Kenneth Appel;Wolfgang Haken
 1977|Life without sunlight at the hot vents|animals|american|
+1977|The Voyager probes set out|astronomy|american|
+1978|First baby born by IVF|medicine|european|Patrick Steptoe;Robert Edwards
 1980|Smallpox is gone|medicine|other|World Health Organization~Weltgesundheitsorganisation
 1980|An asteroid killed the dinosaurs|earth|american|Luis Alvarez;Walter Alvarez;Frank Asaro;Helen Michel
 1982|Bacteria cause stomach ulcers|medicine|other|Barry Marshall;Robin Warren
+1982|Particles that stay linked over a distance|physics|european|Alain Aspect
+1982|A crystal that should not exist|chemistry|other|Dan Shechtman
 1983|The virus behind AIDS|medicine|european|Françoise Barré-Sinoussi;Luc Montagnier
+1983|The coldest air ever measured|earth|other|
 1985|A football of 60 carbon atoms|chemistry|american|Harold Kroto;Richard Smalley;Robert Curl
 1985|The ozone hole|earth|european|Joe Farman;Brian Gardiner;Jonathan Shanklin
 1990|Hubble Space Telescope|astronomy|american|
 1992|The saola, a new large mammal|animals|other|Do Tuoc
 1994|The Wollemi pine|plants|other|David Noble
 1994|Fermat’s last theorem is proved|mathematics|european|Andrew Wiles;Richard Taylor
+1995|Atoms march in step|physics|american|Eric Cornell;Carl Wieman
+1995|First planet found around a Sun-like star|astronomy|european|Michel Mayor;Didier Queloz
 1996|A dinosaur with feathers|animals|chinese|Ji Qiang;Chen Pei-ji
 1996|Dolly the sheep cloned|animals|european|Ian Wilmut;Keith Campbell
+1997|Trees that share through fungi|plants|american|Suzanne Simard
+1998|Neutrinos have a mass|physics|other|Takaaki Kajita
+1998|The universe grows faster and faster|astronomy|american|Saul Perlmutter;Brian Schmidt;Adam Riess
+1999|420,000 years of air in the ice|earth|other|Jean-Robert Petit
+2002|Perelman solves a riddle and refuses a million|mathematics|other|Grigori Perelman
 2003|The human genome is read|medicine|other|
+2003|The small people of Flores|earth|other|
 2004|The giant squid is photographed alive|animals|other|Tsunemi Kubodera
+2004|A fish that could do push-ups|animals|american|Neil Shubin
+2004|Graphene|physics|european|Andre Geim;Konstantin Novoselov
+2005|Fountains on a moon of Saturn|astronomy|american|
+2006|Yamanaka turns back the clock of the cell|medicine|other|Shinya Yamanaka;John Gurdon
 2008|The Global Seed Vault opens|plants|european|
 2008|Large Hadron Collider starts|physics|european|
+2010|A finger bone reveals an unknown people|earth|european|Svante Pääbo
 2012|The Higgs boson is found|physics|european|Peter Higgs;François Englert
+2012|CRISPR gene scissors|medicine|european|Emmanuelle Charpentier;Jennifer Doudna
+2014|The first woman with the Fields Medal|mathematics|persian|Maryam Mirzakhani
 2015|Space itself trembles|astronomy|american|Rainer Weiss;Kip Thorne;Barry Barish
 2019|The first picture of a black hole|astronomy|other|Event Horizon Telescope
 2020|mRNA vaccine|medicine|european|Katalin Karikó;Drew Weissman
+2020|A computer folds the proteins|chemistry|european|Demis Hassabis;John Jumper
+2022|The Webb telescope looks back 13 billion years|astronomy|american|
