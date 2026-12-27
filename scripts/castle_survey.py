@@ -266,7 +266,7 @@ def around(name, office, lon, lat, x, y, feet, close, reach):
     for row, shape in read('water'):
         if 'Polygon' in shape.geom_type and row['subtype'] != 'human_made' or row['class'] == 'reflecting_pool':
             waters.append(make_valid(shape).buffer(0))
-        elif 'Line' in shape.geom_type and row['subtype'] in ('stream', 'canal') and row['class'] != 'drain':
+        elif 'Line' in shape.geom_type and row['subtype'] in ('stream', 'canal') and row['class'] != 'drain' and not (row.get('level') or 0) < 0:
             part = shape.intersection(frame).simplify(.4)
             streams.extend((18 if row['class'] == 'ditch' else 25, p.coords) for p in getattr(part, 'geoms', [part]) if p.geom_type == 'LineString' and p.length > 3)
     waters = unary_union(waters) if waters else Polygon()
