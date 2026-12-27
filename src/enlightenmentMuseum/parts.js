@@ -7,7 +7,7 @@ import pictures from './pictures.json'
 export const image=(src,w,h,loading='lazy')=>Object.assign(new Image(w,h),{src,alt:'',loading,decoding:'async'})
 export const second=pair=>t(pair[0],pair[1]||pair[0])
 // Small etchings: they hang as a sheet of paper in a mount, not in gold.
-const prints=new Set(['minerva'])
+const prints=new Set(['minerva','sunrise'])
 /** A framed picture of the museum. large is the fine one for its own page. */
 export function framed(id,large){
   const [w,h]=pictures[id],el=make('span','amFrame'+(prints.has(id)?' amPrint':'')+(large?' large':''),image(large?`./aufklaerung/large/${id}.avif`:`./aufklaerung/${id}.webp`,w,h,large?'eager':'lazy'))

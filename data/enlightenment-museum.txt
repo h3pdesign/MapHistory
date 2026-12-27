@@ -71,3 +71,4 @@ gessler | Gessler aus Wilhelm Tell.jpg
 # From the National Gallery of Art, Washington: name | page | scan | maker | turn in degrees | crop after turning.
 [nga]
 minerva | 55848-six-great-events-1780-1790 | ae5b82d5-002e-4902-a857-2999b4135994 | Daniel Nikolaus Chodowiecki | 180 | 0.664 0.500 0.964 0.923
+sunrise | 55848-six-great-events-1780-1790 | ae5b82d5-002e-4902-a857-2999b4135994 | Daniel Nikolaus Chodowiecki | 180 | 0.345 0.500 0.644 0.923
