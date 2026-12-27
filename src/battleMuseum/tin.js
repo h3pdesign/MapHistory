@@ -34,6 +34,9 @@ function hat(kind,trim='#c9a24a'){
     broad:()=>[[new T.CylinderGeometry(.2,.21,.025,9).translate(0,.93,0),'#3a2c20'],[new T.CylinderGeometry(.08,.11,.12,8).translate(0,.99,0),'#3a2c20'],[tube([0,.97,.08],[-.2,1.05,.12],.02),'#c4483a']],
     pickel:()=>[[ball(0,.94,0,.125),'#17181a'],[tube([0,1.03,0],[0,1.16,0],.018,.004),brass]],
     turban:()=>[[ball(0,.97,0,.15,1,.75,1),'#e9e2d2'],[ball(0,1.05,0,.07),'#b8352c']],
+    corinthian:()=>[[ball(0,.93,0,.125,1.05,1.15,1),brass],[box(-.02,1.1,0,.3,.1,.035),trim]],tiara:()=>[[ball(-.01,.95,0,.13),'#b99a52'],[ball(.05,1.06,0,.06),'#b99a52']],
+    galea:()=>[[ball(0,.95,0,.125),brass],[tube([0,1.04,0],[-.04,1.26,0],.03,.012,4),'#3a2a26']],nasal:()=>[[new T.ConeGeometry(.13,.26,8).translate(0,1.03,0),steelGrey],[ball(-.02,.87,0,.1),'#777c7e']],
+    bascinet:()=>[[ball(0,.95,0,.125,1,1.2,1),'#a4a9ac'],[new T.ConeGeometry(.07,.14,6).rotateZ(-Math.PI/2).translate(.12,.9,0),'#8d9295']],hood:()=>[[ball(-.02,.92,0,.115),'#6d5137']],
     helmet:()=>[[ball(0,.93,0,.135,1,.95,1),'#59603c']],stahlhelm:()=>[[ball(0,.92,0,.135,1.05,.95,1.05),'#454c48']]
   }[kind]||(()=>[]))()
 }
@@ -41,10 +44,21 @@ const body=(coat,legs,belts,lift=0)=>[
   [tube([0,.52+lift,0],[0,.8+lift,0],.115,.135,7),coat],[tube([.02,.76+lift,.13],[.16,.6+lift,.12],.042,.036,5),coat],[tube([.02,.76+lift,-.13],[.14,.58+lift,-.1],.042,.036,5),coat],
   [ball(0,.89+lift,0,.085),skin],...belts?[[new T.TorusGeometry(.13,.014,4,8).rotateY(Math.PI/2).rotateX(.7).scale(1,1.1,1).translate(0,.67+lift,0),belts]]:[]]
 const base=(army,l=.24,w=.2)=>[new T.CylinderGeometry(1,1,.05,12).scale(l,1,w).translate(0,.025,0),army]
-/** kind: musket, short, pike, flag or crew. */
-export function foot({coat,legs='#ddd7c7',foot:head,belts='#ece7da',pack,trim},army,kind='musket',colour=army){
+// The shield before the left side, and spear, sword or bow
+const shields={round:[.24,.24],oval:[.17,.31],kite:[.16,.33]}
+function oldArms(kind,shield,face){
+  const parts=[]
+  if(shield&&kind!=='bow'){const [w,h]=shields[shield];parts.push([new T.CylinderGeometry(1,.94,.035,shield==='kite'?7:12).rotateZ(-Math.PI/2).scale(1,h,w).translate(.2,.62,-.1),face],[ball(.22,.62,-.1,.045),brass])}
+  if(kind==='spear')parts.push([tube([.2,.06,.16],[.16,1.75,.16],.014,.01,4),wood],[tube([.16,1.75,.16],[.156,1.9,.16],.03,.003,4),steelGrey])
+  if(kind==='sword')parts.push([tube([.16,.6,.14],[.34,1.12,.14],.022,.006,4),steelGrey])
+  if(kind==='bow')parts.push([new T.TorusGeometry(.5,.016,4,10,1.9).rotateZ(-.95).translate(-.2,.7,-.1),wood],[tube([-.13,.55,-.02],[-.17,1.02,-.02],.04,.04,5),'#5a3f2a'])
+  return parts
+}
+/** kind: musket, short, pike, spear, sword, bow, flag or crew. */
+export function foot({coat,legs='#ddd7c7',foot:head,belts='#ece7da',pack,trim,shield,face},army,kind='musket',colour=army){
   const parts=[base(army),[tube([.03,.05,.055],[0,.54,.05],.045,.06,5),legs],[tube([-.03,.05,-.055],[0,.54,-.05],.045,.06,5),legs],...body(coat,legs,belts),...hat(head,trim)]
   if(pack)parts.push([box(-.17,.68,0,.09,.2,.2),pack])
+  parts.push(...oldArms(kind,shield,face||army))
   if(kind==='musket')parts.push([tube([.17,.34,.1],[.08,1.12,.13],.02,.014,5),wood],[tube([.08,1.12,.13],[.055,1.34,.137],.01,.004,4),steelGrey])
   if(kind==='short')parts.push([tube([-.02,.55,.15],[.3,.72,.05],.024,.012,5),wood])
   if(kind==='pike')parts.push([tube([.17,.06,.12],[.13,2.1,.12],.014,.01,4),wood])
@@ -59,12 +73,12 @@ export function foot({coat,legs='#ddd7c7',foot:head,belts='#ece7da',pack,trim},a
 }
 // The other side of a cloth
 function flipped(g){const c=g.clone(),ix=c.index.array;for(let i=0;i<ix.length;i+=3)[ix[i],ix[i+1]]=[ix[i+1],ix[i]];const n=c.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,-n.getX(i),-n.getY(i),-n.getZ(i));return c}
-export function rider({coat,legs='#ddd7c7',foot:head,horse,belts,trim},army,hide='#5a3b26'){
+export function rider({coat,legs='#ddd7c7',foot:head,horse,belts,trim,lance,bard},army,hide='#5a3b26'){
   const up=.42,legsOf=[[.42,.11,.16],[.4,-.11,-.06],[-.4,.12,-.1],[-.42,-.12,.12]]
   return painted([base(army,.62,.26),[ball(0,.78,0,.21,2.3,1.05,.95,9,6),hide],[tube([.38,.86,0],[.66,1.2,0],.14,.09,7),hide],[tube([.62,1.21,0],[.88,1.05,0],.085,.05,6),hide],
     [tube([.36,1,0],[.6,1.28,0],.05,.03,4),'#1b1512'],[tube([-.46,.86,0],[-.68,.4,0],.05,.02,5),'#1b1512'],...legsOf.map(([x,z,k])=>[tube([x+k,.05,z],[x,.72,z],.028,.07,5),hide]),
     [box(-.02,.96,0,.36,.05,.42),army],[tube([.02,1,.17],[.12,.62,.22],.06,.045,5),legs],[tube([.02,1,-.17],[.12,.62,-.22],.06,.045,5),legs],
-    ...body(coat,legs,belts,up),...hat(horse||head,trim).map(([g,c])=>[g.translate(0,up,0),c]),[tube([.17,1.04,.14],[.42,1.66,.16],.014,.006,4),'#c9ccce']])
+    ...body(coat,legs,belts,up),...hat(horse||head,trim).map(([g,c])=>[g.translate(0,up,0),c]),...bard?[[new T.CylinderGeometry(.27,.34,.4,10,1,true).scale(2,1,.85).translate(0,.7,0),army]]:[],lance?[tube([-.35,.95,.17],[.95,1.45,.17],.018,.01,4),wood]:[tube([.17,1.04,.14],[.42,1.66,.16],.014,.006,4),'#c9ccce']])
 }
 export function cannon(army){
   const wheel=z=>[[new T.TorusGeometry(.33,.035,5,14).translate(0,.36,z),wood],...[0,1,2,3].map(i=>{const a=i*Math.PI/4;return [tube([Math.cos(a)*-.33,.36-Math.sin(a)*.33,z],[Math.cos(a)*.33,.36+Math.sin(a)*.33,z],.016,.016,4),wood]})]

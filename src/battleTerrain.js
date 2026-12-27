@@ -14,6 +14,7 @@ import {growth} from './battleGrowth.js'
 import {works} from './battleWorks.js'
 import {troops} from './battleTroops.js'
 import {ranks} from './battles/ranks.js'
+import {flyingArrows} from './battleArrows.js'
 import {sceneOf,skyOf,airAt} from './battles/scenes.js'
 
 // Least-squares fit from the 1200 × 702 plan to WGS 84 using the five
@@ -177,11 +178,11 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
 
   const kinds=new Set(),boats=units.some(([, type])=>type==='Ships')
   for(const [army,type] of units){
-    kinds.add(type==='Cavalry'?'horse'+army:type==='Armour'?'tank':type==='Ships'?'ship':'foot'+army)
+    kinds.add(type==='Cavalry'?'horse'+army:type==='Armour'?'tank':type==='Ships'?'ship':(type==='Archers'?'bow':'foot')+army)
     if(boats)kinds.add('boat')
   }
   const men=troops(scene,shared,{colours,dress:look.dress,kinds,phone}),armament=guns.length?battleGuns(scene,guns.map(g=>g[1])):null
-  const smoke=seaSmoke(scene,light,phone?1100:2600),sky=weather(scene,light,phone?800:1400)
+  const smoke=seaSmoke(scene,light,phone?1100:2600),sky=weather(scene,light,phone?800:1400),arrows=units.some(([, type])=>type==='Archers')?flyingArrows(scene,phone):null
 
   const camera=new T.PerspectiveCamera(30,1,1,12000),controls=new OrbitControls(camera,canvas)
   controls.minPolarAngle=.001
@@ -220,7 +221,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     return {army,type,n,yaw:null,at:Array.from({length:n},()=>[0,0,0]),step:i*1.7,aim:0,pace:0,salvo:1+i*.37%3,seen:0,shape:'',gun:guns.findIndex(g=>g[0]===i),kick:0}
   })
   const random=Math.random,turned=(from,to,k)=>from+(((to-from)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI)*k
-  const frustum=new T.Frustum(),toClip=new T.Matrix4(),ball=new T.Sphere(),dry=!look.snow&&['summer','desert'].includes(look.season),modern=entry.year>1900
+  const frustum=new T.Frustum(),toClip=new T.Matrix4(),ball=new T.Sphere(),dry=!look.snow&&['summer','desert'].includes(look.season),modern=entry.year>1900,old=!!look.old
   let man=5
   function march(t,dt,jumped){
     man=manSize()
@@ -244,8 +245,8 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
       const soft=fresh?1:1-Math.exp(-dt*3)
       const walking=s.moving&&play.playing()?1:0
       v.pace+=(walking-v.pace)*soft
-      const wet=boats&&v.type!=='Ships'&&wetAt(s.place),foot=v.type==='Infantry'||v.type==='Airborne'
-      const shape=v.type==='Ships'?'boats':wet?'boats':v.type==='Armour'?'tanks':v.type==='Cavalry'?s.moving&&!s.fight?'trot':'horse':v.type==='Artillery'?'crew':s.square?'square':modern?'open':look.dress[v.army]?.pikes?'block':s.moving&&!s.fight?'column':'line'
+      const wet=boats&&v.type!=='Ships'&&wetAt(s.place),bows=v.type==='Archers',foot=v.type==='Infantry'||v.type==='Airborne'||bows
+      const shape=v.type==='Ships'?'boats':wet?'boats':v.type==='Armour'?'tanks':v.type==='Cavalry'?s.moving&&!s.fight?'trot':'horse':v.type==='Artillery'?'crew':s.square?'square':modern||bows?'open':look.dress[v.army]?.pikes||old?'block':s.moving&&!s.fight?'column':'line'
       const n=wet?4:v.n,places=ranks(shape,n),scale=v.type==='Artillery'?gun/3.1:v.type==='Ships'?man*.95:wet?man*.8:man
       const aim=s.fight&&!wet&&(foot?v.pace<.6:v.type==='Cavalry')?1:0
       v.aim+=(aim-v.aim)*soft
@@ -265,9 +266,9 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         const pace=Math.max(v.pace,Math.min(1,hurry*2)*(go<1?1:0)),yaw=v.yaw+p[2]
         if(foot&&!wet&&(shape==='square'||shape==='open'||p[0]>=places[0][0]-.3))v.front.push([px,pz,yaw])
         if(!inView)continue
-        const flag=foot&&k===(shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='block'?Math.floor(n/2):-1)&&!modern&&shape!=='square'
+        const flag=foot&&k===(shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='block'?Math.floor(n/2):-1)&&!modern&&!bows&&shape!=='square'&&look.dress[v.army]?.flags!==false
         const pike=look.dress[v.army]?.pikes&&k%8>1&&k%8<7
-        const kind=v.type==='Ships'?'ship':wet?'boat':v.type==='Armour'?'tank':v.type==='Cavalry'?'horse'+v.army+(k*5+i)%3:flag?'flag'+v.army:pike&&foot?'pike'+v.army:'foot'+v.army
+        const kind=v.type==='Ships'?'ship':wet?'boat':v.type==='Armour'?'tank':v.type==='Cavalry'?'horse'+v.army+(k*5+i)%3:flag?'flag'+v.army:bows?'bow'+v.army:pike&&foot?'pike'+v.army:'foot'+v.army
         // A rank does not fall down to its aim in the same instant.
         const ready=v.type==='Artillery'?0:clamp(v.aim*1.6-seed*.6)
         men.put(kind,level,v.army,px,pz,yaw,(v.type==='Artillery'?gun/3.3:scale)*v.seen,v.step+(shape==='open'||v.type==='Cavalry'?seed*6.28:(k%2)*.12),wet||v.type==='Ships'||v.type==='Armour'?0:pace,ready,seed)
@@ -296,6 +297,12 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
       const v=view[i]
       if(v.yaw===null||!v.front)continue
       spot(target,there)
+      // Every second man of a body of archers looses, and the arrows fall over the width of the enemy's front.
+      if(v.type==='Archers'){
+        const dx=there.x-v.x,dz=there.z-v.z
+        for(const [x,z] of v.front)if(random()<(phone?.3:.55)){const X=x+dx+(random()-.5)*man*7,Z=z+dz+(random()-.5)*man*7;arrows.shoot([x,heightOf(x,z)+man*.9,z],[X,heightOf(X,Z)+man*.2,Z],to+random()*play.pace()*.2,man*.62)}
+        continue
+      }
       const gun=gunSize(),yaw=Math.atan2(there.z-v.z,there.x-v.x),dx=Math.cos(yaw),dz=Math.sin(yaw),out=ship?man*3:gun*.5,at=to+random()*.25
       const from3=[v.x+dx*out,v.y+(ship?man*.9:gun*.22),v.z+dz*out],bore=ship?man*1.1:gun*.3
       v.kick=1
@@ -321,6 +328,9 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         if(modern){
           if(random()<dt*7){const [x,z,yaw]=v.front[Math.floor(random()*v.front.length)],q=man*.62;smoke.puff(puff.flash,[x+Math.cos(yaw)*q,heightOf(x,z)+man*.76,z+Math.sin(yaw)*q],[0,0,0],to,.09,man*.05,man*.22)}
           if(random()<dt*.8){const [x,z]=v.front[Math.floor(random()*v.front.length)],q=man*3.4*(1+random());smoke.puff(puff.dust,[x+Math.cos(v.yaw)*q,heightOf(x,z)+man*.2,z+Math.sin(v.yaw)*q],[0,man*.8,0],to,2+random()*2,man*.2,man*1.1)}
+        }else if(old){
+          // Feet stir up the ground where men push against each other.
+          if(dry&&random()<dt*(phone?1:2.2)){const [x,z]=v.front[Math.floor(random()*v.front.length)];smoke.puff(puff.dust,[x,heightOf(x,z)+man*.12,z],[(random()-.5)*man*.4,man*.2,(random()-.5)*man*.4],to,2+random()*2,man*.2,man*(.8+random()*.6))}
         }else if(v.salvo<0){
           // A volley runs along the front, and its smoke hangs before the line.
           v.salvo=2.6+random()*2.6
@@ -344,7 +354,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
       if(random()<dt*3.2)smoke.puff(puff.dark,[here.x+(random()-.5)*r*1.6,here.y+r*.5,here.z+(random()-.5)*r*1.6],[windX*2,r*.9,windZ*2],to-random()*dt,11+random()*9,r*.45,r*(2+random()*1.6))
     }
     // Powder smoke lies over a place where men have fought for long.
-    for(const [x,y] of play.fights())if(random()<dt*(phone?.8:1.6)&&!modern){
+    for(const [x,y] of play.fights())if(random()<dt*(phone?.8:1.6)&&!modern&&!old){
       spot([x+(random()-.5)*34,y+(random()-.5)*34],here)
       smoke.puff(puff.smoke,[here.x,here.y+man*.5,here.z],[(random()-.5)*3,.4,(random()-.5)*3],to-random()*dt,14+random()*10,man*.6,man*(2.2+random()*1.6))
     }
@@ -424,11 +434,12 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     lightUp(t)
     march(t,real,jumped)
     if(jumped&&figures){
-      smoke.clear();landing.length=0
+      smoke.clear();arrows?.clear();landing.length=0
       // What has burned and fired in the last seconds is already in the air.
       for(let k=phone?30:55;k>0;k--)battleFire(clock-k*.2,clock-(k-1)*.2)
     }else if(figures&&(!still||playing))battleFire(clock-real,clock)
     smoke.flush()
+    arrows?.show(clock)
     const coarse=zoomed()>2.4&&!steps[step].plain?0:1
     const simple=landscape&&steps[step].plain&&!ground.uContours.value
     if(simple&&!joined){land.join(renderer,sharp);joined=true}
@@ -485,7 +496,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   function set(gain,contours,whole=false,models=true){
     // Troops that come back stand in their places at once, with their smoke.
     if(models&&!figures)lastT=null
-    if(!models&&figures){smoke.clear();landing.length=0}
+    if(!models&&figures){smoke.clear();arrows?.clear();landing.length=0}
     figures=models
     built?.show(models)
     settings.gain=gain
@@ -530,7 +541,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     stopTone()
     cancelAnimationFrame(frame);w=0
     controls.dispose()
-    for(const thing of [armament,men,grown,built,ground.uPhoto.value,smoke,sky,light,land,beyond.geometry,mesh.geometry,terrain.rim.geometry,terrain.rim.material,terrain.shadow.geometry,terrain.shadow.material,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
+    for(const thing of [armament,arrows,men,grown,built,ground.uPhoto.value,smoke,sky,light,land,beyond.geometry,mesh.geometry,terrain.rim.geometry,terrain.rim.material,terrain.shadow.geometry,terrain.shadow.material,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
   }

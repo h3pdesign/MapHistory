@@ -107,7 +107,8 @@ struct Battle: Decodable {
     }
     struct Notes:Decodable {let strength,loss:[String]}
     let start,gain,height:Double
-    let campaign,music:Bool
+    /// old: before gunpowder, so nothing is fired.
+    let campaign,music,old:Bool
     let sea:Sea?
     let image:String
     let grid:Elevation.Grid
@@ -300,7 +301,7 @@ final class BattleModel {
         }
         func beats(_ rate:Double,_ shift:Double)->Bool {floor(t*rate+shift)>floor(from*rate+shift)}
         // The dot of a barrage leaves its battery four times in each phase.
-        if beats(4,0) {
+        if beats(4,0),!battle.old {
             for (n,fire) in battle.fire.filter({ t>=$0.from && t<$0.to }).shuffled().prefix(4).enumerated() {
                 guard let at=battle.troops[fire.unit].position(t),let (far,pan)=ear(at) else {continue}
                 Task {
@@ -309,7 +310,7 @@ final class BattleModel {
                 }
             }
         }
-        if battle.sea==nil {
+        if battle.sea==nil,!battle.old {
             for (i,clash) in battle.clashes.enumerated() where t>=clash.from && t<clash.to && beats(5,Double(i)*0.37) {
                 if let (far,pan)=ear(CGPoint(x:clash.x,y:clash.y)) {sound.play(.muskets,far,pan:pan)}
             }
@@ -855,6 +856,9 @@ private func insigniaMark(_ ctx:inout GraphicsContext,_ type:String,_ p:CGPoint)
     var path=Path()
     switch type {
     case "Cavalry": path.move(to:CGPoint(x:p.x-9,y:p.y+8));path.addLine(to:CGPoint(x:p.x+9,y:p.y-8))
+    case "Archers":
+        path.move(to:CGPoint(x:p.x-4,y:p.y-9));path.addQuadCurve(to:CGPoint(x:p.x-4,y:p.y+9),control:CGPoint(x:p.x+11,y:p.y))
+        path.move(to:CGPoint(x:p.x-10,y:p.y));path.addLine(to:CGPoint(x:p.x+10,y:p.y))
     case "Square": path.addRect(CGRect(x:p.x-7,y:p.y-7,width:14,height:14))
     case "Artillery":
         path.move(to:CGPoint(x:p.x-11,y:p.y-2));path.addLine(to:CGPoint(x:p.x+10,y:p.y-2))
@@ -1023,7 +1027,7 @@ private struct BattleSources: View {
                         }
                     }
                     if battle.sea != nil {if battle.troops.contains(where:{ $0.struck != nil }) {Text(tr("A pale deck means that the flag is struck.","Ein helles Deck bedeutet: Flagge gestrichen."))}}
-                    else {ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"]),("Airborne",["Airborne","Luftlandetruppen"]),("Armour",["Armour","Panzer"]),("Ships",["Ships","Schiffe"])].filter { kind in ["Cavalry","Artillery","Square"].contains(kind.0) || battle.troops.contains { $0.type==kind.0 } },id:\.0) { type,name in
+                    else {ForEach([("Cavalry",["Cavalry","Kavallerie"]),("Artillery",["Artillery","Artillerie"]),("Square",["Square","Karree"]),("Archers",["Archers","Bogenschützen"]),("Airborne",["Airborne","Luftlandetruppen"]),("Armour",["Armour","Panzer"]),("Ships",["Ships","Schiffe"])].filter { kind in ["Cavalry","Artillery","Square"].contains(kind.0) || battle.troops.contains { $0.type==kind.0 } },id:\.0) { type,name in
                         HStack(spacing:12) {
                             Canvas { ctx,size in insigniaMark(&ctx,type,CGPoint(x:size.width/2,y:size.height/2)) }.frame(width:46,height:24).background(Color.night,in:RoundedRectangle(cornerRadius:4))
                             Text(tr(name))
