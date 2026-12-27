@@ -1,11 +1,11 @@
-import {createElement,ArrowLeft,ChevronLeft,Crown,Globe,Landmark,List,MapPin,Maximize,Minus,Plus,Users,X} from 'lucide'
+import {createElement,ArrowLeft,ChevronLeft,Crown,Globe,Heart,Landmark,List,MapPin,Maximize,Minus,Plus,Users,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {areaGroups} from './maps.js'
 import {macApp} from './app.js'
 import {openLink} from './links.js'
 import {goBack,leaving} from './trail.js'
-import {box,couples,familyOf,rulersIn,throneTree,yearOf} from './familyTree.js'
+import {box,couples,familyOf,rulersIn,tally,throneTree,yearOf} from './familyTree.js'
 import './genealogy.css'
 import {fetch} from './files.js'
 
@@ -25,8 +25,8 @@ const button=(name,action,...parts)=>{
   return b
 }
 const icon=createElement
-// Boxes in the tree of a throne also name the husband or wife.
-const tall=76
+// Boxes in the tree of a throne also name the husband or wife, and those of some rulers a lover.
+const plain=76,tall=94
 // Quiet colours that stay apart beside each other. No two houses of one throne share one before all are used.
 const tones=['#116654','#a3402f','#2f5b9c','#a8761a','#6f4aaa','#2f7f94','#b0527c','#5d7a28','#8a5a34','#4a5568','#c0622d','#37489a']
 
@@ -114,6 +114,52 @@ export function createGenealogy(leave){
     sign.setAttribute('role','img')
     sign.setAttribute('aria-label',sign.title)
     return sign
+  }
+  const heart=()=>{
+    const sign=make('span','heart',icon(Heart))
+    sign.title=t('outside marriage','außerhalb der Ehe')
+    sign.setAttribute('role','img')
+    sign.setAttribute('aria-label',sign.title)
+    return sign
+  }
+  // The number of children in a colour: gold in marriage, rose outside it, grey if that is not known.
+  const childless=()=>t('no children known','keine Kinder bekannt')
+  function told({married,outside,open,doubt}){
+    const n=(count,en,de)=>count&&count+' '+t(en,de)
+    return [n(married,'in marriage','in der Ehe'),n(outside,'outside marriage','außerhalb der Ehe'),
+      n(open,'with the other parent or a marriage unknown','mit unbekanntem anderem Elternteil oder ungeklärter Ehe'),n(doubt,'disputed','umstritten')].filter(Boolean).join(', ')
+  }
+  function count(kind,number,doubt=0){
+    const text=[number||!doubt?number||'–':'',doubt?doubt+'?':''].filter(Boolean).join('+'),pill=make('span','count '+kind,text)
+    pill.title=number||doubt?t('Children: ','Kinder: ')+told({[kind]:number,doubt}):childless()
+    pill.setAttribute('role','img')
+    pill.setAttribute('aria-label',pill.title)
+    return pill
+  }
+  // The number of one couple. Children of a marriage who were born before it are counted for themselves.
+  function counts(id,group){
+    const sum=tally(data.people,id,[group]),kind=group.married?'married':group.lover?'outside':'open'
+    return [kind,...['married','outside','open'].filter(k=>k!==kind&&sum[k])].map((k,i)=>(sum[k]||!i)&&(sum[k]||i||sum.doubt||group.partner)&&count(k,sum[k],i?0:sum.doubt)).filter(Boolean)
+  }
+  // Marriages and lovers of a ruler for the box in the tree of a throne.
+  function unions(id){
+    // Pointing at a number tells it for each couple.
+    const each=(pill,groups)=>{
+      if(groups.length>1)pill.title+='\n'+groups.map(c=>name(c.partner)+': '+(told(tally(data.people,id,[c]))||'–')).join('\n')
+      return pill
+    }
+    const all=couples(data.people,id),sum=tally(data.people,id),wives=all.filter(c=>c.partner&&c.married),lovers=all.filter(c=>c.partner&&c.lover&&c.children.length),rows=[]
+    const row=(kind,sign,who,others,pill)=>rows.push(make('small',kind,sign,make('b','',who),others>0&&make('i','','+'+others),pill))
+    // Disputed children stand with the lovers, or with the marriage if there are none.
+    const loose=sum.outside+sum.doubt>0&&(sum.outside>0||lovers.length||all.some(c=>!c.partner&&c.children.some(k=>data.people[k].z)))
+    if(wives.length)row('wed',rings(),name(wives[0].partner),wives.length-1,each(count('married',sum.married,loose?0:sum.doubt),wives))
+    const unknown=data.people[id].s==='f'?t('father unknown','Vater unbekannt'):t('mother unknown','Mutter unbekannt')
+    if(loose)row('love',heart(),lovers.length?name(lovers[0].partner):wives.length&&!all.some(c=>!c.partner&&c.children.some(k=>data.people[k].w||data.people[k].z))?t('before marriage','vor der Ehe'):unknown,lovers.length-1,each(count('outside',sum.outside,sum.doubt),lovers))
+    else if(sum.open){
+      const pair=all.find(c=>c.partner&&!c.married&&!c.lover)
+      row('open','',pair?name(pair.partner):unknown,0,count('open',sum.open))
+    }
+    return rows
   }
   const picture=(id,small)=>portraits.people[id]&&Object.assign(new Image(),{className:small?'face':'',alt:'',decoding:'async',loading:'lazy',draggable:false,src:`./genealogy/portraits/${id}${small?'-s':''}.webp`})
   // Author, licence and origin of a picture.
@@ -216,18 +262,22 @@ export function createGenealogy(leave){
 
   function draw(){
     const {throne,mode,person}=state
-    tree=mode==='throne'?throneTree(throne,tall):familyOf(data.people,person)
+    const ruled=mode==='throne'?new Map([...new Set(throne.rulers.map(([id])=>id))].map(id=>[id,unions(id)])):new Map(),high=id=>ruled.get(id)?.length>1?tall:plain
+    tree=mode==='throne'?throneTree(throne,tall,high):familyOf(data.people,person)
     const {width,height,boxes,lines}=tree
     // A line has the colour of the house, also where it runs through people who did not rule.
     const inherited=new Map(),reigned=id=>reigns.get(id)?.find(r=>r.throne===throne&&r.house!==null)?.house
     if(mode==='throne')for(const [id,parent] of throne.tree)inherited.set(id,tone[reigned(id)]||inherited.get(parent))
-    const paths=lines.map(({kind,points,to})=>`<path class="${kind}"${to?` data-to="${to}"${inherited.get(to)?` style="--tone:${inherited.get(to)}"`:''}`:''} d="M${points.map(p=>p.join(' ')).join('L')}"/>`).join('')
+    const paths=lines.map(({kind,points,to,lover})=>`<path class="${kind}${lover?' lover':''}"${to?` data-to="${to}"${inherited.get(to)?` style="--tone:${inherited.get(to)}"`:''}`:''} d="M${points.map(p=>p.join(' ')).join('L')}"/>`).join('')
     // Rings on the line between husband and wife, or just above a partner.
     const signs=lines.filter(l=>l.kind==='partner').map(({points:p})=>{
       const sign=rings(),[x,y]=p.length>2?[p.at(-1)[0],p.at(-1)[1]-11]:[(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2]
       sign.style.cssText=`left:${x}px;top:${y}px`
       return sign
     })
+    // In a family each partner of a ruler shows the number of their children.
+    const near=new Map(mode==='family'?couples(data.people,person).filter(c=>c.partner).map(c=>[c.partner,c]):[]),outside=id=>mode==='family'&&(near.get(id)?.lover||data.people[person].c?.includes(id)&&data.people[id].w)
+    const counted=id=>near.has(id)&&(reigns.has(person)||reigns.has(id))
     drawing.style.width=width+'px'
     drawing.style.height=height+'px'
     drawing.innerHTML=`<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">${paths}</svg>`
@@ -236,14 +286,14 @@ export function createGenealogy(leave){
       const small=make('small')
       if(here?.length)small.append(icon(Crown),make('b','',mode==='throne'?here.map(r=>when(r.from,r.to)).join(', '):t(...here[0].throne.name)+' '+when(here[0].from,here[0].to)))
       else small.append(life(p)||' ')
-      const wed=mode==='throne'&&here?.length?couples(data.people,id).filter(c=>c.partner&&c.married):[]
-      const b=button('person'+(here?.length?' ruler':''),()=>mode==='throne'?show({...state,person:id}):visit(id),picture(id,true),
-        make('div','',make('span','',name(id)),native(id),small,wed[0]&&make('small','wed',rings(),make('b','',name(wed[0].partner)),wed.length>1&&make('i','','+'+(wed.length-1)))),make('em','',brief(id)))
+      const b=button('person'+(here?.length?' ruler':'')+(outside(id)?' outside':''),()=>mode==='throne'?show({...state,person:id}):visit(id),picture(id,true),
+        make('div','',make('span','',name(id)),native(id),small,...ruled.get(id)||[]),make('em','',brief(id)),counted(id)&&make('div','counts',...counts(person,near.get(id))),mode==='family'&&data.people[person].c?.includes(id)&&data.people[id].z&&make('div','counts',count('outside',0,1)))
       b.dataset.id=id
-      b.style.cssText=`left:${x}px;top:${y}px;width:${box.width}px;height:${mode==='throne'?tall:box.height}px`
+      b.style.cssText=`left:${x}px;top:${y}px;width:${box.width}px;height:${mode==='throne'?high(id):box.height}px`
       const house=here?.find(r=>r.house!==null)?.house
       if(house!==undefined)b.style.setProperty('--tone',tone[house])
       b.title=[name(id),native(id)?.textContent].filter(Boolean).join(' · ')+(life(p)?' · '+life(p):'')
+      if(ruled.has(id))b.title+='\n'+t('Children: ','Kinder: ')+(told(tally(data.people,id))||childless())
       return b
     }))
     headline()
@@ -264,8 +314,9 @@ export function createGenealogy(leave){
       b.title=when(own[0][1],own.at(-1)[2])
       return b
     }):[])
-    q('.treeKey').innerHTML=[['',t('child','Kind')],...mode==='throne'?[['mother',t('through the mother','über die Mutter')]]:[['partner',rings().outerHTML+t('marriage','Ehe')],['partner bond',t('couple, no known marriage','Paar ohne bekannte Ehe')]]]
-      .map(([kind,label])=>`<span><i class="${kind}"></i>${label}</span>`).join('')
+    q('.treeKey').innerHTML=[['',t('child','Kind')],...mode==='throne'?[['mother',t('through the mother','über die Mutter')]]:[['partner',rings().outerHTML+t('marriage','Ehe')],['partner bond',t('no known marriage','ohne bekannte Ehe')]]]
+      .map(([kind,label])=>`<span><i class="${kind}"></i>${label}</span>`).join('')+`<span>${t('Children:','Kinder:')}</span>`
+      +[['married',3,t('in marriage','in der Ehe')],['outside',2,t('outside it','außerhalb')],['outside','1?',t('disputed','umstritten')],['open',1,t('unknown','unbekannt')]].map(([kind,n,label])=>`<span><b class="count ${kind}">${n}</b>${label}</span>`).join('')
   }
   function mark(){
     for(const b of drawing.querySelectorAll('.person'))b.setAttribute('aria-current',b.dataset.id===state.person)
@@ -409,7 +460,20 @@ export function createGenealogy(leave){
       if(c.first||c.last)years.prepend(rings())
       return years
     }
-    for(const c of couples(data.people,id))block(c.partner?t('Partner and children','Partner und Kinder'):t('Children','Kinder'),c.partner&&link(c.partner,bond(c)),c.children.length&&make('div','children',...c.children.map(x=>link(x))))
+    const all=couples(data.people,id),kin=x=>link(x,data.people[x].z?[life(data.people[x]),t('disputed','umstritten')].filter(Boolean).join(' · '):undefined)
+    if(own.length&&all.length){
+      const {married,outside,open,doubt}=tally(data.people,id),row=(kind,n,label)=>n>0&&make('div','sum',kind==='doubt'?count('outside',0,n):count(kind,n),label)
+      const drawn=Object.values(p.y||{}).reduce((a,b)=>a+b,0)
+      block(t('Number of children','Zahl der Kinder'),row('married',married,t('in marriage','in der Ehe')),row('outside',outside,t('outside marriage','außerhalb der Ehe')),row('open',open,t('other parent or marriage unknown','anderer Elternteil oder Ehe ungeklärt')),
+        row('doubt',doubt,t('disputed','umstritten')),!(married+outside+open+doubt)&&make('p','note',childless()),
+        drawn>0&&make('p','note',t(`${drawn} of them ${drawn>1?'have':'has'} no box here, mostly because they died young.`,`${drawn} davon ${drawn>1?'haben':'hat'} hier kein eigenes Feld, meist weil sie jung starben.`)))
+    }
+    for(const c of all){
+      const both=c.partner&&link(c.partner,bond(c))
+      if(both&&(own.length||reigns.has(c.partner)))both.append(...counts(id,c))
+      if(both&&c.lover)both.classList.add('outside')
+      block(!c.partner?t('Children, other parent unknown','Kinder, anderer Elternteil unbekannt'):c.lover?t('Outside marriage','Außerhalb der Ehe'):t('Partner and children','Partner und Kinder'),both,c.children.length&&make('div','children',...c.children.map(kin)))
+    }
     block(t('Brothers and sisters','Geschwister'),siblings.map(x=>link(x)))
     const events=(p.e||[]).map(i=>data.events[i])
     block(t('Events','Ereignisse'),events.map(([y,en,de])=>button('relative event',()=>openLink(`#history?area=A&event=${encodeURIComponent(y+' '+en)}`),make('span','',t(en,de)),make('small','',y))))
