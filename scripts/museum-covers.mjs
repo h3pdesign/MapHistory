@@ -1,4 +1,4 @@
-// The pictures of the museums on the start page, public/start/<name>.webp: a calm lit room with a few pieces on plinths, without words.
+// The pictures of the museums on the start page, public/start/<name>.webp: a calm lit room with a few pieces on plinths, without words but for the titles on books.
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/museum-covers.mjs             draws all, or only those named, such as science
 // The picture is 1600 x 1000. The large place on the start page cuts off 100 above and below, the phone 133 on each side,
@@ -49,9 +49,13 @@ const rooms={
     {image:'writers/people/goethe.webp',frame:true,x:352,top:215,high:265},
     {image:'writers/people/fontane.webp',frame:true,x:800,top:160,high:400},
     {image:'writers/people/austen.webp',frame:true,x:1248,top:215,high:265},
-    {x:380,top:800,high:190,volumes:[[44,190,'#7a2a22'],[38,178,'#2d4a5e'],[52,200,'#6b4a22'],[36,170,'#2f5a40'],[46,186,'#5b2340'],[40,176,'#8a6a34']]},
-    {x:800,top:806,high:120,lying:true,volumes:[[44,300,'#1f3f55'],[38,270,'#7a2a22'],[34,250,'#3c5a3a']]},
-    {x:1220,top:800,high:190,volumes:[[42,176,'#34506a'],[50,196,'#7b3a22'],[38,172,'#8a7434'],[46,188,'#274a3a'],[36,166,'#6a2530'],[44,182,'#4a3a5e']]}]},
+    {x:372,top:806,high:225,volumes:[
+      {w:56,h:222,colour:'#6e3a1e',label:'#5b1512',title:'Faust',author:'Goethe'},{w:46,h:204,colour:'#e0cfa6',title:'Reineke/Fuchs',author:'Goethe',kind:'vellum'},{w:52,h:216,colour:'#7c241c',label:'#17301f',title:'Wilhelm/Meister',author:'Goethe'},
+      {w:44,h:198,colour:'#22452f',label:'#57130f',title:'Werther',author:'Goethe'},{w:54,h:210,colour:'#5a3a1f',label:'#1d2a3d',title:'West-/östlicher/Divan',author:'Goethe'}]},
+    {x:800,top:810,high:150,lying:true,volumes:[{w:52,h:330,colour:'#5e2c18',label:'#3a0f0c',title:'Effi Briest'},{w:44,h:300,colour:'#1d3f58',title:'Der Stechlin',kind:'cloth',shift:8},{w:40,h:272,colour:'#23492f',label:'#5b1512',title:'Irrungen, Wirrungen',shift:-7}]},
+    {x:1228,top:806,high:225,volumes:[
+      {w:50,h:208,colour:'#24405e',title:'Emma',author:'Austen',kind:'cloth'},{w:54,h:220,colour:'#6a3319',label:'#5b1512',title:'Pride/and/Prejudice',author:'Austen'},{w:46,h:200,colour:'#245038',title:'Persuasion',author:'Austen',kind:'cloth'},
+      {w:52,h:214,colour:'#4b1f2d',label:'#1d1a18',title:'Mansfield/Park',author:'Austen'},{w:50,h:204,colour:'#8a5a2c',label:'#23442f',title:'Sense and/Sensibility',author:'Austen'}]}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
