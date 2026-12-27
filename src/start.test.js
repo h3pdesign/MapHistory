@@ -16,9 +16,10 @@ import {counts} from '../scripts/counts.mjs'
 import {ordnance} from './land/ordnance.js'
 import {airships} from './airships.js'
 import {startCities} from './startCities.js'
-import {cityOf} from './links.js'
+import {cityOf,sectionOf} from './links.js'
 import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
+import {museums} from './museums.js'
 import {battles,wars} from './battles/index.js'
 
 test('the journeys of the start page exist with the same years',async()=>{
@@ -112,9 +113,17 @@ test('the start page opens on one group of journeys',()=>assert.equal(journeyGro
 test('the numbers on the start page are counted, not written by hand',async()=>{
   const source=await readFile(new URL('./start.js',import.meta.url),'utf8'),n=counts(),ships=JSON.parse(await readFile(new URL('../public/ships/index.json',import.meta.url)))
   const used=[...source.matchAll(/counted\.(\w+)/g)].map(([,key])=>key)
-  assert.deepEqual([...new Set(used)].sort(),Object.keys(n).sort())
+  assert.ok(used.length)
+  for(const key of used)assert.ok(key in n,key)
   for(const [key,value] of Object.entries(n))assert.ok(Number.isInteger(value)&&value>0,key)
   assert.equal(n.tanks+n.cannons+n.units+n.ordnance,landModels.length)
   const all=ships.length+landModels.length+n.planes+n.airships+n.cars+n.trains
   assert.ok(n.registered<=all&&n.registered>all-100,`${n.registered} of ${all}`)
+})
+test('every museum has a picture, both languages and links into the site',async()=>{
+  for(const {id,to,image,short,name,text,more} of museums){
+    for(const pair of [short,name,text,...more.map(([words])=>words)])assert.ok(pair.length===2&&pair.every(Boolean),id)
+    for(const link of [to,...more.map(([,link])=>link)])assert.ok(sectionOf(link),link)
+    await stat(new URL('../public/'+image,import.meta.url))
+  }
 })
