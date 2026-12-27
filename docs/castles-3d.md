@@ -24,7 +24,7 @@ True to the original: each front drawn after photographs, window by window, with
 The Museum of castles and palaces (Museum der Burgen und Schlösser), `#castles`, shows them in halls (`src/castles/halls.js`). A new one finds its hall by itself: by its list (Rhine, Britain, crusaders), otherwise by the first of its years, the first year of building and not of the state shown. Name it in `also` of a hall if it belongs elsewhere.
 
 - On its plinth stands a square piece of its land, sawn off and framed (`scripts/castleTable/table.js`, `node scripts/castle-pictures.mjs --tables <id>`). The piece follows from `home` and `mini`. If it cuts through the castle or shows too much land, add `table:[x,z,half the width in metres,bearing]` to the file of the castle. A castle without this picture hangs there as a framed view.
-- Hall 1 explains the parts of a castle. Each is a sight or cut of one castle, found by its English name, so a renamed sight needs the new name in `parts`. `--parts` draws the pictures.
+- Hall 1 explains the parts of a castle. Each is a sight or cut of one castle, found by its English name, so a renamed sight needs the new name in `parts`. `--parts` draws the pictures: the part cut out in colour with its shadow, the rest of the castle dimmed and in lines that fade out. What belongs to a part is an outline in metres in `scripts/castleTable/part.js` (`ring`, with `low` and `high` if it is cut in height); a new part needs one there.
 - Addresses: `#castles?castle=ID`, `?hall=ID`, `?part=ID`.
 
 ## France
