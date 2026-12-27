@@ -1907,7 +1907,7 @@ en Schoolchildren had given money towards her, and Japan refused to scrap her in
 de Schulkinder hatten für sie Geld gespendet, und Japan weigerte sich, sie nach dem Vertrag von Washington abzuwracken. Die Schwester der Nagato kam kaum zum Kampf. An einem ruhigen Tag vor Anker explodierte eine Munitionskammer. Die Untersuchung verdächtigte einen Matrosen, bewiesen wurde die Ursache nie.
 
 = steel:Takao | cruiser | japan | 1932
-model takao japan
+model atago japan
 built 1930 | Yokosuka, naval yard | Yokosuka, Marinewerft
 rig Turbines, 34 knots. Ten 20.3 cm guns | Turbinen, 34 Knoten. Zehn 20,3-cm-Geschütze
 fate Sunk as a target in the Strait of Malacca on 29 October 1946 | Am 29. Oktober 1946 in der Straße von Malakka versenkt
@@ -4107,3 +4107,267 @@ en On 17 August 1977, under captain Yury Kuchiev, she became the first ship to r
 de Am 17. August 1977 erreichte sie unter Kapitän Juri Kutschijew als erstes Schiff über Wasser den Nordpol. Bis dahin waren nur U-Boote dort gewesen. Sie war 148 Meter lang und konnte mit einer Ladung Brennstoff jahrelang fahren.
 look The shape follows published measures, descriptions and photographs, not a yard plan. Masts, radars and small fittings are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Masten, Radare und kleine Teile sind geschätzt.
 see https://www.rbth.com/articles/2012/09/05/when_the_arktika_conquered_the_north_pole_17453 Russia Beyond, When the Arktika conquered the North Pole
+
+# Merchant ships since 1886 and other civil vessels, in no battle. Models: src/merchantClasses.js.
+
+= steel:Glückauf | cargo | germany | 1886 | 1893
+model gluckauf
+built 1886 | Newcastle, Armstrong Mitchell | Newcastle, Armstrong Mitchell
+rig Steam engine with triple expansion, 10.5 knots, with masts for sails. 14 oil tanks | Dampfmaschine mit dreifacher Expansion, 10,5 Knoten, mit Masten für Segel. 14 Öltanks
+fate Stranded on Fire Island off New York in fog in March 1893 | Im März 1893 im Nebel auf Fire Island vor New York gestrandet
+en Until then oil crossed the sea in barrels. The German merchant Wilhelm Riedemann had this steamer built so that her own hull held the oil in 14 tanks, with the engine far aft and away from the cargo. Every tanker since follows her layout. After less than seven years she ran ashore on Long Island in thick fog and could not be pulled off.
+de Bis dahin fuhr Öl in Fässern über das Meer. Der deutsche Kaufmann Wilhelm Riedemann ließ diesen Dampfer so bauen, dass der Rumpf selbst das Öl in 14 Tanks fasste, die Maschine weit hinten und fern der Ladung. Alle späteren Tanker folgen diesem Aufbau. Nach nicht einmal sieben Jahren lief sie im dichten Nebel auf Long Island auf und kam nicht mehr frei.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see http://www.aukevisser.nl/german/id95.htm Auke Visser, Glückauf
+see https://oldsaltblog.com/the-sands-of-fire-island-le-papillon-and-gluckauf/ Old Salt Blog, The sands of Fire Island
+
+= steel:Robin | cargo | britain | 1890
+model robin
+built 1890 | London, Orchard House Yard | London, Orchard-House-Werft
+rig Steam engine by Gourlay Brothers, rigged as a three-masted schooner to help | Dampfmaschine von Gourlay Brothers, dazu Hilfssegel als Dreimastschoner
+fate Museum ship in London | Museumsschiff in London
+en Small steamers like her carried coal, grain, iron and china clay between the harbours of Britain and the near Continent. She worked for 84 years, from 1900 under the name Maria for owners in Bilbao, and brought iron slabs to France in the First World War. In 1974 a British trust saved her from the breakers and brought her home.
+de Kleine Dampfer wie sie trugen Kohle, Getreide, Eisen und Porzellanerde zwischen den Häfen Großbritanniens und des nahen Festlands. Sie arbeitete 84 Jahre lang, seit 1900 als Maria für Reeder in Bilbao, und brachte im Ersten Weltkrieg Eisen nach Frankreich. 1974 rettete ein britischer Verein sie vor dem Abwracken und holte sie heim.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see http://ssrobin.com/history SS Robin Trust, History
+see https://www.nationalhistoricships.org.uk/register/1794/ss-robin National Historic Ships, SS Robin
+
+= steel:Mont-Blanc | cargo | france | 1899 | 1917
+model montblanc
+built 1899 | Middlesbrough, Raylton Dixon | Middlesbrough, Raylton Dixon
+rig Steam engine, about 9.5 knots | Dampfmaschine, etwa 9,5 Knoten
+fate Blew up in Halifax harbour on 6 December 1917 | Am 6. Dezember 1917 im Hafen von Halifax explodiert
+en A tramp, a steamer without a fixed route that took whatever cargo paid. In December 1917 she came to Halifax loaded with picric acid, TNT, gun cotton and benzol for the war in France. In the Narrows she collided with the steamer Imo and caught fire. At 9:04 she blew up. The official count is 1,953 dead and about 9,000 injured, and much of the town was gone.
+de Ein Trampdampfer, also ein Schiff ohne feste Linie, das jede bezahlte Ladung nahm. Im Dezember 1917 kam sie mit Pikrinsäure, TNT, Schießbaumwolle und Benzol für den Krieg in Frankreich nach Halifax. In der Hafenenge stieß sie mit dem Dampfer Imo zusammen und geriet in Brand. Um 9:04 Uhr explodierte sie. Amtlich gezählt wurden 1.953 Tote und etwa 9.000 Verletzte, ein großer Teil der Stadt war zerstört.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.usni.org/magazines/naval-history-magazine/2024/february/havoc-halifax Naval History Magazine, Havoc in Halifax
+see https://www.armedconflicts.com/AK-SS-Mont-Blanc-1899-t143930 Armed Conflicts, Mont-Blanc
+
+= steel:Jeremiah O'Brien | cargo | usa | 1943
+model liberty
+built 1943 | South Portland, New England Shipbuilding | South Portland, New England Shipbuilding
+rig Steam engine with triple expansion, 11 knots. Five holds for about 9,000 tons | Dampfmaschine mit dreifacher Expansion, 11 Knoten. Fünf Laderäume für etwa 9.000 Tonnen
+crew fewer than 60 | weniger als 60
+fate Museum ship in San Francisco, still able to sail | Museumsschiff in San Francisco, noch fahrbereit
+en One of 2,751 Liberty ships, welded from ready-made parts by the thousand to replace what the submarines sank. She was built in 56 days. She carried ammunition and grain to Britain, took part in the landing in Normandy in 1944 and later sailed to Australia, India and the Philippines. Her steam engine still runs.
+de Eines von 2.751 Liberty-Schiffen, die aus fertigen Teilen in Serie geschweißt wurden, um die Verluste durch U-Boote zu ersetzen. Sie entstand in 56 Tagen. Sie brachte Munition und Getreide nach Großbritannien, nahm 1944 an der Landung in der Normandie teil und fuhr später nach Australien, Indien und zu den Philippinen. Ihre Dampfmaschine läuft noch.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.asme.org/wwwasmeorg/media/resourcefiles/aboutasme/who%20we%20are/engineering%20history/landmarks/98-ss-jeremiah-o-brien-1943.pdf ASME, Landmark brochure of the Jeremiah O’Brien (PDF)
+see https://www.baycrossings.com/s-s-jeremiah-obrien-a-brief-history/ Bay Crossings, A brief history
+
+= steel:Pendleton | cargo | usa | 1944 | 1952
+model pendleton
+built 1944 | Portland, Oregon, Kaiser yard | Portland in Oregon, Kaiser-Werft
+rig Steam turbine and electric motor, about 15 knots | Dampfturbine und Elektromotor, etwa 15 Knoten
+crew 41 | 41
+fate Broke in two off Cape Cod on 18 February 1952 | Am 18. Februar 1952 vor Cape Cod in zwei Teile gebrochen
+en A T2 tanker, the standard type that supplied the Allies with fuel in the Second World War. In a winter storm off Cape Cod her hull snapped in two early in the morning. The captain and seven men on the bow were lost. Four men of the Coast Guard went out in a 36-foot motor lifeboat and brought back 32 of the 33 men on the stern; one was killed while leaving the wreck.
+de Ein T2-Tanker, der Einheitstyp, der die Alliierten im Zweiten Weltkrieg mit Treibstoff versorgte. In einem Wintersturm vor Cape Cod zerbrach ihr Rumpf früh am Morgen in zwei Teile. Der Kapitän und sieben Männer auf dem Bug kamen um. Vier Mann der Küstenwache fuhren mit einem elf Meter langen Rettungsboot hinaus und holten 32 der 33 Männer vom Heck; einer starb beim Verlassen des Wracks.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://newenglandhistoricalsociety.com/heroic-rescue-pendleton-crew-1952/ New England Historical Society, The heroic rescue of the Pendleton crew
+see https://www.orleanshistoricalsociety.org/rescue Orleans Historical Society, Rescue
+
+= steel:Ideal X | cargo | usa | 1956 | 1964
+model idealx
+built 1945 | Sausalito, Marinship, as the tanker Potrero Hills | Sausalito, Marinship, als Tanker Potrero Hills
+rig Steam turbine and electric motor. 58 containers on a raised deck, oil in the tanks below | Dampfturbine und Elektromotor. 58 Container auf einem erhöhten Deck, darunter Öl in den Tanks
+fate Scrapped in 1964 | 1964 abgewrackt
+en With this rebuilt tanker the age of the container began. The haulier Malcom McLean had a steel deck built over the pipes and sent 58 boxes by sea instead of by truck. She left Newark on 26 April 1956 and reached Houston five days later. The boxes were loaded in less than eight hours. The wooden crates and sacks of the docks, and most of the work of the dockers, disappeared within a generation.
+de Mit diesem umgebauten Tanker begann das Zeitalter des Containers. Der Fuhrunternehmer Malcom McLean ließ über den Rohrleitungen ein Stahldeck bauen und schickte 58 Kisten über See statt über die Straße. Sie verließ Newark am 26. April 1956 und erreichte Houston fünf Tage später. Das Laden dauerte weniger als acht Stunden. Holzkisten und Säcke verschwanden binnen einer Generation aus den Häfen, und mit ihnen die meiste Arbeit der Stauer.
+look The shape follows the published measures of the T2 tankers and photographs. The 58 containers are true in number and size; how they stood on deck is estimated. | Die Form folgt den veröffentlichten Maßen der T2-Tanker und Fotografien. Zahl und Größe der 58 Container stimmen; ihre Anordnung an Deck ist geschätzt.
+see https://transportgeography.org/contents/chapter1/the-setting-of-global-transportation-systems/idealx-first-containeriship-1956/ The Geography of Transport Systems, First containership
+see https://www.inventionandtech.com/content/evolution-box-0 Invention & Technology, Evolution of a box
+see https://istow.id/ss-ideal-x-the-worlds-first-container-ship/ iStow, SS Ideal X
+
+= steel:Gateway City | cargo | usa | 1957
+model gatewaycity
+built 1957 | Mobile, rebuilt from a C2 freighter of the war | Mobile, Umbau eines C2-Frachters aus dem Krieg
+rig Steam turbine. 226 containers of 35 feet, two cranes of her own | Dampfturbine. 226 Container von 35 Fuß, zwei eigene Kräne
+en The first ship built up entirely of cells, steel racks into which the containers slide one above the other. Five boxes stood in each cell and two more on the hatches. Few harbours had cranes for them, so she carried two of her own that rolled along the deck and reached out over the quay. She left Newark for Miami on 4 October 1957. 42 dockers unloaded and loaded her in 14 hours; an ordinary ship of her size took 126 men and 84 hours.
+de Das erste Schiff, das ganz aus Zellen bestand, stählernen Gerüsten, in die die Container übereinander gleiten. Fünf Kisten standen in jeder Zelle und zwei weitere auf den Luken. Kaum ein Hafen hatte Kräne dafür, deshalb trug sie zwei eigene, die an Deck entlangrollten und über den Kai reichten. Sie verließ Newark am 4. Oktober 1957 nach Miami. 42 Hafenarbeiter löschten und beluden sie in 14 Stunden; für ein gewöhnliches Schiff dieser Größe brauchte man 126 Mann und 84 Stunden.
+look The length is that of the C2 freighters, the beam with the added sides is estimated. The shape follows descriptions and photographs, not a yard plan. | Die Länge ist die der C2-Frachter, die Breite mit den angesetzten Seiten ist geschätzt. Die Form folgt Beschreibungen und Fotografien, keinem Werftplan.
+see https://www.guinnessworldrecords.com/world-records/736411-first-cellular-container-ship Guinness World Records, First cellular container ship
+see https://www.inventionandtech.com/content/evolution-box-0 Invention & Technology, Evolution of a box
+
+= steel:Edmund Fitzgerald | cargo | usa | 1958 | 1975
+model fitzgerald
+built 1958 | River Rouge, Great Lakes Engineering Works | River Rouge, Great Lakes Engineering Works
+rig Steam turbine. 21 hatches for about 26,600 tons of ore | Dampfturbine. 21 Luken für etwa 26.600 Tonnen Erz
+crew 29 | 29
+fate Sank in a storm on Lake Superior on 10 November 1975 | Am 10. November 1975 im Sturm auf dem Oberen See gesunken
+en Freighters of the Great Lakes are long and narrow to fit the locks, with the bridge at the very bow and the engine at the stern. When she was launched she was the largest of them. She carried iron ore from Lake Superior to the steel works. On 10 November 1975 she went down in a storm with all 29 men, without a call for help. Why is still disputed. Gordon Lightfoot’s song of 1976 made her famous.
+de Die Frachter der Großen Seen sind lang und schmal, damit sie in die Schleusen passen, mit der Brücke ganz vorn und der Maschine am Heck. Beim Stapellauf war sie der größte von ihnen. Sie brachte Eisenerz vom Oberen See zu den Stahlwerken. Am 10. November 1975 ging sie im Sturm mit allen 29 Mann unter, ohne einen Notruf. Der Grund ist bis heute umstritten. Das Lied von Gordon Lightfoot aus dem Jahr 1976 machte sie berühmt.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://chrisizworski.com/edmund-fitzgerald/ Chris Izworski, The wreck on Lake Superior
+see https://www.nplsf.org/post/edmund-fitzgerald National Parks of Lake Superior Foundation, Edmund Fitzgerald
+
+= steel:Cap San Diego | cargo | germany | 1962
+model capsandiego
+built 1961 | Hamburg, Deutsche Werft | Hamburg, Deutsche Werft
+rig Diesel engine, 20 knots. Five hatches for about 10,000 tons, twelve passengers | Dieselmotor, 20 Knoten. Fünf Luken für etwa 10.000 Tonnen, zwölf Fahrgäste
+crew 38 | 38
+fate Museum ship in Hamburg since 1986, still able to sail | Seit 1986 Museumsschiff in Hamburg, noch fahrbereit
+en The last of six fast white freighters that Hamburg Süd ran to South America. Out went machines, cars and chemicals, back came coffee, meat and fruit, all lifted piece by piece with the ship’s own gear. Containers made such ships useless within twenty years. She was on her way to the breakers in 1986 when the city of Hamburg bought her.
+de Der letzte von sechs schnellen weißen Frachtern der Reederei Hamburg Süd nach Südamerika. Hinaus gingen Maschinen, Autos und Chemikalien, zurück kamen Kaffee, Fleisch und Früchte, alles Stück für Stück mit dem eigenen Ladegeschirr bewegt. Container machten solche Schiffe binnen zwanzig Jahren überflüssig. 1986 war sie auf dem Weg zum Abwracken, als die Stadt Hamburg sie kaufte.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://ship-spotting.de/2026/03/31/museumsfrachter-cap-san-diego/ Ship-Spotting, Museumsfrachter Cap San Diego
+see https://www.capsandiego.de/das-schiff/museum-vorstellung Museumsschiff Cap San Diego
+
+= steel:NS Savannah | cargo | usa | 1962 | 1971
+model savannah62
+built 1959 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Nuclear reactor and steam turbine, 21 knots, at most 24. 60 passengers and 14,000 tons of cargo | Kernreaktor und Dampfturbine, 21 Knoten, höchstens 24. 60 Fahrgäste und 14.000 Tonnen Ladung
+crew 124 | 124
+fate Taken out of service in 1971, kept in Baltimore | 1971 außer Dienst, heute in Baltimore
+en The first merchant ship driven by nuclear power, built to show the peaceful use of the atom. She was as elegant as a yacht and carried passengers in 30 cabins. She proved safe, but she needed a specially trained crew and earned less than an ordinary freighter, and several harbours did not want her. Only Germany, Japan and the Soviet Union built other nuclear cargo ships.
+de Das erste Handelsschiff mit Kernkraft, gebaut, um die friedliche Nutzung des Atoms zu zeigen. Sie war elegant wie eine Jacht und nahm Fahrgäste in 30 Kabinen mit. Sie galt als sicher, brauchte aber eine besonders ausgebildete Mannschaft und verdiente weniger als ein gewöhnlicher Frachter, und manche Häfen wollten sie nicht. Nur Deutschland, Japan und die Sowjetunion bauten weitere atomgetriebene Frachtschiffe.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://historicaloceanliners.com/model/25/ns-savannah Historical Ocean Liners, NS Savannah
+see https://liverpoolmaritimesociety.org/highlighted-ships/ns-savannah/ Liverpool Maritime Society, NS Savannah
+see https://vesselhistory.marad.dot.gov/ShipHistory/Detail/4438 Maritime Administration, Savannah
+
+= steel:Methane Princess | cargo | britain | 1964 | 1997
+model methaneprincess
+built 1963 | Barrow-in-Furness, Vickers-Armstrongs | Barrow-in-Furness, Vickers-Armstrongs
+rig Steam turbine. Nine aluminium tanks for 27,400 cubic metres of liquid gas | Dampfturbine. Neun Aluminiumtanks für 27.400 Kubikmeter Flüssiggas
+fate Scrapped at Alang in India in 1997 | 1997 in Alang in Indien abgewrackt
+en Natural gas shrinks to a six-hundredth of its volume when it is cooled to about minus 160 degrees. She was the first ship built to carry it as a regular trade, from Arzew in Algeria to Canvey Island in the Thames, about 29 voyages a year. When Britain found its own gas in the North Sea the demand fell, and she lay idle for years.
+de Erdgas schrumpft auf ein Sechshundertstel seines Volumens, wenn man es auf etwa minus 160 Grad kühlt. Sie war das erste Schiff, das es im regelmäßigen Handel trug, von Arzew in Algerien nach Canvey Island in der Themse, etwa 29 Reisen im Jahr. Als Großbritannien eigenes Gas in der Nordsee fand, sank der Bedarf, und sie lag jahrelang auf.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.ship-technology.com/projects/methane-princess-lng-carrier/ Ship Technology, Methane Princess
+see https://www.helderline.com/tanker/methane-princess-1 Helderline, Methane Princess
+see https://www.eia.gov/todayinenergy/detail.php?id=16771 U.S. Energy Information Administration, First commercial LNG tanker
+
+= steel:Torrey Canyon | cargo | usa | 1959 | 1967
+model torreycanyon
+built 1959 | Newport News, lengthened later at Sasebo in Japan | Newport News, später in Sasebo in Japan verlängert
+rig Steam turbine, about 17 knots. About 120,000 tons of crude oil | Dampfturbine, etwa 17 Knoten. Etwa 120.000 Tonnen Rohöl
+crew 36 | 36
+fate Wrecked on the Seven Stones off Cornwall on 18 March 1967 | Am 18. März 1967 auf den Seven Stones vor Cornwall gestrandet
+en She belonged to an American company in Bermuda, sailed under the flag of Liberia with an Italian crew and carried oil for Britain. To save time her captain passed between the Scilly Isles and the mainland and hit a reef. It was the first great oil disaster at sea. Aircraft bombed the wreck to burn the oil. The slick reached Cornwall, Guernsey and Brittany, and the laws on liability for oil at sea go back to her.
+de Sie gehörte einer amerikanischen Firma auf Bermuda, fuhr unter der Flagge Liberias mit italienischer Besatzung und brachte Öl nach Großbritannien. Um Zeit zu sparen, fuhr der Kapitän zwischen den Scilly-Inseln und dem Festland hindurch und traf ein Riff. Es war die erste große Ölkatastrophe auf See. Flugzeuge bombardierten das Wrack, um das Öl zu verbrennen. Der Ölteppich erreichte Cornwall, Guernsey und die Bretagne. Die Gesetze zur Haftung für Öl auf See gehen auf sie zurück.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://cedre.fr/en/resources/incident-information-sheets/torrey-canyon Cedre, Torrey Canyon
+see https://professionalmariner.com/torrey-canyon-alerted-the-world-to-the-dangers-that-lay-ahead/ Professional Mariner, Torrey Canyon
+
+= steel:Elbe Express | cargo | germany | 1968
+model elbeexpress
+built 1968 | Hamburg, Blohm + Voss | Hamburg, Blohm + Voss
+rig Diesel engine, 20 knots. 736 standard containers | Dieselmotor, 20 Knoten. 736 Standardcontainer
+fate Called Margaret Lykes from 1984 | Ab 1984 Margaret Lykes
+en With her and her sister Weser Express the container came to Germany in the autumn of 1968. The rivals Hapag in Hamburg and Norddeutscher Lloyd in Bremen had ordered two ships each and ran them together to New York, the first European service with nothing but containers. Two years later the companies became one, Hapag-Lloyd. A single ship did the work of several freighters.
+de Mit ihr und der Schwester Weser Express kam der Container im Herbst 1968 nach Deutschland. Die Rivalen Hapag in Hamburg und Norddeutscher Lloyd in Bremen hatten je zwei Schiffe bestellt und fuhren gemeinsam nach New York, der erste europäische Dienst nur mit Containern. Zwei Jahre später wurde aus beiden Hapag-Lloyd. Ein einziges Schiff leistete die Arbeit mehrerer Frachter.
+look Length and beam are those of the sister Alster Express. The shape follows photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Länge und Breite sind die des Schwesterschiffs Alster Express. Die Form folgt Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.maritimeprofessional.com/news/hapag-lloyd-years-container-shipping-290063 Maritime Professional, 50 years of container shipping
+see https://seefunknetz.de/didl.htm Seefunknetz, the sister Alster Express
+see https://www.shipspotting.com/photos/3635117 Shipspotting, Elbe Express
+
+= steel:Jahre Viking | cargo | norway | 1979 | 2009
+model jahreviking
+built 1975 | Yokosuka, Sumitomo, lengthened by 81.75 m about 1980 | Yokosuka, Sumitomo, um 1980 um 81,75 m verlängert
+rig Steam turbines. 564,763 tons of cargo, stores and fuel | Dampfturbinen. 564.763 Tonnen Tragfähigkeit
+fate Beached at Alang in India on 22 December 2009 and broken up | Am 22. Dezember 2009 in Alang in Indien auf den Strand gesetzt und abgewrackt
+en The longest ship ever built, first famous as the Seawise Giant. Loaded she lay 24.6 metres deep and could not pass the English Channel or the canals of Suez and Panama. Iraqi aircraft set her on fire off Iran on 14 May 1988. She was written off, raised, repaired in Singapore and sailed again from 1991 as the Jahre Viking under the Norwegian flag. From 2004 she lay off Qatar as a floating oil store called Knock Nevis.
+de Das längste Schiff, das je gebaut wurde, zuerst als Seawise Giant berühmt. Beladen lag sie 24,6 Meter tief und konnte weder durch den Ärmelkanal noch durch den Suez- oder Panamakanal fahren. Irakische Flugzeuge setzten sie am 14. Mai 1988 vor dem Iran in Brand. Sie galt als Totalverlust, wurde gehoben, in Singapur repariert und fuhr ab 1991 als Jahre Viking unter norwegischer Flagge. Ab 2004 lag sie als schwimmendes Öllager Knock Nevis vor Katar.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://ma-delta.com/seawise-giant-the-life-of-the-largest-ship-ever-built/ Portolan, Seawise Giant
+see https://maritimepage.com/seawise-giant-the-largest-ship-ever-built-knock-nevis/ Maritime Page, Seawise Giant
+
+= steel:Exxon Valdez | cargo | usa | 1986 | 2012
+model exxonvaldez
+built 1986 | San Diego, National Steel and Shipbuilding | San Diego, National Steel and Shipbuilding
+rig Diesel engine, about 16 knots. 1.48 million barrels of crude oil | Dieselmotor, etwa 16 Knoten. 1,48 Millionen Barrel Rohöl
+fate Broken up at Alang in India in 2012 | 2012 in Alang in Indien abgewrackt
+en She carried crude oil from Alaska to California. In the night of 24 March 1989 she ran on Bligh Reef in Prince William Sound and lost about eleven million gallons, some 40,000 cubic metres, on a coast full of seals, otters and birds. The United States then demanded double hulls for tankers. The ship herself was repaired, renamed several times, sailed as an ore carrier for Chinese owners and was scrapped in 2012.
+de Sie brachte Rohöl von Alaska nach Kalifornien. In der Nacht zum 24. März 1989 lief sie im Prinz-William-Sund auf das Bligh-Riff und verlor etwa 40.000 Kubikmeter Öl an einer Küste voller Robben, Otter und Vögel. Die Vereinigten Staaten verlangten danach doppelte Rümpfe für Tanker. Das Schiff selbst wurde repariert, mehrmals umbenannt, fuhr als Erzfrachter für chinesische Eigner und wurde 2012 abgewrackt.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://envhistnow.com/2020/07/31/a-farewell-to-the-oriental-nicety/ Environmental History Now, A farewell to the Oriental Nicety
+see https://nrt.org/sites/2/files/Valdez%20spill%20RTP.pdf National Response Team, report on the spill (PDF)
+
+= steel:Berge Stahl | cargo | norway | 1986
+model bergestahl
+built 1986 | Ulsan, Hyundai | Ulsan, Hyundai
+rig Diesel engine, 13.5 knots. 364,767 tons of ore and stores | Dieselmotor, 13,5 Knoten. 364.767 Tonnen Tragfähigkeit
+en For a quarter of a century no larger ship carried dry cargo. She was built for one task: to bring iron ore from Brazil to Rotterdam for the steel works on the Ruhr. Loaded she lies 23 metres deep, so that at first only two harbours in the world could take her, Ponta da Madeira and Europoort, and both only with the tide.
+de Ein Vierteljahrhundert lang trug kein größeres Schiff trockene Ladung. Sie wurde für eine einzige Aufgabe gebaut: Eisenerz von Brasilien nach Rotterdam zu bringen, für die Stahlwerke an der Ruhr. Beladen liegt sie 23 Meter tief, deshalb konnten sie anfangs nur zwei Häfen der Welt aufnehmen, Ponta da Madeira und Europoort, und beide nur mit der Flut.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see http://www.aukevisser.nl/supertankers/bulkers/id192.htm Auke Visser, Berge Stahl
+see https://transportgeography.org/contents/chapter5/maritime-transportation/berge-stahl-uloc/ The Geography of Transport Systems, Berge Stahl
+
+= steel:Emma Maersk | cargo | denmark | 2006
+model emma
+name Emma Maersk | Emma Mærsk
+built 2006 | Lindø near Odense, Odense Steel Shipyard | Lindø bei Odense, Odense Staalskibsværft
+rig Diesel engine with 14 cylinders, 80,080 kW, 25.5 knots. 11,000 to 15,000 standard containers, depending on the count | Dieselmotor mit 14 Zylindern, 80.080 kW, 25,5 Knoten. 11.000 bis 15.000 Standardcontainer, je nach Zählung
+crew 13 | 13
+en When she left the Danish yard in 2006 she was by far the largest container ship in the world, and one of the largest diesel engines ever built drove her. She carries goods between Asia and Europe with only 13 people on board. Her name honours the wife of the shipowner Arnold Mærsk Mc-Kinney Møller. The yard at Lindø closed a few years later, because ships could be built more cheaply in Asia.
+de Als sie 2006 die dänische Werft verließ, war sie mit Abstand das größte Containerschiff der Welt, angetrieben von einem der größten je gebauten Dieselmotoren. Mit nur 13 Menschen an Bord bringt sie Waren zwischen Asien und Europa. Ihr Name ehrt die Frau des Reeders Arnold Mærsk Mc-Kinney Møller. Die Werft in Lindø schloss wenige Jahre später, weil Schiffe in Asien billiger gebaut wurden.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.ship-technology.com/projects/emmamaerskcontainers/ Ship Technology, Emma Maersk
+see https://ships.fyi/ships/emma-maersk Ships.fyi, Emma Mærsk
+
+= steel:Mozah | cargo | qatar | 2008
+model mozah
+built 2008 | Geoje, Samsung | Geoje, Samsung
+rig Two diesel engines and two propellers. 266,000 cubic metres of liquid gas | Zwei Dieselmotoren und zwei Schrauben. 266.000 Kubikmeter Flüssiggas
+en The first of the Q-Max ships, the largest gas carriers in the world. The Q stands for Qatar, the size for the largest ship that its harbour can take. The gas travels at about minus 160 degrees in insulated tanks under the broad raised deck. She carries almost ten times as much as the Methane Princess of 1964 and needs about 40 percent less energy for each load than a usual gas carrier of her time.
+de Das erste der Q-Max-Schiffe, der größten Gastanker der Welt. Das Q steht für Katar, die Größe für das größte Schiff, das der dortige Hafen aufnehmen kann. Das Gas reist bei etwa minus 160 Grad in isolierten Tanks unter dem breiten erhöhten Deck. Sie trägt fast zehnmal so viel wie die Methane Princess von 1964 und braucht je Ladung etwa 40 Prozent weniger Energie als ein üblicher Gastanker ihrer Zeit.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.rivieramm.com/news-content-hub/news-content-hub/mozah-launches-q-max-era-1-53908 Riviera, Mozah launches Q-max era
+see https://gcaptain.com/mv-mozah-worlds-largest-lng-carrier/ gCaptain, Mozah
+see https://velvua.com/blog/largest-ship-in-the-world Velvua, Largest ships, for the measures
+
+= steel:Vale Brasil | cargo | brazil | 2011
+model valebrasil
+built 2011 | Okpo, Daewoo | Okpo, Daewoo
+rig Diesel engine. 400,000 tons of ore and stores in seven holds | Dieselmotor. 400.000 Tonnen Tragfähigkeit in sieben Laderäumen
+fate Renamed Ore Brasil | In Ore Brasil umbenannt
+en The first of the Valemax ships, the largest ore carriers of all. The Brazilian mining company Vale had them built to send iron ore to China as cheaply as the nearer mines of Australia. On her first voyage in May 2011 she took 391,000 tons. China at first kept the giants out of its harbours to protect its own shipowners, then ordered ships of the same size itself.
+de Das erste der Valemax-Schiffe, der größten Erzfrachter überhaupt. Der brasilianische Bergbaukonzern Vale ließ sie bauen, um Eisenerz so billig nach China zu bringen wie die näheren Gruben Australiens. Auf ihrer ersten Reise im Mai 2011 lud sie 391.000 Tonnen. China sperrte die Riesen zunächst aus seinen Häfen aus, um die eigenen Reeder zu schützen, und bestellte später selbst Schiffe dieser Größe.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://gcaptain.com/vale-brasil-worlds-largest-carrier/ gCaptain, Vale Brasil
+see https://www.bairdmaritime.com/shipping/dry-cargo/vale-brasil-hit-by-china-lock-out Baird Maritime, Vale Brasil hit by China lock-out
+
+= steel:Fremantle Highway | cargo | japan | 2013
+model fremantle
+built 2013 | Imabari | Imabari
+rig Diesel engine. Decks for about 6,200 cars | Dieselmotor. Decks für etwa 6.200 Autos
+crew 23 | 23
+fate Burnt out in July 2023, rebuilt in China | Im Juli 2023 ausgebrannt, in China wieder aufgebaut
+en A car carrier is a floating car park: the cars roll aboard over a ramp at the stern. In the night of 25 July 2023 fire broke out off the Dutch island of Ameland among 3,784 new cars, 498 of them electric. One man died, seven jumped into the sea and helicopters took off the rest. The wreck was towed to Eemshaven, sold for one euro and got new decks in China.
+de Ein Autotransporter ist ein schwimmendes Parkhaus: Die Wagen rollen über eine Rampe am Heck an Bord. In der Nacht des 25. Juli 2023 brach vor der niederländischen Insel Ameland Feuer aus, zwischen 3.784 neuen Autos, darunter 498 elektrischen. Ein Mann starb, sieben sprangen ins Meer, Hubschrauber holten die übrigen. Das Wrack kam nach Eemshaven, wurde für einen Euro verkauft und erhielt in China neue Decks.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.xindemarinenews.com/news/2130475098793357313 Xinde Marine News, former Fremantle Highway
+see https://onderzoeksraad.nl/en/onderzoek/fire-aboard-cargo-ship/ Dutch Safety Board, Fire aboard cargo ship
+
+= steel:Dali | cargo | singapore | 2015
+model dali
+built 2015 | Ulsan, Hyundai | Ulsan, Hyundai
+rig Diesel engine. About 10,000 standard containers | Dieselmotor. Etwa 10.000 Standardcontainer
+crew 21 | 21
+en On 26 March 2024 she left Baltimore for Sri Lanka with 4,680 containers. Shortly before the Francis Scott Key Bridge her lights went out and engine and rudder failed. At 1:29 in the morning she struck a pier at 6.5 knots, and the bridge fell within seconds. The crew’s call for help let the police stop the traffic, but six men who were mending the road died. The investigators found one loose wire as the cause.
+de Am 26. März 2024 verließ sie Baltimore mit 4.680 Containern in Richtung Sri Lanka. Kurz vor der Francis-Scott-Key-Brücke fiel der Strom aus, Maschine und Ruder versagten. Um 1:29 Uhr nachts stieß sie mit 6,5 Knoten gegen einen Pfeiler, und die Brücke stürzte in Sekunden ein. Dank des Notrufs der Besatzung konnte die Polizei den Verkehr anhalten, doch sechs Männer, die die Fahrbahn ausbesserten, starben. Als Ursache fanden die Ermittler ein einziges loses Kabel.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://iims-media-library.s3.eu-west-2.amazonaws.com/wp-content/uploads/2024/05/20110028/NTSB-Investigation-Contact-of-containership-Dali-with-Francis-Scott-Key-Bridge_2024_05.pdf NTSB, preliminary report (PDF)
+see https://www.iims.org.uk/ntsb-loose-wire-on-containership-dali-led-to-scott-key-bridge-collision/ IIMS, NTSB: loose wire led to the collision
+
+= steel:Ever Given | cargo | japan | 2018
+model evergiven
+built 2018 | Imabari | Imabari
+rig Diesel engine, about 22 knots. About 20,000 standard containers | Dieselmotor, etwa 22 Knoten. Etwa 20.000 Standardcontainer
+crew 25 | 25
+en On 23 March 2021 she drove into both banks of the Suez Canal in a sandstorm and lay across it for six days. Close to 400 ships waited while excavators, dredgers and tugs worked to free her, which the spring tide helped to do on 29 March. The whole world saw how much of its trade passes through one ditch. Egypt held the ship until a settlement in July. She belongs to a Japanese owner and sails for Evergreen of Taiwan.
+de Am 23. März 2021 lief sie bei Sandsturm in beide Ufer des Suezkanals und lag sechs Tage quer. Fast 400 Schiffe warteten, während Bagger und Schlepper sie freizulegen suchten, was am 29. März mit Hilfe der Springflut gelang. Die ganze Welt sah, wie viel ihres Handels durch einen einzigen Graben führt. Ägypten hielt das Schiff bis zu einer Einigung im Juli fest. Sie gehört einem japanischen Eigner und fährt für Evergreen aus Taiwan.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://www.shippingandfreightresource.com/freedom-freedom-ever-given-released-and-sailing-from-suez-canal/ Shipping and Freight Resource, Ever Given released
+see https://topsectorlogistiek.nl/wp-content/uploads/2024/05/TSL52.61.005-01-Case-Study-Ever-Given-Accident-report.pdf Topsector Logistiek, case study (PDF)
+
+= steel:MSC Irina | cargo | switzerland | 2023
+model mscirina
+built 2023 | Jiangsu, Yangzi Xinfu | Jiangsu, Yangzi Xinfu
+rig Diesel engine. 24,346 standard containers | Dieselmotor. 24.346 Standardcontainer
+en She and her five sisters are the largest container ships in the world by the number of boxes, and in December 2026 no other had passed them. In one line her containers would reach about 150 kilometres. She is no longer than the Ever Given, because harbours and canals set the limit at 400 metres; such ships only grow wider and higher. She sails for MSC in Geneva, the largest container line in the world.
+de Sie und ihre fünf Schwestern sind nach der Zahl der Container die größten Containerschiffe der Welt, und im Dezember 2026 hatte sie kein anderes übertroffen. Hintereinander gestellt wären ihre Container etwa 150 Kilometer lang. Länger als die Ever Given ist sie kaum, denn Häfen und Kanäle setzen bei 400 Metern die Grenze; solche Schiffe wachsen nur noch in Breite und Höhe. Sie fährt für MSC in Genf, die größte Containerreederei der Welt.
+look The shape follows published measures, descriptions and photographs, not a yard plan. Small fittings and the cargo on deck are estimated. | Die Form folgt veröffentlichten Maßen, Beschreibungen und Fotografien, keinem Werftplan. Kleine Teile und die Decksladung sind geschätzt.
+see https://velvua.com/blog/largest-ship-in-the-world Velvua, Largest ships in the world 2026
+see https://www.adani.com/newsroom/media-releases/worlds-largest-container-ship-msc-irina-makes-historic-debut-at-vizhinjam-international-seaport Adani Ports, MSC Irina at Vizhinjam

@@ -1,0 +1,1 @@
+# Types and guns: Germany before 1919, Austria-Hungary, the Ottoman Empire and the smaller navies. Format as in data/ship-guns.txt. Its sources may be used here.

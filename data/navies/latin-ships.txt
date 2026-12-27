@@ -1,0 +1,1 @@
+# Warships of both World Wars: France and Italy. Format as in data/ships.txt.

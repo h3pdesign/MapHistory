@@ -185,7 +185,9 @@ const OFFICES={
   rp:['GeoBasis-DE / LVermGeoRP, dl-de/by-2-0, changed','https://lvermgeo.rlp.de/'],
   bb:['GeoBasis-DE/LGB, dl-de/by-2-0, changed','https://geobasis-bb.de/'],
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
-  mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/']
+  mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
+  // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
+  sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/']
 }
 
 /**
@@ -211,6 +213,9 @@ export function surveyed({look,woods=[250,.3],more,level,park=60,...castle}){
       // Trees stand where the survey saw them, the near ones finer.
       const water=areas.filter(a=>a[0]===1).map(a=>a[1]),wet=(x,z)=>water.some(r=>within(r[0],x,z)&&!r.slice(1).some(q=>within(q,x,z)))
       for(const [x,z,h] of trees)if(!castle.clear?.(x,z)&&!wet(x,z))grow(x,z,h,trees.length>400&&Math.hypot(x,z)>park*1.3)
+      // The town further away: outlines with a height, from scripts/castle_lidar.py.
+      const [ink,made]=look?.wall||[]
+      for(const [kind,[r]] of areas)if(kind>9){const h=kind-10,y=Math.min(...r.map(q=>ground(...q))),four=r.length===4;k.using({ink,kind:made,loose:true},()=>k.solid(r,y-1,y+h*(four?.7:.95),{top:[look.roof?.[0]||'#5f656b',SLATE],under:false}));if(four){const [a,b]=[0,1].map(i=>Math.hypot(r[i+1][0]-r[i][0],r[i+1][1]-r[i][1])),i=a>b?0:1,f=frame((r[0][0]+r[2][0])/2,(r[0][1]+r[2][1])/2,Math.atan2(r[i+1][0]-r[i][0],r[i][1]-r[i+1][1])*57.2958);k.using({ink:look.roof?.[0]||'#5f656b',kind:SLATE,loose:true},()=>k.roof(f,Math.max(a,b),Math.min(a,b),y+h*.7,h*.3,{hip:Math.min(a,b)*.4,over:.2}))}}
       for(const [kind,[r]] of areas)if(kind===3){const y=ground(...r[0]);k.using({ink:['#7d5a62','#8a7a4a','#5f7040'][Math.floor(roll()*3)],kind:LEAVES,loose:true},()=>k.solid(r,y-.4,y+.35,{under:false}))}
       for(let i=0,left=woods[0];i<woods[0]*6&&left>0;i++){
         const a=roll()*6.2832,d=(trees.length?250:park)+roll()**.8*430,x=Math.cos(a)*d,z=Math.sin(a)*d
