@@ -26,7 +26,7 @@ import {advance,celsius,cold,places as towns,retreat,steps,wings} from '../src/n
 const load=async file=>JSON.parse(await readFile('public/'+file,'utf8')),both=run=>[run('en',(en,de)=>en),run('de',(en,de)=>de)]
 // The pages of the website bring style sheets and maps along that nothing here needs.
 const hooks=registerHooks({load:(url,context,next)=>url.endsWith('.css')?{format:'module',source:'',shortCircuit:true}:url.endsWith('/src/lineage.js')?{format:'module',source:'export const load=0,openLineage=0',shortCircuit:true}:next(url,context)})
-const [{rome,usual},{shoguns,unlike,walls:scrolls},{historians,texts,walls:columns},{walls},{colours},astronomers]=await Promise.all(['rulersRome','rulersShoguns','rulersHistorians','ordersMuseum','mapHalls','astronomers'].map(name=>import(`../src/${name}.js`)))
+const [{rome,usual},{shoguns,unlike,walls:scrolls},{historians,texts,walls:columns},{walls},{colours},astronomers,authors,fontane]=await Promise.all(['rulersRome','rulersShoguns','rulersHistorians','ordersMuseum','mapHalls','astronomers','writers','fontaneRoom'].map(name=>import(`../src/${name}.js`)))
 hooks.deregister()
 
 /** pair gives an English text and its German one, families are those of src/ordersMap.js, paint draws an SVG text as a picture of the app. */
@@ -39,6 +39,7 @@ export async function packMuseums({out,save,pair,families,run,sips,known}){
   await stars(out,save,known)
   await napoleon(out,save,known,run,sips)
   await chemistry(out,save)
+  await literature(out,save,known)
 }
 
 /** A table model of every battle on land and at sea. The exhibit leads to the page of the battle. */
@@ -49,6 +50,8 @@ async function battles(out){
   return {title:['Battles','Schlachten'],views:wings.map(([id,...tab])=>({id,tab,text:id==='sea'?undefined:[`${count} battles from antiquity to the Second World War, as table models with measured hills, tin soldiers and ships. Choose one to follow it phase by phase.`,`${count} Schlachten von der Antike bis zum Zweiten Weltkrieg, als Tischmodelle mit gemessenen Hügeln, Zinnsoldaten und Schiffen. Wählen Sie eine, um sie Phase für Phase zu verfolgen.`],
     halls:battleHalls.map(({title,dates,text,wall,battles})=>({title,dates,text,wall,standing:battles.filter(b=>id!=='sea'||b.sea).map(b=>({picture:`museums/battles/${b.id}.webp`,ratio:+(stills[b.id][0]/stills[b.id][1]).toFixed(3),name:b.name,lines:[b.date,b.sides],go:['battle',b.id]}))})).filter(hall=>hall.standing.length)}))}
 }
+/** The places of a life, their years as src/lifeMap.js writes them. */
+const lifePlaces=list=>list.map(([years,en,de,what,was])=>({when:both((l,t)=>years.replace(/~/g,t('c. ','um ')).replace(/(^|\s)-(\d+)/g,(_,gap,value)=>gap+value+t(' BCE',' v. Chr.')).replace(/^–/,t('until ','bis '))),name:[en,de],text:[what,was]}))
 /** The great astronomers: their rooms, and a page for each with the places, events, instruments and people of a life. */
 async function stars(out,save,known){
   const {people,licences}=await load('science/astronomers.json'),charts=await load('science/astronomers-maps.json'),flat=new Set(labs.filter(({space})=>!space).map(({id})=>id))
@@ -71,7 +74,7 @@ async function stars(out,save,known){
     return {id,name:[en,de],born,at:when(born,true),lived:lived(p),room:astronomers.rooms[room-1][0],wall:astronomers.rooms[room-1][3],picture:picture(p),short:[short,kurz],text:[text,words],
       credit:credit?both((l,t)=>(credit[3]==='i'?t('Imagined much later. ','Viel später erdacht. '):'')+(credit[1]||'Wikimedia Commons')+', '+(l==='de'?licences[credit[2]][0].replace('Public domain','gemeinfrei'):licences[credit[2]][0])):undefined,
       land:map?.[0],dots:map?.[1],
-      places:places.map(([years,en,de,what,was])=>({when:both((l,t)=>years.replace(/~/g,t('c. ','um ')).replace(/(^|\s)-(\d+)/g,(_,gap,value)=>gap+value+t(' BCE',' v. Chr.')).replace(/^–/,t('until ','bis '))),name:[en,de],text:[what,was]})),
+      places:lifePlaces(places),
       works:works.map(([year,en,de,exact,own])=>{
         const event=known.get(year+en)
         if(!event)throw Error('No event for the astronomer '+id+': '+year+' '+en)
@@ -132,6 +135,55 @@ async function napoleon(out,save,known,run,sips){
   await save('napoleon/tables',of('object').map(p=>({kind:'object',id:p.id,halls:['napoleon'],name:p.name,ask:p.what,when:p.what,entries:[],picture:`${folder}object-${p.id}.webp`,text:p.text,note:p.note,links:links(p)})))
   await save('napoleon/march',{advance,retreat,wings,cold:cold.map(([lon,degrees,...date])=>({lon,degrees,celsius:celsius(degrees),date})),places:towns.map(([lon,lat,name])=>({at:[lon,lat],name:[name[0],name[1]||name[0]]})),
     steps:steps.map(({day,men,date,title,text,links})=>({day,men,date,title,text,links:links.map(link)})),links:event('march')})
+}
+
+/** The museum of writers: halls with portraits and a shelf of books, a page for each writer, and the room of Theodor Fontane. */
+async function literature(out,save,known){
+  const {writers,licences}=await load('writers/writers.json'),charts=await load('writers/maps.json'),room=await load('writers/fontane.json'),folder='museums/writers/'
+  await mkdir(out+'/'+folder,{recursive:true})
+  await Promise.all([...writers.filter(w=>w.portrait).map(({id})=>copyFile(`public/writers/people/${id}.webp`,`${out}/${folder}${id}.webp`)),copyFile('public/writers/brandenburg.webp',out+'/'+folder+'brandenburg.webp')])
+  const when=([year,about])=>both(l=>yearName(year,!about,l==='de')),picture=w=>w.portrait?`${folder}${w.id}.webp`:undefined,works=writers.reduce((sum,w)=>sum+w.works.length,0)
+  const lived=({born,died})=>{const from=born&&when(born),to=died&&when(died);return from&&to?from.map((year,i)=>year+' – '+to[i]):from?['born '+from[0],'geboren '+from[1]]:['died '+to[0],'gestorben '+to[1]]}
+  // The guests from England wrote in English, all others in German.
+  const guest=w=>w.hall===10,title=(written,other,english)=>english?[written,other||written]:[other||written,written]
+  // The books of a hall by year, as thick and tall as on the website.
+  const shelf=people=>people.flatMap((w,i)=>w.works.map((work,number)=>({w,work,number,colour:authors.cloth[i%authors.cloth.length]}))).sort((a,b)=>a.work[0][0]-b.work[0][0]).map(({w,work:[year,written,other],number,colour},i)=>{
+    const text=written.length,high=184+(text*7+i*13)%34,lines=Math.ceil(text*6.7/(high-(year[0]<1840?100:82)))
+    return {written,title:title(written,other,guest(w)),who:w.name,year:year[0],colour,label:authors.labels[authors.cloth.indexOf(colour)],binding:authors.binding(year[0]),high,thick:27+lines*13+(text*5+i)%8,go:['writer',w.id,String(number)]}
+  })
+  await save('museums/writers',{title:['Museum of writers','Museum der Schriftsteller'],views:[
+    {id:'halls',tab:['Halls','Säle'],text:[`${writers.length} writers and ${works} of their books, from the minnesingers to Herta Müller. In the last hall wait three guests from England.`,`${writers.length} Schriftsteller und ${works} ihrer Bücher, von den Minnesängern bis Herta Müller. Im letzten Saal warten drei Gäste aus England.`],
+      note:['The choice is ours, and many who belong here are missing. Portraits of the Middle Ages were painted long after the lives of the poets. The bindings are invented, only their style follows the time of the book: leather, then stamped cloth, then linen. Books of one colour in a hall belong to one writer.','Die Auswahl ist unsere, und viele, die hierher gehören, fehlen. Die Bilder des Mittelalters entstanden lange nach dem Leben der Dichter. Die Einbände sind erfunden, nur ihre Art folgt der Zeit des Buches: Leder, dann geprägtes Leinen, dann schlichtes. Bücher einer Farbe gehören in einem Saal zu einer Person.'],
+      halls:authors.halls.map(({title,dates,text,wall},i)=>{
+        const people=writers.filter(w=>w.hall===i+1)
+        return {title,dates:[dates[0],dates.at(-1)],text,wall,hanging:people.map(w=>({picture:picture(w),ratio:.8,frame:'gilt',name:w.name,lines:[lived(w),w.short],go:['writer',w.id]})),books:shelf(people)}
+      })},
+    {id:'fontane',tab:['Fontane’s room','Fontanes Zimmer'],halls:[]}
+  ]})
+  await save('museums/writers-people',writers.map(w=>{
+    const map=charts[w.id],{quote:q,portrait}=w
+    return {id:w.id,name:w.name,lived:lived(w),home:w.land,room:authors.halls[w.hall-1].title,wall:authors.halls[w.hall-1].wall,year:w.works[0][0][0],picture:picture(w),short:w.short,text:w.life,
+      credit:portrait?both((l,t)=>(portrait[3]==='i'?t('Imagined later. ','Später erdacht. '):'')+(portrait[1]||'Wikimedia Commons')+', '+(l==='de'?licences[portrait[2]][0].replace('Public domain','gemeinfrei'):licences[portrait[2]][0])):['We found no picture of this writer that is free to use.','Wir haben kein Bild gefunden, das frei verwendet werden darf.'],
+      quote:q?{said:q[0],other:guest(w)?[q[4]||'',q[1]||'']:[q[1]||'',q[4]||''],from:[q[2],q[3]]}:undefined,
+      works:w.works.map(([year,written,other,en,de])=>({when:when(year),title:title(written,other,guest(w)),written,text:[en,de]})),
+      land:map?.[0],dots:map?.[1],places:lifePlaces(w.places),
+      events:w.events.map(([year,en,de,exact])=>{
+        const event=known.get(year+en)
+        if(!event)throw Error('No event for the writer '+w.id+': '+year+' '+en)
+        return {when:when([year,!exact]),name:[en,de],event}
+      }),
+      kin:w.kin.map(([id,...why])=>({id,why})),sources:w.sources.map(([name])=>name)}
+  }))
+  await save('museums/writers-fontane',{
+    life:room.life.map(([year,title,titel,en,de])=>({year,title:[title,titel],text:[en,de]})),
+    novels:room.novels.map(([year,written,other,en,de,said])=>({year,written,title:title(written,other),text:[en,de],quote:said?{said:said[0],other:[said[1],''],from:[said[2],said[3]]}:undefined})),
+    truth:room.truth.map(([title,titel,en,de])=>({title:[title,titel],text:[en,de]})),
+    poems:room.poems.map(({id,year,title,other,about,verses})=>({id,year,written:title,title:[other||title,title],about,verses:verses.map(verse=>[verse.map(line=>line[1]).join('\n'),verse.map(line=>line[0]).join('\n')])})),
+    volumes:fontane.volumes.map(([name,year,colour])=>({name,year,colour})),
+    places:room.places.map(([x,y,book,name,en,de])=>({at:[x,y],book:book-1,name,text:[en,de]})),
+    names:fontane.names.map(([x,y,name,water])=>({at:[x,y],name,water:!!water})),
+    picture:folder+'brandenburg.webp'
+  })
 }
 
 /** The museum of chemistry: the periodic table, a page for each element with its model, and the experiments. */

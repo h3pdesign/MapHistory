@@ -36,7 +36,7 @@ const svg=(inside,label)=>{const box=make('div');box.innerHTML=`<svg class="nmCh
 /** The whole chart as a sheet on the wall. */
 export const sheet=()=>make('span','nmSheet',svg(chart(999,{words:false}),t('The march on Moscow','Der Marsch nach Moskau')))
 /** The chart to go through in steps, and what each step tells. link makes a link of its piece. Gives back {show,told,keys,dispose}. */
-export function marchPage({link,button,arrows:[Left,Right]}){
+export function marchPage({link,button,arrows:[Left,Right],from=0}){
   let now=0,frame,day=steps[0].day
   const drawing=svg('',t('The march on Moscow after Minard: the band is as wide as the army is large.','Der Marsch nach Moskau nach Minard: Das Band ist so breit, wie die Armee groß ist.')),men=make('p','nmMen'),told=make('div','nmStep'),list=make('ol','nmSteps')
   told.setAttribute('aria-live','polite')
@@ -64,6 +64,6 @@ export function marchPage({link,button,arrows:[Left,Right]}){
     frame=requestAnimationFrame(tick)
   }
   list.append(...steps.map((step,i)=>make('li','',button('',()=>go(i),make('small','',of(step.date)),make('span','',of(step.title)),make('b','',number(step.men))))))
-  go(0);draw()
+  go(steps[from]?from:0);draw()
   return {show:make('div','nmMarch',men,slide,make('div','nmKeys',back,dots,on)),told:[told,list],dispose(){cancelAnimationFrame(frame)}}
 }

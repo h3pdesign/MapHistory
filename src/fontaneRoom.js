@@ -5,9 +5,9 @@ import {button,make,of,t} from './biology/parts.js'
 import {credit,events,framed,halls,kin,lived,sources} from './writers.js'
 
 // Theodor Fontane's room in the museum of writers: his life, novels, three ballads and the map of his walks. The texts stand in data/fontane.txt.
-const volumes=[[['The County of Ruppin','Die Grafschaft Ruppin'],1862,'#7c2f2b'],[['The Oder Country','Das Oderland'],1863,'#28456a'],[['Havelland','Havelland'],1873,'#2f6b43'],[['The Spree Country','Spreeland'],1882,'#7a5416'],[['Five Castles','Fünf Schlösser'],1889,'#5b3a72']]
+export const volumes=[[['The County of Ruppin','Die Grafschaft Ruppin'],1862,'#7c2f2b'],[['The Oder Country','Das Oderland'],1863,'#28456a'],[['Havelland','Havelland'],1873,'#2f6b43'],[['The Spree Country','Spreeland'],1882,'#7a5416'],[['Five Castles','Fünf Schlösser'],1889,'#5b3a72']]
 // Names for orientation: percent of the map, water or town.
-const names=[[56.9,48.6,'Berlin'],[48,58.4,'Potsdam'],[27.5,56,'Brandenburg'],[96.4,60.4,'Frankfurt'],[7.6,38,'Elbe',1],[23.4,42.5,'Havel',1],[80,58.5,'Spree',1],[90.6,33.5,'Oder',1]]
+export const names=[[56.9,48.6,'Berlin'],[48,58.4,'Potsdam'],[27.5,56,'Brandenburg'],[96.4,60.4,'Frankfurt'],[7.6,38,'Elbe',1],[23.4,42.5,'Havel',1],[80,58.5,'Spree',1],[90.6,33.5,'Oder',1]]
 const chosen=(buttons,at)=>buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===at)))
 
 /** The novels, their fronts in a row and the chosen one below. */

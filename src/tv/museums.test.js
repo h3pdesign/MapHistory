@@ -32,6 +32,19 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   assert.equal(ways.filter(({go})=>go[0]==='event').length,7)
   for(const {name,go:[kind,id,event]} of ways)assert.ok(name.every(Boolean)&&(kind==='event'?+event>0:known[kind].has(id)),kind+' '+id)
   assert.equal(march.steps.length,9)
+  // The museum of writers: every book on a shelf leads to its place on the page of its writer.
+  const people=museums['writers-people'],fontane=museums['writers-fontane'],authors=new Map(people.map(p=>[p.id,p])),shelved=museums.writers.views[0].halls.flatMap(hall=>hall.books)
+  delete museums['writers-people'];delete museums['writers-fontane']
+  known.writer=new Set(authors.keys())
+  assert.equal(shelved.length,people.reduce((sum,p)=>sum+p.works.length,0));assert.equal(new Set(shelved.map(b=>b.go.join())).size,shelved.length)
+  for(const {title,written,go:[,id,number]} of shelved)assert.ok(title.every(Boolean)&&authors.get(id).works[number].written===written,written)
+  assert.deepEqual([authors.get('storm').works[2].title,authors.get('shakespeare').works[0].title],[['The Rider on the White Horse','Der Schimmelreiter'],['Romeo and Juliet','Romeo und Julia']])
+  for(const p of people){
+    assert.ok([p.name,p.lived,p.home,p.room,p.short,p.text,p.credit,...p.works.flatMap(w=>[w.when,w.title,w.text]),...p.places.flatMap(w=>[w.when,w.name,w.text])].every(pair=>pair.length===2&&pair.every(word=>word&&!/undefined|NaN/.test(word))),p.id)
+    assert.ok(p.kin.every(({id})=>authors.has(id))&&p.events.every(({event})=>event>0)&&(!p.dots||p.dots.length===p.places.length),p.id)
+  }
+  assert.deepEqual([fontane.life.length,fontane.novels.length,fontane.poems.length,fontane.places.length,fontane.volumes.length],[13,17,3,27,5])
+  assert.ok(existsSync(out+'/'+fontane.picture)&&fontane.places.every(({book})=>fontane.volumes[book])&&fontane.poems.every(({verses})=>verses.every(verse=>verse.every(Boolean))))
   // The museum of chemistry: all elements and experiments, with facts in both languages and links that lead somewhere.
   const chemistry=museums['chemistry/tables'],signs=new Set(chemistry.filter(t=>t.kind==='element').map(t=>t.id)),discoveries=new Set((await read('science/science.json')).rows.map(([year,title])=>year+' '+title))
   delete museums['chemistry/tables']
