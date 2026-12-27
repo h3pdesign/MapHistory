@@ -27,6 +27,7 @@ test('a model counts as measured only where the register names what it was measu
   const {ships}=JSON.parse(await readFile(new URL('../public/ships/details.json',import.meta.url))),code=await readFile(new URL('./certainty.js',import.meta.url),'utf8')
   assert.equal(shipLevel('x',{model:{kind:'spee'}},true),'measured')
   assert.equal(shipLevel('x',{model:{kind:'scheer34'}},true),'reconstructed')
+  assert.equal(shipLevel('x',{model:{kind:'iowa'}},true,1),'reconstructed')
   assert.equal(shipLevel('x',{model:{kind:'steel'}},false),'estimated')
   for(const [,id] of code.match(/const after=new Set\(\[([^\]]+)/)[1].matchAll(/'([^']+)'/g))assert.ok(id in ships,id)
   const land=[...landModels,...planeModels].map(s=>[s,landLevel(s)])

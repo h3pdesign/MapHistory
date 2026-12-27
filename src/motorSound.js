@@ -83,12 +83,14 @@ function steam(m,load,name){
 }
 /** The blades of a screw as they pass the hull. */
 function blades(d,beats,roll,loud){const n=d.length,wash=low(noise(n,roll),190);each(wash,p=>(.5+.5*Math.cos(TAU*beats*p))**3);return add(d,level(wash),loud)}
-function jet(load,name,burn){
+function jet(load,name,burn,passes){
   const roll=dice(name+'jet'),n=rate*4,rpm=mix(3000,8700,load),d=low(noise(n,roll),mix(500,2400,load)),deep=band(noise(n,roll),mix(120,210,load),.7),tear=high(low(noise(n,roll),5200),1100)
   level(d);add(d,level(deep),.9);add(d,level(tear),.3*load)
   tone(d,rpm/60*27,.05,[1,.2]);tone(d,rpm/60,.03,[1,.3])
   // A pulse jet fires about 45 times a second.
   if(burn==='pulse')each(d,p=>.15+Math.max(0,Math.sin(TAU*((p*180)%1)))**2)
+  // The blades of a rotor beat, those of a fast airscrew hum.
+  if(passes){const turns=Math.max(1,Math.round(passes*4));if(passes<40)each(d,p=>.45+Math.max(0,Math.sin(TAU*((p*turns)%1)))**3);else tone(d,passes,.16,[1,.6,.4,.2])}
   return level(d)
 }
 /**
@@ -111,7 +113,7 @@ export function motorLoops(m,name='',passing=false){
     const loud=clamp(.55+m.length/500,.55,.95)
     put(()=>steam(m,0,name),loud*.6,0,1,1.8);put(()=>steam(m,1,name),0,loud,.5,1);put(()=>water(m.length,m.light?1:.6,name),.14,.5)
     if(m.sails)hullLoops({drive:'rig',length:m.length},name,put,passing)
-  }else if(m.drive==='jet'){put(()=>jet(0,name,m.burn),.5,0,1,1.7,m.count);put(()=>jet(1,name,m.burn),0,1,.55,1,m.count);roll()}
+  }else if(m.drive==='jet'){put(()=>jet(0,name,m.burn,m.beat),.5,0,1,1.7,m.count);put(()=>jet(1,name,m.burn,m.beat),0,1,.55,1,m.count);roll()}
   else if(m.drive==='glide'){hullLoops(m,name,put,passing)}
   else hullLoops(m,name,put,passing)
   return list
