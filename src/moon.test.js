@@ -7,6 +7,7 @@ import {groundTrack} from './moon/track.js'
 import {launchPad,release} from './moon/pads.js'
 import {between,surroundings} from './moon/base.js'
 import {layers} from './moon/scene.js'
+import {sunPlace} from './moon/sunlight.js'
 import {metresOf,models,rocketHeight,rover,standing} from './moon/craft.js'
 import {flightsOf,onDisc} from './skyMoon.js'
 const file=name=>new URL('../public/moon/'+name,import.meta.url),{missions,pads}=JSON.parse(await readFile(file('missions.json')))
@@ -25,7 +26,12 @@ test('every landing place has a craft that stands on the ground, and every launc
     const box=new Box3().setFromObject(standing(m)),size=box.getSize(new Vector3())
     assert.ok(box.min.y>-.2&&box.min.y<.08&&size.y>.1&&metresOf(m.craft)>=1.5,m.id+' '+box.min.y)
   }
-  for(const [id] of Object.entries(pads))await access(file('starts/'+id+'.webp'))
+  const starts=new Set(await readdir(file('starts')))
+  for(const id of Object.keys(pads)){
+    const cape=/^s?lc/.test(id),region=cape?'cape':id==='proton'?'tyuratam':id
+    for(const name of [id,...['wide','mid','far'].map(k=>region+'-'+k),...cape?[id+'-close']:[]])for(const end of ['.webp','-kind.webp'])assert.ok(starts.has(name+end),name+end)
+    if(['xichang','tanegashima'].includes(id))for(const name of [id,id+'-wide'])assert.equal((await readFile(file('starts/'+name+'.bin'))).length,129*129*2)
+  }
   for(const [name,site] of new Map(missions.map(m=>[m.rocket+m.pad,[m.rocket,m.pad]])).values()){
     const pad=launchPad(name,site),{deep,top,hole}=pad.userData,parts=pad.children.length
     // Above the ground, or over a pit in it
@@ -44,6 +50,14 @@ test('the surroundings of every launch pad are light and leave the pad itself fr
   }
   const [x,y]=between([10,50],[10,50.01])(0,0)
   assert.ok(Math.abs(x)<1e-6&&Math.abs(y+1111.95)<1)
+})
+test('the Sun stands where it did at the start of a flight',()=>{
+  const height=m=>{const [a,b]=sunPlace(m.a).map(v=>v*Math.PI/180),[c,d]=pads[m.pad].at.map(v=>v*Math.PI/180);return Math.asin(Math.sin(b)*Math.sin(d)+Math.cos(b)*Math.cos(d)*Math.cos(a-c))*180/Math.PI},of=id=>height(missions.find(m=>m.id===id))
+  // Longest day at noon: above the tropic, near Greenwich
+  const [lon,lat]=sunPlace('2024-06-20 12:00');assert.ok(Math.abs(lat-23.44)<.02&&Math.abs(lon)<1)
+  // Apollo 11 left in the morning, Apollo 17 after midnight
+  assert.ok(Math.abs(of('apollo11')-36)<1.5&&of('apollo17')<-60&&of('vostok1')>40)
+  assert.ok(missions.every(m=>m.a.length===16))
 })
 test('the fine squares of the Moon cover the globe and every landing place',async()=>{
   const [whole,near]=JSON.parse(await readFile(file('tiles/index.json'))),there=new Set(await readdir(file('tiles')))

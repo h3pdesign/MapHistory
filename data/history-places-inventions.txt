@@ -132,7 +132,7 @@ InvFrankfurt 8.684 50.116 Frankfurt
 InvFranklin -79.831 41.398 Franklin
 InvFriedrichshafen 9.476 47.657 Friedrichshafen
 InvFroelichIowa -91.310 42.980 Froelich (Iowa)
-InvGdansk 18.649 54.352 Gdańsk~Danzig
+InvGdansk 18.649 54.352 Danzig · Gdańsk
 InvGeesthacht 10.373 53.437 Geesthacht
 InvGeneva 6.146 46.202 Geneva~Genf
 InvGiengenAnDerBrenz 10.243 48.622 Giengen an der Brenz
@@ -196,7 +196,7 @@ InvKillingworth -1.556 55.033 Killingworth
 InvKittyHawk -75.706 36.065 Kitty Hawk
 InvKlagenfurt 14.305 46.625 Klagenfurt
 InvKolkata 88.363 22.563 Kolkata~Kalkutta
-InvKonaryCunern 16.600 51.400 Konary (Cunern)
+InvKonaryCunern 16.600 51.400 Cunern · Konary
 InvKonigsberg 20.510 54.710 Königsberg
 InvKonigstein 14.071 50.918 Königstein
 InvKonigswinter 7.190 50.680 Königswinter
@@ -263,7 +263,7 @@ InvMulhouse 7.329 47.752 Mulhouse~Mülhausen
 InvMunich 11.575 48.137 Munich~München
 InvMurrayHill -74.400 40.680 Murray Hill
 InvMurrayHillNewJersey -74.401 40.695 Murray Hill (New Jersey)
-InvMyslowice 19.139 50.208 Mysłowice~Myslowitz
+InvMyslowice 19.139 50.208 Myslowitz · Mysłowice
 InvNaples 14.268 40.852 Naples~Neapel
 InvNeenah -88.463 44.186 Neenah
 InvNeuchatel 6.931 46.992 Neuchâtel~Neuenburg

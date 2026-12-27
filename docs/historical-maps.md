@@ -1112,6 +1112,8 @@ Events of the other themes that took place on Prussian soil or name Prussia appe
 
 Each stage shows one year, given in `scripts/prussia.py`, and stands for the years around it. The stage from 1922 also covers the Nazi period and leaves out its conquests, which the [World Wars](#world-wars) show. In the view of all maps Prussia's land shows until 1944, because the borders moved in 1945. `scripts/prussia.py` rebuilds the borders and describes its inputs.
 
+**German place names.** Towns and castles of East and West Prussia, Pomerania, the Neumark and Silesia bear their German name on maps and events before 1945, and their cards tell the name of today. From 1945 on today's name leads. In the province of Posen the Polish name leads on the maps of the time before Prussia took the land. `data/german-names.txt` lists the 290 names, compared with Wikidata. Names given only from 1933 to 1945 are left out. `python3 scripts/german_names.py` puts them into the medieval, Mongol, Danish and German maps and the town cards. Run it last, after any script that rebuilds these, because their sources know only the names of today.
+
 ## Habsburg Empire
 
 **1020–1918 · Habsburg Empire** appears by itself when you choose **Habsburg Empire**. It follows the family from its castle in the Aargau to the exile of the last emperor in 1922, with the Austrian and the Spanish line. The borders change with the last visible year in 39 stages. Colours tell the Austrian lands, the lands of the kings of Spain and the lands of the Bohemian and Hungarian crowns apart. The region adds 128 events, each with its source.

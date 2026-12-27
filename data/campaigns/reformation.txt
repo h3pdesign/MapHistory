@@ -69,7 +69,7 @@ L j 1561-1564 | Books from Urach to Ljubljana | Bücher aus Urach nach Laibach |
 
 = jesuits | 1549-1570 | 15,49.5,9 | 1549–70 The Jesuits in central Europe | 1549–70 Die Jesuiten in Mitteleuropa
 C j 1549-1556 | Peter Canisius in Germany | Petrus Canisius in Deutschland | 1549 – 56 | 1549 – 56 | Rome 12.48,41.902; Bologna 11.343,44.494; Trent 11.121,46.067; Innsbruck 11.393,47.268; Ingolstadt 11.426,48.764; Passau 13.465,48.574; Vienna 16.372,48.208; Prague 14.424,50.087
-C j 1564-1570 | Jesuits to Braniewo and Vilnius | Jesuiten nach Braunsberg und Vilnius | 1564 – 70 | 1564 – 70 | Vienna 16.372,48.208; Olomouc 17.252,49.594; Kraków 19.938,50.061; Warsaw 21.012,52.249; Pułtusk 21.083,52.703; Braniewo 19.817,54.38; Königsberg 20.511,54.706; Vilnius 25.287,54.683
+C j 1564-1570 | Jesuits to Braunsberg and Vilnius | Jesuiten nach Braunsberg und Vilnius | 1564 – 70 | 1564 – 70 | Vienna 16.372,48.208; Olomouc 17.252,49.594; Kraków 19.938,50.061; Warsaw 21.012,52.249; Pułtusk 21.083,52.703; Braunsberg 19.817,54.38; Königsberg 20.511,54.706; Vilnius 25.287,54.683
 
 = separatists | 1608-1609 | 1.8,52.7,28 | 1608–09 English separatists in Holland | 1608–09 Englische Separatisten in Holland
 F s 1608 | John Smyth’s group to Amsterdam | John Smyths Gruppe nach Amsterdam | 1608 | 1608 | Gainsborough -.77,53.4; Hull -.3,53.73; - 4.6,52.99; - 5.15,52.8; Amsterdam 4.93,52.38

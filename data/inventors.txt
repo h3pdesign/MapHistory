@@ -53,14 +53,14 @@ o Heidelberg|8.6947,49.4094
 o Lennep|7.2571,51.1926
 o Würzburg|9.9292,49.7944
 o Giessen|8.6667,50.5833|Gießen
-o Lębork|17.7500,54.5500|Lauenburg
+o Lauenburg|17.7500,54.5500
 o Hopferau|10.6380,47.6110
 o Hünfeld|9.7667,50.6667
 o Haus Harkorten|7.4056,51.3471
 o Wetter|7.3869,51.3872|Wetter (Ruhr)
 o Essen|7.0131,51.4508
-o Wrocław|17.0325,51.1100|Breslau
-o Wojczyce|16.6842,51.1408|Polkendorf
+o Breslau|17.0325,51.1100
+o Polkendorf|16.6842,51.1408
 o Rheine|7.4333,52.2833
 o Kassel|9.4979,51.3158
 o Baden-Baden|8.2408,48.7619
@@ -82,7 +82,7 @@ o Kronstadt|29.7667,59.9950
 o Heidenheim|10.1544,48.6761
 o Friedrichshafen|9.4792,47.6542
 o Mannheim|8.4661,49.4878
-o Elbląg|19.4089,54.1522|Elbing
+o Elbing|19.4089,54.1522
 o Holzhausen|7.9111,50.2208|Holzhausen an der Haide
 o Cologne|6.9578,50.9422|Köln
 o Schorndorf|9.5333,48.8000
@@ -131,13 +131,13 @@ o Vöhl|8.9333,51.2000
 o Düsseldorf|6.7833,51.2250
 o Obernkirchen|9.1178,52.2664
 o Bielefeld|8.5333,52.0167
-o Świdwin|15.7767,53.7744|Schivelbein
+o Schivelbein|15.7767,53.7744
 o Clausthal|10.3331,51.8036
-o Wolsztyn|16.1170,52.1170|Wollstein
+o Wollstein|16.1170,52.1170
 o Kolkata|88.3639,22.5726|Kalkutta
 o Alexandria|29.9187,31.2001
-o Ławice|19.6667,53.6000|Hansdorf
-o Strzelin|17.0667,50.7833|Strehlen
+o Hansdorf|19.6667,53.6000
+o Strehlen|17.0667,50.7833
 o Giengen|10.2450,48.6217|Giengen an der Brenz
 o Minden|8.9167,52.2883
 o Zellhausen|8.9926,50.0140
@@ -161,12 +161,12 @@ p gauss O|1777 Braunschweig; 1795 Göttingen; 1798 Braunschweig; 1807 Göttingen
 p weber O|1804 Wittenberg; 1831 Göttingen; 1843 Leipzig; 1849 Göttingen|1833 Telegraph of Gauss and Weber|ndb=11862976X
 p helmholtz O|1821 Potsdam; 1838 Berlin; 1843 Potsdam; 1849 Königsberg; 1855 Bonn; 1858 Heidelberg; 1871 Berlin|1851 Ophthalmoscope; 1887 The Imperial Institute for Physics and Technology|ndb=11854893X
 p roentgen O|1845 Lennep; 1865 Zurich; 1872 Strasbourg; 1879 Giessen; 1888 Würzburg; 1900 Munich|1895 Röntgen discovers X-rays|ndb=118745743
-p nipkow E|1860 Lębork; 1882 Berlin|1884 Nipkow disk|ndb=130688142
+p nipkow E|1860 Lauenburg; 1882 Berlin|1884 Nipkow disk|ndb=130688142
 p zuse E|1910 Berlin; 1945 Hopferau; 1957 Hünfeld|1938 Zuse Z1; 1941 Zuse Z3; 1945 Plankalkül programming language|ndb=118637436
 p harkort M|1793 Haus Harkorten; 1819 Wetter|1819 Friedrich Harkort builds steam engines at Wetter|ndb=118545973
 p friedrichkrupp I|1787 Essen|1811 Friedrich Krupp founds a cast steel works|ndb=118778129
 p alfredkrupp I|1812 Essen; 1838 Paris; 1839 Essen|1826 Alfred Krupp takes over the steelworks; 1847 Krupp's cast-steel gun; 1851 Seamless railway tyre|ndb=118567241; Historisches Archiv Krupp=https://krupp-stiftung.de/en/institutionen/historisches-archiv-krupp/ueber-das-archiv
-p borsig M|1804 Wrocław; 1823 Berlin|1841 Borsig builds his first locomotive|ndb=118661981
+p borsig M|1804 Breslau; 1823 Berlin|1841 Borsig builds his first locomotive|ndb=118661981
 p egells M|1788 Rheine; 1821 Berlin|1841 Borsig builds his first locomotive|ndb=140100741
 p henschel M|1780 Wolfsanger; 1817 Kassel|1837 Henschel turbine; 1848 Henschel’s first locomotive, the Drache|ndb=11671963X
 p oscarhenschel M|1837 Kassel|1848 Henschel’s first locomotive, the Drache|ndb=116719931
@@ -182,7 +182,7 @@ p dreyse M|1787 Sömmerda; 1809 Paris; 1814 Sömmerda|1828 Needle gun|ndb=102461
 p bauer M|1822 Dillingen; 1849 Kiel; 1852 London; 1855 Kronstadt; 1858 Munich|1851 Brandtaucher submarine|ndb=118507370
 p voith M|1840 Heidenheim|1881 Voith builds complete paper machines|Voith, company history=https://www.voith.com/corp-en/history.html
 p lanz M|1838 Friedrichshafen; 1859 Mannheim|1859 Heinrich Lanz brings machines to the fields|ndb=116731583
-p schichau M|1814 Elbląg; 1832 Berlin; 1837 Elbląg|1837 Ferdinand Schichau opens a workshop in Elbing|ndb=117621765
+p schichau M|1814 Elbing; 1832 Berlin; 1837 Elbing|1837 Ferdinand Schichau opens a workshop in Elbing|ndb=117621765
 p drais M|1785 Karlsruhe; 1817 Mannheim; 1845 Karlsruhe|1817 Running machine|ndb=118702459
 p otto V|1832 Holzhausen; 1861 Cologne|1864 Otto and Langen's atmospheric engine; 1876 Four-stroke engine|ndb=118590855
 p langen V|1833 Cologne|1864 Otto and Langen's atmospheric engine; 1901 Suspension railway|ndb=118726439
@@ -207,23 +207,23 @@ p schott O|1851 Witten; 1870 Aachen; 1882 Jena|1884 Jena optical glass|ndb=11897
 p barnack O|1879 Lynow; 1902 Jena; 1911 Wetzlar|1914 Prototype of the Leica|ndb=122762436
 p liebig C|1803 Darmstadt; 1820 Bonn; 1822 Paris; 1824 Giessen; 1852 Munich|1835 Silver mirror reaction; 1840 Theory of artificial fertiliser|ndb=118572741
 p woehler C|1800 Frankfurt; 1820 Marburg; 1822 Heidelberg; 1825 Berlin; 1831 Kassel; 1836 Göttingen|1828 Wöhler makes urea|ndb=118634488
-p bunsen C|1811 Göttingen; 1836 Kassel; 1839 Marburg; 1851 Wrocław; 1852 Heidelberg|1841 Bunsen's carbon-zinc battery; 1855 Bunsen burner; 1859 Spectral analysis|ndb=118664999
-p runge C|1794 Hamburg; 1818 Jena; 1823 Wrocław; 1832 Oranienburg|1834 Runge finds aniline and carbolic acid in coal tar|ndb=118604147
+p bunsen C|1811 Göttingen; 1836 Kassel; 1839 Marburg; 1851 Breslau; 1852 Heidelberg|1841 Bunsen's carbon-zinc battery; 1855 Bunsen burner; 1859 Spectral analysis|ndb=118664999
+p runge C|1794 Hamburg; 1818 Jena; 1823 Breslau; 1832 Oranienburg|1834 Runge finds aniline and carbolic acid in coal tar|ndb=118604147
 p hofmann C|1818 Giessen; 1845 London; 1865 Berlin|1863 Hofmann's violets|ndb=118552627
 p engelhorn C|1821 Mannheim; 1865 Ludwigshafen; 1883 Mannheim|1865 BASF is founded and moves across the Rhine|ndb=118684744
 p baeyer C|1835 Berlin; 1856 Heidelberg; 1860 Berlin; 1872 Strasbourg; 1875 Munich|1880 Synthetic indigo; 1897 Industrial indigo|ndb=118646346
 p duisberg C|1861 Barmen; 1883 Elberfeld; 1912 Leverkusen|1912 Bayer moves to Leverkusen; 1925 The chemical firms unite as IG Farben|ndb=118528009
 p hoffmann C|1868 Ludwigsburg; 1889 Munich; 1894 Elberfeld; 1928 Lausanne|1897 Aspirin|ndb=137596863
-p haber C|1868 Wrocław; 1894 Karlsruhe; 1911 Berlin; 1915 Ypres; 1919 Berlin; 1934 Basel|1909 Haber's ammonia synthesis; 1913 Haber-Bosch plant at Oppau; 1915 Poison gas at the Second Battle of Ypres|ndb=118699814
+p haber C|1868 Breslau; 1894 Karlsruhe; 1911 Berlin; 1915 Ypres; 1919 Berlin; 1934 Basel|1909 Haber's ammonia synthesis; 1913 Haber-Bosch plant at Oppau; 1915 Poison gas at the Second Battle of Ypres|ndb=118699814
 p carlbosch C|1874 Cologne; 1896 Leipzig; 1899 Ludwigshafen; 1940 Heidelberg|1913 Haber-Bosch plant at Oppau; 1923 Industrial methanol; 1925 The chemical firms unite as IG Farben|ndb=11866204X
-p immerwahr C|1870 Wojczyce; 1890 Wrocław; 1901 Karlsruhe; 1911 Berlin|1900 Clara Immerwahr earns a doctorate in Breslau|Landeszentrale für politische Bildung Baden-Württemberg=https://www.lpb-bw.de/clara-immerwahr-frau-im-fokus; Encyclopedia.com=https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/immerwahr-clara-1870-1915
+p immerwahr C|1870 Polkendorf; 1890 Breslau; 1901 Karlsruhe; 1911 Berlin|1900 Clara Immerwahr earns a doctorate in Breslau|Landeszentrale für politische Bildung Baden-Württemberg=https://www.lpb-bw.de/clara-immerwahr-frau-im-fokus; Encyclopedia.com=https://www.encyclopedia.com/women/encyclopedias-almanacs-transcripts-and-maps/immerwahr-clara-1870-1915
 p merck C|1794 Darmstadt; 1810 Berlin; 1816 Darmstadt|1827 Emanuel Merck makes morphine in quantity|ndb=116891270
 p henkel D|1848 Vöhl; 1865 Elberfeld; 1874 Aachen; 1878 Düsseldorf|1907 Persil washes by itself|ndb=136201814
 p oetker D|1862 Obernkirchen; 1888 Berlin; 1891 Bielefeld|1893 Oetker sells baking powder by the packet|ndb=118786822
-p virchow H|1821 Świdwin; 1839 Berlin; 1849 Würzburg; 1856 Berlin|1848 Virchow reports on the typhus in Upper Silesia; 1858 Virchow’s Cellular Pathology|ndb=118627198
-p koch H|1843 Clausthal; 1862 Göttingen; 1872 Wolsztyn; 1880 Berlin; 1883 Alexandria; 1884 Kolkata; 1885 Berlin; 1910 Baden-Baden|1876 Koch identifies the anthrax bacillus; 1882 Koch finds the cause of tuberculosis|ndb=118564064
-p behring H|1854 Ławice; 1874 Berlin; 1895 Marburg|1890 Diphtheria antitoxin; 1904 Behring founds his works in Marburg|ndb=118654918
-p ehrlich H|1854 Strzelin; 1872 Wrocław; 1878 Berlin; 1899 Frankfurt|1909 Salvarsan|ndb=118529358
+p virchow H|1821 Schivelbein; 1839 Berlin; 1849 Würzburg; 1856 Berlin|1848 Virchow reports on the typhus in Upper Silesia; 1858 Virchow’s Cellular Pathology|ndb=118627198
+p koch H|1843 Clausthal; 1862 Göttingen; 1872 Wollstein; 1880 Berlin; 1883 Alexandria; 1884 Kolkata; 1885 Berlin; 1910 Baden-Baden|1876 Koch identifies the anthrax bacillus; 1882 Koch finds the cause of tuberculosis|ndb=118564064
+p behring H|1854 Hansdorf; 1874 Berlin; 1895 Marburg|1890 Diphtheria antitoxin; 1904 Behring founds his works in Marburg|ndb=118654918
+p ehrlich H|1854 Strehlen; 1872 Breslau; 1878 Berlin; 1899 Frankfurt|1909 Salvarsan|ndb=118529358
 p steiff D|1847 Giengen|1902 Teddy bear|ndb=119330067
 p bentz D|1873 Dresden; 1929 Minden|1908 Paper coffee filter|ndb=133288153
 p paulus F|1868 Zellhausen; 1889 Frankfurt; 1912 Berlin|1893 Käthe Paulus jumps from a balloon|German Patent and Trade Mark Office=https://dpma.de/english/our_office/publications/ingeniouswomen/kaethepaulus/index.html

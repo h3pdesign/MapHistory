@@ -107,9 +107,9 @@
 1|-4.913|41.312|Medina del Campo|b
 1|-8.427|40.207|Coimbra|a u1537
 1|-7.909|38.571|Évora|a u1559
-1|17.034|51.110|Wrocław~Breslau|a t1475
-1|18.654|54.348|Gdańsk~Danzig|a b
-1|18.605|53.011|Toruń~Thorn
+1|17.034|51.110|Breslau|a t1475
+1|18.654|54.348|Danzig|a b
+1|18.605|53.011|Thorn
 1|20.510|54.710|Königsberg|u1544
 1|16.934|52.408|Poznań~Posen|a
 1|23.252|50.717|Zamość|a u1594
@@ -179,5 +179,5 @@
 2|-9.206|38.697|Belém|a
 2|-3.607|40.033|Aranjuez|a
 2|-0.337|51.404|Hampton Court|a
-2|19.682|54.357|Frombork~Frauenburg
+2|19.682|54.357|Frauenburg
 2|21.856|51.323|Kazimierz Dolny|a

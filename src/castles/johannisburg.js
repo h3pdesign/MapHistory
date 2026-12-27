@@ -191,6 +191,7 @@ export const castle=surveyed({
   clear:(x,z)=>{const [p,q]=[(x-X)*A+(z-Z)*B,(z-Z)*A-(x-X)*B];return Math.abs(p)<9&&q>38&&q<66||Math.abs(p)<44&&Math.abs(q)<45},
   level:[strip([-62.7,-66.5],[-61.1,-16.2],-17.8,-2,5),strip([-61.1,-16.2],[-59.8,32.8],-17.8,-2,5),strip([-59.8,32.8],[-58.6,63.4],-17.8,-2,5),[field([-40,-25.5],[26.5,-25.5],[26.5,27],[-26.5,27],[-26.5,-25.5]),.3]],
   look:{wall:[RED,ASHLAR],trim:TRIM,windows:{wide:1.1,high:1.5,every:3.6,story:3.2},dormers:false,parts:[[0,-45,{skip:true}],[-60,0,{skip:true}],[30,78,{skip:true}]]},more,
+  about:['The ground, the ground plan and most roofs come from the official 3D survey of today. Walls, gables, towers and the court are drawn by hand after photographs; small heights and carvings are estimated. The survey does not show the inside.','Gelände, Grundriss und die meisten Dächer stammen aus der amtlichen 3D-Vermessung von heute. Mauern, Giebel, Türme und der Hof sind von Hand nach Fotografien gezeichnet, kleine Höhen und Bildwerke sind geschätzt. Das Innere zeigt die Vermessung nicht.'],
   stages:[[2025,['Today','Heute'],['The second residence of the archbishops of Mainz above the Main, rebuilt after the war.','Die zweite Residenz der Mainzer Erzbischöfe über dem Main, nach dem Krieg wieder aufgebaut.']]],
   home:[[0,12,4],205,18,210],
   sights:[[['From the Main','Vom Main'],[-10,12,10],225,6,210],[['Court','Hof'],[0,8,0],150,48,130],[['Corner tower','Eckturm'],[46,20,40],140,10,95],[['From above','Von oben'],[0,0,0],160,60,210]],

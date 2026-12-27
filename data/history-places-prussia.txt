@@ -6,7 +6,7 @@ PrsNatangia 20.640 54.380 Natangia~Natangen
 PrsSudovia 22.500 54.150 Sudovia · Suwałki region~Sudauen · Region Suwałki
 PrsFrankfurtOder 14.551 52.342 Frankfurt (Oder)
 PrsDanzig 18.653 54.349 Danzig · Gdańsk~Danzig · Gdańsk
-PrsMarienburg 19.028 54.040 Malbork Castle~Marienburg
+PrsMarienburg 19.028 54.040 Marienburg · Malbork
 PrsRudau 20.460 54.872 Rudau · Melnikovo~Rudau · Melnikowo
 PrsVisby 18.299 57.641 Visby
 PrsKustrin 14.643 52.583 Küstrin · Kostrzyn~Küstrin · Kostrzyn

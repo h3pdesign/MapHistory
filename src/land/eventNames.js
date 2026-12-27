@@ -160,7 +160,7 @@ export const eventNames={
   '1147 The Templars take the red cross':'Die Templer nehmen das rote Kreuz an',
   '1187 Battle of Hattin':'Schlacht bei Hattin',
   '1223 Battle of the Kalka River':'Schlacht an der Kalka',
-  '1241 Mongols win at Legnica':'Mongolischer Sieg bei Liegnitz',
+  '1241 Mongols win at Liegnitz':'Mongolischer Sieg bei Liegnitz',
   '1241 Battle of Mohi':'Schlacht bei Muhi',
   '1258 Mongols sack Baghdad':'Die Mongolen zerstören Bagdad',
   '1274 First Mongol attack on Japan':'Erster mongolischer Angriff auf Japan',

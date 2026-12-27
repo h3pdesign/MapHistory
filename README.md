@@ -114,6 +114,7 @@ The **Start** tab or the MapHistory logo returns to the start page. Each section
 | Ships, vehicles and armies | [`#ships`](https://h3pdesign.github.io/MapHistory/#ships) |
 | Civilisations and their technology | [`#civilisations`](https://h3pdesign.github.io/MapHistory/#civilisations) |
 | Science and discoveries | [`#science`](https://h3pdesign.github.io/MapHistory/#science) |
+| Museum of biology: famous animals and the human body | [`#biology`](https://h3pdesign.github.io/MapHistory/#biology) |
 | All models | [`#models`](https://h3pdesign.github.io/MapHistory/#models) |
 | Navies compared, from the Seven Years' War to 1945 | [`#navies`](https://h3pdesign.github.io/MapHistory/#navies) |
 | Armies, land battles and generals compared | [`#armies`](https://h3pdesign.github.io/MapHistory/#armies) |
@@ -150,6 +151,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [History of the World](docs/history-of-the-world.md) | The globe, the timeline, printed map sheets, city plans and the dates of towns |
 | [Historical maps](docs/historical-maps.md) | Every drawn map: contents, sources, licences, limits and how to rebuild it |
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
+| [Museum of biology](docs/biology.md) | Famous animals and the human body: sources, how the models are made, and how to add an animal |
 | [Music](docs/music.md) | The background music of each period and theme, recordings and sources |
 | [Event database and maps](docs/event-database.md) | File formats, and how to add events, regions, maps and campaigns |
 | [Discovering the World](docs/expeditions.md) | The expedition archive, its charts, and the voyages of Cook and Forster |
@@ -187,6 +189,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Wikidata](https://www.wikidata.org) | Houses of the [Christian monastic orders](docs/historical-maps.md#christian-monastic-orders), towns of the [Hanseatic League](docs/historical-maps.md#hanseatic-league), sites of [Malta](docs/historical-maps.md#malta) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikidata](https://www.wikidata.org) | People and dates of the [rulers and family trees](docs/history-of-the-world.md#rulers-and-family-trees) and of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), museums of [art and music](docs/art-and-music.md) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [Wikimedia Commons](https://commons.wikimedia.org) | Portraits in the [family trees](docs/history-of-the-world.md#rulers-and-family-trees), coins and busts of the [consuls and emperors of Rome](docs/historical-maps.md#consuls-and-emperors-of-rome), pictures of [art and music](docs/art-and-music.md), author and licence shown with each | Public domain, CC0, CC BY and CC BY-SA |
+| [BodyParts3D](https://doi.org/10.18908/lsdba.nbdc00837-000), © The Database Center for Life Science | The [human body](docs/biology.md#human-body) in the museum of biology, simplified, also the files in `public/biology/body` | [CC BY-SA 2.1 JP](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en) |
 | [Megaliths of OpenStreetMap](https://doi.org/10.5281/zenodo.23685254) | Megalithic sites in Europe | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the file derived from it |
 | [Megalithic tombs of Ireland](https://doi.org/10.5281/zenodo.25284765), National Monuments Service | Megalithic sites in Ireland | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Dataset after the Atlas of Hillforts](https://doi.org/10.5281/zenodo.23649936) | Hillforts in Britain | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
