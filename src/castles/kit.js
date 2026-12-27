@@ -102,10 +102,63 @@ export function castleKit(seed=7){
     const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx,l=Math.hypot(x,y,z)
     return l<1e-7?null:[x/l,y/l,z/l]
   }
+  // Two faces of different colour in one plane would flicker, as the depth of both is the same. So the later one is moved SPLIT metres
+  // before the other. But masonry stays behind trimmings, windows, paving and roofs, and on an upright face a roof stays behind all.
+  // The faces are kept by plane and place, in squares of PLACE metres.
+  const planes=new Map(),SPLIT=.015,PLACE=24,rank=(kind,up)=>kind===ASHLAR||kind===RUBBLE||kind===PLASTER||kind===BRICK?1:!up&&(kind===TILES||kind===SLATE)?0:2
+  const apartIn=(s,t)=>{const [a,b]=s.split(','),[c,d]=t.split(',');return +b<=+c||+d<=+a}
+  function apart(a,b,c){
+    const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.sqrt(x*x+y*y+z*z)
+    if(l<.16||kind===LEAVES)return 0
+    x/=l;y/=l;z/=l
+    const i=Math.abs(x)>.6?0:Math.abs(y)>.6?1:2,e=(i+1)%3,f=(i+2)%3,d=a[0]*x+a[1]*y+a[2]*z,wise=d*2,cell=Math.round(wise),next=wise>cell?cell+1:cell-1,turn=(i===0?x:i===1?y:z)<0?-1:1,up=Math.abs(y)>.3,low=rank(kind,up)
+    const e0=Math.min(a[e],b[e],c[e]),e1=Math.max(a[e],b[e],c[e]),f0=Math.min(a[f],b[f],c[f]),f1=Math.max(a[f],b[f],c[f]),i0=Math.floor(e0/PLACE),i1=Math.floor(e1/PLACE),j0=Math.floor(f0/PLACE),j1=Math.floor(f1/PLACE)
+    if((i1-i0+1)*(j1-j0+1)>400)return 0
+    const face=((Math.round(x*4)+4)*9+Math.round(y*4)+4)*9+Math.round(z*4)+4,mine={a,b,c,e,f,e0,e1,f0,f1,x,y,z,ink,kind,span,low,move:0},spots=[]
+    const mx=(a[0]+b[0]+c[0])/3,my=(a[1]+b[1]+c[1])/3,mz=(a[2]+b[2]+c[2])/3
+    let to=0,under=0,near
+    for(let p=i0;p<=i1;p++)for(let q=j0;q<=j1;q++){
+      const spot=Math.imul(Math.imul(p,73856093)^Math.imul(q,19349663)^face,83492791)
+      for(let t=0;t<2;t++){
+        const list=planes.get(spot+(t?next:cell)|0);if(!list)continue
+        for(const o of list){
+          if(o.ink===ink&&o.kind===kind||e0>=o.e1-.05||e1<=o.e0+.05||f0>=o.f1-.05||f1<=o.f0+.05)continue
+          // How far the other lies before this one.
+          const by=(o.a[0]-mx)*o.x+(o.a[1]-my)*o.y+(o.a[2]-mz)*o.z
+          if(by<-.1||by>.1||Math.abs(o.x-x)+Math.abs(o.y-y)+Math.abs(o.z-z)>.01||o.span!==span&&o.span&&span&&apartIn(o.span,span)||!meet(mine,o,turn)||!meet(o,mine,turn))continue
+          // Within reach are also faces that this one would come upon where it is moved to.
+          near??=[];near.push(by+o.move)
+          if(by>.008||by<-Math.max(0,o.move)-.008)continue
+          if(low<o.low)under=Math.min(under,by+Math.min(0,o.move)-SPLIT);else to=Math.max(to,by+o.move+SPLIT)
+        }
+      }
+      spots.push(spot+cell|0)
+    }
+    if(under<0||to>0){
+      const way=under<0?-1:1;let go=way<0?under:to
+      for(let t=0;t<4;t++){const met=near.find(o=>Math.abs(o-go)<.008);if(met===undefined)break;go=met+way*SPLIT}
+      mine.move=go
+    }
+    for(const spot of spots){const list=planes.get(spot);if(list)list.push(mine);else planes.set(spot,[mine])}
+    return mine.move?mine:0
+  }
+  // Whether no side of the first triangle parts it from the second, but for a rim.
+  function meet(p,q,turn){
+    const {e,f}=p,r=[p.a,p.b,p.c],o=[q.a,q.b,q.c]
+    for(let i=0;i<3;i++){
+      const u=r[i][e],v=r[i][f],s=r[(i+1)%3][e]-u,t=r[(i+1)%3][f]-v,l=Math.hypot(s,t)*.03
+      let parted=true
+      for(const w of o)if((s*(w[f]-v)-t*(w[e]-u))*turn>=l){parted=false;break}
+      if(parted)return false
+    }
+    return true
+  }
   /** Corners counter-clockwise as seen from outside. t: u and v of each, m: a normal for each, else flat. */
   function tri(a,b,c,t,m){
     const n=m?null:normalOf(a,b,c)
     if(!m&&!n)return
+    const o=part==='solid'?apart(a,b,c):0
+    if(o)[a,b,c]=[a,b,c].map(p=>[p[0]+o.x*o.move,p[1]+o.y*o.move,p[2]+o.z*o.move])
     room(3)
     corner(a,m?m[0]:n,...t[0]);corner(b,m?m[1]:n,...t[1]);corner(c,m?m[2]:n,...t[2])
   }

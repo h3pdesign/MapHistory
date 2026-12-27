@@ -13,7 +13,7 @@ import {groundMaterial,surroundings,heightTexture,skyDome,weather} from './battl
 import {growth} from './battleGrowth.js'
 import {works} from './battleWorks.js'
 import {troops} from './battleTroops.js'
-import {ranks} from './battles/ranks.js'
+import {onBridge,ranks} from './battles/ranks.js'
 import {flyingArrows} from './battleArrows.js'
 import {battleBanners} from './battleBanners.js'
 import {sceneOf,skyOf,airAt} from './battles/scenes.js'
@@ -196,8 +196,8 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   const zoomed=()=>whole/camera.position.distanceTo(controls.target)
   // Troops are drawn far larger than they were. Going nearer, they grow more slowly than the land around them.
   const inPixels=()=>2*camera.position.distanceTo(controls.target)*Math.tan(camera.fov*Math.PI/360)/h
-  const manSize=()=>Math.min(70,(landscape?6:8.5)*zoomed()**.74)*(phone?.9:1)*inPixels()
-  const gunSize=()=>Math.min(190,(landscape?24:28)*zoomed()**.62)*(phone?.85:1)*inPixels()
+  const manSize=()=>Math.min(70,(landscape?6:8.5)*zoomed()**.74)*(phone?.9:1)*(look.men||1)*inPixels()
+  const gunSize=()=>Math.min(190,(landscape?24:28)*zoomed()**.62)*(phone?.85:1)*(look.men||1)*inPixels()
 
   function request(){asked=true;touched=performance.now();if(!frame&&w&&h){last=performance.now();frame=requestAnimationFrame(tick)}}
   function spot([x,y],to){
@@ -247,7 +247,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
       const walking=s.moving&&play.playing()?1:0
       v.pace+=(walking-v.pace)*soft
       const wet=boats&&v.type!=='Ships'&&wetAt(s.place),bows=v.type==='Archers',foot=v.type==='Infantry'||v.type==='Airborne'||bows
-      const shape=v.type==='Ships'?'boats':wet?'boats':v.type==='Armour'?'tanks':v.type==='Cavalry'?s.moving&&!s.fight?'trot':'horse':v.type==='Artillery'?'crew':s.square?'square':modern||bows?'open':look.dress[v.army]?.pikes||old?'block':s.moving&&!s.fight?'column':'line'
+      const shape=v.type==='Ships'?'boats':wet?'boats':v.type==='Armour'?'tanks':v.type==='Cavalry'?s.moving&&!s.fight?'trot':'horse':v.type==='Artillery'?'crew':foot&&onBridge(look.works?.bridge,s.place)?'file':s.square?'square':modern||bows?'open':look.dress[v.army]?.pikes||old?'block':s.moving&&!s.fight?'column':'line'
       const n=wet?4:v.n,places=ranks(shape,n),scale=v.type==='Artillery'?gun/3.1:v.type==='Ships'?man*.95:wet?man*.8:man
       const aim=s.fight&&!wet&&(foot?v.pace<.6:v.type==='Cavalry')?1:0
       v.aim+=(aim-v.aim)*soft
@@ -267,7 +267,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         const pace=Math.max(v.pace,Math.min(1,hurry*2)*(go<1?1:0)),yaw=v.yaw+p[2]
         if(foot&&!wet&&(shape==='square'||shape==='open'||p[0]>=places[0][0]-.3))v.front.push([px,pz,yaw])
         if(!inView)continue
-        const bears=k===(v.type==='Cavalry'?Math.floor(n/2):shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='block'?Math.floor(n/2):-1)&&!modern&&!bows&&!wet&&shape!=='square',flag=foot&&bears&&look.dress[v.army]?.flags!==false
+        const bears=k===(v.type==='Cavalry'?Math.floor(n/2):shape==='line'?Math.ceil(n/3)+5:shape==='column'?3:shape==='file'?4:shape==='block'?Math.floor(n/2):-1)&&!modern&&!bows&&!wet&&shape!=='square',flag=foot&&bears&&look.dress[v.army]?.flags!==false
         if(bears&&banners){const c=Math.cos(yaw),s=Math.sin(yaw),tall=scale*v.seen,a=v.type==='Cavalry'?.05:.1,b=v.type==='Cavalry'?.17:.03;banners.put(i,px+(c*a-s*b)*tall,pz+(s*a+c*b)*tall,tall,v.type==='Cavalry')}
         const pike=look.dress[v.army]?.pikes&&k%8>1&&k%8<7
         const kind=v.type==='Ships'?'ship':wet?'boat':v.type==='Armour'?'tank':v.type==='Cavalry'?'horse'+v.army+(k*5+i)%3:flag?'flag'+v.army:bows?'bow'+v.army:pike&&foot?'pike'+v.army:'foot'+v.army

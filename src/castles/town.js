@@ -82,7 +82,7 @@ export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,ground='#a8a29
   if(!hills)loose(lawn,PLAIN,()=>{for(const a of data.green)if(!clear(...a[0][0])&&!(open&&a[0].some(p=>within(open,...p))))lid(a,y+.01)})
   loose(street,PAVING,()=>{for(const [w,line] of data.streets)for(let i=0;i<line.length-1;i++){
     const [a,b]=[line[i],line[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.5||clear((a[0]+b[0])/2,(a[1]+b[1])/2))continue
-    const u=[(b[0]-a[0])/l*w/2,(b[1]-a[1])/l*w/2],e=.35,p=(q,s,t)=>{const x=q[0]+u[0]*s*e-u[1]*t,z=q[1]+u[1]*s*e+u[0]*t;return [x,at(x,z)+(hills?.16:.004),z]}
+    const u=[(b[0]-a[0])/l*w/2,(b[1]-a[1])/l*w/2],e=.35,p=(q,s,t)=>{const x=q[0]+u[0]*s*e-u[1]*t,z=q[1]+u[1]*s*e+u[0]*t;return [x,at(x,z)+(hills?.3:.004),z]}
     for(let j=0,n=hills?Math.ceil(l/10):1,on=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];j<n;j++){const f=on(j/n),g=on((j+1)/n),s=j?0:-1,t=j<n-1?0:1;k.quad(p(f,s,1),p(g,t,1),p(g,t,-1),p(f,s,-1))}
   }})
   data.houses.forEach(({high,lean,rings},n)=>{
