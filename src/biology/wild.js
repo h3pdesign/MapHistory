@@ -1,4 +1,5 @@
 import {cup,eyes,horn,leaf,orb,topAt,walk} from './creature.js'
+import {SphereGeometry as Knob} from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {beast,features,crest,ear,part,scaled,tone,wave} from './beasts.js'
 
@@ -14,6 +15,22 @@ export function smilodon(){
     eye:[1.068,1.17,.073,.0145,'#c79a2f',{pupil:'round',face:[.8,.08,.6]}],face:{lips:.45,nose:0,cheek:1.2,brow:.8},claws:[4,.045],coat:{size:.018,paint(x,y,z,q){q.lerp(tone('#7d5632'),part(.35,.8,wave(x,y,z,24))*.5*part(.35,.6,y))}},
     extras:[ear([.86,1.26,.095],.09,.1,.35,'#a97f50',{round:2.4,inner:'#d8bd97'}),['head',orb(1.255,1.1,0,.022,.8,.8,1.4),{colour:'#4a2f28'}],['head',horn([[1.18,1.04,.045,.02],[1.2,.93,.047,.017],[1.17,.8,.047,.004]],9,14),{colour:'#f1e8d0',rough:.22,both:true}]],
     stride:{far:.4,quick:.8,lift:.015},actName:['Open the jaws','Maul aufreißen'],act(pose,go,t){pose('jaw',{z:-1.5*go});pose('head',{z:.35*go+sin(t*.9)*.03})}})
+}
+export function cat({tiger=false}={}){
+  const c=tiger?'#c9732c':'#c39a63',white='#efe6d2'
+  return scaled(beast({colour:c,belly:white,fine:150,muscle:.95,face:{lips:.4,nose:0,cheek:1.3,brow:.8},spine:[[-.62,.78,0,.17],[-.25,.74,0,.185],[.15,.74,0,.205],[.45,.8,0,.2,.88]],neck:[[.52,.86,0,.17,.9],[.68,.95,0,.145,.92],[.76,1,0,.135,.95]],
+    head:[[.81,1.03,0,.13,1],[.91,1.02,0,.108,1],[1.02,.965,0,.074,1.08],[1.065,.955,0,.062,1.1]],jaw:[[.86,.94,0,.095,.92],[.98,.895,0,.054],[1.03,.885,0,.043]],
+    fore:[[.44,.72,.14,.125,.75],[.37,.47,.15,.08],[.43,.2,.14,.058],[.49,.055,.14,.064,1.1]],hind:[[-.58,.72,.12,.17,.7],[-.45,.45,.145,.095],[-.7,.25,.13,.047],[-.6,.05,.13,.058,1.1]],tail:[[-.8,.82,0,.045],[-1,.62,0,.036],[-1.2,.42,0,.033],[-1.45,.4,0,.03],[-1.62,.5,0,.02]],
+    eye:[.978,1.05,.062,.0135,'#c2912f',{pupil:'round',face:[.85,.08,.5]}],claws:[4,.03],
+    extras:[ear([.795,1.115,.085],.085,.095,.4,tiger?'#1c1410':'#a87f4e',{round:2.8,inner:'#e2cfae'}),['head',orb(1.122,.985,0,.02,.75,.75,1.4),{colour:'#7a4338',rough:.45}],...tiger?[]:[['tailLow',crest([[-1.54,.45,0,.02],[-1.64,.52,0,.045],[-1.72,.58,0,.008]],.9),{colour:'#3a271a',coat:{kind:'shaggy',size:.012}}]]],
+    coat:{size:.014,paint(x,y,z,q,up){
+      const face=x>.93&&(y<.955&&abs(z)<.075||x>1.02&&y<.965);if(face)q.lerp(tone(white),.85)
+      if(abs(x-.985)<.04&&y>1.05&&y<1.095&&abs(z)>.03)q.lerp(tone(white),.8)
+      if(!tiger)return
+      const head=x>.76,ring=x<-.86,k=ring?sin((x*.8-y*.5)*46):head?sin((y*1.2+abs(z)*1.6-x*.3)*62+sin(x*30)*.8):sin(x*37+sin(y*11+z*4)*1.3+sin(x*7)*1.1)*(.75+.5*wave(x,y,z,9)),leg=y<.5&&!ring
+      const l=leg?sin(y*52+sin(x*14)*1.4)*(.7+.4*wave(x,y,z,12)):k
+      q.lerp(tone('#17100c'),part(leg?.62:head?.5:.32,leg?.8:head?.75:.62,l)*(face?0:head&&x>1?.15:.95)*(leg?part(.06,.14,y)*.85:1)*(up<-.55?.35:1))
+    }},stride:{far:.42,quick:.8,lift:.012},calm:{neck:.07,tail:.25},actName:['Yawn','Gähnen'],act(pose,go,t){pose('jaw',{z:-.95*go});pose('head',{z:.35*go+sin(t*.9)*.03})}}),tiger?1.14:1)
 }
 export function thylacine(){
   return beast({colour:'#b9925f',belly:'#e0caa0',fine:140,spine:[[-.42,.55,0,.105],[-.12,.54,0,.11],[.15,.52,0,.125],[.32,.54,0,.12,.9]],neck:[[.35,.57,0,.1],[.46,.64,0,.08],[.52,.68,0,.075]],
@@ -110,6 +127,18 @@ export function stegosaurus(){
     extras:[...plates,...[[-3.7,.55],[-4.02,.5]].map(([x,l])=>['tailLow',horn([[x,1.7,.06,.055],[x-.18,1.82,.06+l*.55,.045],[x-.36,1.95,.06+l,.006]]),{colour:'#d3c39c',rough:.4,both:true}])],
     coat:{kind:'scale',size:.045,paint(x,y,z,q){q.lerp(tone('#3f4a2c'),part(.15,.7,wave(x,y,z,3.4))*.6)}},stride:{far:.25,quick:.5,lift:.04},calm:{neck:.06,tail:.12},actName:['Swing the tail','Schwanz schlagen'],act(pose,go,t){if(go){pose('tail',{y:sin(t*3.4)*.5*go});pose('tailLow',{y:sin(t*3.4-.7)*.7*go})}}})
 }
+export function ankylosaurus(){
+  const c='#6f6248',spine=[[-1.9,1.5,0,.62,1.35],[-.9,1.5,0,.76,1.5],[.3,1.42,0,.74,1.45],[1.2,1.32,0,.52,1.25]],plate='#8d7c5a',look={colour:plate,rough:.8,coat:{kind:'scale',size:.05},both:true},knob=(bone,x,y,z,r,look2=look)=>[bone,new Knob(1,14,7,0,PI*2,0,PI/2).scale(r*1.15,r*.6,r).rotateX(Math.atan2(z,.75)).rotateZ(.12).translate(x,y,z),look2]
+  const out=[]
+  // Rows of plates over the back, the greatest in the middle, spikes along the flanks.
+  for(let i=0;i<9;i++)for(let j=0;j<4;j++){const x=1.35-i*.4+(j%2)*.2,k=min(1,(x+2.6)/1.2,(1.9-x)/1),w=[1.25,1.35,1.5,1.45,1.35,1.2][min(5,max(0,Math.round((x+2.2)/.7)))],r=.5+.26*max(0,k),a=.16+j*.36,y=1.44+r*cos(a)*.97,z=r*w*sin(a)*.98;out.push(knob(x>.2?'chest':'body',x,y,z,(.17-j*.012)*(.7+.3*k)))}
+  for(let i=0;i<8;i++){const x=1.2-i*.46;out.push([x>.2?'chest':'body',horn([[x,1.3,.86-abs(x+.4)*.13,.13],[x-.06,1.26,1.05-abs(x+.4)*.13,.09],[x-.16,1.25,1.26-abs(x+.4)*.14,.01]],10,8).scale(1,1,1),{...look,both:true}])}
+  for(let i=0;i<5;i++)out.push(knob(i<2?'tail':'tailLow',-2.6-i*.36,1.62-i*.12,.15-i*.018,.12-i*.012))
+  return beast({colour:c,belly:'#a8956d',fine:170,muscle:.8,face:{lips:.3,brow:1.3},spine,neck:[[1.45,1.25,0,.42,1.1],[1.8,1.15,0,.33,1.1],[2,1.1,0,.3,1.15]],head:[[2.1,1.1,0,.29,1.25],[2.35,1.04,0,.25,1.25],[2.62,.92,0,.18,1.2],[2.72,.88,0,.15,1.15]],jaw:[[2.2,.86,0,.2,1.15],[2.5,.76,0,.12,1.2],[2.65,.74,0,.09,1.2]],
+    fore:[[1.05,1.1,.5,.27,.8],[.95,.7,.6,.19],[1.05,.32,.55,.15],[1.15,.11,.55,.17]],hind:[[-1.65,1.25,.52,.4,.75],[-1.4,.8,.62,.24],[-1.72,.36,.57,.16],[-1.58,.12,.57,.18]],tail:[[-2.5,1.4,0,.42,1.1],[-3.3,1.15,0,.26],[-4.1,.95,0,.16],[-4.85,.85,0,.13]],eye:[2.42,1.16,.27,.034,'#a06a24'],claws:[4,.11,'#332c22'],
+    parts:[['tailLow',.05,plate,[-4.95,.85,.17,.22,1.1],[-5.3,.84,.16,.2,1.1]],['head',.04,plate,[2.12,1.28,.26,.1],[1.96,1.36,.4,.05]],['head',.04,plate,[2.18,.95,.33,.09],[2.06,.86,.46,.04]]],
+    extras:out,coat:{kind:'scale',size:.055,paint(x,y,z,q){q.lerp(tone('#463c2a'),part(.1,.7,wave(x,y,z,3.2))*.5*part(.8,1.5,y))}},stride:{far:.24,quick:.55,lift:.03},calm:{neck:.05,tail:.12},actName:['Swing the club','Keule schwingen'],act(pose,go,t){if(go){pose('tail',{y:sin(t*3.6)*.5*go});pose('tailLow',{y:sin(t*3.6-.7)*.65*go})}}})
+}
 export function diplodocus(){
   return beast({colour:'#7d7660',belly:'#b9ae8e',fine:230,spine:[[-2,3.6,0,.9,.85],[-.8,3.55,0,1.15,.95],[.8,3.4,0,1.1,.95],[2,3.35,0,.8,.85]],neck:[[2.4,3.5,0,.62],[4.2,4.1,0,.42],[6.4,4.75,0,.32],[8.4,5.35,0,.24]],head:[[8.55,5.4,0,.24],[8.9,5.28,0,.19],[9.2,5.12,0,.14,1.1]],jaw:[[8.7,5.2,0,.15],[9.12,5.02,0,.09]],
     fore:[[1.85,3,.62,.42,.75],[1.6,2,.74,.27],[1.75,.95,.68,.2],[1.75,.2,.68,.22]],hind:[[-1.85,3.3,.55,.7,.65],[-1.5,2.05,.68,.38],[-1.95,.95,.62,.24],[-1.8,.2,.62,.26]],tail:[[-2.9,3.75,0,.62],[-5.5,3.4,0,.36],[-8.5,2.7,0,.17],[-11.5,2.2,0,.075],[-14.2,2.1,0,.03]],eye:[8.86,5.4,.17,.035],claws:[3,.16,'#3a3428'],
@@ -146,6 +175,19 @@ export function tyrannosaurus(){
     extras:[...teeth('head',row(12,3.55,4.52,4.09,4.0,.27,.11,.15,1)),...teeth('jaw',row(10,3.6,4.35,4.0,3.88,.17,.09,.12,-1)),claw('armLow',2.44,2.34,.45,.12),claw('armLow',2.44,2.32,.56,.12),['jaw',orb(3.8,3.98,0,.12,3,.35,.9),{colour:'#a5564e',rough:.4}]],
     coat:{kind:'scale',size:.06,paint(x,y,z,q){q.lerp(tone('#3a2f20'),part(-.1,.6,sin(x*3.4+sin(y*2.4)*1.2))*.55*part(2.6,3.6,y))}},
     actName:['Roar','Brüllen'],act(pose,go,t){pose('jaw',{z:-.72*go-.04});pose('head',{z:.32*go+sin(t*18)*.012*go});pose('neck',{z:.12*go,y:sin(t*.45)*.1})}})
+}
+export function velociraptor(){
+  const c='#7a5a3c',quill=(bone,at,l,h,along,up,colour)=>[bone,leaf([[0,-h*.25],[l*.4,-h*.5],[l*.88,-h*.32],[l,0],[l*.88,h*.32],[l*.4,h*.5],[0,h*.25],[0,-h*.25]],at,along,up,h*.09),{colour,both:true,coat:{kind:'feather',size:.006}}]
+  return biped({colour:c,belly:'#d9c4a0',fine:170,spine:[[-.06,.5,0,.088,.85],[.08,.5,0,.095,.88],[.2,.54,0,.075,.82]],neck:[[.23,.57,0,.058],[.3,.66,0,.04],[.335,.73,0,.036]],head:[[.35,.765,0,.041,.85],[.4,.76,0,.031,.8],[.46,.745,0,.02,.75],[.505,.737,0,.0155,.8]],jaw:[[.365,.73,0,.026,.8],[.44,.715,0,.013],[.49,.712,0,.009]],
+    arm:[[.22,.5,.055,.027],[.16,.43,.085,.017],[.25,.4,.095,.012],[.29,.385,.095,.009]],leg:[[-.05,.47,.055,.08,.65],[.03,.32,.07,.042,.8],[-.09,.17,.065,.018],[-.045,.025,.065,.016]],tail:[[-.15,.515,0,.066,.8],[-.36,.525,0,.034],[-.64,.545,0,.018],[-.98,.57,0,.007]],
+    toes:.085,eye:[.392,.777,.024,.0085,'#d59a2a',{pupil:'round',face:[.5,.1,.8]}],quick:1.1,far:.5,arms:.35,face:{mouth:.7,lips:.6,brow:.9},
+    extras:[...Array.from({length:9},(_,i)=>quill('armLow',[.17+i*.0125,.427-i*.0045,.1],.13-abs(i-5)*.007,.024,[-1,-.42-i*.05,.12],[-.4,1,0],i%2?'#5b3f2a':'#6d4d34')),...[0,1,2].map(i=>claw('armLow',.285,.385-i*.004,.085+i*.01,.026)),
+      ...Array.from({length:12},(_,i)=>quill('tailEnd',[-.68-i*.026,.548+i*.0025,.006],.12,.026,[-1,.03,.55-i*.03],[0,1,.1],i%3?'#5b3f2a':'#e0d0b0')).flatMap(([b,g,l])=>[[b,g.rotateX(0),l]]),
+      // The sickle claw, held off the ground.
+      ['legFoot',horn([[-.02,.045,.047,.011],[.012,.072,.045,.0105],[.044,.07,.045,.0075],[.058,.04,.045,.001]],9,12),{colour:'#1d1814',rough:.35}],
+      ...Array.from({length:5},(_,i)=>['head',leaf([[0,-.006],[.05,-.008],[.075,0],[.05,.008],[0,.006],[0,-.006]],[.36-i*.012,.803-i*.004,0],[-1,.75-i*.16,0],[0,0,1],.002),{colour:'#9c3f28',coat:{kind:'feather',size:.005}}])],
+    coat:{kind:'feather',size:.0075,deep:.8,paint(x,y,z,q){q.lerp(tone('#3d2a1c'),part(.1,.7,sin(x*46+sin(y*22)*1.2))*.5*part(.44,.52,y)*part(.34,.2,x));q.lerp(tone('#a58a68'),.7*part(.41,.47,x)*part(.7,.72,y));if(y<.15)q.lerp(tone('#8a7a52'),part(.17,.13,y))}},
+    actName:['Strike with the claw','Mit der Kralle zuschlagen'],act(pose,go,t){pose('jaw',{z:-.45*go-.03});if(go){pose('legR',{z:.9*go});pose('legLowR',{z:-.5*go});pose('legFootR',{z:.5*go*(1+sin(t*9)*.4)});for(const s of ['L','R'])pose('arm'+s,{z:.4*go+sin(t*9)*.15*go})}}})
 }
 export function iguanodon(){
   return biped({colour:'#66714a',belly:'#b9b084',spine:[[-.2,2.4,0,.66,.85],[.7,2.4,0,.74,.9],[1.6,2.45,0,.5,.8]],neck:[[1.8,2.5,0,.42],[2.4,2.85,0,.27],[2.65,3.05,0,.23]],head:[[2.75,3.1,0,.24,.8],[3.1,3,0,.19,.75],[3.55,2.8,0,.13,.9],[3.66,2.75,0,.12]],face:{mouth:.8,lips:.3},jaw:[[2.9,2.85,0,.16],[3.45,2.62,0,.075]],
@@ -223,6 +265,13 @@ export function pteranodon(){
     extras:[...eyes('head',.9,.31,.055,.018,'#a5641a'),['head',horn([[.95,.27,0,.06],[1.35,.18,0,.032],[1.85,.06,0,.004]],12,20).scale(1,1,.6),{colour:'#c9a35c',rough:.45}],['jaw',horn([[.88,.2,0,.045],[1.3,.1,0,.022],[1.72,.01,0,.003]],12,16).scale(1,1,.6),{colour:'#b8904c',rough:.45}],['head',horn([[.85,.33,0,.07],[.5,.56,0,.055],[.05,.82,0,.01]],12,20).scale(1,1,.35),{colour:'#c2502f',rough:.5}],
       ['wing',leaf([[.02,.0],[-.16,.8],[-.75,.8],[-.98,.12],[-.7,-.05],[0,-.02],[.02,0]],[.18,.07,.14],[1,0,0],[0,.06,1],.012),{colour:'#a98a68',rough:.6}],['wingOut',leaf([[.0,0],[.2,.6],[.02,1.3],[-.45,2.35],[-.62,1.6],[-.68,.75],[-.76,0],[0,0]],[.02,.115,.94],[1,0,0],[0,0,1],.01),{colour:'#a98a68',rough:.6}],['wingOut',horn([[.2,.12,1.5,.035],[.05,.12,2.3,.022],[-.42,.115,3.28,.005]],8,20),{colour:'#8a7358'}]],coat:{kind:'fur',size:.02,deep:.5}})
 }
+export function quetzalcoatlus(){
+  const c='#a08b70',skin='#c9b08a'
+  return flyer({colour:c,belly:'#ece2cc',fine:170,height:0,quick:.32,wide:.38,body:[[-.75,0,0,.13],[-.2,0,0,.27],[.35,.03,0,.27]],neck:[[.5,.08,0,.17],[1.3,.3,0,.12],[2.1,.5,0,.11],[2.6,.58,0,.115]],head:[[2.72,.6,0,.15,.7],[3.05,.57,0,.12,.6],[3.35,.5,0,.085,.55]],arm:[[.32,.08,.22,.12],[.05,.17,1.5,.085],[.4,.17,2.55,.065]],
+    legs:[['tail',.08,c,[-.75,-.03,.12,.1],[-1.2,-.08,.26,.06],[-1.85,-.08,.32,.035],[-2.1,-.1,.34,.03]]],
+    extras:[...eyes('head',2.98,.64,.075,.026,'#b97a22',{pupil:'round'}),['head',horn([[3.1,.57,0,.105],[3.9,.4,0,.06],[4.95,.16,0,.006]],14,24).scale(1,1,.55),{colour:'#d8c08a',rough:.45}],['jaw',horn([[2.95,.48,0,.075],[3.8,.29,0,.04],[4.75,.09,0,.005]],14,20).scale(1,1,.55),{colour:'#c7ab74',rough:.45}],['head',leaf([[0,0],[-.1,.26],[-.42,.36],[-.62,.22],[-.3,.02],[0,0]],[3.12,.66,0],[1,-.1,0],[0,1,0],.05),{colour:'#b9482c',rough:.6}],
+      ['wing',leaf([[.02,0],[-.2,1.3],[-.95,1.35],[-1.75,.3],[-1.2,-.02],[-.5,-.05],[.02,0]],[.32,.09,.22],[1,0,0],[0,.06,1],.02),{colour:skin,rough:.6}],['wingOut',leaf([[0,0],[.36,1.02],[.12,2.1],[-.6,3.9],[-.95,2.6],[-1.1,1.2],[-1.2,0],[0,0]],[.05,.165,1.49],[1,0,0],[0,0,1],.016),{colour:skin,rough:.6}],['wingOut',horn([[.4,.17,2.5,.065],[.16,.17,3.7,.042],[-.55,.165,5.45,.008]],10,24),{colour:c}],...[0,1,2].map(i=>claw('wingOut',.44,.15,2.5+i*.07,.11))],coat:{kind:'fur',size:.03,deep:.8,paint(x,y,z,q){if(x>.6&&x<2.6)q.lerp(tone('#6f5a44'),part(.1,.8,sin(x*11))*.35)}}})
+}
 export function archaeopteryx(){
   const quill=(n,l0,l1,z0,z1,x0)=>Array.from({length:n},(_,i)=>{const u=i/(n-1),l=l0+(l1-l0)*u;return [z0+(z1-z0)*u,l,x0]})
   return flyer({colour:'#2b2a30',belly:'#4a4650',fine:130,height:0,quick:1.9,wide:.75,body:[[-.09,0,0,.022],[-.02,0,0,.035],[.05,.01,0,.034]],neck:[[.07,.02,0,.022],[.105,.045,0,.0155],[.12,.062,0,.0145]],head:[[.13,.07,0,.018,.85],[.15,.068,0,.0125,.8],[.172,.06,0,.007,.8]],arm:[[.045,.012,.03,.012],[.02,.018,.085,.008],[.055,.018,.14,.006]],
@@ -259,6 +308,21 @@ export function spermWhale({white=true}={}){
       // Old harpoons in his back.
       ...white?[[1.6,.35,.2],[.4,-.3,.35],[2.6,.1,-.15]].map(([x,z,l])=>['body',horn([[x,1.35,z,.03],[x-.35,1.95,z*1.3+l*.4,.025],[x-.6,2.3,z*1.6+l,.02]],7,6),{colour:'#4a3a2c'}]):[]],
     coat:{size:.14,deep:3,paint(x,y,z,q){if(white){q.lerp(tone('#8d8a82'),part(.35,.8,wave(x,y,z,1.7))*.45);q.lerp(tone('#6b6862'),part(.9,.98,sin(x*2.3+y*3.7+sin(y*2.1+x*.7)*2.4+sin(z*3)*2)*part(-.1,.4,wave(x,y,z,.9)))*.55)}}},actName:['Open the jaw','Maul öffnen'],act(pose,go){pose('jaw',{z:-.6*go})}})
+}
+export function orca(){
+  const c='#15171a',w='#eef0ee'
+  return swimmer({colour:c,fine:190,up:true,quick:.3,wide:.14,height:0,body:[[3.75,.0,0,.3,1],[3.3,.05,0,.56,.98],[2.3,.05,0,.86,.95],[.8,.05,0,1.0,.95],[-.8,.08,0,.86,.9],[-2.3,.12,0,.5,.8],[-3.4,.14,0,.23,.7],[-3.8,.14,0,.17,.8]],jaw:[[2.75,-.34,0,.42,1.05],[3.4,-.28,0,.25,1.15],[3.75,-.2,0,.17,1.2]],eye:[3.02,.02,.6,.032],fins:{fin:['body',1.9,-.45,.7]},
+    cuts:[['jaw',.02,'#3a2a28',[2.75,-.16,.66,.018],[3.2,-.2,.52,.022],[3.7,-.13,.3,.022],[4.02,-.1,0,.022]]],
+    extras:[['fin',leaf([[.38,0],[.42,.7],[.1,1.35],[-.38,1.42],[-.6,.8],[-.42,0],[.38,0]],[1.9,-.5,.68],[1,0,0],[0,-.45,1],.09),{colour:c,coat:{kind:'wet',size:.1}}],['body',leaf([[.52,0],[.16,.9],[-.12,1.75],[-.24,1.7],[-.3,.8],[-.5,0],[.52,0]],[.35,.95,0],[1,-.02,0],[0,1,0],.09),{colour:c,coat:{kind:'wet',size:.1}}],fluke(-3.75,.14,1.25,c),
+      ...teeth('jaw',Array.from({length:8},(_,i)=>[3.72-i*.1,-.15-i*.006,.16+i*.045,.075,-1]))],
+    coat:{size:.09,paint(x,y,z,q){
+      // The white of the chin, the belly with its two arms, and the patch behind the eye. A grey saddle lies behind the fin.
+      const side=abs(z),low=y<-.42+.2*part(2.4,3.6,x)+(x>-1.9&&x<-.4?.62*part(.75,.0,abs(x+1.15+(y+.4)*.9)):0)
+      if(low&&x>-2.6&&(side<.5||x>2.6||x<-.3))q.lerp(tone(w),.97)
+      if(x>2.7&&y<-.2+.03*(x-2.7))q.lerp(tone(w),.97)
+      if(Math.hypot((x-2.62-(y-.28)*.5)/.36,(y-.27)/.13)<1&&side>.35)q.lerp(tone(w),.97)
+      if(y>.62&&x<-.2&&x>-1.25)q.lerp(tone('#8d9296'),part(.62,.76,y)*part(-1.25,-1,x)*part(-.2,-.4,x)*.75)
+    }},actName:['Open the mouth','Maul öffnen'],act(pose,go){pose('jaw',{z:-.42*go})}})
 }
 export function megalodon(){
   const c='#5f6a72'
