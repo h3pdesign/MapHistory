@@ -49,7 +49,7 @@ export function battleSound({year,sea=false}){
       for(let k=0;k<count;k++)gunSound.play({cal:cal*(.92+Math.random()*.16),black,far:metres,pan,loud:.85/Math.sqrt(count),delay:count>1?(k+Math.random()*.6)/count*over:0})
     },
     /** Muskets and rifles of one fight. */
-    muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({far:metres,pan,loud:.3})},
+    muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({year,far:metres,pan,loud:.5})},
     /**
      * The engine or sails of what is nearest to the ear: one aircraft, one ship and one tank at a time. place names which of them, id the vehicle, drive() gives what moves it
      * (src/motors.js), tune is above 1 while it comes closer. Without an id nothing is near.

@@ -91,8 +91,8 @@ t|2|1901|||Église Saint-Joseph|Josefskirche|at:7.712368,48.580375,1004
 x|2|1841|||Gare de Koenigshoffen||l:7.71055,48.58231
 t|2|1905|||Chapelle du Diaconat de Strasbourg||at:7.743917,48.576762,3320
 t|2|1882|||Église méthodiste de Sion||at:7.74257,48.581427,219
-x|2|1846|||Ancienne Gare de Strasbourg 1846-1883||l:7.74292,48.58569
-t|2|1834|||Synagogue de la rue Sainte Hélène||at:7.745137,48.582328,4009
+x|2|1852|1974||Ancienne Gare de Strasbourg||l:7.74292,48.58569
+t|2|1834|1898||Synagogue de la rue Sainte Hélène||at:7.745137,48.582328,4009
 x|2|1841|||Pont Saint-Thomas||l:7.74496,48.57900
 t|2|1855|||Chapelle de la Toussaint||at:7.745362,48.58738,398
 s|2|1968|||Stadium Emile-Stahl||at:7.780462,48.579559,724

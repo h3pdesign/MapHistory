@@ -5,7 +5,7 @@ import {mix,move,pivot,slinger,solve,span,thrower} from './motion.js'
 const {iron,bronze,oak,dark,stone,rope,black}=looks,horn=['#b9a27a','wood'],sinew=['#d8c9a4','fur'],hide=['#7a5a3c','leather'],flax=['#cfc3a0','cloth'],ash=['#a07a4c','wood'],pine=['#b08a58','wood'],red=['#8c2f22','paint'],fletch=['#a8452f','paint']
 
 /** What several of the engines share. The last value is the wood of the frame. */
-function machine(k,p,oak=looks.oak){
+export function machine(k,p,oak=looks.oak){
   const {at,frame,box,bar,ring,tube,loft}=k,{crisp,sheet,hex,brick,crown}=p.kit
   const way=(a,b)=>b.map((q,i)=>q-a[i]),between=(a,b,f)=>a.map((q,i)=>q+(b[i]-q)*f)
   /** A squared timber from a to b, h high and w wide, its edges taken off. At parts of its length sit bands of iron and pegs of wood. */

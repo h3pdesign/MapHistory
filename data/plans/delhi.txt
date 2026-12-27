@@ -86,4 +86,4 @@ x|1|2026|||Sarai Kale Khan RRTS station||l:77.25722,28.58876
 o|2|1921|||Ajmal Khan Park||at:77.19703,28.653484,94542
 n|2|1808|||Lothian Cemetery||l:77.23622,28.66127
 n|2|1857|||Nicholson Cemetery||l:77.22519,28.66919
-x|2|1972|||Hall of Nations||at:77.243807,28.618727,10436
+x|2|1972|2017||Hall of Nations||at:77.243807,28.618727,10436
