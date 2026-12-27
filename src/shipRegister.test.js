@@ -6,6 +6,9 @@ import {gunBadge,gunBand} from './shipGuns.js'
 import {listed,shipsOf,vessels,flies} from './ships.js'
 import {sectionOf} from './links.js'
 import {voyageModel} from './voyageModels.js'
+import {landModels} from './land/register.js'
+import {planeModels} from './airRegister.js'
+import {wonderGroups,wonders} from './wonderWeapons.js'
 
 const read=name=>JSON.parse(readFileSync(new URL('../public/ships/'+name,import.meta.url),'utf8'))
 const index=read('index.json'),{ships,classes,battles:sources}=read('details.json'),models=read('models.json')
@@ -135,4 +138,15 @@ test('ships that were never finished or only planned are marked',()=>{
   for(const s of marked)assert.ok(s.b===1||s.b===2,s.id)
   for(const id of ['graf-zeppelin','seydlitz-1939','lutzow-1939'])assert.equal(index.find(s=>s.id===id).b,1,id)
   for(const id of ['bismarck','titanic','iowa'])assert.equal(index.find(s=>s.id===id).b,undefined,id)
+})
+
+test('the Wunderwaffen stand in the group that their mark names',()=>{
+  const all=new Map([...index,...landModels,...planeModels].map(s=>[s.id,s]))
+  wonderGroups.forEach(([,ids],i)=>{for(const id of ids)assert.equal(all.get(id)?.b||0,Math.max(0,i-1),id)})
+  assert.ok([...wonders].every(id=>all.has(id)))
+  assert.equal(wonders.size,wonderGroups.flatMap(g=>g[1]).length)
+})
+test('the packing for the Apple TV can read the parts of the register',()=>{
+  const line=readFileSync(new URL('./shipRegister.js',import.meta.url),'utf8').match(/^const parts=(\{ships:.*\})$/m)
+  assert.ok(Function('kinds','return '+line[1])({tank:[]}).units,'scripts/tv-collections.mjs knows only kinds in this line')
 })

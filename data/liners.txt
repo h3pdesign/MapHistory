@@ -56,6 +56,9 @@
 @ushmm https://encyclopedia.ushmm.org/content/en/article/voyage-of-the-st-louis United States Holocaust Memorial Museum, Voyage of the St. Louis
 @noble https://noblemaritime.org/andrea-doria-home Noble Maritime Collection, Andrea Doria
 @ssr https://www.stoomschiprotterdam.nl/en/historie/ ss Rotterdam, history of the ship
+@u-giants https://thegreatoceanliners.com/extras/intended-giants-of-the-seas/ The Great Ocean Liners, Intended Giants of the Seas
+@u-oce https://oceanlinersblog.wordpress.com/2017/10/16/the-ships-that-never-sailed-part-1/ The ships that never sailed, part 1
+@u-vat https://www.trains-worldexpresses.com/webships/200/208.htm Trains and ships of the world, Vaterland of 1940
 
 = liner:sirius-1838 | liner | britain | 1838 | 1838
 name Sirius | Sirius
@@ -1470,3 +1473,41 @@ from o-qm2
 2000-11-06 | Ordered by Cunard | Von Cunard bestellt
 2004-01-08 | Christened by Queen Elizabeth II | Von Königin Elisabeth II. getauft
 2004-01-12 | First voyage from Southampton to Fort Lauderdale | Erste Fahrt von Southampton nach Fort Lauderdale
+
+= liner:oceanic-1928 | liner | britain | 1928 | 1928
+name Oceanic | Oceanic
+type Express liner, never finished | Schnelldampfer, nie fertiggestellt
+size 307.8 x 36.6
+state begun
+built 1928 | Belfast, Harland & Wolff | Belfast, Harland & Wolff
+form bow=sharp free=12 stern=cruiser sheer=3 funnels=64:22:9,49:22:9,34:22:9 oval=.6 livery=whitestar masts=20p:50,84p:50 tiers=9-83:1:1:16,15-81:1:1:18,20-79:1:.96:18,26-76:1:.86:14 boats=14:3 fore=84 derricks=0 flag=none port=Liverpool
+rig Diesel engines with electric drive | Dieselmotoren mit elektrischem Antrieb
+crew 2,808 passengers | 2808 Fahrgäste
+fate Work stopped in 1929, the steel went into the Britannic | Bau 1929 eingestellt, der Stahl ging in die Britannic
+en The White Star Line wanted the first ship longer than 1,000 feet. The keel was laid at Belfast in June 1928, but the owner of the line was running out of money and the yard could not agree on the engines. The smaller Britannic grew out of the plan, with the same low, broad funnels.
+de Die White Star Line wollte das erste Schiff mit mehr als 1.000 Fuß Länge. Im Juni 1928 lag in Belfast der Kiel, doch dem Eigner der Reederei ging das Geld aus, und über die Maschinen wurde man sich nicht einig. Aus dem Plan entstand die kleinere Britannic mit den gleichen niedrigen, breiten Schornsteinen.
+look Length, three low funnels and their colours are published. The beam of 36.6 m, the decks and the masts are estimated. | Länge, drei niedrige Schornsteine und ihre Farben sind veröffentlicht. Die Breite von 36,6 m, die Decks und die Masten sind geschätzt.
+unsure part
+from u-giants
+1928-06-18 | Ordered | Bestellt
+1928-06-28 | @laid-at Belfast
+1929 | Work stopped | Bau eingestellt | u-oce
+
+= liner:vaterland-1940 | liner | germany | 1940 | 1943
+name Vaterland | Vaterland
+type Passenger liner, never finished | Passagierschiff, nie fertiggestellt
+size 251 x 30
+state begun
+built 1940 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+form bow=sharp free=12 stern=cruiser sheer=3.4 funnels=57:13:12,42:13:12 rake=.12 oval=.6 livery=hapag masts=22p:42,82p:46 tiers=10-82:1:1:16,16-80:1:1:18,21-78:1:.96:16,27-74:1:.84:14 boats=12:3 fore=80 derricks=1 flag=none port=Hamburg
+rig Steam turbines with electric drive, two screws, 23.5 knots | Dampfturbinen mit elektrischem Antrieb, zwei Schrauben, 23,5 Knoten
+crew 1,220 passengers | 1220 Fahrgäste
+fate Burnt out in an air raid in July 1943, broken up in 1948 | Im Juli 1943 bei einem Luftangriff ausgebrannt, 1948 abgebrochen
+en The Hamburg America Line planned three new ships of 41,000 tons for the run to New York. The first was launched in 1940, in the middle of the war, only to free the slip. She served as a store until bombs set her on fire during the great raids on Hamburg.
+de Die Hapag plante drei neue Schiffe von 41.000 Tonnen für die Fahrt nach New York. Das erste lief 1940 mitten im Krieg vom Stapel, nur um die Helling frei zu machen. Es diente als Lager, bis Bomben es während der großen Angriffe auf Hamburg in Brand setzten.
+look Length, the two short funnels and their colours are published. The beam of 30 m, the decks and the masts are estimated. | Länge, die beiden kurzen Schornsteine und ihre Farben sind veröffentlicht. Die Breite von 30 m, die Decks und die Masten sind geschätzt.
+unsure part
+from u-vat
+1940 | @launch-at Hamburg
+1943-07-25 | Burnt out in an air raid | Bei einem Luftangriff ausgebrannt
+1948 | @scrap

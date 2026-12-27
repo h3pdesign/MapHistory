@@ -23,8 +23,8 @@ const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list
 export const isSteel=kind=>kind in steel
 /** One class by its name, for others derived from it. */
 export const classOf=kind=>steel[kind]
-/** Adds classes that no battle has, see src/famousCraft.js. */
-export const enrol=list=>{Object.assign(steel,list)}
+/** Adds classes that no battle has, see src/famousCraft.js and src/unbuiltClasses.js, with the measures of their guns. modern: their boats are motor boats. */
+export const enrol=(list,guns={},modern=[])=>{Object.assign(steel,list);Object.assign(gunTypes,guns);for(const name of modern)late.add(steel[name])}
 /** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
 export const craft={}
 const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War
