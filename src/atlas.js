@@ -658,7 +658,7 @@ export function createAtlas(){
     const layer=blend&&drawn[selectedChart],view={projection,globe,lon,lat,tilt,turned,w,h,surface:Boolean(paint),alpha:blend,years:historical?chronicle.years():null,noRoutes:historical&&chronicle.noRoutes(),noRoads:historical&&chronicle.noRoads(),europeRoads:Boolean(chronicle?.europeRoads()),rails:historical&&chronicle.rails(),ice:historical?chronicle.ice():tripIce.years(),faiths:historical&&chronicle.faiths(),noSmall:historical&&chronicle.noSmall(),noSagas:historical&&chronicle.noSagas(),opened:historical&&chronicle.route()?.place,theme:layer?charts[selectedChart]:null,marks:[],towns:[],spots:[]}
     if(layer&&lat>50)view.islands=islands(view,draw)
     // Close to a city its own plan stands for rivers and roads of the wider maps.
-    if(historical&&layer){view.city=ground.here(view);view.covers=ground.covers(view)}
+    if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
     if(historical)chronicle.offerStages(layer?ground.nearest(view):null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
@@ -697,7 +697,7 @@ export function createAtlas(){
       if(paint&&zoom>1.8&&(layer||blend<.3)){
         ctx.save()
         if(layer&&charts[selectedChart].rivers)outside(ctx,charts[selectedChart].rivers,view)
-        if(view.city)outside(ctx,view.city.box,view)
+        if(view.plan?.detail===1)outside(ctx,view.plan.city.box,view)
         streams(ctx,view)
         ctx.restore()
       }
