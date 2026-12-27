@@ -1,5 +1,7 @@
 import {dice} from './kit.js'
 import {bell,mix} from './garment.js'
+import {named} from '../partMarks.js'
+horse=named('horse',horse)
 
 // The horses of the riders with their saddle, cloth and bridle; sizes in metres. The withers stand at 1.5 m.
 const bronze=['#b98a43','metal'],brass=['#d0a545','metal'],steel=['#aeb4b8','metal'],black=['#1b1b1d','leather'],hide=['#5b3a20','leather'],cloth=c=>Array.isArray(c)?c:[c,'cloth'],TAU=Math.PI*2
