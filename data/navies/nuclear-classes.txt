@@ -133,7 +133,7 @@ Sargo (SSN-583) | mare | 1957-10-10 | 1958-10-01 | struck 1988-04
 Seadragon (SSN-584) | ports | 1958-08-16 | 1959-12-05 | struck 1986-04
 
 = submarine | halibut587 | Missile submarine Halibut | Raketen-U-Boot Halibut | 106.7 x 9.0 | 111 | hali
-rig One nuclear reactor, steam turbines on two shafts. Five Regulus serve in a hangar in the bow | Ein Kernreaktor, Dampfturbinen auf zwei Wellen. Fünf Marschflugkörper Regulus in einem Hangar im Bug
+rig One nuclear reactor, steam turbines on two shafts. Five Regulus cruise missiles in a hangar in the bow | Ein Kernreaktor, Dampfturbinen auf zwei Wellen. Fünf Marschflugkörper Regulus in einem Hangar im Bug
 arms 6x21in tt
 ? The only nuclear submarine for the Regulus, a missile like a small jet that had to be rolled out and started on the surface. When Polaris took over, the large hangar made her the boat for secret work: she found a sunken Soviet submarine in the Pacific and tapped a Soviet cable in the Sea of Okhotsk. | Das einzige Atom-U-Boot für die Regulus, eine Rakete wie ein kleines Düsenflugzeug, die an der Oberfläche herausgerollt und gestartet werden musste. Als Polaris sie ablöste, machte der große Hangar die Halibut zum Boot für geheime Aufträge: Sie fand ein gesunkenes sowjetisches U-Boot im Pazifik und zapfte im Ochotskischen Meer ein sowjetisches Kabel an.
 Halibut (SSGN-587) | mare | 1959-01-09 | 1960-01-04 | struck 1986-04
@@ -267,7 +267,7 @@ Honolulu (SSN-718) | nn | 1983-09-24 | 1985-07-06 | struck 2007-11
 = submarine | losangeles719 | Los Angeles-class attack submarine with missile tubes | Jagd-U-Boot der Los-Angeles-Klasse mit Raketenschächten | 109.7 x 10.1 | 141 | losa
 rig One S6G nuclear reactor, steam turbines on one shaft. Twelve upright tubes for Tomahawk missiles in the bow | Ein Kernreaktor S6G, Dampfturbinen auf einer Welle. Zwölf senkrechte Schächte für Tomahawk im Bug
 arms 4x21in tt
-? From the Providence on, twelve upright tubes in the bow carry serve so that all torpedo tubes stay free. On 19 January 1991 the Louisville fired the first serve that a submarine used in war. | Ab der Providence nehmen zwölf senkrechte Schächte im Bug die Marschflugkörper auf, sodass alle Torpedorohre frei bleiben. Am 19. Januar 1991 schoss die Louisville den ersten Marschflugkörper ab, den ein U-Boot im Krieg einsetzte.
+? From the Providence on, twelve upright tubes in the bow carry cruise missiles, so that all torpedo tubes stay free. On 19 January 1991 the Louisville fired the first cruise missile that a submarine used in war. | Ab der Providence nehmen zwölf senkrechte Schächte im Bug die Marschflugkörper auf, sodass alle Torpedorohre frei bleiben. Am 19. Januar 1991 schoss die Louisville den ersten Marschflugkörper ab, den ein U-Boot im Krieg einsetzte.
 Providence (SSN-719) | eb | 1984-08-04 | 1985-07-27 |
 Pittsburgh (SSN-720) | eb | 1984-12-08 | 1985-11-23 | struck 2020-04
 Chicago (SSN-721) | nn | 1984-10-13 | 1986-09-27 |
@@ -409,10 +409,10 @@ Francis Scott Key (SSBN-657) | eb | 1966-04-23 | 1966-12-03 | struck 1993-09
 Mariano G. Vallejo (SSBN-658) | mare | 1965-10-23 | 1966-12-16 | struck 1995-03
 Will Rogers (SSBN-659) | eb | 1966-07-21 | 1967-04-01 | struck 1993-04
 
-= submarine | ohio726 | Ohio-class submarine, rebuilt for serve | U-Boot der Ohio-Klasse, umgebaut für Marschflugkörper | 170.7 x 12.8 | 163 | ohio
+= submarine | ohio726 | Ohio-class submarine, rebuilt for cruise missiles | U-Boot der Ohio-Klasse, umgebaut für Marschflugkörper | 170.7 x 12.8 | 163 | ohio
 rig One S8G nuclear reactor, steam turbines on one shaft. First 24 Trident missiles, since the refit up to 154 Tomahawk | Ein Kernreaktor S8G, Dampfturbinen auf einer Welle. Zuerst 24 Trident-Raketen, seit dem Umbau bis zu 154 Tomahawk
 arms 4x21in tt
-? The first four boats of the class lost their nuclear missiles by treaty and were rebuilt from 2002 on. Each of 22 shafts holds seven serve two serve as locks for divers. The Florida first fired hers in war in March 2011, against Libya. | Die ersten vier Boote der Klasse gaben nach einem Vertrag ihre Atomraketen ab und wurden ab 2002 umgebaut. In 22 Schächten stehen je sieben Marschflugkörper, zwei dienen Tauchern als Schleuse. Die Florida setzte ihre im März 2011 gegen Libyen erstmals im Krieg ein.
+? The first four boats of the class lost their nuclear missiles by treaty and were rebuilt from 2002 on. Each of 22 shafts holds seven cruise missiles, two serve as locks for divers. The Florida first fired hers in war in March 2011, against Libya. | Die ersten vier Boote der Klasse gaben nach einem Vertrag ihre Atomraketen ab und wurden ab 2002 umgebaut. In 22 Schächten stehen je sieben Marschflugkörper, zwei dienen Tauchern als Schleuse. Die Florida setzte ihre im März 2011 gegen Libyen erstmals im Krieg ein.
 Ohio (SSGN-726) | eb | 1979-04-07 | 1981-11-11 | serve
 Michigan (SSGN-727) | eb | 1980-04-26 | 1982-09-11 | serve
 Florida (SSGN-728) | eb | 1981-11-14 | 1983-06-18 | serve

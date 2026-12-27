@@ -154,7 +154,7 @@ for(const [name,[en,de]] of Object.entries(vessels)){
   e.done=true
   const list=(voyages.get(name)||[]).sort((a,b)=>a[1]-b[1]),model=e.model?{model:'battle',kind:e.model[0]}:{model:'voyage',name},years=[...list.map(v=>v[1]),...e.year?[e.year]:[]]
   if(!years.length){console.warn('No journey sails with '+name);continue}
-  add(name,{n:[en,de],c:e.country,k:e.kind,y:Math.min(...years),z:Math.max(...years),p:pictureOf(model),t:e.type?1:0},{...facts(e),size:e.size?.map(Number)||e.model&&steelSize(e.model[0])||sizes[name],model,voyages:list,rough:!e.size,...typeOf(name)})
+  add(name,{n:[en,de],c:e.country,k:e.kind,y:Math.min(...years),z:Math.max(...years),p:pictureOf(model),t:e.type?1:0},{...facts(e),size:e.size?.map(Number)||e.model&&steelSize(e.model[0])||sizes[name],model,voyages:list,rough:!e.size&&!e.model,...typeOf(name)})
 }
 /** Type, explanation and guns of a ship with a line of its own or of its class. */
 function typeOf(id,model){
