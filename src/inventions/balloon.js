@@ -1,14 +1,17 @@
 import * as T from 'three'
+import {num,say} from '../labs/bench.js'
+import {steady} from './sound.js'
 import {place,upright} from './tools.js'
 export const motion=['Light the fire','Feuer entfachen'],look=[28,6,1]
 const blue=['#2f5f9e','cloth'],gold=['#dcae4a','paint'],red=['#9c2f35','cloth'],wicker=['#a67c45','wood'],rope=['#c9b48a','cloth']
 const shape=new T.SplineCurve([[.36,.2],[.5,.27],[.72,.42],[1,.585],[1.3,.67],[1.58,.655],[1.82,.53],[1.98,.32],[2.05,.1],[2.06,0]].map(([y,r])=>new T.Vector2(y,r))).getPoints(60).map(p=>[p.x,Math.max(0,p.y)])
 const at=y=>{const i=shape.findIndex(([h])=>h>=y),[a,b]=[shape[i-1],shape[i]],f=(y-a[0])/(b[0]-a[0]);return [a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])]}
-export function draw(k){
+export function draw(k,o){
+  const rise=t=>o.using?o.up*.62:.14*(1-Math.cos(Math.min(t,6)*Math.PI/6))/2
   upright(k,[[0,0],[0,.5],[.05,.5],[.06,.47],[.06,0]],['#8a6137','wood'],[0,0,0],48);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;k.bar([Math.cos(a)*.47,0,Math.sin(a)*.47],[Math.cos(a)*.47,.1,Math.sin(a)*.47],.014,['#8a6137','wood'])}
   // Trestles on which the balloon waits
   for(let i=0;i<8;i++){const a=i*Math.PI/4+.2,c=Math.cos(a),s=Math.sin(a);k.bar([c*.32,.06,s*.32],[c*.27,.235,s*.27],.014,['#8a6137','wood'],.012,6)}
-  k.moves(t=>place(Math.sin(t*.7)*.012*Math.min(1,t),.14*(1-Math.cos(Math.min(t,6)*Math.PI/6))/2+Math.sin(t*1.1)*.012*Math.min(1,t/6),0,[Math.sin(t*.8)*.012,0,Math.sin(t*.6)*.015]),()=>{
+  k.moves(t=>place(Math.sin(t*.7)*.012*Math.min(1,t),rise(t)+Math.sin(t*1.1)*.012*Math.min(1,t/6),0,[Math.sin(t*.8)*.012,0,Math.sin(t*.6)*.015],o.using?1-o.up*.3:1),()=>{
     upright(k,shape,blue,[0,0,0],64)
     // On the skin at a height and an angle, x to the side, y up, z outwards
     const on=(y,a,draw)=>{const [r,lean]=at(y);k.at([Math.sin(a)*r,y,Math.cos(a)*r],[0,a,0],()=>k.at([0,0,0],[-lean*-1,0,0],draw))}
@@ -41,5 +44,23 @@ export function draw(k){
     for(const s of [-1,1])k.at([0,.21,0],[0,s*.8,0],()=>k.box([0,0,0],[.1,.012,.03],['#c9a24e','fur']))
   })
   // The flames flare up and sink, one after the other.
-  for(let i=0;i<3;i++)k.moves(t=>{const f=t?.75+.35*Math.sin(t*(7+i*2.3)+i*2):.35;return place((i-1)*.022*(i%2?1:-1),.215+.14*(1-Math.cos(Math.min(t,6)*Math.PI/6))/2,(i-1)*.02).scale(new T.Vector3(1,f,1))},()=>upright(k,[[0,0],[.012,.026],[.05,.022],[.1,.008],[.13,0]],[i%2?'#ffd36b':'#ff9a3c','gem'],[0,0,0],12))
+  for(let i=0;i<3;i++)k.moves(t=>{const f=o.using?o.fire*(.9+.35*Math.sin(t*(7+i*2.3)+i*2))+.001:t?.75+.35*Math.sin(t*(7+i*2.3)+i*2):.35;return place((i-1)*.022*(i%2?1:-1),.215*(o.using?1-o.up*.3:1)+rise(t),(i-1)*.02).scale(new T.Vector3(1,f,1))},()=>upright(k,[[0,0],[.012,.026],[.05,.022],[.1,.008],[.13,0]],[i%2?'#ffd36b':'#ff9a3c','gem'],[0,0,0],12))
+}
+/** Straw on the fire makes the air light. Without it the balloon sinks again. */
+export function use(b,m){
+  const {s}=m,wind=steady({f:420,q:.6});Object.assign(s,{using:true,up:0,fire:0})
+  let warm=0,high=0,speed=0,goal=0,time=0,top=0
+  const lift=b.reading(say('Lift, share of the weight','Auftrieb, Anteil am Gewicht')),height=b.reading(say('Height','Höhe')),flight=b.reading(say('Time in the air','Zeit in der Luft'))
+  const slider=b.slider(say('Straw on the fire','Stroh aufs Feuer'),{min:0,max:1,step:.05,value:0,show:v=>v?num(v*100)+' %':say('none','keins')},v=>{goal=v})
+  m.spot([0,.28,.3],.2,()=>{goal=slider.value=goal?0:.8})
+  b.onEnd(()=>wind.stop())
+  return past=>{
+    // A minute of the flight takes about two seconds.
+    s.fire+=(goal-s.fire)*Math.min(1,past*3);warm+=(s.fire*1.45-warm)*past*.35
+    const force=warm-1-high*.00025;speed+=(force*46-speed)*Math.min(1,past*1.2);if(high<=0&&speed<0)speed=0
+    high=Math.max(0,Math.min(1000,high+speed*past*5));if(high>1){time+=past*.5;top=Math.max(top,high)}else if(warm<.2)time=0
+    s.up+=(Math.min(1,high/900)-s.up)*Math.min(1,past*3);wind.set(Math.min(.05,high/9000),1);m.at(m.clock+past)
+    lift(num(warm*100)+' %');height(num(Math.round(high/10)*10)+' m');flight(num(time)+' min')
+    b.tell(high<2?warm<.05?say('Put straw on the fire below the opening.','Lege Stroh auf das Feuer unter der Öffnung.'):warm<1?say('Hot air is thinner than cold air. The balloon swells, but it still weighs more than the air it pushes aside.','Heiße Luft ist dünner als kalte. Der Ballon bläht sich auf, wiegt aber noch mehr als die Luft, die er verdrängt.'):say('Now it is lighter than the air around it.','Jetzt ist er leichter als die Luft ringsum.'):speed<-2?say('The air cools and the balloon sinks. More straw brings it up again.','Die Luft kühlt ab, und der Ballon sinkt. Mehr Stroh hebt ihn wieder.'):say('On 21 November 1783 Pilâtre de Rozier and the Marquis d’Arlandes flew over Paris for about 25 minutes, feeding the fire and putting out sparks in the cloth.','Am 21. November 1783 flogen Pilâtre de Rozier und der Marquis d’Arlandes rund 25 Minuten über Paris, schürten das Feuer und löschten Funken im Stoff.'))
+  }
 }

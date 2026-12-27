@@ -5,6 +5,7 @@ import {labs,labsIn} from './scienceLabs.js'
 import {formula,raised} from './formula.js'
 import {hall} from './museum.js'
 import {benches} from './workshop/list.js'
+import {exhibits,exhibitsIn} from './exhibits/list.js'
 
 // The museum of the science section: a plan with a door for each field, the laboratory, and halls with a table for experiments
 // and boards that tell how something was found out. src/science.js puts them on the page.
@@ -75,6 +76,40 @@ export function table(rests){
     clear
   }
 }
+/**
+ * An exhibit that is used where it stands. Its code loads when it comes near the screen. about opens the page of its discovery.
+ * Gives back the stand and the end of it.
+ */
+export function stand(own,{rests,about}){
+  const host=make('div','stage'),told=make('p','sciStandTold',of(own.hint)),el=make('figure','sciStand',host,make('figcaption','',make('strong','',of(own.title)),told,about&&button('sciOwn',about,createElement(FlaskConical),t('About this discovery','Zu dieser Entdeckung'))))
+  let live,ended=false
+  told.setAttribute('role','status')
+  const near=new IntersectionObserver(async([entry])=>{
+    if(!entry.isIntersecting)return
+    near.disconnect()
+    try{
+      const [{stage},code]=await Promise.all([import('./exhibits/stage.js'),own.load()])
+      if(ended)return
+      live=stage(host,{label:of(own.title)+'. '+of(own.hint),rests,tell:text=>{if(live?.touched&&told.textContent!==text)told.textContent=text}})
+      code[own.id](live)
+    }catch(error){
+      console.error(error)
+      if(!ended)told.textContent=t('This exhibit could not be opened.','Dieses Ausstellungsstück ließ sich nicht öffnen.')
+    }
+  },{rootMargin:'300px'})
+  near.observe(host)
+  return {el,dispose(){ended=true;near.disconnect();live?.dispose()}}
+}
+/** A row of exhibits. open(own) shows the discovery of one. */
+function row(list,rests,open){
+  const stands=list.map(own=>stand(own,{rests,about:()=>open(own)}))
+  return {el:make('div','sciStands',stands.map(({el})=>el)),dispose:()=>stands.forEach(own=>own.dispose())}
+}
+/** Three of them stand at the entrance. */
+export function welcome(rests,open){
+  const some=row(['induction','goslings','cup'].map(id=>exhibits.find(own=>own.id===id)),rests,open)
+  return {el:make('section','sciTouch',make('h2','',t('Please touch','Bitte anfassen')),make('p','',t(`${exhibits.length} exhibits in the halls can be used where they stand. Here are three of them.`,`${exhibits.length} Ausstellungsstücke in den Sälen lassen sich an Ort und Stelle benutzen. Hier sind drei davon.`)),some.el),dispose:some.dispose}
+}
 /** Then and now, as two numbers side by side. */
 const compared=value=>value&&make('dl','sciThen',make('div','',make('dt','',value[2]?t('Then','Damals'):t('Measured','Gemessen')),make('dd','',raised(t(value[0],value[1])))),value[2]?make('div','',make('dt','',t('Today','Heute')),make('dd','',raised(t(value[2],value[3])))):null)
 const written=entry=>entry.formula&&make('figure','sciFormula',formula(entry.formula[0],language==='de'),entry.formula[1]?make('figcaption','',t(entry.formula[1],entry.formula[2])):null)
@@ -88,8 +123,8 @@ const FIRST=6
  * The hall of a field. rows are its entries, measured what is known of how they were found, board(row) gives [picture,year,title].
  * Gives back the hall and the end of its experiment.
  */
-export function hallOf(field,{rows,measured,view,open,enter,rests,openLab}){
-  const at=halls.indexOf(field),own=labsIn(field.id),stand=table(rests),entries=rows.filter(row=>measured[row[0]+' '+row[1]])
+export function hallOf(field,{rows,measured,view,open,enter,rests,openLab,openExhibit}){
+  const at=halls.indexOf(field),own=labsIn(field.id),bench=table(rests),entries=rows.filter(row=>measured[row[0]+' '+row[1]])
   const el=hall({number:at+1,title:of(field.name),dates:tries(own.length)+' · '+t(`${rows.length} entries`,`${rows.length} Einträge`),text:of(field.text),light:false})
   el.classList.add('sciHall')
   // Its wall comes from the colour of the field, as on the plan.
@@ -100,8 +135,8 @@ export function hallOf(field,{rows,measured,view,open,enter,rests,openLab}){
   const pick=(lab,run)=>{
     chosen=lab
     chips.forEach((chip,i)=>chip.setAttribute('aria-pressed',String(own[i]===lab)))
-    stand.put(lab,run)
-    stand.el.firstChild.append(more)
+    bench.put(lab,run)
+    bench.el.firstChild.append(more)
   }
   // An experiment on paper starts by itself, one in space waits: it loads much more.
   const first=own.find(({space})=>!space)||own[0]
@@ -109,7 +144,9 @@ export function hallOf(field,{rows,measured,view,open,enter,rests,openLab}){
   const chooser=make('div','sciChoose',chips)
   chooser.setAttribute('role','group')
   chooser.setAttribute('aria-label',t('Experiments of this hall','Experimente dieses Saals'))
-  el.append(make('div','sciDesk',own.length>1?chooser:null,stand.el))
+  el.append(make('div','sciDesk',own.length>1?chooser:null,bench.el))
+  const touch=row(exhibitsIn(field.id),rests,openExhibit)
+  el.append(make('div','sciWallHead',make('h3','',t('Please touch','Bitte anfassen'))),touch.el)
   if(entries.length){
     // The boards with a formula and a number come first, then all stand in order of time.
     const weight=row=>{const {formula,value}=measured[row[0]+' '+row[1]];return !formula+!value}
@@ -130,5 +167,5 @@ export function hallOf(field,{rows,measured,view,open,enter,rests,openLab}){
   const door=(next,name,icon,before)=>next&&button(name,()=>enter(next.id),before?createElement(icon):null,make('span','',make('small','',t('Hall ','Saal ')+numberOf(next)),of(next.name)),before?null:createElement(icon))
   const ways=make('nav','sciNext',door(halls[at-1],'before',ArrowLeft,true),door(halls[at+1],'after',ArrowRight))
   ways.setAttribute('aria-label',t('Next halls','Nächste Säle'))
-  return {el,ways,dispose:stand.clear}
+  return {el,ways,dispose(){bench.clear();touch.dispose()}}
 }
