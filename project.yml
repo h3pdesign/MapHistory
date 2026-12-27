@@ -14,6 +14,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory
+        PRODUCT_NAME: Orbiseum
         PRODUCT_MODULE_NAME: MapHistory
         INFOPLIST_KEY_CFBundleDisplayName: Orbiseum
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

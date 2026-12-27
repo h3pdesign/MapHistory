@@ -189,7 +189,7 @@ test('an address keeps leading to the same ship',async t=>{
   assert.deepEqual(takenOver([ship('duncan','britain',1903),ship('hood','britain',1920),ship('gone','usa',1942)],[ship('duncan','usa',1942),ship('hood','britain',1918)]).map(([id])=>id),['duncan','gone'])
   let live
   try{
-    const r=await fetch('https://h3pdesign.github.io/MapHistory/ships/index.json',{signal:AbortSignal.timeout(15000)})
+    const r=await fetch('https://orbiseum.com/ships/index.json',{signal:AbortSignal.timeout(15000)})
     if(!r.ok)throw Error(r.status)
     const data=Buffer.from(await r.arrayBuffer())
     live=JSON.parse(data[0]===0x1f?gunzipSync(data):data)
