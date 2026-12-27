@@ -1,5 +1,6 @@
 import {modelKit,SIDE} from './modelKit.js'
 import {measuresOf,shape} from './shipModel.js'
+import {carvings,frieze,royalGallery} from './shipCarving.js'
 import {shipParts,sailPaint,REEFED,SAIL,range,between,far,unit,mix,smooth,tint,iron,rope,hemp,dark,gold,pine,oak,planks,fresh,black,DECK,CLOTH,WOOD,METAL} from './shipParts.js'
 
 // Fine models of warships under sail for the ships register. Hull, ports and masts have the measures of src/shipModel.js, so a ship
@@ -10,7 +11,7 @@ const places=[.355,-.045,-.325]
 const light=c=>'#'+c.map(v=>Math.round(255*(v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055)).toString(16).padStart(2,'0')).join('')
 const looks={
   chequer:{wall:'#bd8a3a',each:1},black:{},yellow1:{wall:'#bd8a3a'},yellow2:{wall:'#c2903c',each:1},red1:{wall:'#8c2f22'},spanish3:{wall:'#96452a',each:1},trinidad:{wall:'#8c2f22',each:1,line:'#d8d0bd'},white1:{wall:'#dcd6c6'},
-  oak:{old:1,wall:'#86603a',work:'#1f1c1a'},oakGreen:{old:1,wall:'#86603a',work:'#1d3d31'},oakBlue:{old:1,wall:'#86603a',work:'#1b2f55'},merchant:{wall:'#8a6238',each:1}
+  oak:{old:1,wall:'#86603a',work:'#1f1c1a'},oakGreen:{old:1,wall:'#86603a',work:'#1d3d31'},oakBlue:{old:1,wall:'#86603a',work:'#1b2f55'},sovereign:{old:1,wall:'#744526',work:'#15110e',rail:'#8c2f22',rich:1},merchant:{wall:'#8a6238',each:1}
 }
 const coats={british:['#23304f','#a52a25'],french:['#25407a','#2f3e66'],spanish:['#24407a','#e8e0cc'],dutch:['#3a4a63','#7a5a30'],danish:['#8f2f26','#a52a25'],swedish:['#2a4a86','#d2a83c'],russian:['#2f4a3a','#e8e0cc']}
 
@@ -22,12 +23,12 @@ function paintSide(c,look,{old,X,Y,W,H,L,high,bands,title,small}){
   strip(-9,99,look.old?look.wall:black);for(const [a,b] of bands)strip(a,b,look.wall)
   if(look.line)for(const y of c.ports)strip(y+.74,y+1.2,look.line)
   if(look.old){
-    const w=c.waist-.1;strip(w,99,look.work)
+    const w=look.rich?c.ports.at(-1)-1:c.waist-.1;strip(w,99,look.work)
     for(const y of c.ports)for(const d of [-1.12,-.86])strip(y+d,y+d+.16,black)
     // Rails and gilded scrolls on the painted works
     const gilt='#c39a44'
     q.strokeStyle=gilt;q.lineCap='round'
-    for(let k=0,y=w+.55;y<high+1;y+=1.05,k++){
+    if(look.rich)frieze(q,{X,Y,L,from:w,high,ports:[...c.ports,c.upperPort]});else for(let k=0,y=w+.55;y<high+1;y+=1.05,k++){
       strip(y+.34,y+.46,gilt)
       for(let x=-L*.55;x<L*.55;x+=1.5){
         const s=.36,a=X(x+(k%2)*.75),b=Y(y-.12),f=X(1)-X(0),g=Y(0)-Y(1),turn=(k+Math.round(x/1.5))%2?1:-1
@@ -103,7 +104,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   if(c.poop)strake(c.upper-.02,c.upper+.09,.07,look.old?'#c39a44':wale,-.5,f.at[1])
   // The rail on the edge of the side, which ends in a scroll at every step
   for(const side of [1,-1]){
-    paint(black,()=>{for(let i=0;i<stations.length-1;i++){const a=stations[i],b=stations[i+1];if(b-a<.0017)continue
+    paint(look.rail||black,()=>{for(let i=0;i<stations.length-1;i++){const a=stations[i],b=stations[i+1];if(b-a<.0017)continue
       const p=P(a,edge(a),side,.1),q=P(b,edge(b),side,.1),t=.1,w=v=>[v[0],v[1],v[2]-side*.46*Math.min(1,u*1.1)];face([p,q,w(q),w(p)].map(v=>[v[0],v[1]+t,v[2]]),null,[0,1,0]);face([p,q,[q[0],q[1]+t,q[2]],[p[0],p[1]+t,p[2]]],null,[0,0,side]);face([w(p),w(q),[w(q)[0],q[1]+t,w(q)[2]],[w(p)[0],p[1]+t,w(p)[2]]],null,[0,0,-side])}})
     paint(old?gold:black,()=>{for(const s of cuts){const a=edge(s-.001),b=edge(s+.001),y=Math.max(a,b),way=a>b?1:-1;if(Math.abs(a-b)<.4)continue;const r=Math.min(.42,Math.abs(a-b)*.28);bar(range(15,i=>{const w=i/14*4.4,q=r*(1-w/6),p=P(s,y,side,.05);return [p[0]+way*(Math.sin(w)*q),p[1]+.05-r+Math.cos(w)*q,p[2]]}),k=>.09-.04*k,5)}})
   }
@@ -112,7 +113,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   for(const {x,y,w,h,deck,a,b,low,high:up} of ports)for(const side of [1,-1]){
     const s=x/L,k=[[a,low],[b,low],[b,up],[a,up]].map(([s,y])=>P(s,y,side,.02)),n=outward(s,y,side),deep=old?.34:.42
     paint('#8a2a1c',()=>{for(let j=0;j<4;j++){const p=k[j],q=k[(j+1)%4],i=v=>[v[0],v[1],v[2]-side*deep];face([p,q,i(q),i(p)],null,[[0,1,0],[-1,0,0],[0,-1,0],[1,0,0]][j])}})
-    const wreath=f.wreath&&(deck===9||deck===c.ports.length-1&&deck),lid=deck!==9&&!wreath&&!small
+    const wreath=f.wreath&&(deck===9||f.wreath===1&&deck===c.ports.length-1&&deck),lid=deck!==9&&!wreath&&!small
     if(wreath)paint(gold,()=>{for(let i=0;i<18;i++){const t=i/9*Math.PI,p=P((x+Math.cos(t)*w*.68)/L,y+Math.sin(t)*h*.72,side,.05);ball(p[0],p[1],p[2],.13,.13,.07,5)}bar(range(19,i=>{const t=i/9*Math.PI;return P((x+Math.cos(t)*w*.58)/L,y+Math.sin(t)*h*.62,side,.05)}),.05,4)})
     if(lid){
       const flat=unit([n[0],0,n[2]]),t=1.12,rim=[P(a-.035/L,up+.02,side,.08),P(b+.035/L,up+.02,side,.08)],down=d=>rim.map(p=>[p[0]+flat[0]*Math.cos(t)*d,p[1]+Math.sin(t)*d,p[2]+flat[2]*Math.cos(t)*d]),thick=[-flat[0]*Math.sin(t)*.07,Math.cos(t)*.07,-flat[2]*Math.sin(t)*.07],over=p=>p.map((q,i)=>q+thick[i]),e=down(h+.04)
@@ -169,7 +170,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   const crest=f.crest,sternWall=look.old?look.work:black,crown=k=>high+crest*crownOf(k),R=(k,v,o=0)=>{const p=S(k,high,o);return [p[0]-crest*v*.2,p[1]+crest*crownOf(k)*v,p[2]]}
   paint(sternWall,()=>{sheet(14,16,(a,v)=>E(a*2-1,mix(low,high,v)));if(c.poop||c.upperPort)for(const o of [0,-.16])sheet(24,2,(a,v)=>R(a*2-1,v,o))})
   // Down to the keel, with planks up to the windows where the stern is square, else round
-  paint(f.square?'#7a5a38':black,()=>sheet(4,8,(a,v)=>{const y=mix(-1.4,low+.05,v),p=point(-.5,y,1);return [p[0],p[1],p[2]*(1-a*2)]}))
+  paint(f.square?'#7a5a38':look.rich?look.wall:black,()=>sheet(4,8,(a,v)=>{const y=mix(-1.4,low+.05,v),p=point(-.5,y,1);return [p[0],p[1],p[2]*(1-a*2)]}))
   paint(sternWall,()=>sheet(10,2,(a,v)=>{const k=a*2-1,p=point(-.5,low,1),q=S(k,low+.3);return [mix(p[0],q[0],v),mix(p[1],q[1],v)-.02,k*p[2]]}))
   if(f.square&&!small)for(const z of [.45,-.45]){const y=p0,p=point(-.5,y,1),w=p[2]*z;paint([.02,.02,.02],()=>box(p[0]-.03,p[1]-.45,w,.1,.9,.95));cannon([p[0],p[1],w],[-1,0,0],{long:2.5*u,cal:.14*u,carriage:false,run:false});guns.pop();paint('#8a2a1c',()=>{box(p[0]-.3,p[1]+.52,w,.62,.06,1)})}
   if(c.upperPort||c.poop){
@@ -181,7 +182,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
     if(old)for(const y of glazed.slice(0,-1))leaves(k=>S(mix(-.9,.9,k),y+.92,.1),Math.round(B*1.1),.3)
     leaves(k=>{const q=mix(-.94,.94,k);return R(q,.78,.1)},Math.round(B*.9),.42*Math.min(1,crest));paint(gold,()=>bar(range(41,i=>R(i/20-1,1,.03)),.1,6));paint(gold,()=>bar(range(17,i=>S(i/8-1,high,.08)),.07,5))
     const y=(glazed.at(-1)||high-1.2)+.78,h=high+crest*.92-y
-    if(h>.7){const m=S(0,y+h*.5,.12),r=Math.min(1.25,h*.42)
+    if(h>.7&&!f.carved){const m=S(0,y+h*.5,.12),r=Math.min(1.25,h*.42)
       paint(f.arms?f.arms.map(v=>v*.8):tint(navy==='french'?'#24408a':'#9a2a22'),()=>{ball(m[0]-.05,m[1]-.08,0,.16,r*.72,r*.62,12)});paint(gold,()=>{bar(range(19,i=>{const w=i/9*Math.PI;return [m[0]-.08,m[1]-.08+Math.cos(w)*r*.78,Math.sin(w)*r*.68]}),.08,6);bar([[m[0]-.2,m[1]+r*.4,0],[m[0]-.24,m[1]-r*.55,0]],.06,5);bar([[m[0]-.2,m[1],-r*.45],[m[0]-.2,m[1],r*.45]],.06,5)
         tube(m[0]-.05,0,r*.3,r*.3,m[1]+r*.72,m[1]+r*.95,{n:12,taper:1.2});for(let i=0;i<7;i++){const w=i/7*2*Math.PI;ball(m[0]-.05+r*.34*Math.cos(w),m[1]+r*1.03,r*.34*Math.sin(w),.06,.11,.06,5)}
         for(const s of [1,-1]){const a=S(s*r*1.35/half(-.5,high),y+h*.36,.14);bar([[a[0],a[1]-r*.6,a[2]+s*r*.18],[a[0]-.05,a[1],a[2]],[a[0]-.05,a[1]+r*.5,a[2]-s*r*.12]],k=>r*(.13+.1*Math.sin(k*Math.PI)),8);ball(a[0]-.08,a[1]+r*.72,a[2]-s*r*.14,r*.15,r*.18,r*.15,8);bar([[a[0]-.05,a[1]+r*.4,a[2]],[a[0]-.08,a[1]+r*.32,a[2]-s*r*.42]],r*.07,5);bar([[a[0]-.05,a[1]-r*.5,a[2]+s*r*.2],[a[0]-.02,a[1]-r*.68,a[2]+s*r*.6],[a[0]-.02,a[1]-r*.45,a[2]+s*r*.8]],r*.08,5)}})}
@@ -193,14 +194,14 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
       paint(sternWall,()=>{for(let i=0;i<=4;i++){const p=W(i/2-1,.1),q=W(i/2-1,.95*u);bar([[p[0],p[1]-.65,p[2]],[mix(p[0],q[0],.6),p[1]-.3,p[2]],q],.09,5)}})
     }
     /* Quarter galleries */
-    const [long,wideness,style]=f.quarter,g0=Math.max(low-.4,Math.min(3.1,p0+1)),g1=style==='scroll'?c.upper-.6:c.upper+.5
+    const [long,wideness,style]=f.quarter,g0=style==='royal'?low+.55:Math.max(low-.4,Math.min(3.1,p0+1)),g1=style==='scroll'?c.upper-.6:c.upper+.5
     for(const side of [1,-1]){
       const G=(q,y,o=0)=>{const v=(y-g0)/(g1-g0),p=point(-.5+long*q,y,side),n=wideness*Math.sin(Math.PI*Math.min(1,q*.75+.25))*smooth(0,.2,v)*(1-.4*smooth(.8,1,v))+.03+o;return [p[0]-(q<.05?o:0),p[1],p[2]+side*n]}
       paint(sternWall,()=>{sheet(12,12,(a,v)=>G(a,mix(g0,g1,v)));sheet(12,1,(a,v)=>{const p=G(a,g1),q=point(-.5+long*a,g1+.15,side);return [mix(p[0],q[0],v),mix(p[1],q[1],v),mix(p[2],q[2],v)]});sheet(1,10,(a,v)=>{const y=mix(g0,g1,v),p=G(0,y),q=point(-.5,y,side);return [p[0],p[1],mix(q[2]*.96,p[2],a)]})})
       const n=Math.max(2,Math.round(long*L/1.5));for(const y of glazed)if(y-.6>g0+.1&&y+.6<g1+.2)windows(G,.05,.86,y-.58,y+.6,n,[0,0,side],{wall:look.old?look.work:look.wall||'#bd8a3a',arched:old,panes:[3,3]})
       paint(gold,()=>{for(const y of [g0+.35,g1-.05,...glazed.map(y=>y-.88)])if(y>g0&&y<=g1)bar(range(11,i=>G(i/10,y,.04)),.065,5);const p=G(.45,g0+.1);ball(p[0],p[1]-.15,p[2]-side*.1,.5,.3,.25,8);ball(p[0],p[1]-.5,p[2]-side*.18,.22,.26,.16,7)
         const roof=(q,y,r,h)=>{const p=point(-.5+long*q,y,side),z=p[2]+side*wideness*.4;const s=k=>r*Math.sqrt(1-k*k);tube(p[0],z,r,r,p[1],p[1]+h*.18,{n:12,taper:.95});for(let i=0;i<6;i++){const a=i/6,b=(i+1)/6;tube(p[0],z,s(a),s(a),p[1]+h*(.18+.5*a),p[1]+h*(.18+.5*b),{n:12,taper:s(b)/s(a)||.05,lid:false})}spar([p[0],p[1]+h*.66,z],[p[0],p[1]+h,z],.06,.03,5);ball(p[0],p[1]+h,z,.1,.14,.1,6);for(let i=0;i<8;i++){const w=i/4*Math.PI;bar(range(5,j=>{const k=j/4*.96;return [p[0]+Math.cos(w)*s(k)*1.02,p[1]+h*(.18+.5*k),z+Math.sin(w)*s(k)*1.02]}),.04,4)}}
-        if(style==='turret')roof(.45,c.upper+.3,wideness*.95,2.4);if(style==='turrets'){roof(.25,c.upper+.3,wideness*.75,2.4);roof(.8,c.upper-1,wideness*.62,1.9)}if(style==='dome')roof(.45,c.upper+.3,wideness*.9,1.5)
+        if(style==='turret')roof(.45,c.upper+.3,wideness*.95,2.4);if(style==='turrets'){roof(.25,c.upper+.3,wideness*.75,2.4);roof(.8,c.upper-1,wideness*.62,1.9)}if(style==='royal')royalGallery({kit,parts,G,wall:(q,y)=>point(-.5+long*q,y,side),side,g0,g1,glazed});if(style==='dome')roof(.45,c.upper+.3,wideness*.9,1.5)
         if(style==='scroll'||!style){leaves(k=>{const q=mix(.1,.95,k),p=G(q,g1);return [p[0],p[1]+.3*(1-k),p[2]]},6,.32)}
         if(style==='open')for(const y of c.ports.slice(1)){const a=G(0,y-.6,.12),b=G(.9,y-.6,.12);spar([a[0]-.7,a[1]+.75,a[2]],[b[0],b[1]+.75,b[2]],.07,.07,5);for(let i=0;i<7;i++){const q=between([a[0]-.7,a[1],a[2]],b,i/6);spar(q,[q[0],q[1]+.75,q[2]],.045,.045,5)}}})
     }
@@ -213,10 +214,11 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
 
   /* ---- the head ---- */
   const beakTop=c.beak||c.waist,stem=point(.5,c.waist*.8,1),tip=[stem[0]+L*f.head[0],c.waist*f.head[1]+sheer(.5),0],foot=point(.5,.2,1),up=point(.5,beakTop,1),lift=f.head[2]
-  const bend=(a,b,d,k)=>a.map((v,i)=>(1-k)**2*v+2*k*(1-k)*b[i]+k*k*d[i]),cut=k=>bend([foot[0],-.4,0],[foot[0]+(tip[0]-foot[0])*(.62+.33*lift),foot[1]+(tip[1]-foot[1])*(.42-.32*lift),0],tip,k),brow=k=>bend([up[0]-.4,up[1]-.5,0],[(up[0]+tip[0])/2,Math.min(up[1],tip[1])-.4-1.5*Math.max(0,lift),0],[tip[0]-.3,tip[1],0],k),flat=k=>mix(.26,.13,k)*Math.min(1,L/45)
+  const bend=(a,b,d,k)=>a.map((v,i)=>(1-k)**2*v+2*k*(1-k)*b[i]+k*k*d[i]),[along,rise]=f.head[3]||[.62+.33*lift,.42-.32*lift],cut=k=>bend([foot[0],-.4,0],[foot[0]+(tip[0]-foot[0])*along,foot[1]+(tip[1]-foot[1])*rise,0],tip,k),brow=k=>bend([up[0]-.4,up[1]-.5,0],[(up[0]+tip[0])/2,Math.min(up[1],tip[1])-.4-1.5*Math.max(0,lift),0],[tip[0]-.3,tip[1],0],k),flat=k=>mix(.26,.13,k)*Math.min(1,L/45)
   paint(look.old?oak:black,()=>{for(const s of [1,-1])sheet(12,3,(a,v)=>{const p=between(cut(a),brow(a),v);return [p[0],p[1],s*flat(a)]});for(const e of [cut,brow])sheet(12,1,(a,v)=>{const p=e(a);return [p[0]+.01,p[1],(v*2-1)*flat(a)]});bar(range(9,i=>{const p=point(.5,mix(-1,beakTop,i/8),1);return [p[0],p[1],0]}),.26*Math.min(1,L/45),8)})
+  let headRail
   if(L>25){
-    const rails=c.L>35?3:2,rail=(i,side,k)=>{const y=beakTop-.05-i*.75*Math.min(1,L/45),a=point(.452,y,side),e=[tip[0]-.35-.2*i,tip[1]-.15-i*.5,side*(flat(1)+.08)],m=[(a[0]+tip[0])/2,Math.min(a[1],tip[1])-.45-1.3*Math.max(0,lift)-i*.35,side*Math.abs(a[2])*.46];return bend(a,m,e,k)}
+    const rails=c.L>35?3:2,rail=(i,side,k)=>{const y=beakTop-.05-i*.75*Math.min(1,L/45),a=point(.452,y,side),e=[tip[0]-.35-.2*i,tip[1]-.15-i*.5,side*(flat(1)+.08)],m=[(a[0]+tip[0])/2,Math.min(a[1],tip[1])-.45-1.3*Math.max(0,lift)-i*.35,side*Math.abs(a[2])*.46];return bend(a,m,e,k)};headRail=(v,side,k)=>between(rail(0,side,k),rail(rails-1,side,k),v)
     for(const side of [1,-1]){
       for(let i=0;i<rails;i++){paint(look.old?oak:black,()=>bar(range(15,j=>rail(i,side,j/14)),k=>.12-.03*k,6));paint(gold,()=>bar(range(15,j=>{const p=rail(i,side,j/14);return [p[0],p[1]+.03,p[2]+side*.08]}),.05,5))}
       paint(look.old?gold:black,()=>{for(const k of [.12,.3,.48,.66]){const a=rail(0,side,k),b=rail(rails-1,side,k),d=between(cut(k),brow(k),.85);bar([a,b,[d[0]-.1,d[1],side*flat(k)]],.085,5)}})
@@ -225,7 +227,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
       if(c.L>35){const s=.478,y=Math.min(beakTop-1,p0+.85);for(const d of [0,.35]){const p=P(s-d*.03,y+d*.2,side),n=outward(s-d*.03,y,side);paint(tint('#8a8a86'),()=>spar(p.map((q,i)=>q-n[i]*.05),p.map((q,i)=>q+n[i]*.08),.27,.27,12));paint(dark,()=>spar(p,p.map((q,i)=>q+n[i]*.09),.19,.19,10))}const q=brow(.3);paint(fresh,()=>box(q[0],q[1],side*.95*Math.min(1,B/12),.9*u,.45*u,.6*u))}
     }
     paint(fresh,()=>{const w=k=>Math.abs(point(.452,beakTop,1)[2])*(1-k)*.74+.15;for(let i=0;i<12;i++){const k=.06+i*.065,p=brow(k);box(p[0],p[1]-.02,0,.1,.07,w(k)*2)}for(const z of [-.75,-.4,.4,.75])bar(range(6,j=>{const k=.06+j*.145,p=brow(k);return [p[0],p[1]+.06,z*w(k)]}),.05,4)})
-    const k=Math.min(1.25,L/42);if(f.lion)parts.lion(tip[0]+.25*k,tip[1]+.2*k,2*k,f.lion.map(v=>v*.9));else if(c.L>28)parts.bust(tip[0]+.1,tip[1]+.05*k,2.1*k,navy==='french'?{robe:'#e9e3d2',cloak:'#24408a'}:navy==='spanish'?{robe:'#c9983a',cloak:'#8c2f22'}:{cloak:'#8c2f22'});else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.34*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.28-Math.cos(w)*r,0]}),t=>.1-.05*t,6))
+    const k=Math.min(1.25,L/42);if(f.carved)carvings[f.carved]({kit,parts,S,P,glazed:[...c.ports.slice(1),c.upperPort].filter(y=>y-.62>low),high,crest,tip,cut,brow,flat,half,rails:headRail});else if(f.lion)parts.lion(tip[0]+.25*k,tip[1]+.2*k,2*k,f.lion.map(v=>v*.9));else if(c.L>28)parts.bust(tip[0]+.1,tip[1]+.05*k,2.1*k,navy==='french'?{robe:'#e9e3d2',cloak:'#24408a'}:navy==='spanish'?{robe:'#c9983a',cloak:'#8c2f22'}:{cloak:'#8c2f22'});else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.34*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.28-Math.cos(w)*r,0]}),t=>.1-.05*t,6))
   }else paint(gold,()=>bar(range(13,i=>{const w=i/12*5,r=.24*(1-i/16);return [tip[0]-.05+Math.sin(w)*r,tip[1]+.2-Math.cos(w)*r,0]}),t=>.07-.03*t,6))
   // Anchors: one catted at the bow, one lashed to the fore channel
   if(L>16)for(const side of [1,-1]){
