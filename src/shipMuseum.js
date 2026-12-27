@@ -1,4 +1,4 @@
-import {exhibit,hall,hallPlan} from './museum.js'
+import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {arrangeHall,hallOf,shipHalls} from './shipHalls.js'
 import './shipMuseum.css'
 
@@ -109,7 +109,7 @@ export function shipMuseum(r){
         drawn.push({el,number,title,wall})
       }
     }
-    scroller.replaceChildren(...[lead,...drawn.map(d=>d.el),!drawn.length&&make('p','nothing',t('No model matches. Try fewer filters.','Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.'))].filter(Boolean))
+    scroller.replaceChildren(...[museumNav('ships'),lead,...drawn.map(d=>d.el),!drawn.length&&make('p','nothing',t('No model matches. Try fewer filters.','Kein Modell passt dazu. Versuchen Sie es mit weniger Filtern.'))].filter(Boolean))
     scroller.scrollTop=0
     // In the lobby the parts of the register above are the way to the wings.
     plan.el.hidden=lobby||drawn.length<2

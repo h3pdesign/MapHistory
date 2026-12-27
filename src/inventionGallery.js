@@ -148,7 +148,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       b.setAttribute('aria-pressed',id===wallOf)
       b.onclick=()=>{leaving();enter(id).then(overview).catch(console.error)}
       return b
-    }),Object.assign(make('button',t('Ships and vehicles','Schiffe und Fahrzeuge')),{onclick:()=>openLink('#ships?view=museum')}))
+    }))
     search.placeholder=t('Search','Suchen')
     search.setAttribute('aria-label',t('Invention, person or place','Erfindung, Person oder Ort'))
     chips.hidden=!periods.length

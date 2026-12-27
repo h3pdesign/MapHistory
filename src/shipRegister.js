@@ -158,7 +158,7 @@ export function createShips(leave){
     alike:s=>s.land?s.id:details.ships[s.id].as??s.p,
     enter(id){leaving();choosePart(id)},
     specials:()=>Object.entries(specials).map(([id,{title,cover}])=>({name:t(...title),cover,open:()=>showSpecial(id)})),
-    lobbyLinks:()=>make('div','shipLinks',inward(t('Compare sizes','Größen vergleichen'),'#compare'),inward(t('Museum of inventions','Museum der Erfindungen'),'#history?inventions',Landmark),inward(t('Museum of science','Museum der Wissenschaft'),'#science',Landmark),inward(t('Art museum','Kunstmuseum'),'#art',Landmark))})
+    lobbyLinks:()=>make('div','shipLinks',inward(t('Compare sizes','Größen vergleichen'),'#compare'))})
   wall.after(museum.el)
   const inMuseum=()=>view==='museum',room=()=>inMuseum()?museum.scroller:wall
   /** Shows the museum or the gallery, or neither beside the page of a model. */

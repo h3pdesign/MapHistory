@@ -69,5 +69,10 @@ export function museumNav(current){
   nav.setAttribute('aria-label',t('Museums','Museen'))
   nav.innerHTML=`<a href="${links.start}?museums">${createElement(Landmark).outerHTML}${t('Museums','Museen')}</a>`
     +museums.map(({id,to,short})=>`<a href="${to}"${id===current?' aria-current="page"':''}>${t(...short)}</a>`).join('')
+  // On a phone the row is wider than the screen. The open museum stays in view.
+  requestAnimationFrame(()=>{
+    const own=nav.querySelector('[aria-current]')
+    if(own)nav.scrollLeft=own.offsetLeft-nav.offsetLeft-(nav.clientWidth-own.offsetWidth)/2
+  })
   return nav
 }
