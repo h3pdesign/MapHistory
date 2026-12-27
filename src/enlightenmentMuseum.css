@@ -70,6 +70,8 @@
 .amThumb .amFrame{width:calc(clamp(110px,170px*pow(var(--ratio),.5),250px)*var(--show));max-width:calc(100vw - 40px);padding:7px}
 .amThumb>span:last-child{max-width:200px}
 .amThumb small{display:block;color:var(--muted);font-weight:450}
+#aufklaerung .amResults{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 16px}
+.amResults i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:50%;background:var(--own)}
 .amTaleList{border-top:1px solid var(--line)}
 .amTale{border-bottom:1px solid var(--line)}
 .amTale summary{display:grid;grid-template-columns:92px minmax(0,1fr) 14px;gap:8px;padding:11px 4px;cursor:pointer;list-style:none;font-size:14.5px;line-height:1.35}
@@ -144,7 +146,7 @@
 .amStops li:not(:last-child)::before{content:'';position:absolute;left:18px;top:28px;bottom:-10px;width:2px;background:var(--tone);opacity:.35}
 #aufklaerung .amStop{position:relative;justify-content:start;align-items:start;gap:11px;width:100%;height:auto;padding:7px 6px;border-radius:7px;text-align:left;font-size:14px;line-height:1.3;color:inherit;white-space:normal}
 #aufklaerung .amStop:hover{background:light-dark(#0000000d,#ffffff14)}
-.amStop i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--tone);color:#fff;font:700 11.5px/1 system-ui,sans-serif}
+.amStop i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--own,var(--tone));color:#fff;font:700 11.5px/1 system-ui,sans-serif}
 .amStop strong{display:block;margin-top:3px;font-weight:600}
 .amStop small{font-size:12.5px;font-weight:450;opacity:.78}
 .amStops .now .amStop i{box-shadow:0 0 0 3px #ffd873}
