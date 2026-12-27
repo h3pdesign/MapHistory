@@ -5,6 +5,7 @@
 import {createRequire} from 'node:module'
 import {mkdir,readdir,writeFile} from 'node:fs/promises'
 import {createServer} from 'vite'
+import {cityLink} from '../src/links.js'
 import {morePlanes} from '../src/planes/more/data.js'
 import {cities,craft,navalPlanes,rockets} from '../src/modelsData.js'
 let load=createRequire(import.meta.url)
@@ -45,7 +46,7 @@ for(const [,id] of views){
   // Steps from the view of the whole city towards its middle.
   const near=6
   const city=await browser.newPage({viewport:{width:1296,height:864}})
-  await city.goto(server.resolvedUrls.local[0]+'#'+id+'-3d')
+  await city.goto(server.resolvedUrls.local[0]+cityLink(id))
   await city.waitForFunction(()=>{const wait=document.querySelector('.cityWait');return wait&&(wait.hidden||!wait.textContent)},null,{timeout:240000})
   await city.addStyleTag({content:'.cityScene{position:fixed!important;inset:0!important}body *{visibility:hidden!important}.cityScene>canvas:first-child{visibility:visible!important}'})
   await city.waitForTimeout(9000)

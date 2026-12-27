@@ -1,5 +1,5 @@
 /* Overview of both World Wars. --war is the colour of a war, shared with the comparison of the navies. */
-#worldwars{--war1:light-dark(#8a6a3a,#d0aa72);--war2:light-dark(#4f6472,#9db6c6);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#worldwars{--war1:light-dark(#8a6a3a,#d0aa72);--war2:light-dark(#4f6472,#9db6c6);inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #worldwars[open]{display:flex;flex-direction:column}
 #worldwars [hidden]{display:none!important}
 #worldwars>header{flex:none}

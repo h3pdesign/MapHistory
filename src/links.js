@@ -1,13 +1,15 @@
 import {battles} from './battles/index.js'
 
-export const links={start:'#start',story:'#story',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy',art:'#art',napoleon:'#napoleon',music:'#music',weimar:'#history?area=ŵ',aviation:'#history?area=ă',historians:'#history?area=ģ',enlightenment:'#history?area=ą',inventions:'#history?inventions',ships:'#ships',models:'#models',orders:'#history?area=ú',moon:'#moon',zeppelins:'#zeppelins',liners:'#history?area=ł',trade:'#history?area=ť',raids:'#history?area=ĉ',worldwars:'#worldwars',navies:'#navies',armies:'#armies',civilisations:'#civilisations',science:'#science',castles:'#castles',compare:'#compare',rulers:'#rulers',biology:'#biology',chemistry:'#chemistry',battlefields:'#battlefields',writers:'#writers'}
+export const links={start:'#start',story:'#story',history:'#history',expeditions:'#forster',battles:'#battles',maps:'#maps',research:'#research',questions:'#questions',genealogy:'#genealogy',art:'#art',napoleon:'#napoleon',music:'#music',weimar:'#history?area=ŵ',aviation:'#history?area=ă',historians:'#history?area=ģ',enlightenment:'#history?area=ą',inventions:'#history?inventions',ships:'#ships',models:'#models',orders:'#history?area=ú',moon:'#moon',zeppelins:'#zeppelins',liners:'#history?area=ł',trade:'#history?area=ť',raids:'#history?area=ĉ',worldwars:'#worldwars',navies:'#navies',armies:'#armies',civilisations:'#civilisations',science:'#science',castles:'#castles',compare:'#compare',rulers:'#rulers',biology:'#biology',chemistry:'#chemistry',battlefields:'#battlefields',writers:'#writers',aufklaerung:'#aufklaerung'}
 /** Opens a link of the app, also one that is in the address already. src/main.js follows it. */
 export function openLink(hash){
   dispatchEvent(new CustomEvent('openlink',{detail:hash}))
 }
 // Cities of src/plans.js that a link such as #rome-3d opens in 3D, with ?year=-44 in that year and &at=12.47,41.89 near that place.
-const reliefs=['rome','athens','paris']
-export const cityOf=hash=>reliefs.find(id=>hash.slice(1).split('?')[0]===id+'-3d')
+const reliefs=['rome','athens','paris','dresden']
+/** Dresden's own link belongs to its battle of 1813. */
+export const cityLink=id=>'#'+id+(battles.some(b=>b.id===id)?'-city-3d':'-3d')
+export const cityOf=hash=>reliefs.find(id=>hash.split('?')[0]===cityLink(id))
 /** Section that a link such as #jena-3d or #research?region=aarhus belongs to. */
 export function sectionOf(hash){
   const id=hash.slice(1).split('?')[0]

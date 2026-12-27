@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {cities,cutSince,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
-import {cityOf,sectionOf} from './links.js'
+import {cityLink,cityOf,sectionOf} from './links.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
 import maya from './maps/maya.js'
@@ -83,8 +83,10 @@ test('every ancient site has its remains beside it',async()=>{
   }
 })
 test('a link opens every city that has a 3D view',()=>{
-  for(const {id,relief} of cities)assert.equal(Boolean(cityOf('#'+id+'-3d')),Boolean(relief),id)
+  for(const {id,relief} of cities)assert.equal(Boolean(cityOf(cityLink(id))),Boolean(relief),id)
   assert.equal(sectionOf('#rome-3d'),'history')
+  // The battle of 1813 had the link #dresden-3d first.
+  assert.equal(sectionOf('#dresden-3d'),'battles');assert.equal(sectionOf('#dresden-city-3d'),'history')
 })
 test('every smaller site of Egypt shows what stood there',async()=>{
   const sites=await read('egypt'),{places}=JSON.parse(await readFile(new URL('../public/egypt/map.json',import.meta.url)))

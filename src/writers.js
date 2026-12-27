@@ -1,6 +1,7 @@
-import {createElement,ArrowLeft,ArrowRight,Feather,Globe} from 'lucide'
+import {createElement,ArrowLeft,ArrowRight,Feather,Globe,Sunrise} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {links} from './links.js'
+import {writers as shared} from './enlightenmentMuseum/writers.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
@@ -77,6 +78,8 @@ export const kin=(writer,writers,open)=>writer.kin.length?make('section','',make
 }))):''
 export const events=writer=>writer.events.length?make('section','',make('h3','',t('On the globe','Auf dem Globus')),make('ul','wrEvents',writer.events.map(([when,en,de,exact])=>
   make('li','',Object.assign(make('a','',createElement(Globe),make('span','',t(en,de)),make('small','',yearName(when,exact,language==='de'))),{href:links.history+'?event='+encodeURIComponent(when+' '+en)}))))):''
+// Those of Goethe's and Schiller's time also have a page in the museum of the Enlightenment, Schiller a room.
+const enlightened=({id})=>shared.includes(id)?make('section','',make('h3','',t('In the museum of the Enlightenment','Im Museum der Aufklärung')),make('ul','wrEvents',make('li','',Object.assign(make('a','',createElement(Sunrise),make('span','',id==='schiller'?t('Schiller’s room: journeys, paper theatre, poems','Schillers Zimmer: Reisen, Papiertheater, Gedichte'):t('Meetings, stories and journeys','Begegnungen, Geschichten und Reisen'))),{href:links.aufklaerung+(id==='schiller'?'?schiller':'?person='+id)})))):''
 export const sources=writer=>make('section','wrSources',make('h3','',t('Sources','Quellen')),make('p','',writer.sources.flatMap(([name,href],i)=>[i?' · ':'',link(name,href)])))
 function quote(writer){
   if(!writer.quote)return ''
@@ -94,7 +97,7 @@ function page(host,{writers,licences},map,writer,{visit,home}){
   const door=(other,before)=>other&&button(before?'before':'after',()=>visit(other.id),before&&createElement(ArrowLeft),make('span','',make('small','',before?t('Before','Davor'):t('Next','Weiter')),of(other.name)),!before&&createElement(ArrowRight))
   const own=make('div','personPage wrPerson',...personPage({portrait:[framed(writer),credit(writer,licences)],dates:`${lived(writer)} · ${of(writer.land)}`,name:of(writer.name),text:[of(writer.short),of(writer.life)],works:[],
     extra:[quote(writer),make('section','',make('h3','',t('Works','Werke')),make('ul','personWorks',works.map(({year,title,note,text})=>make('li','',make('span','year',year),make('div','',make('strong','workTitle',title),note&&make('small','',note),make('p','',text)))))),
-      map&&lifeMap(writer.places,map),kin(writer,writers,visit),events(writer),sources(writer)].filter(Boolean)}))
+      map&&lifeMap(writer.places,map),kin(writer,writers,visit),enlightened(writer),events(writer),sources(writer)].filter(Boolean)}))
   own.style.setProperty('--wall',room.wall)
   const ways=make('nav','wrNext',door(writers[at-1],true),door(writers[at+1]))
   ways.setAttribute('aria-label',t('Next writers','Nächste Schriftsteller'))

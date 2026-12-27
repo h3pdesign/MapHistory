@@ -102,7 +102,7 @@
 .hallPlan nav{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 20px}
 .sizeSlider{flex:none;display:flex;align-items:center;gap:8px;color:var(--muted)}
 .sizeSlider svg{flex:none;width:16px;height:16px}
-.sizeSlider input[type=range]{--track:linear-gradient(to right,var(--fill) var(--pct),light-dark(#e2e8e4,#3b4945) var(--pct));flex:none;width:130px;height:5px;margin:0;padding:0;border:0;background:var(--track);touch-action:none}
+.sizeSlider input[type=range]{--track:linear-gradient(to right,var(--fill) var(--pct),var(--track) var(--pct));flex:none;width:130px;height:5px;margin:0;padding:0;border:0;background:var(--track);touch-action:none}
 .hallPlan .sizeSlider{height:34px;padding:0 20px 0 16px;border-left:1px solid var(--line)}
 /* Easier to hold with a finger. */
 @media(pointer:coarse){

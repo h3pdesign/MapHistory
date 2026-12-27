@@ -1,9 +1,9 @@
-#start{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
+#start{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #start[open]{display:flex;flex-direction:column}
 #start>header{flex:none;height:var(--head)}
 #start .page{flex:1;min-height:0;overflow:auto}
 #start .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
-.hero{color:#fff;background:linear-gradient(90deg,#0c2b32 0,#0c2b32f5 34%,#0c2b32a8 62%,#0c2b3240),url(/start/header.webp) 60% 45%/cover #0c2b32}
+.hero{color:#fff;background:linear-gradient(90deg,var(--hero) 0,color-mix(in srgb,var(--hero) 96.1%,transparent) 34%,color-mix(in srgb,var(--hero) 65.9%,transparent) 62%,color-mix(in srgb,var(--hero) 25.1%,transparent)),url(/start/header.webp) 60% 45%/cover var(--hero)}
 .hero .wrap{padding:42px 0 32px}
 .hero h1{max-width:620px;margin:0;font:normal 46px/1.1 var(--serif);letter-spacing:-1px;text-wrap:balance}
 .hero p{max-width:520px;margin:14px 0 26px;font-size:16px;line-height:1.55;color:#dfe9e7}
@@ -125,7 +125,7 @@
 .cities3d.wide small{font-size:13px;color:var(--muted)}
 .cities3d li span{display:block;margin-top:3px;font-size:13.5px;font-weight:400;line-height:1.45;color:var(--muted)}
 /* The museums: large framed pictures on the wall of their entrance halls, the first one twice as large. On phones one card at a time, to swipe. */
-#start .museums{display:block;padding:20px 22px 22px;border-color:#17443b;background:radial-gradient(90% 120% at 50% 0,#2f6a5d,#17443b 70%);color:#fff}
+#start .museums{display:block;padding:20px 22px 22px;border-color:var(--lobby);background:radial-gradient(90% 120% at 50% 0,var(--lobbyLit),var(--lobby) 70%);color:#fff}
 .museums .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
 #start .museums h2{margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px;color:#fff}
 .museums li{grid-column:span var(--wide)}
@@ -161,7 +161,8 @@
 }
 .cities3d .model{background:var(--tint);object-fit:contain}
 .stories img{object-position:50% 22%}
-@media(min-width:1000px){.cities3d.stories ol{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:701px){.cities3d.four ol{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.cities3d:is(.stories,.four) ol{grid-template-columns:repeat(4,1fr)}}
 .cities3d.row ol{display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .cities3d.row li{flex:0 0 212px;scroll-snap-align:start}
 .cities3d.row strong{margin-top:8px;font-size:14px}
@@ -343,7 +344,7 @@
   .support ul{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
   .support li a{padding:0 8px}
   #start .wrap{width:calc(100% - 32px)}
-  .hero{background-image:linear-gradient(#0c2b32e8,#0c2b32c4),url(/start/header.webp)}
+  .hero{background-image:linear-gradient(color-mix(in srgb,var(--hero) 91%,transparent),color-mix(in srgb,var(--hero) 76.9%,transparent)),url(/start/header.webp)}
   .hero .wrap{padding:32px 0 28px}
   .hero h1{font-size:33px;letter-spacing:-.6px}
   .hero p{font-size:15px;margin:11px 0 20px}
@@ -384,4 +385,4 @@
   .about li a{padding:9px 0}
 }
 /* A phone held sideways shows the backdrop beside its camera. */
-#start::backdrop{background:light-dark(#f6f8f7,#121918)}
+#start::backdrop{background:var(--page)}

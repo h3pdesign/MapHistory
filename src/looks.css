@@ -1,0 +1,52 @@
+/* The colours of the site in its six looks, each as light-dark(light,dark). looks.js offers the choice and sets data-look on the page; without it the first look holds.
+   A sample of a look carries data-look itself. Colours with a meaning (topics, borders, sides in a battle) do not belong here.
+   --page lies behind the panels, --soft and --well are quiet areas on them, --stripe to --veil are for the History timeline. looks.test.js checks that texts stay readable. */
+:root,[data-look=orbiseum]{
+  --text:light-dark(#18231f,#e6edea);--muted:light-dark(#5a6864,#a3b1ac);--accent:light-dark(#116654,#7fcdb7);--fill:light-dark(#116654,#1b7561);--accent-deep:light-dark(#0b4d40,#238a73);--tint:light-dark(#e9f2ee,#24403a);
+  --surface:light-dark(#fff,#1c2624);--page:light-dark(#f6f8f7,#121918);--soft:light-dark(#f3f6f4,#243230);--track:light-dark(#e2e8e4,#3b4945);--off:light-dark(#cbd2cf,#4c5b56);
+  --line:light-dark(#e3e7e5,#32403c);--edge:light-dark(#ccd5d0,#465650);--sunken:#2a3633;--hero:#0c2b32;--night:#133e44;--lobby:#17443b;--lobbyLit:#2f6a5d;
+  --well:light-dark(#e9edeb,var(--sunken));--bar:light-dark(#e6ebe8,#35433f);--mapGlow:light-dark(#fafbfa,#26312e);--mapGround:light-dark(#eaeeec,#161e1c);
+  --stripe:light-dark(#eef2f0,#2a3633);--stripe2:light-dark(#f6f8f7,#222d2a);--pale:light-dark(#a5c4ba,#3f655a);--veil:light-dark(#ffffffb8,#1c2624b8)
+}
+/* What the other looks derive from their own colours. */
+[data-look]:not([data-look=orbiseum]){
+  --night:var(--hero);--lobby:color-mix(in srgb,var(--fill) 45%,var(--hero));--lobbyLit:color-mix(in srgb,var(--fill) 80%,var(--hero));--well:light-dark(var(--track),var(--sunken));--bar:var(--track);--mapGlow:light-dark(var(--page),var(--soft));--mapGround:light-dark(var(--track),var(--page));
+  --stripe:light-dark(var(--soft),var(--sunken));--stripe2:light-dark(var(--page),var(--surface));--pale:color-mix(in srgb,var(--accent) 38%,var(--surface));--veil:color-mix(in srgb,var(--surface) 72%,transparent)
+}
+[data-look=parchment]{
+  --text:light-dark(#2b2118,#f0e7d8);--muted:light-dark(#6b5a45,#bdae97);--accent:light-dark(#7d4a16,#e3b36f);--fill:light-dark(#7d4a16,#8a5721);--accent-deep:light-dark(#613709,#a0682c);--tint:light-dark(#f1e4cb,#43341f);
+  --surface:light-dark(#fdf8ec,#29221a);--page:light-dark(#f4ecd9,#1c1711);--soft:light-dark(#f6eedb,#332a1f);--track:light-dark(#e4d8bf,#4d4030);--off:light-dark(#cfc1a5,#5f503d);
+  --line:light-dark(#e7dcc4,#41362a);--edge:light-dark(#d3c4a5,#5b4c3a);--sunken:#382e22;--hero:#2e2012
+}
+[data-look=aegean]{
+  --text:light-dark(#14222f,#e4ecf4);--muted:light-dark(#526474,#a2b3c4);--accent:light-dark(#1a5a96,#86bdee);--fill:light-dark(#1a5a96,#23649f);--accent-deep:light-dark(#114475,#2f78ba);--tint:light-dark(#e4eff9,#1f3a54);
+  --surface:light-dark(#fff,#19232e);--page:light-dark(#f4f7fa,#10171f);--soft:light-dark(#f0f5f9,#212e3b);--track:light-dark(#dde6ee,#384959);--off:light-dark(#c6d1db,#495b6c);
+  --line:light-dark(#dfe7ee,#2f3d4b);--edge:light-dark(#c6d2de,#45576a);--sunken:#273442;--hero:#0c2340
+}
+[data-look=porphyry]{
+  --text:light-dark(#2a1a26,#f0e6ed);--muted:light-dark(#6c5766,#bca9b6);--accent:light-dark(#8a2a5b,#eda3c6);--fill:light-dark(#8a2a5b,#96386a);--accent-deep:light-dark(#6c1c45,#ad4a7e);--tint:light-dark(#f7e8ef,#482a3b);
+  --surface:light-dark(#fff,#271d25);--page:light-dark(#f9f5f7,#1a1318);--soft:light-dark(#f7f1f4,#32262f);--track:light-dark(#eadfe5,#4b3a46);--off:light-dark(#d6c7d0,#5d4a57);
+  --line:light-dark(#ebe1e7,#40323b);--edge:light-dark(#d8c8d1,#5a4753);--sunken:#372a34;--hero:#32122a
+}
+[data-look=terracotta]{
+  --text:light-dark(#2c1c16,#f3e8e2);--muted:light-dark(#6f574d,#c2aca1);--accent:light-dark(#a03a1c,#f2a284);--fill:light-dark(#a03a1c,#a5431f);--accent-deep:light-dark(#7f2a11,#b9522e);--tint:light-dark(#fbe6dc,#4b2c20);
+  --surface:light-dark(#fffaf7,#2a1f1a);--page:light-dark(#f9f0ea,#1c1411);--soft:light-dark(#f8eee8,#352821);--track:light-dark(#ecdcd2,#503d34);--off:light-dark(#d8c3b7,#634e43);
+  --line:light-dark(#eddfd6,#44342c);--edge:light-dark(#dbc7bb,#5f4a40);--sunken:#3a2c25;--hero:#381a10
+}
+[data-look=graphite]{
+  --text:light-dark(#16181a,#eceeef);--muted:light-dark(#55595d,#adb2b6);--accent:light-dark(#2c3237,#d5dade);--fill:light-dark(#2c3237,#596068);--accent-deep:light-dark(#14181b,#6d757d);--tint:light-dark(#e9ebed,#373c41);
+  --surface:light-dark(#fff,#212427);--page:light-dark(#f5f6f6,#151719);--soft:light-dark(#f1f2f3,#2b2f32);--track:light-dark(#dfe2e4,#454a4f);--off:light-dark(#c8ccd0,#575d63);
+  --line:light-dark(#e2e4e6,#3a3f43);--edge:light-dark(#cbcfd3,#52585d);--sunken:#303438;--hero:#1b1f23
+}
+
+/* The choice: named on the start page, dots in the menu. */
+[data-look]:is(i){display:block;flex:none;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--page) 50%,var(--fill) 50.5%);box-shadow:inset 0 0 0 1px var(--edge)}
+.lookCards{display:grid;grid-template-columns:repeat(3,auto);flex:none;gap:8px}
+.lookCards button{justify-content:flex-start;gap:9px;height:44px;padding:0 14px 0 11px;border:1px solid var(--line);border-radius:9px;font-size:13.5px;font-weight:570;white-space:nowrap}
+.lookCards [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
+.siteMenu .lookDots{grid-column:-2/-1;display:flex;align-items:center;justify-content:space-between}
+.siteMenu:not(#_#_) .lookDots button{display:grid;place-items:center;width:34px;height:40px;min-width:0;min-height:0;padding:0;border:0;border-radius:8px;background:none}
+.siteMenu:not(#_#_) .lookDots [aria-pressed=true] i{outline:2px solid var(--accent);outline-offset:2px}
+.siteMenu:not(#_#_) .lookDots button:focus-visible{outline:2px solid var(--accent);outline-offset:-1px}
+.lookDots span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:700px){.lookCards{grid-template-columns:repeat(2,minmax(0,1fr))}.lookCards button{white-space:normal;text-align:left;line-height:1.2}}
