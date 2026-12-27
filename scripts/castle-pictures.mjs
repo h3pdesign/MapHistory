@@ -63,9 +63,9 @@ if(!tables&&!onlyParts)for(const {id} of chosen){
     page.on('pageerror',e=>console.error(e.message));await page.addInitScript(whole)
     await page.goto(base+'blank-castle')
     const url=await page.evaluate(async([id,bare])=>{
-      const [{castleStage},{castles3d}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js')]),castle=await castles3d.find(c=>c.id===id).load()
+      const [{castleStage},{castles3d}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js')]),castle=await castles3d.find(c=>c.id===id).load(),far=bare?null:await (await import('/src/castles/beyond.js')).beyond(castle)
       Object.defineProperty(window,'devicePixelRatio',{value:2})
-      const buffer=await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),stage=castleStage(document.querySelector('#stage'),castle,buffer)
+      const buffer=await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),stage=castleStage(document.querySelector('#stage'),castle,buffer,{beyond:far})
       if(!bare)await window.whole(stage,castle,buffer)
       stage.show(false);stage.look(bare?castle.mini.view:castle.cover||castle.home,true)
       bare?stage.bare(castle.mini.foot):stage.paint()

@@ -19,9 +19,9 @@ export function natural(buffer,zero){
     return k<=0?fine(x,z):k>=1?far(x,z):fine(x,z)*(1-k)+far(x,z)*k
   }
 }
-/** Builds a castle: sheets of triangles by years and the height of the ground. */
-export function raise(castle,buffer,options){
-  const heights=buffer?natural(buffer,castle.zero):()=>0,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed,options)
+/** Builds a castle: sheets of triangles by years and the height of the ground. widen: turns its heights into those of a wider land, see beyond.js. */
+export function raise(castle,buffer,{widen,...options}={}){
+  const own=buffer?natural(buffer,castle.zero):()=>0,heights=widen?widen(own):own,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed,options)
   const data=buffer&&survey(buffer)
   castle.build(kit,ground,data)
   return {ground,around:data?.around,sheets:[...kit.sheets.values()].filter(s=>s.n),trees:kit.trees||[],count:kit.count()}
