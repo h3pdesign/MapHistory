@@ -45,9 +45,26 @@ export const cannons={
   'gb-screw':{calibre:.0635,barrel:1.68,wheel:.95,wood:'#5a5f58',track:.95,profile:'screw'},
   'fr-mitrailleuse':{calibre:.155,barrel:1.5,wheel:1.4,wood:'#5d6b45',track:1.45,block:true,profile:'mitrailleuse'}
 }
-/** fine: see landKit. A rough model has no tools and no shot beside it. */
-export function buildCannon(id,fine=1){
-  const c=cannons[id],k=landKit(fine),{bar,box,turned,ring,at,loft,tube,ball}=k,W=[[c.wood,...c.wood==='#c29a3c'?['#b88f33']:[]],'paint'],bronze={ordnance:['#33363a','iron'],parrott:['#2b2b2d','iron'],krupp:['#6d737a','metal'],armstrong:['#3a3d40','iron'],whitworth:['#33363a','iron'],bange:['#4a4e4f','iron'],screw:['#3a3d40','iron'],gatling:['#a97b3c','metal']}[c.profile]||c.metal||['#b0803a','metal'],R=c.wheel/2,cal=c.calibre,L=c.barrel,half=c.track/2
+// Smooth barrels of the 19th century: Napoleon and La Hitte, the slim Ordnance rifle, the Parrott with its band, Krupp's breech-loader and others, [share of the length, radius]
+const outlines={
+  smooth:[[0,1],[.3,.97],[.36,.9],[.92,.62],[.95,.63],[.985,.74],[1,.7]],
+  ordnance:[[0,1.12],[.2,1.18],[.4,1.02],[.7,.72],[1,.58]],
+  parrott:[[0,1.32],[.004,1.38],[.17,1.38],[.175,1.08],[.4,1],[.93,.68],[.95,.68],[.98,.78],[1,.74]],
+  armstrong:[[0,.9],[.05,.9],[.052,1.2],[.2,1.2],[.205,1.02],[.42,.95],[.425,.72],[1,.45]],
+  mitrailleuse:[[0,.35],[.3,.35],[.31,.42],[.36,.42],[.37,.32],[.9,.2],[.91,.28],[1,.28]],
+  whitworth:[[0,1.5],[.05,1.5],[.052,1.15],[.36,1.1],[.7,.8],[1,.55]],
+  bange:[[0,1],[.12,1],[.122,1.12],[.24,1.12],[.245,.98],[.42,.92],[.425,.78],[.98,.42],[.985,.55],[1,.55]],
+  screw:[[0,1.2],[.03,1.35],[.36,1.25],[.365,1.55],[.43,1.55],[.435,1],[1,.62]],
+  gatling:[[0,.42],[.34,.42],[.35,.5],[.38,.5]],
+  krupp:[[0,1.06],[.24,1.06],[.245,.98],[.44,.95],[.445,.82],[1,.55]]
+}
+export const outlineOf=(c,b,wall)=>outlines[c.profile].map(([x,s])=>[b+c.barrel*x,c.calibre/2+wall*s*(c.profile==='ordnance'?1.05:1)])
+const metals={ordnance:['#33363a','iron'],parrott:['#2b2b2d','iron'],krupp:['#6d737a','metal'],armstrong:['#3a3d40','iron'],whitworth:['#33363a','iron'],bange:['#4a4e4f','iron'],screw:['#3a3d40','iron'],gatling:['#a97b3c','metal']}
+export const metalOf=c=>metals[c.profile]||c.metal||['#b0803a','metal']
+/** The light gun that stands on the battlefields. The fine one of the register comes from fineCannons.js, which the battles need not load. */
+export function buildCannon(id,fine=.34){
+  const c=cannons[id]
+  const k=landKit(fine),{bar,box,turned,ring,at,loft,tube,ball}=k,W=[[c.wood,...c.wood==='#c29a3c'?['#b88f33']:[]],'paint'],bronze=metalOf(c),R=c.wheel/2,cal=c.calibre,L=c.barrel,half=c.track/2
   const axle=[0,R,0],trunnion=R+.24,tilt=c.howitzer?.2:.045
   // Wheels with twelve or fourteen spokes, dished a little outwards
   for(const s of [-1,1])k.wheels([0,R,s*half],R,()=>at([0,R,s*half],[0,0,0],()=>{
@@ -75,20 +92,8 @@ export function buildCannon(id,fine=1){
   at([0,trunnion+.01,0],[0,0,tilt],()=>{
     const b=-L*q,m=L*(1-q),r=x=>cal/2+x,many=['mitrailleuse','gatling'].includes(modern)
     k.muzzle([m,0,0],many?.013:cal,many?'burst':'gun')
-    // Smooth barrels of the 19th century: Napoleon and La Hitte, the slim Ordnance rifle, the Parrott with its band, Krupp's breech-loader
     if(modern){
-      const outline={
-        smooth:[[0,1],[.3,.97],[.36,.9],[.92,.62],[.95,.63],[.985,.74],[1,.7]],
-        ordnance:[[0,1.12],[.2,1.18],[.4,1.02],[.7,.72],[1,.58]],
-        parrott:[[0,1.32],[.004,1.38],[.17,1.38],[.175,1.08],[.4,1],[.93,.68],[.95,.68],[.98,.78],[1,.74]],
-        armstrong:[[0,.9],[.05,.9],[.052,1.2],[.2,1.2],[.205,1.02],[.42,.95],[.425,.72],[1,.45]],
-        mitrailleuse:[[0,.35],[.3,.35],[.31,.42],[.36,.42],[.37,.32],[.9,.2],[.91,.28],[1,.28]],
-        whitworth:[[0,1.5],[.05,1.5],[.052,1.15],[.36,1.1],[.7,.8],[1,.55]],
-        bange:[[0,1],[.12,1],[.122,1.12],[.24,1.12],[.245,.98],[.42,.92],[.425,.78],[.98,.42],[.985,.55],[1,.55]],
-        screw:[[0,1.2],[.03,1.35],[.36,1.25],[.365,1.55],[.43,1.55],[.435,1],[1,.62]],
-        gatling:[[0,.42],[.34,.42],[.35,.5],[.38,.5]],
-        krupp:[[0,1.06],[.24,1.06],[.245,.98],[.44,.95],[.445,.82],[1,.55]]
-      }[modern].map(([x,s])=>[b+L*x,cal/2+wall*s*(modern==='ordnance'?1.05:1)]),knob=['krupp','armstrong','mitrailleuse','whitworth','bange','gatling'].includes(modern)?[[b,0]]:[[b-cal*1.35,0],[b-cal*1.2,cal*.3],[b-cal*.95,cal*.36],[b-cal*.7,cal*.26],[b-cal*.5,cal*.26],[b-cal*.3,cal*.6],[b-cal*.08,outline[0][1]*.9]]
+      const outline=outlineOf(c,b,wall),knob=['krupp','armstrong','mitrailleuse','whitworth','bange','gatling'].includes(modern)?[[b,0]]:[[b-cal*1.35,0],[b-cal*1.2,cal*.3],[b-cal*.95,cal*.36],[b-cal*.7,cal*.26],[b-cal*.5,cal*.26],[b-cal*.3,cal*.6],[b-cal*.08,outline[0][1]*.9]]
       if(modern==='mitrailleuse'){
         // 25 barrels in five rows inside a bronze casing, a block with a plate of cartridges behind, and the crank
         turned([...knob,...outline,[m,0]],bronze,{n:44});for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)turned([[m,0],[m,.0095],[m+.004,.0095],[m+.004,0]],['#17130f','iron'],{centre:[0,i*.027,j*.027],n:10})
@@ -121,20 +126,5 @@ export function buildCannon(id,fine=1){
     if(!c.howitzer||c.seat)for(const s of [-1,1])tube([[cal*.9,r(wall)*.74,s*cal*.42],[cal*.7,r(wall)*.74+cal*.62,s*cal*.55],[-cal*.6,r(wall)*.76+cal*.62,s*cal*.55],[-cal*.9,r(wall)*.76,s*cal*.42]],[.018,.018,.018,.018],bronze,{n:8,across:[0,0,1]})
     turned([[0,.016],[.025,.016],[.025,0]],bronze,{centre:[b+cal*.9,r(wall)*.96,0],turn:[0,0,Math.PI/2],n:12})
   })
-  if(fine<1)return k.made(1)
-  // Rammer and sponge at the side, a bucket under the axle and a few shot on the ground
-  const side=gap+.12;bar([-1.75,R-.42,side],[.35,R+.1,side],.017,tan,.017,10);bar([.35,R+.1,side],[.52,R+.142,side],cal*.42,['#c9bfa5','fur'],cal*.42,14);bar([-1.75,R-.42,side],[-1.88,R-.452,side],cal*.4,tan,cal*.4,14)
-  bar([.16,R-.34,.0],[.16,R-.12,.0],.1,['#5b4128','wood'],.115,16);tube([[.16,R-.12,-.1],[.16,R+.0,0],[.16,R-.12,.1]],[.007,.007,.007],iron,{n:6})
-  if(modern==='mitrailleuse')k.stays(()=>{
-    // Two spare plates with their 25 cartridges
-    for(const x of [.2,.55]){box([x,.03,half+.62],[.2,.06,.2],bronze);for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)bar([x+i*.034,.06,half+.62+j*.034],[x+i*.034,.12,half+.62+j*.034],.009,['#8d8a80','metal'],.005,8)}
-  })
-  if(['mitrailleuse','gatling'].includes(modern))return k.made(1.6)
-  if(['ordnance','parrott','krupp','armstrong','whitworth','bange','screw'].includes(modern)||id==='fr-lahitte'){
-    // Long shells for rifled barrels
-    k.stays(()=>{for(const i of [0,1,2,3])turned([[0,0],[0,cal*.48],[cal*1.35,cal*.48],[cal*1.9,cal*.34],[cal*2.25,cal*.08],[cal*2.27,0]],iron,{centre:[.3+i*cal*1.4,0,half+.62],turn:[0,0,Math.PI/2]})})
-    return k.made(1.6)
-  }
-  const pile=cal/2,px=.35,pz=half+.62;k.stays(()=>{for(const [i,j,l] of [[0,0,0],[1,0,0],[2,0,0],[.5,.87,0],[1.5,.87,0],[1,1.73,0],[.5,.29,1],[1.5,.29,1],[1,1.15,1],[1,.58,2]])ball([px+i*cal,pile+l*cal*.816,pz+j*cal],pile,iron,{n:18})})
-  return k.made(1.6)
+  return k.made(1)
 }
