@@ -33,11 +33,12 @@ test('cards of lost boats tell the day, the cause and who sank them',()=>{
   assert.equal(by('VC-9 (USS Bogue)',1),'Staffel VC-9 der US-Marine (USS Bogue)')
   assert.equal(by('RAF 120',1),'Staffel 120 der RAF')
 })
-test('lost boats of the Second World War lead to pages that the ships register has',async()=>{
+test('lost boats of both World Wars lead to pages that the ships register has',async()=>{
   const {lost}=await json('uboats/map'),ids=new Set((await json('ships/index')).map(s=>s.id)),links=lost.flatMap(spot=>wreck(spot).ships)
-  assert.equal(links.length,772)
+  assert.equal(links.length,944)
   assert.deepEqual(links.filter(([,id])=>!ids.has(id)),[])
   assert.deepEqual(links.find(([name])=>name==='U 47'),['U 47','u-47'])
+  assert.deepEqual(links.find(([name])=>name==='U 15'),['U 15','u-15-1911'])
 })
 test('the periods of the U-boats cover both wars',()=>{
   for(const year of Object.keys(hit))assert.ok(periods.some(([first,last])=>year>=first&&year<=last),year)

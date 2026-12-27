@@ -55,14 +55,16 @@ export const by=(text,german)=>text.split(', ').map(name=>{
 }).join(', ')
 // Boats bombed before they entered service.
 const unfinished=new Set(['U 329','U 884','U 886','U 906','U 2532','U 2537','U 4708'])
+// Numbers of 1910 to 1918 that came again in the Second World War: the ships register adds the year to their address.
+const years={1910:[5,6,7,11,12,13],1911:[8,10,14,15],1912:[18,20],1913:[23,26],1914:[27,28,29,31,32,34,36,37,44],1915:[40,41,45,48,49,50,51,66,68,69,74],1916:[58,59,61,64,75,76,78,81,83,84,85,87,88,89,93],1917:[92,95,99,102,103,104,106,109,110,154,156]}
+const page=(name,date)=>name.toLowerCase().replace(' ','-')+(date<'1939'&&name.startsWith('U ')?'-'+Object.keys(years).find(y=>years[y].includes(+name.slice(2))):'')
 // The card of a place where boats were lost.
 export function wreck([lon,lat,rough,boats],shown=boats){
   const many=shown.length>1
   const text=german=>shown.map(([name,date,cause,who])=>`${many?name+': ':''}${day(date,german)}, ${how[cause][german]}${who?` (${by(who,german)})`:''}.`).join(' ')
     +(rough?german?' Der Ort ist nur ungefähr bekannt.':' The place is only roughly known.':'')
   const title=shown.map(b=>b[0]).join(', ')
-  // The ships register has the boats that served from 1935 to 1945 only.
-  const ships=shown.filter(([name,date])=>date>'1939'&&!unfinished.has(name)).map(([name])=>[name,name.toLowerCase().replace(' ','-')])
+  const ships=shown.filter(([name])=>!unfinished.has(name)).map(([name,date])=>[name,page(name,date)])
   return {names:[title,title],points:[lon,lat],ships,record:[lon,lat,title,'',['',0,0,''],many?['U-boats lost here','Hier verlorene U-Boote']:['U-boat lost here','Hier verlorenes U-Boot'],[text(0),text(1)],
     [...new Set(shown.map(([name,date])=>date<'1939'?'https://uboat.net/wwi/fates/losses/':`https://uboat.net/boats/${name.replace(/\W/g,'').toLowerCase()}.htm`))].slice(0,3)]}
 }

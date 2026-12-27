@@ -129,6 +129,18 @@ def placed(file, zone):
     return file
 
 
+def austria(kind, x, y, reach=300):
+    """A square out of the terrain (DTM) or surface model (DSM) of Austria, whose tiles of 50 km are read in part."""
+    cache.mkdir(exist_ok=True, parents=True)
+    file = cache / f'at_{kind}_{x:.0f}_{y:.0f}.tif'
+    if not file.exists():
+        with rasterio.open(f'/vsicurl/https://data.bev.gv.at/download/ALS/{kind}/20250915/ALS_{kind}_CRS3035RES50000mN{int(y // 50000) * 50000}E{int(x // 50000) * 50000}.tif') as data:
+            part = data.window(x - reach, y - reach, x + reach, y + reach).round_offsets().round_lengths()
+            with rasterio.open(file, 'w', driver='GTiff', width=part.width, height=part.height, count=1, dtype='float32', crs=3035, transform=data.window_transform(part)) as out:
+                out.write(data.read([1], window=part).astype('float32'))
+    return file
+
+
 def pictured(url, name, x, y, zone, reach=265, size=1325):
     """The same for a picture of a map service, which carries no place."""
     w, s, e, n = (round(v) for v in (x - reach, y - reach, x + reach, y + reach))
@@ -207,6 +219,8 @@ OFFICES = {
     'cz': (5514, lambda x, y, r: [], lambda x, y: [placed(window(CZECH.format('2/rest/services/dmr5g/ImageServer/exportImage', 600, 'tiff&pixelType=F32'), 'dmr_cz', x, y, 300), 5514)],
            lambda x, y: [placed(window(CZECH.format('2/rest/services/dmp/ImageServer/exportImage', 1200, 'tiff&pixelType=F32'), 'dmp_cz', x, y, 300), 5514)],
            lambda x, y: [pictured(CZECH.format('1/rest/services/ORTOFOTO/MapServer/export', 1500, 'png24'), 'dop_cz', x, y, 5514, 300, 1500)]),
+    # Austria: the land and a surface model of one metre. There is no picture, so ways come from the map.
+    'at': (3035, lambda x, y, r: [], lambda x, y: [austria('DTM', x, y)], lambda x, y: [austria('DSM', x, y)], lambda x, y: []),
     # Switzerland: the land only. Its measured roofs come as a geodatabase; the castle is drawn by hand after them.
     'ch': (2056, lambda x, y, r: [], lambda x, y: swiss('swissalti3d', '_0.5_2056_5728.tif', x, y, 270), lambda x, y: swiss('swisssurface3d-raster', '.tif', x, y, 255),
            lambda x, y: swiss('swissimage-dop10', '_0.1_2056.tif', x, y, 255)),
@@ -303,7 +317,9 @@ def around(name, office, lon, lat, x, y, feet, close, reach):
         shapes = [s for s in shapes if not s.is_empty]
         return rasterize(shapes, size, transform=grid).astype(bool) if shapes else np.zeros(size, bool)
     zone, _, _, top, picture = OFFICES[office]
-    colour = above(picture(x, y), zone, frame_, [1, 2, 3], Resampling.bilinear)
+    pictures = picture(x, y)
+    # Without a picture everything counts as shadow, where the map decides.
+    colour = above(pictures, zone, frame_, [1, 2, 3], Resampling.bilinear) if pictures else np.full((3, 1250, 1250), 60, 'float32')
     high = above(top(x, y), zone, frame_, [1], Resampling.max)[0]
     if office != 'mv':
         high -= ndimage.map_coordinates(close, np.mgrid[:1250, :1250] * .16, order=1, mode='nearest')
