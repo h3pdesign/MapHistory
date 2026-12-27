@@ -5,10 +5,10 @@ import {enrol} from './steelShip.js'
 import {missile,pair} from './coldWarClasses.js'
 import './merchantShip.js'
 const white=[.62,.62,.58],black=[.028,.03,.033],red=[.27,.055,.035],buff=[.5,.31,.1],orange=[.55,.15,.03],green=[.08,.17,.11],brown=[.2,.07,.045],wood=[.3,.2,.11],yellow=[.55,.38,.03]
-const coat=(hull,deck=brown,more={})=>({grey:white,hull,deck,...more})
+export const coat=(hull,deck=brown,more={})=>({grey:white,hull,deck,...more})
 // The name on the bow stands behind the anchor.
-const merchant=({letters,...c})=>missile({entry:.3,stern:.84,fat:.25,flare:1,rake:6,back:2,...c,...letters&&{letters:letters.map(([text,p,y,h,tone])=>[text,p<.12?Math.max(p,.068+text.length*h*.43/c.L):p,y,h,tone])},draw:'merchant'})
-const steps=(from,to,n)=>Array.from({length:n},(_,i)=>from+(to-from)*i/(n-1))
+export const merchant=({letters,...c})=>missile({entry:.3,stern:.84,fat:.25,flare:1,rake:6,back:2,...c,...letters&&{letters:letters.map(([text,p,y,h,tone])=>[text,p<.12?Math.max(p,.068+text.length*h*.43/c.L):p,y,h,tone])},draw:'merchant'})
+export const steps=(from,to,n)=>Array.from({length:n},(_,i)=>from+(to-from)*i/(n-1))
 const bridge=(p,l,w,y,h,wing)=>[[p,0,l,w,y,h,[],2],[p-.001,0,l*.72,wing,y+h,3,[.8,0,.2],1]]
 
 // Tramps, coasters and cargo ships

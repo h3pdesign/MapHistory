@@ -16,3 +16,12 @@ export const tumble=(B,k)=>Array.from({length:33},(_,i)=>{
   const f=i/32,aft=power=>Math.sqrt(Math.max(0,1-Math.max(0,(f-.68)/.32)**power)),bow=power=>f<.38?1-(1-f/.38)**power:1
   return [Math.round(f*1e4)/1e4,...[B/2*(1-k)*bow(2.1)*aft(2.8),B/2*bow(1.8)*aft(2.3)].map(v=>Math.round(v*100)/100)]
 })
+/** The same for a slim hull with a broad flat stern. stern: its share of the beam at the deck. */
+export const broad=(B,stern)=>Array.from({length:33},(_,i)=>{
+  const f=i/32,k=Math.max(0,(f-.6)/.4),bow=power=>f<.44?1-(1-f/.44)**power:1
+  return [Math.round(f*1e4)/1e4,...[B/2*bow(2)*(1-(1-stern)*k**2.2),B/2*bow(1.7)*(1-(1-stern*.8)*k**2)].map(v=>Math.round(v*100)/100)]
+})
+/** A catapult for aircraft that lies lengthwise, as a house. */
+export const rail=(L,f,y,long=19)=>[f-long/2/L,f+long/2/L,1.5,y,.9]
+/** A casing under every funnel. src/steelShip.js draws none for classes with a bridge tower or tops of their own. */
+export const footed=c=>!c.drums||c.flight?c:{...c,houses:[...c.houses,...c.funnels.map(([f,l,w])=>[f-(l/2+1.3)/c.L,f+(l/2+1.3)/c.L,w+2.4,c.deck.findLast(([from])=>from<=f)[1],3.6])]}

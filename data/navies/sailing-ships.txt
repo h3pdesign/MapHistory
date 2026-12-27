@@ -572,3 +572,160 @@ unsure part
 look Over all she measures 89.3 metres and is 12 metres broad. The hull of 81 metres is an estimate. | Über alles misst sie 89,3 Meter, bei 12 Metern Breite. Der Rumpf von 81 Metern ist geschätzt.
 link gorchfock
 see https://www.bundeswehr.de/de/ausruestung-technik-bundeswehr/seesysteme-bundeswehr/segelschulschiff-gorch-fock Bundeswehr, Segelschulschiff Gorch Fock
+
+= war:Friedrich Wilhelm zu Pferde | line | germany | 1681 | 1693
+model 50 dutch1670 oakBlue brandenburg 10
+size 38.1 x 10.4
+guns 50
+built 1681 | Pillau, finished at Königsberg | Pillau, fertiggestellt in Königsberg
+crew 300 in 1687, 160 in 1692 | 300 im Jahr 1687, 160 im Jahr 1692
+fate Burnt off Cape Spartel, Morocco, on 1 November 1693 | Am 1. November 1693 vor Kap Spartel in Marokko verbrannt
+en The largest warship of the small navy of Brandenburg, named after the Great Elector on horseback. She came to Emden in 1685 and guarded merchant ships. In 1692 she sailed to Africa and the West Indies. She did not come home from that voyage.
+de Das größte Kriegsschiff der kleinen brandenburgischen Marine, benannt nach dem Großen Kurfürsten zu Pferde. 1685 kam es nach Emden und schützte Handelsschiffe. 1692 segelte es nach Afrika und in die Karibik. Von dieser Reise kehrte es nicht zurück.
+unsure part
+look The model has her length and breadth on a Dutch hull of her time. The carved horseman at her stern is not shown. | Das Modell hat ihre Länge und Breite auf einem niederländischen Rumpf ihrer Zeit. Der geschnitzte Reiter am Heck ist nicht gezeigt.
+see https://threedecks.org/index.php?display_type=show_ship&id=17557 Three Decks, Friedrich Wilhelm zu Pferde
+
+= war:La Réale | galley | france | 1694 | 1720
+model reale - spain bourbon
+size 57 x 12
+guns 5
+rig Two masts with lateen sails, 48 oars | Zwei Masten mit Lateinsegeln, 48 Riemen
+crew About 400 rowers and 150 soldiers and officers | Etwa 400 Ruderer und 150 Soldaten und Offiziere
+fate Taken out of service in 1720 | 1720 außer Dienst gestellt
+en The flagship of the galleys of Louis XIV, meant above all to show his splendour in the Mediterranean. Convicts and forced men pulled the oars. The gilded carvings of her stern are kept in the Musée national de la Marine in Paris. The corps of the galleys was dissolved in 1748.
+de Das Flaggschiff der Galeeren Ludwigs XIV., das im Mittelmeer vor allem seinen Glanz zeigen sollte. Sträflinge und Gezwungene zogen die Riemen. Die vergoldeten Schnitzereien des Hecks bewahrt das Musée national de la Marine in Paris. 1748 wurde das Korps der Galeeren aufgelöst.
+look The model has her length, her 48 oars and five guns. The breadth of 12 metres is taken over the frame of the oars. The figures of the stern are simplified. Another source counts 800 people aboard. | Das Modell hat ihre Länge, 48 Riemen und fünf Kanonen. Die Breite von 12 Metern ist über den Ruderrahmen gerechnet. Die Figuren am Heck sind vereinfacht. Eine andere Quelle zählt 800 Menschen an Bord.
+see https://www.actu-juridique.fr/culture/vogue-la-reale/ Actu-Juridique, Vogue la Réale
+see https://musee-hardelot.fr/hpi-la-reale.html Musée d’Hardelot, La Réale
+see https://mnm.webmuseo.com/ws/musee-national-marine/app/collection/record/9729 Musée national de la Marine, model of the Réale
+
+= war:Valmy | line | france | 1847 | 1891
+model 120 french1800 white1 french 16
+size 63.9 x 17.04
+guns 116
+built 1847 | Designed by Paul-Marie Leroux | Entworfen von Paul-Marie Leroux
+fate Broken up in 1891 | 1891 abgewrackt
+en The last great three-decker of France and the only one of her class finished as a pure sailing ship. She was a flagship in the Crimean War. From 1863 she trained the young officers of the navy at Brest under the name Borda, until 1890.
+de Der letzte große Dreidecker Frankreichs und der einzige seiner Klasse, der als reines Segelschiff fertig wurde. Im Krimkrieg war er Flaggschiff. Von 1863 bis 1890 bildete er in Brest unter dem Namen Borda die jungen Offiziere der Marine aus.
+unsure part
+look The model has her length at the waterline and her breadth on a French hull of about 1800; her own sides were straighter. | Das Modell hat ihre Länge in der Wasserlinie und ihre Breite auf einem französischen Rumpf um 1800. Ihre eigenen Seiten waren gerader.
+see https://acbx41.over-blog.com/2016/08/valmy-vaisseau-de-120-canons.html Blog acbx41, Valmy, vaisseau de 120 canons
+
+= find:pinta | sail | spain | 1492
+name Pinta | Pinta
+rig Three masts | Drei Masten
+en One of the three ships with which Columbus crossed the Atlantic in 1492, and the fastest of them. Martín Alonso Pinzón commanded her. On 12 October 1492 a sailor aboard her, Rodrigo de Triana, was the first to see land.
+de Eines der drei Schiffe, mit denen Kolumbus 1492 den Atlantik überquerte, und das schnellste. Martín Alonso Pinzón führte es. Am 12. Oktober 1492 sah der Matrose Rodrigo de Triana von Bord aus als Erster Land.
+unsure part
+look No picture or measure of the ship survives. Length and breadth follow the estimate of the historian Carla Rahn Phillips, the rig is that of the Niña after her change in the Canaries. | Weder Bild noch Maße des Schiffs sind erhalten. Länge und Breite folgen der Schätzung der Historikerin Carla Rahn Phillips, die Takelung ist die der Niña nach dem Umbau auf den Kanaren.
+link nina
+see http://columbuslandfall.com/ccnav/ships.shtml Columbus Navigation, Columbus’s Ships
+
+= find:botafogo | sail | portugal | 1534 | 1550
+name São João Baptista, called Botafogo | São João Baptista, genannt Botafogo
+built 1534 | Portugal | Portugal
+en The great galleon of Portugal was thought the strongest warship of her time; 366 bronze guns are named, most of them surely small. In 1535 she led the attack on Tunis for Charles V under the Infante Luís. Her ram is said to have broken the chain before La Goletta. Botafogo means spitfire.
+de Die große Galeone Portugals galt als stärkstes Kriegsschiff ihrer Zeit. Genannt werden 366 bronzene Geschütze, die meisten sicher klein. 1535 führte sie unter dem Infanten Luís den Angriff auf Tunis für Karl V. an. Ihr Sporn soll die Kette vor La Goletta gesprengt haben. Botafogo heißt Feuerspeier.
+unsure part
+look No measures of the ship are known. The size of the model is an estimate for about 1,000 tons, and it shows fewer guns. | Maße des Schiffs sind nicht bekannt. Die Größe des Modells ist für etwa 1.000 Tonnen geschätzt, und es zeigt weniger Geschütze.
+see http://espacoememoria.blogspot.com/2014/06/o-galeao-sao-joao-baptista-de-alcunha-o.html Espaço e Memória, O galeão São João Baptista
+see https://techhistorian.com/largest-galleon-ever-built/ Tech Historian, largest galleon ever built
+
+= find:jesuslubeck | sail | england | 1544 | 1568
+name Jesus of Lübeck | Jesus von Lübeck
+rig Four masts | Vier Masten
+fate Lost in the fight of San Juan de Ulúa, Mexico, on 23 September 1568 | Am 23. September 1568 im Gefecht von San Juan de Ulúa in Mexiko verloren
+en Henry VIII bought the great ship of 700 tons for his navy. Queen Elizabeth lent her to John Hawkins, who carried about 600 enslaved Africans to South America on his voyage of 1564. On the next voyage he anchored in a Mexican harbour, where a Spanish fleet attacked. Of six English ships only the Minion and the Judith came away.
+de Heinrich VIII. kaufte das große Schiff von 700 Tonnen für seine Flotte. Königin Elisabeth lieh es John Hawkins, der auf seiner Fahrt von 1564 etwa 600 versklavte Afrikaner nach Südamerika brachte. Auf der nächsten Fahrt ankerte er in einem mexikanischen Hafen, wo ihn eine spanische Flotte angriff. Von sechs englischen Schiffen entkamen nur die Minion und die Judith.
+unsure part
+look No measures of the ship were found. The model has the size of the Mary Rose, which was about as large. | Maße des Schiffs haben sich nicht gefunden. Das Modell hat die Größe der Mary Rose, die etwa gleich groß war.
+link maryrose
+see https://www.worldhistory.org/John_Hawkins/ World History Encyclopedia, John Hawkins
+see https://www.loc.gov/collections/sir-francis-drake/articles-and-essays/drake-biography/the-unfortunate-voyage/ Library of Congress, The Unfortunate Voyage
+
+= find:heemskerck | sail | netherlands | 1638
+name Heemskerck | Heemskerck
+built 1638 | Probably Amsterdam, for the East India Company | Wohl Amsterdam, für die Ostindien-Kompanie
+rig Three masts | Drei Masten
+crew 60 | 60
+en Abel Tasman’s flagship. With this armed yacht and the fluyt Zeehaen he left Batavia in August 1642, sighted Tasmania on 24 November and New Zealand on 13 December. Such yachts were small, fast warships of the Company that scouted and carried a little cargo.
+de Das Flaggschiff von Abel Tasman. Mit dieser bewaffneten Jacht und der Fleute Zeehaen verließ er im August 1642 Batavia, sichtete am 24. November Tasmanien und am 13. Dezember Neuseeland. Solche Jachten waren kleine, schnelle Kriegsschiffe der Kompanie, die erkundeten und etwas Fracht trugen.
+unsure part
+look The model has her size, 106 by 24 Amsterdam feet, about 30 by 6.8 metres. The colours are estimates. | Das Modell hat ihre Größe, 106 mal 24 Amsterdamer Fuß, etwa 30 mal 6,8 Meter. Die Farben sind geschätzt.
+link fluyt
+see https://artitec.nl/de-heemskerck/ Artitec, De Heemskerck
+see https://paperspast.natlib.govt.nz/periodicals/TPRSNZ1895-28.2.5.1.15 National Library of New Zealand, Transactions 1895
+
+= find:astrolabe1811 | sail | france | 1811 | 1851
+name Astrolabe of Dumont d’Urville | Astrolabe von Dumont d’Urville
+built 1811 | A storeship, first named Coquille | Ein Lastschiff, zuerst Coquille genannt
+rig Three masts | Drei Masten
+en As the Coquille she sailed round the world under Duperrey from 1822 to 1825. Renamed after the lost ship of La Pérouse, she went out under Dumont d’Urville, who found the place of that wreck at Vanikoro in 1828. From 1837 to 1840 she sailed with the Zélée to the Antarctic, where he named Adélie Land after his wife.
+de Als Coquille umsegelte sie von 1822 bis 1825 unter Duperrey die Welt. Nach dem verschollenen Schiff von La Pérouse umbenannt, fuhr sie unter Dumont d’Urville, der 1828 bei Vanikoro die Stelle jenes Schiffbruchs fand. Von 1837 bis 1840 segelte sie mit der Zélée in die Antarktis, wo er das Adélieland nach seiner Frau benannte.
+look The model has her size, 31 by 8.7 metres, and her 14 guns. The colours are estimates. | Das Modell hat ihre Größe, 31 mal 8,7 Meter, und ihre 14 Kanonen. Die Farben sind geschätzt.
+link boussole
+see https://www.patrimoine-histoire.fr/Maquettes/Astrolabe.htm Patrimoine-Histoire, L’Astrolabe de Dumont d’Urville
+see https://www.maritime-museum.org/upper-deck/lastrolabe-2/ Maritime Museum, L’Astrolabe
+
+= find:lightning1854 | sail | britain | 1854 | 1869
+name Lightning | Lightning
+built 1854 | Donald McKay, East Boston | Donald McKay, East Boston
+rig Three masts, full-rigged | Drei Masten, Vollschiff
+fate Burnt at Geelong, Australia, on 31 October 1869 while loading wool | Am 31. Oktober 1869 beim Laden von Wolle in Geelong in Australien verbrannt
+en On 1 March 1854, on her first voyage, the log gave a run of 436 sea miles in one day, the longest noted by a sailing ship until then. McKay had built her in Boston for the Black Ball Line of Liverpool. On 16 voyages she took about 5,600 people to Victoria and came home with gold and wool.
+de Am 1. März 1854 verzeichnete das Logbuch auf ihrer ersten Reise 436 Seemeilen an einem Tag, mehr als je zuvor bei einem Segelschiff. McKay hatte sie in Boston für die Black Ball Line aus Liverpool gebaut. Auf 16 Reisen brachte sie etwa 5.600 Menschen nach Victoria und kam mit Gold und Wolle zurück.
+look The model has her size, 226 by 44 feet. The colours are estimates. | Das Modell hat ihre Größe, 226 mal 44 Fuß. Die Farben sind geschätzt.
+link flyingcloud
+see https://collections.museumsvictoria.com.au/items/1346739 Museums Victoria, model of the Lightning
+see http://www.bruzelius.info/Nautica/Ships/Clippers/Lightning(1854).html Lars Bruzelius, Lightning
+
+= find:taeping | sail | britain | 1863 | 1871
+name Taeping | Taeping
+built 1863 | Robert Steele, Greenock | Robert Steele, Greenock
+rig Three masts, full-rigged | Drei Masten, Vollschiff
+fate Wrecked on Ladd Reef in the South China Sea on 22 September 1871 | Am 22. September 1871 auf dem Ladd-Riff im Südchinesischen Meer gestrandet
+en In the great tea race of 1866 she and the Ariel left Foochow at the end of May and reached London on the same evening, 99 days later. They docked within half an hour of each other. In 1867 the Taeping was the first ship home with the new tea.
+de Beim großen Teerennen von 1866 verließen sie und die Ariel Ende Mai Futschou und erreichten London 99 Tage später am selben Abend. Sie machten innerhalb einer halben Stunde fest. 1867 war die Taeping mit dem neuen Tee als erstes Schiff zu Hause.
+look The model has her size, 183 feet 7 inches by 31 feet 1 inch. The colours are estimates. | Das Modell hat ihre Größe, 183 Fuß 7 Zoll mal 31 Fuß 1 Zoll. Die Farben sind geschätzt.
+link ariel1865
+see http://www.bruzelius.info/Nautica/Ships/Clippers/Taeping(1863).html Lars Bruzelius, Taeping
+
+= find:potosi1895 | sail | germany | 1895 | 1925
+name Potosi | Potosi
+built 1895 | J. C. Tecklenborg, Geestemünde | J. C. Tecklenborg, Geestemünde
+rig Five-masted bark | Fünfmastbark
+fate Her coal caught fire off Patagonia on 16 September 1925 as the Chilean Flora; an Argentine cruiser sank the wreck on 19 October | Als chilenische Flora geriet am 16. September 1925 vor Patagonien ihre Kohle in Brand; ein argentinischer Kreuzer versenkte das Wrack am 19. Oktober
+en The first five-masted bark of the shipping company Laeisz, whose ships all had names with P. Under Robert Hilgendorf she fetched nitrate from Chile round Cape Horn. In 1914 she was held in Valparaíso and never sailed for Laeisz again.
+de Die erste Fünfmastbark der Reederei Laeisz, deren Schiffe alle Namen mit P trugen. Unter Robert Hilgendorf holte sie um Kap Hoorn Salpeter aus Chile. 1914 wurde sie in Valparaíso festgehalten und fuhr nie wieder für Laeisz.
+unsure part
+look The model has her size, 111.6 by 15.1 metres. The colours are those of the Laeisz ships. | Das Modell hat ihre Größe, 111,6 mal 15,1 Meter. Die Farben sind die der Laeisz-Schiffe.
+link preussen
+see https://bob.plord.net/Ships/MS-2/Germany/Potosi.html Bob Plord, Potosi
+
+= find:pommern1903 | sail | finland | 1903
+name Pommern | Pommern
+built 1903 | J. Reid & Co., Port Glasgow, as Mneme | J. Reid & Co., Port Glasgow, als Mneme
+rig Four-masted bark, 28 sails, 3,240 square metres | Viermastbark, 28 Segel, 3.240 Quadratmeter
+crew 26 | 26
+fate Museum ship in Mariehamn on Åland since 1953 | Seit 1953 Museumsschiff in Mariehamn auf Åland
+en She carried nitrate from Chile for German owners and from 1923 wheat from Australia for Gustaf Erikson of Åland. His children gave her to the town of Mariehamn. Her museum calls her the only four-masted bark in the world that is still in her original state.
+de Für deutsche Eigner trug sie Salpeter aus Chile und ab 1923 Weizen aus Australien für Gustaf Erikson von Åland. Seine Kinder schenkten sie der Stadt Mariehamn. Ihr Museum nennt sie die einzige Viermastbark der Welt, die noch im ursprünglichen Zustand ist.
+look The model has her size, 94.7 by 13.2 metres, and flies the Finnish flag. The colours are estimates. | Das Modell hat ihre Größe, 94,7 mal 13,2 Meter, und führt die finnische Flagge. Die Farben sind geschätzt.
+link pamir
+see https://www.pommern.ax/en/tall-ship-pommern/ Pommern, Tall ship Pommern
+see https://www.rmg.co.uk/collections/objects/rmgc-object-67312 Royal Museums Greenwich, Pommern
+
+= find:niobe1913 | sail | germany | 1913 | 1932
+name Niobe, training ship | Niobe, Segelschulschiff
+built 1913 | Frederikshavn, Denmark, as the four-masted schooner Morten Jensen | Frederikshavn in Dänemark, als Viermastschoner Morten Jensen
+rig Three masts after 1923, 16 sails, 953 square metres | Drei Masten ab 1923, 16 Segel, 953 Quadratmeter
+crew 34 and 65 to 80 cadets | 34 und 65 bis 80 Kadetten
+fate Capsized in a squall in the Fehmarn Belt on 26 July 1932 | Am 26. Juli 1932 im Fehmarnbelt in einer Bö gekentert
+en The training ship of the German navy was struck by a sudden squall on the way from Kiel to Warnemünde and sank within minutes. 69 men died, 40 were saved by the steamer Theresia L. M. Russ. The Gorch Fock of 1933 was built after this disaster to be much safer.
+de Das Schulschiff der Reichsmarine wurde auf dem Weg von Kiel nach Warnemünde von einer plötzlichen Bö getroffen und sank in wenigen Minuten. 69 Männer starben, 40 rettete der Dampfer Theresia L. M. Russ. Nach diesem Unglück wurde 1933 die viel sicherere Gorch Fock gebaut.
+unsure part
+look The model has the size after the conversion, 46.1 by 9.2 metres. How the sails were divided among the masts is an estimate, and so is the colour. | Das Modell hat die Größe nach dem Umbau, 46,1 mal 9,2 Meter. Die Verteilung der Segel auf die Masten ist geschätzt, ebenso die Farbe.
+link gorchfock
+see https://kiel-wiki.de/Niobe Kiel-Wiki, Niobe
+see https://www.baken-net.de/niobe.htm Baken-Net, Niobe

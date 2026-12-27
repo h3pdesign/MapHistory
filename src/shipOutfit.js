@@ -14,7 +14,7 @@ export function lettering({using,face},skin,L,text,p,y,h,colour=[.62,.62,.58]){
 }
 
 // Figures as strokes, across from 0 to .6 and up from 0 to 1
-const round=[[.15,0],[.45,0],[.6,.15],[.6,.85],[.45,1],[.15,1],[0,.85],[0,.15],[.15,0]],figures={0:[round],1:[[[.08,.8],[.32,1],[.32,0]]],2:[[[0,.8],[.15,1],[.45,1],[.6,.82],[.6,.62],[0,.02],[.6,.02]]],4:[[[.45,0],[.45,1],[0,.3],[.6,.3]]],5:[[[.58,1],[.05,1],[.03,.56],[.42,.58],[.6,.42],[.6,.15],[.45,0],[.15,0],[0,.14]]],
+const round=[[.15,0],[.45,0],[.6,.15],[.6,.85],[.45,1],[.15,1],[0,.85],[0,.15],[.15,0]],figures={0:[round],1:[[[.08,.8],[.32,1],[.32,0]]],2:[[[0,.8],[.15,1],[.45,1],[.6,.82],[.6,.62],[0,.02],[.6,.02]]],3:[[[0,.86],[.15,1],[.45,1],[.6,.86],[.6,.68],[.46,.54],[.22,.54]],[[.46,.54],[.6,.4],[.6,.15],[.45,0],[.15,0],[0,.14]]],4:[[[.45,0],[.45,1],[0,.3],[.6,.3]]],5:[[[.58,1],[.05,1],[.03,.56],[.42,.58],[.6,.42],[.6,.15],[.45,0],[.15,0],[0,.14]]],
   6:[[[.55,.88],[.42,1],[.15,1],[0,.85],[0,.15],[.15,0],[.45,0],[.6,.15],[.6,.42],[.45,.56],[.02,.54]]],7:[[[0,1],[.6,1],[.22,0]]],8:[[[.15,.53],[.03,.68],[.03,.86],[.17,1],[.43,1],[.57,.86],[.57,.68],[.45,.53],[.15,.53],[0,.38],[0,.14],[.15,0],[.45,0],[.6,.14],[.6,.38],[.45,.53]]]}
 /** The number at the bow: white strokes with a dark shadow. */
 function numbered({using,face},skin,L,text,p,y,h){
@@ -124,7 +124,7 @@ export function outfit(kit,c,hull){
     if(t-y<4||l<2)continue;const at=k=>X(p)-lean*k,q=k=>round?1:1-.12*k
     if(!round)using({kind:0,colour:shade(.84,colour)},()=>{for(const k of [.24,.5,.74]){const a=l/2*q(k)+.04,b=w/2*q(k)+.04,e=Math.min(a,b)*.45,o=[[a-e,-b],[a,-b+e],[a,b-e],[a-e,b],[-a+e,b],[-a,b-e],[-a,-b+e],[-a+e,-b]].map(([u,v])=>[at(k)+u,z+v]);prism(o,o,mix(y,t,k)-.04,mix(y,t,k)+.04)}})
     fit.ladder([at(.5)-l/2*q(.5)-.1,y,z],(t-y)-cap-.2,[-1,0],.4)
-    const k=1-(cap+.5)/(t-y);if(k>.3){const h=mix(y,t,k),a=l/2*q(k)+.75,b=w/2*q(k)+.75,o=[[at(k)+a,z-b],[at(k)+a,z+b],[at(k)-a,z+b],[at(k)-a,z-b]];using({kind:0,colour},()=>prism(o,o,h-.08,h));railing([...o,o[0]].map(([u,v])=>[u,h,v]),{step:1.6,heights:[.5,1],r:.022})}
+    const k=1-(cap+.5)/(t-y);if(k>.3&&L>65){const h=mix(y,t,k),a=l/2*q(k)+.75,b=w/2*q(k)+.75,o=[[at(k)+a,z-b],[at(k)+a,z+b],[at(k)-a,z+b],[at(k)-a,z-b]];using({kind:0,colour},()=>prism(o,o,h-.08,h));railing([...o,o[0]].map(([u,v])=>[u,h,v]),{step:1.6,heights:[.5,1],r:.022})}
   }
 
   // The open deck of a warship: a waterway along the side, hatches, ventilators, lockers, hose reels, and men at work

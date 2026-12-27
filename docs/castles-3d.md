@@ -13,7 +13,7 @@ True to the original: each front drawn after photographs, window by window, with
 3. **The land.** `python3 scripts/castle_land.py <id>`, then with a survey `python3 scripts/castle_survey.py <id>`. Both write `public/castles/<id>.dem`.
    Castles in Scotland and Wales: `python3 scripts/castle_lidar.py <id>` instead, with `survey`, `office:'sco'` or `'wal'` and a line `scan:{…}` in the file. It reads an open laser scan for the ground, rock, trees and the town around; the castle itself is drawn in `more`. `edinburghcastle.js` is the example; `isles.js` holds what these castles share: walls on slopes, houses with stepped gables, chimneys, guns, and round towers and curtain walls with walks.
    Castles in Switzerland: `office:'ch'` reads ground, trees, ways and the houses around from swisstopo. The castle itself is drawn by hand in `more`; its measured roofs are in swissBUILDINGS3D 3.0, a geodatabase to download by map sheet. `chillon.js` is the example.
-4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves.
+4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves. `parts(k,m)` in `src/castles/palace.js` adds what palaces need: pilasters, columns, groups of figures, masks, railings and long beams.
 5. **Compare** views from every side with photographs, and correct.
 6. **Pictures.** `node scripts/castle-pictures.mjs <id>`; then the line in the list; then `node --test src/castles.test.js`.
 
@@ -36,7 +36,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - Lasers miss thin points: spires are higher than the survey says.
 - A model stays under 420,000 triangles; most need 100,000 to 300,000. It loads only when it is opened.
 - Ruins: `ruins(k,ground)` in `src/castles/ruin.js` has walls with broken tops and windows one sees the sky through, breastworks and rocks. `spis.js` shows how. Its heights were measured without a survey, in air photographs over the plan of OpenStreetMap.
-- The castle also needs a plan in `data/castles.txt`, which holds 514 already. `scripts/castles.py` builds `public/castles/map.json` from it.
+- The castle also needs a plan in `data/castles.txt`, which holds over 500 already. `scripts/castles.py` builds `public/castles/map.json` from it. One that is only part of a town's plan gets its point and that plan in `data/castles-points.txt`.
 - Photographs are only looked at. Free licences count for plans and data, not for looking. Wikipedia is not a source.
 
 ## Apple TV
