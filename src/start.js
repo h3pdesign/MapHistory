@@ -221,13 +221,8 @@ export function createStart(go){
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('arizona')}"><img src="./ships/arizona/feature.webp" alt="" loading="lazy"><span>${t('USS Arizona, half a year before Pearl Harbor, measured on her own plans','USS Arizona, ein halbes Jahr vor Pearl Harbor, gemessen an ihren eigenen Plänen')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
-<<<<<<< HEAD
         <p>${t(`${startShipDetails.length} ships cut open, from the Vasa to the Yorktown: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.`,`${startShipDetails.length} Schiffe aufgeschnitten, von der Vasa bis zur Yorktown: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.`)}</p>
         <a class="all" href="${drawn('arizona')}">${t('Open the Arizona','Die Arizona öffnen')}</a></div>
-=======
-        <p>${t('Twenty-two ships cut open: rigging, every deck, cabins and guns, redrawn from original plans. Tap a part to learn what it was for and how sure it is.','Zweiundzwanzig Schiffe aufgeschnitten: Takelage, jedes Deck, Kammern und Geschütze, neu gezeichnet nach Originalplänen. Tippen Sie auf ein Teil und erfahren Sie, wozu es diente und wie sicher es belegt ist.')}</p>
-        <a class="all" href="${drawn('resolution')}">${t('Open the Resolution','Die Resolution öffnen')}</a></div>
->>>>>>> origin/main
       <ul aria-label="${t('Ships','Schiffe')}">${startShipDetails.map(([id,name,year])=>`<li><a href="${drawn(id)}"><img src="./ships/${id}/cover.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const order=id=>links.orders+'&orders='+id
     const monks=`<section class="wide monks"><div class="head"><div>${title({name:t('Monks, nuns and knights','Mönche, Nonnen und Ritter'),to:order('cards')})}
@@ -262,7 +257,7 @@ export function createStart(go){
         <nav aria-label="${t('More experiments','Mehr Experimente')}"><a href="${links.science}?field=atoms">${t('Experiments with atoms','Experimente mit Atomen')}</a></nav></div>
       <ol>${benches.map(({id,name,text})=>`<li><a href="${links.science}?bench=${id}"><img src="./science/labs/bench-${id}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
-    const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
+    const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:links.rulers+'?wing=historians'})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
         <nav aria-label="${t('Historians','Historiker')}">${[['journeys','Journeys','Reisen'],['references','Passages','Textstellen'],['time','Timeline','Zeitleiste']].map(([id,en,de])=>`<a href="${historian(id)}">${t(en,de)}</a>`).join('')}<a href="${links.historians}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img src="./art/people/${id}.webp" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
@@ -284,7 +279,7 @@ export function createStart(go){
       <ul aria-label="${t('Cities','Städte')}">${startRaids.map(([en,de,share,exact])=>`<li><a href="${raid(de)}">${ring(share,exact)}<strong>${t(en,de)}</strong></a></li>`).join('')}</ul></section>`
     const ruled=startLineages.map(({area,file,name,text,views,people})=>{
       const to=id=>`${links.history}?area=${area}&lineage=${id}`
-      return `<section class="wide monks rulers"><div class="head"><div>${title({name:t(...name),to:to('cards')})}
+      return `<section class="wide monks rulers"><div class="head"><div>${title({name:t(...name),to:links.rulers+(area==='R'?'':'?wing=shoguns')})}
         <p>${t(...text)}</p></div>
         <nav aria-label="${t(...name)}">${views.map(([id,en,de])=>`<a href="${to(id)}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=${area}">${t('On the map','Auf der Karte')}</a></nav></div>
       <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"><img src="./lineages/${file}/${key}-s.webp" alt="" loading="lazy"><strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`

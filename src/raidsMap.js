@@ -81,7 +81,7 @@ const arrived=new Promise(done=>{arrive=done})
 /** Opens the overview: 'cities', 'months', 'raids', 'aircraft', the German name of a town or the id of an aircraft. It needs no map. toMap() brings that once the overview leads to it. */
 export async function openRaids(root,start,toMap){
   const [{openRaidsOverview},data]=await Promise.all([import('./raidsOverview.js'),facts()]),then=async act=>{await toMap();await arrived;act()}
-  return openRaidsOverview(root,data,{visit:c=>then(()=>desk.visit(c)),play:()=>then(()=>desk.play())},start)
+  return openRaidsOverview(root,data,{visit:c=>then(()=>desk.visit(c)),play:()=>then(()=>desk.play()),visitRaid:r=>then(()=>desk.visitRaid(desk.raids[r.i]))},start)
 }
 const facts=()=>read('bombing/map').then(found=>{
   const cities=found.cities.map(townOf),raids=found.raids.map(raidOf)
@@ -105,15 +105,9 @@ export function raidsMap(draw){
           record:[c.lon,c.lat,c.names[0],[],['',0,0,''],nature,story(c).concat('https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#bombing-of-germany'),[]]}
       }
       for(const r of raids){
-<<<<<<< HEAD
         const {town:c,year}=r
         r.line=flight(r.from,[c.lon,c.lat])
-        r.about={names:r.names,years:[year,year],get dates(){const text=dayText(r.day);return [text,text]},colour:forces[r.force][0],side:forces[r.force].slice(1),kind:'l',points:[...r.line.points],text:r.text}
-=======
-        const c=cities[r.city],year=dateOf(r.day).getUTCFullYear()
-        r.craft=planesOf(r.force,dateOf(r.day).toISOString().slice(0,10));r.line=flight(r.from,[c.lon,c.lat]);r.town=c;r.year=year
         r.about={names:r.names,years:[year,year],get dates(){const text=dayText(r.day);return [text,text]},colour:forces[r.force][0],side:forces[r.force].slice(1),kind:'l',points:[...r.line.points],text:told(r)}
->>>>>>> origin/main
       }
       // An app without pictures keeps the dots.
       if(typeof Image==='function')for(const id of new Set(raids.flatMap(r=>[...r.craft.bombers,...r.craft.escorts])))sprite(id,draw)
@@ -350,7 +344,7 @@ export function raidsMap(draw){
     }
     const sides=make('div','campaignKey routeKey')
     for(const [colour,...names] of Object.values(forces)){const s=make('span','',names[german]);s.style.setProperty('--tone',colour);sides.append(s)}
-    desk={host,play,overview,visitRaid,visit(c){chosen=null;mark();api.setYears(1940,1945);api.camera(c.lon,c.lat,24);draw()}}
+    desk={host,play,overview,visitRaid,raids:data.raids,visit(c){chosen=null;mark();api.setYears(1940,1945);api.camera(c.lon,c.lat,24);draw()}}
     host.append(all,wall,make('div','atlasHeading',t('Periods','Zeitabschnitte')),times,
       make('div','atlasHeading',t('Dwellings destroyed, in percent','Zerstörte Wohnungen in Prozent')),key,shows,
       make('small','stoneNote',t('Each disc is a town, as large as its people of 1939. The part of its dwellings destroyed by the end of the war fills it. The zones around it grow and darken with the destruction, and their core stands for the inner city. They are no exact outlines. The broader the line of a raid, the more bombs fell. Before 1945 the fill is estimated from the bombs dropped so far. More towns appear as you zoom in. The aircraft on the lines are the types of that time. The timeline and the tab Events tell what happened.','Jede Scheibe ist eine Stadt, so groß wie ihre Bevölkerung von 1939. Der bis Kriegsende zerstörte Anteil der Wohnungen füllt sie. Die Zonen darum wachsen und dunkeln mit der Zerstörung, ihr Kern steht für die Innenstadt. Genaue Umrisse sind sie nicht. Je breiter die Linie eines Angriffs, desto mehr Bomben fielen. Vor 1945 ist die Füllung aus den bis dahin gefallenen Bomben geschätzt. Näher heran erscheinen mehr Städte. Die Flugzeuge auf den Linien sind die Typen dieser Zeit. Zeitleiste und Reiter „Ereignisse“ erzählen, was geschah.')),

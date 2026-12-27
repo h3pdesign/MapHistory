@@ -234,6 +234,14 @@ The extent of client states and all campaign routes are generalised by hand from
 
 Data: `data/lineages/rome.txt` and `data/consuls`. After a change run `python3 scripts/lineages.py FOLDER rome`, then `python3 scripts/consuls.py FOLDER`. FOLDER keeps the downloads. `src/lineage.js` is the view, `src/consuls.js` adds the consuls, `src/startLineages.js` holds the section of the start page.
 
+### Museum of rulers and historians
+
+**Rulers and historians** (`#rulers`, menu "More" and the museums of the start page) has three wings. *Rome* leads through 15 halls from the first consuls to Justinian: busts stand on plinths, coins lie in showcases, and marble tablets name the consuls of every year. *Shoguns* shows the four shogunates on hanging scrolls and as carved figures. *Historians* has five halls with portraits, quotations and the works as scrolls on a shelf. A search finds names and years. Each person opens the same page as in the overviews on the maps, which stay as they are. `?wing=shoguns`, `?hall=soldier` and `?person=hadrian` lead to a wing, hall or person.
+
+- Pictures, texts and dates are those of the overviews. The labels say where a coin or bust is no certain portrait, and people without a picture are named as such.
+- `scripts/lineage_cut.py` frees busts and coins from their photographs and writes `public/lineages/cut`. Its first lines say how to prepare a new bust. Look at each result.
+- `src/rulers.js` is the page, `src/rulersRome.js`, `src/rulersShoguns.js` and `src/rulersHistorians.js` build the wings, `src/rulersHalls.js` holds the halls of Rome.
+
 ## Persia and Alexander
 
 **550–30 BCE · Persia, Alexander and his successors** appears by itself when you choose **Persia and Alexander**. It shows the realms between Greece and India in 21 stages, from the kingdoms before Cyrus to the last Ptolemies. The borders follow the last visible year, so the timeline and playback move them too. With all years visible, the map shows Alexander's march and his empire in 323 BCE. Sixteen phases in the panel show 70 routes of armies and fleets, among them Cyrus, Xerxes, the Ten Thousand, Alexander as far as the Hyphasis, Seleucus, Antiochus III and the Parthians. A dashed line marks the Royal Road from Sardis to Susa. Towns appear from the time of their foundation.
