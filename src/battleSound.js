@@ -13,7 +13,8 @@ export function calibreOf(type,model,year){
  * so that a battle of a hundred ships stays a rumble with single shots in it.
  */
 export function battleSound({year,sea=false}){
-  const black=year<1892,ends=[]
+  const black=year<1892,ends=[],passing=new Map()
+  let motor=null
   let on=false,wash=null,recent=0
   function water(){
     const {audio,master}=gunSound.out(),noise=gunSound.rumble(),source=audio.createBufferSource(),filter=audio.createBiquadFilter(),slow=audio.createOscillator(),depth=audio.createGain(),level=audio.createGain()
@@ -33,14 +34,15 @@ export function battleSound({year,sea=false}){
     ends.sort((a,b)=>a-b)
     return true
   }
+  const quiet=()=>{for(const p of passing.values())p.motor.stop(true);passing.clear()}
   const made={
     /** Has to follow the press of a button. waves is true while the sea itself is seen. */
     start(waves=sea){
       on=gunSound.ready()
       if(on&&waves)wash??=water()
-      else{wash?.stop();wash=null}
+      else{wash?.stop();wash=null;quiet()}
     },
-    stop(){if(!on)return;on=false;gunSound.hush();wash?.stop();wash=null},
+    stop(){if(!on)return;on=false;gunSound.hush();quiet();wash?.stop();wash=null},
     /** One battery or broadside at a distance in metres: count shots over some seconds. pan is -1 for the left edge of the picture and 1 for the right one. */
     guns(metres,{cal=.12,count=3,over=.9,pan=0}={}){
       if(!on||document.hidden||!room(count,1.2+cal*3))return
@@ -48,6 +50,25 @@ export function battleSound({year,sea=false}){
     },
     /** Muskets and rifles of one fight. */
     muskets(metres,pan=0){if(on&&!document.hidden&&room(1,1.5))gunSound.rattle({far:metres,pan,loud:.3})},
+    /**
+     * The engine or sails of what is nearest to the ear: one aircraft and one ship at a time. place names which of the two, id the vehicle, drive() gives what moves it
+     * (src/motors.js), tune is above 1 while it comes closer. Without an id nothing is near.
+     */
+    engine(place,id,drive,metres,pan=0,tune=1){
+      if(!on)return
+      if(passing.get(place)?.motor.ended)passing.delete(place)
+      const now=performance.now(),was=passing.get(place)
+      if(was?.id===id)return was?.motor.place(metres,pan,tune)
+      if(id&&was&&now-was.since<1500)return was.motor.place(9999)
+      if(was){was.motor.stop(true);passing.delete(place)}
+      if(!id)return
+      if(!motor)return void(motor=import('./motorSound.js').then(m=>{motor=m},()=>{motor=null}))
+      if(motor.then)return
+      const m=drive(),loops=m&&motor.passingLoops(m,id)
+      if(!loops)return
+      const made=motor.motor(m,gunSound.out(),id,{passing:loops,alive:()=>!document.hidden})
+      made.start();made.place(metres,pan,tune);passing.set(place,{id,motor:made,since:now})
+    },
     /** A magazine blows up, or a bomb strikes. */
     blast(metres){if(on)for(const [cal,delay,loud] of [[.42,0,1],[.4,.16,.8],[.42,.5,.45]])gunSound.play({cal,black:true,delay,loud,far:metres})}
   }
