@@ -1,4 +1,4 @@
-import {arc,area,PAVING,PLAIN,TILES,WOOD} from './kit.js'
+import {arc,area,PAVING,PLAIN,TILES,within,WOOD} from './kit.js'
 import {face} from './facade.js'
 
 // Parts of the castles of England, Wales, Scotland and Ireland that are drawn wall by wall over a laser scan: bodies whose windows are
@@ -26,6 +26,22 @@ export function keeps(k,m,{trim,lead='#9aa1a4',tile='#8f5f48',crest={breast:.75,
     else if(rim)for(const i of rim)k.parapet([f[i].at(f[i].long),f[i].at(0)],y1,{...o,closed:false})
     if(courses.length)loose(trim,PLAIN,()=>{for(const y of courses)for(const e of f)if(e.long>.9)ledge(e,0,e.long,y,.2,proud)})
     return f
+  }
+  /**
+   * Rows of windows for `body` all around a ring: [[sill, metres between two, window]]. others: rings of neighbours that hide what lies
+   * behind them, each [ring, its top]; sides: only these.
+   */
+  function around(ring,list,others=[],sides){
+    const out={}
+    sidesOf(ring).forEach((f,i)=>{
+      if(sides&&!sides.includes(i))return
+      for(const [y,step,win] of list){
+        const wide=(win.n||1)*win.w+((win.n||1)-1)*(win.gap||0)+.7,n=f.long<wide+.3?0:Math.max(1,Math.round(f.long/step)),free=[]
+        for(let j=0;j<n;j++){const t=(j+.5)/n;if([-.5,0,.5].every(o=>{const q=f.at(f.long*t+wide*o,.7);return !others.some(([r,top])=>top>y+.4&&within(r,...q))}))free.push(t)}
+        if(free.length)(out[i]||=[]).push([y,free,win])
+      }
+    })
+    return out
   }
   /** A turret with n sides: courses and slits at given heights. */
   function turret(x,z,r,y0,y1,{n=8,turn=22.5,courses=[],slits=[],to=[],win=loop(),out=.25,c={},rim=true}={}){
@@ -79,5 +95,5 @@ export function keeps(k,m,{trim,lead='#9aa1a4',tile='#8f5f48',crest={breast:.75,
     })
   }
   const paved=(ring,y0,y1,ink='#a89d89')=>k.solid(ring,y0,y1,{top:[ink,PAVING]})
-  return {sidesOf,on,mull,lancet,loop,door,body,turret,skirt,onto,tent,passage,paved,curtain,planks,crest,top}
+  return {sidesOf,on,around,mull,lancet,loop,door,body,turret,skirt,onto,tent,passage,paved,curtain,planks,crest,top}
 }
