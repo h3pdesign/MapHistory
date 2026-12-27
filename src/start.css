@@ -45,6 +45,30 @@
 :is(#start,#art) h2 svg{margin-left:8px;vertical-align:-2px;width:17px;height:17px;color:var(--accent);transition:transform .15s}
 :is(#start,#art) h2 a:hover svg{transform:translateX(3px)}
 .sectionCards p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+/* The day's events beside a random discovery. */
+.today{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.today h2 small{margin-left:6px;font-size:13.5px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.today a{--shade:color-mix(in srgb,var(--tone),#fff var(--lift));color:var(--text);text-decoration:none}
+.today .days{padding:14px 12px 14px 20px}
+.today .days[hidden]{display:none}
+.today ul{display:flex;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.today li{flex:1 1 0;min-width:0;min-height:88px;border-radius:3px 8px 8px 3px}
+.today li:empty{background:var(--tint)}
+.today li a{display:block;height:100%;padding:8px 10px 9px 12px;border-left:3px solid var(--shade);border-radius:inherit;background:color-mix(in srgb,var(--shade) 6%,var(--surface))}
+.today li a:hover{background:color-mix(in srgb,var(--shade) 14%,var(--surface))}
+.today :is(small,strong,span){display:block;line-height:1.3}
+.today h2 small{display:inline}
+.today a small{font-size:12px;font-weight:550;color:var(--shade);font-variant-numeric:tabular-nums}
+.today strong{margin:3px 0;font-size:13.5px;font-weight:600;overflow-wrap:break-word}
+.today span{font-size:12px;color:var(--muted)}
+.surprise{display:flex;flex-direction:column;gap:8px;padding:14px 20px 14px 14px;background:var(--tint)}
+.surprise a{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr}
+.surprise img{grid-row:1/4;width:104px;height:78px;margin-right:12px;border-radius:7px;object-fit:cover}
+.surprise a>:not(img){grid-column:2}
+.surprise a:hover strong{color:var(--accent)}
+.surprise button{height:32px;border:1px solid var(--line);background:var(--surface);font-size:13px}
+.surprise button svg{width:15px;height:15px}
+.surprise button span{font-size:inherit;color:inherit}
 /* History, expeditions and battles hold long lists. One group shows at a time, in its own colour. */
 .wide{display:grid;grid-template-columns:auto minmax(0,1fr)}
 .wide .cover{width:236px;height:104px;margin:18px 0 0 20px;border-radius:8px}
@@ -270,6 +294,13 @@
   #start .support{flex-direction:column;align-items:stretch}
   .support ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
   .wide ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .today{grid-template-columns:minmax(0,1fr)}
+  .today .days{padding-right:20px}
+  .today ul{margin-inline:-20px;padding-inline:20px;overflow-x:auto;scrollbar-width:none;scroll-padding:20px;scroll-snap-type:x proximity}
+  .today li{flex:1 0 190px;min-height:107px;scroll-snap-align:start}
+  .surprise{flex-direction:row;align-items:center;min-height:76px;padding:10px 20px}
+  .surprise img{width:72px;height:54px}
+  .surprise button{flex:none;height:44px;padding:0 13px}
   .archive.flat{grid-auto-flow:row}
   .four{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
   .research ul{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -297,6 +328,11 @@
   .feature ul{padding:14px 16px 12px;scroll-padding:16px}
   .cards .cover,.flat .cover{flex:none;height:104px}
   .genealogy .cover img{object-position:50% 12%}
+  .today .days{padding:12px 16px}
+  .today ul{margin-inline:-16px;padding-inline:16px;scroll-padding:16px}
+  .surprise{min-height:92px;padding:10px 16px}
+  .surprise button{width:44px;padding:0}
+  .surprise button span{display:none}
   .wide .cover{grid-column:1/-1;width:auto;height:96px;margin:0;border-radius:0}
   .wide.history .cover{height:140px}
   .monks ol{padding:12px 16px;scroll-padding:16px}
