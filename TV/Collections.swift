@@ -474,7 +474,7 @@ struct CollectionHome: View {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
         }
-        if parts.first=="lab" || parts.first=="exhibit",parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
+        if ["lab","exhibit","invention"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="laboratory" {return [.laboratory(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
         if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}

@@ -526,6 +526,9 @@ private struct InventionPage: View {
             Text(tr(text)).font(.system(size:29)).lineSpacing(6).fixedSize(horizontal:false,vertical:true)
         }
         small([event.source,URL(string:event.url)?.host()?.replacing(/^www\./,with:"") ?? ""].filter { !$0.isEmpty }.joined(separator:" · "))
+        if let table=ScienceData.inventions.first(where:{ $0.event==event.id }) {
+            NavigationLink(value:Destination.table(.init(kind:"invention",id:table.id))) {Label(tr("Use it as a 3D model","Als 3D-Modell benutzen"),systemImage:"hand.tap")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("useInvention")
+        }
         if let engine=EngineData.of(event:event.id) {if case .machine=item.what {} else {run(engine)}}
         plates(DrawingData.plates(of:event.id))
         if DrawingData.holds(event),item.id != "machine \(event.id)" {

@@ -34,6 +34,8 @@ import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
 import {packSearch} from './tv-search.mjs'
+import {exhibits as models} from '../src/exhibits.js'
+import {looks} from '../src/inventions/index.js'
 import {startLiners} from '../src/startLiners.js'
 import {startFiring} from '../src/startFiring.js'
 import {startSeaBattles} from '../src/startSeaBattles.js'
@@ -451,6 +453,18 @@ await save('rulers',Object.fromEntries(Object.entries(await load('public/genealo
 })))
 await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name})),periods:browse.periods.map(([from,to,...name])=>({from,to,name})),
   items:browse.inventions.map(([year,name,,subject,words])=>({id:known.get(year+name),subject,words}))})
+// The machines that can be used, in the order of their years. TV/TableTV.swift opens them.
+{
+  await mkdir(out+'/inventions/models',{recursive:true})
+  const made=Object.entries(models).filter(([,model])=>model.own&&model.used).map(([title,{own}])=>{
+    const cut=title.indexOf(' '),event=known.get(title.slice(0,cut)+title.slice(cut+1)),row=rows[event-1]
+    if(!event)throw Error('No event for the model of '+title)
+    return {kind:'invention',id:own,halls:['inventions'],event,year:row[0],name:[row[9],row[10]],place:[row[7],row[8]],note:looks[own]}
+  }).sort((a,b)=>a.year-b.year)
+  console.log(made.slice(0,2))
+  for(const {id} of made)await copy('inventions/models/'+id+'.webp')
+  await save('inventions/models',made.map(({year,place,...rest})=>{const when=year<0?[-year+' BCE',-year+' v. Chr.']:year<1000?[year+' CE',year+' n. Chr.']:[String(year),String(year)];return {...rest,ask:place.map((p,i)=>when[i]+', '+p),entries:[],when,picture:'inventions/models/'+rest.id+'.webp',sound:true}}))
+}
 // How each invention works and, for major ones, what followed, by the number of the event.
 {
   const {texts,inventions}=await load('public/inventions/details.json')
