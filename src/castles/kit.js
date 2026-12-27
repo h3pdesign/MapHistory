@@ -92,8 +92,9 @@ export function castleKit(seed=7){
     for(const [name,Kind,width] of [['at',Float32Array,3],['normal',Int8Array,4],['uv',Float32Array,2],['colour',Uint8Array,4]]){const next=new Kind(size*width);next.set(sheet[name].subarray(0,sheet.n*width));sheet[name]=next}
     sheet.room=size
   }
-  function corner(p,n,u,v){
-    const i=sheet.n++,[r,g,b]=light(ink),k=tone
+  // own: a colour of this corner alone, the third entry behind u and v.
+  function corner(p,n,u,v,own=ink){
+    const i=sheet.n++,[r,g,b]=light(own),k=tone
     sheet.at.set(p,i*3);sheet.normal[i*4]=n[0]*127;sheet.normal[i*4+1]=n[1]*127;sheet.normal[i*4+2]=n[2]*127
     sheet.uv[i*2]=u;sheet.uv[i*2+1]=v
     sheet.colour[i*4]=Math.min(255,r*k);sheet.colour[i*4+1]=Math.min(255,g*k);sheet.colour[i*4+2]=Math.min(255,b*k);sheet.colour[i*4+3]=kind

@@ -79,7 +79,7 @@ export function createCastles(leave){
       shown.unshift({id:'parts',number:1,title,wall,el:hall({number:1,title,text:t('What each wall, tower and ditch was for. Choose a picture to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Bild, um im Modell vor der Stelle zu stehen.'),wall,
         hanging:parts.map(p=>exhibit({thing:Object.assign(new Image(640,440),{src:p.picture,alt:'',decoding:'async',loading:'lazy'}),label:[of(p.name),of(p.text),of(p.castle.name)],open:()=>{leaving();visitPart(p)}}))})})
     }
-    const door=all&&make('section','castleDoor',make('div','',make('h2','',t('Castles to walk around','Burgen zum Umrunden')),
+    const door=all&&make('section','castleDoor',make('div','',make('h2','',t('Museum of castles and palaces','Museum der Burgen und Schlösser')),
       make('p','',t(`${castles3d.length} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.`,`${castles3d.length} Burgen und Schlösser als Modelle auf dem Tisch, nachgebaut nach Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Jedes öffnet sich in 3D.`))),
       make('div','castleRow',faces.map(id=>castles3d.find(c=>c.id===id)).map(c=>button('',()=>{leaving();show(c)},table(c,'eager'),make('span','',of(c.name))))))
     for(const h of shown)h.el.dataset.hall=h.id
@@ -244,7 +244,7 @@ export function createCastles(leave){
     }else if(at&&at!==year)setYear(at)
   }
   function render(){
-    q('h1').textContent=t('Museum of castles','Museum der Burgen')
+    q('h1').textContent=t('Museum of castles and palaces','Museum der Burgen und Schlösser')
     el.setAttribute('aria-label',q('h1').textContent)
     const row=museumNav('castles');nav.replaceWith(row);nav=row
     label(q('[data-back]'),t('Back','Zurück'))
