@@ -15,7 +15,7 @@ True to the original: each front drawn after photographs, window by window, with
    Castles in Switzerland: `office:'ch'` reads ground, trees, ways and the houses around from swisstopo. The castle itself is drawn by hand in `more`; its measured roofs are in swissBUILDINGS3D 3.0, a geodatabase to download by map sheet. `chillon.js` is the example.
    Castles in Czechia: `office:'cz'` reads the same from ČÚZK. Its surface model of half a metre shows every roof and wall, so the castle is drawn after it by hand; `karlstejn.js` is the example.
    Castles in Austria: `office:'at'` reads ground, trees and surface from the laser scan of BEV (one metre, whole country); roofs and walls are drawn by hand after its surface model. `hochosterwitz.js` is the example.
-4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves. `parts(k,m)` in `src/castles/palace.js` adds what palaces need: pilasters, columns, groups of figures, masks, railings and long beams.
+4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves. `parts(k,m)` in `src/castles/palace.js` adds what palaces need: pilasters, columns, groups of figures, masks, railings and long beams. Plastered palaces of the 18th century (framed windows under a shallow arch, strips, mansard roofs with dormers, scrolled railings, arms) share `src/castles/electors.js`; `src/castles/engers.js` is the example.
 5. **Compare** views from every side with photographs, and correct.
 6. **Pictures.** `node scripts/castle-pictures.mjs <id>` draws the view, the small castle on the map and the castle on its table in the museum; then the line in the list; then `node --test src/castles.test.js`.
 
@@ -37,6 +37,10 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - `arc` and `rect` of `kit.js` run with the clock; for faces that look outwards use `round` or turn the ring around.
 - The laser misses thin points and what was behind scaffolding.
 
+## Monasteries
+
+`src/castles/lists/monasteries.js` holds the monasteries. They work like castles, but their plan stands in `src/plans.js` (region `monasteries`) instead of `public/castles/map.json`. The hall "Monasteries", the museum of monks and nuns, the card of the house and the picture beside its plan on the map find them by that plan. `src/castles/abbey.js` has what churches need: houses by their corners, windows with tracery, buttresses, flyers, needles and dormers. The village of Mont-Saint-Michel follows the open laser surface: each house is a roof fitted to it, so its houses are written out in `montsaintmichel.js`.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
@@ -52,6 +56,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - A castle in a cliff: `predjama.js`. 45 photographs were solved together, and the rock is a grid of depths behind an upright plane (`rocks/predjama.js`), so caves and overhangs are possible. Each corner has its own colour, the third entry behind u and v in `k.tri`.
 - A hill with long walls: `bellinzona.js`. All places are written in the metres of the Swiss grid, as read from relief and aerial picture, and turned once by `L`. `rampart` draws walls with plain or swallow-tail merlons, `rock` lays folded rock over a slope, and ways and lawns are set by hand in `data.around.paved`, where shadows had been taken for paths.
 - A fortress on a rock without a survey: `kamianets.js`. Heights from ten photographs. `wall` follows sloping, broken and mitred walls, `pointed` draws brick crowns under steep shingle roofs, the ground is laid through single heights with different sets inside and outside the walls, and a layered cliff keeps in front of the ground by itself.
+- A fortress of round and square towers with patterns set into its walls: `khotyn.js`. `line` lays strips along a bent row of faces, `flared` draws steep roofs with a flatter foot and closed eaves, `merlons` follow a path with sloping or pointed tops.
 - Ruins: `ruins(k,ground)` in `src/castles/ruin.js` has walls with broken tops and windows one sees the sky through, breastworks and rocks. `spis.js` shows how. Its heights were measured without a survey, in air photographs over the plan of OpenStreetMap.
 - The castle also needs a plan in `data/castles.txt`, which holds over 500 already. `scripts/castles.py` builds `public/castles/map.json` from it. One that is only part of a town's plan gets its point and that plan in `data/castles-points.txt`.
 - Photographs are only looked at. Free licences count for plans and data, not for looking. Wikipedia is not a source.
