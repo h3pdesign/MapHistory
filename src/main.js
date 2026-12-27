@@ -103,9 +103,10 @@ function editPin(p) {
 let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles
 const query=link=>new URLSearchParams(link.split('?')[1])
 const openers={
-  async start(){
+  async start(link){
     start??=adopt((await import('./start.js')).createStart(go),'header')
     start.showModal()
+    if(query(link).has('search'))start.querySelector('[type=search]').select()
   },
   maps(link){ startMaps(query(link).get('region')) },
   async battles(link){
@@ -352,7 +353,7 @@ async function go(id,link=links[id],then,back=false){
   }finally{ opening-- }
   if(turn!==request)return
   // The options in a link describe how a view opened, not what it shows later.
-  if(/^#(history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
+  if(/^#(start|history|forster|maps|art|music|models|worldwars|civilisations)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
