@@ -4,7 +4,7 @@
 // For each layer it writes LAYER.bin, packed by meshoptimizer, and into index.json where each part lies in it. Metres, y up, z to the front.
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
-import {layers,parts} from '../src/biology/anatomy.js'
+import {closed,layers,parts} from '../src/biology/anatomy.js'
 import {female,male} from './anatomy_female.mjs'
 
 const {MeshoptEncoder:pack,MeshoptSimplifier:simple}=createRequire(import.meta.url)(process.env.MESHOPT||'meshoptimizer')
@@ -32,7 +32,7 @@ const own={
   insula:/insula|cingulate|short gyrus/,temporal:/temporal gyrus|fusiform/,occipital:/occipital lobe/,parietal:/postcentral|parietal lobule|angular gyrus|supramarginal/,frontal:/precentral|frontal gyrus|orbital gyri/
 }
 // How far the simplified surface may lie from the measured one, in millimetres.
-const loose={skin:.3,muscles:.6,bones:.3,organs:.25,male:.05,female:.08,blood:.25,brain:.25},finer={teeth:.15,hand:.2,foot:.25,skull:.25,heart:.15,coronary:.15,arteries:.2,veins:.2,larynx:.2,face:.35,ears:.15,hyoid:.15,intercostal:.9}
+const loose={skin:.3,muscles:.6,bones:.3,organs:.25,male:.05,female:.08,blood:.25,brain:.25},finer={outer:.08,hair:.5,longhair:.5,teeth:.15,hand:.2,foot:.25,skull:.25,heart:.15,coronary:.15,arteries:.2,veins:.2,larynx:.2,face:.35,ears:.15,hyoid:.15,intercostal:.9}
 
 const words=new Map(readFileSync(folder+'/parts_list_e.txt','utf8').trim().split(/\r?\n/).slice(1).map(row=>row.split('\t')))
 const hand={...female,...male},files=readdirSync(folder+'/stl').filter(f=>f.endsWith('.stl')),taken={},left=[]
@@ -45,6 +45,9 @@ for(const file of files){
 }
 console.log('Left out:',left.join('; '))
 taken.skin=[skin]
+// Measured hair for the man, for the woman the shape of long hair with the same eyebrows.
+const called=name=>folder+'/stl/'+[...words].find(([,own])=>own===name)[0]+'.stl'
+taken.hair=[called('set of head hairs'),called('set of eyebrows')];taken.longhair=[called('set of eyebrows')]
 /** The corners of an STL file, each once. */
 function read(file){
   const b=readFileSync(file),n=b.readUInt32LE(80),at=new Map,points=[],index=new Uint32Array(n*3)
@@ -56,6 +59,12 @@ function read(file){
   }
   return [new Float32Array(points),index.filter((_,i)=>{const t=i-i%3;return index[t]!==index[t+1]&&index[t+1]!==index[t+2]&&index[t]!==index[t+2]})]
 }
+/** Joins corners that lie at one place, so that light runs smoothly over them. */
+function weld([points,corners]){
+  const at=new Map,list=[],to=[]
+  for(let i=0;i<points.length;i+=3){const key=[0,1,2].map(c=>Math.round(points[i+c]*50)).join();let j=at.get(key);if(j===undefined){at.set(key,j=list.length/3);list.push(points[i],points[i+1],points[i+2])}to.push(j)}
+  const own=corners.map(i=>to[i]);return [new Float32Array(list),own.filter((_,i)=>{const t=i-i%3;return own[t]!==own[t+1]&&own[t+1]!==own[t+2]&&own[t]!==own[t+2]})]
+}
 /** Takes the steps of the 3 mm grid out of the skin: points move to the middle of their neighbours and a little back, so that nothing shrinks. */
 function smooth([points,corners],times){
   const sum=new Float32Array(points.length),many=new Uint16Array(points.length/3);for(const i of corners)many[i]+=2
@@ -65,6 +74,16 @@ function smooth([points,corners],times){
   }
   return [points,corners]
 }
+/** The scalp under the measured hair, a little above the skin, so that no bald patch shows between the strands. */
+function scalp(){
+  const near=new Set,cell=8,key=(x,y,z)=>Math.round(x/cell)+','+Math.round(y/cell)+','+Math.round(z/cell),[hair]=read(taken.hair[0]),[points,corners]=smooth(read(skin),24)
+  for(let i=0;i<hair.length;i+=3)near.add(key(hair[i],hair[i+1],hair[i+2]))
+  const under=i=>near.has(key(points[i*3],points[i*3+1],points[i*3+2])),own=[];for(let k=0;k<corners.length;k+=3)if(under(corners[k])&&under(corners[k+1])&&under(corners[k+2]))own.push(corners[k],corners[k+1],corners[k+2])
+  const mid=[0,0,0],used=new Map,list=[];for(const i of own)if(!used.has(i)){used.set(i,list.length/3);for(let o=0;o<3;o++){list.push(points[i*3+o]);mid[o]+=points[i*3+o]}}
+  const n=list.length/3;for(let i=0;i<list.length;i+=3){const d=[0,1,2].map(o=>list[i+o]-mid[o]/n),far=Math.hypot(...d);for(let o=0;o<3;o++)list[i+o]+=d[o]/far*2}
+  return [new Float32Array(list),Uint32Array.from(own,i=>used.get(i))]
+}
+hand.hair=scalp
 mkdirSync(out,{recursive:true})
 const index={}
 for(const {id:layer} of layers){
@@ -74,7 +93,7 @@ for(const {id:layer} of layers){
     if(!taken[id]&&!hand[id])throw Error('No shape for '+id)
     // The shapes of a part are thinned one by one, then joined.
     const all=[],tri=[]
-    for(const [points,corners] of hand[id]?[hand[id]()]:taken[id].map(file=>layer==='skin'?smooth(read(file),24):read(file))){
+    for(const [points,corners] of [...hand[id]?[closed[id]?weld(hand[id]()):hand[id]()]:[],...(taken[id]||[]).map(file=>id==='skin'?smooth(read(file),24):read(file))]){
       const [kept]=simple.simplify(corners,points,3,0,(finer[id]||loose[layer]),['ErrorAbsolute','Prune'])
       const base=all.length/3;for(const v of points)all.push(v);for(const i of kept)tri.push(i+base)
     }
