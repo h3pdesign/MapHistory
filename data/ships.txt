@@ -2388,7 +2388,7 @@ crew 60, later more | 60, später mehr
 fate Sunk in La Pérouse Strait on 11 October 1943 | Am 11. Oktober 1943 in der La-Pérouse-Straße versenkt
 en Submarines like the Wahoo cut Japan off from oil and food. Dudley Morton even took her into the harbour of Wewak, and his bold way of fighting changed the whole force. After the war 19 ships were credited to her. She was lost with all hands on the way out of the Sea of Japan.
 de Unterseeboote wie die Wahoo schnitten Japan von Öl und Nahrung ab. Dudley Morton fuhr mit ihr sogar in den Hafen von Wewak, und seine kühne Art zu kämpfen veränderte die ganze Waffe. Nach dem Krieg wurden ihr 19 Schiffe zuerkannt. Auf dem Weg aus dem Japanischen Meer ging sie mit allen Mann verloren.
-look The model follows published measurements and photographs, no yard plan. | Das Modell folgt veröffentlichten Maßen und Fotografien, keinem Werftplan.
+look Tower and deck follow the plans of the sister class Balao and photographs of 1943, with the plating of the bridge cut away. Under water the form is estimated. | Turm und Deck folgen den Plänen der Schwesterklasse Balao und Fotos von 1943, mit weggeschnittener Verkleidung der Brücke. Unter Wasser ist die Form geschätzt.
 see https://www.history.navy.mil/research/histories/ship-histories/danfs/w/wahoo-i.html Dictionary of American Naval Fighting Ships, Wahoo
 see https://www.oneternalpatrol.com/uss-wahoo-238-loss.htm On Eternal Patrol, The loss of USS Wahoo
 
