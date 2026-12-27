@@ -83,6 +83,7 @@ SCANS = {
     'tower': england('TQ3080'),
     'windsor': england('SU9575'),
     'dover': england('TR3040'),
+    'warwick': england('SP2560', 'SP2565'),
 }
 R = 2  # squares per metre
 
