@@ -48,11 +48,11 @@ async function body(out,save){
   for(const {id} of layers){
     const bytes=new Uint8Array(await readFile(`public/biology/body/${id}.bin`)),meshes=[],own=[]
     let from=0
-    for(const [part,n,count,x,y,z,vo,vl,io,il] of table[id]){
+    for(const [part,n,count,x,y,z,vo,vl,io,il,step=.1] of table[id]){
       if(closed[part]||only[part])continue // Belong to the closed skin of the full body, which the app does not have.
       const q=new Uint8Array(n*8),index=new Uint32Array(count),at=new Float32Array(n*3)
       MeshoptDecoder.decodeVertexBuffer(q,n,8,bytes.subarray(vo,vo+vl));MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer),count,4,bytes.subarray(io,io+il))
-      const corners=new Uint16Array(q.buffer);for(let i=0;i<n;i++)for(let c=0;c<3;c++)at[i*3+c]=corners[i*4+c]*1e-4+[x,y,z][c]
+      const corners=new Uint16Array(q.buffer);for(let i=0;i<n;i++)for(let c=0;c<3;c++)at[i*3+c]=corners[i*4+c]*step/1e3+[x,y,z][c]
       const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(at,3));g.setIndex(new T.BufferAttribute(index,1));g.computeBoundingBox()
       // Muscles have the way of their fibres in place of a colour.
       let colour
