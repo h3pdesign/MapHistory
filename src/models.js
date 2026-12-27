@@ -28,6 +28,7 @@ const groups={
   detail:[['Ships cut open, in full detail','Aufgeschnittene Schiffe in allen Einzelheiten'],'#ships'],
   tanks:[['Tanks and armoured cars','Panzer und Spähwagen'],'#ships?type=tank'],
   cannons:[['Artillery','Geschütze'],'#ships?type=cannon'],
+  ordnance:[['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],'#ships?part=ordnance'],
   ancient:[['Soldiers of Greece and Rome','Soldaten Griechenlands und Roms'],'#ships?part=units'],
   units:[['Soldiers from 1756 to 1945','Soldaten von 1756 bis 1945'],'#ships?part=units'],
   planes:[['Aircraft','Flugzeuge'],'#history?area=ĉ&raids=aircraft'],

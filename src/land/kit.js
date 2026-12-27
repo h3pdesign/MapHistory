@@ -216,7 +216,7 @@ export function landKit(fine=1){
     const box=new T.Box3().setFromObject(group),foot=new T.Box3(),p=new T.Vector3(),low=box.min.y+(box.max.y-box.min.y)*.25
     // The base carries what stands on the ground. Lances and gun barrels reach beyond it.
     for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3)if(all[i+1]*scale<low)foot.expandByPoint(p.fromArray(all,i).multiplyScalar(scale))}
-    return {group,parts,muzzles,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
+    return {group,parts,muzzles,scale,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
   return {at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,swings,thrusts,darts,made}
 }
