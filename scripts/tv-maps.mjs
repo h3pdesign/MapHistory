@@ -19,6 +19,18 @@ export async function packRunner(out){
     build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/engines.js',formats:['iife'],name:'engines'}}})
   await writeFile(out+'/engines.js',made[0].output[0].code)
 }
+/** The program of the sounds, for TV/MotorSound.swift. It has a queue of its own there and needs no worker. */
+export async function packMotors(out){
+  const worker="new Worker(new URL('./motorWorker.js',import.meta.url),{type:'module'})"
+  const made=await build({configFile:false,logLevel:'warn',root:src,publicDir:false,
+    plugins:[{name:'motors',enforce:'pre',transform(code,id){
+      if(!id.endsWith('/motorSound.js'))return null
+      if(!code.includes(worker))throw Error('src/motorSound.js has changed, see scripts/tv-maps.mjs')
+      return code.replace(worker,'null')
+    }}],
+    build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/motors.js',formats:['iife'],name:'motors'}}})
+  await writeFile(out+'/motors.js',made[0].output[0].code)
+}
 export async function packMaps(out){
   const made=await build({
     configFile:false,logLevel:'warn',root:src,publicDir:false,

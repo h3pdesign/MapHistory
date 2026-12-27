@@ -175,7 +175,7 @@ export function motorOf(id){
   if(!air&&tanks[key]){
     const [e,n,link,v,mg,more]=tanks[key]
     const engine=e==='turbine'?{drive:'jet',name:['Lycoming AGT 1500'],count:n,geared:true}:{drive:'motor',engines:[engineOf(e,n)]}
-    return {...engine,...link&&{tracks:{link:parseFloat(link),rubber:/r$/.test(link)}},arms:{speed:v||undefined,mg},...more}
+    return {...engine,tank:true,era:1940,...link&&{tracks:{link:parseFloat(link),rubber:/r$/.test(link)}},arms:{speed:v||undefined,mg,tank:.95+.1*(([...id].reduce((s,c)=>s*31+c.charCodeAt(0)|0,7)>>>0)%97)/97},...more}
   }
   if(air&&airships[key]){const [e,n]=airships[key];return {drive:'motor',engines:[engineOf(e,n)],prop:{blades:/^db/.test(e)?4:e==='lycoming'?3:2,wide:e==='lycoming'?2.7:4.5,gear:/^db/.test(e)?.5:e==='lycoming'?.5:.55},at:'air'}}
   if(air&&planes[key]){
@@ -185,8 +185,10 @@ export function motorOf(id){
     return {drive:'motor',engines:[e].flat().map((id,i)=>engineOf(id,[n].flat()[i])),prop:{blades,wide,gear},arms:{mg,burst:fixed},at:'air'}
   }
 }
+// Weight and speed of a tank stand on its page. Under way it goes at a little over half its best speed.
+function tankOf({id,c,y,k,land:{facts:{t,kmh}={}}}){const m=k==='tank'&&motorOf(id);return m?{...m,nation:c,era:y,mass:number(t)||undefined,pace:number(kmh)?number(kmh)*.56/3.6:undefined}:undefined}
 /** The same for any entry of the register: s from its list, d what details.json has on a ship. */
-export const driveOf=(s,d)=>s.land?motorOf(s.id)||(/torpedo|mine|bomb|rocket|shell/.test(s.k)?ordnanceDrive(s):/^(greek|roman|ancient|medieval|foot|horse)$/.test(s.k)?unitDrive(s):undefined):shipDrive({id:s.id,k:s.k,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
+export const driveOf=(s,d)=>s.land?tankOf(s)||motorOf(s.id)||(/torpedo|mine|bomb|rocket|shell/.test(s.k)?ordnanceDrive(s):/^(greek|roman|ancient|medieval|foot|horse)$/.test(s.k)?unitDrive(s):undefined):shipDrive({id:s.id,k:s.k,y:d.built?.[0]>1700&&d.built[0]<s.y?d.built[0]:s.y,kind:d.model.kind||d.model.name,rig:d.rig?.[0],length:d.size?.[0]||s.l})
 
 /** A ship of a sea battle by its kind of model and the type in the list of units. steam: she is drawn as a ship of iron or steam, oars: she is rowed. */
 export const battleDrive=(kind,type,{y,steam,oars,length})=>shipDrive({kind,y,length,k:oars?'galley':!steam?'frigate':/estroyer/.test(type)?'destroyer':/carrier/i.test(type)?'carrier':/^Cruiser/.test(type)?'cruiser':/attle|Ironclad/.test(type)?'armour':'steam',rig:/^(aviso|jamestown|patrickhenry)$/.test(kind)?'paddle wheels':''})

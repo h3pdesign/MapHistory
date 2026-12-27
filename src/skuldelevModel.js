@@ -1,13 +1,15 @@
 import {modelKit,mix,tint,PAINT,WOOD,CLOTH,METAL} from './modelKit.js'
 import {range,between,hemp,rope,iron,pine} from './shipParts.js'
 import {partsOf,person} from './sailModels.js'
+import {drawnLines} from './skuldelevLines.js'
 
 // The five Skuldelev ships, built plank by plank after the reconstructions of the Viking Ship Museum in Roskilde. docs/ships.md
 // names the source of every measure and what is only estimated. The bow points to +x, starboard is +z, the water lies at y 0.
 // size: length and beam. deep: from the lower edge of the keel to the gunwale amidships. under: draught. keel: its two ends.
 // tall: height of the stems over the lower edge of the keel, aft and forward. planks: width and slope of each strake amidships,
 // from the keel up. mast: its place, which is frame 0. gap: from frame to frame. floors, bitis, thwarts: the first and last frame.
-// biti: the strake below the lower beams. found: how much of the hull the wreck kept, see `state`.
+// biti: the strake below the lower beams. The hulls of 2 and 5 follow the drawings in
+// src/skuldelevLines.js, so that their planks here only give the widths. What the wrecks kept stands in `state`.
 const spruce='#b98f5c',ochre=['#c99a35','#7c3a22']
 const ships={
   skuldelev1:{size:[15.84,4.8],deep:2.1,under:1,keel:[-5.2,5],tall:[3.1,3.3],full:2.7,
@@ -16,7 +18,7 @@ const ships={
     rig:{top:12.4,yard:11,wide:10.4,area:90,cloth:'#cf9a5a',shrouds:5},oars:4,crew:7,cargo:true},
   skuldelev2:{size:[29.28,3.76],deep:1.77,under:.95,keel:[-11.6,11.2],tall:[3.5,3.3],full:2.5,
     planks:[[.24,46],[.23,30],[.23,17],[.23,12],[.23,14],[.23,21],[.23,33],[.23,47],[.22,59],[.22,69],[.22,77],[.22,83]],thick:.025,
-    colour:'#6a4425',stem:'#50341d',paint:{11:'#a8332a',10:'#d0a035',9:'#2f5f8c'},mast:1,gap:.7,floors:[-21,16],bitis:[-19,15],biti:6,thwarts:[-16,13],stringers:[7,9],decks:[[-19,15]],keelson:[-7,7.1],
+    colour:'#6a4425',stem:'#50341d',paint:{11:'#a8332a',10:'#d0a035',9:'#2f5f8c'},mast:1.2,gap:.7,floors:[-21,16],bitis:[-19,15],biti:6,thwarts:[-16,13],stringers:[7,9],decks:[[-19,15]],keelson:[-5.3,8.8],
     rig:{top:13.6,yard:12.6,wide:12,area:112,cloth:'#e3d2a8',shrouds:6},rowers:[-16,13],reach:3.5,crew:5},
   skuldelev3:{size:[14,3.3],deep:1.5,under:.84,keel:[-4.6,4.4],tall:[2.55,2.65],full:2.4,
     planks:[[.27,27],[.29,19],[.3,18],[.32,29],[.3,46],[.29,61],[.29,72],[.28,79]],thick:.027,
@@ -24,7 +26,7 @@ const ships={
     rig:{top:9,yard:8.2,wide:7.2,area:45,cloth:'#ead9b4',shrouds:4},ports:[-4,-3,3,4,5],oars:5,crew:6,cargo:true},
   skuldelev5:{size:[17.3,2.47],deep:1.16,under:.54,keel:[-7.46,7.46],tall:[1.95,2.1],full:2.5,
     planks:[[.265,18],[.265,20],[.35,22],[.31,35],[.31,50],[.31,68],[.27,80]],thick:.026,
-    colour:'#8a6136',stem:'#6d4a28',paint:{6:ochre[0],5:ochre[1],4:ochre[0],3:ochre[1]},mast:.25,gap:.9,floors:[-8,7],bitis:[-7,6],biti:4,thwarts:[-7,6],stringers:[4,5],decks:[[-7,6]],keelson:[-1.9,1.9],
+    colour:'#8a6136',stem:'#6d4a28',paint:{6:ochre[0],5:ochre[1],4:ochre[0],3:ochre[1]},mast:.235,gap:.9,floors:[-8,7],bitis:[-7,6],biti:4,thwarts:[-7,6],stringers:[4,5],decks:[[-7,6]],keelson:[-1.9,1.9],
     rig:{top:9,yard:8.1,wide:7.4,area:46,cloth:'#e9dbb8',shrouds:4},rowers:[-6.5,5.5],reach:2.9,shields:.82,carved:true,crew:4},
   skuldelev6:{size:[11.2,2.5],deep:1.12,under:.48,keel:[-3.9,3.9],tall:[1.95,2],full:2.3,
     planks:[[.24,28],[.26,19],[.27,14],[.27,38],[.27,56],[.26,68],[.24,78]],thick:.022,
@@ -33,19 +35,28 @@ const ships={
 }
 // 1: kept in the wreck, 0: rebuilt, .5: kept in part, or the place of what is kept is not told in the texts used. The limits are
 // drawn at the nearest frame. part: planks (j the strake, side 1 starboard), floor, biti, knee, stringer, keel, keelson, stern, stem.
+// planksOf lists for each side the lengths of the strakes, from the keel up, in frames as the drawings of the finds show them.
+const planksOf={
+  skuldelev2:{port:[[[-23,-19],[-2,8.6]],[[-23,-18.5],[-2,8.5]],[[-23,-14.2],[-7.2,-5],[-2,8.4]],[[-23,-14.2],[-7,-5],[0,8]],[[-23,-11.3],[1,2.5]],[[-23,-10.6]],[[-14,-11.4]],,,,,[[12.7,13]]],
+    starboard:[[[-2,8.7]],[[-2,8.7]],[[-2.4,9.2]],[[-3.2,9.8]],[[-3,10.5]],[[1.5,10.7]]]},
+  skuldelev5:{port:[[[-8.6,9]],[[-8.8,9]],[[-8.4,9]],[[-8.2,9]],[[-7.7,7.4]],[[-7.7,3.4]],[[-8.2,3.5]]],starboard:[[[-8,8]],[[-4.9,-2.3],[0,5.8]],[[.5,1.6]]]}
+}
+const lies=(name,f,side,j)=>+!!planksOf[name][side<0?'port':'starboard'][j]?.some(([a,b])=>f>=a&&f<=b)
+const timbers2=new Set([-19,-15,-14,-13,-8,-6,-4,-2,0,1,2,3,4,5,6,7,11,13,14,16])
 const state={
   skuldelev1:()=>.5,
   skuldelev2(part,f,side,j){
-    if(part==='planks')return f>=-8&&f<=10&&j<7||f>=-21.5&&f<=-11&&side<0?1:0
-    if(part==='keelson'||part==='stern')return 1
-    if(part==='keel')return .5
-    if(part==='floor')return f>=-8&&f<=10?1:.5
-    return part==='biti'?.5:0
+    if(part==='planks')return lies('skuldelev2',f,side,j)
+    if(part==='keel')return +(f>=-2&&f<=8.7)
+    if(part==='stern')return +(j<8)
+    if(part==='floor')return +timbers2.has(f)
+    if(part==='stringer')return +(side<0&&j===7&&(f>=-11&&f<=-5||f>=4.5&&f<=8.5))
+    return +(part==='keelson'||part==='biti'&&f===-19)
   },
   skuldelev3:(part,f)=>part==='stern'||f<-5?0:1,
   skuldelev5(part,f,side,j){
-    if(part==='planks')return side<0?f>=-7.5&&(j<4||f<=2)?1:0:j===0&&f>=-7&&f<=7?1:j<3&&f>=-7&&f<=5?.5:0
-    if(part==='stern')return 0
+    if(part==='planks')return lies('skuldelev5',f,side,j)
+    if(part==='stern'||part==='keel'&&f<-8.6)return 0
     if(part==='knee'||part==='stringer')return side<0?1:0
     return 1
   },
@@ -53,10 +64,26 @@ const state={
 }
 const share={
   skuldelev1:['About 60% of the hull is left. The texts used do not say which planks.','Etwa 60 % des Rumpfs sind erhalten. Welche Planken, sagen die benutzten Texte nicht.'],
-  skuldelev2:['About a quarter of the hull is left: the bottom amidships, the keelson, and the port side aft with its stem.','Etwa ein Viertel des Rumpfs ist erhalten: der Boden mittschiffs, das Kielschwein und die Backbordseite achtern mit ihrem Steven.'],
+  skuldelev2:['About a quarter of the hull is left: planks of the bottom, the keelson, twenty floor timbers, and part of the port side aft with its stem.','Etwa ein Viertel des Rumpfs ist erhalten: Planken des Bodens, das Kielschwein, zwanzig Bodenwrangen und ein Teil der Backbordseite achtern mit ihrem Steven.'],
   skuldelev3:['About 75% of the hull is left, with the whole fore stem. The stern is lost.','Etwa 75 % des Rumpfs sind erhalten, dazu der ganze Vordersteven. Das Heck ist verloren.'],
   skuldelev5:['About half of the hull is left: the fore stem, most of the port side, and little of the starboard side.','Etwa die Hälfte des Rumpfs ist erhalten: der Vordersteven, der größte Teil der Backbordseite und wenig von Steuerbord.'],
   skuldelev6:['About 70% of the hull is left, without the stems. The texts used do not say which planks.','Etwa 70 % des Rumpfs sind erhalten, ohne die Steven. Welche Planken, sagen die benutzten Texte nicht.']
+}
+
+/** A smooth curve through measured places: x rising, y at each. */
+function curveOf(xs,ys){
+  const n=xs.length,m=range(n,i=>i&&i<n-1?(ys[i+1]-ys[i-1])/(xs[i+1]-xs[i-1]):i?(ys[i]-ys[i-1])/(xs[i]-xs[i-1]):(ys[1]-ys[0])/(xs[1]-xs[0]))
+  return x=>{
+    let i=0;while(i<n-2&&x>xs[i+1])i++
+    const h=xs[i+1]-xs[i],u=Math.max(0,Math.min(1,(x-xs[i])/h)),v=1-u
+    return v*v*(1+2*u)*ys[i]+u*v*v*h*m[i]+u*u*(1+2*v)*ys[i+1]-u*u*v*h*m[i+1]
+  }
+}
+/** The same as linesOf, from the measured lines of a drawing. */
+function drawnOf({under,planks},d){
+  const n=planks.length,xs=d.x.map(v=>v/100),up=d.y.map(row=>curveOf(xs,row.map(v=>v/100-under))),wide=d.z.map(row=>curveOf(xs,row.map(v=>v/100))),tips=[xs[0],xs.at(-1)]
+  const land=(j,t,side)=>{const x=t*Math.abs(tips[t<0?0:1]);return [x,up[j+1](x),side*wide[j](x)]},ends=tips.map(x=>range(n+1,j=>[x,up[j+1](x)]))
+  return {n,land,ends,low:up[0],xs,at:(j,x,side)=>{const t=x/Math.abs(tips[x<0?0:1]);return Math.abs(t)<.985?land(j,t,side):null}}
 }
 
 /** The hull as curves: land(j,t,side) is the seam above strake j, t runs from -1 at the stern to 1 at the bow. */
@@ -78,7 +105,7 @@ function linesOf({size:[L,B],deep,under,keel,tall,full,planks}){
 
 /** The mesh, without the sheet of sailcloth, on whose upper left quarter the sail is drawn. */
 export function skuldelevModel(name){
-  const spec=ships[name],kit=modelKit(),{size:[L,B],deep,under,keel,tall,planks,thick,mast,gap,rig}=spec,lines=linesOf(spec),{n,land,at,stem,ends}=lines,parts=partsOf(kit),marks=[]
+  const spec=ships[name],kit=modelKit(),{size:[L,B],deep,under,keel,tall,planks,thick,mast,gap,rig}=spec,drawn=drawnLines[name],{n,land,at,stem,ends,low,xs}=drawn?drawnOf(spec,drawn):linesOf(spec),parts=partsOf(kit),marks=[]
   const wood=(colour,draw)=>kit.using({kind:WOOD,colour:typeof colour==='string'?tint(colour):colour},draw),paint=parts.paint
   /** Draws a part and keeps how much of it was found. */
   const part=(value,draw)=>{const from=kit.size();draw();marks.push([from,kit.size(),value])}
@@ -86,7 +113,21 @@ export function skuldelevModel(name){
   let seed=name.charCodeAt(9)*77;const random=()=>(seed=seed*16807%2147483647)/2147483647
 
   /* ---- keel, stems and strakes ---- */
-  part(kept('keel',0),()=>wood(spec.stem,()=>{
+  if(drawn){
+    // Keel and lower stems between the lowest seam and the lower edge, then the tall heads of the stems
+    for(let i=0;i<xs.length-1;i++)part(kept('keel',frame((xs[i]+xs[i+1])/2)),()=>wood(spec.stem,()=>{
+      const nu=Math.max(2,Math.round((xs[i+1]-xs[i])*2)),at=u=>mix(xs[i],xs[i+1],u),t=x=>x/Math.abs(ends[x<0?0:1][0][0])
+      for(const s of [1,-1])kit.sheet(nu,1,(u,v)=>{const x=at(u),p=land(0,t(x),s);return [x,mix(low(x),p[1]+.01,v),s*mix(.03,Math.abs(p[2])+.004,v)]})
+      kit.sheet(nu,1,(u,v)=>[at(u),low(at(u)),mix(-.03,.03,v)])
+    }))
+    for(const [outer,inner,seen] of [[drawn.aft,drawn.aftIn,0],[drawn.fore,drawn.foreIn,kept('stem',99)]]){
+      const line=points=>{const x=curveOf(points.map((_,i)=>i),points.map(p=>p[0]/100)),y=curveOf(points.map((_,i)=>i),points.map(p=>p[1]/100-under));return u=>[x(u*(points.length-1)),y(u*(points.length-1))]},a=line(outer),b=line(inner),w=u=>mix(.034,.022,u)
+      for(const [u0,u1,value] of [[0,.45,seen],[.45,1,0]])part(value,()=>wood(spec.stem,()=>{
+        const u=q=>mix(u0,u1,q);for(const s of [1,-1])kit.sheet(8,1,(q,v)=>[...between(a(u(q)),b(u(q)),v),s*w(u(q))])
+        for(const f of [a,b])kit.sheet(8,1,(q,v)=>[...f(u(q)),mix(-1,1,v)*w(u(q))]);if(u1===1)kit.sheet(1,1,(q,v)=>[...between(a(1),b(1),q),mix(-1,1,v)*w(1)])
+      }))
+    }
+  }else{part(kept('keel',0),()=>wood(spec.stem,()=>{
     const w=.07,low=-under
     kit.prism([[keel[0],-.03],[keel[1],-.03],[keel[1],.03],[keel[0],.03]],[[keel[0]-.1,-w],[keel[1]+.1,-w],[keel[1]+.1,w],[keel[0]-.1,w]],low,low+.12)
   }))
@@ -94,23 +135,23 @@ export function skuldelevModel(name){
     // The front edge of the stem, up to a slender tip
     const dir=e?1:-1,high=k=>-under+tall[e]*k
     kit.bar(range(25,i=>{const k=i/24;return [stem(high(k),e)+dir*.02,high(k)+(i===24?.14:0),0]}),k=>mix(.062,.034,k),6)
-  }))
+  }))}
   // Each strake is made of planks, each stands with its lower edge over the one below. The ends belong to the stepped stems.
   for(const side of [1,-1])for(let j=0;j<n;j++){
     const skin=(t,v,out=1)=>{
-      const a=land(j,t,side),b=land(j+1,t,side),dy=b[1]-a[1],dz=Math.abs(b[2])-Math.abs(a[2]),l=Math.hypot(dy,dz)||1,low=mix(-.028/l,1,v),o=thick*(1-v)*out+.001
+      const a=land(j,t,side),b=land(j+1,t,side),dy=b[1]-a[1],dz=Math.abs(b[2])-Math.abs(a[2]),l=Math.hypot(dy,dz)||1,low=mix(-Math.min(.15,.028/l),1,v),o=thick*(1-v)*out+.001
       return [mix(a[0],b[0],low),mix(a[1],b[1],low)-dz/l*o,side*(Math.abs(mix(a[2],b[2],low))+dy/l*o)]
     }
-    const reach=e=>Math.abs((ends[e][j][0]+ends[e][j+1][0])/2),x=t=>t*reach(t<0?0:1),step=[1-(.09+.035*(j%2)+.012*j)*17/L,1-(.085+.03*(j%2)+.011*j)*17/L]
+    const reach=e=>Math.abs((ends[e][j][0]+ends[e][j+1][0])/2),x=t=>t*reach(t<0?0:1),step=drawn?[0,1].map(e=>Math.abs(drawn.steps[e][j])/100/reach(e)):[1-(.09+.035*(j%2)+.012*j)*17/L,1-(.085+.03*(j%2)+.011*j)*17/L]
     // Where planks meet, and where what was found begins and ends
     const cuts=[-1,-step[0]],long=mix(4.6,5.8,random());for(let q=-step[0]*reach(0)+mix(1.6,long,random());q<step[1]*reach(1)-1.2;q+=mix(4.4,5.8,random()))cuts.push(q/reach(q<0?0:1))
     const joints=cuts.slice(2);cuts.push(step[1],1)
-    const limits=[];for(let f=-22;f<22;f+=.5)if(kept('planks',f,side,j)!==kept('planks',f+.5,side,j)){const q=place(f+.25);const t=q/reach(q<0?0:1);if(t>-step[0]&&t<step[1])limits.push(t)}
+    const limits=[];for(let f=-23;f<22;f+=.1)if(kept('planks',f,side,j)!==kept('planks',f+.1,side,j)){const q=place(f+.05);const t=q/reach(q<0?0:1);if(t>-step[0]&&t<step[1])limits.push(t)}
     const all=[...new Set([...cuts,...limits])].sort((a,b)=>a-b),shades=all.map(()=>mix(.84,1.1,random()));let shade=0
     for(let i=0;i<all.length-1;i++){
       const [a,b]=[all[i],all[i+1]],end=i===0?'stern':i===all.length-2?'stem':null,mid=x((a+b)/2);if(!limits.includes(a))shade=i
-      const colour=end?tint(spec.stem):tint(spec.paint?.[j]||spec.colour,shades[shade]),nu=Math.max(6,Math.round((b-a)*L*1.1)),t=u=>mix(a,b,u)
-      part(end?kept(end,end==='stem'?99:-99):kept('planks',frame(mid),side,j),()=>{
+      const colour=end?tint(spec.stem):tint(spec.paint?.[j]||spec.colour,shades[shade]),nu=Math.max(drawn&&end?14:6,Math.round((b-a)*L*1.1)),t=u=>mix(a,b,u)
+      part(end?kept(end,end==='stem'?99:-99,side,j):kept('planks',frame(mid),side,j),()=>{
         kit.using({kind:spec.paint?.[j]&&!end?PAINT:WOOD,colour},()=>kit.sheet(nu,1,(u,v)=>skin(t(u),v),(u,v,p)=>[p[0],p[1]*3+p[2]]))
         kit.using({kind:PAINT,colour:colour.map(c=>c*.34)},()=>kit.sheet(nu,1,(u,v)=>skin(t(u),0,mix(1,-.1,v))))
         // Clench nails along the lap, with their roves inside
@@ -143,6 +184,8 @@ export function skuldelevModel(name){
   }
   const row=(x,from,to,side)=>range(to-from+1,i=>at(from+i,x+Math.sign(x)*.1,side)).filter(Boolean).map(p=>[p[1]+.012,p[2]-Math.sign(p[2])*.03])
   const beamAt=(f,j)=>{const x=place(f),p=at(j,x,1);return p&&{x,y:p[1],z:Math.abs(p[2])-.02}},whole=([a,b])=>range(b-a+1,i=>a+i)
+  /** Half the inner breadth at a height. */
+  const inside=(x,y)=>{for(let j=1;j<=n;j++){const a=at(j-1,x,1),b=at(j,x,1);if(a&&b&&y<=b[1])return mix(a[2],b[2],Math.max(0,(y-a[1])/(b[1]-a[1])))-.03}return 0}
   const timber=tint(spec.colour,1.25),floorTop=f=>-under+.24
   for(const f of whole(spec.floors)){
     const x=place(f),right=row(x,1,spec.biti,1),left=row(x,1,spec.biti,-1),foot=at(0,x,1);if(right.length<2||!foot||right[0][1]<.13)continue
@@ -165,7 +208,7 @@ export function skuldelevModel(name){
   for(const j of spec.stringers)for(const side of [1,-1]){
     const run=range(33,i=>at(j,mix(place(spec.floors[0]),place(spec.floors[1]),i/32),side)).filter(Boolean).map(p=>[p[0],p[1]-.04,p[2]-side*.08])
     // Split at what was found
-    for(let i=0;i<run.length-1;i+=4)part(kept('stringer',frame(run[i][0]),side),()=>wood(timber,()=>kit.bar(run.slice(i,i+5),.032,4)))
+    for(let i=0;i<run.length-1;i+=4)part(kept('stringer',frame(run[i][0]),side,j),()=>wood(timber,()=>kit.bar(run.slice(i,i+5),.032,4)))
   }
   part(kept('keelson',0),()=>wood(tint(spec.stem,1.5),()=>{
     const [a,b]=spec.keelson,w=.13,y=floorTop()-.02,ring=k=>[[a,-.05*k],[mast-1,-w*k],[mast,-w*1.45*k],[mast+1,-w*k],[b,-.05*k],[b,.05*k],[mast+1,w*k],[mast,w*1.45*k],[mast-1,w*k],[a,.05*k]]
@@ -197,7 +240,7 @@ export function skuldelevModel(name){
   paint(hemp,()=>{const r=.012+rig.wide*.0008;kit.bar(range(17,i=>cloth(i/16,1)),r,4);for(const u of [0,1])kit.bar(range(13,i=>cloth(u,i/12)),r,4)})
   for(let i=0;i<=rig.wide*2.4;i++){const u=i/Math.floor(rig.wide*2.4),p=cloth(u,0),q=swing(-.03,rig.yard+thin,(u-.5)*rig.wide);kit.line(p,q,hemp)}
   const cord=(a,b,r)=>paint(rope,()=>kit.spar(a,b,r,r,5)),head=[mast,rig.top-.25,0],stay=.012+L*.0004
-  cord(head,[ends[1][n][0]-.25,ends[1][n][1]-.05,0],stay);cord(head,[ends[0][n][0]+.3,ends[0][n][1]-.05,0],stay*.8)
+  for(const t of [.965,-.96]){const p=land(n,t,1);cord(head,[p[0],p[1]-.05,0],t>0?stay:stay*.8)}
   for(const side of [1,-1])for(let i=0;i<rig.shrouds;i++){
     // Shrouds with a wooden toggle at the lower end
     const p=gunwale(mast-.15-i*L*.026-(i?L*.012:0),side);p[1]-=.1;p[2]-=side*.05;const a=between(p,head,.075)
@@ -216,7 +259,7 @@ export function skuldelevModel(name){
     const w=Math.min(p.z,q.z)-.05,many=Math.max(2,Math.round(w*2/.26)),x=(p.x+q.x)/2;if(f<=0&&f+1>0&&spec.cargo)continue
     for(let i=0;i<many;i++){const z=mix(-w,w,(i+.5)/many);if(Math.abs(z)<.15&&Math.abs(x-mast)<gap*.6)continue;kit.using({colour:tint(spruce,mix(.75,1.05,random()))},()=>kit.box(x,u=>mix(p.y,q.y,(u-p.x)/gap)+.006,z,gap-.012,.022,w*2/many-.014))}
   }})
-  if(spec.thwarts)wood(tint(spec.colour,1.35),()=>{for(const f of whole(spec.thwarts)){const p=beamAt(f,spec.biti);if(p&&f)kit.box(p.x,p.y+.27,0,.19,.035,(Math.abs(at(Math.min(n-1,spec.biti+2),p.x,1)?.[2]??p.z)-.03)*2)}})
+  if(spec.thwarts)wood(tint(spec.colour,1.35),()=>{for(const f of whole(spec.thwarts)){const p=beamAt(f,spec.biti);if(p&&f)kit.box(p.x,p.y+.27,0,.19,.035,inside(p.x,p.y+.23)*2)}})
 
   // Oars through their ports in the upper strake
   const coats=['#7a3b2a','#2e4a66','#8a8053','#5a3f2a','#6a6a4a'],hats=['helmet',null,'cap',null]
