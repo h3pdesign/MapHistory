@@ -2,7 +2,7 @@ import {modelKit,SIDE} from './modelKit.js'
 import {measuresOf,shape} from './shipModel.js'
 import {carvings,frieze,royalGallery} from './shipCarving.js'
 import {shipParts,sailPaint,REEFED,SAIL,range,between,far,unit,mix,smooth,tint,iron,rope,hemp,dark,gold,pine,oak,planks,fresh,black,DECK,CLOTH,WOOD,METAL} from './shipParts.js'
-import {start} from './partMarks.js'
+import {start,startFunnel} from './partMarks.js'
 
 // Fine models of warships under sail for the ships register. Hull, ports and masts have the measures of src/shipModel.js, so a ship
 // keeps the form of her navy and time from src/sailHulls.js; this file adds what a model on a table shows: open ports with their guns,
@@ -255,7 +255,7 @@ function build(kind,{look:name='yellow1',hull,title,year=1800}={}){
   for(const m of masts)for(const s of [1,-1]){const q=m+.03,[x,y]=D(q);paint(oak,()=>{box(x,y,s*.8*u,.2*u,1*u,.2*u);if(s>0)box(x,y+.66*u,0,.14*u,.14*u,2.1*u)});for(let i=0;i<4;i++)parts.coil(x+.35*u,y,s*(.35+.55*i)*u,.2*u)}
   for(let i=0;i<(small?2:6);i++)for(const s of [1,-1]){const q=mix(quarter+.03,fore-.03,(i+.5)/(small?2:6)),[x,y]=D(q);paint([.02,.02,.022],()=>{for(let j=0;j<6;j++)ball(x+(j-2.5)*.17*u,y+.12*u,s*(wide(q)*.42),.075*u,.075*u,.075*u,6)});paint(oak,()=>box(x,y,s*wide(q)*.42,1.15*u,.09*u,.24*u))} // shot in its rack
   start('funnel')
-  if(c.funnel){const [s,h,r]=c.funnel,x=s*L,y=deckAt(s);paint([.045,.042,.04],()=>{tube(x,0,r,r,y,h,{n:28,lid:false});tube(x,0,r*1.15,r*1.15,y,y+.9,{n:28});for(const k of [.35,.7,.97])tube(x,0,r*1.05,r*1.05,mix(y,h,k),mix(y,h,k)+.18,{n:28,lid:false});spar([x-r-.2,y,0],[x-r-.2,h+.6,0],.14,.14,7)});paint([.004,.004,.004],()=>face(kit.ring(x,0,r*.96,r*.96,20).map(([a,b])=>[a,h-.4,b]),null,[0,1,0]))
+  if(c.funnel){const [s,h,r]=c.funnel,x=s*L,y=deckAt(s);startFunnel(x,h,0,r);paint([.045,.042,.04],()=>{tube(x,0,r,r,y,h,{n:28,lid:false});tube(x,0,r*1.15,r*1.15,y,y+.9,{n:28});for(const k of [.35,.7,.97])tube(x,0,r*1.05,r*1.05,mix(y,h,k),mix(y,h,k)+.18,{n:28,lid:false});spar([x-r-.2,y,0],[x-r-.2,h+.6,0],.14,.14,7)});paint([.004,.004,.004],()=>face(kit.ring(x,0,r*.96,r*.96,20).map(([a,b])=>[a,h-.4,b]),null,[0,1,0]))
     for(const z of [-1,1]){paint('#e9e2d0',()=>{tube(x+2.6,z*2,.3,.3,y,y+1.9,{n:10,lid:false});ball(x+2.75,y+2.1,z*2,.45,.42,.42,10)});for(const d of [-1,1])line([x,h*.86,0],[x+d*6,y+.6,z*B*.42],rope)}}
   start('hammocks')
   // Hammocks in their nettings along the rails

@@ -14,7 +14,7 @@ import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
 import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
-import {markRuns,start} from './partMarks.js'
+import {markRuns,start,startFunnel} from './partMarks.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
 const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate,...russian},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns,...russianGuns}
@@ -309,7 +309,7 @@ function build(c,detail,fittings,name){
   // Funnels with casing, cap, steam pipes and stays
   // rake: how far the top stands behind the foot
   for(const [f,l,w,high,over=0,rake=0] of c.funnels){
-    start('funnel')
+    startFunnel(X(f)+rake,high,(c.island||0)+over,l/2)
     pen.over=(c.island||0)+over;pen.colour=paint.funnel
     if(high<top(f))continue // trunked over the side, see the flight deck
     const x=X(f),y0=top(f)-.5,casing=top(f)+3.6*(c.small?.5:1)
@@ -514,9 +514,8 @@ function build(c,detail,fittings,name){
         if(detail>1)using({colour:paint.grey},()=>{for(const d of [4.8,-4.8])box(x+d,foot-.3,s*(q+.1),.4,tall+.7,.35);if(!open)for(let k=1;k<6;k++)box(x,foot+tall*k/6,s*(q+.07),9,.07,.06)})
       }
     }
-    start('funnel')
     // Funnels bent down over the side
-    for(const [f,l,z] of trunks)using({colour:paint.funnel},()=>{let was=[X(f),high-3.4,z-Math.sign(z)*4];for(const [out,down] of [[1.5,-3.2],[5,-4.4],[7,-7.5]]){const p=[X(f),high+down,z-Math.sign(z)*4+Math.sign(z)*out];spar(was,p,l/2);was=p}})
+    for(const [f,l,z] of trunks)startFunnel(X(f),high-7.5,z+Math.sign(z)*3+pen.over,l/2),using({colour:paint.funnel},()=>{let was=[X(f),high-3.4,z-Math.sign(z)*4];for(const [out,down] of [[1.5,-3.2],[5,-4.4],[7,-7.5]]){const p=[X(f),high+down,z-Math.sign(z)*4+Math.sign(z)*out];spar(was,p,l/2);was=p}})
     start('flightdeck')
     if(fit)fit.flightDeck()
     else if(detail)for(const s of [1,-1])for(let f=from+.1;f<to-.06;f+=detail>1?.03:.09)line([X(f),high-1.2,s*(w+.9)],[X(f+.028),high-1.2,s*(w+.9)],[.2,.21,.22])
