@@ -8,6 +8,8 @@ import {european} from './europeanModels.js'
 //   labels  'light' writes the names in white with a dark edge
 //   models  as in Rome; more: axis  direction of the choir, clockwise from north
 //                             towers [along, across, width, height, top]: along and across as parts of the length and width
+//                             facade  the west front of Notre-Dame     block  [half width, height] of the church below a dome     round  windows with round heads
+//                             rider  first year of a king on horseback at `at`, ride his direction, tall his height
 //                             dome   [longitude, latitude, radius, height]     tint  colour of the walls     roof  'slate' or 'tile'
 const known={
   notredame:['Ville de Paris','https://www.paris.fr/pages/a-chacun-sa-tour-notre-dame-de-paris-33196'],
@@ -24,8 +26,12 @@ export const paris3d={
   bridges:'^(Pont |Petit Pont)',
   // Bridges that carried houses, and the year when the last were gone.
   housed:{'Pont Notre-Dame':1786,'Pont au Change':1788,'Pont Saint-Michel':1809,'Pont Marie':1788,'Petit Pont':1718},
+  // Bridges with bays for people on foot, and a king on horseback beside one: his first year, place, height and direction.
+  refuges:/^Pont Neuf$/,riders:{'Pont Neuf':[1614,2.34083,48.85722,11,105]},
   gates:/^Porte /,squareGates:true,
-  houses:()=>({kind:'northern'}),clear:[],
+  houses:()=>({kind:'northern'}),
+  // The western tip of the island beyond the Pont Neuf, with the place around the king.
+  clear:[[1607,null,'#c9ba96',[[2.3394,48.8573],[2.3398,48.8578],[2.3414,48.8575],[2.34145,48.8571],[2.3411,48.85665],[2.3402,48.8566]]]],
   walls:{default:[8,null,'limestone',70],'Wall of the Farmers-General':[3.3,null,'limestone',0]},
   sights:[
     [['Whole city','Ganze Stadt'],2.3415,48.8570,6900,-3,,.82],
@@ -46,7 +52,7 @@ export const paris3d={
   ],
   periods:[[1615,['Henri IV and Marie de Médicis','Heinrich IV. und Maria von Medici']],[1650,['Mazarin','Mazarin']],[1700,['Louis XIV','Ludwig XIV.']],[1750,['Louis XV','Ludwig XV.']],[1789,['Revolution','Revolution']]],
   models:{
-    'Notre-Dame':['church',69,known.notredame,parish(116,[[-.44,-.27,.26,1,'flat'],[-.44,.27,.26,1,'flat']],{ridge:43,buttress:true,spire:[.08,78]})],
+    'Notre-Dame':['church',69,known.notredame,parish(116,[[-.44,-.27,.26,1,'flat'],[-.44,.27,.26,1,'flat']],{ridge:43,buttress:true,facade:true,spire:[.08,78]})],
     'Sainte-Chapelle':['church',42,null,parish(119,[],{ridge:42,plain:true,spire:[.1,70]})],
     'Palais de la Cité':['palace',22],
     'Saint-Germain-des-Prés':['church',44,null,parish(99,[[-.42,0,.3,1,'spire']],{ridge:24})],
@@ -68,13 +74,13 @@ export const paris3d={
     'Cordeliers':['palace',19,null,tile],'Luxembourg Palace':['palace',26],'Palais-Royal':['palace',20],'Louvre':['palace',28],'Tuileries Palace':['tuileries',36],
     'Saint-Paul-Saint-Louis':['church',55,null,parish(23,[],{ridge:30,dome:[2.36127,48.85455,7.5,55]})],
     'Carmes':['church',38,null,parish(173,[],{ridge:20,dome:[2.33272,48.84858,6,38]})],
-    'Saint-Sulpice':['church',70,null,parish(83,[[-.46,-.38,.24,.94,'flat'],[-.46,.38,.24,1,'flat']],{ridge:38,until:1745})],
-    'Saint-Roch':['church',30,null,parish(36,[],{ridge:28})],'Saint-Thomas-d’Aquin':['church',24,null,parish(34,[],{ridge:24})],
+    'Saint-Sulpice':['church',70,null,parish(83,[[-.46,-.38,.24,.94,'flat'],[-.46,.38,.24,1,'flat']],{ridge:38,round:true,until:1745})],
+    'Saint-Roch':['church',30,null,parish(36,[],{ridge:28,round:true})],'Saint-Thomas-d’Aquin':['church',24,null,parish(34,[],{ridge:24,round:true})],
     'Val-de-Grâce':['church',60,null,parish(113,[],{ridge:28,dome:[2.34196,48.84057,10.5,60]})],
     'Salpêtrière':['domed',45,null,{dome:[2.36414,48.83894,12,45]}],
     'Collège des Quatre-Nations (Institut)':['palace',44,null,{ridge:18,dome:[2.33707,48.85735,9,44]}],
     'Observatory':['block',27],'Gallows of Montfaucon':['block',11],
-    'Invalides':['palace',101,known.invalides,{ridge:20,dome:[2.31257,48.85506,14,101]}],
+    'Invalides':['palace',101,known.invalides,{ridge:20,dome:[2.31257,48.85506,14,101],block:[27,33]}],
     'Abbey of Sainte-Geneviève':['church',45,null,parish(115,[[-.1,.42,.25,1,'spire']],{ridge:22})],
     'Abbey of Saint-Victor':['church',40,null,parish(115,[[-.4,0,.3,1,'spire']],{ridge:22})],
     'Jacobins (Saint-Jacques)':['church',24,null,parish(115,[],{ridge:20,spire:[0,34]})],
@@ -85,7 +91,7 @@ export const paris3d={
     'Halle au Blé':['rotunda',30],'Mint':['palace',24],'Hôtel de la Marine':['palace',24],'Rotonde de la Villette':['rotunda',22],
     'Jacobin Club':['palace',12],'Salle du Manège (National Assembly)':['palace',12],
     'Palais Bourbon (National Assembly)':['palace',17],'Élysée':['palace',17],'Hôtel de Salm':['palace',16],'Odéon':['palace',22],
-    'Pavilions of the Place Royale':['palace',18],'Hôtels of the Place Vendôme':['palace',20],'Houses of the Place Dauphine':['palace',17],
+    'Pavilions of the Place Royale':['royale',18,null,{rider:1639,ride:180}],'Hôtels of the Place Vendôme':['palace',20,null,{at:[2.32944,48.86747],rider:1699,ride:200,tall:14}],'Houses of the Place Dauphine':['palace',17,null,{tint:'brickwork'}],
     'Halle of the Foire Saint-Germain':['palace',18,null,tile],'Hôtel-Dieu':['palace',19,null,tile],'Arsenal':['palace',14],
     'Hôpital Saint-Louis':['palace',17],'Hospital of the Salpêtrière':['palace',19],'Convent of the Val-de-Grâce':['palace',19],'Sorbonne':['palace',18],
     'Chapel of the Sorbonne':['church',42,null,parish(115,[],{ridge:22,dome:[2.34322,48.84842,6.5,42]})],
@@ -93,12 +99,12 @@ export const paris3d={
     'Abbey of Montmartre':['palace',14],'Priory of Saint-Martin-des-Champs':['palace',16],'Abbey of Saint-Germain':['palace',16],'Saint-Lazare':['palace',16],'Charterhouse':['palace',9]
   },
   about:[`<h2>What is known, what is rebuilt</h2>
-    <p><b>Streets, river and landmarks</b> stand on the lines of the city plan. In the old city and most quarters around it, streets and houses follow the plans that Philibert Vasserot drew of every block from 1810 to 1836, long before Haussmann’s boulevards. Walls, squares and buildings that are gone were placed after old plans, to about 30 metres. Landmarks have simplified shapes; some later additions show too early, because their outline is that of today. A card names the source of a height; heights without one are estimates.</p>
+    <p><b>Streets, river and landmarks</b> stand on the lines of the city plan. In the old city and most quarters around it, streets and houses follow the plans that Philibert Vasserot drew of every block from 1810 to 1836, long before Haussmann’s boulevards. Walls, squares and buildings that are gone were placed after old plans, to about 30 metres. Landmarks have simplified shapes, and their windows, dormers, chimneys and statues follow what was usual, not a survey; some later additions show too early, because their outline is that of today. A card names the source of a height; heights without one are estimates.</p>
     <p><b>Houses</b> of the old city stand on the ground plans of that survey, simplified to rectangles. Which of them stood in 1700, how high they were and what they looked like is a guess. In the outer quarters, houses are invented along the streets.</p>
     <p><b>Trees and fields are invented.</b> They show how far the city reached, not single trees or fields.</p>
     <p><b>Ground:</b> today’s surface without buildings, with cuttings and quays smoothed away.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
-    <p><b>Straßen, Fluss und Wahrzeichen</b> stehen auf den Linien des Stadtplans. In der alten Stadt und den meisten Vierteln ringsum folgen Straßen und Häuser den Plänen, die Philibert Vasserot von 1810 bis 1836 von jedem Block zeichnete, lange vor Haussmanns Boulevards. Verschwundene Mauern, Plätze und Gebäude sind nach alten Plänen auf etwa 30 Meter genau platziert. Die Wahrzeichen sind vereinfacht; manche späteren Anbauten erscheinen zu früh, weil ihr Umriss der heutige ist. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
+    <p><b>Straßen, Fluss und Wahrzeichen</b> stehen auf den Linien des Stadtplans. In der alten Stadt und den meisten Vierteln ringsum folgen Straßen und Häuser den Plänen, die Philibert Vasserot von 1810 bis 1836 von jedem Block zeichnete, lange vor Haussmanns Boulevards. Verschwundene Mauern, Plätze und Gebäude sind nach alten Plänen auf etwa 30 Meter genau platziert. Die Wahrzeichen sind vereinfacht, und Fenster, Gauben, Schornsteine und Statuen folgen dem, was üblich war, nicht einer Aufnahme; manche späteren Anbauten erscheinen zu früh, weil ihr Umriss der heutige ist. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
     <p><b>Häuser</b> der alten Stadt stehen auf den Grundrissen dieser Aufnahme, vereinfacht zu Rechtecken. Welche davon um 1700 standen, wie hoch sie waren und wie sie aussahen, ist geschätzt. In den äußeren Vierteln sind die Häuser entlang der Straßen erfunden.</p>
     <p><b>Bäume und Felder sind erfunden.</b> Sie zeigen, wie weit die Stadt reichte, nicht einzelne Bäume oder Felder.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, Einschnitte und Uferdämme sind geglättet.</p>`],

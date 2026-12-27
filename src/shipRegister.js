@@ -45,7 +45,7 @@ const countries={
   egypt:['Egypt','Ägypten'],greece:['Greeks','Griechen'],macedon:['Macedonia','Makedonien'],thrace:['Thrace','Thrakien'],phoenicia:['Phoenicians','Phönizier'],persia:['Persian Empire','Perserreich'],carthage:['Carthage','Karthago'],rome:['Rome','Rom'],india:['India','Indien'],arabia:['Arabia','Arabien'],china:['China','China'],japan:['Japan','Japan'],korea:['Korea','Korea'],norse:['Norse','Nordleute'],rus:['Rus','Rus'],
   venice:['Venice','Venedig'],genoa:['Genoa','Genua'],papal:['Papal States','Kirchenstaat'],malta:['Malta','Malta'],ottoman:['Ottoman Empire','Osmanisches Reich'],portugal:['Portugal','Portugal'],spain:['Spain','Spanien'],england:['England','England'],scotland:['Scotland','Schottland'],britain:['Britain','Großbritannien'],ireland:['Ireland','Irland'],france:['France','Frankreich'],netherlands:['Netherlands','Niederlande'],
   denmark:['Denmark and Norway','Dänemark und Norwegen'],norway:['Norway','Norwegen'],sweden:['Sweden','Schweden'],holstein:['Holstein','Holstein'],germany:['Germany and Prussia','Deutschland und Preußen'],austria:['Austria','Österreich'],italy:['Italy','Italien'],russia:['Russia','Russland'],poland:['Poland','Polen'],belgium:['Belgium','Belgien'],
-  usa:['United States','Vereinigte Staaten'],confederate:['Confederate States','Konföderierte Staaten'],canada:['Canada','Kanada'],newfoundland:['Newfoundland','Neufundland'],firstnations:['First Nations','First Nations'],argentina:['Argentina','Argentinien'],hawaii:['Hawaii','Hawaii'],australia:['Australia','Australien'],many:['Many peoples','Viele Völker']
+  usa:['United States','Vereinigte Staaten'],confederate:['Confederate States','Konföderierte Staaten'],canada:['Canada','Kanada'],newfoundland:['Newfoundland','Neufundland'],firstnations:['First Nations','First Nations'],argentina:['Argentina','Argentinien'],peru:['Peru','Peru'],chile:['Chile','Chile'],hawaii:['Hawaii','Hawaii'],australia:['Australia','Australien'],many:['Many peoples','Viele Völker']
 }
 export const known={periods,kinds,countries}
 // The parts of the register: name and the kinds that belong to it.
@@ -359,7 +359,7 @@ export function createShips(leave){
       await new Promise(r=>setTimeout(r,60))
       if(mine!==turn||!el.open)return
       if(s.land)stage=planeStage(host,s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,year:s.y,arms:drive?.arms,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
-      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
+      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,named:!s.t,label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
       stage.view(8,6,1.04,false)}
       host.classList.add('ready')
       host.append(modelTools(stage,{id:s.id,drive,guns:true}))

@@ -28,11 +28,11 @@ export const rome3d={
   gates:/^Porta/,
   // What the info panel says, before the sources.
   about:[`<h2>What is known, what is rebuilt</h2>
-    <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one, and one that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
+    <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one. The monuments on the barrier of the Circus Maximus are known from texts and pictures; where each stood is a guess. A building that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
     <p><b>Houses, trees and fields are invented.</b> They only show how densely the city was built. Ancient texts speak of height limits of 70 and later 60 Roman feet for blocks of flats, about 21 and 18 metres. That fewer houses stand after 410 stands for the shrinking city.</p>
     <p><b>Ground:</b> today’s surface without its buildings, lowered in the valleys towards the ancient level. Only the Forum Boarium, about 9 metres above the sea, has a published height here. Elsewhere the ground can be several metres off.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
-    <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
+    <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Die Denkmäler auf der Mittelschranke des Circus Maximus sind aus Texten und Bildern bekannt, ihre genauen Plätze sind geschätzt. Umgebaute Bauwerke haben oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
     <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`],
   // Name, longitude, latitude, distance and direction of the look in degrees, first year, and how low the look is.
@@ -76,7 +76,7 @@ export const rome3d={
     'Stadium of Domitian':['circus',20],'Stadium of the palace':['circus',12],'Naumachia of Trajan':['circus',12],
     'Circus Flaminius':['paving',0],'Naumachia of Augustus':['basin',3],
     'Pantheon of Agrippa':['temple',20],'Pantheon':['pantheon',43.2,known.pantheon],
-    'Curia Iulia':['hall',26],'Rostra':['block',3.5],'Regia':['hall',9],'Tabularium':['arcade',24],
+    'Curia Iulia':['curia',26],'Rostra':['block',3.5],'Regia':['hall',9],'Tabularium':['arcade',24],
     'Basilica Iulia':['basilica',24],'Basilica Aemilia':['basilica',26],'Basilica Porcia':['basilica',14],'Basilica Ulpia':['basilica',36],
     'Basilica of Maxentius':['vaults',35,known.maxentius],'Basilica of Neptune':['basilica',22],
     'Temple of Castor':['temple',26],
