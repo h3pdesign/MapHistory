@@ -1,5 +1,6 @@
 // The parts of a browser that the drawn maps use, for the Apple TV app. It runs src/tv/maps.js in JavaScriptCore,
 // which has no page, no canvas and no network. TV/MapEngine.swift provides `native`. Import this file first.
+import './base64.js'
 import {Canvas,Path,flush} from './canvas.js'
 
 const native=globalThis.native

@@ -1,5 +1,6 @@
 // The castles of src/castles for the Apple TV app, which builds them with the code of the website. scripts/tv-maps.mjs packs it into a file of its
 // own, TV/CastleBuilder.swift runs it and TV/CastleView.swift draws what it gives. The words and views come from scripts/tv-castles.mjs.
+import './base64.js'
 import {castles3d} from '../castles/index.js'
 import {gridLines,raise} from '../castles/view.js'
 
@@ -16,7 +17,7 @@ export function build(id,buffer){
   const parts=sheets.map(s=>{
     data.push(s.at.slice(0,s.n*3),s.normal.slice(0,s.n*4),s.uv.slice(0,s.n*2),s.colour.slice(0,s.n*4))
     s.at=s.normal=s.uv=s.colour=null
-    return {part:s.part,span:s.span,loose:s.loose,count:s.n,marks:s.marks.map(([a,b,item])=>[a,b,mark(item)])}
+    return {part:s.part,span:s.span,loose:!!s.loose,count:s.n,marks:s.marks.map(([a,b,item])=>[a,b,mark(item)])}
   })
   const lines=gridLines(castle.reach||150,castle.wide),n=lines.length
   const lands=[...castle.lands||[],1e4].map((last,k,all)=>{
