@@ -46,7 +46,7 @@ export function yearsOf(text){
 }
 export function periodMap(draw,{maps,prepare,release}){
   const layers=new Map(),armies=new Map(),failed=new Set(),journeys=new Map(),batches=new Map(),boxes=new Map()
-  let key='',shown=[],trips=[],rows=null,wanted=new Set(),timer,host,api
+  let key='',shown=[],drawn=[],trips=[],rows=null,wanted=new Set(),timer,host,api
   // The timeline calls for many periods in passing. Only the one where it rests loads.
   function want(id){
     if(wanted.has(id)||failed.has(id))return
@@ -128,6 +128,7 @@ export function periodMap(draw,{maps,prepare,release}){
       if(layer)list.push([layer,{...view,years,together:true,floor,theme:map,roads:null}])
     }
     share(list,view.years[1],scale)
+    drawn=list.filter(([,{theme}])=>layers.has(theme.id)).map(([,{theme}])=>theme)
     return list
   }
   function base(ctx,view){
@@ -220,5 +221,7 @@ export function periodMap(draw,{maps,prepare,release}){
     draw()
   }
   const credit=()=>[...new Set(shown.flatMap(({map})=>map.credit.split(/ [·/] /)))].filter(name=>name!=='Natural Earth').join(' · ')||'MapHistory'
-  return {load,base,places,parts,controls,credit}
+  return {load,base,places,parts,controls,credit,
+    // The maps in view that draw their borders.
+    drawn:()=>drawn}
 }

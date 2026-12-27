@@ -1,5 +1,6 @@
 import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Play,Rotate3d,X} from 'lucide'
 import {language} from './i18n.js'
+import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {dayText,forces} from './raidsMap.js'
@@ -186,6 +187,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
       links:p.links.map(([name,url])=>link(Array.isArray(name)?t(...name):name,url))}))
     show(p,about)
     const own=turn
+    import('./airRegister.js').then(({planeSure})=>about.querySelector('h2').after(sureMark(...planeSure(p.id))))
     Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./planeModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildPlane}])=>{
       if(own!==turn||!host.isConnected)return
       stage=planeStage(host,buildPlane(p.id),{title:p.name,sub:`${t(...p.role)} · ${metres(p.span)}`,label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell der ${p.name}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})

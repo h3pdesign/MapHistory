@@ -1,5 +1,6 @@
 import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Plus,Scissors,Tag,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
+import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
@@ -150,7 +151,7 @@ export function createCastles(leave){
   }
   function story(){
     const near=castles3d.filter(c=>c!==entry&&c.place[0]===entry.place[0]),others=[...near,...castles3d.filter(c=>c!==entry&&!near.includes(c))].slice(0,4)
-    page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),make('p','castleLead',of(entry.about)),castle&&phase(),
+    page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
       castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t('Whole castle','Ganze Burg')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
       castle&&make('h3','',t('Cut open','Aufgeschnitten')),

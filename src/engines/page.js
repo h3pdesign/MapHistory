@@ -2,6 +2,7 @@ import {createElement,ChevronLeft,ChevronRight,Maximize,Minus,Pause,Play,Plus} f
 import {readingTime} from '../readingTime.js'
 import {TAU,clamp} from './kit.js'
 import {loadEngine} from './list.js'
+import {sureMark} from '../certainty.js'
 import './page.css'
 
 const shape=960/565,speeds=[[1/64,'1/64'],[1/32,'1/32'],[1/16,'1/16'],[1/8,'1/8'],[1/4,'1/4'],[1/2,'1/2'],[1,'1']]
@@ -229,7 +230,7 @@ function show(section,machine,{t,make,drawing,name}){
   more.type='button'
   more.onclick=drawing
   paper.append(now,zoom)
-  section.append(el('div','engineHead',make('h2',name),make('p',t(...machine.intro))),
+  section.append(el('div','engineHead',make('h2',name),make('p',t(...machine.intro)),sureMark('model','estimated',machine.note)),
     el('div','engineStage',el('div','engineMain',paper,key,controls,gauges),el('div','engineSide',el('div','engineTour',text,steps,el('div','engineNav',before,guide,after)),chart)),
     make('h3',t('All parts','Alle Teile')),list,
     el('p','engineNote',t(...machine.note),...machine.links.flatMap(([words,href])=>[' ',Object.assign(make('a',words+' ↗︎'),{href,target:'_blank',rel:'noopener'})])),more)

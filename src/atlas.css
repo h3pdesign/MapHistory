@@ -29,9 +29,10 @@
 #cityRelief{border-bottom:1px solid var(--line);font-weight:650}
 #cityRelief button{display:block;border-radius:0;padding:0}
 #cityRelief [aria-pressed=true]{background:var(--fill);color:#fff}
-.mapFoot{position:absolute;bottom:12px;left:12px;font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px}
+.mapBase{position:absolute;bottom:12px;left:12px;right:90px;display:flex;flex-direction:column;align-items:start;gap:6px;pointer-events:none}
+.mapBase>*{pointer-events:auto}
+.mapFoot{font-size:11px;color:#fff;background:#0d2b35b8;padding:3px 8px;border-radius:6px}
 .mapFoot summary{cursor:pointer;font-weight:600}
-.mapFoot[open]{max-width:calc(100% - 100px)}
 .mapFoot p{margin:2px 0 3px}
 .atlasPanel{grid-column:1;grid-row:2;overflow:auto;padding:21px 20px;font-size:13px;border-right:1px solid var(--line);scrollbar-width:thin}
 .atlasHeading{margin-bottom:8px}
@@ -83,7 +84,7 @@
   .projections span{display:none}
   .projections button{padding:0 10px}
   .atlasMap{grid-column:1}.atlasPanel{grid-row:3;grid-column:1;padding:14px 15px;border-right:0;border-top:1px solid var(--line)}
-  .mapFoot{font-size:9px;bottom:6px;left:8px}
+  .mapBase{bottom:6px;left:8px;gap:4px}.mapFoot{font-size:9px}
   #atlas .atlasZoom{bottom:24px;right:8px}
   .atlasZoom button{width:33px;height:34px}
   .voyageList>div{padding:4px 0}

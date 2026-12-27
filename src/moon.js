@@ -1,4 +1,5 @@
 import {createElement,ArrowLeft,ArrowUpRight,Box,Globe,Minus,Moon,Orbit,Pause,Play,Plus,Rocket,RotateCcw,Route,Tag,Search} from 'lucide'
+import {sureMark} from './certainty.js'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
@@ -109,7 +110,7 @@ export function createMoon(leave){
     const list=found(),i=list.indexOf(m),step=by=>{const n=list[i+by];return n&&button('moonStep',()=>show(n,false),by<0?icon(ArrowLeft):'',of(n.n),by>0?make('span','',icon(ArrowUpRight)):'')}
     fill(
       button('moonAll',()=>back(),icon(ArrowLeft),t('All flights','Alle Flüge')),
-      make('p','moonKicker '+m.g,of(groups.find(g=>g[0]===m.g)[1])),make('h2','',of(m.n)),make('p','moonLead',of(m.t)),
+      make('p','moonKicker '+m.g,of(groups.find(g=>g[0]===m.g)[1])),make('h2','',of(m.n)),make('p','',sureMark('model','estimated',['Craft, rockets and launch pads are simplified models. The fine ground up close is made up.','Raumschiffe, Raketen und Startrampen sind vereinfachte Modelle. Der feine Boden aus der Nähe ist erfunden.'])),make('p','moonLead',of(m.t)),
       make('div','moonActions',button('main',()=>fly(m),icon(Rocket),t('Watch the flight','Flug ansehen')),m.at&&button('',()=>go('site',m),icon(Moon),t('Landing site','Landeplatz')),m.at&&button('',()=>near('site',m),icon(Box),m.g==='crash'||m.id==='luna2'||m.id==='ranger7'?t('The wreck close up','Das Wrack ganz nah'):t('The craft close up','Das Raumschiff ganz nah'))),
       m.pic&&make('figure','',Object.assign(new Image(),{src:`./moon/photos/${m.id}.webp`,alt:t(`Photograph of ${m.n[0]}`,`Foto zu ${m.n[1]}`)}),make('figcaption','','NASA')),
       make('p','',of(m.p)),
