@@ -1,7 +1,7 @@
 # Ships by class: Britain and the Commonwealth. For sisters that share type, size, crew and guns. Format as in data/kriegsmarine.txt, and besides:
 # ! country flag                    what the classes below belong to, may stand several times
 # + word | English | Deutsch        one more word for what became of a ship, beside `ends` in scripts/ships.mjs
-# ~Name | ...                      the address without a year belongs to a ship of data/ships.txt or to a tank
+# ~Name | ...                      the address without a year belongs to a page outside the ships register, such as a tank
 # The keys of sources and yards count for this file only; data/navies/british-history.txt names a source of this file as british-key.
 @maj https://www.navypedia.org/ships/uk/brit_bb1_majestic.html Navypedia, Majestic class
 @can https://www.navypedia.org/ships/uk/brit_bb1_canopus.html Navypedia, Canopus class
@@ -683,7 +683,7 @@ arms 8x8in 4t2;8x4in 4t2;8x2pdr aa;8x21in tt;~1 planes
 ? The first of the Counties, with high sides and a long range for the sea lanes of the Empire | Die ersten der Counties, mit hohen Bordwänden und großer Reichweite für die Seewege des Weltreichs
 Kent | chat | 1926-03-16 | 1928-06-22 | sold 1948
 ! australia white
-~Australia | john | 1927-03-17 | 1928-04-24 | sold 1955
+Australia | john | 1927-03-17 | 1928-04-24 | sold 1955
 
 = cruiser | kent28 | Heavy cruiser, Kent class | Schwerer Kreuzer, Kent-Klasse | 192.6 x 20.8 | 819 | cken
 rig Turbines, 31.5 knots | Turbinen, 31,5 Knoten
@@ -733,7 +733,7 @@ Neptune | port | 1933-01-31 | 1934-02-23 | mine 1941-12-19
 rig Turbines, 32.5 knots | Turbinen, 32,5 Knoten
 arms 8x6in 4t2;8x4in 4t2;12x0.5in aa;8x21in tt;~1 planes
 ? A Leander with two funnels, so that one hit could not stop all engines. All three went to Australia | Eine Leander mit zwei Schornsteinen, damit ein Treffer nicht alle Maschinen stoppte. Alle drei gingen an Australien
-~Sydney | swan | 1934-09-22 | 1935-09-24 | ship 1941-11-19
+Sydney | swan | 1934-09-22 | 1935-09-24 | ship 1941-11-19
 Perth | port | 1934-07-27 | 1936-07-06 | ship 1942-03-01
 Hobart | devo | 1934-10-09 | 1936-01-13 | struck 1960-02
 ! britain white
@@ -840,7 +840,7 @@ Abdiel | whit | 1940-04-23 | 1941-04-15 | mine 1943-09-10
 Latona | thor | 1940-08-20 | 1941-05-04 | air 1941-10-25
 Welshman | hawt | 1940-09-04 | 1941-08-25 | sub 1943-02-01
 Manxman | step | 1940-09-05 | 1941-06-20 | hulk 1962
-Ariadne | step | 1943-02-16 | 1943-10-09 | sold 1963
+~Ariadne | step | 1943-02-16 | 1943-10-09 | sold 1963
 Apollo | hawt | 1943-04-05 | 1944-02-12 | struck 1961-04
 
 = cruiser | adventure27 | Minelayer | Minenleger | 164.6 x 17.9 | | cadv
