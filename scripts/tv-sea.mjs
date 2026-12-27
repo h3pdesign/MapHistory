@@ -320,6 +320,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
   else if(kind==9){float f=fwidth(q.x)*8.;c*=mix(mix(.4,1.15,1.-abs(fract(q.x*8.)-.5)*2.),.78,smoothstep(.35,1.1,f));gloss=.7;}
   else if(kind==10){vec2 f=fwidth(q),g=.5-abs(fract(q)-.5),e=vec2(1.-smoothstep(.008+f.x*.4,.02+f.x*1.2,g.x),1.-smoothstep(.008+f.y*.4,.02+f.y*1.2,g.y));c*=1.-.35*max(e.x,e.y)*(1.-smoothstep(.1,.4,max(f.x,f.y)));gloss=1.;}
   else if(kind==11){vec4 s=texture2D(uSide,q);if(s.a<.5)discard;c=s.rgb;gloss=.2;}
+  else if(kind==18)gloss=1.6;
   else if(kind>=12){
     // The fine sheets of the soldiers, see sheets() in src/tv/stand.js: cloth, leather, fur, mail, scales and tartan shade the colour and stand in relief.
     int k=kind-12;vec2 qx=dFdx(q),qy=dFdy(q),size=vec2(.875/6.,.875);
@@ -333,9 +334,14 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     c*=s*(.95+.1*grain.z);gloss=k==3||k==4?.9:k==1?.25:.05;
   }
 `+plain)
+      // The clear lacquer of the cars mirrors the sky, more so at its edges.
+      const mirror='  if(kind==6){vec3 r=reflect(-view,n);',end='  gl_FragColor=vec4(colour,1.);'
+      if(stand[1].split(mirror).length!==2||stand[1].split(end).length!==2)throw Error('Mirror or end not found in the shader of the stand')
+      stand[1]=stand[1].replace(mirror,'  if(kind==18){vec3 r=reflect(-view,n);colour+=skyColour(vec3(r.x,abs(r.y),r.z))*(.05+.6*edge);}\n'+mirror)
+      const pane=[stand[0],stand[1].replace(end,'  gl_FragColor=vec4(colour,clamp(q.x+.5*edge,0.,1.));')]
       // The recoil of the models built from plans, what was found of a wreck and the dry inside of its hull are left out in the app.
       const bare=code=>code.replace(/#ifdef (GUNS|FINDS|OPEN)[^]*?#endif\n/g,''),shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+bare(vertexShader),fragmentShader:bare(fragmentShader)})
-      code+=metal('stand',moving(shaded(stand)),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
+      code+=metal('stand',moving(shaded(stand)),corners)+metal('pane',moving(shaded(pane)),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
       code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:bare(resin[1])},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)

@@ -7,10 +7,13 @@ const TAU=Math.PI*2,flip=[1,-1]
 export const black=['#1b1c1e','enamel'],soot=['#222120','paint'],steel=['#a7abb0','metal'],dull=['#6b6e72','metal'],iron=['#3b3c3e','iron'],brass=['#d0a548','metal'],copper=['#b8693f','metal'],glass=['#10161c','glass'],red=['#a3201a','enamel'],cream=['#e9dfc3','enamel'],white=['#e8e8e4','enamel'],lampLight=['#fff3cf','glass'],wood=['#7d5a36','wood'],coal=['#121212','leather']
 const turned=(x,y,z,a)=>new T.Matrix4().makeRotationZ(a).setPosition(x,y,z)
 
+const round=[[.18,0],[0,.2],[0,.8],[.18,1],[.47,1],[.65,.8],[.65,.2],[.47,0],[.18,0]]
+const glyphs={O:[round],0:[round],U:[[[0,1],[0,.2],[.18,0],[.47,0],[.65,.2],[.65,1]]],N:[[[0,0],[0,1],[.65,0],[.65,1]]],I:[[[.1,0],[.1,1]]],P:[[[0,0],[0,1],[.5,1],[.65,.85],[.65,.6],[.5,.45],[0,.45]]],A:[[[0,0],[0,.75],[.32,1],[.65,.75],[.65,0]],[[0,.4],[.65,.4]]],C:[[[.65,.75],[.47,1],[.18,1],[0,.8],[0,.2],[.18,0],[.47,0],[.65,.25]]],F:[[[0,0],[0,1],[.65,1]],[[0,.52],[.5,.52]]],4:[[[.5,0],[.5,1],[0,.35],[.65,.35]]]}
+
 export function railKit(gauge=1.435,fine=1){
   const k=landKit(fine),{add,at,box,bar,loft,moves}=k,round=n=>fine<1?Math.max(8,Math.round(n*fine)):n
   // Everything that moves follows the metres run.
-  k.cycle({state:d=>d})
+  k.cycle({state:d=>d,rolls:true})
   const across=gauge/2+.065,put=(g,z,look)=>{g.translate(0,0,z);add(g,look)}
   /** A body turned around an axle: rows of [z, radius]. */
   const spun=(rows,look,n=36,[x,y,z]=[0,0,0])=>{const g=new T.LatheGeometry(rows.map(([a,r])=>new T.Vector2(Math.max(r,.0001),a)),round(n));g.rotateX(Math.PI/2);g.translate(x,y,z);add(g,look)}
@@ -25,18 +28,22 @@ export function railKit(gauge=1.435,fine=1){
   const rectangle=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]]
   const disc=(x,y,r,n=20)=>Array.from({length:n},(_,i)=>[x+Math.cos(i/n*TAU)*r,y+Math.sin(i/n*TAU)*r])
 
-  /** Two wheels on an axle at x that roll. spokes: their number, 0 for a disc. crank: throw of the crank pins, with a balance weight opposite. */
-  function wheelset(x,r,{spokes=0,tone=red,rim=steel,crank=0,weight=1,wide=.13,z=across,hub=.16,outside=0,centre=tone,phase=[0,-Math.PI/2]}={}){
+  /** Two wheels on an axle at x that roll. spokes: their number, 0 for a disc. pockets: openings in a disc, as cast wheels in America have. n: how finely the tyre is drawn. crank: throw of the crank pins, with a balance weight opposite. */
+  function wheelset(x,r,{spokes=0,pockets=0,n=48,tone=red,rim=steel,crank=0,weight=1,wide=.13,z=across,hub=.16,outside=0,centre=tone,phase=[0,-Math.PI/2]}={}){
     const face=wide/2,inner=r-.07-r*.03
     moves(d=>turned(x,r,0,-d/r),()=>{
       bar([0,0,-z-outside],[0,0,z+outside],.08*Math.min(1,r*1.6),dull)
       flip.forEach((s,i)=>at([0,0,s*z],s<0?[0,Math.PI,0]:[],()=>{
         // The flange runs inside the rail.
-        spun([[-face,inner],[-face,r+.028],[-face+.03,r+.028],[-face+.042,r],[face,r-.006],[face,inner],[-face,inner]],rim,48)
+        spun([[-face,inner],[-face,r+.028],[-face+.03,r+.028],[-face+.042,r],[face,r-.006],[face,inner],[-face,inner]],rim,n)
         if(spokes){
           spun([[-face*.7,inner-.05],[-face*.7,inner],[face*.8,inner],[face*.8,inner-.05],[-face*.7,inner-.05]],tone,48)
           for(let j=0;j<spokes;j++){const a=(j+.5)/spokes*TAU;bar([Math.cos(a)*hub*.8,Math.sin(a)*hub*.8,0],[Math.cos(a)*(inner-.03),Math.sin(a)*(inner-.03),0],.036*Math.min(1.15,.6+r*.45),tone,.026*Math.min(1.15,.6+r*.45),6)}
-        }else spun([[-face*.5,.02],[-face*.5,hub],[-face*.15,hub*1.4],[-face*.3,inner],[face*.25,inner],[face*.05,hub*1.4],[face*.75,hub],[face*.75,.02]],tone,32)
+        }else if(pockets){
+          const shape=new T.Shape().absarc(0,0,inner+.01,0,TAU,false),middle=(hub*1.25+inner)/2,deep=(inner-hub*1.25)*.31,half=Math.min(deep,middle*Math.PI/pockets*.62)
+          for(let j=0;j<pockets;j++){const a=(j+.5)/pockets*TAU;shape.holes.push(new T.Path().absellipse(Math.cos(a)*middle,Math.sin(a)*middle,deep,half,0,TAU,true,a))}
+          put(new T.ExtrudeGeometry(shape,{depth:face,bevelEnabled:false,curveSegments:9}),-face*.6,tone)
+        }else spun([[-face*.5,.02],[-face*.5,hub],[-face*.15,hub*1.4],[-face*.3,inner],[face*.25,inner],[face*.05,hub*1.4],[face*.75,hub],[face*.75,.02]],tone,Math.min(32,n))
         spun([[-face,.01],[-face,hub],[face*1.05,hub],[face*1.25,hub*.7],[face*1.25,.01]],centre,20)
         if(crank){
           // The right side runs a quarter of a turn ahead of the left one.
@@ -57,8 +64,8 @@ export function railKit(gauge=1.435,fine=1){
    * The coupled wheels of a steam locomotive with their rods. at: places of the axles, main: which one the cylinder drives, c: throw, cyl: {x: its middle, y, r, l, z}.
    * back: the cylinder stands behind the wheels. gear: true draws the valve gear outside. rod: length of the main rod.
    */
-  function engine({at:axles,r,c=.32,main=0,cyl,gear=true,spokes=14,tone=red,rim,rods=steel,wide,paint=black,chest='piston',box:frames=true,tilt=0,centre,coupled=true}){
-    axles.forEach((x,i)=>wheelset(x,r,{spokes,tone,rim,crank:axles.length>1||cyl?c:0,weight:i===main?1.25:1,wide,centre}))
+  function engine({at:axles,r,c=.32,main=0,cyl,gear=true,spokes=14,tone=red,rim,rods=steel,wide,paint=black,chest='piston',box:frames=true,tilt=0,centre,coupled=true,pockets}){
+    axles.forEach((x,i)=>wheelset(x,r,{spokes,tone,rim,crank:axles.length>1||cyl?c:0,weight:i===main?1.25:1,wide,centre,pockets}))
     const face=across+.065,near=face+.075,far=near+(axles.length>1?.085:0),xm=axles[main],dir=cyl&&cyl.x<xm?-1:1
     for(const s of flip){
       if(axles.length>1&&coupled)moves(d=>{const [x,y]=pin(0,r,c,s,d);return new T.Matrix4().makeTranslation(x,y,s*near)},()=>{
@@ -182,8 +189,8 @@ export function railKit(gauge=1.435,fine=1){
     const flat=g.toNonIndexed();g.dispose();flat.computeVertexNormals();flat.translate((x0+x1)/2,y,0);add(flat,look)
   }
   /** Axles in a frame. axles: places from the middle x. */
-  function bogie(x,axles,r,{tone=black,wheel=['#2c2d2f','iron'],spokes=0,style='bar',rim,z=across+.17,high=.16}={}){
-    for(const a of axles)wheelset(x+a,r,{spokes,tone:wheel,rim,hub:.11})
+  function bogie(x,axles,r,{tone=black,wheel=['#2c2d2f','iron'],spokes=0,style='bar',rim,n,z=across+.17,high=.16}={}){
+    for(const a of axles)wheelset(x+a,r,{spokes,tone:wheel,rim,n,hub:.11})
     const a=Math.min(...axles),b=Math.max(...axles)
     for(const s of flip){
       if(style==='plate'){sheet([[a-r*.9,r*.8],[a-r*.5,r*.42],[b+r*.5,r*.42],[b+r*.9,r*.8],[b+r*.8,r+.32],[a-r*.8,r+.32]].map(([p,q])=>[x+p,q]),s*z,.04,tone,axles.length>1?axles.slice(1).map((q,i)=>disc(x+(q+axles[i])/2,r+.05,.13,12)):[])}
@@ -281,5 +288,17 @@ export function railKit(gauge=1.435,fine=1){
   const steps=(x,z,ys,look=black)=>{for(const s of flip)for(const y of ys){box([x,y,s*z],[.42,.03,.24],look);for(const o of flip)bar([x+o*.2,y,s*z],[x+o*.2,y+.35,s*z],.014,look,.014,6)}}
   /** Letters or numbers on a small sign, as they are too small to be read they are only hinted at by its frame. */
   const sign=(x,y,z,long,high,look=['#1a1a1a','enamel'],edge=brass)=>{const s=Math.sign(z);box([x,y,z],[long,high,.015],edge);box([x,y,z+s*.006],[long-.03,high-.03,.015],look)}
-  return namedAll({drivewheel:'engine',wheel:'wheelset',cylinder:'cylinder',buffer:'buffers knuckle',pilot:'pilot',headlamp:'lamp',boiler:'boiler',dome:'dome',chimney:'chimney',cab:'cab',coal:'heap',bogie:'bogie',rails:'track',pantograph:'pantograph',ladder:'ladder steps'},{...k,gauge,across,flip,spun,vase,sheet,rectangle,disc,wheelset,engine,cylinder,buffers,pilot,knuckle,lamp,boiler,dome,chimney,roof,cab,heap,bogie,track,skin,span,tip,pantograph,ladder,steps,sign})
+  /** Painted capitals and numbers, each a few flat strokes. x, y: the middle of the line, z: the wall that they lie on, high: their height. */
+  function letters(text,x,y,z,high,look=cream,bold=.17){
+    const s=z<0?-1:1,wide=c=>glyphs[c]?(c==='I'?.2:.65):.35,long=[...text].reduce((sum,c)=>sum+wide(c)+.3,-.3)
+    let at=-long/2
+    for(const c of text){
+      for(const line of glyphs[c]||[])for(let i=1;i<line.length;i++){
+        const [[a,b],[p,q]]=[line[i-1],line[i]],g=new T.PlaneGeometry((Math.hypot(p-a,q-b)+bold*.8)*high,bold*high)
+        g.rotateZ(Math.atan2(q-b,p-a));g.translate((at+(a+p)/2)*high,((b+q)/2-.5)*high,0);if(s<0)g.rotateY(Math.PI);g.translate(x,y,z);add(g,look)
+      }
+      at+=wide(c)+.3
+    }
+  }
+  return namedAll({drivewheel:'engine',wheel:'wheelset',cylinder:'cylinder',buffer:'buffers knuckle',pilot:'pilot',headlamp:'lamp',boiler:'boiler',dome:'dome',chimney:'chimney',cab:'cab',coal:'heap',bogie:'bogie',rails:'track',pantograph:'pantograph',ladder:'ladder steps',lettering:'letters'},{...k,gauge,across,flip,spun,vase,sheet,rectangle,disc,wheelset,engine,cylinder,buffers,pilot,knuckle,lamp,boiler,dome,chimney,roof,cab,heap,bogie,track,skin,span,tip,pantograph,ladder,steps,sign,letters})
 }

@@ -1,13 +1,14 @@
 // Which 3D model stands for which invention, for the museum of inventions (src/inventionGallery.js). Keys are year and English
 // title of the event. A model is loaded only when its page is opened. src/halls.test.js checks that events and pictures exist.
 const ship=id=>'#ships?ship='+id
-const car=id=>({picture:`./cars/${id}.webp`,link:ship('car-'+id),build:async()=>(await (await import('./cars/build.js')).carOf('car-'+id)).build()})
-const train=id=>({picture:`./trains/${id}.webp`,link:ship('rail-'+id),build:async()=>(await import('./trains/build.js')).buildTrain('rail-'+id)})
-const land=id=>({picture:`./army/models/${id}.webp`,link:ship(id),build:async()=>(await import('./land/build.js')).buildLand(id)})
-const plane=id=>({picture:`./aviation/planes/${id}.webp`,link:'#history?area=ă&aviation='+id,build:async()=>(await import('./earlyPlaneModel.js')).buildEarlyPlane(id)})
-const airship=id=>({picture:`./zeppelins/ships/${id}.webp`,link:'#zeppelins?ship='+id,build:async()=>(await import('./airships.js')).buildAirship(id)})
+// Vehicles, aircraft, ships and guns have the buttons of the register on their stage, for engine, flight and guns (src/modelTools.js). tools is their id there.
+const car=id=>({picture:`./cars/${id}.webp`,link:ship('car-'+id),used:true,tools:'car-'+id,build:async()=>(await (await import('./cars/build.js')).carOf('car-'+id)).build()})
+const train=id=>({picture:`./trains/${id}.webp`,link:ship('rail-'+id),used:true,tools:'rail-'+id,build:async()=>(await import('./trains/build.js')).buildTrain('rail-'+id)})
+const land=id=>({picture:`./army/models/${id}.webp`,link:ship(id),used:true,tools:id,build:async()=>(await import('./land/build.js')).buildLand(id)})
+const plane=id=>({picture:`./aviation/planes/${id}.webp`,link:'#history?area=ă&aviation='+id,used:true,tools:'air-'+id,build:async()=>(await import('./earlyPlaneModel.js')).buildEarlyPlane(id)})
+const airship=id=>({picture:`./zeppelins/ships/${id}.webp`,link:'#zeppelins?ship='+id,used:true,tools:'air-'+id,build:async()=>(await import('./airships.js')).buildAirship(id)})
 // Ships lie on the stand of the register, which knows their measures from public/ships/details.json.
-const boat=(id,picture)=>({picture:`./ships/models/${picture}.webp`,link:ship(id),ship:id})
+const boat=(id,picture)=>({picture:`./ships/models/${picture}.webp`,link:ship(id),used:true,tools:id,ship:id})
 const own=id=>({picture:`./inventions/models/${id}.webp`,own:id,build:async()=>(await import('./inventions/index.js')).buildInvention(id)})
 // A machine that can be used, see src/inventions/use.js
 const used=id=>({...own(id),used:true})
@@ -22,15 +23,15 @@ export const exhibits={
   "1876 Bell's telephone":used('telephone'),
   '1877 Phonograph':used('phonograph'),
   "1879 Edison's light bulb":used('bulb'),
-  '1590 Compound microscope':own('microscope'),
-  '1608 Telescope patent application in the Netherlands':own('telescope'),
+  '1590 Compound microscope':used('microscope'),
+  '1608 Telescope patent application in the Netherlands':used('telescope'),
   '1745 Leyden jar':used('jar'),
   '1783 Montgolfier balloon flights':used('balloon'),
   "1804 Jacquard's punched-card loom":used('jacquard'),
   '1839 Daguerreotype announced':used('camera'),
   '1885 Rover safety bicycle':used('bicycle'),
   '1887 Gramophone and disc record':used('gramophone'),
-  '1918 Enigma cipher machine':own('enigma'),
+  '1918 Enigma cipher machine':used('enigma'),
   '60 Hero’s steam sphere':used('sphere'),
   '1757 Marine sextant':used('sextant'),
   "1761 Harrison's marine chronometer tested":used('chronometer'),
@@ -40,20 +41,20 @@ export const exhibits={
   "1895 Marconi's wireless telegraphy":used('marconi'),
   "1926 Baird's television":used('baird'),
   // Computers
-  '1592 Cheng Dawei teaches the abacus':own('abacus'),
-  "1642 Pascal's calculating machine":own('pascaline'),
-  "1822 Babbage's difference engine":own('difference'),
-  '1889 Punched card tabulator':own('tabulator'),
-  '1941 Zuse Z3':own('z3'),
-  "1940 Turing's Bombe":own('bombe'),
-  '1943 Colossus':own('colossus'),
-  '1946 ENIAC':own('eniac'),
-  '1948 The Manchester Baby runs a program from memory':own('baby'),
-  '1947 Transistor':own('transistor'),
-  '1969 The Apollo Guidance Computer lands on the Moon':own('agc'),
-  '1971 Microprocessor':own('i4004'),
-  '1975 Altair 8800':own('altair'),
-  '1976 Apple computer':own('apple1'),
+  '1592 Cheng Dawei teaches the abacus':used('abacus'),
+  "1642 Pascal's calculating machine":used('pascaline'),
+  "1822 Babbage's difference engine":used('difference'),
+  '1889 Punched card tabulator':used('tabulator'),
+  '1941 Zuse Z3':used('z3'),
+  "1940 Turing's Bombe":used('bombe'),
+  '1943 Colossus':used('colossus'),
+  '1946 ENIAC':used('eniac'),
+  '1948 The Manchester Baby runs a program from memory':used('baby'),
+  '1947 Transistor':used('transistor'),
+  '1969 The Apollo Guidance Computer lands on the Moon':used('agc'),
+  '1971 Microprocessor':used('i4004'),
+  '1975 Altair 8800':used('altair'),
+  '1976 Apple computer':used('apple1'),
   // Models of other sections
   '1886 Benz presents a motor car':car('benz'),
   '1908 Ford Model T':car('modelt'),

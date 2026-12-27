@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
+import {parts,scenes} from './sculptures/trajanScenes.js'
 
 const read=async path=>JSON.parse(await readFile(new URL('../public/'+path,import.meta.url)))
 const {licences,museums,people,works,pieces,halls}=await read('art/art.json')
@@ -40,4 +41,11 @@ test('every work hangs in one hall, has a size, and stands free of its backgroun
   for(const h of halls)assert.ok(/^#[0-9a-f]{6}$/.test(h.c)&&[h.n,h.d,h.t].every(texts=>texts.length===2&&texts.every(Boolean)),h.n[0])
   for(const w of works)assert.ok(w.cm.every(v=>v>0)&&'pnmftsbrvoc'.includes(w.k)&&(w.cut||!'ocn'.includes(w.k)),w.id)
   for(const folder of ['cut','cut/large'])assert.deepEqual((await readdir(new URL('../public/art/'+folder,import.meta.url))).filter(f=>f!=='large').sort(),works.filter(w=>w.cut).map(w=>w.id+'.webp').sort())
+})
+test('every scene of Trajan’s Column is explained in both languages and leads to events that exist',()=>{
+  assert.equal(scenes.length,155)
+  for(const [i,s] of [...scenes,...parts.before,...parts.after].entries()){
+    for(const pair of [s.name,s.text,s.chapter,...s.more?[s.more]:[],...s.place?[s.place[1]]:[]])assert.ok(pair.length===2&&pair.every(Boolean),`${i+1} ${s.name[0]}`)
+    if(s.place)assert.ok(events.has(decodeURIComponent(s.place[0].split('=')[1])),s.place[0])
+  }
 })
