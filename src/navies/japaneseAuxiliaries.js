@@ -40,6 +40,7 @@ const shirataka29=layer({L:84,B:11.56,guns:[[.15,'j12'],[.8,'j12',2.3]],high:26,
 const hatsutaka39=layer({L:90.9,B:11.3,guns:[[.15,'a25d'],[.74,'a25d',2.3]],high:26,funnels:[.44,.53],size:[2.8,2.2,14.6],clipper:3.4,row:[1.6,3.8]})
 const sokuten38=layer({L:75.5,B:7.85,h:[5.6,3.6],guns:[[.16,'j8t'],[.8,'a25d',2.2]],high:21,funnels:[.49],size:[2.8,1.9,12],row:[2.2]})
 const natsushima33=layer({L:72,B:7.5,h:[5.4,3.5],guns:[[.16,'j8t'],[.79,'j8t',2.2]],high:21,funnels:[.45,.53],size:[2.2,1.8,11.4],row:[2.1]})
+const katsuriki17=layer({L:76,B:11.9,h:[6.4,4.4],guns:[[.15,'j8t'],[.62,'j8t',2.3],[.8,'j8t',2.3]],high:25,funnels:[.49],size:[2.8,2.2,14],clipper:.5,row:[2,4]})
 
 // Gunboats for the coast and the rivers of China
 const hashidate40=layer({L:80.5,B:9.7,h:[6,3.9],guns:[[.15,'j12'],[.72,'j12',2.3],[.84,'j12']],high:25,funnels:[.49],size:[3.2,2.3,13.4],clipper:3,n:3})
@@ -125,4 +126,4 @@ const raider=({L,B,h,funnel,guns,tubes,planes,masts,house})=>ship(L,B,{deck:[[0,
 const aikoku41=raider({L:160.8,B:20.2,h:9.6,funnel:[.49,6.4,4.6,25.4],guns:[[.05,0,0,'j15o'],[.215,6.6,40,'j15o'],[.735,6.6,140,'j15o'],[.945,0,180,'j15o'],[.33,7.6,60,'j8t'],[.66,7.6,120,'j8t']],tubes:.7,planes:[[.75,0,60]],masts:[[.23,29],[.74,29]],house:[.34,.65]})
 const akagi41=raider({L:148,B:19,h:8.8,funnel:[.5,5,4,23.6],guns:[[.05,0,0,'j15o'],[.21,6.2,40,'j15o'],[.945,0,180,'j15o']],tubes:0,planes:0,masts:[[.24,28],[.735,28]],house:[.39,.61]})
 
-export const auxiliaries={okinoshima36:okinoshima,tsugaru41:tsugaru,itsukushima29,yaeyama32,shirataka29,hatsutaka39,sokuten38,natsushima33,hashidate40,ataka22,seta23,mamiya24,irako41,shiretoko20,kazahaya43,hayasui44,kamoi22,kashino40,soya38,akashi39,jingei23,t1,shinshu35,akitsu42,aikoku41,akagi41}
+export const auxiliaries={katsuriki17,okinoshima36:okinoshima,tsugaru41:tsugaru,itsukushima29,yaeyama32,shirataka29,hatsutaka39,sokuten38,natsushima33,hashidate40,ataka22,seta23,mamiya24,irako41,shiretoko20,kazahaya43,hayasui44,kamoi22,kashino40,soya38,akashi39,jingei23,t1,shinshu35,akitsu42,aikoku41,akagi41}
