@@ -130,7 +130,7 @@
 1941 HMAS Sydney and the Kormoran sink each other | kormoran
 1941 Prince of Wales and Repulse sunk | prince-of-wales
 1941 Italian frogmen raid Alexandria | valiant queen-elizabeth-1941
-1942 Channel Dash | scharnhorst-1936 gneisenau-1936 prinz-eugen
+1942 Channel Dash | scharnhorst-1936 gneisenau-1936 prinz-eugen mtb-71 mtb-219
 1942 Convoy PQ 17 is destroyed | tirpitz
 1942 Battle of the Eastern Solomons | enterprise
 1942 Battle of the Santa Cruz Islands | enterprise hornet-1942

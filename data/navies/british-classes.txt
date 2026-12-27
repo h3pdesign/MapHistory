@@ -2405,3 +2405,219 @@ arms 3x4in s;1x2pdr aa;4x21in tt
 Toreador | thor | 1918-12 | 1919-04 | ca2 1928, scrap 1937
 Torbay | thor | 1919-03 | 1919-07 | ca2 1928, scrap 1937
 
+# Motor torpedo boats, gun boats and steam gun boats, 1916 to 1945. A year alone: the source gives only the span of completion
+@cmb4 https://nationalhistoricships.org.uk/register/400/cmb-4 National Historic Ships, CMB 4
+@cmb40 https://www.navypedia.org/ships/uk/brit_c_f_cmb40.htm Navypedia, coastal motor boats of 40 feet
+@cmb55 https://naval-encyclopedia.com/ww2/uk/british-motor-torpedo-boats.php Naval Encyclopedia, British motor torpedo boats
+@balt https://naval-history.net/WW1AreaBaltic1919.htm Naval-History.net, the Baltic in 1919
+@cmb331 https://www.nationalhistoricships.org.uk/register/1968/cmb-331 National Historic Ships, CMB 331
+@mtb1 https://www.navypedia.org/ships/uk/brit_c_f_mtb1.htm Navypedia, MTB 1 class
+@mtb31 https://www.navypedia.org/ships/uk/brit_c_f_mtb31.htm Navypedia, Vosper boats of 70 and 73 feet
+@mtb71 https://nationalhistoricships.org.uk/register/531/mtb-71 National Historic Ships, MTB 71
+@mtb219 https://www.nationalhistoricships.org.uk/register/1957/mtb-219 National Historic Ships, MTB 219
+@mgb81 https://www.nationalhistoricships.org.uk/register/524/mgb-81 National Historic Ships, MGB 81
+@mtb412 https://navypedia.org/ships/uk/brit_c_f_mtb412.htm Navypedia, British Power Boats of 71.5 feet
+@mgb312 https://www.navypedia.org/ships/uk/brit_c_f_mgb312.htm Navypedia, Fairmile C
+@mgb314 https://operation-chariot.org/mgb314.html Operation Chariot, MGB 314
+@mtb601 https://navypedia.org/ships/uk/brit_c_f_mtb601.htm Navypedia, Fairmile D
+@mtb718 https://mtb718.co.uk/ MTB 718, history of the boat
+@denny https://www.navypedia.org/ships/uk/brit_c_f_denny.htm Navypedia, steam gun boats
+@sgb7 https://cfv.org.uk/research/history/article/loss-of-sgb-7 Coastal Forces Veterans, loss of SGB 7
+% hamp | Hampton, Thornycroft | Hampton, Thornycroft
+% hythe | Hythe, British Power Boat | Hythe, British Power Boat
+% vos | Portsmouth, Vosper | Portsmouth, Vosper
+% dick | Bangor, Dickie | Bangor, Dickie
+% osb | Littlehampton, Osborne | Littlehampton, Osborne
+% tough | Teddington, Tough | Teddington, Tough
+% silv | Rosneath, Silver | Rosneath, Silver
+% wall | Wallasea Bay Yacht Station | Wallasea Bay Yacht Station
+% falm | Falmouth, Boat Construction Co. | Falmouth, Boat Construction Co.
+% robs | Sandbank, Robertson | Sandbank, Robertson
+% whit2 | Cowes, White | Cowes, White
++ gone | Lost | Verloren
++ held | Lost, the boat interned | Verloren, das Boot interniert
++ out | Taken out of service | Außer Dienst gestellt
++ own | Sunk by her own side, too badly damaged | Zu schwer beschädigt, von den eigenen Leuten versenkt
++ act | Sunk in action | Im Gefecht versenkt
++ wrk | Sunk after hitting a wreck | Nach dem Zusammenstoß mit einem Wrack gesunken
++ burn | Destroyed by fire | Durch Feuer zerstört
++ osten | Destroyed by fire and explosions at Ostend | Durch Feuer und Explosionen in Ostende zerstört
++ error | Sunk by mistake by Allied forces | Irrtümlich von Alliierten versenkt
++ malta | Lost on the passage from Malta to Alexandria | Auf der Fahrt von Malta nach Alexandria verloren
+
+! britain white
+= coast | cmb40 | Coastal motor boat, 40 feet | Küstenmotorboot, 40 Fuß | 13.7 x 2.6 | 3 | cmb40
+rig Petrol engine, 25 to 38 knots | Benzinmotor, 25 bis 38 Knoten
+arms 1x45cm tt
+? Three lieutenants had the idea in 1915: a small boat that skims over mines and leaves its torpedo in its wake. It slides backwards into the water, and the boat has to turn away before it overtakes her. | Drei Leutnants hatten 1915 die Idee: ein kleines Boot, das über Minen hinweggleitet und seinen Torpedo im Kielwasser zurücklässt. Er rutscht rückwärts ins Wasser, und das Boot muss abdrehen, bevor er es überholt.
+CMB 1 | hamp |  | 1916 | gone 1917-06-19
+CMB 2 | hamp |  | 1916 | gone 1918-07-09
+CMB 4 | hamp |  | 1916 | 
+CMB 7 | hamp |  | 1916 | out 1921
+CMB 8 | hamp |  | 1916 | gone 1917-09-17
+CMB 10 | hamp |  | 1916 | gone 1918-05-07
+CMB 11 |  |  | 1916 | gone 1917-11-02
+CMB 12 |  |  | 1916 | out 1935
+CMB 41 | hamp |  | 1918 | held 1918-08-01
+CMB 42 | hamp |  | 1918 | gone 1918-08-11
+CMB 44 |  |  | 1918 | held 1918-08-11
+CMB 47 | hamp |  | 1918 | gone 1918-08-11
+CMB 48 | hamp |  | 1918 | held 1918-08-11
+CMB 50 | hamp |  | 1918 | gone 1918-07-19
+
+= coast | cmb55 | Coastal motor boat, 55 feet | Küstenmotorboot, 55 Fuß | 18.3 x 3.4 | 3 to 5 | cmb55 balt
+rig Petrol engines, 34 to 42 knots | Benzinmotoren, 34 bis 42 Knoten
+arms 2x45cm tt
+? The larger type with two torpedoes. In the night of 18 August 1919 a handful of them ran into the harbour of Kronstadt and hit two battleships of the Red Fleet. Claude Dobson in CMB 31 and Gordon Steele in CMB 88 received the Victoria Cross. | Der größere Typ mit zwei Torpedos. In der Nacht des 18. August 1919 liefen einige von ihnen in den Hafen von Kronstadt ein und trafen zwei Schlachtschiffe der Roten Flotte. Claude Dobson auf CMB 31 und Gordon Steele auf CMB 88 erhielten das Victoria-Kreuz.
+CMB 79 |  |  | 1917 | gone 1919-08-18
+
+= coast | cmb55 | Coastal motor boat, 55 feet | Küstenmotorboot, 55 Fuß | 16.8 x 3.5 | 3 to 5 | cmb331
+rig Petrol engines, 41 knots | Benzinmotoren, 41 Knoten
+arms 2x45cm tt
+? Built in 1941 to the design of the First World War | 1941 nach dem Entwurf des Ersten Weltkriegs gebaut
+CMB 331 |  | 1941 | 1941-11 | out 1945
+
+= coast | mtb1 | Motor torpedo boat, MTB 1 class | Schnellboot, MTB-1-Klasse | 18.4 x 4.2 | 8 | mtb1
+rig Three petrol engines, 36 knots | Drei Benzinmotoren, 36 Knoten
+arms 2x45cm tt
+? The first motor torpedo boats of the Royal Navy after the First World War, designed by Hubert Scott-Paine. Their torpedoes left over the stern. The boats 7 to 12 were at Hong Kong when Japan attacked in December 1941, and all six were lost there. | Die ersten Schnellboote der Royal Navy nach dem Ersten Weltkrieg, entworfen von Hubert Scott-Paine. Ihre Torpedos glitten über das Heck ins Wasser. Die Boote 7 bis 12 lagen in Hongkong, als Japan im Dezember 1941 angriff, und alle sechs gingen dort verloren.
+MTB 6 | hythe |  | 1936 | gone 1939-11-16
+MTB 7 | hythe |  | 1937 | gone 1941-12-26
+MTB 8 | hythe |  | 1937 | gone 1941-12-16
+MTB 9 | hythe |  | 1937 | gone 1941-12-26
+MTB 10 | hythe |  | 1938 | gone 1941-12-26
+MTB 11 | hythe |  | 1938 | gone 1941-12-26
+MTB 12 | hythe |  | 1938 | gone 1941-12-19
+MTB 15 | hythe |  | 1939 | gone 1940-09-24
+MTB 16 | hythe |  | 1939 | gone 1940-10-31
+MTB 17 | hythe |  | 1939 | gone 1940-10-21
+
+= coast | vosper40 | Motor torpedo boat, Vosper 60 feet | Schnellboot, Vosper 60 Fuß | 18.1 x 4.7 |  | mtb71
+arms 2x45cm tt
+? Ordered by Norway, taken over by Britain when the war began. The model shows the larger type of 70 feet. | Von Norwegen bestellt, bei Kriegsbeginn von Großbritannien übernommen. Das Modell zeigt den größeren Typ von 70 Fuß.
+MTB 71 | vos |  | 1940-07-02 | out 1945
+
+= coast | vosper40 | Motor torpedo boat, Vosper 72 feet | Schnellboot, Vosper 72 Fuß | 22.1 x 5.2 |  | mtb219
+rig Petrol engines | Benzinmotoren
+? One of the few boats of the Channel Dash that still exist. The model shows the sister type of 70 feet. | Eines der wenigen erhaltenen Boote des Kanaldurchbruchs. Das Modell zeigt den Schwestertyp von 70 Fuß.
+MTB 219 | vos |  | 1941 | out 1943-12-19
+
+= coast | vosper40 | Motor torpedo boat, Vosper 70 feet | Schnellboot, Vosper 70 Fuß | 22.1 x 5.8 | 12 to 13 | mtb31
+rig Three petrol engines, 25 to 40 knots | Drei Benzinmotoren, 25 bis 40 Knoten
+arms 2x21in tt;1x20mm aa
+? The standard short boat of the Royal Navy, grown out of MTB 102. The first ones had Italian engines, then slow American ones, until the Packard engine brought back the speed. | Das kurze Standardboot der Royal Navy, aus MTB 102 entwickelt. Die ersten hatten italienische Motoren, dann langsame amerikanische, bis der Packard-Motor die Geschwindigkeit zurückbrachte.
+MTB 31 | vos |  | 1940 | out 1943
+MTB 32 | vos |  | 1940 | out 1943
+MTB 34 | vos |  | 1940 | out 1943
+MTB 35 | vos |  | 1941 | out 1943
+MTB 57 | vos |  | 1941 | out 1944
+MTB 61 | vos |  | 1942 | gone 1943-08-09
+MTB 63 | vos |  | 1942 | gone 1943-04-02
+MTB 64 | vos |  | 1942 | gone 1943-04-02
+MTB 73 | vos |  | 1941 | gone 1943-11-24
+MTB 74 | vos |  | 1941 | gone 1942-03-28
+MTB 77 | vos |  | 1942 | gone 1943-09-08
+MTB 81 | vos |  | 1943 | out 1945
+MTB 87 |  |  | 1942 | gone 1942-10-31
+MTB 93 |  |  | 1942 | gone 1944-08-18
+MTB 222 |  |  | 1942 | gone 1943-11-10
+MTB 230 |  |  | 1942 | gone 1943-11-10
+MTB 229 |  |  | 1942 | nl 1943-07
+MTB 231 |  |  | 1942 | nl 1943-08
+MTB 235 |  |  | 1942 | nl 1942-06
+MTB 236 |  |  | 1942 | nl 1943-08
+MTB 237 |  |  | 1942 | gone 1942-08-07
+MTB 240 |  |  | 1942 | nl 1942-06
+MTB 241 |  |  | 1942 | gone 1944-03-31
+MTB 242 | vos |  | 1942 | gone 1945-07
+MTB 347 | vos |  | 1943 | gone 1944-10-01
+MTB 352 | vos |  | 1943 | gone 1944-03-26
+MTB 356 |  |  | 1943 | gone 1943-10-16
+MTB 357 |  |  | 1943 | gone 1943-12-23
+MTB 360 |  |  | 1943 | gone 1944-10-01
+
+= coast | vosper40 | Motor torpedo boat, Vosper 73 feet | Schnellboot, Vosper 73 Fuß | 22.3 x 5.8 | 13 | mtb31
+rig Three petrol engines, 40 knots | Drei Benzinmotoren, 40 Knoten
+arms 4x45cm tt
+? The last Vosper boats of the war, with four smaller tubes instead of two. The model shows the type of 70 feet with two. | Die letzten Vosper-Boote des Krieges, mit vier kleineren Rohren statt zwei. Das Modell zeigt den Typ von 70 Fuß mit zweien.
+MTB 380 | vos |  | 1944 | 
+MTB 385 | vos |  | 1944 | out 1945
+MTB 387 | vos |  | 1944 | out 1945
+MTB 391 | vos |  | 1944 | out 1947
+MTB 393 | vos |  | 1944 | out 1948
+
+= coast | mgb81 | Motor gun boat, 71.5 feet | Kanonenschnellboot, 71,5 Fuß | 21.9 x 6.3 | 12 to 17 | mtb412
+rig Three petrol engines, 40 knots | Drei Benzinmotoren, 40 Knoten
+arms 1x2pdr aa;2x20mm aa
+? Fast gun boats against the German S-boats, built by the British Power Boat Company. At the end of 1943 the surviving ones got a torpedo tube on each side and new numbers. | Schnelle Kanonenboote gegen die deutschen Schnellboote, gebaut von der British Power Boat Company. Ende 1943 bekamen die überlebenden an jeder Seite ein Torpedorohr und neue Nummern.
+MGB 76 | hythe |  | 1942 | gone 1942-10-06
+MGB 78 | hythe |  | 1942 | gone 1942-10-03
+MGB 81 | hythe | 1942-06-26 | 1942-07-11 | paid 1945-04-27
+
+= coast | mgb81 | Motor torpedo boat, 71.5 feet | Schnellboot, 71,5 Fuß | 21.9 x 6.3 | 12 to 17 | mtb412
+rig Three petrol engines, 40 knots | Drei Benzinmotoren, 40 Knoten
+arms 1x6pdr;2x20mm aa;2x45cm tt
+? The gun boat with a 6-pounder and two torpedoes. The boats 459 to 466 had Canadian crews, and five of that flotilla burned at Ostend in February 1945. The model shows the gun boat without tubes. | Das Kanonenboot mit einem Sechspfünder und zwei Torpedos. Die Boote 459 bis 466 hatten kanadische Besatzungen, und fünf dieser Flottille verbrannten im Februar 1945 in Ostende. Das Modell zeigt das Kanonenboot ohne Rohre.
+MTB 438 |  |  | 1944 | gone 1945-02
+MTB 444 |  |  | 1944 | gone 1945-02
+MTB 448 |  |  | 1944 | gone 1944-06-11
+MTB 459 |  |  | 1944 | osten 1945-02
+MTB 460 |  |  | 1944 | gone 1944-07-03
+MTB 461 |  |  | 1944 | osten 1945-02
+MTB 462 |  |  | 1944 | osten 1945-02
+MTB 463 |  |  | 1944 | gone 1944-07-08
+MTB 465 |  |  | 1944 | osten 1945-02
+MTB 466 |  |  | 1944 | osten 1945-02
+MTB 494 |  |  | 1944 | gone 1945-04-07
+
+= coast | fairmilec41 | Motor gun boat, Fairmile C | Kanonenboot, Fairmile C | 33.5 x 5.3 | 16 | mgb312
+rig Three petrol engines, 27 knots | Drei Benzinmotoren, 27 Knoten
+arms 2x2pdr
+? Fairmile sent the wooden frames of a boat as a kit to small yards all along the coast, even to furniture makers. The C type was used as escort and for secret landings in France. | Fairmile schickte die hölzernen Spanten eines Bootes als Bausatz an kleine Werften entlang der Küste, sogar an Möbelbauer. Der Typ C diente als Geleit und für geheime Landungen in Frankreich.
+MGB 313 |  |  | 1941 | gone 1944-08-16
+MGB 314 | dick |  | 1941-06 | own 1942-03-28
+MGB 326 |  |  | 1941 | gone 1944-06-28
+MGB 328 |  |  | 1941 | gone 1942-07-21
+MGB 335 |  |  | 1941 | gone 1942-09-11
+
+= coast | fairmiled42 | Motor gun boat, Fairmile D | Kanonenboot, Fairmile D | 35.1 x 6.5 | 14 to 30 | mtb601
+rig Four petrol engines, 31 knots | Vier Benzinmotoren, 31 Knoten
+arms 1x2pdr aa
+? The "Dog Boats", large enough to stay at sea in bad weather and heavily armed. The first were built as gun boats, most of them got torpedo tubes later. The model shows a boat with tubes. | Die „Dog Boats“, groß genug für schlechtes Wetter und schwer bewaffnet. Die ersten entstanden als Kanonenboote, die meisten bekamen später Torpedorohre. Das Modell zeigt ein Boot mit Rohren.
+MGB 601 | tough |  | 1942-03 | act 1942-07-24
+MGB 607 | silv |  | 1942-06 | sold 1945-10
+MGB 608 | silv |  | 1942-08 | sold 1946-01
+MGB 644 | tough |  | 1942-12 | mine 1943-06-26
+MGB 658 |  |  | 1943-04 | malta 1946-01-30
+
+= coast | fairmiled42 | Motor torpedo boat, Fairmile D | Schnellboot, Fairmile D | 35.1 x 6.5 | 14 to 30 | mtb601
+rig Four petrol engines, 29 knots | Vier Benzinmotoren, 29 Knoten
+arms 2x6pdr;2x20mm aa;2x21in tt
+? More than 200 of these long wooden boats fought in the Channel, off Norway and in the Mediterranean and Adriatic. They were slower than the German S-boats, but carried more guns. | Mehr als 200 dieser langen Holzboote kämpften im Kanal, vor Norwegen, im Mittelmeer und in der Adria. Sie waren langsamer als die deutschen Schnellboote, trugen aber mehr Geschütze.
+MTB 617 | osb |  | 1942-10 | sold 1953-07
+MTB 632 |  |  | 1942-12 | sold 1945-10
+MTB 640 | wall |  | 1942-11 | mine 1944-06-27
+MTB 655 | osb |  | 1943-01 | mine 1945-03-22
+MTB 666 |  |  | 1943-06 | act 1944-07-05
+MTB 671 | dick |  | 1943-05 | act 1944-04-24
+MTB 690 | falm |  | 1943-09 | wrk 1945-01-18
+MTB 697 |  |  | 1943-07 | mine 1945-04-17
+MTB 707 | falm |  | 1943-11 | coll 1944-04-18
+MTB 710 | osb |  | 1943-09 | mine 1945-04-10
+MTB 718 | robs |  | 1944-02-24 | 
+MTB 720 |  |  | 1943-11 | sold 1947
+MTB 724 | wall |  | 1943-09 | sold 1954-07
+MTB 748 | osb |  | 1944-02 | sold 1953
+MTB 776 |  |  | 1944-08 | osten 1945-02-14
+
+= coast | greygoose42 | Steam gun boat | Dampfkanonenboot | 44.4 x 7.1 | 27 to 34 | denny
+rig Two steam turbines, 34 knots, later 30 with armour | Zwei Dampfturbinen, 34 Knoten, später mit Panzerung 30
+arms 2x2pdr aa;2x21in tt
+? Seven steel boats with a destroyer's engines, quiet but easily stopped by one hit in the boiler room. So they got armour, more guns and names that all begin with Grey. The model shows them with the added guns. | Sieben Stahlboote mit den Maschinen eines Zerstörers, leise, aber durch einen Treffer im Kesselraum leicht zu stoppen. Deshalb bekamen sie Panzerung, mehr Geschütze und Namen, die alle mit Grey beginnen. Das Modell zeigt sie mit den zusätzlichen Geschützen.
+Grey Seal | yarr | 1941-09-28 | 1942-02 | sold 1949-08
+Grey Fox | yarr | 1941-09-25 | 1942-03 | sold 1947-10
+Grey Owl | hawt | 1941-08-27 | 1942-04 | sold 1949-12
+Grey Shark | hawt | 1941-11-17 | 1942-04 | sold 1947-10
+SGB 7 | denn | 1941-09-25 | 1942-03 | act 1942-06-19
+Grey Wolf | denn | 1941-11-03 | 1942-04 | sold 1948-02
+Grey Goose | whit2 | 1942-02-14 | 1942-07 | sold 1957-12
