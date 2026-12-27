@@ -744,7 +744,7 @@ export function bridge(m,line,river,ground,wood,half=4.2,refuges=false){
 /* Houses fill what is left of the city. Nothing is known of most of them. */
 export function random(seed){return ()=>{seed=seed+0x6d2b79f5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
 // free(x,z) is 1 where a house may stand, take fills the ground of one. streets are lines, tall(x,z) gives the usual height.
-export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
+export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1,sizes,gap=2.6}){
   const next=random(7),out=[],cell=60,wide=Math.ceil((x1-x0)/cell),ways=new Map()
   for(const line of streets)for(const p of along(line,12)){const k=Math.floor((p[0]-x0)/cell)+wide*Math.floor((p[1]-z0)/cell);ways.has(k)?ways.get(k).push(p):ways.set(k,[p])}
   // Houses turn to the nearest street.
@@ -762,19 +762,19 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
     for(let i=0;i<=nl;i++)for(let j=0;j<=nw;j++){const [x,,z]=put(f,(i/nl-.5)*f.l,(j/nw-.5)*f.w,0);if(!free(x,z))return false}
     return true
   }
-  const tryAt=(x,z,ux,uz,l,w)=>{
+  const tryAt=(x,z,ux,uz,l,w,to)=>{
     if(!free(x,z))return
     const f={x,z,ux,uz,l,w}
     if(!fits(f))return
-    take({...f,l:l+2.6,w:w+2.6})
-    if(next()<share)out.push({...f,h:tall(x,z)*(.72+next()*.5),tint:next(),shape:next()})
+    take({...f,l:l+gap,w:w+gap})
+    if(next()<share)out.push({...f,h:tall(x,z)*(.72+next()*.5),tint:next(),shape:next(),...(to?{to}:{})})
   }
-  const sizes=kind==='huts'?[[8,6]]:kind==='greek'?[[17,14],[14,12],[11,9],[8,7]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
+  sizes??=kind==='huts'?[[8,6]]:kind==='greek'?[[17,14],[14,12],[11,9],[8,7]]:[[38,26],[27,18],[17,12],[12,9],[9,8]]
   for(const [l0,w0] of sizes){
     // First along the streets, then in rows behind them.
     for(const line of streets)for(const [x,z,ux,uz] of along(line,l0+4))for(const s of [-1,1]){
       const l=l0*(.8+next()*.3),w=w0*(.85+next()*.3),d=s*(w/2+6)
-      tryAt(x-uz*d,z+ux*d,ux,uz,l,w)
+      tryAt(x-uz*d,z+ux*d,ux,uz,l,w,-s)
     }
     const step=(l0+w0)/2+3
     for(let z=z0;z<z1;z+=step)for(let x=x0;x<x1;x+=step){

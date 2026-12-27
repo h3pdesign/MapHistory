@@ -1,9 +1,15 @@
+import {forumModels} from './romanForum.js'
+import {roman,romanHouse} from './romanHouses.js'
+
 // The 3D view of ancient Rome. Outlines, names and years come from the plan (data/plans/rome.txt); this file adds what
 // a plan cannot show: the model and height of each monument. scripts/city3d.py makes the ground.
 //   models  English name in the plan: [model, height in metres, source of the height]
 //           A height without a source is an estimate from similar buildings, and its card says so.
-//   models are drawn in src/cityModel.js
-const PA='Platner & Ashby 1929',known={
+//           The last entry goes to the model: `front`, the direction of its main side clockwise from north, and
+//           `stages`, [until, height] of earlier buildings on the place. `base` is the level it stands on: the valley of the
+//           Forum was flat, which the ground with its 20 metre steps does not know.
+//   models are drawn in src/cityModel.js, those of the Forum in src/romanForum.js
+const PA='Platner & Ashby 1929',platner=page=>[PA,`https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/${page}.html`],known={
   colosseum:[PA,'http://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Amphitheatrum_Flavium.html'],
   pantheon:[PA,'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pantheon.html'],
   maxentius:[PA,'http://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Constantini.html'],
@@ -23,9 +29,9 @@ export const rome3d={
   // Low houses at first; blocks of flats near the centre later. share is the part of the free ground that is built up.
   houses:year=>{
     const huts=year<-600,middle=huts?3.4:year<-300?5.5:year<-60?9.5:year<64?13:15.5
-    return {kind:huts?'huts':'town',share:huts?.3:year<-378?.6:year<=410?.97:Math.max(.25,.97-(year-410)/230*.75),tall:far=>huts?middle:Math.max(5.5,middle*(1.12-far/4200))}
+    return {kind:huts?'huts':year<-60?'republic':year<64?'early':'roman',...(huts?{}:{sizes:[[42,29],[30,20],[22,14],[15,11],[11,9],[9,7]],gap:1.6}),share:huts?.3:year<-378?.6:year<=410?.97:Math.max(.25,.97-(year-410)/230*.75),tall:far=>huts?middle:Math.max(5.5,middle*(1.12-far/4200))}
   },
-  gates:/^Porta/,
+  gates:/^Porta/,shapes:forumModels,house:romanHouse,person:roman,
   // What the info panel says, before the sources.
   about:[`<h2>What is known, what is rebuilt</h2>
     <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one. The monuments on the barrier of the Circus Maximus are known from texts and pictures; where each stood is a guess. A building that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
@@ -68,6 +74,17 @@ export const rome3d={
   // Arcades that carried the water above ground. The rest ran below it.
   arcades:{'Aqua Claudia':12,'Aqua Virgo':8,'Aqua Marcia, Tepula and Iulia':6},
   models:{
+    // The Forum.
+    'Forum Romanum':['square',0,,{people:true,base:14}],'Comitium':['comitium',0,,{people:true,base:14.2}],'Lapis Niger':['black',.7,,{base:14.2}],'Lacus Curtius':['curtius',2,,{base:14}],
+    'Rostra':['rostra',3,platner('Rostra_Augusti'),{front:115,base:14}],'Republican Rostra':['rostra',2.6,,{front:228,base:14}],'Five-Column Monument':['five',18,,{front:115,base:14}],'Honorary columns':['seven',17,,{front:25,base:14}],
+    'Golden Milestone':['milestone',3.6,,{base:14.2}],'Umbilicus Romae':['umbilicus',4.6,,{base:14.4}],'Column of Phocas':['phocas',22,,{base:14}],
+    'Equestrian statue of Domitian':['riding',9,,{front:114,base:14}],'Equestrian statue of Constantine':['riding',6.5,,{front:114,base:14}],
+    'Shrine of Venus Cloacina':['cloacina',3.4,,{base:14}],'Lacus Iuturnae':['spring',4.2,,{base:14}],'Portico of the Dii Consentes':['consentes',7.5],
+    'Curia Hostilia':['hall',13,,{base:14.4}],'Basilica Sempronia':['basilica',15,,{base:14}],'Arch of Tiberius':['arch',12,,{base:15}],
+    'Basilica Iulia':['iulia',28,,{front:24.5,base:14}],'Basilica Aemilia':['aemilia',30,,{front:212,base:14}],'Regia':['regia',9,,{base:14.6}],
+    'Temple of Saturn':['saturn',25,,{front:35,stages:[[-42,17]],base:16}],'Temple of Concord':['concord',28,,{front:123,stages:[[10,18]],base:18}],'Temple of Vespasian':['vespasian',28,,{front:123,base:20}],
+    'Temple of Castor':['castor',30,,{front:24,stages:[[-117,17],[6,20]],base:14}],'Temple of the Deified Caesar':['caesar',22,,{front:302,base:14}],'Temple of Antoninus and Faustina':['faustina',30,,{front:212,base:15}],
+    'Temple of Vesta':['vesta',15,,{stages:[[-240,8]],base:14.6}],'Arch of Septimius Severus':['severus',23,platner('Arcus_Septimii_Severi'),{base:14.6}],
     'Colosseum':['arena',48.5,known.colosseum],
     'Ludus Magnus':['court',14],
     'Amphitheatrum Castrense':['arena',22],
@@ -76,24 +93,22 @@ export const rome3d={
     'Stadium of Domitian':['circus',20],'Stadium of the palace':['circus',12],'Naumachia of Trajan':['circus',12],
     'Circus Flaminius':['paving',0],'Naumachia of Augustus':['basin',3],
     'Pantheon of Agrippa':['temple',20],'Pantheon':['pantheon',43.2,known.pantheon],
-    'Curia Iulia':['curia',26],'Rostra':['block',3.5],'Regia':['hall',9],'Tabularium':['arcade',24],
-    'Basilica Iulia':['basilica',24],'Basilica Aemilia':['basilica',26],'Basilica Porcia':['basilica',14],'Basilica Ulpia':['basilica',36],
+    'Curia Iulia':['curia',26,,{base:14.4}],'Tabularium':['arcade',24],
+    'Basilica Porcia':['basilica',14],'Basilica Ulpia':['basilica',36],
     'Basilica of Maxentius':['vaults',35,known.maxentius],'Basilica of Neptune':['basilica',22],
-    'Temple of Castor':['temple',26],
     'Temple of Jupiter Optimus Maximus':['temple',34],'Temple of Venus and Roma':['temple',32],'Temple of Mars Ultor':['temple',30],
     'Temple of Serapis':['temple',36],'Temple of the Deified Trajan':['temple',34],'Temple of the Deified Hadrian':['temple',24],
     'Temple of the Deified Claudius':['temple',26],
-    'Temple of Vesta':['round',14],'Temple of Hercules Victor':['round',14],
+    'Temple of Hercules Victor':['round',14],
     'Temple of Romulus':['round',16],'Temple of the Sun':['round',22],
     'Four Republican temples':['temple',13],'Temple of Minerva':['temple',20],
     'Three temples of the Forum Holitorium':['temple',12],'Temples of Fortuna and Mater Matuta':['temple',12],
     'Temple of Elagabalus':['precinct',22],'Temple of Matidia':['precinct',18],
     'Temple of Isis':['hall',16],'Syrian sanctuary':['hall',8],'Underground basilica':['none',0],
-    'House of the Vestals':['court',12],'Horrea Agrippiana':['court',14],'Horrea Vespasiani':['court',14],
-    "Trajan's Column":['column',38,known.trajan],'Column of Marcus Aurelius':['column',42,known.marcus],'Column of Antoninus Pius':['column',20],'Column of Phocas':['column',17],
+    'House of the Vestals':['court',12,,{base:15.4}],'Horrea Agrippiana':['court',14],'Horrea Vespasiani':['court',14],
+    "Trajan's Column":['column',38,known.trajan],'Column of Marcus Aurelius':['column',42,known.marcus],'Column of Antoninus Pius':['column',20],
     "Trajan's Markets":['arcade',30],'Athenaeum of Hadrian':['vault',18],
-    'Lapis Niger':['paving',0],'Lacus Curtius':['paving',0],
-    'Arch of Septimius Severus':['arch3',21],'Arch of Constantine':['arch3',21,known.constantine],'Arch of Titus':['arch',15],'Arch of Augustus':['arch3',15],
+    'Arch of Constantine':['arch3',21,known.constantine],'Arch of Titus':['arch',15],'Arch of Augustus':['arch3',15,,{base:14}],
     'Arch of Titus in the Circus':['arch3',16],'Arch of Janus':['arch',16],'Arch of the Argentarii':['arch',6.5],'Arch of Claudius':['arch',18],'Arcus Novus of Diocletian':['arch',18],'So-called Arch of Drusus':['arch',10],
     'Porta Esquilina (Arch of Gallienus)':['arch',8.8,known.gallienus],'Porta Caelimontana (Arch of Dolabella)':['arch',7],'Porta Praenestina (Porta Maggiore)':['arch3',24],
     'Porta Pinciana':['gate',16],'Porta Tiburtina':['gate',16],'Porta Asinaria':['gate',18],'Porta Appia':['gate',20],

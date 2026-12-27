@@ -537,6 +537,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const {ground}=city,k=Math.cos((ground.south+ground.north)/360*Math.PI)*METRES,lon0=(ground.west+ground.east)/2,lat0=(ground.south+ground.north)/2
   const place=(lon,lat)=>[(lon-lon0)*k,(lat0-lat)*METRES]
   const land=landscape(ground,buffer,k),{x1,z1}=land,{nx,ny}=ground
+  // A city can bring its own houses and people.
+  const drawHouse=city.house||house,drawPerson=city.person||person
   const shapes={...models,...city.shapes},heart=place(...city.heart),streams=city.streams||{},green=city.country||country,air=city.haze||haze
   const line=numbers=>{const {points}=numbers,out=[];for(let i=0;i<points.length;i+=2)out.push(place(points[i],points[i+1]));return out}
   const ringOf=numbers=>{const r=line(numbers),a=r[0],b=r.at(-1);if(Math.hypot(a[0]-b[0],a[1]-b[1])<.2)r.pop();return r}
@@ -799,6 +801,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     const grounds=now.filter(i=>i.kind==='g'),town_=town?null:(grounds.filter(g=>g.parts[0]&&inside(g.parts[0].ring,...heart)).at(-1)||grounds.at(-1))?.parts[0]?.ring
     land.reset()
     // Large sites are levelled first, so that a temple stands on the terrace of its court.
+    for(const item of now)if(item.more.stages)item.model.height=(item.more.stages.find(([until])=>y0<until)||[0,item.more.full??=item.model.height])[1]
     const built=now.filter(i=>i.parts.length&&!'ghoij'.includes(i.kind)&&i.model.kind!=='none')
     const size=i=>Math.abs(area(i.parts[0].ring))
     built.sort((a,b)=>size(b)-size(a))
@@ -843,7 +846,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     }
 
     /* Houses, first as a map of what is free. */
-    const {kind:style,share,tall:high}=city.houses(y0),[cx,cz]=heart
+    const {kind:style,share,tall:high,sizes,gap}=city.houses(y0),[cx,cz]=heart
     let list=[],bounds,free_
     const kept=clear().map(c=>c[3])
     if(town)list=town.houses.filter(h=>h.first<=y0&&h.last>=y0&&!kept.some(ring=>inside(ring,h.x,h.z)))
@@ -870,7 +873,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     const tall=(x,z)=>high(Math.hypot(x-cx,z-cz))
     if(town_){
       bounds=[Infinity,Infinity,-Infinity,-Infinity];for(const [x,z] of town_)bounds=[Math.min(bounds[0],x),Math.min(bounds[1],z),Math.max(bounds[2],x),Math.max(bounds[3],z)]
-      list=houses({box:bounds,free:free_,take,streets,tall,kind:style,share})
+      list=houses({box:bounds,free:free_,take,streets,tall,kind:style,share,sizes,gap})
     }
     }
     // In squares of 700 metres, so that those outside the view are skipped and distant ones stay simple.
@@ -899,7 +902,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     people=[];manner=style
     for(const item of now){
       if(item.kind==='r')for(const way of item.bridge?[]:item.ways)for(const [x,z,ux,uz] of along(way,11)){const b=(luck()-.5)*wide(item.rank)*1.1,a=luck()*9;walk(x+a*ux-b*uz,z+a*uz+b*ux)}
-      else if(item.kind==='a'&&item.parts.length&&item.model.kind==='none'){const {ring}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z))walk(x,z)}}
+      else if(item.kind==='a'&&item.parts.length&&(item.model.kind==='none'||item.more.people)){const {ring}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z))walk(x,z)}}
     }
     for(const h of list)if(luck()<.3){const b=(h.w/2+1.2+luck()*2)*(luck()<.5?1:-1),a=(luck()-.5)*h.l;walk(h.x+a*h.ux-b*h.uz,h.z+a*h.uz+b*h.ux)}
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}
@@ -927,7 +930,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
         const part=new Mesh(),births=[],rises_=growing&&climb
         for(const h of q.houses){
           const a=part.count
-          house(part,h,land.at,style,near)
+          drawHouse(part,h,land.at,style,near)
           if(rises_&&grown.has(h))births.push([a,part.count,grown.get(h),h.h*1.4+5])
         }
         for(const t of q.trees)tree(part,...t,near)
@@ -1079,8 +1082,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     if(!force&&dressed&&Math.hypot(x-dressed.x,z-dressed.z)<reach*.25)return
     dressed={x,z}
     const began=performance.now(),close=(a,b)=>Math.hypot(a-x,b-z)<reach,lines=new Mesh(),folk=new Mesh()
-    for(const h of homes)if(close(h.x,h.z))house(null,h,land.at,manner,phone?1:2,lines)
-    for(const [a,b,look] of people)if(close(a,b))person(folk,a,land.at(a,b),b,look,manner)
+    for(const h of homes)if(close(h.x,h.z))drawHouse(null,h,land.at,manner,phone?1:2,lines)
+    for(const [a,b,look] of people)if(close(a,b))drawPerson(folk,a,land.at(a,b),b,look,manner)
     for(const q of blocks)if(Math.hypot(q.x-x,q.z-z)<reach+500)for(const t of q.trees)if(close(t[0],t[1]))boughs(folk,...t)
     for(const [mesh,list] of [[edges,lines],[crowd,folk]]){mesh.geometry.dispose();mesh.geometry=geometry(list);mesh.visible=list.count>0}
     renderer.shadowMap.needsUpdate=true

@@ -13,16 +13,16 @@ const metre=111195,wide=metre*Math.cos(41.892*Math.PI/180)
 const ringOf=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push([(x/1e6-12.4875)*wide,(41.892-y/1e6)*metre])}return out.slice(0,-1)}
 
 test('every model of Rome names a monument of the plan and becomes a sound body',()=>{
-  const items=new Map(plan.items.map(i=>[i[5],i]))
-  for(const [name,[kind,height]] of Object.entries(rome3d.models)){
+  const items=new Map(plan.items.map(i=>[i[5],i])),shapes={...models,...rome3d.shapes}
+  for(const [name,[kind,height,,more]] of Object.entries(rome3d.models)){
     const item=items.get(name)
     assert.ok(item,name+' is not in the plan')
-    assert.ok(models[kind],name+' '+kind)
+    assert.ok(shapes[kind],name+' '+kind)
     const parts=areas(item[10].map(ringOf)),mesh=new Mesh()
     if(kind==='none')continue
     assert.ok(parts.length,name+' has no outline')
-    models[kind](mesh,parts,height,20,{})
-    assert.ok(mesh.size>0&&mesh.size<12000,name+' '+mesh.size)
+    shapes[kind](mesh,parts,height,20,{year:320,...more})
+    assert.ok(mesh.size>0&&mesh.size<20000,name+' '+mesh.size)
     const {x,z,l}=frame(parts[0].ring)
     let top=-Infinity
     for(let i=0;i<mesh.count*3;i+=3){
