@@ -36,6 +36,21 @@
 @chi https://www.navypedia.org/ships/chile/chi_index.htm Navypedia, naval ships of Chile
 @sp https://www.navypedia.org/ships/spain/sp_index.htm Navypedia, naval ships of Spain
 @es https://warshipsresearch.blogspot.com/2011/12/estonian-mine-laying-submarine-eml.html Warshipsresearch, Estonian minelaying submarine Lembit
+@sws https://navypedia.org/ships/sweden/sw_ss.htm Navypedia, submarines of Sweden
+@dks https://navypedia.org/ships/denmark/dk_ss.htm Navypedia, submarines of Denmark
+@nos https://navypedia.org/ships/norway/no_dd_sleipner.htm Navypedia, destroyers of the Sleipner class
+@ths https://navypedia.org/ships/thailand/th_ss_vilun.htm Navypedia, submarines of Siam
+@lvs https://navypedia.org/ships/russia/ru_ss_ronis.htm Navypedia, submarines Ronis and Spidola
+@pob https://navypedia.org/ships/portugal/pr_bb_vasco_da_gama.htm Navypedia, coast defence ship Vasco da Gama
+@pod https://navypedia.org/ships/portugal/pr_dd_douro.htm Navypedia, destroyers of the Douro class
+@pog https://navypedia.org/ships/portugal/pr_dd_guadina.htm Navypedia, destroyers of the Guadiana class
+@pof https://navypedia.org/ships/portugal/pr_ss_foca.htm Navypedia, submarines of the Foca class
+@poe https://navypedia.org/ships/portugal/pr_ss_espadarte.htm Navypedia, submarine Espadarte
+@pos https://navypedia.org/ships/portugal/pr_ss_delfim_2.htm Navypedia, submarines of the Delfim class
+@pec https://navypedia.org/ships/peru/per_cr_almirante_grau.htm Navypedia, cruisers of the Almirante Grau class
+@ped https://navypedia.org/ships/peru/per_dd_almirante_villar.htm Navypedia, destroyer Almirante Villar
+@peg https://navypedia.org/ships/peru/per_dd_almirante_guise.htm Navypedia, destroyer Almirante Guise
+@pes https://navypedia.org/ships/peru/per_ss_r1.htm Navypedia, submarines of the R 1 class
 @fm https://www.oocities.org/finnmilpge/fmp_navy_vessels.html Finnish Military Page, Finnish navy vessels 1939 to 1944
 
 % stt | Trieste, Stabilimento Tecnico Triestino | Triest, Stabilimento Tecnico Triestino
@@ -77,6 +92,14 @@
 % lind | Gothenburg, Lindholmen | Göteborg, Lindholmen
 % gota | Gothenburg, Götaverken | Göteborg, Götaverken
 % erik | Gothenburg, Eriksberg | Göteborg, Eriksberg
+% orlog | Stockholm, naval yard | Stockholm, Marinewerft
+% bergs | Stockholm, Bergsund | Stockholm, Bergsund
+% fsgs | La Spezia, Fiat-San Giorgio | La Spezia, Fiat-San Giorgio
+% mitk | Kobe, Mitsubishi | Kobe, Mitsubishi
+% lisb | Lisbon, naval yard | Lissabon, Marinewerft
+% putil | Saint Petersburg, Putilov | Sankt Petersburg, Putilow
+% bekk | Tallinn, Becker | Tallinn, Becker
+% grot | Groton, Electric Boat | Groton, Electric Boat
 % kock | Malmö, Kockums | Malmö, Kockums
 % karl | Karlskrona, naval yard | Karlskrona, Marinewerft
 % finn | Stockholm, Finnboda | Stockholm, Finnboda
@@ -1546,6 +1569,8 @@ Nusret | gk | 1911-12-04 | 1913 | kept
 + kotor | Blown up by two of her officers | Von zwei ihrer Offiziere gesprengt
 + blowr | Sunk by an explosion, later raised | Durch eine Explosion gesunken, später gehoben
 + rocks | Wrecked on rocks | Auf Felsen gestrandet und verloren
++ flak | Out of service, then an anti-aircraft battery | Außer Dienst, danach Flakbatterie
++ pe | Sold to Peru | An Peru verkauft
 + nlback | Returned to the Netherlands | An die Niederlande zurückgegeben
 
 ! greece greek
@@ -1744,6 +1769,127 @@ Karlskrona | karl | 1939-06-19 | 1940-09 | struck 1974-07
 Norrköping | erik | 1940-08-05 | 1941-04 | struck 1965-02
 Gävle | gota | 1940-08-25 | 1941-06 | struck 1968-12
 
+= submarine | hajen04 | Submarine Hajen | U-Boot Hajen | 21.6 x 3.6 | 11 | sws
+rig Paraffin engine, 200 hp, 9.5 knots, and electric motors, 70 hp, 7 knots under water | Petroleummotor, 200 PS, 9,5 Knoten, und Elektromotoren, 70 PS, 7 Knoten unter Wasser
+arms 1x45cm tt
+? Sweden's first submarine. She was launched in Stockholm in 1904 and is kept in the naval museum at Karlskrona. | Schwedens erstes U-Boot, 1904 in Stockholm vom Stapel gelaufen. Es steht heute im Marinemuseum in Karlskrona.
+Hajen | orlog | 1904-07-16 | 1905-07 | struck 1922-08, museum
+
+= submarine | hvalen09 | Submarine Hvalen | U-Boot Hvalen | 42.4 x 4.3 | 17 | sws
+rig Petrol engines, 750 hp, 14.8 knots, and electric motors, 150 hp, 6.3 knots under water | Benzinmotoren, 750 PS, 14,8 Knoten, und Elektromotoren, 150 PS, 6,3 Knoten unter Wasser
+arms 2x45cm tt
+? Bought in Italy. She sailed to Sweden under her own power, a remarkable voyage for a submarine in 1909. | In Italien gekauft. Das Boot fuhr 1909 aus eigener Kraft nach Schweden, für ein U-Boot jener Zeit eine beachtliche Reise.
+Hvalen | fsgs | 1909-02-16 | 1909-07 | struck 1919-01
+
+= submarine | hajen04 | No. 2-class submarine | U-Boot der Nr.-2-Klasse | 26.8 x 3.6 | 12 | sws
+rig Diesel engines, 420 hp, 8.8 knots, and electric motors, 200 hp, 6.6 knots under water | Dieselmotoren, 420 PS, 8,8 Knoten, und Elektromotoren, 200 PS, 6,6 Knoten unter Wasser
+arms 1x45cm tt
+? Small boats for the defence of harbours, developed from the Hajen. The model is that of the Hajen, drawn longer. | Kleine Boote zur Hafenverteidigung, aus der Hajen entwickelt. Das Modell ist das der Hajen, nur länger.
+N:r 2 | | 1909-02-25 | 1909 | struck 1929-06
+N:r 3 | | 1909-04-14 | 1909 | struck 1930-11
+N:r 4 | | 1909-10-16 | 1910 | struck 1929-06
+
+= submarine | svard14 | Svärdfisken-class submarine | U-Boot der Svärdfisken-Klasse | 45.5 x 4.2 | 21 | sws
+rig Diesel engines, 1,000 hp, 14.2 knots, and electric motors, 300 hp, 8.5 knots under water | Dieselmotoren, 1.000 PS, 14,2 Knoten, und Elektromotoren, 300 PS, 8,5 Knoten unter Wasser
+arms 1x3.7cm aa;2x45cm tt
+? They guarded Swedish neutrality in the First World War. Out of service since 1936, both still stood as anti-aircraft batteries in the Second. | Sie sicherten im Ersten Weltkrieg Schwedens Neutralität. Seit 1936 außer Dienst, dienten beide im Zweiten noch als Flakbatterien.
+Svärdfisken | kock | 1914-08-30 | 1915 | flak 1936, scrap 1946
+Tumlaren | kock | 1914-10-14 | 1915 | flak 1936, scrap 1946
+
+= submarine | svard14 | Submarine Delfinen | U-Boot Delfinen | 42.5 x 4.3 | 21 | sws
+rig Diesel engines, 1,000 hp, 13.6 knots, and electric motors, 300 hp, 9.4 knots under water | Dieselmotoren, 1.000 PS, 13,6 Knoten, und Elektromotoren, 300 PS, 9,4 Knoten unter Wasser
+arms 1x3.7cm aa;2x45cm tt
+? A single boat of the First World War, close to the Svärdfisken class in size and arms. | Ein Einzelboot des Ersten Weltkriegs, in Größe und Bewaffnung der Svärdfisken-Klasse nah.
+Delfinen | bergs | 1914 | 1915 | struck 1930-10
+
+= submarine | hajen04 | Laxen-class submarine | U-Boot der Laxen-Klasse | 26.8 x 3.6 | 10 | sws
+rig Diesel engines, 700 hp, 8.8 knots, and electric motors, 200 hp, 6.6 knots under water | Dieselmotoren, 700 PS, 8,8 Knoten, und Elektromotoren, 200 PS, 6,6 Knoten unter Wasser
+arms 1x45cm tt
+? Coastal boats for the defence of harbours. The model is that of the Hajen, drawn longer. | Küstenboote zur Hafenverteidigung. Das Modell ist das der Hajen, nur länger.
+Laxen | karl | 1914 | 1915 | struck 1935
+Gäddan | karl | 1915 | 1915 | struck 1931
+
+= submarine | hajen04 | Abborren-class submarine | U-Boot der Abborren-Klasse | 31.0 x 3.6 | 14 | sws
+rig Diesel engines, 920 hp, 9.5 knots, and electric motors, 280 hp, 7.4 knots under water | Dieselmotoren, 920 PS, 9,5 Knoten, und Elektromotoren, 280 PS, 7,4 Knoten unter Wasser
+arms 2x45cm tt
+? The last of the small Swedish coastal boats of the First World War. The model is that of the Hajen, drawn longer. | Die letzten kleinen schwedischen Küstenboote des Ersten Weltkriegs. Das Modell ist das der Hajen, nur länger.
+Abborren | karl | 1916-05-25 | 1917-01 | struck 1937-06
+Braxen | karl | 1916-05-05 | 1917-01 | struck 1937-06
+
+= submarine | hajen17 | Hajen-class submarine | U-Boot der Hajen-Klasse | 54.0 x 5.2 | 30 | sws
+rig Diesel engines, 2,000 hp, 15.5 knots, and electric motors, 700 hp, 9 knots under water | Dieselmotoren, 2.000 PS, 15,5 Knoten, und Elektromotoren, 700 PS, 9 Knoten unter Wasser
+arms 1x7.5cm s;4x45cm tt
+? Sweden's first seagoing submarines, finished after the First World War and in service until the middle of the Second. | Schwedens erste hochseefähige U-Boote, nach dem Ersten Weltkrieg fertig und bis zur Mitte des Zweiten im Dienst.
+Hajen | kock | 1917-11-08 | 1920-05 | struck 1943-03
+Sälen | kock | 1918-01-31 | 1920-06 | struck 1942-07
+Valrossen | kock | 1918-04-16 | 1920-08 | struck 1943-03
+
+= submarine | hajen17 | Bävern-class submarine | U-Boot der Bävern-Klasse | 57.0 x 5.8 | 28 | sws
+rig Diesel engines, 2,100 hp, 15.2 knots, and electric motors, 520 hp, 8.2 knots under water | Dieselmotoren, 2.100 PS, 15,2 Knoten, und Elektromotoren, 520 PS, 8,2 Knoten unter Wasser
+arms 1x5.7cm s;4x45cm tt
+? The Illern was run down by the motor ship Birkaland in the Kalmar Strait in August 1943. | Die Illern wurde im August 1943 im Kalmarsund vom Motorschiff Birkaland gerammt.
+Bävern | kock | 1921-03-05 | 1921-06 | struck 1944-10
+Illern | karl | 1921-06-30 | 1921 | coll 1943-08-12, raised 1943-09-01, scrap 1944
+Uttern | karl | 1921-07-25 | 1921 | struck 1944-10
+
+= submarine | hajen17 | Minelaying submarine Valen | Minen-U-Boot Valen | 57.1 x 7.1 | 31 | sws
+rig Diesel engines, 1,340 hp, 14.8 knots, and electric motors, 700 hp, 7.4 knots under water | Dieselmotoren, 1.340 PS, 14,8 Knoten, und Elektromotoren, 700 PS, 7,4 Knoten unter Wasser
+arms 1x7.5cm s;4x45cm tt;20 mines
+? Sweden's first submarine that could lay mines. | Schwedens erstes U-Boot, das Minen legen konnte.
+Valen | karl | 1925-05-05 | 1925-09 | struck 1944-10
+
+= submarine | draken26 | Draken-class submarine | U-Boot der Draken-Klasse | 66.2 x 6.4 | 35 | sws
+rig Diesel engines, 1,920 hp, 13.8 knots, and electric motors | Dieselmotoren, 1.920 PS, 13,8 Knoten, und Elektromotoren
+arms 1x10.5cm s;4x53.3cm tt
+? The Ulven ran on a German mine on 16 April 1943 and sank with her whole crew. | Die Ulven lief am 16. April 1943 auf eine deutsche Mine und sank mit der ganzen Besatzung.
+Draken | karl | 1926-10-21 | 1929-02 | struck 1948-10
+Gripen | karl | 1928-08-21 | 1929-03 | struck 1947-06
+Ulven | karl | 1930-03-06 | 1931-02 | mine 1943-04-16
+
+= submarine | delfinen34 | Delfinen-class minelaying submarine | Minen-U-Boot der Delfinen-Klasse | 63.1 x 6.4 | 34 | sws
+rig Diesel engines, 1,200 hp, 15 knots, and electric motors, 800 hp, 9 knots under water | Dieselmotoren, 1.200 PS, 15 Knoten, und Elektromotoren, 800 PS, 9 Knoten unter Wasser
+arms 1x5.7cm s;1x2.5cm aa;4x53.3cm tt;20 mines
+? Each could carry 20 mines besides her torpedoes. | Jedes Boot konnte neben den Torpedos 20 Minen tragen.
+Delfinen | kock | 1934-12-20 | 1936-04 | struck 1953-02
+Nordkaparen | kock | 1935-02-09 | 1936-10 | struck 1953-02
+Springaren | kock | 1935-04-27 | 1937-08 | struck 1953-02
+
+= submarine | sjolejonet36 | Sjölejonet-class submarine | U-Boot der Sjölejonet-Klasse | 64.2 x 6.4 | 38 | sws
+rig Diesel engines, 2,100 hp, 16.2 knots, and electric motors, 1,000 hp, 10 knots under water | Dieselmotoren, 2.100 PS, 16,2 Knoten, und Elektromotoren, 1.000 PS, 10 Knoten unter Wasser
+arms 2x4cm aa;6x53.3cm tt
+? The largest class of the Swedish navy in the Second World War. Two of their torpedo tubes could be swung out on deck. The Sjöborren sank after a collision in September 1942 and was raised. | Die größte U-Boot-Klasse der schwedischen Marine im Zweiten Weltkrieg. Zwei ihrer Torpedorohre ließen sich an Deck schwenken. Die Sjöborren sank im September 1942 nach einer Kollision und wurde gehoben.
+Sjölejonet | kock | 1936-07-25 | 1938-09 | struck 1959-05
+Sjöbjörnen | kock | 1937-01-15 | 1939-03 | struck 1964-11
+Sjöhunden | kock | 1938-11-26 | 1939-12 | struck 1960-07
+Svärdfisken | kock | 1940-05-18 | 1941-04 | struck 1959-05
+Tumlaren | kock | 1940-09-08 | 1941-07 | struck 1964-01
+Sjöhästen | kock | 1940-10-19 | 1941-07 | struck 1963-04
+Dykaren | kock | 1940-12-17 | 1941-10 | struck 1959-12
+Sjöormen | kock | 1941-04-05 | 1941-12 | struck 1964-01
+Sjöborren | kock | 1941-06-14 | 1942-05 | coll 1942-09-04, raised, struck 1959-06
+
+= submarine | kust41 | U 1-class coastal submarine | Küsten-U-Boot der U-1-Klasse | 49.6 x 4.7 | 23 | sws
+rig Diesel engines, 1,350 hp, 13.8 knots, and electric motors, 7.5 knots under water | Dieselmotoren, 1.350 PS, 13,8 Knoten, und Elektromotoren, 7,5 Knoten unter Wasser
+arms 1x2cm aa;4x53.3cm tt
+? Small wartime boats for the coast. Six of them later bore the names of fish and served into the 1970s. | Kleine Kriegsbauten für die Küste. Sechs von ihnen trugen später Fischnamen und dienten bis in die 1970er Jahre.
+U 1 | kock | 1941-06-14 | 1942-05 | struck 1960-07
+U 2 | karl | 1942-05-16 | 1943-03 | struck 1961-12
+U 3 | karl | 1942-06-11 | 1943-11 | struck 1964-11
+U 4 (Forellen) | kock | 1943-06-05 | 1944-04 | struck 1970-07
+U 5 (Abborren) | kock | 1943-07-08 | 1944-06 | struck 1976-07
+U 6 (Siken) | kock | 1943-08-18 | 1944-07 | struck 1974-07
+U 7 (Gäddan) | kock | 1943-11-25 | 1944-09 | struck 1973-07
+U 8 (Laxen) | karl | 1944-04-25 | 1944-10 | struck 1976-07
+U 9 (Makrillen) | karl | 1944-05-23 | 1944-11 | struck 1976-07
+
+= submarine | sjolejonet36 | Neptun-class submarine | U-Boot der Neptun-Klasse | 62.6 x 6.4 | 35 | sws
+rig Diesel engines, 1,800 hp, 15 knots, and electric motors, 1,000 hp, 10 knots under water | Dieselmotoren, 1.800 PS, 15 Knoten, und Elektromotoren, 1.000 PS, 10 Knoten unter Wasser
+arms 1x4cm aa;1x2cm aa;5x53.3cm tt;20 mines
+? Seagoing boats of the war years, close to the Sjölejonet class, whose model stands here. | Hochseeboote der Kriegsjahre, der Sjölejonet-Klasse nah, deren Modell hier steht.
+Najad | kock | 1942-09-26 | 1943-07 | struck 1966-04
+Näcken | kock | 1942-09-26 | 1943-06 | struck 1966-04
+Neptun | kock | 1942-11-17 | 1943-08 | struck 1966-04
+
 ! denmark danish
 
 = armour | trolle | Herluf Trolle-class coast defence ship | Küstenpanzerschiff der Herluf-Trolle-Klasse | 86.5 x 15.1 | 258 | dk
@@ -1758,6 +1904,57 @@ rig Triple-expansion steam engines, 5,400 hp, 16 knots | Dreifach-Expansionsmasc
 arms 2x24cm 2t1;4x15cm c;10x7.5cm s;4x45cm tt
 ? Her crew sank her at Copenhagen on 29 August 1943, when the Danish navy scuttled its ships before the Germans could seize them. Raised, she became the German gunnery ship Adler. | Ihre Besatzung versenkte sie am 29. August 1943 in Kopenhagen, als die dänische Marine ihre Schiffe dem deutschen Zugriff entzog. Gehoben wurde sie zum deutschen Artillerieschulschiff Adler.
 Peder Skram | kbh | 1908-05-02 | 1908-09-24 | scut 1943-08-29, kra, air 1945-04, scrap 1949
+
+= submarine | dykkeren09 | Submarine Dykkeren | U-Boot Dykkeren | 34.7 x 3.3 | 9 | dks
+rig Engines of 500 hp, 12 knots, and electric motors, 210 hp, 7.5 knots under water | Motoren mit 500 PS, 12 Knoten, und Elektromotoren, 210 PS, 7,5 Knoten unter Wasser
+arms 2x45cm tt
+? Denmark's first submarine, built in Italy. In October 1916 she collided with the Norwegian steamer Vesla off Bergen and sank. | Dänemarks erstes U-Boot, in Italien gebaut. Im Oktober 1916 stieß es vor Bergen mit dem norwegischen Dampfer Vesla zusammen und sank.
+Dykkeren | fsgs | 1909-07-18 | 1909-10 | coll 1916-10-09
+
+= submarine | havmanden11 | Havmanden-class submarine | U-Boot der Havmanden-Klasse | 38.8 x 3.6 | 10 | dks
+rig Diesel engines, 430 hp, 13 knots, and electric motors, 270 hp, 10 knots under water | Dieselmotoren, 430 PS, 13 Knoten, und Elektromotoren, 270 PS, 10 Knoten unter Wasser
+arms 2x45cm tt
+? Three boats came from Whitehead in Fiume, three were built after them in Copenhagen. | Drei Boote kamen von Whitehead in Fiume, drei wurden nach ihnen in Kopenhagen gebaut.
+Havmanden | white | 1911-12-23 | 1912-08 | struck 1928-04
+Thetis | white | 1912-06-19 | 1912-11 | struck 1928-04
+Havfruen | kbh | 1912-08-31 | 1913-03 | struck 1932-05
+2den April | white | 1913-03-31 | 1913-09 | struck 1929-01
+Najaden | kbh | 1913-07-09 | 1913-12 | struck 1931-09
+Nymfen | kbh | 1914-02-10 | 1914-07 | struck 1932-03
+
+= submarine | havmanden11 | Ægir-class submarine | U-Boot der Ægir-Klasse | 40.6 x 3.7 | 11 | dks
+rig Diesel engines, 450 hp, 13.5 knots, and electric motors, 340 hp, 9.8 knots under water | Dieselmotoren, 450 PS, 13,5 Knoten, und Elektromotoren, 340 PS, 9,8 Knoten unter Wasser
+arms 3x45cm tt
+? Built while Denmark guarded her neutrality in the First World War. Three were still in Copenhagen when the fleet scuttled itself on 29 August 1943. | Gebaut, als Dänemark im Ersten Weltkrieg seine Neutralität sicherte. Drei lagen noch in Kopenhagen, als sich die Flotte am 29. August 1943 selbst versenkte.
+Ægir | kbh | 1914-12-08 | 1915-07 | struck 1933-04
+Ran | kbh | 1915-03-30 | 1915-10 | scut 1943-08-29
+Triton | kbh | 1915-07-29 | 1916-03 | scut 1943-08-29
+Neptun | kbh | 1915-12-22 | 1916-10 | struck 1933-04
+Galathea | kbh | 1916-04-15 | 1917-01 | scut 1943-08-29
+
+= submarine | rota18 | Rota-class submarine | U-Boot der Rota-Klasse | 47.5 x 4.8 | 17 | dks
+rig Diesel engines, 900 hp, 14.5 knots, and electric motors, 640 hp, 10.5 knots under water | Dieselmotoren, 900 PS, 14,5 Knoten, und Elektromotoren, 640 PS, 10,5 Knoten unter Wasser
+arms 1x5.7cm aa;4x45cm tt
+? Danish boats with a tube in the stern and a gun on deck. Their crews scuttled all three in Copenhagen on 29 August 1943. | Dänische Boote mit einem Heckrohr und einem Geschütz an Deck. Ihre Besatzungen versenkten alle drei am 29. August 1943 in Kopenhagen.
+Rota | kbh | 1918-08-16 | 1920-09 | scut 1943-08-29
+Bellona | kbh | 1919-03-14 | 1921-07 | scut 1943-08-29
+~Flora | kbh | 1920-04-23 | 1922-01 | scut 1943-08-29
+
+= submarine | rota18 | Daphne-class submarine | U-Boot der Daphne-Klasse | 49.0 x 5.2 | 24 | dks
+rig Diesel engines, 900 hp, 13.4 knots, and electric motors, 400 hp, 6.8 knots under water | Dieselmotoren, 900 PS, 13,4 Knoten, und Elektromotoren, 400 PS, 6,8 Knoten unter Wasser
+arms 1x7.5cm s;1x2cm aa;6x45cm tt
+? Both were scuttled by their crews in Copenhagen on 29 August 1943. The model is that of the Rota class. | Beide versenkten ihre Besatzungen am 29. August 1943 in Kopenhagen selbst. Das Modell ist das der Rota-Klasse.
+Daphne | kbh | 1925-12-09 | 1926-10 | scut 1943-08-29
+Dryaden | kbh | 1926-06-03 | 1927-09 | scut 1943-08-29
+
+= submarine | havmanden37 | Havmanden-class submarine | U-Boot der Havmanden-Klasse | 47.5 x 4.7 | 25 | dks
+rig Diesel engines, 1,200 hp, 15.3 knots, and electric motors, 450 hp, 7.2 knots under water | Dieselmotoren, 1.200 PS, 15,3 Knoten, und Elektromotoren, 450 PS, 7,2 Knoten unter Wasser
+arms 2x4cm aa;5x45cm tt
+? Denmark's newest submarines when Germany invaded. Scuttled on 29 August 1943, raised again and struck in 1950. | Dänemarks neueste U-Boote beim deutschen Einmarsch. Am 29. August 1943 selbst versenkt, wieder gehoben und 1950 gestrichen.
+Havmanden | kbh | 1937-06-19 | 1938-08 | scut 1943-08-29, raised 1946, struck 1950-07
+Havfruen | kbh | 1937-11-06 | 1939-05 | scut 1943-08-29, raised 1946, struck 1950-07
+Havkalen | kbh | 1938-03-03 | 1939-07 | scut 1943-08-29, raised 1946, struck 1950-07
+Havhesten | kbh | 1940-07-11 | 1942-09 | scut 1943-08-29, raised 1946, struck 1950-07
 
 ! finland own
 
@@ -1857,6 +2054,15 @@ arms 4x20.3cm 2t2;4x7.6cm s;4x4cm aa
 ? Small ships with the guns of a heavy cruiser. In the Battle of Ko Chang on 17 January 1941 the Thonburi fought the French cruiser Lamotte-Picquet alone and ran aground in flames; her bridge and a turret stand at the Thai naval academy. | Kleine Schiffe mit den Geschützen eines Schweren Kreuzers. In der Schlacht bei Ko Chang am 17. Januar 1941 kämpfte die Thonburi allein gegen den französischen Kreuzer Lamotte-Picquet und lief brennend auf Grund; ihre Brücke und ein Turm stehen an der thailändischen Marineakademie.
 Sri Ayudhya | kawa | 1937-07-31 | 1938-06-16 | coup 1951-06-30
 Thonburi | kawa | 1938-01-31 | 1938-08-05 | redsh 1941-01-17, raised, stay, scrap 1967
+
+= submarine | matchanu | Matchanu-class submarine | U-Boot der Matchanu-Klasse | 51.0 x 4.1 | 24 | ths
+rig Diesel engines, 1,000 hp, 14.5 knots, and electric motors, 540 hp, 8 knots under water | Dieselmotoren, 1.000 PS, 14,5 Knoten, und Elektromotoren, 540 PS, 8 Knoten unter Wasser
+arms 1x7.6cm s;1x1.3cm aa;5x53.3cm tt
+? Siam had these four small boats built in Japan. They stayed the only submarines the country has had in service. | Siam ließ diese vier kleinen Boote in Japan bauen. Sie blieben die einzigen U-Boote, die das Land im Dienst hatte.
+Wirun | mitk | 1936-12-24 | 1937-09 | struck 1951-11
+Matchanu | mitk | 1936-12-24 | 1937-09 | struck 1951-11
+Sinsamut | mitk | 1937-05-14 | 1938 | struck 1951-11
+Phlai Chumphon | mitk | 1937-05-14 | 1938 | struck 1951-11
 
 ! china own
 
@@ -2063,6 +2269,13 @@ arms 1x7.6cm s;4x53.3cm tt
 Uredd | barrow | 1941-08-24 | 1941-12-12 | mine 1943-02
 Ula | barrow | 1943-01-22 | 1943-04-03 | scrap 1966
 
+= destroyer | sleipner36 | Sleipner-class destroyer | Zerstörer der Sleipner-Klasse | 74.3 x 7.8 | 75 | nos
+rig Steam turbines, 12,500 hp, 30 knots | Dampfturbinen, 12.500 PS, 30 Knoten
+arms 3x10cm s;1x4cm aa;2x53.3cm tt;24 mines
+? Norway's most modern warships in 1940. The Æger sank the German supply ship Roda off Stavanger on the morning of 9 April 1940 and was herself destroyed by aircraft soon after. Germany took the other four, the Gyller, Odin, Balder and Tor; they stand here among the German torpedo boats. | Norwegens modernste Kriegsschiffe im Jahr 1940. Die Æger versenkte am Morgen des 9. April 1940 vor Stavanger das deutsche Versorgungsschiff Roda und wurde kurz darauf selbst von Flugzeugen zerstört. Die vier anderen, Gyller, Odin, Balder und Tor, erbeutete Deutschland; sie stehen hier unter den deutschen Torpedobooten.
+Sleipner | horten | 1936-05-07 | 1937 | struck 1956
+Æger | horten | 1936-08-25 | 1938 | air 1940-04-09
+
 ! chile own
 
 = destroyer | serrano | Serrano-class destroyer | Zerstörer der Serrano-Klasse | 91.4 x 8.8 | 130 | chi
@@ -2075,3 +2288,91 @@ Guardiamarina Riquelme | thorn | 1928-05-21 | 1929-04 | struck 1963-01
 Ingeniero Hyatt | thorn | 1928-07-21 | 1929-04 | struck 1963-01
 Cirujano Videla | thorn | 1928-10-16 | 1929-07 | struck 1958-02
 Sargento Aldea | thorn | 1928-11-24 | 1929-07 | struck 1958-02
+
+! latvia own
+
+= submarine | ronis26 | Ronis-class submarine | U-Boot der Ronis-Klasse | 55.0 x 4.8 | 27 | lvs
+rig Diesel engines, 1,300 hp, 14 knots, and electric motors, 700 hp, 9 knots under water | Dieselmotoren, 1.300 PS, 14 Knoten, und Elektromotoren, 700 PS, 9 Knoten unter Wasser
+arms 1x7.5cm s;6x45cm tt
+? Latvia's only submarines, built in France. The Soviet navy took them over in 1940; at the German attack they were blown up in Liepāja. | Lettlands einzige U-Boote, in Frankreich gebaut. 1940 übernahm sie die sowjetische Marine; beim deutschen Angriff wurden sie in Liepāja gesprengt.
+Ronis | loire | 1926-07-01 | 1927 | su 1940-08, scut 1941-06-24
+Spīdola | loire | 1926-10-06 | 1927 | su 1940-08, scut 1941-06-24
+
+! portugal own
+
+= armour | gama | Coast defence ship Vasco da Gama | Küstenpanzerschiff Vasco da Gama | 70.9 x 12.2 | 260 | pob
+rig Triple-expansion steam engines, 6,000 hp, 15.5 knots | Dreifach-Expansionsmaschinen, 6.000 PS, 15,5 Knoten
+arms 2x20.3cm c;1x15.2cm s;1x7.6cm s;6x4.7cm s
+? Portugal's only armoured ship, launched in London in 1875. The model shows her after the great rebuilding at the start of the 20th century, as she served through the First World War. | Portugals einziges Panzerschiff, 1875 in London vom Stapel gelaufen. Das Modell zeigt es nach dem großen Umbau zu Beginn des 20. Jahrhunderts, so wie es im Ersten Weltkrieg diente.
+Vasco da Gama | tham | 1875-12-01 | 1876 | paid 1933, sold 1935
+
+= destroyer | guadiana13 | Guadiana-class destroyer | Zerstörer der Guadiana-Klasse | 73.2 x 7.2 | 80 | pog
+rig Steam turbines, 11,000 hp, 27 knots | Dampfturbinen, 11.000 PS, 27 Knoten
+arms 1x10cm s;2x7.6cm s;4x45cm tt
+? British design from Yarrow, put together in Lisbon. The first two served in the First World War. | Britischer Entwurf von Yarrow, in Lissabon zusammengebaut. Die ersten beiden dienten im Ersten Weltkrieg.
+Douro | lisb | 1913 | | struck 1931
+Guadiana | lisb | 1915 | | struck 1934
+Vouga | lisb | 1920 | | beach 1931-05-01
+Tâmega | lisb | 1924 | | struck 1945
+
+= destroyer | douro33 | Douro-class destroyer | Zerstörer der Douro-Klasse | 98.5 x 9.5 | 127 | pod
+rig Steam turbines, 33,000 hp, 36 knots | Dampfturbinen, 33.000 PS, 36 Knoten
+arms 4x12cm s;3x4cm aa;8x53.3cm tt;20 mines
+? Two came from Yarrow in Glasgow, three were built after them in Lisbon. They guarded the neutrality of Portugal and the Azores in the Second World War. Two more were sold to Colombia before they were finished. | Zwei kamen von Yarrow in Glasgow, drei wurden nach ihnen in Lissabon gebaut. Im Zweiten Weltkrieg sicherten sie die Neutralität Portugals und der Azoren. Zwei weitere wurden noch vor der Fertigstellung an Kolumbien verkauft.
+Vouga | yarrow | 1933-01-25 | 1933-06 | struck 1967-06
+Lima | yarrow | 1933-05-29 | 1933-10 | struck 1965-10
+Dão | lisb | 1934-07-30 | 1935-01 | struck 1960-11
+Tejo | lisb | 1935-05-04 | 1935-10 | struck 1965-02
+Douro | lisb | 1935 | 1936-02 | struck 1959-12
+
+= submarine | foca17 | Submarine Espadarte | U-Boot Espadarte | 45.1 x 4.2 | 21 | poe
+rig Diesel engines, 550 hp, 13.8 knots, and electric motors, 300 hp, 8 knots under water | Dieselmotoren, 550 PS, 13,8 Knoten, und Elektromotoren, 300 PS, 8 Knoten unter Wasser
+arms 2x45cm tt
+? Portugal's first submarine, built in Italy. | Portugals erstes U-Boot, in Italien gebaut.
+~Espadarte | fsgs | 1912-10-05 | 1913 | struck 1931
+
+= submarine | foca17 | Foca-class submarine | U-Boot der Foca-Klasse | 45.6 x 4.2 | 21 | pof
+rig Diesel engines, 550 hp, 14.2 knots, and electric motors, 400 hp, 8.2 knots under water | Dieselmotoren, 550 PS, 14,2 Knoten, und Elektromotoren, 400 PS, 8,2 Knoten unter Wasser
+arms 2x45cm tt
+? Three coastal boats of the Italian F class, bought in the First World War. | Drei Küstenboote der italienischen F-Klasse, im Ersten Weltkrieg gekauft.
+~Foca | fsgs | 1917-04-18 | 1917 | struck 1935
+Golfinho | fsgs | 1917 | 1917 | struck 1934
+Hidra | fsgs | 1917-08-09 | 1917 | struck 1935
+
+= submarine | delfim34 | Delfim-class submarine | U-Boot der Delfim-Klasse | 69.2 x 6.5 | 38 | pos
+rig Diesel engines, 2,300 hp, 16.5 knots, and electric motors, 1,000 hp, 9.2 knots under water | Dieselmotoren, 2.300 PS, 16,5 Knoten, und Elektromotoren, 1.000 PS, 9,2 Knoten unter Wasser
+arms 1x10.2cm s;6x53.3cm tt
+? Three British-built boats, Portugal's only submarines in the Second World War. | Drei in Großbritannien gebaute Boote, Portugals einzige U-Boote im Zweiten Weltkrieg.
+Delfim | barrow | 1934-05-01 | 1935 | struck 1950
+Espadarte | barrow | 1934-05-30 | 1935 | struck 1950
+Golfinho | barrow | 1934-05-30 | 1935 | struck 1950
+
+! peru own
+
+= cruiser | grau07 | Almirante Grau-class cruiser | Kreuzer der Almirante-Grau-Klasse | 115.8 x 12.3 | 320 | pec
+rig Steam engines, 14,000 hp, 24 knots | Dampfmaschinen, 14.000 PS, 24 Knoten
+arms 2x15.2cm s;8x7.6cm s;6x5.7cm s;2x45cm tt
+? Peru's largest warships for half a century, much like the scout cruisers of the British navy. | Ein halbes Jahrhundert lang Perus größte Kriegsschiffe, den Aufklärungskreuzern der britischen Marine ähnlich.
+Almirante Grau | barrow | 1906-03-27 | 1907-03-01 | struck 1958-06
+Coronel Bolognesi | barrow | 1906-09-24 | 1907-11-19 | struck 1958-06
+
+= destroyer | villar33 | Destroyer Almirante Villar | Zerstörer Almirante Villar | 98.0 x 9.3 | 142 | ped
+rig Steam turbines, 31,500 hp, 34 knots | Dampfturbinen, 31.500 PS, 34 Knoten
+arms 4x10.2cm s;1x4cm aa;9x45cm tt;80 mines
+? Under four names in four navies: a Russian destroyer, renamed Spartak by the Bolsheviks, taken by the British off Tallinn in December 1918, given to Estonia as Wambola and sold to Peru in 1933. | Vier Namen in vier Marinen: ein russischer Zerstörer, von den Bolschewiki in Spartak umbenannt, im Dezember 1918 vor Tallinn von den Briten erbeutet, als Wambola an Estland übergeben und 1933 an Peru verkauft.
+Almirante Villar | putil | 1915-08-27 | 1917-12 | pe 1933-07, hulk 1952
+
+= destroyer | guise33 | Destroyer Almirante Guise | Zerstörer Almirante Guise | 107.0 x 9.5 | 142 | peg
+rig Steam turbines, 32,700 hp, 35 knots | Dampfturbinen, 32.700 PS, 35 Knoten
+arms 5x10.2cm s;1x7.6cm aa;9x45cm tt;80 mines
+? Built in Tallinn as the Russian Avtroil, taken by the British in December 1918, given to Estonia as Lennuk and sold to Peru together with the Almirante Villar. | In Tallinn als russische Awtroil gebaut, im Dezember 1918 von den Briten erbeutet, als Lennuk an Estland übergeben und zusammen mit der Almirante Villar an Peru verkauft.
+Almirante Guise | bekk | 1915-01-13 | 1917-08 | pe 1933, struck 1949-05
+
+= submarine | peru26 | R 1-class submarine | U-Boot der R-1-Klasse | 56.8 x 5.3 | 30 | pes
+rig Diesel engines, 800 hp, 14.5 knots, and electric motors, 1,000 hp, 9.5 knots under water | Dieselmotoren, 800 PS, 14,5 Knoten, und Elektromotoren, 1.000 PS, 9,5 Knoten unter Wasser
+arms 1x7.6cm s;4x53.3cm tt
+? Four boats from the United States, in service for thirty years. They later took the names Islay, Casma, Pacocha and Arica. | Vier Boote aus den Vereinigten Staaten, dreißig Jahre im Dienst. Später hießen sie Islay, Casma, Pacocha und Arica.
+R 2 (Casma) | grot | 1926-03-29 | 1926-12 | struck 1958-10
+R 1 (Islay) | grot | 1926-07-12 | 1926-12 | struck 1958-10
+R 3 (Pacocha) | grot | 1928-04-21 | 1928-11 | struck 1958-10
+R 4 (Arica) | grot | 1928-05-10 | 1928-11 | struck 1958-10

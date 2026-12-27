@@ -120,13 +120,13 @@
 1941 Swordfish from Victorious attack the Bismarck | bismarck victorious
 1941 A Catalina finds the Bismarck | bismarck
 1941 A torpedo cripples the Bismarck | bismarck ark-royal renown
-1941 Sinking of the Bismarck | bismarck king-george-v rodney dorsetshire norfolk electra echo icarus achates-1929 antelope-1929 anthony mashona somali tartar eskimo punjabi
+1941 Sinking of the Bismarck | bismarck king-george-v rodney dorsetshire norfolk electra echo icarus achates-1929 antelope-1929 anthony mashona somali-1937 tartar eskimo punjabi
 1941 U 81 sinks the Ark Royal | ark-royal u-81
 1941 The battleship Barham blows up | barham u-331
 1941 HMAS Sydney and the Kormoran sink each other | kormoran
 1941 Prince of Wales and Repulse sunk | prince-of-wales
 1941 Italian frogmen raid Alexandria | valiant queen-elizabeth-1941
-1942 Channel Dash | scharnhorst-1936 gneisenau-1936 prinz-eugen
+1942 Channel Dash | scharnhorst-1936 gneisenau-1936 prinz-eugen mtb-71 mtb-219
 1942 Convoy PQ 17 is destroyed | tirpitz
 1942 Battle of the Eastern Solomons | enterprise
 1942 Battle of the Santa Cruz Islands | enterprise hornet-1942
@@ -135,7 +135,7 @@
 1943 Battle of the North Cape | scharnhorst-1936 duke-of-york savage scorpion-1942 saumarez opportune virago musketeer matchless onslow-1941 orwell impulsive
 1944 Battle of the Sibuyan Sea | musashi yamato
 1944 Battle of Cape Engaño | zuikaku
-1945 Battle of the Malacca Strait | haguro saumarez venus verulam vigilant-1942 virago
+1945 Battle of the Malacca Strait | haguro saumarez venus-1943 verulam vigilant-1942 virago
 1945 Last voyage of the Yamato | yamato
 1935 A new U 1 for the new navy | u-1
 1941 Germany loses its three best commanders | u-47 u-99 u-100 walker vanoc
@@ -190,7 +190,7 @@
 1914 The Goeben and Breslau reach the Dardanelles | goeben
 1914 Emden raids Penang | emden-1909
 1914 HMAS Sydney defeats the Emden | emden-1909 sydney
-1915 Battle of the Dogger Bank | blucher-1910
+1915 Battle of the Dogger Bank | blucher-1910 meteor-1914 milne-1914 miranda mastiff minos morris-1914 mentor
 1915 Allied fleet fails at the Dardanelles | queen-elizabeth-1915 majestic-1895 triumph canopus-1899 ocean irresistible-1898 agamemnon-1906 lord-nelson swiftsure vengeance albion-1898 cornwallis prince-george-1895
 1915 U 21 sinks two battleships off Gallipoli | majestic-1895 triumph
 1915 Gallipoli landings | queen-elizabeth-1915 goliath-1900 ae2 e14
@@ -239,7 +239,7 @@
 1941 A torpedo cripples the Bismarck | piorun
 1918 Luigi Rizzo sinks the Szent István | mas-15
 1940 Evacuation from Dunkirk | mtb-102 wakeful grafton-1935 grenade keith basilisk-1930 havant malcolm windsor vimy winchelsea vanquisher icarus ivanhoe esk
-1942 Operation Pedestal | eagle-1918 indomitable-1940 furious-1925 ashanti penn ledbury bramham foresight-1934 eskimo somali tartar pathfinder-1941 unbroken fury icarus intrepid-1936 laforey-1941 lookout-1940 lightning
+1942 Operation Pedestal | eagle-1918 indomitable-1940 furious-1925 ashanti penn ledbury bramham foresight-1934 eskimo somali-1937 tartar pathfinder-1941 unbroken fury icarus intrepid-1936 laforey-1941 lookout-1940 lightning
 1918 Battle of Imbros in the First World War | raglan
 1917 Second battle of Heligoland Bight | courageous glorious
 1940 Battle of Narvik | warspite hardy hunter-1936 hotspur havock-1936 hostile eskimo bedouin punjabi forester foxhound-1934 icarus kimberley hero
@@ -252,10 +252,10 @@
 2021 The Ever Given blocks the Suez Canal | ever-given
 2024 The Dali brings down a bridge in Baltimore | dali
 1956 Container ship | ideal-x
-1914 Battle of Heligoland Bight | arethusa fearless lowestoft-1913 undaunted laforey lawford louis legion lennox
+1914 Battle of Heligoland Bight | arethusa fearless lowestoft-1913 undaunted laforey lawford louis legion lennox lurcher firedrake-1912 defender-1911 goshawk ferret druid phoenix-1911
 1914 Battle of the Falkland Islands | bristol-1910
 1915 Gallipoli landings | dartmouth-1910
-1918 Raid on Zeebrugge | vindictive warwick whirlwind
+1918 Raid on Zeebrugge | vindictive warwick whirlwind north-star phoebe-1916
 1917 Second battle of Heligoland Bight | caledon
 1940 Battle of Calabria | orion-1932 neptune sydney-1934 gloucester-1937 liverpool-1937
 1940 Battle of Cape Spartivento | berwick-1926 sheffield manchester newcastle-1936 southampton
@@ -279,7 +279,7 @@
 1941 Convoys to Murmansk and Arkhangelsk | edinburgh trinidad sheffield
 1943 Allied landing on Sicily | newfoundland mauritius uganda
 1941 Siege of Tobruk | waterhen vendetta voyager vampire stuart-1918 parramatta grimsby jervis
-1943 Convoy ONS 5 beats the wolf packs | duncan-1932 sunflower snowflake loosestrife pink vidette
+1943 Convoy ONS 5 beats the wolf packs | duncan-1932 sunflower snowflake loosestrife pink vidette tay
 1595 The fluyt, a ship made for freight | fluyt
 1717 Bellamy captures the Whydah | whydah
 1717 The Whydah sinks off Cape Cod | whydah

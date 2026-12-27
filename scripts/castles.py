@@ -45,6 +45,7 @@ for count,line in enumerate((root/'data/castles.txt').read_text().splitlines(),1
         raise SystemExit(f'castles.txt:{count}: {error or "wrong format"}\n{line}')
 assert set(compared)<=keys and set(at)==keys,set(compared)-keys|set(at)^keys
 castles.sort(key=lambda c:c[0])
-text = json.dumps(castles,ensure_ascii=False,separators=(',',':'))+'\n'
+# A line for each castle, so that branches which add different ones merge without a conflict.
+text = '[\n'+',\n'.join(json.dumps(c,ensure_ascii=False,separators=(',',':')) for c in castles)+'\n]\n'
 (out/'map.json').write_text(text)
 print(len(castles),'castles,',len(text)//1024+1,'KB')
