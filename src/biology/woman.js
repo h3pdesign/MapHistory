@@ -17,7 +17,7 @@ const arm=line([[1.4,.16,.075],[1.33,.165,.073],[1.28,.178,.072],[1.2,.195,.066]
 const leg=line([[.84,.1,.09],[.75,.105,.083],[.65,.1,.095],[.55,.088,.09],[.45,.074,.072],[.4,.077,.067],[.3,.08,.08],[.2,.08,.076],[.1,.077,.063],[0,.09,.08]])
 // How far the lower belly of the measured man stands out and goes back, down to the pubic bone.
 const belly=line([[1.03,0],[.96,.008],[.91,.018],[.87,.0185],[.83,.011],[.8,0]])
-const slim={bones:[.93,.95],muscles:[.84,.9],skin:[.86,.96]},rest=[.9,.94]
+const slim={bones:[.93,.95],muscles:[.78,.86],skin:[.86,.96]},rest=[.9,.94]
 /** Where a point of the measured man lies in the woman. */
 export function woman(x,y,z,layer){
   const [thin,lean]=slim[layer]||rest,skin=layer==='skin',a0=abs(x),far=a0>.12&&y<1.4?step(border(y)-.014,border(y)+.014,a0):0,low=layer==='female'?0:(1-far)*step(.84,.7,y)*step(0,.05,a0)
@@ -64,12 +64,14 @@ export function woman(x,y,z,layer){
   return [sign(x)*a*.945,Y*.945,.01+(Z-.01)*.95]
 }
 /** Takes the folds of the measured man out of belly, waist and groin, and softens thighs, arms and back: points move to the middle of their neighbours. */
-function smooth(to,corners,at){
+function smooth(to,corners,at,muscle){
   const much=new Float32Array(at.length/3),sum=new Float32Array(at.length),many=new Uint16Array(much.length)
   for(let i=0;i<much.length;i++){const x=abs(at[i*3]),y=at[i*3+1],z=at[i*3+2];if(y>.74&&y<1.17&&x<border(y)-.01)much[i]=step(.74,.79,y)*step(1.17,1.1,y)*step(-.01,.05,z)}
   for(let i=0;i<much.length;i++){const x=abs(at[i*3]),y=at[i*3+1],arm=x>border(y)-.01;much[i]=Math.max(much[i],y>1.36?0:arm?.3*step(.97,1.05,y)*step(1.36,1.28,y):y>1.1?0:.4*step(.5,.6,y)*step(.8,.74,y)*step(0,.03,x)+.22*step(.16,.24,y)*step(.6,.5,y))}
+  // Muscles keep their edges and become flatter.
+  if(muscle)for(let i=0;i<much.length;i++){const y=at[i*3+1];much[i]=y>1.42||y<.12||y<.95&&abs(at[i*3])>border(y)-.01?0:.35}
   for(const i of corners)many[i]+=2
-  for(let t=0;t<24;t++){
+  for(let t=0;t<(muscle?8:24);t++){
     sum.fill(0)
     for(let k=0;k<corners.length;k+=3){
       const a=corners[k],b=corners[k+1],c=corners[k+2];if(!much[a]&&!much[b]&&!much[c])continue
@@ -82,7 +84,7 @@ function smooth(to,corners,at){
 export function change(g,layer){
   const at=g.attributes.position.array,n=g.attributes.normal.array,to=new Float32Array(at.length)
   for(let i=0;i<at.length;i+=3)to.set(woman(at[i],at[i+1],at[i+2],layer),i)
-  if(layer==='skin'&&g.index)smooth(to,g.index.array,at)
+  if((layer==='skin'||layer==='muscles')&&g.index)smooth(to,g.index.array,at,layer==='muscles')
   const other=g.clone();other.attributes.position.array.set(to);other.computeVertexNormals()
   const m=other.attributes.normal.array;for(let i=0;i<to.length;i++){to[i]-=at[i];m[i]-=n[i]}
   return [to,m]
