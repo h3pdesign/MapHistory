@@ -4,6 +4,7 @@ import {craft} from './steelShip.js'
 import {craftFittings,smoothed,darkTone,blackTone,brass,rail} from './craftFittings.js'
 import {plans} from './smallCraftPlans.js'
 import {steelFittings} from './steelFittings.js'
+import {start} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
 const read=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,clamp((f-a)/(b-a||1)))}
 const sides=z=>Array.isArray(z)?z:z>0?[z,-z]:[z]
@@ -41,6 +42,7 @@ function draw(kit,c,ship,mounts,s,rich){
   const half=(f,y)=>{const t=deckAt(f);return Math.abs(skin(f,Math.min(1,y/t),1)[2])},point=(f,y,side)=>skin(f,Math.min(1,y>=top(f)-.01?1:y/deckAt(f)),side)
   const fit=steelFittings(kit,{...c,houses:[],forms:[...(s.houses||[]).filter(h=>!h[0]).map(([,y,edge])=>[0,y,outline(edge)]),...(s.taken||[]).map(e=>[0,1,outline(e)])],funnels:(s.funnels||[]).map(([f,l,w])=>[f,l*.6,w*.6]),tubes:(s.banks||[]).filter(b=>!b[2]).map(b=>b[0]),boats:undefined,masts:c.masts,breakwater:undefined},{...ship,half,point})
 
+  start('hull')
   // The hull, plate by plate, with faded paint and rust below the scuppers
   const cuts=rich?120:44,stations=range(cuts+1,i=>{const k=i/cuts;return k<.5?k*k*.5+k*.75:1-((1-k)**2*.5+(1-k)*.75)});for(const [f] of c.deck)if(f)stations.push(f-.0002,f+.0002);stations.sort((a,b)=>a-b)
   const water=s.water||.55,rows=rich?[1,.94,.8,.65,.5,.35,.22]:[1,.6,.22]
@@ -55,11 +57,13 @@ function draw(kit,c,ship,mounts,s,rich){
   })
   if(wide(1,0)>.2)using({kind:0,colour:paint.hull},()=>{const e=[...rows.map(k=>mix(water/deckAt(1),1,(k-.22)/.78)),0];for(let i=1;i<e.length;i++)face([skin(1,e[i-1],1),skin(1,e[i],1),skin(1,e[i],-1),skin(1,e[i-1],-1)],null,[-1,0,0])})
   const deckColour=s.deckColour||paint.deck
+  start('deck')
   using({kind:wood?2:0,colour:deckColour},()=>{for(let i=0;i<stations.length-1;i++){
     const f=stations[i],g=stations[i+1],a=skin(f,1,1),b=skin(g,1,1),d=(skin(f,1,1)[2])*.03,e=b[2]*.03
     if(top(f)!==top(g)){using({kind:0,colour:grey},()=>{face([[a[0],b[1]-.05,a[2]],[a[0],a[1],a[2]],[a[0],a[1],-a[2]],[a[0],b[1]-.05,-a[2]]],null,[-1,0,0]);if(top(f)-top(g)>1.5)for(const z of [a[2]*.45,-a[2]*.45])using({colour:shade(.55)},()=>box(a[0]-.03,b[1]+.2,z,.06,1.6,.65))});continue}
     for(const q of [1,-1])face([[a[0],a[1],q*a[2]],[b[0],b[1],q*b[2]],[b[0],b[1]+e,0],[a[0],a[1]+d,0]],null,[0,1,0])
   }})
+  start('hull')
   // Seams, scuttles, the bilge of the deck edge and numbers of the draught
   const run=(k,from,to)=>{for(const q of [1,-1]){let was;for(let i=0;i<=70;i++){const p=skin(mix(from,to,i/70),k,q,.012);was&&line(was,p,seam);was=p}}}
   if(!rich);else if(!s.wooden){run(.35,.02,.985);run(.68,.015,.985);for(let x=.03;x<.98;x+=5.2/L)for(const q of [1,-1]){let was;for(let i=0;i<=5;i++){const p=skin(x,mix(.14,1,i/5),q,.012);was&&line(was,p,seam);was=p}}}
@@ -70,12 +74,14 @@ function draw(kit,c,ship,mounts,s,rich){
     using({kind:0,colour:shade(.75,paint.hull)},()=>hoop(p.map((v,j)=>v+n[j]*o*.01),u.map(v=>v*r),h.map(v=>v*r),.022,9,3))
   }
   if(s.rubbing)for(const k of s.rubbing)using({kind:0,colour:shade(.8,paint.hull)},()=>{for(const q of [1,-1])pipe(range(41,i=>skin(mix(.02,.99,i/40),k,q,.03)),.06,5)})
+  start('deck')
   if(!boat&&rich)fit.deck(stations)
   else for(const [g,e] of boat||!c.deck[1]?[[s.rail?.[0]??.02,s.rail?.[1]??.98]]:[[.01,c.deck[1][0]-.001],[c.deck[1][0]+.001,.99]])for(const q of [1,-1])railing(range(s.rail?.[2]||22,i=>{const f=mix(g,e,i/((s.rail?.[2]||22)-1)),p=skin(f,1,q);return [p[0],p[1],p[2]-q*.12]}),{heights:[.4,.75],step:1.7,r:.014})
   // Wedge before the forward gun against the sea, and the propeller guards
   if(s.breaker){const [f,g]=s.breaker;for(const q of [1,-1])using({kind:0,colour:grey},()=>{const a=[X(f),deckAt(f),0],b=[X(g),deckAt(g),q*(half(g,9)-.5)];face([a,b,[b[0]-.2,b[1]+.55,b[2]],[a[0]-.25,a[1]+.75,0]],null,[1,0,0]);for(const k of [.3,.65]){const p=a.map((v,i)=>mix(v,b[i],k));spar([p[0]-.15,p[1]+.6,p[2]],[p[0]-.8,p[1],p[2]],.03,.03,4)}})}
   if(s.guard)for(const q of [1,-1])using({kind:0,colour:shade(.8,paint.hull)},()=>{const f=s.guard,a=skin(f-.018,.42,q),b=skin(f+.018,.42,q),z=q*(Math.abs(a[2])+1);pipe([a,[a[0]-.5,a[1],z],[b[0]+.5,b[1],z],b],.075,6);for(const e of [0,1])spar([X(f)+(e-.5)*1.6,a[1],z],skin(f+(e-.5)*.01,.75,q),.05,.05,5)})
 
+  start('house')
   // Houses. Foot 0 stands on the deck; outlines run from bow to stern as [place, half breadth], or from, to and half breadth with cut corners.
   function outline(e){if(Array.isArray(e[0]))return e;const [a,b,w,cut=.5]=e,d=cut/L;return [[a,w-cut],[a+d,w],[b-d*.6,w],[b,w-cut*.6]]}
   const around=(e,round)=>{const list=round?smoothed(e,round===true?4:round):e;return [...list.map(([f,w])=>[X(f),w]),...list.toReversed().map(([f,w])=>[X(f),-w])].filter((p,i,a)=>{const q=a[(i+1)%a.length];return Math.hypot(p[0]-q[0],p[1]-q[1])>.01})}
@@ -117,6 +123,7 @@ function draw(kit,c,ship,mounts,s,rich){
 
   // Funnels: place, length, breadth, foot, top, how far the top stands aft, style, how much the fore edge of the mouth is higher
   for(const [f,l,w,y0,y1,lean=0,how='plain',slope=0] of s.funnels||[]){
+    start('funnel')
     const x=X(f),n=rich?30:16,a=l/2,b=w/2,off=k=>x-lean*k,at=(y,g,t)=>{const k=(y-y0)/(y1-y0);return [off(k)+(a+g)*Math.cos(t),y+slope*Math.cos(t)*clamp((k-.55)/.45),(b+g)*Math.sin(t)]}
     const wall=(list,colour)=>using({kind:0,colour},()=>{for(let i=1;i<list.length;i++){const [y,g]=list[i-1],[h,e]=list[i],first=[];for(let j=0;j<=n;j++){const t=j/n*2*Math.PI,m=[b*Math.cos(t),0,a*Math.sin(t)],d=Math.hypot(...m),r=(g-e)/(Math.hypot(h-y,g-e)||1),v=m.map(v=>v/d*Math.sqrt(1-r*r*.98));v[1]=r*Math.sign(h-y||1);first.push(vertex(at(y,g,t),v,[t*a,y]),vertex(at(h,e,t),v,[t*a,h]))}for(let j=0;j<n;j++)index.push(first[2*j],first[2*j+1],first[2*j+2],first[2*j+2],first[2*j+1],first[2*j+3])}})
     const colour=paint.funnel||grey,h=y1-y0,black=s.top??1.1
@@ -133,6 +140,7 @@ function draw(kit,c,ship,mounts,s,rich){
 
   /** A bank of torpedo tubes: place, off the middle, floor (0 the deck), bearing, how many, length. */
   for(const [f,z,y0,turn=0,many=3,long=7.6,o={}] of s.banks||[])for(const q of sides(z)){
+    start('tubes')
     const x=X(f),y=(y0||deckAt(f))+.02,t=(q<0&&!Array.isArray(z)?-turn:turn)*rad,co=Math.cos(t),si=Math.sin(t),at=(a,h,d)=>[x+a*co-d*si,y+h,q+a*si+d*co],r=o.r||.3,gap=r*2.25,list=range(many,i=>(i-(many-1)/2)*gap),h=.95
     using({kind:0,colour:grey},()=>{
       turned([x,y,q],[x,y+.5,q],[[0,many*gap*.5+.25],[.3,many*gap*.5+.2],[.35,many*gap*.4],[1,many*gap*.38]],22)
@@ -164,6 +172,7 @@ function draw(kit,c,ship,mounts,s,rich){
     b47:[[[1.7,.35],[1.8,1.2],[1.35,2.1],[-1.1,2.15],[-1.5,1],[-.8,.35]],1.75,1.6,3],q4:[[[.55,.75],[.62,1.2],[.5,1.8],[-.35,1.85],[-.35,.95]],.85,.75,3],r76:[[[1.35,.1],[.75,1],[-1,1],[-1.4,.1]],1.05,.72,9],ru10:[[[.8,.6],[.9,1.2],[.6,1.95],[-.7,2],[-.8,.9]],1,.9,3]
   }
   for(const m of mounts){
+    start('gun',{cm:m.dims[5]*73,barrels:m.dims[3]})
     const {x,z,y,dir,type,dims:[l,w,h,barrels,out,r,arc],kick}=m,shape=kinds[s.guns?.[type]||type],base=.3
     if(kit.still)kit.still.turning=true
     using({mount:[x,z,dir*rad,arc*rad]},()=>{
@@ -187,6 +196,7 @@ function draw(kit,c,ship,mounts,s,rich){
   function open0(shape){return shape[3]===undefined}
 
   // Light guns that do not fire: place, off the middle, floor, bearing, kind
+  start('gun')
   for(const [f,z,y0,way,kind] of s.light||[])for(const q of sides(z)){
     const x=X(f),y=y0||deckAt(f),t=(q<0?-way:way)*rad
     if(kind==='40')bofors(x,y,q,t,2);else if(kind==='404')bofors(x,y,q,t,4);else if(kind==='37')own.gun37([x,y,q],t);else if(kind==='pom')bofors(x,y,q,t,4,1.3);else own.gun20([x,y,q],t,{shield:kind!=='bare',barrels:kind==='202'?2:kind==='204'?4:1})
@@ -198,14 +208,17 @@ function draw(kit,c,ship,mounts,s,rich){
       const a=[at(.75,.45,.75+(n===4?.6:0)),at(.75,.45,-.75-(n===4?.6:0)),at(.55,1.5,-.7-(n===4?.6:0)),at(.55,1.5,.7+(n===4?.6:0))];face(a,null,[c0,0,s0])})
     for(const q of [1,-1])man(at(-.4,.06,q*(n===4?1.3:.85)),t,{pose:'sit',cap:[.09,.1,.1]})
   }
+  start('charges')
   // Depth charges: racks at the stern with their drums, throwers at the sides with a stock of charges
   for(const [f,z,long=5.4,turn=0] of s.racks||[])for(const q of sides(z)){const x=X(f),y=deckAt(f);using({kind:0,colour:grey},()=>{for(const d of [.36,-.36]){spar([x-long*.5,y+.45,q+d],[x+long*.5,y+.8,q+d],.04,.04,5);spar([x-long*.5,y+1.05,q+d],[x+long*.5,y+1.4,q+d],.04,.04,5);for(let k=0;k<=4;k++){const u=mix(-.5,.5,k/4)*long;spar([x+u,y,q+d],[x+u,y+1.22+u/long*.35,q+d],.035,.035,4)}}})
     using({kind:0,colour:[.06,.064,.068]},()=>{for(let u=-long*.5+.3;u<long*.5-.2;u+=.52){const h=y+.8+u/long*.35;turned([x+u,h,q-.33],[x+u,h,q+.33],[[0,.2],[.03,.235],[.97,.235],[1,.2]],12)}})}
   for(const [f,z] of rich&&s.throwers||[])for(const q of sides(z)){const x=X(f),y=deckAt(f),o=Math.sign(q);using({kind:0,colour:grey},()=>{turned([x,y,q],[x,y+.35,q],[[0,.32],[.3,.3],[1,.2]],10);turned([x,y+.35,q],[x,y+.95,q+o*.5],[[0,.12],[.6,.11],[1,.13]],9)})
     using({kind:0,colour:[.06,.064,.068]},()=>{turned([x-.33,y+1.15,q+o*.62],[x+.33,y+1.15,q+o*.62],[[0,.2],[.03,.235],[.97,.235],[1,.2]],12);for(const u of [.75,1.25])for(const h of [.25,.74])turned([x+u-.02,y+h,q-o*.25-.33],[x+u-.02,y+h,q-o*.25+.33],[[0,.2],[.03,.235],[.97,.235],[1,.2]],10)})}
+  start('mines')
   // Mines on their rails: from, to, off the middle
   for(const [a,b,z] of rich&&s.mines||[])for(const q of sides(z)){using({kind:0,colour:darkTone},()=>{for(const d of [.3,-.3])pipe(range(9,i=>{const f=mix(a,b,i/8);return [X(f),deckAt(f)+.05,q+d]}),.03,4)});for(let x=X(a)-.6;x>X(b)+.4;x-=1.25){const y=deckAt(.5-x/L);using({kind:0,colour:darkTone},()=>box(x,y+.08,q,.75,.3,.65,.05));using({kind:0,colour:[.04,.042,.045]},()=>{ball([x,y+.82,q],.44,12);for(let i=0;i<5;i++){const w=i/5*2*Math.PI;spar([x+.3*Math.cos(w),y+1.12,q+.3*Math.sin(w)],[x+.4*Math.cos(w),y+1.28,q+.4*Math.sin(w)],.03,.03,4)}})}}
 
+  start('director')
   // Directors and range-finders: place, off the middle, floor, kind
   for(const [f,z,y,kind,way=0] of s.directors||[])for(const q of sides(z)){
     const x=X(f),t=way*rad,d=Math.cos(t)
@@ -219,6 +232,7 @@ function draw(kit,c,ship,mounts,s,rich){
   function dish([x,y,z],r){using({kind:0,colour:grey},()=>{for(const e of [.35,-.35]){spar([x-.4,y-r-.3,z+e],[x-.1,y,z+e*.4],.04,.04,4);spar([x+.3,y-r-.3,z+e],[x-.1,y,z+e*.4],.04,.04,4)}})
     using({kind:0,colour:shade(.7)},()=>{for(let k=-3;k<=3;k++){const h=k/3.2;pipe(range(9,i=>{const u=mix(-1,1,i/8)*Math.sqrt(1-h*h);return [x+.15+.3*(u*u+h*h)*r,y+h*r+.25*(u*u+h*h),z+u*r]}),.018,3);pipe(range(9,i=>{const u=mix(-1,1,i/8)*Math.sqrt(1-h*h);return [x+.15+.3*(u*u+h*h)*r,y+u*r+.25*(u*u+h*h),z+h*r]}),.018,3)}})}
 
+  start('mast')
   // Masts: place, foot, top, how far the top leans aft; legs [place, off the middle, foot, where they meet], yards [height, half length], tops [height, radius]
   for(const [f,y0,y1,lean=0,o={}] of s.masts||[]){
     const x=X(f),r=o.r||.17,at=y=>x-lean*(y-y0)/(y1-y0),base=y0||deckAt(f)-.1,tone=o.wood?[.3,.2,.1]:grey
@@ -239,19 +253,24 @@ function draw(kit,c,ship,mounts,s,rich){
   for(const [a,b,w=.5] of s.wires||[]){const ends=[a,b].map(([f,y])=>y?[aloft(f,y),y]:[X(f),deckAt(f)+.8]);if(w)[a,b].forEach(([,y],i)=>y&&using({kind:0,colour:darkTone},()=>spar([...ends[i],-w],[...ends[i],w],.035,.035,4)))
     for(const q of w?[w,-w]:[0])line([...ends[0],q],[...ends[1],q],[.1,.1,.1])}
 
+  start('boat')
   // Boats under davits or in chocks, rafts, searchlights, ventilators, lockers
   for(const [f,z,y,l,how='whaler',hang=1] of s.boats||[])for(const q of sides(z)){fit.boat(X(f),y,q,l,l*.27,how);if(hang)fit.davits(X(f),q,deckAt(f),y,l*.95,Math.sign(q),l*.17);else fit.chocks(X(f),y,q,l,l*.27)}
+  start('deck')
   for(const [f,z,y,l=2.6,w=1.3,wall=1] of rich&&s.rafts||[])for(const q of sides(z))fit.raft(X(f),y||deckAt(f)+.3,q,l,w,wall)
   for(const [f,z,y,r=.45,way=0] of s.lamps||[])for(const q of sides(z))fit.lamp(X(f),y,q,(q<0?-way:way)*rad,r,!!s.lampStage)
   for(const [f,z,y,h=1.4,r=.26] of rich&&s.cowls||[])for(const q of sides(z))fit.cowl(X(f),y||deckAt(f),q,boat?h*.8:h,boat?r*.65:r,0)
   for(const [f,z,y,l=1.4,w=.7,h=.9] of rich&&s.boxes||[])for(const q of sides(z)){using({kind:0,colour:grey},()=>box(X(f),y||deckAt(f),q,l,h,w,.06));using({kind:0,colour:shade(.6)},()=>box(X(f),(y||deckAt(f))+h-.12,q,l+.03,.04,w+.03,.06))}
   for(const [f,z,y0,y1,q0=1] of s.ladders||[])for(const q of sides(z))ladder([X(f),y0||deckAt(f),q],y1-(y0||deckAt(f)),[0,Math.sign(q)*q0])
   for(const [a,b] of rich&&s.stairs||[])for(const q of sides(a[1]))fit.stairs([X(a[0]),a[2]||deckAt(a[0]),q],[X(b[0]),b[2],Math.sign(q)*Math.abs(b[1])],.6)
+  start('crane')
   // Cranes for torpedoes: place, off the middle, foot, height, length of the arm
   for(const [f,z,y,h,l] of s.cranes||[])for(const q of sides(z))using({kind:0,colour:grey},()=>{const x=X(f),b=y||deckAt(f);turned([x,b,q],[x,b+h,q],[[0,.2],[.1,.16],[1,.12]],10);turned([x-l*.25,b+h,q],[x+l*.75,b+h,q],[[0,.05],[.3,.12],[1,.05]],8)})
+  start('sweep')
   // Kites and floats of the sweeping gear, winch and cable drums of a minesweeper, or the winch of others
   for(const [f,z,l=2.6] of rich&&s.floats||[])for(const q of sides(z)){const x=X(f),y=deckAt(f)+.5;using({kind:0,colour:s.floatColour||[.4,.1,.03]},()=>turned([x-l*.5,y,q],[x+l*.5,y,q],[[0,.02],[.08,.18],[.3,.29],[.7,.29],[.92,.18],[1,.03]],14));using({kind:0,colour:darkTone},()=>{for(const d of [-.25,.25])box(x+d*l,y-.5,q,.12,.35,.6);box(x-l*.45,y-.32,q,.3,.65,.04)})}
   for(const [f,z=0,r=.55,w=2] of s.winches||[])for(const q of sides(z))using({kind:0,colour:darkTone},()=>{const x=X(f),y=deckAt(f);box(x,y,q,1.5,.18,w+.6,.05);turned([x,y+.75,q-w/2],[x,y+.75,q+w/2],[[0,r],[.03,r],[.035,r*.55],[.48,r*.55],[.485,r],[.515,r],[.52,r*.55],[.965,r*.55],[.97,r],[1,r]],16);for(const e of [-1,1]){box(x,y+.15,q+e*(w/2+.18),.7,.75,.16);turned([x,y+.75,q+e*(w/2+.26)],[x,y+.75,q+e*(w/2+.6)],[[0,.16],[.5,.13],[1,.2]],10)}})
+  start('tubes')
   // Torpedo tubes built into the bows of motor boats, or in the open along the deck: place, off the middle, height, bearing outwards, length
   for(const [f,z,y,out,l,r=.31,o={}] of s.tubes||[])for(const q of sides(z)){
     // A tube below the fore deck shows only its closed door, flush with the side.
@@ -261,9 +280,12 @@ function draw(kit,c,ship,mounts,s,rich){
     using({kind:0,colour:grey},()=>{turned(a,b,o.fish?[[0,.02],[.03,.1],[.12,.22],[.2,.262],[.88,.266],[.96,.2],[1,.03]]:[[0,r*.6],[.02,r*1.05],[.08,r*1.05],[.082,r],[.4,r],[.402,r*1.08],[.42,r*1.08],[.422,r],[.75,r],[.752,r*1.08],[.77,r*1.08],[.772,r],[.97,r],[.975,r*1.1],[1,r*1.1]],18);for(const k of [.2,.75]){const p=a.map((v,i)=>mix(v,b[i],k));box(p[0],deckAt(clamp(.5-p[0]/L)),p[2],.3,Math.max(.05,p[1]-deckAt(clamp(.5-p[0]/L))),r*2)}})
     if(!o.fish)using({kind:0,colour:o.door?shade(.8):blackTone},()=>ball([b[0],b[1],b[2]],r*.85,12,1));else using({kind:4,colour:brass},()=>{for(const w of [0,1,2,3]){const e=w*Math.PI/2+.8;face([[a[0]-.02,a[1],a[2]],[a[0]+.1,a[1]+.24*Math.cos(e),a[2]+.24*Math.sin(e)],[a[0]+.4,a[1]+.24*Math.cos(e),a[2]+.24*Math.sin(e)]],null,[0,Math.sin(e),Math.cos(e)])}})
   }
+  start('crew')
   for(const [f,z,y,way=0,pose,cap] of rich&&s.men||[])for(const q of sides(z))man([X(f),y||deckAt(f),q],(q<0?-way:way)*rad,{pose,...cap&&{cap:[.5,.49,.45]}})
+  start('gun')
   // Turrets with two heavy machine guns
   for(const [f,z,y,way] of s.twins||[])for(const q of sides(z)){const t=way*rad,x=X(f),u=Math.cos(t),v=Math.sin(t);using({kind:0,colour:darkTone},()=>{hoop([x,y+.08,q],[.5,0,0],[0,0,.5],.035,18,5);for(const d of [.12,-.12]){turned([x-.2*u-d*v,y+.32,q-.2*v+d*u],[x+1.35*u-d*v,y+.45,q+1.35*v+d*u],[[0,.06],[.4,.06],[.42,.04],[.8,.04],[.82,.02],[1,.02]],7);spar([x-d*v,y+.3,q+d*u],[x-.45*v*Math.sign(d),y+.05,q+.45*u*Math.sign(d)],.025,.025,4)}})}
+  start('deck')
   for(const [f,z,y] of s.buoys||[])for(const q of sides(z))own.buoy([X(f),y,q],[0,Math.sign(q)],.34,false)
   if(boat){
     // Anchor on deck, bollards, chocks and hatches, exhausts at the side, staffs
@@ -271,6 +293,7 @@ function draw(kit,c,ship,mounts,s,rich){
     own.bollards([X(.045),deckAt(.045),0],.7,0);for(const g of [.33,.62,.95])for(const q of [1,-1])own.bollards([X(g),deckAt(g),q*(half(g,99)-.32)],.6);for(const [g,z,l,w] of s.hatches||[])for(const q of sides(z))own.hatch([X(g),deckAt(g),q],l,w,.16,true)
     for(const [g,k] of s.exhausts||[])for(const q of [1,-1]){const p=skin(g,k,q);using({kind:0,colour:[.05,.045,.042]},()=>turned([p[0]+.1,p[1],p[2]-q*.1],[p[0]-.05,p[1]-.04,p[2]+q*.16],[[0,.15],[1,.15]],10));using({kind:0,colour:blackTone},()=>face(range(9,i=>{const w=i/9*2*Math.PI;return [p[0]-.05+.12*Math.cos(w),p[1]-.04+.12*Math.sin(w),p[2]+q*.165]}),null,[0,0,q]))}
   }
+  start('flag')
   if(s.banner)all.banner(s.banner[0],[X(1.006),deckAt(.99)+3.35,0],s.banner[1])
   using({kind:0,colour:[.4,.36,.28]},()=>{const y=deckAt(.99);spar([X(.992),y,0],[X(1.006),y+3.4,0],.045,.03,6);if(!boat)spar([X(.006),deckAt(.01),0],[X(.002),deckAt(.01)+2.4,0],.04,.025,6)})
 }

@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowLeftRight,Minus,Plus,Search} from 'lucide'
+import {createElement,ArrowLeft,ArrowLeftRight,Minus,Plus,Search,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
@@ -6,6 +6,8 @@ import {yearText} from './artData.js'
 import {fetch} from './files.js'
 import {known} from './shipRegister.js'
 import {compareList,measuresOf,pairs} from './compareData.js'
+import {partFacts,twinOf} from './partFacts.js'
+import {bodyOf,partWords} from './partWords.js'
 import './compare.css'
 
 // Any two models of the atlas side by side at their true size.
@@ -33,14 +35,16 @@ export function createCompare(leave){
       <div class="comparePick" role="group" hidden><div><label><input type="search"></label><div class="compareGroups" role="group"></div><button data-close></button></div><div class="compareFound"></div></div>
       <div class="compareStage"><div class="compareView"></div><svg aria-hidden="true"></svg><div class="compareNames" aria-hidden="true"></div>
         <p class="compareWait" role="status"></p><div class="compareRuler" aria-hidden="true"><i></i><span></span></div>
-        <div class="compareLooks" role="group"></div><div class="compareNear" role="group"></div></div>
+        <div class="compareLooks" role="group"></div><div class="compareNear" role="group"></div>
+        <section class="comparePart" aria-live="polite" hidden></section></div>
+      <div class="compareParts" role="group"></div>
       <div class="compareText"><p class="compareSay" aria-live="polite"></p><table></table><div class="compareNotes"></div><h2></h2><div class="comparePairs"></div></div>
     </div>`
   document.body.append(el)
   const q=s=>el.querySelector(s),picker=q('.comparePick'),search=q('[type=search]'),found=q('.compareFound'),names=q('.compareNames'),lines=q('svg'),wait=q('.compareWait'),cards=[...q('.comparePair').querySelectorAll('div')]
   musicButton(q('header'));languageButton(q('header'))
   q('[data-back]').append(createElement(ArrowLeft));q('.compareSwap').append(createElement(ArrowLeftRight));search.before(createElement(Search))
-  let list=[],byId=new Map(),pair=[null,null],boxes=[null,null],stage=null,slot=0,group='',busy=0,failed=false,mine=0
+  let list=[],byId=new Map(),pair=[null,null],boxes=[null,null],parts=[[],[]],part=null,stage=null,slot=0,group='',busy=0,failed=false,mine=0
   const name=e=>of(e.n),kindText=e=>{const type=e.type?of(e.type):of(known.kinds[e.kind].slice(2));return [type,e.b&&of(known.builds[e.b]),e.y!==undefined&&yearText({y:e.y})].filter(Boolean).join(' · ')}
   const image=e=>Object.assign(new Image(432,288),{src:e.picture,alt:'',decoding:'async',loading:'lazy',className:e.night?'night':''})
   const measures=i=>boxes[i]&&measuresOf(pair[i],boxes[i])
@@ -149,6 +153,39 @@ export function createCompare(leave){
     q('.compareRuler i').style.width=want*metre+'px';q('.compareRuler span').textContent=figure(want,1)+' m'
     for(const b of q('.compareLooks').children)if(b.dataset.look)b.setAttribute('aria-pressed',String(b.dataset.look===stage.at))
   }
+  // One part of a model, what it is for and what is known about it, beside the part of the other model that does the same work.
+  // part is {slot, mark} after a tap, {kind} after a choice from the list below the picture.
+  const like=(a,b)=>!a?.cm||!b?.cm||Math.abs(Math.log(a.cm/b.cm))<.12,heavy=(marks,cm)=>marks.reduce((a,b)=>cm?Math.abs(Math.log((b.cm||.1)/cm))<Math.abs(Math.log((a.cm||.1)/cm))?b:a:(b.cm||0)>(a.cm||0)?b:a,marks[0])
+  function choose(next){
+    part=next
+    drawPart()
+    if(!part)return stage?.light()
+    const {slot,mark,sides}=part
+    stage.light((m,i)=>m===mark&&i===slot?partWords[m.kind].family==='body'?.45:.75:m.kind===sides[i]?.kind&&partWords[m.kind].family!=='body'&&like(m,sides[i])?mark?.3:.55:0)
+  }
+  function drawPart(){
+    const box=q('.comparePart'),kinds=parts.map(p=>new Set(p.map(m=>m.kind)))
+    box.hidden=!part
+    q('.compareParts').replaceChildren(...stage&&parts.some(p=>p.length)?[make('span','',t('Tap a part of a model, or choose one:','Tippen Sie auf ein Teil eines Modells oder wählen Sie eines:')),make('div','',...Object.keys(partWords).filter(k=>kinds.some(s=>s.has(k))).map(k=>{
+      const b=button('',()=>choose(part?.kind===k?null:{kind:k}),of(partWords[k].n));b.setAttribute('aria-pressed',String((part?.mark?.kind||part?.kind)===k));return b
+    }))]:[])
+    if(!part)return
+    const kind=part.mark?.kind||part.kind,{n,text}=partWords[kind],number=v=>figure(v,2)
+    part.sides=pair.map((e,i)=>{
+      if(i===part.slot)return part.mark
+      const twin=twinOf(kind,[...kinds[i]],bodyOf(e))
+      return twin&&(heavy(parts[i].filter(m=>m.kind===twin),part.mark?.cm)||{kind:twin})
+    })
+    const close=button('icon',()=>choose(null),createElement(X));close.title=t('Close','Schließen');close.setAttribute('aria-label',close.title)
+    box.replaceChildren(close,make('h3','',of(n)),make('p','',of(text)),make('div','',...pair.map((e,i)=>{
+      const mark=part.sides[i],{rows,links}=mark?partFacts(e,mark,t,number):{rows:[],links:[]}
+      return make('div','of'+i,make('small','',name(e)),mark&&mark.kind!==kind&&make('strong','',of(partWords[mark.kind].n)),
+        ...rows.map(([a,b])=>make('p','',a&&make('span','',a+': '),b)),
+        !rows.length&&make('p','none',mark?t('No figures for it here yet.','Dazu gibt es hier noch keine Angaben.'):t('Nothing like it on this model.','An diesem Modell gibt es nichts Vergleichbares.')),
+        ...links.map(([n,href])=>Object.assign(make('a','',of(n)),{href})))
+    })))
+    box.scrollTop=0
+  }
   function say(){
     wait.hidden=!busy&&!failed
     wait.textContent=failed?t('The models could not be shown here.','Die Modelle können hier nicht gezeigt werden.'):t('Building the models','Modelle werden gebaut')
@@ -161,12 +198,13 @@ export function createCompare(leave){
     drawCards();drawText();drawNear()
     const wanted=[0,1].filter(i=>changed[i]||!stage)
     if(!wanted.length)return
+    parts=[[],[]];choose(null)
     busy=1;failed=false;say();lines.innerHTML='';names.replaceChildren()
     try{
       const {compareStage}=await import('./compareStage.js')
       if(turn!==mine||!el.open)return
       const fresh=!stage
-      stage??=compareStage(q('.compareView'),{changed:()=>{if(!busy)overlay()}})
+      stage??=compareStage(q('.compareView'),{changed:()=>{if(!busy)overlay()},tapped:hit=>{if(!busy)choose(hit)}})
       label()
       for(const i of fresh?[0,1]:wanted){
         // The page shows itself before each model is built.
@@ -176,7 +214,8 @@ export function createCompare(leave){
         if(turn!==mine)return
         if(box)boxes[i]=box
       }
-      busy=0;say();drawText();overlay()
+      parts=[0,1].map(stage.parts)
+      busy=0;say();drawText();overlay();drawPart()
     }catch(e){
       console.warn(e)
       if(turn===mine){busy=0;failed=true;say()}
@@ -200,7 +239,7 @@ export function createCompare(leave){
     q('.compareLooks').replaceChildren(...Object.entries(looks).map(([id,n])=>{const b=button('',()=>stage?.view(id),of(n));b.dataset.look=id;return b}),zoom(1.5,Plus,t('Closer','Näher')),zoom(1/1.5,Minus,t('Farther away','Weiter weg')))
     q('.comparePairs').replaceChildren(...pairs.map(ids=>ids.map(id=>byId.get(id))).map(([a,b])=>button('',()=>{leaving();show(a,b);q('.comparePage').scrollTo({top:0})},make('span','',image(a),image(b)),make('strong','',t(`${name(a)} and ${name(b)}`,`${name(a)} und ${name(b)}`)))))
     if(!pair[0])return
-    drawCards();drawNear();drawText();label();say()
+    drawCards();drawNear();drawText();label();say();drawPart()
     if(!picker.hidden)filter()
     if(stage&&!busy&&!failed)overlay()
   }
@@ -217,8 +256,8 @@ export function createCompare(leave){
   q('[data-close]').onclick=shut
   q('.compareSwap').onclick=()=>show(pair[1],pair[0])
   q('[data-back]').onclick=()=>leave()
-  el.addEventListener('cancel',e=>{if(e.target===el&&!picker.hidden){e.preventDefault();shut()}})
-  el.addEventListener('close',()=>{mine++;stage?.dispose();stage=null;boxes=[null,null];busy=0;picker.hidden=true})
+  el.addEventListener('cancel',e=>{if(e.target===el&&!(picker.hidden&&!part)){e.preventDefault();if(picker.hidden)choose(null);else shut()}})
+  el.addEventListener('close',()=>{mine++;stage?.dispose();stage=null;boxes=[null,null];parts=[[],[]];part=null;drawPart();busy=0;picker.hidden=true})
   el.place=()=>{const was=[...pair];return ()=>was[0]&&show(...was)}
   el.start=async link=>{
     await load()

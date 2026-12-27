@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
-import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {merged,named,part as part2,stamped,start} from '../partMarks.js'
 
 // Tools for the models of soldiers, tanks, cannons, trains and cars. x points forward, y up, z to the right hand, all in metres.
 const finishes={cloth:{roughness:.94},leather:{roughness:.6},metal:{metalness:.82,roughness:.34},iron:{metalness:.6,roughness:.55},paint:{roughness:.72,metalness:.08},enamel:{roughness:.36,metalness:.12},glass:{roughness:.08,metalness:.3},bright:{metalness:.8,roughness:.28},wood:{roughness:.62},skin:{roughness:.68},fur:{roughness:1},rubber:{roughness:.88},mail:{metalness:.55,roughness:.5},scale:{metalness:.7,roughness:.4},tartan:{roughness:.94},jaguar:{roughness:1},
@@ -118,6 +118,7 @@ export function landKit(fine=1){
       }
     }
     g.setAttribute('uv',new T.BufferAttribute(uv,2))
+    if(finish==='glass')part2('glass',()=>stamped(g));else stamped(g)
     const key=JSON.stringify([colour,finish,part])
     if(!bins.has(key))bins.set(key,[])
     bins.get(key).push(g)
@@ -199,7 +200,7 @@ export function landKit(fine=1){
     moving('act',()=>{muzzle([0,0,0],0,'act');draw(0)},{act:kind,poses:poses.length,arrow:poses.map(p=>p.arrow&&[spot(p.arrow[0]),v(p.arrow[1]).applyMatrix3(turned).normalize().toArray()]),redraw(i){
       const kept=[...bins],before=[place,part]
       bins.clear();place=from;part=own;draw(i)
-      const shapes=new Map([...bins].map(([key,list])=>{const g=mergeGeometries(list);list.forEach(q=>q.dispose());return [key,g]}))
+      const shapes=new Map([...bins].map(([key,list])=>{const g=merged(list);list.forEach(q=>q.dispose());return [key,g]}))
       bins.clear();for(const [key,list] of kept)bins.set(key,list)
       ;[place,part]=before
       return shapes
@@ -232,11 +233,12 @@ export function landKit(fine=1){
   const rest=()=>play.state(0),local=p=>v(p).applyMatrix4(place.clone().invert()).toArray()
   const darts=(kind,draw,named=true)=>moving('dart',()=>{if(named)muzzle([0,0,0],0,kind);draw()},{way:way(),of:kind},true)
   function made(scale=1){
+    start()
     const group=new T.Group(),surfaces={},materials={}
     for(const [key,list] of bins){
       const [colour,finish,of]=JSON.parse(key),look=JSON.stringify([colour,finish]),camo=Array.isArray(colour),fineOnes=!camo&&fine===1&&sheets[finish]&&(!known||known.includes(finish))?surfaces[finish]||=sheet(finish):null,map=materials[look]?null:camo?camouflage(colour):fineOnes?.map||null
       // The stage is bright. Cloth and paint are toned down for it, so that they keep their colour.
-      const Kind=finishes[finish]?.clearcoat?T.MeshPhysicalMaterial:T.MeshStandardMaterial,material=materials[look]||=new Kind({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint','enamel'].includes(finish)?.62:finish==='lacquer'||finish==='metallic'?.68:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=mergeGeometries(list)
+      const Kind=finishes[finish]?.clearcoat?T.MeshPhysicalMaterial:T.MeshStandardMaterial,material=materials[look]||=new Kind({color:new T.Color(camo||finish==='tartan'?'#ffffff':colour).multiplyScalar(['cloth','paint','enamel'].includes(finish)?.62:finish==='lacquer'||finish==='metallic'?.68:1),map,...fineOnes?{bumpMap:map,bumpScale:fineOnes.relief}:{},side:T.DoubleSide,...finishes[finish]}),geometry=merged(list)
       list.forEach(g=>g.dispose())
       const mesh=new T.Mesh(geometry,material);mesh.castShadow=mesh.receiveShadow=!(material.opacity<.5)
       if(parts[of]?.kind==='motion'){mesh.matrixAutoUpdate=false;mesh.matrix.multiplyMatrices(parts[of].base,parts[of].pose(play.state(0)))}
@@ -250,5 +252,5 @@ export function landKit(fine=1){
     for(const mesh of group.children){const all=mesh.geometry.attributes.position.array;for(let i=0;i<all.length;i+=3){p.fromArray(all,i);if(!mesh.matrixAutoUpdate)p.applyMatrix4(mesh.matrix);p.multiplyScalar(scale);if(p.y<low)foot.expandByPoint(p)}}
     return {group,cycle:play,parts,muzzles,scale,props:[],box,foot,length:box.max.x-box.min.x,span:box.max.z-box.min.z,belly:0,footed:true,dispose(){for(const t of trash)t.dispose()}}
   }
-  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides,stays,wheels,flies,muzzle,swings,thrusts,darts,acts,cycle,rest,moves,local,made}
+  return {fine,at,frame,pad,add,loft,rect,wedge,oval,box,bar,tube,ball,turned,ring,slides:named('barrel',slides),stays:named('ammo',stays),wheels:named('wheel',wheels),flies:named('rocket',flies),muzzle,swings,thrusts,darts,acts,cycle,rest,moves,local,made}
 }

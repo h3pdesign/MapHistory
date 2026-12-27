@@ -2,6 +2,7 @@ import * as T from 'three'
 import {modelKit,tint,mix,smooth,SIDE} from './modelKit.js'
 import {partsOf,sideSheet,clothSheet,HULL,SAIL,ENSIGN,PAINT,DECK,WINDOWS,CLOTH,WOOD,white,black,buff,red,teak,gilt,deckWood,glass,rope,wire,railing} from './linerParts.js'
 import {arm} from './warshipParts.js'
+import {start} from './partMarks.js'
 
 // Ocean liners and other steamers for the ships register, each built from her own length, beam, funnels, masts and houses.
 // The words of a form stand in data/liners.txt and are explained in docs/ships.md. Places along the ship count from 0 at
@@ -50,16 +51,19 @@ export function linerModel([L,B],form,extra){
       for(let j=0;j<levels.length-1;j++)for(let i=0;i<along.length-1;i++){const [a,b,c,d]=[first[j][i],first[j+1][i],first[j][i+1],first[j+1][i+1]];kit.index.push(a,b,c,c,b,d)}
     }
   })
+  start('deck')
   // Decks, with a waterway along the edge, and the bulkheads of the raised ends
   painted(deckWood,()=>{for(let i=0;i<along.length-1;i++){const [a,b]=[along[i],along[i+1]];if(b-a<.001)continue;const p=place(a,rim(a),1),q=place(b,rim(b),1);kit.face([p,q,[q[0],q[1],-q[2]],[p[0],p[1],-p[2]]],null,[0,1,0])}},DECK)
   for(const [a,b] of ends){const s=a||b,[x,,z]=place(s,rim(s),1),y=edge(s),way=a?-1:1;painted(o.ends||(o.white?white:o.hull),()=>kit.face([[x,y,z],[x,y,-z],[x,y+up,-z],[x,y+up,z]],null,[way,0,0]));painted(teak,()=>{for(const q of [-.55,.55])kit.box(x+way*.04,y+.1,q*z,.1,1.9,.85)},WOOD);painted(white,()=>{for(const q of [-.8,.8])for(let i=0;i<7;i++)kit.box(x+way*(1.7-i*.24),y+i*up/7,q*z,.26,.07,.8)})}
   painted(o.white?white:o.hull,()=>{for(const side of [1,-1]){const line=along.filter(s=>!jumps.some(j=>Math.abs(j-s)<.001)).map(s=>place(s,rim(s),side,.03));for(let i=0;i<line.length-1;i++)if(Math.abs(line[i][1]-line[i+1][1])<1)kit.spar(line[i],line[i+1],.09,.09,4)}})
+  start('windows')
   // Holes in the side: portholes in rows, painted rims round glass. One paint serves both sides.
   const holes=[],hole=(s,y,r=.19)=>holes.push([s,y,r])
   const ports=Number(o.ports??Math.max(1,Math.min(5,Math.floor((o.white?free-o.white:free)/2.7))))
   for(let r=0;r<ports;r++)for(let q=5;q<95.5;){const s=q/100,y=skirt(s)-1.5-r*2.6;if(y>foot+.7&&random()>.08)hole(s,y);q+=(year>1880&&random()<.3?120:random()<.12?420:235)/L}
   if(o.white||year>1880&&jumps.length)for(let q=3;q<97;q+=250/L){const s=q/100,h=raised(s);if(o.white&&edge(s)-1.3>skirt(s))hole(s,edge(s)-1.3,.23);if(h)hole(s,edge(s)+h-1.25,.2)}
   metal(()=>{for(const side of [1,-1])for(const [s,y,r] of holes){const [x,,z]=place(s,y,side,.025);kit.face(steps(7,t=>[x+r*Math.cos(t*Math.PI*1.75),y+r*Math.sin(t*Math.PI*1.75),z]),null,[0,0,side])}},glass)
+  start('house')
   // Houses, one storey on the other. A storey is a plated side (p), a house with windows (h), an open promenade (o), one behind glass (g) or half behind glass (m), cabins with balconies (b), or the recess that holds the boats (r).
   const tops=[],tiers=spots(o.tiers),kinds=(o.kinds||'').split(','),nine=year<1885
   const insetOf=w=>Math.min(3.2,Math.max(1.2,w*.13))
@@ -111,12 +115,14 @@ export function linerModel([L,B],form,extra){
   // The sloping armoured box of warshipParts.js counts as a house
   for(const [span,h,lean] of spots(o.casemate)){const [a,b]=span.split('-').map(px),w=x=>wide(x)*.99-lean;tops.push({a:a+lean,b:b-lean,y:deck((a+b)/2)+h,w:w((a+b)/2)*2,breadth:w,inset:0})}
   const roof=x=>tops.findLast(t=>t.a<=x&&t.b>=x)?.y??deck(x),covered=(x,y)=>tops.some(t=>t.y>y+.5&&x>t.a-1&&x<t.b+1)
+  start('deck')
   // Rails round every deck
   tops.forEach(t=>{const list=steps(Math.max(6,Math.round((t.b-t.a)/8)),u=>mix(t.a+.2,t.b-.1,u));for(const s of [1,-1])rail(list.map(x=>[x,t.y,s*(t.breadth(x)+.1)]));for(const x of [t.a+.2,t.b-.1]){const w=t.breadth(x)+.1;if(w>1)rail([[x,t.y,-w],[x,t.y,w]])}})
   const main=along.filter((s,i)=>s>.008&&s<.985&&i%2===0&&!tops.some(t=>t.w>B*.9&&px(s*100)>t.a&&px(s*100)<t.b))
   for(const s of [1,-1])for(let i=0;i<main.length-1;i++)if(main[i+1]-main[i]<.03&&Math.abs(rim(main[i])-rim(main[i+1]))<1)rail([main[i],main[i+1]].map(q=>{const p=place(q,rim(q),s,-.12);return p}))
   // Ladders between the decks, at the after end of every house
   painted(white,()=>tops.forEach((t,i)=>{const from=i?tops.findLast((u,j)=>j<i&&u.a<t.a-1.5&&u.b>t.a)?.y:deck(t.a-2);if(from!==undefined&&t.y-from>1.5&&t.y-from<6)for(const s of [1,-1]){const n=Math.round((t.y-from)/.28),z=s*t.breadth(t.a+1)*.62;for(let k=0;k<n;k++)kit.box(t.a-.35-(n-k)*.2,from+(k+.6)*(t.y-from)/n,z,.24,.05,.9);for(const e of [.46,-.46])kit.spar([t.a-.35-n*.2,from+.9,z+e],[t.a-.2,t.y+.9,z+e],.035,.035,4)}}))
+  start('bridge')
   // The bridge: wheelhouse, wings with their cabs, the open bridge on top, telegraphs and side lights
   const lastTop=tops.at(-1),funnels=spots(o.funnels)
   let bridge=null
@@ -133,6 +139,7 @@ export function linerModel([L,B],form,extra){
     brass(()=>{for(const z of [-w*.2,0,w*.2]){kit.tube(x-.2,z,.12,.12,y+2.74,y+3.7,{n:8});kit.ball(x-.2,y+3.85,z,.2,.2,.14,8)}});parts.person(x+.4,y+2.74,w*.32,0,true);parts.person(x+.2,y+.1,-(w/2+1.2),1,true);parts.person(x-.2,y+.1,wing-3,2,true)
     if(year>1945){const h=y+2.74;parts.lattice([c-.5,h,0],[c-.8,h+5.5,0],.55,.09,5);metal(()=>{kit.box(c-.6,h+3.4,0,.35,.28,3.4);kit.box(c-.8,h+5.6,0,.3,.22,2.6)})}
   }
+  start('funnel')
   // Funnels: place : height over the deck : length
   const spec=funnelsOf[o.livery]||funnelsOf.black,tall=Number(o.tall)||L*.075,thick=Number(o.thick)||L*.024,oval=Number(o.oval)
   let height=0
@@ -159,6 +166,7 @@ export function linerModel([L,B],form,extra){
     if(h>8&&year<1950){const [d,n]=smart?[.8,3]:[.84,6];parts.hoop(x3(d),y+h*d,0,r*1.02,r*oval*1.02,.07);for(const s of [1,-1])for(let i=0;i<n;i++){const e=n===6?[-1,-.62,-.22,.22,.62,1][i]:i-1,on=tops.findLast(t=>t.a<=x&&t.b>=x)||{a:-L/2,b:L/2,w:B},q=Math.max(on.a+.3,Math.min(on.b-1,x+e*(r+h*.3))),w=Math.min(B*.42,on.w/2);kit.line([x3(d)+e*r*.7,y+h*d,s*r*oval*Math.sqrt(1-(e*.7)**2)],[q,roof(q)+.1,s*w],rope)}}
   })
   const clear=(x,room=0)=>funnels.every(([p,,l=thick])=>Math.abs(px(Number(p))-x)>l*.5+1.4+room)&&(!bridge||x<bridge.x-bridge.l-room)
+  start('deck')
   // Ventilators, skylights, houses for the lifts and tanks on the uppermost deck
   const hub=lastTop||{a:-L*.25,b:L*.25,w:B*.7,y:0},cowls=Number(o.cowls)
   for(let i=0;i<cowls;i++){const x=mix(hub.a+L*.02,hub.b-L*.06,(i+.5)/cowls);if(!clear(x,.4))continue;for(const s of [1,-1]){const r=Math.min(.85,.28+L*.0017)*(i%3===1?.72:1);parts.cowl(x,roof(x)-.05,s*hub.w*.3,r*.62,r*(i%2?2.6:3.6))}}
@@ -167,12 +175,14 @@ export function linerModel([L,B],form,extra){
     if(k%4===1&&year>1890&&L>150)parts.dome(x,y,1.9,1.5,.9);else if(k%4===3)painted(white,()=>{kit.box(x,y,0,3,1.7,2.2,{cut:.2,lidColour:tint('#d9d2bf')});painted(teak,()=>kit.box(x-1.52,y+.1,.4,.06,1.45,.7),WOOD)});else parts.skylight(x,y,3.4,1.9)
     if(year>1900)for(const s of [1,-1])parts.mushroom(x+1.9,y,s*hub.w*.17,.32,1.1)
   }
+  start('boat')
   // Boats in their davits: number on each side : house they stand on, counted from 1
   const davits=o.davits||(year<1910?'radial':year<1927?'welin':'gravity'),people=[]
   for(const [n,on=tops.length,from=0,to=100] of spots(o.boats)){
     const t=tops[on-1]||{a:px(25),b:px(75),y:null,w:B*.9,breadth:wide},count=Number(n),a=from?px(from):t.a+L*.01,b=to<100?px(to):t.b-L*.035,l=Math.min(9.2,(b-a)/count*.82)
     for(let i=0;i<count;i++){const x=mix(a,b,(i+.5)/count);for(const s of [1,-1])parts.lifeboat(x,t.y??deck(x),s,Math.min(t.breadth(x),wide(x)),l,davits,{colour:o.boat||white});if(i<count-1&&L>120)people.push([x+(b-a)/count/2,t.y??deck(x),Math.min(t.breadth(x),wide(x))-1.2])}
   }
+  start('mast')
   // Masts: place and rig (p pole, y yards with furled sails, q square sails, f fore-and-aft sail) : height over the water
   const heads=[],top=Number(o.mast)||L*.19+8,masts=spots(o.masts),spars=o.spars||(L>150&&free>9?buff:'#a97a43')
   masts.forEach(([word,h=top],i)=>{
@@ -218,6 +228,7 @@ export function linerModel([L,B],form,extra){
   // Stays between the masts; aerials only once ships carried wireless
   const line=heads.toSorted((a,b)=>a[0][0]-b[0][0]),tip=[x1(1),deck(L*.499)+.3,0]
   line.slice(1).forEach(([q,m,sails],i)=>{const [p,n]=line[i];if(year>1901&&!sails){const w=L>150?1.6:.8;painted(spars,()=>{for(const [a,d] of [[p,2.2],[q,-2.2]])kit.spar([a[0]+d,a[1]-.3,-w],[a[0]+d,a[1]-.3,w],.07,.07,4)});for(const z of [-1,-.33,.33,1])kit.line([p[0]+2.2,p[1]-.3,z*w],[q[0]-2.2,q[1]-.3,z*w],wire)}else{kit.line(p,[mix(q[0],m[0],.6),mix(q[1],m[1],.6),0],rope);kit.line(n,[q[0]-.3,roof(q[0])+2,0],rope)}})
+  start('bowsprit')
   if(clipper||o.sprit){
     const out=[tip[0]+L*.055,tip[1]+L*.018,0],r=.16+L*.0012;painted(spars,()=>kit.spar([tip[0]-L*.02,tip[1]-L*.004,0],out,r,r*.55,9));for(const e of [.5,.98])kit.line(out.map((v,j)=>mix(tip[j],v,e)),[x1(.35),stem*.35,0],rope)
     // Knee with gilded scrolls and the figure under the bowsprit
@@ -227,6 +238,7 @@ export function linerModel([L,B],form,extra){
     else if(line.at(-1)?.[2]){const m=line.at(-1)[1],a=[m[0]+.6,m[1]*.97,0],b=[mix(tip[0],out[0],.9),mix(tip[1],out[1],.9)+.3,0],c=[mix(m[0],tip[0],.3),tip[1]+2,B*.16];painted('#efe6cf',()=>kit.sheet(8,10,(u,v)=>{const p=a.map((q,j)=>mix(q,b[j],v)),e=a.map((q,j)=>mix(q,c[j],v)),k=p.map((q,j)=>mix(q,e[j],u));k[2]+=Math.sin(u*Math.PI)*v*B*.08;return k},SAIL),CLOTH);kit.line(a,b,rope)}
   }else if(line.length)kit.line(line.at(-1)[0],tip,rope)
   if(line.length)kit.line(line[0][0],[-L/2+.6,deck(-L*.498)+.5,0],rope)
+  start('paddle')
   // Paddle wheels: place : radius
   for(const [p,r=L*.068] of spots(o.wheels))for(const s of [1,-1]){
     const x=px(Number(p)),z0=wide(x)-.1,w=B*.27,arc=steps(28,t=>[x+r*1.12*Math.cos(t*Math.PI),r*.42+r*.84*Math.sin(t*Math.PI)]),face=z0+w,bare=o.box==='none'
@@ -243,6 +255,7 @@ export function linerModel([L,B],form,extra){
     painted('#8a6a44',()=>{for(let i=1;i<12*round;i++){const a=(i/12-1)*Math.PI,c=[x+r*.88*Math.cos(a),r*.42+r*.81*Math.sin(a)],d=[Math.cos(a)*r*.12,Math.sin(a)*r*.12];kit.face([[c[0]-d[0],c[1]-d[1],s*(z0+w*.08)],[c[0]+d[0],c[1]+d[1],s*(z0+w*.08)],[c[0]+d[0],c[1]+d[1],s*(z0+w*.95)],[c[0]-d[0],c[1]-d[1],s*(z0+w*.95)]])}},WOOD)
     if(!bare)rail(arc.slice(6,-6).map(([u,v])=>[u,v,s*(face-.1)]),{high:.9,rows:2})
   }
+  start('deck')
   if(o.wheels&&o.bridge==='none'){const x=px(parseFloat(o.wheels)),y=Number(spots(o.wheels)[0][1]||L*.068)*1.28;painted(white,()=>kit.box(x,y,0,1.7,.12,wide(x)*2+B*.1));for(const e of [-.8,.8])rail([[x+e,y+.12,-wide(x)-B*.04],[x+e,y+.12,wide(x)+B*.04]],{high:.95});parts.person(x,y+.12,B*.12,0,true)}
   // Hatches with their winches, or companions and a wheel on the small old ships
   const bare=(x,room)=>!tops.some(t=>x>t.a-room&&x<t.b+room)&&masts.every(([p])=>Math.abs(px(parseFloat(p))-x)>room*.6)&&(!o.wheels||L<90||Math.abs(x-px(parseFloat(o.wheels)))>room*2)&&funnels.every(([p])=>Math.abs(px(Number(p))-x)>L*.03)
@@ -251,6 +264,7 @@ export function linerModel([L,B],form,extra){
     else{parts.hatch(x,y,Math.min(6,Math.max(2,l)),B*.24);if(year>1870&&L>90&&!navy)for(const s of [1,-1])parts.winch(x-l*.95,y,s*B*.2,size)}
   }
   if(year<1870||tail<6&&L<100&&L>40){const x=px(7),y=roof(x);painted(teak,()=>{for(const g of [0,.7]){kit.bar(steps(16,t=>[x+g,y+1.05+.72*Math.cos(t*2*Math.PI),.72*Math.sin(t*2*Math.PI)]),.05,5);for(let i=0;i<4;i++){const a=i*Math.PI/4;kit.spar([x+g,y+1.05+.95*Math.cos(a),.95*Math.sin(a)],[x+g,y+1.05-.95*Math.cos(a),-.95*Math.sin(a)],.035,.035,4)}}kit.box(x+.35,y,0,1,.75,.5)},WOOD);parts.person(x+1.2,y,.3,0,true);brass(()=>{kit.tube(x+2.4,0,.22,.22,y,y+1.05,{n:8});kit.ball(x+2.4,y+1.15,0,.22,.2,.22,8)})}
+  start('deck')
   // Forecastle: windlass, chains, capstans, bollards, breakwater, anchors, crane and staff
   const gear=size*(L>200?1.25:1),front=x=>deck(px(x))
   for(const s of [1,-1]){
@@ -263,15 +277,20 @@ export function linerModel([L,B],form,extra){
   }
   if(L>140){const x=px(90),w=wide(x)*.9;painted(o.house||white,()=>{for(const s of [1,-1])kit.face([[x+3.2,deck(x),0],[x-1,deck(x),s*w],[x-1.2,deck(x)+1.05,s*w],[x+3.3,deck(x)+1.15,0]],null,[1,0,0])});painted(spars,()=>{kit.spar([px(96.8),front(96.8),0],[px(96.8),front(96.8)+2.6,0],.16,.12,7);kit.spar([px(96.8),front(96.8)+.5,0],[px(98.7),front(98.7)+2.2,0],.12,.08,6)});kit.line([px(96.8),front(96.8)+2.6,0],[px(98.7),front(98.7)+2.2,0],wire)}
   painted(spars,()=>kit.spar([px(99.4),front(99.4),0],[px(99.4)+.3,front(99.4)+3+L*.008,0],.07,.04,6));brass(()=>{kit.tube(px(95.6),0,.26,.18,front(95.6)+.9,front(95.6)+1.3,{n:8,taper:.6})});metal(()=>{for(const z of [-.32,.32])kit.box(px(95.6),front(95.6),z,.1,1.45,.08);kit.box(px(95.6),front(95.6)+1.4,0,.1,.08,.72)})
+  start('bridge')
   // The docking bridge over the poop of the great liners
   if(L>150&&year>1888&&year<1938&&!navy&&!covered(px(6.5),deck(px(6.5)))){const x=px(6.5),y=deck(x),w=wide(x)*.96;painted(white,()=>{kit.box(x,y+2.3,0,1.8,.12,w*2);for(const s of [1,-1])for(const k of [.2,.6,.95])for(const e of [.7,-.7])kit.spar([x+e,y,s*w*k],[x+e,y+2.3,s*w*k],.07,.07,5)});for(const e of [.85,-.85])rail([[x+e,y+2.42,-w],[x+e,y+2.42,w]]);brass(()=>{for(const z of [-1.2,1.2]){kit.tube(x+.3,z,.11,.11,y+2.4,y+3.4,{n:7});kit.ball(x+.3,y+3.5,z,.18,.18,.12,7)}})}
+  start('crane')
   // Cargo cranes in pairs, the great girders for boats of the Britannic
   for(const [p] of spots(o.cranes)){const x=px(Number(p));for(const s of [1,-1])parts.crane(x,roof(x),s*Math.min(B*.3,wide(x)*.62),8.5,x>0?1:-1)}
   for(const [p,on] of spots(o.gantries)){const x=px(Number(p)),t=tops[on-1];for(const s of [1,-1])parts.gantry(x,t.y,s,t.breadth(x))}
+  start('rudder')
   // Head of the rudder below the counter, and the gangway doors in the side
   if(!cruiser)metal(()=>kit.box(x0(0)-L*.006,-.8,0,L*.014,1.6,.3),tint(o.foot))
+  start('pool')
   // Pools of later ships
   for(const [p,l=9] of spots(o.pools)){const x=px(Number(p)),y=roof(x);painted(white,()=>{const w=B*.3;for(const s of [1,-1]){kit.box(x+s*(l/2+.4),y,0,.8,.5,w);kit.box(x,y,s*(w/2-.4),l,.5,.8)}});metal(()=>kit.box(x,y+.05,0,l,.32,B*.3-1.4),tint('#3f9fb8'));metal(()=>{for(const s of [.3,-.3])kit.bar([[x-l/2+.5,y+.2,s],[x-l/2-.1,y+1.1,s],[x-l/2-.5,y+.5,s]],.04,4)},tint('#c4cacf'));for(const s of [1,-1])for(let k=-2;k<3;k++)parts.deckChair(x+k*1.3,y,s*(B*.15+1.3),s)}
+  start('deck')
   // People and deck chairs
   if(L>40){
     people.forEach(([x,y,z],i)=>{for(const s of [1,-1])if((i+(s>0))%2)parts.person(x+random()-.5,y,s*(z-random()),i+(s>0?3:0),navy)})
@@ -279,9 +298,11 @@ export function linerModel([L,B],form,extra){
     for(let i=0;i<6;i++){const x=px(i<3?86+i*3.3:9+i*2.2);if(!covered(x,deck(x)))parts.person(x,deck(x),(i%2?1:-1)*Math.min(B*.25,wide(x)*.6),i,true)}
     if(year>1890&&t&&L>120&&!navy)for(let x=t.a+6;x<t.b-L*.06;x+=1.15)if(clear(x,1)&&Math.floor(x/9)%2)for(const s of [1,-1])parts.deckChair(x,roof(x),s*(hub.w*.36),s)
   }
+  start('flag')
   // Ensign on its staff
   const flag=o.flag||'britain'
   if(flag!=='none'){const x=-L/2+.5,y=deck(-L*.498),h=2.6+L*.024,w=2+L*.017;painted(white,()=>{kit.spar([x,y,0],[x-h*.2,y+h,0],.05+L*.0002,.04,6);kit.ball(x-h*.2,y+h,0,.12,.1,.12,6)});painted([1,1,1],()=>kit.sheet(14,6,(u,v)=>[x-h*.2-.08-u*w,y+h*.97-v*w*.6-u*u*w*.14,Math.sin(u*6.5)*w*.07*u],ENSIGN),CLOTH)}
+  start('hull')
   // Letters of the name on both bows and across the stern
   const side=sideSheet(),name=(o.name||'').replace(/_/g,' ').toUpperCase(),g=side.getContext('2d')
   const lettered=paintSide(g,{o,L,edge,rim,skirt,foot,high,low,holes,name,ends,year,cruiser})

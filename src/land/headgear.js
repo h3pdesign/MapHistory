@@ -1,4 +1,6 @@
 import {chinStrap,shell} from './bodyParts.js'
+import {named} from '../partMarks.js'
+headgear=named('headgear',headgear)
 
 // Helmets, hats and caps of the soldiers. Heights count from the middle of the head, which measures 0.1 by 0.115 by 0.085 m.
 const steel=['#aeb4b8','metal'],bronze=['#b98a43','metal'],brass=['#d0a545','metal'],black=['#1b1b1d','leather'],hide=['#6d4526','leather']

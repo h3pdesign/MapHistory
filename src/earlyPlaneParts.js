@@ -1,4 +1,9 @@
 import * as T from 'three'
+import {named} from './partMarks.js'
+// The parts that a tap on a model can name
+inline=named('engine',inline);star=named('engine',star);wheel=named('gear',wheel);airscrew=named('airscrew',airscrew);pit=named('cockpit',pit)
+windscreen=named('cockpit',windscreen);person=named('crew',person);stay=named('wires',stay);door=named('door',door);lamps=named('headlamp',lamps)
+radiator=named('radiator',radiator)
 
 // Parts that the early aircraft share: engines, wheels, cockpits, people and fittings. Every function takes the tools (`k`) of src/earlyPlaneModel.js.
 // x counts from the nose to the tail, y up, z to starboard, all in metres. All parts of one material become one mesh, so detail costs few drawing steps.

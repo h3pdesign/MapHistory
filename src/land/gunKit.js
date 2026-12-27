@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {namedAll} from '../partMarks.js'
 
 // Parts that guns of many times share, for the models of the register that are seen from near. Sizes are in metres; x points to the muzzle, y up, z to the right hand.
 export const looks={dark:['#26282a','iron'],steel:['#868b90','metal'],rubber:['#272723','rubber'],black:['#100f0d','iron'],brass:['#b3924a','metal'],copper:['#a8653c','metal'],wood:['#86613b','wood'],leather:['#5a3b24','leather'],rope:['#b9a473','fur'],glass:['#6d8590','metal'],canvas:['#8a8266','cloth']}
@@ -193,5 +194,6 @@ export function gunKit(k,P){
   function panorama([x,y,z],s=1){at([x,y,z],[],()=>{box([0,0,0],[.075,.1,.06],dark);hand([-.02,.0,-.05],.035,'z',{spokes:3,grip:false,s:-1});bar([0,.04,0],[0,.2,0],.024,dark,.022,14);crisp([[.2,.03],[.225,.034],[.24,.034],[.25,.03],[.25,0]],steel,{turn:[0,0,Math.PI/2],n:16});pad([.004,.283,0],[.05,.07,.046],dark,[],.01);box([.031,.288,0],[.004,.034,.03],glass);bar([0,.1,0],[-.085,.115,0],.018,dark,.02,12);bar([-.085,.115,0],[-.1,.117,0],.025,rubber,.027,12)},s)}
   /** A telescope along the barrel. */
   const scope=([x,y,z],l=.42)=>{bar([x,y,z],[x+l,y,z],.024,dark,.03,14);bar([x+l,y,z],[x+l+.002,y,z],.025,glass,.025,14);bar([x-.06,y,z],[x,y,z],.032,rubber,.026,12);for(const f of [.25,.7])box([x+l*f,y-.03,z],[.05,.05,.05],dark)}
-  return {brick,crisp,sheet,circle,rounded,hex,rivets,crown,girder,hand,chain,seat,wheel,bore,barrel,breeches,shell,cased,stand,crate,panorama,scope}
+  namedAll({breech:Object.keys(breeches).join(' ')},breeches)
+  return namedAll({wheel:'wheel',barrel:'barrel',ammo:'shell cased crate',scope:'panorama scope',handwheel:'hand',seat:'seat'},{brick,crisp,sheet,circle,rounded,hex,rivets,crown,girder,hand,chain,seat,wheel,bore,barrel,breeches,shell,cased,stand,crate,panorama,scope})
 }

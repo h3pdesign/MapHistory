@@ -3,6 +3,7 @@
 import {craft} from './steelShip.js'
 import {along} from './uboats.js'
 import {craftFittings,smoothed,blackTone,darkTone,rail,steelTone} from './craftFittings.js'
+import {start} from './partMarks.js'
 const grey=[.145,.155,.16],below=[.07,.074,.078],black=[.03,.032,.034],mix=(a,b,k)=>a+(b-a)*k
 
 craft.uboat=submarine
@@ -48,6 +49,7 @@ function submarine(kit,c,detail){
     const by=high*.05/Math.max(.02,shell(p,Math.max(0,v-.05),s)[1]-shell(p,v+.05,s)[1]),at=(e,w)=>{const o=shell(e,Math.max(0,v+w*by),s);o[2]+=s*.018;o[1]+=.008;return o},low=[at(p,1),at(q,1)]
     face([at(p,-1),at(q,-1),low[1],low[0]],null,[0,.1,s]);if(detail>2)line(...low.map(o=>[o[0],o[1]-.01,o[2]+s*.008]),[.09,.095,.1])
   }})
+  start('rudder')
   // Rudders, hydroplanes and screws under the water
   using({kind:0,colour:below},()=>{
     const stern=X(.067),y=-2.6*depth,w=round&&c.one?.1:B*.21
@@ -56,6 +58,7 @@ function submarine(kit,c,detail){
     for(const s of c.one?[1]:[1,-1]){const z=c.one?0:s*w;box(stern-.6,-3.2*depth,z,1.4,2*depth,.16);spar([X(.16),y,z*.7],[stern+.8,y,z],.13)
       using({colour:[.42,.31,.12]},()=>{for(let k=0;k<3;k++){const a=k/3*2*Math.PI+.4,r=.78;face([[stern+.7,y,z],[stern+.86,y+Math.cos(a-.28)*r,z+Math.sin(a-.28)*r],[stern+.6,y+Math.cos(a+.28)*r,z+Math.sin(a+.28)*r]],null,[1,0,0])}})}
   })
+  start('tower')
   const AFT=Math.PI,sea=[.2,.17,.115]
   const front=X(c.front),y=top(c.front-.05)-.05
   if(round)sail();else tower()
@@ -72,10 +75,12 @@ function submarine(kit,c,detail){
     })
     const roof=u=>[front-u*l,y+high(u)],seam=grey.map(v=>v*.3)
     if(c.step)for(const [u,d] of [[.08,1],[.62,-1]]){
+      start('gun',{cm:2,barrels:2})
       // The turrets with two 2 cm guns: a drum, a rounded roof with sighting hood, slots for the barrels
       const [x,f]=[roof(u)[0],roof(u)[1]-.25];fit.steel(()=>{fit.turned([x,f,0],[x,f+.78,0],[[0,.86],[.5,.86],[.54,.83],[.8,.66],[.95,.36],[1,.01]],26);box(x+d*.16,f+.6,0,.5,.3,.36,.1);for(const z of [.24,-.24]){box(x+d*.62,f+.36,z,.42,.2,.16,.03);fit.turned([x+d*.6,f+.46,z],[x+d*1.95,f+.56,z],[[0,.045],[.5,.032],[.86,.024],[.87,.04],[1,.045]],8)}})
       using({colour:blackTone},()=>box(x+d*.4,f+.72,0,.03,.1,.24))
     }
+    start('tower')
     const at=(u,k,s,out=.02)=>{const [z,a]=cross(u,k);return [front-u*l,y+a,s*(z+out)]}
     for(const s of [1,-1]){for(const k of [.3,.6])for(let i=0;i<14;i++)line(at(.03+i*.065,k,s),at(.03+(i+1)*.065,k,s),seam);for(let u=.1;u<.95;u+=.13)for(let i=0;i<4;i++)line(at(u,i*.2,s),at(u,i*.2+.2,s),seam)
       // Hand rail and rungs on the side
@@ -86,6 +91,7 @@ function submarine(kit,c,detail){
     for(const u of c.step?[.23,.32,.42]:[.3]){const [x,f]=roof(u);fit.steel(()=>{tube(x,0,.43,.38,f-.05,f+.07,{lid:false,n:18});tube(x,0,.37,.32,f-.05,f+.07,{lid:false,n:18})},grey)
       using({kind:4,colour:[.2,.23,.24]},()=>{for(let i=-3;i<3;i++){const p=w=>[x+.42*Math.cos(w*.33),f+.06,.38*Math.sin(w*.33)],a=p(i),b=p(i+1);face([a,b,[b[0]-.05,b[1]+.24,b[2]],[a[0]-.05,a[1]+.24,a[2]]],null,[1,0,0])}})}
     if(c.step){fit.man([roof(.23)[0]-.05,roof(.23)[1]-1.05,0],.25,{pose:'glasses',cap:[.5,.49,.45]});fit.man([roof(.42)[0],roof(.42)[1]-1.05,0],2.7,{pose:'glasses'})}else fit.man([roof(.3)[0]-.05,roof(.3)[1]-1.05,0],.2,{pose:'glasses',cap:[.5,.49,.45]})
+    start('periscope')
     // Periscopes, direction finder, snorkel with its head, and the radar mast of the XXI
     const a=front-l*(c.step?.34:.4),t=y+h*.95
     fit.steel(()=>{
@@ -131,6 +137,7 @@ function submarine(kit,c,detail){
       fit.hatch([front-1.75*k,floor+.05,0],.62,.6,.12,false)
       const crew=garden?[[1.15,.55,.5],[1.35,-.6,-.75],[2.5,.66,2.3],[2.7,-.62,-2.4]]:[[1.1,.42,.4],[2.1,-.4,-2.2]];crew.forEach(([a,z,way],i)=>fit.man([front-a*k,floor+.04,z*k],way,{pose:i===1?'stand':'glasses',cap:i===1?[.52,.51,.47]:undefined}))
     }
+    start('tower')
     // Platforms for the light guns: how far behind the front, half length, half breadth, how much lower, guns
     for(const [back,a,b,down,guns] of garden||[]){
       const x=front-back,f=floor-down,n=detail>2?28:16,open=.76
@@ -153,6 +160,7 @@ function submarine(kit,c,detail){
       if(detail>2)fit.steel(()=>{for(const q of later?[1,-1]:[1])box(x+a*.35,f,q*b*.72,.5,.42,.3,.04)},[.12,.128,.133])
     }
     function half0(a){return along(low,Math.min(a,low.at(-1)[0]))}
+    start('periscope')
     const a=front-2.6*k,b=front-1.75*k
     fit.steel(()=>{
       fit.turned([a,floor-.1,0],[a,rim+1.5,0],[[0,.25],[.5,.23],[.52,.16],[.78,.15],[.79,.085],[.94,.075],[.95,.09],[1,.045]],14);fit.turned([a+.62,floor-.1,0],[a+.62,rim+.85,0],[[0,.2],[.62,.18],[.64,.11],[.8,.1],[.81,.05],[1,.028]],12)
@@ -160,35 +168,44 @@ function submarine(kit,c,detail){
     })
     using({colour:blackTone},()=>box(a+.07,rim+1.36,0,.04,.1,.06))
     if(detail){
+      start('wires')
       // Jumping wires with their insulators, and the saw against nets on its frame at the bow
       const peak=c.saw?[X(.937),top(.937)+1.2,0]:[X(.985),top(.985)+.1,0],stern=garden?garden.at(-1)[0]+garden.at(-1)[1]:3*k,wire=(p,q)=>{line(p,q);if(detail>2){const l=Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2]);using({colour:[.05,.06,.05]},()=>{for(const d of [1.6,2.05,l-1.4])fit.turned(p.map((v,j)=>mix(v,q[j],d/l)),p.map((v,j)=>mix(v,q[j],(d+.24)/l)),[[0,.012],[.25,.055],[.75,.055],[1,.012]],7)})}}
       wire([front-.4*k+.3*k,rim,0],peak);for(const s of [1,-1])wire([front-Math.min(stern,3.2*k),rim-.3,s*.9*k],[X(.055),top(.055)+.15,s*deck(.055)*.7])
       if(c.saw)fit.steel(()=>{spar(peak,[X(.982),top(.982)+.05,0],.06);for(const s of [1,-1])spar(peak,[X(.9),top(.9),s*.35],.045);spar(peak,[X(.934),top(.934),0],.045);using({colour:darkTone},()=>{for(let i=1;i<14;i++){const q=i/14,x=mix(peak[0],X(.982),q),u=mix(peak[1],top(.982),q);face([[x-.11,u+.05,0],[x,u+.24,0],[x+.11,u+.02,0]],null,[0,0,1])}})},grey)
     }
   }
+  start('mast')
   if(c.points.ensign){const [a,b]=c.points.ensign;using({colour:grey},()=>spar([a,b-2.75,0],[a,b+.6,0],.035,.03,5))}
+  start('gun')
   // Guns on deck: place, length of the barrel, 1 forward or -1 aft
   // Drawn as if they pointed ahead; the shader of src/steelShip.js turns them.
   for(const [p,reach,back] of c.guns||[]){const x=X(p),f=top(p);using({mount:[x,0,back?Math.PI:0,2.5]},()=>fit.deckGun([x,f,0],reach,draw=>using({kick:reach>3?45:20},draw),{big:reach>4.4}))}
+  start('mines')
   // Mine shafts under round lids, those before the tower in a raised casing
   if(c.casing){const [from,to,w,h]=c.casing,a=X(from),b=X(to),low=(x,z)=>[x,top(x/L+.5)-.05,z],up=(x,z)=>[x,top(x/L+.5)+h,z];using({kind:0,colour:grey},()=>{for(const s of [1,-1])face([low(a,s*w),low(b,s*w),up(b-.4,s*w*.9),up(a+1.6,s*w*.9)],null,[0,0,s]);face([low(a,-w),low(a,w),up(a+1.6,w*.9),up(a+1.6,-w*.9)],null,[-.3,1,0]);face([low(b,-w),low(b,w),up(b-.4,w*.9),up(b-.4,-w*.9)],null,[1,0,0]);face([up(a+1.6,-w*.9),up(a+1.6,w*.9),up(b-.4,w*.9),up(b-.4,-w*.9)],null,[0,1,0])})}
   if(detail)using({colour:[.09,.095,.1]},()=>{for(const [from,to,count,out] of c.shafts||[])for(let i=0;i<count;i++)for(const s of out?[1,-1]:[1]){const p=mix(from,to,count>1?i/(count-1):0);tube(X(p),s*out*deck(p),.5,.5,top(p)-.02+(out?0:c.casing?.[3]||0),top(p)+.05+(out?0:c.casing?.[3]||0),{n:14})}})
   if(!detail)return
+  start('deck')
   // Hatches, lids over the torpedoes in the deck, bollards, chocks, anchor, mooring gear and the staff at the stern
   const clear=p=>!(c.guns||[]).some(([g])=>Math.abs(X(p)-X(g))<1.6)&&!(c.shafts||[]).some(([a,b])=>p>a-.02&&p<b+.02)&&(X(p)>front+1||X(p)<front-(round?c.tower[0]:garden0()))
   function garden0(){return c.garden?c.garden.at(-1)[0]+c.garden.at(-1)[1]+.8:4.4}
   for(const p of [.17,.3,.715,.79])if(clear(p))fit.lid([X(p),top(p),0],1.6,Math.min(.95,deck(p)*1.3),round?[.12,.127,.13]:undefined)
   if(detail>2){
     for(const [p,l,w,z] of [[.24,2.3,.7,0],[.76,2.6,.7,0],[.66,.7,.5,.4],[.345,.7,.5,-.4],[.84,.8,.5,0],[.13,.8,.5,0]])if(clear(p)&&Math.abs(z)+w/2<deck(p))fit.lid([X(p),top(p),z],l,w,round?[.12,.127,.13]:undefined)
+    start('capstan')
     // Capstan and a mushroom ventilator, the towing eye and the listening gear on the fore deck
     using({kind:0,colour:darkTone},()=>{const p=.905,x=X(p),f=top(p);fit.turned([x,f,0],[x,f+.42,0],[[0,.24],[.1,.2],[.3,.13],[.65,.12],[.85,.2],[1,.18]],14);face([[x+.3,f+.02,.3],[x+.3,f+.02,-.3],[x-.3,f+.02,-.3],[x-.3,f+.02,.3]],null,[0,1,0]);const e=X(.992),h=top(.99);fit.hoop([e,h+.13,0],[.13,0,0],[0,.13,0],.03,14,5)})
     if(!round&&!c.small2)fit.steel(()=>{const x=X(.872),f=top(.872);fit.turned([x,f,0],[x,f+.55,0],[[0,.2],[.1,.12],[1,.1]],10);spar([x,f+.6,-.42],[x,f+.6,.42],.085,.085,10)})
+    start('deck')
     // A low rail beside the tower on both sides
     if(!round&&c.garden)for(const s of [1,-1]){const list=[];for(let x=front-1;x>front-6.5;x-=1.1){const p=x/L+.5;list.push([x,top(p),s*(deck(p)-.1)])}fit.railing(list,{heights:[.45,.9],step:2.2})}
   }
   for(const p of [.075,.2,.86])for(const s of [1,-1])fit.bollards([X(p),top(p),s*deck(p)*.68],Math.min(1,deck(p)));for(const p of [.055,.15,.955])for(const s of [1,-1])fit.chock([X(p),top(p),s*(deck(p)-.08)],.8)
+  start('anchor')
   if(!c.small2){const a=shell(.945,.12,1);using({colour:blackTone},()=>box(a[0],a[1]-.42,a[2]-.04,1.15,.78,.1,.12));fit.anchor([a[0]+.1,a[1]+.02,a[2]+.04],.62)}
   fit.steel(()=>spar([X(.058),top(.058),0],[X(.058)-.5,top(.058)+2,0],.035,.022,6),rail);using({kind:5,colour:[.5,.5,.45]},()=>fit.ball([X(.045),top(.045)+.1,0],.06,7))
+  start('snorkel')
   if(c.snorkel)fit.steel(()=>{
     // The mast lies in its cradle along the port side of the deck, hinged beside the tower.
     const a=[front+.6,top(.62)+.24,-deck(.6)*.62],b=[front+7.6,top(.7)+.24,-deck(.7)*.58];fit.turned(a,b,[[0,.19],[.98,.17],[1,.14]],12);fit.turned([b[0]-.15,b[1],b[2]],[b[0]+.55,b[1],b[2]],[[0,.18],[.1,.27],[.6,.28],[.8,.2],[1,.03]],14);fit.ball([a[0],a[1],a[2]],.27,10);spar([a[0]-.05,a[1]-.3,a[2]-.24],[a[0]-.05,a[1]-.3,a[2]+.24],.12,.12,8)

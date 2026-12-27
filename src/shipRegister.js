@@ -13,7 +13,7 @@ import {ordnance,ordnanceOf} from './land/ordnance.js'
 import {airFacts,airshipModels,planeModels} from './airRegister.js'
 import {carFacts,carModels} from './cars/data.js'
 import {trainFacts,trainModels} from './trains/data.js'
-import {bands,gunBadge,gunBand} from './shipGuns.js'
+import {bands,gunBadge,gunBand,gunWords} from './shipGuns.js'
 import {modelTools} from './modelTools.js'
 import {driveOf} from './motors.js'
 import {wonderGroups,wonderLinks,wonderName,wonderSources,wonderText,wonders} from './wonderWeapons.js'
@@ -231,20 +231,6 @@ export function createShips(leave){
     const loss=split?[t('killed','Tote'),t('wounded','Verwundete')].map((w,i)=>split[i]==null?'':`${number(split[i])} ${w}`).filter(Boolean).join(', '):Array.isArray(losses)?t(...losses):losses?t(`${number(losses)} casualties`,`${number(losses)} Verluste`):''
     return make('li','',place,fate&&make('p','',t(...fate)+(/[.!?]$/.test(t(...fate))?'':'.')),make('small','',[leader&&t(...leader),guns?men?t(`about ${number(guns)} men`,`etwa ${number(guns)} Mann`):t(`${number(guns)} guns`,`${number(guns)} Kanonen`):'',loss].filter(Boolean).join(' · ')),make('div','shipLinks',...where))
   }
-  const countWords=[['one','einem'],['two','zwei'],['three','drei'],['four','vier'],['five','fünf'],['six','sechs'],['seven','sieben'],['eight','acht'],['nine','neun'],['ten','zehn']],turretWords=[,['single','Einzel'],['twin','Doppel'],['triple','Drillings'],['quadruple','Vierlings']]
-  const places={c:['in casemates in the ship’s side','in Kasematten an der Seite'],s:['on single mounts','auf Einzellafetten'],aa:['against aircraft','gegen Flugzeuge'],lower:['on the lower gun deck','im unteren Batteriedeck'],spar:['on the fourth gun deck','im vierten Batteriedeck'],middle:['on the middle gun deck','im mittleren Batteriedeck'],upper:['on the upper gun deck','im oberen Batteriedeck'],main:['on the gun deck','im Batteriedeck'],ends:['on quarterdeck and forecastle','auf Achterdeck und Back']}
-  // One line of the armament, such as "8x38cm 4t2". The format is explained in data/ship-guns.txt.
-  function gun(text){
-    const planes=/^(~?)(\d+) planes$/.exec(text)
-    if(planes)return [(planes[1]?t('about ','etwa '):'')+planes[2],t('aircraft','Flugzeuge'),'']
-    if(text==='ram')return ['1',t('ram','Rammsporn'),t('under water at the bow','unter Wasser am Bug')]
-    const [,n,size,unit,place='']=/^(\d+|\?)x([\d./]+)(in|cm|mm|pdr|livre|libra)(?: (.+))?$/.exec(text),cm=number(Math.round(size*(unit==='in'?25.4:unit==='cm'?10:1))/10)
-    const what=place==='tt'?t('torpedo tube','Torpedorohr'):t('gun','Geschütz')
-    const shot=(size,de)=>size.split('/').map((n,i,all)=>n+(i<all.length-1?'-':(de?'-Pfünder':'-pounder'))).join(', ').replace(/, (?=[^,]*$)/,de?' und ':' and ')
-    const calibre=unit==='libra'?t(shot(size)+', Spanish weight',shot(size,1)+', spanisches Gewicht'):size.includes('/')?t(shot(size),shot(size,1)):unit==='pdr'?t(`${size}-pounder`,`${size}-Pfünder`):unit==='livre'?t(`${size}-pounder, French weight`,`${size}-Pfünder, französisches Gewicht`):unit==='in'?t(`${size}-inch ${what} (${cm} cm)`,`${what} ${cm} cm (${number(+size)} Zoll)`):t(`${unit==='mm'?size+' mm':cm+' cm'} ${what}`,`${what} ${unit==='mm'?size+' mm':cm+' cm'}`)
-    const turrets=/^\d+t\d/.test(place)&&place.split('+').map(p=>{const [a,b]=p.split('t');return t(`${countWords[a-1][0]} ${turretWords[b][0]} turret${a>1?'s':''}`,`${countWords[a-1][1]} ${turretWords[b][1]}${a>1?'türmen':'turm'}`)}).join(t(' and ',' und '))
-    return [n==='?'?'':n,calibre+(n==='?'?t(', number not known',', Zahl nicht bekannt'):''),turrets?t('in ','in ')+turrets:places[place]?t(...places[place]):'']
-  }
   function gunSection(arms,count){
     const notes=[]
     if(count)notes.push(t(`${number(count)} ${count===1?'gun':'guns'} in all, by the sources of the battle.`,`Insgesamt ${number(count)} ${count===1?'Kanone':'Kanonen'}, nach den Quellen der Schlacht.`))
@@ -252,7 +238,7 @@ export function createShips(leave){
     else if(arms.u)notes.push(t('This is the usual armament of ships of this navy with so many guns, not a list for this very ship.','Das ist die übliche Bewaffnung von Schiffen dieser Marine mit so vielen Kanonen, keine Liste genau dieses Schiffs.'))
     else notes.push(t(`As in ${arms.y}.`,`Stand ${arms.y}.`))
     if(arms)notes.push(arms.s?t('Source: ','Quelle: '):t('Not yet compared with a source.','Noch nicht mit einer Quelle verglichen.'))
-    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gun(w);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
+    return section(t('Guns','Bewaffnung'),arms&&make('ul','shipGuns',...arms.w.map(w=>{const [n,what,where]=gunWords(w,t,number);return make('li','',make('b','',n+(/^\d+$/.test(n)&&w!=='ram'&&!/planes/.test(w)?' ×':'')),make('span','',what,where&&make('small','',where)))})),make('p','',notes.join(' '),arms?.s&&outward(arms.s[0],arms.s[1])))
   }
   const section=(title,...parts)=>make('section','',make('h3','',title),...parts)
   /** The guns with their number in large figures, and a dot in the colour of the calibre for each of them, deck by deck. */

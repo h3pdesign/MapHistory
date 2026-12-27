@@ -1,5 +1,6 @@
 // Fittings of submarines and small warships for the models of src/uboats.js and src/smallCraft.js: turned and bent parts, rails, light guns, deck guns,
 // hatches, bollards, anchors, life buoys and men. All of them are drawn with the tools of build() in src/steelShip.js, in metres; +x points to the bow.
+import {named,namedAll} from './partMarks.js'
 const mix=(a,b,k)=>a+(b-a)*k,sub=(a,b)=>a.map((v,i)=>v-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const unit=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)}
 export const steelTone=[.13,.137,.142],darkTone=[.045,.048,.052],blackTone=[.018,.019,.021],rubber=[.03,.031,.033],brass=[.42,.31,.12],rail=[.2,.21,.22]
@@ -190,5 +191,6 @@ export function craftFittings(kit){
     else if(name==='singapore'){patch(red,0,1,0,.5);patch(white,0,1,.5,1);shape(white,Array.from({length:16},(_,i)=>[.16+.16*Math.cos(i*Math.PI/8)*h/w,.25+.16*Math.sin(i*Math.PI/8)]),.012);shape(red,Array.from({length:16},(_,i)=>[.2+.15*Math.cos(i*Math.PI/8)*h/w,.25+.15*Math.sin(i*Math.PI/8)]),.016)}
     else{stripes();patch(blue,0,.42,0,.54,.012);for(let j=0;j<5;j++)for(let i=0;i<6;i++)star(.035+i*.07,.055+j*.108,.03,white,.02)}
   }
-  return {sheet,banner,steel,turned,ball,pipe,hoop,swept,railing,ladder,bollards,chock,hatch,lid,anchor,buoy,man,gun20,gun37,deckGun}
+  return namedAll({flag:'banner',rail:'railing',ladder:'ladder',bollard:'bollards chock',hatch:'hatch lid',anchor:'anchor',buoy:'buoy',crew:'man'},{sheet,banner,steel,turned,ball,pipe,hoop,swept,railing,ladder,bollards,chock,hatch,lid,anchor,buoy,man,
+    gun20:named('gun',gun20,()=>({cm:2})),gun37:named('gun',gun37,()=>({cm:3.7})),deckGun:named('gun',deckGun)})
 }
