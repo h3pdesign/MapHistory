@@ -11,15 +11,3 @@ export const startScience=[
   ['1938 A fish from the time of the dinosaurs','a-fish-from-the-time-of-the-dinosaurs',['1938','1938'],'Coelacanth','Quastenflosser'],
   ['2019 The first picture of a black hole','the-first-picture-of-a-black-hole',['2019','2019'],'A black hole','Ein Schwarzes Loch']
 ]
-// The fields as in src/scienceData.js, with their light colour for the dark card: id, English and German name, colour.
-export const startFields=[
-  ['plants','Plants','Pflanzen','#86e05a'],
-  ['animals','Animals','Tiere','#f28c38'],
-  ['medicine','Medicine','Medizin','#f4537c'],
-  ['astronomy','Astronomy','Astronomie','#9a78fa'],
-  ['mathematics','Mathematics','Mathematik','#e25cc4'],
-  ['physics','Physics','Physik','#3ea6fa'],
-  ['chemistry','Chemistry','Chemie','#dcc634'],
-  ['earth','The Earth','Die Erde','#34e2c6'],
-  ['technology','Technology','Technik','#98a8b5']
-]
