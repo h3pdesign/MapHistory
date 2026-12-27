@@ -36,6 +36,7 @@ export const soil={uGrass:'#686f4a',uDry:'#958c6c',uSoil:'#85725a',uRock:'#98907
 
 /** Changes a Lambert material: paint gives the colour, `lit` how much light from the sky it gets, `bend` tilts the normal. */
 function painted(uniforms,{head='',varyings='',vertex='',paint,room=false}){
+  const mist=uniforms.uFade
   const material=new T.MeshLambertMaterial({color:'#fff'})
   material.onBeforeCompile=s=>{
     Object.assign(s.uniforms,uniforms)
@@ -45,8 +46,10 @@ function painted(uniforms,{head='',varyings='',vertex='',paint,room=false}){
       .replace('#include <color_fragment>',`vec3 face=normalize(vFace),bend=vec3(0.);float air=${room?'.62':'open(vAt,face)'};${paint}\ndiffuseColor.rgb=ink;`)
       .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>\nnormal=normalize(normal+(viewMatrix*vec4(bend,0.)).xyz);`)
       .replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=air;reflectedLight.directDiffuse*=mix(.8,1.,air);')
+    // A castle with `fade` melts into the colour of the horizon between two distances from its middle.
+    if(mist)s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec2 uFade;').replace('#include <fog_fragment>','#include <fog_fragment>\n#ifdef USE_FOG\ngl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,smoothstep(uFade.x,uFade.y,length(vAt.xz)));\n#endif')
   }
-  material.customProgramCacheKey=()=>paint.length+(room?'r':'')
+  material.customProgramCacheKey=()=>paint.length+(room?'r':'')+(mist?'f':'')
   return material
 }
 export const masonry=`
@@ -85,6 +88,15 @@ else if(kind==13.){ink=vec3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(vec3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(vec2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
+else if(kind==17.){
+  // The front of a town house: u counts its bays, v its floors.
+  vec2 c=fract(vWall),cell=floor(vWall);float a=max(wide,.012),low=step(vWall.y,1.),tone=hash(cell+vInk.xy*40.);
+  vec2 q=abs(c-vec2(.5,mix(.5,.47,low)))-mix(vec2(.19,.27),vec2(.23,.33),low);float d=max(q.x,q.y),there=step(0.,vWall.y)*(1.-smoothstep(.3,.9,wide));
+  ink*=.84+.18*big+.14*mid;ink*=1.-(1.-smoothstep(.03,.03+a,c.y))*.14*there;ink=mix(ink,ink*.72,1.-smoothstep(0.,.22,vWall.y));
+  float frame=1.-smoothstep(.035,.035+a,d),pane=1.-smoothstep(-a*.5,a*.5,d),bar=1.-smoothstep(.012,.012+a,min(abs(c.x-.5),abs(c.y-.6)));
+  ink=mix(ink,vec3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(vec3(.035,.045,.055),vec3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,vec3(.62,.6,.54),pane*bar*there*.75);
+  ink*=1.-smoothstep(.3,.9,wide)*.22;
+}
 else if(kind==16.){float w=cloud(vAt.xz*1.3);bend+=vec3(w-.5,0.,soft(vAt.zx*1.7)-.5)*.35;ink*=.75+.5*w;}
 `
 export const land=`
@@ -145,7 +157,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1.5,1,30000),air=castle.air||['#8fb4d6','#dfe3dd']
   scene.fog=new T.FogExp2(air[1],castle.haze||.000115)
   const heights=new T.WebGLRenderTarget(MAP,MAP,{type:T.HalfFloatType,format:T.RedFormat,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter,generateMipmaps:true})
-  const field=castle.field||[0,0,reach*2,reach*2],uniforms={uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({...soil,...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null}}
+  const field=castle.field||[0,0,reach*2,reach*2],uniforms={uHeights:{value:heights.texture},uField:{value:new T.Vector4(...field)},uAir:{value:1},...Object.fromEntries(Object.entries({...soil,...castle.soil}).map(([n,c])=>[n,{value:new T.Color(c)}])),uFields:{value:castle.fields??1},uAround:{value:around?SIDE:0},uPlan:{value:null},...castle.fade&&{uFade:{value:new T.Vector2(...castle.fade)}}}
   const keep=[],own=x=>{keep.push(x);return x}
   if(around){const t=own(new T.CanvasTexture(plan(around,small?1024:2048)));t.anisotropy=8;uniforms.uPlan.value=t}
 
@@ -220,8 +232,15 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   scene.add(field_)
   if(castle.sea){
     const g=own(new T.BufferGeometry()),r=12700;g.setAttribute('position',new T.Float32BufferAttribute([-r,castle.sea.y,-r,-r,castle.sea.y,r,r,castle.sea.y,r,r,castle.sea.y,-r],3));g.setAttribute('normal',new T.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));g.setIndex([0,1,2,0,2,3])
-    const water=own(painted(uniforms,{paint:`float w=cloud(vAt.xz*.35),l=cloud(vAt.xz*.02);vec3 ink=uTree*(.8+.4*l);bend+=vec3(soft(vAt.xz*.9)-.5,0.,soft(vAt.zx*1.1+3.)-.5)*.16*(1.-smoothstep(60.,700.,length(vAt-cameraPosition)));float glance=pow(1.-max(dot(normalize(cameraPosition-vAt),vec3(0.,1.,0.)),0.),4.);ink=mix(ink,vec3(.55,.66,.74),glance*.8+w*.05);`}))
-    water.onBeforeCompile=(old=>s=>{old(s);s.uniforms.uTree={value:new T.Color(castle.sea.ink||'#3f6470')};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uTree;')})(water.onBeforeCompile);water.customProgramCacheKey=()=>'sea'
+    const water=own(painted(uniforms,{paint:`float d=length(vAt-cameraPosition),calm=1.-smoothstep(120.,900.,d);vec3 eye=normalize(cameraPosition-vAt);
+// Long swell, short waves and ripples; the far ones lie flat, so that nothing flickers.
+vec2 p=vAt.xz,s=p*.045+cloud(p*.012)*2.;float swell=soft(s*vec2(1.,2.2)),chop=soft(p*vec2(.32,.62)+swell*2.),fine_=cloud(p*1.4+chop);
+vec3 up=normalize(vec3((swell-.5)*.05+(chop-.5)*.16*calm+(fine_-.5)*.2*(1.-smoothstep(30.,220.,d)),1.,(soft(s.yx+5.)-.5)*.05+(soft(p.yx*vec2(.4,.55)+9.)-.5)*.16*calm+(soft(p*2.3+3.)-.5)*.14*(1.-smoothstep(30.,220.,d))));
+vec3 ink=uTree*(.8+.16*cloud(p*.006)+.22*(swell-.5)+.3*(chop-.5)*calm);
+float glance=.04+.96*pow(1.-max(dot(eye,up),0.),4.5);vec3 back=reflect(-eye,up);
+ink=mix(ink,mix(vec3(.6,.68,.74),vec3(.3,.44,.6),clamp(back.y*1.6,0.,1.)),min(.85,glance));
+float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.9,.72)*(pow(glow,40.)*.09+pow(glow,260.)*near_*smoothstep(.5,.8,soft(p*3.1))*1.2);bend+=up-vec3(0.,1.,0.);`}))
+    water.onBeforeCompile=(old=>s=>{old(s);s.uniforms.uTree={value:new T.Color(castle.sea.ink||'#3f6470')};s.uniforms.uSun={value:way};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uTree,uSun;')})(water.onBeforeCompile);water.customProgramCacheKey=()=>'sea'+(castle.fade?'f':'')
     const mesh=new T.Mesh(g,water);mesh.receiveShadow=true;mesh.frustumCulled=false;mesh.userData.sea=true;scene.add(mesh);field_.userData.sea=mesh
   }
   const depth=new T.Mesh(sheet,own(new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,depthFunc:T.AlwaysDepth}))),wipe=new T.Mesh(sheet,own(new T.ShaderMaterial({colorWrite:false,side:T.DoubleSide,depthFunc:T.AlwaysDepth,vertexShader:'void main(){gl_Position=vec4(sign(position.xy),1.,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(0.);}'})))
@@ -317,7 +336,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   }
   function paint(){
     const t=controls.target;t.x=Math.max(-900,Math.min(900,t.x));t.z=Math.max(-900,Math.min(900,t.z))
-    const low=ground(camera.position.x,camera.position.z)+1.7;if(camera.position.y<low)camera.position.y=low
+    const low=Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
     const far=camera.position.distanceTo(t);camera.near=Math.max(.3,Math.min(8,far*.03));camera.updateProjectionMatrix();camera.lookAt(t)
     // From behind the cut there is nothing to fill.
     if(section)cutting.visible=clip.distanceToPoint(camera.position)<0
