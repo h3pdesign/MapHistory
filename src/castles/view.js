@@ -337,7 +337,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
     restore([p,t]){flight=null;camera.position.fromArray(p);controls.target.fromArray(t);controls.update();ask()},
     /** Only the castle above the height `foot`, without land and sky, for its picture on the map. */
     bare(foot){
-      paint();field_.visible=dome.visible=false;scene.fog=null;renderer.setClearColor(0,0)
+      paint();field_.visible=dome.visible=false;if(field_.userData.sea)field_.userData.sea.visible=false;scene.fog=null;renderer.setClearColor(0,0)
       for(const m of meshes)if(m.userData.loose)m.visible=false
       stone.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),-foot)];stone.side=T.DoubleSide;stone.needsUpdate=true
       renderer.render(scene,camera)
