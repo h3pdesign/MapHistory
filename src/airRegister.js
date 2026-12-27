@@ -42,7 +42,7 @@ export const planeModels=[
     land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),look:german(measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
   ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:'2n',type,picture:`./models/plane-${id}.webp`,
     land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),look:german(id in drawings?measured[otherVersion.includes(id)?2:drawings[id]?0:1]:naval,c,f.since),links:[]}}})
-].map(p=>({...p,s:true,l:p.land.facts.length}))
+].map(p=>({...p,s:true,l:p.land.facts.length,b:p.land.facts.b}))
 /** The airships of public/zeppelins/zeppelins.json. */
 export const airshipModels=({ships:list,flights})=>list.map(s=>({id:'air-'+s.id,n:s.n[0]===s.no?s.n:s.n.map(n=>`${n} (${s.no})`),c:'germany',k:'airship',y:+s.a.slice(0,4),z:+(s.z||'').slice(0,4)||undefined,a:s.g==='war'?'ž1':'ž',s:true,l:s.size[0],type:s.t,picture:`./zeppelins/ships/${s.id}.webp`,
   land:{air:true,facts:{length:s.size[0],wide:s.size[1],gas:s.size[2],engine:s.engines,speed:s.v,aboard:s.people},text:s.p,sources:named([s.src]),look:german(ships,'germany',+s.a.slice(0,4)),

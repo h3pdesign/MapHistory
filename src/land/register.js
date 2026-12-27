@@ -7,7 +7,7 @@ import {eventNames} from './eventNames.js'
 
 export const landPicture=id=>`./army/models/${id}.webp`
 /** Tanks, field guns and units in the shape of public/ships/index.json, for the register and the overview of all models. land holds the rest of their page. */
-export const landModels=[...tanks,...moreTankFacts,...[...cannons,...moreGuns].sort((a,b)=>a.y-b.y),...units].map(x=>({id:x.id,n:x.n,c:x.c,k:x.k,y:x.y,z:x.z,a:x.a,s:true,l:x.k==='tank'?x.facts.size?.[0]:undefined,type:x.type||x.facts.role||['Field gun','Feldgeschütz'],
+export const landModels=[...tanks,...moreTankFacts,...[...cannons,...moreGuns].sort((a,b)=>a.y-b.y),...units].map(x=>({id:x.id,n:x.n,c:x.c,k:x.k,y:x.y,z:x.z,a:x.a,b:x.b,s:true,l:x.k==='tank'?x.facts.size?.[0]:undefined,type:x.type||x.facts.role||['Field gun','Feldgeschütz'],
   land:{facts:x.facts,text:x.text,events:x.events,battles:x.battles,sources:x.see.map(key=>sources[key]),german:Object.fromEntries((x.events||[]).map(e=>[e,eventNames[e]]))}}))
 
 /** The facts as rows of a name and a text. t picks the language, number writes a number in it. */
