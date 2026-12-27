@@ -6,6 +6,7 @@ import {atlanticGuns} from '../../atlanticClasses.js'
 import {germanGuns,germanTurrets} from '../../panzerschiffe.js'
 import {scharnhorst} from '../../scharnhorst.js'
 import {steelDraw} from '../steel/draw.js'
+import {profile} from './profile.js'
 
 const N=f=>f+2.7,H=99,at=list=>list.map(([f,z])=>[N(f),z])
 const cuts=[
@@ -73,7 +74,7 @@ const platforms=[line([-2.1,12.3],[20,11.8],[32,Q],[180,Q],[207,12.2],[217.5,12.
   ...[[74,78.5],[101.5,106.7]].flatMap(([a,b])=>[line([a,U],[b,U]),line([a,M],[b,M])])]
 const wall=(base,lean,to,list)=>({at:base,lean,to,list:at(list)})
 const pit=(gun,name,up)=>({gun,name,r:5.2,wall:.35,stalk:1.7,floors:[up,Q,A],foot:M,shells:[M],charges:[U]})
-export const ship={model:scharnhorst,name:'Scharnhorst',water:9.91,base:8.67,height:56,at:N(97),gunTypes:{...atlanticGuns,...germanGuns},turrets:germanTurrets,ids:{t28p:'turret',k15b:'second',k15p:'second',k10:'flak',k37:'light'},
+export const ship={model:scharnhorst,profile,name:'Scharnhorst',water:9.91,base:8.67,height:56,at:N(97),gunTypes:{...atlanticGuns,...germanGuns},turrets:germanTurrets,ids:{t28p:'turret',k15b:'second',k15p:'second',k10:'flak',k37:'light'},
   bottom:'#7a3f38',stern:at([[-2.7,14.9],[-2.5,13.95],[-2.1,12.3],[-1.55,10.8],[-.8,9.55],[0,8.8],[1.55,7.85],[3.75,7.1],[6,6.7],[8.5,6.25],[10.5,6.2],[14.4,5.9],[17,5.7],[17.9,5.4],[18.4,4.7],[18.7,3.2],[18.8,1.7],[21.3,1.6],[23.5,1.55],[24.8,1.1],[26.7,0]]),stem:at([[225.1,0],[225.6,6],[226.1,9.5],[227.6,12],[229.7,15],[232.2,17.5]]),cuts,
   asPlanned:true,tank:[N(54.4),N(139.2),1.75],holds,platforms,bulkheadTop:Q,abreast:2,bulkheads:[...[32,40.8,54.4,62,74,78.5,90.5,101.5,106.7,117.9,128.9,139.2,149,154,166,171.1,185.7].map(N),...[10.5,21.4,196.5,207,217.5].map(f=>[N(f),D-.1])],
   sections:[-2.7,21.4,32,40.8,54.4,62,74,78.5,90.5,101.5,106.7,117.9,128.9,139.2,149,154,166,171.1,185.7,196.5,207,226].map((a,i,q)=>[N(a),N(q[i+1]),['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'][i]]).slice(0,-1),
@@ -90,7 +91,7 @@ export const ship={model:scharnhorst,name:'Scharnhorst',water:9.91,base:8.67,hei
   screws:[{x:N(17.3),y:0,z:2.4,r:2.4,blades:3,shaft:10,rise:.2},{x:N(17.3),y:5.8,z:3.4,r:2.4,blades:3,shaft:16,rise:.1}],rudders:[{x:N(8.5),x2:N(14.4),y:2.4,z:2.4,z2:6.3,side:at([[8.5,6.2],[14.4,5.9],[13.7,2.4],[9.3,2.4]])}],keels:[N(70),N(160),1.9],
   zones:[['conning',N(135),N(144.7),21.5,26.5,0],['bridge',N(121),N(149.5),16.5,27,3],['tower',N(120.5),N(134.5),21,40],['secondCon',N(63),N(69.6),18.7,22],['directors',N(123),N(127),21,28,1.3],['directors',N(102),N(106),16,24,1.3],['platforms',N(99.5),N(110),26.5,30],['hangar',N(77),N(94.4),16.6,23.5]],
   aerials:[[[N(75.6),51],[N(125.7),45]],[[N(125.7),44],[N(225),18.5]],[[N(75.6),50],[N(0),16]]],
-  rails:[[1,N(38)],[N(182),232]],ports:{rows:[[N(3),N(29),1.5,2.1],[N(34),N(150),1.6,2.3],[N(3),N(29),3.9,2.3]],r:.17},anchor:[[N(216),14.6]],man:N(26),capstans:[[N(26.7),2.8],[N(194.3),2.7,N(213)]],hatches:[[N(20),0],[N(35),0],[N(152),6],[N(188),0],[N(203),0]],
+  rails:[[1,N(38)],[N(182),232]],ports:{rows:[[N(3),N(29),1.5,2.1],[N(34),N(150),1.6,2.3],[N(3),N(29),3.9,2.3]],r:.17},anchor:[[N(216),14.3]],man:N(26),capstans:[[N(26.7),2.8],[N(194.3),2.7,N(213)]],hatches:[[N(20),0],[N(35),0],[N(152),6],[N(188),0],[N(203),0]],
   strutId:(x,z)=>x>N(108)&&x<N(122)&&z<31?'crane':x>N(72)&&x<N(85)&&z<18?'crane':'masts',
   tones:{water:'#cfe0e6',trim:'#f4f2ea',switches:'#dbe2cf',command:'#cfd8dc',control:'#cfd8dc',cold:'#d7e6ea',generator:'#b9c9a8',evaporators:'#cfd8dc',auxiliary:'#cfd8dc',pumps:'#cfd8dc',steering:'#cfd8dc',shafts:'#e6e3da'},levels:null}
 const row=(id,y,y2,...list)=>list.map(([a,b,name])=>[id,N(a),N(b),y,y2,name]),w=(id,a,b,y,y2,name)=>[id,N(a),N(b),y,y2,name],both=(id,a,b,y,y2,name)=>[w(id,a,b,y,y2,name),w(id,a,b,-y2,-y,name)]

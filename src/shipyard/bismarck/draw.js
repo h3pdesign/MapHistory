@@ -1,6 +1,7 @@
 import {part,line,area,many,box,ring,words,clip,sheet,span,arc,areas,square,n,INK,FINE} from '../../resolution/pen.js'
 import {given,water,deck,deckHalf,waterHalf,half,keel,profile,levels,sections,sectionAt,roman,torpedo,camber,lineAt} from './plan.js'
-import {HULL,SIDE,PALE,DIM,RED,BOOT,TEAK,GLASS,GUN,BLUE,OIL,HEAT,ROOM,PAPER,SHELL,RADIO,thin,mirror,bar,man,scale,boat,plane,lamp,railing,breadth,drum,propeller,fills,furnish,label,shade,ruler} from '../steel/parts.js'
+import {HULL,SIDE,PALE,DIM,RED,BOOT,TEAK,GLASS,GUN,BLUE,OIL,HEAT,ROOM,PAPER,SHELL,RADIO,mirror,bar,man,scale,plane,lamp,breadth,propeller,fills,furnish,label,shade,ruler} from '../steel/parts.js'
+import {upper} from './profile.js'
 import {barbette,catapult,crane,directors,finders,funnel,heavy,holds,houses,lamps,light,main,medium,plans,roofs,second,turretRoof,turretSide,turretTop} from './yard.js'
 
 /** The sheets of the Bismarck. Ten units are one metre. x is the frame, the bow lies on the right. */
@@ -15,49 +16,6 @@ const turret38=(x,z,s)=>{
     many(span(.6,2.9,.35).map(h=>[q(-5.4,h),q(-5,h)]),{w:.25})]
 }
 const turret15=({x,z,s})=>[bar([x+s*2.4,z+1.35],[x+s*7.1,z+1.35],.3,GUN),area([[2.6,0],[2.1,1.8],[-.7,2.55],[-4,2],[-4,0]].map(([a,b])=>[x+s*a,z+b]),SIDE,{w:.6}),line([[x-s*.7,z+2.5],[x-s*.7,z+.1]],{w:.25,c:DIM})]
-const flak10=({x,z,s})=>[box(x-.9,z,x+.9,z+.7,DIM,{w:.4}),area([[-1.6,.6],[-1.4,2],[.9,2.3],[1.3,.6]].map(([a,b])=>[x+s*a,z+b]),PALE,{w:.5}),bar([x+s*.8,z+1.5],[x+s*5.4,z+2.5],.24,GUN),bar([x+s*.8,z+1.25],[x+s*5.5,z+2.2],.24,GUN)]
-const flak3=({x,z,s})=>[area([[x-.7,z],[x+.7,z],[x+.4,z+1.1],[x-.4,z+1.1]],PALE,{w:.4}),bar([x,z+1],[x+s*2.4,z+1.7],.13,GUN)]
-const flak2=({x,z})=>[line([[x-.4,z],[x,z+1],[x+.4,z]],{w:.4}),line([[x-.3,z+.9],[x+1.4,z+1.6]],{w:.7,c:GUN})]
-
-/** The walls of a house from the side with doors, ladders and round windows. */
-function wall([id,z,z2,edge]){
-  const x=edge[0][0],x2=edge.at(-1)[0],plain=/onning|foretop|admiralBridge|nightPost|mast/.test(id),long=x2-x>40
-  // Corners in the outline show as upright edges.
-  const edges=edge.slice(1,-1).filter(([q])=>q>x+.6&&q<x2-.6&&!plain&&!long).map(([q])=>[[q,z],[q,z2]])
-  return part(id,box(x,z,x2,z2,SIDE,{w:.6}),area([[x,z],[x+.8,z],[x+.8,z2],[x,z2]],DIM,{w:0,o:.3}),area([[x2-.8,z],[x2,z],[x2,z2],[x2-.8,z2]],'#fff',{w:0,o:.28}),line([[x-.15,z2],[x2+.15,z2]],{w:.8,c:DIM}),many(edges,{w:.3,c:DIM}),
-    id==='hangar'?[box(x+(x2-x)*.12,z+.3,x+(x2-x)*.88,z2-.6,PALE,{w:.5}),many(span(x+(x2-x)*.12,x+(x2-x)*.88,.7).map(q=>[[q,z+.3],[q,z2-.6]]),{w:.2,c:DIM})]:
-    id==='mast'?[many(span(z+.4,z2-.3,.45).map(h=>[[x+1.1,h],[x+1.6,h]]),{w:.2,c:FINE}),span(z+1.5,z2-1,2.4).map(h=>ring(x+4.2,h,.17,{f:GLASS,w:.25})),railing(x-.6,x2+.6,32.9)]:
-    /onning/.test(id)?span(x+1,x2-.6,1.7).map(q=>box(q,z2-.75,q+.8,z2-.45,GLASS,{w:.2})):
-    id==='foretop'?(z2-z>1?many(span(x+.8,x2-.6,.9).map(q=>[[q,z],[q,z2]]),{w:.2,c:DIM}):''):plain?many(span(x+.7,x2-.6,.9).map(q=>[[q,z],[q,z2]]),{w:.2,c:DIM}):
-    [span(x+1.4,x2-1,long?3.1:2.1).map(q=>ring(q,z+1.5,.17,{f:GLASS,w:.25})),span(x+3,x2-3,long?12:7.3).map(q=>box(q-.36,z+.1,q+.36,z+1.9,PALE,{w:.3})),id==='house'?railing(x,x2,z2):''])
-}
-/** The slanted front below the bridge and the wall around the open bridge. */
-const bridgeFront=()=>[part('tower',area([[157.8,23.1],[157.8,24.3],[164.3,23.6],[164.4,23.1]],SIDE,{w:.5})),
-  part('bridge',area([[149.3,25.45],[149.3,26.5],[153.9,26.8],[157.5,26.8],[157.4,25.45]],PALE,{w:.5}),box(157,23.1,158.05,24.7,DIM,{w:.4}),line([[157.05,23.1],[158,20.3]],{w:.4}))]
-// The mattress aerial hung in front of the drum. It is not on the plan of the yard.
-const mattress=([x,z,z2])=>{const s=x>100?1:-1,q=x+s*1.75;return [box(q-.12,z+.3,q+.12,z2+1.4,DIM,{w:.4}),many([...span(z+.6,z2+1.2,.45).map(h=>[[q-.3,h],[q+.3,h]]),[[q-s*.1,z+1],[x+s*1.4,z+1]]],{w:.35})]}
-const mastLines=()=>[
-  part('masts',bar([136.2,42.1],[136.2,51.4],.38,DIM),bar([133.6,46.6],[138.8,46.6],.18,DIM),bar([102,15.4],[102,56.5],.6,DIM),bar([97.2,25.3],[101.8,40.5],.34,DIM),bar([98.6,43],[105.4,43],.2,DIM),bar([85.9,28],[85.9,34.7],.2,DIM)),
-  part('aerials',many([[[136.2,50.8],[102,54.5]],[[136.2,48],[102,50]],[[136.2,50.8],[232,deck(232)+3]],[[136.2,48],[218,deck(218)+3]],[[102,54.5],[14,deck(14)+4]],[[102,50],[24,deck(24)+3]]],{w:.25,c:DIM}))]
-const upperParts=(o={})=>[
-  mastLines(),
-  ...houses.map(wall),bridgeFront(),
-  part('finder',finders.map(f=>drum(f))),part('radar',finders.map(mattress)),
-  part('directors',directors.map(([x,,z,h])=>[box(x-1.5,z,x+1.5,h-1.6,DIM,{w:.4}),ring(x,h,2.1,{f:PALE,w:.6}),line([[x-2.05,h-.4],[x+2.05,h-.4]],{w:.3,c:DIM}),box(x-.35,h+.2,x+.35,h+1,GLASS,{w:.25})]),box(93.8,24,97.4,24.25,DIM,{w:.4}),railing(93.8,97.4,24.25)),
-  part('funnel',area(funnel.side,SIDE,{w:.8}),area([[116.25,17.85],[117.6,17.85],[117.6,32.3],[116.25,32.3]],DIM,{w:0,o:.35}),area(funnel.cap,BOOT,{w:.6}),box(116,32.3,126.4,32.9,DIM,{w:.4}),many([...span(18.4,32,.5).map(z=>[[120.4,z],[120.8,z]]),[[120.4,18],[120.4,32.3]],[[120.8,18],[120.8,32.3]]],{w:.25,c:DIM}),bar([123.2,24],[123.2,35.6],.3,DIM),
-    box(114.1,27.3,118.7,27.55,DIM,{w:.4}),railing(114.1,118.7,27.55),box(122.8,26.8,126.6,27.05,DIM,{w:.4}),railing(122.8,126.6,27.05)),
-  part('searchlights',box(139.7,34.75,144.3,35,DIM,{w:.4}),box(142.5,35,143.5,36,DIM,{w:.3}),lamps.map(([x,,z])=>lamp(x,z))),
-  part('catapult',box(catapult.x,catapult.z,catapult.x2,catapult.z2,DIM,thin),box(111.7,15.3,113.1,catapult.z,PALE,thin)),
-  o.plane===false?'':part('plane',plane(112.4,catapult.z2)),
-  part('crane',box(114.7,crane.foot,118.1,crane.foot+.6,DIM,{w:.4}),bar([115.2,16.3],crane.head,.45,DIM),bar([117.8,16.3],crane.head,.45,DIM),bar(crane.heel,crane.tip,.6,DIM),many([[crane.head,crane.tip],[crane.tip,[100.8,24]],...span(0,13,1).map(i=>[[116.3-i*1.1,17.5+i*.823],[115.8-i*1.1,18.5+i*.823]])],{w:.3})),
-  part('boats',boat(118.5,18),boat(106,18,9)),
-  part('medium',medium.map(flak3)),part('light',light.map(flak2)),part('heavy',heavy.map(flak10)),
-  part('barbette',main.map(([,x,z])=>box(x-barbette.r,deck(x)+camber(x)-.2,x+barbette.r,z,SIDE,{w:.6}))),
-  part('turret',main.map(([,x,z,s])=>turret38(x,z,s))),part('finder',main.slice(1).map(([,x,z,s])=>[area([[-3.7,1.4],[-3.7,3],[-6,3],[-6,1.4]].map(([a,b])=>[x+s*a,z+b]),PALE,{w:.5}),ring(x-s*4.85,z+2.2,.3,{f:GLASS,w:.3})])),
-  part('second',second.map(q=>[box(q.x-2.5,deck(q.x),q.x+2.5,q.z,DIM,{w:.4}),turret15(q)])),
-  part('spares',area([[54.6,15.9],[61,15.9],[61,16.2],[54.6,16.2]],'#c9a24b',{w:.4})),
-  part('breakwater',area([[166.6,deck(167)],[172.4,deck(172)],[172.2,deck(172)+1.2],[166.6,deck(167)+.9]],SIDE,{w:.4}))
-]
 
 /** The hull from the side as one closed outline. */
 const outline=()=>[...along(deck,-3.3,247.75,1),...[...profile].reverse()]
@@ -82,7 +40,7 @@ export function side({sail=true,banks=false,key='s'}={}){
     part('rails',rail(-2,34),rail(204,246)),
     part('jack',line([[246.4,deck(246)],[246.4,deck(246)+6.6]],{w:.6}),line([[-2.4,16.6],[-4.6,22.6]],{w:.7}))]
   return sheet([-90,-585,2620,635],'Bismarck',[
-    under(),upperParts(),hull,
+    under(),upper(),hull,
     part('capstan',[25.6,211.8].map(x=>box(x-.7,deck(x),x+.7,deck(x)+1.1,DIM,{w:.4})),[6,14,204,226,234].map(x=>box(x-.5,deck(x),x+.5,deck(x)+.6,BOOT,{w:.3}))),
     sail?part('sea',area([...along(x=>water+.12*Math.sin(x*.55),-9,253,1),[253,-1.6],[-9,-1.6]],BLUE,{w:0,o:.22}),line(along(x=>water+.12*Math.sin(x*.55),-9,253,1),{w:.7,c:BLUE})):line([[-9,water],[253,water]],{w:.5,c:BLUE,dash:'6 4'}),
     man(203.6,deck(204)),man(72,17.85),scale(70,-2.2,100,10)])
@@ -109,7 +67,7 @@ export function long({key='l'}={}){
     part('upperDeck',line(along(x=>deck(x)+camber(x)*.5,10.5,224,3),{w:.9,c:BOOT}),line(along(x=>deck(x)+camber(x)*.5+.08,0,230,4),{w:.7,c:TEAK})),
     part('endBulkhead',box(202.55,5.5,202.85,deck(202),BOOT,{w:.5}),box(31.85,5.5,32.15,deck(32),BOOT,{w:.5}))]
   return sheet([-90,-590,2620,710],'Bismarck',[
-    under(),upperParts(),inner,
+    under(),upper(),inner,
     part('uptake',area([[113.5,10.3],[116.3,15.4],[116.3,32.3],[126.1,32.3],[126.2,29],[127.6,25.7],[131.6,22.9],[133.7,21.7],[140.1,17.85],[144.4,10.3],[133,10.3],[131.7,15.4],[126.2,15.4],[125,10.3]],'#e9d6cc',{w:.5}),many([[[116,11],[118.5,16],[118.5,32]],[[122,11],[122,32]],[[138,11],[134,19],[124.5,27],[124.5,32]]],{w:.35,c:RED})),
     part('conning',box(145.9,25.4,155.1,28.2,SIDE,{w:.5}),box(145.9,25.4,146.25,28.2,BOOT,{w:.3}),box(154.75,25.4,155.1,28.2,BOOT,{w:.3}),box(145.9,27.98,155.1,28.2,BOOT,{w:.3}),man(148.6,25.45),man(152.4,25.45)),
     part('tube',box(150.3,10.4,151.15,25.4,PALE,{w:.5}),box(150.1,10.4,150.3,25.4,BOOT,{w:.2}),box(151.15,10.4,151.35,25.4,BOOT,{w:.2})),
