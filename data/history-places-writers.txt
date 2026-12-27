@@ -1,0 +1,18 @@
+WrEschenbach 10.827 49.256 Wolframs-Eschenbach
+WrHamburg 9.993 53.551 Hamburg
+WrGiessen 8.673 50.584 Giessen~Gießen
+WrMeersburg 9.27 47.694 Meersburg
+WrZurich 8.541 47.374 Zurich~Zürich
+WrNeuruppin 12.8 52.922 Neuruppin
+WrWiedensahl 9.07 52.38 Wiedensahl
+WrDomremy 5.675 48.442 Domrémy
+WrHusum 9.05 54.477 Husum
+WrBerlin 13.386 52.517 Berlin
+WrBerlinAlex 13.413 52.522 Berlin, Alexanderplatz
+WrDuino 13.605 45.772 Duino
+WrPrague 14.42 50.087 Prague~Prag
+WrMexico -99.133 19.433 Mexico City~Mexiko-Stadt
+WrDanzig 18.61 54.38 Danzig (Gdańsk)
+WrStockholm 18.063 59.335 Stockholm
+WrChawton -0.99 51.133 Chawton
+WrLondon -0.116 51.524 London

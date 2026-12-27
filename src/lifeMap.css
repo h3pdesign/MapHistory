@@ -1,0 +1,14 @@
+/* The map of a life with its numbered places (src/lifeMap.js). */
+.lifeMap{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#cfdfe8,#16242f)}
+.lifeMap .land{fill:light-dark(#f4f1e8,#33403c);stroke:light-dark(#a9b8b9,#5b6d69);stroke-width:.8}
+.lifeMap .way{fill:none;stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round;stroke:light-dark(#5a3fb0,#c0aaff);stroke-opacity:.65}
+.lifeMap .pin{stroke:light-dark(#5a3fb0,#c0aaff);stroke-width:1.2}
+.lifeMap circle{fill:light-dark(#5a3fb0,#b49bff);stroke:light-dark(#fff,#16242f);stroke-width:1.5}
+.lifeMap text{fill:light-dark(#fff,#150d2e);font-size:12.5px;font-weight:700;text-anchor:middle}
+.lifePlaces ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:place}
+.lifePlaces li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);counter-increment:place}
+.lifePlaces li:first-child{border:0}
+.lifePlaces li::before{content:counter(place);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:light-dark(#5a3fb0,#b49bff);color:light-dark(#fff,#150d2e);font-size:12.5px;font-weight:700}
+.lifePlaces strong{font-size:15px;font-weight:640}
+.lifePlaces small{margin-left:9px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lifePlaces span{display:block;font-size:14px;line-height:1.5}

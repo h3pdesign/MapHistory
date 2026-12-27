@@ -75,6 +75,28 @@ function scroll(c,image,x,high){
   for(const [q,r,e] of [[y-top,6,0],[y+h+low,11,14]]){const g=down(c,q-r,q+r,[0,'#8a5a38'],[.4,'#5d3821'],[1,'#2a170c']);c.fillStyle=g;c.fillRect(x-w/2-m-e,q-r,w+2*m+2*e,2*r);if(e){c.fillStyle=down(c,q-r,q+r,[0,'#fff6de'],[1,'#b9a679']);for(const s of [-1,1])c.fillRect(x+s*(w/2+m+e)-(s<0?14:0),q-r,14,2*r)}}
   c.strokeStyle='#2b1a10';c.lineWidth=3;c.beginPath();c.moveTo(x-w*.3,y-top-4);c.lineTo(x,y-top-52);c.lineTo(x+w*.3,y-top-4);c.stroke()
 }
+/** A portrait in a golden frame on the wall, its middle at x and its top at top. */
+function frame(c,image,{x,top,high}){
+  const w=high*image.width/image.height,m=30
+  c.save();c.shadowColor='#000a';c.shadowBlur=30;c.shadowOffsetX=14;c.shadowOffsetY=22;c.fillStyle='#8a6424';c.fillRect(x-w/2-m,top-m,w+2*m,high+2*m);c.restore()
+  for(const [d,a,b] of [[m,'#f0d38a','#7a5419'],[m-7,'#8a6424','#d9b767'],[m-13,'#e7c878','#94702c'],[6,'#5a3d12','#c9a457']]){const g=c.createLinearGradient(x-w/2,top,x+w/2,top+high);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(x-w/2-d,top-d,w+2*d,high+2*d)}
+  c.drawImage(image,x-w/2,top,w,high)
+}
+/** Old volumes on the table: upright from left to right, each [width, height, colour], or lying on each other. */
+function books(c,{x,top,volumes,lying}){
+  const gold=(a,b,y,h)=>{c.fillStyle='#e2c177cc';c.fillRect(a,y,b-a,h)},wide=volumes.reduce((n,v)=>n+v[0],0)
+  c.save();c.filter='blur(9px)';c.fillStyle='#0009';c.fillRect(x-(lying?volumes[0][1]:wide)/2-4,top-8,(lying?volumes[0][1]:wide)+18,16);c.restore()
+  let at=lying?top:x-wide/2
+  for(const [thick,long,colour] of volumes){
+    if(lying){
+      const a=x-long/2,y=at-thick;c.fillStyle=down(c,y,at,[0,tone(colour,.22)],[.3,colour],[1,tone(colour,-.5)]);c.fillRect(a,y,long,thick)
+      for(const p of [.08,.2,.8,.92])gold(a+long*p,a+long*p+5,y+2,thick-4);c.fillStyle='#e2c177aa';c.fillRect(a+long*.34,y+thick*.4,long*.32,thick*.2);at-=thick+1
+    }else{
+      const g=c.createLinearGradient(at,0,at+thick,0);g.addColorStop(0,tone(colour,-.45));g.addColorStop(.35,tone(colour,.2));g.addColorStop(1,tone(colour,-.55));c.fillStyle=g;c.fillRect(at,top-long,thick-1,long)
+      for(const p of [.05,.16,.32,.78,.92])gold(at+2,at+thick-3,top-long*(1-p),p===.16||p===.78?4:3);c.fillStyle='#2a0f0a66';c.fillRect(at+4,top-long*.8,thick-9,long*.12);gold(at+thick*.25,at+thick*.72,top-long*.75,4);at+=thick
+    }
+  }
+}
 /** Newton's prism on a stand of brass. */
 const glassAt=({top,high})=>[top-high+92,92]
 function prism(c,{x,top:edge,high}){
@@ -105,10 +127,12 @@ export async function paintRoom(room){
   const [canvas,c]=sheet(),[things,t]=sheet(),[shade,s]=sheet()
   wall(c,room);floor(c,room)
   const loaded=await Promise.all(room.pieces.map(async p=>{if(!p.url)return null;const i=new Image();i.src=p.url;await i.decode();return i}))
-  const foot=y=>Math.max(y+70,ground+66),stands=p=>!room.table&&!p.scroll
+  const foot=y=>Math.max(y+70,ground+66),stands=p=>!room.table&&!p.scroll,flat=p=>p.scroll||p.frame||p.volumes
   room.pieces.forEach((p,i)=>{
     const image=loaded[i]
     if(p.scroll)return scroll(c,image,p.x,p.high)
+    if(p.frame)return frame(c,image,p)
+    if(p.volumes)return
     // Shadow of the piece and its plinth on the wall
     const w=image?p.high*image.width/image.height:0
     if(stands(p))s.fillRect((p.foot||p.x)-p.wide/2,p.top,p.wide,ground-p.top)
@@ -120,7 +144,8 @@ export async function paintRoom(room){
   for(const p of room.pieces)if(p.prism)rays(c,p)
   if(room.table)table(c,room)
   room.pieces.forEach((p,i)=>{
-    if(p.scroll)return
+    if(p.volumes)return books(t,p)
+    if(flat(p))return
     if(stands(p))plinth(t,p.foot||p.x,p.top,p.wide,foot(p.top),room.plinth)
     const image=loaded[i]
     if(!image)return
@@ -132,7 +157,7 @@ export async function paintRoom(room){
   })
   // The polished floor mirrors what stands on it.
   const [mirror,m]=sheet()
-  room.pieces.forEach((p,i)=>{if(p.scroll||p.prism)return;const f=stands(p)?foot(p.top):p.top-6,h=(stands(p)?H:front)-f,w=stands(p)?p.wide:p.high*loaded[i].width/loaded[i].height;m.save();m.beginPath();m.rect((p.foot||p.x)-w/2-40,f,w+80,h);m.clip();m.translate(0,2*f);m.scale(1,-1);m.drawImage(things,0,0);m.restore()})
+  room.pieces.forEach((p,i)=>{if(flat(p)||p.prism)return;const f=stands(p)?foot(p.top):p.top-6,h=(stands(p)?H:front)-f,w=stands(p)?p.wide:p.high*loaded[i].width/loaded[i].height;m.save();m.beginPath();m.rect((p.foot||p.x)-w/2-40,f,w+80,h);m.clip();m.translate(0,2*f);m.scale(1,-1);m.drawImage(things,0,0);m.restore()})
   m.globalCompositeOperation='destination-in';m.fillStyle=down(m,room.table?770:ground+60,room.table?front:H,[0,'#000'],[1,'#0000']);m.fillRect(0,0,W,H)
   c.save();c.filter='blur(5px)';c.globalAlpha=.3;c.drawImage(mirror,0,0);c.restore()
   c.drawImage(things,0,0)
