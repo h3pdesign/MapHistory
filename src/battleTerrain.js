@@ -52,6 +52,30 @@ function paperOf(image){
   return all.sort((x,y)=>x-y)[Math.floor(all.length*.82)]
 }
 
+/** Cuts the ground into tiles, each with every point of the heights and with every second one for the view from afar. */
+function tilesOf(mesh,nx,ny,size=70){
+  const {geometry,material}=mesh,position=geometry.attributes.position,tiles=[]
+  geometry.setDrawRange(0,0)
+  const line=(from,to,step)=>{const list=[];for(let i=from;i<to;i+=step)list.push(i);return [...list,to]}
+  for(let y=0;y<ny-1;y+=size)for(let x=0;x<nx-1;x+=size){
+    const right=Math.min(nx-1,x+size),low=Math.min(ny-1,y+size),box=new T.Box3(),point=new T.Vector3()
+    for(let j=y;j<=low;j++)for(let i=x;i<=right;i++)box.expandByPoint(point.fromBufferAttribute(position,j*nx+i))
+    tiles.push([1,2].map(step=>{
+      const g=new T.BufferGeometry(),xs=line(x,right,step),ys=line(y,low,step),index=[]
+      for(let j=1;j<ys.length;j++)for(let i=1;i<xs.length;i++){
+        const a=ys[j-1]*nx+xs[i-1],b=ys[j-1]*nx+xs[i],c=ys[j]*nx+xs[i-1],d=ys[j]*nx+xs[i]
+        index.push(a,c,b,b,c,d)
+      }
+      for(const k in geometry.attributes)g.setAttribute(k,geometry.attributes[k])
+      g.setIndex(index)
+      g.boundingSphere=box.getBoundingSphere(new T.Sphere())
+      const tile=new T.Mesh(g,material)
+      mesh.add(tile)
+      return tile
+    }))
+  }
+  return tiles
+}
 /**
  * @param host element that gets the canvas
  * @param image the plan
@@ -91,7 +115,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   Object.assign(u,{uHeight:{value:heightMap},uSize:{value:new T.Vector2(W,D)},uGrid:{value:new T.Vector2(nx,ny)},uRise:{value:1},uMist:{value:0},uLight:{value:0},uSnow:{value:look.snow||0}})
   const land=groundMaterial(light,look),ground=land.uniforms
   mesh.material=land.inside
-  mesh.frustumCulled=false
+  const tiles=tilesOf(mesh,nx,ny)
   const beyond=new T.Mesh(surroundings(W,D,(x,z)=>planUV(x/W+.5,.5-z/D)),land.outside)
   beyond.frustumCulled=false
   scene.add(mesh,beyond,skyDome(light))
@@ -333,6 +357,8 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
       for(let k=phone?30:55;k>0;k--)battleFire(clock-k*.2,clock-(k-1)*.2)
     }else if(!still||playing)battleFire(clock-real,clock)
     smoke.flush()
+    const step=zoomed()>2.4?0:1
+    for(const tile of tiles)tile.forEach((m,i)=>{m.visible=i===step})
     grown.update(camera,frustum,u.uRise.value,ground.uLandscape.value>0)
     renderer.render(scene,camera)
     lastT=t
@@ -340,7 +366,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     asked=false
     // A slow machine gets fewer pixels rather than a jerky picture.
     slow=playing&&real>.034?slow+1:Math.max(0,slow-2)
-    if(slow>40&&ratio>1){ratio=Math.max(1,ratio*.75);slow=0;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)}
+    if(slow>40&&ratio>.75){ratio=Math.max(.75,ratio*.75);slow=0;renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)}
     if(playing||goal||!still&&now-touched<45000)frame=requestAnimationFrame(tick)
   }
   function resize(){
@@ -419,7 +445,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     stopTone()
     cancelAnimationFrame(frame);w=0
     controls.dispose()
-    for(const thing of [armament,men,grown,smoke,sky,light,land.inside,land.outside,beyond.geometry,mesh.geometry,heightMap,clearMap,chart,cover])thing?.dispose()
+    for(const thing of [armament,men,grown,smoke,sky,light,land.inside,land.outside,beyond.geometry,mesh.geometry,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
   }

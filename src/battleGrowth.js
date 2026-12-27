@@ -124,7 +124,7 @@ export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'
   // Woods: as close as the number of trees allows
   let wooded=0
   for(let i=0;i<cover.data.length;i+=4)wooded+=cover.data[i]>110
-  const area=wooded/(cover.width*cover.height)*1200*plan.height,most=phone?2600:7500,gap=Math.max(5.2,Math.sqrt(area/most)),wood=[],kinds=trees.map(()=>[])
+  const area=wooded/(cover.width*cover.height)*1200*plan.height,most=phone?2400:6000,gap=Math.max(5.2,Math.sqrt(area/most)),wood=[],kinds=trees.map(()=>[])
   const shade=(list,k)=>new T.Color(list[Math.floor(random()*list.length)]).multiplyScalar(k)
   for(let y=gap/2;y<plan.height;y+=gap)for(let x=gap/2;x<1200;x+=gap){
     const px=x+(random()-.5)*gap*.95,py=y+(random()-.5)*gap*.95

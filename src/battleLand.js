@@ -25,6 +25,7 @@ vec3 litBy(vec3 c,vec3 n,float sun){
 // low says how deep the ground lies below the land around it.
 vec3 inAir(vec3 c,vec3 w,float low,float above){
   float far=length(w-uEye);
+  if(uMist<.01)return inHaze(c,w);
   float wisps=texture2D(uNoise,w.xz*.004-uWind*uTime*.0016).b*.6+texture2D(uNoise,w.xz*.013-uWind*uTime*.003).a*.4;
   float m=uMist*smoothstep(-.25,.95,low+(wisps-.5)*1.3)*exp(-above*.09)*smoothstep(10.,240.,far);
   vec3 veil=uHorizon*.75+uZenith*.2+uSunColour*.09;
@@ -85,7 +86,7 @@ void main(){
   vec3 n=normalize(vNormal2);
   float near=smoothstep(420.,60.,far);
   // Fields: patches with edges that wander a little
-  vec4 broad=texture2D(uNoise,p*.0043),fine=texture2D(uNoise,p*.031),close=texture2D(uNoise,p*.21);
+  vec4 broad=texture2D(uNoise,p*.0043),fine=texture2D(uNoise,p*.031),close=near>0.?mix(vec4(.5),texture2D(uNoise,p*.21),near):vec4(.5);
   vec2 q=mat2(.86,.5,-.5,.86)*p/uField*vec2(.62,1.25)+(texture2D(uNoise,p*.0016).ba-.5)*1.2;
   q.x+=floor(q.y)*.37;
   float field=hash(floor(q)),tilth=hash(floor(q)+7.);
@@ -95,12 +96,12 @@ void main(){
   vec3 natural=mix(grass,mix(grass*(.84+.32*tilth),field<.3?uSeason[1]:uSeason[2],field<.3?.46:field<.42?.38:0.),patches);
   natural*=mix(1.,.8,smoothstep(.46,.49,max(edge.x,edge.y))*patches);
   // Furrows and blades of grass come out on going near
-  natural*=1.+near*(.34*(close.a-.5)+.2*(texture2D(uNoise,p*1.1).a-.5)*smoothstep(160.,30.,far));
+  if(near>0.)natural*=1.+near*(.34*(close.a-.5)+.2*(texture2D(uNoise,p*1.1).a-.5)*smoothstep(160.,30.,far));
   natural*=.86+.3*fine.b;
   float steep=smoothstep(.72,.5,n.y);
   natural=mix(natural,uSeason[4]*(.7+.6*close.b),steep*.8);
   // Past the edge the sea goes on, its coast bending away to the north-west. Rivers and woods do not.
-  vec3 what=vOut<=30.?texture2D(cover,vPlan).rgb:uShore>0.?vec3(0.,0.,texture2D(cover,clamp(vPlan+vec2(.6*max(0.,vPlan.y-1.),0.),.004,.996)).b):vec3(0.);
+  vec3 what=vOut<=30.?texture2D(cover,vPlan).rgb*vec3(vec2(1.-smoothstep(0.,14.,vOut)),1.):uShore>0.?vec3(0.,0.,texture2D(cover,clamp(vPlan+vec2(.6*max(0.,vPlan.y-1.),0.),.004,.996)).b):vec3(0.);
   float wood=smoothstep(.25,.6,what.r+(fine.a-.5)*.25),wet=smoothstep(.38,.62,what.b);
   // A beach: the ground up to uShore south of the sea
   if(uShore>0.&&vOut<30.){
