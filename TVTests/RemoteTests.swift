@@ -819,6 +819,46 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["deskChosen"].firstMatch.waitForExistence(timeout:10),"the settings of the part are shown")
         snapshot("The settings of the part")
     }
+    func testAstronomers() {
+        var app=launch("museum/battles")
+        let table=app.buttons["exhibit marathon"].firstMatch
+        XCTAssertTrue(table.waitForExistence(timeout:60),"the halls of the battles")
+        focus(table,.down,in:app)
+        snapshot("Battles as table models")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["Marathon"].firstMatch.waitForExistence(timeout:30))
+        sleep(3)
+        snapshot("The battle of a table")
+        app=launch("museum/astronomers")
+        XCTAssertTrue(app.buttons["exhibit eudoxus"].firstMatch.waitForExistence(timeout:60))
+        snapshot("Rooms of the astronomers")
+        app=launch("museum/astronomers/lines")
+        let star=app.buttons["star aryabhata"].firstMatch,name=app.staticTexts["astronomerName"].firstMatch
+        XCTAssertTrue(star.waitForExistence(timeout:60))
+        focus(star,.right,in:app)
+        snapshot("Who learned from whom")
+        remote.press(.select)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+        XCTAssertEqual(name.label,"Aryabhata")
+        app=launch("astronomer/galileo")
+        let kin=app.buttons["kin kepler"].firstMatch
+        XCTAssertTrue(kin.waitForExistence(timeout:30))
+        // From the picture into the text, down to the people, then to the second of them
+        for _ in 0..<2 {remote.press(.right)}
+        focus(app.buttons["kin copernicus"].firstMatch,.down,in:app)
+        focus(kin,.right,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(name.label,"Johannes Kepler")
+        snapshot("From Galilei to Kepler")
+        let work=app.buttons["astronomerWork"].firstMatch
+        for _ in 0..<2 {remote.press(.right)}
+        focus(work,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(name.waitForNonExistence(timeout:20),"the event opened")
+        sleep(3)
+        snapshot("An event of his life")
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch

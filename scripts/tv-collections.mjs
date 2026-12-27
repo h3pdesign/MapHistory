@@ -410,7 +410,7 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
         best:best.filter(house=>house[0]===k).map(([,first,last,lon,lat,name,german])=>({first,last:last||undefined,at:[lon,lat],name:[name,german].map(n=>n.split(' · ').at(-1))}))}
     })})
 }
-await packMuseums({out,save,pair,families,run,sips})
+await packMuseums({out,save,pair,families,run,sips,known})
 await packBiology({out,save,copy,known,run,sips})
 // Painters at work. TV/EaselPicture.swift and TV/AtelierTV.swift do for the app what src/painting.js, studio.js and atelier.js do.
 {
