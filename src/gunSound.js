@@ -89,7 +89,7 @@ function shipGun(context,at,gun,{loud,far,pan,tune}){
 }
 function tankGun(context,at,cal,speed,{loud,far,pan,tune}){
   const mm=Math.round(cal*1000),n=1+Math.floor(Math.random()*2)
-  run(context,Math.max(context.currentTime,at)+lag(far),kept(context,`tank ${mm} ${speed} ${n}`,()=>tankShot({mm,speed},n),shotRate),place(context,loud*Math.min(1.15,Math.max(.6,(mm/88)**.3)),far,pan,.45),true,tune)
+  run(context,Math.max(context.currentTime,at)+lag(far),kept(context,`tank ${mm} ${speed} ${n}`,()=>tankShot({mm,speed},n),shotRate),place(context,loud*1.5*Math.min(1.15,Math.max(.6,(mm/88)**.3)),far,pan,.45),true,tune)
 }
 /** One shot. tank: the gun of a tank, by cal and speed. gun: a gun of a ship under sail as src/shipCannon.js names it, with loud, far, pan and tune, how much higher than usual. arm: a musket, rifle or automatic arm of src/smallArms.js, which needs no more than loud, far and pan; its bang comes at the given time, the lock is heard before. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, or a sound of src/bowSound.js, wood: a sound of src/siegeSound.js, with big, the size of the engine from 0 to 1, and lasting in seconds, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
 export function noise(context,at,{arm,gun,tank,tune=1,cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0,wood,big=.3,lasting=1}){
