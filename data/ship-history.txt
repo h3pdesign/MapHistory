@@ -5,6 +5,7 @@
 # date | @word more [| key]             a common event in both languages, the words stand in scripts/ships.mjs under `common`
 # Voyages and battles of the atlas have a section of their own on the page, so they need no line here.
 
+@kalmar https://kalmarlansmuseum.se/kronan/tekniska-data/ Kalmar County Museum, Kronan, technical data
 @vasa-time https://www.vasamuseet.se/en/explore/vasa-history/timeline Vasa Museum, Timeline
 @l1 https://archive.org/details/in.ernet.dli.2015.284368 Halton Stirling Lecky, The King’s Ships, vol. 1 (1913)
 @l2 https://archive.org/details/in.ernet.dli.2015.284369 Halton Stirling Lecky, The King’s Ships, vol. 2 (1913)
@@ -4352,3 +4353,176 @@
 = design-1047 u-wr-1047
 1940-04 | Last version of the design | Letzte Fassung des Entwurfs
 1940-05 | The German invasion ends the plan | Der deutsche Einmarsch beendet den Plan
+
+# Civil vessels
+@civ-sw https://www.shippingwondersoftheworld.com/drottning_victoria.html Shipping Wonders of the World, Drottning Victoria
+@civ-sj https://www.simplonpc.co.uk/SJ.html Simplon Postcards, Swedish Railways ferries
+@civ-fn https://forgotten-ny.com/2015/12/john-f-kennedy-ferry/ Forgotten New York, John F. Kennedy ferry
+@civ-si https://siferry.com/past-vessels-3/ Staten Island Ferry, past vessels
+@civ-rl https://www.therecordlive.com/story/2022/02/23/news/made-in-orange-jfk-ferry-bought-by-big-apple-celebs/31340.html The Record, Made in Orange
+@civ-es https://www.estline.ee/en/boats/estonia EstLine, Estonia
+@civ-er https://estoniaferrydisaster.net/estonia%20final%20report/2.5.htm Report on the loss of the Estonia, general description
+@civ-sr https://aaav.com/sr-n4-cross-channel-hovercraft/ AAAV, SR.N4 cross-Channel hovercraft
+@civ-cc https://www.ship-technology.com/projects/costa-concordia-cruise-ship/ Ship Technology, Costa Concordia
+@civ-ic https://ships.fyi/ships/icon-of-the-seas Ships.fyi, Icon of the Seas
+@civ-vi https://www.nationalhistoricships.org.uk/register/3007/viola-dias National Historic Ships UK, Viola
+@civ-ac https://www.nationalhistoricships.org.uk/register/628/arctic-corsair National Historic Ships UK, Arctic Corsair
+@civ-ft https://emuseum.aberdeencity.gov.uk/objects/99213/fairtry Aberdeen Archives, Gallery & Museums, Fairtry
+@civ-ld https://localsidejapan.com/lucky-dragon-daigo-fukuryu-maru-tokyo/ Local Side Japan, The Lucky Dragon No. 5
+@civ-d5 https://d5f.org/en Daigo Fukuryu Maru Exhibition Hall
+@civ-sa https://www.visitvestfold.com/en/attraction/the-whale-catcher-southern-actor Visit Vestfold, Southern Actor
+@civ-st https://picturestocktonarchive.com/2007/09/01/southern-actor/ Picture Stockton Archive, Southern Actor, for the measures
+@civ-he https://theclio.com/entry/824 Clio, Steam tug Hercules
+@civ-sf https://www.dsm.museum/en/museum/exhibits/deep-sea-salvage-tug-seefalke German Maritime Museum, Seefalke
+@civ-sh https://www.h-m-v.de/en/models/special-purpose-ships/salvage-tug-seefalke-1924/ HMV, Seefalke
+@civ-jh https://www.1931fireboat.org Fireboat John J. Harvey
+@civ-cd https://www.capecodfd.com/pages%20special/Fireboats_FDNY_H6_Hist-1914-1938.htm Cape Cod Fire Department, New York fireboats
+@civ-hm https://www.a-d-k.de/20030810_101010-Seenotkreuzer+Hermann+Marwede.htm A-D-K, Hermann Marwede
+@civ-se https://www.seenotretter.de/crews-stationen/deutsche-bucht-helgoland DGzRS, station Helgoland
+@civ-am https://www.lighthousefriends.com/light.asp?ID=587 Lighthouse Friends, Ambrose lightship
+@civ-el https://cuxpedia.de/index.php?title=Feuerschiff_Elbe_1 Cuxpedia, Feuerschiff Elbe 1
+@civ-me https://www.geomar.de/en/discover/100-years-meteor-expedition GEOMAR, 100 years Meteor expedition
+@civ-ca https://thesea.org/jacques-cousteau-calypso/ TheSea.org, Calypso
+@civ-gl https://deepseadrilling.org/about.htm Deep Sea Drilling Project, about
+@civ-gu https://library.ucsd.edu/dc/object/bb3618821j UC San Diego Library, Glomar Challenger, for the measures
+@civ-rw https://digitalnz.org/stories/647868e1a468ae00467765a4 DigitalNZ, Bombing of Rainbow Warrior
+
+= drottning-victoria civ-sw
+1909 | Enters service between Sassnitz and Trelleborg | Dienst zwischen Sassnitz und Trelleborg beginnt | civ-sj
+1953 | Her funnels are made wider | Die Schornsteine werden breiter gebaut | civ-sj
+1968 | Scrapped | Abgewrackt | civ-sj
+
+= john-f-kennedy civ-fn
+1963 | Ordered together with two sister ferries | Zusammen mit zwei Schwesterfähren bestellt | civ-rl
+1964 | Launched in Texas | In Texas vom Stapel gelassen | civ-rl
+1965 | Enters service in New York | Dienst in New York beginnt | civ-si
+1988 | Seen in the film Working Girl | Im Film „Die Waffen der Frauen“ zu sehen | civ-rl
+2021-08 | Retired after 57 years | Nach 57 Jahren außer Dienst | civ-rl
+2022-01 | Sold at auction | Versteigert | civ-rl
+
+= estonia civ-es
+1980-06-29 | First voyage as Viking Sally between Turku and Stockholm | Erste Fahrt als Viking Sally zwischen Turku und Stockholm
+1990 | Renamed Silja Star, then Wasa King | Umbenannt in Silja Star, dann Wasa King
+1993-02-02 | First voyage as Estonia between Tallinn and Stockholm | Erste Fahrt als Estonia zwischen Tallinn und Stockholm
+1994-09-28 | Sinks in the Baltic, 852 people die | Sinkt in der Ostsee, 852 Menschen sterben
+
+= the-princess-margaret civ-sr
+1968-08-01 | First crossing from Dover to Boulogne | Erste Fahrt von Dover nach Boulogne
+1978-09..1979-05 | Lengthened at Cowes | In Cowes verlängert
+1985-03-30 | Strikes the breakwater of Dover, four passengers die | Prallt gegen die Mole von Dover, vier Fahrgäste sterben
+2000-10-01 | Last crossing | Letzte Überfahrt
+2018-03-09 | Scrapping begins at Lee-on-the-Solent | Beginn der Verschrottung in Lee-on-the-Solent
+
+= costa-concordia civ-cc
+2004-01-19 | Ordered | Bestellt
+2005-09-02 | Launched | Stapellauf
+2006-06-30 | Handed over | Übergeben
+2006-07-14 | First voyage | Erste Reise
+2012-01-13 | Runs aground off the island of Giglio and turns over | Läuft vor der Insel Giglio auf Grund und kentert
+
+= icon-of-the-seas civ-ic
+2023-11 | Handed over in Turku | In Turku übergeben
+2024-01-27 | First voyage from Miami | Erste Reise ab Miami
+
+= viola civ-vi
+1906 | Built for the fishing fleet of Hull | Für die Fischereiflotte von Hull gebaut
+1914..1919 | Armed patrol vessel in the First World War | Bewaffnetes Wachschiff im Ersten Weltkrieg
+1919 | Sold to Norway and renamed Kapduen | Nach Norwegen verkauft und in Kapduen umbenannt
+1924 | Renamed Dias, whaling off the coast of Africa | Umbenannt in Dias, Walfang vor der Küste Afrikas
+1964 | Laid up at Grytviken, South Georgia | In Grytviken auf Südgeorgien aufgelegt
+1974 | Sinks at her mooring | Sinkt an ihrem Liegeplatz
+2004 | Refloated and examined | Wieder schwimmfähig gemacht und untersucht
+2025-11 | The plan to bring her home to Hull is given up | Der Plan, sie nach Hull heimzuholen, wird aufgegeben
+
+= arctic-corsair civ-ac
+1960 | Built for the Boyd Line of Hull | Für die Boyd Line in Hull gebaut
+1973 | Lands a record catch of cod and haddock from the White Sea | Bringt einen Rekordfang an Kabeljau und Schellfisch aus dem Weißen Meer
+1978 | Converted for herring and mackerel | Für Hering und Makrele umgebaut
+1985 | Fishes for cod again | Fischt wieder auf Kabeljau
+1988 | Laid up | Aufgelegt
+1993 | Bought by the city of Hull as a museum ship | Von der Stadt Hull als Museumsschiff gekauft
+2019-08 | Moved for a full repair | Zur gründlichen Instandsetzung verlegt
+
+= fairtry civ-ft
+1954-04-19 | Trial voyage | Probefahrt
+1954-04-29 | Completed | Fertiggestellt
+1959 | Renamed Fairtry 1 | Umbenannt in Fairtry 1
+1969 | Sold to Panama and renamed Joy 2 | Nach Panama verkauft und in Joy 2 umbenannt
+1985 | Scrapped | Abgewrackt
+
+= daigo-fukuryu-maru civ-ld
+1947 | Built for bonito fishing | Für den Bonitofang gebaut
+1954-03-01 | Ash of the hydrogen bomb Castle Bravo falls on the boat | Asche der Wasserstoffbombe Castle Bravo fällt auf das Boot
+1954-09 | The radio operator Aikichi Kuboyama dies | Der Funker Aikichi Kuboyama stirbt
+1967 | Taken out of service and left on a rubbish island | Außer Dienst, auf einer Müllinsel zurückgelassen
+1976-06-10 | Her exhibition hall opens in Tokyo | Ihre Ausstellungshalle in Tokio wird eröffnet
+
+= southern-actor civ-sa
+1950 | Built in England for whaling in the Antarctic | In England für den Walfang in der Antarktis gebaut
+1962 | Last Antarctic season | Letzte Fangzeit in der Antarktis
+1989 | Saved from a Spanish scrapyard and brought to Sandefjord | Vor dem Abwracken in Spanien gerettet und nach Sandefjord gebracht
+1999 | Receives the Norwegian heritage award | Erhält den norwegischen Preis für Kulturerbe
+
+= hercules civ-he
+1907 | Built for the Red Stack fleet | Für die Red-Stack-Flotte gebaut
+1924 | Sold, moves railway cars across San Francisco Bay | Verkauft, bringt Eisenbahnwagen über die Bucht von San Francisco
+1975 | Taken over for preservation | Zur Erhaltung übernommen
+1977 | The National Park Service begins to restore her | Der National Park Service beginnt die Restaurierung
+1986 | Becomes a national landmark | Wird nationales Denkmal
+
+= seefalke civ-sf
+1924-09-27 | Launched | Stapellauf | civ-sh
+1924-11-01 | Enters service at Wesermünde | Dienst in Wesermünde beginnt | civ-sh
+1942 | Receives new and stronger engines | Erhält neue, stärkere Motoren
+1950 | Raised, repaired and back in service | Gehoben, instand gesetzt und wieder im Dienst
+1970 | Museum ship at Bremerhaven | Museumsschiff in Bremerhaven
+
+= john-j-harvey civ-jh
+1931-12-17 | Acceptance trials | Abnahmefahrt | civ-cd
+1932 | Helps to fight the fire at the Cunard pier | Hilft beim Brand am Pier der Cunard-Linie
+1942 | Fights the fire on the liner Normandie | Bekämpft den Brand des Dampfers Normandie
+1994 | Out of service | Außer Dienst
+2001-09-11 | Called back, pumps water for 80 hours | Zurückgerufen, pumpt 80 Stunden lang Wasser
+
+= hermann-marwede civ-hm
+2003 | Enters service, stationed at Helgoland | Dienst auf Helgoland beginnt
+
+= ambrose civ-am
+1907 | Built for just under 100,000 dollars | Für knapp 100.000 Dollar gebaut
+1908 | Marks the Ambrose Channel off New York | Bezeichnet den Ambrose-Kanal vor New York
+1921 | Receives a radio beacon, two-way radio and a submarine bell | Erhält Funkfeuer, Sprechfunk und Unterwasserglocke
+1932 | Diesel engine, relief lightship | Dieselmotor, Ersatz-Feuerschiff
+1936 | Scotland station off New Jersey | Station Scotland vor New Jersey
+1942..1944 | Examines ships during the war | Prüft im Krieg einlaufende Schiffe
+
+= elbe-1 civ-el
+1948-11-08 | Enters service | Indienststellung
+1948-11-09 | First anchored at the mouth of the Elbe | Erstmals vor der Elbe ausgelegt
+1988-04-22 | Out of service | Außer Dienst
+1990-06-03 | Opens as a museum ship at Cuxhaven | Als Museumsschiff in Cuxhaven eröffnet
+
+= meteor civ-me
+1925-04-16 | Leaves Wilhelmshaven for the South Atlantic | Verlässt Wilhelmshaven in den Südatlantik
+1927-06-02 | Returns after 777 days, 512 of them at sea | Kehrt nach 777 Tagen zurück, davon 512 auf See
+
+= calypso-1950 civ-ca
+1942-03-21 | Launched in Seattle as a minesweeper | Als Minensucher in Seattle vom Stapel gelassen
+1943-02 | In the Royal Navy, stationed at Malta | In der britischen Marine, stationiert auf Malta
+1950-03 | Ferry between Malta and Gozo | Fähre zwischen Malta und Gozo
+1950-07 | Leased to Cousteau for one franc a year | Für einen Franc im Jahr an Cousteau verliehen
+1996-01 | Rammed by a barge and sunk at Singapore, later raised | In Singapur von einem Lastkahn gerammt und versenkt, später gehoben
+2017-09-12 | A fire in Turkey damages the new timber | Ein Feuer in der Türkei beschädigt das neue Holz
+
+= glomar-challenger civ-gl
+1967-10-18 | Keel laid | Kiellegung
+1968-03-23 | Launched at Orange, Texas | Stapellauf in Orange in Texas
+1968-08-11 | The drilling project takes her over | Das Bohrprojekt übernimmt sie
+1983-11-11 | Last voyage ends after 96 expeditions | Die letzte Fahrt endet nach 96 Expeditionen
+
+= rainbow-warrior civ-rw
+1955 | Built as the research trawler Sir William Hardy | Als Forschungstrawler Sir William Hardy gebaut
+1977 | Bought by Greenpeace in London | Von Greenpeace in London gekauft
+1978-05-02 | Launched again as Rainbow Warrior | Läuft als Rainbow Warrior neu vom Stapel
+1985-05 | Carries the people of Rongelap away from their contaminated atoll | Bringt die Bewohner von Rongelap von ihrem verstrahlten Atoll fort
+1985-07-10 | Sunk by two mines at Auckland | Durch zwei Minen in Auckland versenkt
+1987-12-12 | Sunk as an artificial reef near the Cavalli Islands | Als künstliches Riff bei den Cavalli-Inseln versenkt

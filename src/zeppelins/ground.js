@@ -53,8 +53,7 @@ export function tilesFor(levels,points,most){
   return needed.slice(0,most)
 }
 
-// TV/Zeppelin.metal has these shaders for the Apple TV app. Keep the two in step. Still missing there: fields, woods with
-// clear edges, the quieter colours and the finer edges of the clouds.
+// TV/Zeppelin.metal has these shaders for the Apple TV app. Keep the two in step.
 export async function createGround(renderer,redraw,{fine=true}={}){
   const SLOTS=fine?14:9,loader=new T.TextureLoader(),most=Math.min(8,renderer.capabilities.getMaxAnisotropy())
   const load=async (file,grey)=>{const t=await loader.loadAsync(locate('./'+file));if(grey)t.format=T.RedFormat;t.wrapS=T.RepeatWrapping;t.anisotropy=most;t.colorSpace=T.NoColorSpace;return t}
