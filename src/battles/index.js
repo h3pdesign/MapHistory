@@ -216,19 +216,18 @@ export const battles=[
     sides:['Americans against Germany','Amerikaner gegen Deutschland'],outcome:['The first wave is shot down at low tide. Small groups climb the bluffs between the strongpoints and save the landing.','Die erste Welle wird bei Niedrigwasser zusammengeschossen. Kleine Gruppen ersteigen die Hänge zwischen den Stützpunkten und retten die Landung.']}
 ]
 
-// The groups of the battles in their order, each with its colour and,
-// where the name is long, a short one for the start page, which opens on the group marked first. A war without a battle is left out.
+// The groups of the battles in their order, each with its colour. A war without a battle is left out.
 export const wars=[
-  {name:'Naval battles of antiquity',short:['Antiquity at sea','Antike zur See'],tone:'#7c4b8c',fits:b=>b.year<500,sea:true},
-  {name:'Galleys and galleons, 1500–1600',short:['Naval 1500–1600','Seekrieg 1500–1600'],tone:'#2f6f9f',fits:b=>b.sea&&b.year>1499&&b.year<1601,sea:true},
+  {name:'Naval battles of antiquity',tone:'#7c4b8c',fits:b=>b.year<500,sea:true},
+  {name:'Galleys and galleons, 1500–1600',tone:'#2f6f9f',fits:b=>b.sea&&b.year>1499&&b.year<1601,sea:true},
   {name:'Thirty Years’ War',tone:'#8f5b10',fits:b=>!b.danish&&b.year>1617&&b.year<1649},
-  {name:'Danish naval battles, 1644–1849',short:['Denmark at sea','Dänemark zur See'],tone:'#a3423f',fits:b=>b.danish,sea:true},
-  {name:'Naval battles, 1666–1781',short:['Naval 1666–1781','Seekrieg 1666–1781'],tone:'#3f5c9a',fits:b=>b.sea&&!b.danish&&b.year>1649&&b.year<1790,sea:true},
-  {name:'Napoleonic battles at sea',short:['Napoleon at sea','Napoleon zur See'],tone:'#1a6c80',fits:b=>b.sea&&!b.apart&&b.year>1790&&b.year<1816,sea:true},
-  {name:'Other naval battles, 1799–1815',short:['Naval 1799–1815','Seekrieg 1799–1815'],tone:'#116654',fits:b=>b.apart&&b.year>1790&&b.year<1816,sea:true},
-  {name:'Napoleonic battles on land',short:['Napoleon on land','Napoleon an Land'],first:true,tone:'#2a6099',fits:b=>!b.sea&&b.year>1790&&b.year<1816},
+  {name:'Danish naval battles, 1644–1849',tone:'#a3423f',fits:b=>b.danish,sea:true},
+  {name:'Naval battles, 1666–1781',tone:'#3f5c9a',fits:b=>b.sea&&!b.danish&&b.year>1649&&b.year<1790,sea:true},
+  {name:'Napoleonic battles at sea',tone:'#1a6c80',fits:b=>b.sea&&!b.apart&&b.year>1790&&b.year<1816,sea:true},
+  {name:'Other naval battles, 1799–1815',tone:'#116654',fits:b=>b.apart&&b.year>1790&&b.year<1816,sea:true},
+  {name:'Napoleonic battles on land',tone:'#2a6099',fits:b=>!b.sea&&b.year>1790&&b.year<1816},
   {name:'American Civil War',tone:'#a03a3f',fits:b=>!b.apart&&b.year>1860&&b.year<1866},
-  {name:'Naval battles, 1827–1905',short:['Naval 1827–1905','Seekrieg 1827–1905'],tone:'#2f5f8f',fits:b=>b.apart&&!b.danish&&b.year>1815&&b.year<1906,sea:true},
+  {name:'Naval battles, 1827–1905',tone:'#2f5f8f',fits:b=>b.apart&&!b.danish&&b.year>1815&&b.year<1906,sea:true},
   {name:'Franco-Prussian War',tone:'#64509c',fits:b=>b.year===1870},
   {name:'First World War',tone:'#9a3f78',fits:b=>b.year>1913&&b.year<1919},
   {name:'Second World War',tone:'#5d6470',fits:b=>b.year>1938&&b.year<1946}
