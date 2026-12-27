@@ -21,7 +21,7 @@ function camouflage([base,...patches],seed=7){
       everywhere(()=>{c.translate(x,y);c.rotate(turn);c.beginPath();points.forEach((p,k)=>{const q=points[(k+1)%9],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];k?c.quadraticCurveTo(...p,...m):c.moveTo(...m)});c.quadraticCurveTo(...points[0],(points[0][0]+points[1][0])/2,(points[0][1]+points[1][1])/2);c.fillStyle=colour;c.filter=`blur(${3*q}px)`;c.fill();c.filter='none'})
     }
   })
-  for(let i=0;i<900;i++){c.fillStyle=roll()>.5?'#ffffff':'#1a1408';c.globalAlpha=.012+roll()*.03;c.fillRect(roll()*size,roll()*size,(2+roll()*26)*q,(1+roll()*7)*q)}
+  for(let i=0;i<700;i++){const x=roll()*size,y=roll()*size,w=(3+roll()*16)*q,g=c.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,roll()>.5?'#ffffff':'#1a1408');g.addColorStop(1,'#00000000');c.save();c.translate(x,y);c.scale(1,.3+roll()*.5);c.fillStyle=g;c.globalAlpha=.03+roll()*.07;c.fillRect(-w,-w,w*2,w*2);c.restore()}
   // Dirt that the rain drew down, then small chips with bare metal in them
   for(let i=0;i<150;i++){const x=roll()*size,y=roll()*size,l=(14+roll()*46)*q,g=c.createLinearGradient(0,y,0,y+l);g.addColorStop(0,'#2a2114');g.addColorStop(1,'#2a211400');c.fillStyle=g;c.globalAlpha=.05+roll()*.12;c.fillRect(x,y,1+roll()*3,l)}
   for(let i=0;i<200;i++){const x=roll()*size,y=roll()*size,r=.5+roll()*roll()*2.4;c.globalAlpha=.35;c.fillStyle='#fff3d6';c.fillRect(x-r,y-r-.8,r*2,1);c.globalAlpha=.5+roll()*.3;c.fillStyle=roll()>.6?'#5d4433':'#3a3631';c.beginPath();c.ellipse(x,y,r*(1+roll()),r,roll()*3,0,7);c.fill()}
