@@ -1,10 +1,13 @@
 import {read} from './vectorMap.js'
 import {language} from './i18n.js'
-import {castleOf} from './castles/index.js'
+import {castleOf,castles3d} from './castles/index.js'
+import {cities} from './plans.js'
 
 // Close to a castle its ground plan takes the place of the small model on the map. A picture at the edge then leads to the castle in 3D.
 let spots
-const load=()=>spots??=read('castles/map').then(rows=>rows.flatMap(([,,lon,lat,en,de,,,,plan,id=plan])=>{const three=castleOf(id);return three?[{lon,lat,names:[en,de],three}]:[]})).catch(error=>{spots=null;throw error})
+// Monasteries have no line in castles/map, they stand where their plan lies.
+const monasteries=()=>castles3d.filter(c=>c.list==='monasteries').map(three=>{const [lon,lat]=cities.find(c=>c.id===three.plan).view;return {lon,lat,names:three.name,three}})
+const load=()=>spots??=read('castles/map').then(rows=>rows.flatMap(([,,lon,lat,en,de,,,,plan,id=plan])=>{const three=castleOf(id);return three?[{lon,lat,names:[en,de],three}]:[]}).concat(monasteries())).catch(error=>{spots=null;throw error})
 
 /** Shows in the link the castle nearest to the middle of the view, if one is in sight. */
 export async function castleNear(link,view){
