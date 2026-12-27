@@ -46,7 +46,7 @@ struct ShipsTV: View {
             HStack(spacing:14) {
                 SearchField(prompt:tr("Ship, aircraft, tank, unit","Schiff, Flugzeug, Panzer"),text:$wall.query).frame(width:370)
                 Choice(title:tr("Type","Typ"),value:$wall.kind,options:[("",tr("All types","Alle Typen"))]+(ShipData.shared?.kinds ?? []).filter { wall.kinds?.contains($0.id) != false }.map { ($0.id,tr($0.name)) }).frame(width:330)
-                Choice(title:tr("Country","Land"),value:$wall.country,options:[("",tr("All countries","Alle Länder"))]+(ShipData.shared?.countries ?? []).map { ($0.id,tr($0.name)) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }).frame(width:330)
+                Choice(title:tr("Nationality","Nationalität"),value:$wall.country,options:[("",tr("All nationalities","Alle Nationalitäten"))]+(ShipData.shared?.countries ?? []).map { ($0.id,tr($0.name)) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }).frame(width:330)
                 Choice(title:tr("Theme","Thema"),value:$wall.theme,options:[("",tr("All themes","Alle Themen"))]+Self.themes.map { ($0.id,tr($0.name)) }.sorted { $0.1.localizedCompare($1.1) == .orderedAscending }).frame(width:330)
                 Choice(title:tr("Order","Sortierung"),value:$wall.order,options:(ShipData.shared?.orders ?? []).map { ($0.id,tr($0.name)) }).frame(width:320)
                 Spacer(minLength:0)

@@ -51,7 +51,7 @@ export const known={periods,kinds,countries}
 const parts={ships:[['Ships','Schiffe'],Object.keys(kinds).slice(0,Object.keys(kinds).indexOf('tank'))],planes:[['Aircraft','Flugzeuge'],['pioneer','record','airliner','fighter','bomber','naval']],airships:[['Airships','Luftschiffe'],['airship']],arms:[['Tanks and guns','Panzer und Geschütze'],['tank','cannon']],units:[['Soldiers','Soldaten'],['greek','roman','foot','horse']]}
 const partOf=s=>Object.keys(parts).find(id=>parts[id][1].includes(s.k))
 // Models measured on plans or photographs of the very ship: what the look rests on, and where the plans are.
-const small=['Small fittings and paint are simplified.','Kleine Aufbauten und Anstrich sind vereinfacht.']
+const small=['Ladders, hatches, vents, rails and other small fittings are those usual at the time, not proven for this ship. The paint is simplified.','Leitern, Luken, Lüfter, Relings und andere kleine Teile sind die damals üblichen, für dieses Schiff nicht belegt. Der Anstrich ist vereinfacht.']
 const boats=['Differences between single boats, small fittings and paint are not shown.','Unterschiede zwischen einzelnen Booten, kleine Aufbauten und Anstriche sind nicht gezeigt.']
 const scharnhorstPlans=[['General plans of the Scharnhorst, 1936 (Bundesarchiv)','https://archive.org/details/yn125bogp1936'],['Lines plan of the Scharnhorst, 1935 (Bundesarchiv)','https://archive.org/details/yn125td1935']]
 const hipperPlans=[['General plans of the Blücher, 1939 (Bundesarchiv)','https://archive.org/details/yn246ga1939'],['General plans of the Prinz Eugen, 1937 (Bundesarchiv)','https://archive.org/details/yn564ga1937'],['Lines plan of the Prinz Eugen, 1940 (Bundesarchiv)','https://archive.org/details/yn564td1940']]
@@ -86,18 +86,18 @@ const measuredModels={
 const themes=new Map(areas.map(a=>[a.id,a.name]))
 const eventLink=([year,title])=>'#history?event='+encodeURIComponent(year+' '+title)
 // Type, theme, country and period put the ships into groups, the others into one row.
-const orders={kind:['By type','Nach Typ'],theme:['By theme','Nach Thema'],country:['By country','Nach Land'],period:['By period','Nach Zeit'],year:['By year','Nach Jahr'],name:['By name','Nach Namen'],length:['By length','Nach Länge'],guns:['By guns','Nach Geschützen']}
+const orders={kind:['By type','Nach Typ'],theme:['By theme','Nach Thema'],country:['By nationality','Nach Nationalität'],period:['By period','Nach Zeit'],year:['By year','Nach Jahr'],name:['By name','Nach Namen'],length:['By length','Nach Länge'],guns:['By guns','Nach Geschützen']}
 
 /** The register: a wall of all ships of the journeys and sea battles, of aircraft, airships, tanks, guns and soldiers, and a page for each with its model on a stand. */
 export function createShips(leave){
   const el=make('dialog')
   el.id='ships'
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
-    <div class="shipTools"><input type="search"><select data-kind></select><select data-country></select><select data-theme></select><select data-order></select><button type="button" data-story aria-pressed="false"></button><span role="status"></span><div class="shipPeriods shipParts" role="group"></div><div class="shipPeriods" role="group"></div></div>
+    <div class="shipTools"><input type="search"><select data-kind></select><select data-country></select><select data-theme></select><select data-order></select><button type="button" data-story aria-pressed="false"></button><span role="status"></span><div class="shipPeriods shipParts" role="group"></div><div class="shipPeriods" role="group"></div><div class="shipPeriods shipNations" role="group"></div></div>
     <div class="shipWall"><p class="shipLead"></p><div class="gunLegend"></div><div class="shipSpecials"></div><div class="shipTiles"></div><button class="shipMore"></button></div>
     <article class="shipOne" tabindex="-1" hidden></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),theme=q('[data-theme]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),partChips=q('.shipParts'),chips=q('.shipPeriods:not(.shipParts)')
+  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),theme=q('[data-theme]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),partChips=q('.shipParts'),chips=q('.shipPeriods:not(.shipParts,.shipNations)'),nations=q('.shipNations')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -130,7 +130,7 @@ export function createShips(leave){
       },
       theme:()=>[theme,grouped(found,s=>[...s.a||''].filter(id=>!theme.value||id===theme.value),[...themes.keys()]).sort((a,b)=>b[1].length-a[1].length),id=>t(...themes.get(id))],
       period:()=>[null,grouped(found,s=>periods.filter(p=>within(s,p)).map(p=>p[0]),periods.map(p=>p[0]).filter(id=>!period||id===period)),id=>t(...periods.find(p=>p[0]===id)[3])]
-    }[order.value]?.()
+    }[order.value==='country'&&country.value?'kind':order.value]?.()
     if(groups?.[1].length>1){
       const [field,list,title]=groups
       return rows.groups(list.map(([id,items])=>({title:title(id),items:items.toSorted((a,b)=>fame(b)-fame(a)),open:id?()=>{
@@ -156,9 +156,21 @@ export function createShips(leave){
     b.dataset.guns=id
     return b
   }))
+  /** A button for each nationality among the models that fit the other filters, the one with the most models first. */
+  function nationChips(fitting){
+    const counts=new Map,held=nations.contains(document.activeElement),left=nations.scrollLeft
+    for(const s of fitting)counts.set(s.c,(counts.get(s.c)||0)+1)
+    if(country.value&&!counts.has(country.value))counts.set(country.value,0)
+    const chip=(id,name,n)=>{const b=button('',()=>{country.value=country.value===id?'':id;filter()},name,make('small','',number(n)));b.setAttribute('aria-pressed',String(country.value===id));return b}
+    nations.replaceChildren(chip('',t('All nationalities','Alle Nationalitäten'),fitting.length),...[...counts].sort((a,b)=>b[1]-a[1]).map(([id,n])=>chip(id,t(...countries[id]),n)))
+    nations.scrollLeft=left
+    if(held)nations.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  }
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/),time=periods.find(p=>p[0]===period)
-    found=ships.filter(s=>(!part||parts[part][1].includes(s.k))&&(!kind.value||s.k===kind.value)&&(!country.value||s.c===country.value)&&(!theme.value||s.a?.includes(theme.value))&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
+    const fitting=ships.filter(s=>(!part||parts[part][1].includes(s.k))&&(!kind.value||s.k===kind.value)&&(!theme.value||s.a?.includes(theme.value))&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
+    found=country.value?fitting.filter(s=>s.c===country.value):fitting
+    nationChips(fitting)
     // The ships found stand at the top.
     q('.shipSpecials').hidden=!!(part&&part!=='ships'||order.value!=='kind'||terms[0]||kind.value||country.value||theme.value||guns||time||story.getAttribute('aria-pressed')==='true')
     arrange()
@@ -247,7 +259,7 @@ export function createShips(leave){
     const built=d.built&&[/^\d+$/.test(d.built[0])?String(d.built[0]):'',d.built.length>1&&t(d.built[1],d.built[2])].filter(Boolean).join(', ')
     const size=d.size&&t(`${metres(d.size[0])} m long, ${metres(d.size[1])} m wide`,`${metres(d.size[0])} m lang, ${metres(d.size[1])} m breit`)+(d.rough?t(' (estimated)',' (geschätzt)'):d.between?t(' (length between the perpendiculars)',' (Länge zwischen den Loten)'):'')
     const facts=[[t('Type','Typ'),d.kind?make('details','shipKind',make('summary','',type),make('p','',t(...d.kind))):type],[d.model.model==='liner'?t('In service','Im Dienst'):d.as==null?t('In this atlas','In diesem Atlas'):t('Years','Jahre'),span(s)],[t('Built','Gebaut'),built],[t('Size','Größe'),size],[d.model.model==='voyage'||d.model.model==='liner'||!d.guns?t('Rig and engines','Antrieb'):t('Rig','Takelung'),d.rig&&t(...d.rig)],[t('Men on board','Menschen an Bord'),d.men&&!d.crew&&t(`about ${number(d.men)}`,`etwa ${number(d.men)}`)],[t('Crew','Besatzung'),d.crew&&t(...d.crew)],[t('Fate','Verbleib'),d.fate&&t(...d.fate)]].filter(f=>f[1])
-    const doubts=[d.look&&t(...d.look),d.model.flag==='german1938'&&t('The flag is the war ensign with the swastika, which the navy of Nazi Germany flew from 7 November 1935 to 1945. It is shown only as part of the historical record.','Die Flagge ist die Reichskriegsflagge mit dem Hakenkreuz, die die Marine des nationalsozialistischen Deutschlands vom 7. November 1935 bis 1945 führte. Sie ist nur als Teil der geschichtlichen Darstellung zu sehen.'),d.model.model==='liner'&&t('The model has the length and beam of this ship, and her own number and place of funnels, masts, decks and boats. It is a simplified model, not one after the yard’s plans. Windows, small fittings and exact shades are approximate.','Das Modell hat Länge und Breite dieses Schiffs und zeigt Zahl und Lage seiner Schornsteine, Masten, Decks und Boote. Es ist vereinfacht und nicht nach den Plänen der Werft gebaut. Fenster, kleine Aufbauten und genaue Farbtöne sind angenähert.'),/battle|fine/.test(d.model.model)&&(measuredModels[d.model.kind]?t(...measuredModels[d.model.kind]):d.typical?t('The model shows this type of ship in the size of the class. The place of funnels, masts, guns and deckhouses is assumed and was not compared with plans or photographs.','Das Modell zeigt diese Art Schiff in der Größe der Klasse. Die Lage von Schornsteinen, Masten, Geschützen und Aufbauten ist angenommen und wurde nicht mit Plänen oder Fotos verglichen.'):d.steel?t('The model is built after the class of this ship: length, beam, turrets, funnels and masts. Small fittings and paint are simplified.','Das Modell ist nach der Klasse dieses Schiffs gebaut: Länge, Breite, Türme, Schornsteine und Masten. Kleine Aufbauten und Anstrich sind vereinfacht.'):s.t?t('The model shows what such ships of this navy looked like at the time. The paint is assumed.','Das Modell zeigt, wie solche Schiffe dieser Marine damals aussahen. Der Anstrich ist angenommen.'):d.measured?t('The model has the length and beam of this very ship and, where the usual armament for her number of guns is known, the ports on the lowest gun deck that go with it. The form of the hull, the stern, the carvings, the rig and the paint are those of her type and time, not taken from a plan of her own.','Das Modell hat die Länge und Breite genau dieses Schiffs und, wo die übliche Bewaffnung für seine Kanonenzahl bekannt ist, die passenden Stückpforten im untersten Batteriedeck. Form des Rumpfs, Heck, Schnitzereien, Takelung und Anstrich sind die seines Typs und seiner Zeit, nicht nach einem eigenen Plan.'):t('This is not yet a model of this very ship. It shows how ships of her size were built and rigged in her navy at that time. Her exact hull, her stern, the carvings and the paint are assumed. Models after the ships’ own plans follow, the best-known ships first.','Das ist noch kein Modell genau dieses Schiffs. Es zeigt, wie Schiffe dieser Größe damals in dieser Marine gebaut und getakelt wurden. Die genaue Form des Rumpfs und des Hecks, die Schnitzereien und der Anstrich sind angenommen. Modelle nach den eigenen Plänen der Schiffe folgen, die bekanntesten zuerst.')),
+    const doubts=[d.look&&t(...d.look),d.model.flag==='german1938'&&t('The flag is the war ensign with the swastika, which the navy of Nazi Germany flew from 7 November 1935 to 1945. It is shown only as part of the historical record.','Die Flagge ist die Reichskriegsflagge mit dem Hakenkreuz, die die Marine des nationalsozialistischen Deutschlands vom 7. November 1935 bis 1945 führte. Sie ist nur als Teil der geschichtlichen Darstellung zu sehen.'),d.model.model==='liner'&&t('The model has the length and beam of this ship, and her own number and place of funnels, masts, decks and boats. It is a simplified model, not one after the yard’s plans. Windows, small fittings and exact shades are approximate.','Das Modell hat Länge und Breite dieses Schiffs und zeigt Zahl und Lage seiner Schornsteine, Masten, Decks und Boote. Es ist vereinfacht und nicht nach den Plänen der Werft gebaut. Fenster, kleine Aufbauten und genaue Farbtöne sind angenähert.'),/battle|fine/.test(d.model.model)&&(measuredModels[d.model.kind]?t(...measuredModels[d.model.kind]):d.typical?t('The model shows this type of ship in the size of the class. The place of funnels, masts, guns and deckhouses is assumed and was not compared with plans or photographs.','Das Modell zeigt diese Art Schiff in der Größe der Klasse. Die Lage von Schornsteinen, Masten, Geschützen und Aufbauten ist angenommen und wurde nicht mit Plänen oder Fotos verglichen.'):d.steel?t('The model is built after the class of this ship: length, beam, turrets, funnels and masts. Ladders, hatches, vents, rails and other small fittings are those usual at the time, not proven for this ship. The paint is simplified.','Das Modell ist nach der Klasse dieses Schiffs gebaut: Länge, Breite, Türme, Schornsteine und Masten. Leitern, Luken, Lüfter, Relings und andere kleine Teile sind die damals üblichen, für dieses Schiff nicht belegt. Der Anstrich ist vereinfacht.'):s.t?t('The model shows what such ships of this navy looked like at the time. The paint is assumed.','Das Modell zeigt, wie solche Schiffe dieser Marine damals aussahen. Der Anstrich ist angenommen.'):d.measured?t('The model has the length and beam of this very ship and, where the usual armament for her number of guns is known, the ports on the lowest gun deck that go with it. The form of the hull, the stern, the carvings, the rig and the paint are those of her type and time, not taken from a plan of her own.','Das Modell hat die Länge und Breite genau dieses Schiffs und, wo die übliche Bewaffnung für seine Kanonenzahl bekannt ist, die passenden Stückpforten im untersten Batteriedeck. Form des Rumpfs, Heck, Schnitzereien, Takelung und Anstrich sind die seines Typs und seiner Zeit, nicht nach einem eigenen Plan.'):t('This is not yet a model of this very ship. It shows how ships of her size were built and rigged in her navy at that time. Her exact hull, her stern, the carvings and the paint are assumed. Models after the ships’ own plans follow, the best-known ships first.','Das ist noch kein Modell genau dieses Schiffs. Es zeigt, wie Schiffe dieser Größe damals in dieser Marine gebaut und getakelt wurden. Die genaue Form des Rumpfs und des Hecks, die Schnitzereien und der Anstrich sind angenommen. Modelle nach den eigenen Plänen der Schiffe folgen, die bekanntesten zuerst.')),
       d.battles&&d.battles.length>1&&!s.t&&t('Ships with the same name, navy and size in battles less than 30 years apart are taken for the same ship.','Schiffe mit gleichem Namen, gleicher Marine und Größe in Schlachten mit weniger als 30 Jahren Abstand gelten hier als dasselbe Schiff.')].filter(Boolean)
     const arms=details.arms[d.arms]
     const sources=new Map([...d.measured?[[d.measured[1],d.measured[0]]]:[],...(measuredModels[d.model.kind]?.[2]||[]).map(([n,u])=>[u,n]),...arms?.s?[[arms.s[1],arms.s[0]]]:[],...(history.ships[s.id]||[]).map(row=>history.sources[row[3]]).map(([n,u])=>[u,n]),...(d.see||[]).map(([n,u])=>[u,n]),...d.data?[[`https://www.wikidata.org/wiki/${d.data}`,t('Wikidata, for year, yard and size (CC0)','Wikidata, für Jahr, Werft und Größe (CC0)')]]:[],...(d.battles||[]).flatMap(([id])=>details.battles[id]).map(([n,u])=>[u,n]),...(d.voyages||[]).filter(v=>v[6]).map(v=>[v[6],t(v[4],v[5])])])
@@ -384,7 +396,8 @@ export function createShips(leave){
     search.placeholder=t('Ship, aircraft, tank, unit or battle','Schiff, Flugzeug, Panzer, Einheit oder Schlacht')
     search.setAttribute('aria-label',t('Search the register','Register durchsuchen'))
     kind.setAttribute('aria-label',t('Type','Typ'))
-    country.setAttribute('aria-label',t('Country','Land'))
+    country.setAttribute('aria-label',t('Nationality','Nationalität'))
+    nations.setAttribute('aria-label',t('Nationality','Nationalität'))
     story.textContent=t('With a story','Mit Geschichte')
     chips.setAttribute('aria-label',t('Period','Zeit'))
     const has=field=>new Set(ships.map(s=>s[field]))
@@ -394,7 +407,7 @@ export function createShips(leave){
     options(kind,t('All types','Alle Typen'),Object.entries(kinds).filter(([id])=>has('k').has(id)&&(!part||parts[part][1].includes(id))).map(([id,n])=>[id,t(...n)]))
     theme.setAttribute('aria-label',t('Theme','Thema'))
     options(theme,t('All themes','Alle Themen'),[...themes].filter(([id])=>ships.some(s=>s.a?.includes(id))).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
-    options(country,t('All countries','Alle Länder'),Object.entries(countries).filter(([id])=>has('c').has(id)).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
+    options(country,t('All nationalities','Alle Nationalitäten'),Object.entries(countries).filter(([id])=>has('c').has(id)).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
     partChips.setAttribute('aria-label',t('Part of the register','Teil des Registers'))
     partChips.replaceChildren(...[['',[['Everything','Alles']]],...Object.entries(parts)].map(([id,[n]])=>{const b=button('',()=>choosePart(id),t(...n));b.dataset.part=id;return b}))
     chips.replaceChildren(...[['','','',['All periods','Alle Zeiten']],...periods].map(([id,,,n])=>{const b=button('',()=>{period=id;filter()},t(...n));b.dataset.period=id;return b}))
