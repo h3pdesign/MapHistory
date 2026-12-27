@@ -1697,7 +1697,7 @@ en Too large for a heavy cruiser and too weak for a battleship, the Alaska was m
 de Zu groß für einen Schweren Kreuzer und zu schwach für ein Schlachtschiff, sollte die Alaska schnelle deutsche und japanische Kreuzer jagen. Als sie kam, gab es keine mehr. Sie schützte die Träger vor Iwojima und Okinawa und begleitete die schwer beschädigte Franklin in Sicherheit.
 
 = steel:Houston | cruiser | usa | 1930
-model northampton usa48
+model northampton42 usa48
 built 1929 | Newport News | Newport News
 rig Turbines, 32.5 knots. Nine 8 inch guns | Turbinen, 32,5 Knoten. Neun 20,3-cm-Geschütze
 crew 734 to 748 | 734 bis 748
@@ -1706,7 +1706,7 @@ en President Roosevelt liked to sail on her. In 1942 she was the largest America
 de Präsident Roosevelt fuhr gern mit ihr. 1942 war sie das größte amerikanische Schiff in Niederländisch-Indien. Nach der verlorenen Schlacht in der Javasee stießen sie und die australische Perth nachts auf eine japanische Landungsflotte und kämpften, bis die Granaten verschossen waren.
 
 = steel:Chicago | cruiser | usa | 1931
-model northampton usa48
+model northampton42 usa48
 built 1930 | Mare Island Navy Yard | Mare Island, Marinewerft
 rig Turbines, 32.5 knots. Nine 8 inch guns | Turbinen, 32,5 Knoten. Neun 20,3-cm-Geschütze
 crew 734 to 748 | 734 bis 748
@@ -1715,7 +1715,7 @@ en An unlucky ship: Japanese midget submarines attacked her in Sydney harbour, a
 de Ein Schiff ohne Glück: Im Hafen von Sydney griffen japanische Kleinst-U-Boote sie an, vor Savo riss ihr ein Torpedo einen Teil des Bugs ab, und vor Rennell trafen Torpedoflugzeuge sie an zwei Tagen hintereinander.
 
 = steel:Augusta | cruiser | usa | 1931
-model northampton usa48
+model northampton42 usa48
 built 1930 | Newport News | Newport News
 rig Turbines, 32.5 knots. Nine 8 inch guns | Turbinen, 32,5 Knoten. Neun 20,3-cm-Geschütze
 crew About 735 | Etwa 735
@@ -1724,7 +1724,7 @@ en Before the war she was the flagship at Shanghai, for a time under Captain Che
 de Vor dem Krieg war sie Flaggschiff in Shanghai, eine Zeit lang unter Kapitän Chester Nimitz. Im August 1941 traf Roosevelt an Bord Churchill, und sie einigten sich auf die Atlantikcharta. Am D-Day verfolgte General Bradley die Landung von ihrer Brücke.
 
 = steel:Indianapolis | cruiser | usa | 1932
-model portland usa48
+model portland43 usa48
 built 1931 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
 rig Turbines, 32.5 knots. Nine 8 inch guns | Turbinen, 32,5 Knoten. Neun 20,3-cm-Geschütze
 crew 917, 1,196 in 1945 | 917, 1945 1196
@@ -1733,7 +1733,7 @@ en She brought parts of the first atomic bomb to Tinian and sank four days later
 de Sie brachte Teile der ersten Atombombe nach Tinian und sank vier Tage später in zwölf Minuten. Niemand vermisste sie. Etwa 900 Mann trieben tagelang im Meer, gequält von Durst und Haien, bis ein Flugzeug sie zufällig entdeckte. Nur 316 überlebten.
 
 = steel:San Francisco | cruiser | usa | 1934
-model astoria usa48
+model neworleans43 usa48
 built 1933 | Mare Island Navy Yard | Mare Island, Marinewerft
 rig Turbines, 32.7 knots. Nine 8 inch guns | Turbinen, 32,7 Knoten. Neun 20,3-cm-Geschütze
 crew 868 | 868
@@ -1742,7 +1742,7 @@ en In the night battle off Guadalcanal on 13 November 1942 she fought the battle
 de In der Nachtschlacht vor Guadalcanal am 13. November 1942 kämpfte sie aus nächster Nähe gegen das Schlachtschiff Hiei. Admiral Callaghan und ihr Kommandant fielen auf der Brücke. Sie erhielt 45 Treffer und kam heim. Teile ihrer zerschossenen Brücke stehen als Denkmal in San Francisco.
 
 = steel:Quincy | cruiser | usa | 1936
-model astoria usa48
+model neworleans43 usa48
 built 1935 | Quincy, Bethlehem Steel | Quincy, Bethlehem Steel
 rig Turbines, 32.7 knots. Nine 8 inch guns | Turbinen, 32,7 Knoten. Neun 20,3-cm-Geschütze
 crew 868 | 868
@@ -1751,7 +1751,7 @@ en Two days after the landing on Guadalcanal a Japanese cruiser squadron surpris
 de Zwei Tage nach der Landung auf Guadalcanal überraschte ein japanischer Kreuzerverband nachts die Alliierten. Die Quincy geriet zwischen zwei Linien und brannte sofort, doch eine ihrer letzten Granaten traf den Kartenraum des Flaggschiffs Chōkai.
 
 = steel:Brooklyn | cruiser | usa | 1937
-model brooklyn usa48
+model brooklyn43 usa48
 built 1936 | New York Navy Yard | New York, Marinewerft
 rig Turbines, 32.5 knots. Fifteen 6 inch guns | Turbinen, 32,5 Knoten. Fünfzehn 15,2-cm-Geschütze
 crew 868 | 868
@@ -1760,7 +1760,7 @@ en With five triple turrets she was the American answer to the Japanese Mogami. 
 de Mit fünf Drillingstürmen war sie die amerikanische Antwort auf die japanische Mogami. Sie unterstützte die Landungen in Marokko, auf Sizilien, bei Salerno und Anzio. Als O'Higgins fuhr sie bis 1992 in der Marine Chiles.
 
 = steel:Phoenix | cruiser | usa | 1938
-model brooklyn usa48
+model brooklyn43 usa48
 built 1938 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
 rig Turbines, 32.5 knots. Fifteen 6 inch guns | Turbinen, 32,5 Knoten. Fünfzehn 15,2-cm-Geschütze
 crew 868 | 868
@@ -1769,7 +1769,7 @@ en The Phoenix came through Pearl Harbor and the whole Pacific War almost withou
 de Die Phoenix überstand Pearl Harbor und den ganzen Pazifikkrieg fast ohne Kratzer. 1951 kaufte Argentinien sie. Als General Belgrano wurde sie im Falklandkrieg vom britischen U-Boot Conqueror versenkt, das erste Schiff, das ein Atom-U-Boot im Krieg versenkte.
 
 = steel:Helena | cruiser | usa | 1939
-model brooklyn usa48
+model stlouis43 usa48
 built 1938 | New York Navy Yard | New York, Marinewerft
 rig Turbines, 32.5 knots. Fifteen 6 inch guns | Turbinen, 32,5 Knoten. Fünfzehn 15,2-cm-Geschütze
 crew 868 | 868
@@ -1796,7 +1796,7 @@ en Damaged in the night battle off Guadalcanal, she was on her way out when a se
 de In der Nachtschlacht vor Guadalcanal beschädigt, war sie auf dem Rückweg, als ein zweiter Torpedo die Munitionskammer traf. In zwanzig Sekunden war sie verschwunden. Mit ihr starben die fünf Brüder Sullivan, die darauf bestanden hatten, auf demselben Schiff zu dienen.
 
 = steel:Baltimore | cruiser | usa | 1943
-model baltimore usa48
+model baltimore43 usa48
 built 1942 | Quincy, Bethlehem Steel | Quincy, Bethlehem Steel
 rig Turbines, 33 knots. Nine 8 inch guns | Turbinen, 33 Knoten. Neun 20,3-cm-Geschütze
 crew 2,039 | 2039
