@@ -104,7 +104,7 @@ live amo a Amo | Wolfenbuettel 1707-1727; Halle 1727-1730; Wittenberg 1730-1736;
 live forster a Forster | Kassel 1779-1784; Vilnius 1784-1787; Mainz 1788-1793; Paris 1793-1794
 live lavater a Lavater | Zurich 1741-1801
 live pestalozzi a Pestalozzi | Zurich 1746-1768; Neuhof 1769-1798; Stans 1798-1799; Burgdorf 1799-1804; Yverdon 1804-1825; Neuhof 1825-1827
-live frederick a Frederick II~Friedrich II. | Berlin 1712-1736; Rheinsberg 1736-1740; Potsdam 1747-1786
+live frederick a Frederick II~Friedrich II. | Berlin 1712-1730; Kustrin 1730-1732; Neuruppin 1732-1736; Rheinsberg 1736-1740; Charlottenburg 1740-1747; Potsdam 1747-1786
 live joseph2 a Joseph II | Vienna 1741-1790
 live montesquieu f Montesquieu | LaBrede 1689-1728; London 1729-1731; LaBrede 1731-1755
 live voltaire f Voltaire | Paris 1694-1726; London 1726-1728; Paris 1729-1734; Cirey 1734-1749; Potsdam 1750-1753; Geneva 1755-1758; Ferney 1759-1778
@@ -170,20 +170,36 @@ meet 1727 Franklin’s club of improvement | franklin
 meet 1728 Haller travels through the Alps | haller
 meet 1729 Montesquieu studies England | montesquieu
 meet 1730 Gottsched gives poetry its rules | gottsched gottschedin
+meet 1730 Prince Frederick tries to flee | frederick
+meet 1730 Execution of Katte | frederick
 meet 1732 Laura Bassi becomes a professor | bassi
 meet 1732 Linnaeus sets out for Lapland | linnaeus
 meet 1734 Voltaire's Philosophical Letters | voltaire
 meet 1734 Anton Wilhelm Amo becomes a doctor | amo
 meet 1734 Voltaire and Émilie du Châtelet at Cirey | voltaire chatelet
+meet 1734 The crown prince visits old Prince Eugene | frederick
 meet 1736 Maupertuis measures the Earth in Lapland | maupertuis
 meet 1736 Lomonosov studies with Wolff | lomonosov wolff
 meet 1737 Madame Geoffrin opens her salon | geoffrin
+meet 1737 Frederick at Rheinsberg | frederick
+meet 1738 Frederick becomes a freemason | frederick
 meet 1739 Hume’s Treatise of Human Nature | hume
 meet 1739 Buffon takes over the king’s garden | buffon
 meet 1740 Frederick II curbs torture | frederick wolff
+meet 1740 Königsberg pays homage to Frederick II | frederick
+meet 1740 Frederick visits Strasbourg in disguise | frederick
+meet 1740 Voltaire and Frederick meet at last | voltaire frederick maupertuis
+meet 1740 Frederick II becomes King of Prussia | frederick
+meet 1740 Frederick II invades Silesia | frederick
 meet 1741 Euler comes to Berlin | euler frederick
+meet 1741 Battle of Mollwitz | frederick
+meet 1742 Battle of Chotusitz | frederick
 meet 1744 Vico’s last New Science | vico
+meet 1745 Battle of Hohenfriedberg | frederick
+meet 1745 Battle of Soor | frederick
+meet 1745 Sanssouci built in Potsdam | frederick
 meet 1747 Man, a machine | lamettrie
+meet 1747 Draining the Oderbruch | frederick
 meet 1748 Montesquieu’s Spirit of the Laws | montesquieu
 meet 1748 Agnesi’s textbook of analysis | agnesi
 meet 1749 Lessing’s play The Jews | lessing
@@ -191,6 +207,7 @@ meet 1749 Diderot is imprisoned at Vincennes | diderot rousseau
 meet 1749 Émilie du Châtelet finishes Newton | chatelet
 meet 1750 Voltaire at the king’s table | voltaire frederick lamettrie maupertuis
 meet 1751 First volume of the Encyclopédie | diderot dalembert
+meet 1751 Frederick on the sea at Emden | frederick
 meet 1753 Grimm’s secret newsletter | grimm
 meet 1753 Voltaire is arrested in Frankfurt | voltaire frederick
 meet 1754 Dorothea Erxleben, doctor of medicine | erxleben
@@ -198,14 +215,35 @@ meet 1754 Lessing meets Moses Mendelssohn | lessing mendelssohn
 meet 1755 Rousseau on inequality | rousseau voltaire
 meet 1755 Winckelmann on imitating Greek art | winckelmann
 meet 1755 Moscow University founded | lomonosov
+meet 1755 The king in a black wig on a Dutch canal boat | frederick
+meet 1756 Prussia invades Saxony | frederick
+meet 1756 Battle of Lobositz | frederick
+meet 1757 Battle of Prague | frederick
+meet 1757 Battle of Kolín | frederick
+meet 1757 Battle of Rossbach | frederick
+meet 1757 Battle of Leuthen | frederick
+meet 1758 Siege of Olmütz | frederick
+meet 1758 Battle of Zorndorf | frederick
+meet 1758 Battle of Hochkirch | frederick
+meet 1758 Relief of Neisse | frederick
 meet 1759 The Encyclopédie is banned | diderot dalembert helvetius
 meet 1759 Letters on the newest literature | lessing mendelssohn nicolai
 meet 1759 Voltaire's Candide | voltaire
 meet 1759 Portugal expels the Jesuits | pombal
+meet 1759 Battle of Kunersdorf | frederick
+meet 1760 Frederick talks to Gellert | frederick
+meet 1760 Frederick bombards Dresden | frederick
+meet 1760 Battle of Liegnitz | frederick
+meet 1760 Battle of Torgau | frederick
+meet 1761 Camp of Bunzelwitz | frederick
 meet 1762 Princess Dashkova rides with Catherine | catherine dashkova
 meet 1762 Rousseau on the run | rousseau frederick
 meet 1762 Herder studies with Kant | herder kant
+meet 1762 Battle of Burkersdorf | frederick
+meet 1762 Frederick retakes Schweidnitz | frederick
 meet 1763 Mendelssohn wins, Kant comes second | mendelssohn kant
+meet 1763 Peace of Hubertusburg | frederick
+meet 1763 New Palace in Potsdam | frederick
 meet 1764 The Coffee House of Milan | verri beccaria
 meet 1764 Beccaria's On Crimes and Punishments | beccaria
 meet 1764 Gibbon’s idea on the Capitol | gibbon
@@ -219,12 +257,17 @@ meet 1766 Madame Geoffrin visits her king | geoffrin joseph2
 meet 1767 Mendelssohn’s Phaedon | mendelssohn
 meet 1768 Winckelmann is murdered | winckelmann
 meet 1768 Reimarus dies with a secret | reimarus
+meet 1768 Frederick visits the Oranges at Het Loo | frederick
 meet 1769 Lavater demands that Mendelssohn convert | lavater mendelssohn
+meet 1769 Frederick receives Joseph II at Neisse | frederick joseph2
 meet 1770 Herder visits Lessing | herder lessing
 meet 1770 Struensee frees the press | struensee
 meet 1770 Holbach’s System of Nature | holbach
+meet 1770 Frederick visits Joseph II in Moravia | frederick joseph2
 meet 1771 Sophie von La Roche opens her house | laroche wieland
 meet 1772 Pombal reforms the university | pombal
+meet 1772 First Partition of Poland | frederick
+meet 1772 Frederick plans a province not yet his | frederick
 meet 1773 The poems of Phillis Wheatley | wheatley
 meet 1773 Diderot and the empress | diderot catherine grimm
 meet 1774 Basedow opens the Philanthropin | basedow
@@ -239,6 +282,8 @@ meet 1776 David Hume dies cheerfully | hume smith
 meet 1776 Franklin conquers Paris | franklin
 meet 1778 Voltaire’s triumph and death | voltaire franklin
 meet 1779 Lessing’s Nathan the Wise | lessing
+meet 1779 A day with the king in the Rhinluch | frederick
+meet 1779 Peace of Teschen | frederick
 meet 1780 Lichtenberg’s lightning rod | lichtenberg
 meet 1781 William Herschel identifies Uranus | herschel carolineherschel
 meet 1781 Kant's Critique of Pure Reason | kant
@@ -248,6 +293,7 @@ meet 1782 Maimon meets Mendelssohn | maimon mendelssohn
 meet 1783 Princess Dashkova directs the academy | dashkova euler catherine
 meet 1783 Mendelssohn’s Jerusalem | mendelssohn kant
 meet 1784 What is Enlightenment? | kant mendelssohn
+meet 1785 Six hours in the rain | frederick
 meet 1786 Death of Mendelssohn | mendelssohn
 meet 1786 Caroline Herschel finds a comet | carolineherschel
 meet 1786 Goethe and Moritz in Rome | moritz

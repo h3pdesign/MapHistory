@@ -15,7 +15,7 @@ const story=(name,text)=>({item:{name,text}}),at=([x,z],y)=>[x,y,z]
 const sides=({F})=>({n:(v,a,b)=>Object.assign(F(b,v,a,v),{c:u=>b-u}),s:(v,a,b)=>Object.assign(F(a,v,b,v),{c:u=>u-a}),e:(u,a,b)=>Object.assign(F(u,b,u,a),{c:v=>b-v}),w:(u,a,b)=>Object.assign(F(u,a,u,b),{c:v=>v-a})})
 
 function more(k,ground,p){k.using({ink:STONE,kind:ASHLAR},()=>{
-  const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:'#59616b'}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:LEAD}),r=ruins(k,ground),t=tools(k,m,o)
+  const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:'#59616b'}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:LEAD,inlay:'#cbbfa4'}),r=ruins(k,ground),t=tools(k,m,o)
   keep(k,m,o,r,t);martelet(k,m,o,r,t);outer(k,m,o,r,t);lodge(k,m,o,t);church(k,m,o,t);gate(k,m,o,t);rim(k)
   // The chestnuts before the lodge.
   for(const [x,z,h] of [[52,-176,17],[44,-166,16],[58,-166,18],[34,-158,15],[50,-155,17],[64,-154,14],[26,-148,15],[40,-146,18],[56,-143,16],[16,-140,14],[30,-134,16],[46,-132,15],[8,-128,14],[62,-178,14]])p.tree(x,z,{kind:'round',h,ink:['#4d6635','#5c7340','#435b2f'][Math.round(h)%3]})
