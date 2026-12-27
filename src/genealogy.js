@@ -75,10 +75,18 @@ export function createGenealogy(leave){
     function count(houses,c){return houses.filter(h=>tone[h]===c).length}
     names=new Map(areaGroups.flatMap(g=>g.areas).map(area=>[area.id,area]))
     index=Object.entries(read.people).map(([id,p])=>({id,rank:reigns.has(id)?0:1,born:yearOf(p.b)??9999,
-      text:normalize([p.n,p.de||'',...(reigns.get(id)||[]).flatMap(r=>[r.name,...r.throne.name])].join(' '))})).sort((a,b)=>a.rank-b.rank||a.born-b.born)
+      text:normalize([p.n,p.de||'',...p.l?.slice(1)||[],...(reigns.get(id)||[]).flatMap(r=>[r.name,...r.throne.name])].join(' '))})).sort((a,b)=>a.rank-b.rank||a.born-b.born)
     data=read
   }
   const name=id=>t(data.people[id].n,data.people[id].de||data.people[id].n)
+  // The name in the language of the country, where it differs from the one that is shown.
+  function native(id){
+    const [lang,text]=data.people[id].l||[]
+    if(!text||text===name(id))return
+    const line=make('i','native',text)
+    line.lang=lang
+    return line
+  }
   // The name without the land, for the overview.
   const brief=id=>name(id).replace(/(,| of | von | \(| de' | zu ).*/,'')
   const when=(from,to)=>!to?t('since ','seit ')+from:from===to?String(from):from+'–'+to
@@ -140,7 +148,7 @@ export function createGenealogy(leave){
       const found=index.filter(p=>words.every(w=>p.text.includes(w)))
       rows.replaceChildren(...found.slice(0,80).map(({id})=>{
         const own=reigns.get(id)
-        return line(id,name(id),[own&&[...new Set(own.map(r=>t(...r.throne.name)))].join(', '),life(data.people[id])].filter(Boolean).join(' · '),colour(id),()=>visit(id))
+        return line(id,name(id),[native(id)?.textContent,own&&[...new Set(own.map(r=>t(...r.throne.name)))].join(', '),life(data.people[id])].filter(Boolean).join(' · '),colour(id),()=>visit(id))
       }))
       if(found.length!==1)rows.prepend(make('p','',!found.length?t('Nobody found','Niemand gefunden'):found.length+t(' people',' Personen')+(found.length>80?t(', the first 80 shown',', die ersten 80 gezeigt'):'')))
       return
@@ -155,7 +163,7 @@ export function createGenealogy(leave){
       own.to=own.to&&to&&Math.max(own.to,to)
     }
     rows.replaceChildren(...[...found].map(([id,{throne,house,lands,from,to}])=>
-      line(id,name(id),lands.join(', ')+' · '+when(from,to),tone[house],()=>show({mode:'throne',throne:throne===state.throne||!lands.includes(t(...state.throne?.name||['','']))?throne:state.throne,person:id}))))
+      line(id,name(id),[native(id)?.textContent,lands.join(', '),when(from,to)].filter(Boolean).join(' · '),tone[house],()=>show({mode:'throne',throne:throne===state.throne||!lands.includes(t(...state.throne?.name||['','']))?throne:state.throne,person:id}))))
   }
   function setYear(value){
     year=Math.max(first,Math.min(now,Math.round(value)||year))
@@ -230,12 +238,12 @@ export function createGenealogy(leave){
       else small.append(life(p)||' ')
       const wed=mode==='throne'&&here?.length?couples(data.people,id).filter(c=>c.partner&&c.married):[]
       const b=button('person'+(here?.length?' ruler':''),()=>mode==='throne'?show({...state,person:id}):visit(id),picture(id,true),
-        make('div','',make('span','',name(id)),small,wed[0]&&make('small','wed',rings(),make('b','',name(wed[0].partner)),wed.length>1&&make('i','','+'+(wed.length-1)))),make('em','',brief(id)))
+        make('div','',make('span','',name(id)),native(id),small,wed[0]&&make('small','wed',rings(),make('b','',name(wed[0].partner)),wed.length>1&&make('i','','+'+(wed.length-1)))),make('em','',brief(id)))
       b.dataset.id=id
       b.style.cssText=`left:${x}px;top:${y}px;width:${box.width}px;height:${mode==='throne'?tall:box.height}px`
       const house=here?.find(r=>r.house!==null)?.house
       if(house!==undefined)b.style.setProperty('--tone',tone[house])
-      b.title=name(id)+(life(p)?' · '+life(p):'')
+      b.title=[name(id),native(id)?.textContent].filter(Boolean).join(' · ')+(life(p)?' · '+life(p):'')
       return b
     }))
     headline()
@@ -349,7 +357,7 @@ export function createGenealogy(leave){
   // What is known about a person, with ways to relatives, events and maps.
   const map=(area,from,to,extra='')=>openLink(`#history?area=${encodeURIComponent(area)}&years=${from}-${to}${extra}`)
   function link(id,detail){
-    const b=button('relative',()=>visit(id),make('span','',name(id)),make('small','',detail??life(data.people[id])))
+    const b=button('relative',()=>visit(id),make('span','',name(id),native(id)),make('small','',detail??life(data.people[id])))
     if(portraits.people[id]){b.classList.add('pictured');b.prepend(picture(id,true))}
     if(colour(id)){b.classList.add('ruler');b.style.setProperty('--tone',colour(id))}
     return b
@@ -374,7 +382,7 @@ export function createGenealogy(leave){
     close.setAttribute('aria-label',t('Close','Schließen'))
     const houses=[...new Set(own.map(r=>r.house))].filter(h=>h!==null).map(h=>t(...data.houses[h]))
     const arm=own.map(r=>r.house).find(h=>shield(h))
-    parts.push(make('div','cardTop',arm!==undefined&&shield(arm),make('div','',houses.length&&make('p','kicker',houses.join(' · ')),make('h2','',name(id))),close))
+    parts.push(make('div','cardTop',arm!==undefined&&shield(arm),make('div','',houses.length&&make('p','kicker',houses.join(' · ')),make('h2','',name(id)),native(id)),close))
     const shown=portrait(id)
     if(shown)parts.push(shown)
     const actions=make('div','actions')

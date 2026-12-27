@@ -1,0 +1,346 @@
+# Names in the language of the country, shown beside the English or German one and found by the search:
+# item | language | name | further names for the search only | # English name
+# Denmark: kings and queens as in Lex, the Danish encyclopedia (kongerækken i Danmark, dronningerækken; read 27 December 2026).
+# Their other relatives as in Wikidata (CC0), read through once.
+Q314490 | da | Gorm den Gamle # Gorm the Old
+Q201041 | da | Harald Blåtand | Harald 1. # Harald Bluetooth
+Q181896 | da | Svend Tveskæg | Svend 1. # Swein Forkbeard
+Q311011 | da | Harald 2. # Harald II of Denmark
+Q134128 | da | Knud den Store | Knud 2. # Cnut the Great
+Q190091 | da | Hardeknud | Knud 3. # Harthacanute
+Q310999 | da | Magnus den Gode # Magnus the Good
+Q246812 | da | Svend Estridsen | Svend 2. # Sweyn II of Denmark
+Q225212 | da | Harald Hen | Harald 3. # Harald III of Denmark
+Q212284 | da | Knud den Hellige | Knud 4. # Canute IV of Denmark
+Q266495 | da | Oluf Hunger | Oluf 1. # Olaf I of Denmark
+Q318478 | da | Erik Ejegod | Erik 1. # Eric I of Denmark
+Q364751 | da | Niels # Niels
+Q365085 | da | Erik Emune | Erik 2. # Eric II of Denmark
+Q365064 | da | Erik Lam | Erik 3. # Eric III of Denmark
+Q381042 | da | Svend Grathe | Svend 3. # Sweyn III of Denmark
+Q381080 | da | Knud Magnussen | Knud 5. # Canute V of Denmark
+Q297194 | da | Valdemar den Store | Valdemar 1. # Valdemar I of Denmark
+Q359596 | da | Knud 6. # Canute VI of Denmark
+Q157799 | da | Valdemar Sejr | Valdemar 2. # Valdemar II of Denmark
+Q481439 | da | Valdemar den Unge # Valdemar the Young
+Q350226 | da | Erik Plovpenning | Erik 4. # Eric IV of Denmark
+Q27932 | da | Abel # Abel of Denmark
+Q206315 | da | Christoffer 1. # Christopher I of Denmark
+Q359588 | da | Erik Klipping | Erik 5. # Eric V of Denmark
+Q359601 | da | Erik Menved | Erik 6. # Eric VI of Denmark
+Q350186 | da | Christoffer 2. # Christopher II of Denmark
+Q381082 | da | Valdemar 3. # Valdemar III of Denmark
+Q216630 | da | Valdemar Atterdag | Valdemar 4. # Valdemar IV of Denmark
+Q313879 | da | Oluf 2. # Olaf II of Denmark
+Q202266 | da | Margrete 1. # Margaret I of Denmark
+Q161958 | da | Erik af Pommern | Erik 7. # Eric of Pomerania
+Q58056 | da | Christoffer af Bayern | Christoffer 3. # Christopher of Bavaria
+Q153940 | da | Christian 1. # Christian I of Denmark
+Q157776 | da | Hans # John, King of Denmark
+Q154460 | da | Christian 2. # Christian II of Denmark
+Q157789 | da | Frederik 1. # Frederick I of Denmark
+Q154998 | da | Christian 3. # Christian III of Denmark
+Q154041 | da | Frederik 2. # Frederick II of Denmark
+Q153586 | da | Christian 4. # Christian IV of Denmark
+Q157812 | da | Frederik 3. # Frederick III of Denmark
+Q157793 | da | Christian 5. # Christian V of Denmark
+Q161059 | da | Frederik 4. # Frederik IV of Denmark
+Q154993 | da | Christian 6. # Christian VI of Denmark
+Q156187 | da | Frederik 5. # Frederick V of Denmark
+Q156572 | da | Christian 7. # Christian VII of Denmark
+Q155002 | da | Frederik 6. # Frederick VI of Denmark
+Q157781 | da | Christian 8. # Christian VIII of Denmark
+Q94941 | da | Frederik 7. # Frederick VII of Denmark
+Q151305 | da | Christian 9. # Christian IX of Denmark
+Q152756 | da | Frederik 8. # Frederik VIII of Denmark
+Q156617 | da | Christian 10. # Christian X of Denmark
+Q151312 | da | Frederik 9. # Frederik IX of Denmark
+Q102139 | da | Margrethe 2. # Margrethe II of Denmark
+Q1004037 | da | Frederik 10. # Frederik X of Denmark
+Q442876 | da | Hardeknud # Harthacnut I of Denmark
+Q242395 | da | Thyra Danebod # Thyra
+Q30636729 | da | Toke Gormsen # Toke Gormsson
+Q201041 | da | Harald Blåtand | Harald 1. # Harald Bluetooth
+Q270541 | da | Gunhild Kongemoder # Gunnhild
+Q3354760 | da | Strut-Harald # Strut-Harald
+Q5960270 | da | Knud Danaást # Canute Danaást
+Q314490 | da | Gorm den Gamle # Gorm the Old
+Q3352994 | da | Tove fra Venden # Tove of the Obotrites
+Q16596800 | da | Gunhild # Gunhild
+Q1781558 | da | Gyrid Olavsdatter # Gyrid of Sweden
+Q181896 | da | Svend Tveskæg | Svend 1. # Swein Forkbeard
+Q459894 | da | Thyra Haraldsdatter # Tyra of Denmark
+Q4806686 | da | Gunhild Haraldsdatter # Gunhilde
+Q2887133 | da | Gunhild af Polen # Gunhild of Wenden
+Q242746 | da | Sigrid Storråde # Sigrid the Haughty
+Q2981947 | da | Estrid Svendsdatter # Estrid Svendsdatter
+Q134128 | da | Knud den Store | Knud 2. # Cnut the Great
+Q311011 | da | Harald 2. # Harald II of Denmark
+Q9283247 | da | Gyda Svendsdatter # Gyda Svendsdatter
+Q40061 | da | Emma af Normandiet # Emma of Normandy
+Q36731 | da | Svend Knutsson # Svein Knutsson
+Q188627 | da | Harald Harefod # Harold Harefoot
+Q190091 | da | Hardeknud | Knud 3. # Harthacanute
+Q254545 | da | Gunhild # Gunhilda of Denmark
+Q24056435 | da | Ragnhild Magnusdatter # Ragnhild Magnusdatter
+Q1710670 | da | Ulf Jarl # Ulf the Earl
+Q3356544 | da | Tora Torbergsdatter # Tora Torbergsdatter
+Q2192244 | da | Gyda Anundsdatter # Gyda of Sweden
+Q225212 | da | Harald Hen | Harald 3. # Harald III of Denmark
+Q212284 | da | Knud den Hellige | Knud 4. # Canute IV of Denmark
+Q28148455 | da | Benedikt # Benedict
+Q266495 | da | Oluf Hunger | Oluf 1. # Olaf I of Denmark
+Q1498722 | da | Svend Korsfarer # Sweyn the Crusader
+Q318478 | da | Erik Ejegod | Erik 1. # Eric I of Denmark
+Q50975318 | da | Bjørn Svendsen # Bjørn Svendsen
+Q364751 | da | Niels # Niels
+Q3494397 | da | Ingrid Svendsdatter # Ingerid of Denmark
+Q4772088 | da | Svend Tronkræver # Svend Tronkræver
+Q4772140 | da | Sigrid Svendsdatter # Sigrid Svendsdatter
+Q28149907 | da | Ubbe # Ubbe
+Q246812 | da | Svend Estridsen | Svend 2. # Sweyn II of Denmark
+Q3116086 | da | Margrete Asbjørnsdatter # Margareta Hasbjörnsdatter
+Q353823 | da | Edel af Flandern # Adela of Flanders
+Q4266847 | da | Cæcilia af Danmark # Cæcilia Knudsdatter
+Q4267718 | da | Ingegerd af Danmark # Ingegerd Knutsdotter of Denmark
+Q378217 | da | Karl af Flandern # Charles I, Count of Flanders
+Q262187 | da | Ingegerd af Norge # Ingegerd of Norway
+Q2741817 | da | Bodil # Boedil Thurgotsdatter
+Q3127251 | da | Harald Kesja # Harald Kesja
+Q365085 | da | Erik Emune | Erik 2. # Eric II of Denmark
+Q434760 | da | Knud Lavard # Canute Lavard
+Q75385237 | da | Ragnhild Eriksdatter # Ragnhild Eriksdottir
+Q262305 | da | Margrete Fredkulla # Margaret Fredkulla
+Q2051043 | da | Ulvhild # Ulvhild Håkansdotter
+Q347954 | da | Magnus den Stærke # Magnus I of Sweden
+Q122842169 | da | Thunna # Thunna
+Q2919957 | da | Malmfred af Kyiv # Malmfred of Kyiv
+Q381042 | da | Svend Grathe | Svend 3. # Sweyn III of Denmark
+Q16197796 | da | Hakon Jyde # Hakon Sunnivasson
+Q2741809 | da | Lutgard af Salzwedel # Lutgard of Salzwedel
+Q1210372 | da | Adela af Meissen # Adela of Meissen
+Q117480396 | da | Luitgard af Danmark # Luitgard of Denmark
+Q2241510 | da | Rikissa af Polen # Richeza of Poland, Queen of Sweden
+Q1934051 | da | Helena af Sverige # Helena of Sweden
+Q573277 | da | Valdemar Knudsen # Valdemar of Denmark
+Q61890586 | da | Hildegard af Danmark # Hildegard of Denmark
+Q4773216 | da | Niels den Hellige # Niels of Aarhus
+Q1445064 | da | Ingeborg af Novgorod # Ingeborg of Kyiv
+Q108718353 | da | Tove # Tove
+Q2026887 | da | Sofia af Minsk # Sofia of Minsk
+Q25176142 | da | Christoffer af Slesvig # Christopher of Jutland
+Q359596 | da | Knud 6. # Canute VI of Denmark
+Q1974294 | da | Sofie af Danmark # Sophie of Denmark
+Q157799 | da | Valdemar Sejr | Valdemar 2. # Valdemar II of Denmark
+Q231755 | da | Ingeborg af Danmark # Ingeborg of Denmark, Queen of France
+Q324085 | da | Helene af Danmark # Helena of Denmark
+Q287563 | da | Richeza af Danmark # Richeza of Denmark
+Q297194 | da | Valdemar den Store | Valdemar 1. # Valdemar I of Denmark
+Q258776 | da | Gertrud af Sachsen # Gertrude of Bavaria
+Q263412 | da | Dagmar af Bøhmen # Dagmar of Bohemia
+Q4953376 | da | Helena Guttormsdatter # Helena Guttormsdatter
+Q253571 | da | Berengaria af Portugal # Berengaria of Portugal
+Q3743799 | da | Knud Valdemarsen # Canute, Duke of Estonia
+Q481439 | da | Valdemar den Unge # Valdemar the Young
+Q350226 | da | Erik Plovpenning | Erik 4. # Eric IV of Denmark
+Q470199 | da | Sofia af Danmark # Sophia of Denmark
+Q27932 | da | Abel # Abel of Denmark
+Q206315 | da | Christoffer 1. # Christopher I of Denmark
+Q7031435 | da | Niels af Halland # Niels, Count of Halland
+Q259116 | da | Eleonora af Portugal # Eleanor of Portugal
+Q769720 | da | Jutta af Sachsen # Jutta of Saxony
+Q2321295 | da | Sofia Eriksdatter af Danmark # Sophia of Denmark
+Q287511 | da | Ingeborg af Danmark # Ingeborg of Denmark, Queen of Norway
+Q3492100 | da | Jutta af Danmark # Jutta Eriksdotter
+Q3492875 | da | Agnes af Danmark # Agnes of Denmark
+Q287503 | da | Mechtilde af Holsten # Matilda of Holstein
+Q551210 | da | Valdemar 3. af Slesvig # Valdemar III, Duke of Schleswig
+Q547011 | da | Erik 1. af Slesvig # Eric I, Duke of Schleswig
+Q4666520 | da | Abel Abelsøn # Abel, Lord of Langeland
+Q266533 | da | Margrete Sambiria # Margaret Sambiria
+Q359588 | da | Erik Klipping | Erik 5. # Eric V of Denmark
+Q54616459 | da | Matilda # Matilda
+Q262204 | da | Agnes af Brandenburg # Agnes of Brandenburg
+Q359601 | da | Erik Menved | Erik 6. # Eric VI of Denmark
+Q4974852 | da | Richiza # Richiza
+Q350186 | da | Christoffer 2. # Christopher II of Denmark
+Q291409 | da | Margrethe Eriksdatter af Danmark # Martha of Denmark
+Q1883688 | da | Ingeborg Magnusdatter af Sverige # Ingeborg Magnusdotter of Sweden
+Q2697022 | da | Eufemia af Pommern # Euphemia of Pomerania
+Q4965594 | da | Margrethe # Margaret of Denmark
+Q4774063 | da | Erik Christoffersen # Eric Christoffersen of Denmark
+Q4774081 | da | Otto Christoffersen # Otto, Duke of Lolland and Estonia
+Q216630 | da | Valdemar Atterdag | Valdemar 4. # Valdemar IV of Denmark
+Q476001 | da | Erik 2. af Sønderjylland # Eric II, Duke of Schleswig
+Q2404348 | da | Adelheid af Holsten-Rendsburg # Adelaide of Holstein-Rendsburg
+Q552665 | da | Henrik af Sønderjylland # Henry, Duke of Schleswig
+Q2599803 | da | Helvig af Slesvig # Helvig of Schleswig
+Q3376556 | da | Christoffer af Lolland # Christopher, Duke of Lolland
+Q3359432 | da | Ingeborg af Danmark # Ingeborg of Denmark, Duchess of Mecklenburg
+Q202266 | da | Margrete 1. # Margaret I of Denmark
+Q313015 | da | Håkon 6. af Norge # Haakon VI of Norway
+Q313879 | da | Oluf 2. # Olaf II of Denmark
+Q4965774 | da | Maria af Mecklenburg-Schwerin # Maria of Mecklenburg-Schwerin
+Q235447 | da | Filippa af England # Philippa of England
+Q4942289 | da | Cæcilia # Cecilia
+Q9254868 | da | Erik # Erik
+Q65946 | da | Johan af Pfalz-Neumarkt # John
+Q462536 | da | Katarina af Pommern # Catherine of Pomerania, Countess Palatine of Neumarkt
+Q61873 | da | Dorothea af Brandenburg # Dorothea of Brandenburg
+Q564115 | da | Didrik den Lykkelige # Dietrich, Count of Oldenburg
+Q157776 | da | Hans # John, King of Denmark
+Q233804 | da | Margrete af Danmark # Margaret of Denmark, Queen of Scotland
+Q157789 | da | Frederik 1. # Frederick I of Denmark
+Q153940 | da | Christian 1. # Christian I of Denmark
+Q60386 | da | Christine af Sachsen # Christina of Saxony
+Q154460 | da | Christian 2. # Christian II of Denmark
+Q1677785 | da | Jacob den Danske # Jacob the Dacian
+Q66516 | da | Elisabeth af Danmark # Elizabeth of Denmark, Electress of Brandenburg
+Q4774858 | da | Frans af Danmark # Prince Francis of Denmark
+Q157884 | da | Elisabeth af Habsburg # Isabella of Austria
+Q3428831 | da | Hans af Danmark # Prince John of Denmark
+Q272252 | da | Dorothea af Danmark # Dorothea of Denmark, Electress Palatine
+Q233821 | da | Christine af Danmark # Christina of Denmark
+Q260926 | da | Anna af Brandenburg # Anna of Brandenburg
+Q233790 | da | Sophie af Pommern # Sophie of Pomerania
+Q154998 | da | Christian 3. # Christian III of Denmark
+Q440412 | da | Dorothea af Danmark # Dorothea of Denmark
+Q568967 | da | Hans den Ældre # John II, Duke of Schleswig-Holstein-Haderslev
+Q2334373 | da | Elisabeth af Danmark # Elizabeth of Denmark, Duchess of Mecklenburg
+Q60211 | da | Adolf af Slesvig-Holsten-Gottorp # Adolf I, Duke of Schleswig-Holstein-Gottorp
+Q3374718 | da | Dorothea af Danmark # Dorothea of Denmark, Duchess of Mecklenburg
+Q876198 | da | Frederik af Danmark # Frederick of Denmark
+Q234549 | da | Dorothea af Sachsen-Lauenburg # Dorothea of Saxe-Lauenburg
+Q269656 | da | Anna af Danmark # Anne of Denmark, Electress of Saxony
+Q154041 | da | Frederik 2. # Frederick II of Denmark
+Q461367 | da | Magnus af Øsel # Magnus, Duke of Holstein
+Q708265 | da | Hans den Yngre # John the Younger, Duke of Schleswig-Holstein-Sonderburg
+Q2086776 | da | Dorothea af Danmark # Dorothea of Denmark, Duchess of Brunswick-Lüneburg
+Q57654 | da | Sophie af Mecklenburg # Sophie of Mecklenburg-Güstrow
+Q2616482 | da | Elisabeth af Danmark # Elizabeth of Denmark, Duchess of Brunswick-Wolfenbüttel
+Q158248 | da | Anna af Danmark # Anne of Denmark
+Q153586 | da | Christian 4. # Christian IV of Denmark
+Q819778 | da | Ulrik af Danmark # Ulrik of Denmark
+Q274428 | da | Augusta af Danmark # Augusta of Denmark
+Q452932 | da | Hedevig af Danmark # Hedwig of Denmark
+Q3429250 | da | Hans af Danmark # John, Prince of Schleswig-Holstein
+Q170394 | da | Anna Cathrine af Brandenburg # Anne Catherine of Brandenburg
+Q2618131 | da | Kirsten Madsdatter # Kirsten Madsdatter
+Q276742 | da | Kirsten Munk # Kirsten Munk
+Q2414829 | da | Karen Andersdatter # Karen Andersdatter
+Q460566 | da | Vibeke Kruse # Vibeke Kruse
+Q12717780 | da | Frederik af Danmark # Frederick, Hereditary Prince of Denmark
+Q693480 | da | Christian af Danmark # Christian, Prince-Elect of Denmark
+Q157812 | da | Frederik 3. # Frederick III of Denmark
+Q559253 | da | Ulrik af Danmark # Ulrik of Denmark
+Q2411381 | da | Christian Ulrik Gyldenløve # Christian Ulrik Gyldenløve
+Q672470 | da | Hans Ulrik Gyldenløve # Hans Ulrik Gyldenløve
+Q4575564 | da | Anne Cathrine Rantzau # Anne Cathrine Christiansdatter
+Q2411371 | da | Sophie Elisabeth Pentz # Sophie Elisabeth Pentz
+Q262989 | da | Leonora Christina Ulfeldt # Leonora Christina Ulfeldt
+Q391053 | da | Valdemar Christian # Valdemar Christian of Schleswig-Holstein
+Q1755340 | da | Elisabeth Augusta Lindenov # Elisabeth Augusta Lindenov
+Q2411320 | da | Hedevig Ulfeldt # Hedevig Ulfeldt
+Q2411396 | da | Christiane Sehested # Christiane Sehested
+Q12326061 | da | Marie Cathrine Christiansdatter # Maria Katharina of Schleswig-Holstein
+Q2411332 | da | Dorothea Elisabeth Christiansdatter # Dorothea Elisabeth Christiansdatter
+Q2622086 | da | Ulrik Christian Gyldenløve # Ulrik Christian Gyldenløve
+Q3428292 | da | Elisabeth Sofie Gyldenløve # Elisabeth Sophia Gyldenløve
+Q1757339 | da | Margrethe Pape # Margrethe Pape
+Q231764 | da | Sophie Amalie af Braunschweig-Lüneburg # Sophie Amalie of Brunswick-Lüneburg
+Q70892 | da | Ulrik Frederik Gyldenløve # Ulrik Frederik Gyldenløve
+Q157793 | da | Christian 5. # Christian V of Denmark
+Q235828 | da | Anna Sophie af Danmark # Princess Anna Sophie of Denmark
+Q2308926 | da | Frederikke Amalie af Danmark # Princess Frederica Amalia of Denmark
+Q241196 | da | Vilhelmine Ernestine af Danmark # Princess Wilhelmine Ernestine of Denmark
+Q75385338 | da | Frederik af Danmark # Frederik Oldenburg
+Q317499 | da | Jørgen af Danmark # Prince George, Duke of Cumberland
+Q174256 | da | Ulrikke Eleonore af Danmark # Ulrika Eleonora of Denmark
+Q231820 | da | Charlotte Amalie af Hessen-Kassel # Charlotte Amalie of Hesse-Kassel
+Q187888 | da | Sophie Amalie Moth # Sophie Amalie Moth
+Q161059 | da | Frederik 4. # Frederik IV of Denmark
+Q3371216 | da | Christiane Gyldenløve # Christiane Gyldenloeve
+Q75385343 | da | Christian Vilhelm af Danmark # Prince Christian William of Denmark
+Q2414281 | da | Christian Gyldenløve # Christian Gyldenløve
+Q3428532 | da | Christian af Danmark # Prince Christian of Denmark
+Q2618092 | da | Sophie Hedevig af Danmark # Princess Sophia Hedwig of Denmark
+Q423611 | da | Ulrik Christian Gyldenløve # Ulrik Christian Gyldenløve, Count of Samsø
+Q2735969 | da | Carl af Danmark # Prince Charles of Denmark
+Q4776420 | da | Vilhelm af Danmark # Prince William of Denmark
+Q57669 | da | Louise af Mecklenburg-Güstrow # Louise of Mecklenburg-Güstrow
+Q2720666 | da | Elisabeth Helene von Vieregg # Elisabeth Helene von Vieregg
+Q237745 | da | Anna Sophie Reventlow # Anne Sophie Reventlow
+Q75385350 | da | Christian af Danmark # Prince Christian of Denmark
+Q154993 | da | Christian 6. # Christian VI of Denmark
+Q1973462 | da | Charlotte Amalie af Danmark # Princess Charlotte Amalie of Denmark
+Q234308 | da | Sophie Magdalene af Brandenburg-Kulmbach # Sophia Magdalene of Brandenburg-Kulmbach
+Q156187 | da | Frederik 5. # Frederick V of Denmark
+Q433426 | da | Louise af Danmark # Princess Louise of Denmark
+Q168667 | da | Louise af Storbritannien # Louise of Great Britain
+Q57637 | da | Juliane Marie af Braunschweig-Wolfenbüttel # Juliana Maria of Brunswick-Wolfenbüttel
+Q55644919 | da | Christian af Danmark # Christian, Crown Prince of Denmark
+Q234311 | da | Sophie Magdalene af Danmark # Sophia Magdalena of Denmark
+Q241540 | da | Vilhelmine Caroline af Danmark # Princess Wilhelmina Caroline of Denmark
+Q156572 | da | Christian 7. # Christian VII of Denmark
+Q1805444 | da | Louise af Danmark # Princess Louise of Denmark
+Q374885 | da | Arveprins Frederik # Frederik, Hereditary Prince of Denmark
+Q57668 | da | Caroline Mathilde af Storbritannien # Caroline Matilda of Great Britain
+Q155002 | da | Frederik 6. # Frederick VI of Denmark
+Q57635 | da | Marie Sophie Frederikke af Hessen-Kassel # Marie of Hesse-Kassel
+Q2414888 | da | Frederikke Dannemand # Frederikke Dannemand
+Q2010331 | da | Caroline af Danmark # Princess Caroline of Denmark
+Q265249 | da | Vilhelmine af Danmark # Princess Vilhelmine Marie of Denmark
+Q12312744 | da | Frederik Wilhelm Dannemand # Frederik Wilhelm Dannemand
+Q237793 | da | Sophie Frederikke af Mecklenburg-Schwerin # Duchess Sophia Frederica of Mecklenburg-Schwerin
+Q254563 | da | Charlotte Frederikke af Mecklenburg-Schwerin # Duchess Charlotte Friederike of Mecklenburg-Schwerin
+Q57845 | da | Caroline Amalie af Augustenborg # Caroline Amalie of Augustenburg
+Q94941 | da | Frederik 7. # Frederick VII of Denmark
+Q11970023 | da | Frederik Carl Eide # Frederik Carl Eide
+Q12312648 | da | Frederik Kraft # Frederik Kraft
+Q157781 | da | Christian 8. # Christian VIII of Denmark
+Q260555 | da | Mariane af Mecklenburg-Strelitz # Duchess Caroline Mariane of Mecklenburg
+Q268413 | da | Louise Rasmussen, grevinde Danner # Louise Rasmussen
+Q240302 | da | Vilhelm af Slesvig-Holsten-Sønderborg-Glücksborg # Friedrich Wilhelm, Duke of Schleswig-Holstein-Sonderburg-Glücksburg
+Q1876689 | da | Louise Karoline af Hessen-Kassel # Princess Louise Caroline of Hesse-Kassel
+Q166028 | da | Louise af Hessen-Kassel # Louise of Hesse-Kassel
+Q152756 | da | Frederik 8. # Frederik VIII of Denmark
+Q152260 | da | Alexandra af Danmark # Alexandra of Denmark
+Q17142 | da | Georg 1. af Grækenland # George I of Greece
+Q153601 | da | Dagmar af Danmark # Maria Feodorovna (Dagmar of Denmark)
+Q217504 | da | Prinsesse Thyra # Thyra, Crown Princess of Hanover
+Q310533 | da | Prins Valdemar # Prince Valdemar of Denmark
+Q151305 | da | Christian 9. # Christian IX of Denmark
+Q232402 | da | Lovisa af Sverige-Norge # Louise of Sweden
+Q156617 | da | Christian 10. # Christian X of Denmark
+Q154927 | da | Haakon 7. af Norge # Haakon VII of Norway
+Q2305942 | da | Prinsesse Louise af Danmark # Princess Louise of Denmark
+Q1799886 | da | Prins Harald af Danmark # Prince Harald of Denmark
+Q234033 | da | Prinsesse Ingeborg af Danmark # Princess Ingeborg of Denmark
+Q619062 | da | Prinsesse Thyra af Danmark # Princess Thyra of Denmark
+Q701099 | da | Prins Gustav af Danmark # Prince Gustav of Denmark
+Q972656 | da | Prinsesse Dagmar af Danmark # Princess Dagmar of Denmark
+Q57264 | da | Alexandrine af Mecklenburg-Schwerin # Alexandrine of Mecklenburg-Schwerin
+Q151312 | da | Frederik 9. # Frederik IX of Denmark
+Q381069 | da | Arveprins Knud # Prince Knud of Denmark
+Q163010 | da | Ingrid af Sverige # Ingrid of Sweden
+Q102139 | da | Margrethe 2. # Margrethe II of Denmark
+Q817052 | da | Prinsesse Benedikte # Princess Benedikte of Denmark
+Q564889 | da | Dronning Anne-Marie # Queen Anne-Marie of Greece
+Q1389258 | da | Prins Henrik # Henrik, Prince Consort of Denmark
+Q1004037 | da | Frederik 10. # Frederik X of Denmark
+Q159101 | da | Prins Joachim # Prince Joachim of Denmark
+Q208615 | da | Dronning Mary # Queen Mary of Denmark
+Q160495 | da | Kronprins Christian # Christian, Crown Prince of Denmark
+Q1429306 | da | Prinsesse Isabella # Princess Isabella of Denmark
+Q1640126 | da | Prins Vincent # Prince Vincent of Denmark
+Q3185931 | da | Prinsesse Josephine # Princess Josephine of Denmark
+Q870782 | da | Valdemar 4. af Slesvig # Valdemar IV, Duke of Schleswig
+Q4979499 | da | Sophie af Werle # Sophia of Werle
+Q465347 | da | Henrik 2. af Holsten # Henry II, Count of Holstein-Rendsburg
+Q563792 | da | Gerhard 6. af Holsten # Gerhard VI, Count of Holstein-Rendsburg
+Q62499 | da | Alexander af Slesvig-Holsten-Sønderborg # Alexander, Duke of Schleswig-Holstein-Sonderburg
+Q63756 | da | August Philip af Slesvig-Holsten-Sønderborg-Beck # August Philipp, Duke of Schleswig-Holstein-Sonderburg-Beck
+Q63742 | da | Frederik Ludvig af Slesvig-Holsten-Sønderborg-Beck # Frederick Louis of Schleswig-Holstein-Sonderburg-Beck
+Q62380 | da | Peter August Frederik af Slesvig-Holsten-Sønderborg-Beck # Peter August of Schleswig-Holstein-Sonderburg-Beck
+Q64223 | da | Karl Anton August af Slesvig-Holsten-Sønderborg-Beck # Karl Anton August von Schleswig-Holstein-Sonderburg-Beck
+Q62109 | da | Frederik Karl Ludvig af Slesvig-Holsten-Sønderborg-Beck # Friedrich Karl Ludwig, Duke of Schleswig-Holstein-Sonderburg-Beck

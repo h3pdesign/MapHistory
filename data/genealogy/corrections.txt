@@ -74,3 +74,11 @@ died Q698118 1684-04-05 # Karl Eusebius of Liechtenstein
 apart Q61796 Q682736 # Albert III of Bavaria: Ernest of Saxony was not his wife
 apart Q63291 Q139245674 # John II of Bavaria: an entry without sources
 apart Q324493 Q16738579 # Shvarn: an entry without a name
+# The usual day, where the item gives another one beside it
+died Q159591 1893-11-17 # Alexander of Battenberg
+born Q47412 1380-11-27 # Ferdinand I of Aragon
+died Q170017 0939-10-27 # Æthelstan
+died Q350498 1155-06-10 # Sigurd II of Norway
+born Q1060796 1604-03-19 # John IV of Portugal
+died Q468672 1377-07-27 # Frederick III the Simple
+born Q61277 1468-06-30 # John, Elector of Saxony
