@@ -77,6 +77,7 @@
 		8F4A8013DDB5CE8326F3CE5E /* StoryTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE5F /* StoryTV.swift */; };
 		8F4A8013DDB5CE8326F3CE03 /* WritersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */; };
 		8F4A8013DDB5CE8326F3BAEF /* NapoleonTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */; };
+		8F4A8013DDB5CE8326F3CE60 /* SlaveTradeTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE61 /* SlaveTradeTV.swift */; };
 		90562357E02B23CDA966F1F2 /* Moon.metal in Sources */ = {isa = PBXBuildFile; fileRef = 535FA54C0AD2E19AEC7D6434 /* Moon.metal */; };
 		9204B4C780EACAB19E1FEF51 /* SearchTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470CC1262D00F056AC649E98 /* SearchTV.swift */; };
 		922B0F53E10FC20846F6B5B2 /* TileWall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AB93297DC8E443409F34451 /* TileWall.swift */; };
@@ -262,6 +263,7 @@
 		89EC62D3D8CF1A352C61CE5F /* StoryTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WritersTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NapoleonTV.swift; sourceTree = "<group>"; };
+		89EC62D3D8CF1A352C61CE61 /* SlaveTradeTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlaveTradeTV.swift; sourceTree = "<group>"; };
 		8A6A948171B02290FE562D2E /* FieldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FieldView.swift; sourceTree = "<group>"; };
 		8BCC5B97623DD7AF61A3DC02 /* ProSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProSheet.swift; sourceTree = "<group>"; };
 		8CB2B8F1F95BD1C831868D93 /* AtlasTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasTV.swift; sourceTree = "<group>"; };
@@ -491,6 +493,7 @@
 				89EC62D3D8CF1A352C61CE5F /* StoryTV.swift */,
 				89EC62D3D8CF1A352C61CE04 /* WritersTV.swift */,
 				89EC62D3D8CF1A352C61B9C5 /* NapoleonTV.swift */,
+				89EC62D3D8CF1A352C61CE61 /* SlaveTradeTV.swift */,
 				1D365B5267A22F6632FBA55F /* NaviesTV.swift */,
 				926C5DB1BE463B66AFCD41C3 /* OrdersTV.swift */,
 				0DEFF8EEDBD84D6BEBC217A7 /* ProTV.swift */,
@@ -1065,6 +1068,7 @@
 				8F4A8013DDB5CE8326F3CE5E /* StoryTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3CE03 /* WritersTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3BAEF /* NapoleonTV.swift in Sources */,
+				8F4A8013DDB5CE8326F3CE60 /* SlaveTradeTV.swift in Sources */,
 				7C6937C5049F59FFC9F9D88A /* NaviesTV.swift in Sources */,
 				2CC6AC8AE12FCD67EE31095E /* OrdersTV.swift in Sources */,
 				3B2B8D8493F08CD5F0D38E41 /* ProStore.swift in Sources */,

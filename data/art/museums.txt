@@ -109,6 +109,7 @@ russian|Q211043|Russian Museum|Russisches Museum|Saint Petersburg|Sankt Petersbu
 lavra|Q211962|Trinity Lavra of St Sergius|Dreifaltigkeitskloster|Sergiyev Posad|Sergijew Possad
 tretyakov|Q183334|Tretyakov Gallery|Tretjakow-Galerie|Moscow|Moskau
 sophia|Q12506|Hagia Sophia|Hagia Sophia|Istanbul|Istanbul
+historiska|Q1726607|Swedish History Museum|Historisches Museum|Stockholm|Stockholm
 met|Q160236|Metropolitan Museum of Art|Metropolitan Museum of Art|New York|New York
 nga|Q214867|National Gallery of Art|National Gallery of Art|Washington|Washington
 getty|Q731126|J. Paul Getty Museum|J. Paul Getty Museum|Los Angeles|Los Angeles

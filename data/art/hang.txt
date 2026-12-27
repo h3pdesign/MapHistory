@@ -4,6 +4,7 @@
 =#41616f|stone|Greece|Griechenland|c. 570 to 130 BCE|um 570 bis 130 v. Chr.|Gods, athletes and heroes. In four centuries sculptors go from the stiff youth of marble to bodies that turn, tire and suffer. Many of the bronzes are lost and survive only as Roman copies in stone.|Götter, Athleten und Helden. In vier Jahrhunderten gelangen die Bildhauer vom starren Jüngling aus Marmor zu Körpern, die sich drehen, ermüden und leiden. Viele Bronzen sind verloren und nur als römische Kopien in Stein erhalten.
 phidias-parthenon-frieze|r|~102|175
 ancient-pergamon-altar|o|~970
+ancient-the-god-min|c|13
 ancient-calf-bearer|o|165
 ancient-peplos-kore|o|120
 exekias-ajax-and-achilles-at-play|c|~61
@@ -44,6 +45,7 @@ medieval-lindisfarne-gospels|b|36.5|27.5
 medieval-book-of-kells|b|33|25
 medieval-ebbo-gospels|b|~26|21
 medieval-gero-cross|n|~288|185
+medieval-freyr-of-rallinge|c|~7
 medieval-bronze-doors-of-hildesheim|r|472|227
 medieval-bayeux-tapestry|t|~50|46
 medieval-shrine-of-the-three-kings|c|153|110
