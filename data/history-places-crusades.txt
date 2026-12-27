@@ -31,7 +31,7 @@ CrTroyes 4.074 48.297 Troyes
 CrSepulchre 35.2298 31.7784 Jerusalem · Holy Sepulchre~Jerusalem · Grabeskirche
 CrKrak 36.2945 34.757 Krak des Chevaliers
 CrLisbon -9.1335 38.7139 Lisbon~Lissabon
-CrDamascus 36.29 33.51 Damascus~Damaskus
+CrDamascus 36.306 33.51 Damascus~Damaskus
 CrInab 36.42 35.78 Inab (approximate)~Inab (ungefähr)
 CrHarim 36.519 36.208 Harim
 CrAlexandria 29.91 31.2 Alexandria

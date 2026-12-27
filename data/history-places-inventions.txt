@@ -75,7 +75,7 @@ InvChatillonSurSeine 4.574 47.859 Châtillon-sur-Seine
 InvChatsworth -1.611 53.227 Chatsworth
 InvChemnitz 12.929 50.836 Chemnitz
 InvCheongju 127.490 36.637 Cheongju
-InvChicago -87.650 41.850 Chicago
+InvChicago -87.632 41.882 Chicago
 InvChillicotheMissouri -93.552 39.795 Chillicothe (Missouri)
 InvChomutov 13.418 50.460 Chomutov~Komotau
 InvCincinnati -84.514 39.127 Cincinnati
@@ -297,7 +297,7 @@ InvPassy 2.280 48.860 Passy
 InvPavia 9.159 45.192 Pavia
 InvPawtucket -71.383 41.879 Pawtucket
 InvPeenemunde 13.770 54.140 Peenemünde
-InvPhiladelphia -75.164 39.952 Philadelphia
+InvPhiladelphia -75.147 39.95 Philadelphia
 InvPisa 10.404 43.709 Pisa
 InvPittsburgh -79.996 40.441 Pittsburgh
 InvPlymouthConnecticut -73.050 41.670 Plymouth (Connecticut)
@@ -379,7 +379,7 @@ InvTerni 12.643 42.563 Terni
 InvThaonLesVosges 6.420 48.251 Thaon-les-Vosges
 InvTitusville -79.674 41.627 Titusville
 InvToba 136.842 34.483 Toba
-InvTokyo 139.692 35.690 Tokyo~Tokio
+InvTokyo 139.770 35.682 Tokyo~Tokio
 InvToledo -83.555 41.664 Toledo
 InvToronto -79.399 43.706 Toronto
 InvToulon 5.928 43.124 Toulon

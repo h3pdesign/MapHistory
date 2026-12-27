@@ -7,6 +7,7 @@ import {craft,navalPlanes,rockets} from './modelsData.js'
 import {models} from './moon/craft.js'
 import {drawings,navalFacts} from './navalPlaneData.js'
 import {navalPlaneForms} from './navalPlaneForms.js'
+import {castles3d} from './castles/index.js'
 import {sectionOf} from './links.js'
 import {landModels} from './land/register.js'
 
@@ -16,7 +17,7 @@ const source=readFileSync(new URL('./shipRegister.js',import.meta.url),'utf8').m
 const known=new Function(source+'return {periods,kinds,countries}')()
 
 test('every model of the overview has a picture, a name and an address',()=>{
-  const {kinds,list}=modelList({ships:read('ships/index'),airships:read('zeppelins/zeppelins').ships,missions:read('moon/missions').missions,machines:read('specials/specials'),known,land:landModels})
+  const {kinds,list}=modelList({ships:read('ships/index'),airships:read('zeppelins/zeppelins').ships,missions:read('moon/missions').missions,machines:read('specials/specials'),known,land:landModels,castles:castles3d})
   assert.ok(kinds.length>10&&list.length>3800)
   for(const m of [...kinds,...list]){
     assert.ok(existsSync(new URL('../public/'+m.picture,import.meta.url)),`${m.picture}: run node scripts/model-pictures.mjs`)

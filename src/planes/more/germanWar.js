@@ -181,7 +181,7 @@ export const germanWar={
     fins:[{z:2.72,round:.38,start:.05,s:[[-.5,10.5,1.38,0,.04],[-.25,9.7,2.15,0,.05],[.3,10.2,1.62,0,.08],[.9,10.62,1.2,0,.08],[1.36,10.9,.88,0,.08]]}],
     plan:plan([[[0,2.5,2.65],[3.3,2.58,2.62],[9.2,4.3,.98]],[.95,1.5,3.5,4.2,4.9,5.6,6.3,7,7.7],[.15,.42],[[.75,2.15,.78],[3.35,4.7,.78],[4.75,8.4,.72]]],[[[0,10.5,1.35],[2.66,10.5,1.35]],[.7,1.4,2.1],[.3],[[.05,2.58,.62]]]),
     profile:{cuts:[[[11.28,1.4],[11.28,-.35]],[[2.1,.2],[2.1,-1.1]],[[2.1,-.17],[.55,-.17]]],lines:[...rings([3.3,4.6,5.6,6.6,7.6,8.6,9.6],.3,-1.2),[[2.2,-.42],[11,-.4]]],ribs:[[[11.34,11.85,-.3],[11.34,11.8,1.1],8]]},
-    windows:[{x:4.15,y:.36,w:.5,h:.32}],soot:[],signs:{kind:'cross',wing:[6.2,.45,.6],body:[7.1,-.5,.3],letters:[letter('V7',6.4,-.5,.36),letter('1H',7.85,-.46,.33)],bands:[{x:8.35,w:.42,colours:['#c9a227']}]},
+    windows:[{x:4.15,y:.36,w:.5,h:.32}],soot:[],signs:{kind:'cross',wing:[6.2,.45,.6],body:[7.1,-.5,.3],letters:[letter('1H',6.4,-.5,.36),letter('V7',7.85,-.46,.33)],bands:[{x:8.35,w:.42,colours:['#c9a227']}]},
     extra(kit){
       const {rod}=kit,black=kit.materials.black,skin=colour(kit,'skin'),under=colour(kit,'under'),metal=colour(kit,'metal'),zinc=colour(kit,'zinc')
       // The cabin of flat panes from the nose to the wing

@@ -351,7 +351,7 @@ struct Section: Identifiable {
     }
     private static var register:Section {
         Section(id:"register",title:["Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen"],
-                text:["Thousands of ships, 68 aircraft, 20 airships, 52 tanks, 144 guns and engines of war since antiquity and 62 units of soldiers, each a model to turn, with facts and sources.","Tausende Schiffe, 68 Flugzeuge, 20 Luftschiffe, 52 Panzer, 144 Geschütze seit der Antike und 62 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
+                text:["Thousands of ships, 124 aircraft, 20 airships, 85 tanks and armoured cars, 144 guns and engines of war since antiquity and 86 units of soldiers, each a model to turn, with facts and sources.","Tausende Schiffe, 124 Flugzeuge, 20 Luftschiffe, 85 Panzer und Spähwagen, 144 Geschütze seit der Antike und 86 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
                 route:.ships(.init()),entries:[
                     Entry(title:["Whole register","Ganzes Register"],route:.ships(.init())),Entry(title:["Ships","Schiffe"],route:.ships(.init(part:"ships"))),
                     Entry(title:["Aircraft","Flugzeuge"],route:.ships(.init(part:"planes"))),Entry(title:["Airships","Luftschiffe"],route:.ships(.init(part:"airships"))),

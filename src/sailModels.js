@@ -170,7 +170,7 @@ const crews={
 /** What stands on the deck of a ship under sail. */
 export function deckWork(kit,hull,{build,masts,funnels,castle,id,form,spec,head}){
   const {L,B,deckAt,half,s,place,top}=hull,parts=partsOf(kit),{hatch,ladder,wheel,binnacle,capstan,windlass,belfry,chimney,skylight,barrel,coil,chest,boat,cannon,paint:draw}=parts
-  const ancient=id==='trader'||id==='corbita',old=castle||build==='round',polar=funnels.length>0||/^(fram|maud|gjoa|stroch)/.test(id),wide=x=>half(s(x),top(s(x)))-.15,taken=[...masts,...funnels],free=(x,d=.03)=>taken.every(m=>Math.abs(m-x)>L*d),crew=ancient?crews.ancient:old||build==='small'&&L<20&&!form.yacht&&id!=='gjoa'?crews.medieval:polar?crews.polar:crews.tar
+  const ancient=id==='trader'||id==='corbita'||!!form.ancient,old=castle||build==='round',polar=funnels.length>0||/^(fram|maud|gjoa|stroch)/.test(id),wide=x=>half(s(x),top(s(x)))-.15,taken=[...masts,...funnels],free=(x,d=.03)=>taken.every(m=>Math.abs(m-x)>L*d),crew=ancient?crews.ancient:old||build==='small'&&L<20&&!form.yacht&&id!=='gjoa'?crews.medieval:polar?crews.polar:crews.tar
   const steps=hull.breaks.map(b=>b.x),level=(x,l)=>steps.every(q=>Math.abs(q-x)>l/2+.15)
   let turn=0;const man=(q,z,more)=>{const x=q*L;if(!free(x,.012)||Math.abs(z)>wide(x))return;turn++;person(kit,x,deckAt(x),z,crew.coats[turn%crew.coats.length],{hat:crew.hats[turn%crew.hats.length],legs:crew.legs,skirt:crew.skirt,arm:turn%4===0,dir:turn%2?1:-1,...more})}
   if(L<16||form.yacht){yacht(kit,hull,{masts,id,form});for(const [q,z] of L<13?[[-.3,.3]]:[[-.36,.3],[-.08,-.5],[.2,.4]])person(kit,q*L,deckAt(q*L),z,crew.coats[++turn],{hat:'cap',legs:crew.legs,dir:1,hold:q<-.29});return}

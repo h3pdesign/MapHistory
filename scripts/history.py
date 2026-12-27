@@ -758,7 +758,9 @@ pictures=root/'public/inventions'
 pictures.mkdir(exist_ok=True)
 for stale in pictures.glob('*.svg'):stale.unlink()
 style='<style>*{fill:none;stroke:#24413a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.f{fill:#e4ece8}.s{fill:#24413a}.t,.d{stroke-width:1}.d{stroke-dasharray:4 4}</style>'
-for file in sorted((root/'data/drawings').glob('*.svg')):
+# A drawing whose inventions all show a patent instead stays in data/drawings only.
+for name in sorted({drawing for drawing,_ in extra.values() if type(drawing) is str}):
+    file=root/'data/drawings'/(name+'.svg')
     (pictures/file.name).write_text(file.read_text().replace('viewBox="0 0 240 150">','viewBox="0 0 240 150">'+style,1))
 # The same pictures for the Apple TV app, which cannot show SVG. scripts/drawings.mjs makes the WebP files.
 def picture(drawing):

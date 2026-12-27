@@ -8,6 +8,7 @@ import {fetch} from './files.js'
 import {modelList} from './modelList.js'
 import {known} from './shipRegister.js'
 import {landModels} from './land/register.js'
+import {castles3d} from './castles/index.js'
 import {century,tileWall} from './tileWall.js'
 
 // One overview of all models of the atlas. Each tile leads to the place where the model can be turned, flown or sailed.
@@ -25,7 +26,7 @@ const number=n=>n.toLocaleString(language==='de'?'de':'en')
 const groups={
   ships:[['Ships','Schiffe'],'#ships'],
   detail:[['Ships cut open, in full detail','Aufgeschnittene Schiffe in allen Einzelheiten'],'#ships'],
-  tanks:[['Tanks of the World Wars','Panzer der Weltkriege'],'#ships?type=tank'],
+  tanks:[['Tanks and armoured cars','Panzer und Spähwagen'],'#ships?type=tank'],
   cannons:[['Artillery','Geschütze'],'#ships?type=cannon'],
   ancient:[['Soldiers of Greece and Rome','Soldaten Griechenlands und Roms'],'#ships?part=units'],
   units:[['Soldiers from 1756 to 1945','Soldaten von 1756 bis 1945'],'#ships?part=units'],
@@ -34,6 +35,7 @@ const groups={
   rockets:[['Rockets','Raketen'],'#moon','night'],
   craft:[['Spacecraft, landers and rovers','Raumschiffe, Landegeräte und Fahrzeuge'],'#moon','night'],
   machines:[['Machines in drawings','Maschinen in Zeichnungen'],'#history?specials','sheet'],
+  castles:[['Castles','Burgen'],'#castles'],
   cities:[['Cities in 3D','Städte in 3D'],'#history'],
   battles:[['Battles in 3D','Schlachten in 3D'],'#battles']
 }
@@ -79,7 +81,7 @@ export function createModels(leave){
     el.setAttribute('aria-label',title)
     q('h1').textContent=title
     q('[data-back]').title=t('Back','Zurück')
-    search.placeholder=t('Ship, tank, soldier, aircraft, battle','Schiff, Panzer, Soldat, Flugzeug, Schlacht')
+    search.placeholder=t('Ship, tank, aircraft, castle, battle','Schiff, Panzer, Flugzeug, Burg, Schlacht')
     search.setAttribute('aria-label',t('Search the models','Modelle durchsuchen'))
     order.setAttribute('aria-label',t('Order','Sortierung'))
     const chosen=order.value||'group'
@@ -92,12 +94,12 @@ export function createModels(leave){
       b.dataset.group=id
       return b
     }))
-    q('.shipLead').textContent=t('Everything this atlas shows as a model: ships on their stands, tanks, cannons and soldiers, aircraft, airships, rockets and landers, the machines that drove them, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe auf ihren Sockeln, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Raketen und Landegeräte, die Maschinen, die sie antrieben, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
+    q('.shipLead').textContent=t('Everything this atlas shows as a model: ships on their stands, tanks, cannons and soldiers, aircraft, airships, rockets and landers, the machines that drove them, castles, whole cities and the battles in 3D. Choose one to open it.','Alles, was dieser Atlas als Modell zeigt: Schiffe auf ihren Sockeln, Panzer, Kanonen und Soldaten, Flugzeuge, Luftschiffe, Raketen und Landegeräte, die Maschinen, die sie antrieben, Burgen, ganze Städte und die Schlachten in 3D. Wählen Sie eines, um es zu öffnen.')
     filter()
   }
   let loading
   const load=()=>loading??=Promise.all(['ships/index','zeppelins/zeppelins','moon/missions','specials/specials'].map(n=>fetch(`./${n}.json`).then(r=>{if(!r.ok)throw Error(t('The models could not be loaded.','Die Modelle konnten nicht geladen werden.'));return r.json()}))).then(([ships,air,moon,machines])=>{
-    ({kinds,list}=modelList({ships,airships:air.ships,missions:moon.missions,machines,known,land:landModels}))
+    ({kinds,list}=modelList({ships,airships:air.ships,missions:moon.missions,machines,known,land:landModels,castles:castles3d}))
     for(const m of list)m.words=normalize([...m.name,...groups[m.group][0],...m.about||[],...m.land||[],...m.where||[],m.year??''].join(' '))
     onLanguage(render)
   }).catch(e=>{loading=null;throw e})

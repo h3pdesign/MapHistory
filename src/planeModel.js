@@ -181,7 +181,7 @@ export function buildPlane(id,{sharp=1}={}){
     g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
     add(g,skins[key])
   }
-  const made={group,props,muzzles,length:L,span,belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
+  const made={group,props,muzzles,length:L,span,tip:Math.min(0,middle-form.wing.at(-1)[1]-form.wing.at(-1)[2]),belly:Math.min(...form.body.map(([,,h,y])=>y-h)),box:new T.Box3().setFromObject(group),dispose(){for(const thing of trash)thing.dispose()}}
   return form.draw?joined(made,trash):made
 }
 
@@ -250,11 +250,14 @@ function drawSheets(form,sharp){
     // Stripes of the days of the landing in Normandy or of a group
     for(const {x,w,colours} of signs.bands||[])colours.forEach((k,i)=>{c.fillStyle=k;c.fillRect(X(x+i*w),0,w*scale+1,high)})
     if(signs.body)sign(c,signs.kind,X(signs.body[0]),Y(signs.body[1]),signs.body[2]*scale,true,s)
-    for(const {text,x,y,h,colour='#b03024',only,face='bold'} of signs.letters||[]){
-      if(only&&only!==s)continue
+    // A German call sign of two pairs beside the cross reads from left to right on both sides, so the pairs change places on the right one.
+    const letters=signs.letters||[],pairs=signs.kind==='cross'&&letters.length===2&&letters.every(l=>l.text.length===2&&!l.only)
+    letters.forEach(({text,x,y,h,colour='#b03024',only,face='bold'},i)=>{
+      if(only&&only!==s)return
+      if(pairs&&s>0)text=letters[1-i].text
       c.save();c.translate(X(x),Y(y));if(s>0)c.scale(-1,1)
       c.fillStyle=colour;c.font=`${face} ${h*scale*1.36}px "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(text,0,0);c.restore()
-    }
+    })
     if(signs.flash){const [x,y,w,h,colours]=signs.flash;colours.forEach((k,i)=>{const j=i;c.fillStyle=k;c.fillRect(X(x+w*j/colours.length),Y(y+h/2),w/colours.length*scale+1,h*scale)})}
     if(signs.tail)signs.tail(c,{X,Y,scale,s})
   }
