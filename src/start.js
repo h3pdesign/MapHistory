@@ -11,6 +11,7 @@ import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {journeyGroups} from './startJourneys.js'
 import {startCities} from './startCities.js'
+import {museums} from './museums.js'
 import {stories} from './stories/index.js'
 import {castles3d} from './castles/index.js'
 import {startOrders} from './startOrders.js'
@@ -245,6 +246,9 @@ export function createStart(go){
     const told=`<section class="wide cities3d stories"><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
         <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
       <ol>${stories.map(({id,image,minutes,steps,name,text})=>`<li><a href="${links.story}?id=${id}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const houses=`<section class="wide cities3d museums"><div class="head"><div>${title({name:t('The museums','Die Museen'),to:museums[0].to})}
+        <p>${t('Walk from hall to hall. Things to turn stand on plinths, and each museum leads to the others.','Gehen Sie von Saal zu Saal. Auf den Sockeln steht, was sich drehen lässt, und jedes Museum führt zu den anderen.')}</p></div></div>
+      <ol>${museums.map(({to,image,name,text})=>`<li><a href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const castles=`<section class="wide cities3d castles3d"><div class="head"><div>${title({name:t('Castles in 3D','Burgen in 3D'),to:links.castles})}
         <p>${t('Walk around great castles, see them grow stage by stage and cut them open to look into halls, cellars and stables.','Gehen Sie um große Burgen herum, sehen Sie zu, wie sie Stufe um Stufe wachsen, und schneiden Sie sie auf, um in Säle, Keller und Ställe zu blicken.')}</p></div>
         <nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${links.castles}">${t(`All ${castles3d.length} castles in 3D`,`Alle ${castles3d.length} Burgen in 3D`)}</a><a href="${links.history}?area=ã">${t(`${counted.castles} castles on the map`,`${counted.castles} Burgen auf der Karte`)}</a></nav></div>
@@ -270,7 +274,7 @@ export function createStart(go){
         <a class="all" href="${links.civilisations}">${t('Open the comparison','Vergleich öffnen')}</a><nav aria-label="${t('Technologies','Technologien')}">${[['writing','Writing','Schrift'],['numbers','Numbers','Zahlen'],['wheel','Wheel','Rad'],['iron','Iron','Eisen'],['paper','Paper','Papier']].map(([id,en,de])=>`<a href="${links.civilisations}?tech=${id}">${t(en,de)}</a>`).join('')}</nav></div></section>`
     const science=`<section class="feature science"><a class="cover" href="${links.science}">${picture('science')}<span>${t('From Copernicus’ Sun to a black hole','Von Kopernikus’ Sonne bis zum Schwarzen Loch')}</span></a>
       <div class="about">${title({name:t('Science and discoveries','Wissenschaft und Entdeckungen'),to:links.science})}
-        <p>${t('535 discoveries and inventions from Egyptian papyri to the Webb telescope, with pictures and sources, over a hundred of them by Greeks and Romans. Nine paths tell how one led to the next.','535 Entdeckungen und Erfindungen von ägyptischen Papyri bis zum Webb-Teleskop, mit Bildern und Quellen, über hundert davon von Griechen und Römern. Neun Pfade erzählen, wie eine zur nächsten führte.')}</p>
+        <p>${t('535 discoveries and inventions from Egyptian papyri to the Webb telescope, with pictures and sources, over a hundred of them by Greeks and Romans. Nine halls have experiments to try for yourself.','535 Entdeckungen und Erfindungen von ägyptischen Papyri bis zum Webb-Teleskop, mit Bildern und Quellen, über hundert davon von Griechen und Römern. In neun Sälen warten Experimente zum Ausprobieren.')}</p>
         <a class="all" href="${links.science}">${t('Open the section','Bereich öffnen')}</a><nav aria-label="${t('More on science','Mehr zur Wissenschaft')}">${startFields.map(([id,en,de,colour])=>`<a class="field" style="--tone:${colour}" href="${links.science}?field=${id}">${t(en,de)}</a>`).join('')}<a href="${links.science}?culture=greek">${t('Greeks','Griechen')}</a><a href="${links.science}?culture=roman">${t('Romans','Römer')}</a><a href="${links.history}?area=ś">${t('On the map','Auf der Karte')}</a></nav></div>
       <ul aria-label="${t('Discoveries','Entdeckungen')}">${startScience.map(([key,image,years,...name])=>`<li><a href="${links.science}?entry=${encodeURIComponent(key)}"><img src="./science/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(...years)}</small></a></li>`).join('')}</ul></section>`
     const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
@@ -293,7 +297,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML='<section class="today"></section>'+first+told+'<section class="studio"></section>'
+    q('.sectionCards').innerHTML='<section class="today"></section>'+first+houses+told+'<section class="studio"></section>'
       +tabbed('sights',t('Castles, cities and machines in 3D','Burgen, Städte und Maschinen in 3D'),[[t('Castles','Burgen'),'#6b7a2c',castles],[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines]])
       +others[0]+moon
       +tabbed('models',t('Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'),[
