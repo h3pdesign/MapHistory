@@ -6,6 +6,13 @@ export const turner=story('turner',{
   work:'turner-the-fighting-temeraire',outline,line:'#6a5a48',
   artist:['J. M. W. Turner','William Turner'],title:['The Fighting Temeraire','Die letzte Fahrt der Temeraire'],
   parts:['ground','sky','sunset','water','ship','tug','smoke','buoy'],primed:['#f0e9d6','#e0d5ba'],under:[[70,58,48],[128,108,84],[186,164,128],[232,216,182]],
+  details:{
+    0:['Oil on canvas, 90.7 by 121.6 centimetres. It hangs in the National Gallery in London.','Öl auf Leinwand, 90,7 mal 121,6 Zentimeter. Das Bild hängt in der National Gallery in London.'],
+    1:['Trafalgar was the only battle she ever fought in. Turner gave her the name Fighting. The sailors had called her the Saucy Temeraire.','Trafalgar war ihre einzige Schlacht. Den Beinamen Fighting, die Kämpfende, gab ihr Turner. Die Matrosen hatten sie die freche Temeraire genannt.'],
+    4:['In the catalogue he added two lines after the poet Thomas Campbell: the flag which braved the battle and the breeze no longer owns her.','Im Katalog setzte er zwei Zeilen nach dem Dichter Thomas Campbell dazu: Die Fahne, die Schlacht und Sturm bestand, nennt sie nicht länger ihr Eigen.'],
+    5:['The tugs were named Samson and London. The trip took two days, always with the tide. Whether Turner saw it, nobody knows.','Die Schlepper hießen Samson und London. Die Fahrt dauerte zwei Tage, immer mit der Flut. Ob Turner sie sah, weiß niemand.'],
+    7:['The picture is in an exceptionally good state, better than most by Turner. In 2005 listeners of the BBC voted it the greatest painting in Britain.','Das Bild ist ungewöhnlich gut erhalten, besser als die meisten von Turner. 2005 wählten es Hörer der BBC zum größten Gemälde in Großbritannien.']
+  },
   chapters:[
     ['1775','room','ground',[london,margate],
       ['Pictures in the barber’s window','Bilder im Fenster des Barbiers'],

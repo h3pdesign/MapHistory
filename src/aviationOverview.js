@@ -116,10 +116,10 @@ export function openAviationOverview(root,{visit},start='aircraft'){
       links:p.links.map(([name,url])=>link(name,url))}))
     show(p,about)
     const own=turn
-    Promise.all([import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{planeStage},{buildEarlyPlane}])=>{
+    Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildEarlyPlane}])=>{
       if(own!==turn||!host.isConnected)return
       stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.year,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
-      host.classList.add('ready');hint.hidden=false
+      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}));host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }
   function firmPage(f){
