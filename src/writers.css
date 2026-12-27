@@ -15,7 +15,7 @@
 .wrNotes{max-width:76ch;margin:auto;padding:28px 24px 44px;font-size:13.5px;line-height:1.55}
 
 /* The entrance */
-.wrDoor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:30px 56px;padding:44px max(28px,50% - 600px);color:#f4ecdc;background:radial-gradient(ellipse 55% 90% at 75% 45%,#7a5a3a,#0000),linear-gradient(#2c221a,#46341f)}
+#writers .wrDoor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:30px 56px;padding:44px max(28px,50% - 600px);color:#f4ecdc;background:radial-gradient(ellipse 55% 90% at 75% 45%,#7a5a3a,#0000),linear-gradient(#2c221a,#46341f)}
 #writers .wrDoor h2{display:block;height:auto;margin:0 0 14px;font:normal 46px/1.06 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
 .wrDoor p{margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
 #writers .wrFeature{display:grid;grid-template-columns:minmax(120px,230px) minmax(0,1fr);justify-content:start;align-items:center;gap:30px;height:auto;padding:0;background:none;color:inherit;text-align:left;white-space:normal;font-weight:400;line-height:1.5}
@@ -46,7 +46,7 @@
   background:linear-gradient(90deg,#0005,#fff3 22%,#0000 48%,#0005),linear-gradient(#0000 5%,#e6c67c 0 calc(5% + 1.5px),#0000 0 calc(100% - 24px*var(--show)),#e6c67c 0 calc(100% - 24px*var(--show) + 1.5px),#0000 0),var(--cloth);box-shadow:1px 0 2px #0008;transition:transform .15s}
 #writers .wrBook:is(:hover,:focus-visible){transform:translateY(-7px);color:#fff}
 .wrBook span{max-height:100%;overflow:hidden;writing-mode:vertical-rl;text-align:start;font-family:var(--serif);white-space:normal;overflow-wrap:anywhere}
-.wrBook small{font-size:calc(10px*var(--show));font-variant-numeric:tabular-nums}
+.wrBook small{margin-top:calc(9px*var(--show));font-size:calc(10px*var(--show));font-variant-numeric:tabular-nums}
 
 /* The page of a writer */
 .wrPage{min-height:100%;background:var(--surface)}
@@ -116,7 +116,7 @@
 .fnLife small{display:block;font:normal 25px/1.1 var(--serif);color:var(--gold);font-variant-numeric:lining-nums}
 .fnLife strong{display:block;margin-top:4px;font-size:15px;font-weight:650}
 .fnLife p{margin:4px 0 0;font-size:14px;line-height:1.55}
-.fnRow{display:flex;gap:12px;overflow-x:auto;padding:10px 4px 16px;scrollbar-width:thin;border-bottom:10px solid light-dark(#a98155,#5d3f24)}
+.fnRow{display:flex;gap:12px;overflow-x:auto;padding:14px 4px 16px;scrollbar-width:thin;border-bottom:10px solid light-dark(#a98155,#5d3f24)}
 #writers .fnFront{flex:none;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:0;box-sizing:border-box;width:112px;height:164px;padding:14px 9px 12px;border-radius:2px 4px 4px 2px;color:#f8ecd2;text-align:center;white-space:normal;background:linear-gradient(90deg,#0006,#fff3 5%,#0000 9%),var(--cloth);box-shadow:inset 0 0 0 5px var(--cloth),inset 0 0 0 6px #e6c67c99,2px 4px 7px #0006;transition:transform .15s}
 #writers .fnFront:hover{transform:translateY(-4px)}
 #writers .fnFront[aria-pressed=true]{transform:translateY(-8px);outline:3px solid var(--gold);outline-offset:2px}
@@ -137,10 +137,10 @@
 .fnBooks i{width:11px;height:11px;border-radius:50%;background:var(--cloth);box-shadow:0 0 0 1.5px #fff}
 .fnPoem{margin-top:18px;padding:34px max(24px,50% - 330px) 38px;border-radius:4px;background:light-dark(#fbf6e9,#26221a);box-shadow:0 1px 3px #0003,0 8px 22px -12px #0006}
 .fnPoem.both{padding-inline:max(24px,50% - 440px)}
-.fnPoem header{display:block;height:auto;margin:0 0 24px;padding:0 0 18px;border:0;border-bottom:1px solid var(--line);background:none}
+.fnHead{margin:0 0 24px;padding:0 0 18px;border-bottom:1px solid var(--line)}
 .fnPoem h4{font-size:28px;text-wrap:balance}
-.fnPoem header small{display:block;margin-top:5px;font-size:13.5px;color:var(--muted)}
-.fnPoem header p{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.fnHead small{display:block;margin-top:5px;font-size:13.5px;color:var(--muted)}
+.fnHead p{margin:12px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
 .fnVerse{margin-top:20px}
 .both .fnVerse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
 .fnVerse p{margin:0;font:normal 17px/1.55 var(--serif)}
@@ -167,7 +167,7 @@
 .fnMore section+section{margin-top:28px}
 .fnMore h3{font-size:22px}
 @media(max-width:900px){
-  .wrDoor{grid-template-columns:minmax(0,1fr);padding-block:30px 34px}
+  #writers .wrDoor{grid-template-columns:minmax(0,1fr);padding-block:30px 34px}
   .wrPerson .portrait{position:static}
   .wrPerson .portrait .wrFrame{width:min(250px,70%)}
   .fnTour,.fnMore{grid-template-columns:minmax(0,1fr)}
@@ -176,7 +176,7 @@
 @media(max-width:640px){
   .wrTools{padding:8px 14px}
   .wrTools input{flex:1}
-  .wrDoor{padding-inline:18px}
+  #writers .wrDoor{padding-inline:18px}
   #writers .wrDoor h2{font-size:34px}
   #writers .wrFeature{grid-template-columns:104px minmax(0,1fr);gap:16px;align-items:start}
   .wrFeature strong{font-size:26px}

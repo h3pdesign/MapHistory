@@ -60,7 +60,7 @@ export function credit(writer,licences){
 function shelf(writers,open){
   const books=writers.flatMap((writer,i)=>writer.works.map((work,number)=>({writer,work,number,colour:cloth[i%cloth.length]}))).sort((a,b)=>a.work[0][0]-b.work[0][0])
   const spines=books.map(({writer,work,number,colour},i)=>{
-    const [when,written]=work,text=written.length,high=150+(text*7+i*13)%34,lines=Math.ceil(text*6.9/(high-34))
+    const [when,written]=work,text=written.length,high=150+(text*7+i*13)%34,lines=Math.ceil(text*6.7/(high-46))
     const el=button('wrBook',()=>open(writer.id,number),make('span','',written),make('small','',String(when[0])))
     el.style.cssText=`--cloth:${colour};--tall:${high}px;--thick:${22+lines*13+(text*5+i)%9}px`
     el.title=`${of(writer.name)}: ${titleOf(work,writer)[0]}, ${year(when)}`

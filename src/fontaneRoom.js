@@ -7,7 +7,7 @@ import {credit,events,framed,halls,kin,lived,sources} from './writers.js'
 // Theodor Fontane's room in the museum of writers: his life, novels, three ballads and the map of his walks. The texts stand in data/fontane.txt.
 const volumes=[[['The County of Ruppin','Die Grafschaft Ruppin'],1862,'#7c2f2b'],[['The Oder Country','Das Oderland'],1863,'#28456a'],[['Havelland','Havelland'],1873,'#2f6b43'],[['The Spree Country','Spreeland'],1882,'#7a5416'],[['Five Castles','Fünf Schlösser'],1889,'#5b3a72']]
 // Names for orientation: percent of the map, water or town.
-const names=[[56.9,48.6,'Berlin'],[45.2,56.7,'Potsdam'],[27.5,56,'Brandenburg'],[96.4,60.4,'Frankfurt'],[7.6,38,'Elbe',1],[41,51.2,'Havel',1],[80,58.5,'Spree',1],[90.6,33.5,'Oder',1]]
+const names=[[56.9,48.6,'Berlin'],[48,58.4,'Potsdam'],[27.5,56,'Brandenburg'],[96.4,60.4,'Frankfurt'],[7.6,38,'Elbe',1],[23.4,42.5,'Havel',1],[80,58.5,'Spree',1],[90.6,33.5,'Oder',1]]
 const chosen=(buttons,at)=>buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===at)))
 
 /** The novels, their fronts in a row and the chosen one below. */
@@ -15,7 +15,7 @@ function novels(list){
   const detail=make('div','fnNovel'),tints=['#7c2f2b','#28456a','#33603f','#8f6c28','#533766','#2a6069','#8c4a24']
   detail.setAttribute('aria-live','polite')
   const fronts=list.map(([when,title,other],i)=>{
-    const el=button('fnFront',()=>show(i),make('span','','Fontane'),make('strong','',title),make('small','',String(when)))
+    const el=button('fnFront',()=>show(i),make('span','','Fontane'),Object.assign(make('strong','',title),{lang:'de'}),make('small','',String(when)))
     el.style.setProperty('--cloth',tints[i%tints.length])
     return el
   })
@@ -25,8 +25,11 @@ function novels(list){
     detail.replaceChildren(make('div','',make('small','',String(when)),make('h4','',language==='de'||!other?title:other),language!=='de'&&other&&make('i','',title),make('p','',t(en,de))),
       said?make('figure','wrQuote',Object.assign(make('blockquote','',said[0]),{lang:'de'}),language!=='de'&&make('p','',said[1]),make('figcaption','',t(said[2],said[3]))):'')
   }
-  show(list.findIndex(([,title])=>title==='Effi Briest'))
-  return make('section','fnNovels',make('h3','',t('Seventeen novels, begun at 58','Siebzehn Romane, begonnen mit 58')),make('div','fnRow',fronts),detail)
+  const effi=list.findIndex(([,title])=>title==='Effi Briest'),row=make('div','fnRow',fronts)
+  show(effi)
+  // The chosen book can stand far to the right.
+  requestAnimationFrame(()=>{row.scrollLeft=fronts[effi].offsetLeft-row.offsetLeft-row.clientWidth/2+56})
+  return make('section','fnNovels',make('h3','',t('Seventeen novels, begun at 58','Siebzehn Romane, begonnen mit 58')),row,detail)
 }
 /** The ballads. The English page shows both languages side by side. */
 function poems(list,wanted){
@@ -35,7 +38,7 @@ function poems(list,wanted){
     const {year,title,other,about,verses}=list[i],both=language!=='de'
     chosen(tabs,i)
     sheet.classList.toggle('both',both)
-    sheet.replaceChildren(make('header','',make('h4','',title),make('small','',both&&other!==title?`${other} · ${year}`:String(year)),make('p','',of(about))),
+    sheet.replaceChildren(make('div','fnHead',make('h4','',title),make('small','',both&&other!==title?`${other} · ${year}`:String(year)),make('p','',of(about))),
       ...verses.map(verse=>make('div','fnVerse',Object.assign(make('p','',verse.flatMap(([german],i)=>[i?make('br'):'',german])),{lang:'de'}),both&&make('p','',verse.flatMap(([,english],i)=>[i?make('br'):'',english])))))
   }
   show(Math.max(0,list.findIndex(({id})=>id===wanted)))
