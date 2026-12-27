@@ -167,6 +167,12 @@ final class CastleScene {
         sight=i
         fly(Pose(s.at,s.from,s.up,s.far))
     }
+    /// The part of a castle that the view shows just now.
+    var part:CastlePlan.Part? {plan.parts.first { $0.sight != nil ? $0.sight==sight && cut==nil:cut != nil && plan.cuts[$0.cut!].name==cut?.name }}
+    func show(part id:String) {
+        guard let p=plan.parts.first(where:{ $0.id==id }) else {return}
+        if let i=p.sight {look(i)}else if let i=p.cut {open(plan.cuts[i])}
+    }
     func next(_ by:Int) {
         guard !plan.sights.isEmpty else {return}
         look(((sight ?? (by>0 ? -1:0))+by+plan.sights.count)%plan.sights.count)

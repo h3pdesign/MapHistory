@@ -4,7 +4,8 @@ import {castles3d} from '../castles/index.js'
 import {gridLines,raise} from '../castles/view.js'
 
 const made={}
-export const ready=Promise.all(castles3d.map(async c=>{made[c.id]=await c.load()}))
+/** Gets one castle ready. The file holds all of them, and only this one is set up. */
+export const prepare=async id=>{made[id]=await castles3d.find(c=>c.id===id)?.load()}
 /** Builds a castle from its .dem. data holds lists of numbers, words says as JSON what they are: four for each sheet of triangles (places, directions,
     places on the wall, colours), then the heights of each land, then the paved ground of a survey. */
 export function build(id,buffer){

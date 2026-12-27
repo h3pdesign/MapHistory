@@ -15,6 +15,7 @@ import {labById} from '../chemistry/labList.js'
 import {heard} from './inventionSound.js'
 import {closeLife,moveLife,openLife} from './life.js'
 import {beginnings,touches} from '../biology/touchList.js'
+import {amounts,closeMix,openMix,outcome} from './mix.js'
 import {openDesk} from './workshop.js'
 import {benches} from '../workshop/list.js'
 
@@ -47,7 +48,7 @@ function within(run){
 export function closeTable(){
   turn++
   within(()=>table?.dispose())
-  endInvention();endCreature();closeBody();closeLife();heard();typing=null;tick=0;facts=null;seenBefore=new Map()
+  endInvention();endCreature();closeBody();closeLife();closeMix();heard();typing=null;tick=0;facts=null;seenBefore=new Map()
   for(const canvas of made)canvas.width=1
   flush()
   table=desk=null;held=null;tones=[];made=[];nodes=new Map();told=said='';mark=-1
@@ -59,16 +60,20 @@ let kindOf='',typing=null,tick=0,facts=null,seenBefore=new Map()
 const staged=kind=>kind==='exhibit'||kind==='touch'
 /** An exhibit of the museum of biology, which has the same stage as those of science. */
 const touching=id=>{const early=beginnings.some(e=>e.id===id);return {...(early?beginnings:touches).find(e=>e.id===id),load:()=>early?import('../biology/beginning.js'):import('../biology/touch.js')}}
-/** text holds {kind:'lab', 'chemistry', 'exhibit', 'touch', 'object', 'element', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
+/** text holds {kind:'mix' (see src/tv/mix.js), 'lab', 'chemistry', 'exhibit', 'touch', 'object', 'element', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
 export function openTable(text){
   const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='object'?object:kind==='element'?element:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):kind==='chemistry'?labById(id):exhibits.find(e=>e.id===id)
   closeTable()
-  if(!own&&kind!=='bench')return
+  if(!own&&kind!=='bench'&&kind!=='mix')return
   kindOf=kind
   if(language!==lang)setLanguage(lang)
   take()
   globalThis.devicePixelRatio=dense
   const mine=turn
+  if(kind==='mix'){
+    within(()=>{host=openMix(id,wide,high);table={dispose(){host.replaceChildren()}}})
+    return
+  }
   // A bench of the open laboratory has a page of its own, see workshop.js.
   if(kind==='bench'){
     benches.find(own=>own.id===id).load().then(code=>{
@@ -123,7 +128,8 @@ function describe(){
   const [screen,...rest]=host.children,panel=rest.pop(),[controls,readings]=panel.children,canvas=sheets()
   return {
     told:panel.children.filter(n=>n.className==='labTold').map(words).join().replace(/(Drag to turn it|Ziehen dreht es)\./,''),
-    controls:[...rest.flatMap(control),...controls.childNodes.map(control)].filter(c=>c&&(!c.keys||c.keys.length)),
+    ...kindOf==='mix'&&{mix:outcome()},
+    controls:[...rest.flatMap(control),...controls.childNodes.map(control),...kindOf==='mix'?amounts().map(({input,shown})=>({kind:'slider',key:keyed(input),name:input.attributes['aria-label'],shown,low:+input.min,high:+input.max,step:+input.step,value:input.valueAsNumber})):[]].filter(c=>c&&(!c.keys||c.keys.length)),
     readings:readings.children.filter(n=>!gone(n)).map(n=>n.children.map(words)),
     point:!!(canvas?.onclick||canvas?.heard?.click||kindOf==='chemistry'&&canvas?.onpointerup||drawings().some(n=>n.onpointerdown))||undefined
   }
