@@ -24,6 +24,14 @@ struct StandParts: @unchecked Sendable {
         let props:[Prop]?
         let parked:Bool?
         struct Prop:Decodable {let at,way:[Double];let from,count:Int}
+        /// Of a car or a train: what stands still, the panes, and the wheels and rods with their places on the way of one round.
+        let fixed:[Part]?
+        let glass:Part?
+        let moves:[Move]?
+        /// How fast she rolls, in metres a second.
+        let pace:Double?
+        struct Part:Decodable {let from,count:Int}
+        struct Move:Decodable {let from,count:Int;let round:Double;let places:[Double]}
     }
     var meshes:[String:Mesh]=[:]
     var pictures:[String:CGImage]=[:]
@@ -77,16 +85,28 @@ struct StandParts: @unchecked Sendable {
     @ObservationIgnored var driven=false
     @ObservationIgnored private var spin=0.0
     @ObservationIgnored private var turned=0.0
+    @ObservationIgnored private var gone=0.0
     /// What is drawn in places of its own: the parts that fire, and the propellers.
     var ranges:[StandGuns.Range] {
+        if let f=parts?.facts,let fixed=f.fixed {
+            let rest=matrix_identity_float4x4
+            return fixed.map { StandGuns.Range(from:$0.from,count:$0.count,place:rest) }+(f.props ?? []).map(placed)+(f.moves ?? []).map(placed)
+        }
         let armed=guns?.ranges ?? []
         guard let props=parts?.facts?.props,let first=props.map(\.from).min() else {return armed}
-        return (armed.isEmpty ? [StandGuns.Range(from:0,count:first,place:matrix_identity_float4x4)]:armed)+props.map { p in
-            let at=SIMD3(p.at[0],p.at[1],p.at[2]),turn=simd_double4x4(simd_quatd(angle:turned,axis:simd_normalize(SIMD3(p.way[0],p.way[1],p.way[2]))))
-            var there=matrix_identity_double4x4,back=there
-            there.columns.3=SIMD4(at,1);back.columns.3=SIMD4(-at,1)
-            return StandGuns.Range(from:p.from,count:p.count,place:View3D.single(there*turn*back))
-        }
+        return (armed.isEmpty ? [StandGuns.Range(from:0,count:first,place:matrix_identity_float4x4)]:armed)+props.map(placed)
+    }
+    private func placed(_ p:StandParts.Facts.Prop)->StandGuns.Range {
+        let at=SIMD3(p.at[0],p.at[1],p.at[2]),turn=simd_double4x4(simd_quatd(angle:turned,axis:simd_normalize(SIMD3(p.way[0],p.way[1],p.way[2]))))
+        var there=matrix_identity_double4x4,back=there
+        there.columns.3=SIMD4(at,1);back.columns.3=SIMD4(-at,1)
+        return StandGuns.Range(from:p.from,count:p.count,place:View3D.single(there*turn*back))
+    }
+    /// Between two of the places that src/tv/stand.js worked out.
+    private func placed(_ m:StandParts.Facts.Move)->StandGuns.Range {
+        let n=m.places.count/6,at=(gone/m.round-(gone/m.round).rounded(.down))*Double(n),i=min(n-1,Int(at)),k=at-Double(i),j=(i+1)%n
+        let v=(0..<6).map { Float(m.places[i*6+$0]*(1-k)+m.places[j*6+$0]*k) }
+        return StandGuns.Range(from:m.from,count:m.count,place:simd_float4x4(columns:(SIMD4(v[0],v[1],0,0),SIMD4(v[2],v[3],0,0),SIMD4(0,0,1,0),SIMD4(v[4],v[5],0,1))))
     }
 
     convenience init?(_ model:String) {
@@ -181,6 +201,7 @@ struct StandParts: @unchecked Sendable {
         if f.props != nil,!still {
             let past=min(0.05,dt),parked=f.parked==true
             spin+=((driven ? 1:0)-spin)*min(1,past*0.9)
+            gone+=past*spin*(f.pace ?? 0)
             turned=(turned+past*((parked ? 0:1.4)+(parked ? 9:22)*spin)).truncatingRemainder(dividingBy:2*Double.pi)
         }
         let k=still ? 1:1-exp(-dt*6)

@@ -1,0 +1,123 @@
+# Every Zeppelin that flew. scripts/zeppelins.py puts the list into public/zeppelins/zeppelins.json, the section #zeppelins shows it as a table.
+# number|name|first flight|end|type of the works|what became of her|German. The numbers 70, 115 to 119, 122 to 125, 128 and 131 never flew.
+# Sources: https://www.pugetairship.org/zeppelins/list_1.html to list_3.html, https://www.luftschiff.de/ (a page for each ship) and
+# https://www.globalsecurity.org/military/world/europe/de-luftschiff-lz-list.htm. Where they differ by days, the month alone or the page of the ship counts.
+1|LZ 1|1900-07-02|1901|a|Dismantled|Zerlegt
+2|LZ 2|1906-01-17|1906-01-18|b|Wrecked by a storm at Kißlegg|Vom Sturm zerstört bei Kißlegg
+3|Z I|1906-10-09|1913|b|Taken out of service|Außer Dienst gestellt
+4|LZ 4|1908-06-20|1908-08-05|c|Burned at Echterdingen|Verbrannt bei Echterdingen
+5|Z II|1909-05-26|1910-04-25|c|Stranded at Weilburg|Gestrandet bei Weilburg
+6|LZ 6|1909-08-25|1910-09-14|d|Burned in her shed at Oos|Verbrannt in der Halle in Oos
+7|Deutschland|1910-06-19|1910-06-28|e|Stranded in the Teutoburg Forest|Gestrandet im Teutoburger Wald
+8|Deutschland II|1911-03-30|1911-05-16|e|Pushed against her shed at Düsseldorf|In Düsseldorf gegen die Halle gedrückt
+9|Ersatz Z II|1911-10-02|1914-08-01|f|Taken out of service|Außer Dienst gestellt
+10|Schwaben|1911-06-26|1912-06-28|f|Burned at Düsseldorf|Verbrannt in Düsseldorf
+11|Viktoria Luise|1912-02-14|1915-10|g|Broke up at her shed|An der Halle zerbrochen
+12|Z III|1912-04-25|1914-08-01|f|Taken out of service|Außer Dienst gestellt
+13|Hansa|1912-07-30|1916-08|g|Dismantled|Zerlegt
+14|L 1|1912-10-07|1913-09-09|h|Lost in a storm off Heligoland|Im Sturm vor Helgoland verloren
+15|Ersatz Z I|1913-01-16|1913-03-19|h|Wrecked in a forced landing|Bei einer Notlandung zerstört
+16|Z IV|1913-03-14|1916|h|Taken out of service|Außer Dienst gestellt
+17|Sachsen|1913-05|1916|h|Taken out of service|Außer Dienst gestellt
+18|L 2|1913-09-09|1913-10-17|i|Exploded at Johannisthal|Explodiert bei Johannisthal
+19|Ersatz Z I (2)|1913-06-06|1914-06-13|h|Wrecked|Zerstört
+20|Z V|1913-07-08|1914-08|h|Shot down at Mława|Abgeschossen bei Mława
+21|Z VI|1913|1914-08-06|k|Lost after the raid on Liège|Nach dem Angriff auf Lüttich verloren
+22|Z VII|1914-01-08|1914-08|l|Lost at St. Quirin|Verloren bei St. Quirin
+23|Z VIII|1914-05-11|1914-08|l|Shot down, taken by the French|Abgeschossen, von Franzosen erbeutet
+24|L 3|1914-05-11|1915-02-17|m|Stranded on Fanø|Gestrandet auf Fanø
+25|Z IX|1914-07-13|1914-10-08|m|Bombed in her shed at Düsseldorf|In der Halle in Düsseldorf bombardiert
+26|Z XII|1914-12-14|1917-08-08|n|Taken out of service|Außer Dienst gestellt
+27|L 4|1914-08-18|1915-02-17|m|Stranded at Blåvandshuk|Gestrandet bei Blåvandshuk
+28|L 5|1914-09-22|1915-08-07|m|Lost after Russian fire|Nach russischem Beschuss verloren
+29|Z X|1914-10-13|1915-03|m|Stranded at St. Quentin after an attack on Paris|Nach einem Angriff auf Paris bei St. Quentin gestrandet
+30|Z XI|1914-11-15|1915-05-20|m|Lost in an accident|Bei einem Unfall verloren
+31|L 6|1914-11-03|1916-09-16|m|Burned in her shed at Fuhlsbüttel|Verbrannt in der Halle in Fuhlsbüttel
+32|L 7|1914-11-20|1916-05-04|m|Lost to the submarine E 31|Durch das U-Boot E 31 verloren
+33|L 8|1914-12-17|1915-03-05|m|Lost south of Ostend|Verloren südlich von Ostende
+34|LZ 34|1915-01-06|1915-06-21|m|Lost at Insterburg|Verloren bei Insterburg
+35|LZ 35|1915-01-11|1915-04|m|Lost at Aeltre|Verloren bei Aeltre
+36|L 9|1915-03-08|1916-09-16|o|Burned in her shed at Fuhlsbüttel|Verbrannt in der Halle in Fuhlsbüttel
+37|LZ 37|1915-03-04|1915-06-07|m|Shot down by R. Warneford|Von R. Warneford abgeschossen
+38|LZ 38|1915-04-03|1915-06-07|p|Bombed in her shed at Evere|In der Halle in Evere bombardiert
+39|LZ 39|1915-04-24|1915-12-17|o|Lost|Verloren
+40|L 10|1915-05-13|1915-09-03|p|Lost in a thunderstorm off Cuxhaven|Im Gewitter vor Cuxhaven verloren
+41|L 11|1915-06|1917|p|Taken apart at Hage|In Hage zerlegt
+42|LZ 72|1915-06-15|1917-02|p|Taken out of service|Außer Dienst gestellt
+43|L 12|1915-06-21|1915-08-10|p|Lost at Ostend|Verloren in Ostende
+44|LZ 74|1915-07-08|1915-10-08|p|Flew into a mountain|Gegen einen Berg gefahren
+45|L 13|1915-07-23|1917|p|Taken out of service|Außer Dienst gestellt
+46|L 14|1915-08-09|1919-06-23|p|Wrecked by her crew|Von der Besatzung zerstört
+47|LZ 77|1915-08-24|1916-02-21|p|Lost at Verdun|Verloren bei Verdun
+48|L 15|1915-09-09|1916-04-01|p|Sank at Knock Deep off the Thames|Gesunken am Knock Deep vor der Themse
+49|LZ 79|1915-08-02|1916-01-30|p|Lost at Ath|Verloren bei Ath
+50|L 16|1915-09-23|1917-10-19|p|Lost at Brunsbüttel|Verloren bei Brunsbüttel
+51|LZ 81|1915-10-07|1916-09-27|p|Lost at Turnovo|Verloren bei Tarnowo
+52|L 18|1915-11-03|1915-11-17|p|Burned at Tondern|Verbrannt in Tondern
+53|L 17|1915-10-20|1916-12-28|p|Burned at Tondern with L 24|Mit L 24 in Tondern verbrannt
+54|L 19|1915-11-27|1916-02|p|Came down in the North Sea, all lost|In der Nordsee niedergegangen, alle tot
+55|LZ 85|1915-09-12|1916-05-05|p|Lost in the marshes of the Vardar|In den Sümpfen des Vardar verloren
+56|LZ 86|1915-10-10|1916-09-03|p|Lost|Verloren
+57|LZ 87|1915-12-06|1917-07|p|Taken out of service|Außer Dienst gestellt
+58|L 25|1915-11-14|1917-09|p|Taken out of service|Außer Dienst gestellt
+59|L 20|1915-12-21|1916-05-03|q|Stranded near Stavanger|Gestrandet bei Stavanger
+60|LZ 90|1916-01-01|1916-11-07|p|Torn away by the wind|Vom Wind fortgerissen
+61|L 21|1916-01-10|1916-11-28|q|Lost off Lowestoft|Verloren vor Lowestoft
+62|L 30|1916-05-28|1917-11-17|r|Taken out of service|Außer Dienst gestellt
+63|LZ 93|1916-02-23|1917|p|Taken out of service|Außer Dienst gestellt
+64|L 22|1916-03-03|1917-05-14|q|Lost off Terschelling|Verloren vor Terschelling
+65|LZ 95|1916-02-01|1916-02-22|q|Stranded at Namur|Gestrandet bei Namur
+66|L 23|1916-04-08|1917-08-21|q|Shot down by an aircraft of HMS Yarmouth|Von einem Flugzeug der HMS Yarmouth abgeschossen
+67|LZ 97|1916-04-04|1917-07-05|q|Taken out of service|Außer Dienst gestellt
+68|LZ 98|1916-04-28|1917-08|q|Taken out of service|Außer Dienst gestellt
+69|L 24|1916-05-20|1916-12-28|q|Burned at Tondern with L 17|Mit L 17 in Tondern verbrannt
+71|LZ 101|1916-06-29|1917-09|q|Taken out of service|Außer Dienst gestellt
+72|L 31|1916-07-12|1916-10-02|r|Shot down at Potters Bar|Abgeschossen bei Potters Bar
+73|LZ 103|1916-08-23|1917-08|r|Taken out of service|Außer Dienst gestellt
+74|L 32|1916-08-04|1916-09-24|r|Shot down at Billericay|Abgeschossen bei Billericay
+75|L 37|1916-11-09|1917-12-24|r|Laid up, given to Japan in 1920|Stillgelegt, 1920 an Japan
+76|L 33|1916-08-30|1916-09-24|r|Landed at Little Wigborough, burned by her crew|Bei Little Wigborough gelandet, von der Besatzung verbrannt
+77|LZ 107|1916-10-16|1917-07|q|Taken out of service|Außer Dienst gestellt
+78|L 34|1916-09-22|1916-11-27|r|Lost off Hartlepool|Verloren vor Hartlepool
+79|L 41|1917-01-15|1919-06-23|r|Wrecked by her crew|Von der Besatzung zerstört
+80|L 35|1916-10-20|1918-09|r|Taken out of service|Außer Dienst gestellt
+81|LZ 111|1916-12-20|1917-08-10|q|Taken out of service|Außer Dienst gestellt
+82|L 36|1916-11-01|1917-02-07|r|Lost|Verloren
+83|LZ 113|1917-02-22|1920|r|Given to France|An Frankreich
+84|L 38|1916-11-22|1916-12-29|r|Lost|Verloren
+85|L 45|1917-04-12|1917-10-20|r|Landed at Sisteron in France|Bei Sisteron in Frankreich gelandet
+86|L 39|1916-12-11|1917-03-17|r|Lost at Compiègne|Verloren bei Compiègne
+87|L 47|1917-05-11|1918-01-05|r|Destroyed in the explosion at Ahlhorn|Bei der Explosion in Ahlhorn zerstört
+88|L 40|1917-01-03|1917-06-16|r|Lost|Verloren
+89|L 50|1917-06-09|1917-10-20|r|Lost at Dammartin in France|Verloren bei Dammartin in Frankreich
+90|LZ 120|1917-01-31|1917-10-08|r|Laid up, given to Italy in 1920|Stillgelegt, 1920 an Italien
+91|L 42|1917-02-21|1919-06-23|s|Wrecked by her crew|Von der Besatzung zerstört
+92|L 43|1917-03-06|1917-06-14|s|Lost|Verloren
+93|L 44|1917-04-01|1917-10-20|t|Lost at Lunéville|Verloren bei Lunéville
+94|L 46|1917-04-24|1918-01-05|t|Destroyed in the explosion at Ahlhorn|Bei der Explosion in Ahlhorn zerstört
+95|L 48|1917-05-22|1917-06-17|u|Shot down at Theberton|Abgeschossen bei Theberton
+96|L 49|1917-06-13|1917-10-20|u|Captured at Bourbonne-les-Bains|Bei Bourbonne-les-Bains erbeutet
+97|L 51|1917-06-06|1918-01-05|u|Destroyed in the explosion at Ahlhorn|Bei der Explosion in Ahlhorn zerstört
+98|L 52|1917-07-14|1919-06-23|u|Wrecked by her crew|Von der Besatzung zerstört
+99|L 54|1917-08-13|1918-07-19|u|Bombed in her shed at Tondern|In der Halle in Tondern bombardiert
+100|L 53|1917-08-08|1918-08-11|v|Shot down off Terschelling|Vor Terschelling abgeschossen
+101|L 55|1917-09-01|1917-10|v|Dismantled|Zerlegt
+102|L 57|1917-09-26|1917-10-07|w|Destroyed by the wind|Vom Wind zerstört
+103|L 56|1917-09-24|1919-06-23|v|Wrecked by her crew|Von der Besatzung zerstört
+104|L 59|1917-10|1918-04-07|w|Burned off the heel of Italy|Vor dem Absatz Italiens verbrannt
+105|L 58|1917-10-29|1918-01-05|v|Destroyed in the explosion at Ahlhorn|Bei der Explosion in Ahlhorn zerstört
+106|L 61|1917-12-12|1920|v|Given to Italy|An Italien
+107|L 62|1918-01-19|1918-05-10|v|Lost|Verloren
+108|L 60|1917-12-18|1918-07-19|v|Bombed in her shed at Tondern|In der Halle in Tondern bombardiert
+109|L 64|1918-03-11|1920|v|Given to Britain|An Großbritannien
+110|L 63|1918-03-04|1919-06-23|v|Wrecked by her crew|Von der Besatzung zerstört
+111|L 65|1918-04-17|1919-06-23|v|Wrecked by her crew|Von der Besatzung zerstört
+112|L 70|1918-07-01|1918-08-05|x|Shot down off Wells|Vor Wells abgeschossen
+113|L 71|1918-07-29|1920|x|Given to Britain|An Großbritannien
+114|Dixmude|1920-02-09|1923-12-21|x|Lost off Sicily with all on board|Vor Sizilien mit allen an Bord verloren
+120|Bodensee|1919-08-20|1928-07|y|Given to Italy in 1921, dismantled|1921 an Italien, zerlegt
+121|Nordstern|1921-06-13|1926-08|y|Given to France, dismantled|An Frankreich, zerlegt
+126|Los Angeles|1924-08-27|1939||Given to the US Navy, dismantled|An die US-Marine, zerlegt
+127|Graf Zeppelin|1928-09-18|1940||Dismantled at Frankfurt|In Frankfurt zerlegt
+129|Hindenburg|1936-03-04|1937-05-06||Burned at Lakehurst|Verbrannt in Lakehurst
+130|Graf Zeppelin II|1938-09-14|1940||Dismantled at Frankfurt|In Frankfurt zerlegt

@@ -30,4 +30,4 @@
 - The turns at full power of the Fiat 500 and Golf are general knowledge.
 - Turns of the engines at idle are general knowledge, as are the colours of racing cars and the output of 34 hp for the Beetle in the early 1960s with the top speed of the 30 hp car.
 - Names of makers only say which car is meant. Badges are no larger than on the car.
-- The cars are not on Apple TV yet.
+- Apple TV shows the same models and facts. Its panes are drawn last, half clear, with a shader of their own. It plays the sound that is worked out, not the recordings.

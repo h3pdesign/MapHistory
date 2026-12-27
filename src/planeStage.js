@@ -9,6 +9,7 @@ import {seaLight} from './seaLight.js'
 import {siege} from './siege.js'
 import {beside} from './beside.js'
 import {archery,poseAt} from './land/archery.js'
+import {sharpness} from './sharpness.js'
 import {partTap} from './partTap.js'
 
 const rad=Math.PI/180,corners=({min,max})=>[min.x,max.x].flatMap(x=>[min.z,max.z].map(z=>[x,min.y,z]))
@@ -203,7 +204,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   function resize(){
     w=host.clientWidth;h=host.clientHeight
     if(!w||!h)return
-    renderer.setPixelRatio(still?1:Math.min(2,devicePixelRatio||1));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
+    renderer.setPixelRatio(still?1:sharpness(w,h));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
     if(placed)view(...placed)
   }
   function loop(now){
@@ -240,7 +241,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
-    canvas,camera,view,parts,times:load?.times,armed:!!guns,engine:!!plane.cycle,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
+    canvas,camera,view,parts,inside:plane.inside&&{async show(on){await plane.inside.show(on);parts.renew()}},times:load?.times,armed:!!guns,engine:!!plane.cycle,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
     /** Ends the slow turn of the model by itself. */
     settle(){controls.autoRotate=false},
     /** Lets the propellers run fast while the engine is heard. */

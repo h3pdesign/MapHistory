@@ -1,9 +1,10 @@
-import {createElement,ArrowLeft,ArrowLeftRight,Minus,Plus,Search} from 'lucide'
+import {createElement,ArrowLeft,ArrowLeftRight,Maximize,Minimize,Minus,Plus,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {yearText} from './artData.js'
 import {fetch} from './files.js'
+import {app} from './app.js'
 import {known} from './shipRegister.js'
 import {compareList,measuresOf,pairs} from './compareData.js'
 import {factLines,fillCard,heavy,kindButtons,pressKind} from './partCard.js'
@@ -36,7 +37,7 @@ export function createCompare(leave){
       <div class="comparePick" role="group" hidden><div><label><input type="search"></label><div class="compareGroups" role="group"></div><button data-close></button></div><div class="compareFound"></div></div>
       <div class="compareScene"><div class="compareStage"><div class="compareView"></div><svg aria-hidden="true"></svg><div class="compareNames" aria-hidden="true"></div>
         <p class="compareWait" role="status"></p><div class="compareRuler" aria-hidden="true"><i></i><span></span></div>
-        <div class="compareLooks" role="group"></div><div class="compareNear" role="group"></div></div>
+        <div class="compareLooks" role="group"></div><button class="compareFull"></button><div class="compareNear" role="group"></div></div>
         <section class="partCard" aria-live="polite" hidden></section></div>
       <div class="partKinds" role="group"></div>
       <div class="compareText"><p class="compareSay" aria-live="polite"></p><table></table><div class="compareNotes"></div><h2></h2><div class="comparePairs"></div></div>
@@ -49,6 +50,27 @@ export function createCompare(leave){
   const name=e=>of(e.n),kindText=e=>{const type=e.type?of(e.type):of(known.kinds[e.kind].slice(2));return [type,e.b&&of(known.builds[e.b]),e.y!==undefined&&yearText({y:e.y})].filter(Boolean).join(' · ')}
   const image=e=>Object.assign(new Image(432,288),{src:e.picture,alt:'',decoding:'async',loading:'lazy',className:e.night?'night':''})
   const measures=i=>boxes[i]&&measuresOf(pair[i],boxes[i])
+
+  // Full screen for the picture alone. A phone that has none for a page still gives it the whole window.
+  const whole=()=>el.classList.contains('immersive'),full=q('.compareFull')
+  function screenLabel(){
+    full.replaceChildren(createElement(whole()?Minimize:Maximize))
+    full.title=whole()?t('Exit full screen','Vollbild beenden'):t('Full screen','Vollbild')
+    full.setAttribute('aria-label',full.title)
+  }
+  function fullscreen(on){
+    if(on===whole())return
+    el.classList.toggle('immersive',on)
+    screenLabel()
+    if(app)app.postMessage({fullscreen:on?'on':'off'})
+    else if(on)document.documentElement.requestFullscreen?.().then(()=>{if(!whole())return document.exitFullscreen()}).catch(()=>{})
+    else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+  }
+  full.onclick=()=>{
+    if(!picker.hidden){picker.hidden=true;drawCards()}
+    fullscreen(!whole())
+  }
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');screenLabel()}})
 
   function drawCards(){
     cards.forEach((card,i)=>{
@@ -234,6 +256,7 @@ export function createCompare(leave){
     q('[data-close]').textContent=t('Close','Schließen')
     q('.compareGroups').setAttribute('aria-label',t('Kind of model','Art des Modells'))
     q('.compareGroups').replaceChildren(...[['',['All','Alle']],...Object.entries(groups)].map(([id,n])=>{const b=button('',()=>{group=id;filter()},of(n));b.dataset.group=id;return b}))
+    screenLabel()
     q('.compareLooks').setAttribute('aria-label',t('View','Ansicht'));q('.compareNear').setAttribute('aria-label',t('Come closer','Näher heran'))
     const zoom=(k,icon,text)=>{const b=button('',()=>stage?.zoom(k),createElement(icon));b.title=text;b.setAttribute('aria-label',text);return b}
     q('.compareLooks').replaceChildren(...Object.entries(looks).map(([id,n])=>{const b=button('',()=>stage?.view(id),of(n));b.dataset.look=id;return b}),zoom(1.5,Plus,t('Closer','Näher')),zoom(1/1.5,Minus,t('Farther away','Weiter weg')))
@@ -256,9 +279,15 @@ export function createCompare(leave){
   q('[data-close]').onclick=shut
   q('.compareSwap').onclick=()=>show(pair[1],pair[0])
   q('[data-back]').onclick=()=>leave()
-  el.addEventListener('cancel',e=>{if(e.target===el&&!picker.hidden){e.preventDefault();shut()}})
+  el.addEventListener('cancel',e=>{
+    if(e.target!==el||picker.hidden&&!part&&!whole())return
+    e.preventDefault()
+    if(!picker.hidden)shut()
+    else if(part)choose(null)
+    else fullscreen(false)
+  })
   el.addEventListener('keydown',e=>{if(e.key==='Escape'&&part&&picker.hidden){e.preventDefault();e.stopPropagation();choose(null)}})
-  el.addEventListener('close',()=>{mine++;stage?.dispose();stage=null;boxes=[null,null];parts=[[],[]];part=null;drawParts();busy=0;picker.hidden=true})
+  el.addEventListener('close',()=>{fullscreen(false);mine++;stage?.dispose();stage=null;boxes=[null,null];parts=[[],[]];part=null;drawParts();busy=0;picker.hidden=true})
   el.place=()=>{const was=[...pair];return ()=>was[0]&&show(...was)}
   el.start=async link=>{
     await load()
