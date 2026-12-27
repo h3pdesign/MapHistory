@@ -5,6 +5,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {firing,runBack} from './firing.js'
 import {gunSound} from './gunSound.js'
 import {seaLight} from './seaLight.js'
+import {siege} from './siege.js'
 import {archery,poseAt} from './land/archery.js'
 
 const rad=Math.PI/180
@@ -179,7 +180,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   Object.assign(sun.shadow.camera,{left:-size*.72,right:size*.72,top:size*.72,bottom:-size*.72,near:1,far:size*3});scene.add(sun,new T.HemisphereLight('#dbe9f4','#6b5d49',.55))
   const camera=new T.PerspectiveCamera(26,1.5,size*.02,size*20),controls=new OrbitControls(camera,canvas),centre=footed?new T.Vector3(mid.x,(floor-high+plane.box.max.y)/2,mid.z):new T.Vector3(0,(floor-high+plane.box.max.y)*.36,0)
   Object.assign(controls,{enablePan:false,enableDamping:!calm,maxPolarAngle:2,minPolarAngle:.05,autoRotate:!calm,autoRotateSpeed:-.55,minDistance:size*.35,maxDistance:size*4});controls.target.copy(centre)
-  const guns=!still&&plane.muzzles?.length?battery(scene,plane,size,year,arms):null
+  const guns=still?null:plane.cycle?siege(plane):plane.muzzles?.length?battery(scene,plane,size,year,arms):null
   let w=0,h=0,frame=0,last=0,shown=true,placed=null,spin=0,driven=false
   function view(angle,height,zoom=1){
     placed=[angle,height,zoom]
@@ -203,7 +204,17 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     spin+=((driven?1:0)-spin)*Math.min(1,past*.9)
     if(!calm)for(const wheel of plane.props)wheel.rotation.x+=past*(1.4+22*spin)
     if(guns&&(!calm||guns.busy()))guns.step(past)
+    if(guns?.high)widen(guns.high(),past)
     controls.update();draw()
+  }
+  // The arm of a trebuchet rises far above the frame, so the picture grows with it. The base keeps its place.
+  let wide=1
+  function widen(top,past){
+    const low=floor-high*1.3,goal=top>plane.box.max.y?(plane.box.max.y-low)/(top-low):1
+    if(goal===wide)return
+    wide+=(goal-wide)*(1-Math.exp(-past*2.6));if(Math.abs(goal-wide)<.001)wide=goal
+    camera.zoom=wide;if(wide<1)camera.setViewOffset(w,h,0,-.4*h*(1-wide),w,h);else camera.clearViewOffset()
+    camera.updateProjectionMatrix()
   }
   controls.addEventListener('start',()=>{controls.autoRotate=false;placed=null})
   canvas.addEventListener('keydown',e=>{
@@ -215,7 +226,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)
   return {
-    canvas,view,armed:!!guns,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
+    canvas,view,armed:!!guns,engine:!!plane.cycle,cold:!!guns&&plane.muzzles.every(m=>!m.cal),
     /** Lets the propellers run fast while the engine is heard. */
     drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */
