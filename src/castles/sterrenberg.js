@@ -2,7 +2,7 @@ import {surveyed} from './survey.js'
 import {face,facesOf,mason} from './facade.js'
 import {roofer,turned} from './roofs.js'
 import {battler,front} from './battlements.js'
-import {arc,CLOTH,EARTH,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,TIMBER,WATER,within,WOOD} from './kit.js'
+import {arc,CLOTH,frame,grow,LEAVES,PLAIN,PLASTER,rect,RUBBLE,SLATE,TIMBER,WATER,within,WOOD} from './kit.js'
 
 // Two castles on one ridge, Sterrenberg in the north-west and Liebenstein in the south-east. The survey knows plain blocks here: all is drawn by hand on the measured heights, after photographs and the plan of 1914.
 const STONE='#a39a88',BROWN='#8f8576',CAP='#b5ab98',LEAD='#7c8287',ROOF='#4d535b',WHITE='#ece9e1',ROSE='#a5665a',TIMBERS='#7d705f'
@@ -18,12 +18,6 @@ function draw(k,ground){
   /** Fence of posts and rails along a path of [x, z] or [x, z, y]. */
   const fence=(path,h=1,ink=TIMBERS,every=2)=>loose(ink,PLAIN,()=>{const y=p=>p[2]??ground(p[0],p[1]);for(let i=1;i<path.length;i++){const [a,b]=[path[i-1],path[i]],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/every)),q=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],hy=t=>a[2]===undefined?ground(...q(t)):a[2]+(b[2]-a[2])*t;for(let j=0;j<=n;j++)k.beam(P(q(j/n),hy(j/n)-.1),P(q(j/n),hy(j/n)+h),.1);for(let j=0;j<n;j++)for(const e of [h,h*.55])k.beam(P(q(j/n),hy(j/n)+e),P(q((j+1)/n),hy((j+1)/n)+e),.07)}})
   const tree=(x,z,r,h,y=ground(x,z),ink='#617a3f')=>{loose('#6a5a49',PLAIN,()=>k.cone(x,z,.28,.2,y-.3,y+h*.5,7));loose(ink,LEAVES,()=>{k.cone(x,z,r*.55,r,y+h*.3,y+h*.5,11);k.cone(x,z,r,r*.8,y+h*.5,y+h*.78,11);k.cone(x,z,r*.8,r*.15,y+h*.78,y+h,11)})}
-  /** Rock between two rings of the same number of corners, broken in facets. */
-  const rock=(low,high,y0,y1)=>{
-    let seed=11;const roll=()=>(seed=seed*16807%2147483647)/2147483647-.5,c=[0,1].map(i=>low.reduce((a,p)=>a+p[i]/low.length,0)),more=r=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length];return [0,.33,.67].map(t=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}),a=more(low),b=more(high),N=a.length,H=5
-    const at=Array.from({length:H+1},(_,l)=>a.map((p,i)=>{const t=l/H,s=l%H?1:0,u=t+s*roll()*.16;return [p[0]+(b[i][0]-p[0])*u+s*roll()*.7,y0+(y1-y0)*(t**.8+s*roll()*.13),p[1]+(b[i][1]-p[1])*u+s*roll()*.7]}))
-    ;['#6d655b','#7c7367','#5f594f'].forEach((ink,n)=>k.using({ink,kind:EARTH},()=>{for(let l=0;l<H;l++)for(let i=0;i<N;i++)if((i*5+l*3+(i*l)%4)%3===n){const j=(i+1)%N;R.up([at[l][i],at[l][j],at[l+1][j]],c);R.up([at[l][i],at[l+1][j],at[l+1][i]],c)}}))
-  }
 
   /* ======== Sterrenberg ======== */
   k.using(story(['Keep of Sterrenberg','Bergfried von Sterrenberg'],['The white square keep stands on the bare rock and is among the oldest on the Rhine. It was raised by three metres in 1974, to its old height.','Der weiße quadratische Bergfried steht auf dem nackten Fels und zählt zu den ältesten am Rhein. 1974 wurde er um drei Meter auf seine alte Höhe gebracht.']),()=>{
@@ -34,7 +28,7 @@ function draw(k,ground){
   })
   k.using(story(['Rock of the keep','Fels des Bergfrieds'],['The keep has no cellar: it was set on a crag that rises out of the court. A wall of rubble runs around its top.','Der Bergfried hat keinen Keller: Er wurde auf eine Klippe gesetzt, die aus dem Hof ragt. Um ihre Kuppe läuft eine Mauer aus Bruchstein.']),()=>{
     const top=[[-91,-79.3],[-86,-75.6],[-80,-70.4],[-81.6,-66.4],[-85,-62.6],[-89,-58.8],[-93.6,-61.8],[-97.2,-64.8],[-100.4,-68],[-98.6,-71.2],[-95.8,-74.4],[-93.4,-77]],low=[[-90.6,-83.4],[-83.4,-79],[-76.8,-71.6],[-76,-65],[-78,-56.6],[-84.6,-52.8],[-92.4,-56.4],[-98.6,-60.8],[-104.2,-67],[-102.2,-73.4],[-98.4,-78.4],[-95,-82]]
-    rock(low,top,59.8,68.4);k.solid(turned(top),66,67.4);const tops=[71.6,70.2,70.6,69,67.9,68.2,68.6,69.6,70.4,70.8,71.2,71.4];S.ruin([...top.map((p,i)=>[...p,tops[i]]),[...top[0],tops[0]]],{thick:.8,rough:.35,foot:66})
+    S.crag(low,top,59.8,68.4);k.solid(turned(top),66,67.4);const tops=[71.6,70.2,70.6,69,67.9,68.2,68.6,69.6,70.4,70.8,71.2,71.4];S.ruin([...top.map((p,i)=>[...p,tops[i]]),[...top[0],tops[0]]],{thick:.8,rough:.35,foot:66})
     k.solid(turned([[-91.2,-73.6],[-85.6,-69.2],[-89.6,-64.1],[-95,-68.4]]).map(([x,z])=>[x+(x+90.3)*.28,z+(z+68.8)*.28]),66,69.6)
     for(const [x,z,r] of [[-80.4,-60,2],[-96.6,-60.4,1.6],[-83,-56.2,1.7]])loose('#5d713f',LEAVES,()=>{k.cone(x,z,r*.8,r,61.5,63,9);k.cone(x,z,r,r*.3,63,64.6,9)})
   })
@@ -152,7 +146,7 @@ export const castle=surveyed({
   look:{wall:[STONE,RUBBLE],trim:CAP,roof:[ROOF,SLATE],chimneys:false,finial:0,parts:skip},
   clear:(x,z)=>within(RIVER,x,z)||WARDS.some(r=>within(r,x,z)),woods:[380,.1],mini:{view:[[-10,60,0],200,14,260],foot:20},
   soil:{uGrass:'#5a693b',uDry:'#747649',uSoil:'#84765f',uRock:'#7d7468',uTree:'#4c6033',uPath:'#a99e88',uWater:'#4f6558'},
-  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-84))}),
+  more:(k,ground)=>k.using({ink:STONE,kind:RUBBLE},()=>{draw(k,ground);k.using({ink:'#4f655f',kind:WATER,loose:true},()=>k.lid(RIVER,-85.5))}),
   about:['Heights of walls, roofs and ground come from the official survey of today and from its aerial picture. Keeps, houses, shield walls, gates, windows and terraces of both castles are drawn by hand after photographs from the Rhine, the ridge and the air, and after a plan of 1914, to about half a metre. The sides of Liebenstein towards the hill and the backs of the small houses are partly estimated, and the rooms are not shown.','Die Höhen von Mauern, Dächern und Gelände stammen aus der amtlichen Vermessung von heute und ihrem Luftbild. Bergfriede, Häuser, Schildmauern, Tore, Fenster und Terrassen beider Burgen sind von Hand nach Fotografien vom Rhein, vom Bergrücken und aus der Luft sowie nach einem Grundriss von 1914 gezeichnet, auf etwa einen halben Meter genau. Die Bergseiten von Liebenstein und die Rückseiten der kleinen Häuser sind teilweise geschätzt, die Räume fehlen.'],
   stages:[[2025,['Today','Heute'],['Sterrenberg was restored from 1968 on. Liebenstein is a ruin with a hotel in its dwelling tower.','Sterrenberg wurde ab 1968 wiederhergestellt. Liebenstein ist eine Ruine mit einem Hotel im Wohnturm.']]],
   home:[[-10,62,5],215,14,250],
