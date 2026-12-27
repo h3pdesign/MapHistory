@@ -27,8 +27,10 @@ test('every tank and gun with a barrel can fire',()=>{
     if(!muzzles.length)silent.push(s)
   }
   globalThis.document=before
-  assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),[])
-  assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),[])
+  // Little Willie never got its turret. The Goliath has no gun, it is itself the charge.
+  assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),['little-willie','sdkfz303'])
+  // Of the V-3 only the lower part of the barrel is shown.
+  assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),['de-v3'])
 })
 test('every engine from before the cannon shoots, is wound and loaded again without a jump',()=>{
   const before=globalThis.document

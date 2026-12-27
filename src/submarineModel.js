@@ -146,7 +146,7 @@ craft.sub=(kit,c,detail)=>{
     // Guns: [place, reach of the barrel, 1 if it points aft, floor]
     for(const [p,reach,back,y] of c.guns||[]){const x=X(p);using({mount:[x,0,back?Math.PI:0,2.4]},()=>fit.deckGun([x,y,0],reach,draw=>using({kick:reach>3?45:20},draw),{big:reach>4.4}));if(fine)steel(()=>hoop([x,y+.02,0],[1.25,0,0],[0,0,Math.min(1.25,read(c.casing,p)*.95)],.02,24,4),shade(.7))}
     for(const [p,y,way,barrels,z=0] of c.aa||[])fit.gun20([X(p),y,z],way,{barrels,lift:.25})
-    if(c.turret)twin()
+    for(const [t,d] of [[c.turret,1],[c.after,-1]])if(t)twin(t,d)
     for(const h of c.hangar||[])hangar(h)
     // Catapult: two rails on sleepers, and the crane laid down beside it
     for(const [a,b,g] of c.rails||[]){const at=(p,s,u=0)=>[X(p),mix(top(a),top(b),(p-a)/(b-a))+.32+u,s*g/2];steel(()=>{for(const s of [1,-1]){const list=range(14,i=>{const p=mix(a,b,i/13);return [X(p),Math.max(top(p)+.16,at(p,s)[1]),s*g/2]});pipe(list,.075,5);for(const p of list)spar([p[0],p[1]-.6,p[2]],p,.05,.05,4)}for(let i=0;i<14;i++){const p=mix(a,b,i/13),y=Math.max(top(p)+.1,at(p,1)[1]-.08);spar([X(p),y,-g/2],[X(p),y,g/2],.045,.045,4)}},shade(1.5))}
@@ -175,12 +175,12 @@ craft.sub=(kit,c,detail)=>{
       using({kind:5,colour:[.5,.46,.38]},()=>{const p=.3;if(clear(p))turned([X(p),top(p),0],[X(p),top(p)+.22,0],[[0,.38],[.6,.4],[1,.12]],16)})
     }else using({kind:5,colour:[.5,.5,.46]},()=>{for(let i=0;i<4;i++){const y=1.1+i*.5,p=c.fins?.[0];if(p?.[3]>y+.4)for(const s of [1,-1])box(X(mix(p[0],p[1],.72)),y,s*p[4]*.85,.34,.09,.03)}})
   }
-  // A turret with two 20.3 cm guns, its watertight muzzle lids and the range finder on top: place, floor, length, breadth, height, reach
-  function twin(){
-    const [p,y,l,w,h,reach]=c.turret,x=X(p);using({mount:[x,0,0,2.3]},()=>{
-      steel(()=>{turned([x,y-1,0],[x,y+.1,0],[[0,w*.46],[1,w*.46]],30);const o=[[l*.5,w*.28],[l*.42,w*.46],[-l*.1,w*.5],[-l*.42,w*.42],[-l*.5,w*.2]],loop=k=>[...o.map(([a,b])=>[x+a*k,b*k]),...o.toReversed().map(([a,b])=>[x+a*k,-b*k])];prism(loop(1),loop(.96),y,y+h*.72);prism(loop(.96),loop(.82),y+h*.72,y+h)})
-      for(const z of [w*.2,-w*.2])using({kick:70},()=>steel(()=>{turned([x+l*.36,y+h*.5,z],[x+reach,y+h*.56,z],[[0,.36],[.12,.34],[.14,.24],[.55,.2],[.9,.15],[.93,.2],[1,.2]],16);turned([x+reach,y+h*.56,z],[x+reach+.12,y+h*.56,z],[[0,.21],[.7,.19],[1,.01]],14)}))
-      if(fine)steel(()=>{turned([x-l*.12,y+h,0],[x-l*.12,y+h+.45,0],[[0,.55],[.7,.5],[1,.3]],18);spar([x-l*.12,y+h+.35,-2.1],[x-l*.12,y+h+.35,2.1],.17,.17,10);for(const s of [1,-1])for(let k=.3;k<h;k+=.32)spar([x-l*.3,y+k,s*w*.5],[x-l*.36,y+k,s*w*.49],.015,.015,3)})
+  // A turret with two guns, its watertight muzzle lids and the range finder on top: place, floor, length, breadth, height, reach. d is -1 for one that points aft.
+  function twin([p,y,l,w,h,reach],d){
+    const x=X(p),u=v=>x+d*v;using({mount:[x,0,d>0?0:Math.PI,2.3]},()=>{
+      steel(()=>{turned([x,y-1,0],[x,y+.1,0],[[0,w*.46],[1,w*.46]],30);const o=[[l*.5,w*.28],[l*.42,w*.46],[-l*.1,w*.5],[-l*.42,w*.42],[-l*.5,w*.2]],loop=k=>[...o.map(([a,b])=>[u(a*k),b*k]),...o.toReversed().map(([a,b])=>[u(a*k),-b*k])];prism(loop(1),loop(.96),y,y+h*.72);prism(loop(.96),loop(.82),y+h*.72,y+h)})
+      for(const z of [w*.2,-w*.2])using({kick:70},()=>steel(()=>{turned([u(l*.36),y+h*.5,z],[u(reach),y+h*.56,z],[[0,.36],[.12,.34],[.14,.24],[.55,.2],[.9,.15],[.93,.2],[1,.2]],16);turned([u(reach),y+h*.56,z],[u(reach+.12),y+h*.56,z],[[0,.21],[.7,.19],[1,.01]],14)}))
+      if(fine)steel(()=>{turned([u(-l*.12),y+h,0],[u(-l*.12),y+h+.45,0],[[0,.55],[.7,.5],[1,.3]],18);spar([u(-l*.12),y+h+.35,-2.1],[u(-l*.12),y+h+.35,2.1],.17,.17,10);for(const s of [1,-1])for(let k=.3;k<h;k+=.32)spar([u(-l*.3),y+k,s*w*.5],[u(-l*.36),y+k,s*w*.49],.015,.015,3)})
     })
   }
   /** A hangar for aircraft: from, to, off the middle, height of its axis, radius */

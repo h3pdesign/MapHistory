@@ -1,4 +1,4 @@
 import {motorLoops} from './motorSound.js'
 
-// Works out the sound of what comes by in a battle beside the picture, for passingLoops in src/motorSound.js.
-onmessage=({data:[m,name]})=>{const loops=motorLoops(m,name,true);postMessage([name,loops],loops.map(l=>l.data.buffer))}
+// Works out the sound of a vehicle beside the picture, for work() in src/motorSound.js.
+onmessage=({data:[id,m,name,passing]})=>{const loops=motorLoops(m,name,passing);postMessage([id,loops],loops.map(l=>l.data.buffer))}

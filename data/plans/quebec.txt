@@ -94,5 +94,5 @@ x|2|1850|||John Darlington Building||at:-71.205447,46.813381,70
 b|2|1840|||Archbishop's Palace||at:-71.205201,46.813999,1156
 x|2|1752|||Maison Guillaume-Estèbe||at:-71.202304,46.815091,7053
 s|2|2013|||Machine de cirque||at:-71.222178,46.825404,2411
-x|2|1690|||Ancien palais épiscopal de Québec||l:-71.20417,46.81361
+x|2|1693|1831||Ancien palais épiscopal de Québec||l:-71.20417,46.81361
 t|2|1848|||L'Anglicane||at:-71.184043,46.808605,267

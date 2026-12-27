@@ -152,6 +152,8 @@ struct Section: Identifiable {
         let title:[String]
         var years:[String]?=nil
         let route:Destination
+        /// An engine that runs in the picture of its section.
+        var engine:EngineData.Engine?=nil
         var id:Destination {route}
         var pro:Bool {if case .city=route {true} else {false}}
     }
@@ -351,7 +353,7 @@ struct Section: Identifiable {
     }
     private static var register:Section {
         Section(id:"register",title:["Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen"],
-                text:["Thousands of ships, 124 aircraft, 20 airships, 85 tanks and armoured cars, 144 guns and engines of war since antiquity and 110 units of soldiers, each a model to turn, with facts and sources.","Tausende Schiffe, 124 Flugzeuge, 20 Luftschiffe, 85 Panzer und Spähwagen, 144 Geschütze seit der Antike und 110 Einheiten von Soldaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
+                text:["Thousands of ships, 160 aircraft, 20 airships, 116 tanks and armoured cars, 150 guns and engines of war since antiquity, 110 units of soldiers and 76 torpedoes, bombs and shells, each a model to turn, with facts and sources.","Tausende Schiffe, 160 Flugzeuge, 20 Luftschiffe, 116 Panzer und Spähwagen, 150 Geschütze seit der Antike, 110 Einheiten von Soldaten und 76 Torpedos, Bomben und Granaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
                 route:.ships(.init()),entries:[
                     Entry(title:["Whole register","Ganzes Register"],route:.ships(.init())),Entry(title:["Ships","Schiffe"],route:.ships(.init(part:"ships"))),
                     Entry(title:["Aircraft","Flugzeuge"],route:.ships(.init(part:"planes"))),Entry(title:["Airships","Luftschiffe"],route:.ships(.init(part:"airships"))),
@@ -389,9 +391,9 @@ struct Section: Identifiable {
                        route:.history(area:"ŵ"),entries:times.map { time in Entry(title:time.2,years:["\(time.0)–\(time.1)","\(time.0)–\(time.1)"],route:.history(area:"ŵ",look:.init(from:time.0,to:time.1))) })
     }
     private static var engines:Section {
-        Section(id:"engines",title:["Engines at work","Maschinen in Bewegung"],
-                text:["Look inside the engines that changed the world. Slow them down, turn them by hand, or follow a tour from part to part.","Schauen Sie in die Maschinen, die die Welt veränderten. Machen Sie sie langsamer, drehen Sie sie von Hand oder folgen Sie einem Rundgang von Teil zu Teil."],
-                route:.inventions(.init(kind:"specials")),entries:(EngineData.shared?.engines ?? []).map { Entry(title:$0.start,years:[String($0.year),String($0.year)],route:.inventions(.init(kind:"specials",engine:$0.id))) })
+        Section(id:"engines",title:["Machines at work","Maschinen in Bewegung"],
+                text:["Machines that changed the world, cut open and running, from Watt to Diesel. Slow them down, turn them by hand, or follow a tour from part to part.","Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung, von Watt bis Diesel. Machen Sie sie langsamer, drehen Sie sie von Hand oder folgen Sie einem Rundgang von Teil zu Teil."],
+                route:.inventions(.init(kind:"specials")),entries:(EngineData.shared?.engines ?? []).map { Entry(title:$0.kind,years:[String($0.year),String($0.year)],route:.inventions(.init(kind:"specials",engine:$0.id)),engine:$0) })
     }
     private static var cities:Section {
         Section(id:"cities",title:["Cities in 3D","Städte in 3D"],
@@ -615,11 +617,16 @@ private struct SectionRow: View {
     let tr:Lang
     @State private var cover:UIImage?
     @State private var open:Int?
+    /// The engine of the button that had the focus last runs in the picture.
+    @State private var engine:EngineData.Engine?
+    @State private var seen=false
+    @FocusState private var near:Destination?
     var body: some View {
         HStack(alignment:.top,spacing:48) {
             NavigationLink(value:section.route) {
                 Color.tint.frame(width:480,height:270).overlay {
-                    if let cover {Image(uiImage:cover).resizable().scaledToFill().battleToned(section.id=="battles")}
+                    if let engine=engine ?? section.entries.first?.engine {EngineCover(engine:engine,seen:seen).id(engine.id)}
+                    else if let cover {Image(uiImage:cover).resizable().scaledToFill().battleToned(section.id=="battles")}
                     else if !section.faces.isEmpty {
                         VStack(spacing:0) {ForEach([0,3],id:\.self) { from in HStack(spacing:0) {
                             ForEach(section.faces.dropFirst(from).prefix(3),id:\.self) { file in Color.clear.frame(width:160,height:135).overlay(alignment:.top) {DrawingImage(file:file,size:220,ground:.clear).frame(width:160,height:160)}.clipped() }
@@ -645,8 +652,10 @@ private struct SectionRow: View {
                 }
             }.frame(maxWidth:.infinity,alignment:.leading)
         }.focusSection()
+        .onScrollVisibilityChange(threshold:0.2) {seen=$0}
+        .onChange(of:near) {if let next=section.entries.first(where:{ $0.route==near })?.engine {engine=next}}
         .task {
-            guard cover==nil else {return}
+            guard cover==nil,section.entries.first?.engine==nil else {return}
             let file="start-"+section.id+".webp"
             cover=await Task.detached {CollectionFiles.image(file,limit:1100)}.value
         }
@@ -661,7 +670,7 @@ private struct SectionRow: View {
                         if let years=entry.years {Text(tr(years)).font(.small).opacity(0.7)}
                         if entry.pro {ProMark()}
                     }
-                }.buttonStyle(.tv).accessibilityIdentifier(section.id+"-entry")
+                }.buttonStyle(.tv).focused($near,equals:entry.route).accessibilityIdentifier(section.id+"-entry")
             }
         }.focusSection()
     }
