@@ -41,5 +41,5 @@ test('spacecraft have a scale, and it fits the published size',()=>{
   }
   const near=(name,axis,metres,parts)=>{const v=size(name,parts)[axis];assert.ok(Math.abs(v/metres-1)<.06,`${name}: ${v.toFixed(2)} m, published ${metres} m`)}
   near('ranger',0,4.6);near('zond',0,9);near('sputnik2',1,4);near('surveyor',1,3.05);near('blueghost',1,2);near('luna9',1,2.7);near('slim',0,2.4)
-  near('apollo',0,9.45,['descent','ascent']);near('apollo',1,6.99,['descent','ascent']);near('rover-vikram',0,.917)
+  near('apollo',0,9.45,['descent','ascent']);near('apollo',1,6.99,['descent','ascent']);near('rover-vikram',0,.917);near('rover-apollorover',0,3.1);near('csm',1,11)
 })

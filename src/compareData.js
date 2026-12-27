@@ -3,7 +3,7 @@ import {airshipModels,planeModels} from './airRegister.js'
 import {craft,rockets} from './modelsData.js'
 
 // Everything that src/compare.js can put side by side. The list comes from the registers, so a new ship, tank or aircraft appears by itself.
-const lunar='https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-12_Launch_Vehicle-Spacecraft_Key_Facts.htm',scale='https://sovietspaceprogram.com/scale-of-soviet-spacecraft/',smithsonian='https://www.si.edu/object/',chandrayaan='https://www.eoportal.org/satellite-missions/chandrayaan-3'
+const lunar='https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-12_Launch_Vehicle-Spacecraft_Key_Facts.htm',scale='https://sovietspaceprogram.com/scale-of-soviet-spacecraft/',smithsonian='https://www.si.edu/object/',catalogue='https://nssdc.gsfc.nasa.gov/',chandrayaan='https://www.eoportal.org/satellite-missions/chandrayaan-3'
 /* The models of src/moon/craft.js are about one unit in size. Metres for one unit along x, y and z, or one number for all; then the published measure
    they rest on and its source. Without one the scale follows general knowledge and the size counts as estimated.
    size are the outer measures that were published, as length, width and height. */
@@ -17,7 +17,7 @@ export const craftScale={
   zond:[4.99,['9 m across the solar panels','9 m über die Sonnensegel'],'https://russianspaceweb.com/l1.html'],
   vostok:[4.26,['Capsule 2.3 m across','Kapsel mit 2,3 m Durchmesser'],scale],
   mercury:[2.65],
-  csm:[9.78,['Service module 3.91 m across','Servicemodul mit 3,91 m Durchmesser'],lunar],
+  csm:[[9.78,8.73,9.78],['11 m long, 3.9 m across','11 m lang, 3,9 m Durchmesser'],catalogue+'nmc/spacecraft/display.action?id=1969-059A',{h:11}],
   apollo:[[6.93,7.28,6.93],['6.99 m high, 9.45 m across the legs','6,99 m hoch, 9,45 m über die Beine'],lunar,{l:9.45,w:9.45,h:6.99}],
   orion:[9.25,['Heat shield 5.03 m across. The solar wings are shown too short, they span 18.9 m','Hitzeschild mit 5,03 m Durchmesser. Die Sonnensegel sind zu kurz gezeigt, sie spannen 18,9 m'],'https://www.nasa.gov/reference/orion-components'],
   luna9:[3.1,['About 2.7 m high with its rocket stage','Mit der Raketenstufe etwa 2,7 m hoch'],scale],
@@ -25,7 +25,7 @@ export const craftScale={
   surveyor:[[3.59,2.53,3.59],['3 m high, 4.3 m across the legs','3 m hoch, 4,3 m über die Beine'],smithsonian+'lunar-lander-surveyor:nasm_A19700294000'],
   slim:[4.47,['2.4 by 1.7 by 2.7 m','2,4 mal 1,7 mal 2,7 m'],'https://global.jaxa.jp/countdown/slim/SLIM-mediakit-EN_2310.pdf'],
   blueghost:[[3.47,2.3,3.47],['About 3.5 m wide and 2 m high','Etwa 3,5 m breit und 2 m hoch'],'https://www.americaspace.com/2025/02/28/a-comprehensive-guide-to-nasas-simultaneous-clps-missions/'],
-  'rover-apollorover':[2.85],'rover-lunokhod':[2.4],'rover-change':[1.7],
+  'rover-apollorover':[2.85,['3.1 m long','3,1 m lang'],catalogue+'planetary/lunar/apollo_lrv.html',{l:3.1}],'rover-lunokhod':[2.4],'rover-change':[1.7],
   'rover-vikram':[1.695,['0.92 m long','0,92 m lang'],chandrayaan]
 }
 const night=new Set(['launcher','craft']),landGroups={tank:'arms',cannon:'arms',torpedo:'ordnance',mine:'ordnance',bomb:'ordnance',rocket:'ordnance',shell:'ordnance'}
