@@ -21,6 +21,12 @@ function woven({position:p,normal:n,uv:t,aColour:c,aKind:k}){
   }
   return out
 }
+// The oldest Apple TV takes pictures of this size. A larger one would end the app, so rather leave the still picture on the page.
+const LARGEST=8192
+function show(name,{canvas:{id,width,height}}){
+  if(Math.max(width,height)>LARGEST)throw Error(`The picture ${name} is too large: ${width} by ${height}`)
+  native.paint(name,id)
+}
 const give=(name,{attributes,index})=>native.mesh(name,woven(attributes),Uint32Array.from(index.array))
 function plate(text,sub){
   const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=192
@@ -83,10 +89,13 @@ function aircraft(made){
   made.group.rotation.z=3*Math.PI/180
   made.group.updateMatrixWorld(true)
   made.group.traverse(({material})=>{const canvas=material?.map?.wrapS!==repeats&&material?.map?.image;if(canvas&&!sheets.includes(canvas))sheets.push(canvas)})
-  const paint=document.createElement('canvas'),tops=[]
-  paint.width=Math.max(8,...sheets.map(s=>s.width));paint.height=Math.max(8,sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height},0))
+  const paint=document.createElement('canvas'),tops=[],k=Math.min(1,LARGEST/sheets.reduce((sum,s)=>sum+s.height,0))
+  paint.width=Math.max(8,...sheets.map(s=>s.width*k));paint.height=Math.max(8,sheets.reduce((sum,s)=>{tops.push(sum);return sum+s.height*k},0))
   const c=paint.getContext('2d'),all=[],ranges=[]
-  sheets.forEach((s,i)=>c.drawImage(s,0,tops[i]))
+  sheets.forEach((s,i)=>c.drawImage(s,0,tops[i],s.width*k,s.height*k))
+  // Propellers turn in the app, so each comes at the end with its axle.
+  const AXLE=1000
+  made.props?.forEach((wheel,i)=>wheel.traverse(part=>{if(part.isMesh)part.userData.part=AXLE+i}))
   made.group.traverse(part=>{if(part.isMesh)all.push(part)})
   inOrder(all).forEach(part=>{
     const of=part.userData.part??null,start=index.length
@@ -96,7 +105,7 @@ function aircraft(made){
     for(let i=0;i<p.count;i++){
       const [x,y,z,u,v,w]=[p.getX(i),p.getY(i),p.getZ(i),n.getX(i),n.getY(i),n.getZ(i)],place=[0,1,2].map(k=>e[k]*x+e[4+k]*y+e[8+k]*z+e[12+k])
       place.forEach((q,k)=>{box[k]=Math.min(box[k],q);box[3+k]=Math.max(box[3+k],q)})
-      const over=pattern?[t.getX(i),t.getY(i)]:at<0?[0,0]:[t.getX(i)*sheets[at].width/paint.width,1-(tops[at]+(1-t.getY(i))*sheets[at].height)/paint.height]
+      const over=pattern?[t.getX(i),t.getY(i)]:at<0?[0,0]:[t.getX(i)*sheets[at].width*k/paint.width,1-(tops[at]+(1-t.getY(i))*sheets[at].height*k)/paint.height]
       rows.push(...place,...[0,1,2].map(k=>(e[k]*u+e[4+k]*v+e[8+k]*w)/grow),...over,...at>=0?[.3,.3,.3]:own?[r*own.getX(i),green*own.getY(i),b*own.getZ(i)]:[r,green,b],kind)
     }
     if(g.index)for(let i=0;i<g.index.count;i++)index.push(first+g.index.getX(i))
@@ -106,8 +115,13 @@ function aircraft(made){
   })
   native.mesh('ship',Float32Array.from(rows),Uint32Array.from(index))
   flush()
-  native.paint('side',c.canvas.id)
-  const {length,span,belly}=made,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges)
+  show('side',c)
+  const turning=ranges.filter(([of])=>of>=AXLE).map(([of,from,count])=>{
+    const wheel=made.props[of-AXLE],e=wheel.matrixWorld.elements,a=wheel.parent.matrixWorld.elements,long=Math.hypot(a[0],a[1],a[2])||1
+    return {at:[e[12],e[13],e[14]],way:[a[0]/long,a[1]/long,a[2]/long],from,count}
+  })
+  const {length,span,belly}=made,arms=battery(made,made.group.matrixWorld,made.group.scale.x,[0,0,0],ranges.filter(([of])=>!(of>=AXLE)))
+  if(turning.length)Object.assign(arms,{props:turning,parked:!!made.parked})
   made.dispose()
   return {length,span,belly,box,arms}
 }
@@ -119,7 +133,7 @@ function hangar({plane,early,airship,land,title,sub}){
   give('stand',kit.made().mesh)
   const name=plate(title,sub)
   flush()
-  native.paint('plate',name.canvas.id)
+  show('plate',name)
   const tall=high*.72,broad=tall*1024/192
   return {...arms,length:size,beam:span,box,dry:true,air:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:-floor,high:floor-low,lip:0,plate:[0,floor-high*.5,deep/2+.004*size,broad,tall]}
 }
@@ -139,7 +153,7 @@ function sheets(parts){
   }
   if(!laid.size)return
   flush()
-  native.paint('cloth',c.canvas.id)
+  show('cloth',c)
 }
 /** Trodden earth with a little grass, as src/planeStage.js has it. */
 function earth(c,x,y,w,h){
@@ -207,13 +221,13 @@ function ground({land,title,sub}){
   const arms=battery(made,made.group.matrixWorld,grow,[x0,y0,z0],ranges)
   native.mesh('ship',rows,index)
   flush()
-  native.paint('side',c.canvas.id)
+  show('side',c)
   const kit=modelKit()
   kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,-soil-high,0,long,high,deep,{cut:high*.25});kit.box(0,-soil-high*1.31,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
   give('stand',kit.made().mesh)
   const name=plate(title,sub),broad=Math.min(long*.62,high*.8*1024/192)
   flush()
-  native.paint('plate',name.canvas.id)
+  show('plate',name)
   made.dispose()
   return {...arms,length:size,beam:made.span,box:[min.x-x0,0,min.z-z0,max.x-x0,max.y-y0,max.z-z0],dry:true,land:true,from:-long/2,to:long/2,mid:0,long,wide:deep,sea:soil,high:high*1.31,lip:0,plate:[0,-soil-high*.5,deep/2+.004*size,broad,broad*192/1024]}
 }
@@ -237,7 +251,7 @@ export function stand(text){
         native.mesh('rope',out,null)
       }
       flush()
-      native.paint('side',v.side.canvas.id);native.paint('cloth',v.cloth.canvas.id)
+      show('side',v.side);show('cloth',v.cloth)
     }
     const {length:L,beam:B,box}=ship
     const from=Math.min(box[0],-L/2)-L*.07,to=Math.max(box[3],L/2)+L*.05,mid=(from+to)/2,long=to-from,wide=Math.max(B*1.75,L*.2,(ship.wide||0)*1.04),sea=L*.016,high=L*.062,lip=L*.012
@@ -248,7 +262,7 @@ export function stand(text){
     water(mid,long,wide,sea,L,ship.water)
     const name=plate(title,sub)
     flush()
-    native.paint('plate',name.canvas.id)
+    show('plate',name)
     const broad=Math.min(Math.min(long*.5,high*.54*1024/192),high*.54*1024/192),tall=broad*192/1024
     return JSON.stringify({...ship.arms,length:L,beam:B,box,dry:!!ship.dry,from,to,mid,long,wide,sea,high,lip,plate:[mid,-sea-high*.47,wide/2+lip*.8+.002*L,broad,tall]})
   }finally{

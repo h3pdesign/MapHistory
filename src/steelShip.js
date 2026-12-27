@@ -124,6 +124,8 @@ function build(c,detail,fittings,name){
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
   if(c.draw){(craft[c.draw]||c.draw)({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
+  // The app for Apple TV shows level 2 on its stands and adds the flag, see scripts/tv-sea.mjs.
+  if(detail===2)fittings?.near?.({using,vertex,index,face,prism,box,ring,tube,spar,line},c,name)
   const fit=detail>2.5&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
   // Destroyers and smaller craft have a finer model for the stand and a medium one for level 2.5, see src/smallCraft.js.
   if(detail>2&&craft.fine?.[name]){
