@@ -4,11 +4,14 @@ import {earlyPlaneForms} from './earlyPlaneForms.js'
 import {buildPlane} from './planeModel.js'
 import {liners} from './planes/index.js'
 import {earlyPlaneDetails} from './earlyPlaneDetails.js'
+import {warPlaneForms} from './warPlaneForms.js'
+import {warFittings} from './warPlaneParts.js'
 import {airscrew,person,pit,star,stay,wheel} from './earlyPlaneParts.js'
 
 // Aircraft from the first gliders to the airliners of 1939 as models: cloth and corrugated metal, struts, wires, floats and wheels.
 // src/earlyPlaneForms.js holds the measures of each in metres. x counts from the nose to the tail, y up, z to starboard.
 // Engines, wheels, cockpits and people are in src/earlyPlaneParts.js, what only one aircraft has in src/earlyPlaneDetails.js.
+// Those of the First World War are in src/warPlaneForms.js, with their shared parts in src/warPlaneParts.js.
 // The fighters and bombers of the Second World War come from src/planeModel.js.
 const lerp=(a,b,k)=>a+(b-a)*k
 const along=(rows,k)=>{
@@ -29,6 +32,14 @@ function sheet(kind){
     x.fillStyle='rgba(70,50,20,.045)';for(let i=0;i<128;i+=2){x.fillRect(i,0,1,128);x.fillRect(0,i,128,1)}
   }
   if(kind==='metal'){x.strokeStyle='rgba(20,28,34,.34)';x.lineWidth=1.4;x.strokeRect(0,0,128,128);x.fillStyle='rgba(20,28,34,.3)';for(let i=4;i<128;i+=5)for(const e of [4,123]){x.fillRect(i,e,1.1,1.1);x.fillRect(e,i,1.1,1.1)}}
+  // Varnished plywood in panels
+  if(kind==='ply'){for(let i=0;i<46;i++){x.fillStyle=`rgba(80,44,10,${.03+.05*((i*37)%7)/7})`;x.fillRect(0,(i*53)%128,128,1+(i%3))}x.strokeStyle='rgba(50,26,6,.5)';x.lineWidth=.8;x.strokeRect(0,0,128,128);x.fillStyle='rgba(50,26,6,.5)';for(let i=3;i<128;i+=7)for(const e of [2,125]){x.fillRect(i,e,.9,.9);x.fillRect(e,i,.9,.9)}}
+  // Cloth painted by hand in streaks, and the printed cloth of many-sided patches in five colours
+  if(kind==='streaky')for(let i=0;i<90;i++){const a=(i*47)%128,b=(i*71)%128;x.fillStyle=i%2?'rgba(20,24,8,.16)':'rgba(255,240,190,.13)';for(const o of [0,-128])x.fillRect(a+o,b,34+(i%5)*9,2+(i%3))}
+  if(kind==='lozenge'||kind==='night'){
+    const paints=kind==='night'?['#2f3a4c','#3c4a40','#3d3547','#28323a','#494a3c']:['#6d7a94','#7f8a5c','#b39a6c','#7c6480','#55685e'],q=128/8
+    for(let j=0;j<8;j++)for(let i=-1;i<4;i++){const a=(i+(j%2)/2)*32+8,b=j*q;x.fillStyle=paints[((i+4)%4*2+j*3+(j>>1))%5];x.beginPath();for(const [u,v] of [[4,-3],[27,0],[36,9],[28,19],[5,16],[-4,7]])x.lineTo(a+u,b+v);x.fill()}
+  }
   // Sheet metal polished in rows of small discs
   if(kind==='turned')for(let i=0;i<18;i++)for(let j=0;j<18;j++){const a=i*8-4,b=j*8-4,g=x.createConicGradient(0,a,b);for(let q=0;q<=4;q++)g.addColorStop(q/4,q%2?'#fff':'#77797c');x.fillStyle=g;x.beginPath();x.arc(a,b,5.6,0,7);x.fill()}
   if(kind==='ridged')for(let i=0;i<8;i++){const g=x.createLinearGradient(i*16,0,i*16+16,0);g.addColorStop(0,'#3a3a3a');g.addColorStop(.5,'#fff');g.addColorStop(1,'#3a3a3a');x.fillStyle=g;x.fillRect(i*16,0,16,128)}
@@ -45,14 +56,14 @@ function honeycomb(){
 /** Builds the model with its nose towards +x. Gives back {group,props,length,span,belly,box,dispose} for src/planeStage.js. */
 export function buildEarlyPlane(id,{sharp=1}={}){
   if(Object.hasOwn(liners,id))return buildPlane(liners[id],{sharp})
-  const form=earlyPlaneForms[id],{L,span}=form,middle=form.middle??L*.44,group=new T.Group(),props=[],trash=[],heaps=new Map(),maps={}
+  const form=earlyPlaneForms[id]||warPlaneForms[id],{L,span}=form,middle=form.middle??L*.44,group=new T.Group(),props=[],muzzles=[],trash=[],heaps=new Map(),maps={}
   const own=thing=>{trash.push(thing);return thing},at=([x,y,z])=>new T.Vector3(middle-x,y,z)
   const plain=(color,more={})=>own(new T.MeshStandardMaterial({color,roughness:.6,metalness:.05,side:T.DoubleSide,...more}))
   const skins={}
   for(const [key,[colour,kind='paint']] of Object.entries(form.skins)){
     const map=kind==='paint'||kind==='wood'?null:maps[kind]??=own(sheet(kind))
     skins[key]=plain(colour,{
-      cloth:{map,roughness:.82},linen:{map,roughness:.85},wood:{roughness:.5},paint:{roughness:.42},metal:{map,metalness:.75,roughness:.34},
+      cloth:{map,roughness:.82},ply:{map,roughness:.45},streaky:{map,roughness:.8},lozenge:{map,roughness:.8},night:{map,roughness:.85},linen:{map,roughness:.85},wood:{roughness:.5},paint:{roughness:.42},metal:{map,metalness:.75,roughness:.34},
       turned:{map,metalness:.85,roughness:.3},ridged:{bumpMap:map,bumpScale:2.2,map,metalness:.6,roughness:.42}
     }[kind])
   }
@@ -151,7 +162,7 @@ export function buildEarlyPlane(id,{sharp=1}={}){
   // Wings and tails: rows of [out, front edge, depth, height]. upright: rows of [height, front edge, depth] for fins.
   const profile=[[0,0],[.012,.32],[.05,.6],[.13,.86],[.3,1],[.5,.86],[.75,.45],[1,.02]],outline=[...profile,...profile.slice(1,-1).reverse().map(([x,y])=>[x,-y*.72])]
   // scallop: how far the thread at the rear edge sags in between two ribs, and their distance.
-  function blade({r,thick=.05,camber=.045,round=.4,skin,scallop},{upright,z=0,side=1}={}){
+  function blade({r,thick=.05,camber=.045,round=.4,skin,scallop,under},{upright,z=0,side=1}={}){
     const first=r[0][0],last=r.at(-1)[0],cuts=[],points=[],uv=[],index=[],n=outline.length
     for(let i=0;i<=24;i++)if(!scallop||i%24===0)cuts.push(lerp(first,last-round,i/24))
     for(let i=1;i<=8;i++)cuts.push(last-round+round*Math.sin(i/8*Math.PI/2))
@@ -168,7 +179,12 @@ export function buildEarlyPlane(id,{sharp=1}={}){
     }
     for(let i=0;i<cuts.length-1;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;index.push(a,b,b+n,a,b+n,a+n)}
     for(const row of [0,cuts.length-1])for(let j=1;j<n-1;j++)index.push(...row?[row*n,row*n+j,row*n+j+1]:[0,j+1,j])
-    add(solid(points,index,uv),skin)
+    const g=solid(points,index,uv)
+    if(!under)return add(g,skin)
+    // The lower side in a colour of its own
+    const below=g.clone(),half=[[],[]],{array}=g.index
+    for(let i=0;i<array.length;i+=3){const t=array.subarray(i,i+3);half[[...t].every(v=>v%n>=profile.length-1||v%n===0)?1:0].push(...t)}
+    g.setIndex(half[0]);below.setIndex(half[1]);add(g,skin);add(below,under)
   }
   const bar=(a,b,r,name,sides=6,flat=1)=>{
     const from=at(a),to=at(b),way=to.clone().sub(from),g=new T.CylinderGeometry(r,r,way.length(),sides,1,r<.01)
@@ -262,7 +278,7 @@ export function buildEarlyPlane(id,{sharp=1}={}){
     for(let i=0;i<4;i++)bar(corner(0,i),corner(1,i),r,name)
     for(let k=1;k<=n;k++)for(let i=0;i<4;i++){bar(corner(k/n,i),corner(k/n,(i+1)%4),r*.8,name);bar(corner((k-1)/n,i),corner(k/n,(i+1)%4),.006,'wire',4)}
   }
-  const kit={form,middle,at,add,own,plain,solid,body,blade,bar,ball,patch,field,flank,crown,floorOf,onWing,truss,windows,letters,group,props}
+  const kit={form,middle,at,add,own,plain,solid,body,blade,bar,ball,patch,field,flank,crown,floorOf,onWing,truss,windows,letters,group,props,muzzles}
   const pits=(form.cockpits||[]).map(c=>Array.isArray(c)?{x:c[0],z:c[2],long:c[3],wide:c[4],screen:c[5]??.22}:c)
   ;(form.bodies||[]).forEach((b,i)=>body({...b,holes:pits.filter(p=>(p.of||0)===i).map(p=>[p.x,p.z||0,p.long,p.wide])}))
   for(const w of form.wings||[])for(const side of [1,-1])blade(w,{side})
@@ -281,7 +297,7 @@ export function buildEarlyPlane(id,{sharp=1}={}){
   for(const l of form.lines||[])line(l)
   for(const w of form.windows||[])windows(w)
   for(const p of pits)pit(kit,p)
-  earlyPlaneDetails[id]?.(kit)
+  earlyPlaneDetails[id]?.(kit);if(form.war)warFittings(kit)
   for(const l of form.letters||[])letters(l)
   for(const [material,list] of heaps){
     const g=own(mergeGeometries(list));for(const part of list)part.dispose()
@@ -290,5 +306,5 @@ export function buildEarlyPlane(id,{sharp=1}={}){
   // The post of the stand reaches up between the wheels or floats to the body.
   const box=new T.Box3().setFromObject(group),belly=box.min.y,size=Math.max(span,L)
   if(form.hold>belly){const post=new T.Mesh(own(new T.CylinderGeometry(size*.0065,size*.0065,form.hold-belly,20)),basic.brass);post.position.y=(form.hold+belly)/2;group.add(post)}
-  return {group,props,length:L,span,belly,box,dispose(){for(const thing of trash)thing.dispose()}}
+  return {group,props,muzzles,length:L,span,belly,box,dispose(){for(const thing of trash)thing.dispose()}}
 }
