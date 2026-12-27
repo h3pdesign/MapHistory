@@ -3,6 +3,10 @@ import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {sectionOf} from './links.js'
 import {startFields,startScience} from './startScience.js'
+import {labOf,labs,labsIn} from './scienceLabs.js'
+import {benches} from './workshop/list.js'
+import {columnsOf,fit,readSetup,ticks,writeSetup} from './workshop/notebook.js'
+import {parsed} from './formula.js'
 import {cultures,fields,filtersOf,leads,matching,periods,placeOf} from './scienceData.js'
 const root=new URL('../',import.meta.url)
 const read=async name=>JSON.parse(await readFile(new URL('public/'+name+'.json',root)))
@@ -58,4 +62,63 @@ test('paths, follow-ups and large entries name entries that exist',async()=>{
 test('every field has a colour of its own, the same on the start page',()=>{
   assert.equal(new Set(fields.map(({colour})=>colour)).size,fields.length)
   assert.deepEqual(startFields,fields.map(({id,name,colour})=>[id,...name,colour.match(/#\w+/g)[1]]))
+})
+test('every experiment belongs to entries, has a still and can be loaded',async()=>{
+  const known=new Map(rows.map(row=>[row[0]+' '+row[1],row]))
+  assert.equal(new Set(labs.map(({id})=>id)).size,labs.length)
+  for(const lab of labs){
+    for(const entry of lab.entries)assert.ok(known.has(entry),entry)
+    assert.equal(labOf(lab.entries[0]),lab,lab.id+' shares its first entry')
+    assert.equal(known.get(lab.entries[0])[2],lab.field,lab.id)
+    assert.ok(lab.title.length===2&&lab.ask.length===2,lab.id)
+    await stat(new URL(`public/science/labs/${lab.id}.webp`,root))
+  }
+  for(const {id} of fields)assert.ok(labsIn(id).length>1,id)
+  assert.equal(filtersOf('#science?lab=gears',rows).entry[1],'Antikythera mechanism')
+})
+test('what was measured names entries, in both languages, with formulas that can be drawn',async()=>{
+  const known=new Set(rows.map(row=>row[0]+' '+row[1])),measured=await read('science/measured')
+  for(const [name,{ask,how,found,formula,value}] of Object.entries(measured)){
+    assert.ok(known.has(name),name)
+    for(const pair of [ask,how,found])assert.ok(pair.length===2&&pair.every(Boolean),name)
+    if(formula){assert.ok(parsed(formula[0]),name);assert.equal(!formula[1],!formula[2],name)}
+    if(value){assert.ok(value[0]&&value[1],name);assert.equal(!value[2],!value[3],name)}
+  }
+  assert.deepEqual(parsed('a=\\frac{b_1}{2}'),['mrow',['mi','a'],['mo','='],['mfrac',['msub',['mi','b'],['mn','1']],['mn','2']]])
+  assert.throws(()=>parsed('\\frac{a}{b'))
+})
+test('every bench of the open lab has known experiments that can be built, saved and opened again',async()=>{
+  const known=new Set(rows.map(row=>row[0]+' '+row[1]))
+  for(const {id,name,text,field,load} of benches){
+    const bench=(await load()).default
+    assert.equal(bench.id,id)
+    assert.ok(name.length===2&&text.length===2&&fields.some(own=>own.id===field),id)
+    await stat(new URL(`public/science/labs/bench-${id}.webp`,root))
+    for(const [type,tool] of Object.entries(bench.tools))for(const {k,name:own} of tool.props)assert.ok(k in tool.base&&own.length===2,id+' '+type+' '+k)
+    assert.equal(new Set(bench.presets.map(preset=>preset.id)).size,bench.presets.length)
+    for(const preset of bench.presets){
+      const where=id+' '+preset.id,parts=preset.parts.map(p=>({a:0,...bench.tools[p.t].base,...p})),env={...Object.fromEntries(bench.env.map(({k,value})=>[k,value])),...preset.env}
+      assert.ok(!preset.entry||known.has(preset.entry),where+': '+preset.entry)
+      for(const pair of [preset.name,preset.who,preset.text,...preset.tasks])assert.ok(pair.length===2&&pair.every(Boolean),where)
+      // A link holds the same setup, and what cannot be is kept out of it
+      const again=readSetup(bench,writeSetup(bench,{parts,env})),first=writeSetup(bench,again)
+      assert.equal(again.parts.length,preset.parts.length,where)
+      assert.equal(writeSetup(bench,readSetup(bench,first)),first,where)
+      const from=bench.simulate(structuredClone({parts,env})),to=bench.simulate(again),close=(a,b)=>Number.isFinite(a)?Math.abs(a-b)<=1e-3*Math.max(1,Math.abs(a)):Object.is(a,b)
+      for(let i=0;i<90;i++){from.step?.(1/60);to.step?.(1/60)}
+      for(const [i,{id:own,value}] of from.values(0).entries())assert.ok(close(value,to.values(0)[i].value),`${where} ${own}: ${value}, ${to.values(0)[i].value}`)
+    }
+  }
+  const bench=(await benches[0].load()).default
+  assert.equal(readSetup(bench,'nothing'),null)
+  assert.deepEqual(readSetup(bench,'[[["lens",{"x":9999,"y":"<b>"}],["constructor",{}]],{}]').parts.map(({t,x,y})=>[t,x,y]),[['lens',bench.world[0],bench.world[1]/2]])
+})
+test('readings make a table, and curves through them are found',()=>{
+  const line=fit('line',[[1,5],[2,7],[4,11]]),square=fit('square',[[1,3],[2,12],[3,27]])
+  assert.ok(Math.abs(line.a-2)<1e-9&&Math.abs(line.b-3)<1e-9&&line.r2>.9999)
+  assert.ok(Math.abs(square.a-3)<1e-9)
+  assert.equal(fit('line',[[1,1],[1,2]]),null)
+  assert.deepEqual(ticks(0,10).all,[0,2,4,6,8,10])
+  const row=(length,mass)=>({length:{kind:'set',value:length},mass:{kind:'set',value:mass},time:{kind:'read',value:length*2}})
+  assert.deepEqual(columnsOf([row(1,5),row(2,5)]),['length','time'])
 })

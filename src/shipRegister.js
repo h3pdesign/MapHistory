@@ -43,6 +43,7 @@ const kinds={
   liner:['Ocean liners','Ozeanliner','Ocean liner','Ozeandampfer'],steam:['Steamers and polar ships','Dampfer und Polarschiffe','Steamer','Dampfschiff'],armour:['Ironclads and battleships','Panzerschiffe und Schlachtschiffe','Battleship','Schlachtschiff'],cruiser:['Cruisers','Kreuzer','Cruiser','Kreuzer'],destroyer:['Destroyers and torpedo boats','Zerstörer und Torpedoboote','Destroyer','Zerstörer'],carrier:['Aircraft carriers','Flugzeugträger','Aircraft carrier','Flugzeugträger'],boat:['Boats, canoes, rafts','Boote, Kanus, Flöße','Boat or raft','Boot oder Floß'],
   submarine:['Submarines','U-Boote','Submarine','U-Boot'],coast:['Minesweepers, escorts, fast attack boats','Minensucher, Geleitboote, Schnellboote','Small warship','Kleines Kriegsschiff'],auxiliary:['Auxiliary cruisers and support ships','Hilfskreuzer und Hilfsschiffe','Auxiliary ship','Hilfsschiff'],
   cargo:['Merchant ships: freighters, tankers, container ships','Handelsschiffe: Frachter, Tanker, Containerschiffe','Merchant ship','Handelsschiff'],
+  civil:['Ferries, cruise ships, fishing boats, tugs and research ships','Fähren, Kreuzfahrtschiffe, Fischereischiffe, Schlepper und Forschungsschiffe','Civil vessel','Ziviles Schiff'],
   tank:['Tanks and armoured cars','Panzer und Spähwagen','Tank or armoured vehicle','Panzer oder gepanzertes Fahrzeug'],cannon:['Artillery','Geschütze','Artillery piece','Geschütz'],greek:['Soldiers of the Greek world','Soldaten der griechischen Welt','Unit of the Greek world','Einheit der griechischen Welt'],roman:['Roman soldiers','Römische Soldaten','Roman unit','Römische Einheit'],ancient:['Other warriors of antiquity','Weitere Krieger der Antike','Unit of antiquity','Einheit der Antike'],medieval:['Soldiers, 632 to 1718','Soldaten, 632 bis 1718','Unit before 1756','Einheit vor 1756'],foot:['Infantry, 1756 to 1989','Infanterie, 1756 bis 1989','Infantry','Infanterie'],horse:['Cavalry, 1756 to 1815','Kavallerie, 1756 bis 1815','Cavalry','Kavallerie'],
   pioneer:['Aircraft of the pioneers','Flugzeuge der Pioniere','Early aircraft','Frühes Flugzeug'],record:['Aircraft of the record flights','Flugzeuge der Rekordflüge','Record aircraft','Rekordflugzeug'],airliner:['Airliners and flying boats','Verkehrsflugzeuge und Flugboote','Airliner','Verkehrsflugzeug'],
   fighter:['Fighters','Jagdflugzeuge','Fighter','Jagdflugzeug'],bomber:['Bombers','Bomber','Bomber','Bomber'],scout:['Reconnaissance and ground attack aircraft','Aufklärer und Schlachtflugzeuge','Reconnaissance aircraft','Aufklärungsflugzeug'],special:['Special and experimental aircraft','Sonderflugzeuge und Versuchsmuster','Special aircraft','Sonderflugzeug'],naval:['Aircraft of carriers and warships','Flugzeuge der Träger und Kriegsschiffe','Naval aircraft','Marineflugzeug'],airship:['Airships','Luftschiffe','Airship','Luftschiff'],
@@ -51,6 +52,7 @@ const kinds={
   torpedo:['Torpedoes','Torpedos','Torpedo','Torpedo'],mine:['Sea mines and depth charges','Seeminen und Wasserbomben','Sea mine or depth charge','Seemine oder Wasserbombe'],bomb:['Bombs','Bomben','Bomb','Bombe'],rocket:['Rockets and flying bombs','Raketen und Flugbomben','Rocket','Rakete'],shell:['Shells and shot','Granaten und Kugeln','Shell or shot','Granate oder Kugel']
 }
 const countries={
+  estonia:['Estonia','Estland'],bahamas:['Bahamas','Bahamas'],
   assyria:['Assyria','Assyrien'],scythia:['Scythians','Skythen'],dacia:['Dacia','Dakien'],byzantium:['Byzantine Empire','Byzantinisches Reich'],switzerland:['Switzerland','Schweiz'],aztec:['Aztecs','Azteken'],transvaal:['Boer republics','Burenrepubliken'],vietnam:['Vietnam','Vietnam'],
   gaul:['Gauls','Gallier'],numidia:['Numidia','Numidien'],normandy:['Normandy','Normandie'],crusaders:['Crusader states','Kreuzfahrerstaaten'],mongols:['Mongols','Mongolen'],zulu:['Zulu Kingdom','Zulu-Königreich'],finland:['Finland','Finnland'],
   egypt:['Egypt','Ägypten'],greece:['Greeks','Griechen'],macedon:['Macedonia','Makedonien'],thrace:['Thrace','Thrakien'],phoenicia:['Phoenicians','Phönizier'],persia:['Persian Empire','Perserreich'],carthage:['Carthage','Karthago'],rome:['Rome','Rom'],india:['India','Indien'],arabia:['Arabia','Arabien'],china:['China','China'],japan:['Japan','Japan'],korea:['Korea','Korea'],norse:['Norse','Nordleute'],germanic:['Germanic peoples','Germanen'],rus:['Rus','Rus'],
@@ -381,6 +383,11 @@ export function createShips(leave){
     const stop=onLanguage(fill),end=clear
     clear=()=>{stop();end?.()}
   }
+  /** A model as src/partFacts.js wants it, like the entries of src/compareData.js. */
+  function partEntry(s,d){
+    if(!s.land){const [l,w]=d.size||[];return {id:s.id,kind:s.k,model:{ship:d.model},ship:{...s,type:d.type?.[0],arms:details.arms[d.arms],rig:d.rig,crew:d.crew},size:{l,w}}}
+    return {id:s.id,kind:s.k,group:parts.ordnance[1].includes(s.k)?'ordnance':'',model:{[s.land.car?'car':s.land.rail?'train':s.land.air?'air':'land']:s.id},land:s.land}
+  }
   // The ships beside one are leafed through, which is no step of its own.
   async function show(s,step=s!==current){
     if(step)leaving()
@@ -398,7 +405,7 @@ export function createShips(leave){
     one.focus({preventScroll:true})
     el.dispatchEvent(new CustomEvent('shipchange',{detail:s.id}))
     try{
-      const [{shipStage},{planeStage},{buildLand,buildAir,buildTrain,build}]=s.land?[{},...await Promise.all([import('./planeStage.js'),s.land.car?import('./cars/build.js').then(m=>m.carOf(s.id)):s.land.rail?import('./trains/build.js'):s.land.air?import('./airModel.js'):import('./land/build.js')])]:[await import('./shipStage.js'),{},{}]
+      const [{modelParts},{shipStage},{planeStage},{buildLand,buildAir,buildTrain,build}]=await Promise.all([import('./partCard.js'),...s.land?[{},import('./planeStage.js'),s.land.car?import('./cars/build.js').then(m=>m.carOf(s.id)):s.land.rail?import('./trains/build.js'):s.land.air?import('./airModel.js'):import('./land/build.js')]:[import('./shipStage.js'),{},{}]])
       // The picture stays until the model stands, and for good where there is no WebGL.
       await new Promise(r=>setTimeout(r,60))
       if(mine!==turn||!el.open)return
@@ -408,6 +415,7 @@ export function createShips(leave){
       host.classList.add('ready')
       if(weapons.length)host.parentElement.querySelector('figcaption').append(make('span','stageWeapons',`${t('In front','Davor')}: ${beside.map(o=>t(...o.n)).join(', ')}, ${stage.times>1?t(`drawn ${stage.times} times larger than the model`,`${stage.times}-mal größer gezeichnet als das Modell`):t('at the same scale as the model','im selben Maßstab wie das Modell')}`))
       host.append(modelTools(stage,{id:s.id,drive,guns:true}))
+      modelParts(stage,partEntry(s,d),host.parentElement)
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }
   /** Leads from a ship back to the wall. */

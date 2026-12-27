@@ -4,6 +4,8 @@ import {BOOT,DIM,GLASS,GUN,HEAT,PALE,SIDE,bar,man} from './parts.js'
 /** Guns of every size from the outlines of the 3D models: layers [height, [[ahead, half breadth], ...]] and the hood of the range-finder. */
 const plain=(l,w,h)=>[[.1,[[l*.46,w*.36],[l*.22,w/2],[-l*.3,w/2],[-l*.54,w*.3]]],[h,[[l*.4,w*.34],[l*.2,w*.46],[-l*.3,w*.46],[-l*.52,w*.28]]]]
 const abreast=[[0],[-.2,.2],[-.29,0,.29],[-.34,-.12,.12,.34]]
+/** Middles of the barrels beside the middle of the turret. A third entry of the outlines gives half their distance where it was measured. */
+const apart=(n,w,own)=>own?.[2]?[-own[2],own[2]]:abreast[Math.min(4,n)-1].map(p=>p*w)
 export const layersOf=(type,dims,own)=>own?own[0]:plain(...dims)
 /** Muzzle of a barrel ahead of the middle of its turret. */
 export const muzzle=d=>d[0]*.42+d[4]
@@ -27,7 +29,7 @@ function light(x,z,s,[l,w,h,n,reach,r]){
 /** From above. turn: bearing in degrees, 0 to the bow. */
 export function gunAbove(x,y,turn,d,own,f=SIDE){
   const [l,w,h,n,reach,r]=d,c=Math.cos(turn*Math.PI/180),k=Math.sin(turn*Math.PI/180),q=(a,b)=>[x+a*c-b*k,y+a*k+b*c],whole=e=>[...e.map(p=>q(p[0],p[1])),...e.map(p=>q(p[0],-p[1])).reverse()]
-  const tubes=abreast[Math.min(4,n)-1].map(p=>p*w)
+  const tubes=apart(n,w,own)
   if(l<3&&!own)return [ring(x,y,Math.max(.4,l*.42),{f:PALE,w:.4}),n>1||l>1?area([q(-l*.4,-w*.4),q(l*.3,-w*.4),q(l*.3,w*.4),q(-l*.4,w*.4)],PALE,{w:.35}):'',tubes.map(p=>line([q(0,p),q(reach*.95,p)],{w:Math.max(.45,r*12),c:GUN}))]
   const layers=layersOf(0,d,own),hood=own?.[1]
   return [tubes.map(p=>barrel((a,b)=>q(a,p),l*.3,muzzle(d),r,0)),hood?[1,-1].map(s=>area([q(hood[0]-hood[2]/2,s*(hood[1]-hood[5]/2)),q(hood[0]+hood[2]/2,s*(hood[1]-hood[5]/2)),q(hood[0]+hood[2]/2,s*(hood[1]+hood[5]/2)),q(hood[0]-hood[2]/2,s*(hood[1]+hood[5]/2))],PALE,{w:.5})):'',
@@ -38,7 +40,7 @@ export function gunFront(y,z,d,own,s=1){
   const [l,w,h,n,reach,r]=d
   if(l<3&&!own)return [box(y-w*.4,z,y+w*.4,z+h*.75,PALE,{w:.4}),abreast[Math.min(4,n)-1].map(p=>bar([y+p*w,z+h*.5],[y+p*w+s*reach*.5,z+h*.5+reach*.6],Math.max(.09,r*2),GUN,{w:.3}))]
   const layers=layersOf(0,d,own).map(([a,e])=>[a,Math.max(...e.map(p=>p[1]))]),hood=own?.[1]
-  return [hood?[1,-1].map(k=>box(y+k*(hood[1]-hood[5]/2),z+hood[3],y+k*(hood[1]+hood[5]/2),z+hood[3]+hood[4],PALE,{w:.5})):'',area([...layers.map(([a,b])=>[y+b,z+a]),...layers.map(([a,b])=>[y-b,z+a]).reverse()],SIDE,{w:.8}),abreast[n-1].map(p=>[ring(y+p*w,z+h*.52,r*1.6,{f:GUN,w:.5}),ring(y+p*w,z+h*.52,r*.8,{f:BOOT,w:.4})])]
+  return [hood?[1,-1].map(k=>box(y+k*(hood[1]-hood[5]/2),z+hood[3],y+k*(hood[1]+hood[5]/2),z+hood[3]+hood[4],PALE,{w:.5})):'',area([...layers.map(([a,b])=>[y+b,z+a]),...layers.map(([a,b])=>[y-b,z+a]).reverse()],SIDE,{w:.8}),apart(n,w,own).map(p=>[ring(y+p,z+h*.52,r*1.6,{f:GUN,w:.5}),ring(y+p,z+h*.52,r*.8,{f:BOOT,w:.4})])]
 }
 
 /* What stands in the rooms, from the side: from, to, floor, ceiling. */
@@ -68,12 +70,25 @@ export const shellAt=(x,z,r,l,c='#5d6b52')=>area([[x-r,z],[x+r,z],[x+r,z+l*.6],[
 const craftOf={
   kingfisher:{l:10.3,span:10.9,f:'#8295a8',float:1},ar196:{l:11,span:12.4,f:'#7f8f86',float:2},he60:{l:11.5,span:13.5,f:'#8b9298',float:2,two:1},walrus:{l:11.4,span:14,f:'#9aa1a3',float:0,two:1}
 }
+// The Arado in the measures of src/navalPlaneForms.js: metres behind the nose and above the keel of the floats, or off the middle
+const arado={
+  body:[[1.32,3.3],[1.6,3.45],[2.27,3.45],[2.35,3.39],[3.1,3.39],[6.4,3.38],[8.7,3.32],[9.45,3.4],[9.95,4.9],[10.3,5],[10.7,4.85],[10.98,4.3],[10.95,3.35],[10.4,2.9],[8.9,2.47],[7.2,2.38],[5.75,2.18],[3.5,2.15],[2.3,2.17],[1.6,2.15],[1.32,2.3]],
+  glass:[[3.12,3.39],[3.5,3.82],[5.5,3.85],[6.35,3.4]],float:[[.05,.49],[.5,.71],[1.8,.87],[4,1.09],[6.2,1.27],[7.1,1.34],[7.5,1.45],[7.66,1.25],[7.6,.95],[7.1,.95],[4.05,.35],[4,.17],[1.8,.04],[.5,.19]],
+  legs:[[[2.9,2.3],[2.9,.98]],[[3.75,2.35],[2.98,1]],[[3.8,2.35],[4.9,1.17]],[[5.05,2.3],[5.02,1.18]]],
+  wing:[[3.12,.55],[3.18,5],[3.3,5.95],[3.75,6.2],[4.5,6.15],[4.95,5.8],[5.1,5],[5.5,1.5],[5.6,.55]],tail:[[9.35,.25],[9.8,2],[10.1,2.33],[10.65,2.25],[10.9,1.6],[10.95,.1]],
+  above:[[1.32,.45],[1.6,.65],[2.27,.65],[2.35,.56],[5.75,.55],[7.2,.45],[8.9,.31],[10.4,.04]],floatAbove:[[.05,1.4],[.5,1.7],[1.8,1.85],[4,1.85],[6.2,1.63],[7.1,1.47],[7.1,1.33],[6.2,1.17],[4,.95],[1.8,.95],[.5,1.1]]
+}
 export function planeSide(name,x,z,s=1){
+  if(name==='ar196'){const q=([a,b])=>[x+s*(4.62-a),z+b],o={w:.4},f=craftOf.ar196.f;return [many(arado.legs.map(l=>l.map(q)),{w:1.1,c:DIM}),area(arado.float.map(q),f,o),line([q([4.02,1.09]),q([4.02,.2])],{w:.25}),area(arado.body.map(q),f,o),many([[[2.3,3.42],[2.3,2.17]],[[9.75,4.2],[9.95,2.75]],[[9.5,3.07],[10.95,3.07]]].map(l=>l.map(q)),{w:.3}),
+    area(arado.glass.map(q),GLASS,{w:.35}),many([3.7,4.4,5,5.6].map(a=>[[a,3.39],[a,3.83]].map(q)),{w:.3}),area([[3.12,2.42],[3.6,2.62],[5.6,2.45],[3.6,2.32]].map(q),DIM,{w:.3}),[1,-1].map(k=>line([q([7.28,2.86+k*.3]),q([7.28,2.86])],{w:1.6})),line([q([6.98,2.86]),q([7.58,2.86])],{w:1.6}),line([q([1.12,1.25]),q([1.12,4.35])],{w:.7})]}
   const {l,f,float,two}=craftOf[name]||craftOf.ar196,q=(a,b)=>[x+s*a*l,z+b],o={w:.45}
   return [area([[-.5,2.7],[-.36,2.15],[.32,1.75],[.46,2.1],[.48,2.75],[.3,3.35],[.12,3.6],[-.05,3.5],[-.5,3.05]].map(p=>q(...p)),f,o),area([[-.5,2.8],[-.53,4.3],[-.44,4.35],[-.36,3.05]].map(p=>q(...p)),f,o),area([[.13,3.5],[.1,4.05],[-.12,4],[-.17,3.4]].map(p=>q(...p)),GLASS,{w:.35}),
     float?[area([[-.34,.55],[-.26,.1],[.34,.05],[.47,.75],[.3,1.05],[-.26,.95]].map(p=>q(...p)),PALE,o),many([[q(.24,1),q(.2,1.9)],[q(-.08,1),q(-.05,2)],[q(-.08,1),q(.2,1.9)]],{w:.5})]:'',two?[line([q(-.02,4.6),q(.2,4.75)],{w:2,c:DIM}),many([[q(.02,3.4),q(.02,4.6)],[q(.16,3.2),q(.16,4.7)]],{w:.4})]:line([q(-.03,2.35),q(.2,2.25)],{w:1.6,c:DIM}),line([q(.49,1.1),q(.49,3.9)],{w:.6})]
 }
 export function planeAbove(name,x,y,turn){
+  if(name==='ar196'){const r=turn*Math.PI/180,c=Math.cos(r),k=Math.sin(r),q=([a,h])=>[x+(4.62-a)*c-h*k,y+(4.62-a)*k+h*c],side=(l,s)=>l.map(([a,h])=>q([a,s*h])),two=l=>[...side(l,1),...side(l,-1).reverse()],f=craftOf.ar196.f
+    return [[1,-1].map(s=>area(side(arado.floatAbove,s),PALE,{w:.4})),area(two(arado.wing),f,{w:.5}),area(two(arado.tail),f,{w:.4}),area(two(arado.above),f,{w:.5}),line([q([9,0]),q([11,0])],{w:.7}),area(two([[3.2,.15],[3.6,.36],[5.7,.36],[6.35,.15]]),GLASS,{w:.3}),
+      [1,-1].map(s=>many([[[3.65,s*4.35],[4.85,s*4.35]],[[4.25,s*3.75],[4.25,s*4.95]],[[5.35,s*1.5],[4.95,s*1.5],[4.7,s*5.7]]].map(l=>l.map(q)),{w:.5})),line([q([1.12,-1.55]),q([1.12,1.55])],{w:.6})]}
   const {l,span:b,f}=craftOf[name]||craftOf.ar196,c=Math.cos(turn*Math.PI/180),k=Math.sin(turn*Math.PI/180),q=(a,h)=>[x+a*l*c-h*k,y+a*l*k+h*c],two=list=>[...list.map(p=>q(...p)),...list.map(([a,h])=>q(a,-h)).reverse()]
   return [area(two([[.22,.4],[.18,b/2-.6],[.12,b/2],[.02,b/2-.3],[-.01,.4]]),f,{w:.5}),area(two([[-.38,.2],[-.4,1.9],[-.5,1.8],[-.5,.1]]),f,{w:.4}),area(two([[.48,.35],[.4,.62],[.1,.62],[-.5,.12]]),f,{w:.5}),area(two([[.12,.38],[-.16,.32]]),GLASS,{w:.3}),line([q(.49,-1.5),q(.49,1.5)],{w:.5})]
 }

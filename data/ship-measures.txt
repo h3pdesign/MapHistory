@@ -78,6 +78,7 @@ invincible-1781 | 168.5 x 47.3 | ch
 iphigenia | 137 x 38 | l3
 irresistible | 168 x 47 | l3
 isis | 146 x 41 | l3
+krona-1676 | 173.9 x 42 | kalmar
 lancaster | 173.5 x 43.3 | ch
 leander | 146 x 40.7 | ch
 leviathan | 172.3 x 47.8 | ch

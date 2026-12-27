@@ -163,6 +163,10 @@
   #science .sciWall button{height:auto;aspect-ratio:1}
 }
 @media(max-width:640px){
+  .sciBenches{width:100%;border-radius:0}
+  #science .sciBenches{padding:22px 16px}
+  .sciBenches>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sciBenchCard small{font-size:12px}
   .sciHero>div,.sciTime,.sciPaths,.sciFilters>div,.sciResults,.sciNotes{width:calc(100% - 32px)}
   #science .sciHero h2{font-size:32px}
   .sciFields{flex-wrap:nowrap;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
@@ -185,3 +189,164 @@
   .sciLarge img{max-height:46dvh}
 }
 @media(prefers-reduced-motion:reduce){.sciPicture img,.sciWall img{transition:none}}
+/* The table for experiments, built by src/labs/bench.js. Its screen is dark in both settings. */
+.labBench{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text)}
+.labScreen{position:relative;height:clamp(280px,46vh,440px);overflow:hidden;background:#0e191d;color:#e6eeec}
+.labScreen canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.labScreen canvas:focus-visible{outline:2px solid #ffd166;outline-offset:-3px}
+#science .labPanel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 30px;padding:16px 18px 18px}
+.labControls{grid-row:1/3;display:flex;flex-wrap:wrap;align-content:start;align-items:end;gap:12px 14px}
+.labKey{order:1}
+.labSlider{flex:1 1 220px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px}
+.labSlider label{margin:0}
+.labSlider output{padding:0;background:none;color:inherit;font-size:13px;font-weight:640}
+/* The rail is thin, the ground to touch it is not. */
+#science .labSlider input{--fill:var(--tone);grid-column:1/-1;margin:9px 0 8px;padding:0;border:0;touch-action:pan-y}
+#science .labSlider input::-webkit-slider-thumb{width:20px;height:20px}
+#science .labSlider input::-moz-range-thumb{width:17px;height:17px}
+.labChoice{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 100%}
+.labScreen+.labChoice{padding:12px 18px 0}
+#science :is(.labChoice button,.labKey){height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;font-size:13px;background:none}
+#science .labChoice [aria-pressed=true]{background:var(--solid,var(--fill));border-color:#0000;color:#fff}
+.labReadings{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
+.labReadings dt{font-size:12px;color:var(--muted)}
+.labReadings dd{margin:0;font-size:18px;font-weight:620;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.labTold{margin:0;font-size:14px;line-height:1.55;min-height:4.6em}
+.labKeyLine{position:absolute;left:14px;bottom:10px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;margin:0;font-size:12.5px;pointer-events:none}
+.labKeyLine i{width:10px;height:10px;margin-left:6px;border-radius:50%}
+@media(max-width:760px){
+  #science .labPanel{grid-template-columns:minmax(0,1fr);padding:14px}
+  .labControls{grid-row:auto}
+  .labScreen{height:min(300px,46dvh)}
+  #science :is(.labChoice button,.labKey){height:40px}
+}
+/* The way into the open lab */
+.sciBenches{width:min(1240px,100% - 48px);margin:26px auto 0;color:#eef4f3;border-radius:16px;background:#10191d radial-gradient(#ffffff0d 1px,#0000 1.4px) 0 0/18px 18px}
+#science .sciBenches{padding:26px 28px 28px}
+.sciBenches>div:first-child{max-width:78ch}
+#science .sciBenches h2{height:auto;margin:0;font:normal 32px/1.12 var(--serif);letter-spacing:-.5px}
+.sciBenches p{margin:7px 0 18px;font-size:15px;line-height:1.55;color:#b9c8c8}
+.sciBenches>div:last-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+#science .sciBenchCard{display:block;height:auto;padding:0;border-radius:11px;background:#1b282d;color:#fff;text-align:left;white-space:normal;overflow:hidden}
+#science .sciBenchCard:hover{background:#26363c}
+.sciBenchCard img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.sciBenchCard span{display:block;padding:11px 14px 14px;border-top:3px solid var(--solid)}
+.sciBenchCard strong{display:block;font-size:16px;font-weight:640}
+.sciBenchCard small{display:block;margin-top:3px;font-size:13px;font-weight:400;line-height:1.4;color:#b9c8c8}
+/* The museum: the plan and the laboratory at the entrance, then one hall at a time. */
+:is(.sciPlan,.sciLabs,.sciNext){width:min(1240px,100% - 48px);margin-inline:auto}
+.sciPage:not(.entrance)>:is(.sciHero,.sciPlan,.sciBenches,.sciLabs,.sciPaths),.entrance :is(.sciFields,.sciRoom){display:none}
+#science :is(.sciPlan,.sciLabs) h2{display:block;height:auto;margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px}
+:is(.sciPlan,.sciLabs)>p{margin:5px 0 14px;font-size:14px;color:var(--muted)}
+.sciPlan{padding:30px 0 6px!important}
+.sciPlan>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sciHall,.sciDoor{--wall:color-mix(in oklab,var(--solid) 64%,#26312f)}
+#science .sciDoor{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 30%));position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:end;justify-content:stretch;gap:0 14px;height:124px;padding:0 20px 18px;border-radius:3px;overflow:hidden;color:#fff;text-align:left;white-space:normal;background:radial-gradient(75% 95% at 50% 0,#fff3d833,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 9%),var(--paint) calc(100% - 9px),color-mix(in oklab,var(--paint),#fff 26%) 0)}
+#science .sciDoor:hover{filter:brightness(1.1)}
+.sciDoor>svg{position:absolute;top:14px;right:16px;width:74px;height:74px;stroke-width:1.1;opacity:.42}
+.sciNo{grid-row:1/3;align-self:end;font:normal 58px/.86 var(--serif);letter-spacing:-2px;opacity:.62;font-variant-numeric:lining-nums}
+.sciDoor strong{font:normal 24px/1.15 var(--serif);letter-spacing:-.3px}
+.sciDoor small{font-size:13px;font-weight:500;color:#ffffffd6}
+.sciLabs{padding:30px 0 6px!important}
+.sciLabs>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px 14px}
+#science .sciTry{display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;height:auto;padding:0;border-radius:10px;background:none;color:var(--text);text-align:left;white-space:normal}
+.sciStill{position:relative;display:block;aspect-ratio:16/9;margin-bottom:8px;border-radius:8px;overflow:hidden;background:#0e191d}
+.sciStill img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.sciTry:hover img{transform:scale(1.04)}
+.sciStill b{position:absolute;right:8px;bottom:8px;padding:1px 7px;border-radius:5px;background:#ffd166;color:#1a1608;font-size:12px;font-weight:700}
+.sciTry strong{font-size:14.5px;font-weight:620;line-height:1.3}
+.sciTry small{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:12.5px;color:var(--tone)}
+.sciTry svg{width:14px;height:14px}
+#science .sciWhole{width:100%;margin:26px 0 0;height:46px}
+
+#science .sciHall{padding:0;border:0}
+.sciHall>:is(.hallHead,.sciDesk,.sciWallHead,.sciBoards){box-sizing:border-box;width:min(1240px,100% - 48px);max-width:none;margin-inline:auto;padding-inline:0}
+.sciHall .hallHead p{max-width:74ch}
+.sciHall>.sciDesk{padding:18px 0 34px}
+.sciChoose{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#science .sciChoose button{height:36px;gap:7px;padding:0 13px;border-radius:4px;background:#ffffff21;color:#fff;font-size:13.5px}
+#science .sciChoose button:hover{background:#ffffff38}
+#science .sciChoose [aria-pressed=true]{background:#fff;color:#1d2523}
+.sciChoose small{padding:0 5px;border-radius:4px;background:#ffd166;color:#1a1608;font-size:11px;font-weight:700;line-height:17px}
+.sciTable{border-radius:12px;overflow:hidden;background:var(--surface);color:var(--text);box-shadow:0 18px 30px -14px #000a}
+.sciEntry .sciTable{border:1px solid var(--line);box-shadow:none}
+.sciTable .labBench{border:0;border-radius:0}
+.sciTableHead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 20px;padding:13px 18px}
+#science .sciTableHead h3{margin:0;font:normal 22px/1.2 var(--serif)}
+.sciTableHead p{grid-column:1;margin:0;font-size:14.5px;line-height:1.4;color:var(--muted)}
+#science .sciOwn{grid-column:2;grid-row:1/3;gap:7px;height:36px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;font-size:13px}
+.sciOwn svg{width:15px;height:15px}
+#science .labStart{position:relative;display:block;width:100%;height:clamp(280px,46vh,440px);padding:0;border:0;border-radius:0;background:#0e191d;overflow:hidden}
+.labStart img{display:block;width:100%;height:100%;object-fit:cover;opacity:.62}
+.labStart span{position:absolute;top:50%;left:50%;display:flex;align-items:center;gap:9px;padding:12px 20px;border-radius:10px;background:#fff;color:#1d2523;font-size:15px;font-weight:620;white-space:nowrap;transform:translate(-50%,-50%)}
+.labStart:hover img{opacity:.8}
+.labStart svg{width:19px;height:19px}
+.labWait{display:grid;place-items:center;align-content:center;gap:12px;padding:20px;font-size:14px;text-align:center}
+#science .labWait .labKey{color:inherit}
+#science .sciWallHead h3{margin:0 0 14px;color:#fff;font:normal 26px/1.2 var(--serif)}
+.sciBoards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:40px}
+/* A board on the wall is paper by day and by night a darker paper. */
+#science .sciBoard{--text:#22201c;--muted:#5a544a;display:grid;grid-template-columns:92px minmax(0,1fr);align-content:start;justify-content:stretch;align-items:start;gap:0 16px;height:auto;padding:16px;border-radius:2px;background:light-dark(#faf8f2,#ddd9ce);color:#22201c;text-align:left;font-weight:450;white-space:normal;box-shadow:0 10px 16px -8px #0009,0 1px 2px #0006}
+#science .sciBoard:hover{background:light-dark(#fff,#e6e2d8)}
+#science .sciBoard:focus-visible{outline-color:#fff}
+.sciBoardPicture{display:grid;place-items:center;height:112px;overflow:hidden;background:#e9eeeb}
+.sciBoardPicture img{width:100%;height:100%;object-fit:cover}
+.sciBoardPicture.drawn img{object-fit:contain}
+.sciBoardText{display:grid;gap:3px;min-width:0}
+.sciBoard small{font-size:12.5px;font-weight:600;color:#5a544a;font-variant-numeric:tabular-nums}
+.sciBoard strong{font-size:15px;font-weight:640;line-height:1.3}
+.sciBoard .sciAsk{font:italic 15px/1.4 var(--serif);color:#46423a}
+.sciBoard math{margin-top:8px;font-size:17px;text-align:left}
+math{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.sciThen{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:10px 0 0}
+.sciBoard .sciThen{padding-top:8px;border-top:1px solid #22201c26}
+.sciThen>:only-child{grid-column:1/-1}
+.sciThen dt{font-size:12px;color:var(--muted)}
+.sciThen dd{margin:0;font-size:13.5px;font-weight:620;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+#science .sciAllBoards{display:flex;height:42px;margin:-16px auto 38px;padding:0 20px;border:1px solid #ffffff73;border-radius:4px;background:none;color:#fff;font-size:14px}
+#science .sciAllBoards:hover{background:#ffffff24}
+.sciNext{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:34px}
+#science .sciNext button{display:flex;align-items:center;justify-content:start;gap:14px;height:64px;padding:0 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);text-align:left}
+#science .sciNext .after{grid-column:2;justify-content:end;text-align:right}
+.sciNext small{display:block;font-size:12.5px;color:var(--muted)}
+.sciNext svg{width:19px;height:19px}
+
+/* In the page of an entry. */
+.sciFound{margin-top:16px;padding:14px 16px 16px;border:1px solid color-mix(in srgb,var(--tone) 40%,var(--line));border-radius:10px}
+.sciText .sciFound h3{margin:0 0 8px;font-size:14px}
+.sciFound>dl:not(.sciThen){display:grid;gap:0;margin:0}
+.sciFound>dl:not(.sciThen) dt{font-size:12.5px;font-weight:640;color:var(--tone)}
+.sciFound>dl:not(.sciThen) dd{margin:0 0 9px;font-size:14.5px;line-height:1.55}
+.sciFound dd.sciAsk{font:italic 17px/1.4 var(--serif)}
+.sciFormula{margin:4px 0 0;padding:14px 12px 11px;border-radius:8px;background:color-mix(in srgb,var(--tone) 10%,var(--surface));text-align:center}
+.sciFormula math{font-size:22px}
+.sciFormula figcaption{margin-top:9px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.sciBody:not(.withDesk) .sciRest{grid-column:2;margin-top:-30px}
+.sciBody:not(.withDesk){grid-template-rows:auto 1fr}
+.sciBody:not(.withDesk) .sciShows{grid-row:1/3}
+.withDesk>:is(.sciDesk,.sciRest){grid-column:1/-1}
+.trying .sciDesk{order:-1}
+@media(max-width:900px){
+  .sciBoards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  :is(.sciPlan,.sciLabs,.sciNext),.sciHall>:is(.hallHead,.sciDesk,.sciWallHead,.sciBoards){width:calc(100% - 32px)}
+  .sciPlan>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #science .sciDoor{height:112px;padding:0 12px 16px;gap:0 9px}
+  .sciDoor:last-child{grid-column:1/-1}
+  .sciDoor>svg{top:8px;right:8px;width:38px;height:38px}
+  .sciNo{font-size:42px}
+  .sciDoor strong{font-size:19px}
+  .sciDoor small{font-size:12px;line-height:1.3}
+  .sciLabs>div{grid-auto-flow:column;grid-template:repeat(2,auto)/none;grid-auto-columns:min(200px,58vw);margin:0 -16px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}
+  .sciChoose{flex-wrap:nowrap;margin:0 -16px 10px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  #science .sciChoose button{flex:none;height:40px}
+  .sciTableHead{padding:12px 14px}
+  #science .sciOwn{grid-column:1;grid-row:auto;justify-self:start;height:40px;margin-top:6px}
+  #science .labStart{height:min(300px,46dvh)}
+  .sciBoards{grid-template-columns:minmax(0,1fr);gap:12px}
+  .sciBody:not(.withDesk) .sciRest{grid-column:1;margin-top:0}
+  .sciBody:not(.withDesk) .sciShows{grid-row:auto}
+  #science .sciNext button{padding:0 12px;gap:9px}
+}
+@media(prefers-reduced-motion:reduce){.sciStill img{transition:none}}

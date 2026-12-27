@@ -53,9 +53,9 @@ export function castlesMap(draw){
   }
   function load(){
     return loading??=read('castles/map').then(data=>{
-      castles=data.map(([rank,dates,lon,lat,en,de,text,german,source,plan])=>({
-        rank,dates,spot:course([[lon,lat]]),three:castleOf(plan),
-        place:{names:[en,de],points:[lon,lat],plan,rank,get pages(){const three=castleOf(plan);return three?[[language==='de'?'Burg in 3D zeigen':'Show the castle in 3D',three.link]]:[]},record:[lon,lat,en,dates.map(([state,year,about])=>[state,year,9,about,'']),
+      castles=data.map(([rank,dates,lon,lat,en,de,text,german,source,plan,id=plan])=>({
+        rank,dates,spot:course([[lon,lat]]),three:castleOf(id),
+        place:{names:[en,de],points:[lon,lat],plan,rank,get pages(){const three=castleOf(id);return three?[[language==='de'?'Burg in 3D zeigen':'Show the castle in 3D',three.link]]:[]},record:[lon,lat,en,dates.map(([state,year,about])=>[state,year,9,about,'']),
           ['',0,0,''],states[(dates.findLast(([state])=>!'RX'.includes(state))||dates[0])[0]].slice(1),[text,german,source]]}
       }))
     }).catch(error=>{loading=null;throw error})

@@ -135,24 +135,46 @@ fragment float4 soil(Land in [[stage_in]],constant Earth &w [[buffer(7)]],consta
         cell=c;
     }
     float shoreline=away/step_,ocean=clamp(.5f-shoreline,0.f,1.f),off=-away*111.2f;
-    float3 land=smoothMap(cover,uv).rgb;
-    land=pow(max(land,0.f),float3(1.75f))*float3(.92f,.93f,.84f);
-    float grey=dot(land,float3(.3f,.6f,.1f));
-    land=mix(float3(grey),land,.8f)*float3(1,.97f,.93f);
-    // Invented fields and woods, finer than the pictures show
-    float km=step_*111.2f,woods=0;
+    // Only the kind of ground that shows is worked out.
+    float3 land=0,water=0;
+    float km=step_*111.2f;
     float3 q=n*R;
-    if(km<4) {
-        float a=grain(q/9),b=grain(q/2.3f),open=1-smoothstep(.62f,.8f,grey);
-        woods=((a-.5f)*.5f*(1-smoothstep(1.5f,4.f,km))+(b-.5f)*.55f*(1-smoothstep(.35f,1.1f,km)))*open;
-        if(km<.35f)woods+=(grain(q/.55f)-.5f)*.35f*(1-smoothstep(.1f,.35f,km))*open;
+    if(ocean<1) {
+        land=pow(max(smoothMap(cover,uv).rgb,0.f),float3(1.6f));
+        // Quieter than on the map, like a photograph from the air
+        float grey=dot(land,float3(.3f,.6f,.1f)),green=smoothstep(0.f,.05f,land.g-land.r);
+        land=mix(float3(grey),land,.62f)*float3(.89f,.90f,.79f);
+        // Invented fields and woods, finer than the pictures show
+        if(km<4) {
+            float a=grain(q/9),b=grain(q/2.3f),open=1-smoothstep(.62f,.8f,grey);
+            float woods=((a-.5f)*.5f*(1-smoothstep(1.5f,4.f,km))+(b-.5f)*.55f*(1-smoothstep(.35f,1.1f,km)))*open;
+            if(km<.35f)woods+=(grain(q/.55f)-.5f)*.35f*(1-smoothstep(.1f,.35f,km))*open;
+            land*=1+woods*.34f;
+        }
+        // Fields where the land is green and mild, and woods with clear edges. Like the ship they are drawn too large.
+        float mild=smoothstep(.10f,.2f,grey)*(1-smoothstep(.72f,.85f,grey))*green*(1-smoothstep(56.f,62.f,abs(p.y)))*smoothstep(22.f,32.f,abs(p.y));
+        if(km<1.6f && mild>.01f) {
+            float2 at=float2(p.x*cos(floor(p.y)*.0174533f),p.y)*111.2f;
+            at+=.5f*sin(at.yx*.42f);
+            float2 big=floor(at/7.6f);
+            float turn=hash(float3(big,3))*3.14f;
+            float2 f=float2x2(float2(cos(turn),sin(turn)),float2(-sin(turn),cos(turn)))*at/float2(2.5f,1.35f),id=floor(f),in1=abs(fract(f)-.5f);
+            float h=hash(float3(id,big.x)),see=mild*(1-smoothstep(.4f,1.6f,km));
+            float3 crop=h<.3f ? float3(1.2f,1.1f,.88f):h<.55f ? float3(.86f,1.02f,.80f):h<.8f ? float3(1.1f,1.1f,.92f):float3(1.12f,.96f,.88f);
+            land*=mix(float3(1),crop,see*.65f);
+            land*=1-.22f*see*smoothstep(.5f-min(.4f,.03f+km*.5f),.5f,max(in1.x,in1.y))*(1-smoothstep(.2f,.7f,km));
+        }
+        if(km<3 && green>.01f) {
+            float b=grain(q/7.3f+11)*.5f+grain(q/2.6f)*.32f+grain(q/.8f)*.18f,edge=max(.01f,km*.035f);
+            land=mix(land,land*float3(.50f,.60f,.52f),smoothstep(.55f-edge,.55f+edge,b)*.8f*(1-smoothstep(1.2f,3.f,km))*(1-smoothstep(.72f,.85f,grey))*green);
+        }
+        land*=clamp(1+(shade*1.1f-.6f)*1.45f,.3f,1.75f);
     }
-    land*=1+woods*.42f;
-    land.g*=1+max(0.f,-woods)*.05f;
-    land*=clamp(1+(shade*1.1f-.6f)*1.45f,.3f,1.75f);
-    float deep=smoothMap(seaMap,uv).r,floorLight=1+(overview*1.1f-.6f)*.6f;
-    float3 water=mix(float3(.035f,.145f,.21f),float3(.17f,.45f,.50f),smoothstep(.25f,.95f,deep)*.8f);
-    water=mix(water,float3(.27f,.58f,.58f),.55f*exp(-max(0.f,off)/max(3.f,cell*150)))*mix(1.f,floorLight,.35f);
+    if(ocean>0) {
+        float deep=smoothMap(seaMap,uv).r,floorLight=1+(overview*1.1f-.6f)*.6f;
+        water=mix(float3(.035f,.145f,.21f),float3(.17f,.45f,.50f),smoothstep(.25f,.95f,deep)*.8f);
+        water=mix(water,float3(.27f,.58f,.58f),.55f*exp(-max(0.f,off)/max(3.f,cell*150)))*mix(1.f,floorLight,.35f);
+    }
     float3 toEye=normalize(eye-in.local),up=normalize(in.local+float3(0,R,0));
     float ripple=km<1.2f ? (grain(q/1.1f+float3(0,day,0))-.5f)*(1-smoothstep(.3f,1.2f,km)):0;
     water*=1+ripple*.18f;
@@ -173,11 +195,14 @@ fragment float4 soil(Land in [[stage_in]],constant Earth &w [[buffer(7)]],consta
 }
 fragment float4 veil(Land in [[stage_in]],constant Earth &w [[buffer(7)]]) {
     float3 n=normalize(in.dir),sun=w.sun.xyz;
-    float a=puffs(n*w.size.w),thick=smoothstep(.55f,.76f,a)*w.size.z,day=w.sun.w;
+    float a=puffs(n*w.size.w),far=distance(w.eye.xyz,in.local),day=w.sun.w;
+    // Close to the ship the clouds get finer edges.
+    if(a>.5f && far<160)a+=((grain(n*w.size.w*23)-.5f)*.075f+(grain(n*w.size.w*51)-.5f)*.045f*(1-smoothstep(25.f,70.f,far)))*(1-smoothstep(70.f,160.f,far));
+    float thick=smoothstep(.55f,.72f,a)*w.size.z;
     if(thick<.01f) discard_fragment();
     float b=puffs(n*w.size.w+sun*.09f),light=clamp(.93f+(a-b)*2.6f,.68f,1.12f);
     // No cloud right in front of the eye
-    thick*=smoothstep(w.sky.w,w.sky.w*3,distance(w.eye.xyz,in.local));
+    thick*=smoothstep(w.sky.w,w.sky.w*3,far);
     float3 c=float3(.96f,.97f,.99f)*light*mix(float3(1),mix(float3(1.1f,.8f,.62f),float3(1),smoothstep(0.f,.4f,sun.y)),day);
     return float4(hazed(lit(c,day),in.local,w),thick*.82f);
 }
