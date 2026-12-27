@@ -814,7 +814,11 @@ function townhouse(m,f,h,low,y,tint,shape,near,edges,known,ink,sure){
   }
   gable(m,g,-l/2,l/2,-w/2-(near?.4:0),w/2+(near?.4:0),y+h,rise,roof,wall,SHINGLES)
   if(!near)return
-  for(const s of tint<.5?[-1]:[-1,1])box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,stacks)
+  for(const s of tint<.5?[-1]:[-1,1]){
+    if(sure===undefined){box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,stacks);continue}
+    // Where houses are known one by one, their chimneys are slender, plastered or of brick, with a slab on top.
+    const c=s*(l/2-.6),b=(tint*7%1-.5)*w*.16,d=.38+(tint*13%1)*.3,q=y+h+rise+.7+(tint*29%1)*.5;box(m,g,c-.28,c+.28,b-d,b+d,y+h+rise*.6,q,tint*17%1>.4?trims:stacks,null);box(m,g,c-.36,c+.36,b-d-.08,b+d+.08,q,q+.14,trims)
+  }
   // Windows in the roof.
   if(near>1&&l>5&&g===f)for(const s of [-1,1])for(let i=0,n=l>8?2:1;i<n;i++){
     const a=(i-(n-1)/2)*l*.42,b=s*w*.33,q=y+h+rise*.2

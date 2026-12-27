@@ -160,6 +160,7 @@ const openers={
       const war=seaWars.find(w=>w.id===query(link).get('war'))||seaWars[0]
       return atlas.openDays(war.area,war.file,war.id,moment)
     }
+    if(query(link).has('castle'))return atlas.openCastle(query(link).get('castle'),query(link).get('area')||undefined)
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     if(query(link).has('home')){
       pick('historyArea','ģ')
@@ -952,7 +953,7 @@ function chooseExport(){
   if(map) option(Globe,'Google Earth · KMZ','Historic image draped on Google Earth terrain','kmz')
 }
 $('sources').onclick=$('demInfo').onclick=()=>{
-  modal('Data sources',`<p><a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+  modal('Data sources',`<p><a href="https://orbiseum.com/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
   <p><b>Current terrain</b><br>${d?d.nx+' × '+d.ny+ ' '+t('cells')+' · '+d.min.toFixed(1)+ ' '+t('to')+' '+d.max.toFixed(1)+' m<br>'+d.interval+' '+t('m contour interval')+' · WGS 84':'Loading'}</p>
   <p><b>Bundled elevation</b><br><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank">Copernicus GLO-30</a> is a modern surface model, including vegetation and buildings. Display relief is smoothed and sea-level areas are tinted blue. Elevation data ${demCredit}</p>
   <p><b>Archaeology</b><br><a href="https://kulturarv.slks.dk/data" target="_blank">Fund og Fortidsminder</a> · SLKS, CC0. Rügen uses public <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a> (ODbL) and Wikidata (CC0). Snapshot 20 December 2026. Locations may be approximate or grouped. Records do not grant access to land.</p>
@@ -963,7 +964,7 @@ $('sources').onclick=$('demInfo').onclick=()=>{
   <p>Public domain · P.H. Resen’s <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1670.jpg" target="_blank">1670 illustration</a> and the <a href="https://commons.wikimedia.org/wiki/File:Aarhus,_1796.jpg" target="_blank">1796 plan</a>. City sheets use two church landmarks. All alignments are approximate.</p>
   <p>Klimadatastyrelsen · Trap <a href="https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_(1858-1870).jpg" target="_blank">1858, A. Hecht</a>. Cropped and georeferenced under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
   <p><a href="https://commons.wikimedia.org/wiki/File:Århus_1873.JPG" target="_blank">Århus 1873</a>, scan by Sten Porse, cropped and georeferenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>.</p>
-  <p><b>Landscapes in America and France</b><br><a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">US Geological Survey</a>, public domain. US Coast Survey 1859 and Montresor’s plan of New York from the <a href="https://www.loc.gov/maps/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division</a>. French sheets: <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN</a>, Licence Ouverte 2.0. Cassini’s map: Archives nationales and IGN. Satellite pictures contain modified Copernicus Sentinel data 2023–2025. <a href="https://github.com/h3pdesign/MapHistory/blob/main/docs/regional-maps.md#landscapes-in-america-and-france" target="_blank" rel="noopener">Sources of each sheet</a></p>
+  <p><b>Landscapes in America and France</b><br><a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">US Geological Survey</a>, public domain. US Coast Survey 1859 and Montresor’s plan of New York from the <a href="https://www.loc.gov/maps/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division</a>. French sheets: <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN</a>, Licence Ouverte 2.0. Cassini’s map: Archives nationales and IGN. Satellite pictures contain modified Copernicus Sentinel data 2023–2025. <a href="https://github.com/h3pdesign/Orbiseum/blob/main/docs/regional-maps.md#landscapes-in-america-and-france" target="_blank" rel="noopener">Sources of each sheet</a></p>
   <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
 }
 $('help').onclick=()=>modal('Guide to the maps',`<p><b>Explore</b><br>Scroll to zoom. Hold Shift and scroll to rotate the 3D terrain or globe. Drag to move the map. Right-drag or choose Orbit to turn and tilt it. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or turn with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>

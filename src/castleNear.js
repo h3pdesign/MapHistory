@@ -1,14 +1,21 @@
 import {read} from './vectorMap.js'
 import {language} from './i18n.js'
 import {castleOf,castles3d} from './castles/index.js'
-import {cities} from './plans.js'
+import {cities,planOf} from './plans.js'
 
 // Close to a castle its ground plan takes the place of the small model on the map. A picture at the edge then leads to the castle in 3D.
 let spots
 // Monasteries have no line in castles/map, they stand where their plan lies.
-const monasteries=()=>castles3d.filter(c=>c.list==='monasteries').map(three=>{const [lon,lat]=cities.find(c=>c.id===three.plan).view;return {lon,lat,names:three.name,three}})
-const load=()=>spots??=read('castles/map').then(rows=>rows.flatMap(([,,lon,lat,en,de,,,,plan,id=plan])=>{const three=castleOf(id);return three?[{lon,lat,names:[en,de],three}]:[]}).concat(monasteries())).catch(error=>{spots=null;throw error})
+const monasteries=()=>castles3d.filter(c=>c.list==='monasteries').map(three=>{const [lon,lat]=cities.find(c=>c.id===three.plan).view;return {lon,lat,names:three.name,plan:three.plan,three}})
+const load=()=>spots??=read('castles/map').then(rows=>rows.flatMap(([,,lon,lat,en,de,,,,plan,id=plan])=>{const three=castleOf(id);return three?[{lon,lat,names:[en,de],plan,three}]:[]}).concat(monasteries())).catch(error=>{spots=null;throw error})
 
+/** Where a castle in 3D stands on the map, and its ground plan, if it has one. */
+export async function castleOnMap(id){
+  const found=(await load()).find(c=>c.three.id===id)
+  if(!found)return
+  const {lon,lat,names,plan}=found,points=[lon,lat]
+  return {points,plan:planOf({points,plan},names)}
+}
 /** Shows in the link the castle nearest to the middle of the view, if one is in sight. */
 export async function castleNear(link,view){
   const {projection,lon,lat,w,h}=view,all=await load()

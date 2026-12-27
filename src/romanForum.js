@@ -4,22 +4,23 @@ import {ARCADE,ASHLAR,FIGURES,FLUTES,FRIEZE,LATTICE,MERLONS,PLAIN,TILES,area,at2
 // has them (see docs/history-of-the-world.md); the rest follows what was usual, and inscriptions are the recorded ones. The last argument of a model holds the year
 // and what src/rome3d.js says: `front` is the direction of the main side, clockwise from north.
 // Small parts go into the list of the columns (m.posts), which a distant view leaves out.
-const hex=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255),stones=Object.fromEntries(Object.entries({
+const hex=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255)
+export const stones=Object.fromEntries(Object.entries({
   white:'#eee7d8',luna:'#e6dfcf',travertine:'#dbcfb2',tufa:'#b79a6c',stucco:'#e8dcc2',grey:'#a9a7a2',pink:'#c08a78',cipollino:'#aeb7a2',phrygian:'#d6c4c2',yellow:'#d9b36c',african:'#7d5a55',
   black:'#33312f',gilt:'#d8ab49',bronze:'#8d7340',painted:'#8fa3b2',red:'#a4503c',brick:'#b57a58',earth:'#bfa983',old:'#c5b48e',door:'#6f6a45',dark:'#3f342a',wood:'#7c5a3b',thatch:'#93794c'}).map(([k,v])=>[k,hex(v)]))
 const S=stones
-const spot=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
-const thin=m=>m.posts||m
+export const spot=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
+export const thin=m=>m.posts||m
 // The frame whose first direction is that of the front.
 export function towards(f,deg){
   const x=Math.sin(deg*Math.PI/180),z=-Math.cos(deg*Math.PI/180),along=g=>g.ux*x+g.uz*z
   return [f,side(f),back(f),back(side(f))].reduce((a,b)=>along(b)>along(a)?b:a)
 }
 // A face on the plane a, looking to growing a: from b0 (its right side) to b1.
-const front=(m,f,a,b0,b1,y0,y1,ink,...pattern)=>m.quad(put(f,a,b1,y0),put(f,a,b0,y0),put(f,a,b0,y1),put(f,a,b1,y1),ink,...pattern)
+export const front=(m,f,a,b0,b1,y0,y1,ink,...pattern)=>m.quad(put(f,a,b1,y0),put(f,a,b0,y0),put(f,a,b0,y1),put(f,a,b1,y1),ink,...pattern)
 
 // A band of figures in relief on such a face, in fields of one height.
-function reliefs(m,f,a,b0,b1,y0,y1){
+export function reliefs(m,f,a,b0,b1,y0,y1){
   const n=Math.max(1,Math.round((b1-b0)/(y1-y0)/.5)),p=[put(f,a,b1,y0),put(f,a,b0,y0),put(f,a,b0,y1),put(f,a,b1,y1)],at=[[-n/2,0],[n/2,0],[n/2,1],[-n/2,1]]
   for(const [i,j,k] of [[0,1,2],[0,2,3]])m.tri(p[i],p[j],p[k],S.old,FIGURES+.95,at[i],at[j],at[k])
 }
@@ -72,7 +73,7 @@ export function letters(m,f,a,b0,b1,y0,y1,rows,ink=S.gilt){
 
 /* Parts of temples */
 // Beam, frieze and a cornice with teeth. Returns its upper edge.
-function beam(m,f,a0,a1,b0,b1,y,h,ink=S.white){
+export function beam(m,f,a0,a1,b0,b1,y,h,ink=S.white){
   box(m,f,a0,a1,b0,b1,y,y+h*.36,ink,null);box(m,f,a0-.05,a1+.05,b0-.05,b1+.05,y+h*.36,y+h*.74,ink,null,FRIEZE,h*.8,h*.42)
   cornice(m,f,a0,a1,b0,b1,y+h*.74,h*.2,h*.26,ink)
   return y+h
@@ -83,7 +84,7 @@ function group(m,f,a,half,y,rise,ink=S.white){
   for(let i=-n;i<=n;i++){const b=i/(n+.7)*half,tall=(1-Math.abs(b)/half)*rise*.86;if(tall<.7)continue;const [x,z]=spot(f,a-.45,b);statue(list,x,z,y+.12,Math.min(tall,rise*.8),ink,{turn,fine:false})}
 }
 // A gable roof with its groups and the figures above it.
-function roof(m,f,a0,a1,b0,b1,y,rise,{tile='tile',ink=S.white,field=S.painted,figures=true,top=S.gilt,crown='statue'}={}){
+export function roof(m,f,a0,a1,b0,b1,y,rise,{tile='tile',ink=S.white,field=S.painted,figures=true,top=S.gilt,crown='statue'}={}){
   pediment(m,f,a0,a1,b0,b1,y,rise,tile,ink,field)
   if(figures)group(m,f,a1,(b1-b0)/2-.5,y,rise)
   const list=thin(m),turn=Math.atan2(f.ux,f.uz),mid=(b0+b1)/2
@@ -93,13 +94,13 @@ function roof(m,f,a0,a1,b0,b1,y,rise,{tile='tile',ink=S.white,field=S.painted,fi
   for(const [b,s] of [[b1+.02,1],[b0-.02,-1]]){const p=(a,h)=>put(f,a,b,y+h);list.quad(...(s>0?[p(a0,.2),p(a1,.2),p(a1,.75),p(a0,.75)]:[p(a1,.2),p(a0,.2),p(a0,.75),p(a1,.75)]),ink,MERLONS,Math.round((a1-a0)/.8),1)}
 }
 // A high base with its mouldings and a stair in front, between two low walls. a1 is the front of the platform.
-function podium(m,f,a0,a1,w,y,foot,{ink=S.white,stair=w*.8,run,steps=Math.max(5,Math.round(foot/.42))}){
+export function podium(m,f,a0,a1,w,y,foot,{ink=S.white,stair=w*.8,run,steps=Math.max(5,Math.round(foot/.42))}){
   box(m,f,a0,a1,-w/2,w/2,y-skirt,y+foot,ink,S.travertine,ASHLAR,2.4,.85,y);cornice(m,f,a0,a1,-w/2,w/2,y+foot-.5,.32,.5,ink);box(m,f,a0-.35,a1+.35,-w/2-.35,w/2+.35,y-2,y+.7,ink)
   for(let i=1;i<steps;i++)box(m,f,a1,a1+run*(1-i/steps)+.02,-stair/2,stair/2,i===1?y-3:y+foot*(i-1)/steps,y+foot*i/steps,ink)
   for(const s of [-1,1]){const b=s*(stair/2+.8);box(m,f,a1,a1+run*.92,b-.8,b+.8,y-3,y+foot*.55,ink,ink,ASHLAR,2,.8);const [x,z]=spot(f,a1+run*.62,b);statue(thin(m),x,z,y+foot*.55,2.6,S.bronze,{turn:Math.atan2(f.ux,f.uz)})}
 }
 // Walls of a cella with flat pillars, and a bronze door in its frame.
-function cella(m,f,a0,a1,half,y0,y1,{ink=S.luna,pillars=true,order,door=true}={}){
+export function cella(m,f,a0,a1,half,y0,y1,{ink=S.luna,pillars=true,order,door=true}={}){
   box(m,f,a0,a1,-half,half,y0,y1,ink,null,ASHLAR,2.2,1);box(m,f,a0-.15,a1+.15,-half-.15,half+.15,y0,y0+1.1,S.white)
   const list=thin(m)
   if(pillars){
@@ -113,7 +114,7 @@ function cella(m,f,a0,a1,half,y0,y1,{ink=S.luna,pillars=true,order,door=true}={}
   front(m,f,a1+.45,-w,w,y0,y0+h,S.door,ASHLAR,2,5)
 }
 // A temple with columns only in its porch. The whole outline is that of the podium with its stair.
-function prostyle(m,f,y,{foot,high,bear,rise,cols=6,flank=2,r,ink,cap,order,plain,run=foot*.9,stair,porch,wall,text,textInk,engaged,stucco,...top}){
+export function prostyle(m,f,y,{foot,high,bear,rise,cols=6,flank=2,r,ink,cap,order,plain,run=foot*.9,stair,porch,wall,text,textInk,engaged,stucco,...top}){
   const {l,w}=f,a0=-l/2,a1=l/2-run,floor=y+foot,eave=floor+high,e=r*1.7,gap=(w-2*e)/(cols-1),deep=porch??gap*(flank+.45),half=w/2-e+r*.3
   podium(m,f,a0,a1,w,y,foot,{run,stair,ink:wall||S.white})
   const c1=a1-e-deep
@@ -154,14 +155,14 @@ function gallery(m,f,l,w,y0,y1,n,k,{deep=1.3,ink=S.white,r=.42,order='tuscan',si
   if(sides[3])wall(side(f),w,l,k)
 }
 // Statues in a row along b, or a, looking to `turn`.
-function row(m,f,n,at,y,tall,ink,turn){for(let i=0;i<n;i++){const [x,z]=spot(f,...at(i));statue(thin(m),x,z,y,tall,Array.isArray(ink[0])?ink[i%ink.length]:ink,{turn,fine:tall>2})}}
-const turned=(f,a,b)=>Math.atan2(a*f.ux-b*f.uz,a*f.uz+b*f.ux)
+export function row(m,f,n,at,y,tall,ink,turn){for(let i=0;i<n;i++){const [x,z]=spot(f,...at(i));statue(thin(m),x,z,y,tall,Array.isArray(ink[0])?ink[i%ink.length]:ink,{turn,fine:tall>2})}}
+export const turned=(f,a,b)=>Math.atan2(a*f.ux-b*f.uz,a*f.uz+b*f.ux)
 // The high middle hall that stands above the roofs of the aisles.
-function nave(m,f,al,aw,y0,y1,rise,tile){
+export function nave(m,f,al,aw,y0,y1,rise,tile){
   box(m,f,-al,al,-aw,aw,y0,y1,S.stucco,null,LATTICE,4.6,(y1-y0)*.95,y0);cornice(m,f,-al,al,-aw,aw,y1-.5,.5,.6,S.white)
   pediment(m,f,-al-.7,al+.7,-aw-.7,aw+.7,y1+.1,rise,tile,S.white,S.stucco,.4)
 }
-const aisles=(m,f,l,w,al,aw,y0,y1)=>{
+export const aisles=(m,f,l,w,al,aw,y0,y1)=>{
   const p=(a,b,q)=>put(f,a,b,q),o=[[-l/2,-w/2],[l/2,-w/2],[l/2,w/2],[-l/2,w/2]],n=[[-al,-aw],[al,-aw],[al,aw],[-al,aw]]
   for(let i=0;i<4;i++){const j=(i+1)%4,long=i%2?w:l,deep=i%2?l/2-al:w/2-aw;m.quad(p(...o[j],y0),p(...o[i],y0),p(...n[i],y1),p(...n[j],y1),'tile',TILES,long,Math.hypot(deep,y1-y0))}
 }

@@ -555,7 +555,7 @@ class Town:
                     whole = shape if kind in 'aohfn' else unary_union([Polygon(p.exterior) for p in shapely.get_parts(shape) if p.geom_type == 'Polygon'])
                     claim(whole, 1 if kind in 'ao' else 3, start, end)
             for shape, offsets, start, end in self.rows:
-                claim(shape, 2 if offsets.startswith('grove') else max(abs(float(v)) for v in offsets.split(',')) + 3, start, end)
+                claim(shape, 2 if offsets.startswith('grove') else max(abs(float(v)) for v in offsets.split('@')[0].split(',')) + 3, start, end)
 
         houses, self.sure = [], 4
 
@@ -702,6 +702,9 @@ class Town:
     def trees(self, dense, only, houses):
         random, out, taken = self.random, [], self.taken
         for shape, how, start, end in self.rows:
+            # How tall they are may follow behind an @.
+            how, _, tall = how.partition('@')
+            size = (float(tall) * .8, float(tall) * 1.2) if tall else None
             if how.startswith('grove'):
                 gap = float(how[5:] or 7.5)
                 for part in shapely.get_parts(shape):
@@ -710,14 +713,14 @@ class Town:
                         for z in np.arange(north, south, gap):
                             px, pz = x + random.uniform(-1.5, 1.5), z + random.uniform(-1.5, 1.5)
                             if part.contains(Point(px, pz)):
-                                out.append((px, pz, random.uniform(9, 14), start, end))
+                                out.append((px, pz, random.uniform(*(size or (9, 14))), start, end))
                 continue
             for part in shapely.get_parts(shapely.line_merge(shape) if shape.geom_type == 'MultiLineString' else shape):
                 for off in map(float, how.split(',')):
                     line = part.offset_curve(off)
                     for at in np.arange(4, line.length, 9):
                         p = line.interpolate(at)
-                        out.append((p.x, p.y, random.uniform(9, 12.5), start, end))
+                        out.append((p.x, p.y, random.uniform(*(size or (9, 12.5))), start, end))
         # Orchards and gardens lie behind the houses, thickest at the edge of the city.
         spots = np.array([(h[0], h[1]) for h in houses])
         near = shapely.STRtree(shapely.points(spots))
