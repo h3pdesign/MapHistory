@@ -10,6 +10,12 @@
 @nhwar https://www.naval-history.net/xGM-Chrono-01BB-Warspite.htm Naval-History.Net, HMS Warspite
 @nhher https://www.naval-history.net/xGM-Chrono-04CV-Hermes.htm Naval-History.Net, HMS Hermes
 @nharg https://www.naval-history.net/xGM-Chrono-04CV-Argus.htm Naval-History.Net, HMS Argus
+@nhnep https://www.naval-history.net/xGM-Chrono-06CL-Neptune.htm Naval-History.Net, HMS Neptune
+@nhpen https://www.naval-history.net/xGM-Chrono-06CL-Penelope.htm Naval-History.Net, HMS Penelope
+@nhshe https://www.naval-history.net/xGM-Chrono-06CL-Sheffield.htm Naval-History.Net, HMS Sheffield
+@nhglc https://www.naval-history.net/xGM-Chrono-06CL-Gloucester.htm Naval-History.Net, HMS Gloucester
+@nhliv https://www.naval-history.net/xGM-Chrono-06CL-Liverpool.htm Naval-History.Net, HMS Liverpool
+@ranlost https://navyhistory.au/occasional-paper-6-royal-australian-navy-ships-honour-roll-2/ Naval Historical Society of Australia, honour roll
 
 = prince-george-1895 british-maj
 1909-12 | Badly damaged in a collision with the cruiser Shannon | Bei einem Zusammenstoß mit dem Kreuzer Shannon schwer beschädigt
@@ -246,3 +252,238 @@
 
 = abercrombie-1942 british-rob
 1943-07 | Supports the landing on Sicily | Unterstützt die Landung auf Sizilien
+
+# Cruisers
+
+= cressy british-ccre
+1914-09-22 | Stops to save the men of the Aboukir and the Hogue and is hit by U 9 herself | Stoppt, um die Männer der Aboukir und der Hogue zu retten, und wird selbst von U 9 getroffen
+
+= aboukir british-ccre
+1914-09-22 | The first of three sisters that U 9 sinks in one morning off the Dutch coast | Die erste von drei Schwestern, die U 9 an einem Morgen vor der niederländischen Küste versenkt
+
+= hogue british-ccre
+1914-09-22 | Comes to help the Aboukir and is torpedoed by U 9 | Kommt der Aboukir zu Hilfe und wird von U 9 torpediert
+
+= drake british-cdra
+1917-10-02 | Torpedoed by U 79 off Rathlin Island | Von U 79 vor der Insel Rathlin torpediert
+
+= argyll british-cdev
+1915-10-28 | Runs onto the Bell Rock off the Scottish coast | Läuft vor der schottischen Küste auf den Bell Rock
+
+= roxburgh british-cdev
+1915-06-20 | Damaged by a torpedo of U 39 | Durch einen Torpedo von U 39 beschädigt
+
+= natal british-cwar
+1915-12 | Blows up at anchor at Cromarty, 404 dead | Explodiert vor Anker in Cromarty, 404 Tote
+
+= highflyer british-chig
+1914-08-26 | Sinks the auxiliary cruiser Kaiser Wilhelm der Große off Africa | Versenkt den Hilfskreuzer Kaiser Wilhelm der Große vor Afrika
+1917-07-10 | Escorts the first convoy across the Atlantic | Sichert den ersten Geleitzug über den Atlantik
+
+= hermes-1898 british-chig
+1913 | Carries seaplanes for trials, the first cruiser of the navy to do so | Trägt zur Erprobung Wasserflugzeuge, als erster Kreuzer der Marine
+1914-10-31 | Sunk by U 27 with 22 dead | Von U 27 versenkt, 22 Tote
+
+= hyacinth british-chig
+1915 | Catches the Rubens, which carries supplies for the Königsberg | Stellt die Rubens, die Nachschub für die Königsberg bringt
+1919-08 | Paid off | Außer Dienst
+
+= pegasus british-cpel
+1914-09-20 | Surprised at anchor at Zanzibar by the cruiser Königsberg | In Sansibar vor Anker vom Kreuzer Königsberg überrascht
+
+= vindictive british-carr
+1918-04-23 | Lies at the mole of Zeebrugge and lands sailors and marines under fire | Liegt an der Mole von Zeebrügge und landet Matrosen und Seesoldaten unter Beschuss
+1920-08-16 | Raised at Ostend | In Ostende gehoben
+
+= pathfinder british-cpat
+1914-09-05 | Torpedoed by U 21, 259 dead | Von U 21 torpediert, 259 Tote
+
+= amphion-1911 british-cact
+1914-08-06 | Lost on a mine of the Königin Luise, which she had helped to sink the day before | Verloren durch eine Mine der Königin Luise, an deren Versenkung sie am Vortag beteiligt war
+
+= weymouth british-cwey
+1918-10-02 | Torpedoed by the Austrian U 28 off Durazzo | Vom österreichischen U 28 vor Durazzo torpediert
+
+= dartmouth-1910 british-cwey
+1917-05-15 | Torpedoed by UC 25 in the Adriatic and brought home | In der Adria von UC 25 torpediert und eingebracht
+
+= arethusa british-car1
+1914-08-28 | Badly damaged in the Heligoland Bight, only days after her completion | In der Deutschen Bucht schwer beschädigt, nur Tage nach der Fertigstellung
+1916-02-11 | Runs on a mine off Felixstowe | Läuft vor Felixstowe auf eine Mine
+
+= penelope-1914 british-car1
+1916-04-25 | Torpedoed by UB 29 | Von UB 29 torpediert
+
+= cleopatra british-ccrl
+1916-03 | Rams and sinks the destroyer G 194 at night | Rammt und versenkt nachts das Torpedoboot G 194
+1916-08-04 | Damaged by a mine | Durch eine Mine beschädigt
+
+= conquest british-ccrl
+1916-04-25 | Hit by a 30.5 cm shell during the raid on Lowestoft | Beim Angriff auf Lowestoft von einer 30,5-cm-Granate getroffen
+1918-07 | Damaged by a mine | Durch eine Mine beschädigt
+
+= caledon british-ccal
+1917-11-17 | Hit by a 30.5 cm shell in the Heligoland Bight | In der Deutschen Bucht von einer 30,5-cm-Granate getroffen
+
+= cassandra british-ccal
+1918-12-05 | Lost on a mine in the Gulf of Finland, during the war against the Bolsheviks | Im Finnischen Meerbusen auf einer Mine verloren, im Krieg gegen die Bolschewiki
+
+= calypso-1917 british-ccal
+1940-06-12 | Sunk by the Italian submarine Bagnolini two days after Italy enters the war | Vom italienischen U-Boot Bagnolini versenkt, zwei Tage nach dem Kriegseintritt Italiens
+
+= capetown british-ccar
+1941-04-08 | Torpedoed by the motor boat MAS 213 in the Red Sea | Im Roten Meer vom Schnellboot MAS 213 torpediert
+
+= curlew british-ccer
+1940-05-26 | Sunk by German bombers off northern Norway | Von deutschen Bombern vor Nordnorwegen versenkt
+
+= coventry british-ccer
+1942-09-14 | Hit by dive bombers on the way back from the raid on Tobruk | Auf dem Rückweg vom Angriff auf Tobruk von Sturzkampfbombern getroffen
+
+= curacoa british-ccer
+1942-10-02 | Cut in two by the liner Queen Mary, which she was guarding | Vom Dampfer Queen Mary zerschnitten, den sie sichern sollte
+
+= carlisle british-ccar
+1943-10-09 | Wrecked by dive bombers, lies in Alexandria for the rest of the war | Von Sturzkampfbombern zerstört, liegt bis Kriegsende in Alexandria
+
+= calcutta-1918 british-ccar
+1941-06-01 | Sunk by two Ju 88 north-west of Alexandria, on the last day of the evacuation of Crete | Von zwei Ju 88 nordwestlich von Alexandria versenkt, am letzten Tag der Räumung Kretas
+
+= cairo-1918 british-ccar
+1942-08-12 | Torpedoed by the Italian submarine Axum on the way to Malta | Auf dem Weg nach Malta vom italienischen U-Boot Axum torpediert
+
+= danae-1918 british-cdan
+1944 | Serves in the Polish navy as Conrad until 1946 | Fährt bis 1946 als Conrad in der polnischen Marine
+
+= dragon british-cdan
+1944-07 | Torn open off Normandy by a one-man torpedo, then part of the artificial harbour | Vor der Normandie von einem Ein-Mann-Torpedo aufgerissen, dann Teil des künstlichen Hafens
+
+= dunedin british-cdan
+1941-11-24 | Torpedoed by U 124 in the middle of the Atlantic | Mitten im Atlantik von U 124 torpediert
+
+= effingham british-chaw
+1938 | Rebuilt with nine 6 inch guns | Umgebaut mit neun 15,2-cm-Geschützen
+1940-05 | Runs onto a rock off Bodø with troops on board | Läuft mit Truppen an Bord vor Bodø auf einen Felsen
+
+= frobisher british-chaw
+1944-08-09 | Torpedoed off Normandy | Vor der Normandie torpediert
+
+= kent-1926 british-cken
+1940-09-17 | Hit by an aerial torpedo off North Africa | Vor Nordafrika von einem Lufttorpedo getroffen
+
+= cornwall-1926 british-cken
+1942-04-05 | Sunk by Japanese carrier aircraft south of Ceylon | Von japanischen Trägerflugzeugen südlich von Ceylon versenkt
+
+= canberra-1927 british-cken
+1942-08-09 | Shot to pieces by Japanese cruisers off Savo in a few minutes, then given up | Vor Savo in wenigen Minuten von japanischen Kreuzern zerschossen, dann aufgegeben
+
+= london-1927 british-clon
+1939..1941 | Rebuilt with a new bridge and two funnels | Umbau mit neuer Brücke und zwei Schornsteinen
+
+= sussex british-clon
+1940-09-18 | Burns out in dock on the Clyde after a bomb | Brennt nach einem Bombentreffer im Dock am Clyde aus
+
+= york-1928 british-cyor
+1941-03-26 | Hit by Italian explosive boats in Suda Bay on Crete and run aground | In der Sudabucht auf Kreta von italienischen Sprengbooten getroffen und auf Grund gesetzt
+
+= leander-1931 british-clea
+1943-07-13 | Torpedoed off Kolombangara under the New Zealand flag | Unter neuseeländischer Flagge vor Kolombangara torpediert
+
+= neptune nhnep
+1941-12-19 | Runs onto four mines off Tripoli. Of 764 men one survives | Läuft vor Tripolis auf vier Minen. Von 764 Mann überlebt einer
+
+= orion-1932 british-clea
+1941-05-29 | Heavily bombed with troops from Crete on board | Mit Truppen aus Kreta an Bord schwer bombardiert
+
+= sydney-1934 ranlost
+1941-11-19 | Lost with all 645 men in the fight with the auxiliary cruiser Kormoran | Im Gefecht mit dem Hilfskreuzer Kormoran mit allen 645 Mann verloren
+
+= perth ranlost
+1942-03-01 | Sunk with the Houston in the Sunda Strait, 353 dead | Mit der Houston in der Sundastraße versenkt, 353 Tote
+
+= hobart british-cper
+1943-07-20 | Torpedoed by the Japanese submarine I-11 | Vom japanischen U-Boot I-11 torpediert
+
+= galatea british-care
+1941-12-14 | Torpedoed by U 557 off Alexandria | Von U 557 vor Alexandria torpediert
+
+= penelope-1935 nhpen
+1941-11-09 | Destroys an Italian convoy at night with the Aurora and two destroyers from Malta | Vernichtet nachts mit der Aurora und zwei Zerstörern aus Malta einen italienischen Geleitzug
+1944-02-18 | Torpedoed by U 410 off Anzio, 415 dead | Von U 410 vor Anzio torpediert, 415 Tote
+
+= aurora-1936 nhpen
+1941-11-09 | Leads the force from Malta that destroys an Italian convoy | Führt den Verband aus Malta, der einen italienischen Geleitzug vernichtet
+
+= sheffield nhshe
+1941-05-26 | Attacked by mistake by Swordfish of the Ark Royal, all torpedoes miss | Versehentlich von Swordfish der Ark Royal angegriffen, alle Torpedos gehen fehl
+1942-03-04 | Damaged by a mine off Iceland | Vor Island durch eine Mine beschädigt
+1942-12-31 | Sinks the destroyer Friedrich Eckoldt in the Barents Sea | Versenkt in der Barentssee den Zerstörer Friedrich Eckoldt
+1943-12-26 | Finds and holds the Scharnhorst with the Belfast and the Norfolk | Findet und hält mit Belfast und Norfolk die Scharnhorst
+
+= southampton british-csou
+1941-01-11 | Set on fire by dive bombers east of Malta and given up | Östlich von Malta von Sturzkampfbombern in Brand gesetzt und aufgegeben
+
+= gloucester-1937 nhglc
+1940-07-08 | A bomb on the bridge kills Captain Garside and 17 men | Eine Bombe auf die Brücke tötet Kapitän Garside und 17 Mann
+1941-05-22 | Sunk by dive bombers off Crete, almost without ammunition | Vor Kreta fast ohne Munition von Sturzkampfbombern versenkt
+
+= liverpool-1937 nhliv
+1940-10-14 | Loses her bow to an aerial torpedo | Verliert durch einen Lufttorpedo den Bug
+1942-06-14 | Torpedoed on the way to Malta | Auf dem Weg nach Malta torpediert
+
+= manchester british-cman
+1941-07-23 | Hit by an aerial torpedo on a convoy to Malta | Bei einem Geleitzug nach Malta von einem Lufttorpedo getroffen
+1942-08-13 | Hit by Italian motor torpedo boats off Tunisia and sunk by her own crew | Vor Tunesien von italienischen Schnellbooten getroffen und von der eigenen Besatzung versenkt
+
+= edinburgh british-cedi
+1942-04-30 | Torpedoed by U 456 with Soviet gold on board | Mit sowjetischem Gold an Bord von U 456 torpediert
+1942-05-02 | Finished in the fight with German destroyers in the Barents Sea | Im Gefecht mit deutschen Zerstörern in der Barentssee verloren
+1981 | Divers bring up about 95 percent of the gold | Taucher bergen etwa 95 Prozent des Goldes
+
+= fiji british-cfij
+1941-05-22 | Sunk by bombs off Crete, a few hours after the Gloucester | Vor Kreta durch Bomben versenkt, wenige Stunden nach der Gloucester
+
+= trinidad british-cfij
+1942-03-29 | Hit by one of her own torpedoes in the Arctic | Im Eismeer vom eigenen Torpedo getroffen
+1942-05-15 | Bombed on the way home and given up | Auf dem Heimweg bombardiert und aufgegeben
+
+= gambia british-cfij
+1943..1946 | Under the New Zealand flag | Unter neuseeländischer Flagge
+
+= nigeria british-cfij
+1957 | Enters the Indian navy as Mysore | Kommt als Mysore zur indischen Marine
+
+= uganda british-cfij
+1943-09-13 | Hit by a glide bomb off Salerno | Vor Salerno von einer Gleitbombe getroffen
+
+= bonaventure-1939 british-cdid
+1941-03-31 | Torpedoed by the Italian submarine Ambra south of Crete | Südlich von Kreta vom italienischen U-Boot Ambra torpediert
+
+= hermione-1939 british-cdid
+1942-06-16 | Torpedoed by U 205 | Von U 205 torpediert
+
+= naiad-1939 british-cdid
+1942-03-11 | Torpedoed by U 565 with Admiral Vian on board | Mit Admiral Vian an Bord von U 565 torpediert
+
+= charybdis british-cdid
+1943-10-23 | Sunk at night in the Channel by the torpedo boats T 23 and T 27 | Nachts im Kanal von den Torpedobooten T 23 und T 27 versenkt
+
+= scylla british-cdid
+1944-06-23 | Wrecked by a mine off Normandy | Vor der Normandie durch eine Mine zerstört
+
+= spartan british-cbel
+1944-01-29 | Capsizes off Anzio after a glide bomb | Kentert vor Anzio nach dem Treffer einer Gleitbombe
+
+= abdiel british-cabd
+1943-09-10 | Runs onto a mine in the harbour of Taranto with paratroopers on board | Läuft mit Fallschirmjägern an Bord im Hafen von Tarent auf eine Mine
+
+= latona-1940 british-cabd
+1941-10-25 | Bombed off Libya on the way to Tobruk | Auf dem Weg nach Tobruk vor Libyen bombardiert
+
+= welshman british-cabd
+1943-02-01 | Torpedoed by U 617 off Tobruk | Vor Tobruk von U 617 torpediert
+
+= adventure british-cadv
+1939-11-13 | Damaged by a mine in the Thames estuary, 24 dead | In der Themsemündung durch eine Mine beschädigt, 24 Tote
+1941-01-14 | Damaged by a mine again | Erneut durch eine Mine beschädigt
+1943-04-10 | Stops the blockade runner Irene and saves 157 men | Stellt den Blockadebrecher Irene und rettet 157 Mann
