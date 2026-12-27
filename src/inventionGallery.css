@@ -80,7 +80,9 @@
 .onStand{position:absolute;inset:0}
 .onStand>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10%;box-sizing:border-box}
 .onStand.ready>img{display:none}
-.onStand canvas:not(.useDraw,.useInset canvas){position:absolute;inset:0;width:100%!important;height:100%!important;outline-offset:-4px;touch-action:none;cursor:grab}
+.onStand canvas:not(.useScreen,.useDraw,.useInset canvas){position:absolute;inset:0;width:100%!important;height:100%!important;outline-offset:-4px;touch-action:none;cursor:grab}
+#atlas .onStand .gunTools{z-index:1}
+@media(max-width:560px){#atlas .onStand .gunTools small{color:#fff;text-shadow:0 1px 3px #0009}}
 #atlas .onStand .setGoing{position:absolute;z-index:1;right:18px;bottom:18px;gap:7px;height:40px;padding:0 15px 0 12px;border-radius:20px;background:#fff;color:#17443b;box-shadow:0 3px 12px #0006}
 .onStand .setGoing svg{width:16px;height:16px;fill:currentColor}
 @media(max-width:900px){
