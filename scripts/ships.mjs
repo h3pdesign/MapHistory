@@ -13,7 +13,7 @@ import '../src/merchantClasses.js'
 import '../src/navies/index.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {landModels} from '../src/land/register.js'
-import {modelOf} from '../src/shipModel.js'
+import {lookOf,modelOf} from '../src/shipModel.js'
 import {isOared} from '../src/oaredShip.js'
 import {sizes} from '../src/voyageModels.js'
 
@@ -281,6 +281,14 @@ for(const h of hand.filter(h=>h.key.startsWith('steel:'))){
   h.done=true
   const name=h.key.slice(6),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
   add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,b:stateOf(h),p:pictureOf(model)},{...facts(h),steel:true,size:steelSize(kind)||fail('No class '+kind),model,...typeOf(id,kind)})
+}
+// Warships under sail that fought in none of the battles: model <kind> <hull> <look> <flag> [ports on a side of the lowest deck], - for no hull or flag
+for(const h of hand.filter(h=>h.key.startsWith('war:'))){
+  h.done=true
+  const name=h.key.slice(4),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),size=h.size?.map(Number),[kind,hull,look,flag,ports]=h.model,british=['white','oldWhite'].includes(flag)
+  if(hull!=='-'&&!modelOf[hull+' '+kind]||!(look in lookOf))fail('No such model: '+h.key)
+  const model={model:'battle',kind,look,...(hull!=='-'&&{hull}),...(flag!=='-'&&{flag}),...(british&&{jack:'jack'}),...(size&&{own:[...size,+ports||0]})}
+  add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,g:h.guns&&+h.guns[0],p:pictureOf(model)},{...facts(h),guns:h.guns&&+h.guns[0],model,...typeOf(id)})
 }
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)
 if(idle.length)console.warn('Types without a ship:',idle.join(' '))
