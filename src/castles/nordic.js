@@ -1,4 +1,4 @@
-import {ASHLAR,at as place,EARTH,IRON,LEAVES,PAVING,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
+import {ASHLAR,at as place,EARTH,grow,IRON,LEAVES,PAVING,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
 import {drum,face,side} from './facade.js'
 
 // Parts that return on the castles around the Baltic and the North Sea: brick windows under flat arches, friezes of round arches, gables of
@@ -148,6 +148,39 @@ export function nordic(k,m,{brick='#b06a50',pale='#d9cdb8',copper='#6f9c86',tile
   /** The frame of a small roof whose ridge runs into the wall of a face: u along it, o out of it, the middle of the ridge. */
   const inwards=(f,u,o)=>face(f.at(u,o),f.at(u,o-1)).frame(0,0)
   return {vaulted,quays,inwards,patches,boulder,slope,gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
+}
+/**
+ * Parts of fortresses of field stone and brick. inks: colours of the stones, red: of the arches over openings. n: the parts of `nordic`.
+ * The openings are lists of [height, places, wide, high].
+ */
+export function fieldwork(k,m,n,{stone='#a39884',red='#ac8270',cope='#aaa08d',inks=['#b3a48e','#91897b','#97948c','#bbae98','#a8937f','#857f75','#ada596','#a28a79','#c3b9a6']}={}){
+  const {rows,block,arch,loose}=m,up=(p,y)=>[p[0],y,p[1]]
+  /** A polygon turned so that it looks in the direction d. */
+  const put=(pts,d)=>{const [a,b,c]=pts,u=b.map((v,i)=>v-a[i]),w=c.map((v,i)=>v-a[i]),q=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];k.polygon(q[0]*d[0]+q[1]*d[1]+q[2]*d[2]>0?pts:[...pts].reverse())}
+  const slope=(ink,kind,...q)=>k.using({ink,kind},()=>put(q,[0,1,0]))
+  /** A pointed roof over a ring. */
+  const cap=(ring,[x,z],y,tip,ink,kind,over=.6)=>{const o=over?grow(ring,over):ring;for(let i=0;i<o.length;i++)slope(ink,kind,up(o[i],y),up(o[(i+1)%o.length],y),[x,tip,z])}
+  /** Seams of a metal roof between two edges of a slope: a0 to a1 at the foot, b0 to b1 at the top. */
+  const seams=(ink,a0,a1,b0,b1,every=.9)=>loose(ink,PLAIN,()=>{const c=Math.round(Math.hypot(a1[0]-a0[0],a1[2]-a0[2])/every),p=(a,b,t)=>a.map((v,j)=>v+(b[j]-v)*t+(j===1?.05:0));for(let i=0;i<=c;i++)k.beam(p(a0,a1,i/c),p(b0,b1,i/c),.05,.08)})
+  const blot=(f,u,y,a,b,o)=>{const t=k.roll()*6;loose(inks[Math.floor(k.roll()*inks.length)],PLAIN,()=>n.sheet(f,Array.from({length:6},(_,j)=>{const e=t+j*1.0472+k.roll()*.35,r=.8+k.roll()*.25;return [u+Math.cos(e)*a*r,y+Math.sin(e)*b*r]}),o))}
+  /** Field stones of a wall, no two alike, clear of its openings [middle, foot, wide, high]; lean(y): how far the wall stands out at a height; on(u, y): where they lie. */
+  const stones=(f,y0,y1,{clear=[],lean=()=>0,many=2,big=1,on}={})=>{for(let i=0,c=Math.round(f.long*(y1-y0)*many);i<c;i++){
+    const a=(.17+k.roll()*.33)*big,b=a*(.45+k.roll()*.35),u=a+k.roll()*(f.long-2*a),y=y0+b+k.roll()*(y1-y0-2*b);if(on&&!on(u,y)||clear.some(([v,s,w,h])=>Math.abs(u-v)<w/2+a+.3&&y+b>s-.15&&y-b<s+h+.4))continue
+    blot(f,u,y,a,b,.035+lean(y-b))
+  }}
+  /** The same on a round wall; ends: its openings [bearing, foot, wide, high]. */
+  const cobbles=(x,z,r,y0,y1,{ends=[],many=1.7,big=1}={})=>{for(let i=0,c=Math.round(6.28*r*(y1-y0)*many);i<c;i++){const y=y0+k.roll()*(y1-y0),b=k.roll()*360,a=(.18+k.roll()*.34)*big,v=a*(.45+k.roll()*.35);if(ends.some(([q,s,w,h])=>Math.abs(((q-b+540)%360)-180)/57.3*r<w/2+a+.35&&y+v>s-.2&&y-v<s+h+.4))continue;blot(side(x,z,r+.05,b,2),1,y,a,v,0)}}
+  /** Openings under arches of brick: gives them for the wall and as clear fields. */
+  const ports=(f,list,{lean=()=>0,trim=red}={})=>({open:list.flatMap(([y,us,w,h])=>rows(f,[[y,us,{n:1,w,h,kind:'round',over:false,sill:false,rim:0,back:'dark',deep:1.1}]])),clear:list.flatMap(([y,us,w,h])=>us.map(u=>{if(trim)loose(trim,PLAIN,()=>arch(f,u,y+h*.35,y+h-w/2,w/2+.02,.28,.07+lean(y+h*.3),7));return [u,y,w,h]}))})
+  /** A wall along a path, its outer side as `face` sees it; own: [part of the path, list of openings]. */
+  const wall=(path,{top,thick=2.2,y0=-1.5,own=[],ink=stone,kind=RUBBLE,many=2,low=.1,back=.6,crest=true}={})=>{
+    const f=path.slice(1).map((p,i)=>face(path[i],p)),nor=path.map((_,i)=>{const a=f[Math.max(0,i-1)].n,b=f[Math.min(f.length-1,i)].n,s=[a[0]+b[0],a[1]+b[1]],l=(s[0]*s[0]+s[1]*s[1])/2;return [s[0]/l,s[1]/l]}),inn=path.map((p,i)=>[p[0]-nor[i][0]*thick,p[1]-nor[i][1]*thick])
+    f.forEach((g,i)=>{
+      const got=ports(g,own.filter(o=>o[0]===i).flatMap(o=>o[1])),h=face(inn[i+1],inn[i]);k.using({ink,kind},()=>k.solid([path[i],path[i+1],inn[i+1],inn[i]],y0,top,{under:false,openings:got.open}));if(many)stones(g,low,top-.15,{many,clear:got.clear});if(back)stones(h,Math.max(low,top-6),top-.15,{many:back})
+      if(crest)loose(cope,PLAIN,()=>{const c=Math.ceil(g.long/1.1);for(let j=0;j<c;j++)block(g,g.long*j/c+.04,g.long*(j+1)/c-.04,top-.05,top+.1+k.roll()*.22,.05,-thick*.96)})
+    });return f
+  }
+  return {up,put,slope,cap,seams,stones,cobbles,ports,wall}
 }
 /** Ground around water: rings of water, its bed and how wide the bank is. Gives a function (x, z, height of the land). */
 export function lakes(rings,{water,deep=2,bank=3}){
