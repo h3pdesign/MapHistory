@@ -13,7 +13,7 @@ import '../src/merchantClasses.js'
 import '../src/navies/index.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {landModels} from '../src/land/register.js'
-import {modelOf} from '../src/shipModel.js'
+import {lookOf,modelOf} from '../src/shipModel.js'
 import {isOared} from '../src/oaredShip.js'
 import {sizes} from '../src/voyageModels.js'
 
@@ -242,10 +242,11 @@ const history={},classes=[]
     if(line.startsWith('rig ')){group.rig=cells(line.slice(4));continue}
     if(line.startsWith('arms ')){group.w=weapons(line.slice(5),line);continue}
     if(mark==='?'){group.text=c;continue}
-    const [name,yard,launched,commissioned,fate,older]=cells(line),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
+    // A ~ before the name: the address without a year belongs to a page outside the ships register, such as a tank.
+    const [named,yard,launched,commissioned,fate,older]=cells(line),name=named.replace(/^~/,''),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const id=used.has(slug(name))||!own&&elder.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
+    const id=name!==named||used.has(slug(name))||!own&&elder.has(slug(name))?slug(name)+'-'+(since||year.slice(0,4)):slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
     const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,navy+'-'+book])},see=[...new Set([group.book,group.end])].map(b=>sources.get(b)),steps=[]
     if(launched)row(launched,common.launch,own&&/^U \d/.test(name)?'np':group.book)
     if(commissioned)row(commissioned,common.commission,own&&/^U \d/.test(name)?'np':group.book)
@@ -280,6 +281,14 @@ for(const h of hand.filter(h=>h.key.startsWith('steel:'))){
   h.done=true
   const name=h.key.slice(6),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
   add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,b:stateOf(h),p:pictureOf(model)},{...facts(h),steel:true,size:steelSize(kind)||fail('No class '+kind),model,...typeOf(id,kind)})
+}
+// Warships under sail that fought in none of the battles: model <kind> <hull> <look> <flag> [ports on a side of the lowest deck], - for no hull or flag
+for(const h of hand.filter(h=>h.key.startsWith('war:'))){
+  h.done=true
+  const name=h.key.slice(4),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),size=h.size?.map(Number),[kind,hull,look,flag,ports]=h.model,british=['white','oldWhite'].includes(flag)
+  if(hull!=='-'&&!modelOf[hull+' '+kind]||!(look in lookOf))fail('No such model: '+h.key)
+  const model={model:'battle',kind,look,...(hull!=='-'&&{hull}),...(flag!=='-'&&{flag}),...(british&&{jack:'jack'}),...(size&&{own:[...size,+ports||0]})}
+  add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,g:h.guns&&+h.guns[0],p:pictureOf(model)},{...facts(h),guns:h.guns&&+h.guns[0],model,...typeOf(id)})
 }
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)
 if(idle.length)console.warn('Types without a ship:',idle.join(' '))

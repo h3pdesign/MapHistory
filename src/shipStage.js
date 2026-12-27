@@ -322,7 +322,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     fire.flush()
   }
   // On a ship under sail every gun is heard, by its weight and from its place on her side. Her heaviest guns stand lowest.
-  const deck=ship.guns?.black&&!(warships[spec.kind]&&spec.model==='battle')?battery({...arms,count:arms.count||fire&&2*ship.guns.order(1,new T.Vector4()).length,year,oared:ship.oared}):null,tune=.9+.2*dice(title+year)() // no two foundries and hulls sound alike
+  const deck=!still&&ship.guns?.black&&!(warships[spec.kind]&&spec.model==='battle')?battery({...arms,count:arms.count||fire&&2*ship.guns.order(1,new T.Vector4()).length,year,oared:ship.oared}):null,tune=.9+.2*dice(title+year)() // no two foundries and hulls sound alike
   function sounds(list){
     if(deck)return list.sort((a,b)=>ship.oared?b.cal-a.cal:a.height-b.height).forEach((g,i,{length:n})=>{const pan=(camera.position.z<0?-1:1)*g.at[0]/L*1.5;gunSound.play({gun:deck((i+.5)/n),tune,pan,delay:g.after,loud:1.8/n**.36})})
     // Many guns at once are heard as a few that are louder.
