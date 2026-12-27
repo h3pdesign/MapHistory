@@ -780,7 +780,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
   controls.addEventListener('change',()=>{moved=true;if(still)request()})
 
   // Where the ships were in the last third of a phase, in even steps, for their trails.
-  const shown=[],best3=[],record=new Map(),stride=.03
+  const shown=[],better=[],record=new Map(),stride=.03
   let past=[]
   function retrace(t){
     const last=Math.floor(t/stride),first=scenes?Math.floor(t):-Infinity
@@ -791,13 +791,14 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
     }
     if(record.size>40)for(const k of record.keys())if(k>last||k<last-12)record.delete(k)
   }
-  let pictures=0
+  let pictures=0,mirroring=1
   const flip=new T.Matrix4().makeScale(1,-1,1)
   function reflect(far){
     // Only in water that is calm enough to show them, and only while the device keeps up.
-    const k=clamp((2.1-u.uSwell.value)/1.7,0,.92)*clamp((1700-far)/500)
+    const k=clamp((2.1-u.uSwell.value)/1.7,0,.92)*clamp((1700-far)/500)*mirroring
+    if(weak)mirroring=Math.max(0,mirroring-.05)
     mirror.uMirrorAt.value.z=0
-    if(k<.05||weak||++pictures<4)return
+    if(k<.05||++pictures<4)return
     const size=[Math.ceil(canvas.width*.4),Math.ceil(canvas.height*.4)]
     if(mirrored.width!==size[0]||mirrored.height!==size[1])mirrored.setSize(...size)
     // Upside down twice, in the world and in the picture, so that front sides stay front sides.
@@ -888,7 +889,7 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
     // Ships that already show the finer model keep it a little longer, or they would flicker between two.
     const scale=h/2/Math.tan(camera.fov*rad/2)*Math.sqrt(Math.min(2,ratio)),from=(limit,now,level)=>limit*(now>=level?.85:1)
     const order=state.filter(Boolean).map(s=>({s,d:Math.hypot(s.x-camera.position.x,s.y+15-camera.position.y,s.z-camera.position.z)})).map(o=>({...o,wide:parts[o.s.i].length/Math.max(1,o.d)*scale})).sort((a,b)=>b.wide-a.wide)
-    let fine=phone?3:7,finest=weak?0:1
+    let fine=phone?3:7,finest=weak?0:1,medium=weak?0:phone?1:3
     for(const {s,d,wide} of order){
       const ship=ships[s.i],p=parts[s.i]
       if(ship.kind!=='fort'){
@@ -904,12 +905,18 @@ export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,eng
       shown[s.i]=detail
       if(metal[s.i]){
         const {aim,k}=train(s.i,t,dt,jumped)
-        const how={x:s.x,y:s.y,z:s.z,q:s.q,aim,trained:k,damage:Math.min(1,harm(s.i,t)*1.6)},best=detail===2&&finest>0&&wide>from(Math.min(520,w*.7),best3[s.i]>0?3:0,3)&&steel.refined(ship.kind)
-        if(best)finest--
-        // The finest model comes in and goes out over half a second.
-        const now=best3[s.i]=clamp((best3[s.i]||0)+(best?1:-1)*(jumped?1:dt*2))
-        if(now>0&&steel.refined(ship.kind))steel.add(ship.kind,3,{...how,show:now})
-        if(!(now>=1))steel.add(ship.kind,detail,how)
+        const how={x:s.x,y:s.y,z:s.z,q:s.q,aim,trained:k,damage:Math.min(1,harm(s.i,t)*1.6)},own=better[s.i]??={level:0,show:0}
+        let level=0
+        if(detail===2){
+          if(finest>0&&wide>from(Math.min(520,w*.7),own.level,3)&&steel.refined(ship.kind,3)){level=3;finest--}
+          else if(medium>0&&wide>from(260,own.level,2.5)&&steel.refined(ship.kind,2.5)){level=2.5;medium--}
+        }
+        // A finer model comes in and goes out over half a second.
+        if(own.show===0)own.level=level
+        own.show=own.level?clamp(own.show+(own.level===level?1:-1)*(jumped?1:dt*2)):0
+        const there=own.show>0&&steel.refined(ship.kind,own.level)
+        if(there)steel.add(ship.kind,own.level,{...how,show:own.show})
+        if(!there||own.show<1)steel.add(ship.kind,detail,how)
         if(d<4200){
           // A ship under steam makes her own wind, so her flags stream aft unless she lies still.
           const colours=flagOf[ensigns[ship.army]],seed=s.i*1.7,size=p.flag,go=1.8*way(s.i,t),flown=cell=>streaming(cell,u.uWind.value.x-Math.sin(s.h*rad)*go,u.uWind.value.y+Math.cos(s.h*rad)*go)

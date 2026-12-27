@@ -18,9 +18,10 @@ test('every artist at work has a known painting, all pictures and complete chapt
     }
     for(const name of data.scene.quad?['room.webp','front.webp','parts.png']:['work.webp','fresh.webp','room.webp','painter.webp','hand.webp','parts.png'])await file(data.folder+name)
     for(const name of ['world','europe',...data.maps||[]])await file('art/atelier/'+name+'.webp')
+    assert.ok(data.steps[0].detail,id)
     for(const step of data.steps){
       const name=id+' '+step.title[0]
-      for(const text of [step.title,step.text,step.easel])assert.ok(text.length===2&&text.every(Boolean),name)
+      for(const text of [step.title,step.text,step.easel,...step.detail?[step.detail]:[]])assert.ok(text.length===2&&text.every(Boolean),name)
       assert.ok(data.layers[step.paint]&&step.spots.length&&(step.view.length===3||data.scene[step.view]),name)
       assert.ok(step.map==='fit'||step.map.length===3,name)
     }

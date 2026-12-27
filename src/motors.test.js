@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {motorOf,driveOf,driveText,battleDrive,known} from './motors.js'
+import {motorOf,driveOf,driveText,battleDrive,known,fielded,movingAt} from './motors.js'
 import {motorLoops,loopRate,hornOf} from './motorSound.js'
 import {landModels} from './land/register.js'
 import {airshipModels,planeModels} from './airRegister.js'
@@ -24,7 +24,7 @@ function sound(loops,name){
   }
 }
 test('every tank, aircraft and airship of the register has its engine in src/motors.js',()=>{
-  assert.deepEqual(vehicles.filter(s=>!driveOf(s)).map(s=>s.id),[])
+  assert.deepEqual(vehicles.filter(s=>!driveOf(s)).map(s=>s.id),[],'These vehicles have no sound. Add a line for each to src/motors.js, see docs/sounds.md, "Adding a vehicle"')
   for(const s of vehicles)assert.ok(!/undefined|NaN/.test(say(driveOf(s))),`${s.id}: ${say(driveOf(s))}`)
   assert.equal(driveOf(landModels.find(s=>s.k==='cannon')),undefined)
 })
@@ -42,6 +42,18 @@ test('ships and aircraft of the sea battles are heard when they are near',async(
   }
   assert.equal(battleDrive('trireme','Galley',{y:-480,steam:isSteel('trireme'),oars:isOared('trireme'),length:35}).drive,'oars')
   assert.equal(battleDrive('74','Two-decker',{y:1805,steam:false,oars:false,length:60}).drive,'sail')
+})
+test('tanks, aircraft and ships of the land battles are heard',async()=>{
+  for(const {id} of battles.filter(b=>!b.sea)){
+    const {units}=await loadBattle(id),known=fielded[id]||{},names=units.map(u=>u[2])
+    assert.deepEqual(units.filter(u=>!/^(Infantry|Cavalry|Artillery)$/.test(u[1])&&!(u[2] in known)).map(u=>u[2]),[],`${id}: these units have no sound. Add them to fielded in src/motors.js, see docs/sounds.md`)
+    assert.deepEqual(Object.keys(known).filter(name=>!names.includes(name)),[],`${id}: names in fielded that are no unit`)
+    for(const [name,entry] of Object.entries(known))if(entry)assert.ok(entry[1]?.drive,`${id}: ${name}`)
+  }
+  const place=([, , ,path],t)=>{const i=path.findIndex(([k])=>k>t);if(i<1)return i?path.at(-1).slice(1):null;const [a,x,y]=path[i-1],[b,u,v]=path[i],k=(t-a)/(b-a);return [x+(u-x)*k,y+(v-y)*k]}
+  const {units}=await loadBattle('dday'),heard=t=>new Set(movingAt('dday',units,t,place).map(m=>m.id))
+  assert.ok(heard(1).has('air-c47')&&heard(11).has('air-stirling')&&heard(6).has('panzer4'))
+  assert.ok(!heard(3).has('air-c47')&&!heard(1).has('panzer4'))
 })
 test('engines sound with the beat that their cylinders and turns give',()=>{
   for(const [id,hertz] of [['tiger1',12*3000*.82/120],['sherman',9*2400*.82/120]]){

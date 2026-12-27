@@ -1126,10 +1126,11 @@ fragment float4 flagInk(Out in [[stage_in]],bool front [[front_facing]],constant
 namespace steel {
 struct Point {packed_float3 position; packed_float3 normal; packed_float2 uv; uchar4 aColour; float aKind; packed_float4 aMount;};
 struct Each {packed_float4 iPlace; packed_float4 iTurn; packed_float4 iState;};
-struct Out {float4 place [[position]]; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat [[flat]];};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat [[flat]]; float vShow [[flat]];};
 struct Vertex {
 constant Light &light_; constant Kit &kit_; constant float4x4 &view_;
-float3 position; float3 normal; float2 uv; float3 aColour; float aKind; float4 aMount; float4 iPlace; float4 iTurn; float4 iState; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float4 gl_Position; float gl_PointSize;
+float3 position; float3 normal; float2 uv; float3 aColour; float aKind; float4 aMount; float4 iPlace; float4 iTurn; float4 iState; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; float4 gl_Position; float gl_PointSize;
+
 
 
 
@@ -1178,7 +1179,7 @@ void paint(){
     p.xz-=aMount.xy;p.xz=float2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=float2(c*n.x-s*n.z,s*n.x+c*n.z);
   }
   #endif
-  vBody=p;vWhat=float3(kind,iState.z,iPlace.w);
+  vBody=p;vWhat=float3(kind,iState.z,iPlace.w);vShow=iState.w;
   vNormal2=spin(n,iTurn);
   vWorld=spin(p,iTurn)+iPlace.xyz;
   vColour=aColour;
@@ -1187,7 +1188,8 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; constant Kit &kit_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+
 
 
 
@@ -1242,6 +1244,7 @@ float sunlit(float3 world){
 
 void paint(){
   if(abs(vWhat.z)>.5&&vBody.x*vWhat.z<4.*sin(vBody.y*1.3)*sin(vBody.z*.7)){discard_fragment();gone_=true;return;}
+  if(vShow<-.004&&fract(52.98*fract(dot(floor(gl_FragCoord.xy),float2(.0671,.00584))))>1.+vShow){discard_fragment();gone_=true;return;}
   int kind=int(vWhat.x+.5);float damage=vWhat.y;
   float3 c=vColour,n=normalize(vNormal2),view=normalize(light_.uEye-vWorld);
   if(!gl_FrontFacing)n=-n;
@@ -1296,7 +1299,11 @@ void paint(){
   #ifdef LINES
   colour=c*(light_.uSunColour*.4+light_.uHorizon*.5);
   #endif
-  gl_FragColor=float4(inHaze(colour,vWorld),1.);
+  float thick=1.;
+  #ifdef LINES
+  thick=clamp(260.*gl_FragCoord.w,.12,1.); // a line is never thinner than a point of the screen, so far away it covers only part of it
+  #endif
+  gl_FragColor=float4(inHaze(colour,vWorld),thick);
   
 gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
@@ -1307,12 +1314,12 @@ vertex Out steelVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devi
   Vertex m{light_,kit_,view_};
   m.position=points[id].position;m.normal=points[id].normal;m.uv=points[id].uv;m.aColour=float3(points[id].aColour.xyz)/255;m.aKind=points[id].aKind;m.aMount=points[id].aMount;m.iPlace=all[nth].iPlace;m.iTurn=all[nth].iTurn;m.iState=all[nth].iState;
   m.paint();
-  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vNormal2=m.vNormal2;o.vColour=m.vColour;o.vBody=m.vBody;o.vUv2=m.vUv2;o.vWhat=m.vWhat;
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vNormal2=m.vNormal2;o.vColour=m.vColour;o.vBody=m.vBody;o.vUv2=m.vUv2;o.vWhat=m.vWhat;o.vShow=m.vShow;
   return o;
 }
 fragment float4 steelInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],constant Kit &kit_ [[buffer(3)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,kit_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.vShow=in.vShow;m.gl_FrontFacing=front;
   m.paint();
   return m.gl_FragColor;
 }
@@ -1322,10 +1329,11 @@ namespace stay {
 #define LINES
 struct Point {packed_float3 position; uchar4 aColour;};
 struct Each {packed_float4 iPlace; packed_float4 iTurn; packed_float4 iState;};
-struct Out {float4 place [[position]]; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat [[flat]];};
+struct Out {float4 place [[position]]; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat [[flat]]; float vShow [[flat]];};
 struct Vertex {
 constant Light &light_; constant Kit &kit_; constant float4x4 &view_;
-float3 position; float3 aColour; float4 iPlace; float4 iTurn; float4 iState; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float4 gl_Position; float gl_PointSize;
+float3 position; float3 aColour; float4 iPlace; float4 iTurn; float4 iState; float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; float4 gl_Position; float gl_PointSize;
+
 
 
 
@@ -1370,7 +1378,7 @@ void paint(){
     p.xz-=aMount.xy;p.xz=float2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=float2(c*n.x-s*n.z,s*n.x+c*n.z);
   }
   #endif
-  vBody=p;vWhat=float3(kind,iState.z,iPlace.w);
+  vBody=p;vWhat=float3(kind,iState.z,iPlace.w);vShow=iState.w;
   vNormal2=spin(n,iTurn);
   vWorld=spin(p,iTurn)+iPlace.xyz;
   vColour=aColour;
@@ -1379,7 +1387,8 @@ void paint(){
 };
 struct Fragment {
 constant Light &light_; constant Kit &kit_; texture2d<float> uNoise; depth2d<float> uShadow;
-float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+float3 vWorld; float3 vNormal2; float3 vColour; float3 vBody; float2 vUv2; float3 vWhat; float vShow; bool gl_FrontFacing; float2 gl_PointCoord; float4 gl_FragColor; bool gone_;
+
 
 
 
@@ -1434,6 +1443,7 @@ float sunlit(float3 world){
 
 void paint(){
   if(abs(vWhat.z)>.5&&vBody.x*vWhat.z<4.*sin(vBody.y*1.3)*sin(vBody.z*.7)){discard_fragment();gone_=true;return;}
+  if(vShow<-.004&&fract(52.98*fract(dot(floor(gl_FragCoord.xy),float2(.0671,.00584))))>1.+vShow){discard_fragment();gone_=true;return;}
   int kind=int(vWhat.x+.5);float damage=vWhat.y;
   float3 c=vColour,n=normalize(vNormal2),view=normalize(light_.uEye-vWorld);
   if(!gl_FrontFacing)n=-n;
@@ -1488,7 +1498,11 @@ void paint(){
   #ifdef LINES
   colour=c*(light_.uSunColour*.4+light_.uHorizon*.5);
   #endif
-  gl_FragColor=float4(inHaze(colour,vWorld),1.);
+  float thick=1.;
+  #ifdef LINES
+  thick=clamp(260.*gl_FragCoord.w,.12,1.); // a line is never thinner than a point of the screen, so far away it covers only part of it
+  #endif
+  gl_FragColor=float4(inHaze(colour,vWorld),thick);
   
 gl_FragColor.rgb=filmic(gl_FragColor.rgb*light_.uExposure);
 gl_FragColor.rgb=display(gl_FragColor.rgb);
@@ -1500,12 +1514,12 @@ vertex Out stayVertex(uint id [[vertex_id]],uint nth [[instance_id]],const devic
   Vertex m{light_,kit_,view_};
   m.position=points[id].position;m.aColour=float3(points[id].aColour.xyz)/255;m.iPlace=all[nth].iPlace;m.iTurn=all[nth].iTurn;m.iState=all[nth].iState;
   m.paint();
-  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vNormal2=m.vNormal2;o.vColour=m.vColour;o.vBody=m.vBody;o.vUv2=m.vUv2;o.vWhat=m.vWhat;
+  Out o;o.place=m.gl_Position;o.vWorld=m.vWorld;o.vNormal2=m.vNormal2;o.vColour=m.vColour;o.vBody=m.vBody;o.vUv2=m.vUv2;o.vWhat=m.vWhat;o.vShow=m.vShow;
   return o;
 }
 fragment float4 stayInk(Out in [[stage_in]],bool front [[front_facing]],constant Light &light_ [[buffer(2)]],constant Kit &kit_ [[buffer(3)]],texture2d<float> uNoise [[texture(0)]],depth2d<float> uShadow [[texture(1)]]) {
   Fragment m{light_,kit_,uNoise,uShadow};
-  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.gl_FrontFacing=front;
+  m.vWorld=in.vWorld;m.vNormal2=in.vNormal2;m.vColour=in.vColour;m.vBody=in.vBody;m.vUv2=in.vUv2;m.vWhat=in.vWhat;m.vShow=in.vShow;m.gl_FrontFacing=front;
   m.paint();
   return m.gl_FragColor;
 }

@@ -56,12 +56,12 @@ function hull(c){
   }
   // The stem of the time ran forward under water.
   const stem=y=>c.clipper?-c.clipper*Math.max(0,Math.min(1,1-y/c.deck[0][1])):c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram>1?c.ram*2:c.ram?1.9:.9)*smooth(3,-3,y):0
-  const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/5):0),side*half(f,y)]
+  const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/(Math.max(1.6,Math.min(6,top(f)))-1)):0),side*half(f,y)]
   return {top,sheer,half,point}
 }
 
 // detail: 0 far, 1 middle, 2 near, 3 the model on its stand, with the parts of src/steelFittings.js that shipStage.js hands over as fittings.
-function build(c,detail,fittings){
+function build(c,detail,fittings,name){
   const {L,B}=c,{top,sheer,half,point}=hull(c),X=f=>(.5-f)*L,deckAt=f=>top(f)+sheer(f)
   const pos=[],nor=[],uv=[],col=[],kind=[],turn=[],index=[],rope=[],ropeCol=[]
   // kind: 0 paint, 1 side, 2 deck, 3 windows, 4 bare metal, 5 the colour given
@@ -96,7 +96,7 @@ function build(c,detail,fittings){
   const rect=(x,z,l,w,cut=0)=>cut?[[x+l/2-cut,z-w/2],[x+l/2,z-w/2+cut],[x+l/2,z+w/2-cut],[x+l/2-cut,z+w/2],[x-l/2+cut,z+w/2],[x-l/2,z+w/2-cut],[x-l/2,z-w/2+cut],[x-l/2+cut,z-w/2]]:[[x+l/2,z-w/2],[x+l/2,z+w/2],[x-l/2,z+w/2],[x-l/2,z-w/2]]
   const box=(x,y,z,l,h,w,cut=0,more)=>prism(rect(x,z,l,w,cut),rect(x,z,l,w,cut),y,y+h,more)
   const ring=(x,z,a,b,n)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*2*Math.PI),z+b*Math.sin(i/n*2*Math.PI)])
-  const round=[8,14,24,32][detail]
+  const round=[8,14,24,32][Math.floor(detail)]
   // An upright tube with smooth sides: half length a, half width b.
   function tube(x,z,a,b,y0,y1,{lid=true,taper=1,n=round,lean=0,slope=0}={}){
     const first=pos.length/3
@@ -104,7 +104,7 @@ function build(c,detail,fittings){
     for(let i=0;i<n;i++){const k=first+i*2;index.push(k,k+1,k+2,k+1,k+3,k+2)}
     if(lid)face(ring(x+lean,z,a*taper,b*taper,n).map(([u,v],i)=>[u,y1+slope*Math.cos(i/n*2*Math.PI),v]),null,[0,1,0])
   }
-  function spar(a,b,r0,r1=r0,sides=[3,5,8,10][detail]){
+  function spar(a,b,r0,r1=r0,sides=[3,5,8,10][Math.floor(detail)]){
     const axis=unit(sub(b,a)),s=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),t=cross(axis,s),first=pos.length/3
     for(const [p,r] of [[a,r0],[b,r1]])for(let i=0;i<=sides;i++){const w=i/sides*Math.PI*2,n=s.map((v,k)=>v*Math.cos(w)+t[k]*Math.sin(w));vertex(p.map((v,k)=>v+n[k]*r),n)}
     for(let i=0;i<sides;i++){const k=first+i,m=k+sides+1;index.push(k,m,k+1,k+1,m,m+1)}
@@ -113,7 +113,14 @@ function build(c,detail,fittings){
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
   if(c.draw){(craft[c.draw]||c.draw)({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
-  const fit=detail>2&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
+  const fit=detail>2.5&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
+  // Destroyers and smaller craft have a finer model for the stand and a medium one for level 2.5, see src/smallCraft.js.
+  if(detail>2&&craft.fine?.[name]){
+    const kinds=mounts(c).filter(m=>m.type!=='pt'),heavy=Math.max(...kinds.map(m=>gunTypes[m.type][5]))*.6
+    craft.fine[name]({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)},
+      kinds.map(m=>{const dims=gunTypes[m.type];return {...m,y:m.y+sheer(.5-m.x/L),dims,kick:kickOf(dims[5],m.battery||dims[5]<heavy)}}),detail>2.5)
+    return made()
+  }
 
   // Hull and decks
   const stations=[],n=[18,34,64,80][detail]
@@ -571,9 +578,9 @@ void main(){
 }`
 
 const slots=['iPlace','iTurn','iState']
-/** The model that turns on its stand, as geometry. */
-export const fineSteel=(name,fittings)=>build(steel[name],3,fittings)
-/** Has the finest models built by a worker, one after the other. done(name, mesh, lines) */
+/** The model that turns on its stand (level 3) or the medium one of a small craft (2.5), as geometry. Nothing if there is none. */
+export const fineSteel=(name,detail,fittings)=>detail>2.5||craft.fine?.[name]?build(steel[name],detail,fittings,name):{}
+/** Has the finer models built by a worker, one after the other. done(name and level, mesh, lines) */
 function fineBuilder(done){
   const revive=g=>{
     if(!g)return null
@@ -583,17 +590,18 @@ function fineBuilder(done){
     return made
   }
   let worker=null
-  try{worker=new Worker(new URL('./fineShipWorker.js',import.meta.url),{type:'module'});worker.onmessage=({data:[name,mesh,lines]})=>done(name,revive(mesh),revive(lines));worker.onerror=()=>{worker=null}}catch{}
-  return {ask:name=>worker?.postMessage(name),end:()=>worker?.terminate()}
+  try{worker=new Worker(new URL('./fineShipWorker.js',import.meta.url),{type:'module'});worker.onmessage=({data:[key,mesh,lines]})=>done(key,revive(mesh),revive(lines));worker.onerror=()=>{worker=null}}catch{}
+  return {ask:(...what)=>worker?.postMessage(what),end:()=>worker?.terminate()}
 }
 /** All steel ships of a scene: two draws for each class and level of detail. */
 export function steelYard(scene,light,most,view,shadowView,shot,fittings){
   const kits=new Map(),fine=new Map()
   let builder
   function kit(name,detail){
+    if(detail===2.5&&!craft.fine?.[name]&&!fine.get(name+detail))detail=2 // only small craft have a medium version
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):detail>2&&fine.get(name)||build(c,detail,fittings)
+    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):fine.get(key)||build(c,detail,fittings,name)
     const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
@@ -618,21 +626,23 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
     return made
   }
   return {
-    /** Is the finest model of a class there? The first question has it built, and only the last few are kept. */
-    refined(name){
+    /** Is the finer model of a class there, level 3 or 2.5? The first question has it built, and only the last few are kept. */
+    refined(name,detail){
       if(!steel[name])return false
-      if(!fine.has(name)){
-        fine.set(name,null)
-        builder??=fineBuilder((name,mesh,lines)=>{if(fine.has(name))fine.set(name,{mesh,lines})})
-        builder.ask(name)
-        if(fine.size>4){
-          const old=fine.keys().next().value,k=kits.get(old+3)
-          fine.delete(old);kits.delete(old+3)
+      const key=name+detail
+      if(!fine.has(key)){
+        fine.set(key,null)
+        builder??=fineBuilder((key,mesh,lines)=>{if(fine.has(key))fine.set(key,mesh&&{mesh,lines})})
+        builder.ask(key,name,detail)
+        const made=[...fine].filter(([,made])=>made)
+        if(made.length>6){
+          const old=made[0][0],k=kits.get(old)
+          fine.delete(old);kits.delete(old)
           if(k)for(const o of [k.hull,k.rope,k.cast])if(o){scene.remove(o);o.geometry.dispose();o.material.dispose()}
         }
       }
-      const made=fine.get(name)
-      if(made){fine.delete(name);fine.set(name,made)}
+      const made=fine.get(key)
+      if(made){fine.delete(key);fine.set(key,made)}
       return !!made
     },
     begin(){for(const k of kits.values())k.count=0},

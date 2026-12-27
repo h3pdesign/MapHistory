@@ -59,7 +59,7 @@ const tanks={
 const planes={
   lilienthal:[],wright:['wright',1,2,2.6,.32],bis14:['antoinette',1,2,2.5,1],voisin:['antoinette',1,2,2.3,1],bleriot:['anzani',1,2,2.1,1],taube:['d2',1,2,2.8,1],triad:['curtiss',1,2,2.4,1],benoist:['roberts',1,2,2.4,1],muromets:['argus',4,2,2.6,1],breguet14:['renault12',1,2,2.9,1],
   goliath:['salmson',2,2,2.8,1],f13:['bmw3',1,2,2.9,1],f3:['puma',1,2,2.9,1],wal:['eagle9',2,4,3.2,.6],f7:['whirlwind6',3,2,2.8,1],ford:['wasp',3,2,2.9,1],vimy:['eagle8',2,4,3.2,.6],spirit:['whirlwind5',1,2,2.7,1],bremen:['l5',1,2,3.1,1],moth:['gipsy',1,2,2,1],electra:['waspJunior',2,2,2.6,1],vega:['wasp',1,2,2.8,1],
-  late28:['hispano12',1,2,3.3,.6],dox:['jupiterS',12,4,3.3,.5],g38:[['l88','l8'],[2,2],4,4.1,.45],hp42:['jupiter',4,4,3.4,.66],ju52:['bmw132',3,2,2.9,1],b247:['wasp',2,3,3,.67],rapide:['gipsySix',2,2,2,1],s42:['hornet',4,3,3.5,.67],m130:['twinWasp',4,3,3.5,.67],dc3:['cyclone9',2,3,3.5,.69],
+  late28:['hispano12',1,2,3.3,.6],dox:['jupiterS',12,4,3.3,.5],g38:[['l88','l8'],[2,2],4,4.1,.45],hp42:['jupiter',4,4,3.4,.66],ju52:['bmw132',3,2,2.9,1],b247:['wasp',2,3,3,.67],rapide:['gipsySix',2,2,2,1],s42:['hornet',4,3,3.5,.67],m130:['twinWasp',4,3,3.5,.67],dc3:['cyclone9',2,3,3.5,.69],c47:['twinWasp',2,3,3.5,.5625],
   d338:['hispano9',3,3,3.2,.67],empire:['pegasus',4,3,3.8,.5],fw200:['bmw132',4,3,3.3,.62],b314:['cyclone14',4,3,4.5,.5625],
   lancaster:['merlin',4,3,4,.42,1150],halifax:['hercules',4,3,4,.44,1150],stirling:['hercules',4,3,4.1,.44,1150],wellington:['hercules',2,3,3.8,.44,1150],mosquito:['merlin',2,3,3.7,.42,1150,600],b17:['cyclone9',4,3,3.5,.5625,750],b24:['twinWasp',4,3,3.5,.5625,750],
   p47:['doubleWasp',1,4,3.9,.5,750,750],p38:['allison',2,3,3.5,.5,750,700],p51:['packard',1,4,3.4,.479,750,750],bf109:['db605',1,3,3,.59,900,700],bf110:['db605',2,3,3,.59,1500,650],fw190:['bmw801',1,3,3.3,.54,900,700],ju88:['jumo211',2,3,3.6,.6,1500,520],he111:['jumo211',2,3,3.5,.6,1050,520],me262:['jet',2,0,0,0,0,650],
@@ -76,7 +76,7 @@ const boats={
 }
 // Ironclads and cruisers after 1905 that still had steam engines with pistons
 const pistons=/^(nassau|helgoland|deutschland|braunschweig|schlesien36|target37|hampshire|edinburgh|warrior|minotaur|scharnhorst|goodhope|monmouth|bremen|frauenlob|casablanca|otranto|m19\d\d|coaster|flower|gazelle99|trygg|kjell|hvas|yacht98|gladiateur|aviso)$/
-const electric=/^(tennessee|colorado)$/,oneOff={mississippi:'turbine',nurnberg:'triple'}
+const electric=/^(tennessee|colorado)$/,oneOff={mississippi:'turbine',texas:'triple',nurnberg:'triple'}
 const say=(en,de)=>[en,de]
 const plants={
   side:say('Early steam engine with paddle wheels','Frühe Dampfmaschine mit Schaufelrädern'),simple:say('Steam engine and screw','Dampfmaschine und Schraube'),triple:say('Steam engines with pistons','Kolbendampfmaschinen'),mixed:say('Steam engines and a turbine','Dampfmaschinen und eine Turbine'),
@@ -129,6 +129,33 @@ export const driveOf=(s,d)=>s.land?motorOf(s.id):shipDrive({id:s.id,k:s.k,y:d.bu
 
 /** A ship of a sea battle by its kind of model and the type in the list of units. steam: she is drawn as a ship of iron or steam, oars: she is rowed. */
 export const battleDrive=(kind,type,{y,steam,oars,length})=>shipDrive({kind,y,length,k:oars?'galley':!steam?'frigate':/estroyer/.test(type)?'destroyer':/carrier/i.test(type)?'carrier':/^Cruiser/.test(type)?'cruiser':/attle|Ironclad/.test(type)?'armour':'steam',rig:/^(aviso|jamestown|patrickhenry)$/.test(kind)?'paddle wheels':''})
+
+const dakota=motorOf('air-c47')
+/** What moves the units of the land battles, by battle and the English name of the unit: [id, drive]. null is a unit that is heard by no engine. */
+export const fielded={
+  dday:{
+    ...Object.fromEntries(['101st Airborne Division','502nd Parachute Infantry','Johnson’s paratroopers','82nd Airborne Division','507th and 508th Parachute Infantry','American gliders','3rd Parachute Brigade','Otway’s battalion'].map(name=>[name,['air-c47',dakota]])),
+    '5th Parachute Brigade':['air-stirling',motorOf('air-stirling')],'6th Airlanding Brigade':['air-stirling',motorOf('air-stirling')],
+    // Landed before the first phase, and paratroopers who came on foot
+    'Howard’s glider company':null,'6th Parachute Regiment':null,
+    'Tanks of the 21st Panzer Division':['panzer4',motorOf('panzer4')],
+    ...Object.fromEntries(['Force U off Utah','Force O off Omaha','Force G off Gold','Force J off Juno','Force S off Sword'].map(name=>[name,[name,battleDrive('','Cruiser',{y:1944,steam:true,length:170})]])),
+    'Torpedo boats from Le Havre':['Torpedo boats from Le Havre',battleDrive('','Destroyer',{y:1944,steam:true,length:90})]
+  },
+  omaha:{
+    '743rd Tank Battalion':['sherman',motorOf('sherman')],'741st Tank Battalion':['sherman',motorOf('sherman')],
+    'Texas and Arkansas':['texas',shipDrive({id:'texas',k:'armour',y:1914,length:175})],Destroyers:['Destroyers',battleDrive('','Destroyer',{y:1944,steam:true,length:106})]
+  }
+}
+/** The units of a land battle that are heard at t, as {slot, id, drive, at}: tanks that roll, aircraft until their troops have landed, ships at any time. */
+export const movingAt=(battle,units,t,place)=>Object.keys(fielded[battle]||{}).length?units.flatMap(unit=>{
+  const found=fielded[battle][unit[2]],at=found&&place(unit,t)
+  if(!at)return []
+  const [id,drive]=found,slot=drive.tracks?'land':id.startsWith('air-')?'air':'sea',[first,then]=unit[3]
+  if(slot==='air'&&t>=then[0])return []
+  if(slot==='land'){const before=place(unit,Math.max(first[0],t-.02));if(Math.hypot(at[0]-before[0],at[1]-before[1])<.05)return []}
+  return [{slot,id,drive,at}]
+}):[]
 
 const plans={I:['in line','in Reihe'],V:['V','V'],R:['radial','Stern'],F:['flat','Boxer'],H:['H','H'],W:['fan','Fächer'],X:['five blocks','fünf Blöcke']}
 /** The machinery in a few words. t picks the language, number writes a number in it. */

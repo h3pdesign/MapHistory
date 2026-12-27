@@ -3,6 +3,12 @@ import {deutschland,germanGuns,scheer,spee} from './panzerschiffe.js'
 // paint {grey, hull, funnel, deck, band [from, to, colour]}. Mast kind r carries yards and furled sails. Gun type cm is a small port in a wooden or iron side.
 // A fifth number of a funnel, bridge or mast shifts it to starboard. flight: the deck of a carrier, see steelShip.js.
 const at=(base,own)=>({...base,...own})
+/** The true line of a small ship's deck and the floors of her guns, given in metres above the water, for a class whose heights are written over flat decks.
+ *  fore and aft: [place, height of the deck] before and behind the break. guns: [place, floor or 0 for the deck, bearing, type]. */
+export function trim(base,fore,aft,guns,more={}){
+  const c={...base,...more},[[,a],[to,b]=[2]]=c.deck,sheer=[...fore.map(([f,h])=>[f,h-a]),...aft.map(([f,h],i)=>[i?f:to+.0001,h-b])],at=f=>{const i=Math.max(1,sheer.findIndex(p=>p[0]>=f)),[p,u]=sheer[i-1],[q,v]=sheer[i];return u+(v-u)*(f-p)/(q-p)}
+  return {...c,sheer,...guns&&{guns:[],single:guns.map(([f,y,dir,type])=>[f,Math.round(100*(y?y-at(f):f>=to?b:a))/100+(y?0:.05),dir,type])}}
+}
 const pair=(places,off,high,type)=>places.flatMap(f=>[[f,-off,high,f<.5?0:180,type],[f,off,high,f<.5?0:180,type]])
 
 // Tsushima 1905. The Japanese ships were dark grey, the Russian ones black with yellow funnels.

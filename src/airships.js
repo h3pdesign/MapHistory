@@ -1,11 +1,13 @@
 import * as T from 'three'
+import {airshipKit,boxes,cars,cross,fittings,keel,lattice,outrigger,saloon,vanes} from './airshipParts.js'
 
 // The Zeppelins as models in metres. The nose points to +x, starboard is +z, the axis of the hull lies at y 0.
 // Lengths, diameters, gondolas, engines and fins follow published measures and photographs. The spacing of the rings,
-// the engine cars and the shades of the covering are simplified. The swastikas of the ships after 1933 are left out.
+// the engine cars and the shades of the covering are simplified. Gondolas, engines, fins and fittings are in src/airshipParts.js. The swastikas of the ships after 1933 are left out.
 // hull: [length, diameter, nose, tail, sides]: nose and tail are the shares of the length that taper, sides those of the cross-section.
 // cars: [kind, share of the length behind the nose, degrees from the keel, length, width, height, gap to the hull]
 //   kind: car (open boat with engines), engine (closed, with a propeller behind), bridge (closed, with windows), cabin (against the hull)
+// thick: metres a fin measures at its root. guns: platform for gunners on the back. battens: around the mooring cone at the bow
 // props: [share behind the nose, degrees from the keel, metres from the hull, radius, blades]
 // fins: box for the shelves of the early ships, otherwise [begin, end, height, share of the chord that stays at the tip] of a cross of fins
 const grey='#d8d3c2',silver='#ccd2d6'
@@ -19,20 +21,20 @@ export const airships={
   lz17:{hull:[140,14.8,.09,.12,16],colour:grey,keel:2,cars:[['car',.2,0,8.5,2.3,1.7,2.6],['car',.74,0,8.5,2.3,1.7,2.6]],cabin:[.36,.54],props:[[.7,60,1.4,1.8,4],[.745,60,1.4,1.8,4]],fins:'box',box:[.88,.995,8,4],name:'SACHSEN',at:.17},
   lz18:{hull:[158,16.6,.1,.16,17],colour:grey,cars:[['bridge',.14,0,5,2.2,2.2,1.4],['car',.25,0,8.5,2.4,2,1.8],['car',.71,0,8.5,2.4,2,1.8]],props:[[.24,58,1.4,1.8,4],[.28,58,1.4,1.8,4],[.68,58,1.4,1.8,4],[.72,58,1.4,1.8,4]],fins:'box',box:[.88,.99,9,4],name:'L 2',at:.12,cross:[.45]},
   lz24:{hull:[158,14.8,.09,.13,17],colour:grey,keel:1.9,cars:[['car',.19,0,9,2.4,2,2.4],['car',.74,0,9,2.4,2,2.4]],props:[[.7,60,1.4,1.8,4],[.745,60,1.4,1.8,4]],fins:'box',box:[.88,.99,8.5,4],name:'L 3',at:.11,cross:[.4]},
-  lz38:{hull:[163.5,18.7,.17,.27,19],colour:'#cfc6ad',cars:[['bridge',.14,0,11,2.5,2.4,1.9],['car',.72,0,13,2.6,2.3,1.9]],props:[[.18,0,3.2,2.5,2],[.685,62,1.6,1.9,2],[.76,0,3.2,2.5,2]],fins:[.79,.965,8.2,.42],name:'LZ 38',at:.12,cross:[.42]},
-  lz45:{hull:[163.5,18.7,.17,.27,19],colour:'#cfc6ad',cars:[['bridge',.14,0,11,2.5,2.4,1.9],['car',.72,0,13,2.6,2.3,1.9]],props:[[.18,0,3.2,2.5,2],[.685,62,1.6,1.9,2],[.76,0,3.2,2.5,2]],fins:[.79,.965,8.2,.42],name:'L 13',at:.12,cross:[.42]},
-  lz62:{hull:[198,23.9,.2,.3,13],colour:'#c5bda6',under:'#4b4a45',cars:[['bridge',.13,0,13,2.7,2.6,2],['engine',.48,34,6.5,2.2,2.2,2.4],['engine',.48,-34,6.5,2.2,2.2,2.4],['car',.72,0,13,2.8,2.4,2]],props:[[.168,0,3.4,2.6,2],[.69,58,1.7,2.1,2],[.756,0,3.4,2.6,2]],fins:[.8,.965,10.5,.4],name:'L 30',at:.11,cross:[.42]},
-  lz104:{hull:[226.5,23.95,.17,.27,13],colour:'#b9b19c',under:'#24252a',cars:[['bridge',.11,0,12,2.6,2.6,2],['engine',.46,34,6,2.2,2.2,2.4],['engine',.46,-34,6,2.2,2.2,2.4],['car',.74,0,9,2.6,2.3,2]],props:[[.142,0,3.4,2.6,2],[.763,0,3.4,2.6,2]],fins:[.82,.97,10.5,.4],name:'L 59',at:.1,cross:[.4]},
+  lz38:{hull:[163.5,18.7,.17,.27,19],colour:'#cfc6ad',cars:[['bridge',.14,0,11,2.5,2.4,1.9],['car',.72,0,13,2.6,2.3,1.9]],props:[[.18,0,3.2,2.5,2],[.685,62,1.6,1.9,2],[.76,0,3.2,2.5,2]],fins:[.79,.965,8.2,.42],name:'LZ 38',at:.12,cross:[.42],guns:1},
+  lz45:{hull:[163.5,18.7,.17,.27,19],colour:'#cfc6ad',cars:[['bridge',.14,0,11,2.5,2.4,1.9],['car',.72,0,13,2.6,2.3,1.9]],props:[[.18,0,3.2,2.5,2],[.685,62,1.6,1.9,2],[.76,0,3.2,2.5,2]],fins:[.79,.965,8.2,.42],name:'L 13',at:.12,cross:[.42],guns:1},
+  lz62:{hull:[198,23.9,.2,.3,13],colour:'#c5bda6',under:'#4b4a45',cars:[['bridge',.13,0,13,2.7,2.6,2],['engine',.48,34,6.5,2.2,2.2,2.4],['engine',.48,-34,6.5,2.2,2.2,2.4],['car',.72,0,13,2.8,2.4,2]],props:[[.168,0,3.4,2.6,2],[.69,58,1.7,2.1,2],[.756,0,3.4,2.6,2]],fins:[.8,.965,10.5,.4],name:'L 30',at:.11,cross:[.42],guns:1},
+  lz104:{hull:[226.5,23.95,.17,.27,13],colour:'#b9b19c',under:'#24252a',cars:[['bridge',.11,0,12,2.6,2.6,2],['engine',.46,34,6,2.2,2.2,2.4],['engine',.46,-34,6,2.2,2.2,2.4],['car',.74,0,9,2.6,2.3,2]],props:[[.142,0,3.4,2.6,2],[.763,0,3.4,2.6,2]],fins:[.82,.97,10.5,.4],name:'L 59',at:.1,cross:[.4],guns:1},
   lz112:{hull:[211.5,23.95,.18,.29,13],colour:'#8c887c',under:'#191a1e',cars:[['bridge',.12,0,9,2.5,2.5,2],['engine',.34,30,6,2.1,2.1,2.4],['engine',.34,-30,6,2.1,2.1,2.4],['engine',.54,30,6,2.1,2.1,2.4],['engine',.54,-30,6,2.1,2.1,2.4],['engine',.72,0,8,2.6,2.3,2]],props:[[.148,0,3.4,2.5,2]],fins:[.81,.968,10.5,.4],name:'L 70',at:.11,cross:[.44],pale:1},
-  lz120:{hull:[120.8,18.7,.3,.5,17],colour:silver,cars:[['cabin',.21,0,24,3,2.7,-.5],['engine',.55,36,6,2,2,2.2],['engine',.55,-36,6,2,2,2.2],['engine',.71,0,7,2.2,2.1,1.6]],fins:[.78,.965,7.8,.42],name:'BODENSEE',at:.16},
-  lz126:{hull:[200,27.6,.27,.45,24],colour:'#d3d8dc',cars:[['cabin',.17,0,24,4.2,3.2,-.6],['engine',.42,38,7.5,2.5,2.6,2.6],['engine',.42,-38,7.5,2.5,2.6,2.6],['engine',.56,38,7.5,2.5,2.6,2.6],['engine',.56,-38,7.5,2.5,2.6,2.6],['engine',.71,0,8,2.6,2.7,2]],fins:[.77,.955,11.5,.45],name:'LOS ANGELES',at:.3,star:[.17]},
-  lz127:{hull:[236.6,30.5,.24,.42,28],colour:'#d0d5d9',cars:[['cabin',.115,0,30,6,3.8,-.8],['engine',.44,40,8.5,2.6,2.8,3],['engine',.44,-40,8.5,2.6,2.8,3],['engine',.57,40,8.5,2.6,2.8,3],['engine',.57,-40,8.5,2.6,2.8,3],['engine',.72,0,9,2.7,2.9,2.2]],fins:[.79,.957,12.5,.45],name:'GRAF ZEPPELIN',at:.13,low:'D–LZ 127'},
-  lz129:{hull:[245,41.2,.29,.47,36],colour:'#cdd3d7',cars:[['bridge',.14,0,9,2.9,2.6,.2],['engine',.4,42,8.5,3.1,3.2,3.4],['engine',.4,-42,8.5,3.1,3.2,3.4],['engine',.6,40,8.5,3.1,3.2,3.4],['engine',.6,-40,8.5,3.1,3.2,3.4]],four:1,fins:[.77,.965,15.5,.42],name:'Hindenburg',at:.1,red:1,low:'D–LZ 129',decks:[.27,.355]},
-  lz130:{hull:[245,41.2,.29,.47,36],colour:'#cdd3d7',cars:[['bridge',.14,0,9,2.9,2.6,.2],['engine',.4,42,8.5,3.1,3.2,3.4],['engine',.4,-42,8.5,3.1,3.2,3.4],['engine',.6,40,8.5,3.1,3.2,3.4],['engine',.6,-40,8.5,3.1,3.2,3.4]],four:1,pull:1,fins:[.77,.965,15.5,.42],name:'Graf Zeppelin',at:.1,red:1,low:'D–LZ 130',decks:[.27,.355]},
-  nt:{hull:[75,14.2,.4,.6,64],colour:'#f1f3f4',cars:[['cabin',.34,0,10.7,2.3,2.3,-.35],['engine',.42,82,2.6,1.1,1.1,1.6],['engine',.42,-82,2.6,1.1,1.1,1.6]],three:1,fins:[.8,.965,5.6,.5],name:'ZEPPELIN NT',at:.3,blue:1,stern:1}
+  lz120:{hull:[120.8,18.7,.3,.5,17],colour:silver,cars:[['cabin',.21,0,24,3,2.7,-.5],['engine',.55,36,6,2,2,2.2],['engine',.55,-36,6,2,2,2.2],['engine',.71,0,7,2.2,2.1,1.6]],fins:[.78,.965,7.8,.42],name:'BODENSEE',at:.16,thick:1.1},
+  lz126:{hull:[200,27.6,.27,.45,24],colour:'#d3d8dc',cars:[['cabin',.17,0,24,4.2,3.2,-.6],['engine',.42,38,7.5,2.5,2.6,2.6],['engine',.42,-38,7.5,2.5,2.6,2.6],['engine',.56,38,7.5,2.5,2.6,2.6],['engine',.56,-38,7.5,2.5,2.6,2.6],['engine',.71,0,8,2.6,2.7,2]],fins:[.77,.955,11.5,.45],name:'LOS ANGELES',at:.3,star:[.17],thick:1.7,battens:16},
+  lz127:{hull:[236.6,30.5,.24,.42,28],colour:'#d0d5d9',cars:[['cabin',.115,0,30,6,3.8,-.8],['engine',.44,40,8.5,2.6,2.8,3],['engine',.44,-40,8.5,2.6,2.8,3],['engine',.57,40,8.5,2.6,2.8,3],['engine',.57,-40,8.5,2.6,2.8,3],['engine',.72,0,9,2.7,2.9,2.2]],fins:[.79,.957,12.5,.45],name:'GRAF ZEPPELIN',at:.13,low:'D–LZ 127',thick:1.9,battens:20,rooms:7},
+  lz129:{hull:[245,41.2,.29,.47,36],colour:'#cdd3d7',cars:[['bridge',.14,0,9,2.9,2.6,.2],['engine',.4,42,8.5,3.1,3.2,3.4],['engine',.4,-42,8.5,3.1,3.2,3.4],['engine',.6,40,8.5,3.1,3.2,3.4],['engine',.6,-40,8.5,3.1,3.2,3.4]],four:1,fins:[.77,.965,15.5,.42],name:'Hindenburg',at:.1,red:1,low:'D–LZ 129',decks:[.27,.355],thick:3,battens:24},
+  lz130:{hull:[245,41.2,.29,.47,36],colour:'#cdd3d7',cars:[['bridge',.14,0,9,2.9,2.6,.2],['engine',.4,42,8.5,3.1,3.2,3.4],['engine',.4,-42,8.5,3.1,3.2,3.4],['engine',.6,40,8.5,3.1,3.2,3.4],['engine',.6,-40,8.5,3.1,3.2,3.4]],four:1,pull:1,fins:[.77,.965,15.5,.42],name:'Graf Zeppelin',at:.1,red:1,low:'D–LZ 130',decks:[.27,.355],thick:3,battens:24},
+  nt:{hull:[75,14.2,.4,.6,64],colour:'#f1f3f4',cars:[['cabin',.34,0,10.7,2.3,2.3,-.35],['engine',.42,82,2.6,1.1,1.1,1.6],['engine',.42,-82,2.6,1.1,1.1,1.6]],three:1,fins:[.8,.965,5.6,.5],name:'ZEPPELIN NT',at:.3,blue:1,stern:1,thick:.55,battens:12}
 }
 
-const rad=Math.PI/180,V=T.Vector3
+const rad=Math.PI/180
 /** Radius of the hull as a share of the largest one, x from 0 at the nose to 1 at the stern. */
 export function girth(spec,x){
   const [,,nose,tail]=spec.hull
@@ -43,7 +45,7 @@ export function girth(spec,x){
 
 /** The covering: rings and seams, dark undersides, windows, names and signs. u runs from stern to nose, v from the back down starboard to the keel and up port. */
 function skin(spec,fine){
-  const W=fine?4096:1024,H=W/4,canvas=Object.assign(document.createElement('canvas'),{width:W,height:H}),c=canvas.getContext('2d'),[L,D,nose,tail,n]=spec.hull,k=W/4096
+  const W=fine?4096:1024,H=fine?1536:256,canvas=Object.assign(document.createElement('canvas'),{width:W,height:H}),c=canvas.getContext('2d'),[L,D,nose,tail,n]=spec.hull,k=W/4096,deep=H/1024
   let seed=11
   const chance=()=>(seed=seed*16807%2147483647)/2147483647
   c.fillStyle=spec.colour;c.fillRect(0,0,W,H)
@@ -62,6 +64,15 @@ function skin(spec,fine){
     c.strokeStyle='rgba(30,28,24,.16)';c.lineWidth=1.6*k
     for(let i=0;i<n;i++){c.beginPath();c.moveTo(0,i*H/n);c.lineTo(W,i*H/n);c.stroke()}
   }
+  if(fine&&n<64){
+    // Doped cloth takes on spots and streaks: rain from the back down the sides, soot behind the engines
+    for(let i=0;i<260;i++){const v=chance()*W,r=(20+chance()*90)*k,a=chance();c.fillStyle=a>.5?'rgba(255,252,240,.028)':'rgba(60,50,30,.03)';c.beginPath();c.ellipse(v,chance()*H,r*1.6,r*.5,0,0,7);c.fill()}
+    for(let i=0;i<340;i++){const from=(.03+chance()*.1)*H,long=(.05+chance()*.16)*H,at=chance()*W;c.fillStyle=`rgba(50,44,32,${.015+chance()*.035})`;for(const y of [from,H-from-long])c.fillRect(at,y,(1+chance()*3)*k,long)}
+    for(const [kind,x,deg] of spec.cars)if(kind!=='cabin'&&x>.2){const mid=(1-x)*W,v=(.5-deg/360)*H,g=c.createLinearGradient(mid,0,mid-W*.09,0);g.addColorStop(0,'rgba(30,24,18,0)');g.addColorStop(.12,'rgba(30,24,18,.16)');g.addColorStop(1,'rgba(30,24,18,0)');c.fillStyle=g;for(const [half,a] of [[.022,1],[.012,1]]){c.globalAlpha=a;c.fillRect(mid-W*.09,v-half*H,W*.09,half*2*H)}c.globalAlpha=1}
+    // Hatches below the keel walk, laced flaps along the rings
+    c.strokeStyle='rgba(24,22,18,.4)';c.lineWidth=2*k
+    for(let r=2;r<rings-2;r+=2)c.strokeRect((r+.3)*W/rings,H*.5-7*deep,W/rings*.36,14*deep)
+  }
   // One metre along the hull and one around it, in dots
   const mx=W/L,my=H/(Math.PI*D),dark=spec.under&&spec.pale
   /** Draws at a place of both sides, upright for someone who looks at it. at: share behind the nose, high: degrees above the middle of the side. */
@@ -72,10 +83,23 @@ function skin(spec,fine){
   if(spec.low)text(spec.low,.47,D*.15,-6,'#24252a')
   for(const at of spec.cross||[])sides(at,spec.under?26:4,()=>{const s=D*.15;c.fillStyle='#ece8dc';c.beginPath();c.arc(0,0,s*1.25,0,7);c.fill();c.fillStyle='#1b1b1c';for(let i=0;i<4;i++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(-s*.1,0);c.lineTo(-s*.42,-s);c.quadraticCurveTo(0,-s*.84,s*.42,-s);c.lineTo(s*.1,0);c.fill()}})
   for(const at of spec.star||[])sides(at,8,()=>{const s=D*.13;c.fillStyle='#24386b';c.beginPath();c.arc(0,0,s,0,7);c.fill();c.fillStyle='#fff';c.beginPath();for(let i=0;i<10;i++){const r=i%2?s*.38:s,a=i*Math.PI/5;c.lineTo(r*Math.sin(a),-r*Math.cos(a))}c.fill();c.fillStyle='#b3262e';c.beginPath();c.arc(0,0,s*.3,0,7);c.fill()})
-  // The promenades of the largest ships
-  if(spec.decks)for(const high of [-52,-58])sides((spec.decks[0]+spec.decks[1])/2,high,()=>{const long=(spec.decks[1]-spec.decks[0])*L;for(let i=0;i<12;i++){c.fillStyle='#1f2a33';c.fillRect(-long/2+i*long/12,-.55,long/12*.8,1.1)}})
   const map=new T.CanvasTexture(canvas)
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+  return map
+}
+
+/** Relief of the covering over one field between two rings and two girders: the cloth sags between them and is laced along the edges. */
+function relief(){
+  const c=Object.assign(document.createElement('canvas'),{width:256,height:256}),x=c.getContext('2d')
+  let seed=5
+  const chance=()=>(seed=seed*16807%2147483647)/2147483647
+  x.fillStyle='#777';x.fillRect(0,0,256,256)
+  for(const [at,wide,light] of [[0,30,.5],[128,18,.24],[256,30,.5]]){const g=x.createLinearGradient(at-wide,0,at+wide,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,`rgba(255,255,255,${light})`);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(at-wide,0,wide*2,256)}
+  for(const at of [0,256]){const g=x.createLinearGradient(0,at-24,0,at+24);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,at-24,256,48)}
+  // Wrinkles run from the corners
+  x.lineWidth=3;for(let i=0;i<26;i++){const u=chance()*256,v=chance()*256,a=chance()*.09;x.strokeStyle=i%2?`rgba(255,255,255,${a})`:`rgba(0,0,0,${a})`;x.beginPath();x.moveTo(u,v);x.lineTo(u+(chance()-.5)*150,v+(chance()-.5)*110);x.stroke()}
+  x.fillStyle='rgba(0,0,0,.5)';for(let i=0;i<256;i+=8){x.fillRect(9,i,4,3);x.fillRect(243,i,4,3)}
+  const map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;map.anisotropy=8
   return map
 }
 
@@ -85,10 +109,11 @@ function skin(spec,fine){
  */
 export function buildAirship(id,fine=true){
   const spec=airships[id],[L,D,nose,tail,n]=spec.hull,R=D/2,group=new T.Group(),props=[],owned=[],own=o=>{owned.push(o);return o}
-  const add=(g,m,x=0,y=0,z=0,parent=group)=>{const mesh=new T.Mesh(own(g),m);mesh.position.set(x,y,z);mesh.castShadow=mesh.receiveShadow=true;parent.add(mesh);return mesh}
-  const plain=(color,roughness=.7,metalness=0)=>own(new T.MeshStandardMaterial({color,roughness,metalness}))
-  const dim=spec.under?'#c4c4c4':'#b2b2b2',shade=c=>new T.Color(c).multiply(new T.Color(dim)),metal=n<64&&L>190&&!spec.under,cover=own(new T.MeshStandardMaterial({map:own(skin(spec,fine)),color:dim,roughness:metal?.5:.78,metalness:metal?.18:0}))
-  const flat=plain(shade(spec.under||spec.colour),.75),fin=plain(shade(spec.pale?'#5a5954':spec.colour),.75),frame=plain('#8d8a80',.6,.3),dark=plain('#2a2c30',.5),glass=plain('#26333d',.15,.3),wood=plain('#6d4a2b',.55),car=plain(spec.under?'#77746a':'#a9a69a',.6)
+  const dim=spec.under?'#c4c4c4':'#b2b2b2',shade=(c,f=1)=>'#'+new T.Color(c).multiply(new T.Color(dim)).multiplyScalar(f).getHexString(),metal=n<64&&L>190&&!spec.under,cover=own(new T.MeshStandardMaterial({map:own(skin(spec,fine)),color:dim,roughness:metal?.5:.78,metalness:metal?.18:0}))
+  if(fine&&n<64){cover.bumpMap=own(relief());cover.bumpMap.repeat.set(Math.max(10,Math.round(L/(L>190?10:8))),n);cover.bumpScale=1.6}
+  // Half the breadth of the hull at x metres behind the nose, and a place on its flat sides
+  const breadth=x=>girth(spec,Math.min(1,Math.max(0,x/L)))*R,rim=(x,deg,off=0)=>{const q=Math.PI-deg*rad,part=2*Math.PI/n,a=((q%part)+part)%part-part/2,r=breadth(x)*Math.cos(part/2)/Math.cos(a)+off;return [x,Math.cos(q)*r,Math.sin(q)*r]}
+  const body=spec.under||spec.colour,fin=spec.pale?'#5a5954':spec.colour,k=airshipKit({L,group,props,own,fine,rim,more:{cover:[shade(body),0],fin:[shade(fin),0],seam:[shade(fin,.76),0],car:[spec.under?'#77746a':'#a9a69a',0]}})
   // The hull: flat between the lengthwise girders, smooth along them
   {
     const steps=fine?96:48,at=[],normal=[],uv=[],index=[],xs=Array.from({length:steps+1},(_,i)=>{const t=i/steps;return .5-.5*Math.cos(Math.PI*t)})
@@ -98,7 +123,7 @@ export function buildAirship(id,fine=true){
       for(let s=0;s<=steps;s++){
         const x=xs[s],r=wide(x),e=.002,slope=(wide(Math.min(1,x+e))-wide(Math.max(0,x-e)))/(L*(Math.min(1,x+e)-Math.max(0,x-e)))
         for(const q of a){
-          const w=round?q:mid,m=new V(slope,Math.cos(w),Math.sin(w)).normalize()
+          const w=round?q:mid,m=new T.Vector3(slope,Math.cos(w),Math.sin(w)).normalize()
           at.push(L/2-x*L,Math.cos(q)*r,Math.sin(q)*r);normal.push(m.x,m.y,m.z);uv.push(1-x,1-q/2/Math.PI)
         }
         if(s<steps){const k=(i*(steps+1)+s)*2;index.push(k,k+2,k+1,k+1,k+2,k+3)}
@@ -106,72 +131,38 @@ export function buildAirship(id,fine=true){
     }
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.Float32BufferAttribute(at,3));g.setAttribute('normal',new T.Float32BufferAttribute(normal,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(index)
-    add(g,cover)
+    const mesh=new T.Mesh(own(g),cover);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh)
   }
-  /** Point outside the hull: share behind the nose, degrees from the keel towards starboard, metres from the hull. */
-  const spot=(x,deg,off)=>{const r=girth(spec,x)*R+off;return new V(L/2-x*L,-Math.cos(deg*rad)*r,Math.sin(deg*rad)*r)}
-  const bar=(a,b,thick=.09,m=frame)=>{const d=b.clone().sub(a),mesh=add(new T.CylinderGeometry(thick,thick,d.length(),5),m);mesh.position.copy(a).addScaledVector(d,.5);mesh.quaternion.setFromUnitVectors(new V(0,1,0),d.normalize());return mesh}
-  function propeller(p,r,blades){
-    const wheel=new T.Group(),blade=new T.BoxGeometry(.08,r,r*.17).translate(0,r/2,0)
-    for(let i=0;i<blades;i++){const b=add(blade.clone(),wood,0,0,0,wheel);b.rotation.set(i/blades*2*Math.PI,.35,0)}
-    blade.dispose()
-    add(new T.SphereGeometry(r*.13,10,8),dark,0,0,0,wheel)
-    wheel.position.copy(p);group.add(wheel);props.push(wheel)
+  if(spec.walk)lattice(k,{from:spec.walk[0]*L,to:spec.walk[1]*L,y:-R-spec.walk[2]})
+  else if(spec.keel)keel(k,{from:.12*L,to:.88*L,deep:spec.keel})
+  if(spec.cabin)saloon(k,{x:(spec.cabin[0]+spec.cabin[1])/2*L,l:(spec.cabin[1]-spec.cabin[0])*L})
+  // Cars, each with the propellers that its engines drive
+  const war=Array.isArray(spec.fins)&&!spec.battens&&!!spec.cross,beside=(spec.props||[]).filter(p=>p[1]),below=(spec.props||[]).filter(p=>!p[1])
+  let bow
+  for(const [i,[kind,x,deg,l,w,h,gap]] of spec.cars.entries()){
+    const place={x:x*L,deg,l,w,h,gap}
+    if(kind==='engine')cars.pod(k,{...place,prop:spec.stern?1.3:Math.min(3.2,R*.19+.2),blades:spec.four?4:spec.stern?3:2,pull:spec.pull||spec.stern,big:!!spec.thick&&!spec.stern,small:spec.stern})
+    else if(kind==='cabin'||kind==='bridge'&&spec.battens)bow=[cars.cabin(k,{...place,bridge:kind==='bridge',modern:spec.stern,rooms:spec.stern||kind==='bridge'?0:spec.rooms||5}),place]
+    else if(kind==='bridge'||war)cars.warCar(k,{...place,bridge:kind==='bridge',pusher:below.some(p=>Math.abs(p[0]-x)<.06),guns:spec.guns})
+    else cars.boat(k,{...place,front:i===0||spec.cars[i-1][0]==='bridge',cylinders:L<137?4:6,motors:Math.max(1,beside.filter(p=>Math.abs(p[0]-x)<.06).length)})
   }
-  // The keel below the early ships
-  if(spec.keel){
-    const from=.12,to=.88,y=-R,shape=new T.Shape([new T.Vector2(-1.5,.6),new T.Vector2(1.5,.6),new T.Vector2(0,-spec.keel)]),long=(to-from)*L
-    if(!spec.walk)add(new T.ExtrudeGeometry(shape,{depth:long,bevelEnabled:false}).rotateY(-Math.PI/2),flat,L/2-from*L,y,0)
+  for(const [x,deg,off,r,blades] of beside){
+    const [,cx,,l,,h,gap]=spec.cars.toSorted((a,b)=>Math.abs(a[1]-x)-Math.abs(b[1]-x))[0]
+    outrigger(k,{x:x*L,deg,off,r,blades,wood:blades===2,from:[Math.min(cx*L+l*.3,Math.max(cx*L-l*.3,x*L+.2)),-breadth(cx*L)-gap-h*.35,.45]})
   }
-  if(spec.walk){
-    const [a,b,down]=spec.walk
-    for(const z of [-.5,.5])bar(new V(L/2-a*L,-R-down,z),new V(L/2-b*L,-R-down,z),.1)
-    add(new T.BoxGeometry(1.4,.7,.8),dark,L*(.5-(a+b)/2),-R-down-.8,0)
+  for(const [x,,off,r,blades] of below)k.pair(x*L,-breadth(x*L)-off,r,blades)
+  if(spec.fins==='box'){const [a,b,wide,many]=spec.box;boxes(k,{from:a*L,to:b*L,wide,many,R})}
+  else if(spec.fins){
+    const [a,b,high,tip]=spec.fins
+    cross(k,{front:a*L,back:b*L,high,tip,angles:spec.three?[0,125,-125]:[0,90,180,270],thick:spec.thick||.55,wires:!spec.thick,tabs:!!spec.battens})
+    if(spec.stern)k.pair(L+.5,0,1.1,3)
   }
-  if(spec.cabin){
-    const [a,b]=spec.cabin,long=(b-a)*L,x=L*(.5-(a+b)/2)
-    add(new T.BoxGeometry(long,2.6,2.6),flat,x,-R-1.1,0)
-    const panes=Math.round(long/2.2);for(let i=0;i<panes;i++)for(const s of [1,-1])add(new T.BoxGeometry(1.35,1,.08),glass,x-long/2+(i+.5)*long/panes,-R-1,s*1.31)
-  }
-  const hung=(kind,x,deg,l,w,h,gap)=>{
-    const p=spot(x,deg,gap+h/2),holder=new T.Group();holder.position.copy(p);group.add(holder)
-    const closed=kind!=='car',body=new T.SphereGeometry(1,24,16),q=body.attributes.position
-    // A boat with round ends and flat sides
-    for(let i=0;i<q.count;i++){const f=v=>Math.sign(v)*Math.abs(v)**(kind==='engine'?.72:.5);let y=f(q.getY(i));if(!closed)y=Math.min(y,.35);q.setXYZ(i,Math.sign(q.getX(i))*Math.abs(q.getX(i))**(kind==='cabin'?.42:.7)*l/2,y*h/2,f(q.getZ(i))*w/2*(y<0?1-.25*y*y:1))}
-    body.computeVertexNormals()
-    add(body,kind==='cabin'||spec.four||L>190&&!spec.under?flat:car,0,0,0,holder)
-    const row=(from,to,y,many)=>{for(let i=0;i<many;i++)for(const s of [1,-1])add(new T.BoxGeometry((to-from)*l/many*.72,h*.3,.1),glass,((from+to)/2-(from+(i+.5)*(to-from)/many))*-l,y*h,s*w*.495,holder)}
-    if(kind==='bridge')row(.05,.42,.12,4)
-    if(kind==='cabin'){row(-.4,.24,.05,Math.round(l/3));row(.28,.46,.08,3);add(new T.BoxGeometry(.12,h*.34,w*.8),glass,l*.497,h*.08,0,holder)}
-    if(kind==='bridge')add(new T.BoxGeometry(.12,h*.32,w*.7),glass,l*.492,h*.1,0,holder)
-    if(kind==='car')for(const s of [-1,1])for(const e of [-.25,.25])add(new T.BoxGeometry(1.4,.9,.7),dark,e*l,h*.28,s*.35,holder)
-    if(kind==='engine'){const r=spec.stern?1.3:Math.min(3.2,R*.19+.2),front=spec.pull?1:-1;propeller(p.clone().add(new V(front*(l/2+.25),0,0)),r,spec.four?4:spec.stern?3:2)}
-    if(gap>.3)for(const e of [-.32,.32])for(const s of [-1,1]){const foot=p.clone().add(new V(e*l,h*.2,s*w*.4)),top=spot(x-e*l/L,deg+s*Math.min(16,60/R*2),-.1);bar(foot,top)}
-  }
-  for(const [kind,...rest] of spec.cars)hung(kind,...rest)
-  for(const [x,deg,off,r,blades] of spec.props||[])for(const s of deg?[1,-1]:[1]){
-    const p=spot(x,deg*s,off);propeller(p,r,blades)
-    if(deg)for(const e of [-1,1])bar(p.clone().add(new V(.2,0,0)),spot(x-e*1.6/L,deg*s-6*e,-.1))
-  }
-  // Fins
-  const sheet=(points,thick,m=fin)=>add(new T.ExtrudeGeometry(new T.Shape(points.map(p=>new T.Vector2(...p))),{depth:thick,bevelEnabled:true,bevelThickness:thick*.35,bevelSize:thick*.35,bevelSegments:1}).translate(0,0,-thick/2),m)
-  if(spec.fins==='box'){
-    const [a,b,wide,many]=spec.box,x=L*(.5-(a+b)/2),chord=(b-a)*L,y0=girth(spec,a)*R*.1
-    // Shelves on both sides and rudders between them
-    for(const s of [1,-1]){
-      for(let i=0;i<many;i++)add(new T.BoxGeometry(chord*.55,.16,wide),fin,x-chord*.1,y0+(i-(many-1)/2)*1.7,s*(R*.62+wide/2))
-      for(const e of [.15,.55,.95])add(new T.BoxGeometry(chord*.4,(many-1)*1.7+.4,.14),fin,x-chord*.28,y0,s*(R*.62+wide*e))
-    }
-    for(const up of [1,-1]){const m=sheet([[L*(.5-a+.02),R*.75],[L*(.5-b),R*.2],[L*(.5-b),R*1.22],[L*(.5-a-.04),R*1.22]],.18);if(up<0)m.scale.y=-1}
-  }else if(spec.fins){
-    const [a,b,high,tip]=spec.fins,front=L*(.5-a),back=L*(.5-b),low=x=>girth(spec,.5-x/L)*R-.4,many=spec.three?[0,125,-125]:[0,90,180,270],thick=Math.max(.35,L/420)
-    const top=low((front+back)/2)+high,long=front-back,edge=Array.from({length:7},(_,i)=>{const x=back+long*i/6;return [x,low(x)]})
-    for(const deg of many){const m=sheet([...edge,[front-long*.3,low(front-long*.3)+high*.72],[back+long*tip,top],[back-long*.06,top],[back-long*.12,low(back)+high*.3]],thick);m.rotation.x=deg*rad
-      // The gap in front of the rudder
-      const gap=add(new T.BoxGeometry(.18,high*.92,thick*1.9),dark,back+long*.13,low(back+long*.13)+high*.5,0);const pivot=new T.Group();group.add(pivot);pivot.add(gap);pivot.rotation.x=deg*rad}
-    if(spec.stern)propeller(new V(-L/2-.5,0,0),1.1,3)
-  }
-  if(spec.rudder)for(const s of [1,-1])for(const x of [.045,.955])add(new T.BoxGeometry(2.4,1.7,.1),fin,L*(.5-x),R*.75,s*R*.8)
+  // The first ship had only small rudders, two at the bow and two at the stern.
+  if(spec.rudder)vanes(k,[.045*L,.955*L])
+  const wheels=[]
+  if(bow&&spec.battens){const [{low},c]=bow;wheels.push([c.x+(spec.stern?-c.l*.1:0),low-(spec.stern?.75:1),0,spec.stern?.42:.62]);if(spec.four){const x=(spec.fins[0]+spec.fins[1])/2*L;wheels.push([x,-breadth(x)-spec.fins[2]-.5,0,.62])}}
+  fittings(k,{R,L,D,guns:spec.guns,tail:L>190,spindle:!!spec.battens,battens:spec.battens,vents:L>115&&n<64&&Array.isArray(spec.fins),lamps:!!spec.thick,decks:spec.decks,wheels})
+  k.finish()
   const box=new T.Box3().setFromObject(group),span=box.max.z-box.min.z
   return {group,props,length:L,span,belly:-R*girth(spec,.5)-(spec.keel&&!spec.walk?spec.keel:0),box,dispose(){for(const o of owned)o.dispose()}}
 }

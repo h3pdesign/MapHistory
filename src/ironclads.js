@@ -20,6 +20,15 @@ function sheet({vertex,index},nu,nv,at,uv){
 /** A flag staff or pole with a small truck on top. */
 const staff=(kit,x,y,high,r=.06)=>kit.using({kind:0,colour:wood},()=>{kit.spar([x,y,0],[x,y+high,0],r,r*.6);kit.spar([x,y+high,0],[x,y+high+.12,0],r*1.6,r*1.6)})
 
+/** Men on deck as a measure, only on the model of the ships register: [x, height of the deck, z]. */
+const crew=(kit,places)=>places.forEach(([x,y,z],i)=>{
+  const {using,tube}=kit,coat=i%4===3?[.05,.052,.06]:[.026,.036,.075]
+  using({kind:0,colour:coat},()=>{for(const s of [1,-1])tube(x,z+s*.09,.075,.085,y,y+.82,{n:6,lid:false});tube(x,z,.13,.2,y+.78,y+1.45,{n:8,taper:.85});for(const s of [1,-1])kit.spar([x,y+1.38,z+s*.2],[x+.12,y+.85,z+s*.27],.055,.045,5)})
+  using({kind:0,colour:[.52,.3,.2]},()=>tube(x,z,.095,.095,y+1.45,y+1.7,{n:8}));using({kind:0,colour:i%4===3?[.03,.034,.05]:[.5,.48,.42]},()=>tube(x,z,.13,.13,y+1.65,y+1.76,{n:8}))
+})
+/** Posts with two ropes along places [x,y,z]. */
+const lifeline=(kit,places,high=1)=>places.forEach((p,i)=>{kit.using({kind:0,colour:[.06,.06,.062]},()=>kit.spar(p,[p[0],p[1]+high,p[2]],.028,.02,5));const q=places[i+1];if(q)for(const k of [.5,1])kit.line([p[0],p[1]+high*k,p[2]],[q[0],q[1]+high*k,q[2]],[.2,.18,.14])})
+
 function monitor(kit,c,detail){
   const {using,box,tube,ring,face,spar,line,prism}=kit,{L,B}=c,n=[14,30,60,84][detail]
   const half=x=>{const k=Math.max(0,(Math.abs(2*x/L)-.22)/.78);return B/2*(1-k**2.05)},height=.46
@@ -73,6 +82,17 @@ function monitor(kit,c,detail){
     using({colour:[.2,.24,.24]},()=>{for(const x of [12.4,14.6,21.2])for(const z of [1.7,-1.7])if(Math.abs(z)<half(x)-.5)tube(x,z,.17,.17,height+.08,height+.14,{n:10})})
     for(const z of [1.1,-1.1])for(let k=-4;k<5;k++)box(-13.2+k*.2,height+.24,z,.08,.05,1.4)
   })
+  if(detail>2){
+    // Bolts of the turret plates, the awning over it, life lines, anchor chain, a boat on deck and the men
+    using({mount:[0,0,0,Math.PI]},()=>{using({kind:0,colour:[.05,.05,.052]},()=>{for(let i=0;i<40;i++){const a=(i+.5)/40*TAU;for(const y of [.2,.95,1.75,2.5])spar([R*Math.cos(a),y0+y,R*Math.sin(a)],[(R+.045)*Math.cos(a),y0+y,(R+.045)*Math.sin(a)],.05,.035,5)}})
+      const edge=Array.from({length:17},(_,i)=>[(R-.1)*Math.cos(i/16*TAU),y0+H,(R-.1)*Math.sin(i/16*TAU)]);lifeline(kit,edge,1.05);crew(kit,[[1.2,y0+H,1.1],[-1.6,y0+H,-1.4]])
+      using({kind:4,colour:dark},()=>{for(const s of [1,-1])spar([-R-.03,y0+.2,s*.3],[-R-.03,y0+H,s*.3],.03,.03,5);for(let k=1;k<8;k++)spar([-R-.03,y0+k*.33,-.3],[-R-.03,y0+k*.33,.3],.02,.02,5)})})
+    for(const s of [1,-1])for(const [a,b] of [[-23,-5],[5,16]])lifeline(kit,Array.from({length:Math.round((b-a)/2.2)+1},(_,i)=>{const x=a+i*2.2;return [x,height,s*(half(x)-.35)]}))
+    using({kind:4,colour:dark},()=>{for(let x=20.2;x<22;x+=.22)spar([x,height+.12,.1],[x+.16,height+.13,-.02],.06,.06,5)})
+    using({kind:5,colour:[.36,.35,.32]},()=>{const bx=-9.4,bz=3.4;sheet(kit,16,8,(u,v)=>{const a=(v-.5)*Math.PI,w=Math.sin(Math.PI*Math.min(1,.05+u*.97))**.6;return [bx+(u-.5)*6.4,height+.95-Math.cos(a)*.72*w,bz+Math.sin(a)*.85*w]})})
+    using({kind:0,colour:wood},()=>{for(const d of [1.7,-1.7])box(-9.4+d,height+.08,3.4,.16,.4,1.3);for(const d of [-1.8,-.6,.6,1.8])box(-9.4+d,height+.72,3.4,.22,.05,1.3)})
+    crew(kit,[[8.4,height+.1,2.6],[10.4,height+.1,-2.2],[14.2,height+.1,1.8],[-6.4,height+.1,2],[-11.6,height+.1,-2.8],[-16.2,height+.1,1.9],[21,height+.1,-1]])
+  }
   staff(kit,24.6,height,2.2,.045);staff(kit,-24.9,height,4.3)
 }
 
@@ -137,6 +157,11 @@ function virginia(kit,c,detail){
     using({kind:5,colour:[.36,.34,.3]},()=>sheet(kit,12,6,(u,v)=>{const a=(v-.5)*Math.PI,w=Math.sin(Math.PI*Math.min(1,.06+u*.98))**.6;return [bx+(u-.5)*8.4,by+.9-Math.cos(a)*.85*w,bz+Math.sin(a)*1.05*w]}))
     for(const dx of [3,-3]){spar([bx+dx,2.1,z*4.6],[bx+dx,4.3,z*5.1],.09,.08,5);spar([bx+dx,4.3,z*5.1],[bx+dx,4.5,z*6.3],.08,.06,5);line([bx+dx,4.5,z*6.3],[bx+dx,by+.7,z*6.3],[.1,.09,.07])}
     using({kind:4,colour:dark},()=>{spar([31.5,.35,z*3.3],[28.7,.35,z*3.7],.13,.13,5);spar([31.6,.35,z*2.5],[31.3,.35,z*4.2],.12,.12,5)})
+  }
+  if(detail>2){
+    using({kind:0,colour:[.045,.04,.036]},()=>{for(let q=0;q<4;q++)for(let i=0,m=q%2?16:44;i<m;i++)for(const v of [.3,.52,.74,.94]){const p=spot((q+(i+.5)/m)/4,v),o=spot((q+(i+.5)/m)/4,v-.05);spar(p,[p[0]+(o[0]-p[0])*.25,p[1]+.05,p[2]+(o[2]-p[2])*.25],.05,.04,4)}})
+    using({kind:4,colour:[.09,.08,.07]},()=>{for(const x of [fx-3.4,fx+4,2.6])for(const z of [1.5]){tube(x,z,.2,.2,y1,y1+1.9,{lid:false});tube(x+.12,z,.34,.34,y1+1.9,y1+2.15)}})
+    crew(kit,[[8,y1+.05,.9],[3.6,y1+.05,-1.1],[-3.5,y1+.05,1.2],[-9.5,y1+.05,-.8],[-15,y1+.05,1],[13,y1+.05,-.9]])
   }
   staff(kit,c.points.staff[0],y1,c.points.staff[1]-y1,.09);staff(kit,cx+reach-3.4,y1,4.6,.06)
 }
@@ -206,6 +231,7 @@ function steamer(kit,c,detail){
   }
   staff(kit,c.points.staff[0],deckAt(-.48),c.points.staff[1]-deckAt(-.48))
   if(!detail)return
+  if(detail>2)crew(kit,[.4,.33,.21,.14,-.17,-.24,-.31,-.38].map((s,i)=>[s*L,deckAt(s),(i%2?1:-1)*(half(s,h)-1.1-(i%3)*.4)]))
   // Boats on davits
   for(const [s,z] of c.boats||[]){
     const x=s*L,w=z*(B/2+.9),y=h+1.2+lift(s)
