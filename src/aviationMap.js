@@ -32,10 +32,10 @@ export const nameOf=(thing,german=language==='de')=>german&&thing.german||thing.
 
 let desk,arrive
 const arrived=new Promise(done=>{arrive=done})
-/** Opens the overview once the map stands: 'aircraft', 'pioneers', 'airlines', 'makers' or the id of an aircraft, person, maker or airline. */
-export async function openAviation(start){
-  await Promise.race([arrived,new Promise(done=>setTimeout(done,20000))])
-  return desk?.overview(start)
+/** Opens the overview: 'aircraft', 'pioneers', 'airlines', 'makers' or the id of an aircraft, person, maker or airline. It needs no map. toMap() brings that once the overview leads to it. */
+export async function openAviation(root,start,toMap){
+  const {openAviationOverview}=await import('./aviationOverview.js')
+  return openAviationOverview(root,{visit:async firm=>{await toMap();await arrived;return desk.visit(firm)}},start)
 }
 const map=islandMap({file:'aviation/map',groups,periods,places,wide:60,mended:false,alone:true,routes:'aviation',
   pages:id=>[nameOf(craftOf(id)||firmOf(id)),pageLink(id)],note:count=>[
@@ -55,15 +55,12 @@ export const aviationMap=draw=>{
         return all.find(s=>wanted.includes(kinds[s[0]][0]))||all[0]
       }
       desk={
-        async overview(start){
-          const {openAviationOverview}=await import('./aviationOverview.js')
-          return openAviationOverview(document.getElementById('atlas'),{visit:async firm=>{
-            const place=await home(firm)
-            if(!place)return
-            api.setYears(...firm.span)
-            api.camera(place[5],place[6],14)
-            draw()
-          }},start)
+        async visit(firm){
+          const place=await home(firm)
+          if(!place)return
+          api.setYears(...firm.span)
+          api.camera(place[5],place[6],14)
+          draw()
         }
       }
       arrive()
