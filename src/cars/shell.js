@@ -33,7 +33,7 @@ export function shell(lines,{creases=[]}={}){
   const runs=lines.map(keys=>{
     const u=keys.map(time),rows=keys.map(k=>k.slice(0,3)),n=u.length
     // Two keys from the other side at each end
-    if(Math.abs(rows[0][2])<1e-6&&rows.some(r=>r[2]))for(const i of [1,3]){u.unshift(2*u[i-1]-u[2*i-1]);rows.unshift(turn(rows[2*i-1]))}
+    if(Math.abs(rows[0][2])<1e-6&&rows.some(r=>r[2]))for(const i of [1,2]){u.unshift(2*u[i-1]-u[2*i-1]);rows.unshift(turn(rows[2*i-1]))}
     if(Math.abs(rows.at(-1)[2])<1e-6&&rows.some(r=>r[2])){const e=u.length-1;for(const i of [1,2]){u.push(2*u[e]-u[e-i]);rows.push(turn(rows[e-i]))}}
     if(n===1)return ()=>rows[0]
     return spline(u,rows)
@@ -117,18 +117,14 @@ export function coach(kit){
         const lo=s.cuts[c],hi=s.cuts[c+1],clamp=v=>Math.min(hi,Math.max(lo,v)),ends=own.map(t=>[clamp(edges[i](t)),clamp(edges[i+1](t))]),most=Math.max(...ends.map(([a,b])=>b-a))
         if(most<1e-3)continue
         const rows=Math.max(1,Math.ceil(most*dense))
-        // Beside another number of rows the edge follows the curve closely, so that no gap opens.
-        for(const j of [0,own.length-1])if(breaks.length>2&&ends[j][1]-ends[j][0]>1e-5)for(let k=0;k<rows;k++){
-          const from=p.length/3
-          for(let i=0;i<=4;i++){const v=ends[j][0]+(ends[j][1]-ends[j][0])*(k+i/4)/rows,q=s.at(own[j],v,c),m=s.normal(own[j],v,c);p.push(...q.map((x,a)=>x+m[a]*off));n.push(...m)}
-          for(let i=1;i<4;i++)index.push(from,from+i,from+i+1)
-        }
+        // Each piece reaches a little under its neighbour, which may have another number of rows, so that no gap opens.
+        const under=[...own],reach=[...ends];if(z)under.unshift(own[0]-.003),reach.unshift(ends[0]);if(z<breaks.length-2)under.push(own.at(-1)+.003),reach.push(ends.at(-1))
         const start=p.length/3
-        own.forEach((t,j)=>{for(let k=0;k<=rows;k++){const v=ends[j][0]+(ends[j][1]-ends[j][0])*k/rows,q=s.at(t,v,c),m=s.normal(t,v,c);p.push(...q.map((x,a)=>x+m[a]*off));n.push(...m)}})
-        for(let j=0;j<own.length-1;j++)for(let k=0;k<rows;k++){
+        under.forEach((t,j)=>{for(let k=0;k<=rows;k++){const v=reach[j][0]+(reach[j][1]-reach[j][0])*k/rows,q=s.at(t,v,c),m=s.normal(t,v,c);p.push(...q.map((x,a)=>x+m[a]*off));n.push(...m)}})
+        for(let j=0;j<under.length-1;j++)for(let k=0;k<rows;k++){
           const a=start+j*(rows+1)+k,b=a+1,d=a+rows+1,e=d+1
-          if(ends[j][1]-ends[j][0]>1e-5)index.push(a,d,b)
-          if(ends[j+1][1]-ends[j+1][0]>1e-5)index.push(b,d,e)
+          if(reach[j][1]-reach[j][0]>1e-5)index.push(a,d,b)
+          if(reach[j+1][1]-reach[j+1][0]>1e-5)index.push(b,d,e)
         }
       }
     }

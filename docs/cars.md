@@ -1,6 +1,6 @@
 # Famous cars
 
-`#ships?part=cars` shows ten famous cars as models to turn, with facts, sources and the sound of the engine: Benz Patent-Motorwagen, Ford Model T, Bugatti Type 35, Volkswagen Beetle, Mercedes-Benz 300 SL, Citroën DS 19, Cadillac Eldorado Biarritz, Mini, Jaguar E-Type and Porsche 911. The address of one is `#ships?ship=car-` and its id, such as `#ships?ship=car-etype`.
+`#ships?part=cars` shows sixteen famous cars as models to turn, with facts, sources and the sound of the engine: Benz Patent-Motorwagen, Rolls-Royce Silver Ghost, Ford Model T, Bugatti Type 35, Volkswagen Beetle, Mercedes-Benz 300 SL, Citroën DS 19, Cadillac Eldorado Biarritz, Mini, Jaguar E-Type, Porsche 911, Citroën 2CV, VW Bus Samba, Ferrari 250 GTO, Ford Mustang and Trabant 601. The address of one is `#ships?ship=car-` and its id, such as `#ships?ship=car-etype`.
 
 | File | What it holds |
 | --- | --- |
@@ -24,6 +24,8 @@
 - Wheelbase, track and wheels follow published figures. The lines of the body were read by eye from photographs from the side, front and rear, so single measures can be off by about three per cent. The Eldorado is 14 cm too long.
 - The Benz has a length of 2.70 m in its source, which does not fit the wheelbase and wheels given there. The model is 2.42 m long, as the photographs show.
 - Mirrors stand out beyond the width of the body. Underside and small parts inside are simplified, colours are examples.
+- The length and width of the Silver Ghost are read from photographs; the sources give only its wheelbase.
+- The designers of the 2CV and the turns at full power of the six cars added second are general knowledge.
 - Turns of the engines at idle are general knowledge, as are the colours of racing cars and the output of 34 hp for the Beetle in the early 1960s with the top speed of the 30 hp car.
 - Names of makers only say which car is meant. Badges are no larger than on the car.
 - The cars are not on Apple TV yet.
