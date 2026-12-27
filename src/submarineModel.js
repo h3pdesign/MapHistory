@@ -155,7 +155,7 @@ craft.sub=(kit,c,detail)=>{
       for(let i=1;i<loop.length;i++){const a=loop[i-1],b=loop[i];using({kind:5,colour:[.2,.2,.18]},()=>face([a,b,[b[0],y+h,b[2]],[a[0],y+h,a[2]]],null,[a[0]+b[0]-2*X(p)+l,0,a[2]+b[2]]))}
       fit.railing(loop.filter((_,i)=>i%3===0),{heights:[h*.5,h+.03],step:1.2})}
     start('funnel')
-    for(const [p,r,y0,y1] of [c.funnel,c.second].filter(Boolean)){const x=X(p);steel(()=>{turned([x,y0-.2,0],[x,y1,0],[[0,r*1.25],[.06,r*1.2],[.08,r],[.985,r*.92],[1,r]],18);ball([x,y0+.05,0],r*1.4,12);for(const s of [1,-1])line([x,y1-.6,0],[x-1.6,y0,s*1])},shade(.8));using({colour:blackTone},()=>turned([x,y1-.01,0],[x,y1+.005,0],[[0,r*.85],[1,.01]],16))}
+    for(const [p,r,y0,y1] of [c.funnel,c.second].filter(Boolean)){const x=X(p);startFunnel(x,y1,0,r);steel(()=>{turned([x,y0-.2,0],[x,y1,0],[[0,r*1.25],[.06,r*1.2],[.08,r],[.985,r*.92],[1,r]],18);ball([x,y0+.05,0],r*1.4,12);for(const s of [1,-1])line([x,y1-.6,0],[x-1.6,y0,s*1])},shade(.8));using({colour:blackTone},()=>turned([x,y1-.01,0],[x,y1+.005,0],[[0,r*.85],[1,.01]],16))}
     start('mast')
     if(c.mastsDown)steel(()=>{for(const [a,b] of [[.16,.42],[.72,.93]])turned([X(a),top(a)+.2,-.55],[X(b),top(b)+.2,-.3],[[0,.09],[1,.05]],8)},rail)
     for(const [p,h] of c.tallMasts||[])steel(()=>{const x=X(p),f=top(p);turned([x,f-.1,0],[x,h,0],[[0,.13],[.5,.1],[.51,.075],[1,.035]],10);box(x,f,0,.5,.12,.4,.06)},rail)
