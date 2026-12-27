@@ -58,6 +58,16 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - Castles on a hill in a valley: `inValley(town,{river:HEIGHT},{…})` in `src/castles/valley.js` instead of `surveyed({…})` adds the river, the town below, woods and vineyards. The data come from `python3 scripts/castle_town.py ID FOLDER --valley --floors 2.6 --reach 1000`. All castles of the Rhine use it.
 - `fade:[from,to]` in a castle dissolves town and ground into the haze between these distances in metres, so that no edge shows. Castles without it look as before. The Apple TV app does not have it yet.
 
+## Light and air
+
+`src/daylight.js` holds the light of morning, day, evening and night for every castle: sun, sky, haze and mist, clouds and stars. `src/castles/view.js` paints with it, so a castle needs nothing for it.
+
+- `sun`, `air` and `haze` of a castle count by day, and the sun of a sight does too. In the morning and in the evening the sun takes, of the bearings it has in the course of the year, the one that falls most across the view `home`, and it stands above the hills around.
+- Glass (`GLASS`, `FACADE`) mirrors the sky and shines at dusk and at night. So draw windows with these kinds, not with dark paint. Dark openings (`DARK`) stay dark.
+- At night lamps light the walls inside `field` from the ground up.
+- Water (`WATER`, `sea`) mirrors the castle: the largest level surface of it is drawn a second time from below. Phones only mirror the sky.
+- Everything added to the paint after the light (`shine`, `glowing`) is not on Apple TV yet. There `glaze` mixes in a fixed colour.
+
 ## Apple TV
 
 The Apple TV app builds the castles with this same code (`src/tv/castles.js`), so a new castle comes along by itself. Its Metal shader is made from the paint in `src/castles/view.js` by `scripts/tv-castles.mjs`; the build stops if it meets shader code it does not know. Light, sky, sea and cuts are written by hand in `TV/Castle.metal.in` and `TV/CastleView.swift` and must follow changes to them in `view.js`.

@@ -225,13 +225,14 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove}={}){
   /** How high the hills stand in a direction, in degrees. A low sun has to come over them. */
   const hills=from=>Math.max(...[1.6,2.2,3,4,5,6.5].map(k=>Math.atan2(ground(c[0]+Math.sin(from*rad)*reach*k,c[1]-Math.cos(from*rad)*reach*k)-foot,reach*k)/rad))
   let time='day',given=null
+  const dim={value:1}
   function setTime(id,own=given){
     const day=id==='day',now=daylight(id,{from:castle.home[1],usual:own||usual,hills})
     time=id;given=own
     way.set(...now.way);sun.position.set(c[0],0,c[1]).addScaledVector(way,900);sun.color.set(now.sun);sun.intensity=now.strong
     around_.color.set(now.sky);around_.groundColor.set(now.earth);around_.intensity=now.fill
     for(const [n,colour] of [['uHigh',day&&castle.air?.[0]||now.high],['uLow',day&&castle.air?.[1]||now.low],['uGlow',now.glow],['uCloud',now.cloud],['uCloudShade',now.cloudShade]])colours[n].value.set(colour)
-    light.uStars.value=now.stars;uniforms.uLamps.value=now.lit;uniforms.uHaze.value.set((castle.haze||.000115)*1.5*now.haze,now.mist*.0007,valley)
+    light.uStars.value=now.stars;uniforms.uLamps.value=now.lit;dim.value=1-now.lit*.8;uniforms.uHaze.value.set((castle.haze||.000115)*1.5*now.haze,now.mist*.0007,valley)
     dirty=true
   }
   /** The sun of a sight, [bearing, height], or none. It counts by day. */
@@ -261,7 +262,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
   const tally=(geometry,order,room)=>[room?back:back7,room?front:front7].map(m=>{const mesh=new T.Mesh(geometry,m);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);return mesh})
   const sheet=new T.PlaneGeometry(60000,60000);own(sheet)
   const fill=(order,func,ref,mask,colour)=>{
-    const material=own(colour?new T.ShaderMaterial({side:T.DoubleSide,depthTest:false,uniforms:{ink:{value:new T.Color(colour[0])},line:{value:new T.Color(colour[1])},across:{value:new T.Vector3(0,0,1)}},vertexShader:'varying vec3 v;void main(){vec4 p=modelMatrix*vec4(position,1.);v=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`varying vec3 v;uniform vec3 ink,line,across;${noise}void main(){vec2 p=vec2(dot(v,across),v.y);float w=fwidth(p.x+p.y),f=abs(fract((p.x+p.y)/${colour[2]})-.5)*${colour[2]},k=1.-smoothstep(.05,.05+w*1.4,f);k*=min(1.,.16/max(w,.02));vec3 c=ink*(.86+.28*cloud(p*.7));${colour[3]||''}gl_FragColor=vec4(mix(c,line,k*.5),1.);
+    const material=own(colour?new T.ShaderMaterial({side:T.DoubleSide,depthTest:false,uniforms:{ink:{value:new T.Color(colour[0])},line:{value:new T.Color(colour[1])},across:{value:new T.Vector3(0,0,1)},dim},vertexShader:'varying vec3 v;void main(){vec4 p=modelMatrix*vec4(position,1.);v=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:`varying vec3 v;uniform vec3 ink,line,across;uniform float dim;${noise}void main(){vec2 p=vec2(dot(v,across),v.y);float w=fwidth(p.x+p.y),f=abs(fract((p.x+p.y)/${colour[2]})-.5)*${colour[2]},k=1.-smoothstep(.05,.05+w*1.4,f);k*=min(1.,.16/max(w,.02));vec3 c=ink*(.86+.28*cloud(p*.7));${colour[3]||''}gl_FragColor=vec4(mix(c,line,k*.5)*dim,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`}):new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,depthTest:false,side:T.DoubleSide}))

@@ -4,8 +4,8 @@ export const times={
   // sun: bearings it may have at that time over the year, and its height. high, low: the sky above and at the horizon; glow: the air
   // towards the sun. haze: how fast the distance fades, mist: how much lies in the hollows. lamps: 1 when every lamp burns.
   morning:{name:['Morning','Morgen'],sun:[62,125],up:15,warm:'#ffd3a1',strong:3.3,sky:'#b4c6e4',earth:'#8d7c6a',fill:2,high:'#6d9acb',low:'#dfd6cf',glow:'#ff9d57',clouds:'#fff0e2',shade:'#aeb4c6',haze:1.7,mist:1,lamps:0,stars:0},
-  day:{name:['Day','Tag'],warm:'#ffecca',strong:3.9,sky:'#b3cbea',earth:'#a08c6c',fill:1.75,high:'#6f9fd2',low:'#dbe3e6',glow:'#ffd9a0',clouds:'#ffffff',shade:'#b9c6d4',haze:1.6,mist:0,lamps:0,stars:0},
-  evening:{name:['Evening','Abend'],sun:[238,298],up:10,warm:'#ff9c50',strong:4.1,sky:'#97a6d2',earth:'#80604c',fill:1.6,high:'#46679f',low:'#d9a98c',glow:'#ff7a2c',clouds:'#ffc79a',shade:'#8480a0',haze:1.3,mist:.25,lamps:.55,stars:0},
+  day:{name:['Day','Tag'],warm:'#ffecca',strong:3.6,sky:'#b3cbea',earth:'#a08c6c',fill:1.75,high:'#6f9fd2',low:'#dbe3e6',glow:'#ffd9a0',clouds:'#ffffff',shade:'#b9c6d4',haze:1.6,mist:0,lamps:0,stars:0},
+  evening:{name:['Evening','Abend'],sun:[238,298],up:10,warm:'#ff9c50',strong:4.1,sky:'#97a6d2',earth:'#80604c',fill:1.85,high:'#46679f',low:'#d9a98c',glow:'#ff7a2c',clouds:'#ffc79a',shade:'#8480a0',haze:1.3,mist:.25,lamps:.55,stars:0},
   night:{name:['Night','Nacht'],up:36,warm:'#a9c2f0',strong:.62,sky:'#5a76ad',earth:'#2a3144',fill:.62,high:'#060c1c',low:'#1c2b47',glow:'#3a5078',clouds:'#33415e',shade:'#141d31',haze:1,mist:.3,lamps:1,stars:1}
 }
 const turn=(a,b)=>((a-b)%360+540)%360-180
