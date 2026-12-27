@@ -16,7 +16,8 @@ No sound is a recording. The browser works all of them out from the data of the 
 | [battleSound.js](../src/battleSound.js), [seaView.js](../src/seaView.js) | What is nearest in a battle, how far off and on which side |
 
 - **Motors.** Each cylinder is a small blow. Their number, order, angles and the turns a minute give the beat, the litres its depth, and diesel, two-stroke or open exhausts its colour. A radial engine with five or nine cylinders on one crank therefore throbs, and a V12 purrs.
-- **Aircraft** add the beat of the propeller tips, and tanks the links of their tracks, softer on rubber.
+- **Aircraft** add the beat of the propeller tips.
+- **Tanks** ([tankSound.js](../src/tankSound.js)) add a rasp at each firing, rough for a diesel, that a telephone gives back too, their fans and the whine of their gears. Tracks clatter in five ways: loud plates without springs up to 1921, fine German links, heavy Soviet links with loose pins, squealing British ones, humming rubber. Weight makes them deeper, and the speed on the page sets their pace. The Abrams whistles, for it has a turbine. A gun is worked out from calibre and speed of the shell: a fast one cracks, a howitzer thumps, then the breech opens and the case falls.
 - **Steam.** Paddle wheels, engines with pistons, turbines, turbines with electric drive and a reactor differ in the beat of the pistons, the whine and the turns of the screws. Merchant ships and liners sound their horn as they start, lower for a longer ship.
 - **Sails.** The bow in the waves, the wind around the masts, ropes that each sing their own tone, canvas that flutters and claps, blocks and creaking timber, by the length of the ship. As she gets under way a ship from 1480 on rings her bell, and a warship from 1600 on first pipes with the boatswain's call.
 - **Oars** strike the water together. A piper gives the beat on ancient warships, a whistle on later galleys, a drum on Korean and Japanese ships. Longships have none, for nothing is known of one.
@@ -38,7 +39,7 @@ An iPhone on silent mutes sounds that a page makes itself. **Fire**, **Engine**,
 
 ## Adding a vehicle
 
-A new tank, aircraft or airship needs one line under its id in `tanks`, `planes` or `airships` of `motors.js`, and its engine in `engines` if it is new. A ship needs nothing: her machinery is read from her type, year and the text on her page. Kinds of motor boats and U-boats stand in `boats`.
+A new tank, aircraft or airship needs one line under its id in `tanks`, `planes` or `airships` of `motors.js`, and its engine in `engines` if it is new. Nation, year, weight (`t`) and speed (`kmh`) of a tank are taken from its facts, so a new one gets tracks, gears and pace of its own without more work. A fan of unusual size is `fan` on its engine. A ship needs nothing: her machinery is read from her type, year and the text on her page. Kinds of motor boats and U-boats stand in `boats`.
 
 A unit of a land battle that is no infantry, cavalry or artillery needs a line in `fielded` of `motors.js`, by battle and English name. `null` stands for one without an engine.
 
@@ -54,5 +55,6 @@ A unit of a land battle that is no infantry, cavalry or artillery needs a line i
 - A steamship's machinery follows from her type and year unless her page names it, so a single ship can differ. Where a page leaves it open, the line says that the engine is not known.
 - Of the troop carriers of D-Day only the main type is heard: Dakotas for the American landings and the 3rd Parachute Brigade, Stirlings for the 5th Parachute and the 6th Airlanding Brigade. Halifaxes and Albemarles flew too. The tanks at Omaha are heard as Shermans with the radial engine, those of the 21st Panzer Division as Panzer IV. All this is from general knowledge.
 - Steps a minute, the drum on the march, the piper, whistle and drum of the rowers, the first bells and boatswain's calls, the horses' irons, and how bombs and shells sound follow general knowledge and were not looked up one by one. The melodies are made up. A drum stands for the infantry of a whole period, though not every regiment drummed alike.
+- The five kinds of tracks go by nation and year, not by the single tank. Teeth of gears, size of fans, charges of the guns and falling cases are estimates from general knowledge. Tanks with the same engine and weight, such as Panzer III and IV, still sound much alike.
 - How loud the parts are against each other is an estimate.
 - Apple TV has none of these sounds yet.

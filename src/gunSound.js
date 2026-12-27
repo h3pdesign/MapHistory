@@ -1,6 +1,7 @@
 import {bowSound,bowSounds} from './bowSound.js'
 import {lockTime,rattleOf,shotOf,smallArms,workOf} from './smallArms.js'
 import {siegeSound} from './siegeSound.js'
+import {shotRate,tankShot} from './tankSound.js'
 import {cannonRate,cannonShot,fuse,loudness} from './shipCannon.js'
 import {music} from './music.js'
 
@@ -86,9 +87,14 @@ function shipGun(context,at,gun,{loud,far,pan,tune}){
   const t=Math.max(context.currentTime,at-fuse[gun.lock])+lag(far),n=1+Math.floor(Math.random()*2)
   run(context,t,kept(context,`${gun.pounds} ${gun.make} ${gun.lock} ${n}`,()=>cannonShot(gun,n),cannonRate),place(context,loud*loudness(gun),far,pan,.3),true,tune)
 }
-/** One shot. gun: a gun of a ship under sail as src/shipCannon.js names it, with loud, far, pan and tune, how much higher than usual. arm: a musket, rifle or automatic arm of src/smallArms.js, which needs no more than loud, far and pan; its bang comes at the given time, the lock is heard before. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, or a sound of src/bowSound.js, wood: a sound of src/siegeSound.js, with big, the size of the engine from 0 to 1, and lasting in seconds, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
-export function noise(context,at,{arm,gun,tune=1,cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0,wood,big=.3,lasting=1}){
+function tankGun(context,at,cal,speed,{loud,far,pan,tune}){
+  const mm=Math.round(cal*1000),n=1+Math.floor(Math.random()*2)
+  run(context,Math.max(context.currentTime,at)+lag(far),kept(context,`tank ${mm} ${speed} ${n}`,()=>tankShot({mm,speed},n),shotRate),place(context,loud*Math.min(1.15,Math.max(.6,(mm/88)**.3)),far,pan,.45),true,tune)
+}
+/** One shot. tank: the gun of a tank, by cal and speed. gun: a gun of a ship under sail as src/shipCannon.js names it, with loud, far, pan and tune, how much higher than usual. arm: a musket, rifle or automatic arm of src/smallArms.js, which needs no more than loud, far and pan; its bang comes at the given time, the lock is heard before. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, or a sound of src/bowSound.js, wood: a sound of src/siegeSound.js, with big, the size of the engine from 0 to 1, and lasting in seconds, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
+export function noise(context,at,{arm,gun,tank,tune=1,cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0,wood,big=.3,lasting=1}){
   if(gun)return shipGun(context,at,gun,{loud,far,pan,tune})
+  if(tank)return tankGun(context,at,cal,speed||700,{loud,far,pan,tune})
   if(arm)return smallArm(context,at,arm,{loud,far,pan})
   const t=Math.max(context.currentTime,at)+lag(far),size=Math.min(1,Math.sqrt(cal/.4)),out=place(context,loud,far,pan)
   const burst=(buffer,type,from,to,long,level,attack=.002,q=.7)=>{
