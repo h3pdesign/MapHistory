@@ -56,6 +56,18 @@ const uc2=sub(at(from.u35,{L:50.4,B:5.22,deep:3.7,hull:body(2.61,.85,-3.7,{fore:
 const u139=sub(at(from.u35,{L:92,B:9.1,deep:5.3,top:12,hull:body(4.5,1.2,-5.3,{fore:.38,aft:.42,full:2,bow:[2.4,-1.6],stern:[.3,-1.2]}),deckHigh:2.5,casing:[[.02,.15,.9],[.06,.8,1.6],[.2,1.6,2.2],[.4,2,2.5],[.65,2,2.55],[.85,1.3,2.9],[.97,.4,3.2],[.998,.05,3]],tallMasts:undefined,
   sails:[{at:.59,low:oval(9.5,1.6),h:2.8,open:1.05}],poles:[[3.4,0,5,10.6,.1,'peri'],[4.6,.1,5,10,.1,'peri']],guns:[[.65,5.4,0,2.6],[.47,5.4,Math.PI,2.5]],staff:[.05,5],men:[[.565,.6,4.2,.2,'glasses',1],[.555,-.6,4.2,-.7,'glasses'],[.665,1.2,2.6,2.6]],wires:[[[.555,8.4,0],[.985,3.1,0]],[[.53,8.4,0],[.03,1.8,0]]]}))
 
+// The other types of the war share these hulls, each with her own length, beam, casing and guns
+const u3=sub(at(from.u9,{L:51.3,B:5.6,guns:[]})),u57=sub(at(from.u35,{L:67,B:6.32,guns:[[.67,3.7,0,1.98]]})),u93=sub(at(from.u35,{L:71.6,B:6.3,guns:[[.665,3.9,0,1.98]]})),ua14=sub(at(from.u35,{L:46.7,B:4.78,deep:3.4,hull:body(2.39,.75,-3.4,{fore:.38,aft:.42,full:2,bow:[1.4,-1],stern:[.1,-.9]}),tallMasts:undefined,guns:[[.7,3,0,1.95]],
+  sails:[{at:.6,low:oval(3.8,.9),h:2.1,open:.95}],men:[[.58,.3,3.6,.2,'glasses',1]],wires:[[[.572,6.4,0],[.985,2.5,0]],[[.55,6.4,0],[.03,1.4,0]]]}))
+const ub18=sub(at(from.u35,{L:36.1,B:4.37,deep:3.7,hull:body(2.18,.75,-3.7,{fore:.36,aft:.42,full:2,bow:[1.3,-1.2],stern:[.1,-1]}),deckHigh:1.5,casing:[[.03,.1,.6],[.1,.5,1.1],[.4,.8,1.45],[.65,.8,1.5],[.88,.45,1.7],[.99,.05,1.7]],guns:[[.7,2.1,0,1.5]],tallMasts:undefined,sails:[{at:.6,low:oval(3.8,.85),h:2.1,open:.95}],poles:[[1.4,0,3.5,6.8,.09,'peri'],[2.3,.1,3.5,6.2,.09,'peri']],men:[[.57,.3,2.9,.2,'glasses',1]],staff:[.06,3.2],wires:[[[.565,6,0],[.985,1.7,0]],[[.54,6,0],[.04,1,0]]]}))
+// Six shafts for mines before the tower, no torpedo tubes
+const uc1=sub(at(ub1,{L:34,B:3.15,casing:[[.06,.08,.6],[.14,.45,.95],[.4,.7,1.15],[.62,.72,1.2],[.68,.72,1.75],[.88,.5,1.85],[.96,.2,1.85],[.99,.04,1.75]],lids:row(.7,.034,6,0,1.86,.6,.6),sails:[{at:.575,low:oval(2.4,.62),h:1.5,rail:1}],men:[[.55,.15,2.65,.2,'glasses',1]],wires:[[[.55,4.4,0],[.985,1.8,0]],[[.53,4.4,0],[.05,.8,0]]]}))
+const uc90=sub(at(uc2,{L:56.5,B:5.54,hull:body(2.77,.85,-3.7,{fore:.34,aft:.42,full:2,bow:[2.4,-1.2],stern:[.1,-1]}),guns:[[.65,3.7,0,2.95]]}))
+// Minelayers with their mines in the stern: a low, broad casing abaft
+const u71=sub(at(from.u35,{L:56.8,B:5.9,hull:body(2.95,.9,-3.6,{fore:.36,aft:.3,full:2.1,bow:[1.9,-1],stern:[.5,-1]}),casing:[[.01,.9,1.2],[.06,1.3,1.6],[.2,1.35,1.8],[.4,1.3,1.9],[.65,1.2,1.95],[.85,.8,2.3],[.97,.35,2.6],[.998,.04,2.45]]})),
+  u117=sub(at(u139,{L:81.5,B:7.42,deep:4.2,hull:body(3.7,1.1,-4.2,{fore:.38,aft:.34,full:2,bow:[2.4,-1.4],stern:[.6,-1.1]}),guns:[[.655,5,0,2.6]]})),
+  u151=sub(at(u139,{L:65,B:8.9,casing:[[.02,.2,.9],[.06,1.1,1.6],[.2,2.2,2.3],[.4,2.7,2.5],[.65,2.7,2.55],[.85,1.9,2.8],[.97,.5,3],[.998,.05,2.9]],guns:[[.69,5.4,0,2.6],[.42,5.4,Math.PI,2.5]]}))
+
 // Austria-Hungary: olive green until about 1914, then grey green
 const olive={grey:[.135,.15,.12],hull:[.105,.12,.09],deck:[.33,.25,.16]},shield=[.3,.012,.012]
 const radetzky10={L:138.8,B:24.6,ram:1,crest:shield,paint:olive,deck:[[0,8.4],[.76,6.2]],guns:[[.2,0,9.4,0,'g30'],[.8,0,7.6,180,'g30'],...both([.34,.655],8.6,9,'g24')],funnels:row(.415,.075,3,4,3.8,23),masts:[[.315,42,'p',25],[.69,41,'p',23]],
@@ -155,7 +167,7 @@ const k14=diver(73.6,6.51,{paint:[.2,.215,.22],guns:[[.7,0,0,2]],aa:[[.545,3.9,M
 const wilk=diver(78.5,5.9,{banner:'poland',long:9.6}),katsonis=diver(62.5,5.3,{paint:[.2,.215,.22]}),delfinul=diver(68,5.9,{banner:'romania'}),hrabri=diver(72.1,7.3,{banner:'yugoslavia',guns:[[.72,0,0,2],[.46,0,Math.PI,2]],long:10}),lembit=diver(59.5,7.3,{banner:'estonia',long:7,tower:.58}),
   c3=diver(75.3,6.33,{banner:'spain1931',paint:[.2,.215,.22]}),vete=diver(63.5,6.2,{banner:'finland',paint:[.2,.215,.22]}),vesikko=diver(40.9,4.1,{banner:'finland',guns:[],high:1.5,bow:1.8,long:5,deep:3.4}),ula43=sub(at(classOf('upholder'),{banner:'norway'})),sokol41=sub(at(classOf('upholder'),{banner:'poland'}))
 
-const germany={bayern,wittelsbach,friedrich3,brandenburg,roon,adalbert,heinrich,furstbismarck,louise,kolberg,koenigsberg16,coeln18,brummer,hela,geier,iltis,hohenzollern,nautilus,goetzen,wolf,moewe,meteor,u19,u51,u1,ub3,ub1,uc2,u139}
+const germany={bayern,wittelsbach,friedrich3,brandenburg,roon,adalbert,heinrich,furstbismarck,louise,kolberg,koenigsberg16,coeln18,brummer,hela,geier,iltis,hohenzollern,nautilus,goetzen,wolf,moewe,meteor,u19,u51,u1,ub3,ub1,uc2,u139,u3,u57,u93,ua14,ub18,uc1,uc90,u71,u117,u151}
 const empires={radetzky10,erzkarl,habsburg00,monarch,georg,karl6,theresia,elisabeth,zenta,saida,spaun,temes,enns,u5ah,u27ah,hamidiye,mecidiye,mesudiye,peyk,nusret}
 const small={kilkis,elli14,java25,deruyter,tromp38,heemskerck,provincien,sverige,oscar2,aran,fylgia,gotland,skram,trolle,norge00,haarfagre,vaina,gryf38,thonburi,ninghai,haichi,minas,rivadavia,bahia10,argentina39,mayo31,espana13,canarias,libertad,k14,o19,o21,wilk,katsonis,delfinul,hrabri,lembit,c3,vete,vesikko,ula43,sokol41}
 // The flags that the sheet of ../seaView.js does not have
