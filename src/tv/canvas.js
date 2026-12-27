@@ -4,8 +4,11 @@ const native=globalThis.native
 const SIZE=65536,data=new Float64Array(SIZE)
 let used=0,current=0,canvases=0
 native.buffer(data)
+let rounds=0
+/** Grows with everything that is drawn. */
+export const drawn=()=>rounds*SIZE+used
 export function flush(){
-  if(used)native.run(used)
+  if(used){native.run(used);rounds++}
   used=0
 }
 function put(...numbers){
@@ -190,6 +193,11 @@ class Context{
   stroke(path){
     this.use()
     if(path instanceof Path){put(3);this.follows(path)}
+    const style=this.strokeStyle
+    if(style instanceof Gradient){
+      put(30,this.lineWidth,joins[this.lineJoin],caps[this.lineCap])
+      return put(style.op,...style.line,style.stops.length/2,...style.stops,this.globalAlpha,0,blends[this.globalCompositeOperation]??0)
+    }
     put(15,colour(this.strokeStyle),this.globalAlpha,this.lineWidth,joins[this.lineJoin],caps[this.lineCap],blends[this.globalCompositeOperation]??0,this.dash.length,...this.dash)
   }
   // With a gradient, and for strokeRect, the rectangle takes the place of the path.
