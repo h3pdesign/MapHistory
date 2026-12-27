@@ -37,6 +37,8 @@ const windmill=(c,deck)=>{
   for(let i=0;i<4;i++){c.save();c.translate(x,y-28);c.rotate(.5+i*Math.PI/2);c.fillStyle='#f4efe2';c.strokeStyle='#2a1c12';c.lineWidth=1;c.beginPath();c.rect(1,-3,16,6);c.fill();c.stroke();c.restore()}
 }
 const small=(colour,masts,sign,more={})=>sailing({build:'small',hull:{colour,...more.hull},sprit:more.sprit===undefined?[176,108]:more.sprit,jibs:more.jibs??1,masts,flag:sign,extra:more.extra,mark:more.mark,top:more.top})
+// For src/shipFinds.js, which gives ships without a journey the same hulls and rigs.
+export const rigs={flags,lateens,carrack,galleon,full,twoMasts}
 
 export const vessels={
   egyptian:['Egyptian seagoing ship','Ägyptisches Seeschiff',egyptian],
@@ -75,7 +77,7 @@ export const vessels={
   halvemaen:['Halve Maen','Halve Maen',galleon({hull:edges.dutch,sign:flags.dutch,colour:'#a8743a',bands:[[2,5,'#2f7a4a'],[7,4,'#e8bf45'],[12,4,'#c8302a']],ports:4})],
   dutchship:['Dutch sailing ship','Niederländisches Segelschiff',galleon({hull:edges.dutch,sign:flags.holland,colour:'#96652f',bands:[[2,5,'#2f6a45'],[8,3,'#e0b545']],ports:5})],
   indiaman:['Dutch East Indiaman','Niederländischer Ostindienfahrer',galleon({hull:edges.indiaman,sign:flags.holland,colour:'#8a5a2c',bands:[[2,6,'#2f6a45'],[8,3,'#e8c45a'],[24,4,'#22180f']],ports:9})],
-  duyfken:['Duyfken','Duyfken',galleon({hull:edges.dutch,sign:flags.holland,colour:'#8d5f30',bands:[[2,5,'#23408e'],[8,3,'#e8dcc0']],ports:3})],
+  duyfken:['Duyfken','Duyfken',galleon({hull:edges.dutch,sign:flags.holland,colour:'#8f6233',bands:[[2,5,'#2f5f8f'],[8,3,'#e8bf45']],ports:3})],
   englishship:['English sailing ship','Englisches Segelschiff',galleon({hull:edges.english,sign:flags.england,colour:'#7f5128',bands:[[2,5,'#23211f'],[8,3,'#e0b545']],ports:5})],
   koch:['Russian koch','Russische Kotsche',small('#8d6236',[{x:98,top:26,wide:70,square:1,belly:11}],null,{sprit:null,jibs:0,hull:{edge:[[40,112],[70,128],[130,128],[164,110]],bands:[[3,4,'#5f3f20']]}})],
   strug:['Russian river boat','Russisches Flussboot',boat({sail:'#e8dcc0',mast:1,colour:'#8d6236',band:'#5f3f20',crew:6})],

@@ -16,7 +16,7 @@ import {steamers} from './steamerModels.js'
 export const sizes={
   egyptian:[22,5.4],trader:[19,6.2],corbita:[27,8],liburnian:[30,5],phoenician:[26,4.4],trireme:[36,4.6],sewn:[22,6.4],dhow:[23,6.6],embassy:[30,8.5],redseal:[36,8.6],bezaisen:[22,7],junk:[32,8.6],treasure:[70,17],longship:[27,4.9],knarr:[16,4.8],rusboat:[18,3.4],
   round:[26,8.4],caravel:[21,6.4],roundcaravel:[23,7],santamaria:[21,7],nina:[18,5.6],carrack:[27,8.6],nau:[35,11],saogabriel:[26,8.4],matthew:[20,6.1],victoria:[21,6.9],dauphine:[24.5,7],englishcarrack:[27,7.8],galleon:[36,10.4],goldenhind:[24,6.4],bautista:[35,11],gabriel:[14,4],
-  halvemaen:[21.3,5.3],vasa:[47.7,11.7],dutchship:[28,7],duyfken:[20,6],indiaman:[45,10.5],englishship:[27,7],koch:[19,6],strug:[18,4.6],frederik:[36,11],lineship:[43.9,12.2],packet:[24.4,6.7],stgabriel:[18.3,6.1],endeavour:[32.3,8.9],resolution:[33.7,10.8],frenchship:[41,8.9],etoile:[34,8.8],corvette:[38,9.7],spanishship:[33.3,8.8],bounty:[27.7,7.4],
+  halvemaen:[21.3,5.3],vasa:[47.7,11.7],dutchship:[28,7],duyfken:[19.9,6],indiaman:[45,10.5],englishship:[27,7],koch:[19,6],strug:[18,4.6],frederik:[36,11],lineship:[43.9,12.2],packet:[24.4,6.7],stgabriel:[18.3,6.1],endeavour:[32.3,8.9],resolution:[33.7,10.8],frenchship:[41,8.9],etoile:[34,8.8],corvette:[38,9.7],spanishship:[33.3,8.8],bounty:[27.7,7.4],
   investigator:[30.6,8.7],discoverer:[30.2,8.6],ship:[36,9.5],oldship:[32,8.8],russianship:[37,9.6],rurik:[24,6.7],brig:[23,6.9],hecla:[32,8.8],victory:[26,6.2],beagle:[27.5,7.5],vincennes:[38.7,10.6],erebus:[32,8.8],erebus1845:[32,8.8],investigator1850:[36,8.6],whaler:[33,8.5],novara:[51,14.3],tegetthoff:[38.3,7.3],
   challenger:[61,12.3],alert:[48.8,9.8],vega:[43.4,8.4],jeannette:[43.3,7.6],proteus:[57,9],fram:[39,11],framdrift:[39,11],belgica:[35.9,7.6],southerncross:[44.5,9.3],zarya:[43,8.4],discovery:[52.4,10.3],gauss:[46,11],antarctic:[42,8.6],argentine:[46.4,7.6],scotia:[42.7,8.8],francais:[32,7.5],pourquoipas:[40,9.2],
   nimrod:[41.6,8.2],kainan:[30.5,7.8],deutschland:[48.5,9],karluk:[39.3,7],endurance:[43.9,7.6],aurora:[50.3,9.3],maud:[36.5,12.3],gjoa:[21.3,6.1],spray:[11.2,4.3],stroch:[31.8,7.6],schooner:[24,6.4],gypsymoth:[16.5,3.2],suhaili:[9.8,3.4],mazurek:[9.5,2.7],brendan:[11,2.4],
@@ -188,7 +188,7 @@ function shipsBoat(kit,x,y,z,l,w,colour='#e9e2d0',cover){
 
 /** Sailing ships of every kind, from the words of `sailing` in shipArt.js. */
 function sailing(kit,look,id,size){
-  const {build='bark',hull:own={},masts,jibs=2,sprit=[194,96],colour:canvas='#e6d8b4',mark,funnels=[],flag,top}=look,spec={colour:'#8a5a30',...edges[build],...own},form={...byBuild[build],...own.body,...forms[id]}
+  const {build='bark',hull:own={},masts,jibs=2,sprit=[194,96],colour:canvas='#e6d8b4',mark,funnels=[],flag,top}=look,spec={colour:'#8a5a30',...edges[build],...own},form={...byBuild[build],...own.body,...forms[id],...finds[id]?.form}
   const hull=hullOf(kit,spec,size,{...form,open:form.open,rail:look.rail||undefined}),{L,B,k,at,deckAt,v}=hull,deckPx=x=>150-(hull.top(hull.s(at(x))))/v
   const up=k*(form.up||1.12),Y=(x,py)=>hull.top(hull.s(at(x)))+(deckPx(x)-py)*up,thick=L*.0062+.05,shade=tint(canvas),lead=masts.at(-1),bow=hull.place(1,hull.h1,0)
   const wide=w=>Math.min(w*k*1.42,B*(form.yards||2.5))
@@ -286,6 +286,7 @@ const forms={
 const drawn={
   galley:{edge:[[10,96],[30,116],[46,119],[162,119],[176,112],[180,100]],curve:true,feet:[26,176],sheer:[112,120,114]},
   longship:{edge:[[12,84],[26,110],[52,125],[100,130],[148,125],[172,108],[189,80]],curve:true,feet:[34,166],sheer:[100,132,100]},
+  barge:{edge:[[4,86],[24,102],[60,114],[100,117],[140,114],[176,102],[196,84]],curve:true,feet:[52,150],sheer:[60,117,60],colour:'#a5713c'},
   egyptian:{edge:[[4,86],[24,112],[100,124],[172,110],[194,88]],curve:true,feet:[42,162],sheer:[100,124,100],colour:'#c98f4c',bands:[[1,2.4,'#7a4d25']]},
   junk:{edge:[[8,80],[40,88],[41,102],[66,107],[67,118],[134,120],[178,98],[190,100]],sheer:[94,122,104],bow:[186,136],feet:[36,162],bands:[[2,4,'#d6a03a'],[10,3,'#a32c22']]},
   dhow:{edge:[[14,92],[46,100],[48,114],[108,122],[162,112],[196,90]],feet:[36,150],sheer:[100,124,100]},
@@ -391,6 +392,24 @@ function egyptian(kit,look,id,size){
   oarsAlong(kit,hull,-L*.26,L*.28,15,{long:B*.62,y:y+.3,colour:'#e0bb7c',seat:y+.02,men:i=>({coat:'#f1ece0',legs:'#9a6238',face:'#9a6238'})})
   hullOfPapyrus(kit,hull,y)
   return {hull,height:L*.5,wide:B*2.3}
+}
+/** The ship of King Khufu: a hull of cedar sewn with ropes, stems like bundles of papyrus, a closed cabin under an awning, no mast. */
+function barge(kit,look,id,size){
+  const hull=hullOf(kit,drawn.barge,size,{vh:.42,entry:.5,full:1.8,transom:0,home:0,draught:.035}),{L,B,deckAt,half,s,top,place}=hull,{paint}=partsOf(kit),y=deckAt(0),cedar='#b07c45',reed='#d9b878'
+  // Lashings of the planks and rings on the two stems
+  paint('#6d4522',()=>{for(const side of [1,-1])for(let i=0;i<40;i++){const q=mix(.16,.84,i/39);for(const h of [.35,.66])kit.spar(place(q,top(q)*h-.09,side,.015),place(q,top(q)*h+.09,side,.015),.018,.018,4)}
+    for(const q of [.012,.03,.048,.952,.97,.988])kit.bar(range(9,i=>{const a=i/8*Math.PI*2,h=top(q),w=half(q,h)+.06;return [q*L-L/2,h-.3+Math.sin(a)*.32,Math.cos(a)*w]}),.045,5)})
+  // The two stems: a straight bundle of papyrus in the bow, a bent one at the stern, each with its flat bloom
+  const stem=(points,bloom)=>{paint(cedar,()=>kit.bar(points,u=>.34-.12*u,12));paint('#6d4522',()=>{for(const u of [.25,.5,.75]){const [a,b]=[points[Math.floor(u*(points.length-1))],points[Math.floor(u*(points.length-1))+1]];kit.spar(a,a.map((w,i)=>mix(w,b[i],.35)),.34-.12*u+.03,undefined,12)}});paint(reed,()=>{const e=points.at(-1);kit.spar(e,bloom,.2,.44,14);kit.spar(bloom,bloom.map((w,i)=>w+(w-e[i])*.12),.46,.46,14)})}
+  stem(range(9,i=>[hull.X1-.5+i*.13,hull.h1-.45+i*.42,0]),[hull.X1+.75,hull.h1+3.6,0])
+  stem(range(11,i=>{const a=i/10*1.9;return [hull.X0+.5-Math.sin(a)*1.25,hull.h0-.45+i*.38+Math.sin(a)*.2,0]}),[hull.X0+.15,hull.h0+3.95,0])
+  // Long cabin behind the middle, its roof on posts, and the small shelter of the pilot in the bow
+  const box=(x,l,w,h)=>{const f=deckAt(x);kit.using({kind:WOOD,colour:tint(cedar)},()=>{kit.box(x,f,0,l,h,w);for(let i=0;i<=8;i++)for(const z of [-1,1])kit.spar([x-l/2+i*l/8,f,z*(w/2+.03)],[x-l/2+i*l/8,f+h,z*(w/2+.03)],.045,.045,6)});paint('#8a5a2c',()=>{for(const z of [-1,1])for(const q of [.05,.98])kit.box(x,f+h*q-.05,z*(w/2+.02),l,.1,.05);kit.box(x+l/2+.02,f,0,.05,h*.85,w*.36)})
+    kit.using({kind:CLOTH,colour:tint('#efe4c8')},()=>kit.sheet(12,6,(u,v)=>[x+(u-.5)*(l+1.6),f+h+.5+Math.sin(v*Math.PI)*.16,(v-.5)*(w+1.3)],PLAIN));kit.using({kind:WOOD,colour:tint(reed)},()=>{for(let i=0;i<=6;i++)for(const z of [-1,1]){const p=[x+(i/6-.5)*(l+1.4),f,z*(w/2+.55)];if(Math.abs(p[2])<half(s(p[0]),top(s(p[0]))))kit.spar([p[0],deckAt(p[0]),p[2]],[p[0],f+h+.5,p[2]],.05,.07,8)}})}
+  box(-L*.07,9.1,2.4,2.1);box(L*.27,2.2,1.5,1.7)
+  oarsAlong(kit,hull,L*.13,L*.23,5,{long:4.2,y:y+.35,colour:'#c08a4c'});for(const side of [1,-1])steeringOar(kit,hull,-L*.36,side,{long:1.1,colour:'#c08a4c'})
+  for(const [q,z] of [[-.3,.4],[-.27,-.4],[.1,-.5],[.33,.2],[.19,0]])person(kit,q*L,deckAt(q*L),z,'#f1ece0',{legs:'#9a6238',face:'#9a6238',skirt:true,dir:1})
+  return {hull,height:top(1)+3.7,wide:B*2.2}
 }
 /** Painted eye and bands, beam ends, cabins, cable, steering oars and the men on deck of the ship to Punt. */
 function hullOfPapyrus(kit,hull,y){
@@ -625,7 +644,7 @@ function bathyscaphe(kit,look,id,[L,B]){
   kit.using({kind:WOOD,colour:oak},()=>{for(const q of [-.3,.32]){for(const s of [1,-1])kit.spar([q*L,.05,s*1.5],[q*L,y-r*.72,s*1.15],.12);kit.box(q*L,.05,0,.3,.22,3.4)}})
   return {L,B,height:y+r+3,plain:true,dry:true}
 }
-const builders={sailing,longship,galley,egyptian,junk,dhow,boat,canoe,reed,raft,doubleCanoe,dinghy,submarine,bathyscaphe}
+const builders={sailing,longship,galley,egyptian,junk,dhow,boat,canoe,reed,raft,doubleCanoe,dinghy,submarine,bathyscaphe,barge}
 const without={egyptian:'egyptian',kontiki:'raft',hokulea:'doubleCanoe',heretique:'dinghy',nautilus:'submarine',triton:'submarine',trieste:'bathyscaphe'}
 const usual={sailing:[30,8],longship:[20,4.5],galley:[30,4.6],junk:[30,8],dhow:[22,6],boat:[8,2],canoe:[7,1.2],reed:[12,5]}
 const norway=[['#c8202f','#c8202f','#c8202f'],{cross:'#28407c'}],stars=[['#b22234','#fff','#b22234','#fff','#b22234'],{}]

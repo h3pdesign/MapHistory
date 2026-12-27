@@ -71,9 +71,10 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
         tube([cavalry?mix(n,h,.12):shin(.03),n,shin(.35),shin(.72),f].slice(cavalry?0:1),[[.084,.092],[.074,.08],[.064,.073],[.052,.057],[.05,.055]].slice(cavalry?0:1),boots,{n:18,steps:7,relief:mail?undefined:creased(.86,.0055,8)});if(cavalry)tube([mix(n,h,.05),topAt],[[.079,.087],[.09,.099]],boots,{n:18,steps:2});else if(!mail)tube([shin(-.02),shin(.03)],[[.076,.082],[.075,.081]],boots,{n:16,steps:1})
       }
     }
+    if(o.tails)for(let i=0;i<11;i++){const a=i/11*TAU,q=shin(.08);tube([[q[0]+.05*Math.cos(a),q[1],q[2]+.055*Math.sin(a)],[q[0]+.08*Math.cos(a),q[1]-.1,q[2]+.085*Math.sin(a)],[q[0]+.075*Math.cos(a),q[1]-.24,q[2]+.08*Math.sin(a)]],[.014,.019,.003],[o.tails,'fur'],{n:6,steps:3})}
     const back=side===0&&(pose==='charge'||pose==='step'),turn=kneeling?-1.05:back?-.2:0,place=kneeling?[f[0]-.02,.17,f[2]]:[f[0],riding?f[1]:Math.max(back?.135:.116,f[1]),f[2]]
     if(kneeling&&!bare)tube([shin(.8),place],[[.05,.05],[.045,.045]],o.high?boots:o.gaiters?cloth(o.gaiters):o.puttees?cloth(o.puttees):look,{n:12,steps:2})
-    at(place,[0,0,0],()=>foot(k,o.sandals?'sandal':o.high?'plain':o.boots&&!mail?'boot':mail?'plain':'shoe',boots,flesh,turn,out,!o.greaves))
+    at(place,[0,0,0],()=>foot(k,o.barefoot?'bare':o.sandals?'sandal':o.high?'plain':o.boots&&!mail?'boot':mail?'plain':'shoe',boots,flesh,turn,out,!o.greaves))
     if(riding&&!o.noSaddle&&o.high!==false&&!o.horseArmour){ring([f[0]+.06,f[1]-.03,f[2]],.075,.006,steel,[0,Math.PI/2,0],20);box([f[0]+.06,f[1]-.104,f[2]],[.05,.008,.1],steel);tube([[f[0]+.06,f[1]+.045,f[2]],[n[0]-.02,n[1]-.02,n[2]+.055*out],[.06,.9,.2*out]],[[.012,.003],[.013,.003],[.013,.003]],hide,{n:5,across:[1,0,0]});if(o.spurs!==false&&o.high){bar([f[0]-.07,f[1]-.05,f[2]],[f[0]-.12,f[1]-.045,f[2]],.004,steel,.003,6);ring([f[0]-.125,f[1]-.045,f[2]],.009,.0025,steel,[],8)}}
     if(o.stripe)tube([h,mix(h,n,.5),n].map((p,i)=>[p[0],p[1],p[2]+out*[.099,.086,.068][i]]),Array(3).fill([.004,.013]),cloth(o.stripe),{n:5,steps:3})
   })
@@ -88,7 +89,7 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
     const muscles=(h,q)=>{const a=Math.abs(Math.atan2(Math.sin(q),Math.cos(q)));return Math.cos(q)>0?.014*bell(h,1.315,.045)*bell(a,.46,.34)-.005*bell(h,1.258,.011)*bell(a,.46,.36)+[1.21,1.145,1.08].reduce((v,y)=>v+.0065*bell(h,y,.024)*bell(a,.2,.13),0)-.004*bell(a,0,.045)*bell(h,1.18,.14)+.004*bell(a,.75,.2)*bell(h,1.08,.05):.008*bell(h,1.33,.07)*bell(a,2.6,.35)-.006*bell(a,Math.PI,.08)*bell(h,1.25,.15)}
     // The coat
     const from=cut?.975:hem,skirtLook=o.tartan?['#24354a','tartan']:o.skirtColour?cloth(o.skirtColour):coat
-    if(o.tartan){g.body(coat,.955,1.525);g.body(skirtLook,hem,.985,{d:.004,n:72})}else g.body(coat,from,mail?1.475:tunic?1.495:1.525,{n:from<.9?50:42})
+    if(o.tartan||o.skirtColour){g.body(coat,.955,1.525);g.body(skirtLook,hem,.985,{d:.004,n:72})}else g.body(coat,from,mail?1.475:tunic?1.495:1.525,{n:from<.9?50:42})
     if(o.waistcoat&&cut){
       const w=cloth(o.waistcoat),open=o.lapels?[[1.17,-.05,.05],[1.08,-.36,.36],[1,-.72,.72]]:[[1.42,-.03,.03],[1.25,-.09,.09],[1.1,-.3,.3],[1,-.62,.62]]
       patch([...open,cut==='open'?[.86,-.7,.7]:[.95,-.8,.8]],w,{d:0,thick:.0035,n:8});for(let i=0;i<(cut==='open'?6:3);i++)button(1.13-i*.045,.03,.0062,buttonLook,.007);seam([[1.15,0],[1.0,0],[cut==='open'?.88:.96,0]],w,.0013,.007)
@@ -193,6 +194,16 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
       loft(Array.from({length:many},(_,j)=>{const q=j/(many-1)*2-1,p=(i,d)=>{const [h,r,w]=rows[i],u=i/(rows.length-1),a=Math.PI+q*w*(1-u*.12),R=r+wave(u,q)+d;return [R*Math.cos(a)*(i<2?1:.92)-wind*u*u*.8-.012,h+(riding&&i>2?(i-2)*.02:0)+wind*u*u*.35,R*Math.sin(a)*1.12]};return [...rows.map((_,i)=>p(i,.003)),...rows.map((_,i)=>p(rows.length-1-i,-.003))]}),look,{smooth:true})
       tube([[-.07,1.5,-.1],[.045,1.485,-.115],[.1,1.45,-.04],[.095,1.455,.05],[.03,1.495,.11],[-.07,1.5,.1]],[[.02,.03],[.028,.02],[.032,.02],[.03,.02],[.03,.024],[.02,.03]],look,{n:12,steps:5,relief:(u,w)=>.005*Math.sin(w*4+u*12)});turned([[0,.02],[.004,.02],[.005,.013],[.009,.008],[.01,0]],bronze,{centre:[.075,1.478,.095],turn:[0,-.75,.5],n:14})
     }
+    // Lacquered plates laced with silk: rows around the body, shoulder guards and a skirt in four parts
+    if(o.lames){const look=o.lames,lace=['#e9e5da','cloth'];for(let i=0;i<7;i++)g.body(look,1.0+i*.055,1.06+i*.055,{fold:false,relief:q=>.02-.007*(q-1-i*.055)/.06,n:40,step:.03})
+      sided(s=>{for(let i=0;i<5;i++){at([0,1.43-i*.06,(.215+i*.016)*s],[-.22*s,0,0],()=>{pad([0,0,0],[.27,.056,.012],look,[],.004);box([0,-.02,.0075*s],[.26,.006,.002],lace)})}strap([[1.36,.5*s],[1.44,.8*s],[1.478,1.5*s],[1.43,2.3*s]],.05,look,{d:.018})})
+      for(const a of [0,1.57,3.14,4.71])for(let i=0;i<4;i++){const h=.975-i*.062;patch([[h,a-.62,a+.62],[h-.058,a-.66,a+.66]],look,{d:.03+i*.012,thick:.006,n:7,fold:false});patch([[h-.04,a-.6,a+.6],[h-.047,a-.6,a+.6]],lace,{d:.0375+i*.012,thick:.0015,n:7,fold:false})}
+      strap([[1.0,0],[1.0,1.57],[1.0,3.14],[1.0,4.71],[1.0,TAU]],.03,cloth(o.sash||'#e9e5da'),{d:.028,steps:7})}
+    // Two frames of eagle feathers rise behind a Polish hussar.
+    if(o.badgeCross){const c=cloth(o.badgeCross);patch([[1.37,-.5,-.36],[1.25,-.5,-.36]],c,{d:.02,thick:.002,n:2,fold:false});patch([[1.325,-.68,-.18],[1.3,-.68,-.18]],c,{d:.021,thick:.002,n:5,fold:false})}
+    if(o.pinions)sided(s=>{const rod=Array.from({length:9},(_,i)=>{const t=i/8;return [-.2-.16*Math.sin(t*2.2)+.3*t*t,1.0+1.12*t,(.1+.03*t)*s]});tube(rod,Array(9).fill([.014,.011]),['#a02a26','paint'],{n:7,steps:2});for(let i=0;i<26;i++){const t=.16+i/25*.84,j=Math.min(7,Math.floor(t*8)),p=mix(rod[j],rod[j+1],t*8-j),a=.35+t*1.15;tube([p,[p[0]-.11*Math.cos(a-.6),p[1]+.11*Math.sin(a-.6),p[2]+.008*s],[p[0]-.2*Math.cos(a-.5),p[1]+.2*Math.sin(a-.5)-.01,p[2]+.016*s]],[[.003,.002],[.017,.002],[.006,.001]],[i%2?'#e9e5da':'#cfc8b8','fur'],{n:5,steps:3,across:[0,1,0]})}})
+    if(o.rest)tube([[.86,.02,.13],[.84,.8,.115],[.835,1.37,.1]],[.011,.0125,.012],ash,{n:8,steps:3}),tube([[.835,1.455,.055],[.835,1.38,.075],[.835,1.365,.1],[.835,1.38,.125],[.835,1.455,.145]],[.005,.006,.007,.006,.005],steel,{n:6,steps:3})
+    if(o.bandolier){over(1,hide,.03,.009);for(let i=0;i<9;i++){const a=-.9+i*.28,h=1.36-i*.032,p=on(h,a,.022);bar(p,[p[0],p[1]-.075,p[2]],.011,['#7a5a36','wood'],.0115,9);ball(p,[.009,.009,.009],['#4b2d1c','wood'],{n:7})}}
     if(o.pelisse){const c=cloth(o.pelisse),fur=[o.furTrim||'#e9e5da','fur'],shag=(u,w)=>.003*Math.sin(u*60+w*4);tube([[.0,1.48,-.16],[-.05,1.3,-.29],[-.07,1.02,-.3]],[[.05,.1],[.06,.11],[.05,.1]],c,{n:18,steps:6,relief:(u,w)=>.004*Math.sin(u*20+w*3)});tube([[-.06,1.42,-.3],[-.1,1.2,-.37],[-.13,.95,-.35]],[[.05,.045],[.05,.045],[.045,.042]],c,{n:12,steps:5,relief:(u,w)=>.004*Math.sin(u*30+w*2)});tube([[.08,1.46,-.12],[.05,1.3,-.33],[.03,1.0,-.33]],[.022,.022,.022],fur,{n:9,steps:6,relief:shag});tube([[.05,.98,-.36],[-.06,.965,-.39],[-.17,.99,-.33]],[.022,.022,.022],fur,{n:9,steps:4,relief:shag});for(let i=0;i<8;i++)tube([[.045,1.39-i*.048,-.3-.03*bell(i,3,3)],[.0,1.38-i*.048,-.377],[-.05,1.385-i*.048,-.4]],[.0035,.0042,.0035],cloth(o.braid||'#e9e5da'),{n:5,steps:3});tube([[.06,1.47,-.13],[.12,1.42,-.02],[.09,1.44,.07],[.0,1.49,.12]],Array(4).fill(.0045),cloth(o.braid||'#e9e5da'),{n:5,steps:4})}
     // Collar, neckcloth and shoulders
     const around2=(rows,look,gap,n=22)=>loft(Array.from({length:n+1},(_,i)=>{const a=gap+(TAU-gap*2)*i/n,p=([h,x,z,tip=0],d)=>[(x+d)*Math.cos(a)-.004,h-tip*Math.max(0,Math.cos(a))**6,(z+d)*Math.sin(a)];return [...rows.map(r=>p(r,.0)),...rows.map(r=>p(r,-.004)).reverse()]}),look,{smooth:true})
@@ -204,7 +215,9 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
     if(o.wings)sided(s=>{const c=cloth(o.wings);tube([[.06,1.44,.16*s],[.045,1.462,.2*s],[0,1.47,.225*s],[-.045,1.462,.2*s],[-.06,1.44,.16*s]],[[.004,.02],[.005,.026],[.005,.03],[.005,.026],[.004,.02]],c,{n:7,steps:3})})
     // Arms: the hands go where the weapon needs them.
     const hold=o.free?{...holds[o.hold],l:[[-.01,1.16,-.27],[.07,.93,-.235]]}:holds[o.hold||'shoulder'],[start,end]=hold.w,line=end.map((v,i)=>v-start[i]),reach=Math.hypot(...line)
-    for(const [side,[e,h]] of [[1,hold.r],[-1,hold.l]]){
+    // What the weapon does in a fight. Who marches with it upright does nothing.
+    const busy=!['carry','upright','shoulder'].includes(o.hold||'shoulder'),act=['sword','sabre','straight','kukri','staff','axe','katana'].includes(o.arms)?'swing':o.arms==='eagle'||busy&&['spear','sarissa','lance','pike','iklwa','longpike','kopia'].includes(o.arms)?'thrust':busy&&['javelin','pilum','stickgrenade','sling'].includes(o.arms)?'cast':null
+    const bowed=['bow','longbow','horsebow','yumi'].includes(o.arms),arm=(side,[e,h])=>{
       const top=[0,1.43,.09*side],s=[0,1.395,.168*side],bareArm=o.sleeves==='bare',look=bareArm?flesh:cloth(o.sleeves||o.coat),inner=Math.PI/2,creased=limbCreases(seed*3+side+5,.56,inner,o.modern?.0085:.007,15),short=o.half?limbCreases(seed+side,.6,inner,.005,9):null,rounded=(u,w)=>.005*bell(u,.42,.08)*Math.abs(Math.cos(w))+.004*bell(u,.2,.08)
       if(bareArm||o.half)tube([top,s,mix(s,e,.55),e,mix(e,h,.3),mix(e,h,.93)],[[.036,.045],[.056,.06],[.05,.053],[.04,.042],[.043,.044],[.026,.022]],flesh,{n:16,steps:5,relief:rounded})
       if(o.pteruges)k.frame(s,e.map((v,i)=>v-s[i]),[1,0,0],()=>{for(let i=0;i<11;i++){const a=i/11*TAU,q=o.half?.082:.069;at([.05,q*Math.cos(a),q*Math.sin(a)],[a,0,0],()=>{box([0,0,0],[.13,.006,.034],o.pteruges);box([.052,.0035,0],[.012,.002,.034],o.muscle?['#d9b04a','cloth']:['#8a2c26','cloth'])})}})
@@ -215,11 +228,16 @@ function figure(k,o,pose=o.pose||'stand',seed=1){
         if(o.cuffs){const wide=cut==='open'?1.12:1,c0=mix(e,h,cut==='open'?.52:.66),c1=mix(e,h,.915);tube([c0,mix(c0,c1,.08),c1,mix(e,h,.905)],[[.05,.052],[.053*wide,.056*wide],[.0505*wide,.053*wide],[.037,.039]],cloth(o.cuffs),{n:18,steps:2});if(!riding||o.buttons)for(let i=0;i<3;i++){const q=mix(e,h,cut==='open'?.62+i*.1:.72+i*.075);ball([q[0],q[1],q[2]+(.0535*wide-(cut==='open'?0:.001))*side],[.007,.007,.0035],buttonLook,{n:7})}}
         else if(!mail)tube([mix(e,h,.83),mix(e,h,.905)],[.0425,.0415],look,{n:16,steps:1})
       }
-      const along=h.reduce((v,q,i)=>v+(q-start[i])*line[i],0)/reach,off=Math.hypot(...h.map((q,i)=>q-start[i]-line[i]/reach*along)),armed=o.arms&&off<.075&&along>-.1,holding=o.arms==='bow'||o.arms==='sling'&&side>0?[0,1,0]:armed?line:side<0&&o.shield?[0,1,0]:side<0&&riding?[0,.2,1]:null
-      hand(k,armed&&o.arms!=='bow'?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','staff','eagle'].includes(o.arms)?.014:o.arms==='javelin'?.01:.019)
+      if(o.slashes){const c=cloth(o.slashes);for(const [p,q,r] of [[s,e,.078],[e,h,.062]]){const at1=mix(p,q,.15),at3=mix(p,q,p===s?.92:.7);tube([at1,mix(p,q,.5),at3],[[r*.8,r*.8],[r,r],[r*.72,r*.72]],look,{n:20,steps:5,relief:(u,w)=>.004*Math.cos(w*8)});k.frame(at1,q.map((v,i)=>v-p[i]),[0,1,0],()=>{const l=Math.hypot(...at3.map((v,i)=>v-at1[i]));for(let i=0;i<8;i++){const a=i/8*TAU+.39,P=(x,d)=>[x*l,d*Math.cos(a),d*Math.sin(a)];tube([P(.12,r*.84),P(.5,r*1.03),P(.88,r*.78)],[.003,.009,.003],c,{n:6,steps:4})}})}}
+      if(o.tails){const m=mix(s,e,.8);for(let i=0;i<9;i++){const a=i/9*TAU;tube([[m[0]+.045*Math.cos(a),m[1],m[2]+.045*Math.sin(a)],[m[0]+.075*Math.cos(a),m[1]-.07,m[2]+.075*Math.sin(a)],[m[0]+.07*Math.cos(a),m[1]-.17,m[2]+.07*Math.sin(a)]],[.012,.016,.003],[o.tails,'fur'],{n:6,steps:3})}}
+      const along=h.reduce((v,q,i)=>v+(q-start[i])*line[i],0)/reach,off=Math.hypot(...h.map((q,i)=>q-start[i]-line[i]/reach*along)),armed=o.arms&&off<.075&&along>-.1,holding=bowed||o.arms==='sling'&&side>0?[0,1,0]:armed?line:side<0&&o.shield?[0,1,0]:side<0&&riding?[0,.2,1]:null
+      hand(k,armed&&!bowed?start.map((v,i)=>v+line[i]/reach*along):h,e,side,o.gloves?cloth(o.gloves):flesh,holding,['spear','lance','pike','sarissa','pilum','sword','sabre','straight','kukri','iklwa','axe','katana','longpike','kopia','staff','eagle'].includes(o.arms)?.014:o.arms==='javelin'?.01:.019)
     }
-    if(o.arms)weapon(k,o.arms,start,end,o.sling&&strapLook(o.sling))
+    const fight=()=>{arm(1,hold.r);if(o.arms)weapon(k,o.arms,start,end,o.sling&&strapLook(o.sling),act)}
+    arm(-1,hold.l)
+    if(act==='swing'||act==='cast')k.swings([0,1.395,.168],hold.r[1][1]>1.4?-1.25:o.arms==='staff'?-.5:.9,act==='cast',fight);else fight()
     if(o.spare)for(let i=0;i<o.spare;i++)bar([hold.l[1][0]-.03,hold.l[1][1]-.5,hold.l[1][2]+.05+i*.02],[hold.l[1][0]+.05+i*.03,hold.l[1][1]+.75,hold.l[1][2]+.03+i*.03],.008,ash,.008,6)
+    if(o.pavise)shield(k,'gerrhon',{shieldColour:o.pavise,mark:o.pavise},[.62,.62,-.12],[0,0,-.06])
     if(o.shield)shield(k,o.shield,o,[hold.l[1][0]+(o.shield==='round'?.06:-.03),hold.l[1][1]+(o.shieldUp??.02),hold.l[1][2]],[0,o.shieldTurn??.35,0])
     if(o.slungShield)at([-.2,1.2,0],[0,Math.PI,0],()=>shield(k,o.slungShield,o,[0,0,0],[0,0,0]))
     if(o.quiver){tube([[-.17,1.0,.1],[-.175,1.25,.01],[-.17,1.5,-.08]],[[.042,.036],[.052,.044],[.054,.046]],hide,{n:16,steps:3});for(const t of [.05,.5,.95])ring([-.17,1.0+.5*t,.1-.18*t],.054,.004,bronze,[Math.PI/2-.36,0,0],18);over(-1,hide,.022,.008);for(let i=0;i<7;i++){const x=-.17+(roll()-.5)*.06,z=-.08+(roll()-.5)*.06;bar([x,1.45,z],[x,1.6,z-.05],.0035,ash,.0035,5);for(let j=0;j<3;j++)k.frame([x,1.55,z-.035],[0,1,-.36],[Math.cos(j*2.1),0,Math.sin(j*2.1)],()=>box([.02,.009,0],[.055,.014,.0012],white))}}
@@ -240,5 +258,8 @@ export function buildUnit(form){
       else figure(k,o,o.pose,i+1)
     })
   })
-  return k.made(scale)
+  const made=k.made(scale)
+  // Muskets on the shoulder do not go off.
+  made.muzzles=made.muzzles.filter(m=>!m.cal||Math.abs(m.way[1])<.35)
+  return made
 }

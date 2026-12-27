@@ -6,6 +6,8 @@ import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
 import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
+import {capital,capitalLate,capitalGuns} from './capitalClasses.js'
+import {refit} from './steelTowers.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
@@ -13,14 +15,15 @@ import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns}
+refit(steel)
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
 /** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
 export const craft={}
-const late=new Set([pacific,atlantic,kriegsmarine].flatMap(list=>Object.values(list))) // ships of the Second World War
+const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
 // How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.
@@ -186,6 +189,7 @@ function build(c,detail,fittings,name){
   })
 
   // Superstructure, conning tower and bridge
+  if(c.flight)pen.over=c.island||0
   for(const [a,b,w,y,h] of c.houses||[]){
     const l=(b-a)*L,x=X((a+b)/2)
     box(x,y+sheer((a+b)/2),0,l,h,w,Math.min(w*.28,l*.2),{lidKind:2})
@@ -243,7 +247,7 @@ function build(c,detail,fittings,name){
   const wings=[]
   if(c.bridge){
     let y=by
-    if(!c.small)tube(X(bf)+4.2*small,0,2.6*small,2.6*small,y-3.2,y+1.6) // conning tower
+    if(!c.small&&!c.flight)tube(X(bf)+4.2*small,0,2.6*small,2.6*small,y-3.2,y+1.6) // conning tower
     for(let k=0;k<levels;k++){
       const w=(11.5-2.2*k)*small,l=(7-1.1*k)*small
       wings.push([X(bf)-k*.7,y+2.5*Math.max(.8,small)+.18,l+1.6,c.flight?w*.8:Math.min(B*.92,w+(k?1.5:5*small)),w])
@@ -251,12 +255,12 @@ function build(c,detail,fittings,name){
       using({kind:2,colour:c.paint?.flight?paint.deck:[.25,.19,.12]},()=>box(X(bf)-k*.7,y+2.5*Math.max(.8,small),0,l+1.6,.18,c.flight?w*.8:Math.min(B*.92,w+(k?1.5:5*small)),1))
       y+=2.5*Math.max(.8,small)+.18
     }
-    if(detail){
+    if(detail&&levels){
       using({colour:[.3,.3,.28]},()=>box(X(bf)-levels*.6,y,0,4.4*small,1.05,6.4*small,.8,{lid:false})) // canvas round the upper bridge
       if(fit&&levels)fit.bridge(wings,[X(bf)-levels*.6,y,6.4*small]);else box(X(bf)-levels*.6,y,0,1.2,1.5,1.2);if(detail>1){spar([X(bf)-1,y,0],[X(bf)-1,y+2.2,0],.14);using({colour:dark},()=>{spar([X(bf)-1,y+2.2,-1.8*small],[X(bf)-1,y+2.2,1.8*small],.22)})}
     }
     // Searchlights on the wings of the bridge
-    if(detail&&!c.small)for(const z of [1,-1])for(const [x,h] of [[X(bf)-1.5,by+2.7],[X(c.funnels.at(-1)[0])-5.5,c.funnels.at(-1)[3]*.55]]){if(fit){fit.lamp(x,h-.1,z*4.4*small,h>by+3?Math.PI-.5*z:.35*z);if(h>by+3)spar([x,top(.6)+1,z*4.4*small],[x,h-.2,z*4.4*small],.28);continue}using({colour:[.3,.31,.31]},()=>spar([x-.6,h+1.2,z*4.4*small],[x+.5,h+1.2,z*4.4*small],.75,.75,10));spar([x,h-(h>by+3?h-top(.6)-3:0),z*4.4*small],[x,h+.7,z*4.4*small],.22)}
+    if(detail&&!c.small&&!c.flight)for(const z of [1,-1])for(const [x,h] of [[X(bf)-1.5,by+2.7],[X(c.funnels.at(-1)[0])-5.5,c.funnels.at(-1)[3]*.55]]){if(fit){fit.lamp(x,h-.1,z*4.4*small,h>by+3?Math.PI-.5*z:.35*z);if(h>by+3)spar([x,top(.6)+1,z*4.4*small],[x,h-.2,z*4.4*small],.28);continue}using({colour:[.3,.31,.31]},()=>spar([x-.6,h+1.2,z*4.4*small],[x+.5,h+1.2,z*4.4*small],.75,.75,10));spar([x,h-(h>by+3?h-top(.6)-3:0),z*4.4*small],[x,h+.7,z*4.4*small],.22)}
   }
 
   // Funnels with casing, cap, steam pipes and stays
@@ -341,7 +345,7 @@ function build(c,detail,fittings,name){
   })
   // Wireless aerials between the mastheads
   if(detail&&tips.length>1&&!c.old)for(const z of detail>1?[-2.2,-.8,.8,2.2]:[-1.5,1.5]){const k=B/27;line([tips[0][0],tips[0][1]-1.5,z*k],[tips[1][0],tips[1][1]-1.5,z*k],[.12,.12,.12])}
-  using({colour:[.4,.36,.28]},()=>{spar([X(.992),deckAt(.99),0],[X(1.006),deckAt(.99)+(c.small?3.5:7),0],.09);spar([X(.008),deckAt(.01),0],[X(.004),deckAt(.01)+(c.small?2.6:5),0],.08)})
+  if(!c.flight)using({colour:[.4,.36,.28]},()=>{spar([X(.992),deckAt(.99),0],[X(1.006),deckAt(.99)+(c.small?3.5:7),0],.09);spar([X(.008),deckAt(.01),0],[X(.004),deckAt(.01)+(c.small?2.6:5),0],.08)})
 
   pen={...pen,over:0}
   // Turrets and guns. Everything of a mounting turns about its centre in the shader, and the barrels can run back.
@@ -414,6 +418,7 @@ function build(c,detail,fittings,name){
     if(!detail)continue
     // German cranes were bent like a goose neck; British ships used a derrick at the mast.
     if(c.german){const z=side*B*.3,base=top(f);let was=[x,base,z];tube(x,z,.7,.7,base,base+5);for(let k=1;k<=6;k++){const w=k/6*Math.PI*.62,p=[x-9*Math.sin(w)*.75,base+5+8.5*Math.sin(w*.8),z+side*(1-Math.cos(w))*4.5];spar(k===1?[x,base+5,z]:was,p,.42-.03*k);was=p}line(was,[was[0],was[1]-4,was[2]])}
+    else if(f>.9){tube(x,0,.7,.6,top(f),top(f)+3.2,{n:12});const g=[x-10,top(f)+7.4,side*3];spar([x,top(f)+3,0],g,.3,.16,6);line([x,top(f)+3.4,0],g);line(g,[g[0],g[1]-3.4,g[2]])} // for the aircraft at the stern
     else{spar([x,top(f)+3,0],[x-15,top(f)+13,0],.32,.18);line([x-15,top(f)+13,0],[X(c.masts[0][0]),c.masts[0][3]-3,0])}
   }
   // Torpedo tubes on both sides of the deck: place, off the centre line, angle, how many (four if not told)
@@ -434,6 +439,22 @@ function build(c,detail,fittings,name){
     for(const f of lifts)mark(rect(X(f),0,14,13),(paint.flight||[.3,.25,.17]).map(v=>v*.72))
     if(us)for(let x=a-12;x>b+12;x-=9)mark(rect(x,0,5,.5),[.5,.5,.48])
     else{for(const z of [-w*.8,w*.8])mark(rect((a+b)/2,z,(a-b)*.86,.35),[.55,.54,.5]);mark(ring(a-L*.09,0,w*.62,w*.62,28),[.55,.54,.5]);using({kind:5,colour:[.42,.035,.03]},()=>face(ring(a-L*.09,0,w*.56,w*.56,28).map(([x,z])=>[x,high+.09,z]),null,[0,1,0]))}
+    // Gun platforms beside the deck on brackets: place, off the centre line, height of the floor, radius
+    for(const [f,z,y,r] of c.tubs||[]){
+      const s=Math.sign(z),x=X(f),in2=s*Math.min(half(f,Math.min(y,top(f))),w)*.96,edge=[[x+r,z],...Array.from({length:detail>1?9:4},(_,i,n=detail>1?8:3)=>[x+r*Math.cos(i/n*Math.PI),z+s*r*Math.sin(i/n*Math.PI)]),[x-r,z]],floor=[[x+r*1.15,in2],...edge,[x-r*1.15,in2]]
+      prism(floor,floor,y-.35,y);using({kind:0,colour:dark},()=>face(floor.map(([a,b])=>[a,y-.35,b]),null,[0,-1,0]))
+      for(let i=0;i<edge.length-1;i++){const [a,b]=edge[i],[a2,b2]=edge[i+1];if(Math.hypot(a2-a,b2-b)>.01)face([[a,y,b],[a2,y,b2],[a2,y+1.05,b2],[a,y+1.05,b]],null,[(a+a2)/2-x,0,(b+b2)/2-z])}
+      if(detail)for(const d of [.7,-.7])spar([x+d*r,y-.3,z+s*r*.6],[x+d*r,y-2.2-r*.5,in2],.16,.16,4)
+    }
+    // Doors along the sides of the hangar, some rolled up
+    if(detail&&c.doors){
+      const foot=Math.min(top(.3),top(.7))+.3,tall=high-2-foot,q=Math.min(B*.92,wide*.94)/2+.05,[from2,to2]=c.doors,many=Math.round((to2-from2)*L/12)
+      for(const s of [1,-1])for(let i=0;i<many;i++){
+        const x=X(from2+(i+.5)/many*(to2-from2)),open=(i*7+(s>0?2:0))%5<2
+        using({colour:open?[.022,.025,.03]:paint.grey.map(v=>v*.72)},()=>box(x,foot,s*q,9,tall,.12))
+        if(detail>1)using({colour:paint.grey},()=>{for(const d of [4.8,-4.8])box(x+d,foot-.3,s*(q+.1),.4,tall+.7,.35);if(!open)for(let k=1;k<6;k++)box(x,foot+tall*k/6,s*(q+.07),9,.07,.06)})
+      }
+    }
     // Funnels bent down over the side
     for(const [f,l,z] of trunks)using({colour:paint.funnel},()=>{let was=[X(f),high-3.4,z-Math.sign(z)*4];for(const [out,down] of [[1.5,-3.2],[5,-4.4],[7,-7.5]]){const p=[X(f),high+down,z-Math.sign(z)*4+Math.sign(z)*out];spar(was,p,l/2);was=p}})
     if(fit)fit.flightDeck()
