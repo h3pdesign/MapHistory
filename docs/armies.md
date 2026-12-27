@@ -1,19 +1,19 @@
 # Tanks, guns and soldiers
 
-The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 85 tanks and armoured cars from 1916 to the Leopard 2, 149 guns and engines of war since antiquity, 67 torpedoes, bombs and shells and 110 units of soldiers: the Greek world, Rome, the ancient East and the other enemies of both, warriors and soldiers from the first caliphs to Charles XII, and the armies from the Seven Years' War to the war in Afghanistan of the 1980s. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `ancient`, `medieval`, `foot` and `horse`, for the weapons `torpedo`, `mine`, `bomb`, `rocket` and `shell`, the parts `ships`, `arms`, `ordnance` and `units`.
+The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 116 tanks and armoured cars from 1914 to the Leopard 2, 150 guns and engines of war since antiquity, 76 torpedoes, bombs and shells and 110 units of soldiers: the Greek world, Rome, the ancient East and the other enemies of both, warriors and soldiers from the first caliphs to Charles XII, and the armies from the Seven Years' War to the war in Afghanistan of the 1980s. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `ancient`, `medieval`, `foot` and `horse`, for the weapons `torpedo`, `mine`, `bomb`, `rocket` and `shell`, the parts `ships`, `arms`, `ordnance` and `units`.
 
 ## Files
 
 | File in `src/land` | What it holds |
 | --- | --- |
-| `units.js`, `arms.js`, `moreTankFacts.js`, `moreGuns.js` | Facts and texts in both languages, keys of the sources, events and battles |
+| `units.js`, `arms.js`, `earlyTankFacts.js`, `moreTankFacts.js`, `moreGuns.js` | Facts and texts in both languages, keys of the sources, events and battles |
 | `sources.js` | The sources with their addresses |
 | `unitForms.js` | Dress, arms and formation of each unit, in the words of `soldiers.js` |
 | `soldiers.js` | Draws the figures: poses, coats, armour and equipment |
 | `garment.js` | The surface of a clothed body with its folds. Belts, buttons, pockets and seams are laid on it by height and angle |
 | `bodyParts.js`, `headgear.js` | Faces, hands and feet; hats and helmets |
 | `weapons.js`, `shields.js`, `horse.js` | Each firearm by its pattern, blades and spears; shields; horses with their tack |
-| `tanks.js`, `moreTanks.js`, `newTanks.js`, `tankKit.js`, `tankFit.js` | Each tank from its own measures, the parts that all have in common, and the fittings of each one: tools, ropes, spare links, boxes, aerials |
+| `earlyTanks.js`, `earlyTanks2.js`, `tanks.js`, `moreTanks.js`, `newTanks.js`, `tankKit.js`, `tankFit.js` | Each tank from its own measures, the parts that all have in common, and the fittings of each one: tools, ropes, spare links, boxes, aerials |
 | `cannons.js` | Guns on wooden carriages from calibre, length of barrel and height of wheels |
 | `fineCannons.js` | The same guns as they are seen in the register: carriages of three kinds, barrels with their mouldings, tools |
 | `guns.js` | Measures of the steel guns with recoil cylinders and shields, and their light form for the battlefields |
@@ -39,11 +39,21 @@ Soldiers fight with what they hold. Firearms shoot like the guns above. For the 
 
 ## Torpedoes, bombs and shells
 
-`src/land/ordnance.js` holds the 67 weapons with size, weight, texts and sources, `src/land/ordnanceForms.js` draws them. On its own page a weapon lies on a base with a rule of 1 m or 10 cm. To add one, write its line in `list`, its drawing in `ordnanceForms`, and run `node scripts/land-pictures.mjs`.
+`src/land/ordnance.js` holds the 76 weapons with size, weight, texts and sources, `src/land/ordnanceForms.js` draws them. On its own page a weapon lies on a base with a rule of 1 m or 10 cm. To add one, write its line in `list`, its drawing in `ordnanceForms`, and run `node scripts/land-pictures.mjs`.
 
 The field `on` says what carried it: ids of aircraft, tanks and guns, or for ships a rule by navy, years, kind and gun. The rule finds types that fit, not what lay on board on a given day, and the page of the ship says so. From it come the tiles on both pages and the weapons in front of the stand (`src/beside.js`), the three longest. They have the scale of the model, unless they would be too small to see. Then the line below the picture says how many times larger they are drawn.
 
 Estimated are the outer form of the 80 cm shell and the Parrott shell, the size of chain shot and depth charge, and most paints and markings, which changed with year and factory.
+
+## German Wunderwaffen
+
+`#ships?part=wonder` lists the German “Wunderwaffen” from all parts of the register, sorted by what became of them: built and used, built and tested, begun, only planned. [wonderWeapons.js](../src/wonderWeapons.js) holds the list, the text above it and its sources. That a weapon was used in the war is said only there; begun and planned is the mark `b` of the model (see [ships.md](ships.md)), and a test compares both.
+
+- The 20 models made for it: four vehicles in [wonderTanks.js](../src/land/wonderTanks.js), nine missiles and the V-3 in [wonderForms.js](../src/land/wonderForms.js), their facts in [wonderFacts.js](../src/land/wonderFacts.js); six aircraft in [wonders.js](../src/planes/more/wonders.js) with [wondersData.js](../src/planes/more/wondersData.js).
+- Taken from the sources are length, span, diameter and weapons where the page names them. Everything else about the form is estimated, as are all paints. For the Horten XVIII even length and span are; for the Hs 293 the length.
+- Speeds and ranges of aircraft that never flew stand in their text as hopes of the makers, not in the table.
+- The V-3 is the short gun of Lampaden, lying level. Only its lower part with six of the twelve chambers a barrel had is drawn.
+- Flying discs, the “Glocke” and a finished bomber for America have no proof and no model.
 
 ## Guns on the battlefields
 
@@ -52,6 +62,7 @@ In the 3D view of a land battle each battery stands on the terrain as a small gu
 ## How sure the models are
 
 - **Tanks and armoured cars** have the length, width and height of the sources. For the Tiger II, the IS-2, the Char B1 bis, the Type 97 and the FCM 36 no size was found in the sources used, and their pages give none. Plan of wheels, turret and gun follow what is generally known of the type. For the KV-2 one source gives a height of 3.94 m; the 3.25 m of another are used, which fit the drawings of the type. The vehicles of `moreTankFacts.js` rest on one source each; the places of their wheels, fittings and paint are estimated, and the tanks after 1945 show one version of many. The width of the T-26 also comes from a second source. Several tanks have equipment that crews usually carried; places of tools, spare links and boxes are typical, not those of a certain vehicle. Fittings are simplified, and the paint is one that was in use. The track links, weld seams, rivets, suspension arms and bolts are drawn by `tankKit.js` for all tanks alike: `joint` says whether plates are welded or riveted, `tread` which kind of link the track has. The number of links and rivets is not counted from the original.
+- **Early tanks**: those of 1914 to 1918 and the prototypes are drawn from their measures and what their sources describe, mostly one for each. Places of rivets, flaps and louvres, and most camouflage, are estimated. The K-Wagen was never finished and stands as it was planned; the A7V-U and the Tsar Tank were single machines, taken apart long ago. For Little Willie and the Fiat 3000 only the length was found.
 - **Guns** follow calibre, length of barrel and height of wheels where a source gives them. The carriages show the common form of each army. The measures of the Prussian 6-pounder are those of the pattern of 1816.
 - **Later guns.** The length of the Prussian C/64 and of the coastal gun C/36 is estimated, as are most wheels and carriages of the 17th and 19th century. So are the barrels of the Armstrong gun, the mitrailleuse, Big Bertha (one source gives the length of the older Gamma howitzer), the 13-inch mortar and the Type 92, and wheels, trails and shields of nearly all guns of the World Wars.
 - **The first guns.** The pole and rests of the hand cannon, the block of the Loshult gun, the bed of the bombard and the beams below the Dardanelles gun are added after the usual form. The date of the hand cannon and its measures come from one handbook. The weight of Mons Meg and of the Swedish 3-pounder differs between sources.

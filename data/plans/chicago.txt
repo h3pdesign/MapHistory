@@ -92,7 +92,7 @@ x|2|1991|||Chicago Place||at:-87.624942,41.895336,4365
 x|2|1885|||Dearborn Station||l:-87.62830,41.87216
 t|2|1881|||St. Stanislaus Kostka Church||at:-87.662152,41.90597,1441
 t|2|1913|||St. Nicholas Cathedral||at:-87.683871,41.896985,1142
-t|2|1853|||Shimer College||at:-87.625882,41.832048,678
+t|2|2006|2017||Shimer College||at:-87.625882,41.832048,678
 s|2|1910|||Merle Reskin Theatre||at:-87.625317,41.873421,891
 x|2|2005|||One South Dearborn||at:-87.628731,41.881559,2405
 x|2|1983|||333 Wacker Drive||at:-87.635861,41.886173,2516
@@ -119,7 +119,7 @@ x|2|1985|||425 South Financial Place||at:-87.632229,41.875934,2498
 x|2|1933|1934||Sky Ride||l:-87.61150,41.86090
 t|2|1874|||Second Presbyterian Church||at:-87.624384,41.855769,1437
 x|2|1985|||James R. Thompson Center||at:-87.631676,41.885125,9558
-s|2|1925|||Goodman Theatre||at:-87.629888,41.885112,4625
+s|2|2000|||Goodman Theatre||at:-87.629888,41.885112,4625
 x|2|1908|||Kinzie Street railroad bridge||l:-87.63920,41.88850
 o|2|2004|||Lurie Garden||at:-87.622536,41.882575,96251
 s|2|1871|1871||Union Base-Ball Grounds||l:-87.62417,41.88361
@@ -128,7 +128,7 @@ x|2|1928|||333 North Michigan||at:-87.624209,41.887679,1059
 x|2|1893|||Courthouse Place||at:-87.630135,41.890231,1396
 s|2|1970|2015||Bijou Theater||l:-87.63432,41.90717
 t|2|1898|||St. John Cantius|St. John Cantius Church|at:-87.65303,41.896855,1644
-s|2|1974|||Steppenwolf Theatre Company||at:-87.64868,41.91261,1247
+s|2|1991|||Steppenwolf Theatre Company||at:-87.64868,41.91261,1247
 x|2|1909|||Brooks Building||at:-87.634793,41.877884,1358
 x|2|1879|1972||First Leiter Building||at:-87.634296,41.880968,2622
 x|2|1890|1911|~|Rand McNally Building||at:-87.633023,41.879065,4657
@@ -151,13 +151,13 @@ a|3|2004|||Grainger Plaza||at:-87.623294,41.882612,2155
 x|3|1911|||Peoples Gas Building||at:-87.624947,41.879922,3053
 o|3|2012|||Maggie Daley Park||at:-87.61873,41.882727,112540
 x|3|1909|||Kinzie Street Bridge||l:-87.63940,41.88907
-x|3|1853|||Wells Street Station|Chicago Wells Street Station|at:-87.635381,41.888543,19186
+x|3|1853|1911||Wells Street Station|Chicago Wells Street Station|at:-87.635381,41.888543,19186
 x|3|1929|||Clark Street Bridge||l:-87.63100,41.88750
 x|3|1930|||Wabash Avenue Bridge||l:-87.62680,41.88790
 x|3|1914|||Three Arts Club of Chicago||at:-87.630492,41.906006,1274
 t|3|1918|||Saint Clement Catholic Church||at:-87.646124,41.928277,883
 x|3|1981|||200 South Wacker Drive||l:-87.63768,41.87889
-x|3|1905|||Chicago Federal Building||at:-87.628965,41.878838,3730
+x|3|1905|1965||Chicago Federal Building||at:-87.628965,41.878838,3730
 x|3|2004|||The Pinnacle||at:-87.627147,41.894504,2295
 t|3|1875|||St. James Cathedral||at:-87.626377,41.894597,1458
 o|3|1877|||Lincoln Park Conservatory||l:-87.63530,41.92400

@@ -101,8 +101,7 @@ static float2 leaning(float3 eye,float2 p) {
 struct Colour {float3 rgb;};
 struct Painter {
     float2 at;int kind;float tall;Colour diffuseColor;float3 site;float2 lean;
-varying float3 vSite;
-      float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(float2(p.x,p.y-spring))-half_;}
+float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(float2(p.x,p.y-spring))-half_;}
       float chance(float2 p){return fract(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
       // Soft spots without a pattern, from 0 to 1.
       float grain(float2 p){float2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(chance(i),chance(i+float2(1.,0.)),f.x),mix(chance(i+float2(0.,1.)),chance(i+1.),f.x),f.y);}

@@ -266,7 +266,7 @@ s|2|1913|||Club Fugazi||at:-122.410278,37.799645,523
 x|2|1904|||Flood Building||at:-122.406933,37.78492,7875
 x|2|1874|||Old San Francisco Mint|Old United States Mint|at:-122.407267,37.782737,3111
 x|2|1933|||Lefty O'Doul Bridge|Lefty O’Doul Bridge|l:-122.39000,37.77670
-x|2|1915|||Third and Townsend Depot||at:-122.392887,37.778098,8391
+x|2|1915|1976||Third and Townsend Depot||at:-122.392887,37.778098,8391
 o|2|1915|||Bayview Park||at:-122.393482,37.715285,243939
 s|2|1888|||Bayview Opera House||at:-122.390167,37.735147,578
 s|2|1869|1906||California Theatre||l:-122.40483,37.79092
@@ -276,7 +276,7 @@ o|2|1876|||Pioneer Park||at:-122.406026,37.802692,22916
 x|2|1875|||Yerba Buena Light||l:-122.36100,37.80720
 o|2|1927|||Larsen Park||l:-122.47667,37.73972
 t|2|1964|||Congregation Beth Israel Judea|Congregation Beth Israel-Judea|at:-122.474567,37.713098,1366
-x|2|1925|||Fleishhacker Pool||l:-122.50598,37.73348
+x|2|1925|1981||Fleishhacker Pool||l:-122.50598,37.73348
 x|2|1925|||Mother's Building||l:-122.50250,37.73472
 o|2|1928|||Shakespeare Garden||l:-122.46694,37.76833
 x|2|1911|||Cecil F. Poole House||at:-122.468925,37.72717,237
@@ -285,7 +285,7 @@ o|2|1926|||McLaren Park||at:-122.417542,37.717454,1399147
 o|3|1894|||Precita Park||at:-122.41209,37.747093,8225
 s|3|1953|||Dante Benedetti Diamond at Max Ulrich Field||l:-122.44806,37.77694
 x|3|1883|||Frank G. Edwards House||at:-122.422928,37.749294,132
-s|3|1887|||Haight Street Grounds||l:-122.45152,37.76755
+s|3|1887|1895||Haight Street Grounds||l:-122.45152,37.76755
 s|3|1924|||Kezar Pavilion||at:-122.453886,37.767511,3226
 x|3|1896|||McLaren Lodge||at:-122.454749,37.771864,571
 s|3|1984|||Artists' Television Access||at:-122.421398,37.757032,360
@@ -314,7 +314,7 @@ s|3|1909|||Toni Rembe Theater|American Conservatory Theater|at:-122.410028,37.78
 x|3|1917|||Metropolitan Club||at:-122.411139,37.789176,1523
 s|3|1926|||Alhambra Theatre||at:-122.421947,37.798373,948
 o|3|1920|||Moscone Recreation Center||at:-122.433201,37.802386,47706
-s|3|1911|||Alcazar Theatre||at:-122.409341,37.785813,2644
+s|3|1911|1962||Alcazar Theatre||at:-122.409341,37.785813,2644
 o|3|1976|||Waterfront Park||l:-122.408139,37.808025
 t|3|1860|1906||National Shrine of St. Francis of Assisi||l:-122.40778,37.79889
 x|3|1908|||Phelan Building||at:-122.405489,37.786371,2309

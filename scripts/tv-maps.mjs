@@ -1,4 +1,4 @@
-// Packs the map code of the website into one file for JavaScriptCore on Apple TV, with a list of the regions and maps.
+// Packs the map code of the website, and the running engines, into files for JavaScriptCore on Apple TV, with a list of the regions and maps.
 import {copyFile,mkdir,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import vm from 'node:vm'
@@ -13,6 +13,12 @@ const shipPages=Object.entries(specials).map(([id,{load}],i)=>{
   return {id,line:`import {createSpecial as s${i}} from ${JSON.stringify(src+page.slice(2))}`,name:'s'+i}
 })
 const shipModule=shipPages.map(p=>p.line).join('\n')+'\nexport default {'+shipPages.map(p=>JSON.stringify(p.id)+':'+p.name).join(',')+'}'
+/** Packs the running engines into a small file of their own. */
+export async function packRunner(out){
+  const made=await build({configFile:false,logLevel:'warn',root:src,publicDir:false,
+    build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/engines.js',formats:['iife'],name:'engines'}}})
+  await writeFile(out+'/engines.js',made[0].output[0].code)
+}
 export async function packMaps(out){
   const made=await build({
     configFile:false,logLevel:'warn',root:src,publicDir:false,

@@ -24,7 +24,8 @@ export async function packWars({out,save,known}){
   const texts=await load('worldwars/overview.json'),maps=await Promise.all(['ww1','ww2'].map(id=>load(id+'/stages.json')))
   await mkdir(out+'/worldwars',{recursive:true})
   const cards=[]
-  for(const {id,name,cards:row} of themes)cards.push({id,name,cards:(await Promise.all(row.map(async ([href,image,belongs,years,title,text])=>{
+  // The parts of the register have no address in the app.
+  for(const {id,name,cards:row} of themes)cards.push({id,name,cards:(await Promise.all(row.filter(([href])=>!href.startsWith('#ships')).map(async ([href,image,belongs,years,title,text])=>{
     const to=goal(href,known)
     const picture=image&&'worldwars/'+image.replaceAll('/','-')
     if(image)await copyFile('public/'+image,out+'/'+picture)

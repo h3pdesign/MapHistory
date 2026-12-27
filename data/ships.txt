@@ -2790,3 +2790,500 @@ fate Struck a reef off Haiti on 28 January 1946 and sank | Am 28. Januar 1946 vo
 en The schooner fished on the Grand Banks and raced against the fastest fishing boats of the United States. She won in 1921, 1922, 1931 and 1938. Sold in 1942, she carried freight in the Caribbean until she was lost.
 de Der Schoner fischte auf den Neufundlandbänken und segelte gegen die schnellsten Fischerboote der Vereinigten Staaten. Er siegte 1921, 1922, 1931 und 1938. 1942 verkauft, trug er Fracht in der Karibik, bis er verloren ging.
 see https://www.wjroue.ca/bluenose/bluenose/ William J. Roué, Bluenose
+
+# Large warships that were begun and never finished, or only planned. Models: src/unbuiltClasses.js
+= steel:Battleship H | armour | germany | 1939
+name Battleship H | Schlachtschiff H
+model h39
+state begun
+built | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+rig Diesel engines, 30 knots | Dieselmotoren, 30 Knoten
+fate Work stopped in September 1939, broken up on the slip in 1941 | Bau im September 1939 eingestellt, 1941 auf der Helling abgebrochen
+en The first of six battleships of the Z Plan, larger than the Bismarck and armed with eight 40.6 cm guns. Her keel was laid six weeks before the war. Then submarines came first, and the steel on the slip was scrapped.
+de Das erste von sechs Schlachtschiffen des Z-Plans, größer als die Bismarck und mit acht 40,6-cm-Geschützen. Sechs Wochen vor dem Krieg wurde der Kiel gelegt. Dann hatten U-Boote Vorrang, und der Stahl auf der Helling wurde verschrottet.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/index.html German Navy, Battleship H
+see https://ww2db.com/facility.php?q=210 World War II Database, Blohm und Voss
+
+= steel:H 44 | armour | germany | 1944
+model h44
+state planned
+rig 30 knots | 30 Knoten
+fate Only a study | Nur eine Studie
+en The last and largest study of the H series: 345 metres long, 141,500 tons and guns of 50.8 cm. Nobody meant to build her. The designers wanted to know how large a battleship would have to be to withstand bombs.
+de Die letzte und größte Studie der H-Reihe: 345 Meter lang, 141.500 Tonnen und Geschütze von 50,8 cm. Gebaut werden sollte sie nicht. Die Konstrukteure wollten wissen, wie groß ein Schlachtschiff sein müsste, um Bomben zu widerstehen.
+look Length and guns are published ones. The beam of 51.5 m and everything above the deck are estimated, drawn after the design of 1939. | Länge und Geschütze sind veröffentlichte Angaben. Die Breite von 51,5 m und alles über dem Deck sind geschätzt und nach dem Entwurf von 1939 gezeichnet.
+see https://german-navy.de/kriegsmarine/zplan/battleships/schlachtschiffh/designs/h44/index.html German Navy, design H 44
+
+= steel:Battlecruiser O | armour | germany | 1939
+name Battlecruiser O | Schlachtkreuzer O
+model o38
+state planned
+rig Diesel engines and steam turbines, 33 to 35 knots | Dieselmotoren und Dampfturbinen, 33 bis 35 Knoten
+crew 1,965 | 1965
+fate Never laid down | Nie auf Kiel gelegt
+en Three fast battlecruisers, O, P and Q, were to hunt convoys in the Atlantic and escape from any battleship. Their armour was thin for their size. The outbreak of war ended the plan within weeks.
+de Drei schnelle Schlachtkreuzer, O, P und Q, sollten im Atlantik Geleitzüge jagen und jedem Schlachtschiff davonlaufen. Für ihre Größe waren sie dünn gepanzert. Der Kriegsausbruch beendete den Plan nach wenigen Wochen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/germany/ger_bb_p.htm Navypedia, battlecruisers O, P and Q
+unsure part
+
+= steel:Aircraft carrier B | carrier | germany | 1938
+name Aircraft carrier B | Flugzeugträger B
+model zeppelin38
+state begun
+built | Kiel, Krupp Germaniawerft | Kiel, Krupp Germaniawerft
+rig Steam turbines | Dampfturbinen
+fate Broken up on the slip from February 1940 | Ab Februar 1940 auf der Helling abgebrochen
+en The sister of the Graf Zeppelin had grown up to the armoured deck when work stopped in September 1939. She never received a name. The name Peter Strasser is often given, but it was never confirmed.
+de Die Schwester der Graf Zeppelin war bis zum Panzerdeck gebaut, als die Arbeit im September 1939 endete. Einen Namen erhielt sie nie. Oft wird Peter Strasser genannt, bestätigt ist das nicht.
+look The model shows the Graf Zeppelin, whose sister she was to be. | Das Modell zeigt die Graf Zeppelin, deren Schwester sie werden sollte.
+see https://www.german-navy.de/kriegsmarine/ships/carrier/flugzeugtragerb/history.html German Navy, Aircraft carrier B
+
+= steel:U 112 | submarine | germany | 1939
+model u112
+state planned
+rig Diesel engines and electric motors, 23 knots at the surface, 7 under water | Diesel- und Elektromotoren, 23 Knoten über Wasser, 7 unter Wasser
+crew 110 | 110
+fate Never laid down | Nie auf Kiel gelegt
+en The first of four cruiser submarines of type XI B. They were to fight merchant ships at the surface with four guns in two turrets and carry a small seaplane in a shaft. Britain’s defence at sea made such boats pointless.
+de Das erste von vier Kreuzer-U-Booten des Typs XI B. Sie sollten Handelsschiffe über Wasser mit vier Geschützen in zwei Türmen bekämpfen und in einem Schacht ein kleines Flugzeug mitführen. Gegen die britische Abwehr hätten solche Boote wenig ausgerichtet.
+look Length, beam and turrets are published ones. The shape of tower and casing is estimated after the description. | Länge, Breite und Türme sind veröffentlichte Angaben. Die Form von Turm und Verkleidung ist nach der Beschreibung geschätzt.
+see https://navypedia.org/ships/germany/ger_ss_xi.htm Navypedia, type XI submarines
+see https://uboat.net/boats/nc_112.html uboat.net, U 112
+unsure part
+
+= steel:Mackensen | armour | germany | 1915
+model mackensen
+state begun
+built 1917 | Hamburg, Blohm & Voss | Hamburg, Blohm & Voss
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+crew 1,186 | 1186
+fate Broken up at Kiel in 1922 | 1922 in Kiel abgebrochen
+en The first of four battlecruisers with 35 cm guns. She was launched in April 1917, but men and steel went to the submarines. The Allies wanted her handed over in 1918, and she could not even sail.
+de Der erste von vier Schlachtkreuzern mit 35-cm-Geschützen. Im April 1917 lief sie vom Stapel, doch Arbeiter und Stahl gingen an die U-Boote. Die Alliierten forderten 1918 ihre Auslieferung, dabei konnte sie noch nicht einmal fahren.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/germany/mackensen-class-battlecruiser.php Naval Encyclopedia, Mackensen class
+unsure part
+
+= steel:Ersatz Yorck | armour | germany | 1916
+model ersatzyorck
+state begun
+built | Hamburg, Vulcan | Hamburg, Vulcan
+rig Steam turbines, 27 knots | Dampfturbinen, 27 Knoten
+fate Broken up on the slip | Auf der Helling abgebrochen
+en The planned replacement for the lost cruiser Yorck was a larger Mackensen with 38 cm guns and a single wide funnel. Only a part of her hull was ever put together.
+de Der geplante Ersatz für den verlorenen Kreuzer Yorck war eine größere Mackensen mit 38-cm-Geschützen und einem einzigen breiten Schornstein. Nur ein Teil des Rumpfs wurde je zusammengebaut.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/germany/ger_bb_ersatz_york.htm Navypedia, Ersatz Yorck class
+see https://naval-encyclopedia.com/ww1/germany/mackensen-class-battlecruiser.php Naval Encyclopedia, Mackensen class
+
+= steel:Lion | armour | britain | 1939
+model lion39
+state begun
+built | Tyne, Vickers-Armstrong | Tyne, Vickers-Armstrong
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+crew 1,680 | 1680
+fate Suspended in October 1939, cancelled in 1945 | Im Oktober 1939 zurückgestellt, 1945 gestrichen
+en The successor of the King George V class, with nine 16 inch guns. Lion and Temeraire were begun in the last summer of peace. Escorts were needed more urgently, and work never got going again.
+de Die Nachfolgerin der King-George-V-Klasse, mit neun 40,6-cm-Geschützen. Lion und Temeraire wurden im letzten Friedenssommer begonnen. Geleitschiffe waren dringender, und der Bau kam nie wieder in Gang.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/uk/brit_bb1_lion42.htm Navypedia, Lion class
+unsure part
+
+= steel:G3 | armour | britain | 1921
+model g3
+state planned
+rig Steam turbines, 32 knots | Dampfturbinen, 32 Knoten
+crew 1,716 | 1716
+fate Cancelled under the Washington Treaty in 1922 | 1922 wegen des Washingtoner Vertrags gestrichen
+en Four battlecruisers with all nine heavy guns ahead of the funnels, the third turret behind the bridge. They were ordered in October 1921 and stopped three weeks later, when the great navies met in Washington. Nelson and Rodney show what remained of the idea.
+de Vier Schlachtkreuzer mit allen neun schweren Geschützen vor den Schornsteinen, der dritte Turm hinter der Brücke. Im Oktober 1921 wurden sie bestellt und drei Wochen später gestoppt, als die großen Marinen in Washington verhandelten. Nelson und Rodney zeigen, was von der Idee blieb.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/uk/g3-class-battlecruiser.php Naval Encyclopedia, G3 class
+unsure part
+
+= steel:N3 | armour | britain | 1921
+model n3
+state planned
+rig Steam turbines, 23 knots | Dampfturbinen, 23 Knoten
+fate Cancelled under the Washington Treaty in 1922 | 1922 wegen des Washingtoner Vertrags gestrichen
+en The slower and heavier sister design to the G3, with nine 18 inch guns. No British battleship ever carried a full set of guns that large.
+de Der langsamere und schwerere Bruder des G3-Entwurfs, mit neun 45,7-cm-Geschützen. Kein britisches Schlachtschiff hat je eine volle Bewaffnung dieser Größe getragen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/uk/n3-class-battleships.php Naval Encyclopedia, N3 class
+see https://www.ospreypublishing.com/uk/discover/osprey-publishing/machine-of-the-month/super-battleships-of-world-war-i Osprey Publishing, Super-battleships of World War I
+unsure part
+
+= steel:Incomparable | armour | britain | 1915
+model incomparable
+state planned
+rig Steam turbines of 180,000 horsepower, 35 knots | Dampfturbinen mit 180.000 PS, 35 Knoten
+fate Given up after the Battle of Jutland | Nach der Skagerrakschlacht aufgegeben
+en Admiral Fisher’s last dream: a battlecruiser 1,000 feet long with six 20 inch guns, faster than any other large ship. Her armour would have been thin, and Jutland showed in 1916 what that meant.
+de Admiral Fishers letzter Traum: ein Schlachtkreuzer von 1.000 Fuß Länge mit sechs 50,8-cm-Geschützen, schneller als jedes andere große Schiff. Der Panzer wäre dünn gewesen, und die Skagerrakschlacht zeigte 1916, was das bedeutet.
+look Length, beam and turrets are published ones. Funnels, bridge and masts are estimated after the Repulse of 1916. | Länge, Breite und Türme sind veröffentlichte Angaben. Schornsteine, Brücke und Masten sind nach der Repulse von 1916 geschätzt.
+see https://www.globalsecurity.org/military/world/europe/history/hms-incomparable-specs.htm GlobalSecurity.org, HMS Incomparable
+unsure part
+
+= steel:Malta | carrier | britain | 1943
+model malta
+state planned
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+fate Cancelled at the end of 1945 | Ende 1945 gestrichen
+en Four carriers with an open hangar like the American ones were meant for more than 90 aircraft. They would have been the largest of the Royal Navy until 2017. The war was over before a keel was laid.
+de Vier Träger mit offener Halle nach amerikanischem Vorbild sollten über 90 Flugzeuge tragen. Sie wären bis 2017 die größten der Royal Navy gewesen. Der Krieg endete, bevor ein Kiel lag.
+look The length and the two islands are published. Beam, deck and all else are estimated. The aircraft are American types, as the Royal Navy flew them too. | Länge und die beiden Inseln sind veröffentlicht. Breite, Deck und alles Übrige sind geschätzt. Die Flugzeuge sind amerikanische Muster, wie sie auch die Royal Navy flog.
+see https://navygeneralboard.com/the-malta-class-the-carriers-that-never-were/ Navy General Board, The Malta class
+unsure part
+
+= steel:CVA-01 | carrier | britain | 1963
+model cva01
+state planned
+rig Steam turbines | Dampfturbinen
+fate Cancelled in February 1966 | Im Februar 1966 gestrichen
+en The new fleet carrier was to be called Queen Elizabeth and carry Phantoms and Buccaneers. In February 1966 the government gave her up to save money, and the minister for the navy resigned. A British carrier of this size came only half a century later.
+de Der neue Flottenträger sollte Queen Elizabeth heißen und Phantoms und Buccaneers tragen. Im Februar 1966 strich ihn die Regierung aus Geldnot, der Marineminister trat zurück. Ein britischer Träger dieser Größe kam erst ein halbes Jahrhundert später.
+look Length, flight deck and island are published measurements. The hull below is estimated at 37.2 m in breadth. Funnels, radar and aircraft are simplified. | Länge, Flugdeck und Insel sind veröffentlichte Maße. Der Rumpf darunter ist auf 37,2 m Breite geschätzt. Schornsteine, Radar und Flugzeuge sind vereinfacht.
+see https://www.globalsecurity.org/military/world/europe/history/cva-01-hms-queen-elizabeth.htm GlobalSecurity.org, CVA-01
+unsure part
+
+= steel:Habakkuk | carrier | britain | 1943
+name Habakkuk | Habakuk
+model habakkuk
+state planned
+rig Electric motors in nacelles along the sides | Elektromotoren in Gondeln an den Seiten
+fate Given up in 1943 | 1943 aufgegeben
+en A carrier made of ice: Geoffrey Pyke proposed a floating airfield of pykrete, frozen water with wood pulp, for the middle of the Atlantic. A model 18 metres long survived the summer of 1943 on Patricia Lake in Canada. By then escort carriers had closed the gap.
+de Ein Träger aus Eis: Geoffrey Pyke schlug für die Mitte des Atlantiks einen schwimmenden Flugplatz aus Pykrete vor, gefrorenem Wasser mit Holzbrei. Ein 18 Meter langes Modell überstand den Sommer 1943 auf dem Patricia Lake in Kanada. Da hatten Geleitträger die Lücke schon geschlossen.
+look Only length and beam are known, 610 by 91 metres. Everything else follows descriptions and is largely invented. | Bekannt sind nur Länge und Breite, 610 mal 91 Meter. Alles andere folgt Beschreibungen und ist weitgehend erfunden.
+see https://albertaaviationmuseum.com/operation-habbakuk-the-iceberg-aircraft-carrier/ Alberta Aviation Museum, Operation Habbakuk
+
+= steel:South Dakota | armour | usa | 1920
+model sodak20
+state begun
+built | New York Navy Yard | New York, Marinewerft
+rig Turbines with electric drive, 23 knots | Turbinen mit elektrischem Antrieb, 23 Knoten
+fate Work stopped in 1922, sold for breaking up in 1923 | Bau 1922 eingestellt, 1923 zum Abbruch verkauft
+en Six battleships of this class with twelve 16 inch guns each would have outgunned everything afloat. The Washington Treaty stopped them all in February 1922. This one was 38.5 per cent complete.
+de Sechs Schlachtschiffe dieser Klasse mit je zwölf 40,6-cm-Geschützen hätten allem überlegen sein sollen, was damals schwamm. Der Washingtoner Vertrag stoppte sie im Februar 1922 alle. Dieses war zu 38,5 Prozent fertig.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/bb49cl.htm US Naval Historical Center, South Dakota class
+
+= steel:Constellation | armour | usa | 1920
+model constellation20
+state begun
+built | Newport News | Newport News
+rig Turbines with electric drive, 33 knots | Turbinen mit elektrischem Antrieb, 33 Knoten
+crew 1,297 | 1297
+fate Cancelled in August 1923 and broken up | Im August 1923 gestrichen und abgebrochen
+en One of six battlecruisers of the Lexington class. The treaty of 1922 allowed two of them, Lexington and Saratoga, to be finished as aircraft carriers. The other four, this one among them, were scrapped.
+de Einer von sechs Schlachtkreuzern der Lexington-Klasse. Der Vertrag von 1922 erlaubte, zwei davon, Lexington und Saratoga, als Flugzeugträger fertigzubauen. Die übrigen vier, auch dieser, wurden verschrottet.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/usa/us_bb_lexington.htm Navypedia, Lexington class
+see https://ibiblio.org/hyperwar/OnlineLibrary/photos/usnshtp/bb/cc1.htm US Naval Historical Center, Lexington class
+
+= steel:Washington | armour | usa | 1919
+model washington21
+state begun
+built 1921 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Turbines with electric drive, 21 knots | Turbinen mit elektrischem Antrieb, 21 Knoten
+fate Sunk as a target on 25 November 1924 | Am 25. November 1924 als Zielschiff versenkt
+en A sister of the Colorado, three quarters complete when the treaty of 1922 forbade her. The navy tested mines, torpedoes, bombs and shells on the empty hull before she went down off the Virginia Capes.
+de Eine Schwester der Colorado, zu drei Vierteln fertig, als der Vertrag von 1922 sie verbot. Die Marine erprobte an dem leeren Rumpf Minen, Torpedos, Bomben und Granaten, bis er vor der Küste Virginias sank.
+look The model shows the Colorado as she looked in the twenties, whose sister she was to be. The basket masts are simplified. | Das Modell zeigt die Colorado im Zustand der zwanziger Jahre, deren Schwester sie werden sollte. Die Gittermasten sind vereinfacht.
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/w/washington--battleship-no--47-.html Dictionary of American Naval Fighting Ships, Washington (Battleship No. 47)
+unsure part
+
+= steel:Tillman IV-2 | armour | usa | 1917
+model tillman
+state planned
+rig Steam turbines, 25 knots | Dampfturbinen, 25 Knoten
+fate Only a study | Nur eine Studie
+en Senator Benjamin Tillman was tired of ships that grew a little every year. He asked for the largest battleship that could pass the Panama Canal. This answer of January 1917 weighed 80,000 tons and carried fifteen 18 inch guns.
+de Senator Benjamin Tillman hatte genug von Schiffen, die jedes Jahr ein wenig größer wurden. Er fragte nach dem größten Schlachtschiff, das durch den Panamakanal passt. Diese Antwort vom Januar 1917 wog 80.000 Tonnen und trug fünfzehn 45,7-cm-Geschütze.
+look Beam, length at the water and the five turrets follow the drawing of 1917. Heights and small parts are estimated. | Breite, Länge an der Wasserlinie und die fünf Türme folgen der Zeichnung von 1917. Höhen und kleine Teile sind geschätzt.
+see https://ibiblio.org/hyperwar/OnlineLibrary/photos/images/s-file/s584117c.htm US Naval Historical Center, design IV-2 of 30 January 1917
+unsure part
+
+= steel:Montana | armour | usa | 1940
+model montana
+state planned
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+crew 2,149 | 2149
+fate Cancelled in July 1943 | Im Juli 1943 gestrichen
+en Five battleships with twelve 16 inch guns were to follow the Iowa class, slower but far better armoured. In May 1942, in the weeks between the Coral Sea and Midway, the navy put them off in favour of carriers.
+de Fünf Schlachtschiffe mit zwölf 40,6-cm-Geschützen sollten auf die Iowa-Klasse folgen, langsamer, aber weit besser gepanzert. Im Mai 1942, zwischen Korallenmeer und Midway, stellte die Marine sie zugunsten von Trägern zurück.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.historyofwar.org/articles/weapons_montana_class_battleships.html History of War, Montana class battleships
+see https://www.history.navy.mil/research/histories/ship-histories/danfs/m/montana-bb67.html Dictionary of American Naval Fighting Ships, Montana (BB-67)
+unsure part
+
+= steel:Kentucky | armour | usa | 1944
+model iowa
+state begun
+built 1950 | Norfolk Navy Yard | Norfolk, Marinewerft
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+fate Sold for breaking up in 1958 | 1958 zum Abbruch verkauft
+en The sixth ship of the Iowa class was almost three quarters complete when peace came. Plans to turn her into a missile ship failed. In 1956 her bow was cut off and fitted to her sister Wisconsin, which had been in a collision.
+de Das sechste Schiff der Iowa-Klasse war bei Kriegsende fast zu drei Vierteln fertig. Pläne für einen Umbau zum Raketenschiff scheiterten. 1956 schnitt man ihren Bug ab und setzte ihn an die Schwester Wisconsin, die einen Zusammenstoß gehabt hatte.
+look The model shows the Iowa, whose sister she was to be. | Das Modell zeigt die Iowa, deren Schwester sie werden sollte.
+see https://www.historyofwar.org/articles/weapons_USS_Kentucky_BB66.html History of War, USS Kentucky
+unsure part
+
+= steel:United States | carrier | usa | 1949
+model states58
+state begun
+built | Newport News | Newport News
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+fate Cancelled five days after the keel was laid | Fünf Tage nach der Kiellegung gestrichen
+en The first supercarrier had no island at all, so that large bombers could take off from her flat deck. The air force saw a rival. Five days after the keel was laid the secretary of defense stopped her, and the leading admirals rebelled in public.
+de Der erste Superträger hatte keine Insel, damit große Bomber von dem glatten Deck starten konnten. Die Luftwaffe sah darin einen Rivalen. Fünf Tage nach der Kiellegung stoppte der Verteidigungsminister den Bau, und die führenden Admirale begehrten öffentlich auf.
+look Length, beam, breadth of the deck, lifts, catapults and guns are published. Their exact places and the aircraft are estimated. | Länge, Breite, Deckbreite, Aufzüge, Katapulte und Geschütze sind veröffentlicht. Ihre genaue Lage und die Flugzeuge sind geschätzt.
+see https://www.navysite.de/cv/cv58.htm NavySite, USS United States (CVA 58)
+unsure part
+
+= steel:Tosa | armour | japan | 1920
+model tosa
+state begun
+built 1921 | Nagasaki, Mitsubishi | Nagasaki, Mitsubishi
+rig Steam turbines, 26 knots | Dampfturbinen, 26 Knoten
+crew About 1,400 | Etwa 1400
+fate Scuttled in February 1925 after tests | Im Februar 1925 nach Versuchen versenkt
+en She had just been launched when the Washington Treaty forbade her. The navy fired shells at the hull and blew charges against it. One shell that fell short dived and hit under the armour, and Japan built the Yamato with that in mind. Her sister Kaga became a carrier.
+de Sie war gerade vom Stapel gelaufen, als der Washingtoner Vertrag sie verbot. Die Marine beschoss den Rumpf und zündete Sprengladungen an ihm. Eine zu kurz liegende Granate tauchte und traf unter dem Panzer, und Japan baute die Yamato mit diesem Wissen. Die Schwester Kaga wurde Flugzeugträger.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/japan/tosa-class-battleship.php Naval Encyclopedia, Tosa class
+
+= steel:Amagi | armour | japan | 1920
+model amagi
+state begun
+built | Yokosuka Navy Yard | Yokosuka, Marinewerft
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Wrecked on the slip by the earthquake of 1923 | 1923 auf der Helling durch das Erdbeben zerstört
+en Amagi and Akagi were to become aircraft carriers instead of battlecruisers. On 1 September 1923 the great Kanto earthquake bent the hull of the Amagi beyond repair. The battleship Kaga took her place.
+de Amagi und Akagi sollten statt Schlachtkreuzern Flugzeugträger werden. Am 1. September 1923 verbog das große Kantō-Erdbeben den Rumpf der Amagi unrettbar. Das Schlachtschiff Kaga trat an ihre Stelle.
+look Beam and turrets are published ones. Books differ on the length, from about 250 to 279 metres; the model has 250. The rest is estimated after ships of the same navy and time. | Breite und Türme sind veröffentlichte Angaben. Zur Länge widersprechen sich die Bücher, von etwa 250 bis 279 Meter; das Modell hat 250. Der Rest ist nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/japan/jap_bb_amagi.htm Navypedia, Amagi class
+
+= steel:Kii | armour | japan | 1921
+model amagi
+state planned
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Cancelled in April 1924 | Im April 1924 gestrichen
+en Four fast battleships were to follow the Amagi class with thicker armour. They belonged to the fleet of eight battleships and eight battlecruisers that Japan gave up under the Washington Treaty.
+de Vier schnelle Schlachtschiffe sollten mit dickerem Panzer auf die Amagi-Klasse folgen. Sie gehörten zur Flotte aus acht Schlachtschiffen und acht Schlachtkreuzern, die Japan nach dem Washingtoner Vertrag aufgab.
+look The model is that of the Amagi, which had the same length, beam and turrets. | Das Modell ist das der Amagi, die gleiche Länge, Breite und Türme hatte.
+see https://navypedia.org/ships/japan/jap_bb_kii.htm Navypedia, Kii class
+
+= steel:No. 13 | armour | japan | 1922
+name No. 13 | Nr. 13
+model no13
+state planned
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Cancelled under the Washington Treaty | Wegen des Washingtoner Vertrags gestrichen
+en The last four ships of the great Japanese building plan had only numbers, 13 to 16. With eight 46 cm guns and 30 knots they would have joined the power of the Yamato to the speed of a battlecruiser, twenty years earlier.
+de Die letzten vier Schiffe des großen japanischen Bauplans hatten nur Nummern, 13 bis 16. Mit acht 46-cm-Geschützen und 30 Knoten hätten sie die Kraft der Yamato mit dem Tempo eines Schlachtkreuzers verbunden, zwanzig Jahre früher.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww2/japan/battleships.php Naval Encyclopedia, Japanese battleships
+see https://www.ospreypublishing.com/uk/discover/osprey-publishing/machine-of-the-month/super-battleships-of-world-war-i Osprey Publishing, Super-battleships of World War I
+
+= steel:A-150 | armour | japan | 1941
+model a150
+state planned
+rig Steam turbines | Dampfturbinen
+fate Put off in 1941 and never begun | 1941 zurückgestellt und nie begonnen
+en The successor of the Yamato, often called Super Yamato, was to carry six guns of 51 cm. Carriers and escorts became more important. In 1945 the navy destroyed most papers about her, so little is known.
+de Die Nachfolgerin der Yamato, oft Super-Yamato genannt, sollte sechs Geschütze von 51 cm tragen. Träger und Geleitschiffe wurden wichtiger. 1945 vernichtete die Marine die meisten Unterlagen, deshalb ist wenig bekannt.
+look Known are the six guns of 51 cm in three turrets. Size and shape are those of the Yamato, because no measurements have survived. | Bekannt sind die sechs 51-cm-Geschütze in drei Türmen. Größe und Form sind die der Yamato, denn Maße sind nicht überliefert.
+see https://naval-encyclopedia.com/ww2/japan/battleships.php Naval Encyclopedia, Japanese battleships
+see https://nationalinterest.org/node/207602 The National Interest, Super Yamato
+
+= steel:Izmail | armour | russia | 1913
+name Izmail | Ismail
+model izmail
+state begun
+built 1915 | Saint Petersburg, Baltic Works | Sankt Petersburg, Baltische Werft
+rig Steam turbines, 26 knots | Dampfturbinen, 26 Knoten
+crew 1,252 | 1252
+fate Work stopped in 1917, later broken up | Bau 1917 eingestellt, später abgebrochen
+en Four battlecruisers with twelve guns each, all launched during the war. Their turrets and turbines had partly been ordered abroad and never came. After the revolution nobody could pay for them.
+de Vier Schlachtkreuzer mit je zwölf Geschützen, alle im Krieg vom Stapel gelaufen. Türme und Turbinen waren zum Teil im Ausland bestellt und kamen nie an. Nach der Revolution konnte niemand sie bezahlen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_izmail.htm Navypedia, Izmail class
+unsure part
+
+= steel:Sovetsky Soyuz | armour | russia | 1938
+name Sovetsky Soyuz | Sowjetski Sojus
+model soyuz
+state begun
+built | Leningrad, Ordzhonikidze Yard | Leningrad, Ordschonikidse-Werft
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+crew 1,664 | 1664
+fate Cancelled in 1948 and broken up | 1948 gestrichen und abgebrochen
+en Stalin’s battleships were to rival the largest of the world. Four were laid down. When Germany attacked in 1941 the work stopped, and armour plates went into the defence of Leningrad.
+de Stalins Schlachtschiffe sollten sich mit den größten der Welt messen. Vier wurden begonnen. Mit dem deutschen Angriff 1941 endete die Arbeit, und Panzerplatten wanderten in die Verteidigung Leningrads.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_sovetskiy_soyuz.htm Navypedia, Sovetskiy Soyuz class
+unsure part
+
+= steel:Kronshtadt | armour | russia | 1939
+name Kronshtadt | Kronstadt
+model kronshtadt
+state begun
+built | Leningrad, Marti Yard | Leningrad, Marti-Werft
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+crew 1,037 | 1037
+fate Work stopped in 1941, later broken up | Bau 1941 eingestellt, später abgebrochen
+en A large cruiser with nine 30.5 cm guns, meant to catch the German Scharnhorst. About 12 per cent was done when war came. German troops captured her sister Sevastopol on the slip at Nikolayev in August 1941.
+de Ein großer Kreuzer mit neun 30,5-cm-Geschützen, gedacht als Gegner der deutschen Scharnhorst. Etwa 12 Prozent waren fertig, als der Krieg kam. Die Schwester Sewastopol fiel im August 1941 in Nikolajew auf der Helling deutschen Truppen in die Hände.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/russia/ru_bb_kronshtadt.htm Navypedia, Kronshtadt class
+
+= steel:Stalingrad | armour | russia | 1951
+model stalingrad
+state begun
+built 1953 | Nikolayev | Nikolajew
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+crew 1,481 | 1481
+fate Work stopped after Stalin’s death, middle part used as a target | Bau nach Stalins Tod eingestellt, Mittelteil als Ziel genutzt
+en The last battlecruiser that any navy began. Stalin wanted her, his admirals hardly did. He died in March 1953, and the yard stopped a few months later. A part of the hull was launched to test missiles on it.
+de Der letzte Schlachtkreuzer, den eine Marine begann. Stalin wollte ihn, seine Admirale kaum. Im März 1953 starb er, wenige Monate später stellte die Werft den Bau ein. Ein Teil des Rumpfs lief vom Stapel, um Raketen daran zu erproben.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://russianships.info/eng/warships/project_82.htm Russianships.info, Project 82
+see https://www.navypedia.org/ships/russia/ru_cr_stalingrad.htm Navypedia, Stalingrad class
+unsure part
+
+= steel:Ulyanovsk | carrier | russia | 1988
+name Ulyanovsk | Uljanowsk
+model ulyanovsk
+state begun
+built | Nikolayev | Nikolajew
+rig Nuclear reactors and steam turbines, 29 knots | Kernreaktoren und Dampfturbinen, 29 Knoten
+crew 3,400 | 3400
+fate Broken up on the slip from February 1992 | Ab Februar 1992 auf der Helling abgebrochen
+en The first Soviet carrier with nuclear power and catapults, planned for about 70 aircraft. A fifth of her was built when the Soviet Union fell apart. Ukraine inherited the hull and sold it as scrap.
+de Der erste sowjetische Träger mit Atomantrieb und Katapulten, geplant für etwa 70 Flugzeuge. Ein Fünftel war gebaut, als die Sowjetunion zerfiel. Die Ukraine erbte den Rumpf und verkaufte ihn als Schrott.
+look Length, breadth of the deck (79.5 m) and number of aircraft are published. The breadth of the hull, 40 m, is estimated, and so are island, radar and the places of lifts and catapults, after the Admiral Kuznetsov. | Länge, Deckbreite (79,5 m) und Zahl der Flugzeuge sind veröffentlicht. Die Breite des Rumpfs, 40 m, ist geschätzt, ebenso Insel, Radar und die Lage von Aufzügen und Katapulten, nach der Admiral Kusnezow.
+see https://navypedia.org/ships/russia/ru_cv_ulyanovsk.htm Navypedia, Ulyanovsk
+unsure part
+
+= steel:Francesco Caracciolo | armour | italy | 1914
+model caracciolo
+state begun
+built 1920 | Castellammare di Stabia | Castellammare di Stabia
+rig Steam turbines, 28 knots | Dampfturbinen, 28 Knoten
+fate Launched to clear the slip, cancelled in 1921 | Zur Räumung der Helling vom Stapel gelassen, 1921 gestrichen
+en Italy’s answer to the British Queen Elizabeth class: fast, with eight guns of 38 cm. The war ate up the steel. After it Italy had no money left to finish four such ships.
+de Italiens Antwort auf die britische Queen-Elizabeth-Klasse: schnell und mit acht 38-cm-Geschützen. Der Krieg verschlang den Stahl. Danach fehlte Italien das Geld, vier solche Schiffe fertigzubauen.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/italy/it_bb_caracciolo.htm Navypedia, Francesco Caracciolo class
+unsure part
+
+= steel:Impero | armour | italy | 1938
+model veneto
+state begun
+built 1939 | Genoa, Ansaldo | Genua, Ansaldo
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+fate Sunk at Trieste by bombs on 20 February 1945 | Am 20. Februar 1945 in Triest durch Bomben versenkt
+en The fourth ship of the Vittorio Veneto class was launched, but never got her guns. German troops seized the hull at Trieste in September 1943 and used it as a target. Allied bombers sank it.
+de Das vierte Schiff der Vittorio-Veneto-Klasse lief vom Stapel, erhielt aber nie seine Geschütze. Im September 1943 beschlagnahmten deutsche Truppen den Rumpf in Triest und nutzten ihn als Ziel. Alliierte Bomber versenkten ihn.
+look The model shows the Vittorio Veneto, whose sister she was to be. | Das Modell zeigt die Vittorio Veneto, deren Schwester sie werden sollte.
+see https://www.navypedia.org/ships/italy/it_bb_vittorio_veneto.htm Navypedia, Vittorio Veneto class
+unsure part
+
+= steel:Aquila | carrier | italy | 1941
+model aquila
+state begun
+built | Genoa, Ansaldo, rebuilt from the liner Roma | Genua, Ansaldo, Umbau des Passagierschiffs Roma
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+crew 1,420 | 1420
+fate Broken up in 1952 | 1952 abgebrochen
+en Italy went to war without a carrier. After the losses at Taranto and Matapan the liner Roma was rebuilt into one. She was almost ready when Italy signed the armistice in September 1943, and she never sailed.
+de Italien ging ohne Flugzeugträger in den Krieg. Nach den Verlusten von Tarent und Matapan wurde das Passagierschiff Roma dazu umgebaut. Als Italien im September 1943 den Waffenstillstand schloss, war sie fast fertig, und gefahren ist sie nie.
+look Length, beam and turrets are published ones. Island and deck follow descriptions, and small guns are left out. | Länge, Breite und Türme sind veröffentlichte Angaben. Insel und Deck folgen Beschreibungen, leichte Geschütze fehlen.
+see https://www.militaryfactory.com/ships/detail.php?ship_id=aquila-italian-aircraft-carrier Military Factory, Aquila
+unsure part
+
+= steel:Normandie | armour | france | 1913
+model normandie14
+state begun
+built 1914 | Saint-Nazaire | Saint-Nazaire
+rig Steam turbines and piston engines, 21 knots | Dampfturbinen und Kolbenmaschinen, 21 Knoten
+crew 1,200 | 1200
+fate Broken up in 1924 and 1925 | 1924 und 1925 abgebrochen
+en The first battleships with four guns in one turret. All five were launched, then the army took the workers and the guns. Only the Béarn was finished, as France’s first aircraft carrier.
+de Die ersten Schlachtschiffe mit vier Geschützen in einem Turm. Alle fünf liefen vom Stapel, dann holte sich das Heer Arbeiter und Geschütze. Nur die Béarn wurde fertig, als Frankreichs erster Flugzeugträger.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://www.navypedia.org/ships/france/fr_bb_normandie.htm Navypedia, Normandie class
+unsure part
+
+= steel:Lyon | armour | france | 1914
+model lyon
+state planned
+rig 21 knots | 21 Knoten
+fate Given up in August 1914 | Im August 1914 aufgegeben
+en Sixteen guns of 34 cm in four turrets would have been more than any other battleship carried. The four ships were to be ordered on 1 January 1915. The war came five months earlier.
+de Sechzehn 34-cm-Geschütze in vier Türmen hätte kein anderes Schlachtschiff getragen. Die vier Schiffe sollten am 1. Januar 1915 bestellt werden. Der Krieg kam fünf Monate früher.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://naval-encyclopedia.com/ww1/france/lyon-class-battleship.php Naval Encyclopedia, Lyon class
+
+= steel:Alsace | armour | france | 1940
+model gascogne
+state planned
+rig Steam turbines | Dampfturbinen
+fate Never begun | Nie begonnen
+en The successor of the Richelieu was approved on 15 April 1940. Ten weeks later France had signed the armistice. Whether she would have had nine or twelve guns of 38 cm was still open.
+de Die Nachfolgerin der Richelieu wurde am 15. April 1940 genehmigt. Zehn Wochen später hatte Frankreich den Waffenstillstand unterschrieben. Ob sie neun oder zwölf 38-cm-Geschütze bekommen hätte, war noch offen.
+look Several designs existed. The model shows the one with nine guns, 252 metres long. Beam and superstructure are estimated after the Richelieu. | Es gab mehrere Entwürfe. Das Modell zeigt den mit neun Geschützen, 252 Meter lang. Breite und Aufbauten sind nach der Richelieu geschätzt.
+see https://medium.com/@wows_historians/paper-ships-battleship-alsace-4b9ed3109151 Paper ships: Battleship Alsace
+see https://naval-encyclopedia.com/ww2/france/french-battleships.php Naval Encyclopedia, French battleships
+unsure part
+
+= steel:Joffre | carrier | france | 1938
+model joffre
+state begun
+built | Saint-Nazaire | Saint-Nazaire
+rig Steam turbines, 33 knots | Dampfturbinen, 33 Knoten
+crew 1,251 | 1251
+fate Broken up on the slip | Auf der Helling abgebrochen
+en France’s first real fleet carriers were to be Joffre and Painlevé. The flight deck lay off to the left to balance a large island. A quarter of the Joffre was done when France fell, and the Painlevé was never begun.
+de Frankreichs erste echte Flottenträger sollten Joffre und Painlevé werden. Das Flugdeck lag nach links versetzt, um eine große Insel auszugleichen. Als Frankreich fiel, war die Joffre zu einem Viertel fertig, die Painlevé noch gar nicht begonnen.
+look Length, beam and turrets are published ones. The model shows the flight deck on the middle line, and the island is estimated. | Länge, Breite und Türme sind veröffentlichte Angaben. Das Modell zeigt das Flugdeck auf der Mittellinie, und die Insel ist geschätzt.
+see https://navypedia.org/ships/france/fr_cv_joffre.htm Navypedia, Joffre class
+unsure part
+
+= steel:Salamis | armour | greece | 1913
+model salamis
+state begun
+built 1914 | Hamburg, Vulcan | Hamburg, Vulcan
+rig Steam turbines, 23 knots | Dampfturbinen, 23 Knoten
+fate Broken up at Bremen from 1932 | Ab 1932 in Bremen abgebrochen
+en Greece ordered her in Hamburg with guns from Bethlehem Steel in America. When the war cut off the guns, Britain bought them for monitors. Greece and the yard argued over the empty hull until 1932.
+de Griechenland bestellte sie in Hamburg, mit Geschützen von Bethlehem Steel aus Amerika. Als der Krieg die Lieferung verhinderte, kaufte Großbritannien die Geschütze für Monitore. Um den leeren Rumpf stritten Griechenland und die Werft bis 1932.
+look Length, beam and turrets are published ones. Superstructure, masts and small guns are estimated after ships of the same navy and time. | Länge, Breite und Türme sind veröffentlichte Angaben. Aufbauten, Masten und leichte Geschütze sind nach Schiffen derselben Marine und Zeit geschätzt.
+see https://navypedia.org/ships/greece/gr_bb_salamis.htm Navypedia, Salamis
+unsure part
+
+= steel:Ersatz Monarch | armour | austria | 1914
+model ersatzmonarch
+state planned
+rig Steam turbines, 21 knots | Dampfturbinen, 21 Knoten
+fate Never begun | Nie begonnen
+en Four larger successors of the Viribus Unitis with ten guns of 35 cm. The final design was ready in July 1914, the month in which Austria-Hungary went to war.
+de Vier größere Nachfolger der Viribus Unitis mit zehn 35-cm-Geschützen. Der endgültige Entwurf lag im Juli 1914 vor, in dem Monat, in dem Österreich-Ungarn in den Krieg zog.
+look Length, beam and guns are published ones. Which turrets stood above, the funnels and the masts are estimated. | Länge, Breite und Geschütze sind veröffentlichte Angaben. Welche Türme oben standen, Schornsteine und Masten sind geschätzt.
+see https://viribusunitis.ca/preliminary-designs---ersatz Viribus Unitis, designs of the Ersatz Monarch class
+
+= steel:Design 1047 | armour | netherlands | 1940
+name Design 1047 | Entwurf 1047
+model design1047
+state planned
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+fate Ended by the German invasion in May 1940 | Mit dem deutschen Einmarsch im Mai 1940 beendet
+en Three battlecruisers were to guard the Dutch East Indies against Japan. Germany supplied drawings, and the ships resembled the Scharnhorst. The design had just been finished when German troops crossed the border.
+de Drei Schlachtkreuzer sollten Niederländisch-Indien vor Japan schützen. Deutschland lieferte Zeichnungen, und die Schiffe ähnelten der Scharnhorst. Der Entwurf war eben fertig, als deutsche Truppen die Grenze überschritten.
+look Length, beam and turrets are published ones. Funnel, tower and masts are estimated. | Länge, Breite und Türme sind veröffentlichte Angaben. Schornstein, Turm und Masten sind geschätzt.
+see https://warshipsresearch.blogspot.com/2017/05/the-dutch-never-built-battle-cruiser-at.html Warships Research, the Dutch battlecruiser design
+see https://navweaps.com/Weapons/WNNeth_11-545.php NavWeaps, Dutch 28.3 cm guns
+unsure part
