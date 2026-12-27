@@ -34,8 +34,6 @@
 @ar https://www.navypedia.org/ships/argentina/arg_index.htm Navypedia, naval ships of Argentina
 @chi https://www.navypedia.org/ships/chile/chi_index.htm Navypedia, naval ships of Chile
 @sp https://www.navypedia.org/ships/spain/sp_index.htm Navypedia, naval ships of Spain
-@pt https://www.navypedia.org/ships/portugal/pr_index.htm Navypedia, naval ships of Portugal
-@per https://www.navypedia.org/ships/peru/per_index.htm Navypedia, naval ships of Peru
 @es https://warshipsresearch.blogspot.com/2011/12/estonian-mine-laying-submarine-eml.html Warshipsresearch, Estonian minelaying submarine Lembit
 @fm https://www.oocities.org/finnmilpge/fmp_navy_vessels.html Finnish Military Page, Finnish navy vessels 1939 to 1944
 
@@ -55,6 +53,7 @@
 % oser | Genoa-Sestri, Odero | Genua-Sestri, Odero
 % oto | Livorno, Odero-Terni-Orlando | Livorno, Odero-Terni-Orlando
 % fair | Glasgow, Fairfield | Glasgow, Fairfield
+% horten | Horten, naval yard | Horten, Marinewerft
 % cowes | Cowes, J. Samuel White | Cowes, J. Samuel White
 % scott | Greenock, Scotts | Greenock, Scotts
 % yarrow | Glasgow, Yarrow | Glasgow, Yarrow
@@ -116,12 +115,10 @@
 + flanders | Scuttled when the Germans left Flanders | Beim Abzug aus Flandern selbst versenkt
 + usi | Interned in the United States | In den Vereinigten Staaten interniert
 + usw | Seized by the United States | Von den Vereinigten Staaten beschlagnahmt
-+ noi | Interned in Norway | In Norwegen interniert
 + be | Handed over to Belgium | An Belgien übergeben
 + pl | Handed over to Poland | An Polen übergeben
 + br | Handed over to Brazil | An Brasilien übergeben
 + ja | Handed over to Japan | An Japan übergeben
-+ yard | Sold unfinished | Unfertig verkauft
 + missing | Missing with all hands, cause not known | Mit der ganzen Besatzung verschollen, Ursache unbekannt
 + turk | Handed over to the Ottoman Empire | An das Osmanische Reich übergeben
 + tow | Sank on the way to surrender | Auf dem Weg zur Übergabe gesunken
@@ -1021,7 +1018,6 @@ Nusret | gk | 1911-12-04 | 1913 | kept
 + shipc | Sunk by a cruiser | Von einem Kreuzer versenkt
 + suba | Torpedoed by a submarine in peacetime | Im Frieden von einem U-Boot torpediert
 + coup | Sunk during a coup | Bei einem Staatsstreich versenkt
-+ ar | Sold to Argentina | An Argentinien verkauft
 + towed | Sank under tow on her last voyage | Auf der letzten Reise im Schlepp gesunken
 + rofree | Returned to Romania | An Rumänien zurückgegeben
 + gdynia | Museum ship in Gdynia | Museumsschiff in Gdynia
@@ -1325,7 +1321,7 @@ Nebojša | barrow | 1927-07-15 | 1928-02 | struck 1958
 
 ! bulgaria own
 
-= tboat | drazki | Drazki-class torpedo boat | Torpedoboot der Drazki-Klasse | 38.0 x 4.4 | 32 | bu
+= destroyer | drazki | Drazki-class torpedo boat | Torpedoboot der Drazki-Klasse | 38.0 x 4.4 | 32 | bu
 rig Triple-expansion steam engine, 1,950 hp, 26 knots | Dreifach-Expansionsmaschine, 1.950 PS, 26 Knoten
 arms 2x4.7cm s;3x45cm tt
 ? Small French-built boats. On the night of 21 November 1912 the Drazki torpedoed the Turkish cruiser Hamidiye off Varna, Bulgaria's best known victory at sea. | Kleine, in Frankreich gebaute Boote. In der Nacht des 21. November 1912 torpedierte die Drazki vor Varna den türkischen Kreuzer Hamidiye, Bulgariens bekanntester Erfolg zur See.
@@ -1527,6 +1523,14 @@ arms 2x21cm 2t1;6x12cm c;6x7.6cm s;6x3.7cm s;2x45cm tt
 ? In 1940 Germany took both at Horten and rebuilt them as floating anti-aircraft batteries, the Thetis and the Nymphe. | 1940 erbeutete Deutschland beide in Horten und baute sie zu schwimmenden Flakbatterien um, Thetis und Nymphe.
 Harald Haarfagre | arm | 1897-01-04 | 1898-03 | kra 1940-04-09, no 1945-05, scrap
 Tordenskjold | arm | 1897-03-18 | 1898-03 | kra 1940-04-09, beach 1945-05
+
+= destroyer | draug08 | Draug-class destroyer | Zerstörer der Draug-Klasse | 69.2 x 7.3 | 76 | no
+rig Steam engines, in the Garm turbines, 7,500 to 8,000 hp, 27 knots | Dampfmaschinen, in der Garm Turbinen, 7.500 bis 8.000 PS, 27 Knoten
+arms 6x7.6cm s;3x45cm tt
+? Norway's first destroyers, still in service in April 1940. The Draug crossed the North Sea to Britain on her own. | Norwegens erste Zerstörer, im April 1940 noch im Dienst. Die Draug fuhr allein über die Nordsee nach Großbritannien.
+Draug | horten | 1908-03-18 | 1909 | struck 1944
+Troll | horten | 1910-07-07 | 1912-03 | took 1940-05-04, no 1945-05, struck 1950-01
+Garm | horten | 1913-05-25 | 1914-07 | air 1940-04-26
 
 = destroyer | svenner | S-class destroyer | Zerstörer der S-Klasse | 110.6 x 10.9 | | nu
 rig Steam turbines, 40,000 hp, 36 knots | Dampfturbinen, 40.000 PS, 36 Knoten

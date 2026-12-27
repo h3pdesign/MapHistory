@@ -9,9 +9,7 @@ const flags={
   spain1938({patch,shape,red,black}){patch(red,0,1,0,.25);patch([.65,.45,.02],0,1,.25,.75);patch(red,0,1,.75,1);shape(black,[[.38,.42],[.34,.3],[.42,.32],[.46,.28],[.5,.32],[.58,.3],[.54,.42],[.52,.62],[.46,.72],[.4,.62]],.012);shape(red,[[.42,.42],[.5,.42],[.5,.56],[.46,.63],[.42,.56]],.02)},
   romania({patch,shape,red,gold}){patch([.01,.05,.3],0,1/3,0,1);patch([.65,.48,.02],1/3,2/3,0,1);patch(red,2/3,1,0,1);shape(red,[[.43,.4],[.57,.4],[.57,.58],[.5,.68],[.43,.58]],.012);shape(gold,[[.44,.4],[.56,.4],[.58,.29],[.42,.29]],.012)},
   yugoslavia({patch,shape,red,white,gold}){patch([.02,.06,.3],0,1,0,1/3);patch(white,0,1,1/3,2/3);patch(red,0,1,2/3,1);shape(red,[[.29,.36],[.45,.36],[.45,.58],[.37,.7],[.29,.58]],.012);shape(white,[[.33,.4],[.41,.4],[.41,.54],[.37,.62],[.33,.54]],.02);shape(gold,[[.31,.34],[.43,.34],[.45,.22],[.29,.22]],.012)},
-  portugal({patch,shape,red,white,gold}){patch([.01,.17,.04],0,.4,0,1);patch(red,.4,1,0,1);shape(gold,round(.4,.5,.24),.012);shape(red,[[.34,.38],[.46,.38],[.46,.56],[.4,.66],[.34,.56]],.02);shape(white,[[.365,.42],[.435,.42],[.435,.54],[.4,.6],[.365,.54]],.028)},
   bulgaria({patch,shape,red,white,gold}){patch(white,0,1,0,.72);patch([.01,.2,.07],0,1,.72,.86);patch(red,0,1,.86,1);patch(red,0,.42,0,.6,.012);shape(gold,[[.14,.2],[.2,.1],[.26,.16],[.25,.3],[.3,.44],[.24,.52],[.2,.42],[.14,.5],[.12,.44],[.17,.34]],.02)},
-  peru({patch,shape,red,white,gold}){patch(red,0,1/3,0,1);patch(white,1/3,2/3,0,1);patch(red,2/3,1,0,1);shape([.01,.2,.06],round(.5,.52,.24),.012);shape(gold,[[.45,.38],[.55,.38],[.55,.58],[.5,.66],[.45,.58]],.02)}
 }
 /** Paints one of them, or says that it is not here. */
 export const centralFlag=(name,brush)=>!!flags[name]&&(flags[name](brush),true)

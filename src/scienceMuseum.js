@@ -1,0 +1,128 @@
+import {createElement,ArrowLeft,ArrowRight,Box,FlaskConical,Play} from 'lucide'
+import {language} from './i18n.js'
+import {fields} from './scienceData.js'
+import {labs,labsIn} from './scienceLabs.js'
+import {formula} from './formula.js'
+import {hall} from './museum.js'
+
+// The museum of the science section: a plan with a door for each field, the laboratory, and halls with a table for experiments
+// and boards that tell how something was found out. src/science.js puts them on the page.
+const t=(en,de)=>language==='de'?de:en,of=pair=>t(...pair)
+const make=(tag,name='',...parts)=>{
+  const el=document.createElement(tag)
+  if(name)el.className=name
+  el.append(...parts.flat().filter(x=>x||x===0))
+  return el
+}
+const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:action})
+export const numberOf=field=>fields.indexOf(field)+1
+const tries=count=>count===1?t('1 experiment','1 Experiment'):t(`${count} experiments`,`${count} Experimente`)
+const stillOf=({id})=>Object.assign(make('img'),{src:`./science/labs/${id}.webp`,alt:'',loading:'lazy',decoding:'async',width:480,height:270})
+
+/** The plan: a door for each hall. */
+export function doors(rows,paint,enter){
+  return make('section','sciPlan',make('h2','',t('Nine halls','Neun Säle')),make('p','',t('Each field has a hall with experiments, measurements and its whole collection.','Jedes Gebiet hat einen Saal mit Experimenten, Messungen und seiner ganzen Sammlung.')),
+    make('div','',fields.map(field=>paint(button('sciDoor',()=>enter(field.id),createElement(field.icon),make('span','sciNo',numberOf(field)),
+      make('strong','',of(field.name)),make('small','',tries(labsIn(field.id).length)+' · '+t(`${rows.filter(row=>row[2]===field.id).length} entries`,`${rows.filter(row=>row[2]===field.id).length} Einträge`))),field))))
+}
+/** Every experiment with a still of it. */
+export function laboratory(paint,openLab){
+  return make('section','sciLabs',make('h2','',t('The laboratory','Das Labor')),make('p','',t(`${labs.length} experiments to try for yourself, ${labs.filter(({space})=>space).length} of them in 3D.`,`${labs.length} Experimente zum Selbermachen, ${labs.filter(({space})=>space).length} davon in 3D.`)),
+    make('div','',labs.toSorted((a,b)=>fields.findIndex(({id})=>id===a.field)-fields.findIndex(({id})=>id===b.field)).map(lab=>{
+      const field=fields.find(({id})=>id===lab.field)
+      return paint(button('sciTry',()=>openLab(lab),make('span','sciStill',stillOf(lab),lab.space?make('b','','3D'):null),make('strong','',of(lab.title)),make('small','',createElement(field.icon),of(field.name))),field)
+    })))
+}
+/**
+ * A table on which one experiment at a time runs. put(lab,run) lays one out: with run it starts, otherwise its still waits for a press.
+ * rests() tells that something else covers the table.
+ */
+export function table(rests){
+  const el=make('div','sciTable'),head=make('div','sciTableHead'),host=make('div','labBench')
+  let bench,turn=0
+  el.append(head,host)
+  const clear=()=>{turn++;bench?.dispose();bench=null}
+  async function start(lab,focus=false){
+    clear()
+    const own=turn
+    host.replaceChildren(make('div','labScreen labWait',t('The experiment is being set up …','Das Experiment wird aufgebaut …')))
+    try{
+      const [run,{makeBench}]=await Promise.all([lab.load(),import('./labs/bench.js')])
+      if(own!==turn)return
+      bench=makeBench(host,of(lab.title),rests)
+      run(bench)
+      if(focus)host.querySelector('button,input')?.focus({preventScroll:true})
+    }catch(error){
+      console.error(error)
+      if(own!==turn)return
+      clear()
+      host.replaceChildren(make('div','labScreen labWait',t('This experiment could not be opened. ','Dieses Experiment ließ sich nicht öffnen. '),button('labKey',()=>start(lab),t('Try again','Noch einmal'))))
+    }
+  }
+  return {el,
+    put(lab,run){
+      clear()
+      head.replaceChildren(make('h3','',of(lab.title)),make('p','',of(lab.ask)))
+      if(run)return start(lab)
+      host.replaceChildren(button('labStart',()=>start(lab,true),stillOf(lab),make('span','',createElement(lab.space?Box:Play),lab.space?t('Open in 3D','In 3D öffnen'):t('Start the experiment','Experiment starten'))))
+    },
+    clear
+  }
+}
+/** Then and now, as two numbers side by side. */
+const compared=value=>value&&make('dl','sciThen',make('div','',make('dt','',value[2]?t('Then','Damals'):t('Measured','Gemessen')),make('dd','',t(value[0],value[1]))),value[2]?make('div','',make('dt','',t('Today','Heute')),make('dd','',t(value[2],value[3]))):null)
+const written=entry=>entry.formula&&make('figure','sciFormula',formula(entry.formula[0],language==='de'),entry.formula[1]?make('figcaption','',t(entry.formula[1],entry.formula[2])):null)
+/** Question, experiment and result of an entry. */
+export const foundOut=entry=>make('div','sciFound',make('h3','',t('How it was found out','Wie es herausgefunden wurde')),
+  make('dl','',make('dt','',t('Question','Frage')),make('dd','sciAsk',of(entry.ask)),make('dt','',t('Experiment','Versuch')),make('dd','',of(entry.how)),make('dt','',t('Result','Ergebnis')),make('dd','',of(entry.found))),
+  written(entry),compared(entry.value))
+
+const FIRST=6
+/**
+ * The hall of a field. rows are its entries, measured what is known of how they were found, board(row) gives [picture,year,title].
+ * Gives back the hall and the end of its experiment.
+ */
+export function hallOf(field,{rows,measured,view,open,enter,rests,openLab}){
+  const at=fields.indexOf(field),own=labsIn(field.id),stand=table(rests),entries=rows.filter(row=>measured[row[0]+' '+row[1]])
+  const el=hall({number:at+1,title:of(field.name),dates:tries(own.length)+' · '+t(`${rows.length} entries`,`${rows.length} Einträge`),text:of(field.text),light:false})
+  el.classList.add('sciHall')
+  // Its wall comes from the colour of the field, as on the plan.
+  el.style.removeProperty('--wall')
+  const more=button('sciOwn',()=>openLab(chosen),createElement(FlaskConical),t('About this discovery','Zu dieser Entdeckung'))
+  let chosen
+  const chips=own.map(lab=>button('',()=>pick(lab,true),lab.space?make('small','','3D'):null,of(lab.title)))
+  const pick=(lab,run)=>{
+    chosen=lab
+    chips.forEach((chip,i)=>chip.setAttribute('aria-pressed',String(own[i]===lab)))
+    stand.put(lab,run)
+    stand.el.firstChild.append(more)
+  }
+  // An experiment on paper starts by itself, one in space waits: it loads much more.
+  const first=own.find(({space})=>!space)||own[0]
+  pick(first,!first.space)
+  const chooser=make('div','sciChoose',chips)
+  chooser.setAttribute('role','group')
+  chooser.setAttribute('aria-label',t('Experiments of this hall','Experimente dieses Saals'))
+  el.append(make('div','sciDesk',own.length>1?chooser:null,stand.el))
+  if(entries.length){
+    // The boards with a formula and a number come first, then all stand in order of time.
+    const weight=row=>{const {formula,value}=measured[row[0]+' '+row[1]];return !formula+!value}
+    const best=new Set(entries.toSorted((a,b)=>weight(a)-weight(b)).slice(0,FIRST))
+    const board=row=>{
+      const entry=measured[row[0]+' '+row[1]],[picture,year,title]=view(row)
+      return button('sciBoard',()=>open(row),picture,make('span','sciBoardText',make('small','',year),make('strong','',title),make('span','sciAsk',of(entry.ask)),entry.formula?formula(entry.formula[0],language==='de'):null,compared(entry.value)))
+    }
+    const wall=make('div','sciBoards',entries.filter(row=>best.has(row)).map(board))
+    const wallHead=make('div','sciWallHead',make('h3','',t('How it was found out','Wie es herausgefunden wurde')))
+    el.append(wallHead,wall)
+    if(entries.length>best.size)el.append(button('sciAllBoards',event=>{
+      wall.replaceChildren(...entries.map(board))
+      event.currentTarget.remove()
+      wall.querySelector('button').focus({preventScroll:true})
+    },t(`Show all ${entries.length} boards`,`Alle ${entries.length} Tafeln zeigen`)))
+  }
+  const door=(next,name,icon,before)=>next&&button(name,()=>enter(next.id),before?createElement(icon):null,make('span','',make('small','',t('Hall ','Saal ')+numberOf(next)),of(next.name)),before?null:createElement(icon))
+  const ways=make('nav','sciNext',door(fields[at-1],'before',ArrowLeft,true),door(fields[at+1],'after',ArrowRight))
+  ways.setAttribute('aria-label',t('Next halls','Nächste Säle'))
+  return {el,ways,dispose:stand.clear}
+}

@@ -381,6 +381,11 @@ export function createShips(leave){
     const stop=onLanguage(fill),end=clear
     clear=()=>{stop();end?.()}
   }
+  /** A model as src/partFacts.js wants it, like the entries of src/compareData.js. */
+  function partEntry(s,d){
+    if(!s.land){const [l,w]=d.size||[];return {id:s.id,kind:s.k,model:{ship:d.model},ship:{...s,type:d.type?.[0],arms:details.arms[d.arms],rig:d.rig,crew:d.crew},size:{l,w}}}
+    return {id:s.id,kind:s.k,group:parts.ordnance[1].includes(s.k)?'ordnance':'',model:{[s.land.car?'car':s.land.rail?'train':s.land.air?'air':'land']:s.id},land:s.land}
+  }
   // The ships beside one are leafed through, which is no step of its own.
   async function show(s,step=s!==current){
     if(step)leaving()
@@ -398,7 +403,7 @@ export function createShips(leave){
     one.focus({preventScroll:true})
     el.dispatchEvent(new CustomEvent('shipchange',{detail:s.id}))
     try{
-      const [{shipStage},{planeStage},{buildLand,buildAir,buildTrain,build}]=s.land?[{},...await Promise.all([import('./planeStage.js'),s.land.car?import('./cars/build.js').then(m=>m.carOf(s.id)):s.land.rail?import('./trains/build.js'):s.land.air?import('./airModel.js'):import('./land/build.js')])]:[await import('./shipStage.js'),{},{}]
+      const [{modelParts},{shipStage},{planeStage},{buildLand,buildAir,buildTrain,build}]=await Promise.all([import('./partCard.js'),...s.land?[{},import('./planeStage.js'),s.land.car?import('./cars/build.js').then(m=>m.carOf(s.id)):s.land.rail?import('./trains/build.js'):s.land.air?import('./airModel.js'):import('./land/build.js')]:[import('./shipStage.js'),{},{}]])
       // The picture stays until the model stands, and for good where there is no WebGL.
       await new Promise(r=>setTimeout(r,60))
       if(mine!==turn||!el.open)return
@@ -408,6 +413,7 @@ export function createShips(leave){
       host.classList.add('ready')
       if(weapons.length)host.parentElement.querySelector('figcaption').append(make('span','stageWeapons',`${t('In front','Davor')}: ${beside.map(o=>t(...o.n)).join(', ')}, ${stage.times>1?t(`drawn ${stage.times} times larger than the model`,`${stage.times}-mal größer gezeichnet als das Modell`):t('at the same scale as the model','im selben Maßstab wie das Modell')}`))
       host.append(modelTools(stage,{id:s.id,drive,guns:true}))
+      modelParts(stage,partEntry(s,d),host.parentElement)
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }
   /** Leads from a ship back to the wall. */
