@@ -1,7 +1,7 @@
 import {pave,surveyed} from './survey.js'
 import {side} from './facade.js'
 import {clearOf,round,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {arc,ASHLAR,BRICK,CLOTH,LEAVES,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. No two wings stand at a right angle, so each has a plan of
@@ -18,7 +18,7 @@ const at=(D,u,y,v)=>{const [x,z]=D.P(u,v);return [x,y,z]}
 function more(k,ground,p,data){
   pave(data,COURT);pave(data,[[7,11],[20,13],[40,-2],[44,1],[30,14],[27,24],[27,44],[18,44],[19,20],[7,18]])
   k.using({ink:WALL,kind:ASHLAR},()=>{
-    const ink={wall:WALL,stone:STONE,slate:SLATES,brick:BRICKS},t=Object.fromEntries(Object.entries({A,N,S,K,C,G}).map(([n,D])=>[n,loire(k,D,ink)])),x=extras(k,t.A)
+    const ink={wall:WALL,stone:STONE,slate:SLATES,brick:BRICKS},t=Object.fromEntries(Object.entries({A,N,S,K,C,G}).map(([n,D])=>[n,logis(k,D,ink)])),x=extras(k,t.A)
     long(k,t.A,x);north(k,t,x);stairs(k,t.A,x);pavilion(k,t,x);little(k,t.K,x);chapel(k,t.C,x);gate(k,t.G,x);walls(k,t.A,x);garden(k,t.A,x)
   })
 }

@@ -1,10 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtemp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises'
+import {execFileSync} from 'node:child_process'
+import {cp,mkdtemp,mkdir,readdir,readFile,rm,writeFile} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {locate,unpacked} from './files.js'
-import {dropUnused,missing,movables,packFolder} from '../vite.config.js'
+import {dropUnused,missing,packFolder} from '../vite.config.js'
+import {movables} from '../scripts/movables.mjs'
 
 test('packed data files read the same as plain ones, and other files stay as they are',async t=>{
   const folder=await mkdtemp(join(tmpdir(),'packed-'))
@@ -43,6 +45,15 @@ test('every module reads files through files.js',async()=>{
     if(!/(?<![\w.])fetch\(/.test(code)||code.includes('function fetch('))continue
     assert.match(code,/import \{fetch(,\w+)*\} from '(\.\.?\/)+files\.js'/,file+" must import fetch from files.js, because the build packs data files")
   }
+})
+test('the second website is put together without packages and without the rest of public/',async t=>{
+  const folder=await mkdtemp(join(tmpdir(),'second-'))
+  t.after(()=>rm(folder,{recursive:true}))
+  for(const file of ['package.json','scripts/media-site.mjs','scripts/movables.mjs','src/files.js'])await cp(new URL('../'+file,import.meta.url),join(folder,file))
+  await mkdir(join(folder,'public/earth'),{recursive:true})
+  await writeFile(join(folder,'public/earth/a.webp'),'a')
+  execFileSync(process.execPath,['scripts/media-site.mjs','site'],{cwd:folder})
+  assert.deepEqual((await readdir(join(folder,'site'),{recursive:true})).sort(),['earth','earth/a.webp','index.html','index.json'])
 })
 test('large files come from the second website once it holds the same version',async t=>{
   const folder=await mkdtemp(join(tmpdir(),'media-'))

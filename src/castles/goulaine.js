@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,round,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ASHLAR,BRICK,CLOTH,EARTH,GLASS,LEAVES,PLAIN,RUBBLE,SLATE,TILES} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs along the great house to the south-east, v from the
@@ -19,7 +19,7 @@ const POND=ring([[-15,66.6],[1.6,66.8],[1.8,76.5],[-14,76.5]])
 function more(k,ground,p,data){
   pave(data,ring([[-12,1],[37,2],[36,20],[29,54],[2,55],[-26,55],[-26,42],[-12,42]]));pave(data,ring([[2.2,55],[6.4,55],[6,90],[2.4,90]]));pave(data,ring([[-6,88],[14,88],[16,96],[4,102],[-8,96]]))
   k.using({ink:WALL,kind:ASHLAR},()=>{
-    const t=loire(k,D,{wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,brick:BRICKS}),x=extras(k,t)
+    const t=logis(k,D,{wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,brick:BRICKS}),x=extras(k,t)
     great(k,t,x);towers(k,t,x);bay(k,t,x);east(k,t,x);stables(k,t,x);keep(k,t,x);gate(k,t,x);sheds(k,t,x);garden(k,t)
   })
 }

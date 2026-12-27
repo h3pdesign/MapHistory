@@ -1,7 +1,7 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,round,turned} from './valois.js'
 import {face} from './facade.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ASHLAR,BRICK,CLOTH,frame,IRON,LEAVES,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,within,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. The zero lies 119 m above the sea, on the gravel before
@@ -22,7 +22,7 @@ const story=(name,text)=>({item:{name,text}}),spotAt=(u,y,v,p=P)=>{const [x,z]=p
 const inks={wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,lead:LEAD,brick:BRICKS,dark:DARK}
 const tall={hood:'none',rim:.16,rows:6,cols:4},small={hood:'none',rim:.16,rows:3,cols:2}
 const chimney=(t,u,v,l,w,y0,y1)=>{t.flue(u,v,l,w,y0,y1);t.loose(STONE,PLAIN,()=>t.k.solid(t.D.box(u-l/2-.14,v-w/2-.14,u+l/2+.14,v+w/2+.14),y1-.3,y1-.08))}
-const tools=(k,d)=>Object.assign(loire(k,d,inks),{k,D:d})
+const tools=(k,d)=>Object.assign(logis(k,d,inks),{k,D:d})
 
 function more(k,ground,p,data){
   for(const r of GRAVEL)pave(data,r,(x,z)=>LAWNS.some(l=>within(l,x,z)))
@@ -121,7 +121,7 @@ const segment=list=>list.map(([p,y,kind,...r])=>[p,y,kind==='rect'?'segment':kin
 const brickDorm=(t,f,c,y)=>t.dorm(f,c,y,{w:1.3,h:1.55,side:.3,foot:.12,deep:1.3,head:.12,top:'arc',crest:.42,ink:BRICKS,kind:BRICK})
 
 function stables(k,t,ground){
-  const U=-15,X=29.5,N=-11,V=5.3,E=6,{loose,block}=t,T=S,blue=loire(k,S,{...inks,pane:BLUE})
+  const U=-15,X=29.5,N=-11,V=5.3,E=6,{loose,block}=t,T=S,blue=logis(k,S,{...inks,pane:BLUE})
   k.using(story(['Stables','Marstall'],['Horses stood here behind tall windows; brick dormers light the loft. The museum of shipping on the Loire has its home in the building today.','Hier standen Pferde hinter hohen Fenstern; Gauben aus Ziegeln erhellen den Dachboden. Heute zeigt darin ein Museum die Geschichte der Schifffahrt auf der Loire.']),()=>{
     const f=t.south(V,U,X),b=t.north(N,U,X),e=t.east(X,N,V),w=t.west(U,N,V),op=[],step=35.5/11,frameOf=(f,u,y,w,h)=>{for(const q of [-1,1])t.teeth(f,u+q*w/2,q,y-.15,y+h+.3,{w:.5,h:.42,ink:YELLOW});loose(YELLOW,PLAIN,()=>{t.slab(f,[[u-w/2-.1,y+h],[u+w/2+.1,y+h],[u+w/2+.25,y+h+.42],[u-w/2-.25,y+h+.42]],.035,-.01);block(f,u-w/2-.2,u+w/2+.2,y-.2,y,.1)})}
     for(let i=0;i<11;i++){const c=-4.8+i*step,u=f.c(c)

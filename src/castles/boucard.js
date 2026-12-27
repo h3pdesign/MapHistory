@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ASHLAR,BRICK,LEAVES,PLAIN,PLASTER,RUBBLE,SLATE,TILES,WOOD,grow} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. No wing stands square to the next, so each has its own
@@ -31,7 +31,7 @@ function more(k,ground,p,data){
 }
 
 function north(k){
-  const t=loire(k,N,inks),{box,P}=N,{loose,block}=t,A=-16.5,B=17,H=10.1,D=5.2
+  const t=logis(k,N,inks),{box,P}=N,{loose,block}=t,A=-16.5,B=17,H=10.1,D=5.2
   k.using(story(['North wing','Nordflügel'],['François de Boucard had this front built; the outer chimney carries the date 1560. Six doors and five windows open below, tall windows under small gables above. Tablets with mottoes stand between them.','François de Boucard ließ diese Front bauen; der äußere Kamin trägt die Jahreszahl 1560. Unten öffnen sich sechs Türen und fünf Fenster, oben hohe Fenster unter kleinen Giebeln. Dazwischen sitzen Tafeln mit Wahlsprüchen.']),()=>{
     const s=t.south(D,A,B),n=t.north(-D,A,B),w=t.west(A,-D,D),op=[],on=[]
     for(const [u,l] of [[-12.7,1.5],[-5,.85],[1.65,1.6],[8.4,.85]]){op.push(...t.win(s,u,4.6,l,3.2,lit({hood:'ped',rim:.22,cols:l>1?4:2})));loose(GOLD,PLAIN,()=>{const c=s.c(u);block(s,c-l/2-.4,c+l/2+.4,4.25,4.5,.3);for(const e of [-1,1])block(s,c+e*(l/2+.2)-.12,c+e*(l/2+.2)+.12,2.7,4.25,.08)})}
@@ -58,7 +58,7 @@ function north(k){
 }
 
 function east(k){
-  const t=loire(k,E,inks),{box,P}=E,{loose,block}=t,W=-4.6,O=4.55,H=7.9,dark={ink:STONE,tooth:.55,rim:.14}
+  const t=logis(k,E,inks),{box,P}=E,{loose,block}=t,W=-4.6,O=4.55,H=7.9,dark={ink:STONE,tooth:.55,rim:.14}
   k.using(story(['Entrance wing','Eingangsflügel'],['The core of this wing goes back to the medieval castle. Windows with stone crosses were cut in later on both sides of the gatehouse.','Der Kern dieses Flügels stammt aus der mittelalterlichen Burg. Fenster mit Steinkreuz wurden später zu beiden Seiten des Torhauses eingebrochen.']),()=>{
     const e=t.east(O,-20.5,20),w=t.west(W,-12.4,17),n=t.north(-20.5,W,O),op=[],ow=[]
     for(const u of [-4.9,-8.7,-14.4])op.push(...t.framed(e,u,3.9,1.35,2.9,lit({...dark,cross:1})));op.push(...t.framed(e,-4.6,.3,.9,2.4,lit({...dark,cross:0,cols:2})),...t.framed(e,-8.7,.4,1.3,2.1,lit(dark)),...t.framed(e,-14.4,.4,1.3,2.1,lit(dark)))
@@ -88,7 +88,7 @@ function east(k){
 }
 
 function south(k){
-  const t=loire(k,S,inks),{box,P}=S,A=-5.4,B=15,D=4.1,H=8.2
+  const t=logis(k,S,inks),{box,P}=S,A=-5.4,B=15,D=4.1,H=8.2
   k.using(story(['South wing','Südflügel'],['Around 1520 Antoine de Boucard built an early Renaissance wing in the south corner of the court.','Um 1520 baute Antoine de Boucard in der Südecke des Hofs einen Flügel der frühen Renaissance.']),()=>{
     const s=t.south(D,A,B),n=t.north(-D,A,B),w=t.west(A,-D,D),d=lit({rim:.14,tooth:.55}),op=[]
     for(const u of [-2.6,8.6,13.6])op.push(...t.framed(s,u,4.3,1.1,2.6,{...d,cross:1}));op.push(...t.framed(s,8.8,1.4,.7,1.3,{...d,cross:0,cols:2,rows:2}),...t.framed(s,9.8,-.8,.6,.7,{...d,cross:0,cols:2,rows:2}))
@@ -99,7 +99,7 @@ function south(k){
 }
 
 function towers(k){
-  const t=loire(k,Q,inks),d={hood:'none',rim:.16,cols:2,rows:4}
+  const t=logis(k,Q,inks),d={hood:'none',rim:.16,cols:2,rows:4}
   const one=(u,v,r,eave,tip,list,{collar=false,stack,ink=WALL,name,text})=>k.using(story(name,text),()=>{
     const y=collar?eave-1.05:eave,[x,z]=t.tower(u,v,r,-4,y,list,{n:40,ink,kind:PLASTER});k.using({ink:ROUGH,kind:RUBBLE},()=>k.cone(x,z,r+.45,r+.06,-4,-1.1,40))
     if(collar){const R=r+.42;k.using({ink:STONE},()=>{k.corbels(Array.from({length:44},(_,i)=>[x+Math.sin(-i/44*6.2832)*r,z-Math.cos(-i/44*6.2832)*r]),y-.75,{out:.42,high:.75,wide:.34,every:.85});k.cone(x,z,R,R,y,eave,44)})}else k.using({ink:STONE},()=>k.cone(x,z,r+.03,r+.22,eave-.35,eave,40))
@@ -120,7 +120,7 @@ function moat(k){
     line([[-36.4,1.4],[-36.6,-1],[-38.6,-5],[-38.8,-10]],-4,.3,.7);line([[-36.4,4.8],[-36.6,7],[-38,10],[-38.2,14],[-36,19]],-4,.3,.7)
     line([[22,-35.4],[28.4,-32.4],[31.8,-27],[32.8,-14],[32,-1.4],[29.2,1]],-4,.35,.7,false);line([[29.2,5.6],[30,8],[31.2,12],[28.8,19],[29.2,27],[26.4,32.4],[20,34.6],[14,33]],-4,.35,.7,false);line([[-39,-34.4],[22,-35.4]],-4,.2,.6,false);line([[14,33],[-8,32],[-24,29.4],[-36,19]],-4,.1,.6,false)
     // Bridges on an arch: to the east at the gate, to the west out of the court.
-    const bridge=(u0,u1,v0,v1,low)=>{const s=t.south(v1,u0,u1),n=t.north(v0,u0,u1),m=(u0+u1)/2,l=Math.min(4.4,u1-u0-1.6);rough(()=>{for(const f of [s,n]){const g=f.frame(f.long/2,-.3),e=[[-f.long/2,low],[-l/2,low],...Array.from({length:11},(_,i)=>{const a=Math.PI*(1-i/10);return [Math.cos(a)*l/2,-2.1+Math.sin(a)*1.45]}),[l/2,low],[f.long/2,low],[f.long/2,-.45],[-f.long/2,-.45]];k.plate(g,e,[],.6)}k.solid(Q.box(u0,v0,u1,v1),-.55,-.38)});line([[u0,v0+.2],[u1,v0+.2]],-.5,.4,.5);line([[u0,v1-.2],[u1,v1-.2]],-.5,.4,.5)},t=loire(k,Q,{...inks,wall:ROUGH})
+    const bridge=(u0,u1,v0,v1,low)=>{const s=t.south(v1,u0,u1),n=t.north(v0,u0,u1),m=(u0+u1)/2,l=Math.min(4.4,u1-u0-1.6);rough(()=>{for(const f of [s,n]){const g=f.frame(f.long/2,-.3),e=[[-f.long/2,low],[-l/2,low],...Array.from({length:11},(_,i)=>{const a=Math.PI*(1-i/10);return [Math.cos(a)*l/2,-2.1+Math.sin(a)*1.45]}),[l/2,low],[f.long/2,low],[f.long/2,-.45],[-f.long/2,-.45]];k.plate(g,e,[],.6)}k.solid(Q.box(u0,v0,u1,v1),-.55,-.38)});line([[u0,v0+.2],[u1,v0+.2]],-.5,.4,.5);line([[u0,v1-.2],[u1,v1-.2]],-.5,.4,.5)},t=logis(k,Q,{...inks,wall:ROUGH})
     bridge(18.4,29.6,.8,5.2,-4);bridge(-36.8,-30,1,5.2,-4)
     // Stone baskets of fruit on the posts of the western bridge.
     for(const v of [.9,5.3]){const [x,z]=q(-30.2,v);cope(()=>{k.solid([[x-.45,z-.45],[x+.45,z-.45],[x+.45,z+.45],[x-.45,z+.45]],-.5,.95);k.cone(x,z,.3,.48,.95,1.35,9);k.cone(x,z,.48,.15,1.35,2,9)})}
@@ -129,7 +129,7 @@ function moat(k){
 
 function farm(k,ground){
   k.using(story(['Outer court and dovecote','Vorhof und Taubenhaus'],['Farm buildings under tiled roofs and a round dovecote stand around the outer court.','Wirtschaftsgebäude unter Ziegeldächern und ein rundes Taubenhaus stehen um den Vorhof.']),()=>{
-    FARM.forEach(([x,z,turn,l,w,eave,top,e0,e1],i)=>{const D=turned(x,z,turn+90),t=loire(k,D,inks),n=t.north(-w/2,0,l),s=t.south(w/2,0,l),op=[],f=i===2||i===3?s:n
+    FARM.forEach(([x,z,turn,l,w,eave,top,e0,e1],i)=>{const D=turned(x,z,turn+90),t=logis(k,D,inks),n=t.north(-w/2,0,l),s=t.south(w/2,0,l),op=[],f=i===2||i===3?s:n
       if(i===0)for(const [u,y,a,b,door] of [[8,1.6,1.1,2],[14,0,1.2,2.2,1],[21,1.4,.7,1.3],[23.4,1.4,.7,1.3]])op.push(...t.win(f,u,y,a,b,{hood:'none',rim:.16,cols:2,door:door?'wood':false}));if(i===1){for(const [u,y,a,b,door] of [[4,3,.8,1.3],[6.4,2.4,.8,1.7,1],[6,5.2,.7,1.1],[15.6,5.2,.7,1.1],[20,5.2,.9,1.1],[18,3,.7,1.4]])op.push(...t.win(f,u,y,a,b,{hood:'none',rim:.16,cols:2,rows:2,door:door?'wood':false}));const c=f.c(13);op.push([f.at(c),2.2,'round',2.6,3.4,.8,'dark']);t.loose('#efe6d2',PLAIN,()=>{t.m.arch(f,c,2.2,4.3,1.3,.6,.12,10);t.block(f,c-2.2,c+2.2,6.05,6.3,.25);t.slab(f,[[c-2.1,6.3],[c+2.1,6.3],[c,7.2]],.16,-.02)})}if(i>1&&i<5)for(const u of [l*.3,l*.7])op.push(...t.win(f,u,i===4?8:2.6,2,i===4?2:2.6,{hood:'none',rim:.2,door:'wood'}))
       k.using({ink:'#c6b9a1',kind:PLASTER},()=>{k.solid(D.box(0,-w/2,l,w/2),-2,eave,{openings:op});if(!e0)t.end(t.west(0,-w/2,w/2),eave,top-.3,.4);if(!e1)t.end(t.east(l,-w/2,w/2),eave,top-.3,.4)});for(const u of [0,f.long])t.m.quoins(f,u,ground(x,z),eave-.4,{ink:DARK,w:.8,h:.45});t.along(0,-w/2,l,w/2,eave,top,{e0,e1,ink:TILE,kind:TILES,ridge:'#a58b7b',over:.35});if(i===1)t.flue(.9,0,.9,1.4,13,15.6,{ink:'#b9ad97',kind:PLASTER})})
     const [x,z]=[82.4,22.2],y=ground(x,z);k.using({ink:'#d6cbb5',kind:PLASTER},()=>k.cone(x,z,4,4,y-1,7,32));k.using({ink:ROUGH,kind:RUBBLE},()=>k.cone(x,z,4.12,4.04,y-1,y+.6,32));k.using({ink:STONE},()=>k.cone(x,z,4.02,4.3,6.7,7.05,32));k.using({ink:TILE,kind:TILES},()=>k.cone(x,z,4.6,.1,6.95,12.4,32));k.using({ink:STONE,loose:true},()=>k.cone(x,z,.16,.05,12.2,13.2,7))

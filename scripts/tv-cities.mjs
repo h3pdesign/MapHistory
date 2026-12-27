@@ -1,5 +1,6 @@
 // Packs the 3D cities of the website for Apple TV: for each of their periods the ground, the monuments, the places of the
 // houses and trees, and the outlines that are painted on the ground. The shaders of the walls become Metal code.
+import {cityPlaces} from './tv-stories.mjs'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
 import {deflateRawSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
@@ -17,6 +18,7 @@ const turns=[
   ['new T.WebGLRenderer(','new T.NoRenderer('],
   ['dragMoves(controls)\n',''],
   ['trackpad(canvas,','void ('],
+  ['  const woods=cityTrees(renderer,light,phone);world.add(woods.group)\n',''],
   ['world.add(new T.Mesh(geometry(water),plaster))','city.wet=water'],
   ['new OrbitControls(','new T.NoControls('],
   ['    const swap=(object,made)=>{',`    return city.pack({mesh,list,squares,land,now,town_,style,lift,streams,green,place,wide:wide_,item:i=>items.indexOf(i),clear:[...paved(),...clear()],heart})\n    const swap=(object,made)=>{`],
@@ -187,6 +189,8 @@ export async function packCities(out,shaders){
         id,name:city.name,usual:city.usual,about:say(city.about),credit:city.sources.map(s=>s[0]),sources,streams:city.streams||{},green:got.green,middle:got.heart.map(near),fog:city.fog||[5500,19000],haze:city.haze||'#d5dfe2',grid,...(town?{town:true}:{}),...(city.fields?{fields:true}:{}),...(light?{light}:{}),river:lift,
         ground:{nx:ground.nx,ny:ground.ny,x:land.x1,z:land.z1,far:!!land.far},
         sights:city.sights.map(([name,lon,lat,far,turn,first,tilt])=>({name,at:got.place(lon,lat).map(near),far,turn,...(Number.isFinite(first)?{first}:{}),...(tilt===undefined?{}:{tilt})})),
+        // Where a guided story stands, by the longitude and latitude of its step.
+        places:Object.fromEntries((await cityPlaces(id)).map(at=>[at,got.place(...at.split(',').map(Number)).map(near)])),
         solids:solid.map(s=>s.row),items:order.map(i=>used.get(i)),periods
       }))
       console.log(`City in 3D: ${id}, ${periods.length} periods, ${known.size} monuments`)

@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {arc,ASHLAR,IRON,LEAVES,PLAIN,PLASTER,RUBBLE,SLATE,TILES,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs along the long house to the river, v from the
@@ -17,7 +17,7 @@ const inks={wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,lead:LEAD,b
 function more(k,ground,p,data){
   pave(data,ring([[-34,-14],[-14,-14],[0,-9],[46,-7],[46,-12],[-2,-15],[-14,-20],[-30,-18]]))
   k.using({ink:WALL,kind:RUBBLE},()=>{
-    const T=loire(k,D,inks),H=loire(k,HD,inks),L=loire(k,LD,inks)
+    const T=logis(k,D,inks),H=logis(k,HD,inks),L=logis(k,LD,inks)
     gate(k,T);upper(k,T);square(k,T);long(k,H,T);logis(k,L);walls(k,T)
   })
 }

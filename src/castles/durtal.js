@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,round,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ASHLAR,LEAVES,PLAIN,PLASTER,SLATE} from './kit.js'
 
 // Drawn by hand after photographs of the river side and the town side, on outlines and heights measured by laser. u runs along the
@@ -21,7 +21,7 @@ const free=f=>({...f,c:undefined})
 function more(k,ground,p,data){
   pave(data,YARD);pave(data,ring([[-29,-14],[-17,-14],[-17,4],[-25,4]]))
   k.using({ink:GOLD,kind:PLASTER},()=>{
-    const t=loire(k,D,{wall:GOLD,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,brick:BRICKS}),x=extras(k,t)
+    const t=logis(k,D,{wall:GOLD,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,brick:BRICKS}),x=extras(k,t)
     river(k,t,x);pavilion(k,t,x);keep(k,t,x);corner(k,t,x);tower(k,t,x);north(k,t,x);terrace(k,t);church(k)
   })
 }
@@ -124,7 +124,7 @@ function terrace(k,t){
 }
 
 function church(k){
-  const t=loire(k,N,{wall:ROUGH,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,brick:BRICKS}),{loose}=t,a=-20.8,b=20.4,n=-8,s=8,M=N.box,tall=(f,u,y,w,h)=>[f.at(f.c(u)),y,'round',w,h,.45,'glass']
+  const t=logis(k,N,{wall:ROUGH,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,brick:BRICKS}),{loose}=t,a=-20.8,b=20.4,n=-8,s=8,M=N.box,tall=(f,u,y,w,h)=>[f.at(f.c(u)),y,'round',w,h,.45,'glass']
   k.using({...story(['Church of Our Lady','Kirche Notre-Dame'],['The parish church began between 1047 and 1060 as the chapel of the castle. Its outline and heights are measured, its windows are simplified.','Die Pfarrkirche entstand zwischen 1047 und 1060 als Burgkapelle. Umriss und Höhen sind gemessen, die Fenster vereinfacht.']),ink:ROUGH,kind:PLASTER},()=>{
     const S=t.south(s,a,b),L=t.north(n,a,b),W=t.west(a,n,s),op=[tall(W,0,4,1.8,4),[W.at(W.c(0)),-1.4,'round',2,3.4,.5,'door']];for(const u of [-10,-3,4,11])op.push(tall(S,u,2,1.5,5),tall(L,u,4.6,1.4,3))
     k.solid(M(a,n,b,s),-13,9,{openings:op});t.belt(S,[[8.7,.3,.2]]);t.belt(L,[[8.7,.3,.2]]);t.along(a,n,b,s,9,16.4,{over:.35});for(const g of [W,t.east(b,n,s)])t.end(g,9,16.3,.5,g.c(0))

@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,round,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {arc,ASHLAR,BRICK,IRON,LEAVES,PLAIN,PLASTER,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs along the row of buildings from the round tower
@@ -16,7 +16,7 @@ const lit={hood:'none',rim:.22,cols:4,rows:5}
 
 function more(k,ground,p,data){
   pave(data,ring([[-45,-3],[30,3],[28,12],[22,21],[-20,21],[-32,22],[-34,70],[-41,70]]));pave(data,ring([[-46,-18],[-28,-16],[-14,-19],[22,-22],[30,-16],[33,6],[28,8],[28,0],[20,-18],[-20,-18],[-46,-12]]))
-  k.using({ink:WALL,kind:PLASTER},()=>{const t=loire(k,D,inks),w=loire(k,WD,inks);tower(k,t);middle(k,t);pavilion(k,t);east(k,t);gallery(k,w);wing(k,w);garden(k,t,ground)})
+  k.using({ink:WALL,kind:PLASTER},()=>{const t=logis(k,D,inks),w=logis(k,WD,inks);tower(k,t);middle(k,t);pavilion(k,t);east(k,t);gallery(k,w);wing(k,w);garden(k,t,ground)})
 }
 /** A small stone dormer with a round window. */
 function eye(k,t,f,c,y){

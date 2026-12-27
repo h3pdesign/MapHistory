@@ -42,3 +42,5 @@ export const hallOf=id=>halls.find(h=>h.battles.some(b=>b.id===id))
 export const moments={marathon:4,cannae:6,hastings:5,agincourt:4,salamis:4,ecnomus:4,actium:5,lepanto:4,nordlingen:8,kolbergerheide:3,fourdays:9,oland:2,kogebay:4,dynekilen:5,groix:3,lodi:8,rivoli:6,stvincent:4,pyramids:5,nile:3,constellation:3,marengo:9,philadelphia:4,trafalgar:7,
   jena:6,eylau:6,friedland:8,aspern:6,lissa:3,pirano:3,salamanca:4,guerriere:4,borodino:8,erie:5,vitoria:5,leipzig:8,buceo:5,plattsburgh:6,ligny:8,navarino:3,eckernforde:6,hamptonroads:13,shiloh:3,chancellorsville:5,gettysburg:11,chickamauga:7,
   lissa1866:3,gravelotte:9,falklands:4,jutland:10,riverplate:3,bismarck:10,midway:5,omaha:4}
+// Battles whose fleets sail on the map of ships in motion, with the moment there.
+export const voyages={quiberon:'#fleets?war=fleets&moment=17',bismarck:'#fleets?war=bismarck'}

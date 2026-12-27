@@ -814,7 +814,11 @@ function townhouse(m,f,h,low,y,tint,shape,near,edges,known,ink,sure){
   }
   gable(m,g,-l/2,l/2,-w/2-(near?.4:0),w/2+(near?.4:0),y+h,rise,roof,wall,SHINGLES)
   if(!near)return
-  for(const s of tint<.5?[-1]:[-1,1])box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,stacks)
+  for(const s of tint<.5?[-1]:[-1,1]){
+    if(sure===undefined){box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,stacks);continue}
+    // Where houses are known one by one, their chimneys are slender, plastered or of brick, with a slab on top.
+    const c=s*(l/2-.6),b=(tint*7%1-.5)*w*.16,d=.38+(tint*13%1)*.3,q=y+h+rise+.7+(tint*29%1)*.5;box(m,g,c-.28,c+.28,b-d,b+d,y+h+rise*.6,q,tint*17%1>.4?trims:stacks,null);box(m,g,c-.36,c+.36,b-d-.08,b+d+.08,q,q+.14,trims)
+  }
   // Windows in the roof.
   if(near>1&&l>5&&g===f)for(const s of [-1,1])for(let i=0,n=l>8?2:1;i<n;i++){
     const a=(i-(n-1)/2)*l*.42,b=s*w*.33,q=y+h+rise*.2
@@ -919,9 +923,4 @@ export function tree(m,x,z,y,h,kind,near=2){
     drum(m,x,z,h*.035,h*.025,y,y+h*.3,'wood',fine?4:3)
     foliage(m,x,z,rows(fine?[[.16,.12],[.32,.31],[.54,.36],[.76,.25],[.9,.03]]:[[.14,.18],[.45,.35],[.88,.03]]),fine?7:6,bush[kind<.8?0:1],kind)
   }
-}
-// Boughs of their own around the crown of a broad tree that is close.
-export function boughs(m,x,z,y,h,kind){
-  if(kind<.6)return
-  for(let i=0;i<4;i++){const a=(i+kind*7)/4*tau,r=h*.21,lift=y+h*(.1+.09*(i*7%4));foliage(m,x+r*Math.cos(a),z+r*Math.sin(a),[[.2,.05],[.3,.17],[.46,.19],[.6,.03]].map(([q,s])=>[lift+h*q,h*s]),6,bush[(i+(kind<.8?0:1))%2],kind+i)}
 }

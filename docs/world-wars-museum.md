@@ -1,6 +1,6 @@
 # Museum of the World Wars
 
-[`#worldwars`](https://h3pdesign.github.io/MapHistory/#worldwars) tells both World Wars in 22 halls: the road to war, the fronts, the sea and the air, life at home, the genocide of the Armenians, the years between, the bombing war, occupation and crimes, the Holocaust, resistance, the end, the dead and the memorials. It grew out of the overview of the World Wars, and every theme of the site that belongs to them has a card in one of the halls.
+[`#worldwars`](https://orbiseum.com/#worldwars) tells both World Wars in 22 halls: the road to war, the fronts, the sea and the air, life at home, the genocide of the Armenians, the years between, the bombing war, occupation and crimes, the Holocaust, resistance, the end, the dead and the memorials. It grew out of the overview of the World Wars, and every theme of the site that belongs to them has a card in one of the halls.
 
 Links: `?hall=ID` and `?piece=ID` of `src/worldWars/halls.js`. The older ones still work: `?war=1` and `?war=2` lead to the map of a war, `?part=dead` to the numbers of the dead.
 

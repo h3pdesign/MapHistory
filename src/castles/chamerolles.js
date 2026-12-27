@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,round,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ASHLAR,at,BRICK,CLOTH,frame,IRON,LEAVES,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,TILES,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs from the garden through the court to the gate in
@@ -32,7 +32,7 @@ const netRound=(t,k,x,z,r,y0,y1,gaps=[],n=60)=>t.loose(NET,PLAIN,()=>{
 function more(k,ground,p,data){
   pave(data,GARDEN)
   k.using({ink:BRICKS,kind:BRICK},()=>{
-    const t=loire(k,D,inks),w=loire(k,W,inks),g=loire(k,G,inks)
+    const t=logis(k,D,inks),w=logis(k,W,inks),g=logis(k,G,inks)
     base(k,t,g);west(k,w,t);north(k,t);south(k,t);corners(k,t);gate(k,g);bridges(k,t,g);garden(k,t,p);farm(k,ground)
     k.water(MOAT,WATER)
   })

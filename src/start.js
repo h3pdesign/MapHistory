@@ -37,6 +37,9 @@ import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
 import {startFace,startLarge,startLineages} from './startLineages.js'
 import {startToday} from './startToday.js'
+import {fleetsPreview} from './fleetsPreview.js'
+import {seaWars} from './voyages.js'
+import './fleetsPreview.css'
 import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
 import './start.css'
@@ -60,7 +63,7 @@ const battleTabs=()=>startPeriods.map(({name,tone,first,fits})=>({name:t(...name
 // What the random discovery may show at once, by kind. Of the battles since 1914 only those that have a picture on this page anyway.
 const discoveries=()=>[
   battles.filter(b=>b.year<1914||startSeaBattles.includes(b.id)).map(b=>({kind:['Battle','Schlacht'],name:b.name,years:()=>yearText(b.year,language==='de'),to:'#'+b.id,image:`./battles/${b.id}-thumb.webp`})),
-  castles3d.map(c=>({kind:['Castle in 3D','Burg in 3D'],name:c.name,years:()=>spanText(c.years),to:c.link,image:c.picture})),
+  castles3d.map(c=>({kind:c.list==='monasteries'?['Monastery in 3D','Kloster in 3D']:['Castle in 3D','Burg in 3D'],name:c.name,years:()=>spanText(c.years),to:c.link,image:c.picture})),
   startCities.map(([to,image,years,name])=>({kind:['City in 3D','Stadt in 3D'],name,years:()=>spanText(years),to,image:`./start/${image}.webp`})),
   machines.map(({id,year,picture,kind})=>({kind:['Machine at work','Maschine in Bewegung'],name:kind,years:()=>year,to:links.history+'?specials='+id,image:picture})),
   startShipDetails.map(([id,name,year])=>({kind:['Ship in detail','Schiff im Detail'],name:[name,name],years:()=>year,to:links.ships+'?special='+id,image:`./ships/${id}/cover.webp`})),
@@ -259,11 +262,18 @@ export function createStart(go){
         <nav aria-label="${t('Parts of the gallery','Teile der Galerie')}">${[['&part=ships','Ships','Schiffe'],['&part=planes','Aircraft','Flugzeuge'],['&part=airships','Airships','Luftschiffe'],['&part=cars','Cars','Autos'],['&part=trains','Trains','Züge'],['&type=tank','Tanks','Panzer'],['&type=cannon','Cannons','Kanonen'],['&part=units','Soldiers','Soldaten']].map(([to,en,de])=>`<a href="${gallery(to)}">${t(en,de)}</a>`).join('')}</nav></div>
       <ol>${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img class="model" src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):years[0]<0?year(years[0]):years[0]}</small></a></li>`).join('')}</ol></section>`
     const [face,...row]=shownCastles,hall=id=>`${links.castles}?hall=${id}`
+    // So near that the small models show, on a phone too.
+    const castleMap=links.history+'?area=ã&years=1000-1900&at=9,49,12'
     const castles=`<section class="feature castles3d"><a class="cover" href="${face.link}"><img src="${face.picture}" alt="" loading="lazy"><span><strong>${t(...face.name)}</strong> ${t(...face.place)}, ${spanText(face.years)}</span></a>
       <div class="about">${title({name:t('Museum of castles and palaces','Museum der Burgen und Schlösser'),to:links.castles})}
         <p>${t(`${castles3d.length} castles and palaces rebuilt in 3D from surveys and plans, each a model on its table in the museum. Learn what gatehouse, moat and shield wall were for, and cut some of them open.`,`${castles3d.length} Burgen und Schlösser, in 3D nachgebaut nach Vermessungen und Plänen, jede ein Modell auf dem Tisch im Museum. Erfahren Sie, wozu Torhaus, Graben und Schildmauer dienten, und schneiden Sie einige auf.`)}</p>
-        <a class="all" href="${links.castles}">${t('Enter the museum','Das Museum betreten')}</a><nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${hall('parts')}">${t('Parts of a castle','Teile einer Burg')}</a><a href="${hall('rhine')}">${t('On the Rhine','Am Rhein')}</a><a href="${hall('loire')}">${t('Châteaux of France','Schlösser Frankreichs')}</a><a href="${links.history}?area=ã">${t(`${counted.castles} castles on the map`,`${counted.castles} Burgen auf der Karte`)}</a></nav></div>
+        <a class="all" href="${links.castles}">${t('Enter the museum','Das Museum betreten')}</a><nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${hall('parts')}">${t('Parts of a castle','Teile einer Burg')}</a><a href="${hall('rhine')}">${t('On the Rhine','Am Rhein')}</a><a href="${hall('loire')}">${t('Châteaux of France','Schlösser Frankreichs')}</a></nav></div>
+      <a class="map" href="${castleMap}"><img src="./start/themes/castles.avif" alt="" loading="lazy"><span><strong>${t('The map of castles','Die Karte der Burgen')}</strong> ${t(`${counted.castles} castles and palaces from the Atlantic to the Holy Land, many as small models`,`${counted.castles} Burgen und Schlösser vom Atlantik bis ins Heilige Land, viele als kleine Modelle`)}</span></a>
       <ul aria-label="${t('Castles','Burgen')}">${row.map(c=>`<li><a href="${c.link}"><img src="${c.picture}" alt="" loading="lazy"><strong>${t(...c.name)}</strong><small>${spanText(c.years)}</small></a></li>`).join('')}</ul></section>`
+    const fleets=`<section class="feature fleets"><div class="sailing"></div>
+      <div class="about">${title({name:t('Fleets in motion','Flotten in Bewegung'),to:links.fleets})}
+        <p>${t('The great squadrons of the Seven Years’ War, at anchor or at sea, day by day, with the names and guns of their ships. Play the war, or choose another voyage.','Die großen Geschwader des Siebenjährigen Krieges, vor Anker oder auf See, Tag für Tag, mit Namen und Kanonen ihrer Schiffe. Spielen Sie den Krieg ab, oder wählen Sie eine andere Fahrt.')}</p></div>
+      <div class="about"><a class="all" href="${links.fleets}">${t('Open the map of ships','Karte der Schiffe öffnen')}</a><nav aria-label="${t('Wars and voyages','Kriege und Fahrten')}">${seaWars.slice(1).map(({id,name})=>`<a href="${links.fleets}?war=${id}">${t(...name)}</a>`).join('')}</nav></div></section>`
     const invention=event=>links.history+'?inventions='+encodeURIComponent(event)
     const engine=id=>links.history+'?specials='+id
     const engines=`<section class="wide cities3d row engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}
@@ -319,7 +329,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=houses+'<section class="studio"></section><section class="today"></section>'+first+castles+told
+    q('.sectionCards').innerHTML=houses+'<section class="studio"></section><section class="today"></section>'+first+castles+fleets+told
       +tabbed('sights',t('Cities, machines and experiments','Städte, Maschinen und Experimente'),[[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
       +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
@@ -334,6 +344,7 @@ export function createStart(go){
     today.render()
     q('.studio').replaceWith(painters.el)
     painters.render()
+    q('.sailing').replaceWith(fleetsPreview(t,()=>language))
     runEngines(q('.engines'))
     signFlight()
     setStages()
@@ -348,11 +359,13 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
-    // The apps leave out the beta link, because Apple allows no betas in the App Store.
-    q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/MapHistory#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.</p>
+    // The apps leave out the beta link, because Apple allows no betas in the App Store, and the links to other pages of the author.
+    q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/Orbiseum#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.<br>${t('Created with the help of Claude Code (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.','Erstellt mit Hilfe von Claude Code (Claude Opus 5.6). So weit wie möglich anhand der genannten Quellen geprüft; ohne Gewähr, Fehler sind möglich.')}</p>
       <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Historians: portraits, credits on each page. Science: rafflesia (Maizal Chaniago) CC BY-SA 4.0, Antikythera mechanism (Marsyas) CC BY 2.5, water lily (Bilby) CC BY 3.0, black hole (Event Horizon Telescope) CC BY 4.0, Crab Nebula (NASA, ESA), more credits with each entry. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Historiker: Bildnisse, Nachweise auf jeder Seite. Wissenschaft: Rafflesie (Maizal Chaniago) CC BY-SA 4.0, Mechanismus von Antikythera (Marsyas) CC BY 2.5, Seerose (Bilby) CC BY 3.0, Schwarzes Loch (Event Horizon Telescope) CC BY 4.0, Krebsnebel (NASA, ESA), weitere Nachweise bei jedem Eintrag. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Der Mond: NASA, LROC')}</span>
-      ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
-      <a href="https://h3pdesign.github.io/MapHistory/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
+      ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>
+      <a href="https://apps-h3p.com" target="_blank" rel="noopener">${t('My other apps','Meine anderen Apps')}</a>
+      <a href="https://github.com/h3pdesign" target="_blank" rel="noopener">h3pdesign ${t('on GitHub','auf GitHub')}</a>`}
+      <a href="https://orbiseum.com/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
   onLanguage(render)
   fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})

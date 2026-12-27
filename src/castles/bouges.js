@@ -1,5 +1,5 @@
 import {pave,surveyed} from './survey.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {clearOf,turned} from './valois.js'
 import {ASHLAR,BRICK,CLOTH,IRON,LEAVES,PLAIN,RUBBLE,SLATE,within} from './kit.js'
 
@@ -16,7 +16,7 @@ function more(k,ground,p,data){
   // The lawn of the yard is no water, though the map has it so.
   if(data.around)data.around.areas=data.around.areas.filter(([kind,[r]])=>kind!==1||!within(box(-48,22,14,54),...r[0]))
   for(const [a,b,c,d] of [[-19,-18,21,17.4],[20,-9.6,66,9.4],[-66,-18,-18,-13.6],[-66,13.6,-18,17.4],[-16.4,-82,-14.2,-17],[-14,-90,13,-83.6],[-47.6,22.4,13.6,53],[-22.5,-10,-18,10],[-70,-14,-67,14],[-49.8,-13.6,-47.6,-5.6],[-49.8,6.4,-47.6,13.6]])pave(data,box(a,b,c,d))
-  k.using({ink:WALL,kind:PLAIN},()=>{const t=loire(k,D,{wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES});house(k,t);k.using({loose:true},()=>stables(k,t));garden(k,ground,p,t);fences(k,ground,t)})
+  k.using({ink:WALL,kind:PLAIN},()=>{const t=logis(k,D,{wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES});house(k,t);k.using({loose:true},()=>stables(k,t));garden(k,ground,p,t);fences(k,ground,t)})
 }
 
 // The middle of the windows along the long fronts, from the middle of the house.

@@ -1,5 +1,5 @@
 import {pave,surveyed} from './survey.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {clearOf,round,turned} from './valois.js'
 import {ASHLAR,CLOTH,IRON,LEAVES,PLAIN,SLATE} from './kit.js'
 
@@ -13,7 +13,7 @@ const story=(name,text)=>({item:{name,text}}),place=(u,y,v)=>{const [x,z]=P(u,v)
 
 function more(k,ground,p,data){
   pave(data,ring([[-33,-29],[34,-29],[38,-18],[38,28],[-22,30],[-33,24]]))
-  k.using({ink:WALL,kind:PLAIN},()=>{const t=loire(k,D,{wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,lead:LEAD});body(k,t);pavilions(k,t);for(const q of TOWERS)tower(k,t,...q);stairs(k,t);k.using({loose:true},()=>gate(k,ground,t));garden(k,ground,p,t)})
+  k.using({ink:WALL,kind:PLAIN},()=>{const t=logis(k,D,{wall:WALL,stone:STONE,shade:SHADE,pane:PANE,slate:SLATES,lead:LEAD});body(k,t);pavilions(k,t);for(const q of TOWERS)tower(k,t,...q);stairs(k,t);k.using({loose:true},()=>gate(k,ground,t));garden(k,ground,p,t)})
 }
 
 const HALF=23.4,V=9.45,EAVE=18.6,COLS=[5.45,8.95,12.4,15.85,19.35].flatMap(u=>[-u,u]),HIGH=[8.95,15.85].flatMap(u=>[-u,u])

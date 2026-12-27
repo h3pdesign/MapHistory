@@ -29,6 +29,11 @@ of their own or without, and may name the clock:
 ! 1941-05-24T06:00 -31.8,63.3,45 | Hood blows up | Die Hood explodiert | A sentence. | Ein Satz.
 clock | Ship's time | Bordzeit
 A sixth field links a moment to its scene in 3D: | #bismarck-3d?phase=3
+A line "squadrons" makes a campaign one of whole squadrons that plays by the day without the hour. Its lines show only when it is chosen,
+otherwise src/squadrons.js draws each squadron where it lay longest. A line below a route lists its ships with their guns, and
+before them the number of ships of the line if the sources name only some:
+ships 23 | Namur 90, Royal William 84
+A ship of the same name and navy in the register for 1759 gets a link to its page there.
 The times go to public/days, which loads when someone plays the campaign.
 Longitudes beyond 180 continue a route across the date line. Lines with # are comments.
 """
@@ -78,6 +83,10 @@ def places_of(text):
 sailed = {tuple(at for _,at,_ in places_of(parts[5])) for file in (root/'data/campaigns').glob('*.txt') for parts in (line.split('|') for line in file.read_text().splitlines() if re.match(r'[^#=!+ ]\S* s[ |]',line))}
 sailed = leads(sorted(sailed))
 
+# The ships of the line of 1759 in the register, by name and country.
+register = {(s['n'][0],s['c']):s['id'] for s in json.loads((root/'public/ships/index.json').read_text()) if s['id'].endswith('-1759')}
+navies = {'Britain and allies':'britain','France':'france','Spain':'spain'}
+
 files,stops = {},defaultdict(list)
 for file in sorted((root/'data/campaigns').glob('*.txt')):
     sides,campaigns,title,told,unit,days = {},[],[],[],1000,defaultdict(lambda:dict(routes={},moments=[]))
@@ -102,6 +111,17 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
                 colour,*name = rest
                 assert re.fullmatch('#[0-9a-f]{6}',colour) and len(name)==2
                 sides[head[5:]] = [colour,*name]
+            elif head=='squadrons':
+                campaigns[-1]['squadrons'] = True
+                days[campaigns[-1]['id']].update(byDay=True,ships={})
+            elif re.fullmatch(r'ships( \d+)?',head):
+                campaign,crew = campaigns[-1],[]
+                navy = navies.get(sides[campaign['routes'][-1][0]][1])
+                for ship in rest[0].split(', ') if rest else []:
+                    name,guns = re.fullmatch(r'(.+) (\d+)',ship).groups()
+                    known = register.get((name,navy))
+                    crew.append([name,int(guns),*([known] if known else [])])
+                days[campaign['id']]['ships'][len(campaign['routes'])-1] = [int(head[6:] or 0),crew]
             elif head=='clock':
                 days[campaigns[-1]['id']]['clock'] = rest
                 assert len(rest)==2

@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),bench(String,preset:String?=nil),astronomer(String),napoleon(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -57,7 +57,8 @@ enum Destination: Hashable {
         // The page of a battle, with the phase to begin with, such as #bismarck-3d?phase=3.
         let parts=link.dropFirst().split(separator:"?",maxSplits:1).map(String.init)
         if let id=parts.first,id.hasSuffix("-3d"),BattleInfo.all.contains(where:{ $0.id==id.dropLast(3) }) {
-            self = .battle(String(id.dropLast(3)),phase:parts.dropFirst().first.flatMap { $0.hasPrefix("phase=") ? Double($0.dropFirst(6)):nil });return
+            let phase=URLComponents(string:"?"+(parts.dropFirst().first ?? ""))?.queryItems?.first { $0.name=="phase" }?.value
+            self = .battle(String(id.dropLast(3)),phase:phase.flatMap(Double.init));return
         }
         if let start=HistoriansStart(link:link) {self = .historians(start);return}
         if let start=CivStart(link:link) {self = .civilisations(start);return}
@@ -94,6 +95,7 @@ enum Destination: Hashable {
     @MainActor @ViewBuilder var page:some View {
         switch self {
         case .history(let area,let chart,let query,let event,let look): AtlasTV(area:area,chart:chart,query:query,event:event,look:look)
+        case .story(let id,let step): StoryTV(id:id,step:step).id(id)
         case .inventions(let start): InventionsPage(start:start)
         case .rulers(let start): FamilyTV(start:start)
         case .art(let start): ArtTV(start:start)
@@ -114,6 +116,7 @@ enum Destination: Hashable {
         case .laboratory(let hall): LaboratoryTV(hall:hall)
         case .astronomer(let id): AstronomerTV(id:id)
         case .napoleon(let id): NapoleonTV(id:id)
+        case .slaveTrade(let id): SlaveTradeTV(id:id)
         case .writer(let id,let work): WriterTV(id:id,work:work)
         case .bench(let id,let preset): WorkbenchTV(id:id,preset:preset)
         case .table(let start): TableTV(start:start)
@@ -184,7 +187,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,museums,atelier,engines,cities,castles,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,stories,museums,atelier,engines,cities,castles,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -211,6 +214,11 @@ struct Section: Identifiable {
         }
     }
     /// The museums of the website, src/museums.js.
+    private static var stories:Section {
+        Section(id:"stories",title:["Guided stories","Geführte Geschichten"],
+                text:["Short tours through the maps, battles, ships, cities and works of the atlas. Each moves on by itself.","Kurze Touren durch die Karten, Schlachten, Schiffe, Städte und Werke des Atlas. Jede läuft von selbst weiter."],
+                route:.story(Story.all.first?.id ?? ""),entries:Story.all.map { Entry(title:$0.name,years:["\($0.minutes) minutes","\($0.minutes) Minuten"],route:.story($0.id)) })
+    }
     private static var museums:Section {
         Section(id:"museums",title:["The museums","Die Museen"],
                 text:["Walk through them, from hall to hall.","Gehen Sie hindurch, von Saal zu Saal."],
@@ -222,6 +230,7 @@ struct Section: Identifiable {
                     Entry(title:["Museum of castles and palaces","Museum der Burgen und Schlösser"],route:.museum("castles")),
                     Entry(title:["Museum of writers","Museum der Schriftsteller"],route:.museum("writers")),Entry(title:["Fontane’s room","Fontanes Zimmer"],route:.museum("writers",view:"fontane")),
                     Entry(title:["Napoleon","Napoleon"],route:.museum("napoleon")),Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
+                    Entry(title:["Museum of the slave trade","Museum des Sklavenhandels"],route:.museum("slavetrade")),
                     Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
                     Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
                     Entry(title:["Open laboratory","Offenes Labor"],route:.laboratory("open")),Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions")),
@@ -501,8 +510,10 @@ struct CollectionHome: View {
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}
+        if parts.first=="slavetrade",parts.count>1 {return [.slaveTrade(String(parts[1]))]}
         if parts.first=="astronomer",parts.count>1 {return [.astronomer(String(parts[1]))]}
         if parts.first=="bench",parts.count>1 {return [.bench(String(parts[1]),preset:parts.count>2 ? String(parts[2]):nil)]}
+        if parts.first=="story",parts.count>1 {return [.story(String(parts[1]),step:parts.count>2 ? (Int(parts[2]) ?? 1)-1:0)]}
         if parts.first=="laboratory" {return [.laboratory(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="science" {return [.science(.init(field:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",culture:parts.count>2 ? String(parts[2]):"",entry:UserDefaults.standard.string(forKey:"entry")))]}
         if parts.first=="civilisations" {return [.civilisations(.init(view:parts.count>1 ? String(parts[1]):"table",tech:parts.count>2 ? String(parts[2]):nil))]}
@@ -522,7 +533,7 @@ struct CollectionHome: View {
     @State private var pages=Pages(CollectionHome.start)
     private var tr:Lang {Lang(de:de)}
     private static let sources=[
-        "github.com/h3pdesign/MapHistory · README · Sources, licences and map alignment",
+        "github.com/h3pdesign/Orbiseum · README · Sources, licences and map alignment",
         "Copernicus GLO-30 · produced using Copernicus WorldDEM-30 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.",
         "Globe relief · Terrain Tiles, registry.opendata.aws/terrain-tiles, among others SRTM, GMTED2010, ETOPO1 and EU-DEM. Shorelines · GSHHG, Wessel and Smith, LGPL. Rivers and land cover · Natural Earth.",
         "Ancient Egypt · monuments, river and lakes: © OpenStreetMap contributors, through Overture Maps, ODbL 1.0. Smaller sites: Pleiades datasets 4.1, CC BY 3.0. Flood plain: Terrain Tiles. Coast: GSHHG. Sites from all periods appear together.",
@@ -600,7 +611,7 @@ private struct PrivacyPolicy: View {
                             ForEach(policy.parts[i].text,id:\.self) {Text($0)}
                         }
                     }
-                    Reading {Text("h3pdesign.github.io/MapHistory/privacy.html")}
+                    Reading {Text("orbiseum.com/privacy.html")}
                 }
             }.frame(maxWidth:1300)
         }.foregroundStyle(Color.ink).padding(60)

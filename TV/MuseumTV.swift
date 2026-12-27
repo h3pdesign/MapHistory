@@ -5,6 +5,8 @@ struct MuseumData: Decodable, Sendable {
     /// Something on show. Its picture keeps its shape, and go names the page of the app that tells more.
     struct Item:Decodable,Sendable {
         let picture,frame:String?
+        /// Of the museum of the slave trade: the figure on this sheet.
+        let sheet:String?
         let ratio:Double?
         let name:[String]
         let lines:[[String]]
@@ -19,14 +21,18 @@ struct MuseumData: Decodable, Sendable {
     struct Link:Decodable,Sendable {let name,go:[String]}
     /// A book on the shelf of a hall: its spine, whose it is, and the page it opens.
     struct Book:Decodable,Sendable {let written,colour,label,binding:String;let title,who,go:[String];let year:Int;let high,thick:Double}
+    struct Fight:Decodable,Sendable {let when,go:[String];let name:String;let his:Bool}
     struct Hall:Decodable,Sendable {
         let title:[String]
         let wall:String
-        let dates,text:[String]?
+        let dates,text,more:[String]?
+        let links:[Link]?
         let hanging:[Item]?
         let standing,coins,others:[Item]?
         let quotes:[Quote]?
         let books:[Book]?
+        /// The battles of a war in their order.
+        let course:[Fight]?
         let consuls:Bool?
         /// The rows of the hall, from the wall to the showcase.
         var rows:[[Item]] {[hanging,standing,coins,others].map { $0 ?? [] }}
@@ -35,6 +41,7 @@ struct MuseumData: Decodable, Sendable {
         let id:String
         let tab:[String]
         let title,text,note:[String]?
+        let ways:[Link]?
         let halls:[Hall]
     }
     struct Room:Decodable,Sendable {let kind,path:String;let at:[Double]?;let name,text:[String]?}
@@ -67,6 +74,8 @@ extension MuseumData {
         case "astronomer": return .astronomer(go[1])
         case "science": return .science(.init(entry:go[1]))
         case "napoleon": return .napoleon(go[1])
+        case "slavetrade": return .slaveTrade(go[1])
+        case "area": return .history(area:go[1])
         case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
         case "napoleon-march": return .museum("napoleon",view:"march")
         case "object","element","chemistry","lab","mix": return .table(.init(kind:go[0],id:go[1]))
@@ -81,7 +90,7 @@ extension MuseumData {
 }
 extension MuseumData.Link {
     @MainActor var page:Destination? {MuseumData.page(go)}
-    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb"][go[0]] ?? "photo.artframe"}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb","area":"map","slavetrade":"doc.text.image"][go[0]] ?? "photo.artframe"}
 }
 extension MuseumData.Item {
     @MainActor var page:Destination? {
@@ -141,7 +150,7 @@ struct MuseumTV: View {
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
             open=view ?? read.views.first?.id ?? ""
             data=read
-            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
+            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="slavetrade" ? .init(area:"ť",from:1700,to:1850):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
         }
     }
 }
@@ -173,6 +182,7 @@ private struct Halls: View {
                         VStack(alignment:.leading,spacing:8) {
                             if let title=wing.title {Text(tr(title)).font(.story(38))}
                             Text(tr(text)).font(.system(size:26)).foregroundStyle(Color.quiet).frame(maxWidth:1400,alignment:.leading)
+                            if let ways=wing.ways {MuseumLinks(links:ways,tr:tr).padding(.top,10)}
                         }.padding(.horizontal,90).padding(.bottom,26)
                     }
                     ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],number:room.index+1,tr:tr,focused:$focused) }
@@ -201,6 +211,8 @@ private struct HallView: View {
                 }
             }.padding(.horizontal,90).focusSection()
             if let text=hall.text {Text(tr(text)).font(.system(size:25)).lineSpacing(4).opacity(0.92).frame(maxWidth:1450,alignment:.leading).fixedSize(horizontal:false,vertical:true).padding(.horizontal,90)}
+            if let course=hall.course {Course(battles:course,tr:tr)}
+            if let more=hall.more {Text(tr(more)).font(.system(size:25)).lineSpacing(4).opacity(0.92).frame(maxWidth:1450,alignment:.leading).fixedSize(horizontal:false,vertical:true).padding(.horizontal,90)}
             if let quotes=hall.quotes,!quotes.isEmpty {
                 HStack(alignment:.top,spacing:24) {
                     ForEach(quotes.indices,id:\.self) { i in
@@ -211,6 +223,7 @@ private struct HallView: View {
                     }
                 }.padding(.horizontal,90)
             }
+            if let links=hall.links {MuseumLinks(links:links,tr:tr).padding(.horizontal,90)}
             ForEach(hall.rows.indices,id:\.self) { row in if !hall.rows[row].isEmpty {shelf(row,hall.rows[row])} }
             if let books=hall.books {BookShelf(books:books,tr:tr)}
         }
@@ -231,6 +244,43 @@ private struct HallView: View {
     }
 }
 
+/// The battles of a war as a line of dots, light for the Allies and gold for Napoleon. Each leads to its place on the map or its table.
+private struct Course: View {
+    let battles:[MuseumData.Fight]
+    let tr:Lang
+    var body: some View {
+        VStack(alignment:.leading,spacing:14) {
+            ScrollView(.horizontal) {
+                HStack(spacing:0) {
+                    ForEach(battles.indices,id:\.self) { i in
+                        let b=battles[i]
+                        NavigationLink(value:MuseumData.page(b.go)) {
+                            VStack(spacing:6) {
+                                dot(b.his)
+                                Text(tr(b.when)).font(.system(size:19)).opacity(0.85)
+                                Text(b.name).font(.system(size:22,weight:.semibold))
+                            }.lineLimit(1).fixedSize().frame(minWidth:132)
+                        }
+                        .buttonStyle(ExhibitButton())
+                        // The line runs behind the dots from the first to the last.
+                        .background(alignment:.top) {
+                            HStack(spacing:0) {
+                                Rectangle().opacity(i==0 ? 0:0.4)
+                                Rectangle().opacity(i==battles.count-1 ? 0:0.4)
+                            }.frame(height:3).padding(.top,20)
+                        }
+                        .accessibilityLabel(tr(b.when)+", "+b.name+", "+won(b.his)).accessibilityIdentifier("fight \(i+1)")
+                    }
+                }.padding(.horizontal,90).padding(.vertical,12)
+            }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
+            HStack(spacing:34) {
+                ForEach([true,false],id:\.self) { his in HStack(spacing:10) {dot(his);Text(won(his))} }
+            }.font(.system(size:20)).padding(.horizontal,90).accessibilityHidden(true)
+        }
+    }
+    private func won(_ his:Bool)->String {his ? tr("Napoleon wins","Napoleon siegt"):tr("The Allies win","Die Verbündeten siegen")}
+    private func dot(_ his:Bool)->some View {Circle().fill(his ? Color(hex:"#d9a93a"):.white).strokeBorder(Color(hex:"#26241f"),lineWidth:3).frame(width:22,height:22)}
+}
 private struct Exhibit: View {
     let item:MuseumData.Item
     let row:Int
@@ -255,7 +305,10 @@ private struct Exhibit: View {
         let high=Self.height(item,row),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
         VStack(spacing:0) {
             if row<3 {
-                if let picture=item.picture {
+                if let sheet=item.sheet,let piece=SlaveTradePiece.all.first(where:{ $0.id==sheet }) {
+                    FigureSheet(piece:piece,tr:tr,small:true).padding(16).frame(width:high*ratio,height:high,alignment:.topLeading).clipped()
+                        .foregroundStyle(Color(hex:"#22252a")).background {PaperDrawing.paper.shadow(color:.black.opacity(0.4),radius:8,y:6)}
+                }else if let picture=item.picture {
                     framed(DrawingImage(file:picture,size:640,ground:.clear).frame(width:high*ratio,height:high))
                 }else {
                     Text(tr(item.name).prefix(1)).font(.story(110)).foregroundStyle(.white.opacity(0.55)).frame(width:row==0 ? high*ratio:170,height:row==0 ? high:230).background(.white.opacity(0.08),in:UnevenRoundedRectangle(topLeadingRadius:85,topTrailingRadius:85))

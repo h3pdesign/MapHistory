@@ -119,7 +119,7 @@ export const cities=[
   {id:'fontenay',region:'monasteries',name:['Fontenay Abbey','Abtei Fontenay'],view:[4.3891,47.6397,77000],box:[4.38,47.633,4.398,47.645],span:[1118,2026],usual:1250},
   {id:'montsaintmichel',region:'monasteries',name:['Mont-Saint-Michel','Mont-Saint-Michel'],view:[-1.5112,48.6358,50000],box:[-1.522,48.629,-1.501,48.643],span:[708,2026],usual:1450},
   {id:'saintgall',region:'monasteries',name:['Saint Gall','Sankt Gallen'],view:[9.377,47.4235,50000],box:[9.366,47.416,9.389,47.431],span:[612,2026],usual:1780},
-  {id:'maulbronn',region:'monasteries',name:['Maulbronn','Maulbronn'],view:[8.8126,49.0011,56000],box:[8.803,48.994,8.824,49.008],span:[1147,2026],usual:1530},
+  {id:'maulbronn',region:'monasteries',name:['Maulbronn Monastery','Kloster Maulbronn'],view:[8.8126,49.0011,56000],box:[8.803,48.994,8.824,49.008],span:[1147,2026],usual:1530},
   {id:'lorsch',region:'monasteries',name:['Lorsch','Lorsch'],note:['church and cloister drawn after their size','Kirche und Klausur nach ihrer Größe gezeichnet'],view:[8.5695,49.6536,56000],box:[8.555,49.645,8.582,49.662],span:[767,2026],usual:1150},
   {id:'corvey',region:'monasteries',name:['Corvey','Corvey'],view:[9.4097,51.7783,37000],box:[9.396,51.77,9.424,51.787],span:[822,2026],usual:1750},
   {id:'melk',region:'monasteries',name:['Melk Abbey','Stift Melk'],view:[15.3326,48.2285,44000],box:[15.322,48.22,15.346,48.236],span:[985,2026],usual:1750},
@@ -558,7 +558,7 @@ export const cities=[
 // The smaller sites of Egypt, each with its main temple or what is known to have stood there. All are in one file.
 export const egyptBox=[24.6,21.8,36.2,31.75]
 const parts={d:['Delta','Delta'],m:['Memphis to the Faiyum','Memphis bis Faijum'],c:['Middle Egypt','Mittelägypten'],u:['Upper Egypt','Oberägypten'],n:['Nubia','Nubien'],o:['Oases and deserts','Oasen und Wüsten']}
-const theme={credit:'Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/history-of-the-world.md#city-plans'}
+const theme={credit:'Orbiseum',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/history-of-the-world.md#city-plans'}
 const ink={text:'#33211a',halo:'#fbf5e4',district:'#6b3f20',ground:'#ecdcb8',land:'#d1c2a6',edge:'#a98d5f',wall:'#7a2a1c',street:'#fffaf0',kerb:'#b39a72',water:'#2c7178',shore:'#174a5a',limit:'#8a2a17',fringe:'#8a6c3f',stone:'#5d4034',rail:'#4b4f58',fresh:'#ffb000'}
 const fills={r:ink.street,h:ink.water,i:ink.ground,o:'#8fae66',v:'#c4452e',a:'#e6cd8c',x:'#ad9268',b:'#a3668c',t:'#b9543a',m:'#4f9aa0',s:'#7d5a9c',n:'#8a6b4a',p:'#e0b04c',f:'#6b5a50',k:'#efe8d2',d:'#5f6b48',c:'#4a3527',u:'#8b8f92',l:'#3f6a94',j:'#c98f62',A:'#e6cd8c',F:'#e9cfa6',V:'#f8ebd2',P:'#5a2c20',T:'#7a2a1c'}
 // Quarters take these in turn, so that neighbours differ.

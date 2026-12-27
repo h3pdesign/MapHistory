@@ -152,7 +152,7 @@ function source(code){
     return [hosts[host]||(code.endsWith('zenodo.25284765')?'National Monuments Service':host),code]
   }
   const id=code.slice(1),book=!id&&books[code]
-  if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/MapHistory/blob/main/docs/')+book[2]]
+  if(book)return [t(...book),book[2]&&(book[2].startsWith('https')?'':'https://github.com/h3pdesign/Orbiseum/blob/main/docs/')+book[2]]
   return {Q:['Wikidata','https://www.wikidata.org/wiki/'+code],p:['Pleiades','https://pleiades.stoa.org/places/'+id],v:['Viabundus','https://doi.org/10.5281/zenodo.25012263'],e:['Open Domesday','https://opendomesday.org/place/'+id+'/']}[code[0]]
 }
 // open(plan) shows the ground plan of the place, where there is one, develop(plan) its stages if develops(plan), relief(plan) its view in 3D,
@@ -175,6 +175,14 @@ export async function townCard(section,{about},open,{develops,develop,relief,shi
   about.place.show?.(section)
   if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
   const {ships=[],pages=[]}=about.place
+  // The cards of castles bring their link along.
+  if(plan?.region==='monasteries'&&!pages.length)import('./castles/index.js').then(m=>{
+    const three=m.castleOf(plan.id)
+    if(!three)return
+    const links=make('div','','tripLinks')
+    links.append(Object.assign(make('button',t('Show the monastery in 3D','Kloster in 3D zeigen'),'followRoute'),{onclick:()=>openLink(three.link)}))
+    foot.before(links)
+  }).catch(console.error)
   if(pages.length){
     const links=make('div','','tripLinks')
     links.append(...pages.map(([name,to])=>Object.assign(make('button',name,'followRoute'),{onclick:()=>openLink(to)})))

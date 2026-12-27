@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ruins} from './ruin.js'
 import {ASHLAR,BRICK,GLASS,LEAVES,PLAIN,PLASTER,RUBBLE,SLATE,WOOD} from './kit.js'
 
@@ -15,7 +15,7 @@ const at=(u,y,v)=>{const [x,z]=P(u,v);return [x,y,z]},story=(name,text)=>({item:
 function more(k,ground,p,data){
   pave(data,ring([[14,1],[24,1],[31,24],[31,60],[24,56],[-2,54],[12,44],[13,30]]));pave(data,ring([[-8,0],[7,0],[5,23],[-8,23]]))
   k.using({ink:LIME,kind:PLAIN},()=>{
-    const t=loire(k,D,{wall:LIME,stone:STONE,shade:'#c4baa5',pane:'#6d6a60',slate:SLATES,lead:LEAD,brick:BRICKS})
+    const t=logis(k,D,{wall:LIME,stone:STONE,shade:'#c4baa5',pane:'#6d6a60',slate:SLATES,lead:LEAD,brick:BRICKS})
     /** A window painted on a wall that has no openings. */
     const flat=(f,c,y,w,h,o={})=>{const u=f.c?f.c(c):c;t.win(f,c,y,w,h,{hood:'none',rim:.16,rows:4,...o,blind:true});t.loose('#363e45',GLASS,()=>{const q=o.round?[[u-w/2,y],[u+w/2,y],...t.arcs(u,y+h-w/2,w,w/2,8)]:[[u-w/2,y],[u+w/2,y],[u+w/2,y+h],[u-w/2,y+h]];k.polygon(q.map(([a,b])=>t.spot(f,a,.025,b)))});if(o.cross)t.loose(STONE,PLAIN,()=>{t.block(f,u-.07,u+.07,y,y+h,.07);t.block(f,u-w/2,u+w/2,y+h*.58,y+h*.58+.13,.07)})}
     /** A body with the outline `pts` [[u, y]] seen from the south, from v0 to v1. */
@@ -148,7 +148,7 @@ function keep(k,t,r){
 
 function church(k){
   // Its own axis leans about four degrees from the castle: a to the east, b along the nave to the west door.
-  const o=P(51.7,12),E=turned(o[0],o[1],130.1),t=loire(k,E,{wall:LIME,stone:STONE,shade:'#c4baa5',pane:'#6d6a60',slate:SLATES,lead:LEAD}),{ring:R,box:B}=E
+  const o=P(51.7,12),E=turned(o[0],o[1],130.1),t=logis(k,E,{wall:LIME,stone:STONE,shade:'#c4baa5',pane:'#6d6a60',slate:SLATES,lead:LEAD}),{ring:R,box:B}=E
   const q={hood:'none',rim:.16,round:true,cols:2,rows:4},cone=(a,b,r,y0,y1)=>{const [x,z]=E.P(a,b);t.o.bell(x,z,[[r+.3,y0],[.1,y1]],{n:28})}
   k.using(story(['Abbey church of Notre-Dame','Abteikirche Notre-Dame'],['The church of the Augustinian abbey was built in the 1140s. It is drawn here in simple form.','Die Kirche der Augustinerabtei entstand in den 1140er Jahren. Sie ist hier vereinfacht gezeichnet.']),()=>{
     const w=t.west(-5.7,6,38),e=t.east(5.6,6,38),ow=[],oe=[],vs=[9.6,14,18.4,22.8,27.2,31.6];for(const v of vs){ow.push(...t.win(w,v,12.3,1.1,2.2,q));oe.push(...t.win(e,v,12.3,1.1,2.2,q))}

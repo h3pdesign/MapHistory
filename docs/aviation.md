@@ -1,6 +1,6 @@
 # Early aviation
 
-The region “Early aviation” (letter `ă`) of the [history globe](https://h3pdesign.github.io/MapHistory/#history?area=ă) tells how people learned to fly, who built the first working aircraft, and how the airlines spread until September 1939. It shows 71 places (flying fields, airports, harbours of flying boats, works), the flights of the pioneers and the lines of the airlines, with events and chapters.
+The region “Early aviation” (letter `ă`) of the [history globe](https://orbiseum.com/#history?area=ă) tells how people learned to fly, who built the first working aircraft, and how the airlines spread until September 1939. It shows 71 places (flying fields, airports, harbours of flying boats, works), the flights of the pioneers and the lines of the airlines, with events and chapters.
 
 Its overview has 36 aircraft as models to turn, 31 pages on pioneers and their record flights, and 35 makers and airlines.
 
@@ -8,7 +8,7 @@ Links: `#history?area=ă&aviation=aircraft`, `pioneers`, `airlines` or `makers` 
 
 ## Changing it
 
-1. Texts and figures of aircraft, pioneers, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. What only it has, such as its engine, controls, tanks and seams, stands in [earlyPlaneDetails.js](../src/earlyPlaneDetails.js), built from the shared parts of [earlyPlaneParts.js](../src/earlyPlaneParts.js) (cylinders in line, in a V or in a star, airscrews, spoked wheels, cockpits, people, radiators, doors, panes, ailerons). `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page.
+1. Texts and figures of aircraft, pioneers, makers and airlines: [aviationData.js](../src/aviationData.js). An aircraft also needs its shape in [earlyPlaneForms.js](../src/earlyPlaneForms.js) under the same id. What only it has, such as its engine, controls, tanks and seams, stands in [earlyPlaneDetails.js](../src/earlyPlaneDetails.js), built from the shared parts of [earlyPlaneParts.js](../src/earlyPlaneParts.js) (cylinders in line, in a V or in a star, airscrews, spoked wheels, cockpits, people, radiators, doors, panes, ailerons). `node scripts/early-plane-pictures.mjs id` draws its picture, with `cover` the one of the start page. The Spirit of St. Louis has its parts in [spiritParts.js](../src/spiritParts.js), such as its engine and lettering.
 2. Places: [aviation-places.txt](../data/aviation-places.txt), then `python3 -I scripts/aviation.py`.
 3. Flights and lines: [campaigns/aviation.txt](../data/campaigns/aviation.txt), then `python3 scripts/campaigns.py`.
 4. Events: [chronology-aviation.txt](../data/chronology-aviation.txt) and [history-places-aviation.txt](../data/history-places-aviation.txt), then `python3 scripts/history.py` and `python3 scripts/introductions.py`. Events of other files, such as the first flight of the Wrights or the founding of KLM, carry the mark `ă` there.
@@ -32,7 +32,8 @@ Every place, event, aircraft, maker and airline names its own source. The main o
 - Dates of companies describe their own beginnings, which each company counts in its own way.
 - The Westfalen, the ship in mid-ocean that lifted the mail aircraft of Luft Hansa, stands at an assumed place.
 - The airliners from 1930 on have fine models in `src/planes`, see [Aircraft and airships](ships.md#aircraft-and-airships). The next two points are about the others.
-- Engines, cockpits, fittings and the people in the 24 aircraft up to 1929 follow general knowledge of each type, not drawings, and their places were set by eye. All parts of one material are one mesh and each airscrew is one more, so that a model needs 20 to 35 drawing steps and, apart from the Do X, fewer than 80,000 triangles.
+- Engines, cockpits, fittings and the people in the 24 aircraft up to 1929, apart from the Spirit of St. Louis, follow general knowledge of each type, not drawings, and their places were set by eye. All parts of one material are one mesh and each airscrew is one more, so that a model needs 20 to 35 drawing steps and, apart from the Do X and the Spirit of St. Louis, fewer than 80,000 triangles.
 - The shapes of the models are simplified. Length and span follow the sources. Where the page names none, as for the Dornier Wal, the Benoist and the 14-bis, they were estimated, as were all other measures, from drawings and photographs by eye. Registration letters show a typical aircraft and were not all checked.
+- The Spirit of St. Louis is measured from a [drawing on Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ryan_NYP.svg) and from photographs of 1927 and of the museum in Washington. It is shown as on the flight to Paris, without the flags painted on its cowling later. The place of the ailerons and small fittings are estimated by eye.
 - The swastikas that German aircraft carried from 1935 are left out on purpose.
 - Speeds of different aircraft cannot be compared exactly: some sources give top speed, others cruising speed.

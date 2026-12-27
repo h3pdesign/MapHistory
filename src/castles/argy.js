@@ -1,7 +1,7 @@
 import {pave,surveyed} from './survey.js'
 import {side} from './facade.js'
 import {clearOf,round,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {arc,ASHLAR,BRICK,IRON,LEAVES,PLAIN,PLASTER,SLATE,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs from the keep along the arcades to the round
@@ -16,7 +16,7 @@ const story=(name,text)=>({item:{name,text}}),inks={wall:WALL,stone:STONE,shade:
 
 function more(k,ground,p,data){
   pave(data,ring([[-28,-4],[-10,-4],[-10,-8],[7,-8],[7,6],[-20,10],[-24,24],[8,28],[14,19],[22,19],[24,32],[-26,32],[-34,10]]))
-  k.using({ink:WALL,kind:ASHLAR},()=>{const t=loire(k,D,inks),h=loire(k,HD,inks);keep(k,t);arcades(k,t);north(k,t);long(k,h);corners(k,t)})
+  k.using({ink:WALL,kind:ASHLAR},()=>{const t=logis(k,D,inks),h=logis(k,HD,inks);keep(k,t);arcades(k,t);north(k,t);long(k,h);corners(k,t)})
 }
 const low={hood:'none',rim:.14}
 /** A crown on brackets before a flat wall. */

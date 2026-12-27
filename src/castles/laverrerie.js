@@ -1,7 +1,7 @@
 import {pave,surveyed} from './survey.js'
 import {side} from './facade.js'
 import {clearOf,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {arc,ASHLAR,BRICK,CLOTH,IRON,LEAVES,PLAIN,PLASTER,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs along the gallery to the east, v from the court
@@ -22,7 +22,7 @@ function more(k,ground,p,data){
   for(const [w,...q] of WAYS)for(let i=0;i<q.length-1;i++){const [a,b]=[q[i],q[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[-(b[1]-a[1])/l*w/2,(b[0]-a[0])/l*w/2],d=[(b[0]-a[0])/l*.6,(b[1]-a[1])/l*.6];pave(data,[[a[0]-d[0]+n[0],a[1]-d[1]+n[1]],[b[0]+d[0]+n[0],b[1]+d[1]+n[1]],[b[0]+d[0]-n[0],b[1]+d[1]-n[1]],[a[0]-d[0]-n[0],a[1]-d[1]-n[1]]])}
   pave(data,ring([[-16,-26],[6,-27],[6,-21],[16.2,-20],[16.2,9.6],[-17,10],[-20,5]]));pave(data,ring([[-3,-60],[3,-60],[3,-26],[-3,-26]]));pave(data,ring([[-6.2,26.8],[12,24.6],[12,44],[9,51],[3,53],[-3,51],[-6.2,44]]))
   k.using({ink:WALL,kind:PLASTER},()=>{
-    const t=loire(k,D,inks);gallery(k,t);pavilion(k,t);lakeside(k,t);sanson(k,t);wing(k,t);chapel(k,t);gate(k,t);garden(k,t)
+    const t=logis(k,D,inks);gallery(k,t);pavilion(k,t);lakeside(k,t);sanson(k,t);wing(k,t);chapel(k,t);gate(k,t);garden(k,t)
     k.water(POND,LAKE);k.water(RIVER,CANAL)
     for(const [u,v,h] of [[-14,-14,21],[-20,-19,23],[-24,-12,20]]){const [x,z]=P(u,v);p.tree(x,z,{h,kind:'round',ink:'#4b5f36'})}
   })

@@ -1,5 +1,5 @@
 // Packs the map code of the website, and the running engines, into files for JavaScriptCore on Apple TV, with a list of the regions and maps.
-import {copyFile,mkdir,writeFile} from 'node:fs/promises'
+import {copyFile,cp,mkdir,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import vm from 'node:vm'
 import {build} from 'vite'
@@ -69,6 +69,8 @@ export async function packMaps(out){
   await writeFile(out+'/atlas.json',vm.runInContext('JSON.stringify(atlas.info())',world))
   const ships=vm.runInContext('atlas.shipWords()',world)
   await mkdir(out+'/ships',{recursive:true})
+  // The ships that sail on the maps, see src/shipSprites.js.
+  await cp(new URL('../public/ships/sprites',import.meta.url),out+'/ships/sprites',{recursive:true})
   await writeFile(out+'/ships/details.json',ships)
   for(const {id,cover} of JSON.parse(ships))await copyFile(fileURLToPath(new URL('../public/'+cover,import.meta.url)),out+'/ships/'+id+'-cover.webp')
 }

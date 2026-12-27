@@ -14,13 +14,15 @@
 #castles .hallFloor img.exhibitThing{width:calc(330px*var(--show));height:auto;max-width:calc(100vw - 40px);max-height:none;margin-bottom:5px}
 #castles .hallFloor img.flat{aspect-ratio:8/5;object-fit:cover;border:9px solid #59402b;box-sizing:border-box}
 #castles .hallFloor .exhibitLabel{align-self:center;width:calc(340px*var(--show));max-width:calc(100vw - 32px)}
-#castles .hallWall{align-items:start;gap:44px calc(34px*var(--stand))}
-#castles .hallWall .exhibit{justify-content:start;width:calc(286px*var(--show));max-width:calc(100vw - 40px)}
-#castles .hallWall img{width:100%;height:auto;box-sizing:border-box;border:10px solid #3b2c20;border-radius:1px;box-shadow:0 8px 16px #0006,inset 0 0 0 1px #0006}
-#castles .hallWall .exhibitLabel{width:100%;max-width:none;gap:3px;padding:9px 12px 10px}
-#castles .hallWall .exhibitLabel strong{font-size:14px}
-#castles .hallWall .exhibitLabel small{font-size:12.5px;line-height:1.45}
-#castles .hallWall .exhibitLabel small:last-child{font-size:11.5px;font-weight:600;color:#7a5a2c}
+/* The parts of a castle stand free before the wall. The pictures have their shadow, and the rest of the castle fades out in them. */
+#castles .hallWall{align-items:start;gap:30px calc(20px*var(--stand))}
+#castles .hallWall .exhibit{justify-content:start;gap:0;width:calc(350px*var(--show));max-width:100%}
+#castles .hallWall .exhibit::before{display:none}
+#castles .hallWall img{width:100%;height:auto}
+#castles .hallWall .exhibitLabel{width:min(100%,290px*var(--stand));max-width:none;gap:4px;padding:2px 0 0;background:none;box-shadow:none;color:var(--ink)}
+#castles .hallWall .exhibitLabel strong{font:normal 21px/1.2 var(--serif)}
+#castles .hallWall .exhibitLabel small{font-size:13.5px;line-height:1.5;color:var(--ink)}
+#castles .hallWall .exhibitLabel small:last-child{font-size:12.5px;font-weight:600;color:var(--spot)}
 /* The entrance: four castles on a ledge before a dark wall. */
 .castleDoor{overflow:clip;color:#f3efe6;background:radial-gradient(ellipse 60% 80% at 50% 62%,#5f6f78,#0000),linear-gradient(#1b2329,#36444c)}
 .castleDoor>div:first-child{max-width:720px;margin:auto;padding:36px 24px 0;text-align:center}
@@ -67,6 +69,9 @@
 #castles .castleTimes button{flex:0 1 auto;display:grid;align-content:center;gap:1px;min-width:118px;height:auto;min-height:46px;padding:6px 13px;border:1px solid #ffffff3d;border-radius:12px;background:#10151dd9;color:#fff;text-align:left;white-space:normal;line-height:1.25}
 #castles .castleTimes button:hover{background:#26303de6}
 #castles .castleTimes [aria-pressed=true]{background:#f2f4f7;color:#10151d;border-color:#f2f4f7}
+/* Stays in place while the stages scroll by. */
+#castles .castleTimes .castleRise{position:sticky;left:0;z-index:1;flex:none;min-width:0;display:flex;align-items:center;gap:7px;background:#10151d}
+#castles .castleTimes .castleRise:hover{background:#26303d}
 .castleTimes b{font-size:13.5px;font-weight:660;font-variant-numeric:tabular-nums}
 .castleTimes span{font-size:12px}
 .castleTold{position:absolute;left:14px;bottom:88px;width:min(380px,calc(100% - 28px));padding:13px 44px 14px 16px;border:1px solid #ffffff2e;border-radius:14px;background:#10151dee;font-size:14px;line-height:1.5}

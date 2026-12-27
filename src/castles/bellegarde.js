@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ASHLAR,BRICK,GLASS,IRON,LEAVES,PLAIN,PLASTER,RUBBLE,SLATE,TILES,WOOD,grow} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. Every building has its own axes: K the keep on its
@@ -36,7 +36,7 @@ function mansard(k,t,D,a0,b0,a1,b1,y,mid,top,{e=5,inset=1}={}){
 }
 
 function keep(k){
-  const t=loire(k,K,inks),{box,P}=K,{loose,block}=t,W=-7,E=10.3,A=-4.9,B=12,Y=16.6
+  const t=logis(k,K,inks),{box,P}=K,{loose,block}=t,W=-7,E=10.3,A=-4.9,B=12,Y=16.6
   k.using(story(['Keep','Wohnturm'],['Nicolas Braque, treasurer of King Charles V, built the keep; it was inaugurated in 1376. Round turrets sit on the buttresses at its corners. The Duke of Antin gave it the tall windows in the 18th century.','Nicolas Braque, Schatzmeister König Karls V., baute den Wohnturm; er wurde 1376 eingeweiht. Runde Türmchen sitzen auf den Strebepfeilern der Ecken. Der Herzog von Antin gab ihm im 18. Jahrhundert die hohen Fenster.']),()=>{
     const n=t.north(A,W,E),s=t.south(B,W,E),e=t.east(E,A,B),w=t.west(W,A,B),op=[]
     for(const u of [5.4,-3.3])op.push(...t.framed(n,u,11.4,1.8,3.7,pane()),...t.framed(n,u,4.6,1.8,4.2,pane({rows:6})))
@@ -80,7 +80,7 @@ function keep(k){
 const spire=(k,t,x,z,y,top)=>k.using({ink:SLATES,kind:SLATE},()=>{const h=top-y;k.cone(x,z,.95,.8,y,y+h*.32,8);k.cone(x,z,.98,.62,y+h*.32,y+h*.4,8);k.cone(x,z,.62,.03,y+h*.4,top,8)})||t.point(x,z,top-.2,1.2)
 
 function pavilion(k){
-  const t=loire(k,N,inks),{box,P}=N,A=-33.4,B=-20,c=-77,d=-63,Y=12.6
+  const t=logis(k,N,inks),{box,P}=N,A=-33.4,B=-20,c=-77,d=-63,Y=12.6
   k.using(story(['Pavilion of Antin','Pavillon d’Antin'],['The tall pavilion of brick and stone stands with its foot in the moat. The Duke of Antin, a son of Madame de Montespan, bought Bellegarde in 1692 and rebuilt what lies around the keep.','Der hohe Pavillon aus Ziegel und Stein steht mit dem Fuß im Graben. Der Herzog von Antin, ein Sohn der Madame de Montespan, kaufte Bellegarde 1692 und baute die Anlage um den Wohnturm neu.']),()=>{
     const s=t.south(d,A,B),e=t.east(B,c,d),n=t.north(c,A,B),w=t.west(A,c,d),op=[],rows=[[.9,2.6],[5.2,2.5],[9.3,2.2]]
     const go=(f,cs)=>{for(const u of cs)for(const [y,h] of rows)op.push(...t.framed(f,u,y,1.2,h,pane({rows:4,tooth:.6})))};go(s,[-30.2,-23.2]);go(e,[-66,-69.6,-73.4]);go(w,[-66.5,-73.5]);go(n,[-30.2,-23.2])
@@ -97,7 +97,7 @@ function pavilion(k){
 }
 
 function captain(k){
-  const t=loire(k,N,inks),{P}=N
+  const t=logis(k,N,inks),{P}=N
   k.using(story(['Captain’s tower','Hauptmannsturm'],['Jacques de L’Hospital built the round tower at the outer court. It is brick, with chains of stone around the windows.','Jacques de L’Hospital baute den Rundturm am äußeren Hof. Er ist aus Ziegeln, mit Ketten aus Stein um die Fenster.']),()=>{
     const list=[];for(const b of [128,176,232])for(const [y,h] of [[.4,2.6],[4.4,2.8],[8.6,2.1]])list.push([b,y,1.15,h,pane({rows:4,rim:.3,ink:STONE,door:b===128&&y<1})])
     const [x,z]=t.tower(8,-75,6.25,-1.5,12,list,{n:48,ink:RED,kind:BRICK});k.using({ink:STONE},()=>{k.cone(x,z,6.27,6.6,11.6,12.05,48);k.cone(x,z,6.4,6.36,-1.5,.1,48)})
@@ -106,7 +106,7 @@ function captain(k){
 }
 
 function hall(k){
-  const t=loire(k,N,inks),{box,P}=N,{block}=t
+  const t=logis(k,N,inks),{box,P}=N,{block}=t
   k.using(story(['Kitchen range','Flügel neben dem Turm'],['The range between the round tower and the Salamander pavilion has the same tall ground floor and roof.','Der Flügel zwischen Rundturm und Salamanderpavillon hat das gleiche hohe Erdgeschoss und Dach.']),()=>{
     const a=9.4,b=33,c=-90,d=-80.6,s=t.south(d,a,b),n=t.north(c,a,b),op=[];for(let i=0;i<5;i++)op.push(...t.framed(s,16+i*3.6,.3,1.4,2.7,pane({rows:4})));for(let i=0;i<6;i++)op.push(...t.framed(n,11.5+i*3.8,.6,1.3,2.4,pane({rows:4})))
     k.using(brick(),()=>k.solid(box(a,c,b,d),-3,5.2,{openings:op}));for(const f of [s,n,t.east(b,c,d)])t.belt(f,[[4.9,.3,.25],[4.2,.14,.1]]);mansard(k,t,N,a,c,b,d,5.2,8.8,11,{e:3});for(const [f,x0] of [[s,16],[n,13.5]])for(let i=0;i<5;i++)t.dorm(f,x0+i*3.6,5.3,{w:1,h:1.4,side:.18,foot:.45,deep:1,top:'arc',crest:.25,ink:'#7e858c',kind:PLAIN,head:.1});t.flue(14,-87.6,.9,1.6,8,13);t.flue(28,-85.6,1.3,.9,10,12.8)
@@ -127,12 +127,12 @@ function hall(k){
 }
 
 function stables(k){
-  const t=loire(k,S,inks),{box}=S
+  const t=logis(k,S,inks),{box}=S
   k.using(story(['Stables','Stallungen'],['The long building of brick under a roof of tiles once held the horses.','Der lange Ziegelbau unter einem Dach aus Tonziegeln beherbergte einst die Pferde.']),()=>{
     const L=67.5,f=t.south(5.6,0,L),n=t.north(-5.6,0,L),op=[];for(const u of [8,17,26,43,52,61])op.push(...t.framed(f,u,2.2,1.5,1.6,pane({rows:2})));for(const u of [13,34.5,57])op.push(...t.framed(f,u,-.2,2.2,3.6,pane({door:'wood'})))
     k.using({ink:'#b3978a',kind:BRICK},()=>{k.solid(box(0,-5.6,L,5.6),-3,5.6,{openings:op});for(const g of [t.east(L,-5.6,5.6),t.west(0,-5.6,5.6)])t.end(g,5.6,12.3,.4)});t.belt(f,[[4.3,.16,.08],[5.3,.3,.2]],0,L,'#c4a490');t.belt(n,[[5.3,.3,.2]],0,L,'#c4a490');t.along(0,-5.6,L,5.6,5.6,12.6,{ink:TILE,kind:TILES,ridge:'#a58373',over:.4})
   })
-  const q=loire(k,C,inks)
+  const q=logis(k,C,inks)
   k.using(story(['Kitchens','Küchen'],['The Duke of Antin had the kitchens built in 1720. Their fireplaces are among the largest of their time.','Der Herzog von Antin ließ die Küchen 1720 bauen. Ihre Kamine zählen zu den größten ihrer Zeit.']),()=>{
     const L=35,f=q.south(5.8,0,L),op=[];for(let i=0;i<8;i++)op.push(...q.framed(f,2.6+i*4.25,.6,1.4,2.8,pane({rows:5,door:i===4?'wood':false})))
     k.using({ink:PINK,kind:PLASTER},()=>k.solid(C.box(0,-5.8,L,5.8),-3,5.4,{openings:op}));q.belt(f,[[5.1,.3,.28],[4.4,.14,.1]]);mansard(k,q,C,0,-5.8,L,5.8,5.4,9.2,12,{e:4});for(let i=0;i<8;i++)q.dorm(f,2.6+i*4.25,5.4,{w:1.2,h:1.7,side:.2,foot:.4,deep:.9,top:'arc',crest:.35,ink:WHITE,kind:PLAIN,head:.12});for(const u of [7,19,30])q.flue(u,-1.6,1.5,.9,10,14)

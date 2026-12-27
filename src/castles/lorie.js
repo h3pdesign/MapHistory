@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {arc,ASHLAR,BRICK,CLOTH,IRON,LEAVES,PLAIN,PLASTER,RUBBLE,SLATE,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs from the avenue through the court to the garden
@@ -16,7 +16,7 @@ const WAYS=[...WAY([[-53.5,-78],[-47.5,-20],[-41.5,40],[-38,72]],7.4),...WAY([[-
 function more(k,ground,p,data){
   for(const q of WAYS)pave(data,q);pave(data,ring([[-42,-29],[-28,-29],[-28,-23],[-42,-23]]));pave(data,ring([[-22,-78],[4,-78],[4,-48],[-22,-48]]));pave(data,ring([[-21,-5],[1,-5],[1,18],[-21,18]]));pave(data,ring([[32,-12],[40,-12],[40,28],[32,24]]))
   k.using({ink:WALL,kind:PLASTER},()=>{
-    const t=loire(k,D,inks);court(k,t);main(k,t);wings(k,t);corners(k,t);stables(k,t);salon(k,t);yards(k,t);terrace(k,t);commons(k,t);parterre(k,t,ground)
+    const t=logis(k,D,inks);court(k,t);main(k,t);wings(k,t);corners(k,t);stables(k,t);salon(k,t);yards(k,t);terrace(k,t);commons(k,t);parterre(k,t,ground)
   })
 }
 const low=(o={})=>({hood:'none',rim:.2,rows:4,...o}),seg=(o={})=>low({rim:.26,...o})

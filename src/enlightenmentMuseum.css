@@ -37,6 +37,9 @@
 .amFrame img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #3b270a,0 0 6px #000a}
 .hall .amFrame{width:calc(clamp(180px,270px*pow(var(--ratio),.5),400px)*var(--show));max-width:calc(100vw - 40px)}
 #aufklaerung .hallWall .exhibitLabel{max-width:max(160px,calc(205px*var(--show)))}
+/* An etching: a narrow frame of dark wood, a mount with a cut edge, and the sheet. */
+.amFrame.amPrint{padding:9%;background:#f3eee2;border:6px solid #3a2a1f;box-shadow:0 10px 18px -5px #0009,0 1px 2px #0007,inset 0 2px 5px #0005}
+.amFrame.amPrint img{box-shadow:0 0 0 2px #fffdf7,0 0 0 3px #b9ae97}
 /* Portraits hang in ovals, as in a house of that time. */
 .amOval{display:grid;place-items:center;box-sizing:border-box;flex:none;aspect-ratio:4/5;padding:7px;border-radius:50%;overflow:hidden;background:var(--gilt);box-shadow:0 9px 16px -5px #0009,0 1px 2px #0007,inset 0 0 0 1px #5e3f0c80;line-height:0}
 .amOval :is(img,b){display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 1px #3b270a}

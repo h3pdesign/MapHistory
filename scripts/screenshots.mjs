@@ -10,7 +10,7 @@ const {chromium}=createRequire(import.meta.url)('playwright')
 const desk={width:1440,height:900},phone={width:390,height:844}
 const plan=name=>async page=>{
   await page.click('#placesTab')
-  const button=page.locator(`#cityPlans button:text-is("${name}")`)
+  const button=page.locator(`#cityPlans .planRegion button:text-is("${name}")`)
   // The plans of many cities are folded up by region.
   await button.evaluate(b=>{for(let part=b.closest('details');part;part=part.parentElement.closest('details'))part.open=true})
   await button.click()
@@ -48,7 +48,16 @@ const shots={
   moon:['#moon?mission=apollo17',desk],
   artist:['#art?paint=vermeer-girl-with-a-pearl-earring',desk,chapter(9)],
   ship:['#ships?special=victory-1795',desk,section],
-  orders:['#history?area=ú&orders=cards',desk,page=>page.click('button:text-is("Overview of all orders")')],
+  orders:['#history?area=ú&orders=cards',desk,async page=>{
+    await page.mouse.move(700,700)
+    await page.mouse.wheel(0,260)
+  }],
+  castles:['#castles',desk],
+  dresden:['#dresden-city-3d',desk,async page=>{
+    await page.waitForSelector('.cityScene canvas',{timeout:90000})
+    await page.click('button:text-is("Old town from the Elbe")')
+    await page.waitForTimeout(8000)
+  }],
   aarhus:['#maps',desk],
   research:['#research',desk],
   'phone-start':['',phone],

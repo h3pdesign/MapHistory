@@ -4,6 +4,8 @@ import {castles3d} from './index.js'
 // hall by the list it stands in or by the first of its years. The first hall that fits takes it, unless a hall names it in `also`.
 const within=(from,to)=>c=>c.years[0]>=from&&c.years[0]<to,listed=id=>c=>c.list===id
 const rooms=[
+  {id:'monasteries',takes:listed('monasteries'),wall:'#6a5a78',title:['Monasteries','Klöster'],dates:['from the 11th century','ab dem 11. Jahrhundert'],
+    text:['Monks built as large as kings: a church, a cloister with its halls around it, and workshops, barns and mills that fed the house. Walls kept the world out, and on Mont-Saint-Michel an army too.','Mönche bauten so groß wie Könige: eine Kirche, einen Kreuzgang mit seinen Sälen ringsum und Werkstätten, Scheunen und Mühlen, die das Haus versorgten. Mauern hielten die Welt draußen, und am Mont-Saint-Michel auch ein Heer.']},
   {id:'orders',takes:listed('crusaders'),also:['malbork','almourol','tomar','stangelo','stelmo','narva','turaida'],wall:'#7a3d38',title:['Knights of the cross','Ritter des Kreuzes'],dates:['from the 12th century','ab dem 12. Jahrhundert'],
     text:['Orders of knights and bishops at the edges of Christendom built castles for garrisons rather than families: with dormitories, chapels and stores for a long siege. Their work reaches from Syria to the Tagus, the Baltic and Malta.','Ritterorden und Bischöfe an den Rändern der Christenheit bauten Burgen für Besatzungen statt für Familien: mit Schlafsälen, Kapellen und Vorräten für eine lange Belagerung. Ihr Werk reicht von Syrien bis an den Tejo, die Ostsee und nach Malta.']},
   {id:'dreams',takes:c=>c.years[0]>=1800&&c.list!=='rhine',also:['hautkoenigsbourg','pierrefonds'],wall:'#5b4a78',title:['Dreams of the Middle Ages','Träume vom Mittelalter'],dates:['19th and 20th centuries','19. und 20. Jahrhundert'],
@@ -27,13 +29,13 @@ const rooms=[
 ]
 const named=new Map(rooms.flatMap(r=>(r.also||[]).map(id=>[id,r]))),roomOf=c=>named.get(c.id)||rooms.find(r=>r.takes(c)&&!r.not?.includes(c.id))
 // The way through the museum. Hall 1 explains the parts of a castle.
-const way=['early','orders','high','isles','rhine','late','renaissance','loire','baroque','dreams']
+const way=['early','orders','monasteries','high','isles','rhine','late','renaissance','loire','baroque','dreams']
 export const halls=way.map((id,i)=>{const room=rooms.find(r=>r.id===id);return {...room,number:i+2,castles:castles3d.filter(c=>roomOf(c)===room).sort((a,b)=>a.years[0]-b.years[0])}})
 export const hallOf=castle=>halls.find(h=>h.castles.includes(castle))
 
 /**
  * The parts of a castle, each at a place where it shows well: id, castle, English name of the sight or cut in the file of that castle, name, text.
- * public/castles/parts/<id>.webp is its picture, node scripts/castle-pictures.mjs --parts draws it.
+ * public/castles/parts/<id>.webp is its picture, node scripts/castle-pictures.mjs --parts draws it from the outline in scripts/castleTable/part.js.
  */
 export const parts=[
   ['gatehouse','harlech','Gate side',['Gatehouse','Torhaus'],['The gate was the weakest place, so it became the strongest building. Two towers flanked a passage with several doors one behind the other.','Das Tor war die schwächste Stelle, also wurde es zum stärksten Bau. Zwei Türme flankierten einen Gang mit mehreren Toren hintereinander.']],

@@ -243,7 +243,6 @@ r|2|1850|1950|~|-||line:13.72626,51.05688 13.72667,51.05654 13.72783,51.05638 13
 r|2|1850|1950|~|-||line:13.72878,51.05564 13.72883,51.05559 13.72938,51.05491
 r|2|1850|1950|~|-||line:13.72954,51.05470 13.72983,51.05434 13.73090,51.05337
 r|2|1850|1950|~|-||line:13.73111,51.05318 13.73133,51.05298 13.73171,51.05264
-r|1|1744|1850|~|-||line:13.72783,51.05738 13.72883,51.05622 13.73000,51.05486 13.73133,51.05339 13.73233,51.05235
 r|2|1550|1850|~|-||line:13.72467,51.05392 13.72550,51.05439 13.72750,51.05476 13.72883,51.05460
 r|2|1850|1950|~|-||line:13.72606,51.05449 13.72733,51.05473
 r|2|1550|1850|~|-||line:13.72425,51.05329 13.72550,51.05350 13.72800,51.05418 13.73000,51.05408
@@ -312,7 +311,8 @@ r|2|1500|||Pillnitzer Straße||road:Pillnitzer Straße
 r|2|1670|||Friedrichstraße||road:Friedrichstraße@13.7180,51.0590,900
 r|2|1745|||Bautzner Straße||road:Bautzner Straße
 r|2|1700|||Königsbrücker Straße||road:Königsbrücker Straße
-r|2|1744|||Ostra-Allee||road:Ostra-Allee
+r|2|1744|1820||Ostra-Allee||line:13.72736,51.05788 13.72747,51.05777 13.72810,51.05706 13.72819,51.05695 13.72839,51.05667 13.72847,51.05657 13.73053,51.05429 13.73225,51.05243 13.73242,51.05205 13.73212,51.05145
+r|2|1820|||Ostra-Allee||road:Ostra-Allee
 r|2|1830|||Wallstraße||road:Wallstraße
 r|1|1963|||St. Petersburger Straße||road:St. Petersburger Straße
 r|2|1745|||Alaunstraße||road:Alaunstraße
@@ -374,7 +374,7 @@ x|1|1776|||Landhaus (Parliament)|Landhaus|osm:Landhaus|Built by Krubsacius in 17
 x|1|1565|1744|?|Powder tower|Pulverturm|circle:13.7423,51.0523,18
 b|2|1765|||Coselpalais||osm:Coselpalais|Built on the site of the old powder tower, destroyed in 1945, rebuilt by 2000.|An der Stelle des alten Pulverturms gebaut, 1945 zerstört, bis 2000 wieder aufgebaut.
 b|1|1736|||Marcolini Palace|Palais Brühl-Marcolini|osm:Palais Brühl-Marcolini|Garden palace of Count Brühl from 1736, of Count Marcolini from 1774, hospital since 1849.|Ab 1736 Gartenpalais des Grafen Brühl, ab 1774 des Grafen Marcolini, seit 1849 Krankenhaus.
-x|2|1833|||Schinkelwache (Altstadt Guard House)|Schinkelwache (Altstädter Wache)|l:13.7364,51.0536
+x|2|1833|||Schinkelwache (Altstadt Guard House)|Schinkelwache (Altstädter Wache)|l:13.7358,51.0532
 x|1|1907|||Diet building (Ständehaus)|Ständehaus|at:13.73966,51.05306,3000
 x|1|1897|||Ministry of Finance|Finanzministerium|at:13.7446,51.0568,5000
 x|1|1904|||State Chancellery|Staatskanzlei|at:13.7483,51.0570,5000

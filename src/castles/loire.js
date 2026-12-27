@@ -1,71 +1,110 @@
-import {drum,mason,side} from './facade.js'
+import {ASHLAR,BRICK,CLOTH,GLASS,LEAVES,PLAIN,SLATE,WOOD} from './kit.js'
+import {drum,face,facesOf,mason,side} from './facade.js'
 import {valois} from './valois.js'
-import {ASHLAR,BRICK,IRON,PLAIN,SLATE,WOOD} from './kit.js'
 
-// Tools for the smaller castles of the Loire, on a plan that stands turned (`turned` in valois.js): faces by the side they look to,
-// windows, dormers, chimneys, roofs along and across the plan, round towers and points. u runs along the plan, v across it.
-// `loire(k, D, inks)` also gives the tools of `mason` (as m) and `valois` (as o). argy.js shows how to use it.
-export function loire(k,D,{wall='#d9ceb4',stone='#e2d8c0',shade='#c8bca0',pane='#8a6a58',slate='#5a6067',lead='#7a8289',brick='#a87c6a',dark='#33312f'}={}){
-  const {P,F,box,ring,bear}=D,WALL=wall,STONE=stone,SHADE=shade,PANE=pane,SLATES=slate,LEAD=lead,BRICKS=brick,DARK=dark
-  const m=mason(k,{stone,trim:stone,roof:slate}),o=valois(k,m,{stone,trim:stone,slate,lead})
-  const {loose,block}=m,{spot,hip}=o,place=(u,y,v)=>{const [x,z]=P(u,v);return [x,y,z]}
-  /** Faces of the plan by the side they look to; c gives the place along the face for u or v. */
-  const north=(v,a,b)=>Object.assign(F(b,v,a,v),{c:u=>b-u}),south=(v,a,b)=>Object.assign(F(a,v,b,v),{c:u=>u-a}),east=(u,a,b)=>Object.assign(F(u,b,u,a),{c:v=>b-v}),west=(u,a,b)=>Object.assign(F(u,a,u,b),{c:v=>v-a})
-  const slab=(f,pts,o1,o0)=>{if(pts.reduce((s,[a,b],i)=>{const [c,d]=pts[(i+1)%pts.length];return s+a*d-c*b},0)<0)pts=[...pts].reverse();const a=pts.map(([u,y])=>spot(f,u,o1,y)),b=pts.map(([u,y])=>spot(f,u,o0,y));k.polygon(a);k.polygon([...b].reverse());for(let i=0;i<a.length;i++){const j=(i+1)%a.length;k.quad(a[j],a[i],b[i],b[j])}}
-  const arcs=(u,y,w,r,n=10)=>Array.from({length:n+1},(_,i)=>{const a=i/n*Math.PI;return [u+Math.cos(a)*w/2,y+Math.sin(a)*r]})
-  const bars=(f,u,y,w,h,deep,rows,cols)=>loose(PANE,PLAIN,()=>{const q=(a,b,c,d)=>k.quad(...[[a,c],[b,c],[b,d],[a,d]].map(([s,v])=>spot(f,s,.05-deep,v)));for(let i=0;i<=cols;i++){const x=u-w/2+w*i/cols,e=i===cols/2?.05:.025;q(Math.max(u-w/2,x-e),Math.min(u+w/2,x+e),y,y+h)}for(let i=1;i<rows;i++)q(u-w/2,u+w/2,y+h*i/rows-.022,y+h*i/rows+.022)})
-  const belt=(f,list,a=0,b=f.long,ink=STONE)=>o.lines(f,list,{from:a,to:b,ink})
-  const drop=(f,u,y,w,rise)=>slab(f,[[u-w/2,y],[u+w/2,y],[u,y+rise]],.2,-.02)
+// Parts of the smaller castles of the Loire: whole houses and round towers with their windows, roofs, dormers and chimneys, given in
+// the castle's own directions u and v (turned() of valois.js) and set by hand after photographs.
+
+const BARS='#efede4'
+/** A name and a text in English and German for what is drawn. */
+export const story=(name,text)=>({item:{name,text}})
+/** The corners of a rectangle in u and v, for lawns, pavings and rings of a castle. */
+export const area4=(a,b,c,d)=>[[a,b],[c,b],[c,d],[a,d]]
+/** A bent line of water, trench or wall: a ring around a path, `w` metres wide. */
+export const strip=(path,w)=>{const side=s=>path.map((p,i)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [p[0]-(b[1]-a[1])/l*w/2*s,p[1]+(b[0]-a[0])/l*w/2*s]});return [...side(1),...side(-1).reverse()]}
+
+/** Q: from turned(); wall: [ink, kind]. */
+export function manor(k,Q,{wall=['#eee6d6',PLAIN],trim='#e6dcc6',slate='#5f666f',lead='#8b949c',brick='#c7a08e',bars=BARS}={}){
+  const m=mason(k,{stone:trim,trim,roof:slate,metal:'#5f666c'}),o=valois(k,m,{stone:trim,trim,slate,lead}),{loose,block}=m,{spot}=o,{P,box}=Q
+  /** Faces of a rectangle, seen from outside: n (towards -v), s, w (towards -u), e. c(x) turns u or v into metres along the face. */
+  function sides(a,b,c,d){
+    const f=(p,q,own)=>Object.assign(Q.F(...p,...q),{c:own})
+    return {n:f([c,b],[a,b],u=>c-u),s:f([a,d],[c,d],u=>u-a),w:f([a,b],[a,d],v=>v-b),e:f([c,d],[c,b],v=>d-v)}
+  }
+  /** White bars of small panes; rows, cols: how many. */
+  const panes=(f,u,y,w,h,deep,rows,cols,ink=bars)=>loose(ink,PLAIN,()=>{const q=(a,b,c,d)=>k.quad(...[[a,c],[b,c],[b,d],[a,d]].map(([s,v])=>spot(f,s,.05-deep,v)));for(let i=1;i<cols;i++){const c=u-w/2+w*i/cols,e=i*2===cols?.055:.022;q(c-e,c+e,y,y+h)}for(let i=1;i<rows;i++)q(u-w/2,u+w/2,y+h*i/rows-.022,y+h*i/rows+.022);for(const s of [-1,1])q(u+s*(w/2-.04)-.04,u+s*(w/2-.04)+.04,y,y+h);q(u-w/2,u+w/2,y+h-.09,y+h);q(u-w/2,u+w/2,y,y+.1)})
   /**
-   * A window. cross: stone bars; hood: 'flat', 'ped' or none; round: an arch above; blind: only its frame on the wall; shut: ink of
-   * shutters beside it. c is a place on the plan for faces that have c, else metres along the face.
+   * One window or door, u metres along a face. style: 'sash' with white bars in a flat frame, 'cross' with a cross of stone, 'mullion'
+   * with one post, 'plain' a small one, 'door', 'arch' a round one, 'gate' a dark arch, 'slit', 'pointed'.
    */
-  function win(f,c,y,w,h,{cross=false,hood='flat',rim=.18,sill=true,blind=false,round=false,door=false,rows=Math.max(2,Math.round(h/.5)),cols=w>1?4:2,deep=.26,ink=STONE,shut,leaf}={}){
-    const u=f.c?f.c(c):c,s=round?h-w/2:h
-    loose(ink,PLAIN,()=>{for(const q of [-1,1])block(f,u+q*(w/2+rim/2)-rim/2,u+q*(w/2+rim/2)+rim/2,y,y+s,.05)
-      if(round)m.arch(f,u,y+s,y+s,w/2,rim,.06,8);else block(f,u-w/2-rim,u+w/2+rim,y+h,y+h+rim,.05)
-      if(sill&&!door)block(f,u-w/2-rim-.06,u+w/2+rim+.06,y-.16,y,.13)
-      const t=y+h+rim+.1;if(hood==='flat')block(f,u-w/2-rim-.12,u+w/2+rim+.12,t,t+.16,.2,-.1,.1);if(hood==='ped'){block(f,u-w/2-rim-.16,u+w/2+rim+.16,t,t+.14,.22);drop(f,u,t+.14,w+rim*2+.36,w*.36)}
-      if(cross&&!blind){block(f,u-.075,u+.075,y,y+s,-.03,-deep);block(f,u-w/2,u+w/2,y+h*.6-.07,y+h*.6+.07,-.03,-deep)}})
-    if(shut)loose(shut,WOOD,()=>{for(const q of [-1,1])block(f,u+q*(w/2+rim+w/4+.04)-w/4,u+q*(w/2+rim+w/4+.04)+w/4,y+.05,y+s,.08,.02)})
-    if(leaf)loose(leaf,WOOD,()=>slab(f,round?[[u-w/2,y],[u+w/2,y],...arcs(u,y+s,w,w/2,8)]:[[u-w/2,y],[u+w/2,y],[u+w/2,y+h],[u-w/2,y+h]],-.12,-.2))
-    if(blind){loose(SHADE,PLAIN,()=>slab(f,round?[[u-w/2,y],[u+w/2,y],...arcs(u,y+s,w,w/2,8)]:[[u-w/2,y],[u+w/2,y],[u+w/2,y+h],[u-w/2,y+h]],.015,-.02));return []}
-    if(door!=='wood')bars(f,u,y,w,s,deep,rows,cols)
-    return [[f.at(u),y,round?'round':'rect',w,h,deep,door==='wood'?'door':'pane']]
+  function win(f,u,y,w=1.2,h=2.2,{style='sash',ink=trim,edge=.22,sill=true,key=false,hood,deep=.26,rows=Math.max(2,Math.round(h/.5)),shut,back}={}){
+    if(style==='cross'||style==='mullion')return o.cross(f,u,y,w,h,{n:2,cross:style==='cross'?[.62]:[],rim:edge,panes:2,ink,sill,hood})
+    if(style==='slit')return [[f.at(u),y,'slit',w,h,.5]]
+    const round=style==='arch'||style==='gate',kind=round?'round':style==='pointed'?'pointed':style==='low'?'round':'rect'
+    loose(ink,PLAIN,()=>{
+      if(edge)for(const s of [-1,1])block(f,u+s*(w+edge)/2-edge/2,u+s*(w+edge)/2+edge/2,y,y+h-(round?w/2:kind==='pointed'?w*.8:0),.05)
+      if(round)m.arch(f,u,y+h-w/2,y+h-w/2,w/2,edge||.18,.05,8);else if(edge&&kind==='rect')block(f,u-w/2-edge,u+w/2+edge,y+h,y+h+edge*1.15,.05)
+      if(kind==='pointed'){const p=t=>spot(f,u+t[0],.05,y+h-w*.87+t[1]);for(const s of [-1,1])for(let i=0;i<4;i++){const a=j=>{const e=j/4*Math.PI/3;return [s*(w*Math.cos(e)-w/2),w*Math.sin(e)]};k.beam(p(a(i)),p(a(i+1)),.12,.18)}}
+      if(key)block(f,u-.15,u+.15,y+h-.02,y+h+edge*1.15+.14,.12)
+      if(sill&&style!=='door'&&style!=='gate')block(f,u-w/2-edge-.06,u+w/2+edge+.06,y-.16,y,.13)
+      if(hood==='gable'){const a=w/2+edge+.25,t=y+h+edge+.42;block(f,u-a,u+a,t-.16,t,.26);for(const s of [-1,1])k.beam(spot(f,u+s*a,.12,t+.04),spot(f,u,.12,t+a*.5),.26,.14)}
+      else if(hood)block(f,u-w/2-edge-.16,u+w/2+edge+.16,y+h+edge*1.15+.12,y+h+edge*1.15+.3,.24)
+    })
+    if(shut)loose(shut,WOOD,()=>{for(const s of [-1,1])block(f,u+s*(w*.78+edge)-w*.25,u+s*(w*.78+edge)+w*.25,y,y+h,.09)})
+    if(style==='sash'||style==='low'||round&&style!=='gate')panes(f,u,y,w,round?h-w/2:h,deep,rows,w>.9?4:2)
+    return [[f.at(u),y,kind,w,h,style==='gate'?1.2:deep,back||(style==='door'?'door':style==='gate'?'dark':'pane')]]
   }
-  /** Stones long and short in turn, dir -1 to the left, 1 to the right. */
-  const teeth=(f,u,dir,y0,y1,{w=.55,h=.36,out=.03,ink=STONE}={})=>loose(ink,PLAIN,()=>{for(let y=y0,i=0;y<y1-.1;y+=h,i++){const l=i%2?w*.5:w,a=dir>0?u:u-l,b=dir>0?u+l:u,Y=Math.min(y1,y+h);k.quad(...[[a,y],[b,y],[b,Y],[a,Y]].map(([s,v])=>spot(f,s,out,v)))}})
-  const framed=(f,c,y,w,h,opt={})=>{const u=f.c?f.c(c):c;for(const q of [-1,1])teeth(f,u+q*w/2,q,y-.2,y+h+.4,{w:opt.tooth||.6});loose(STONE,PLAIN,()=>k.quad(...[[u-w/2,y+h],[u+w/2,y+h],[u+w/2,y+h+.4],[u-w/2,y+h+.4]].map(([s,v])=>spot(f,s,.03,v))));return win(f,c,y,w,h,{hood:'none',rim:.08,...opt})}
-  /** A dormer of stone that stands on the wall. top: 'ped', 'arc' or 'gable'; w, h: its window. */
-  function dorm(f,c,y,{w=1.2,h=1.5,side=.45,foot=.5,deep=2.4,out=.03,top='ped',crest=.8,ink=STONE,kind=ASHLAR,roof=SLATES,cross=false,round=false,head=.35,vase=false}={}){
-    const u=f.c?f.c(c):c,W=w+side*2,g=f.part(u-W/2,u+W/2,out),q=g.at,T=y+foot+h+head,R=T+.18+crest
-    k.using({ink,kind},()=>k.solid([q(0),q(W),q(W,-deep),q(0,-deep)],y-.4,T,{openings:win(g,W/2,y+foot,w,h,{hood:'none',rim:.12,cross,round})}))
-    loose(ink,PLAIN,()=>{block(g,-.12,W+.12,T,T+.18,.2,-.3,.1);for(const s of [.14,W-.14])block(g,s-.14,s+.14,y,T,.07);if(top==='ped'||top==='gable')slab(g,[[-.1,T+.18],[W+.1,T+.18],[W/2,R]],.08,-.25);if(top==='gable'||top==='ped')for(const s of [-.14,W+.14])k.beam(spot(g,s,-.03,T+.2),spot(g,W/2,-.03,R+.08),.34,.14);if(top==='arc')slab(g,arcs(W/2,T+.18,W*.96,crest,10),.08,-.25)
-      if(vase)for(const s of [.1,W-.1]){const [x,z]=q(s,-.05);k.cone(x,z,.09,.16,T+.18,T+.45,6);k.cone(x,z,.16,.02,T+.45,T+.95,6)}})
-    hip([q(0,-.1),q(0,-deep-1.6),q(W,-deep-1.6),q(W,-.1)],q(W/2,-.1),q(W/2,-deep-1.6),T+.1,R-.06,{over:.08,gables:[1,1],ink:roof})
+  /** Rows of windows on a face: [[sill, [places in u or v], width, height, options]]. */
+  const rows=(f,list=[])=>list.flatMap(([y,at,w,h,own])=>at.flatMap(x=>win(f,f.c?f.c(x):x,y,w,h,own)))
+  const belt=(f,list,ink=trim)=>o.lines(f,list,{ink})
+  /** A cornice under the eaves: 'plain', 'teeth' with small blocks, 'bold'. */
+  function cornice(f,y,style='plain'){
+    belt(f,style==='bold'?[[y-.95,.16,.1],[y-.34,.2,.38],[y-.16,.18,.52]]:[[y-.4,.18,.12],[y-.2,.2,.28]])
+    if(style!=='plain')loose(trim,PLAIN,()=>{for(let u=.2;u<f.long-.1;u+=.62)block(f,u-.1,u+.1,y-(style==='bold'?.55:.4),y-(style==='bold'?.34:.2),style==='bold'?.32:.22)})
   }
-  const flue=(u,v,l,w,y0,y1,{ink=BRICKS,kind=BRICK,foot,footInk=WALL}={})=>{const r=e=>box(u-l/2-e,v-w/2-e,u+l/2+e,v+w/2+e);k.using({ink,kind},()=>{k.solid(r(0),foot||y0,y1);k.solid(r(.07),y1-.5,y1-.36);k.solid(r(.1),y1-.18,y1+.02)});if(foot)k.using({ink:footInk,kind:ASHLAR},()=>k.solid(r(.02),y0,foot));loose('#2f2c2a',PLAIN,()=>k.lid(r(-.14),y1+.05))}
-  /** Roofs with the ridge along u or along v; e0 and e1 are the lengths of the hips at the two ends, 0 for a gable. */
-  const along=(u0,v0,u1,v1,y,top,{e0=0,e1=0,mid=(v0+v1)/2,...opt}={})=>(e0||e1?hip:gabled)([P(u1,v1),P(u0,v1),P(u0,v0),P(u1,v0)],P(u1-e1,mid),P(u0+e0,mid),y,top,{over:.25,gables:[e1?0:1,e0?0:1],...opt})
-  const across=(u0,v0,u1,v1,y,top,{e0=0,e1=0,mid=(u0+u1)/2,...opt}={})=>(e0||e1?hip:gabled)([P(u1,v0),P(u1,v1),P(u0,v1),P(u0,v0)],P(mid,v0+e0),P(mid,v1-e1),y,top,{over:.25,gables:[e0?0:1,e1?0:1],...opt})
-  /** A roof between two gables, corners as for hip(): r lies between corners 3 and 0, s between 1 and 2. */
-  function gabled(c,r,s,y,top,{over=.3,ends=.12,ink=SLATES,kind=SLATE,ridge=LEAD}={}){
-    const l=Math.hypot(s[0]-r[0],s[1]-r[1]),e=[(s[0]-r[0])/l*ends,(s[1]-r[1])/l*ends],R=[r[0]-e[0],top,r[1]-e[1]],S=[s[0]+e[0],top,s[1]+e[1]]
-    const low=(q,w,g)=>{const n=[-(s[1]-r[1])/l,(s[0]-r[0])/l],d=(q[0]-w[0])*n[0]+(q[1]-w[1])*n[1],h=(top-y)*over/Math.abs(d)*.25;return [q[0]+n[0]*Math.sign(d)*over+g*e[0],y-h,q[1]+n[1]*Math.sign(d)*over+g*e[1]]},down=p=>[p[0],p[1]-.14,p[2]]
-    k.using({ink,kind},()=>{for(const [a,b] of [[low(c[0],r,-1),low(c[1],s,1)],[low(c[3],r,-1),low(c[2],s,1)]]){o.up(a,b,S,R);const q=[a,b,S,R].map(down);k.polygon(q);k.polygon([...q].reverse());for(const [p,z] of [[a,b],[a,R],[b,S]]){k.quad(p,z,down(z),down(p));k.quad(z,p,down(p),down(z))}}});loose(ridge,PLAIN,()=>k.beam([R[0],top+.04,R[2]],[S[0],top+.04,S[2]],.26,.2))
+  /** Toothed stones up both ends of a face, or beside u. */
+  const teeth=(f,y0,y1,{at=[0,f.long],w=.6,h=.42,ink=trim}={})=>loose(ink,PLAIN,()=>{for(const u of at){const d=u<f.long/2?1:-1;for(let y=y0,i=0;y<y1-.1;y+=h,i++){const l=(i%2?.55:1)*w,a=d>0?u:u-l;block(f,a,a+l,y,Math.min(y1,y+h-.02),.035)}}})
+  /** The roof of a house. along 'u' or 'v': the ridge; ends: how far it stays behind both ends (0: a gable); mansard: [inwards, height] of its bend. */
+  function roof(a,b,c,d,y,top,{along=c-a>d-b?'u':'v',ends=[(along==='u'?d-b:c-a)*.35,(along==='u'?d-b:c-a)*.35],over=.35,mansard,ink=slate,kind=SLATE,ridge=lead,shift=0}={}){
+    if(mansard){const [i,h]=mansard;m.hood(box(a-over,b-over,c+over,d+over).reverse(),[[0,y-.1],[i,h]],{ink,kind,seams:0,cap:false});loose(lead,PLAIN,()=>k.band(box(a+i-over,b+i-over,c-i+over,d-i+over),0,2*(c-a+d-b-4*i+4*over),-.1,.12,h-.1,h+.08));[a,b,c,d,y,over]=[a+i-over,b+i-over,c-i+over,d-i+over,h,0]}
+    const g=ends.map(e=>e?0:1),x=(a+c)/2+(along==='v'?shift:0),z=(b+d)/2+(along==='u'?shift:0)
+    along==='u'?o.hip([P(a,b),P(c,b),P(c,d),P(a,d)],P(a+ends[0],z),P(c-ends[1],z),y,top,{over,ink,kind,ridge,gables:g}):o.hip([P(c,b),P(c,d),P(a,d),P(a,b)],P(x,b+ends[0]),P(x,d-ends[1]),y,top,{over,ink,kind,ridge,gables:g})
+    if(!ends[0]||!ends[1])for(const [i,f] of (along==='u'?[[0,'w'],[1,'e']]:[[0,'n'],[1,'s']]))if(!ends[i]){const s=sides(a,b,c,d)[f];k.using({ink:wall[0],kind:wall[1]},()=>m.gable(s,y-.02,top-.05,{thick:.6,cope:trim,copeWide:.2,mid:s.long/2+(shift?(f==='w'||f==='s'?shift:-shift):0)}))}
   }
-  /** The gable walls under roofs that have no hip. */
-  const end=(f,y,top,thick=.4,mid=f.long/2)=>m.gable(f,y,top,{thick,cope:null,mid})
-  /** A round tower. list: [[bearing in the plan, y, w, h, options]]; ring: true makes a round window. */
-  function tower(u,v,r,y0,y1,list=[],{n=36,ink=WALL,kind=ASHLAR}={}){
-    const [x,z]=P(u,v),wide={},open=[];for(const [b,,w] of list)wide[b]=Math.max(wide[b]||0,w+.5)
-    for(const [b,y,w,h,opt={}] of list){const f=side(x,z,Math.sqrt(r*r-wide[b]**2/4),bear(b),wide[b]),c=wide[b]/2
-      if(opt.ring){open.push([f.at(c),y,'ring',w,h,.4,'pane']);loose(STONE,PLAIN,()=>m.arch(f,c,y+h/2,y+h/2,w/2,.2,.07,16,0,360));loose(PANE,PLAIN,()=>{for(let i=0;i<4;i++){const a=i*Math.PI/4;k.beam(spot(f,c+Math.cos(a)*w/2,-.2,y+h/2+Math.sin(a)*w/2),spot(f,c-Math.cos(a)*w/2,-.2,y+h/2-Math.sin(a)*w/2),.07)}})}
-      else if(opt.slit)open.push([f.at(c),y,'rect',w,h,.5,'dark']);else open.push(...win(f,c,y,w,h,opt))}
-    k.using({ink,kind},()=>k.solid(drum(x,z,r,Object.entries(wide).map(([b,w])=>[bear(+b),w]),n),y0,y1,{openings:open}));return [x,z]
+  /**
+   * A house over a rectangle from y0 to its eaves y1. win: {n, s, w, e: rows}; belts: heights; edge: true for toothed corners;
+   * eaves: style of the cornice or false; top: height of the ridge and more options of roof(); flat: ink of a flat roof instead.
+   */
+  function house(a,b,c,d,y0,y1,{win:list={},belts=[],edge=false,foot=y0+.3,eaves='plain',top,flat,ink=wall[0],kind=wall[1],...own}={}){
+    const s=sides(a,b,c,d),open=Object.entries(list).flatMap(([n,l])=>rows(s[n],l))
+    k.using({ink,kind},()=>k.solid(box(a,b,c,d),y0,y1,{openings:open,...flat?{top:[flat,CLOTH]}:{}}))
+    for(const n of own.faces||['n','s','w','e']){const f=s[n];if(eaves)cornice(f,y1,eaves);for(const y of belts)belt(f,[[y,.22,.1]]);if(edge)teeth(f,foot,y1-.45)}
+    if(top)roof(a,b,c,d,y1,top,own)
+    return s
   }
-  const point=(x,z,y,h=1.6)=>loose('#4a5056',IRON,()=>{k.cone(x,z,.13,.05,y-.3,y+h*.4,7);k.cone(x,z,.05,.18,y+h*.3,y+h*.42,7);k.cone(x,z,.18,.04,y+h*.42,y+h*.56,7);k.cone(x,z,.04,.02,y+h*.5,y+h,5)})
-  /** Stones in a chequer on a wall of brick. gaps: [from, to, foot, top] of the windows. */
-  const chequer=(f,u0,u1,y0,y1,{w=.62,h=.44,ink=STONE,out=.014,gaps=[]}={})=>loose(ink,PLAIN,()=>{const n=Math.round((u1-u0)/w),W=(u1-u0)/n;for(let j=0;y0+j*h<y1-.1;j++)for(let i=j%2;i<n;i+=2){const a=u0+i*W,b=a+W,y=y0+j*h,Y=Math.min(y1,y+h);if(gaps.some(([p,q,r,s])=>b>p&&a<q&&Y>r&&y<s))continue;k.quad(...[[a,y],[b,y],[b,Y],[a,Y]].map(([u,v])=>spot(f,u,out,v)))}})
-  return {m,o,loose,block,spot,place,hip,north,south,east,west,teeth,framed,gabled,slab,arcs,bars,belt,win,dorm,flue,along,across,end,tower,point,chequer}
+  /** A dormer on a face, at the height y. style: 'gable', 'bow', 'hip' of slate, 'eye' a round window. stone: true, else slate cheeks. */
+  function dormer(f,x,y,{w=1.5,h=2.1,deep=2.6,style='gable',out=-.3,ink=trim,glass=w*.62,stone=true,rise=w*.42,light='sash'}={}){
+    const u=f.c?f.c(x):x,g=f.part(u-w/2,u+w/2,out),q=g.at,c=w/2,T=y+h
+    if(style==='eye'){loose(ink,PLAIN,()=>m.arch(g,c,y+w*.5,y+w*.5,w*.34,.16,.1,12,0,360));k.using({ink,kind:PLAIN},()=>k.solid([q(0),q(w),q(w,-deep),q(0,-deep)],y-.3,y+w,{openings:[]}));loose('#39424a',GLASS,()=>k.polygon(Array.from({length:12},(_,i)=>spot(g,c+Math.cos(i/12*6.2832)*w*.34,.03,y+w*.5+Math.sin(i/12*6.2832)*w*.34))));o.hip([q(0,-.1),q(0,-deep-.6),q(w,-deep-.6),q(w,-.1)],q(c,-.1),q(c,-deep-.6),y+w,y+w*1.25,{over:.08,gables:[1,1],ridge:slate});return}
+    const open=win(g,c,y+.25,glass,h-.55,{style:light,edge:Math.min(.18,(w-glass)/2-.02),sill:false})
+    k.using({ink,kind:stone?ASHLAR:PLAIN},()=>k.solid([q(0),q(w),q(w,-deep),q(0,-deep)],y-.3,T,{openings:open}))
+    loose(ink,PLAIN,()=>{block(g,-.12,w+.12,T-.12,T+.08,.16,-.3)
+      if(style==='bow'){const p=j=>spot(g,c+Math.cos(j/8*Math.PI)*(c+.1),.08,T+.05+Math.sin(j/8*Math.PI)*rise);k.polygon([spot(g,-.1,.02,T+.05),spot(g,w+.1,.02,T+.05),...Array.from({length:7},(_,j)=>{const e=(j+1)/8*Math.PI;return spot(g,c+Math.cos(e)*(c+.1),.02,T+.05+Math.sin(e)*rise)})]);for(let j=0;j<8;j++)k.beam(p(j),p(j+1),.3,.12)}
+      if(style==='gable'){k.polygon([spot(g,-.05,.02,T),spot(g,w+.05,.02,T),spot(g,c,.02,T+rise)]);for(const s of [-1,1])k.beam(spot(g,c+s*(c+.14),.08,T+.06),spot(g,c,.08,T+rise+.08),.3,.12)}})
+    if(style==='hip')o.hip([q(0,0),q(0,-deep-1),q(w,-deep-1),q(w,0)],q(c,-c*.8),q(c,-deep-1),T,T+rise*1.6,{over:.16,gables:[0,1],ridge:slate})
+    else o.hip([q(0,-.2),q(0,-deep-1),q(w,-deep-1),q(w,-.2)],q(c,-.2),q(c,-deep-1),T+.04,T+rise*.96,{over:.04,gables:[1,1],ridge:slate})
+  }
+  /** A chimney over a rectangle l by w, with a ledge and a cap. */
+  const flue=(u,v,l,w,y0,y1,{ink=brick,kind=BRICK,cap=trim,pots=0}={})=>{const r=e=>box(u-l/2-e,v-w/2-e,u+l/2+e,v+w/2+e);k.using({ink,kind},()=>k.solid(r(0),y0,y1));loose(cap,PLAIN,()=>{k.solid(r(.07),y1-.95,y1-.8);k.solid(r(.13),y1-.2,y1+.06)});if(pots)loose('#bf9582',PLAIN,()=>{for(let i=0;i<pots;i++){const [x,z]=l>w?P(u+(i-(pots-1)/2)*l/pots,v):P(u,v+(i-(pots-1)/2)*w/pots);k.cone(x,z,.16,.13,y1,y1+.6,7)}})}
+  /**
+   * A round tower. win: [[bearing on the compass, sill, width, height, options]]; cap: [[radius, height]] of its roof from the eaves
+   * to the point; belts: heights; crown: [foot, breast] machicolation with an own merlon crown (options of crown in facade.js).
+   */
+  function tower(u,v,r,y0,y1,{win:list=[],cap,belts=[],crown,ink=wall[0],kind=wall[1],n=28,out=0,eaves=true,capInk=slate,point=1.6}={}){
+    const [x,z]=P(u,v),bear=[...new Map(list.map(([b,,w])=>[b,w+.5]))],ring=drum(x,z,r,bear,n),open=list.flatMap(([b,y,w,h,own])=>{const f=side(x,z,r,b,w+.5);return win(f,f.long/2,y,w,h,{edge:.12,...own})})
+    k.using({ink,kind},()=>{if(out)k.cone(x,z,r+out,r+.02,y0,y0+out*4,n);k.solid(ring,y0,y1,{openings:open})})
+    loose(trim,PLAIN,()=>{for(const y of belts)k.cone(x,z,r+.1,r+.13,y,y+.2,n);if(eaves&&cap)k.cone(x,z,r+.06,r+.3,y1-.35,y1,n)})
+    if(crown)m.crown(x,z,r,crown[0],{ink,...crown[1]})
+    if(cap){o.bell(x,z,cap,{n,ink:capInk});if(point)m.finial(x,cap.at(-1)[1]-.1,z,point)}
+    return [x,z]
+  }
+  /** A flat lawn, a hedge around a ring and a row of clipped trees. */
+  const lawn=(list,y,ink='#7d9560')=>loose(ink,CLOTH,()=>k.lid(Q.ring(list),y))
+  const hedge=(list,y,{h=.6,w=.5,ink='#47633c',closed=true}={})=>loose(ink,LEAVES,()=>list.forEach((p,i)=>{if(!closed&&i===list.length-1)return;const f=Q.F(...p,...list[(i+1)%list.length]);if(f.long>.3)block(f,-w/2,f.long+w/2,y,y+h,w/2,-w/2)}))
+  const topiary=(u,v,y,h=2,r=.7,ink='#3f5c37')=>loose(ink,LEAVES,()=>{const [x,z]=P(u,v);k.cone(x,z,r,.1,y,y+h,8)})
+  /** Steps down from a face: at u metres along it, n steps, from the height top to foot. */
+  const steps=(f,u,w,top,foot,{tread=.34,ink=trim,n=Math.max(2,Math.round((top-foot)/.17))}={})=>k.using({ink,kind:PLAIN},()=>{for(let i=0;i<n;i++)k.solid([f.at(u-w/2,-.05),f.at(u+w/2,-.05),f.at(u+w/2,(i+1)*tread),f.at(u-w/2,(i+1)*tread)],foot-.5,top-(top-foot)*i/n)})
+  /** A triangular gable of stone on a face, between a and b along it. */
+  const pediment=(f,a,b,y,rise,{out=.3,back=-.6,ink=trim,field=wall[0]}={})=>{const c=(a+b)/2;k.using({ink:field,kind:PLAIN},()=>{const p=[[a,y],[b,y],[c,y+rise]],A=p.map(([u,t])=>spot(f,u,out*.4,t)),B=p.map(([u,t])=>spot(f,u,back,t));k.polygon(A);k.polygon([...B].reverse());for(let i=0;i<3;i++)k.quad(A[(i+1)%3],A[i],B[i],B[(i+1)%3])});loose(ink,PLAIN,()=>{block(f,a-.2,b+.2,y-.05,y+.25,out);for(const [s,e] of [[a-.25,c],[b+.25,c]])k.beam(spot(f,s,out*.55,y+.25),spot(f,e,out*.55,y+rise+.25),out*1.5,.26)})}
+  return {...m,...o,m,sides,panes,win,rows,belt,cornice,teeth,roof,house,dormer,flue,tower,lawn,hedge,topiary,steps,pediment,faces:facesOf,face}
 }

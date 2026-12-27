@@ -45,7 +45,7 @@ function attic(m,parts,top,o,most,pitch,tint,ink){
   if(!o.slopes)return
   const [corners]=o.slopes,ridge=[]
   for(let i=0;i<corners.length;i+=3)if(corners[i+2]/10*pitch>most*.75&&corners[i+2]>25)ridge.push([corners[i]/10,top+Math.min(most,corners[i+2]/10*pitch),corners[i+1]/10])
-  for(const [x,y,z] of spaced(ridge,17).slice(0,60)){const f={x,z,ux:1,uz:0};box(m,f,-1.3,1.3,-.5,.5,y-1.6,y+2.4,'brickwork',STONE);box(m,f,-1.45,1.45,-.65,.65,y+2,y+2.4,STONE)}
+  for(const [x,y,z] of spaced(ridge,17).slice(0,60)){const f={x,z,ux:1,uz:0};box(m,f,-1.3,1.3,-.5,.5,y-1.6,y+2.4,tint===STONE?'brickwork':tint,STONE);box(m,f,-1.45,1.45,-.65,.65,y+2,y+2.4,STONE)}
 }
 // The body of an outline with its roof, h to the ridge.
 function body(m,parts,h,y,o,{eave=.66,pitch=1.15,bay=4.2,storey=5.2,kind=FRENCH}={}){

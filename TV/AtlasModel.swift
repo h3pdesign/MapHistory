@@ -56,7 +56,7 @@ final class AtlasModel {
     /// An event that opens at the start, by its number.
     @ObservationIgnored private var first:Int?
     /// Years to open with, and a longitude and latitude or another region to look at.
-    struct Look:Hashable {let from,to:Int;var at:[Double]?;var region:String?;var person:String?;var work:String?;var order:String?}
+    struct Look:Hashable {let from,to:Int;var at:[Double]?;var region:String?;var person:String?;var work:String?;var order:String?;var zoom:Double?}
     @ObservationIgnored private var look:Look?
     init(area:String,chart:String,query:String,event:Int?=nil,look:Look?=nil) {
         discovery=false
@@ -108,7 +108,8 @@ final class AtlasModel {
         if let event {visit(event)}
         if let journey=expeditions.first(where:{ $0.id==trip }) {play([journey])}
         Task.detached(priority:.utility) {_=ArtData.shared;_=InventorData.shared}
-        if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:at.count>2 ? at[2]:40)}
+        if let event,let zoom=look?.zoom {camera.jump(lon:event.position.x,lat:event.position.y,zoom:zoom)}
+        else if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:at.count>2 ? at[2]:40)}
         else if let v=look?.region.flatMap(AtlasData.area)?.view {camera.jump(lon:v[0],lat:v[1],zoom:v[2])}
         #if DEBUG
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
@@ -129,7 +130,7 @@ final class AtlasModel {
     }
 
     // History ----------------------------------------------------------------
-    @ObservationIgnored private var events:[Event]=[]
+    @ObservationIgnored private(set) var events:[Event]=[]
     var area="A" {didSet {if area != oldValue {openArea()}}}
     /// True while the visible years are those with which the region opened.
     @ObservationIgnored private var preset=false
@@ -274,6 +275,7 @@ final class AtlasModel {
             sail=Sail(voyage:next)
             lookAtMoment()
             playing=next.moments.count>1
+            if let m=awaited {seekMoment(m);awaited=nil}
             #if DEBUG
             if UserDefaults.standard.object(forKey:"moment") != nil {seekMoment(UserDefaults.standard.integer(forKey:"moment"))}
             #endif
@@ -470,10 +472,37 @@ final class AtlasModel {
         endSail()
         if area != hunt.area {area=hunt.area}
         chart = .named(AtlasData.area(hunt.area)?.map ?? hunt.file)
+        hunting=hunt.id;awaited=nil;harbour=nil
         DrawnMap.shared.play(hunt)
     }
+    /// The hunt that plays, and the moment at which a guided story waits for it.
+    @ObservationIgnored private var hunting:String?
+    @ObservationIgnored private var awaited:Int?
+    /// The moment up to which the ships sail in a guided story.
+    @ObservationIgnored private var harbour:Int?
+    /// What a step of a guided story shows. From an earlier moment of the same hunt its ships sail there.
+    func tell(_ v:Story.View) {
+        guard !events.isEmpty else {return}
+        if let id=v.days,let hunt=AtlasData.hunts.first(where:{ $0.id==id }) {
+            let to=v.moment ?? 0
+            if let sail,hunting==id {
+                if to>sail.at {harbour=to;playing=true} else {seekMoment(to)}
+                return
+            }
+            play(hunt)
+            awaited=to
+            return
+        }
+        endSail();closeEvent();playing=false
+        if let id=v.area,area != id {area=id;regionChart()}
+        if let years=v.years {range=(years[0],max(years[0]+1,years[1]));preset=false;slice()}
+        if let event=events.first(where:{ $0.id==v.event }) {
+            visit(event)
+            camera.fly(lon:event.position.x,lat:event.position.y,zoom:v.zoom ?? 5)
+        }else if let at=v.at {camera.fly(lon:at[0],lat:at[1],zoom:40)}
+    }
     func seekMoment(_ i:Int) {
-        playing=false
+        playing=false;harbour=nil
         sail?.go(i)
         lookAtMoment()
     }
@@ -483,7 +512,7 @@ final class AtlasModel {
     func endSail() {
         guard sail != nil else {return}
         playing=false
-        sail=nil
+        sail=nil;hunting=nil;harbour=nil
     }
 
     // Tour ---------------------------------------------------------------------
@@ -586,7 +615,10 @@ final class AtlasModel {
                     else if elapsed>3.5/speed {play(t.queue,at:t.index+1)}
                 }
             }else if sail != nil {
-                if sail?.advance(dt*speed)==true {lookAtMoment()}
+                if sail?.advance(dt*speed)==true {
+                    lookAtMoment()
+                    if let harbour,sail!.at>=harbour {playing=false;self.harbour=nil}
+                }
                 if sail?.last==true {playing=false}
             }else {
                 elapsed+=dt

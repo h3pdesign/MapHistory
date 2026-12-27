@@ -32,6 +32,8 @@ import {packWars} from './tv-wars.mjs'
 import {packHistorians} from './tv-historians.mjs'
 import {packCivilisations} from './tv-civilisations.mjs'
 import {packScience} from './tv-science.mjs'
+import {packStories} from './tv-stories.mjs'
+import {packSlaveTrade} from './tv-slavetrade.mjs'
 import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
@@ -411,6 +413,8 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
     })})
 }
 await packMuseums({out,save,pair,families,run,sips,known})
+await packStories({out,save,copy,known})
+await packSlaveTrade({out,save,known})
 await packBiology({out,save,copy,known,run,sips})
 // Painters at work. TV/EaselPicture.swift and TV/AtelierTV.swift do for the app what src/painting.js, studio.js and atelier.js do.
 {
@@ -572,6 +576,7 @@ await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.ti
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')
 await copy('start/city-paris.webp','start-cities.webp')
+await copy('longitude.webp','start-stories.webp')
 await copy('start/rulers.webp','start-museums.webp')
 await copy('start/castle-krak.webp','start-castles.webp')
 await copy('ships/resolution/feature.webp','start-details.webp')

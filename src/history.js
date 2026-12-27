@@ -10,12 +10,13 @@ import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
 import {dayPlayer} from './dayPlayer.js'
 import {onShipSize,shipChoice,shipControls} from './shipSize.js'
-import {voyageOf} from './voyages.js'
+import {seaWars,voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,Eye,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {begin,vectors} from './vectorMap.js'
+import {landGlow} from './battles/tones.js'
 import {tints as faithTones,keys as faithNames,yearOf as faithYear} from './confessions.js'
 import {iceSwitch,polar} from './ice.js'
 import {skyMoon} from './skyMoon.js'
@@ -155,7 +156,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     markers.animate({opacity:[0,1]},{duration:900,easing:'ease-in-out'})
   }
   // So does a campaign that plays by day and hour. A map tells which it has once its buttons are there.
-  const days=dayPlayer(dock,{camera})
+  const days=dayPlayer(dock,{camera,wars:seaWars,choose:war=>playVoyage(war)})
   const playable=new Map()
   let awaited=null
   function offerDays(file,run){
@@ -170,6 +171,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     await routes.toMap(true,voyage.area)
     stop()
     closeCard()
+    if(voyage.now)days.return({file:voyage.file,id:voyage.id,now:voyage.now})
     if(area.value===voyage.area&&playable.has(voyage.file))return playable.get(voyage.file)(voyage.id)
     awaited=voyage
     area.value=voyage.area
@@ -1289,9 +1291,11 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     boxes.push([0,0,90,100],[w-70,h-250,w,h],[0,h-36,250,h])
     ctx.textBaseline='middle'
     ctx.lineJoin='round'
+    // Among the castles the names stay as quiet as those of castlesMap.js.
+    const castles=area.value==='ã'
     for(const {x,y,r,chosen,alone,half} of shown.sort((a,b)=>b.weight-a.weight)){
       if(!r[4]&&zoom<9&&!chosen)continue
-      ctx.font=(chosen||r[4]===2?'650':'550')+' 11.5px "Inter Variable",sans-serif'
+      ctx.font=(chosen||r[4]===2?'650':'550')+' '+(castles?10.5:11.5)+'px "Inter Variable",sans-serif'
       // Among the inventors a single invention goes by its own name.
       const named=area.value==='ŝ'&&r[2].includes('9')&&(chosen||alone)
       const label=clip(ctx,named?title(r):placeLabel(place(r),zoom>400),named?170:130),wide=ctx.measureText(label).width
@@ -1302,7 +1306,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
         box.text=label
         boxes.push(box)
         tags.push({x,y,half,r,box})
-        ctx.strokeStyle='#f7fbf4d9';ctx.lineWidth=3.2;ctx.strokeText(label,left,mid)
+        ctx.strokeStyle=castles?landGlow(.75):'#f7fbf4d9';ctx.lineWidth=castles?3:3.2;ctx.strokeText(label,left,mid)
         ctx.fillStyle='#16302a';ctx.fillText(label,left,mid)
         break
       }
@@ -1489,7 +1493,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     slice()
     return span()
   }
-  // The years of a region on the map. `at` is a longitude and latitude or another region to look at.
+  // The years of a region on the map. `at` is a longitude and latitude, with a zoom if wanted, or another region to look at.
   async function openYears(id,lo,hi,at){
     if(!areas.some(a=>a.id===id))return
     search.value=''
@@ -1500,11 +1504,18 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(lo!==undefined)setRange(lo,Math.max(lo+1,hi))
     const other=areas.find(a=>a.id===at),place=at?.split(',').map(Number)
     if(other)camera(...other.view)
-    else if(place?.length===2&&place.every(Number.isFinite))camera(...place,40)
+    else if((place?.length===2||place?.length===3)&&place.every(Number.isFinite))camera(place[0],place[1],place[2]||40)
   }
-  // A campaign that plays by day and hour, at one of its moments. From an earlier moment its ships sail there.
+  // The ground plan of a castle in 3D, or its surroundings if it has none.
+  async function openCastle(id,theme='ã'){
+    const [place]=await Promise.all([import('./castleNear.js').then(m=>m.castleOnMap(id)),openYears(theme)])
+    if(!visible||!place)return
+    if(place.plan)openPlan(place.plan)
+    else camera(...place.points,400)
+  }
+  // A campaign that plays by day and hour, from its start or at one of its moments. From an earlier moment its ships sail there.
   async function openDays(id,file,voyage,moment){
-    if(days.place()?.id===voyage&&area.value===id)return days.sail(moment)
+    if(moment!==undefined&&days.place()?.id===voyage&&area.value===id)return days.sail(moment)
     if(area.value!==id||search.value){
       search.value=''
       area.value=id
@@ -1512,7 +1523,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }
     stop()
     closeCard()
-    days.return({file,id:voyage,moment})
+    if(moment!==undefined)days.return({file,id:voyage,moment})
     if(playable.has(file))playable.get(file)(voyage)
     else awaited={file,id:voyage,area:id}
   }
@@ -1572,7 +1583,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
       await wall?.()
     }
   }
-  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
+  return {render,bookmark,stop,sifting,foundRoute:()=>!!trail,wallPlace,closePages,find,openYears,openCastle,openDays,openPart,openEvent,openGallery,openHistorians,offerDays,setMap,playDays:days.open,
     // The buttons of another map follow, and what this one played ends.
     renewDays(){playable.clear();days.close()},offerStages,limitStages:stages.limit,home,years:span,showRoutes,showRoads,noRoutes:()=>!allRoutes.checked,noRoads:()=>!allRoads.checked,europeRoads:()=>europeRoads.checked,rails:()=>allRails.checked,ice:frost.years,moon,faiths:()=>({protestant:protestants.checked,catholic:catholics.checked}),noSmall:()=>!smallTowns.checked,noSagas,openRoutes,peek,townAt,aboutTown,route:()=>routed?.current?.about,
     setYears,only,closeCard,open(...event){visible=true;if(event[0])return openEvent(...event);if(scope.length){home();filter()}else enter()},close(){stop();halt();gallery?.close();closeOrders();visible=false;awaited=null;stages.close();days.close();offerStages(null);version++;closeCard()}}

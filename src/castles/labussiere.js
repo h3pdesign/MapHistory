@@ -1,6 +1,6 @@
 import {pave,surveyed} from './survey.js'
 import {clearOf,turned} from './valois.js'
-import {loire} from './loire.js'
+import {logis} from './logis.js'
 import {ASHLAR,BRICK,CLOTH,IRON,LEAVES,PLAIN,PLASTER,RUBBLE,SLATE,TILES,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on outlines and heights measured by laser. u runs from the lake through the castle to the
@@ -19,8 +19,8 @@ const COURT=[[-9,-17.3],[13.7,-17.3],[14.2,-18.5],[15.8,-19.2],[17.6,-18.7],[18.
 function more(k,ground,p,data){
   pave(data,ring([[37.6,-39],[78,-43],[82,2.6],[37.6,0]]));pave(data,ring([[91,-42],[100,-42],[102,0],[92,0]]))
   k.using({ink:WALL,kind:PLASTER},()=>{
-    const t=loire(k,D,inks);isle(k,t);main(k,t);gate(k,t);west(k,t);bridge(k,t)
-    north(k,loire(k,ND,inks));east(k,loire(k,ED,inks));south(k,loire(k,SD,inks))
+    const t=logis(k,D,inks);isle(k,t);main(k,t);gate(k,t);west(k,t);bridge(k,t)
+    north(k,logis(k,ND,inks));east(k,logis(k,ED,inks));south(k,logis(k,SD,inks))
     // The lake after the aerial picture, also where the ground is painted.
     for(const a of data.around?.areas||[])if(a[0]===1&&a[1][0].some(([x])=>x<-200))a[1]=[LAKE]
     k.water(LAKE,WATER);garden(k,t,ground)
@@ -191,7 +191,7 @@ function south(k,t){
   })
   // Farther range, tiled, and the dovecote.
   k.using({ink:WALL,kind:PLASTER},()=>{k.solid(box(53.9,-3.8,72.6,8.2),-3,6.3,{openings:[...[57,62,67].flatMap(u=>t.win(t.south(8.2,53.9,72.6),u,3.4,.9,1.3,low())),...[58,64,69].flatMap(u=>t.win(t.north(-3.8,53.9,72.6),u,1,1,1.8,low()))]});t.along(53.9,-3.8,72.6,8.2,6.25,10.6,{e1:4,over:.4,ink:TILE,kind:TILES,ridge:TILE})})
-  k.using(story(['Dovecote','Taubenturm'],['The round dovecote stands in the yard behind the forecourt.','Der runde Taubenturm steht im Hof hinter dem Vorhof.']),()=>{const q=low({cols:2,rows:2}),T=loire(k,D,inks),[x,z]=T.tower(107.2,-19.4,5,-1,7.2,[[250,.1,1.1,2.1,{...q,door:'wood'}],[200,4.6,.7,.8,q],[290,4.6,.7,.8,q]],{kind:PLASTER});k.using({ink:ROSE,kind:PLAIN},()=>{k.cone(x,z,5.02,5.14,4,4.2,36);k.cone(x,z,5.05,5.3,6.95,7.25,36)});T.o.bell(x,z,[[5.5,7.1],[2.9,10.2],[0,13.4]],{n:36,ink:TILE,kind:TILES});T.point(x,z,13.3,1)})
+  k.using(story(['Dovecote','Taubenturm'],['The round dovecote stands in the yard behind the forecourt.','Der runde Taubenturm steht im Hof hinter dem Vorhof.']),()=>{const q=low({cols:2,rows:2}),T=logis(k,D,inks),[x,z]=T.tower(107.2,-19.4,5,-1,7.2,[[250,.1,1.1,2.1,{...q,door:'wood'}],[200,4.6,.7,.8,q],[290,4.6,.7,.8,q]],{kind:PLASTER});k.using({ink:ROSE,kind:PLAIN},()=>{k.cone(x,z,5.02,5.14,4,4.2,36);k.cone(x,z,5.05,5.3,6.95,7.25,36)});T.o.bell(x,z,[[5.5,7.1],[2.9,10.2],[0,13.4]],{n:36,ink:TILE,kind:TILES});T.point(x,z,13.3,1)})
 }
 const at2=(P,u,y,v)=>{const [x,z]=P(u,v);return [x,y,z]}
 
