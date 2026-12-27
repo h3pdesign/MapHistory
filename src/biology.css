@@ -54,6 +54,9 @@
 #biology .bioLayers [aria-pressed=false]{color:#ffffffa8;background:#0f1a1c8c}
 .bioLayers [aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 2px var(--own)}
 .bioCorner{position:absolute;top:12px;right:12px}
+.bioForms{position:absolute;top:12px;left:12px;display:flex;padding:3px;border-radius:21px;background:#0f1a1cd9;box-shadow:0 0 0 1px #ffffff38}
+#biology .bioForms button{height:32px;padding:0 15px;border-radius:16px;font-size:13px;font-weight:600;color:#ffffffc4}
+#biology .bioForms [aria-pressed=true]{background:#f3f4e8;color:#1b2a1f}
 #biology .bioCorner button{width:38px;height:38px;border-radius:50%;color:#fff;background:#0f1a1c8c}
 
 .bioAnimal{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,400px);height:100%;background:var(--surface)}
@@ -80,6 +83,7 @@
 .bioCard div{display:flex;align-items:center;justify-content:space-between;height:26px}
 .bioCard small{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
 #biology .bioCard h3{margin:2px 0 6px;font:normal 24px/1.15 var(--serif);letter-spacing:-.3px}
+.bioCard .bioDiffer{margin-top:8px}
 .bioCard p{margin:0;font-size:14px;line-height:1.55;text-wrap:pretty}
 .bioParts{flex:1;min-height:0;overflow:auto;padding:6px 10px 16px}
 .bioParts summary{display:flex;align-items:center;gap:9px;height:40px;padding:0 10px;border-radius:7px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:600}
