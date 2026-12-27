@@ -40,11 +40,11 @@
 .compareStage>svg,.compareNames,.compareRuler{pointer-events:none}
 .compareStage>svg path{fill:none;stroke:var(--text);stroke-width:1.2;opacity:.75}
 .compareNames{overflow:hidden}
-.compareNames span{position:absolute;left:0;top:0;padding:1px 6px;border-radius:6px;background:light-dark(#ffffffd9,#1c2624d9);font-size:12px;font-weight:570;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.compareNames span{position:absolute;left:0;top:0;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--surface) 85.1%,transparent);font-size:12px;font-weight:570;line-height:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .compareNames .name{padding:3px 8px;font-size:13px;font-weight:650}
 .compareNames .person{color:light-dark(#a8410f,#ff9d70)}
 .compareWait{position:absolute;left:50%;top:50%;translate:-50% -50%;margin:0;padding:9px 16px;border-radius:20px;background:var(--surface);border:1px solid var(--edge);font-size:14px;font-weight:570;text-align:center}
-.compareRuler{position:absolute;left:14px;bottom:14px;display:grid;gap:3px;padding:5px 8px;border-radius:7px;background:light-dark(#ffffffd9,#1c2624d9);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.compareRuler{position:absolute;left:14px;bottom:14px;display:grid;gap:3px;padding:5px 8px;border-radius:7px;background:color-mix(in srgb,var(--surface) 85.1%,transparent);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
 .compareRuler i{display:block;height:6px;border:1.5px solid var(--text);border-top:0}
 .compareLooks,.compareNear{position:absolute;display:flex;gap:6px}
 .compareLooks{left:12px;right:56px;top:12px;overflow-x:auto;scrollbar-width:none}
