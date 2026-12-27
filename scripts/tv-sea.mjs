@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
 import {loadBattle} from '../src/battles/index.js'
 import {sceneFleet} from '../src/seaScenes.js'
+import {battleDrive,motorOf} from '../src/motors.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
@@ -13,6 +14,8 @@ export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipY
 export {classes,modelOf,lookOf,formOf,ownKind,row,pitch} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
 export {isSteel,steelYard,steelPoints,steelGuns} from './steelShip.js'
+export {craftFittings} from './craftFittings.js'
+export {plans} from './smallCraftPlans.js'
 export {planeLength} from './aircraft.js'
 export {isOared,armsOf} from './oaredShip.js'
 export {seaArrows} from './seaArrows.js'`}
@@ -98,6 +101,12 @@ function body(source,ship){
   s=s.replace(/\buView\b/g,'view_')
   if(ship)for(const [,n] of kitFields)s=s.replace(new RegExp('\\b'+n+'\\b','g'),'kit_.'+n)
   return s
+}
+/** The app draws barrels, wheels and propellers of a stand one by one, each with a view of its own, and the shadow with that of the sun. */
+const moving=material=>{
+  const of='projectionMatrix*viewMatrix*vec4(vWorld,1.)'
+  if(material.vertexShader.split(of).length!==2)throw Error('The shader of src/shipStage.js has changed, see moving() in scripts/tv-sea.mjs')
+  return {...material,vertexShader:'uniform mat4 uView;'+material.vertexShader.replace(of,'uView*vec4(vWorld,1.)')}
 }
 /** One vertex and one fragment function. given: what a vertex holds, in the order of the packed file; each: what an instance holds. */
 function metal(name,material,given,each=[],{ship=false,flip=false,points=false}={}){
@@ -252,7 +261,14 @@ export async function packSea(out,battles,shaders,models={},measured={}){
     }
     // Steel ships: one model for each class that sails in a battle.
     const steelHull=[[f3,'position'],[f3,'normal'],['float2','uv'],['colour','aColour'],['float','aKind'],['float4','aMount']],steelRope=[[f3,'position'],['colour','aColour']]
-    const own={value:null},steel=M.steelYard(scene,light,1,own,own,shot),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
+    // Flags that the sheet does not have are painted into the model, as in src/shipStage.js and src/smallCraft.js.
+    const painted=new Set(Object.values(models).filter(m=>m.flag==='own').map(m=>m.kind)),near=(kit,c,name)=>{
+      const flag=c.flies||M.plans[name]?.banner?.[0]
+      if(!painted.has(name)||!flag)return
+      const {ensign:[x,y,z=0],flag:h}=M.steelPoints(name)
+      M.craftFittings(kit).banner(flag,[x,y+h/2,z],h)
+    }
+    const own={value:null},steel=M.steelYard(scene,light,1,own,own,shot,{near}),classes=new Set(battles.flatMap(b=>b.sea.ships.map(s=>s.kind)).filter(M.isSteel)),plates={}
     // The register shows more of them than the battles.
     for(const {kind} of Object.values(models))if(kind&&M.isSteel(kind))classes.add(kind)
     // The planes over a battle come from the same yard, with their bombs and torpedoes.
@@ -319,7 +335,7 @@ export async function packSea(out,battles,shaders,models={},measured={}){
 `+plain)
       // The recoil of the models built from plans, what was found of a wreck and the dry inside of its hull are left out in the app.
       const bare=code=>code.replace(/#ifdef (GUNS|FINDS|OPEN)[^]*?#endif\n/g,''),shaded=([vertexShader,fragmentShader],lines='')=>({vertexShader:lines+bare(vertexShader),fragmentShader:bare(fragmentShader)})
-      code+=metal('stand',shaded(stand),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
+      code+=metal('stand',moving(shaded(stand)),corners)+metal('line',shaded(stand,'#define LINES\n'),[[f3,'position'],[f3,'aColour']])
       code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:bare(resin[1])},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)
@@ -369,7 +385,12 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       if(shoal)await writeFile(file+'.shoal',Buffer.from(shoal.data))
       const number=Object.fromEntries(units.map((u,i)=>[u,i])),code=Object.fromEntries(ships.map((s,i)=>[s.code,i])),at=p=>typeof p==='string'?{ship:code[p]}:{x:(p[0]-600)*metres,z:(p[1]-height/2)*metres}
       const oars=c=>{const {kind}=ships[code[c]];return M.isOared(kind)&&M.pointsOf(kind).oars}
+      // What is heard of the nearest ship and aircraft, for PassingSound in TV/MotorSound.swift. Ships that sound alike share one order.
+      const drives=[],heard=m=>{if(!m)return null;const order=JSON.stringify(m),i=drives.indexOf(order);return i<0?drives.push(order)-1:i}
+      const sounds=ships.map((s,i)=>s.kind==='fort'?null:heard(battleDrive(s.kind,units[i][1],{y:data.year,steam:M.isSteel(s.kind),oars:M.isOared(s.kind),length:(M.isSteel(s.kind)?M.steelPoints(s.kind):M.pointsOf(M.formOf(s))).length})))
+      const motors=Object.fromEntries([...new Set((sea.planes||[]).map(p=>p[2].split('*')[0]))].map(kind=>[kind,heard(motorOf('air-'+kind))]).filter(([,i])=>i!==null))
       await writeFile(file+'.sea.json',JSON.stringify({
+        drives,sounds,motors,
         step,start,gale,approach,flight,wind:sea.wind,winds:sea.winds,anchored:!!sea.anchored,...sea.fireArrows&&{fireArrows:true},
         rams:sea.grapples.filter(g=>oars(g[2])&&oars(g[3])).map(([from,to,a,b])=>[from,to,code[a],code[b]]),lanterns:!!sea.lanterns,coast:!!coast,shoal:shoal?[shoal.width,shoal.height]:null,size:[1200*metres,height*metres],
         pace:sea.pace??null,scenes:scenes?.map(s=>({long:s[2]*60,away:(s[6]||'').split(' ').filter(Boolean).map(c=>code[c])})),beams:sea.beams?.map(([from,to,a,b])=>[from,to,code[a],code[b]]),...sea.oil&&{oil:true},...sea.founder&&{founder:sea.founder},...sea.stars&&{stars:sea.stars.map(([from,to,c])=>[from,to,code[c]])},
