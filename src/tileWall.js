@@ -9,8 +9,8 @@ export const century=year=>{
   const n=Math.floor(year/100)+1
   return t(`${n}${n===21?'st':'th'} century`,`${n}. Jahrhundert`)
 }
-/** Sorts items into groups of one key or, where keyOf gives a list, of several. order lists the keys, those of unknown keys are left out. */
-export function grouped(items,keyOf,order){
+/** Sorts items into groups of one key or, where keyOf gives a list, of several. order lists the keys, those of unknown keys are left out. Without it the keys come as they are met. */
+export function grouped(items,keyOf,order=[...new Set(items.flatMap(item=>keyOf(item)))]){
   const groups=new Map(order.map(key=>[key,[]]))
   for(const item of items)for(const key of [keyOf(item)].flat())groups.get(key)?.push(item)
   return [...groups].filter(([,list])=>list.length)
