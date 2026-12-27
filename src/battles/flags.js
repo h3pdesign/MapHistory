@@ -1,7 +1,7 @@
 import * as T from 'three'
 
-// The flags on the tables of the land battles, drawn after the ones that were carried there and simplified: patterns, not the flag of each regiment.
-// What is known and what is not: docs/battles.md, "Flags on the tables".
+// The flags of the land battles, on the tables of the museum and in 3D, drawn after the ones that were carried there and simplified: patterns, not the flag of each regiment.
+// What is known and what is not: docs/battles.md, "Flags of the land battles".
 const red='#b3202a',blue='#1d2f6b',white='#ece7da',gold='#d3a32c',black='#17171a',green='#2c6a41'
 const W=240,H=180
 function pen(c){
@@ -104,6 +104,12 @@ export const eagled=key=>/^empire/.test(key)
 export function cloth(key){
   const canvas=Object.assign(document.createElement('canvas'),{width:W,height:H});cloths[key](pen(canvas.getContext('2d')))
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;return map
+}
+/** All flags of keys on one picture, for the 3D view: cells from the top left, in their order. */
+export function flagSheet(keys){
+  const across=Math.min(4,keys.length),down=Math.ceil(keys.length/across),canvas=Object.assign(document.createElement('canvas'),{width:across*W,height:down*H}),c=canvas.getContext('2d')
+  keys.forEach((key,i)=>{c.save();c.translate(i%across*W,Math.floor(i/across)*H);c.beginPath();c.rect(0,0,W,H);c.clip();cloths[key](pen(c));c.restore()})
+  const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8;return {map,across,down}
 }
 export const known=key=>key===null||key==='signum'||key in cloths
 /** The form of a cloth that hangs from the top of a staff at 0,0 and streams along +x, one high. */
