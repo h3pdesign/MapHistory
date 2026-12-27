@@ -32,7 +32,7 @@ const places=[
 // Geography of Transport Systems, PortEconomics and Marine Insight, with links in docs/historical-maps.md.
 export const cargo=[
   ['t',[-1320,'Uluburun','Uluburun',20,'uluburun'],[-68,'Wreck of Giens','Wrack von Giens',400,'-68 Wreck of La Madrague de Giens'],[100,'Average Roman ship','Römisches Schiff, Mittel',75,'corbita'],
-    [1350,'Cog of Elbing','Kogge von Elbing',200,'bremencog'],[1639,'Fluyt Zeehaen','Fleute Zeehaen',600,'1595 The fluyt, a ship made for freight'],[1866,'Ariel, tea alone','Ariel, nur der Tee',558,'1866 The great tea race'],
+    [1350,'Cog of Elbing','Kogge von Elbing',200,'bremencog'],[1639,'Fluyt Zeehaen','Fleute Zeehaen',600,'fluyt'],[1866,'Ariel, tea alone','Ariel, nur der Tee',558,'ariel1865'],
     [2020,'Sea Maranhao','Sea Maranhao',400000,'2020 400,000 tonnes of ore in one ship']],
   ['TEU',[1956,'Ideal X','Ideal X',58,'ideal-x'],[1966,'Fairland','Fairland',226,'1966 The first containers reach Rotterdam'],[1972,'Largest of 1972','Größtes von 1972',2400],[2006,'Emma Mærsk','Emma Mærsk',12500,'emma-maersk'],[2023,'MSC Irina','MSC Irina',24346,'msc-irina']]
 ]
