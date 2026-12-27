@@ -641,7 +641,7 @@ export async function createScene(host,{pick=()=>{},changed=()=>{},left=()=>{},l
     list.forEach(([m,points],i)=>{
       const curve=new T.CatmullRomCurve3(points),l=line(points,colours[m.g],m===state.mission?3.2:1.5,false,!state.mission||m===state.mission?.75:.22)
       scene.add(l)
-      const model=spacecraft(m.craft)
+      const model=spacecraft(m.craft,false)
       if(model.parts.command&&model.parts.descent){for(const o of [model.parts.command,model.parts.cabin])if(o){o.rotation.x=Math.PI;o.position.y=1.92}}
       scene.add(model.group)
       // Too many craft at once would hide each other. The rest of the lines stay without one.
