@@ -4,6 +4,8 @@ import {BOOT,DIM,GLASS,GUN,HEAT,PALE,SIDE,bar,man} from './parts.js'
 /** Guns of every size from the outlines of the 3D models: layers [height, [[ahead, half breadth], ...]] and the hood of the range-finder. */
 const plain=(l,w,h)=>[[.1,[[l*.46,w*.36],[l*.22,w/2],[-l*.3,w/2],[-l*.54,w*.3]]],[h,[[l*.4,w*.34],[l*.2,w*.46],[-l*.3,w*.46],[-l*.52,w*.28]]]]
 const abreast=[[0],[-.2,.2],[-.29,0,.29],[-.34,-.12,.12,.34]]
+/** Middles of the barrels beside the middle of the turret. A third entry of the outlines gives half their distance where it was measured. */
+const apart=(n,w,own)=>own?.[2]?[-own[2],own[2]]:abreast[Math.min(4,n)-1].map(p=>p*w)
 export const layersOf=(type,dims,own)=>own?own[0]:plain(...dims)
 /** Muzzle of a barrel ahead of the middle of its turret. */
 export const muzzle=d=>d[0]*.42+d[4]
@@ -27,7 +29,7 @@ function light(x,z,s,[l,w,h,n,reach,r]){
 /** From above. turn: bearing in degrees, 0 to the bow. */
 export function gunAbove(x,y,turn,d,own,f=SIDE){
   const [l,w,h,n,reach,r]=d,c=Math.cos(turn*Math.PI/180),k=Math.sin(turn*Math.PI/180),q=(a,b)=>[x+a*c-b*k,y+a*k+b*c],whole=e=>[...e.map(p=>q(p[0],p[1])),...e.map(p=>q(p[0],-p[1])).reverse()]
-  const tubes=abreast[Math.min(4,n)-1].map(p=>p*w)
+  const tubes=apart(n,w,own)
   if(l<3&&!own)return [ring(x,y,Math.max(.4,l*.42),{f:PALE,w:.4}),n>1||l>1?area([q(-l*.4,-w*.4),q(l*.3,-w*.4),q(l*.3,w*.4),q(-l*.4,w*.4)],PALE,{w:.35}):'',tubes.map(p=>line([q(0,p),q(reach*.95,p)],{w:Math.max(.45,r*12),c:GUN}))]
   const layers=layersOf(0,d,own),hood=own?.[1]
   return [tubes.map(p=>barrel((a,b)=>q(a,p),l*.3,muzzle(d),r,0)),hood?[1,-1].map(s=>area([q(hood[0]-hood[2]/2,s*(hood[1]-hood[5]/2)),q(hood[0]+hood[2]/2,s*(hood[1]-hood[5]/2)),q(hood[0]+hood[2]/2,s*(hood[1]+hood[5]/2)),q(hood[0]-hood[2]/2,s*(hood[1]+hood[5]/2))],PALE,{w:.5})):'',
@@ -38,7 +40,7 @@ export function gunFront(y,z,d,own,s=1){
   const [l,w,h,n,reach,r]=d
   if(l<3&&!own)return [box(y-w*.4,z,y+w*.4,z+h*.75,PALE,{w:.4}),abreast[Math.min(4,n)-1].map(p=>bar([y+p*w,z+h*.5],[y+p*w+s*reach*.5,z+h*.5+reach*.6],Math.max(.09,r*2),GUN,{w:.3}))]
   const layers=layersOf(0,d,own).map(([a,e])=>[a,Math.max(...e.map(p=>p[1]))]),hood=own?.[1]
-  return [hood?[1,-1].map(k=>box(y+k*(hood[1]-hood[5]/2),z+hood[3],y+k*(hood[1]+hood[5]/2),z+hood[3]+hood[4],PALE,{w:.5})):'',area([...layers.map(([a,b])=>[y+b,z+a]),...layers.map(([a,b])=>[y-b,z+a]).reverse()],SIDE,{w:.8}),abreast[n-1].map(p=>[ring(y+p*w,z+h*.52,r*1.6,{f:GUN,w:.5}),ring(y+p*w,z+h*.52,r*.8,{f:BOOT,w:.4})])]
+  return [hood?[1,-1].map(k=>box(y+k*(hood[1]-hood[5]/2),z+hood[3],y+k*(hood[1]+hood[5]/2),z+hood[3]+hood[4],PALE,{w:.5})):'',area([...layers.map(([a,b])=>[y+b,z+a]),...layers.map(([a,b])=>[y-b,z+a]).reverse()],SIDE,{w:.8}),apart(n,w,own).map(p=>[ring(y+p,z+h*.52,r*1.6,{f:GUN,w:.5}),ring(y+p,z+h*.52,r*.8,{f:BOOT,w:.4})])]
 }
 
 /* What stands in the rooms, from the side: from, to, floor, ceiling. */
