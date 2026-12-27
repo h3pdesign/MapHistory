@@ -39,7 +39,7 @@ export function woman(x,y,z,layer){
   Y-=.011*step(.81,.965,y)
   if(skin){
     for(const s of [-1,1]){
-      const u=(x-s*.068)/.05,v=(y-1.205)/(y>1.205?.066:.044),f=exp(-u*u*.8-v*v);Z+=.031*f*step(.12,.17,z)*(1-far)
+      const u=(x-s*.07)/.064,v=(y-1.2)/(y>1.2?.1:.056),q=1-u*u-v*v;if(q>0)Z+=.042*(y>1.2?q*(1-.35*v):q**1.45)*step(.12,.17,z)*(1-far)
     }
     // Hips and seat are rounder, the belly is flatter.
     Z-=.01*exp(-(((y-.82)/.07)**2)-((a0-.065)/.05)**2)*step(.03,-.01,z)

@@ -5,11 +5,12 @@ import {language,onLanguage} from './i18n.js'
 import {stands,unpack} from './plans.js'
 import {free,read,write} from './vectorMap.js'
 import {dragMoves,trackpad} from './trackpad.js'
+import {cityTrees} from './cityTrees.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
 import {fieldsOf,readTown} from './cityTown.js'
-import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,boughs,random,rider,tree,wall} from './cityModel.js'
+import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,random,rider,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
 import './cityView.css'
@@ -670,6 +671,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const world=new T.Scene();world.fog=new T.Fog(air,...city.fog||[5500,19000])
   const hemisphere=new T.HemisphereLight('#cfe0f5','#9c8763',1.45),light={...lights(),level_:{value:city.river??0}},lamps=lampsOf(light),pond=!phone&&river&&pondOf(light,city.river)
   world.add(hemisphere,skyOf(light,soil),lamps.group)
+  const woods=cityTrees(renderer,light,phone);world.add(woods.group)
   const sun=new T.DirectionalLight('#ffefd6',3.3),bounce=new T.DirectionalLight,aim=light.toSun.value
   let hour=city.hour??15
   const daylight=()=>shine(light,{hour,latitude:lat0,air,windows:city.windows,sun,bounce,hemisphere,fog:world.fog,reach:city.fog||[5500,19000]})
@@ -1033,7 +1035,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     clearTown()
     if(growing)grow()
     // near: 0 for the distance, 1 for phones, 2 for everything.
-    blocks=[...squares.values()].map(q=>{
+    blocks=[...squares.values()].filter(q=>q.houses.length).map(q=>{
       const make=near=>{
         const part=new Mesh(),births=[],rises_=growing&&climb
         for(const h of q.houses){
@@ -1041,7 +1043,6 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
           drawHouse(part,h,land.at,style,near,undefined,told&&told[h.sure])
           if(rises_&&grown.has(h))births.push([a,part.count,grown.get(h),h.h*1.4+5])
         }
-        for(const t of q.trees)tree(part,...t,near)
         const m=new T.Mesh(geometry(part),births.length?sprouting:plaster)
         if(births.length){bear(m.geometry,births);m.customDepthMaterial=shadow}
         m.castShadow=m.receiveShadow=true;quarters.add(m)
@@ -1049,6 +1050,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       }
       return {...q,make,far:make(0)}
     })
+    woods.set([...squares.values()].flatMap(q=>q.trees))
     const position=shape.attributes.position
     for(let i=0;i<position.count;i++){
       const x=position.getX(i),z=position.getZ(i),edge=Math.min(1,Math.min(x1-Math.abs(x),z1-Math.abs(z))/600)
@@ -1215,7 +1217,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
 
   /* Shadows are drawn again only when the view has moved to another part or scale. */
   let shaded
-  /* The edges of the houses, people and boughs around the place in view, drawn once the view rests. */
+  /* The edges of the houses and the people around the place in view, drawn once the view rests. */
   const edges=new T.Mesh(new T.BufferGeometry(),plaster),crowd=new T.Mesh(new T.BufferGeometry(),plaster)
   let people=[],manner,dressed
   edges.receiveShadow=crowd.castShadow=crowd.receiveShadow=true;world.add(edges,crowd)
@@ -1230,7 +1232,6 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     const began=performance.now(),close=(a,b)=>Math.hypot(a-x,b-z)<reach,lines=new Mesh(),folk=new Mesh()
     for(const h of homes)if(close(h.x,h.z))drawHouse(null,h,land.at,manner,phone?1:2,lines,told&&told[h.sure])
     for(const [a,b,look] of people)if(close(a,b))drawPerson(folk,a,land.at(a,b),b,look,manner)
-    for(const q of blocks)if(Math.hypot(q.x-x,q.z-z)<reach+500)for(const t of q.trees)if(close(t[0],t[1]))boughs(folk,...t)
     for(const [mesh,list] of [[edges,lines],[crowd,folk]]){mesh.geometry.dispose();mesh.geometry=geometry(list);mesh.visible=list.count>0}
     renderer.shadowMap.needsUpdate=true
     performance.measure('dress',{start:began})
@@ -1300,6 +1301,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       pace(now)
       camera.updateMatrixWorld()
       const more=refine()
+      woods.update(camera,canvas.height)
       reflect();renderer.render(world,camera);title()
       if(more)redraw()
     })
@@ -1310,7 +1312,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     if(!pond)return
     const {target}=controls,away=camera.position.distanceTo(target)
     if(coarse||away>2600||camera.position.y<city.river+3||!banks.some(([x,z])=>Math.hypot(x-target.x,z-target.z)<away*1.6))return pond.rest()
-    pond.draw(renderer,world,camera,target)
+    woods.plain(true);pond.draw(renderer,world,camera,target);woods.plain(false)
   }
   let holding=false
   // The direction of the look, clockwise from north.
@@ -1400,7 +1402,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const observer=new ResizeObserver(resize);observer.observe(host)
   // A phone may take the graphics card away while the page is in the background.
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true})
-  canvas.addEventListener('webglcontextrestored',()=>{lost=false;build()})
+  canvas.addEventListener('webglcontextrestored',()=>{lost=false;woods.renew();build()})
   resize()
   // The height from which the ground has as many pixels per metre as the map, and back.
   const reach=2*Math.tan(camera.fov*Math.PI/360),above=(x,z,away,a)=>{
@@ -1432,7 +1434,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       clearTown()
       dropOld()
       for(const m of [stone,rising,sprouting,shadow,plaster,earth,beyond.material])m.dispose()
-      pond?.dispose?.();sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
+      woods.dispose();pond?.dispose?.();sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
       sheet.width=close.width=plot.width=0
     }}
 }

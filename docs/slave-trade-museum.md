@@ -27,4 +27,4 @@ Equiano, Mary Prince, Harriet Jacobs, Frederick Douglass and Dixon Denham were c
 - Thirteen of the seventeen texts on pictures were compared with a museum, archive or study on 27 December 2026, named below the picture (`described` in works.js). The ransom print was compared with its own caption. The other three (caravan, Elmina, the medallion) had only the notes at Wikimedia Commons to compare with. Still general knowledge: where the people freed by the Royal Navy were taken, the losses of the army in Haiti, the share of women in the field gangs.
 - Numbers count those who set out on the last stage. People killed in raids and on the way to the coast are missing everywhere.
 - Slavery within Africa, in Asia east of India and of Native Americans is only touched on.
-- The museum is not in the Apple TV app.
+- The Apple TV app shows the museum too (`scripts/tv-slavetrade.mjs`, `TV/SlaveTradeTV.swift`). It takes the charts from `charts.js` as they are, so a new kind of shape or colour there needs a line in `looks` of that script. Search and the list of all sources are missing there.

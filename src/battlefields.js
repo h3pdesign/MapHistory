@@ -1,13 +1,15 @@
 import {createElement,ArrowLeft} from 'lucide'
-import {onLanguage,languageButton} from './i18n.js'
+import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
 import {closeButton} from './closeDetail.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {battles} from './battles/index.js'
 import {halls,hallOf} from './battleMuseum/halls.js'
+import {fleetsPreview} from './fleetsPreview.js'
 import {battlePage,still} from './battleMuseum/page.js'
 import {button,make,of,plain,t} from './biology/parts.js'
+import './fleetsPreview.css'
 import './battlefields.css'
 
 // The museum of battles: a table model of every battle in halls by period, and a page for each with its table to turn. docs/battles.md tells how.
@@ -58,7 +60,10 @@ export function createBattlefields(leave){
     })
     door=make('section','bfDoor',make('div','',make('h2','',t('Battles on the table','Schlachten auf dem Tisch')),
       make('p','',t(`${battles.length} battles on land and at sea, from Salamis to Leyte, as models with measured hills, tin soldiers and ships. Each opens at the height of the fighting and tells what it cost.`,`${battles.length} Schlachten an Land und auf See, von Salamis bis Leyte, als Modelle mit gemessenen Hügeln, Zinnsoldaten und Schiffen. Jedes beginnt auf dem Höhepunkt der Kämpfe und nennt die Verluste.`))),
-      make('div','bfRow',faces.map(id=>{const b=battles.find(b=>b.id===id);return button('',()=>visit(id),still(b,'eager'),make('span','',of(b.name)))})))
+      make('div','bfRow',faces.map(id=>{const b=battles.find(b=>b.id===id);return button('',()=>visit(id),still(b,'eager'),make('span','',of(b.name)))})),
+      // The way of the fleets to their battles, as a map that moves.
+      make('div','bfFleets',make('h2','',t('How the fleets came there','Wie die Flotten dorthin kamen')),
+        make('p','',t('The squadrons of the Seven Years’ War on their routes, day by day. Choose the hunt for the Bismarck and other voyages there too.','Die Geschwader des Siebenjährigen Krieges auf ihren Wegen, Tag für Tag. Dort finden Sie auch die Jagd auf die Bismarck und andere Fahrten.')),fleetsPreview(t,()=>language)))
     wall.replaceChildren(door,...rooms.map(r=>r.el))
     plan.draw(rooms)
     filter()
