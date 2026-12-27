@@ -118,7 +118,7 @@ function draw(k,ground,p,data){
 }
 
 const near=(x,z)=>[WEST,SOUTH,EAST,NORTH,HOUSE].some(q=>within(turned(q),x,z))||Math.hypot(x-TOWER[0],z-TOWER[1])<5||within([[-10,-2],[4,-9],[14,14],[-4,19]],x,z)||x>2&&x<15&&z>19&&z<27||Math.hypot(x+11.8,z+5.6)<1.5
-export const castle=inValley(town,{river:-3},{
+export const castle=inValley(town,{river:.8},{
   id:'linz',name:['Linz Castle','Burg Linz'],place:['Linz am Rhein, Germany','Linz am Rhein, Deutschland'],spot:[7.27866,50.56605],zero:50,survey:90,office:'rp',park:80,themes:[['g',['History of Germany','Geschichte Deutschlands']]],
   look:{wall:['#e6dcc8',PLASTER],trim:'#c9c3b4',roof:[SLATES,SLATE],finial:0,loose:true,openings:(k,ground,data)=>{for(const b of data)if(b.foot.some(q=>near(...middle(q))))b.skip=true;return []}},
   clear:(x,z)=>near(x,z)||RAIL.slice(1).some((b,i)=>{const a=RAIL[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]),c=((x-a[0])*(b[0]-a[0])+(z-a[1])*(b[1]-a[1]))/l;return c>0&&c<l&&Math.abs((x-a[0])*(b[1]-a[1])-(z-a[1])*(b[0]-a[0]))/l<7})||x>-30&&x<27&&z>-28&&z<36,mini:{view:[[0,12,2],160,28,95],foot:4},
