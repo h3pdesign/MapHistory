@@ -117,6 +117,17 @@ export function eventsAlong(rows,points,[from,to]){
 //   details(id) promise of {stops:[{name,date}],source,credit} of an expedition. follow(id) and open(id) play it
 //               and show it in Discovering the World
 //   region(id)  opens the region of a map, if that is not the one in use
+// The ships of a squadron as words, those of the register as links to their pages there.
+function crewList({count,ships},make){
+  const n=Math.max(count,ships.length),list=make('p')
+  ships.forEach(([name,guns,id],i)=>{
+    const ship=make(id?'a':'span',name+' '+guns)
+    if(id)ship.href='#ships?ship='+id
+    list.append(i?', ':'',ship)
+  })
+  if(ships.length&&n>ships.length)list.append(t(` and ${n-ships.length} more whose names this map does not know`,` und ${n-ships.length} weitere, deren Namen diese Karte nicht kennt`))
+  return [make('div',n===1?t('1 ship, with her guns','1 Schiff, mit Zahl der Geschütze'):t(n+' ships, with their guns',n+' Schiffe, mit Zahl der Geschütze'),'atlasHeading'),...ships.length?[list]:[]]
+}
 export async function routeCard(section,{about,theme},{events,choose,row,details,follow,open,region}){
   const make=(tag,text='',name='')=>Object.assign(document.createElement(tag),{textContent:text,className:name})
   const {names,dates,years,kind,side,campaign,people,text,stops,expedition,points,colour,told}=about
@@ -131,6 +142,7 @@ export async function routeCard(section,{about,theme},{events,choose,row,details
   }
   if(facts.length)section.append(make('p',facts.join(' · ')))
   const halts=make('div','','routeStops'),beside=make('div','','routeEvents'),links=make('div','','tripLinks')
+  if(about.crew)section.append(...crewList(about.crew,make))
   section.append(...expedition?[links,explorer(expedition),halts,beside]:[halts,beside,links])
   const heading=text=>make('div',text,'atlasHeading')
   const link=(words,where,href,run)=>{

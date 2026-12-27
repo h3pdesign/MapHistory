@@ -10,7 +10,7 @@ import {withParts,yearShown} from './plans.js'
 import {cityStages} from './cityStages.js'
 import {dayPlayer} from './dayPlayer.js'
 import {onShipSize,shipChoice,shipControls} from './shipSize.js'
-import {voyageOf} from './voyages.js'
+import {seaWars,voyageOf} from './voyages.js'
 import {stagesOf} from './stages.js'
 import {townCard,townLine,townRecord,townUnder} from './townCard.js'
 import {createElement,Swords,Anchor,Amphora,Landmark,Leaf,Lightbulb,Star,UserRound,Palette,Brush,Compass,Crown,Cog,DraftingCompass,Route,ArrowRight,Play,Pause,Rotate3d,ChevronLeft,ChevronRight,TrainTrack,ScrollText,Rocket,FlaskConical,Moon as MoonIcon,Eye,X} from 'lucide'
@@ -156,7 +156,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     markers.animate({opacity:[0,1]},{duration:900,easing:'ease-in-out'})
   }
   // So does a campaign that plays by day and hour. A map tells which it has once its buttons are there.
-  const days=dayPlayer(dock,{camera})
+  const days=dayPlayer(dock,{camera,wars:seaWars,choose:war=>playVoyage(war)})
   const playable=new Map()
   let awaited=null
   function offerDays(file,run){
@@ -171,6 +171,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     await routes.toMap(true,voyage.area)
     stop()
     closeCard()
+    if(voyage.now)days.return({file:voyage.file,id:voyage.id,now:voyage.now})
     if(area.value===voyage.area&&playable.has(voyage.file))return playable.get(voyage.file)(voyage.id)
     awaited=voyage
     area.value=voyage.area
@@ -1512,9 +1513,9 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     if(place.plan)openPlan(place.plan)
     else camera(...place.points,400)
   }
-  // A campaign that plays by day and hour, at one of its moments. From an earlier moment its ships sail there.
+  // A campaign that plays by day and hour, from its start or at one of its moments. From an earlier moment its ships sail there.
   async function openDays(id,file,voyage,moment){
-    if(days.place()?.id===voyage&&area.value===id)return days.sail(moment)
+    if(moment!==undefined&&days.place()?.id===voyage&&area.value===id)return days.sail(moment)
     if(area.value!==id||search.value){
       search.value=''
       area.value=id
@@ -1522,7 +1523,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     }
     stop()
     closeCard()
-    days.return({file,id:voyage,moment})
+    if(moment!==undefined)days.return({file,id:voyage,moment})
     if(playable.has(file))playable.get(file)(voyage)
     else awaited={file,id:voyage,area:id}
   }

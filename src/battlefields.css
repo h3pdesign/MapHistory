@@ -24,6 +24,9 @@
 .bfDoor>div:first-child{max-width:720px;margin:auto;padding:36px 24px 6px;text-align:center}
 #battlefields .bfDoor h2{display:block;height:auto;margin:0 0 12px;font:normal 44px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
 .bfDoor p{margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.bfFleets{max-width:1100px;margin:auto;padding:30px 24px 36px;text-align:center}
+#battlefields .bfDoor .bfFleets h2{font-size:27px;letter-spacing:-.3px}
+.bfFleets .fleetsPreview{margin-top:16px;border-radius:10px;text-align:left}
 .bfRow{display:flex;justify-content:center;align-items:end;gap:6px 26px;padding:18px 20px 0;background:linear-gradient(#0000 calc(100% - 46px),#f1eadc 0 calc(100% - 38px),#c9bfa9 0 calc(100% - 34px),#e3dac6 0)}
 #battlefields .bfRow button{flex:0 1 300px;min-width:0;flex-direction:column;justify-content:end;gap:0;height:auto;padding:0;border-radius:2px;color:#2f261c;background:none}
 .bfRow img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px #0007);transition:transform .25s}

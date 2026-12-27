@@ -877,6 +877,39 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(fight.exists)
         snapshot("A battle of 1813")
     }
+    /// The museum of the slave trade: from a hall to a chart whose numbers are told one by one, and the routes on the globe.
+    func testSlaveTrade() {
+        var app=launch("museum/slavetrade")
+        XCTAssertTrue(app.buttons["hall 1"].waitForExistence(timeout:20))
+        let exhibit=app.buttons["exhibit yardstick"]
+        for _ in 0..<6 where !(exhibit.exists && exhibit.hasFocus) {remote.press(.down);usleep(600_000)}
+        XCTAssertTrue(exhibit.hasFocus)
+        snapshot("The first hall")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["pieceName"].waitForExistence(timeout:10))
+        focus(app.buttons["nextPiece"],.up,in:app)
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(app.staticTexts["pieceName"].label,"How many people?")
+        // From the row above the text, left leads to the chart.
+        for _ in 0..<2 {remote.press(.left);sleep(1)}
+        XCTAssertTrue(app.buttons["markNext"].hasFocus)
+        remote.press(.select);sleep(1)
+        XCTAssertTrue(app.staticTexts["markTold"].label.contains("12.5 million"),app.staticTexts["markTold"].label)
+        remote.press(.select);sleep(1)
+        XCTAssertTrue(app.staticTexts["markTold"].label.contains("Sahara"),app.staticTexts["markTold"].label)
+        snapshot("A number told")
+        remote.press(.menu);sleep(2)
+        XCTAssertTrue(app.buttons["hall 1"].exists)
+        app=launch("slavetrade/flows")
+        XCTAssertTrue(app.buttons["side islamic"].waitForExistence(timeout:20))
+        focus(app.buttons["side all"],.left,in:app)
+        focus(app.buttons["side islamic"],.right,in:app)
+        remote.press(.select);sleep(2)
+        remote.press(.down);sleep(1)
+        remote.press(.select);sleep(1)
+        XCTAssertTrue(app.staticTexts["markTold"].label.contains("Timbuktu"),app.staticTexts["markTold"].label)
+        snapshot("A route told")
+    }
     func testNapoleon() {
         var app=launch("museum/napoleon")
         let picture=app.buttons["exhibit letizia"].firstMatch,name=app.staticTexts["pieceName"].firstMatch
