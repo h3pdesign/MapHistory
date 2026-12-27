@@ -14,7 +14,7 @@ const stone='#e9e3d7'
 // Each piece: what it is, where its middle stands, the height in the picture at which it stands, its own height, and the width of its plinth, whose
 // middle is foot where an arm reaches out to one side. In a room with a
 // table all pieces stand on that instead.
-// kind and id name a model, view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
+// kind and id name a model, animal one of the museum of biology, view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
 const rooms={
   science:{wall:['#2f5a68','#12262f'],floor:['#3c4a4e','#141c20'],plinth:stone,light:'#ffe9c4',table:true,pieces:[
     {kind:'invention',id:'telescope',view:[-30,7,1],x:345,top:808,high:560},
@@ -32,6 +32,10 @@ const rooms={
     {habit:{habit:'#3b3633',over:'#312d2a',hood:'#3b3633',hair:'#4b3020'},view:[62,5,1],x:345,top:806,high:590},
     {habit:{habit:'#e6dfd0',over:'#2f2b29',veil:'#2f2b29',wimple:'#f3efe7',hair:'#8a6a50',seed:2},view:[90,5,1],x:800,top:824,high:620},
     {habit:{habit:'#6e4c31',hood:'#6e4c31',girdle:'#e6dcc4',beard:true,hair:'#5a3d26',seed:3},view:[118,5,1],x:1255,top:806,high:590}]},
+  biology:{wall:['#4c7a45','#1b3420'],floor:['#5f5a3c','#201d11'],plinth:stone,light:'#fff3cf',table:true,pieces:[
+    {animal:'dodo',view:[28,6,1],x:300,top:806,high:330},
+    {animal:'mammoth',view:[30,6,1],x:800,top:828,high:560},
+    {animal:'stegosaurus',view:[-32,8,1],x:1290,top:806,high:250}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
     {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
@@ -51,11 +55,11 @@ async function open(){
 /** A model cut out along its edges, with its stand. */
 async function draw(piece){
   const page=await open(),ship=piece.kind==='ship'&&ships[piece.id],spec=ship&&(ship.model||classes[ship.as].model)
-  const url=await page.evaluate(async({piece:{kind,id,year,habit,view},spec})=>{
+  const url=await page.evaluate(async({piece:{kind,id,year,habit,animal,view},spec})=>{
     const host=document.querySelector('#host'),W=1800,H=1200,{shipStage}=await import('/src/shipStage.js'),{planeStage}=await import('/src/planeStage.js')
     const build={invention:async()=>(await import('/src/inventions/index.js')).buildInvention(id),train:async()=>(await import('/src/trains/build.js')).buildTrain(id),plane:async()=>(await import('/src/earlyPlaneModel.js')).buildEarlyPlane(id)}[kind]
-    const model=habit?(await import('/scripts/museumCovers/habits.js')).buildHabit(habit):build&&await build()
-    const stage=spec?shipStage(host,spec,{still:true,year}):planeStage(host,model,{still:true,year})
+    const model=habit?(await import('/scripts/museumCovers/habits.js')).buildHabit(habit):build&&await build(),beast=animal&&(await import('/src/biology/animalStage.js')).animalStage(host,{id:animal,still:true,ground:false})
+    const stage=beast?{canvas:beast.canvas,view(angle,height){beast.view(angle,height);beast.paint(.7)},dispose:beast.dispose}:spec?shipStage(host,spec,{still:true,year}):planeStage(host,model,{still:true,year})
     await new Promise(done=>setTimeout(done,300))
     stage.view(...view)
     await new Promise(done=>setTimeout(done,900))
