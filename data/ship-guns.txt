@@ -280,6 +280,26 @@ skuldelev3 | Norse coastal trader | Küstenfrachter der Nordleute
 skuldelev5 | Small longship, a Norse warship | Kleines Langschiff, ein Kriegsschiff der Nordleute
 skuldelev6 | Norse fishing boat | Fischerboot der Nordleute
 roskilde6 | Great longship, a Norse warship | Großes Langschiff, ein Kriegsschiff der Nordleute
+khufu | Royal ship of the Old Kingdom | Königsschiff des Alten Reichs
+uluburun | Merchant ship of the Bronze Age | Handelsschiff der Bronzezeit
+kyrenia | Greek merchant ship | Griechisches Handelsschiff
+mora | Norman longship | Normannisches Langschiff
+bremencog | Cog, a Hanseatic cargo ship | Kogge, ein Frachtschiff der Hanse
+gracedieu | Great ship of the king | Großes Schiff des Königs
+gribshunden | Carrack, flagship of the king | Karacke, Flaggschiff des Königs
+greatharry | Carrack, a great warship | Karacke, ein großes Kriegsschiff
+adler | Galleon | Galeone
+duyfken | Jacht, a small fast ship | Jacht, ein kleines schnelles Schiff
+mayflower | English merchant ship | Englisches Handelsschiff
+batavia | Dutch East Indiaman | Niederländischer Ostindienfahrer
+gotheborg | Swedish East Indiaman | Schwedischer Ostindienfahrer
+america1851 | Racing schooner | Rennschoner
+flyingcloud | Clipper | Klipper
+cuttysark | Tea clipper | Teeklipper
+preussen | Five-masted full-rigged ship | Fünfmastvollschiff
+peking | Four-masted bark | Viermastbark
+gorchfock | Training ship, a three-masted bark | Schulschiff, eine Dreimastbark
+bluenose | Fishing and racing schooner | Fischerei- und Rennschoner
 
 # Ships of the journeys
 egyptian | Seagoing ship of ancient Egypt | Seeschiff des alten Ägypten
