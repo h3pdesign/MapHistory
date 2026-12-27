@@ -16,7 +16,9 @@ C||1732||~|13.5||poly:13.7350,51.0615 13.7355,51.0590 13.7400,51.0572 13.7480,51
 x|0|1894|||Dresden Academy of Fine Arts|Hochschule für Bildende Künste Dresden|at:13.74348,51.05282,3000
 x|2|1897|||Sekundogenitur||osm:Sekundogenitur
 b|2|1740|1900|~|Brühl Palace|Brühlsches Palais|rect:13.73985,51.05315,58,20,104
-f|1|1740||~|Walls of Brühl’s Terrace|Mauern der Brühlschen Terrasse|poly:13.73905,51.05350 13.73978,51.05363 13.74178,51.05334 13.74338,51.05326 13.74344,51.05349 13.74532,51.05388 13.74548,51.05345 13.74505,51.05275 13.74440,51.05275 13.74330,51.05283 13.74060,51.05318 13.73935,51.05332
+x|2|1814|||Stairs of Brühl’s Terrace|Treppe der Brühlschen Terrasse|rect:13.73912,51.05341,20,20,60
+x|3|1900|1907|~|Building site of the Diet|Bauplatz des Ständehauses|poly:13.73890,51.05330 13.73935,51.05332 13.74040,51.05318 13.74030,51.05275 13.73885,51.05290
+f|1|1740||~|Walls of Brühl’s Terrace|Mauern der Brühlschen Terrasse|poly:13.73915,51.05352 13.73978,51.05363 13.74178,51.05334 13.74338,51.05326 13.74344,51.05349 13.74532,51.05388 13.74548,51.05345 13.74505,51.05275 13.74440,51.05275 13.74330,51.05283 13.74060,51.05318 13.73928,51.05338
 x|2|1842|||Belvedere||rect:13.74500,51.05325,30,18,110
 t|1|1840|1938|~|Old Synagogue Dresden|Alte Synagoge Dresden|rect:13.74680,51.05215,30,24,100
 t|1|1878|1954|~|St John’s Church|Johanneskirche|rect:13.75720,51.04970,52,24,95
@@ -35,6 +37,7 @@ x|2|1885|||Luther Monument|Lutherdenkmal|circle:13.74107,51.05156,6
 x|2|1880|1946|~|Germania (victory monument)|Germania (Siegesdenkmal)|circle:13.73788,51.04969,8
 x|3|1755|1950|~|Narrenhäusel||rect:13.74130,51.05705,15,12,20
 x|2|1833|||Schinkelwache (Altstadt Guard House)|Schinkelwache (Altstädter Wache)|rect:13.73577,51.05318,16,37,131
+x|1|1535|||George Gate (Georgenbau)|Georgentor (Georgenbau)|rect:13.73798,51.05302,31,23,23.7
 s|2|1873|1950|~|Albert-Theater||rect:13.74800,51.06300,62,36,60
 s|2|1755|1841|~|Moretti’s theatre|Morettisches Opernhaus|rect:13.73610,51.05425,40,20,60
 x|2|1912|1945|~|ReKa|Residenz-Kaufhaus|rect:13.73730,51.04640,60,42,5

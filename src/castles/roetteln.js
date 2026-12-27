@@ -1,7 +1,6 @@
 import {inValley} from './valley.js'
 import town from './towns/roetteln.js'
-import {builder} from './upper.js'
-import {battler} from './battlements.js'
+import {broken,builder} from './upper.js'
 import {ASHLAR,PAVING,PLAIN,PLASTER,RUBBLE,SLATE,TILES,WOOD,within} from './kit.js'
 
 // Rötteln Castle above Lörrach. Walls and their broken tops after the laser survey and aerial pictures of Baden-Württemberg, openings by hand after photographs.
@@ -10,13 +9,9 @@ const STONE='#a29478',RED='#8b7468',FRAME='#a05c4c',WHITE='#d6ccb6',TILE='#7a4c3
 const mid=r=>[0,1].map(i=>r.reduce((a,p)=>a+p[i],0)/r.length)
 function more(k,ground,p){
   const T=builder(k,ground,{stone:STONE,roof:TILE,white:WHITE,trim:'#b9a888',timber:OAK,shutter:['#6d4a38','#6d4a38']}),{m,R,u:use,item,P,wall,house,pane,loose,block,F,spot,sides,arc}=T
-  const {ruin,lump}=battler(k,m,R,{stone:STONE,ground}),rub={ink:STONE,kind:RUBBLE},hole=(f,u,y,w,h,back='dark',deep=.6,kind='rect')=>[f.at(u),y,kind,w,h,deep,back]
+  const {ruin,lump}=T.B,rub={ink:STONE,kind:RUBBLE},hole=(f,u,y,w,h,back='dark',deep=.6,kind='rect')=>[f.at(u),y,kind,w,h,deep,back]
   const solid=(ring,y0,y,ops=[],own=rub)=>use(own,()=>k.solid(ring,y0,y,{openings:ops}))
-  /** What still stands above a broken wall: pieces [part, from, to, height]. */
-  const teeth=(path,list,thick,ink=STONE)=>use({ink,kind:RUBBLE},()=>{for(const [i,a,b,h] of list){const f=F(path[i],path[i+1]),y=u=>path[i][2]+(path[i+1][2]-path[i][2])*u/f.long;lump(f,a,b,Math.min(y(a),y(b))-.6,y((a+b)/2)+h,0,-thick)}})
-  /** A frame of red sandstone around an opening of a wall, on both sides of it. */
-  const framed=(a,b,u,y,w,h,thick,{bars=0,cross=0}={})=>loose(FRAME,PLAIN,()=>{const f=F(a,b),L=f.long,both=(p,q,y0,y1,out)=>{block(f,p,q,y0,y1,out);block(F(b,a),L-q,L-p,y0,y1,thick+out,thick)};for(const s of [-1,1])both(u+s*(w/2+.1)-.1,u+s*(w/2+.1)+.1,y-.15,y+h+.15,.05);both(u-w/2-.2,u+w/2+.2,y+h,y+h+.2,.06);both(u-w/2-.25,u+w/2+.25,y-.2,y,.09);for(let i=1;i<=bars;i++)block(f,u-w/2+w*i/(bars+1)-.06,u-w/2+w*i/(bars+1)+.06,y,y+h,-thick*.4,-thick*.4-.12);if(cross)block(f,u-w/2,u+w/2,y+h*.62-.06,y+h*.62+.06,-thick*.4,-thick*.4-.12)})
-  const flag=(x,z,y,h,turn)=>{loose('#e6e4dc',PLAIN,()=>k.cone(x,z,.09,.05,y,y+h,8));const c=Math.cos(turn/57.3),s=Math.sin(turn/57.3);for(const [i,ink] of ['#e58a1c','#c8262b','#e58a1c'].entries())loose(ink,PLAIN,()=>{const q=(t,v)=>[x+c*t+s*Math.sin(t*2.4)*.16,y+h-.2-i*.42-v*.42-t*.16,z+s*t-c*Math.sin(t*2.4)*.16];for(let j=0;j<5;j++){const a=j*.5,b=a+.5;k.quad(q(a,1),q(b,1),q(b,0),q(a,0));k.quad(q(b,1),q(a,1),q(a,0),q(b,0))}})}
+  const {teeth,framed}=broken(T,{frame:FRAME,ink:STONE}),flag=(x,z,y,h,turn)=>T.flags(x,z,y,h,['#e58a1c','#c8262b','#e58a1c'],turn,2.4,1.25)
 
   item(['Green Tower','Grüner Turm'],['The keep of the oldest castle stands turned with one corner towards the ridge in the north, where an attack was to be feared. It is built of large red blocks and can be climbed.','Der Bergfried der ältesten Burg kehrt eine Ecke dem Bergrücken im Norden zu, von wo ein Angriff zu fürchten war. Er besteht aus großen roten Quadern und kann bestiegen werden.'],()=>{
     const r=[[2.9,-68.4],[8.7,-62.6],[14.4,-68.4],[8.8,-74]],f=sides(r),own={ink:RED,kind:ASHLAR}
