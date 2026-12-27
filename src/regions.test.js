@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {existsSync} from 'node:fs'
 import {readFile} from 'node:fs/promises'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
-import {sights,stories} from './regionStories.js'
+import {rooms,shapes,sights,stories} from './regionStories.js'
 import {readDEM} from './geo.js'
 
 const de=JSON.parse(await readFile(new URL('./de.json',import.meta.url)))
@@ -28,5 +28,16 @@ test('every landscape has terrain, a picture of today and sights inside it',asyn
     const data=await readFile(file(terrainFile(r)))
     const {bounds:[w,s,e,n]}=await readDEM(data.buffer.slice(data.byteOffset,data.byteOffset+data.length))
     for(const [name,[lon,lat]] of sights[r.id]||[])assert.ok(lon>w&&lon<e&&lat>s&&lat<n,name[0])
+  }
+})
+
+test('every landscape has a hall, and the frames have the shape of their pictures',async()=>{
+  for(const r of regions){
+    assert.ok(/^#[0-9a-f]{6}$/.test(rooms[r.id]?.[0])&&rooms[r.id].length===3,r.id)
+    for(const m of r.maps){
+      const data=await readFile(file(smallFile(m))),at=data.indexOf('ispe')+8
+      const shape=data.readUInt32BE(at)/data.readUInt32BE(at+4)
+      assert.ok(Math.abs(shape-(shapes[m.id]||shapes[r.id]))<.02,m.id+' '+shape)
+    }
   }
 })

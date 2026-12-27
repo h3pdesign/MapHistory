@@ -186,9 +186,12 @@ def save(name, picture, quality):
     whole = picture.shape[2] == 3 or picture[..., 3].min() == 255
     image = Image.fromarray(picture[..., :3] if whole else picture)
     image.save(path, quality=quality, speed=4)
-    small = image.copy()
-    small.thumbnail((360, 360))
-    small.save(OUT / f'{name}-s.avif', quality=55, speed=4)
+    if not name.endswith('today'):
+        # For the lists and the frames in the museum, without empty margins. Their shapes are in src/regionStories.js.
+        small = image if whole else image.crop(image.getchannel('A').point(lambda v: 255 * (v > 128)).getbbox())
+        small = small.copy()
+        small.thumbnail((680, 680))
+        small.save(OUT / f'{name}-s.avif', quality=48, speed=4)
     print(f'{name} {image.size} {path.stat().st_size / 1e6:.2f} MB')
 
 

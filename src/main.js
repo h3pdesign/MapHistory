@@ -662,7 +662,7 @@ async function arrive({map:id,compare,play,all}){
   if(sheet&&sheet.id!==map?.id)showMap(await presetMap(sheet,d.bounds))
   if(play)mapTimes.play()
   else if(compare)await mapTimes.compare(compare==='today'?compare:sheetOf(d,compare)?.id||'today')
-  if(all)mapTimes.gallery()
+  if(all)await mapTimes.gallery()
 }
 // The second picture on the terrain: 'today' or another sheet of the region. False when something newer was asked for.
 async function second(id){
@@ -715,7 +715,7 @@ function changeRegion(action) {
 }
 $('region').onclick=()=>{
   modal('Region')
-  choice(Images,'All old maps',regions.reduce((n,r)=>n+r.maps.length,0)+' '+t('maps')+' · '+t('sort by age, landscape or maker'),()=>mapTimes?.gallery())
+  choice(Images,'All old maps',regions.reduce((n,r)=>n+r.maps.length,0)+' '+t('maps')+' · '+t('halls by landscape, age or maker'),()=>mapTimes?.gallery())
   regions.forEach(r=>choice('./'+smallFile(r.maps[0]),r.name,t(r.country)+' · '+r.maps.map(m=>t(m.year)).join(', '),()=>r.id===d?.id?view.reset():changeRegion(()=>preset(r)),r.id===d?.id))
   if(native)choice(BookOpenText,'Research questions','Social hierarchy in the Neolithic · Tests and results',()=>go('questions'))
   choice(Plus,'Import region','Open a local elevation GeoTIFF',()=>file('dem'))
@@ -729,7 +729,7 @@ $('mapSelect').onclick=()=>{
   if(!d)return
   modal('Historic map')
   for(const m of d.maps) choice(m.id?'./'+smallFile(m):m===map?Check:Map,m.name,t(m.year||'Imported overlay')+(m.partial?' · '+t('Partial coverage'):'')+(m.id==='city1670'?' · '+t('Approximate illustration'):''),async()=>showMap(m.id?await presetMap(m,d.bounds):m),!!m.id&&m.id===map?.id)
-  choice(Images,'All old maps','Every landscape · sort by age, landscape or maker',()=>mapTimes?.gallery())
+  choice(Images,'All old maps','Every landscape · halls by landscape, age or maker',()=>mapTimes?.gallery())
   if(map)choice(Maximize,'Inspect current map','Scroll or pinch to zoom · Double-click for detail',inspect)
   if(d.id==='aarhus')choice(Globe,'Find regional sheets','Danish survey maps · External archives',()=>modal('Regional surveys of Aarhus',`
     <p><a href="https://historiskekort.dataforsyningen.dk/kort?geometri=POINT(10.179%2056.1515)" target="_blank" rel="noopener">Search Historiske Kort around Aarhus ↗︎</a></p>

@@ -46,3 +46,20 @@ export const sights={
   paris:[[['Île de la Cité','Île de la Cité'],[2.3469,48.8549],5],[['Montmartre','Montmartre'],[2.3431,48.8867],5],[['Bois de Boulogne','Bois de Boulogne'],[2.2495,48.8624],3.5]],
   rugen:[[['Cape Arkona','Kap Arkona'],[13.432,54.679],4],[['King’s Chair','Königsstuhl'],[13.662,54.573],4]]
 }
+// Every landscape has a hall: colour of its wall, and what the visitor reads at the door.
+export const rooms={
+  aarhus:['#4d6a63','The land around the bay, drawn for a county, for the waterworks and for an army.','Das Land um die Bucht, gezeichnet für ein Amt, für das Wasserwerk und für eine Armee.'],
+  city:['#8a4a3f','One town on six maps, from a view of 1670 to a guide for tourists.','Eine Stadt auf sechs Karten, von einer Ansicht von 1670 bis zum Plan für Touristen.'],
+  bryrup:['#6d6a45','Lakes and moor in the middle of Jutland, half a century apart.','Seen und Moor in der Mitte Jütlands, im Abstand eines halben Jahrhunderts.'],
+  rugen:['#3f6279','Germany’s largest island, before and after the seaside resorts.','Deutschlands größte Insel, vor und nach den Seebädern.'],
+  canyon:['#8f5236','Three surveys of the same gorge. Each one saw more than the last.','Drei Vermessungen derselben Schlucht. Jede sah mehr als die vorige.'],
+  helens:['#4b5563','A mountain before and after 18 May 1980.','Ein Berg vor und nach dem 18. Mai 1980.'],
+  francisco:['#35606b','A harbour town that grew, burned down and was built again.','Eine Hafenstadt, die wuchs, abbrannte und neu entstand.'],
+  newyork:['#5a4a63','From a town at the tip of the island to a city of piers.','Von einem Ort an der Inselspitze zu einer Stadt der Piers.'],
+  montblanc:['#4f6d84','The highest mountain of the Alps and its shrinking glaciers.','Der höchste Berg der Alpen und seine schrumpfenden Gletscher.'],
+  saintmichel:['#6f6350','An abbey between land and sea, and the ways to reach it.','Ein Kloster zwischen Land und Meer, und die Wege dorthin.'],
+  paris:['#7a3f4b','A city that swallowed the villages around it.','Eine Stadt, die ihre Nachbardörfer aufnahm.']
+}
+// Width to height of the small pictures, so that nothing moves while they load. Sheets that cover only a part have their own.
+export const shapes={aarhus:1.32,city:1.32,bryrup:1.31,rugen:.83,canyon:.81,helens:.71,francisco:.93,newyork:.92,montblanc:.74,saintmichel:1.19,paris:1.45,
+  aarhus1922:1.1,'newyork/1775':.74,'newyork/1897':.56}

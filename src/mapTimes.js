@@ -1,13 +1,11 @@
 import {createElement,Columns2,Pause,Play} from 'lucide'
 import './mapTimes.css'
 import {language,onLanguage,t} from './i18n.js'
-import {byAge,regions,smallFile} from './regions.js'
+import {byAge} from './regions.js'
 
 const $=id=>document.getElementById(id)
 const escape=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
 const later=ms=>new Promise(done=>setTimeout(done,ms))
-const kinds=[['','All landscapes'],['mountain','Mountains'],['city','Cities'],['coast','Coasts and islands'],['country','Countryside']]
-const orders=[['old','Oldest first'],['new','Newest first'],['place','By landscape'],['maker','By maker']]
 
 /** Ways of looking at the old maps: a line between two pictures, the journey through the years, all maps in one list, and what each one tells. */
 export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,panel,run,notice,region,map,away,layer,open}){
@@ -188,31 +186,11 @@ export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,p
     box.replaceChildren(words,by,row)
   }
 
-  let kind='',order='old'
-  function gallery(){
-    modal('All old maps','<div class="mapFilters"><select aria-label="Landscapes"></select><select aria-label="Order"></select><span role="status"></span></div><ul class="mapList"></ul>')
+  async function gallery(){
+    const {mapHalls}=await import('./mapHalls.js')
+    modal('All old maps')
     dialog.classList.add('oldMaps')
-    const [byKind,byOrder]=dialog.querySelectorAll('.mapFilters select'),list=dialog.querySelector('.mapList')
-    byKind.replaceChildren(...kinds.map(([id,name])=>new Option(t(name),id,false,id===kind)))
-    byOrder.replaceChildren(...orders.map(([id,name])=>new Option(t(name),id,false,id===order)))
-    const all=regions.flatMap(r=>r.maps.map(m=>({r,m})))
-    const draw=()=>{
-      kind=byKind.value
-      order=byOrder.value
-      const name=(a,b)=>a.localeCompare(b,language)
-      const rows=all.filter(({r})=>!kind||r.kind===kind).sort((a,b)=>({new:()=>b.m.made-a.m.made,place:()=>name(t(a.r.name),t(b.r.name)),maker:()=>name(t(a.m.maker),t(b.m.maker))}[order]?.()||byAge(a.m,b.m)))
-      dialog.querySelector('.mapFilters span').textContent=rows.length+' '+t('maps')
-      list.replaceChildren(...rows.map(({r,m})=>{
-        const li=document.createElement('li'),b=document.createElement('button')
-        b.innerHTML=`<img src="./${smallFile(m)}" alt="" loading="lazy" decoding="async"><b>${escape(t(m.year))}</b><strong>${escape(t(r.name))}</strong><span>${escape(t(m.name))}</span><small>${escape(t(m.maker))}</small>`
-        if(m.id===map()?.id)b.setAttribute('aria-current','true')
-        b.onclick=()=>{dialog.close();run(()=>open(r,m))}
-        li.append(b)
-        return li
-      }))
-    }
-    byKind.onchange=byOrder.onchange=draw
-    draw()
+    mapHalls($('contents'),{current:map()?.id,open:(r,m)=>{dialog.close();run(()=>open(r,m))}})
   }
 
   // A new sheet or landscape is shown.
