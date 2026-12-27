@@ -1,1 +1,372 @@
 # Dated histories: United States. Format as in data/ship-history.txt. Its sources may be used here.
+
+@american-usni https://news.usni.org/2014/08/18/sunk-sold-scraped-saved-fate-americas-aircraft-carriers USNI News, The fate of America’s aircraft carriers
+
+= oregon d5
+1893-10-26 | @launch Union Iron Works, San Francisco
+1896-07-15 | @commission
+1898-03-19 | Leaves San Francisco for the war in the Atlantic | Verlässt San Francisco für den Krieg im Atlantik
+1898-07-03 | In the battle of Santiago | In der Seeschlacht vor Santiago
+
+= utah d7
+1909-12-23 | @launch New York Shipbuilding, Camden
+1911-08-31 | @commission
+1931 | Becomes a target ship, steered by radio | Wird zum Zielschiff, das über Funk gesteuert wird
+1941-12-07 | Capsizes at Pearl Harbor after torpedo hits | Kentert in Pearl Harbor nach Torpedotreffern
+
+= arkansas d1
+1911-01-14 | @launch New York Shipbuilding, Camden
+1912-09-17 | @commission
+1918-07 | Joins the British Grand Fleet at Rosyth | Stößt in Rosyth zur britischen Grand Fleet
+1944-06-06 | Fires on Omaha Beach | Beschießt Omaha Beach
+1945 | @stars 4
+1946-07-25 | Sunk by the second atomic bomb at Bikini | Durch die zweite Atombombe vor Bikini versenkt
+
+= new-york d5
+1912-10-30 | @launch New York Navy Yard
+1914-04-15 | @commission
+1917-12-07 | Joins the British Grand Fleet at Scapa Flow | Stößt in Scapa Flow zur britischen Grand Fleet
+1945 | @stars 3
+1946-08-29 | @paid
+1948-07-08 | Sunk as a target | Als Zielschiff versenkt
+
+= new-mexico d5
+1917-04-23 | @launch New York Navy Yard
+1918-05-20 | @commission
+1945-01-06 | A kamikaze strikes her bridge in the Gulf of Lingayen | Im Golf von Lingayen trifft ein Kamikaze ihre Brücke
+1945 | @stars 6
+1946-07-19 | @paid
+
+= idaho d3
+1917-06-30 | @launch New York Shipbuilding, Camden
+1919-03-24 | @commission
+1945 | @stars 7
+1946-07-03 | @paid
+
+= wisconsin d8
+1943-12-07 | @launch Philadelphia Navy Yard
+1944-04-16 | @commission
+1945 | @stars 5
+
+= langley-1922 d4
+1912-08-24 | Launched as the collier Jupiter, Mare Island Navy Yard | Stapellauf als Kohlentransporter Jupiter, Marinewerft Mare Island
+1913-04-07 | @commission
+1922-03-20 | Commissioned as the first American aircraft carrier | Als erster amerikanischer Flugzeugträger in Dienst gestellt
+1922-10-17 | The first aircraft takes off from her deck | Das erste Flugzeug startet von ihrem Deck
+1942-02-27 | Bombed south of Java and sunk by her escort | Südlich von Java von Bomben getroffen und vom Begleitschutz versenkt
+
+= ranger d6
+1933-02-25 | @launch Newport News Shipbuilding
+1934-06-04 | @commission
+1942-11-08 | Covers the landing in Morocco | Deckt die Landung in Marokko
+1943-10-04 | Strikes German ships off Bodø | Greift vor Bodø deutsche Schiffe an
+1945 | @stars 2
+1946-10-18 | @paid
+
+= wasp d8
+1939-04-04 | @launch Bethlehem Shipbuilding, Quincy
+1940-04-25 | @commission
+1942-04-20 | Flies off Spitfires for Malta | Startet Spitfires nach Malta
+1942-05-09 | Spitfires for Malta a second time | Zum zweiten Mal Spitfires für Malta
+1942-08-07 | Covers the landing on Guadalcanal | Deckt die Landung auf Guadalcanal
+1942-09-15 | Torpedoed by I 19 | Von I 19 torpediert
+1945 | @stars 2
+
+= yorktown-1943 d8
+1943-01-21 | @launch Newport News Shipbuilding
+1943-04-15 | @commission
+1945 | @stars 11
+1968-12-27 | Takes the crew of Apollo 8 on board | Nimmt die Besatzung von Apollo 8 an Bord
+1970-06-27 | @paid | american-cvs
+1975-10-13 | Opens as a museum | Wird als Museum eröffnet | american-cvs
+
+= intrepid d3
+1943-04-26 | @launch Newport News Shipbuilding
+1943-08-16 | @commission
+1944-02-17 | Hit by an aerial torpedo off Truk | Vor Truk von einem Lufttorpedo getroffen
+1944-10-30 | Hit by a kamikaze off Luzon | Vor Luzon von einem Kamikaze getroffen
+1944-11-25 | Hit by two kamikazes within minutes | Binnen Minuten von zwei Kamikazes getroffen
+1974-03-15 | @paid | american-cvs
+1982 | Opens as a museum in New York | Wird als Museum in New York eröffnet | american-cvs
+
+= hornet d3
+1943-08-30 | @launch Newport News Shipbuilding
+1943-11-29 | @commission
+1945 | @stars 7
+1969-07-24 | Takes the crew of Apollo 11 on board | Nimmt die Besatzung von Apollo 11 an Bord
+1998 | Becomes a museum at Alameda | Wird Museum in Alameda | american-cvs
+
+= franklin-1944 d2
+1943-10-14 | @launch Newport News Shipbuilding
+1944-01-31 | @commission
+1944-10-30 | Hit by a kamikaze off Samar | Vor Samar von einem Kamikaze getroffen
+1945-03-19 | Burns after two bomb hits off Japan | Brennt nach zwei Bombentreffern vor Japan
+1945 | @stars 4
+1947-02-17 | @paid
+
+= ticonderoga-1944 d7
+1944 | @launch Newport News Shipbuilding
+1944-05-08 | @commission
+1945-01-21 | Hit by two kamikazes off Formosa | Vor Formosa von zwei Kamikazes getroffen
+1945 | @stars 5
+1973-09-01 | @paid
+1973-11-16 | @struck
+
+= bunker-hill d1
+1942-12-07 | @launch Bethlehem Steel, Quincy
+1943-05-24 | @commission
+1945-05-11 | Hit by two kamikazes off Okinawa | Vor Okinawa von zwei Kamikazes getroffen
+1945 | @stars 11
+1947-01-09 | @paid
+
+= midway d4
+1945-03-20 | @launch Newport News Shipbuilding
+1945-09-10 | @commission
+1992-04-11 | @paid | american-cvs
+2004 | Opens as a museum in San Diego | Wird als Museum in San Diego eröffnet | american-usni
+
+= long-island d4
+1940-01-11 | @launch Sun Shipbuilding, Chester
+1941-06-02 | @commission
+1942-08-20 | Flies off the first aircraft for Guadalcanal | Startet die ersten Flugzeuge für Guadalcanal
+1945 | @stars 1
+1946-03-26 | @paid
+
+= bogue d1
+1942-01-15 | @launch Seattle-Tacoma Shipbuilding
+1942-09-26 | @commission
+1943-05-22 | Her aircraft sink U 569, the first of thirteen submarines | Ihre Flugzeuge versenken U 569, das erste von dreizehn U-Booten
+1945 | @stars 3
+1946-11-30 | @paid
+
+= block-island d1
+1942-06-06 | @launch Seattle-Tacoma Shipbuilding
+1943-03-08 | @commission
+1943-10-28 | Her aircraft sink U 220 | Ihre Flugzeuge versenken U 220
+1944-03-19 | Her aircraft sink U 1059 | Ihre Flugzeuge versenken U 1059
+1944-05-29 | Sunk by U 549 | Von U 549 versenkt
+1945 | @stars 2
+
+= guadalcanal d3
+1943-06-05 | @launch Kaiser Shipbuilding, Vancouver, Washington
+1943-09-25 | @commission
+1944-06-04 | Captures U 505 off West Africa | Erbeutet vor Westafrika U 505
+1945 | @stars 3
+1946-07-15 | @paid
+1958-05-27 | @struck
+
+= liscome-bay d4
+1943-04-19 | @launch Kaiser Shipbuilding, Vancouver, Washington
+1943-08-07 | @commission
+1943-11-24 | Torpedoed off Makin | Vor Makin torpediert
+1945 | @stars 1
+
+= ommaney-bay d5
+1943-12-29 | @launch Kaiser Shipbuilding, Vancouver, Washington
+1944-02-11 | @commission
+1945-01-04 | Lost after a kamikaze attack in the Sulu Sea | Nach einem Kamikaze-Angriff in der Sulusee verloren
+1945 | @stars 2
+
+= bismarck-sea d1
+1944-04-17 | @launch Kaiser Shipbuilding, Vancouver, Washington
+1944-05-20 | @commission
+1945-02-21 | Sunk by kamikazes off Iwo Jima | Vor Iwojima von Kamikazes versenkt
+1945 | @stars 3
+
+= wolverine d8
+1913 | Built as the excursion steamer Seeandbee | Als Ausflugsdampfer Seeandbee gebaut
+1942-08-12 | @commission
+1945-11-07 | @paid
+1945-11-28 | @struck
+
+= indiana-1941 american-danfs
+1945 | @stars 9
+
+= guam american-danfs
+1945 | @stars 2
+
+= wasp-cv-18 american-danfs
+1945 | @stars 8
+
+= hancock american-danfs
+1945 | @stars 4
+
+= randolph american-danfs
+1945 | @stars 3
+
+= shangri-la american-danfs
+1945 | @stars 2
+
+= bon-homme-richard american-danfs
+1945 | @stars 1
+
+= independence american-danfs
+1945 | @stars 8
+
+= belleau-wood american-danfs
+1945 | @stars 12
+
+= cowpens american-danfs
+1945 | @stars 12
+
+= monterey american-danfs
+1945 | @stars 11
+
+= cabot american-danfs
+1945 | @stars 9
+
+= bataan american-danfs
+1945 | @stars 6
+
+= san-jacinto american-danfs
+1945 | @stars 5
+
+= card american-danfs
+1945 | @stars 3
+
+= copahee american-danfs
+1945 | @stars 1
+
+= core american-danfs
+1945 | @stars 1
+
+= nassau american-danfs
+1945 | @stars 5
+
+= altamaha american-danfs
+1945 | @stars 1
+
+= barnes american-danfs
+1945 | @stars 3
+
+= breton american-danfs
+1945 | @stars 4
+
+= croatan american-danfs
+1945 | @stars 2
+
+= chenango american-danfs
+1945 | @stars 11
+
+= sangamon american-danfs
+1945 | @stars 8
+
+= suwannee american-danfs
+1945 | @stars 13
+
+= santee american-danfs
+1945 | @stars 9
+
+= block-island-cve-106 american-danfs
+1945 | @stars 2
+
+= gilbert-islands american-danfs
+1945 | @stars 3
+
+= cape-gloucester american-danfs
+1945 | @stars 1
+
+= vella-gulf american-danfs
+1945 | @stars 1
+
+= anzio american-danfs
+1945 | @stars 9
+
+= corregidor american-danfs
+1945 | @stars 4
+
+= manila-bay american-danfs
+1945 | @stars 8
+
+= natoma-bay american-danfs
+1945 | @stars 7
+
+= wake-island american-danfs
+1945 | @stars 3
+
+= kasaan-bay american-danfs
+1945 | @stars 1
+
+= tulagi american-danfs
+1945 | @stars 4
+
+= nehenta-bay american-danfs
+1945 | @stars 7
+
+= hoggatt-bay american-danfs
+1945 | @stars 5
+
+= kadashan-bay american-danfs
+1945 | @stars 2
+
+= marcus-island american-danfs
+1945 | @stars 4
+
+= savo-island american-danfs
+1945 | @stars 4
+
+= petrof-bay american-danfs
+1945 | @stars 5
+
+= rudyerd-bay american-danfs
+1945 | @stars 5
+
+= saginaw-bay american-danfs
+1945 | @stars 5
+
+= sargent-bay american-danfs
+1945 | @stars 6
+
+= shamrock-bay american-danfs
+1945 | @stars 3
+
+= shipley-bay american-danfs
+1945 | @stars 2
+
+= sitkoh-bay american-danfs
+1945 | @stars 3
+
+= steamer-bay american-danfs
+1945 | @stars 6
+
+= cape-esperance american-danfs
+1945 | @stars 2
+
+= thetis-bay american-danfs
+1945 | @stars 1
+
+= makassar-strait american-danfs
+1945 | @stars 2
+
+= windham-bay american-danfs
+1945 | @stars 3
+
+= makin-island american-danfs
+1945 | @stars 5
+
+= lunga-point american-danfs
+1945 | @stars 5
+
+= salamaua american-danfs
+1945 | @stars 3
+
+= hollandia american-danfs
+1945 | @stars 2
+
+= kwajalein american-danfs
+1945 | @stars 2
+
+= admiralty-islands american-danfs
+1945 | @stars 3
+
+= bougainville american-danfs
+1945 | @stars 2
+
+= attu american-danfs
+1945 | @stars 2
+
+= roi american-danfs
+1945 | @stars 1
+
+= munda american-danfs
+1945 | @stars 1

@@ -1,0 +1,108 @@
+import {ASHLAR,IRON,LEAVES,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
+import {drum,face,side} from './facade.js'
+
+// Parts that return on the castles around the Baltic and the North Sea: brick windows under flat arches, friezes of round arches, gables of
+// upright panels with pinnacles, copper spires in many steps, lakes and moats. m is the mason of facade.js for the same kit.
+export function nordic(k,m,{brick='#b06a50',pale='#d9cdb8',copper='#6f9c86',tile='#b5583a',gold='#c9a23c',iron='#3a3b3a'}={}){
+  const {loose,block,arch,rows}=m,wall=(ring,y0,y1,openings=[],o)=>k.solid(ring,y0,y1,{openings,...o})
+  const at=(f,u,y,o=0)=>{const [x,z]=f.at(u,o);return [x,y,z]}
+  /** An upright polygon before a face: [[along, up]] against the clock. */
+  const sheet=(f,list,o=.02)=>k.polygon(list.map(([u,y])=>at(f,u,y,o)))
+  /** Part of a circle over the width w, rising by `rise`: points from right to left. */
+  const bow=(u,y,w,rise,n=6)=>{const r=(w*w/4+rise*rise)/(2*rise),a=Math.asin(Math.min(1,w/2/r));return Array.from({length:n+1},(_,i)=>{const t=a-2*a*i/n;return [u+r*Math.sin(t),y+rise-r+r*Math.cos(t)]})}
+  /** Windows under a flat arch of upright bricks, the field between often plastered. Gives the openings. */
+  function bowed(f,y,places,{w=1.2,h=2,rise=.3,field=pale,arch:ink=brick,thick=.26,...own}={}){
+    for(const p of places){
+      const [u,more]=Array.isArray(p)?p:[p],W=more?.w||w,H=more?.h||h,over=bow(u,y+H,W+.12,rise),high=bow(u,y+H,W+.12+thick*2,rise+thick)
+      loose(field,PLAIN,()=>sheet(f,[[u-W/2-.06,y+H],[u+W/2+.06,y+H],...over],.025))
+      loose(ink,PLAIN,()=>{for(let i=0;i<over.length-1;i++){const a=over[i],b=over[i+1],c=high[i+1],d=high[i];k.quad(at(f,...a,.08),at(f,...d,.08),at(f,...c,.08),at(f,...b,.08));k.quad(at(f,...d,.08),at(f,...d,0),at(f,...c,0),at(f,...c,.08))}})
+    }
+    return rows(f,[[y,places,{n:1,w,h,kind:'rect',over:false,...own}]])
+  }
+  /** Round arches on small brackets under a face that stands out a little: y the foot of the brackets. */
+  function arches(f,u0,u1,y,{every=1.15,rise=.45,out=.12,thick=.17,ink=brick,foot=.28}={}){
+    const n=Math.max(1,Math.round((u1-u0)/every)),e=(u1-u0)/n
+    loose(ink,PLAIN,()=>{
+      for(let i=0;i<=n;i++){const u=Math.max(u0+.09,Math.min(u1-.09,u0+i*e));block(f,u-.09,u+.09,y,y+foot,out,-.05,.03)}
+      for(let i=0;i<n;i++){const c=u0+(i+.5)*e,a=bow(c,y+foot,e,rise,5),b=bow(c,y+foot,e,rise+thick,5);for(let j=0;j<5;j++){k.quad(at(f,...a[j],out),at(f,...b[j],out),at(f,...b[j+1],out),at(f,...a[j+1],out));k.quad(at(f,...a[j+1],out),at(f,...a[j+1],0),at(f,...a[j],0),at(f,...a[j],out));k.quad(at(f,...b[j],out),at(f,...b[j],0),at(f,...b[j+1],0),at(f,...b[j+1],out))}}
+    })
+  }
+  /** The same around a round tower. */
+  const ringArches=(x,z,r,y,n,own)=>{const w=2*r*Math.sin(Math.PI/n);for(let i=0;i<n;i++)arches(side(x,z,r*Math.cos(Math.PI/n),i*360/n,w),0,w,y,{every:w,...own})}
+  /** A round wall with flat places for its windows: [[bearing, [[sill, options, flat arch or not]]]]. */
+  function round(x,z,r,y0,y1,list,{n=36,ink}={}){
+    const flat=list.map(([b,own])=>[b,Math.max(...own.map(([,o])=>(o.n>1?o.n*(o.w+.2):o.w)+.3))]),open=()=>wall(drum(x,z,r,flat,n),y0,y1,list.flatMap(([b,own],i)=>{const f=side(x,z,Math.sqrt(r*r-flat[i][1]**2/4),b);return own.flatMap(([y,o,arched])=>arched?bowed(f,y,[1],o):rows(f,[[y,[1],o]]))}))
+    ink?k.using({ink},open):open()
+  }
+  /** A turned body: rings [[radius, height]] with n sides. */
+  function turned(x,z,list,{n=24,ink=copper,kind=PLAIN,turn=0,seams=0}={}){
+    const ring=(r,y)=>Array.from({length:n},(_,i)=>{const a=(i/n*360+turn)*Math.PI/180;return [x+r*Math.sin(a),y,z-r*Math.cos(a)]})
+    k.using({ink,kind},()=>{for(let i=0;i<list.length-1;i++){const [[r,y],[s,v]]=[list[i],list[i+1]];if(n>12)k.cone(x,z,r,s,y,v,n,{under:false});else{const a=ring(r,y),b=ring(s,v);for(let j=0;j<n;j++){const q=(j+1)%n;if(s>.001&&r>.001)k.quad(a[q],a[j],b[j],b[q]);else if(r>.001)k.polygon([a[q],a[j],[x,v,z]]);else k.polygon([[x,y,z],b[j],b[q]])}}}})
+    if(seams)loose(ink,PLAIN,()=>{for(let j=0;j<seams;j++){const a=(j/seams*360+turn)*Math.PI/180,p=([r,y])=>[x+(r+.02)*Math.sin(a),y+.02,z-(r+.02)*Math.cos(a)];for(let i=0;i<list.length-1;i++)k.beam(p(list[i]),p(list[i+1]),.05,.07)}})
+  }
+  /** A flagpole on a roof with knob, crown and gilded vane. */
+  function vane(x,z,y,h=3,flag=true){
+    loose(iron,IRON,()=>{k.cone(x,z,.09,.03,y-.3,y+h,6);for(const [q,w] of [[.45,.42],[.52,.3]]){k.beam([x-w,y+h*q,z],[x+w,y+h*q,z],.035);k.beam([x,y+h*q,z-w],[x,y+h*q,z+w],.035)}})
+    loose(gold,IRON,()=>{k.cone(x,z,.03,.16,y+h*.22,y+h*.27,8);k.cone(x,z,.16,.03,y+h*.27,y+h*.32,8);if(flag){const q=[[x,y+h*.78,z],[x+h*.2,y+h*.78,z+.08],[x+h*.2,y+h*.93,z+.08],[x,y+h*.93,z]];k.quad(...q);k.quad(...[...q].reverse())}})
+  }
+  const knob=(x,z,y,h=.9)=>loose(iron,IRON,()=>{k.cone(x,z,.04,.02,y-.1,y+h,5);k.cone(x,z,.02,.1,y+h-.05,y+h+.05,6);k.cone(x,z,.1,.01,y+h+.05,y+h+.17,6)})
+  /** A small three-sided dormer on a roof: u along the eaves, y its foot, slope: rise of the roof for each metre inwards from the eaves at the height y0. */
+  function peak(f,u,y,{w=1.1,h=1.3,y0,slope,ink='#5d4636',cover=tile,ball=true}={}){
+    const o=-(y-y0)/slope+.18,back=o-h/slope,a=at(f,u-w/2,y,o),b=at(f,u+w/2,y,o),c=at(f,u,y+h,o),d=at(f,u,y+h,back),A=at(f,u-w/2,y,o-.25),B=at(f,u+w/2,y,o-.25)
+    loose(ink,WOOD,()=>k.polygon([a,b,c]));loose(cover,PLAIN,()=>{k.polygon([A,a,c,d]);k.polygon([b,B,d,c]);k.beam(a,c,.14,.1);k.beam(b,c,.14,.1)})
+    if(ball)knob(c[0],c[2],c[1],.6)
+  }
+  /**
+   * A gable of upright panels: bays [[from, to, top, pinnacle on the left, pinnacle on the right]]. niches(bay, middle, width) gives rows
+   * [sill, wide, high, how many] of blind windows; real: openings of `rows`.
+   */
+  function panels(f,y,bays,{thick=.7,niches=()=>[],real=[],cope=tile,hood=true,pin=[.5,1.1],out=.06}={}){
+    bays.forEach(([u0,u1,top,left,right],i)=>{
+      const c=(u0+u1)/2,w=u1-u0,open=niches(i,c,w,top).flatMap(([v,a,h,n=1,x=0])=>rows(f,[[v,[c+x],{n,w:a,h,gap:a*.45,kind:n>1||a<1.2?'round':'pointed',over:false,sill:false,deep:.24,back:'stone',shaft:brick}]]))
+      wall([f.at(u0,out),f.at(u1,out),f.at(u1,out-thick),f.at(u0,out-thick)],y-.05,top,[...open,...real.filter(o=>{const q=(o[0][0]-f.at(0)[0])*f.d[0]+(o[0][1]-f.at(0)[1])*f.d[1];return q>u0&&q<u1})],{under:false})
+      loose(cope,TILES,()=>block(f,u0-.04,u1+.04,top,top+.14,out+.07,out-thick-.07))
+      if(hood&&w>1.4)loose(brick,PLAIN,()=>arch(f,c,top-w*.42-.45,top-w*.42-.42,w*.34,.14,out+.07,7))
+      for(const [on,u] of [[left,u0+pin[0]/2],[right,u1-pin[0]/2]])if(on)k.using({},()=>{k.box(f.frame(u,out-thick/2),pin[0],thick+.06,top,top+pin[1]);loose(cope,TILES,()=>k.box(f.frame(u,out-thick/2),pin[0]+.14,thick+.2,top+pin[1],top+pin[1]+.13))})
+    })
+  }
+  /** A chimney with a crown of merlons. */
+  function stack(x,z,turn,y0,y1,{l=1.5,w=.85,ink=brick}={}){
+    const g=face([x,z],[x+Math.sin(turn/57.2958),z-Math.cos(turn/57.2958)]).frame(0)
+    k.using({ink},()=>k.box(g,l,w,y0,y1));loose(ink,PLAIN,()=>{k.box(g,l+.2,w+.2,y1-.5,y1-.3);k.box(g,l+.24,w+.24,y1-.1,y1+.08);for(let i=0;i<4;i++){const a=g.x+g.ux*(i/3-.5)*(l-.05),b=g.z+g.uz*(i/3-.5)*(l-.05);k.box({...g,x:a,z:b},.24,w+.22,y1+.05,y1+.42)}})
+  }
+  /** A bank of field stones along a shore, water to the right of the path if `out` is 1. */
+  function shore(path,y0,y1,{ink='#9a968c',out=1,wide=1.3,every=2.2}={}){loose(ink,RUBBLE,()=>{
+    const p=(i,o,y)=>{const a=path[Math.max(0,i-1)],b=path[Math.min(path.length-1,i+1)],l=Math.hypot(b[0]-a[0],b[1]-a[1]);return [path[i][0]-(b[1]-a[1])/l*o*out,y,path[i][1]+(b[0]-a[0])/l*o*out]}
+    for(let i=0;i<path.length-1;i++){
+      const [a,b]=[path[i],path[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),q=[[p(i,wide,y0),p(i+1,wide,y0),p(i+1,0,y1),p(i,0,y1)],[p(i,0,y1),p(i+1,0,y1),p(i+1,-1,y1),p(i,-1,y1)]]
+      for(const r of q)out>0?k.quad(...r):k.quad(...[...r].reverse())
+      for(let j=0;j<l/every;j++){const t=k.roll(),s=.3+k.roll()*.35,h=k.roll()*.8;k.cone(a[0]+(b[0]-a[0])*t+(p(i,wide,0)[0]-a[0])*h,a[1]+(b[1]-a[1])*t+(p(i,wide,0)[2]-a[1])*h,s,s*.45,y1+(y0-y1)*h-.3,y1+(y0-y1)*h+.3,6,{under:false})}
+    }
+  })}
+  /** A clipped hedge along a path. */
+  const hedge=(path,y,{h=1.2,w=.8,ink='#4f6434'}={})=>loose(ink,LEAVES,()=>{for(let i=0;i<path.length-1;i++)k.beam([path[i][0],y+h/2-.1,path[i][1]],[path[i+1][0],y+h/2-.1,path[i+1][1]],w,h)})
+  /** A plain house: corners left and right of its front and its depth, with a tiled roof and windows by rows. */
+  function house(a,b,deep,y0,eaves,ridge,{ink=pale,roof=tile,hip=0,front=[],back=[],kind=ASHLAR,doors=[]}={}){
+    const f=face(a,b),g=face(f.at(f.long,-deep),f.at(0,-deep)),c=f.frame(f.long/2,-deep/2)
+    k.using({ink,kind},()=>wall([a,b,f.at(f.long,-deep),f.at(0,-deep)],y0,eaves,[...rows(f,front),...rows(g,back),...rows(f,doors)],{under:false}))
+    k.using({ink:roof,kind:TILES},()=>k.roof(c,f.long,deep,eaves,ridge-eaves,{over:.35,...hip?{hip}:{gable:{ink,kind}}}))
+    return f
+  }
+  return {at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
+}
+/** Ground around water: rings of water, its bed and how wide the bank is. Gives a function (x, z, height of the land). */
+export function lakes(rings,{water,deep=2,bank=3}){
+  const boxes=rings.map(r=>[Math.min(...r.map(p=>p[0])),Math.min(...r.map(p=>p[1])),Math.max(...r.map(p=>p[0])),Math.max(...r.map(p=>p[1]))])
+  const near=(r,x,z)=>{let d=1e18;for(let i=0;i<r.length;i++){const [ax,az]=r[i],[bx,bz]=r[(i+1)%r.length],ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez||1))),p=ax+ex*t-x,q=az+ez*t-z;d=Math.min(d,p*p+q*q)}return Math.sqrt(d)}
+  const wet=(x,z)=>rings.some((r,i)=>x>boxes[i][0]&&x<boxes[i][2]&&z>boxes[i][1]&&z<boxes[i][3]&&within(r,x,z))
+  return Object.assign((x,z,y)=>{
+    for(let i=0;i<rings.length;i++){
+      const [a,b,c,d]=boxes[i]
+      if(x<a-bank||x>c+bank||z<b-bank||z>d+bank)continue
+      const far=near(rings[i],x,z)
+      if(within(rings[i],x,z))return water-Math.min(deep,.35+far*.9)
+      if(far<bank){const t=far/bank;y=Math.min(y,water-.35+(y-water+.35)*(t*t*(3-2*t)))}
+    }
+    return y
+  },{wet,near:(x,z)=>Math.min(...rings.map(r=>near(r,x,z)))})
+}
