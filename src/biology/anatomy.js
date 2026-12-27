@@ -39,6 +39,7 @@ tibia|bones|Shin bone|Schienbein|It carries the weight of the body between knee 
 fibula|bones|Calf bone|Wadenbein|Thin and hardly loaded, it holds muscles and forms the outer ankle.|Dünn und kaum belastet, hält es Muskeln und bildet den äußeren Knöchel.
 foot|bones|Bones of the foot|Fußknochen|Twenty-six in each foot form an arch that springs with every step.|26 in jedem Fuß bilden ein Gewölbe, das bei jedem Schritt federt.
 nosegristle|bones|Cartilage of the nose|Nasenknorpel|It holds the tip of the nose in shape. Skulls have only a hole there.|Er hält die Nasenspitze in Form. Bei Schädeln ist dort nur ein Loch.
+breasts|muscles|Breasts|Brüste|Fifteen to twenty lobes of glands in fat, held by thin bands on the great chest muscle. After a birth they make milk, which flows through ducts to the nipple. Shaped by hand, only on the woman.|Fünfzehn bis zwanzig Drüsenlappen in Fett, von dünnen Bändern auf dem großen Brustmuskel gehalten. Nach einer Geburt bilden sie Milch, die durch Gänge zur Brustwarze fließt. Von Hand geformt, nur bei der Frau.
 face|muscles|Muscles of expression|Mimische Muskeln|They pull on the skin instead of bones: we laugh, frown and whistle with them.|Sie ziehen an der Haut statt an Knochen: Mit ihnen lachen, zürnen und pfeifen wir.
 scalp|muscles|Scalp muscles|Kopfhautmuskeln|They raise the eyebrows and wrinkle the forehead. A flat tendon joins the front to the back.|Sie heben die Brauen und runzeln die Stirn. Eine flache Sehne verbindet vorn und hinten.
 chew|muscles|Chewing muscles|Kaumuskeln|Masseter and temporalis close the jaw. For their size they are among the strongest muscles.|Masseter und Schläfenmuskel schließen den Kiefer. Für ihre Größe gehören sie zu den stärksten Muskeln.
@@ -128,6 +129,8 @@ export const parts=list.trim().split('\n').map(row=>{const [id,layer,en,de,text,
 /** The two shapes of the body, and what tells them apart. */
 export const forms=[{id:'woman',layer:'female',name:['Woman','Frau'],text:['A wider, lower pelvis with an open arch, a slimmer chest, and a skull with a smooth brow. These are averages: many women and men lie in between.','Ein weiteres, niedrigeres Becken mit offenem Bogen, ein schmalerer Brustkorb und ein Schädel mit glatter Braue. Das sind Durchschnitte: Viele Frauen und Männer liegen dazwischen.']},
   {id:'man',layer:'male',name:['Man','Mann'],text:['A higher, narrower pelvis with a steep arch, broader shoulders, and a skull with stronger brows. These are averages: many women and men lie in between.','Ein höheres, engeres Becken mit steilem Bogen, breitere Schultern und ein Schädel mit stärkeren Brauen. Das sind Durchschnitte: Viele Frauen und Männer liegen dazwischen.']}]
+/** Parts that only one of the two bodies has, beside its organs. */
+export const only={breasts:'woman'}
 /** Parts that are seen only on the closed skin, and on which body. */
 export const closed={hair:'man',outer:'man',longhair:'woman'}
 export const credit={name:'BodyParts3D, © The Database Center for Life Science',licence:'CC BY-SA 2.1 JP',href:'https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en',source:'https://doi.org/10.18908/lsdba.nbdc00837-000'}

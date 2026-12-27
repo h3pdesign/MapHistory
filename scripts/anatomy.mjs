@@ -32,7 +32,7 @@ const own={
   insula:/insula|cingulate|short gyrus/,temporal:/temporal gyrus|fusiform/,occipital:/occipital lobe/,parietal:/postcentral|parietal lobule|angular gyrus|supramarginal/,frontal:/precentral|frontal gyrus|orbital gyri/
 }
 // How far the simplified surface may lie from the measured one, in millimetres.
-const loose={skin:.3,muscles:.6,bones:.3,organs:.25,male:.05,female:.08,blood:.25,brain:.25},finer={outer:.08,hair:.5,longhair:.5,teeth:.15,hand:.2,foot:.25,skull:.25,heart:.15,coronary:.15,arteries:.2,veins:.2,larynx:.2,face:.35,ears:.15,hyoid:.15,intercostal:.9}
+const loose={skin:.35,muscles:.6,bones:.3,organs:.25,male:.05,female:.08,blood:.25,brain:.25},finer={breasts:.12,outer:.08,hair:.5,longhair:.5,teeth:.15,hand:.2,foot:.25,skull:.25,heart:.15,coronary:.15,arteries:.2,veins:.2,larynx:.2,face:.35,ears:.15,hyoid:.15,intercostal:.9}
 
 const words=new Map(readFileSync(folder+'/parts_list_e.txt','utf8').trim().split(/\r?\n/).slice(1).map(row=>row.split('\t')))
 const hand={...female,...male},files=readdirSync(folder+'/stl').filter(f=>f.endsWith('.stl')),taken={},left=[]
@@ -44,7 +44,7 @@ for(const file of files){
   else left.push(name)
 }
 console.log('Left out:',left.join('; '))
-taken.skin=[skin]
+taken.skin=[skin,...taken.ears]
 // Measured hair for the man, for the woman the shape of long hair with the same eyebrows.
 const called=name=>folder+'/stl/'+[...words].find(([,own])=>own===name)[0]+'.stl'
 taken.hair=[called('set of head hairs'),called('set of eyebrows')];taken.longhair=[called('set of eyebrows')]
@@ -65,18 +65,21 @@ function weld([points,corners]){
   for(let i=0;i<points.length;i+=3){const key=[0,1,2].map(c=>Math.round(points[i+c]*50)).join();let j=at.get(key);if(j===undefined){at.set(key,j=list.length/3);list.push(points[i],points[i+1],points[i+2])}to.push(j)}
   const own=corners.map(i=>to[i]);return [new Float32Array(list),own.filter((_,i)=>{const t=i-i%3;return own[t]!==own[t+1]&&own[t+1]!==own[t+2]&&own[t]!==own[t+2]})]
 }
-/** Takes the steps of the 3 mm grid out of the skin: points move to the middle of their neighbours and a little back, so that nothing shrinks. */
-function smooth([points,corners],times){
+/** Takes the steps of the 1.5 mm grid out of the skin: points move to the middle of their neighbours and a little back, so that nothing shrinks. */
+function smooth([points,corners],times,gently=()=>1){
   const sum=new Float32Array(points.length),many=new Uint16Array(points.length/3);for(const i of corners)many[i]+=2
+  const soft=Float32Array.from(many,(_,i)=>gently(points[i*3],points[i*3+1],points[i*3+2]))
   for(let t=0;t<times*2;t++){
     sum.fill(0);for(let k=0;k<corners.length;k+=3)for(let c=0;c<3;c++){const a=corners[k+c],b=corners[k+(c+1)%3],d=corners[k+(c+2)%3];for(let o=0;o<3;o++)sum[a*3+o]+=points[b*3+o]+points[d*3+o]}
-    const by=t%2?-.53:.5;for(let i=0;i<many.length;i++)for(let o=0;o<3;o++)points[i*3+o]+=(sum[i*3+o]/many[i]-points[i*3+o])*by
+    const by=t%2?-.508:.5;for(let i=0;i<many.length;i++)for(let o=0;o<3;o++)points[i*3+o]+=(sum[i*3+o]/many[i]-points[i*3+o])*by*soft[i]
   }
   return [points,corners]
 }
+/** Where the skin is smoothed fully: not at the head, which was measured finely. */
+const plain=(x,y)=>y>1480?.05:y>1440?1-(y-1440)/40*.95:1
 /** The scalp under the measured hair, a little above the skin, so that no bald patch shows between the strands. */
 function scalp(){
-  const near=new Set,cell=8,key=(x,y,z)=>Math.round(x/cell)+','+Math.round(y/cell)+','+Math.round(z/cell),[hair]=read(taken.hair[0]),[points,corners]=smooth(read(skin),24)
+  const near=new Set,cell=8,key=(x,y,z)=>Math.round(x/cell)+','+Math.round(y/cell)+','+Math.round(z/cell),[hair]=read(taken.hair[0]),[points,corners]=smooth(read(skin),100,plain)
   for(let i=0;i<hair.length;i+=3)near.add(key(hair[i],hair[i+1],hair[i+2]))
   const under=i=>near.has(key(points[i*3],points[i*3+1],points[i*3+2])),own=[];for(let k=0;k<corners.length;k+=3)if(under(corners[k])&&under(corners[k+1])&&under(corners[k+2]))own.push(corners[k],corners[k+1],corners[k+2])
   const mid=[0,0,0],used=new Map,list=[];for(const i of own)if(!used.has(i)){used.set(i,list.length/3);for(let o=0;o<3;o++){list.push(points[i*3+o]);mid[o]+=points[i*3+o]}}
@@ -93,8 +96,11 @@ for(const {id:layer} of layers){
     if(!taken[id]&&!hand[id])throw Error('No shape for '+id)
     // The shapes of a part are thinned one by one, then joined.
     const all=[],tri=[]
-    for(const [points,corners] of [...hand[id]?[closed[id]?weld(hand[id]()):hand[id]()]:[],...(taken[id]||[]).map(file=>id==='skin'?smooth(read(file),24):read(file))]){
-      const [kept]=simple.simplify(corners,points,3,0,(finer[id]||loose[layer]),['ErrorAbsolute','Prune'])
+    for(const [points,corners] of [...hand[id]?[closed[id]?weld(hand[id]()):hand[id]()]:[],...(taken[id]||[]).map(file=>file===skin?smooth(read(file),100,plain):read(file))]){
+      // The face keeps ten times as much as the rest of the skin. The points between the two stay where they are.
+      const face=id==='skin'&&corners.length>1e6?corners.map((_,i)=>{const t=(i-i%3),z=points[corners[t]*3+2],y=points[corners[t]*3+1];return y>1455&&z>90?1:0}):null
+      const thin=(corners,error,...more)=>simple.simplify(corners,points,3,0,error,['ErrorAbsolute','Prune',...more])[0]
+      const kept=face?[...thin(corners.filter((_,i)=>face[i]),.1,'LockBorder'),...thin(corners.filter((_,i)=>!face[i]),loose.skin,'LockBorder')]:thin(corners,finer[id]||loose[layer])
       const base=all.length/3;for(const v of points)all.push(v);for(const i of kept)tri.push(i+base)
     }
     const points=new Float32Array(all),corners=new Uint32Array(tri),[order,n]=pack.reorderMesh(corners,true,true),low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9]
