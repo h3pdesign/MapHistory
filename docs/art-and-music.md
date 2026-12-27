@@ -12,9 +12,19 @@ The works hang in twenty halls, by period and school. `data/art/hang.txt` names 
 - `src/museum.js` and `src/museum.css` build halls, labels, plinths, glass cases and the plan of the halls for any section. `src/art.js` adds frames and sizes, `src/pictureZoom.js` the enlarging in the large view, `src/trueSize.js` the drawing beside a visitor or a hand.
 - On the wall a larger work is a larger picture, but evened out (`onTheWall` in `src/art.js`). The true proportion stands on the page of the work.
 - The page of a work and the large view show it as in the hall, but large and without the room: in its frame, or free on a plinth or under glass, with its label. The works below it stand and hang the same way (`display` in `src/museum.js`, for any section).
-- Statues, vessels and most altarpieces are freed from the background of their photograph by `scripts/art_cut.py`, small for the halls and up to 1200 pixels for their pages. Outlines drawn by hand help where the program fails, and doors taken at a slant are set straight. The credit says that the background is missing. The cut pictures stay under the licence of the photograph. Four works that cannot be cut out cleanly (Pergamon altar, pulpit in Pisa, Altar of the Holy Blood, Angelic Salutation) hang as framed photographs.
-- Frames are drawn for the period and are not those of the museums.
+- Statues, vessels and most altarpieces are freed from the background of their photograph by `scripts/art_cut.py`, small for the halls and up to 1200 pixels for their pages. Outlines drawn by hand help where the program fails, and doors taken at a slant are set straight. The credit says that the picture is cut out. Paintings with arches lose the blank corners of their photograph, and diptychs and triptychs get a frame for each panel (`PANELS`). The cut pictures stay under the licence of the photograph. Four works that cannot be cut out cleanly (Pergamon altar, pulpit in Pisa, Altar of the Holy Blood, Angelic Salutation) hang as framed photographs.
+- Frames are drawn for the period and are not those of the museums. Wall paintings sit in a moulding of plaster.
 - Sizes are given as height by width. On 27 December 2026 they were compared with Wikidata: 166 agree within 3.5 percent. Where Wikidata has none or another one, the size is shown only if a museum or the easel texts below support it, or the picture shows that Wikidata means the frame, one panel, another version or has exchanged height and width. All others carry `~` and only decide how large the work hangs.
+
+### Works in 3D
+
+What cannot be freed from its photograph, or is too large for one, stands as a model that visitors turn by hand. The photograph is one tap away.
+
+- `src/artModels.js` lists these works by their id and holds the view of a page: `ID:async()=>(await import('./sculptures/NAME.js')).build()`. In `data/art/hang.txt` such a work is a statue (`o`).
+- `build()` gives `{group,box,look:[angle,height,zoom],level,note,sources,stops,ready,dispose}`: metres, y up, standing on y=0, with materials of its own. `level` is one of `src/certainty.js`. `note` (English, German) says what is measured, reconstructed and simplified, `sources` are pairs of text and address.
+- `stops` are the details that "Look around" goes through: `{name,text,eye,at}`, or `path(t)` that gives `{eye,at}` for t from 0 to 1 and `long` in milliseconds.
+- `src/artStage.js` shows a model. It draws only when something moves and the shadows once. A model with textures that arrive later calls what it was given in `ready(redraw)`.
+- `scripts/art-model-pictures.mjs` draws the pictures for the halls and lists from the model. Run `scripts/art_hang.py` afterwards.
 
 ## At the easel
 
