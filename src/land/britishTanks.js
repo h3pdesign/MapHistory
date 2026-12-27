@@ -8,7 +8,7 @@ import {walls,seats,metal} from './sdkfz.js'
 const up=[0,0,Math.PI/2],white='#e6e2d6',desert=[sand,'#a88e58'],caunter=['#b8a06a','#7d8a7a','#4d5560']
 
 /** A turret of flat plates that lean at several angles: half plans [height, corners] from below to the roof. */
-const facets=(k,plans)=>{k.loft(plans.map(([y,h])=>[...h.map(([x,z])=>[x,y,z]),...h.toReversed().filter(p=>p[1]>.001).map(([x,z])=>[x,y,-z])]),k.P);for(const s of mirror)for(let i=1;i<plans.length;i++)plans[i][1].forEach(([x,z],j)=>{const [a,b]=plans[i-1][1][j];k.seam([a,plans[i-1][0],s*b],[x,plans[i][0],s*z],[0,0,s])})}
+export const facets=(k,plans)=>{k.loft(plans.map(([y,h])=>[...h.map(([x,z])=>[x,y,z]),...h.toReversed().filter(p=>p[1]>.001).map(([x,z])=>[x,y,-z])]),k.P);for(const s of mirror)for(let i=1;i<plans.length;i++)plans[i][1].forEach(([x,z],j)=>{const [a,b]=plans[i-1][1][j];k.seam([a,plans[i-1][0],s*b],[x,plans[i][0],s*z],[0,0,s])})}
 /** Hull and wheels of the first two slow cruisers. */
 function slow(k,{towers}){
   const {body,P,box}=k
