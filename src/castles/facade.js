@@ -1,4 +1,4 @@
-import {arc,ASHLAR,at,frame,GLASS,IRON,outline,PLAIN,rect,TILES,WOOD} from './kit.js'
+import {arc,area,ASHLAR,at,frame,GLASS,grow,IRON,LEAVES,outline,PLAIN,rect,TILES,WOOD} from './kit.js'
 
 // Parts of real façades, set by hand after photographs: windows in groups under an arch, friezes, galleries, turrets, spires,
 // chimneys and roofs of sheet metal. A face runs from its left end to its right end as somebody sees it who stands before it.
@@ -152,5 +152,38 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
   }
   /** Rusticated or dressed stones up a corner. */
   const quoins=(f,u,y0,y1,{ink=trim,w=.7,h=.5,out=.05}={})=>loose(ink,PLAIN,()=>{for(let y=y0,i=0;y+h<=y1+.01;y+=h,i++){const l=i%2?w*.6:w;u<f.long/2?block(f,u,u+l,y,y+h-.03,out):block(f,u-l,u,y,y+h-.03,out)}})
-  return {loose,block,ledge,arch,lights,rows,dress,frieze,buttress,finial,spire,crown,chimney,dormer,saddle,gable,steps,turret,quoins}
+  /** A figure of stone or metal on its feet at [x, y, z], h high. Turned: degrees it looks to; arm: one arm raised. */
+  function figure(x,y,z,h,{ink=stone,turn=180,arm=false,n=8}={}){
+    const a=turn*Math.PI/180,f=[Math.sin(a),-Math.cos(a)],r=[-f[1],f[0]],p=(u,v,o=0)=>[x+r[0]*u*h+f[0]*o*h,y+v*h,z+r[1]*u*h+f[1]*o*h]
+    loose(ink,PLAIN,()=>{
+      k.cone(x,z,h*.17,h*.13,y,y+h*.5,n);k.cone(x,z,h*.12,h*.15,y+h*.48,y+h*.78,n);k.cone(x,z,h*.15,h*.05,y+h*.78,y+h*.85,n);k.cone(x,z,h*.05,h*.075,y+h*.83,y+h*.92,n);k.cone(x,z,h*.075,h*.03,y+h*.92,y+h,n)
+      k.beam(p(.15,.78),p(.23,.58,.05),h*.07);k.beam(p(.23,.58,.05),p(.1,.5,.16),h*.06)
+      arm?k.beam(p(-.15,.78),p(-.27,1.04,.05),h*.06):k.beam(p(-.15,.78),p(-.22,.52,.04),h*.07)
+    })
+  }
+  /** A bowl or vase with a full top. */
+  const vase=(x,y,z,h,{ink=stone,fill}={})=>{loose(ink,PLAIN,()=>{k.cone(x,z,h*.2,h*.08,y,y+h*.18,9);k.cone(x,z,h*.08,h*.3,y+h*.18,y+h*.5,9);k.cone(x,z,h*.3,h*.22,y+h*.5,y+h*.68,9);if(!fill)k.cone(x,z,h*.24,h*.05,y+h*.68,y+h,9)});if(fill)loose(fill,LEAVES,()=>k.cone(x,z,h*.3,h*.12,y+h*.66,y+h,8))}
+  /** A balustrade along a face: piers at both ends and about every so many metres, with small balusters between them. */
+  function balustrade(f,u0,u1,y,{h=.75,every=2.6,step=.3,out=0,ink=trim,pier=.36}={}){
+    const n=Math.max(1,Math.round((u1-u0)/every)),e=(u1-u0)/n,t=.15
+    loose(ink,PLAIN,()=>{
+      block(f,u0,u1,y,y+h*.16,out+t*.8,out-t*.8);block(f,u0-.03,u1+.03,y+h*.84,y+h,out+t,out-t)
+      for(let i=0;i<=n;i++){const u=Math.max(u0,Math.min(u1-pier,u0+i*e-pier/2));block(f,u,u+pier,y,y+h+.04,out+t+.03,out-t-.03)}
+      for(let i=0;i<n;i++){const a=u0+i*e+pier/2,m=Math.max(1,Math.round((e-pier)/step));for(let j=0;j<m;j++){const [x,z]=f.at(a+(j+.5)*(e-pier)/m,out);k.cone(x,z,.045,.085,y+h*.16,y+h*.38,5,{under:false});k.cone(x,z,.085,.04,y+h*.38,y+h*.84,5,{under:false})}}
+    })
+  }
+  /** A pilaster of blocks with a leafy capital: u its middle. */
+  const pilaster=(f,u,y0,y1,{w=.55,out=.14,step=.5,ink=trim}={})=>loose(ink,PLAIN,()=>{const c=y1-w*.85,n=Math.max(1,Math.round((c-y0)/step)),e=(c-y0)/n;block(f,u-w*.42,u+w*.42,y0,c,out*.55);for(let i=0;i<n;i++)block(f,u-w/2,u+w/2,y0+i*e+.03,y0+(i+1)*e-.03,out);capital(f,u,c,y1,w,out)})
+  const capital=(f,u,c,y1,w,out)=>{const h=y1-c;block(f,u-w*.48,u+w*.48,c,c+h*.35,out+.1,-.05,out);block(f,u-w*.58,u+w*.58,c+h*.35,c+h*.75,out+.2,-.05,out+.06);block(f,u-w*.7,u+w*.7,c+h*.75,y1,out+.22)}
+  /** The same as a round column before a face, out: from the face to its middle. */
+  const pillar=(f,u,out,r,y0,y1,{step=.55,ink=trim}={})=>loose(ink,PLAIN,()=>{const [x,z]=f.at(u,out),c=y1-r*1.9,n=Math.max(1,Math.round((c-y0-r*.6)/step)),b=y0+r*.6,e=(c-b)/n;k.cone(x,z,r*1.35,r*1.1,y0,b,14);k.column(x,z,r*.88,b,c,{n:14});for(let i=0;i<n;i+=1)k.cone(x,z,r,r,b+i*e+.05,b+(i+1)*e-.05,14);k.cone(x,z,r*.9,r*1.25,c,c+r*.9,10);k.cone(x,z,r*1.1,r*1.5,c+r*.8,c+r*1.6,8);k.box(f.frame(u,out),r*2.7,r*2.7,c+r*1.55,y1)})
+  /** A roof of sheet metal that rises over a ring in a curve: [[metres inwards, height]]. */
+  function hood(ring,list,{ink=roof,seams=1,kind=PLAIN,cap=true}={}){
+    const rings=list.map(([d,y])=>[d?grow(ring,-d):ring,y]),n=ring.length,down=area(ring)>0
+    k.using({ink,kind},()=>{for(let i=0;i<rings.length-1;i++)for(let j=0;j<n;j++){const q=(j+1)%n,[a,ya]=rings[i],[b,yb]=rings[i+1],A=[a[j][0],ya,a[j][1]],B=[a[q][0],ya,a[q][1]],C=[b[q][0],yb,b[q][1]],D=[b[j][0],yb,b[j][1]];down?k.quad(B,A,D,C):k.quad(A,B,C,D)}if(cap)k.lid(rings.at(-1)[0],rings.at(-1)[1])})
+    if(seams)loose(ink,PLAIN,()=>{for(let j=0;j<n;j++){const q=(j+1)%n,m=Math.round(Math.hypot(ring[q][0]-ring[j][0],ring[q][1]-ring[j][1])/seams);for(let c=0;c<m;c++)for(let i=0;i<rings.length-1;i++){const p=(e,t)=>{const [r,y]=rings[e];return [r[j][0]+(r[q][0]-r[j][0])*t,y+.03,r[j][1]+(r[q][1]-r[j][1])*t]};k.beam(p(i,c/m),p(i+1,c/m),.05,.07)}}})
+  }
+  /** A leaning oval window in a moulded frame. */
+  const oval=(f,u,y,a,b,{ink=trim}={})=>{const p=(t,q,o)=>{const [x,z]=f.at(u+Math.cos(t)*a*q,o);return [x,y+Math.sin(t)*b*q,z]},n=14;loose('#363e45',GLASS,()=>k.polygon(Array.from({length:n},(_,i)=>p(i/n*6.2832,1,.03))));loose(ink,PLAIN,()=>{for(let i=0;i<n;i++)k.beam(p(i/n*6.2832,1.12,.06),p((i+1)/n*6.2832,1.12,.06),.16,.13);k.beam(p(0,1,.05),p(Math.PI,1,.05),.05);k.beam(p(Math.PI/2,1,.05),p(-Math.PI/2,1,.05),.05)})}
+  return {figure,vase,balustrade,pilaster,pillar,hood,oval,loose,block,ledge,arch,lights,rows,dress,frieze,buttress,finial,spire,crown,chimney,dormer,saddle,gable,steps,turret,quoins}
 }
