@@ -105,3 +105,19 @@ export function kinship(people,p,q){
   if(father(f)&&father(f)===father(g))return ['cousin','Vetter']
   return null
 }
+/** Rows of the event index for a Roman year, the most important first, or those of the nearest years where it has none. */
+export function eventsNear(rows,year,reach=5){
+  // 1 BCE is 0 here, so that no year is missing. Wrecks are dated to a round year and journeys have a list of their own.
+  const roman=rows.filter(row=>row[2].includes('R')&&row[3]!=='x'&&!/^Wreck/.test(row[9])),line=y=>y<0?y+1:y,gap=row=>Math.abs(line(row[0])-line(year))
+  const least=Math.min(...roman.map(gap))
+  return least>reach?[]:roman.filter(row=>gap(row)===least).sort((a,b)=>a[0]-b[0]||b[4]-a[4]).slice(0,6)
+}
+/** Points closer than a gap go into one group: [[x, y, items]]. */
+export function grouped(points,gap){
+  const found=[]
+  for(const [x,y,item] of points){
+    const near=found.find(g=>Math.hypot(g[0]-x,g[1]-y)<gap)
+    near?near[2].push(item):found.push([x,y,[item]])
+  }
+  return found
+}

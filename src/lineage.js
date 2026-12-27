@@ -41,7 +41,7 @@ export function load(name){
   return loaded.get(name)
 }
 
-// Ratings and figures of the rulers. Without them the pages show the rest.
+// Ratings and figures of the rulers and consuls. Without them the pages show the rest.
 const profilesOf=data=>data.profiles??=import('./rulerProfile.js').then(m=>m.openProfiles(data)).catch(error=>{console.error(error);data.profiles=null;return null})
 
 /** Opens the people of the region `area`. start is a view, the key of a person, or what place() kept. */
@@ -190,7 +190,7 @@ export async function openLineage(root,area,start='cards'){
       links:[...(p.sources||[]).map(([label,url])=>link(label,url)),...(p.wd?[link('Wikidata','https://www.wikidata.org/wiki/'+p.wd)]:[])]}))
     if(profiles?.has(p)){
       // Name and figures first, then the board over the whole width, then family, dates and events.
-      const {intro,board}=profiles.page(p,{t,make,press,words,name,face,date,visit,event:onEvent}),told=about.querySelector('.personText'),more=make('div','personText rulerMore',...told.querySelectorAll(':scope>:is(dl,section,.personLinks)'))
+      const {intro,board}=profiles.page(p,{t,make,press,words,name,face,date,visit,chip,event:onEvent}),told=about.querySelector('.personText'),more=make('div','personText rulerMore',...told.querySelectorAll(':scope>:is(dl,section,.personLinks)'))
       about.classList.add('rulerPage')
       told.append(...intro)
       about.append(board,more)
