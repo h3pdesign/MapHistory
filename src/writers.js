@@ -27,11 +27,11 @@ export const halls=[
   {title:['Guests from England','Gäste aus England'],dates:['1564 – 1870'],wall:'#6b3034',text:['Three whom German writers have read, translated and envied. Shakespeare became almost one of their own.','Drei, die deutsche Schriftsteller gelesen, übersetzt und beneidet haben. Shakespeare wurde fast einer der Ihren.']}
 ]
 // The cloth of the books, one colour for each writer of a hall.
-const cloth=['#7c2f2b','#28456a','#33603f','#8f6c28','#533766','#2a6069','#8c4a24','#4b4f55','#77365b','#5d6430','#1d5a86','#6b3d22']
+export const cloth=['#7c2f2b','#28456a','#33603f','#8f6c28','#533766','#2a6069','#8c4a24','#4b4f55','#77365b','#5d6430','#1d5a86','#6b3d22']
 // How books were bound: leather with raised bands and a coloured label, then cloth stamped in gold, then plain linen.
-const binding=year=>year<1840?'leather':year<1920?'cloth':'linen'
+export const binding=year=>year<1840?'leather':year<1920?'cloth':'linen'
 // The leather of the titles, one for each cloth.
-const labels=['#1f4632','#6b1b17','#33271f','#6b1b17','#1f4632','#33271f','#25365a','#6b1b17','#25365a','#33271f','#6b1b17','#1f4632']
+export const labels=['#1f4632','#6b1b17','#33271f','#6b1b17','#1f4632','#33271f','#25365a','#6b1b17','#25365a','#33271f','#6b1b17','#1f4632']
 const guest=writer=>writer.hall===10
 /** The title in the language of the page, and the title as written if that is another one. */
 export const titleOf=(work,writer)=>{

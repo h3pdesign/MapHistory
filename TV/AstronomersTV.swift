@@ -154,7 +154,7 @@ struct AstronomerTV: View {
                             }.buttonStyle(.tv(.row)).accessibilityIdentifier("astronomerWork")
                         }
                     }
-                    if !p.places.isEmpty {places(p,tr)}
+                    if !p.places.isEmpty {LifePlaces(land:p.land,dots:p.dots,places:p.places,tr:tr)}
                     Text(tr("Sources: ","Quellen: ")+p.sources.joined(separator:" · ")).font(.system(size:18)).foregroundStyle(Color.quiet)
                 }.padding(.horizontal,14).padding(.bottom,80).frame(maxWidth:.infinity,alignment:.leading)
             }.focusSection().id(p.id)
@@ -170,9 +170,16 @@ struct AstronomerTV: View {
             }.focusSection()
         }
     }
-    @ViewBuilder private func places(_ p:Astronomer,_ tr:Lang)->some View {
+}
+/// The map of a life with its numbered places, and what happened there. The map has 480 by 270 points.
+struct LifePlaces: View {
+    let land:String?
+    let dots:[[Double]]?
+    let places:[Astronomer.Place]
+    let tr:Lang
+    var body: some View {
         Text(tr("Places of a life","Orte eines Lebens")).font(.story(30))
-        if let land=p.land,let dots=p.dots {
+        if let land,let dots {
             Canvas { context,size in
                 let k=size.width/480,fit=CGAffineTransform(scaleX:k,y:k)
                 context.fill(Path(CGPath.svg(land)).applying(fit),with:.color(Color(hex:"#e8e0cc")))
@@ -190,12 +197,12 @@ struct AstronomerTV: View {
             }.frame(width:880,height:495).background(Color(hex:"#cfdfe6")).clipShape(RoundedRectangle(cornerRadius:16)).accessibilityHidden(true)
         }
         Reading {
-            ForEach(p.places.indices,id:\.self) { i in
+            ForEach(places.indices,id:\.self) { i in
                 HStack(alignment:.top,spacing:16) {
                     Text("\(i+1)").fontWeight(.bold).foregroundStyle(Color(hex:"#8a5a2c")).frame(width:34,alignment:.leading)
                     VStack(alignment:.leading,spacing:2) {
-                        Text(tr(p.places[i].name)).fontWeight(.semibold)+Text("  "+tr(p.places[i].when)).foregroundStyle(Color.quiet)
-                        Text(tr(p.places[i].text))
+                        Text(tr(places[i].name)).fontWeight(.semibold)+Text("  "+tr(places[i].when)).foregroundStyle(Color.quiet)
+                        Text(tr(places[i].text))
                     }
                 }.font(.system(size:22))
             }
