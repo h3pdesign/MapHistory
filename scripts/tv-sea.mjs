@@ -166,7 +166,7 @@ const card={vertexShader:'attribute vec3 position;attribute vec2 uv;varying vec2
   fragmentShader:'varying vec2 vUv2;uniform sampler2D uSide;void main(){gl_FragColor=texture2D(uSide,vUv2);\n#include <colorspace_fragment>\n}'}
 const shadow={vertexShader:card.vertexShader,fragmentShader:'varying vec2 vUv2;void main(){float r=(length(vUv2-.5)*128.-10.)/54.;gl_FragColor=vec4(0.,0.,0.,r<.55?mix(.62,.32,clamp(r/.55,0.,1.)):mix(.32,0.,clamp((r-.55)/.45,0.,1.)));}'}
 const ground={vertexShader:'attribute vec3 position;varying vec2 vUv2;void main(){vUv2=position.xy*.5+.5;gl_Position=vec4(position.xy,.99999,1.);}',
-  fragmentShader:'varying vec2 vUv2;void main(){vec2 p=(vUv2-vec2(.5,.7))/vec2(1.2,.9);gl_FragColor=vec4(mix(vec3(.973,.98,.976),vec3(.875,.91,.91),clamp(length(p),0.,1.)),1.);}'}
+  fragmentShader:'varying vec2 vUv2;void main(){vec2 p=(vUv2-vec2(.5,.7))/vec2(1.2,.9);gl_FragColor=vec4(mix(mix(vec3(.973,.98,.976),vec3(.875,.91,.91),clamp(length(p),0.,1.)),mix(vec3(.106,.133,.149),vec3(.043,.059,.071),clamp(length(p),0.,1.)),uRain),1.);}'}
 // The light functions that a vertex shader never calls would need textures there.
 const vertexOnly=s=>s
 /** What the shaders of the website call and Metal does not have. */
@@ -347,18 +347,19 @@ export async function packSea(out,battles,shaders,models={},measured={}){
       // The parts of an invention, see src/tv/invention.js: each has its place, its colour, light of its own and the lamp that shines on it.
       // Kind 20 is a sheet of paper or glass with a picture, 21 a picture that shines by itself, 22 a halo that faces the viewer.
       const swap=(code,...pairs)=>pairs.reduce((code,[from,to])=>{if(code.split(from).length!==2)throw Error('Not found in the shader of the stand: '+from);return code.replace(from,()=>to)},code)
-      const used=[swap(bare(stand[0]),['void main(){','attribute vec4 iX,iY,iZ,iTint,iGlow,iLamp,iShine;varying vec4 vGlow,vLamp,vShine;\nvoid main(){'],
-        ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));if(aKind>21.5){vec3 at=vec3(iX.w,iY.w,iZ.w),f=normalize(uEye-at),r=normalize(cross(vec3(0.,1.,0.),f));p=at+(r*position.x+cross(f,r)*position.y)*iX.x;}vGlow=iGlow;vLamp=iLamp;vShine=iShine;'],
+      const used=[swap(bare(stand[0]),['void main(){','attribute vec4 iX,iY,iZ,iTint,iGlow,iLamp,iShine;varying vec4 vGlow,vLamp,vShine;varying float vRough;\nvoid main(){'],
+        ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));if(aKind>21.5){vec3 at=vec3(iX.w,iY.w,iZ.w),f=normalize(uEye-at),r=normalize(cross(vec3(0.,1.,0.),f));if(aKind!=23.&&aKind!=25.)p=at+r*position.x*iX.x+cross(f,r)*position.y*iY.y;}vGlow=iGlow;vRough=iTint.w-1.;vLamp=iLamp;vShine=iShine;'],
         ['vec3 n=normal;','vec3 n=vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal));'],['vColour=aColour;','vColour=aColour*iTint.xyz;']),
-        swap(bare(stand[1]),['int kind=int(vKind+.5);','int kind=int(vKind+.5);if(kind>20){vec4 s=texture2D(uSide,vUv2);gl_FragColor=vec4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}'],
-          ['void main(){','varying vec4 vGlow,vLamp,vShine;\nvoid main(){'],
-          ['  else if(kind==18)gloss=1.6;','  else if(kind==20){c*=texture2D(uSide,q).rgb;gloss=.05;}\n  else if(kind==18)gloss=1.6;'],
+        swap(bare(stand[1]),['int kind=int(vKind+.5);','int kind=int(vKind+.5);if(kind>20&&kind!=23&&kind!=25){vec4 s=texture2D(uSide,vUv2);gl_FragColor=kind==24?vec4(display(vColour),1.)*s.a*vGlow.w:vec4(display(s.rgb)*vGlow.w,kind==21?s.a*vGlow.w:0.);return;}'],
+          ['void main(){','varying vec4 vGlow,vLamp,vShine;varying float vRough;\nvoid main(){'],
+          ['  else if(kind==18)gloss=1.6;','  else if(kind==20){c*=texture2D(uSide,q).rgb;gloss=.05;}\n  else if(kind==23)gloss=1.6;\n  else if(kind==25){vec4 s=texture2D(uSide,q);c*=s.rgb/max(s.a,.02);gloss=.05;}\n  else if(kind==18)gloss=1.6;'],
           // Metal shows the room it stands in more than its own colour: a dark floor, bright walls and windows above.
           ['vec3 colour=c*(','vec3 colour=(kind==6?.4:1.)*c*('],
-          ['colour+=c*skyColour(vec3(r.x,abs(r.y),r.z))*.55;','float pane=smoothstep(.45,.7,r.y)*smoothstep(.15,.5,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);colour+=c*(mix(uHorizon*.1,uHorizon*.55+uZenith*.35,smoothstep(-.35,.8,r.y))+pane*uHorizon*.55);'],
+          ['colour+=c*skyColour(vec3(r.x,abs(r.y),r.z))*.55;','float dim=max(vRough-.1,0.)*.45,pane=smoothstep(.45-dim,.7+dim*.6,r.y)*smoothstep(.15-dim,.5+dim,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);colour*=vRough>0.?.55:1.;colour+=(vRough>0.?1.25:1.)*c*(mix(uHorizon*(.06+dim*.4),uHorizon*.55+uZenith*.35,smoothstep(-.35-dim,.8+dim,r.y))+pane*uHorizon*.55);'],
+          ['  colour+=uHorizon*edge*gloss*.1','  float seen=1.;if(kind==23){vec3 r=reflect(-view,n);float rim=pow(1.-max(dot(n,view),0.),2.2),pane=smoothstep(.45,.6,r.y)*smoothstep(.2,.4,abs(fract(r.x*1.3+r.z*.6)-.5)*2.);seen=clamp(mix(vGlow.w,.75,rim)+pane*.22,0.,1.);colour+=(uHorizon*.35+uZenith*.2)*(rim+pane);}\n  if(vRough>0.&&kind==0){vec3 r=reflect(-view,n);colour+=skyColour(vec3(r.x,abs(r.y),r.z))*(.04+.5*edge)*(1.-min(vRough,1.));}\n  colour+=uHorizon*edge*gloss*.1'],
           [end,`  vec3 lamp=vLamp.xyz-vWorld;float away=max(length(lamp),.04);
-  colour+=vGlow.xyz*(kind==20?texture2D(uSide,q).rgb:vec3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
-  gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));`])]
+  if(kind==25)seen=texture2D(uSide,q).a*vGlow.w;colour+=vGlow.xyz*(kind==20||kind==25?texture2D(uSide,q).rgb:vec3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
+  gl_FragColor=vec4(colour,kind==23||kind==25?seen:vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));`])]
       code+=metal('used',moving({vertexShader:used[0],fragmentShader:used[1]}),corners,['iX','iY','iZ','iTint','iGlow','iLamp','iShine'].map(n=>['float4',n]))
       // The animals of the museum of biology and the human body, see src/tv/creature.js: a corner follows up to three bones, and coats are drawn as in
       // src/biology/creature.js. Each bone has its place, a colour with the size of the coat, light of its own and how clear it is.

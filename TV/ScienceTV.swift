@@ -48,6 +48,7 @@ struct ScienceData: Decodable, Sendable {
     /// The fields, and the hall of atoms beside them.
     struct Hall:Decodable,Sendable {let id,tone:String;let name,text:[String]}
     /// An experiment of src/scienceLabs.js or an exhibit of src/exhibits/list.js.
+    struct Fact:Decodable,Sendable {let name,value:[String]}
     struct Table:Decodable,Sendable {
         let kind,id:String
         let halls:[String]
@@ -61,6 +62,9 @@ struct ScienceData: Decodable, Sendable {
         /// Of an animal or an object of the Napoleon museum: its story.
         let text:[String]?
         let links:[MuseumData.Link]?
+        /// Of an element: what is measured, and the lines of its light with their strength.
+        let facts:[Fact]?
+        let lines:[[Double]]?
         /// Drawn on the stage of src/exhibits/stage.js.
         var staged:Bool {kind=="exhibit" || kind=="touch"}
     }
@@ -76,6 +80,8 @@ struct ScienceData: Decodable, Sendable {
     static let biology:[Table]=CollectionFiles.read("biology/tables") ?? []
     /// The objects of the Napoleon museum.
     static let objects:[Table]=CollectionFiles.read("napoleon/tables") ?? []
+    /// The elements and the experiments of the museum of chemistry.
+    static let chemistry:[Table]=CollectionFiles.read("chemistry/tables") ?? []
     /// The machines of src/inventions that can be used.
     static let inventions:[Table]=CollectionFiles.read("inventions/models") ?? []
     let fields:[Field]
