@@ -21,6 +21,7 @@ export default {
   author:'Cliopatria · Natural Earth · MapHistory',credit:'Cliopatria · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#persian-empires',
   overview:['#civilisations?civ=persia','Compare with other civilisations','Mit anderen Kulturen vergleichen'],
   area:{id:'4',name:['Persian empires','Persische Reiche'],view:[53,33,4],years:[-700,1925]},
+  closeUps:[[51.32,35.6,51.52,35.77,16000]],
   // land is Iran itself, so that maps of its neighbours stay.
   span:[-700,1925],box:[18.7,8,90,49],land:[44,25,66,40],routes:'iran',
   empire:false,
