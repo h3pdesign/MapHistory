@@ -8,6 +8,7 @@ import {buildEarlyPlane} from '../earlyPlaneModel.js'
 import {buildAirship} from '../airships.js'
 import {buildLand} from '../land/build.js'
 import {buildAir} from '../airModel.js'
+import {OAR} from '../oaredModel.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native
@@ -16,7 +17,7 @@ function woven({position:p,normal:n,uv:t,aColour:c,aKind:k}){
   const out=new Float32Array(p.count*12)
   for(let i=0,o=0;i<p.count;i++,o+=12){
     for(let j=0;j<3;j++){out[o+j]=p.array[i*3+j];out[o+3+j]=n.array[i*3+j];out[o+8+j]=c.array[i*3+j]}
-    out[o+6]=t.array[i*2];out[o+7]=t.array[i*2+1];out[o+11]=k.array[i]
+    out[o+6]=t.array[i*2];out[o+7]=t.array[i*2+1];out[o+11]=k.array[i]===OAR?WOOD:k.array[i]
   }
   return out
 }

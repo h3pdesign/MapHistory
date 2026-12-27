@@ -110,18 +110,34 @@ vec3 inHaze(vec3 c,vec3 world){
   return mix(c,skyColour(vec3(d.x,abs(d.y)*.2,d.z)/max(far,1.)),k);
 }
 `
+// Clouds on a plane high above the sea, in units of its height. The sky draws them, and their shadows wander over water, ships and land.
+export const clouds=`
+float cover(vec2 p){
+  vec4 a=texture2D(uNoise,p*.045+uWind*uTime*.00022),b=texture2D(uNoise,p*.17+uWind*uTime*.0004+.3);
+  return a.z*.6+b.z*.27+b.w*.13;
+}
+// How much sun comes through: patches of shade under broken cloud, none under a clear or a closed sky.
+float open(vec3 world){
+  float broken=smoothstep(.2,.36,uCloud)*(1.-smoothstep(.6,.9,uCloud));
+  if(broken<.01)return 1.;
+  float want=mix(.74,.2,uCloud);
+  return 1.-.62*broken*smoothstep(want,want+.2,cover(world.xz/1400.+uSun.xz/(uSun.y+.09)));
+}
+`
 export const shade=`
+${clouds}
 uniform sampler2D uShadow;
 uniform mat4 uShadowFrom;
 float sunlit(vec3 world){
-  if(uShadowOn<.5)return 1.;
+  float sky=open(world);
+  if(uShadowOn<.5)return sky;
   vec4 p=uShadowFrom*vec4(world,1.);
-  if(any(greaterThan(abs(p.xyz-.5),vec3(.495))))return 1.;
+  if(any(greaterThan(abs(p.xyz-.5),vec3(.495))))return sky;
   vec2 px=1./vec2(textureSize(uShadow,0));
   float s=0.;
   for(int i=0;i<4;i++){vec2 o=(vec2(float(i&1),float(i>>1))-.5)*1.5;s+=step(p.z-.0012,texture2D(uShadow,p.xy+o*px).r);}
   vec2 edge=smoothstep(.36,.49,abs(p.xy-.5));
-  return mix(s*.25,1.,max(edge.x,edge.y));
+  return sky*mix(s*.25,1.,max(edge.x,edge.y));
 }
 `
 export const finish=`

@@ -152,14 +152,15 @@ export function tankKit(paint,{joint='weld',tread='cleat'}={}){
     }
     if(bogies)for(let i=0;i<road.length;i+=2)bogie([road[i],road[i+1]],y,z,wide,bogies)
   }
-  /** A gun from its mantlet to the muzzle. */
-  function gun([x,y,z=0],length,r,{brake,collar=.3,taper=.78,look=P,tilt=.02}={}){
+  /** A gun from its mantlet to the muzzle. sleeve: [place, length] of the thicker part that draws off the smoke, as parts of the barrel. */
+  function gun([x,y,z=0],length,r,{brake,collar=.3,taper=.78,look=P,tilt=.02,sleeve}={}){
     at([x,y,z],[0,0,tilt],()=>k.slides(Math.min(.35,length*.13),()=>{
       k.muzzle([length,0,0],r*1.25)
       const rows=[[0,r*1.5],[length*collar,r*1.42],[length*collar+.02,r*1.12],[length-(brake?r*5:0),r*taper]]
       if(brake){const e=length-r*5;rows.push([e,r*1.5],[e+r*1.6,r*1.7],[e+r*1.7,r*.95],[e+r*2.5,r*.95],[e+r*2.6,r*1.65],[e+r*4.6,r*1.35],[e+r*4.7,r*.7],[e+r*4,r*.62])}
       else rows.push([length,r*taper],[length,r*.62],[length-.12,r*.6])
       turned(rows,look,{n:24});turned([[length-.1,0],[length-.09,r*.6]],dark)
+      if(sleeve){const [a,l]=sleeve.map(q=>q*length);turned([[a,r],[a+.03,r*1.55],[a+l-.03,r*1.55],[a+l,r]],look,{n:24})}
     }))
   }
   /** The shield of a gun, round in front, in place of a block of the same size. */
@@ -210,5 +211,5 @@ export function tankKit(paint,{joint='weld',tread='cleat'}={}){
     // Dischargers for smoke
     for(const [x,y,z] of pots)for(let i=0;i<3;i++)bar([x+i*.09,y,z],[x+.08+i*.09,y+.15,z+Math.sign(z)*.05],.04,iron,.04,12)
   }
-  return {...k,equip,P,iron,dark,steel,rust,wood,canvas,body,tower,round,cast,wheel,track,running,blocks,stud,shield,mount,seam,bogie,gun,mg,star,cross,hatch,cupola,lamp,exhaust,fender,tools,grille,slit,rivets,hull}
+  return {...k,equip,P,iron,dark,steel,rust,wood,canvas,glass,body,tower,round,cast,wheel,track,running,blocks,stud,shield,mount,seam,bogie,gun,mg,star,cross,hatch,cupola,lamp,exhaust,fender,tools,grille,slit,rivets,hull}
 }

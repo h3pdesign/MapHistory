@@ -144,5 +144,14 @@ export const eventNames={
   '1988 Battle of Cuito Cuanavale':'Schlacht von Cuito Cuanavale',
   '1991 Gulf War':'Golfkrieg',
   '2003 Invasion of Iraq':'Invasion im Irak',
-  '2022 A turning point after the attack on Ukraine':'Zeitenwende nach dem Angriff auf die Ukraine'
+  '2022 A turning point after the attack on Ukraine':'Zeitenwende nach dem Angriff auf die Ukraine',
+  '1945 Bridge at Remagen':'Brücke von Remagen',
+  '1945 Vistula–Oder offensive':'Weichsel-Oder-Operation',
+  '1950 North Korea attacks':'Nordkorea greift an',
+  '1956 The Hungarian Uprising':'Der Ungarische Volksaufstand',
+  '1961 Tanks face each other at Checkpoint Charlie':'Panzer stehen sich am Checkpoint Charlie gegenüber',
+  '1967 Six-Day War':'Sechstagekrieg',
+  '1968 The Prague Spring is crushed':'Niederschlagung des Prager Frühlings',
+  '1968 The Tet Offensive':'Die Tet-Offensive',
+  '1973 Tank battles on the Golan Heights':'Panzerschlachten auf den Golanhöhen'
 }

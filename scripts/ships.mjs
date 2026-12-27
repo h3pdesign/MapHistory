@@ -1,8 +1,9 @@
-// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
+// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/steamships.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
 // Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
 import fs from 'node:fs'
 import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
+import {finds} from '../src/shipFinds.js'
 import {steelSize} from '../src/steelShip.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {modelOf} from '../src/shipModel.js'
@@ -16,9 +17,9 @@ const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/
 const slug=text=>plain(text).replace(/[ʻ’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const fail=text=>{throw Error(text)}
 
-// The famous liners bring their dated history along: `from` opens it, lines with a date and the sources go there.
+// The famous liners and steamships bring their dated history along: `from` opens it, lines with a date and the sources go there.
 const liners=[],past=lines('data/ship-history.txt')
-for(const line of lines('data/liners.txt')){
+for(const line of [...lines('data/liners.txt'),...lines('data/steamships.txt')]){
   if(line[0]==='@'||/^\d{4}/.test(line))past.push(line)
   else if(line.startsWith('from '))past.push(`= ${liners.findLast(l=>l[0]==='=').slice(8).split(' ')[0]} ${line.slice(5)}`)
   else liners.push(line)
@@ -165,6 +166,11 @@ for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
   const name=h.key.slice(5),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
   add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model,battles:h.seen,...typeOf(slug(name),kind)})
 }
+for(const h of hand.filter(h=>h.key.startsWith('find:'))){
+  h.done=true
+  const id=h.key.slice(5),model={model:'fine',kind:id}
+  add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),size:finds[id].size,model,...typeOf(id)})
+}
 for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   h.done=true
   const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries([['year',h.year],['name',h.name[0].replace(/,.*| \(.*/,'')],...h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2))])}
@@ -242,6 +248,12 @@ const history={},classes=[]
     history[id]=taken||steps[0]?.[0]===ends.raised?rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
   }
   if(lost.size)fail('No such boats: '+[...lost.keys()])
+}
+// Large warships that fought in none of the battles above. They come last, so a ship with the same name keeps its address.
+for(const h of hand.filter(h=>h.key.startsWith('steel:'))){
+  h.done=true
+  const name=h.key.slice(6),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
+  add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),steel:true,size:steelSize(kind)||fail('No class '+kind),model,...typeOf(id,kind)})
 }
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)
 if(idle.length)console.warn('Types without a ship:',idle.join(' '))

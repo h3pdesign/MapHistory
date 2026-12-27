@@ -1,5 +1,5 @@
 // Draws destroyers, torpedo boats, minesweepers and motor boats for the model on its stand, from the lists in src/smallCraftPlans.js.
-// Loaded only where such a model is shown, see src/shipStage.js: the 3D battles draw the same classes with fewer parts. Metres; +x points to the bow.
+// Loaded only where such a model is shown, see src/shipStage.js and, for the ships seen up close in the 3D battles, src/fineShipWorker.js. Metres; +x points to the bow.
 import {craft} from './steelShip.js'
 import {craftFittings,smoothed,darkTone,blackTone,brass,rail} from './craftFittings.js'
 import {plans} from './smallCraftPlans.js'

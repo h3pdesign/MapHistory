@@ -29,7 +29,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Contents and limits
 
-- 3,609 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
+- 3,948 entries. 109 of them are types: ships whose name is not known, or that go by their captain or city in the battles, share one page for each type and navy.
 - A ship that fought in several battles has one page. Same name, same navy and a similar number of guns within 30 years count as the same ship, unless she was lost before. Known exceptions stand in [ships.txt](../data/ships.txt) in the lines with `!`. Other mistakes of this kind are possible, above all in the 17th century.
 - About 150 ships have a story written for the register. The others show what the battle says about them and a text on their type.
 - Launch year, yard and some sizes of 302 ships of the battles come from [Wikidata](https://www.wikidata.org/) (CC0) in [ship-facts.txt](../data/ship-facts.txt). Only ships with one entry that fits name, navy and time were taken. Each page links its entry. The other facts of a battle come from the sources of [that battle](battles.md).
@@ -71,7 +71,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `hull`, `foot`, `white`, `line`, `belt`, `ribbon` | colour of hull and waterline, height of a white upper strake, coloured lines |
 | `fore`, `poop`, `rise`, `ends` | where forecastle and poop begin and end, their height and colour |
 | `tiers` | houses as from-to : storeys : width in parts of the beam : roundness in front |
-| `kinds` | what each storey of a house is, a letter for each, houses separated by commas: `p` plated side, `h` house with windows, `o` open promenade, `m` promenade half behind glass, `g` behind glass, `b` balconies, `r` recess for the boats; without it the year decides |
+| `kinds` | what each storey of a house is, a letter for each, houses separated by commas: `p` plated side, `h` house with windows, `o` open promenade, `m` promenade half behind glass, `g` behind glass, `b` balconies, `r` recess for the boats, `a` armour without windows; without it the year decides |
 | `year`, `name`, `port` | year of the look, usually that of the first voyage; name on the bows; home port under the name on the stern, only where it is known; `_` stands for a space |
 | `front`, `house`, `bridge` | usual roundness, colour of the houses, place of the bridge or `none` |
 | `funnels`, `tall`, `thick`, `rake`, `oval`, `aside`, `cap` | place : height : length, usual size, slope, shape, twin funnels side by side, `fins` or `lattice` |
@@ -79,10 +79,10 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `masts` | place with rig (`p` pole, `y` furled yards, `q` square sails, `f` fore-and-aft sail) : height; `mast` and `spars` for usual height and colour, `derricks=0` for none |
 | `boats`, `boat` | number on each side : house they stand on : from : to; their colour |
 | `davits`, `gantries`, `cranes` | `radial`, `welin`, `gravity` or `slung`, usually by the year; girder davits as place : house; places of cranes in pairs |
-| `wheels`, `box` | paddle wheels as place : radius, colour of their boxes |
+| `wheels`, `box` | paddle wheels as place : radius, colour of their boxes or `none` for open wheels |
 | `cowls`, `ports`, `pools`, `flag` | ventilators, rows of portholes, pools, ensign from `ensigns` in linerParts.js |
 
-To add a liner, add an entry to liners.txt, run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
+To add a liner, add an entry to liners.txt (other steamers go into steamships.txt), run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
 
 ## Ironclads and steam warships
 
@@ -96,20 +96,26 @@ The words of the liners apply, and these come in addition. Places count from 0 a
 | `pivots` | single guns on deck: place : bore : bearing : distance from the middle |
 | `turrets` | place : radius : height : bore : bearing : guns : distance from the middle : height of the foot |
 | `towers`, `catwalks`, `flying`, `hammocks` | conning towers, bridges across, a flying deck along the ship, hammock nettings |
+| `casemate` | armoured box with sloping sides, from-to : height : slope : guns ahead : guns astern |
 | `ram`, `sprit`, `gallery` | length of the ram, bowsprit, stern gallery |
+| `tripod` | `1` for masts that stand on three legs |
 | `band`, `armour` | painted strakes as low : high : colour; plates of the armour as from-to : height |
+
+Famous ironclads and steamers that no battle or journey brings along, from Fulton’s North River Steamboat of 1807 to the Exodus 1947, are in [steamships.txt](../data/steamships.txt), in the same form as liners.txt, each with sources. HMS Warrior, Gloire, Captain, Devastation, Inflexible, Duilio, Huáscar, Dingyuan and Alabama are among them.
 
 Length, beam and number of guns are those of the ship; the places of masts, funnels and ports follow pictures and are approximate.
 
 ## Models
 
-[shipStage.js](../src/shipStage.js) puts a model on its stand and lets people turn it. Ships of the battles are the models of the 3D battles. Ships of the expeditions are built in [voyageModels.js](../src/voyageModels.js) from the same description that draws them on the map in [ships.js](../src/ships.js). The twelve ships of 1941 are in [atlanticClasses.js](../src/atlanticClasses.js). WebGL is needed on a ship's page only. The wall shows pictures, and they also stand in where there is no WebGL.
+[shipStage.js](../src/shipStage.js) puts a model on its stand and lets people turn it. Steel ships of the battles are the models of the 3D battles. Warships under sail are built in [warshipModel.js](../src/warshipModel.js) and rowed and older ones in [oaredModel.js](../src/oaredModel.js), from the same measures as the light models of the 3D battles but with open ports, deck gear, carving, full rigging and crew. They serve the register only. [shipParts.js](../src/shipParts.js) holds the details they share, [sailModels.js](../src/sailModels.js) those of the expeditions' ships. Carving, deck layout, crew and sails set are estimates for the type. A model has up to about 180,000 triangles. Ships of the expeditions are built in [voyageModels.js](../src/voyageModels.js) from the same description that draws them on the map in [ships.js](../src/ships.js). The twelve ships of 1941 are in [atlanticClasses.js](../src/atlanticClasses.js). WebGL is needed on a ship's page only. The wall shows pictures, and they also stand in where there is no WebGL.
 
 The button **Fire** fires the guns of the side that is seen. Ships under sail fire a broadside from the bow aft. Steel ships train their turrets first, then the heavy guns fire before the lighter ones. The guns come from the drawing itself: `yard.guns` in [shipModel.js](../src/shipModel.js), `steelGuns` in [steelShip.js](../src/steelShip.js), `guns` in [voyageModels.js](../src/voyageModels.js) and [uboats.js](../src/uboats.js). A ship without guns in her drawing has no button. Flash, smoke and sound are shared with the tanks and cannons, see [armies.md](armies.md). Calibres are read from the drawn barrels, so they are rough. The button **Engine** or **Under way** lets the ship be heard, see [sounds.md](sounds.md).
 
-The start page shows some of the firing models. They are listed in [startFiring.js](../src/startFiring.js), and `node scripts/firing-pictures.mjs` draws their pictures into `public/start/firing`. No picture there shows the ensign of the Kriegsmarine.
+The start page shows some of the firing models. They are listed in [startFiring.js](../src/startFiring.js), and `node scripts/firing-pictures.mjs` draws their pictures into `public/start/firing`. No picture there shows the ensign of the Kriegsmarine. `node scripts/register-cover.mjs` draws the picture of the register, `public/start/register.webp`, from six models.
 
 ## Adding a ship
+
+A ship without a journey or battle, such as a find or a replica: add its measures and look to [shipFinds.js](../src/shipFinds.js), its text to `ships.txt` under `= find:<name>` and its type to `ship-guns.txt`. The Viking ships of Oseberg, Gokstad, Ladby, Hedeby, Skuldelev and Roskilde and the named ancient biremes and triremes are made this way. No measures were found yet for Hedeby 2, Hedeby 4 and the boat-chamber grave of Hedeby.
 
 1. A journey: add the vessel to `vessels` and `lists` in ships.js. The model follows from the drawing. Give its length and beam in `sizes` of voyageModels.js.
 2. A sea battle: nothing to do. New battles bring their ships. A new kind of wooden ship needs a line in [ship-types.txt](../data/ship-types.txt).
@@ -229,6 +235,8 @@ A ship has a folder there with four files:
 - Destroyers, torpedo boats, minesweepers, S-boats, R-boats and PT boats: [smallCraft.js](../src/smallCraft.js) draws them from the deck plans in [smallCraftPlans.js](../src/smallCraftPlans.js) and is loaded only with the turning model. The Fletcher class is measured on the [Booklet of General Plans of the Sigsbee, 1944](https://archive.org/details/dd502bogp1944). The other types follow published descriptions and photographs, so places of small things are estimated. Plans of the [Sims](https://archive.org/details/dd412bogp1939), [Benham](https://archive.org/details/dd404bogp1944) and [John C. Butler](https://archive.org/details/dejohncbutlerbogp1944v1) exist, but have not been read yet. `trim()` in [steelClasses2.js](../src/steelClasses2.js) gives the simpler models the same line of the deck.
 - Detail 2.5 is a medium version of these small craft (3,000 to 14,000 triangles instead of up to 62,000) without crew, seams and small fittings. It needs smallCraft.js; other ships give their level 2 instead.
 - A class in [steelShip.js](../src/steelShip.js) can carry outlines from a plan: `lines` (half breadth at the deck and at the water), `forms` (houses; `glass`, `slab`, `open`), `drums` (upright round parts), `struts`, `finders`, `craft` (boats), `plane` or `aircraft`, `tubes4`, `sheer` (line of the deck). Turret outlines come from `germanTurrets` and `japaneseTurrets`. Places count from the bow as a share of the length.
+- [capitalClasses.js](../src/capitalClasses.js) holds large warships that fight in none of the battles, from the Majestic to the Taiho. [steelTowers.js](../src/steelTowers.js) gives the classes since about 1920 their leaning stems, rising decks and bridge towers with platforms, windows and directors. Both are estimated from published measures and photographs, not from plans.
+- `= steel:Name` in [data/ships.txt](../data/ships.txt) makes a page for a ship that is in no battle; `model` names its class and flag.
 - On the stand (detail 3) [steelFittings.js](../src/steelFittings.js) adds what is too small for a battle: ladders, gratings and pipes of the funnels, sights and hatches of the turrets, open shields with breech, bridge fittings, boats with thwarts and davits, anchors, cables, rails, vents, crew, nets and arrester wires. They are the usual ones of the time, placed where the deck is free. `flight.wing` names the aircraft ranged on a carrier. Battles use details 0 to 2 and do not load this file.
 - What the look of a model rests on stands in `measuredModels` in [shipRegister.js](../src/shipRegister.js).
 - When a model changes, delete its picture in public/ships/models and run `node scripts/ship-pictures.mjs`.

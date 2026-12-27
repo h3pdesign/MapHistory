@@ -35,7 +35,7 @@ The models: [airships.js](../src/airships.js) holds the measures of each ship, i
 ## Limits
 
 - Places, days and times come from the sources. Between them the way is drawn by hand. Reports of the raids often contradict each other, and the crews did not always know where they were.
-- Ships, their height and the mountains are drawn much larger than they were. Clouds and the finest grain of the ground are made up.
+- Ships, their height and the mountains are drawn much larger than they were. Clouds, fields, woods and the finest grain of the ground are made up.
 - Day and night follow the time of the place. On journeys of several weeks it stays day.
 - The models follow published measures and photographs. Fittings such as struts, windows, engines, ladders and guns are placed by general knowledge and not after plans of the single ship. The ships of 1936 to 1940 carried swastikas on their fins. The models leave them out, and the texts say so.
 - The heights of the masts in Seville and Akron and of the low mast at Lakehurst in 1928 are estimated. For Staaken, Leningrad, Tempelhof, Rio in 1933 and Chicago no source says how the ship was held, so only a ground crew is shown. The shape of every mast and shed is simple.
