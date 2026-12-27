@@ -1,4 +1,4 @@
-/* The science section. --tone is the colour of a field, set by science.js. */
+/* The science section. --tone is the colour of a field, --solid its ground for white text, both set by science.js. */
 #science{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:light-dark(#f6f8f7,#121918)}
 #science[open]{display:flex;flex-direction:column}
 #science [hidden]{display:none!important}
@@ -9,7 +9,7 @@
 #science :is(button,a,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .sciPage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .sciPage:focus{outline:0}
-.sciHero>div,.sciTime,.sciFilters>div,.sciResults,.sciNotes{width:min(1240px,100% - 48px);margin-inline:auto}
+.sciHero>div,.sciTime,.sciPaths,.sciFilters>div,.sciResults,.sciNotes{width:min(1240px,100% - 48px);margin-inline:auto}
 .sciHero{color:#eef1ea;background:linear-gradient(100deg,#12302b,#1d2b45)}
 .sciHero>div{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding:34px 0}
 .sciHero small{font-size:13.5px;font-weight:600;color:#b9d6c4;font-variant-numeric:tabular-nums}
@@ -24,13 +24,24 @@
 .sciWall span,.sciWall img{display:block;width:100%;height:100%}
 .sciWall img{object-fit:cover;transition:transform .25s}
 .sciWall button:hover img{transform:scale(1.04)}
-#science :is(.sciTime,.sciPeriod,.sciNotes,.sciAbout) h2{display:block;height:auto;margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px}
+#science :is(.sciTime,.sciPaths,.sciPeriod,.sciNotes,.sciAbout) h2{display:block;height:auto;margin:0;font:normal 28px/1.15 var(--serif);letter-spacing:-.4px}
+.sciBadge{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:8px;background:var(--solid);color:#fff}
+.sciBadge svg{width:17px;height:17px}
+.sciPaths{padding:28px 0 6px!important}
+.sciPaths>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#science .sciPath{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;justify-content:stretch;align-items:start;gap:2px 12px;height:auto;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:left;white-space:normal}
+#science .sciPath:hover{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 7%,var(--surface))}
+.sciPath .sciBadge{grid-row:span 2;width:38px;height:38px;border-radius:10px}
+.sciPath .sciBadge svg{width:21px;height:21px}
+.sciPath strong{display:block;font-size:15px;font-weight:640;line-height:1.3}
+.sciPath strong+span{display:block;margin-top:2px;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--muted)}
+.sciPath small{grid-column:2;font-size:12.5px;font-weight:600;color:var(--tone)}
 .sciTime{padding:28px 0 18px!important}
-.sciTime p{margin:5px 0 14px;font-size:14px;color:var(--muted)}
+:is(.sciTime,.sciPaths)>p{margin:5px 0 14px;font-size:14px;color:var(--muted)}
 .sciChart{position:relative;min-height:200px}
 .sciChart svg{display:block}
 .sciChart .band{fill:light-dark(#eaf0ed,#1a2422)}
-.sciChart .lane{stroke:var(--line)}
+.sciChart .lane{opacity:.28}
 .sciChart text{fill:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
 .sciChart .name{fill:var(--text);font-size:13px}
 .sciChart text.off{opacity:.45}
@@ -41,9 +52,10 @@
 .sciFilters{position:sticky;top:0;z-index:3;border-block:1px solid var(--line);background:var(--surface)}
 .sciFilters>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:9px 0}
 .sciFields{display:flex;flex-wrap:wrap;gap:4px}
-#science .sciFields button{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:9px;font-size:13.5px;white-space:nowrap}
+#science .sciFields button{flex:none;background:color-mix(in srgb,var(--tone,var(--muted)) 11%,transparent);display:flex;align-items:center;gap:6px;height:36px;padding:0 11px;border-radius:9px;font-size:13.5px;white-space:nowrap}
+#science .sciFields button:hover{background:color-mix(in srgb,var(--tone,var(--muted)) 20%,transparent)}
 .sciFields svg{width:16px;height:16px;color:var(--tone)}
-#science .sciFields button[aria-pressed=true]{background:var(--fill);color:#fff}
+#science .sciFields button[aria-pressed=true]{background:var(--solid,var(--fill));color:#fff}
 .sciFields button[aria-pressed=true] svg{color:inherit}
 .sciTools{display:flex;flex:1 1 auto;align-items:center;gap:10px}
 .sciTools :is(input,select){height:36px;min-width:0;margin:0;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
@@ -51,25 +63,38 @@
 .sciTools input{flex:1 1 200px;max-width:290px}
 .sciCount{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .sciAbout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px 48px;padding-top:30px}
+.sciBand{position:relative;padding:24px 28px 18px;border-radius:14px;overflow:hidden;background:linear-gradient(100deg,var(--solid),color-mix(in srgb,var(--solid) 72%,#0b1512));color:#fff}
+.sciBand>svg{position:absolute;top:-18px;right:-14px;width:190px;height:190px;stroke-width:1;opacity:.16}
+.sciBand>:not(svg){position:relative}
+#science .sciBand a{color:#fff;text-decoration:underline;text-decoration-color:#ffffff80;text-underline-offset:4px}
 .sciAbout p{max-width:68ch;margin:8px 0 0;font-size:15px;line-height:1.6}
 .sciMore{display:flex;flex-wrap:wrap;gap:4px 20px}
 .sciMore a{display:inline-flex;align-items:center;min-height:32px;color:var(--accent);font-size:14px;font-weight:570;text-decoration:none}
 .sciMore a:hover,.sciCredit a:hover,.sciSource a:hover{text-decoration:underline;text-underline-offset:3px}
-.sciPeriod{padding-top:34px!important}
+/* Periods out of sight are not laid out until they come near. */
+.sciPeriod{padding-top:34px!important;content-visibility:auto;contain-intrinsic-size:auto 780px}
 .sciHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:16px}
 .sciHead small{font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .sciHead p{flex:1 1 100%;margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
 .sciCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:22px 18px;margin:0;padding:0;list-style:none}
-#science .sciCard{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:100%;height:auto;padding:0;border-radius:10px;background:none;color:var(--text);text-align:left;white-space:normal}
+#science .sciCard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;width:100%;height:auto;padding:0;border-radius:10px;background:none;color:var(--text);text-align:left;white-space:normal}
 /* Pictures stay on light ground in both settings, because many are drawings in black. */
-.sciPicture{display:grid;place-items:center;width:100%;aspect-ratio:4/3;margin-bottom:9px;border-radius:10px;overflow:hidden;background:#e9eeeb;color:#5a6864}
+.sciPicture{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;margin-bottom:9px;border-radius:10px;overflow:hidden;background:#e9eeeb;color:#5a6864}
 .sciPicture img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;transition:transform .25s}
 .sciPicture.drawn img{padding:8px;object-fit:contain;object-position:center}
+.sciPicture .sciBadge{position:absolute;left:7px;bottom:7px;box-shadow:0 0 0 2px #ffffffd9}
+.sciCard strong,.sciCard .sciWho{display:block}
+.sciCards .lead{grid-column:span 2}
+#science .lead .sciCard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:100%;overflow:hidden;background:color-mix(in srgb,var(--tone) 12%,var(--surface))}
+.lead .sciPicture{height:100%;margin:0;border-radius:0;aspect-ratio:auto}
+.lead .sciPicture img{position:absolute;inset:0}
+.lead .sciPicture+span{padding:14px 16px}
+#science .lead strong{font:normal 21px/1.2 var(--serif)}
+.sciLeadText{display:-webkit-box;margin-top:8px;overflow:hidden;font-size:13.5px;font-weight:400;line-height:1.5;-webkit-box-orient:vertical;-webkit-line-clamp:5}
 .sciCard:hover .sciPicture img{transform:scale(1.03)}
 .sciCard:hover strong{color:var(--accent)}
 .empty svg{width:38px;height:38px;color:#7b8a85}
 .sciWhen{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--tone);font-variant-numeric:tabular-nums}
-.sciWhen svg{flex:none;width:14px;height:14px}
 .sciCard strong{margin:3px 0 2px;font-size:15px;font-weight:620;line-height:1.3}
 .sciWho{font-size:13px;line-height:1.35;color:var(--muted)}
 #science .sciAll{height:40px;margin:18px 0 0;padding:0 16px;border:1px solid var(--edge);border-radius:9px;font-size:14px;font-weight:570}
@@ -80,7 +105,13 @@
 #science .sciEntry:focus{outline:0}
 #science .sciEntry{width:min(980px,100vw - 32px);max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;border-radius:14px;overflow:auto;background:var(--surface);color:var(--text)}
 .sciEntry::backdrop{background:#0b1512a6}
-.sciBar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sciBar{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:4px;padding:8px 10px;background:var(--solid);font-size:13.5px;color:#fff;font-variant-numeric:tabular-nums}
+#science .sciBar button{color:#fff;background:none;border:0}
+#science .sciBar button:hover:enabled{background:#ffffff2b}
+.sciBar :is(.sciField,.sciWay){display:flex;align-items:center;gap:7px;min-width:0;font-weight:600}
+#science .sciBar .sciWay{flex:0 1 auto;height:32px;margin-left:8px;padding:0 10px;border-radius:8px;background:#ffffff24}
+.sciWay span{overflow:hidden;margin:0;text-overflow:ellipsis;white-space:nowrap}
+.sciBar :is(.sciField,.sciWay) svg{flex:none;width:16px;height:16px}
 .sciBar span{margin-left:8px}
 .sciBar button:last-child{margin-left:auto}
 .sciBar button:disabled{opacity:.35}
@@ -95,6 +126,22 @@
 #science .sciText h2{display:block;height:auto;margin:6px 0 6px;font:normal 28px/1.18 var(--serif);letter-spacing:-.4px}
 .sciPeople{font-size:14.5px;font-weight:570}
 .sciTold{padding-top:10px;font-size:16px;line-height:1.62}
+.sciFollowed{margin-top:16px;padding:12px 16px 14px;border-radius:10px;background:color-mix(in srgb,var(--tone) 10%,var(--surface))}
+.sciText .sciFollowed h3{margin:0 0 3px}
+.sciFollowed p{margin:0;font-size:14.5px;line-height:1.55}
+.sciPathHead{position:relative;padding:14px 28px 26px;overflow:hidden;background:var(--solid);color:#fff}
+.sciPathHead svg{position:absolute;right:-10px;bottom:-46px;width:180px;height:180px;stroke-width:1;opacity:.2}
+#science .sciPathHead h2{display:block;height:auto;margin:0;font:normal 32px/1.15 var(--serif);letter-spacing:-.5px}
+.sciPathHead p{position:relative;max-width:60ch;margin:8px 0 0;font-size:15.5px;line-height:1.5}
+.sciSteps{margin:0;padding:14px 18px 22px;list-style:none}
+.sciSteps li{position:relative}
+/* The line that joins the steps runs behind their pictures. */
+.sciSteps li+li:before{content:'';position:absolute;top:-12px;left:69px;width:2px;height:24px;background:var(--edge)}
+#science .sciSteps button{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);justify-content:stretch;align-items:center;gap:18px;width:100%;height:auto;padding:10px;border-radius:12px;background:none;color:var(--text);text-align:left;white-space:normal}
+#science .sciSteps button:hover{background:var(--tint)}
+.sciSteps .sciPicture{margin:0}
+.sciSteps strong{display:block;margin:2px 0;font-size:16px;font-weight:620;line-height:1.3}
+.sciSteps strong+span{font-size:14.5px;font-weight:400;line-height:1.5;color:var(--muted)}
 .sciTags{display:flex;flex-wrap:wrap;gap:6px;padding-top:14px}
 #science .sciTag{height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;font-size:13px}
 .sciOpen{display:inline-flex;align-items:center;gap:8px;height:42px;margin-top:16px;padding:0 17px;border-radius:9px;background:var(--fill);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
@@ -110,14 +157,22 @@
 .sciText .sciSource{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 @media(max-width:900px){
   .sciHero>div{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 0}
+  .sciPaths>div{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sciWall{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
   #science .sciWall button{height:auto;aspect-ratio:1}
 }
 @media(max-width:640px){
-  .sciHero>div,.sciTime,.sciFilters>div,.sciResults,.sciNotes{width:calc(100% - 32px)}
+  .sciHero>div,.sciTime,.sciPaths,.sciFilters>div,.sciResults,.sciNotes{width:calc(100% - 32px)}
   #science .sciHero h2{font-size:32px}
   .sciFields{flex-wrap:nowrap;width:calc(100% + 32px);margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
   #science .sciFields button{height:40px}
+  .sciPaths>div{grid-auto-flow:column;grid-template:repeat(2,auto)/none;grid-auto-columns:min(270px,78vw);margin:0 -16px;padding:0 16px 4px;overflow-x:auto;scrollbar-width:none}
+  .sciBand{padding:20px 20px 14px}
+  #science .lead .sciCard{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .sciSteps{padding:10px 6px 24px}
+  .sciSteps li+li:before{left:55px}
+  #science .sciSteps button{grid-template-columns:92px minmax(0,1fr);gap:14px}
+  .sciPathHead{padding:10px 16px 22px}
   .sciTools{flex-wrap:wrap}
   .sciTools :is(input,select){height:40px;font-size:16px}
   .sciTools select{flex:1 1 40%}

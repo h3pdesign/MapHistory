@@ -15,7 +15,7 @@ import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
-import {startScience} from './startScience.js'
+import {startFields,startScience} from './startScience.js'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {startAviation} from './startAviation.js'
@@ -249,8 +249,8 @@ export function createStart(go){
         <a class="all" href="${links.civilisations}">${t('Open the comparison','Vergleich öffnen')}</a><nav aria-label="${t('Technologies','Technologien')}">${[['writing','Writing','Schrift'],['numbers','Numbers','Zahlen'],['wheel','Wheel','Rad'],['iron','Iron','Eisen'],['paper','Paper','Papier']].map(([id,en,de])=>`<a href="${links.civilisations}?tech=${id}">${t(en,de)}</a>`).join('')}</nav></div></section>`
     const science=`<section class="feature science"><a class="cover" href="${links.science}">${picture('science')}<span>${t('From Copernicus’ Sun to a black hole','Von Kopernikus’ Sonne bis zum Schwarzen Loch')}</span></a>
       <div class="about">${title({name:t('Science and discoveries','Wissenschaft und Entdeckungen'),to:links.science})}
-        <p>${t('387 discoveries and inventions in time, with pictures and sources: plants, animals, medicine, stars and numbers, and over a hundred by Greeks and Romans.','387 Entdeckungen und Erfindungen in der Zeit, mit Bildern und Quellen: Pflanzen, Tiere, Medizin, Sterne und Zahlen, und über hundert von Griechen und Römern.')}</p>
-        <a class="all" href="${links.science}">${t('Open the section','Bereich öffnen')}</a><nav aria-label="${t('More on science','Mehr zur Wissenschaft')}">${[['field=plants','Plants','Pflanzen'],['field=animals','Animals','Tiere'],['culture=greek','Greeks','Griechen'],['culture=roman','Romans','Römer']].map(([to,en,de])=>`<a href="${links.science}?${to}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=ś">${t('On the map','Auf der Karte')}</a></nav></div>
+        <p>${t('535 discoveries and inventions from Egyptian papyri to the Webb telescope, with pictures and sources, over a hundred of them by Greeks and Romans. Nine paths tell how one led to the next.','535 Entdeckungen und Erfindungen von ägyptischen Papyri bis zum Webb-Teleskop, mit Bildern und Quellen, über hundert davon von Griechen und Römern. Neun Pfade erzählen, wie eine zur nächsten führte.')}</p>
+        <a class="all" href="${links.science}">${t('Open the section','Bereich öffnen')}</a><nav aria-label="${t('More on science','Mehr zur Wissenschaft')}">${startFields.map(([id,en,de,colour])=>`<a class="field" style="--tone:${colour}" href="${links.science}?field=${id}">${t(en,de)}</a>`).join('')}<a href="${links.science}?culture=greek">${t('Greeks','Griechen')}</a><a href="${links.science}?culture=roman">${t('Romans','Römer')}</a><a href="${links.history}?area=ś">${t('On the map','Auf der Karte')}</a></nav></div>
       <ul aria-label="${t('Discoveries','Entdeckungen')}">${startScience.map(([key,image,years,...name])=>`<li><a href="${links.science}?entry=${encodeURIComponent(key)}"><img src="./science/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(...years)}</small></a></li>`).join('')}</ul></section>`
     const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
     const raids=`<section class="feature raids"><a class="cover" href="${links.raids}">${picture('raids')}<span>${t('Share of the dwellings destroyed in each city by 1945','Anteil der zerstörten Wohnungen je Stadt bis 1945')}</span></a>

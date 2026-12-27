@@ -1402,6 +1402,7 @@ en The Salaminia was one of the sacred ships of Athens and carried envoys and or
 de Die Salaminia war eines der heiligen Schiffe Athens und beförderte Gesandte und Befehle des Staates. Ihr Name erinnert an den Sieg von Salamis 480 v. Chr. Im Jahr 415 v. Chr. fuhr sie nach Sizilien, um den Feldherrn Alkibiades vor Gericht zu holen. Aristophanes und Xenophon nennen sie noch 414 und 373 v. Chr.
 look No picture of her is known. The model is a trireme of the time with the measures of the replica Olympias, and the colours are invented. | Es ist kein Bild von ihr bekannt. Das Modell zeigt eine Triere der Zeit mit den Maßen des Nachbaus Olympias, die Farben sind erfunden.
 see https://www.ancientworldmagazine.com/articles/names-ancient-greek-ships/ Ancient World Magazine, The names of ancient Greek ships
+see https://www.gutenberg.org/ebooks/7142 Thucydides, The Peloponnesian War, book 6, chapter 53
 unsure part
 
 = find:paralos | galley | greece | -414 | -373
@@ -1417,8 +1418,8 @@ unsure part
 = find:samaina | galley | greece | -530 | -489
 name Samaina, bireme of Samos | Samaina, Bireme von Samos
 rig Two banks with 50 oars, square sail | Zwei Reihen mit 50 Riemen, Rahsegel
-en The samaina was the warship of Polycrates, who ruled Samos from about 539 to 522 BC. She had two banks of oars and a ram that looked like the head of a boar. Coins of Zancle of 494 to 489 BC show her bow.
-de Die Samaina war das Kriegsschiff des Polykrates, der etwa von 539 bis 522 v. Chr. auf Samos herrschte. Sie hatte zwei Reihen Riemen und einen Rammsporn, der wie ein Eberkopf aussah. Münzen von Zankle aus den Jahren 494 bis 489 v. Chr. zeigen ihren Bug.
+en The samaina was the warship of Polycrates, who ruled Samos from about 539 to 522 BC. She had two banks of oars and a ram that looked like the head of a boar. A coin of Zancle from 494 to 489 BC probably shows her bow.
+de Die Samaina war das Kriegsschiff des Polykrates, der etwa von 539 bis 522 v. Chr. auf Samos herrschte. Sie hatte zwei Reihen Riemen und einen Rammsporn, der wie ein Eberkopf aussah. Eine Münze von Zankle aus den Jahren 494 bis 489 v. Chr. zeigt wahrscheinlich ihren Bug.
 look No ship has been found. The length is that of a modern reconstruction, the hull is drawn after a light galley with two banks of oars. | Es wurde kein Schiff gefunden. Die Länge ist die eines modernen Nachbaus, der Rumpf folgt einer leichten Galeere mit zwei Ruderreihen.
 see https://www.isamos.gr/en/history-of-samaina-ship/ iSamos, History of the samaina
 unsure part
@@ -1436,8 +1437,8 @@ unsure part
 = find:praeneste | galley | rome | -31
 name Warship of the Praeneste relief | Kriegsschiff des Reliefs von Praeneste
 rig Two banks of oars, mast taken down for battle | Zwei Reihen Riemen, Mast für den Kampf niedergelegt
-en A marble relief from Praeneste, now in the Vatican Museums, is the best known picture of a Roman bireme. Marines stand on deck behind their shields, a tower rises near the bow, and a crocodile is carved on the side. Many link the relief with the battle of Actium in 31 BC, others date it to about 120 BC.
-de Ein Marmorrelief aus Praeneste, heute in den Vatikanischen Museen, ist das bekannteste Bild einer römischen Bireme. Seesoldaten stehen an Deck hinter ihren Schilden, nahe dem Bug erhebt sich ein Turm, und an der Seite ist ein Krokodil geschnitzt. Viele verbinden das Relief mit der Schlacht bei Actium 31 v. Chr., andere datieren es auf etwa 120 v. Chr.
+en A marble relief from Praeneste, now in the Vatican Museums, is the best known picture of a Roman bireme. Marines stand on deck behind their shields, a tower rises near the bow, and a crocodile is carved on the side. It is thought to recall the battle of Actium in 31 BC.
+de Ein Marmorrelief aus Praeneste, heute in den Vatikanischen Museen, ist das bekannteste Bild einer römischen Bireme. Seesoldaten stehen an Deck hinter ihren Schilden, nahe dem Bug erhebt sich ein Turm, und an der Seite ist ein Krokodil geschnitzt. Es erinnert wohl an die Schlacht bei Actium 31 v. Chr.
 look The relief gives no measures. Length, breadth and number of oars are estimates. | Das Relief nennt keine Maße. Länge, Breite und Zahl der Riemen sind geschätzt.
 see https://www.livius.org/pictures/italy/palestrina-praeneste/actium-relief Livius, Praeneste, relief commemorating the battle of Actium
 see https://www.roman-britain.co.uk/military/the-structure-and-soldiers-of-the-roman-army/the-roman-navy Roman Britain, The Roman navy
@@ -1446,8 +1447,8 @@ unsure part
 = find:trajanscolumn | galley | rome | 105
 name Bireme of Trajan’s Column | Bireme der Trajanssäule
 rig Two banks of oars and a square sail | Zwei Reihen Riemen und ein Rahsegel
-en Trajan’s Column in Rome shows warships with two banks of oars that carried the emperor and his soldiers to the wars against the Dacians. The curved cabin at the stern belongs to the ships of the commanders.
-de Die Trajanssäule in Rom zeigt Kriegsschiffe mit zwei Ruderreihen, die den Kaiser und seine Soldaten in die Kriege gegen die Daker brachten. Die gewölbte Kajüte am Heck gehört zu den Schiffen der Befehlshaber.
+en Trajan’s Column in Rome shows warships with two banks of oars that carried the emperor and his soldiers to the wars against the Dacians. A shelter at the stern was for the officers.
+de Die Trajanssäule in Rom zeigt Kriegsschiffe mit zwei Ruderreihen, die den Kaiser und seine Soldaten in die Kriege gegen die Daker brachten. Ein Schutzdach am Heck war für die Offiziere bestimmt.
 look The column shows ships shortened. Length, breadth and number of oars are estimates for a light galley of the Roman fleets. | Die Säule zeigt die Schiffe verkürzt. Länge, Breite und Zahl der Riemen sind für eine leichte Galeere der römischen Flotten geschätzt.
 see https://www.roman-britain.co.uk/military/the-structure-and-soldiers-of-the-roman-army/the-roman-navy Roman Britain, The Roman navy
 unsure part
@@ -1477,8 +1478,8 @@ see https://eodg.atm.ox.ac.uk/user/dudhia/rowing/trireme/ttintro.html Trireme Tr
 name Nydam ship | Nydam-Schiff
 rig Rowed only, about 30 oars | Nur gerudert, etwa 30 Riemen
 fate Laid down in the bog of Nydam as an offering | Als Opfer im Moor von Nydam niedergelegt
-en The largest of three boats from the bog of Nydam in the south of Jutland is about 500 years older than the ships of the Vikings. It was built of overlapping planks and was rowed. The victors of a battle probably gave it to the gods with the weapons of the beaten.
-de Das größte von drei Booten aus dem Moor von Nydam im Süden Jütlands ist etwa 500 Jahre älter als die Schiffe der Wikinger. Es wurde aus überlappenden Planken gebaut und gerudert. Wahrscheinlich gaben es die Sieger einer Schlacht mit den Waffen der Geschlagenen den Göttern.
+en The largest of three boats from the bog of Nydam in the south of Jutland is about 500 years older than the ships of the Vikings. It was rowed, not paddled like earlier boats, and had no sail. All three were laid down there as offerings.
+de Das größte von drei Booten aus dem Moor von Nydam im Süden Jütlands ist etwa 500 Jahre älter als die Schiffe der Wikinger. Es wurde gerudert, nicht gepaddelt wie frühere Boote, und hatte kein Segel. Alle drei wurden dort als Opfer niedergelegt.
 look Number and places of the oars are estimates. | Zahl und Plätze der Riemen sind geschätzt.
 see https://worldhistory.org/Viking_Ships World History Encyclopedia, Viking ships
 unsure part
