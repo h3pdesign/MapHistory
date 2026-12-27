@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile} from 'node:fs/promises'
 import {Mesh,areas,frame,house,houses,inside,models} from './cityModel.js'
+import {saxonHouse,saxonKind} from './saxonHouses.js'
 import {rome3d} from './rome3d.js'
 import {athens3d} from './athens3d.js'
 import {paris3d} from './paris3d.js'
@@ -86,6 +87,11 @@ test('the ground of Athens has its hills, its rock and the sea',async()=>{
   assert.ok(Math.abs(at(23.7266,37.9715)-155)<2,'Acropolis')
   assert.ok(at(23.7266,37.9715)-at(23.7230,37.9752)>90,'Acropolis above the Agora')
   assert.ok(far(23.60,37.88)<=0,'the sea');assert.ok(far(23.815,37.945)>800,'Hymettos')
+})
+test('houses of Dresden follow their year and stay light from afar',()=>{
+  const h={x:10,z:-20,ux:.8,uz:.6,l:18,w:12,h:15,tint:.37,shape:.7,sure:1},ground=()=>20,size=(near,more)=>{const mesh=new Mesh();saxonHouse(mesh,{...h,...more},ground,'northern',near);return mesh.size}
+  assert.deepEqual([[1750,15],[1890,15],[1890,10],[1890,6]].map(([first,h])=>saxonKind({first,h,l:18,w:12})),['old','tenement','villa','low'])
+  for(const first of [1750,1890]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=16&&far<phone&&phone<all&&all<500,[far,phone,all].join())}
 })
 test('Paris in 3D has its monuments, houses and ground',async()=>{
   const read=async name=>JSON.parse(await open('plans/'+name+'.json')),town=await read('paris-town'),{ground,models:known,sights,periods,span,housed}=paris3d

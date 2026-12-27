@@ -44,9 +44,11 @@ export function lights(){
     below:v(null),belowAt:v(new T.Matrix4()),belowOn:v(0)}
 }
 /** Sets lamps, sky and uniforms to an hour. Returns the light. */
-export function shine(uniforms,{hour,latitude,air,windows=.4,sun,hemisphere,fog,reach}){
+export function shine(uniforms,{hour,latitude,air,windows=.4,sun,bounce,hemisphere,fog,reach}){
   const l=lightAt(hour,latitude,air),seen=c=>c.clone().convertLinearToSRGB()
   sun.color.copy(l.sun);sun.intensity=l.power;hemisphere.color.copy(l.sky);hemisphere.groundColor.copy(l.ground);hemisphere.intensity=l.fill
+  // Bright ground and sky across from the sun light what lies in the shade from one side, so that columns and mouldings show there.
+  if(bounce){const [x,,z]=l.way,c=Math.cos(2.2),d=Math.sin(2.2);bounce.color.copy(l.sky);bounce.intensity=l.fill*.62;bounce.position.set(x*c-z*d,.3*Math.hypot(x,z)+.05,x*d+z*c)}
   fog.color.copy(l.edge);[fog.near,fog.far]=reach.map(v=>v*mix(.72,1,clamp((l.height+2)/32)))
   uniforms.toSun.value.set(...l.way);uniforms.sunInk.value.copy(seen(l.sun)).multiplyScalar(Math.min(1,l.power/2.4))
   // The sky is not lit, so it takes the colours as they are seen.
