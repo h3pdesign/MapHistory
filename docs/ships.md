@@ -111,6 +111,8 @@ The start page shows some of the firing models. They are listed in [startFiring.
 
 ## Adding a ship
 
+A ship without a journey or battle, such as a find or a replica: add its measures and look to [shipFinds.js](../src/shipFinds.js), its text to `ships.txt` under `= find:<name>` and its type to `ship-guns.txt`. The Viking ships of Oseberg, Gokstad, Ladby, Hedeby, Skuldelev and Roskilde and the named ancient biremes and triremes are made this way. No measures were found yet for Hedeby 2, Hedeby 4 and the Tune ship.
+
 1. A journey: add the vessel to `vessels` and `lists` in ships.js. The model follows from the drawing. Give its length and beam in `sizes` of voyageModels.js.
 2. A sea battle: nothing to do. New battles bring their ships. A new kind of wooden ship needs a line in [ship-types.txt](../data/ship-types.txt).
 3. Facts and a story: add an entry to ships.txt, whose first lines explain the format. `node scripts/ships.mjs --list --all` prints the ids of the ships of the battles.
