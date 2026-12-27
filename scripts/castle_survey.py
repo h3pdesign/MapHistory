@@ -122,6 +122,13 @@ def window(url, name, x, y, reach=265):
     return fetch(url.format(**{k: round(v) for k, v in box_.items()}), f'{name}_{x:.0f}_{y:.0f}.tif')
 
 
+def placed(file, zone):
+    """The same file with its grid named properly, where a service gives a grid that no program knows."""
+    with rasterio.open(file, 'r+') as data:
+        data.crs = zone
+    return file
+
+
 def pictured(url, name, x, y, zone, reach=265, size=1325):
     """The same for a picture of a map service, which carries no place."""
     w, s, e, n = (round(v) for v in (x - reach, y - reach, x + reach, y + reach))
@@ -144,6 +151,8 @@ SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.
 RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
+
+CZECH = 'https://ags.cuzk.gov.cz/arcgis{0}?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=5514&imageSR=5514&size={1},{1}&format={2}&f=image'
 
 
 def each(x, y, reach, size, odd=0):
@@ -194,6 +203,10 @@ OFFICES = {
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
+    # Czechia (its grid is turned by up to 8 degrees, hence 300 m): the land, and a surface model of half a metre, after which castles are drawn by hand.
+    'cz': (5514, lambda x, y, r: [], lambda x, y: [placed(window(CZECH.format('2/rest/services/dmr5g/ImageServer/exportImage', 600, 'tiff&pixelType=F32'), 'dmr_cz', x, y, 300), 5514)],
+           lambda x, y: [placed(window(CZECH.format('2/rest/services/dmp/ImageServer/exportImage', 1200, 'tiff&pixelType=F32'), 'dmp_cz', x, y, 300), 5514)],
+           lambda x, y: [pictured(CZECH.format('1/rest/services/ORTOFOTO/MapServer/export', 1500, 'png24'), 'dop_cz', x, y, 5514, 300, 1500)]),
     # Switzerland: the land only. Its measured roofs come as a geodatabase; the castle is drawn by hand after them.
     'ch': (2056, lambda x, y, r: [], lambda x, y: swiss('swissalti3d', '_0.5_2056_5728.tif', x, y, 270), lambda x, y: swiss('swisssurface3d-raster', '.tif', x, y, 255),
            lambda x, y: swiss('swissimage-dop10', '_0.1_2056.tif', x, y, 255)),

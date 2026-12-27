@@ -17,6 +17,7 @@
 @ https://historiceuropeancastles.com/the-best-castles-in-britain/ | warwick tower bodiam stirling urquhart caerlaverock caernarfon harlech eileandonan leeds alnwick
 @ https://www.castlecollector.com/resources/insights/castles-of-eastern-europe | malbork wawel ksiaz spis praguecastle karlstejn krumlov budacastle bran hunedoara
 @ https://historiceuropeancastles.com/europe/ | conwy dehaar vianden gripsholm hohenwerfen peles
+@ https://getlisbon.com/discovering/belem-tower-the-landmark-of-lisbon/ | belem
 @ https://viajerosocultos.com/ruta-de-castillos-en-espana/ | coca loarre bellver belmonte penafiel
 @ https://pop.culture.gouv.fr/notice/merimee/PA00097872 | bourdaisiere
 @ https://pop.culture.gouv.fr/notice/merimee/PA00108764 | oudon
@@ -567,6 +568,7 @@ aranjuez 1 S1561 | Royal Palace of Aranjuez | Königspalast von Aranjuez | Phili
 lagranja 1 S1721 | La Granja de San Ildefonso | La Granja de San Ildefonso | Philip V, grandson of Louis XIV, built it from 1721 with a garden full of fountains. | Philipp V., Enkel Ludwigs XIV., baute es ab 1721 mit einem Garten voller Springbrunnen.
 guimaraes 1 B950~ | Guimarães Castle | Burg Guimarães | Mumadona Dias founded it in the 10th century. Afonso, first king of Portugal, is said to have been born here. | Mumadona Dias gründete sie im 10. Jahrhundert. Alfons, der erste König Portugals, soll hier geboren sein.
 almourol 1 B1171 | Almourol Castle | Burg Almourol | The Templars under Gualdim Pais rebuilt it in 1171 on an island in the Tagus. | Die Templer unter Gualdim Pais bauten sie 1171 auf einer Insel im Tejo neu.
+belem 1 F1514~ | Tower of Belém | Turm von Belém | King Manuel I built it from about 1514 to 1520 to guard the mouth of the Tagus. | König Manuel I. baute ihn etwa 1514 bis 1520, um die Mündung des Tejo zu schützen.
 pena 0 S1839~ | Pena Palace | Palácio da Pena | King Ferdinand II built it from about 1840 on the hill of a ruined monastery, after plans of Baron von Eschwege. | König Ferdinand II. baute ihn ab etwa 1840 auf dem Berg eines verfallenen Klosters, nach Plänen des Barons von Eschwege.
 moorishcastle 2 B850~ | Castle of the Moors, Sintra | Maurenburg, Sintra | A Muslim castle of the 8th or 9th century. It surrendered in 1147 after the fall of Lisbon. | Eine muslimische Burg des 8. oder 9. Jahrhunderts. Sie ergab sich 1147 nach dem Fall Lissabons.
 sintra 1 S1281~ | Sintra National Palace | Nationalpalast Sintra | Palace of the kings of Portugal with two kitchen chimneys 33 metres high, mostly built under John I and Manuel I. | Palast der Könige Portugals mit zwei 33 Meter hohen Küchenkaminen, größtenteils unter Johann I. und Manuel I. gebaut.
