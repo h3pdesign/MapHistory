@@ -27,10 +27,13 @@ test('every tank and gun with a barrel can fire',()=>{
   assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),[])
   assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),[])
 })
-test('every unit has a form without a hole in its numbers',()=>{
+test('every unit has a form without a hole in its numbers, and a man who shoots or strikes',()=>{
   const before=globalThis.document
   globalThis.document={createElement:()=>paint}
-  for(const s of landModels.filter(s=>unitForms[s.id])){const {box}=buildLand(s.id);assert.ok([...box.min,...box.max].every(Number.isFinite),s.id)}
+  for(const s of landModels.filter(s=>unitForms[s.id])){
+    const {box,muzzles=[]}=buildLand(s.id);assert.ok([...box.min,...box.max].every(Number.isFinite),s.id)
+    assert.ok(muzzles.length&&muzzles.every(m=>[...m.at,...m.way].every(Number.isFinite)),s.id+' cannot attack')
+  }
   globalThis.document=before
 })
 test('warships of steel and U-boats with a deck gun know their guns',()=>{
