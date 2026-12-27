@@ -37,7 +37,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - Colours come out stronger than written, so choose pale ones.
 - Lasers miss thin points: spires are higher than the survey says.
 - A model stays under 420,000 triangles; most need 100,000 to 300,000. It loads only when it is opened.
-- Castles on a slope: `wards(k,ground,mason,inks)` in `src/castles/wards.js` has walls with merlons that climb, square towers with a pointed roof, chimneys and iron points. `karlstejn.js` and `hochosterwitz.js` use it.
+- Castles on a slope: `wards(k,ground,mason,inks)` in `src/castles/wards.js` has walls with merlons that climb, square towers with a pointed roof, chimneys and iron points. `gap` and `edge` measure the distance to a wall and to a ring, for terraces and trees. `karlstejn.js`, `hochosterwitz.js` and `hohensalzburg.js` use it.
 - Ruins: `ruins(k,ground)` in `src/castles/ruin.js` has walls with broken tops and windows one sees the sky through, breastworks and rocks. `spis.js` shows how. Its heights were measured without a survey, in air photographs over the plan of OpenStreetMap.
 - The castle also needs a plan in `data/castles.txt`, which holds over 500 already. `scripts/castles.py` builds `public/castles/map.json` from it. One that is only part of a town's plan gets its point and that plan in `data/castles-points.txt`.
 - Photographs are only looked at. Free licences count for plans and data, not for looking. Wikipedia is not a source.
