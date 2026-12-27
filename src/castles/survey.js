@@ -52,9 +52,11 @@ const newell=r=>{let x=0,y=0,z=0;r.forEach((a,i)=>{const b=r[(i+1)%r.length];x+=
  * Draws the buildings of a survey. style: wall and roof [ink, kind], trim ink, windows {kind, wide, high, every, story, from,
  * frame}, chimneys and dormers true, battle: breastwork on flat roofs. parts: [[x, z, style of the building there, with name and
  * text, windows: null for none]]; skip: true leaves it out, span: years. loose: neighbours only, left out of the small picture
- * on the map. without: a ring, buildings that begin in it are left out.
+ * on the map. without: a ring, buildings that begin in it are left out. openings: (k, ground, data) => real windows and doors in
+ * the measured walls, in the form that solid() of kit.js takes and rows() of facade.js gives.
  */
-export function measured(k,ground,data,{parts=[],without,...style}){
+export function measured(k,ground,data,{parts=[],without,openings,...style}){
+  const cut=openings?.(k,ground,data)||[]
   const inside=(b,x,z)=>b.foot.some(r=>within(r,x,z)),covered=(b,x,y,z)=>data.some(o=>o!==b&&!o.skip&&y<o.top-.5&&y>o.base-1&&inside(o,x,z))
   const styled=new Map()
   for(const [x,z,own] of parts){const b=data.find(b=>inside(b,x,z));if(b)styled.set(b,{...styled.get(b),...own})}
@@ -67,7 +69,7 @@ export function measured(k,ground,data,{parts=[],without,...style}){
     const edge=b.foot.reduce((n,r)=>n+r.reduce((m,p,i)=>m+Math.hypot(p[0]-r.at(i-1)[0],p[1]-r.at(i-1)[1]),0),0),size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0)
     if(size/edge<1.25&&edge>30)s.windows=s.battle=null
     const item=s.name&&{name:s.name,text:s.text},hold={...item?{item}:{},...s.span?{span:s.span}:{},...s.loose?{loose:true}:{}}
-    k.using(hold,()=>body(k,ground,b,s,covered))
+    k.using(hold,()=>body(k,ground,b,s,covered,cut))
   }
 }
 /** The roof: that of the style, else tiles or slate with the colour seen from above, darker and clearer than in the hazy picture. */
@@ -76,13 +78,13 @@ function roofOf(b,own){
   const [r,g,v]=b.above||[150,95,75],warm=r-v>18&&r>g*1.08,mean=(r+g+v)/3,ink=[r,g,v].map(c=>Math.round(Math.max(30,Math.min(200,warm?mean*.42+42+(c-mean)*.72:mean*.42+42+(c-mean)*.4))))
   return {ink:'#'+ink.map(c=>c.toString(16).padStart(2,'0')).join(''),kind:warm?TILES:SLATE}
 }
-function body(k,ground,b,s,covered){
+function body(k,ground,b,s,covered,cut){
   const {roll}=k,wall={ink:s.wall[0],kind:s.wall[1]??ASHLAR},roofs=roofOf(b,s.roof),key=p=>p[0].toFixed(2)+','+p[2].toFixed(2)
   const size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0),round=new Map(),faces=b.faces.map(([kind,rings])=>({kind,rings,n:newell(rings[0])}))
   const walls=faces.filter(f=>f.kind===1||f.kind===3),tops=faces.filter(f=>f.kind===0)
   // Round towers are measured as many narrow faces; their edges share a normal, so that they look round.
   for(const f of walls)for(const p of f.rings[0]){const id=key(p);if(!round.has(id))round.set(id,[]);round.get(id).push(f.n)}
-  const smooth=(f,p)=>{let x=0,z=0;for(const n of round.get(key(p)))if(n[0]*f.n[0]+n[2]*f.n[2]>.8){x+=n[0];z+=n[2]}const l=Math.hypot(x,z);return l>.1?[x/l,0,z/l]:f.n}
+  const smooth=(f,p)=>{let x=0,z=0;for(const n of round.get(key(p))||[])if(n[0]*f.n[0]+n[2]*f.n[2]>.8){x+=n[0];z+=n[2]}const l=Math.hypot(x,z);return l>.1?[x/l,0,z/l]:f.n}
   const peak=new Map()
   for(const f of tops)for(const p of f.rings[0]){const id=key(p)+p[1].toFixed(2);if(!peak.has(id))peak.set(id,{p,all:[]});peak.get(id).all.push(f.n)}
   /** One face, cut into triangles in its own plane. uv: metres on it. */
@@ -94,11 +96,33 @@ function body(k,ground,b,s,covered){
       k.tri(p,q,r,[p,q,r].map(uv),normal&&[p,q,r].map(normal))
     }
   }
+  // bands(x, y, z) of a style lays colours above each other on a wall: [[up to this height, ink, kind]], the last one without end.
+  const layers=f=>{
+    const own=f.rings.length<2&&s.bands?.(...mid(f));if(!own)return [[f,inkOf(f,wall,s.paint)]]
+    const clip=(r,at,side)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[1]-at)*side,b=(q[1]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[p.map((v,j)=>v+(q[j]-v)*t)]:[]]})
+    return own.flatMap(([to,ink,kind],i)=>{let r=f.rings[0];if(i)r=clip(r,own[i-1][0],1);if(i<own.length-1)r=clip(r,to,-1);return r.length>2?[[{...f,rings:[r]},{ink,kind:kind??wall.kind}]]:[]})
+  }
+  /** A wall with openings, in strips from one column of them to the next. */
+  const open=(f,list,[ux,uz],d)=>{
+    const place=(u,v)=>[u*ux+f.n[0]*d,v,u*uz+f.n[2]*d],all=list.map(([[x,z],y,...o])=>[x*ux+z*uz,y,...o]).sort((a,b)=>a[0]-b[0]),cuts=all.map(([u,v,kind,w,h])=>outline(kind,w,h).map(([a,b])=>[a+u,b+v])),strips=[]
+    all.forEach(([u,,,w],i)=>{const last=strips.at(-1);if(last&&u-w/2<last[1]+.02){last[1]=Math.max(last[1],u+w/2);last[2].push(cuts[i])}else strips.push([u-w/2,u+w/2,[cuts[i]]])})
+    const clip=(ring,at,side)=>ring.flatMap((p,i)=>{const q=ring[(i+1)%ring.length],a=(p[0]-at)*side,b=(q[0]-at)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[[at,p[1]+(q[1]-p[1])*t]]:[]]})
+    strips.forEach(([,to,holes],i)=>{
+      let ring=f.rings[0].map(p=>[p[0]*ux+p[2]*uz,p[1]]);if(i)ring=clip(ring,(strips[i-1][1]+strips[i][0])/2,1);if(i<strips.length-1)ring=clip(ring,(to+strips[i+1][0])/2,-1)
+      const points=[ring,...holes].flat(),v=r=>r.map(p=>new Vector2(...p))
+      for(const t of ShapeUtils.triangulateShape(v(ring),holes.map(v))){let [a,b,c]=t.map(j=>points[j]);if((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])<0)[b,c]=[c,b];k.tri(place(...a),place(...b),place(...c),[a,b,c])}
+    })
+    all.forEach((o,i)=>k.closed(place,[-f.n[0],-f.n[2]],o,cuts[i]))
+  }
   const along=n=>{const l=Math.hypot(n[0],n[2])||1;return [n[2]/l,-n[0]/l]}
   // paint(x, y, z) of a style gives other colours to a part of a building: the middle of each face decides.
   const mid=f=>{const r=f.rings[0];return [0,1,2].map(i=>(Math.min(...r.map(p=>p[i]))+Math.max(...r.map(p=>p[i])))/2)},inkOf=(f,usual,paint)=>{const own=paint?.(...mid(f));return own?{ink:own[0],kind:own[1]??usual.kind}:usual}
   k.using(wall,()=>{
-    for(const f of walls){const [ux,uz]=along(f.n);k.using(inkOf(f,wall,s.paint),()=>face(f,p=>[p[0]*ux+p[2]*uz,p[1]],p=>smooth(f,p)))}
+    for(const whole of walls)for(const [f,look] of layers(whole)){
+      const [ux,uz]=along(f.n),uv=p=>[p[0]*ux+p[2]*uz,p[1]],d=f.n[0]*f.rings[0][0][0]+f.n[2]*f.rings[0][0][2],r=f.rings[0].map(uv)
+      const mine=cut.length&&f.rings.length<2?cut.filter(([[x,z],y,,w,h])=>Math.abs(x*f.n[0]+z*f.n[2]-d)<.2&&[[-w/2,.02],[w/2,.02],[w/2,h],[-w/2,h]].every(([a,e])=>within(r,x*ux+z*uz+a,y+e))):[]
+      k.using(look,()=>{if(mine.length)open(f,mine,[ux,uz],d);else face(f,uv,p=>smooth(f,p))})
+    }
     for(const f of faces)if(f.kind===2)face(f,p=>f.n[1]<0?[p[0],p[2]]:[p[0],-p[2]])
   })
   for(const f of tops){
