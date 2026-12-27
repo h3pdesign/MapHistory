@@ -138,7 +138,7 @@ fouquet-charles-vii-of-france|p|85.7|70.6
 schongauer-madonna-of-the-rose-bower|n|200|115
 stoss-high-altar-of-st-marys-in-krakow|n|1300
 durer-self-portrait-in-a-fur-coat|p|67.1|48.9
-riemenschneider-altar-of-the-holy-blood|v|~900
+riemenschneider-altar-of-the-holy-blood|n|~900
 durer-melencolia-i|s|24|18.5
 durer-the-rhinoceros|s|23.5|29.8
 grunewald-isenheim-altarpiece|n|~500

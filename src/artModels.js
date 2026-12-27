@@ -10,6 +10,7 @@ export const artModels={
   'ancient-pergamon-altar':async()=>(await import('./sculptures/pergamon.js')).build(),
   'nicola-pulpit-in-the-pisa-baptistery':async()=>(await import('./sculptures/pisa.js')).build(),
   'stoss-angelic-salutation':async()=>(await import('./sculptures/stoss.js')).build(),
+  'riemenschneider-altar-of-the-holy-blood':async()=>(await import('./sculptures/riemenschneider.js')).build(),
 }
 
 const t=(en,de)=>language==='de'?de:en
