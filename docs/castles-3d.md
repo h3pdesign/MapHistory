@@ -23,6 +23,7 @@ True to the original: each front drawn after photographs, window by window, with
 - Colours come out stronger than written, so choose pale ones.
 - Lasers miss thin points: spires are higher than the survey says.
 - A model stays under 420,000 triangles; most need 100,000 to 300,000. It loads only when it is opened.
+- Ruins: `ruins(k,ground)` in `src/castles/ruin.js` has walls with broken tops and windows one sees the sky through, breastworks and rocks. `spis.js` shows how. Its heights were measured without a survey, in air photographs over the plan of OpenStreetMap.
 - The castle also needs a plan in `data/castles.txt`, which holds 514 already. `scripts/castles.py` builds `public/castles/map.json` from it.
 - Photographs are only looked at. Free licences count for plans and data, not for looking. Wikipedia is not a source.
 
