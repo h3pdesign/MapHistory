@@ -12,7 +12,7 @@ const found=[['-500 Alcmaeon finds thought in the brain','Alcmaeon finds thought
   ['1895 Röntgen discovers X-rays','Röntgen discovers X-rays','Röntgen entdeckt die nach ihm benannten Strahlen'],['1901 Blood groups','Blood groups','Blutgruppen'],['1967 A heart beats in another body','A heart beats in another body','Ein Herz schlägt in einem anderen Körper']]
 export const discoveries=found
 const year=key=>{const y=+key.split(' ')[0];return y<0?t(`${-y} BCE`,`${-y} v. Chr.`):String(y)}
-const first=['skin','bones','organs','blood']
+const first=['skin','bones','organs','blood'],other={female:'male',male:'female'}
 
 /** choose is told each part that is chosen. rests() tells that something covers the page. */
 export function bodyWing({chosen='',shown=first,choose,rests}){
@@ -31,7 +31,7 @@ export function bodyWing({chosen='',shown=first,choose,rests}){
   })
   list.append(...groups.map(g=>g.el))
   const switches=layers.map(layer=>{
-    const b=button('',()=>{on.has(layer.id)?on.size>1&&on.delete(layer.id):on.add(layer.id);part&&!on.has(parts.find(p=>p.id===part).layer)&&(part='');paint();stage?.choose(part,false).then(()=>stage?.show([...on]));choose(part,[...on])},make('i'),of(layer.name))
+    const b=button('',()=>{on.has(layer.id)?on.size>1&&on.delete(layer.id):on.add(layer.id);on.has(layer.id)&&on.delete(other[layer.id]);part&&!on.has(parts.find(p=>p.id===part).layer)&&(part='');paint();stage?.choose(part,false).then(()=>stage?.show([...on]));choose(part,[...on])},make('i'),of(layer.name))
     b.style.setProperty('--own',layer.colour)
     return b
   })
@@ -51,10 +51,11 @@ export function bodyWing({chosen='',shown=first,choose,rests}){
   async function pick(id,fly){
     part=id
     const own=parts.find(p=>p.id===id)
-    if(own)on.add(own.layer)
+    if(own){on.add(own.layer);on.delete(other[own.layer])}
     paint()
     if(id)rows.get(id).closest('details').open=true
     choose(part,[...on])
+    own&&stage?.layers.has(other[own.layer])&&await stage.show([...on])
     await stage?.choose(id,fly)
   }
   const turn=button('icon',()=>stage?.view(24),createElement(RotateCcw));turn.title=t('Whole body','Ganzer Körper');turn.setAttribute('aria-label',turn.title)
