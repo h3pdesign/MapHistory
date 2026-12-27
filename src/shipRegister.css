@@ -131,7 +131,8 @@
 :is(#ships,#models,#castles) .shipTile{position:relative}
 .shipTile .gunBadge{position:absolute;top:9px;right:9px}
 .buildMark{display:inline-block;padding:3px 8px;border-radius:4px;background:light-dark(#8a4b08,#f0b45e);color:light-dark(#fff,#231a00);font-size:12px;font-weight:650;line-height:1.35}
-.mark2{background:light-dark(#3c4f8f,#aebcf2);color:light-dark(#fff,#141c38)}
+.mark3{background:light-dark(#1d6b4a,#7fd6ae);color:light-dark(#fff,#0c2419)}
+.mark2,.mark4{background:light-dark(#3c4f8f,#aebcf2);color:light-dark(#fff,#141c38)}
 .shipTile .buildMark{grid-area:1/1;place-self:end start;margin:0 0 15px 9px;font-size:11.5px}
 .shipTile:has(.buildMark) img{grid-area:1/1}
 .shipHead .buildMark{margin-left:9px}

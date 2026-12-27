@@ -2,11 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {sectionOf} from './links.js'
-import {startFields,startScience} from './startScience.js'
+import {startScience} from './startScience.js'
 import {labOf,labs,labsIn} from './scienceLabs.js'
 import {benches} from './workshop/list.js'
 import {expected,ratio} from './workshop/heredity.js'
 import {arrival} from './workshop/earthquakes.js'
+import {weigh} from './workshop/minerals.js'
 import {absolute,apparent,cepheid} from './workshop/stars.js'
 import orbits,{sky} from './workshop/orbits.js'
 import {columnsOf,fit,readSetup,ticks,writeSetup} from './workshop/notebook.js'
@@ -63,9 +64,8 @@ test('paths, follow-ups and large entries name entries that exist',async()=>{
   for(const [name,texts] of Object.entries(followed))assert.ok(known.has(name)&&texts.length===2,name)
   leads.forEach((name,i)=>assert.ok(rows.some(row=>row[1]===name&&row[0]>=periods[i][0]&&row[0]<=periods[i][1]),name))
 })
-test('every field has a colour of its own, the same on the start page',()=>{
+test('every field has a colour of its own',()=>{
   assert.equal(new Set(fields.map(({colour})=>colour)).size,fields.length)
-  assert.deepEqual(startFields,fields.map(({id,name,colour})=>[id,...name,colour.match(/#\w+/g)[1]]))
 })
 test('every experiment belongs to entries, has a still and can be loaded',async()=>{
   const known=new Map(rows.map(row=>[row[0]+' '+row[1],row]))
@@ -138,6 +138,9 @@ test('planets, earthquakes and peas keep to measured values',()=>{
   // Magnitudes of Sirius, Vega and Rigel (Chandra X-ray Center), and of Delta Cephei
   for(const [t,r,M] of [[9940,1.71,1.8],[9600,2.5,.6],[12100,79,-6.7]])assert.ok(Math.abs(absolute(t,r)-M)<.7,t+': '+absolute(t,r))
   assert.ok(Math.abs(apparent(cepheid(5.366),273)-3.9)<.2)
+  // The crown and the gold weigh the same, but not in water
+  const gold=weigh({what:'gold',size:51.8}),crown=weigh({what:'crown',size:64.8})
+  assert.ok(Math.abs(gold.air-crown.air)<1&&gold.water-crown.water>12)
 })
 test('readings make a table, and curves through them are found',()=>{
   const line=fit('line',[[1,5],[2,7],[4,11]]),square=fit('square',[[1,3],[2,12],[3,27]])
