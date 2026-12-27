@@ -15,7 +15,7 @@ import {startOrders} from './startOrders.js'
 import {startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
 import {startWars} from './startWars.js'
-import {startScience} from './startScience.js'
+import {startFields,startScience} from './startScience.js'
 import {startFlights} from './startFlights.js'
 import {linerPicture,startLiners} from './startLiners.js'
 import {startAviation} from './startAviation.js'
@@ -26,7 +26,8 @@ import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
 import {startLineages} from './startLineages.js'
-import {runEngines,startEngines} from './startEngines.js'
+import {engines as machines} from './engines/list.js'
+import {runEngines} from './startEngines.js'
 import './start.css'
 import {fetch} from './files.js'
 
@@ -89,7 +90,7 @@ const sections=()=>[
     rows:[['1775-1788','The court of the Muses','Der Musenhof'],['1789-1795','Goethe finds Schiller','Goethe findet Schiller'],['1796-1805','Romantics in Jena','Romantiker in Jena'],['1816-1832','Visitors for old Goethe','Besuch beim alten Goethe']].map(([years,en,de])=>[t(en,de),links.weimar+'&years='+years])},
   {id:'inventions',row:'culture',name:t('Inventions and inventors','Erfindungen und Erfinder'),
     text:t('Drawings of inventions, the people behind them and the fairs that showed them.','Erfindungen in Zeichnungen, ihre Köpfe und die Ausstellungen, die sie zeigten.'),
-    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Engines at work','Maschinen in Bewegung'),'#history?specials=running']]},
+    rows:[[t('Inventions','Erfindungen'),'#history?inventions'],[t('German inventors','Deutsche Erfinder'),'#history?inventors'],[t('World’s fairs','Weltausstellungen'),'#history?fairs'],[t('Machines at work','Maschinen in Bewegung'),'#history?specials=running']]},
   {id:'research',row:'research',name:t('Social Spaces and Structures','Soziale Räume und Strukturen'),kicker:t('Research · PhD project','Forschung · Promotionsprojekt'),
     lead:t('How did social hierarchy become established in the Neolithic?','Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?'),
     text:t('The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.','Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten.'),
@@ -228,9 +229,9 @@ export function createStart(go){
         <p>${t('Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const engine=id=>links.history+'?specials='+id
-    const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Engines at work','Maschinen in Bewegung'),to:engine('running')})}
-        <p>${t('Look inside the engines that changed the world. Slow them down, turn them by hand, or follow a tour from part to part.','Schauen Sie in die Maschinen, die die Welt veränderten. Machen Sie sie langsamer, drehen Sie sie von Hand oder folgen Sie einem Rundgang von Teil zu Teil.')}</p></div></div>
-      <ol>${startEngines.map(({id,year,picture,name,text})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...name)}</strong><small>${year}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+    const engines=`<section class="wide cities3d engines"><div class="head"><div>${title({name:t('Machines at work','Maschinen in Bewegung'),to:engine('running')})}
+        <p>${t('Seven machines that changed the world, cut open and running, from Watt to Diesel.','Sieben Maschinen, die die Welt veränderten, aufgeschnitten und in Bewegung, von Watt bis Diesel.')}</p></div></div>
+      <ol>${machines.map(({id,year,picture,kind})=>`<li><a href="${engine(id)}"><img src="${picture}" alt="" loading="lazy" data-engine="${id}"><strong>${t(...kind)}</strong><small>${year}</small></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
     const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:historian('cards')})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
@@ -248,8 +249,8 @@ export function createStart(go){
         <a class="all" href="${links.civilisations}">${t('Open the comparison','Vergleich öffnen')}</a><nav aria-label="${t('Technologies','Technologien')}">${[['writing','Writing','Schrift'],['numbers','Numbers','Zahlen'],['wheel','Wheel','Rad'],['iron','Iron','Eisen'],['paper','Paper','Papier']].map(([id,en,de])=>`<a href="${links.civilisations}?tech=${id}">${t(en,de)}</a>`).join('')}</nav></div></section>`
     const science=`<section class="feature science"><a class="cover" href="${links.science}">${picture('science')}<span>${t('From Copernicus’ Sun to a black hole','Von Kopernikus’ Sonne bis zum Schwarzen Loch')}</span></a>
       <div class="about">${title({name:t('Science and discoveries','Wissenschaft und Entdeckungen'),to:links.science})}
-        <p>${t('387 discoveries and inventions in time, with pictures and sources: plants, animals, medicine, stars and numbers, and over a hundred by Greeks and Romans.','387 Entdeckungen und Erfindungen in der Zeit, mit Bildern und Quellen: Pflanzen, Tiere, Medizin, Sterne und Zahlen, und über hundert von Griechen und Römern.')}</p>
-        <a class="all" href="${links.science}">${t('Open the section','Bereich öffnen')}</a><nav aria-label="${t('More on science','Mehr zur Wissenschaft')}">${[['field=plants','Plants','Pflanzen'],['field=animals','Animals','Tiere'],['culture=greek','Greeks','Griechen'],['culture=roman','Romans','Römer']].map(([to,en,de])=>`<a href="${links.science}?${to}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=ś">${t('On the map','Auf der Karte')}</a></nav></div>
+        <p>${t('535 discoveries and inventions from Egyptian papyri to the Webb telescope, with pictures and sources, over a hundred of them by Greeks and Romans. Nine paths tell how one led to the next.','535 Entdeckungen und Erfindungen von ägyptischen Papyri bis zum Webb-Teleskop, mit Bildern und Quellen, über hundert davon von Griechen und Römern. Neun Pfade erzählen, wie eine zur nächsten führte.')}</p>
+        <a class="all" href="${links.science}">${t('Open the section','Bereich öffnen')}</a><nav aria-label="${t('More on science','Mehr zur Wissenschaft')}">${startFields.map(([id,en,de,colour])=>`<a class="field" style="--tone:${colour}" href="${links.science}?field=${id}">${t(en,de)}</a>`).join('')}<a href="${links.science}?culture=greek">${t('Greeks','Griechen')}</a><a href="${links.science}?culture=roman">${t('Romans','Römer')}</a><a href="${links.history}?area=ś">${t('On the map','Auf der Karte')}</a></nav></div>
       <ul aria-label="${t('Discoveries','Entdeckungen')}">${startScience.map(([key,image,years,...name])=>`<li><a href="${links.science}?entry=${encodeURIComponent(key)}"><img src="./science/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(...years)}</small></a></li>`).join('')}</ul></section>`
     const raid=id=>links.raids+'&raids='+encodeURIComponent(id)
     const raids=`<section class="feature raids"><a class="cover" href="${links.raids}">${picture('raids')}<span>${t('Share of the dwellings destroyed in each city by 1945','Anteil der zerstörten Wohnungen je Stadt bis 1945')}</span></a>

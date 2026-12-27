@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Compass,Flame,Globe,MapPin,Rotate3d,Swords,Volume2,VolumeX} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Box,ChevronLeft,ChevronRight,Compass,Globe,MapPin,Rotate3d,Swords} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {openLink} from './links.js'
@@ -11,7 +11,8 @@ import {specials} from './shipSpecials.js'
 import {landFacts,landModels,landPicture} from './land/register.js'
 import {airFacts,airshipModels,planeModels} from './airRegister.js'
 import {bands,gunBadge,gunBand} from './shipGuns.js'
-import {gunSound} from './gunSound.js'
+import {modelTools} from './modelTools.js'
+import {driveOf} from './motors.js'
 import {century,grouped,tileWall} from './tileWall.js'
 import './shipRegister.css'
 
@@ -44,7 +45,7 @@ const countries={
   egypt:['Egypt','Ägypten'],greece:['Greeks','Griechen'],macedon:['Macedonia','Makedonien'],thrace:['Thrace','Thrakien'],phoenicia:['Phoenicians','Phönizier'],persia:['Persian Empire','Perserreich'],carthage:['Carthage','Karthago'],rome:['Rome','Rom'],india:['India','Indien'],arabia:['Arabia','Arabien'],china:['China','China'],japan:['Japan','Japan'],korea:['Korea','Korea'],norse:['Norse','Nordleute'],rus:['Rus','Rus'],
   venice:['Venice','Venedig'],genoa:['Genoa','Genua'],papal:['Papal States','Kirchenstaat'],malta:['Malta','Malta'],ottoman:['Ottoman Empire','Osmanisches Reich'],portugal:['Portugal','Portugal'],spain:['Spain','Spanien'],england:['England','England'],scotland:['Scotland','Schottland'],britain:['Britain','Großbritannien'],ireland:['Ireland','Irland'],france:['France','Frankreich'],netherlands:['Netherlands','Niederlande'],
   denmark:['Denmark and Norway','Dänemark und Norwegen'],norway:['Norway','Norwegen'],sweden:['Sweden','Schweden'],holstein:['Holstein','Holstein'],germany:['Germany and Prussia','Deutschland und Preußen'],austria:['Austria','Österreich'],italy:['Italy','Italien'],russia:['Russia','Russland'],poland:['Poland','Polen'],belgium:['Belgium','Belgien'],
-  usa:['United States','Vereinigte Staaten'],confederate:['Confederate States','Konföderierte Staaten'],canada:['Canada','Kanada'],newfoundland:['Newfoundland','Neufundland'],firstnations:['First Nations','First Nations'],argentina:['Argentina','Argentinien'],hawaii:['Hawaii','Hawaii'],australia:['Australia','Australien'],many:['Many peoples','Viele Völker']
+  usa:['United States','Vereinigte Staaten'],confederate:['Confederate States','Konföderierte Staaten'],canada:['Canada','Kanada'],newfoundland:['Newfoundland','Neufundland'],firstnations:['First Nations','First Nations'],argentina:['Argentina','Argentinien'],peru:['Peru','Peru'],chile:['Chile','Chile'],hawaii:['Hawaii','Hawaii'],australia:['Australia','Australien'],many:['Many peoples','Viele Völker']
 }
 export const known={periods,kinds,countries}
 // The parts of the register: name and the kinds that belong to it.
@@ -66,6 +67,7 @@ const measuredModels={
   yamato:['No plan of the yard was found that can be used freely. Hull, turrets, tower, funnel and masts are measured on photographs: the trials of October 1941, the fitting out, the view from the air, and her sister Musashi in 1944. The breadths and the places of the light guns are estimated. She is shown as in 1944, with six more twin 12.7 cm mounts where two turrets stood before. '+small[0],'Ein frei nutzbarer Plan der Werft hat sich nicht gefunden. Rumpf, Türme, Turmmast, Schornstein und Masten sind auf Fotos vermessen: Probefahrt im Oktober 1941, Ausrüstung, Luftbild und die Schwester Musashi 1944. Breiten und Plätze der leichten Geschütze sind geschätzt. Gezeigt ist sie wie 1944, mit sechs weiteren 12,7-cm-Zwillingen, wo vorher zwei Türme standen. '+small[1],[['Yamato on her trials, 30 October 1941 (US Navy photograph)','https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-xz/yamato.htm'],['Musashi leaving Brunei, October 1944 (US Navy photograph)','https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-m/musashi.htm'],['Combined Fleet, record of the Yamato','http://www.combinedfleet.com/yamato.htm']]],
   musashi:['No plan of the yard was found that can be used freely. The model is measured on photographs of the Musashi in 1944 and of her sister Yamato. The breadths and the places of the light guns are estimated. She is shown as in 1944, with light guns where two turrets stood before. '+small[0],'Ein frei nutzbarer Plan der Werft hat sich nicht gefunden. Das Modell ist auf Fotos der Musashi von 1944 und der Schwester Yamato vermessen. Breiten und Plätze der leichten Geschütze sind geschätzt. Gezeigt ist sie wie 1944, mit leichten Geschützen, wo vorher zwei Türme standen. '+small[1],[['Yamato on her trials, 30 October 1941 (US Navy photograph)','https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-xz/yamato.htm'],['Musashi leaving Brunei, October 1944 (US Navy photograph)','https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-m/musashi.htm'],['Combined Fleet, record of the Musashi','http://www.combinedfleet.com/musashi.htm']]],
   iowa:['Hull and superstructure are measured on the US Navy’s general plans of her sister Missouri of 1944 and on the docking plan of the class. The open bridge round the conning tower, as Iowa and New Jersey first had it, follows photographs, and the breadth at the waterline is partly estimated. Both ships are shown in plain blue-grey; the camouflage pattern the Iowa wore in 1944 is left out. '+small[0],'Rumpf und Aufbauten sind nach den Generalplänen der US-Marine für die Schwester Missouri von 1944 und dem Dockplan der Klasse vermessen. Die offene Brücke um den Kommandoturm, wie Iowa und New Jersey sie zuerst hatten, folgt Fotos, die Breite an der Wasserlinie ist teilweise geschätzt. Beide Schiffe sind einfarbig blaugrau gezeigt, das Tarnmuster der Iowa von 1944 fehlt. '+small[1],[['General plans of the Missouri, 1944 (US Navy)','https://archive.org/details/bb63bogp1944'],['Docking plan of the Iowa class (US Navy)','https://archive.org/details/bb61classgad194x'],['Photographs of the Iowa, US Navy (ibiblio.org)','https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-i/bb61.htm'],['The bridge of the New Jersey (New Jersey State Library)','https://dspace.njstatelib.org/items/9923a2df-06d0-4987-a3ca-3dcbdf3a5767']]],
+  fletcher:['The model is measured on the US Navy’s general plans of the Sigsbee of 1944. It stands for all ships of the class with the square bridge. '+small[0],'Das Modell ist nach den Generalplänen der US-Marine für die Sigsbee von 1944 vermessen. Es steht für alle Schiffe der Klasse mit eckiger Brücke. '+small[1],[['Booklet of General Plans, USS Sigsbee, 1944','https://archive.org/details/dd502bogp1944']]],
   deutschland33:['The model is measured on the general plans of her yard, scale 1:200, and shows her in her first years. '+small[0],'Das Modell ist nach den Generalplänen der Werft im Maßstab 1:200 vermessen und zeigt sie in ihren ersten Jahren. '+small[1],[['General plans of the Deutschland (Bundesarchiv)','https://archive.org/details/yn219bogp193x']]],
   scharnhorst39:['The model is measured on the general plans of the Scharnhorst, 1:200, and shows her after the changes of 1939. The later bow, funnel cap and mainmast follow photographs. '+small[0],'Das Modell ist nach den Generalplänen der Scharnhorst im Maßstab 1:200 vermessen und zeigt sie nach dem Umbau von 1939. Der spätere Bug, die Schornsteinkappe und der Großmast folgen Fotos. '+small[1],[...scharnhorstPlans,['Photographs of the Scharnhorst, US Navy (ibiblio.org)','https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/germany/gersh-s/scharn2.htm']]],
   gneisenau38:['The model is measured on the general plans of the Scharnhorst class, 1:200. The bow and the funnel cap added in 1939 follow photographs. '+small[0],'Das Modell ist nach den Generalplänen der Scharnhorst-Klasse im Maßstab 1:200 vermessen. Der 1939 geänderte Bug und die Schornsteinkappe folgen Fotos. '+small[1],scharnhorstPlans],
@@ -86,18 +88,18 @@ const measuredModels={
 const themes=new Map(areas.map(a=>[a.id,a.name]))
 const eventLink=([year,title])=>'#history?event='+encodeURIComponent(year+' '+title)
 // Type, theme, country and period put the ships into groups, the others into one row.
-const orders={kind:['By type','Nach Typ'],theme:['By theme','Nach Thema'],country:['By country','Nach Land'],period:['By period','Nach Zeit'],year:['By year','Nach Jahr'],name:['By name','Nach Namen'],length:['By length','Nach Länge'],guns:['By guns','Nach Geschützen']}
+const orders={kind:['By type','Nach Typ'],theme:['By theme','Nach Thema'],country:['By nationality','Nach Nationalität'],period:['By period','Nach Zeit'],year:['By year','Nach Jahr'],name:['By name','Nach Namen'],length:['By length','Nach Länge'],guns:['By guns','Nach Geschützen']}
 
 /** The register: a wall of all ships of the journeys and sea battles, of aircraft, airships, tanks, guns and soldiers, and a page for each with its model on a stand. */
 export function createShips(leave){
   const el=make('dialog')
   el.id='ships'
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
-    <div class="shipTools"><input type="search"><select data-kind></select><select data-country></select><select data-theme></select><select data-order></select><button type="button" data-story aria-pressed="false"></button><span role="status"></span><div class="shipPeriods shipParts" role="group"></div><div class="shipPeriods" role="group"></div></div>
+    <div class="shipTools"><input type="search"><select data-kind></select><select data-country></select><select data-theme></select><select data-order></select><button type="button" data-story aria-pressed="false"></button><span role="status"></span><div class="shipPeriods shipParts" role="group"></div><div class="shipPeriods" role="group"></div><div class="shipPeriods shipNations" role="group"></div></div>
     <div class="shipWall"><p class="shipLead"></p><div class="gunLegend"></div><div class="shipSpecials"></div><div class="shipTiles"></div><button class="shipMore"></button></div>
     <article class="shipOne" tabindex="-1" hidden></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),theme=q('[data-theme]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),partChips=q('.shipParts'),chips=q('.shipPeriods:not(.shipParts)')
+  const q=s=>el.querySelector(s),header=q('header'),wall=q('.shipWall'),tiles=q('.shipTiles'),one=q('.shipOne'),search=q('[type=search]'),kind=q('[data-kind]'),country=q('[data-country]'),theme=q('[data-theme]'),order=q('[data-order]'),story=q('[data-story]'),more=q('.shipMore'),partChips=q('.shipParts'),chips=q('.shipPeriods:not(.shipParts,.shipNations)'),nations=q('.shipNations')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -130,7 +132,7 @@ export function createShips(leave){
       },
       theme:()=>[theme,grouped(found,s=>[...s.a||''].filter(id=>!theme.value||id===theme.value),[...themes.keys()]).sort((a,b)=>b[1].length-a[1].length),id=>t(...themes.get(id))],
       period:()=>[null,grouped(found,s=>periods.filter(p=>within(s,p)).map(p=>p[0]),periods.map(p=>p[0]).filter(id=>!period||id===period)),id=>t(...periods.find(p=>p[0]===id)[3])]
-    }[order.value]?.()
+    }[order.value==='country'&&country.value?'kind':order.value]?.()
     if(groups?.[1].length>1){
       const [field,list,title]=groups
       return rows.groups(list.map(([id,items])=>({title:title(id),items:items.toSorted((a,b)=>fame(b)-fame(a)),open:id?()=>{
@@ -156,9 +158,21 @@ export function createShips(leave){
     b.dataset.guns=id
     return b
   }))
+  /** A button for each nationality among the models that fit the other filters, the one with the most models first. */
+  function nationChips(fitting){
+    const counts=new Map,held=nations.contains(document.activeElement),left=nations.scrollLeft
+    for(const s of fitting)counts.set(s.c,(counts.get(s.c)||0)+1)
+    if(country.value&&!counts.has(country.value))counts.set(country.value,0)
+    const chip=(id,name,n)=>{const b=button('',()=>{country.value=country.value===id?'':id;filter()},name,make('small','',number(n)));b.setAttribute('aria-pressed',String(country.value===id));return b}
+    nations.replaceChildren(chip('',t('All nationalities','Alle Nationalitäten'),fitting.length),...[...counts].sort((a,b)=>b[1]-a[1]).map(([id,n])=>chip(id,t(...countries[id]),n)))
+    nations.scrollLeft=left
+    if(held)nations.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  }
   function filter(){
     const terms=normalize(search.value.trim()).split(/\s+/),time=periods.find(p=>p[0]===period)
-    found=ships.filter(s=>(!part||parts[part][1].includes(s.k))&&(!kind.value||s.k===kind.value)&&(!country.value||s.c===country.value)&&(!theme.value||s.a?.includes(theme.value))&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
+    const fitting=ships.filter(s=>(!part||parts[part][1].includes(s.k))&&(!kind.value||s.k===kind.value)&&(!theme.value||s.a?.includes(theme.value))&&(story.getAttribute('aria-pressed')!=='true'||s.s)&&(!guns||s.badge&&s.badge.scale+s.badge.level===guns)&&(!time||within(s,time))&&terms.every(w=>s.words.includes(w)))
+    found=country.value?fitting.filter(s=>s.c===country.value):fitting
+    nationChips(fitting)
     // The ships found stand at the top.
     q('.shipSpecials').hidden=!!(part&&part!=='ships'||order.value!=='kind'||terms[0]||kind.value||country.value||theme.value||guns||time||story.getAttribute('aria-pressed')==='true')
     arrange()
@@ -323,18 +337,6 @@ export function createShips(leave){
     const stop=onLanguage(fill),end=clear
     clear=()=>{stop();end?.()}
   }
-  /** The button that fires the guns of a model, and one for their sound. */
-  function trigger(model){
-    const fire=button('fireGuns',()=>{
-      if(fire.getAttribute('aria-disabled')==='true')return
-      fire.setAttribute('aria-disabled','true')
-      setTimeout(()=>fire.setAttribute('aria-disabled','false'),model.fire()*1000)
-    },icon(Flame),make('span','',t('Fire','Feuern')))
-    const sound=button('gunSound',()=>{gunSound.toggle();mark()})
-    const mark=()=>{const on=gunSound.on;sound.replaceChildren(icon(on?Volume2:VolumeX));sound.setAttribute('aria-pressed',on);sound.title=t('Sound of the guns','Ton der Geschütze');sound.setAttribute('aria-label',sound.title)}
-    mark()
-    return make('div','gunTools',sound,fire)
-  }
   // The ships beside one are leafed through, which is no step of its own.
   async function show(s,step=s!==current){
     if(step)leaving()
@@ -343,7 +345,7 @@ export function createShips(leave){
     if(one.hidden)top=wall.scrollTop
     current=s
     special=null
-    const d=details.ships[s.id],[box,host,type]=s.land?landPage(s):page(s,d)
+    const d=details.ships[s.id],[box,host,type]=s.land?landPage(s):page(s,d),drive=driveOf(s,d)
     one.replaceChildren(bar(s),box)
     one.hidden=false
     wall.hidden=true
@@ -356,11 +358,11 @@ export function createShips(leave){
       // The picture stays until the model stands, and for good where there is no WebGL.
       await new Promise(r=>setTimeout(r,60))
       if(mine!==turn||!el.open)return
-      if(s.land)stage=planeStage(host,s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,year:s.y,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
-      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
+      if(s.land)stage=planeStage(host,s.land.air?buildAir(s.id,innerWidth>900):buildLand(s.id),{title:nameOf(s),sub:s.land.air?[span(s),s.l&&metres(s.l)+' m'].filter(Boolean).join(' · '):`${type} · ${span(s)}`,year:s.y,arms:drive?.arms,label:t(`Model: ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
+      else{stage=shipStage(host,d.model,{title:nameOf(s),sub:s.t?span(s):`${type} · ${span(s)}`,year:s.y,named:!s.t,label:t(`Model of the ship ${nameOf(s)}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell des Schiffs ${nameOf(s)}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)})
       stage.view(8,6,1.04,false)}
       host.classList.add('ready')
-      if(stage.armed)host.append(trigger(stage))
+      host.append(modelTools(stage,{id:s.id,drive,guns:true}))
     }catch(e){console.warn(e);host.parentElement.classList.add('flat')}
   }
   /** Leads from a ship back to the wall. */
@@ -384,7 +386,8 @@ export function createShips(leave){
     search.placeholder=t('Ship, aircraft, tank, unit or battle','Schiff, Flugzeug, Panzer, Einheit oder Schlacht')
     search.setAttribute('aria-label',t('Search the register','Register durchsuchen'))
     kind.setAttribute('aria-label',t('Type','Typ'))
-    country.setAttribute('aria-label',t('Country','Land'))
+    country.setAttribute('aria-label',t('Nationality','Nationalität'))
+    nations.setAttribute('aria-label',t('Nationality','Nationalität'))
     story.textContent=t('With a story','Mit Geschichte')
     chips.setAttribute('aria-label',t('Period','Zeit'))
     const has=field=>new Set(ships.map(s=>s[field]))
@@ -394,7 +397,7 @@ export function createShips(leave){
     options(kind,t('All types','Alle Typen'),Object.entries(kinds).filter(([id])=>has('k').has(id)&&(!part||parts[part][1].includes(id))).map(([id,n])=>[id,t(...n)]))
     theme.setAttribute('aria-label',t('Theme','Thema'))
     options(theme,t('All themes','Alle Themen'),[...themes].filter(([id])=>ships.some(s=>s.a?.includes(id))).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
-    options(country,t('All countries','Alle Länder'),Object.entries(countries).filter(([id])=>has('c').has(id)).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
+    options(country,t('All nationalities','Alle Nationalitäten'),Object.entries(countries).filter(([id])=>has('c').has(id)).map(([id,n])=>[id,t(...n)]).sort((a,b)=>a[1].localeCompare(b[1],language)))
     partChips.setAttribute('aria-label',t('Part of the register','Teil des Registers'))
     partChips.replaceChildren(...[['',[['Everything','Alles']]],...Object.entries(parts)].map(([id,[n]])=>{const b=button('',()=>choosePart(id),t(...n));b.dataset.part=id;return b}))
     chips.replaceChildren(...[['','','',['All periods','Alle Zeiten']],...periods].map(([id,,,n])=>{const b=button('',()=>{period=id;filter()},t(...n));b.dataset.period=id;return b}))

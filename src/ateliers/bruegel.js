@@ -6,6 +6,13 @@ export const bruegel=story('bruegel',{
   work:'bruegel-the-tower-of-babel',outline,line:'#3a3026',
   artist:['Pieter Bruegel the Elder','Pieter Bruegel der Ältere'],title:['The Tower of Babel','Der Turmbau zu Babel'],
   parts:['ground','sky','town','sea','hill','tower','king'],primed:['#ebe1c8','#d8caa8'],under:[[44,36,28],[96,78,56],[158,134,100],[214,196,160]],
+  details:{
+    0:['Oil on oak, 114 by 155 centimetres and almost 4 centimetres thick. It hangs in the Kunsthistorisches Museum in Vienna.','Öl auf Eichenholz, 114 mal 155 Zentimeter und fast 4 Zentimeter dick. Das Bild hängt im Kunsthistorischen Museum in Wien.'],
+    1:['The Bible does not say what the tower looked like. Most painters before Bruegel drew a slim, square one. His round giant became the tower everyone has in mind.','Die Bibel sagt nicht, wie der Turm aussah. Vor Bruegel malte man ihn meist schlank und eckig. Sein runder Riese wurde zu dem Turm, den heute jeder vor Augen hat.'],
+    3:['The core of the tower is living rock. The builders cut it away and wall it in at once. So below they are still laying the first stones while above they are in the clouds.','Der Kern des Turms ist gewachsener Fels. Die Bauleute hauen ihn ab und ummauern ihn zugleich. Unten legen sie noch die ersten Steine, oben sind sie schon in den Wolken.'],
+    4:['The big crane has a wheel in which men walk like hamsters. Such machines are known from real sites, for example from the cathedral of Antwerp.','Der große Kran hat ein Rad, in dem Männer laufen wie Hamster. Solche Maschinen gab es wirklich, etwa an der Kathedrale von Antwerpen.'],
+    6:['In 1566 Jonghelinck pledged his pictures to the city of Antwerp as security for a friend’s debt of 16,000 guilders. Among them were sixteen works by Bruegel.','1566 verpfändete Jonghelinck seine Bilder der Stadt Antwerpen als Sicherheit für die Schuld eines Freundes von 16.000 Gulden. Darunter waren sechzehn Werke von Bruegel.']
+  },
   chapters:[
     ['1552','room','ground',[antwerp,rome],
       ['He swallowed the Alps','Er verschluckte die Alpen'],

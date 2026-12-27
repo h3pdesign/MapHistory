@@ -170,11 +170,12 @@ export function createZeppelins(leave){
     mark()
     const mine=++asked
     try{
-      const [{planeStage},{buildAirship}]=await Promise.all([import('./planeStage.js'),import('./airships.js')])
+      const [{modelTools},{motorOf},{planeStage},{buildAirship}]=await Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./airships.js')])
       if(mine!==asked||!el.open)return
       const small=innerWidth<=900
       model=planeStage(stand,buildAirship(s.id,!small),{title:of(s.n),sub:`${s.a.slice(0,4)} · ${number(s.size[0],1)} m`,label:t(`Model of ${s.n[0]}. The arrow keys turn it.`,`Modell von ${s.n[1]}. Die Pfeiltasten drehen es.`)})
       model.view(34,9,small?.9:.96)
+      stand.append(modelTools(model,{id:'air-'+s.id,drive:motorOf('air-'+s.id)}))
     }catch(e){
       console.warn(e)
       if(mine===asked)stand.replaceChildren(Object.assign(new Image(),{src:model3(s.id),alt:of(s.n)}))

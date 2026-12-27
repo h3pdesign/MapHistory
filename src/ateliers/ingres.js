@@ -6,6 +6,13 @@ export const ingres=story('ingres',{
   work:'ingres-napoleon-i-on-his-imperial-throne',outline,line:'#4a3828',
   artist:['Jean-Auguste-Dominique Ingres','Jean-Auguste-Dominique Ingres'],title:['Napoleon I on his Imperial Throne','Napoleon I. auf dem Kaiserthron'],
   parts:['ground','throne','carpet','ermine','red','gold','face','sceptres'],primed:['#e2d7c2','#d2c5ac'],under:[[52,38,27],[108,84,60],[168,142,108],[224,206,176]],
+  details:{
+    0:['Oil on canvas, 2.60 by 1.63 metres. It hangs in the Army Museum in the Hôtel des Invalides in Paris.','Öl auf Leinwand, 2,60 mal 1,63 Meter. Das Bild hängt im Armeemuseum im Hôtel des Invalides in Paris.'],
+    1:['The statue of Zeus at Olympia was lost long ago. Ingres knew it only from descriptions and from small pictures on coins and gems.','Die Zeusstatue von Olympia ist seit langem verloren. Ingres kannte sie nur aus Beschreibungen und von kleinen Bildern auf Münzen und Gemmen.'],
+    3:['The bees come from the grave of Childeric, found in Tournai in 1653. There lay some 300 little insects of gold and garnet. In 1831 most of them were stolen in Paris and melted down.','Die Bienen stammen aus dem Grab Childerichs, 1653 in Tournai entdeckt. Dort lagen rund 300 kleine Insekten aus Gold und Granat. 1831 wurden die meisten in Paris gestohlen und eingeschmolzen.'],
+    4:['The sceptre is real. It was made in the 14th century for Charles V of France and survived the Revolution. It is in the Louvre today.','Das Zepter gibt es wirklich. Es wurde im 14. Jahrhundert für Karl V. von Frankreich gemacht und überstand die Revolution. Heute ist es im Louvre.'],
+    6:['Gothic was an insult then. It meant stiff and out of date. Ingres had really looked at van Eyck, whose altar stood in Paris, and that was just what they could not forgive.','Gotisch war damals ein Schimpfwort. Es hieß steif und veraltet. Ingres hatte wirklich van Eyck studiert, dessen Altar in Paris stand, und genau das verzieh man ihm nicht.']
+  },
   chapters:[
     ['1780','room','ground',[montauban,toulouse,paris],
       ['A pupil of David','Ein Schüler Davids'],

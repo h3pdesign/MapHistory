@@ -6,6 +6,13 @@ export const poussin=story('poussin',{
   work:'poussin-the-arcadian-shepherds',outline,line:'#d8c6a2',
   artist:['Nicolas Poussin','Nicolas Poussin'],title:['The Arcadian Shepherds','Die Hirten von Arkadien'],
   parts:['ground','clouds','trees','earth','tomb','shepherds','kneeling','yellow','blue','woman'],primed:['#96694a','#7c5439'],under:[[36,25,18],[86,62,43],[146,114,82],[212,186,146]],
+  details:{
+    0:['Oil on canvas, about 85 by 121 centimetres. It hangs in the Louvre in Paris.','Öl auf Leinwand, etwa 85 mal 121 Zentimeter. Das Bild hängt im Louvre in Paris.'],
+    2:['Around 1627 Poussin had painted the subject before. In that picture, now at Chatsworth in England, the shepherds rush to the tomb and are startled. Here they think.','Um 1627 hatte Poussin das Thema schon einmal gemalt. Auf jenem Bild, heute in Chatsworth in England, stürzen die Hirten erschrocken zum Grab. Hier denken sie nach.'],
+    3:['The words come from a picture by Guercino from about 1620. There a skull lies on the stone, with a mouse and a fly. Poussin leaves the skull out.','Die Worte stammen von einem Bild Guercinos um 1620. Dort liegt ein Schädel auf dem Stein, mit Maus und Fliege. Poussin lässt den Schädel weg.'],
+    5:['In 1936 Erwin Panofsky wrote a famous essay about these four words. He showed how a threat of Death slowly became a gentle memory of happiness.','1936 schrieb Erwin Panofsky einen berühmten Aufsatz über diese vier Worte. Er zeigte, wie aus der Drohung des Todes langsam eine sanfte Erinnerung an das Glück wurde.'],
+    7:['Many treasure hunters believed the tomb stood near Rennes-le-Château in southern France. The tomb they mean was built only in the 20th century.','Schatzsucher glaubten, das Grab stehe bei Rennes-le-Château in Südfrankreich. Das Grab, das sie meinen, wurde erst im 20. Jahrhundert gebaut.']
+  },
   chapters:[
     ['1594','room','ground',[andelys,paris,rome],
       ['Three attempts to reach Rome','Drei Anläufe nach Rom'],

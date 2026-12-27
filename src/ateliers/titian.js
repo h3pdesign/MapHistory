@@ -6,6 +6,13 @@ export const titian=story('titian',{
   work:'titian-charles-v-at-muhlberg',outline,line:'#e0cfa8',
   artist:['Titian','Tizian'],title:['Charles V at Mühlberg','Karl V. bei Mühlberg'],
   parts:['ground','land','trees','horse','cloth','rider','plume','lance'],primed:['#8a6a48','#6e5236'],under:[[32,23,16],[74,53,35],[132,100,66],[202,170,122]],
+  details:{
+    0:['Oil on canvas, 3.35 by 2.83 metres. It hangs in the Prado in Madrid and became the model for riders on throne room walls all over Europe.','Öl auf Leinwand, 3,35 mal 2,83 Meter. Das Bild hängt im Prado in Madrid und wurde zum Vorbild für Herrscher zu Pferd in ganz Europa.'],
+    1:['X-rays show a different start. Charles sat lower, looked at us and held the lance in both hands.','Röntgenbilder zeigen einen anderen Anfang. Karl saß tiefer, blickte uns an und hielt die Lanze mit beiden Händen.'],
+    3:['When the canvas stood out of doors to dry in Augsburg, it fell and was torn at the horse. The Augsburg painter Christoph Amberger helped with the repair.','Als die Leinwand in Augsburg zum Trocknen im Freien stand, stürzte sie um und riss am Pferd. Der Augsburger Maler Christoph Amberger half beim Ausbessern.'],
+    4:['The armour was made around 1544 by Desiderius Helmschmid in Augsburg. On the breastplate one can see the Virgin and Child. Few portraits can still be compared with the real thing.','Die Rüstung schuf um 1544 Desiderius Helmschmid in Augsburg. Auf der Brust sieht man Maria mit dem Kind. Nur wenige Porträts lassen sich noch mit dem echten Stück vergleichen.'],
+    7:['In the Civil War the picture travelled by lorry as far as Geneva. In 2000 and 2001 the Prado cleaned it, and the evening sky became deep again.','Im Bürgerkrieg reiste das Bild auf Lastwagen bis nach Genf. 2000 und 2001 reinigte es der Prado, und der Abendhimmel bekam wieder Tiefe.']
+  },
   chapters:[
     ['1548','room','ground',[pieve,venice,augsburg],
       ['Over the Alps in January','Im Januar über die Alpen'],
