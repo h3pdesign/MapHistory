@@ -28,6 +28,7 @@ import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
 import {startLineages} from './startLineages.js'
+import {startToday} from './startToday.js'
 import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
 import './start.css'
@@ -51,6 +52,17 @@ const warTabs=()=>{
   return [...groups.filter(g=>!late.includes(g)),...late.length?[{name:Math.min(...years)+'–'+Math.max(...years),tone:late[0].tone,rows:late.flatMap(g=>g.rows)}]:[]]
     .map(g=>({...g,rows:g.rows.map(b=>[b.name[language==='de'?1:0],yearText(b.year,language==='de'),'#'+b.id])}))
 }
+// What the random discovery may show at once, by kind. Of the battles since 1914 only those that have a picture on this page anyway.
+const discoveries=()=>[
+  battles.filter(b=>b.year<1914||startSeaBattles.includes(b.id)).map(b=>({kind:['Battle','Schlacht'],name:b.name,years:()=>yearText(b.year,language==='de'),to:'#'+b.id,image:`./battles/${b.id}-thumb.webp`})),
+  castles3d.map(c=>({kind:['Castle in 3D','Burg in 3D'],name:c.name,years:()=>spanText(c.years),to:c.link,image:c.picture})),
+  startCities.map(([to,image,years,name])=>({kind:['City in 3D','Stadt in 3D'],name,years:()=>spanText(years),to,image:`./start/${image}.webp`})),
+  machines.map(({id,year,picture,kind})=>({kind:['Machine at work','Maschine in Bewegung'],name:kind,years:()=>year,to:links.history+'?specials='+id,image:picture})),
+  startShipDetails.map(([id,name,year])=>({kind:['Ship in detail','Schiff im Detail'],name:[name,name],years:()=>year,to:links.ships+'?special='+id,image:`./ships/${id}/cover.webp`})),
+  startFlights.map(([id,year,...name])=>({kind:['Zeppelin flight','Zeppelinfahrt'],name,years:()=>year,to:links.zeppelins+'?flight='+id,image:`./start/flyovers/${id}.webp`})),
+  startScience.map(([key,image,years,...name])=>({kind:['Science','Wissenschaft'],name,years:()=>t(...years),to:links.science+'?entry='+encodeURIComponent(key),image:`./science/${image}.webp`})),
+  journeyGroups.flatMap(g=>g.rows).map(([id,years,en,de=en])=>({kind:['Journey','Reise'],name:[en,de],years:()=>inGerman(years),to:links.expeditions+'?route='+id}))
+]
 // Everything the app offers. Each entry opens its view directly. A section with tabs has a row of its own. Each tab is
 // {name,tone,rows} with rows of [name, years, address], where tone colours it. The tab marked first is open at the start.
 // more holds links beside the title. The others are small cards of equal height with at most four links, [name, address],
@@ -136,7 +148,7 @@ export function createStart(go){
   const q=s=>el.querySelector(s),input=q('input')
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
-  const painters=paintersAtWork()
+  const painters=paintersAtWork(),today=startToday(discoveries())
   let archive,shown=0,flight=0
   // The open tab of each section, which stays when the language changes.
   const opened={}
@@ -281,7 +293,7 @@ export function createStart(go){
         ${all.map(([,,section],i)=>`<div role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${i===open?'':' hidden'}>${section}</div>`).join('')}</div>`
     }
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
-    q('.sectionCards').innerHTML=first+told+'<section class="studio"></section>'
+    q('.sectionCards').innerHTML='<section class="today"></section>'+first+told+'<section class="studio"></section>'
       +tabbed('sights',t('Castles, cities and machines in 3D','Burgen, Städte und Maschinen in 3D'),[[t('Castles','Burgen'),'#6b7a2c',castles],[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines]])
       +others[0]+moon
       +tabbed('models',t('Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen'),[
@@ -293,6 +305,8 @@ export function createStart(go){
       +tabbed('wars',t('Wars','Kriege'),[[t('Sea battles in 3D','Seeschlachten in 3D'),'#1a6c80',seaBattles],[t('World Wars','Weltkriege'),'#a3402f',worldwars],[t('Bombing war','Bombenkrieg'),'#5d6470',raids]])
       +others.slice(1).join('')+cardRows.map(row=>all.filter(s=>s.row===row)).filter(row=>row.length)
       .map(row=>`<div class="cards ${row[0].row}${row.length<3?' flat':row.length===4?' four':''}">${row.map(card).join('')}</div>`).join('')
+    q('.today').replaceWith(today.el)
+    today.render()
     q('.studio').replaceWith(painters.el)
     painters.render()
     runEngines(q('.engines'))

@@ -1,0 +1,232 @@
+# Choices for "On this day", read by scripts/today.py.
+# julian FILE...: events of 1582 to 1752 in data/chronology-FILE.txt whose days follow the Julian calendar, as the file or its sources say.
+#   Before 15 October 1582 every day is Julian. Otherwise days are Gregorian.
+# julian 1700 FILE...: the same, but only for years before 1700.
+# julian YEAR | TITLE, gregorian YEAR | TITLE: one event that differs from its file.
+# skip YEAR | TITLE: the day in the text is not the day of the title, or its calendar is not known.
+julian stuart pirates britain
+julian 1700 swedishwars russia denmark danishcolonies trondheim bergen
+julian 1622 | Opechancanough’s attack on Virginia
+julian 1637 | Massacre at Mystic
+julian 1675 | Attack on the Narragansett in the Great Swamp
+julian 1676 | Death of Metacom
+julian 1644 | Battle in the Lister Deep
+julian 1644 | Battle of Fehmarn
+julian 1658 | Battle of the Sound
+julian 1659 | Battle in Ebeltoft Bay
+julian 1676 | Battle of Jasmund
+julian 1677 | Battle of Møn
+julian 1670 | Hudson's Bay Company founded
+julian 1690 | Birth of Tordenskiold
+julian 1719 | London’s weavers riot against Indian cotton
+julian 1739 | Vernon captures Portobelo
+gregorian 1622 | A hurricane sinks the Atocha
+gregorian 1672 | Work begins on the Castillo de San Marcos
+gregorian 1678 | D’Estrées wrecks a fleet on Las Aves
+gregorian 1683 | Buccaneers sack Veracruz
+gregorian 1715 | Hurricane wrecks the Spanish silver fleet
+gregorian 1733 | Hurricane strikes another silver fleet
+skip 1670 | Birth of Augustus II the Strong
+skip 317 | Birth of Constantius II
+skip 331 | Birth of Julian
+skip 482 | Birth of Justinian I
+skip 1031 | Birth of Malcolm III of Scotland
+skip 1028 | Birth of William the Conqueror
+skip 1386 | Birth of Henry V of England
+julian 1605 | Gunpowder Plot
+julian 1649 | Execution of Charles I
+julian 1666 | Great Fire of London
+julian 1628 | The Vasa sinks
+julian 1685 | Birth of Johann Sebastian Bach
+skip 1589 | England seizes a Hanseatic fleet
+skip 1605 | Naresuan dies on campaign
+skip 1658 | Hendrik Carloff takes Carolusborg for Denmark
+skip 1663 | Myngs takes Campeche
+skip 1672 | The Dutch take St Helena
+skip 1683 | A pirate ship burns at St Thomas
+skip 1687 | Brandenburg takes over Arguin
+skip 1687 | French buccaneers take Guayaquil
+skip 1687 | Fall of Golconda
+skip 1692 | Brandenburg and Denmark race for Crab Island
+skip 1717 | Blackbeard captures La Concorde
+skip 378 | Siyaj K’ahk’ arrives at Tikal
+skip 1348 | The Black Death in Venice
+skip 1525 | Müntzer and Pfeiffer are executed
+skip 1673 | Jolliet and Marquette reach the Mississippi
+# YEAR-MONTH-DAY | TITLE: great events, shown before others. Their texts name no day, or not that of the title. Days from general
+#   knowledge, compared with Wikidata where it has one. They follow the same calendars as above.
+312-10-28 | Battle of the Milvian Bridge
+330-05-11 | Dedication of Constantinople
+378-08-09 | Battle of Adrianople
+380-02-27 | Edict of Thessalonica
+410-08-24 | Sack of Rome
+537-12-27 | Dedication of Hagia Sophia
+793-06-08 | Raid on Lindisfarne
+800-12-25 | Charlemagne crowned emperor
+955-08-10 | Battle of Lechfeld
+1014-04-23 | Battle of Clontarf
+1030-07-29 | Olaf Haraldsson falls at Stiklestad
+1066-09-25 | Battle of Stamford Bridge
+1066-10-14 | Battle of Hastings
+1066-12-25 | William is crowned king of England
+1071-08-26 | The Battle of Manzikert
+1085-05-25 | Castile takes Toledo
+1095-11-27 | The First Crusade is proclaimed
+1147-10-25 | A crusader fleet takes Lisbon
+1170-12-29 | Murder of Thomas Becket
+1176-05-29 | Barbarossa is beaten at Legnano
+1187-07-04 | Battle of Hattin
+1187-10-02 | Saladin takes Jerusalem
+1212-07-16 | Battle of Las Navas de Tolosa
+1215-06-15 | Magna Carta
+1227-07-22 | Battle of Bornhöved
+1241-04-09 | Mongols win at Legnica
+1258-02-10 | Mongols sack Baghdad
+1260-09-03 | Battle of Ayn Jalut
+1307-10-13 | The Templars are arrested
+1314-06-24 | Battle of Bannockburn
+1346-08-26 | Battle of Crécy
+1348-04-07 | Charles University is founded
+1389-06-15 | Battle of Kosovo
+1410-07-15 | Battle of Grunwald
+1415-07-06 | Execution of Jan Hus
+1415-10-25 | Battle of Agincourt
+1431-05-30 | Execution of Joan of Arc
+1436-03-25 | Brunelleschi’s dome consecrated
+1452-04-15 | Birth of Leonardo da Vinci
+1453-05-29 | Fall of Constantinople
+1473-02-19 | Birth of Nicolaus Copernicus
+1475-03-06 | Birth of Michelangelo
+1476-06-22 | Battle of Murten
+1492-01-02 | Granada surrenders
+1498-05-20 | Vasco da Gama reaches Calicut
+1517-10-31 | Luther’s Ninety-five Theses
+1520-04-06 | Raphael dies
+1521-08-13 | The fall of Tenochtitlan
+1526-08-29 | Battle of Mohács
+1555-09-25 | Peace of Augsburg
+1558-11-17 | Elizabeth I becomes queen
+1564-02-18 | Michelangelo dies
+1569-07-01 | Union of Lublin
+1571-10-07 | Battle of Lepanto
+1571-12-27 | Birth of Johannes Kepler
+1572-08-24 | St Bartholomew’s Day massacre
+1574-10-03 | Relief of Leiden
+1588-08-08 | The Spanish Armada is repelled
+1605-11-05 | Gunpowder Plot
+1618-05-23 | Defenestration of Prague
+1628-08-10 | The Vasa sinks
+1631-05-20 | Sack of Magdeburg
+1633-06-22 | Trial of Galileo
+1634-02-25 | Murder of Wallenstein
+1648-10-24 | Peace of Westphalia
+1649-01-30 | Execution of Charles I
+1666-09-02 | Great Fire of London
+1683-09-12 | Relief of Vienna
+1685-03-21 | Birth of Johann Sebastian Bach
+1687-09-26 | Parthenon shattered
+1703-05-27 | Foundation of Saint Petersburg
+1755-11-01 | Lisbon earthquake
+1756-01-27 | Birth of Mozart
+1772-08-05 | First Partition of Poland
+1776-07-04 | Declaration of Independence
+1776-12-26 | Battle of Trenton
+1781-10-19 | Siege of Yorktown
+1783-11-21 | First free flight of humans
+1789-07-14 | Storming of the Bastille
+1791-05-03 | Constitution of 3 May
+1793-01-21 | Execution of Louis XVI
+1796-05-14 | Jenner tests a smallpox vaccine
+1798-07-21 | Battle of the Pyramids
+1805-10-21 | Battle of Trafalgar
+1805-12-02 | Battle of Austerlitz
+1806-08-06 | Holy Roman Empire dissolved
+1812-09-07 | Battle of Borodino
+1815-04-01 | Birth of Otto von Bismarck
+1815-06-18 | Battle of Waterloo
+1818-05-05 | Birth of Karl Marx
+1821-05-05 | Napoleon dies at Longwood
+1825-09-27 | Stockton and Darlington Railway opens
+1827-03-26 | Death of Beethoven
+1836-03-06 | Fall of the Alamo
+1848-05-18 | The Frankfurt National Assembly
+1851-05-01 | The Great Exhibition
+1859-11-24 | On the Origin of Species
+1861-03-17 | Kingdom of Italy proclaimed
+1861-04-12 | Bombardment of Fort Sumter
+1865-04-14 | Assassination of Abraham Lincoln
+1867-11-07 | Birth of Marie Skłodowska Curie
+1869-11-17 | Suez Canal opens
+1871-01-18 | German Empire proclaimed
+1871-12-24 | Premiere of Aida
+1874-04-15 | First Impressionist exhibition
+1879-03-14 | Birth of Albert Einstein
+1882-05-22 | The Gotthard railway opens
+1886-07-03 | Benz presents a motor car
+1889-03-31 | The Eiffel Tower opens
+1890-03-04 | Forth Bridge opens
+1895-11-08 | Röntgen discovers X-rays
+1896-04-06 | The first modern Olympic Games
+1898-09-02 | Battle of Omdurman
+1905-05-27 | Battle of Tsushima
+1906-04-18 | San Francisco earthquake
+1908-12-28 | The Messina earthquake
+1912-04-15 | Sinking of the Titanic
+1914-06-28 | Assassination in Sarajevo
+1914-12-24 | Christmas truce
+1915-04-25 | Gallipoli landings
+1916-02-21 | Battle of Verdun
+1916-04-24 | The Easter Rising
+1917-11-07 | The October Revolution
+1918-11-11 | Armistice at Compiègne
+1919-05-29 | An eclipse proves Einstein right
+1919-06-28 | Treaty of Versailles
+1922-11-04 | Discovery of KV62
+1930-02-18 | Clyde Tombaugh finds Pluto
+1932-05-20 | Amelia Earhart crosses the Atlantic alone
+1933-01-30 | The Nazi seizure of power
+1933-02-27 | The Reichstag fire
+1937-04-26 | Bombing of Guernica
+1938-11-09 | November Pogrom
+1939-09-01 | Germany invades Poland
+1941-06-22 | Germany invades the Soviet Union
+1942-01-20 | Wannsee Conference
+1942-06-04 | Battle of Midway
+1943-02-02 | Battle of Stalingrad ends
+1943-04-19 | Warsaw Ghetto Uprising
+1944-07-20 | Bomb attack on Hitler
+1945-01-27 | Liberation of Auschwitz
+1945-02-04 | The Yalta Conference
+1945-04-15 | Liberation of Bergen-Belsen
+1945-05-08 | Germany surrenders
+1945-08-06 | Atomic bombing of Hiroshima
+1947-08-15 | India becomes independent
+1948-05-14 | State of Israel proclaimed
+1949-10-01 | Mao proclaims the People’s Republic of China
+1953-02-01 | The North Sea flood
+1954-05-17 | Brown v. Board of Education
+1956-07-26 | Nasser nationalises the Suez Canal
+1956-10-23 | The Hungarian Uprising
+1957-03-25 | Treaties of Rome
+1961-04-12 | Yuri Gagarin, first human in space
+1963-11-22 | Assassination of John F. Kennedy
+1968-08-21 | The Prague Spring is crushed
+1969-07-20 | Apollo 11 lands on the Moon
+1975-11-11 | The governor-general dismisses Whitlam
+1980-08-31 | Solidarity is founded
+1986-04-26 | The Chernobyl disaster
+1989-08-23 | The Baltic Way
+1989-11-09 | Opening of the Berlin Wall
+1990-10-03 | German reunification
+1992-02-07 | Maastricht Treaty
+1995-01-17 | Earthquake of Kobe
+1995-07-11 | Genocide at Srebrenica
+1996-07-05 | Dolly the sheep cloned
+1997-07-01 | Hong Kong returns to China
+1998-04-10 | Good Friday Agreement
+2001-09-11 | Attacks of 11 September
+2002-01-01 | Euro cash enters circulation
+2012-07-04 | The Higgs boson is found
+2016-06-23 | Britain votes to leave the European Union
+2019-04-10 | The first picture of a black hole
+2023-10-07 | Hamas attacks Israel on 7 October
