@@ -26,6 +26,7 @@ import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
 import {battles,wars} from './battles/index.js'
+import {startPeriods} from './startPeriods.js'
 
 test('the journeys of the start page exist with the same years',async()=>{
   const read=async name=>JSON.parse(await readFile(new URL('../public/expeditions/'+name+'.json',import.meta.url)))
@@ -39,9 +40,12 @@ test('every battle belongs to exactly one war',()=>{
   for(const b of battles)assert.equal(wars.filter(({fits})=>fits(b)).length,1,b.id)
 })
 test('the start page opens on one group of battles',()=>{
-  const open=wars.filter(({first})=>first)
+  const open=startPeriods.filter(({first})=>first)
   assert.equal(open.length,1)
   assert.ok(battles.some(open[0].fits))
+})
+test('every battle stands in exactly one period of the start page',()=>{
+  for(const b of battles)assert.equal(startPeriods.filter(({fits})=>fits(b)).length,1,b.id)
 })
 test('the orders of the start page have their year and the picture of today’s habit and colour',async()=>{
   const read=async name=>readFile(new URL('../public/'+name,import.meta.url),'utf8')
