@@ -4,6 +4,8 @@
 import {enrol} from '../steelShip.js'
 import {ship,wave,before} from './japaneseKit.js'
 import {capital,capitalGuns} from './japaneseCapital.js'
+import {boats} from './japaneseBoats.js'
+import {boatsBelow} from './japaneseSubmarines.js'
 
 const heavy={deck:[[0,7.9]],sheer:wave,clipper:6.2,breakwater:[.066,.085]}
 
@@ -229,5 +231,5 @@ const chikuma12=ship(144.8,14.2,{paint:before,deck:[[0,7.2],[.24,4.8],[.8,6.6]],
 
 export const japanese={nachi,atago,maya,mikuma,mogami43,tone42,furutaka,aoba,kuma,natori,sendai,kitakami,tenryu,yubari,agano2,oyodo,katori,chikuma12}
 // Length, breadth and height of a mounting, barrels, how far they reach, their radius, how far it trains
-Object.assign(japanese,capital)
-enrol(japanese,{...capitalGuns,a25t:[1.5,1.7,1.5,3,1.7,.045,85],a25d:[1.3,1.4,1.4,2,1.7,.045,85],a25s:[.8,.8,1.3,1,1.6,.045,150],a13:[.8,.9,1.2,2,1.2,.035,100],j155:[8.6,7.4,3,3,8.2,.2,140],j10t:[4.4,3.6,2.6,2,4.6,.13,150],j15o:[2.6,2.8,2.2,1,5.6,.17,130],j14t:[5.2,4.6,2.5,2,5.4,.17,145],j8t:[1.5,1.7,1.7,1,2.6,.1,150],j8d:[2.4,2.5,2,2,3.8,.09,120],j12:[2.2,2.4,1.9,1,4.4,.15,120]},Object.keys(japanese))
+Object.assign(japanese,capital,boatsBelow,Object.fromEntries(Object.entries(boats).map(([name,[c]])=>[name,c])))
+enrol(japanese,{...capitalGuns,a25t:[1.5,1.7,1.5,3,1.7,.045,85],a25d:[1.3,1.4,1.4,2,1.7,.045,85],a25s:[.8,.8,1.3,1,1.6,.045,150],a13:[.8,.9,1.2,2,1.2,.035,100],j155:[8.6,7.4,3,3,8.2,.2,140],j10t:[4.4,3.6,2.6,2,4.6,.13,150],j15o:[2.6,2.8,2.2,1,5.6,.17,130],j14t:[5.2,4.6,2.5,2,5.4,.17,145],j8t:[1.5,1.7,1.7,1,2.6,.1,150],j8d:[2.4,2.5,2,2,3.8,.09,120],j12:[2.2,2.4,1.9,1,4.4,.15,120],j12k:[2.6,2.7,2.3,1,4.2,.15,140],j5s:[4,3,2.7,1,3.9,.16,150]},Object.keys(japanese))
