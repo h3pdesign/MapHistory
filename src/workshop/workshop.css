@@ -1,0 +1,121 @@
+/* The open lab. --tone and --solid come from the field of the bench. */
+#science{--wsA:light-dark(#0b5cc1,#5cb3ff);--wsB:light-dark(#c2410c,#ff9a62);--wsC:light-dark(#0f766e,#4fd6c0);--wsD:light-dark(#9a1585,#e98ad2)}
+.wsHead,.wsBench,.wsEnd{width:min(1480px,100% - 48px);margin-inline:auto}
+.wsHead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;padding:24px 0 18px}
+#science .wsHead h2{height:auto;margin:0;font:normal 34px/1.1 var(--serif);letter-spacing:-.6px}
+.wsHead p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.wsHead nav{display:flex;flex-wrap:wrap;gap:4px}
+#science .wsHead nav button{height:40px;padding:0 16px;border-radius:9px;background:none;color:var(--text);font-size:14.5px;font-weight:600}
+#science .wsHead nav button:hover{background:var(--tint)}
+#science .wsHead nav [aria-current]{background:var(--solid);color:#fff}
+.wsWait{padding:80px 20px;text-align:center;color:var(--muted)}
+.wsBench:has(>.wsSide){display:grid;grid-template-columns:264px minmax(0,1fr);gap:20px;align-items:start}
+.wsSide h3,.wsPart h3,.wsNotesHead h3,.wsCourse h3{margin:0;font-size:13.5px;font-weight:650;letter-spacing:-.1px}
+.wsStarts{display:grid;gap:1px;margin:0 -10px}
+.wsStarts h3{margin:0 10px 6px}
+#science .wsStarts button{display:grid;grid-template-columns:46px minmax(0,1fr);justify-content:stretch;align-items:baseline;gap:0;width:100%;height:auto;min-height:36px;padding:7px 10px;border-radius:8px;background:none;color:var(--text);font-size:14px;font-weight:520;line-height:1.35;text-align:left;white-space:normal}
+#science .wsStarts button:hover{background:var(--tint)}
+#science .wsStarts [aria-pressed=true]{background:color-mix(in srgb,var(--tone) 16%,var(--surface));font-weight:640}
+.wsStarts small{font-size:12.5px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.wsShelf{margin-top:22px}
+.wsShelf>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}
+#science .wsShelf button{display:grid;grid-template:auto 1fr/minmax(0,1fr);justify-items:center;align-items:start;gap:5px;height:auto;padding:0 0 7px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font-size:12px;font-weight:540;line-height:1.25;text-align:center;white-space:normal;overflow:hidden}
+#science .wsShelf button:hover{border-color:var(--tone)}
+.wsShelf canvas{display:block;width:100%;height:58px;object-fit:contain;background:#132025}
+.wsMain{min-width:0;display:grid;gap:14px}
+.wsDesk{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.wsStage{position:relative;max-height:min(66dvh,760px);width:100%;margin-inline:auto;background:#0b1417;overflow:hidden}
+.wsStage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;outline-offset:-3px}
+#science .wsStage canvas:focus-visible{outline:2px solid #ffd166}
+.wsBar{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.wsBar .labChoice{flex:none;margin-right:8px}
+#science .wsKey{display:flex;align-items:center;gap:7px;height:34px;padding:0 11px;border-radius:8px;background:none;color:var(--text);font-size:13px;font-weight:560}
+#science .wsKey:hover{background:var(--tint)}
+#science .wsKey:disabled{opacity:.4;background:none}
+.wsKey svg{width:16px;height:16px;flex:none}
+#science .wsBar>.wsKey:first-child:has(+.labChoice){min-width:96px;background:var(--solid);color:#fff}
+.wsLive{display:grid;gap:6px;padding:12px 16px 14px;min-height:72px}
+.wsReadings{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0}
+.wsReadings dt{font-size:12px;color:var(--muted)}
+.wsReadings dd{margin:0;font-size:19px;font-weight:620;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.wsTold{margin:0;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.wsTold:empty{display:none}
+.wsBelow{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:14px;align-items:start}
+.wsSettings,.wsPaper>div,.wsStory,.wsFacts{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:16px}
+.wsPaper{display:grid;gap:14px;min-width:0}
+.wsPart{display:grid;gap:12px}
+.wsPart+.wsPart{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#science .wsBench select{width:100%;height:36px;font-size:13.5px}
+.wsPartKeys{display:flex;flex-wrap:wrap;gap:2px;margin:-4px -8px}
+.wsHint{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.wsPick{display:grid;gap:5px;font-size:13px}
+.wsPick .labChoice button{flex:1 1 auto}
+.wsSettings .labSlider{flex:none}
+.wsNotesHead{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:-4px 0 10px}
+.wsNotesHead h3{margin-right:auto}
+#science .wsNotesHead .wsKey:nth-of-type(1){background:var(--solid);color:#fff}
+.wsCheck{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px}
+.wsCheck input{width:17px;height:17px;margin:0;accent-color:var(--solid)}
+.wsTable{max-height:290px;overflow:auto;margin:0 -16px;padding:0 16px}
+.wsTable table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.wsTable :is(th,td){padding:6px 14px 6px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400;vertical-align:bottom}
+.wsTable thead th{position:sticky;top:0;max-width:130px;background:var(--surface);font-size:12px;font-weight:620;line-height:1.3;color:var(--wsA)}
+.wsTable thead th.set{color:var(--text)}
+.wsTable thead small{display:block;font-size:11.5px;font-weight:400;color:var(--muted)}
+.wsTable tbody th{color:var(--muted)}
+#science .wsDrop{width:26px;height:26px;padding:0;border-radius:6px;background:none;color:var(--muted);font-size:16px}
+.wsAxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 8px}
+.wsGraph{min-height:180px}
+.wsGraph svg{display:block}
+.wsGraph text{font-size:11.5px;fill:var(--muted);font-variant-numeric:tabular-nums}
+.wsGraph .axis{font-weight:600;fill:var(--text)}
+.wsGraph .grid{stroke:var(--line)}
+.wsGraph .zero{stroke:var(--edge);stroke-width:1.4}
+.wsGraph .point{fill:var(--wsA)}
+.wsGraph :is(.line,.fit){fill:none;stroke-width:2;stroke-linejoin:round}
+.wsGraph .fit{stroke:var(--wsB)}
+.wsFit{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:6px 0 0;font-size:16px;font-weight:620;font-variant-numeric:tabular-nums}
+.wsFit small{font-size:13px;font-weight:500;color:var(--muted)}
+.wsLast{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.wsStory small{font-size:13.5px;font-weight:600;color:var(--tone);font-variant-numeric:tabular-nums}
+#science .wsStory h2{height:auto;margin:3px 0 8px;font:normal 26px/1.15 var(--serif);letter-spacing:-.4px}
+.wsStory p{margin:0;max-width:68ch;font-size:15px;line-height:1.55}
+.wsStory .sciFormula{margin:14px 0}
+.wsTasks{margin:14px 0;padding-left:22px;max-width:68ch;font-size:14.5px;line-height:1.5}
+.wsTasks li{margin-top:6px;padding-left:4px}
+.wsTasks li::marker{color:var(--tone);font-weight:650}
+.wsFacts summary{font-size:14px;font-weight:640;cursor:pointer}
+.wsFacts table{width:100%;margin-top:14px;border-collapse:collapse;font-size:13px}
+.wsFacts caption{margin-bottom:4px;font-weight:620;text-align:left}
+.wsFacts :is(th,td){padding:5px 0;border-top:1px solid var(--line);font-weight:400;text-align:left}
+.wsFacts tbody td{text-align:right;font-variant-numeric:tabular-nums}
+.wsEnd{padding:22px 0 40px;font-size:13px;line-height:1.5;color:var(--muted)}
+@media(max-width:1000px){
+  .wsBench:has(>.wsSide){grid-template-columns:minmax(0,1fr);gap:12px}
+  .wsSide{display:contents}
+  .wsStarts{order:-1}
+  .wsStarts,.wsShelf>div{grid-template:none;grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;scrollbar-width:none;gap:6px}
+  .wsStarts{display:grid;margin:0 -16px;padding:0 16px}
+  .wsStarts h3{display:none}
+  #science .wsStarts button{display:flex;align-items:center;gap:7px;height:40px;padding:0 13px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+  .wsShelf{order:0;margin:0}
+  .wsShelf>div{grid-template-columns:none;grid-auto-columns:92px;margin:8px -16px 0;padding:0 16px 2px}
+  .wsMain{order:-1}
+  .wsStarts{order:-2}
+}
+@media(max-width:760px){
+  .wsHead,.wsBench,.wsEnd{width:calc(100% - 32px)}
+  .wsHead{padding:16px 0 12px}
+  #science .wsHead h2{font-size:27px}
+  .wsHead p{font-size:14px}
+  .wsHead nav{flex-wrap:nowrap;margin:0 -16px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+  .wsDesk{margin:0 -16px;border-radius:0;border-inline:0}
+  .wsBar{padding:6px 10px;gap:2px}
+  #science .wsKey{height:40px;padding:0 10px}
+  .wsBar>.wsKey:not(:first-child)>span{display:none}
+  .wsReadings{gap:6px 20px}
+  .wsReadings dd{font-size:17px}
+  .wsBelow{grid-template-columns:minmax(0,1fr)}
+  .wsAxes{grid-template-columns:minmax(0,1fr)}
+  #science .wsBench select{height:42px;font-size:16px}
+}

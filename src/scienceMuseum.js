@@ -4,6 +4,7 @@ import {fields} from './scienceData.js'
 import {labs,labsIn} from './scienceLabs.js'
 import {formula} from './formula.js'
 import {hall} from './museum.js'
+import {benches} from './workshop/list.js'
 
 // The museum of the science section: a plan with a door for each field, the laboratory, and halls with a table for experiments
 // and boards that tell how something was found out. src/science.js puts them on the page.
@@ -24,6 +25,11 @@ export function doors(rows,paint,enter){
   return make('section','sciPlan',make('h2','',t('Nine halls','Neun Säle')),make('p','',t('Each field has a hall with experiments, measurements and its whole collection.','Jedes Gebiet hat einen Saal mit Experimenten, Messungen und seiner ganzen Sammlung.')),
     make('div','',fields.map(field=>paint(button('sciDoor',()=>enter(field.id),createElement(field.icon),make('span','sciNo',numberOf(field)),
       make('strong','',of(field.name)),make('small','',tries(labsIn(field.id).length)+' · '+t(`${rows.filter(row=>row[2]===field.id).length} entries`,`${rows.filter(row=>row[2]===field.id).length} Einträge`))),field))))
+}
+/** The way into the open lab: a card for each bench. */
+export function workshop(paint,enter){
+  return make('section','sciBenches',make('div','',make('h2','',t('The open lab','Das offene Labor')),make('p','',t('Set up experiments of your own: take instruments and materials from the shelf, change one thing after another, write down readings and draw a graph. Famous experiments are there to start from.','Bau eigene Versuche auf: Nimm Geräte und Materialien aus dem Regal, ändere eins nach dem anderen, schreib Messwerte auf und zeichne ein Diagramm. Berühmte Versuche stehen als Anfang bereit.'))),
+    make('div','',benches.map(bench=>paint(button('sciBenchCard',()=>enter(bench.id),Object.assign(make('img'),{src:`./science/labs/bench-${bench.id}.webp`,alt:'',loading:'lazy',decoding:'async',width:720,height:450}),make('span','',make('strong','',of(bench.name)),make('small','',of(bench.text)))),fields.find(({id})=>id===bench.field)))))
 }
 /** Every experiment with a still of it. */
 export function laboratory(paint,openLab){
