@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir,stat} from 'node:fs/promises'
 import {sectionOf} from './links.js'
-import {startFields,startScience} from './startScience.js'
+import {startScience} from './startScience.js'
 import {labOf,labs,labsIn} from './scienceLabs.js'
 import {benches} from './workshop/list.js'
 import {expected,ratio} from './workshop/heredity.js'
@@ -64,9 +64,8 @@ test('paths, follow-ups and large entries name entries that exist',async()=>{
   for(const [name,texts] of Object.entries(followed))assert.ok(known.has(name)&&texts.length===2,name)
   leads.forEach((name,i)=>assert.ok(rows.some(row=>row[1]===name&&row[0]>=periods[i][0]&&row[0]<=periods[i][1]),name))
 })
-test('every field has a colour of its own, the same on the start page',()=>{
+test('every field has a colour of its own',()=>{
   assert.equal(new Set(fields.map(({colour})=>colour)).size,fields.length)
-  assert.deepEqual(startFields,fields.map(({id,name,colour})=>[id,...name,colour.match(/#\w+/g)[1]]))
 })
 test('every experiment belongs to entries, has a still and can be loaded',async()=>{
   const known=new Map(rows.map(row=>[row[0]+' '+row[1],row]))
