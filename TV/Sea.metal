@@ -1704,6 +1704,7 @@ void paint(){
   bool falls=vKind==2||vKind==5;
   float3 p=iFrom.xyz+(falls?iMove.xyz*s-float3(0.,4.9*s*s,0.):iMove.xyz*(1.-exp(-1.9*s))/1.9);
   float drift=falls||vKind==1?.0:1.;
+  if(vKind==7){drift=0.;p.xz=iFrom.xz+iMove.xz*s;p.y+=s*iForm.z*.16;}
   p.xz+=light_.uWind*s*(1.5+.7*fract(vSeed*7.3))*drift;
   if(vKind==0)p.y+=s*.16;
   if(vKind==4)p.y+=s*2.6;
@@ -1778,11 +1779,12 @@ void paint(){
     float2 e=float2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
     float3 sun=normalize((light_.viewMatrix*float4(light_.uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(float3(e,.75)),sun);
-    c=(vKind==4?float3(.07,.06,.055):vKind==6?float3(.5,.41,.29):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
+    c=(vKind==7?mix(float3(.93,.94,.95),float3(.085,.08,.075),clamp(vGlow/.45,0.,1.)):vKind==4?float3(.07,.06,.055):vKind==6?float3(.5,.41,.29):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
     // The light of a fire reaches the foot of a cloud, not its top.
     float lift=max(vWorld.y,0.)/(light_.uFlashAt.z*.4+4.);c+=flashAt(vWorld)*float3(1.,.42,.12)*.6/(1.+lift*lift);
-    if(vGlow>.02)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
+    if(vGlow>.02&&vKind!=7)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
     a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:vKind==6?.42:.8))*vFade;
+    if(vKind==7){c*=mix(.5,1.,ramp(.25,.95,lit));a=min(1.,a*1.45)*(1.-vAge*.35);}
     c=inHaze(c,vWorld);
   }
   gl_FragColor=float4(c,1.);
@@ -1843,6 +1845,7 @@ void paint(){
   bool falls=vKind==2||vKind==5;
   float3 p=iFrom.xyz+(falls?iMove.xyz*s-float3(0.,4.9*s*s,0.):iMove.xyz*(1.-exp(-1.9*s))/1.9);
   float drift=falls||vKind==1?.0:1.;
+  if(vKind==7){drift=0.;p.xz=iFrom.xz+iMove.xz*s;p.y+=s*iForm.z*.16;}
   p.xz+=light_.uWind*s*(1.5+.7*fract(vSeed*7.3))*drift;
   if(vKind==0)p.y+=s*.16;
   if(vKind==4)p.y+=s*2.6;
@@ -1917,11 +1920,12 @@ void paint(){
     float2 e=float2(cos(seed)*vAt.x-sin(seed)*vAt.y,sin(seed)*vAt.x+cos(seed)*vAt.y)*(vKind==2?0.:1.)+(m.xy-.5)*.9+(n.xy-.5)*.9;
     float3 sun=normalize((light_.viewMatrix*float4(light_.uSun,0.)).xyz);
     float lit=.5+.5*dot(normalize(float3(e,.75)),sun);
-    c=(vKind==4?float3(.07,.06,.055):vKind==6?float3(.5,.41,.29):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
+    c=(vKind==7?mix(float3(.93,.94,.95),float3(.085,.08,.075),clamp(vGlow/.45,0.,1.)):vKind==4?float3(.07,.06,.055):vKind==6?float3(.5,.41,.29):vKind==2?float3(.85):float3(.6,.585,.55))*(light_.uSunColour*(.1+.46*lit*lit)*mix(.72,1.12,ramp(.25,.75,n.z*.6+m.z*.4))+light_.uZenith*.35+light_.uHorizon*.42);
     // The light of a fire reaches the foot of a cloud, not its top.
     float lift=max(vWorld.y,0.)/(light_.uFlashAt.z*.4+4.);c+=flashAt(vWorld)*float3(1.,.42,.12)*.6/(1.+lift*lift);
-    if(vGlow>.02)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
+    if(vGlow>.02&&vKind!=7)c=mix(c,float3(1.5,.5,.1),clamp(vGlow*1.6*pow(max(0.,1.-vAge*7.),2.)*ramp(.35,.7,m.z*.6+n.z*.4),0.,1.));
     a=body*(vKind==2?ramp(1.,.5,vAge)*.8:ramp(0.,.03,vAge)*pow(1.-vAge,1.1)*(vKind==4?.9:vKind==6?.42:.95))*vFade;
+    if(vKind==7){c*=mix(.5,1.,ramp(.25,.95,lit));a=min(1.,a*1.45)*(1.-vAge*.35);}
     c=inHaze(c,vWorld);
   }
   gl_FragColor=float4(c,1.);

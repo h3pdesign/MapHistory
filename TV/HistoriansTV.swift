@@ -119,6 +119,7 @@ struct HistoriansTV: View {
                 Text(tr("Greek and Roman historians","Griechische und römische Historiker")).font(.story(48))
                 Text(tr("\(book.data.people.count) historians","\(book.data.people.count) Historiker")).font(.small).foregroundStyle(Color.quiet)
                 Spacer()
+                NavigationLink(value:Destination.museum("rulers",view:"historians")) {Label(tr("Museum","Museum"),systemImage:"building.columns")}.buttonStyle(.tv).accessibilityIdentifier("museum")
                 NavigationLink(value:Destination.history(area:HistoriansData.area)) {Label(tr("On the map","Auf der Karte"),systemImage:"mappin.and.ellipse")}.buttonStyle(.tv)
                 MusicButton(tr:tr)
             }.focusSection()

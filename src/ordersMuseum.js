@@ -7,7 +7,7 @@ import './ordersMuseum.css'
 // The museum of monks and nuns in the overview of the Christian orders: a hall for each family with its monks and nuns on
 // plinths and its monasteries on the wall, model plans with all 69 ground plans, and the day by the hour.
 // The overview passes its small tools: t, make, press and more, see ordersOverview.js.
-const walls={E:'#8a4a5e',O:'#355f7c',B:'#33465f',H:'#4e6343',W:'#8c6a2f',A:'#5f4a78',D:'#4a4744',K:'#7c332c',M:'#50646d',C:'#66602e',F:'#6f4a34',J:'#8a5230',S:'#2f655f',P:'#5a7040'}
+export const walls={E:'#8a4a5e',O:'#355f7c',B:'#33465f',H:'#4e6343',W:'#8c6a2f',A:'#5f4a78',D:'#4a4744',K:'#7c332c',M:'#50646d',C:'#66602e',F:'#6f4a34',J:'#8a5230',S:'#2f655f',P:'#5a7040'}
 const plans=cities.filter(c=>c.region==='monasteries')
 const planOf=new Map(plans.map(plan=>[plan.id,plan]))
 

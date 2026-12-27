@@ -174,6 +174,7 @@ struct LineageTV: View {
                 Text(tr(data.title)).font(.story(48))
                 Text(count(book)).font(.small).foregroundStyle(Color.quiet).monospacedDigit().accessibilityIdentifier("lineageCount")
                 Spacer()
+                NavigationLink(value:Destination.museum("rulers",view:start.file)) {Label(tr("Museum","Museum"),systemImage:"building.columns")}.buttonStyle(.tv).accessibilityIdentifier("museum")
                 NavigationLink(value:Destination.history(area:data.area)) {Label(tr("On the map","Auf der Karte"),systemImage:"mappin.and.ellipse")}.buttonStyle(.tv)
                 MusicButton(tr:tr)
             }.focusSection()
