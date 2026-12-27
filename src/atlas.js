@@ -127,7 +127,7 @@ export function createAtlas(){
         <button id="far" aria-label="Verkleinern"></button>
         <button id="home" aria-label="Gesamtansicht"></button>
       </div>
-      <div class="mapBase"><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
+      <div class="mapBase"><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList"><div id="tripExplorer"></div>
@@ -287,6 +287,13 @@ export function createAtlas(){
     flatCity.onclick=()=>{leaving();closeRelief()}
     if(city)solidCity.onclick=()=>openRelief(city,true)
   }
+  // From 1400 pixels per degree on, where plans open, a castle in sight can be seen in 3D.
+  function offerCastle(view){
+    const near=get('castleNear')
+    near.view=historical&&!solid&&scale>=1400*180/Math.PI?view:null
+    if(near.view)import('./castleNear.js').then(m=>m.castleNear(near,view)).catch(console.error)
+    else near.hidden=true
+  }
   // The address leads back to the city in 3D; the Mac app keeps its own.
   const link=hash=>{if(!macApp)history.replaceState(history.state,'',hash)}
   // Pixels per metre at the centre of the map.
@@ -355,6 +362,7 @@ export function createAtlas(){
   }
   // While a city stands in 3D over the map, the timeline still chooses its year.
   function followRelief(){
+    offerCastle()
     offerRelief(solid.plan)
     chronicle.offerStages(solid.plan)
     const year=ground.yearOf(solid.plan,chronicle.years())
@@ -709,6 +717,7 @@ export function createAtlas(){
     // Close to a city its own plan stands for rivers and roads of the wider maps.
     if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
+    offerCastle(view)
     if(historical)chronicle.offerStages(layer?ground.nearest(view):null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()

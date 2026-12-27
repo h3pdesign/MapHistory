@@ -7,6 +7,9 @@ import {sureMark} from './certainty.js'
  * A model loads when its page opens. Everywhere else stands its picture in public/art/cut, made by scripts/art-model-pictures.mjs.
  */
 export const artModels={
+  'ancient-pergamon-altar':async()=>(await import('./sculptures/pergamon.js')).build(),
+  'nicola-pulpit-in-the-pisa-baptistery':async()=>(await import('./sculptures/pisa.js')).build(),
+  'stoss-angelic-salutation':async()=>(await import('./sculptures/stoss.js')).build(),
 }
 
 const t=(en,de)=>language==='de'?de:en

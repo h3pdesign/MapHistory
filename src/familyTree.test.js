@@ -87,3 +87,8 @@ test('links to the museum of rulers name a person there',async()=>{
   assert.ok(asked.length>20)
   for(const p of asked)assert.ok(keys.has(p.r),p.n)
 })
+
+test('Danish rulers carry their Danish name',()=>{
+  for(const [id] of thrones.find(t=>t.id==='denmark').rulers)assert.equal(people[id].l?.[0],'da',people[id].n)
+  assert.equal(people.Q157799.l[1],'Valdemar Sejr')
+})
