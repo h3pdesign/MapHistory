@@ -15,6 +15,7 @@ import {landModels} from './land/register.js'
 import {ordnance} from './land/ordnance.js'
 import {planeModels} from './airRegister.js'
 import {airships} from './airships.js'
+import {trainModels} from './trains/data.js'
 import {startCities} from './startCities.js'
 import {cityOf} from './links.js'
 import {startOrders} from './startOrders.js'
@@ -112,8 +113,8 @@ test('the start page opens on one group of journeys',()=>assert.equal(journeyGro
 test('the numbers on the start page are those of the collections',async()=>{
   const source=await readFile(new URL('./start.js',import.meta.url),'utf8'),ships=JSON.parse(await readFile(new URL('../public/ships/index.json',import.meta.url)))
   const balloons=Object.keys(airships).length,of=k=>landModels.filter(s=>s.k===k).length,weapons=ordnance.length,units=landModels.length-of('tank')-of('cannon')-weapons
-  for(const text of [`${planeModels.length} Flugzeuge, ${balloons} Luftschiffe, ${of('tank')} Panzer und Spähwagen, ${of('cannon')} Gesch\u00fctze seit der Antike, ${units} Einheiten von Soldaten und ${weapons} Torpedos`,`${ships.filter(s=>s.k==='liner').length} Schiffe als Modelle`])assert.ok(source.includes(text),text)
+  for(const text of [`${planeModels.length} Flugzeuge, ${balloons} Luftschiffe, ${trainModels.length} berühmte Züge, ${of('tank')} Panzer und Spähwagen, ${of('cannon')} Gesch\u00fctze seit der Antike, ${units} Einheiten von Soldaten und ${weapons} Torpedos`,`${ships.filter(s=>s.k==='liner').length} Schiffe als Modelle`])assert.ok(source.includes(text),text)
   // The number below the search may lag behind, but never promises too much.
-  const all=ships.length+landModels.length+planeModels.length+balloons,shown=+source.match(/const registered=(\d+)/)[1]
+  const all=ships.length+landModels.length+planeModels.length+balloons+trainModels.length,shown=+source.match(/const registered=(\d+)/)[1]
   assert.ok(shown<=all&&shown>all-500,`${shown} of ${all}`)
 })
