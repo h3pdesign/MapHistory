@@ -14,3 +14,6 @@ test('an empty or strange search finds nothing and does not fail',()=>{
   assert.equal(search([entry('Rome')],termsOf('  '),4,'en').count,0)
   assert.equal(search([entry('Rome')],termsOf('(*['),4,'en').count,0)
 })
+test('a name that ends with the words comes before one in which they only begin a longer word',()=>{
+  assert.deepEqual(names([entry('Friedrich III.'),entry('Friedrich II. von Preußen')],'Friedrich II'),['Friedrich II. von Preußen','Friedrich III.'])
+})

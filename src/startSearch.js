@@ -35,10 +35,10 @@ export function startSearch(form,go){
     box.style.maxHeight=Math.max(90,Math.min(560,room()))+'px'
   }
   for(const change of ['resize','scroll'])globalThis.visualViewport?.addEventListener(change,fit)
-  async function load(){
+  async function load(typed){
     try{index??=await import('./searchIndex.js')}catch(error){console.error(error);return fail()}
-    for(const {id,load} of index.sources){
-      if(entries.get(id)||entries.get(id)===null)continue
+    for(const {id,load,late} of index.sources){
+      if(late&&!typed||entries.get(id)||entries.get(id)===null)continue
       entries.set(id,null)
       loading.set(id,load().then(list=>entries.set(id,list),error=>{console.error(error);entries.set(id,false)}).then(()=>{if(!box.hidden)fill()}))
     }
@@ -81,7 +81,7 @@ export function startSearch(form,go){
     show(true)
     fit()
     fill()
-    load()
+    load(true)
   }
   input.addEventListener('focus',()=>{load();if(input.value.trim())open()})
   input.addEventListener('input',()=>{const now=++turn;box.scrollTop=0;setTimeout(()=>{if(now===turn)open()},80)})
@@ -109,7 +109,7 @@ export function startSearch(form,go){
     show(true)
     fit()
     fill()
-    await load()
+    await load(true)
     await loading.get('events')
     if(now!==turn||!index)return
     if(entries.get('events')===false||find().some(g=>g.id==='events')){
