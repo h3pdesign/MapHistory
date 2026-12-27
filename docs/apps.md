@@ -18,7 +18,7 @@ Run `npm ci`, then open `MapHistory.xcodeproj` and run the MapHistory scheme on 
 
 The schemes MapHistoryMobile (iOS 18 or later) and MapHistoryVision (visionOS 2 or later) share the sources in `iOS`. They show the bundled viewer like the Mac app, but keep the tabs and layouts of the website for phones and tablets. `src/app.js` tells the pages which app they run in: `app` is any app, `macApp` the Mac with its toolbar, `touchApp` these two. The start page leads to the Pro screen, exports go to Files, and the sign for full screen hides the status bar. In debug builds `-link "#history?area=c"` opens a view directly.
 
-The widget *On this day* is not in the app yet. Its Swift part and its target wait in commit `1c1c672b` for a first build in Xcode. Only its data, `iOS/Widget/today.json` from `scripts/today.py`, is kept up to date here.
+MapHistoryWidget is part of the iPhone and iPad app (`iOS/Widget`). *On this day* comes in small, medium and large and for the Lock Screen, *Random discovery* in small and medium with a button for the next event. A tap reaches the app as `maphistory://app/index.html#...` through `onOpenURL`. The widgets follow the language of the device, because they cannot see the one chosen in the app. Their data, `iOS/Widget/today.json`, comes from `scripts/today.py`. Give the widget the same version and build number as the app.
 
 ## Apple Watch
 
