@@ -4,8 +4,8 @@ import {ShapeUtils,Vector2} from 'three'
 // south, y up. All parts go into one list of triangles, so that a whole city needs only a few draw calls. The pattern of
 // a wall or roof comes from the shader in cityView.js, by the third number of `pattern`: the kind, and behind the point a
 // tenth of how much taller than wide one bay is, so that arches stay round.
-export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16,WATER=17,STATUES=18,FIGURES=19,TRIGLYPHS=20,FRENCH=21,GOTHIC=22,ROSE=23,LEAVES=24,CASEMENT=25,PORTAL=26
-export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#b0694a',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567',brickwork:'#a9583f',timber:'#b7a07b'}
+export const PLAIN=0,WINDOWS=1,ARCADE=2,TILES=3,OPEN=4,SEATS=5,COLUMNS=6,ORDER=7,ATTIC=8,FLUTES=9,FRIEZE=10,SLABS=11,MERLONS=12,ASHLAR=13,LATTICE=14,SPIRAL=15,HOUSE=16,WATER=17,STATUES=18,FIGURES=19,TRIGLYPHS=20,FRENCH=21,GOTHIC=22,ROSE=23,LEAVES=24,CASEMENT=25,PORTAL=26,SHINGLES=27
+export const colours={marble:'#e6dcc6',seat:'#d2c7b0',stone:'#d8c9a9',brick:'#c08a63',plaster:'#e0c79f',tile:'#a86b51',bronze:'#a08a55',lead:'#a9aca5',sand:'#dcc896',paving:'#d9cfb8',dark:'#6b5844',green:'#6d8750',water:'#4b8794',wood:'#8b6b48',gold:'#d9ad45',red:'#a9573c',shade:'#4d3d30',terrace:'#cdb78f',relief:'#cdb896',blue:'#5f7d9c',rock:'#b9ad90',limestone:'#d9ccac',slate:'#78828c',gilt:'#c9a850',river:'#416567',brickwork:'#a9583f',timber:'#b7a07b'}
 // Colours of the screen as the amounts of light that the graphics card reckons with, from 0 to 255.
 const light=v=>Math.round(255*(v<=.04045?v/12.92:((v+.055)/1.055)**2.4))
 const rgb=Object.fromEntries(Object.entries(colours).map(([k,v])=>[k,hex(v).map(light)]))
@@ -114,21 +114,43 @@ export function box(m,f,a0,a1,b0,b1,y0,y1,wall,roof=wall,kind=PLAIN,bay=3,storey
   if(roof)m.quad(p(a0,b1,y1),p(a1,b1,y1),p(a1,b0,y1),p(a0,b0,y1),roof,PLAIN)
 }
 // A moulding around a box: a low slab that stands out a little.
-export const cornice=(m,f,a0,a1,b0,b1,y,out=.6,high=.6,ink='marble')=>box(m,f,a0-out,a1+out,b0-out,b1+out,y,y+high,ink)
+export const cornice=(m,f,a0,a1,b0,b1,y,out=.6,high=.6,ink='marble')=>{const step=(o,y0,y1,top)=>box(m,f,a0-o,a1+o,b0-o,b1+o,y0,y1,ink,top);step(out*.5,y,y+high*.45,null);step(out,y+high*.45,y+high,ink)}
 // A roof with its ridge along the first direction of the frame.
-export function gable(m,f,a0,a1,b0,b1,y,rise,roof='tile',end='marble'){
+export function gable(m,f,a0,a1,b0,b1,y,rise,roof='tile',end='marble',kind=TILES){
   const p=(a,b,h)=>put(f,a,b,h),mid=(b0+b1)/2,slope=Math.hypot((b1-b0)/2,rise),long=a1-a0
-  m.quad(p(a0,b1,y),p(a1,b1,y),p(a1,mid,y+rise),p(a0,mid,y+rise),roof,TILES,long,slope)
-  m.quad(p(a1,b0,y),p(a0,b0,y),p(a0,mid,y+rise),p(a1,mid,y+rise),roof,TILES,long,slope)
+  m.quad(p(a0,b1,y),p(a1,b1,y),p(a1,mid,y+rise),p(a0,mid,y+rise),roof,kind,long,slope)
+  m.quad(p(a1,b0,y),p(a0,b0,y),p(a0,mid,y+rise),p(a1,mid,y+rise),roof,kind,long,slope)
   m.tri(p(a1,b1,y),p(a1,b0,y),p(a1,mid,y+rise),end)
   m.tri(p(a0,b0,y),p(a0,b1,y),p(a0,mid,y+rise),end)
 }
-export function hip(m,f,a0,a1,b0,b1,y,rise,roof='tile'){
+export function hip(m,f,a0,a1,b0,b1,y,rise,roof='tile',kind=TILES){
   const p=(a,b,h)=>put(f,a,b,h),mid=(b0+b1)/2,in_=(b1-b0)/2,slope=Math.hypot(in_,rise),l=p(a0+in_,mid,y+rise),r=p(a1-in_,mid,y+rise)
-  m.quad(p(a0,b1,y),p(a1,b1,y),r,l,roof,TILES,a1-a0,slope)
-  m.quad(p(a1,b0,y),p(a0,b0,y),l,r,roof,TILES,a1-a0,slope)
-  m.tri(p(a1,b1,y),p(a1,b0,y),r,roof,TILES,[0,0],[b1-b0,0],[in_,slope])
-  m.tri(p(a0,b0,y),p(a0,b1,y),l,roof,TILES,[0,0],[b1-b0,0],[in_,slope])
+  m.quad(p(a0,b1,y),p(a1,b1,y),r,l,roof,kind,a1-a0,slope)
+  m.quad(p(a1,b0,y),p(a0,b0,y),l,r,roof,kind,a1-a0,slope)
+  m.tri(p(a1,b1,y),p(a1,b0,y),r,roof,kind,[0,0],[b1-b0,0],[in_,slope])
+  m.tri(p(a0,b0,y),p(a0,b1,y),l,roof,kind,[0,0],[b1-b0,0],[in_,slope])
+}
+// The edges of a gable roof: boards along the eaves and the verges, and a row of round tiles on the ridge.
+function eaves(m,f,a0,a1,b0,b1,y,rise,roof){
+  const e=.04,p=(a,b,h)=>put(f,a,b,h),mid=(b0+b1)/2,top=y+rise+.05,t=.24
+  a0-=e;a1+=e;b0-=e;b1+=e;y+=.05
+  m.quad(p(a0,b1,y-t),p(a1,b1,y-t),p(a1,b1,y),p(a0,b1,y),'wood');m.quad(p(a1,b0,y-t),p(a0,b0,y-t),p(a0,b0,y),p(a1,b0,y),'wood')
+  for(const s of [1,-1]){
+    const a=s>0?a1:a0,quad=(...q)=>m.quad(...(s>0?q:q.reverse()),'wood')
+    quad(p(a,b1,y-t),p(a,mid,top-t),p(a,mid,top),p(a,b1,y));quad(p(a,mid,top-t),p(a,b0,y-t),p(a,b0,y),p(a,mid,top))
+  }
+  crest(m,p(a0,mid,top),p(a1,mid,top),f,roof)
+}
+function crest(m,a,b,{ux,uz},roof,r=.2){
+  const q=([x,y,z],s,h)=>[x-uz*s*r,y+h,z+ux*s*r]
+  for(const s of [1,-1]){const v=[q(a,s*1.3,-.12),q(b,s*1.3,-.12),q(b,0,r),q(a,0,r)];m.quad(...(s>0?v:v.reverse()),roof,TILES,1,Math.hypot(b[0]-a[0],b[2]-a[2]))}
+}
+// Someone on the street, seen from afar.
+const robes={town:['#d9cdb4','#c9b48f','#a7674b','#e4dcc8','#8d7a5a','#b98d5c'],northern:['#4b4a52','#6b4a3a','#3d4a5a','#7a6a52','#8a3f38','#b9ab90']},skin=hex('#b98a68')
+for(const list of Object.values(robes))list.forEach((v,i)=>list[i]=hex(v))
+export function person(m,x,y,z,look,style){
+  const list=robes[style==='northern'?'northern':'town'],ink=list[Math.floor(look*97)%list.length],h=1.55+look*.25
+  drum(m,x,z,.3,.17,y,y+h*.84,ink,5);drum(m,x,z,.13,.1,y+h*.84,y+h,skin,4)
 }
 // A gable roof with thick edges, the field of its pediments set back between them.
 export function pediment(m,f,a0,a1,b0,b1,y,rise,roof='tile',ink='marble',field='relief',deep=.9){
@@ -765,36 +787,68 @@ export function houses({box:[x0,z0,x1,z1],free,take,streets,tall,kind,share=1}){
   return out
 }
 const limed=['#e9dfc8','#e3d3b3','#dcc8a2','#eee4d0','#d8bd95'].map(hex)
-const walls=['#e3cfa8','#dcc096','#d3ab7c','#e8dabd','#cf9f78','#d9b58c','#c98f68'].map(hex),roofs=['#b26a4a','#a86143','#ba7752','#9d5b41','#b87350','#a96d50'].map(hex),thatch=[hex('#9a8253'),hex('#8a7449')]
-const fronts=['#d9cbaa','#cdbb95','#e0d4b8','#c9b592','#d3c09a','#bfa98a'].map(hex),northern=['#a4583f','#96503a','#b0674a','#8b4b39','#a9614a','#9c6a50','#7f5445','#b57355'].map(hex),slates=['#6f7780','#7d858c','#666c74'].map(hex)
+const walls=['#dcc8a6','#d4ba94','#caa780','#e3d7be','#c39c7e','#cfb08a','#ba8d70'].map(hex),roofs=['#ad7154','#a0674d','#b88263','#94604a','#b37c5d','#a5755b'].map(hex),thatch=[hex('#9a8253'),hex('#8a7449')]
+const fronts=['#d9cbaa','#cdbb95','#e0d4b8','#c9b592','#d3c09a','#bfa98a'].map(hex),northern=['#99604a','#8a5846','#a56f55','#7f5243','#9d6a52','#917060','#77594b','#a97c62'].map(hex),slates=['#6f7780','#7d858c','#666c74'].map(hex)
 // A narrow house of a northern city: high roof, its ridge or its gable to the street, chimneys on the walls between neighbours.
-function townhouse(m,f,h,low,y,tint,shape,near){
+const trims=hex('#dccfae'),stacks=hex('#94674f'),cloths=['#b5533c','#d8c08a','#7d8f6a','#c98a4b'].map(hex)
+// Dressed stone at the four corners of a house.
+function quoins(m,f,y0,y1,ink){
+  const e=.07,t=.55,face=(a,b,c,d)=>m.quad(put(f,a,b,y0),put(f,c,d,y0),put(f,c,d,y1),put(f,a,b,y1),ink,ASHLAR,1,(y1-y0)/.55)
+  for(const s of [1,-1])for(const r of [1,-1]){
+    const a=s*(f.l/2+e),b=r*(f.w/2+e)
+    // Each face runs so that it looks outwards.
+    s*r>0?face(a,b,a,b-r*t):face(a,b-r*t,a,b)
+    s*r>0?face(a-s*t,b,a,b):face(a,b,a-s*t,b)
+  }
+}
+function townhouse(m,f,h,low,y,tint,shape,near,edges){
   const wall=fronts[Math.floor(tint*97)%fronts.length],roof=shape>.8?slates[Math.floor(tint*31)%3]:northern[Math.floor(tint*61)%northern.length],g=shape<.38&&f.w>f.l?side(f):f,{l,w}=g
   const rise=Math.min(6.5,w*.46),bays=v=>Math.max(1,Math.round(v/2.6)),floors=h/Math.max(1,Math.round(h/3.1)),kind=near?CASEMENT:WINDOWS
   const p=(a,b,q)=>put(g,a*l/2,b*w/2,q),face=(a,b,c,d,long)=>m.quad(p(a,b,low),p(c,d,low),p(c,d,y+h),p(a,b,y+h),wall,kind,bays(long),h/floors,(low-y)/floors,Math.floor(tint*50)*7)
   face(-1,1,1,1,l);face(1,-1,-1,-1,l);face(1,1,1,-1,w);face(-1,-1,-1,1,w)
-  gable(m,g,-l/2,l/2,-w/2-(near?.4:0),w/2+(near?.4:0),y+h,rise,roof,wall)
+  if(edges){
+    m=edges;eaves(m,g,-l/2,l/2,-w/2-.4,w/2+.4,y+h,rise,roof)
+    box(m,g,-l/2-.2,l/2+.2,-w/2-.2,w/2+.2,y+h-.42,y+h-.14,trims,null);box(m,g,-l/2-.09,l/2+.09,-w/2-.09,w/2+.09,y+floors-.1,y+floors+.12,trims,null);box(m,g,-l/2-.1,l/2+.1,-w/2-.1,w/2+.1,low,y+.55,trims)
+    quoins(m,g,y+.5,y+h-.4,trims)
+    return
+  }
+  gable(m,g,-l/2,l/2,-w/2-(near?.4:0),w/2+(near?.4:0),y+h,rise,roof,wall,SHINGLES)
   if(!near)return
-  for(const s of tint<.5?[-1]:[-1,1])box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,near>1?'brick':wall)
+  for(const s of tint<.5?[-1]:[-1,1])box(m,g,s*(l/2-.45)-.4,s*(l/2-.45)+.4,-w*.12,w*.04,y+h+rise*.5,y+h+rise+1.5,stacks)
   // Windows in the roof.
   if(near>1&&l>5&&g===f)for(const s of [-1,1])for(let i=0,n=l>8?2:1;i<n;i++){
     const a=(i-(n-1)/2)*l*.42,b=s*w*.33,q=y+h+rise*.2
     box(m,g,a-.65,a+.65,Math.min(b,b-s*1.6),Math.max(b,b-s*1.6),q,q+1.6,wall,roof);m.quad(...(s>0?[put(g,a-.4,b+.03,q+.3),put(g,a+.4,b+.03,q+.3),put(g,a+.4,b+.03,q+1.35),put(g,a-.4,b+.03,q+1.35)]:[put(g,a+.4,b-.03,q+.3),put(g,a-.4,b-.03,q+.3),put(g,a-.4,b-.03,q+1.35),put(g,a+.4,b-.03,q+1.35)]),'shade')
   }
 }
+const nowhere={quad(){},tri(){},round(){}}
 // near: 0 the plain body for the distance, 1 fewer parts for phones, 2 everything.
+// edges: a list that gets the edges of roofs, corner stones and mouldings of the same house, and nothing else is drawn.
 // style: 'huts', 'northern' for narrow houses with high roofs, 'greek' for low houses around a yard with few windows to the street, or 'town' for those of Rome.
-export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2){
+export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2,edges){
+  if(edges)m=nowhere
   const huts=style==='huts',greek=style==='greek',bay=greek?5:3.2,skin=greek?WINDOWS:HOUSE
   const simple=near<2
   const f={x,z,ux,uz,l,w},at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)})
   const y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,ink=greek?limed[Math.floor(tint*97)%limed.length]:walls[Math.floor(tint*97)%walls.length],roof=huts?thatch[Math.floor(tint*31)%2]:roofs[Math.floor(tint*61)%roofs.length]
-  if(style==='northern')return townhouse(m,f,h,low,y,tint,shape,near)
+  if(style==='northern')return townhouse(m,f,h,low,y,tint,shape,near,edges)
   const rise=huts?h*.5:Math.min(l,w)*.2,floor=h/Math.max(1,Math.round(h/3.4)),over=.6
   const front=(p0,p1,h1,long)=>{const up=v=>[v[0],y+h1,v[2]];m.quad(p0,p1,up(p1),up(p0),ink,skin,Math.max(1,Math.round(long/bay)),h1/floor,(low-y)/floor,Math.floor(tint*50)*7)}
   const block=(a0,a1,b0,b1,h1)=>{const p=(a,b)=>put(f,a,b,low);front(p(a0,b1),p(a1,b1),h1,a1-a0);front(p(a1,b0),p(a0,b0),h1,a1-a0);front(p(a1,b1),p(a1,b0),h1,b1-b0);front(p(a0,b0),p(a0,b1),h1,b1-b0)}
   // Balconies of wood along the first floor of the taller houses.
   const balcony=()=>{if(huts||simple||h<9||tint*13%1>.42)return;const s=tint<.5?1:-1,b=s*w/2,q=y+floor;box(m,f,-l*.42,l*.42,Math.min(b,b+s),Math.max(b,b+s),q,q+1.1,'wood')}
+  // Up close: a base of stone, a moulding above the shops, and cloth over some of their doors.
+  const trim=()=>{
+    if(!edges||huts)return
+    const m=edges
+    box(m,f,-l/2-.1,l/2+.1,-w/2-.1,w/2+.1,low,y+.45,trims)
+    if(greek)return
+    if(h>7)box(m,f,-l/2-.1,l/2+.1,-w/2-.1,w/2+.1,y+floor-.08,y+floor+.16,trims,null)
+    for(const s of [1,-1])if((tint*41+s*.3)%1>.62){
+      const g=s>0?f:back(f),a=(tint*17%1-.5)*l*.5,q=y+floor*.8,ink=cloths[Math.floor(tint*53)%4],c=[put(g,a-1.6,w/2+1.7,q-.7),put(g,a+1.6,w/2+1.7,q-.7),put(g,a+1.6,w/2+.05,q),put(g,a-1.6,w/2+.05,q)]
+      m.quad(...c,ink);m.quad(...c.reverse(),ink)
+    }
+  }
   if(!huts&&(greek?w>9.5&&shape<.8:w>17&&shape<.62)){
     // A block around a yard, its roofs sloping to both sides.
     const d=w*.27
@@ -816,10 +870,23 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2){
       m.quad(put(g,-a,c,q),put(g,-a,b,q+.7),put(g,a,b,q+.7),put(g,a,c,q),roof,TILES,2*a,2.2)
       for(let i=0;i<4;i++){const [px,,pz]=put(g,(i/3-.5)*(2*a-.6),c+.15,0);drum(m,px,pz,.16,.14,y,q,'wood',4)}
     }
-    balcony()
+    if(edges){
+      box(edges,f,-l/2-over,l/2+over,-w/2-over,w/2+over,y+h-.35,y+h-.15,'wood',null)
+      for(let i=0;i<4;i++){const j=(i+1)%4,g=i%2?side(f):f;crest(edges,top[i],top[j],g,roof)}
+    }
+    balcony();trim()
     return
   }
-  const cover=(a0,a1,b0,b1,h1,up)=>(shape>.8?hip:gable)(m,f,a0-over,a1+over,b0-over,b1+over,y+h1-.12,up,roof,ink)
+  const cover=(a0,a1,b0,b1,h1,up)=>{
+    const e=[a0-over,a1+over,b0-over,b1+over]
+    if(edges)box(edges,f,a0-.22,a1+.22,b0-.22,b1+.22,y+h1-.5,y+h1-.2,trims,null)
+    if(shape<=.8){edges?eaves(edges,f,...e,y+h1-.12,up,roof):gable(m,f,...e,y+h1-.12,up,roof,ink);return}
+    hip(m,f,...e,y+h1-.12,up,roof)
+    if(!edges)return
+    box(edges,f,...e,y+h1-.32,y+h1-.12,'wood',null)
+    const mid=(b0+b1)/2,in_=(b1-b0)/2+over
+    crest(edges,put(f,e[0]+in_,mid,y+h1-.12+up),put(f,e[1]-in_,mid,y+h1-.12+up),f,roof)
+  }
   if(!near&&!huts){block(-l/2,l/2,-w/2,w/2,h);gable(m,f,-l/2,l/2,-w/2,w/2,y+h,rise,roof,ink);return}
   if(huts){box(m,f,-l/2,l/2,-w/2,w/2,low,y+h,ink,null);gable(m,f,-l/2-.5,l/2+.5,-w/2-.5,w/2+.5,y+h,rise,roof,ink);return}
   if(!simple&&l>11&&shape<.45){
@@ -830,7 +897,7 @@ export function house(m,{x,z,ux,uz,l,w,h,tint,shape},ground,style,near=2){
     // A flat roof with a parapet and a room on it.
     block(-l/2,l/2,-w/2,w/2,h+.9);m.quad(put(f,-l/2,w/2,y+h),put(f,l/2,w/2,y+h),put(f,l/2,-w/2,y+h),put(f,-l/2,-w/2,y+h),'terrace');box(m,f,-l*.3,l*.05,-w*.28,w*.12,y+h,y+h+2.8,ink,null);gable(m,f,-l*.3-.4,l*.05+.4,-w*.28-.4,w*.12+.4,y+h+2.8,1.2,roof,ink)
   }else{block(-l/2,l/2,-w/2,w/2,h);cover(-l/2,l/2,-w/2,w/2,h,rise)}
-  balcony()
+  balcony();trim()
 }
 // Rings of leaves around a trunk: height and radius of each. Its light is that of a round body, so that no edges show.
 function foliage(m,x,z,rows,n,ink,seed){
@@ -840,6 +907,9 @@ function foliage(m,x,z,rows,n,ink,seed){
   for(let i=first;i<m.count;i++){
     const u=(m.at[i*3]-x)/wide,v=(m.at[i*3+1]-mid)/tall*.8+.15,w=(m.at[i*3+2]-z)/wide,l=Math.hypot(u,v,w)||1
     m.normal[i*4]=Math.round(u/l*127);m.normal[i*4+1]=Math.round(v/l*127);m.normal[i*4+2]=Math.round(w/l*127)
+    // Little light reaches the leaves below.
+    const shade=.62+.42*Math.min(1,Math.max(0,(m.at[i*3+1]-low)/(high-low)*1.3))
+    for(let k=0;k<3;k++)m.colour[i*4+k]=Math.min(255,m.colour[i*4+k]*shade)
   }
 }
 export function tree(m,x,z,y,h,kind,near=2){
@@ -855,4 +925,9 @@ export function tree(m,x,z,y,h,kind,near=2){
     drum(m,x,z,h*.035,h*.025,y,y+h*.3,'wood',fine?4:3)
     foliage(m,x,z,rows(fine?[[.16,.12],[.32,.31],[.54,.36],[.76,.25],[.9,.03]]:[[.14,.18],[.45,.35],[.88,.03]]),fine?7:6,bush[kind<.8?0:1],kind)
   }
+}
+// Boughs of their own around the crown of a broad tree that is close.
+export function boughs(m,x,z,y,h,kind){
+  if(kind<.6)return
+  for(let i=0;i<4;i++){const a=(i+kind*7)/4*tau,r=h*.21,lift=y+h*(.1+.09*(i*7%4));foliage(m,x+r*Math.cos(a),z+r*Math.sin(a),[[.2,.05],[.3,.17],[.46,.19],[.6,.03]].map(([q,s])=>[lift+h*q,h*s]),6,bush[(i+(kind<.8?0:1))%2],kind+i)}
 }
