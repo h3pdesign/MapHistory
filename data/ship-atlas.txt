@@ -5,6 +5,17 @@
 * submarine germany 1935 1945 | ŭ2d
 * - germany 1920 1945 | 2d
 * liner - 1838 2026 | ł
+* armour japan 1920 1945 | 2j
+* cruiser japan 1920 1945 | 2j
+* carrier japan 1920 1945 | 2j
+* armour usa 1923 1945 | 2ä
+* cruiser usa 1923 1945 | 2ä
+* carrier usa 1923 1945 | 2ä
+* armour italy 1937 1945 | 2
+* armour france 1935 1945 | 2f
+* armour britain 1925 1945 | 2g
+* cruiser britain 1925 1945 | 2g
+* carrier britain 1925 1945 | 2g
 1591 Last fight of the Revenge | revenge-1588
 1628 The Vasa sinks | vasa
 1667 Raid on the Medway | royal-charles
@@ -166,3 +177,44 @@
 1945 The last fight off the American coast | u-853
 1993 U 534 is raised from the Kattegat | u-534
 1936 Naval memorial at Laboe | u-995
+1898 The Maine explodes at Havana | maine
+1898 Battle of Manila Bay | olympia
+1904 Battle of Chemulpo Bay | varyag
+1904 Japan attacks Port Arthur | petropavlovsk
+1905 Mutiny on the battleship Potemkin | potemkin
+1925 Eisenstein's Battleship Potemkin | potemkin
+1906 HMS Dreadnought | dreadnought
+1915 HMS Dreadnought rams U 29 | dreadnought
+1912 Battle of Elli | georgios-averof
+1914 The Goeben and Breslau reach the Dardanelles | goeben
+1914 Emden raids Penang | emden-1909
+1914 HMAS Sydney defeats the Emden | emden-1909 sydney
+1915 Battle of the Dogger Bank | blucher-1910
+1915 Allied fleet fails at the Dardanelles | queen-elizabeth-1915 majestic-1895 triumph canopus-1899 ocean
+1915 U 21 sinks two battleships off Gallipoli | majestic-1895 triumph
+1915 Gallipoli landings | queen-elizabeth-1915 goliath-1900
+1915 Königsberg destroyed in the Rufiji | konigsberg-1907
+1918 Luigi Rizzo sinks the Szent István | szent-istvan
+1918 Viribus Unitis sunk at Pola | viribus-unitis
+1919 German fleet scuttled in Scapa Flow | hindenburg
+1940 Attack on Mers el-Kébir | dunkerque
+1940 Attack on Taranto | illustrious-1940 littorio vittorio-veneto
+1941 Battle of Cape Matapan | vittorio-veneto
+1941 Atlantic Charter | augusta
+1941 Attack on Pearl Harbor | arizona oklahoma nevada phoenix-1938 helena san-francisco-1934 shokaku
+1941 Prince of Wales and Repulse sunk | repulse-1916
+1941 Italian frogmen raid Alexandria | queen-elizabeth-1915
+1942 Battle of the Java Sea | houston
+1942 Battle of Sunda Strait | houston
+1942 Battle of the Coral Sea | lexington-1927 chicago shokaku shoho
+1942 Battle of Savo Island | quincy chicago
+1942 Battle of the Santa Cruz Islands | south-dakota juneau shokaku junyo
+1942 Guadalcanal campaign | north-carolina helena saratoga-1927 ryujo
+1942 Naval battle of Guadalcanal | washington south-dakota san-francisco-1934 helena juneau
+1942 Naval battle of Casablanca | massachusetts augusta brooklyn wichita
+1942 The French fleet sinks itself at Toulon | dunkerque
+1943 Battle of the North Cape | belfast-1939
+1944 Battle of the Philippine Sea | taiho hiyo shokaku junyo alabama
+1945 Japan signs the surrender | missouri south-dakota
+1946 Atomic tests at Bikini | saratoga-1927 nevada
+1982 HMS Conqueror sinks the General Belgrano | phoenix-1938

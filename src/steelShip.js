@@ -6,6 +6,8 @@ import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
 import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
+import {capital,capitalLate,capitalGuns} from './capitalClasses.js'
+import {refit} from './steelTowers.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
@@ -13,14 +15,15 @@ import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns}
+refit(steel)
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
 /** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
 export const craft={}
-const late=new Set([pacific,atlantic,kriegsmarine].flatMap(list=>Object.values(list))) // ships of the Second World War
+const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
 // How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.

@@ -126,7 +126,7 @@ function seaMesh(rings,spokes){
 }
 
 // Flags on one sheet. Before 1801 the Union Jack had no red saltire.
-export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,bourbon:21,redEnsign1660:22,redEnsign1707:23,blueEnsign1660:24,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30,sweden:31,venice:32,burgundy:33,papal:34,turkish:35,malta:36,korea:37,japan1597:38,holstein:39}
+export const flagOf={white:0,french:1,spanish:2,jack:3,george:4,blue:5,danish:6,dutch:7,oldWhite:8,oldJack:9,oldBlueEnsign:10,blueEnsign:11,red:12,italy:13,russian:14,ottoman:15,usa:16,argentina:17,germanWar:18,union:19,confederate:20,bourbon:21,redEnsign1660:22,redEnsign1707:23,blueEnsign1660:24,japan:25,austria:26,prussia:27,italy1861:28,german1938:29,usa48:30,sweden:31,venice:32,burgundy:33,papal:34,turkish:35,malta:36,korea:37,japan1597:38,holstein:39,greek:40}
 function flagSheet(){
   const canvas=document.createElement('canvas');canvas.width=768;canvas.height=14*171
   const c=canvas.getContext('2d'),W=256,H=170
@@ -200,6 +200,8 @@ function flagSheet(){
   // Sweden, and the tricolour of Schleswig-Holstein of 1848
   cell(31,()=>{fill('#1d4f91',0,0,W,H);fill('#e3b21f',W*.3,0,30,H);fill('#e3b21f',0,H/2-15,W,30)})
   cell(39,()=>{fill('#1c3f8f',0,0,W,H/3);fill(white,0,H/3,W,H/3);fill(red,0,H*2/3,W,H/3+1)})
+  // Greek warships: nine stripes and a white cross, without the crown of the kingdom
+  cell(40,()=>{fill('#2a5fa8',0,0,W,H);for(let k=1;k<9;k+=2)fill(white,0,k*H/9,W,H/9);const h=H*5/9;fill('#2a5fa8',0,0,h,h);fill(white,h*.4,0,h*.2,h);fill(white,0,h*.4,h,h*.2)})
   // Flags of the galley battles and of 1588, simplified. The lion of Venice, 1571
   const shape=(colour,points)=>{c.fillStyle=colour;c.beginPath();for(const [x,y] of points)c.lineTo(x,y);c.fill()}
   cell(32,()=>{fill('#8f1420',0,0,W,H);const g='#d9a521';for(const y of [0,H-14])fill(g,0,y,W,14)
