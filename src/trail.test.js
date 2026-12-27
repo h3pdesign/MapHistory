@@ -114,7 +114,7 @@ test('a detail page opened by its address closes to its hall, which is no step',
 test('every museum closes its detail pages with the shared X',async()=>{
   const src=new URL('./',import.meta.url)
   // Rulers show their people in the overviews, which have an X of their own. The museum of old maps has no such page, the astronomers belong to science.
-  for(const file of (await readdir(src)).filter(f=>f.endsWith('.js')&&!/test|^(museum|rulers|maps)/.test(f))){
+  for(const file of (await readdir(src)).filter(f=>f.endsWith('.js')&&!/test|^(museum|rulers|mapHalls|astronomers)\b/.test(f))){
     const text=await readFile(new URL(file,src),'utf8')
     if(/museumNav\('/.test(text))assert.match(text,/closeDetail\.js/,file)
   }
