@@ -8,7 +8,7 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {fieldsOf,readTown} from './cityTown.js'
-import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,boughs,random,rider,tree,wall} from './cityModel.js'
+import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,boughs,random,rider,tree,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
 import './cityView.css'
 import {fetch} from './files.js'
@@ -415,11 +415,25 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
       <div class="citySights"><button class="icon" data-info aria-expanded="false">${icon(Info)}</button></div>
       <div class="cityFoot"><section class="cityCard" hidden aria-live="polite"><button class="icon" data-hide>${icon(X)}</button><h2></h2><p class="cityDates"></p><p></p><p></p></section>
       <p class="cityYear"></p></div>
-      <section class="cityAbout" hidden></section></div>
+      <section class="cityAbout" hidden></section><section class="cityKnown" hidden></section></div>
     <div class="cityTime"><button class="icon" data-play></button><output></output><input type="range" min="${city.span[0]}" max="${city.span[1]}" step="1"><div class="cityPeriods"></div></div>`
   map.append(el)
   const q=s=>el.querySelector(s),host=q('.cityScene'),names=q('.cityNames'),card=q('.cityCard'),about=q('.cityAbout'),slider=q('input'),wait=q('.cityWait'),sights=q('.citySights'),info=q('[data-info]'),play=q('[data-play]')
   const within=next=>Math.max(city.span[0],Math.min(city.span[1],next))||1
+  // What is known of the houses: they take the colours of city.known, and a list says what each means and how many there are.
+  const kinds=city.known||[]
+  const key=q('.cityKnown'),known=document.createElement('button')
+  known.setAttribute('aria-pressed','false')
+  known.onclick=()=>{const on=key.hidden;known.setAttribute('aria-pressed',String(on));key.hidden=!on;world?.tell(on&&kinds.map(k=>k[0]));shares()}
+  function shares(){
+    if(key.hidden||!world)return
+    const list=world.houses(),all=list.length||1
+    key.replaceChildren(...kinds.map(([ink,...words],i)=>{
+      const p=document.createElement('p'),n=list.filter(h=>h.sure===i).length
+      p.innerHTML=`<i style="background:${ink}"></i><b>${n&&n<all*.01?'<1':Math.round(n/all*100)} %</b><span>${t(...words)}</span>`
+      return p
+    }))
+  }
   let world,later,playing,done=false,asked=year
   year=within(year)
   // The view below has its own keys.
@@ -442,8 +456,9 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
     slider.setAttribute('aria-label',t('Year','Jahr'))
     title(q('[data-hide]'),t('Close','Schließen'));title(info,t('About this view','Über diese Ansicht'))
     title(play,playing?'Pause':t('Play the development','Entwicklung abspielen'))
+    known.textContent=t('Which houses are known?','Welche Häuser sind belegt?');shares()
     q('.cityPeriods').replaceChildren(...city.periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
-    sights.replaceChildren(info,sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
+    sights.replaceChildren(info,sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.known?[known]:[],...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
       if(year<first)choose(city.usual)
       world?.look(lon,lat,far,turn)
     })))
@@ -514,7 +529,7 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
       year=within(next)
       dates()
       if(year===before||!world)return
-      clearTimeout(building);building=setTimeout(()=>world.build(),120)
+      clearTimeout(building);building=setTimeout(()=>{world.build();shares()},120)
     },
     has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
     look:(lon,lat)=>world?.look(lon,lat,650),
@@ -534,6 +549,8 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
 }
 
 function scene({city,items,town,buffer,host,names,year,show,from,turned}){
+  // A city can bring houses of its own, drawn with the same arguments as house() in cityModel.js.
+  const drawHouse=city.house||house
   const {ground}=city,k=Math.cos((ground.south+ground.north)/360*Math.PI)*METRES,lon0=(ground.west+ground.east)/2,lat0=(ground.south+ground.north)/2
   const place=(lon,lat)=>[(lon-lon0)*k,(lat0-lat)*METRES]
   const land=landscape(ground,buffer,k),{x1,z1}=land,{nx,ny}=ground
@@ -710,6 +727,10 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     if(town)for(const item of now)if(item.kind==='e'){line_(item.ways,'#94876f',7);line_(item.ways,'#5f564a',near?1.5:2.6);if(near)line_(item.ways,'#94876f',1.2)}
     for(const item of now)if(item.kind==='q'&&streams[item.name[0]]){const w=streams[item.name[0]];line_(item.ways,'#8d8a5e',w+5);line_(item.ways,'#6d9190',w)}
     const roads=now.filter(i=>i.kind==='r'&&!i.bridge)
+    // Streets between blocks whose outline is known: a paved roadway, and walks along the houses.
+    const fronts=(town?.blocks||[]).filter(b=>b.first<=year()&&b.rings[0].some(([x,z])=>Math.abs(x-x0-paint.canvas.width/2/s)<paint.canvas.width/2/s+60&&Math.abs(z-z0-paint.canvas.height/2/s)<paint.canvas.height/2/s+60))
+    const edge=(ink,width)=>{for(const b of fronts){trace(paint,s,b.rings);paint.strokeStyle=ink;paint.lineWidth=width*s;paint.stroke()}}
+    if(fronts.length)edge(near?'#a89d86':'#b9ad93',22)
     for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
     for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
@@ -730,6 +751,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       }
       paint.setTransform(1,0,0,1,-(x0+x1)*s,-(z0+z1)*s)
     }
+    if(fronts.length){edge(near?'#ddd0b0':'#c9bda2',near?6:4);for(const b of fronts)fill(b.rings,'#a79d7e')}
     if(town)for(const item of now)if(item.rank===9&&'aoh'.includes(item.kind))fill(ringsOf(item),{a:'#d3c59c',o:'#7f9a55',h:'#5f8f98'}[item.kind])
     for(const item of now)if(item.kind==='a'&&item.rank<9||['temple','baths','bathsDome','court'].includes(item.model.kind)){
       const rings=item.parts.map(p=>p.ring)
@@ -779,7 +801,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
 
   // touch: which triangles belong to which monument
   const crossing=new RegExp(city.bridges||'^Pons ')
-  let shown=[],marks=[],touch=[],built_,climb,news=new Set(),homes=[]
+  let shown=[],marks=[],touch=[],built_,climb,news=new Set(),homes=[],told
   function build(){
     const began=performance.now(),flows=built_!==undefined&&built_!==year()&&!still()
     if(flows)keepOld()
@@ -927,7 +949,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
         const part=new Mesh(),births=[],rises_=growing&&climb
         for(const h of q.houses){
           const a=part.count
-          house(part,h,land.at,style,near)
+          drawHouse(part,h,land.at,style,near,undefined,told&&told[h.sure])
           if(rises_&&grown.has(h))births.push([a,part.count,grown.get(h),h.h*1.4+5])
         }
         for(const t of q.trees)tree(part,...t,near)
@@ -974,7 +996,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   function onBridge(list,ways,y){
     const next=random(5)
     for(const way of ways)for(const [x,z,ux,uz] of along([way[0],way.at(-1)],6.6))for(const s of [-1,1])
-      house(list,{x:x-uz*s*6.4,z:z+ux*s*6.4,ux,uz,l:6.5,w:6.6,h:11+next()*4,tint:next(),shape:next()},()=>y,'northern',0)
+      drawHouse(list,{x:x-uz*s*6.4,z:z+ux*s*6.4,ux,uz,l:6.5,w:6.6,h:11+next()*4,tint:next(),shape:next()},()=>y,'northern',0)
   }
   // How far a new building has to rise: as much as it stands above the ground.
   function depth(list,from,to){
@@ -1079,7 +1101,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     if(!force&&dressed&&Math.hypot(x-dressed.x,z-dressed.z)<reach*.25)return
     dressed={x,z}
     const began=performance.now(),close=(a,b)=>Math.hypot(a-x,b-z)<reach,lines=new Mesh(),folk=new Mesh()
-    for(const h of homes)if(close(h.x,h.z))house(null,h,land.at,manner,phone?1:2,lines)
+    for(const h of homes)if(close(h.x,h.z))drawHouse(null,h,land.at,manner,phone?1:2,lines,told&&told[h.sure])
     for(const [a,b,look] of people)if(close(a,b))person(folk,a,land.at(a,b),b,look,manner)
     for(const q of blocks)if(Math.hypot(q.x-x,q.z-z)<reach+500)for(const t of q.trees)if(close(t[0],t[1]))boughs(folk,...t)
     for(const [mesh,list] of [[edges,lines],[crowd,folk]]){mesh.geometry.dispose();mesh.geometry=geometry(list);mesh.visible=list.count>0}
@@ -1256,7 +1278,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   // The tilted view goes closer than the map. The way back undoes this, so that a mere look leaves the map as it was.
   const nearer=from?Math.min(.8,start()[2]/away):.8
   if(from)look(from.lon,from.lat,away*nearer,-from.turned)
-  return {build,look,zoom,redraw,home:()=>look(...start()),
+  return {build,look,zoom,redraw,houses:()=>homes,tell(inks){told=inks&&inks.map(hex);build();dress(true);redraw()},home:()=>look(...start()),
     north(){const away=camera.position.clone().sub(controls.target),flat=Math.hypot(away.x,away.z);fly([controls.target.clone(),controls.target.clone().add(new T.Vector3(0,away.y,flat))])},
     eye(){
       const {x,z}=controls.target,away=camera.position.distanceTo(controls.target)/nearer/Math.max(1,Math.min(1.7,1.15/camera.aspect))
