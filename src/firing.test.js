@@ -8,6 +8,7 @@ import {archery,poseAt} from './land/archery.js'
 import {bowSounds} from './bowSound.js'
 import {armKinds,lockTime,rattleOf,shotOf,smallArms,volley} from './smallArms.js'
 import {steelGuns} from './steelShip.js'
+import {battery,cannonRate,cannonShot,poundsOf} from './shipCannon.js'
 
 // The forms paint their cloth and camouflage on a canvas, which node does not have.
 const paint=new Proxy(()=>paint,{get:(_,k)=>k===Symbol.toPrimitive?()=>0:paint,set:()=>true})
@@ -95,4 +96,22 @@ test('each firearm of a soldier has its own sound, and muskets differ from rifle
   assert.ok(sharp('rifle')>sharp('cap')&&sharp('cap')>sharp('match'),armKinds.map(k=>k+sharp(k)).join())
   for(const year of [1600,1800,1863,1870,1900,1916,1944])assert.ok(rattleOf(year,8000).some(v=>Math.abs(v)>.5),year)
   assert.ok(volley('bess')&&!volley('gewehr98'))
+})
+test('every gun of a ship under sail has its own sound, heavier ones darker and longer',()=>{
+  const heard=(gun,seed)=>{const d=cannonShot(gun,seed);assert.ok(d.every(v=>Math.abs(v)<=.951));return d}
+  // Where nine tenths of the shot are over, and how much of it lies above 1,200 Hz: on a telephone that is the whole difference.
+  const long=d=>{let sum=0,s=0,i=0;for(const v of d)sum+=v*v;while(s<sum*.9)s+=d[i++]**2;return i/cannonRate},bright=d=>{let y=0,a=0,b=0;const k=1-Math.exp(-6.283*1200/cannonRate);for(const v of d){y+=k*(v-y);a+=v*v;b+=(v-y)**2}return b/a}
+  const of=(pounds,make,lock='flint')=>{const d=heard({pounds,make,lock});return [long(d),bright(d)]}
+  const [light,middle,heavy]=[3,12,32].map(p=>of(p,'long'))
+  assert.ok(light[1]>middle[1]*1.2&&middle[1]>heavy[1]*1.2,`${light} | ${middle} | ${heavy}`)
+  assert.ok(heavy[0]>light[0]*1.4&&of(32,'carronade')[0]<heavy[0]*.7,'a carronade is short')
+  assert.ok(of(6,'bronze','match')[0]>of(6,'long','match')[0],'bronze rings on')
+  heard({pounds:24,make:'forged',lock:'match'},2)
+})
+test('a ship fires the guns that her sources name, and else those usual for her size and time',()=>{
+  const victory=battery({weapons:['30x32pdr lower','30x24pdr middle','32x12pdr upper','12x12pdr ends'],count:100,year:1795})
+  assert.deepEqual([0,.4,.9].map(p=>victory(p).pounds),[32,24,12]);assert.equal(victory(0).lock,'flint')
+  assert.deepEqual(battery({count:18,year:1805})(0),{pounds:32,make:'carronade',lock:'flint'})
+  assert.deepEqual([battery({count:4,year:1492})(0).make,battery({count:60,year:1628})(0).make,battery({count:5,year:1571,oared:true})(0).pounds],['forged','bronze',24])
+  assert.equal(poundsOf(.053*Math.cbrt(18)),18)
 })
