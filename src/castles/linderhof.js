@@ -1,4 +1,4 @@
-import {PAVED,SIDE,surveyed} from './survey.js'
+import {pave,surveyed} from './survey.js'
 import {face,facesOf,mason} from './facade.js'
 import {arc,ASHLAR,frame,LEAVES,PLAIN,PLASTER,TILES,WATER,within} from './kit.js'
 
@@ -9,8 +9,7 @@ const BASIN=[[-7.5,43.4],[-7.4,68.8],[-5.1,70.9],[-4.7,72.7],[-3.2,72.6],[-3.3,7
 // Gravel that the aerial picture shows but the survey misses in the shade: rings of [x, z].
 const GRAVEL=[[[-19.5,10],[-17.5,-14],[-9,-20.5],[-9.5,-27],[-5,-32],[7,-32],[11.5,-27],[11,-20.5],[18,-11],[19,-9],[18.5,1],[21,4],[22,20],[17,28],[-17.5,28],[-20,20]],[[-12.6,28],[14.8,28],[14.8,42],[12,42.5],[12,69],[9.5,71],[8,74],[7,78],[10,80],[15,76],[18.5,70],[19,36],[21,36],[21,71],[19,80],[8,88.5],[6,92],[-2.5,92],[-5,88],[-15,82],[-19.5,71],[-19.5,36],[-12.6,36]]]
 function more(k,ground,p,data){
-  const paved=data.around?.paved
-  if(paved)for(const r of GRAVEL){const xs=r.map(q=>q[0]),zs=r.map(q=>q[1]);for(let z=Math.min(...zs);z<Math.max(...zs);z+=SIDE/PAVED)for(let x=Math.min(...xs);x<Math.max(...xs);x+=SIDE/PAVED)if(within(r,x,z)&&!within(BASIN,x,z)&&!((x-.6)**2+(z+27)**2<30))paved[Math.floor((z/SIDE+.5)*PAVED)*PAVED+Math.floor((x/SIDE+.5)*PAVED)]=1}
+  for(const r of GRAVEL)pave(data,r,(x,z)=>within(BASIN,x,z)||(x-.6)**2+(z+27)**2<30)
   k.using({ink:WHITE,kind:PLASTER},()=>{palace(k);k.using({loose:true},()=>garden(k,ground))})
 }
 function palace(k){

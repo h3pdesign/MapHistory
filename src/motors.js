@@ -2,6 +2,7 @@
 // propellers, tracks and the machinery of ships, and how fast the guns fire. Sources and gaps: docs/sounds.md.
 
 import {morePlanes} from './planes/more/data.js'
+import {recordings} from './cars/recordings.js'
 
 /**
  * [name, layout and number of cylinders, litres, revolutions per minute at full power and idling, more].
@@ -199,7 +200,7 @@ function ordnanceDrive({id,k,y,land:{facts:f}}){
 }
 /** What is heard of a tank, an aircraft or an airship by its id in the register, or undefined for what has no motor and no wings. */
 export function motorOf(id){
-  if(id.startsWith('car-')){const e=cars[id.slice(4)];return e&&{drive:'motor',engines:[engineOf(e,1)]}}
+  if(id.startsWith('car-')){const car=id.slice(4),e=cars[car],recording=recordings[car];return e&&{drive:'motor',car:true,engines:[engineOf(e,1)],...recording&&{recording:{id:car,...recording}}}}
   if(id.startsWith('rail-')){
     const m=trains[id.slice(5)]
     return m&&(m.engine?{...m,drive:'motor',engines:[engineOf(...m.engine)],at:'rail'}:{...m,drive:'rail'})
