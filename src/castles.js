@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Plus,Scissors,Tag,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -12,6 +12,7 @@ import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {spanText} from './routeCard.js'
 import {century,grouped,tileWall} from './tileWall.js'
+import {times as hours} from './daylight.js'
 import './shipRegister.css'
 import './castles.css'
 
@@ -26,6 +27,7 @@ const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),
 const label=(b,text)=>{b.title=text;b.setAttribute('aria-label',text);return b}
 const icon=createElement
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss').replaceAll('ø','o').replaceAll('æ','ae')
+const suns={morning:Sunrise,day:Sun,evening:Sunset,night:Moon}
 const orders={hall:['In halls','In Sälen'],place:['By country','Nach Land'],year:['By year','Nach Jahr'],name:['By name','Nach Namen']}
 
 // The four that stand at the entrance.
@@ -39,11 +41,11 @@ export function createCastles(leave){
     <div class="shipTools"><input type="search"><select></select><span role="status"></span><div class="shipPeriods" role="group"></div></div>
     <div class="shipWall" tabindex="-1"><div class="castleHalls"></div><p class="shipLead"></p><div class="shipTiles"></div><button class="shipMore"></button></div>
     <section class="castleStage"><div class="castleView"></div><div class="castleNames"></div><p class="castleWait" role="status"></p>
-      <div class="castleSwitches" role="group"></div><div class="castleZoom"></div>
+      <div class="castleSwitches" role="group"></div><div class="castleZoom"></div><div class="castleLight" role="group" hidden></div>
       <div class="castleCuts" hidden></div><div class="castleTold" hidden></div><div class="castleTimes" role="group"></div></section>
     <article class="castlePage" tabindex="-1"></article>`
   document.body.append(el)
-  const q=s=>el.querySelector(s),header=q('header'),view=q('.castleView'),names=q('.castleNames'),wait=q('.castleWait'),switches=q('.castleSwitches'),cuts=q('.castleCuts'),told=q('.castleTold'),times=q('.castleTimes'),page=q('.castlePage')
+  const q=s=>el.querySelector(s),header=q('header'),view=q('.castleView'),names=q('.castleNames'),wait=q('.castleWait'),lights=q('.castleLight'),switches=q('.castleSwitches'),cuts=q('.castleCuts'),told=q('.castleTold'),times=q('.castleTimes'),page=q('.castlePage')
   musicButton(header)
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
@@ -54,7 +56,7 @@ export function createCastles(leave){
   const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=grouped(castles3d,c=>c.place[0]).sort((a,b)=>b[1].length-a[1].length).map(([,all])=>all[0].place)
   const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about)))})
   let land=''
-  let entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[]
+  let entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[],light='day'
 
   const whole=()=>el.classList.contains('immersive')
   function fullscreen(on){
@@ -138,6 +140,13 @@ export function createCastles(leave){
       one(whole()?Minimize:Maximize,whole()?t('Exit full screen','Vollbild beenden'):t('Full screen','Vollbild'),null,()=>fullscreen(!whole())))
     switches.lastChild.classList.add('castleFull')
   }
+  /** Morning, day, evening or night. It stays from castle to castle. */
+  function setLight(id){light=id;stage?.setTime(id);drawLights()}
+  function drawLights(){
+    lights.hidden=!stage
+    lights.setAttribute('aria-label',t('Time of day','Tageszeit'))
+    lights.replaceChildren(...Object.entries(suns).map(([id,sign])=>{const b=label(button('',()=>setLight(id),icon(sign)),of(hours[id].name));b.setAttribute('aria-pressed',String(id===light));return b}))
+  }
   function setCut(next,move=true){
     cut=next
     stage?.setCut(cut&&[cut[1],cut[2]]);stage?.select(null);told.hidden=true
@@ -203,7 +212,7 @@ export function createCastles(leave){
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
       make('div','castleActions',button('',()=>openLink('#history?area=ã'),icon(Globe),t('Castles on the map','Burgen auf der Karte')),...(castle?.themes||[]).map(([area,name])=>button('',()=>openLink('#history?area='+area),icon(MapIcon),of(name)))),
-      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
+      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','',t('The sun stands where it can stand at that hour in the course of the year. The lamps at the walls and the lit windows are made up.','Die Sonne steht dort, wo sie zu dieser Stunde im Lauf des Jahres stehen kann. Die Lampen an den Mauern und die hellen Fenster sind erfunden.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
       others.length&&make('h3','',t('Next in this hall','Als Nächstes in diesem Saal')),
       others.length&&make('div','castleTiles',...others.map(c=>button('',()=>{leaving();show(c)},Object.assign(new Image(),{src:c.picture,alt:'',loading:'lazy'}),make('strong','',of(c.name)),make('small','',of(c.place))))),
       make('div','castleActions',button('',()=>{leaving();gallery(room.id)},icon(Landmark),t(`Hall ${room.number}: `,`Saal ${room.number}: `)+of(room.title)),button('',()=>{leaving();gallery()},icon(LayoutGrid),t('All castles','Alle Burgen')))].filter(Boolean))
@@ -216,7 +225,7 @@ export function createCastles(leave){
     stage?.setSun(sight?.[6])
     stage?.look(sight?sight.slice(1,5):castle.home)
   }
-  function clear(){stage?.dispose();stage=null;labels=[];names.replaceChildren();told.hidden=true}
+  function clear(){stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
   async function show(next,at){
     const mine=++asked
     if(entry!==next){clear();castle=null;cut=null}
@@ -235,8 +244,8 @@ export function createCastles(leave){
       try{
         stage=castleStage(view,castle,buffer,{small:innerWidth<=900,onPick:tellPart,onMove:placeNames})
         stage.canvas.setAttribute('aria-label',t(`Model of ${castle.name[0]}. Drag to turn, two fingers or the wheel to come closer.`,`Modell von ${castle.name[1]}. Ziehen zum Drehen, zwei Finger oder Mausrad für nah und fern.`))
-        stage.setYear(year);wait.hidden=true;view.style.backgroundImage=''
-        drawSwitches();drawNames()
+        stage.setYear(year);stage.setTime(light);wait.hidden=true;view.style.backgroundImage=''
+        drawSwitches();drawLights();drawNames()
       }catch(e){
         console.warn(e)
         wait.textContent=t('This device cannot draw the castle in 3D.','Dieses Gerät kann die Burg nicht in 3D zeichnen.')
@@ -253,16 +262,16 @@ export function createCastles(leave){
     story()
     if(!castle)return
     drawTimes()
-    if(stage){drawSwitches();drawCuts();drawNames();tellPart(stage.chosen)}
+    if(stage){drawSwitches();drawLights();drawCuts();drawNames();tellPart(stage.chosen)}
   }
   onLanguage(render)
   el.addEventListener('close',()=>{asked++;fullscreen(false);clear();castle=null})
   document.addEventListener('visibilitychange',()=>stage?.show(!document.hidden))
   el.place=()=>{
-    const was=entry,at=year,c=cut,n=named,eye=stage?.state(),chosen=[search.value,order.value,land],top=q('.shipWall').scrollTop
+    const was=entry,at=year,c=cut,n=named,sky=light,eye=stage?.state(),chosen=[search.value,order.value,land],top=q('.shipWall').scrollTop
     return async()=>{
       if(!was){[search.value,order.value,land]=chosen;gallery();q('.shipWall').scrollTop=top;return}
-      named=n;await show(was,at);if(c)setCut(c,false);if(eye)stage?.restore(eye)
+      named=n;light=sky;await show(was,at);if(c)setCut(c,false);if(eye)stage?.restore(eye)
     }
   }
   /** Opens #castles, with ?castle=ID and &year, ?hall=ID, or ?part=ID for one of the parts of a castle. */

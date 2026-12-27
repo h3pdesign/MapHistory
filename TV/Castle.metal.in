@@ -21,6 +21,9 @@ constexpr sampler dark(filter::linear,address::clamp_to_edge,compare_func::less_
 
 /* NOISE */
 
+/// The website lets glass and water mirror the sky by the time of day, see glaze in src/castles/view.js. Here they take a fixed colour.
+static float3 glaze(float3 a,float3 b,float w) {return mix(a,b,w);}
+
 static float3 display(float3 c) {return select(pow(max(c,.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
 /// The tone mapping of three.js, ACES as fitted by Stephen Hill.
 static float3 toned(float3 c,float bright) {
