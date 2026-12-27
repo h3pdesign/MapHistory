@@ -83,7 +83,7 @@
 .shipHead{display:flex;flex-wrap:wrap;align-items:end;gap:10px 40px}
 .shipHead>div{min-width:0}
 .shipHead .sureMark{margin-left:auto}
-.shipGlance{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0;max-width:min(100%,640px)}
+.shipGlance{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0;max-width:min(100%,820px)}
 .shipGlance dt,.shipSpecs dt{font-size:12.5px;line-height:1.4;color:var(--muted)}
 .shipGlance dd{margin:0;max-width:40ch;font-size:15px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
 .shipTold{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:24px max(24px,calc(50% - 710px)) 48px}
@@ -219,5 +219,6 @@
 .shipUnsure{font-size:13px;color:var(--muted)}
 .landNear p{margin:-6px 0 12px;font-size:13px;color:var(--muted);max-width:70ch}
 .shipPage figcaption{flex-wrap:wrap}
+.shipPage figcaption>span:first-of-type{flex:1;min-width:0}
 .stageWeapons{flex-basis:100%}
 .landNear h3{margin:6px 0 12px;font:normal 21px/1.25 var(--serif)}
