@@ -63,19 +63,25 @@ export function form({heights,nx,ny,dx,dz,x1,z1,place,year,ground}){
 function ground(m,ring,[cx,cz],year){
   const step=2,xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]),x0=Math.floor(Math.min(...xs)/step)*step-step,z0=Math.floor(Math.min(...zs)/step)*step-step,nx=Math.ceil((Math.max(...xs)-x0)/step)+2,nz=Math.ceil((Math.max(...zs)-z0)/step)+2,near=Array.from({length:nx*nz},(_,n)=>edge(ring,x0+n%nx*step,z0+Math.floor(n/nx)*step)[0])
   const way=[[-113,-26],[-90,-28],[-60,-31],[-30,-31],[10,-34],[44,-34],[58,-14],[52,2]],on=(x,z)=>{let best=Infinity;for(let i=1;i<way.length;i++){const [ax,az]=way[i-1],[bx,bz]=way[i],t=Math.max(0,Math.min(1,((x-ax)*(bx-ax)+(z-az)*(bz-az))/((bx-ax)**2+(bz-az)**2)));best=Math.min(best,Math.hypot(x-ax-t*(bx-ax),z-az-t*(bz-az)))}return best}
-  const first=m.count,corner=n=>[x0+n%nx*step,z0+Math.floor(n/nx)*step,near[n]]
+  const first=m.count,corners=[],corner=n=>corners[n]??=[x0+n%nx*step,z0+Math.floor(n/nx)*step,near[n]]
   const face=(...c)=>{
     // Cut off along the wall.
     const out=[];for(let i=0;i<c.length;i++){const a=c[i],b=c[(i+1)%c.length];if(a[2]>=0)out.push(a);if(a[2]>=0!==b[2]>=0){const t=a[2]/(a[2]-b[2]);out.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]),0])}}
-    for(let i=2;i<out.length;i++){const p=[out[0],out[i],out[i-1]].map(([x,z])=>[x+cx,level(x,z),z+cz]);m.tri(...p,grey,ROCK+.1,...p.map(q=>[q[0],q[2]]))}
+    for(let i=2;i<out.length;i++){const p=[out[0],out[i],out[i-1]].map(c=>[c[0]+cx,c[3]??=level(c[0],c[1]),c[1]+cz]);m.tri(...p,grey,ROCK+.1,...p.map(q=>[q[0],q[2]]))}
   }
   for(let j=0;j<nz-1;j++)for(let i=0;i<nx-1;i++){const a=corner(j*nx+i),b=corner(j*nx+i+1),c=corner((j+1)*nx+i),d=corner((j+1)*nx+i+1);if(Math.max(a[2],b[2],c[2],d[2])<=0)continue;face(a,b,c);face(b,d,c)}
   // Light that passes evenly, and the colour of what lies there: trodden earth on the way and terraces, bare rock elsewhere.
-  for(let i=first;i<m.count;i++){
-    const x=m.at[i*3]-cx,z=m.at[i*3+2]-cz,e=.8,u=(level(x-e,z)-level(x+e,z))/(2*e),v=(level(x,z-e)-level(x,z+e))/(2*e),l=Math.hypot(u,1,v),steep=smooth(.25,.8,Math.hypot(u,v))
-    m.normal[i*4]=Math.round(u/l*127);m.normal[i*4+1]=Math.round(127/l);m.normal[i*4+2]=Math.round(v/l*127)
+  // Up to six triangles share a corner, which is worked out once.
+  const known=new Map()
+  const look=(x,z)=>{
+    const e=.8,u=(level(x-e,z)-level(x+e,z))/(2*e),v=(level(x,z-e)-level(x,z+e))/(2*e),l=Math.hypot(u,1,v),steep=smooth(.25,.8,Math.hypot(u,v))
     const [a,b]=local(parthenon,x,z),built=year<-466?0:smooth(-3,2,Math.min(a+38,58-a,b+19,26-b)),path=Math.max(1-smooth(4,9,on(x,z)),built*.8)*(1-steep)
-    for(let k=0;k<3;k++){const c=(grey[k]*(1-path)+trodden[k]*path)*(1-steep)+cliff[k]*steep;m.colour[i*4+k]=Math.round(255*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4))}
+    return [u/l*127,127/l,v/l*127,...grey.map((g,k)=>{const c=(g*(1-path)+trodden[k]*path)*(1-steep)+cliff[k]*steep;return 255*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4)})].map(Math.round)
+  }
+  for(let i=first;i<m.count;i++){
+    const x=m.at[i*3]-cx,z=m.at[i*3+2]-cz,key=Math.round(x*50)*1e5+Math.round(z*50)
+    let is=known.get(key);if(!is)known.set(key,is=look(x,z))
+    for(let k=0;k<3;k++){m.normal[i*4+k]=is[k];m.colour[i*4+k]=is[k+3]}
   }
 }
 // The walls stand on cliffs. How deep the masonry goes on each side is an estimate after photographs of today.
@@ -377,7 +383,8 @@ function drawAthena(m,f,y,h){
 
 /* What stood in the open: altar, stairs, precincts and gifts to the goddess. */
 function yard(m,c,year,columns){
-  const next=random(17),on=(x,z)=>level(x,z),spot=(x,z,deg)=>({...turned(x+c[0],z+c[1],deg)})
+  // Statues and visitors are too small to be seen from far away, like the columns.
+  const small=m.posts||m,next=random(17),on=(x,z)=>level(x,z),spot=(x,z,deg)=>({...turned(x+c[0],z+c[1],deg)})
   // The great altar of Athena, east of the old temple.
   altar(m,spot(24,-56,81),on(24,-56),9,5)
   if(year>=-440){
@@ -391,10 +398,10 @@ function yard(m,c,year,columns){
   // Statues, reliefs and pillars on both sides of the way and north of the Parthenon. Hundreds are known; these places are invented.
   const gift=(x,z,look)=>{
     const y=on(x,z),f=spot(x,z,next()*20-10+look),k=next(),h=.5+next()*.8
-    if(k<.16){box(m,f,-.12,.12,-.45,.45,y-.5,y+1.5+next(),'marble');return}
-    if(k<.3){const [px,,pz]=put(f,0,0,0);box(m,f,-.45,.45,-.45,.45,y-.5,y+.3,'marble');drum(m,px,pz,.24,.2,y+.3,y+2.6,'marble',9,FLUTES,8);box(m,f,-.34,.34,-.34,.34,y+2.6,y+2.8,'marble');statue(m,px,pz,y+2.8,1.1,k<.24?'bronze':'marble');return}
-    if(k<.36){box(m,f,-1.1,1.1,-.45,.45,y-.5,y+h+.5,'marble');horse(m,side(f),y+h+.5,2,'bronze',1);statue(m,...put(f,0,0,0).filter((_,i)=>i!==1),y+h+1.5,1.2,'bronze');return}
-    box(m,f,-.42,.42,-.42,.42,y-.5,y+h,'marble');cornice(m,f,-.42,.42,-.42,.42,y+h-.12,.07,.12);statue(m,...put(f,0,0,0).filter((_,i)=>i!==1),y+h,1.75+next()*.35,k<.72?'bronze':robes[Math.floor(next()*6)],{turn:next()*6.28,fine:true})
+    if(k<.16){box(small,f,-.12,.12,-.45,.45,y-.5,y+1.5+next(),'marble');return}
+    if(k<.3){const [px,,pz]=put(f,0,0,0);box(small,f,-.45,.45,-.45,.45,y-.5,y+.3,'marble');drum(small,px,pz,.24,.2,y+.3,y+2.6,'marble',9,FLUTES,8);box(small,f,-.34,.34,-.34,.34,y+2.6,y+2.8,'marble');statue(small,px,pz,y+2.8,1.1,k<.24?'bronze':'marble');return}
+    if(k<.36){box(small,f,-1.1,1.1,-.45,.45,y-.5,y+h+.5,'marble');horse(small,side(f),y+h+.5,2,'bronze',1);statue(small,...put(f,0,0,0).filter((_,i)=>i!==1),y+h+1.5,1.2,'bronze');return}
+    box(small,f,-.42,.42,-.42,.42,y-.5,y+h,'marble');cornice(small,f,-.42,.42,-.42,.42,y+h-.12,.07,.12);statue(small,...put(f,0,0,0).filter((_,i)=>i!==1),y+h,1.75+next()*.35,k<.72?'bronze':robes[Math.floor(next()*6)],{turn:next()*6.28,fine:true})
   }
   const many=year<-479?.35:year<-440?.5:year<=267?1:.45
   const taken=year<-440?[]:[[parthenon,-46,38,-18.6,20],[erechtheion,-34,16,-13,12]]
@@ -406,7 +413,7 @@ function yard(m,c,year,columns){
   if(year>=-506&&year<=300){const f=spot(-96,-41,60),y=on(-96,-41);box(m,f,-2.1,2.1,-2.3,2.3,y-1,y+1.1,'slate',null,ASHLAR,1.2,.55);cornice(m,f,-2.1,2.1,-2.3,2.3,y+1,.1,.18);chariot(m,f,y+1.18,2.3)}
   if(year>=-420&&year<=300){const f=spot(-104,-14,-60),y=on(-104,-14);box(m,f,-1.1,1.1,-2.2,2.2,y-1,y+.7,'marble');horse(m,f,y+.7,4.2,'bronze');for(const b of [-.5,.3])statue(m,...put(f,0,b,0).filter((_,i)=>i!==1),y+2.9,1.2,'bronze')}
   // Visitors.
-  for(let i=0;i<120;i++){const t=next(),k=next(),x=-108+t*150+(k-.5)*4,z=-28-t*6+(next()-.5)*(k<.3?26:9);if(free(x,z)&&z<-14)person(m,x+c[0],on(x,z),z+c[1],next(),'town')}
+  for(let i=0;i<120;i++){const t=next(),k=next(),x=-108+t*150+(k-.5)*4,z=-28-t*6+(next()-.5)*(k<.3?26:9);if(free(x,z)&&z<-14)person(small,x+c[0],on(x,z),z+c[1],next(),'town')}
   if(year>=-479)trophies(m,columns,c)
 }
 // The straight ramp up to the gate, in Roman times a broad flight of steps.

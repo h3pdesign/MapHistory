@@ -64,7 +64,7 @@ function unit(m,f,{ground,near,edges,rich,s,h,next,out}){
     if(!near)return
     if(!small){
       // The floor of the yard and the porch before the main rooms.
-      const [a0,a1]=s>0?[free,wing]:[wing,free],d=rich?2.6:Math.min(2.3,(yardEnd-b1)*.48),q=y+(rich?3.1:2.45),n=rich?5:3,r=rich?.2:.1
+      const [a0,a1]=s>0?[free,wing]:[wing,free],d=rich?2.6:Math.min(2.3,(yardEnd-b1)*.48),q=y+(rich?3.1:2.45),n=rich?5:near>1?3:2,r=rich?.2:.1
       m.quad(p(a0,yardEnd,y+.04),p(a1,yardEnd,y+.04),p(a1,b1,y+.04),p(a0,b1,y+.04),floor,luck<.4||rich?SLABS:0,(a1-a0)/1.1,(yardEnd-b1)/1.1)
       m.quad(p(a0,b1+d,q),p(a1,b1+d,q),p(a1,b1,q+.62),p(a0,b1,q+.62),roof,TILES,a1-a0,d+.1)
       for(let i=0;i<n;i++){const [px,,pz]=p(a0+.35+(a1-a0-.7)*i/(n-1),b1+d-.25,0);drum(m,px,pz,r,r*.85,y,q,rich?limed[3]:posts,rich?8:4,rich?FLUTES:0)}
@@ -72,7 +72,7 @@ function unit(m,f,{ground,near,edges,rich,s,h,next,out}){
     }
     // The door, with a frame of stone.
     const t=(where-.5)*.5
-    door(m,p,y,south?[(s>0?-1:1)*side/2+t*(l-side)*.7,w/2,0]:s>0?west?[-l/2,b1+(yardEnd-b1)*.6,2]:[t*l,-w/2,1]:east?[l/2,b1+(yardEnd-b1)*.6,3]:[t*l,-w/2,1],small||(!south&&!north)?.95:1.2,wood)
+    door(m,p,y,near,south?[(s>0?-1:1)*side/2+t*(l-side)*.7,w/2,0]:s>0?west?[-l/2,b1+(yardEnd-b1)*.6,2]:[t*l,-w/2,1]:east?[l/2,b1+(yardEnd-b1)*.6,3]:[t*l,-w/2,1],small||(!south&&!north)?.95:1.2,wood)
     return
   }
   m=edges
@@ -89,8 +89,9 @@ function unit(m,f,{ground,near,edges,rich,s,h,next,out}){
   if(things<.3||rich){const [px,,pz]=spot(.62,.62);tree(m,px,pz,y,3.4+luck*1.6,luck,2)}
 }
 // where: along, across, and the side it looks to (0 south, 1 north, 2 west, 3 east).
-function door(m,p,y,[a,b,look],wide,wood){
+function door(m,p,y,near,[a,b,look],wide,wood){
   const u=[[1,0],[-1,0],[0,1],[0,-1]][look],o=[[0,1],[0,-1],[-1,0],[1,0]][look],q=(s,d,h)=>p(a+u[0]*s+o[0]*d,b+u[1]*s+o[1]*d,y+h),r=wide/2,t=r+.2
   m.quad(q(-t,.05,-.9),q(t,.05,-.9),q(t,.05,2.35),q(-t,.05,2.35),limed[3]);m.quad(q(-r,.08,.05),q(r,.08,.05),q(r,.08,2.12),q(-r,.08,2.12),wood,SLABS,2,1)
+  if(near<2)return
   m.quad(q(-t,.6,-.1),q(t,.6,-.1),q(t,.05,-.1),q(-t,.05,-.1),limed[3]);m.quad(q(-t,.6,-1.2),q(t,.6,-1.2),q(t,.6,-.1),q(-t,.6,-.1),limed[3])
 }
