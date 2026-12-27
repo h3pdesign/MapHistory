@@ -96,7 +96,7 @@ function build(c,detail,fittings,name){
   const rect=(x,z,l,w,cut=0)=>cut?[[x+l/2-cut,z-w/2],[x+l/2,z-w/2+cut],[x+l/2,z+w/2-cut],[x+l/2-cut,z+w/2],[x-l/2+cut,z+w/2],[x-l/2,z+w/2-cut],[x-l/2,z-w/2+cut],[x-l/2+cut,z-w/2]]:[[x+l/2,z-w/2],[x+l/2,z+w/2],[x-l/2,z+w/2],[x-l/2,z-w/2]]
   const box=(x,y,z,l,h,w,cut=0,more)=>prism(rect(x,z,l,w,cut),rect(x,z,l,w,cut),y,y+h,more)
   const ring=(x,z,a,b,n)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*2*Math.PI),z+b*Math.sin(i/n*2*Math.PI)])
-  const round=[8,14,24,32][detail]
+  const round=[8,14,24,32][Math.floor(detail)]
   // An upright tube with smooth sides: half length a, half width b.
   function tube(x,z,a,b,y0,y1,{lid=true,taper=1,n=round,lean=0,slope=0}={}){
     const first=pos.length/3
@@ -104,7 +104,7 @@ function build(c,detail,fittings,name){
     for(let i=0;i<n;i++){const k=first+i*2;index.push(k,k+1,k+2,k+1,k+3,k+2)}
     if(lid)face(ring(x+lean,z,a*taper,b*taper,n).map(([u,v],i)=>[u,y1+slope*Math.cos(i/n*2*Math.PI),v]),null,[0,1,0])
   }
-  function spar(a,b,r0,r1=r0,sides=[3,5,8,10][detail]){
+  function spar(a,b,r0,r1=r0,sides=[3,5,8,10][Math.floor(detail)]){
     const axis=unit(sub(b,a)),s=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),t=cross(axis,s),first=pos.length/3
     for(const [p,r] of [[a,r0],[b,r1]])for(let i=0;i<=sides;i++){const w=i/sides*Math.PI*2,n=s.map((v,k)=>v*Math.cos(w)+t[k]*Math.sin(w));vertex(p.map((v,k)=>v+n[k]*r),n)}
     for(let i=0;i<sides;i++){const k=first+i,m=k+sides+1;index.push(k,m,k+1,k+1,m,m+1)}
@@ -113,10 +113,14 @@ function build(c,detail,fittings,name){
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
   if(c.draw){(craft[c.draw]||c.draw)({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
-  const fit=detail>2&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
-  // Destroyers and smaller craft have a finer model for the stand, see src/smallCraft.js.
-  const heavier=()=>Math.max(...mounts(c).map(m=>gunTypes[m.type][5]))*.6
-  if(fit&&craft.fine?.[name]){const own={using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},ship={L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)};craft.fine[name](own,c,ship,mounts(c).filter(m=>m.type!=='pt').map(m=>({...m,y:m.y+sheer(.5-m.x/L),dims:gunTypes[m.type],kick:kickOf(gunTypes[m.type][5],m.battery||gunTypes[m.type][5]<heavier())})),(more,where)=>fittings(own,{...c,...more},where));return made()}
+  const fit=detail>2.5&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
+  // Destroyers and smaller craft have a finer model for the stand and a medium one for level 2.5, see src/smallCraft.js.
+  if(detail>2&&craft.fine?.[name]){
+    const kinds=mounts(c).filter(m=>m.type!=='pt'),heavy=Math.max(...kinds.map(m=>gunTypes[m.type][5]))*.6
+    craft.fine[name]({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)},
+      kinds.map(m=>{const dims=gunTypes[m.type];return {...m,y:m.y+sheer(.5-m.x/L),dims,kick:kickOf(dims[5],m.battery||dims[5]<heavy)}}),detail>2.5)
+    return made()
+  }
 
   // Hull and decks
   const stations=[],n=[18,34,64,80][detail]
@@ -571,6 +575,7 @@ const slots=['iPlace','iTurn','iState']
 export function steelYard(scene,light,most,view,shadowView,shot,fittings){
   const kits=new Map()
   function kit(name,detail){
+    if(detail===2.5&&!craft.fine?.[name])detail=2 // only small craft have a medium version
     const key=name+detail
     if(kits.has(key))return kits.get(key)
     const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):build(c,detail,fittings,name)
