@@ -224,11 +224,7 @@ const mas15={boat:1,water:.22,deep:.8,clean:1,wooden:1,rake:.5,back:.1,entry:.5,
 const mtb102={boat:1,water:.36,deep:1.2,clean:1,wooden:1,rake:1.7,back:.1,entry:.55,stern:.84,transom:1,knuckle:[.35,.97],scuttles:[[.16,.3,1.6,.62,.1]],rubbing:[.96],rail:[.03,.2,6],deckColour:[.16,.165,.16],houses:[[0,2.75,[[.27,.4],[.28,1],[.31,1.35],[.5,1.45],[.51,1.2]],{rail:0,ports:false,glass:[2.25,.26,.6]}],[2.7,3.75,nose(.33,.41,1.05),{round:3,rail:0,glass:[3.1,.42,.42]}],[0,2.2,[.56,.8,1.2],{rail:0,ports:false}]],
   slabs:[[2.75,[[.412,1.05],[.416,1.35],[.48,1.35],[.485,1.1]],{wall:1.05,rail:0}]],tubs:[[.22,0,2,2.8,.6],[.68,0,2.2,3,.62]],tubes:[[.36,1.75,2.15,5,5.6,.28]],masts:[[.5,0,6.4,.4,{r:.05,yards:[[5.2,.9]],hoist:2.8,shrouds:[-1.1,.9]}]],directors:[[.43,0,2.75,'compass']],boxes:[[.6,.4,2.2,.9,.6,.3],[.75,.4,2.2,.8,.6,.3]],cowls:[[.53,.8,0,.8,.12],[.82,.7,0,.6,.12]],
   hatches:[[.12,0,.55,.55],[.87,.6,.55,.55]],drums:[[.95,1.3,0,1.9,.2],[.97,1.3,0,1.9,.2]],exhausts:[[.99,.35]],men:[[.425,.35,2.75,0,'hands',1],[.44,-.7,2.75,-20,'glasses'],[.225,0,2.1,0,'hands']],twins:[[.22,0,2.9,0],[.68,0,3.1,180]],buoys:[[.47,1.45,2.3]],wires:[[[.505,6.2],[.985,0],0],[[.5,6.2],[.02,0],0]]}
-// The steam turbine yacht of Charles Parsons: a knife of a hull with one stout funnel
-const turbinia={boat:1,water:.25,deep:.8,rake:.1,back:-.6,entry:.6,stern:.5,scuttles:[],rail:[.03,.97,20],deckColour:[.2,.17,.12],houses:[[0,2.5,nose(.27,.33,.75),{round:3,rail:0,glass:[1.85,.36,.4]}],[0,1.75,[.36,.47,.7],{rail:0,ports:false}],[0,1.75,[.57,.72,.7],{rail:0,ports:false}]],slabs:[],funnels:[[.52,1.5,1.2,1.2,4.3,0,'plain']],top:.25,
-  masts:[[.24,0,5.4,.2,{r:.045,hoist:1.6,shrouds:[-.8,.6]}],[.8,0,4.2,.2,{r:.04,hoist:1.6,shrouds:[-.7,.6]}]],directors:[],cowls:[[.345,.45,0,1.1,.15],[.49,.65,0,1.3,.17],[.555,.65,0,1.3,.17],[.75,.4,0,.9,.13]],boxes:[[.62,0,1.75,1,.6,.25],[.68,0,1.75,.8,.6,.25]],hatches:[[.14,0,.5,.5],[.88,0,.5,.5]],
-  men:[[.335,.2,0,0,'hands'],[.78,.4,0,20],[.42,-.95,0,-30]],buoys:[],wires:[]}
 
 export const plans={fletcher,sims,benham,porter,sumner,butler,ptboat,kagero,fubuki,akizuki,destroyer:boat1905,ruDestroyer:boat1905,acasta,mclass,leader,cossack41,v25,v1,g41:v25,
   z1934,z1936,z1936b:z1936,z1936a,t1923,t1924:t1923,t1935,t1937:t1935,t1939,f1935,m1935,m1940,m1943:m1940,s1940,s1939,s1933,s1931:s1933,r41,r2,r17:r41,r130,r218:r130,
-  havock93,turbinia,ward18,campbeltown42,piorun40,pt109,mas15,mtb102}
+  havock93,ward18,campbeltown42,piorun40,pt109,mas15,mtb102}
