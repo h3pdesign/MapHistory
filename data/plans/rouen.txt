@@ -68,7 +68,7 @@ t|1|1856|||Église Saint-Sever de Rouen||at:1.08564,49.430368,1619
 b|1|1724|||Hôtel Asselin||at:1.092004,49.440627,882
 x|1|1952|||Pont Pierre-Corneille||l:1.09548,49.43590
 a|1|1894|||Place Carnot||l:1.09140,49.43387
-t|1|1757|||Église Saint-Godard de Rouen||at:1.095509,49.44494,1052
+t|1|1480||~|Église Saint-Godard de Rouen||at:1.095509,49.44494,1052
 t|1|1729|||Église Saint-Romain de Rouen||at:1.095388,49.4485,885
 b|1|1966|||Hôtel des Sociétés Savantes||at:1.099004,49.447101,970
 x|1|1890|||Maison, 29 Rue Verte||at:1.093247,49.450219,1010

@@ -14,9 +14,10 @@ const cannonFit={
   'fr-bange':{carriage:'plates',up:.5,high:true,tilt:.15},'fr-long-tom':{carriage:'plates',up:.5,high:true,tilt:.15},'gb-screw':{carriage:'plates',trail:1.7}
 }
 
-export function fineCannon(id){
-  const c=cannons[id],bronze=metalOf(c),f=cannonFit[id]||{},k=landKit(),W=[[c.wood],'paint'],kit=gunKit(k,W),{at,loft,box,bar,tube,ball,turned,ring,pad}=k,{crisp,sheet,hex,rivets,crown,girder,hand,chain}=kit
-  const R=c.wheel/2,cal=c.calibre,L=c.barrel,half=c.track/2,kind=f.carriage||(c.block?'block':'cheeks'),modern=c.profile,many=['mitrailleuse','gatling'].includes(modern)
+/** fine below 1 leaves out bolts, chains and what lies on the ground, for the battles. */
+export function fineCannon(id,fine=1){
+  const c=cannons[id],bronze=metalOf(c),f=cannonFit[id]||{},k=landKit(fine),W=[[c.wood],'paint'],kit=gunKit(k,W),{at,loft,box,bar,tube,ball,turned,ring,pad}=k,{crisp,sheet,hex,rivets,crown,girder,hand,chain}=kit
+  const R=c.wheel/2,cal=c.calibre,L=c.barrel,half=c.track/2,kind=f.carriage||(c.block?'block':'cheeks'),modern=c.profile,many=['mitrailleuse','gatling'].includes(modern),rough=fine<1
   const q=modern==='bange'?.36:c.howitzer||c.unicorn?.42:.43,b=-L*q,m=b+L,wall=cal*(c.howitzer?.78:.92),outline=modern&&outlineOf(c,b,wall),t=R+.24+(f.up||0),tilt=f.tilt??(c.howitzer?.2:.045),rt=cal*.44,gap=many?.24:cal*1.35+.05,T=-(f.trail||(kind==='block'?2.25:2.35+L*.12)),small=Math.min(1,c.wheel/1.3)
   const rod=['#54585c','iron']
 
@@ -137,7 +138,7 @@ export function fineCannon(id){
     const rows=[],h=wall*.07,put=(x,r)=>rows.push([x,r])
     const base=face(1.1);put(b,base*.97);put(b+cal*.05,base);put(b+cal*.24,base);put(b+cal*.24,face(1.03));put(b+cal*.34,face(1.02));put(b+cal*.38,rad(.03))
     const end=1-cal*1.55/L
-    for(const [p,w] of bands){const x=b+L*p,v=cal*w*4,r=rad(p);if(x<b+cal*.45||x+v>b+L*end-.02)continue;put(x-v*.5,rad(p-.004));put(x-v*.5,r+h*.5);put(x-v*.3,r+h*.5);put(x-v*.18,r+h*1.15);put(x+v*.18,r+h*1.15);put(x+v*.3,r+h*.5);put(x+v*.5,r+h*.5);put(x+v*.5,rad(p+.004))}
+    for(const [p,w] of bands){const x=b+L*p,v=cal*w*4,r=rad(p);if(x<b+cal*.45||x+v>b+L*end-.02)continue;if(rough){for(const [d,o] of [[-.5,0],[-.4,1],[.4,1],[.5,0]])put(x+v*d,r+h*1.1*o);continue}put(x-v*.5,rad(p-.004));put(x-v*.5,r+h*.5);put(x-v*.3,r+h*.5);put(x-v*.18,r+h*1.15);put(x+v*.18,r+h*1.15);put(x+v*.3,r+h*.5);put(x+v*.5,r+h*.5);put(x+v*.5,rad(p+.004))}
     const e=b+L*end,re=rad(end),lip=face(c.howitzer?.92:f.bands>2?.78:.84);put(e,re);put(e,re+h);put(e+cal*.05,re+h*1.8);put(e+cal*.12,re+h*1.8);put(e+cal*.17,re+h);put(e+cal*.17,re*.995);put(m-cal*1.05,re*1.0);put(m-cal*.7,lerp(re,lip,.35));put(m-cal*.4,lerp(re,lip,.86));put(m-cal*.27,lip);put(m-cal*.16,lip);put(m-cal*.14,lip*.94);put(m-cal*.07,lip*.93);put(m-cal*.02,lip*.86);put(m,lip*.84)
     if(c.oval){
       // The barrel of the secret howitzer spreads to an oval mouth
@@ -151,12 +152,12 @@ export function fineCannon(id){
     const up=p=>rad(p)
     if((!c.howitzer||f.bench)&&!f.bound&&!(f.loop)&&!c.plain)for(const s of sides){
       // Handles above the centre of weight, in the shape of dolphins
-      const r=up(q),z=s*cal*.44,y=Math.sqrt(Math.max(.0001,r*r-z*z));tube([[cal*1.0,y-.004,z],[cal*.86,y+cal*.34,z*1.08],[cal*.3,y+cal*.56,z*1.12],[-cal*.3,y+cal*.56,z*1.12],[-cal*.86,y+cal*.34,z*1.08],[-cal*1.0,y-.004,z]],[cal*.17,cal*.14,cal*.12,cal*.12,cal*.14,cal*.17].map(v=>v*.9),bronze,{n:10,steps:4});for(const o of sides)ball([o*cal*1.0,y+cal*.05,z],[cal*.2,cal*.12,cal*.15],bronze,{n:12})}
+      const r=up(q),z=s*cal*.44,y=Math.sqrt(Math.max(.0001,r*r-z*z));tube([[cal*1.0,y-.004,z],[cal*.86,y+cal*.34,z*1.08],[cal*.3,y+cal*.56,z*1.12],[-cal*.3,y+cal*.56,z*1.12],[-cal*.86,y+cal*.34,z*1.08],[-cal*1.0,y-.004,z]],[cal*.17,cal*.14,cal*.12,cal*.12,cal*.14,cal*.17].map(v=>v*.9),bronze,rough?{n:6,steps:2}:{n:10,steps:4});for(const o of sides)ball([o*cal*1.0,y+cal*.05,z],[cal*.2,cal*.12,cal*.15],bronze,{n:12})}
     vent(b+cal*.8,up(.06))
     const lying=(x,r,draw)=>at([x,r,0],[0,0,-Math.atan2(up((x-b)/L)-up((x-b)/L+.1),L*.1)],draw)
     /** Arms of the owner in relief: a shield in a wreath under a crown. */
     const arms=(x,s)=>lying(x,up((x-b)/L),()=>{ring([0,-s*.05,0],s*.62,s*.07,bronze,[Math.PI/2,0,0],26);for(let i=0;i<14;i++){const a=i/14*TAU;ball([Math.cos(a)*s*.62,-s*.02-Math.abs(Math.sin(a))*s*.09,Math.sin(a)*s*.62],[s*.13,s*.06,s*.08],bronze,{n:8})}ball([0,0,0],[s*.36,s*.07,s*.28],bronze,{n:16});for(const z of [-1,0,1])ball([s*.88,s*.0-Math.abs(z)*s*.06,z*s*.22],[s*.16,s*.09,s*.09],bronze,{n:8});box([s*.76,0,0],[s*.07,s*.09,s*.6],bronze)})
-    if(f.crest){arms(b+L*.19,cal*(c.howitzer?.72:.62));if(L>1.5&&!c.howitzer)arms(b+L*.68,cal*.4)}
+    if(f.crest&&!rough){arms(b+L*.19,cal*(c.howitzer?.72:.62));if(L>1.5&&!c.howitzer)arms(b+L*.68,cal*.4)}
     if(f.wreaths)for(let i=0;i<9;i++){const p=.2+i*.085,r=up(p),x=b+L*p;for(let j=0;j<18;j++){const a=j/18*TAU;ball([x+(j%2?.02:-.02),Math.cos(a)*r,Math.sin(a)*r],[.045,.014,.018],bronze,{n:7})}}
     if(f.studs)for(const p of [.21,.37,.5,.66,.8])for(let j=0;j<12;j++){const a=(j+.5)/12*TAU,r=up(p)+h;ball([b+L*p,Math.cos(a)*r,Math.sin(a)*r],.013,bronze,{n:8})}
     // The light barrel was a thin tube wound with cord under leather, held by rings
@@ -236,7 +237,7 @@ export function fineCannon(id){
     const z=kind==='block'?0:gap*.4;tube([[T+.55,railTop(T+.55)+.06,z],[T+.1,.33,z],[T-.55,.52,z]],[.03,.028,.017],wood,{n:12});crisp([[0,.03],[0,.034],[.03,.034],[.03,.03]],dark,{centre:[T+.1,.33,z],turn:[0,0,-.24],n:16})
     // Rope to draw the gun, wound between two hooks
     if(['smooth','ordnance','parrott','whitworth'].includes(modern)||f.loop)for(let i=0;i<4;i++){const z=(i-1.5)*.034;tube([[-1.0,railTop(-1.0)+.03,z],[-1.35,railTop(-1.35)+.035,z*1.15],[-1.7,railTop(-1.7)+.03,z]],[.013,.013,.013],rope,{n:7})}
-    k.stays(ground)
+    if(fine===1)k.stays(ground)
   }
   /** What lies beside the gun. */
   function ground(){
