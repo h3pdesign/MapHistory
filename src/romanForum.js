@@ -1,7 +1,7 @@
 import {ARCADE,ASHLAR,FIGURES,FLUTES,FRIEZE,LATTICE,MERLONS,PLAIN,TILES,area,at2,back,box,chariot,cornice,disc,drum,frame,gable,horse,lid,limb,pediment,pierced,pool,put,rider,ringLid,side,skirt,statue} from './cityModel.js'
 
 // The monuments of the Forum Romanum. Outlines come from the plan, measures from Platner and Ashby's dictionary where it
-// has them (see docs/history-of-the-world.md); the rest follows what was usual. The last argument of a model holds the year
+// has them (see docs/history-of-the-world.md); the rest follows what was usual, and inscriptions are the recorded ones. The last argument of a model holds the year
 // and what src/rome3d.js says: `front` is the direction of the main side, clockwise from north.
 // Small parts go into the list of the columns (m.posts), which a distant view leaves out.
 const hex=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255),stones=Object.fromEntries(Object.entries({
@@ -17,6 +17,12 @@ export function towards(f,deg){
 }
 // A face on the plane a, looking to growing a: from b0 (its right side) to b1.
 const front=(m,f,a,b0,b1,y0,y1,ink,...pattern)=>m.quad(put(f,a,b1,y0),put(f,a,b0,y0),put(f,a,b0,y1),put(f,a,b1,y1),ink,...pattern)
+
+// A band of figures in relief on such a face, in fields of one height.
+function reliefs(m,f,a,b0,b1,y0,y1){
+  const n=Math.max(1,Math.round((b1-b0)/(y1-y0)/.5)),p=[put(f,a,b1,y0),put(f,a,b0,y0),put(f,a,b0,y1),put(f,a,b1,y1)],at=[[-n/2,0],[n/2,0],[n/2,1],[-n/2,1]]
+  for(const [i,j,k] of [[0,1,2],[0,2,3]])m.tri(p[i],p[j],p[k],S.old,FIGURES+.95,at[i],at[j],at[k])
+}
 
 /* Columns */
 // Base, swelling shaft and capital. order: 'corinthian', 'ionic' or 'tuscan'.
@@ -211,7 +217,7 @@ export const forumModels={
     const f=towards(frame(parts[0].ring),deg),turn=turned(f,1,0)
     for(let i=-2;i<=2;i++){
       const b=i*f.w*.235,tall=i?h*.9:h,[x,z]=spot(f,0,b),g={...f,x,z},foot=y+3.1+2.7,top=y+tall-3
-      box(m,g,-1.15,1.15,-1.15,1.15,y,foot,S.white);cornice(m,g,-1.05,1.05,-1.05,1.05,foot-.3,.2,.3,S.white);front(m,g,1.18,-.9,.9,y+3.6,foot-.5,'relief',FIGURES+.95,4,1,0,-2)
+      box(m,g,-1.15,1.15,-1.15,1.15,y,foot,S.white);cornice(m,g,-1.05,1.05,-1.05,1.05,foot-.3,.2,.3,S.white);reliefs(m,g,1.18,-.9,.9,y+3.6,foot-.5)
       post(m,g,0,0,i?.56:.64,foot,top,{ink:S.pink,plain:true,n:12});statue(thin(m),x,z,top,3,S.gilt,{turn})
     }
   },
@@ -268,7 +274,7 @@ export const forumModels={
     const late=year>=360
     // After the fire the columns were put together from grey and red granite. The names of the senate and people stand on the beam.
     prostyle(m,f,y,{foot:h*.27,high:11,bear:2.3,rise:h-h*.27-13.3,r:.715,order:'ionic',plain:late,ink:late?S.grey:S.white,flank:2,stair:f.w*.34,run:4.6,crown:'statue',top:S.bronze,
-      text:late?['SENATVS·POPVLVSQVE·ROMANVS','INCENDIO·CONSVMPTVM·RESTITVIT']:['L·PLANCVS·L·F·COS·DE·MANIB'],textInk:S.bronze})
+      text:late?['SENATVS·POPVLVSQVE·ROMANVS','INCENDIO·CONSVMPTVM·RESTITVIT']:['L·PLANCVS·L·F·COS·IMP·ITER·DE·MANIB'],textInk:S.bronze})
   },
   vespasian(m,parts,h,y,{front:deg}){
     const f=towards(frame(parts[0].ring),deg)
@@ -355,7 +361,6 @@ export const forumModels={
     aisles(m,f,el+.8,ew+.8,41.5,9.4,top+.02,top+h*.09);nave(m,f,41.5,9.4,top+h*.04,y+h*.86,h*.14-.1,'tile')
     // Statues on the steps, looking onto the square.
     row(m,f,9,i=>[(i-4)*el/n*2,w/2+.1],floor,2.5,[S.bronze,S.white,S.gilt],turned(f,0,1));row(m,f,16,i=>[(i-7.5)*el/n,ew/2-.3],top,2,S.white,turned(f,0,1))
-    letters(m,back(side(f)),ew/2+.12,-22,22,top-1.15,top-.35,['C·CAESARI·ET·L·CAESARI·AVGVSTI·F·BASILICA·IVLIA'],S.bronze)
   },
   aemilia(m,parts,h,y,{front:deg,year}){
     // A porch of two storeys towards the square, a row of shops behind it, and the hall with its windows high above both.
@@ -391,14 +396,14 @@ export const forumModels={
     box(m,f,-l/2+.5,l/2-.5,-deep+.2,deep-.2,y+attic,y+h-.7,S.white,null,ASHLAR,2.4,1.1);cornice(m,f,-l/2+.5,l/2-.5,-deep+.2,deep-.2,y+h-.7,.45,.7,S.white)
     const text=['IMP·CAES·LVCIO·SEPTIMIO·M·FIL·SEVERO·PIO·PERTINACI·AVG·PATRI·PATRIAE·PARTHICO·ARABICO·ET','PARTHICO·ADIABENICO·PONTIFIC·MAXIMO·TRIBVNIC·POTEST·XI·IMP·XI·COS·III·PROCOS·ET','IMP·CAES·M·AVRELIO·L·FIL·ANTONINO·AVG·PIO·FELICI·TRIBVNIC·POTEST·VI·COS·PROCOS·P·P','OPTIMIS·FORTISSIMISQVE·PRINCIPIBVS','OB·REM·PVBLICAM·RESTITVTAM·IMPERIVMQVE·POPVLI·ROMANI·PROPAGATVM','INSIGNIBVS·VIRTVTIBVS·EORVM·DOMI·FORISQVE·S·P·Q·R']
     for(const g of [f,back(f)]){
-      const face=back(side(g)),q=(b0,b1,y0,y1,d,...p)=>front(m,face,deep+d,b0,b1,y+y0,y+y1,...p)
+      const face=back(side(g)),r=(b0,b1,y0,y1,d)=>reliefs(m,face,deep+d,b0,b1,y+y0,y+y1)
       for(const a of [-11.6,-4.9,4.9,11.6]){
-        const s=a*k;box(m,g,s-1.1,s+1.1,deep,deep+1.7,y-1,y+foot,S.white);cornice(m,g,s-1.05,s+1.05,deep,deep+1.6,y+foot-.35,.15,.35,S.white);front(m,face,deep+1.73,-s-.85,-s+.85,y+.7,y+foot-.6,'relief',FIGURES+.95,3,1,0,-1.5)
+        const s=a*k;box(m,g,s-1.1,s+1.1,deep,deep+1.7,y-1,y+foot,S.white);cornice(m,g,s-1.05,s+1.05,deep,deep+1.6,y+foot-.35,.15,.35,S.white);reliefs(m,face,deep+1.73,-s-.85,-s+.85,y+.7,y+foot-.6)
         post(m,g,s,deep+.95,.45,y+foot,y+capital,{n:12});box(m,g,s-.75,s+.75,deep,deep+1.5,y+capital,y+mid+.45,S.white);box(m,g,s-.6,s+.6,deep-.1,deep+.35,y+foot,y+capital,S.white,null)
         const [x,z]=spot(g,s,deep+.8);statue(thin(m),x,z,y+mid+.45,2.5,S.white,{turn:turned(g,0,1)})
       }
       // The four large pictures of the wars in the East, bands of triumph below them, Victories beside the great arch.
-      for(const s of [-1,1]){const c=s*8.2*k,t=2.25*k;for(let i=0;i<3;i++)q(c-t,c+t,9.7+i*1.3,11+i*1.3,.04,'relief',FIGURES+.95,9,1,0,-4.5);q(c-t,c+t,8.5,9.4,.05,'relief',FIGURES+.95,12,1,0,-6);q(s*2.6*k-1,s*2.6*k+1,9.4,12.4,.03,'relief',FIGURES+.95,1,1,0,-.5)}
+      for(const s of [-1,1]){const c=s*8.2*k,t=2.25*k;for(let i=0;i<3;i++)r(c-t,c+t,9.7+i*1.3,11+i*1.3,.04);r(c-t,c+t,8.5,9.4,.05);r(s*2.6*k-1,s*2.6*k+1,9.4,12.4,.03)}
       letters(m,face,deep-.1,-l/2+1.4,l/2-1.4,y+attic+.35,y+h-.95,text)
     }
     chariot(m,f,y+h,h*.15);for(const s of [-1,1]){const [x,z]=spot(f,s*l*.4,0);horse(thin(m),{...f,x,z},y+h,h*.13,S.bronze,1)}
