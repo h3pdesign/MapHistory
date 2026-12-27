@@ -31,7 +31,7 @@ async function build(entry,{fine,renderer}){
   }
   let group,made,scale=new T.Vector3(1,1,1),dispose=()=>{},box
   if(land||air){
-    made=land?(await import('./land/build.js')).buildLand(land):(await import('./airModel.js')).buildAir(air,fine)
+    made=entry.group==='ordnance'?(await import('./land/ordnanceForms.js')).buildOrdnance(land,{bare:true}):land?(await import('./land/build.js')).buildLand(land):(await import('./airModel.js')).buildAir(air,fine)
     // Small things stand enlarged on their stands in the register.
     group=made.group;scale.setScalar(1/group.scale.x);dispose=()=>made.dispose();box=made.box.clone()
   }else{
@@ -153,7 +153,7 @@ export function compareStage(host,{label='',changed=()=>{},still=false}={}){
       s.real=s.box.clone().applyMatrix4(s.place);s.real.min.y=0
       const i=slots.indexOf(s)
       people[i].position.set(s.real.min.x-Math.max(.6,Math.min(1.2,x*.2)),0,s.real.max.z+.5)
-      world.union(s.real);world.expandByPoint(people[i].position)
+      world.union(s.real);world.expandByPoint(people[i].position);world.expandByPoint(people[i].position.clone().setY(PERSON))
       const pad=Math.max(1,x*.03,z*.2)
       g.uSea.value[i].set((s.real.min.x+s.real.max.x)/2,(s.real.min.z+s.real.max.z)/2,s.sea?x/2+pad*.6:0,z/2+pad*.6)
       g.uFrom.value[i].multiplyMatrices(half,s.sunView).multiply(s.back)

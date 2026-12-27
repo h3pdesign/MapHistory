@@ -7153,7 +7153,7 @@ leo|1509|c. 1509–1518|land|Leo Africanus · al-Hasan al-Wazzan|From Fez to Tim
 20 34
 11 34 Off Djerba~Vor Djerba|1518|Pirates capture the ship. The place is given differently.|Piraten kapern das Schiff. Der Ort wird verschieden angegeben.
 12.2 41.7
-12.48 41.9 Rome~Rom|1518-10|Pope Leo X has him baptised. In 1526 he completes his description of Africa.|Papst Leo X. lässt ihn taufen. 1526 vollendet er seine Beschreibung Afrikas.
+12.48 41.9 Rome~Rom|1518-10|He is given to Pope Leo X, who baptises him on 6 January 1520. In 1526 he completes his description of Africa.|Er kommt zu Papst Leo X., der ihn am 6. Januar 1520 tauft. 1526 vollendet er seine Beschreibung Afrikas.
 
 solis|1515|1515–1516|sea|Juan Díaz de Solís|Into the Río de la Plata|In den Río de la Plata|https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/juan-diaz-de-solis
 -6.35 36.78 Sanlúcar de Barrameda|1515-10-08|Three small caravels are to look for a way into the Pacific.|Drei kleine Karavellen sollen einen Weg in den Pazifik suchen.

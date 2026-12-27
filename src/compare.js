@@ -20,7 +20,7 @@ const make=(tag,name='',...parts)=>{
 const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:action})
 const figure=(n,digits)=>n.toLocaleString(language==='de'?'de':'en',{maximumFractionDigits:digits,minimumFractionDigits:0})
 const metres=n=>figure(n,n<10?2:1)+' m'
-const groups={ships:['Ships','Schiffe'],planes:['Aircraft','Flugzeuge'],airships:['Airships','Luftschiffe'],arms:['Tanks and guns','Panzer und Geschütze'],units:['Soldiers','Soldaten'],space:['Space','Raumfahrt']}
+const groups={ships:['Ships','Schiffe'],planes:['Aircraft','Flugzeuge'],airships:['Airships','Luftschiffe'],arms:['Tanks and guns','Panzer und Geschütze'],ordnance:['Torpedoes, bombs and shells','Torpedos, Bomben und Granaten'],units:['Soldiers','Soldaten'],space:['Space','Raumfahrt']}
 const looks={over:['Overview','Übersicht'],side:['Side','Seite'],above:['Above','Oben'],front:['Front','Vorn']}
 const MOST=60
 
@@ -109,6 +109,7 @@ export function createCompare(leave){
     table.replaceChildren(make('thead','',head),make('tbody','',...rows.map(([k,n])=>make('tr','',Object.assign(make('th','',of(n)),{scope:'row'}),...pair.map((e,i)=>cell(all[i],e,k))))))
     const notes=[t('Heights of ships are measured from the water to the top of the masts. The orange figure is a person of 1.75 m. The picture has no perspective, so near and far things keep the same scale.','Die Höhe von Schiffen gilt vom Wasser bis zu den Mastspitzen. Die orange Figur ist ein Mensch von 1,75 m. Das Bild hat keine Perspektive, Nahes und Fernes haben denselben Maßstab.')]
     if(pair.some(e=>e.group==='units'))notes.push(t('The height of soldiers counts everything they carry, such as spears, flags and plumes, and their horses.','Die Höhe der Soldaten zählt alles mit, was sie tragen, etwa Speere, Fahnen und Federbüsche, und ihre Pferde.'))
+    if(pair.some(e=>e.group==='ordnance'))notes.push(t('The height of torpedoes, bombs and shells counts the wooden chocks they lie on.','Die Höhe von Torpedos, Bomben und Granaten zählt die Holzklötze mit, auf denen sie liegen.'))
     if(pair.some(e=>e.kind==='tank'))notes.push(t('The published length of some tanks leaves out the gun. The model then shows it with the gun, and with its aerials.','Die veröffentlichte Länge mancher Panzer gilt ohne die Kanone. Das Modell zeigt ihn dann mit Kanone und mit Antennen.'))
     q('.compareNotes').replaceChildren(...notes.map(n=>make('p','',n)),...pair.filter(e=>e.kind==='craft').map(e=>{
       const [what,url]=e.basis

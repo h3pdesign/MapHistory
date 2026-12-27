@@ -131,7 +131,7 @@ function m777({k,P,kit,g,H,T,half,cal,side}){
     // The eye by which it is towed hangs below the muzzle brake
     k.ring([4.85,-.24,0],.06,.022,steel,[],22);k.box([4.75,-.14,0],[.18,.1,.08],P)})
   kit.hand([-.35,H-.05,-side-.16],.13,'z',{s:-1});kit.hand([-.6,H-.25,-side-.1],.11,'x');kit.panorama([-.1,H+.12,-side-.1]);k.pad([-.1,H+.02,-side-.08],[.24,.2,.1],P,[],.02);kit.hand([-.3,H-.08,side+.16],.13)
-  k.stays(()=>{for(let i=0;i<4;i++)kit.stand([-1.2-i*.26,0,half+.6],()=>kit.shell(cal,.7,['#5a6147','paint']))})
+  if(k.fine===1)k.stays(()=>{for(let i=0;i<4;i++)kit.stand([-1.2-i*.26,0,half+.6],()=>kit.shell(cal,.7,['#5a6147','paint']))})
 }
 /** The coastal gun turns on a pivot in its bed of concrete, in a shield that is open behind. */
 function coastal({k,P,kit,H,side,cal}){

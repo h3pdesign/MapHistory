@@ -10,7 +10,7 @@ const list=compareList({ships:read('ships/index'),details:read('ships/details'),
 
 test('every model of the registers can be compared, each under an address of its own',()=>{
   assert.equal(byId.size,list.length)
-  for(const group of ['ships','planes','airships','arms','units','space'])assert.ok(list.some(e=>e.group===group),group)
+  for(const group of ['ships','planes','airships','arms','ordnance','units','space'])assert.ok(list.some(e=>e.group===group),group)
   for(const e of list){
     assert.ok(e.n[0]&&e.link.startsWith('#')&&Object.keys(e.model).length===1,e.id)
     for(const v of Object.values(e.size))assert.ok(v===undefined||v>.05&&v<500,`${e.id}: ${v} m`)
