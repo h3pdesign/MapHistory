@@ -6,6 +6,8 @@ import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
 import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
+import {capital,capitalLate,capitalGuns} from './capitalClasses.js'
+import {refit} from './steelTowers.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
@@ -13,14 +15,15 @@ import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns}
+refit(steel)
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
 /** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
 export const craft={}
-const late=new Set([pacific,atlantic,kriegsmarine].flatMap(list=>Object.values(list))) // ships of the Second World War
+const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
 // How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.
@@ -414,6 +417,7 @@ function build(c,detail,fittings,name){
     if(!detail)continue
     // German cranes were bent like a goose neck; British ships used a derrick at the mast.
     if(c.german){const z=side*B*.3,base=top(f);let was=[x,base,z];tube(x,z,.7,.7,base,base+5);for(let k=1;k<=6;k++){const w=k/6*Math.PI*.62,p=[x-9*Math.sin(w)*.75,base+5+8.5*Math.sin(w*.8),z+side*(1-Math.cos(w))*4.5];spar(k===1?[x,base+5,z]:was,p,.42-.03*k);was=p}line(was,[was[0],was[1]-4,was[2]])}
+    else if(f>.9){tube(x,0,.7,.6,top(f),top(f)+3.2,{n:12});const g=[x-10,top(f)+7.4,side*3];spar([x,top(f)+3,0],g,.3,.16,6);line([x,top(f)+3.4,0],g);line(g,[g[0],g[1]-3.4,g[2]])} // for the aircraft at the stern
     else{spar([x,top(f)+3,0],[x-15,top(f)+13,0],.32,.18);line([x-15,top(f)+13,0],[X(c.masts[0][0]),c.masts[0][3]-3,0])}
   }
   // Torpedo tubes on both sides of the deck: place, off the centre line, angle, how many (four if not told)
