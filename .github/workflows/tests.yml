@@ -1,0 +1,25 @@
+name: Test pull request
+# GitHub merges the pull request with the main of that moment for this run, so two changes that only fail together show up before the merge.
+# A run does not notice a later change of main: merge main into the branch again when others were merged since.
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          MEDIA_SITE: https://h3pdesign.github.io/MapHistory-media/
