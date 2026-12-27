@@ -1,4 +1,5 @@
 import {bowSound,bowSounds} from './bowSound.js'
+import {siegeSound} from './siegeSound.js'
 import {music} from './music.js'
 
 // The noise of guns, made in the browser: the crack of the shot, the push of air, the rumble and its echo over open land. Nothing is loaded.
@@ -65,8 +66,8 @@ function muskets(context,at,{far=0,pan=0,loud=1}){
   const swell=context.createGain();swell.gain.setValueAtTime(0,t);swell.gain.linearRampToValueAtTime(1,t+.12);swell.gain.setValueAtTime(1,t+long*.5);swell.gain.linearRampToValueAtTime(0,t+long)
   s.connect(swell).connect(g);s.start(t,Math.random()*2.5);s.stop(t+long+.02);s.onended=()=>g.disconnect()
 }
-/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, or a sound of src/bowSound.js, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
-export function noise(context,at,{cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0}){
+/** One shot. cal: calibre in metres, black: old powder, which pushes more than it cracks, loud: 0 to 1, rocket: a howl in place of a bang, cold: a weapon without powder, which only swishes, or a sound of src/bowSound.js, wood: a sound of src/siegeSound.js, with big, the size of the engine from 0 to 1, and lasting in seconds, speed: that of the shell in m/s, a fast one cracks sharper, far: distance in metres, pan: -1 left to 1 right. */
+export function noise(context,at,{cal,black=false,loud=1,rocket=false,cold,speed=0,far=0,pan=0,wood,big=.3,lasting=1}){
   const t=Math.max(context.currentTime,at)+lag(far),size=Math.min(1,Math.sqrt(cal/.4)),out=place(context,loud,far,pan)
   const burst=(buffer,type,from,to,long,level,attack=.002,q=.7)=>{
     const s=context.createBufferSource(),f=context.createBiquadFilter(),g=context.createGain()
@@ -75,6 +76,7 @@ export function noise(context,at,{cal,black=false,loud=1,rocket=false,cold,speed
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(level,t+attack);g.gain.exponentialRampToValueAtTime(.0006,t+long)
     s.connect(f).connect(g).connect(out);s.start(t,Math.random()*1.5);s.stop(t+long+.02);return s
   }
+  if(wood)return siegeSound(context,t,out,{white,brown},wood,{big,long:lasting})
   if(bowSounds.includes(cold))return bowSound(context,t,out,white,cold)
   if(cold){
     // A blade or shaft through the air

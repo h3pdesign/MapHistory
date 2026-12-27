@@ -29,6 +29,28 @@ test('every tank and gun with a barrel can fire',()=>{
   assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),[])
   assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),[])
 })
+test('every engine from before the cannon shoots, is wound and loaded again without a jump',()=>{
+  const before=globalThis.document
+  globalThis.document={createElement:()=>paint}
+  for(const {id} of landModels.filter(s=>s.k==='cannon'&&s.y<1400)){
+    const {cycle,parts,muzzles,length:long}=buildLand(id)
+    if(muzzles.length)continue
+    assert.ok(cycle?.time>3&&cycle.sounds.length>5&&cycle.sounds.every(([t,s])=>t>=0&&t<=cycle.time&&s.wood),id)
+    const moved=parts.filter(p=>p.kind==='motion'),places=t=>{const s=cycle.state(t);return moved.map(p=>p.pose(s)?.elements)},first=places(0);let last=first,gone=0
+    for(let t=0;t<=cycle.time+.05;t+=1/60){
+      const now=places(t)
+      now.forEach((e,i)=>{
+        if(!e){gone++;return}
+        assert.ok(e.every(Number.isFinite),`${id} ${i} at ${t}`)
+        if(last[i])assert.ok(length([12,13,14].map(j=>e[j]-last[i][j]))<Math.max(.7,long*.16),`${id} ${i} jumps at ${t.toFixed(2)}`)
+      })
+      last=now
+    }
+    assert.ok(gone,id+': nothing flies off')
+    last.forEach((e,i)=>e.forEach((v,j)=>assert.ok(Math.abs(v-first[i][j])<1e-6,id+' does not come to rest')))
+  }
+  globalThis.document=before
+})
 test('every unit has a form without a hole in its numbers, and a man who shoots or strikes',()=>{
   const before=globalThis.document
   globalThis.document={createElement:()=>paint}

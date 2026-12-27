@@ -9,7 +9,7 @@ import {cities,craft,navalPlanes,rockets} from './modelsData.js'
 const airNations={B:['Britain','Großbritannien'],A:['United States','Vereinigte Staaten'],D:['Germany','Deutschland']}
 const airGroups={early:['One of the first Zeppelins','Einer der ersten Zeppeline'],airline:['Airship of the first airline','Luftschiff der ersten Fluglinie'],war:['Airship of the First World War','Luftschiff des Ersten Weltkriegs'],ocean:['Airship across the oceans','Luftschiff über die Ozeane'],today:['Airship of today','Luftschiff von heute']}
 
-/** All models as {group,name,year,picture,link,about}, for src/models.js. known has the words of the ships register, land its tanks, guns and units (landModels of src/land/register.js), which Apple TV does not have, castles those of src/castles/index.js. kinds are the tiles that stand for the many ships of a type. */
+/** All models as {group,name,year,picture,link,about}, for src/models.js. known has the words of the ships register, land its tanks, guns, units and weapons (landModels of src/land/register.js), which Apple TV does not have, castles those of src/castles/index.js. kinds are the tiles that stand for the many ships of a type. */
 export function modelList({ships,airships,missions,machines,known,land=[],castles=[]}){
   const first=test=>missions.filter(test).sort((a,b)=>a.a.localeCompare(b.a))[0],flown=m=>({year:+m.a.slice(0,4),link:'#moon?mission='+m.id})
   const fame=s=>(specials[s.id]?4:0)+(s.t?0:1)
@@ -20,7 +20,7 @@ export function modelList({ships,airships,missions,machines,known,land=[],castle
   const list=[
     ...ships.map(s=>({group:'ships',name:s.n,year:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,about:known.kinds[s.k].slice(2),land:known.countries[s.c],b:s.b})),
     ...Object.entries(specials).map(([id,s])=>({group:'detail',name:s.title,year:ships.find(x=>x.id===id)?.y,picture:s.cover||s.feature.picture,link:'#ships?special='+id})),
-    ...land.map(s=>({group:{tank:'tanks',cannon:'cannons',greek:'ancient',roman:'ancient',ancient:'ancient'}[s.k]||'units',name:s.n,year:s.y,picture:`./army/models/${s.id}.webp`,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c],b:s.b})),
+    ...land.map(s=>({group:{tank:'tanks',cannon:'cannons',greek:'ancient',roman:'ancient',ancient:'ancient',torpedo:'ordnance',mine:'ordnance',bomb:'ordnance',rocket:'ordnance',shell:'ordnance'}[s.k]||'units',name:s.n,year:s.y,picture:`./army/models/${s.id}.webp`,link:'#ships?ship='+s.id,about:s.type,land:known.countries[s.c],b:s.b})),
     ...planes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:`./bombing/planes/${p.id}.webp`,link:'#history?area=ĉ&raids='+p.id,about:p.role,land:airNations[p.side]})),
     ...warPlanes.map(p=>({group:'planes',name:[p.name],year:p.since,picture:warPlanePicture(p.id),link:'#ships?ship=air-'+p.id,about:p.role,land:airNations[p.side]})),
     ...early.map(p=>({group:'planes',name:p.german?[p.name,p.german]:[p.name],year:p.year,picture:craftPicture(p.id),link:'#history?area=ă&aviation='+p.id,about:p.role})),

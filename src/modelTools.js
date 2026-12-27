@@ -1,4 +1,4 @@
-import {createElement,Cog,Flame,Sailboat,Swords,Volume2,VolumeX} from 'lucide'
+import {createElement,Cog,Flame,Sailboat,Swords,Target,Volume2,VolumeX} from 'lucide'
 import {language} from './i18n.js'
 import {gunSound} from './gunSound.js'
 import {driveText} from './motors.js'
@@ -56,7 +56,7 @@ export function modelTools(model,{id,drive,guns=false}){
       if(fire.getAttribute('aria-disabled')==='true')return
       fire.setAttribute('aria-disabled','true')
       setTimeout(()=>fire.setAttribute('aria-disabled','false'),model.fire()*1000)
-    },createElement(model.cold?Swords:Flame),word(model.cold?say('Attack','Angriff'):say('Fire','Feuern')))
+    },createElement(model.engine?Target:model.cold?Swords:Flame),word(model.engine?say('Shoot','Schießen'):model.cold?say('Attack','Angriff'):say('Fire','Feuern')))
     box.append(fire)
   }
   return box
