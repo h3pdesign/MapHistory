@@ -17,7 +17,15 @@ True to the original: each front drawn after photographs, window by window, with
    Castles in Austria: `office:'at'` reads ground, trees and surface from the laser scan of BEV (one metre, whole country); roofs and walls are drawn by hand after its surface model. `hochosterwitz.js` is the example.
 4. **The fronts.** `mason(k,…)` in `src/castles/facade.js` has windows, arches, gables, turrets, spires, balustrades, figures and roofs. A `face(left,right)` runs from left to right as seen from outside. Read places and heights off a photograph by the scale between ground and eaves. `parts(k,m)` in `src/castles/palace.js` adds what palaces need: pilasters, columns, groups of figures, masks, railings and long beams.
 5. **Compare** views from every side with photographs, and correct.
-6. **Pictures.** `node scripts/castle-pictures.mjs <id>`; then the line in the list; then `node --test src/castles.test.js`.
+6. **Pictures.** `node scripts/castle-pictures.mjs <id>` draws the view, the small castle on the map and the castle on its table in the museum; then the line in the list; then `node --test src/castles.test.js`.
+
+## The museum
+
+`#castles` shows the castles in halls (`src/castles/halls.js`). A new one finds its hall by itself: by its list (Rhine, Britain, crusaders), otherwise by the first of its years, the first year of building and not of the state shown. Name it in `also` of a hall if it belongs elsewhere.
+
+- On its plinth stands a square piece of its land, sawn off and framed (`scripts/castleTable/table.js`, `node scripts/castle-pictures.mjs --tables <id>`). The piece follows from `home` and `mini`. If it cuts through the castle or shows too much land, add `table:[x,z,half the width in metres,bearing]` to the file of the castle. A castle without this picture hangs there as a framed view.
+- Hall 1 explains the parts of a castle. Each is a sight or cut of one castle, found by its English name, so a renamed sight needs the new name in `parts`. `--parts` draws the pictures.
+- Addresses: `#castles?castle=ID`, `?hall=ID`, `?part=ID`.
 
 ## France
 
@@ -33,7 +41,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
 - The outline of a wall runs against the clock on the map.
-- Draw thin parts, gardens and people with `loose`: they need not be closed bodies, and the small picture on the map leaves them out.
+- Draw thin parts, gardens and people with `loose`: they need not be closed bodies, and the small picture on the map leaves them out. A dome or roof that is no closed body gets `loose:'roof'`, so that the small picture keeps it.
 - Colours come out stronger than written, so choose pale ones.
 - Lasers miss thin points: spires are higher than the survey says.
 - A model stays under 420,000 triangles; most need 100,000 to 300,000. It loads only when it is opened.

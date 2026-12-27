@@ -58,8 +58,9 @@ struct ScienceData: Decodable, Sendable {
         /// Of an invention: its event, its date and what its model follows.
         let event:Int?
         let when,note:[String]?
-        /// Of an animal: its story.
+        /// Of an animal or an object of the Napoleon museum: its story.
         let text:[String]?
+        let links:[MuseumData.Link]?
         /// Drawn on the stage of src/exhibits/stage.js.
         var staged:Bool {kind=="exhibit" || kind=="touch"}
     }
@@ -73,6 +74,8 @@ struct ScienceData: Decodable, Sendable {
     }
     /// What can be used in the museum of biology.
     static let biology:[Table]=CollectionFiles.read("biology/tables") ?? []
+    /// The objects of the Napoleon museum.
+    static let objects:[Table]=CollectionFiles.read("napoleon/tables") ?? []
     /// The machines of src/inventions that can be used.
     static let inventions:[Table]=CollectionFiles.read("inventions/models") ?? []
     let fields:[Field]
