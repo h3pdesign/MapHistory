@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync,statSync} from 'node:fs'
 import {castles3d} from './castles/index.js'
 import {hallOf,halls,parts,placeOf} from './castles/halls.js'
+import {castleKit,PLASTER,TILES} from './castles/kit.js'
 import {raise} from './castles/view.js'
 import {sectionOf} from './links.js'
 
@@ -53,5 +54,14 @@ for(const entry of castles3d)test(`${entry.id}: texts, pictures and masonry of t
       sum[0]+=(b*f-c*e)/2;sum[1]+=(c*d-a*f)/2;sum[2]+=(a*e-b*d)/2
     }
     assert.ok(Math.hypot(...sum)<.05,`${s.part} ${s.span}: ${sum.map(v=>v.toFixed(2))}`)
+  }
+})
+
+test('a roof in the plane of a wall top lies before it, whichever is drawn first, so that nothing flickers',()=>{
+  const ring=[[0,0],[0,9],[9,9],[9,0]],draw=[k=>k.using({kind:PLASTER,ink:'#d8cdb8'},()=>k.solid(ring,0,5)),k=>k.using({kind:TILES,ink:'#a4523a'},()=>k.lid(ring,5))]
+  for(const order of [draw,[...draw].reverse()]){
+    const kit=castleKit();order.forEach(f=>f(kit))
+    const [s]=[...kit.sheets.values()].filter(s=>s.n),top=kind=>Array.from({length:s.n},(_,i)=>i).filter(i=>s.colour[i*4+3]===kind&&s.normal[i*4+1]===127).map(i=>s.at[i*3+1])
+    assert.ok(Math.min(...top(TILES))-Math.max(...top(PLASTER))>.01)
   }
 })
