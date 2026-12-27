@@ -4,9 +4,9 @@
 //   familyOf(people,id)     ancestors above a person, partners and children below
 // Both return {width,height,boxes,lines}. A box has the id of its person and its upper left corner x, y.
 // A line has points [x,y] and a kind: child, mother for descent through the mother, adopted, partner for a marriage
-// or bond for a couple known only from their children.
+// or bond for a couple known only from their children. In a throne's tree, to names the person whom a line leads down to.
 export const box={width:196,height:60}
-const gap=16,row=102,shelf=1500
+const gap=16,lane=42,row=box.height+lane,shelf=1500,pair=22
 
 const elbow=(a,b,kind,at=(a[1]+b[1])/2)=>({kind,points:a[0]===b[0]?[a,b]:[a,[a[0],at],[b[0],at],b]})
 const top=({x,y})=>[x+box.width/2,y],bottom=({x,y})=>[x+box.width/2,y+box.height]
@@ -24,7 +24,9 @@ function branch(node){
   return {node,kids,x,left:[x,...left],right:[x+box.width,...right]}
 }
 
-export function throneTree({tree}){
+// high is the height of a box, for pages that write more into it.
+export function throneTree({tree},high=box.height){
+  const row=high+lane,foot=({x,y})=>[x+box.width/2,y+high]
   const nodes=new Map(),roots=[],boxes=[],lines=[]
   for(const [id,parent,mother] of tree){
     const node={id,mother,children:[]}
@@ -39,11 +41,11 @@ export function throneTree({tree}){
     const put=(part,left,top)=>{
       const own={id:part.node.id,x:left+part.x,y:top}
       boxes.push(own)
-      for(const kid of part.kids)lines.push(elbow(bottom(own),[left+kid.shift+kid.x+box.width/2,top+row],['child','mother','adopted','partner'][+kid.node.mother||0]))
+      for(const kid of part.kids)lines.push({to:kid.node.id,...elbow(foot(own),[left+kid.shift+kid.x+box.width/2,top+row],['child','mother','adopted','partner'][+kid.node.mother||0])})
       for(const kid of part.kids)put(kid,left+kid.shift,top+row)
     }
     put(root,x-from,y)
-    tall=Math.max(tall,(root.left.length-1)*row+box.height)
+    tall=Math.max(tall,(root.left.length-1)*row+high)
     x+=wide+gap*2
     width=Math.max(width,x-gap*2)
   }
@@ -62,21 +64,35 @@ export function couples(people,id){
 
 export function familyOf(people,id,up=3,deep=8){
   const boxes=[],lines=[],step=box.width+gap
-  const above=(who,left)=>left?[people[who].f,people[who].m].filter(p=>people[p]).map(p=>({id:p,parents:above(p,left-1)})):[]
+  const above=(who,left)=>left?[people[who].f,people[who].m].filter(p=>people[p]).map(p=>({id:p,last:left===1,parents:above(p,left-1)})):[]
   const height=parents=>parents.length?1+Math.max(...parents.map(p=>height(p.parents))):0
-  const wide=({parents})=>Math.max(step,parents.reduce((n,p)=>n+wide(p),0))
+  // In the oldest generation the father stands above the mother, which halves the width of the tree.
+  const stacked=({parents})=>parents.length===2&&parents[0].last,anyStack=node=>stacked(node)||node.parents.some(anyStack)
+  const wide=node=>stacked(node)?step:wider(node),wider=({parents})=>Math.max(step,parents.reduce((n,p)=>n+wide(p),0))
   const self={id,parents:above(id,up)}
   const groups=couples(people,id).map(group=>({...group,columns:Math.max(1,Math.ceil(group.children.length/deep))}))
   const under=groups.reduce((n,g)=>n+g.columns*step,0),over=wide(self),width=Math.max(under,over,step)
-  const base=height(self.parents)*row
+  const base=height(self.parents)*row+(anyStack(self)?box.height+pair:0)
   const climb=(node,left,y)=>{
     const own={id:node.id,x:left+(wide(node)-box.width)/2,y}
     boxes.push(own)
-    let x=left+(wide(node)-node.parents.reduce((n,p)=>n+wide(p),0))/2
-    for(const parent of node.parents){
-      lines.push(elbow(bottom(climb(parent,x,y-row)),top(own),'child'))
-      x+=wide(parent)
+    const [father,mother]=node.parents,turn=y-lane/2
+    if(!father)return own
+    if(!mother){
+      lines.push(elbow(bottom(climb(father,left+(wide(node)-wide(father))/2,y-row)),top(own),'child'))
+      return own
     }
+    // The line to the child begins at the line that joins its parents.
+    const kind=people[father.id].o?.find(([partner])=>partner===mother.id)?.length>1?'partner':'bond'
+    if(stacked(node)){
+      const she=climb(mother,left,y-row),he={id:father.id,x:she.x,y:she.y-box.height-pair},[x]=top(she),middle=she.y-pair/2,side=she.x-7
+      boxes.push(he)
+      lines.push({kind,points:[bottom(he),top(she)]},{kind:'child',points:[[x,middle],[side,middle],[side,turn],[x,turn],top(own)]})
+      return own
+    }
+    const x=left+(wide(node)-wide(father)-wide(mother))/2,he=climb(father,x,y-row),she=climb(mother,x+wide(father),y-row)
+    const at=he.y+box.height/2,middle=(he.x+box.width+she.x)/2
+    lines.push({kind,points:[[he.x+box.width,at],[she.x,at]]},elbow([middle,at],top(own),'child',turn))
     return own
   }
   const centre=climb(self,(width-over)/2,base)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pictures of the rulers of Europe and of their husbands and wives.
 
-python3 scripts/portraits.py FOLDER          needs Pillow and OpenCV before version 5
+python3 scripts/portraits.py FOLDER [new]    needs Pillow and OpenCV before version 5
 
 Asks Wikidata for the picture of each person and Wikimedia Commons for its licence. Keeps only pictures in the
 public domain or under CC0, CC BY and CC BY-SA. Answers and downloads stay in FOLDER, so a second run needs no
@@ -15,6 +15,7 @@ data/genealogy/portraits.txt holds choices made by hand, one in each line:
   skip ID            no picture, because it shows somebody or something else
   use ID File.jpg    another file on Commons
   face ID x y size   middle and width of the square, as parts of the width of the picture
+With "new" the pictures that are there stay as they are, and only people without one are looked up.
 Run it after scripts/genealogy.py.
 """
 import collections,concurrent.futures,hashlib,html,json,os,re,subprocess,sys,time,urllib.parse
@@ -122,16 +123,22 @@ def save(job):
     picture.thumbnail((240,320),1)
     picture.save(target+'.webp',quality=55,method=6)
 
-def main(folder):
+def main(folder,only_new=False):
     skip,use,face=choices()
     with open(os.path.join(ROOT,'public/genealogy/genealogy.json')) as f:data=json.load(f)
     people=data['people']
     rulers={r[0] for t in data['thrones'] for r in t['rulers']}
     wanted=rulers|{o[0] for r in rulers for o in people[r].get('o',[]) if len(o)>1}
+    old={'licences':[],'people':{}}
+    if only_new:
+        with open(os.path.join(ROOT,'public/genealogy/portraits.json')) as f:old=json.load(f)
+        old['people']={i:v for i,v in old['people'].items() if i in wanted and i not in skip}
+        wanted-=set(old['people'])
     found=collections.defaultdict(list)
     for r in ask_all(folder,sorted(wanted),PICTURES):
         if 'FilePath/' in r['i']:found[r['p']].append(urllib.parse.unquote(r['i'].split('FilePath/')[1]))
-    for person,name in use.items():found[person]=[name]
+    for person,name in use.items():
+        if person in wanted or not only_new:found[person]=[name]
     known=commons(folder,sorted({n for names in found.values() for n in names}))
     chosen={}
     for person in sorted(found,key=lambda i:int(i[1:])):
@@ -143,18 +150,20 @@ def main(folder):
     with concurrent.futures.ThreadPoolExecutor(6) as pool:paths=dict(zip(chosen,pool.map(lambda i:fetch(folder,i),chosen.values())))
     out=os.path.join(ROOT,'public/genealogy/portraits')
     os.makedirs(out,exist_ok=True)
-    for old in os.listdir(out):os.remove(os.path.join(out,old))
+    for name in os.listdir(out):
+        if re.sub(r'(-s)?\.webp$','',name) not in old['people']:os.remove(os.path.join(out,name))
     with concurrent.futures.ProcessPoolExecutor() as pool:list(pool.map(save,[(paths[p],os.path.join(out,p),face.get(p)) for p in chosen if paths[p]],chunksize=20))
-    licences,result={},{}
+    licences={tuple(x):i for i,x in enumerate(old['licences'])}
+    result=dict(old['people'])
     for person,info in chosen.items():
         if not paths[person]:print('no download',person,info['title']);continue
         meta={k:v['value'] for k,v in info['extmetadata'].items()}
         licence=(meta['LicenseShortName'],meta.get('LicenseUrl',''))
         result[person]=[info['title'],plain(meta.get('Artist','')),licences.setdefault(licence,len(licences))]
     with open(os.path.join(ROOT,'public/genealogy/portraits.json'),'w') as f:
-        json.dump(dict(licences=[list(x) for x in licences],people=result),f,ensure_ascii=False,separators=(',',':'))
+        json.dump(dict(licences=[list(x) for x in licences],people={i:result[i] for i in sorted(result,key=lambda i:int(i[1:]))}),f,ensure_ascii=False,separators=(',',':'))
     print(len(wanted),'wanted,',len(found),'with a picture,',len(result),'kept,',collections.Counter(licences and list(licences)[r[2]][0] for r in result.values()))
 
 if __name__=='__main__':
-    if len(sys.argv)!=2:sys.exit(__doc__)
-    main(sys.argv[1])
+    if len(sys.argv)<2 or sys.argv[2:] not in([],['new']):sys.exit(__doc__)
+    main(sys.argv[1],len(sys.argv)>2)

@@ -40,27 +40,43 @@
 .houseRow{grid-row:2;display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;background:var(--surface);scrollbar-width:none}
 .houseRow button{flex:none;height:28px;padding:0 10px 0 8px;gap:6px;border:1px solid var(--line);border-radius:14px;font-size:12px;font-weight:550}
 .houseRow button:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--tone)}
+.houseRow button[aria-current=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,var(--surface))}
+.houseRow .shield{width:16px;height:19px}
+.shield{flex:none;object-fit:contain}
+.cardTop .shield{width:40px;height:46px;margin-right:4px}
 .treeScroll{grid-row:3;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);display:grid;cursor:grab;touch-action:pan-x pan-y;outline-offset:-2px}
 .treeScroll.pulled{cursor:grabbing;user-select:none}
 .treeScroll.pulled .person{pointer-events:none}
 .treeSheet{margin:auto;padding:24px;box-sizing:content-box}
 .treeDrawing{position:relative;transform-origin:0 0}
-.treeDrawing svg{position:absolute;inset:0;width:auto;height:auto;overflow:visible;stroke-width:1.5}
-.treeDrawing path{fill:none;stroke:#9aaba4;stroke-linejoin:round}
+.treeDrawing svg{position:absolute;inset:0;width:auto;height:auto;overflow:visible;stroke-width:calc(var(--thick,1)*1.5px)}
+.treeDrawing path{fill:none;stroke:color-mix(in srgb,var(--tone,#9aaba4) 60%,light-dark(#c3cdc9,#54625d));stroke-linejoin:round}
+.treeDrawing .descent{stroke:color-mix(in srgb,var(--tone,var(--accent)) var(--depth),light-dark(#000,#fff));stroke-width:calc(var(--thick,1)*3.5px)}
 .treeDrawing .mother{stroke-dasharray:5 4}
-.treeDrawing :is(.partner,.bond){stroke:light-dark(#b77500,#e0a63c);stroke-width:2}
+.treeDrawing :is(.partner,.bond){stroke:light-dark(#b77500,#e0a63c);stroke-width:calc(var(--thick,1)*2px)}
 .treeDrawing .bond{stroke-dasharray:5 4}
 .person{position:absolute;justify-content:start;gap:9px;padding:0 9px 0 8px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);text-align:left;line-height:1.2;overflow:hidden}
-.person>div{min-width:0;display:grid;gap:3px}
+.person>div{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
 .person .face{width:36px;height:44px}
 .face{flex:none;border-radius:6px;object-fit:cover;background:light-dark(#e9edeb,var(--sunken));pointer-events:none}
 .person span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:500;color:light-dark(#3d4a45,var(--text))}
 .person small{display:flex;align-items:center;gap:4px;max-width:100%;font-size:11px;font-weight:450;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.person small .rings{flex:none;margin:0;line-height:0;color:light-dark(#b77500,#e0a63c)}
+.person .wed i{font-style:normal}
+.person em{display:none;min-width:0;overflow:hidden;font:650 25px/1 var(--sans,inherit);font-style:normal;letter-spacing:-.6px;color:var(--text)}
+.far .person>div{display:none}
+.far .person em{display:block}
+.far .person .face{width:46px;height:calc(100% - 12px)}
+.far .person.ruler{border-width:2px;background:color-mix(in srgb,var(--tone,#8a9691) 30%,var(--surface))}
+.far>.rings{display:none}
+.treeDrawing>.rings{position:absolute;margin:0;padding:1px;border-radius:9px;line-height:0;transform:translate(-50%,-50%);background:light-dark(#f6f8f7,#121918)}
+#genealogy .treeDrawing>.rings svg{width:18px;height:14px}
 .person b{min-width:0;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
 .person.ruler{padding-left:12px;border-color:color-mix(in srgb,var(--tone,#8a9691) 45%,var(--surface));background:linear-gradient(90deg,var(--tone,#8a9691) 5px,color-mix(in srgb,var(--tone,#8a9691) 9%,var(--surface)) 5px);box-shadow:0 1px 2px #14282014}
 .person.ruler span{font-weight:650;color:var(--text)}
 .person.ruler small{color:color-mix(in srgb,var(--tone,#5a6864) var(--depth),light-dark(#000,#fff));font-weight:550}
 #genealogy .person svg{position:static;width:12px;height:12px;stroke-width:2.2}
+#genealogy .person .rings svg{width:14px;height:12px;stroke-width:2}
 .person:hover{border-color:var(--accent);box-shadow:var(--raised)}
 .person:not(.ruler):hover{background:var(--surface)}
 .person[aria-current=true]{outline:3px solid var(--accent);outline-offset:1px}
@@ -106,13 +122,15 @@
 .personCard .campaigns{display:flex;flex-wrap:wrap;gap:6px;padding-top:2px}
 .personCard .campaigns button{min-height:30px;padding:0 11px;border:1px solid var(--edge);border-radius:15px;font-size:12.5px}
 .personCard .source{margin:20px 0 0;font-size:12px}
+.personCard .arms{margin-top:6px;font-size:11px;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+.personCard .arms a{color:inherit}
+.personCard .dispute{margin:0;padding:8px 11px;border-left:3px solid light-dark(#b77500,#e0a63c);background:light-dark(#f7f3e8,var(--sunken));border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.5}
 @media(max-width:1180px){
   #genealogy[open]{grid-template-columns:260px minmax(0,1fr)}
   .personCard{grid-row:auto;position:absolute;right:0;top:var(--head);bottom:0;background:var(--surface);box-shadow:var(--floating);z-index:2}
   #genealogy .personCard{bottom:var(--tabs)}
 }
 @media(max-width:760px){
-  .personCard figure img{max-height:200px}
   #genealogy[open]{grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr)}
   .rulerList,.treePane{grid-area:2/1}
   #genealogy:not(.listing) .rulerList,#genealogy.listing :is(.treePane,.personCard){display:none}
@@ -134,5 +152,7 @@
   #genealogy .personCard{position:static;grid-area:3/1;width:auto;height:44dvh;padding:16px 16px 22px;border:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:var(--floating)}
   #genealogy:not(.listing):has(.personCard:not([hidden])){grid-template-rows:var(--head) minmax(0,1fr) auto}
   #genealogy:has(.personCard:not([hidden])) :is(.treeKey){display:none}
+  .personCard figure{display:flex;align-items:flex-end;gap:12px}
+  .personCard figure img{max-height:120px}
   .relative{min-height:42px;align-items:center}
 }
