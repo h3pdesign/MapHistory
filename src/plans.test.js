@@ -23,8 +23,10 @@ import canada from './maps/canada.js'
 import iran from './maps/iran.js'
 import japan from './maps/japan.js'
 import korea from './maps/korea.js'
+import india from './maps/india.js'
+import hawaii from './maps/hawaii.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic,castles,usa,mideast,australia,canada,iran,japan,korea].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic,castles,usa,mideast,australia,canada,iran,japan,korea,india,hawaii].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=(numbers,unit=1e6)=>[numbers[0]/unit,numbers[1]/unit]
 
 test('the plan of a city follows the visible years',()=>{
