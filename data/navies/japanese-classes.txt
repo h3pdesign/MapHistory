@@ -33,6 +33,33 @@
 @tsuk https://warhistory.org/article/tsukuba-class War History, Tsukuba class
 @janac https://www.ibiblio.org/hyperwar/Japan/IJN/JANAC-Losses/ Joint Army-Navy Assessment Committee, Japanese Naval and Merchant Shipping Losses, 1947 (HyperWar)
 @oni https://archive.org/details/ONI222JTheJapaneseNavy US Office of Naval Intelligence, ONI 222-J, The Japanese Navy, 1945
+@fub https://www.navypedia.org/ships/japan/jap_dd_fubuki.htm Navypedia, Fubuki class
+@aka https://www.navypedia.org/ships/japan/jap_dd_akatsuki.htm Navypedia, Akatsuki class
+@hatsu https://www.navypedia.org/ships/japan/jap_dd_hatsuharu.htm Navypedia, Hatsuharu class
+@shira https://www.navypedia.org/ships/japan/jap_dd_shiratsuyu.htm Navypedia, Shiratsuyu class
+@asa https://www.navypedia.org/ships/japan/jap_dd_asashio.htm Navypedia, Asashio class
+@kag https://www.navypedia.org/ships/japan/jap_dd_kagero.htm Navypedia, Kagerō class
+@akiz https://www.navypedia.org/ships/japan/jap_dd_akizuki.htm Navypedia, Akizuki class
+@mut https://www.navypedia.org/ships/japan/jap_dd_mutsuki.htm Navypedia, Mutsuki class
+@mine https://www.navypedia.org/ships/japan/jap_dd_minekaze.htm Navypedia, Minekaze class
+@wak https://www.navypedia.org/ships/japan/jap_dd_wakatake.htm Navypedia, Wakatake class
+@momi https://www.navypedia.org/ships/japan/jap_dd_momi.htm Navypedia, Momi class
+@isok https://www.navypedia.org/ships/japan/jap_dd_amatsukaze.htm Navypedia, Amatsukaze class of 1916
+@kaba https://www.navypedia.org/ships/japan/jap_dd_kaba.htm Navypedia, Kaba class
+@yug https://pwencycl.kgbudge.com/Y/u/Yugumo_class.htm The Pacific War Online Encyclopedia, Yūgumo class
+@matsu https://pwencycl.kgbudge.com/M/a/Matsu_class.htm The Pacific War Online Encyclopedia, Matsu class
+@don2 https://rikukaigun.org/JeffD/_warships2.html Jeff Donahoo's IJN Data Base, destroyers, escorts and mine ships
+@don1 https://rikukaigun.org/JeffD/_warships1.html Jeff Donahoo's IJN Data Base, submarines
+@donesc https://rikukaigun.org/JeffD/9%20Escorts%20(TB,%20PB,%20CD).html Jeff Donahoo's IJN Data Base, torpedo boats and escorts
+@donro https://rikukaigun.org/JeffD/6-2nd%20class%20Submarines.html Jeff Donahoo's IJN Data Base, submarines of the second class
+@donis https://rikukaigun.org/JeffD/6-1st%20class%20Submarines.html Jeff Donahoo's IJN Data Base, submarines of the first class
+@b1 https://www.navypedia.org/ships/japan/jap_ss_b1.htm Navypedia, submarines of type B1
+@b2 https://www.navypedia.org/ships/japan/jap_ss_b2.htm Navypedia, submarines of type B2
+@c1 https://www.navypedia.org/ships/japan/jap_ss_c1.htm Navypedia, submarines of type C1
+@am https://www.navypedia.org/ships/japan/jap_ss_am.htm Navypedia, submarines of type AM
+@sto https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, submarines of the I-400 class
+@sts https://www.navypedia.org/ships/japan/jap_ss_sts.htm Navypedia, submarines of the Ha-201 class
+@nesub https://naval-encyclopedia.com/ww2/japan/submarines.php Naval Encyclopedia, Japanese submarines
 
 % yok | Yokosuka, naval yard | Yokosuka, Marinewerft
 % kure | Kure, naval yard | Kure, Marinewerft
@@ -47,6 +74,12 @@
 % dunc | Port Glasgow, Duncan | Port Glasgow, Duncan
 % wes | Bremen, Deschimag | Bremen, Deschimag
 % fuj | Osaka, Fujinagata | Osaka, Fujinagata
+% nkk | Yokohama, Tsurumi | Yokohama, Tsurumi
+% hit | Osaka, Hitachi Zōsen | Osaka, Hitachi Zōsen
+% oiw | Osaka Iron Works | Osaka, Osaka Iron Works
+% tam | Tamano, Mitsui | Tamano, Mitsui
+% har | Aioi, Harima | Aioi, Harima
+% ydk | Yokohama Dock | Yokohama, Yokohama Dock
 
 + carrier | Sunk by carrier aircraft | Durch Trägerflugzeuge versenkt
 + hitsub | Torpedoed by a submarine, survived | Von einem U-Boot torpediert, überstanden
@@ -61,6 +94,12 @@
 + bottom | Sunk at her moorings by aircraft | An ihrem Liegeplatz durch Flugzeuge versenkt
 
 ! japan japan
++ china | Handed over to China | An China übergeben
++ mined | Badly damaged by a mine | Durch eine Mine schwer beschädigt
++ jp | Raised, later in Japanese service as Wakaba | Gehoben, später als Wakaba in japanischem Dienst
++ hulk | Laid up as a hulk | Als Hulk aufgelegt
++ took2 | Captured after running aground at Pearl Harbor | Nach dem Auflaufen vor Pearl Harbor erbeutet
++ shown | Shown in a museum in Fredericksburg, Texas | Im Museum in Fredericksburg, Texas, gezeigt
 
 > nachi haguro myoko
 > atago chokai
@@ -71,6 +110,8 @@
 > natori nagara isuzu
 > agano2 noshiro yahagi
 > oyodo oyodo
+> asashio37 asagumo michishio yamagumo
+> shiratsuyu36 shigure
 
 = cruiser | nachi | Myōkō-class heavy cruiser | Schwerer Kreuzer der Myōkō-Klasse | 203.8 x 20.7 | about 920 / etwa 920 | nachi
 rig Steam turbines, 130,000 hp, 33 knots | Dampfturbinen, 130.000 PS, 33 Knoten
@@ -294,3 +335,576 @@ rig Diesel engines, 8,000 hp, 19 knots | Dieselmotoren, 8000 PS, 19 Knoten
 arms 4x12.7cm 2t2;4x25mm aa
 ? Her crane could lift a flying boat of the type Kawanishi H8K on to the stern for repairs. | Ihr Kran konnte ein Flugboot vom Typ Kawanishi H8K zur Reparatur auf das Heck heben.
 Akitsushima | kob | 1941-07-25 | 1942-04-29 | carrier 1944-09-24
+
+= destroyer | fubuki | Destroyer | Zerstörer | 118.4 x 10.4 | 219 | fub
+rig Steam turbines, 50,000 hp, 38 knots | Dampfturbinen, 50.000 PS, 38 Knoten
+arms 6x12.7cm 3t2;9x61cm tt
+? Fubuki class, in 1928 the strongest destroyers of the world: gun houses instead of open guns, nine large torpedo tubes. Losses of strength in the typhoon of 1935 made it necessary to rebuild them. | Fubuki-Klasse, 1928 die stärksten Zerstörer der Welt: geschlossene Geschütztürme statt offener Geschütze, neun große Torpedorohre. Nach Schäden im Taifun von 1935 mussten sie verstärkt werden.
+Fubuki | mai | 1927-11-15 | 1928-08 | ship 1942-10-11
+Shinonome | sas | 1927-11-26 | 1928-07 | air 1941-12-17
+Usugumo | ish | 1927-12-26 | 1928-07 | sub 1944-07-07
+Shirakumo | fuj | 1927-12-27 | 1928-07 | sub 1944-03-16
+Isonami | ura | 1927-11-24 | 1928-06 | sub 1943-04-09
+Shirayuki | ydk | 1928-03-20 | 1928-12 | air 1943-03-03
+Hatsuyuki | mai | 1928-09-29 | 1929-03 | air 1943-07-17
+Miyuki | ura | 1928-06-26 | 1929-06 | coll 1934-06-29
+Murakumo | fuj | 1928-09-27 | 1929-05 | air 1942-10-12
+Uranami | sas | 1928-11-29 | 1929-06 | air 1944-10-26
+Shikinami | mai | 1929-06-22 | 1929-12 | sub 1944-09-12
+Ayanami | fuj | 1929-10-05 | 1930-04 | ship 1942-11-15
+Asagiri | sas | 1929-11-18 | 1930-06 | air 1942-08-28
+Sagiri | ura | 1929-12-23 | 1931-01 | sub 1941-12-24
+Yugiri | mai | 1930-05-12 | 1930-12 | ship 1943-11-25
+Amagiri | ish | 1930-02-27 | 1930-11 | mine 1944-04-23
+Oboro | sas | 1930-11-08 | 1931-10 | air 1942-10-16
+Akebono | fuj | 1930-11-07 | 1931-07 | air 1944-11-13
+Sazanami | mai | 1931-06-06 | 1932-05 | sub 1944-01-14
+Ushio | ura | 1930-11-17 | 1931-11 | surr 1945-08, scrap 1948
+
+= destroyer | akatsuki32 | Destroyer | Zerstörer | 118.4 x 10.4 | 219 | aka
+rig Steam turbines, 50,000 hp, 38 knots | Dampfturbinen, 50.000 PS, 38 Knoten
+arms 6x12.7cm 3t2;9x61cm tt
+? Akatsuki class, the last four of the Fubuki type, known by their thin forward funnel. | Akatsuki-Klasse, die letzten vier des Fubuki-Typs, zu erkennen am schmalen vorderen Schornstein.
+Akatsuki | sas | 1932-05-07 | 1932-11 | ship 1942-11-13
+Hibiki | mai | 1932-06-16 | 1933-03 | ussr 1947
+Ikazuchi | ura | 1931-10-22 | 1932-08 | sub 1944-04-13
+Inazuma | fuj | 1932-02-25 | 1932-11 | sub 1944-05-14
+
+= destroyer | hatsuharu33 | Destroyer | Zerstörer | 109.5 x 10.0 | | hatsu
+rig Steam turbines | Dampfturbinen
+arms 5x12.7cm;6x61cm tt
+? Hatsuharu class. Too much had been put on a small hull; after the torpedo boat Tomozuru capsized in 1934 they were rebuilt with lower bridges and fewer tubes. The model shows them so. | Hatsuharu-Klasse. Auf einem kleinen Rumpf stand zu viel; nach dem Kentern des Torpedoboots Tomozuru 1934 wurden sie mit niedrigerer Brücke und weniger Rohren umgebaut. So zeigt sie das Modell.
+Hatsuharu | sas | 1933-02-27 | 1933-09 | air 1944-11-13
+Nenohi | ura | 1932-12-22 | 1933-09 | sub 1942-07-04
+Hatsushimo | ura | 1933-11-04 | 1934-09 | mine 1945-07-30
+Wakaba | sas | 1934-03-18 | 1934-10 | air 1944-10-24
+Yugure | mai | 1934-05-06 | 1935-03 | air 1943-07-20
+Ariake | kob | 1934-09-23 | 1935-03 | beach 1943-07-27, air 1943-07-28
+
+= destroyer | shiratsuyu36 | Destroyer | Zerstörer | 110.0 x 9.9 | 180 | shira
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+arms 5x12.7cm;8x61cm tt
+? Shiratsuyu class, the first destroyers with four tubes on one mounting. | Shiratsuyu-Klasse, die ersten Zerstörer mit vier Rohren auf einer Lafette.
+Shiratsuyu | sas | 1935-04-05 | 1936-08 | coll 1944-06-15
+Murasame | fuj | 1935-06-20 | 1937-01 | ship 1943-03-06
+Yudachi | sas | 1936-06-21 | 1937-01 | ship 1942-11-13
+Samidare | ura | 1935-07-06 | 1937-01 | sub 1944-08-25
+Harusame | mai | 1935-09-21 | 1937-08 | air 1944-06-08
+Yamakaze | ura | 1936-02-21 | 1937-06 | sub 1942-06-25
+Kawakaze | fuj | 1936-11-01 | 1937-04 | ship 1943-08-06
+Umikaze | mai | 1936-11-27 | 1937-05 | sub 1944-02-01
+Suzukaze | ura | 1937-03-11 | 1937-08 | sub 1944-01-25
+
+= destroyer | asashio37 | Destroyer | Zerstörer | 118.3 x 10.4 | | asa
+rig Steam turbines | Dampfturbinen
+arms 6x12.7cm 3t2;8x61cm tt
+? Asashio class, large destroyers built after Japan had left the naval treaties. | Asashio-Klasse, große Zerstörer, gebaut, nachdem Japan die Flottenverträge verlassen hatte.
+Asashio | sas | 1936-12-16 | 1937-08 | air 1943-03-03
+Oshio | mai | 1937-04-19 | 1937-10 | sub 1943-02-20
+Arashio | kob | 1937-05-26 | 1937-12 | air 1943-03-04
+Natsugumo | sas | 1937-05-26 | 1938-02 | air 1942-10-12
+Minegumo | fuj | 1937-11-04 | 1938-04 | ship 1943-03-05
+Arare | mai | 1937-11-16 | 1939-04 | sub 1942-07-05
+Kasumi | ura | 1937-11-18 | 1939-06 | air 1945-04-07
+
+= destroyer | kagero | Destroyer | Zerstörer | 118.5 x 10.8 | 240 | kag
+rig Steam turbines, 52,000 hp, 35 knots | Dampfturbinen, 52.000 PS, 35 Knoten
+arms 6x12.7cm 3t2;8x61cm tt
+? Kagerō class. With their oxygen torpedoes, which ran without a visible track, they were the most dangerous destroyers of the first years of the Pacific War. | Kagerō-Klasse. Mit ihren Sauerstofftorpedos, die fast ohne sichtbare Blasenbahn liefen, waren sie die gefährlichsten Zerstörer der ersten Jahre des Pazifikkriegs.
+Kagero | mai | 1938-09 | 1939-11 | mine 1943-05-08
+Kuroshio | fuj | 1938-10 | 1940-01 | mine 1943-05-08
+Oyashio | mai | 1938-11 | 1940-08 | mine 1943-05-08
+Hatsukaze | kob | 1939-01 | 1940-02 | ship 1943-11-02
+Natsushio | fuj | 1939-02 | 1940-08 | sub 1942-02-09
+Hayashio | ura | 1939-04 | 1940-08 | air 1942-11-24
+Shiranui | ura | 1938-06 | 1939-12 | air 1944-10-27
+Amatsukaze | mai | 1939-10 | 1940-10 | beach 1945-04-06
+Tokitsukaze | ura | 1939-11 | 1940-12 | air 1943-03-03
+
+= destroyer | kagero | Destroyer | Zerstörer | 119.2 x 10.8 | 228 | yug
+rig Steam turbines, 35 knots | Dampfturbinen, 35 Knoten
+arms 6x12.7cm 3t2;8x61cm tt
+? Yūgumo class, hardly different from the Kagerō class. None of its ships survived the war. | Yūgumo-Klasse, kaum verschieden von der Kagerō-Klasse. Keines ihrer Schiffe überstand den Krieg.
+Naganami | fuj | 1942-03-05 | 1942-06-30 | air 1944-11-11
+Makinami | mai | | 1942-08-18 | ship 1943-11-25
+Takanami | ura | | 1942-08-31 | ship 1942-12-01
+Onami | fuj | 1942-08-31 | 1942-12-29 | ship 1943-11-25
+Kiyonami | ura | | 1943-01-25 | air 1943-07-20
+Tamanami | fuj | | 1943-04-30 | sub 1944-07-07
+Suzunami | ura | | 1943-07-27 | air 1943-11-11
+Hayanami | mai | | 1943-07-31 | sub 1944-06-07
+Hamanami | mai | 1943-04-18 | 1943-10 | air 1944-11-11
+Asashimo | fuj | 1943-07-08 | 1943-11-27 | air 1945-04-07
+Kishinami | ura | | 1943-12-03 | sub 1944-12-04
+Okinami | mai | 1943-07-18 | 1943-12-10 | air 1944-11-13
+Hayashimo | mai | | 1944-02-20 | air 1944-10-26
+Akishimo | fuj | 1943-12-03 | 1944-03-11 | air 1944-11-13
+
+= destroyer | akizuki | Anti-aircraft destroyer | Flugabwehrzerstörer | 134.2 x 11.6 | 300 | akiz
+rig Steam turbines, 52,000 hp, 33 knots | Dampfturbinen, 52.000 PS, 33 Knoten
+arms 8x10cm 4t2;4x61cm tt
+? Akizuki class, large escorts for the carriers with quick-firing 10 cm guns against aircraft. | Akizuki-Klasse, große Begleiter der Flugzeugträger mit schnell feuernden 10-cm-Geschützen gegen Flugzeuge.
+Teruzuki | nag | 1941-11-21 | 1942-08 | mtb 1942-12-12
+Suzutsuki | nag | 1942-03-04 | 1942-12 | hit 1945-04-07
+Niizuki | nag | 1942-06-29 | 1943-03 | ship 1943-07-06
+Fuyutsuki | mai | 1944-01-20 | 1944-05 | surr 1945-08
+Hanazuki | mai | 1944-10-10 | 1944-12 | usa 1947
+Yoizuki | ura | 1944-09-25 | 1945-01 | china 1947
+Harutsuki | sas | 1944-08-03 | 1944-12 | ussr 1947
+Natsuzuki | sas | 1944-12-02 | 1945-04 | uk 1947
+
+= destroyer | mutsuki26 | Destroyer | Zerstörer | 102.7 x 9.16 | 150 | mut
+rig Steam turbines, 38,500 hp, 37 knots | Dampfturbinen, 38.500 PS, 37 Knoten
+arms 4x12cm;6x61cm tt
+? Mutsuki class, the first destroyers with 61 cm torpedoes. In the war most of them served as fast transports. | Mutsuki-Klasse, die ersten Zerstörer mit 61-cm-Torpedos. Im Krieg dienten die meisten als schnelle Transporter.
+Mutsuki | sas | 1925-07-23 | 1926-03 | air 1942-08-25
+Kisaragi | mai | 1925-06-05 | 1925-12 | air 1941-12-11
+Yayoi | ura | 1925-07-11 | 1926-08 | air 1942-09-11
+Uzuki | ish | 1925-10-15 | 1926-09 | mtb 1944-12-12
+Satsuki | fuj | 1925-03-25 | 1925-11 | air 1944-09-21
+Minazuki | ura | 1926-05-25 | 1927-03 | sub 1944-06-06
+Fumizuki | fuj | 1926-02-16 | 1926-07 | air 1944-02-18
+Nagatsuki | ish | 1926-10-06 | 1927-04 | beach 1943-07-06
+Kikuzuki | mai | 1926-05-15 | 1926-11 | air 1942-05-04
+Mikazuki | sas | 1926-07-12 | 1927-05 | beach 1943-07-27, air 1943-07-28
+Mochizuki | ura | 1927-04-28 | 1927-10 | air 1943-10-24
+Yuzuki | fuj | 1927-03-04 | 1927-07 | air 1944-12-12
+
+= destroyer | kamikaze23 | Destroyer | Zerstörer | 102.6 x 9.16 | 160 | don2
+rig Steam turbines, 38,500 hp, 37 knots | Dampfturbinen, 38.500 PS, 37 Knoten
+arms 4x12cm;6x53.3cm tt
+? Kamikaze class, an improved Minekaze class with a stronger bridge. | Kamikaze-Klasse, eine verbesserte Minekaze-Klasse mit stärkerer Brücke.
+Kamikaze | | | 1922-12-28 | surr 1945-08, beach 1946-06-07
+Asakaze | nag | 1922-12-08 | 1923-06-16 | sub 1944-08-23
+Harukaze | mai | 1922-12-18 | 1923-05-31 | mined 1945-01-21, scrap 1947
+Matsukaze | | | 1924-04-05 | sub 1944-06-09
+Hatakaze | mai | 1924-03-15 | 1924-08-30 | carrier 1945-01-15
+Yunagi | | | 1925-04-24 | sub 1944-08-25
+Oite | ura | 1924-11-27 | 1925-10-30 | carrier 1944-02-17
+Hayate | | | 1925-12-21 | coast 1941-12-11
+Asanagi | | | 1925-12-29 | sub 1944-05-22
+
+= destroyer | minekaze20 | Destroyer | Zerstörer | 102.6 x 9.0 | 148 | mine
+rig Steam turbines, 38,500 hp, 39 knots | Dampfturbinen, 38.500 PS, 39 Knoten
+arms 4x12cm;6x53.3cm tt
+? Minekaze class, the first large destroyers of purely Japanese design. Two torpedo tubes stand in the well before the bridge. | Minekaze-Klasse, die ersten großen Zerstörer rein japanischen Entwurfs. Zwei Torpedorohre stehen in der Senke vor der Brücke.
+Minekaze | mai | 1919-02-08 | 1920-05 | sub 1944-02-10
+Sawakaze | nag | 1919-01-07 | 1920-03 | surr 1945-08, scrap 1948
+Okikaze | mai | 1919-10-03 | 1920-08 | sub 1943-01-10
+Yakaze | nag | 1920-04-10 | 1920-07 | hit 1945-07-18
+Hakaze | nag | 1920-06-21 | 1920-09 | sub 1943-01-23
+Nadakaze | mai | 1920-06-26 | 1921-09 | sub 1945-07-25
+Shimakaze | mai | 1920-03-31 | 1920-11 | sub 1943-01
+Akikaze | nag | 1920-12-14 | 1921-04 | sub 1944-11-03
+Shiokaze | mai | 1920-10-22 | 1921-07 | hit 1945-01-31, scrap 1948
+Yukaze | nag | 1921-04-28 | 1921-08 | hit 1945-07-18
+Hokaze | mai | 1921-07-12 | 1921-12 | sub 1944-07-06
+Tachikaze | mai | 1921-03-31 | 1921-12 | carrier 1944-02-17
+Nokaze | mai | 1921-10-01 | 1922-03 | sub 1945-02-20
+Namikaze | mai | 1922-06-24 | 1922-11 | mined 1944-09-08, china 1947
+Numakaze | mai | 1922-02-25 | 1922-07 | sub 1943-12-19
+
+= destroyer | wakatake22 | Destroyer | Zerstörer | 85.3 x 7.9 | 110 | wak
+rig Steam turbines, 21,500 hp, 35.5 knots | Dampfturbinen, 21.500 PS, 35,5 Knoten
+arms 3x12cm;4x53.3cm tt
+? Wakatake class, small destroyers of the second class. | Wakatake-Klasse, kleine Zerstörer zweiter Klasse.
+Wakatake | kob | 1922-07-24 | 1922-09 | carrier 1944-03-30
+Kuretake | kob | 1922-10-21 | 1922-12 | sub 1944-12-30
+Sanae | ura | 1923-02-15 | 1923-11 | sub 1943-11-18
+Sawarabi | ura | 1923-09-01 | 1924-07 | storm 1932-12-05
+Asagao | ish | 1922-11-04 | 1923-05 | mined 1945-08-22
+Yugao | ish | 1923-04-14 | 1924-05 | sub 1944-11-10
+Fuyo | fuj | 1922-09-23 | 1923-03 | sub 1943-12-20
+Karukaya | fuj | 1923-03-19 | 1923-08 | sub 1944-05-10
+
+= destroyer | wakatake22 | Destroyer | Zerstörer | 85.3 x 7.9 | 110 | momi
+rig Steam turbines, 36 knots | Dampfturbinen, 36 Knoten
+arms 3x12cm;4x53.3cm tt
+? Momi class, small destroyers of the second class. Many became patrol boats and landed troops over a slip at the stern. | Momi-Klasse, kleine Zerstörer zweiter Klasse. Viele wurden Patrouillenboote und setzten Truppen über eine Rampe am Heck ab.
+Momi | yok | 1919-06-10 | 1919-12 | paid 1932-04
+Kaya | yok | 1919-06-10 | 1920-03 | struck 1939
+Nire | kure | 1919-12-22 | 1920-03 | scrap 1948
+Nashi | kob | 1919-08-26 | 1919-12 | struck 1939
+Take | kob | 1919-08-26 | 1919-12 | tend 1940
+Kaki | ura | 1919-10-20 | 1920-08 | scrap 1947
+Kuri | kure | 1920-03-19 | 1920-04 | mine 1945-10-08
+Tsuga | ish | 1920-04-17 | 1920-07 | carrier 1945-01-15
+Fuji | fuj | 1920-11-27 | 1921-05 | hit 1945-05-17
+Kiku | kob | 1920-10-13 | 1920-12 | carrier 1944-03-30
+Aoi | kob | 1920-11-09 | 1920-12 | beach 1941-12-23
+Hagi | ura | 1920-10-29 | 1921-04 | beach 1941-12-23
+Susuki | ish | 1921-02-21 | 1921-05 | carrier 1944-07-03
+Ashi | kob | 1921-09-03 | 1921-10 | scrap 1947
+Tsuta | kob | 1921-05-09 | 1921-06 | air 1943-09-02
+Warabi | fuj | 1921-09-28 | 1921-12 | coll 1927-08-24
+Hasu | ura | 1921-12-08 | 1922-07 | hit 1945-01-16
+Hishi | ura | 1921-05-09 | 1922-03 | scut 1942-01-24
+Sumire | ish | 1921-12-14 | 1923-03 | scrap 1948
+Yomogi | ish | 1922-03-14 | 1922-08 | sub 1944-11-25
+Tade | fuj | 1922-03-15 | 1922-07 | sub 1943-04-23
+
+= destroyer | isokaze17 | Destroyer | Zerstörer | 96.9 x 8.5 | 128 | isok
+rig Steam turbines, 34 knots | Dampfturbinen, 34 Knoten
+arms 4x12cm;6x45cm tt
+? Isokaze class of the First World War. | Isokaze-Klasse des Ersten Weltkriegs.
+Amatsukaze | kure | 1916-10-05 | 1917-04 | sold 1935-04
+Isokaze | kure | 1916-10-05 | 1917-02 | sold 1935-04
+Tokitsukaze | kob | 1916-12-27 | 1917-05 | hulk 1935-04, scrap 1948
+Hamakaze | nag | 1916-10-30 | 1917-03 | sold 1935-04
+
+= destroyer | kaba15 | Destroyer | Zerstörer | 83.6 x 7.3 | 92 | kaba
+rig Steam engines, 30 knots | Dampfmaschinen, 30 Knoten
+arms 1x12cm;4x7.6cm;4x45cm tt
+? Kaba class, built within months in 1915. In 1917 eight of them went to the Mediterranean to guard Allied troopships against submarines; the Sakaki was torpedoed there by the Austro-Hungarian U 27 and repaired. | Kaba-Klasse, 1915 in wenigen Monaten gebaut. 1917 gingen acht von ihnen ins Mittelmeer und schützten alliierte Truppentransporter vor U-Booten; die Sakaki wurde dort vom österreichisch-ungarischen U 27 torpediert und wieder repariert.
+Kaba | yok | 1915-02-06 | 1915-03 | sold 1931-11
+Kashiwa | nag | 1915-02-14 | 1915-04 | sold 1931-11
+Matsu | nag | 1915-03-05 | 1915-04 | sold 1931-11
+Katsura | kure | 1915-03-04 | 1915-03 | sold 1931-11
+Kaede | mai | 1915-02-20 | 1915-03 | sold 1931-11
+Kiri | ura | 1915-02-28 | 1915-03 | sold 1931-11
+Kusunoki | kob | 1915-03-05 | 1915-03 | sold 1931-11
+Ume | sas | 1915-02-27 | 1915-03 | sold 1931-11
+Sakaki | sas | 1915-02-15 | 1915-03 | sold 1931-11
+Sugi | | 1915-02-16 | 1915-04 | sold 1931-11
+
+= destroyer | matsu44 | Escort destroyer | Geleitzerstörer | 100.0 x 9.35 | 211 | matsu
+rig Steam turbines, 27.8 knots | Dampfturbinen, 27,8 Knoten
+arms 3x12.7cm;4x61cm tt;24x25mm aa
+? Matsu class, simple destroyers for the last years of the war. Boilers and engines stand in turn, so that one hit could not stop the ship. | Matsu-Klasse, einfache Zerstörer für die letzten Kriegsjahre. Kessel und Maschinen stehen abwechselnd, damit ein Treffer das Schiff nicht lahmlegte.
+Matsu | mai | | 1944-04-28 | ship 1944-08-04
+Momo | mai | | 1944-06-10 | sub 1944-12-15
+Take | yok | | 1944-06-16 | surr 1945-08, scrap 1947
+Ume | fuj | | 1944-06-28 | air 1945-01-31
+Kuwa | fuj | | 1944-07-25 | ship 1944-12-03
+Maki | mai | | 1944-08-10 | surr 1945-08, scrap 1947
+Kiri | yok | | 1944-08-14 | ussr 1947-07-29
+Sugi | fuj | | 1944-08-25 | china 1947-07-31
+Momi | yok | | 1944-09-07 | carrier 1945-01-05
+Hinoki | yok | | 1944-09-30 | ship 1945-01-07
+Kashi | fuj | | 1944-09-30 | surr 1945-08, scrap 1947
+Kaya | mai | | 1944-09-30 | ussr 1947-07-05
+Kaede | yok | | 1944-10-30 | china 1947-07-06
+Sakura | yok | 1944-09-06 | 1944-11-25 | mine 1945-07-11
+Nara | fuj | 1944-10-12 | 1944-11-26 | mined 1945-06-30, scrap 1948
+Tsubaki | mai | | 1944-11-30 | surr 1945-08, scrap 1948
+Keyaki | yok | | 1944-12-15 | surr 1945-08, target
+Yanagi | fuj | | 1945-01-18 | hit 1945-07-14, scrap 1947
+
+= destroyer | matsu44 | Escort destroyer | Geleitzerstörer | 100.0 x 9.35 | | don2
+rig Steam turbines, 27.8 knots | Dampfturbinen, 27,8 Knoten
+arms 3x12.7cm;4x61cm tt;24x25mm aa
+? Tachibana class, the Matsu class simplified once more. The Nashi was raised in 1954 and served the new Japanese navy as Wakaba. | Tachibana-Klasse, die nochmals vereinfachte Matsu-Klasse. Die Nashi wurde 1954 gehoben und diente der neuen japanischen Marine als Wakaba.
+Tachibana | | | 1945-01-20 | carrier 1945-07-14
+Nire | mai | 1944-11-25 | 1945-01-31 | surr 1945-08, scrap 1948
+Tsuta | | | 1945-02-28 | china 1947-07-31
+Hagi | yok | 1944-11-27 | 1945-03-01 | surr 1945-08, scrap 1947
+Kaki | | | 1945-03-05 | surr 1945-08, scrap 1948
+Shii | | | 1945-03-13 | ussr 1947-07-05
+Nashi | kob | 1945-01-17 | 1945-03-15 | carrier 1945-07-28, jp 1954
+Sumire | | | 1945-03-26 | surr 1945-08, target
+Enoki | mai | 1945-01-27 | 1945-03-31 | mine 1945-06-26
+Kusunoki | | | 1945-04-28 | surr 1945-08, scrap 1947
+Odake | mai | 1945-03-10 | 1945-05-15 | surr 1945-08, scrap 1948
+Hatsuzakura | | | 1945-05-28 | ussr 1947-07-29
+Kaba | | | 1945-05-29 | surr 1945-08, scrap 1948
+Hatsuume | | | 1945-06-28 | china 1947-07-06
+
+= destroyer | chidori34 | Torpedo boat | Torpedoboot | 82.0 x 7.4 | 113 | donesc
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+arms 3x12cm;2x53.3cm tt
+? Chidori class. The Tomozuru capsized in a storm three weeks after she was finished, with about 100 dead; afterwards the whole navy was checked for ships that were top-heavy. The model shows the boats as rebuilt. | Chidori-Klasse. Die Tomozuru kenterte drei Wochen nach der Fertigstellung im Sturm, etwa 100 Mann starben; danach wurde die ganze Flotte auf kopflastige Schiffe geprüft. Das Modell zeigt die Boote nach dem Umbau.
+Chidori | mai | 1933-04-01 | 1933-11-20 | sub 1944-12-22
+Manazuru | fuj | 1933-07-11 | 1934-01-31 | carrier 1945-03-01
+Tomozuru | mai | 1933-10-01 | 1934-02-24 | carrier 1945-03-24
+Hatsukari | fuj | 1933-12-19 | 1934-07-15 | surr 1945-08, scrap 1948
+
+= destroyer | otori36 | Torpedo boat | Torpedoboot | 88.5 x 8.18 | 113 | donesc
+rig Steam turbines, 30 knots | Dampfturbinen, 30 Knoten
+arms 3x12cm;3x53.3cm tt
+? Ōtori class, in the war mostly escorts of convoys. | Ōtori-Klasse, im Krieg meist Begleiter von Geleitzügen.
+Otori | mai | 1935-04-25 | 1936-10-10 | carrier 1944-06-12
+Hayabusa | ydk | 1935-10-28 | 1936-12-07 | carrier 1944-09-24
+Hiyodori | ish | 1935-10-25 | 1936-12-20 | sub 1944-11-17
+Kasasagi | oiw | 1935-10-28 | 1937-01-15 | sub 1943-09-27
+Kiji | tam | 1937-01-26 | 1937-07-31 | ussr 1947
+Sagi | har | 1937-01-30 | 1937-07-31 | sub 1944-11-08
+Hato | ish | 1937-01-25 | 1937-08-07 | air 1944-10-16
+Kari | myo | 1937-01-20 | 1937-09-30 | sub 1945-07-16
+
+= coast | shimushu40 | Escort | Geleitschiff | 77.7 x 9.1 | 150 | donesc
+rig Diesel engines, 19.7 knots | Dieselmotoren, 19,7 Knoten
+arms 3x12cm;15x25mm aa
+? Shimushu and Etorofu classes, built to guard the northern fisheries and later used for convoys. | Shimushu- und Etorofu-Klasse, gebaut zum Schutz der nördlichen Fischgründe und später bei Geleitzügen eingesetzt.
+Shimushu | | | 1940-06-30 | surr 1945-08, scrap 1959
+Kunashiri | | | 1940-10-03 | surr 1945-08, scrap 1946
+Ishigaki | | | 1941-02-15 | sub 1944-05-31
+Hachijo | sas | 1940-04-10 | 1941-03-31 | surr 1945-08, scrap 1948
+Etorofu | hit | 1943-01-19 | 1943-03-25 | surr 1945-08, scrap 1947
+Oki | | | 1943-03-31 | surr 1945-08, scrap 1982
+Matsuwa | | | 1943-04-01 | sub 1944-08-22
+Sado | | | 1943-04-01 | sub 1944-08-22
+Iki | | | 1943-05-31 | sub 1944-05-24
+Fukue | ura | 1943-04-02 | 1943-07-15 | surr 1945-08, scrap 1947
+Mutsure | | | 1943-08-15 | sub 1943-09-02
+Tsushima | | | 1943-08-15 | surr 1945-08, scrap 1963
+Wakamiya | | | 1943-08-25 | sub 1943-11-23
+Kanju | | | 1943-10-30 | mine 1945-08-15
+Hirado | hit | 1943-06-30 | 1943-11-01 | sub 1944-09-12
+Amakusa | hit | 1943-09-30 | 1943-11-20 | carrier 1945-08-09
+Manju | | | 1943-11-30 | hit 1945-04-03, scrap 1946
+Kasado | | | 1944-03-30 | hitsub 1945-06-22
+
+= coast | mikura43 | Escort | Geleitschiff | 78.8 x 9.05 | 150 | donesc
+rig Diesel engines, 19.5 knots | Dieselmotoren, 19,5 Knoten
+arms 3x12cm;15x25mm aa
+? Mikura class, simpler to build and with more depth charges against submarines. | Mikura-Klasse, einfacher zu bauen und mit mehr Wasserbomben gegen U-Boote.
+Mikura | | | 1943-10-31 | sub 1945-02-28
+Miyake | | | 1943-11-30 | surr 1945-08, scrap 1948
+Awaji | hit | 1943-10-30 | 1944-01-25 | sub 1944-06-02
+Kurahashi | | | 1944-02-19 | surr 1945-08, scrap 1948
+Nomi | | | 1944-02-28 | sub 1945-04-14
+Chiburi | nkk | 1943-11-30 | 1944-04-03 | carrier 1945-01-12
+Yashiro | | | 1944-05-10 | surr 1945-08, scrap 1963
+Kusagaki | | | 1944-05-31 | sub 1944-08-07
+
+= coast | ukuru44 | Escort | Geleitschiff | 78.8 x 9.1 | 150 | donesc
+rig Diesel engines, 19.5 knots | Dieselmotoren, 19,5 Knoten
+arms 3x12cm;16x25mm aa
+? Hiburi and Ukuru classes, welded together from straight plates in a few months. | Hiburi- und Ukuru-Klasse, in wenigen Monaten aus geraden Platten zusammengeschweißt.
+Hiburi | hit | 1944-04-10 | 1944-06-27 | sub 1944-08-22
+Shonan | | | 1944-07-03 | sub 1945-02-25
+Ukuru | | | 1944-07-31 | surr 1945-08
+Daito | hit | 1944-06-24 | 1944-08-07 | mine 1945-11-16
+Okinawa | | | 1944-08-16 | air 1945-07-30
+Kume | | | 1944-09-25 | sub 1945-01-28
+Ikuna | | | 1944-10-15 | surr 1945-08, scrap 1963
+Shinnan | | | 1944-10-21 | surr 1945-08, scrap 1975
+Yaku | | | 1944-10-23 | sub 1945-02-23
+Aguni | nkk | 1944-09-21 | 1944-12-02 | surr 1945-08, scrap 1948
+Uku | | | 1944-12-08 | surr 1945-08
+Shisaka | | | 1944-12-15 | surr 1945-08, scrap 1955
+Chikubu | ura | | 1944-12-31 | surr 1945-08, scrap 1962
+Sakito | | | 1945-01-10 | surr 1945-08, scrap 1947
+Inagi | | | 1945-01-26 | carrier 1945-08-09
+Kozu | | | 1945-02-07 | surr 1945-08
+Mokuto | | | 1945-02-09 | mined 1945-04-04
+Habushi | tam | 1944-11-20 | 1945-02-20 | surr 1945-08, scrap 1947
+Ojika | | | 1945-02-21 | sub 1945-05-02
+Kuga | | | 1945-03-05 | surr 1945-08, scrap 1948
+Kanawa | | | 1945-03-14 | surr 1945-08, scrap 1947
+Shiga | | | 1945-03-20 | surr 1945-08, scrap 1998
+Hodaka | ura | 1945-01-28 | 1945-03-30 | surr 1945-08, scrap 1948
+Amami | nkk | 1944-11-30 | 1945-04-08 | surr 1945-08, scrap 1947
+Takane | | | 1945-04-26 | surr 1945-08, scrap 1947
+Ikara | | | 1945-04-30 | surr 1945-08
+Habuto | hit | 1945-02-28 | 1945-06-10 | surr 1945-08, scrap 1947
+Iwo | | | 1945-06-24 | surr 1945-08, scrap 1948
+Ikino | | | 1945-07-17 | surr 1945-08
+
+= submarine | i1 | Cruiser submarine | U-Kreuzer | 94.1 x 9.04 | 90 | don1
+rig Diesel engines and electric motors, 18 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 18 Knoten über, 8 unter Wasser
+arms 2x14cm;6x53.3cm tt
+? Type J1, long-range boats that followed the large German submarines of 1918. | Typ J1, Boote großer Reichweite nach dem Vorbild der großen deutschen U-Boote von 1918.
+I-1 | | | 1926-03-10 | ship 1943-01-29
+I-2 | | | 1926-07-24 | ship 1944-04-07
+I-3 | | | 1926-11-30 | mtb 1942-12-09
+I-4 | | | 1929-12-24 | sub 1942-12-21
+
+= submarine | i7 | Cruiser submarine | U-Kreuzer | 109.3 x 9.1 | 100 | don1
+rig Diesel engines and electric motors, 23 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 23 Knoten über, 8 unter Wasser
+arms 2x14cm;6x53.3cm tt;1 planes
+? Type J3, flagships of the submarine squadrons with a seaplane. The I-8 sailed to Brest and back in 1943. | Typ J3, Führungsboote der U-Boot-Verbände mit einem Wasserflugzeug. I-8 fuhr 1943 nach Brest und zurück.
+I-7 | kure | 1935-07-03 | 1937-03 | ship 1943-06-22
+I-8 | kob | 1936-07-20 | 1938-12 | ship 1945-03-31
+
+= submarine | i9 | Cruiser submarine | U-Kreuzer | 113.7 x 9.55 | 114 | don1
+rig Diesel engines and electric motors, 23 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 23 Knoten über, 8 unter Wasser
+arms 1x14cm;4x25mm aa;6x53.3cm tt;1 planes
+? Types A1 and A2, boats for a squadron commander with a hangar before the tower. | Typen A1 und A2, Boote für einen Verbandsführer mit einem Hangar vor dem Turm.
+I-9 | | | 1941-02-14 | ship 1943-06-13
+I-10 | | | 1941-10-31 | ship 1944-07-04
+I-11 | | | 1942-05-16 | unk 1944-03
+I-12 | | | 1944-05-25 | unk 1945-01
+
+= submarine | i19 | Cruiser submarine | U-Kreuzer | 108.7 x 9.3 | 101 | b1
+rig Diesel engines and electric motors, 23.6 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 23,6 Knoten über, 8 unter Wasser
+arms 1x14cm;2x25mm aa;6x53.3cm tt;1 planes
+? Type B1. The I-17 shelled an oil field in California, the seaplane of the I-25 dropped fire bombs over Oregon, the I-26 sank the cruiser Juneau. | Typ B1. I-17 beschoss ein Ölfeld in Kalifornien, das Wasserflugzeug von I-25 warf Brandbomben über Oregon ab, I-26 versenkte den Kreuzer Juneau.
+I-15 | kure | 1939-03-07 | 1940-09 | ship 1942-11
+I-17 | yok | 1939-07-19 | 1941-01 | both 1943-08-19
+I-21 | kob | 1940-02-24 | 1941-07 | unk 1943-11
+I-25 | mko | 1940-06-08 | 1941-10 | unk 1943-09
+I-26 | kure | 1940-04-10 | 1941-11 | unk 1944-10
+I-27 | sas | 1940-06-06 | 1942-02 | ship 1944-02-12
+I-29 | yok | 1940-09-29 | 1942-02 | sub 1944-07-26
+I-30 | kure | 1940-09-17 | 1942-02 | mine 1942-10-13
+I-36 | yok | 1941-11-01 | 1942-09 | surr 1945-08, scut 1946-04-01
+
+= submarine | i19 | Cruiser submarine | U-Kreuzer | 108.7 x 9.3 | 101 | b2
+rig Diesel engines and electric motors, 23.6 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 23,6 Knoten über, 8 unter Wasser
+arms 1x14cm;2x25mm aa;6x53.3cm tt;1 planes
+? Type B2, the B1 of the war years. | Typ B2, der Typ B1 der Kriegsjahre.
+I-40 | kure | 1942-11-10 | 1943-07 | unk 1943-12
+I-41 | kure | 1942-11-10 | 1943-09 | ship 1944-11-18
+I-42 | kure | 1942-11-10 | 1943-11 | sub 1944-03-23
+I-43 | sas | 1942-10-25 | 1943-11 | sub 1944-02-15
+I-44 | yok | 1943-03-05 | 1944-01 | unk 1945-04
+I-45 | sas | 1943-03-06 | 1943-12 | ship 1944-10-28
+
+= submarine | i19 | Cruiser submarine | U-Kreuzer | 108.7 x 9.3 | | donis
+rig Diesel engines and electric motors, 17.7 knots surfaced, 6.5 submerged | Dieselmotoren und Elektromotoren, 17,7 Knoten über, 6,5 unter Wasser
+arms 1x14cm;2x25mm aa;6x53.3cm tt;1 planes
+? Type B3. On 30 July 1945 the I-58 sank the cruiser Indianapolis, the last large American warship lost in the war. | Typ B3. Am 30. Juli 1945 versenkte I-58 den Kreuzer Indianapolis, das letzte große amerikanische Kriegsschiff, das im Krieg verloren ging.
+I-54 | yok | 1943-05-04 | 1944-03 | ship 1944-10-28
+I-56 | yok | 1943-06-30 | 1944-06-08 | ship 1945-04-18
+I-58 | yok | 1943-10-09 | 1944-09-07 | surr 1945-08, scut 1946-04-01
+
+= submarine | i16 | Cruiser submarine | U-Kreuzer | 109.3 x 9.1 | 95 | c1
+rig Diesel engines and electric motors, 23.6 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 23,6 Knoten über, 8 unter Wasser
+arms 1x14cm;2x25mm aa;8x53.3cm tt
+? Type C1, boats with eight torpedo tubes. All five carried a midget submarine to Pearl Harbor. | Typ C1, Boote mit acht Torpedorohren. Alle fünf trugen ein Kleinst-U-Boot nach Pearl Harbor.
+I-16 | mko | 1938-07-28 | 1940-03 | ship 1944-05-19
+I-18 | sas | 1938-11-12 | 1941-01 | both 1943-02-11
+I-20 | mko | 1939-01-25 | 1940-09 | ship 1943-09-03
+I-22 | kob | 1938-12-23 | 1941-03 | unk 1942-10
+I-24 | sas | 1939-11-12 | 1941-10 | ram 1943-06-11
+
+= submarine | i52 | Cruiser submarine | U-Kreuzer | 108.7 x 9.3 | 94 | donis
+rig Diesel engines and electric motors, 17.7 knots surfaced, 6.5 submerged | Dieselmotoren und Elektromotoren, 17,7 Knoten über, 6,5 unter Wasser
+arms 2x14cm;2x25mm aa;6x53.3cm tt
+? Type C3, cargo carriers with fewer tubes. The I-52 was sunk in the Atlantic with two tons of gold on board for Germany. | Typ C3, Frachtträger mit weniger Rohren. I-52 wurde im Atlantik mit zwei Tonnen Gold für Deutschland an Bord versenkt.
+I-52 | kure | 1942-11-10 | 1943-12-18 | air 1944-06-24
+I-53 | kure | 1942-12-24 | 1944-02-20 | surr 1945-08, scut 1946-04-01
+I-55 | kure | 1943-04-20 | 1944-04-20 | ship 1944-07
+
+= submarine | i68 | Fleet submarine | Flotten-U-Boot | 104.7 x 8.2 | 91 | don1
+rig Diesel engines and electric motors, 23 knots surfaced, 8.2 submerged | Dieselmotoren und Elektromotoren, 23 Knoten über, 8,2 unter Wasser
+arms 1x10cm;6x53.3cm tt
+? Type KD6, fast boats to work with the battle fleet. The I-168 sank the damaged carrier Yorktown and the destroyer Hammann off Midway. | Typ KD6, schnelle Boote für den Einsatz mit der Schlachtflotte. I-168 versenkte vor Midway den beschädigten Flugzeugträger Yorktown und den Zerstörer Hammann.
+I-168 | kure | 1933-06-26 | 1934-07 | sub 1943-07-27
+I-169 | mko | 1934-02-15 | 1935-09 | acc 1944-04-04
+I-70 | sas | 1934-06-14 | 1935-11 | carrier 1941-12-10
+I-171 | kob | 1934-08-25 | 1935-12 | ship 1944-02-01
+I-172 | | | 1937-01 | ship 1942-11-10
+I-73 | | | 1937-01 | sub 1942-01-27
+
+= submarine | i68 | Fleet submarine | Flotten-U-Boot | 105.5 x 8.25 | 100 | don1
+rig Diesel engines and electric motors, 23 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 23 Knoten über, 8 unter Wasser
+arms 1x12cm;2x25mm aa;6x53.3cm tt
+? Type KD7, the last fleet boats. All ten were lost. | Typ KD7, die letzten Flottenboote. Alle zehn gingen verloren.
+I-176 | | | 1942-08-04 | ship 1944-05-17
+I-177 | | | 1942-12-16 | ship 1944-10-03
+I-178 | | | 1942-12-26 | air 1943-06-17
+I-179 | | | 1943-06-18 | acc 1943-07-14
+I-180 | | | 1943-01-31 | ship 1944-04-26
+I-181 | | | 1943-05-24 | sunk 1944-01-16
+I-182 | | | 1943-05-10 | ship 1943-09-01
+I-183 | | | 1943-10-03 | sub 1944-04-29
+I-184 | | | 1943-10-15 | carrier 1944-06-19
+I-185 | | | 1943-09-23 | ship 1944-06-22
+
+= submarine | i121 | Minelaying submarine | Minen-U-Boot | 85.2 x 7.4 | 80 | donis
+rig Diesel engines and electric motors, 14.5 knots surfaced, 7 submerged | Dieselmotoren und Elektromotoren, 14,5 Knoten über, 7 unter Wasser
+arms 1x14cm;4x53.3cm tt
+? Japan's only minelaying submarines, after the German UE type of 1918. In January 1942 the I-124 laid mines off Darwin and was sunk there. | Japans einzige Minen-U-Boote, nach dem deutschen Typ UE von 1918. Im Januar 1942 legte I-124 Minen vor Darwin und wurde dort versenkt.
+I-121 | kob | 1926-03-20 | 1927-03-31 | surr 1945-08, scut 1946-04-30
+I-122 | kob | 1926-11-08 | 1927-10-28 | sub 1945-06-10
+I-123 | kob | 1927-03-19 | 1928-04-28 | ship 1942-08-29
+I-124 | kob | 1927-12-12 | 1928-12-10 | ship 1942-01-20
+
+= submarine | i13 | Aircraft-carrying submarine | Flugzeugtragendes U-Boot | 113.7 x 11.7 | 114 | am
+rig Diesel engines and electric motors, 16.7 knots surfaced, 5.5 submerged | Dieselmotoren und Elektromotoren, 16,7 Knoten über, 5,5 unter Wasser
+arms 1x14cm;7x25mm aa;6x53.3cm tt;2 planes
+? Type AM with two bombers in a hangar, meant to attack the locks of the Panama Canal together with the I-400 class. | Typ AM mit zwei Bombern im Hangar, gedacht für einen Angriff auf die Schleusen des Panamakanals zusammen mit der I-400-Klasse.
+I-13 | kob | 1943-11-30 | 1944-12 | both 1945-07-16
+I-14 | kob | 1944-03-14 | 1945-03 | surr 1945-08
+
+= submarine | i400 | Aircraft-carrying submarine | Flugzeugtragendes U-Boot | 122.0 x 12.0 | | sto
+rig Diesel engines and electric motors, 18.7 knots surfaced, 6.5 submerged | Dieselmotoren und Elektromotoren, 18,7 Knoten über, 6,5 unter Wasser
+arms 1x14cm;10x25mm aa;8x53.3cm tt;3 planes
+? The largest submarines of the war, each with three bombers. The I-404 was sunk before she was finished. | Die größten U-Boote des Kriegs, jedes mit drei Bombern. I-404 wurde vor der Fertigstellung versenkt.
+I-401 | sas | 1944-03-11 | 1945-01 | surr 1945-08, target 1946-05-31
+I-402 | sas | 1944-09-05 | 1945-07 | surr 1945-08, scut 1946-04-01
+I-404 | kure | 1944-07-07 | | unfinished, carrier 1945-07-28
+
+= submarine | i201 | Fast submarine | Schnelles U-Boot | 79.0 x 5.8 | 31 | nesub
+rig Diesel engines and electric motors, 15.8 knots surfaced, 19 submerged | Dieselmotoren und Elektromotoren, 15,8 Knoten über, 19 unter Wasser
+arms 2x25mm aa;4x53.3cm tt
+? Faster under water than on the surface, like the German type XXI. They came too late for the war; the US Navy took two of them to study. | Unter Wasser schneller als aufgetaucht, wie der deutsche Typ XXI. Sie kamen zu spät für den Krieg; die US-Marine nahm zwei zur Untersuchung mit.
+I-201 | kure | 1944-07-22 | 1945-02 | usa 1945
+I-202 | kure | 1944-09-02 | 1945-02 | scut 1946-04-05
+I-203 | kure | 1944-10-20 | 1945-05 | usa 1945
+
+= submarine | ha201 | Fast coastal submarine | Schnelles Küsten-U-Boot | 53.0 x 4.0 | 22 | sts
+rig Diesel engines and electric motors, 10.5 knots surfaced, 13 submerged | Dieselmotoren und Elektromotoren, 10,5 Knoten über, 13 unter Wasser
+arms 2x53.3cm tt
+? Small boats to defend the home islands, launched from May 1945 on. None went out on patrol. | Kleine Boote zur Verteidigung der Hauptinseln, ab Mai 1945 fertig. Keines fuhr zum Einsatz aus.
+Ha-201 | sas | 1945-04-23 | 1945-05 | surr 1945-08, scut 1946-04-01
+Ha-202 | sas | 1945-04-23 | 1945-05 | surr 1945-08, scut 1946-04-01
+Ha-203 | sas | 1945-05-25 | 1945-06 | surr 1945-08, scut 1946-04-01
+Ha-204 | sas | 1945-06-01 | 1945-06 | surr 1945-08, beach 1945-10-29
+Ha-205 | sas | 1945-05-14 | 1945-07 | surr 1945-08
+
+= submarine | ha19 | Midget submarine | Kleinst-U-Boot | 23.9 x 1.85 | 2 | nesub
+rig Electric motor, 24 knots surfaced, 19 submerged | Elektromotor, 24 Knoten über, 19 unter Wasser
+arms 2x45cm tt
+? Type A. Five of these boats set out against Pearl Harbor on 7 December 1941. The Ha-19 ran on a reef; her commander Kazuo Sakamaki was the first Japanese prisoner of the war with the United States. | Typ A. Fünf dieser Boote liefen am 7. Dezember 1941 gegen Pearl Harbor aus. Ha-19 lief auf ein Riff; ihr Kommandant Kazuo Sakamaki war der erste japanische Gefangene im Krieg mit den Vereinigten Staaten.
+Ha-19 | | | 1941 | took2 1941-12-08, shown 1991
+
+= submarine | ro60 | Submarine | U-Boot | 74.0 x 7.3 | | donro
+rig Diesel engines and electric motors | Dieselmotoren und Elektromotoren
+arms 1x7.6cm;6x53.3cm tt
+? Type L4, built after a British design by Vickers. | Typ L4, nach einem britischen Entwurf von Vickers gebaut.
+Ro-61 | mko | 1923-05-19 | 1924-02-09 | ship 1942-08-31
+Ro-62 | mko | 1923-09-19 | 1924-07-24 | surr 1945-08, scut 1946-05
+Ro-63 | mko | 1924-01-24 | 1924-12-20 | surr 1945-08, scut 1946-05
+Ro-64 | mko | 1924-08-19 | 1925-04-30 | mine 1945-04-12
+Ro-65 | mko | 1925-09-25 | 1926-06-30 | air 1942-11-04
+
+= submarine | ro35 | Submarine | U-Boot | 79.0 x 7.0 | 70 | donro
+rig Diesel engines and electric motors, 19.7 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 19,7 Knoten über, 8 unter Wasser
+arms 1x7.6cm;2x25mm aa;4x53.3cm tt
+? Medium boats of types K5 and K6. Of the twenty only the Ro-50 survived. | Mittlere Boote der Typen K5 und K6. Von den zwanzig überstand nur Ro-50 den Krieg.
+Ro-33 | kure | 1934-10-10 | 1935-10-07 | ship 1942-08-29
+Ro-34 | mko | 1935-12-12 | 1937-05-31 | ship 1943-04-05
+Ro-35 | mko | 1942-06-04 | 1943-03-31 | ship 1943-08-25
+Ro-36 | mko | 1942-10-14 | 1943-05-27 | ship 1944-06-13
+Ro-37 | mko | 1942-06-30 | 1943-06-30 | ship 1944-01-22
+Ro-38 | mko | 1942-12-24 | 1943-07-24 | unk 1943-12
+Ro-39 | sas | 1943-03-06 | 1943-09-12 | ship 1944-02-02
+Ro-40 | mko | 1943-03-06 | 1943-09-28 | ship 1944-02-16
+Ro-41 | mko | 1943-05-05 | 1943-11-26 | ship 1945-03-23
+Ro-42 | sas | 1942-10-25 | 1943-09-30 | ship 1944
+Ro-43 | mko | 1943-06-05 | 1943-12-16 | carrier 1945-02-26
+Ro-44 | tam | 1942-11-11 | 1943-09-19 | ship 1944-06-16
+Ro-45 | mko | 1943-07-12 | 1944-01-11 | ship 1944-04-30
+Ro-46 | mko | 1943-04-23 | 1944-02-11 | carrier 1945-04-29
+Ro-47 | tam | 1943-08-30 | 1944-01-31 | ship 1944-09-26
+Ro-48 | mko | 1943-10-15 | 1944-03-31 | ship 1944-07-14
+Ro-49 | tam | 1943-08-03 | 1944-05-19 | ship 1945-04-05
+Ro-50 | tam | 1943-11-27 | 1944-07-31 | surr 1945-08, scut 1946-04-01
+Ro-55 | tam | 1944-04-23 | 1944-09-30 | ship 1945-02-07
+Ro-56 | tam | 1944-07-05 | 1944-11-05 | ship 1945-04-09
+
+= submarine | ro100 | Coastal submarine | Küsten-U-Boot | 59.3 x 6.0 | 55 | donro
+rig Diesel engines and electric motors, 14.2 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 14,2 Knoten über, 8 unter Wasser
+arms 2x25mm aa;4x53.3cm tt
+? Type KS, small boats for the islands. All eighteen were lost, five of them within ten days of May 1944 to the American escort England. | Typ KS, kleine Boote für die Inseln. Alle achtzehn gingen verloren, fünf davon in zehn Tagen im Mai 1944 durch das amerikanische Geleitschiff England.
+Ro-100 | kure | 1941-12-06 | 1942-09-23 | mine 1943-11-25
+Ro-101 | kob | 1942-04-17 | 1942-10-31 | ship 1943-09-15
+Ro-102 | kob | 1942-04-17 | 1942-11-17 | mtb 1943-05-14
+Ro-103 | kure | 1941-12-06 | 1942-10-21 | unk 1943-08
+Ro-104 | kob | 1942-07-11 | 1943-02-25 | ship 1944-05-23
+Ro-105 | kob | 1942-07-11 | 1943-03-05 | ship 1944-05-31
+Ro-106 | kure | 1942-05-30 | 1942-12-26 | ship 1944-05-22
+Ro-107 | kure | 1942-05-30 | 1942-12-26 | ship 1943-07-12
+Ro-108 | kob | 1942-10-26 | 1943-04-20 | ship 1944-05-26
+Ro-109 | kob | 1942-10-26 | 1943-04-30 | ship 1945-04-25
+Ro-110 | kob | 1943-01-26 | 1943-07-06 | ship 1944-02-11
+Ro-111 | kob | 1943-01-26 | 1943-07-19 | ship 1944-06-10
+Ro-112 | kob | 1943-03-25 | 1943-09-15 | sub 1945-02-11
+Ro-113 | kob | 1943-04-24 | 1943-10-12 | sub 1945-02-13
+Ro-114 | kob | 1943-06-19 | 1943-11-20 | ship 1944-06-17
+Ro-115 | kob | 1943-06-19 | 1943-11-30 | ship 1945-02-01
+Ro-116 | kob | 1943-09-13 | 1944-01-21 | ship 1944-05-24
+Ro-117 | kob | 1943-09-13 | 1944-01-31 | air 1944-06-24
