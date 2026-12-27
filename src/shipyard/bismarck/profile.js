@@ -1,24 +1,13 @@
 // All that stands above the deck of the Bismarck, seen from starboard and traced on sheet 8 (longitudinal section) of the yard's plans.
 // Later than the plan and after photographs: the rounded cap of the funnel, the mattress aerials of the radar and the boats.
-import {area,line,many,part,ring,span} from '../../resolution/pen.js'
-import {BOOT,DIM,GLASS,GUN,PALE,SIDE,bar} from '../steel/parts.js'
+import {span} from '../../resolution/pen.js'
+import {BOOT,DIM,PALE,SIDE} from '../steel/parts.js'
 import {tracer} from '../steel/profile.js'
 import {german} from '../steel/german.js'
 
-const thin={w:.4}
 export function upper({plane=true}={}){
-  const p=tracer({x:-11.84,k:14.62,base:874,skew:.0072},{paint:{house:SIDE},ship:{}}),g=german(p),out=[],add=(...x)=>out.push(...x),low={f:PALE,w:.4}
+  const p=tracer({x:-11.84,k:14.62,base:874,skew:.0072},{paint:{house:SIDE},ship:{}}),g=german(p),{turret38:turret,single,drum,beam,planeAhead}=g,out=[],add=(...x)=>out.push(...x),low={f:PALE,w:.4}
   const slab=(id,x,x2,y,t=3)=>p.wall(id,[x,y,x2,y+t],low)
-  /** A 38 cm turret over its barbette, which goes down to the row deck. */
-  const turret=(x,y,s,deck,hood=true)=>{const m=p.from(x,y,s),tube=(a,b,t)=>bar(...m([a,1.45,b,1.45]),t,GUN,{w:.4});return [p.wall('barbette',[x-76,y,x+76,deck],{w:.7,round:1}),
-    part('gun',tube(4.6,5.7,1.08),tube(5.7,8,.98),tube(8,11.7,.76),tube(11.7,17.9,.54)),
-    part('turret',area(m([-8.8,.15,-8.8,2.4,-6.85,3.42,2.55,3.45,4.8,2.42,5.3,0,-5.2,0]),SIDE,{w:.8}),area(m([4.8,2.42,5.3,0,4.45,0,4.05,2.5]),PALE,thin),many([m([-8.8,.15,-8.8,2.4,-7.75,2.9,-6.7,1.85,-6.7,.05]),m([-6.7,1.85,1.55,1.85]),m([2.55,3.45,1.55,1.85,1.55,0]),m([1.55,1.85,4.1,1.8])],{w:.35,c:DIM}),ring(...m([.2,2.6])[0],.36,{f:PALE,w:.35}),ring(...m([.2,2.6])[0],.16,{f:GLASS,w:.3})),
-    hood?part('finder',area(m([-3.6,3.3,-3.6,2,-5.1,2,-5.7,2.25,-5.9,2.65,-5.7,3.05,-5.1,3.3]),PALE,{w:.5}),ring(...m([-4.9,2.65])[0],.3,{f:GLASS,w:.35})):'']}
-  const single=(x,y,s)=>{const m=p.from(x,y,s);return part('light',area(m([-.45,0,.45,0,.15,1.15,-.15,1.15]),DIM,{w:.35}),bar(...m([-.9,1.4,.5,1.4]),.2,GUN,{w:.3}),bar(...m([.5,1.42,1.9,1.42]),.09,GUN,{w:.25}))}
-  /** A drum with range-finder arms seen from their end, and the mattress aerial before it. */
-  const drum=(x,x2,y,y2,s,dome)=>{const m=(x+x2)/2;return [p.wall('finder',[x,y,x2,y2],{f:PALE,w:.65}),dome?p.shape('finder',[x,y,x+8,y-3,m,y-5,x2-8,y-3,x2,y]):'',p.shape('finder',[m-7,y+3,m+7,y+20],SIDE),p.ball('finder',m,y+10,.32,{f:GLASS,w:.4}),
-    p.lines('radar',[...span(0,7,1).map(i=>[s>0?x2+2:x-10,y-16+i*5,s>0?x2+10:x-2,y-16+i*5]),[s>0?x2+2:x-2,y+4,s>0?x2+8:x-8,y+4]],{w:.45}),p.rod('radar',[s>0?x2+6:x-6,y-19,s>0?x2+6:x-6,y+21],.18)]}
-  const beam=(x,y,s)=>part('searchlights',area(p.from(x,y,s)([-1,-.8,.35,-.8,.35,.85,-1,.85]),PALE,{w:.5}),area(p.from(x,y,s)([-1,-.7,-1.35,-.3,-1.35,.35,-1,.75]),PALE,thin),area(p.from(x,y,s)([.35,-.95,.6,-.95,.6,1,.35,1]),DIM,thin),area(p.from(x,y,s)([-1.5,.3,-.2,.12,-.2,-.05,-1.15,-.35,-.6,-1.9,.1,-2.7,-1.5,-2.7,-1.15,-1.9]),DIM,thin))
   const ribs=(x,x2,y,y2,step=6)=>p.lines('house',span(y,y2,step).map(v=>[x,v,x2,v]))
 
   /* ---- masts and aerials ---- */
@@ -40,7 +29,7 @@ export function upper({plane=true}={}){
   add(p.wall('hangar',[1962,556,2130,630],{w:.65}),p.lines('hangar',[[1962,583,2130,583],...span(1968,1976,4).map(x=>[x,586,x,628])]),p.ports('hangar',570,[1995,2030,2065,2100]),p.rail('rails',[1962,556,2096,556]))
   /* ---- aeroplane on the catapult athwart the ship, seen from ahead ---- */
   add(p.wall('catapult',[1808,627,1824,635],{f:DIM}),p.wall('catapult',[1812,635,1820,661],low))
-  if(plane){const wing=s=>[1816+s*8,592,1816+s*89,583,1816+s*90,585,1816+s*88,588,1816+s*8,598];add([1,-1].map(s=>[p.rod('plane',[1816+s*4,597,1816+s*20,612],.14),p.rod('plane',[1816+s*36,593,1816+s*21,612],.14),p.shape('plane',wing(s),'#80908a'),p.shape('plane',[1816+s*14,614,1816+s*16,609,1816+s*22,608,1816+s*27,612,1816+s*27,618,1816+s*21,625,1816+s*15,619]),p.shape('plane',[1816+s*5,581,1816+s*34,581,1816+s*34,583,1816+s*5,583],'#80908a')]),p.shape('plane',[1813,582,1816,570,1819,582],'#80908a'),p.ball('plane',1816,590,.72,{f:'#80908a'}),p.ball('plane',1816,590,.42,{f:DIM}),p.rod('plane',[1816,571,1816,609],.13),p.shape('plane',[1810,582,1813,577,1819,577,1822,582],GLASS))}
+  if(plane)add(planeAhead(1816,627))
   /* ---- boats and crane ---- */
   add(g.launch(1672,1790,607,627),g.launch(1905,1960,611,629))
   add(p.rod('crane',[1896,583,1852,652],.3),p.rod('crane',[1896,583,1896,652],.34),p.rod('crane',[1876,628,1896,650],.26),p.lattice('crane',[1877,624,1651,456],[1873,630,1649,461],16,.15),p.lines('crane',[[1896,580,1652,455],[1894,586,1652,457],[1646,460,1646,520]],{w:.4}),p.ball('crane',1650,458,.3),p.ball('crane',1896,583,.3),p.wall('crane',[1850,651,1901,660],low),p.wall('crane',[1864,660,1888,663],{f:DIM}),p.shape('crane',[1644,520,1648,526],DIM))

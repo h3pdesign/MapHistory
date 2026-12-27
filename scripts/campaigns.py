@@ -156,13 +156,24 @@ for file in sorted((root/'data/campaigns').glob('*.txt')):
 
 # Which routes of the other campaign a shared one has, by its list of routes.
 parts = {}
+def rescaled(points,scale):
+    out,x,y,last = [],0,0,(0,0)
+    for i in range(0,len(points),2):
+        x,y = x+points[i],y+points[i+1]
+        point = (round(x*scale),round(y*scale))
+        out += [point[0]-last[0],point[1]-last[1]]
+        last = point
+    return out
 def share(name,match,sides,line,own):
     """A copy of a campaign of another file, or of some of its routes."""
     stem,_,ident = name.partition('/')
     found = [c for c in files.get(stem,{}).get('campaigns',[]) if c.get('id')==ident]
     if not found or not set(match.values())<=set(sides):raise SystemExit(f'{line}: no such campaign or side')
     routes = []
+    # Files with finer points than this one: the points are rounded to its unit.
+    scale = files[line.split('.')[0]].get('unit',1000)/files[stem].get('unit',1000)
     for n,(side,*rest) in enumerate(found[0]['routes']):
+        if scale!=1:rest[-1] = rescaled(rest[-1],scale)
         if own and n not in own['part']:continue
         colour,*names = files[stem]['sides'][side]
         same = match.get(side) or next((key for key,(_,english,_) in sides.items() if english==names[0]),None)
