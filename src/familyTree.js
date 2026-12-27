@@ -5,6 +5,7 @@
 // Both return {width,height,boxes,lines}. A box has the id of its person and its upper left corner x, y.
 // A line has points [x,y] and a kind: child, mother for descent through the mother, adopted, partner for a marriage
 // or bond for a couple known only from their children. In a throne's tree, to names the person whom a line leads down to.
+// In a family, lover marks the lines to a partner outside marriage and to their children.
 export const box={width:196,height:60}
 const gap=16,lane=42,row=box.height+lane,shelf=1500,pair=22
 
@@ -24,9 +25,9 @@ function branch(node){
   return {node,kids,x,left:[x,...left],right:[x+box.width,...right]}
 }
 
-// high is the height of a box, for pages that write more into it.
-export function throneTree({tree},high=box.height){
-  const row=high+lane,foot=({x,y})=>[x+box.width/2,y+high]
+// high is the height of the tallest box, for pages that write more into it, and own gives that of one person.
+export function throneTree({tree},high=box.height,own=()=>high){
+  const row=high+lane,foot=({id,x,y})=>[x+box.width/2,y+own(id)]
   const nodes=new Map(),roots=[],boxes=[],lines=[]
   for(const [id,parent,mother] of tree){
     const node={id,mother,children:[]}
@@ -41,7 +42,7 @@ export function throneTree({tree},high=box.height){
     const put=(part,left,top)=>{
       const own={id:part.node.id,x:left+part.x,y:top}
       boxes.push(own)
-      for(const kid of part.kids)lines.push({to:kid.node.id,...elbow(foot(own),[left+kid.shift+kid.x+box.width/2,top+row],['child','mother','adopted','partner'][+kid.node.mother||0])})
+      for(const kid of part.kids)lines.push({to:kid.node.id,...elbow(foot(own),[left+kid.shift+kid.x+box.width/2,top+row],['child','mother','adopted','partner'][+kid.node.mother||0],top+high+lane/2)})
       for(const kid of part.kids)put(kid,left+kid.shift,top+row)
     }
     put(root,x-from,y)
@@ -58,8 +59,22 @@ export function couples(people,id){
   const {o=[],c=[]}=people[id],other=child=>people[child].f===id?people[child].m:people[child].f
   const found=o.map(([partner,...years])=>({partner,married:years.length>0,first:years[0],last:years[1],children:c.filter(child=>other(child)===partner)}))
     .sort((a,b)=>b.married-a.married)
+  for(const couple of found)couple.lover=!couple.married&&couple.children.every(child=>people[child].w||people[child].z)
   const rest=c.filter(child=>!o.some(([partner])=>partner===other(child)))
   return rest.length?[...found,{partner:null,children:rest}]:found
+}
+// How many children couples had: in marriage, outside it, open if the other parent or a marriage is unknown, and doubt if
+// the parentage is disputed. Complete only for rulers, because only their children were all looked up.
+export function tally(people,id,some){
+  const groups=some||couples(people,id)
+  const sum={married:0,outside:0,open:0,doubt:0},more=people[id].y||{}
+  for(const {partner,married,lover,children} of groups){
+    const kind=married?'married':lover?'outside':'open'
+    for(const child of children)sum[people[child].z?'doubt':people[child].w?'outside':kind]++
+    if(partner)sum[kind]+=more[partner]||0
+  }
+  if(!some||groups.some(g=>!g.partner))sum.open+=more['']||0
+  return sum
 }
 
 export function familyOf(people,id,up=3,deep=8){
@@ -97,7 +112,8 @@ export function familyOf(people,id,up=3,deep=8){
   }
   const centre=climb(self,(width-over)/2,base)
   let x=(width-under)/2,end=base+box.height
-  for(const {partner,married,children,columns} of groups){
+  for(const {partner,married,lover,children,columns} of groups){
+    const from=lines.length
     let y=base+row
     const first={x:x+gap/2,y}
     if(partner){
@@ -116,6 +132,7 @@ export function familyOf(people,id,up=3,deep=8){
       some.forEach((_,j)=>lines.push({kind:'child',points:[[edge,y+j*(box.height+8)+box.height/2],[edge+7,y+j*(box.height+8)+box.height/2]]}))
       end=Math.max(end,low+box.height/2)
     }
+    if(lover)for(const line of lines.slice(from))line.lover=true
     x+=columns*step
   }
   return {width:width+gap,height:end,boxes,lines}

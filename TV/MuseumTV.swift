@@ -17,6 +17,8 @@ struct MuseumData: Decodable, Sendable {
     struct Quote:Decodable,Sendable {let text,from:[String]}
     /// A way to another page of the app.
     struct Link:Decodable,Sendable {let name,go:[String]}
+    /// A book on the shelf of a hall: its spine, whose it is, and the page it opens.
+    struct Book:Decodable,Sendable {let written,colour,label,binding:String;let title,who,go:[String];let year:Int;let high,thick:Double}
     struct Hall:Decodable,Sendable {
         let title:[String]
         let wall:String
@@ -24,6 +26,7 @@ struct MuseumData: Decodable, Sendable {
         let hanging:[Item]?
         let standing,coins,others:[Item]?
         let quotes:[Quote]?
+        let books:[Book]?
         let consuls:Bool?
         /// The rows of the hall, from the wall to the showcase.
         var rows:[[Item]] {[hanging,standing,coins,others].map { $0 ?? [] }}
@@ -63,6 +66,7 @@ extension MuseumData {
         case "astronomer": return .astronomer(go[1])
         case "science": return .science(.init(entry:go[1]))
         case "napoleon": return .napoleon(go[1])
+        case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
         case "napoleon-march": return .museum("napoleon",view:"march")
         case "object","element","chemistry","lab": return .table(.init(kind:go[0],id:go[1]))
         case "bench": return .bench(go[1])
@@ -118,6 +122,7 @@ struct MuseumTV: View {
                 case "life": if let own=data.biology {LifeWing(data:own,tr:tr)}
                 case "lines": AstronomerChain(tr:tr)
                 case "march": MarchWing(tr:tr)
+                case "fontane": FontaneRoom(tr:tr)
                 case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
                 default: Halls(wing:wing,tr:tr).id(wing.id)
@@ -133,7 +138,7 @@ struct MuseumTV: View {
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
             open=view ?? read.views.first?.id ?? ""
             data=read
-            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
+            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
         }
     }
 }
@@ -204,6 +209,7 @@ private struct HallView: View {
                 }.padding(.horizontal,90)
             }
             ForEach(hall.rows.indices,id:\.self) { row in if !hall.rows[row].isEmpty {shelf(row,hall.rows[row])} }
+            if let books=hall.books {BookShelf(books:books,tr:tr)}
         }
         .padding(.vertical,40).foregroundStyle(.white)
         .background {LinearGradient(colors:[Color(hex:hall.wall).mix(with:.white,by:0.06),Color(hex:hall.wall).mix(with:.black,by:0.22)],startPoint:.top,endPoint:.bottom)}
@@ -241,7 +247,7 @@ private struct Exhibit: View {
         row==3 ? nil:(items.map { height($0,row)+(row==0 ? ($0.frame=="scroll" ? 68:$0.frame==nil ? 0:32):row==1 ? 46:0) }.max() ?? 0)+175
     }
     var body: some View {
-        let told=["battle","astronomer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal"
+        let told=["battle","astronomer","writer"].contains(item.go[0]),ratio=item.ratio ?? 0.7,figure=item.go[0]=="order",animal=item.go[0]=="animal"
         let high=Self.height(item,row),wide=max(row==3 ? 260:200,min(item.go[0]=="battle" ? 680:480,high*ratio+(item.frame==nil ? 0:36)))
         VStack(spacing:0) {
             if row<3 {

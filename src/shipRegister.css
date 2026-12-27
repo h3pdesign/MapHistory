@@ -90,6 +90,8 @@
 .shipGlance dd{margin:0;max-width:40ch;font-size:15px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}
 .shipTold{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;align-content:start;padding:24px max(24px,calc(50% - 710px)) 48px}
 .shipSpecs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 28px;margin:0;padding-bottom:22px;border-bottom:1px solid var(--line)}
+/* .wide of start.css is a grid. */
+:is(.shipGlance,.shipSpecs) .wide{display:block}
 .shipSpecs .wide{grid-column:span 2}
 .shipSpecs dd{margin:1px 0 0;font-size:16px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .shipPage figure{display:grid;grid-template-columns:minmax(0,1fr);margin:0;min-width:0}

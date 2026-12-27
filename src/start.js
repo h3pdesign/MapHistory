@@ -10,7 +10,8 @@ import {areaGroups} from './maps.js'
 import {app,touchApp} from './app.js'
 import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
-import {journeyGroups} from './startJourneys.js'
+import {faceOf,journeyGroups} from './startJourneys.js'
+import {cards,shows,stage,stages} from './startStage.js'
 import {startCities} from './startCities.js'
 import {mixCastles} from './startCastles.js'
 import {startRegister} from './startRegister.js'
@@ -34,7 +35,7 @@ import {startSeaBattles} from './startSeaBattles.js'
 import {startShipDetails} from './startShipDetails.js'
 import {ring} from './raidsScale.js'
 import {startSearch} from './startSearch.js'
-import {startFace,startLineages} from './startLineages.js'
+import {startFace,startLarge,startLineages} from './startLineages.js'
 import {startToday} from './startToday.js'
 import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
@@ -53,6 +54,8 @@ export const spanText=([from,to])=>{
 }
 const inGerman=years=>language==='de'?years.replace('BCE','v. Chr.').replace('c. ','ca. '):years
 const atlasSheets=[['spruner500','c. 500','Spruner'],['janvier1762','1762','Janvier'],['europe1812','1812','Andriveau-Goujon'],['sduk1844','1844','SDUK'],['rand1912','1912','Rand McNally']]
+// The small and the large picture of a theme, made by scripts/start-previews.mjs.
+const pictures=(folder,id,about)=>[`./start/${folder}/${id}-s.avif`,shows(`./start/${folder}/${id}.avif`,{about})]
 const battleTabs=()=>startPeriods.map(({name,tone,first,fits})=>({name:t(...name),tone,first,rows:battles.filter(fits).sort((a,b)=>a.year-b.year)})).filter(tab=>tab.rows.length)
 // What the random discovery may show at once, by kind. Of the battles since 1914 only those that have a picture on this page anyway.
 const discoveries=()=>[
@@ -66,7 +69,7 @@ const discoveries=()=>[
   journeyGroups.flatMap(g=>g.rows).map(([id,years,en,de=en])=>({kind:['Journey','Reise'],name:[en,de],years:()=>inGerman(years),to:links.expeditions+'?route='+id}))
 ]
 // Everything the app offers. Each entry opens its view directly. A section with tabs has a row of its own. Each tab is
-// {name,tone,rows} with rows of [name, years, address], where tone colours it. The tab marked first is open at the start.
+// {name,tone,rows} with rows of [name, years, address, small picture, what the large one shows], where tone colours it. The tab marked first is open at the start.
 // more holds links beside the title. The others are small cards of equal height with at most four links, [name, address],
 // and one short sentence. Cards of the same row stand side by side, at most four. What a museum holds has its place in src/museums.js.
 // Their covers in public/start measure 1000 x 500 pixels.
@@ -75,13 +78,13 @@ const sections=()=>[
     text:t('Battles, politics, nature, inventions, people and culture on a globe with a timeline.','Schlachten, Politik, Natur, Erfindungen, Menschen und Kultur auf einem Globus mit Zeitleiste.'),
     more:areaGroups[0].areas.map(({id,name})=>[t(...name),'?area='+id]),
     tabs:[
-      ...areaGroups.slice(1).map(({name,tone,areas,spans})=>({name:t(...name),tone,rows:areas.map(({id,name},i)=>[t(...name),spans[i]?spanText(spans[i]):'','?area='+id])})),
-      {name:t('Europe on old maps','Europa auf alten Karten'),tone:'#5d6470',rows:atlasSheets.map(([chart,year,author])=>[t('Europe ','Europa ')+inGerman(year),author,'?area=U&chart='+chart])}
+      ...areaGroups.slice(1).map(({name,tone,areas,spans,maps})=>({name:t(...name),tone,rows:areas.map(({id,name},i)=>[t(...name),spans[i]?spanText(spans[i]):'','?area='+id,...pictures('themes',maps[i],'theme/'+id)])})),
+      {name:t('Europe on old maps','Europa auf alten Karten'),tone:'#5d6470',rows:atlasSheets.map(([chart,year,author])=>[t('Europe ','Europa ')+inGerman(year),author,'?area=U&chart='+chart,...pictures('themes',chart)])}
     ]},
   {id:'expeditions',name:'Discovering the World',
     text:t('Voyages by sea, river, land, ice and air. Follow a journey stop by stop or compare several.','Reisen über See, Flüsse, Land, Eis und durch die Luft. Folgen Sie einer Reise von Station zu Station oder vergleichen Sie mehrere.'),
     more:[[t('All expeditions','Alle Expeditionen'),'?list']],
-    tabs:journeyGroups.map(({name,tone,first,rows})=>({name:t(...name),tone,first,rows:rows.map(([id,years,en,de=en])=>[t(en,de),inGerman(years),'?route='+id])}))},
+    tabs:journeyGroups.map(({name,tone,first,rows})=>({name:t(...name),tone,first,rows:rows.map(([id,years,en,de=en])=>[t(en,de),inGerman(years),'?route='+id,faceOf(id),shows(`./start/journeys/${id}.avif`,{about:'journey/'+id})])}))},
   {id:'battles',name:t('Battles','Schlachten'),
     text:t(`${battles.length} battles as table models, each animated phase by phase on old plans, real terrain and the open sea.`,`${battles.length} Schlachten als Tischmodelle, jede Phase für Phase animiert auf alten Plänen, in echtem Gelände und auf offener See.`),
     more:[[t('Museum of battles','Museum der Schlachten'),links.battlefields],[t('All battles','Alle Schlachten'),'']],tabs:battleTabs()},
@@ -111,9 +114,6 @@ const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['a
 // Numbers of the models, counted by scripts/counts.mjs when the page is built. registered is the whole register in full hundreds.
 const counted=__COUNTS__
 const cardRows=['people','research']
-
-// Pictures of the history card, which change slowly. Each has a cut for phones and a -wide one for large screens.
-const covers=['history','history-persia','history-caliphates','history-renaissance','history-roman','history-napoleon']
 
 // Donations are for the website only. Apple allows no outside payments in the apps, which have their own tip.
 const donations=app?[]:[
@@ -150,7 +150,7 @@ export function createStart(go){
   // Below it the others fill every row: four and three abreast, or three and two on a tablet. In twelfths of the width.
   const rest=museums.length-1,share=(k,many)=>12/(k>rest-(many-1)*((many-rest%many)%many)?many-1:many)
   const painters=paintersAtWork(),today=startToday(discoveries())
-  let archive,shown=0,flight=0
+  let archive,flight=0
   // The open tab of each section, which stays when the language changes.
   const opened={}
   // On phones the bars of tabs scroll sideways. The open tab stays in view.
@@ -164,6 +164,7 @@ export function createStart(go){
     cover.href=links.moon+'?mission='+id+'&fly'
     cover.querySelector('span').innerHTML=`<strong>${name}</strong> ${t(...text)}`
   }
+  const setStages=stages(q('.page'))
   const houseList=()=>[opener,...museums.filter(m=>m!==opener)].map(({to,image,name,text,more},k)=>`<li style="--wide:${share(k,4)};--narrow:${share(k,3)}"><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
         <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')
   function render(){
@@ -179,15 +180,16 @@ export function createStart(go){
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
     const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
-    const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${id==='history'?picture(covers[shown],true):picture(id)}</a>`
-    const list=(id,rows)=>rows.map(([text,years,to])=>`<li><a href="${address(id,to)}">${text}<small>${years}</small></a></li>`).join('')
-    const tables=(id,rows)=>rows.map(b=>`<li><a href="#${b.id}"><img src="./battles/tables/${b.id}.webp" alt="" loading="lazy"><strong>${t(...b.name)}</strong> <small>${yearText(b.year,language==='de')}</small></a></li>`).join('')
+    const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${picture(id)}</a>`
+    const themed=(id,rows)=>cards(rows.map(([name,years,to,...pictures])=>[address(id,to),name,years,...pictures]))
+    const tables=(id,rows)=>rows.map(b=>`<li><a href="#${b.id}"${shows(`./battles/tables/large/${b.id}.webp`,{text:t(...b.outcome)})}><img src="./battles/tables/${b.id}.webp" alt="" loading="lazy"><strong>${t(...b.name)}</strong> <small>${yearText(b.year,language==='de')}</small></a></li>`).join('')
     const wide=section=>{
-      const {id,name,text,more,tabs}=section,pictures=id==='battles',open=Math.min(opened[id]??=Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
-      return `<section class="wide ${id}${pictures?' cities3d row':''}">${pictures?'':cover(id)}
+      const {id,name,text,more,tabs}=section,battle=id==='battles',open=Math.min(opened[id]??=Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
+      return `<section class="wide ${id}${battle?' cities3d row':''}" data-stage="${id}">
         <div class="head"><div>${title(section)}<p>${text}</p></div><nav aria-label="${name}">${more.map(([text,to])=>`<a href="${address(id,to)}">${text}</a>`).join('')}</nav></div>
+        ${stage(battle?'tables':'')}
         <div class="groupTabs" role="tablist" aria-label="${name}" data-section="${id}">${tabs.map(({name,tone,rows},i)=>`<button type="button" role="tab" id="${id}Tab${i}" aria-controls="${id}Group${i}" aria-selected="${i===open}" tabindex="${i===open?0:-1}" style="--tone:${tone}">${name}<span>${rows.length}</span></button>`).join('')}</div>
-        ${tabs.map(({tone,rows},i)=>`<ul role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}"${rows.length<6?' class="few"':''} style="--tone:${tone}"${i===open?'':' hidden'}>${(pictures?tables:list)(id,rows)}</ul>`).join('')}</section>`
+        ${tabs.map(({tone,rows},i)=>`<ul role="tabpanel" id="${id}Group${i}" aria-labelledby="${id}Tab${i}" class="${battle?rows.length<6?'few':'':'shelf rows'+(rows.length<6?1:rows.length<11?2:3)}" style="--tone:${tone}"${i===open?'':' hidden'}>${(battle?tables:themed)(id,rows)}</ul>`).join('')}</section>`
     }
     const card=section=>{
       const {id,kicker,lead,text,rows}=section
@@ -235,16 +237,19 @@ export function createStart(go){
         <a class="all" href="${drawn('arizona')}">${t('Open the Arizona','Die Arizona öffnen')}</a></div>
       <ul aria-label="${t('Ships','Schiffe')}">${startShipDetails.map(([id,name,year])=>`<li><a href="${drawn(id)}"><img src="./ships/${id}/cover.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const order=id=>links.orders+'&orders='+id
-    const monks=`<section class="wide monks"><div class="head"><div>${title({name:t('Monks, nuns and knights','Mönche, Nonnen und Ritter'),to:order('cards')})}
+    const monks=`<section class="wide monks" data-stage="orders"><div class="head"><div>${title({name:t('Monks, nuns and knights','Mönche, Nonnen und Ritter'),to:order('cards')})}
         <p>${t('99 Christian orders with their habits, rules and ways of life, each in its own colour and with its houses on the map.','99 christliche Orden mit Ordenskleid, Regel und Lebensweise, jeder in eigener Farbe und mit seinen Häusern auf der Karte.')}</p></div>
         <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
-      <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
-    const cities3d=`<section class="wide cities3d four"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
+      ${stage('figures')}
+      <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"${shows(`./start/orders/${id}.svg`,{about:'order/'+id})}><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
+    const cities3d=`<section class="wide" data-stage="cities"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
         <p>${t('Fly over four great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über vier große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
-      <ol>${startCities.map(([to,image,years,name,text])=>`<li><a href="${to}"><img src="./start/${image}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${spanText(years)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
-    const told=`<section class="wide cities3d stories"><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
+      ${stage()}
+      <ul class="shelf rows1 few">${cards(startCities.map(([to,image,years,name,text])=>[to,t(...name),spanText(years),`./start/${image}.webp`,shows(`./start/${image}-large.avif`,{text:t(...text)})]))}</ul></section>`
+    const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
         <p>${t('Sit back and be led through maps, battles, ships and cities. Stop wherever you like, look around and go on.','Lehnen Sie sich zurück und lassen Sie sich durch Karten, Schlachten, Schiffe und Städte führen. Halten Sie an, wo Sie möchten, sehen Sie sich um und gehen Sie weiter.')}</p></div></div>
-      <ol>${stories.map(({id,image,minutes,steps,name,text})=>`<li><a href="${links.story}?id=${id}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
+      ${stage()}
+      <ul class="shelf rows1 few">${cards(stories.map(({id,image,large=image,minutes,steps,name,text})=>[`${links.story}?id=${id}`,t(...name),t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`),`./${image}`,shows('./'+large,{text:t(...text)})]))}</ul></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
       <ul>${houseList()}</ul></section>`
@@ -255,7 +260,7 @@ export function createStart(go){
       <ol>${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img class="model" src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):years[0]<0?year(years[0]):years[0]}</small></a></li>`).join('')}</ol></section>`
     const [face,...row]=shownCastles,hall=id=>`${links.castles}?hall=${id}`
     const castles=`<section class="feature castles3d"><a class="cover" href="${face.link}"><img src="${face.picture}" alt="" loading="lazy"><span><strong>${t(...face.name)}</strong> ${t(...face.place)}, ${spanText(face.years)}</span></a>
-      <div class="about">${title({name:t('Castles to walk around','Burgen zum Umrunden'),to:links.castles})}
+      <div class="about">${title({name:t('Museum of castles and palaces','Museum der Burgen und Schlösser'),to:links.castles})}
         <p>${t(`${castles3d.length} castles and palaces rebuilt in 3D from surveys and plans, each a model on its table in the museum. Learn what gatehouse, moat and shield wall were for, and cut some of them open.`,`${castles3d.length} Burgen und Schlösser, in 3D nachgebaut nach Vermessungen und Plänen, jede ein Modell auf dem Tisch im Museum. Erfahren Sie, wozu Torhaus, Graben und Schildmauer dienten, und schneiden Sie einige auf.`)}</p>
         <a class="all" href="${links.castles}">${t('Enter the museum','Das Museum betreten')}</a><nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${hall('parts')}">${t('Parts of a castle','Teile einer Burg')}</a><a href="${hall('rhine')}">${t('On the Rhine','Am Rhein')}</a><a href="${hall('loire')}">${t('Châteaux of France','Schlösser Frankreichs')}</a><a href="${links.history}?area=ã">${t(`${counted.castles} castles on the map`,`${counted.castles} Burgen auf der Karte`)}</a></nav></div>
       <ul aria-label="${t('Castles','Burgen')}">${row.map(c=>`<li><a href="${c.link}"><img src="${c.picture}" alt="" loading="lazy"><strong>${t(...c.name)}</strong><small>${spanText(c.years)}</small></a></li>`).join('')}</ul></section>`
@@ -273,10 +278,14 @@ export function createStart(go){
         <nav aria-label="${t('More experiments','Mehr Experimente')}"><a href="${links.science}?field=atoms">${t('Experiments with atoms','Experimente mit Atomen')}</a></nav></div>
       <ol>${benches.map(({id,name,text})=>`<li><a href="${links.science}?bench=${id}"><img src="./science/labs/bench-${id}.webp" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const historian=id=>links.historians+'&historians='+id
-    const historians=`<section class="wide monks historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:links.rulers+'?wing=historians'})}
+    const historians=`<section class="wide monks historians" data-stage="historians"><div class="head"><div>${title({name:t('Greek and Roman historians','Griechische und römische Historiker'),to:links.rulers+'?wing=historians'})}
         <p>${t('49 writers from Hecataeus to Procopius: their lives and works, the journeys they made, and what they say about the events on the map.','49 Autoren von Hekataios bis Prokop: ihr Leben und ihre Werke, ihre Reisen und was sie über die Ereignisse auf der Karte sagen.')}</p></div>
         <nav aria-label="${t('Historians','Historiker')}">${[['journeys','Journeys','Reisen'],['references','Passages','Textstellen'],['time','Timeline','Zeitleiste']].map(([id,en,de])=>`<a href="${historian(id)}">${t(en,de)}</a>`).join('')}<a href="${links.historians}">${t('On the map','Auf der Karte')}</a></nav></div>
-      <ol>${startHistorians.map(([id,en,de,years,jahre])=>`<li><a href="${historian(id)}"><img${startBusts.includes(id)?` class="cutOut" src="./lineages/cut/historians/${id}.webp"`:` src="./art/people/${id}.webp"`} alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`).join('')}</ol></section>`
+      ${stage('figures')}
+      <ol>${startHistorians.map(([id,en,de,years,jahre])=>{
+        const bust=startBusts.includes(id),file=bust?`./lineages/cut/historians/${id}.webp`:`./art/people/${id}.webp`
+        return `<li><a href="${historian(id)}"${shows(file,{about:'historian/'+id})}><img${bust?' class="cutOut"':''} src="${file}" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`
+      }).join('')}</ol></section>`
     const warCard=([to,image,years,...name])=>`<li><a href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${years}</small></a></li>`
     const worldwars=`<section class="feature worldwars"><a class="cover" href="${links.worldwars}">${picture('worldwars')}<span>${t('Europe in September 1916 and November 1942','Europa im September 1916 und im November 1942')}</span></a>
       <div class="about">${title({name:t('The World Wars','Die Weltkriege'),to:links.worldwars})}
@@ -297,10 +306,11 @@ export function createStart(go){
       const {area,name,text,views,people}=lineage
       const to=id=>`${links.history}?area=${area}&lineage=${id}`
       const face=key=>{const [file,cut]=startFace(lineage,key);return `<img${cut?' class="cutOut"':''} src="./lineages/${file}.webp" alt="" loading="lazy">`}
-      return `<section class="wide monks rulers"><div class="head"><div>${title({name:t(...name),to:links.rulers+(area==='R'?'':'?wing=shoguns')})}
+      return `<section class="wide monks rulers" data-stage="${lineage.file}"><div class="head"><div>${title({name:t(...name),to:links.rulers+(area==='R'?'':'?wing=shoguns')})}
         <p>${t(...text)}</p></div>
         <nav aria-label="${t(...name)}">${views.map(([id,en,de])=>`<a href="${to(id)}">${t(en,de)}</a>`).join('')}<a href="${links.history}?area=${area}">${t('On the map','Auf der Karte')}</a></nav></div>
-      <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}">${face(key)}<strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
+      ${stage('figures')}
+      <ol>${people.map(([key,en,de,when,wann])=>`<li><a href="${to(key)}"${shows(startLarge(lineage,key),{about:lineage.file+'/'+key})}>${face(key)}<strong>${t(en,de||en)}</strong><small>${t(when,wann||when)}</small></a></li>`).join('')}</ol></section>`
     })
     // Sections of one subject share a place, each under a tab of its own: [name, colour, section]. Pictures behind a closed tab are not loaded.
     const tabbed=(id,name,all)=>{
@@ -326,6 +336,7 @@ export function createStart(go){
     painters.render()
     runEngines(q('.engines'))
     signFlight()
+    setStages()
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support Orbiseum','Orbiseum unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
@@ -347,10 +358,6 @@ export function createStart(go){
   fetch('./history/manifest.json',{cache:'no-cache'}).then(r=>r.json()).then(data=>{archive=data;render()}).catch(()=>{})
   const resting=()=>!el.open||document.hidden||still.matches
   setInterval(async()=>{
-    const next=(shown+1)%covers.length
-    if(!resting()&&await turn(q('.history .cover'),covers[next],true,2500))shown=next
-  },9000)
-  setInterval(async()=>{
     const next=(flight+1)%flights.length
     if(!resting()&&await turn(q('.moon .cover'),flights[next][0],false,1800)){flight=next;signFlight()}
   },6500)
@@ -363,6 +370,7 @@ export function createStart(go){
       document.getElementById(button.getAttribute('aria-controls')).hidden=button!==tab
     }
     reveal(tab)
+    setStages()
   }
   el.addEventListener('click',e=>{
     const tab=e.target.closest('[role=tab]')
