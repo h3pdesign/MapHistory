@@ -8,8 +8,8 @@ import {people} from './napoleonMuseum/people.js'
 import {works} from './napoleonMuseum/works.js'
 import {objects} from './napoleonMuseum/objects.js'
 import {modelled} from './napoleonMuseum/models.js'
-import {advance,places,retreat,steps,wings} from './napoleonMuseum/minard.js'
-import {until} from './napoleonMuseum/march.js'
+import {advance,cold,places,retreat,steps,wings} from './napoleonMuseum/minard.js'
+import {chart,until} from './napoleonMuseum/march.js'
 
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8'),open=path=>existsSync(new URL('../public/'+path,import.meta.url))
 const art=new Set(JSON.parse(read('../public/art/art.json')).works.map(w=>w.id))
@@ -48,6 +48,11 @@ test('pieces with a place on the map lead to an event',()=>{
     const event=new URLSearchParams(to.split('?')[1]).get('event')
     assert.ok([...events].some(e=>e.startsWith(event.split(' ')[0])&&e.includes(event.slice(5)))||read('./stories/napoleon.js').includes(event),event)
   }
+})
+test('the temperature falls on the chart as it falls on Minard’s sheet',()=>{
+  const drawn=[...chart().matchAll(/<circle class="cold" cx="[^"]+" cy="([^"]+)"/g)].map(m=>+m[1])
+  assert.equal(drawn.length,cold.length)
+  cold.forEach(([,r],i)=>cold.forEach(([,other],j)=>{if(r<other)assert.ok(drawn[i]>drawn[j])}))
 })
 test('the march on Moscow adds up as on Minard’s chart',()=>{
   // 340,000 in the middle and 82,000 on the left wing cross the Niemen, 4,000 and 6,000 come back.
