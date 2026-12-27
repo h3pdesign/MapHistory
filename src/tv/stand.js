@@ -8,6 +8,7 @@ import {buildEarlyPlane} from '../earlyPlaneModel.js'
 import {buildAirship} from '../airships.js'
 import {buildLand} from '../land/build.js'
 import {buildAir} from '../airModel.js'
+import {OAR} from '../oaredModel.js'
 import {flush} from './canvas.js'
 
 const native=globalThis.native
@@ -16,7 +17,7 @@ function woven({position:p,normal:n,uv:t,aColour:c,aKind:k}){
   const out=new Float32Array(p.count*12)
   for(let i=0,o=0;i<p.count;i++,o+=12){
     for(let j=0;j<3;j++){out[o+j]=p.array[i*3+j];out[o+3+j]=n.array[i*3+j];out[o+8+j]=c.array[i*3+j]}
-    out[o+6]=t.array[i*2];out[o+7]=t.array[i*2+1];out[o+11]=k.array[i]
+    out[o+6]=t.array[i*2];out[o+7]=t.array[i*2+1];out[o+11]=k.array[i]===OAR?WOOD:k.array[i]
   }
   return out
 }
@@ -110,7 +111,7 @@ function aircraft(made){
 }
 /** An aircraft on a brass rod over a wooden foot, as src/planeStage.js sets it. */
 function hangar({plane,early,airship,land,title,sub}){
-  const {length,span,belly,box,arms}=aircraft(land?buildAir(land,false):plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
+  const {length,span,belly,box,arms}=aircraft(land?buildAir(land,false):plane?buildPlane(plane,{sharp:.75}):early?buildEarlyPlane(early,{sharp:.75}):buildAirship(airship)),size=Math.max(span,length),floor=belly-size*.13,long=size*.34,deep=size*.19,high=size*.036,low=floor-high*1.31,kit=modelKit()
   kit.using({kind:WOOD,colour:tint('#4a2a18')},()=>{kit.box(0,floor-high,0,long,high,deep,{cut:high*.25});kit.box(0,low,0,long*1.07,high*.42,deep*1.13,{cut:high*.15})})
   kit.using({kind:METAL,colour:tint('#b98f38')},()=>{kit.spar([0,floor,0],[0,belly+.25,0],size*.0085,size*.0065,16);kit.spar([0,floor,0],[0,floor+size*.008,0],size*.028,size*.024,24)})
   give('stand',kit.made().mesh)

@@ -6,6 +6,13 @@ export const courbet=story('courbet',{
   work:'courbet-a-burial-at-ornans',outline,line:'#e6dcc4',
   artist:['Gustave Courbet','Gustave Courbet'],title:['A Burial at Ornans','Ein Begräbnis in Ornans'],
   parts:['ground','hills','grave','mourners','white','beadles','gravedigger','veteran','dog','cross'],primed:['#4a3a2a','#372a1e'],under:[[20,16,13],[44,34,25],[92,74,55],[176,152,120]],
+  details:{
+    0:['Oil on canvas, 3.15 by 6.68 metres, sewn from three lengths and a strip on top. It hangs in the Musée d’Orsay in Paris.','Öl auf Leinwand, 3,15 mal 6,68 Meter, aus drei Bahnen und einem Streifen oben genäht. Das Bild hängt im Musée d’Orsay in Paris.'],
+    1:['X-rays show that the train of people was first arranged in another way. Courbet moved the priest by 28 centimetres and added some mourners without any drawing.','Röntgenbilder zeigen, dass der Zug zuerst anders geordnet war. Courbet verschob den Priester um 28 Zentimeter und fügte Trauernde ohne Vorzeichnung hinzu.'],
+    3:['About fifty people stand here, men on one side and women on the other, as in church. The village had opened its new cemetery only in 1848.','Etwa fünfzig Menschen stehen hier, Männer und Frauen getrennt wie in der Kirche. Den neuen Friedhof hatte das Dorf erst 1848 eröffnet.'],
+    5:['The old man in blue wears the clothes of 1793. It is probably a greeting to Courbet’s grandfather, a man of the Revolution who had died in 1848.','Der alte Mann in Blau trägt die Kleider von 1793. Es ist wohl ein Gruß an Courbets Großvater, einen Mann der Revolution, der 1848 gestorben war.'],
+    7:['In 1984 the canvas got twelve new coats of varnish, which turned yellow. From 2024 the museum restored it before the eyes of the visitors.','1984 bekam das Bild zwölf neue Schichten Firnis, die gelb wurden. Ab 2024 restaurierte es das Museum vor den Augen der Besucher.']
+  },
   chapters:[
     ['1819','room','ground',[ornans,paris],
       ['A farmer’s son from the Jura','Ein Bauernsohn aus dem Jura'],

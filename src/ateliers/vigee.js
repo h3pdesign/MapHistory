@@ -6,6 +6,13 @@ export const vigee=story('vigee',{
   work:'vigee-marie-antoinette-with-a-rose',outline,line:'#4a382a',
   artist:['Élisabeth Vigée Le Brun','Élisabeth Vigée Le Brun'],title:['Marie Antoinette with a Rose','Marie Antoinette mit der Rose'],
   parts:['ground','sky','leaves','dress','lace','skin','hair','hat','roses'],primed:['#d9ccb6','#c6b69c'],under:[[50,38,28],[104,84,62],[160,136,106],[220,202,174]],
+  details:{
+    0:['Oil on canvas, a little over one metre high. This version hangs in the Palace of Versailles.','Öl auf Leinwand, gut einen Meter hoch. Diese Fassung hängt im Schloss Versailles.'],
+    1:['The dress was called chemise à la reine and soon everybody wore it. The more cotton Europe wanted, the more enslaved people had to pick it overseas.','Das Kleid hieß Chemise à la reine, und bald trugen es alle. Je mehr Baumwolle Europa wollte, desto mehr Versklavte mussten sie in Übersee pflücken.'],
+    3:['Around her neck lie two rows of pearls, a jewel of queens. In 2018 a pearl pendant of hers was sold in Geneva for 36 million dollars.','Um den Hals liegen zwei Reihen Perlen, ein Schmuck der Königinnen. 2018 wurde ein Perlenanhänger aus ihrem Besitz in Genf für 36 Millionen Dollar versteigert.'],
+    4:['The painter disliked powder and stiff hair. She asked her sitters to wear their hair loose and draped shawls round them. A whole fashion grew out of it.','Die Malerin mochte weder Puder noch steife Frisuren. Sie bat die Damen, das Haar offen zu tragen, und legte ihnen Tücher um. Daraus wurde eine Mode.'],
+    6:['On the same day as she, on 31 May 1783, Adélaïde Labille-Guiard was admitted. With that the four places the Academy allowed to women were full.','Am selben Tag, dem 31. Mai 1783, wurde auch Adélaïde Labille-Guiard aufgenommen. Damit waren die vier Plätze besetzt, die die Akademie Frauen zugestand.']
+  },
   chapters:[
     ['1755','room','ground',[paris],
       ['The painter’s daughter','Die Tochter des Malers'],
