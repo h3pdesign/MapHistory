@@ -1,4 +1,4 @@
-// Pictures of the aircraft models of src/earlyPlaneForms.js in public/aviation/planes, one for each.
+// Pictures of the aircraft models of src/earlyPlaneForms.js and the airliners of src/planes in public/aviation/planes, one for each.
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/early-plane-pictures.mjs         draws all, or only those named
 //   node scripts/early-plane-pictures.mjs cover   draws public/start/aviation.webp, many of them at one scale
@@ -6,10 +6,11 @@ import {createRequire} from 'node:module'
 import {mkdir,writeFile} from 'node:fs/promises'
 import {createServer} from 'vite'
 import {earlyPlaneForms} from '../src/earlyPlaneForms.js'
+import {liners} from '../src/planes/index.js'
 let load=createRequire(import.meta.url)
 try{load.resolve('playwright')}catch{load=createRequire('/')}
 const {chromium}=load('playwright')
-const folder=new URL('../public/aviation/planes/',import.meta.url),named=process.argv.slice(2),cover=named[0]==='cover',left=Object.keys(earlyPlaneForms).filter(id=>!named.length||named.includes(id)),total=cover?1:left.length
+const folder=new URL('../public/aviation/planes/',import.meta.url),named=process.argv.slice(2),cover=named[0]==='cover',left=Object.keys({...earlyPlaneForms,...liners}).filter(id=>!named.length||named.includes(id)),total=cover?1:left.length
 await mkdir(folder,{recursive:true})
 const server=await createServer({server:{port:5399},logLevel:'error',optimizeDeps:{include:['three']}});await server.listen()
 const browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})

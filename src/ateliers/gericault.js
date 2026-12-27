@@ -6,6 +6,13 @@ export const gericault=story('gericault',{
   work:'gericault-the-raft-of-the-medusa',outline,line:'#4a3826',
   artist:['Théodore Géricault','Théodore Géricault'],title:['The Raft of the Medusa','Das Floß der Medusa'],
   parts:['ground','sky','sea','raft','sail','signal','waving','father','dead'],primed:['#dccba2','#c4b084'],under:[[30,26,18],[74,62,40],[136,112,72],[206,180,130]],
+  details:{
+    0:['Oil on canvas, 4.91 by 7.16 metres. The people are larger than life. It hangs in the Louvre in Paris, in the red Salle Mollien.','Öl auf Leinwand, 4,91 mal 7,16 Meter. Die Menschen sind größer als in Wirklichkeit. Das Bild hängt im Louvre in Paris, im roten Mollien-Saal.'],
+    1:['The raft was some 20 metres long and 7 wide, and the men stood up to the waist in water. There were casks of wine, but hardly anything to eat.','Das Floß war etwa 20 Meter lang und 7 breit, und die Männer standen bis zur Hüfte im Wasser. Es gab Fässer mit Wein, aber kaum etwas zu essen.'],
+    2:['He tried other moments first: the mutiny, the hunger, the rescue. In the end he chose the one when a ship is in sight and does not see them yet.','Er versuchte zuerst andere Momente: die Meuterei, den Hunger, die Rettung. Am Ende wählte er den, in dem ein Schiff zu sehen ist, das sie noch nicht bemerkt.'],
+    3:['A pupil tells how he worked: in silence, on a small part at a time, with thick oil that dried fast. Each piece had to be finished by the evening.','Ein Schüler erzählt, wie er arbeitete: still, immer an einem kleinen Stück, mit dickem Öl, das schnell trocknete. Jedes Stück musste bis zum Abend fertig sein.'],
+    6:['The canvas darkens and cannot be saved from it. So in 1859 and 1860 two painters made a copy in full size. It is in the museum in Amiens.','Das Bild dunkelt nach, und dagegen hilft nichts. Darum malten zwei Künstler 1859 und 1860 eine Kopie in voller Größe. Sie ist im Museum von Amiens.']
+  },
   chapters:[
     ['1816','room','ground',[rochefort,arguin,senegal],
       ['A captain without a sea','Ein Kapitän ohne Meer'],

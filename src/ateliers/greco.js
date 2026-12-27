@@ -6,6 +6,13 @@ export const greco=story('greco',{
   work:'greco-view-of-toledo',outline,line:'#d9c49c',
   artist:['El Greco','El Greco'],title:['View of Toledo','Ansicht von Toledo'],
   parts:['ground','sky','hills','river','green','city'],primed:['#7c4531','#633524'],under:[[26,26,24],[60,64,52],[112,120,96],[196,202,186]],
+  details:{
+    0:['Oil on canvas, 121 by 109 centimetres. It hangs in the Metropolitan Museum in New York.','Öl auf Leinwand, 121 mal 109 Zentimeter. Das Bild hängt im Metropolitan Museum in New York.'],
+    2:['When he died, three landscapes stood in his house, two of them of Toledo. This one and a View and Plan of Toledo have survived.','Bei seinem Tod standen drei Landschaften in seinem Haus, zwei davon von Toledo. Erhalten sind diese und eine Ansicht mit Stadtplan.'],
+    4:['On the View and Plan he explains in writing why he moved a hospital: it hid the city gate and stood in the way. So he shifted buildings openly and with a reason.','Auf der Ansicht mit Stadtplan erklärt er schriftlich, warum er ein Hospital versetzte: Es verdeckte das Stadttor. Er verschob Gebäude also offen und mit Grund.'],
+    5:['The buildings on the cloud may be a monastery that Saint Ildefonsus once visited. Then the picture would show not only a city, but its holy history.','Die Gebäude auf der Wolke könnten ein Kloster sein, in das sich der heilige Ildefons zurückzog. Dann zeigte das Bild nicht nur eine Stadt, sondern ihre heilige Geschichte.'],
+    7:['Rilke saw the picture in Paris in 1908 and described it to Rodin in a letter: a storm tears itself open behind the city.','Rilke sah das Bild 1908 in Paris und beschrieb es Rodin in einem Brief: Hinter der Stadt reißt plötzlich ein Gewitter auf.']
+  },
   chapters:[
     ['1567','room','ground',[candia,venice,rome],
       ['The Greek','Der Grieche'],

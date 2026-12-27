@@ -6,6 +6,13 @@ export const david=story('david',{
   work:'david-napoleon-crossing-the-alps',outline,line:'#3c3026',
   artist:['Jacques-Louis David','Jacques-Louis David'],title:['Napoleon Crossing the Alps','Bonaparte beim Überqueren der Alpen'],
   parts:['ground','sky','rocks','horse','mane','cape','man'],primed:['#e8dec4','#d4c6a4'],under:[[40,36,32],[92,82,68],[152,136,112],[214,200,172]],
+  details:{
+    0:['Oil on canvas, about 2.60 by 2.21 metres. This first version hangs in the Château de Malmaison near Paris.','Öl auf Leinwand, etwa 2,60 mal 2,21 Meter. Diese erste Fassung hängt im Schloss Malmaison bei Paris.'],
+    1:['The army marched for days through snow and rested at the hospice on the pass. The monks served bread, cheese and wine. The bill was settled only much later.','Die Armee zog tagelang durch den Schnee und rastete im Hospiz auf dem Pass. Die Mönche reichten Brot, Käse und Wein. Bezahlt wurde die Rechnung erst viel später.'],
+    3:['Around 1850 Paul Delaroche painted the crossing as it was: a tired man in a grey coat on a mule, led by a guide. His picture is in the Louvre and in Liverpool.','Um 1850 malte Paul Delaroche den Übergang, wie er war: ein müder Mann im grauen Mantel auf einem Maultier, von einem Führer geleitet. Das Bild gibt es im Louvre und in Liverpool.'],
+    5:['In the five versions the cloak changes from yellow to red and the horse from piebald to white and brown. The harness is different each time as well.','In den fünf Fassungen wechselt der Umhang von Gelb zu Rot und das Pferd von Schecke zu Weiß und Braun. Auch das Zaumzeug ist jedes Mal anders.'],
+    7:['The version now in Berlin hung in Saint-Cloud. In 1814 Prussian soldiers under Blücher took it, and he gave it to his king.','Die Fassung in Berlin hing einst in Saint-Cloud. 1814 nahmen sie preußische Soldaten unter Blücher mit, und er schenkte sie seinem König.']
+  },
   chapters:[
     ['1794','room','ground',[paris],
       ['From the guillotine to Bonaparte','Von der Guillotine zu Bonaparte'],

@@ -6,6 +6,13 @@ export const botticelli=story('botticelli',{
   work:'botticelli-primavera',outline,line:'#2e2a24',
   artist:['Sandro Botticelli','Sandro Botticelli'],title:['Primavera','Primavera'],
   parts:['ground','meadow','trees','zephyr','mercury','graces','flora','chloris','venus','cupid'],primed:['#e6dcc2','#cfc2a0'],under:[[26,30,24],[66,70,50],[134,120,86],[214,196,156]],
+  details:{
+    0:['Tempera with some oil on boards of poplar, 2.07 by 3.19 metres. The figures are almost life-size. It hangs in the Uffizi in Florence.','Tempera mit etwas Öl auf Pappelbrettern, 2,07 mal 3,19 Meter. Die Figuren sind fast lebensgroß. Das Bild hängt in den Uffizien in Florenz.'],
+    1:['In the house in Via Larga it hung above a lettuccio, a wooden seat with a high back. So one looked up at it, and the meadow lay at the height of the eyes.','Im Haus an der Via Larga hing es über einem Lettuccio, einer Holzbank mit hoher Lehne. Man sah also zu ihm auf, und die Wiese lag in Augenhöhe.'],
+    2:['The botanist Guido Moggi counted them in 1984: about 500 plants in all, among them 55 daisies and 46 violets. The orange trees carry flowers and fruit at once.','Der Botaniker Guido Moggi zählte 1984 nach: insgesamt etwa 500 Pflanzen, darunter 55 Gänseblümchen und 46 Veilchen. Die Orangenbäume tragen zugleich Blüten und Früchte.'],
+    4:['One reads the picture from right to left: wind, bloom, love, dance, clear sky. Some see in it the months of spring, from March with its storms to May with Mercury.','Man liest das Bild von rechts nach links: Wind, Blüte, Liebe, Tanz, klarer Himmel. Manche sehen darin die Frühlingsmonate, vom stürmischen März bis zum Mai mit Merkur.'],
+    7:['Part of the dark green was once lighter, for the green pigment has browned with age. The name Primavera was never Botticelli’s own.','Ein Teil des dunklen Grüns war früher heller, denn das grüne Pigment ist mit der Zeit braun geworden. Der Name Primavera stammt nicht von Botticelli.']
+  },
   chapters:[
     ['c. 1445','room','ground',[florence],
       ['A tanner’s son','Der Sohn eines Gerbers'],
@@ -16,8 +23,8 @@ export const botticelli=story('botticelli',{
       ['The picture hangs in the town house of Lorenzo di Pierfrancesco de’ Medici, a cousin of Lorenzo the Magnificent. Perhaps it was made for his wedding in 1482. No document tells us for sure.','Das Bild hängt im Stadthaus von Lorenzo di Pierfrancesco de’ Medici, einem Vetter Lorenzos des Prächtigen. Vielleicht entstand es zu seiner Hochzeit 1482. Kein Dokument sagt es sicher.'],
       ['Nine figures in a row, drawn as if they were dancing.','Neun Figuren in einer Reihe, gezeichnet wie im Tanz.'],['black']],
     ['c. 1480',[.5,.4,1.1],'garden',[florence],
-      ['A meadow of 138 plants','Eine Wiese mit 138 Pflanzen'],
-      ['Botanists have named at least 138 kinds of plants in the grass and the trees. Most flower around Florence in spring. The oranges stand for the Medici family.','Botaniker haben im Gras und an den Bäumen mindestens 138 Pflanzenarten bestimmt. Die meisten blühen im Frühling rund um Florenz. Die Orangen stehen für die Familie Medici.'],
+      ['A meadow of 138 flowers','Eine Wiese mit 138 Blumen'],
+      ['Botanists could name 138 of the flowering plants, of 28 kinds. Most flower around Florence in spring. The oranges stand for the Medici family.','Botaniker konnten 138 der blühenden Pflanzen bestimmen, aus 28 Arten. Die meisten blühen im Frühling rund um Florenz. Die Orangen stehen für die Familie Medici.'],
       ['The dark wood comes first. Flowers and fruit are set on it one by one.','Zuerst kommt der dunkle Wald. Blumen und Früchte werden einzeln daraufgesetzt.'],['malachite','black','tin']],
     ['c. 1480',[.74,.52,.8],'spring',[florence],
       ['The wind and the nymph','Der Wind und die Nymphe'],

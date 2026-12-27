@@ -6,6 +6,13 @@ export const leonardo=story('leonardo',{
   work:'leonardo-mona-lisa',outline,line:'#3a2c20',
   artist:['Leonardo da Vinci','Leonardo da Vinci'],title:['Mona Lisa','Mona Lisa'],
   parts:['ground','land','dress','skin','hair','hands'],primed:['#ece4d2','#ddd2ba'],under:[[44,33,22],[98,74,48],[158,128,88],[214,190,150]],
+  details:{
+    0:['Oil on one thin board of poplar, about 77 by 53 centimetres. It hangs in the Louvre in the Salle des États, behind armoured glass.','Öl auf einem einzigen dünnen Pappelbrett, etwa 77 mal 53 Zentimeter. Es hängt im Louvre im Ständesaal hinter Panzerglas.'],
+    2:['All four edges still have a ridge where the paint ended against the first frame. So nothing was ever cut off, although the two columns at the sides are hardly to be seen.','An allen vier Rändern blieb ein kleiner Wulst, wo die Farbe am ersten Rahmen endete. Es wurde also nie etwas abgeschnitten, obwohl die zwei Säulen am Rand kaum zu sehen sind.'],
+    4:['The board has bent a little and has an old crack of 11 centimetres, which starts at the top. Two wooden pieces were set in from behind to hold it.','Das Brett hat sich leicht gewölbt und oben einen alten Riss von 11 Zentimetern. Zwei eingesetzte Hölzer halten ihn von hinten.'],
+    5:['In 2023 chemists found a rare lead compound in a tiny speck of the ground. Leonardo seems to have cooked his oil with lead oxide, so that thick layers would dry.','2023 fanden Chemiker in einem winzigen Splitter der Grundierung eine seltene Bleiverbindung. Leonardo kochte sein Öl wohl mit Bleioxid, damit dicke Schichten trocknen.'],
+    7:['In 1956 a man threw a stone at her. A small spot by the left elbow was hurt and repaired. The glass has protected her ever since.','1956 warf ein Mann einen Stein nach ihr. Eine kleine Stelle am linken Ellbogen wurde beschädigt und ausgebessert. Seitdem schützt sie das Glas.']
+  },
   chapters:[
     ['1452','room','ground',[vinci,florence,milan],
       ['A notary’s son from Vinci','Der Sohn eines Notars aus Vinci'],

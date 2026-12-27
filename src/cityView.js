@@ -8,7 +8,7 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {fieldsOf,readTown} from './cityTown.js'
-import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,random,tree,wall} from './cityModel.js'
+import {Mesh,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,random,rider,tree,wall} from './cityModel.js'
 import './cityView.css'
 import {fetch} from './files.js'
 
@@ -86,14 +86,29 @@ function risingShadow(clock){
   return m
 }
 // Walls, windows, arches and tiles are drawn by the graphics card from the numbers of `pattern`: across, up, and the kind.
+// Water mirrors the sky the more, the flatter the look on it, and the sun on its waves. `side` is its normal, seen from the camera.
+const mirror=`
+  vec3 mirror(vec3 ink,vec2 p,vec3 eye,float wet){
+    float calm=clamp(1.4-.5*max(fwidth(p.x),fwidth(p.y)),0.,1.);
+    vec2 tilt=vec2(sin(p.x*.7+sin(p.y*.31)*1.7)+sin(p.y*1.1+p.x*.4),sin(p.y*.8+sin(p.x*.27)*1.9)+sin(p.x*1.3-p.y*.5))*.03*calm;
+    vec3 side=normalize((viewMatrix*vec4(tilt.x,1.,tilt.y,0.)).xyz),sun=(viewMatrix*vec4(-.6026,.6609,.4471,0.)).xyz;
+    float flat_=pow(1.-clamp(dot(side,eye),0.,1.),4.),glint=pow(max(dot(side,normalize(sun+eye)),0.),160.);
+    return mix(ink,mix(ink,vec3(.55,.68,.76),.06+.8*flat_)+vec3(1.,.9,.7)*glint*.5*calm,wet);
+  }
+`
 function material(options,clock){
   const m=new T.MeshLambertMaterial({vertexColors:true,...options})
   m.onBeforeCompile=shader=>{
     shader.vertexShader='attribute vec3 pattern;varying vec3 vPattern;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvPattern=pattern;')
     if(clock)rises(shader,clock)
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','if(int(floor(vPattern.z+.001))==17)outgoingLight=mirror(outgoingLight,vPattern.xy,normalize(vViewPosition),1.);\n#include <opaque_fragment>').replace('void main()',mirror+'void main()')
     shader.fragmentShader=`varying vec3 vPattern;
       float arch(vec2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(vec2(p.x,p.y-spring))-half_;}
       float chance(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      // How far a point lies outside a pointed arch: two circles whose middles are the feet of the arch.
+      float ogive(vec2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(vec2(abs(p.x)+half_,p.y-spring))-2.*half_;}
+      // A standing figure of the height 1, seen from the front.
+      float person(vec2 p){return max(step(p.y,.8)*step(0.,p.y)*step(abs(p.x),.2-.09*abs(p.y-.62)),step(length(p-vec2(0.,.89)),.1));}
       `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
       {
         int kind=int(floor(vPattern.z+.001));
@@ -106,11 +121,14 @@ function material(options,clock){
         float up=step(0.,p.y),k=1.,edge=max(soft.x,soft.y);
         vec3 paint=diffuseColor.rgb;
         #define WITHIN(at_,half_) (1.-smoothstep((half_)-soft.x,(half_)+soft.x,abs(at_)))
+        // Walls get darker where they meet the ground.
+        float base_=mix(.8,1.,clamp(p.y*2.2,0.,1.));
         #define BAND(at_,from_,to_) (smoothstep((from_)-wide.y,(from_)+wide.y,at_)*(1.-smoothstep((to_)-wide.y,(to_)+wide.y,at_)))
         if(kind==1){
-          float hole=WITHIN(c.x,.15)*BAND(c.y,.32,.72),trim=WITHIN(c.x,.21)*BAND(c.y,.27,.78);
-          k=mix(.92,1.+.1*trim-.7*hole-.12*BAND(c.y,.93,.98),far*up);
-        }else if(kind==2||kind==4||kind==7||kind==14){
+          // The side and the sill of an opening catch the light, its depth stays dark.
+          float hole=WITHIN(c.x,.15)*BAND(c.y,.32,.72),deep=WITHIN(c.x-.03,.15)*BAND(c.y-.04,.32,.72),trim=WITHIN(c.x,.21)*BAND(c.y,.27,.78);
+          k=mix(.92,(1.+.1*trim+.08*trim*step(c.y,.32))*(1.-hole*(.34+.42*deep))-.12*BAND(c.y,.93,.98),far*up)*base_;
+        }else if(kind==2||kind==4||kind==7||kind==14||kind==18){
           float half_=min(kind==4?.36:kind==14?.34:.31,tall*.4),top=tall*(kind==4?.92:kind==14?.86:.8);
           float d=arch(q,half_,top-half_);
           if(kind==4){if(d<0.)discard;k=1.-.14*far*(1.-smoothstep(.0,.05,d-.02));}
@@ -123,8 +141,10 @@ function material(options,clock){
               k=mix(.84,1.+.08*ring_-(.62-.3*bar)*hole-.1*BAND(c.y,.94,.985)*up,far);
             }else{
               // Inside an arch it gets darker towards the top.
-              k=mix(.76,1.+.1*ring_-(.56+.2*c.y)*hole-.14*BAND(c.y,.93,.98)*up,far);
-              if(kind==7){
+              float reveal=hole*step(q.x,0.)*step(-.055,d);
+              k=mix(.76,1.+.1*ring_-(.56+.2*c.y)*hole+.3*reveal-.14*BAND(c.y,.93,.98)*up,far)*base_;
+              if(kind==18){vec2 g=vec2(q.x,q.y-tall*.12)/(tall*.44);k=mix(k,.92-.22*step(.02,g.x),max(person(g),step(abs(q.x),.1)*step(q.y,tall*.12))*hole*far);}
+              if(kind==7||kind==18){
                 float post=1.-WITHIN(c.x,.415),line=1.-WITHIN(c.x,.4);
                 k=mix(.8,k+up*(.13*post*step(c.y,.86)-.16*(line-post)*step(c.y,.86)+.08*step(.86,c.y)-.16*BAND(c.y,.85,.872)),far);
               }
@@ -133,11 +153,19 @@ function material(options,clock){
         }else if(kind==3){
           vec2 g=vec2(p.x/.95,p.y/1.25),slab=floor(g);
           float roll=abs(fract(g.x)-.5),near_=clamp(1.6-2.2*max(wide.x,wide.y),0.,1.);
-          k=mix(.97,(.84+.22*smoothstep(.12,.5,roll))*(.93+.14*chance(slab))*(1.-.13*step(.88,fract(g.y))),near_)*(.95+.1*chance(floor(p/vec2(9.,5.))));
+          if(paint.b>paint.r){
+            // Slates: small, flat, every row shifted by half of one.
+            vec2 t=vec2(p.x/.5,p.y/.36);t.x+=.5*step(.5,fract(floor(t.y)*.5));
+            float fine=clamp(1.5-1.1*max(wide.x/.5,wide.y/.36),0.,1.);
+            k=mix(.97,(.9+.2*chance(floor(t)))*(1.-.2*max(step(.86,fract(t.y)),step(.92,fract(t.x)))),fine)*(.93+.14*chance(floor(p/vec2(5.,3.))));
+          }else k=mix(.97,(.84+.22*smoothstep(.12,.5,roll))*(.93+.14*chance(slab))*(1.-.13*step(.88,fract(g.y))),near_)*(.95+.1*chance(floor(p/vec2(9.,5.))));
         }else if(kind==5){
           float near_=clamp(1.6-2.2*wide.y,0.,1.);
           k=mix(.9,.8+.24*step(.45,fract(p.y*.55)),near_)*(1.-.12*step(.48,abs(fract(p.y/11.)-.5)));
           k=mix(k,1.06,step(p.x,.8)*step(.3,near_)*.7);
+          // Doors to the stairs below the seats.
+          vec2 g=vec2(abs(p.x-3.),abs(fract(p.y/11.)*11.-6.5));
+          k*=1.-.6*step(g.x,.75)*step(g.y,1.1)*near_;k*=1.+.12*step(g.x,1.05)*step(.75,g.x)*step(g.y,1.4)*near_;
         }else if(kind==6){
           float gap=WITHIN(c.x,.27)*step(c.y,.86);
           k=mix(.62,1.-.68*gap,far);
@@ -172,8 +200,90 @@ function material(options,clock){
           near_=mix(near_,paint*vec3(.62,.4,.32),shop*step(c.y,.3)*.75);
           near_=mix(near_,mix(paint*.16,wood*1.3,step(luck,.3)),shop*open_);near_=mix(near_,wood*1.7,shop*lintel);
           near_=mix(near_,paint*.2,upper*hole);near_=mix(near_,wood*1.6,upper*shut);
-          near_*=1.-.13*BAND(c.y,.95,1.1)*up;
+          near_*=(1.-.13*BAND(c.y,.95,1.1)*up)*base_;
+          // The left side of an opening lies in the light.
+          near_=mix(near_,paint*.62,upper*hole*step(c.x,-.1));
           paint=mix(paint*.88,near_,far);
+        }else if(kind==17){
+          // Small waves.
+          float wave=sin(p.x*.9+sin(p.y*.37)*2.)*sin(p.y*1.3+sin(p.x*.21)*2.);
+          k=1.+.1*wave*clamp(1.5-wide.x,0.,1.)+.05*sin(p.x*.06+sin(p.y*.045)*2.);
+        }else if(kind==19){
+          // Reliefs in a gable. tall says how many figures stand on each side of the middle.
+          float room=1.-abs(cell.x+.5)/(tall*2.),luck=chance(vec2(cell.x,3.));
+          vec2 g=vec2(c.x*(1.-.3*luck)+(luck-.5)*.12,p.y/max(.12,room*.86));g.x/=max(.3,room*3.);
+          float figure=person(vec2(g.x*1.2,g.y)),shade=person(vec2(g.x*1.2-.09,g.y-.02));
+          k=mix(.9,mix(.76-.2*shade*(1.-figure),1.12-.16*step(.05,g.x),figure*step(.14,room)),clamp(1.6-2.*wide.x,0.,1.));
+        }else if(kind==20){
+          // Doric beams in their colours: grooved blocks in blue, between them figures on red.
+          float near_=clamp(1.6-3.*wide.x,0.,1.),band=BAND(c.y,.47,.87),block_=1.-step(.38,fract(p.x)),groove=step(.72,abs(sin(fract(p.x)*24.8)));
+          vec2 g=vec2((fract(p.x)-.69)*1.9,(c.y-.48)/.36);
+          vec3 blue=vec3(.1,.17,.33),red=vec3(.42,.13,.08),field=mix(red,paint*1.05,person(g));
+          paint=mix(paint*.86,mix(paint*(1.-.16*BAND(c.y,.41,.46)-.2*BAND(c.y,.87,.9)),mix(field,blue*(1.-.45*groove),block_),band),near_);
+          paint=mix(paint,red,near_*BAND(c.y,.425,.45)*.8);
+        }else if(kind==21||kind==25){
+          // Tall windows with small panes. 21: in frames of stone, on walls of brick with chains of stone. 25: houses, with shutters and shops.
+          bool home=kind==25;
+          float luck=chance(cell),shop=home?step(p.y,1.)*up:0.,half_=home?.18:.17,low=home?.24:.14,high=home?.8:.8;
+          vec3 stone=vec3(.69,.6,.42),wall_=paint*(1.-.05*chance(cell+7.));
+          if(!home&&paint.r>paint.b*3.){wall_=mix(wall_*(.93+.14*chance(floor(vec2(p.x*9.,p.y*26.)))),stone,step(.4+.035*step(.5,fract(p.y*5.)),abs(c.x)));wall_=mix(wall_,stone,BAND(c.y,.9,1.1));}
+          float frame_=WITHIN(c.x,half_+.055)*BAND(c.y,low-.05,high+.07),hole=WITHIN(c.x,half_)*BAND(c.y,low,high);
+          float bar=max(step(abs(c.x),.016),max(step(.9,fract((c.x+half_)/half_*2.)),step(.88,fract((c.y-low)/(high-low)*(home?4.:5.)))));
+          // Panes and bars show only from close up. From further away a window is one dark tone.
+          float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
+          vec3 glass=mix(vec3(.06,.068,.072),mix(vec3(.035,.045,.055),vec3(.16,.2,.23),step(.6,chance(floor(vec2(c.x/half_*2.,c.y*6.))+cell*9.))*.5),pane);
+          vec3 near_=mix(wall_,home?wall_*1.12:stone*1.08,frame_);
+          near_*=1.-.22*WITHIN(c.x,half_+.075)*BAND(c.y,high+.07,high+.1);
+          near_=mix(near_,mix(glass,home?vec3(.5,.46,.38):vec3(.56,.52,.42),mix(.2,bar,pane)),hole);
+          near_=mix(near_,near_*.45,hole*BAND(c.y,high-.05,high+.02));
+          if(home){
+            vec3 wood=luck<.35?vec3(.16,.08,.04):luck<.6?vec3(.1,.15,.1):luck<.8?vec3(.13,.17,.2):vec3(.3,.12,.07);
+            float shut=WITHIN(abs(c.x)-half_-.075,.07)*BAND(c.y,low,high)*step(.45,luck)*step(1.,p.y);
+            near_=mix(near_,wood*(1.4-.4*step(.5,fract(c.y*22.))),shut);
+            // At street level a door or the open front of a shop below its sign.
+            float open_=WITHIN(c.x,luck<.5?.2:.38)*BAND(c.y,-1.,.68),sign_=WITHIN(c.x,.42)*BAND(c.y,.7,.82)*step(.5,luck);
+            near_=mix(near_,mix(wall_,luck<.5?wood*1.5*(1.-.3*step(.9,fract(c.x*10.))):mix(vec3(.045,.03,.02),wood*2.2,step(c.y,.2)),open_),shop);
+            near_=mix(near_,wood*2.6,sign_*shop);
+          }else near_*=1.-.09*step(.9,fract(p.y*6.))*step(p.y,1.)*(1.-frame_);
+          near_*=(1.+.07*BAND(c.y,.94,1.1)-.2*BAND(c.y,.9,.935)*up)*base_;
+          paint=mix(paint*(home?.88:.84),near_,far);
+        }else if(kind==22||kind==26){
+          float half_=min(kind==26?.46:.35,tall*.4),top=tall*(kind==26?.97:.9),spring=max(top-1.732*half_,tall*.12),d=ogive(q,half_,spring);
+          float hole=(1.-smoothstep(-edge,edge,d))*step(kind==26?0.:tall*.1,q.y)*up;
+          if(kind==22){
+            // Pointed windows: two lights and a round one above them.
+            float a=ogive(vec2(abs(q.x)-half_*.5,q.y),half_*.4,spring-half_*.12),ring_=length(vec2(q.x,q.y-spring-half_*.72))-half_*.3;
+            float open_=(1.-smoothstep(-edge,edge,min(a,ring_)))*step(tall*.13,q.y)*up;
+            // Stained glass is dark from outside.
+            vec3 glass=mix(vec3(.03,.04,.06),vec3(.06,.04,.045),step(.66,chance(floor(q*14.)+cell)))*(1.+.9*chance(floor(q*14.)));
+            // The high openings of a belfry have slats and no glass.
+            glass=mix(glass,vec3(.05,.045,.04)*(.5+step(.45,fract(q.y*9.))),step(2.6,tall));
+            float moulding=(1.-smoothstep(-edge,edge,d-.075))-(1.-smoothstep(-edge,edge,d-.035));
+            vec3 near_=paint*(1.+.05*hole-.28*moulding-.2*(hole-open_)*step(.02,a)-.15*BAND(c.y,.95,.985)*up);
+            paint=mix(paint*.78,mix(near_*base_,glass,open_),far);
+          }else{
+            // A portal: rows of figures around a relief of the last judgement, and doors of wood below it.
+            float inner=half_*.62,e=ogive(q,inner,spring),rows=fract((d+half_)*18.),lintel=spring*.98;
+            float relief_=person(vec2(fract(q.x*16.)-.5,fract((q.y-lintel)*7.)));
+            vec3 near_=paint*(.62+.4*step(.45,rows))*(1.-.3*step(.6,fract(q.y*9.+q.x*3.)));
+            near_=mix(near_,paint*(.66+.4*relief_),step(e,0.)*step(lintel,q.y));
+            near_=mix(near_,vec3(.2,.07,.035)*(1.-.4*step(.88,fract(abs(q.x)/inner*4.))),step(abs(q.x),inner)*step(q.y,lintel)*step(.02,abs(q.x)));
+            paint=mix(paint,mix(paint,near_,hole),far);
+          }
+        }else if(kind==23){
+          // A rose window: twelve petals within, twenty-four around them.
+          vec2 v=(p-.5)*2.;float r=length(v);
+          if(r>1.)discard;
+          float n=r>.56?24.:12.,s=abs(fract(atan(v.y,v.x)/6.28319*n)-.5)*2.,bar=(1.-s)*r*3.1416/n;
+          float open_=step(.03,bar)*step(.045,abs(r-.56))*step(.05,abs(r-.17))*step(r,.88-.05*s*s);
+          vec3 glass=mix(vec3(.035,.045,.085),vec3(.085,.04,.05),step(.5,fract(floor(atan(v.y,v.x)/6.28319*n)*.5)))*(.7+.7*chance(floor(v*18.)));
+          float near_=clamp(1.7-30.*wide.x,0.,1.);
+          paint=mix(paint*mix(1.,.6,step(r,.9)),mix(paint*(1.+.08*step(.92,r)),glass,open_),near_);
+        }else if(kind==24){
+          // Leaves in tufts.
+          vec2 g=p+.3*sin(p.yx*3.1),h=p*1.7+.4*sin(p.yx*2.3+1.);
+          float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
+          k=mix(.96,.66+.36*tuft+.3*leaf,near_);
         }
         diffuseColor.rgb=paint*k;
       }`)
@@ -186,6 +296,8 @@ function ground_(map,close,patch,gardens){
   const m=new T.MeshLambertMaterial({map})
   m.onBeforeCompile=shader=>{
     shader.uniforms.closeMap={value:close};shader.uniforms.patch_={value:patch}
+    // What is painted bluer than red is water.
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=mirror(outgoingLight,vGround,normalize(vViewPosition),smoothstep(.015,.05,diffuseColor.b-diffuseColor.r));\n#include <opaque_fragment>').replace('void main()',mirror+'void main()')
     if(gardens){fieldsOf(shader,gardens);return}
     shader.vertexShader='varying vec2 vGround;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvGround=position.xz;')
     shader.fragmentShader=`varying vec2 vGround;uniform sampler2D closeMap;uniform vec4 patch_;
@@ -409,13 +521,22 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const meadow=town&&gardenSheet()
   // Painted ground lies on the fields with its own transparency.
   if(town)for(const sheet of [texture,closeTexture])Object.assign(sheet,{colorSpace:T.NoColorSpace,premultiplyAlpha:true})
-  const floor=new T.Mesh(shape,ground_(texture,closeTexture,patch,meadow&&{map:meadow.texture,x1,z1}));floor.receiveShadow=true
+  const earth=ground_(texture,closeTexture,patch,meadow&&{map:meadow.texture,x1,z1}),floor=new T.Group()
+  // In 36 parts that share their corners, so that those outside the view are skipped.
+  const tiles=[],{array:faces}=shape.index
+  for(let b=0;b<6;b++)for(let a=0;a<6;a++){
+    const list=[],[i0,i1]=[a,a+1].map(q=>Math.round(q*(nx-1)/6)),[j0,j1]=[b,b+1].map(q=>Math.round(q*(ny-1)/6)),part=new T.BufferGeometry()
+    for(let j=j0;j<j1;j++)for(let i=i0*6,row=j*(nx-1)*6;i<i1*6;i++)list.push(faces[row+i])
+    part.attributes=shape.attributes;part.setIndex(list)
+    const mesh=new T.Mesh(part,earth);mesh.castShadow=mesh.receiveShadow=true
+    floor.add(mesh);tiles.push(part)
+  }
   const beyond=new T.Mesh(new T.RingGeometry(1,60000,48).rotateX(-Math.PI/2),new T.MeshLambertMaterial({color:land.far?air:country}));beyond.position.y=land.far?-3:2
   const stone=material({side:T.DoubleSide}),plaster=material({})
   // What was built since the last year rises out of the ground, houses too.
   const clock={now:{value:1e9},spread:{value:1}},rising=material({side:T.DoubleSide},clock),sprouting=material({},clock),shadow=risingShadow(clock),fresh=new T.Mesh(new T.BufferGeometry(),rising),freshPosts=new T.Mesh(new T.BufferGeometry(),rising)
   const monuments=new T.Mesh(new T.BufferGeometry(),stone),posts=new T.Mesh(new T.BufferGeometry(),stone),quarters=new T.Group()
-  for(const mesh of [monuments,posts,floor,fresh,freshPosts])mesh.castShadow=true
+  for(const mesh of [monuments,posts,fresh,freshPosts])mesh.castShadow=true
   fresh.customDepthMaterial=freshPosts.customDepthMaterial=shadow
   monuments.receiveShadow=posts.receiveShadow=fresh.receiveShadow=freshPosts.receiveShadow=true
   world.add(floor,beyond,monuments,posts,fresh,freshPosts,quarters)
@@ -625,13 +746,14 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       }else if(item.kind==='q'){
         const h=city.arcades?.[item.name[0]]||(!item.name[0]&&city.arcades?.['Aqua Claudia'])
         if(h){item.model={kind:'arcade',height:h};part(item,list=>{for(const way of item.ways)aqueduct(list,way,h,land.at)})}
-      }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2)+2;if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
+      }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2,city.refuges?.test(item.name[0]))+2;const ruler=city.riders?.[item.name[0]];if(ruler?.[0]<=y0){const [,lon,lat,tall,turn]=ruler,[x,z]=place(lon,lat),a=turn*Math.PI/180;rider(list,{x,z,ux:-Math.cos(a),uz:-Math.sin(a)},item.top-2,tall,land.at(x,z)-3)}if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
     }
 
     /* Houses, first as a map of what is free. */
     const {kind:style,share,tall:high}=city.houses(y0),[cx,cz]=heart
     let list=[],bounds,free_
-    if(town)list=town.houses.filter(h=>h.first<=y0&&h.last>=y0)
+    const kept=clear().map(c=>c[3])
+    if(town)list=town.houses.filter(h=>h.first<=y0&&h.last>=y0&&!kept.some(ring=>inside(ring,h.x,h.z)))
     else{
     const f=1/fine
     pen.globalCompositeOperation='source-over';pen.fillStyle='#000';pen.fillRect(0,0,plot.width,plot.height)
@@ -720,7 +842,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       const x=position.getX(i),z=position.getZ(i),edge=Math.min(1,Math.min(x1-Math.abs(x),z1-Math.abs(z))/600)
       position.setY(i,land.far?land.heights[i]:2.1+(land.heights[i]-2.1)*(edge*edge*(3-2*edge)))
     }
-    position.needsUpdate=true;shape.computeVertexNormals();shape.computeBoundingSphere()
+    position.needsUpdate=true;shape.computeVertexNormals();for(const tile of tiles)boundsOf(tile)
     standing=now;settled=town_
     meadow?.draw(list)
     draw(paint,sheet.width/(2*x1),now,town_);texture.needsUpdate=true;sharpen(true)
@@ -731,6 +853,12 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     performance.measure('city',{start:began})
   }
 
+  // The sphere around the corners that a part of the ground uses, not around all of them.
+  function boundsOf(tile){
+    const box=new T.Box3(),{position}=tile.attributes
+    for(const i of tile.index.array)box.expandByPoint(v.fromBufferAttribute(position,i))
+    tile.boundingSphere=box.getBoundingSphere(tile.boundingSphere||new T.Sphere())
+  }
   // Bridges as single lines: the longest over each arm of the river.
   function spans(ways){
     const long=way=>Math.hypot(way[0][0]-way.at(-1)[0],way[0][1]-way.at(-1)[1]),out=[]
@@ -1014,10 +1142,10 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     },
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
-      controls.dispose();texture.dispose();closeTexture.dispose();shape.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
+      controls.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()
       clearTown()
       dropOld()
-      for(const m of [stone,rising,sprouting,shadow,plaster,floor.material,beyond.material])m.dispose()
+      for(const m of [stone,rising,sprouting,shadow,plaster,earth,beyond.material])m.dispose()
       sun.shadow.map?.dispose();renderer.dispose();renderer.forceContextLoss()
       sheet.width=close.width=plot.width=0
     }}

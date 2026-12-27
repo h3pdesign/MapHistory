@@ -26,7 +26,7 @@ const number=n=>n.toLocaleString(language==='de'?'de':'en')
 const groups={
   ships:[['Ships','Schiffe'],'#ships'],
   detail:[['Ships cut open, in full detail','Aufgeschnittene Schiffe in allen Einzelheiten'],'#ships'],
-  tanks:[['Tanks of the World Wars','Panzer der Weltkriege'],'#ships?type=tank'],
+  tanks:[['Tanks and armoured cars','Panzer und Spähwagen'],'#ships?type=tank'],
   cannons:[['Artillery','Geschütze'],'#ships?type=cannon'],
   ancient:[['Soldiers of Greece and Rome','Soldaten Griechenlands und Roms'],'#ships?part=units'],
   units:[['Soldiers from 1756 to 1945','Soldaten von 1756 bis 1945'],'#ships?part=units'],

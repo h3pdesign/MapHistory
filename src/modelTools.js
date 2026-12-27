@@ -1,0 +1,63 @@
+import {createElement,Cog,Flame,Sailboat,Volume2,VolumeX} from 'lucide'
+import {language} from './i18n.js'
+import {gunSound} from './gunSound.js'
+import {driveText} from './motors.js'
+import './modelTools.css'
+
+const say=(en,de)=>language==='de'?de:en
+const button=(name,action,...parts)=>{const b=document.createElement('button');b.type='button';b.className=name;b.onclick=action;b.append(...parts);return b}
+const word=text=>Object.assign(document.createElement('span'),{textContent:text})
+/**
+ * The buttons on the stage of a model: its engine or sails, its guns and the sound of both. id keeps the sound of vehicles of one type apart,
+ * drive comes from src/motors.js. Gives nothing for a model that neither moves nor fires.
+ */
+export function modelTools(model,{id,drive,guns=false}){
+  guns&&=model.armed
+  if(!drive&&!guns)return ''
+  const box=document.createElement('div'),sound=button('gunSound',()=>{if(gunSound.toggle()&&running)gunSound.ready();mark()})
+  const mark=()=>{const on=gunSound.on;sound.replaceChildren(createElement(on?Volume2:VolumeX));sound.setAttribute('aria-pressed',on);sound.title=say('Sound','Ton');sound.setAttribute('aria-label',sound.title)}
+  let running=null
+  box.className='gunTools'
+  mark()
+  box.append(sound)
+  if(drive){
+    // The engine falls silent when its page is left or the tab goes out of sight.
+    const alive=()=>{
+      const here=box.isConnected&&box.closest('dialog')?.open!==false
+      if(here&&!document.hidden)return true
+      running=null
+      if(here)show()
+      return false
+    }
+    const motors=/motor|jet|steam/.test(drive.drive),what=document.createElement('small'),name=word(''),start=button('runMotor',async()=>{
+      if(running){running.stop();running=null;return show()}
+      // Whoever starts an engine wants to hear it.
+      if(!gunSound.on){gunSound.toggle();mark()}
+      if(!gunSound.ready())return
+      const own=running={stop(){}}
+      show()
+      const {motor}=await import('./motorSound.js')
+      if(running!==own||!box.isConnected)return
+      running=motor(drive,gunSound.out(),id,{alive})
+      running.start()
+    },createElement(motors?Cog:Sailboat),name)
+    const show=()=>{
+      const on=!!running
+      name.textContent=on?say('Stop','Stopp'):motors?say('Engine','Motor'):say('Under way','In Fahrt')
+      start.setAttribute('aria-pressed',on);what.hidden=!on;model.drive?.(on)
+    }
+    what.textContent=driveText(drive,say,n=>n.toLocaleString(language==='de'?'de':'en'))
+    what.setAttribute('role','status')
+    show()
+    box.prepend(what);box.append(start)
+  }
+  if(guns){
+    const fire=button('fireGuns',()=>{
+      if(fire.getAttribute('aria-disabled')==='true')return
+      fire.setAttribute('aria-disabled','true')
+      setTimeout(()=>fire.setAttribute('aria-disabled','false'),model.fire()*1000)
+    },createElement(Flame),word(say('Fire','Feuern')))
+    box.append(fire)
+  }
+  return box
+}

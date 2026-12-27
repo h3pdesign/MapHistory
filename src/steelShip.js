@@ -6,6 +6,8 @@ import {ironclads,ironGuns} from './ironclads.js'
 import {pacific,pacificGuns} from './pacificClasses.js'
 import {atlantic,atlanticGuns} from './atlanticClasses.js'
 import {kriegsmarine,kriegsmarineGuns} from './kriegsmarineClasses.js'
+import {capital,capitalLate,capitalGuns} from './capitalClasses.js'
+import {refit} from './steelTowers.js'
 import {germanTurrets} from './panzerschiffe.js'
 import {japaneseTurrets} from './yamato.js'
 import {hipperTurrets,hipperGuns} from './hipper.js'
@@ -13,14 +15,15 @@ import {usTurrets,usGuns} from './iowa.js'
 import {isPlane,buildPlane,planeLength,enlarged} from './aircraft.js'
 
 // Steel warships, built from the lists in steelClasses.js. The bow points to +x, starboard is +z, the water lies at y 0.
-const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns}
+const rad=Math.PI/180,steel={...modern,...ironclads,...pacific,...atlantic,...kriegsmarine,...capital,...capitalLate},gunTypes={...modernGuns,...ironGuns,...pacificGuns,...atlanticGuns,...kriegsmarineGuns,...hipperGuns,...usGuns,...capitalGuns}
+refit(steel)
 const smooth=(a,b,x)=>{const k=Math.max(0,Math.min(1,(x-a)/(b-a)));return k*k*(3-2*k)}
 const mix=(a,b,k)=>a+(b-a)*k
 const along=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,Math.max(0,Math.min(1,(f-a)/(b-a))))}
 export const isSteel=kind=>kind in steel
 /** Builders of vessels that a class names in `draw`. Their files add themselves here and are loaded only where such a vessel is shown, see src/shipStage.js. */
 export const craft={}
-const late=new Set([pacific,atlantic,kriegsmarine].flatMap(list=>Object.values(list))) // ships of the Second World War
+const late=new Set([pacific,atlantic,kriegsmarine,capitalLate].flatMap(list=>Object.keys(list).map(name=>steel[name]))) // ships of the Second World War
 // Where the barrels of a turret lie beside each other, by their number
 const abreast=[[0],[-1,1],[-1,0,1],[-1.15,-.38,.38,1.15]]
 // How far a barrel runs back in centimetres. From 500 on it is one of the lighter guns, which fire after the heavy ones.
@@ -56,12 +59,12 @@ function hull(c){
   }
   // The stem of the time ran forward under water.
   const stem=y=>c.clipper?-c.clipper*Math.max(0,Math.min(1,1-y/c.deck[0][1])):c.small?-.02*L*smooth(5,0,y)*.4:y<3?(c.ram>1?c.ram*2:c.ram?1.9:.9)*smooth(3,-3,y):0
-  const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/5):0),side*half(f,y)]
+  const point=(f,y,side)=>[(.5-f)*L+(f<.06?stem(y)*(1-f/.06):0)+(f>.94&&y<1?(f-.94)/.06*Math.min(1,(1-y)/7)*L*.045:0),y+(y>1?sheer(f)*Math.min(1,(y-1)/(Math.max(1.6,Math.min(6,top(f)))-1)):0),side*half(f,y)]
   return {top,sheer,half,point}
 }
 
 // detail: 0 far, 1 middle, 2 near, 3 the model on its stand, with the parts of src/steelFittings.js that shipStage.js hands over as fittings.
-function build(c,detail,fittings){
+function build(c,detail,fittings,name){
   const {L,B}=c,{top,sheer,half,point}=hull(c),X=f=>(.5-f)*L,deckAt=f=>top(f)+sheer(f)
   const pos=[],nor=[],uv=[],col=[],kind=[],turn=[],index=[],rope=[],ropeCol=[]
   // kind: 0 paint, 1 side, 2 deck, 3 windows, 4 bare metal, 5 the colour given
@@ -96,7 +99,7 @@ function build(c,detail,fittings){
   const rect=(x,z,l,w,cut=0)=>cut?[[x+l/2-cut,z-w/2],[x+l/2,z-w/2+cut],[x+l/2,z+w/2-cut],[x+l/2-cut,z+w/2],[x-l/2+cut,z+w/2],[x-l/2,z+w/2-cut],[x-l/2,z-w/2+cut],[x-l/2+cut,z-w/2]]:[[x+l/2,z-w/2],[x+l/2,z+w/2],[x-l/2,z+w/2],[x-l/2,z-w/2]]
   const box=(x,y,z,l,h,w,cut=0,more)=>prism(rect(x,z,l,w,cut),rect(x,z,l,w,cut),y,y+h,more)
   const ring=(x,z,a,b,n)=>Array.from({length:n},(_,i)=>[x+a*Math.cos(i/n*2*Math.PI),z+b*Math.sin(i/n*2*Math.PI)])
-  const round=[8,14,24,32][detail]
+  const round=[8,14,24,32][Math.floor(detail)]
   // An upright tube with smooth sides: half length a, half width b.
   function tube(x,z,a,b,y0,y1,{lid=true,taper=1,n=round,lean=0,slope=0}={}){
     const first=pos.length/3
@@ -104,7 +107,7 @@ function build(c,detail,fittings){
     for(let i=0;i<n;i++){const k=first+i*2;index.push(k,k+1,k+2,k+1,k+3,k+2)}
     if(lid)face(ring(x+lean,z,a*taper,b*taper,n).map(([u,v],i)=>[u,y1+slope*Math.cos(i/n*2*Math.PI),v]),null,[0,1,0])
   }
-  function spar(a,b,r0,r1=r0,sides=[3,5,8,10][detail]){
+  function spar(a,b,r0,r1=r0,sides=[3,5,8,10][Math.floor(detail)]){
     const axis=unit(sub(b,a)),s=unit(cross(axis,Math.abs(axis[1])>.9?[1,0,0]:[0,1,0])),t=cross(axis,s),first=pos.length/3
     for(const [p,r] of [[a,r0],[b,r1]])for(let i=0;i<=sides;i++){const w=i/sides*Math.PI*2,n=s.map((v,k)=>v*Math.cos(w)+t[k]*Math.sin(w));vertex(p.map((v,k)=>v+n[k]*r),n)}
     for(let i=0;i<sides;i++){const k=first+i,m=k+sides+1;index.push(k,m,k+1,k+1,m,m+1)}
@@ -113,7 +116,14 @@ function build(c,detail,fittings){
   // Ships of the 1860s have forms of their own, see src/ironclads.js.
   if(c.draw){(craft[c.draw]||c.draw)({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line},c,detail);return made()}
 
-  const fit=detail>2&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
+  const fit=detail>2.5&&fittings({using,vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)})
+  // Destroyers and smaller craft have a finer model for the stand and a medium one for level 2.5, see src/smallCraft.js.
+  if(detail>2&&craft.fine?.[name]){
+    const kinds=mounts(c).filter(m=>m.type!=='pt'),heavy=Math.max(...kinds.map(m=>gunTypes[m.type][5]))*.6
+    craft.fine[name]({using,tint:colour=>{pen.colour=colour},vertex,index,face,prism,box,ring,tube,spar,line,count:()=>pos.length/3,reach:t=>gunTypes[t][0]*.62},c,{L,B,top,deckAt,half,point,X,paint,dark,late:late.has(c)},
+      kinds.map(m=>{const dims=gunTypes[m.type];return {...m,y:m.y+sheer(.5-m.x/L),dims,kick:kickOf(dims[5],m.battery||dims[5]<heavy)}}),detail>2.5)
+    return made()
+  }
 
   // Hull and decks
   const stations=[],n=[18,34,64,80][detail]
@@ -407,6 +417,7 @@ function build(c,detail,fittings){
     if(!detail)continue
     // German cranes were bent like a goose neck; British ships used a derrick at the mast.
     if(c.german){const z=side*B*.3,base=top(f);let was=[x,base,z];tube(x,z,.7,.7,base,base+5);for(let k=1;k<=6;k++){const w=k/6*Math.PI*.62,p=[x-9*Math.sin(w)*.75,base+5+8.5*Math.sin(w*.8),z+side*(1-Math.cos(w))*4.5];spar(k===1?[x,base+5,z]:was,p,.42-.03*k);was=p}line(was,[was[0],was[1]-4,was[2]])}
+    else if(f>.9){tube(x,0,.7,.6,top(f),top(f)+3.2,{n:12});const g=[x-10,top(f)+7.4,side*3];spar([x,top(f)+3,0],g,.3,.16,6);line([x,top(f)+3.4,0],g);line(g,[g[0],g[1]-3.4,g[2]])} // for the aircraft at the stern
     else{spar([x,top(f)+3,0],[x-15,top(f)+13,0],.32,.18);line([x-15,top(f)+13,0],[X(c.masts[0][0]),c.masts[0][3]-3,0])}
   }
   // Torpedo tubes on both sides of the deck: place, off the centre line, angle, how many (four if not told)
@@ -469,11 +480,12 @@ const recoil=`
 const vertexShader=(lines,shot)=>`
 ${lines?'':'attribute vec4 aMount;attribute float aKind;'}
 attribute vec3 aColour;
-attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, trim of the water
+attribute vec4 iPlace,iTurn,iState; // place and half shown; attitude; bearing of the target, how far the guns are trained, damage, how much of her is still missing
 uniform mat4 uView;
 varying vec3 vWorld,vNormal2,vColour,vBody;
 varying vec2 vUv2;
 flat varying vec3 vWhat; // kind, damage, half shown
+flat varying float vShow;
 ${common}
 ${shot?shotDelay:''}
 vec3 spin(vec3 v,vec4 q){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
@@ -490,7 +502,7 @@ void main(){
     p.xz-=aMount.xy;p.xz=vec2(c*p.x-s*p.z,s*p.x+c*p.z)+aMount.xy;n.xz=vec2(c*n.x-s*n.z,s*n.x+c*n.z);
   }
   #endif
-  vBody=p;vWhat=vec3(kind,iState.z,iPlace.w);
+  vBody=p;vWhat=vec3(kind,iState.z,iPlace.w);vShow=iState.w;
   vNormal2=spin(n,iTurn);
   vWorld=spin(p,iTurn)+iPlace.xyz;
   vColour=aColour;
@@ -501,10 +513,12 @@ const fragmentShader=`
 varying vec3 vWorld,vNormal2,vColour,vBody;
 varying vec2 vUv2;
 flat varying vec3 vWhat;
+flat varying float vShow;
 uniform float uLength,uTop;
 ${common}${shade}
 void main(){
   ${cut}
+  if(vShow<-.004&&fract(52.98*fract(dot(floor(gl_FragCoord.xy),vec2(.0671,.00584))))>1.+vShow)discard;
   int kind=int(vWhat.x+.5);float damage=vWhat.y;
   vec3 c=vColour,n=normalize(vNormal2),view=normalize(uEye-vWorld);
   if(!gl_FrontFacing)n=-n;
@@ -559,18 +573,39 @@ void main(){
   #ifdef LINES
   colour=c*(uSunColour*.4+uHorizon*.5);
   #endif
-  gl_FragColor=vec4(inHaze(colour,vWorld),1.);
+  float thick=1.;
+  #ifdef LINES
+  thick=clamp(260.*gl_FragCoord.w,.12,1.); // a line is never thinner than a point of the screen, so far away it covers only part of it
+  #endif
+  gl_FragColor=vec4(inHaze(colour,vWorld),thick);
   ${finish}
 }`
 
 const slots=['iPlace','iTurn','iState']
+/** The model that turns on its stand (level 3) or the medium one of a small craft (2.5), as geometry. Nothing if there is none. */
+export const fineSteel=(name,detail,fittings)=>detail>2.5||craft.fine?.[name]?build(steel[name],detail,fittings,name):{}
+/** Has the finer models built by a worker, one after the other. done(name and level, mesh, lines) */
+function fineBuilder(done){
+  const revive=g=>{
+    if(!g)return null
+    const made=new T.BufferGeometry()
+    for(const [name,array,size,norm] of g.parts)made.setAttribute(name,new T.BufferAttribute(array,size,norm))
+    if(g.index)made.setIndex(new T.BufferAttribute(g.index,1))
+    return made
+  }
+  let worker=null
+  try{worker=new Worker(new URL('./fineShipWorker.js',import.meta.url),{type:'module'});worker.onmessage=({data:[key,mesh,lines]})=>done(key,revive(mesh),revive(lines));worker.onerror=()=>{worker=null}}catch{}
+  return {ask:(...what)=>worker?.postMessage(what),end:()=>worker?.terminate()}
+}
 /** All steel ships of a scene: two draws for each class and level of detail. */
 export function steelYard(scene,light,most,view,shadowView,shot,fittings){
-  const kits=new Map()
+  const kits=new Map(),fine=new Map()
+  let builder
   function kit(name,detail){
+    if(detail===2.5&&!craft.fine?.[name]&&!fine.get(name+detail))detail=2 // only small craft have a medium version
     const key=name+detail
     if(kits.has(key))return kits.get(key)
-    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):build(c,detail,fittings)
+    const c=steel[name],air=isPlane(name),{mesh,lines}=air?buildPlane(name,detail):fine.get(key)||build(c,detail,fittings,name)
     const uniforms={...light.uniforms,uLength:{value:air?planeLength(name):c.L},uTop:{value:air||c.old?40:c.deck[0][1]}}
     const store=Object.fromEntries(slots.map(s=>[s,new T.InstancedBufferAttribute(new Float32Array(most*8),4).setUsage(T.DynamicDrawUsage)]))
     const part=(geometry,Kind,line)=>{
@@ -579,12 +614,12 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
       g.setIndex(geometry.index)
       for(const s of slots)g.setAttribute(s,store[s])
       g.instanceCount=0
-      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader,side:T.DoubleSide}))
+      const o=new Kind(g,new T.ShaderMaterial({defines:line?{LINES:1}:{},uniforms:{...uniforms,...shot&&{uShot:shot},uView:view},vertexShader:vertexShader(line,shot),fragmentShader,side:T.DoubleSide,alphaToCoverage:line}))
       o.frustumCulled=false
       scene.add(o)
       return o
     }
-    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&part(lines,T.LineSegments,true),count:0}
+    const made={store,hull:part(mesh,T.Mesh,false),rope:lines&&(detail||air)&&part(lines,T.LineSegments,true),count:0}
     if(detail){
       const {uShadow,uShadowFrom,...rest}=uniforms
       made.cast=new T.Mesh(made.hull.geometry,new T.ShaderMaterial({uniforms:{...rest,uView:shadowView},vertexShader:vertexShader(false),side:T.DoubleSide,
@@ -595,11 +630,30 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
     return made
   }
   return {
+    /** Is the finer model of a class there, level 3 or 2.5? The first question has it built, and only the last few are kept. */
+    refined(name,detail){
+      if(!steel[name])return false
+      const key=name+detail
+      if(!fine.has(key)){
+        fine.set(key,null)
+        builder??=fineBuilder((key,mesh,lines)=>{if(fine.has(key))fine.set(key,mesh&&{mesh,lines})})
+        builder.ask(key,name,detail)
+        const made=[...fine].filter(([,made])=>made)
+        if(made.length>6){
+          const old=made[0][0],k=kits.get(old)
+          fine.delete(old);kits.delete(old)
+          if(k)for(const o of [k.hull,k.rope,k.cast])if(o){scene.remove(o);o.geometry.dispose();o.material.dispose()}
+        }
+      }
+      const made=fine.get(key)
+      if(made){fine.delete(key);fine.set(key,made)}
+      return !!made
+    },
     begin(){for(const k of kits.values())k.count=0},
-    /** half: 0 the whole ship, 1 only her fore part, -1 only her after part. aim: bearing of the target from the bow in radians, trained 0 to 1. */
-    add(name,detail,{x,y,z,q,half=0,aim=0,trained=0,damage=0}){
+    /** half: 0 the whole ship, 1 only her fore part, -1 only her after part. aim: bearing of the target from the bow in radians, trained 0 to 1. show: below 1 only so many of her points are drawn, while one model takes the place of another. */
+    add(name,detail,{x,y,z,q,half=0,aim=0,trained=0,damage=0,show=1}){
       const k=kit(name,detail),i=k.count++
-      k.store.iPlace.setXYZW(i,x,y,z,half);k.store.iTurn.setXYZW(i,q.x,q.y,q.z,q.w);k.store.iState.setXYZW(i,aim,trained,damage,0)
+      k.store.iPlace.setXYZW(i,x,y,z,half);k.store.iTurn.setXYZW(i,q.x,q.y,q.z,q.w);k.store.iState.setXYZW(i,aim,trained,damage,show-1)
     },
     end(){
       for(const k of kits.values()){
@@ -608,7 +662,7 @@ export function steelYard(scene,light,most,view,shadowView,shot,fittings){
       }
     },
     casters:()=>[...kits.values()].filter(k=>k.cast&&k.count).map(k=>k.cast),
-    dispose(){for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
+    dispose(){builder?.end();for(const k of kits.values())for(const o of [k.hull,k.rope,k.cast])if(o){o.geometry.dispose();o.material.dispose()}}
   }
 }
 

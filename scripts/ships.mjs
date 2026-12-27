@@ -1,8 +1,9 @@
-// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
+// Builds the ships register in public/ships from data/ships.txt, data/liners.txt, data/steamships.txt, data/ship-types.txt, data/ship-guns.txt, data/ship-facts.txt, data/ship-history.txt, data/kriegsmarine.txt, src/ships.js and the sea battles.
 // Run it after adding a ship, a journey or a sea battle: node scripts/ships.mjs, then node scripts/ship-pictures.mjs. docs/ships.md explains the files.
 import fs from 'node:fs'
 import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
+import {finds} from '../src/shipFinds.js'
 import {steelSize} from '../src/steelShip.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {modelOf} from '../src/shipModel.js'
@@ -16,9 +17,9 @@ const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/
 const slug=text=>plain(text).replace(/[ʻ’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 const fail=text=>{throw Error(text)}
 
-// The famous liners bring their dated history along: `from` opens it, lines with a date and the sources go there.
+// The famous liners and steamships bring their dated history along: `from` opens it, lines with a date and the sources go there.
 const liners=[],past=lines('data/ship-history.txt')
-for(const line of lines('data/liners.txt')){
+for(const line of [...lines('data/liners.txt'),...lines('data/steamships.txt')]){
   if(line[0]==='@'||/^\d{4}/.test(line))past.push(line)
   else if(line.startsWith('from '))past.push(`= ${liners.findLast(l=>l[0]==='=').slice(8).split(' ')[0]} ${line.slice(5)}`)
   else liners.push(line)
@@ -75,7 +76,7 @@ const measured=new Map(lines('data/ship-measures.txt').map(l=>{const [id,size,bo
 const countryOf={venice:'venice',burgundy:'spain',papal:'papal',malta:'malta',turkish:'ottoman',george:'england',korea:'korea',japan1597:'japan',danish:'denmark',sweden:'sweden',dutch:'netherlands',redEnsign1660:'england',blueEnsign1660:'england',oldBlueEnsign:'britain',oldWhite:'britain',redEnsign1707:'britain',bourbon:'france',french:'france',spanish:'spain',usa:'usa',white:'britain',blueEnsign:'britain',red:'britain',ottoman:'ottoman',russian:'russia',italy:'italy',argentina:'argentina',holstein:'holstein',confederate:'confederate',union:'usa',austria:'austria',prussia:'germany',italy1861:'italy',japan:'japan',germanWar:'germany',german1938:'germany',usa48:'usa'}
 const ancient={'Greeks':'greece','Persian fleet':'persia','Romans':'rome','Carthaginians':'carthage','Antony and Cleopatra':'egypt','Octavian':'rome'}
 const numbered=/\d+$|^(First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth|Turkish|Samothracian|Guard ship|Maltese|Boats?|Fire ships?|Galleys?|Galleass|Galliot|Ships?|Flagship|Trireme|Frigate with|Gunboats?|Great ship|Five-oared|Capt|Perry’s|Liburnian|Pursuer|Horse transport|Six of|Cochrane’s|Floating|Papal|Samian|Phoenician|Sidonian|Athenian)\b/
-const byKind={corvette:'small',brig:'small',schooner:'small',pinnace:'small',raft:'small',galliot:'galley',boat:'boat',gunboat:'boat',frigate:'frigate',greatfrigate:'frigate',steamfrigate:'steam',screwfrigate:'steam',screwcorvette:'steam',radetzky:'steam',jylland:'steam',juel:'steam',twodecker:'steam',cannonboat:'steam',aviso:'steam',tugboat:'steam',gunboat1861:'steam',cambridge:'steam',jamestown:'steam',patrickhenry:'steam',steamer:'steam',otranto:'steam',monitor:'armour',virginia:'armour',engadine:'carrier'}
+const byKind={corvette:'small',brig:'small',schooner:'small',pinnace:'small',raft:'small',galliot:'galley',boat:'boat',gunboat:'boat',frigate:'frigate',greatfrigate:'frigate',steamfrigate:'steam',screwfrigate:'steam',screwcorvette:'steam',radetzky:'steam',jylland:'steam',juel:'steam',twodecker:'steam',cannonboat:'steam',paddleaviso:'steam',tugboat:'steam',gunboat1861:'steam',cambridge:'steam',jamestown:'steam',patrickhenry:'steam',steamer:'steam',otranto:'steam',monitor:'armour',virginia:'armour',engadine:'carrier'}
 const byWord={Galleon:'sail','Merchant ship':'sail','Light vessel':'small','Three-decker':'line','Two-decker':'line',Ironclad:'armour',Battleship:'armour',Battlecruiser:'armour',Cruiser:'cruiser','Destroyer or torpedo boat':'destroyer','Aircraft carrier':'carrier',Steamer:'steam','Hulk or battery':'small'}
 const words={Battleship:['Battleship','Schlachtschiff'],Battlecruiser:['Battlecruiser','Schlachtkreuzer'],Cruiser:['Cruiser','Kreuzer'],'Destroyer or torpedo boat':['Destroyer or torpedo boat','Zerstörer oder Torpedoboot'],'Aircraft carrier':['Aircraft carrier','Flugzeugträger'],Steamer:['Armed steamer','Bewaffneter Dampfer'],Ironclad:['Ironclad','Panzerschiff']}
 const bare=name=>name.replace(/^(HMS|USS|SMS|CSS) /,'').replace(/ \((wreck|Wrack)\)$/,'')
@@ -165,9 +166,14 @@ for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
   const name=h.key.slice(5),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
   add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model,battles:h.seen,...typeOf(slug(name),kind)})
 }
+for(const h of hand.filter(h=>h.key.startsWith('find:'))){
+  h.done=true
+  const id=h.key.slice(5),model={model:'fine',kind:id}
+  add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),size:finds[id].size,model,...typeOf(id)})
+}
 for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   h.done=true
-  const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries(h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2)))}
+  const id=h.key.slice(6),size=h.size.map(Number),model={model:'liner',name:id,size,form:Object.fromEntries([['year',h.year],['name',h.name[0].replace(/,.*| \(.*/,'')],...h.form[0].split(' ').map(w=>w.split(/=(.*)/).slice(0,2))])}
   add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),type:h.type||['Ocean liner','Ozeandampfer'],between:h.measure==='bp',model})
 }
 for(const s of ships){
@@ -242,6 +248,12 @@ const history={},classes=[]
     history[id]=taken||steps[0]?.[0]===ends.raised?rows.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0):rows
   }
   if(lost.size)fail('No such boats: '+[...lost.keys()])
+}
+// Large warships that fought in none of the battles above. They come last, so a ship with the same name keeps its address.
+for(const h of hand.filter(h=>h.key.startsWith('steel:'))){
+  h.done=true
+  const name=h.key.slice(6),id=used.has(slug(name))?slug(name)+'-'+h.year:slug(name),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
+  add(id,{n:h.name||[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),steel:true,size:steelSize(kind)||fail('No class '+kind),model,...typeOf(id,kind)})
 }
 const idle=[...exact].filter(([,e])=>!exactUsed.has(e)).map(([id])=>id)
 if(idle.length)console.warn('Types without a ship:',idle.join(' '))

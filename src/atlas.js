@@ -761,7 +761,9 @@ export function createAtlas(){
     }
     // The ship of each journey on its route, where it covers no stop and no other ship. It keeps its place while it can.
     function fleet(ctx,taken){
-      const {place,size}=begin(ctx,view),wide=(lines.length>12?34:w<600?42:52)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],drawn=[]
+      const {place,size}=begin(ctx,view),wide=Math.max(18/dpr,(lines.length>12?34:w<600?42:52)*shipSize(scale)),tall=wide*SHIP[1]/SHIP[0],drawn=[]
+      // A new size is drawn for a few ships at a time, so that zooming stays smooth.
+      let room=10,late=false
       const spot=([lon,lat])=>{const [x,y,front]=screenPoint([lon,lat],view);return front>0&&[x,y]}
       for(const f of lines){
         const id=f.properties.journey_id
@@ -777,12 +779,15 @@ export function createAtlas(){
           const hit=o=>box[0]<o[2]&&box[2]>o[0]&&box[1]<o[3]&&box[3]>o[1]
           if(box[0]<4||box[1]<4||box[2]>w-4||box[3]>h-24||drawn.some(hit)||taken.some(hit))continue
           const ahead=spot(m.next)
-          drawShip(ctx,m.name,x,y,wide,!!ahead&&ahead[0]<x,dpr)
+          const made=drawShip(ctx,m.name,x,y,wide,!!ahead&&ahead[0]<x,dpr,view.moving||room<1)
+          if(made>0)room--
+          else if(made<0)late=true
           drawn.push(box)
           berth.last=m
           break
         }
       }
+      if(late&&!view.moving)requestAnimationFrame(draw)
       return drawn
     }
     if(historical){
@@ -828,7 +833,7 @@ export function createAtlas(){
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
       const [x,y]=projection(location)
-      if(vessel&&fit()*1.2>pin.firstChild.width/(devicePixelRatio||1))dress()
+      if(vessel){const grown=fit()*sharpness()/pin.firstChild.width;if(grown>1.2||grown<.75)dress()}
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
       pin.style.transform='translate('+(x-spotOf[0])+'px,'+(y-spotOf[1])+'px)'
       heading(x,y)
@@ -1185,9 +1190,10 @@ export function createAtlas(){
   // The place on the course within the sign that travels, from its upper left corner.
   let spotOf=[18,18],vessel=null,left=false
   const berths=new WeakMap()
+  const sharpness=()=>Math.min(3,Math.max(2,devicePixelRatio||1))
   // A picture of its own of a vessel, for the page.
   function copyOf(name,wide,left=false){
-    const sharp=Math.min(3,Math.max(2,devicePixelRatio||1)),from=shipPicture(name,Math.round(wide*sharp),left),copy=document.createElement('canvas')
+    const sharp=sharpness(),from=shipPicture(name,Math.round(wide*sharp),left),copy=document.createElement('canvas')
     copy.width=from.width;copy.height=from.height
     copy.getContext('2d').drawImage(from,0,0)
     copy.style.width=wide+'px';copy.style.height=wide*SHIP[1]/SHIP[0]+'px'

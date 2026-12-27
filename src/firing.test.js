@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {delayOf,runBack} from './firing.js'
 import {buildLand} from './land/build.js'
 import {landModels} from './land/register.js'
+import {unitForms} from './land/unitForms.js'
 import {steelGuns} from './steelShip.js'
 
 // The forms paint their cloth and camouflage on a canvas, which node does not have.
@@ -25,6 +26,12 @@ test('every tank and gun with a barrel can fire',()=>{
   globalThis.document=before
   assert.deepEqual(silent.filter(s=>s.k==='tank').map(s=>s.id),[])
   assert.deepEqual(silent.filter(s=>s.k==='cannon'&&s.y>1400).map(s=>s.id),[])
+})
+test('every unit has a form without a hole in its numbers',()=>{
+  const before=globalThis.document
+  globalThis.document={createElement:()=>paint}
+  for(const s of landModels.filter(s=>unitForms[s.id])){const {box}=buildLand(s.id);assert.ok([...box.min,...box.max].every(Number.isFinite),s.id)}
+  globalThis.document=before
 })
 test('warships of steel and U-boats with a deck gun know their guns',()=>{
   for(const kind of ['bismarck41','uviic','uix'])assert.ok(steelGuns(kind).length,kind)

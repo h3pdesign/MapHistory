@@ -76,7 +76,7 @@ Movements, times and losses follow Moltke, Hooper (1887) and Borbstaedt (1872), 
 
 [Open Trafalgar](https://h3pdesign.github.io/MapHistory/#trafalgar) or go straight to the [3D sea view](https://h3pdesign.github.io/MapHistory/#trafalgar-3d). The map plays 14 phases from daybreak on 21 October 1805 to the storm of the following days, with all 60 ships of the line and 13 smaller ships. A pale symbol has struck its flag. **Markers** switches between ship names, commanders, guns and losses.
 
-In 3D the camera follows the battle. **View** goes to the whole battle or to one of six ships, and dragging takes over the camera. Tap a ship for its report, double-click it to go there. While a battle plays, its guns are heard, on the map as well as in 3D, for the land battles too. The loudspeaker beside the player turns them off for all models and battles. [battleSound.js](../src/battleSound.js) decides what sounds, [gunSound.js](../src/gunSound.js) makes it in the browser: by calibre and powder, softer and a little later from afar, and never more than about 14 shots at once. The calibres are rough, taken from the kind of gun or ship. In land battles a shot sounds as its dot leaves the battery, and muskets rattle where units fight. The sea battles before gunpowder have no guns, only wind and water in 3D. With reduced motion turned on in the system settings, the sea stands still.
+In 3D the camera follows the battle. **View** goes to the whole battle or to one of six ships, and dragging takes over the camera. Tap a ship for its report, double-click it to go there. While a battle plays, its guns are heard, on the map as well as in 3D, for the land battles too. The loudspeaker beside the player turns them off for all models and battles. [battleSound.js](../src/battleSound.js) decides what sounds, [gunSound.js](../src/gunSound.js) makes it in the browser: by calibre and powder, softer and a little later from afar, and never more than about 14 shots at once. The calibres are rough, taken from the kind of gun or ship. In land battles a shot sounds as its dot leaves the battery, and muskets rattle where units fight. The sea battles before gunpowder have no guns, only wind and water in 3D. In 3D at sea the nearest aircraft and the nearest ship are heard as well, in the land battles of 1944 also tanks, aircraft and ships, see [sounds.md](sounds.md). With reduced motion turned on in the system settings, the sea stands still.
 
 What is documented and what is not:
 
@@ -294,6 +294,26 @@ New classes stand in `src/steelClasses2.js`, with colours in `paint`. Funnels ma
 `paths` in the file of a battle replaces the courses in the table of ships, `types` names the kinds of steel ships on the map, `gone` is the phase in which a ship has sunk, `stands` lists ships whose halves stay upright, `sea.beams` the searchlights.
 
 To add a sea battle, write `src/battles/<id>.js` with `seaBattle()` from `build.js` and give its entry in `index.js` `sea:true`. The table of ships holds one line per ship with kind, name (`English~German` where they differ), commander, guns, losses, fallen masts, the phase in which the flag came down and the paint, followed by its course as `phase x y heading`. `grapples` lists ships lying alongside one another and `guns` who fires at whom. `sea` holds the scale, the wind and the swell, light and weather by phase (`sky`) and the camera (`shots`, `views`). `keep` lists the parts of the printed plan that stay visible as [x, y, width, height] (title, inset charts), `printed` is the phase the plan shows. At every other moment clean paper covers the printed ships, so they do not stand beside the moving ones; **Original map** shows the whole sheet. The plan is 4200 px wide, the full resolution of the scan, with the paper levelled and the ink deepened. The thumbnail is a picture of the 3D view. A `.dem` is not needed. A battle without a printed plan gets a chart: an entry in `CHARTS` of `scripts/sea-chart.py`, `plan:{height,drawn:true}` (with `coast:true` if there is land), `printed:0`, one `keep` rectangle over the whole chart and, for hills, `ground`. `sea`, `isles` and `shoals` correct a coast that has changed and draw reefs. `up` is the compass bearing of the top of the plan, so that wind and sun can be given as true bearings. `course(path, …)` in the file of a battle completes the way of a ship, such as a fleet that follows one track. Ships at anchor need `anchored:true`, a night battle `moon` (or `moon:false` when there was none). `shoals`, `land` and `towns` are outlines on the plan that `src/seaLand.js` builds; a fort is a ship of the kind `fort`, a hull without masts has the look `hulk`. `src/fleet.js` moves the ships for map and 3D alike, `src/shipModel.js` builds them, `src/seaView.js` draws the scene. The tests check that ships do not run through one another.
+
+### Water, light and the detail of the ships
+
+All 3D sea battles share one engine, `src/seaView.js`. `seaLight.js` holds the light and the shadows of the clouds, `seaSmoke.js` smoke, fire and splashes, `seaLand.js` the coast, `seaWake.js` the wakes, `seaLife.js` gulls and floating wreckage. Gulls, wreckage, clouds and stars are decoration and follow no source.
+
+The length of a ship on the screen, in points, decides how fine her model is, so zooming counts as well as distance. The limits stand in `draw()`:
+
+| Length | Model |
+| --- | --- |
+| under 45 | light (level 0) |
+| 45 to 150 | simple (1) |
+| over 150, at most seven ships, three on a phone | good (2) |
+| over 260, destroyers and smaller craft, at most three | medium from `smallCraft.js` (2.5) |
+| over 520 or 70% of the width, one steel ship | the model of the ships register (3) |
+
+- A ship keeps her finer model until she is 15% smaller than the limit, so that models do not flicker.
+- Levels 2.5 and 3 are built by a worker (`src/fineShipWorker.js`) and come in over half a second. Until then, and without a worker, level 2 stays. Only the last few are kept.
+- Ships of wood stop at level 2.
+- Calm water mirrors ships and coast on computers, not on phones. A slow device first loses the reflections and the finer models, then gets a smaller picture.
+- The Apple TV has the water, sky, light and smoke, but no reflections, long wakes, gulls, wreckage or finer models.
 
 ## D-Day and Omaha Beach
 
