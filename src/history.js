@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {areaGroups,areas,closest,covering,maps,overviewOf,related,themeFor} from './maps.js'
 import {placeLabel} from './placeLabel.js'
 import {renamed} from './renamedEvents.js'
@@ -573,7 +574,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   function drawing(name,row){
     const patent=Array.isArray(name),figure=make('figure'),img=Object.assign(new Image(),{alt:t('Drawing: ','Zeichnung: ')+title(row),src:'./inventions/'+(patent?'us'+name[0]+'.webp':name+'.svg')})
     figure.className='inventionDrawing'
-    figure.append(img,make('figcaption',patent?t('Patent drawing, US ','Patentzeichnung, US ')+name[0].toLocaleString(language)+' ('+name[1]+')':t('Simplified drawing','Vereinfachte Zeichnung')))
+    figure.append(enlargeable(img),make('figcaption',patent?t('Patent drawing, US ','Patentzeichnung, US ')+name[0].toLocaleString(language)+' ('+name[1]+')':t('Simplified drawing','Vereinfachte Zeichnung')))
     return figure
   }
   // The pictures of a work or a musician, each leading to its page in the section Art and music.

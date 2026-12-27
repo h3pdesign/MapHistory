@@ -1,0 +1,18 @@
+/* Pictures that enlarge, see enlarge.js. The ids only make the rules stronger than those of the pages. */
+.enlargeable{cursor:zoom-in}
+.enlargeable:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.enlargePreview:is(#_,*){position:fixed;inset:auto;box-sizing:content-box;margin:0;padding:0;border:1px solid var(--edge,var(--line));border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 10px 34px #0006;pointer-events:none}
+.enlargePreview img{display:block;width:100%;height:100%}
+.enlarged:is(#_,*){position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:#12181bf2;color:#fff}
+.enlarged[open]:is(#_,*){display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+.enlarged figure:is(#_,*){box-sizing:border-box;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;min-height:0;margin:0;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 12px max(20px,env(safe-area-inset-left));overflow:hidden;touch-action:none;cursor:zoom-in}
+.enlarged figure.zoomed{cursor:grab}
+.enlarged img{display:block;max-width:100%;max-height:100%;min-height:0;object-fit:contain;background:#fff;user-select:none;-webkit-user-drag:none}
+/* Drawings have no size of their own to keep to. */
+.enlarged img[src$=".svg"]{width:100%;height:100%}
+.enlarged p:is(#_,*){position:relative;margin:0 auto;padding:0 20px max(16px,env(safe-area-inset-bottom));max-width:70ch;font-size:14px;line-height:1.45;text-align:center;color:#fff}
+.enlarged button:is(#_,*){position:absolute;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:grid;place-items:center;width:44px;min-width:0;height:44px;min-height:0;padding:0;border:1px solid #ffffff40;border-radius:50%;background:#12181bcc;color:#fff;cursor:pointer}
+.enlarged button.enlargeZoom:is(#_,*){right:calc(max(14px,env(safe-area-inset-right)) + 54px)}
+.enlarged button:is(#_,*):hover{background:#2b363b}
+.enlarged button:is(#_,*):focus-visible{outline:2px solid #fff;outline-offset:2px}
+.enlarged button svg{width:20px;height:20px}

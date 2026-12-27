@@ -1,6 +1,6 @@
-/** Lets a picture in a box be enlarged with the wheel, two fingers, a double tap or toggle(), and moved with one finger. The picture may be exchanged, then call reset(). */
-export function pictureZoom(box,changed){
-  const most=4,fingers=new Map()
+/** Lets a picture in a box be enlarged with the wheel, two fingers, a double tap or toggle(), and moved with one finger. The picture may be exchanged, then call reset(). most() is the largest scale. */
+export function pictureZoom(box,changed,most=()=>4){
+  const fingers=new Map()
   let scale=1,x=0,y=0,last=null
   const picture=()=>box.querySelector('.work,img')
   function place(){
@@ -15,7 +15,7 @@ export function pictureZoom(box,changed){
   }
   function zoom(next,cx,cy){
     const r=box.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2
-    next=Math.max(1,Math.min(most,next))
+    next=Math.max(1,Math.min(most(),next))
     x=px-(px-x)*next/scale;y=py-(py-y)*next/scale
     scale=next
     place()

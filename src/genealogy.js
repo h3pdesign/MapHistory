@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ArrowLeft,ChevronLeft,Crown,Globe,Heart,Landmark,List,MapPin,Maximize,Minus,Plus,Users,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
@@ -172,7 +173,7 @@ export function createGenealogy(leave){
     if(!portraits.people[id])return
     const [file,author,licence]=portraits.people[id],figure=make('figure'),image=picture(id)
     image.alt=t('Portrait: ','Bildnis: ')+data.people[id].n
-    figure.append(image,make('figcaption','',...credit(file,author,portraits.licences[licence])))
+    figure.append(enlargeable(image),make('figcaption','',...credit(file,author,portraits.licences[licence])))
     return figure
   }
   // The coat of arms of a house, for those that had one.

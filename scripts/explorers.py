@@ -2,6 +2,7 @@
 """Portraits, summaries and main points of the journeys in Discovering the World.
 
 python3 scripts/explorers.py FOLDER          needs Pillow and OpenCV before version 5
+python3 scripts/explorers.py FOLDER large    needs Pillow 11.3 or later, run it after the first with a FOLDER of its own
 
 Reads two kinds of files. Several files of each kind can stand side by side.
 
@@ -18,13 +19,15 @@ Asks Wikimedia Commons for author and licence and keeps only pictures in the pub
 and CC BY-SA. Answers and downloads stay in FOLDER. Writes public/expeditions/portraits/KEY.webp, up to 240 by 320
 pixels, KEY-s.webp, the square, and public/expeditions/explorers.json:
   licences  [name, address] pairs
-  pictures  by key: [title of the file on Commons, author, position of the licence, English, German]
+  pictures  by key: [title of the file on Commons, author, position of the licence, English, German, 1 if there is a large one]
   journeys  by ID: [key, summary in English, in German, points in English, in German]
+With "large" it writes public/expeditions/large/KEY.avif, up to 720 by 960 pixels, for the enlarged view, unless the file
+on Commons is hardly larger than the small one. Pictures that have a large one already are left as they are.
 scripts/expeditions.py adds the texts to the SQLite archive, so run it afterwards.
 """
 import concurrent.futures,json,os,sys
 from pathlib import Path
-from portraits import FREE,commons,fetch,plain,save
+from portraits import FREE,commons,fetch,plain,save,scan
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'public/expeditions'
@@ -58,6 +61,36 @@ def pictures():
         found[key]=(name,en,de,[float(x) for x in face[0].split()] if face else None)
     return found
 
+def enlarge(job):
+    from PIL import Image
+    path,info,key=job
+    picture=scan(path,info)
+    picture.thumbnail((720,960),1)
+    with Image.open(OUT/'portraits'/(key+'.webp')) as small:sharper=picture.width>small.width*1.3
+    if sharper:picture.save(OUT/'large'/(key+'.avif'),quality=50)
+
+def large(folder):
+    folder=os.path.abspath(folder)
+    os.makedirs(folder,exist_ok=True)
+    target=OUT/'large'
+    target.mkdir(exist_ok=True)
+    path=OUT/'explorers.json'
+    data=json.loads(path.read_text())
+    pictures=data['pictures']
+    for old in target.iterdir():
+        if old.stem not in pictures:old.unlink()
+    wanted={key:p[0] for key,p in pictures.items() if not (target/(key+'.avif')).exists()}
+    known=commons(folder,sorted(set(wanted.values())),960)
+    # Pictures of the same file share one download.
+    files={name:known[name] for name in set(wanted.values()) if name in known}
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:paths=dict(zip(files,pool.map(lambda i:fetch(folder,i,True),files.values())))
+    for key,name in wanted.items():
+        if not paths.get(name):print('no download',key,name)
+    with concurrent.futures.ProcessPoolExecutor() as pool:list(pool.map(enlarge,[(paths[name],files[name],key) for key,name in wanted.items() if paths.get(name)]))
+    for key,p in pictures.items():p[5:]=[1] if (target/(key+'.avif')).exists() else []
+    path.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n')
+    print(len(list(target.iterdir())),'large pictures of',len(pictures))
+
 def main(folder):
     folder=os.path.abspath(folder)
     os.makedirs(folder,exist_ok=True)
@@ -81,12 +114,12 @@ def main(folder):
     for key,info in kept.items():
         meta={k:v['value'] for k,v in info['extmetadata'].items()}
         licence=(meta['LicenseShortName'],meta.get('LicenseUrl',''))
-        result[key]=[info['title'],plain(meta.get('Artist','')),licences.setdefault(licence,len(licences)),*wanted[key][1:3]]
+        result[key]=[info['title'],plain(meta.get('Artist','')),licences.setdefault(licence,len(licences)),*wanted[key][1:3],*[1]*(OUT/'large'/(key+'.avif')).exists()]
     for text in texts.values():
         if text[0] not in result:text[0]=''
     (OUT/'explorers.json').write_text(json.dumps(dict(licences=[list(x) for x in licences],pictures=result,journeys=texts),ensure_ascii=False,separators=(',',':'))+'\n')
     print(len(texts),'journeys,',len(result),'pictures')
 
 if __name__=='__main__':
-    if len(sys.argv)!=2:sys.exit(__doc__)
-    main(sys.argv[1])
+    if len(sys.argv)<2 or sys.argv[2:] not in([],['large']):sys.exit(__doc__)
+    (large if sys.argv[2:] else main)(sys.argv[1])
