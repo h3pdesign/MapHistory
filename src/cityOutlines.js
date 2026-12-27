@@ -7,7 +7,7 @@ import {cities as plans} from './plans.js'
 // gets on the screen, the paler its ground and the clearer its edge. Up close its ground takes the colour of the city plans,
 // so that the plan of the middle grows out of it.
 const ink={edge:'#8a2a17',halo:'#fff6df'},far=[180,71,44],close=[236,220,184]
-const theme={credit:'MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#outlines-of-great-cities'}
+const theme={credit:'Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#outlines-of-great-cities'}
 // Screen pixels per degree from which the finer outlines are used, between which the ground takes the colour of the plans, and
 // between which an outline fades.
 const FINE=230,TURN=[300,1200],OPEN=[6000,12000]

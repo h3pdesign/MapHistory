@@ -141,7 +141,7 @@ export function createResearch() {
   const icon=i=>createElement(i).outerHTML
   el.innerHTML=`
     <header>
-      <button class="plain" data-id="back" aria-label="Back to MapHistory" title="Back to MapHistory">${icon(ArrowLeft)}</button>
+      <button class="plain" data-id="back" aria-label="Back to Orbiseum" title="Back to Orbiseum">${icon(ArrowLeft)}</button>
       <h1>Research view</h1>
       <select data-id="dataset" aria-label="Dataset"></select>
       <button data-id="open">${icon(FolderOpen)}<span>Open data</span></button>
@@ -984,7 +984,7 @@ export function createResearch() {
     if(kind==='gpkg'){
       const response=await fetch('./research/regions.gpkg')
       if(!response.ok)throw Error()
-      return download(await response.blob(),'MapHistory-research.gpkg','application/geopackage+sqlite3')
+      return download(await response.blob(),'Orbiseum-research.gpkg','application/geopackage+sqlite3')
     }
     if(!model)return
     if(kind==='csv'){

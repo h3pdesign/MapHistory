@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readdir,readFile} from 'node:fs/promises'
-import {describe,remain,roads,unpack,window} from './roads.js'
+import {clearness,describe,remain,roads,unpack,widthAt,window} from './roads.js'
 import {geoOrthographic} from 'd3-geo'
 import {nearby} from './routeCard.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/roads/'+file+'.json',import.meta.url)))
@@ -88,4 +88,11 @@ test('after the last records the known network stays, and the panel says so',asy
   assert.match(note.textContent,/after 1950/)
   show([-3000,2000],{theme:{}})
   assert.match(note.textContent,/shorter span/)
+})
+test('smaller roads fade in with the zoom, main roads grow from a hairline to a band',()=>{
+  assert.deepEqual([4,14,60,400].map(size=>clearness(0,size)),[1,1,1,1])
+  assert.equal(clearness(1,14),0)
+  assert.ok(clearness(2,55)>0&&clearness(2,55)<1)
+  assert.equal(clearness(3,400),1)
+  assert.ok(widthAt(4)<1&&widthAt(5000)>4)
 })

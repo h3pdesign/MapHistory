@@ -38,7 +38,7 @@ struct ProTV: View {
         HStack(alignment:.center,spacing:90) {
             VStack(alignment:.leading,spacing:26) {
                 if let title {Text(tr(title)).font(.label).foregroundStyle(Color.accent)}
-                Text(verbatim:"MapHistory Pro").font(.story(64))
+                Text(verbatim:"Orbiseum Pro").font(.story(64))
                 Text(tr(ProText.lead)).font(.copy).foregroundStyle(Color.quiet)
                 ForEach(ProText.features) { feature in
                     HStack(spacing:22) {

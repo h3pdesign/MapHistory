@@ -115,7 +115,7 @@ const geographicModel=dem=>({
   bounds:dem.bounds,width:dem.width,depth:dem.depth,grid:dem.values?dem:null
 })
 
-// The Danish national register is already part of the public MapHistory data.
+// The Danish national register is already part of the public Orbiseum data.
 export function fromRegister(records,region,dem,terrainCredit) {
   const own=records.filter(r=>r.source==='SLKS'&&inside(dem.bounds,[r.lon,r.lat]))
   const sites=own.map(r=>place({

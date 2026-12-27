@@ -220,7 +220,7 @@ export function periodMap(draw,{maps,prepare,release}){
     key=''
     draw()
   }
-  const credit=()=>[...new Set(shown.flatMap(({map})=>map.credit.split(/ [·/] /)))].filter(name=>name!=='Natural Earth').join(' · ')||'MapHistory'
+  const credit=()=>[...new Set(shown.flatMap(({map})=>map.credit.split(/ [·/] /)))].filter(name=>name!=='Natural Earth').join(' · ')||'Orbiseum'
   return {load,base,places,parts,controls,credit,
     // The maps in view that draw their borders.
     drawn:()=>drawn}

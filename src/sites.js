@@ -153,7 +153,7 @@ export function archaeology(view,modal,choice,notice,panel) {
   async function database(){
     const response=await fetch('./archaeology.gpkg')
     if(!response.ok)throw Error('Database download unavailable')
-    download(await response.blob(),'MapHistory-archaeology.gpkg','application/geopackage+sqlite3')
+    download(await response.blob(),'Orbiseum-archaeology.gpkg','application/geopackage+sqlite3')
   }
   function browse(cluster) {
     if(cluster?.length===1) return detail(cluster[0],()=>browse())

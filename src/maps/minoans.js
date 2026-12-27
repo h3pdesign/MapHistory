@@ -1,6 +1,6 @@
 export default {
   id:'minoans',year:-2990,group:'ancient',label:['3000–1100 BCE · Minoan world','3000–1100 v. Chr. · Minoische Welt'],
-  author:'Natural Earth · Pleiades · MapHistory',credit:'Pleiades · MapHistory',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#minoan-world',
+  author:'Natural Earth · Pleiades · Orbiseum',credit:'Pleiades · Orbiseum',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#minoan-world',
   overview:['#civilisations?civ=minoans','Compare with other civilisations','Mit anderen Kulturen vergleichen'],
   area:{id:'v',name:['Minoan world','Minoische Welt'],view:[25.6,36.2,16],years:[-3000,-1100]},
   // Ground plans need a closer zoom than towns do.
