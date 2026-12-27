@@ -44,11 +44,14 @@ struct TableShot: @unchecked Sendable {
     /// Only what is new: the parts of an invention, and what stands beside it.
     let parts:StandParts
     let insets:[Inset]?
+    /// Where the view goes on a model.
+    let aim:[Double]?
     init(_ said:[AnyHashable:Any],image:CGImage?,parts:StandParts,insets:[Inset]?) {
         self.image=image;self.parts=parts;self.insets=insets
         state=(said["state"] as? String).flatMap { try? JSONDecoder().decode(TableState.self,from:Data($0.utf8)) }
         tones=(said["tones"] as? [[String:Any]] ?? []).map(Tone.init)
         grips=Dictionary((said["grips"] as? [[Double]] ?? []).map { (Int($0[0]),Array($0.dropFirst())) },uniquingKeysWith:{ a,_ in a })
+        aim=said["aim"] as? [Double]
         lost=said["lost"] as? Bool ?? false
     }
 }
@@ -77,11 +80,11 @@ struct TableShot: @unchecked Sendable {
 
     init(_ table:ScienceData.Table) {
         self.table=table
-        stand=table.kind=="invention" ? ShipStand.invention():nil
-        shape=table.kind != "exhibit" ? Self.high/Self.wide:320.0/480
+        stand=["invention","animal","body","life"].contains(table.kind) ? ShipStand.invention():nil
+        shape=table.staged ? 320.0/480:Self.high/Self.wide
     }
     func open(_ tr:Lang) {
-        let wide=table.kind != "exhibit" ? Self.wide:480
+        let wide=table.staged ? 480:Self.wide
         open=true;lost=false;state=TableState();hand=nil
         send(["kind":table.kind,"id":table.id,"title":tr(table.name),"sub":table.when.map { tr($0) } ?? "","german":tr.de,"wide":wide,"high":Self.high,"dense":TablePage.wide/wide]) {DrawnMap.shared.table($0)}
     }
@@ -150,6 +153,7 @@ struct TableShot: @unchecked Sendable {
             if let made=shot.image {image=made}
             if let new=shot.insets {insets=new}
             stand?.take(shot.parts)
+            if let aim=shot.aim {stand?.aim(aim)}
             if let new=shot.state,new != state {state=new}
             if shot.grips != grips {grips=shot.grips}
             if shot.lost {lost=true}
@@ -166,7 +170,7 @@ struct TableTV: View {
     var body: some View {
         let tr=Lang(de:de)
         Group {
-            let list=start.kind=="invention" ? ScienceData.inventions:ScienceData.shared?.tables ?? []
+            let list=start.kind=="invention" ? ScienceData.inventions:start.kind=="lab" || start.kind=="exhibit" ? ScienceData.shared?.tables ?? []:ScienceData.biology
             if let data=ScienceData.shared,let i=list.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
                 let table=list[i],near=list.filter { $0.halls[0]==table.halls[0] },at=near.firstIndex { $0.kind==table.kind && $0.id==table.id } ?? 0
                 TablePage(table:table,data:data,place:(at,near.count),tr:tr) { way in
@@ -195,6 +199,7 @@ struct TablePage: View {
         _model=State(initialValue:TableModel(table))
     }
     private var steering:Bool {model.hand != nil}
+    private var above:Bool {table.kind=="body" || table.kind=="life"}
 
     var body: some View {
         let high=min(706,Self.wide*model.shape)
@@ -214,6 +219,15 @@ struct TablePage: View {
                         }.accessibilityIdentifier("tableReadings")
                     }
                 }.frame(width:Self.wide,alignment:.leading)
+                VStack(alignment:.leading,spacing:14) {
+                    // On a model the text stands above the buttons, which can be many.
+                    if above,let told=model.state.told,!told.isEmpty {
+                        let lines=told.split(separator:"\n",maxSplits:1)
+                        VStack(alignment:.leading,spacing:6) {
+                            if lines.count>1 {Text(lines[0]).font(.system(size:30,weight:.semibold))}
+                            Text(lines.last ?? "").font(.system(size:23)).lineSpacing(3)
+                        }.frame(maxWidth:.infinity,minHeight:190,alignment:.topLeading).fixedSize(horizontal:false,vertical:true).accessibilityElement(children:.combine).accessibilityIdentifier("tableTold")
+                    }
                 ScrollView {
                     VStack(alignment:.leading,spacing:16) {
                         ForEach(model.state.controls ?? []) {control($0)}
@@ -225,12 +239,14 @@ struct TablePage: View {
                             Button {last = -1;model.take(.pointer)} label: {Label(model.stand==nil ? tr("Point at the picture","Auf das Bild zeigen"):tr("Draw","Zeichnen"),systemImage:"hand.point.up.left")}
                                 .buttonStyle(.tv).focused($focused,equals:-1).accessibilityIdentifier("tablePoint")
                         }
-                        if let told=model.state.told,!told.isEmpty,told != tr(table.ask) {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
+                        if let text=table.text,model.state.told != tr(text) {Text(tr(text)).font(.system(size:24)).lineSpacing(5).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableText")}
+                        if !above,let told=model.state.told,!told.isEmpty,told != tr(table.ask) {Text(told).font(.system(size:24)).lineSpacing(4).fixedSize(horizontal:false,vertical:true).padding(.top,8).accessibilityIdentifier("tableTold")}
                         if let note=table.note {Text(tr(note)).font(.system(size:20)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
                     }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
                 }.padding(-14).focusSection().disabled(steering)
                 .overlay(alignment:.bottom) {
                     if let hand=model.hand,hand != .turn {Hint(text:hand == .pointer ? tr("Arrows move · Select presses · Back ends","Pfeile bewegen · Auswählen drückt · Zurück beendet"):tr("Arrows move · Select lets go","Pfeile bewegen · Auswählen lässt los"))}
+                }
                 }
             }
         }
@@ -255,14 +271,18 @@ struct TablePage: View {
                 Text(tr(table.ask)).font(.system(size:26)).foregroundStyle(Color.quiet)
             }.lineLimit(1).minimumScaleFactor(0.7)
             Spacer()
+            if place.count>1 {
             Text("\(place.at+1) / \(place.count)").font(.small).monospacedDigit().foregroundStyle(Color.quiet).padding(.top,18)
             IconButton(title:tr("Previous experiment","Voriges Experiment"),icon:"chevron.left") {step(-1)}.disabled(place.at==0)
             IconButton(title:tr("Next experiment","Nächstes Experiment"),icon:"chevron.right") {step(1)}.disabled(place.at+1>=place.count).accessibilityIdentifier("nextTable")
+            }
             if table.sound==true {
                 Button {GunSound.shared.toggle()} label: {Label(tr("Sound","Ton"),systemImage:GunSound.shared.on ? "speaker.wave.2":"speaker.slash").labelStyle(.iconOnly)}.buttonStyle(.tv).accessibilityValue(GunSound.shared.on ? "1":"0")
             }
             if let event=table.event {
-                NavigationLink(value:Destination.inventions(.init(event:event))) {Label(tr("The invention","Die Erfindung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")
+                if table.kind=="animal" {
+                    NavigationLink(value:Destination.history(area:"A",event:event)) {Label(tr("On the map","Auf der Karte"),systemImage:"map")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")
+                }else {NavigationLink(value:Destination.inventions(.init(event:event))) {Label(tr("The invention","Die Erfindung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")}
             }
             if let entry=table.entries.first.map({ data.entries[$0] }) {
                 NavigationLink(value:Destination.science(.init(entry:"\(entry.year) \(entry.name[0])"))) {Label(tr("The discovery","Die Entdeckung"),systemImage:"book")}.buttonStyle(.tv).accessibilityIdentifier("tableEntry")

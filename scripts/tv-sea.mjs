@@ -1,5 +1,7 @@
 // Packs the 3D sea battles of the website for Apple TV: ship models, flags, coasts and the course of every ship.
 // The shaders become Metal code, so the water, sky, ships and smoke stay those of the website.
+import {noise as pelt,relief as pelts} from '../src/biology/creature.js'
+import {kinds as tissues} from '../src/biology/tissue.js'
 import {mkdir,readFile,writeFile as write} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {build} from 'vite'
@@ -355,6 +357,36 @@ export async function packSea(out,battles,shaders,models={},measured={}){
   colour+=vGlow.xyz*(kind==20?texture2D(uSide,q).rgb:vec3(1.))+c*vShine.xyz*max(dot(n,lamp/away),0.)*pow(away,-1.7)*.32;
   gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w+.5*edge,0.,1.));`])]
       code+=metal('used',moving({vertexShader:used[0],fragmentShader:used[1]}),corners,['iX','iY','iZ','iTint','iGlow','iLamp','iShine'].map(n=>['float4',n]))
+      // The animals of the museum of biology and the human body, see src/tv/creature.js: a corner follows up to three bones, and coats are drawn as in
+      // src/biology/creature.js. Each bone has its place, a colour with the size of the coat, light of its own and how clear it is.
+      const coats=['fur','wool','shaggy','hide','scale','feather','wet'],hairy=coats.map((name,i)=>{if(!pelts[name])throw Error('No coat '+name);return pelts[name].replace('coat(vec3 p)','coat'+i+'(vec3 p)')}).join('\n')
+      // After the coats come the tissues of the body, see src/biology/tissue.js. A smooth one is an organ with less relief.
+      const inside=['fibre','organ','bone','skin','organ'],insides=inside.map(name=>tissues[name]),made=inside.slice(0,4).map((name,i)=>insides[i][0].replace('coat(vec3 p)','tissue'+i+'(vec3 p)')).join('\n')
+      const skinned=[swap(bare(stand[0]),['void main(){','attribute vec4 aBone,aWeight,iX,iY,iZ,iTint,iGlow;varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\nvoid main(){'],
+        ['vec3 p=position;','vec4 q=vec4(position,1.);vec3 p=vec3(dot(iX,q),dot(iY,q),dot(iZ,q));vGlow=iGlow;vShiny=aWeight.w/255.;vRest=position/max(iTint.w,.001);vBentX=iX.xyz;vBentY=iY.xyz;vBentZ=iZ.xyz;'],
+        ['vec3 n=normal;','vec3 n=normalize(vec3(dot(iX.xyz,normal),dot(iY.xyz,normal),dot(iZ.xyz,normal))+1e-6);'],['vColour=aColour;','vGrain=aColour*2.-1.;vColour=(aBone.w==37.?vec3(1.):aColour*aColour)*iTint.xyz;'],['vKind=aKind;','vKind=aBone.w;'],['vUv2=uv;','vUv2=vec2(0.);']),
+        swap(bare(stand[1]),['void main(){',`varying vec4 vGlow;varying vec3 vRest,vBentX,vBentY,vBentZ;varying float vShiny;varying vec3 vGrain;\n${pelt}\n${hairy}\n${made}
+float coat(int k,vec3 p){return ${coats.map((_,i)=>`k==${i}?coat${i}(p):`).join('')}${inside.map((_,i)=>i<4?`k==${coats.length+i}?tissue${i}(p):`:'tissue1(p)').join('')};}\nvoid main(){`],
+          ['  else if(kind==18)gloss=1.6;',`  else if(kind>=30){
+    int k=kind-30;float far=1.-smoothstep(.45,2.,length(fwidth(vRest))),high=mix(.5,coat(k,vRest),far);
+    if(k<7){c*=.72*(k==6?.92+.16*high:.66+.62*high);gloss=k==6?1.1:k==3||k==4?.3:.1;through=k<3?.12:0.;}
+    else{
+      c*=${insides.map(([,shade],i)=>(i<4?`k==${coats.length+i}?`:'')+shade+'*high').join(':')};gloss=k==9||k==10?.12:.8;through=k==10?.1:0.;
+      if(vShiny>.01){vec3 v=vRest*.13+n3(vRest*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;c=mix(c,vec3(.42,.03,.05),net*vShiny*far);}
+    }
+    if(far>.02){
+      vec3 slope=vec3(coat(k,vRest+vec3(.2,0.,0.)),coat(k,vRest+vec3(0.,.2,0.)),coat(k,vRest+vec3(0.,0.,.2)))-coat(k,vRest);
+      vec3 lean=vec3(dot(vBentX,slope),dot(vBentY,slope),dot(vBentZ,slope))*(k==6?.4:k==5?.9:k==0?1.1:k<7?1.7:k==11?.13:k==8?.5:k==7?.95:k==9?.55:.3)*far;
+      n=normalize(n-lean+n*dot(n,lean));
+    }
+  }
+  else if(kind==0)gloss=.1+vShiny*1.8;
+  else if(kind==18)gloss=1.6;`],
+          [end,'  colour+=vGlow.xyz;\n  gl_FragColor=vec4(colour,vGlow.w>.94?1.:clamp(vGlow.w*(.25+1.6*pow(1.-abs(dot(n,view)),2.)),0.,1.));'])]
+      const bones=metal('skin',moving({vertexShader:skinned[0],fragmentShader:skinned[1]}),[[f3,'position'],[f3,'normal'],['colour','aColour'],['bytes','aBone'],['bytes','aWeight']],['iX','iY','iZ','iTint','iGlow'].map(n=>['float4',n]))
+      const single=/m\.(i[XYZ])=all\[nth\]\.\1;/g,one=/m\.(iTint|iGlow)=all\[nth\]\.\1;/g
+      if(bones.match(single)?.length!==3||bones.match(one)?.length!==2)throw Error('Bones not found in the shader of the skin')
+      code+=bones.replace(single,(_,n)=>`m.${n}=(float4(all[points[id].aBone.x].${n})*m.aWeight.x+float4(all[points[id].aBone.y].${n})*m.aWeight.y+float4(all[points[id].aBone.z].${n})*m.aWeight.z)/255;`).replace(one,(_,n)=>`m.${n}=all[points[id].aBone.x].${n};`)
       code+=metal('resin',{vertexShader:resin[0].replaceAll('uv.x','aLift'),fragmentShader:bare(resin[1])},[[f3,'position'],[f3,'normal'],['float','aLift']])
       code+=metal('card',card,[[f3,'position'],['float2','uv']])+metal('shadow',shadow,[[f3,'position'],['float2','uv']])+metal('ground',ground,corner)
       const some=battles.find(b=>b.sea.land)

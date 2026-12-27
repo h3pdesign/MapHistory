@@ -53,7 +53,7 @@ test('ships and aircraft of the sea battles are heard when they are near',async(
 test('tanks, aircraft and ships of the land battles are heard',async()=>{
   for(const {id} of battles.filter(b=>!b.sea)){
     const {units}=await loadBattle(id),known=fielded[id]||{},names=units.map(u=>u[2])
-    assert.deepEqual(units.filter(u=>!/^(Infantry|Cavalry|Artillery)$/.test(u[1])&&!(u[2] in known)).map(u=>u[2]),[],`${id}: these units have no sound. Add them to fielded in src/motors.js, see docs/sounds.md`)
+    assert.deepEqual(units.filter(u=>!/^(Infantry|Archers|Cavalry|Artillery)$/.test(u[1])&&!(u[2] in known)).map(u=>u[2]),[],`${id}: these units have no sound. Add them to fielded in src/motors.js, see docs/sounds.md`)
     assert.deepEqual(Object.keys(known).filter(name=>!names.includes(name)),[],`${id}: names in fielded that are no unit`)
     for(const [name,entry] of Object.entries(known))if(entry)assert.ok(entry[1]?.drive,`${id}: ${name}`)
   }

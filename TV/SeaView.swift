@@ -209,15 +209,18 @@ final class SeaCanvas: MTKView {
 
     func show(_ next:ShipStand) {
         if stand !== next {stand=next;booth=nil}
-        if booth==nil,let parts=next.parts {
-            var made=Booth()
-            for (name,part) in parts.meshes {
+        if booth==nil || next.added != nil,let parts=next.parts {
+            var made=booth ?? Booth()
+            let new=booth==nil ? parts:next.added ?? parts
+            made.shaded=false
+            next.added=nil
+            for (name,part) in new.meshes where name != "live" {
                 guard let points=buffer(data:part.points) else {continue}
                 if let index=part.index,let list=buffer(data:index) {made.meshes[name]=Mesh(points:points,index:list,count:index.count/4)}
-                else if parts.facts?.items != nil {if name=="ship" {made.loose=points}}
+                else if parts.facts?.items != nil || parts.facts?.skin != nil {if name=="ship" {made.loose=points}}
                 else {made.rope=points;made.ropes=part.points.count/24}
             }
-            for (name,image) in parts.pictures {made.pictures[name]=texture(image)}
+            for (name,image) in new.pictures {made.pictures[name]=texture(image)}
             // Both pictures of the ground lie flat or upright, with the place in the picture beside each corner.
             if let f=parts.facts {
                 let p=f.plate,x=Float(p[0]),y=Float(p[1]),z=Float(p[2]),a=Float(p[3]/2),b=Float(p[4]/2)
@@ -247,6 +250,19 @@ final class SeaCanvas: MTKView {
             e.drawPrimitives(type:.triangle,vertexStart:item.from,vertexCount:item.count)
         }
     }
+    /// An animal, whose corners follow up to three bones, or the parts of a body. Clear ones come last.
+    private func skin(_ e:MTLRenderCommandEncoder,_ stand:ShipStand,_ booth:Booth,_ parts:[StandParts.Facts.Skin],clear:Bool) {
+        guard !stand.live.isEmpty,let bones=buffer(stand.live) else {return}
+        e.setVertexBuffer(bones,offset:0,index:1)
+        var last=""
+        for part in parts where stand.live.count>=part.row*20+20 && stand.live[part.row*20+15]>=0 && (stand.live[part.row*20+19]<0.95)==clear {
+            let name=part.mesh ?? "skin"
+            guard let mesh=booth.meshes[name] else {continue}
+            if name != last {e.setVertexBuffer(mesh.points,offset:0,index:0);last=name}
+            e.setVertexBufferOffset(80*part.row,index:1)
+            e.drawIndexedPrimitives(type:.triangle,indexCount:part.count==0 ? mesh.count:part.count,indexType:.uint32,indexBuffer:mesh.index,indexBufferOffset:4*part.from)
+        }
+    }
     /// A picture whose rows run upwards, as the shaders of the web read it.
     private func texture(_ image:CGImage)->MTLTexture? {
         let w=image.width,h=image.height
@@ -267,11 +283,12 @@ final class SeaCanvas: MTKView {
             e.setVertexBytes(&view,length:64,index:4)
         }
         let spec=stand.spec,berth=spec.model.map { SeaScene.Berth(name:$0,detail:2,steel:spec.steel==true) },kit=berth.flatMap { kit($0) }
-        let items=facts.items,hull=booth.meshes["ship"] ?? kit?.hull,name=items != nil ? "used":kit==nil ? "stand":spec.steel==true ? "steel":"hull",guns=stand.guns,ranges=stand.ranges
+        let items=facts.items,hull=booth.meshes["ship"] ?? kit?.hull,name=facts.skin != nil ? "skin":items != nil ? "used":kit==nil ? "stand":spec.steel==true ? "steel":"hull",guns=stand.guns,ranges=stand.ranges
         var row=(spec.row ?? []).map(Float.init)
         if spec.steel==true,let guns,row.count>9 {row[8]=Float(guns.aim);row[9]=Float(guns.trained)}
         func ship(_ e:MTLRenderCommandEncoder,_ view:simd_float4x4,ink:Bool=true) {
             if let items {parts(e,stand,booth,items,ink ? 0:nil);return}
+            if let own=facts.skin {skin(e,stand,booth,own,clear:false);return}
             guard let hull else {return}
             e.setVertexBuffer(hull.points,offset:0,index:0)
             if let kit {
@@ -357,6 +374,12 @@ final class SeaCanvas: MTKView {
             e.setRenderPipelineState(p)
             e.setVertexBuffer(hull.points,offset:0,index:0)
             e.drawIndexedPrimitives(type:.triangle,indexCount:glass.count,indexType:.uint32,indexBuffer:hull.index,indexBufferOffset:4*glass.from,instanceCount:1)
+        }
+        if let own=facts.skin,own.count>1,let p=pipeline("skin",.over) {
+            set(e,view,scale:scale)
+            e.setDepthStencilState(far)
+            e.setRenderPipelineState(p)
+            skin(e,stand,booth,own,clear:true)
         }
         // What shines, glass and halos of an invention, one after the other
         if let items {

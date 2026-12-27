@@ -39,7 +39,7 @@ export function airAt(rows,t){
   return u.map((x,j)=>x+(v[j]-x)*k)
 }
 
-const buff='#cdbf9f',grey='#7d7f80',dull='#5b5a4c'
+const bare='#b98863',buff='#cdbf9f',grey='#7d7f80',dull='#5b5a4c'
 // What an army wears, as far as small figures show it. The coat has the colour of the army on the map.
 const wear={
   shako:{foot:'shako',arms:'musket',legs:'#ddd7c7',trim:'#b8352c',epaulettes:true},british:{trim:'#e8e0c8',epaulettes:true,foot:'shako',arms:'musket',legs:'#8d8f90'},prussian:{trim:'#b8352c',foot:'shako',arms:'musket',legs:'#6f7275'},
@@ -48,6 +48,14 @@ const wear={
   union:{foot:'kepi',arms:'musket',legs:'#8fa3b8',belts:'#2b2622',pack:'#33302c'},rebel:{foot:'slouch',arms:'musket',legs:'#9a917c',belts:null,pack:'#b3a88e'},
   french70:{foot:'kepi',arms:'musket',legs:'#a8382e',pack:'#8a6a45'},german70:{foot:'pickel',arms:'musket',legs:'#3a3c42',pack:'#8a6a45'},
   thirty:{foot:'broad',arms:'musket',legs:buff,belts:'#7a5c3a',pack:null,pikes:true,horse:'broad'},
+  // Before gunpowder. The shields have the colour of the army, or the coat where there are none. bow is what differs for the archers.
+  hoplite:{foot:'corinthian',arms:'spear',shield:'round',tunic:'#ddd3bb',trim:'#b08d4a',legs:bare,boot:'#b08d4a',belts:null,pack:null,flags:false},
+  persian:{foot:'tiara',arms:'spear',shield:'oval',tunic:'#b58a55',arm:'#8d5a3c',trim:'#7a3f2e',legs:'#7b5a3c',boot:'#5a3f2a',belts:null,pack:null,flags:false,bow:{tunic:'#a8714a'}},
+  roman:{foot:'galea',arms:'sword',shield:'oval',tunic:'#a7a69f',trim:'#8d8c86',legs:bare,boot:'#6d4a30',belts:null,pack:null,flags:false},
+  punic:{foot:'galea',arms:'sword',shield:'oval',tunic:'#ded5bf',trim:'#b8a88a',legs:bare,boot:'#6d4a30',belts:null,pack:null,flags:false},
+  saxon:{foot:'nasal',arms:'spear',shield:'kite',tunic:'#85898a',trim:'#6d7172',legs:'#7b6a4c',boot:'#5a3f2a',belts:null,pack:null},
+  norman:{foot:'nasal',arms:'spear',shield:'kite',tunic:'#8b8f90',trim:'#6d7172',legs:'#6f5f48',boot:'#5a3f2a',belts:null,pack:null,lance:true,bow:{foot:'hood',tunic:'#8a7350',arm:'#8a7350'}},
+  knight:{foot:'bascinet',arms:'sword',arm:'#9ba0a3',trim:'#d9c27a',legs:'#92979a',boot:'#7d8285',belts:null,pack:null,lance:true,bard:true,bow:{foot:'hood',arm:'#cfc7b2',legs:'#6b5a48',boot:'#4a3626'}},
   gi:{coat:['#5f6a3c','#566138','#6a7244'],trim:'#6b6a48',foot:'helmet',arms:'short',legs:'#77765a',belts:null,pack:'#7f7b5a',skirt:false},german44:{coat:['#4d5a58','#46525a','#55605a'],trim:'#2f3834',foot:'stahlhelm',arms:'short',legs:grey,belts:null,pack:dull,skirt:false}
 }
 const dressed=(...names)=>names.map(n=>wear[n])
@@ -55,6 +63,10 @@ const plain=[[0,.35,.5,0]]
 const american={trees:['leaf'],houses:'wood',dress:dressed('union','rebel')}
 // Weather as reported where docs/battles.md names it, otherwise the usual weather of the season.
 export const scenes={
+  marathon:{old:true,season:'summer',trees:['leaf'],houses:'mud',wind:40,weather:[[0,.1,.9],[1,.12,1.3,.4],[3,.08,.9],[7,.1,1]],dress:dressed('hoplite','persian')},
+  cannae:{old:true,season:'desert',trees:['leaf'],houses:'mud',wind:150,weather:[[0,.05,1.1,.3],[2,.05,1.2],[5,.08,1.9],[8,.1,1.6]],dress:dressed('punic','roman')},
+  hastings:{old:true,season:'autumn',houses:'wood',wind:230,weather:[[0,.5,1.1,.4],[2,.45,.8],[7,.5,1.2,.4]],dress:dressed('saxon','norman')},
+  agincourt:{old:true,season:'autumn',trees:['leaf','bare'],houses:'plaster',wind:230,weather:[[0,.85,1.5,.6],[2,.8,1.1,.2],[7,.85,1.3,.3]],dress:dressed('knight','knight')},
   lutzen:{season:'autumn',houses:'plaster',wind:240,weather:[[0,.9,2.4,1],[1,.8,2,.8],[3,.5,1.5,.4],[5,.8,2.4,.8],[8,.85,2.4,.8],[11,.9,1.6,.5]],fires:[[1,11,235,640,1.6],[1,11,262,700,1.8],[1.3,11,225,735,1.3],[2,9,300,665]],dress:dressed('thirty','thirty')},
   nordlingen:{season:'summer',trees:['leaf','needle'],weather:[[0,.4,.7],[3,.3,1,.35],[6,.3,.7]],dress:dressed('thirty','thirty')},
   rivoli:{season:'winter',trees:['bare','needle'],houses:'stone',snow:.75,wind:20,weather:[[0,.4,.8,.3],[3,.35,.7,.3],[6,.3,.5]],dress:dressed('bicorne','crest')},

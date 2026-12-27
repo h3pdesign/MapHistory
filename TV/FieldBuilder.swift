@@ -23,12 +23,12 @@ struct FieldPlans: Decodable, Sendable {
         let wind,ice,snow,shore:Double
         /// Grass, stubble, ploughed earth, floor of the woods, rock.
         let season:[[Double]]
-        let dry,photo,dust,modern:Bool
+        let dry,photo,dust,modern,old:Bool
         /// From, to, x, y and size.
         let fires:[[Double]]
         let colours:[[Double]]
         let coats:[[[Double]]]
-        let pikes:[Bool]
+        let pikes,flags:[Bool]
         let paint:[String]
     }
     let hours:[Hour]

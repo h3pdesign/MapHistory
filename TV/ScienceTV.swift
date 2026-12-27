@@ -58,7 +58,13 @@ struct ScienceData: Decodable, Sendable {
         /// Of an invention: its event, its date and what its model follows.
         let event:Int?
         let when,note:[String]?
+        /// Of an animal: its story.
+        let text:[String]?
+        /// Drawn on the stage of src/exhibits/stage.js.
+        var staged:Bool {kind=="exhibit" || kind=="touch"}
     }
+    /// What can be used in the museum of biology.
+    static let biology:[Table]=CollectionFiles.read("biology/tables") ?? []
     /// The machines of src/inventions that can be used.
     static let inventions:[Table]=CollectionFiles.read("inventions/models") ?? []
     let fields:[Field]
@@ -240,7 +246,7 @@ private struct EntryPicture: View {
         else {Color.tint.overlay {Image(systemName:data.symbol(entry)).font(.system(size:60)).foregroundStyle(Color(hex:data.field(entry).tone).opacity(0.6))}}
     }
 }
-private struct FilledPicture: View {
+struct FilledPicture: View {
     let file:String
     let size:Int
     @State private var image:UIImage?
