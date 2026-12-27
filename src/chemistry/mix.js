@@ -14,7 +14,7 @@ import {small} from './cabinet.js'
 import {labById} from './labList.js'
 
 // The table on which visitors put elements and substances together. try.js decides what happens, vessel.js draws it, words.js tells it.
-const shelves=[
+export const shelves=[
   ['air',['Gases','Gase'],'H2O CO2 CO CH4 NH3 HCl H2S SO2 SO3 NO NO2 N2O HF'],
   ['ores',['Ores and minerals','Erze und Minerale'],'Fe2O3 Fe3O4 FeS2 CuO Cu2O Cu2S SnO2 PbS ZnO ZnS HgS HgO Ag2O Ag2S MnO2 Cr2O3 TiO2 WO3 NiO Al2O3 SiO2 CaCO3 MgCO3 CaF2'],
   ['salts',['Salts, bases, oxides','Salze, Basen, Oxide'],'NaCl KCl NaHCO3 Na2CO3 K2CO3 NH4Cl CaO Ca(OH)2 NaOH KOH LiOH MgO PbO PbO2 V2O5 P4O10 Na2O2 KO2 CaH2 LiH Mg3N2 Li3N']

@@ -497,7 +497,7 @@ struct CollectionHome: View {
             let word=parts.count>1 ? String(parts[1]):"cards"
             return [.historians(HistoriansStart(link:"#historians="+word) ?? .init())]
         }
-        if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
+        if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry","mix"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}

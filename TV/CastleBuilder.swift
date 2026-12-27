@@ -114,6 +114,8 @@ enum CastleBuilder {
         guard let source=CollectionFiles.text("builder.js"),let land=CollectionFiles.data("castles/"+id+".hull"),let js=JSContext(),let ref=js.jsGlobalContextRef else {return nil}
         js.exceptionHandler={ _,error in NSLog("Castles: %@ %@",error?.toString() ?? "",error?.objectForKeyedSubscript("stack")?.toString() ?? "") }
         js.evaluateScript(source)
+        // The castle is there when this call returns, since nothing in it waits for anything.
+        js.objectForKeyedSubscript("castles")?.invokeMethod("prepare",withArguments:[id])
         let bytes=UnsafeMutableRawPointer.allocate(byteCount:max(1,land.count),alignment:16)
         land.copyBytes(to:bytes.assumingMemoryBound(to:UInt8.self),count:land.count)
         guard let buffer=JSObjectMakeArrayBufferWithBytesNoCopy(ref,bytes,land.count,{ bytes,_ in bytes?.deallocate() },nil,nil),

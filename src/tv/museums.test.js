@@ -53,11 +53,22 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   // The museum of chemistry: all elements and experiments, with facts in both languages and links that lead somewhere.
   const chemistry=museums['chemistry/tables'],signs=new Set(chemistry.filter(t=>t.kind==='element').map(t=>t.id)),discoveries=new Set((await read('science/science.json')).rows.map(([year,title])=>year+' '+title))
   delete museums['chemistry/tables']
+  // Its shelf: every way to the table names things that stand there, and a temperature that the table has.
+  const shelf=museums['chemistry/shelf'],ready=new Set(shelf.things.map(t=>t.id)),laid=([kind,id])=>{
+    const [things,heat]=id.split('@')
+    assert.equal(kind,'mix');assert.ok(things.split(',').length<=3&&things.split(',').every(t=>ready.has(t))&&(!heat||+heat>20&&+heat<=3000),id)
+  }
+  delete museums['chemistry/shelf']
+  assert.equal(ready.size,shelf.things.length);assert.equal(shelf.things.filter(t=>t.group==='elements').length,118)
+  for(const t of shelf.things)assert.ok(t.name.length===2&&t.name.every(Boolean)&&/^#[\da-f]{6}$/i.test(t.colour)&&t.signs.length&&(t.group==='elements'||shelf.groups.some(g=>g.id===t.group)),t.id)
+  for(const {go,name} of shelf.ideas){laid(go);assert.ok(name.every(Boolean))}
   Object.assign(known,{element:signs,chemistry:new Set(chemistry.filter(t=>t.kind==='chemistry').map(t=>t.id)),bench:new Set(benches.map(b=>b.id)),lab:new Set(labs.filter(l=>!l.space).map(l=>l.id))})
   assert.equal(signs.size,118);assert.equal(known.chemistry.size,9)
   for(const t of chemistry){
     assert.ok(existsSync(out+'/'+t.picture),t.id)
-    assert.ok([t.name,t.ask,t.text,...t.facts?.flatMap(f=>[f.name,f.value])||[]].every(pair=>pair.length===2&&pair.every(word=>word&&!/undefined|NaN/.test(word))),t.id)
+    assert.ok([t.name,t.ask,t.text,...t.facts?.flatMap(f=>[f.name,f.value])||[]].every(pair=>pair.length===2&&pair.every(word=>word&&!/undefined|\bNaN\b/.test(word))),t.id)
+    for(const {name,what,go} of [...t.deeds||[],...t.compounds||[]]){laid(go);assert.ok([...name,...what].every(word=>word&&!/undefined|\bNaN\b/.test(word)),t.id+' '+go)}
+    if(t.kind==='element')assert.ok(t.use.every(Boolean)&&(t.few||t.deeds.length>5)&&t.more.every(f=>f.value.every(word=>word&&!/undefined|\bNaN\b/.test(word))),t.id)
     for(const {name,go:[kind,id]} of t.links)assert.ok(name.every(Boolean)&&(kind==='science'?discoveries.has(id):known[kind].has(id)),kind+' '+id)
   }
   const fact=(sign,name)=>chemistry.find(t=>t.id===sign).facts.find(f=>f.name[0]===name)?.value

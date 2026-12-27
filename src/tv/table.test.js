@@ -23,7 +23,7 @@ test('every flat experiment, every exhibit, every invention, every element and e
   }})
   vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
   const atlas=vm.runInContext('atlas',world),rest=()=>new Promise(done=>setTimeout(done,6)),act=order=>atlas.tableAct(JSON.stringify(order))
-  for(const [kind,list] of [['lab',labs.filter(({space})=>!space)],['exhibit',exhibits],['invention',Object.keys(looks).map(id=>({id}))],['object',modelled.map(id=>({id}))],['element',elements.map(({sign})=>({id:sign}))],['chemistry',experiments]])for(const {id} of list){
+  for(const [kind,list] of [['lab',labs.filter(({space})=>!space)],['exhibit',exhibits],['invention',Object.keys(looks).map(id=>({id}))],['object',modelled.map(id=>({id}))],['mix',['H,O','CuO,C@950','CaCO3','Cu,AgNO3(aq)','Na,Cl@105','Xe,F@300','Og,O','Cu,Sn@1050'].map(id=>({id}))],['element',elements.map(({sign})=>({id:sign}))],['chemistry',experiments]])for(const {id} of list){
     lost=false;errors=[]
     let state,facts
     painted=0
@@ -38,8 +38,9 @@ test('every flat experiment, every exhibit, every invention, every element and e
     await look()
     // Most objects of the Napoleon museum are only turned.
     if(kind!=='object'||id==='chappe')assert.ok(state?.controls?.length,id+' has no controls')
-    if(kind!=='object'&&kind!=='element')assert.ok(state.told,id+' says nothing')
+    if(!['object','element','mix'].includes(kind))assert.ok(state.told,id+' says nothing')
     assert.ok(painted,id+' is not drawn')
+    if(kind==='mix')assert.ok(state.mix.title&&state.mix.text,id+' has no outcome')
     if(['invention','object','element'].includes(kind))assert.ok(facts.items.length&&facts.box.every(Number.isFinite),id+' has no model')
     for(let i=0;i<(state?.controls?.length||0);i++){
       const c=state.controls[i]

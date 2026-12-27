@@ -69,7 +69,7 @@ extension MuseumData {
         case "napoleon": return .napoleon(go[1])
         case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
         case "napoleon-march": return .museum("napoleon",view:"march")
-        case "object","element","chemistry","lab": return .table(.init(kind:go[0],id:go[1]))
+        case "object","element","chemistry","lab","mix": return .table(.init(kind:go[0],id:go[1]))
         case "bench": return .bench(go[1])
         case "unit": return .ships(.init(ship:go[1]))
         case "art": return .art(.init(work:go[1]))
@@ -81,7 +81,7 @@ extension MuseumData {
 }
 extension MuseumData.Link {
     @MainActor var page:Destination? {MuseumData.page(go)}
-    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","science":"lightbulb"][go[0]] ?? "photo.artframe"}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb"][go[0]] ?? "photo.artframe"}
 }
 extension MuseumData.Item {
     @MainActor var page:Destination? {
@@ -126,6 +126,7 @@ struct MuseumTV: View {
                 case "march": MarchWing(tr:tr)
                 case "fontane": FontaneRoom(tr:tr)
                 case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
+                case "mix": MixWing(wing:wing,tr:tr)
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
                 default: Halls(wing:wing,tr:tr).id(wing.id)
                 }
