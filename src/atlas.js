@@ -1926,7 +1926,7 @@ export function createAtlas(){
     el.classList.add('pageOnly')
     el.showModal()
     await needChronicle()
-    await show?.()
+    if(el.open)await show?.()
   }
   el.addEventListener('click',e=>{
     if(!alone()||!e.target.closest('.inventionGallery [data-close],.overviewHead>.icon:not(.goBack)'))return
@@ -2009,6 +2009,8 @@ export function createAtlas(){
         el.removeAttribute('aria-busy')
       }
     }
+    // Another view was chosen while the map was loading.
+    if(!el.open)return
     if(!globe&&location.hash!=='#forster-map')changeProjection(true)
     modeLabels()
     foot.open=true
