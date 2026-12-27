@@ -10,7 +10,7 @@ import {labs} from '../scienceLabs.js'
 import {exhibits} from '../exhibits/list.js'
 import {HIGH,WIDE,stage} from '../exhibits/stage.js'
 import {animal,endCreature,moveCreature} from './creature.js'
-import {endInvention,invention,moveInvention} from './invention.js'
+import {endInvention,invention,moveInvention,object} from './invention.js'
 import {heard} from './inventionSound.js'
 import {closeLife,moveLife,openLife} from './life.js'
 import {beginnings,touches} from '../biology/touchList.js'
@@ -53,14 +53,14 @@ export function closeTable(){
 }
 // Of an invention: what is still to be typed, the time of the last picture, what the app has to know of the model, and the small pictures beside it.
 // Kinds of models that stand as such in the picture: how each moves on, and how it is cleared away.
-const moves={invention:moveInvention,animal:moveCreature,body:moveBody,life:moveLife},modelled=()=>kindOf in moves
+const moves={invention:moveInvention,object:moveInvention,animal:moveCreature,body:moveBody,life:moveLife},modelled=()=>kindOf in moves
 let kindOf='',typing=null,tick=0,facts=null,seenBefore=new Map()
 const staged=kind=>kind==='exhibit'||kind==='touch'
 /** An exhibit of the museum of biology, which has the same stage as those of science. */
 const touching=id=>{const early=beginnings.some(e=>e.id===id);return {...(early?beginnings:touches).find(e=>e.id===id),load:()=>early?import('../biology/beginning.js'):import('../biology/touch.js')}}
-/** text holds {kind:'lab', 'exhibit', 'touch', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
+/** text holds {kind:'lab', 'exhibit', 'touch', 'object', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
 export function openTable(text){
-  const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
+  const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='object'?object:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):exhibits.find(e=>e.id===id)
   closeTable()
   if(!own&&kind!=='bench')return
   kindOf=kind

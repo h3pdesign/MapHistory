@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Plus,Scissors,Tag,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Plus,Scissors,Tag,X} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -7,6 +7,8 @@ import {leaving} from './trail.js'
 import {fetch} from './files.js'
 import {app} from './app.js'
 import {castles3d} from './castles/index.js'
+import {hallOf,halls,parts,placeOf} from './castles/halls.js'
+import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {spanText} from './routeCard.js'
 import {century,grouped,tileWall} from './tileWall.js'
 import './shipRegister.css'
@@ -23,15 +25,18 @@ const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),
 const label=(b,text)=>{b.title=text;b.setAttribute('aria-label',text);return b}
 const icon=createElement
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('ß','ss').replaceAll('ø','o').replaceAll('æ','ae')
-const orders={place:['By country','Nach Land'],year:['By year','Nach Jahr'],name:['By name','Nach Namen']}
+const orders={hall:['In halls','In Sälen'],place:['By country','Nach Land'],year:['By year','Nach Jahr'],name:['By name','Nach Namen']}
 
-/** The section with the castles in 3D: a gallery of all, and one castle on the stage, its building stages, sights and cuts, and its story beside it. */
+// The four that stand at the entrance.
+const faces=['krak','neuschwanstein','alhambra','chambord']
+
+/** The museum of castles: halls with a table model of each, the same as a gallery by country, year or name, and one castle on the stage, its building stages, sights and cuts, and its story beside it. */
 export function createCastles(leave){
   const el=make('dialog')
   el.id='castles'
   el.innerHTML=`<header><button class="icon" data-back></button><h1></h1><div class="spacer"></div></header>
     <div class="shipTools"><input type="search"><select></select><span role="status"></span><div class="shipPeriods" role="group"></div></div>
-    <div class="shipWall" tabindex="-1"><p class="shipLead"></p><div class="shipTiles"></div><button class="shipMore"></button></div>
+    <div class="shipWall" tabindex="-1"><div class="castleHalls"></div><p class="shipLead"></p><div class="shipTiles"></div><button class="shipMore"></button></div>
     <section class="castleStage"><div class="castleView"></div><div class="castleNames"></div><p class="castleWait" role="status"></p>
       <div class="castleSwitches" role="group"></div><div class="castleZoom"></div>
       <div class="castleCuts" hidden></div><div class="castleTold" hidden></div><div class="castleTimes" role="group"></div></section>
@@ -42,6 +47,9 @@ export function createCastles(leave){
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
   q('[data-back]').onclick=()=>leave()
+  let nav=museumNav('castles')
+  const wallEl=q('.shipWall'),rooms=q('.castleHalls'),plan=hallPlan(wallEl,()=>t('Halls','Säle'))
+  header.after(nav);q('.shipTools').after(plan.el)
   const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=grouped(castles3d,c=>c.place[0]).sort((a,b)=>b[1].length-a[1].length).map(([,all])=>all[0].place)
   const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about)))})
   let land=''
@@ -59,18 +67,51 @@ export function createCastles(leave){
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&whole()){el.classList.remove('immersive');drawSwitches()}})
   el.addEventListener('cancel',e=>{if(whole()){e.preventDefault();fullscreen(false)}})
 
-  /** The gallery: all castles as tiles, by country, year or name. */
+  /** A castle on its table. One whose table is not drawn yet hangs its view there instead. */
+  const table=(c,loading='lazy')=>{const img=Object.assign(new Image(640,600),{alt:'',decoding:'async',loading});img.onerror=()=>{img.onerror=null;img.className+=' flat';img.src=c.picture};img.src=c.table;return img}
+  /** The halls with the castles found. The entrance and the hall of the parts stand there only as long as nothing is searched. */
+  function drawHalls(found,all){
+    const shown=halls.map(own=>({own,items:own.castles.filter(c=>found.includes(c))})).filter(h=>h.items.length).map(({own,items})=>({id:own.id,number:own.number,title:of(own.title),wall:own.wall,
+      el:hall({number:own.number,title:of(own.title),dates:of(own.dates),text:of(own.text),wall:own.wall,standing:items.map(c=>exhibit({thing:table(c),label:[of(c.name),[of(c.place),spanText(c.years)].join(' · ')],open:()=>{leaving();show(c)}}))})}))
+    if(all){
+      const title=t('The parts of a castle','Die Teile einer Burg'),wall='#8a7a5c'
+      shown.unshift({id:'parts',number:1,title,wall,el:hall({number:1,title,text:t('What each wall, tower and ditch was for. Choose a picture to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Bild, um im Modell vor der Stelle zu stehen.'),wall,
+        hanging:parts.map(p=>exhibit({thing:Object.assign(new Image(640,440),{src:p.picture,alt:'',decoding:'async',loading:'lazy'}),label:[of(p.name),of(p.text),of(p.castle.name)],open:()=>{leaving();visitPart(p)}}))})})
+    }
+    const door=all&&make('section','castleDoor',make('div','',make('h2','',t('Castles to walk around','Burgen zum Umrunden')),
+      make('p','',t(`${castles3d.length} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.`,`${castles3d.length} Burgen und Schlösser als Modelle auf dem Tisch, nachgebaut nach Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Jedes öffnet sich in 3D.`))),
+      make('div','castleRow',faces.map(id=>castles3d.find(c=>c.id===id)).map(c=>button('',()=>{leaving();show(c)},table(c,'eager'),make('span','',of(c.name))))))
+    for(const h of shown)h.el.dataset.hall=h.id
+    rooms.replaceChildren(...[door,...shown.map(h=>h.el)].filter(Boolean))
+    plan.draw(shown)
+  }
+  /** The place in a castle that shows one of its parts, with what it was for. */
+  async function visitPart(part){
+    await show(part.castle)
+    if(entry!==part.castle||!stage)return
+    const place=placeOf(castle,part)
+    if(place.cut){shown();setCut(place.cut)}else visit(place)
+    tellPart(part)
+  }
+  /** The museum: all castles in halls, or as tiles by country, year or name. */
   function filter(){
+    // The halls stand in for the countries.
+    const inHalls=order.value==='hall'
+    chips.hidden=inHalls
+    if(inHalls)land=''
     const terms=plain(search.value.trim()).split(/\s+/),found=castles3d.filter(c=>(!land||c.place[0]===land)&&terms.every(w=>plain([...c.name,...c.place,...c.about,...c.years].join(' ')).includes(w)))
-    if(order.value==='place')wall.groups(grouped(found,c=>c.place[0],lands.map(l=>l[0])).map(([,items])=>({title:of(items[0].place),items})))
-    else wall.list(order.value==='name'?found.toSorted((a,b)=>of(a.name).localeCompare(of(b.name),language)):found.toSorted((a,b)=>a.years[0]-b.years[0]),order.value==='year'?c=>century(c.years[0]):null)
-    if(!found.length)q('.shipTiles').append(make('p','nothing',t('No castle matches. Try another word.','Keine Burg passt dazu. Versuchen Sie es mit einem anderen Wort.')))
+    wallEl.classList.toggle('inHalls',inHalls)
+    plan.el.hidden=!inHalls
+    if(inHalls){wall.list([]);drawHalls(found,!search.value.trim())}
+    else{rooms.replaceChildren();if(order.value==='place')wall.groups(grouped(found,c=>c.place[0],lands.map(l=>l[0])).map(([,items])=>({title:of(items[0].place),items})))
+    else wall.list(order.value==='name'?found.toSorted((a,b)=>of(a.name).localeCompare(of(b.name),language)):found.toSorted((a,b)=>a.years[0]-b.years[0]),order.value==='year'?c=>century(c.years[0]):null)}
+    if(!found.length)(inHalls?rooms:q('.shipTiles')).append(make('p','nothing',t('No castle matches. Try another word.','Keine Burg passt dazu. Versuchen Sie es mit einem anderen Wort.')))
     q('[role=status]').textContent=found.length===1?t('1 castle','1 Burg'):t(`${found.length} castles`,`${found.length} Burgen`)
     for(const b of chips.children)b.setAttribute('aria-pressed',String(b.dataset.land===land))
   }
   function drawWall(){
     search.placeholder=t('Castle or country','Burg oder Land');search.setAttribute('aria-label',t('Search the castles','Burgen durchsuchen'))
-    const chosen=order.value||'place'
+    const chosen=order.value||'hall'
     order.setAttribute('aria-label',t('Order','Sortierung'));order.replaceChildren(...Object.entries(orders).map(([id,name])=>new Option(of(name),id)));order.value=chosen
     chips.setAttribute('aria-label',t('Country','Land'))
     chips.replaceChildren(...[['','All','Alle'],...lands.map(l=>[l[0],...l])].map(([id,...name])=>{const b=button('',()=>{land=id;filter()},of(name));b.dataset.land=id;return b}))
@@ -79,9 +120,11 @@ export function createCastles(leave){
     filter()
   }
   search.oninput=order.onchange=filter
-  function gallery(){
+  function gallery(at){
     asked++;clear();entry=castle=cut=null;el.classList.remove('one')
+    if(at){search.value=land='';order.value='hall'}
     drawWall();el.dispatchEvent(new CustomEvent('castlechange',{detail:''}))
+    if(at)rooms.querySelector(`[data-hall="${at}"]`)?.scrollIntoView()
   }
 
   const tell=()=>el.dispatchEvent(new CustomEvent('castlechange',{detail:`castle=${entry.id}${castle&&year!==castle.usual?'&year='+year:''}`}))
@@ -151,7 +194,7 @@ export function createCastles(leave){
     return make('div','castleNow',make('small','',String(y)),make('strong','',of(name)),make('p','',of(text)))
   }
   function story(){
-    const near=castles3d.filter(c=>c!==entry&&c.place[0]===entry.place[0]),others=[...near,...castles3d.filter(c=>c!==entry&&!near.includes(c))].slice(0,4)
+    const room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
       castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t('Whole castle','Ganze Burg')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
@@ -160,9 +203,9 @@ export function createCastles(leave){
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
       make('div','castleActions',button('',()=>openLink('#history?area=ã'),icon(Globe),t('Castles on the map','Burgen auf der Karte')),...(castle?.themes||[]).map(([area,name])=>button('',()=>openLink('#history?area='+area),icon(MapIcon),of(name)))),
       castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
-      others.length&&make('h3','',t('More castles in 3D','Weitere Burgen in 3D')),
+      others.length&&make('h3','',t('Next in this hall','Als Nächstes in diesem Saal')),
       others.length&&make('div','castleTiles',...others.map(c=>button('',()=>{leaving();show(c)},Object.assign(new Image(),{src:c.picture,alt:'',loading:'lazy'}),make('strong','',of(c.name)),make('small','',of(c.place))))),
-      make('div','castleActions',button('',()=>{leaving();gallery()},icon(LayoutGrid),t('All castles in 3D','Alle Burgen in 3D')))].filter(Boolean))
+      make('div','castleActions',button('',()=>{leaving();gallery(room.id)},icon(Landmark),t(`Hall ${room.number}: `,`Saal ${room.number}: `)+of(room.title)),button('',()=>{leaving();gallery()},icon(LayoutGrid),t('All castles','Alle Burgen')))].filter(Boolean))
   }
   const shown=()=>{if(innerWidth<=900)q('.castleStage').scrollIntoView({block:'start'})}
   function visit(sight){
@@ -200,8 +243,9 @@ export function createCastles(leave){
     }else if(at&&at!==year)setYear(at)
   }
   function render(){
-    el.setAttribute('aria-label',t('Castles in 3D','Burgen in 3D'))
-    q('h1').textContent=t('Castles in 3D','Burgen in 3D')
+    q('h1').textContent=t('Museum of castles','Museum der Burgen')
+    el.setAttribute('aria-label',q('h1').textContent)
+    const row=museumNav('castles');nav.replaceWith(row);nav=row
     label(q('[data-back]'),t('Back','Zurück'))
     q('.castleZoom').replaceChildren(...[[Plus,.72,['Closer','Näher heran']],[Minus,1/.72,['Farther','Weiter weg']],[Camera,0,['Whole castle','Ganze Burg']]].map(([sign,by,name])=>label(button('icon',()=>by?stage?.zoom(by):castle&&stage?.look(cut?cut[3]:castle.home),icon(sign)),of(name))))
     if(!entry)return drawWall()
@@ -220,13 +264,16 @@ export function createCastles(leave){
       named=n;await show(was,at);if(c)setCut(c,false);if(eye)stage?.restore(eye)
     }
   }
+  /** Opens #castles, with ?castle=ID and &year, ?hall=ID, or ?part=ID for one of the parts of a castle. */
   el.start=async address=>{
     if(!el.open)el.showModal()
     const query=new URLSearchParams(address.split('?')[1])
     named=false
     const one=castles3d.find(c=>c.id===query.get('castle'))
+    const part=parts.find(p=>p.id===query.get('part')),room=query.get('hall')
     if(one)await show(one,+query.get('year')||undefined)
-    else gallery()
+    else if(part)await visitPart(part)
+    else gallery(halls.some(h=>h.id===room)||room==='parts'?room:'')
   }
   el.stage=()=>stage
   return el
