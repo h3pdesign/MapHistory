@@ -1,6 +1,6 @@
 export default {
   id:'egypt',year:-3000,group:'ancient',label:['Ancient Egypt','Altes Ägypten'],
-  author:'OpenStreetMap · Pleiades',credit:'© OpenStreetMap · Pleiades',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#ancient-egypt',
+  author:'OpenStreetMap · Pleiades',credit:'© OpenStreetMap · Pleiades',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#ancient-egypt',
   overview:['#civilisations?civ=egypt','Compare with other civilisations','Mit anderen Kulturen vergleichen'],
   area:{id:'E',name:['Egypt','Ägypten'],view:[31,27,6]},
   rivers:[29.4,21.9,33.4,31.7],

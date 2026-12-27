@@ -77,9 +77,9 @@ export function createCastles(leave){
     const shown=halls.map(own=>({own,items:own.castles.filter(c=>found.includes(c))})).filter(h=>h.items.length).map(({own,items})=>({id:own.id,number:own.number,title:of(own.title),wall:own.wall,
       el:hall({number:own.number,title:of(own.title),dates:of(own.dates),text:of(own.text),wall:own.wall,standing:items.map(c=>exhibit({thing:table(c),label:[of(c.name),[of(c.place),spanText(c.years)].join(' · ')],open:()=>{leaving();show(c)}}))})}))
     if(all){
-      const title=t('The parts of a castle','Die Teile einer Burg'),wall='#8a7a5c'
-      shown.unshift({id:'parts',number:1,title,wall,el:hall({number:1,title,text:t('What each wall, tower and ditch was for. Choose a picture to stand in front of the real place in the model.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Bild, um im Modell vor der Stelle zu stehen.'),wall,
-        hanging:parts.map(p=>exhibit({thing:Object.assign(new Image(640,440),{src:p.picture,alt:'',decoding:'async',loading:'lazy'}),label:[of(p.name),of(p.text),of(p.castle.name)],open:()=>{leaving();visitPart(p)}}))})})
+      const title=t('The parts of a castle','Die Teile einer Burg'),wall='#75664b'
+      shown.unshift({id:'parts',number:1,title,wall,el:hall({number:1,title,text:t('What each wall, tower and ditch was for. Choose a part to stand before it in the model of its castle.','Wozu jede Mauer, jeder Turm und jeder Graben diente. Wählen Sie ein Teil aus, um im Modell der Burg davor zu stehen.'),wall,
+        hanging:parts.map(p=>exhibit({thing:Object.assign(new Image(900,760),{src:p.picture,alt:'',decoding:'async',loading:'lazy'}),label:[of(p.name),of(p.text),of(p.castle.name)],open:()=>{leaving();visitPart(p)}}))})})
     }
     const door=all&&make('section','castleDoor',make('div','',make('h2','',t('Museum of castles and palaces','Museum der Burgen und Schlösser')),
       make('p','',t(`${castles3d.length} castles and palaces as models on the table, rebuilt from surveys and measured plans, with walls, roofs, gardens and the land around them. Each opens in 3D.`,`${castles3d.length} Burgen und Schlösser als Modelle auf dem Tisch, nachgebaut nach Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Jedes öffnet sich in 3D.`))),

@@ -6,7 +6,7 @@ import {aroundFrame} from './softEdge.js'
 // The railways of the world as they were built, one network for all historical maps, only shown while view.rails is set.
 // A map shows the tracks in use in its last visible year. The colour tells when each was opened, and those of the last
 // three years stand out. scripts/railways.py builds the files in public/railways and describes them.
-const NEW=3,credit={credit:'© OpenHistoricalMap contributors',source:'https://github.com/h3pdesign/MapHistory/blob/main/docs/historical-maps.md#railways'}
+const NEW=3,credit={credit:'© OpenHistoricalMap contributors',source:'https://github.com/h3pdesign/Orbiseum/blob/main/docs/historical-maps.md#railways'}
 // Screen pixels per degree from which the finer files are used, stations show, and a track is drawn with its sleepers.
 const middle=20,close=110,stops=280,sleepers=2600
 // Main, second and minor lines: how much thinner each is drawn, and between which sizes it fades in.
