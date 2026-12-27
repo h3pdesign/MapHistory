@@ -4,6 +4,7 @@ import {read} from './vectorMap.js'
 import {years} from './people.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
+import {detailPage} from './closeDetail.js'
 import './ordersOverview.css'
 import './historians.css'
 
@@ -41,7 +42,7 @@ export async function openHistorians(root,actions,start='cards'){
   const users=i=>people.map((_,k)=>k).filter(k=>people[k][11].used.includes(i))
   const el=make('dialog','ordersOverview historiansOverview'),tabs=make('div','overviewTabs'),body=make('div','overviewBody'),foot=make('footer'),heading=make('h2'),count=make('span')
   const back=press('overviewBack',()=>{leaving();choose(view)},createElement(LayoutGrid),t('All historians','Alle Historiker'))
-  const close=press('icon',()=>{leaving();el.close()},createElement(X))
+  const close=press('icon',()=>{if(shut())return;leaving();el.close()},createElement(X))
   let view='cards',open=-1,scrolled=0,words='',who='',trip=''
   el.tabIndex=body.tabIndex=-1
   heading.id='historiansTitle'
@@ -191,14 +192,15 @@ export async function openHistorians(root,actions,start='cards'){
     body.focus({preventScroll:true})
   }
   const step=by=>{if(people[open+by])page(open+by)}
+  const shut=detailPage({name:'historians',view:el,open:()=>!back.hidden&&'page',close:()=>el.closest('#rulers')?el.close():choose(view)})
   el.onkeydown=e=>{
     // Escape leads back. Left to the browser, it can close the map behind as well.
     if(e.key==='Escape'){
       e.preventDefault();e.stopPropagation()
-      goBack()
+      shut()||goBack()
     }else if(open>=0&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
   }
-  el.addEventListener('cancel',e=>{e.preventDefault();goBack()})
+  el.addEventListener('cancel',e=>{e.preventDefault();shut()||goBack()})
   el.addEventListener('close',()=>el.remove())
   // What the way back shows again.
   el.place=()=>{

@@ -2,7 +2,7 @@ import {createElement,ChevronLeft,ChevronRight,Pause,Play,Undo2,X} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links,openLink} from './links.js'
 import {hasPro} from './pro.js'
-import {stepTime} from './stories/index.js'
+import {stepTime,stories} from './stories/index.js'
 import './story.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -16,7 +16,7 @@ export function storyPlayer(show){
   const el=document.createElement('div')
   el.className='storyBar'
   el.setAttribute('role','region')
-  el.innerHTML='<div class="storyWay"><i></i></div><div class="storyHead"><small></small><button type="button" data-play></button><button type="button" data-prev></button><button type="button" data-next></button><button type="button" data-close></button></div><div class="storyText" aria-live="polite" tabindex="0"><h2></h2><p></p></div><button type="button" class="storyBack"></button>'
+  el.innerHTML='<div class="storyWay"><i></i></div><div class="storyHead"><small></small><button type="button" data-play></button><button type="button" data-prev></button><button type="button" data-next></button><button type="button" data-close></button></div><div class="storyText" aria-live="polite" tabindex="0"><h2></h2><p></p></div><nav class="storyOn"></nav><button type="button" class="storyBack"></button>'
   const q=s=>el.querySelector(s),play=q('[data-play]'),next=q('[data-next]'),text=q('.storyText'),way=q('.storyWay i')
   for(const [name,icon] of [['prev',ChevronLeft],['next',ChevronRight],['close',X]])q(`[data-${name}]`).append(createElement(icon))
   // at: the step that is shown. going: the story moves on by itself. away: the person looks at something else.
@@ -26,7 +26,7 @@ export function storyPlayer(show){
 
   // A view is a modal dialog, and only what is inside it can be used. So the bar moves into the one on top.
   function settle(){
-    const host=[...document.querySelectorAll('dialog.view[open]')].at(-1)||document.body
+    const host=[...document.querySelectorAll('dialog.view[open],.inventionGallery[open]')].at(-1)||document.body
     if(!story||el.parentElement===host)return
     const held=el.contains(document.activeElement)&&document.activeElement
     host.append(el)
@@ -71,6 +71,11 @@ export function storyPlayer(show){
       b.title=words[i]
       b.setAttribute('aria-label',b.title)
     }
+    // After the last step: the next story, and where this one goes on.
+    const following=stories[(stories.findIndex(s=>s.id===story.id)+1)%stories.length]
+    q('.storyOn').setAttribute('aria-label',t('Go on','Weiter'))
+    q('.storyOn').replaceChildren(...!last?[]:[[t('Next story: ','Nächste Geschichte: ')+following.name[i],`${links.story}?id=${following.id}`],...story.more.map(([words,link])=>[words[i],link])].map(([textContent,link])=>
+      Object.assign(document.createElement('button'),{type:'button',textContent,onclick:()=>openLink(link)})))
     q('.storyBack').replaceChildren(createElement(Undo2),t('Back to the story: ','Zurück zur Geschichte: ')+name[i])
     sign()
   }
@@ -78,6 +83,7 @@ export function storyPlayer(show){
     el.classList.toggle('away',away)
     root.classList.toggle('telling',!!story&&!away)
     root.classList.toggle('aside',!!story&&away)
+    root.classList.toggle('told',!!story&&!away&&at===steps.length-1)
   }
   async function step(index){
     const mine=++turn

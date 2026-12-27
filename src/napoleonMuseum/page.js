@@ -23,7 +23,7 @@ export function shown(id){
 }
 const ofYear=year=>year==='19th century'?t(year,'19. Jahrhundert'):year.replace('1840s',t('1840s','1840er Jahre')).replace('c. ',t('c. ','um '))
 /** The page of a piece. visit(id) opens another one, home() goes back to its hall. */
-export function piecePage(id,{visit,home}){
+export function piecePage(id,{visit,home,from}){
   const own=pieces.get(id),{hall,kind}=own,row=[...pieces.values()].filter(p=>p.hall===hall),at=row.findIndex(p=>p.id===id)
   const show=make('div','nmShow'),told=make('div','nmTold')
   let live,ended=false
@@ -39,7 +39,7 @@ export function piecePage(id,{visit,home}){
   const links=[...own.links||[]].map(link),map=maps[id]
   if(map)links.push(Object.assign(make('a','nmLink',createElement(MapIcon),t('On the map','Auf der Karte')),{href:map}))
   if(kind==='march'){
-    live=marchPage({link,button,arrows:[()=>createElement(ArrowLeft),()=>createElement(ArrowRight)]})
+    live=marchPage({link,button,from,arrows:[()=>createElement(ArrowLeft),()=>createElement(ArrowRight)]})
     show.append(live.show)
     told.append(make('p','nmWhat',of(own.what)),...live.told,make('div','nmLinks',...links),make('p','nmSource',t('The band is as wide as the army is large, light on the way there and dark on the way back. Numbers and temperatures are those of Minard, converted from degrees Réaumur. Historians now put the army at over 600,000 with all reserves. ','Das Band ist so breit, wie die Armee groß ist, hell auf dem Hinweg und dunkel auf dem Rückweg. Zahlen und Temperaturen sind die von Minard, umgerechnet aus Grad Réaumur. Heute rechnen Historiker mit über 600.000 Mann samt allen Reserven. ')))
   }else if(kind==='object'){

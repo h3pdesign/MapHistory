@@ -4,6 +4,7 @@ import {musicButton} from './musicSwitch.js'
 import {music,setMusic} from './music.js'
 import {openLink} from './links.js'
 import {goBack,leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {creditOf,loadArt,yearText} from './artData.js'
 import {moreOnMusicians} from './details.js'
 import {ateliers} from './ateliers/index.js'
@@ -487,5 +488,6 @@ export function createArt(leave){
     leaveEasel()
     if(ateliers[query.get('paint')])await paint({id:query.get('paint')},leaveEasel)
   }
+  closeButton({name:'art',view:el,watch:[one],open:()=>current&&'work',close:overview})
   return el
 }

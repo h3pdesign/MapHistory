@@ -1,0 +1,178 @@
+# Marriages, lovers and children born outside marriage, read by scripts/genealogy.py.
+# Wikidata only knows marriages. Every other couple of a ruler was looked through by hand on 27 December 2026: the
+# children count as born outside marriage, unless a line here says something else.
+#   married A B       a marriage that Wikidata does not give
+#   unknown A B       not known whether they were married, the children count for neither side
+#   lover A B         given as a marriage in Wikidata, but no recognised one
+#   outside CHILD     born outside marriage: the mother is unknown, or the parents married later
+#   disputed CHILD    whether the ruler was the father (or mother) is disputed or only a later claim
+#   stillborn CHILD   named in Wikidata like a child who lived, not counted
+
+married Q60928 Q2995934     # Vladimir II Monomakh, Gytha of Wessex
+married Q319597 Q687018     # Stefan Milutin, Elizabeth of Hungary
+married Q454577 Q3563195    # Oldřich of Bohemia, Božena, married after Juta
+married Q347935 Q139560859  # Taksony of Hungary, wife from the steppe
+unknown Q109860 Q3417511    # Dagobert I, Ragnetrude
+unknown Q54046 Q122754585   # Władysław I Herman, Przecława, by some a first wife
+unknown Q123177259 Q379792  # Ramiro I of Aragon, Amuña
+
+lover Q129857 Q515731       # Francis I, Claude de Rohan-Gié
+lover Q130586 Q431176       # George IV, Lady Jersey
+lover Q130586 Q5363099      # George IV, Lady Melbourne
+lover Q130822 Q262755       # William IV, Dorothea Jordan
+lover Q137814 Q75388632     # James V, Christine Barclay
+lover Q41380 Q259110        # Robert I of Normandy, Herleva
+lover Q157799 Q4953376      # Valdemar II, Helena Guttormsdatter
+lover Q206123 Q1769527      # Harald Fairhair, Tora Mosterstong
+lover Q208331 Q106608743    # Olaf II of Norway, Alfhild
+lover Q311996 Q122931811    # Magnus Barefoot, Sigrid Saxesdatter
+lover Q311996 Q122931448    # Magnus Barefoot, Thora
+lover Q311996 Q141670070    # Magnus Barefoot, Tora Saksesdotter
+lover Q311996 Q141611134    # Magnus Barefoot, mother of Harald Gille
+lover Q313005 Q4577095      # Sigurd the Crusader, Borghild Olavsdotter
+lover Q260543 Q122949820    # Harald IV of Norway, Thora Guttormsdatter
+lover Q350498 Q122961015    # Sigurd II of Norway, Thora
+lover Q365035 Q75393563     # Inge II of Norway, Gyrith
+lover Q52932 Q2663137       # Frederick I of Sweden, Hedvig Taube
+lover Q201575 Q2098219      # John I of Portugal, Inês Pires
+lover Q299645 Q23979501     # Pepin of Italy, Ruodhaid
+lover Q372190 Q77931        # Ernest Augustus of Hanover, Countess Platen
+lover Q1058572 Q2334263     # Sviatoslav I, Malusha
+
+stillborn Q75381742 Q75384812 # Henry VIII, with Catherine of Aragon and Anne Boleyn
+
+# Parents who married later
+outside Q440112 Q1621235 Q108870584 # Peter I of Portugal, Inês de Castro
+outside Q108287083 Q3052717         # Victor Emmanuel II, Rosa Vercellana
+outside Q2756729 Q2310672           # Leopold II, Caroline Lacroix
+outside Q3102183 Q3350398 Q2941803  # Alexander II, Catherine Dolgorukova
+outside Q180761 Q164889 Q4013808    # Frederick II, Bianca Lancia
+outside Q1280015                    # Cosimo I, Camilla Martelli
+outside Q577162                     # Francesco I, Bianca Cappello
+outside Q2443616                    # Eric XIV, Karin Månsdotter
+outside Q294671 Q7832050 Q665161 Q1358975 # Robert II of Scotland, Elizabeth Mure
+outside Q4705507                    # Alfonso VI, Zaida
+outside Q5875333 Q6119831           # Ferdinand II of León, Urraca López
+
+# The other parent is unknown
+outside Q23930962 # Charlemagne
+outside Q1652432 # Charles the Fat
+outside Q697789 # Lothair of France
+outside Q446765 # Philip II of France
+outside Q1866362 # John the Fearless
+outside Q434721 Q434406 Q2004562 Q434390 # Philip the Good
+outside Q462997 Q4725860 Q4948190 Q5560905 Q29467170 Q57610871 # Henry I of England
+outside Q1405919 # Richard I
+outside Q4679050 # Edward II
+outside Q7328454 Q5888256 # Richard III
+outside Q965711 # Alexander I of Scotland
+outside Q75387908 # William the Lion
+outside Q7342440 Q22117594 Q22119552 Q22117568 Q22117607 Q22119563 Q22119568 # Robert Bruce
+outside Q7794198 # Robert II of Scotland
+outside Q168558 Q2573359 # Richard I of Normandy
+outside Q3340960 # Richard III of Normandy
+outside Q28511521 # Geoffrey Plantagenet
+outside Q24056435 # Magnus the Good
+outside Q225212 Q212284 Q28148455 Q266495 Q318478 Q50975318 Q364751 Q3494397 Q4772088 Q4772140 Q28149907 # Sweyn II of Denmark
+outside Q3127251 Q365085 Q75385237 # Eric I of Denmark
+outside Q573277 Q4773216 # Canute V
+outside Q7031435 # Valdemar II
+outside Q11970023 Q12312648 # Christian VIII
+outside Q31080455 Q4809203 # Magnus Barefoot
+outside Q2925391 Q29881 # Harald IV of Norway
+outside Q887959 Q1052410 # Sigurd II of Norway
+outside Q3356986 # Honoré V
+outside Q10341371 # Bermudo II
+outside Q5859143 # Alfonso IX
+outside Q4722030 # Alfonso X
+outside Q6068680 Q5833957 Q5919688 Q5920733 Q9021547 Q56319096 # Henry II of Castile
+outside Q11926635 # Peter II of Aragon
+outside Q615618 Q2373321 # John II of Aragon
+outside Q28708096 # Sancho I of Pamplona
+outside Q11702715 # Sancho VII of Navarre
+outside Q19947980 # Henry I of Navarre
+outside Q87441201 # Charles III of Navarre
+outside Q5670120 Q107231330 # Philip IV of Spain
+outside Q57040059 # Afonso I of Portugal
+outside Q57045823 # Afonso III of Portugal
+outside Q1798471 Q512912 Q97180176 # Denis
+outside Q4596889 # Ferdinand I of Portugal
+outside Q716191 # Edward I of Portugal
+outside Q10268901 # John III of Portugal
+outside Q4762450 Q4762494 # Peter II of Portugal
+outside Q4777641 Q1495257 # John V
+outside Q21290122 Q21290160 # Miguel I
+outside Q12289430 Q6141725 # Theodoric the Great
+outside Q313192 # Alaric II
+outside Q2429013 Q60040730 # Hugh of Italy
+outside Q3713758 # Victor Emmanuel II
+outside Q20961793 Q3034322 # Charles Emmanuel I
+outside Q1130766 # Roger II
+outside Q439897 Q2151016 Q3954952 # Frederick II
+outside Q774778 Q774876 # Louis of Sicily
+outside Q774900 # Frederick III of Sicily
+outside Q42376712 # Robert of Naples
+outside Q9269552 # Ladislaus of Naples
+outside Q106973345 Q48892516 # René of Anjou
+outside Q239445 # Ferdinand I of Naples
+outside Q3909366 # Alessandro de' Medici
+outside Q2527353 # Cosimo I
+outside Q2368733 # Louis the Younger
+outside Q1764987 # Arnulf
+outside Q535186 # Otto I
+outside Q15433968 # Rudolph I
+outside Q28777523 Q2376894 Q552986 Q13407861 Q922141 # Maximilian I
+outside Q21008099 # Rudolf II
+outside Q11716867 # Ottokar II
+outside Q105639 # John II of Bavaria
+outside Q106351540 # William III of Bavaria
+outside Q55125601 # Albert III of Bavaria
+outside Q1506598 # William IV of Bavaria
+outside Q1463701 # Charles Eugene of Württemberg
+outside Q9388589 # Wenceslaus I of Bohemia
+outside Q1682327 # Wenceslaus II
+outside Q551079 # John of Bohemia
+outside Q4171758 # Andrew I of Hungary
+outside Q1122993 # Charles I of Hungary
+outside Q889277 # Heraclius
+outside Q546750 # Romanos I
+outside Q18410116 # Manuel I
+outside Q20156061 Q27860176 # Andronikos II
+outside Q259213 # Andronikos III
+outside Q60632593 # John V Palaiologos
+outside Q12749676 # Mihailo Obrenović III
+
+# Parentage claimed, but not certain
+disputed Q241550 Q2553789 Q5403273 Q712542 Q7794258 # Henry VIII
+disputed Q3178566 # Henry VII, Roland de Velville
+disputed Q3052488 # Henry I of England, Emma
+disputed Q6469957 Q3161504 # Charles II, Barbara FitzRoy, James de la Cloche
+disputed Q75240821 Q741590 # George IV
+disputed Q216300 # George II, Wallmoden
+disputed Q16661360 Q3340891 # Francis I
+disputed Q42537688 Q937915 # Charles V of France
+disputed Q2960721 Q3380982 Q977533 Q2618388 Q589562 # Louis XV
+disputed Q286802 Q90227 Q1332164 # Napoleon
+disputed Q736218 # Clothar I, Gundoald
+disputed Q260543 Q463505 # Magnus Barefoot
+disputed Q331755 # Sigurd II of Norway, Sverre
+disputed Q888578 # Inge I of Norway, Jon Kuvlung
+disputed Q888200 Q777417 # Magnus V of Norway
+disputed Q1677785 # John of Denmark, Jacob the Dacian
+disputed Q1040312 # Carl XV
+disputed Q236882 # Henry IV of Castile, Joanna la Beltraneja
+disputed Q531056 # Ferdinand II of Aragon, Alonso de Estrada
+disputed Q938778 Q5171260 # Charles V, Isabel, Cornelis de Hooghe
+disputed Q101438677 # Philip II of Spain
+disputed Q16828603 # Afonso V of Portugal
+disputed Q95585532 # John III of Portugal
+disputed Q109460118 # Pedro I of Brazil
+disputed Q255892 # Carlos I of Portugal
+disputed Q102176 # Frederick Augustus II of Saxony, Theodor Uhlig
+disputed Q1694020 # Frederick II Eugene of Württemberg
+disputed Q4147304 Q11714668 # Stanisław August Poniatowski
+disputed Q4468059 # Catherine II, Potemkin
+disputed Q4308398 # Paul I
+disputed Q28499977 Q4313566 Q4532413 Q4268733 # Alexander I
+disputed Q3186654 Q4346762 # Nicholas I
+disputed Q587561 Q701150 # Alexander II

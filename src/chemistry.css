@@ -105,6 +105,29 @@
 .chemSource a{color:var(--accent)}
 .chemSource svg{width:11px;height:11px;margin-left:4px}
 
+.chemInvite{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.chemInvite div{flex:1 1 320px}.chemInvite p{max-width:640px;margin:0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+#chemistry .chemInvite h3{color:var(--text);display:block;height:auto;margin:0 0 4px;font:normal 24px/1.2 var(--serif)}
+#chemistry .chemInvite .labKey{background:var(--fill);border-color:var(--fill);color:#fff}
+
+/* What an element does with others. */
+#chemistry .chemHead{display:block;height:auto;margin:22px 0 8px;font:normal 21px/1.2 var(--serif);letter-spacing:-.2px}
+.chemHead+.chemStory{margin-top:0}
+.chemDeedRows{border-top:1px solid var(--line)}
+.chemDeedRows p,.chemMild{margin:8px 0 10px;font-size:13px;line-height:1.5;color:var(--muted)}
+#chemistry .chemDeed{display:flex;justify-content:space-between;gap:10px;width:100%;height:auto;min-height:48px;padding:6px 4px 7px;border-bottom:1px solid var(--line);border-radius:0;text-align:left}
+#chemistry .chemDeed:hover b{color:var(--accent)}
+.chemDeed span{min-width:0}.chemDeed>span{display:grid;gap:1px}
+.chemDeed small{font-size:12px;font-weight:450;color:var(--muted)}
+.chemDeed b{font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
+.chemDeed.calm b{font-weight:450;color:var(--muted)}
+.chemDeed svg{flex:none;width:15px;height:15px;color:var(--muted)}
+:is(.chemDeeds,.chemLinks) sub{font-size:.7em;line-height:0;vertical-align:-.25em}
+.chemDeeds>.chemLinks{margin-top:12px}
+#chemistry .chemMixKey{background:var(--fill);border-color:var(--fill);color:#fff}
+.chemMixKey svg{color:inherit}
+.chemCompounds{display:flex;flex-wrap:wrap;gap:6px}
+
 /* The laboratory. */
 #chemistry :is(.chemLab,.chemMore){padding:36px max(24px,50% - 640px) 40px}
 #chemistry .chemLab{color:#eef2ef;background:radial-gradient(ellipse 60% 50% at 50% 0,#3d5a55,#0000),linear-gradient(#1f302e,#141e1e)}
@@ -151,7 +174,84 @@
 #chemistry dd sup{font-size:.68em;line-height:0}
 #chemistry .labTold{margin:0;font-size:14px;line-height:1.55;min-height:4.6em}
 
+/* The table where visitors combine things. */
+.chemMix{box-sizing:border-box;min-height:100%;padding:22px max(20px,50% - 700px) 40px;background:var(--surface)}
+#chemistry .mixIntro h2{display:block;height:auto;margin:0 0 6px;font:normal 34px/1.1 var(--serif);letter-spacing:-.6px}
+.mixIntro p{max-width:860px;margin:0 0 18px;font-size:14.5px;line-height:1.58;text-wrap:pretty}
+#chemistry :is(.mixResult,.mixPick,.mixIdeas) h3{display:block;height:auto;margin:0;font:normal 24px/1.2 var(--serif);letter-spacing:-.3px}
+.mixDishes{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-bottom:16px}
+.mixDishes>b{align-self:center;font:normal 26px/1 var(--serif);color:var(--muted)}
+#chemistry .mixDish{position:relative;box-sizing:border-box;flex:0 1 250px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0;min-width:190px;height:auto;min-height:62px;padding:5px;border:1px solid var(--edge);border-radius:11px;background:var(--surface);text-align:left}
+#chemistry .mixDish.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#chemistry .mixDish.empty{display:flex;justify-content:center;gap:8px;border-style:dashed;font-size:13.5px;font-weight:560;color:var(--muted)}
+#chemistry .mixFace{display:flex;justify-content:flex-start;gap:10px;height:auto;min-width:0;padding:3px;text-align:left}
+.mixFace .chemSmall{flex:none;width:46px;margin:0;border-radius:5px}
+.mixDrop{flex:none;width:34px;height:34px;margin:6px;border-radius:50%;box-shadow:inset -4px -5px 9px #0004,inset 3px 3px 7px #fff8,0 0 0 1px #0002}
+.mixFace span,.mixChip span{display:grid;min-width:0}
+.mixFace strong{font-size:17px;font-weight:660;line-height:1.2}
+.mixFace small,.mixChip small{overflow:hidden;font-size:12px;font-weight:450;line-height:1.3;color:var(--muted);text-overflow:ellipsis;white-space:nowrap}
+.chemMix sub{font-size:.7em;line-height:0;vertical-align:-.25em}
+.mixAmount{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0;padding:0 8px 3px}
+#chemistry .mixAmount input{--fill:var(--accent);flex:1;min-width:0;margin:6px 0;padding:0;border:0}
+#chemistry .mixAmount output{min-width:4.6em;padding:0;border:0;background:none;font-size:12.5px;font-weight:600;text-align:right;color:inherit}
+.mixBody{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:22px;align-items:start}
+.mixLeft{min-width:0}
+#chemistry .mixBench .labScreen{height:clamp(300px,46vh,440px)}
+#chemistry .mixBench .labPanel{display:block;padding:12px 16px 14px}
+#chemistry .mixBench :is(.labReadings,.labTold){display:none}
+#chemistry .mixBench .labControls{align-items:center}
+#chemistry .mixBench .labSlider{flex:1 1 100%}
+#chemistry .mixBench .labChoice{flex:0 1 auto;order:1}
+#chemistry .mixBench .labKey{display:inline-flex;align-items:center;gap:7px}
+.mixBench .labKey svg{width:15px;height:15px}
+#chemistry button.mixSpark{border-color:#d9822b;background:#d9822b;color:#fff}
+.mixCaption{position:absolute;z-index:1;left:0;right:0;top:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;margin:0;padding:11px 16px 22px;background:linear-gradient(#0b1518f0,#0b151899 70%,#0b151800);font-size:15px;pointer-events:none}
+.mixCaption strong{font:normal 21px/1.25 var(--serif)}
+.mixCaption span{font-weight:600;color:#ffd166}
+#chemistry .mixResult{padding:18px 2px 0}
+.mixResult p{margin:8px 0 0;font-size:15px;line-height:1.6;text-wrap:pretty}
+.mixResult .mixFormula{font-size:19px;font-weight:600;letter-spacing:-.1px;overflow-wrap:anywhere}
+.mixResult .mixStory{padding-left:13px;border-left:3px solid var(--accent)}
+.mixResult .mixHint{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.mixResult .chemFacts{margin-top:14px}
+.mixResult .chemSource{font-size:12px}
+.mixMade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px 14px;margin:14px 0 0;padding:0;list-style:none}
+.mixMade li{display:flex;align-items:center;gap:10px;min-width:0}
+.mixMade i,.mixChip i{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset -2px -3px 6px #0004,0 0 0 1px #0003}
+.mixMade span{display:grid;flex:1;min-width:0}.mixMade strong{font-size:14.5px}.mixMade small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.mixMade em{font-style:normal;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+#chemistry .mixPick{min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px}
+.mixPickHead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+#chemistry .mixPickHead h3{flex:1 1 100%}
+.mixTabs{display:flex;gap:4px}
+#chemistry .mixTabs button{height:34px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;font-size:13px;font-weight:560}
+#chemistry .mixTabs [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+#chemistry .mixPick input{flex:1 1 130px;min-width:0;height:34px;padding:0 10px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.mixTable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 8px repeat(2,auto);gap:2px}
+#chemistry .mixTable button{min-width:0;height:auto;aspect-ratio:.86;padding:0;border-radius:3px;font-size:clamp(9px,1.05vw,13px);font-weight:660;letter-spacing:-.3px;color:#10191c;background:color-mix(in oklab,var(--own),#fff 34%)}
+#chemistry .mixTable button:is(:hover,:focus-visible){background:color-mix(in oklab,var(--own),#fff 62%);outline:2px solid var(--accent)}
+#chemistry .mixTable .on{outline:2px solid var(--text)}
+#chemistry .mixShelf h4{margin:12px 0 7px;font-size:13px;font-weight:620;color:var(--muted)}
+.mixShelf p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.mixShelf>div:first-child>h4{margin-top:0}
+.mixChips{display:flex;flex-wrap:wrap;gap:6px}
+#chemistry .mixChip{gap:8px;height:auto;min-height:42px;max-width:100%;padding:4px 11px 5px 8px;border:1px solid var(--edge);border-radius:9px;text-align:left}
+#chemistry .mixChip:hover{border-color:var(--accent)}
+.mixChip strong{font-size:14px;font-weight:620;line-height:1.3}
+#chemistry .mixIdeas{margin-top:18px}
+.mixIdeas .mixChips{margin-top:12px}
+.mixStart{display:grid;justify-items:center;gap:12px;padding:70px 20px;border:1px dashed var(--edge);border-radius:12px;color:var(--muted);text-align:center}
+.mixStart svg{width:30px;height:30px}.mixStart p{max-width:320px;margin:0;font-size:15px;line-height:1.5}
+
 @media(max-width:800px){
+  .chemMix{padding:14px 14px 30px}
+  .mixBody{grid-template-columns:minmax(0,1fr)}
+  #chemistry .mixIntro h2{font-size:28px}
+  .mixDishes{gap:7px}.mixDishes>b{display:none}
+  #chemistry .mixDish{flex:1 1 100%}
+  #chemistry .mixPick{padding:11px 8px}
+  #chemistry .mixTable button{aspect-ratio:.72;font-size:10px;border-radius:2px}
+  #chemistry .mixTabs button,#chemistry .mixPick input{height:40px}
   .chemTools{flex-wrap:wrap;padding:8px 12px}
   .chemTools input{flex:1 1 150px}
   #chemistry .chemWings button{padding:0 11px}

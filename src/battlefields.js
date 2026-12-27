@@ -2,6 +2,7 @@ import {createElement,ArrowLeft} from 'lucide'
 import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
+import {closeButton} from './closeDetail.js'
 import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {battles} from './battles/index.js'
 import {halls,hallOf} from './battleMuseum/halls.js'
@@ -92,5 +93,6 @@ export function createBattlefields(leave){
     enter({battle:battles.some(b=>b.id===battle)?battle:'',kind:kinds.some(([id])=>id===kind)?kind:''})
     rooms.find(r=>r.id===query.get('hall'))?.el.scrollIntoView()
   }
+  closeButton({name:'battlefields',view:el,watch:[wall],open:()=>state.battle&&'battle',close:home})
   return el
 }
