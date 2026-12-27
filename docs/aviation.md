@@ -31,6 +31,7 @@ Every place, event, aircraft, maker and airline names its own source. The main o
 - Lines join their stops. The way in between is approximate, and stops changed from year to year. The stops of Imperial Airways follow lists of its route. Those of other airlines are the usual ones of the time and were not all checked against a timetable.
 - Dates of companies describe their own beginnings, which each company counts in its own way.
 - The Westfalen, the ship in mid-ocean that lifted the mail aircraft of Luft Hansa, stands at an assumed place.
+- The airliners from 1930 on have fine models in `src/planes`, see [Aircraft and airships](ships.md#aircraft-and-airships). The next two points are about the others.
 - Engines, cockpits, fittings and the people in the 24 aircraft up to 1929 follow general knowledge of each type, not drawings, and their places were set by eye. All parts of one material are one mesh and each airscrew is one more, so that a model needs 20 to 35 drawing steps and, apart from the Do X, fewer than 80,000 triangles.
 - The shapes of the models are simplified. Length and span follow the sources. Where the page names none, as for the Dornier Wal, the Benoist and the 14-bis, they were estimated, as were all other measures, from drawings and photographs by eye. Registration letters show a typical aircraft and were not all checked.
 - The swastikas that German aircraft carried from 1935 are left out on purpose.
