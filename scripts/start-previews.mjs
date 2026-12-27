@@ -124,7 +124,9 @@ async function take(page,{folder,id,file,sheet}){
   }else{
     const line=await page.evaluate(async id=>{
       const {findExpedition,loadExpedition,localRoute}=await import('/src/catalogue.js')
-      const row=await findExpedition(id),{line,points}=localRoute(row,await loadExpedition(row)),all=[]
+      // Cook's voyages have a file of their own.
+      const own=(await (await fetch('/forster.geojson')).json()).features.filter(f=>f.properties.journey_id===id)
+      const row=!own.length&&await findExpedition(id),{line,points}=row?localRoute(row,await loadExpedition(row)):{line:own},all=[]
       const walk=c=>typeof c[0]==='number'?all.push(c.slice(0,2)):c.forEach(walk)
       for(const f of [line,points].flat(3))if(f?.geometry)walk(f.geometry.coordinates)
       return [all]

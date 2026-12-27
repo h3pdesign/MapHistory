@@ -3,10 +3,10 @@
 // cut: who stands without a background, a list or true for all. own: whose cut-out is made for this page (scripts/lineage_cut.py).
 /** The picture of a person in public/lineages, and if it is cut out. */
 export const startFace=({file,cut,own},key)=>own?.includes(key)?[`cut/start/${key}`,true]:cut===true||cut?.includes(key)?[`cut/${file}/${key}`,true]:[`${file}/${key}-s`]
-/** The large picture of a person above the cards. */
-export const startLarge=({file,cut},key)=>`./lineages/${cut===true||cut?.includes(key)?`cut/${file}/${key}`:`${file}/${key}`}.webp`
+/** The large picture of a person above the cards. whole: who has no large picture without a background. */
+export const startLarge=({file,cut,whole},key)=>`./lineages/${!whole?.includes(key)&&(cut===true||cut?.includes(key))?`cut/${file}/${key}`:`${file}/${key}`}.webp`
 export const startLineages=[
-  {area:'R',file:'rome',cut:true,own:['augustus','justinian'],name:['Consuls and emperors of Rome','Konsuln und Kaiser Roms'],
+  {area:'R',file:'rome',cut:true,own:['augustus','justinian'],whole:['justinian'],name:['Consuls and emperors of Rome','Konsuln und Kaiser Roms'],
     text:['From the first consuls to Justinian: who ruled when, their families, and their faces on coins and busts.','Von den ersten Konsuln bis Justinian: wer wann regierte, ihre Familien und ihre Gesichter auf Münzen und Büsten.'],
     views:[['consuls','Consuls','Konsuln'],['tree','Family trees','Stammbäume']],
     people:[['caesar','Julius Caesar','','consul 59 BCE','Konsul 59 v. Chr.'],['augustus','Augustus','','27 BCE–14 CE','27 v. Chr.–14 n. Chr.'],['nero','Nero','','54–68'],['vespasian','Vespasian','','69–79'],['trajan','Trajan','','98–117'],['hadrian','Hadrian','','117–138'],

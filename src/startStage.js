@@ -81,7 +81,7 @@ export function stages(page){
     show(one,follow)
   }
   setInterval(()=>{
-    if(document.hidden||still.matches||!page.offsetParent&&!page.isConnected)return
+    if(document.hidden||still.matches)return
     for(const one of all.values())
       if(one.near&&!one.over&&!one.pressed&&!one.section.contains(document.activeElement)&&one.el.offsetParent&&performance.now()>one.changed+6500)choose(one,at(one)+1,0,true)
   },1000)
