@@ -1391,3 +1391,216 @@ built 1943 | Seattle | Seattle
 fate Sunk off Samar on 25 October 1944. Wreck found in 2019 | Am 25. Oktober 1944 vor Samar gesunken. Wrack 2019 gefunden
 en Commander Ernest Evans, of Cherokee and Creek descent, turned his destroyer against battleships and cruisers without waiting for an order. He died with 185 others. The wreck lies more than 6,000 metres deep.
 de Commander Ernest Evans, von Cherokee- und Creek-Herkunft, wandte seinen Zerstörer ohne Befehl gegen Schlachtschiffe und Kreuzer. Er starb mit 185 anderen. Das Wrack liegt mehr als 6000 Meter tief.
+
+# Finds and named ships that belong to no journey and no battle. Measures and models: src/shipFinds.js
+
+= find:salaminia | galley | greece | -480 | -373
+name Salaminia | Salaminia
+rig Three banks of oars, square sail for the voyage | Drei Reihen Riemen, Rahsegel für die Fahrt
+crew About 200, of them 170 rowers | Etwa 200, davon 170 Ruderer
+en The Salaminia was one of the sacred ships of Athens and carried envoys and orders of the state. Her name recalls the victory of Salamis in 480 BC. In 415 BC she sailed to Sicily to bring the general Alcibiades home for trial. Aristophanes and Xenophon still name her in 414 and 373 BC.
+de Die Salaminia war eines der heiligen Schiffe Athens und beförderte Gesandte und Befehle des Staates. Ihr Name erinnert an den Sieg von Salamis 480 v. Chr. Im Jahr 415 v. Chr. fuhr sie nach Sizilien, um den Feldherrn Alkibiades vor Gericht zu holen. Aristophanes und Xenophon nennen sie noch 414 und 373 v. Chr.
+look No picture of her is known. The model is a trireme of the time with the measures of the replica Olympias, and the colours are invented. | Es ist kein Bild von ihr bekannt. Das Modell zeigt eine Triere der Zeit mit den Maßen des Nachbaus Olympias, die Farben sind erfunden.
+see https://www.ancientworldmagazine.com/articles/names-ancient-greek-ships/ Ancient World Magazine, The names of ancient Greek ships
+see https://www.gutenberg.org/ebooks/7142 Thucydides, The Peloponnesian War, book 6, chapter 53
+unsure part
+
+= find:paralos | galley | greece | -414 | -373
+name Paralos | Paralos
+rig Three banks of oars, square sail for the voyage | Drei Reihen Riemen, Rahsegel für die Fahrt
+crew About 200, of them 170 rowers | Etwa 200, davon 170 Ruderer
+en The Paralos was the second sacred trireme of Athens beside the Salaminia. In 405 BC she escaped from the defeat at Aegospotami and brought the news to Athens.
+de Die Paralos war neben der Salaminia die zweite heilige Triere Athens. Im Jahr 405 v. Chr. entkam sie der Niederlage bei Aigospotamoi und brachte die Nachricht nach Athen.
+look No picture of her is known. The model is a trireme of the time with the measures of the replica Olympias, and the colours are invented. | Es ist kein Bild von ihr bekannt. Das Modell zeigt eine Triere der Zeit mit den Maßen des Nachbaus Olympias, die Farben sind erfunden.
+see https://www.ancientworldmagazine.com/articles/names-ancient-greek-ships/ Ancient World Magazine, The names of ancient Greek ships
+unsure part
+
+= find:samaina | galley | greece | -530 | -489
+name Samaina, bireme of Samos | Samaina, Bireme von Samos
+rig Two banks with 50 oars, square sail | Zwei Reihen mit 50 Riemen, Rahsegel
+en The samaina was the warship of Polycrates, who ruled Samos from about 539 to 522 BC. She had two banks of oars and a ram that looked like the head of a boar. A coin of Zancle from 494 to 489 BC probably shows her bow.
+de Die Samaina war das Kriegsschiff des Polykrates, der etwa von 539 bis 522 v. Chr. auf Samos herrschte. Sie hatte zwei Reihen Riemen und einen Rammsporn, der wie ein Eberkopf aussah. Eine Münze von Zankle aus den Jahren 494 bis 489 v. Chr. zeigt wahrscheinlich ihren Bug.
+look No ship has been found. The length is that of a modern reconstruction, the hull is drawn after a light galley with two banks of oars. | Es wurde kein Schiff gefunden. Die Länge ist die eines modernen Nachbaus, der Rumpf folgt einer leichten Galeere mit zwei Ruderreihen.
+see https://www.isamos.gr/en/history-of-samaina-ship/ iSamos, History of the samaina
+unsure part
+
+= find:marsala | galley | carthage | -250
+name Punic ship of Marsala | Punisches Schiff von Marsala
+rig One bank of oars and a square sail in the model | Eine Reihe Riemen und ein Rahsegel im Modell
+fate Sunk off Marsala in the west of Sicily, excavated by Honor Frost | Vor Marsala im Westen Siziliens gesunken, von Honor Frost ausgegraben
+en The long, slim ship sank off the coast of Sicily in the middle of the 3rd century BC, the time of the first war between Rome and Carthage. Honor Frost led the excavation. The museum in Marsala works on her story.
+de Das lange, schmale Schiff sank Mitte des 3. Jahrhunderts v. Chr. vor der Küste Siziliens, in der Zeit des ersten Krieges zwischen Rom und Karthago. Honor Frost leitete die Ausgrabung. Das Museum in Marsala erforscht die Geschichte des Schiffs.
+look The wreck was between 25 and 35 metres long. The model takes 30. Oars, deck and rig are not preserved and follow the light galleys of the time. | Das Schiff war zwischen 25 und 35 Meter lang, das Modell nimmt 30 an. Riemen, Deck und Takelage sind nicht erhalten und folgen den leichten Galeeren der Zeit.
+see https://artsandculture.google.com/story/HAVxn8JKRaZFpA Honor Frost Foundation, The Marsala Punic Ship
+unsure part
+
+= find:praeneste | galley | rome | -31
+name Warship of the Praeneste relief | Kriegsschiff des Reliefs von Praeneste
+rig Two banks of oars, mast taken down for battle | Zwei Reihen Riemen, Mast für den Kampf niedergelegt
+en A marble relief from Praeneste, now in the Vatican Museums, is the best known picture of a Roman bireme. Marines stand on deck behind their shields, a tower rises near the bow, and a crocodile is carved on the side. It is thought to recall the battle of Actium in 31 BC.
+de Ein Marmorrelief aus Praeneste, heute in den Vatikanischen Museen, ist das bekannteste Bild einer römischen Bireme. Seesoldaten stehen an Deck hinter ihren Schilden, nahe dem Bug erhebt sich ein Turm, und an der Seite ist ein Krokodil geschnitzt. Es erinnert wohl an die Schlacht bei Actium 31 v. Chr.
+look The relief gives no measures. Length, breadth and number of oars are estimates. | Das Relief nennt keine Maße. Länge, Breite und Zahl der Riemen sind geschätzt.
+see https://www.livius.org/pictures/italy/palestrina-praeneste/actium-relief Livius, Praeneste, relief commemorating the battle of Actium
+see https://www.roman-britain.co.uk/military/the-structure-and-soldiers-of-the-roman-army/the-roman-navy Roman Britain, The Roman navy
+unsure part
+
+= find:trajanscolumn | galley | rome | 105
+name Bireme of Trajan’s Column | Bireme der Trajanssäule
+rig Two banks of oars and a square sail | Zwei Reihen Riemen und ein Rahsegel
+en Trajan’s Column in Rome shows warships with two banks of oars that carried the emperor and his soldiers to the wars against the Dacians. A shelter at the stern was for the officers.
+de Die Trajanssäule in Rom zeigt Kriegsschiffe mit zwei Ruderreihen, die den Kaiser und seine Soldaten in die Kriege gegen die Daker brachten. Ein Schutzdach am Heck war für die Offiziere bestimmt.
+look The column shows ships shortened. Length, breadth and number of oars are estimates for a light galley of the Roman fleets. | Die Säule zeigt die Schiffe verkürzt. Länge, Breite und Zahl der Riemen sind für eine leichte Galeere der römischen Flotten geschätzt.
+see https://www.roman-britain.co.uk/military/the-structure-and-soldiers-of-the-roman-army/the-roman-navy Roman Britain, The Roman navy
+unsure part
+
+= find:athenonix | galley | rome | 100
+name Athenonix | Athenonix
+rig Three banks of oars and a square sail | Drei Reihen Riemen und ein Rahsegel
+crew About 200, of them 170 rowers | Etwa 200, davon 170 Ruderer
+en The Athenonix was a trireme of the Roman fleet at Misenum near Naples. Her name stands on the gravestone of the sailor Lucius Valerius Crispus, which is now in the British Museum. The stone was cut between the 1st and the 3rd century. About fifty triremes lay at Misenum.
+de Die Athenonix war eine Triere der römischen Flotte in Misenum bei Neapel. Ihr Name steht auf dem Grabstein des Seemanns Lucius Valerius Crispus, der heute im British Museum liegt. Der Stein entstand zwischen dem 1. und dem 3. Jahrhundert. In Misenum lagen etwa fünfzig Trieren.
+look Only the name is known. The year is a guess, and the model shows a trireme as the Romans used them. | Nur der Name ist bekannt. Das Jahr ist geschätzt, und das Modell zeigt eine Triere, wie die Römer sie fuhren.
+see https://www.britishmuseum.org/collection/object/G_1757-0816-14 British Museum, epitaph of Lucius Valerius Crispus
+unsure part
+
+= find:olympias | galley | greece | 1987
+name Olympias | Olympias
+built 1987 | Piraeus | Piräus
+rig 170 oars in three banks, two masts, one of them in the model | 170 Riemen in drei Reihen, zwei Masten, davon einer im Modell
+crew 200, of them 170 rowers | 200, davon 170 Ruderer
+fate On show in Palaio Faliro near Athens | In Palaio Faliro bei Athen ausgestellt
+en The Olympias is a full-size replica of an Athenian trireme. John Morrison and John Coates worked out the design, and craftsmen in Piraeus built her from 1985 to 1987 for the Greek navy. In trials with volunteers she reached about seven knots under oars and sail.
+de Die Olympias ist der Nachbau einer athenischen Triere in voller Größe. John Morrison und John Coates erarbeiteten den Entwurf, Handwerker in Piräus bauten sie von 1985 bis 1987 für die griechische Marine. Bei Versuchen mit Freiwilligen erreichte sie mit Riemen und Segeln etwa sieben Knoten.
+see https://voices.uchicago.edu/animus/2025/04/21/the-theseus-complex-a-retrospective-on-the-design-build-and-1990-sea-trials-of-the-olympias University of Chicago, The Theseus Complex
+see https://eodg.atm.ox.ac.uk/user/dudhia/rowing/trireme/ttintro.html Trireme Trust, An introduction to the trireme Olympias
+
+= find:nydam | galley | germanic | 350
+name Nydam ship | Nydam-Schiff
+rig Rowed only, about 30 oars | Nur gerudert, etwa 30 Riemen
+fate Laid down in the bog of Nydam as an offering | Als Opfer im Moor von Nydam niedergelegt
+en The largest of three boats from the bog of Nydam in the south of Jutland is about 500 years older than the ships of the Vikings. It was rowed, not paddled like earlier boats, and had no sail. All three were laid down there as offerings.
+de Das größte von drei Booten aus dem Moor von Nydam im Süden Jütlands ist etwa 500 Jahre älter als die Schiffe der Wikinger. Es wurde gerudert, nicht gepaddelt wie frühere Boote, und hatte kein Segel. Alle drei wurden dort als Opfer niedergelegt.
+look Number and places of the oars are estimates. | Zahl und Plätze der Riemen sind geschätzt.
+see https://worldhistory.org/Viking_Ships World History Encyclopedia, Viking ships
+unsure part
+
+= find:oseberg | galley | norse | 820 | 834
+name Oseberg ship | Oseberg-Schiff
+built 820 | South-western Norway | Südwestnorwegen
+rig One square sail and 30 oars | Ein Rahsegel und 30 Riemen
+crew 32, of them 30 rowers | 32, davon 30 Ruderer
+fate Burial ship of two women from 834, found in 1903 at Oseberg near Tønsberg | 834 Grabschiff zweier Frauen, 1903 in Oseberg bei Tønsberg gefunden
+en The Oseberg ship was built of oak in the 820s. In 834 it was hauled ashore as the grave of two women, with sleighs, a wagon, beds, textiles and animals. Carved animals run along both stems and end in the head of a serpent. About nine tenths of the wood is original. The ship belongs to the Museum of the Viking Age in Oslo.
+de Das Oseberg-Schiff wurde in den 820er Jahren aus Eiche gebaut. Im Jahr 834 zog man es als Grab zweier Frauen an Land, mit Schlitten, einem Wagen, Betten, Stoffen und Tieren. Geschnitzte Tiere laufen an beiden Steven hinauf und enden im Kopf einer Schlange. Etwa neun Zehntel des Holzes sind original. Das Schiff gehört dem Museum der Wikingerzeit in Oslo.
+look The carving is simplified. Colour and size of the sail are estimates. | Die Schnitzereien sind vereinfacht. Farbe und Größe des Segels sind geschätzt.
+see https://www.vikingtidsmuseet.no/english/viking-age/viking-ships/the-oseberg-ship.html Museum of the Viking Age, The Oseberg Ship
+
+= find:gokstad | galley | norse | 890 | 900
+name Gokstad ship | Gokstad-Schiff
+built 890 | Oslofjord | Oslofjord
+rig One square sail and 32 oars | Ein Rahsegel und 32 Riemen
+crew 34, up to 67 with two men to an oar | 34, mit zwei Mann an jedem Riemen bis zu 67
+fate Burial ship from about 900, found in 1880 at Gokstad near Sandefjord | Um 900 Grabschiff, 1880 in Gokstad bei Sandefjord gefunden
+en The Gokstad ship was built of oak about 890 and was made for the open sea. With a good wind it could reach about 11 knots. A few years later a man of the highest rank was buried in it, with three small boats, a horse bridle and a game board. The grave held 64 shields.
+de Das Gokstad-Schiff wurde um 890 aus Eiche gebaut und war für das offene Meer gemacht. Bei gutem Wind konnte es etwa 11 Knoten erreichen. Wenige Jahre später wurde darin ein Mann von höchstem Rang begraben, mit drei kleinen Booten, einem Pferdezaum und einem Spielbrett. Im Grab lagen 64 Schilde.
+look The shields are painted yellow and black by turns, as the finds are usually described. The sail is an estimate. | Die Schilde sind abwechselnd gelb und schwarz, wie die Funde meist beschrieben werden. Das Segel ist geschätzt.
+see https://www.vikingtidsmuseet.no/english/viking-age/viking-ships/the-gokstad-ship.html Museum of the Viking Age, The Gokstad Ship
+see https://scalar.usc.edu/works/the-viking-world/gokstad-ship The Viking World, Gokstad Ship
+
+= find:ladby | galley | norse | 900 | 925
+name Ladby ship | Ladby-Schiff
+built 900 | Denmark | Dänemark
+rig One square sail and 30 to 32 oars | Ein Rahsegel und 30 bis 32 Riemen
+fate Burial ship from the early 10th century, found in 1934 on Funen | Grabschiff vom Anfang des 10. Jahrhunderts, 1934 auf Fünen gefunden
+en The Ladby ship lay under a mound above the inlet Kertinge Nor on Funen. The wood is gone, but its print in the earth and rows of iron rivets show a long, low warship. Iron curls at the bow were probably the mane of a dragon.
+de Das Ladby-Schiff lag unter einem Hügel über dem Kertinge Nor auf Fünen. Das Holz ist vergangen, doch sein Abdruck in der Erde und Reihen eiserner Niete zeigen ein langes, niedriges Kriegsschiff. Eiserne Locken am Bug waren wohl die Mähne eines Drachen.
+look The dragon’s head, the shields and the sail are reconstructions. | Drachenkopf, Schilde und Segel sind Rekonstruktionen.
+see https://www.vikingeskibsmuseet.dk/en/professions/education/the-longships/findings-of-longships-from-the-viking-age/ladby Viking Ship Museum Roskilde, The Ladby ship
+
+= find:hedeby1 | galley | norse | 985
+name Hedeby 1, longship | Haithabu 1, Langschiff
+built 985 | Hedeby or its surroundings | Haithabu oder Umgebung
+rig One square sail and about 60 oars | Ein Rahsegel und etwa 60 Riemen
+fate Burnt in the harbour of Hedeby, probably as a fireship, found in 1953, excavated in 1979 | Im Hafen von Haithabu verbrannt, wohl als Brander, 1953 gefunden, 1979 ausgegraben
+en The longship from the harbour of Hedeby is the narrowest ever found, more than eleven times as long as it is wide. The oak planks are over ten metres long and finely moulded, so it probably belonged to a king or an earl. It was filled with fuel and set on fire in the harbour. It is shown in the Viking Museum Haithabu.
+de Das Langschiff aus dem Hafen von Haithabu ist das schmalste, das je gefunden wurde, mehr als elfmal so lang wie breit. Die Eichenplanken sind über zehn Meter lang und fein profiliert, daher gehörte es wohl einem König oder Jarl. Es wurde mit Brennstoff gefüllt und im Hafen angezündet. Zu sehen ist es im Wikinger-Museum Haithabu.
+look Stems, sail and colours are estimates. | Steven, Segel und Farben sind geschätzt.
+see https://www.vikingeskibsmuseet.dk/en/professions/education/the-longships/findings-of-longships-from-the-viking-age/the-longship-from-haithabu-harbour Viking Ship Museum Roskilde, The longship from Haithabu Harbour
+
+= find:hedeby3 | sail | norse | 1025
+name Hedeby 3, cargo ship | Haithabu 3, Frachtschiff
+built 1025 | Region of Schleswig | Region Schleswig
+rig One square sail | Ein Rahsegel
+fate Sunk in the harbour of Hedeby, found in 1979, still under water when it was studied in 1981 | Im Hafen von Haithabu gesunken, 1979 gefunden, 1981 unter Wasser untersucht
+en The knarr from the harbour of Hedeby is the largest cargo ship known from the Viking Age. It could carry about 60 tons. About 60 per cent of the hull is preserved.
+de Der Knorr aus dem Hafen von Haithabu ist das größte bekannte Frachtschiff der Wikingerzeit. Er konnte etwa 60 Tonnen tragen. Rund 60 Prozent des Rumpfes sind erhalten.
+look Sources give the breadth as 5.5 to 6.2 metres. Upper hull and rig are estimates. | Für die Breite nennen die Quellen 5,5 bis 6,2 Meter. Oberer Rumpf und Takelage sind geschätzt.
+see http://www.highend-archaeology.eu/haithaw3.htm Highend Archaeology, Haithabu Wrack 3
+see https://florian-huber.info/projektliste/wikinger.html Florian Huber, Wikinger
+see https://www.vikingenok.com/the-hedeby-3-knarr.html Enok, The Hedeby 3 knarr
+
+= find:skuldelev1 | sail | norse | 1030
+name Skuldelev 1, ocean-going cargo ship | Skuldelev 1, Hochseefrachter
+built 1030 | Sognefjord, Norway | Sognefjord, Norwegen
+rig One square sail | Ein Rahsegel
+fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
+en The knarr of heavy pine planks was built in western Norway for the open sea. It could carry more than 20 tons in its open hold. Such ships took settlers and goods across the North Atlantic.
+de Der Knorr aus schweren Kiefernplanken wurde in Westnorwegen für das offene Meer gebaut. Im offenen Laderaum trug er mehr als 20 Tonnen. Solche Schiffe brachten Siedler und Waren über den Nordatlantik.
+look The sail and the upper planks are reconstructed. | Das Segel und die oberen Planken sind rekonstruiert.
+see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
+see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
+
+= find:skuldelev2 | galley | norse | 1042
+name Skuldelev 2, great longship | Skuldelev 2, großes Langschiff
+built 1042 | Dublin | Dublin
+rig One square sail and 60 oars | Ein Rahsegel und 60 Riemen
+crew 65 to 70 | 65 bis 70
+fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
+en The great longship was built of Irish oak, most probably in Dublin, which was then a town of the Vikings. A tree for its keelson was felled in May or June 1042. It carried 60 oars and 65 to 70 men.
+de Das große Langschiff wurde aus irischer Eiche gebaut, sehr wahrscheinlich in Dublin, damals eine Stadt der Wikinger. Ein Baum für das Kielschwein wurde im Mai oder Juni 1042 gefällt. Es führte 60 Riemen und 65 bis 70 Mann.
+look Shields, sail and stems are reconstructed. | Schilde, Segel und Steven sind rekonstruiert.
+see https://www.vikingeskibsmuseet.dk/en/professions/education/the-longships/findings-of-longships-from-the-viking-age/skuldelev-2 Viking Ship Museum Roskilde, Skuldelev 2
+see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
+
+= find:skuldelev3 | sail | norse | 1040
+name Skuldelev 3, coastal trader | Skuldelev 3, Küstenfrachter
+built 1040 | Denmark | Dänemark
+rig One square sail and a few oars | Ein Rahsegel und wenige Riemen
+fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
+en The small trader of Danish oak sailed along the coasts and in the Baltic. It could carry almost five tons.
+de Der kleine Frachter aus dänischer Eiche fuhr an den Küsten und auf der Ostsee. Er konnte fast fünf Tonnen tragen.
+look The number of oars and the sail are estimates. | Zahl der Riemen und Segel sind geschätzt.
+see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
+see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
+
+= find:skuldelev5 | galley | norse | 1030
+name Skuldelev 5, small longship | Skuldelev 5, kleines Langschiff
+rig One square sail and 26 oars | Ein Rahsegel und 26 Riemen
+crew 26 to 30 | 26 bis 30
+fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
+en The small longship was built in Denmark between 1030 and 1050. Ships of this size guarded the coast and could land on any beach.
+de Das kleine Langschiff wurde zwischen 1030 und 1050 in Dänemark gebaut. Schiffe dieser Größe schützten die Küste und konnten an jedem Strand landen.
+look Shields and sail are reconstructed. | Schilde und Segel sind rekonstruiert.
+see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
+see https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/viking-ships Encyclopedia.com, Viking Ships
+
+= find:skuldelev6 | boat | norse | 1030
+name Skuldelev 6, fishing boat | Skuldelev 6, Fischerboot
+built 1030 | Sognefjord, Norway | Sognefjord, Norwegen
+rig One square sail and oars | Ein Rahsegel und Riemen
+fate Sunk with four others to block Roskilde Fjord, excavated in 1962 | Mit vier anderen als Sperre im Roskilde-Fjord versenkt, 1962 ausgegraben
+en The boat was built in the west of Norway at about the same time and in the same region as Skuldelev 1. It served for fishing, with oars along the rails.
+de Das Boot wurde in Westnorwegen etwa zur selben Zeit und in derselben Gegend gebaut wie Skuldelev 1. Es diente dem Fischfang und hatte Riemen entlang der Reling.
+look The number of oars is an estimate. | Die Zahl der Riemen ist geschätzt.
+see https://lex.dk/Skuldelevskibene Lex.dk, Skuldelevskibene
+see https://vikingeskibsmuseet.dk/en/visit-the-museum/exhibitions/the-five-viking-ships Viking Ship Museum Roskilde, The five Viking ships
+
+= find:roskilde6 | galley | norse | 1025
+name Roskilde 6, longship | Roskilde 6, Langschiff
+rig One square sail and about 78 oars | Ein Rahsegel und etwa 78 Riemen
+crew About 80, of them 78 rowers | Etwa 80, davon 78 Ruderer
+fate Broken up in the harbour of Roskilde, found in 1997 while the museum harbour was built | Im Hafen von Roskilde abgewrackt, 1997 beim Bau des Museumshafens gefunden
+en Roskilde 6 is the longest Viking ship found so far, about 36 metres. The keel of 32 metres is almost whole and was joined from three pieces. The ship was built after 1025, in the time of King Cnut the Great.
+de Roskilde 6 ist mit etwa 36 Metern das längste Wikingerschiff, das bisher gefunden wurde. Der Kiel von 32 Metern ist fast ganz erhalten und aus drei Stücken gefügt. Das Schiff wurde nach 1025 gebaut, in der Zeit König Knuts des Großen.
+look Only the bottom survives. Breadth and number of oars are the museum’s first estimates, and the upper hull, shields and sail are drawn after other longships. | Nur der Boden ist erhalten. Breite und Zahl der Riemen sind erste Schätzungen des Museums, oberer Rumpf, Schilde und Segel folgen anderen Langschiffen.
+see https://www.vikingeskibsmuseet.dk/en/professions/education/the-longships/findings-of-longships-from-the-viking-age/roskilde-6 Viking Ship Museum Roskilde, Roskilde 6

@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import {battleOf,battles,loadBattle} from '../src/battles/index.js'
 import {vessels,shipsOf,listed} from '../src/ships.js'
+import {finds} from '../src/shipFinds.js'
 import {steelSize} from '../src/steelShip.js'
 import {approximate} from '../src/kriegsmarineClasses.js'
 import {modelOf} from '../src/shipModel.js'
@@ -164,6 +165,11 @@ for(const h of hand.filter(h=>h.key.startsWith('hunt:'))){
   h.done=true
   const name=h.key.slice(5),[kind,flag]=h.model,model={model:'battle',kind,flag,...(flag==='white'&&{jack:'jack'})}
   add(slug(name),{n:[name,name],c:h.country,k:h.kind,y:h.year,p:pictureOf(model)},{...facts(h),type:/^(hood|renown)/.test(kind)?words.Battlecruiser:h.kind==='armour'?words.Battleship:null,steel:true,size:steelSize(kind),model,battles:h.seen,...typeOf(slug(name),kind)})
+}
+for(const h of hand.filter(h=>h.key.startsWith('find:'))){
+  h.done=true
+  const id=h.key.slice(5),model={model:'fine',kind:id}
+  add(id,{n:h.name,c:h.country,k:h.kind,y:h.year,z:h.last!==h.year&&h.last,p:pictureOf(model)},{...facts(h),size:finds[id].size,model,...typeOf(id)})
 }
 for(const h of hand.filter(h=>h.key.startsWith('liner:'))){
   h.done=true
