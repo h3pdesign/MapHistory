@@ -1,11 +1,18 @@
 import {face,mason} from './facade.js'
-import {CLOTH,frame,GLASS,IRON,LEAVES,PLAIN,TILES} from './kit.js'
+import {CLOTH,cutWall,frame,GLASS,IRON,LEAVES,PLAIN,TILES} from './kit.js'
 
 // What German castles share, added to mason() of facade.js: windows with frames and shutters, half-timbering, shed dormers, galleries.
 /** F(a, b): the wall from a to b, left to right as somebody sees it who stands before it. spot: a point u along it, o before it, at y. */
 export const F=(a,b)=>face(a,b),spot=(f,u,o,y)=>{const [x,z]=f.at(u,o);return [x,y,z]}
 /** A patch of climbing leaves flat on a wall. */
 export const leaves=(k,f,u,y,i)=>k.polygon(Array.from({length:7},(_,j)=>{const a=j*.8976+i,r=.55+((i*3+j*5)%7)*.07;return spot(f,u+Math.cos(a)*r,.05+(i%5)*.03,y+Math.sin(a)*r)}))
+/** A wall of any outline drawn by hand, ring [[u, y]...], with the openings that pane() and the others give. */
+export const front=(k,f,ring,openings=[],o=0)=>{const [x0,z0]=f.at(0);cutWall(k,ring,openings.map(([[x,z],...q])=>[(x-x0)*f.d[0]+(z-z0)*f.d[1],...q]),(u,y)=>spot(f,u,o,y),[-f.n[0],-f.n[1]])}
+/** A sloping handrail on balusters from u0 at y0 to u1 at y1. */
+export const rail=(k,f,u0,y0,u1,y1,o=-.2,{h=.85,step=.32}={})=>{
+  const n=Math.max(2,Math.round(Math.abs(u1-u0)/step)),bare={under:false,over:false};k.beam(spot(f,u0,o,y0+.08),spot(f,u1,o,y1+.08),.26,.14);k.beam(spot(f,u0,o,y0+h),spot(f,u1,o,y1+h),.24,.14)
+  for(let i=0;i<n;i++){const t=(i+.5)/n,[x,z]=f.at(u0+(u1-u0)*t,o),y=y0+(y1-y0)*t;k.cone(x,z,.045,.085,y+.12,y+h*.42,5,bare);k.cone(x,z,.085,.04,y+h*.42,y+h-.05,5,bare)}
+}
 export function carpenter(k,{stone='#b58f78',trim:FRAME='#c7a993',roof:TILE='#8e6657',beam:TIMBER='#6e3436',dark:OLD='#43352c',shutter:[RED,WHITE]=['#a8474a','#f1ebdf'],bar='#3f4448',brick:BRICKS='#c2a08c'}={}){
   const m=mason(k,{stone,trim:FRAME,roof:TILE}),{block,loose,rows}=m
   /** A window with a stone frame and bars, and with red and white shutters where shut. */
