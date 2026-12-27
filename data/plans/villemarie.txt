@@ -33,7 +33,6 @@ r|1|1672|||Rue Saint-Paul||road:Rue Saint-Paul Ouest@-73.555,45.502,600+road:Rue
 r|1|1720|||Boulevard Saint-Laurent||road:Boulevard Saint-Laurent
 x|1|1829|||McGill University|McGill-Universität|l:-73.576040,45.505651
 t|1|1861|||Hôtel-Dieu||l:-73.572832,45.512846
-x|2|1836|||Old Customs House|Altes Zollhaus|l:-73.554482,45.503133
 x|1|1844|1849||Parliament of Canada, burnt in 1849|Parlament Kanadas, 1849 niedergebrannt|l:-73.555765,45.501244
 # Dated buildings, squares and parks: years from Wikidata, outlines from OpenStreetMap
 t|0|1829|||Notre-Dame Basilica|Notre-Dame de Montréal|at:-73.55599,45.504437,4225
@@ -95,11 +94,11 @@ s|2|1916|||Espace Saint-Denis||at:-73.562822,45.514483,3005
 o|2|1874|||La Fontaine Park||at:-73.568967,45.526256,348561
 a|2|1876|||Saint-Louis Square||at:-73.569825,45.517117,11123
 a|2|1994|||Parc de l'Espoir||at:-73.554723,45.519736,506
-s|2|1966|||Autostade||l:-73.54530,45.48800
+s|2|1966|1979||Autostade||l:-73.54530,45.48800
 o|2|1986|||Parc de Dieppe||at:-73.543325,45.505756,27959
 x|2|1973|||Maison de Radio-Canada||at:-73.550915,45.518201,1067
 x|2|1965|||Pont de la Concorde||l:-73.53819,45.50558
-f|2|1690|||Fort Longueuil||at:-73.507901,45.540258,2307
+f|2|1690|1810||Fort Longueuil||at:-73.507901,45.540258,2307
 x|2|1847|||Bank of Montreal Head Office|Bank-of-Montreal-Gebäude|at:-73.558059,45.504893,769
 x|2|1981|||Vendôme||at:-73.602901,45.473777,909
 a|2|1912|||Sir George-Étienne Cartier Square||at:-73.585968,45.473207,19763
