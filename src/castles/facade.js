@@ -1,4 +1,4 @@
-import {arc,ASHLAR,at,frame,GLASS,IRON,PLAIN,rect,WOOD} from './kit.js'
+import {arc,ASHLAR,at,frame,GLASS,IRON,outline,PLAIN,rect,TILES,WOOD} from './kit.js'
 
 // Parts of real façades, set by hand after photographs: windows in groups under an arch, friezes, galleries, turrets, spires,
 // chimneys and roofs of sheet metal. A face runs from its left end to its right end as somebody sees it who stands before it.
@@ -8,6 +8,15 @@ export function face([x0,z0],[x1,z1]){
 }
 /** The faces of a ring that runs against the clock on the map, north up. */
 export const facesOf=ring=>ring.map((p,i)=>face(p,ring[(i+1)%ring.length]))
+
+/** The face w metres wide that touches a round wall at a bearing in degrees. */
+export const side=(x,z,r,bearing,w=2)=>{const a=bearing*Math.PI/180,d=[-Math.cos(a)*w/2,-Math.sin(a)*w/2],c=[x+Math.sin(a)*r,z-Math.cos(a)*r];return face([c[0]-d[0],c[1]-d[1]],[c[0]+d[0],c[1]+d[1]])}
+/** A circle with flat places [bearing, width] for windows wider than one of its n sides. */
+export function drum(x,z,r,flats=[],n=36){
+  const near=(a,b)=>Math.abs(((a-b)%360+540)%360-180),half=w=>Math.asin(w/2/r)*57.2958,turns=Array.from({length:n},(_,i)=>i*360/n).filter(a=>!flats.some(([b,w])=>near(a,b)<half(w)+1))
+  for(const [b,w] of flats)turns.push((b-half(w)+360)%360,(b+half(w)+360)%360)
+  return turns.sort((a,b)=>a-b).map(a=>[x+Math.sin(a/57.2958)*r,z-Math.cos(a/57.2958)*r])
+}
 
 export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4b5a58'}={}){
   const loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw)
@@ -30,7 +39,7 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
    * Windows of one group: n lights of the width w beside each other, y their sill. over: an arch above all of them, low or full.
    * Gives the openings for a wall and draws what stands before them.
    */
-  function lights(f,u,y,{n=2,w=.62,h=1.9,gap=.3,over=n>1,kind='round',deep=.42,back='pane',sill=true,ink=trim,shaft=trim,frame_=false}={}){
+  function lights(f,u,y,{n=2,w=.62,h=1.9,gap=.3,over=n>1,kind='round',deep=.42,back='pane',sill=true,ink=trim,shaft=trim,frame:rim,hood,bars}={}){
     const all=n*w+(n-1)*gap,open=[]
     for(let i=0;i<n;i++)open.push([f.at(u-all/2+w/2+i*(w+gap)),y,kind,w,h,deep,back])
     loose(ink,PLAIN,()=>{
@@ -38,11 +47,18 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
       const spring=y+h-w/2
       if(over){const r=all/2+.22;if(n===1)arch(f,u,y,spring,w/2+.05,.2,.07);else arch(f,u,over==='bare'?spring:y,spring+(over==='high'?.3:0),r,.16,.08)}
     })
+    // rim: [ink, width] of a frame around the whole group; hood: a moulding above it, 'flat' or 'arc', with ends that turn down.
+    if(rim)loose(rim[0],PLAIN,()=>{const a=u-all/2,b=u+all/2,e=rim[1];block(f,a-e,a,y,y+h,.06);block(f,b,b+e,y,y+h,.06);block(f,a-e,b+e,y+h,y+h+e,.06);for(let i=1;i<n;i++){const c=a+i*(w+gap)-gap/2;block(f,c-gap/2,c+gap/2,y,y+h,.03,-.3)}})
+    if(hood)loose(ink,PLAIN,()=>{const e=(rim?rim[1]:0)+.16,a=u-all/2-e,b=u+all/2+e,c=y+h+e,p=(q,s)=>{const [x,z]=f.at(q,.08);return [x,s,z]},rise=hood==='arc'?all*.16+.08:0,m=hood==='arc'?6:1;for(let i=0;i<m;i++){const s=j=>[a+(b-a)*j/m,c+rise*Math.sin(j/m*Math.PI)];k.beam(p(...s(i)),p(...s(i+1)),.24,.15)}for(const q of [a,b]){block(f,q-.08,q+.08,c-.42,c+.05,.18);block(f,q-.14,q+.14,c-.56,c-.4,.22)}})
+    // bars: [across, up, ink] of the small panes in each light.
+    if(bars)loose(bars[2]||'#d9d6cd',PLAIN,()=>{for(let i=0;i<n;i++){const a=u-all/2+i*(w+gap),o=.05-deep;for(let j=1;j<bars[0];j++)block(f,a+w*j/bars[0]-.03,a+w*j/bars[0]+.03,y,y+h-(kind==='rect'?0:w*.2),o,o-.02);for(let j=1;j<bars[1];j++)block(f,a,a+w,y+h*j/bars[1]-.03,y+h*j/bars[1]+.03,o,o-.02)}})
     if(n>1&&kind==='round')loose(shaft,PLAIN,()=>{for(let i=1;i<n;i++){const [x,z]=f.at(u-all/2+i*(w+gap)-gap/2,-.02);k.column(x,z,gap*.36,y,y+h-w/2+.05,{n:7})}})
     return open
   }
   /** Rows of windows: [[sill, [[place, options]], options of all]]. */
   const rows=(f,list)=>list.flatMap(([y,places,own])=>places.flatMap(p=>{const [u,more]=Array.isArray(p)?p:[p];return lights(f,u,y,{...own,...more})}))
+  /** The same on a wall that has no openings, as in the survey: panes before it. */
+  const dress=(f,list)=>{for(const [[x,z],y,kind,w,h] of rows(f,list))loose('#363e45',GLASS,()=>{const c=(x-f.at(0)[0])*f.d[0]+(z-f.at(0)[1])*f.d[1];k.polygon(outline(kind,w,h).map(([a,b])=>{const [p,q]=f.at(c+a,.03);return [p,y+b,q]}))})}
   /** Small round arches under a cornice. */
   function frieze(f,u0,u1,y,{every=.78,drop=.5,out=.16,top=.34,ink=trim}={}){
     const n=Math.max(1,Math.round((u1-u0)/every)),e=(u1-u0)/n,p=(u,b,o)=>{const [x,z]=f.at(u,o);return [x,b,z]},r=e*.36,m=4
@@ -71,12 +87,12 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
     if(point)finial(x,y1,z,Math.min(2.4,.9+(y1-y0)*.12))
   }
   /** A round crown that stands out on small arches, with merlons: r the shaft, y the walk, wide its reach over the shaft. */
-  function crown(x,z,r,y,{out=.7,drop=1.5,n=16,breast=.75,high=.6,merlon=.85,gap=.5,ink=stone,pointed=false,turn=0,thick=.3}={}){
+  function crown(x,z,r,y,{out=.7,drop=1.5,n=16,breast=.75,high=.6,merlon=.85,gap=.5,ink=stone,pointed=false,turn=0,thick=.3,cope}={}){
     const R=r+out,big=arc(x,z,R,turn,turn+360,n>9?32:n),count=Math.round(2*Math.PI*r/(pointed?1:1.15))
     k.using({ink},()=>{
       for(let i=0;i<count;i++){const a=i/count*2*Math.PI,f=face([x+Math.sin(a)*r-Math.cos(a)*-.5,z-Math.cos(a)*r+Math.sin(a)*.5],[x+Math.sin(a)*r+Math.cos(a)*-.5,z-Math.cos(a)*r-Math.sin(a)*.5]);block(f,.36,.64,y-drop,y-.1,out,-.1,.08)}
       k.cone(x,z,r+.02,R,y-drop*.42,y-.02,32);k.solid(big,y-.05,y+.22)
-      k.parapet(big,y+.2,{thick,breast,high,merlon,gap,loops:false})
+      k.parapet(big,y+.2,{thick,breast,high,merlon,gap,loops:false,cope})
     })
     loose(trim,PLAIN,()=>k.band(big,0,k.lengthOf(big),-.02,.1,y-.05,y+.14))
   }
@@ -94,15 +110,15 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
     loose(ink,kind,()=>block(f,0,w,y-.5,y+h,.01,-.14))
     loose('#2f3438',GLASS,()=>{const p=(u,b)=>{const [q,s]=[x+f.d[0]*u+n[0]*.02,z+f.d[1]*u+n[1]*.02];return [q,b,s]},r=w*.28;k.polygon([p(-r,y+.1),p(r,y+.1),p(r,y+h*.72),p(0,y+h*1.05),p(-r,y+h*.72)])})
   }
-  /** A roof between the corners of the eaves at both its ends, a and b, and the ends of the ridge, each [x, z]. */
-  function saddle(a0,a1,b0,b1,ra,rb,y,top,{ink=roof,over=.35,seams=1.15}={}){
+  /** A roof between the corners of the eaves at both its ends, a and b, and the ends of the ridge, each [x, z]. kind: SLATE or TILES without seams. */
+  function saddle(a0,a1,b0,b1,ra,rb,y,top,{ink=roof,over=.35,kind=PLAIN,seams=kind===PLAIN?1.15:0}={}){
     if((a0[0]-ra[0])*(rb[1]-ra[1])>(a0[1]-ra[1])*(rb[0]-ra[0]))[a0,a1,b0,b1]=[a1,a0,b1,b0]
     const P=([x,z],h)=>[x,h,z],side=(p,q,flip)=>{
       // p at the end a, q at the end b, both pushed out a little over the wall.
       const f=face(...flip?[q,p]:[p,q]),e=over*(top-y)/Math.hypot(p[0]-ra[0],p[1]-ra[1]),o=c=>[c[0]+f.n[0]*over,c[1]+f.n[1]*over],A=P(o(p),y-e),B=P(o(q),y-e),C=P(rb,top),D=P(ra,top)
-      k.using({ink,kind:PLAIN},()=>{flip?k.quad(B,A,D,C):k.quad(A,B,C,D);const low=v=>[v[0],v[1]-.22,v[2]];flip?k.quad(low(B),low(A),A,B):k.quad(low(A),low(B),B,A)})
-      const n=Math.round(f.long/seams)
-      loose(ink,PLAIN,()=>{for(let i=0;i<=n;i++){const t=i/n,m=(u,v)=>u.map((c,j)=>c+(v[j]-c)*t),s=m(A,B),r=m(D,C);k.beam([s[0],s[1]+.04,s[2]],[r[0],r[1]+.04,r[2]],.06,.08)}})
+      k.using({ink,kind},()=>{flip?k.quad(B,A,D,C):k.quad(A,B,C,D);const low=v=>[v[0],v[1]-.22,v[2]];flip?k.quad(low(B),low(A),A,B):k.quad(low(A),low(B),B,A)})
+      const n=seams?Math.round(f.long/seams):-1
+      if(n>0)loose(ink,PLAIN,()=>{for(let i=0;i<=n;i++){const t=i/n,m=(u,v)=>u.map((c,j)=>c+(v[j]-c)*t),s=m(A,B),r=m(D,C);k.beam([s[0],s[1]+.04,s[2]],[r[0],r[1]+.04,r[2]],.06,.08)}})
     }
     side(a0,b0,false);side(a1,b1,true)
     loose(ink,PLAIN,()=>k.beam(P(ra,top+.06),P(rb,top+.06),.3,.2))
@@ -113,6 +129,15 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
     k.plate(g,[[-L/2-over,y],[L/2+over,y],[mid-L/2,top]],openings.map(hole),thick)
     for(const [u,v,kind,w,h] of openings)loose('#3a4146',GLASS,()=>{const c=f.part(u-w/2,u+w/2,-.42),p=(q,b)=>{const [x,z]=c.at(q);return [x,b,z]};kind==='ring'?k.quad(p(0,v-w/2),p(w,v-w/2),p(w,v+w/2),p(0,v+w/2)):k.quad(p(0,v),p(w,v),p(w,v+h),p(0,v+h))})
     if(cope)loose(cope,PLAIN,()=>{const p=(u,b,o=-thick/2+.1)=>{const [x,z]=f.at(u,o);return [x,b,z]};k.beam(p(-over-.1,y+.1),p(mid,top+.12),thick+.35,copeWide);k.beam(p(mid,top+.12),p(L+over+.1,y+.1),thick+.35,copeWide)})
+  }
+  /** A gable in n steps on a face, each with a flat stone. mid: where its top stands, half: its reach to both sides. */
+  function steps(f,y,top,{n=7,mid=f.long/2,half=Math.max(mid,f.long-mid),ink=trim,out=.12,thick=.54}={}){
+    const e=(top-y)/n,in_=u=>Math.max(0,Math.min(f.long,u))
+    for(let i=0;i<n;i++){
+      const h=half*(1-i/n),a=in_(mid-h),b=in_(mid+h),y0=y+e*i,l=half/n+.05
+      k.solid([f.at(a,out),f.at(b,out),f.at(b,out-thick),f.at(a,out-thick)],y0-.05,y0+e+.35)
+      loose(ink,TILES,()=>{if(mid-h>-l)block(f,a-.05,Math.max(a,mid-h+l)+.02,y0+e+.35,y0+e+.52,out+.08,out-thick-.08);if(mid+h<f.long+l)block(f,Math.min(b,mid+h-l)-.02,b+.05,y0+e+.35,y0+e+.52,out+.08,out-thick-.08)})
+    }
   }
   /** A turret on a stem that hangs at a corner: levels [foot of the stem, floor, top of the body, tip]. */
   function turret(x,z,r,[y0,y1,y2,y3],{n=8,ink=stone,turn=0,openings=[],crenel=true,rings=[],stem=true}={}){
@@ -127,5 +152,5 @@ export function mason(k,{stone='#dedbd1',trim='#d9d4c6',roof='#565c61',metal='#4
   }
   /** Rusticated or dressed stones up a corner. */
   const quoins=(f,u,y0,y1,{ink=trim,w=.7,h=.5,out=.05}={})=>loose(ink,PLAIN,()=>{for(let y=y0,i=0;y+h<=y1+.01;y+=h,i++){const l=i%2?w*.6:w;u<f.long/2?block(f,u,u+l,y,y+h-.03,out):block(f,u-l,u,y,y+h-.03,out)}})
-  return {loose,block,ledge,arch,lights,rows,frieze,buttress,finial,spire,crown,chimney,dormer,saddle,gable,turret,quoins}
+  return {loose,block,ledge,arch,lights,rows,dress,frieze,buttress,finial,spire,crown,chimney,dormer,saddle,gable,steps,turret,quoins}
 }
