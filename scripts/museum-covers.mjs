@@ -36,6 +36,10 @@ const rooms={
     {animal:'mammoth',view:[30,6,1],x:365,top:812,high:400},
     {body:['muscles'],view:[24,3,1],x:838,top:830,high:690},
     {body:['blood'],only:['heart','coronary','aorta','lungarteries','lungveins','cava'],view:[14,6,1],x:1245,top:812,high:440}]},
+  napoleon:{wall:['#2e6d4e','#0d2c1f'],floor:['#5b4a35','#1f170f'],plinth:stone,light:'#fff0c8',table:true,pieces:[
+    {kind:'napoleon',id:'eagle',view:[66,6,1],x:355,top:808,high:560},
+    {kind:'napoleon',id:'hat',view:[70,8,1],x:815,top:828,high:500},
+    {kind:'napoleon',id:'star',view:[8,3,1],x:1262,top:808,high:540}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
@@ -61,7 +65,7 @@ async function draw(piece){
   const page=await open(),ship=piece.kind==='ship'&&ships[piece.id],spec=ship&&(ship.model||classes[ship.as].model)
   const url=await page.evaluate(async({piece:{kind,id,year,habit,animal,body,only,view},spec})=>{
     const host=document.querySelector('#host'),W=1800,H=1200,{shipStage}=await import('/src/shipStage.js'),{planeStage}=await import('/src/planeStage.js')
-    const build={invention:async()=>(await import('/src/inventions/index.js')).buildInvention(id),train:async()=>(await import('/src/trains/build.js')).buildTrain(id),plane:async()=>(await import('/src/earlyPlaneModel.js')).buildEarlyPlane(id)}[kind]
+    const build={invention:async()=>(await import('/src/inventions/index.js')).buildInvention(id),train:async()=>(await import('/src/trains/build.js')).buildTrain(id),plane:async()=>(await import('/src/earlyPlaneModel.js')).buildEarlyPlane(id),napoleon:async()=>(await import('/src/napoleonMuseum/models.js')).buildObject(id)}[kind]
     const model=habit?(await import('/scripts/museumCovers/habits.js')).buildHabit(habit):build&&await build(),beast=animal&&(await import('/src/biology/animalStage.js')).animalStage(host,{id:animal,still:true,ground:false}),person=body&&(await import('/src/biology/body.js')).bodyStage(host,{still:true,only})
     await person?.show(body)
     const stage=person?{canvas:person.canvas,view(...way){person.view(...way);person.paint()},dispose:person.dispose}:beast?{canvas:beast.canvas,view(angle,height){beast.view(angle,height);beast.paint(.7)},dispose:beast.dispose}:spec?shipStage(host,spec,{still:true,year}):planeStage(host,model,{still:true,year})
