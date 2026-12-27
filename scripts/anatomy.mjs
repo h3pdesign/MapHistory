@@ -5,12 +5,13 @@
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {layers,parts} from '../src/biology/anatomy.js'
+import {female} from './anatomy_female.mjs'
 
 const {MeshoptEncoder:pack,MeshoptSimplifier:simple}=createRequire(import.meta.url)(process.env.MESHOPT||'meshoptimizer')
 await pack.ready;await simple.ready
 const [folder,skin]=process.argv.slice(2),out='public/biology/body/'
-// Names in BodyParts3D for each part, the first that fits wins. Left out: hair, sexual organs (the diagrams of the museum show them), and what lies inside other parts.
-const none=/deferent|epididymis|seminal|penis|testis|prostate|pubic hair|head hair|eyebrow|urethra|papillary|valve|labial|gingiva|central canal|interpeduncular|interosseous membrane|inguinal|taenia|great cardiac|trochlea/
+// Names in BodyParts3D for each part, the first that fits wins. Left out: hair, the outer sexual organs (the museum shows them in section), and what lies inside other parts.
+const none=/penis|pubic hair|head hair|eyebrow|urethra|papillary|valve|labial|gingiva|central canal|interpeduncular|interosseous membrane|inguinal|taenia|great cardiac|trochlea/
 const own={
   teeth:/tooth/,jaw:/^mandible/,hyoid:/^hyoid bone/,discs:/intervertebral disk/,neckspine:/cervical vertebra$|^atlas|^axis/,chestspine:/thoracic vertebra$/,backspine:/lumbar vertebra$/,sacrum:/^sacrum/,
   ribgristle:/costal cartilage/,ribs:/ rib$/,sternum:/sternum|xiphoid|manubrium/,clavicle:/clavicle/,scapula:/ scapula$/,humerus:/humerus/,forearm:/ (radius|ulna)$/,
@@ -25,12 +26,13 @@ const own={
   quadriceps:/rectus femoris|vastus/,sartorius:/sartorius/,adductors:/adductor (brevis|longus|magnus|minimus)|gracilis|pectineus/,hamstrings:/biceps femoris|semimembranosus|semitendinosus/,iliotibial:/iliotibial|tensor fasciae/,achilles:/calcaneal tendon|intermediate tendon/,calf:/gastrocnemius|soleus|plantaris/,
   shin:/tibialis anterior|extensor (digitorum|hallucis) longus|fibularis/,deepcalf:/tibialis posterior|flexor (digitorum|hallucis) longus|popliteus/,footmuscles:/hallucis|foot$|digitorum brevis|flexor accessorius|plantar ligament/,
   lungs:/lobe of.*lung/,airway:/trachea|bronchus/,larynx:/thyroid cartilage/,oesophagus:/esophagus/,stomach:/stomach/,liver:/^liver/,gallbladder:/gallbladder/,pancreas:/^pancreas/,smallbowel:/duodenum|jejunum|ileum/,colon:/colon|appendix|rectum/,spleen:/^spleen/,kidneys:/kidney/,adrenals:/adrenal/,bladder:/ureter|urinary bladder/,thymus:/thymus/,eyes:/eyeball/,ears:/^ear$/,
+  testicles:/testis|epididymis/,ducts:/deferent duct/,vesicles:/seminal vesicle/,prostate:/prostate/,
   heart:/wall of heart/,coronary:/coronary|interventricular septal|cardiac vein|posterior veins/,aorta:/aorta/,lungarteries:/pulmonary artery/,lungveins:/pulmonary vein/,cava:/vena cava/,arteries:/artery/,veins:/vein/,
   callosum:/corpus callosum|commissure|septum pell|fornix/,hippocampus:/hippocampus|amygdala|parahippocampal/,ganglia:/caudate|putamen|globus/,thalamus:/thalamus|geniculate|pituitary|pineal|mammillary|habenula|tuber cin|lamina term/,ventricles:/ventricle|aqueduct/,cerebellum:/^cerebellum/,stem:/^pons|midbrain|medulla|colliculus/,opticnerve:/optic/,
   insula:/insula|cingulate|short gyrus/,temporal:/temporal gyrus|fusiform/,occipital:/occipital lobe/,parietal:/postcentral|parietal lobule|angular gyrus|supramarginal/,frontal:/precentral|frontal gyrus|orbital gyri/
 }
 // How far the simplified surface may lie from the measured one, in millimetres.
-const loose={skin:.9,muscles:1,bones:.55,organs:.8,blood:.6,brain:.6},finer={teeth:.3,hand:.35,foot:.45,skull:.5,heart:.5,coronary:.35,arteries:.4,veins:.4,larynx:.4,face:.7,ears:.4,hyoid:.3}
+const loose={skin:.45,muscles:.6,bones:.3,organs:.25,male:.05,female:.08,blood:.25,brain:.25},finer={teeth:.15,hand:.2,foot:.25,skull:.25,heart:.15,coronary:.15,arteries:.2,veins:.2,larynx:.2,face:.35,ears:.15,hyoid:.15,intercostal:.9}
 
 const words=new Map(readFileSync(folder+'/parts_list_e.txt','utf8').trim().split(/\r?\n/).slice(1).map(row=>row.split('\t')))
 const files=readdirSync(folder+'/stl').filter(f=>f.endsWith('.stl')),taken={},left=[]
@@ -60,11 +62,11 @@ for(const {id:layer} of layers){
   const chunks=[],rows=[];let place=0,faces=0
   const add=bytes=>{const o=place;chunks.push(bytes);place+=bytes.length;const rest=(4-place%4)%4;if(rest){chunks.push(new Uint8Array(rest));place+=rest}return [o,bytes.length]}
   for(const {id} of parts.filter(p=>p.layer===layer)){
-    if(!taken[id])throw Error('No shape for '+id)
+    if(!taken[id]&&!female[id])throw Error('No shape for '+id)
     // The shapes of a part are thinned one by one, then joined.
     const all=[],tri=[]
-    for(const file of taken[id]){
-      const [points,corners]=read(file),[kept]=simple.simplify(corners,points,3,0,(finer[id]||loose[layer]),['ErrorAbsolute','Prune'])
+    for(const [points,corners] of female[id]?[female[id]()]:taken[id].map(read)){
+      const [kept]=simple.simplify(corners,points,3,0,(finer[id]||loose[layer]),['ErrorAbsolute','Prune'])
       const base=all.length/3;for(const v of points)all.push(v);for(const i of kept)tri.push(i+base)
     }
     const points=new Float32Array(all),corners=new Uint32Array(tri),[order,n]=pack.reorderMesh(corners,true,true),low=[1e9,1e9,1e9],high=[-1e9,-1e9,-1e9]

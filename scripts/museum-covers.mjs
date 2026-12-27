@@ -14,7 +14,7 @@ const stone='#e9e3d7'
 // Each piece: what it is, where its middle stands, the height in the picture at which it stands, its own height, and the width of its plinth, whose
 // middle is foot where an arm reaches out to one side. In a room with a
 // table all pieces stand on that instead.
-// kind and id name a model, animal one of the museum of biology, view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
+// kind and id name a model, animal one of the museum of biology, body the layers of its human body (only: some parts of them, on a stand), view is the angle, height and nearness from which it is seen; image is a picture with a transparent ground.
 const rooms={
   science:{wall:['#2f5a68','#12262f'],floor:['#3c4a4e','#141c20'],plinth:stone,light:'#ffe9c4',table:true,pieces:[
     {kind:'invention',id:'telescope',view:[-30,7,1],x:345,top:808,high:560},
@@ -33,9 +33,9 @@ const rooms={
     {habit:{habit:'#e6dfd0',over:'#2f2b29',veil:'#2f2b29',wimple:'#f3efe7',hair:'#8a6a50',seed:2},view:[90,5,1],x:800,top:824,high:620},
     {habit:{habit:'#6e4c31',hood:'#6e4c31',girdle:'#e6dcc4',beard:true,hair:'#5a3d26',seed:3},view:[118,5,1],x:1255,top:806,high:590}]},
   biology:{wall:['#4c7a45','#1b3420'],floor:['#5f5a3c','#201d11'],plinth:stone,light:'#fff3cf',table:true,pieces:[
-    {animal:'dodo',view:[28,6,1],x:300,top:806,high:330},
-    {animal:'mammoth',view:[30,6,1],x:800,top:828,high:560},
-    {animal:'stegosaurus',view:[-32,8,1],x:1290,top:806,high:250}]},
+    {animal:'mammoth',view:[30,6,1],x:365,top:812,high:400},
+    {body:['muscles'],view:[24,3,1],x:838,top:830,high:690},
+    {body:['blood'],only:['heart','coronary','aorta','lungarteries','lungveins','cava'],view:[14,6,1],x:1245,top:812,high:440}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
     {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
@@ -55,11 +55,12 @@ async function open(){
 /** A model cut out along its edges, with its stand. */
 async function draw(piece){
   const page=await open(),ship=piece.kind==='ship'&&ships[piece.id],spec=ship&&(ship.model||classes[ship.as].model)
-  const url=await page.evaluate(async({piece:{kind,id,year,habit,animal,view},spec})=>{
+  const url=await page.evaluate(async({piece:{kind,id,year,habit,animal,body,only,view},spec})=>{
     const host=document.querySelector('#host'),W=1800,H=1200,{shipStage}=await import('/src/shipStage.js'),{planeStage}=await import('/src/planeStage.js')
     const build={invention:async()=>(await import('/src/inventions/index.js')).buildInvention(id),train:async()=>(await import('/src/trains/build.js')).buildTrain(id),plane:async()=>(await import('/src/earlyPlaneModel.js')).buildEarlyPlane(id)}[kind]
-    const model=habit?(await import('/scripts/museumCovers/habits.js')).buildHabit(habit):build&&await build(),beast=animal&&(await import('/src/biology/animalStage.js')).animalStage(host,{id:animal,still:true,ground:false})
-    const stage=beast?{canvas:beast.canvas,view(angle,height){beast.view(angle,height);beast.paint(.7)},dispose:beast.dispose}:spec?shipStage(host,spec,{still:true,year}):planeStage(host,model,{still:true,year})
+    const model=habit?(await import('/scripts/museumCovers/habits.js')).buildHabit(habit):build&&await build(),beast=animal&&(await import('/src/biology/animalStage.js')).animalStage(host,{id:animal,still:true,ground:false}),person=body&&(await import('/src/biology/body.js')).bodyStage(host,{still:true,only})
+    await person?.show(body)
+    const stage=person?{canvas:person.canvas,view(...way){person.view(...way);person.paint()},dispose:person.dispose}:beast?{canvas:beast.canvas,view(angle,height){beast.view(angle,height);beast.paint(.7)},dispose:beast.dispose}:spec?shipStage(host,spec,{still:true,year}):planeStage(host,model,{still:true,year})
     await new Promise(done=>setTimeout(done,300))
     stage.view(...view)
     await new Promise(done=>setTimeout(done,900))
@@ -70,6 +71,11 @@ async function draw(piece){
     for(let i=3,p=0;i<data.length;i+=4,p++)if(data[i]>150){const x=p%W,y=p/W|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}else if(data[i]<75&&data[i-1]+data[i-2]+data[i-3]<60)data[i]=0
     c.putImageData(image,0,0)
     const cut=Object.assign(document.createElement('canvas'),{width:x1-x0+1,height:y1-y0+1});cut.getContext('2d').drawImage(all,-x0,-y0)
+    if(only){
+      // The great vessels are cut below the heart, where a stand of brass begins.
+      const w=cut.width,h=cut.height*.6|0,foot=h*.3,out=Object.assign(document.createElement('canvas'),{width:w,height:h+foot}),d=out.getContext('2d'),g=d.createLinearGradient(w*.36,0,w*.64,0);g.addColorStop(0,'#5d4316');g.addColorStop(.35,'#f0d58c');g.addColorStop(1,'#4c3510')
+      d.fillStyle=g;d.fillRect(w*.485,h*.6,w*.03,h*.62);d.beginPath();d.ellipse(w/2,h+foot*.86,w*.2,foot*.13,0,0,7);d.fill();d.drawImage(cut,0,0,w,h,0,0,w,h);return out.toDataURL()
+    }
     return cut.toDataURL()
   },{piece,spec})
   await page.close()

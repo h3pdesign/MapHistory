@@ -72,7 +72,7 @@ export function quagga(){
   return plan
 }
 export function elephant({colour='#8b857c',african=false,wool=false,white=false,tusks=.7}={}){
-  const c=white?'#d3c3b4':colour,skin={kind:wool?'shaggy':'hide',size:wool?.07:.035,deep:wool?1.2:.8}
+  const c=white?'#d3c3b4':colour,skin={kind:wool?'shaggy':'hide',size:wool?.07:.024,deep:wool?1.2:.9}
   const spine=african?[[-1.15,2.2,0,.62,.95],[-.5,2.05,0,.78,1],[.2,2.05,0,.8,1],[.85,2.3,0,.72,.85]]:wool?[[-1.05,1.75,0,.55,1],[-.45,1.95,0,.74,1],[.25,2.2,0,.8,.95],[.8,2.45,0,.72,.8]]:[[-1.05,1.95,0,.58,1],[-.45,2.02,0,.76,1.02],[.2,2,0,.76,1],[.8,2.08,0,.66,.88]]
   const h=african?.12:wool?.38:0,trunkTop=[1.95,2.05+h]
   const trunk=[[1.78,2.12+h,0,.27,.8],[2,1.82+h,0,.2,.9],[2.12,1.4+h*.8,0,.15],[2.14,.95+h*.5,0,.115],[2.13,.55,0,.09],[2.22,.3,0,.075]]
@@ -87,7 +87,7 @@ export function elephant({colour='#8b857c',african=false,wool=false,white=false,
       ...[0,1,2].flatMap(i=>[['foreFoot',orb(.95-.03*i*i,.05,.26+i*.09,.055,.7,1,1),{colour:'#c9bda6'}],['hindFoot',orb(.13+.03*0-1.0+.0,.05,.25+i*.08,.05,.7,1,1),{colour:'#c9bda6'}]]),
       ['head',leaf(african?[[0,.2],[-.35,.55],[-.95,.45],[-1.1,-.15],[-.72,-.75],[-.3,-.85],[0,-.35],[0,.2]]:wool?[[0,.12],[-.2,.22],[-.36,.05],[-.3,-.22],[-.08,-.2],[0,.12]]:[[0,.25],[-.3,.42],[-.72,.26],[-.72,-.25],[-.42,-.8],[-.1,-.42],[0,.25]],[1.44,2.4+h,.36],[1,0,african?-.55:-.45],[0,1,.12],.035),{colour:c,both:true,coat:skin}],
       ...tusks?[['head',horn(wool?[[1.75,2.28,.17,.1],[2.05,1.8,.3,.1],[2.4,1.35,.55,.095],[2.85,1.3,.62,.08],[3.1,1.6,.4,.055],[3.05,1.95,.12,.02]]:african?[[1.75,1.98,.18,.09],[2.05,1.62,.24,.085],[2.45,1.45,.28,.065],[2.8,1.6,.26,.02]]:[[1.75,1.86,.17,.07],[2.02,1.56,.21,.065],[2.02+tusks*.6,1.42,.23,.045],[2.02+tusks,1.5,.22,.015]],14,40),{colour:'#efe4c8',rough:.35}]]:[]],
-    coat:{...skin,paint(x,y,z,q){if(!african&&!wool)q.lerp(tone('#c99a86'),part(.55,.95,wave(x,y,z,9)+part(1.7,2.1,x)*.7)*.55)
+    coat:{...skin,paint(x,y,z,q){if(!african&&!wool)q.lerp(tone('#c99a86'),part(.5,1.5,wave(x,y,z,9)*.5+part(1.55,2.2,x)*1.1)*.4)
       if(wool)q.lerp(tone('#2c1a10'),part(1.5,.8,y)*.6)}},
     stride:{far:.3,quick:.5,lift:.03},calm:{neck:.035,tail:.25},actName:['Raise the trunk','Rüssel heben'],
     act(pose,go,t,on){const s=sin(t*1.1)*.1;pose('trunk',{z:s*.6+go*.9,y:sin(t*.6)*.1});pose('trunkMid',{z:s+go*1.35});pose('trunkLow',{z:s*1.4+go*1});pose('head',{z:go*.22});pose('jaw',{z:-go*.25})}})

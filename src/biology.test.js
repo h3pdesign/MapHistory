@@ -7,6 +7,8 @@ import {models,planOf} from './biology/models.js'
 import {creature} from './biology/creature.js'
 import {layers,parts} from './biology/anatomy.js'
 import {beginnings,touches} from './biology/touchList.js'
+import {makers} from './biology/lifeModels.js'
+import {models as lifeList,organs,weeks} from './biology/lifeTexts.js'
 
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8')
 const events=new Set(readdirSync(new URL('../data/',import.meta.url)).filter(f=>f.startsWith('chronology')).flatMap(f=>read('../data/'+f).split('\n')).map(row=>{const [head,en]=row.split('|');return head.replace('~','').split(' ')[0]+' '+en}))
@@ -59,4 +61,16 @@ test('the discoveries about the body lead to entries of the museum of science',(
   assert.ok(keys.length>=15)
   const entries=new Set(JSON.parse(read('../public/science/science.json')).rows.map(r=>r[0]+' '+r[1]))
   for(const key of keys)assert.ok(entries.has(key),key)
+})
+
+test('every model of the beginning of life builds, and each number on it has a text in two languages',()=>{
+  for(const {id,parts:own,steps} of lifeList){
+    const model=id==='child'?makers.child(weeks.slice(1))():makers[id](),shown=new Set
+    for(let i=0;i<(id==='child'?weeks.length-1:steps?.length||1);i+=id==='child'?5:1){model.jump?.(i);for(const [part,at] of Object.entries(model.marks)){assert.ok(own.includes(part)&&at.every(Number.isFinite),id+' '+part);shown.add(part)}}
+    assert.deepEqual([...shown].sort(),[...own].sort(),id)
+    const box=new Box3().setFromObject(model.group);assert.ok([...box.min.toArray(),...box.max.toArray()].every(Number.isFinite),id)
+  }
+  const drawn=[...read('./biology/lifeWing.js').matchAll(/\[\d+,\d+,'(\w+)'\]/g)].map(m=>m[1])
+  assert.ok(drawn.length>20)
+  for(const id of [...drawn,...lifeList.flatMap(m=>m.parts)])assert.ok(organs[id]?.length===4&&organs[id].every(s=>s.length>1),id)
 })

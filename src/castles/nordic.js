@@ -1,4 +1,4 @@
-import {ASHLAR,at as place,IRON,LEAVES,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
+import {ASHLAR,at as place,EARTH,IRON,LEAVES,PAVING,PLAIN,RUBBLE,TILES,within,WOOD} from './kit.js'
 import {drum,face,side} from './facade.js'
 
 // Parts that return on the castles around the Baltic and the North Sea: brick windows under flat arches, friezes of round arches, gables of
@@ -126,9 +126,28 @@ export function nordic(k,m,{brick='#b06a50',pale='#d9cdb8',copper='#6f9c86',tile
   const boulder=(x,z,s,y)=>{k.cone(x,z,s*.75,s,y,y+s*.45,7,{under:false,over:false});k.cone(x,z,s,s*.45,y+s*.45,y+s*1.05,7,{under:false})}
   /** A piece of a roof between points [x, y, z], in either order. */
   const slope=(ink,...q)=>{const [a,b,c]=q,y=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);k.using({ink,kind:TILES},()=>k.polygon(y>0?q:[...q].reverse()))}
+  /** A bridge of stone with c round arches from a to b, w wide: y the height of its deck at the ends, crown: how much it rises, sea: the water. */
+  const vaulted=(a,b,w,c,y,crown,{sea,pier=1.1,foot=sea-1.5,spring=sea-.1,ink='#9b8d7a',edge='#b5a890'})=>{
+    const f=face(a,b),l=f.long,top=u=>y+crown*(1-(2*u/l-1)**2),s=(l-1.6-pier*(c-1))/c,up=Array.from({length:17},(_,i)=>{const u=l*(1-i/16);return [u-l/2,top(u)-.12]}),holes=[],own=Array.from({length:c},(_,i)=>{const u=.8+s/2+i*(s+pier),h=Math.min(s/2,top(u-s/2)-.75-spring,top(u+s/2)-.75-spring);holes.push([[u-s/2-l/2,foot+.2],[u-s/2-l/2,spring],...Array.from({length:9},(_,j)=>{const t=Math.PI*(1-(j+1)/10);return [u+Math.cos(t)*s/2-l/2,spring+Math.sin(t)*h]}),[u+s/2-l/2,spring],[u+s/2-l/2,foot+.2]]);return [u,h]})
+    k.using({ink,kind:RUBBLE},()=>k.plate(f.frame(l/2),[[-l/2,foot],[l/2,foot],...up],holes,w));const back=face(f.at(l,-w/2),f.at(0,-w/2)),front=f.part(0,l,w/2)
+    loose(edge,PLAIN,()=>{for(const [g,m] of [[front,u=>u],[back,u=>l-u]])for(const [u,h] of own)for(let j=0;j<10;j++){const p=t=>at(g,m(u)+Math.cos(t)*(s/2+.18),spring+Math.sin(t)*(h+.18),.04);k.beam(p(j/10*Math.PI),p((j+1)/10*Math.PI),.36,.1)}
+      for(let i=0;i<16;i++){const u=l*i/16,v=l*(i+1)/16;for(const o of [-w/2,w/2])k.beam(at(f,u,top(u)-.04,o),at(f,v,top(v)-.04,o),.5,.24)}})
+    loose('#a39b8d',PAVING,()=>{for(let i=0;i<16;i++){const u=l*i/16,v=l*(i+1)/16;k.quad(at(f,u,top(u),w/2),at(f,v,top(v),w/2),at(f,v,top(v),-w/2),at(f,u,top(u),-w/2))}})
+    loose('#3f4a48',IRON,()=>{const e=Math.round(l/3);for(const o of [-w/2+.1,w/2-.1])for(let i=0;i<=e;i++){const u=l*i/e,v=l*(i+1)/e,[x,z]=f.at(u,o);k.cone(x,z,.09,.07,top(u),top(u)+1.1,6);k.cone(x,z,.11,.03,top(u)+1.1,top(u)+1.3,6);if(i<e)for(const h of [.5,1])k.beam(at(f,u,top(u)+h,o),at(f,v,top(v)+h,o),.05)}})
+    return f
+  }
+  /** Quays along the rings of a water, each [ring, the same ring grown by the width of the strip on land]; edge: where the rings are cut off. */
+  function quays(rings,{sea,top,edge,wall:stones='#9b9284',cope='#b7ad98',ink='#7c8a4c',kind=EARTH}){
+    const rim=p=>Math.abs(p[0])>edge||Math.abs(p[1])>edge
+    for(const [r,wide] of rings)for(let i=0;i<r.length;i++){
+      const j=(i+1)%r.length,[a,b,c,d]=[r[i],r[j],wide[j],wide[i]];if(rim(a)&&rim(b))continue
+      const up3=(p,y)=>[p[0],y,p[1]],flat=(p,q,s,t,y,ink,kind)=>loose(ink,kind,()=>{const l=[up3(p,y),up3(q,y),up3(s,y),up3(t,y)],up=(q[1]-p[1])*(s[0]-p[0])-(q[0]-p[0])*(s[1]-p[1]);k.polygon(up>0?l:l.reverse())}),mix=(p,q)=>[p[0]+(q[0]-p[0])*.17,p[1]+(q[1]-p[1])*.17]
+      loose(stones,RUBBLE,()=>{const f=[up3(a,sea-1.6),up3(b,sea-1.6),up3(b,top),up3(a,top)];k.quad(...f);k.quad(...[...f].reverse())});flat(a,b,mix(b,c),mix(a,d),top+.05,cope,PLAIN);flat(a,b,c,d,top,ink,kind)
+    }
+  }
   /** The frame of a small roof whose ridge runs into the wall of a face: u along it, o out of it, the middle of the ridge. */
   const inwards=(f,u,o)=>face(f.at(u,o),f.at(u,o-1)).frame(0,0)
-  return {inwards,patches,boulder,slope,gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
+  return {vaulted,quays,inwards,patches,boulder,slope,gun,rider,at,sheet,bow,bowed,arches,ringArches,round,turned,vane,knob,peak,panels,stack,shore,hedge,house,wall}
 }
 /** Ground around water: rings of water, its bed and how wide the bank is. Gives a function (x, z, height of the land). */
 export function lakes(rings,{water,deep=2,bank=3}){

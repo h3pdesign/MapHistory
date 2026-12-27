@@ -91,17 +91,17 @@ function skin({bones,chains},names,fine,paint){
   g.setAttribute('color',new T.BufferAttribute(colours,3));g.setAttribute('skinIndex',new T.BufferAttribute(si,4));g.setAttribute('skinWeight',new T.BufferAttribute(sw,4))
   return g
 }
-const noise=`
+export const noise=`
 float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float crack(vec3 p,float w){return smoothstep(0.,w,abs(n3(p)-.5));}`
 // Height of the coat above the skin at a point p, for its bumps and shades.
 const relief={
-  fur:'float coat(vec3 p){return n3(p*vec3(.32,1.,1.)*1.)*.55+n3(p*vec3(.8,2.6,2.6))*.45;}',
+  fur:'float coat(vec3 p){vec3 q=p+n3(p*.3)*1.5;return n3(q*vec3(.28,1.,1.))*.4+n3(q*vec3(.6,2.4,2.4))*.35+n3(q*vec3(1.1,5.,5.))*.25;}',
   wool:'float coat(vec3 p){return n3(p*.55)*.65+n3(p*1.7)*.35;}',
   shaggy:'float coat(vec3 p){float w=n3(p*.22);return n3(p*vec3(1.,.13,1.)+w*2.)*.7+n3(p*vec3(3.,.3,3.))*.3;}',
-  hide:'float coat(vec3 p){return crack(p*vec3(.35,.8,.6),.16)*.3+crack(p*vec3(.9,1.3,1.1)+4.,.2)*.25+n3(p*.18)*.45;}',
-  scale:'float coat(vec3 p){return crack(p*.8,.2)*.45+n3(p*1.6)*.25+n3(p*.2)*.3;}',
+  hide:'float coat(vec3 p){vec3 q=p+vec3(n3(p*.35),n3(p*.35+9.),n3(p*.35+21.))*2.4;return crack(q*vec3(.3,.75,.5),.2)*.24+crack(q*vec3(1.1,.8,.9)+4.,.3)*.2+crack(q*2.3,.4)*.16+n3(p*4.)*.12+n3(p*.18)*.28;}',
+  scale:'float coat(vec3 p){vec3 q=p*1.15,i=floor(q);float a=9.,b=9.;for(int k=0;k<27;k++){vec3 c=i+vec3(float(k%3)-1.,float((k/3)%3)-1.,float(k/9)-1.),d=c+.5+.38*(vec3(h3(c),h3(c+7.),h3(c+13.))-.5)*2.-q;float l=dot(d,d);if(l<a){b=a;a=l;}else if(l<b)b=l;}return smoothstep(.0,.28,sqrt(b)-sqrt(a))*.6+n3(p*.2)*.25+n3(p*3.)*.15;}',
   feather:'float coat(vec3 p){vec3 q=p*vec3(.45,.7,.7);float r=fract(q.x+n3(q*.8)*.8);return r*.6+n3(p*vec3(.6,3.,3.))*.4;}',
   wet:'float coat(vec3 p){return n3(p*.2)*.5+n3(p*.05)*.5;}'
 }

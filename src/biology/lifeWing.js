@@ -1,45 +1,40 @@
 import {createElement,ArrowRight} from 'lucide'
 import {links} from '../links.js'
 import {button,make,of,t} from './parts.js'
+import {lifeModels} from './lifeViewer.js'
+import {organs} from './lifeTexts.js'
 import {stand} from './stand.js'
 import {beginnings} from './touchList.js'
 
-// The wing on reproduction, as a biology book for schools tells it: organs in section, the cycle, intercourse (in words only),
+// The wing on reproduction, as a biology book for schools tells it: models of organs and cells, the pelvis in section, the cycle, intercourse (in words only),
 // fertilisation, the weeks to birth, twins, and planning. docs/biology.md names the sources.
 const openstax='https://openstax.org/books/anatomy-and-physiology-2e/pages/'
 const sources=[['OpenStax, Anatomy and Physiology 2e, 27 and 28',openstax+'28-1-fertilization'],['Cleveland Clinic, Fetal development','https://my.clevelandclinic.org/health/articles/fetal-development-stages-of-growth'],['NHS, How well contraception works','https://www.nhs.uk/contraception/choosing-contraception/how-well-it-works-at-preventing-pregnancy/']]
 
-// The organs: a drawing of simple shapes in 440 x 330. Each: number, place of the number, names, what it does.
+// The pelvis in section, as medical books show it: drawings of simple shapes in 440 x 330, the front to the left. Each part: place of its number, its text in lifeTexts.js.
 const bodies=[
-  {name:['Female organs','Weibliche Organe'],view:['Cut open, seen from the front','Aufgeschnitten, von vorn gesehen'],
-    art:`<path class="b n" d="M212 172C176 160 138 98 98 92c-22-3-38 8-42 26M228 172C264 160 302 98 342 92c22-3 38 8 42 26" stroke-width="13"/><path class="l n" d="M212 172C176 160 138 98 98 92M228 172C264 160 302 98 342 92"/>
-      <path class="b" d="M44 116l-10 20 11-6 3 16 8-14 11 11 1-17 14 3-9-15zM396 116l10 20-11-6-3 16-8-14-11 11-1-17-14 3 9-15z"/>
-      <g class="o"><ellipse cx="84" cy="168" rx="27" ry="18"/><ellipse cx="356" cy="168" rx="27" ry="18"/></g><g class="e"><circle cx="74" cy="164" r="5"/><circle cx="90" cy="173" r="7"/><circle cx="95" cy="160" r="3.6"/><circle cx="348" cy="173" r="5"/><circle cx="364" cy="164" r="7"/><circle cx="346" cy="160" r="3.6"/></g><path class="l" d="M111 170Q150 178 180 160M329 170Q290 178 260 160"/>
-      <path class="b" d="M160 116Q172 74 220 74T280 116Q284 168 246 208L242 236H198L194 208Q156 168 160 116z"/><path class="i" d="M176 122Q186 96 220 96T264 122Q258 170 230 206L226 236H214L210 206Q182 170 176 122z"/><path class="d" d="M192 124Q220 112 248 124 236 168 222 204V236H218V204Q204 168 192 124z"/>
-      <path class="b" d="M190 226Q180 238 184 316H256Q260 238 250 226L240 238H200z"/><path class="d" d="M204 238Q199 270 204 316H236Q241 270 236 238 220 250 204 238z"/>`,
-    parts:[[356,205,'Ovaries','Eierstöcke','Two, each about 3 centimetres long. At birth they hold one to two million egg cells, at puberty about 400,000. In each cycle one ripens. They also make the hormones oestrogen and progesterone.','Zwei, jeder etwa 3 Zentimeter lang. Bei der Geburt enthalten sie ein bis zwei Millionen Eizellen, in der Pubertät etwa 400.000. In jedem Zyklus reift eine heran. Sie bilden auch die Hormone Östrogen und Progesteron.'],
-      [318,78,'Uterine tubes','Eileiter','Their fringes catch the egg, and fine hairs move it towards the womb. Egg and sperm meet here.','Ihre Fransen fangen die Eizelle auf, feine Härchen schieben sie zur Gebärmutter. Hier treffen sich Eizelle und Spermium.'],
-      [220,54,'Womb (uterus)','Gebärmutter (Uterus)','A hollow muscle, about 7 centimetres long. A child grows in it for some 38 weeks.','Ein hohler Muskel, etwa 7 Zentimeter lang. In ihm wächst ein Kind rund 38 Wochen lang heran.'],
-      [220,142,'Lining','Schleimhaut','It grows thick in each cycle to receive an embryo. Without one it leaves the body as the period.','Sie wird in jedem Zyklus dick, um einen Embryo aufzunehmen. Ohne ihn verlässt sie den Körper als Regel.'],
-      [272,222,'Neck of the womb (cervix)','Gebärmutterhals','Its slime closes the womb and becomes thin around ovulation, so that sperm can pass. At birth it opens to 10 centimetres.','Sein Schleim verschließt die Gebärmutter und wird um den Eisprung dünn, sodass Spermien hindurchkommen. Bei der Geburt öffnet er sich auf 10 Zentimeter.'],
-      [280,284,'Vagina','Scheide (Vagina)','A stretchy tube of muscle, about 10 centimetres long, that keeps itself clean. The hymen at its entrance is a thin fringe of skin; how it looks says nothing about whether someone has had intercourse.','Ein dehnbarer Muskelschlauch, etwa 10 Zentimeter lang, der sich selbst reinigt. Das Jungfernhäutchen am Eingang ist ein dünner Hautsaum; sein Aussehen sagt nichts darüber, ob jemand Geschlechtsverkehr hatte.'],
-      [0,0,'Vulva and clitoris','Vulva und Klitoris','The outer organs, not in this drawing: the labia protect the entrances of vagina and urethra. The clitoris has very many nerve endings. Most of it lies hidden inside the body.','Die äußeren Organe, nicht in dieser Zeichnung: Die Schamlippen schützen die Eingänge von Scheide und Harnröhre. Die Klitoris hat sehr viele Nervenenden. Ihr größter Teil liegt verborgen im Körper.']]},
-  {name:['Male organs','Männliche Organe'],view:['Cut open, seen from the side','Aufgeschnitten, von der Seite gesehen'],
+  {name:['Female pelvis','Weibliches Becken'],view:['Cut through the middle, seen from the side','In der Mitte geschnitten, von der Seite gesehen'],
+    art:`<path class="s" d="M92 0Q64 60 72 116 78 158 100 186 118 206 128 224 136 246 156 256 168 262 180 257 196 264 212 257 226 252 240 256 254 266 268 262 312 262 348 236 388 200 384 120 380 50 362 0z"/>
+      <path class="h" d="M330 0L350 0Q362 60 356 112 350 158 322 184 316 180 326 154 338 120 334 70z"/><path class="l" d="M332 36l22-3M336 70l22-2M335 104l21 2M328 138l19 8"/>
+      <ellipse class="h" cx="124" cy="164" rx="15" ry="30" transform="rotate(-38 124 164)"/>
+      <path class="b n" d="M296 0Q318 40 300 88 288 124 294 160 298 188 274 212 262 226 260 262" stroke-width="24"/><path class="l n" d="M296 0Q318 40 300 88 288 124 294 160 298 188 274 212 262 226 260 262"/>
+      <path class="u" d="M146 136Q140 110 166 108 204 106 222 126 228 148 206 162 188 170 178 178 156 164 146 136z"/><path class="w n" d="M179 174Q180 206 168 240" stroke-width="7"/>
+      <path class="b" d="M274 148Q262 170 240 158 226 132 190 112 142 104 132 76 130 46 164 40 204 42 236 78 266 104 274 148z"/><path class="i" d="M252 144Q236 116 206 96 168 86 156 74 154 60 172 58 200 62 224 88 248 112 256 142z"/><path class="d n" d="M255 146Q236 104 172 70" stroke-width="5"/>
+      <path class="b n" d="M262 150Q240 188 226 212 212 234 204 256" stroke-width="24" stroke-linecap="butt"/><path class="d n" d="M262 160Q240 188 226 212 212 234 204 257" stroke-width="7"/>
+      <path class="b n" d="M176 42Q206 8 248 22 268 30 264 46" stroke-width="9"/><g class="o"><ellipse cx="246" cy="56" rx="21" ry="13" transform="rotate(12 246 56)"/></g><g class="e"><circle cx="238" cy="54" r="4"/><circle cx="250" cy="60" r="5"/><circle cx="257" cy="53" r="3"/></g>
+      <path class="c" d="M142 190Q126 196 128 212 132 230 143 236 150 234 148 226 138 214 146 202z"/><path class="f" d="M150 236Q152 258 166 262 178 262 176 250 170 240 164 234zM182 250Q188 266 202 264 214 262 214 252 206 246 196 250z"/>`,
+    parts:[[246,56,'ovary'],[222,14,'tube'],[148,48,'womb'],[198,78,'lining'],[266,158,'neck'],[232,202,'vagina'],[136,212,'clitoris'],[164,256,'labia'],[179,206,'urethraF'],[184,134,'bladder'],[110,160,'bone'],[300,120,'bowel']]},
+  {name:['Male pelvis','Männliches Becken'],view:['Cut through the middle, seen from the side; below right the penis cut across','In der Mitte geschnitten, von der Seite gesehen; unten rechts der Penis quer geschnitten'],
     art:`<path class="s" d="M96 0Q84 70 98 128 104 150 116 158 82 170 74 206 68 238 84 246 100 250 104 236 104 262 122 284 142 300 164 290 186 278 184 244 220 236 262 250 330 274 352 226 380 160 366 0z"/>
+      <path class="h" d="M328 0L348 0Q360 56 354 106 348 146 326 168 320 164 328 140 338 108 332 62z"/><ellipse class="h" cx="140" cy="126" rx="12" ry="25" transform="rotate(-24 140 126)"/>
       <path class="b n" d="M300 0Q290 60 314 116 326 150 304 186 292 214 300 246" stroke-width="24"/><path class="l n" d="M300 0Q290 60 314 116 326 150 304 186 292 214 300 246"/>
-      <path class="u" d="M172 96Q176 62 218 64 262 68 258 104 254 132 218 134 176 130 172 96z"/><path class="b" d="M258 112Q288 92 296 112 290 134 262 134 246 128 258 112z"/><path class="g" d="M204 134Q222 126 246 136 254 156 232 166 206 166 204 134z"/>
+      <path class="u" d="M172 96Q176 62 218 64 262 68 258 104 254 132 218 134 176 130 172 96z"/><path class="g" d="M258 112Q288 92 296 112 290 134 262 134 246 128 258 112z"/><path class="g" d="M204 134Q222 126 246 136 254 156 232 166 206 166 204 134z"/>
       <path class="p" d="M196 152Q150 146 118 164 88 178 80 206 76 226 82 238 92 244 98 236 100 206 124 190 160 172 200 174z"/>
-      <path class="t" d="M218 134Q222 154 212 164 160 156 122 176 92 194 88 242" fill="none"/>
+      <path class="w n" d="M218 134Q222 154 212 164 160 156 122 176 92 194 88 242" stroke-width="4"/>
       <path class="v" d="M160 222Q182 200 174 168 158 116 152 92 160 42 214 42 272 44 274 92 270 122 242 146" fill="none"/>
-      <path class="g" d="M116 246Q118 222 142 220 166 222 166 250 162 278 140 280 118 276 116 246z"/><path class="v" d="M160 222Q180 232 174 258 168 278 156 278" fill="none" stroke-width="8"/><path class="l n" d="M126 238q16 8 30 0M122 252q18 8 38 0M128 266q14 6 28 0"/>`,
-    parts:[[140,250,'Testicles','Hoden','They make 100 to 300 million sperm a day, and the hormone testosterone. For that they need 2 to 4 degrees less than the body, so they hang outside it. A sperm takes about 64 days to form.','Sie bilden 100 bis 300 Millionen Spermien am Tag und das Hormon Testosteron. Dafür brauchen sie 2 bis 4 Grad weniger als der Körper, darum liegen sie außerhalb. Ein Spermium entsteht in rund 64 Tagen.'],
-      [198,262,'Epididymis','Nebenhoden','A coiled tube, six metres long if stretched. Sperm ripen here for about 12 days and learn to swim.','Ein gewundener Gang, gestreckt sechs Meter lang. Hier reifen die Spermien etwa 12 Tage und lernen zu schwimmen.'],
-      [152,70,'Sperm duct','Samenleiter','It carries sperm from the epididymis up around the bladder. In a vasectomy it is cut.','Er bringt die Spermien vom Nebenhoden um die Blase herum. Bei einer Vasektomie wird er durchtrennt.'],
-      [282,112,'Seminal vesicle','Samenblase','It gives about 60 per cent of the semen, with sugar as fuel. Sperm make up only about 5 per cent.','Sie liefert etwa 60 Prozent des Spermas, mit Zucker als Treibstoff. Die Spermien selbst machen nur etwa 5 Prozent aus.'],
-      [228,150,'Prostate','Prostata','A gland the size of a walnut around the urethra. Its fluid helps the sperm to move. It often grows in old age and then hinders the flow of urine.','Eine walnussgroße Drüse um die Harnröhre. Ihre Flüssigkeit macht die Spermien beweglich. Im Alter wächst sie oft und behindert dann den Harnfluss.'],
-      [172,150,'Urethra','Harnröhre','The way out for urine and for semen, never for both at once: a ring of muscle shuts off the bladder.','Der Weg nach außen für Urin und für Sperma, nie für beides zugleich: Ein Ringmuskel verschließt dann die Blase.'],
-      [98,192,'Penis','Penis','Spongy bodies around the urethra fill with blood in an erection. The tip, the glans, has many nerve endings and lies under the foreskin, unless that was removed.','Schwellkörper um die Harnröhre füllen sich bei einer Erektion mit Blut. Die Spitze, die Eichel, hat viele Nervenenden und liegt unter der Vorhaut, sofern diese nicht entfernt wurde.'],
-      [214,98,'Bladder','Harnblase','It is no organ of reproduction, but a neighbour: it stores the urine.','Sie dient nicht der Fortpflanzung, ist aber ein Nachbar: Sie sammelt den Urin.']]}
+      <path class="g" d="M116 246Q118 222 142 220 166 222 166 250 162 278 140 280 118 276 116 246z"/><path class="v" d="M160 222Q180 232 174 258 168 278 156 278" fill="none" stroke-width="8"/><path class="l n" d="M126 238q16 8 30 0M122 252q18 8 38 0M128 266q14 6 28 0"/>
+      <g transform="translate(396 284)"><circle class="s" r="37"/><circle class="b" r="32"/><path class="p" d="M-2-23Q-26-24-26-4-24 10-2 6zM2-23Q26-24 26-4 24 10 2 6z"/><circle class="p" cy="17" r="11"/><path class="w n" d="M-5 17h10" stroke-width="3"/></g>`,
+    parts:[[140,250,'testicle'],[176,262,'epididymis'],[152,76,'duct'],[282,112,'vesicle'],[228,150,'prostate'],[172,150,'urethra'],[98,192,'penis'],[396,276,'spongy'],[214,98,'bladder'],[136,124,'bone'],[306,150,'bowel']]}
 ]
 const contact=[
   [['Closeness','Nähe'],['Sexual intercourse is a way in which adults share closeness and pleasure, and the way in which most children are conceived. It needs the free consent of both, who can change their minds at any time. The law of each country sets the age from which it is allowed.','Geschlechtsverkehr ist eine Art, wie Erwachsene Nähe und Lust teilen, und der Weg, auf dem die meisten Kinder gezeugt werden. Er braucht die freie Zustimmung beider, die es sich jederzeit anders überlegen können. Ab welchem Alter er erlaubt ist, regelt das Gesetz jedes Landes.']],
@@ -62,10 +57,10 @@ function drawing({name,view,art,parts}){
   const fig=make('div','lifeArt'),told=make('p','lifeTold'),keys=[]
   fig.innerHTML=`<svg viewBox="0 0 440 330" role="img">${art}</svg>`
   fig.firstChild.setAttribute('aria-label',of(name)+'. '+of(view))
-  const pick=i=>{for(const [k,all] of keys.entries())for(const b of all)b.setAttribute('aria-pressed',String(k===i));told.replaceChildren(make('strong','',of([parts[i][2],parts[i][3]])),' ',of([parts[i][4],parts[i][5]]))}
-  const list=make('div','lifeNames',parts.map(([x,y,en,de],i)=>{
-    const name=of([en,de]),b=button('',()=>pick(i),x?make('i','',i+1):make('i','none','–'),name);keys[i]=[b]
-    if(x){const dot=button('',()=>pick(i),i+1);dot.setAttribute('aria-label',name);dot.title=name;dot.style.cssText=`left:${x/4.4}%;top:${y/3.3}%`;fig.append(dot);keys[i].push(dot)}
+  const pick=i=>{const [en,de,...text]=organs[parts[i][2]];for(const [k,all] of keys.entries())for(const b of all)b.setAttribute('aria-pressed',String(k===i));told.replaceChildren(make('strong','',of([en,de])),' ',of(text))}
+  const list=make('div','lifeNames',parts.map(([x,y,id],i)=>{
+    const name=of(organs[id]),b=button('',()=>pick(i),make('i','',i+1),name),dot=button('',()=>pick(i),i+1)
+    dot.setAttribute('aria-label',name);dot.title=name;dot.style.cssText=`left:${x/4.4}%;top:${y/3.3}%`;fig.append(dot);keys[i]=[b,dot]
     return b
   }))
   told.setAttribute('role','status');pick(0)
@@ -74,14 +69,15 @@ function drawing({name,view,art,parts}){
 const year=key=>key.split(' ')[0]
 
 export function lifeWing({rests,body}){
-  const stands=beginnings.map(own=>stand(own,{load:()=>import('./beginning.js'),rests}))
+  const show=lifeModels({rests}),stands=beginnings.map(own=>stand(own,{load:()=>import('./beginning.js'),rests}))
   const head=(title,text)=>make('div','lifeHead',make('h2','',of(title)),text&&make('p','',of(text)))
   const cards=(list,name='')=>make('div','lifeCards '+name,list.map(own=>make('article','',make('h3','',of(own[0])),own.length>2&&make('small','',of(own[1])),make('p','',of(own.at(-1))))))
   const part=(name,...inside)=>make('section','lifePart '+name,...inside)
   const door=make('section','lifeDoor',make('h2','',t('How a life begins','Wie ein Leben beginnt')),make('p','',t('Two cells meet, and forty weeks later a child is born. The organs, the way there, and what happens week by week, as in a biology book.','Zwei Zellen treffen sich, und vierzig Wochen später wird ein Kind geboren. Die Organe, der Weg dorthin und was Woche für Woche geschieht, wie im Biologiebuch.')))
   return {els:[door,
-    part('',head(['The organs','Die Organe'],['Tap a number or a name. The drawings are simplified; bodies differ in shape and size.','Tippen Sie auf eine Zahl oder einen Namen. Die Zeichnungen sind vereinfacht; Körper unterscheiden sich in Form und Größe.']),make('div','lifeBodies',bodies.map(drawing))),
-    part('dark',head(['From the cycle to the child','Vom Zyklus zum Kind'],['Take the golden knob and go through the days and weeks.','Fassen Sie den goldenen Knopf an und gehen Sie durch die Tage und Wochen.']),make('div','bioStands',stands.map(own=>own.el))),
+    part('',head(['Models to turn','Modelle zum Drehen'],['Organs and cells one by one, as in the anatomy set of a school. Turn them, and tap a number or a name.','Organe und Zellen einzeln, wie im Anatomie-Satz einer Schule. Drehen Sie sie, und tippen Sie auf eine Zahl oder einen Namen.']),show.el),
+    part('tint',head(['The pelvis in section','Das Becken im Querschnitt'],['How the organs lie in the body, and next to what. The drawings are simplified; bodies differ in shape and size.','Wie die Organe im Körper liegen, und neben was. Die Zeichnungen sind vereinfacht; Körper unterscheiden sich in Form und Größe.']),make('div','lifeBodies',bodies.map(drawing))),
+    part('dark',head(['The cycle, and the way to the womb','Der Zyklus und der Weg zur Gebärmutter'],['Take the golden knob and go through the days.','Fassen Sie den goldenen Knopf an und gehen Sie durch die Tage.']),make('div','bioStands',stands.map(own=>own.el))),
     part('',head(['Sexual intercourse','Geschlechtsverkehr'],['What happens in the body.','Was dabei im Körper geschieht.']),cards(contact,'four')),
     part('tint',head(['Birth','Die Geburt']),cards(birth),make('p','lifeGo',button('bioLink',()=>body('hip'),t('See the pelvis in the model','Das Becken im Modell ansehen'),createElement(ArrowRight)))),
     part('',head(['More questions','Weitere Fragen']),cards(more)),
@@ -89,6 +85,6 @@ export function lifeWing({rests,body}){
       make('div','lifeBars',methods.map(([name,daily,best])=>{const bar=make('i');bar.style.cssText=`--daily:${daily}%;--best:${best}%`;const row=make('div','',make('span','',of(name)),bar,make('b','',(daily===99?t('over 99','über 99'):daily)+(daily===best?'':' – '+(best===99?t('over 99','über 99'):best))));return row})),
       make('p','lifeNote',t('Only condoms also lower the risk of passing on infections such as HIV. Doctors, pharmacies and advice centres help to choose.','Nur Kondome senken auch das Risiko, Infektionen wie HIV weiterzugeben. Bei der Wahl helfen Ärzte, Apotheken und Beratungsstellen.'))),
     make('section','bioFound',make('h2','',t('How people learned this','Wie man das herausfand')),make('div','',lifeFound.map(([key,...name])=>Object.assign(make('a','',make('small','',year(key)),make('strong','',of(name)),createElement(ArrowRight)),{href:links.science+'?entry='+encodeURIComponent(key)}))),
-      make('p','bioSource',t('Sources: ','Quellen: '),sources.flatMap(([name,href],i)=>[i?', ':'',Object.assign(make('a','',name),{href,target:'_blank',rel:'noopener'})]),t('. Drawings made for this museum. This is no medical advice.','. Zeichnungen für dieses Museum angefertigt. Kein medizinischer Rat.')))],
-    dispose(){stands.forEach(own=>own.dispose())}}
+      make('p','bioSource',t('Sources: ','Quellen: '),sources.flatMap(([name,href],i)=>[i?', ':'',Object.assign(make('a','',name),{href,target:'_blank',rel:'noopener'})]),t('. Models and drawings made for this museum. This is no medical advice.','. Modelle und Zeichnungen für dieses Museum angefertigt. Kein medizinischer Rat.')))],
+    dispose(){show.dispose();stands.forEach(own=>own.dispose())}}
 }
