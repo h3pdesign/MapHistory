@@ -74,6 +74,26 @@ export function gunKit(k,P){
         crown(.034,r*.19,n,r*.02,dark)
       })
     },
+    // The wheel of a cart or of a gun before 1870: heavy wooden rim, spokes that lean outwards, a long wooden hub with iron bands. With strakes the tyre is in pieces held by nails
+    cart({r,n=12,w=.074,look=P,strakes=false,bands=dark}){
+      const q=Math.min(1,r/.62),I=r-.1*q,R=r-.012,W=w/2,ringOf=(r0,r1,z,c)=>at([0,0,0],[0,Math.PI/2,0],()=>crisp([[-z,r0+.007],[-z,r1],[z,r1],[z,r0+.007],[z-.009,r0],[-z+.009,r0],[-z,r0+.007]],c,{n:56}))
+      ringOf(I,R,W,look)
+      const parts=n/2
+      if(strakes)for(let i=0;i<parts;i++){const a=(i+.5)/parts*turn,b=a+turn/parts;at([0,0,-W*.96],[],()=>sheet([...circle(r,12,0,0,a+.012,b-.012),...circle(R-.002,12,0,0,a+.012,b-.012).toReversed()],w*.96,bands));for(const f of [.06,.13,.36,.64,.87,.94])for(const z of [-.5,.5]){const e=a+(b-a)*f;hex([Math.cos(e)*r,Math.sin(e)*r,z*W],[Math.cos(e),Math.sin(e),0],.011,bands,.006)}}
+      else{ringOf(R,r,W+.002,bands);for(let i=0;i<n;i++){const e=(i+.2)/n*turn;hex([Math.cos(e)*r,Math.sin(e)*r,0],[Math.cos(e),Math.sin(e),0],.012,bands,.003)}}
+      for(let i=0;i<n;i++){
+        const a=(i+.5)/n*turn,c=Math.cos(a),e=Math.sin(a),oval=(d,a1,b1,z)=>Array.from({length:10},(_,j)=>{const t=j/10*turn,u=Math.sign(Math.cos(t))*Math.abs(Math.cos(t))**.8*a1,v=Math.sign(Math.sin(t))*Math.abs(Math.sin(t))**.8*b1;return [c*d-e*u,e*d+c*u,v+z]})
+        loft([oval(r*.13,.026*q,.036*q,-.022),oval(r*.26,.038*q,.031*q,-.018),oval(r*.42,.029*q,.026*q,-.012),oval(I-.05,.025*q,.022*q,-.002),oval(I+.004,.028*q,.027*q,0)],look,{smooth:true})
+        if(i<parts){const b=i/parts*turn+(strakes?turn/parts/2:0);for(const z of [-1,1])at([Math.cos(b)*(I+R)/2,Math.sin(b)*(I+R)/2,z*(W+.0006)],[0,0,b],()=>{box([0,0,0],[R-I-.012,.005,.003],black);for(const d of [-.05,.05])hex([0,d,0],[0,0,z],.009*q,bands,.005)})}
+      }
+      at([0,0,0],[0,-Math.PI/2,0],()=>{
+        const h=q
+        crisp([[-.175*h,0],[-.175*h,.082*h],[-.09*h,.108*h],[-.055*h,.128*h],[.04*h,.128*h],[.08*h,.106*h],[.19*h,.075*h],[.195*h,.05*h],[.2*h,.05*h],[.2*h,0]],look,{n:30})
+        for(const [x,d] of [[-.165,.086],[-.078,.115],[.066,.115],[.178,.081]])crisp([[(x-.013)*h,(d-.01)*h],[(x-.013)*h,(d+.005)*h],[(x+.013)*h,(d+.005)*h],[(x+.013)*h,(d-.01)*h]],bands,{n:30})
+        // The end of the axle with its washer and pin
+        crisp([[.2*h,.056*h],[.212*h,.056*h],[.212*h,.036*h],[.262*h,.033*h],[.266*h,.026*h],[.266*h,0]],bands,{n:22});bar([.235*h,-.062*h,0],[.235*h,.055*h,0],.009*h,bands,.011*h,8);ball([.235*h,.06*h,0],.015*h,bands,{n:8})
+      })
+    },
     // Broad flat spokes between two rings, as cast or pressed for the German guns of the 1930s
     spoke({r,n=8,w=.1,rim='solid',look=P}){
       const I=r*(rim==='solid'?.8:.86),W=w/2
@@ -116,7 +136,7 @@ export function gunKit(k,P){
 
   /** The mouth of a barrel at x with its rifling, and the dark of the bore. */
   function bore(x,cal,look=P,{grooves=24,deep=3,edge=.12}={}){
-    const r=cal/2;crisp([[x-cal*edge,r*(1+edge*1.6)],[x,r*(1+edge)],[x,r],[x-cal*deep,r]],steel,{n:36});turned([[x-cal*deep,0],[x-cal*deep+.001,r]],black)
+    const r=cal/2;crisp([[x-cal*edge,r*(1+edge*1.6)],[x,r*(1+edge)],[x,r],[x-cal*deep,r]],grooves?steel:look,{n:36});turned([[x-cal*deep,0],[x-cal*deep+.001,r]],black)
     if(grooves&&cal>.03)for(let i=0;i<grooves;i++){const a=i/grooves*turn;box([x-cal*deep*.5,Math.cos(a)*r*.985,Math.sin(a)*r*.985],[cal*deep*.98,r*.05,r*.11],dark,[a,0,0])}
   }
   const brakes={

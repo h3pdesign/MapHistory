@@ -182,7 +182,7 @@ export const units=[
     {strength:['120,000 men aged 17 to 40 were to be raised','120.000 Männer von 17 bis 40 Jahren sollten aufgestellt werden'],arms:['musket, at first also pikes','Muskete, anfangs auch Piken']},
     ['The king called it up by decree of 17 March 1813. It wore a simple long coat and a cap with a cross, and fought next to the line soon after.','Der König rief sie mit der Verordnung vom 17. März 1813 auf. Sie trug eine einfache Litewka und eine Mütze mit Kreuz und kämpfte bald neben der Linie.'],['landwehr'],{battles:['dresden','leipzig','ligny','waterloo']}),
   // From the American Civil War to the Zulu War
-  unit('union','foot','usa',['Union infantryman','Infanterist der Union'],[1861,1865],'X',foot,
+  unit('union-infantry','foot','usa',['Union infantryman','Infanterist der Union'],[1861,1865],'X',foot,
     {arms:['Springfield rifle musket M1861, .58 (14.7 mm), bayonet','Springfield-Gewehr M1861, .58 (14,7 mm), Bajonett'],range:['370 to 460','370 bis 460'],rate:['3 shots a minute','3 Schuss in der Minute'],load:['about 8 kg of arms, ammunition and gear','etwa 8 kg Waffen, Munition und Ausrüstung']},
     ['The rifled barrel hit much farther than a musket, yet the armies still attacked in lines. That made the losses so high.','Der gezogene Lauf traf viel weiter als eine Muskete, doch die Heere griffen noch immer in Linien an. Darum waren die Verluste so hoch.'],['cwrifles','cwsoldier'],{events:['1862 Battle of Antietam','1863 Battle of Gettysburg'],battles:['antietam','gettysburg']}),
   unit('confederate','foot','confederate',['Confederate infantryman','Infanterist der Konföderierten'],[1861,1865],'X',foot,
@@ -194,7 +194,7 @@ export const units=[
   unit('pr-1870','foot','germany',['Prussian infantryman of 1870','Preußischer Infanterist von 1870'],[1864,1871],'pd',foot,
     {arms:['Dreyse needle rifle, 15.4 mm, bayonet','Dreyse-Zündnadelgewehr, 15,4 mm, Bajonett'],rate:['up to 10 or 12 shots a minute; the order was no more than 5','bis zu 10 oder 12 Schuss in der Minute; befohlen waren höchstens 5'],range:['460 to 640','460 bis 640']},
     ['The first bolt-action rifle of an army let him load lying down. In 1870 the French Chassepot was the better weapon.','Das erste Gewehr einer Armee mit Zylinderverschluss ließ ihn im Liegen laden. 1870 war das französische Chassepot die bessere Waffe.'],['dreyse'],{events:['1864 Prussians storm Dybbøl','1870 Battle of Gravelotte','1870 Battle of Sedan'],battles:['gravelotte','sedan']}),
-  unit('zulu','foot','zulu',['Zulu warrior','Zulu-Krieger'],[1879],'F',foot,
+  unit('zulu-warrior','foot','zulu',['Zulu warrior','Zulu-Krieger'],[1879],'F',foot,
     {strength:['about 40,000 in all, over 25,000 at Isandlwana','insgesamt etwa 40.000, über 25.000 bei Isandlwana'],arms:['stabbing spear, two or three throwing spears, club, tall cowhide shield, some old rifles','Stoßspeer, zwei bis drei Wurfspeere, Keule, hoher Schild aus Rindsleder, einige alte Gewehre']},
     ['The army attacked in the shape of a bull: the chest in front, the horns around both sides. At Isandlwana it destroyed a British camp.','Das Heer griff in der Form eines Stiers an: die Brust vorn, die Hörner um beide Seiten. Bei Isandlwana vernichtete es ein britisches Lager.'],['zulu'],{events:['1879 Zulu army wins at Isandlwana']}),
   // The First World War

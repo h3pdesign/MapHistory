@@ -1,14 +1,14 @@
 import {landKit} from './kit.js'
 import {gunKit,looks} from './gunKit.js'
 import {gunFit} from './gunFit.js'
+import {guns} from './guns.js'
 
 // The steel guns of guns.js as they are seen from near in the register. The measures come from there, what only one gun has from gunFit.js, and the parts from gunKit.js.
 const {dark,steel,wood,canvas}=looks
 const shieldEdge=.034
 
-/** g holds the measures of the gun. */
-export function fineGun(id,g){
-  const f=gunFit[id]||{},k=landKit(),P=[g.paint,'paint'],kit=gunKit(k,P),{at,frame,loft,box,bar,tube,ball,turned,ring,pad}=k,{crisp,sheet,hex,rivets,crown,girder,hand,chain,seat,wheel,barrel,breeches,panorama,scope}=kit
+export function fineGun(id){
+  const g=guns[id],f=gunFit[id]||{},k=landKit(),P=[g.paint,'paint'],kit=gunKit(k,P),{at,frame,loft,box,bar,tube,ball,turned,ring,pad}=k,{crisp,sheet,hex,rivets,crown,girder,hand,chain,seat,wheel,barrel,breeches,panorama,scope}=kit
   const R=(g.wheel||0)/2,half=(g.track||1.5)/2,H=g.high,cal=g.cal,L=g.barrel,T=g.trail,b=-L*g.back,m=b+L,u=cal*(f.u||1),old=g.tyre==='wood',side=f.side||cal*1.5+.06,axle=f.axle||0,sizes=Math.min(1,Math.max(.62,H))
   const ctx={k,kit,P,g,f,R,half,H,cal,L,T,b,m,u,side,sizes}
 
