@@ -1,6 +1,6 @@
 # Tanks, guns and soldiers
 
-The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 85 tanks and armoured cars from 1916 to the Leopard 2, 149 guns and engines of war since antiquity, 67 torpedoes, bombs and shells and 110 units of soldiers: the Greek world, Rome, the ancient East and the other enemies of both, warriors and soldiers from the first caliphs to Charles XII, and the armies from the Seven Years' War to the war in Afghanistan of the 1980s. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `ancient`, `medieval`, `foot` and `horse`, for the weapons `torpedo`, `mine`, `bomb`, `rocket` and `shell`, the parts `ships`, `arms`, `ordnance` and `units`.
+The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) holds, besides the [ships](ships.md), 89 tanks and armoured cars from 1916 to the Leopard 2, 150 guns and engines of war since antiquity, 76 torpedoes, bombs and shells and 110 units of soldiers: the Greek world, Rome, the ancient East and the other enemies of both, warriors and soldiers from the first caliphs to Charles XII, and the armies from the Seven Years' War to the war in Afghanistan of the 1980s. Each has a model on a base, facts, a short text, links to battles and events, and its sources. The addresses are those of the ships: `#ships?ship=tiger1`, `#ships?type=tank`, `#ships?part=units`. The kinds are `tank`, `cannon`, `greek`, `roman`, `ancient`, `medieval`, `foot` and `horse`, for the weapons `torpedo`, `mine`, `bomb`, `rocket` and `shell`, the parts `ships`, `arms`, `ordnance` and `units`.
 
 ## Files
 
@@ -39,11 +39,21 @@ Soldiers fight with what they hold. Firearms shoot like the guns above. For the 
 
 ## Torpedoes, bombs and shells
 
-`src/land/ordnance.js` holds the 67 weapons with size, weight, texts and sources, `src/land/ordnanceForms.js` draws them. On its own page a weapon lies on a base with a rule of 1 m or 10 cm. To add one, write its line in `list`, its drawing in `ordnanceForms`, and run `node scripts/land-pictures.mjs`.
+`src/land/ordnance.js` holds the 76 weapons with size, weight, texts and sources, `src/land/ordnanceForms.js` draws them. On its own page a weapon lies on a base with a rule of 1 m or 10 cm. To add one, write its line in `list`, its drawing in `ordnanceForms`, and run `node scripts/land-pictures.mjs`.
 
 The field `on` says what carried it: ids of aircraft, tanks and guns, or for ships a rule by navy, years, kind and gun. The rule finds types that fit, not what lay on board on a given day, and the page of the ship says so. From it come the tiles on both pages and the weapons in front of the stand (`src/beside.js`), the three longest. They have the scale of the model, unless they would be too small to see. Then the line below the picture says how many times larger they are drawn.
 
 Estimated are the outer form of the 80 cm shell and the Parrott shell, the size of chain shot and depth charge, and most paints and markings, which changed with year and factory.
+
+## German Wunderwaffen
+
+`#ships?part=wonder` lists the German “Wunderwaffen” from all parts of the register, sorted by what became of them: built and used, built and tested, begun, only planned. [wonderWeapons.js](../src/wonderWeapons.js) holds the list, the text above it and its sources. That a weapon was used in the war is said only there; begun and planned is the mark `b` of the model (see [ships.md](ships.md)), and a test compares both.
+
+- The 20 models made for it: four vehicles in [wonderTanks.js](../src/land/wonderTanks.js), nine missiles and the V-3 in [wonderForms.js](../src/land/wonderForms.js), their facts in [wonderFacts.js](../src/land/wonderFacts.js); six aircraft in [wonders.js](../src/planes/more/wonders.js) with [wondersData.js](../src/planes/more/wondersData.js).
+- Taken from the sources are length, span, diameter and weapons where the page names them. Everything else about the form is estimated, as are all paints. For the Horten XVIII even length and span are; for the Hs 293 the length.
+- Speeds and ranges of aircraft that never flew stand in their text as hopes of the makers, not in the table.
+- The V-3 is the short gun of Lampaden, lying level. Only its lower part with six of the twelve chambers a barrel had is drawn.
+- Flying discs, the “Glocke” and a finished bomber for America have no proof and no model.
 
 ## Guns on the battlefields
 

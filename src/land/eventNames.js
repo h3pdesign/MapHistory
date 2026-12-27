@@ -50,6 +50,7 @@ export const eventNames={
   '1944 Battle of Monte Cassino':'Schlacht um Monte Cassino',
   '1944 Battles of Imphal and Kohima':'Schlachten um Imphal und Kohima',
   '1944 Battle of the Bulge':'Ardennenoffensive',
+  '1944 Warsaw Uprising':'Warschauer Aufstand',
   '1944 Operation Bagration':'Operation Bagration',
   '1945 Battle of Iwo Jima':'Schlacht um Iwojima',
   '1945 Battle of Berlin':'Schlacht um Berlin',
