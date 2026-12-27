@@ -145,6 +145,12 @@
 #biology .lifeSlide output{background:none;border:0;padding:0;min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums;color:#ffd166}
 .lifeBodies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px}
 .lifeBody{display:flex;flex-direction:column}
+@media(min-width:960px){
+  .lifeBody:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:36px}
+  .lifeBody:nth-child(3) :is(h3,small,.lifeNames,.lifeTold){grid-column:2}
+  .lifeBody:nth-child(3) .lifeArt{grid-area:1/1/5/2;margin:0}
+  .lifeBody:nth-child(3) .lifeNames{margin-top:16px;align-content:start}
+}
 #biology :is(.lifeBody,.lifeCards) h3{margin:0;font:normal 22px/1.2 var(--serif);letter-spacing:-.2px}
 .lifeBody>small,.lifeCards small{margin:3px 0 0;font-size:13px;color:var(--muted)}
 .lifeArt{position:relative;margin:14px 0;border-radius:8px;background:#f7f0e8}
