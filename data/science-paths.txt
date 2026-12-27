@@ -3,7 +3,7 @@
 = place|astronomy|The Earth loses its place|Die Erde verliert ihren Platz|It took two thousand years until people believed that they do not stand in the middle.|Zweitausend Jahre dauerte es, bis Menschen glaubten, dass sie nicht in der Mitte stehen.
 -270|Aristarchus lets the Earth move round the Sun|One man says it early, and hardly anyone follows him.|Einer sagt es früh, und kaum jemand folgt ihm.
 150|Ptolemy’s Almagest|A resting Earth fits the measurements so well that it stays for 1,400 years.|Eine ruhende Erde passt so gut zu den Messungen, dass sie 1400 Jahre bleibt.
-1377|Oresme asks whether the Earth turns|A bishop shows that nothing we see speaks against a turning Earth.|Ein Bischof zeigt, dass nichts Sichtbares gegen eine Drehung der Erde spricht.
+1377|Oresme asks whether the Earth turns|A scholar who later becomes a bishop shows that nothing we see speaks against a turning Earth.|Ein Gelehrter, der später Bischof wird, zeigt, dass nichts Sichtbares gegen eine Drehung der Erde spricht.
 1543|Copernicus places the Sun at the centre|The planets fall into a simple order.|Die Planeten ordnen sich auf einfache Weise.
 1609|Kepler’s Astronomia nova|The circles become ellipses, and now the figures are right.|Aus den Kreisen werden Ellipsen, und nun stimmen die Zahlen.
 1610|Galileo’s Starry Messenger|Moons circle Jupiter, so not everything circles us.|Monde kreisen um Jupiter, also kreist nicht alles um uns.
@@ -53,7 +53,7 @@
 1944|Genes are made of DNA|The substance of heredity is found.|Der Stoff der Vererbung ist gefunden.
 1953|The double helix|And its shape shows how it copies itself.|Und seine Gestalt zeigt, wie er sich verdoppelt.
 = women|physics|Overlooked|Übersehen|Women who found something great, and often waited long for the honour.|Frauen, die Großes fanden und oft lange auf die Ehre warteten.
-400|Hypatia teaches in Alexandria|She leads a school, and that costs her life.|Sie leitet eine Schule, und das kostet sie das Leben.
+400|Hypatia teaches in Alexandria|She leads a school and is murdered in a struggle for power in the city.|Sie leitet eine Schule und wird in einem Machtkampf um die Stadt ermordet.
 1090|Trota and the medicine of Salerno|Later copyists make a man of her.|Spätere Abschreiber machen einen Mann aus ihr.
 1705|Maria Sibylla Merian prints the insects of Suriname|She pays for the journey herself.|Die Reise bezahlt sie selbst.
 1786|Caroline Herschel finds a comet|She becomes the first woman paid for astronomy in England.|Sie wird als erste Frau in England für Astronomie bezahlt.
@@ -69,7 +69,7 @@
 1563|Garcia de Orta describes the plants of India|Europe learns where its spices grow.|Europa erfährt, wo seine Gewürze wachsen.
 1588|Clusius receives two potatoes|Food from the Andes begins as a curiosity.|Nahrung aus den Anden beginnt als Kuriosität.
 1594|Tulips bloom in Leiden|A flower from Turkey soon costs as much as a house.|Eine Blume aus der Türkei kostet bald so viel wie ein Haus.
-1770|Banks and Solander at Botany Bay|A coast full of unknown plants gets their name.|Eine Küste voll unbekannter Pflanzen wird nach ihnen benannt.
+1770|Banks and Solander at Botany Bay|A bay gets its name from the unknown plants on its shore.|Eine Bucht bekommt ihren Namen von den unbekannten Pflanzen an ihrem Ufer.
 1849|Robert Fortune smuggles the tea plant|A spy in Chinese dress ends a monopoly.|Ein Spion in chinesischer Kleidung beendet ein Monopol.
 1876|70,000 rubber seeds leave Brazil|A shipload of seeds ruins the Amazon’s rubber towns.|Eine Schiffsladung Samen ruiniert die Kautschukstädte am Amazonas.
 1926|Vavilov seeks the homes of our crops|Where a plant has most varieties, there it was first grown.|Wo eine Pflanze die meisten Sorten hat, baute man sie zuerst an.
