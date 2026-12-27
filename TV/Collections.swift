@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),maps(String?),research(String?),questions,search(String)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String),maps(String?),research(String?),questions,search(String)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -65,6 +65,8 @@ enum Destination: Hashable {
         if let start=ZeppelinStart(link:link) {self = .zeppelins(start);return}
         if let start=AviationStart(link:link) {self = .aviation(start);return}
         if link=="#forster" {self = .expeditions(nil);return}
+        if link.hasPrefix("#castles?castle="),case let id=link.dropFirst(16).prefix(while:{ $0 != "&" }),CastlePlan.all.contains(where:{ $0.id==id }) {self = .castle(String(id));return}
+        if link=="#castles" {self = .models(.init(group:"castles"));return}
         if link.hasPrefix("#forster?route=") {self = .journey(String(link.dropFirst(15)));return}
         if let id=parts.first,BattleInfo.all.contains(where:{ $0.id==id }) {self = .battle(id);return}
         switch link {
@@ -111,6 +113,7 @@ enum Destination: Hashable {
         case .journey(let id): AtlasTV(journeys:"",trip:id)
         case .battles: BattlesTV()
         case .battle(let id,let phase): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle,phase:phase)}
+        case .castle(let id): CastleTV(id)
         case .city(let id): NeedsPro(title:CityPlan.title(id)) {CityTV(id)}
         case .maps(let id): RegionalTV(start:id)
         case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
@@ -172,7 +175,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,atelier,engines,cities,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,atelier,engines,cities,castles,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -400,6 +403,13 @@ struct Section: Identifiable {
                 text:["Fly over three great cities as they once stood, down to the single house, and watch them grow through the years.","Fliegen Sie über drei große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen."],
                 route:.city(CityPlan.all.first?.id ?? "rome"),entries:CityPlan.all.map { Entry(title:$0.name,years:years($0.years),route:.city($0.id)) })
     }
+    private static var castles:Section {
+        let all=CastlePlan.all
+        return Section(id:"castles",title:["Castles in 3D","Burgen in 3D"],
+                text:["Walk around castles and palaces rebuilt from official surveys and measured plans. Krak, Bodiam and Conwy can also be seen in several years and cut open.","Gehen Sie um Burgen und Schlösser herum, nachgebaut aus amtlichen Vermessungen und Plänen. Krak, Bodiam und Conwy lassen sich auch in mehreren Jahren zeigen und aufschneiden."],
+                route:.models(.init(group:"castles")),entries:[Entry(title:["All \(all.count) castles in 3D","Alle \(all.count) Burgen in 3D"],route:.models(.init(group:"castles")))]
+                    + all.prefix(6).map { Entry(title:$0.name,years:years($0.years),route:.castle($0.id)) })
+    }
     private static var maps:Section {
         Section(id:"maps",title:["Regional maps in 3D","Regionale Karten in 3D"],
                 text:["Old map sheets on terrain, archaeological sites and measuring.","Alte Kartenblätter auf Gelände, archäologische Fundorte und Messen."],
@@ -465,6 +475,7 @@ struct CollectionHome: View {
         if parts.first=="ships" {return [.ships(parts.last=="detail" ? .init(detail:parts.count>2 ? String(parts[1]):"resolution"):parts.count>2 && parts[1]=="part" ? .init(part:String(parts[2])):parts.count>2 && parts[1]=="order" ? Self.ordered(String(parts[2])):.init(ship:parts.count>1 ? String(parts[1]):nil))]}
         if let section=Section.all.first(where:{ $0.id==parts.first ?? "" }) {
             guard parts.count>1 else {return [section.route]}
+            if section.id=="castles" {return [.castle(String(parts[1]))]}
             return [section.id=="battles" ? .battle(String(parts[1])):CityPlan.all.contains(where:{ $0.id==parts[1] }) ? .city(String(parts[1])):Int(parts[1]).map { section.entries[$0].route } ?? section.route]
         }
         #endif

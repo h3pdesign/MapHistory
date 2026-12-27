@@ -165,7 +165,7 @@ private struct ModelTile: View {
         }.padding(14).frame(maxWidth:.infinity,alignment:.leading)
         .accessibilityElement(children:.combine)
     }
-    private var fills:Bool {["cities","battles","detail"].contains(model.group)}
+    private var fills:Bool {["cities","castles","battles","detail"].contains(model.group)}
     private var lines:[String] {
         let facts=[model.year.map { ArtData.year($0,nil,tr) },model.land.map { tr($0) }].compactMap { $0 }.joined(separator:" · ")
         return [facts,model.about.map { tr($0) } ?? "",model.count.map { tr("\(tr.number($0)) ships","\(tr.number($0)) Schiffe") } ?? "",
