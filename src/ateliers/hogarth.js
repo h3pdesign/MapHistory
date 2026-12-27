@@ -6,6 +6,13 @@ export const hogarth=story('hogarth',{
   work:'hogarth-marriage-a-la-mode',outline,line:'#3a2a1e',
   artist:['William Hogarth','William Hogarth'],title:['Marriage A-la-Mode','Marriage à-la-mode'],
   parts:['ground','floor','pictures','window','couple','bride','lawyer','merchant','others','earl'],primed:['#b3a48c','#978872'],under:[[40,31,23],[88,70,50],[142,120,92],[196,178,148]],
+  details:{
+    0:['Oil on canvas, 70 by 91 centimetres, the first of six pictures. All of them hang in the National Gallery in London.','Öl auf Leinwand, 70 mal 91 Zentimeter, das erste von sechs Bildern. Alle hängen in der National Gallery in London.'],
+    2:['On the wall screams the Medusa after Caravaggio, on the ceiling Pharaoh drowns in the Red Sea. The new palace has three columns above four, against every rule of building.','An der Wand schreit die Medusa nach Caravaggio, an der Decke ertrinkt der Pharao im Roten Meer. Der neue Palast hat drei Säulen über vieren, gegen jede Regel der Baukunst.'],
+    3:['The Earl’s coronet is everywhere: on his crutches, his footstool, even on the side of a dog. The title came from a comedy by John Dryden of 1672.','Die Krone des Grafen ist überall: auf den Krücken, dem Fußschemel, sogar am Hund. Der Titel stammt aus einer Komödie von John Dryden von 1672.'],
+    5:['X-rays show that both dogs first lay down. Now one stands and the other sits, and they look away from each other like the couple.','Röntgenbilder zeigen, dass beide Hunde zuerst lagen. Nun steht der eine, der andere sitzt, und sie sehen aneinander vorbei wie das Paar.'],
+    7:['One offer of 120 pounds had come in when John Lane appeared on the day of the sale. He raised it to 126. The frames alone had cost Hogarth 24 guineas.','Ein Gebot von 120 Pfund lag vor, als John Lane am Verkaufstag erschien. Er erhöhte auf 126. Allein die Rahmen hatten Hogarth 24 Guineen gekostet.']
+  },
   chapters:[
     ['1697','room','ground',[london],
       ['An engraver of London','Ein Stecher aus London'],

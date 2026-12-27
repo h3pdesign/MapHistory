@@ -6,6 +6,13 @@ export const velazquez=story('velazquez',{
   work:'velazquez-las-meninas',outline,line:'#4a3c2c',
   artist:['Diego Velázquez','Diego Velázquez'],title:['Las Meninas','Las Meninas'],
   parts:['ground','canvas','floor','light','court','painter','maids','infanta','dog'],primed:['#c2b092','#ab9878'],under:[[34,28,22],[80,66,50],[140,122,98],[208,194,168]],
+  details:{
+    0:['Oil on canvas, about 3.2 by 2.8 metres. It hangs in the Prado in Madrid, in the middle of the museum.','Öl auf Leinwand, etwa 3,2 mal 2,8 Meter. Das Bild hängt im Prado in Madrid, in der Mitte des Museums.'],
+    1:['It has not always had this name. A list of 1794 calls it the family of Philip IV. Las Meninas appears only in the 19th century.','So hieß es nicht immer. Eine Liste von 1794 nennt es die Familie Philipps IV. Der Name Las Meninas kommt erst im 19. Jahrhundert auf.'],
+    3:['The large pictures on the rear wall are copies after Rubens. They show how gods punish Arachne and Marsyas, who dared to rival them in art.','Die großen Bilder an der Rückwand sind Kopien nach Rubens. Sie zeigen, wie Götter Arachne und Marsyas strafen, die sich mit ihnen in der Kunst messen wollten.'],
+    4:['We know nearly everyone by name. María Agustina Sarmiento offers the jug, Isabel de Velasco curtsies. Behind them stand Marcela de Ulloa and a guard.','Wir kennen fast alle mit Namen. María Agustina Sarmiento reicht den Krug, Isabel de Velasco macht einen Knicks. Dahinter stehen Marcela de Ulloa und ein Wächter.'],
+    6:['For the order of Santiago he had to prove noble birth. More than a hundred witnesses were heard, and some swore he had never painted for money. In the end the Pope helped.','Für den Santiagoorden musste er adlige Herkunft beweisen. Mehr als hundert Zeugen wurden gehört, und manche schworen, er habe nie für Geld gemalt. Am Ende half der Papst.']
+  },
   chapters:[
     ['1599','room','ground',[seville,madrid],
       ['From Seville to the King','Von Sevilla zum König'],
