@@ -44,8 +44,8 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
   function dress(){
     const deep=on.size>1,home=meshes.get(chosen)?.userData.layer
     for(const [id,m] of meshes){
-      const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
-      m.visible=on.has(own)&&(!only||only.includes(id))
+      const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=id==='outer'||skin&&chosen==='outer'?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
+      m.visible=on.has(own)&&(!only||only.includes(id))&&(id!=='outer'||!deep&&!goal) // The outer organs belong to the closed skin of the man.
       const material=m.material
       const glass=skin&&ghost||!!ghost
       if(material.userData.glass!==glass){
@@ -113,7 +113,7 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
     const next=+(name==='woman');if(next===goal)return
     goal=next;pivot.clear();if(s.calm)form=goal
     for(const m of meshes.values())if(goal||m.morphTargetInfluences)bend(m)
-    s.each(move);s.request()
+    dress();s.each(move)
   }
   return {show,shape,layers:on,canvas:s.canvas,free:s.free,paint:s.paint,
     async choose(id,fly=true){
