@@ -136,7 +136,8 @@ const life=(await load('public/forster.geojson')).features.filter(f=>f.propertie
 for(const file of ['moon.webp','earth.webp'])await copy('moon/'+file)
 for(const folder of ['sites','photos','starts','tiles']){
   await mkdir(out+'/moon/'+folder,{recursive:true})
-  for(const file of await readdir('public/moon/'+folder))await copy('moon/'+folder+'/'+file)
+  // The app draws the launch sites with two pictures each; the others are for the website.
+  for(const file of await readdir('public/moon/'+folder))if(folder!=='starts'||!/-(far|mid|close|kind)\.webp$|\.bin$/.test(file))await copy('moon/'+folder+'/'+file)
 }
 {
   const groups=Function((await readFile('src/moon.js','utf8')).match(/^const groups=\[[\s\S]*?^\]$/m)?.[0]+'\nreturn groups')()
