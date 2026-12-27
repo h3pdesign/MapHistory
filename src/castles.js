@@ -56,7 +56,7 @@ export function createCastles(leave){
   const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=grouped(castles3d,c=>c.place[0]).sort((a,b)=>b[1].length-a[1].length).map(([,all])=>all[0].place)
   const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about)))})
   let land=''
-  let entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[],light='day'
+  let onMap,entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[],light='day'
 
   const whole=()=>el.classList.contains('immersive')
   function fullscreen(on){
@@ -207,7 +207,7 @@ export function createCastles(leave){
     const room=hallOf(entry),here=room.castles.indexOf(entry),others=[...room.castles.slice(here+1),...room.castles.slice(0,here)].slice(0,4)
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),castle&&make('p','',sureMark('model','reconstructed',castle.about)),make('p','castleLead',of(entry.about)),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
-      castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t('Whole castle','Ganze Burg')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
+      castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t('Whole castle','Ganze Burg')),onMap&&button('',()=>openLink('#history?area=ã&castle='+entry.id),icon(MapIcon),onMap.plan?t('Ground plan','Grundriss'):t('Show on the map','Auf der Karte zeigen')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
       castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
       castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
@@ -235,9 +235,9 @@ export function createCastles(leave){
       view.style.backgroundImage=`url(${entry.picture})`
       switches.replaceChildren();times.replaceChildren();cuts.hidden=true
       story();page.scrollTop=0
-      const [made,buffer,{castleStage}]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js')])
+      const [made,buffer,{castleStage},spot]=await Promise.all([entry.load(),fetch(`./castles/${entry.id}.dem`).then(r=>{if(!r.ok)throw Error(t('The land could not be loaded.','Das Gelände konnte nicht geladen werden.'));return r.arrayBuffer()}),import('./castles/view.js'),import('./castleNear.js').then(m=>m.castleOnMap(next.id)).catch(console.warn)])
       if(mine!==asked||!el.open)return
-      castle=made;year=castle.stages.some(s=>s[0]===at)?at:castle.usual
+      castle=made;onMap=spot;year=castle.stages.some(s=>s[0]===at)?at:castle.usual
       story();drawTimes();tell()
       await new Promise(done=>setTimeout(done,30))
       if(mine!==asked||!el.open)return

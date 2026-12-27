@@ -2103,7 +2103,7 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openCastle(id){await chronicle.openCastle(id);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     open,openPage
   }
 }

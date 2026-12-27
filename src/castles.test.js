@@ -6,6 +6,7 @@ import {hallOf,halls,parts,placeOf} from './castles/halls.js'
 import {castleKit,PLASTER,TILES} from './castles/kit.js'
 import {raise} from './castles/view.js'
 import {sectionOf} from './links.js'
+import {planOf} from './plans.js'
 
 const file=name=>new URL('../public/'+name,import.meta.url)
 const plans=new Set(JSON.parse(readFileSync(file('castles/map.json'),'utf8')).map(c=>c.at(-1)))
@@ -63,5 +64,14 @@ test('a roof in the plane of a wall top lies before it, whichever is drawn first
     const kit=castleKit();order.forEach(f=>f(kit))
     const [s]=[...kit.sheets.values()].filter(s=>s.n),top=kind=>Array.from({length:s.n},(_,i)=>i).filter(i=>s.colour[i*4+3]===kind&&s.normal[i*4+1]===127).map(i=>s.at[i*3+1])
     assert.ok(Math.min(...top(TILES))-Math.max(...top(PLASTER))>.01)
+  }
+})
+
+test('the ground plan that a castle leads to is its own, or that of its town',()=>{
+  const rows=JSON.parse(readFileSync(file('castles/map.json'),'utf8'))
+  for(const c of castles3d){
+    const [,,lon,lat,en,de,,,,plan]=rows.find(r=>r.at(-1)===c.plan),found=planOf({points:[lon,lat],plan},[en,de])
+    assert.equal(!!found,!!plan,c.id)
+    if(found)assert.ok(Math.hypot(found.view[0]-lon,found.view[1]-lat)<.02,c.id)
   }
 })
