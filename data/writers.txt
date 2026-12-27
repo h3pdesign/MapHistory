@@ -944,7 +944,7 @@ l brecht|met him in Zurich and gave him advice|traf ihn in Zürich und gab ihm R
 l bachmann|lived with him for four years|lebte vier Jahre mit ihm
 
 @duerrenmatt|Q23481|Friedrich Dürrenmatt|1921|1990|9|Switzerland~Schweiz|118527908|
-f Max Frisch und Friedrich Dürrenmatt - Com L12-0059-8021.jpg#0.72,0.36,0.2
+f Max Frisch und Friedrich Dürrenmatt - Com L12-0059-8021.jpg#0.79,0.125,0.215
 s A story is only finished when it has taken its worst turn.|Für ihn war eine Geschichte erst fertig, wenn sie ihre schlimmste Wendung genommen hatte.
 t The parson’s son from the Emmental could not decide between painting and writing and did both. He wrote crime stories because he needed money, and turned them inside out. His plays are comedies, for he thought that our time no longer deserves tragedies. They were performed all over the world.|Der Pfarrerssohn aus dem Emmental konnte sich zwischen Malen und Schreiben nicht entscheiden und tat beides. Krimis schrieb er, weil er Geld brauchte, und stülpte sie um. Seine Stücke sind Komödien, denn für Tragödien hielt er unsere Zeit nicht mehr geeignet. Sie wurden auf der ganzen Welt gespielt.
 w 1952|Der Richter und sein Henker|The Judge and His Hangman|A dying inspector plays his last game.|Ein todkranker Kommissar spielt sein letztes Spiel.
