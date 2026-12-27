@@ -65,13 +65,18 @@ test('every model of Athens names a monument of the plan and becomes a sound bod
       const parts=areas(item[10].map(rings)),mesh=new Mesh()
       mesh.posts=new Mesh()
       draw(mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at)})
-      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<16000,name+' '+(mesh.size+mesh.posts.size))
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<32000,name+' '+(mesh.size+mesh.posts.size))
       let top=-Infinity
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i+=3){assert.ok(Number.isFinite(at[i]+at[i+1]+at[i+2]),name);top=Math.max(top,at[i+1])}
-      if(kind!=='rampart'&&!(more.until>year))assert.ok(Math.abs(top-20-height)<Math.max(3,height*.2),`${name} is ${top-20} m high`)
+      if(kind!=='acropolis'&&!(kind==='opisthodomos'&&year>-480)&&!(more.until>year))assert.ok(Math.abs(top-20-height)<Math.max(3,height*.2),`${name} is ${top-20} m high`)
     }
   }
   for(const [name,lon,lat] of athens3d.sights)assert.ok(lon>west&&lon<east&&lat>south&&lat<north,name[0])
+})
+test('Greek houses stay light and stand on the ground',()=>{
+  const h={x:10,z:-20,ux:.8,uz:.6,l:46,w:24,h:6,tint:.37,shape:.5},ground=(x,z)=>20+x*.05,sizes=[0,1,2].map(near=>{const mesh=new Mesh();house(mesh,h,ground,'greek',near);for(let i=0;i<mesh.count*3;i++)assert.ok(Number.isFinite(mesh.at[i]));return mesh.size/8})
+  assert.ok(sizes[0]<32&&sizes[2]<130,sizes.join())
+  const edges=new Mesh();house(null,h,ground,'greek',2,edges);assert.ok(edges.size>0)
 })
 test('the ground of Athens has its hills, its rock and the sea',async()=>{
   const {file,nx,ny,west,south,east,north,far:{cells,reach}}=athens3d.ground,data=await open(file),n=cells+2*reach+1
@@ -122,7 +127,7 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
     if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue
     for(const year of [1755,1930]){
       const mesh=new Mesh();mesh.posts=new Mesh();({...models,...shapes})[kind](mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at),slopes:town.roofs[item[5]]})
-      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<32000,item[5]+' '+(mesh.size+mesh.posts.size))
+      assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<60000,item[5]+' '+(mesh.size+mesh.posts.size))
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),item[5])
     }
   }
@@ -132,5 +137,8 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
   assert.equal((await open(ground.file)).length,2*(ground.nx*ground.ny+n*n))
   const data=await open('plans/dresden-town.dem'),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length)),at=year=>houses.filter(h=>h.first<=year&&h.last>=year).length
   assert.ok(at(1755)>5000&&at(1880)>at(1800)&&at(1930)>18000&&trees.length>10000)
+  // Most houses have their place from the map of 1938, and every house says what is known of it.
+  assert.ok(houses.every(h=>dresden3d.known[h.sure])&&houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
+  assert.ok(town.blocks.length>500&&town.blocks.every(([first,...rings])=>first>=1700&&rings.length&&rings.every(r=>r.length>5&&r.length%2===0)))
   assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
 })

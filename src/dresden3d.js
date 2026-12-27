@@ -4,6 +4,8 @@ import {saxon} from './saxonModels.js'
 // 1945; it opens around 1930. See src/rome3d.js and src/paris3d.js for what each entry means. The outlines and years come from
 // data/plans/dresden.txt, what the plan leaves out from data/plans/dresden-town.txt. A city drawn in this way also has:
 //   timed   its houses come, change and go within its years, see scripts/cityhouses.py
+//   known   what the houses in the file of the town are drawn after, in the order of their number `sure`: colour and words
+//   hour    the hour it opens with; windows: share of them lit in the evening; lamps: how bright the street lamps are in a year
 //   paved   ground of streets and squares: first and last year, colour, outline
 //   roofed  kinds of models whose roof rises from every edge of the outline
 //   common  the models of unnamed buildings, by the kind of the plan
@@ -18,10 +20,18 @@ const tile={roof:'tile'},copper={roof:'copper'},gothic=(turn,ridge,towers,more)=
 export const dresden3d={
   id:'dresden',name:['Dresden','Dresden'],span:[1750,1944],usual:1930,shapes:saxon,town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/dresden.dem',west:13.695,south:51.028,east:13.785,north:51.078,nx:394,ny:348,far:{cells:72,reach:110}},
-  river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[9000,30000],
+  river:104.5,water:'',waterName:['Elbe','Elbe'],waterAt:[13.7480,51.0547],beyond:'plans/dresden-river',heart:[13.7390,51.0515],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   bridges:'^(Augustus|Marien|Albert|Carola) Bridge',
   gates:/(Tor|Seetor|Black Gate)( \(|$)/,squareGates:true,groves:/friedhof|burial ground|cemetery/i,
   houses:()=>({kind:'northern'}),clear:[],
+  // Oil lamps, then gas from 1828, then electric light in the main streets.
+  hour:16.25,windows:.42,lamps:year=>year<1828?.45:year<1890?.8:1,
+  known:[
+    ['#2f7d6b','measured today, and on the map of 1938','heute vermessen und auf der Karte von 1938'],
+    ['#3f74b5','drawn one by one on the map of 1938, height estimated','einzeln auf der Karte von 1938 gezeichnet, Höhe geschätzt'],
+    ['#d79a2b','block and street from the map of 1938, its division into houses derived','Block und Straße von der Karte von 1938, Teilung in Häuser abgeleitet'],
+    ['#b5543c','settled ground of the survey of about 1781, house derived','bebauter Grund der Aufnahme um 1781, Haus abgeleitet']
+  ],
   // Streets and squares inside the old walls, before and after the fortress was levelled, and in the New Town.
   paved:[
     [1750,1820,'#c6b893',[[13.7337,51.0541],[13.7331,51.0500],[13.7346,51.0477],[13.7414,51.0481],[13.7450,51.0505],[13.7462,51.0516],[13.7450,51.0532],[13.7400,51.0538],[13.7365,51.0549]]],
@@ -48,7 +58,7 @@ export const dresden3d={
   ],
   periods:[[1755,['Before the Seven Years’ War','Vor dem Siebenjährigen Krieg']],[1800,['Fortress and suburbs','Festung und Vorstädte']],[1845,['Semper’s Dresden','Sempers Dresden']],[1880,['Growing city','Wachsende Stadt']],[1930,['Before the destruction','Vor der Zerstörung']]],
   models:{
-    'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:103,at:[13.741584,51.051952]}],
+    'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:104.4,at:[13.741584,51.051952]}],
     'Dresden Cathedral':['hofkirche',86,known.hofkirche,{turn:64,at:[13.73735,51.0535]}],
     'Residence Palace':['residence',100,known.views,{turn:8,at:[13.73695,51.05261]}],
     'Zwinger':['zwinger',32,null,{turn:152,at:[13.73393,51.05305]}],
@@ -99,15 +109,15 @@ export const dresden3d={
   },
   about:[`<h2>What is known, what is rebuilt</h2>
     <p><b>Streets, river and landmarks</b> stand on the lines of the city plan. Buildings that still stand, or stand again, have their outline of today. Those that are gone were placed after old plans, to about 30 metres. The great buildings are drawn by hand after ground plans, today’s survey and photographs, but simplified: windows, figures and dormers follow the kind of the building, not a count. A card names the source of a height; heights without one are estimates.</p>
-    <p><b>Houses until about 1850</b> stand on the ground that the Saxon survey of about 1781 (Meilenblätter) shows as built on. How it was divided into houses, and how high they were, is a guess. The same goes for all houses of the old town up to 1944.</p>
-    <p><b>Houses of the growing city:</b> north of the Elbe, in Friedrichstadt, Löbtau, Plauen and Striesen, buildings of today stand for those of before 1945, so some are younger or were changed. In the quarters that burned in February 1945, the houses along the streets are invented, and the streets are those of today where no older ones are known. In which year a house came is a guess; the plan only says when the city reached a place.</p>
+    <p><b>Houses up to 1944</b> follow the official map 1:25,000 of 1938, which draws every closed block and every single house. Houses that still stand have the outline, eaves and roof measured today. Where a block burned in February 1945, its edge and its streets are known; how it was divided into houses, and how high they were, is derived. The button “Which houses are known?” colours each house by this.</p>
+    <p><b>Before about 1850</b> the suburbs stand on the ground that the Saxon survey of about 1781 (Meilenblätter) shows as built on. The blocks inside the old walls are those of 1938 in all years, so streets widened later, such as that to Pirnaischer Platz, already show too wide. In which year a house came is a guess; the plan only says when the city reached a place.</p>
     <p><b>Trees, fields, people and the soot on the sandstone are invented.</b> Until 1820 the ramparts are shown as they were about 1781.</p>
     <p><b>Ground:</b> today’s surface without buildings, so later embankments can show.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Straßen, Fluss und Wahrzeichen</b> stehen auf den Linien des Stadtplans. Gebäude, die noch oder wieder stehen, haben ihren heutigen Umriss. Verschwundene sind nach alten Plänen auf etwa 30 Meter genau platziert. Die großen Bauten sind nach Grundrissen, heutiger Vermessung und Fotografien von Hand gezeichnet, aber vereinfacht: Fenster, Figuren und Gauben folgen der Art des Gebäudes und sind nicht abgezählt. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind geschätzt.</p>
-    <p><b>Häuser bis etwa 1850</b> stehen auf dem Grund, den die sächsischen Meilenblätter um 1781 als bebaut zeigen. Wie er in Häuser geteilt war und wie hoch sie waren, ist geschätzt. Das gilt auch für alle Häuser der Altstadt bis 1944.</p>
-    <p><b>Häuser der wachsenden Stadt:</b> Nördlich der Elbe, in Friedrichstadt, Löbtau, Plauen und Striesen stehen heutige Gebäude für die aus der Zeit vor 1945; manche sind also jünger oder wurden verändert. In den Vierteln, die im Februar 1945 verbrannten, sind die Häuser entlang der Straßen erfunden, und die Straßen sind die heutigen, wo keine älteren bekannt sind. In welchem Jahr ein Haus entstand, ist geschätzt; der Plan sagt nur, wann die Stadt einen Ort erreichte.</p>
+    <p><b>Häuser bis 1944</b> folgen dem Messtischblatt 1:25.000 von 1938, das jeden geschlossenen Block und jedes einzelne Haus zeigt. Häuser, die noch stehen, haben Umriss, Traufe und Dach der heutigen Vermessung. Wo ein Block im Februar 1945 verbrannte, sind sein Rand und seine Straßen bekannt; seine Teilung in Häuser und deren Höhe sind abgeleitet. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
+    <p><b>Vor etwa 1850</b> stehen die Vorstädte auf dem Grund, den die sächsischen Meilenblätter um 1781 als bebaut zeigen. Die Blöcke innerhalb der alten Mauern sind in allen Jahren die von 1938; später verbreiterte Straßen wie die zum Pirnaischen Platz erscheinen also zu früh so breit. In welchem Jahr ein Haus entstand, ist geschätzt; der Plan sagt nur, wann die Stadt einen Ort erreichte.</p>
     <p><b>Bäume, Felder, Menschen und der Ruß auf dem Sandstein sind erfunden.</b> Die Wälle erscheinen bis 1820 so, wie sie um 1781 waren.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne Gebäude, spätere Aufschüttungen können also sichtbar sein.</p>`],
-  sources:[['Sächsische Meilenblätter, HTW Dresden','https://kosm.geoinformation.htw-dresden.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.frauenkirche,known.views]
+  sources:[['GeoSN: Messtischblatt 4948, 1938; 3D-Stadtmodell LoD2, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],['Sächsische Meilenblätter, HTW Dresden','https://kosm.geoinformation.htw-dresden.de/'],['Overture Maps','https://docs.overturemaps.org/attribution/'],known.frauenkirche,known.views]
 }

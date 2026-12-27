@@ -1010,6 +1010,48 @@ final class RemoteTests: XCTestCase {
             snapshot("Experiment "+lab)
         }
     }
+    /// Things from the shelf are put together, and a spark sets them off.
+    func testCombine() {
+        var app=launch("museum/chemistry/mix")
+        let tab=app.buttons["shelf elements"].firstMatch
+        XCTAssertTrue(tab.waitForExistence(timeout:60),"the shelf")
+        focus(tab,.right,in:app)
+        remote.press(.select)
+        focus(app.buttons["take H"].firstMatch,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["chosen H"].firstMatch.waitForExistence(timeout:10),"hydrogen is on the table")
+        snapshot("Hydrogen taken from the shelf")
+        app=launch("mix/H,O")
+        let title=app.staticTexts["mixTitle"].firstMatch,spark=app.buttons["Strike a spark"].firstMatch
+        XCTAssertTrue(spark.waitForExistence(timeout:60),"the table")
+        let before=title.label
+        focus(spark,.down,in:app)
+        remote.press(.select)
+        sleep(4)
+        XCTAssertNotEqual(title.label,before,"the spark sets it off")
+        XCTAssertTrue(app.staticTexts["mixFormula"].firstMatch.exists)
+        snapshot("Hydrogen and oxygen after the spark")
+    }
+    /// From what an element does with others to the table, and on to the shelf.
+    func testElementDeeds() {
+        let app=launch("element/Na"),title=app.staticTexts["mixTitle"].firstMatch
+        let deed=app.buttons["deed"].firstMatch
+        XCTAssertTrue(deed.waitForExistence(timeout:60),"what sodium does")
+        let any=app.buttons.matching(NSPredicate(format:"identifier == 'deed' AND hasFocus == true")).firstMatch
+        for _ in 0..<8 where !any.exists {remote.press(.down)}
+        XCTAssertTrue(any.exists,"a row can be reached")
+        snapshot("The row with the focus")
+        remote.press(.select)
+        sleep(4)
+        snapshot("Where the row leads")
+        XCTAssertTrue(title.waitForExistence(timeout:30),"it leads to the table")
+        sleep(3)
+        snapshot("Sodium and a partner")
+        focus(app.buttons["mixShelf"].firstMatch,.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["putTogether"].firstMatch.waitForExistence(timeout:30),"back at the shelf with both")
+        snapshot("The shelf with sodium")
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch
@@ -1430,6 +1472,37 @@ final class RemoteTests: XCTestCase {
         remote.press(.select)
         sleep(2)
         snapshot("Krak in full screen")
+    }
+    /// The museum of castles: a part of a castle in its hall, and a castle on its table.
+    func testCastleMuseum() {
+        let app=launch("museum/castles"),first=app.buttons["exhibit harlech"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        focus(first,.down,in:app)
+        snapshot("Parts of a castle")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["castlePart"].waitForExistence(timeout:30))
+        XCTAssertEqual(app.staticTexts["castlePart"].label,"Gatehouse")
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:40))
+        sleep(3)
+        snapshot("The gatehouse of Harlech")
+        remote.press(.menu)
+        XCTAssertTrue(first.waitForExistence(timeout:10))
+        let hall=app.buttons["hall 4"]
+        for _ in 0..<4 where !hall.hasFocus {remote.press(.up);usleep(300_000)}
+        focus(hall,.right,in:app)
+        remote.press(.select)
+        sleep(2)
+        snapshot("The great age of castles")
+        remote.press(.down)
+        sleep(1)
+        remote.press(.down)
+        sleep(1)
+        snapshot("A castle on its table")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Story"].waitForExistence(timeout:20))
+        // A cut shows a part too.
+        let cut=launch("castles/bodiam/building")
+        XCTAssertEqual(cut.staticTexts["castlePart"].waitForExistence(timeout:30) ? cut.staticTexts["castlePart"].label:"","Building site")
     }
     /// The gallery of the castles leads to each of them.
     func testCastleGallery() {
@@ -2240,6 +2313,8 @@ final class RemoteTests: XCTestCase {
         remote.press(.up);arrive("Henry VII")
         remote.press(.down);sleep(1)
         snapshot("Family tree")
+        // The box names his wives and lovers with the number of their children.
+        XCTAssertTrue(box("Henry VIII").label.contains("in marriage"),box("Henry VIII").label)
         remote.press(.select)
         sleep(1)
         XCTAssertTrue(app.buttons["family"].hasFocus)
@@ -2250,6 +2325,8 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'Family of '")).firstMatch.exists)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
         snapshot("Family")
+        // It is the family of his sister Mary, who had no children with the king of France.
+        XCTAssertTrue(box("Louis XII").label.contains("no children known"),box("Louis XII").label)
         remote.press(.menu);sleep(2)
         XCTAssertTrue(app.staticTexts["Rulers of England"].exists)
         // The list names the rulers of another year.
@@ -2262,6 +2339,19 @@ final class RemoteTests: XCTestCase {
         remote.press(.select);sleep(2)
         XCTAssertTrue(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND hasFocus == true")).firstMatch.exists)
         snapshot("Ruler of another year")
+    }
+    /// Lovers and their children stand apart from the marriages, and the card counts all children.
+    func testLovers() {
+        let app=launch("genealogy",["-person","Q38370"])
+        func box(_ name:String)->XCUIElement {app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'person ' AND label BEGINSWITH %@",name)).firstMatch}
+        XCTAssertTrue(box("Elizabeth Blount").waitForExistence(timeout:20))
+        XCTAssertTrue(box("Elizabeth Blount").label.contains("1 outside marriage"),box("Elizabeth Blount").label)
+        XCTAssertTrue(box("Jane Seymour").label.contains("1 in marriage"),box("Jane Seymour").label)
+        sleep(1);remote.press(.select);sleep(1)
+        for _ in 0..<9 {remote.press(.down);usleep(400_000)}
+        XCTAssertTrue(app.staticTexts["Number of children"].exists)
+        XCTAssertTrue(app.staticTexts["Outside marriage"].exists)
+        snapshot("The card of Henry VIII")
     }
     /// An event leads to the family of its ruler, and from there an event leads to the map.
     func testRulersOnTheMap() {

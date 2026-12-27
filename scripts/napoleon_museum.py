@@ -29,7 +29,7 @@ def fit(picture,wide,high):
     k=min(1,wide/picture.width,high/picture.height)
     return picture.resize((round(picture.width*k),round(picture.height*k)),Image.LANCZOS) if k<1 else picture
 
-def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napoleonMuseum/pictures.json'):
+def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napoleonMuseum/pictures.json',large=(1680,1300,56),small=(900,640,78)):
     table=os.path.join(ROOT,table)
     done=json.load(open(table)) if os.path.exists(table) else {}
     os.makedirs(out+'/large',exist_ok=True)
@@ -46,10 +46,10 @@ def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napole
         if not path:return name,None,'no download'
         picture=scan(path,info)
         if crop:picture=picture.crop([round(v*(picture.width,picture.height)[i%2]) for i,v in enumerate(crop)])
-        small=fit(picture,900,640) if kind=='work' else fit(picture,460,560)
-        small.save(f'{out}/{name}.webp',quality=78,method=6)
-        if kind=='work':fit(picture,1680,1300).save(f'{out}/large/{name}.avif',quality=56,speed=5)
-        return name,[*small.size,info['title'],plain(meta.get('Artist',{}).get('value','')),licence],f'{picture.size}'
+        hung=fit(picture,*small[:2]) if kind=='work' else fit(picture,460,560)
+        hung.save(f'{out}/{name}.webp',quality=small[2],method=6)
+        if kind=='work':fit(picture,*large[:2]).save(f'{out}/large/{name}.avif',quality=large[2],speed=5)
+        return name,[*hung.size,info['title'],plain(meta.get('Artist',{}).get('value','')),licence],f'{picture.size}'
     with ThreadPoolExecutor(3) as pool:
         for name,entry,note in pool.map(one,[r for r in all_rows if not chosen or r[1] in chosen]):
             if entry:done[name]=entry

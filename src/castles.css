@@ -53,8 +53,13 @@
 #castles .castleSwitches [aria-pressed=true]{background:#f2f4f7;color:#10151d;border-color:#f2f4f7}
 #castles :is(.castleZoom button,.castleFull){width:36px;padding:0}
 .castleFull span{display:none}
+#castles .castleLight:not([hidden]){position:absolute;left:14px;top:14px;display:flex;padding:3px;border:1px solid #ffffff3d;border-radius:19px;background:#10151dd9}
+#castles .castleLight button{display:grid;place-items:center;width:36px;height:30px;padding:0;border-radius:15px;color:#fff}
+#castles .castleLight button:hover{background:#ffffff24}
+#castles .castleLight [aria-pressed=true]{background:#f2f4f7;color:#10151d}
+.castleLight svg{width:16px;height:16px}
 :is(.castleSwitches,.castleZoom) svg{flex:none;width:16px;height:16px}
-.castleCuts{position:absolute;left:14px;top:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:min(420px,calc(100% - 320px));padding:9px 10px;border:1px solid #ffffff2e;border-radius:14px;background:#10151de6}
+.castleCuts{position:absolute;left:14px;top:60px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:min(420px,calc(100% - 320px));padding:9px 10px;border:1px solid #ffffff2e;border-radius:14px;background:#10151de6}
 #castles .castleCuts button{height:28px;padding:0 10px;border:1px solid #ffffff3d;border-radius:14px;color:#fff;font-size:12.5px;font-weight:570}
 #castles .castleCuts [aria-pressed=true]{background:#f2f4f7;color:#10151d}
 #castles .castleCuts input{width:100%;margin:2px 0;accent-color:#ffc24a}
@@ -102,7 +107,7 @@
 #castles[open].immersive{display:block;overflow:hidden}
 #castles.immersive>:not(.castleStage){display:none}
 #castles.immersive .castleStage{height:100%;min-height:0}
-#castles.immersive :is(.castleSwitches,.castleZoom,.castleCuts){margin:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#castles.immersive :is(.castleSwitches,.castleZoom,.castleCuts,.castleLight){margin:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 @container (max-width:720px){
   #castles .castleSwitches button{width:36px;padding:0}
   .castleSwitches span{display:none}

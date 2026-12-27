@@ -7,18 +7,25 @@ import {random} from './cityModel.js'
 /** The houses, trees, extra buildings and roofs of a city, and its river beyond the fine ground. */
 export async function readTown(id,city){
   const open=async(file,how)=>{const r=await fetch('./'+file);if(!r.ok)throw Error(file);return r[how]()}
-  const [{items,roofs},buffer,river]=await Promise.all([open(`plans/${id}-town.json`,'json'),open(`plans/${id}-town.dem`,'arrayBuffer'),city.beyond&&open(city.beyond+'.json','json')])
+  const [{items,roofs,blocks=[]},buffer,river]=await Promise.all([open(`plans/${id}-town.json`,'json'),open(`plans/${id}-town.dem`,'arrayBuffer'),city.beyond&&open(city.beyond+'.json','json')])
   return {...unpackTown(buffer),roofs,river,
+    // Blocks of closed fronts and the year they stood, in metres.
+    blocks:blocks.map(([first,...rings])=>({first,rings:rings.map(r=>r.flatMap((v,i)=>i%2?[]:[[v/2,r[i+1]/2]]))})),
     // A square or building that the plan only names gets its outline here.
     join(plan){const drawn=new Set(items.filter(i=>i[5]&&i[10].length).map(i=>i[5]));return [...plan.filter(i=>!drawn.has(i[5])||i[10].length),...items]}}
 }
 export function unpackTown(buffer){
   const data=new DataView(buffer),next=random(23),houses=[],trees=[]
   const from=n=>n?1400+n*2:-Infinity,until=n=>n===255?Infinity:1400+n*2
+  // With the highest bit set, two more numbers follow: how high the roof rises, in eighths of a metre (255: unknown), and in the
+  // lowest three bits how well the house is known, an index of `known` in the city's file. The other bits say its kind, on which
+  // side its street lies and whether it stands at a corner, see src/parisHouses.js.
+  const count=data.getUint32(0,true),more=count>=2**31,size=more?12:10
   let at=4
-  for(const end=at+10*data.getUint32(0,true);at<end;at+=10){
-    const a=data.getUint8(at+4)/256*Math.PI
-    houses.push({x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,ux:Math.cos(a),uz:Math.sin(a),l:data.getUint8(at+5)/8,w:data.getUint8(at+6)/8,h:data.getUint8(at+7)/8,first:from(data.getUint8(at+8)),last:until(data.getUint8(at+9)),tint:next(),shape:next()})
+  for(const end=at+size*(count%2**31);at<end;at+=size){
+    const a=data.getUint8(at+4)/256*Math.PI,h={x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,ux:Math.cos(a),uz:Math.sin(a),l:data.getUint8(at+5)/8,w:data.getUint8(at+6)/8,h:data.getUint8(at+7)/8,first:from(data.getUint8(at+8)),last:until(data.getUint8(at+9)),tint:next(),shape:next()}
+    if(more){const rise=data.getUint8(at+10),v=data.getUint8(at+11);if(rise<255)h.rise=rise/8;h.sure=v&7;h.kind=v>>3&7;h.street=v&64?-1:1;h.corner=v>127}
+    houses.push(h)
   }
   const end=at+4+8*data.getUint32(at,true)
   for(at+=4;at<end;at+=8)trees.push({x:data.getInt16(at,true)/4,z:data.getInt16(at+2,true)/4,h:data.getUint8(at+4)/8,first:from(data.getUint8(at+5)),last:until(data.getUint8(at+6))})

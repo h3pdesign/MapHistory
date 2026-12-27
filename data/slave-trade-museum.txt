@@ -1,0 +1,39 @@
+# Pictures of the museum of the slave trade (src/slaveTradeMuseum.js), read by scripts/slave_trade_museum.py: name | file on Wikimedia Commons | crop as left top right bottom in parts of the picture.
+# "work" starts the pictures, which also get a large file, "person" the portraits.
+[work]
+zabid | Slaves Zadib Yemen 13th century BNF Paris.jpg
+caravan | Arabslavers.jpg
+zanzibar-market | Zanzibar Slave Market, 1860 - Stocqueler.JPG
+daphne | Rescued East African slaves taken aboard HMS Daphne from a dhow, November 1868 (15368905566).jpg
+ransom | Purchase of Christian captives from the Barbary States.jpg
+algiers | Christelijke gevangenen worden op een plein te Algiers als slaaf verkocht, Jan Luyken, 1684.jpg
+four-moors | Livorno, Monumento dei quattro mori a Ferdinando II (1626) - Foto Giovanni Dall'Orto, 13-4-2006 12.jpg
+constantinople | William Allan (1782-1850) - The Slave Market, Constantinople - NG 2400 - National Galleries of Scotland.jpg
+elmina | ElMina AtlasBlaeuvanderHem.jpg
+biard-trade | The Slave Trade by Auguste Francois Biard.jpg
+brookes | Slaveshipposter.jpg
+turner | Slave-ship.jpg
+cane | Slaves cutting the sugar cane - Ten Views in the Island of Antigua (1823), plate IV - BL.jpg
+cane-holes | Digging the Cane-holes - Ten Views in the Island of Antigua (1823), plate II - BL.jpg
+medallion | Wedgwood - Anti-Slavery Medallion - Walters 482597.jpg
+palm-tree-hill | Battle for Palm Tree Hill.jpg
+abolition-1848 | Biard Abolition de l'esclavage 1849.jpg
+[person]
+equiano | Olaudah Equiano, frontpiece from The Interesting Narrative of the Life of Olaudah Equiano.png
+diallo | William Hoare of Bath - Portrait of Ayuba Suleiman Diallo, (1701-1773).jpg
+omar | Omar Ibn Said c1905 front.jpg | .19 .16 .81 .70
+baquaqua | Biography of Mahommah G. Baquaqua.jpg | .22 .50 .72 .885
+douglass | Frederick Douglass as a younger man.jpg
+tubman | Harriet Tubman (circa 1885).jpg
+jacobs | Gilbert Studios photograph of Harriet Jacobs (cropped).jpg
+bakhita | Bakhita Szent Jozefina.jpeg
+machbuba | Machbuba, eine zeitgenössische Abbildung um 1840.jpg
+ruete | Emily Ruete (Sayyida Salme), Princess of Zanzibar.jpg
+cervantes | Cervantes Jáuregui.jpg
+ambar | Malik amber ahmadnager hi.jpg | .14 .12 .86 .95
+soliman | Angelo Soliman.jpg
+tipputip | Tipoo tib NNP.jpg
+cinque | Sengbe Pieh.jpg
+clarkson | Thomas Clarkson by Carl Frederik von Breda.jpg
+ahmadbey | Ahmed I Bey Nichan Iftikhar diamanté.jpg
+redoshi | Redoshi (Sally Smith) in The Negro Farmer (1938).jpg | .27 0 .83 1

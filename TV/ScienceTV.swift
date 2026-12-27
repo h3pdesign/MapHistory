@@ -49,6 +49,8 @@ struct ScienceData: Decodable, Sendable {
     struct Hall:Decodable,Sendable {let id,tone:String;let name,text:[String]}
     /// An experiment of src/scienceLabs.js or an exhibit of src/exhibits/list.js.
     struct Fact:Decodable,Sendable {let name,value:[String]}
+    /// What an element does with something else, and the table on which to try it.
+    struct Deed:Decodable,Sendable {let name,what:[String];let calm:Bool?;let go:[String]}
     struct Table:Decodable,Sendable {
         let kind,id:String
         let halls:[String]
@@ -65,6 +67,11 @@ struct ScienceData: Decodable, Sendable {
         /// Of an element: what is measured, and the lines of its light with their strength.
         let facts:[Fact]?
         let lines:[[Double]]?
+        /// Of an element: what it is good for, further values, what it does with others and what it is part of.
+        var use:[String]?
+        var more:[Fact]?
+        var few:Bool?
+        var deeds,compounds:[Deed]?
         /// Drawn on the stage of src/exhibits/stage.js.
         var staged:Bool {kind=="exhibit" || kind=="touch"}
     }
