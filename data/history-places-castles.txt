@@ -4,7 +4,7 @@ CaBelvoir 35.5211 32.5955 Belvoir Castle~Burg Belvoir
 CaMargat 35.9493 35.1523 Margat~Burg Margat
 CaSafed 35.4955 32.9685 Safed Castle~Burg Safed
 CaRheinfels 7.705 50.1541 Rheinfels Castle~Burg Rheinfels
-CaMalbork 19.0278 54.0398 Malbork Castle~Marienburg
+CaMalbork 19.0278 54.0398 Marienburg · Malbork
 CaKarlstejn 14.1882 49.9392 Karlštejn~Burg Karlstein
 CaBran 25.3671 45.51508 Bran Castle~Schloss Bran
 CaBodiam 0.54353 51.00227 Bodiam Castle
