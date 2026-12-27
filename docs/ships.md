@@ -22,6 +22,8 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 - Naval aircraft have two models. The battles in 3D fly the small ones of [aircraft.js](../src/aircraft.js), because many are in the air at once. The register, the overview and the Apple TV show the fine ones of [navalPlaneForms.js](../src/navalPlaneForms.js), with engine, glazing, crew, dive brakes, guns, bombs and lettering from [navalPlaneParts.js](../src/navalPlaneParts.js).
 - The fine ones are measured on recognition posters of the U.S. Navy from the war (public domain, archive.org): [Dauntless](https://archive.org/details/ARP-028), [Avenger](https://archive.org/details/ARP-024) [Helldiver](https://archive.org/details/ARP-023), [Wildcat](https://archive.org/details/ARP-021), [Hellcat](https://archive.org/details/ARP-018), [Zero](https://archive.org/details/ARP-101), [Marauder](https://archive.org/details/ARP-006), [Aichi D3A](https://archive.org/details/ARP-107), [Nakajima B5N](https://archive.org/details/ARP-105), [Kingfisher](https://archive.org/details/ARP-037), [Arado 196](https://archive.org/details/ARP-091) and [Swordfish](https://archive.org/details/ARP-050). The Yokosuka D4Y and the Aichi E13A follow drawings in the [TAIC manual](https://archive.org/details/japanese-aircraft-performance-characteristics-taic-manual) of 1945 (pages 206B-4 and 205A-4). The posters give the D3A and B5N about 40 cm more length than the books of today. `drawings` in navalPlaneData.js names the one of each type. No drawing from all sides was found for the Devastator and the Seafox, so their outlines follow their known size and general knowledge. The poster of the Marauder shows the later version with longer wings, that of the Zero the early one; `otherVersion` lists both, and the page says so. Cockpit, engine and small fittings of all are general knowledge and simplified; paint and numbers show a typical aircraft.
 - A new fine model: its form in navalPlaneForms.js, its drawing in `drawings`. `second` holds the lines of the lower wing of a biplane, which is drawn in `extra`. Then `node scripts/model-pictures.mjs plane-<id>`.
+- The 28 aircraft from 1930 on, those of the bombing of Germany and the airliners from the H.P.42 to the Boeing 314, have fine models too, in [src/planes](../src/planes), with the same parts. Seventeen are measured on posters of the same series, named in [drawings.js](../src/planes/drawings.js); ten of these show an earlier or a military version. No free drawing from all sides was found for the B-17, Me 262, H.P.42, Dragon Rapide, Electra, Boeing 247, Dewoitine 338, S-42, China Clipper, Empire and Boeing 314: outline after length, span and general knowledge. The Ju 88 is the night fighter G, the numbers on the fins of the P-51 and P-47 are invented. Draw their pictures with `node scripts/plane-pictures.mjs <id>` or `node scripts/early-plane-pictures.mjs`.
+- To keep the models light, `joined` puts all parts with a similar shine into one mesh with the colours in its points. Aim for at most 30 meshes, 65,000 triangles for a fighter and 110,000 for a large aircraft.
 - The first years of the Bf 109 G, Ju 88 and He 111 and that of the A6M5 are general knowledge.
 - Well-known aircraft without a model yet: the fighters of the First World War, the Spitfire, the Hurricane, the Ju 87 and the aircraft of the Soviet Union.
 
@@ -81,6 +83,23 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 | `cowls`, `ports`, `pools`, `flag` | ventilators, rows of portholes, pools, ensign from `ensigns` in linerParts.js |
 
 To add a liner, add an entry to liners.txt, run the two commands under [Adding a ship](#adding-a-ship), and look at her page. Her places on the map are in [liner-places.txt](../data/liner-places.txt), see [Famous ocean liners](historical-maps.md#famous-ocean-liners).
+
+## Ironclads and steam warships
+
+The steam warships of 1864 to 1905 in the register (Heligoland, Lissa and the old cruisers of Tsushima) are drawn on their stand by the same builder as the liners, from the forms in [warshipModels.js](../src/warshipModels.js). Guns, turrets and rams are in [warshipParts.js](../src/warshipParts.js). In the battles these ships stay light models from [steelShip.js](../src/steelShip.js), for speed. The Monitor, the Virginia and the wooden steamers of Hampton Roads are in [ironclads.js](../src/ironclads.js), with bolts, life lines and men only on the stand.
+
+The words of the liners apply, and these come in addition. Places count from 0 at the stern to 100 at the bow, bearings in degrees from the bow, sizes in metres.
+
+| Word | Meaning |
+| --- | --- |
+| `guns` | a row of ports: from-to : guns on each side : height over the water : bore |
+| `pivots` | single guns on deck: place : bore : bearing : distance from the middle |
+| `turrets` | place : radius : height : bore : bearing : guns : distance from the middle : height of the foot |
+| `towers`, `catwalks`, `flying`, `hammocks` | conning towers, bridges across, a flying deck along the ship, hammock nettings |
+| `ram`, `sprit`, `gallery` | length of the ram, bowsprit, stern gallery |
+| `band`, `armour` | painted strakes as low : high : colour; plates of the armour as from-to : height |
+
+Length, beam and number of guns are those of the ship; the places of masts, funnels and ports follow pictures and are approximate.
 
 ## Models
 

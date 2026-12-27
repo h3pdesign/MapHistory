@@ -13,6 +13,7 @@ import {flagLocker,flagOf,streaming} from './seaView.js'
 import {modelKit,tint,WOOD,METAL} from './modelKit.js'
 import {voyageModel} from './voyageModels.js'
 import {linerModel} from './linerModels.js'
+import {warships,warshipFlags} from './warshipModels.js'
 
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
 // battles, the vessels of the expeditions from src/voyageModels.js, the famous liners from src/linerModels.js. All of them lie in the same light.
@@ -148,8 +149,9 @@ function turrets(guns,train){
 export const AFT=[-.99,-.12]
 function modelOfSpec(spec,{scene,light}){
   const q=new T.Quaternion(),flat={x:0,y:0,z:0,q}
-  if(spec.model!=='battle'){
-    const v=spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
+  const warship=spec.model==='battle'&&warships[spec.kind]
+  if(spec.model!=='battle'||warship){
+    const v=warship?linerModel(warship.size,{...warship.form,flag:warshipFlags[spec.flag]||'none'}):spec.model==='liner'?linerModel(spec.size,spec.form):voyageModel(spec.name||spec.kind),recoil=v.mesh.hasAttribute('aHome'),shot={value:new T.Vector4(-1,0,0,0)},side=new T.CanvasTexture(v.side),cloth=new T.CanvasTexture(v.cloth)
     for(const t of [side,cloth]){t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter}
     const uniforms={...light.uniforms,uSide:{value:side},uCloth:{value:cloth},uScale:{value:clamp(v.length/34,.16,2.4)},uSpan:{value:v.length},uShot:shot}
     const mesh=new T.Mesh(v.mesh,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:recoil?{GUNS:1}:{},side:T.DoubleSide})),lines=v.lines&&new T.LineSegments(v.lines,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader,defines:{LINES:1}}))
@@ -210,7 +212,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     Object.assign(camera,{left:-r,right:r,top:r,bottom:-r,near:1,far:r*4});camera.position.copy(centre).addScaledVector(u.uSun.value,r*2);camera.lookAt(centre);camera.updateProjectionMatrix();camera.updateMatrixWorld()
     both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.shadow?.(both)
     u.uShadowFrom.value.multiplyMatrices(new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),both)
-    for(const m of ship.casters()){const c=spec.model!=='battle'?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
+    for(const m of ship.casters()){const c=spec.model!=='battle'||warships[spec.kind]?new T.Mesh(m.geometry,new T.MeshBasicMaterial({side:T.DoubleSide})):m;shades.add(c)}
     castShadows=()=>{renderer.setRenderTarget(shadow);renderer.clear();renderer.render(shades,camera);renderer.setRenderTarget(null)}
     castShadows();u.uShadow.value=shadow.depthTexture;u.uShadowOn.value=1
   }

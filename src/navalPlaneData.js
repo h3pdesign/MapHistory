@@ -7,7 +7,7 @@ const pearl='1941 Attack on Pearl Harbor',philippines='1944 Battle of the Philip
 /** Types whose drawing shows another version: the Marauder one with longer wings, the late Zero the early one. */
 export const otherVersion=['b26','zero44']
 /** Drawings from which the fine models of src/navalPlaneForms.js are measured. A type with null has none that shows it from all sides. */
-const poster=(name,number)=>[`U.S. Navy, Naval Aviation Training Division. ${name}, Recognition Poster`,'https://archive.org/details/ARP-'+number]
+export const poster=(name,number)=>[`U.S. Navy, Naval Aviation Training Division. ${name}, Recognition Poster`,'https://archive.org/details/ARP-'+number]
 const manual=['U.S. Technical Air Intelligence Center. Japanese Aircraft Performance and Characteristics, TAIC Manual No. 1','https://archive.org/details/japanese-aircraft-performance-characteristics-taic-manual']
 export const drawings={sbd:poster('Douglas Dauntless','028'),tbf:poster('Grumman Avenger','024'),sb2c:poster('Curtiss Helldiver','023'),tbd:null,
   f4f:poster('Grumman Wildcat','021'),f6f:poster('Grumman Hellcat','018'),zero:poster('Mitsubishi Zeke','101'),zero44:poster('Mitsubishi Zeke','101'),b26:poster('Martin Marauder','006'),

@@ -14,9 +14,9 @@ Under "At the easel" an artist paints one of the works, layer by layer, while th
 
 ### Add a painting
 
-1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people. If there is none, use the portrait of the Art section: `left` or `right` in `studios.json` adds a wall beside it, `stand` a wooden easel, `fade` blends the edge into the wall and `oval` fills the corners of an oval portrait.
+1. Choose a picture of the painter at work in the public domain, best a self-portrait. No photographs of real people. If there is none, use the portrait of the Art section: `left` or `right` in `studios.json` adds a wall beside it, `stand` a wooden easel, `fade` blends the edge into the wall, `oval` and `arch` fill the corners of an oval or arched portrait, and `dots` blurs those of an engraving, which also makes the file smaller.
 2. Describe the cutout, the arm and the canvas in `data/art/ateliers/studios.json` and the layers in `regions.json`, then run `scripts/ateliers/studio.py` and `parts.py`. They write `public/art/atelier/ID`, `src/ateliers/rooms.json` and `src/ateliers/outlines`.
-3. Write the chapters in `src/ateliers/NAME.js` with `story()` and add the work to `src/ateliers/index.js`, also to `easels` for the start page. Then make its two covers there with `scripts/ateliers/covers.mjs` and look at them, some studios need a view of their own.
+3. Write the chapters in `src/ateliers/NAME.js` with `story()`, with `detail` or `details` for the note "Good to know" below a chapter: size, technique and place of the picture in the first, then only knowledge that the chapter does not give. Add the work to `src/ateliers/index.js`, also to `easels` for the start page. Then make its two covers there with `scripts/ateliers/covers.mjs` and look at them, some studios need a view of their own.
 4. `node --test src/atelier.test.js` finds missing layers, pictures and texts. Look at every chapter, above all at the arm.
 
 ### Studios and sources of the other paintings
@@ -64,6 +64,28 @@ The studio pictures come from Wikimedia Commons and are changed. All are in the 
 | David | Self-portrait, 1794 | Fondation Napoléon, University of Utah Pressbooks |
 | Turner | Self-portrait, c. 1799 | National Gallery |
 | Constable | Portrait by Daniel Gardner, 1796, photograph by Stephencdickson, CC BY-SA 4.0 | National Gallery |
+| Bellini | Portrait of the Art section, `public/art/artists` | National Gallery |
+| Giorgione | Portrait of the Art section, `public/art/artists` | Finestre sull'Arte |
+| Michelangelo | Portrait of the Art section, `public/art/artists` | National Geographic, Colalucci (University of Bologna) |
+| Cranach | Portrait of the Art section, `public/art/artists` | Cranach Digital Archive (DE_KSVC_M417) |
+| Tintoretto | Portrait of the Art section, `public/art/artists` | Save Venice |
+| Veronese | Portrait of the Art section, `public/art/artists` | The Art Post Blog |
+| Arcimboldo | Portrait of the Art section, `public/art/artists` | Skokloster Castle |
+| Fontana | Portrait of the Art section, `public/art/artists` | Antiques Trade Gazette (second portrait, 2023) |
+| Carracci | Portrait of the Art section, `public/art/artists` | Apollo Magazine |
+| van Dyck | Portrait of the Art section, `public/art/artists` | The History of Art, after Ducos, Louvre 2023 |
+| Steen | Portrait of the Art section, `public/art/artists` | Smarthistory |
+| Murillo | Portrait of the Art section, `public/art/artists` | DailyArt Magazine |
+| Claude | Portrait of the Art section, `public/art/artists` | National Gallery |
+| Chardin | Portrait of the Art section, `public/art/artists` | National Gallery |
+| Fragonard | Portrait of the Art section, `public/art/artists` | Wallace Collection, Artnet |
+| Liotard | Portrait of the Art section, `public/art/artists` | Apollo Magazine, Meer |
+| Gainsborough | Portrait of the Art section, `public/art/artists` | National Gallery (Egerton 2000) |
+| Kauffmann | Portrait of the Art section, `public/art/artists` | The Art Story, Bavarian State Painting Collections |
+| Menzel | Portrait of the Art section, `public/art/artists` | Staatliche Museen zu Berlin, Art at Berlin |
+| Bryullov | Portrait of the Art section, `public/art/artists` | Russian Museum, Russian Life |
+
+**Good to know.** Sizes, materials and most facts of the notes come from the museums: National Gallery (catalogues by Campbell 1998, Egerton 2000 and Foister 2024 for van Eyck, Hogarth, Stubbs, Wright, Constable, Turner and Holbein), Uffizi, Louvre (Focus on the Mona Lisa, restoration of Liberty), Metropolitan Museum, National Gallery of Art, Prado, Rijksmuseum (Operation Night Watch), Mauritshuis, Kunsthistorisches Museum, Bavarian State Painting Collections, Wallace Collection, Malmaison, Musée de l'Armée, Staatliche Museen zu Berlin, Kunst Museum Winterthur, Tate, Tretyakov Gallery Magazine and C2RMF (press file on the Burial at Ornans). Besides these: Finestre sull'Arte (plants of the Primavera, after Moggi), Smarthistory, DailyArt Magazine, The Eclectic Light Company, Dictionary of Pastellists, The History of Art and The Moscow Times. Well-known events, such as thefts, loans and later copies, are from general knowledge and were not checked one by one.
 | Géricault | Portrait by Horace Vernet, c. 1822 | Paris Atlas |
 | Delacroix | Self-portrait, c. 1837 | The History of Art, Smithsonian Magazine |
 | Spitzweg | Self-portrait, c. 1842 | Bavarian State Painting Collections, Berliner Zeitung |

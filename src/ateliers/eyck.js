@@ -6,6 +6,13 @@ export const eyck=story('eyck',{
   work:'eyck-the-arnolfini-portrait',outline,line:'#3a2f26',
   artist:['Jan van Eyck','Jan van Eyck'],title:['The Arnolfini Portrait','Die Arnolfini-Hochzeit'],
   parts:['ground','room','window','red','lamp','mirror','man','woman','dog'],primed:['#ece4d0','#d8ccb0'],under:[[38,29,22],[88,68,48],[148,122,90],[206,186,150]],
+  details:{
+    0:['Oil on three boards of oak, only 82 by 60 centimetres. The panel hangs in the National Gallery in London, number 186 in its list.','Öl auf drei Eichenbrettern, nur 82 mal 60 Zentimeter. Die Tafel hängt in der National Gallery in London, Nummer 186 in ihrem Verzeichnis.'],
+    2:['Infrared pictures show that oranges, beads, wooden shoes, dog and chandelier have no drawing below. Van Eyck added them while painting. So they were hardly parts of a secret plan.','Infrarotbilder zeigen: Orangen, Perlenkette, Holzschuhe, Hund und Leuchter haben keine Zeichnung darunter. Van Eyck fügte sie beim Malen hinzu. Zu einem geheimen Plan gehörten sie also kaum.'],
+    3:['In the drawing the mirror was larger and had eight sides. Glass mirrors were still small and dear then. One as wide as this may have existed only in paint.','In der Zeichnung war der Spiegel größer und achteckig. Glasspiegel waren damals noch klein und teuer. Einen so breiten gab es vielleicht nur im Bild.'],
+    4:['In the drawing his hat sat higher, and van Eyck later enlarged it. Her eyes were lower at first. Now her look goes towards her husband.','In der Zeichnung saß sein Hut höher, später machte van Eyck ihn noch größer. Ihre Augen lagen zuerst tiefer. Nun geht ihr Blick zu ihrem Mann.'],
+    6:['Oil paint was known long before van Eyck, although Vasari made him its inventor. New was how he used it: clear coats over a white ground, so that the light comes back from below.','Ölfarbe kannte man lange vor van Eyck, obwohl Vasari ihn zu ihrem Erfinder machte. Neu war sein Umgang damit: klare Schichten über weißem Grund, von dem das Licht zurückkommt.']
+  },
   chapters:[
     ['1432','room','ground',[maaseik,bruges],
       ['A house in Bruges','Ein Haus in Brügge'],
