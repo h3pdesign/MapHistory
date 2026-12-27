@@ -17,6 +17,7 @@
 }
 .hall.light{--ink:light-dark(#1d2523,#f3f1ea);--quiet:light-dark(#46524e,#ffffffb8);--spot:#fff}
 .hallHead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:baseline;max-width:860px;padding:44px 40px 10px}
+.hallHead:not(:has(.hallNo)){display:block}
 .hallHead .hallNo{grid-row:1/4;font:normal 76px/.8 var(--serif);letter-spacing:-3px;opacity:.5;font-variant-numeric:lining-nums}
 .hall .hallHead h2{margin:0;height:auto;font:normal 34px/1.1 var(--serif);letter-spacing:-.6px;color:inherit;text-wrap:balance}
 .hallHead small{font-size:13px;font-weight:560;color:var(--quiet);font-variant-numeric:tabular-nums}
