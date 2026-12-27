@@ -108,7 +108,7 @@ final class AtlasModel {
         if let event {visit(event)}
         if let journey=expeditions.first(where:{ $0.id==trip }) {play([journey])}
         Task.detached(priority:.utility) {_=ArtData.shared;_=InventorData.shared}
-        if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:40)}
+        if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:at.count>2 ? at[2]:40)}
         else if let v=look?.region.flatMap(AtlasData.area)?.view {camera.jump(lon:v[0],lat:v[1],zoom:v[2])}
         #if DEBUG
         let at=(UserDefaults.standard.string(forKey:"at") ?? "").split(separator:",").compactMap { Double($0) }
