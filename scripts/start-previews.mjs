@@ -39,6 +39,11 @@ const open=async (browser,hash)=>{
     }
     await route.fulfill({response:answer,body})
   })
+  await page.route(/\/src\/history\.js/,async route=>{
+    const answer=await route.fetch(),body=await answer.text(),from='days.on()?[]:'
+    if(!body.includes(from))throw Error('src/history.js has changed: no '+from)
+    await route.fulfill({response:answer,body:body.replace(from,'days.on()||window.shotAlone?[]:')})
+  })
   await page.goto(home+hash,{timeout:120000})
   await page.waitForFunction(()=>window.shotCamera&&document.querySelector('#atlas[open]:not([aria-busy])'),null,{timeout:120000})
   await page.addStyleTag({content:bare})
@@ -120,9 +125,11 @@ async function take(page,{folder,id,file,sheet}){
       // Old maps stand without events.
       if(sheet){search.value='zzzz';search.dispatchEvent(new Event('input',{bubbles:true}))}
     },[!!sheet,crowded.includes(id)])
+    // The castles stand without events, so that their models can be seen.
+    await page.evaluate(alone=>{window.shotAlone=alone},id==='castles')
     await settle(page)
     // A whole globe comes nearer, but for the Moon beside it.
-    await page.evaluate(([larger,least])=>{const {lon,lat,zoom}=window.shotCamera();window.shotCamera({lon,lat,zoom:Math.max(zoom*larger,least)})},[sheet?1.75:1.1,id==='moon'?0:1.5])
+    await page.evaluate(([larger,least])=>{const {lon,lat,zoom}=window.shotCamera();window.shotCamera({lon,lat,zoom:Math.max(zoom*larger,least)})},[sheet?1.75:id==='castles'?1.5:1.1,id==='moon'?0:1.5])
   }else{
     const line=await page.evaluate(async id=>{
       const {findExpedition,loadExpedition,localRoute}=await import('/src/catalogue.js')
