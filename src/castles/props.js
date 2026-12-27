@@ -1,4 +1,5 @@
 import {frame,at,rect,arc,PLAIN,ASHLAR,WOOD,CLOTH,IRON,LEAVES,RUBBLE,DARK} from './kit.js'
+import {kindOf} from '../trees.js'
 
 // What stands, walks and grows around the castles. Everything here is loose: it is left out where the castle is cut open.
 /** kit: the kit of kit.js; ground(x,z) gives the height of the land. */
@@ -27,7 +28,9 @@ export function props(k,ground){
   }
   /** A round tree, a cypress, a fir or a bush; crown and spruce are plainer ones for woods. */
   function tree(x,z,{y=ground(x,z)-.2,h=5+roll()*4,kind='round',ink=['#5d6d3a','#6b7a42','#55683c','#74804a'][Math.floor(roll()*4)]}={}){
-    const n=6
+    const n=6,used={cypress:0,fir:0,spruce:0,bush:5,crown:1}[kind]??11
+    // The website draws them with src/trees.js. The simple forms below are for Apple TV and for tests.
+    if(k.plant({x,y,z,h:h*({cypress:1.15,bush:.72}[kind]??1),kind:kindOf(kind,x,z,h),ink},used))return
     if(['round','cypress','fir'].includes(kind))loose({ink:'#5d4a35',kind:WOOD},()=>k.cone(x,z,h*.035+.04,h*.02+.02,y,y+h*.5,5))
     loose({ink,kind:LEAVES},()=>{
       if(kind==='cypress'){k.cone(x,z,h*.05,h*.12,y+h*.08,y+h*.3,7);k.cone(x,z,h*.12,0,y+h*.3,y+h*1.15,7,{under:false});return}

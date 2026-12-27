@@ -1315,6 +1315,14 @@ Arrows show the advances, retreats and voyages of 14 campaigns, from the French 
 
 The borders are those of 1756 only and stay the same for every campaign. In Germany they can be 10 to 30 km off, and the smaller Imperial states are merged. In North America the claims had no fixed limits, and most of the land was held by Native nations. The outlines in India are approximate. `scripts/sevenyears.py` rebuilds the map and `data/sevenyears-towns.txt` lists the towns.
 
+### Ships in motion
+
+`#fleets` plays the squadrons of both navies from April 1755 to October 1762 day by day, with 27 moments to stop at. A choice in the player leads to the other voyages: the hunt for the Bismarck, Titanic, Lusitania, Andrea Doria and U 47. The start page and the museum of battles show the same map as a small preview ([fleetsPreview.js](../src/fleetsPreview.js)). Its sea is a picture, drawn by `node scripts/start-previews.mjs fleets`.
+
+- **Ships.** 47 routes carry 377 named ships with their guns, 55 of them linked to the register. From afar one picture stands for a squadron, close up for each ship. The pictures come from the 3D models, `node scripts/ship-sprites.mjs` draws them into `public/ships/sprites`. They show the closest class of the navy, not the certain ship, and Spanish ships use the French pictures.
+- **Sources.** W. L. Clowes, *The Royal Navy*, vol. 3 (1898), G. Lacour-Gayet, *La marine militaire de la France sous le règne de Louis XV* (1902), and J. S. Corbett, *England in the Seven Years' War* (1907), all in the public domain. Days in port or in battle follow them where they are given. Courses and days between them are estimated, as are the places within a squadron. Only the squadrons that the sources describe are shown, not every ship of the two navies.
+- **Another war.** Give a campaign in `data/campaigns` the line `squadrons`, a time for each place and a line `ships` after each route, as `scripts/campaigns.py` describes. After that script has run, one entry with a `name` in [voyages.js](../src/voyages.js) adds it to the choice.
+
 ## French Revolution
 
 **1789–1799 · French Revolution** appears by itself when you choose that region. It shows France and its neighbours at ten dates from early 1789 to March 1799 and follows the visible years: the provinces of the old kingdom, from 1791 the departments, then the lands France took, occupied or turned into sister republics. **Great Fear 1789** colours 497 places by the days on which the panic of that summer reached them. Close up, the [plan of Paris](history-of-the-world.md#city-plans) shows the city inside the Wall of the Farmers-General, with the Bastille, the Temple, the Tuileries and the Manège, which are gone today.

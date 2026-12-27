@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X} from 'lucide'
+import {createElement,ArrowLeft,ArrowUpRight,Camera,Globe,Landmark,LayoutGrid,Map as MapIcon,Maximize,Minimize,Minus,Moon,Plus,Scissors,Sun,Sunrise,Sunset,Tag,X,Pause,Hammer} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {musicButton} from './musicSwitch.js'
@@ -118,7 +118,7 @@ export function createCastles(leave){
     order.setAttribute('aria-label',t('Order','Sortierung'));order.replaceChildren(...Object.entries(orders).map(([id,name])=>new Option(of(name),id)));order.value=chosen
     chips.setAttribute('aria-label',t('Country','Land'))
     chips.replaceChildren(...[['','All','Alle'],...lands.map(l=>[l[0],...l])].map(([id,...name])=>{const b=button('',()=>{land=id;filter()},of(name));b.dataset.land=id;return b}))
-    q('.shipLead').textContent=t('Castles and palaces, rebuilt from official surveys and measured plans, with walls, roofs, gardens and the land around them. Choose one to walk around it. Krak, Bodiam and Conwy can also be seen in their building stages and cut open.','Burgen und Schlösser, nachgebaut nach amtlichen Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Wählen Sie eines, um es zu umrunden. Krak, Bodiam und Conwy lassen sich auch in ihren Bauphasen ansehen und aufschneiden.')
+    q('.shipLead').textContent=t('Castles and palaces, rebuilt from official surveys and measured plans, with walls, roofs, gardens and the land around them. Choose one to walk around it. Heidelberg, Krak, Bodiam and Conwy can also be seen in their building stages, the last three cut open too.','Burgen und Schlösser, nachgebaut nach amtlichen Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Wählen Sie eines, um es zu umrunden. Heidelberg, Krak, Bodiam und Conwy lassen sich auch in ihren Bauphasen ansehen, die letzten drei auch aufgeschnitten.')
     q('.shipMore').textContent=t('Show more castles','Weitere Burgen zeigen')
     filter()
   }
@@ -161,10 +161,22 @@ export function createCastles(leave){
     range.oninput=()=>{cut=[...cut.slice(0,2),+range.value,cut[3]];stage?.setCut([cut[1],cut[2]])}
     cuts.replaceChildren(...castle.cuts.map(c=>{const b=button('',()=>setCut(c),of(c[0]));b.setAttribute('aria-pressed',String(c[0]===cut[0]));return b}),range)
   }
+  /** Lets the castle rise stage by stage, from the first one again if the last is shown. */
+  let rising=0
+  const halt=()=>{clearTimeout(rising);rising=0}
+  function rebuild(){
+    if(rising){halt();drawTimes();return}
+    const all=castle.stages.map(s=>s[0]),next=()=>{const i=all.indexOf(year)+1;rising=0;if(i<all.length-1)rising=setTimeout(next,4000);setYear(all[i])}
+    if(year!==all.at(-1)){next();return}
+    leaving();rising=setTimeout(next,4000);setYear(all[0])
+  }
   function drawTimes(){
     times.hidden=castle.stages.length<2
     times.setAttribute('aria-label',t('Building stages','Bauphasen'))
-    times.replaceChildren(...castle.stages.map(([y,name])=>{const b=button('',()=>{leaving();setYear(y)},make('b','',String(y)),make('span','',of(name)));b.setAttribute('aria-pressed',String(y===year));return b}))
+    const held=times.contains(document.activeElement)&&document.activeElement.matches('.castleRise'),rise=button('castleRise',rebuild,icon(rising?Pause:Hammer),make('span','',rising?t('Pause','Anhalten'):t('Rebuild','Aufbauen')))
+    rise.title=rising?t('Pause','Anhalten'):t('Show how the castle was built, stage by stage','Zeigen, wie die Burg entstand, Phase für Phase')
+    times.replaceChildren(rise,...castle.stages.map(([y,name])=>{const b=button('',()=>{halt();leaving();setYear(y)},make('b','',String(y)),make('span','',of(name)));b.setAttribute('aria-pressed',String(y===year));return b}))
+    if(held)rise.focus({preventScroll:true})
     const on=times.querySelector('[aria-pressed=true]')
     if(on&&times.scrollWidth>times.clientWidth)times.scrollLeft=on.offsetLeft-(times.clientWidth-on.offsetWidth)/2
   }
@@ -221,11 +233,11 @@ export function createCastles(leave){
   function visit(sight){
     shown()
     if(cut)setCut(null,false)
-    if(sight?.[5]&&sight[5]!==year)setYear(sight[5])
+    if(sight?.[5]&&sight[5]!==year){halt();setYear(sight[5])}
     stage?.setSun(sight?.[6])
     stage?.look(sight?sight.slice(1,5):castle.home)
   }
-  function clear(){stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
+  function clear(){halt();stage?.dispose();stage=null;labels=[];lights.hidden=true;names.replaceChildren();told.hidden=true}
   async function show(next,at){
     const mine=++asked
     if(entry!==next){clear();castle=null;cut=null}

@@ -43,7 +43,7 @@ export const info=()=>({
   })})),
   maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
   closeUps:entries.flatMap(m=>m.closeUps||[]),
-  voyages:voyages.map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label})),
+  voyages:voyages.filter(v=>v.words).map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label})),
   faiths:Object.entries(faithNames).map(([kind,name])=>({kind:Number(kind),name,tone:tints[kind]}))
 })
 

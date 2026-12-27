@@ -51,7 +51,7 @@ def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napole
         if kind=='work':fit(picture,*large[:2]).save(f'{out}/large/{name}.avif',quality=large[2],speed=5)
         return name,[*hung.size,info['title'],plain(meta.get('Artist',{}).get('value','')),licence],f'{picture.size}'
     with ThreadPoolExecutor(3) as pool:
-        for name,entry,note in pool.map(one,[r for r in all_rows if not chosen or r[1] in chosen]):
+        for name,entry,note in pool.map(one,[r for r in all_rows if r[0] in WIDTH and (not chosen or r[1] in chosen)]):
             if entry:done[name]=entry
             print(name,note,entry[2:] if entry else '!!!')
     names={r[1] for r in all_rows}

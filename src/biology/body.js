@@ -1,19 +1,19 @@
 import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {fetch} from '../files.js'
-import {layers,parts} from './anatomy.js'
+import {closed,layers,parts} from './anatomy.js'
 import {space} from './space.js'
 import {grain,tissue} from './tissue.js'
 import {change as reshape} from './woman.js'
 
 // The measured body in layers. scripts/anatomy.mjs writes the files.
 export const tint={aorta:'#c8322b',arteries:'#c8322b',coronary:'#e0503f',lungveins:'#cf4238',cava:'#3f63a8',veins:'#3f63a8',lungarteries:'#4a6fb5',heart:'#a83a34',
-  lungs:'#d99a93',airway:'#e3d3bf',larynx:'#e3d3bf',oesophagus:'#c98472',stomach:'#cf8a72',liver:'#87382c',gallbladder:'#5f8a4a',pancreas:'#dcb06f',smallbowel:'#dc9d86',colon:'#c4826c',spleen:'#7a3344',kidneys:'#93412f',adrenals:'#dba851',bladder:'#dcb48a',thymus:'#d9b7a3',womb:'#d0697c',ovaries:'#ecd2b2',vagina:'#d98a86',clitoris:'#c9607a',testicles:'#ead8c8',ducts:'#8aa6cf',vesicles:'#e3b56c',prostate:'#c9805e',penis:'#cf8f86',eyes:'#f1ece4',ears:'#d9a78a',
+  lungs:'#d99a93',airway:'#e3d3bf',larynx:'#e3d3bf',oesophagus:'#c98472',stomach:'#cf8a72',liver:'#87382c',gallbladder:'#5f8a4a',pancreas:'#dcb06f',smallbowel:'#dc9d86',colon:'#c4826c',spleen:'#7a3344',kidneys:'#93412f',adrenals:'#dba851',bladder:'#dcb48a',thymus:'#d9b7a3',womb:'#d0697c',ovaries:'#ecd2b2',vagina:'#d98a86',clitoris:'#c9607a',testicles:'#ead8c8',ducts:'#8aa6cf',vesicles:'#e3b56c',prostate:'#c9805e',penis:'#cf8f86',eyes:'#f1ece4',ears:'#d9a78a',hair:'#3b281c',longhair:'#5a3a22',
   frontal:'#d99a8f',parietal:'#d8b27c',temporal:'#9fb489',occipital:'#8aa9c6',insula:'#b592b8',callosum:'#eee3d0',hippocampus:'#d97f5c',ganglia:'#a88fc4',thalamus:'#cf9a45',ventricles:'#7fb9d6',cerebellum:'#c78793',stem:'#d9bf9a',opticnerve:'#ecd27a',
   discs:'#b9cdd4',ribgristle:'#c3d3d6',nosegristle:'#c3d3d6',teeth:'#fbf8ef',achilles:'#e6dccb',iliotibial:'#d9c3b2',scalp:'#c98f80',diaphragm:'#b3574a'}
 // Tendons, teeth, cartilage and glass-like parts stay smooth.
 const smooth=new Set(['teeth','eyes','achilles','iliotibial','discs','ribgristle','nosegristle','ventricles','callosum']),net={heart:.55,stomach:.3,smallbowel:.45,colon:.3,bladder:.3,lungs:.25,womb:.35,penis:.3,frontal:.35,parietal:.35,temporal:.35,occipital:.35,insula:.35,cerebellum:.2,eyes:.2}
-export const look=(layer,id)=>smooth.has(id)?{kind:'organ',size:.003,deep:.25}:layer==='muscles'?{kind:'fibre',size:.0011}:layer==='bones'?{kind:'bone',size:.0016}:layer==='skin'?{kind:'skin',size:.0009}:{kind:'organ',size:id==='lungs'||id==='liver'?.0016:.0011,vessels:net[id]||0}
+export const look=(layer,id)=>/hair$/.test(id)?{kind:'hair',size:.0016}:smooth.has(id)?{kind:'organ',size:.003,deep:.25}:layer==='muscles'?{kind:'fibre',size:.0011}:layer==='bones'?{kind:'bone',size:.0016}:layer==='skin'?{kind:'skin',size:.0009}:{kind:'organ',size:id==='lungs'||id==='liver'?.0016:.0011,vessels:net[id]||0}
 let table
 const files=new Map
 async function layer(id){
@@ -44,8 +44,8 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
   function dress(){
     const deep=on.size>1,home=meshes.get(chosen)?.userData.layer
     for(const [id,m] of meshes){
-      const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
-      m.visible=on.has(own)&&(!only||only.includes(id))
+      const {layer:own}=m.userData,mine=id===chosen||id==='coronary'&&chosen==='heart',skin=own==='skin',ghost=closed[id]||skin&&closed[chosen]?false:skin?deep||chosen&&!mine:chosen&&!mine&&!(own===home&&(own==='female'||own==='male')) // These organs are understood together.
+      m.visible=on.has(own)&&(!only||only.includes(id))&&(!closed[id]||!deep&&closed[id]===(goal?'woman':'man'))
       const material=m.material
       const glass=skin&&ghost||!!ghost
       if(material.userData.glass!==glass){
@@ -113,7 +113,7 @@ export function bodyStage(host,{label,rests,change,still,only}={}){
     const next=+(name==='woman');if(next===goal)return
     goal=next;pivot.clear();if(s.calm)form=goal
     for(const m of meshes.values())if(goal||m.morphTargetInfluences)bend(m)
-    s.each(move);s.request()
+    dress();s.each(move)
   }
   return {show,shape,layers:on,canvas:s.canvas,free:s.free,paint:s.paint,
     async choose(id,fly=true){

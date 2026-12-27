@@ -7,6 +7,7 @@ export const kinds={
   fibre:['float coat(vec3 p){vec3 g=normalize(vGrain+1e-5);float l=dot(p,g);vec3 q=p-g*l+n3(p*.12)*1.2;return n3(q*.5+g*l*.025)*.45+n3(q*1.25+g*l*.05)*.35+n3(q*3.+g*l*.1)*.2;}','.7+.5',.95],
   // Soft organs: fine grain, and a net of thin vessels.
   organ:['float coat(vec3 p){return n3(p*.22)*.4+n3(p*.9)*.3+n3(p*3.1)*.3;}','.8+.36',.5],
+  hair:['float coat(vec3 p){float w=n3(p*.05)*3.;return n3(p*vec3(1.,.035,1.)+w)*.6+n3(p*vec3(3.1,.06,3.1)+w)*.4;}','.45+1.1',1.5],
   bone:['float coat(vec3 p){return n3(p*.16)*.5+n3(p*1.1)*.2+smoothstep(.2,.42,n3(p*4.2))*.3;}','.76+.3',.55],
   skin:['float coat(vec3 p){return n3(p*.3)*.35+(1.-abs(n3(p*2.6)-.5)*2.)*.65;}','.88+.2',.3]
 }
