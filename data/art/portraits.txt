@@ -10,3 +10,13 @@ skip trogus
 skip curtius
 skip berossus
 skip arrian
+use gruson Hermann Gruson (1821-1895).jpg
+use otto Fotoportraet-des-nicolaus-august-otto-1832-1891-8489.jpg
+use helmholtz Hermann von Helmholtz photographed in 1884.jpg
+use berliner Emile Berliner LCCN2014717588.tif
+use kessler Emil Kessler - LABW - Generallandesarchiv Karlsruhe S Thomas Kellner K 48, 12.jpg
+use rathenau Dr. Emil Rathenau.jpg
+use duisberg C. Duisberg ca1884.jpg
+use carlbosch 1908 Carl Bosch (1874-1940).jpg
+use schott Friedrich Otto Schott.jpg
+use wernersiemens Werner-von-Siemens (cropped).png

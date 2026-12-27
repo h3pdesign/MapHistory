@@ -2,7 +2,7 @@
 # their inventors. Built by scripts/plates.py. One drawing in a block of lines:
 #
 # = year|title of the event|name of the picture|o original, r redrawn after the original
-# file  US patent and page of its scan at Google Patents, or a file on Wikimedia Commons, or data/plates/<name>.svg
+# file  US patent and page of its scan, or a file on Wikimedia Commons, or data/plates/<name>.svg
 # cut   left,top,right,bottom in percent of the page, then a turn clockwise in degrees, and left,top,right,bottom of parts to
 #       blank out such as signatures, all separated by semicolons. May be missing.
 # en, de        caption

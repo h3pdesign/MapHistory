@@ -745,7 +745,7 @@ def lines_of(pattern):
                 year,name,*rest=line.split('|')
                 yield number[int(year),name],rest
 extra={i:[0,[]] for i,r in enumerate(events) if '9' in r[2]}
-for i,(patent,year) in lines_of('invention-patents.txt'):extra[i][0]=[int(patent),int(year)]
+for i,(patent,year,*_) in lines_of('invention-patents.txt'):extra[i][0]=[int(patent),int(year)]
 for i,(name,) in lines_of('invention-drawings*.txt'):extra[i][0]=extra[i][0] or name
 assert all(drawing for drawing,_ in extra.values()),[events[i][:1]+events[i][9:10] for i,(drawing,_) in extra.items() if not drawing]
 for i,(year,name,en,de) in (*lines_of('invention-links*.txt'),*lines_of('saga-links.txt')):
