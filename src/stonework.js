@@ -70,3 +70,8 @@ export function smooth(m,from){
   for(let i=from;i<m.count;i++){const k=key(i),s=sums.get(k)||[0,0,0];for(let j=0;j<3;j++)s[j]+=m.normal[i*4+j];sums.set(k,s)}
   for(let i=from;i<m.count;i++){const s=sums.get(key(i)),l=Math.hypot(...s)||1;for(let j=0;j<3;j++)m.normal[i*4+j]=Math.round(s[j]/l*127)}
 }
+// Frames along a line of points, seen from the side to which the wall looks: its left end first. Each piece becomes whole bays.
+export function pieces(f,points){
+  return points.slice(1).map(([a1,b1],i)=>{const [a0,b0]=points[i],t=Math.atan2(b1-b0,a1-a0);return {g:turned(move(f,(a0+a1)/2,(b0+b1)/2),t),l:Math.hypot(a1-a0,b1-b0)}})
+}
+export const arc=(a,b,r,t0,t1,n)=>range(n+1,i=>{const t=(t0+(t1-t0)*i/n)*Math.PI/180;return [a+r*Math.cos(t),b+r*Math.sin(t)]})

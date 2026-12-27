@@ -1,4 +1,5 @@
 import {forumModels} from './romanForum.js'
+import {foraModels} from './romanFora.js'
 import {roman,romanHouse} from './romanHouses.js'
 
 // The 3D view of ancient Rome. Outlines, names and years come from the plan (data/plans/rome.txt); this file adds what
@@ -8,7 +9,7 @@ import {roman,romanHouse} from './romanHouses.js'
 //           The last entry goes to the model: `front`, the direction of its main side clockwise from north, and
 //           `stages`, [until, height] of earlier buildings on the place. `base` is the level it stands on: the valley of the
 //           Forum was flat, which the ground with its 20 metre steps does not know.
-//   models are drawn in src/cityModel.js, those of the Forum in src/romanForum.js
+//   models are drawn in src/cityModel.js, those of the Forum in src/romanForum.js, of the imperial forums in src/romanFora.js
 const PA='Platner & Ashby 1929',platner=page=>[PA,`https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/${page}.html`],known={
   colosseum:[PA,'http://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Amphitheatrum_Flavium.html'],
   pantheon:[PA,'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pantheon.html'],
@@ -35,24 +36,25 @@ export const rome3d={
   hour:16.5,windows:.16,
   // Lanes of earth, later paved with dark stone.
   soil:year=>year<-174?'#bda880':year<-20?'#b5a586':'#aca08a',
-  gates:/^Porta/,shapes:forumModels,house:romanHouse,person:roman,
+  gates:/^Porta/,shapes:{...forumModels,...foraModels},house:romanHouse,person:roman,
   // What the info panel says, before the sources.
   about:[`<h2>What is known, what is rebuilt</h2>
-    <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one. The monuments on the barrier of the Circus Maximus are known from texts and pictures; where each stood is a guess. In the Forum, the basilicas, arcades, columns and steps follow the measures of the excavated remains; early temples there are simpler guesses, and the colours of roofs and the figures in the gables are guesses too. Elsewhere a building that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
+    <p><b>Monuments</b> stand on the outlines and years of the city plan. Columns, windows, mouldings, roofs and statues follow what was usual for such a building, not a survey of each one. The monuments on the barrier of the Circus Maximus are known from texts and pictures; where each stood is a guess. In the Forum and the imperial forums, the basilicas, arcades, columns and steps follow the measures of the excavated remains; early temples there are simpler guesses, and the colours of roofs, upper storeys and the figures in the gables are guesses too. Whether the Temple of the Deified Trajan stood behind his column is disputed. Elsewhere a building that was rebuilt often has its later form from its first year on. A card names the source of a height; heights without one are estimates from similar buildings.</p>
     <p><b>Houses, trees and fields are invented.</b> They only show how densely the city was built. Their kinds follow Ostia, Pompeii and lists of the fourth century, which count 1,790 private houses and over 46,000 blocks: blocks of flats with shops around a yard, houses with a hall and a garden, and workshops. Walls of clay between timber give way to brick after the fire of 64. People in the streets, awnings and the wear on walls and ground are invented too. Ancient texts speak of height limits of 70 and later 60 Roman feet for blocks of flats, about 21 and 18 metres. That fewer houses stand after 410 stands for the shrinking city.</p>
     <p><b>Ground:</b> today’s surface without its buildings, lowered in the valleys towards the ancient level. Only the Forum Boarium, about 9 metres above the sea, has a published height here. Elsewhere the ground can be several metres off.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
-    <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Die Denkmäler auf der Mittelschranke des Circus Maximus sind aus Texten und Bildern bekannt, ihre genauen Plätze sind geschätzt. Auf dem Forum folgen Basiliken, Bögen, Säulen und Stufen den Maßen der ausgegrabenen Reste; die frühen Tempel dort sind einfachere Vermutungen, ebenso die Farben der Dächer und die Figuren in den Giebeln. Anderswo haben umgebaute Bauwerke oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
+    <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Säulen, Fenster, Gesimse, Dächer und Statuen folgen dem, was bei solchen Bauten üblich war, nicht einer Aufnahme jedes einzelnen. Die Denkmäler auf der Mittelschranke des Circus Maximus sind aus Texten und Bildern bekannt, ihre genauen Plätze sind geschätzt. Auf dem Forum und den Kaiserforen folgen Basiliken, Bögen, Säulen und Stufen den Maßen der ausgegrabenen Reste; die frühen Tempel dort sind einfachere Vermutungen, ebenso die Farben der Dächer, die oberen Geschosse und die Figuren in den Giebeln. Ob der Tempel des Divus Traianus hinter seiner Säule stand, ist umstritten. Anderswo haben umgebaute Bauwerke oft schon ab dem ersten Jahr ihre spätere Form. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
     <p><b>Häuser, Bäume und Felder sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Ihre Arten folgen Ostia, Pompeji und Listen des vierten Jahrhunderts, die 1.790 Privathäuser und über 46.000 Wohnblöcke zählen: Mietshäuser mit Läden um einen Hof, Häuser mit Atrium und Garten und Werkstätten. Lehm zwischen Holzbalken weicht nach dem Brand von 64 dem Ziegel. Auch Menschen auf den Straßen, Markisen und die Spuren des Alters an Wänden und Boden sind erfunden. Antike Texte nennen Höchstmaße von 70, später 60 römischen Fuß für Mietshäuser, etwa 21 und 18 Meter. Dass nach 410 weniger Häuser stehen, steht für die schrumpfende Stadt.</p>
     <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude, in den Tälern auf die antike Höhe zu abgesenkt. Nur das Forum Boarium hat hier eine veröffentlichte Höhe, etwa 9 Meter über dem Meer. Anderswo kann der Boden um mehrere Meter abweichen.</p>`],
   // Name, longitude, latitude, distance and direction of the look in degrees, first year, and how low the look is.
   sights:[
     [['Whole city','Ganze Stadt'],12.4875,41.8925,4300,20],
     [['Forum','Forum'],12.4854,41.8922,210,150,,1.15],
+    [['House of the Vestals','Haus der Vestalinnen'],12.48676,41.89142,140,200,64],
     [['Capitol','Kapitol'],12.4822,41.8926,420,60],
     [['Palatine','Palatin'],12.4866,41.8888,560,20,-191],
     [['Circus Maximus','Circus Maximus'],12.4857,41.8861,820,-20,-600],
-    [['Imperial forums','Kaiserforen'],12.4857,41.8944,520,35,-46],
+    [['Imperial forums','Kaiserforen'],12.4859,41.8941,440,50,-46,1.05],
     [['Colosseum','Kolosseum'],12.4922,41.8902,520,-30,80],
     [['Campus Martius','Marsfeld'],12.4765,41.8975,1250,25,-55],
     [['Pantheon','Pantheon'],12.4768,41.8987,330,150,126],
@@ -89,6 +91,10 @@ export const rome3d={
     'Temple of Saturn':['saturn',25,,{front:35,stages:[[-42,17]],base:16}],'Temple of Concord':['concord',28,,{front:123,stages:[[10,18]],base:18}],'Temple of Vespasian':['vespasian',28,,{front:123,base:20}],
     'Temple of Castor':['castor',30,,{front:24,stages:[[-117,17],[6,20]],base:14}],'Temple of the Deified Caesar':['caesar',22,,{front:302,base:14}],'Temple of Antoninus and Faustina':['faustina',30,,{front:212,base:15}],
     'Temple of Vesta':['vesta',15,,{stages:[[-240,8]],base:14.6}],'Arch of Septimius Severus':['severus',23,platner('Arcus_Septimii_Severi'),{base:14.6}],
+    // The forums of the emperors.
+    'Forum of Caesar':['caesarForum',12,,{people:true,base:15}],'Temple of Venus Genetrix':['venus',26,,{base:15}],
+    'Forum of Augustus':['augustusForum',33,platner('Forum_Augustum'),{people:true,base:15.8}],'Forum of Nerva':['nervaForum',15,,{people:true,base:15.8}],
+    'Temple of Peace':['peace',26,,{people:true,base:15.8}],'Forum of Trajan':['trajanForum',20,,{people:true,base:17}],
     'Colosseum':['arena',48.5,known.colosseum],
     'Ludus Magnus':['court',14],
     'Amphitheatrum Castrense':['arena',22],
@@ -98,20 +104,20 @@ export const rome3d={
     'Circus Flaminius':['paving',0],'Naumachia of Augustus':['basin',3],
     'Pantheon of Agrippa':['temple',20],'Pantheon':['pantheon',43.2,known.pantheon],
     'Curia Iulia':['curia',26,,{base:14.4}],'Tabularium':['arcade',24],
-    'Basilica Porcia':['basilica',14],'Basilica Ulpia':['basilica',36],
+    'Basilica Porcia':['basilica',14],'Basilica Ulpia':['ulpia',36,,{base:17}],'Bibliotheca Ulpia':['libraries',20,,{base:17}],
     'Basilica of Maxentius':['vaults',35,known.maxentius],'Basilica of Neptune':['basilica',22],
-    'Temple of Jupiter Optimus Maximus':['temple',34],'Temple of Venus and Roma':['temple',32],'Temple of Mars Ultor':['temple',30],
-    'Temple of Serapis':['temple',36],'Temple of the Deified Trajan':['temple',34],'Temple of the Deified Hadrian':['temple',24],
+    'Temple of Jupiter Optimus Maximus':['temple',34],'Temple of Venus and Roma':['temple',32],'Temple of Mars Ultor':['mars',30,,{base:15.8}],
+    'Temple of Serapis':['temple',36],'Temple of the Deified Trajan':['divusTraianus',34,,{base:17}],'Temple of the Deified Hadrian':['temple',24],
     'Temple of the Deified Claudius':['temple',26],
     'Temple of Hercules Victor':['round',14],
     'Temple of Romulus':['round',16],'Temple of the Sun':['round',22],
-    'Four Republican temples':['temple',13],'Temple of Minerva':['temple',20],
+    'Four Republican temples':['temple',13],'Temple of Minerva':['minerva',20,,{base:15.8}],
     'Three temples of the Forum Holitorium':['temple',12],'Temples of Fortuna and Mater Matuta':['temple',12],
     'Temple of Elagabalus':['precinct',22],'Temple of Matidia':['precinct',18],
     'Temple of Isis':['hall',16],'Syrian sanctuary':['hall',8],'Underground basilica':['none',0],
-    'House of the Vestals':['court',12,,{base:15.4}],'Horrea Agrippiana':['court',14],'Horrea Vespasiani':['court',14],
-    "Trajan's Column":['column',38,known.trajan],'Column of Marcus Aurelius':['column',42,known.marcus],'Column of Antoninus Pius':['column',20],
-    "Trajan's Markets":['arcade',30],'Athenaeum of Hadrian':['vault',18],
+    'House of the Vestals (early)':['vestalsEarly',7,,{base:15.4}],'House of the Vestals':['vestals',16,,{stages:[[140,10]],base:15.4}],'Horrea Agrippiana':['court',14],'Horrea Vespasiani':['court',14],
+    "Trajan's Column":['column',38,known.trajan,{base:17}],'Column of Marcus Aurelius':['column',42,known.marcus],'Column of Antoninus Pius':['column',20],
+    "Trajan's Markets":['markets',30,,{base:17}],'Athenaeum of Hadrian':['vault',18],
     'Arch of Constantine':['arch3',21,known.constantine],'Arch of Titus':['arch',15],'Arch of Augustus':['arch3',15,,{base:14}],
     'Arch of Titus in the Circus':['arch3',16],'Arch of Janus':['arch',16],'Arch of the Argentarii':['arch',6.5],'Arch of Claudius':['arch',18],'Arcus Novus of Diocletian':['arch',18],'So-called Arch of Drusus':['arch',10],
     'Porta Esquilina (Arch of Gallienus)':['arch',8.8,known.gallienus],'Porta Caelimontana (Arch of Dolabella)':['arch',7],'Porta Praenestina (Porta Maggiore)':['arch3',24],
@@ -135,7 +141,7 @@ export const rome3d={
     'Excubitorium of the fire brigade':['hall',12],'Market of Livia':['court',10]
   },
   sources:[
-    ['Platner & Ashby 1929','https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Romanum.html'],['Parco archeologico del Colosseo','https://colosseo.it/en/?p=39230'],['Ostia-antica.org','https://www.ostia-antica.org/'],
+    ['Platner & Ashby 1929','https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Romanum.html'],['Turismo Roma','https://www.turismoroma.it/en/places/forum-caesar'],['Stanford Digital Forma Urbis Romae','https://formaurbis.stanford.edu/fragment_15ab.html'],['Parco archeologico del Colosseo','https://colosseo.it/en/?p=39230'],['Ostia-antica.org','https://www.ostia-antica.org/'],
     ['IMPERIUM ROMANUM','https://imperiumromanum.pl/en/?p=71329'],
     ['Copernicus GLO-30','https://registry.opendata.aws/copernicus-dem/'],
     ['Brock, Motta and Terrenato, JRS 111 (2021)','https://doi.org/10.1017/S0075435821000344']
