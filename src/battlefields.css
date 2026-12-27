@@ -1,0 +1,126 @@
+/* The museum of battles. museum.css has the halls and plinths. Here stand the entrance and the page of a battle (.bfBattle). */
+#battlefields{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--surface)}
+#battlefields[open]{display:flex;flex-direction:column}
+#battlefields [hidden]{display:none!important}
+#battlefields>:is(header,nav,.bfTools,.hallPlan){flex:none}
+#battlefields h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#battlefields.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#battlefields section{padding:0;border:0}
+#battlefields .hallHead h2{display:block}
+.bfTools{display:flex;align-items:center;gap:10px;padding:10px 20px;border-bottom:1px solid var(--line)}
+.bfKinds{display:flex;flex:none}
+#battlefields .bfKinds button{white-space:nowrap;height:36px;padding:0 14px;border:1px solid var(--edge);border-radius:0;font-size:13px;font-weight:570}
+#battlefields .bfKinds button+button{border-left:0}
+#battlefields .bfKinds button:first-child{border-radius:9px 0 0 9px}
+#battlefields .bfKinds button:last-child{border-radius:0 9px 9px 0}
+#battlefields .bfKinds [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.bfTools input{flex:0 1 250px;min-width:0;height:36px;padding:0 11px;border:1px solid var(--edge);border-radius:8px;background:var(--surface);font-size:13px}
+.bfTools [role=status]{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bfWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:light-dark(#dcd9d1,#14130f)}
+.bfNone{margin:0;padding:60px 20px;text-align:center;color:var(--muted)}
+
+/* The entrance: four tables on a long ledge before a dark wall. */
+.bfDoor{overflow:clip;color:#f4eee2;background:radial-gradient(ellipse 60% 80% at 50% 62%,#7d5a45,#0000),linear-gradient(#2a1d1b,#4a322a)}
+.bfDoor>div:first-child{max-width:720px;margin:auto;padding:36px 24px 6px;text-align:center}
+#battlefields .bfDoor h2{display:block;height:auto;margin:0 0 12px;font:normal 44px/1.08 var(--serif);letter-spacing:-.9px;color:inherit;text-wrap:balance}
+.bfDoor p{margin:0;font-size:15.5px;line-height:1.6;text-wrap:pretty}
+.bfRow{display:flex;justify-content:center;align-items:end;gap:6px 26px;padding:18px 20px 0;background:linear-gradient(#0000 calc(100% - 46px),#f1eadc 0 calc(100% - 38px),#c9bfa9 0 calc(100% - 34px),#e3dac6 0)}
+#battlefields .bfRow button{flex:0 1 300px;min-width:0;flex-direction:column;justify-content:end;gap:0;height:auto;padding:0;border-radius:2px;color:#2f261c;background:none}
+.bfRow img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 5px #0007);transition:transform .25s}
+@media(hover:hover){.bfRow button:hover img{transform:translateY(-3px)}}
+.bfRow span{display:grid;place-items:center;height:46px;padding-top:9px;font:normal 15px/1.1 var(--serif);text-align:center}
+
+#battlefields .hallFloor{--row:400px;--floorTone:#7b5f45}
+#battlefields .hallFloor .exhibit{padding-inline:calc(14px*var(--stand))}
+.bfWall .hallFloor img.exhibitThing{width:calc(310px*var(--show));height:auto;max-width:calc(100vw - 40px);max-height:none;margin-bottom:5px}
+#battlefields .hallFloor .exhibitLabel{align-self:center;width:calc(324px*var(--show));max-width:calc(100vw - 32px)}
+
+.bfBattle{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);height:100%;background:var(--surface)}
+.bfShow{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse 75% 65% at 50% 45%,color-mix(in oklab,var(--wall),#fff 26%),#0000),linear-gradient(color-mix(in oklab,var(--wall),#000 28%),color-mix(in oklab,var(--wall),#000 55%))}
+.bfStage{position:absolute;inset:0 0 58px;overflow:hidden}
+.bfStage canvas{display:block;width:100%;height:100%;cursor:grab;outline-offset:-3px}
+.bfStage canvas:active{cursor:grabbing}
+.bfWait{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+.bfWait img{width:min(84%,960px);height:auto;max-height:90%;object-fit:contain;opacity:.55;filter:blur(1px)}
+.bfKeys{position:absolute;left:0;right:0;bottom:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;padding:0 14px;color:#fff;pointer-events:none}
+#battlefields .bfKeys button{pointer-events:auto;height:42px;padding:0 14px;gap:8px;border-radius:21px;border:1px solid #ffffff38;background:#0f1a1cd9;color:#f1f4f0;font-size:13px;font-weight:570}
+#battlefields .bfKeys button.icon{width:42px;padding:0}
+#battlefields .bfKeys button:hover:not(:disabled,[aria-pressed=true]){background:#26383be6}
+#battlefields .bfKeys button:disabled{opacity:.4}
+#battlefields .bfKeys [aria-pressed=true]{background:#f3f0e4;color:#2b2119;border-color:#f3f0e4}
+.bfKeys p{display:grid;justify-items:center;align-content:center;box-sizing:border-box;width:min(330px,56vw);height:42px;margin:0;padding:0 14px;border-radius:21px;background:#0f1a1cd9;line-height:1.25}
+.bfKeys p :is(b,small){max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bfKeys b{font-size:13.5px;font-weight:620}
+.bfKeys small{font-size:11.5px;color:#ffffffbd;font-variant-numeric:tabular-nums}
+.bfHidden{position:absolute;bottom:52px;padding:4px 11px;border-radius:12px;background:#0f1a1c8c;font-size:12px}
+.bfHidden:empty{display:none}
+
+.bfTold{overflow:auto;padding:16px 26px 26px}
+.bfWays{display:flex;align-items:center;gap:4px;margin:0 -8px 16px}
+#battlefields .bfHome{height:34px;padding:0 10px 0 5px;gap:8px;font-size:12.5px;font-weight:570;text-align:left}
+.bfHome i{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:2px;background:var(--wall);color:#fff;font:normal 14px/1 var(--serif)}
+#battlefields .bfTold h2{display:block;height:auto;margin:0;font:normal 34px/1.1 var(--serif);letter-spacing:-.6px;overflow-wrap:break-word}
+.bfTold p{margin:12px 0 0;font-size:15px;line-height:1.6;text-wrap:pretty}
+#battlefields .bfTold .bfWhen{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.bfLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#battlefields .bfLink{display:inline-flex;align-items:center;gap:8px;height:38px;box-sizing:border-box;padding:0 13px;border:1px solid var(--edge);border-radius:9px;background:none;color:var(--accent);font-size:13px;font-weight:570;text-decoration:none}
+#battlefields .bfLink:hover{border-color:var(--accent);background:var(--tint)}
+.bfLink svg{width:17px;height:17px}
+#battlefields .bfStory>section{margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+#battlefields .bfStory h3{margin:0;font:normal 21px/1.2 var(--serif);letter-spacing:-.2px}
+#battlefields .bfStory .bfHint{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.bfCourse{margin:10px 0 0;padding:0;list-style:none}
+.bfCourse li{border-left:2px solid var(--line);padding-left:4px}
+.bfCourse li.on{border-color:var(--wall)}
+#battlefields .bfCourse button{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 8px;width:100%;height:auto;min-height:38px;padding:8px 10px;border:0;border-radius:7px;background:none;color:var(--text);font-size:13.5px;line-height:1.35;text-align:left}
+#battlefields .bfCourse button:hover{background:var(--tint)}
+.bfCourse time{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bfCourse b{font-weight:600}
+.bfCourse em{grid-column:2;justify-self:start;padding:1px 8px;border-radius:9px;background:color-mix(in oklab,var(--wall),#000 12%);color:#fff;font-size:11.5px;font-style:normal;font-weight:570}
+#battlefields .bfCourse p{display:none;margin:0;padding:0 12px 12px 10px;font-size:14px;line-height:1.55}
+#battlefields .bfCourse .on p{display:block}
+.bfSides{display:grid;gap:14px;margin-top:12px}
+.bfSide{display:grid;grid-template-columns:13px minmax(0,1fr);gap:3px 9px;font-size:13.5px;line-height:1.45}
+.bfSide i{width:13px;height:13px;margin-top:3px;border-radius:50%}
+.bfSide span{grid-column:2;display:grid;grid-template-columns:64px minmax(0,1fr)}
+.bfSide small{font-size:12px;line-height:1.65;color:var(--muted)}
+.bfArms:empty{display:none}
+.bfArms .bfLink{margin-top:12px}
+.bfArmed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.bfArm{display:grid;gap:5px;color:var(--text);font-size:12px;line-height:1.3;text-decoration:none}
+.bfArm img{display:block;width:100%;height:auto;border-radius:6px;background:light-dark(#eceae3,#2b2a26)}
+.bfArm b{font-weight:560;overflow-wrap:break-word}
+.bfShips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.bfShip{display:grid;align-content:start;gap:2px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:13px;line-height:1.3;text-decoration:none}
+.bfShip:hover{border-color:var(--accent)}
+.bfShip b{font-weight:600}
+.bfShip small{font-size:12px;color:var(--muted)}
+.bfPlan{display:block;margin-top:14px;color:var(--muted);text-decoration:none}
+.bfPlan img{display:block;box-sizing:border-box;width:100%;height:auto;border:10px solid;border-color:#4a382b #2b2019 #1d1510 #3a2b20;box-shadow:0 7px 12px -4px #0008}
+.bfPlan small{display:block;margin-top:9px;font-size:12.5px}
+#battlefields .bfTold .bfSource{margin-top:26px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.bfSource a{color:inherit}
+.bfSource svg{width:11px;height:11px;margin-left:3px}
+#battlefields .bfTold a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media(max-width:800px){
+  .bfTools{flex-wrap:wrap;padding:8px 12px}
+  .bfTools input{flex:1 1 130px}
+  #battlefields .bfKinds button{padding:0 10px}
+  .bfDoor>div:first-child{padding:26px 18px 4px}
+  #battlefields .bfDoor h2{font-size:31px}
+  .bfDoor p{font-size:14.5px}
+  .bfRow{gap:4px 14px;padding-inline:12px}
+  .bfRow button:nth-child(n+3){display:none}
+  #battlefields .hallFloor{--row:316px}
+  .bfWall .hallFloor img.exhibitThing{width:calc(250px*var(--show))}
+  #battlefields .hallFloor .exhibitLabel{width:calc(262px*var(--show))}
+  .bfBattle{display:block;height:auto}
+  .bfShow{height:min(52dvh,400px)}
+  .bfTold{padding:12px 18px 26px}
+  #battlefields .bfTold h2{font-size:29px}
+  .bfKeys{gap:5px;padding:0 8px;flex-wrap:nowrap}
+  .bfKeys p{flex:0 1 auto;min-width:0}
+  #battlefields .bfKeys .bfSheet{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){.bfRow img{transition:none}}

@@ -5,7 +5,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 const rad=Math.PI/180
 /**
  * Shows one of the models of src/artModels.js, which can be turned and looked at from close by. model is {group,box,look:[angle,height,zoom],stops,ready,dispose}
- * in metres on the ground y=0. Only what moves is drawn. free lets the wheel zoom at once, still draws single pictures for scripts/art-model-pictures.mjs.
+ * in metres on the ground y=0, or on floor if it has one. Only what moves is drawn. free lets the wheel zoom at once, still draws single pictures for scripts/art-model-pictures.mjs.
  * tap(ray) is called with the ray through the point that was clicked or tapped without a drag.
  * Gives back {canvas,go(stop),free(on),paint(),dispose}. go() without a stop returns to the first view.
  */
@@ -25,7 +25,7 @@ export function artStage(host,model,{label='',still=false,free=still,tap}={}){
   Object.assign(sun.shadow.camera,{left:-size,right:size,top:size,bottom:-size,near:size,far:size*3.8})
   scene.add(sun,sun.target,new T.HemisphereLight('#e4edf5','#6d5d47',.42))
   // Its shadow lies on the ground. The pictures for the halls leave that out.
-  const ground=new T.Mesh(new T.CircleGeometry(size*1.7,48).rotateX(-Math.PI/2),new T.ShadowMaterial({color:'#0a1016',opacity:.34}));ground.position.y=-size*.0005;ground.receiveShadow=true;if(!still)scene.add(ground)
+  const ground=new T.Mesh(new T.CircleGeometry(size*1.7,48).rotateX(-Math.PI/2),new T.ShadowMaterial({color:'#0a1016',opacity:.34}));ground.position.y=(model.floor||0)-size*.0005;ground.receiveShadow=true;if(!still)scene.add(ground)
   // A softer lamp to the left above the viewer goes along, so that the far sides are not flat in the shade.
   const lamp=new T.DirectionalLight('#f3efe6',1.25);scene.add(lamp,lamp.target)
   // The sun stands still, so its shadows are drawn once.

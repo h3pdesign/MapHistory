@@ -354,3 +354,14 @@ The [1908 plan from J. W. Haweis](https://commons.wikimedia.org/wiki/File:Plan_o
 - **Invented:** single trees and houses, fields, the land beyond the edge of the map, the number and exact dress of the figures. One figure stands for hundreds of men, and troops are drawn far larger than they were. Coats have the colour of the army on the map.
 - **Omaha Beach** has finer land. [scripts/omaha-land.py](../scripts/omaha-land.py) fetches heights measured by laser and an air photo of 1950 to 1965 from IGN (Licence Ouverte), writes `omaha.dem` with a point every 18 m and colours the grey photo for `omaha-ground.webp`. Run it after `battle-land.py` and `dday.py`. Bushes stand where the photo shows hedgerows. The American cemetery, the airstrip of June 1944 and wrecks are painted over. The sea stays at low tide, 300 yards out. Distances of the obstacles follow Omaha Beachhead, the rest of them is estimated.
 - **Speed.** Figures, guns, trees and the ground have finer and lighter forms, chosen by what can be seen. The ground is painted once into a picture. What is out of sight is not drawn, shadows use the lightest form, and the picture rests when nobody touches it. While something moves, the view measures how long its pictures take. A slow device first gets fewer pixels, then no shadows and only light forms, then fewer trees, and at last the historical map (`steps` in `battleTerrain.js`).
+
+## Museum of battles
+
+[The museum of battles](https://h3pdesign.github.io/MapHistory/#battlefields) shows every battle as a model on a table, in 13 halls by period. Turn the table, go through the phases, or lay the old map over the ground. `#battlefields?battle=austerlitz` opens one battle, `?hall=emperor` a hall, `?kind=sea` the sea battles.
+
+The tables are built from the files of the battles, nothing is drawn by hand. `src/battleMuseum/land.js` makes the ground, woods, villages and tin soldiers, `sea.js` the water, coast and ships, `tin.js` the forms, `table.js` what both share. The code is loaded when a battle is opened. The halls show pictures of the tables, `public/battles/tables`.
+
+- **A new battle** needs a place in `src/battleMuseum/halls.js`: the hall takes it by its war or year, and `moments` names the phase that decided it (counted from 0). Without it the phase with the most fighting is shown. Then run `node scripts/battle_stills.mjs <id>` for its picture. A test tells what is missing.
+- **Waterloo** has heights of its own for the table, `public/battles/waterloo.dem`, cut from its terrain by `node scripts/waterloo-grid.mjs`.
+- **Not to scale.** Heights are raised, a few figures stand for each formation, ships stand closer together than they did, and at most 24 of them fit on a table. The page says so.
+- **The turning points** are our choice from the accounts of each battle.

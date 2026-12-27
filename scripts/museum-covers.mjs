@@ -36,6 +36,10 @@ const rooms={
     {animal:'mammoth',view:[30,6,1],x:365,top:812,high:400},
     {body:['muscles'],view:[24,3,1],x:838,top:830,high:690},
     {body:['blood'],only:['heart','coronary','aorta','lungarteries','lungveins','cava'],view:[14,6,1],x:1245,top:812,high:440}]},
+  battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
+    {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
+    {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
+    {image:'battles/tables/austerlitz.webp',x:800,top:800,high:325,wide:720}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
     {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
