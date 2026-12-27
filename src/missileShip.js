@@ -35,7 +35,7 @@ function parts(kit,c,detail){
     if(panes===2)for(let k=1.3;k<h-.6;k+=2.7)pane(k,.34,2.3,.34,k<h-3)
     if(panes===4)for(let k=.2;k<h-1;k+=2.9){
       using({kind:0,colour:[.05,.075,.09]},()=>{for(const s of [1,-1])box(x,y+k+.25,z+s*(w/2-side*k/h+.02),l-ahead-astern-1.2,2,.06);box(x+l/2-ahead*k/h+.02,y+k+.25,z,.06,2,w-2*side-1.4)})
-      steel(()=>{for(const s of [1,-1]){box(x,y+k,z+s*(w/2-side*k/h+.35),l-ahead-astern-1,.2,.9);const m=Math.floor(l/(fine?3.4:8));for(let i=0;i<=m;i++)box(mix(x-l/2+astern+.6,x+l/2-ahead-.6,i/m),y+k,z+s*(w/2-side*k/h+.35),.14,2.7,.8)}},colour)
+      steel(()=>{for(const s of [1,-1]){box(x,y+k,z+s*(w/2-side*k/h+.35),l-ahead-astern-1,.2,.9);const m=Math.floor(l/(fine?l>250?5:3.4:8));for(let i=0;i<=m;i++)box(mix(x-l/2+astern+.6,x+l/2-ahead-.6,i/m),y+k,z+s*(w/2-side*k/h+.35),.14,2.7,.8)}},colour)
       using({kind:6,colour:[.12,.2,.24]},()=>{for(const s of [1,-1])box(x,y+k+.2,z+s*(w/2-side*k/h+.78),l-ahead-astern-1.2,.95,.05)})
     }
     if(panes===3)for(let k=1.2;k<h-.9;k+=2.6)pane(k,.75,1.9,.9)
@@ -178,7 +178,7 @@ craft.missile=(kit,c,detail)=>{
     start('anchor')
     if(!c.boat)for(const s of c.anchors||[1,-1]){const p=.055,y=deck(p)*.72,q=skin(p,y,s);fit.anchor([q[0],q[1],q[2]+s*.25],Math.min(2,L/90))}
     start('capstan')
-    if(!c.boat){const x=X(.09),y=deck(.09);steel(()=>{for(const z of [1.1,-1.1]){fit.turned([x,y,z],[x,y+.9,z],[[0,.55],[.2,.3],[.6,.3],[.8,.5],[1,.42]],14);for(let i=0;i<12;i++)spar([x+.4+i*.55,y+.08,z*(1-i*.02)],[x+.75+i*.55,y+.08,z*(1-i*.02)],.09,.09,5)}},darkTone)}
+    if(!c.boat){const x=X(.09),y=deck(.09);steel(()=>{for(const z of [1.1,-1.1]){fit.turned([x,y,z],[x,y+.9,z],[[0,.55],[.2,.3],[.6,.3],[.8,.5],[1,.42]],14);for(let i=0;i<Math.min(12,L*.12-1);i++)spar([x+.4+i*.55,y+.08,z*(1-i*.02)],[x+.75+i*.55,y+.08,z*(1-i*.02)],.09,.09,5)}},darkTone)}
     start('breakwater')
     for(const [p,w,h=1,sweep=2] of c.breakers||[])steel(()=>{const x=X(p),y=deck(p);for(const s of [1,-1])face([[x+sweep,y,0],[x,y,s*w],[x,y+h*.7,s*w],[x+sweep,y+h,0]],null,[1,0,0]);for(const s of [1,-1])face([[x+sweep,y,0],[x,y,s*w],[x,y+h*.7,s*w],[x+sweep,y+h,0]],null,[-1,0,0])})
     for(const [a,b] of c.wires||[])line([X(a[0]),a[1],a[2]||0],[X(b[0]),b[1],b[2]||0],[.09,.09,.09])

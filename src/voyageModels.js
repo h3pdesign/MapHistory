@@ -280,9 +280,11 @@ function leatherBoat(kit,hull,masts){
 function fittings(kit,hull,{build,masts,funnels,castle,head,id,forms:form,spec}){
   if(form.open)return leatherBoat(kit,hull,masts)
   const {L}=hull,rich=!!spec.ports
-  deckWork(kit,hull,{build,masts,funnels,castle,id,form,spec,head})
+  // Merchant ships had ports painted on their sides, without guns behind them.
+  const {painted}=spec
+  deckWork(kit,hull,{build,masts,funnels,castle,id,form,spec:painted?{...spec,ports:undefined}:spec,head})
   stern(kit,hull,{castle,form,rich,id})
-  if(spec.ports)ports(kit,hull,spec)
+  if(rich)ports(kit,hull,spec,{painted})
   if(head&&L>20&&form.beak!==0&&build!=='carrack')beak(kit,hull,{long:L*(build==='galleon'?.085:.045),figure:/vasa|dutchship|indiaman|halvemaen/.test(id)?'lion':!funnels.length&&'bust',colour:form.figure||'#d6a03a',timber:build==='galleon'?oak:tint('#33261c')})
 }
 // What a vessel has beyond its drawing.

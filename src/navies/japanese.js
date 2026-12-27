@@ -5,6 +5,7 @@ import {enrol} from '../steelShip.js'
 import {ship,wave,before} from './japaneseKit.js'
 import {capital,capitalGuns} from './japaneseCapital.js'
 import {boats} from './japaneseBoats.js'
+import {auxiliaries} from './japaneseAuxiliaries.js'
 import {boatsBelow} from './japaneseSubmarines.js'
 
 const heavy={deck:[[0,7.9]],sheer:wave,clipper:6.2,breakwater:[.066,.085]}
@@ -229,7 +230,24 @@ const chikuma12=ship(144.8,14.2,{paint:before,deck:[[0,7.2],[.24,4.8],[.8,6.6]],
   k.clutter(d,5.6,58,62,70,84,97);k.clutter(k.top(130),2.4,129,132)
 })
 
-export const japanese={nachi,atago,maya,mikuma,mogami43,tone42,furutaka,aoba,kuma,natori,sendai,kitakami,tenryu,yubari,agano2,oyodo,katori,chikuma12}
+// The Tone of 1910 and the small cruisers Yodo and Mogami of 1908
+const tone10=ship(113.8,14.4,{paint:before,deck:[[0,7],[.22,4.7],[.8,6.4]],sheer:[[0,1],[.08,.3],[.2,0],[1,0]],clipper:2.6,form:{fore:.34,aft:.7,stern:.5}},k=>{
+  const d=4.7;k.gun(14,0,k.top(14),0,'j15o');k.gun(97.5,0,k.top(97.5),180,'j15o');for(const [x,dir] of [[31,60],[43,80],[56,90],[69,100],[81,120]])k.gun(x,5.8,d,dir,'j12k')
+  k.house(7,2.3,18.5,25,3,{nose:.9});k.house(9.3,2.2,19.4,24,2.5,{nose:.9,how:'glass'});k.stage(11.5,18.6,25,3.2,{nose:.8});k.drum(20.5,0,11.5,1.2,.35)
+  k.tripod(28,d,18,35,{spread:0,back:3,yards:[[23,4.2],[29,2.4]],stages:[[17,1.1]]});k.tripod(78,d,17,33,{spread:0,back:3,yards:[[23,3.6],[28,2]],stages:[[16,1]]})
+  k.house(d,2.1,34,73,3.4,{nose:.4,tail:1});for(const x of [38,49.5,61])k.funnel(x,3.6,3,18,{rake:.6,base:6.8});k.house(d,2.2,84,91,2.6,{nose:.5});k.stage(6.9,83.4,91.6,3.4,{nose:.5});k.lamp(88,0,9.6,6.9);k.lamp(24,2.8,9.3)
+  for(const x of [37,50,62,75])k.davits(x,6.3,d+1.7,7.2);for(const [x,dir] of [[26,70],[88,110]])k.gun(x,5.6,d,dir,'j8t');for(const x of [44,55.5])for(const z of [2.4,-2.4]){k.drum(x,z,6.8,1.5,.42);k.drum(x-.35,z,8.2,.8,.58,'dark')}
+  k.clutter(d,5.4,40,47,65,72,80);k.clutter(k.top(103),2.2,102,105)
+})
+const dispatch=({L,B,clipper,funnels})=>ship(L,B,{paint:before,deck:[[0,4.9],[.24,2.9],[.84,3.5]],sheer:[[0,1],[.08,.3],[.2,0],[1,0]],clipper,form:{fore:.34,aft:.7,stern:.5}},k=>{
+  const d=2.9;k.gun(L*.13,0,k.top(L*.13),0,'j12k');k.gun(L*.88,0,k.top(L*.88),180,'j12k');for(const [f,dir] of [[.3,70],[.72,110]])k.gun(L*f,3.7,d,dir,'j8t')
+  k.house(4.9,2.1,L*.17,L*.225,1.9,{nose:.8,how:'glass'});k.stage(7,L*.165,L*.23,2.6,{nose:.8});k.lamp(L*.2,0,8.4,7);k.tripod(L*.255,d,13,27,{spread:0,back:2,r:.2,yards:[[19,3]]});if(clipper>1)k.tripod(L*.74,d,12,24,{spread:0,back:2,r:.2,yards:[[17,2.4]]})
+  k.house(d,1.7,L*.32,L*.66,2.2,{nose:.4,tail:1});for(const f of funnels)k.funnel(L*f,2.6,2.1,12.4,{rake:.6,base:d+1.7});k.house(d,2,L*.77,L*.82,1.7,{nose:.5});k.tubes(L*.695,0,2)
+  for(const f of [.36,.48,.6])k.davits(L*f,4,d+1.3,6);k.clutter(d,3.4,L*.34,L*.45,L*.55,L*.66)
+})
+const yodo08=dispatch({L:93,B:9.8,clipper:2.2,funnels:[.41,.55]}),mogami08=dispatch({L:96,B:9.6,clipper:.4,funnels:[.38,.48,.58]})
+
+export const japanese={tone10,yodo08,mogami08,nachi,atago,maya,mikuma,mogami43,tone42,furutaka,aoba,kuma,natori,sendai,kitakami,tenryu,yubari,agano2,oyodo,katori,chikuma12}
 // Length, breadth and height of a mounting, barrels, how far they reach, their radius, how far it trains
-Object.assign(japanese,capital,boatsBelow,Object.fromEntries(Object.entries(boats).map(([name,[c]])=>[name,c])))
+Object.assign(japanese,capital,auxiliaries,boatsBelow,Object.fromEntries(Object.entries(boats).map(([name,[c]])=>[name,c])))
 enrol(japanese,{...capitalGuns,a25t:[1.5,1.7,1.5,3,1.7,.045,85],a25d:[1.3,1.4,1.4,2,1.7,.045,85],a25s:[.8,.8,1.3,1,1.6,.045,150],a13:[.8,.9,1.2,2,1.2,.035,100],j155:[8.6,7.4,3,3,8.2,.2,140],j10t:[4.4,3.6,2.6,2,4.6,.13,150],j15o:[2.6,2.8,2.2,1,5.6,.17,130],j14t:[5.2,4.6,2.5,2,5.4,.17,145],j8t:[1.5,1.7,1.7,1,2.6,.1,150],j8d:[2.4,2.5,2,2,3.8,.09,120],j12:[2.2,2.4,1.9,1,4.4,.15,120],j12k:[2.6,2.7,2.3,1,4.2,.15,140],j5s:[4,3,2.7,1,3.9,.16,150]},Object.keys(japanese))

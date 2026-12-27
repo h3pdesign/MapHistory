@@ -58,7 +58,7 @@ export function hullOf(ship){
     for(let x=step/2;x<L;x+=step){
       plane+=2*waterHalf(x)*step
       let a=0
-      for(let z=h/2;z<water;z+=h)a+=2*half(x,z)*h
+      for(let z=h/2;z<water;z+=h){const w=2*half(x,z);a+=w*h;beam=Math.max(beam,w)}
       volume+=a*step;mid=Math.max(mid,a);beam=Math.max(beam,2*waterHalf(x),2*deckHalf(x))
     }
     return {length:Math.max(...outline.map(p=>p[0]))-Math.min(...outline.map(p=>p[0])),waterline:to-from,beam,plane,volume,mass:volume*1.025,block:volume/((to-from)*beam*water),midship:mid/(beam*water)}

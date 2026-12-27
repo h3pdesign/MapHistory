@@ -60,6 +60,22 @@
 @sto https://www.navypedia.org/ships/japan/jap_ss_sto.htm Navypedia, submarines of the I-400 class
 @sts https://www.navypedia.org/ships/japan/jap_ss_sts.htm Navypedia, submarines of the Ha-201 class
 @nesub https://naval-encyclopedia.com/ww2/japan/submarines.php Naval Encyclopedia, Japanese submarines
+@don10 https://rikukaigun.org/JeffD/10%20Minecraft%20(ML,%20MS).html Jeff Donahoo's IJN Data Base, mine ships
+@don11 https://rikukaigun.org/JeffD/11%20Landing%20Ships.html Jeff Donahoo's IJN Data Base, landing ships
+@donpg https://rikukaigun.org/JeffD/9-2%20Escorts%20(PG,%20XPG).html Jeff Donahoo's IJN Data Base, gunboats
+@don13 https://rikukaigun.org/JeffD/13-1%20Auxiliaries.html Jeff Donahoo's IJN Data Base, auxiliaries
+@don3 https://rikukaigun.org/JeffD/_warships3.html Jeff Donahoo's IJN Data Base, data of the auxiliaries
+@tsug https://www.navypedia.org/ships/japan/jap_ml_tsugaru.htm Navypedia, Tsugaru
+@amc https://www.navypedia.org/ships/japan/jap_aux_aux_cr.htm Navypedia, Japanese auxiliary cruisers
+@akas https://www.combinedfleet.com/Akashi_c.htm Combined Fleet, Akashi
+@mam https://www.combinedfleet.com/Mamiya_t.htm Combined Fleet, Mamiya
+@akitm https://worldwar1-2.com/akitsu-maru/ World War 1-2, Akitsu Maru
+@tone10 https://naval-encyclopedia.com/ww1/japan/tone.php Naval Encyclopedia, Tone (1907)
+@oldcr https://naval-encyclopedia.com/ww1/japan/imperial-japanese-cruisers.php Naval Encyclopedia, Japanese cruisers of the First World War
+@rmgm https://www.rmg.co.uk/collections/objects/rmgc-object-67343 Royal Museums Greenwich, model of the Mogami of 1908
+@typec https://naval-encyclopedia.com/ww2/japan/type-c-escort.php Naval Encyclopedia, escorts of type C
+@typed https://naval-encyclopedia.com/ww2/japan/type-d-escort.php Naval Encyclopedia, escorts of type D
+@kd1 https://www.navypedia.org/ships/japan/jap_ss_kd1.htm Navypedia, submarine of type KD1
 
 % yok | Yokosuka, naval yard | Yokosuka, Marinewerft
 % kure | Kure, naval yard | Kure, Marinewerft
@@ -80,6 +96,12 @@
 % tam | Tamano, Mitsui | Tamano, Mitsui
 % har | Aioi, Harima | Aioi, Harima
 % ydk | Yokohama Dock | Yokohama, Yokohama Dock
+% nys | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+
+% nih | Toyama, Nihonkai Dock | Toyama, Nihonkai Dock
+% nii | Niigata, Niigata Ironworks | Niigata, Niigata Ironworks
+% nan | Osaka, Naniwa Dock | Osaka, Naniwa Dock
+% sen | Senshū, Kawasaki | Senshū, Kawasaki
 
 + carrier | Sunk by carrier aircraft | Durch Trägerflugzeuge versenkt
 + hitsub | Torpedoed by a submarine, survived | Von einem U-Boot torpediert, überstanden
@@ -100,6 +122,10 @@
 + hulk | Laid up as a hulk | Als Hulk aufgelegt
 + took2 | Captured after running aground at Pearl Harbor | Nach dem Auflaufen vor Pearl Harbor erbeutet
 + shown | Shown in a museum in Fredericksburg, Texas | Im Museum in Fredericksburg, Texas, gezeigt
++ friend | Sunk by torpedoes of a Japanese cruiser | Durch Torpedos eines japanischen Kreuzers versenkt
++ museum | Museum ship in Tokyo | Museumsschiff in Tokio
++ shore | Sunk by shore batteries | Durch Küstenbatterien versenkt
++ mold | Used as a breakwater | Als Wellenbrecher verwendet
 
 > nachi haguro myoko
 > atago chokai
@@ -908,3 +934,472 @@ Ro-114 | kob | 1943-06-19 | 1943-11-20 | ship 1944-06-17
 Ro-115 | kob | 1943-06-19 | 1943-11-30 | ship 1945-02-01
 Ro-116 | kob | 1943-09-13 | 1944-01-21 | ship 1944-05-24
 Ro-117 | kob | 1943-09-13 | 1944-01-31 | air 1944-06-24
+
+= auxiliary | itsukushima29 | Minelayer | Minenleger | 104.0 x 11.84 | 235 | don10
+rig Diesel engines, 17 knots | Dieselmotoren, 17 Knoten
+arms 3x14cm;3x25mm aa;400 mines
+? Japan's first warship driven by diesel engines alone. The Dutch submarine Zwaardvisch sank her in the Java Sea. | Japans erstes Kriegsschiff allein mit Dieselantrieb. Das niederländische U-Boot Zwaardvisch versenkte sie in der Javasee.
+Itsukushima | ura | 1929-05-22 | 1929-12-26 | sub 1944-10-17
+
+= auxiliary | okinoshima36 | Minelayer | Minenleger | 124.5 x 15.75 | | don10
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+arms 4x14cm 2t2;2x8cm aa;1 planes;500 mines
+? The largest minelayer of the navy, flagship of the landing at Tulagi in May 1942. | Der größte Minenleger der Marine, Flaggschiff der Landung auf Tulagi im Mai 1942.
+Okinoshima | har | 1935-11-15 | 1936-09-30 | sub 1942-05-11
+
+= auxiliary | tsugaru41 | Minelayer | Minenleger | 124.5 x 15.6 | 445 | tsug
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+arms 4x12.7cm 2t2;4x25mm aa;1 planes;600 mines
+? A sister of the Okinoshima with guns against aircraft. | Eine Schwester der Okinoshima mit Geschützen gegen Flugzeuge.
+Tsugaru | yok | 1940-06-05 | 1941-10-22 | sub 1944-06-29
+
+= auxiliary | yaeyama32 | Minelayer | Minenleger | 89.0 x 10.64 | 150 | don10
+rig Steam engines, 20 knots | Dampfmaschinen, 20 Knoten
+arms 2x12cm;2x25mm aa;185 mines
+? A small ship that laid minefields to guard harbours and straits. | Ein kleines Schiff, das Minensperren zum Schutz von Häfen und Meerengen legte.
+Yaeyama | kure | 1931-10-13 | 1932-08-31 | carrier 1944-09-24
+
+= auxiliary | shirataka29 | Net and mine layer | Netz- und Minenleger | 84.0 x 11.56 | 175 | don10
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 2x12cm;100 mines
+? She laid nets against submarines as well as mines. | Sie legte Netze gegen U-Boote und auch Minen.
+Shirataka | ish | 1929-01-25 | 1929-04-09 | sub 1944-08-31
+
+= auxiliary | hatsutaka39 | Net and mine layer | Netz- und Minenleger | 90.9 x 11.3 | | don10
+rig Steam turbines, 20 knots | Dampfturbinen, 20 Knoten
+arms 4x25mm aa;360 mines
+? Ships that laid nets against submarines as well as mines. | Schiffe, die Netze gegen U-Boote und auch Minen legten.
+Hatsutaka | har | 1939-04-28 | 1939-10-31 | sub 1945-05-16
+Aotaka | har | 1940-02-05 | 1940-06-30 | sub 1944-09-26
+Wakataka | har | 1941-07-12 | 1941-11-30 | surr 1945-08, scrap 1968
+
+= coast | natsushima33 | Coastal minelayer | Küstenminenleger | 72.0 x 7.5 | 80 | don10
+rig Diesel engines, 19 knots | Dieselmotoren, 19 Knoten
+arms 2x8cm;120 mines
+? Small ships that laid mines off harbours and escorted convoys. | Kleine Schiffe, die Minen vor Häfen legten und Geleitzüge sicherten.
+Natsushima | ish | 1933-03-24 | 1933-07-31 | ship 1944-02-22
+Sarushima | myo | 1933-12-16 | 1934-07-20 | air 1944-07-04
+Nasami | har | 1934-03-26 | 1934-09-20 | air 1944-04-01
+
+= coast | sokuten38 | Coastal minelayer | Küstenminenleger | 75.5 x 7.85 | 100 | don10
+rig Diesel engines, 20 knots | Dieselmotoren, 20 Knoten
+arms 1x8cm;6x25mm aa;120 mines
+? Sokuten and Hirashima classes, in the war mostly escorts. | Sokuten- und Hirashima-Klasse, im Krieg meist Begleitschiffe.
+Sokuten | myo | 1938-04-27 | 1938-12-28 | carrier 1944-07-25
+Shirakami | ish | 1938-06-25 | 1939-04-25 | coll 1944-03-05
+Kyosai | ish | 1939-06-29 | 1939-12-27 | surr 1945-08, scrap 1948-03
+Naryu | myo | 1939-08-28 | 1940-06-20 | sub 1945-02-16
+Ukishima | ish | 1939-12-09 | 1940-10-31 | sunk 1943-11-16
+Hirashima | myo | 1940-06-06 | 1940-12-24 | sub 1943-07-27
+Hoko | tam | 1941-09-08 | 1941-12-20 | air 1943-09-28
+Ishizaki | myo | 1941-08-31 | 1942-02-28 | surr 1945-08, scrap 1947-10
+Takashima | nkk | 1941-10-18 | 1942-03-25 | air 1944-10-10
+Saishu | oiw | 1941-11-15 | 1942-04-25 | surr 1945-08, scrap 1964
+Niizaki | tam | 1942-03-02 | 1942-08-31 | surr 1945-08, scrap 1947
+Nuwajima | oiw | 1942-07-31 | 1942-11-15 | air 1945-04-30
+Yurijima | nkk | 1942-07-04 | 1942-11-25 | sub 1945-01-14
+Maeshima | nkk | 1943-04-18 | 1943-07-31 | air 1944-10-18
+
+= coast | hashidate40 | Gunboat | Kanonenboot | 80.5 x 9.7 | 170 | donpg
+rig Steam turbines, 19.5 knots | Dampfturbinen, 19,5 Knoten
+arms 3x12cm;9x25mm aa
+? Gunboats for the coast of China. | Kanonenboote für die Küste Chinas.
+Hashidate | oiw | 1939-12-23 | 1940-06-30 | sub 1944-05-22
+Uji | | | 1941-04-30 | surr 1945-08
+
+= coast | ataka22 | Gunboat | Kanonenboot | 70.0 x 9.0 | 118 | donpg
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 1x12cm;2x8cm;8x13mm aa
+? Flagship of the squadron on the Yangtze. | Flaggschiff des Geschwaders auf dem Jangtse.
+Ataka | ydk | 1922-04-11 | 1922-08-12 | surr 1945-08, china 1945
+
+= coast | ataka22 | Gunboat | Kanonenboot | 64.0 x 9.0 | 98 | donpg
+rig Steam engines, 15 knots | Dampfmaschinen, 15 Knoten
+arms 1x12cm;3x8cm
+? The model is that of the similar Ataka. | Das Modell ist das der ähnlichen Ataka.
+Saga | sas | 1912-09-27 | 1912-11-08 | air 1945-01-22
+
+= coast | seta23 | River gunboat | Flusskanonenboot | 56.1 x 8.23 | 62 | donpg
+rig Steam engines, 16 knots | Dampfmaschinen, 16 Knoten
+arms 2x8cm;6x25mm aa
+? Boats with a draught of one metre for the upper Yangtze. The model shows them in the white of the years of peace. | Boote mit einem Meter Tiefgang für den oberen Jangtse. Das Modell zeigt sie im Weiß der Friedensjahre.
+Hira | mko | 1922-03-14 | 1923-08-24 | air 1944-11-26
+Hozu | mko | 1922-04-19 | 1923-11-07 | air 1944-11-26
+Katata | har | 1922-07-16 | 1923-10-20 | surr 1945-08, scrap 1947
+
+= auxiliary | jingei23 | Submarine tender | U-Boot-Tender | 125.0 x 17.2 | | don1
+rig Steam turbines, 18 knots | Dampfturbinen, 18 Knoten
+arms 4x14cm 2t2;18x25mm aa
+? Mother ships of the submarine squadrons with workshops, torpedoes and berths for the crews. | Mutterschiffe der U-Boot-Verbände mit Werkstätten, Torpedos und Kojen für die Besatzungen.
+Jingei | | | 1923-08-20 | carrier 1944-10-10
+Chogei | | | 1924-08-02 | home 1946, scrap 1946
+
+= auxiliary | akashi39 | Repair ship | Werkstattschiff | 158.5 x 20.5 | 650 | akas
+rig Diesel engines, 10,000 hp, 19 knots | Dieselmotoren, 10.000 PS, 19 Knoten
+arms 4x12.7cm 2t2
+? The only ship of the navy built as a floating workshop. At Truk she mended much of the fleet, until carrier aircraft sank her at Palau. | Das einzige als schwimmende Werkstatt gebaute Schiff der Marine. In Truk reparierte sie einen großen Teil der Flotte, bis Trägerflugzeuge sie vor Palau versenkten.
+Akashi | sas | | 1939-07-31 | carrier 1944-03-30
+
+= auxiliary | mamiya24 | Food supply ship | Verpflegungsschiff | 150.9 x 18.6 | 284 | mam
+rig Steam engines, 14 knots | Dampfmaschinen, 14 Knoten
+arms 2x14cm;2x8cm
+? She fed the fleet and was loved for the sweet bean jelly made aboard. | Sie versorgte die Flotte und war beliebt für das süße Bohnengelee, das an Bord gemacht wurde.
+Mamiya | kob | 1923-10-26 | 1924-07-15 | sub 1944-12-21
+
+= auxiliary | irako41 | Food supply ship | Verpflegungsschiff | 150.5 x 19.0 | | don3
+rig Steam turbines, 17.5 knots | Dampfturbinen, 17,5 Knoten
+arms 4x12.7cm 2t2;12x25mm aa
+? A ship that carried food to the fleet at its bases. | Ein Schiff, das der Flotte Lebensmittel zu ihren Stützpunkten brachte.
+Irako | | | 1941-12-05 | carrier 1944-09-24
+
+= auxiliary | kashino40 | Ammunition ship | Munitionsschiff | 140.6 x 18.8 | | don3
+rig Steam turbines, 14 knots | Dampfturbinen, 14 Knoten
+arms 2x12cm;4x25mm aa
+? Built to carry the 46 cm guns and turrets of the Yamato class from Kure to the other yards. | Gebaut, um die 46-cm-Geschütze und Türme der Yamato-Klasse von Kure zu den anderen Werften zu bringen.
+Kashino | | | 1940-07-10 | sub 1942-09-04
+
+= auxiliary | soya38 | Supply ship | Versorger | 82.3 x 12.8 | | don3
+rig Steam engine, 12.4 knots | Dampfmaschine, 12,4 Knoten
+arms 1x8cm;2x25mm aa
+? Begun as an icebreaking freighter for the Soviet Union. After the war she took the first Japanese expeditions to Antarctica. | Begonnen als eisbrechender Frachter für die Sowjetunion. Nach dem Krieg brachte sie die ersten japanischen Expeditionen in die Antarktis.
+Soya | | | 1938-06-10 | surr 1945-08, museum
+
+= auxiliary | shiretoko20 | Oiler | Tanker | 143.5 x 17.7 | 160 | don13
+rig Steam engines, 14 knots | Dampfmaschinen, 14 Knoten
+arms 2x8cm
+? Tankers that carried fuel oil for the fleet. | Tanker, die Heizöl für die Flotte beförderten.
+Shiretoko | kob | 1920-07-17 | 1920-09-20 | air 1945-02-01, scrap 1947
+Notoro | kob | 1920-05-03 | 1920-08-10 | hitsub 1944-06-29, scrap 1947
+Sata | ydk | 1920-10-28 | 1921-02-24 | carrier 1944-03-31
+Ondo | | | 1923-03-12 | carrier 1944-11-19
+
+= auxiliary | kazahaya43 | Oiler | Tanker | 148.0 x 18.1 | | don3
+rig Steam turbines | Dampfturbinen
+arms 3x12cm
+? Fast tankers for the carrier fleet. | Schnelle Tanker für die Trägerflotte.
+Kazahaya | | | 1943-03-31 | sub 1943-10-06
+Shioya | nag | 1943-03-08 | 1943-11-09 | sub 1944-06-08
+
+= auxiliary | hayasui44 | Oiler with aircraft | Tanker mit Flugzeugen | 161.0 x 20.1 | | don13
+rig Steam turbines, 16.5 knots | Dampfturbinen, 16,5 Knoten
+arms 4x12.7cm 2t2;~6 planes
+? A tanker with a catapult for torpedo bombers, which would have landed on the carriers. | Ein Tanker mit einem Katapult für Torpedobomber, die auf den Trägern gelandet wären.
+Hayasui | har | 1943-12-25 | 1944-04-24 | sub 1944-08-19
+
+= auxiliary | kamoi22 | Seaplane tender, former oiler | Wasserflugzeugträger, zuvor Tanker | 151.2 x 20.4 | | don13
+rig Steam turbines with electric drive, 15 knots | Dampfturbinen mit elektrischem Antrieb, 15 Knoten
+arms 2x14cm;2x8cm;12 planes
+? Built in the United States as a tanker, from 1933 a seaplane tender. | In den Vereinigten Staaten als Tanker gebaut, seit 1933 Wasserflugzeugträger.
+Kamoi | nys | 1922-06-08 | 1922-09-12 | bottom 1945-04-08
+
+= auxiliary | shinshu35 | Landing craft carrier of the Army | Landungsbootträger des Heeres | 154.5 x 18.9 | | don3
+rig Steam turbines, 19 knots | Dampfturbinen, 19 Knoten
+arms 4x75mm aa
+? The first ship of the world built to launch landing craft with troops aboard through gates in the stern. In the battle of the Sunda Strait a Japanese torpedo hit her; she was raised. | Das erste Schiff der Welt, gebaut, um besetzte Landungsboote durch Tore im Heck auszusetzen. In der Schlacht in der Sundastraße traf sie ein japanischer Torpedo; sie wurde gehoben.
+Shinshu Maru | har | | 1935-12-15 | friend 1942-03-01, raised 1942, air 1945-01-03
+
+= auxiliary | akitsu42 | Landing craft carrier of the Army | Landungsbootträger des Heeres | 152.0 x 19.5 | | akitm
+rig Steam turbines, 7,500 hp, 20 knots | Dampfturbinen, 7500 PS, 20 Knoten
+arms 2x75mm aa;10x75mm;~8 planes
+? An army ship with landing craft below and a flight deck above, a forerunner of today's amphibious ships. More than 2,000 men died when the submarine Queenfish sank her. | Ein Schiff des Heeres mit Landungsbooten unter und einem Flugdeck über sich, ein Vorläufer der heutigen Landungsschiffe. Über 2000 Mann starben, als das U-Boot Queenfish sie versenkte.
+Akitsu Maru | har | | 1942-01 | sub 1944-11-15
+
+= auxiliary | t1 | Fast landing ship | Schnelles Landungsschiff | 96.0 x 10.2 | | don11
+rig Steam turbine, 22 knots | Dampfturbine, 22 Knoten
+arms 2x12.7cm;15x25mm aa
+? Fast transports of 1944. Landing craft and midget submarines slid over the sloping stern into the water while the ship kept moving. | Schnelle Transporter von 1944. Landungsboote und Kleinst-U-Boote glitten über das schräge Heck ins Wasser, während das Schiff weiterfuhr.
+T-1 | myo | 1944-02-08 | 1944-05-10 | carrier 1944-07-27
+T-2 | myo | 1944-05-06 | 1944-06-25 | carrier 1944-08-05
+T-3 | kure | 1944-03-15 | 1944-06-29 | beach 1944-09-14
+T-4 | kure | 1944-03-20 | 1944-06-15 | carrier 1944-08-05
+T-5 | kure | 1944-05-25 | 1944-08-05 | carrier 1944-09-14
+T-6 | kure | 1944-05-25 | 1944-08-19 | air 1944-11-25
+T-7 | myo | 1944-07-03 | 1944-08-15 | ship 1944-12-27
+T-8 | myo | 1944-08-11 | 1944-09-13 | ship 1944-12-24
+T-9 | kure | 1944-07-15 | 1944-09-20 | surr 1945-08, scrap 1948
+T-10 | kure | 1944-07-15 | 1944-09-25 | air 1944-11-25
+T-11 | kure | 1944-08-26 | 1944-11-05 | air 1944-12-07
+T-12 | kure | 1944-08-25 | 1944-11-11 | sub 1944-12-13
+T-13 | myo | 1944-09-30 | 1944-11-01 | ussr 1947
+T-14 | kure | 1944-10-24 | 1944-12-18 | air 1945-01-15
+T-15 | kure | 1944-10-24 | 1944-12-20 | sub 1945-01-17
+T-16 | myo | 1944-10-20 | 1944-12-31 | china 1947-08-07
+T-17 | kure | 1944-12-30 | 1945-02-08 | air 1945-04-02
+T-18 | kure | 1944-12-30 | 1945-02-12 | sub 1945-03-18
+T-19 | kure | 1945-02-24 | 1945-03-16 | surr 1945-08, scrap 1948
+T-20 | kure | 1945-02-24 | 1945-04-23 | surr 1945-08, beach 1946-09-25
+T-21 | kure | 1945-04-25 | 1945-07-15 | air 1945-08-10
+
+= auxiliary | aikoku41 | Auxiliary cruiser | Hilfskreuzer | 160.8 x 20.2 | | amc
+rig Diesel engines, 21 knots | Dieselmotoren, 21 Knoten
+arms 8x14cm;4x53.3cm tt;2 planes
+? Fast liners, turned into raiders for the Indian Ocean. The Hokoku Maru blew up in a fight with the small corvette Bengal and the tanker Ondina. | Schnelle Liniendampfer, umgebaut zu Handelsstörern für den Indischen Ozean. Die Hokoku Maru explodierte im Gefecht mit der kleinen Korvette Bengal und dem Tanker Ondina.
+Hokoku Maru | tam | 1939-07-05 | 1941-09 | ship 1942-11-11
+Aikoku Maru | tam | 1940-04-25 | 1941-09 | carrier 1944-02-17
+Gokoku Maru | tam | 1942-04-02 | 1942-10 | sub 1944-11-10
+
+= auxiliary | akagi41 | Auxiliary cruiser | Hilfskreuzer | 148.0 x 19.0 | | amc
+rig Diesel engines, 19 knots | Dieselmotoren, 19 Knoten
+arms 4x15.2cm
+? A merchant ship armed with guns and taken into the navy. | Ein Handelsschiff, das mit Geschützen bewaffnet und in die Marine übernommen wurde.
+Akagi Maru | nag | 1936-06-06 | 1941-12 | carrier 1944-02-17
+
+= cruiser | tone10 | Protected cruiser | Geschützter Kreuzer | 113.8 x 14.4 | 370 | tone10
+rig Steam engines | Dampfmaschinen
+arms 2x15.2cm;10x12cm;4x8cm;3x45cm tt
+? The first Japanese cruiser with the clipper bow that many later ones took over. In 1914 she took part in the siege of Tsingtao. The length is that at the waterline. | Der erste japanische Kreuzer mit dem Klippersteven, den viele spätere übernahmen. 1914 nahm sie an der Belagerung von Tsingtau teil. Die Länge gilt für die Wasserlinie.
+Tone | sas | 1907-10-24 | 1910-05 | struck 1931-04-01, target 1933-04-30
+
+= cruiser | yodo08 | Small cruiser and dispatch vessel | Kleiner Kreuzer und Aviso | 93.0 x 9.8 | 180 | oldcr
+rig Steam engines, 22 knots | Dampfmaschinen, 22 Knoten
+arms 2x12cm;4x8cm;2x45cm tt
+? A small fast scout, soon out of date because wireless took over the carrying of messages. From 1912 she counted as a gunboat, later as a patrol ship. | Ein kleiner schneller Aufklärer, bald überholt, weil der Funk das Überbringen von Nachrichten übernahm. Seit 1912 galt sie als Kanonenboot, später als Wachschiff.
+Yodo | | | 1908 | struck 1940
+
+= cruiser | mogami08 | Small cruiser and dispatch vessel | Kleiner Kreuzer und Aviso | 96.0 x 9.6 | 180 | rmgm
+rig Steam turbines, 23 knots | Dampfturbinen, 23 Knoten
+arms 2x12cm;4x8cm;2x45cm tt
+? Half-sister of the Yodo with turbines, three propellers and three funnels. | Halbschwester der Yodo mit Turbinen, drei Schrauben und drei Schornsteinen.
+Mogami | nag | 1908 | 1908 | struck 1928, scrap 1931
+
+= auxiliary | katsuriki17 | Minelayer | Minenleger | 76.0 x 11.9 | | don2
+rig Steam engines | Dampfmaschinen
+arms 3x8cm;150 mines
+? The first Japanese ship built to lay mines, later a surveying ship. The length over all is estimated from that at the waterline. | Das erste japanische Schiff, das zum Minenlegen gebaut wurde, später ein Vermessungsschiff. Die Länge über alles ist aus der an der Wasserlinie geschätzt.
+Katsuriki | | | 1917-01-15 | sub 1944-09-21
+
+= coast | w23 | Minesweeper | Minensucher | 76.2 x 8.0 | 91 | don2
+rig Steam engines | Dampfmaschinen
+arms 1x12cm;5x25mm aa
+? The first Japanese ships built to sweep mines. The guns are those of the later war years. | Die ersten japanischen Schiffe, die zum Minenräumen gebaut wurden. Die Geschütze sind die der späteren Kriegsjahre.
+W-1 | | | 1923-06-30 | carrier 1945-08-10
+W-2 | | | 1923-06-30 | friend 1942-03-01
+W-3 | | | 1923-06-30 | sub 1945-04-09
+W-4 | | | 1925-04-29 | surr 1945-08, scut 1946-07-11
+
+= coast | w23 | Minesweeper | Minensucher | 77.0 x 8.25 | 91 | don2
+rig Steam engines | Dampfmaschinen
+arms 1x12cm;5x25mm aa
+? Slightly larger sisters of the W-1 to W-4. | Etwas größere Schwestern der W-1 bis W-4.
+W-5 | | | 1929-02-25 | sub 1944-11-04
+W-6 | | | 1929-02-25 | air 1941-12-26
+
+= coast | w41 | Minesweeper | Minensucher | 74.0 x 8.2 | | don2
+rig Steam engines | Dampfmaschinen
+arms 2x12cm;5x25mm aa
+? Shorter ships. The model is that of the later W-19. The W-13 and W-14 were sunk on the same day by Dutch guns off Tarakan. | Kürzere Schiffe. Das Modell ist das der späteren W-19. W-13 und W-14 wurden am selben Tag vor Tarakan durch niederländische Geschütze versenkt.
+W-13 | | | 1933-08-31 | shore 1942-01-12
+W-14 | | | 1933-09-30 | shore 1942-01-12
+W-15 | | | 1934-08-21 | sub 1945-03-05
+W-16 | | | 1934-09-29 | sunk 1943-09
+W-17 | | | 1936-01-15 | surr 1945-08, scrap 1948
+W-18 | | | 1936-04-30 | air 1944-11
+
+= coast | w41 | Minesweeper | Minensucher | 72.5 x 7.85 | 88 | don2
+rig Steam turbines | Dampfturbinen
+arms 2x12cm;9x25mm aa
+? Used for sweeping, landings and escorting convoys. The model is that of the almost equal W-19. | Zum Räumen, bei Landungen und als Geleitschiffe eingesetzt. Das Modell ist das der fast gleichen W-19.
+W-7 | | | 1938-12-15 | sub 1944-04-15
+W-8 | | | 1939 | surr 1945-08, scut 1946-07-11
+W-9 | | | 1939-02-15 | mine 1942-02
+W-10 | | | 1939-02-15 | air 1941-12-10
+W-11 | | | 1939-07-15 | air 1945-03-28
+W-12 | | | 1939-08-15 | sub 1945-04-06
+
+= coast | w41 | Minesweeper | Minensucher | 72.5 x 7.85 | 88 | don2
+rig Steam turbines | Dampfturbinen
+arms 2x12cm;5x25mm aa
+? Minesweepers of the war years, mostly used as escorts. | Minensucher der Kriegsjahre, meist als Geleitschiffe eingesetzt.
+W-19 | | | 1941-05-31 | air 1941-12-10
+W-20 | | | 1941-12-15 | sub 1945-05
+W-21 | | | 1942-07-31 | surr 1945-08
+W-22 | | | 1942-07-31 | mine 1944-11-11
+W-23 | | | 1943-03-31 | surr 1945-08
+W-24 | | | 1943-01-25 | carrier 1945-07-15
+W-25 | | | 1943-04-30 | air 1944-07-04
+W-26 | | | 1943-03-31 | air 1944-02-17
+W-27 | | | 1943-07-30 | sub 1945-07-10
+W-28 | | | 1943-06-28 | sub 1944-08-29
+W-29 | | | 1943-10-22 | mine 1945-05-07
+W-30 | | | 1944-02-05 | carrier 1944-11-11
+W-33 | | | 1943-07-31 | carrier 1945-08-09
+W-34 | | | 1944-05-29 | sub 1945-05-21
+W-38 | | | 1944-06-10 | sub 1944-11-20
+W-39 | | | 1944-05-27 | sub 1945-07-20
+W-41 | | | 1944 | sub 1945-04
+
+= coast | cd1 | Escort of type C | Geleitschiff vom Typ C | 67.5 x 8.4 | 136 | typec
+rig Diesel engines, 16.5 knots | Dieselmotoren, 16,5 Knoten
+arms 2x12cm;6x25mm aa
+? The smallest escorts, built of prefabricated parts in a few months. They had odd numbers instead of names. Most sailed with the convoys from the south, where submarines and aircraft sank half of them. | Die kleinsten Geleitschiffe, in wenigen Monaten aus vorgefertigten Teilen gebaut. Sie trugen ungerade Nummern statt Namen. Die meisten fuhren mit den Geleitzügen aus dem Süden, wo U-Boote und Flugzeuge die Hälfte von ihnen versenkten.
+CD-1 | mko | 1943-12-29 | 1944-02 | air 1945-04-06
+CD-3 | mko | 1943-12-29 | 1944-02 | carrier 1945-01-09
+CD-5 | nkk | 1944-01-15 | 1944-03-19 | carrier 1944-09-21
+CD-7 | nkk | 1944-01-18 | 1944-03-10 | sub 1944-11-14
+CD-9 | mko | 1944-01-15 | 1944-03-10 | sub 1945-02-14
+CD-11 | mko | 1944-01-15 | 1944-03-15 | air 1944-11-10
+CD-13 | nkk | 1944-02-09 | 1944-04-03 | sub 1945-08-14
+CD-15 | nkk | 1944-02-21 | 1944-04-08 | sub 1944-06-06
+CD-17 | nkk | 1944-02-26 | 1944-04-13 | carrier 1945-01-12
+CD-19 | nkk | 1944-02-28 | 1944-04-28 | carrier 1945-01-12
+CD-21 | nih | 1944-03-31 | 1944-07-18 | sub 1944-10-06
+CD-23 | nih | 1944-05-20 | 1944-09-15 | carrier 1945-01-12
+CD-25 | nkk | 1944-05-14 | 1944-07-02 | sub 1945-05-03
+CD-27 | nkk | 1944-06-03 | 1944-07-20 | uk 1947
+CD-29 | nkk | 1944-06-26 | 1944-08-08 | mined 1945-05-28, scrap 1948
+CD-31 | nkk | 1944-07-04 | 1944-08-21 | sub 1945-04-14
+CD-33 | nkk | 1944-07-22 | 1944-08-31 | carrier 1945-03-28
+CD-35 | nkk | 1944-09-03 | 1944-10-11 | carrier 1945-01-12
+CD-37 | nih | 1944-08-05 | 1944-11-03 | usa 1947
+CD-39 | nkk | 1944-08-13 | 1944-09-27 | air 1945-08-07
+CD-41 | nkk | 1944-09-29 | 1944-10-16 | sub 1945-06-09
+CD-43 | mko | 1944-06-22 | 1944-07-31 | carrier 1945-01-12
+CD-45 | nih | 1944-10-05 | 1944-12-23 | surr 1945-08, scrap 1948
+CD-47 | nkk | 1944-09-29 | 1944-11-02 | sub 1945-08-14
+CD-49 | nkk | 1944-10-15 | 1944-11-16 | usa 1947
+CD-51 | mko | 1944-08-20 | 1944-09-21 | carrier 1945-01-12
+CD-53 | nkk | | 1944-11-28 | sub 1945-02-07
+CD-55 | nkk | 1944-11-04 | 1944-12-20 | uk 1947
+CD-57 | nkk | 1944-11-15 | 1945-01-13 | surr 1945-08, mold 1948
+CD-59 | nkk | 1944-11-22 | 1945-02-02 | acc 1946, scrap 1947
+CD-61 | mai | 1944-07-25 | 1944-09-15 | surr 1945-08, scrap 1947
+CD-63 | mko | 1944-09-20 | 1944-10-15 | surr 1945-08, scrap 1948
+CD-65 | nih | 1944-11-30 | 1945-02-13 | carrier 1945-07-14
+CD-67 | mai | 1944-09-15 | 1944-11-12 | china 1947
+CD-69 | mko | 1944-11-28 | 1944-12-20 | air 1945-03
+CD-71 | nkk | 1944-12-03 | 1945-03-12 | ussr 1947
+CD-73 | nkk | 1944-12-10 | 1945-04-05 | sub 1945-04-16
+CD-75 | nih | 1945-02-20 | 1945-04-21 | sunk 1945-08-10
+CD-77 | nkk | 1944-12-18 | 1945-03-31 | ussr 1947
+CD-79 | nkk | 1944-12-30 | 1945-05-06 | ussr 1947
+CD-81 | mai | 1944-10-15 | 1944-12-15 | china 1947
+CD-85 | nkk | 1945-01-27 | 1945-05-31 | china 1947
+CD-87 | nkk | 1945-02-15 | 1945-05-20 | usa 1947, scrap 1948
+CD-95 | nkk | 1945-04-14 | 1945-07-04 | surr 1945-08, scrap 1948
+CD-205 | nih | 1944-08-15 | 1944-10-30 | china 1947
+CD-207 | nan | 1944-08-24 | 1944-10-15 | usa 1947, target 1947
+CD-213 | mko | 1945-01-15 | 1945-02-12 | mine 1945-08-18
+CD-215 | nii | 1944-11-10 | 1944-12-30 | china 1947
+CD-217 | mko | 1945-02-26 | 1945-07-17 | uk 1947
+CD-219 | nan | 1944-11-30 | 1945-01-25 | carrier 1945-07-14
+CD-221 | nii | 1944-12-26 | 1945-04-02 | ussr 1947
+CD-225 | nii | 1945-03-26 | 1945-05-28 | surr 1945-08, scrap 1948
+CD-227 | nan | 1945-02-10 | 1945-06-15 | ussr 1947
+
+= coast | cd2 | Escort of type D | Geleitschiff vom Typ D | 69.5 x 8.6 | 160 | typed
+rig Steam turbine, 17.5 knots | Dampfturbine, 17,5 Knoten
+arms 2x12cm;6x25mm aa
+? Built beside type C with the turbine of the standard merchant ships, because there were not enough diesel engines. They had even numbers. | Neben dem Typ C gebaut, mit der Turbine der Einheitsfrachter, weil es nicht genug Dieselmotoren gab. Sie trugen gerade Nummern.
+CD-2 | yok | 1943-12-30 | 1944-02-28 | hit 1945-07-30, scrap 1948
+CD-4 | yok | 1943-12-30 | 1944-03-07 | carrier 1945-07-28
+CD-6 | yok | 1944-01-15 | 1944-03-15 | sub 1945-08-13
+CD-8 | nag | 1944-01-11 | 1944-02-29 | uk 1947
+CD-10 | nag | 1944-01-11 | 1944-02-29 | sub 1944-09-27
+CD-12 | yok | 1944-01-15 | 1944-03-22 | usa 1947
+CD-14 | yok | 1944-01-25 | 1944-03-27 | china 1947
+CD-16 | yok | 1944-01-25 | 1944 | uk 1947
+CD-18 | nag | 1944-01-11 | 1944-03-08 | air 1945-03-29
+CD-20 | nag | 1944-01-11 | 1944 | air 1944-12-30
+CD-22 | nag | 1944-01-27 | 1944 | usa 1947
+CD-24 | nag | 1944-01-27 | 1944-03-28 | sub 1944-06-28
+CD-26 | | 1944-04-11 | 1944-05-31 | usa 1947
+CD-28 | | 1944-04-11 | 1944-05 | sub 1944-12-14
+CD-30 | | 1944-05-10 | 1944 | air 1945-07-28
+CD-32 | | 1944-05-10 | 1944-06-30 | uk 1947
+CD-34 | ish | | 1944-08-25 | ussr 1947
+CD-36 | fuj | | 1944-10-21 | usa 1947
+CD-38 | kob | 1944-06-15 | 1944-08-10 | sub 1944-11-25
+CD-40 | fuj | 1944-11-15 | 1944-12 | china 1947
+CD-42 | | 1944-07-07 | 1944-08-25 | sub 1945-01-10
+CD-44 | | 1944-07-07 | 1944-08 | usa 1947, target 1947
+CD-46 | kob | | 1944 | mine 1945-08-17
+CD-48 | fuj | 1945-01-18 | 1945-03 | ussr 1947
+CD-50 | ish | 1944-09-09 | 1944 | hitsub 1945-05-01, scrap 1948
+CD-52 | | 1944-08-07 | 1944-09-25 | ussr 1947
+CD-54 | | 1944-08-07 | 1944-09-30 | carrier 1944-12-15
+CD-56 | kob | 1944-07-30 | 1944-09-27 | sub 1945-02-17
+CD-60 | kob | 1944-09-15 | 1945-01-20 | uk 1947
+CD-64 | | 1944-09-05 | 1944-10 | sub 1944-12-03
+CD-66 | | 1944-09-05 | 1944-10-21 | air 1945-03-13
+CD-68 | kob | 1944-09-30 | 1944-11-20 | carrier 1945-03-24
+CD-72 | ish | 1944-10-23 | 1945-01-31 | sub 1945-07-01
+CD-74 | | 1944-11-02 | 1944-12-10 | carrier 1945-07-14
+CD-76 | | 1944-11-18 | 1945-02-20 | ussr 1947
+CD-82 | | 1944-11-18 | 1944-12-31 | air 1945-08-10
+CD-84 | | 1944-11-18 | 1944-12-31 | sub 1945-03-29
+CD-102 | | 1944-12-04 | 1945-01-20 | ussr 1947
+CD-104 | | 1944-12-16 | 1945-01-31 | china 1947
+CD-106 | ish | 1944-12-07 | 1945-03-05 | usa 1947, target 1947
+CD-112 | sen | 1944-09-05 | 1944 | sub 1945-07-18
+CD-118 | kob | 1944-11-20 | 1944-12-27 | china 1947
+CD-124 | sen | | 1945 | surr 1945-08, scrap 1948
+CD-126 | sen | 1945-02-25 | 1945-03-26 | uk 1947
+CD-130 | har | 1944-05-24 | 1944 | air 1945-03-29
+CD-132 | har | 1944-06-25 | 1944-09-07 | surr 1945-08, scrap 1948
+CD-134 | har | 1944-07-29 | 1944-09-30 | air 1945-04-06
+CD-138 | har | | 1944 | air 1945-01-02
+CD-144 | har | 1944-10-10 | 1944-11-23 | sub 1945-02-02
+CD-150 | har | 1944-11-15 | 1945-02-08 | usa 1947, target 1947
+CD-154 | har | 1944-12-26 | 1945 | uk 1947
+CD-156 | har | 1945-01-25 | 1945-03-08 | uk 1947
+CD-158 | har | 1945-02-25 | 1945-04-13 | usa 1947
+CD-160 | har | 1945-04-10 | 1945-08-16 | uk 1947
+CD-186 | | 1944-12-30 | 1945-02-15 | carrier 1945-04-02
+CD-190 | | 1945-01-16 | 1945-02-21 | surr 1945-08, scrap 1948
+CD-192 | | 1945-01-30 | 1945-02-28 | china 1947
+CD-194 | | 1945-02-15 | 1945-03 | china 1947
+CD-196 | | 1945-02-26 | 1945-03-31 | ussr 1947
+CD-198 | | 1945-02-26 | 1945-03-31 | china 1947
+CD-200 | | 1945-03-19 | 1945-04 | mined 1945-05-17, scrap 1948
+CD-202 | | 1945-04-02 | 1945-07-07 | surr 1945-08, scrap 1948
+CD-204 | | 1945-04-14 | 1945-07-11 | surr 1945-08, scrap 1948
+
+= submarine | i153 | Fleet submarine | Flotten-U-Boot | 91.4 x 8.81 | 60 | kd1
+rig Diesel engines and electric motors, 20 knots surfaced, 10 submerged | Dieselmotoren und Elektromotoren, 20 Knoten über, 10 unter Wasser
+arms 1x12cm;1x7.6cm;8x53.3cm tt
+? Type KD1, the first large Japanese submarine, with four propellers. The model is that of the later type KD3. | Typ KD1, das erste große japanische U-Boot, mit vier Schrauben. Das Modell ist das des späteren Typs KD3.
+I-51 | kure | 1921-11-29 | 1924-06 | struck 1941
+
+= submarine | i153 | Fleet submarine | Flotten-U-Boot | 100.8 x 7.65 | 60 | don1
+rig Diesel engines and electric motors, 22 knots surfaced | Dieselmotoren und Elektromotoren, 22 Knoten über Wasser
+arms 1x12cm;1x7.6cm;8x53.3cm tt
+? Type KD2, made for speed. The model is that of the type KD3 that followed from her. | Typ KD2, auf Geschwindigkeit ausgelegt. Das Modell ist das des Typs KD3, der aus ihr hervorging.
+I-152 | | | 1925-05-20 | surr 1945-08, scrap 1948
+
+= submarine | i153 | Fleet submarine | Flotten-U-Boot | 100.6 x 7.98 | 81 | don1
+rig Diesel engines and electric motors, 20 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 20 Knoten über, 8 unter Wasser
+arms 1x12cm;8x53.3cm tt
+? Type KD3, the first fleet boats built in number. They patrolled off Malaya at the outbreak of war and then trained crews. Until 1942 their numbers were lower by 100. | Typ KD3, die ersten Flottenboote in größerer Zahl. Bei Kriegsausbruch lagen sie vor Malaya, danach bildeten sie Besatzungen aus. Bis 1942 waren ihre Nummern um 100 niedriger.
+I-153 | kure | 1925-08-05 | 1927-03-30 | surr 1945-08, scut 1946-05
+I-154 | sas | 1926-03-15 | 1927-12-15 | surr 1945-08, scut 1946-05
+I-155 | kure | 1925-09-02 | 1927-09-05 | surr 1945-08, scut 1946-05
+I-156 | kure | 1928-03-23 | 1929-03-31 | surr 1945-08, scut 1946-04-01
+I-157 | | | 1929-12-24 | surr 1945-08, scut 1946-04-01
+I-158 | | | 1928-05-15 | surr 1945-08, scut 1946-04-01
+I-159 | | | 1930-03 | surr 1945-08, scut 1946-04-01
+I-60 | | | 1929-12-24 | ship 1942-01-17
+I-63 | | | 1928-12-20 | acc 1939-02-02
+
+= submarine | i153 | Fleet submarine | Flotten-U-Boot | 97.7 x 7.8 | 58 | don1
+rig Diesel engines and electric motors, 20 knots surfaced, 8.5 submerged | Dieselmotoren und Elektromotoren, 20 Knoten über, 8,5 unter Wasser
+arms 1x12cm;6x53.3cm tt
+? Type KD4, slightly shorter and with two tubes fewer than KD3, whose model stands here. | Typ KD4, etwas kürzer und mit zwei Rohren weniger als KD3, dessen Modell hier steht.
+I-61 | | | 1929-04-06 | acc 1941-10-02
+I-162 | | | 1930-04-24 | surr 1945-08, scut 1946-04-01
+I-164 | | | 1930-08-30 | sub 1942-05-17
+
+= submarine | i153 | Fleet submarine | Flotten-U-Boot | 97.7 x 8.2 | 75 | don1
+rig Diesel engines and electric motors, 20.5 knots surfaced, 8.2 submerged | Dieselmotoren und Elektromotoren, 20,5 Knoten über, 8,2 unter Wasser
+arms 1x10cm;1x13mm aa;6x53.3cm tt
+? Type KD5, able to dive deeper. The model is that of the similar type KD3. | Typ KD5, für größere Tauchtiefe. Das Modell ist das des ähnlichen Typs KD3.
+I-165 | kure | 1931-06-02 | 1932-12 | air 1945-06-27
+I-166 | sas | 1931-06-02 | 1932-11-10 | sub 1944-07-17
+I-67 | mko | 1931-04-07 | 1932-08-08 | acc 1940-08-29
+
+= submarine | ro60 | Submarine | U-Boot | 76.2 x 7.16 | 60 | donro
+rig Diesel engines and electric motors, 17 knots surfaced, 8 submerged | Dieselmotoren und Elektromotoren, 17 Knoten über, 8 unter Wasser
+arms 1x7.6cm;4x53.3cm tt
+? Type L3, after a British design by Vickers. The model is that of the following type L4. | Typ L3, nach einem britischen Entwurf von Vickers. Das Modell ist das des folgenden Typs L4.
+Ro-57 | mko | 1921-12-03 | 1922-07-20 | surr 1945-08, scrap 1946
+Ro-58 | mko | 1922-03-02 | 1922-11-25 | surr 1945-08, scrap 1946
+Ro-59 | mko | 1922-06-28 | 1923-02-20 | surr 1945-08, scrap 1946
