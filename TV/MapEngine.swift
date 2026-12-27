@@ -12,6 +12,8 @@ struct MapFrame: Equatable, Sendable {
     /// The voyage that plays, by its number, and its time in minutes.
     var voyage=0,clock=0.0
     var history=true,routes=true,roads=true,europeRoads=false,smallTowns=true,rails=false,protestant=false,catholic=false
+    /// True for the lands of the years alone, without any names.
+    var lands=false
     /// The years whose polar ice shows, or none.
     var ice:[Int]=[]
     /// True for a rough picture with room at its edges, while the map moves under a stick.
@@ -26,7 +28,7 @@ struct MapFrame: Equatable, Sendable {
     fileprivate var values:[String:Any] {
         ["chart":chart,"area":area,"lang":german ? "de":"en","globe":globe,"lon":lon,"lat":lat,"tilt":tilt,"zoom":zoom,"w":width,"h":height,"scale":scale,"dpr":density,
          "alpha":alpha,"river":river,"years":years,"extent":extent,"heard":heard,"voyage":voyage,"clock":clock,"history":history,"noRoutes":!routes,"noRoads":!roads,"europeRoads":europeRoads,"noSmall":!smallTowns,"rails":rails,"faiths":["protestant":protestant,"catholic":catholic],
-         "foot":foot,"shipSize":shipSize,"shipStyle":shipStyle,"ice":ice,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
+         "lands":lands,"foot":foot,"shipSize":shipSize,"shipStyle":shipStyle,"ice":ice,"boxes":boxes.map { [$0.left,$0.top,$0.right,$0.bottom,$0.text] as [Any] }]
     }
 }
 struct MapPicture: @unchecked Sendable {

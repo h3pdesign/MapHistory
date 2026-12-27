@@ -910,6 +910,47 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["markTold"].label.contains("Timbuktu"),app.staticTexts["markTold"].label)
         snapshot("A route told")
     }
+    func testEnlightenment() {
+        var app=launch("museum/enlightenment")
+        XCTAssertTrue(app.buttons["hall 1"].waitForExistence(timeout:20))
+        app=launch("enlightenment/journey/flight")
+        let travel=app.buttons["travel"],stop=app.staticTexts["stopName"]
+        XCTAssertTrue(travel.waitForExistence(timeout:30))
+        for _ in 0..<4 where !travel.hasFocus {remote.press(.left);usleep(700_000)}
+        XCTAssertTrue(travel.hasFocus)
+        XCTAssertTrue(stop.label.hasPrefix("1. Stuttgart"),stop.label)
+        remote.press(.select)
+        // The way goes on by itself to the next stop.
+        let next=NSPredicate(format:"NOT (label BEGINSWITH '1.')")
+        expectation(for:next,evaluatedWith:stop);waitForExpectations(timeout:15)
+        snapshot("On the way")
+        remote.press(.select);sleep(1)
+        let before=stop.label
+        focus(app.buttons["stopNext"],.right,in:app)
+        remote.press(.select);sleep(1)
+        XCTAssertNotEqual(stop.label,before)
+        app=launch("museum/enlightenment/schiller")
+        XCTAssertTrue(app.buttons["part plays"].waitForExistence(timeout:20))
+        focus(app.buttons["part plays"],.right,in:app)
+        remote.press(.select);sleep(3)
+        focus(app.buttons["play robbers"],.down,in:app)
+        focus(app.buttons["play intrigue"],.right,in:app)
+        remote.press(.select);sleep(4)
+        XCTAssertTrue(app.staticTexts["playTitle"].label.contains("Intrigue"),app.staticTexts["playTitle"].label)
+        snapshot("The next play")
+        app=launch("museum/enlightenment/circle")
+        let year=app.staticTexts["circleYear"]
+        XCTAssertTrue(year.waitForExistence(timeout:20))
+        XCTAssertEqual(year.label,"1799")
+        remote.press(.down);sleep(1)
+        focus(app.buttons["yearNext"],.right,in:app)
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(year.label,"1800")
+        for _ in 0..<4 where !app.buttons["soul schiller"].hasFocus {remote.press(.down);sleep(1);if app.buttons["soul goethe"].hasFocus {remote.press(.right);sleep(1)}}
+        remote.press(.select);sleep(1)
+        XCTAssertTrue(app.staticTexts["soulName"].exists)
+        snapshot("Whom they knew")
+    }
     func testNapoleon() {
         var app=launch("museum/napoleon")
         let picture=app.buttons["exhibit letizia"].firstMatch,name=app.staticTexts["pieceName"].firstMatch
