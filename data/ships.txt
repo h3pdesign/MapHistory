@@ -9,6 +9,7 @@
 # days: a link into the app and its name in English and German. link: another ship, its id or vessel:<name>. model: class and flag of a steel ship, or a fine model of a battle ship.
 # ! battle name name     from this battle on it is another ship of the same name. Otherwise a ship of the same name, navy and size
 #                      within 30 years is taken for the same one.
+# state: begun for a ship that was never finished, planned for one that was never begun.
 # look: what is uncertain about the model. data: entry of Wikidata with year and size. see: address and title of a source, may repeat.
 
 ! fourdays eendracht

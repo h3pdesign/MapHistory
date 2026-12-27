@@ -41,7 +41,7 @@ export function createCastles(leave){
   languageButton(header)
   q('[data-back]').append(icon(ArrowLeft))
   q('[data-back]').onclick=()=>leave()
-  const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=[...new Map(castles3d.map(c=>[c.place[0],c.place])).values()]
+  const search=q('[type=search]'),order=q('select'),chips=q('.shipPeriods'),lands=grouped(castles3d,c=>c.place[0]).sort((a,b)=>b[1].length-a[1].length).map(([,all])=>all[0].place)
   const wall=tileWall({host:q('.shipTiles'),root:q('.shipWall'),more:q('.shipMore'),tile:c=>button('shipTile',()=>{leaving();show(c)},Object.assign(new Image(480,320),{src:c.picture,alt:'',decoding:'async',loading:'lazy'}),make('strong','',of(c.name)),make('small','',[of(c.place),spanText(c.years)].join(' · ')),make('small','',of(c.about)))})
   let land=''
   let entry=null,castle=null,stage=null,year=0,cut=null,named=false,asked=0,labels=[]
@@ -73,7 +73,7 @@ export function createCastles(leave){
     order.setAttribute('aria-label',t('Order','Sortierung'));order.replaceChildren(...Object.entries(orders).map(([id,name])=>new Option(of(name),id)));order.value=chosen
     chips.setAttribute('aria-label',t('Country','Land'))
     chips.replaceChildren(...[['','All','Alle'],...lands.map(l=>[l[0],...l])].map(([id,...name])=>{const b=button('',()=>{land=id;filter()},of(name));b.dataset.land=id;return b}))
-    q('.shipLead').textContent=t('Castles rebuilt stone by stone, from the measured outline to roofs, halls and cellars. Choose one to walk around it, go through its building stages and cut it open.','Burgen, Stein für Stein nachgebaut, vom vermessenen Grundriss bis zu Dächern, Sälen und Kellern. Wählen Sie eine, um sie zu umrunden, ihre Bauphasen anzusehen und sie aufzuschneiden.')
+    q('.shipLead').textContent=t('Castles and palaces, rebuilt from official surveys and measured plans, with walls, roofs, gardens and the land around them. Choose one to walk around it. Krak, Bodiam and Conwy can also be seen in their building stages and cut open.','Burgen und Schlösser, nachgebaut nach amtlichen Vermessungen und Plänen, mit Mauern, Dächern, Gärten und dem Land ringsum. Wählen Sie eines, um es zu umrunden. Krak, Bodiam und Conwy lassen sich auch in ihren Bauphasen ansehen und aufschneiden.')
     q('.shipMore').textContent=t('Show more castles','Weitere Burgen zeigen')
     filter()
   }
@@ -88,7 +88,7 @@ export function createCastles(leave){
   function drawSwitches(){
     const one=(sign,name,on,run)=>{const b=label(button('',run,icon(sign),make('span','',name)),name);if(on!==null)b.setAttribute('aria-pressed',String(on));return b}
     switches.replaceChildren(
-      one(Scissors,t('Cut open','Aufschneiden'),!!cut,()=>setCut(cut?null:castle.cuts[0])),
+      ...castle.cuts.length?[one(Scissors,t('Cut open','Aufschneiden'),!!cut,()=>setCut(cut?null:castle.cuts[0]))]:[],
       one(Tag,t('Names','Namen'),named,()=>{named=!named;drawSwitches();drawNames()}),
       one(whole()?Minimize:Maximize,whole()?t('Exit full screen','Vollbild beenden'):t('Full screen','Vollbild'),null,()=>fullscreen(!whole())))
     switches.lastChild.classList.add('castleFull')
@@ -108,6 +108,7 @@ export function createCastles(leave){
     cuts.replaceChildren(...castle.cuts.map(c=>{const b=button('',()=>setCut(c),of(c[0]));b.setAttribute('aria-pressed',String(c[0]===cut[0]));return b}),range)
   }
   function drawTimes(){
+    times.hidden=castle.stages.length<2
     times.setAttribute('aria-label',t('Building stages','Bauphasen'))
     times.replaceChildren(...castle.stages.map(([y,name])=>{const b=button('',()=>{leaving();setYear(y)},make('b','',String(y)),make('span','',of(name)));b.setAttribute('aria-pressed',String(y===year));return b}))
     const on=times.querySelector('[aria-pressed=true]')
@@ -153,11 +154,11 @@ export function createCastles(leave){
     page.replaceChildren(...[make('p','castleKicker',of(entry.place)),make('h2','',of(entry.name)),make('p','castleLead',of(entry.about)),castle&&phase(),
       castle&&make('h3','',t('Look around','Umsehen')),
       castle&&make('div','castleSights',button('',()=>visit(null),icon(Camera),t('Whole castle','Ganze Burg')),...castle.sights.map(s=>button('',()=>visit(s),of(s[0])))),
-      castle&&make('h3','',t('Cut open','Aufgeschnitten')),
-      castle&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
+      castle?.cuts.length&&make('h3','',t('Cut open','Aufgeschnitten')),
+      castle?.cuts.length&&make('div','castleSights',...castle.cuts.map(c=>button('',()=>{shown();setCut(c)},icon(Scissors),of(c[0])))),
       castle?.story&&make('div','castleStory',...castle.story.map(p=>make('p','',of(p)))),
       make('div','castleActions',button('',()=>openLink('#history?area=ã'),icon(Globe),t('Castles on the map','Burgen auf der Karte')),...(castle?.themes||[]).map(([area,name])=>button('',()=>openLink('#history?area='+area),icon(MapIcon),of(name)))),
-      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
+      castle&&make('details','',make('summary','',t('How exact is this?','Wie genau ist das?')),make('p','',of(castle.about)),make('p','',castle.survey?t('Beyond the garden the land follows the Copernicus elevation model; its fields and trees are made up.','Jenseits des Gartens folgt das Land dem Höhenmodell Copernicus, Felder und Bäume darauf sind erfunden.'):t('The land around follows the Copernicus elevation model. Its fields, trees and rocks are made up, and so are colours, people and tents.','Das Land ringsum folgt dem Höhenmodell Copernicus. Felder, Bäume und Felsen darauf sind erfunden, ebenso Farben, Menschen und Zelte.')),make('p','castleSources',t('Sources: ','Quellen: '),...castle.sources.flatMap((s,i)=>[i?', ':'',outward(s)]))),
       others.length&&make('h3','',t('More castles in 3D','Weitere Burgen in 3D')),
       others.length&&make('div','castleTiles',...others.map(c=>button('',()=>{leaving();show(c)},Object.assign(new Image(),{src:c.picture,alt:'',loading:'lazy'}),make('strong','',of(c.name)),make('small','',of(c.place))))),
       make('div','castleActions',button('',()=>{leaving();gallery()},icon(LayoutGrid),t('All castles in 3D','Alle Burgen in 3D')))].filter(Boolean))
