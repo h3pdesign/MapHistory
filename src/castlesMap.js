@@ -107,8 +107,8 @@ export function castlesMap(draw){
       mark.drawn=true
       boxes.push(box)
       if(model){
-        // A tower stands no taller than three times the usual width.
-        const tall=model.naturalHeight/model.naturalWidth,wide=r*2.5/Math.max(1,tall/3),high=wide*tall,top=y+r*.62-high
+        // A tower stands no taller than twice the usual width.
+        const tall=model.naturalHeight/model.naturalWidth,wide=Math.min(r*2.5,r*5/tall),high=wide*tall,top=y+r*.62-high
         ctx.drawImage(model,x-wide/2,top,wide,high);shown.push([item,x,y,r,mark,state,[x-wide/2,top,x+wide/2,top+high]])
         continue
       }
