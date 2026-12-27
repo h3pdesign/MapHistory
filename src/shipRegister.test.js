@@ -99,7 +99,8 @@ test('measured ships carry their own length, beam and source into the model',()=
     const [length,beam,ports]=d.model.own
     assert.ok(length>20&&length<65&&length/beam>3&&length/beam<5&&ports>=0&&ports<18,`${id} ${d.model.own}`)
     assert.deepEqual(d.size,[length,beam])
-    assert.match(d.measured[1],/^https:/)
+    // Ships from data/navies/sailing-ships.txt name the source of their measures among their other sources.
+    assert.match((d.measured||d.see[0])[1],/^https:/,id)
   }
 })
 
