@@ -188,6 +188,7 @@ export function craftFittings(kit){
     else if(name==='japan'){patch(white,0,1,0,1);shape(red,Array.from({length:20},(_,i)=>[.5+.3*Math.cos(i*Math.PI/10)*h/w,.5+.3*Math.sin(i*Math.PI/10)]),.012)}
     else if(name==='liberia'){for(let k=0;k<11;k++)patch(k%2?white:red,0,1,k/11,(k+1)/11);patch(blue,0,.29,0,5/11,.012);star(.145,.23,.15,white,.02)}
     else if(name==='panama'){patch(white,0,1,0,1);patch(red,.5,1,0,.5,.01);patch(blue,0,.5,.5,1,.01);star(.25,.25,.15,blue,.014);star(.75,.75,.15,red,.014)}
+    else if(name==='bahamas'){patch([.02,.3,.36],0,1,0,1/3);patch(yellow,0,1,1/3,2/3);patch([.02,.3,.36],0,1,2/3,1);shape(black,[[0,0],[.45,.5],[0,1]],.012)}
     else if(name==='singapore'){patch(red,0,1,0,.5);patch(white,0,1,.5,1);shape(white,Array.from({length:16},(_,i)=>[.16+.16*Math.cos(i*Math.PI/8)*h/w,.25+.16*Math.sin(i*Math.PI/8)]),.012);shape(red,Array.from({length:16},(_,i)=>[.2+.15*Math.cos(i*Math.PI/8)*h/w,.25+.15*Math.sin(i*Math.PI/8)]),.016)}
     else{stripes();patch(blue,0,.42,0,.54,.012);for(let j=0;j<5;j++)for(let i=0;i<6;i++)star(.035+i*.07,.055+j*.108,.03,white,.02)}
   }

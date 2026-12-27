@@ -49,7 +49,7 @@ craft.merchant=(kit,c,detail)=>{
   // Raised walks: [from p, to p, floor, z, height over the floor]
   for(const [p,q,y,z,h] of c.walks||[]){const a=X(p),b=X(q),m=Math.max(2,Math.round(Math.abs(a-b)/6));steel(()=>{box((a+b)/2,y+h-.12,z,Math.abs(a-b),.12,1.5);for(let i=0;i<=m;i++)for(const s of [1,-1])spar([mix(a,b,i/m),y,z+s*.65],[mix(a,b,i/m),y+h,z+s*.65],.09,.09,5)},shade(.8));if(fine)for(const s of [1,-1])railing([[a,y+h,z+s*.72],[b,y+h,z+s*.72]],{step:2.4,heights:[.5,1],r:.022})}
   // Round tank tops: [p, z, foot, radius, share of the ball above the foot, colour]
-  for(const [p,z,y,r,share=1,colour] of c.balls||[])using({kind:0,colour:colour||[.6,.6,.57]},()=>ball([X(p),y+r*(share*2-1),z],r,fine?30:16,1))
+  for(const [p,z,y,r,share=1,colour] of c.balls||[])using({kind:0,colour:colour||[.6,.6,.57]},()=>{const o=y+r*(share*2-1),m=fine?16:6;turned([X(p),o-r,z],[X(p),o+r,z],Array.from({length:m+1},(_,i)=>[(1-Math.cos(i/m*Math.PI))/2,Math.sin(i/m*Math.PI)*r+.001]),fine?36:16)})
   // Travelling cranes that span the deck: [p, floor, height, half span, reach over the side, colour]
   for(const [p,y,h,half,reach,colour] of c.gantries||[]){const x=X(p);steel(()=>{for(const f of [3.4,-3.4])for(const s of [1,-1]){spar([x+f,y+.8,s*half],[x+f*.55,y+h,s*half],.42,.34,8);box(x+f,y,s*half,1.5,.9,.9);spar([x+f,y+h*.45,s*half],[x-f,y+h*.45,s*half],.16,.16,6)}
     for(const f of [1.9,-1.9]){box(x+f,y+h,0,.5,1.3,(half+reach)*2);for(let i=0;i<(half+reach)/1.6;i++)for(const s of [1,-1])spar([x+f,y+h+1.3,s*i*1.6],[x+f,y+h+2.6,s*(i+.5)*1.6],.08,.08,4)}for(const f of [1.9,-1.9])box(x+f,y+h+2.55,0,.3,.3,(half+reach)*2);for(const s of [1,-1])box(x,y+h+.1,s*(half+reach-.3),4.2,.9,.4);box(x,y+h+1.35,half*.3,4,1.8,2.6,.2)},colour)}
@@ -63,4 +63,25 @@ craft.merchant=(kit,c,detail)=>{
   for(const [p,q,y,n,r=.45] of c.tyres||[])using({kind:0,colour:[.02,.02,.021]},()=>{for(const s of [1,-1])for(let i=0;i<n;i++){const e=skin(mix(p,q,i/(n-1)),y,s);turned([e[0],y,e[2]],[e[0],y,e[2]+s*.3],[[0,r*.9],[.3,r],[.7,r],[1,r*.8],[1,r*.4],[.6,r*.4]],14)}})
   // Bulwark on the deck edge: [from p, to p, height, colour]
   for(const [p,q,h,colour] of c.bulwarks||[])steel(()=>{const m=Math.max(4,Math.round((q-p)*60)),at=(i,k,s)=>{const o=mix(p,q,i/m),e=skin(o,deck(o),s);return [e[0],e[1]+k*h,e[2]]};for(const s of [1,-1])for(let i=0;i<m;i++)for(const d of [1,-1])face([at(i,0,s),at(i+1,0,s),at(i+1,1,s),at(i,1,s)].map(v=>[v[0],v[1],v[2]+d*.05]),null,[0,0,d]);if(p<=.001)for(const d of [1,-1])face([at(0,0,1),at(0,0,-1),at(0,1,-1),at(0,1,1)].map(v=>[v[0]+d*.05,v[1],v[2]]),null,[d,0,0])},colour||paint.hull)
+  // Ferries, fishing boats, tugs and research ships of src/civilClasses.js. Gallows that hold the trawl over the side or the stern: [p, half the distance or z, floor, height]
+  for(const [p,z,y,h] of c.gallows||[])steel(()=>{const x=X(p),r=.13+h*.012;if(h>4.5){for(const s of [1,-1])spar([x,y,s*z],[x-1.2,y+h,s*z],r*1.6,r*1.2,8);spar([x-1.2,y+h,-z],[x-1.2,y+h,z],r*1.4,r*1.4,8);for(const s of [1,-1])ball([x-1.2,y+h-.7,s*z*.6],.4,8,1)}
+    else for(const s of [1,-1]){const q=.75,o=Array.from({length:9},(_,i)=>{const w=i/8*Math.PI;return [x+q*Math.cos(w),y+h-q+q*Math.sin(w),s*z]});for(const e of [1,-1])spar([x+q*e*1.5,y,s*(z-.1)],o[e>0?0:8],r,r,7);o.slice(1).forEach((b,i)=>spar(o[i],b,r,r,7));ball([x,y+h-.45,s*(z+.15)],.24,8,1)}},shade(.55))
+  // A ramp in the stern for the trawl: [from p, half breadth, floor]
+  for(const [p,w,y] of c.ramp?[c.ramp]:[]){using({kind:0,colour:[.05,.052,.055]},()=>face([[X(p),y+.06,-w],[X(p),y+.06,w],[X(1)-.1,y+.06,w],[X(1)-.1,y+.06,-w]],null,[0,1,0]));using({kind:0,colour:[.045,.047,.05]},()=>face([[X(1)-.12,1,-w*.9],[X(1)-.12,1,w*.9],[X(1)-.12,y,w],[X(1)-.12,y,-w]],null,[-1,0,0]))
+    steel(()=>{for(const s of [1,-1])box((X(p)+X(1))/2,y,s*w,X(p)-X(1),1.1,.3)},shade(.8))}
+  // Booms, yards and a bowsprit: [one end [p, y, z], the other, radius there, radius here, colour]
+  for(const [a,b,r,q,colour] of c.spars||[])steel(()=>spar([X(a[0]),a[1],a[2]],[X(b[0]),b[1],b[2]],r,q,fine?10:6),colour)
+  // Water guns: [p, z, foot, height, bearing]
+  for(const [p,z,y,h,way=0] of c.monitors||[]){const x=X(p),w=way*Math.PI/180,u=[Math.cos(w),Math.sin(w)];steel(()=>turned([x,y,z],[x,y+h*.6,z],[[0,.3],[.3,.18],[1,.2]],10),[.4,.05,.03]);steel(()=>{ball([x,y+h*.65,z],.27,10,1);spar([x-u[0]*.3,y+h*.6,z-u[1]*.3],[x+u[0]*h,y+h*1.1,z+u[1]*h],.17,.09,9)},[.45,.31,.1])}
+  // Air screws: [p, z, height of the axis, radius], and the fins behind them: [p, z, foot, length, height, colour]
+  for(const [p,z,y,r] of c.screws||[]){const x=X(p);steel(()=>{turned([x-1.1,y,z],[x+1.5,y,z],[[0,.2],[.3,.55],[.75,.5],[1,.05]],12);for(let i=0;i<4;i++){const w=i*Math.PI/2+.4,o=(k,d)=>[x+1+d*.18,y+Math.cos(w)*k-Math.sin(w)*d,z+Math.sin(w)*k+Math.cos(w)*d];for(const s of [1,-1])face([o(.3,-.16),o(r,-.24),o(r,.24),o(.3,.16)],null,[s,0,0])}},[.5,.5,.47])}
+  for(const [p,z,y,l,h,colour] of c.fins||[])steel(()=>kit.prism([[X(p)+l/2,z-.2],[X(p)+l/2,z+.2],[X(p)-l/2,z+.1],[X(p)-l/2,z-.1]],[[X(p)-l*.1,z-.12],[X(p)-l*.1,z+.12],[X(p)-l/2,z+.08],[X(p)-l/2,z-.08]],y,y+h),colour)
+  // Diving saucers: [p, z, floor]
+  for(const [p,z,y] of c.saucers||[])steel(()=>{turned([X(p),y+.3,z],[X(p),y+1.7,z],[[0,.4],[.2,1.1],[.45,1.4],[.7,1.1],[.95,.4],[1,.05]],20);for(const q of [.5,-.5])spar([X(p)+q,y,z-.8],[X(p)+q,y,z+.8],.1,.1,6)},[.55,.4,.04])
+  // Drill pipe in its rack: [p, z, floor, length, height, breadth]
+  for(const [p,z,y,l,h,w] of c.racks||[]){const x=X(p);steel(()=>{for(let i=0;i<5;i++)for(const s of [1,-1])box(x+(i/4-.5)*l,y,z+s*w/2,.4,h+.5,.4)},[.45,.32,.05]);using({kind:0,colour:[.17,.13,.1]},()=>{const r=.26,m=Math.floor(w/r/2)-1;for(let j=0;j*r*1.8<h;j++)for(let i=0;i<m;i++)if(j*r*1.8+r*2>=h||i===0||i===m-1)spar([x-l/2+.3,y+r+j*r*1.8,z+(i-(m-1)/2)*r*2],[x+l/2-.3,y+r+j*r*1.8,z+(i-(m-1)/2)*r*2],r*.9,r*.9,6)})}
+  // A rainbow on the bow: [p of the middle, foot, height]
+  for(const [p,y,h] of c.arcs||[])[[.42,.03,.03],[.5,.2,.02],[.55,.42,.03],[.06,.3,.1],[.05,.14,.4]].forEach((colour,i)=>using({kind:0,colour},()=>{for(const s of [1,-1])for(let k=0;k<12;k++){const o=(w,d)=>{const f=p-.045+w*.1,v=y+(.25+.75*Math.sin(w*Math.PI/2))*(h-(i+d)*.24)*.9,e=skin(f,Math.min(v,deck(f)-.05),s);return [e[0],e[1],e[2]+.05*s]};face([o(k/12,0),o((k+1)/12,0),o((k+1)/12,1),o(k/12,1)],null,[0,0,s])}}))
+  // Water slides that wind down: [p, z, floor, height, radius, colour]
+  for(const [p,z,y,h,r,colour] of c.chutes||[]){const x=X(p),m=fine?64:24,at=k=>{const w=k*Math.PI*5,q=r*(1-.25*k);return [x+Math.cos(w)*q,y+h*(1-k)+.8,z+Math.sin(w)*q]};steel(()=>{for(let i=0;i<m;i++)spar(at(i/m),at((i+1)/m),.75,.75,fine?8:5)},colour);steel(()=>{for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])spar([x+a*r*.6,y,z+b*r*.6],[x+a*r*.6,y+h,z+b*r*.6],.22,.22,6);box(x,y+h,z,r*1.6,.25,r*1.6)})}
 }
