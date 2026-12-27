@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
 import {battles} from './battles/index.js'
 import {landModels} from './land/register.js'
-import {halls,maps,pieces} from './napoleonMuseum/halls.js'
+import {event,halls,maps,pieces} from './napoleonMuseum/halls.js'
 import {people} from './napoleonMuseum/people.js'
 import {works} from './napoleonMuseum/works.js'
 import {objects} from './napoleonMuseum/objects.js'
@@ -43,10 +43,12 @@ test('every painting and portrait is free and has its files, every object its mo
 })
 test('pieces with a place on the map lead to an event',()=>{
   const events=new Set(readdirSync(new URL('../data/',import.meta.url)).filter(f=>f.startsWith('chronology')).flatMap(f=>read('../data/'+f).split('\n')).map(row=>{const [head,en]=row.split('|');return head.replace('~','').split('/')[0].trim()+' '+en?.trim()}))
-  for(const [id,to] of Object.entries(maps)){
+  const listed=halls.flatMap(h=>h.battles.filter(([,key])=>!key.startsWith('battle:')||leads(key,h.id)).map(([,key])=>[h.hang[0],event(key,9)]))
+  assert.ok(listed.length>15)
+  for(const [id,to] of [...Object.entries(maps),...listed]){
     assert.ok(pieces.has(id),id)
-    const event=new URLSearchParams(to.split('?')[1]).get('event')
-    assert.ok([...events].some(e=>e.startsWith(event.split(' ')[0])&&e.includes(event.slice(5)))||read('./stories/napoleon.js').includes(event),event)
+    const key=new URLSearchParams(to.split('?')[1]).get('event')
+    assert.ok([...events].some(e=>e.startsWith(key.split(' ')[0])&&e.includes(key.slice(5)))||read('./stories/napoleon.js').includes(key),key)
   }
 })
 test('the temperature falls on the chart as it falls on Minard’s sheet',()=>{
