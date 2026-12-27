@@ -153,6 +153,7 @@ final class RegionalModel {
 }
 
 struct RegionalTV: View {
+    /// A region, with the number of a sheet after a slash if another than the first is to be shown.
     var start:String?=nil
     @State private var model=RegionalModel()
     @State private var full=false
@@ -172,6 +173,7 @@ struct RegionalTV: View {
                     Button(tr("Sites","Fundorte")) {tab=1;model.showSites=true}.buttonStyle(.tv(on:tab==1))
                     Button(tr("Tools","Tools")) {tab=2}.buttonStyle(.tv(on:tab==2))
                     Spacer(minLength:0)
+                    NavigationLink(value:Destination.museum("maps")) {Image(systemName:"building.columns")}.buttonStyle(.tv).accessibilityLabel(tr("All maps in halls","Alle Karten in Sälen")).accessibilityIdentifier("museum")
                     IconButton(title:tr("Full screen","Vollbild"),icon:"arrow.up.left.and.arrow.down.right") {model.tool = .none;full=true}
                 }
                 if model.region != nil {
@@ -205,7 +207,13 @@ struct RegionalTV: View {
             if input.step != 0 {model.step(input.step)}
             model.camera.advance(dt,input)
         }
-        .onAppear {Music.shared.set(.start);if model.region==nil,let first=Region.all.first(where:{ $0.id==start }) ?? Region.all.first {model.open(first)}}
+        .onAppear {Music.shared.set(.start);
+            let wanted=(start ?? "").split(separator:"/")
+            if model.region==nil,let first=Region.all.first(where:{ $0.id==wanted.first ?? "" }) ?? Region.all.first {
+                model.open(first)
+                if wanted.count>1,let sheet=Int(wanted[1]),first.layers.indices.contains(sheet) {model.sheet=sheet}
+            }
+        }
         .task(id:"\(model.region?.id ?? "")/\(model.sheet)") {
             guard let region=model.region else {return}
             image=nil

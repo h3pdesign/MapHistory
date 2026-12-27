@@ -732,6 +732,42 @@ final class RemoteTests: XCTestCase {
     }
 
     /// Inventions as models: letters are enciphered, a slider makes a lamp glow, a telegraph key sounds as long as it is held, and the model turns.
+    /// Every kind of exhibit leads to its page, and the monastery's plan and clock answer the remote.
+    func testMuseums() {
+        func visit(_ museum:String,_ exhibit:String,from way:XCUIRemote.Button = .down,shows:(XCUIApplication)->XCUIElement) {
+            let app=launch("museum/"+museum),one=app.buttons["exhibit "+exhibit].firstMatch
+            XCTAssertTrue(one.waitForExistence(timeout:30),museum)
+            focus(one,way,in:app)
+            snapshot(museum)
+            remote.press(.select)
+            XCTAssertTrue(shows(app).waitForExistence(timeout:20),museum+" leads on")
+            sleep(4)
+            snapshot(museum+" leads on")
+        }
+        visit("rulers/shoguns","yoritomo") { $0.buttons["museum"].firstMatch }
+        visit("orders","maronites") { $0.buttons["museum"].firstMatch }
+        visit("orders/houses","macarius") { $0.buttons["Full screen"].firstMatch }
+        visit("maps","aarhus") { $0.buttons["museum"].firstMatch }
+        var app=launch("museum/orders/built")
+        let room=app.buttons["room 3"]
+        XCTAssertTrue(room.waitForExistence(timeout:30))
+        focus(app.buttons["pattern charterhouse"].firstMatch,.right,in:app)
+        remote.press(.select)
+        sleep(1)
+        snapshot("A charterhouse")
+        remote.press(.right)
+        remote.press(.select)
+        sleep(1)
+        snapshot("A monastery of the East")
+        app=launch("museum/orders/day")
+        let clock=app.buttons["dayClock"]
+        XCTAssertTrue(clock.waitForExistence(timeout:30))
+        focus(clock,.down,in:app)
+        let before=clock.value as? String
+        for _ in 0..<44 {remote.press(.right)}
+        XCTAssertNotEqual(before,clock.value as? String)
+        snapshot("Evening in the monastery")
+    }
     func testInventionModels() {
         var app=launch("invention/enigma")
         let encipher=app.buttons["Encipher"]

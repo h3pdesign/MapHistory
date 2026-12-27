@@ -33,6 +33,7 @@ t He compared his own measurements with some that were 150 years old. All the st
 p 29.72 40.43|~-190|Nicaea~Nikaia|Born in Bithynia, today İznik.|Geboren in Bithynien, heute İznik.
 p 28.223 36.444|~-150|Rhodes~Rhodos|Observes here for most of his life.|Beobachtet hier den größten Teil seines Lebens.
 e -190|Birth of Hipparchus
+e -150|Hipparchus asks for eclipses at the same hour
 i armillary
 l ptolemy|built upon his work|baute auf seinem Werk auf
 q MacTutor: Hipparchus|https://mathshistory.st-andrews.ac.uk/Biographies/Hipparchus/
@@ -190,6 +191,7 @@ e 1589|Galileo teaches mathematics in Pisa
 e 1592|Galileo's thermoscope
 e 1632|Galileo's Dialogue on the Two Chief World Systems
 e 1638|Galileo's Two New Sciences
+e 1636|Galileo offers Jupiter’s moons to the Dutch
 i telescope planets
 l copernicus|whom he defended|den er verteidigte
 l kepler|wrote letters to him|stand mit ihm im Briefwechsel
@@ -213,6 +215,8 @@ t With his brother he ground better lenses than anyone else. With them he found 
 p 4.312 52.08|1629|The Hague~Den Haag|Born here; Titan and the ring.|Hier geboren; Titan und der Ring.
 p 2.336 48.836|1666–1681|Paris|The leading member of the new Academy.|Führendes Mitglied der neuen Akademie.
 e 1656|Huygens' pendulum clock
+e 1664|Holmes trusts the clocks of Huygens
+e 1687|Huygens’ clocks return from the Cape
 i telescope
 l cassini|found the gap in the ring|fand die Lücke im Ring
 l romer|sent him his result on light|teilte ihm sein Ergebnis über das Licht mit
@@ -224,6 +228,8 @@ t In Bologna he drew a line of the noon Sun across the floor of a church. Louis 
 p 7.67 43.87|1625|Perinaldo|Born in the hills of Liguria.|Geboren in den Hügeln Liguriens.
 p 11.343 44.494|1650–1669|Bologna|Professor; the line of the Sun in San Petronio.|Professor; die Sonnenlinie in San Petronio.
 p 2.336 48.836|1669–1712|Paris|First head of the observatory.|Erster Leiter der Sternwarte.
+e 1668|Cassini’s tables of Jupiter’s moons
+e 1682|A new map makes France smaller
 i planets
 l romer|his colleague, whose speed of light he doubted|sein Kollege, dessen Lichtgeschwindigkeit er bezweifelte
 l huygens|saw the ring before him|sah den Ring vor ihm
@@ -266,6 +272,7 @@ p 18.65 54.353|1679|Gdańsk~Danzig|Observes for two months with Hevelius.|Beobac
 p -1.254 51.755|1704|Oxford|Professor of geometry.|Professor für Geometrie.
 p -0.001 51.478|1720–1742|Greenwich|Second Astronomer Royal.|Zweiter Königlicher Astronom.
 e 1677|Edmond Halley maps the southern stars
+e 1700|Halley sails to the ice to measure the compass
 i kepler
 l newton|whose Principia he paid for|dessen Principia er bezahlte
 l bradley|followed him at Greenwich|folgte ihm in Greenwich
