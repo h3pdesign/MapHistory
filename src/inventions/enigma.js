@@ -1,8 +1,9 @@
 import {black,brass,drum,ease,gone,letter,oak,place,steel,upright} from './tools.js'
+import {encipher} from '../enigmaCipher.js'
 export const motion=['Type a message','Eine Nachricht tippen'],look=[20,34,1]
 const white=['#e9e5da','enamel'],metal=['#26282a','iron'],rows=['QWERTZUIO','ASDFGHJK','PYXCVBNML'],PACE=.9
-// Keys pressed and lamps that light. The real machine never gives a letter back as itself, so neither does this one.
-const typed='WETTER',shown='XKQPLD'
+// Keys pressed and lamps that light: enciphered with the wiring of the real rotors I, II and III, from the position in the windows and with the cables drawn below.
+const typed='WETTER',START='MAP',{text:shown,windows}=encipher(typed,{start:START,plugs:'WG UM SV OJ PR XK'})
 export function draw(k){
   const press=t=>{const s=t%PACE;return t>0?ease(s,.05,.2)-ease(s,.55,.7):0},count=t=>Math.floor(t/PACE)%typed.length
   const X=(row,i)=>-.44+i*.11+[0,.03,0][row],lampZ=row=>-.12+row*.115,keyZ=row=>.3+row*.125,TOP=.5
@@ -14,7 +15,8 @@ export function draw(k){
   // Rotors: the edge with its notches comes through the lid beside a small window.
   k.pad([0,TOP+.03,-.4],[1.02,.09,.32],black,[],.03)
   for(let r=0;r<3;r++)k.moves(t=>place(-.22+r*.2,TOP-.02,-.4,[r===2?(Math.floor(t/PACE)+(t>0?ease(t%PACE,.05,.2):0))*Math.PI/13:.1*r,0,0]),()=>{k.turned(drum(-.022,.022,.142),steel,{n:52});for(let i=0;i<26;i++){const a=i*Math.PI/13;k.box([0,Math.cos(a)*.145,Math.sin(a)*.145],[.044,.014,.017],steel,[a,0,0])}})
-  for(let r=0;r<3;r++){k.box([-.29+r*.2,TOP+.078,-.4],[.06,.006,.07],steel);k.box([-.29+r*.2,TOP+.081,-.4],[.042,.004,.05],white);letter(k,'MAP'[r],[-.29+r*.2,TOP+.084,-.4],.032,['#22201e','shade'])}
+  for(let r=0;r<3;r++){k.box([-.29+r*.2,TOP+.078,-.4],[.06,.006,.07],steel);k.box([-.29+r*.2,TOP+.081,-.4],[.042,.004,.05],white);if(r<2)letter(k,START[r],[-.29+r*.2,TOP+.084,-.4],.032,['#22201e','shade'])}
+  ;[START,...windows].forEach((seen,i)=>k.moves(t=>i===(t<=0?0:count(t)+(t%PACE>.12?1:0)||(t>PACE?typed.length:0))?place(0,0,0):gone(),()=>letter(k,seen[2],[.11,TOP+.084,-.4],.032,['#22201e','shade'])))
   for(const x of [-.43,.4])upright(k,[[0,.03],[.02,.03],[.025,.018],[.03,0]],brass,[x,TOP+.075,-.4],18);upright(k,[[0,.045],[.02,.045],[.03,.02],[.05,0]],black,[.45,TOP+.06,-.29],22)
   // Lamps under round windows
   k.pad([0,TOP+.005,-.005],[1.06,.03,.38],black,[],.012)

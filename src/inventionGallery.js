@@ -1,4 +1,4 @@
-import {createElement,ChevronLeft,ChevronRight,Landmark,MapPin,Play,Square,Rotate3d,X} from 'lucide'
+import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,MapPin,Play,Square,Rotate3d,X} from 'lucide'
 import './inventionGallery.css'
 import {fetch} from './files.js'
 import {exhibit,hall,hallPlan} from './museum.js'
@@ -346,11 +346,20 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     // The original drawing with its explanation takes the place of its picture.
     const plate=section.querySelector(':scope>.technicalDrawing')
     if(plate&&!model&&!machine)show.replaceChildren(plate)
-    if(model){
-      const links=make('div'),a=Object.assign(make('a'),{href:model.link})
+    // An experiment of the science museum that belongs to it, such as a cipher machine to type on
+    const lab=(await import('./scienceLabs.js')).labOf(item.row[0]+' '+item.row[9])
+    if(!section.isConnected)return
+    if(model||lab){
+      const links=make('div'),opens=(href,icon,words)=>{
+        const a=Object.assign(make('a'),{href})
+        a.append(createElement(icon),words)
+        a.onclick=e=>{e.preventDefault();leaving();openLink(href)}
+        return a
+      }
       links.className='battleLinks'
-      if(model.own)links.append(Object.assign(make('small',t(...(await import('./inventions/index.js')).looks[model.own])),{className:'modelNote'}))
-      else{a.append(createElement(Rotate3d),t('More about this model','Mehr zu diesem Modell'));a.onclick=e=>{e.preventDefault();leaving();openLink(model.link)};links.append(a)}
+      if(lab)links.append(opens('#science?lab='+lab.id,FlaskConical,t('Try it: ','Ausprobieren: ')+t(...lab.title)))
+      if(model?.own)links.append(Object.assign(make('small',t(...(await import('./inventions/index.js')).looks[model.own])),{className:'modelNote'}))
+      else if(model)links.append(opens(model.link,Rotate3d,t('More about this model','Mehr zu diesem Modell')))
       section.querySelector(':scope>p')?.after(links)
     }
   }

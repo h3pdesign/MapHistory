@@ -419,3 +419,239 @@ de Das einzige noch erhaltene Schiff der Cleveland-Klasse. Für den Krieg kam si
 look She is shown as finished in 1945. The museum shows her as a missile cruiser. | Gezeigt ist sie wie bei der Fertigstellung 1945. Im Museum ist sie als Raketenkreuzer zu sehen.
 see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
 see https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-usn/usnsh-l/clg4.htm US Navy, Naval Historical Center, USS Little Rock (CLG-4)
+
+= steel:Fanning (DD-37) | destroyer | usa | 1912
+model paulding10 usa
+built 1912 | Newport News | Newport News
+rig Turbines, 30 knots | Turbinen, 30 Knoten
+crew 75 | 75
+fate Sold for scrap on 2 May 1934 | Am 2. Mai 1934 zum Abbruch verkauft
+en On 17 November 1917, south of Queenstown in Ireland, a lookout saw a thin periscope for a few seconds. The Fanning turned, her first depth charges crippled U 58, and the Nicholson joined in. The submarine came up with her crew on deck, hands raised. It was the first time American destroyers sank a U-boat.
+de Am 17. November 1917 sah ein Ausguck südlich von Queenstown in Irland für wenige Sekunden ein dünnes Sehrohr. Die Fanning drehte, ihre ersten Wasserbomben machten U 58 manövrierunfähig, und die Nicholson kam dazu. Das U-Boot tauchte auf, die Besatzung mit erhobenen Händen an Deck. Es war das erste Mal, dass amerikanische Zerstörer ein U-Boot versenkten.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, vol. 2
+
+= steel:Jacob Jones (DD-61) | destroyer | usa | 1916
+model cassin13 usa
+built 1915 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Turbines, 29 knots | Turbinen, 29 Knoten
+crew 99 | 99
+fate Torpedoed by U 53 off the Scilly Isles on 6 December 1917, 64 dead | Am 6. Dezember 1917 vor den Scilly-Inseln von U 53 torpediert, 64 Tote
+en The only American destroyer sunk by an enemy in the First World War. U 53 hit her from far off, and as the stern went under, her own depth charges blew up. The German commander Hans Rose took two badly injured men on board and radioed the place of the wreck to Queenstown, so that the others could be found.
+de Der einzige amerikanische Zerstörer, den im Ersten Weltkrieg ein Feind versenkte. U 53 traf sie aus großer Entfernung, und als das Heck unterging, explodierten ihre eigenen Wasserbomben. Der deutsche Kommandant Hans Rose nahm zwei Schiffbrüchige an Bord und funkte die Stelle nach Queenstown, damit man die anderen finden konnte.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+
+= steel:Greer | destroyer | usa | 1918
+model ward18 usa48
+built 1918 | Philadelphia, William Cramp | Philadelphia, William Cramp
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+crew 122 | 122
+fate Sold for scrap on 30 November 1945 | Am 30. November 1945 zum Abbruch verkauft
+en On 4 September 1941, with America still at peace, she was carrying mail to Iceland when a British aircraft reported a submarine ahead. The Greer followed U 652 for hours. The submarine fired torpedoes, the destroyer dropped depth charges, and nobody was hit. A week later Roosevelt ordered the navy to shoot at German warships on sight.
+de Am 4. September 1941, Amerika war noch im Frieden, brachte sie Post nach Island, als ein britisches Flugzeug voraus ein U-Boot meldete. Die Greer folgte U 652 stundenlang. Das U-Boot schoss Torpedos, der Zerstörer warf Wasserbomben, niemand wurde getroffen. Eine Woche später befahl Roosevelt der Marine, auf deutsche Kriegsschiffe sofort zu schießen.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+
+= steel:Roper | destroyer | usa | 1919
+model ward18 usa48
+built 1918 | Philadelphia, William Cramp | Philadelphia, William Cramp
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+crew 122 | 122
+fate Struck in October 1945, broken up in 1946 | Im Oktober 1945 gestrichen, 1946 abgebrochen
+en In the first months of 1942 German submarines sank ships almost within sight of the American coast. On the night of 14 April the Roper caught U 85 on the surface off North Carolina, dodged a torpedo and sank her with gunfire. It was the first U-boat that an American warship destroyed off the east coast.
+de In den ersten Monaten 1942 versenkten deutsche U-Boote Schiffe fast in Sichtweite der amerikanischen Küste. In der Nacht zum 14. April stellte die Roper vor North Carolina U 85 über Wasser, wich einem Torpedo aus und versenkte das Boot mit Geschützfeuer. Es war das erste U-Boot, das ein amerikanisches Kriegsschiff vor der Ostküste vernichtete.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+
+= steel:Borie | destroyer | usa | 1920
+model clemson41 usa48
+built 1919 | Philadelphia, William Cramp | Philadelphia, William Cramp
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+crew 122 | 122
+fate Sunk by her own side on 2 November 1943 after ramming U 405 | Am 2. November 1943 nach dem Rammstoß gegen U 405 von eigener Seite versenkt
+en On 1 November 1943 she rammed U 405 in a heavy sea and rode up onto the submarine's deck. For ten minutes the two lay locked together, too close for the big guns, and the crews fought with pistols, a flare gun, a knife and empty shell cases. The submarine sank. The Borie was so badly torn open that she was given up the next day; 27 men died.
+de Am 1. November 1943 rammte sie bei schwerer See U 405 und schob sich auf das Deck des Bootes. Zehn Minuten lagen beide ineinander verkeilt, zu nah für die Geschütze, und die Besatzungen kämpften mit Pistolen, einer Leuchtpistole, einem Messer und leeren Kartuschen. Das U-Boot sank. Die Borie war so weit aufgerissen, dass man sie am nächsten Tag aufgab, 27 Mann starben.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+
+= steel:Edsall (DD-219) | destroyer | usa | 1920
+model clemson41 usa48
+built 1920 | Philadelphia, William Cramp | Philadelphia, William Cramp
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+crew 122 | 122
+fate Sunk by Japanese battleships and cruisers south of Java on 1 March 1942 | Am 1. März 1942 südlich von Java von japanischen Schlachtschiffen und Kreuzern versenkt
+en In January 1942 she helped to sink the Japanese submarine I-124 off Darwin. On 1 March, with men of the lost Langley on board, she met two battleships and two cruisers alone. She twisted through smoke for over an hour while they fired some 1,400 heavy shells and hardly hit, until dive bombers stopped her. The few men who were picked up did not live to return.
+de Im Januar 1942 half sie vor Darwin, das japanische U-Boot I-124 zu versenken. Am 1. März traf sie, Männer der verlorenen Langley an Bord, allein auf zwei Schlachtschiffe und zwei Kreuzer. Über eine Stunde wand sie sich durch Rauch, während jene rund 1400 schwere Granaten verschossen und kaum trafen, bis Sturzkampfbomber sie stoppten. Die wenigen Geretteten kehrten nicht zurück.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, vol. 2
+
+= steel:Stewart (DD-224) | destroyer | usa | 1920
+model clemson41 usa48
+built 1920 | Philadelphia, William Cramp | Philadelphia, William Cramp
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+crew 122 | 122
+fate Sunk as a target off San Francisco on 24 May 1946 | Am 24. Mai 1946 vor San Francisco als Zielschiff versenkt
+en Damaged in Badung Strait, she fell off the blocks in a dock at Surabaya and was blown up and left behind in March 1942. Then American pilots kept reporting one of their own destroyers far behind the enemy's lines, with a strange funnel. The Japanese had raised her and used her as Patrol Boat No. 102. After the war she came home at the end of a tow line.
+de In der Badungstraße beschädigt, fiel sie in Surabaya im Dock von den Pallen und wurde im März 1942 gesprengt und zurückgelassen. Dann meldeten amerikanische Flieger immer wieder einen eigenen Zerstörer weit hinter den feindlichen Linien, mit seltsamem Schornstein. Die Japaner hatten sie gehoben und fuhren sie als Patrouillenboot 102. Nach dem Krieg kam sie an einer Schleppleine heim.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+
+= steel:Reuben James (DD-245) | destroyer | usa | 1920
+model clemson41 usa48
+built 1919 | Camden, New York Shipbuilding | Camden, New York Shipbuilding
+rig Turbines, 35 knots | Turbinen, 35 Knoten
+crew 122 | 122
+fate Torpedoed by U 552 south of Iceland on 31 October 1941 | Am 31. Oktober 1941 südlich von Island von U 552 torpediert
+en The first American warship lost in the Second World War, five weeks before Pearl Harbor. She was guarding a convoy when a torpedo of U 552 set off her forward magazine. Only 44 of about 160 men lived. Woody Guthrie wrote a song that asks for the names of the others.
+de Das erste amerikanische Kriegsschiff, das im Zweiten Weltkrieg verloren ging, fünf Wochen vor Pearl Harbor. Sie schützte einen Geleitzug, als ein Torpedo von U 552 ihre vordere Munitionskammer zündete. Nur 44 von rund 160 Mann überlebten. Woody Guthrie schrieb ein Lied, das nach den Namen der anderen fragt.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+
+= steel:Shaw (DD-373) | destroyer | usa | 1936
+model mahan36 usa48
+built 1935 | Philadelphia Navy Yard | Philadelphia, Marinewerft
+rig Turbines, 36.5 knots | Turbinen, 36,5 Knoten
+crew 158 | 158
+fate Broken up in July 1946 | Im Juli 1946 abgebrochen
+en The picture of her forward magazine blowing up in a floating dock is the best known photograph of Pearl Harbor. The bow was gone, the rest still floated. With a short false bow she steamed to California, got a new one and was back in the war by autumn 1942, off Santa Cruz, New Britain and Leyte.
+de Das Bild, wie ihre vordere Munitionskammer im Schwimmdock in die Luft fliegt, ist die bekannteste Aufnahme von Pearl Harbor. Der Bug war fort, der Rest schwamm noch. Mit einem kurzen Notbug dampfte sie nach Kalifornien, bekam einen neuen und war im Herbst 1942 wieder im Krieg, vor Santa Cruz, Neubritannien und Leyte.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+
+= steel:Kearny | destroyer | usa | 1940
+model gleaves41 usa48
+built 1940 | Kearny, Federal Shipbuilding | Kearny, Federal Shipbuilding
+rig Turbines, 37 knots | Turbinen, 37 Knoten
+crew 276 | 276
+fate In reserve from 7 March 1946 | Ab 7. März 1946 in der Reserve
+en On 17 October 1941 she came to help a convoy south of Iceland, and U 568 torpedoed her. Eleven men died, the first Americans killed by the enemy in this war, but the bulkheads held and she reached Iceland under her own steam. “America has been attacked,” said Roosevelt. War was still seven weeks away.
+de Am 17. Oktober 1941 kam sie südlich von Island einem Geleitzug zu Hilfe, und U 568 torpedierte sie. Elf Mann starben, die ersten Amerikaner, die in diesem Krieg durch den Feind fielen, doch die Schotten hielten, und sie erreichte Island mit eigener Kraft. „Amerika ist angegriffen worden“, sagte Roosevelt. Der Krieg war noch sieben Wochen entfernt.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+
+= steel:Corry | destroyer | usa | 1941
+model gleaves41 usa48
+built 1941 | Charleston Navy Yard | Charleston, Marinewerft
+rig Turbines, 37 knots | Turbinen, 37 Knoten
+crew 276 | 276
+fate Sunk off Utah Beach on 6 June 1944 | Am 6. Juni 1944 vor dem Strand Utah versenkt
+en On D-Day she fired on the batteries behind Utah Beach from very close in. The aircraft that should have hidden her in smoke had been shot down. At 6:33, almost at the minute of the landing, she broke in two, by a mine according to the navy, by German shells according to many of her men.
+de Am D-Day beschoss sie aus nächster Nähe die Batterien hinter dem Strand Utah. Das Flugzeug, das sie im Rauch verbergen sollte, war abgeschossen. Um 6:33 Uhr, fast in der Minute der Landung, brach sie entzwei, durch eine Mine, sagt die Marine, durch deutsche Granaten, sagen viele ihrer Männer.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, vol. 2
+
+= steel:O'Bannon | destroyer | usa | 1942
+model fletcher usa48
+built 1942 | Bath Iron Works, Maine | Bath Iron Works, Maine
+rig Turbines, 38 knots | Turbinen, 38 Knoten
+crew 329 | 329
+fate Served until 1970 | Diente bis 1970
+en No American destroyer earned more battle stars, seventeen, and not one of her men was killed. In November 1942 she fought the battleship Hiei off Guadalcanal, so close that the enemy's guns could not be lowered onto her. She was back in the wars of Korea and Vietnam.
+de Kein amerikanischer Zerstörer erhielt mehr Kampfsterne, siebzehn, und keiner ihrer Männer fiel. Im November 1942 kämpfte sie vor Guadalcanal gegen das Schlachtschiff Hiei, so nah, dass der Feind seine Geschütze nicht tief genug senken konnte. In Korea und Vietnam war sie wieder dabei.
+see https://archive.org/details/dictionaryofamer05wash US Navy, Dictionary of American Naval Fighting Ships, vol. 5
+
+= steel:Kidd | destroyer | usa | 1943
+model fletcher usa48
+built 1943 | Kearny, Federal Shipbuilding | Kearny, Federal Shipbuilding
+rig Turbines, 38 knots | Turbinen, 38 Knoten
+crew 329 | 329
+fate Museum ship in Baton Rouge since 1982 | Seit 1982 Museumsschiff in Baton Rouge
+en Named after Admiral Kidd, who fell on the Arizona. With his widow's leave the crew chose the pirate Captain Kidd as mascot and painted him on the funnel. On 11 April 1945 a kamikaze struck her off Okinawa and killed 38 men. She stands on the Mississippi restored to her state of 1945.
+de Benannt nach Admiral Kidd, der auf der Arizona fiel. Mit Erlaubnis seiner Witwe wählte die Besatzung den Piraten Captain Kidd als Maskottchen und malte ihn an den Schornstein. Am 11. April 1945 traf sie vor Okinawa ein Kamikaze und tötete 38 Mann. Heute liegt sie im Zustand von 1945 am Mississippi.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+see https://www.nps.gov/NR/travel/louisiana/uss.htm National Park Service, USS Kidd
+
+= steel:The Sullivans | destroyer | usa | 1943
+model fletcher usa48
+built 1943 | San Francisco, Bethlehem Steel | San Francisco, Bethlehem Steel
+rig Turbines, 38 knots | Turbinen, 38 Knoten
+crew 329 | 329
+fate Museum ship in Buffalo since 1977 | Seit 1977 Museumsschiff in Buffalo
+en Named after five brothers from Iowa who served together on the cruiser Juneau and were all lost with her in November 1942. Their mother launched the ship. She came through the war without losing a man, though kamikazes struck the ships beside her, and now lies at Buffalo.
+de Benannt nach fünf Brüdern aus Iowa, die zusammen auf dem Kreuzer Juneau dienten und im November 1942 alle mit ihm untergingen. Ihre Mutter taufte das Schiff. Es kam durch den Krieg, ohne einen Mann zu verlieren, obwohl Kamikaze die Schiffe daneben trafen, und liegt heute in Buffalo.
+see https://archive.org/details/dictionaryofamer07wash US Navy, Dictionary of American Naval Fighting Ships, vol. 7
+see https://www.history.navy.mil/browse-by-topic/disasters-and-phenomena/the-sullivan-brothers-and-the-assignment-of-family-members/ships-named-uss-the-sullivans.html US Navy, Ships named USS The Sullivans
+
+= steel:William D. Porter | destroyer | usa | 1943
+model fletcher usa48
+built 1942 | Orange, Texas, Consolidated Steel | Orange (Texas), Consolidated Steel
+rig Turbines, 38 knots | Turbinen, 38 Knoten
+crew 329 | 329
+fate Sunk by a kamikaze off Okinawa on 10 June 1945 | Am 10. Juni 1945 vor Okinawa von einem Kamikaze versenkt
+en During a drill on 14 November 1943 she fired a live torpedo at the battleship Iowa, which was carrying President Roosevelt to Tehran. A warning by radio came in time and it blew up in the wake. Her own end was as strange: a kamikaze missed her, crashed beside her and exploded under her keel. She sank three hours later, and every man was saved.
+de Bei einer Übung am 14. November 1943 schoss sie einen scharfen Torpedo auf das Schlachtschiff Iowa, das Präsident Roosevelt nach Teheran brachte. Die Warnung über Funk kam rechtzeitig, er explodierte im Kielwasser. Ihr eigenes Ende war ebenso seltsam: Ein Kamikaze verfehlte sie, stürzte neben ihr ins Wasser und explodierte unter ihrem Kiel. Drei Stunden später sank sie, und alle Mann wurden gerettet.
+see https://archive.org/details/dictionaryofamer08wash US Navy, Dictionary of American Naval Fighting Ships, vol. 8
+
+= steel:Cassin Young | destroyer | usa | 1943
+model fletcher usa48
+built 1943 | San Pedro, Bethlehem Steel | San Pedro, Bethlehem Steel
+rig Turbines, 38 knots | Turbinen, 38 Knoten
+crew 329 | 329
+fate Preserved in the Charlestown Navy Yard in Boston | In der Marinewerft Charlestown in Boston erhalten
+en On 12 April 1945 she shot down five kamikazes off Okinawa, and a sixth hit her foremast. She was repaired and went back. On 30 July another struck her at night and killed 22 men, two weeks before the end of the war. The National Park Service looks after her in Boston.
+de Am 12. April 1945 schoss sie vor Okinawa fünf Kamikaze ab, ein sechster traf den Fockmast. Sie wurde repariert und kehrte zurück. Am 30. Juli traf sie nachts ein weiterer und tötete 22 Mann, zwei Wochen vor Kriegsende. In Boston kümmert sich der National Park Service um sie.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, vol. 2
+see https://www.nps.gov/bost/learn/historyculture/usscassinyoung.htm National Park Service, USS Cassin Young
+
+= steel:Laffey (DD-724) | destroyer | usa | 1944
+model sumner usa48
+built 1943 | Bath Iron Works, Maine | Bath Iron Works, Maine
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+crew 336 | 336
+fate Museum ship at Patriots Point near Charleston | Museumsschiff in Patriots Point bei Charleston
+en “I'll never abandon ship as long as a gun will fire,” said her captain Frederick Becton. On 16 April 1945, on a radar post off Okinawa, 22 bombers and kamikazes attacked her. Her men shot down nine. With 32 dead and 71 wounded and her stern on fire she stayed afloat, and is called the ship that would not die.
+de „Ich gebe das Schiff nie auf, solange noch ein Geschütz schießt“, sagte ihr Kommandant Frederick Becton. Am 16. April 1945 griffen sie auf einem Radarposten vor Okinawa 22 Bomber und Kamikaze an. Ihre Männer schossen neun ab. Mit 32 Toten, 71 Verwundeten und brennendem Heck blieb sie über Wasser und heißt das Schiff, das nicht sterben wollte.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
+see https://www.patriotspoint.org/explore/uss-laffey/ Patriots Point Naval and Maritime Museum, USS Laffey
+
+= steel:Hugh W. Hadley | destroyer | usa | 1944
+model sumner usa48
+built 1944 | San Pedro, Bethlehem Steel | San Pedro, Bethlehem Steel
+rig Turbines, 34 knots | Turbinen, 34 Knoten
+crew 336 | 336
+fate Damaged beyond repair on 11 May 1945, sold in 1947 | Am 11. Mai 1945 irreparabel beschädigt, 1947 verkauft
+en On 11 May 1945 she and the Evans stood on a radar post off Okinawa when some 150 aircraft came. When the Evans lay dead in the water she fought on alone. Her men shot down 23 aircraft, more than any ship in one action, before a bomb, a rocket bomb and two kamikazes had hit her. She was saved, but not worth repairing.
+de Am 11. Mai 1945 stand sie mit der Evans auf einem Radarposten vor Okinawa, als rund 150 Flugzeuge kamen. Als die Evans bewegungslos lag, kämpfte sie allein weiter. Ihre Männer schossen 23 Flugzeuge ab, mehr als jedes andere Schiff in einem Gefecht, bis eine Bombe, eine Raketenbombe und zwei Kamikaze sie getroffen hatten. Sie wurde gerettet, doch die Reparatur lohnte nicht.
+see https://archive.org/details/dictionaryofamer03wash US Navy, Dictionary of American Naval Fighting Ships, vol. 3
+
+= steel:Buckley | destroyer | usa | 1943
+model buckley43 usa48
+built 1943 | Hingham, Bethlehem Steel | Hingham, Bethlehem Steel
+rig Turbines with electric drive, 24 knots | Turbinen mit elektrischem Antrieb, 24 Knoten
+crew 186 | 186
+fate Taken out of service on 3 July 1946 | Am 3. Juli 1946 außer Dienst gestellt
+en On the night of 6 May 1944 she surprised U 66 on the surface in the moonlight west of Cape Verde and rammed her. German sailors climbed onto the escort's bow, and the Americans fought them with fists, shell cases and coffee mugs. After sixteen minutes it was over; 36 Germans were saved.
+de In der Nacht zum 6. Mai 1944 überraschte sie westlich der Kapverden U 66 im Mondlicht über Wasser und rammte das Boot. Deutsche Seeleute kletterten auf den Bug des Geleitzerstörers, die Amerikaner wehrten sich mit Fäusten, Kartuschen und Kaffeebechern. Nach sechzehn Minuten war es vorbei, 36 Deutsche wurden gerettet.
+see https://archive.org/details/dictionaryofamer01wash US Navy, Dictionary of American Naval Fighting Ships, vol. 1
+
+= steel:England | destroyer | usa | 1943
+model buckley43 usa48
+built 1943 | San Francisco, Bethlehem Steel | San Francisco, Bethlehem Steel
+rig Turbines with electric drive, 24 knots | Turbinen mit elektrischem Antrieb, 24 Knoten
+crew 186 | 186
+fate Sold on 26 November 1946 | Am 26. November 1946 verkauft
+en Within twelve days of May 1944 this small escort sank six Japanese submarines north of the Solomons, more than any other ship in the war. Japan had laid them out in a line to watch the American fleet, and the England rolled the line up from one end. “There'll always be an England in the United States Navy,” wrote Admiral King.
+de Binnen zwölf Tagen im Mai 1944 versenkte dieser kleine Geleitzerstörer nördlich der Salomonen sechs japanische U-Boote, mehr als jedes andere Schiff im Krieg. Japan hatte sie als Kette ausgelegt, um die amerikanische Flotte zu beobachten, und die England rollte die Kette von einem Ende auf. „In der amerikanischen Marine wird es immer eine England geben“, schrieb Admiral King.
+see https://archive.org/details/dictionaryofamer02wash US Navy, Dictionary of American Naval Fighting Ships, vol. 2
+
+= steel:Stewart (DE-238) | destroyer | usa | 1943
+model edsall43 usa48
+built 1942 | Houston, Brown Shipbuilding | Houston, Brown Shipbuilding
+rig Diesel engines, 21 knots | Dieselmotoren, 21 Knoten
+crew 186 | 186
+fate Museum ship in Galveston, Texas | Museumsschiff in Galveston, Texas
+en One of two American destroyer escorts that still exist in the United States. She guarded 30 convoys across the Atlantic and trained men for the hundreds of ships like her. In Galveston she lies on land beside the submarine Cavalla.
+de Einer von zwei Geleitzerstörern, die in den Vereinigten Staaten erhalten sind. Sie schützte Geleitzüge über den Atlantik und bildete Männer für die Hunderte Schiffe ihrer Art aus. In Galveston liegt sie an Land neben dem U-Boot Cavalla.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+
+= steel:Mason | destroyer | usa | 1944
+model evarts43 usa48
+built 1943 | Boston Navy Yard | Boston, Marinewerft
+rig Diesel engines with electric drive, 21 knots | Dieselmotoren mit elektrischem Antrieb, 21 Knoten
+crew 204 | 204
+fate Taken out of service in October 1945, sold in 1947 | Im Oktober 1945 außer Dienst gestellt, 1947 verkauft
+en The first American warship with a mostly black crew: 160 of her 204 men. Until then the navy had let black sailors do little but cook and serve. In a storm in October 1944 she brought small ships of a convoy to England and went back out with a torn deck. The praise her captain asked for was mislaid for decades.
+de Das erste amerikanische Kriegsschiff mit überwiegend schwarzer Besatzung, 160 von 204 Mann. Bis dahin hatte die Marine schwarze Seeleute fast nur kochen und bedienen lassen. Im Oktobersturm 1944 brachte sie kleine Schiffe eines Geleitzugs nach England und fuhr mit gerissenem Deck wieder hinaus. Die Belobigung, um die ihr Kommandant bat, blieb jahrzehntelang verschollen.
+see https://archive.org/details/dictionaryofamer04wash US Navy, Dictionary of American Naval Fighting Ships, vol. 4
+see https://www.nationalww2museum.org/war/articles/uss-mason-us-navy National WWII Museum, USS Mason
+
+= steel:Slater | destroyer | usa | 1944
+model edsall43 usa48
+built 1944 | Tampa Shipbuilding | Tampa Shipbuilding
+rig Diesel engines with electric drive, 21 knots | Dieselmotoren mit elektrischem Antrieb, 21 Knoten
+crew 186 | 186
+fate Museum ship in Albany, New York, since 1997 | Seit 1997 Museumsschiff in Albany, New York
+en Of 563 American destroyer escorts she is the one that still floats at home with her wartime look. After convoys to Britain she served Greece for forty years as the Aetos and played in films. Veterans had her towed from Crete to New York in 1993 and restored her piece by piece.
+de Von 563 amerikanischen Geleitzerstörern ist sie der einzige, der in der Heimat noch schwimmt und aussieht wie im Krieg. Nach Geleitzügen nach Großbritannien diente sie vierzig Jahre als Aetos in Griechenland und spielte in Filmen mit. Veteranen ließen sie 1993 von Kreta nach New York schleppen und stellten sie Stück für Stück wieder her.
+see https://archive.org/details/dictionaryofamer06wash US Navy, Dictionary of American Naval Fighting Ships, vol. 6
+see https://ussslater.org/history Destroyer Escort Historical Museum, USS Slater

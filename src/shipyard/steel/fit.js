@@ -4,8 +4,8 @@ import {BOOT,DIM,GLASS,GUN,HEAT,PALE,SIDE,bar,man} from './parts.js'
 /** Guns of every size from the outlines of the 3D models: layers [height, [[ahead, half breadth], ...]] and the hood of the range-finder. */
 const plain=(l,w,h)=>[[.1,[[l*.46,w*.36],[l*.22,w/2],[-l*.3,w/2],[-l*.54,w*.3]]],[h,[[l*.4,w*.34],[l*.2,w*.46],[-l*.3,w*.46],[-l*.52,w*.28]]]]
 const abreast=[[0],[-.2,.2],[-.29,0,.29],[-.34,-.12,.12,.34]]
-/** Middles of the barrels beside the middle of the turret. A third entry of the outlines gives half their distance where it was measured. */
-const apart=(n,w,own)=>own?.[2]?[-own[2],own[2]]:abreast[Math.min(4,n)-1].map(p=>p*w)
+/** Middles of the barrels beside the middle of the turret. A third entry of the outlines gives where the outer ones lie, if it was measured. */
+const apart=(n,w,own)=>own?.[2]?n===3?[-own[2],0,own[2]]:[-own[2],own[2]]:abreast[Math.min(4,n)-1].map(p=>p*w)
 export const layersOf=(type,dims,own)=>own?own[0]:plain(...dims)
 /** Muzzle of a barrel ahead of the middle of its turret. */
 export const muzzle=d=>d[0]*.42+d[4]

@@ -7,15 +7,15 @@ const round=v=>Math.round(v*100)/100
 // Shapes of the shields and houses that src/smallCraft.js draws for these guns
 const shields={f13s:'z15',ft13d:'z15t',ft10s:'t10',i12d:'j5',i12e:'z12',it10s:'t10',i15e:'z15'}
 /** Ships after 1918. guns [place, height above the deck or 0, type, bearing]: a gun that stands high gets a house below it. light [place, off the middle, height above the deck or 0, bearing, kind]. */
-const modern=({guns,light=[],houses=[],plan,...o})=>{
+export const modern=({guns,light=[],houses=[],plan,...o})=>{
   const {L,step,deck:[,fore,aft]}=o,floor=f=>f<step?fore:aft
   return flotilla({late:1,...o,guns:guns.map(([f,up,type,way=f<.5?0:180])=>[f,up?round(floor(f)+up):0,way,type]),
     houses:[...guns.filter(g=>g[1]).map(([f,up,type])=>{const l=(type.endsWith('d')?4.4:3.4)/L;return [round(floor(f)-aft+up),f-l,f<step?Math.max(f+l,o.bridge[0]+.02):f+l,type.endsWith('d')?2.3:1.9]}),...houses],
     plan:{guns:shields,deckColour:[.14,.15,.155],light:light.map(([f,z,up,way,kind])=>[f,z,up?round(floor(f)+up):0,way,kind]),...plan}})
 }
-const old=(list,type)=>list.map(([f,up=0,way=f<.5?0:180,t=type])=>[f,up,way,t]),pair=(f,z,way,kind)=>[f,z,0,way,kind]
+export const old=(list,type)=>list.map(([f,up=0,way=f<.5?0:180,t=type])=>[f,up,way,t]),pair=(f,z,way,kind)=>[f,z,0,way,kind]
 /** Mines on both sides of the after deck */
-const rails=(a,b,z)=>({mines:[[a,b,z]]})
+export const rails=(a,b,z)=>({mines:[[a,b,z]]})
 
 /** Name: [class, deck plan] */
 export const latinBoats={
