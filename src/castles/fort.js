@@ -64,8 +64,8 @@ export function fort(k,ground){
     list.forEach((row,i)=>row?.forEach(([v,y,w,h,o])=>hole(fs[i],fs[i].long/2+v,y,w,h,o)));return fs
   }
   /** Paving that follows the ground between four corners, a to b along one side. */
-  function patch(a,b,c,d,ink='#cfc2a5'){
-    const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3),l=Math.ceil(Math.hypot(d[0]-a[0],d[1]-a[1])/3),p=(i,j)=>{const s=i/n,t=j/l,[x,z]=[0,1].map(q=>(a[q]*(1-s)+b[q]*s)*(1-t)+(d[q]*(1-s)+c[q]*s)*t);return [x,ground(x,z)+.14,z]}
+  function patch(a,b,c,d,ink='#cfc2a5',lift=.14){
+    const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3),l=Math.ceil(Math.hypot(d[0]-a[0],d[1]-a[1])/3),p=(i,j)=>{const s=i/n,t=j/l,[x,z]=[0,1].map(q=>(a[q]*(1-s)+b[q]*s)*(1-t)+(d[q]*(1-s)+c[q]*s)*t);return [x,ground(x,z)+lift,z]}
     loose(ink,PAVING,()=>{for(let i=0;i<n;i++)for(let j=0;j<l;j++){const q=[p(i,j),p(i,j+1),p(i+1,j+1),p(i+1,j)],up=(q[1][2]-q[0][2])*(q[2][0]-q[0][0])-(q[1][0]-q[0][0])*(q[2][2]-q[0][2])>0;k.quad(...up?q:q.reverse())}})
   }
   return {rampart,box,gun,hole,house,patch,mason:m}

@@ -34,15 +34,38 @@ struct ScienceData: Decodable, Sendable {
         let ties:[Tie]
         let areas:[String]
         let event:Int
+        let found:Found?
+        /// Belongs to the hall of atoms too.
+        let atom:Bool?
+    }
+    /// How a discovery was made: question, experiment and result, with a formula and a number then and now.
+    struct Found:Decodable,Sendable {
+        struct Law:Decodable,Sendable {let parts:[Formula];let words:[String]?}
+        let ask,how,found:[String]
+        let formula:Law?
+        let then,now:[String]?
+    }
+    /// The fields, and the hall of atoms beside them.
+    struct Hall:Decodable,Sendable {let id,tone:String;let name,text:[String]}
+    /// An experiment of src/scienceLabs.js or an exhibit of src/exhibits/list.js.
+    struct Table:Decodable,Sendable {
+        let kind,id:String
+        let halls:[String]
+        let name,ask:[String]
+        let entries:[Int]
+        let picture:String?
+        let sound:Bool?
     }
     let fields:[Field]
     let cultures:[Culture]
     let periods:[Period]
     let start:[Int]
+    let halls:[Hall]
+    let tables:[Table]
     let entries:[Entry]
     static let area="ś"
     static let shared:ScienceData?=CollectionFiles.read("science/index")
-    static let symbols=["plants":"leaf","animals":"pawprint","medicine":"cross.case","astronomy":"moon.stars","mathematics":"function","physics":"atom","chemistry":"flask","earth":"globe.europe.africa","technology":"gearshape.2"]
+    static let symbols=["plants":"leaf","animals":"pawprint","medicine":"cross.case","astronomy":"moon.stars","mathematics":"function","physics":"atom","chemistry":"flask","atoms":"circle.dotted.circle","earth":"globe.europe.africa","technology":"gearshape.2"]
     func field(_ entry:Entry)->Field {fields.first { $0.id==entry.field } ?? fields[0]}
     func culture(_ entry:Entry)->Culture {cultures.first { $0.id==entry.culture } ?? cultures[0]}
     func symbol(_ entry:Entry)->String {Self.symbols[entry.field] ?? "lightbulb"}
@@ -118,6 +141,7 @@ struct ScienceTV: View {
                 Text(tr("Science and discoveries","Wissenschaft und Entdeckungen")).font(.story(48))
                 Text(book.found.count==1 ? tr("1 entry","1 Eintrag"):tr("\(book.found.count) entries","\(book.found.count) Einträge")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("scienceCount")
                 Spacer()
+                NavigationLink(value:Destination.laboratory(book.field.isEmpty ? nil:book.field)) {Label(tr("Laboratory","Labor"),systemImage:"flask")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("laboratory")
                 NavigationLink(value:Destination.history(area:ScienceData.area)) {Label(tr("On the map","Auf der Karte"),systemImage:"mappin.and.ellipse")}.buttonStyle(.tv)
                 NavigationLink(value:Destination.inventions()) {Label(tr("Inventions","Erfindungen"),systemImage:"lightbulb")}.buttonStyle(.tv)
                 MusicButton(tr:tr)
@@ -332,10 +356,19 @@ private struct EntryPage: View {
                     Label(tr(e.when)+" · "+tr(e.place),systemImage:data.symbol(e)).font(.system(size:23,weight:.semibold)).foregroundStyle(tone)
                     Text(tr(e.name)).font(.story(44)).fixedSize(horizontal:false,vertical:true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("entryName")
                     if !e.people.isEmpty {Text(e.people.map { tr($0) }.joined(separator:", ")).font(.system(size:24,weight:.semibold))}
+                    let tables=data.tables.filter { $0.entries.contains(i) }
+                    if !tables.isEmpty {
+                        VStack(alignment:.leading,spacing:12) {
+                            ForEach(tables,id:\.id) { table in
+                                NavigationLink(value:Destination.table(.init(kind:table.kind,id:table.id))) {Label(tr("Try it: ","Ausprobieren: ")+tr(table.name),systemImage:"hand.tap")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("tryTable")
+                            }
+                        }.focusSection()
+                    }
                     Reading {
                         Text(tr(e.text))
                         if let source=e.source {Text(tr("Source: ","Quelle: ")+source).font(.system(size:19)).foregroundStyle(Color.quiet)}
                     }
+                    if let found=e.found {FoundOut(found:found,tr:tr)}
                     NavigationLink(value:Destination.history(area:ScienceData.area,event:e.event)) {Label(tr("Show on the map","Auf der Karte zeigen"),systemImage:"mappin.and.ellipse")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("entryMap")
                     Flow(spacing:12) {
                         Button {book.choose(field:e.field)} label: {Label(tr(field.name),systemImage:data.symbol(e))}.buttonStyle(.tv)
@@ -373,6 +406,93 @@ private struct EntryPage: View {
                 Text(tr(name)).font(.system(size:23,weight:.semibold))
                 if let why {Text(tr(why)).font(.system(size:20)).opacity(0.8)}
             }.lineLimit(nil).fixedSize(horizontal:false,vertical:true).frame(maxWidth:.infinity,alignment:.leading)
+        }
+    }
+}
+
+/// Question, experiment and result, with the law as a formula and the number that was measured.
+private struct FoundOut: View {
+    let found:ScienceData.Found
+    let tr:Lang
+    var body: some View {
+        Heading(text:tr("How it was found out","Wie es herausgefunden wurde"))
+        Reading {
+            row(tr("Question","Frage"),found.ask);row(tr("Experiment","Versuch"),found.how);row(tr("Result","Ergebnis"),found.found)
+            if let law=found.formula {
+                let formula=law.parts[tr.de ? 1:0]
+                FormulaView(formula:formula).padding(.vertical,8).frame(maxWidth:.infinity).accessibilityElement(children:.ignore).accessibilityLabel(formula.spoken)
+                if let words=law.words {Text(tr(words)).font(.system(size:20)).foregroundStyle(Color.quiet)}
+            }
+            if let then=found.then {
+                HStack(spacing:50) {
+                    number(found.now==nil ? tr("Measured","Gemessen"):tr("Then","Damals"),then)
+                    if let now=found.now {number(tr("Today","Heute"),now)}
+                }
+            }
+        }
+    }
+    private func row(_ name:String,_ text:[String])->some View {
+        VStack(alignment:.leading,spacing:2) {Text(name).font(.system(size:19,weight:.semibold)).foregroundStyle(Color.quiet);Text(tr(text))}
+    }
+    private func number(_ name:String,_ text:[String])->some View {
+        VStack(alignment:.leading,spacing:2) {Text(name).font(.system(size:19)).foregroundStyle(Color.quiet);Text(tr(text)).font(.system(size:28,weight:.semibold)).monospacedDigit()}
+    }
+}
+
+/// The experiments and exhibits of the science museum, hall by hall.
+struct LaboratoryTV: View {
+    @State private var hall:String
+    @AppStorage("languageDE") private var de=Lang.preferred
+    init(hall:String?) {_hall=State(initialValue:hall ?? "")}
+    var body: some View {
+        let tr=Lang(de:de)
+        VStack(alignment:.leading,spacing:16) {
+            if let data=ScienceData.shared {
+                let found=data.tables.filter { hall.isEmpty || $0.halls.contains(hall) }
+                HStack(alignment:.firstTextBaseline,spacing:24) {
+                    Text(tr("The laboratory","Das Labor")).font(.story(48)).accessibilityAddTraits(.isHeader)
+                    Text(tr("\(found.count) to try for yourself","\(found.count) zum Ausprobieren")).font(.small).foregroundStyle(Color.quiet).accessibilityIdentifier("tableCount")
+                    Spacer()
+                    MusicButton(tr:tr)
+                }.focusSection()
+                ScrollView(.horizontal) {
+                    HStack(spacing:10) {
+                        Button(tr("All halls","Alle Säle")) {hall=""}.buttonStyle(.tv(on:hall.isEmpty))
+                        ForEach(data.halls,id:\.id) { h in
+                            Button {hall=h.id} label: {Label(tr(h.name),systemImage:ScienceData.symbols[h.id] ?? "lightbulb")}.buttonStyle(.tv(on:hall==h.id)).accessibilityIdentifier("hall "+h.id)
+                        }
+                    }.padding(.horizontal,90).padding(.vertical,12)
+                }.scrollIndicators(.hidden).padding(.horizontal,-90).padding(.vertical,-12).focusSection()
+                ScrollView {
+                    LazyVStack(alignment:.leading,spacing:18) {
+                        if let own=data.halls.first(where:{ $0.id==hall }) {Text(tr(own.text)).font(.system(size:23)).lineSpacing(3).frame(maxWidth:1400,alignment:.leading).fixedSize(horizontal:false,vertical:true)}
+                        shelf(tr("Experiments","Experimente"),found.filter { $0.kind=="lab" },data,tr)
+                        shelf(tr("Please touch","Bitte anfassen"),found.filter { $0.kind=="exhibit" },data,tr)
+                    }.padding(.horizontal,90).padding(.top,6).padding(.bottom,70)
+                }.padding(.horizontal,-90).focusSection()
+            }
+        }.padding(.horizontal,90).padding(.top,50)
+            .foregroundStyle(Color.ink).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading).background(.white).ignoresSafeArea()
+            .onAppear {Music.shared.set(.init(area:ScienceData.area,from:1700,to:1800))}
+    }
+    @ViewBuilder private func shelf(_ title:String,_ tables:[ScienceData.Table],_ data:ScienceData,_ tr:Lang)->some View {
+        if !tables.isEmpty {
+            Text(title).font(.story(34)).padding(.top,10).accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:22,alignment:.top),count:4),alignment:.leading,spacing:22) {
+                ForEach(tables,id:\.id) { table in
+                    let entry=data.entries[table.entries[0]],tone=data.halls.first { $0.id==table.halls[0] }?.tone ?? "#444444"
+                    NavigationLink(value:Destination.table(.init(kind:table.kind,id:table.id))) {
+                        VStack(alignment:.leading,spacing:0) {
+                            Group {if let picture=table.picture {FilledPicture(file:picture,size:480)} else {EntryPicture(entry:entry,data:data,size:480)}}.frame(maxWidth:.infinity).frame(height:225).clipped()
+                            VStack(alignment:.leading,spacing:6) {
+                                HStack(spacing:8) {Image(systemName:ScienceData.symbols[table.halls[0]] ?? "lightbulb");Text(tr(entry.when)).monospacedDigit()}.font(.system(size:18,weight:.semibold)).foregroundStyle(Color(hex:tone))
+                                Text(tr(table.name)).font(.system(size:22,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                                Text(tr(table.ask)).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(2,reservesSpace:true)
+                            }.multilineTextAlignment(.leading).padding(16).frame(maxWidth:.infinity,alignment:.leading)
+                        }
+                    }.buttonStyle(CoverButton()).accessibilityLabel(tr(table.name)).accessibilityIdentifier("table "+table.id)
+                }
+            }.focusSection()
         }
     }
 }

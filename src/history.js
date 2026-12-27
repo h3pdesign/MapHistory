@@ -21,7 +21,7 @@ import {download} from './export.js'
 import {battleOf,phaseOf} from './battles/index.js'
 import {openLink} from './links.js'
 import {leaving} from './trail.js'
-import {byRank,cluster,mix,spread,firstFrom,pickLabels,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
+import {byRank,cluster,mix,spread,firstFrom,pickLabels,periods,ticks,timeScale,zoomStep,chapterAt} from './historyIndex.js'
 import {setScene} from './music.js'
 import {readingTime} from './readingTime.js'
 import './history.css'
@@ -450,7 +450,7 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
     placeCard(card,group,row,item=>date(item)+' · '+title(item),item=>{
       stop()
       choose(item,group,false)
-    },note,line)
+    },note,line,items=>periods(items)?.map(part=>[spanText([part[0][0],part.at(-1)[0]]),part]))
     aboutTown()
   }
   function openPlan(plan){
