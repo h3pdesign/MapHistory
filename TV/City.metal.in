@@ -21,7 +21,7 @@ static float ramp(float a,float b,float x) {float k=saturate((x-a)/(b-a));return
 static float3 display(float3 c) {return select(pow(max(c,.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
 /// The light on a surface: the sky from above, the ground from below, and the sun with its shadows.
 static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,depth2d<float> shade) {
-    const float3 sky=float3(.7913,.8632,.956)*1.9f,earth=float3(.3515,.2623,.1384)*1.9f;
+    const float3 sky=float3(.6240,.7454,.9131)*1.45f,earth=float3(.3325,.2423,.1248)*1.45f;
     float facing=saturate(dot(side,sun)),seen=1;
     if(facing>0) {
         float4 q=light.shadow*float4(place+side*light.reach/900,1);
@@ -29,10 +29,10 @@ static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,dept
         if(all(abs(q.xy)<1)&&q.z<1) {
             float step=1.f/shade.get_width(),sum=0;
             for(int i=0;i<4;i++) sum+=shade.sample_compare(dark,at+(float2(i&1,i>>1)*1.4f-.7f)*step,q.z-.0004f);
-            seen=1-.75f*(1-sum/4);
+            seen=1-.9f*(1-sum/4);
         }
     }
-    return ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+float3(1,.8714,.6376)*2.6f*facing*seen);
+    return ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+float3(1,0.8632,0.6724)*3.3f*facing*seen);
 }
 static float4 veiled(float3 colour,float3 place,constant Light &light) {
     float far=dot(place-light.eye,normalize(float3(light.view[0].w,light.view[1].w,light.view[2].w)));
@@ -89,16 +89,25 @@ fragment float4 cityVeilInk(Veil in [[stage_in]],constant float &left [[buffer(0
     return float4(old.sample(sampler(filter::linear),in.at).rgb,left);
 }
 
+/// How far the look slips along a wall for each metre that it goes in behind it, in units of the pattern.
+static float2 leaning(float3 eye,float2 p) {
+    float3 a=dfdx(eye),b=dfdy(eye),n=cross(a,b),way=normalize(eye);
+    float area=dot(n,n),into=dot(way,n)/sqrt(max(area,1e-20f));
+    if(area<1e-12f||abs(into)<.08f) return float2(0);
+    float3 slip=(way-n*dot(way,n)/area)/abs(into);
+    float u=dot(cross(b,n),slip)/dot(cross(b,n),a),v=dot(cross(n,a),slip)/dot(cross(n,a),b);
+    return dfdx(p)*u+dfdy(p)*v;
+}
 struct Colour {float3 rgb;};
 struct Painter {
-    float2 at;int kind;float tall;Colour diffuseColor;
+    float2 at;int kind;float tall;Colour diffuseColor;float3 site;float2 lean;
 /* HELPERS */
     void paint() {
 /* PATTERN */
     }
 };
 fragment float4 cityWallInk(Wall in [[stage_in]],bool front [[front_facing]],constant Light &light [[buffer(1)]],depth2d<float> shade [[texture(0)]]) {
-    Painter p{in.pattern,in.kind,in.tall,{in.ink}};
+    Painter p{in.pattern,in.kind,in.tall,{in.ink},in.at,leaning(in.at-light.eye,in.pattern)};
     p.paint();
     float3 side=normalize(in.side);
     return veiled(lit(p.diffuseColor.rgb,front ? side:-side,in.at,light,shade),in.at,light);

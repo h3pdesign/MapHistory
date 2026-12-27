@@ -1,4 +1,4 @@
-import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,limb,pediment,put,rider,side,skirt,ringLid,ARCADE,ASHLAR,CASEMENT,FIGURES,FRENCH,GOTHIC,LATTICE,MERLONS,PORTAL,ROSE,STATUES,TILES,WINDOWS} from './cityModel.js'
+import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,limb,pediment,put,rider,side,skirt,ringLid,ARCADE,ASHLAR,CASEMENT,FIGURES,FRENCH,GOTHIC,LATTICE,MERLONS,PORTAL,ROSE,SHINGLES,STATUES,WINDOWS} from './cityModel.js'
 
 // Buildings of European cities from the Middle Ages to the 18th century, for src/cityView.js. The options come from the
 // city file, see src/paris3d.js. o.slopes is the roof from scripts/cityhouses.py: corners as x, z and distance from the eaves.
@@ -18,9 +18,9 @@ function slopes(m,[corners,faces],y,pitch,most,ink){
     let a=at(faces[i]),b=at(faces[i+1]),c=at(faces[i+2])
     if((b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2])<0)[b,c]=[c,b]
     const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],nx=u[1]*v[2]-u[2]*v[1],ny=u[2]*v[0]-u[0]*v[2],nz=u[0]*v[1]-u[1]*v[0],l=Math.hypot(nx,nz)
-    if(l<ny*.05){m.tri(a,b,c,ink);continue}
+    if(l<ny*.05){m.tri(a,b,c,ink,SHINGLES+.1,[a[0],a[2]],[b[0],b[2]],[c[0],c[2]]);continue}
     const steep=Math.hypot(l,ny)/l,uv=q=>[(q[0]*nz-q[2]*nx)/l,(q[1]-y)*steep]
-    m.tri(a,b,c,ink,TILES+.1,uv(a),uv(b),uv(c))
+    m.tri(a,b,c,ink,SHINGLES+.1,uv(a),uv(b),uv(c))
   }
 }
 const spaced=(list,gap)=>list.reduce((out,p)=>out.some(q=>Math.hypot(p[0]-q[0],p[2]-q[2])<gap)?out:[...out,p],[])

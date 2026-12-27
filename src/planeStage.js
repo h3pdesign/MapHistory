@@ -186,7 +186,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),up=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.95,k=v*camera.aspect
     let far=size*.3
     const {min,max}=plane.box,low=floor-high*1.3
-    for(const p of footed?[-1,1].flatMap(x=>[-1,1].flatMap(z=>[[mid.x+x*long*.53,low,mid.z+z*deep*.56],[x<0?min.x:max.x,max.y*.8,z<0?min.z:max.z],[mid.x,max.y,mid.z+z*reach.z/2]])):[[min.x,0,0],[max.x,0,0],[0,.5,min.z],[0,.5,max.z],[min.x,max.y,0],...[-1,1].flatMap(x=>[-1,1].map(z=>[x*long*.53,low,z*deep*.56]))]){const q=new T.Vector3(...p).sub(centre),d=q.dot(dir);far=Math.max(far,Math.abs(q.dot(right))/k+d,Math.abs(q.dot(up))/v+d)}
+    for(const p of footed?[-1,1].flatMap(x=>[-1,1].flatMap(z=>[[mid.x+x*long*.53,low,mid.z+z*deep*.56],[x<0?min.x:max.x,max.y*.8,z<0?min.z:max.z],[mid.x,max.y,mid.z+z*reach.z/2]])):[[min.x,0,0],[max.x,0,0],[plane.tip||0,.5,min.z],[plane.tip||0,.5,max.z],[min.x,max.y,0],...[-1,1].flatMap(x=>[-1,1].map(z=>[x*long*.53,low,z*deep*.56]))]){const q=new T.Vector3(...p).sub(centre),d=q.dot(dir);far=Math.max(far,Math.abs(q.dot(right))/k+d,Math.abs(q.dot(up))/v+d)}
     camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.update();if(still)draw()
   }
   const draw=()=>renderer.render(scene,camera)
@@ -219,7 +219,7 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
     /** Lets the propellers run fast while the engine is heard. */
     drive(on){driven=on},
     /** Fires all guns once. Gives back the seconds until they can fire again. */
-    fire(){gunSound.ready();return guns.fire()},
+    fire(){gunSound.ready(true);return guns.fire()},
     // From above without the stand, the nose upwards, for the aircraft on the map. The picture is as wide as the wings are.
     above(){
       stand.visible=false;plane.group.rotation.z=0;scene.updateMatrixWorld()

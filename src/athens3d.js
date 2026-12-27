@@ -107,12 +107,12 @@ export const athens3d={
   about:[`<h2>What is known, what is rebuilt</h2>
       <p><b>Monuments</b> stand on the outlines and years of the city plan. Numbers of columns follow the temples where they are known. Doors, roofs, colours and statues follow what was usual, not a survey of each building. The buttresses on the south wall of the Acropolis are later. A card names the source of a height; heights without one are estimates from similar buildings.</p>
       <p><b>The Temple of Olympian Zeus</b> stays unfinished until 131. The stadium has banks of earth until Herodes Atticus gave it marble seats, and the Theatre of Dionysus wooden benches until about 330 BCE.</p>
-      <p><b>Houses and trees are invented.</b> They only show how densely the city was built. That fewer houses stand after the raid of 267 stands for the shrunken city.</p>
+      <p><b>Houses and trees are invented.</b> They only show how densely the city was built. People in the streets and the wear on walls and ground are invented too. That fewer houses stand after the raid of 267 stands for the shrunken city.</p>
       <p><b>Ground:</b> today’s surface without its buildings. The Acropolis, the Areopagus, the Pnyx, the hills of the Muses and the Nymphs and Lykabettos have their published heights. Elsewhere the ground can be several metres off. The coast in the distance is that of today, and Piraeus shows only its walls.</p>`,
     `<h2>Was bekannt ist, was ergänzt ist</h2>
       <p><b>Bauwerke</b> stehen auf den Umrissen und Jahren des Stadtplans. Die Zahl der Säulen folgt den Tempeln, soweit sie bekannt ist. Türen, Dächer, Farben und Statuen folgen dem, was üblich war, nicht einer Aufnahme jedes Baus. Die Strebepfeiler an der Südmauer der Akropolis sind jünger. Die Karte eines Bauwerks nennt die Quelle seiner Höhe; Höhen ohne Quelle sind nach ähnlichen Bauten geschätzt.</p>
       <p><b>Der Tempel des Olympischen Zeus</b> bleibt bis 131 unvollendet. Das Stadion hat Erdwälle, bis Herodes Atticus ihm Sitze aus Marmor gab, das Dionysostheater bis etwa 330 v. Chr. Bänke aus Holz.</p>
-      <p><b>Häuser und Bäume sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Dass nach dem Überfall von 267 weniger Häuser stehen, steht für die geschrumpfte Stadt.</p>
+      <p><b>Häuser und Bäume sind erfunden.</b> Sie zeigen nur, wie dicht die Stadt bebaut war. Auch Menschen auf den Straßen und die Spuren des Alters an Wänden und Boden sind erfunden. Dass nach dem Überfall von 267 weniger Häuser stehen, steht für die geschrumpfte Stadt.</p>
       <p><b>Gelände:</b> die heutige Oberfläche ohne ihre Gebäude. Akropolis, Areopag, Pnyx, Musen- und Nymphenhügel und Lykabettos haben ihre veröffentlichten Höhen. Anderswo kann der Boden um mehrere Meter abweichen. Die Küste in der Ferne ist die heutige, und von Piräus stehen nur die Mauern.</p>`],
   sources:[RE,known.walls,['Copernicus GLO-30','https://registry.opendata.aws/copernicus-dem/']]
 }

@@ -21,7 +21,7 @@ static float ramp(float a,float b,float x) {float k=saturate((x-a)/(b-a));return
 static float3 display(float3 c) {return select(pow(max(c,.0031308f),1/2.4f)*1.055f-.055f,c*12.92f,c<=.0031308f);}
 /// The light on a surface: the sky from above, the ground from below, and the sun with its shadows.
 static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,depth2d<float> shade) {
-    const float3 sky=float3(.7913,.8632,.956)*1.9f,earth=float3(.3515,.2623,.1384)*1.9f;
+    const float3 sky=float3(.6240,.7454,.9131)*1.45f,earth=float3(.3325,.2423,.1248)*1.45f;
     float facing=saturate(dot(side,sun)),seen=1;
     if(facing>0) {
         float4 q=light.shadow*float4(place+side*light.reach/900,1);
@@ -29,10 +29,10 @@ static float3 lit(float3 ink,float3 side,float3 place,constant Light &light,dept
         if(all(abs(q.xy)<1)&&q.z<1) {
             float step=1.f/shade.get_width(),sum=0;
             for(int i=0;i<4;i++) sum+=shade.sample_compare(dark,at+(float2(i&1,i>>1)*1.4f-.7f)*step,q.z-.0004f);
-            seen=1-.75f*(1-sum/4);
+            seen=1-.9f*(1-sum/4);
         }
     }
-    return ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+float3(1,.8714,.6376)*2.6f*facing*seen);
+    return ink/M_PI_F*(mix(earth,sky,side.y*.5f+.5f)+float3(1,0.8632,0.6724)*3.3f*facing*seen);
 }
 static float4 veiled(float3 colour,float3 place,constant Light &light) {
     float far=dot(place-light.eye,normalize(float3(light.view[0].w,light.view[1].w,light.view[2].w)));
@@ -89,17 +89,31 @@ fragment float4 cityVeilInk(Veil in [[stage_in]],constant float &left [[buffer(0
     return float4(old.sample(sampler(filter::linear),in.at).rgb,left);
 }
 
+/// How far the look slips along a wall for each metre that it goes in behind it, in units of the pattern.
+static float2 leaning(float3 eye,float2 p) {
+    float3 a=dfdx(eye),b=dfdy(eye),n=cross(a,b),way=normalize(eye);
+    float area=dot(n,n),into=dot(way,n)/sqrt(max(area,1e-20f));
+    if(area<1e-12f||abs(into)<.08f) return float2(0);
+    float3 slip=(way-n*dot(way,n)/area)/abs(into);
+    float u=dot(cross(b,n),slip)/dot(cross(b,n),a),v=dot(cross(n,a),slip)/dot(cross(n,a),b);
+    return dfdx(p)*u+dfdy(p)*v;
+}
 struct Colour {float3 rgb;};
 struct Painter {
-    float2 at;int kind;float tall;Colour diffuseColor;
-float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(float2(p.x,p.y-spring))-half_;}
+    float2 at;int kind;float tall;Colour diffuseColor;float3 site;float2 lean;
+varying float3 vSite;
+      float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(float2(p.x,p.y-spring))-half_;}
       float chance(float2 p){return fract(sin(dot(p,float2(127.1,311.7)))*43758.5453);}
+      // Soft spots without a pattern, from 0 to 1.
+      float grain(float2 p){float2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(chance(i),chance(i+float2(1.,0.)),f.x),mix(chance(i+float2(0.,1.)),chance(i+1.),f.x),f.y);}
       // How far a point lies outside a pointed arch: two circles whose middles are the feet of the arch.
       float ogive(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:length(float2(abs(p.x)+half_,p.y-spring))-2.*half_;}
       // A standing figure of the height 1, seen from the front.
       float person(float2 p){return max(step(p.y,.8)*step(0.,p.y)*step(abs(p.x),.2-.09*abs(p.y-.62)),step(length(p-float2(0.,.89)),.1));}
     void paint() {
 {
+        
+        
         
         
         float2 p=at,wide=fwidth(p),cell=floor(p);
@@ -115,8 +129,10 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
         #define BAND(at_,from_,to_) (ramp((from_)-wide.y,(from_)+wide.y,at_)*(1.-ramp((to_)-wide.y,(to_)+wide.y,at_)))
         if(kind==1){
           // The side and the sill of an opening catch the light, its depth stays dark.
-          float hole=WITHIN(c.x,.15)*BAND(c.y,.32,.72),deep=WITHIN(c.x-.03,.15)*BAND(c.y-.04,.32,.72),trim=WITHIN(c.x,.21)*BAND(c.y,.27,.78);
-          k=mix(.92,(1.+.1*trim+.08*trim*step(c.y,.32))*(1.-hole*(.34+.42*deep))-.12*BAND(c.y,.93,.98),far*up)*base_;
+          float hole=WITHIN(c.x,.15)*BAND(c.y,.32,.72),deep,trim=WITHIN(c.x,.21)*BAND(c.y,.27,.78);
+          float2 s=c+lean*.35;
+          deep=step(abs(s.x),.15)*step(.32,s.y)*step(s.y,.72);
+          k=mix(.92,(1.+.1*trim+.08*trim*step(c.y,.32))*(1.-hole*mix(s.y<.32?.05:s.x<0.?.18:.4,.78,deep))-.12*BAND(c.y,.93,.98),far*up)*base_;
         }else if(kind==2||kind==4||kind==7||kind==14||kind==18){
           float half_=min(kind==4?.36:kind==14?.34:.31,tall*.4),top=tall*(kind==4?.92:kind==14?.86:.8);
           float d=arch(q,half_,top-half_);
@@ -130,8 +146,9 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
               k=mix(.84,1.+.08*ring_-(.62-.3*bar)*hole-.1*BAND(c.y,.94,.985)*up,far);
             }else{
               // Inside an arch it gets darker towards the top.
-              float reveal=hole*step(q.x,0.)*step(-.055,d);
-              k=mix(.76,1.+.1*ring_-(.56+.2*c.y)*hole+.3*reveal-.14*BAND(c.y,.93,.98)*up,far)*base_;
+              float2 s=q+lean*float2(1.,tall)*1.2;
+              float back_=step(arch(s,half_,top-half_),0.)*step(0.,s.y),side_=s.y<0.?.12:abs(s.x)<half_?.5:s.x<0.?.16:.42;
+              k=mix(.76,1.+.1*ring_-hole*mix(side_,.66+.16*c.y,back_)-.14*BAND(c.y,.93,.98)*up,far)*base_;
               if(kind==18){float2 g=float2(q.x,q.y-tall*.12)/(tall*.44);k=mix(k,.92-.22*step(.02,g.x),max(person(g),step(abs(q.x),.1)*step(q.y,tall*.12))*hole*far);}
               if(kind==7||kind==18){
                 float post=1.-WITHIN(c.x,.415),line=1.-WITHIN(c.x,.4);
@@ -139,15 +156,20 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
               }
             }
           }
-        }else if(kind==3){
+        }else if(kind==3||kind==27){
           float2 g=float2(p.x/.95,p.y/1.25),slab=floor(g);
           float roll=abs(fract(g.x)-.5),near_=clamp(1.6-2.2*max(wide.x,wide.y),0.,1.);
-          if(paint.b>paint.r){
-            // Slates: small, flat, every row shifted by half of one.
+          if(kind==27||paint.b>paint.r){
+            // Slates and flat tiles: small, flat, every row shifted by half of one.
             float2 t=float2(p.x/.5,p.y/.36);t.x+=.5*step(.5,fract(floor(t.y)*.5));
             float fine=clamp(1.5-1.1*max(wide.x/.5,wide.y/.36),0.,1.);
             k=mix(.97,(.9+.2*chance(floor(t)))*(1.-.2*max(step(.86,fract(t.y)),step(.92,fract(t.x)))),fine)*(.93+.14*chance(floor(p/float2(5.,3.))));
-          }else k=mix(.97,(.84+.22*ramp(.12,.5,roll))*(.93+.14*chance(slab))*(1.-.13*step(.88,fract(g.y))),near_)*(.95+.1*chance(floor(p/float2(9.,5.))));
+          }else{
+            // Tiles burnt darker or paler, a ridge of round ones between the flat ones, each row in the shadow of the next.
+            float luck=chance(slab);
+            paint*=mix(float3(1.),mix(float3(.8,.82,.86),float3(1.12,1.1,1.02),luck),near_*.75);
+            k=mix(.93,(.72+.38*ramp(.1,.42,roll))*(1.-.3*step(.9,fract(g.y))-.12*step(fract(g.y),.12)),near_);
+          }
         }else if(kind==5){
           float near_=clamp(1.6-2.2*wide.y,0.,1.);
           k=mix(.9,.8+.24*step(.45,fract(p.y*.55)),near_)*(1.-.12*step(.48,abs(fract(p.y/11.)-.5)));
@@ -188,10 +210,9 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float3 near_=paint*(1.-.07*chance(cell+7.));
           near_=mix(near_,paint*float3(.62,.4,.32),shop*step(c.y,.3)*.75);
           near_=mix(near_,mix(paint*.16,wood*1.3,step(luck,.3)),shop*open_);near_=mix(near_,wood*1.7,shop*lintel);
-          near_=mix(near_,paint*.2,upper*hole);near_=mix(near_,wood*1.6,upper*shut);
+          float2 s=c+lean*.3;
+          near_=mix(near_,paint*mix(s.y<.34?.8:s.x<0.?.72:.42,.13,step(abs(s.x),.13)*step(.34,s.y)*step(s.y,.74)),upper*hole);near_=mix(near_,wood*1.6,upper*shut);
           near_*=(1.-.13*BAND(c.y,.95,1.1)*up)*base_;
-          // The left side of an opening lies in the light.
-          near_=mix(near_,paint*.62,upper*hole*step(c.x,-.1));
           paint=mix(paint*.88,near_,far);
         }else if(kind==17){
           // Small waves.
@@ -217,13 +238,15 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float3 stone=float3(.69,.6,.42),wall_=paint*(1.-.05*chance(cell+7.));
           if(!home&&paint.r>paint.b*3.){wall_=mix(wall_*(.93+.14*chance(floor(float2(p.x*9.,p.y*26.)))),stone,step(.4+.035*step(.5,fract(p.y*5.)),abs(c.x)));wall_=mix(wall_,stone,BAND(c.y,.9,1.1));}
           float frame_=WITHIN(c.x,half_+.055)*BAND(c.y,low-.05,high+.07),hole=WITHIN(c.x,half_)*BAND(c.y,low,high);
-          float bar=max(step(abs(c.x),.016),max(step(.9,fract((c.x+half_)/half_*2.)),step(.88,fract((c.y-low)/(high-low)*(home?4.:5.)))));
+          float bar=max(step(abs(c.x+lean.x*.22),.016),max(step(.9,fract((c.x+lean.x*.22+half_)/half_*2.)),step(.88,fract((c.y+lean.y*.22-low)/(high-low)*(home?4.:5.)))));
           // Panes and bars show only from close up. From further away a window is one dark tone.
           float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
           float3 glass=mix(float3(.06,.068,.072),mix(float3(.035,.045,.055),float3(.16,.2,.23),step(.6,chance(floor(float2(c.x/half_*2.,c.y*6.))+cell*9.))*.5),pane);
           float3 near_=mix(wall_,home?wall_*1.12:stone*1.08,frame_);
           near_*=1.-.22*WITHIN(c.x,half_+.075)*BAND(c.y,high+.07,high+.1);
-          near_=mix(near_,mix(glass,home?float3(.5,.46,.38):float3(.56,.52,.42),mix(.2,bar,pane)),hole);
+          // The panes lie behind the wall.
+          float2 s=c+lean*.22;
+          near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.8:.45),mix(glass,home?float3(.5,.46,.38):float3(.56,.52,.42),mix(.2,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high)),hole);
           near_=mix(near_,near_*.45,hole*BAND(c.y,high-.05,high+.02));
           if(home){
             float3 wood=luck<.35?float3(.16,.08,.04):luck<.6?float3(.1,.15,.1):luck<.8?float3(.13,.17,.2):float3(.3,.12,.07);
@@ -274,12 +297,23 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float near_=clamp(1.7-2.6*max(wide.x,wide.y),0.,1.),tuft=chance(floor(g*2.6)),leaf=chance(floor(h*4.));
           k=mix(.96,.66+.36*tuft+.3*leaf,near_);
         }
+        // Rain, dust and moss: streaks down the walls, spots and lichen on the roofs. No two buildings wear alike.
+        if(kind!=17&&kind!=24){
+          float spots=grain(float2(dot(site.xz,float2(.31,.23)),site.y*.3+dot(site.xz,float2(-.11,.17))));
+          if(kind==3||kind==27){
+            float moss=ramp(.55,.95,grain(site.xz*.45)*.6+grain(site.xz*1.9)*.5);
+            paint=mix(paint*(.8+.36*spots),paint.b>paint.r?float3(.16,.18,.13):float3(.17,.14,.085),moss*.5);
+          }else{
+            float streak=grain(site.xz*2.3)*(.35+.65*grain(float2(site.y*.22,dot(site.xz,float2(.13,.19)))));
+            paint*=mix(float3(1.),float3(.7,.66,.6),.6*streak*clamp(1.5-.35*length(fwidth(site)),0.,1.))*(.93+.2*spots);
+          }
+        }
         diffuseColor.rgb=paint*k;
       }
     }
 };
 fragment float4 cityWallInk(Wall in [[stage_in]],bool front [[front_facing]],constant Light &light [[buffer(1)]],depth2d<float> shade [[texture(0)]]) {
-    Painter p{in.pattern,in.kind,in.tall,{in.ink}};
+    Painter p{in.pattern,in.kind,in.tall,{in.ink},in.at,leaning(in.at-light.eye,in.pattern)};
     p.paint();
     float3 side=normalize(in.side);
     return veiled(lit(p.diffuseColor.rgb,front ? side:-side,in.at,light,shade),in.at,light);

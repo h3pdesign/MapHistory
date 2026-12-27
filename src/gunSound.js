@@ -3,18 +3,25 @@ import {music} from './music.js'
 
 // The noise of guns, made in the browser: the crack of the shot, the push of air, the rumble and its echo over open land. Nothing is loaded.
 const key='maphistory.gunSound'
-let audio,master,white,brown,cracks
+let audio,master,white,brown,cracks,wanted=false
+const wake=()=>{if(audio&&audio.state!=='running'&&!document.hidden)audio.resume().catch(()=>{})}
 export const gunSound={
   get on(){try{return localStorage.getItem(key)!=='off'}catch{return true}},
-  toggle(){const on=!this.on;try{localStorage.setItem(key,on?'on':'off')}catch{}if(!on)this.hush();return on},
-  /** Has to be called from the press of a button, or the browser stays silent. */
-  ready(){
+  toggle(){const on=!this.on;try{localStorage.setItem(key,on?'on':'off')}catch{}wanted=on;if(!on)this.hush();return on},
+  /**
+   * Has to be called from the press of a button, or the browser stays silent. asked: the button was pressed for its sound, which an iPhone on silent
+   * then plays as it does a video. A battle that brings its sound along keeps quiet there, until its loudspeaker is switched on.
+   */
+  ready(asked=false){
     if(!this.on)return false
-    if(!audio){const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)return false;audio=new Audio();wire(audio)
+    try{if(navigator.audioSession)navigator.audioSession.type=asked||wanted?'playback':'auto'}catch{}
+    if(!audio){const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)return false;audio=new Audio();wake();wire(audio)
       // Battles stand still while the page is hidden, so the sea and the last shots stop with them.
-      document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.suspend();else audio.resume()})
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)audio.suspend();else wake()})
+      // An iPhone can stop the sound after a call or a change of app, and lets it go on only with a touch.
+      for(const kind of ['pointerup','click'])addEventListener(kind,wake,true)
     }
-    if(audio.state!=='running')audio.resume()
+    wake()
     // As loud as the music is set, for the page has one volume.
     master.gain.cancelScheduledValues(audio.currentTime);master.gain.setValueAtTime(Math.sqrt(music.volume)*.55,audio.currentTime)
     return true

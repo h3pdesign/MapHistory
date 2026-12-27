@@ -21,6 +21,10 @@ No sound is a recording. The browser works all of them out from the data of the 
 - **Bows and crossbows** have the falling tone of the string and its slap, the air along the arrow, the strike far off, then the quiver, the nock on the string and the wood as it bends; the crossbow also clicks as the nut takes the string.
 - **Guns** sound by calibre, powder and speed of the shell. Fixed and flexible machine guns of aircraft and tanks fire at the rate of their own type.
 
+## iPhone on silent
+
+An iPhone on silent mutes sounds that a page makes itself. **Fire**, **Engine**, **Under way** and switching on the loudspeaker of a battle are heard all the same, because `ready(true)` in [gunSound.js](../src/gunSound.js) asks for the way of playing that videos have (`navigator.audioSession`). The sound that a battle brings along by itself keeps quiet on silent. WebKit has `audioSession` [from iOS 17 on](https://bugs.webkit.org/show_bug.cgi?id=237322); older ones follow the switch in every case. While such a sound plays, music from another app pauses.
+
 ## Adding a vehicle
 
 A new tank, aircraft or airship needs one line under its id in `tanks`, `planes` or `airships` of `motors.js`, and its engine in `engines` if it is new. A ship needs nothing: her machinery is read from her type, year and the text on her page. Kinds of motor boats and U-boats stand in `boats`.

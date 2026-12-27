@@ -163,10 +163,12 @@ function oars(length,name){
   each(pull,p=>Math.max(0,Math.sin(TAU*((p*strokes)%1)-.6))**1.5)
   return level(add(level(low(d,2600)),level(pull),.8))
 }
-function jet(load,name){
+function jet(load,name,burn){
   const roll=dice(name+'jet'),n=rate*4,rpm=mix(3000,8700,load),d=low(noise(n,roll),mix(500,2400,load)),deep=band(noise(n,roll),mix(120,210,load),.7),tear=high(low(noise(n,roll),5200),1100)
   level(d);add(d,level(deep),.9);add(d,level(tear),.3*load)
   tone(d,rpm/60*27,.05,[1,.2]);tone(d,rpm/60,.03,[1,.3])
+  // A pulse jet fires about 45 times a second.
+  if(burn==='pulse')each(d,p=>.15+Math.max(0,Math.sin(TAU*((p*180)%1)))**2)
   return level(d)
 }
 /**
@@ -189,7 +191,7 @@ export function motorLoops(m,name='',passing=false){
     const loud=clamp(.55+m.length/500,.55,.95)
     put(()=>steam(m,0,name),loud*.6,0,1,1.8);put(()=>steam(m,1,name),0,loud,.5,1);put(()=>water(m.length,m.light?1:.6,name),.14,.5)
     if(m.sails)put(()=>wind(m.length,name),.08,.2)
-  }else if(m.drive==='jet'){put(()=>jet(0,name),.5,0,1,1.7,m.count);put(()=>jet(1,name),0,1,.55,1,m.count);roll()}
+  }else if(m.drive==='jet'){put(()=>jet(0,name,m.burn),.5,0,1,1.7,m.count);put(()=>jet(1,name,m.burn),0,1,.55,1,m.count);roll()}
   else if(m.drive==='glide'){put(()=>beat(wind(12,name),90),.1,.7,.8,1.15)}
   else{
     const small=clamp(m.length/60,.3,1)

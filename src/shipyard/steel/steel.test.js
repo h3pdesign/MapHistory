@@ -5,7 +5,7 @@ import {specials} from '../../shipSpecials.js'
 import {common} from './words.js'
 
 // Ships drawn by src/shipyard/steel: their folder, and how far each figure of the drawing may lie from the source, in percent.
-const ships={iowa:[.2,.5,5]}
+const ships={iowa:[.2,.5,5],spee:[.5,1.5,2]}
 for(const [id,allowed] of Object.entries(ships)){
   const {draw,hull}=await import(`../${id}/ship.js`),texts=await import(`../${id}/texts.js`)
   const cuts=Array.from({length:Math.floor(hull.L/3)},(_,i)=>1+i*3),every=[...['side','long','decks','above','armour','enlarged'].flatMap(k=>[draw[k]({}),...texts.states?[draw[k]({banks:true,sail:false})]:[]]),...cuts.map(at=>draw.cross({at}))]
