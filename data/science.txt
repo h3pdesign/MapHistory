@@ -162,6 +162,7 @@
 1054|A guest star shines by day|astronomy|chinese|
 1077|Constantine the African translates Arab medicine|medicine|european|Constantine the African~Constantinus Africanus
 1079|Omar Khayyam's calendar|astronomy|persian|Omar Khayyam~Omar Chayyam
+1080|Al-Zarqali and the tables of Toledo|astronomy|islamic|al-Zarqali~az-Zarqali
 1088|Shen Kuo reads the past of the Earth|earth|chinese|Shen Kuo
 1090|Trota and the medicine of Salerno|medicine|european|Trota of Salerno~Trota von Salerno
 1121|Al-Khazini’s balance of wisdom|physics|persian|Al-Khazini~Al-Chazini
@@ -177,6 +178,7 @@
 1259|Observatory of Maragha|astronomy|persian|Nasir al-Din al-Tusi
 1260|Albertus Magnus looks for himself|plants|european|Albertus Magnus
 1269|A letter on the magnet from an army camp|physics|european|Peter Peregrinus~Petrus Peregrinus
+1279|Guo Shoujing builds an observatory for Kublai Khan|astronomy|chinese|Guo Shoujing
 1300|The Dresden Codex calculates Venus|astronomy|maya|
 1303|Zhu Shijie solves equations with four unknowns|mathematics|chinese|Zhu Shijie
 1307|Al-Farisi explains the rainbow|physics|persian|Al-Farisi
@@ -204,6 +206,7 @@
 1571|Francisco Hernández collects the plants of Mexico|plants|european|Francisco Hernández
 1572|Tycho Brahe observes a new star|astronomy|european|Tycho Brahe
 1576|Tycho Brahe builds Uraniborg|astronomy|european|Tycho Brahe
+1577|Taqi al-Din’s observatory in Istanbul|astronomy|islamic|Taqi al-Din~Taqi ad-Din
 1583|Cesalpino sorts plants by their fruits|plants|european|Andrea Cesalpino
 1583|Galileo and the swinging pendulum|physics|european|Galileo Galilei
 1585|Stevin brings in the decimals|mathematics|european|Simon Stevin
@@ -225,6 +228,7 @@
 1628|Harvey describes blood circulation|medicine|european|William Harvey
 1637|Descartes' Discourse on the Method|mathematics|european|René Descartes
 1638|Galileo's Two New Sciences|physics|european|Galileo Galilei
+1639|Horrocks sees Venus cross the Sun|astronomy|european|Jeremiah Horrocks;William Crabtree
 1642|Pascal's calculating machine|technology|european|Blaise Pascal
 1643|Torricelli's mercury barometer|physics|european|Evangelista Torricelli
 1648|Air grows thinner on the mountain|physics|european|Blaise Pascal;Florin Périer
@@ -252,12 +256,14 @@
 1694|Camerarius proves that plants have sexes|plants|european|Rudolf Jakob Camerarius
 1704|Newton’s Opticks|physics|european|Isaac Newton
 1705|Maria Sibylla Merian prints the insects of Suriname|animals|european|Maria Sibylla Merian
+1706|Rømer’s three nights with the meridian circle|astronomy|european|Ole Rømer
 1712|Kaempfer describes the ginkgo|plants|european|Engelbert Kaempfer
 1717|Lady Montagu sees smallpox beaten|medicine|other|Mary Wortley Montagu
 1718|The fixed stars move|astronomy|european|Edmond Halley
 1727|Hales measures the sap of plants|plants|european|Stephen Hales
 1728|Bradley proves that the Earth moves|astronomy|european|James Bradley
 1732|Linnaeus sets out for Lapland|plants|european|Carl Linnaeus~Carl von Linné
+1734|Jai Singh’s observatory in Jaipur|astronomy|indian|Jai Singh II
 1735|Linnaeus' Systema Naturae|animals|european|Carl Linnaeus~Carl von Linné
 1736|Euler's Königsberg bridges|mathematics|european|Leonhard Euler
 1736|Maupertuis measures the Earth in Lapland|earth|european|Pierre Louis Maupertuis
@@ -293,6 +299,7 @@
 1787|Chladni makes sound visible|physics|european|Ernst Chladni
 1787|Saussure climbs Mont Blanc|earth|european|Horace-Bénédict de Saussure
 1789|Lavoisier’s new chemistry|chemistry|european|Antoine Lavoisier;Marie-Anne Lavoisier
+1789|Herschel’s telescope of forty feet|astronomy|european|William Herschel~Wilhelm Herschel;Caroline Herschel
 1793|Sprengel learns why flowers are bright|plants|european|Christian Konrad Sprengel
 1793|Bats find their way with their ears|animals|european|Lazzaro Spallanzani
 1796|Cuvier proves that animals die out|animals|european|Georges Cuvier
@@ -341,6 +348,7 @@
 1843|Anna Atkins prints algae with sunlight|plants|european|Anna Atkins
 1843|Lovelace's notes on the Analytical Engine|mathematics|european|Ada Lovelace
 1844|The last great auks|animals|european|
+1845|Lord Rosse sees a spiral of stars|astronomy|european|William Parsons, Lord Rosse
 1846|Neptune observed in Berlin|astronomy|european|Johann Gottfried Galle;Urbain Le Verrier
 1846|Ether anaesthesia|medicine|american|William Morton
 1847|The gorilla enters science|animals|american|Thomas Savage;Jeffries Wyman
@@ -434,6 +442,7 @@
 1914|Martha, the last passenger pigeon|animals|american|
 1915|Einstein’s general theory of relativity|physics|european|Albert Einstein
 1915|Alice Ball makes an oil into a medicine|chemistry|american|Alice Ball
+1917|The Hooker Telescope sees its first star|astronomy|american|George Ellery Hale
 1918|Emmy Noether links symmetry and the laws of nature|mathematics|european|Emmy Noether
 1918|Enigma cipher machine|technology|european|Arthur Scherbius
 1919|An eclipse proves Einstein right|astronomy|european|Arthur Eddington;Frank Dyson

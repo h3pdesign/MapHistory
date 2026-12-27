@@ -24,8 +24,8 @@
 #atlas .useBits [aria-pressed=true]{color:#1d1605;background:linear-gradient(#e3b95a 50%,#8a6a28 50%)}
 #atlas .useScreen{display:block;flex:1 1 100%;width:100%;height:auto;border-radius:8px;background:#04100a}
 .useInset{position:absolute;z-index:1;top:14px;right:14px;width:min(172px,32%);margin:0;pointer-events:none}
-#atlas .useInset canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid #d8b765;border-radius:8px;box-sizing:border-box;background:#0a0f11;box-shadow:0 4px 16px #0007}
-#atlas .useInset.round canvas{border-radius:50%}
+:is(#atlas,#science) .useInset canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:1;border:3px solid #d8b765;border-radius:8px;box-sizing:border-box;background:#0a0f11;box-shadow:0 4px 16px #0007}
+:is(#atlas,#science) .useInset.round canvas{border-radius:50%}
 .useInset figcaption{margin-top:5px;font-size:11.5px;text-align:center;color:#fff;text-shadow:0 1px 3px #000}
 #atlas .useDraw{display:block;width:132px;height:132px;border-radius:6px;background:#e8dfc6;touch-action:none;cursor:crosshair}
 @media(max-width:900px){

@@ -108,6 +108,16 @@ final class MapCanvas {
     }
     func trim(_ id:Int,_ far:Double) {if let lines=surfaces[id]?.dots {fit.trim(lines,far:far)}}
     func image(_ id:Int)->CGImage? {surfaces[id]?.ctx.makeImage()}
+    /// Red, green, blue and opacity of a small area, row by row.
+    func pixels(_ id:Int,_ x:Int,_ y:Int,_ wide:Int,_ high:Int)->[Int] {
+        var out=[UInt8](repeating:0,count:4*wide*high)
+        if let whole=image(id),let part=whole.cropping(to:CGRect(x:x,y:y,width:wide,height:high)),let space=CGColorSpace(name:CGColorSpace.sRGB) {
+            out.withUnsafeMutableBytes { room in
+                CGContext(data:room.baseAddress,width:wide,height:high,bitsPerComponent:8,bytesPerRow:4*wide,space:space,bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue)?.draw(part,in:CGRect(x:0,y:0,width:wide,height:high))
+            }
+        }
+        return out.map(Int.init)
+    }
     /// Fills a canvas with a picture of the app and gives its size.
     func photo(_ id:Int,_ file:String)->[Int]? {
         guard let picture=CollectionFiles.image(file)?.cgImage,let made=Surface(picture.width,picture.height) else {return nil}

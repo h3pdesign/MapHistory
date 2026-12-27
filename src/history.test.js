@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {geoDistance} from 'd3-geo'
-import {byRank,chapterAt,cluster,firstFrom,mix,pickLabels,periods,spread,ticks,timeScale,zoomStep} from './historyIndex.js'
+import {byRank,chapterAt,cluster,firstFrom,mix,pickLabels,periods,spread,surroundings,ticks,timeScale,zoomStep} from './historyIndex.js'
 const read=async id=>JSON.parse(await readFile(new URL('../public/history/'+id+'.json',import.meta.url)))
 async function records(){
   const {pages}=await read('manifest')
@@ -163,4 +163,14 @@ test('a long list of events divides into periods that keep every event in order'
   assert.ok(parts.length>1&&parts.length<150,parts.length+' parts')
   for(const part of parts)assert.ok(part.length<=400||part[0][0]===part.at(-1)[0])
   assert.equal(periods(rows.slice(0,60)),null)
+})
+test('a found event stands with a few others near it in place and time',()=>{
+  const at=(year,x,y)=>[year,0,'A','b',1,x,y],row=at(1815,4.4,50.7)
+  const same=Array.from({length:6},(_,i)=>at(1815+i,4.4,50.7)),close=at(1815,4.6,50.5),old=at(-500,4.6,50.5),far=at(1815,120,30)
+  const kept=surroundings([far,old,...same,row,close],row,5)
+  assert.equal(kept[0],row)
+  assert.ok(kept.includes(close)&&!kept.includes(far))
+  assert.equal(kept.filter(r=>same.includes(r)).length,3)
+  assert.equal(surroundings([row,...same,close,old],row,3).length,4)
+  assert.deepEqual(surroundings([row,far],row),[row])
 })
