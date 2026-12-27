@@ -200,7 +200,7 @@ export function phases(k,ground,p,m,{FRED,ENGLISH,VALLEY,OTTO,CASK,HALL,HALLS,BE
   during(1693,1693,()=>{const o=grow(FQ,-.45);made('#8d7468',RUBBLE,()=>k.solid(o,-6,13.4,{holes:[grow(o,-1.1)],under:false}));made('#5d534d',EARTH,()=>k.lid(grow(FQ,-1),8))})
   during(1694,1896,()=>roof(FQ,13.7,20.5,{hip:[6,6]}))
   // The hall in the south of Rupert's house has a glass roof only today.
-  during(1693,1950,()=>made('#8f7d70',RUBBLE,()=>k.solid(grow(RS,-.1),9,10.8)))
+  during(1693,1950,()=>made('#8f7d70',RUBBLE,()=>k.solid(grow(RS,.03),6,10.8)))
   // Fallen masonry in the halls right after the mines.
   during(1693,1693,()=>{made('#6d625b',EARTH,()=>k.lid(grow(FZ,-.2),3.7));made('#8d7468',RUBBLE,()=>FZ.forEach((a,i)=>{const f=F(a,FZ[(i+1)%4]),n=Math.round(f.long/3);for(let j=0;j<n;j++){const h=[2.6,.8,3.4,1.5,.3,2][(j*5+i)%6];k.solid([f.at(f.long*j/n),f.at(f.long*(j+.8)/n),f.at(f.long*(j+.8)/n,-.9),f.at(f.long*j/n,-.9)],3.6,3.6+h)}}))})
 
