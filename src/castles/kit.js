@@ -118,12 +118,24 @@ export function castleKit(seed=7){
       tri(a,b,c,[a,b,c].map(q=>[q[0],q[2]]))
     }
   }
+  /** The sides and the back of an opening; cut: its outline on the wall. */
+  function closed(place,inward,[u,,k,w,h,d=.7,back='dark'],cut){
+    const n=cut.length,deep=(p,d)=>{const q=place(...p);return [q[0]+inward[0]*d,q[1],q[2]+inward[1]*d]}
+    const sides=()=>{for(let j=0;j<n;j++){const p=cut[j],q=cut[(j+1)%n];quad(place(...p),place(...q),deep(q,d),deep(p,d))}}
+    if(k==='slit')holding({ink:'#2a221b',kind:DARK},sides);else sides()
+    const paint=()=>{const pts=cut.map(p=>deep(p,d)),mid=deep([u,cut[0][1]+h/2],d);for(let j=0;j<n;j++){const p=pts[j],q=pts[(j+1)%n];tri(p,q,mid,[p,q,mid].map((_,e)=>e===2?[u,cut[0][1]+h/2]:cut[(j+e)%n]))}}
+    if(back==='door')holding({ink:'#7a5a3a',kind:WOOD},paint)
+    else if(back==='glass')holding({ink:'#5d6666',kind:GLASS},paint)
+    else if(back==='pane')holding({ink:'#363e45',kind:GLASS},paint)
+    else if(back==='stone')paint()
+    else holding({ink:'#2a221b',kind:DARK},paint)
+  }
   /**
    * One face of a wall with openings. place(u,v) gives the point on the wall for metres along and up, inward the direction into
    * it. Each opening: [middle u, foot v, kind, wide, high, deep, back], where back 'dark', 'door', 'glass' or 'pane' (darker glass) is what closes it.
    */
   function pierced(place,wide,low,high,inward,openings,m){
-    const cuts=openings.map(([u,v,k,w,h])=>outline(k,w,h).map(([a,b])=>[a+u,b+v])),v=r=>r.map(p=>new Vector2(...p)),deep=(p,d)=>{const q=place(...p);return [q[0]+inward[0]*d,q[1],q[2]+inward[1]*d]}
+    const cuts=openings.map(([u,v,k,w,h])=>outline(k,w,h).map(([a,b])=>[a+u,b+v])),v=r=>r.map(p=>new Vector2(...p))
     const slope=m&&((u)=>{const k=u/wide,x=m[0][0]*(1-k)+m[1][0]*k,y=m[0][1]*(1-k)+m[1][1]*k,z=m[0][2]*(1-k)+m[1][2]*k,l=Math.hypot(x,y,z);return [x/l,y/l,z/l]})
     // The face in upright panels, each with the openings that stand above each other. Many holes in one row are not always cut out.
     const panels=[]
@@ -136,17 +148,7 @@ export function castleKit(seed=7){
         tri(place(...a),place(...b),place(...c),[a,b,c].map(p=>[p[0]+wide.from,p[1]]),slope&&[slope(a[0]),slope(b[0]),slope(c[0])])
       }
     })
-    openings.forEach(([u,,k,w,h,d=.7,back='dark'],i)=>{
-      const cut=cuts[i],n=cut.length
-      const sides=()=>{for(let j=0;j<n;j++){const p=cut[j],q=cut[(j+1)%n];quad(place(...p),place(...q),deep(q,d),deep(p,d))}}
-      if(k==='slit')holding({ink:'#2a221b',kind:DARK},sides);else sides()
-      const paint=()=>{const pts=cut.map(p=>deep(p,d)),mid=deep([u,cut[0][1]+h/2],d);for(let j=0;j<n;j++){const p=pts[j],q=pts[(j+1)%n];tri(p,q,mid,[p,q,mid].map((_,e)=>e===2?[u,cut[0][1]+h/2]:cut[(j+e)%n]))}}
-      if(back==='door')holding({ink:'#7a5a3a',kind:WOOD},paint)
-      else if(back==='glass')holding({ink:'#5d6666',kind:GLASS},paint)
-      else if(back==='pane')holding({ink:'#363e45',kind:GLASS},paint)
-      else if(back==='stone')paint()
-      else holding({ink:'#2a221b',kind:DARK},paint)
-    })
+    openings.forEach((o,i)=>closed(place,inward,o,cuts[i]))
   }
   // Where a point at the distance s along a path lies, with the direction to its left hand side outwards.
   function track(path,closed){
@@ -406,5 +408,5 @@ export function castleKit(seed=7){
     for(let i=0;i<4;i++){const e=c[i],g=c[(i+1)%4];quad(p(a,...g),p(a,...e),p(b,...e),p(b,...g),[[0,0],[0,w],[l,w],[l,0]])}
     quad(...c.map(e=>p(a,...e)));quad(...[...c].reverse().map(e=>p(b,...e)))
   }
-  return {solid,lid,band,parapet,corbels,boxes,vault,column,cone,roof,stairs,box,beam,plate,water,sweep,tri,quad,polygon,flip,using:holding,roll,lengthOf,sheets,count:()=>[...sheets.values()].reduce((n,q)=>n+q.n/3,0)}
+  return {solid,closed,lid,band,parapet,corbels,boxes,vault,column,cone,roof,stairs,box,beam,plate,water,sweep,tri,quad,polygon,flip,using:holding,roll,lengthOf,sheets,count:()=>[...sheets.values()].reduce((n,q)=>n+q.n/3,0)}
 }
