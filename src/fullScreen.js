@@ -1,0 +1,51 @@
+import {createElement,Maximize,Minimize} from 'lucide'
+import {language} from './i18n.js'
+import {app} from './app.js'
+import './fullScreen.css'
+
+// Full screen for one picture or model of a page. The box is laid over the whole window by the class wholeScreen, and the browser gives the window the whole
+// screen where it can. Safari on an iPhone cannot do that for a page, there the box still fills the window.
+let active=null,left=-1e9
+
+/** Ends the full screen, whatever shows it. Call it before a page is left that may have one. */
+export const leaveFullScreen=()=>active?.(false)
+
+/** A button for the upper right corner of a stage, which gives box the full screen and takes it back. box must not lie in an element with a transform or a container query. */
+export function fullScreenButton(box,changed=()=>{}){
+  const button=Object.assign(document.createElement('button'),{type:'button',className:'fullScreen'})
+  let scrolled=[]
+  const label=()=>{
+    const on=active===set
+    button.replaceChildren(createElement(on?Minimize:Maximize))
+    button.title=language==='de'?(on?'Vollbild beenden':'Vollbild'):(on?'Exit full screen':'Full screen')
+    button.setAttribute('aria-label',button.title)
+  }
+  function set(on){
+    if(on===(active===set))return
+    if(on){
+      leaveFullScreen()
+      // Without the box its page is shorter and would lose its place.
+      scrolled=[]
+      for(let e=box.parentElement;e;e=e.parentElement)if(e.scrollTop)scrolled.push([e,e.scrollTop])
+    }
+    active=on?set:null
+    if(!on)left=performance.now()
+    box.classList.toggle('wholeScreen',on)
+    if(!on)for(const [e,top] of scrolled)e.scrollTop=top
+    label()
+    changed(on)
+    if(app)app.postMessage({fullscreen:on?'on':'off'})
+    else if(on)document.documentElement.requestFullscreen?.().then(()=>{if(!active)return document.exitFullscreen()}).catch(()=>{})
+    else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+  }
+  button.onclick=()=>set(active!==set)
+  label()
+  return button
+}
+if(typeof document!=='undefined'){
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)leaveFullScreen()})
+  // Escape ends the full screen before it closes the view, and a view that closes takes its full screen along.
+  // The same key may reach the page after the browser has ended the full screen by it.
+  document.addEventListener('cancel',e=>{if((active||performance.now()-left<400)&&e.target.matches('dialog')){e.preventDefault();leaveFullScreen()}},true)
+  document.addEventListener('close',leaveFullScreen,true)
+}

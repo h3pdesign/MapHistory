@@ -286,16 +286,25 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
     section.querySelector('h2').after(make('small',day(item.first)+' – '+day(item.last)+(item.millions?' · '+item.about():'')))
     if(item.picture)section.querySelector('p').before(figure(item.src,item.picture.slice(1),t(...item.names),item.picture[5]&&item.picture[0]))
   }
+  /** What moves a vehicle, ship or missile, as in the register. */
+  async function engineOf({tools,ship}){
+    const {driveOf,motorOf}=await import('./motors.js')
+    if(ship){const [list,details]=await Promise.all([json('ships/index'),json('ships/details')]);return driveOf(list.find(s=>s.id===ship),{...details.classes[details.ships[ship].as],...details.ships[ship]})}
+    if(/^(car|rail|air)-/.test(tools))return motorOf(tools)
+    const row=(await import('./land/register.js')).landModels.find(s=>s.id===tools)
+    return row&&driveOf(row)
+  }
   // The model of an invention on its stand. The picture stays until the model stands, and for good where there is no WebGL.
   async function turn(box,item){
     const {model,row}=item,name=t(...item.names),small=innerWidth<=900,still=box.firstChild
     const label=t(`Model: ${name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${name}. Mit den Pfeiltasten drehen, mit Plus und Minus näher heran oder weiter weg.`)
     try{
       let made
+      const drive=model.tools&&await engineOf(model),stand=()=>({title:name,sub:date(row),year:row[0],label,...drive?.arms&&{arms:drive.arms}})
       if(model.ship){
         const [{shipStage},details]=await Promise.all([import('./shipStage.js'),json('ships/details')])
         if(current!==item)return
-        made=shipStage(box,details.ships[model.ship].model,{title:name,sub:date(row),year:row[0],label})
+        const own=details.ships[model.ship];made=shipStage(box,own.model,{...stand(),arms:{weapons:details.arms[own.arms]?.w,count:own.guns}})
         made.view(28,9,1)
       }else{
         const [{planeStage},built]=await Promise.all([import('./planeStage.js'),model.build()])
@@ -303,7 +312,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
         // Most machines can be used, with controls below the model. The others only move.
         const use=built.use&&await import('./inventions/use.js'),bench=use?.bench(box,label)
         if(current!==item){bench?.dispose();return built.dispose()}
-        made=planeStage(bench?.screen||box,built,{title:name,sub:date(row),year:row[0],label})
+        made=planeStage(bench?.screen||box,built,stand())
         made.view(...built.look||[34,small?12:14,1.02])
         if(bench){
           use.start(bench,built,made)
@@ -317,6 +326,11 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
           b.onclick=()=>{on=!on;made.drive(on);say(on)}
           box.append(b)
         }
+      }
+      if(model.tools){
+        const {modelTools}=await import('./modelTools.js')
+        if(current!==item)return made.dispose()
+        box.append(modelTools(made,{id:model.tools,drive,guns:true}))
       }
       stage=made
       box.classList.add('ready')

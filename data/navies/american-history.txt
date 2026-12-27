@@ -3213,3 +3213,296 @@
 1945 | @stars 2
 1964-03-04 | @paid
 1972-09 | Comes to Baltimore as a museum | Kommt als Museum nach Baltimore
+
+# Auxiliaries and small warships
+
+= cyclops d2
+1910-05-07 | @launch Philadelphia, William Cramp
+1910-11-07 | Placed in service with a civilian crew | Mit ziviler Besatzung in Dienst
+1917-05-01 | @commission
+1918-02-16 | Leaves Rio de Janeiro with manganese ore | Verlässt Rio de Janeiro mit Manganerz
+1918-03-04 | Leaves Barbados and is never seen again | Verlässt Barbados und wird nie wieder gesehen
+
+= vestal d7
+1908-05-19 | @launch New York Navy Yard
+1909-10-04 | @commission
+1913-09-03 | Back in service as a repair ship | Als Werkstattschiff wieder in Dienst
+1941-12-07 | Hit by two bombs beside the Arizona at Pearl Harbor | Neben der Arizona in Pearl Harbor von zwei Bomben getroffen
+1945 | @stars 2
+1946-08-14 | @paid
+
+= oglala d5
+1907 | @launch Philadelphia, William Cramp
+1917-12-07 | @commission
+1918-06 | Lays mines between Scotland and Norway as the Shawmut | Legt als Shawmut Minen zwischen Schottland und Norwegen
+1928-01-01 | Renamed Oglala | In Oglala umbenannt
+1941-12-07 | Capsizes at Pearl Harbor | Kentert in Pearl Harbor
+1946-07-11 | @paid
+
+= neosho-ao-23 d5
+1939-04-29 | @launch Kearny, Federal Shipbuilding
+1939-08-07 | @commission
+1941-12-07 | Escapes from Battleship Row at Pearl Harbor | Entkommt von der Reihe der Schlachtschiffe in Pearl Harbor
+1942-05-07 | Hit by seven bombs in the Coral Sea | Im Korallenmeer von sieben Bomben getroffen
+1942-05-11 | Survivors taken off, scuttled by the destroyer Henley | Überlebende geborgen, vom Zerstörer Henley versenkt
+1942 | @stars 2
+
+= mississinewa d4
+1944-03-28 | @launch Sparrows Point, Bethlehem Steel
+1944-05-18 | @commission
+1944-11-20 | Sunk at Ulithi, 63 dead | Vor Ulithi versenkt, 63 Tote
+1944 | @stars 4
+
+= pecos d5
+1921-04-23 | @launch Boston Navy Yard
+1921-08-25 | @commission
+1942-03-01 | Takes on the survivors of the Langley and is sunk by aircraft | Übernimmt die Überlebenden der Langley und wird von Flugzeugen versenkt
+
+= patoka d5
+1919-07-26 | @launch Newport News
+1919-10-13 | @commission
+1924-08-08 | The airship Shenandoah moors at her mast | Das Luftschiff Shenandoah macht an ihrem Mast fest
+1946-07-01 | @paid
+
+= maumee d4
+1915-04-17 | @launch Mare Island Navy Yard, California
+1916-10-20 | @commission
+1917-05-28 | Fuels six destroyers at sea, under way | Betankt sechs Zerstörer auf See, in Fahrt
+
+= canopus-as-9 d2
+1919 | @launch Camden, New York Shipbuilding
+1922-01-24 | @commission
+1941-12-29 | Hit by a bomb off Bataan | Vor Bataan von einer Bombe getroffen
+1942-04-10 | Scuttled in Mariveles Bay | In der Bucht von Mariveles selbst versenkt
+
+= holland-as-3 d3
+1926-04-12 | @launch Bremerton, Puget Sound Navy Yard
+1926-06-01 | @commission
+1942-01-02 | Reaches Darwin with spare parts for the submarines | Erreicht Darwin mit Ersatzteilen für die U-Boote
+1947-03-21 | @paid
+
+= wright-av-1 d8
+1920-04-28 | @launch Quincy, Bethlehem Steel
+1921-12-16 | @commission
+1945-02-01 | Renamed San Clemente | In San Clemente umbenannt
+
+= curtiss d2
+1940-04-20 | @launch Camden, New York Shipbuilding
+1940-11-15 | @commission
+1941-12-07 | Hit by an aircraft and a bomb at Pearl Harbor | In Pearl Harbor von einem Flugzeug und einer Bombe getroffen
+1945 | @stars 7
+1957-09-24 | @paid
+
+= relief-ah-1 d6
+1919-12-23 | @launch Philadelphia Navy Yard
+1920-12-28 | @commission
+1945 | @stars 5
+1946-06-11 | @paid
+
+= sanctuary d6
+1944-08-15 | @launch Chester, Sun Shipbuilding
+1945-06-20 | @commission
+1946-08-15 | @paid
+1966-11-15 | Back in service with a deck for helicopters | Mit Hubschrauberdeck wieder in Dienst
+1967-04-10 | First wounded taken on board at Da Nang | Nimmt vor Da Nang die ersten Verwundeten auf
+1971 | @stars 11
+
+= henderson-ap-1 d3
+1916-06-17 | @launch Philadelphia Navy Yard
+1917-05-24 | @commission
+1917-06-27 | Lands troops of the first convoy at Saint-Nazaire | Landet Truppen des ersten Geleitzugs in Saint-Nazaire
+1944-03-23 | Back in service as the hospital ship Bountiful | Als Lazarettschiff Bountiful wieder in Dienst
+1945 | @stars 4
+1946-09-13 | @paid
+
+= mount-hood d4
+1943-11-28 | @launch Wilmington, North Carolina Shipbuilding
+1944-07-01 | @commission
+1944-11-10 | Blows up in Seeadler Harbor, Manus | Explodiert im Seeadlerhafen vor Manus
+
+= mount-mckinley d4
+1943-09-27 | @launch Wilmington, North Carolina Shipbuilding
+1944-05-01 | @commission
+1944-09-15 | Leads the landing on Peleliu | Führt die Landung auf Peleliu
+1950-09-15 | Command ship at Inchon with General MacArthur on board | Führungsschiff vor Incheon mit General MacArthur an Bord
+1953 | @stars 2
+
+= panay d5
+1927-11-10 | @launch Shanghai, Kiangnan Dock
+1928-09-10 | @commission
+1937-12-12 | Bombed and sunk above Nanjing | Oberhalb von Nanjing bombardiert und versenkt
+1945 | @stars 12
+
+= luzon d4
+1927-09-12 | @launch Shanghai, Kiangnan Dock
+1928-06-01 | @commission
+1941-11-29 | Leaves Shanghai for Manila | Verlässt Shanghai nach Manila
+1942-05-06 | Scuttled off Corregidor | Vor Corregidor selbst versenkt
+1942 | @stars 1
+1944-03-03 | Torpedoed by the submarine Narwhal as the Japanese Karatsu | Als japanische Karatsu vom U-Boot Narwhal torpediert
+
+= wake d8
+1927-05-28 | @launch Shanghai, Kiangnan Dock
+1927-12-28 | @commission
+1941-01-23 | Renamed Wake, before that Guam | In Wake umbenannt, vorher Guam
+1941-12-08 | Captured at Shanghai | In Shanghai erbeutet
+
+= asheville d1
+1918-07-04 | @launch Charleston Navy Yard
+1920-07-06 | @commission
+1942-03-03 | Sunk south of Java | Südlich von Java versenkt
+1942 | @stars 1
+
+= erie d2
+1936-01-29 | @launch New York Navy Yard
+1936-07-01 | @commission
+1942-11-12 | Torpedoed by U 163 off Willemstad | Vor Willemstad von U 163 torpediert
+1942-12-05 | Capsizes in the harbour | Kentert im Hafen
+
+= campbell-wpg-32 d2
+1936-06-03 | @launch Philadelphia Navy Yard
+1936-06-16 | @commission
+1943-02-22 | Rams U 606 in the Atlantic | Rammt U 606 im Atlantik
+1982-04-01 | @paid
+1984-11-29 | Sunk as a target off Hawaii | Als Zielschiff vor Hawaii versenkt
+
+= spencer-wpg-36 d6
+1937-01-06 | @launch New York Navy Yard
+1937-03-01 | @commission
+1943-04-17 | Sinks U 175 with the cutter Duane | Versenkt mit dem Kutter Duane U 175
+1974-01-23 | @paid
+
+= taney d7
+1936-06-03 | @launch Philadelphia Navy Yard
+1936-10-24 | @commission
+1941-12-07 | Fires on the attackers over Honolulu | Schießt auf die Angreifer über Honolulu
+1986-12-07 | @paid
+
+= ingham d3
+1936-06-03 | @launch Philadelphia Navy Yard
+1936-09-12 | @commission
+1942-12-15 | Depth charge attack, credited with U 626 | Angriff mit Wasserbomben, ihr wird U 626 zugeschrieben
+1945-02-16 | Command ship for the landing on Corregidor | Führungsschiff bei der Landung auf Corregidor
+1988-05-27 | @paid
+
+= alexander-hamilton d1
+1937-01-06 | @launch New York Navy Yard
+1937-03-04 | @commission
+1942-01-29 | Torpedoed off Reykjavik, 26 dead | Vor Reykjavik torpediert, 26 Tote
+1942-01-30 | Capsizes and is sunk by the destroyer Ericsson | Kentert und wird vom Zerstörer Ericsson versenkt
+
+= escanaba d2
+1932-10-01 | @launch Bay City, Michigan, Defoe Shipbuilding
+1932-11 | @commission
+1943-02-03 | Saves 133 people of the troopship Dorchester | Rettet 133 Menschen vom Truppentransporter Dorchester
+1943-06-13 | Blows up off Ivigtut | Explodiert vor Ivigtut
+
+= icarus-wpc-110 d3
+1932-03-19 | @launch Bath Iron Works, Maine
+1932-04-01 | @commission
+1942-05-09 | Sinks U 352 off North Carolina | Versenkt U 352 vor North Carolina
+1948-07-01 | @sold
+
+= northland d5
+1927-02-05 | @launch Newport News
+1927-05-07 | @commission
+1941-09-12 | Stops the sealer Buskø off Greenland | Stoppt den Robbenfänger Buskø vor Grönland
+1944-09 | Hunts a German ship through the ice until its crew surrenders | Jagt ein deutsches Schiff durch das Eis, bis die Besatzung sich ergibt
+1946-03-27 | @paid
+
+= eastwind d2
+1943-02-06 | @launch Los Angeles, Western Pipe & Steel
+1944-06 | @commission
+1944-10-16 | Captures the German weather ship Externsteine in the ice | Erbeutet im Eis das deutsche Wetterschiff Externsteine
+
+= terror-cm-5 d7
+1941-06-06 | @launch Philadelphia Navy Yard
+1942-07-15 | @commission
+1942-11-16 | Lays a minefield off Casablanca | Legt ein Minenfeld vor Casablanca
+1945-05-01 | Hit by a kamikaze off Okinawa | Vor Okinawa von einem Kamikaze getroffen
+1945 | @stars 4
+1956-08-06 | @paid
+
+= falcon-am-28 d2
+1918-09-07 | @launch New York, Gas Engine and Power and Seabury
+1918-11-12 | @commission
+1926-07 | Tows the raised submarine S-51 to New York | Schleppt das gehobene U-Boot S-51 nach New York
+1939-05-24 | Brings up 33 men of the Squalus | Holt 33 Mann der Squalus herauf
+1946-06-18 | @paid
+
+= quail-am-15 d5
+1918-10-06 | @launch Chester Shipbuilding
+1919-04-29 | @commission
+1942-05-05 | Scuttled off Corregidor | Vor Corregidor selbst versenkt
+1942-06-06 | Part of her crew reaches Darwin in a launch | Ein Teil der Besatzung erreicht Darwin in einer Barkasse
+1942 | @stars 1
+
+= pirate-am-275 d5
+1943-12-16 | @launch Chickasaw, Alabama, Gulf Shipbuilding
+1944-06-16 | @commission
+1945 | @stars 4
+1950-10-12 | Sunk by a mine off Wonsan with the Pledge | Mit der Pledge vor Wonsan durch Minen gesunken
+
+= hazard d3
+1944-05-21 | @launch Winslow, Washington, Winslow Marine Railway
+1944-10-31 | @commission
+1945 | @stars 3
+1946-07-27 | @paid
+
+= seminole-at-65 d6
+1939-09-15 | @launch Staten Island, Bethlehem Steel
+1940-03-08 | @commission
+1942-10-25 | Sunk off Lunga Point | Vor Lunga Point versenkt
+1942 | @stars 6
+
+= eagle-56 d6
+1919-08-15 | @launch Detroit, Ford Motor Company
+1919-10-26 | @commission
+1942-02-28 | Takes up survivors of the destroyer Jacob Jones | Nimmt Überlebende des Zerstörers Jacob Jones auf
+1945-04-23 | Sunk off Portland, 49 dead | Vor Portland versenkt, 49 Tote
+
+= lst-325 d7
+1942-10-27 | @launch Philadelphia Navy Yard
+1943-02-01 | @commission
+1944-06-07 | Lands troops off Omaha Beach | Landet Truppen vor Omaha Beach
+1945 | @stars 2
+1946-07-02 | @paid
+1964-09-01 | Handed over to Greece as the Syros | Als Syros an Griechenland übergeben
+2001-01-10 | Brought home to Mobile by veterans | Von Veteranen nach Mobile heimgebracht
+
+= lst-393 d7
+1942-11-11 | @launch Newport News
+1942-12-11 | @commission
+1943-07 | Lands troops in Sicily | Landet Truppen auf Sizilien
+1944-06 | Lands troops in Normandy | Landet Truppen in der Normandie
+1945 | @stars 3
+
+= lst-507 d7
+1943-11-16 | @launch Jeffersonville Boat and Machine
+1944-01-10 | @commission
+1944-04-28 | Torpedoed in Lyme Bay | In der Lyme Bay torpediert
+
+= lst-779 d7
+1944-07-01 | @launch Pittsburgh, Dravo
+1944-08-03 | @commission
+1945-02-23 | Gives the flag that is raised on Mount Suribachi | Gibt die Flagge, die auf dem Suribachi gehisst wird
+1945 | @stars 2
+1946-05-18 | @paid
+
+= lcs-l-102 d4
+1945-02-03 | @launch Portland, Commercial Iron Works
+1945-02-17 | @commission
+1945-06 | In service off Okinawa | Einsatz vor Okinawa
+2007 | Back in the United States as a museum | Als Museum zurück in den Vereinigten Staaten
+
+= sc-718 d6
+1943-03-31 | @launch Detroit, Fisher Boat Works
+1943-05-25 | @commission
+1943-10 | Handed over to Norway as the Hitra | Als Hitra an Norwegen übergeben
+1987 | Restored in Norway | In Norwegen restauriert
+
+= pc-1264 d5
+1943-11-28 | @launch New York, Consolidated Shipbuilding
+1944-04-25 | @commission
+1945-05-02 | Samuel Gravely joins the ship | Samuel Gravely kommt an Bord
+1946-02-07 | @paid

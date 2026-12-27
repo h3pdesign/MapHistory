@@ -227,6 +227,9 @@ final class MapCanvas {
         return made
     }
 
+    /// Where a gradient names the number of its colours: straight, round or turning.
+    private func gradientAt(_ op:Int)->Int {op==28 ? 6:op==29 ? 3:4}
+
     /// Draws a list of commands.
     func run(_ data:UnsafePointer<Double>,_ count:Int) {
         for id in guarded.withLock({defer {gone=[]};return gone}) {outlines[id]=nil}
@@ -244,7 +247,7 @@ final class MapCanvas {
                 i+=2
                 continue
             }
-            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4,24:1,25:1,26:0,27:3][op] ?? (op==15 ? 7+whole(6):8+2*whole(4))
+            let length=[2:4,3:0,4:2,5:2,6:0,7:6,8:4,9:5,10:6,11:0,12:0,13:1,14:4,16:11,17:11,18:10,19:2,21:7,22:6,23:4,24:1,25:1,26:0,27:3][op] ?? (op==15 ? 7+whole(6):gradientAt(op)+4+2*whole(gradientAt(op)))
             i+=length
             guard let s=current else {continue}
             let ctx=s.ctx,m=s.matrix
@@ -327,14 +330,19 @@ final class MapCanvas {
                 ctx.restoreGState()
             case 18: s.look=MapLook(p)
             case 19: if let shape=outlines[whole(0)] {follow(shape,whole(1),s)}
-            case 20:
-                let n=whole(4),end=5+2*n
-                guard let gradient=CGGradient(colorsSpace:space,colors:(0..<n).map { colour(p[6+2*$0],p[end]) } as CFArray,locations:(0..<n).map { CGFloat(p[5+2*$0]) }) else {break}
+            case 20,28,29:
+                let at=gradientAt(op),n=whole(at),end=at+1+2*n
+                guard let gradient=CGGradient(colorsSpace:space,colors:(0..<n).map { colour(p[at+2+2*$0],p[end]) } as CFArray,locations:(0..<n).map { CGFloat(p[at+1+2*$0]) }) else {break}
                 ctx.saveGState()
                 ctx.setBlendMode(Self.blends[whole(end+2)])
                 ctx.addPath(s.path)
                 ctx.clip(using:flag(end+1) ? .evenOdd:.winding)
-                ctx.drawLinearGradient(gradient,start:point(0),end:point(2),options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])
+                if op==20 {ctx.drawLinearGradient(gradient,start:point(0),end:point(2),options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])}
+                else {
+                    ctx.concatenate(m)
+                    if op==28 {ctx.drawRadialGradient(gradient,startCenter:CGPoint(x:p[0],y:p[1]),startRadius:p[2],endCenter:CGPoint(x:p[3],y:p[4]),endRadius:p[5],options:[.drawsBeforeStartLocation,.drawsAfterEndLocation])}
+                    else {CGContextDrawConicGradient(ctx,gradient,CGPoint(x:p[1],y:p[2]),p[0])}
+                }
                 ctx.restoreGState()
             case 21:
                 ctx.setBlendMode(Self.blends[whole(6)])

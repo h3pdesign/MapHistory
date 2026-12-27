@@ -87,6 +87,22 @@
 .modelStop{position:absolute;left:0;top:0;max-width:min(330px,72%);padding:11px 14px 12px;background:light-dark(#f8f5eef2,#232c29f2);color:light-dark(#22201c,#f1f4f2);border-radius:3px;box-shadow:0 3px 14px #0006;font-size:13.5px;line-height:1.5}
 .modelStop :is(strong,p){margin:0}
 .modelStop small{margin-left:9px;opacity:.65}
+.modelStop em{display:block;font-style:normal;font-size:12px;opacity:.7}
+.modelMore{margin-top:7px;padding-top:7px;border-top:1px solid #8886}
+#art :is(.modelStop,.modelIndex) button{gap:7px}
+#art .modelStop button{height:32px;margin-top:8px;padding:0 11px;font-size:12.5px;border:1px solid var(--edge);border-radius:8px;background:none;color:inherit}
+/* A work with many explained parts keeps its text below the picture. */
+.artModel.told .modelStop{position:static;max-width:none;max-height:min(34dvh,270px);overflow:auto}
+.told .modelStop>:is(p,strong,em,small){max-width:74ch}
+.artModel.whole.told{grid-template-rows:minmax(0,1fr) auto auto}
+.whole.told .modelStop{width:min(860px,100%);margin:auto;box-sizing:border-box;max-height:min(30dvh,230px)}
+#art .modelBar [aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.modelIndex{position:absolute;inset:0;z-index:2;overflow:auto;padding:14px 16px 20px;background:light-dark(#f8f5ee,#232c29);color:light-dark(#22201c,#f1f4f2);border-radius:3px;overscroll-behavior:contain}
+.modelIndex summary{padding:9px 44px 9px 0;font-weight:600;font-size:14px;cursor:pointer}
+#art .modelIndex details button{display:flex;justify-content:flex-start;align-items:baseline;width:100%;min-height:36px;padding:6px 8px;text-align:left;font-size:13.5px;border:0;border-radius:6px;background:none;color:inherit}
+#art .modelIndex details button:is(:hover,[aria-current=true]){background:#8883}
+.modelIndex small{min-width:26px;opacity:.6;font-variant-numeric:tabular-nums}
+#art .modelIndex .modelShut{position:sticky;top:0;float:right;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#8883;color:inherit}
 .modelBar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:38px}
 #art .modelBar button{height:38px;padding:0 13px;gap:7px;font-size:13px;font-weight:570;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text)}
 #art .modelBar button:hover{border-color:var(--accent);color:var(--accent)}
@@ -107,7 +123,7 @@
 /* Portraits of people. */
 #art .face{--f:11px;border-radius:50%;box-shadow:0 0 0 1px #0006,0 12px 16px -4px #000a}
 #art .face :is(img,.noFace){width:112px;height:112px;border-radius:50%;object-fit:cover}
-.artWall .exhibitLabel{max-width:max(170px,min(230px,100%))}
+.artWall .hallWall .exhibitLabel{max-width:max(170px,min(230px,100%))}
 
 /* The page of a work, on the wall of its hall. */
 .artOne.onWall{overflow-x:hidden;--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));background:radial-gradient(ellipse 60% 520px at 34% 300px,#fff3d83d,#0000),linear-gradient(color-mix(in oklab,var(--paint),#fff 12%),var(--paint) 420px)}
