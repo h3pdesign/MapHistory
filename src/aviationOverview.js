@@ -2,6 +2,7 @@ import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Rotate3d,X} fro
 import {language} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
+import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {portrait} from './explorers.js'
 import {nameOf,views} from './aviationMap.js'
@@ -76,7 +77,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     return [make('p','overviewLead',t('Men and women who dared to be the first, in the order of their great flights. Several paid with their lives.','Männer und Frauen, die sich als Erste trauten, in der Reihenfolge ihrer großen Flüge. Mehrere bezahlten mit dem Leben.')),
       make('div','firmTiles',...people.map(p=>press('firmTile',()=>visitPage(p),make('span','firmYears',String(p.year)),make('strong','',nameOf(p)),make('small','',t(...p.land)),p.craft.length>0&&make('span','firmCraft',...flownBy(p).map(c=>image(c))))))]
   }
-  function quiet(){stage?.dispose();stage=null;turn++}
+  function quiet(){leaveFullScreen();stage?.dispose();stage=null;turn++}
   const visitPage=what=>{leaving();page(what)}
   const page=what=>(craftOf(what.id)?planePage:what.kind==='P'?crewPage:firmPage)(what)
   const order=()=>craftOf(open.id)?groups.flatMap(([g])=>craft.filter(p=>p.group===g).sort((a,b)=>a.year-b.year)):open.kind==='P'?people:firms.filter(f=>f.kind===open.kind)
@@ -121,7 +122,7 @@ export function openAviationOverview(root,{visit},start='aircraft'){
     Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./earlyPlaneModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildEarlyPlane}])=>{
       if(own!==turn||!host.isConnected)return
       stage=planeStage(host,buildEarlyPlane(p.id),{title:nameOf(p),sub:[p.year,p.span&&metres(p.span)].filter(Boolean).join(' · '),label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell: ${nameOf(p)}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
-      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}));host.classList.add('ready');hint.hidden=false
+      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}),fullScreenButton(host));host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }
   function firmPage(f){

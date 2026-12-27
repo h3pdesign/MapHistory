@@ -1,5 +1,5 @@
 import './museum.css'
-import {createElement,Landmark} from 'lucide'
+import {createElement,Landmark,ZoomIn,ZoomOut} from 'lucide'
 import {language} from './i18n.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
@@ -14,6 +14,61 @@ const make=(tag,name,...parts)=>{
 export const pale=wall=>{
   const [r,g,b]=[1,3,5].map(i=>(parseInt(wall.slice(i,i+2),16)/255)**2.2)
   return .21*r+.72*g+.07*b>.27
+}
+// How large everything on show is, in percent, the same in all museums and kept for the next visit. The style sheets multiply with --show.
+const usual=100,least=60,most=180
+let size=usual
+try{size=Math.min(most,Math.max(least,+localStorage.getItem('maphistory.museumSize')||usual))}catch{}
+/** The size of things on show, 1 is the usual one. The window gets the event museumsize when a new one is chosen. */
+export const showSize=()=>size/100
+function resize(){
+  if(typeof document==='undefined')return
+  document.documentElement.style.setProperty('--show',showSize())
+  for(const input of document.querySelectorAll('.sizeSlider input'))tell(input)
+}
+function tell(input){
+  input.value=size
+  input.style.setProperty('--pct',(size-least)/(most-least)*100+'%')
+  input.setAttribute('aria-valuetext',size+' %')
+  input.title=input.ariaLabel=language==='de'?'Größe der Ausstellungsstücke':'Size of the exhibits'
+}
+resize()
+/** The slider that makes everything on show in scroller larger or smaller. items finds the things on show. What is in the middle of the screen stays there. */
+export function sizeSlider(scroller,items='.exhibit'){
+  const input=Object.assign(document.createElement('input'),{type:'range',min:least,max:most,step:1})
+  const middle=el=>{const {top,height}=el.getBoundingClientRect();return top+height/2}
+  let held,at,free,waiting
+  function hold(){
+    clearTimeout(free)
+    free=setTimeout(()=>{held=undefined;scroller.style.overflowAnchor=''},500)
+    if(held!==undefined)return
+    held=null
+    // At the top the page begins with its title, whatever the size.
+    if(scroller.scrollTop<40)return
+    scroller.style.overflowAnchor='none'
+    const line=middle(scroller)
+    let nearest=Infinity
+    for(const el of scroller.querySelectorAll(items)){
+      if(!el.offsetParent)continue
+      const y=middle(el),far=Math.abs(y-line)
+      if(far<nearest){nearest=far;held=el;at=y}
+    }
+  }
+  input.oninput=()=>{
+    waiting??=requestAnimationFrame(()=>{
+      waiting=null
+      hold()
+      size=Math.abs(input.value-usual)<4&&Math.abs(input.value-size)>1?usual:+input.value
+      resize()
+      if(held)scroller.scrollTop+=middle(held)-at
+    })
+  }
+  input.onchange=()=>requestAnimationFrame(()=>{
+    try{localStorage.setItem('maphistory.museumSize',size)}catch{}
+    dispatchEvent(new Event('museumsize'))
+  })
+  tell(input)
+  return make('div','sizeSlider',createElement(ZoomOut),input,createElement(ZoomIn))
 }
 /** Something on show, as a button. thing is a picture, drawing or canvas, label a list of lines, the first of them the title. cased puts it under glass, plinth on a stone outside a hall. */
 export function exhibit({thing,label:[title,...lines],open,cased,plinth}){
@@ -33,9 +88,9 @@ export function hall({number,title,dates,text,wall='#5b6b66',light=pale(wall),ha
   el.style.setProperty('--wall',wall)
   return el
 }
-/** The plan of the halls, which marks the one in view. draw takes [{el,number,title,wall}] and may be called again, hidden halls lose their button. */
+/** The row above the halls: their plan, which marks the one in view, and the slider for the size. draw takes [{el,number,title,wall}] and may be called again, hidden halls lose their button. */
 export function hallPlan(scroller,label){
-  const nav=make('nav','hallPlan')
+  const nav=make('nav',''),slider=sizeSlider(scroller)
   let halls=[],now
   function mark(){
     const line=scroller.getBoundingClientRect().top+scroller.clientHeight*.4
@@ -49,7 +104,7 @@ export function hallPlan(scroller,label){
   }
   let waiting
   scroller.addEventListener('scroll',()=>{waiting??=requestAnimationFrame(()=>{waiting=null;mark()})},{passive:true})
-  return {el:nav,draw(list){
+  return {el:make('div','hallPlan',nav,slider),draw(list){
     if(list)nav.replaceChildren(...(halls=list.map(h=>{
       const button=make('button',pale(h.wall)?'light':'',make('i','',String(h.number)),h.title)
       button.type='button'
@@ -58,6 +113,7 @@ export function hallPlan(scroller,label){
       return {...h,button}
     })).map(h=>h.button))
     nav.setAttribute('aria-label',label())
+    tell(slider.children[1])
     for(const h of halls)h.button.hidden=h.el.hidden
     now=null
     mark()

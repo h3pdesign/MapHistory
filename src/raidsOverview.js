@@ -2,6 +2,7 @@ import {createElement,ChevronLeft,ChevronRight,LayoutGrid,MapPin,Play,Rotate3d,X
 import {language} from './i18n.js'
 import {sureMark} from './certainty.js'
 import {personPage} from './personPage.js'
+import {fullScreenButton,leaveFullScreen} from './fullScreen.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {read} from './vectorMap.js'
 import {dayText,forces} from './raidsMap.js'
@@ -188,7 +189,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
     make('small','overviewNote',t('The shapes are simplified and follow the measures of each type. Paint and letters show a typical aircraft. The swastikas on German tails are left out.','Die Formen sind vereinfacht und folgen den Maßen jedes Typs. Anstrich und Buchstaben zeigen ein typisches Flugzeug. Die Hakenkreuze an deutschen Leitwerken fehlen.'))]
   const metres=n=>n.toLocaleString(language==='de'?'de':'en')+' m',wingspan=p=>t(`${metres(p.span)} span`,`${metres(p.span)} Spannweite`)
   const visitPlane=p=>{leaving();planePage(p)}
-  function quiet(){stage?.dispose();stage=null;turn++}
+  function quiet(){leaveFullScreen();stage?.dispose();stage=null;turn++}
   // What pages of towns and aircraft share. all is the row that the buttons at the foot leaf through.
   function show(what,about){
     quiet()
@@ -225,7 +226,7 @@ export async function openRaidsOverview(root,data,options,start='cities'){
     Promise.all([import('./modelTools.js'),import('./motors.js'),import('./planeStage.js'),import('./planeModel.js')]).then(([{modelTools},{motorOf},{planeStage},{buildPlane}])=>{
       if(own!==turn||!host.isConnected)return
       stage=planeStage(host,buildPlane(p.id),{title:p.name,sub:`${t(...p.role)} · ${metres(p.span)}`,label:t(`Model of the ${p.name}. Turn it with the arrow keys, plus and minus bring it closer.`,`Modell der ${p.name}. Mit den Pfeiltasten drehen, mit Plus und Minus heranholen.`)})
-      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}));host.classList.add('ready');hint.hidden=false
+      host.append(modelTools(stage,{id:'air-'+p.id,drive:motorOf('air-'+p.id)}),fullScreenButton(host));host.classList.add('ready');hint.hidden=false
     }).catch(error=>console.warn('The picture stays, the model cannot be shown.',error))
   }
   const visitPage=c=>{leaving();page(c)}

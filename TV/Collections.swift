@@ -356,10 +356,11 @@ struct Section: Identifiable {
     }
     private static var register:Section {
         Section(id:"register",title:["Ships, aircraft and armies","Schiffe, Flugzeuge und Armeen"],
-                text:["Thousands of ships, 160 aircraft, 46 airships, 116 tanks and armoured cars, 150 guns and engines of war since antiquity, 110 units of soldiers and 76 torpedoes, bombs and shells, each a model to turn, with facts and sources.","Tausende Schiffe, 160 Flugzeuge, 46 Luftschiffe, 116 Panzer und Spähwagen, 150 Geschütze seit der Antike, 110 Einheiten von Soldaten und 76 Torpedos, Bomben und Granaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
+                text:["Thousands of ships, 160 aircraft, 46 airships, 37 trains, 22 cars, 116 tanks and armoured cars, 150 guns and engines of war since antiquity, 110 units of soldiers and 76 torpedoes, bombs and shells, each a model to turn, with facts and sources.","Tausende Schiffe, 160 Flugzeuge, 46 Luftschiffe, 37 Züge, 22 Autos, 116 Panzer und Spähwagen, 150 Geschütze seit der Antike, 110 Einheiten von Soldaten und 76 Torpedos, Bomben und Granaten, alle als Modelle zum Drehen, mit Fakten und Quellen."],
                 route:.ships(.init()),entries:[
                     Entry(title:["Whole register","Ganzes Register"],route:.ships(.init())),Entry(title:["Ships","Schiffe"],route:.ships(.init(part:"ships"))),
                     Entry(title:["Aircraft","Flugzeuge"],route:.ships(.init(part:"planes"))),Entry(title:["Airships","Luftschiffe"],route:.ships(.init(part:"airships"))),
+                    Entry(title:["Trains","Züge"],route:.ships(.init(part:"trains"))),Entry(title:["Cars","Autos"],route:.ships(.init(part:"cars"))),
                     Entry(title:["Tanks","Panzer"],route:.ships(.init(kind:"tank"))),Entry(title:["Cannons","Kanonen"],route:.ships(.init(kind:"cannon"))),
                     Entry(title:["Greeks","Griechen"],route:.ships(.init(kind:"greek"))),Entry(title:["Romans","Römer"],route:.ships(.init(kind:"roman"))),
                     Entry(title:["All soldiers","Alle Soldaten"],route:.ships(.init(part:"units"))),Entry(title:["All models of the atlas","Alle Modelle des Atlas"],route:.models(.init()))]

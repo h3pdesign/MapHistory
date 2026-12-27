@@ -32,6 +32,7 @@ import {warshipModel} from './warshipModel.js'
 import {oaredModel,isOaredModel} from './oaredModel.js'
 import {warships,warshipFlags} from './warshipModels.js'
 import {beside} from './beside.js'
+import {sharpness} from './sharpness.js'
 import {partTap} from './partTap.js'
 
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
@@ -347,7 +348,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   const request=()=>{if(!frame&&!still)frame=requestAnimationFrame(tick)}
   function resize(){
     const {clientWidth,clientHeight}=host;if(!clientWidth||!clientHeight||clientWidth===w&&clientHeight===h)return
-    w=clientWidth;h=clientHeight;renderer.setPixelRatio(still?1:Math.min(2,devicePixelRatio));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(!own)fit(...at);request()
+    w=clientWidth;h=clientHeight;renderer.setPixelRatio(still?1:sharpness(w,h));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(!own)fit(...at);request()
   }
   controls.addEventListener('start',()=>{own=true;controls.autoRotate=false});controls.addEventListener('change',()=>{if(calm)request()})
   const keys=event=>{const step={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[event.key],zoom={'+':1.15,'=':1.15,'-':1/1.15}[event.key];if(!step&&!zoom)return

@@ -9,7 +9,7 @@ import {moreOnMusicians} from './details.js'
 import {ateliers} from './ateliers/index.js'
 import {paintersAtWork} from './paintersAtWork.js'
 import {personPage} from './personPage.js'
-import {display,exhibit,hall,hallPlan,museumNav,pale} from './museum.js'
+import {display,exhibit,hall,hallPlan,museumNav,pale,showSize} from './museum.js'
 import {pictureZoom} from './pictureZoom.js'
 import {trueSize} from './trueSize.js'
 import {artModels,modelView} from './artModels.js'
@@ -122,6 +122,14 @@ export function createArt(leave){
   // Pictures of paintings that can be watched at the easel carry a brush.
   const easelMark=()=>make('i','easelMark',icon(Paintbrush)),watch=(x,name)=>ateliers[x.id]&&button(name,()=>paint(x),icon(Paintbrush),t('Watch it being painted','Beim Malen zusehen'))
   const faceTile=p=>button('faceTile',()=>show(p),picture(p)?image(picture(p)+'-s','',true):initials(p),make('span','',make('strong','',nameOf(p)),make('small','',dates(p))))
+  /** The preview is too small for the largest works on a sharp screen. */
+  function sharpEnough(picture,x){
+    const size=onTheWall(x).map(side=>side*showSize()),[w,h]=x.cut||x.s
+    if(Math.max(...size)<=(x.cut?430:300))return
+    picture.sizes=`(max-width:700px) ${Math.round(size[0]*.68)}px, ${Math.round(size[0])}px`
+    picture.srcset||=x.cut?`./art/cut/${x.id}.webp ${w}w, ./art/cut/large/${x.id}.webp ${w*2}w`:`./art/works/${x.id}-s.webp ${Math.round(w*Math.min(1,800/w,480/h))}w, ./art/works/${x.id}.webp ${w}w`
+  }
+  addEventListener('museumsize',()=>{for(const {x,tile} of items)if(!x.kind)sharpEnough(tile.querySelector('img'),x)})
   /** A work in its frame or free of its background. On the wall it has a size of its own, large it fills the place. */
   function framed(x,large){
     const box=make('span','work kind-'+x.k+' frame-'+x.hall.f),cut=x.cut
@@ -132,8 +140,7 @@ export function createArt(leave){
       const size=onTheWall(x)
       box.style.setProperty('--w',size[0].toFixed(1))
       box.style.setProperty('--ratio',(w/h).toFixed(3))
-      // The preview is too small for the largest paintings on a sharp screen.
-      if(!cut&&Math.max(...size)>300)Object.assign(picture,{srcset:`./art/works/${x.id}-s.webp ${Math.round(w*Math.min(1,800/w,480/h))}w, ./art/works/${x.id}.webp ${w}w`,sizes:`(max-width:700px) ${Math.round(size[0]*.68)}px, ${Math.round(size[0])}px`})
+      sharpEnough(picture,x)
     }
     box.append(picture)
     return box
