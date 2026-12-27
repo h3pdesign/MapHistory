@@ -1,4 +1,4 @@
-import {disc,ink,line,num,say} from './bench.js'
+import {disc,ink,line,num,say,shine} from './bench.js'
 
 /** Archimedes: pi between two polygons. */
 export function circle(b){
@@ -7,7 +7,7 @@ export function circle(b){
   const redraw=b.sheet((c,w,h)=>{
     const r=Math.min(w*.4,h*.4),x=w/2,y=h/2,shape=(k,turn)=>{c.beginPath();for(let i=0;i<n;i++){const a=(i+turn)/n*2*Math.PI-Math.PI/2;c[i?'lineTo':'moveTo'](x+k*Math.cos(a),y+k*Math.sin(a))}c.closePath()}
     shape(r/Math.cos(Math.PI/n),.5);c.fillStyle='#ff8f5c26';c.fill();c.strokeStyle=ink.warm;c.lineWidth=2;c.stroke()
-    c.fillStyle='#0e191d';disc(c,x,y,r)
+    c.fillStyle='#142227';disc(c,x,y,r)
     shape(r,0);c.fillStyle='#5cc8ff2e';c.fill();c.strokeStyle=ink.cool;c.stroke()
     c.strokeStyle=ink.text;c.lineWidth=1.5;c.beginPath();c.arc(x,y,r,0,7);c.stroke();line(c,[x-r,y],[x+r,y]);c.fillStyle=ink.text;c.textAlign='center';c.fillText('d = 1',x,y-8)
   })
@@ -77,7 +77,7 @@ export function waves(b){
     c.strokeStyle=ink.grid;line(c,[0,y],[w,y]);line(c,[0,low],[w,low])
     all.slice(0,8).forEach((k,i)=>{c.beginPath();for(let q=0;q<=w;q+=2)c[q?'lineTo':'moveTo'](q,low-part(k)*Math.sin(k*x(q))*size*.55);c.strokeStyle=['#5cc8ff','#ffd166','#7fdc8a','#f58fc0','#ff8f5c','#b7a6ff','#8fe3dc','#e6eeec'][i];c.globalAlpha=.85;c.lineWidth=1.3;c.stroke()})
     c.globalAlpha=.5;c.strokeStyle=ink.soft;c.setLineDash([5,5]);c.beginPath();for(let q=0;q<=w;q++)c[q?'lineTo':'moveTo'](q,y-wanted(x(q))*size);c.stroke();c.setLineDash([]);c.globalAlpha=1
-    c.beginPath();for(let q=0;q<=w;q++)c[q?'lineTo':'moveTo'](q,y-all.reduce((s,k)=>s+part(k)*Math.sin(k*x(q)),0)*size);c.strokeStyle=ink.text;c.lineWidth=2.5;c.stroke()
+    c.beginPath();for(let q=0;q<=w;q++)c[q?'lineTo':'moveTo'](q,y-all.reduce((s,k)=>s+part(k)*Math.sin(k*x(q)),0)*size);c.strokeStyle='#ffffff22';c.lineWidth=9;c.stroke();c.strokeStyle=ink.text;c.lineWidth=2.5;c.stroke()
     c.fillStyle=ink.soft;c.fillText(say('Sum','Summe'),10,18);c.fillText(say('The single waves','Die einzelnen Wellen'),10,h*.6)
   })
   const show=()=>{const all=orders();used(all.slice(0,5).join(', ')+(all.length>5?' … '+all.at(-1):''));redraw()}
@@ -97,8 +97,8 @@ export function chaos(b){
   }
   const reset=()=>{time=0;runs=[[[1,1,20]],[[1+10**off,1,20]]]},colours=[ink.cool,ink.warm],LONG=40
   const redraw=b.sheet((c,w,h)=>{
-    const wide=w>560,bw=wide?w*.46:w,bh=wide?h:h*.6,k=Math.min(bw/46,bh/54),tail=1400
-    runs.forEach((run,i)=>{c.strokeStyle=colours[i];c.globalAlpha=.75;c.lineWidth=1.1;c.beginPath();run.slice(-tail).forEach(([x,,z],j)=>c[j?'lineTo':'moveTo'](bw/2+x*k,bh-6-z*k));c.stroke();c.globalAlpha=1;c.fillStyle=colours[i];const [x,,z]=run.at(-1);disc(c,bw/2+x*k,bh-6-z*k,5)})
+    const wide=w>560,bw=wide?w*.46:w,bh=wide?h:h*.6,k=Math.min(bw/43,bh/51),tail=1400
+    runs.forEach((run,i)=>{c.strokeStyle=colours[i];c.globalCompositeOperation='lighter';c.lineWidth=1.3;const own=run.slice(-tail),PART=140;for(let at=0;at<own.length;at+=PART){c.globalAlpha=Math.min(.8,.2+.6*(at+PART)/own.length);c.beginPath();own.slice(at,at+PART+1).forEach(([x,,z],j)=>c[j?'lineTo':'moveTo'](bw/2+x*k,bh-6-z*k));c.stroke()}c.globalCompositeOperation='source-over';c.globalAlpha=1;const [x,,z]=run.at(-1);shine(c,bw/2+x*k,bh-6-z*k,20,colours[i]);c.fillStyle=colours[i];disc(c,bw/2+x*k,bh-6-z*k,5)})
     const left=wide?w*.5:10,right=w-10,mid=wide?h*.5:h*.8,tall=wide?h*.3:h*.16
     c.strokeStyle=ink.grid;line(c,[left,mid],[right,mid])
     runs.forEach((run,i)=>{c.strokeStyle=colours[i];c.lineWidth=1.6;c.beginPath();for(let j=0;j<run.length;j+=3)c[j?'lineTo':'moveTo'](left+j*.01/LONG*(right-left),mid-run[j][0]/20*tall);c.stroke()})

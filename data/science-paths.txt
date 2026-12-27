@@ -110,3 +110,15 @@
 1958|Integrated circuit|Many parts become one piece.|Aus vielen Teilen wird ein Stück.
 1969|The Apollo Guidance Computer lands on the Moon|The first landing on another world hangs on a small computer.|Die erste Landung auf einer anderen Welt hängt an einem kleinen Computer.
 1971|Microprocessor|A whole processor fits on a fingernail.|Ein ganzer Prozessor passt auf einen Fingernagel.
+= atom|physics|Into the atom|Hinein ins Atom|From molecules that nobody could see to atoms that can be moved one by one.|Von Molekülen, die niemand sehen konnte, zu Atomen, die man einzeln verschiebt.
+1859|Maxwell finds a law in the crowd of molecules|Molecules are calculated before anyone can prove them.|Moleküle werden berechnet, bevor sie jemand beweisen kann.
+1896|Becquerel detects radioactivity|Uranium sends out rays by itself.|Uran sendet von selbst Strahlen aus.
+1897|Thomson discovers the electron|Every atom holds something lighter.|Jedes Atom enthält etwas Leichteres.
+1910|Millikan weighs the charge of the electron|Charge comes in equal grains.|Ladung kommt in gleichen Körnern.
+1911|Rutherford's nuclear atom|The atom is almost empty.|Das Atom ist fast leer.
+1913|Bohr’s model of the atom|Its light tells of steps of energy.|Sein Licht verrät Stufen der Energie.
+1922|Stern and Gerlach split a beam of silver|Even its direction comes in steps.|Sogar seine Richtung kennt nur Stufen.
+1926|Schrödinger publishes his wave equation|The orbits become clouds.|Aus Bahnen werden Wolken.
+1927|Electrons behave like waves|A particle can also be a wave.|Ein Teilchen kann auch eine Welle sein.
+1938|Nuclear fission|The nucleus itself can break.|Selbst der Kern kann zerbrechen.
+1981|Scanning tunnelling microscope|And at last single atoms can be seen.|Und schließlich lassen sich einzelne Atome sehen.

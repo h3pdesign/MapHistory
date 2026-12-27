@@ -367,7 +367,7 @@ khmer|numbers|683!|from:india|A dot for zero stands in the date of a stone inscr
 khmer|building|1113|mixed:india|Angkor Wat, a temple mountain for Vishnu, covers more ground than any other temple.|Angkor Wat, ein Tempelberg für Vishnu, bedeckt mehr Fläche als jeder andere Tempel.||1113 Suryavarman
 khmer|water|889|own|Canals and huge reservoirs evened out monsoon and dry season. The West Baray is eight kilometres long.|Kanäle und riesige Speicherbecken glichen Monsun und Trockenzeit aus. Der Westliche Baray ist acht Kilometer lang.|angkor-water|1050 The West Baray
 khmer|medicine|1186!|mixed:india|An inscription at Ta Prohm speaks of 102 hospitals in the empire of Jayavarman VII.|Eine Inschrift in Ta Prohm nennt 102 Krankenhäuser im Reich Jayavarmans VII.||1186 Ta Prohm
-khmer|money||none|No coins of Angkor are known. A Chinese visitor saw people pay with rice, cloth and gold.|Aus Angkor kennt man keine Münzen. Ein chinesischer Besucher sah, wie mit Reis, Stoff und Gold bezahlt wurde.||1296 Zhou Daguan
+khmer|money||none|No coins of Angkor are known. A Chinese visitor saw people pay with rice, cloth and gold.|Aus Angkor kennt man keine Münzen. Ein chinesischer Besucher sah, wie mit Reis, Stoff und Gold bezahlt wurde.||1296 Zhou Daguan visits
 
 mexico|farming|-6700|own|Maize was bred from the wild grass teosinte in the valley of the Balsas.|Im Tal des Balsas wurde aus dem Wildgras Teosinte der Mais gezüchtet.|maize|-6700 Maize is bred from teosinte
 mexico|bronze|700|from:andes|Metalworking came by sea from South America to West Mexico: bells, needles and tweezers.|Die Metallverarbeitung kam über das Meer aus Südamerika nach Westmexiko: Glocken, Nadeln und Pinzetten.|hosler|700 Metalworking comes to West Mexico

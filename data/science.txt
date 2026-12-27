@@ -361,6 +361,7 @@
 1859|Welwitsch kneels before a desert plant|plants|european|Friedrich Welwitsch
 1859|On the Origin of Species|animals|european|Charles Darwin
 1859|Spectral analysis|chemistry|european|Gustav Kirchhoff;Robert Bunsen
+1859|Maxwell finds a law in the crowd of molecules|physics|european|James Clerk Maxwell
 1861|A fungus killed the potatoes|plants|european|Heinrich Anton de Bary
 1861|Archaeopteryx, half reptile and half bird|animals|european|Hermann von Meyer
 1862|Butterflies in disguise|animals|european|Henry Walter Bates
@@ -418,6 +419,7 @@
 1909|Haber's ammonia synthesis|chemistry|european|Fritz Haber
 1909|Salvarsan|medicine|european|Paul Ehrlich;Hata Sahachirō
 1910|A fly with white eyes|animals|american|Thomas Hunt Morgan
+1910|Millikan weighs the charge of the electron|physics|american|Robert Millikan;Harvey Fletcher
 1911|Electricity without resistance|physics|european|Heike Kamerlingh Onnes
 1911|Rutherford's nuclear atom|physics|european|Ernest Rutherford
 1911|Cloud chamber|physics|european|Charles Wilson
@@ -437,6 +439,7 @@
 1919|An eclipse proves Einstein right|astronomy|european|Arthur Eddington;Frank Dyson
 1921|Research begins at Zhoukoudian, home of Peking Man|earth|chinese|Johan Gunnar Andersson;Otto Zdansky
 1921|Insulin|medicine|american|Frederick Banting;Charles Best
+1922|Stern and Gerlach split a beam of silver|physics|european|Otto Stern;Walther Gerlach
 1923|A nest of dinosaur eggs in the Gobi|animals|american|Roy Chapman Andrews
 1924|Hubble finds galaxies beyond our own|astronomy|american|Edwin Hubble
 1924|The child of Taung|earth|african|Raymond Dart
@@ -446,6 +449,7 @@
 1926|Vavilov seeks the homes of our crops|plants|european|Nikolai Vavilov~Nikolai Wawilow
 1926|Schrödinger publishes his wave equation|physics|european|Erwin Schrödinger
 1927|A priest thinks out the Big Bang|astronomy|european|Georges Lemaître
+1927|Electrons behave like waves|physics|american|Clinton Davisson;Lester Germer
 1928|Raman and the blue of the sea|physics|indian|C. V. Raman;K. S. Krishnan
 1928|Fleming discovers penicillin|medicine|european|Alexander Fleming
 1928|Dirac’s equation predicts antimatter|physics|european|Paul Dirac
@@ -474,6 +478,7 @@
 1941|Milankovitch explains the ice ages|earth|european|Milutin Milankovitch~Milutin Milanković
 1941|Zuse Z3|technology|european|Konrad Zuse
 1943|Colossus|technology|european|Tommy Flowers
+1942|Nuclear reactor|physics|american|Enrico Fermi
 1944|Genes are made of DNA|medicine|american|Oswald Avery;Colin MacLeod;Maclyn McCarty
 1945|The dance of the bees|animals|european|Karl von Frisch
 1945|Dorothy Hodgkin sees the shape of penicillin|chemistry|european|Dorothy Crowfoot Hodgkin
@@ -522,6 +527,7 @@
 1978|First baby born by IVF|medicine|european|Patrick Steptoe;Robert Edwards
 1980|Smallpox is gone|medicine|other|World Health Organization~Weltgesundheitsorganisation
 1980|An asteroid killed the dinosaurs|earth|american|Luis Alvarez;Walter Alvarez;Frank Asaro;Helen Michel
+1981|Scanning tunnelling microscope|physics|european|Gerd Binnig;Heinrich Rohrer
 1982|Bacteria cause stomach ulcers|medicine|other|Barry Marshall;Robin Warren
 1982|Particles that stay linked over a distance|physics|european|Alain Aspect
 1982|A crystal that should not exist|chemistry|other|Dan Shechtman

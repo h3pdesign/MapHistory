@@ -17,6 +17,16 @@ True to the original: each front drawn after photographs, window by window, with
 5. **Compare** views from every side with photographs, and correct.
 6. **Pictures.** `node scripts/castle-pictures.mjs <id>`; then the line in the list; then `node --test src/castles.test.js`.
 
+## France
+
+The mapping agency IGN gives heights of the ground and of every surface by laser, every 50 cm, but no model of roofs. So the castle is drawn by hand on those heights, and only the houses around come from a script.
+
+- In the file: `surveyed({office:'fr',survey:170,…})` with `more`, a line `const BARE=[[[x,z],…]]` around the castle, whose houses are left out, and `clear:clearOf(BARE)` against trees there.
+- `python3 scripts/castle_land.py <id>`, then `python3 scripts/castle_france.py <id>` instead of `castle_survey.py`.
+- `src/castles/valois.js` has what these castles share: `turned` for a plan that stands askew, windows with a cross of stone, dormers, chimneys inlaid with slate, steep and bell-shaped roofs, lanterns, stair towers. `chambord.js` is the pattern.
+- `arc` and `rect` of `kit.js` run with the clock; for faces that look outwards use `round` or turn the ring around.
+- The laser misses thin points and what was behind scaffolding.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
@@ -35,4 +45,4 @@ The Apple TV app builds the castles with this same code (`src/tv/castles.js`), s
 
 ## Credits
 
-The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0.
+The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.
