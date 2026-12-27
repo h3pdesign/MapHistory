@@ -190,8 +190,9 @@ const OFFICES={
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
   // Read by scripts/castle_france.py.
   fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/'],
-  // Land only: the castle itself is drawn by hand after the roofs of swissBUILDINGS3D.
+  // Land only: the castles themselves are drawn by hand after swissBUILDINGS3D and the Czech surface model.
   ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
+  cz:['ČÚZK, State Administration of Land Surveying and Cadastre, CC BY 4.0, changed','https://geoportal.cuzk.gov.cz/'],
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
   sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
   wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],

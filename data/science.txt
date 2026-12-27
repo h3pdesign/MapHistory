@@ -46,6 +46,7 @@
 -312|Via Appia and Aqua Appia|technology|roman|Appius Claudius
 -310|Theophrastus founds the study of plants|plants|greek|Theophrastus~Theophrast
 -300|Euclid assembles the Elements|mathematics|greek|Euclid~Euklid
+-300|The counting board of Salamis|mathematics|greek|
 -280|Herophilus dissects the human body|medicine|greek|Herophilus~Herophilos
 -280|Lighthouse of Pharos|technology|greek|Sostratus~Sostratos
 -275|A parade of animals through Alexandria|animals|greek|Ptolemy II~Ptolemaios II.
@@ -209,6 +210,7 @@
 1588|Clusius receives two potatoes|plants|european|Carolus Clusius
 1590|Compound microscope|physics|european|
 1591|Viète calculates with letters|mathematics|european|François Viète
+1592|Cheng Dawei teaches the abacus|mathematics|chinese|Cheng Dawei
 1594|Tulips bloom in Leiden|plants|european|Carolus Clusius
 1596|Li Shizhen’s great book of remedies|plants|chinese|Li Shizhen
 1598|Dutch sailors meet the dodo|animals|european|
@@ -217,10 +219,13 @@
 1609|Kepler’s Astronomia nova|astronomy|european|Johannes Kepler
 1610|Galileo’s Starry Messenger|astronomy|european|Galileo Galilei
 1614|Napier's logarithms|mathematics|european|John Napier
+1617|Napier's bones|mathematics|european|John Napier
 1619|Kepler's Harmonices Mundi|astronomy|european|Johannes Kepler
+1623|Schickard's calculating clock|technology|european|Wilhelm Schickard
 1628|Harvey describes blood circulation|medicine|european|William Harvey
 1637|Descartes' Discourse on the Method|mathematics|european|René Descartes
 1638|Galileo's Two New Sciences|physics|european|Galileo Galilei
+1642|Pascal's calculating machine|technology|european|Blaise Pascal
 1643|Torricelli's mercury barometer|physics|european|Evangelista Torricelli
 1648|Air grows thinner on the mountain|physics|european|Blaise Pascal;Florin Périer
 1654|A game of dice gives birth to probability|mathematics|european|Pierre de Fermat;Blaise Pascal
@@ -236,6 +241,7 @@
 1669|Brand discovers phosphorus|chemistry|european|Hennig Brand
 1669|Steno's principles of geology|earth|european|Nicolas Steno~Niels Stensen
 1672|The distance to the Sun is measured|astronomy|european|Jean Richer;Giovanni Domenico Cassini
+1673|Leibniz's stepped-drum calculator|technology|european|Gottfried Wilhelm Leibniz
 1675|Royal Observatory at Greenwich founded|astronomy|european|John Flamsteed
 1676|Rømer shows light has finite speed|physics|european|Ole Rømer
 1676|Leeuwenhoek reports microorganisms|animals|european|Antonie van Leeuwenhoek
@@ -309,8 +315,10 @@
 1817|Humboldt draws lines of equal warmth|earth|european|Alexander von Humboldt
 1818|The largest flower in the world|plants|european|Joseph Arnold;Stamford Raffles
 1820|Ørsted links electricity and magnetism|physics|european|Hans Christian Ørsted
+1820|Thomas's Arithmometer|technology|european|Charles Xavier Thomas
 1822|The stork with an arrow from Africa|animals|european|
 1822|Fourier takes heat apart into waves|mathematics|european|Joseph Fourier
+1822|Babbage's difference engine|technology|european|Charles Babbage
 1824|The first dinosaur gets a name|animals|european|William Buckland;Gideon Mantell
 1824|Carnot asks what steam can do at best|physics|european|Sadi Carnot
 1826|David Douglas sends seeds from Oregon|plants|european|David Douglas
@@ -324,6 +332,7 @@
 1835|Darwin on the Galápagos Islands|animals|european|Charles Darwin
 1837|The giant water lily of Guyana|plants|european|Robert Hermann Schomburgk
 1837|Agassiz speaks of an Ice Age|earth|european|Louis Agassiz
+1837|Babbage's Analytical Engine|technology|european|Charles Babbage
 1838|All plants are built of cells|plants|european|Matthias Jakob Schleiden
 1838|Bessel measures the distance of a star|astronomy|european|Friedrich Wilhelm Bessel
 1839|Owen deduces the moa from one bone|animals|european|Richard Owen
@@ -380,6 +389,7 @@
 1887|The experiment that found nothing|physics|american|Albert Michelson;Edward Morley
 1888|Cajal draws the cells of the brain|medicine|european|Santiago Ramón y Cajal
 1888|Sofia Kovalevskaya solves the spinning top|mathematics|european|Sofia Kovalevskaya~Sofja Kowalewskaja
+1889|Punched card tabulator|technology|american|Herman Hollerith
 1894|The germ of the plague|medicine|european|Alexandre Yersin;Kitasato Shibasaburo
 1894|A lazy gas in the air|chemistry|european|William Ramsay;Lord Rayleigh
 1895|Röntgen discovers X-rays|physics|european|Wilhelm Conrad Röntgen
@@ -425,6 +435,7 @@
 1915|Einstein’s general theory of relativity|physics|european|Albert Einstein
 1915|Alice Ball makes an oil into a medicine|chemistry|american|Alice Ball
 1918|Emmy Noether links symmetry and the laws of nature|mathematics|european|Emmy Noether
+1918|Enigma cipher machine|technology|european|Arthur Scherbius
 1919|An eclipse proves Einstein right|astronomy|european|Arthur Eddington;Frank Dyson
 1921|Research begins at Zhoukoudian, home of Peking Man|earth|chinese|Johan Gunnar Andersson;Otto Zdansky
 1921|Insulin|medicine|american|Frederick Banting;Charles Best
@@ -448,6 +459,7 @@
 1930|Cyclotron|physics|american|Ernest Lawrence
 1931|Gödel finds the limits of proof|mathematics|european|Kurt Gödel
 1932|Chadwick discovers the neutron|physics|european|James Chadwick
+1932|Enigma broken in Poland|mathematics|european|Marian Rejewski
 1933|Radio waves from the Milky Way|astronomy|american|Karl Jansky
 1933|Synthetic vitamin C|chemistry|european|Tadeus Reichstein
 1935|The goslings that follow Konrad Lorenz|animals|european|Konrad Lorenz
@@ -457,29 +469,38 @@
 1936|The last thylacine dies|animals|other|
 1936|Turing's paper on computable numbers|mathematics|european|Alan Turing
 1937|Krebs finds the wheel that drives the cell|chemistry|european|Hans Krebs
+1937|Relay adding circuit|technology|american|George Stibitz
 1938|A fish from the time of the dinosaurs|animals|african|Marjorie Courtenay-Latimer;J. L. B. Smith
 1938|Nuclear fission|physics|european|Otto Hahn;Lise Meitner;Fritz Straßmann
 1939|Pauling explains how atoms hold together|chemistry|american|Linus Pauling
+1939|Atanasoff-Berry computer|technology|american|John Atanasoff;Clifford Berry
 1940|Bats see with sound|animals|american|Donald Griffin;Robert Galambos
 1941|Milankovitch explains the ice ages|earth|european|Milutin Milankovitch~Milutin Milanković
+1941|Zuse Z3|technology|european|Konrad Zuse
+1943|Colossus|technology|european|Tommy Flowers
 1942|Nuclear reactor|physics|american|Enrico Fermi
 1944|Genes are made of DNA|medicine|american|Oswald Avery;Colin MacLeod;Maclyn McCarty
 1945|The dance of the bees|animals|european|Karl von Frisch
 1945|Dorothy Hodgkin sees the shape of penicillin|chemistry|european|Dorothy Crowfoot Hodgkin
 1946|The oldest animals, in the Ediacara Hills|earth|other|Reg Sprigg
+1946|ENIAC|technology|american|John Mauchly;Presper Eckert
+1947|Transistor|technology|american|John Bardeen;Walter Brattain;William Shockley
 1948|A tree known only from fossils is alive|plants|chinese|Hu Xiansu;Zheng Wanjun
 1948|Shannon measures information|mathematics|american|Claude Shannon
+1948|The Manchester Baby runs a program from memory|technology|european|Freddie Williams;Tom Kilburn
 1949|Radiocarbon tells the age|chemistry|american|Willard Libby
 1950|Genes that jump in maize|plants|american|Barbara McClintock
 1953|How old is the Earth?|earth|american|Clair Patterson
 1953|The double helix|chemistry|european|James Watson;Francis Crick;Rosalind Franklin
 1953|Building blocks of life from a flask|chemistry|american|Stanley Miller;Harold Urey
+1953|Magnetic core memory|technology|american|Jay Forrester
 1955|Polio vaccine|medicine|american|Jonas Salk
 1956|The ghost particle is caught|physics|american|Frederick Reines;Clyde Cowan;Wolfgang Pauli
 1956|Madame Wu shows that nature knows left from right|physics|american|Chien-Shiung Wu
 1957|A pine older than the pyramids|plants|american|Edmund Schulman
 1957|Marie Tharp maps the floor of the sea|earth|american|Marie Tharp;Bruce Heezen
 1958|Keeling measures the air on Mauna Loa|earth|american|Charles David Keeling
+1958|Integrated circuit|technology|american|Jack Kilby;Robert Noyce
 1959|Yalow measures the traces in the blood|medicine|american|Rosalyn Yalow;Solomon Berson
 1960|A chimpanzee makes a tool|animals|african|Jane Goodall
 1961|How plants turn air into sugar|plants|american|Melvin Calvin;Andrew Benson;James Bassham
@@ -491,9 +512,11 @@
 1967|Jocelyn Bell hears a star tick|astronomy|european|Jocelyn Bell Burnell;Antony Hewish
 1967|Margulis finds bacteria inside our cells|animals|american|Lynn Margulis
 1967|A heart beats in another body|medicine|african|Christiaan Barnard
+1969|The Apollo Guidance Computer lands on the Moon|technology|american|
 1970|Wheat for the hungry world|plants|american|Norman Borlaug
 1970|Whales sing|animals|american|Roger Payne;Katy Payne;Scott McVay
 1970|Vera Rubin and the invisible matter|astronomy|american|Vera Rubin;Kent Ford
+1971|Microprocessor|technology|american|Federico Faggin;Ted Hoff;Stan Mazor;Masatoshi Shima
 1972|A herb against malaria|plants|chinese|Tu Youyou
 1973|Genes moved between species|medicine|american|Herbert Boyer;Stanley Cohen
 1974|Lucy, 3.2 million years old|earth|african|Donald Johanson;Tom Gray

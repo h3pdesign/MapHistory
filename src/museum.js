@@ -1,4 +1,8 @@
 import './museum.css'
+import {createElement,Landmark} from 'lucide'
+import {language} from './i18n.js'
+import {links} from './links.js'
+import {museums} from './museums.js'
 
 const make=(tag,name,...parts)=>{
   const el=document.createElement(tag)
@@ -56,4 +60,19 @@ export function hallPlan(scroller,label){
     now=null
     mark()
   }}
+}
+/** The row at the top of a museum that leads to the others. Call it again when the language changes. */
+export function museumNav(current){
+  const nav=document.createElement('nav')
+  nav.className='museumNav'
+  const t=(en,de)=>language==='de'?de:en
+  nav.setAttribute('aria-label',t('Museums','Museen'))
+  nav.innerHTML=`<a href="${links.start}?museums">${createElement(Landmark).outerHTML}${t('Museums','Museen')}</a>`
+    +museums.map(({id,to,short})=>`<a href="${to}"${id===current?' aria-current="page"':''}>${t(...short)}</a>`).join('')
+  // On a phone the row is wider than the screen. The open museum stays in view.
+  requestAnimationFrame(()=>{
+    const own=nav.querySelector('[aria-current]')
+    if(own)nav.scrollLeft=own.offsetLeft-nav.offsetLeft-(nav.clientWidth-own.offsetWidth)/2
+  })
+  return nav
 }

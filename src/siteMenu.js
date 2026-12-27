@@ -1,5 +1,5 @@
 // The menu "More" of the header: every section of the site in four groups. src/sections.js loads it at the first tap.
-import {Search,Anchor,Boxes,BookOpen,Building2,CalendarDays,Car,Castle,Cog,Compass,Container,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,TrainFront,Church,createElement} from 'lucide'
+import {Search,Anchor,Boxes,BookOpen,Building2,CalendarDays,Car,Castle,Cog,Columns3,Compass,Container,Crown,FlaskConical,Globe,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,TrainFront,Church,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links} from './links.js'
 
@@ -13,14 +13,14 @@ export const groups=[
     [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[CalendarDays,links.start+'?today',['On this day','An diesem Tag']]]],
   [['Models in 3D','Modelle in 3D'],[
     [Boxes,links.models,['All models','Alle Modelle']],[Ship,links.ships,['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen']],[Ruler,links.compare,['Compare sizes','Größen vergleichen']],[TrainFront,links.ships+'?part=trains',['Trains','Züge']],[Car,links.ships+'?part=cars',['Cars','Autos']],[Castle,links.castles,['Castles','Burgen']],
-    [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Landmark,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],
+    [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Columns3,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],
     [Cog,links.history+'?specials=running',['Machines at work','Maschinen in Bewegung']]]],
   [['Wars and powers','Kriege und Mächte'],[
     [Swords,links.worldwars,['The World Wars','Die Weltkriege']],[Anchor,links.navies,['Navies compared','Flotten im Vergleich']],[Shield,links.armies,['Armies compared','Armeen im Vergleich']],
     [Network,links.genealogy,['Rulers and family trees','Herrscher und Stammbäume']],[Crown,links.history+'?area=R&lineage=cards',['Emperors of Rome','Kaiser Roms']],[Plane,links.aviation,['Early aviation','Frühe Luftfahrt']]]],
-  [['Art and knowledge','Kunst und Wissen'],[
-    [FlaskConical,links.science,['Science and discoveries','Wissenschaft und Entdeckungen']],[Lightbulb,links.inventions,['Inventions','Erfindungen']],[Hammer,links.history+'?inventors',['Inventors','Erfinder']],
-    [Scale,links.civilisations,['Civilisations compared','Kulturen im Vergleich']],[Palette,links.art,['Art','Kunst']],[Music,links.music,['Music','Musik']],[BookOpen,links.historians+'&historians=cards',['Ancient historians','Antike Historiker']]]]
+  [['Museums and knowledge','Museen und Wissen'],[
+    [Landmark,links.start+'?museums',['All museums','Alle Museen']],[Palette,links.art,['Art','Kunst']],[FlaskConical,links.science,['Science and discoveries','Wissenschaft und Entdeckungen']],[Lightbulb,links.inventions,['Inventions and inventors','Erfindungen und Erfinder']],
+    [Scale,links.civilisations,['Civilisations compared','Kulturen im Vergleich']],[Music,links.music,['Music','Musik']],[BookOpen,links.historians+'&historians=cards',['Ancient historians','Antike Historiker']]]]
 ]
 
 /** Builds the menu into the bar of a view. open(button,current) shows it below, or on phones above, the button. */
