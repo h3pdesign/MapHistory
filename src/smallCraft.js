@@ -3,6 +3,7 @@
 import {craft} from './steelShip.js'
 import {craftFittings,smoothed,darkTone,blackTone,brass,rail} from './craftFittings.js'
 import {plans} from './smallCraftPlans.js'
+import './navies/centralPlans.js'
 import {steelFittings} from './steelFittings.js'
 const mix=(a,b,k)=>a+(b-a)*k,rad=Math.PI/180,range=(n,make)=>Array.from({length:n},(_,i)=>make(i)),clamp=v=>Math.max(0,Math.min(1,v))
 const read=(list,f)=>{const i=Math.max(1,list.findIndex(p=>p[0]>=f)),[a,u]=list[i-1],[b,v]=list[i];return mix(u,v,clamp((f-a)/(b-a||1)))}
