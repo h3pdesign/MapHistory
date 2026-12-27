@@ -228,7 +228,7 @@ function material(options,clock,light){
           near_*=(1.-.13*BAND(c.y,.95,1.1)*up)*base_;
           paint=mix(paint*.88,near_,far);
           GLOW(max(upper*hole*.6,shop*open_*.45*step(.3,luck)),1.);
-        }else if(kind==28){
+        }else if(kind==30){
           // A house of ancient Rome: shops with a small window above their wide doors, flats with larger ones under flat arches of brick.
           float luck=chance(cell),shop=step(p.y,1.)*up,upper=step(1.,p.y),bricks=step(paint.b*3.5,paint.r),fine=clamp(1.7-26.*max(wide.x,wide.y),0.,1.);
           vec3 wood=mix(vec3(.15,.075,.035),vec3(.09,.05,.03),step(.6,luck)),pale=vec3(.62,.5,.33),wall_=paint*(1.-.06*chance(cell+7.));
