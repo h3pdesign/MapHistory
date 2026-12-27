@@ -186,7 +186,9 @@ export async function openProfiles(data){
     function life(){
       if(!p.born||!p.died)return null
       const a=moment(p.born[0]),end=Math.max(moment(p.died[0]),moment(to)),at=text=>Math.max(0,Math.min(100,(moment(text)-a)/(end-a)*100)),line=make('div','rulerLife'),bar=make('div','lane')
-      for(const [x,y] of consul?p.terms.map(([,a,b])=>[a,String(+b===-1?1:+b+1)]):terms){
+      // Aelius Caesar was the emperor's heir besides, a term with days that is no year as consul.
+      const held=consul&&p.terms.filter(([id])=>['consul','suffect'].includes(id))
+      for(const [x,y] of consul?held.map(([,a,b])=>[a,String(+b===-1?1:+b+1)]):terms){
         const part=make('i','reign')
         part.style.cssText=`left:${at(x)}%;width:${Math.max(.8,at(y)-at(x))}%`
         bar.append(part)
@@ -206,7 +208,7 @@ export async function openProfiles(data){
         bar.append(dot)
       }
       const label=(text,value,where,kind='')=>{const el=make('span',kind+(where>78?' last':where<22?' first':''),make('b','',value),text);el.style.left=where+'%';return el}
-      const first=consul?p.terms[0][1]:from,begin=at(first),stop=at(to),marks=[label(t('born','geboren'),date(p.born[0]),0)]
+      const first=consul?held[0][1]:from,begin=at(first),stop=at(to),marks=[label(t('born','geboren'),date(p.born[0]),0)]
       marks.push(label(consul?t('consul','Konsul'):t('comes to power','kommt an die Macht'),date(first),begin,'mid'))
       if(!consul&&stop<96&&stop-begin>45)marks.push(label(t('loses power','Ende der Macht'),date(to),stop,'mid'))
       marks.push(label(t('died','gestorben'),date(p.died[0]),100))
