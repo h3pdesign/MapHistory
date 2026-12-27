@@ -8,7 +8,7 @@ const kure={grey:[.17,.185,.19],hull:[.155,.17,.175],deck:[.25,.185,.115],flight
 const pairs=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
 
 // United States: carriers
-const yorktown={L:246.7,B:25.4,paint:sea,deck:[[0,10.4]],island:12.4,flight:{wing:['f4f','sbd','tbd'],from:.012,to:.99,high:17.4,wide:27,us:1,hangar:[.12,.93],lifts:[.21,.47,.75]},
+const yorktown={open:1,L:246.7,B:25.4,paint:sea,deck:[[0,10.4]],island:12.4,flight:{wing:['f4f','sbd','tbd'],from:.012,to:.99,high:17.4,wide:27,us:1,hangar:[.12,.93],lifts:[.21,.47,.75]},
   guns:[...pairs([.09,.13],11.4,13.6,'u5'),...pairs([.88,.92],11.4,13.6,'u5'),[.355,14,18.4,0,'q28'],[.375,14,21.2,0,'q28'],[.585,14,21.2,180,'q28'],[.605,14,18.4,180,'q28']],
   houses:[[.36,.6,5.6,17.4,3],[.385,.45,6.4,20.4,3],[.39,.44,6.6,23.4,2.8],[.46,.575,6,20.4,9.6]],bridge:[.412,26.2,1],funnels:[[.517,23,5.4,32.5]],masts:[[.45,47,'p',34]]}
 const essex=at(yorktown,{L:265.8,B:28.4,paint:navy,island:14.4,deck:[[0,11]],flight:{wing:['f6f','sb2c','tbf'],from:.012,to:.985,high:18.3,wide:31,us:1,hangar:[.13,.93],lifts:[.2,.74]},
@@ -16,7 +16,7 @@ const essex=at(yorktown,{L:265.8,B:28.4,paint:navy,island:14.4,deck:[[0,11]],fli
   houses:[[.39,.545,6,18.3,3],[.4,.47,7,21.3,3],[.405,.46,7,24.3,2.8],[.465,.54,6.4,21.3,9]],bridge:[.425,27.1,1],funnels:[[.503,12,5.6,33.5]],masts:[[.462,50,'p',36]]})
 const independence=at(yorktown,{L:189.7,B:21.8,paint:navy,island:11.6,deck:[[0,9.4]],flight:{wing:['f6f','tbf'],from:.06,to:.965,high:15.8,wide:22.6,us:1,hangar:[.17,.93],lifts:[.29,.68]},guns:pairs([.03,.97],2.4,9.6,'q40'),
   houses:[[.31,.36,3.4,15.8,5]],bridge:[.33,20.8,1],funnels:[.45,.49,.56,.6].map(f=>[f,2.6,2.2,20.5]),masts:[[.37,36,'p',0]]})
-const casablanca=at(yorktown,{L:156.1,B:19.9,paint:navy,island:10.8,deck:[[0,8]],flight:{wing:['f4f','tbf'],from:.045,to:.975,high:13.6,wide:24,us:1,hangar:[.17,.93],lifts:[.27,.77]},guns:[[.985,0,8.4,180,'u5'],...pairs([.12,.5,.9],11,11.6,'q40')],
+const casablanca=at(yorktown,{open:0,L:156.1,B:19.9,paint:navy,island:10.8,deck:[[0,8]],flight:{wing:['f4f','tbf'],from:.045,to:.975,high:13.6,wide:24,us:1,hangar:[.17,.93],lifts:[.27,.77]},guns:[[.985,0,8.4,180,'u5'],...pairs([.12,.5,.9],11,11.6,'q40')],
   houses:[[.25,.32,3.6,13.6,5.4]],bridge:[.275,19,1],funnels:[[.62,2,1.8,16.4],[.67,2,1.8,16.4]],masts:[[.315,34,'p',0]]})
 // Cruisers and destroyers
 const northampton={L:182.9,B:20.1,paint:sea,deck:[[0,9.6],[.5,7]],guns:[[.18,0,10.6,0,'u8'],[.255,0,13.2,0,'u8'],[.8,0,8.2,180,'u8']],funnels:[[.4,6,4.4,25],[.545,6.4,4.4,25]],masts:[[.335,42,'t',26],[.62,38,'t',22]],

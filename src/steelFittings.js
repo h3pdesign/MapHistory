@@ -250,6 +250,17 @@ export function steelFittings(kit,c,{L,B,top,deckAt,half,point,X,paint,dark,late
         }
       }
     }
+    // The chrysanthemum on the stem of Japanese ships, a gilded shield with scrolls on both bows of others
+    if(c.crest==='flower'){const p=point(0,top(0)-1,0);using({kind:4,colour:[.62,.43,.1]},()=>{spar([p[0]-.4,p[1],0],[p[0]+.14,p[1],0],.62,.62,16);range(16,i=>{const w=i/8*Math.PI;spar([p[0]+.14,p[1]+Math.cos(w)*.2,Math.sin(w)*.2],[p[0]+.14,p[1]+Math.cos(w)*.6,Math.sin(w)*.6],.07,.12,4)});spar([p[0]+.1,p[1],0],[p[0]+.24,p[1],0],.17,.14,10)})}
+    else if(c.crest)for(const s of [1,-1]){
+      const y=top(.01)-1.5,p=point(.012,y,s),q=point(.03,y,s),way=unit(sub(p,q)),out=unit([-way[2]*s*Math.sign(way[0]),0,Math.abs(way[0])*s]),at=(a,b,d=.06)=>[p[0]+way[0]*a+out[0]*d,p[1]+b,p[2]+way[2]*a+out[2]*d]
+      using({kind:4,colour:[.6,.42,.1]},()=>{
+        for(const e of [.5,-.5])loop(at(-1.5,e*.62),way,[0,1,0],.42,.26,.07,10,4)
+        bar(range(13,i=>at(-1.9-i*.37,.3*Math.sin(i*.75))),.09);for(const i of [3,7,11])loop(at(-1.9-i*.37,.3*Math.sin(i*.75)+(i===7?-.3:.3)),way,[0,1,0],.2,.2,.05,8,4)
+        face([at(-.4,.75,.1),at(.7,.75,.1),at(.6,-.3,.1),at(.15,-.75,.1),at(-.3,-.3,.1)],null,out)
+      })
+      using({kind:5,colour:c.crest},()=>face([at(-.22,.6,.13),at(.52,.6,.13),at(.45,-.22,.13),at(.15,-.52,.13),at(-.16,-.22,.13)],null,out))
+    }
     // Anchors in their hawse pipes and the cables to the capstans
     for(const s of [1,-1]){
       const f=small?.03:.034,p=point(f,top(f)-(small?1:2),s),q=point(f+.012,top(f)-(small?1:2),s),out=unit([-(q[2]-p[2])*s*Math.sign(p[0]-q[0])||.2,0,s]),k=small?.5:1

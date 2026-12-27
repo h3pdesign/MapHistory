@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {LEAST,addPast,left,look,stageOf,unpack,yearOf} from './cityOutlines.js'
+import {LEAST,addPast,left,look,stageOf,turned,unpack,yearOf} from './cityOutlines.js'
+import {arriving} from './plans.js'
 
 const folder=new URL('../public/outlines/',import.meta.url),load=async name=>JSON.parse(await readFile(new URL(name+'.json',folder)))
 const map=await load('map'),cities=unpack(map)
@@ -40,8 +41,16 @@ test('the finer files hold the same stages',async()=>{
 test('a city gets a paler ground and a clearer edge as it grows on the screen, then gives way to its plan',()=>{
   const small=look(LEAST+1),large=look(200)
   assert.ok(small.ground>large.ground&&small.edge<large.edge&&small.opacity<large.opacity)
-  assert.equal(left(1000,true),1)
-  assert.equal(left(2600,true),0)
-  assert.equal(left(2600,false),1)
-  assert.equal(left(1300,false,true),0)
+  assert.ok(turned(200)===0&&turned(700)>0&&turned(700)<1&&turned(1400)===1)
+  assert.equal(left(2600),1)
+  assert.equal(left(12000),0)
+  let before={ground:0,frame:0,detail:0}
+  for(let near=.5;near<2;near+=.02){
+    const now=arriving(near)
+    // No part jumps, and the outline goes only when the ground of the plan is there.
+    for(const part in now)assert.ok(now[part]>=before[part]&&now[part]-before[part]<.08,part)
+    assert.ok(now.ground+left(1000,now.ground)>.95&&now.ground>=now.frame&&now.frame>=now.detail)
+    before=now
+  }
+  assert.deepEqual(before,{ground:1,frame:1,detail:1})
 })

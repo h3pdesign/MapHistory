@@ -37,6 +37,8 @@ const windmill=(c,deck)=>{
   for(let i=0;i<4;i++){c.save();c.translate(x,y-28);c.rotate(.5+i*Math.PI/2);c.fillStyle='#f4efe2';c.strokeStyle='#2a1c12';c.lineWidth=1;c.beginPath();c.rect(1,-3,16,6);c.fill();c.stroke();c.restore()}
 }
 const small=(colour,masts,sign,more={})=>sailing({build:'small',hull:{colour,...more.hull},sprit:more.sprit===undefined?[176,108]:more.sprit,jibs:more.jibs??1,masts,flag:sign,extra:more.extra,mark:more.mark,top:more.top})
+// For src/shipFinds.js, which gives ships without a journey the same hulls and rigs.
+export const rigs={flags,lateens,carrack,galleon,full,twoMasts}
 
 export const vessels={
   egyptian:['Egyptian seagoing ship','Ägyptisches Seeschiff',egyptian],
