@@ -2,7 +2,7 @@ import {caps} from './caps.js'
 import {face,facesOf,mason,side} from './facade.js'
 import {arc,ASHLAR,GLASS,PAVING,PLAIN,PLASTER,rect,RUBBLE,SLATE,within,WOOD} from './kit.js'
 import {surveyed} from './survey.js'
-import {wards} from './wards.js'
+import {edge,gap,wards} from './wards.js'
 
 // Hochosterwitz in metres around 14.4523 E, 46.7557 N; level 0 is 600 m above the sea, the inner court lies at 110.8.
 // Outlines from the map, heights from the Austrian surface model of one metre. Roofs, walls and windows were measured in six photographs
@@ -19,7 +19,6 @@ const LEVELS=[
   [[[-66,-19],[-82,-17],[-95,-14],[-94,-2.5],[-81,.5],[-66,-3]],85],
   [[[-94,-54],[-105,-50],[-118,-37],[-117,-14],[-117,0],[-107,0],[-105,-14],[-94,-27],[-88,-40]],59.8],
   [[[-51,-120],[-57,-126],[-47.5,-150],[-24,-150],[-24,-138],[-34,-120],[-44,-112]],43]]
-const gap=(x,z,[a,b],[c,d])=>{const l=(c-a)**2+(d-b)**2||1,t=Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/l));return Math.hypot(x-a-t*(c-a),z-b-t*(d-b))},edge=(ring,x,z)=>Math.min(...ring.map((q,i)=>gap(x,z,q,ring[(i+1)%ring.length])))
 // Walls and towers, filled while they are drawn: no tree of the survey may stand in them.
 const built=[]
 const clear=(x,z)=>LEVELS.some(([r])=>within(r,x,z))||built.some(([a,b,d])=>gap(x,z,a,b)<d)
