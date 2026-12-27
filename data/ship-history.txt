@@ -206,13 +206,13 @@
 @mutiny https://www.historytoday.com/archive/months-past/mutiny-potemkin History Today, Mutiny on the Potemkin
 @poltava https://www.navypedia.org/ships/russia/ru_bb_poltava.htm Navypedia, Poltava class
 @makarov https://www.encyclopedia.com/people/history/historians-miscellaneous-biographies/stepan-osipovich-makarov Encyclopedia.com, Stepan Makarov
-@varyag http://www.navypedia.org/ships/russia/ru_cr_varyag.htm Navypedia, Varyag
+@varyag https://www.navypedia.org/ships/russia/ru_cr_varyag.htm Navypedia, Varyag
 @varyag2 https://dawlishchronicles.com/the-varyag-at-chemulpo-1904-a-last-stand-and-a-strange-afterlife/ Dawlish Chronicles, the Varyag at Chemulpo
 @viribus https://viribusunitis.ca/viribus-unitis-class Viribus Unitis, the battleships of the Viribus Unitis class
 @averof https://averof.hellenicnavy.gr/en/battleship-g-averof/history/launching-and-extra-features/ Hellenic Navy, launch of the Georgios Averof
 @averof2 https://averof.hellenicnavy.gr/en/battleship-g-averof/history/the-naval-battle-of-elli/ Hellenic Navy, the naval battle of Elli
 @averof3 https://averof.hellenicnavy.gr/en/battleship-g-averof/history/decommissioning-poros-faliro/ Hellenic Navy, the last years of the Georgios Averof
-@niels http://www.navypedia.org/ships/denmark/dk_bb_niels_iuel.htm Navypedia, Niels Iuel
+@niels https://www.navypedia.org/ships/denmark/dk_bb_niels_iuel.htm Navypedia, Niels Iuel
 @niels2 https://www.navalhistory.dk/English/History/1939_1945/Niels_Juel_attack_1943.htm Danish Naval History, the attack on the Niels Iuel
 @littorio https://www.regiamarina.net/battleships-littorio-or-vittorio-veneto-class/ Regia Marina, battleships of the Littorio class
 @u5971 https://uboat.net/allies/warships/ship/5971.html uboat.net, Richelieu

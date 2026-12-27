@@ -410,6 +410,7 @@ function build(c,detail,fittings){
     if(!detail)continue
     // German cranes were bent like a goose neck; British ships used a derrick at the mast.
     if(c.german){const z=side*B*.3,base=top(f);let was=[x,base,z];tube(x,z,.7,.7,base,base+5);for(let k=1;k<=6;k++){const w=k/6*Math.PI*.62,p=[x-9*Math.sin(w)*.75,base+5+8.5*Math.sin(w*.8),z+side*(1-Math.cos(w))*4.5];spar(k===1?[x,base+5,z]:was,p,.42-.03*k);was=p}line(was,[was[0],was[1]-4,was[2]])}
+    else if(f>.9){tube(x,0,.7,.6,top(f),top(f)+3.2,{n:12});const g=[x-10,top(f)+7.4,side*3];spar([x,top(f)+3,0],g,.3,.16,6);line([x,top(f)+3.4,0],g);line(g,[g[0],g[1]-3.4,g[2]])} // for the aircraft at the stern
     else{spar([x,top(f)+3,0],[x-15,top(f)+13,0],.32,.18);line([x-15,top(f)+13,0],[X(c.masts[0][0]),c.masts[0][3]-3,0])}
   }
   // Torpedo tubes on both sides of the deck: place, off the centre line, angle, how many (four if not told)

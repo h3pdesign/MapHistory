@@ -10,6 +10,7 @@ import {seaSmoke,puff} from './seaSmoke.js'
 import {seaArrows} from './seaArrows.js'
 import {airWing} from './airWing.js'
 import {seaLand,shoalsOf} from './seaLand.js'
+import {motorOf,battleDrive} from './motors.js'
 
 // The sea battle in 3D. Everything about one battle comes from data.sea, see docs/battles.md.
 // East is +x, south is +z, one unit is a metre.
@@ -352,9 +353,9 @@ function lanterns(scene,light,most){
 
 /**
  * @param host element that gets the canvas
- * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance, whether something blows up, {cal,count,over} of the guns) for sound
+ * @param options data of the battle, fleet from fleetOf(), time() in phases, playing(), changed() after a new picture, boom(distance, whether something blows up, {cal,count,over} of the guns) and engine(place, id, drive, metres, pan, tune) for sound
  */
-export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
+export function seaView(host,{data,year,fleet,time,playing,changed,free,boom,engine}){
   const {sea,units,barrages}=data,{ships}=sea,scenes=sea.scenes,metres=scenes?1:sea.metres,height=scenes?1200:data.plan.height
   const phone=matchMedia('(pointer:coarse)').matches||innerWidth<700,still=matchMedia('(prefers-reduced-motion:reduce)').matches
   const renderer=new T.WebGLRenderer({antialias:!phone||devicePixelRatio<2.5,powerPreference:'high-performance'})
@@ -679,6 +680,23 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
   controls.addEventListener('start',()=>{if(mode.follow||mode.fly){mode={ship:mode.ship};tracked=null;goal=null;free?.()}})
   controls.addEventListener('change',()=>{moved=true;if(still)request()})
 
+  // Eight times a second: which aircraft and which ship is nearest to the ear.
+  let heardAt=0,heard=null,beside=-1
+  function listen(plane,order,jumped){
+    const now=performance.now()/1000,past=now-heardAt
+    if(!engine||!playing()||past<.12)return
+    heardAt=now
+    const pan=(x,y,z)=>clamp(v.set(x,y,z).project(camera).x,-1,1)*.7
+    // The pitch rises while an aircraft comes and falls as it goes.
+    const tune=plane&&heard?.kind===plane.kind&&!jumped&&past<.5&&Math.abs(heard.d-plane.d)<250*past?clamp(1+(heard.d-plane.d)/past/340,.86,1.18):1
+    heard=plane
+    engine('air',plane&&'air-'+plane.kind,plane&&(()=>motorOf('air-'+plane.kind)),plane?.d,plane?pan(plane.x,plane.y,plane.z):0,tune)
+    // Of two ships at about the same distance the one heard before stays.
+    const last=order.find(o=>o.s.i===beside),ship=last&&last.d<order[0].d*1.3?last:order[0]
+    const s=ship&&ship.d<420&&ships[ship.s.i].kind!=='fort'&&ship.s.afloat?ship.s:null
+    beside=s?s.i:-1
+    engine('sea',s&&ships[s.i].code,s&&(()=>battleDrive(ships[s.i].kind,units[s.i][1],{y:year,steam:metal[s.i],oars:oared[s.i],length:parts[s.i].length})),ship?.d*.55,s?pan(s.x,s.y,s.z)*.6:0)
+  }
   function draw(dt){
     const t=time()
     seen=fleet.at(t)
@@ -785,7 +803,9 @@ export function seaView(host,{data,fleet,time,playing,changed,free,boom}){
         }
       }
     }
-    if(air)air.draw(t,(kind,[x,y,z],q)=>{const d=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z);if(d<9000)steel.add(kind,d<240?2:d<900?1:0,{x,y,z,q})})
+    let plane=null
+    if(air)air.draw(t,(kind,[x,y,z],q)=>{const d=Math.hypot(x-camera.position.x,y-camera.position.y,z-camera.position.z);const near=d*(heard?.kind===kind?.7:1);if(near<(plane?.near??700)&&near<700)plane={d,near,kind,x,y,z};if(d<9000)steel.add(kind,d<240?2:d<900?1:0,{x,y,z,q})})
+    listen(plane,order,jumped)
     // Ships that blew up break in two and go down. Some stand on the bottom with bow and stern out of the water.
     if(steel)ships.forEach((ship,i)=>{
       if(!metal[i]||!ship.blast||t<ship.blast||t>(ship.stands?Math.floor(ship.blast)+1:ship.blast+founder))return

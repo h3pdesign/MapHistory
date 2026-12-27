@@ -188,16 +188,6 @@ export const earlyPlaneForms={
     struts:[[7,-2.9,3.9,7,-1,3.4,.12],[9,-2.9,3.9,8.4,-1,3.4,.12],[20.9,.95,3.6,20.9,2.45,3.6,.05]],wheels:[[7.2,-3,3.7,.72,.28,'hood'],[9,-3,3.7,.72,.28,'hood'],[7.2,-3,4.2,.72,.28,'hood'],[9,-3,4.2,.72,.28,'hood'],[21.6,-.1,0,.3,.16]],
     windows:[{x:2.9,y:.75,n:3,step:.95,w:.75,h:.5},{x:9.8,y:.75,n:5,step:.95,w:.6,h:.48},{x:1.6,y:.25,w:.6,h:.7}],letters:[{text:'D-2500',x:16.8,y:.6,h:1},{text:'D-2500',wing:0,z:14,h:2.6},{text:'DEUTSCHE LUFT HANSA',x:12.2,y:-.35,h:.42}]
   },
-  hp42:{
-    L:27.4,span:39.6,middle:10.4,hold:-1.55,skins:{metal:['#c3c8ca','ridged'],wing:['#cfd2cd','cloth'],trim:['#1f3a5c','paint']},
-    bodies:[{skin:'metal',square:4,s:[[.1,.3,.35,-.3],[.9,.95,1.05,-.15],[3,1.35,1.55,0],[14,1.35,1.55,0],[19,.85,1.05,.3],[26.4,.2,.35,.9]]}],
-    wings:[{skin:'wing',thick:.1,round:.8,r:[[1.2,8.6,3.2,1.55],[4,8.4,3.2,.25],[15,8.3,3,.55]]},{skin:'wing',thick:.1,round:1,r:[[0,6.6,4.1,4.3],[19.8,6.8,3.7,4.65]]},{skin:'wing',...flat,round:.6,r:[[0,23.4,2.4,1.6],[5.2,23.6,2,1.6]]},{skin:'wing',...flat,round:.6,r:[[0,23.4,2.4,3.5],[5.2,23.6,2,3.5]]}],
-    fins:[{skin:'wing',thick:.06,round:.5,s:[[1.1,24,2.6],[4.6,24.6,2]]},{skin:'wing',thick:.06,round:.5,z:2.6,s:[[1.4,24.2,2.2],[4.2,24.6,1.8]]}],
-    engines:[{x:6.4,y:4.3,z:1.9,r:.72,l:3,prop:1.75,blades:4,skin:'trim',ring:true},{x:7,y:.55,z:5.2,r:.72,l:3.2,prop:1.75,blades:4,skin:'trim',ring:true}],
-    struts:[[8.9,1.5,1.3,8,4.1,3.4,.07],[9.2,.55,5.2,8,4.15,3.4,.07],[9.2,.6,5.2,8,4.2,8.2,.07],[9.3,.45,11,8,4.35,8.2,.07],[9.3,.45,11,8.1,4.45,14.4,.07],[10.6,.45,11,10,4.45,14.4,.06],[10.6,.55,5.2,9.8,4.2,8.2,.06],[8.6,-2.4,4.6,8.8,.3,4.7,.09],[8.6,-2.4,4.6,9.2,-1.3,1.2,.07],[24.4,1.65,3.8,24.4,3.45,3.8,.04]],
-    wheels:[[8.6,-2.55,4.6,.72,.3,'trim'],[25,-.15,0,.26,.16]],windows:[{x:4.2,y:.45,n:4,step:1.05,w:.78,h:.62},{x:12.2,y:.45,n:5,step:1.05,w:.78,h:.62},{x:1.4,y:.45,w:.75,h:.55}],
-    letters:[{text:'IMPERIAL AIRWAYS LONDON',x:9.6,y:-.45,h:.5},{text:'G-AAXC',x:19.4,y:.3,h:1},{text:'G-AAXC',wing:1,z:11,h:2.8}]
-  },
   dox:{
     L:40.05,span:48,middle:16.5,hold:-2.6,skins:{metal:['#b4bdc1','metal'],hull:['#8b98a0','metal'],hood:['#9da7ac','metal']},
     bodies:[{skin:'metal',square:3.6,s:[[.2,.4,.6,1],[2.4,1.5,2.2,.35],[7,1.75,2.85,0],[22,1.7,2.75,.05],[30,1,1.8,.7],[38.6,.25,.6,1.7]],parts:[['hull',(x,y)=>-.75+x*.03-y]]}],
@@ -206,92 +196,6 @@ export const earlyPlaneForms={
     engines:[2.1,6.2,10.3].flatMap(z=>[{x:9.7,y:4.95,z,r:.78,l:4.4,fine:false,prop:1.75,blades:4,skin:'hood'},{x:18.4,y:4.95,z,r:.78,l:4.4,fine:false,prop:1.75,blades:4,skin:'hood',push:true}]),
     struts:[2.1,6.2,10.3].flatMap(z=>[[12.4,3,z,12.4,4.6,z,.16,'hood'],[15.8,3,z,15.8,4.6,z,.16,'hood']]).concat([[12.2,-1.1,4.6,12.2,2.5,9.6,.13],[15,-1.1,4.6,15,2.5,9.6,.13],[17.6,-1.1,4.6,17.8,2.5,9.6,.13],[14,4.95,0,14,4.95,10.3,.1,'hood'],[35.6,1.2,3.4,35.6,2.55,4.6,.07]]),
     windows:[{x:7.6,y:.55,n:20,step:.95,w:.42,h:.42,round:true},{x:4.6,y:1.7,n:4,step:.8,w:.6,h:.5},{x:8.4,y:-1.05,n:8,step:2,w:.36,h:.36,round:true}],letters:[{text:'DO X',x:30.6,y:.95,h:1.5},{text:'D-1929',x:4.6,y:.35,h:.95},{text:'D-1929',wing:0,z:17.4,h:4.2}]
-  },
-  ju52:{
-    L:18.9,span:29.25,middle:6.9,hold:-1.3,skins:{metal:['#bdc3c5','ridged'],hood:['#26292c','paint']},
-    bodies:[{skin:'metal',square:4.5,s:[[1,.5,.5,-.1],[1.9,.72,.8,0],[3.6,.95,1.2,.02],[9.5,.95,1.22,.02],[13.6,.55,.8,.35],[18.4,.08,.25,.75]],parts:[['hood',x=>1.9-x]]}],
-    wings:[{skin:'metal',thick:.17,camber:.02,round:.4,r:[[0,4.2,5.6,-.75],[3.3,4.6,5,-.6],[14.62,7.6,2.2,.6]]},{skin:'metal',...flat,round:.2,r:[[0,15.4,2.5,.85],[4.7,16.3,1.6,.85]]}],
-    fins:[{skin:'metal',thick:.07,round:.3,s:[[.6,15.4,2.9],[1.6,16.4,2.2],[3.2,17,1.6]]}],
-    engines:[{x:.35,y:-.1,r:.64,l:0,prop:1.45,name:'blade',ring:true,skin:'hood'},{x:3,y:-.3,z:3.55,r:.64,l:3.4,prop:1.45,name:'blade',cowl:true,skin:'hood'}],
-    struts:[[5.4,-2.1,2.2,5.5,-1,1.4,.08],[5.4,-2.1,2.2,5.5,-.85,2.6,.08]],wheels:[[5.4,-2.2,2.25,.58,.28,'hood'],[17.4,-.2,0,.22,.14]],
-    windows:[{x:5.1,y:.4,n:8,step:.72,w:.5,h:.48},{x:3.35,y:.72,n:1,w:.95,h:.5}],letters:[{text:'D-2201',x:13.9,y:.42,h:.82},{text:'LUFTHANSA',x:7.5,y:-.35,h:.42},{text:'D-2201',wing:0,z:9,h:2}]
-  },
-  b247:{
-    L:15.7,span:22.6,middle:5.6,hold:-.9,skins:{metal:['#aab4b4','metal']},
-    bodies:[{skin:'metal',square:2.6,s:[[.1,.2,.2,-.1],[.8,.6,.62,-.05],[2.2,.86,.95,0],[8.5,.84,.95,.05],[12,.42,.52,.3],[15.3,.08,.16,.5]]}],
-    wings:[{skin:'metal',thick:.16,camber:.02,round:.8,r:[[0,3.4,4.5,-.55],[3,3.6,4.1,-.5],[11.3,5.6,1.5,.35]]},{skin:'metal',thick:.1,camber:0,round:.5,r:[[0,12.6,2.4,.4],[3.7,13.5,1.1,.4]]}],
-    fins:[{skin:'metal',thick:.09,round:.5,s:[[.4,11.8,3.6],[1.4,13.2,2.4],[2.9,14.4,1.2]]}],engines:[{x:2.05,y:-.35,z:2.85,r:.66,l:4.2,prop:1.5,blades:3,name:'blade',cowl:true,skin:'metal'}],
-    struts:[[4.6,-1.8,2.85,4.6,-.6,2.85,.07]],wheels:[[4.6,-1.95,2.85,.5,.24,'metal'],[14.6,-.2,0,.16,.1]],windows:[{x:4.1,y:.38,n:5,step:.98,w:.5,h:.4},{x:2.1,y:.62,n:1,w:.7,h:.36}],
-    letters:[{text:'UNITED AIR LINES',x:6.2,y:-.02,h:.34},{text:'NC13301',wing:0,z:7,h:1.4}]
-  },
-  dc3:{
-    L:19.7,span:29,middle:7,hold:-1.1,skins:{metal:['#c6cbcd','metal'],red:['#b3322a','paint']},
-    bodies:[{skin:'metal',square:2.2,s:[[.05,.2,.2,-.15],[.7,.7,.72,-.08],[2.2,1.12,1.18,0],[9.5,1.12,1.2,.04],[14.5,.62,.75,.4],[19.2,.08,.16,.75]]}],
-    lines:[{skin:'red',x:1.6,to:18.4,y:x=>.02+Math.max(0,x-9)*.055,h:.09}],
-    wings:[{skin:'metal',thick:.15,camber:.02,round:.8,r:[[0,5.1,4.9,-.75],[4,5.2,4.6,-.7],[14.5,8.6,1.35,.65]]},{skin:'metal',thick:.1,camber:0,round:.6,r:[[0,15.6,3,.65],[4.05,17,1.2,.65]]}],
-    fins:[{skin:'metal',thick:.09,round:.7,s:[[.7,14.2,5.1],[1.7,16.4,3.2],[3.9,18,1.6]]}],engines:[{x:3.1,y:-.5,z:2.85,r:.7,l:5,prop:1.75,blades:3,name:'blade',cowl:true,skin:'metal'}],
-    struts:[[5.4,-2.3,2.7,5.6,-.8,2.7,.07],[5.4,-2.3,3,5.6,-.8,3,.07]],wheels:[[5.3,-2.35,2.85,.58,.28,'metal'],[18,-.05,0,.2,.12]],windows:[{x:5.2,y:.45,n:7,step:1,w:.55,h:.42},{x:2.5,y:.72,n:1,w:.8,h:.4}],
-    letters:[{text:'AMERICAN AIRLINES',x:7.6,y:.94,h:.3},{text:'NC21798',wing:0,z:9,h:1.6}]
-  },
-  s42:{
-    L:20.6,span:34.8,middle:7.9,hold:-1.35,skins:{metal:['#bcc5c9','metal'],hull:['#1f2b36','paint'],wing:['#d98a2b','paint']},
-    bodies:[{skin:'metal',square:3.2,s:[[.1,.2,.3,.1],[1.5,1,1.15,-.05],[4.5,1.42,1.5,0],[11,1.36,1.45,.05],[15,.8,.95,.5],[20.2,.12,.3,1.1]],parts:[['hull',(x,y)=>-.35+x*.03-y]]},{skin:'metal',z:9.6,s:[[6.6,.06,.08,.2],[7.6,.36,.42,.15],[9.4,.36,.42,.15],[10.8,.06,.08,.25]]}],
-    wings:[{skin:'metal',thick:.14,camber:.025,round:1.6,r:[[0,5.4,4.2,3],[8,5.5,4,3.05],[17.4,6.8,2.4,3.2]]},{skin:'metal',thick:.09,camber:0,round:.6,r:[[0,17,2.6,1.9],[4.4,17.4,2,1.9]]}],
-    fins:[{skin:'metal',thick:.08,round:.6,z:2.3,s:[[1.1,17.3,2.4],[3.6,17.8,1.7]]}],engines:[2.9,6.6].map(z=>({x:4.1,y:3.05,z,r:.66,l:3.4,prop:1.75,blades:3,name:'blade',cowl:true,skin:'metal'})),
-    struts:[[6.6,1.2,.7,6.6,2.8,.9,.12],[8.6,1.2,.7,8.6,2.8,.9,.12],[6.5,-.2,1.35,6.6,2.8,6,.09],[8.5,-.2,1.35,8.6,2.8,6,.09],[7.8,.5,9.6,7.4,2.9,9,.07],[8.8,.5,9.6,8.8,2.9,9,.07],[18,1,.3,18,1.8,2.4,.05]],
-    windows:[{x:4.4,y:.55,n:8,step:.95,w:.5,h:.4},{x:2.6,y:.95,n:2,step:.6,w:.5,h:.36}],letters:[{text:'PAN AMERICAN AIRWAYS',x:7.8,y:1.06,h:.32},{text:'NC823M',wing:0,z:11.4,h:2.2}]
-  },
-  m130:{
-    L:27.7,span:39.6,middle:10.6,hold:-1.75,skins:{metal:['#bfc8cc','metal'],hull:['#1f2b36','paint'],trim:['#b3322a','paint']},
-    bodies:[{skin:'metal',square:3,s:[[.1,.3,.4,.2],[2,1.25,1.55,0],[6,1.7,1.95,0],[15,1.6,1.85,.1],[20.5,.9,1.15,.7],[27.2,.12,.35,1.5]],parts:[['hull',(x,y)=>-.6+x*.03-y]]}],
-    wings:[{skin:'metal',thick:.15,camber:.025,round:1.8,r:[[0,7.6,5.2,2.75],[9,7.8,4.8,2.85],[19.8,9.6,2.4,3.3]]},{skin:'hull',thick:.22,camber:0,round:.5,r:[[1.3,8,5,-.95],[4.4,8.4,4.2,-.7]]},{skin:'metal',thick:.09,camber:0,round:.8,r:[[0,22.8,3.4,2.1],[6,23.6,2.2,2.1]]}],
-    fins:[{skin:'metal',thick:.08,round:1,s:[[1.5,21.6,5.8],[3.4,23.6,3.9],[5.6,25,2.2]]}],engines:[3.5,8].map(z=>({x:6.1,y:2.85,z,r:.7,l:4,prop:1.75,blades:3,name:'blade',cowl:true,skin:'metal'})),
-    struts:[[9.2,1.7,.9,9.2,2.6,1.1,.2,'metal'],[11.4,1.7,.9,11.4,2.6,1.1,.2,'metal'],[9.2,-.6,3.9,9.2,2.6,6.2,.1],[11.4,-.6,3.9,11.4,2.6,6.2,.1]],
-    windows:[{x:6,y:.55,n:11,step:.95,w:.46,h:.4},{x:3.5,y:1.1,n:2,step:.7,w:.6,h:.4}],letters:[{text:'PAN AMERICAN AIRWAYS SYSTEM',x:11,y:1.25,h:.36},{text:'CHINA CLIPPER',x:2.9,y:.1,h:.26},{text:'NC14716',wing:0,z:14,h:2.4}]
-  },
-  empire:{
-    L:26.8,span:34.7,middle:10,hold:-1.95,skins:{metal:['#c9ced0','metal'],trim:['#1f3a5c','paint']},
-    bodies:[{skin:'metal',square:2.7,s:[[.1,.25,.5,.5],[1.8,1.15,1.95,.15],[5,1.5,2.5,0],[12,1.45,2.35,.1],[18,.85,1.45,.75],[26,.14,.45,1.65]]},{skin:'metal',z:12.6,s:[[7.6,.06,.08,.1],[8.7,.42,.48,0],[10.8,.42,.48,0],[12.4,.06,.08,.15]]}],
-    wings:[{skin:'metal',thick:.17,camber:.02,round:1.2,r:[[0,6.4,6,2],[17.35,9.2,2,2.75]]},{skin:'metal',thick:.1,camber:0,round:.7,r:[[0,21.6,3.6,2],[5.6,23,1.8,2]]}],
-    fins:[{skin:'metal',thick:.09,round:1.1,s:[[1.5,20.4,6],[3.6,22.4,4.2],[6.3,24.4,2]]}],engines:[3.5,8].map(z=>({x:z<5?5:5.7,y:z<5?2.15:2.35,z,r:.68,l:4,prop:1.9,blades:3,name:'blade',cowl:true,skin:'metal'})),
-    struts:[[8.8,.4,12.6,8.6,2.4,12.6,.08],[10.6,.4,12.6,10.4,2.4,12.6,.08]],wires:[[8.8,.3,12.6,8.6,2.3,10],[8.8,.3,12.6,8.6,2.4,15]],
-    windows:[{x:5.6,y:.35,n:10,step:1.15,w:.6,h:.5},{x:3.3,y:1.55,n:2,step:.75,w:.62,h:.46},{x:3.6,y:-.55,n:3,step:1.1,w:.42,h:.42,round:true}],letters:[{text:'IMPERIAL AIRWAYS',x:11.6,y:1.25,h:.42},{text:'G-ADHL',x:18.4,y:.75,h:1},{text:'G-ADHL',wing:0,z:11.6,h:2.4},{text:'CANOPUS',x:2.8,y:.55,h:.34}]
-  },
-  b314:{
-    L:32.3,span:46.3,middle:12.4,hold:-2.3,skins:{metal:['#c4cbce','metal'],hull:['#23303b','paint'],red:['#b3322a','paint']},
-    bodies:[{skin:'metal',square:2.6,s:[[.1,.4,.5,.35],[2.2,1.45,2.05,.1],[6,1.9,2.75,0],[17,1.85,2.65,.05],[24,1.1,1.7,.85],[31.6,.18,.5,1.9]],parts:[['hull',(x,y)=>-1.1+x*.04-y]]}],
-    wings:[{skin:'metal',thick:.18,camber:.02,round:1.8,r:[[0,8.6,8.4,1.75],[9,9.4,6.4,2.3],[23.15,12.2,2.6,3.6]]},{skin:'hull',thick:.2,camber:0,round:.8,r:[[1.5,9,6.6,-1.35],[5.6,9.8,5,-1]]},{skin:'metal',thick:.09,camber:0,round:1,r:[[0,26.4,4,2.6],[7.6,27.4,2.4,2.6]]}],
-    fins:[{skin:'metal',thick:.09,round:1,s:[[1.8,25.4,6],[4,27.4,4],[6.4,28.8,2.4]]},{skin:'metal',thick:.09,round:.9,z:6.4,s:[[1.3,27.2,3.2],[3.6,27.4,3],[5.6,28.2,1.9]]}],
-    engines:[4.6,9.6].map(z=>({x:z<5?7.4:8,y:z<5?2.1:2.55,z,r:.78,l:4.4,prop:2.15,blades:3,name:'blade',cowl:true,skin:'metal'})),
-    windows:[{x:6.4,y:-.1,n:13,step:1.15,w:.6,h:.5},{x:4.2,y:1.6,n:3,step:.75,w:.6,h:.5},{x:8.2,y:1.55,n:3,step:1.1,w:.5,h:.4}],letters:[{text:'PAN AMERICAN AIRWAYS SYSTEM',x:14.4,y:.85,h:.5},{text:'YANKEE CLIPPER',x:3.6,y:.35,h:.34},{text:'NC18603',wing:0,z:15.8,h:2.8}]
-  },
-  fw200:{
-    L:23.8,span:32.9,middle:8.9,hold:-1.15,skins:{metal:['#c3c8cb','metal'],trim:['#22262a','paint']},
-    bodies:[{skin:'metal',square:2.2,s:[[.05,.2,.2,-.25],[.9,.72,.75,-.12],[2.8,1.08,1.2,0],[12,1.05,1.18,.04],[17.5,.6,.72,.35],[23.4,.08,.16,.7]]}],
-    lines:[{skin:'trim',x:1.2,to:22.6,y:x=>.02+Math.max(0,x-11)*.055,h:.11}],
-    wings:[{skin:'metal',thick:.16,camber:.02,round:1,r:[[0,6.3,5.4,-.8],[5.5,7,4.1,-.55],[16.45,9.4,1.5,.45]]},{skin:'metal',thick:.1,camber:0,round:.6,r:[[0,19.2,3.2,.65],[5.2,20.4,1.4,.65]]}],
-    fins:[{skin:'metal',thick:.09,round:.7,s:[[.6,18,5.4],[1.8,20.2,3.3],[4.2,21.8,1.6]]}],engines:[3.1,6.9].map(z=>({x:z<5?4.6:5.2,y:z<5?-.6:-.4,z,r:.66,l:4.4,prop:1.7,blades:2,name:'blade',cowl:true,skin:'metal'})),
-    struts:[[7.2,-2.3,3.1,7.4,-.9,3.1,.08]],wheels:[[7,-2.4,2.9,.55,.24,'trim'],[7,-2.4,3.3,.55,.24,'trim'],[21.6,-.1,0,.22,.14]],
-    windows:[{x:5.4,y:.48,n:9,step:1,w:.52,h:.42},{x:3.2,y:.68,n:1,w:.9,h:.42}],letters:[{text:'LUFTHANSA',x:8.6,y:-.42,h:.4},{text:'D-ACON',x:17.4,y:.6,h:.6},{text:'D-ACON',wing:0,z:11,h:1.9}]
-  },
-  d338:{
-    L:22.1,span:29.4,middle:8,hold:-1.25,skins:{metal:['#c3c8cb','metal'],blue:['#24508c','paint']},
-    bodies:[{skin:'metal',square:2.8,s:[[.9,.6,.6,-.1],[1.8,.85,.92,-.02],[3.6,1.12,1.32,0],[11.5,1.08,1.28,.04],[16.4,.6,.78,.4],[21.6,.08,.2,.8]]}],
-    lines:[{skin:'blue',x:1.8,to:20.6,y:x=>-.12+Math.max(0,x-10)*.07,h:.13}],
-    wings:[{skin:'metal',thick:.16,camber:.02,round:1,r:[[0,5.6,5.2,-.85],[3.6,5.8,4.8,-.75],[14.7,8.8,2,.45]]},{skin:'metal',thick:.1,camber:0,round:.6,r:[[0,18,3,.8],[4.6,19,1.6,.8]]}],
-    fins:[{skin:'metal',thick:.09,round:.7,s:[[.7,17,4.8],[1.8,18.8,3.2],[3.8,20,1.7]]}],engines:[{x:.35,y:-.1,r:.62,l:0,prop:1.6,blades:3,name:'blade',cowl:true,skin:'blue'},{x:3.9,y:-.55,z:3.4,r:.62,l:4.4,prop:1.6,blades:3,name:'blade',cowl:true,skin:'blue'}],
-    struts:[[6.4,-2.3,3.4,6.6,-.9,3.4,.08]],wheels:[[6.3,-2.4,3.4,.55,.26,'blue'],[20,-.05,0,.2,.12]],windows:[{x:5.4,y:.5,n:8,step:.95,w:.55,h:.45},{x:3.4,y:.78,n:1,w:.85,h:.42}],
-    letters:[{text:'AIR FRANCE',x:9.4,y:-.6,h:.42},{text:'F-AQBA',x:16.2,y:.5,h:.6},{text:'F-AQBA',wing:0,z:9.6,h:1.9}]
-  },
-  rapide:{
-    L:10.5,span:14.6,middle:3.9,hold:-.8,skins:{silver:['#cfd3d3','cloth'],green:['#1f5a45','paint']},
-    bodies:[{skin:'silver',square:4,s:[[.1,.16,.2,-.15],[.7,.42,.55,-.08],[1.8,.6,.82,0],[5.4,.56,.78,.02],[7.6,.32,.46,.2],[10.2,.05,.14,.42]],parts:[['green',x=>.5-x]]}],
-    lines:[{skin:'green',x:.5,to:9.6,y:x=>-.12+Math.max(0,x-4.5)*.085,h:.09}],
-    wings:[{skin:'silver',thick:.07,round:.9,r:[[.4,2.7,1.75,-.68],[1.9,2.72,1.72,-.62],[7,3.35,.7,-.1]]},{skin:'silver',thick:.07,round:.9,r:[[0,2.3,1.75,1],[1.9,2.35,1.72,1.05],[7.3,3.05,.7,1.6]]},{skin:'silver',...flat,r:[[0,8.5,1.5,.4],[2.1,9.1,.8,.4]]}],
-    cells:[{lower:0,upper:1,bays:[1.9,4.9],r:.03,name:'steel'}],fins:[{skin:'silver',thick:.07,round:.5,s:[[.3,8,2.3],[.9,8.9,1.45],[1.8,9.5,.75]]}],
-    engines:[{kind:'I',x:1.55,y:-.55,z:1.9,r:.36,l:2.6,prop:.98,skin:'green',high:1.15}],struts:[[2.6,.75,.45,2.6,1,.75,.03],[3.6,.75,.45,3.6,1,.75,.03]],
-    spats:[[2.7,-1.15,1.9,.68,.2,.46,'green']],wheels:[[2.65,-1.42,1.9,.32,.18,'dark'],[9.6,-.02,0,.1,.06]],windows:[{x:2.3,y:.3,n:5,step:.72,w:.58,h:.44},{x:1.35,y:.36,n:1,w:.6,h:.42}],
-    letters:[{text:'G-ACPM',x:7.3,y:.22,h:.44},{text:'G-ACPM',wing:1,z:4.4,h:1}]
   },
   vimy:{
     L:13.27,span:20.75,middle:4.6,hold:-.95,skins:{cloth:['#bfb389','cloth'],hood:['#7f868a','metal']},
@@ -333,14 +237,4 @@ export const earlyPlaneForms={
     wheels:[[1.55,-1.1,.84,.32,.1,'silver'],[6.9,-.12,0,.06,.04]],cockpits:[[2.35,.44,0,.62,.46],[3.3,.43,0,.62,.46]],people:[[3.4,-.12,0,'sit']],
     letters:[{text:'G-AAAH',x:4.85,y:.06,h:.4,colour:'#e8e6da'},{text:'JASON',x:1.15,y:-.08,h:.17,colour:'#e8e6da'},{text:'G-AAAH',wing:1,z:2.7,h:.85}]
   },
-  electra:{
-    L:11.8,span:16.76,middle:4.4,hold:-.78,skins:{metal:['#c3c9cb','metal'],red:['#b3322a','paint']},
-    bodies:[{skin:'metal',square:2.4,s:[[.05,.16,.16,-.1],[.6,.46,.48,-.05],[1.8,.68,.76,0],[5.6,.68,.78,.03],[8.6,.36,.44,.22],[11.4,.06,.12,.42]]}],
-    wings:[{skin:'metal',thick:.15,camber:.02,round:.6,r:[[0,2.7,3.4,-.5],[2.4,2.8,3.1,-.45],[8.38,3.7,1.25,.35]]},{skin:'metal',thick:.09,camber:0,round:.3,r:[[0,9.7,1.6,.42],[2.4,10,1.2,.42]]}],
-    fins:[{skin:'metal',thick:.08,round:.45,z:2.35,s:[[-.25,10.2,1.2],[.5,9.8,1.75],[1.6,10.4,1]]}],
-    engines:[{x:1.55,y:-.3,z:2.1,r:.6,l:3.4,prop:1.37,name:'blade',cowl:true,skin:'metal'}],
-    struts:[[3.4,-1.5,2.1,3.5,-.5,2.1,.07]],wheels:[[3.35,-1.6,2.1,.44,.22,'metal'],[11.1,-.02,0,.13,.08]],
-    windows:[{x:1.95,y:.5,n:1,w:.62,h:.32},{x:6.6,y:.28,n:1,w:.5,h:.34}],
-    letters:[{text:'NR16020',wing:0,z:5.3,h:1.15},{text:'NR16020',x:10.7,y:.85,h:.3,fin:2.42}]
-  }
 }

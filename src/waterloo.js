@@ -5,6 +5,7 @@ import {setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
 import {gunSound} from './gunSound.js'
 import {battleSound,calibreOf,distanceIn} from './battleSound.js'
+import {fielded,movingAt} from './motors.js'
 import {createElement,Volume2,VolumeX,LayoutGrid,ChevronLeft,ChevronDown,ChevronRight,Play,Pause,RotateCcw,Swords,Hand,X,Plus,Minus,Scan} from 'lucide'
 import {mapDetail} from './mapDetail.js'
 import {tonePicker,onTone} from './battles/tones.js'
@@ -629,7 +630,7 @@ export function createBattle(data,battles,choose){
   async function openSea(){
     const {seaView}=await import('./seaView.js')
     const view=get('#seaLook')
-    const made=seaView(relief,{data,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:(far,big,gun)=>{if(frame)big?sound.blast(far):gun?.muskets?sound.muskets(far):sound.guns(far,gun||{cal:.2,count:1})},changed:names})
+    const made=seaView(relief,{data,year:fought,fleet:sea.scenes?sceneFleet(data):fleet,time:()=>t,playing:()=>!!frame,free:()=>{view.value='free'},boom:(far,big,gun)=>{if(frame)big?sound.blast(far):gun?.muskets?sound.muskets(far):sound.guns(far,gun||{cal:.2,count:1})},engine:sound.engine,changed:names})
     view.onchange=()=>{
       if(view.value==='follow')return made.look('follow')
       const [at,...rest]=sea.views[+view.value]
@@ -693,7 +694,19 @@ export function createBattle(data,battles,choose){
   loud.onclick=()=>{gunSound.toggle();mark();hear()}
   mark()
   const cals=barrages.map(([, ,unit])=>calibreOf(unit[1],guns.find(([i])=>units[i]===unit)?.[1],fought))
-  let heard=t
+  let heard=t,listened=0,nearest={}
+  // Tanks, aircraft and ships of a land battle: the nearest of each is heard, asked eight times a second. The one heard before stays when another is about as near.
+  function engines(ear){
+    if(performance.now()-listened<120)return
+    listened=performance.now()
+    const near={}
+    for(const {slot,id,drive,at} of movingAt(data.id,units,t,place)){
+      const [far,pan]=ear(at),d=far*(nearest[slot]?.id===id?.7:1)
+      if(d<(near[slot]?.d??1100))near[slot]={d,id,drive,far,pan}
+    }
+    for(const slot of ['air','land','sea'])sound.engine(slot,near[slot]?.id,()=>near[slot].drive,near[slot]?.far,near[slot]?.pan)
+    nearest=near
+  }
   function gunfire(){
     const from=heard
     heard=t
@@ -704,6 +717,7 @@ export function createBattle(data,battles,choose){
       const [x,y]=screen(at),k=relief.hidden?box.width/(sea?1200:wide):1,u=((box.left+x*k-seen.left)/seen.width-.5)*2,v=((box.top+y*k-seen.top)/seen.height-.5)*2
       return [distanceIn(u,v,zoomed()),u*.7]
     }
+    if(fielded[data.id])engines(ear)
     const beats=(rate,shift)=>Math.floor(t*rate+shift)>Math.floor(from*rate+shift)
     // The dot of a barrage leaves its battery four times in each phase.
     if(beats(4,0)){
