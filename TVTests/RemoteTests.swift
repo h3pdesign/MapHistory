@@ -746,7 +746,7 @@ final class RemoteTests: XCTestCase {
         }
         visit("rulers/shoguns","yoritomo") { $0.buttons["museum"].firstMatch }
         visit("orders","maronites") { $0.buttons["museum"].firstMatch }
-        visit("orders/houses","macarius") { $0.buttons["search"].firstMatch }
+        visit("orders/houses","macarius") { $0.buttons["Full screen"].firstMatch }
         visit("maps","aarhus") { $0.buttons["museum"].firstMatch }
         var app=launch("museum/orders/built")
         let room=app.buttons["room 3"]

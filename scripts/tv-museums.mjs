@@ -118,13 +118,19 @@ async function monasteries(out,families,run,sips){
   }
   // sips does not know that the light edge of a text lies below it.
   const work=(await readdir('public/orders/plans')).filter(f=>f.endsWith('.svg')).map(file=>async()=>paint((await readFile('public/orders/plans/'+file,'utf8')).replace(/ xmlns="[^"]*"/,'').replace(/ stroke="[^"]*" stroke-width="\d+" paint-order="stroke"/g,''),'plans/'+file.slice(0,-4),640,480,'jpeg','-s','formatOptions','70'))
+  // The width of each picture in metres, from its scale.
+  const wide=new Map(await Promise.all(plans.map(async({id})=>{
+    const found=/viewBox="0 0 (\d+) .* d="M12 226v4h([\d.]+)v-4"\/><text[^>]*>([\d,]+) m</.exec(await readFile(`public/orders/plans/${id}.svg`,'utf8'))
+    if(!found)throw Error('No scale in the plan '+id)
+    return [id,Math.round(found[1]/found[2]*found[3].replace(',',''))]
+  })))
   const second=[],own=families=>orders.map((o,k)=>k).filter(k=>orders[k][0]===families)
   const span=k=>{
     const year=orders[k][3],[end,sort]=ways[k][3],early=['E','O'].includes(orders[k][0])&&year<=500
     return both((l,t)=>{const from=(early?t('c. ','um '):'')+year;return sort===0?t(from+' to today',from+' bis heute'):sort===3?t('from '+from,'ab '+from):from+'–'+(sort===1?end:t((Math.floor(end/100)+1)+'th century',(Math.floor(end/100)+1)+'. Jahrhundert'))})
   }
   const nameOf=k=>orders[k].slice(1,3),framed=(plan,k)=>({picture:`museums/plans/${plan.id}.jpg`,ratio:4/3,frame:'plan',name:plan.name,lines:[k===undefined?undefined:nameOf(k),['As in '+plan.usual,'Stand '+plan.usual]].filter(Boolean),
-    go:['plan',plan.id],at:plan.view.slice(0,2),wide:plan.box[2]-plan.box[0],years:[Math.max(plan.span[0],plan.usual-100),Math.min(plan.span[1],plan.usual)]})
+    go:['plan',plan.id],at:(['meteora','subiaco'].includes(plan.id)?plan.also[0].slice(2):plan.view).slice(0,2),wide:wide.get(plan.id),years:[Math.max(plan.span[0],plan.usual-100),Math.min(plan.span[1],plan.usual)]})
   const planOf=new Map(plans.map(plan=>[plan.id,plan])),named=family=>families[family].slice(1,3)
   const halls=Object.keys(walls).map(family=>{
     const standing=[],bare=[],houses=own(family).reduce((sum,k)=>sum+orders[k][7],0)

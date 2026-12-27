@@ -9,7 +9,7 @@ struct MuseumData: Decodable, Sendable {
         let name:[String]
         let lines:[[String]]
         let go:[String]
-        /// Of a ground plan: where it lies, how wide it is in degrees and which years to show.
+        /// Of a ground plan: where it lies, how many metres it is wide and which years to show.
         let at:[Double]?
         let wide:Double?
         let years:[Int]?
@@ -56,7 +56,7 @@ extension MuseumData.Item {
         case "plan":
             guard let at,at.count>1,let wide,let years,years.count>1 else {return nil}
             // The plan fills about half of the picture.
-            let zoom=1.6/(max(0.002,wide)*Double.pi/180*cos(at[1]*Double.pi/180))
+            let zoom=min(1.2e5,1.6e7/max(100,wide))
             return .history(area:OrdersData.area,look:.init(from:years[0],to:years[1],at:at+[zoom]))
         default: return nil
         }
