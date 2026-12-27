@@ -247,3 +247,25 @@
 1817|Running machine|1840|Macmillan's pedal bicycle|Pedals take over from the feet on the ground.|Pedale lösen die Füße am Boden ab.
 1885|Rover safety bicycle|1903|The first Tour de France|Bicycles of this form race round France.|Fahrräder dieser Form fahren um ganz Frankreich.
 1885|Rover safety bicycle|1888|Pneumatic tyre|Air tyres make the new bicycle comfortable.|Luftreifen machen das neue Fahrrad bequem.
+-300|The counting board of Salamis|1592|Cheng Dawei teaches the abacus|The pebbles are now beads on rods.|Aus den Kieseln sind Kugeln auf Stäben geworden.
+1614|Napier's logarithms|1617|Napier's bones|Two ways of the same man to make multiplying easier.|Zwei Wege desselben Mannes, das Malnehmen zu erleichtern.
+1617|Napier's bones|1623|Schickard's calculating clock|Schickard builds Napier's rods into his machine as cylinders.|Schickard baut Napiers Stäbe als Zylinder in seine Maschine ein.
+1673|Leibniz's stepped-drum calculator|1820|Thomas's Arithmometer|The stepped drum becomes a product 150 years later.|Aus der Staffelwalze wird nach 150 Jahren ein Produkt.
+1820|Thomas's Arithmometer|1877|Odhner's calculating machine|Wheels with pins replace the long drums.|Sprossenräder ersetzen die langen Walzen.
+1822|Babbage's difference engine|1853|The difference engine of the Scheutzes|The Swedes finish what Babbage began.|Die Schweden vollenden, was Babbage begonnen hat.
+1941|Zuse Z3|1950|Zuse's Z4 calculates in Zurich|The successor survives the war and finds work in Switzerland.|Die Nachfolgerin übersteht den Krieg und findet Arbeit in der Schweiz.
+1946|ENIAC|1948|The Manchester Baby runs a program from memory|Instead of plugging cables one writes the program into the memory.|Statt Kabel zu stecken, schreibt man das Programm in den Speicher.
+1948|The Manchester Baby runs a program from memory|1949|EDSAC|A year later such a machine serves a whole university.|Ein Jahr später dient eine solche Maschine einer ganzen Universität.
+1949|EDSAC|1951|LEO, a computer for tea shops|Lyons pays towards EDSAC and copies it for the office.|Lyons zahlt für die EDSAC mit und baut sie fürs Büro nach.
+1952|Compiler for computer programs|1957|Fortran|Now the compiler reads whole formulas.|Nun liest der Compiler ganze Formeln.
+1957|Fortran|1964|BASIC programming language|BASIC takes over much of Fortran and makes it simple.|BASIC übernimmt vieles von Fortran und macht es einfach.
+1958|Integrated circuit|1969|The Apollo Guidance Computer lands on the Moon|Its logic consists of 2,800 of the new circuits.|Seine Logik besteht aus 2.800 der neuen Schaltungen.
+1953|Magnetic core memory|1969|The Apollo Guidance Computer lands on the Moon|Rings and wires keep its programs too.|Ringe und Drähte behalten auch seine Programme.
+1969|The Apollo Guidance Computer lands on the Moon|1969|Apollo 11 lands on the Moon|It steers the landing.|Er steuert die Landung.
+1969|Unix|1991|Linux|Linux follows the model of Unix without taking its text.|Linux folgt dem Vorbild von Unix, ohne dessen Text zu übernehmen.
+1968|Computer mouse and windows shown|1973|Xerox Alto|What was a demonstration becomes a computer for one person.|Aus der Vorführung wird ein Computer für eine Person.
+1973|Xerox Alto|1973|Ethernet|The network is made to link the Altos.|Das Netz entsteht, um die Altos zu verbinden.
+1971|Microprocessor|1975|Altair 8800|Its descendant 8080 is the heart of the kit.|Sein Nachfahre 8080 ist das Herz des Bausatzes.
+1975|Altair 8800|1976|Apple computer|Wozniak wants a computer that needs no switches.|Wozniak will einen Computer, der ohne Schalterreihe auskommt.
+1976|Apple computer|1977|Three computers ready to switch on|From the bare board to a device for the living room.|Von der nackten Platine zum Gerät fürs Wohnzimmer.
+1965|PDP-8, the small computer|1969|Unix|An ageing sister of the PDP-8 is the first computer of Unix.|Eine ältere Schwester der PDP-8 ist der erste Computer von Unix.

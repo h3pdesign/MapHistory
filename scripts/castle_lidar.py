@@ -81,6 +81,9 @@ SCANS = {
     'harlech': wales('27_258331_20220111', '30_257331_20220320', '20_258330_20220111', '30_257330_20220320'),
     'beaumaris': wales('29_260376_20220319', '29_260375_20220319', '29_261376_20220319'),
     'tower': england('TQ3080'),
+    'windsor': england('SU9575'),
+    'dover': england('TR3040'),
+    'warwick': england('SP2560', 'SP2565'),
 }
 R = 2  # squares per metre
 

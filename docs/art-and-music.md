@@ -8,6 +8,7 @@ The same works are events of History of the World. The theme **Culture and art**
 
 The works hang in twenty halls, by period and school. `data/art/hang.txt` names the halls with the colour of their wall, their frame and introduction, and below each its works in the order in which they hang, with kind and size. `python3 scripts/art_hang.py` puts this into `public/art/art.json`. A new work needs a line there.
 
+- `src/museums.js` lists the museums of the site. The section on the start page and the row at the top of each museum (`museumNav`) come from it. A new museum needs a line there and the row on its page.
 - `src/museum.js` and `src/museum.css` build halls, labels, plinths, glass cases and the plan of the halls for any section. `src/art.js` adds frames and sizes, `src/pictureZoom.js` the enlarging in the large view, `src/trueSize.js` the drawing beside a visitor or a hand.
 - On the wall a larger work is a larger picture, but evened out (`onTheWall` in `src/art.js`). The true proportion stands on the page of the work.
 - Statues, vessels and some altarpieces are freed from the background of their photograph by `scripts/art_cut.py`, for the wall only. Their pages show the photograph as it is, with author and licence. The cut pictures stay under the licence of the photograph. What cannot be cut out cleanly, or belongs to a building, hangs as a photograph.

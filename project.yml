@@ -59,7 +59,7 @@ targets:
     preBuildScripts:
       - name: Convert shaders
         basedOnDependencyAnalysis: false
-        outputFiles: [$(SRCROOT)/TV/Sea.metal, $(SRCROOT)/TV/City.metal, $(SRCROOT)/TV/Castle.metal]
+        outputFiles: [$(SRCROOT)/TV/Sea.metal, $(SRCROOT)/TV/City.metal, $(SRCROOT)/TV/Castle.metal, $(SRCROOT)/TV/Field.metal]
         script: |
           set -eu
           export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
@@ -67,6 +67,7 @@ targets:
           node scripts/tv-sea.mjs TV/Sea.metal
           node scripts/tv-cities.mjs - TV/City.metal
           node scripts/tv-castles.mjs - TV/Castle.metal
+          node scripts/tv-fields.mjs TV/Field.metal
     postBuildScripts:
       - name: Bundle TV collections
         basedOnDependencyAnalysis: false

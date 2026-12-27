@@ -278,6 +278,11 @@ f ω=15°·\sin φ|ω turn in an hour, φ latitude. Paris: 11.3 degrees|ω Drehu
 ~ Bunsen’s clean flame and Kirchhoff’s prism: salts are held into the fire on a wire.|Bunsens saubere Flamme und Kirchhoffs Prisma: Salze werden an einem Draht ins Feuer gehalten.
 ! Every element glows in lines of its own. The dark lines of the Sun lie in the same places, so the same elements are there.|Jedes Element leuchtet in eigenen Linien. Die dunklen Linien der Sonne liegen an denselben Stellen, also gibt es dort dieselben Elemente.
 f \frac{1}{λ}=R(\frac{1}{2^2}-\frac{1}{n^2})|lines of hydrogen, found by Balmer in 1885: λ wavelength, n = 3, 4, 5, 6|Linien des Wasserstoffs, 1885 von Balmer gefunden: λ Wellenlänge, n = 3, 4, 5, 6
+= 1859|Maxwell finds a law in the crowd of molecules
+? How fast are the molecules of the air?|Wie schnell sind die Moleküle der Luft?
+~ Maxwell did not follow single molecules. He asked how speeds must be spread if after many collisions no direction is preferred.|Maxwell verfolgte keine einzelnen Moleküle. Er fragte, wie die Geschwindigkeiten verteilt sein müssen, wenn nach vielen Stößen keine Richtung bevorzugt ist.
+! Most are near the middle, few are very slow or very fast. From the law followed something nobody believed: a gas is as viscous when thin as when dense. In 1865 he published his own measurements, and it was so.|Die meisten liegen nahe der Mitte, wenige sind sehr langsam oder sehr schnell. Aus dem Gesetz folgte etwas, das niemand glaubte: Ein dünnes Gas ist so zäh wie ein dichtes. 1865 veröffentlichte er eigene Messungen, und es stimmte.
+f v=\sqrt{\frac{8kT}{πm}}|v mean speed, T temperature, m mass of a molecule, k Boltzmann’s constant. Nitrogen at 20 °C: 471 m/s|v mittlere Geschwindigkeit, T Temperatur, m Masse eines Moleküls, k Boltzmann-Konstante. Stickstoff bei 20 °C: 471 m/s
 = 1865|Maxwell finds that light is electricity and magnetism
 ? How fast does an electric wave run?|Wie schnell läuft eine elektrische Welle?
 ~ Maxwell calculated it from two constants that Weber and Kohlrausch had measured with jars and coils, without any light.|Maxwell berechnete es aus zwei Konstanten, die Weber und Kohlrausch mit Flaschen und Spulen gemessen hatten, ganz ohne Licht.
@@ -341,6 +346,12 @@ m 7.05 × 10²³ in a mole|7,05 × 10²³ in einem Mol|6.022 × 10²³|6,022 × 
 ~ Nitrogen and hydrogen are led over a catalyst again and again, under high pressure and at about 500 degrees.|Stickstoff und Wasserstoff strömen immer wieder über einen Katalysator, unter hohem Druck und bei rund 500 Grad.
 ! Ammonia drips from the device, the raw material of fertiliser, and of explosives.|Aus dem Gerät tropft Ammoniak, der Rohstoff für Dünger und für Sprengstoff.
 f \text{N}_2+3\text{H}_2⇌2\text{NH}_3|nitrogen, hydrogen, ammonia|Stickstoff, Wasserstoff, Ammoniak
+= 1910|Millikan weighs the charge of the electron
+? Is there a smallest amount of electricity?|Gibt es eine kleinste Menge Elektrizität?
+~ A droplet of oil sinks between two plates. Its speed tells its weight. Then voltage pulls it up again, and that tells its charge.|Ein Öltröpfchen sinkt zwischen zwei Platten. Sein Tempo verrät das Gewicht. Dann zieht eine Spannung es wieder hoch, und das verrät seine Ladung.
+! Every charge was a multiple of one number. The paper of 1913 gives 58 drops. His notebooks hold more, which he left out.|Jede Ladung war ein Vielfaches einer einzigen Zahl. Der Aufsatz von 1913 nennt 58 Tropfen. In seinen Notizbüchern stehen mehr, die er wegließ.
+f q=\frac{mgd}{U}|q charge, m mass, g gravity, d distance of the plates, U voltage at which the drop hangs|q Ladung, m Masse, g Schwerkraft, d Abstand der Platten, U Spannung, bei der der Tropfen schwebt
+m 1.592 · 10⁻¹⁹ C (1913)|1,592 · 10⁻¹⁹ C (1913)|1.602 · 10⁻¹⁹ C|1,602 · 10⁻¹⁹ C
 = 1911|Electricity without resistance
 ? What becomes of the resistance near absolute zero?|Was wird aus dem Widerstand nahe dem absoluten Nullpunkt?
 ~ In Leiden Kamerlingh Onnes cooled a thread of mercury with liquid helium.|In Leiden kühlte Kamerlingh Onnes einen Faden aus Quecksilber mit flüssigem Helium.
@@ -366,11 +377,21 @@ m 656 nm for the red line, calculated|656 nm für die rote Linie, berechnet|656.
 ! They were shifted, and by about the amount that Einstein had foretold, twice that of Newton.|Sie waren verschoben, und zwar ungefähr so stark, wie Einstein vorhergesagt hatte, doppelt so viel wie nach Newton.
 f α=\frac{4GM}{c^2R}|α bending, M mass and R radius of the Sun|α Ablenkung, M Masse und R Radius der Sonne
 m 1.98″ in Sobral, 1.61″ on Príncipe|1,98″ in Sobral, 1,61″ auf Príncipe|1.75″, as foretold|1,75″, wie vorhergesagt
+= 1922|Stern and Gerlach split a beam of silver
+? Can an atom point in any direction?|Kann ein Atom in jede Richtung zeigen?
+~ Silver was heated to 1,000 °C. A thin beam of its atoms passed a magnet of 3.5 centimetres that pulls more strongly on one side, and settled on a plate of glass.|Silber wurde auf 1000 °C erhitzt. Ein dünner Strahl seiner Atome lief an einem 3,5 Zentimeter langen Magneten entlang, der auf einer Seite stärker zieht, und schlug sich auf einer Glasplatte nieder.
+! Two lines and nothing between them. An atom answers only with up or down.|Zwei Linien und nichts dazwischen. Ein Atom antwortet nur mit oben oder unten.
+f F=±μ_B\frac{dB}{dz}|F force, μ magnet of the electron, dB/dz how much the field changes with height|F Kraft, μ Magnet des Elektrons, dB/dz Änderung des Felds mit der Höhe
 = 1924|Hubble finds galaxies beyond our own
 ? Is the Andromeda Nebula part of our Milky Way?|Gehört der Andromedanebel zu unserer Milchstraße?
 ~ On a photograph of October 1923 Hubble found a star there that changes its brightness, and used Leavitt’s ruler.|Auf einem Foto vom Oktober 1923 fand Hubble dort einen Stern, der seine Helligkeit ändert, und legte Leavitts Maßstab an.
 ! It is far outside. The nebula is a galaxy of its own.|Er liegt weit außerhalb. Der Nebel ist eine eigene Galaxie.
 m about 900,000 light years|rund 900.000 Lichtjahre|2.5 million light years|2,5 Millionen Lichtjahre
+= 1927|Electrons behave like waves
+? Are particles waves too?|Sind auch Teilchen Wellen?
+~ Davisson and Germer shot electrons at a crystal of nickel and turned a detector round it. In 1925 an accident had changed their target: air got in, and heating made large crystals of small ones.|Davisson und Germer schossen Elektronen auf einen Nickelkristall und drehten einen Zähler darum. 1925 hatte ein Unfall ihr Ziel verändert: Luft drang ein, und beim Erhitzen wurden aus kleinen Kristallen große.
+! At certain angles there were many more, exactly where waves of de Broglie’s length strengthen each other.|Unter bestimmten Winkeln waren es viel mehr, genau dort, wo sich Wellen von de Broglies Länge verstärken.
+f λ=\frac{h}{mv}|λ wavelength, h Planck’s constant, m mass, v speed|λ Wellenlänge, h Planck-Konstante, m Masse, v Geschwindigkeit
 = 1929|The universe grows
 ? How fast do galaxies move away?|Wie schnell entfernen sich Galaxien?
 ~ Hubble compared the distances of 24 galaxies with the red shift of their light.|Hubble verglich die Entfernungen von 24 Galaxien mit der Rotverschiebung ihres Lichts.
@@ -531,3 +552,29 @@ f Q=A·v|Q flow, A cross-section, v speed|Q Durchfluss, A Querschnitt, v Tempo
 ~ The builders mixed heavy stone into the concrete below and light volcanic stone above, and made the shell thinner towards the top.|Die Bauleute mischten unten schweres und oben leichtes vulkanisches Gestein in den Beton und machten die Schale nach oben dünner.
 ! The opening at the top saves weight where it would press most. No larger dome of plain concrete has been built since.|Die Öffnung oben spart Gewicht, wo es am meisten drücken würde. Eine größere Kuppel aus Beton ohne Eisen wurde seither nicht gebaut.
 m about 43 metres wide, as high as it is wide|rund 43 Meter weit, so hoch wie weit||
+= 1642|Pascal's calculating machine
+? Can wheels carry the ten without a human being?|Können Räder den Zehner ohne einen Menschen übertragen?
+~ A wheel that turns from nought to nine slowly lifts a weighted lever. On the step from nine to nought the lever falls and pushes the next wheel on by one.|Ein Rad, das sich von null bis neun dreht, hebt langsam einen beschwerten Hebel. Beim Schritt von neun auf null fällt er und schiebt das nächste Rad um eins weiter.
+! Even 99,999 + 1 works, because each lever brings its own force. The wheels turn only one way, so one subtracts by adding the complement.|Selbst 99.999 + 1 gelingt, weil jeder Hebel seine eigene Kraft mitbringt. Die Räder drehen nur in eine Richtung, darum zieht man ab, indem man das Komplement addiert.
+f a-b=N-((N-a)+b)|N the number of nines, for example 999,999|N die Zahl aus lauter Neunen, etwa 999.999
+= 1822|Babbage's difference engine
+? How does one calculate a table without multiplying?|Wie berechnet man eine Tafel, ohne zu multiplizieren?
+~ In a table of squares the steps grow by 2 each time. So one keeps the last value and the last step and only adds.|In einer Tafel der Quadratzahlen wachsen die Schritte jedes Mal um 2. Man merkt sich also den letzten Wert und den letzten Schritt und addiert nur.
+! 1, 4, 9, 16, 25: each number comes from two additions. Wheels can do that.|1, 4, 9, 16, 25: Jede Zahl entsteht aus zwei Additionen. Das können Räder.
+f (n+1)^2=n^2+2n+1||
+= 1918|Enigma cipher machine
+? How many settings does an Enigma have?|Wie viele Einstellungen hat eine Enigma?
+~ Three out of five rotors in any order give 60 ways, their positions 17,576, and ten cables on the plugboard about 151 million million.|Drei von fünf Walzen in beliebiger Folge ergeben 60 Möglichkeiten, ihre Stellungen 17.576 und zehn Kabel am Steckerbrett rund 151 Billionen.
+! One weakness stays: no letter ever turns into itself. With this Bletchley Park found the place of guessed words.|Eine Schwäche bleibt: Kein Buchstabe wird je zu sich selbst. Damit fand Bletchley Park die Stelle vermuteter Wörter.
+f 60·26^3·\frac{26!}{6!·10!·2^{10}}≈1.6·10^{20}||
+= 1937|Relay adding circuit
+? Can switches add?|Können Schalter addieren?
+~ George Stibitz took old telephone relays, two lamps and strips of a tobacco tin home and wired them on the kitchen table.|George Stibitz nahm alte Telefonrelais, zwei Lämpchen und Streifen einer Tabakdose mit nach Hause und verdrahtete sie auf dem Küchentisch.
+! The lamps showed the sum of two binary digits: 1 + 1 lights the second lamp, for binary 10.|Die Lampen zeigten die Summe zweier Binärziffern: 1 + 1 lässt die zweite Lampe leuchten, binär 10.
+f 1+1=10|written in the binary system|im Zweiersystem geschrieben
+= 1948|The Manchester Baby runs a program from memory
+? Does an electronic memory hold long enough for a program?|Hält ein elektronischer Speicher lange genug für ein Programm?
+~ Tom Kilburn wrote 17 orders. They looked for the largest factor of 2 to the power of 18 by trying one number after another.|Tom Kilburn schrieb 17 Befehle. Sie suchten den größten Teiler von 2 hoch 18, indem sie eine Zahl nach der anderen probierten.
+! After 52 minutes and about 2.1 million instructions the right answer stood on the screen.|Nach 52 Minuten und etwa 2,1 Millionen Befehlen stand die richtige Antwort auf dem Bildschirm.
+f 2^{18}=262144=2·131072||
+m 32 words of 32 bits|32 Wörter zu 32 Bit|many billions of bytes in a telephone|viele Milliarden Byte in einem Telefon

@@ -1228,3 +1228,24 @@
 2007|iPhone|smartphone
 2012|CRISPR gene scissors|dna
 2020|mRNA vaccine|vaccine
+-300|The counting board of Salamis|counting-board
+1592|Cheng Dawei teaches the abacus|abacus
+1617|Napier's bones|number-rods
+1820|Thomas's Arithmometer|calculating-machine
+1853|The difference engine of the Scheutzes|babbage-engine
+1877|Odhner's calculating machine|calculating-machine
+1948|The Manchester Baby runs a program from memory|cathode-ray-tube
+1949|CSIRAC, a computer that plays music|computer-room
+1950|Zuse's Z4 calculates in Zurich|relay
+1951|MESM, the computer of Kyiv|computer-room
+1951|LEO, a computer for tea shops|computer-room
+1953|Magnetic core memory|core-memory
+1957|Fortran|program-code
+1964|IBM System/360|computer-room
+1965|PDP-8, the small computer|switch-computer
+1965|Olivetti Programma 101|desk-computer
+1969|The Apollo Guidance Computer lands on the Moon|moon-computer
+1969|Unix|program-code
+1973|Xerox Alto|personal-computer
+1975|Altair 8800|switch-computer
+1977|Three computers ready to switch on|personal-computer

@@ -172,6 +172,7 @@ export function shipFits({on},s,w=[],type=''){
   if(on.sail)return war.test(s.k)&&s.y>1600&&s.y<1850&&w.length>0&&(!on.only||on.only.includes(s.c))
   if(on.c!==s.c)return false
   if(on.w)return w.some(g=>on.w.test(g))
+  if(on.tt&&s.k==='submarine'&&w.length&&!w.some(g=>g.includes('tt')))return false // laid only mines
   const tubes=on.tt&&w.some(g=>g.includes('tt')&&g.includes(on.tt))
   return on.strict||on.tt&&!on.k?!!tubes&&(!on.k||on.k.includes(s.k)):!!tubes||!!on.k?.includes(s.k)&&s.k!=='cruiser'||!!on.boat&&new RegExp(on.boat,'i').test(type)&&s.k==='coast'
 }

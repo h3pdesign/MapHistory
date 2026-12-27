@@ -23,7 +23,7 @@ export function land(x,z,natural){
 
 function build(k,ground){
   const {wall,line,crag}=ruins(k,ground),{loose,person,tree,rock}=props(k,ground),u=k.using
-  const stone='#b3a692',red='#ad9580',part=(name,text,draw,ink=stone,kind=RUBBLE)=>u({ink,kind,item:{name,text}},draw)
+  const stone='#a39884',red='#a4866f',part=(name,text,draw,ink=stone,kind=RUBBLE)=>u({ink,kind,item:{name,text}},draw)
   /** A wall along places [x, z, height over the ground]. */
   const along=(path,thick=1.9,more={})=>{for(let i=0;i<path.length-1;i++){const [a,b]=[path[i],path[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),e=thick*.45/l;line([a[0]-(b[0]-a[0])*e,a[1]-(b[1]-a[1])*e],[b[0]+(b[0]-a[0])*e,b[1]+(b[1]-a[1])*e],thick,[[a[0],a[1],ground(a[0],a[1])+a[2]],[b[0],b[1],ground(b[0],b[1])+b[2]]],{rag:.4,...more})}}
 
@@ -33,17 +33,21 @@ function build(k,ground){
     const side=(p,q,t0,t1,h0,h1,windows=[])=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=[-(q[1]-p[1])/l*1.15,(q[0]-p[0])/l*1.15],m=[(p[0]+q[0])/2+n[0]-35.6,(p[1]+q[1])/2+n[1]+67.6],s=Math.hypot(...m)<Math.hypot(m[0]-2*n[0],m[1]-2*n[1])?1:-1,at=t=>[p[0]+(q[0]-p[0])*t+n[0]*s,p[1]+(q[1]-p[1])*t+n[1]*s],a=at(t0),b=at(t1);line(a,b,2.3,[[...a,h0],[...b,h1]],{rag:.3,step:.8,foot:3.6,windows:windows.map(([t,...w])=>[...at(t),...w])})}
     const [ne,nw,sw,se]=r
     side(ne,nw,0,1,21.4,21.2,[[.5,17,.9,1.3],[.3,13,.8,1.2],[.63,9.6,.7,1],[.8,13.4,.5,.9]])
-    side(nw,sw,.1,.84,21.2,20.4,[[.26,17.2,.8,1.2],[.4,13,.9,1.5],[.58,9.4,.8,1.2],[.74,16.4,.5,.9],[.72,6.6,1.1,2.1,'round']]);side(nw,sw,.84,1,18.8,17.6)
-    side(ne,se,.1,.52,21.2,20.2,[[.44,16.8,.8,1.2],[.36,8.6,.8,1.2]]);side(ne,se,.52,.72,18.4,17.2,[[.62,12.6,.9,1.3]]);side(ne,se,.72,.88,14.2,13);side(ne,se,.88,1,10.6,10.2)
-    side(sw,se,.02,.2,16,14.6);side(sw,se,.2,.34,11.8,10.8);side(sw,se,.34,.98,8.8,9.4)
-    // Corner turrets carried on corbels: square ones with gables at the two northern corners, a stump in the west.
-    for(const [x,z,h] of [[40.2,-74.2,25.4],[29,-71,25],[31.8,-61.4,20.6]]){const f=frame(x,z,166);k.solid(rect(f,3.4,3.4),h-5.2,h-4.6,{out:-.2});wall(rect(f,3.6,3.6),h-.8,{rag:.5,step:.8,foot:h-4.6,inner:[rect(f,2.5,2.5)],windows:[[...at(f,0,1.8),h-3,.6,.9],[...at(f,0,-1.8),h-3,.6,.9],[...at(f,1.8,0),h-3,.5,.8]]})}
-    k.corbels(r,20,{out:.35,every:.8,high:.6,wide:.3,from:0,to:22});u({ink:'#8d8676',kind:PAVING},()=>{k.solid(inn,6,6.6);k.solid([[38,-71.6],[31.6,-69.8],[32.6,-66.6],[39,-68.4]],11,11.4)})
+    side(nw,sw,.1,.8,21.2,21,[[.36,17,.9,1.9],[.5,12.4,.85,2.7,'round'],[.52,8.4,1.1,2.4,'round']]);side(nw,sw,.8,1,23.4,22.6,[[.9,17,.4,1.1]])
+    side(ne,se,.1,.6,21.2,20.4,[[.44,16.8,.8,1.2],[.36,8.6,.8,1.2],[.3,13,1,2]]);side(ne,se,.6,.8,20,19,[[.7,13,1.1,2.1]]);side(ne,se,.8,.92,18.4,17.6);side(ne,se,.92,1,13,11)
+    // The south side fell in 1715: a steep broken edge below the western corner, then the low rest of the wall.
+    for(const [t0,t1,h0,h1] of [[.02,.07,18.4,17],[.07,.12,15.8,14.6],[.12,.18,13.4,12.2],[.18,.26,11,10.2],[.26,.4,9.4,8.6],[.4,.64,8,8.4],[.64,.84,9.2,9.8],[.84,.98,10.4,10.8]])side(sw,se,t0,t1,h0,h1)
+    // Broken square turrets on the corners, flush with the walls but for a row of corbels.
+    for(const [x,z,h] of [[39.4,-73,25],[29.9,-70.2,24.6]]){const f=frame(x,z,166);wall(rect(f,3.4,3.4),h-.8,{rag:.6,step:.8,foot:20.2,inner:[rect(f,2.5,2.5)],windows:[[...at(f,0,1.75),21.4,.6,.9],[...at(f,0,-1.75),21.4,.6,.9]]})}
+    k.corbels(r,20,{out:.35,every:.8,high:.6,wide:.3,from:0,to:22});u({ink:'#8d8676',kind:PAVING},()=>{k.solid(inn,6,6.6);k.solid([[38,-71.6],[31.6,-69.8],[33.2,-64],[39.6,-65.8]],10.4,10.8)})
+    // The platform for visitors with its white railing, and the wooden steps to the door in the west.
+    u({ink:'#e8e6df',kind:WOOD},()=>{const a=[33.3,-63.7],b=[39.7,-65.5];for(let i=0;i<=16;i++){const x=a[0]+(b[0]-a[0])*i/16,z=a[1]+(b[1]-a[1])*i/16;k.beam([x,10.8,z],[x,i%4?11.9:12.2,z],i%4?.07:.14)}k.beam([a[0],11.9,a[1]],[b[0],11.9,b[1]],.1)})
+    u({ink:'#6d4438',kind:WOOD},()=>{const f=frame(28,-65.6,255);k.solid(rect(f,3,2.6),8.1,8.35);for(const s of [-1.2,1.2]){k.beam([...at(f,-1.4,s)].flatMap((v,i)=>i?[9.4,v]:[v]),[...at(f,1.4,s)].flatMap((v,i)=>i?[9.4,v]:[v]),.1);for(const d of [-1.4,0,1.4]){const [x,z]=at(f,d,s);k.beam([x,ground(x,z)-.2,z],[x,9.4,z],.12)}}const c=at(f,1.5,0),d=at(f,4.6,0);k.stairs([...c,8.3],[...d,ground(...d)],1.6,{})})
   },red)
   part(['Curtain wall','Ringmauer'],['The wall follows the edge of the rock around both baileys. Much of it dates from the 13th and 14th centuries.','Die Mauer folgt dem Felsrand um beide Höfe. Vieles stammt aus dem 13. und 14. Jahrhundert.'],()=>{
     along([[29,-69,3.4],[19,-66,2.6],[12,-62,2],[1,-50,2.4],[-5,-37,3]])
     along([[-16,-27,3.4],[-24,-18,2.6],[-33,-9,2.8],[-37,-2,3.4],[-46,1,2.4],[-50,14,2],[-54,29,2.2],[-50,34,2],[-51,43,2.6],[-48,47,2.4],[-43,47,2],[-32,41,1.4],[-20,41,1.2],[-12,40,1.6],[-8,44,1.4],[0,36,1],[7,30,1.4],[6,22,1]],1.7)
-    along([[1,22,1],[-5,7,1.6],[-2,-1,2]],1.2)
+    along([[1,22,2],[-5,7,4.2],[-2,-1,4.6]],1.5,{windows:[[-4,9.6,ground(-4,9.6)+.1,1.1,2]]})
   })
   part(['Great hall and chambers','Große Halle und Kammern'],['Along the loch stood the hall, the great chamber and the kitchen, on vaulted cellars. The wall above the water is the oldest part that still stands high.','Am See lagen Halle, großes Gemach und Küche über gewölbten Kellern. Die Mauer über dem Wasser ist der älteste noch hoch stehende Teil.'],()=>{
     along([[41.4,-61.4,3.6],[39.4,-54,4.6]],1.9,{windows:[[40.4,-58,8,.8,1.3]]})
@@ -53,8 +57,9 @@ function build(k,ground){
   })
   part(['Gatehouse','Torhaus'],['Two round-fronted towers beside a vaulted passage. In 1692 the last garrison blew it up; great blocks still lie where they fell.','Zwei vorn gerundete Türme neben einer gewölbten Durchfahrt. 1692 sprengte die letzte Besatzung sie; große Brocken liegen noch, wo sie hinfielen.'],()=>{
     const f=frame(-9,-30,319),q=(a,b)=>at(f,a,b),tower=(s)=>[q(-5.4,s*7.4),q(1.4,s*7.4),q(3.8,s*6.6),q(5,s*4.8),q(4.2,s*2.6),q(2.6,s*1.6),q(-5.4,s*1.6)],room=s=>[q(-3.8,s*5.8),q(1.2,s*5.8),q(2.8,s*4.6),q(2,s*3.2),q(-3.8,s*3.2)]
-    wall(tower(1),[[...q(4,5),12.6],[...q(-5,2),14.4],[...q(-5,7),12],[...q(1,7),11.4]],{rag:.6,step:.9,inner:[room(1)],windows:[[...q(-1,7.4),9.6,.4,1.2,'slit'],[...q(5,4.8),9,.4,1.2,'slit'],[...q(-3,1.6),8.4,1,1.9,'round']]})
-    wall(tower(-1),[[...q(4,-5),11],[...q(-5,-2),14.8],[...q(-5,-7),13.4],[...q(1,-7),10.6]],{rag:.7,step:.9,inner:[room(-1)],windows:[[...q(-1,-7.4),9.4,.4,1.2,'slit'],[...q(5,-4.8),9,.4,1.2,'slit'],[...q(-3,-1.6),8.4,1,1.9,'round']]})
+    wall(tower(1),[[...q(4,5),12.6],[...q(-5,2),14.4],[...q(-5,7),13],[...q(1,7),11.4]],{rag:.6,step:.9,inner:[room(1)],windows:[[...q(-1,7.4),9.6,.4,1.2,'slit'],[...q(5,4.8),9,.4,1.2,'slit'],[...q(-3,1.6),8.4,1,1.9,'round']]})
+    wall(tower(-1),[[...q(4,-5),11],[...q(-5,-2),14.8],[...q(-5,-7),13.4],[...q(1,-7),10.6]],{rag:.7,step:.9,inner:[room(-1)],windows:[[...q(-1,-7.4),9.4,.4,1.2,'slit'],[...q(5,-4.8),9,.4,1.2,'slit'],[...q(-3,-1.6),8.4,1,1.9,'round'],[...q(-5.4,-4.2),8,1.3,2.2,'round'],[...q(-5.4,-4.8),11.4,1.2,1.5]]})
+    wall([q(-5.4,1.7),q(-5.4,-1.7),q(-1.2,-1.7),q(-1.2,1.7)],14.4,{rag:.5,step:.9,foot:12.2,windows:[[...q(-5.4,-.4),12.7,.6,1.1]]})
     // The vault of the passage, on its inner half.
     const n=8;for(let i=0;i<n;i++){const a=i/n*Math.PI,b=(i+1)/n*Math.PI,p=(t,r,d)=>[...q(d,-Math.cos(t)*r)],y=(t,r)=>10.6+Math.sin(t)*r;k.sweep([-5.4,-.6].map(d=>[[a,1.62],[b,1.62],[b,2.3],[a,2.3]].map(([t,r])=>{const [x,z]=p(t,r,d);return [x,y(t,r),z]})))}
     for(const [a,b,l,w,h] of [[9,4,3.4,2.4,2.8],[10.4,-3,2.4,2,1.8],[8,8.4,2,1.6,1.4]]){const [x,z]=q(a,b);crag(x,z,l,w,30*a,ground(x,z)-1,ground(x,z)+h,{lean:.35,tip:.5,n:7})}
@@ -84,7 +89,7 @@ export const castle={
     ['The MacDonalds, Lords of the Isles, raided it again and again, last in 1545. In 1509 the Grants had received it and rebuilt the tower. The last garrison left in 1692 and blew up the gatehouse, so that no Jacobite could use the castle.','Die MacDonalds, Herren der Inseln, überfielen sie immer wieder, zuletzt 1545. 1509 hatten die Grants sie erhalten und bauten den Turm neu. Die letzte Besatzung zog 1692 ab und sprengte das Torhaus, damit kein Jakobit die Burg nutzen konnte.']
   ],
   themes:[['b',['Britain and Scotland','Britannien und Schottland']]],
-  about:['The outlines of tower, gatehouse and walls, the shore and the paths come from OpenStreetMap. No open height survey covers this place: heights are estimates after descriptions and the ground inside the walls is modelled by hand. The exact line of the broken tops is invented.','Die Umrisse von Turm, Torhaus und Mauern, das Ufer und die Wege stammen aus OpenStreetMap. Eine offene Höhenvermessung gibt es für diesen Ort nicht: Höhen sind nach Beschreibungen geschätzt, das Gelände in den Mauern ist von Hand geformt. Der genaue Verlauf der Bruchkanten ist erfunden.'],
+  about:['The outlines of tower, gatehouse and walls, the shore and the paths come from OpenStreetMap. No open height survey covers this place: heights are estimated and the ground inside the walls is modelled by hand. The west side of the Grant Tower with its fallen southern wall and the inner side of the gatehouse follow photographs; elsewhere the line of the broken tops is invented.','Die Umrisse von Turm, Torhaus und Mauern, das Ufer und die Wege stammen aus OpenStreetMap. Eine offene Höhenvermessung gibt es für diesen Ort nicht: Höhen sind geschätzt, das Gelände in den Mauern ist von Hand geformt. Die Westseite des Grant-Turms mit seiner eingestürzten Südwand und die Innenseite des Torhauses folgen Fotografien; sonst ist der Verlauf der Bruchkanten erfunden.'],
   sources:[['Historic Environment Scotland, SM90309','https://portal.historicenvironment.scot/designation/SM90309'],['Historic Environment Scotland, history of the castle','https://www.historicenvironment.scot/visit-a-place/places/urquhart-castle/history/'],['OpenStreetMap and Overture Maps, ODbL','https://www.openstreetmap.org/copyright']],
   land,build
 }

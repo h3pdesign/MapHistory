@@ -2,6 +2,7 @@
 // Length, beam, guns and their order are published ones, see data/navies/british-classes.txt; houses, bridges, masts, funnels and heights are set by hand after descriptions, so they are estimates.
 // Only the stand and the build of the register load this file.
 import {classOf,enrol} from '../steelShip.js'
+import {boats,craft,submarines} from './britishBoats.js'
 import {carrier,withTower} from '../steelTowers.js'
 const at=(base,more)=>({...base,...more})
 const sides=(list,z,h,type)=>list.flatMap(f=>[[f,z,h,90,type],[f,-z,h,-90,type]])
@@ -192,7 +193,12 @@ const abdiel41=cruise({L:127.4,B:12.2,clipper:4,rise:[2,.3],deck:[[0,7]],guns:[[
 const adventure27=cruise({L:164.6,B:17.9,clipper:3,rise:[1.8,.3],deck:[[0,8.8]],guns:[[.15,0,9.4,0,'s47'],[.64,0,12.4,180,'s47'],[.72,0,12,180,'s47'],[.85,0,9.4,180,'s47'],...sides([.42],6.6,12,'pom')],funnels:[[.365,4.4,3.6,22],[.47,5.4,3.6,22],[.55,2.8,2.8,22]],masts:[[.315,40,'t',0],[.6,36,'p',0]],houses:[[.2,.3,8,8.8,2.8],[.33,.6,7.6,8.8,2.8],[.62,.78,7,8.8,2.8]],boats:[.4,.53,12]},{at:.262,foot:11.6,l:9.4,w:8.4,n:3,h:2.5,arm:1.9,hacs:0})
 const cruisers={cressy01,pelorus97,astraea94,highflyer99,arrogant,vindictive18,scout11:scout,boadicea09,pathfinder05,caledon17:cclass,ceres17:ceres,carlisle40,danae18,emerald26,enterprise26,hawkins19,kent28:kent,berwick38:county36,devonshire29:county29,london41,york30,leander33,perth36,arethusa35,southampton37,edinburgh39,fiji40,uganda43,dido40,scylla42,bellona43,abdiel41,adventure27}
 
-const british={...cruisers,duncan03,formidable01,edward05,nelson08,courageous17,furious17,courageous30,furious39,erebus16,abercrombie15,roberts41,warspite37,elizabeth41,vanguard46,argus18,hermes24,eagle24,formidable40,indomitable41,implacable44,colossus44,unicorn43,attacker42,avenger42,activity42,nairana43,audacity41,arkroyal14,benmychree15,campania15}
+const javelin39=at(classOf('piorun40'),{L:108.7,B:10.9}),laforey41=at(javelin39,{L:110.5,B:11.2})
+// Liners of the Second World War with old 6 inch guns on their decks
+const rawalpindi39=at(classOf('otranto'),{L:166.9,B:21.7,paint:{grey:[.16,.17,.175],hull:[.05,.053,.056],deck:[.27,.2,.125]},funnels:[[.45,5,4.4,28],[.57,5,4.4,28]],battery:[],single:[...[[.1,12,0],[.2,9.4,0],[.8,9.4,180],[.9,11.6,180]].map(p=>[...p,'s6'])]})
+const jervisbay39=at(rawalpindi39,{L:161.7,B:20.8,funnels:[[.48,5.4,4.8,29]],houses:[[.29,.7,16,8.8,2.7],[.3,.68,14,11.5,2.7],[.31,.42,11,14.2,2.6]],bridge:[.33,16.8,1],boats:[.4,.64,14.6]})
+const boatClasses={...Object.fromEntries(Object.entries(boats).map(([name,[c]])=>[name,c])),...submarines,...craft,rawalpindi39,jervisbay39,javelin39,laforey41}
+const british={...cruisers,...boatClasses,duncan03,formidable01,edward05,nelson08,courageous17,furious17,courageous30,furious39,erebus16,abercrombie15,roberts41,warspite37,elizabeth41,vanguard46,argus18,hermes24,eagle24,formidable40,indomitable41,implacable44,colossus44,unicorn43,attacker42,avenger42,activity42,nairana43,audacity41,arkroyal14,benmychree15,campania15}
 // Length, breadth and height of the turret, barrels, how far they reach, their radius, how far it trains
 enrol(british,{b18:[13.4,11,3.6,1,15,.66,140],b43:[3.4,3.6,1.9,3,3.8,.12,130],s55:[2.6,2.8,2.1,1,5.4,.16,120],s47:[2.2,2.6,2,1,4.2,.13,130],pom:[3,3.2,1.9,4,1.9,.075,120],bof:[3.2,3.4,2,4,2.2,.065,130],bo2:[1.8,2,1.5,2,2,.055,130],how:[3.4,3.6,2.4,1,3,.4,120]},
   ['courageous30','furious39','roberts41','warspite37','elizabeth41','vanguard46','hermes24','eagle24','formidable40','indomitable41','implacable44','colossus44','unicorn43','attacker42','avenger42','activity42','nairana43','audacity41','caledon17','ceres17','carlisle40','danae18','emerald26','enterprise26','hawkins19','kent28','berwick38','devonshire29','london41','york30','leander33','perth36','arethusa35','southampton37','edinburgh39','fiji40','uganda43','dido40','scylla42','bellona43','abdiel41','adventure27'])

@@ -8,7 +8,7 @@ import {sceneFleet} from '../src/seaScenes.js'
 
 const src=fileURLToPath(new URL('../src/',import.meta.url))
 // What the website keeps to itself in these files.
-const inner={'shipModel.js':'export {classes,row,pitch}','seaLight.js':'export {hours}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders,AFT} from './shipStage.js'
+const inner={'shipModel.js':'export {classes,row,pitch}','shipStage.js':'export const standShaders={stand:[vertexShader,fragmentShader],resin:[seaVertex,seaFragment]}','seaView.js':`export {standShaders,AFT} from './shipStage.js'
 export {T,seaMaterial,skyMaterial,seaMesh,wakes,rainfall,lanterns,seaLight,shipYard,pointsOf,seaSmoke,seaLand,shoalsOf}
 export {classes,modelOf,lookOf,formOf,ownKind,row,pitch} from './shipModel.js'
 export {hours,waves} from './seaLight.js'
@@ -79,10 +79,10 @@ const lightFields=[['float4x4','projectionMatrix'],['float4x4','viewMatrix'],['f
   ['float4','uWave',6],['float4','uMarksAt'],['float4','uShoalAt'],['float4','uHull'],['float4','uShot'],['float2','uWind'],...['uTime','uCloud','uHaze','uSwell','uFlash','uShadowOn','uRain','uScale','uSpan','uExposure'].map(n=>['float',n])]
 const kitFields=[['float3','uPivot',5],['float','uPorts',5],['float','uLength'],['float','uWaist'],['float','uUpper'],['float','uTop'],['float','uPitch']]
 const textures={uNoise:['texture2d<float>',0,'tiled'],uShadow:['depth2d<float>',1,'nearby'],uMarks:['texture2d<float>',2,'edged'],uShoal:['texture2d<float>',3,'edged'],uSheet:['texture2d<float>',4,'edged'],uSide:['texture2d<float>',5,'edged'],uCloth:['texture2d<float>',6,'edged']}
-const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
-const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
-const once=a=>a.filter((v,i)=>a.findIndex(w=>w.name===v.name)===i)
-const struct=(name,fields)=>`struct ${name} {${fields.map(([t,n,k])=>`${t} ${n}${k?`[${k}]`:''};`).join(' ')}};\n`
+export const types={float:'float',vec2:'float2',vec3:'float3',vec4:'float4',int:'int',mat4:'float4x4'}
+export const list=(source,word)=>[...source.matchAll(new RegExp('(flat )?'+word+' (\\w+) ([^;]+);','g'))].flatMap(([,flat,type,names])=>names.split(',').map(n=>({flat:!!flat,type:types[type],name:n.trim()})))
+export const once=a=>a.filter((v,i)=>a.findIndex(w=>w.name===v.name)===i)
+export const struct=(name,fields)=>`struct ${name} {${fields.map(([t,n,k])=>`${t} ${n}${k?`[${k}]`:''};`).join(' ')}};\n`
 function body(source,ship){
   let s=source.replace(/(flat )?(varying|attribute|uniform) [^;]+;(\s*\/\/[^\n]*)?/g,'').replace(/precision \w+ \w+;/g,'').replace(/\bmodelMatrix\*/g,'')
     .replace(/#include <tonemapping_fragment>/g,'gl_FragColor.rgb=filmic(gl_FragColor.rgb*uExposure);').replace(/#include <colorspace_fragment>/g,'gl_FragColor.rgb=display(gl_FragColor.rgb);')
@@ -158,15 +158,8 @@ const ground={vertexShader:'attribute vec3 position;varying vec2 vUv2;void main(
   fragmentShader:'varying vec2 vUv2;void main(){vec2 p=(vUv2-vec2(.5,.7))/vec2(1.2,.9);gl_FragColor=vec4(mix(vec3(.973,.98,.976),vec3(.875,.91,.91),clamp(length(p),0.,1.)),1.);}'}
 // The light functions that a vertex shader never calls would need textures there.
 const vertexOnly=s=>s
-const head=`// Made by scripts/tv-sea.mjs from the sea shaders in src. Change those, not this file.
-#include <metal_stdlib>
-using namespace metal;
-namespace sea {
-constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
-constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
-constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
-${struct('Light',lightFields)}${struct('Kit',kitFields)}
-static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
+/** What the shaders of the website call and Metal does not have. */
+export const helpers=`static float3x3 turnOf(float4x4 m) {return float3x3(m[0].xyz,m[1].xyz,m[2].xyz);}
 static float glmod(float a,float b) {return a-b*floor(a/b);}
 static float3 glmod(float3 a,float3 b) {return a-b*floor(a/b);}
 template<typename T> static T greaterThanOf(T a,T b) {return T(a>b);}
@@ -184,6 +177,15 @@ static float3 filmic(float3 c) {
     return saturate(back*c);
 }
 `
+const head=`// Made by scripts/tv-sea.mjs from the sea shaders in src. Change those, not this file.
+#include <metal_stdlib>
+using namespace metal;
+namespace sea {
+constexpr sampler tiled(filter::linear,mip_filter::linear,address::repeat);
+constexpr sampler edged(filter::linear,mip_filter::linear,address::clamp_to_edge);
+constexpr sampler nearby(filter::nearest,address::clamp_to_edge);
+${struct('Light',lightFields)}${struct('Kit',kitFields)}
+${helpers}`
 
 /** out is the folder of the packed files, shaders the file for the Metal code. Either can be left out. */
 export async function packSea(out,battles,shaders,models={},measured={}){
@@ -421,7 +423,8 @@ function standOf(M,spec,flagName,single){
   if(spec.model==='liner')return {name:spec.name,size:spec.size,form:Object.fromEntries(Object.entries(spec.form).map(([name,value])=>[name,String(value)]))}
   const ship=single?{kind:single.kind}:{kind:spec.kind,hull:spec.hull},steel=M.isSteel(spec.kind),oared=M.isOared(spec.kind),p=steel?M.steelPoints(spec.kind):M.pointsOf(M.formOf(ship)),look=M.lookOf[spec.look]??0,flags=[]
   const three=v=>[v[0],v[1],v[2]||0],size=steel?p.flag:p.length*.1
-  if(spec.flag){
+  // The flag 'own' is not on the sheet but painted into the model, as src/shipStage.js does it.
+  if(spec.flag&&spec.flag!=='own'){
     const flown=name=>M.streaming(flagName(name),...M.AFT),cell=flown(spec.flag)
     flags.push([...three(p.oars?p.tower||p.ensign:p.ensign),p.oars&&!p.sails?3:size,cell,1])
     if(p.oars&&p.masts[1])flags.push([p.masts[1][0],p.masts[1][1]+.4,0,2,cell,2])

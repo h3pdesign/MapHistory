@@ -1,8 +1,8 @@
 import {createElement,ArrowLeft,ArrowRight,Box,FlaskConical,Play} from 'lucide'
 import {language} from './i18n.js'
-import {fields} from './scienceData.js'
+import {fields,halls,within} from './scienceData.js'
 import {labs,labsIn} from './scienceLabs.js'
-import {formula} from './formula.js'
+import {formula,raised} from './formula.js'
 import {hall} from './museum.js'
 import {benches} from './workshop/list.js'
 
@@ -16,15 +16,15 @@ const make=(tag,name='',...parts)=>{
   return el
 }
 const button=(name,action,...parts)=>Object.assign(make('button',name,...parts),{type:'button',onclick:action})
-export const numberOf=field=>fields.indexOf(field)+1
+export const numberOf=field=>halls.indexOf(field)+1
 const tries=count=>count===1?t('1 experiment','1 Experiment'):t(`${count} experiments`,`${count} Experimente`)
-const stillOf=({id})=>Object.assign(make('img'),{src:`./science/labs/${id}.webp`,alt:'',loading:'lazy',decoding:'async',width:480,height:270})
+const stillOf=({id})=>Object.assign(make('img'),{src:`./science/labs/${id}.webp`,alt:'',loading:'lazy',decoding:'async',width:720,height:405})
 
 /** The plan: a door for each hall. */
 export function doors(rows,paint,enter){
-  return make('section','sciPlan',make('h2','',t('Nine halls','Neun Säle')),make('p','',t('Each field has a hall with experiments, measurements and its whole collection.','Jedes Gebiet hat einen Saal mit Experimenten, Messungen und seiner ganzen Sammlung.')),
-    make('div','',fields.map(field=>paint(button('sciDoor',()=>enter(field.id),createElement(field.icon),make('span','sciNo',numberOf(field)),
-      make('strong','',of(field.name)),make('small','',tries(labsIn(field.id).length)+' · '+t(`${rows.filter(row=>row[2]===field.id).length} entries`,`${rows.filter(row=>row[2]===field.id).length} Einträge`))),field))))
+  return make('section','sciPlan',make('h2','',t('Ten halls','Zehn Säle')),make('p','',t('Each field has a hall with experiments, measurements and its whole collection. Atoms have a hall of their own.','Jedes Gebiet hat einen Saal mit Experimenten, Messungen und seiner ganzen Sammlung. Die Atome haben einen eigenen Saal.')),
+    make('div','',halls.map(field=>paint(button('sciDoor',()=>enter(field.id),createElement(field.icon),make('span','sciNo',numberOf(field)),
+      make('strong','',of(field.name)),make('small','',tries(labsIn(field.id).length)+' · '+t(`${rows.filter(row=>within(row,field.id)).length} entries`,`${rows.filter(row=>within(row,field.id)).length} Einträge`))),field))))
 }
 /** The way into the open lab: a card for each bench. */
 export function workshop(paint,enter){
@@ -76,7 +76,7 @@ export function table(rests){
   }
 }
 /** Then and now, as two numbers side by side. */
-const compared=value=>value&&make('dl','sciThen',make('div','',make('dt','',value[2]?t('Then','Damals'):t('Measured','Gemessen')),make('dd','',t(value[0],value[1]))),value[2]?make('div','',make('dt','',t('Today','Heute')),make('dd','',t(value[2],value[3]))):null)
+const compared=value=>value&&make('dl','sciThen',make('div','',make('dt','',value[2]?t('Then','Damals'):t('Measured','Gemessen')),make('dd','',raised(t(value[0],value[1])))),value[2]?make('div','',make('dt','',t('Today','Heute')),make('dd','',raised(t(value[2],value[3])))):null)
 const written=entry=>entry.formula&&make('figure','sciFormula',formula(entry.formula[0],language==='de'),entry.formula[1]?make('figcaption','',t(entry.formula[1],entry.formula[2])):null)
 /** Question, experiment and result of an entry. */
 export const foundOut=entry=>make('div','sciFound',make('h3','',t('How it was found out','Wie es herausgefunden wurde')),
@@ -89,7 +89,7 @@ const FIRST=6
  * Gives back the hall and the end of its experiment.
  */
 export function hallOf(field,{rows,measured,view,open,enter,rests,openLab}){
-  const at=fields.indexOf(field),own=labsIn(field.id),stand=table(rests),entries=rows.filter(row=>measured[row[0]+' '+row[1]])
+  const at=halls.indexOf(field),own=labsIn(field.id),stand=table(rests),entries=rows.filter(row=>measured[row[0]+' '+row[1]])
   const el=hall({number:at+1,title:of(field.name),dates:tries(own.length)+' · '+t(`${rows.length} entries`,`${rows.length} Einträge`),text:of(field.text),light:false})
   el.classList.add('sciHall')
   // Its wall comes from the colour of the field, as on the plan.
@@ -128,7 +128,7 @@ export function hallOf(field,{rows,measured,view,open,enter,rests,openLab}){
     },t(`Show all ${entries.length} boards`,`Alle ${entries.length} Tafeln zeigen`)))
   }
   const door=(next,name,icon,before)=>next&&button(name,()=>enter(next.id),before?createElement(icon):null,make('span','',make('small','',t('Hall ','Saal ')+numberOf(next)),of(next.name)),before?null:createElement(icon))
-  const ways=make('nav','sciNext',door(fields[at-1],'before',ArrowLeft,true),door(fields[at+1],'after',ArrowRight))
+  const ways=make('nav','sciNext',door(halls[at-1],'before',ArrowLeft,true),door(halls[at+1],'after',ArrowRight))
   ways.setAttribute('aria-label',t('Next halls','Nächste Säle'))
   return {el,ways,dispose:stand.clear}
 }
