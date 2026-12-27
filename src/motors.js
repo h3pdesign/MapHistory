@@ -43,6 +43,8 @@ const engines={
   sakae:['Nakajima Sakae','R14',27.9,2550,500,{air:1,out:'open'}],kinsei:['Mitsubishi Kinsei','R14',32.3,2450,500,{air:1,out:'open'}],rapier:['Napier Rapier','H16',8.8,3700,800,{air:1,out:'open'}],
   sabre:['Napier Sabre','H24',36.7,3700,600,{sleeve:1,out:'stub',blower:.05}],mercury:['Bristol Mercury','R9',24.9,2750,500,{air:1,out:'open'}],argus10:['Argus As 10 C','V8',12.7,2000,500,{air:1,out:'open'}],argus410:['Argus As 410','V12',12,3100,600,{air:1,out:'stub'}],gnome14m:['Gnome-Rhône 14 M','R14',19,3030,550,{air:1,out:'stub'}],gnome14n:['Gnome-Rhône 14N','R14',38.7,2400,500,{air:1,out:'open'}],
   db603:['Daimler-Benz DB 603','V12',44.5,2700,550,{out:'stub',blower:.04}],fafnir:['BMW Bramo 323 Fafnir','R9',26.8,2500,500,{air:1,out:'open'}],bmw301:['BMW 301 R','R9',26.8,2500,500,{air:1,out:'open'}],sh14:['Siemens Sh 14 A','R7',7.7,2200,500,{air:1,out:'open'}],
+  m62:['Shvetsov M-62','R9',29.9,2200,500,{air:1,out:'open'}],m100:['Klimov M-100','V12',36,2400,550,{out:'stub'}],m105:['Klimov M-105','V12',35.1,2700,600,{out:'stub',blower:.03}],am35:['Mikulin AM-35A','V12',46.7,2050,500,{out:'stub',blower:.04}],am38:['Mikulin AM-38F','V12',46.7,2350,500,{out:'stub',blower:.03}],
+  ash82:['Shvetsov ASh-82','R14',41.2,2500,500,{air:1,out:'stub',blower:.04}],m88:['Tumansky M-88','R14',38.7,2400,500,{air:1,out:'open'}],m11:['Shvetsov M-11','R5',8.6,1600,450,{air:1,out:'open'}],m17:['Mikulin M-17','V12',46.9,1700,400,{out:'open'}],m34:['Mikulin M-34','V12',46.7,1850,400,{out:'open'}],
   // Airships
   nl1:['Daimler N','I4',3,700,300,{out:'pipe'}],daimler4:['Daimler','I4',14,1100,350,{out:'pipe'}],maybachAz:['Maybach AZ','I6',20.5,1200,350,{out:'pipe'}],maybachCx:['Maybach C-X','I6',22.7,1300,350,{out:'pipe'}],maybachHs:['Maybach HSLu','I6',22.7,1400,350,{out:'pipe'}],maybachMb:['Maybach Mb IVa','I6',23.1,1400,350,{out:'pipe'}],
   vl1:['Maybach VL 1','V12',33.3,1400,350,{out:'pipe'}],vl2:['Maybach VL 2','V12',33.3,1600,350,{out:'pipe'}],db602:['Daimler-Benz DB 602','V16',88.5,1400,350,{diesel:1,out:'pipe'}],lycoming:['Lycoming IO-360','F4',5.9,2500,700,{air:1,out:'quiet'}],
@@ -141,7 +143,7 @@ export function motorOf(id){
   if(air&&planes[key]){
     const [e,n,blades,wide,gear,mg,fixed,name]=planes[key]
     if(!e)return {drive:'glide'}
-    if(e==='jet')return {drive:'jet',name:[name||'Junkers Jumo 004'],count:n,burn:/^Walter/.test(name)?'rocket':/^Argus/.test(name)?'pulse':'',arms:{burst:fixed}}
+    if(e==='jet')return {drive:'jet',name:[name||'Junkers Jumo 004'],count:n,burn:/^(Walter|Dushkin)/.test(name)?'rocket':/^Argus/.test(name)?'pulse':wide?'shaft':'',beat:wide&&gear*blades/60,arms:{burst:fixed}}
     return {drive:'motor',engines:[e].flat().map((id,i)=>engineOf(id,[n].flat()[i])),prop:{blades,wide,gear},arms:{mg,burst:fixed},at:'air'}
   }
 }
@@ -183,7 +185,7 @@ const plans={I:['in line','in Reihe'],V:['V','V'],R:['radial','Stern'],F:['flat'
 export function driveText(m,t,number){
   if(m.drive==='motor')return [...m.engines.map(e=>`${e.count>1?e.count+' × ':''}${t(e.name[0],e.name[1]||e.name[0])}, ${/[VH]/.test(e.form)?e.plan:t(`${e.cylinders} cylinder${e.cylinders>1?'s':''}${e.cylinders>1?' '+plans[e.form][0]:''}`,`${e.cylinders} Zylinder${e.cylinders>1?' '+plans[e.form][1]:''}`)}`+(e.diesel?', '+t('diesel','Diesel'):'')),m.electric||m.pods?t('electric drive','elektrischer Antrieb'):''].filter(Boolean).join(', ')+(m.at==='sea'?'':`, ${number(m.engines[0].litres)} ${t(m.engines[0].count>1?'litres each':'litres','Liter')}`)
   if(m.drive==='jet'&&m.geared)return `${m.name[0]}, ${t('gas turbine','Gasturbine')}`
-  if(m.drive==='jet')return `${m.count} × ${m.name[0]}, ${m.burn==='rocket'?t('rocket engine','Raketentriebwerk'):m.burn==='pulse'?t('pulse jet','Pulsstrahltriebwerk'):m.count>1?t('jet engines','Strahltriebwerke'):t('jet engine','Strahltriebwerk')}`
+  if(m.drive==='jet')return `${m.count} × ${m.name[0]}, ${m.burn==='rocket'?t('rocket engine','Raketentriebwerk'):m.burn==='pulse'?t('pulse jet','Pulsstrahltriebwerk'):m.burn==='shaft'?t(m.count>1?'gas turbines':'gas turbine',m.count>1?'Gasturbinen':'Gasturbine'):m.count>1?t('jet engines','Strahltriebwerke'):t('jet engine','Strahltriebwerk')}`
   if(m.drive==='steam')return t(...plants[m.plant])
   return m.drive==='oars'?t('Oars','Ruder'):m.drive==='sail'?t('Wind in sails and ropes','Wind in Segeln und Tauwerk'):m.drive==='glide'?t('Wind on cloth, no engine','Wind am Tuch, kein Motor'):m.deep?t('Electric motors under water','Elektromotoren unter Wasser'):t('Water along the hull','Wasser am Rumpf')
 }

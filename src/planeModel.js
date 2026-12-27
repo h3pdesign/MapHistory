@@ -290,6 +290,11 @@ export function sign(c,kind,x,y,r,upright,s){
     const bar=(e,colour)=>{c.fillStyle=colour;c.fillRect(-r*2-e,-r*.25-e,r*4+2*e,r*.5+2*e)}
     bar(r*.12,'#1b2d52');c.beginPath();c.arc(0,0,r*1.12,0,7);c.fillStyle='#1b2d52';c.fill();bar(0,'#e9e8e2');c.beginPath();c.arc(0,0,r,0,7);c.fillStyle='#1b2d52';c.fill()
     c.beginPath();for(let i=0;i<10;i++){const q=i/10*2*Math.PI-Math.PI/2,k=i%2?r*.382:r;c.lineTo(Math.cos(q)*k,Math.sin(q)*k)}c.fillStyle='#e9e8e2';c.fill();c.restore()
+  }else if(kind==='red'||kind==='redRim'){
+    // The Soviet star, since 1943 with a white and a red rim
+    c.save();c.translate(x,y);if(!upright)c.rotate(-Math.PI/2)
+    for(const [k,colour] of kind==='red'?[[1,'#b3231c']]:[[1,'#b3231c'],[.9,'#e9e6dc'],[.72,'#b3231c']]){c.beginPath();for(let i=0;i<10;i++){const q=i/5*Math.PI-Math.PI/2,l=(i%2?.382:1)*r*k;c.lineTo(Math.cos(q)*l,Math.sin(q)*l)}c.closePath();c.fillStyle=colour;c.fill()}
+    c.restore()
   }else if(kind==='cross'){
     const cross=(a,b,colour)=>{c.fillStyle=colour;c.fillRect(x-a,y-b,2*a,2*b);c.fillRect(x-b,y-a,2*b,2*a)}
     cross(r,r*.36,'#ece9e0');cross(r,r*.25,'#1a1a1a')
