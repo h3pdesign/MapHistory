@@ -7,7 +7,7 @@
   python3 scripts/moon.py sharp [ids]         sharp ground around the landers without people, loaded from the archive; needs rasterio, scipy, pillow
   python3 scripts/moon.py clouds              the clouds of the Earth from NOAA; needs rasterio, scipy and pillow
   python3 scripts/moon.py earth               the picture of the Earth from public/earth; needs numpy and pillow
-  python3 scripts/moon.py lights              the towns by night from ESA WorldCover; needs rasterio and pillow
+  python3 scripts/moon.py lights <file>       the towns by night from measured brightness (file: see lights()); needs rasterio and pillow
                                               (the ground around the launch sites: scripts/launchground.py)
   python3 scripts/moon.py photos              the photographs from images.nasa.gov
 """
@@ -375,20 +375,16 @@ def clouds():
     Image.fromarray((255*v).astype('uint8')).save(OUT/'clouds.webp',quality=46,method=6)
 
 def lights():
-    """Where towns shine by night: the share of built-up land from ESA WorldCover 2021, not a measured brightness."""
+    """Where towns shine by night: brightness measured by the VIIRS instruments in 2022, 500 m a point, https://doi.org/10.5281/zenodo.17294744"""
     import numpy as np,rasterio
-    from concurrent.futures import ThreadPoolExecutor
     from PIL import Image
     from rasterio.enums import Resampling
-    whole=np.zeros((2880,5760),'float32') # sixteen points a degree
-    def one(t):
-        lon,lat=t; name=f"{'N' if lat>=0 else 'S'}{abs(lat):02d}{'E' if lon>=0 else 'W'}{abs(lon):03d}"
-        try:
-            with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MAX_RETRY=4),rasterio.open(f'/vsicurl/https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_{name}_Map.tif') as f: v=f.read(1,out_shape=(576,576),resampling=Resampling.nearest)==50
-        except rasterio.errors.RasterioIOError: return
-        y,x=(90-lat-3)*16,(lon+180)*16; whole[y:y+48,x:x+48]=v.reshape(48,12,48,12).mean((1,3))
-    with ThreadPoolExecutor(48) as pool: list(pool.map(one,[(lon,lat) for lon in range(-180,180,3) for lat in range(-57,72,3)]))
-    v=np.asarray(Image.fromarray(whole).resize((4096,2048),Image.BOX)); v=np.clip(v*1.5,0,1)**.62
+    from rasterio.transform import from_bounds
+    from rasterio.vrt import WarpedVRT
+    with rasterio.open(sys.argv[2]) as f,WarpedVRT(f,crs='EPSG:4326',transform=from_bounds(-180,-90,180,90,4096,2048),width=4096,height=2048,resampling=Resampling.average) as whole:
+        v=whole.read(1,masked=True).filled(0) # nanowatts per square centimetre and steradian
+    # Villages and the hearts of great cities lie a hundredfold apart; the eye sees steps, not sums.
+    v=np.clip(np.log1p(np.clip(v-.4,0,None)/2)/np.log1p(80/2),0,1)**1.15
     Image.fromarray((255*v).astype('uint8')).save(OUT/'lights.webp',quality=50,method=6)
 
 def photos(missions):

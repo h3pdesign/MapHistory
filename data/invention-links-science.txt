@@ -108,3 +108,13 @@
 1897|Thomson discovers the electron|1927|Electrons behave like waves|The father found the particle, the son its wave.|Der Vater fand das Teilchen, der Sohn seine Welle.
 1913|Bohr’s model of the atom|1922|Stern and Gerlach split a beam of silver|The two lines seemed to prove Bohr right, by a lucky coincidence.|Die zwei Linien schienen Bohr recht zu geben, durch einen glücklichen Zufall.
 1926|Schrödinger publishes his wave equation|1927|Electrons behave like waves|A year after the equation the waves were seen.|Ein Jahr nach der Gleichung sah man die Wellen.
+1259|Observatory of Maragha|1279|Guo Shoujing builds an observatory for Kublai Khan|The brothers Hülegü and Kublai both paid for an observatory.|Die Brüder Hülegü und Kublai bezahlten beide eine Sternwarte.
+900|Al-Battani observes the sky|1080|Al-Zarqali and the tables of Toledo|The tables of Toledo use his values.|Die Tafeln von Toledo nutzen seine Werte.
+1428|Ulugh Beg’s observatory|1577|Taqi al-Din’s observatory in Istanbul|Taqi al-Din corrected Ulugh Beg’s tables.|Taqi ad-Din verbesserte Ulugh Begs Tafeln.
+1576|Tycho Brahe builds Uraniborg|1577|Taqi al-Din’s observatory in Istanbul|Two great observatories with similar instruments, a year apart.|Zwei große Sternwarten mit ähnlichen Instrumenten, ein Jahr auseinander.
+1639|Horrocks sees Venus cross the Sun|1769|The transit of Venus is observed on Tahiti|The first and the most famous journey of Venus across the Sun.|Der erste gesehene und der berühmteste Durchgang der Venus.
+1428|Ulugh Beg’s observatory|1734|Jai Singh’s observatory in Jaipur|Jai Singh began with Ulugh Beg’s tables.|Jai Singh begann mit Ulugh Begs Tafeln.
+1668|Reflecting telescope|1789|Herschel’s telescope of forty feet|Newton’s mirror was a few centimetres wide, Herschel’s 1.2 metres.|Newtons Spiegel war wenige Zentimeter breit, Herschels 1,2 Meter.
+1781|Messier lists what is not a comet|1845|Lord Rosse sees a spiral of stars|The spiral was number 51 of his list.|Die Spirale war Nummer 51 seiner Liste.
+1845|Lord Rosse sees a spiral of stars|1924|Hubble finds galaxies beyond our own|Eighty years later it was clear what such spirals are.|Achtzig Jahre später war klar, was solche Spiralen sind.
+1917|The Hooker Telescope sees its first star|1924|Hubble finds galaxies beyond our own|Hubble used this telescope.|Hubble nutzte dieses Fernrohr.

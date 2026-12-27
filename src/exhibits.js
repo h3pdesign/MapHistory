@@ -48,6 +48,8 @@ export const exhibits={
   "1879 Edison's light bulb":used('bulb'),
   '1590 Compound microscope':used('microscope'),
   '1608 Telescope patent application in the Netherlands':used('telescope'),
+  '1668 Reflecting telescope':used('reflector'),
+  '1428 Ulugh Beg’s observatory':used('fakhri'),
   '1745 Leyden jar':used('jar'),
   '1783 Montgolfier balloon flights':used('balloon'),
   "1804 Jacquard's punched-card loom":used('jacquard'),
