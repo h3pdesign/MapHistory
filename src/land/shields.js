@@ -1,3 +1,5 @@
+import {named} from '../partMarks.js'
+shield=named('handshield',shield)
 // Shields of the soldiers with their boss, rim, grip and painted signs. The face looks along x; sizes in metres.
 const bronze=['#b98a43','metal'],brass=['#d0a545','metal'],steel=['#aeb4b8','metal'],hide=['#6d4526','leather'],black=['#17181a','paint'],wood=['#7a5a36','wood']
 const TAU=Math.PI*2

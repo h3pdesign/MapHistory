@@ -2,6 +2,7 @@ import * as T from 'three'
 import {modelKit,mix,smooth,tint,PAINT,SIDE,DECK,CLOTH,WOOD,METAL,REED} from './modelKit.js'
 import {lineAt} from './resolution/plan.js'
 import * as plan from './shipyard/victory/plan.js'
+import {named,start} from './partMarks.js'
 
 // HMS Victory as she fought at Trafalgar in 1805, for the ships register. Hull, decks, ports, masts and yards stand where
 // src/shipyard/victory/plan.js measured them on the plans in Greenwich. All places here are in feet as there: x forward from the
@@ -151,6 +152,7 @@ function build(kit){
     const p=skin(a,railAt(a),side,.36),q=skin(b,railAt(b),side,.36),w=v=>[v[0],v[1],v[2]-side*1.25];face([p,q,w(q),w(p)],null,[0,1,0]);face([w(p),w(q),[...w(q)].map((v,k)=>k===1?v-.5:v),[...w(p)].map((v,k)=>k===1?v-.5:v)],null,[0,0,-side])}})
 
   /* ---- guns, ports and lids ---- */
+  cannon=named('cannon',cannon)
   function cannon(b,x,y,z,side,{carriage}={}){
     const home=[(x-MIDDLE)*FOOT,(y-WATER)*FOOT,z*FOOT],first=kit.index.length,r=b.r,l=b.long,at=(d,up=0)=>[x,y+up+d*.02,z+side*(d-l*.52)]
     paint(iron,()=>{
@@ -169,6 +171,7 @@ function build(kit){
     recoils.push([first,kit.index.length,home])
   }
   const EMPTY=battery[1].ports.at(-1) // Beatty's time knew 28 guns here for 30 ports; which stood empty is not recorded.
+  start('gunport')
   for(const [i,b] of battery.entries())for(const x0 of b.ports)for(const side of [1,-1]){
     const x1=x0+b.w,x=(x0+x1)/2,y0=low(b,x),y1=high(b,x),corner=(q,y,out)=>skin(q,y,side,out),shut=x0===EMPTY
     if(x1>beak&&i>2)continue
@@ -185,9 +188,11 @@ function build(kit){
     const wall=half(x,(y0+y1)/2),open=i===3||i===2&&x>81&&x<140
     cannon(b,x,(y0+y1)/2-.1,side*(wall-(i===3?.6:.2)),side,{carriage:open})
   }
+  start('hull')
   const bow={deck:forecastle,sill:1.6,h:2,long:8.5,r:.72,cal:.117},smasher={...bow,long:5.2,r:1.05,cal:.2,short:true}
   for(const side of [1,-1])for(const [b,x] of [[smasher,151.8],[bow,162.4]])cannon(b,x,lineAt(forecastle,x)+2.5,side*(half(x,49)-.2),side,{carriage:true})
 
+  start('stern')
   /* ---- stern, galleries and head ---- */
   const wide=y=>lineAt([[30,17.8],[35,18],[36.4,17.6],[42.4,16.4],[49.4,14.9],[55.2,13.5],[61,12.6]],y),sternWide=y=>mix(half(sternX(y),y),Math.max(half(sternX(y),y),wide(y)),smooth(31,35,y))
   const crown=k=>mix(56.2,61,Math.cos(Math.min(1,Math.abs(k))**2.2*1.45)),bulge=y=>1.7*smooth(31,36,y)
@@ -228,10 +233,12 @@ function build(kit){
     for(const [i,[a,b]] of tiers.entries())windows(W,.1,.97,a+.35,b-.2,i===2?4:5,[0,0,side])
     paint(gold,()=>{for(const y of [35.2,33.6,56.2])bar(range(13,i=>W(i/12,y,.1)),.13,5);const p=W(.55,31,.4);ball(p[0],p[1],p[2],1,.6,.5,8);ball(p[0],p[1]-.7,p[2],.45,.5,.35,8)})
   }
+  start('rudder')
   // Rudder, its irons and the sternpost
   const helm=[[14.5,-3.9,2.7],[17,-3.9,2.4],[21,-3.8,1.8],[26,-3.2,.2],[29.6,-2.9,-.6],[33,-2.6,-.8]]
   paint(black,()=>{for(const s of [1,-1])for(let i=0;i<helm.length-1;i++){const [y,a,b]=helm[i],[q,d,e]=helm[i+1];face([[a,y,s*.55],[b,y,s*.6],[e,q,s*.6],[d,q,s*.55]],null,[0,0,s])}for(let i=0;i<helm.length-1;i++){const [y,a]=helm[i],[q,d]=helm[i+1];face([[a,y,-.55],[a,y,.55],[d,q,.55],[d,q,-.55]],null,[-1,0,0])}})
   paint(iron,()=>{for(const y of [19.6,25])for(const s of [1,-1])box(1,y,s*.75,6,.5,.18)})
+  start('figurehead')
   // The knee of the head, its cheeks, rails and gratings
   const lower=[[181.6,15.2],[187.7,17.7],[192.3,23.3],[197,26.5],[203.3,33],[205.1,37.7],[205.8,41.6],[205.6,45.8]],upper=[[185.6,38.6],[186.6,38.6],[190,37.6],[194,37.6],[198,39],[201.5,41.6],[204,44.6],[205,46.6]]
   const along=(list,k)=>{const q=k*(list.length-1),i=Math.min(list.length-2,Math.floor(q));return between(list[i],list[i+1],q-i)},thick=k=>mix(.95,.5,k)
@@ -281,6 +288,7 @@ function build(kit){
   })
   paint('#a8252a',()=>ball(F[0]+.3,51.75,0,.78,.75,.78,8))
   figure(F[0]-.7,46.1,2,{h:5,coat:'#27467f',legs:'#e7dfca',hat:'#1b1a19',dir:1});figure(F[0]-.7,46.1,-2,{h:5,coat:'#a52a25',legs:'#e7dfca',hat:'#1b1a19',belt:'#efe9da',dir:1})
+  start('lantern')
   // Lanterns over the taffrail
   for(const [z,k] of [[-6.4,.85],[0,1.1],[6.4,.85]]){const p=S(z/12.6,59.4),x=p[0]-2.2*k,y=61.6
     paint(iron,()=>{bar([[p[0],58.6,z],[p[0]-1.8*k,59.6,z],[x,y,z]],.13,5)});paint(tint('#d7b46a'),()=>tube(x,z,.62*k,.62*k,y+.25,y+2.1*k,{n:6,taper:1.35}),METAL)
@@ -291,6 +299,7 @@ function build(kit){
     const n=Math.ceil((to-from)/step),y=x=>lineAt(l,x),w=x=>Math.max(.2,half(Math.min(beak-.05,Math.max(sternX(y(x))+.02,x)),y(x))-inset)
     using({kind:DECK,colour},()=>{for(let i=0;i<n;i++){const a=mix(from,to,i/n),b=mix(from,to,(i+1)/n);face([[a,y(a),w(a)],[b,y(b),w(b)],[b,y(b),-w(b)],[a,y(a),-w(a)]],null,[0,1,0])}})
   }
+  start('deck')
   for(const l of [gunDeck,middleDeck])deck(l,0,172,{colour:tint('#4a3a26',.5),step:8})
   deck(upperDeck,-7,beak-.1);deck(quarterDeck,-10,breaks[1]);deck(forecastle,breaks[2],beak-.1);deck(poop,-13.4,breaks[0])
   // Bulkheads and beams where the decks end; the great cabin lies behind the one below the poop.
@@ -313,8 +322,10 @@ function build(kit){
     if(oars)paint(pine,()=>{for(let i=0;i<oars;i++)spar([x-l*.36,y+d+.2,z+(i-oars/2)*.32],[x+l*.36,y+d+.25,z+(i-oars/2)*.32],.12,.09,5)})
   }
   boat(103,46.1,0,34,9.4,{oars:8});boat(100,46.1,8.4,28,6.6,{colour:'#2b3e63',oars:5});boat(105,46.1,-8.4,31,6.2,{colour:'#d8c28e',strakes:'#7a2a1c',oars:6})
+  start('spares')
   // Spare topmasts and yards beside the boats
   paint(pine,()=>{for(const s of [1,-1])for(const i of [0,1])spar([84,47-i*.2,s*(12.6-i*1.3)],[139,48.2-i*.2,s*(12.6-i*1.3)],.62,.45,8)})
+  start('hatch')
   function hatch(x0,x1,h,l,kind){
     const x=(x0+x1)/2,y=lineAt(l,x),L=x1-x0
     paint(oak,()=>{for(const s of [1,-1]){box(x,y,s*h,L+.8,.95,.5);box(x+s*L/2,y,0,.5,.95,h*2)}});paint(dark,()=>face([[x0,y+.12,-h],[x1,y+.12,-h],[x1,y+.12,h],[x0,y+.12,h]],null,[0,1,0]))
@@ -323,16 +334,19 @@ function build(kit){
   }
   hatch(87.2,97.6,4.6,upperDeck,'grate');hatch(99.4,105.4,4.4,upperDeck,'ladder');hatch(118.6,124.6,3.4,upperDeck,'ladder');hatch(127.4,132.8,3.6,upperDeck,'grate')
   hatch(62.2,67.6,3,quarterDeck,'ladder');hatch(51,56.4,2.4,quarterDeck,'grate');hatch(153.6,158,2.2,forecastle,'grate')
+  start('deck')
   // Skylight on the poop, chests of signal flags, wheel, binnacle, belfry, galley funnel and knights
   {const y=lineAt(poop,11);paint(oak,()=>{box(11,y,0,7.4,1.5,5);box(11,y+1.5,0,7.4,1.3,.3)});paint(glass,()=>{for(const s of [1,-1])for(let i=0;i<5;i++)face([[8+i*1.35,y+1.55,s*2.4],[9.1+i*1.35,y+1.55,s*2.4],[9.1+i*1.35,y+2.75,s*.25],[8+i*1.35,y+2.75,s*.25]],null,[0,1,s])},METAL)
     paint('#d8cdb0',()=>{for(const s of [1,-1])box(-9.5,lineAt(poop,-9),s*5.4,2.6,2.6,8)});paint(['#a8252a','#24478f','#d9a63c','#efe9da'][0],()=>{for(const s of [1,-1])for(let i=0;i<8;i++)paint(['#a8252a','#24478f','#d9a63c','#efe9da'][i%4],()=>box(-8.14,lineAt(poop,-9)+.5+(i%2)*1,s*(2.4+Math.floor(i/2)*1.7),.12,.75,1.2))})}
   {const y=lineAt(quarterDeck,33.6);paint(tint('#5e3a1f'),()=>{for(const d of [-.9,.9]){bar(range(25,i=>[33.6+d,y+3.3+2.1*Math.cos(i/12*Math.PI),2.1*Math.sin(i/12*Math.PI)]),.17,6);for(let i=0;i<5;i++){const a=i*Math.PI/5,c=Math.cos(a)*2.9,s=Math.sin(a)*2.9;spar([33.6+d,y+3.3+c,s],[33.6+d,y+3.3-c,-s],.1,.1,5)}}spar([31.9,y+3.3,0],[35.3,y+3.3,0],.42,.42,10);for(const d of [-1.7,1.7])box(33.6+d,y,0,.4,3.2,1.1)});paint(oak,()=>box(38.8,y,0,1.7,3.6,4.2));paint(glass,()=>{for(const z of [-1.2,1.2])box(37.93,y+2.2,z,.08,.9,1.1)},METAL)}
   {const y=lineAt(forecastle,143);paint(ochre,()=>{for(const z of [-1.3,1.3])box(141.6,y,z,.6,5.4,.5);box(141.6,y+5.4,0,1.5,.5,4);tube(141.6,0,.8,2,y+5.9,y+6.7,{n:10,taper:.3})});paint(tint('#c79a3a'),()=>{tube(141.6,0,.78,.78,y+3,y+4.6,{n:14,taper:.55})},METAL);paint(iron,()=>{box(147,y,0,2.2,4.6,2.2);tube(147,0,1,1,y+4.6,y+5.7,{n:12});box(146.4,y+5.2,0,2.6,.9,2.1)})}
   paint(oak,()=>{for(const [x,l] of [[76.4,quarterDeck],[85.6,upperDeck],[158.6,forecastle],[168,forecastle]])for(const s of [1,-1]){box(x,lineAt(l,x),s*2.6,.8,3.6,.8)}for(const [x,l] of [[76.4,quarterDeck],[158.6,forecastle],[168,forecastle]])box(x,lineAt(l,x)+2.5,0,.6,.6,7)})
+  start('ladder')
   for(const side of [1,-1]){ // ladders from the waist and to the poop
     const ladder=(x0,y0,x1,y1,z,w=2.6)=>paint(fresh,()=>{for(const s of [-1,1])spar([x0,y0,z+s*w/2],[x1,y1,z+s*w/2],.18,.18,4);for(let i=1;i<9;i++)box(mix(x0,x1,i/9),mix(y0,y1,i/9)-.05,z,.75,.12,w)})
     ladder(86,lineAt(upperDeck,85),81.6,lineAt(quarterDeck,81),side*8.6);ladder(136,lineAt(upperDeck,136),140,lineAt(forecastle,141),side*8.6);ladder(41.4,lineAt(quarterDeck,41),37,lineAt(poop,36),side*11.4)
   }
+  start('hammocks')
   // Nettings with the rolled hammocks along the rails, as a wall against musket shot
   for(const side of [1,-1])for(const [a,b,up] of [[3,35.8,.1],[37.2,80.6,.1],[82,139.8,2.7],[141.4,171.6,1.6]]){
     const n=Math.round((b-a)/1.15),at=(x,y)=>{const e=railAt(x)+up;return [x,e+y,side*(half(Math.min(beak-.1,x),railAt(x))-.45)]}
@@ -340,6 +354,7 @@ function build(kit){
     paint(iron,()=>{for(let i=0;i<=Math.round((b-a)/5.8);i++){const x=mix(a,b,i/Math.round((b-a)/5.8));for(const s of [-.78,.78]){const p=at(x,0);spar([p[0],p[1]-up-.3,p[2]+s*.8],[p[0],p[1]+2.4,p[2]+s],.09,.07,4)}}})
     for(const s of [-.82,.82])for(const h of [.7,1.5,2.3])for(let i=0;i<12;i++){const p=at(mix(a,b,i/12),h),q=at(mix(a,b,(i+1)/12),h);p[2]+=s;q[2]+=s;line(p,q,hemp)}
   }
+  start('ladder')
   // Steps up the side, fenders and the chests in the channels
   for(const side of [1,-1]){
     paint(black,()=>{for(let i=0;i<17;i++){const y=22.8+i*1.35,p=skin(85,y,side,.2,0);box(85,y,p[2],2.3,.24,1.1)}})
@@ -356,6 +371,7 @@ function build(kit){
   }
   const gear={}
   for(const [name,m] of Object.entries(rigged)){
+    start('mast')
     const y=channels[name],xs=[...m.shrouds].sort((a,b)=>a-b),stays=m.stays.map(x=>x),all=[...xs,...stays],x0=Math.min(...all)-1.5,x1=Math.max(...all)+2,mizzen=name==='mizzen',out=mizzen?2:2.7
     const headAt=s=>[m.x,m.tree+1.6,s*1.5]
     for(const side of [1,-1]){
@@ -397,6 +413,7 @@ function build(kit){
   /* ---- yards and sails ---- */
   const TURN=.24,ahead=[Math.cos(TURN),0,Math.sin(TURN)],beam=[-Math.sin(TURN),0,Math.cos(TURN)],canvas=tint('#efe3c6'),off=(o,a,b,up=0)=>[o[0]+ahead[0]*a+beam[0]*b,o[1]+up,ahead[2]*a+beam[2]*b]
   const pull=(from,to)=>line(from,to,hemp)
+  start('mast')
   for(const [name,{m,front}] of Object.entries(gear)){
     const yards=m.yards.map(([,s],i)=>{
       const r=s.thick/24,o=[front[i]+r+(i?0:1.2),m.at[i],0],l=s.feet/2,tip=(s,k=1)=>off(o,0,s*l*k)
@@ -443,6 +460,7 @@ function build(kit){
   function flag([x,y,z],long,high,map){using({kind:CLOTH,colour:[1,1,1]},()=>sheet(26,8,(u,v)=>[x-u*long*.95,y-v*high-u*u*high*.2,z-u*long*.12+Math.sin(u*8.5+v*.7)*high*.12*Math.min(1,u*2.5)],map))}
   flag([gear.fore.X2-.3,rigged.fore.truck-.4,0],13,8.6,ADMIRAL)
 
+  start('bowsprit')
   // Bowsprit, jib-boom and their rigging
   const S0=[stem[0][0]-13,lineAt(middleDeck,174)+4.4],slope=.5,sprit=(f,up=0,z=0)=>[S0[0]+f*Math.cos(slope)-up*Math.sin(slope),S0[1]+f*Math.sin(slope)+up*Math.cos(slope),z],sr=spars.bowsprit.thick/24,jr=spars.jibboom.thick/24,end=spars.bowsprit.feet,far=47+spars.jibboom.feet
   paint(tint(buff),()=>spar(sprit(6),sprit(end),sr,sr*.72,14),WOOD);paint(pine,()=>spar(sprit(47,sr+jr*.9),sprit(far,sr+jr*.9),jr,jr*.6,10),WOOD)
