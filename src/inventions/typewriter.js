@@ -1,8 +1,8 @@
-import {black,brass,dark,drum,ease,iron,paper,place,steel,upright} from './tools.js'
+import {black,brass,dark,drum,ease,iron,letter,paper,place,steel,upright} from './tools.js'
 export const motion=['Type','Schreiben'],look=[24,24,1.03]
 const gold=['#d6ae52','bright'],rubber=['#1d1c1c','rubber'],PACE=.24,STEPS=30,LINE=STEPS*PACE+1.3
 // The keys that go down, one after the other, as [row, place]. The others are drawn in one piece.
-const words=[[1,4],[2,5],[1,2],[0,9],[1,4],[2,8],[1,8],[3,5],[1,7],[2,0]],moving=[...new Set(words.map(String))]
+const signs=['ZXCVBNM,.?-'.split(''),'ASDFGHJKLM-'.split(''),'QWERTYUIOP-'.split(''),'23456789-,.'.split('')],words=[[1,4],[2,5],[1,2],[0,9],[1,4],[2,8],[1,8],[3,5],[1,7],[2,0]],moving=[...new Set(words.map(String))]
 export function draw(k){
   const step=t=>Math.floor((t%LINE)/PACE),back=t=>ease(t%LINE,STEPS*PACE+.15,LINE-.1)
   const carriage=t=>{const s=t%LINE,n=Math.min(STEPS,step(t)),f=n<STEPS?ease(s-n*PACE,.09,.16):0;return .3-(n+f)*.02*(1-back(t))},roll=t=>-(Math.floor(t/LINE)+back(t))*.42
@@ -23,7 +23,7 @@ export function draw(k){
   const row=n=>[.245+n*.052,.76-n*.115],shift=[0,.03,.055,.09]
   const key=(r,i,own)=>{
     const [y,z]=row(r),x=-.53+i*.1+shift[r],draw=()=>{
-      upright(k,[[0,0],[0,.013],[.012,.036],[.024,.039],[.03,.036],[.03,.031]],steel,[0,0,0],18);upright(k,[[.02,0],[.02,.031],[.0285,.031],[.0285,0]],['#201e1d','enamel'],[0,0,0],18);k.box([0,.0295,0],[.006+.012*((i*7+r*3)%3),.002,.022],['#efe9da','enamel']);k.box([0,.0295,((i+r)%2?-.008:.008)],[.022,.002,.005],['#efe9da','enamel'])
+      upright(k,[[0,0],[0,.013],[.012,.036],[.024,.039],[.03,.036],[.03,.031]],steel,[0,0,0],18);upright(k,[[.02,0],[.02,.031],[.0285,.031],[.0285,0]],['#201e1d','enamel'],[0,0,0],18);if(signs[r][i])letter(k,signs[r][i],[0,.0295,0],.034,['#efe9da','enamel'])
       k.bar([0,0,0],[0,-.055,0],.007,steel,.007,8);k.box([0,-.06,-(z-.12)/2],[.014,.02,z-.12+.02],dark)
     }
     own?k.moves(t=>{const s=t%LINE,n=step(t),w=words[(n+Math.floor(t/LINE)*7)%words.length],f=s-n*PACE,hit=n<STEPS&&t>0&&String(w)===own;return place(x,y-(hit?.032*(ease(f,.01,.06)-ease(f,.1,.17)):0),z)},draw):k.at([x,y,z],[],draw)
