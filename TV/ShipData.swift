@@ -73,6 +73,8 @@ struct ShipData: Decodable, Sendable {
         let voyager,liner,steel:Bool?
         /// Her model has her own length and beam.
         let own:Bool?
+        /// The place of its engine, sails or oars in the list of all.
+        let drive:Int?
         /// The place of its guns in the list of all.
         let armed:Int?
         let badge:Badge?
@@ -107,11 +109,20 @@ struct ShipData: Decodable, Sendable {
             return men.map { tr("about \(tr.number($0)) men","etwa \(tr.number($0)) Mann") } ?? guns.map { tr("\(tr.number($0)) guns","\(tr.number($0)) Kanonen") } ?? ShipData.shared?.kind(kind)?.one.map { tr($0) } ?? ""
         }
     }
+    /// What is heard of a vehicle.
+    struct Drive:Decodable,Sendable {
+        /// For src/tv/motors.js.
+        let order:String
+        let words:[String]
+        /// An engine, not sails or oars.
+        let engine:Bool
+    }
     let periods:[Period]
     let parts:[Part]
     let kinds,countries:[Named]
     let ships:[Ship]
     let arms:[Arms]
+    let drives:[Drive]
     let events:[Moment]
     let orders:[Named]
     /// The names of the colours of the guns, the heaviest first, by their scale.
