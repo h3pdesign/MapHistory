@@ -187,6 +187,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 
 | Source | Used for | Licence |
 | --- | --- | --- |
+| [GeoSN](https://www.landesvermessung.sachsen.de/), survey of Saxony: Messtischblatt 4948 of 1938 and 3D model LoD2 | Houses of old Dresden in 3D | [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0), changed |
 | [Meilenblätter](https://kosm.geoinformation.htw-dresden.de/) of about 1781, through HTW Dresden | Built-up ground of old Dresden in 3D | Old map, no terms stated |
 | [ALPAGE](https://alpage.huma-num.fr), plans of Philibert Vasserot 1810–1836, through [Stanford](https://purl.stanford.edu/kk239hv5615) | Streets and houses of old Paris in 3D | ODbL |
 | [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), partly through [Overture Maps](https://docs.overturemaps.org/attribution/) | Monuments, city plans, rivers, sites, modern maps | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), also for the files derived from it |
