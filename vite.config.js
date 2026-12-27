@@ -5,6 +5,7 @@ import {promisify} from 'node:util'
 import {gzip} from 'node:zlib'
 import {movable,packable} from './src/files.js'
 import {counts} from './scripts/counts.mjs'
+import {startTexts} from './scripts/start-texts.mjs'
 import {sharpPictures} from './scripts/sharp.mjs'
 
 const pack=promisify(gzip)
@@ -53,6 +54,10 @@ let out,media
 export default {
   define:{__COUNTS__:JSON.stringify(counts()),__SHARP__:JSON.stringify(sharpPictures())},
   plugins:[{
+    name:'start-texts',
+    resolveId:id=>id==='virtual:start-texts'?'\0start-texts':undefined,
+    load:id=>id==='\0start-texts'?'export default '+JSON.stringify(startTexts()):undefined
+  },{
     name:'pack-data',apply:'build',
     async config(){
       media=await second(process.env.MEDIA_SITE,'public')

@@ -93,7 +93,7 @@ def waters(name, here):
 
 
 def houses(x, y):
-    """Outlines from the BD TOPO that touch the square: [Polygon]."""
+    """Outlines from the BD TOPO that touch the square, each with its height there, None if unknown."""
     data = json.loads(ask('https://data.geopf.fr/wfs/ows', dict(
         SERVICE='WFS', VERSION='2.0.0', REQUEST='GetFeature', TYPENAMES='BDTOPO_V3:batiment', OUTPUTFORMAT='application/json',
         SRSNAME=f'EPSG:{ZONE}', BBOX=f'{x - 245},{y - 245},{x + 245},{y + 245},EPSG:{ZONE}', COUNT=3000)))
@@ -102,10 +102,10 @@ def houses(x, y):
         for part in getattr(body, 'geoms', [body]):
             part = Polygon([p[:2] for p in part.exterior.coords]).simplify(.4)
             if part.area > 14 and part.is_valid:
-                yield part
+                yield part, f['properties'].get('hauteur')
 
 
-def roofed(ring, height, ground):
+def roofed(ring, height, ground, known=None):
     """A closed body over an outline: faces as in castle_survey.buildings. height(points) reads the surface."""
     if not ring.exterior.is_ccw:
         ring = Polygon(list(ring.exterior.coords)[::-1])
@@ -123,6 +123,9 @@ def roofed(ring, height, ground):
     if len(spots) < 5:
         return None
     seen = height(spots)
+    # Under tall trees the laser meets their crowns: such a hut gets the height of the BD TOPO and a flat roof.
+    if known and ring.area < 150 and np.median(seen) - ground > known + 6:
+        seen = np.full(len(seen), ground + known)
     low, mean, high = np.percentile(seen, [10, 50, 96])
     if mean - ground < 2:
         return None
@@ -188,12 +191,12 @@ def main(names):
                 close[wet] = np.percentile(close[wet], 12)
         out = list(np.diff(np.round(close.ravel() * 10).astype(int), prepend=0))
         found = []
-        for ring in houses(x, y):
+        for ring, known in houses(x, y):
             px, pz = local.transform(ring.centroid.x, ring.centroid.y)
             if max(abs(px), abs(pz)) > 236 or any(b.contains(Point(px, -pz)) for b in bare):
                 continue
             edge = np.array(ring.exterior.coords)
-            body = roofed(ring, lambda p: read(surface, p[:, 0], p[:, 1]), float(read(ground, edge[:, 0], edge[:, 1]).min()))
+            body = roofed(ring, lambda p: read(surface, p[:, 0], p[:, 1]), float(read(ground, edge[:, 0], edge[:, 1]).min()), known)
             if body:
                 found.append(body)
         out.append(len(found))
