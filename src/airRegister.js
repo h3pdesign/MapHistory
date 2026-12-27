@@ -1,8 +1,9 @@
 import {craft,craftPicture,crewOf} from './aviationData.js'
 import {planePicture,planes} from './planeData.js'
 import {navalPlanes} from './modelsData.js'
-import {drawings,navalFacts,otherVersion} from './navalPlaneData.js'
+import {drawings,navalFacts,otherVersion,poster} from './navalPlaneData.js'
 import {airEvents} from './airEvents.js'
+import {morePlanes} from './planes/more/data.js'
 import {modelDrawings,otherModel} from './planes/drawings.js'
 
 // Aircraft and airships for the register (src/shipRegister.js), in the shape of landModels in src/land/register.js. Texts and figures stay where their
@@ -33,6 +34,8 @@ export const planeModels=[
       links:[...crewOf(p.id).map(f=>[[f.name,f.german||f.name],'#history?area=ă&aviation='+f.id]),p.trip&&[['Follow the flight stop by stop','Den Flug Station für Station verfolgen'],'#forster?route='+p.trip],[['Page in Early aviation','Seite in der Frühen Luftfahrt'],'#history?area=ă&aviation='+p.id]].filter(Boolean)}})),
   ...planes.map(p=>({id:'air-'+p.id,n:[p.name,p.name],c:sides[p.side],k:/ighter|Jet/.test(p.role[0])?'fighter':'bomber',y:p.since||since[p.id],a:'ĉ2',type:p.role,picture:planePicture(p.id),
     land:{air:true,facts:p,text:p.text,sources:withDrawing(p),look:german(shape(p.id,plain),sides[p.side],p.since||since[p.id]),links:[[['In the bombing of Germany','Im Bombenkrieg über Deutschland'],'#history?area=ĉ&raids='+p.id]]}})),
+  ...morePlanes.map(p=>({id:'air-'+p.id,n:[p.name].flat().length>1?p.name:[p.name,p.name],c:p.c,k:p.kind,y:p.since,a:'2',type:p.role,picture:`./models/plane-${p.id}.webp`,
+    land:{air:true,facts:p,text:p.text,sources:named(p.poster?[...p.links,poster(p.name,p.poster)]:p.links),look:german(measured[p.poster?p.other?2:0:1],p.c,p.since),links:[]}})),
   ...navalPlanes.map(([id,name,type,c])=>{const f=navalFacts[id];return {id:'air-'+id,n:[name[0],name[0]],c,k:type[0]==='Fighter'?'fighter':'naval',y:f.since,a:'2n',type,picture:`./models/plane-${id}.webp`,
     land:{air:true,facts:f,text:f.text,battles:f.battles,...known(f.events),sources:named(drawings[id]?[...f.see,drawings[id]]:f.see),look:german(id in drawings?measured[otherVersion.includes(id)?2:drawings[id]?0:1]:naval,c,f.since),links:[]}}})
 ].map(p=>({...p,s:true,l:p.land.facts.length}))

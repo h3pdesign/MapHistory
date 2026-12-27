@@ -1,6 +1,8 @@
 // What drives each vehicle, for its sound in src/motorSound.js: the engines with their number and layout of cylinders, size and speed,
 // propellers, tracks and the machinery of ships, and how fast the guns fire. Sources and gaps: docs/sounds.md.
 
+import {morePlanes} from './planes/more/data.js'
+
 /**
  * [name, layout and number of cylinders, litres, revolutions per minute at full power and idling, more].
  * Layouts: I in line, V, R radial, F flat, H, W fan, X several blocks round one shaft.
@@ -109,6 +111,7 @@ export function shipDrive({id='',k,y,kind='',rig='',length=60}){
   // Ironclads and polar ships of the 19th century still had canvas for a long passage.
   return {drive:'steam',plant,rpm:turns(plant,k,y,length),geared:plant==='turbine'&&y>1916,light:/destroyer|coast/.test(k),sails:/masts/i.test(rig)&&y<1916&&k!=='liner',...size}
 }
+for(const p of morePlanes)if(p.motor)planes[p.id]=p.motor
 /** What is heard of a tank, an aircraft or an airship by its id in the register, or undefined for what has no motor and no wings. */
 export function motorOf(id){
   const air=id.startsWith('air-'),key=air?id.slice(4):id
@@ -118,9 +121,9 @@ export function motorOf(id){
   }
   if(air&&airships[key]){const [e,n]=airships[key];return {drive:'motor',engines:[engineOf(e,n)],prop:{blades:/^db/.test(e)?4:e==='lycoming'?3:2,wide:e==='lycoming'?2.7:4.5,gear:/^db/.test(e)?.5:e==='lycoming'?.5:.55},at:'air'}}
   if(air&&planes[key]){
-    const [e,n,blades,wide,gear,mg,fixed]=planes[key]
+    const [e,n,blades,wide,gear,mg,fixed,name]=planes[key]
     if(!e)return {drive:'glide'}
-    if(e==='jet')return {drive:'jet',name:['Junkers Jumo 004'],count:n,arms:{burst:fixed}}
+    if(e==='jet')return {drive:'jet',name:[name||'Junkers Jumo 004'],count:n,arms:{burst:fixed}}
     return {drive:'motor',engines:[e].flat().map((id,i)=>engineOf(id,[n].flat()[i])),prop:{blades,wide,gear},arms:{mg,burst:fixed},at:'air'}
   }
 }
