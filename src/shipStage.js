@@ -30,6 +30,7 @@ import {warshipModel} from './warshipModel.js'
 import {oaredModel,isOaredModel} from './oaredModel.js'
 import {warships,warshipFlags} from './warshipModels.js'
 import {beside} from './beside.js'
+import {partTap} from './partTap.js'
 
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
 // battles, the vessels of the expeditions from src/voyageModels.js, the famous liners from src/linerModels.js. All of them lie in the same light.
@@ -250,7 +251,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   canvas.tabIndex=0;canvas.setAttribute('role','img');if(label)canvas.setAttribute('aria-label',label)
   host.append(canvas)
   const scene=new T.Scene(),light=seaLight({wind:252,swell:250,sky:[[0,36,142,.18,.28,0]]}),u=light.uniforms;light.at(0);u.uHaze.value=0
-  const ship=modelOfSpec(spec,{scene,light,title:named?title:'',year}),{length:L,beam:B,box}=ship
+  const ship=modelOfSpec(spec,{scene,light,title:named?title:'',year}),{length:L,beam:B,box}=ship,model=[...scene.children]
   // The stand
   const from=Math.min(box.min.x,-L/2)-L*.07,to=Math.max(box.max.x,L/2)+L*.05,mid=(from+to)/2,long=to-from,wide=Math.max(B*1.75,L*.2,(ship.wide||0)*1.04),sea=L*.016,high=Math.max(L*.062,(ship.keel||0)*1.03-sea),lip=L*.012
   const kit=modelKit(),step=(l,w,y0,y1)=>kit.box(mid,y0,0,l,y1-y0,w,{cut:lip*.5})
@@ -296,7 +297,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   }
   let w=0,h=0,frame=0,last=0,time=2,shown=true,at=[28,13,1],own=false;const both=new T.Matrix4()
   // The guns. salvo is what is going on: the side, when the first gun fires and how far the turrets are trained.
-  const fire=ship.guns&&!still?firing(scene,light,{limit:L*.18,water:wide/2,most:1500}):null
+  const stand=scene.children.filter(o=>!model.includes(o)),fire=ship.guns&&!still?firing(scene,light,{limit:L*.18,water:wide/2,most:1500}):null
   const black=ship.guns?.black||year<1892
   let salvo=null,aim=0,trained=0
   function guns(){
@@ -330,11 +331,12 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     list.sort((a,b)=>a.after-b.after).forEach((g,i)=>{if(i%step===0)gunSound.play({cal:g.cal,gun:ship.guns.black?{pounds:poundsOf(g.cal),make:'long',lock:'cap'}:undefined,black,delay:g.after,loud:.75/Math.sqrt(Math.min(6,list.length/3+1))})})
   }
   const ease=k=>{k=clamp(k,0,1);return k*k*(3-2*k)},busy=()=>!!salvo&&(fire.busy(time)||!!ship.guns.train&&!salvo.done||!salvo.fired||ship.shot?.x<5)
+  const parts=partTap({renderer,camera,canvas,model,stand,request:()=>request()})
   function draw(){
     if(fire)guns()
     u.uEye.value.copy(camera.position);u.uTime.value=time
     camera.updateMatrixWorld();both.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);ship.update(both)
-    renderer.render(scene,camera)
+    renderer.render(scene,camera);parts.train(aim,trained);parts.draw()
   }
   function tick(now){
     frame=0;const dt=Math.min(.05,(now-last)/1000||0);last=now;if(!calm||fire&&busy())time+=dt
@@ -351,7 +353,7 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     if(step){s.theta+=step[0]*rad;s.phi=clamp(s.phi-step[1]*rad,.12,1.6)}else s.radius=clamp(s.radius/zoom,controls.minDistance,controls.maxDistance);camera.position.setFromSpherical(s).add(centre);controls.update();request()}
   canvas.addEventListener('keydown',keys)
   const watch=new ResizeObserver(resize),seen=new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown)request()});watch.observe(host);seen.observe(host);resize()
-  return {canvas,draw,resize,times:load?.times,armed:!!fire,triangles:ship.triangles,
+  return {canvas,draw,resize,times:load?.times,armed:!!fire,triangles:ship.triangles,parts,
     /** Fires the guns of the side that is seen. Gives back the seconds until they can fire again. */
     fire(){
       const side=camera.position.z<0?-1:1,turning=ship.guns.train?trained>.99&&Math.sign(aim)===side?.05:2:.02
@@ -364,5 +366,5 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     finds:ship.finds&&{...ship.finds,show(on){ship.finds.show(on);castShadows();still?draw():request()}},
     measures:{length:L,beam:B,height:box.max.y},
     view(angle,height,zoom=1,turning=false){own=false;at=[angle,height,zoom];controls.autoRotate=turning&&!calm;fit(angle,height,zoom);still?draw():request()},
-    dispose(){cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();fire?.dispose();gunSound.hush();load?.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
+    dispose(){cancelAnimationFrame(frame);frame=1;watch.disconnect();seen.disconnect();controls.dispose();parts.dispose();fire?.dispose();gunSound.hush();load?.dispose();ship.dispose();base.geometry.dispose();base.material.dispose();top.dispose();walls.dispose();seaMaterial.dispose();text&&text.dispose();softMap.dispose();none.dispose();shadow.depthTexture.dispose();shadow.dispose();light.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove()}}
 }
