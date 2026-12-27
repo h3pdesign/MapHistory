@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import shapely
 
+import coast
+
 ROOT = Path(__file__).resolve().parents[1]
 STEPS = np.array([0,.02,.05,.09,.15,.23,.32,.41,.5,.59,.68,.77,.85,.91,.95,.98,1])
 TURN = np.radians(8)
@@ -98,8 +100,8 @@ def rounded(points,modes):
             straight = arcs(bend(a,leaving[i],length/3,coming[i],length/3,b))
             size = np.hypot(*np.diff(straight,axis=0).T)
             size = size[size<180].sum()
-            wrong = lambda p:ashore(p) if wet else np.hypot(*np.diff(p,axis=0).T).sum()-ashore(p)
-            limit = wrong(straight)+min(SLACK,.05*size)
+            wrong = lambda p:coast.dry(np.column_stack([np.unwrap(p[:,0],period=360),p[:,1]])) if wet else np.hypot(*np.diff(p,axis=0).T).sum()-ashore(p)
+            limit = wrong(straight)+(0 if wet else min(SLACK,.05*size))
             bad = lambda h,k:wrong(arcs(bend(a,start,h,end,k,b)))>limit
             # Flatten first the end that causes it, then both. At the end only the corner itself is rounded.
             for _ in range(12):

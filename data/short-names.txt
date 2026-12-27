@@ -803,3 +803,29 @@ Silk and porcelain back to Acapulco | Manila galleon | Manila-Galeone
 The ship of Belitung | Ship of Belitung | Schiff von Belitung
 Tea steamers from Shanghai | Tea steamers | Teedampfer
 Saltpetre from Iquique to Hamburg | Saltpetre | Salpeter
+HMS Jersey home from São Tomé | HMS Jersey | HMS Jersey
+Clock of Huygens to Candia | Huygens’ clock | Huygens’ Uhr
+The Alcmaer to the Cape | Alcmaer outward | Hinreise der Alcmaer
+The Alcmaer home to Texel | Alcmaer home | Heimreise der Alcmaer
+Halley to the ice of the south | Halley goes south | Halley fährt südwärts
+Halley home by St Helena and Newfoundland | Halley returns | Halleys Heimreise
+From Gibraltar to the rocks of Scilly | Shovell’s fleet | Shovells Flotte
+East to Chile and back | Anson’s search | Ansons Suche
+H1 out on the Centurion | H1 to Lisbon | H1 nach Lissabon
+H1 home on the Orford | H1 home | H1 heimwärts
+H4 on HMS Deptford | H4 to Jamaica | H4 nach Jamaika
+H4 on the Merlin | H4 home | H4 heimwärts
+H4 on HMS Tartar | H4 to Barbados | H4 nach Barbados
+Maskelyne to St Helena | Maskelyne outward | Maskelynes Hinreise
+Maskelyne home to Plymouth | Maskelyne returns | Maskelynes Heimreise
+Maskelyne on the Princess Louisa | Maskelyne to Barbados | Maskelyne nach Barbados
+Niebuhr on the Grønland to Marseille | Niebuhr | Niebuhr
+Courtanvaux on the Aurore | Aurore | Aurore
+Cassini on the Enjouée | Enjouée | Enjouée
+The Isis to the Caribbean | Isis outward | Hinreise der Isis
+The Isis home by Newfoundland | Isis home | Heimreise der Isis
+The Flore to Martinique | Flore to Martinique | Flore nach Martinique
+The Flore to Iceland and Copenhagen | Flore to Iceland | Flore nach Island
+68 clocks from Pulkovo, 16 times | Struve’s 68 clocks | Struves 68 Uhren
+42 clocks to Greenwich, 16 times | Struve’s 42 clocks | Struves 42 Uhren
+Signals from Valentia to Newfoundland | Atlantic cable | Atlantikkabel

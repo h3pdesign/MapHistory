@@ -9,8 +9,10 @@ side I | #a06a00 | Imperial and Spanish | Kaiserliche und Spanier
 side V | #b3261e | Italian states | Italienische Staaten
 
 = greeks | 1396-1440 | 19.5,42,11 | Greek scholars come to Italy | Griechische Gelehrte in Italien
-S s 1396-1397 | Manuel Chrysoloras | Manuel Chrysoloras | 1396–1397 | 1396–1397 | Constantinople 28.977,41.008; 26.2,40.0; 25.0,38.2; 23.3,36.2; 20.5,37.5; 19.3,39.8; 18.2,42.0; 15.0,43.7; Venice 12.338,45.434; Bologna 11.343,44.494; Florence 11.255,43.773
-S s 1437-1439 | Pletho and Bessarion with the emperor | Plethon und Bessarion mit dem Kaiser | 1437–1439 | 1437–1439 | Constantinople 28.977,41.008; 26.2,40.0; 24.6,38.0; 23.1,36.2; Modon 21.6,36.75; Corfu 19.8,39.6; 18.2,42.0; 15.0,43.7; Venice 12.338,45.434; Ferrara 11.620,44.837; Florence 11.255,43.773
+S s 1396-1397 | Manuel Chrysoloras | Manuel Chrysoloras | 1396–1397 | 1396–1397 | Constantinople 28.977,41.008; 26.2,40.0; 25.0,38.2; 23.3,36.2; 20.5,37.5; 19.3,39.8; 18.2,42.0; 15.0,43.7; Venice 12.338,45.434
+S s 1437-1439 | Pletho and Bessarion with the emperor | Plethon und Bessarion mit dem Kaiser | 1437–1439 | 1437–1439 | Constantinople 28.977,41.008; 26.2,40.0; 24.6,38.0; 23.1,36.2; Modon 21.6,36.75; Corfu 19.8,39.6; 18.2,42.0; 15.0,43.7; Venice 12.338,45.434
+S j 1396-1397 | Chrysoloras to Florence | Chrysoloras nach Florenz | 1397 | 1397 | Venice 12.338,45.434; Bologna 11.343,44.494; Florence 11.255,43.773
+S j 1438-1439 | The council moves to Florence | Das Konzil zieht nach Florenz | 1438–1439 | 1438–1439 | Venice 12.338,45.434; Ferrara 11.620,44.837; Florence 11.255,43.773
 = printing | 1462-1476 | 7.5,47.5,11 | The press spreads | Der Buchdruck breitet sich aus
 P j 1464-1467 | Sweynheym and Pannartz | Sweynheym und Pannartz | 1464–1467 | 1464–1467 | Mainz 8.271,50.000; Augsburg 10.898,48.369; Innsbruck 11.394,47.268; Verona 10.993,45.439; Florence 11.255,43.773; Subiaco 13.043,41.925; Rome 12.480,41.897
 P j 1469 | John of Speyer | Johannes von Speyer | 1469 | 1469 | Mainz 8.271,50.000; Speyer 8.431,49.317; Augsburg 10.898,48.369; Innsbruck 11.394,47.268; Trent 11.121,46.070; Venice 12.338,45.434

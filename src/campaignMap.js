@@ -45,6 +45,9 @@ export function twins(campaigns){
   }
 }
 
+// How far lanes of their own may move ships off their course, in degrees. Farther out they would sail over land.
+const ASIDE=.01
+
 // The part of a line from where it first comes near the map to where it leaves it for good, and how long the line is before it.
 export function cropped(trace,w,h,by=40){
   const near=i=>{const [a,b]=trace[i],[c,d]=trace[i+1];return Math.max(a,c)>-by&&Math.min(a,c)<w+by&&Math.max(b,d)>-by&&Math.min(b,d)<h+by}
@@ -89,11 +92,11 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
   function load(){
     return loading??=read('campaigns/'+file).then(({sides,campaigns,title,short,told,unit=1000})=>{
       data={title,sides,short,told,campaigns:campaigns.map(c=>{
-        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points))
+        const courses=c.routes.map(r=>shape(r.at(-1),unit)),lane=lanes(courses.map(r=>r.points)),most=Math.max(1,...lane)
         return {...c,routes:c.routes.map(([side,kind,years,en,de,when,wann],n)=>{
           const item=rounded(courses[n],kind==='s'?SEA:undefined)
           const about={names:[en,de],dates:[when,wann],years,colour:sides[side][0],kind,side:sides[side].slice(1),campaign:c.name,told,stops:[file,c.id,n],points:courses[n].points}
-          return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],colour:sides[side][0],names:[en,de],dates:[when,wann]})
+          return Object.assign(item,{places:courses[n].points,about,side,kind,years,lane:lane[n],most,colour:sides[side][0],names:[en,de],dates:[when,wann]})
         })}
       })}
       twins(data.campaigns)
@@ -159,7 +162,7 @@ export function campaignMap(draw,file,most=Infinity,hidden=new Set(),lead=[],hom
       if(open<=0||!seen(r))continue
       const until=passed(r)
       if(until===null)continue
-      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*width*1.4
+      const v=vectors(r,view.globe),turn=place.turn?.(r),trace=[],aside=r.lane*Math.min(width*1.4,r.kind==='s'?ASIDE*size/r.most:Infinity)
       for(let i=0;i<v.length;i+=3){
         place(v,i,at,turn)
         const spot=at[2]>0&&[at[0]+aside,at[1]+aside]

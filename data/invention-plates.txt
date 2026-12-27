@@ -325,3 +325,159 @@ licence Public domain
 + 8|second blind|zweites Tuch
 + 14|knob for the width of the slit|Knopf für die Breite des Schlitzes
 + 21, 24|rollers with springs, which pull the blinds|Walzen mit Federn, die die Tücher ziehen
+
+= 1478|Leonardo’s self-moving cart|leonardo-cart|o
+file Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-812-recto.jpg
+cut 2,3,98,81;0
+en Above the cart from the side, below from above, with the two toothed wheels and the bows of ash
+de Oben der Wagen von der Seite, darunter von oben, mit den zwei Zahnrädern und den Bögen aus Esche
+by Leonardo da Vinci, Codex Atlanticus, folio 812 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 812 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1480|Leonardo’s hoist with a lever|leonardo-hoist|o
+file Codex Atlanticus - 000V-30.jpg
+cut 5,17,98,80;0
+en The hoist whole on the left and taken apart on the right
+de Die Winde links im Ganzen, rechts zerlegt
+by Leonardo da Vinci, Codex Atlanticus, folio 30 verso, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 30 verso, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1480|Leonardo’s file-cutting machine|leonardo-files|o
+file Codex Atlanticus - 000R-24.jpg
+cut 2,3,99,97;0
+en The machine with weight, hammer, pegs and screw. In mirror writing: a way for files to be cut by themselves
+de Die Maschine mit Gewicht, Hammer, Zapfen und Schraube. In Spiegelschrift: wie sich Feilen von selbst hauen
+by Leonardo da Vinci, Codex Atlanticus, folio 24 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 24 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1481|Leonardo’s fan of guns|leonardo-guns|o
+file Codex Atlanticus - 000R-157.jpg
+cut 17,5,87,97;0
+en Three guns with many barrels. The fan stands in the middle
+de Drei Geschütze mit vielen Rohren. Der Fächer steht in der Mitte
+by Leonardo da Vinci, Codex Atlanticus, folio 157 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 157 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1481|Leonardo’s paddle boat|leonardo-paddles|o
+file Codex Atlanticus - 000R-945.jpg
+cut 30,20,80,60;0
+en The boat from above with the gear between its paddle wheels
+de Das Boot von oben mit dem Getriebe zwischen seinen Schaufelrädern
+by Leonardo da Vinci, Codex Atlanticus, folio 945 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 945 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1483|Leonardo’s bridge of interlocked logs|leonardo-logs|o
+file Codex Atlanticus - 000R-69.jpg
+cut 21,4,81,66;0
+en The arch of logs, on the left how they cross each other
+de Der Bogen aus Stämmen, links, wie sie einander kreuzen
+by Leonardo da Vinci, Codex Atlanticus, folio 69 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 69 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1485|Leonardo’s armoured car|leonardo-tank|o
+file Leonardo tank.JPG
+cut 3,8,97,98;0
+en The armoured car on the move, in a cloud of dust and smoke
+de Der Panzerwagen in Fahrt, in einer Wolke aus Staub und Rauch
+by Leonardo da Vinci, British Museum, London, 1860,0616.99
+licence Public domain
+
+= 1487|Leonardo’s swing bridge|leonardo-swing|o
+file Codex Atlanticus - 000R-855.jpg
+cut 11,5,88,97;0
+en Mobile bridges. The swing bridge is in the middle, on the right its box for the counterweight
+de Bewegliche Brücken. In der Mitte die Drehbrücke, rechts ihr Kasten für das Gegengewicht
+by Leonardo da Vinci, Codex Atlanticus, folio 855 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 855 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1488|Leonardo’s aerial screw|leonardo-screw|o
+file Leonardo da Vinci helicopter and lifting wing.jpg
+cut 1,1,99,53;0
+en The aerial screw with its mast, platform and stays
+de Die Luftschraube mit Mast, Plattform und Halteseilen
+by Leonardo da Vinci, Manuscript B, folio 83 verso, Institut de France, Paris|Leonardo da Vinci, Manuskript B, Blatt 83 verso, Institut de France, Paris
+licence Public domain
+
+= 1489|Leonardo’s flapping wings|leonardo-wings|o
+file Design for a Flying Machine.jpg
+en Frame of a flying machine in which the pilot lies, with the arms of both wings
+de Rahmen einer Flugmaschine, in der der Pilot liegt, mit den Armen beider Flügel
+by Leonardo da Vinci, Manuscript B, folio 74 verso, Institut de France, Paris|Leonardo da Vinci, Manuskript B, Blatt 74 verso, Institut de France, Paris
+licence Public domain
+
+= 1490|Leonardo’s giant crossbow|leonardo-crossbow|o
+file Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-149-recto.jpg
+cut 1,52,99,99;0
+en The crossbow with its six wheels, and details of the release
+de Die Armbrust mit ihren sechs Rädern und Einzelheiten der Auslösung
+by Leonardo da Vinci, Codex Atlanticus, folio 149 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 149 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1493|Leonardo’s ball bearing|leonardo-bearing|r
+file Leonardoskizze Kugellager.jpg
+en Another of his bearings, also from the first Madrid codex: a pivot on three balls
+de Ein anderes seiner Lager, ebenfalls aus der ersten Madrider Handschrift: ein Zapfen auf drei Kugeln
+by AxelHH, after Leonardo da Vinci, Codex Madrid I|AxelHH nach Leonardo da Vinci, Codex Madrid I
+licence CC0
+
+= 1495|Leonardo's parachute|leonardo-parachute|o
+file Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-1058-verso.jpg
+cut 48,18,97,46;0
+en The man under his tent of linen, on the right between the lines of writing
+de Der Mann unter seinem Zelt aus Leinen, rechts zwischen den Schriftzeilen
+by Leonardo da Vinci, Codex Atlanticus, folio 1058 verso, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 1058 verso, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1495|Leonardo’s mechanical knight|leonardo-knight|o
+file Codex Atlanticus - 000R-579.jpg
+cut 16,3,85,98;0
+en Studies for the knight: cables, pulleys and pieces of armour
+de Studien zum Ritter: Seile, Rollen und Teile der Rüstung
+by Leonardo da Vinci, Codex Atlanticus, folio 579 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 579 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1495|Leonardo’s spinning flyer|leonardo-spindle|o
+file 000V-1090.jpg
+cut 17,12,84,98;0
+en The machine with its winged spindle, below on the left the flyer
+de Die Maschine mit ihrer Flügelspindel, unten links der Flügel
+by Leonardo da Vinci, Codex Atlanticus, folio 1090 verso, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 1090 verso, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1497|Leonardo’s mitre gates for a canal lock|leonardo-lock|o
+file Ворота для шлюза.jpg
+en The two wings of the gate meet at an angle. The small door for the water is below
+de Die beiden Flügel des Tors treffen sich im Winkel. Unten sitzt die kleine Klappe für das Wasser
+by Leonardo da Vinci, Codex Atlanticus, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1500|Leonardo’s device to measure the air|leonardo-weather|o
+file Leonardo da Vinci Codex Altanticus folio 30v.jpg
+en Cotton hangs on the left, wax on the right. In mirror writing: a way to see when the weather breaks
+de Links hängt Baumwolle, rechts Wachs. In Spiegelschrift: Art zu sehen, wann das Wetter umschlägt
+by Leonardo da Vinci, Codex Atlanticus, folio 30 verso, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 30 verso, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1503|Leonardo’s digging machine|leonardo-digger|o
+file Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-3-recto.jpg
+cut 1,2,98,97;0
+en The digging machine in the bed of the canal, with ropes to its two arms
+de Die Grabmaschine im Bett des Kanals, mit Seilen zu ihren beiden Armen
+by Leonardo da Vinci, Codex Atlanticus, folio 3 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 3 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1503|Leonardo’s odometer|leonardo-odometer|o
+file Codex Atlanticus - 000R-1.jpg
+cut 25,17,99,82;0
+en On the left a large gun with many barrels, on the right two barrows that measure their way
+de Links ein großes Geschütz mit vielen Rohren, rechts zwei Karren, die ihren Weg messen
+by Leonardo da Vinci, Codex Atlanticus, folio 1 recto, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 1 recto, Biblioteca Ambrosiana, Mailand
+licence Public domain
+
+= 1508|Leonardo’s breathing tube for divers|leonardo-diver|o
+file Leonardo da Vinci - Ambrosiana-Codice-Atlantico-Codex-Atlanticus-f-909-verso.jpg
+cut 30,33,99,98;0
+en Notes on attacking ships from below. The breathing gear is among the sketches in the lower half
+de Notizen zum Angriff auf Schiffe von unten. Das Atemgerät steht zwischen den Skizzen der unteren Hälfte
+by Leonardo da Vinci, Codex Atlanticus, folio 909 verso, Biblioteca Ambrosiana, Milan|Leonardo da Vinci, Codex Atlanticus, Blatt 909 verso, Biblioteca Ambrosiana, Mailand
+licence Public domain

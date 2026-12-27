@@ -1,10 +1,8 @@
-import {say,num,disc,line,shine,ball} from '../labs/bench.js'
+import {say,disc,line,shine,ball} from '../labs/bench.js'
 import {held,shape,words} from '../exhibits/matter.js'
 import {along,curve,flesh,knob,label,mix,tube,wave} from './touch.js'
 
-const soft=k=>k*k*(3-2*k)
-
-// Three exhibits of the wing on the beginning of life: the cycle, the first ten days, and the weeks to birth.
+// Two exhibits of the wing on the beginning of life: the cycle and the first ten days.
 // Drawings to explain. The numbers come from the sources that docs/biology.md names.
 
 /** Ovary, lining of the womb and hormones through the days of a cycle. */
@@ -84,70 +82,4 @@ export function journey(s){
     c.fillStyle='#10191ce0';c.fillRect(0,276,480,44);knobs(c);words(c,`${say('Day','Tag')} ${Math.round(d)}`,466,34,{align:'right',bold:true,colour:'#ffd166',size:16})
   })
   s.step(past=>{time+=past;return day()<.95})
-}
-
-// Week, length in centimetres, weight in grams (0: not told), and what is new. Lengths and weights: Cleveland Clinic, rounded.
-const weeks=[
-  [4,.2,0,'The germ has settled. Placenta and amniotic sac begin to form.','Der Keim hat sich eingenistet. Plazenta und Fruchtblase entstehen.'],
-  [5,.3,0,'The neural tube forms, from which brain and spinal cord grow. The first heart tube begins to pulse.','Das Neuralrohr entsteht, aus dem Gehirn und Rückenmark wachsen. Der erste Herzschlauch beginnt zu pulsieren.'],
-  [6,.6,0,'Buds of arms and legs appear. Ultrasound can show the heartbeat.','Knospen von Armen und Beinen erscheinen. Im Ultraschall lässt sich der Herzschlag erkennen.'],
-  [8,2,0,'All large organs are laid out. From now on the embryo is called a fetus.','Alle großen Organe sind angelegt. Von nun an heißt der Embryo Fötus.'],
-  [10,4,0,'Fingers and toes are separate, and nails begin to grow.','Finger und Zehen sind getrennt, und Nägel beginnen zu wachsen.'],
-  [12,7,0,'The organs work. It drinks from the amniotic fluid.','Die Organe arbeiten. Es trinkt vom Fruchtwasser.'],
-  [16,13,110,'It moves its arms and legs and begins to hear.','Es bewegt Arme und Beine und beginnt zu hören.'],
-  [20,24,450,'About now most mothers feel it kick. Fine down covers the skin.','Um diese Zeit spüren die meisten Mütter seine Tritte. Feiner Flaum bedeckt die Haut.'],
-  [24,30,900,'Born this early, a child can survive with intensive care.','So früh geboren, kann ein Kind mit Intensivmedizin überleben.'],
-  [28,36,1200,'It opens its eyes, blinks, and stores fat. Many now turn head down.','Es öffnet die Augen, blinzelt und lagert Fett ein. Viele drehen sich nun mit dem Kopf nach unten.'],
-  [32,44,2000,'The brain grows fast. It sleeps and wakes in turns.','Das Gehirn wächst schnell. Es schläft und wacht im Wechsel.'],
-  [36,46,2900,'The down goes, the hair stays. The lungs are nearly ready.','Der Flaum geht, das Haar bleibt. Die Lunge ist fast bereit.'],
-  [40,49,3500,'Ready for birth. Only few children come exactly on the day that was worked out.','Bereit zur Geburt. Nur wenige Kinder kommen genau am errechneten Tag.']
-]
-/** The child in the womb, week by week. The bar tells its size. */
-export function growth(s){
-  let at=0,shown=0,beat=0,said=-1
-  const last=weeks.length-1,now=()=>Math.round(at*last)
-  const tell=()=>{const i=now();if(i!==said){said=i;s.tell(say(weeks[i][3],weeks[i][4]))}}
-  const knobs=knob(s,{name:say('Week','Woche'),a:[56,298],b:[424,298],value:()=>at,set(v){at=v;tell()},drop(){at=now()/last},demo:t=>(t*.055)%1})
-  const between=k=>{const v=held(shown,0,last-1e-6),i=Math.floor(v);return mix(weeks[i][k],weeks[i+1][k],v-i)}
-  function child(c,week,R,to){
-    const old=held((week-8)/32,0,1),skin=['#f6c9b2','#c97f66'],blob=(pts,at,r)=>flesh(c,pts,...skin,at,r)
-    if(week<4.7){ball(c,0,0,R*.34,'#ffe3c4','#cf8a62');c.fillStyle='#5c2f2a90';disc(c,R*.04,-R*.05,R*.2);ball(c,R*.02,R*.12,R*.12,'#ffe3c4','#cf8a62');return}
-    if(week<7){
-      // A comma with buds.
-      const k=held((week-5)/2,0,1);blob([[-R*.1,-R*.66],[R*.32,-R*.62],[R*.52,-R*.2],[R*.46,R*.3],[R*.1,R*.62],[-R*.34,R*.52],[-R*.42,R*.3],[-R*.1,R*.34],[R*.1,R*.06],[-R*.02,-R*.14],[-R*.4,-R*.2],[-R*.44,-R*.5]],[0,0],R)
-      c.strokeStyle='#a55f4c70';c.lineWidth=1.5;for(let i=0;i<9;i++){const a=-.55+i*.2;line(c,[R*.32*Math.cos(a)+R*.06,R*.5*Math.sin(a)],[R*.44*Math.cos(a)+R*.06,R*.62*Math.sin(a)])}
-      const pulse=1+.16*Math.max(0,Math.sin(beat*9));ball(c,-R*.03,R*.02,R*.1*pulse,'#ff8a7a','#a02620');c.fillStyle='#3b3440';disc(c,-R*.2,-R*.42,R*.05*k);for(const [a,b] of [[R*.16,R*.12],[R*.06,R*.44]])ball(c,a,b,R*.11*k,...skin);return
-    }
-    // A curled child that faces left: the head is half of it at first, a quarter at birth.
-    const h=R*mix(.44,.36,old),limb=mix(.11,.15,old)*R,arm=mix(.6,1,held((week-8)/6,0,1)),far='#b97059'
-    const stick=(pts,w,colour)=>{for(const [k,tint] of [[2,'#0003'],[0,colour]]){c.lineWidth=w+k;c.strokeStyle=tint;c.beginPath();c.moveTo(...pts[0]);c.quadraticCurveTo(...pts[1],...pts[1].map((v,i)=>(v+pts[2][i])/2));c.lineTo(...pts[2]);c.stroke()}}
-    const hip=[R*.2,R*.5],knee=[-R*.34*arm,R*.2],heel=[-R*.22*arm,R*.68]
-    stick([[hip[0]+4,hip[1]-4],[knee[0]+R*.09,knee[1]+4],[heel[0]+R*.1,heel[1]+5]],limb,far)
-    blob([[R*.02,-R*.24],[R*.34,-R*.26],[R*.56,R*.04],[R*.54,R*.42],[R*.3,R*.68],[R*.02,R*.6],[-R*.12,R*.3],[-R*.1,0]],[R*.2,R*.2],R*.62)
-    // Cord to the placenta.
-    tube(c,curve([0,.28,.52,.76,1].map((k,i)=>[mix(-R*.1,to[0],k)+[0,1,-1,1,0][i]*R*.09,mix(R*.34,to[1],k)+[0,1,-1,1,0][i]*R*.13])),R*.07,'#b9a0c4','#0004')
-    const head=[-R*.08,-R*.5];blob([[head[0]-h*.86,head[1]-h*.2],[head[0]-h*.42,head[1]-h*.84],[head[0]+h*.3,head[1]-h*.98],[head[0]+h*.96,head[1]-h*.36],[head[0]+h*.86,head[1]+h*.42],[head[0]+h*.26,head[1]+h*.86],[head[0]-h*.44,head[1]+h*.86],[head[0]-h*.8,head[1]+h*.44],[head[0]-h*1.02,head[1]+h*.18]],head,h*1.15)
-    // Eye, ear, mouth, hair.
-    c.strokeStyle='#7a3f30';c.lineWidth=1.8;const ey=[head[0]-h*.52,head[1]+h*.05];if(week<10){c.fillStyle='#3b3440';disc(c,...ey,h*.1)}else{c.beginPath();c.arc(ey[0],ey[1]-h*.03,h*.13,.3,2.8);c.stroke()}
-    c.beginPath();c.moveTo(head[0]-h*.72,head[1]+h*.5);c.lineTo(head[0]-h*.5,head[1]+h*.52);c.stroke();c.beginPath();c.arc(head[0]+h*.28,head[1]+h*.16,h*.16,-2.4,2);c.stroke()
-    if(week>30){c.strokeStyle='#5b3a2660';c.lineWidth=1.4;for(let i=0;i<15;i++){const a=-1.9+i*.15;line(c,[head[0]+h*.1+Math.cos(a)*h*.9,head[1]+Math.sin(a)*h*.92],[head[0]+h*.1+Math.cos(a+.16)*h*.72,head[1]+Math.sin(a+.16)*h*.74])}}
-    stick([hip,knee,heel],limb*1.12,'#e3a489');ball(c,heel[0]-R*.05,heel[1]+2,limb*.6,...skin)
-    const hand=[-R*.4*arm,-R*.04];stick([[R*.14,-R*.08],[R*.02,R*.2],hand],limb*.86,'#e9ae93');ball(c,...hand,limb*.56,...skin)
-  }
-  s.paint(c=>{
-    const week=between(0),long=between(1),i=now(),R=mix(56,104,held((week-4)/20,0,1)),turn=soft(held((week-26)/6,0,1))*Math.PI*.94,x=226,y=140
-    // Womb, water and placenta.
-    c.fillStyle='#8c3a36';c.beginPath();c.ellipse(x,y,172,134,0,0,7);c.fill();c.fillStyle='#d9827a';c.beginPath();c.ellipse(x,y,162,125,0,0,7);c.fill()
-    const g=c.createRadialGradient(x-20,y-30,10,x,y,150);g.addColorStop(0,'#7b4a4a');g.addColorStop(1,'#3a1d20');c.fillStyle=g;c.beginPath();c.ellipse(x,y,150,113,0,0,7);c.fill()
-    c.save();c.beginPath();c.ellipse(x,y,150,113,0,0,7);c.clip();if(week>7){c.fillStyle='#a5414a';c.beginPath();c.ellipse(x-150,y,34,74,0,0,7);c.fill();c.strokeStyle='#d98a8a';c.lineWidth=2;for(let k=-2;k<3;k++)line(c,[x-148,y+k*22],[x-124,y+k*18])}c.restore()
-    const flip=turn>1.5?-1:1,dx=-142,dy=-4,to=[flip*(dx*Math.cos(turn)-dy*Math.sin(turn)),dx*Math.sin(turn)+dy*Math.cos(turn)]
-    c.save();c.translate(x+(week>7?18:0),y+4);c.rotate(-turn);c.scale(flip,1);child(c,week,R,to);c.restore()
-    // The bar: so long is this much of the picture. The child is about 1.9 R long, curled.
-    const unit=long<1?.1:long<8?1:long<20?5:10,px=unit/long*R*1.9
-    c.strokeStyle='#e6eeec';c.lineWidth=2;line(c,[408,262],[408+Math.min(60,px),262]);line(c,[408,257],[408,267]);line(c,[408+Math.min(60,px),257],[408+Math.min(60,px),267]);label(c,unit<1?'1 mm':unit+' cm',408+Math.min(60,px)/2,252)
-    const [w,cm,gram]=weeks[i];words(c,`${say('Week','Woche')} ${w}`,466,34,{align:'right',bold:true,size:17,colour:'#ffd166'})
-    words(c,say('about ','etwa ')+(cm<1?num(cm*10)+' mm':num(cm)+' cm'),466,54,{align:'right'});if(gram)words(c,gram<1000?num(gram)+' g':num(gram/1000,1)+' kg',466,72,{align:'right'})
-    c.fillStyle='#10191ce0';c.fillRect(0,278,480,42);knobs(c)
-  })
-  s.step(past=>{beat+=past;const to=at*last;shown+=(to-shown)*Math.min(1,past*7);return Math.abs(to-shown)>.004||(between(0)<7&&between(0)>4.7)})
 }
