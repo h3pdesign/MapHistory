@@ -74,6 +74,13 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - Water (`WATER`, `sea`) mirrors the castle: the largest level surface of it is drawn a second time from below. Phones only mirror the sky.
 - Everything added to the paint after the light (`shine`, `glowing`) is not on Apple TV yet. There `glaze` mixes in a fixed colour.
 
+## Trees
+
+`tree(x,z,{h,kind,ink})` in `props.js` and `pine` in `southern.js` plant the standard trees. Use them and don't build trees from cones. `kind` is `round` or `crown` (oak, linden, beech, or a fruit tree below 5 m, chosen by the place), `bush`, `cypress`, `fir`, `spruce`; `src/trees.js` holds the models and draws them.
+
+- Trees higher than about 110 pixels are copies of a model with trunk, limbs and painted leaves, at most 150 at once (60 on phones). All others are flat pictures of the same model, two triangles each, that turn to the eye. The pictures are taken when the castle opens; no file is loaded.
+- The trees are not in the triangles that `raise` counts for the website; for the tests and for Apple TV `raise` still builds the simple forms. If their drawing uses more or fewer random numbers, change the number given to `plant` too, or everything drawn after them moves. `src/trees.test.js` checks this.
+
 ## Apple TV
 
 The Apple TV app builds the castles with this same code (`src/tv/castles.js`), so a new castle comes along by itself. Its Metal shader is made from the paint in `src/castles/view.js` by `scripts/tv-castles.mjs`; the build stops if it meets shader code it does not know. Light, sky, sea and cuts are written by hand in `TV/Castle.metal.in` and `TV/CastleView.swift` and must follow changes to them in `view.js`.
