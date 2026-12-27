@@ -266,11 +266,19 @@ function build(c,detail,fittings,name){
     using({kind:5},()=>{for(let i=0;i<p.count;i++){const x=p.getX(i)*by,z=p.getZ(i)*by;pen.colour=[k.getX(i),k.getY(i),k.getZ(i)];vertex([X(f)+x*d-z*s,y+p.getY(i)*by,z0+x*s+z*d],[n.getX(i)*d-n.getZ(i)*s,n.getY(i),n.getX(i)*s+n.getZ(i)*d])}})
     for(const i of mesh.index.array)index.push(first+i)
     mesh.dispose()
+    if(c.turntable)continue
     using({colour:dark},()=>{for(const q of [.55,-.55])spar([X(f)-7*d-q*s,y-.25,z0-7*s+q*d],[X(f)+7*d-q*s,y-.25,z0+7*s+q*d],.14,.14,4);tube(X(f),z0,.8,.8,y-1.6,y-.3,{n:10})})
   }
   start('searchlight')
   if(detail)for(const [f,z,y] of c.lamps||[])if(fit)fit.lamp(X(f),y-.6,z,f<.5?.4*Math.sign(z):Math.PI-.4*Math.sign(z),.72,false);else{spar([X(f),y-.9,z],[X(f),y+.6,z],.22);using({colour:[.3,.31,.31]},()=>spar([X(f)-.6,y+1.2,z],[X(f)+.5,y+1.2,z],.75,.75,10))}
   start('catapult')
+  // A catapult that turns on a round foot: place, foot, top of its beam, which is 12 m long, and how far that reaches ahead. The aeroplane stands on a sledge with two cross-bars.
+  if(detail&&c.turntable){
+    const [f,foot,top,ahead=0]=c.turntable,at=X(f),x=at+ahead,low=top-.85
+    if(low-foot>1)tube(at,0,2,2,foot,low-.4,{n:20});using({colour:dark},()=>tube(at,0,2.3,2.3,low-.4,low-.2,{n:20}));box(at,low-.2,0,2.4,.2,6,.4)
+    for(const z of [.55,-.55]){for(const y of [low+.1,top-.12])spar([x-6,y,z],[x+6,y,z],.1,.1,6);if(detail>1)for(let i=0;i<10;i++)spar([x-6+i*1.2,i%2?top-.12:low+.1,z],[x-4.8+i*1.2,i%2?low+.1:top-.12,z],.055,.055,4)}
+    using({colour:dark},()=>{box(x,top-.12,0,12,.1,.7);for(const e of [6,-6])box(x+e,low,0,.2,.85,1.3);const p=X(c.plane[1]);for(const a of [1.7,-.4])spar([p+a,top+.02,-1.75],[p+a,top+.02,1.75],.09,.09,6)})
+  }
   if(detail&&c.catapult){const [f,y]=c.catapult;using({colour:dark},()=>box(X(f),y,0,1.2,.9,B*.8))}
   start('bridge')
   pen={...pen,over:c.island||0}

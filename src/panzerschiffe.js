@@ -12,7 +12,8 @@ const hull={L:186,german:1,paint,lines,rise:[1.7,.35],clipper:2.2}
 const oval=(x,x2,w,n=6)=>edge(Array.from({length:2*n+1},(_,i)=>{const a=Math.PI-i*Math.PI/(2*n);return [(x+x2)/2+(x2-x)/2*Math.cos(a),w*Math.sin(a)]}))
 const yard=(x,h,half,r=.13)=>[[f(x),0,h],[f(x),half,h],r,r*.6]
 
-// The Graf Spee: a tower mast with square decks, her pole mast stands at the funnel.
+// The Graf Spee: a tower mast with square decks, her pole mast stands at the funnel. The yard's plan has no catapult. Its place on the after deckhouse,
+// its measures and the boats beside it follow R. J. Wittwer, Panzerschiff Admiral Graf Spee, building plan 1:400 (archive.org panzerschiffadmiralgrafspeemodellsrjwittwer).
 const foretop=[[108.3,1.9],[109.6,3.2],[113.9,3.2],[115.2,1.9]],lampDeck=[[86.7,0],[86.8,2.2],[87.6,3.3],[89.2,3.4],[90.4,2.9],[94.2,4.9],[95.8,5.3],[97,4.8],[97.5,3.4],[97.5,0]]
 export const spee={...hull,B:21.65,deck:[[0,6.76],[f(30),4.46]],
   guns:[[f(139.3),0,7.5,0,'t28p'],[f(45.3),0,7.5,180,'t28p'],...both(110,7.8,6.76,0,'k15p'),...both(103.1,9,6.76,0,'k15p'),...both(81.5,8.75,6.76,180,'k15p'),...both(74.5,7.8,6.76,180,'k15p'),
@@ -31,7 +32,7 @@ export const spee={...hull,B:21.65,deck:[[0,6.76],[f(30),4.46]],
   drums:[[f(93.1),0,20.7,21.35,4.2,3,'dark'],[f(116.7),0,9.9,13.4,1.35,1.35],[f(90.5),4.5,9.24,13.4,1.35,1.35],[f(26.5),0,4.46,5.5,.5,.5]],
   lamps:[[f(88),1.6,18.3],[f(95.4),3.5,18.3],[f(112.6),3.6,20.9]].flatMap(([a,z,y])=>[[a,z,y],[a,-z,y]]),
   struts:[[[f(112.2),3.9,9.4],[f(101.7),7.6,17.5],.24,.14],[[f(112.2),3.7,19.4],[f(101.7),7.6,17.5],.07],[[f(90),5.9,9.4],[f(78.8),6.8,18.6],.24,.14],[[f(108.3),0,25.8],[f(108.3),7.9,25.8],.12,.07],[[f(115.3),0,25.8],[f(115.3),7.9,25.8],.12,.07],[[f(108.3),7.9,25.8],[f(115.3),7.9,25.8],.06],yard(89.6,27.5,3.4)],
-  craft:[[f(105.2),2.9,9.7,10.5],[f(105.2),-2.9,9.7,10.5],[f(75.5),1.7,9.9,10],[f(75.5),-1.7,9.9,10],[f(63.5),7.7,7.4,8.4],[f(63.5),-7.7,7.4,8.4]],plane:['ar196',f(85),10.4,-52],tubes4:[[f(18.7),4.1,7]]}
+  craft:[[f(105.2),2.9,9.7,10.5],[f(105.2),-2.9,9.7,10.5],[f(75.6),3.95,9.9,10],[f(75.6),-3.95,9.9,10],[f(63.5),7.7,7.4,8.4],[f(63.5),-7.7,7.4,8.4]],turntable:[f(78.5),9.16,13],plane:['ar196',f(79),13.05,0],tubes4:[[f(18.7),4.1,7]]}
 
 // Before 1940 the Scheer differed from the Graf Spee mainly in smaller matters, among them single-purpose 8.8 cm guns.
 export const scheer={...spee,B:21.3,finders:spee.finders.map((r,i)=>i?r:[r[0],26.35,2.15,5.2,0,1.2])}

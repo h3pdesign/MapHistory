@@ -6,6 +6,7 @@ import {craftScale} from './compareData.js'
 import {onScheme,shade} from './scheme.js'
 import {start as startPart} from './partMarks.js'
 import {marksIn,partPicker} from './partPick.js'
+import {onTap} from './partTap.js'
 import {bodyOf} from './partWords.js'
 
 // Two models side by side in metres, for src/compare.js. Each keeps the scene and the light it was made for. The camera has no perspective, so that sizes in the
@@ -210,7 +211,7 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
   function pick(x,y,reach){
     if(!w||moving||!slots.some(Boolean))return null
     slots.forEach(s=>s&&partsIn(s))
-    return picker.pick({x,y,w,h,reach,sets:slots.map(s=>s?.parts),ground:slab,camera,each:render=>each((s,i)=>render(i,own))})
+    return picker.pick({x,y,w,h,reach,sets:slots.map(s=>s?.parts),ground:[slab],camera,each:render=>each((s,i)=>render(i,own))})
   }
   function draw(){
     camera.updateMatrixWorld();camera.getWorldDirection(way)
@@ -258,14 +259,7 @@ export function compareStage(host,{label='',changed=()=>{},tapped=()=>{},still=f
     if(near)return api.zoom(near)
     const p=present();free=true;moving=null;look({...p,a:p.a+turn[0]*rad,e:clamp(p.e+turn[1]*rad,0,Math.PI/2)});request()
   })
-  // A tap, not a turn of the model: one finger, short and in one place.
-  let down=null
-  canvas.addEventListener('pointerdown',e=>{down=!down&&e.isPrimary&&e.button===0?{x:e.offsetX,y:e.offsetY,at:e.timeStamp}:null})
-  canvas.addEventListener('pointercancel',()=>{down=null})
-  canvas.addEventListener('pointerup',e=>{
-    const from=down,mouse=e.pointerType==='mouse';down=null
-    if(from&&e.isPrimary&&e.timeStamp-from.at<700&&Math.hypot(e.offsetX-from.x,e.offsetY-from.y)<(mouse?4:9))tapped(pick(e.offsetX,e.offsetY,mouse?6:14))
-  })
+  onTap(canvas,(x,y,reach)=>tapped(pick(x,y,reach)))
   const watch=new ResizeObserver(resize);watch.observe(host)
   const onColours=()=>{if(!gone)paint()}
   onScheme(onColours);paint();resize()
