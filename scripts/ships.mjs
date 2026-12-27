@@ -146,15 +146,15 @@ function add(id,row,more){
   index.push(clean({id,...row}));details[id]=clean(more)
 }
 // What was never finished or only planned, `builds` in src/shipRegister.js
-const stateOf=h=>h.state&&({begun:1,planned:2}[h.state]||fail('No such state: '+h.state))
+const stateOf=h=>h.state&&({begun:1,planned:2,building:3,future:4}[h.state]||fail('No such state: '+h.state))
 const facts=e=>e&&{built:e.built&&[Number(e.built[0])||e.built[0],...e.built.slice(1)],rig:e.rig,crew:e.crew,fate:e.fate,story:e.en&&[e.en,e.de],look:e.look,see:e.see,unsure:e.unsure,days:e.days,data:e.data,link:e.link,size:e.size?.map(Number)}
 for(const [name,[en,de]] of Object.entries(vessels)){
   const e=hand.find(h=>h.key===name)
   if(!e)continue
   e.done=true
-  const list=(voyages.get(name)||[]).sort((a,b)=>a[1]-b[1]),model={model:'voyage',name},years=[...list.map(v=>v[1]),...e.year?[e.year]:[]]
+  const list=(voyages.get(name)||[]).sort((a,b)=>a[1]-b[1]),model=e.model?{model:'battle',kind:e.model[0]}:{model:'voyage',name},years=[...list.map(v=>v[1]),...e.year?[e.year]:[]]
   if(!years.length){console.warn('No journey sails with '+name);continue}
-  add(name,{n:[en,de],c:e.country,k:e.kind,y:Math.min(...years),z:Math.max(...years),p:pictureOf(model),t:e.type?1:0},{...facts(e),size:e.size?.map(Number)||sizes[name],model,voyages:list,rough:!e.size,...typeOf(name)})
+  add(name,{n:[en,de],c:e.country,k:e.kind,y:Math.min(...years),z:Math.max(...years),p:pictureOf(model),t:e.type?1:0},{...facts(e),size:e.size?.map(Number)||e.model&&steelSize(e.model[0])||sizes[name],model,voyages:list,rough:!e.size&&!e.model,...typeOf(name)})
 }
 /** Type, explanation and guns of a ship with a line of its own or of its class. */
 function typeOf(id,model){
@@ -245,10 +245,10 @@ const history={},classes=[]
     if(line.startsWith('arms ')){group.w=weapons(line.slice(5),line);continue}
     if(mark==='?'){group.text=c;continue}
     // A ~ before the name: the address without a year belongs to a page outside the ships register, such as a tank.
-    const [named,yard,launched,commissioned,fate,older]=cells(line),name=named.replace(/^~/,''),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
+    const [named,yard,launched,commissioned,fate,older]=cells(line),[name,german]=both(named.replace(/^~/,'')),[link,since]=older?.split(' ')||[],year=launched||commissioned||/took (\d{4})/.exec(fate)?.[1]
     if(yard&&!yards.has(yard)||!year)fail('Cannot read: '+line)
     if(group.w)group.arms??=arms.push({y:+(commissioned||year).slice(0,4),s:sources.get(group.book),w:group.w})-1
-    const dated=slug(name)+'-'+(since||year.slice(0,4)),id=name!==named||used.has(slug(name))||!own&&elder.has(slug(name))?used.has(dated)?dated+'-'+country:dated:slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
+    const dated=slug(name)+'-'+(since||year.slice(0,4)),id=named[0]==='~'||used.has(slug(name))||!own&&elder.has(slug(name))?used.has(dated)?dated+'-'+country:dated:slug(name),unused=!commissioned&&/^(never|unfinished)\b/.test(fate),model={model:'battle',kind:group.form,...!unused&&{flag,...flag==='white'&&{jack:'jack'}}}
     const rows=[],row=(date,text,book)=>{if(date)rows.push([date,...text,navy+'-'+book])},see=[...new Set([group.book,group.end])].map(b=>sources.get(b)),steps=[]
     if(launched)row(launched,common.launch,own&&/^U \d/.test(name)?'np':group.book)
     if(commissioned)row(commissioned,common.commission,own&&/^U \d/.test(name)?'np':group.book)
@@ -267,7 +267,7 @@ const history={},classes=[]
     // Ships that never came into service never flew the ensign and form a class of their own.
     const as=unused?'idle':'as'
     group[as]??=classes.push({type:group.type,kind:group.text,arms:group.arms,steel:true,...approximate.has(group.form)&&{typical:1},...group.size&&{size:group.size},...group.crew&&{crew:group.crew},rig:group.rig,model})-1
-    add(id,{n:[name,name],c:country,k:group.kind,y,z:z>y&&z,b:/\bunfinished\b/.test(fate)?1:0,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
+    add(id,{n:[name,german],c:country,k:group.kind,y,z:z>y&&z,b:/\bunfinished\b/.test(fate)?1:/^(building|trials)\b/.test(fate)?3:0,p:pictureOf(model)},{built:[launched?+launched.slice(0,4):'',...yard?yards.get(yard):[]],fate:told.length&&[0,1].map(i=>told.map(t=>t[i]).join('; ')),see,link})
     details[id].as=group[as]
     if(!own)twice.push([name,country,y,id])
     // A captured ship was taken over or raised before she was commissioned.

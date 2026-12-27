@@ -9,9 +9,10 @@ import {moreOnMusicians} from './details.js'
 import {ateliers} from './ateliers/index.js'
 import {paintersAtWork} from './paintersAtWork.js'
 import {personPage} from './personPage.js'
-import {exhibit,hall,hallPlan,museumNav} from './museum.js'
+import {display,exhibit,hall,hallPlan,museumNav,pale} from './museum.js'
 import {pictureZoom} from './pictureZoom.js'
 import {trueSize} from './trueSize.js'
+import {artModels,modelView} from './artModels.js'
 import recordings from './pieces.json'
 import './art.css'
 import {locate} from './files.js'
@@ -51,7 +52,8 @@ const stands=x=>x.k==='o'||x.k==='c'
 /** Width and height of a work on the wall in pixels. The larger work is the larger picture, but evened out: at one scale the Mona Lisa would be a stamp beside the Wedding at Cana. */
 export function onTheWall({k,cm:[height,width],s,cut}){
   const [w,h]=cut||s,ratio=w/h
-  if(k==='o'||k==='c'){const tall=32*height**.36;return [tall*ratio,tall]}
+  // A building would push all others off the floor.
+  if(k==='o'||k==='c'){const tall=Math.min(32*height**.36,430/ratio);return [tall*ratio,tall]}
   const side=27*Math.sqrt(height*(width||height*ratio))**.38
   return [side*Math.sqrt(ratio),side/Math.sqrt(ratio)]
 }
@@ -93,6 +95,8 @@ export function createArt(leave){
   const facePath=p=>p.p?'artists/'+p.key:null
   // Someone without a known likeness shows the first work instead.
   const picture=x=>x.kind?facePath(x)||(x.works[0]&&'works/'+x.works[0].id):'works/'+x.id
+  // The sharp picture, without its background where the work stands free.
+  const largest=x=>x.cut?'cut/large/'+x.id:picture(x)
   const initials=x=>make('div','noFace',x.n[0].split(' ').filter(w=>/^\p{Lu}/u.test(w)).map(w=>w[0]).filter((_,i,all)=>!i||i===all.length-1).join(''))
   function collect(){
     for(const [key,p] of Object.entries(data.people)){
@@ -117,22 +121,11 @@ export function createArt(leave){
   }
   // Pictures of paintings that can be watched at the easel carry a brush.
   const easelMark=()=>make('i','easelMark',icon(Paintbrush)),watch=(x,name)=>ateliers[x.id]&&button(name,()=>paint(x),icon(Paintbrush),t('Watch it being painted','Beim Malen zusehen'))
-  function tile({x}){
-    const src=picture(x),person=x.kind
-    const b=button(person?'faceTile':'workTile',()=>mode==='atelier'&&!current?paint(x):show(x),
-      src?image(src+'-s',person?'':nameOf(x),true):initials(x),
-      make('span','',make('strong','',nameOf(x)),make('small','',person?dates(x):[x.known&&nameOf(x.person),yearText(x)].filter(Boolean).join(' · '))))
-    if(ateliers[x.id]&&(mode!=='atelier'||current))b.append(easelMark())
-    if(!person&&x.s){
-      const ratio=x.s[0]/x.s[1]
-      b.style.setProperty('--ratio',Math.min(2.6,Math.max(.6,ratio)).toFixed(3))
-    }
-    return b
-  }
-  /** A work in its frame. On the wall it has a size of its own, elsewhere it fills the place. */
+  const faceTile=p=>button('faceTile',()=>show(p),picture(p)?image(picture(p)+'-s','',true):initials(p),make('span','',make('strong','',nameOf(p)),make('small','',dates(p))))
+  /** A work in its frame or free of its background. On the wall it has a size of its own, large it fills the place. */
   function framed(x,large){
-    const box=make('span','work kind-'+x.k+' frame-'+x.hall.f),cut=x.cut&&!large
-    const picture=image(cut?'cut/'+x.id:'works/'+x.id+(large?'':'-s'),nameOf(x),!large)
+    const box=make('span','work kind-'+x.k+' frame-'+x.hall.f),cut=x.cut
+    const picture=image(large?largest(x):cut?'cut/'+x.id:'works/'+x.id+'-s',nameOf(x),!large)
     const [w,h]=cut?x.cut:x.s
     picture.width=w;picture.height=h
     if(!large){
@@ -145,6 +138,7 @@ export function createArt(leave){
     box.append(picture)
     return box
   }
+  const label=x=>[nameOf(x),...x.kind?[dates(x)]:[x.known&&nameOf(x.person),yearText(x)]]
   function onShow(i){
     const {x}=i
     let thing
@@ -155,7 +149,7 @@ export function createArt(leave){
       thing=framed(x)
       if(ateliers[x.id]&&mode!=='atelier')thing.append(easelMark())
     }
-    return i.tile=exhibit({thing,cased:x.k==='c',open:()=>mode==='atelier'?paint(x):show(x),label:[nameOf(x),...x.kind?[dates(x)]:[x.known&&nameOf(x.person),yearText(x)]]})
+    return i.tile=exhibit({thing,cased:x.k==='c',open:()=>mode==='atelier'?paint(x):show(x),label:label(x)})
   }
   // Works hang in the halls of the museum, portraits in one hall for each period.
   const rooms=()=>mode==='works'||mode==='atelier'?data.halls.map(room=>({number:room.number,title:t(...room.n),dates:t(...room.d),text:t(...room.t),wall:room.c,items:items.filter(i=>i.x.hall===room)})):
@@ -227,6 +221,7 @@ export function createArt(leave){
   }
   function overview(){
     const last=current
+    noModel()
     current=null
     trail=[]
     one.hidden=true
@@ -245,7 +240,11 @@ export function createArt(leave){
     const words=x.kind?x.n[0]:(x.known?x.person.n[0]+' ':'')+x.n[0]
     return outward(t('Search Google Arts & Culture','Bei Google Arts & Culture suchen'),'https://artsandculture.google.com/search?q='+encodeURIComponent(words))
   }
-  const strip=(title,works)=>works.length&&make('section','more',make('h3','',title),make('div','works',...works.map(w=>tile({x:w}))))
+  const strip=(title,works)=>works.length&&make('section','more',make('h3','',title),display(works.map(w=>{
+    const thing=framed(w)
+    if(ateliers[w.id])thing.append(easelMark())
+    return exhibit({thing,cased:w.k==='c',plinth:stands(w),open:()=>show(w),label:label(w)})
+  })))
   // Height and width, where a museum gives them for what the picture shows.
   function measures(x){
     if(x.about)return
@@ -259,11 +258,23 @@ export function createArt(leave){
     return make('div','besideYou',trueSize({height,width:width||height*w/h,stands:stands(x),src:'./art/'+(x.cut?'cut/'+x.id:'works/'+x.id+'-s')+'.webp'}),
       make('small','',Math.max(height,width||0)<45?t('In true proportion to a hand','Im wahren Verhältnis zu einer Hand'):t('In true proportion to a visitor 1.70 m tall','Im wahren Verhältnis zu einem Besucher von 1,70 m')))
   }
+  function credit(x){
+    const line=creditOf(x.p||x.works[0].p,data.licences)
+    if(artModels[x.id])line.prepend(t('Shown as a model. Photograph: ','Als Modell gezeigt. Fotografie: '))
+    else if('ocn'.includes(x.k))line.append(' · '+t('Cut out of the photograph','Aus der Fotografie ausgeschnitten'))
+    return line
+  }
+  let model
+  const noModel=()=>{model?.dispose();model=null}
+  function inTheRound(x){
+    model=modelView(x.id,{still:image(largest(x),nameOf(x)),photo:image('works/'+x.id,nameOf(x),true),name:nameOf(x),credit:creditOf(x.p,data.licences)})
+    return make('figure','',model.el)
+  }
   function workPage(x){
-    const museum=data.museums[x.m],frame=button('frame',()=>startSlides(x),framed(x,true))
-    frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
+    const museum=data.museums[x.m],frame=!artModels[x.id]&&exhibit({thing:framed(x,true),cased:x.k==='c',plinth:stands(x),open:()=>startSlides(x),label:label(x)})
+    if(frame)frame.setAttribute('aria-label',t('Large view','Große Ansicht'))
     const others=x.person.works.filter(w=>w!==x)
-    return [make('figure','',frame,watch(x,'primary watch'),creditOf(x.p,data.licences)),make('div','artText',
+    return [frame?make('figure','',display([frame],true),watch(x,'primary watch'),credit(x)):inTheRound(x),make('div','artText',
       make('p','kicker',[yearText(x),measures(x)].filter(Boolean).join(' · ')),make('h2','',nameOf(x)),
       x.known&&button('byLine',()=>show(x.person),facePath(x.person)&&image(facePath(x.person)+'-s'),make('span','',make('strong','',nameOf(x.person)),make('small','',dates(x.person)))),
       make('p','',t(...x.t)),
@@ -306,9 +317,10 @@ export function createArt(leave){
       }),...[...p.pieces,...p.more?.works||[]].sort((a,b)=>a.y-b.y).map(x=>({year:yearText(x),title:nameOf(x),text:t(...x.t),links:p.pieces.includes(x)?[toMap(x)]:[]}))],
       extra:[p.listen&&make('section','',make('h3','',t('Listen','Anhören')),...p.listen.map(listen))],
       links:[google(p),p.src&&outward(t('Source: ','Quelle: ')+new URL(p.src).hostname.replace('www.',''),p.src)].filter(Boolean)
-    }),near.length&&make('section','more',make('h3','',t('From the same time','Aus derselben Zeit')),make('div','faces',...near.map(x=>tile({x}))))]
+    }),near.length&&make('section','more',make('h3','',t('From the same time','Aus derselben Zeit')),make('div','faces',...near.map(faceTile)))]
   }
   function show(x,returning){
+    noModel()
     if(!returning)leaving()
     if(current&&!returning)trail.push(current)
     current=x
@@ -322,6 +334,7 @@ export function createArt(leave){
     }
     // The page of a work has the wall of its hall.
     one.classList.toggle('onWall',!x.kind)
+    one.classList.toggle('light',!x.kind&&pale(x.hall.c))
     if(!x.kind)one.style.setProperty('--wall',x.hall.c)
     one.replaceChildren(bar,make('div',x.kind?'personPage':'artPage',...x.kind?aboutPerson(x):workPage(x)))
     wall.hidden=tools.hidden=plan.el.hidden=true
@@ -364,19 +377,22 @@ export function createArt(leave){
     slides.focus()
   }
   function draw(same){
-    const x=shown[slide],src=picture(x),figure=q('.slides figure'),img=!same&&src&&Object.assign(image(src,nameOf(x)),{draggable:false})
+    const x=shown[slide],src=picture(x),figure=q('.slides figure')
     if(!same){
-      figure.replaceChildren(img||initials(x))
+      const seen=x.kind?src?image(src,nameOf(x)):initials(x):framed(x,true)
+      for(const img of [seen,...seen.children])img.draggable=false
+      figure.replaceChildren(seen)
+      slides.style.setProperty('--wall',x.kind?'#33403c':x.hall.c)
       zoom.reset()
     }
-    const credit=x.p||x.works?.[0]?.p,museum=data.museums[x.m]
+    const museum=data.museums[x.m]
     q('.slideText').replaceChildren(make('h2','',nameOf(x)),make('p','kicker',x.kind?dates(x):[x.known&&nameOf(x.person),yearText(x),museum&&t(...museum.n)+', '+t(...museum.c)].filter(Boolean).join(' · ')),make('p','',t(...x.t)),
-      x.pieces?.length?make('p','',x.pieces.map(p=>nameOf(p)+' ('+yearText(p)+')').join(' · ')):'',credit?creditOf(credit,data.licences):'')
+      x.pieces?.length?make('p','',x.pieces.map(p=>nameOf(p)+' ('+yearText(p)+')').join(' · ')):'',x.p||x.works?.[0]?credit(x):'')
     q('.slideBar span').textContent=slide+1+' / '+shown.length
     q('[data-play]').replaceChildren(icon(playing?Pause:Play))
     q('[data-play]').setAttribute('aria-label',playing?t('Pause','Anhalten'):t('Play','Abspielen'))
     const next=shown[(slide+1)%shown.length]
-    if(picture(next))image(picture(next))
+    if(picture(next))image(largest(next))
     clearTimeout(timer)
     // Long texts stay longer.
     if(playing)timer=setTimeout(()=>turn(1),5000+45*t(...x.t).length)
@@ -402,7 +418,7 @@ export function createArt(leave){
   const back=()=>{
     if(atelier)atelier.leave()
     else if(!slides.hidden)endSlides()
-    else return false
+    else if(!model?.close())return false
     return true
   }
   q('[data-back]').onclick=()=>back()||leave()

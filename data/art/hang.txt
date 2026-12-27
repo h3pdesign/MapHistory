@@ -22,15 +22,15 @@ lysippos-farnese-hercules|o|317
 ancient-barberini-faun|o|~215
 ancient-dying-gaul|o|~93
 ancient-winged-victory-of-samothrace|o|~512
-ancient-boxer-at-rest|v|128
+ancient-boxer-at-rest|o|128
 ancient-venus-de-milo|o|204
 =#8a3a2d|stone|Etruria and Rome|Etrurien und Rom|c. 520 BCE to 300 CE|um 520 v. Chr. bis 300 n. Chr.|Rome collects Greek art, copies it and puts it to work: emperors ride, gesture and conquer in marble and bronze. The painted walls and portraits show the people behind the monuments.|Rom sammelt griechische Kunst, kopiert sie und stellt sie in seinen Dienst: Kaiser reiten, gebieten und siegen in Marmor und Bronze. Bemalte Wände und Bildnisse zeigen die Menschen hinter den Denkmälern.
 ancient-alexander-mosaic|f|~272|513
 ancient-paintings-of-the-villa-of-the-mysteries|f|~230|286
 ancient-terentius-neo-and-his-wife|f|~65|59
-ancient-mummy-portraits-of-fayum|v|~100|104
-ancient-ara-pacis|v|~600|940
-ancient-trajans-column|v|~1500|1060
+ancient-mummy-portraits-of-fayum|r|~100|104
+ancient-ara-pacis|o|~600|940
+ancient-trajans-column|o|~1500|1060
 ancient-sarcophagus-of-the-spouses|o|114
 ancient-laocoon-and-his-sons|o|242
 ancient-augustus-of-prima-porta|o|204
@@ -43,16 +43,16 @@ ancient-the-four-tetrarchs|o|~130
 medieval-lindisfarne-gospels|b|36.5|27.5
 medieval-book-of-kells|b|33|25
 medieval-ebbo-gospels|b|~26|21
-medieval-gero-cross|v|~288|185
-medieval-bronze-doors-of-hildesheim|v|472|227
+medieval-gero-cross|n|~288|185
+medieval-bronze-doors-of-hildesheim|r|472|227
 medieval-bayeux-tapestry|t|~50|46
-medieval-shrine-of-the-three-kings|v|153|110
-medieval-bamberg-horseman|v|233
-medieval-uta-of-naumburg|v|~180
+medieval-shrine-of-the-three-kings|c|153|110
+medieval-bamberg-horseman|o|233
+medieval-uta-of-naumburg|o|~180
 medieval-codex-manesse|b|35.5|25
-sluter-well-of-moses|v|~400
+sluter-well-of-moses|o|~400
 limbourg-tres-riches-heures|b|29|21
-medieval-wilton-diptych|p|53|74
+medieval-wilton-diptych|n|53|74
 medieval-the-lady-and-the-unicorn|t|~377|473
 medieval-lewis-chessmen|c|~10
 =#2f5347|gothic|Gold grounds|Goldgründe|1131 to 1411|1131 bis 1411|Behind the saints of Byzantium and Italy shines heaven itself, in leaf gold. In Padua Giotto paints the sky blue instead, and gives his figures weight and grief.|Hinter den Heiligen von Byzanz und Italien leuchtet der Himmel selbst, in Blattgold. In Padua malt Giotto ihn stattdessen blau und gibt seinen Figuren Gewicht und Trauer.
@@ -60,7 +60,7 @@ medieval-our-lady-of-vladimir|p|104|69
 medieval-deesis-mosaic-in-hagia-sophia|f|~400|315
 nicola-pulpit-in-the-pisa-baptistery|v|~465
 cimabue-santa-trinita-maesta|n|385|223
-giovanni-pulpit-of-santandrea|v|455
+giovanni-pulpit-of-santandrea|o|455
 giotto-lamentation-of-christ|f|185|200
 duccio-maesta|n|~450|475
 giotto-ognissanti-madonna|n|325|204
@@ -72,14 +72,14 @@ masaccio-the-tribute-money|f|247|597
 masaccio-holy-trinity|f|667|317
 angelico-annunciation-in-san-marco|f|~230|321
 uccello-the-battle-of-san-romano|p|182|323
-ghiberti-gates-of-paradise|v|~506|287
+ghiberti-gates-of-paradise|r|~506|287
 piero-flagellation-of-christ|p|58.4|81.5
 lippi-madonna-with-child-and-two-angels|p|95|63.5
-piero-federico-da-montefeltro-and-battista-sforza|p|47|66
+piero-federico-da-montefeltro-and-battista-sforza|n|47|66
 botticelli-primavera|p|203|314
 botticelli-the-birth-of-venus|p|172.5|278.5
 ghirlandaio-an-old-man-and-his-grandson|p|62.7|46.3
-donatello-gattamelata-on-horseback|v|340
+donatello-gattamelata-on-horseback|o|340
 donatello-david|o|158
 =#7d2f2b|gilt|Leonardo, Michelangelo, Raphael|Leonardo, Michelangelo, Raffael|1489 to 1541|1489 bis 1541|Three men, a few years, and works that everyone knows. They measure the body, paint for two popes and compete with one another in Florence and Rome.|Drei Männer, wenige Jahre und Werke, die jeder kennt. Sie vermessen den Körper, malen für zwei Päpste und wetteifern miteinander in Florenz und Rom.
 leonardo-the-last-supper|f|460|880
@@ -114,7 +114,7 @@ parmigianino-madonna-with-the-long-neck|p|216|132
 bronzino-eleanor-of-toledo-and-her-son|p|115|96
 anguissola-the-chess-game|p|72|97
 clouet-pierre-quthe-apothecary|p|91|70
-giambologna-fountain-of-neptune|v|~320
+giambologna-fountain-of-neptune|o|~320
 greco-the-burial-of-the-count-of-orgaz|p|480|360
 arcimboldo-rudolf-ii-as-vertumnus|p|70|58
 fontana-antonietta-gonsalvus|p|57|46
@@ -122,13 +122,13 @@ greco-view-of-toledo|p|121.3|108.6
 cellini-salt-cellar|c|26.3
 cellini-perseus-with-the-head-of-medusa|o|~420
 =#46545c|cassetta|The Low Countries|Niederlande|1432 to 1565|1432 bis 1565|Oil paint in thin layers makes velvet, brass and skin so real that Italy marvels. Bosch and Bruegel then look at people: their follies, their work, their winter.|Ölfarbe in dünnen Schichten macht Samt, Messing und Haut so wirklich, dass Italien staunt. Bosch und Bruegel schauen dann auf die Menschen: ihre Torheiten, ihre Arbeit, ihren Winter.
-eyck-ghent-altarpiece|p|375|520
+eyck-ghent-altarpiece|n|375|520
 eyck-the-arnolfini-portrait|p|82.2|60
-weyden-the-descent-from-the-cross|p|204.5|261.5
-memling-the-last-judgment|p|~242|360
-goes-portinari-altarpiece|p|253|586
-memling-shrine-of-saint-ursula|v|87|91
-bosch-the-garden-of-earthly-delights|p|205.5|384.9
+weyden-the-descent-from-the-cross|n|204.5|261.5
+memling-the-last-judgment|n|~242|360
+goes-portinari-altarpiece|n|253|586
+memling-shrine-of-saint-ursula|c|87|91
+bosch-the-garden-of-earthly-delights|n|205.5|384.9
 bruegel-netherlandish-proverbs|p|117|163.5
 bruegel-the-tower-of-babel|p|114|155
 bruegel-the-hunters-in-the-snow|p|116.5|162
@@ -136,14 +136,14 @@ bruegel-the-hunters-in-the-snow|p|116.5|162
 lochner-madonna-of-the-rose-bower|p|50.5|39.9
 fouquet-charles-vii-of-france|p|85.7|70.6
 schongauer-madonna-of-the-rose-bower|n|200|115
-stoss-high-altar-of-st-marys-in-krakow|v|1300
+stoss-high-altar-of-st-marys-in-krakow|n|1300
 durer-self-portrait-in-a-fur-coat|p|67.1|48.9
 riemenschneider-altar-of-the-holy-blood|v|~900
 durer-melencolia-i|s|24|18.5
 durer-the-rhinoceros|s|23.5|29.8
-grunewald-isenheim-altarpiece|v|~500
+grunewald-isenheim-altarpiece|n|~500
 stoss-angelic-salutation|v|~372|320
-durer-the-four-apostles|p|212.8|152
+durer-the-four-apostles|n|212.8|152
 cranach-martin-luther|p|~39|26
 altdorfer-the-battle-of-alexander-at-issus|p|158.4|120.3
 holbein-hermann-von-wedigh|p|42.2|32.4
@@ -157,11 +157,11 @@ caravaggio-the-beheading-of-saint-john-the-baptist|p|361|520
 elsheimer-the-flight-into-egypt|p|31|41
 reni-aurora|f|280|700
 artemisia-self-portrait-as-the-allegory-of-painting|p|98.6|75.2
-bernini-ecstasy-of-saint-teresa|v|350
+bernini-ecstasy-of-saint-teresa|o|350
 bernini-apollo-and-daphne|o|243
 =#3f474b|ebony|Flanders and Holland|Flandern und Holland|1609 to 1716|1609 bis 1716|In Antwerp Rubens paints for churches and kings. In the Dutch Republic citizens buy: their guards, their doctors, their kitchens and their weather, in black frames.|In Antwerpen malt Rubens für Kirchen und Könige. In der niederländischen Republik kaufen die Bürger: ihre Schützen, ihre Ärzte, ihre Küchen und ihr Wetter, in schwarzen Rahmen.
 rubens-the-honeysuckle-bower|p|178|136.5
-rubens-the-elevation-of-the-cross|p|460|640
+rubens-the-elevation-of-the-cross|n|460|640
 dyck-charles-i-at-the-hunt|p|266|207
 hals-the-laughing-cavalier|p|83|67.3
 leyster-self-portrait|p|74.6|65.1
@@ -208,7 +208,7 @@ kauffmann-self-portrait|p|64.8|50.7
 david-the-oath-of-the-horatii|p|329.8|424.8
 vigee-marie-antoinette-with-a-rose|p|~113|87
 david-the-death-of-marat|p|165|128
-canova-psyche-revived-by-cupids-kiss|v|155|168
+canova-psyche-revived-by-cupids-kiss|o|155|168
 david-napoleon-crossing-the-alps|p|259|221
 messerschmidt-the-vexed-man|o|39.4
 houdon-voltaire-seated|o|~138
@@ -234,7 +234,7 @@ goya-the-third-of-may-1808|p|268|347
 gericault-the-raft-of-the-medusa|p|491|716
 delacroix-the-massacre-at-chios|p|419|354
 delacroix-liberty-leading-the-people|p|260|325
-rude-the-departure-of-the-volunteers|v|~1160
+rude-the-departure-of-the-volunteers|r|~1160
 =#566b5f|gilt|Light over England|Licht über England|1794 to 1853|1794 bis 1853|Blake sees visions, Constable clouds, and Turner a train in the rain. A generation later the young Pre-Raphaelites paint every leaf in front of the open sky.|Blake sieht Visionen, Constable Wolken und Turner einen Zug im Regen. Eine Generation später malen die jungen Präraffaeliten jedes Blatt unter freiem Himmel.
 blake-the-ancient-of-days|s|23.3|16.8
 constable-the-hay-wain|p|130.2|185.4

@@ -5,6 +5,7 @@ const files={
   press:()=>import('./press.js'),jenny:()=>import('./jenny.js'),pile:()=>import('./pile.js'),morse:()=>import('./morse.js'),
   typewriter:()=>import('./typewriter.js'),telephone:()=>import('./telephone.js'),phonograph:()=>import('./phonograph.js'),bulb:()=>import('./bulb.js'),
   jar:()=>import('./jar.js'),balloon:()=>import('./balloon.js'),jacquard:()=>import('./jacquard.js'),camera:()=>import('./camera.js'),bicycle:()=>import('./bicycle.js'),gramophone:()=>import('./gramophone.js'),enigma:()=>import('./enigma.js'),
+  sphere:()=>import('./sphere.js'),sextant:()=>import('./sextant.js'),chronometer:()=>import('./chronometer.js'),gin:()=>import('./gin.js'),highwheel:()=>import('./highwheel.js'),xray:()=>import('./xray.js'),marconi:()=>import('./marconi.js'),baird:()=>import('./baird.js'),
   // Instruments of the science museum
   telescope:()=>science('buildTelescope',[-32,14,1]),microscope:()=>science('buildMicroscope',[24,14,1]),
   // Computers, with the helps of panels.js
@@ -29,6 +30,14 @@ export const looks={
   bicycle:['The Rover of John Kemp Starley with two almost equal wheels and a chain to the rear one. Simplified, sizes are estimated.','Das Rover von John Kemp Starley mit zwei fast gleichen Rädern und einer Kette zum hinteren. Vereinfacht, die Maße sind geschätzt.'],
   gramophone:['A machine turned by hand for Berliner’s discs, as sold in the 1890s. Sizes are estimated.','Ein von Hand gedrehtes Gerät für Berliners Platten, wie es in den 1890er Jahren verkauft wurde. Die Maße sind geschätzt.'],
   enigma:['Shown as the later army model with three rotors and a plugboard, not as the first design of 1918. It enciphers the word WETTER with the wiring of the real rotors I, II and III and the cables that are plugged in.','Gezeigt ist das spätere Heeresmodell mit drei Walzen und Steckerbrett, nicht der erste Entwurf von 1918. Es verschlüsselt das Wort WETTER mit der Verdrahtung der echten Walzen I, II und III und den gesteckten Kabeln.'],
+  sphere:['Reconstruction after Hero’s description. No sphere of his time is preserved, so shape and size are open.','Rekonstruktion nach Herons Beschreibung. Keine Kugel aus seiner Zeit ist erhalten, Form und Größe sind also offen.'],
+  sextant:['A brass sextant with the parts common around 1800, some decades after the first one. Simplified, sizes are estimated.','Ein Sextant aus Messing mit den um 1800 üblichen Teilen, einige Jahrzehnte nach dem ersten. Vereinfacht, die Maße sind geschätzt.'],
+  chronometer:['Harrison’s fourth sea watch, 13 centimetres wide. The painted ornaments are simplified and the stand is made up. The minutes pass sixty times as fast.','Harrisons vierte Seeuhr, 13 Zentimeter breit. Der gemalte Schmuck ist vereinfacht, der Ständer erfunden. Die Minuten vergehen sechzigmal so schnell.'],
+  gin:['Drawn after the principle of Whitney’s patent, with one side cut open. Sizes are estimated.','Nach dem Prinzip von Whitneys Patent gezeichnet, eine Seite ist aufgeschnitten. Die Maße sind geschätzt.'],
+  highwheel:['A high bicycle with the levers that tighten the spokes of the Ariel. Simplified, sizes are estimated.','Ein Hochrad mit den Hebeln, die beim Ariel die Speichen spannen. Vereinfacht, die Maße sind geschätzt.'],
+  xray:['Tube, induction coil and shining screen as in the first experiments. How they stand is made up. The shadow of the hand recalls the photograph of 22 December 1895.','Röhre, Funkeninduktor und Leuchtschirm wie bei den ersten Versuchen. Die Anordnung ist erfunden. Der Schatten der Hand erinnert an die Aufnahme vom 22. Dezember 1895.'],
+  marconi:['Transmitter and receiver of the first experiments, side by side instead of hundreds of metres apart. Simplified, sizes are estimated.','Sender und Empfänger der ersten Versuche, nebeneinander statt Hunderte Meter entfernt. Vereinfacht, die Maße sind geschätzt.'],
+  baird:['The principle of Baird’s transmitter with a disc of thirty holes and the doll he used for tests. How the parts stand is estimated.','Das Prinzip von Bairds Sender mit einer Scheibe mit dreißig Löchern und der Puppe seiner Versuche. Die Anordnung der Teile ist geschätzt.'],
   telescope:['Galileo’s telescope of about 1610, covered with leather, one year or two after this patent application. The stand is made up.','Galileis mit Leder bezogenes Fernrohr von etwa 1610, ein bis zwei Jahre nach diesem Patentantrag. Der Ständer ist erfunden.'],
   microscope:['Robert Hooke’s microscope after the plate in his book of 1665, much later than the first ones. No early one from 1590 is known for certain.','Robert Hookes Mikroskop nach der Tafel in seinem Buch von 1665, viel jünger als die ersten. Ein sicheres Stück von 1590 ist nicht bekannt.'],
   abacus:['A Chinese abacus with two beads above the bar and five below, a form that was common for centuries. Sizes are estimated.','Ein chinesischer Abakus mit zwei Kugeln über und fünf unter dem Steg, eine über Jahrhunderte übliche Form. Die Maße sind geschätzt.'],
@@ -49,16 +58,19 @@ export const looks={
 /** A model for src/planeStage.js. run(seconds) lets its parts move on, motion is the name of the button for it, look the first view. */
 const felt='#24443a'
 export async function buildInvention(id){
-  const {draw,build,motion,look,finish}=await files[id](),k=landKit()
+  const {draw,build,motion,look,finish,use}=await files[id](),k=landKit()
   if(build)return {...build(),felt,look}
   // Everything that moves follows the seconds run.
   k.cycle({state:t=>t})
-  draw(k)
+  // What a use of the model has changed, see use.js
+  const state={}
+  draw(k,state)
   const {cycle,...model}=k.made(),movers=model.group.children.filter(m=>model.parts[m.userData.part]?.kind==='motion').map(m=>[m,model.parts[m.userData.part]])
   const more=finish?.(model)
   let clock=0
-  return {...model,muzzles:[],felt,motion,look,...more,dispose(){model.dispose();more?.free()},...movers.length?{run(seconds){
+  const pose=seconds=>{for(const [mesh,part] of movers)mesh.matrix.multiplyMatrices(part.base,part.pose(seconds))}
+  return {...model,muzzles:[],felt,motion,look,...more,use,pose,state,dispose(){model.dispose();more?.free()},...movers.length?{run(seconds){
     clock+=seconds
-    for(const [mesh,part] of movers)mesh.matrix.multiplyMatrices(part.base,part.pose(clock))
+    pose(clock)
   }}:{}}
 }

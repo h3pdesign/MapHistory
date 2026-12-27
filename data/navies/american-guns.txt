@@ -40,3 +40,64 @@ england | Buckley-class destroyer escort | Geleitzerstörer der Buckley-Klasse |
 stewart-de-238 | Edsall-class destroyer escort | Geleitzerstörer der Edsall-Klasse | 1943 | danfs | 3x3in;2x40mm aa;3x21in tt
 mason | Evarts-class destroyer escort | Geleitzerstörer der Evarts-Klasse | 1944 | danfs | 3x3in;4x28mm aa;9x20mm aa
 slater | Cannon-class destroyer escort | Geleitzerstörer der Cannon-Klasse | 1944 | danfs | 3x3in;2x40mm aa;3x21in tt
+@navyfact https://www.navy.mil/Resources/Fact-Files/Display-FactFiles/Article/2169795/aircraft-carriers-cvn/ US Navy, fact file on aircraft carriers
+@navysite https://www.navysite.de/cvn/cvn65.html Unofficial US Navy Site, USS Enterprise
+enterprise-cvn-65 | Aircraft carrier with nuclear engines | Flugzeugträger mit Atomantrieb | 1964 | navysite | ~85 planes
+nimitz | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1975 | navyfact | ~60 planes
+dwight-d-eisenhower | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1977 | navyfact | ~60 planes
+carl-vinson | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1982 | navyfact | ~60 planes
+theodore-roosevelt | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1986 | navyfact | ~60 planes
+abraham-lincoln | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1989 | navyfact | ~60 planes
+george-washington-cvn-73 | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1992 | navyfact | ~60 planes
+john-c-stennis | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1995 | navyfact | ~60 planes
+harry-s-truman | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 1998 | navyfact | ~60 planes
+ronald-reagan | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 2003 | navyfact | ~60 planes
+george-h-w-bush | Nimitz-class aircraft carrier | Flugzeugträger der Nimitz-Klasse | 2009 | navyfact | ~60 planes
+gerald-r-ford | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2017 | navyfact | ~75 planes
+john-f-kennedy-cvn-79 | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+enterprise-cvn-80 | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+doris-miller | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+william-j-clinton | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+george-w-bush | Gerald R. Ford-class aircraft carrier | Flugzeugträger der Gerald-R.-Ford-Klasse | 2026 | navyfact | ~75 planes
+# Submarines
+f-4-1913 | F-class submarine | U-Boot der F-Klasse | 1913 | danfs | 4x18in tt
+o-5 | O-class submarine | U-Boot der O-Klasse | 1918 | danfs | 1x3in;4x18in tt
+o-12 | O-class submarine | U-Boot der O-Klasse | 1918 | danfs | 1x3in;4x18in tt
+s-4-1919 | S-class submarine, Navy design | U-Boot der S-Klasse, Marineentwurf | 1919 | danfs | 1x4in;4x21in tt
+s-5-1920 | S-class submarine, Navy design | U-Boot der S-Klasse, Marineentwurf | 1920 | danfs | 1x4in;4x21in tt
+s-44-1925 | S-class submarine, second group | U-Boot der S-Klasse, zweite Gruppe | 1925 | danfs | 1x4in;4x21in tt
+s-51-1922 | S-class submarine, last group | U-Boot der S-Klasse, letzte Gruppe | 1922 | danfs | 1x4in;5x21in tt
+argonaut-ss-166 | Submarine Argonaut, minelayer | U-Boot Argonaut, Minenleger | 1928 | danfs | 2x6in;4x21in tt
+narwhal-ss-167 | Narwhal-class submarine | U-Boot der Narwhal-Klasse | 1930 | danfs | 2x6in;6x21in tt
+nautilus-ss-168 | Narwhal-class submarine | U-Boot der Narwhal-Klasse | 1930 | danfs | 2x6in;6x21in tt
+sailfish | Salmon- or Sargo-class submarine | U-Boot der Salmon- oder Sargo-Klasse | 1939 | danfs | 1x3in;8x21in tt
+swordfish | Salmon- or Sargo-class submarine | U-Boot der Salmon- oder Sargo-Klasse | 1939 | danfs | 1x3in;8x21in tt
+seawolf-ss-197 | Salmon- or Sargo-class submarine | U-Boot der Salmon- oder Sargo-Klasse | 1939 | danfs | 1x3in;8x21in tt
+tautog | Tambor- or Gar-class submarine | U-Boot der Tambor- oder Gar-Klasse | 1940 | danfs | 1x3in;10x21in tt
+trout | Tambor- or Gar-class submarine | U-Boot der Tambor- oder Gar-Klasse | 1940 | danfs | 1x3in;10x21in tt
+gudgeon | Tambor- or Gar-class submarine | U-Boot der Tambor- oder Gar-Klasse | 1941 | danfs | 1x3in;10x21in tt
+growler-ss-215 | Gato-class submarine | U-Boot der Gato-Klasse | 1942 | danfs | 1x3in;2x20mm aa;10x21in tt
+albacore | Gato-class submarine | U-Boot der Gato-Klasse | 1942 | danfs | 1x3in;2x20mm aa;10x21in tt
+barb | Gato-class submarine | U-Boot der Gato-Klasse | 1942 | danfs | 1x3in;2x20mm aa;10x21in tt
+cod | Gato-class submarine | U-Boot der Gato-Klasse | 1943 | danfs | 1x3in;2x20mm aa;10x21in tt
+darter | Gato-class submarine | U-Boot der Gato-Klasse | 1943 | danfs | 1x3in;2x20mm aa;10x21in tt
+drum | Gato-class submarine | U-Boot der Gato-Klasse | 1941 | danfs | 1x3in;2x20mm aa;10x21in tt
+silversides | Gato-class submarine | U-Boot der Gato-Klasse | 1941 | danfs | 1x3in;2x20mm aa;10x21in tt
+trigger | Gato-class submarine | U-Boot der Gato-Klasse | 1942 | danfs | 1x3in;2x20mm aa;10x21in tt
+cavalla | Gato-class submarine | U-Boot der Gato-Klasse | 1944 | danfs | 1x3in;2x20mm aa;10x21in tt
+cobia | Gato-class submarine | U-Boot der Gato-Klasse | 1944 | danfs | 1x3in;2x20mm aa;10x21in tt
+dace | Gato-class submarine | U-Boot der Gato-Klasse | 1943 | danfs | 1x3in;2x20mm aa;10x21in tt
+flasher | Gato-class submarine | U-Boot der Gato-Klasse | 1943 | danfs | 1x3in;2x20mm aa;10x21in tt
+flier | Gato-class submarine | U-Boot der Gato-Klasse | 1943 | danfs | 1x3in;2x20mm aa;10x21in tt
+harder | Gato-class submarine | U-Boot der Gato-Klasse | 1942 | danfs | 1x3in;2x20mm aa;10x21in tt
+bowfin | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+skate-ss-305 | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+tang | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+batfish | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+archerfish | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+sealion-ss-315 | Balao-class submarine | U-Boot der Balao-Klasse | 1944 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+cochino | Balao-class submarine | U-Boot der Balao-Klasse | 1945 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+pampanito | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+parche | Balao-class submarine | U-Boot der Balao-Klasse | 1943 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+razorback | Balao-class submarine | U-Boot der Balao-Klasse | 1944 | danfs | 1x5in;1x40mm aa;1x20mm aa;10x21in tt
+torsk | Tench-class submarine | U-Boot der Tench-Klasse | 1944 | danfs | 2x5in;2x40mm aa;10x21in tt

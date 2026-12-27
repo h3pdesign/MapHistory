@@ -1,3 +1,6 @@
+import {num,say} from '../labs/bench.js'
+import {knock} from './sound.js'
+import {turning} from './use.js'
 import {across,brass,dark,drum,ease,iron,oak,pale,place,steel,stretch,upright} from './tools.js'
 export const motion=['Spin','Spinnen'],look=[36,20,1.02]
 const wool=['#e9dfc8','cloth'],cord=['#8d7a58','cloth'],rows=Array.from({length:8},(_,i)=>-.315+i*.09)
@@ -43,4 +46,14 @@ export function draw(k){
   const thread=z=>k.bar([0,0,z],[1,0,z],.0035,wool,.0035,5)
   k.moves(t=>stretch([clasp(t),.956],tip),()=>rows.forEach(thread))
   for(const odd of [0,1])k.moves(t=>stretch([odd?.08:-.24,.585],[clasp(t),.956]),()=>rows.forEach((z,i)=>i%2===odd&&thread(z)))
+}
+export function use(b,m){
+  let long=0,beat=0
+  const jenny=b.reading(say('Thread from the jenny','Garn der Jenny')),wheel=b.reading(say('From a spinning wheel','Vom Spinnrad'))
+  b.tell(say('One hand turns the wheel, the other pulls the clasp. Eight spindles twist eight threads at once, where a spinning wheel makes one. Spinners who feared for their bread broke into Hargreaves’s house and smashed his machines.','Eine Hand dreht das Rad, die andere zieht die Klemme. Acht Spindeln drehen acht Fäden zugleich, wo ein Spinnrad einen macht. Spinner, die um ihr Brot fürchteten, drangen in Hargreaves’ Haus ein und zerschlugen seine Maschinen.'))
+  return turning(b,m,say('Turn the wheel','Rad drehen'),{max:2.5,step:.1,value:0,where:[.05,.87,.7],reach:.25,show:v=>num(v*25)+say(' a minute',' je Minute')},(past,now)=>{
+    // Thread is made while the clasp goes out, not while it comes back.
+    const at=m.clock%8;if(at>.2&&at<5)long+=past*now*.23
+    wheel(num(long,1)+' m');jenny(num(long*8,1)+' m');if((beat+=past*now)>.6){beat=0;knock({f:480,long:.05,loud:.13})}
+  })
 }

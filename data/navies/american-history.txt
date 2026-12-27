@@ -2096,7 +2096,7 @@
 1946-05-21 | @paid
 1949-04-28 | Handed over to Turkey | An die Türkei übergeben
 
-= duncan d2
+= duncan-1942 d2
 1942-02-20 | @launch Kearny, Federal Shipbuilding
 1942-04-16 | @commission
 1942-10-12 | Sinks after the night battle off Cape Esperance | Sinkt nach der Nachtschlacht vor Kap Esperance
@@ -2487,7 +2487,7 @@
 1945 | @stars 1
 1960-06-20 | @paid
 
-= scott d6
+= scott-1943 d6
 1943-04-03 | @launch Philadelphia Navy Yard
 1943-07-20 | @commission
 1947-03-03 | @paid
@@ -2726,3 +2726,490 @@
 1944-05-10 | @commission
 1945 | @stars 4
 1959-01-30 | @paid
+
+@nuke-hazegray https://www.losthistory.net/hazegray/navhist/carriers/us_super.htm Haze Gray, US supercarriers
+@nuke-danfs https://www.history.navy.mil/research/histories/ship-histories/danfs/e/enterprise-cvan-65-viii-2001-2017.html Naval History and Heritage Command, Enterprise VIII
+@nuke-usni https://news.usni.org/2026/07/03/uss-nimitz-an-aircraft-carriers-final-journey USNI News, An aircraft carrier’s final journey
+@nuke-ike https://news.usni.org/2024/07/20/carrier-dwight-d-eisenhower-returns-home-following-seven-month-fight-with-houthi-drones-missiles USNI News, Eisenhower returns home
+@nuke-kpbs https://www.kpbs.org/news/military/2011/12/30/2-uss-carl-vinson-buries-osama-bin-laden-at-sea KPBS San Diego, The burial at sea
+@nuke-bush https://georgewbush-whitehouse.archives.gov/news/releases/2003/05/print/20030501-12.html The White House, the president on board
+@nuke-sf72 https://www.seaforces.org/usnships/cvn/CVN-72-USS-Abraham-Lincoln.htm Seaforces, USS Abraham Lincoln
+@nuke-sf75 https://www.seaforces.org/usnships/cvn/CVN-75-USS-Harry-S-Truman.htm Seaforces, USS Harry S. Truman
+@nuke-centcom https://www.centcom.mil/MEDIA/NEWS-ARTICLES/News-Article-View/Article/884458/us-navy-rescues-iranian-fishing-vessel-from-pirates-in-arabian-sea/ US Central Command, the rescue of the fishermen
+@nuke-npr https://www.npr.org/blogs/thetwo-way/2013/07/10/200808005/in-a-first-unmanned-navy-jet-lands-on-aircraft-carrier NPR, An unmanned jet lands on a carrier
+@nuke64 https://www.navysite.de/cvn/cvn65.html Unofficial US Navy Site, USS Enterprise
+@nuke68 https://www.navysite.de/cvn/cvn68.html Unofficial US Navy Site, USS Nimitz
+@nuke69 https://www.navysite.de/cvn/cvn69.html Unofficial US Navy Site, USS Dwight D. Eisenhower
+@nuke70 https://www.navysite.de/cvn/cvn70.html Unofficial US Navy Site, USS Carl Vinson
+@nuke71 https://www.navysite.de/cvn/cvn71.html Unofficial US Navy Site, USS Theodore Roosevelt
+@nuke72 https://www.navysite.de/cvn/cvn72.html Unofficial US Navy Site, USS Abraham Lincoln
+@nuke73 https://www.navysite.de/cvn/cvn73.html Unofficial US Navy Site, USS George Washington
+@nuke74 https://www.navysite.de/cvn/cvn74.html Unofficial US Navy Site, USS John C. Stennis
+@nuke75 https://www.navysite.de/cvn/cvn75.html Unofficial US Navy Site, USS Harry S. Truman
+@nuke76 https://www.navysite.de/cvn/cvn76.html Unofficial US Navy Site, USS Ronald Reagan
+@nuke77 https://www.airlant.usff.navy.mil/Organization/Aircraft-Carriers/USS-George-HW-Bush-CVN-77/Command-History/ US Navy, history of the George H. W. Bush
+@nuke78 https://www.seaforces.org/usnships/cvn/CVN-78-USS-Gerald-R-Ford.htm Seaforces, USS Gerald R. Ford
+@nuke79 https://www.seaforces.org/usnships/cvn/CVN-79-USS-John-F-Kennedy.htm Seaforces, John F. Kennedy
+@nuke80 https://news.usni.org/2022/04/05/hii-lays-keel-of-future-aircraft-carrier-uss-enterprise USNI News, Keel laid, 2022
+@nuke81 https://www.navalnews.com/naval-news/2026/12/hii-lays-keel-of-aircraft-carrier-doris-miller-cvn-81/ Naval News, Keel of the Doris Miller laid, 2026
+@nuke82 https://news.usni.org/2025/01/13/white-house-next-two-aircraft-carriers-named-for-bill-clinton-george-w-bush USNI News, Names of the next two carriers, 2025
+
+= enterprise-cvn-65 nuke64
+1958-02-04 | @laid
+1960-09-24 | @launch Newport News Shipbuilding
+1961-11-25 | @commission
+1962-10 | In the blockade of Cuba | Bei der Blockade Kubas
+1964-07-31 | Begins the voyage round the world without fuel, back on 3 October | Beginn der Weltumrundung ohne Brennstoffaufnahme, zurück am 3. Oktober
+1965-12-02 | First strikes on Vietnam | Erste Angriffe auf Vietnam
+1969-01-14 | A rocket explodes on deck, 28 dead | Eine Rakete explodiert an Deck, 28 Tote
+1982 | Back from the shipyard with a new island | Mit neuer Insel zurück aus der Werft | nuke-hazegray
+2001-10-07 | First strikes on Afghanistan | Erste Angriffe auf Afghanistan | nuke-danfs
+2012-12-01 | @paid | nuke-danfs
+2017-02-03 | @struck | nuke-danfs
+
+= nimitz nuke68
+1968-06-22 | @laid
+1972-05-13 | @launch Newport News Shipbuilding
+1975-05-03 | @commission
+1980-04-24 | Eight helicopters leave for Iran to free the hostages, the attempt fails | Acht Hubschrauber starten zur Befreiung der Geiseln im Iran, der Versuch scheitert
+1981-05-26 | A Prowler crashes on deck at night, 14 dead | Eine Prowler stürzt nachts auf das Deck, 14 Tote
+1981-08-19 | Her Tomcats shoot down two Libyan fighters | Ihre Tomcats schießen zwei libysche Kampfflugzeuge ab
+1998-05-29 | Into the yard for new nuclear fuel, until 2001 | Für neuen Kernbrennstoff in die Werft, bis 2001
+2026-07-09 | Reaches Norfolk on her last voyage | Erreicht auf ihrer letzten Reise Norfolk | nuke-usni
+
+= dwight-d-eisenhower nuke69
+1970-08-15 | @laid
+1975-10-11 | @launch Newport News Shipbuilding
+1977-10-18 | @commission
+1990-08 | In the Red Sea after the attack on Kuwait | Im Roten Meer nach dem Angriff auf Kuwait
+1994-09-14 | Leaves for Haiti with soldiers and helicopters of the Army | Läuft mit Soldaten und Hubschraubern des Heeres nach Haiti aus
+1994-10-20 | Sails for the Mediterranean with women in the crew | Fährt mit Frauen in der Besatzung ins Mittelmeer
+2023-10-14 | Leaves Norfolk, fights in the Red Sea until June | Verlässt Norfolk, Kämpfe im Roten Meer bis Juni | nuke-ike
+2024-07-14 | Back in Norfolk | Zurück in Norfolk | nuke-ike
+
+= carl-vinson nuke70
+1975-10-11 | @laid
+1980-03-15 | @launch Newport News Shipbuilding
+1982-03-13 | @commission
+2001-10-07 | First strikes on Afghanistan | Erste Angriffe auf Afghanistan
+2010-01-15 | Brings help to Haiti after the earthquake | Bringt Hilfe nach Haiti nach dem Erdbeben
+2011-05 | Osama bin Laden is buried at sea | Osama bin Laden wird auf See bestattet | nuke-kpbs
+2021-08-02 | Sails with the first F-35C | Läuft mit den ersten F-35C aus
+
+= theodore-roosevelt nuke71
+1981-10-31 | @laid
+1984-10-27 | @launch Newport News Shipbuilding
+1986-10-25 | @commission
+1991-01-17 | In the Gulf War from the first day | Vom ersten Tag an im Golfkrieg
+1999-04-06 | In the war over Kosovo | Im Krieg um das Kosovo
+2001-10-15 | Reaches the Arabian Sea for the war in Afghanistan | Erreicht für den Krieg in Afghanistan das Arabische Meer
+2020-03-27 | At Guam with the coronavirus on board | Mit dem Coronavirus an Bord in Guam
+
+= abraham-lincoln nuke72
+1984-11-03 | @laid
+1988-02-13 | @launch Newport News Shipbuilding
+1989-11-11 | @commission
+1991-06 | Carries people away from the eruption of Pinatubo | Bringt Menschen vor dem Ausbruch des Pinatubo in Sicherheit
+2003-05-01 | President Bush speaks on board | Präsident Bush spricht an Bord | nuke-bush
+2005-01 | Helps off Sumatra after the tsunami | Hilft vor Sumatra nach dem Tsunami
+2025-11-21 | Sails for 321 days, until October 2026 | Läuft für 321 Tage aus, bis Oktober 2026 | nuke-sf72
+
+= george-washington-cvn-73 nuke73
+1986-08-25 | @laid
+1990-07-21 | @launch Newport News Shipbuilding
+1992-07-04 | @commission
+1994-06-05 | Off Normandy for the anniversary of D-Day | Vor der Normandie zum Jahrestag der Landung
+2001-09-11 | Off New York | Vor New York
+2008-05-22 | A fire damages many rooms | Ein Brand beschädigt viele Räume
+2008-09-25 | Reaches Yokosuka | Ankunft in Yokosuka
+2017-08-04 | Into the yard for new nuclear fuel, until May 2023 | Für neuen Kernbrennstoff in die Werft, bis Mai 2023
+2024-11 | Again based at Yokosuka | Wieder in Yokosuka stationiert
+
+= john-c-stennis nuke74
+1991-03-13 | @laid
+1993-11-13 | @launch Newport News Shipbuilding
+1995-12-09 | @commission
+2001-12-16 | Joins the war in Afghanistan | Kommt in den Krieg in Afghanistan
+2012-01-05 | The Kidd of her group frees Iranian fishermen from pirates | Die Kidd aus ihrem Verband befreit iranische Fischer von Piraten | nuke-centcom
+2021-05-07 | Into the yard for new nuclear fuel | Für neuen Kernbrennstoff in die Werft
+
+= harry-s-truman nuke75
+1993-11-29 | @laid
+1996-09-07 | @launch Newport News Shipbuilding
+1998-07-25 | @commission
+2005-09 | Helps New Orleans after the hurricane Katrina | Hilft New Orleans nach dem Hurrikan Katrina
+2024-12-22 | The Gettysburg shoots down one of her fighters by mistake | Die Gettysburg schießt versehentlich eines ihrer Kampfflugzeuge ab | nuke-sf75
+2025-02-12 | Collides with a freighter near Port Said | Stößt vor Port Said mit einem Frachter zusammen | nuke-sf75
+2026-09-30 | Into the yard for new nuclear fuel | Für neuen Kernbrennstoff in die Werft | nuke-sf75
+
+= ronald-reagan nuke76
+1998-02-12 | @laid
+2001-03 | @launch Newport News Shipbuilding
+2003-07-12 | @commission
+2011-03 | Helps Japan after the tsunami | Hilft Japan nach dem Tsunami
+2015-10-01 | Reaches her new home port Yokosuka | Ankunft im neuen Heimathafen Yokosuka
+2024-05 | Leaves Japan for Bremerton | Verlässt Japan nach Bremerton
+
+= george-h-w-bush nuke77
+2003-09-06 | @laid
+2006-09-23 | @launch Newport News Shipbuilding
+2009-01-10 | @commission
+2013-05 | The X-47B takes off, the first jet without a pilot | Die X-47B startet, das erste Strahlflugzeug ohne Piloten
+2013-07-10 | The X-47B lands on the deck | Die X-47B landet auf dem Deck | nuke-npr
+2014 | Strikes on the Islamic State | Angriffe auf den Islamischen Staat
+
+= gerald-r-ford nuke78
+2009-11-14 | @laid
+2013-10-11 | @launch Newport News Shipbuilding
+2013-11-09 | Christened by Susan Ford Bales, the president’s daughter | Getauft von Susan Ford Bales, der Tochter des Präsidenten
+2017-07-22 | @commission
+2021-06-18 | A charge of 18 tonnes explodes beside her as a test | Zur Probe explodiert neben ihr eine Ladung von 18 Tonnen
+2022-10-04 | Begins her first voyage with allies | Beginnt ihre erste Fahrt mit Verbündeten
+2023-05-02 | Sails for the Mediterranean, until January 2024 | Fahrt ins Mittelmeer, bis Januar 2024
+2025-06-24 | Leaves Norfolk for 326 days | Verlässt Norfolk für 326 Tage
+2026-05-16 | Back in Norfolk | Zurück in Norfolk
+
+= john-f-kennedy-cvn-79 nuke79
+2015-08-22 | @laid
+2019-10-29 | @launch Newport News Shipbuilding
+2019-12-07 | Christened by Caroline Kennedy | Getauft von Caroline Kennedy
+2026-01-28 | First trials at sea | Erste Erprobung auf See
+
+= enterprise-cvn-80 nuke80
+2022-04-05 | @laid
+2022-08-27 | Keel ceremony, with steel of the old Enterprise | Feier der Kiellegung, mit Stahl der alten Enterprise
+
+= doris-miller nuke81
+2020-01-20 | The Navy announces the name | Die Marine gibt den Namen bekannt
+2026-12-05 | @laid
+
+= william-j-clinton nuke82
+2025-01-13 | The name is announced | Der Name wird bekannt gegeben
+
+= george-w-bush nuke82
+2025-01-13 | The name is announced | Der Name wird bekannt gegeben
+
+# Submarines
+
+= f-4-1913 d2
+1912-01-06 | @launch Seattle, Moran Brothers
+1913-05 | @commission
+1915-03-25 | Sinks off Honolulu with 21 men | Sinkt vor Honolulu mit 21 Mann
+1915-08-29 | Raised with pontoons | Mit Pontons gehoben
+
+= o-5 d5
+1917-11-11 | @launch Quincy, Fore River
+1918-06 | @commission
+1923-10-28 | Rammed by the steamer Abangarez, three men die | Vom Dampfer Abangarez gerammt, drei Mann sterben
+1923-10-29 | Two men freed after 31 hours | Zwei Mann nach 31 Stunden befreit
+
+= o-12 d5
+1917-09-29 | @launch Bridgeport, Lake Torpedo Boat
+1918-10 | @commission
+1924-06-17 | @paid
+1931-08-31 | Goes under the pack ice as the Nautilus of Hubert Wilkins | Fährt als Nautilus von Hubert Wilkins unter das Packeis
+1931-11-20 | Scuttled near Bergen | Bei Bergen versenkt
+
+= s-4-1919 d6
+1919-08-27 | @launch Portsmouth Navy Yard, New Hampshire
+1919-11-19 | @commission
+1927-12-17 | Rammed by the destroyer Paulding, 40 men die | Vom Zerstörer Paulding gerammt, 40 Mann sterben
+1928-03-17 | Raised | Gehoben
+1936-05-15 | Sunk as a target | Als Zielschiff versenkt
+
+= s-5-1920 d6
+1919-11-10 | @launch Portsmouth Navy Yard, New Hampshire
+1920-03-06 | @commission
+1920-09-01 | Sinks during a dive off Delaware | Sinkt beim Tauchen vor Delaware
+1920-09-03 | All 40 men freed through a hole in the stern | Alle 40 Mann durch ein Loch im Heck befreit
+
+= s-44-1925 d6
+1923-10-27 | @launch Quincy, Bethlehem Steel
+1925-02-16 | @commission
+1942-05-12 | Sinks the repair ship Shoei Maru | Versenkt das Werkstattschiff Shoei Maru
+1942-08-10 | Sinks the heavy cruiser Kako off Kavieng | Versenkt den Schweren Kreuzer Kako vor Kavieng
+1943-10-07 | Sunk off the Kurils, two men survive | Vor den Kurilen versenkt, zwei Mann überleben
+
+= s-51-1922 d6
+1921-08-20 | @launch Bridgeport, Lake Torpedo Boat
+1922-06-24 | @commission
+1925-09-25 | Rammed by the steamer City of Rome, 33 men die | Vom Dampfer City of Rome gerammt, 33 Mann sterben
+1926-07-05 | Raised | Gehoben
+
+= argonaut-ss-166 d1
+1927-11-10 | @launch Portsmouth Navy Yard, New Hampshire
+1928-04-02 | @commission
+1941-12-07 | On patrol off Midway when Japan attacks | Auf Patrouille vor Midway, als Japan angreift
+1942-08-17 | Lands Marines on Makin | Setzt Marineinfanterie auf Makin ab
+1943-01-10 | Sunk by destroyers off New Britain | Von Zerstörern vor Neubritannien versenkt
+1945 | @stars 3
+
+= narwhal-ss-167 d5
+1929-12-17 | @launch Portsmouth Navy Yard, New Hampshire
+1930-05-15 | @commission
+1941-12-07 | Fires on the aircraft at Pearl Harbor | Beschießt die Flugzeuge in Pearl Harbor
+1943-05-11 | Lands Army scouts on Attu | Setzt Kundschafter des Heeres auf Attu ab
+1945-04-23 | @paid
+1945-05-19 | @struck
+1945 | @stars 15
+
+= nautilus-ss-168 d5
+1930-03-15 | @launch Mare Island Navy Yard, California
+1930-07-01 | @commission
+1942-06-04 | Attacks the Japanese fleet off Midway | Greift vor Midway die japanische Flotte an
+1942-08-17 | Lands Marines on Makin | Setzt Marineinfanterie auf Makin ab
+1943-05-11 | Lands Army scouts on Attu | Setzt Kundschafter des Heeres auf Attu ab
+1945-06-30 | @paid
+1945 | @stars 14
+
+= sailfish d6
+1938-09-14 | @launch Portsmouth Navy Yard, New Hampshire
+1939-03-01 | @commission
+1939-05-23 | Sinks as the Squalus, 26 men die, 33 are rescued | Sinkt als Squalus, 26 Mann sterben, 33 werden gerettet
+1939-09-13 | Raised | Gehoben
+1940-05-15 | In service again as the Sailfish | Als Sailfish wieder in Dienst
+1943-12-04 | Sinks the carrier Chuyo | Versenkt den Flugzeugträger Chuyo
+1945-10-27 | @paid
+1945 | @stars 9
+1948-06-18 | @sold
+
+= swordfish d6
+1939-04-01 | @launch Mare Island Navy Yard, California
+1939-07-22 | @commission
+1941-12-16 | Sinks the Atsutasan Maru | Versenkt die Atsutasan Maru
+1942-02-20 | Takes President Quezon from Manila Bay | Holt Präsident Quezon aus der Bucht von Manila
+1945-01-12 | Probably sunk off Okinawa | Wahrscheinlich vor Okinawa versenkt
+1945 | @stars 8
+
+= seawolf-ss-197 d6
+1939-08-15 | @launch Portsmouth Navy Yard, New Hampshire
+1939-12-01 | @commission
+1942-01-28 | Brings ammunition to Corregidor | Bringt Munition nach Corregidor
+1944-10-03 | Lost near Morotai | Bei Morotai verloren
+1945 | @stars 13
+
+= tautog d7
+1940-01-27 | @launch Groton, Electric Boat
+1940-07-03 | @commission
+1941-12-07 | Fires on the aircraft at Pearl Harbor | Beschießt die Flugzeuge in Pearl Harbor
+1943-04-09 | Sinks the destroyer Isonami | Versenkt den Zerstörer Isonami
+1945-12-08 | @paid
+1945 | @stars 14
+1959-09-11 | @struck
+
+= trout d7
+1940-05-21 | @launch Portsmouth Navy Yard, New Hampshire
+1940-11-15 | @commission
+1942-02-04 | Loads the gold of the Philippines at Corregidor | Lädt in Corregidor das Gold der Philippinen
+1944-02-29 | Sunk by the destroyer Asashimo | Vom Zerstörer Asashimo versenkt
+1945 | @stars 11
+
+= gudgeon d3
+1941-01-25 | @launch Mare Island Navy Yard, California
+1941-04-21 | @commission
+1941-12-11 | Leaves for the first patrol off Japan | Läuft zur ersten Fahrt vor Japan aus
+1942-01-27 | Sinks the submarine I-73 | Versenkt das U-Boot I-73
+1943-04-28 | Sinks the liner Kamakura Maru | Versenkt den Passagierdampfer Kamakura Maru
+1945 | @stars 11
+
+= growler-ss-215 d3
+1941-11-02 | @launch Groton, Electric Boat
+1942-03-20 | @commission
+1942-07-05 | Sinks the destroyer Arare off Kiska | Versenkt vor Kiska den Zerstörer Arare
+1943-02-07 | Commander Gilmore gives his life for the boat | Kommandant Gilmore opfert sich für das Boot
+1944-11-08 | Lost west of the Philippines | Westlich der Philippinen verloren
+1945 | @stars 8
+
+= albacore d1
+1942-02-17 | @launch Groton, Electric Boat
+1942-06-01 | @commission
+1942-12-18 | Sinks the cruiser Tenryu | Versenkt den Kreuzer Tenryu
+1944-06-19 | Hits the carrier Taiho in the Philippine Sea | Trifft in der Philippinensee den Flugzeugträger Taiho
+1944-11-07 | Sunk by a mine off Hokkaido | Vor Hokkaido auf einer Mine gesunken
+1945 | @stars 9
+
+= barb d1
+1942-04-02 | @launch Groton, Electric Boat
+1942-07-08 | @commission
+1942-11-08 | Scouts for the landing in North Africa | Erkundet für die Landung in Nordafrika
+1944-09-17 | Sinks the carrier Unyo | Versenkt den Flugzeugträger Unyo
+1945-01-23 | Attacks ships at anchor in Namkwan Harbor | Greift Schiffe vor Anker im Hafen von Namkwan an
+1945-07-23 | Eight men blow up a train on Sakhalin | Acht Mann sprengen auf Sachalin einen Zug
+1945 | @stars 8
+1954-12 | Handed over to Italy | An Italien übergeben
+
+= cod d2
+1943-03-21 | @launch Groton, Electric Boat
+1943-06-21 | @commission
+1944-05-10 | Sinks the destroyer Karukaya | Versenkt den Zerstörer Karukaya
+1945-07-10 | Saves the crew of the Dutch submarine O 19 | Rettet die Besatzung des niederländischen U-Bootes O 19
+1945 | @stars 7
+1976-05-01 | Opens as a museum in Cleveland | Wird in Cleveland als Museum eröffnet
+
+= darter d2
+1943-06-06 | @launch Groton, Electric Boat
+1943-09-07 | @commission
+1944-10-23 | Sinks the cruiser Atago and hits the Takao | Versenkt den Kreuzer Atago und trifft die Takao
+1944-10-24 | Aground on Bombay Shoal | Strandet auf der Bombay-Untiefe
+1945 | @stars 4
+
+= drum d2
+1941-05-12 | @launch Portsmouth Navy Yard, New Hampshire
+1941-11-01 | @commission
+1942-05-02 | Sinks the seaplane carrier Mizuho | Versenkt den Seeflugzeugträger Mizuho
+1945 | @stars 12
+1946-02-16 | @paid
+1969-07-04 | Opens as a museum in Mobile | Wird in Mobile als Museum eröffnet
+
+= silversides d6
+1941-08-26 | @launch Mare Island Navy Yard, California
+1941-12-15 | @commission
+1942-05-10 | A gunner falls in a fight with a guard boat | Ein Kanonier fällt im Gefecht mit einem Wachboot
+1942-12-24 | Operation for appendicitis under water | Blinddarmoperation unter Wasser
+1945 | @stars 12
+1946-04-17 | @paid
+1987-08-07 | Moves to Muskegon as a museum | Kommt als Museum nach Muskegon
+
+= trigger d7
+1941-10-22 | @launch Mare Island Navy Yard, California
+1942-01-30 | @commission
+1943-06-10 | Damages the carrier Hiyo off Tokyo Bay | Beschädigt vor der Bucht von Tokio den Flugzeugträger Hiyo
+1945-03-28 | Sunk in the East China Sea | Im Ostchinesischen Meer versenkt
+1945 | @stars 11
+
+= cavalla d2
+1943-11-14 | @launch Groton, Electric Boat
+1944-02-29 | @commission
+1944-06-19 | Sinks the carrier Shokaku | Versenkt den Flugzeugträger Shokaku
+1945-09-02 | In Tokyo Bay at the surrender | Bei der Kapitulation in der Bucht von Tokio
+1945 | @stars 4
+1971-01-21 | Handed over as a museum at Galveston | In Galveston als Museum übergeben
+
+= cobia d2
+1943-11-28 | @launch Groton, Electric Boat
+1944-03-29 | @commission
+1944-07-18 | Sinks the Nissho Maru with tanks for Iwo Jima | Versenkt die Nissho Maru mit Panzern für Iwojima
+1945 | @stars 4
+1970-08-17 | Comes to Manitowoc as a memorial | Kommt als Denkmal nach Manitowoc
+
+= dace d2
+1943-04-25 | @launch Groton, Electric Boat
+1943-07-23 | @commission
+1944-10-23 | Sinks the cruiser Maya | Versenkt den Kreuzer Maya
+1944-10-24 | Takes the crew off the stranded Darter | Nimmt die Besatzung der gestrandeten Darter auf
+1945 | @stars 7
+1955-01-31 | Handed over to Italy | An Italien übergeben
+
+= flasher d2
+1943-06-20 | @launch Groton, Electric Boat
+1943-09-25 | @commission
+1944-07-19 | Sinks the cruiser Oi | Versenkt den Kreuzer Oi
+1944-12-22 | Sinks three tankers in one night | Versenkt in einer Nacht drei Tanker
+1945 | @stars 6
+1946-03-16 | @paid
+1959-06 | @struck
+
+= flier d2
+1943-07-11 | @launch Groton, Electric Boat
+1943-10-18 | @commission
+1944-08-13 | Sunk by a mine | Auf einer Mine gesunken
+1944-08-31 | Eight survivors picked up by the Redfin | Acht Überlebende von der Redfin abgeholt
+1945 | @stars 1
+
+= harder d3
+1942-08-19 | @launch Groton, Electric Boat
+1942-12-02 | @commission
+1944-04-13 | Sinks the destroyer Ikazuchi | Versenkt den Zerstörer Ikazuchi
+1944-06-06 | Attacks five destroyers in four days off Tawi-Tawi | Greift vor Tawi-Tawi in vier Tagen fünf Zerstörer an
+1944-08-24 | Sunk off Luzon | Vor Luzon versenkt
+1945 | @stars 6
+
+= bowfin d1
+1942-12-07 | @launch Portsmouth Navy Yard, New Hampshire
+1943-05-01 | @commission
+1944-08-22 | Sinks the Tsushima Maru with evacuated children | Versenkt die Tsushima Maru mit evakuierten Kindern
+1945 | @stars 8
+1981-04-01 | Opens as a museum at Pearl Harbor | Wird in Pearl Harbor als Museum eröffnet
+
+= skate-ss-305 d6
+1943-03-04 | @launch Mare Island Navy Yard, California
+1943-04-15 | @commission
+1943-12-25 | Damages the battleship Yamato | Beschädigt das Schlachtschiff Yamato
+1944-02-16 | Sinks the cruiser Agano | Versenkt den Kreuzer Agano
+1945 | @stars 8
+1946-07-01 | In the atomic test at Bikini | Beim Atomversuch vor Bikini
+1948-10-05 | Sunk as a target | Als Zielschiff versenkt
+
+= tang d7
+1943-08-17 | @launch Mare Island Navy Yard, California
+1943-10-15 | @commission
+1944-04-30 | Picks up 22 airmen off Truk | Holt vor Truk 22 Flieger aus dem Wasser
+1944-06-24 | Sinks four ships of one convoy off Nagasaki | Versenkt vor Nagasaki vier Schiffe eines Geleitzugs
+1944-10-24 | Sunk by her own torpedo | Vom eigenen Torpedo versenkt
+1945 | @stars 4
+
+= batfish d1
+1943-05-05 | @launch Portsmouth Navy Yard, New Hampshire
+1943-08-21 | @commission
+1945-02-10 | Sinks the submarine RO-55 | Versenkt das U-Boot RO-55
+1945-02-13 | Sinks the RO-113, the third in four nights | Versenkt RO-113, das dritte in vier Nächten
+1945 | @stars 9
+1946-04-06 | @paid
+1973-05 | Opens as a museum at Muskogee | Wird in Muskogee als Museum eröffnet
+
+= archerfish d1
+1943-05-28 | @launch Portsmouth Navy Yard, New Hampshire
+1943-09-04 | @commission
+1944-11-29 | Sinks the carrier Shinano | Versenkt den Flugzeugträger Shinano
+1945-09-02 | In Tokyo Bay at the surrender | Bei der Kapitulation in der Bucht von Tokio
+1945 | @stars 7
+1960-05 | Begins six years of measuring the seas | Beginnt mit sechs Jahren Meeresvermessung
+1968-10-19 | Sunk as a target | Als Zielschiff versenkt
+
+= sealion-ss-315 d6
+1943-10-31 | @launch Groton, Electric Boat
+1944-03-08 | @commission
+1944-09-12 | Sinks the Rakuyo Maru, unaware of the prisoners aboard | Versenkt die Rakuyo Maru, ohne von den Gefangenen an Bord zu wissen
+1944-11-21 | Sinks the battleship Kongo | Versenkt das Schlachtschiff Kongo
+1945 | @stars 5
+1970-02-20 | @paid
+1978-07-08 | Sunk as a target | Als Zielschiff versenkt
+
+= cochino d2
+1945-04-20 | @launch Groton, Electric Boat
+1945-08-25 | @commission
+1949-08-25 | Fire and explosion in the battery off Norway | Feuer und Explosion in der Batterie vor Norwegen
+1949-08-26 | Sinks, saved by the Tusk | Sinkt, Besatzung von der Tusk gerettet
+
+= pampanito d5
+1943-07-12 | @launch Portsmouth Navy Yard, New Hampshire
+1943-11-06 | @commission
+1944-09-15 | Saves 73 prisoners of war | Rettet 73 Kriegsgefangene
+1945-12-15 | @paid
+1945 | @stars 6
+1982-03-15 | Opens as a museum in San Francisco | Wird in San Francisco als Museum eröffnet
+
+= parche d5
+1943-07-24 | @launch Portsmouth Navy Yard, New Hampshire
+1943-11-20 | @commission
+1944-07-31 | Fights on the surface in the middle of a convoy | Kämpft über Wasser mitten in einem Geleitzug
+1945 | @stars 5
+1946-07-25 | In the atomic test at Bikini | Beim Atomversuch vor Bikini
+1969-11-08 | @struck
+
+= razorback d6
+1944-01-27 | @launch Portsmouth Navy Yard, New Hampshire
+1944-04-03 | @commission
+1945-09-02 | In Tokyo Bay at the surrender | Bei der Kapitulation in der Bucht von Tokio
+1945 | @stars 5
+1970-11-30 | Handed over to Turkey as the Muratreis | Als Muratreis an die Türkei übergeben
+2001 | Leaves the Turkish navy | Verlässt die türkische Marine
+2004-08-29 | Arrives at North Little Rock | Kommt in North Little Rock an
+
+= torsk d7
+1944-09-06 | @launch Portsmouth Navy Yard, New Hampshire
+1944-12-16 | @commission
+1945-08-14 | Sinks the last two warships of the war | Versenkt die letzten zwei Kriegsschiffe des Krieges
+1945 | @stars 2
+1964-03-04 | @paid
+1972-09 | Comes to Baltimore as a museum | Kommt als Museum nach Baltimore
