@@ -8,6 +8,8 @@
 #     {1} {2} in the address stand for book and chapter, several addresses begin with their first book, as 1=https://… 3=https://…, urn: for a text at Perseus
 #   quote KEY | REF place | English | German
 #   used KEY | KEYS of the historians whose works this one used, named or continued
+#   native KEY | the name in Greek or Latin
+#   books KEY | English title of a work | number of its books | those that survive, whole or in large part, first:last, - for none
 #   life YEAR KEYS | English title of an event of the chronologies in which these people take part
 place Miletus 27.278 37.53 Miletus~Milet
 place Halicarnassus 27.424 37.038 Halicarnassus~Halikarnassos
@@ -432,3 +434,90 @@ life 416 orosius | Orosius writes against the pagans
 life 449 priscus | Priscus dines with Attila
 life 500 zosimus | Zosimus blames the fall of Rome on the new faith
 life 533 procopius | Procopius spies in Syracuse
+
+# Names in their own language, and how much of each work is left. Works whose number of books is disputed or not known have no line.
+native hecataeus | Ἑκαταῖος
+native herodotus | Ἡρόδοτος
+native hellanicus | Ἑλλάνικος
+native thucydides | Θουκυδίδης
+native xenophon | Ξενοφῶν
+native ctesias | Κτησίας
+native philistus | Φίλιστος
+native ephorus | Ἔφορος
+native theopompus | Θεόπομπος
+native callisthenes | Καλλισθένης
+native ptolemy | Πτολεμαῖος
+native hieronymus | Ἱερώνυμος
+native megasthenes | Μεγασθένης
+native berossus | Βηρωσσός
+native manetho | Μανέθων
+native timaeus | Τίμαιος
+native polybius | Πολύβιος
+native posidonius | Ποσειδώνιος
+native pictor | Quintus Fabius Pictor
+native cato | Marcus Porcius Cato
+native caesar | Gaius Iulius Caesar
+native sallust | Gaius Sallustius Crispus
+native nepos | Cornelius Nepos
+native livy | Titus Livius
+native trogus | Pompeius Trogus
+native velleius | Velleius Paterculus
+native curtius | Quintus Curtius Rufus
+native plinyelder | Gaius Plinius Secundus
+native tacitus | Publius Cornelius Tacitus
+native suetonius | Gaius Suetonius Tranquillus
+native florus | Florus
+native diodorus | Διόδωρος
+native dionysius | Διονύσιος
+native strabo | Στράβων
+native nicolaus | Νικόλαος
+native josephus | Φλάβιος Ἰώσηπος
+native plutarch | Πλούταρχος
+native arrian | Ἀρριανός
+native appian | Ἀππιανός
+native pausanias | Παυσανίας
+native dio | Κάσσιος Δίων
+native herodian | Ἡρωδιανός
+native eusebius | Εὐσέβιος
+native ammianus | Ammianus Marcellinus
+native eutropius | Eutropius
+native orosius | Orosius
+native priscus | Πρίσκος
+native zosimus | Ζώσιμος
+native procopius | Προκόπιος
+books hecataeus | Journey round the World | 2 | -
+books herodotus | Histories | 9 | 1:9
+books thucydides | The Peloponnesian War | 8 | 1:8
+books xenophon | Anabasis | 7 | 1:7
+books xenophon | Hellenica | 7 | 1:7
+books philistus | History of Sicily | 11 | -
+books ephorus | General history | 30 | -
+books theopompus | Hellenica; Philippica | 70 | -
+books berossus | Babyloniaca | 3 | -
+books timaeus | Histories | 38 | -
+books polybius | Histories | 40 | 1:5
+books cato | Origins | 7 | -
+books caesar | The Gallic War | 8 | 1:8
+books caesar | The Civil War | 3 | 1:3
+books livy | From the Foundation of the City | 142 | 1:10 21:45
+books trogus | Philippic Histories | 44 | -
+books curtius | History of Alexander | 10 | 3:10
+books diodorus | Library of History | 40 | 1:5 11:20
+books dionysius | Roman Antiquities | 20 | 1:11
+books strabo | Geography | 17 | 1:17
+books nicolaus | Universal History; Life of Augustus | 144 | -
+books josephus | The Jewish War | 7 | 1:7
+books josephus | Jewish Antiquities | 20 | 1:20
+books arrian | Anabasis of Alexander | 7 | 1:7
+books appian | Civil Wars | 5 | 1:5
+books pausanias | Description of Greece | 10 | 1:10
+books dio | Roman History | 80 | 36:60
+books herodian | History after Marcus | 8 | 1:8
+books eusebius | Church History | 10 | 1:10
+books eusebius | Life of Constantine | 4 | 1:4
+books ammianus | Roman History | 31 | 14:31
+books eutropius | Short History | 10 | 1:10
+books orosius | History against the Pagans | 7 | 1:7
+books priscus | Byzantine History | 8 | -
+books zosimus | New History | 6 | 1:6
+books procopius | The Wars | 8 | 1:8

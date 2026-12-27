@@ -3,7 +3,7 @@
 
 python3 scripts/historians.py [FOLDER]          needs shapely, with FOLDER also the portraits and Pillow
 
-map.json holds the people and passages, travels.json the overview of their journeys.
+map.json holds the people and passages, lives.json a map of the homes of each, travels.json the overview of their journeys.
 
 Reads data/historians.txt and data/historians-passages.txt, which describe their own formats, and the chronologies.
 With FOLDER it fetches the portraits as scripts/weimar.py does and writes public/art/people/KEY.webp.
@@ -93,6 +93,12 @@ for line in lines('historians.txt'):
         elif kind=='quote':
             ref,place = rest[0].split()
             people[key][11]['quote'] = [*rest[1:],*works[ref][1:3],place,address(works[ref],place)]
+        elif kind=='native':people[key][11]['native'] = rest[0]
+        elif kind=='books':
+            work, = [w for w in people[key][11]['works'] if w[0]==rest[0]]
+            left = [] if rest[2]=='-' else [years(part) for part in rest[2].split()]
+            assert all(1<=a<=b<=int(rest[1]) for a,b in left)
+            work.append([int(rest[1]),left])
         elif kind=='used':people[key][11]['used'] = rest[0].split()
         else:
             assert kind=='life'
@@ -168,6 +174,14 @@ data = dict(groups=list(groups.values()),people=list(people.values()),places=pla
 text = json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n'
 file.write_text(text)
 print(len(people),'people,',len(places),'places,',len(meetings),'events of their lives,',len(passages),'passages,',len(pictures),'pictures,',len(text)//1024+1,'KB')
+
+# A small map with the homes of each.
+from shapely.geometry import shape
+from lifemap import chart
+ground = [shape(part).buffer(0) for part in json.loads((root/'public/land.json').read_text())['geometries']]
+text = json.dumps({key:chart(ground,[places[home[0]][:2] for home in person[10]]) for key,person in people.items()},separators=(',',':'))+'\n'
+(out/'lives.json').write_text(text)
+print('maps of their lives,',len(text)//1024+1,'KB')
 
 # The journeys on one drawing: the land, and the course and stops of each, in units of a tenth.
 import shapely

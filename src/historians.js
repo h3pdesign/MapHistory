@@ -5,6 +5,7 @@ import {years} from './people.js'
 import {personPage} from './personPage.js'
 import {backButton,goBack,leaving} from './trail.js'
 import {detailPage} from './closeDetail.js'
+import {historianProfile} from './historianProfile.js'
 import './ordersOverview.css'
 import './historians.css'
 
@@ -24,11 +25,13 @@ const plain=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCa
 const from=-800,to=600,at=year=>Math.max(0,Math.min(100,(year-from)/(to-from)*100))
 const dated=text=>t(text,text.replace('BCE','v. Chr.').replace('c. ','um '))
 
-let data,travels
+let data,travels,cuts
 /** Opens the overview. start is a view, the key of a historian, or what place() kept.
  *  play(key) follows a journey on the map, visit('year title') opens an event, show(key) a historian there. */
 export async function openHistorians(root,actions,start='cards'){
-  const {groups,people,places,meetings,passages,pictures}=await (data??=read('historians/map').catch(error=>{data=null;throw error}))
+  const all=await (data??=read('historians/map').catch(error=>{data=null;throw error})),{groups,people,passages,pictures}=all
+  // The busts that the museum has cut out. Without them the pages show the photographs.
+  const shapes=await (cuts??=read('lineages/cut/museum').then(found=>found.historians).catch(()=>{cuts=null;return {}}))
   const name=i=>t(...people[i].slice(4,6)),short=i=>t(...people[i].slice(2,4)),told=i=>passages.filter(p=>p[5]===i)
   const tone=(el,i)=>{el.style.setProperty('--tone',groups[people[i][1]][0]);return el}
   const picture=(i,large)=>{
@@ -156,29 +159,33 @@ export async function openHistorians(root,actions,start='cards'){
   }
   const cite=p=>link(short(p[5])+', '+t(p[6],p[7])+' '+p[8],p[11])
   const quote=p=>tone(make('div','passage',Object.assign(press('',()=>visitPage(p[5]),picture(p[5])),{title:name(p[5]),ariaLabel:name(p[5])}),make('p','',t(p[9],p[10])+' ',cite(p))),p[5])
+  // The bust cut out before the colour of the group, a picture as it is, or a sheet of papyrus with the name.
+  function stage(i){
+    const [key]=people[i],[kind,width,height]=shapes[key]||[],{native}=people[i][11]
+    if(!pictures[key])return make('div','rulerStage papyrusName',make('span','',native))
+    if(kind!=='bust')return make('div','historianLarge',picture(i,true))
+    const image=Object.assign(new Image(width,height),{alt:name(i),src:`./lineages/cut/historians/${key}.webp`})
+    image.style.setProperty('--tall',Math.round(height*1.15)+'px')
+    return make('div','rulerStage',image)
+  }
   const visitPage=i=>{leaving();page(i)}
   function page(i){
     if(open<0)scrolled=body.scrollTop
     open=i
-    const [key,group,,,,,,,en,de,homes,{dates,covers:[a,b,...what],works,used,quote:said,journey,source}]=people[i],own=told(i),lives=meetings.filter(m=>m[1].includes(i)),image=pictures[key],caption=make('figcaption')
+    const [key,group,,,,,,,en,de,,{dates,quote:said,native,source}]=people[i],image=pictures[key],caption=make('figcaption')
     if(image){
       const [file,author,licence,address,...shows]=image,page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
-      caption.append(t(...shows)+'. ',make('small','',(author?author+' · ':'')+(licence==='Public domain'?t(licence,'Gemeinfrei'):licence)+' · ',link('Wikimedia Commons',address&&licence==='Public domain'?address:page)))
+      caption.append(t(...shows)+'. ',make('small','',(author?author+' · ':'')+(licence==='Public domain'?t(licence,'Gemeinfrei'):licence)+' · ',shapes[key]?.[0]==='bust'&&t('cut out','freigestellt')+' · ',link('Wikimedia Commons',address&&licence==='Public domain'?address:page)))
     }else caption.append(t('No portrait of him is known.','Ein Bildnis von ihm ist nicht bekannt.'))
-    const facts=[[t('Tells of','Erzählt von'),`${t(...what)}, ${years(a,b)}`],
-      [t('Lived in','Lebte in'),homes.map(([place,c,d,guess])=>`${t(...places[place].slice(2))} (${guess?t('c. ','um '):''}${years(c,d)})`).join(', ')],
-      used.length&&[t('Used or continued','Benutzte oder setzte fort'),chips(used)],users(i).length&&[t('Used by','Benutzt von'),chips(users(i))]].filter(Boolean)
-    const extra=[]
-    if(journey){
-      const slot=make('section','',make('h3','',t('Journey','Reise')),make('div','personLinks',press('primary',play(key),createElement(Play),t('Follow the journey','Reise verfolgen')),press('',()=>{leaving();trip=key;scrolled=0;choose('journeys')},t('All journeys on one map','Alle Reisen auf einer Karte'))))
-      extra.push(slot)
-    }
-    if(lives.length)extra.push(make('section','',make('h3','',t('From the life','Aus dem Leben')),make('ul','personWorks',...lives.map(([year,,,,title,titel,text,wort])=>make('li','',make('span','year',years(year)),make('div','',press('workTitle',visit(year,title),t(title,titel)),text&&make('p','',t(text,wort))))))))
-    if(own.length)extra.push(make('section','',make('h3','',t(`Events with a passage (${own.length})`,`Ereignisse mit Textstelle (${own.length})`)),make('ul','personWorks',...own.map(p=>make('li','',make('span','year',years(p[0])),make('div','',press('workTitle',visit(p[0],p[1]),t(p[1],p[2])),make('p','',t(p[9],p[10])+' ',link(t(p[6],p[7])+' '+p[8],p[11]))))))))
-    const about=tone(make('div','personPage orderPage historianPage'),i)
-    about.append(...personPage({portrait:[make('div','historianLarge',picture(i,true)),caption],dates:t(...dates),name:name(i),text:t(en,de),facts,
-      heading:t('Works','Werke'),works:works.map(([title,titel,text,wort,url])=>({year:'',title:t(title,titel),text:t(text,wort),links:url?[link(t('Read in English','Auf Englisch lesen'),url)]:[]})),extra,links:[link(t('Source: ','Quelle: ')+source[0],source[1])]}))
-    if(said)about.querySelector('.personText dl').before(make('blockquote','',make('p','',t(said[0],said[1])),link(short(i)+', '+t(said[2],said[3])+' '+said[4],said[5])))
+    const about=tone(make('div','personPage orderPage rulerPage historianPage'),i),links=[link(t('Source: ','Quelle: ')+source[0],source[1])]
+    about.append(...personPage({portrait:[stage(i),caption],dates:t(...dates),name:name(i),text:t(en,de)}))
+    const text=about.querySelector('.personText')
+    if(native!==name(i))text.querySelector('h2').append(make('small','lineNative',native))
+    if(said)text.append(make('blockquote','',make('p','',t(said[0],said[1])),link(short(i)+', '+t(said[2],said[3])+' '+said[4],said[5])))
+    const {intro,board}=historianProfile(i,{data:all,t,make,press,link,chips,name,short,picture,users,visit,play,quoteLink:p=>link(t(p[6],p[7])+' '+p[8],p[11]),
+      allJourneys:()=>{leaving();trip=key;scrolled=0;choose('journeys')}})
+    text.append(...intro)
+    about.append(board,make('div','personLinks historianSource',...links))
     body.replaceChildren(about)
     body.scrollTop=0
     tabs.hidden=true

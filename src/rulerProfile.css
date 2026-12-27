@@ -10,6 +10,10 @@
 
 .rulerTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .rulerTiles:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+/* Five in two rows without a gap. */
+.rulerTiles:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+.rulerTiles:has(>:nth-child(5):last-child) li{grid-column:span 2}
+.rulerTiles:has(>:nth-child(5):last-child) li:nth-child(n+4){grid-column:span 3}
 .rulerTiles li{position:relative;display:grid;align-content:start;gap:1px;padding:12px 13px 11px;border-radius:12px;background:color-mix(in srgb,var(--c) 13%,var(--surface))}
 .rulerTiles svg{position:absolute;top:11px;right:11px;width:20px;height:20px;color:var(--c)}
 .rulerTiles strong{padding-right:24px;font-size:19px;font-weight:680;line-height:1.2;letter-spacing:-.4px;overflow-wrap:break-word;hyphens:auto}
@@ -148,7 +152,9 @@
 }
 @media(max-width:700px){
   .rulerStage{height:300px}
-  .rulerTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rulerTiles,.rulerTiles:has(>:nth-child(5):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rulerTiles:has(>:nth-child(5):last-child) li:nth-child(n){grid-column:auto}
+  .rulerPage .rulerTiles li:last-child:nth-child(odd){grid-column:1/-1}
   .rulerTiles strong{font-size:17px}
   :is(#atlas,#rulers) .rulerBoard .rulerCard{padding:15px 14px 16px}
   .rulerAbility,.rulerDuel{grid-template-columns:minmax(0,1fr)}
