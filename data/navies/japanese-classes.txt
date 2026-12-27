@@ -29,7 +29,7 @@
 @nis https://www.navypedia.org/ships/japan/jap_aux_nisshin.htm Navypedia, Nisshin
 @akit https://www.navypedia.org/ships/japan/jap_aux_akitsushima.htm Navypedia, Akitsushima
 @waka https://www.navypedia.org/ships/japan/jap_aux_wakamiya.htm Navypedia, Wakamiya
-@haze http://hazegray.org/navhist/carriers/ijn_sea.htm Andrew Toppan, World Aircraft Carriers List, Japanese seaplane ships
+@haze https://hazegray.org/navhist/carriers/ijn_sea.htm Andrew Toppan, World Aircraft Carriers List, Japanese seaplane ships
 @tsuk https://warhistory.org/article/tsukuba-class War History, Tsukuba class
 @janac https://www.ibiblio.org/hyperwar/Japan/IJN/JANAC-Losses/ Joint Army-Navy Assessment Committee, Japanese Naval and Merchant Shipping Losses, 1947 (HyperWar)
 @oni https://archive.org/details/ONI222JTheJapaneseNavy US Office of Naval Intelligence, ONI 222-J, The Japanese Navy, 1945
@@ -264,32 +264,32 @@ arms 8x12.7cm 4t2;~33 planes
 ? The German liner Scharnhorst of the Norddeutscher Lloyd, caught in Japan by the outbreak of war in 1939 and bought by the navy in 1942. Not to be confused with the battleship of the same name. | Das deutsche Passagierschiff Scharnhorst des Norddeutschen Lloyd, 1939 vom Kriegsausbruch in Japan überrascht und 1942 von der Marine gekauft. Nicht zu verwechseln mit dem gleichnamigen Schlachtschiff.
 Shin'yō | wes | 1934-12 | 1943-12 | sub 1944-11-17
 
-= other | wakamiya | Seaplane carrier | Flugzeugmutterschiff | 111.3 x 14.7 | 234 | waka
+= auxiliary | wakamiya | Seaplane carrier | Flugzeugmutterschiff | 111.3 x 14.7 | 234 | waka
 rig Triple expansion engine, 10 knots | Dreifachexpansionsmaschine, 10 Knoten
 arms 2x7.6cm s;2x4.7cm aa;4 planes
 ? The former British steamer Lethington, taken in the war with Russia. In September 1914 her Farman seaplanes scouted and bombed the Germans at Tsingtao, the first air raids from a ship in history. The aircraft of the model are only like the real ones. | Der frühere britische Dampfer Lethington, im Krieg gegen Russland aufgebracht. Im September 1914 erkundeten und bombardierten ihre Farman-Wasserflugzeuge die Deutschen in Tsingtau, die ersten Luftangriffe von einem Schiff aus in der Geschichte. Die Flugzeuge des Modells sind den echten nur ähnlich.
 Wakamiya | dunc | 1901-09-21 | 1914-08-17 | struck 1931-04
 
-= other | chitose38 | Chitose-class seaplane tender | Wasserflugzeugträger der Chitose-Klasse | 192.5 x 18.8 | | haze
+= auxiliary | chitose38 | Chitose-class seaplane tender | Wasserflugzeugträger der Chitose-Klasse | 192.5 x 18.8 | | haze
 rig Steam turbines and diesel engines, 29 knots | Dampfturbinen und Dieselmotoren, 29 Knoten
 arms 4x12.7cm 2t2;12x25mm aa;~24 planes
 ? Four catapults and two dozen seaplanes; later they could also launch twelve midget submarines through their stern. After Midway both were rebuilt as light aircraft carriers. | Vier Katapulte und zwei Dutzend Wasserflugzeuge; später konnten sie auch zwölf Kleinst-U-Boote durch das Heck aussetzen. Nach Midway wurden beide zu leichten Flugzeugträgern umgebaut.
 Chitose | kure | 1936-11-29 | 1938-07-25 | made 1944-01 | chitose-1944 1938
 Chiyoda | kure | 1937-11-19 | 1938-12-15 | made 1943-10-31 | chiyoda 1938
 
-= other | mizuho | Seaplane tender | Wasserflugzeugträger | 192.5 x 18.8 | | miz
+= auxiliary | mizuho | Seaplane tender | Wasserflugzeugträger | 192.5 x 18.8 | | miz
 rig Diesel engines, 15,200 hp, 22 knots | Dieselmotoren, 15.200 PS, 22 Knoten
 arms 6x12.7cm 3t2;12x25mm aa;~24 planes
 ? Like the Chitose, but with diesel engines only. She was the first Japanese warship of her size that an American submarine sank. | Wie die Chitose, aber nur mit Dieselmotoren. Sie war das erste japanische Kriegsschiff ihrer Größe, das ein amerikanisches U-Boot versenkte.
 Mizuho | kob | 1938-05-16 | 1939-02-25 | sub 1942-05-02
 
-= other | nisshin42 | Seaplane tender and minelayer | Wasserflugzeugträger und Minenleger | 192.5 x 19.7 | | nis
+= auxiliary | nisshin42 | Seaplane tender and minelayer | Wasserflugzeugträger und Minenleger | 192.5 x 19.7 | | nis
 rig Diesel engines, 47,000 hp, 28 knots | Dieselmotoren, 47.000 PS, 28 Knoten
 arms 6x14cm 3t2;18x25mm aa;~20 planes
 ? Armed like a cruiser and able to carry seaplanes, mines or midget submarines. At Guadalcanal she served as a fast transport for tanks and heavy guns. | Bewaffnet wie ein Kreuzer und eingerichtet für Wasserflugzeuge, Minen oder Kleinst-U-Boote. Vor Guadalcanal diente sie als schneller Transporter für Panzer und schwere Geschütze.
 Nisshin | kure | 1939-11-30 | 1942-02-27 | air 1943-07-22
 
-= other | akitsushima | Flying boat tender | Flugboottender | 118.0 x 15.8 | | akit
+= auxiliary | akitsushima | Flying boat tender | Flugboottender | 118.0 x 15.8 | | akit
 rig Diesel engines, 8,000 hp, 19 knots | Dieselmotoren, 8000 PS, 19 Knoten
 arms 4x12.7cm 2t2;4x25mm aa
 ? Her crane could lift a flying boat of the type Kawanishi H8K on to the stern for repairs. | Ihr Kran konnte ein Flugboot vom Typ Kawanishi H8K zur Reparatur auf das Heck heben.
