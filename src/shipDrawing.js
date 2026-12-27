@@ -71,8 +71,8 @@ export function createDrawing(host,ship){
     svg.classList.add('resSheet')
     svg.setAttribute('aria-label',t(sheets[state.sheet]))
     const box=svg.getAttribute('viewBox').split(' ').map(Number),old=view
-    // Wide sheets need less height.
-    stage.style.maxHeight=Math.max(220,stage.clientWidth*box[3]/box[2])+'px'
+    // Wide sheets need less height, but a long ship keeps room above and below it, so that zooming in shows more than a strip.
+    stage.style.maxHeight=Math.max(280,stage.clientWidth*Math.max(.56,box[3]/box[2]))+'px'
     whole=fit(box)
     view=keep&&old?old:whole
     stage.prepend(svg)
