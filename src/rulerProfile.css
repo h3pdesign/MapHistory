@@ -196,10 +196,43 @@
   .rulerAbility,.rulerDuel{grid-template-columns:minmax(0,1fr)}
   .rulerStrip .field{height:calc(var(--high)*(100cqw*.0555))}
   :is(#atlas,#rulers) .rulerPage .rulerStrip button{bottom:calc(var(--up)*(100cqw*.0555));width:5.55cqw;height:5.55cqw}
-  .rulerBattles li{grid-template-columns:10px 62px minmax(0,1fr) auto;gap:0 7px}
+  .rulerBattles li{grid-template-columns:10px 68px minmax(0,1fr) auto;gap:0 7px}
+  .rulerBattles .year{white-space:nowrap}
   .rulerCard .rulerPoles{margin:0 82px 5px 98px}
   .rulerVoices li{grid-template-columns:88px minmax(0,1fr) 72px;gap:10px}
   .rulerRadar{max-width:320px;margin:0 auto}
   .rulerTable :is(th,td){padding-inline:5px}
   :is(#atlas,#rulers) .rulerPage .rulerTable select{font-size:16px}
+}
+/* The cards that only consuls have, see consulProfile.js */
+.rulerCard:is(.gens,.yearCard,.lived~.meanwhile,.career:not(:has(+.places))){grid-column:1/-1}
+.rulerBattles.consulSteps li{grid-template-columns:10px 74px minmax(0,1fr);--c:var(--clear)}
+.rulerPage .consulSteps li>i{background:none;box-shadow:inset 0 0 0 2px var(--edge)}
+.rulerPage .consulSteps .inOffice>i{background:var(--c);box-shadow:none}
+.consulSteps .inOffice .title{font-weight:620}
+.places .wayMap svg{display:block;width:100%;height:auto;border-radius:10px;background:light-dark(#cfdfe8,#16242f);stroke:none}
+.places .won{--clear:var(--won)}.places .lost{--clear:var(--lost)}.places .open{--clear:var(--open)}
+.rulerPage .consulPlaces{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:3px 16px;margin-top:12px}
+.consulPlaces li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px;font-size:13px;line-height:1.35}
+.consulPlaces li>b{color:var(--muted);font-variant-numeric:tabular-nums}
+.consulPlaces li>div{display:grid;gap:3px;align-content:start}
+.lived~.meanwhile ol{columns:2;column-gap:28px}
+.lived~.meanwhile li{break-inside:avoid}
+:is(#atlas,#rulers) .rulerPage .consulPlaces button{display:inline;width:auto;height:auto;min-width:0;min-height:0;font-size:13px;line-height:1.35;color:var(--text);text-align:left}
+:is(#atlas,#rulers) .rulerPage .consulPlaces button:hover{background:none;color:var(--accent)}
+.gensLine{position:relative;height:26px;margin-top:12px;border-radius:6px;background:var(--bar)}
+.gensLine i{position:absolute;top:4px;bottom:4px;width:3px;margin-left:-1px;border-radius:2px;background:color-mix(in srgb,var(--tone) 60%,var(--surface))}
+.gensLine .self{top:-4px;bottom:-4px;width:5px;z-index:1;background:var(--clear);box-shadow:0 0 0 1.5px var(--surface)}
+.gens .axis{position:relative;height:22px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.gens .axis span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+:is(.gens,.yearCard) h4{margin:0 0 9px;font-size:13px;font-weight:570;color:var(--muted)}
+.gens h4{margin-top:14px}
+.yearCard .links{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px}
+.yearCard .links>svg{width:22px;height:22px;color:var(--clear)}
+.yearCard .now h4{color:var(--text);font-weight:680}
+@media(max-width:700px){
+  .rulerBattles.consulSteps li{grid-template-columns:10px 68px minmax(0,1fr)}
+  .lived~.meanwhile ol{columns:1}
+  .yearCard .links{grid-template-columns:minmax(0,1fr);gap:10px}
+  .yearCard .links>svg{transform:rotate(90deg);justify-self:center}
 }

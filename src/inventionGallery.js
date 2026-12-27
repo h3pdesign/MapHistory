@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {placeLabel} from './placeLabel.js'
 import {createElement,ChevronLeft,ChevronRight,FlaskConical,Landmark,Map as MapIcon,MapPin,Play,Pointer,Square,Rotate3d,X} from 'lucide'
 import './inventionGallery.css'
@@ -224,6 +225,7 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
   function figure(src,credit,name,large){
     const [file,author,licence,address]=credit,box=make('figure'),words=make('figcaption'),img=Object.assign(new Image(),{alt:name,src})
     if(large)sharper(img,'./inventors/large/'+large+'.avif')
+    enlargeable(img)
     box.className='inventionDrawing galleryPhoto'
     words.append(author?author+' · ':'',link(licence==='Public domain'?t(licence,'Gemeinfrei'):licence,address||commons(file)),' · ',link('Wikimedia Commons ↗︎',commons(file)))
     box.append(img,words)
@@ -368,7 +370,11 @@ export function inventionGallery(host,{records,t,make,title,date,place,line,norm
       b.append(framed(machine.picture,3,2,'screen'),sign)
       b.onclick=()=>follow('specials',other=>other.engine===machine)
       show.append(b)
-    }else show.append(photo?framed('./'+photo[0],photo[1],photo[2],/plates/.test(photo[0])?'paper':''):framed(item.src,240,150,'paper'))
+    }else{
+      show.append(photo?framed('./'+photo[0],photo[1],photo[2],/plates/.test(photo[0])?'paper':''):framed(item.src,240,150,'paper'))
+      const img=show.querySelector('img')
+      if(img)enlargeable(img)
+    }
     if(photo?.[3]){
       const licences=ready.inventions.museum.licences,words=make('p'),[file,,,original,author,licence,large]=photo
       if(large&&!model&&!machine)sharper(show.querySelector('img'),'./science/large/'+file.slice(8,-5)+'.avif')

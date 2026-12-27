@@ -1,7 +1,7 @@
 import {surveyed} from './survey.js'
 import {drum,face,facesOf,mason,side} from './facade.js'
 import {clearOf,round,turned,valois} from './valois.js'
-import {ASHLAR,BRICK,CLOTH,frame,grow,PAVING,PLAIN,SLATE,WOOD} from './kit.js'
+import {ASHLAR,at,BRICK,CLOTH,frame,grow,PAVING,PLAIN,rect,SLATE,WOOD} from './kit.js'
 
 // Drawn by hand after photographs, on heights measured by laser. 0 lies 0.7 m under the court. The three wings are not square to
 // each other, so each has a plan of its own: u along the wing, v to the right of it.
@@ -38,10 +38,20 @@ function tools(k,m,o){
   const even=(n,L)=>Array.from({length:n},(_,i)=>(i+.5)*L/n)
   /** Small dormers of wood. */
   const wooden=(f,us,y,{back=.6,w=1.05,h=1.15}={})=>{for(const u of us)m.dormer(...f.at(u,-back),f.turn+90,y,{w,h,deep:2.4,ink:WOODS})}
-  return {teeth,band,tower,tent,even,wooden}
+  /** A chimney of stone with one panel of brick below its double cornice, small pots on top; plain: a shaft of brick. */
+  function flue(x,z,degrees,y0,y1,{l=1.7,w=1.1,plain=false}={}){
+    const g=frame(x,z,degrees),q=(e=0)=>rect(g,l+e,w+e),top=y1-1.7
+    k.using(plain?{ink:BRICKS,kind:BRICK}:{ink:STONE,kind:ASHLAR},()=>k.solid(q(),y0,y1-.3))
+    loose(plain?'#a9745c':TRIM,PLAIN,()=>{for(const [y,h,e] of [[y1-1.55,.18,.2],[y1-.55,.2,.24],[y1-.35,.22,.44]])k.solid(q(e),y,y+h)})
+    loose('#a86a50',PLAIN,()=>{const n=l>1.5?3:2;for(let i=0;i<n;i++){const [a,b]=at(g,(i-(n-1)/2)*l*.32,0);k.cone(a,b,.17,.13,y1-.15,y1+.3,7)}})
+    if(!plain)loose('#b57a62',PLAIN,()=>{for(const f of facesOf(rect(g,l,w).reverse())){const c=f.long/2,r=f.long*.25,h=Math.min(1.5,(y1-y0)*.3);m.block(f,c-r,c+r,top-h,top,.03,-.05);m.block(f,c-r*1.35,c+r*1.35,top-h*.68,top-h*.32,.03,-.05)}})
+  }
+  /** A dormer of stone under a plain pointed gable with a finial. */
+  const gabled=(f,u,out,y,own)=>{o.lucarne(...f.at(u,out),f.turn+90,y,{...own,fancy:false});o.pinnacle(...o.spot(f,u,out-.15,y+own.h+.25+own.crest*.9),.9,.13)}
+  return {teeth,band,tower,tent,even,wooden,flue,gabled}
 }
 
-function towers(k,m,o,{tower}){
+function towers(k,m,o,{tower,flue}){
   k.using(story(['Great tower','Großer Turm'],['The south-west tower stands lowest on the slope. It belongs to the first part of the new castle, built by the Amboise family between 1465 and 1481.','Der Südwestturm steht am tiefsten am Hang. Er gehört zum ersten Teil des neuen Schlosses, den die Familie Amboise zwischen 1465 und 1481 baute.']),()=>{
     const [x,z]=[-27.3,23.7]
     tower(x,z,6,{y0:-8.5,yc:13.9,ye:16,out:.55,wins:[[262,-2.6,1.3,2,1],[262,-6,.7,1.5,1],[150,-3.2,1.3,1.6,1],[165,10.6,.5,1.1],[195,3,.45,1],[290,6,.45,1]],holes:[15,45,75,105,135,165,195,225,255,285,315,345],hole:[.6,.75,'rect'],rings:[],
@@ -51,21 +61,21 @@ function towers(k,m,o,{tower}){
     m.loose(LEAD,PLAIN,()=>{k.cone(x,z,1.12,1.12,25.4,25.9,12);for(let i=0;i<8;i++){const a=i*.7854;k.box(frame(x+Math.sin(a)*.9,z-Math.cos(a)*.9,i*45),.17,.17,25.9,28.2)}k.cone(x,z,.25,.25,25.9,28.2,6);k.cone(x,z,1.1,1.1,28,28.25,12)})
     m.spire(x,z,1.15,28.2,30.6,{n:8,ink:SLATES})
     const [a,c]=[x+4.3,z-1.7];k.solid(round(a,c,1.15,14),15,21.2,{openings:[[90,19.2,'slit',.25,.8,.3,'dark']]});m.spire(a,c,1.2,21.2,24.4,{n:12,ink:SLATES,seams:false})
-    o.stack(x-3,z-2.6,40,17,23.4,{l:1.7,w:1.1})
+    flue(x-3.6,z-1.4,0,16,23.2,{l:1.7,w:1.1})
   })
   tower(21.6,-26.8,6.1,{y0:-6,yc:12.7,ye:14.5,wins:[[15,8.2,1.6,2.8,2],[15,2.6,1.6,2.6,2],[75,8,1.4,2.4,2],[75,1.6,1.4,2.4,2],[120,8,1.4,2.4,2],[15,-3,.7,.4,1,{sill:false}]],holes:[350,20,50,80,110,140,170],rings:[5.9],carved:3.9,
     roof:[[5.6,15.5],[4.4,17],[3.3,18.7],[2.3,20.4],[1.25,21.9]],tip:.1})
   // The dark prism of slate on its roof.
-  k.using({ink:SLATES,kind:SLATE},()=>k.solid(round(21.6,-26.8,1.15,8),21.4,24.6));m.spire(21.6,-26.8,1.2,24.5,26.4,{n:8,ink:SLATES,seams:false});o.stack(25.2,-28.9,100,15,23.2,{l:1.7,w:1.1,ink:BRICKS,style:'plain'})
+  k.using({ink:SLATES,kind:SLATE},()=>k.solid(round(21.6,-26.8,1.15,8),21.4,24.6));m.spire(21.6,-26.8,1.2,24.5,26.4,{n:8,ink:SLATES,seams:false});flue(25.2,-28.9,100,15,23.2,{l:1.7,w:1.1,plain:true})
 }
 
-function gatehouse(k,m,o,{teeth,tower,tent}){
+function gatehouse(k,m,o,{teeth,tower,tent,flue}){
   const {loose,block}=m,{F,P,box}=GATE
   const cone=[[4.9,14.1],[3.9,15.7],[2.9,17.4],[1.9,19.2],[1,20.7],[.12,21.9]]
   k.using(story(['Entrance','Eingang'],['Two round towers guard the drawbridge. The carved band shows a burning hill, chaud mont, and the crossed letters C of Charles II of Amboise.','Zwei Rundtürme bewachen die Zugbrücke. Das gemeißelte Band zeigt einen brennenden Hügel, chaud mont, und die verschlungenen Buchstaben C Karls II. von Amboise.']),()=>{
     tower(17.1,18.6,5.15,{y0:-5,yc:11,ye:13.2,wins:[[150,6.1,1,2.8],[150,.6,1,2.8],[88,6.2,.9,2.6],[215,.5,.7,1.8]],holes:[60,85,110,135,160,185,210],hole:[.8,.95,'round'],rings:[5.1],carved:2.4,roof:cone,tip:4})
     tower(26.6,6.4,5.15,{y0:-5,yc:11,ye:13.2,wins:[[112,6.1,1,2.8],[112,.6,1,2.8],[60,2,.7,1.6]],holes:[40,65,90,115,140,165,10],hole:[.8,.95,'round'],rings:[5.1],carved:2.4,roof:cone,tip:4})
-    o.stack(14.4,16.6,30,14,22.4,{l:1.6,w:1.1});o.stack(29,8.1,38,14,22.6,{l:1.8,w:1.2})
+    flue(14.7,20.2,48,13.4,21.6,{l:1.6,w:1.1});flue(29.9,7.6,48,13.4,22.8,{l:1.8,w:1.2})
     // Coats of arms on the two towers.
     for(const [x,z,b] of [[17.1,18.6,107],[26.6,6.4,152]]){const f=side(x,z,5.15,b,1.5);loose(TRIM,PLAIN,()=>{block(f,.1,1.4,4.4,4.6,.35);block(f,.25,1.25,4.6,7,.16);m.arch(f,.75,5.4,6.4,.42,.16,.24,6);block(f,.1,1.4,7,7.2,.35);block(f,.4,1.1,7.2,8.4,.18);block(f,.45,1.05,4.8,5.9,.26)})}
     const f=F(0,2.9,0,-2.9),b=F(-13,-4,-13,4),open=[[f.at(2.9),.95,'round',2.4,3.6,5,'dark'],[f.at(4.95),1,'rect',.75,2,1,'door'],[f.at(1.2),4.7,'slit',.3,4.4,.5],[f.at(4.4),4.7,'slit',.3,4.4,.5],[f.at(5.35),3.4,'slit',.25,4.2,.5],...o.cross(f,2.8,6.6,1.2,2.8,{n:1,cross:[.62]})]
@@ -98,7 +108,7 @@ function gatehouse(k,m,o,{teeth,tower,tent}){
 }
 const near2=([x,z],y)=>[x,y,z]
 
-function east(k,m,o,{teeth,tent,wooden}){
+function east(k,m,o,{teeth,tent,wooden,flue}){
   const {loose,block}=m,{P,F,box}=EAST,L=23.6,D=-11.7
   k.using(story(['East wing','Ostflügel'],['Charles II of Amboise built this wing between 1498 and 1510. A gallery on carved stones runs along the court before the upper floor.','Karl II. von Amboise baute diesen Flügel zwischen 1498 und 1510. Vor dem Obergeschoss läuft zum Hof eine Galerie auf gemeißelten Konsolen.']),()=>{
     const f=F(0,0,L,0),b=F(L,D,0,D),open=[],us=[4.6,12.8,19.6]
@@ -116,7 +126,7 @@ function east(k,m,o,{teeth,tent,wooden}){
     for(const u of us){const w=2.5,h=f.part(u-w/2,u+w/2,.05);k.using({ink:STONE,kind:ASHLAR},()=>{k.solid([h.at(0),h.at(w),h.at(w,-2),h.at(0,-2)],15.4,16.1);m.gable(h,16,18.4,{thick:.4,copeWide:.2})});for(const s of [.05,w-.05])o.pinnacle(...o.spot(h,s,.05,15.4),2.6,.18);o.pinnacle(...o.spot(h,w/2,0,18.3),1,.15)
       m.dormer(...f.at(u,-2.2),f.turn+90,18.3,{w:.9,h:1,deep:2,ink:WOODS});m.spire(...f.at(u,-2.9),.75,19.6,21.5,{n:8,ink:SLATES,seams:false,point:false})}
     wooden(b,[3.2,8.2],17,{back:1});wooden(b,[18],17,{back:1})
-    o.stack(...P(-.4,-6),172,15,25.3,{l:2.1,w:1.2});o.stack(...P(8.2,-6),172,21,25.6,{l:2.1,w:1.2});o.stack(...P(22.8,-7.6),172,14,25.6,{l:1.7,w:1.3});o.stack(...P(20.6,-9.4),172,16,25,{l:1.5,w:1.1})
+    flue(...P(-.4,-6),172,15,25.3,{l:2.1,w:1.2});flue(...P(8.2,-6),172,21,25.6,{l:2.1,w:1.2});flue(...P(22.8,-7.6),172,14,25.6,{l:1.7,w:1.3});flue(...P(20.6,-9.4),172,16,25,{l:1.5,w:1.1})
   })
   k.using(story(['Chapel','Kapelle'],['The chapel closes the wing towards the Loire. Its walls rise in two steps, each under a pierced stone rail with pinnacles.','Die Kapelle schließt den Flügel zur Loire hin ab. Ihre Mauern steigen in zwei Stufen auf, jede unter einer durchbrochenen Brüstung mit Fialen.']),()=>{
     const ring=[P(.1,.15),P(-8.6,.1),[9,-33.6],[13,-34],[15.6,-31.2],P(.1,-7.6)],up=grow(ring,-.25),fs=facesOf(ring.map(p=>p)),turnRing=facesOf([...ring].reverse()),open=[],open2=[],R=turnRing.filter(f=>f.long>1&&f.at(f.long/2)[1]<-22.5)
@@ -132,7 +142,7 @@ function east(k,m,o,{teeth,tent,wooden}){
   })
 }
 
-function south(k,m,o,{teeth,band,even,wooden}){
+function south(k,m,o,{teeth,band,even,wooden,flue,gabled}){
   const {loose}=m,{P,F,box}=SOUTH,D=10.35,E=23.4
   k.using(story(['South wing','Südflügel'],['Built together with the gatehouse between 1498 and 1510. To the court it rests on open arches; on the outside runs the carved band with the burning hill.','Zusammen mit dem Torbau zwischen 1498 und 1510 gebaut. Zum Hof ruht er auf offenen Bögen, außen läuft das gemeißelte Band mit dem brennenden Hügel.']),()=>{
     const f=F(1.4,D,E,D),n=F(E,0,1.4,0),open=[],off=1.4
@@ -148,18 +158,18 @@ function south(k,m,o,{teeth,band,even,wooden}){
     o.lines(f,[[5.7,.26,.2],[10.35,.35,.35],[-3.4,.25,.2]]);o.lines(n,[[5.75,.22,.18],[6.15,.18,.14],[10.35,.35,.3]])
     for(const [a,b] of [[0,2.7],[4.9,10.8],[13,17],[18,E-off]])band(f,2.8,{from:a,to:b})
     o.hip(box(1.4,-.1,E+3,D+.1),P(1.4,4.7),P(E+1,4.7),10.7,16.9,{gables:[1,1]})
-    for(const u of [4.6,8.7,12.8])o.lucarne(...n.at(E-u,-.1),n.turn+90,10.7,{w:1.8,h:2.5,rows:[[.5,1.7]],wide:.95,crest:2,deep:2.6,cross:[]});wooden(n,[E-2.3,E-17],11.7);wooden(f,[4.3-off+1,9.6-off,13.4-off,19.3-off],12,{back:.9})
-    for(const u of [9.4,13.8,19.8])o.stack(...P(u,4.7),82,14,19.4,{l:1.3,w:1})
+    for(const u of [4.6,8.7,12.8])gabled(n,E-u,-.1,10.7,{w:1.8,h:2.5,rows:[[.5,1.7]],wide:.95,crest:2,deep:2.6,cross:[]});wooden(n,[E-2.3,E-17],11.7);wooden(f,[4.3-off+1,9.6-off,13.4-off,19.3-off],12,{back:.9})
+    for(const u of [9.4,13.8,19.8])flue(...P(u,4.7),82,14,19.4,{l:1.3,w:1})
     // The higher house at the west end, with a gable over the lower roof.
     const w=F(-7,D+.1,1.4,D+.1),q=[2.2,6],c=F(-7,D+.55,1.7,D+.55),hi=[...q.flatMap(u=>o.cross(w,u,1.3,1.4,2.8)),...o.cross(w,q[0],6.4,1.35,2.5),[w.at(1.1),-5,'round',.8,1.2,.4,'door']]
     k.solid(box(-7,0,1.4,D+.1),-7,10.6,{openings:hi});teeth(w,10.5,{out:.45});k.solid(box(-7,.02,1.7,D+.55),10.4,12.9,{openings:[1.1,6.6].map(u=>[c.at(u),11.6,'rect',.7,.75,.4,'dark'])});o.lines(c,[[12.6,.35,.25]])
     o.hip(box(-7.6,0,1.7,D+.55),P(-7.6,5.4),P(1.7,5.4),12.9,18.7,{gables:[1,1]});m.gable(F(1.72,D+.6,1.72,-.1),12.8,19.2,{thick:.6,copeWide:.35,mid:5.2});wooden(c,[2,6.1],14.4,{back:.9})
-    o.stack(...P(1,3.9),82,15,20.6,{l:1.6,w:1.1});o.stack(...P(-6,5),82,16,21,{l:1.6,w:1.1})
+    flue(...P(1,3.9),82,15,20.6,{l:1.6,w:1.1});flue(...P(-6,5),82,16,21,{l:1.6,w:1.1})
     void even
   })
 }
 
-function west(k,m,o,{teeth,tent,wooden}){
+function west(k,m,o,{teeth,tent,wooden,flue,gabled}){
   const {loose,block}=m,{P,F,box}=WEST,D=9.9,L=40.5
   k.using(story(['West wing','Westflügel'],['The oldest wing, built between 1465 and 1481. From 1877 the architect Paul-Ernest Sanson renewed the private rooms for the Prince and Princess de Broglie.','Der älteste Flügel, gebaut zwischen 1465 und 1481. Ab 1877 erneuerte der Architekt Paul-Ernest Sanson die privaten Räume für den Prinzen und die Prinzessin de Broglie.']),()=>{
     const w=F(0,D,L,D),e=F(L,0,0,0),n=F(0,0,0,D),open=[]
@@ -168,25 +178,25 @@ function west(k,m,o,{teeth,tent,wooden}){
     one(w,30.2,6.6,1.4,2.6);one(w,34.4,6.6,1.4,2.4);one(w,36.6,6.6,.7,2.6,{n:1});one(w,30.2,.9,1.35,3.4);one(w,35.4,.6,1.35,3.5);for(const y of [6,1.4])small(w,38.6,y)
     for(const v of [3.1,6.8]){one(n,v,6.7,1.35,2.6);one(n,v,1.7,1.35,2.9)}
     for(const u of [4.2,9.6,18.2])one(e,L-u,6.7,1.4,2.6);for(const u of [4.2,9.3,16.1])one(e,L-u,1.7,1.4,2.8);for(const u of [11.8,19])open.push([e.at(L-u),.8,'rect',1.2,3,.4,'door'])
-    k.solid(box(0,0,L,D),-7,10.7,{openings:open});o.lines(n,[[5.2,.28,.22],[.9,.3,.25],[10.3,.4,.35]]);o.lines(w,[[5.2,.24,.18],[10.3,.4,.3]],{to:7.6});o.lines(e,[[10.35,.35,.3],[5.4,.22,.16]],{from:15})
+    k.solid(box(0,0,L,D),-7,10.7,{openings:open});o.lines(n,[[5.2,.28,.22],[.9,.3,.25],[10.3,.4,.35]]);o.lines(w,[[5.2,.24,.18],[10.3,.4,.3]],{to:7.6});o.lines(e,[[10.15,.3,.25],[5.4,.22,.16]],{from:15})
     for(const v of [3.1,6.8])m.balustrade(n,v-.9,v+.9,1,{h:.65,every:9,step:.3,out:.02,pier:.14});loose(TRIM,PLAIN,()=>block(w,4.1,6.3,.8,1.05,.8));m.balustrade(w,4.15,6.25,1.05,{h:.8,out:.65,every:9,step:.3})
     // Upper wall on carrying stones, to the valley only.
-    const c=F(7.8,D+.4,L,D+.4);teeth(w,10.2,{from:7.8});k.solid(box(7.8,.05,L,D+.4),10.1,12.7,{openings:[8.9,13.4,14.4,18.9,30.3,34.2,37.6].map(u=>[c.at(u-7.8),11.5,'rect',.7,.8,.4,'dark'])});o.lines(c,[[12.4,.35,.25]])
+    const c=F(7.8,D+.4,L,D+.4);teeth(w,10.2,{from:7.8});k.solid(box(7.8,2,L,D+.4),10.1,12.7,{openings:[8.9,13.4,14.4,18.9,30.3,34.2,37.6].map(u=>[c.at(u-7.8),11.5,'rect',.7,.8,.4,'dark'])});o.lines(c,[[12.4,.35,.25]])
     k.solid(box(7.8,.04,L,3),10,10.75)
     const eave=[P(-.1,-.1),P(8,-.1),P(8,D+.1),P(-.1,D+.1)];o.hip(eave,P(6.3,4.8),P(8,4.8),10.7,17.9,{gables:[0,1]})
     const v=([a,b],y)=>[a,y,b];k.using({ink:SLATES,kind:SLATE},()=>{o.up(v(P(8,-.4),10.5),v(P(L,-.4),10.5),v(P(L,4.8),18),v(P(8,4.8),17.9));o.up(v(P(8,D+.75),12.4),v(P(L,D+.75),12.4),v(P(L,4.8),18),v(P(8,4.8),17.9))});loose(LEAD,PLAIN,()=>k.beam(v(P(6.3,4.8),17.95),v(P(L,4.8),18.05),.28,.22));m.finial(...v(P(6.3,4.8),17.9),2.4)
     k.solid([P(7.8,4.6),P(7.8,D+.4),P(8.1,D+.4),P(8.1,4.6)],10.6,12.6);k.using({ink:STONE,kind:PLAIN},()=>{o.up(v(P(7.95,D+.6),12.45),v(P(7.95,4.8),17.8),v(P(8.05,D+.6),12.45));k.polygon([v(P(7.96,D+.1),10.7),v(P(7.96,D+.7),12.5),v(P(7.96,4.8),17.85)])})
     // Turrets at the corners and dormers of stone.
     for(const q of [P(0,.05),P(0,D-.05)]){m.turret(...q,.95,[4,5.4,10.3,14],{n:14,crenel:false,openings:[[n.turn+90,7,'rect',.5,1.5,.3,'pane']]})}
-    const dorm={w:2,h:2.6,rows:[[.5,1.8]],wide:1.15,crest:2.4,deep:2.6,cross:[]};o.lucarne(...n.at(4.95,-.05),n.turn+90,10.6,dorm);for(const u of [9.8,18.2,21.5])o.lucarne(...e.at(L-u,-.05),e.turn+90,10.6,{...dorm,w:1.8,wide:1});o.lucarne(...w.at(5.2,-.1),w.turn+90,10.6,{...dorm,w:1.8,h:2,rows:[[.4,1.4]],crest:1.7,fancy:false})
+    const dorm={w:2,h:2.6,rows:[[.5,1.8]],wide:1.15,crest:2.4,deep:2.6,cross:[]};gabled(n,4.95,-.05,10.6,dorm);for(const u of [9.8,18.2,21.5])gabled(e,L-u,-.05,10.6,{...dorm,w:1.8,wide:1});o.lucarne(...w.at(5.2,-.1),w.turn+90,10.6,{...dorm,w:1.8,h:2,rows:[[.4,1.4]],crest:1.7,fancy:false})
     wooden(e,[L-14],11.6)
     // The tower of the latrines with a roof in two steps.
     const t=[20.2,D-1,28,D+4],tw=F(t[0],t[3],t[2],t[3]),holes=[];for(const [u,y,W,h] of [[1.6,6.1,.75,1.4],[5.5,6.2,.4,1.1],[5.5,1.4,.4,1.1]])holes.push(...o.cross(tw,u,y,W,h,{n:1,cross:[],panes:0}));holes.push([tw.at(3.2),1.2,'round',1,1.5,.4,'pane'])
     k.solid(box(...t),-7,9.6,{openings:holes});const ts=facesOf([P(t[0],t[1]),P(t[0],t[3]),P(t[2],t[3]),P(t[2],t[1])]);for(const f of [tw,F(t[0],t[1],t[0],t[3]),F(t[2],t[3],t[2],t[1])]){teeth(f,9.5);void ts}
     const h=box(t[0]-.4,t[1]-1,t[2]+.4,t[3]+.4),hw=F(t[0]-.4,t[3]+.4,t[2]+.4,t[3]+.4);k.solid(h,9.4,11.9,{openings:[1.2,7.2].map(u=>[hw.at(u),10.7,'rect',.65,.8,.4,'dark'])})
     o.hip([P(t[0]-.4,8),P(t[2]+.4,8),P(t[2]+.4,t[3]+.4),P(t[0]-.4,t[3]+.4)],P(23,11.2),P(25.4,11.2),11.9,14.6,{over:.3});k.solid(box(21.6,9.4,26.6,12.9),12.8,14.2,{openings:[[F(21.6,12.9,26.6,12.9).at(2.5),13.2,'rect',.35,.7,.3,'dark']]});tent([P(21.6,7),P(21.6,12.9),P(26.6,12.9),P(26.6,7)],P(24.1,10.2),P(24.1,9.4),14.2,18.9,.4);m.finial(...v(P(24.1,10.2),18.8),2)
-    // Chimneys: tall ones of brick to the court, others with panels.
-    const brick={ink:BRICKS,style:'plain',l:1.7,w:1.1};o.stack(...P(6.8,4),83,16,21.4,brick);o.stack(...P(9.6,4.2),83,16,21.4,{...brick,l:1.5});o.stack(...P(14.4,4.6),83,16,20.6,{});o.stack(...P(17,2.4),173,14,21.6,brick);o.stack(...P(27.5,4.8),83,16,21,brick);o.stack(...P(38.4,4.8),83,16,21,{})
+    // Chimneys: two pairs of brick across the ridge, two with panels.
+    for(const u of [8.7,28.4])for(const v of [3.6,5.7])flue(...P(u,v),83,15,21.3,{l:1.5,plain:true});for(const u of [15.2,39])flue(...P(u,4.7),83,15,20.6)
   })
   // Stair tower in the court.
   const [x,z]=[-16.8,2.8],ring=round(x,z,2.85,8,11),open=[],fs=facesOf(ring);fs.forEach(f=>{const b=(f.turn+450)%360;if(b>20&&b<75)open.push(...o.cross(f,f.long/2,2.9,.5,.8,{n:1,cross:[],panes:0}),...o.cross(f,f.long/2,5.7,.5,.8,{n:1,cross:[],panes:0}),...o.cross(f,f.long/2,8.3,.5,.8,{n:1,cross:[],panes:0}));if(b<20||b>340){open.push([f.at(f.long/2),.8,'rect',1,2.1,.4,'door']);loose(TRIM,PLAIN,()=>m.arch(f,f.long/2,2.9,2.9,.75,.2,.14))}})

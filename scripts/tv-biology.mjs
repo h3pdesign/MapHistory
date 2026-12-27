@@ -3,10 +3,11 @@
 import {copyFile,readdir,mkdir,readFile,writeFile} from 'node:fs/promises'
 import * as T from 'three'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
-import {closed,credit,layers,parts} from '../src/biology/anatomy.js'
+import {closed,credit,forms,layers,only,parts} from '../src/biology/anatomy.js'
 import {animals,halls} from '../src/biology/animals.js'
 import {look} from '../src/biology/body.js'
 import {makers} from '../src/biology/lifeModels.js'
+import {change} from '../src/biology/woman.js'
 import {models,organs,weeks} from '../src/biology/lifeTexts.js'
 import {grain} from '../src/biology/tissue.js'
 import {beginnings,touches} from '../src/biology/touchList.js'
@@ -44,27 +45,37 @@ export function packed(meshes,finest=1e-4){
 
 async function body(out,save){
   await MeshoptDecoder.ready
-  const table=JSON.parse(await readFile('public/biology/body/index.json','utf8')),kinds=['fibre','organ','bone','skin'],made={}
-  for(const {id} of layers){
+  const table=JSON.parse(await readFile('public/biology/body/index.json','utf8')),kinds=['fibre','organ','bone','skin','','hair'],made={},rough=v=>{if(v<-.5||v>255.5)throw Error('The woman differs too much from the measured body');return Math.max(0,Math.min(255,Math.round(v)))}
+  // The woman is made from the measured man, as src/biology/woman.js tells. What only one of the two has is in one file only.
+  for(const {id:form} of forms){made[form]={};for(const {id} of layers){
+    if(forms.some(f=>f.layer===id&&f.id!==form))continue
     const bytes=new Uint8Array(await readFile(`public/biology/body/${id}.bin`)),meshes=[],own=[]
     let from=0
-    for(const [part,n,count,x,y,z,vo,vl,io,il] of table[id]){
-      if(closed[part])continue // Belong to the closed skin of the full body, which the app does not have.
+    for(const [part,n,count,x,y,z,vo,vl,io,il,step=.1] of table[id]){
+      if((closed[part]||only[part]||form)!==form)continue
       const q=new Uint8Array(n*8),index=new Uint32Array(count),at=new Float32Array(n*3)
       MeshoptDecoder.decodeVertexBuffer(q,n,8,bytes.subarray(vo,vo+vl));MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer),count,4,bytes.subarray(io,io+il))
-      const corners=new Uint16Array(q.buffer);for(let i=0;i<n;i++)for(let c=0;c<3;c++)at[i*3+c]=corners[i*4+c]*1e-4+[x,y,z][c]
+      const corners=new Uint16Array(q.buffer);for(let i=0;i<n;i++)for(let c=0;c<3;c++)at[i*3+c]=corners[i*4+c]*step/1e3+[x,y,z][c]
       const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(at,3));g.setIndex(new T.BufferAttribute(index,1));g.computeBoundingBox()
       // Muscles have the way of their fibres in place of a colour.
       let colour
       if(id==='muscles'){grain(g);colour=Array.from(g.attributes.grain.array,v=>Math.round((v+1)*127.5))}
+      if(form==='woman'){
+        g.computeVertexNormals()
+        const [to]=change(g,id)
+        // The skin keeps the way back to the measured body, where eyes, lips and nails are drawn. TV/Shaders reads it, see scripts/tv-sea.mjs.
+        if(id==='skin')colour=Array.from(to,(v,i)=>rough(-v/.12*255+(i%3===1?21:128)))
+        for(let i=0;i<at.length;i++)at[i]+=to[i]
+        g.computeBoundingBox()
+      }else if(id==='skin')colour=Array.from(at,(_,i)=>i%3===1?21:128)
       const {kind,size,vessels=0,deep=1}=look(id,part),{min,max}=g.boundingBox
-      if(colour&&kind!=='fibre')colour.fill(255)
+      if(colour&&kind!=='fibre'&&kind!=='skin')colour.fill(255)
       own.push({id:part,corners:n,from,count,kind:deep<1?11:7+kinds.indexOf(kind),size,vessels,box:[...min.toArray(),...max.toArray()].map(v=>+v.toFixed(4))})
       meshes.push({at,index,colour});from+=count
     }
-    await writeFile(`${out}/biology/${id}.mesh`,packed(meshes))
-    made[id]=own
-  }
+    await writeFile(`${out}/biology/${form}-${id}.mesh`,packed(meshes))
+    made[form][id]=own
+  }}
   await save('biology/body',made)
 }
 
@@ -151,8 +162,8 @@ export async function packBiology({out,save,copy,known,run,sips}){
   const chapter=(title,list,text)=>({title,text,cards:list.map(own=>({title:own[0],small:own.length>2?own[1]:undefined,text:own.at(-1)}))})
   await save('biology/tables',[
     ...animals.map(({id,hall,name,what,text,size,source,event})=>({kind:'animal',id,halls:[hall],name,ask:what,when:what,entries:[],picture:`biology/animals/${id}.webp`,event:eventOf(event),text,note:size.map((s,i)=>s+(i?' · Quelle: ':' · Source: ')+source)})),
-    {kind:'body',id:'body',halls:['body'],name:['The human body','Der menschliche Körper'],ask:['Skin, muscles, bones, organs, blood and brain in layers','Haut, Muskeln, Knochen, Organe, Blut und Gehirn in Schichten'],when:['Measured from scans of an adult man','Aus Aufnahmen eines erwachsenen Mannes gemessen'],entries:[],
-      note:[`Model: ${credit.name}, ${credit.licence}, simplified and coloured. Every body differs a little. This is no medical advice.`,`Modell: ${credit.name}, ${credit.licence}, vereinfacht und gefärbt. Jeder Körper ist ein wenig anders. Kein medizinischer Rat.`]},
+    {kind:'body',id:'body',halls:['body'],name:['The human body','Der menschliche Körper'],ask:['Skin, muscles, bones, organs, blood and brain in layers','Haut, Muskeln, Knochen, Organe, Blut und Gehirn in Schichten'],when:['Woman and man, after scans of an adult man','Frau und Mann, nach Aufnahmen eines erwachsenen Mannes'],entries:[],
+      note:[`Model: ${credit.name}, ${credit.licence}, simplified and coloured. The shapes were measured from scans of an adult man. The woman, her organs and the penis were shaped by hand after textbooks. Every body differs a little. This is no medical advice.`,`Modell: ${credit.name}, ${credit.licence}, vereinfacht und gefärbt. Die Formen wurden aus Aufnahmen eines erwachsenen Mannes gemessen. Die Frau, ihre Organe und der Penis wurden nach Lehrbüchern von Hand geformt. Jeder Körper ist ein wenig anders. Kein medizinischer Rat.`]},
     ...models.map(({id,name,text})=>({kind:'life',id,halls:['life'],name,picture:`biology/life-${id}.webp`,ask:['Beginning of life','Beginn des Lebens'],text,entries:[],note:['Made for this museum. This is no medical advice.','Für dieses Museum gemacht. Kein medizinischer Rat.']})),
     ...[[touches,'touch'],[beginnings,'begin']].flatMap(([list,hall])=>list.map(({id,title,hint})=>({kind:'touch',id,halls:[hall],picture:`biology/touch-${id}.webp`,name:title,ask:hint,entries:[]})))])
   const found=list=>list.map(([key,...name])=>({name,lines:[[key.split(' ')[0].replace(/^-(.*)/,'$1 BCE'),key.split(' ')[0].replace(/^-(.*)/,'$1 v. Chr.')]],go:['science',key]}))

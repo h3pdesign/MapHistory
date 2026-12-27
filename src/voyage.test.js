@@ -60,9 +60,10 @@ test('every journey has a summary and main points in both languages, and picture
     assert.ok(en&&de&&points[0].length>=3&&points[0].length===points[1].length,id)
     if(key)assert.ok(pictures[key],id)
   }
-  for(const [key,[file,,licence,en,de]] of Object.entries(pictures)){
+  for(const [key,[file,,licence,en,de,large]] of Object.entries(pictures)){
     assert.ok(file&&en&&de&&licences[licence],key)
     for(const size of ['','-s'])await access(new URL('../public/expeditions/portraits/'+key+size+'.webp',import.meta.url))
+    if(large)await access(new URL('../public/expeditions/large/'+key+'.avif',import.meta.url))
   }
 })
 test('expedition searches combine accent-insensitive terms with departure periods',async()=>{

@@ -910,6 +910,47 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["markTold"].label.contains("Timbuktu"),app.staticTexts["markTold"].label)
         snapshot("A route told")
     }
+    func testEnlightenment() {
+        var app=launch("museum/enlightenment")
+        XCTAssertTrue(app.buttons["hall 1"].waitForExistence(timeout:20))
+        app=launch("enlightenment/journey/flight")
+        let travel=app.buttons["travel"],stop=app.staticTexts["stopName"]
+        XCTAssertTrue(travel.waitForExistence(timeout:30))
+        for _ in 0..<4 where !travel.hasFocus {remote.press(.left);usleep(700_000)}
+        XCTAssertTrue(travel.hasFocus)
+        XCTAssertTrue(stop.label.hasPrefix("1. Stuttgart"),stop.label)
+        remote.press(.select)
+        // The way goes on by itself to the next stop.
+        let next=NSPredicate(format:"NOT (label BEGINSWITH '1.')")
+        expectation(for:next,evaluatedWith:stop);waitForExpectations(timeout:15)
+        snapshot("On the way")
+        remote.press(.select);sleep(1)
+        let before=stop.label
+        focus(app.buttons["stopNext"],.right,in:app)
+        remote.press(.select);sleep(1)
+        XCTAssertNotEqual(stop.label,before)
+        app=launch("museum/enlightenment/schiller")
+        XCTAssertTrue(app.buttons["part plays"].waitForExistence(timeout:20))
+        focus(app.buttons["part plays"],.right,in:app)
+        remote.press(.select);sleep(3)
+        focus(app.buttons["play robbers"],.down,in:app)
+        focus(app.buttons["play intrigue"],.right,in:app)
+        remote.press(.select);sleep(4)
+        XCTAssertTrue(app.staticTexts["playTitle"].label.contains("Intrigue"),app.staticTexts["playTitle"].label)
+        snapshot("The next play")
+        app=launch("museum/enlightenment/circle")
+        let year=app.staticTexts["circleYear"]
+        XCTAssertTrue(year.waitForExistence(timeout:20))
+        XCTAssertEqual(year.label,"1799")
+        remote.press(.down);sleep(1)
+        focus(app.buttons["yearNext"],.right,in:app)
+        remote.press(.select);sleep(1)
+        XCTAssertEqual(year.label,"1800")
+        for _ in 0..<4 where !app.buttons["soul schiller"].hasFocus {remote.press(.down);sleep(1);if app.buttons["soul goethe"].hasFocus {remote.press(.right);sleep(1)}}
+        remote.press(.select);sleep(1)
+        XCTAssertTrue(app.staticTexts["soulName"].exists)
+        snapshot("Whom they knew")
+    }
     func testNapoleon() {
         var app=launch("museum/napoleon")
         let picture=app.buttons["exhibit letizia"].firstMatch,name=app.staticTexts["pieceName"].firstMatch
@@ -1103,6 +1144,31 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["putTogether"].firstMatch.waitForExistence(timeout:30),"back at the shelf with both")
         snapshot("The shelf with sodium")
     }
+    /// The body as woman and man, closed from outside and with its layers.
+    func testBodies() {
+        let app=launch("museum/biology/body"),body=app.buttons["table body"].firstMatch
+        XCTAssertTrue(body.waitForExistence(timeout:30))
+        focus(body,.down,in:app)
+        remote.press(.select)
+        let woman=app.buttons["Woman"].firstMatch
+        XCTAssertTrue(woman.waitForExistence(timeout:30),"the body came")
+        sleep(3)
+        snapshot("The man in layers")
+        focus(woman,.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Female organs"].firstMatch.waitForExistence(timeout:10))
+        XCTAssertFalse(app.buttons["Male organs"].exists)
+        sleep(3)
+        snapshot("The woman in layers")
+        focus(app.buttons["Full body"].firstMatch,.down,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("The woman from outside")
+        focus(app.buttons["Man"].firstMatch,.up,in:app)
+        remote.press(.select)
+        sleep(3)
+        snapshot("The man from outside")
+    }
     func testBiology() {
         var app=launch("museum/biology")
         let surus=app.buttons["exhibit surus"].firstMatch
@@ -1281,6 +1347,48 @@ final class RemoteTests: XCTestCase {
         snapshot("moon from event")
     }
     /// The emperors of Rome: a family tree, a page and back to the same box, then the consuls of a century and their map.
+    /// The figures, the ratings and the comparison on the page of an emperor.
+    func testRulerPage() {
+        let app=launch("lineage/rome",["-person","augustus"])
+        XCTAssertTrue(app.staticTexts["lineageName"].waitForExistence(timeout:30))
+        let result=app.staticTexts["rulerResult"],war=app.buttons["weight 1"]
+        XCTAssertTrue(result.waitForExistence(timeout:20))
+        remote.press(.down)
+        focus(war,.down,in:app)
+        snapshot("The rating")
+        let before=result.label
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(result.label,before)
+        focus(app.buttons["battle 0"],.down,in:app)
+        snapshot("Life and battles")
+        let faces=app.buttons["rated"]
+        focus(faces,.down,in:app)
+        let first=faces.label
+        for _ in 0..<40 where faces.label != "Trajan" {remote.press(.right);usleep(250_000)}
+        XCTAssertNotEqual(first,"Trajan")
+        XCTAssertEqual(faces.label,"Trajan")
+        snapshot("The comparison")
+        focus(app.buttons["openRival"],.down,in:app)
+        snapshot("The table of the comparison")
+        remote.press(.select)
+        sleep(2)
+        XCTAssertEqual(app.staticTexts["lineageName"].label,"Trajan")
+        snapshot("The page of the other")
+    }
+    /// A shogun with those before and after, a consul with a career and places, and one without marks.
+    func testShogunAndConsulPages() {
+        for (file,person,stop) in [("shoguns","yoshitane","heir "),("rome","q297783","career 0"),("rome","q2253","place 0 0")] {
+            let app=launch("lineage/"+file,["-person",person,"-languageDE",stop=="place 0 0" ? "YES":"NO"])
+            XCTAssertTrue(app.staticTexts["lineageName"].waitForExistence(timeout:30))
+            sleep(3)
+            remote.press(.down)
+            let target=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH %@",stop)).firstMatch
+            focus(target,.down,in:app)
+            sleep(1)
+            snapshot(person+" "+stop)
+        }
+    }
     func testLineage() {
         let app=launch("lineage/rome")
         let tree=app.buttons["lineage tree"]
@@ -1370,8 +1478,30 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(name.exists)
     }
     /// The World Wars: the next day on the map, a chapter with its event, and a theme.
+    func testWarHalls() {
+        var app=launch("worldwars")
+        for (hall,first) in [(1,"suttner"),(8,nil),(18,nil),(21,nil)] as [(Int,String?)] {
+            let button=app.buttons["hall \(hall)"]
+            XCTAssertTrue(app.buttons["hall 1"].waitForExistence(timeout:30))
+            if hall==1 {focus(button,.down,in:app)} else {focus(button,.right,in:app)}
+            remote.press(.select);sleep(3)
+            snapshot("Hall \(hall)")
+            if let first {XCTAssertTrue(app.buttons["exhibit "+first].exists)}
+        }
+        app=launch("worldwars/piece/suttner")
+        let name=app.staticTexts["pieceName"]
+        XCTAssertTrue(name.waitForExistence(timeout:20))
+        let before=name.label
+        focus(app.buttons["nextPiece"],.up,in:app)
+        remote.press(.select);sleep(2)
+        XCTAssertNotEqual(name.label,before)
+        snapshot("The next photograph")
+        app=launch("worldwars/dead")
+        for _ in 0..<4 {remote.press(.down);sleep(1)}
+        snapshot("The dead by country")
+    }
     func testWorldWars() {
-        let app=launch("worldwars")
+        let app=launch("worldwars/1")
         let map=app.otherElements["warMap"],day=app.staticTexts["warDay"]
         XCTAssertTrue(day.waitForExistence(timeout:30))
         expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:map)
@@ -1669,6 +1799,19 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["engine watt-engine"].hasFocus)
         snapshot("The wall with the engines")
     }
+    /// The flight over the North Pole goes over the pack ice of spring.
+    func testPackIce() {
+        let app=launch("zeppelins/flights/pole1926")
+        let fly=app.buttons["flyZeppelin"]
+        XCTAssertTrue(fly.waitForExistence(timeout:30))
+        sleep(3)
+        snapshot("The Arctic in spring")
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == 'flight follow'"),evaluatedWith:app.otherElements["zeppelinStage"])
+        waitForExpectations(timeout:30)
+        sleep(12)
+        snapshot("Over the pack ice")
+    }
     func testZeppelins() {
         let app=launch("zeppelins")
         let first=app.buttons["zeppelin first1900"]
@@ -1705,6 +1848,7 @@ final class RemoteTests: XCTestCase {
         let ship=app.buttons["wall lz3"]
         XCTAssertTrue(ship.waitForExistence(timeout:10))
         focus(ship,.right,in:app)
+        snapshot("The wall of airships")
         remote.press(.select)
         let model=app.otherElements["airshipModel"]
         XCTAssertTrue(model.waitForExistence(timeout:10))
@@ -1718,6 +1862,26 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         sleep(2)
         XCTAssertTrue(app.buttons["turnAirship"].hasFocus)
+        // The covering turns clear and shows the frame, and the propellers run with the sound of the engines.
+        let look=app.buttons["lookInside"]
+        focus(look,.left,in:app)
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:look)
+        waitForExpectations(timeout:30)
+        sleep(1)
+        XCTAssertTrue(look.hasFocus)
+        snapshot("Below the covering of the airship")
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == '0'"),evaluatedWith:look)
+        waitForExpectations(timeout:30)
+        let engine=app.buttons["runMotor"]
+        focus(engine,.left,in:app)
+        remote.press(.select)
+        sleep(3)
+        XCTAssertEqual(engine.value as? String,"1")
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(engine.value as? String,"0")
     }
     func testRaidsMap() {
         let app=launch("history",["-region","ĉ"])

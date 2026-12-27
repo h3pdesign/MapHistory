@@ -7,6 +7,7 @@ safed 35.4955 32.9685
 shaizar 36.5665 35.268
 valkhof 5.8703 51.848 nijmegen
 montoire 0.8572 47.75
+potsdam 13.0321 52.4013 potsdam
 orangerieschloss 13.0298 52.4053 potsdam
 marmorpalais 13.0699 52.4123 potsdam
 charlottenhof 13.0257 52.3962 potsdam
@@ -18,3 +19,8 @@ stangelo 14.5179 35.892 valletta
 stockholmpalace 18.0717 59.3268
 lichtenstein 9.25811 48.40645
 karlsfried 14.79256 50.83477
+grunewald 13.26140 52.46716
+caputh 13.00020 52.34900
+glienicke 13.09535 52.41393
+koenigswusterhausen 13.62508 52.29828
+lyngvig 8.10364 56.04972

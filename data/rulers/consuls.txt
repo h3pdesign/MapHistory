@@ -1,0 +1,565 @@
+# How well-known consuls of Rome are rated on their pages, those of the Republic and great men under the emperors.
+# scripts/rulers.mjs builds public/lineages/ratings/consuls.json from this file. Marks, results and ends follow the first
+# lines of rome.txt and are a judgement too, no measurement. They are compared with each other and with those in `share`,
+# never with the emperors. Here also:
+#
+# ruled: from the first high command or office to the end of public life, not the years as consul
+# share KEY: the same span for somebody whose marks stand in rome.txt
+# post: year | English | German      a step of the career. The years as consul are added by themselves
+# event: year Exact English title    an event of the map that belongs to this life
+scale: 80 | Outstanding | Herausragend
+scale: 65 | Strong | Stark
+scale: 50 | Capable | Solide
+scale: 35 | Weak | Schwach
+scale: 0 | Overwhelmed | Überfordert
+voice: army | The army | Das Heer
+voice: senate | The Senate | Der Senat
+voice: people | The people | Das Volk
+voice: later | Later writers | Die Nachwelt
+source: Plutarch, Parallel Lives | https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/home.html
+source: Smith, Dictionary of Greek and Roman Biography | https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0104
+source: Encyclopædia Britannica, 1911 | https://theodora.com/encyclopedia/
+share q483783: -93 to -79
+share caesar: -62 to -44-03-15
+end natural: q297783 q382948 q274545 q2253 q349222 q180081 q298168 q355768 q281025 q177975 q313680 q242819 q105452 agrippa q272082 q297377 q309845 q105105 q174943
+end murdered: q171083 q125414 q1541 q185476
+end executed: q120015 stilicho q102851
+end battle: q318879 q312306 q175121
+end suicide: antony q214765 q313066
+end accident: drususmaior
+end disputed: q318718 q2307 germanicus
+after condemned: antony q120015 stilicho
+
+[q297783] 5 8 7 8 9 9 | - 4 7 8 | 3 | 1
+ruled: -312 to -280
+plus: Gave Rome its first great road and its first aqueduct | Gab Rom die erste große Straße und den ersten Aquädukt
+minus: Emptied the treasury for them and quarrelled with his own class | Leerte dafür die Staatskasse und zerstritt sich mit dem eigenen Stand
+event: -312 Via Appia and Aqua Appia
+post: -312 | Censor, before he had ever been consul | Zensor, noch bevor er je Konsul war
+post: -295 | Praetor in the war against Samnites and Etruscans | Prätor im Krieg gegen Samniten und Etrusker
+post: -280 | Old and blind, speaks in the Senate against peace with Pyrrhus | Spricht alt und blind im Senat gegen den Frieden mit Pyrrhus
+battle: -296 won led Appius fights the Etruscans and Samnites | Appius kämpft gegen Etrusker und Samniten
+[q382948] 9 6 6 7 7 7 | 8 6 9 9 | 4 | 1
+ruled: -290 to -270
+plus: Ended the Samnite wars and forced Pyrrhus out of Italy | Beendete die Samnitenkriege und zwang Pyrrhus aus Italien
+minus: Much of his fame rests on tales of his simple life | Sein Ruhm beruht zum Teil auf Erzählungen über sein einfaches Leben
+battle: -290 won led Curius Dentatus subdues the Sabines
+battle: -275 won led Battle of Beneventum
+event: -290 Third Samnite War ends
+event: -272 Rome builds the Anio Vetus
+post: -272 | Censor, begins Rome’s second aqueduct with booty from the war | Zensor, beginnt mit Kriegsbeute Roms zweiten Aquädukt
+post: -270 | Dies while overseeing the aqueduct | Stirbt, während er den Bau des Aquädukts leitet
+[q318718] 5 - - 2 - 3 | 6 6 7 8 | 3 | 1
+ruled: -267 to -255
+plus: Won at sea off Ecnomus and carried the war to Africa | Siegte zur See vor Ecnomus und trug den Krieg nach Afrika
+minus: Asked such harsh terms that Carthage fought on, and lost his whole army | Verlangte so harte Bedingungen, dass Karthago weiterkämpfte, und verlor sein ganzes Heer
+battle: -256 won led Battle of Cape Ecnomus
+battle: -256 won led Regulus lands in Africa
+battle: -255 lost led Regulus is captured in Africa
+post: -267 | Takes Brundisium with his colleague | Nimmt mit seinem Kollegen Brundisium ein
+[q435408] 8 - - 6 4 6 | 8 7 9 8 | 3 | 1
+ruled: -260 to -231
+plus: Won Rome’s first great victory at sea with a fleet that had only just been built | Errang mit einer eben erst gebauten Flotte Roms ersten großen Sieg zur See
+minus: Little is known of him after his one great year | Nach seinem einen großen Jahr ist wenig über ihn bekannt
+battle: -260 won led Battle of Mylae
+event: -261 Rome builds its first great fleet
+event: -259 Rome celebrates its first naval triumph
+post: -258 | Censor | Zensor
+post: -231 | Dictator, only to hold the elections | Diktator, nur um die Wahlen abzuhalten
+[q274545] 7 6 6 8 5 8 | 5 7 5 9 | 5 | 3
+ruled: -233 to -203
+plus: Saved Rome after its worst defeats by refusing open battle | Rettete Rom nach den schlimmsten Niederlagen, weil er offene Schlachten verweigerte
+minus: Mocked for his delay at first, and later opposed Scipio’s bold plan for Africa | Wurde anfangs als Zauderer verspottet und stellte sich später gegen Scipios kühnen Afrikaplan
+battle: -233 won led Victory over the Ligurians | Sieg über die Ligurer
+battle: -217 lost led Hannibal slips past Fabius
+battle: -209 won led Fabius recaptures Tarentum
+post: -230 | Censor | Zensor
+post: -217 | Dictator after the defeat at Lake Trasimene | Diktator nach der Niederlage am Trasimenischen See
+post: -205 | Speaks against landing in Africa | Spricht gegen die Landung in Afrika
+[q318879] 3 6 5 3 8 6 | 5 1 9 3 | 3 | 2
+ruled: -232 to -217
+plus: Gave land to poor citizens and built the Via Flaminia | Gab armen Bürgern Land und baute die Via Flaminia
+minus: Marched into Hannibal’s ambush and lost his army and his life | Marschierte in Hannibals Hinterhalt und verlor Heer und Leben
+battle: -223 won led Flaminius defeats the Insubres
+battle: -217 lost led Ambush at Lake Trasimene
+event: -227 Rome creates two island provinces
+post: -232 | Tribune, passes a land law against the will of the Senate | Volkstribun, setzt gegen den Senat ein Landgesetz durch
+post: -227 | First praetor for Sicily | Erster Prätor für Sizilien
+post: -221 | Master of the horse, about this time, and soon out of office over a bad omen | Reiteroberst, etwa um diese Zeit, und wegen eines schlechten Vorzeichens bald wieder ohne Amt
+post: -220 | Censor, begins the Via Flaminia and the Circus Flaminius | Zensor, beginnt die Via Flaminia und den Circus Flaminius
+[q312306] 9 4 - 5 5 6 | 8 6 8 8 | 5 | 3
+ruled: -222 to -208
+plus: The first to hold his ground against Hannibal, and the conqueror of Syracuse | Behauptete sich als Erster gegen Hannibal und eroberte Syrakus
+minus: Let Syracuse be plundered and died in a careless ride ahead of his army | Ließ Syrakus plündern und fiel bei einem unvorsichtigen Erkundungsritt
+battle: -222 won led Duel at Clastidium: kills a Gallic king | Zweikampf bei Clastidium: tötet einen gallischen König
+battle: -222 won led Rome takes Mediolanum
+battle: -215 won led Marcellus holds Nola
+battle: -212 won led Marcellus breaks into Syracuse
+battle: -210 open led Battle of Numistro | Schlacht bei Numistro
+battle: -209 open led Marcellus fights Hannibal near Canusium
+battle: -208 lost led Marcellus dies in an ambush
+event: -212 Death of Archimedes
+post: -216 | Praetor, gathers the troops left after Cannae | Prätor, sammelt nach Cannae die übrigen Truppen
+[q315274] 1 - - 5 - 1 | 3 4 7 1 | 4 | 2
+ruled: -218 to -200
+plus: Rallied the survivors of Cannae and kept the trust of the Senate | Sammelte die Überlebenden von Cannae und behielt das Vertrauen des Senats
+minus: Shared the command in Rome’s worst defeat | Teilte sich den Befehl bei Roms schlimmster Niederlage
+battle: -216 lost led Battle of Cannae
+post: -218 | Praetor | Prätor
+post: -208 | Sent to Etruria to prevent a revolt | Soll in Etrurien einen Aufstand verhindern
+post: -200 | Envoy to Africa after the war | Nach dem Krieg Gesandter in Afrika
+[q441191] 9 4 - 4 - 7 | 7 6 7 7 | 5 | 2
+ruled: -214 to -201
+plus: Left Hannibal’s front in secret and decided the war in Italy at the Metaurus | Verließ heimlich die Front gegen Hannibal und entschied am Metaurus den Krieg in Italien
+minus: Quarrelled as censor so bitterly with his colleague that both took each other’s rights away | Stritt als Zensor so erbittert mit seinem Kollegen, dass beide einander Rechte aberkannten
+battle: -211 won led Rome retakes Capua
+battle: -207 won led Battle of the Metaurus
+post: -212 | Praetor | Prätor
+post: -211 | Sent to Spain after the death of the Scipio brothers | Geht nach dem Tod der Scipionen nach Spanien
+post: -204 | Censor with Livius Salinator, his fellow consul of 207 | Zensor mit Livius Salinator, seinem Mitkonsul von 207
+[q2253] 10 6 5 6 6 8 | 10 4 9 10 | 5 | 3
+ruled: -210 to -184
+plus: Never lost a battle that he commanded and beat Hannibal | Verlor keine Schlacht, die er selbst befehligte, und besiegte Hannibal
+minus: Could not defend himself against his rivals in Rome and left the city bitter | Unterlag in Rom seinen Gegnern und verließ die Stadt verbittert
+battle: -209 won led Scipio takes New Carthage
+battle: -208 won led Scipio wins at Baecula
+battle: -206 won led Battle of Ilipa
+battle: -205 won led Scipio retakes Locri
+battle: -203 won led Scipio attacks the camps by night
+battle: -203 won led Battle of the Great Plains
+battle: -202 won led Battle of Zama
+event: -190 Battle of Magnesia
+event: -205 Scipio prepares his invasion of Africa
+event: -201 Rome ratifies peace with Carthage
+event: -183 Scipio Africanus in his last years
+post: -210 | Gets the command in Spain in his mid-twenties, without having held a high office | Erhält mit Mitte zwanzig den Befehl in Spanien, ohne ein hohes Amt gehabt zu haben
+post: -199 | Censor | Zensor
+post: -190 | Goes to Asia as legate of his brother Lucius, but lies ill during the battle of Magnesia | Geht als Legat seines Bruders Lucius nach Asien, liegt aber während der Schlacht bei Magnesia krank
+post: -184 | Leaves Rome after the trials of the Scipios, the year is disputed | Verlässt nach den Scipionenprozessen Rom, das Jahr ist umstritten
+[q349222] 8 7 6 9 6 6 | 7 7 6 8 | 3 | 3
+ruled: -198 to -183
+plus: Beat Macedon, freed the Greeks and really withdrew his troops | Besiegte Makedonien, erklärte die Griechen für frei und zog seine Truppen wirklich ab
+minus: Later pressed for the surrender of the aged Hannibal, who took poison | Verlangte später die Auslieferung des alten Hannibal, der daraufhin Gift nahm
+battle: -198 won led Drives the Macedonians from the Aous gorge | Vertreibt die Makedonen aus der Schlucht des Aoos
+battle: -197 won led Battle of Cynoscephalae
+battle: -195 won led Forces Nabis of Sparta to give up Argos and his ports | Zwingt Nabis von Sparta, Argos und seine Häfen aufzugeben
+event: -196 Flamininus declares the Greeks free
+event: -194 Roman garrisons leave Greece
+post: -189 | Censor | Zensor
+post: -183 | Envoy to King Prusias, with whom Hannibal lives | Gesandter bei König Prusias, bei dem Hannibal lebt
+[q180081] 7 7 9 6 8 7 | 7 5 8 8 | 3 | 3
+ruled: -198 to -149
+plus: Honest, thrifty and the father of Latin prose | Unbestechlich, sparsam und der Vater der lateinischen Prosa
+minus: Pursued his rivals in the courts and urged the destruction of Carthage | Verfolgte seine Gegner vor Gericht und drängte auf die Zerstörung Karthagos
+battle: -195 won led Battle of Emporiae | Schlacht bei Emporiae
+battle: -191 won led Antiochus III loses at Thermopylae
+event: -195 Women force repeal of the Lex Oppia
+event: -194 Cato’s Spanish command ends
+event: -184 Cato becomes censor
+event: -168 Cato writes the first history in Latin
+event: -149 Third Punic War begins
+post: -204 | Quaestor under Scipio | Quästor unter Scipio
+post: -198 | Praetor in Sardinia | Prätor auf Sardinien
+[q298168] 9 7 9 7 7 6 | 5 8 7 9 | 3 | 3
+ruled: -191 to -160
+plus: Ended the kingdom of Macedon in one battle and kept almost nothing for himself | Beendete mit einer Schlacht das Königreich Makedonien und behielt fast nichts für sich
+minus: Let 70 towns in Epirus be plundered and their people enslaved, on the Senate’s order | Ließ auf Befehl des Senats in Epirus 70 Orte plündern und die Menschen versklaven
+battle: -190 lost led Defeat by the Lusitanians | Niederlage gegen die Lusitaner
+battle: -189 won led Victory over the Lusitanians | Sieg über die Lusitaner
+battle: -181 won led Victory over the Ligurians | Sieg über die Ligurer
+battle: -168 won led Battle of Pydna
+event: -160 Terence stages The Brothers
+post: -191 | Praetor in Further Spain | Prätor im Jenseitigen Spanien
+post: -164 | Censor | Zensor
+[q443505] 7 8 7 9 6 5 | 6 8 8 8 | 3 | 2
+ruled: -180 to -162
+plus: Made fair treaties in Spain that kept the peace for about twenty years | Schloss in Spanien gerechte Verträge, die etwa zwanzig Jahre Frieden brachten
+minus: Enslaved so many people in Sardinia that prices fell | Versklavte auf Sardinien so viele Menschen, dass die Preise fielen
+battle: -179 won led Gracchus makes peace in Celtiberia
+battle: -177 won led War in Sardinia | Krieg auf Sardinien
+post: -180 | Praetor, governs Nearer Spain | Prätor, verwaltet das Diesseitige Spanien
+post: -169 | Censor, builds the Basilica Sempronia | Zensor, baut die Basilica Sempronia
+[q2307] 10 6 6 6 7 5 | 8 7 5 9 | 4 | 3
+ruled: -151 to -129
+plus: Brought order to demoralised armies twice and won both wars | Brachte zweimal ein verwahrlostes Heer in Ordnung und gewann beide Kriege
+minus: Wiped out Carthage and Numantia, and lost the favour of the people over the land reform | Löschte Karthago und Numantia aus und verlor wegen der Landreform die Gunst des Volkes
+battle: -147 won led Scipio seals off Carthage
+battle: -147 won sent Battle of the Port of Carthage
+battle: -146 won led Destruction of Carthage
+battle: -133 won led Fall of Numantia
+event: -149 Roman defeat at Nepheris
+event: -148 Death of Masinissa
+event: -129 Sudden death of Scipio Aemilianus
+post: -151 | Officer in Spain | Offizier in Spanien
+post: -142 | Censor with Lucius Mummius | Zensor mit Lucius Mummius
+post: -139 | Travels to Egypt and Asia as envoy, about this time | Reist als Gesandter nach Ägypten und Asien, etwa um diese Zeit
+[q445455] 7 6 8 6 7 4 | 6 7 7 4 | 2 | 2
+ruled: -153 to -142
+plus: Shared the booty of Corinth with whole towns and kept none for himself | Verteilte die Beute aus Korinth an ganze Städte und behielt nichts für sich
+minus: Destroyed one of the richest cities of Greece | Zerstörte eine der reichsten Städte Griechenlands
+battle: -153 lost led First battle with the Lusitanians | Erste Schlacht gegen die Lusitaner
+battle: -153 won led Later victories over the Lusitanians | Spätere Siege über die Lusitaner
+battle: -146 won led Roman sack of Corinth
+post: -153 | Praetor in Further Spain | Prätor im Jenseitigen Spanien
+post: -142 | Censor with Scipio Aemilianus | Zensor mit Scipio Aemilianus
+[q355768] 8 7 6 6 8 6 | 6 8 5 8 | 3 | 2
+ruled: -148 to -115
+plus: Put down the revolt in Macedonia and saw his sons rise to the highest offices | Schlug den Aufstand in Makedonien nieder und sah seine Söhne in höchste Ämter aufsteigen
+minus: So severe that the people at first refused him the consulship twice | So streng, dass ihm das Volk das Konsulat zunächst zweimal verweigerte
+battle: -148 won led Defeats Andriscus near Pydna | Besiegt Andriskos bei Pydna
+battle: -146 won led Defeats the Achaeans at Scarpheia | Besiegt die Achaier bei Skarpheia
+battle: -143 won led War against the Celtiberians | Krieg gegen die Keltiberer
+post: -148 | Praetor, sent to Macedonia | Prätor, nach Makedonien geschickt
+post: -131 | Censor, asks all citizens to marry | Zensor, fordert alle Bürger zur Ehe auf
+[q281025] 7 7 7 4 5 4 | 5 9 4 7 | 3 | 3
+ruled: -109 to -98
+plus: Could not be bribed, and restored discipline in the war with Jugurtha | War nicht bestechlich und stellte im Krieg gegen Jugurtha die Disziplin wieder her
+minus: Let his pride turn his best officer, Marius, into an enemy | Machte sich durch seinen Hochmut seinen besten Offizier Marius zum Feind
+battle: -109 won led Metellus wins at the Muthul
+battle: -109 lost led Metellus fails to take Zama
+post: -102 | Censor | Zensor
+post: -100 | Goes into exile rather than swear to a law of Saturninus | Geht lieber ins Exil, als auf ein Gesetz des Saturninus zu schwören
+post: -98 | Is called back to Rome, some say the year before | Wird nach Rom zurückgerufen, nach anderen schon im Jahr davor
+[q177975] 9 5 4 3 4 5 | 10 2 9 7 | 5 | 3
+ruled: -115 to -86-01-13
+plus: Saved Italy from the Teutones and Cimbri and opened the army to citizens without property | Rettete Italien vor Teutonen und Kimbern und öffnete das Heer für Bürger ohne Besitz
+minus: Marched on Rome in old age and let his opponents be murdered | Zog als alter Mann gegen Rom und ließ seine Gegner ermorden
+battle: -107 won led Marius destroys Capsa
+battle: -102 won led Battle of Aquae Sextiae
+battle: -101 won led Battle of Vercellae
+battle: -90 won led Victory over the Marsi in the Social War | Sieg über die Marser im Bundesgenossenkrieg
+battle: -87 won led Marius sacks Ostia
+event: -107 Marius recruits landless citizens
+event: -105 Rome’s disaster at Arausio
+event: -103 Saturninus wins land for veterans
+event: -88 Sulla marches on Rome
+event: -87 Marius and Cinna seize Rome
+post: -133 | Serves as a young man under Scipio Aemilianus before Numantia | Dient als junger Mann unter Scipio Aemilianus vor Numantia
+post: -119 | Tribune of the plebs, passes a law on voting | Volkstribun, setzt ein Gesetz über die Abstimmungen durch
+post: -115 | Praetor | Prätor
+post: -114 | Governor of Further Spain | Statthalter im Jenseitigen Spanien
+post: -109 | Second in command to Metellus against Jugurtha | Legat des Metellus gegen Jugurtha
+post: -105 | Jugurtha is handed over to his quaestor Sulla | Jugurtha wird seinem Quästor Sulla ausgeliefert
+post: -88 | Flees from Sulla to Africa | Flieht vor Sulla nach Afrika
+[q171083] 4 4 4 5 - 1 | 3 2 6 2 | 5 | 1
+ruled: -87 to -84
+plus: Gave the new citizens of Italy their fair share of votes | Gab den Neubürgern Italiens ihren gerechten Anteil an den Stimmen
+minus: Took the city by force and ruled without real elections | Nahm die Stadt mit Gewalt und regierte ohne echte Wahlen
+battle: -87 won led Marius and Cinna seize Rome
+post: -87 | Driven out as consul, comes back with an army | Wird als Konsul vertrieben und kehrt mit einem Heer zurück
+post: -84 | Killed by his own soldiers in a mutiny | Wird bei einer Meuterei von eigenen Soldaten getötet
+[q313680] 7 6 - 6 4 4 | 7 8 6 7 | 4 | 2
+ruled: -88 to -63
+plus: Loyal to his father and to his cause, and patient in a long war | Treu gegenüber Vater und Sache und geduldig in einem langen Krieg
+minus: Too slow for the quick Sertorius, and fond of splendid feasts | Zu langsam für den wendigen Sertorius und Freund prächtiger Feste
+battle: -84 lost led Defeat by Fabius in Africa | Niederlage gegen Fabius in Afrika
+battle: -82 won led Victories in northern Italy for Sulla | Siege in Norditalien für Sulla
+battle: -79 open led War against Sertorius begins | Krieg gegen Sertorius beginnt
+battle: -76 won led Defeats Hirtuleius at Italica | Besiegt Hirtuleius bei Italica
+battle: -75 won led Defeats Hirtuleius again at Segovia | Besiegt Hirtuleius erneut bei Segovia
+battle: -74 lost led Sertorius relieves Calagurris
+event: -72 Sertorius is murdered
+post: -98 | Wins the return of his father, hence his name Pius, the dutiful | Erreicht die Rückkehr seines Vaters, daher der Name Pius, der Pflichttreue
+post: -81 | Highest priest | Oberster Priester
+[q242819] 9 9 9 3 9 4 | 3 7 5 7 | 4 | 3
+ruled: -87 to -63
+plus: Beat much larger armies in the east and freed the cities of Asia from their debts | Schlug im Osten weit größere Heere und befreite die Städte Asiens von ihren Schulden
+minus: Lost the hearts of his soldiers and with them the command | Verlor das Vertrauen seiner Soldaten und damit den Oberbefehl
+battle: -85 won led Battle of Tenedos
+battle: -73 won led Relief of Cyzicus | Entsatz von Kyzikos
+battle: -73 won led Battle of Lemnos against Pontus
+battle: -70 won led Lucullus captures Amisus
+battle: -70 won led Lucullus takes Sinope
+battle: -69 won led Battle of Tigranocerta
+battle: -68 won led Battle near Artaxata | Schlacht bei Artaxata
+event: -70 Lucullus relieves debt in Asia
+event: -66 Lucullus brings cherries to Rome
+post: -87 | Officer of Sulla in the east, gathers a fleet | Offizier Sullas im Osten, sammelt eine Flotte
+post: -66 | Has to hand his command to Pompey | Muss den Oberbefehl an Pompeius abgeben
+post: -63 | Holds his triumph after years of waiting | Hält nach Jahren des Wartens seinen Triumph
+[q125414] 9 8 8 5 8 5 | 9 6 9 8 | 3 | 3
+ruled: -83 to -48-09-28
+plus: Cleared the sea of pirates in a few months and ordered the whole east | Befreite das Meer in wenigen Monaten von Piraten und ordnete den ganzen Osten
+minus: Wavered in politics and gave up Italy to Caesar without a battle | Schwankte in der Politik und überließ Caesar Italien ohne Schlacht
+battle: -81 won led Wins back Africa for Sulla | Gewinnt Afrika für Sulla zurück
+battle: -77 won led Lepidus marches on Rome and is beaten
+battle: -76 lost led Defeat by Sertorius at Lauro | Niederlage gegen Sertorius bei Lauro
+battle: -75 won led Victory near Valentia | Sieg bei Valentia
+battle: -75 open led Battle of the Sucro | Schlacht am Sucro
+battle: -74 lost led Sertorius relieves Calagurris
+battle: -67 won led Pompey defeats the pirates
+battle: -66 won led Pompey defeats Mithridates by night
+battle: -63 won led Pompey takes Jerusalem
+battle: -49 lost sent Caesar wins at Ilerda
+battle: -48 won led Siege of Dyrrhachium
+battle: -48 lost led Pharsalus
+event: -70 Pompey and Crassus restore tribunes’ powers
+event: -66 Pompey receives the eastern command
+event: -64 Pompey ends Seleucid rule
+event: -64 Pompey organises Pontus
+event: -60 Caesar, Pompey and Crassus form an alliance
+event: -59 Pompey marries Julia
+event: -55 Pompey’s theatre opens
+event: -52 Senate house burns after riots
+event: -49 Pompey escapes from Brundisium
+event: -48 Pompey is murdered in Egypt
+post: -83 | Raises legions of his own for Sulla at 22 | Stellt mit 22 Jahren eigene Legionen für Sulla auf
+post: -61 | Holds his third triumph, over the east | Hält seinen dritten Triumph, über den Osten
+post: -57 | In charge of Rome’s grain supply | Leitet die Getreideversorgung Roms
+[q175121] 5 5 9 6 3 2 | 3 5 6 3 | 3 | 3
+ruled: -83 to -53
+plus: Put down the revolt of Spartacus, and made money and favours into power | Schlug den Aufstand des Spartacus nieder und machte Geld und Gefälligkeiten zu Macht
+minus: Began a needless war for glory and lost his army at Carrhae | Begann aus Ruhmsucht einen unnötigen Krieg und verlor bei Carrhae sein Heer
+battle: -82 won led Battle of the Colline Gate
+battle: -71 won led Spartacus is defeated
+battle: -53 lost led Battle of Carrhae
+event: -70 Pompey and Crassus restore tribunes’ powers
+event: -60 Caesar, Pompey and Crassus form an alliance
+event: -56 Conference of Luca
+post: -73 | Praetor | Prätor
+post: -72 | Takes over the war against Spartacus | Übernimmt den Krieg gegen Spartacus
+post: -65 | Censor | Zensor
+post: -55 | Leaves for Syria as governor before his year as consul is over | Bricht noch vor Ende seines Konsulatsjahrs als Statthalter nach Syrien auf
+[q1541] 3 8 6 6 10 8 | 2 7 6 10 | 4 | 3
+ruled: -75 to -43-12-07
+plus: Rose by words alone, and his writings carried Greek thought to Europe | Stieg allein durch das Wort auf, und seine Schriften trugen griechisches Denken nach Europa
+minus: Had citizens put to death without trial and often misjudged those in power | Ließ Bürger ohne Prozess hinrichten und schätzte Mächtige oft falsch ein
+battle: -62 won sent Catiline falls at Pistoria
+battle: -51 won led Siege of Pindenissum in Cilicia | Belagerung von Pindenissum in Kilikien
+event: -106 Birth of Cicero
+event: -70 Cicero prosecutes Verres
+event: -64 Cicero wins the consulship
+event: -63 Tiro’s shorthand
+event: -56 Cicero defends Marcus Caelius
+event: -43 The Senate gives Octavian his first command
+event: -43 Cicero is killed
+post: -75 | Quaestor in western Sicily | Quästor im Westen Siziliens
+post: -69 | Aedile | Ädil
+post: -66 | Praetor | Prätor
+post: -58 | Exile, because of the executions of his year as consul | Exil wegen der Hinrichtungen seines Konsulatsjahrs
+post: -57 | Returns to Rome in honour | Kehrt ehrenvoll nach Rom zurück
+post: -51 | Governor of Cilicia | Statthalter in Kilikien
+post: -44 | First of the Philippics against Antony | Erste der Philippischen Reden gegen Antonius
+[q105452] 3 4 4 4 4 1 | 2 4 4 2 | 3 | 2
+ruled: -49 to -36
+plus: Held the balance between stronger men for years and died of old age | Hielt jahrelang die Waage zwischen Stärkeren und starb im hohen Alter
+minus: Reached for Sicily and lost his whole army to Octavian without a fight | Griff nach Sizilien und verlor sein ganzes Heer kampflos an Octavian
+event: -43 Three rulers divide the Roman state
+event: -43 A law makes the three rulers legal
+event: -36 Lepidus loses his army and power
+post: -49 | Praetor, proposes Caesar as dictator | Prätor, schlägt Caesar als Diktator vor
+post: -48 | Governor in Spain | Statthalter in Spanien
+post: -46 | Master of the horse, Caesar’s deputy | Reiteroberst, Stellvertreter Caesars
+post: -44 | Highest priest after Caesar’s death | Nach Caesars Tod oberster Priester
+post: -40 | Gets Africa as his share | Erhält Afrika als seinen Anteil
+[antony] 7 5 3 5 4 2 | 9 3 6 5 | 4 | 3
+ruled: -49 to -30
+plus: A brave leader loved by his soldiers, and the victor of Philippi | Ein tapferer, von seinen Soldaten geliebter Anführer und der Sieger von Philippi
+minus: Failed against the Parthians and lost the contest for Rome from far-off Alexandria | Scheiterte an den Parthern und verlor im fernen Alexandria den Kampf um Rom
+battle: -48 won led Pharsalus
+battle: -43 lost led Battle of Forum Gallorum
+battle: -43 lost led Battle of Mutina
+battle: -42 won led Battle of Philippi
+battle: -38 won sent Pacorus falls against the Romans
+battle: -36 lost led Mark Antony fails at Phraaspa
+battle: -31 lost led Battle of Actium
+event: -44 Caesar’s will is read and Rome riots
+event: -43 Three rulers divide the Roman state
+event: -40 Treaty of Brundisium
+event: -40 Antony marries Octavian’s sister Octavia
+event: -37 Octavian and Antony renew their alliance at Tarentum
+event: -34 Donations of Alexandria
+event: -34 Antony captures the king of Armenia
+event: -32 Octavian reads out Antony’s will
+event: -30 Antony and Cleopatra die
+post: -49 | Tribune, flees to Caesar | Volkstribun, flieht zu Caesar
+post: -47 | Master of the horse, governs Italy for Caesar | Reiteroberst, verwaltet Italien für Caesar
+[agrippa] 10 8 8 9 10 9 | 9 6 9 10 | 4 | 3
+ruled: -40 to -12
+plus: Won Octavian’s wars, gave Rome water and baths, and never reached for the throne | Gewann Octavians Kriege, gab Rom Wasser und Bäder und griff nie nach dem Thron
+minus: Left all the glory to Augustus, so that little is told of him | Überließ Augustus den Ruhm, sodass wenig über ihn erzählt wird
+battle: -40 won led Octavian captures Perusia
+battle: -36 won led Agrippa wins at sea near Mylae
+battle: -36 won led Battle of Naulochus
+battle: -31 won led Battle of Actium
+battle: -19 won led Agrippa ends the Cantabrian wars
+event: -37 Agrippa builds a naval harbour at Lake Avernus
+event: -33 Agrippa renews Rome’s water supply
+event: -28 Octavian and Agrippa count the citizens
+event: -19 Aqua Virgo reaches Rome
+event: -18 Agrippa sponsors Ostia’s theatre
+event: -12 Death of Agrippa
+post: -38 | Fights in Gaul and crosses the Rhine | Kämpft in Gallien und überschreitet den Rhein
+post: -33 | Aedile, though he had been consul already | Ädil, obwohl er schon Konsul gewesen war
+post: -21 | Marries Julia, the daughter of Augustus | Heiratet Julia, die Tochter des Augustus
+post: -18 | Shares the powers of a tribune with Augustus | Teilt mit Augustus die Amtsgewalt eines Volkstribuns
+[q521552] 9 - - 5 - 3 | 8 4 8 8 | 4 | 1
+ruled: -43 to -38
+plus: Rose from captive to consul and beat the Parthians three times | Stieg vom Gefangenen zum Konsul auf und schlug die Parther dreimal
+minus: Said to have taken money to spare a king, and never held a command again | Soll Geld genommen haben, um einen König zu schonen, und erhielt nie wieder ein Kommando
+battle: -39 won led Battle at the Cilician Gates | Schlacht an der Kilikischen Pforte
+battle: -39 won led Battle at the Amanus | Schlacht am Amanus
+battle: -38 won led Pacorus falls against the Romans
+post: -89 | Shown as a captive child in a triumph | Wird als gefangenes Kind im Triumphzug gezeigt
+post: -43 | Praetor, brings Antony three legions | Prätor, bringt Antonius drei Legionen
+post: -38 | The first to hold a triumph over the Parthians | Hält als Erster einen Triumph über die Parther
+[drususmaior] 9 6 - 6 7 5 | 9 6 9 9 | 2 | 2
+ruled: -15 to -9-09-14
+plus: Led Roman armies as far as the Elbe and was loved by them | Führte römische Heere bis zur Elbe und war bei ihnen beliebt
+minus: Took great risks, and little of what he conquered was kept | Ging große Wagnisse ein, und von seinen Eroberungen blieb wenig
+battle: -15 won led Drusus and Tiberius conquer the Alps
+battle: -12 won led Drusus sails along the North Sea coast
+battle: -11 won led Drusus builds a fort on the Lippe
+battle: -10 won led Campaign against the Chatti | Feldzug gegen die Chatten
+battle: -9 won led Drusus reaches the Elbe
+event: -13 Roman base founded at Mainz
+event: -12 Altar of the Gauls unites communities
+[q214765] 2 5 3 3 - 0 | 3 6 - 1 | 2 | 2
+ruled: -13 to 9
+plus: An experienced administrator who kept order in Syria and Judaea | Ein erfahrener Verwalter, der in Syrien und Judäa für Ordnung sorgte
+minus: Trusted Arminius against all warnings and lost three legions | Vertraute Arminius gegen alle Warnungen und verlor drei Legionen
+battle: -4 won led Puts down a revolt in Judaea | Schlägt einen Aufstand in Judäa nieder
+battle: 9 lost led Varus loses three legions
+post: -8 | Governor of Africa, about this time | Statthalter von Africa, etwa um diese Zeit
+post: -7 | Governor of Syria, about this time | Statthalter von Syrien, etwa um diese Zeit
+post: 7 | Governor in Germany, about this time | Statthalter in Germanien, etwa um diese Zeit
+[germanicus] 7 6 - 6 6 5 | 9 6 10 9 | 3 | 3
+ruled: 7 to 19-10-10
+plus: Calmed a mutiny, buried the dead of Varus and was loved like no other prince | Beruhigte eine Meuterei, bestattete die Toten des Varus und war beliebt wie kein anderer Prinz
+minus: Costly campaigns in Germany that changed no border | Verlustreiche Feldzüge in Germanien, die keine Grenze verschoben
+battle: 15 open led Fighting with Arminius ends undecided | Kämpfe mit Arminius enden unentschieden
+battle: 15 won sent His officer Caecina breaks out at the Long Bridges | Sein Legat Caecina bricht an den Langen Brücken durch
+battle: 16 won led Germanicus defeats Arminius
+event: 14 Rhine legions mutiny
+event: 16 A storm scatters the fleet of Germanicus
+event: 19 Germanicus dies near Antioch
+event: 20 Piso dies during his trial
+post: 7 | Fights the revolt in Pannonia under Tiberius | Kämpft unter Tiberius gegen den Aufstand in Pannonien
+post: 13 | Commander on the Rhine | Oberbefehlshaber am Rhein
+post: 17 | Triumph in Rome, then sent to the east | Triumph in Rom, danach in den Osten geschickt
+[q120015] - 5 - 7 3 0 | 5 1 1 0 | 2 | 2
+ruled: 14 to 31-10-18
+plus: Made the guard a power of its own and ran the government for years | Machte die Garde zu einer eigenen Macht und führte jahrelang die Geschäfte
+minus: Rose by accusations and fell within a single day | Stieg durch Anklagen auf und stürzte an einem einzigen Tag
+event: 22 Praetorian Guard gets one large camp
+event: 26 Rockfall endangers Tiberius
+event: 27 Tiberius moves to Capri
+event: 31 Sejanus falls from power
+post: 14 | Prefect of the Guard, at first beside his father | Prätorianerpräfekt, zunächst neben seinem Vater
+post: 25 | Asks to marry Livilla, the widow of Tiberius’ son, and is refused | Bittet um die Hand Livillas, der Witwe von Tiberius’ Sohn, und wird abgewiesen
+[q313066] 9 7 - 5 6 5 | 7 6 7 9 | 3 | 2
+ruled: 47 to 67
+plus: Restored discipline and held Armenia without a long war | Stellte die Disziplin wieder her und sicherte Armenien ohne langen Krieg
+minus: So strict that his soldiers froze on guard in the tents, and too famous for Nero | So streng, dass Soldaten in den Zelten erfroren, und zu berühmt für Nero
+battle: 47 won led Corbulo campaigns against the Frisians
+battle: 58 won led Corbulo captures Artaxata
+battle: 59 won led Corbulo takes Tigranocerta
+event: 62 Roman army surrenders at Rhandeia
+event: 67 Corbulo is forced to kill himself
+post: 47 | Commander on the lower Rhine, has a canal dug | Befehlshaber am Niederrhein, lässt einen Kanal graben
+post: 55 | Sent to the east against the Parthians, about this time | Geht in den Osten gegen die Parther, etwa um diese Zeit
+post: 60 | Governor of Syria | Statthalter von Syrien
+post: 63 | Makes peace: Tiridates is to receive his crown from Nero | Schließt Frieden: Tiridates soll seine Krone von Nero erhalten
+[q272082] 8 8 7 7 7 5 | 8 6 7 8 | 3 | 2
+ruled: 77 to 84
+plus: Fair as a governor, and brought the legions farther north than anyone before | Als Statthalter gerecht, und führte die Legionen weiter nach Norden als jeder vor ihm
+minus: Nearly all we know was written by his own son-in-law, and Scotland was soon given up | Fast alles Wissen stammt von seinem eigenen Schwiegersohn, und Schottland wurde bald aufgegeben
+battle: 77 won led Victory over the Ordovices in Wales | Sieg über die Ordoviker in Wales
+battle: 83 won led Battle of Mons Graupius
+event: 77 Agricola becomes governor of Britain
+event: 83 A Roman fleet sails around Britain
+post: 61 | Officer in Britain during the revolt of Boudica, about this time | Offizier in Britannien während des Aufstands der Boudica, etwa um diese Zeit
+post: 70 | Commands the Twentieth Legion in Britain | Befehligt die 20. Legion in Britannien
+post: 74 | Governor of Aquitania, about this time | Statthalter von Aquitanien, etwa um diese Zeit
+[q297377] 7 9 8 6 9 8 | - 8 - 9 | 3 | 2
+ruled: 70 to 103
+plus: Measured Rome’s aqueducts and stopped the theft of water | Vermaß Roms Aquädukte und stoppte den Wasserdiebstahl
+minus: Tells more about pipes than about himself | Erzählt mehr über Rohre als über sich selbst
+battle: 74 won led Subdues the Silures in Wales | Unterwirft die Silurer in Wales
+event: 97 Frontinus takes charge of Rome’s water
+event: 103 Frontinus dies
+post: 70 | City praetor | Stadtprätor
+post: 74 | Governor of Britain, about this time | Statthalter von Britannien, etwa um diese Zeit
+[stilicho] 8 5 4 5 4 2 | 7 3 3 6 | 5 | 2
+ruled: 393 to 408-08-22
+plus: Held the West together against several enemies at once | Hielt den Westen gegen mehrere Feinde zugleich zusammen
+minus: Bared the Rhine of troops and let Alaric escape more than once | Entblößte den Rhein von Truppen und ließ Alarich mehrmals entkommen
+battle: 398 won sent Revolt of Gildo in Africa ends | Ende des Aufstands Gildos in Afrika
+battle: 402 won led Battle of Pollentia
+battle: 402 won led Battle of Verona, the year is disputed | Schlacht bei Verona, das Jahr ist umstritten
+battle: 406 won led Radagaisus is defeated at Faesulae
+event: 397 Stilicho lets Alaric leave Elis
+event: 401 The Romans withdraw
+event: 408 Stilicho is executed
+post: 395 | After the death of Theodosius regent for young Honorius | Nach dem Tod des Theodosius Regent für den jungen Honorius
+[q185476] 9 5 4 7 - 4 | 8 4 5 8 | 5 | 2
+ruled: 425 to 454-09-21
+plus: Held Gaul for thirty years and brought old enemies together against Attila | Hielt Gallien dreißig Jahre lang und einte alte Gegner gegen Attila
+minus: Fought a civil war for his rank while Africa was lost to the Vandals | Führte um seinen Rang Bürgerkrieg, während Afrika an die Vandalen verloren ging
+battle: 427 won led Aetius relieves Arles
+battle: 432 lost led Boniface and Aetius fight in Italy
+battle: 436 won sent Burgundian kingdom is destroyed
+battle: 451 won led Orléans is saved from Attila
+battle: 451 won led Battle of the Catalaunian Plains
+event: 440 Alans receive land near Valence
+event: 443 Burgundians settle in Sapaudia
+event: 446 Britons appeal to Aetius
+post: 425 | Comes with Huns to Italy and is made commander in Gaul | Kommt mit Hunnen nach Italien und wird Befehlshaber in Gallien
+post: 435 | Patrician, the first man in the West | Patricius, der erste Mann im Westen
+[q309845] 7 4 3 6 2 0 | 7 3 2 1 | 5 | 1
+ruled: 456 to 472-08-18
+plus: Kept what was left of the West together by force for sixteen years | Hielt den Rest des Westens sechzehn Jahre lang mit Gewalt zusammen
+minus: Overthrew four emperors and let none of them grow strong | Stürzte vier Kaiser und ließ keinen von ihnen stark werden
+battle: 456 won led Ricimer defeats a Vandal fleet off Corsica
+battle: 456 won led Emperor Avitus is deposed
+battle: 464 won led Battle of Bergamo against the Alans | Schlacht bei Bergamo gegen die Alanen
+battle: 472 won led Anthemius is killed in Rome
+event: 461 Majorian is executed
+post: 467 | Marries Alypia, the daughter of Emperor Anthemius | Heiratet Alypia, die Tochter des Kaisers Anthemius
+[q105105] 8 9 8 9 9 5 | 9 6 7 9 | 4 | 2
+ruled: 474 to 526-08-30
+plus: Gave Italy more than thirty years of peace and let Goths and Romans live by their own laws | Gab Italien mehr als dreißig Jahre Frieden und ließ Goten und Römer nach eigenem Recht leben
+minus: Killed Odoacer by his own hand at a banquet, and had Boethius put to death | Erschlug Odoaker eigenhändig bei einem Gastmahl und ließ Boethius hinrichten
+battle: 479 won led Theoderic takes Dyrrhachium by a trick
+battle: 489 won led Theoderic crosses the Isonzo
+battle: 489 won led Theoderic wins near Verona
+battle: 490 won led Odoacer loses at the Adda
+battle: 504 won sent Theoderic takes Sirmium from the Gepids
+battle: 508 won sent Ostrogoths relieve Arles
+event: 473 Ostrogoths leave Pannonia
+event: 488 Theoderic sets out for Italy
+event: 493 Theoderic kills Odoacer
+event: 525 Pope John I travels to Constantinople
+event: 526 Theoderic the Great dies
+post: 461 | Goes to Constantinople as a hostage for about ten years, about this time | Kommt für rund zehn Jahre als Geisel nach Konstantinopel, etwa um diese Zeit
+post: 483 | Master of soldiers of the eastern emperor | Heermeister des oströmischen Kaisers
+[q174943] 10 6 4 6 4 5 | 9 6 9 10 | 4 | 3
+ruled: 529 to 559
+plus: Won back Africa and much of Italy with small armies, and stayed loyal | Gewann mit kleinen Heeren Afrika und viel von Italien zurück und blieb treu
+minus: Could not hold his officers together, and achieved little on his second Italian command | Hielt seine Offiziere nicht zusammen und erreichte bei seinem zweiten Kommando in Italien wenig
+battle: 530 won led Belisarius wins at Dara
+battle: 531 lost led Persians win at Callinicum
+battle: 533 won led Battle of Ad Decimum
+battle: 533 won led Battle of Tricamarum | Schlacht bei Tricamarum
+battle: 535 won led Belisarius takes Sicily
+battle: 536 won led Belisarius captures Naples
+battle: 538 won led Witigis gives up the siege of Rome
+battle: 539 won led Osimo falls after seven months
+battle: 540 won led Belisarius enters Ravenna
+battle: 541 won led Takes the Persian fort of Sisauranon | Nimmt die persische Festung Sisauranon ein
+battle: 546 lost led Belisarius fails to break through to Rome
+battle: 559 won led Old Belisarius stops the Kutrigurs
+event: 534 Belisarius celebrates victory in Constantinople
+event: 536 Belisarius enters Rome
+event: 537 Belisarius deposes Pope Silverius
+event: 544 Belisarius returns with too few men
+event: 549 Belisarius goes home, Perugia falls
+post: 529 | Commander in the east, about this time | Heermeister im Osten, etwa um diese Zeit
+post: 562 | Accused of a plot against Justinian, cleared the next year | Wird einer Verschwörung gegen Justinian beschuldigt und im Jahr darauf entlastet
+[q102851] - 7 6 3 10 9 | - 6 - 10 | 3 | 2
+ruled: 510 to 524
+plus: Handed Greek logic, arithmetic and music on to the Middle Ages | Gab griechische Logik, Arithmetik und Musik an das Mittelalter weiter
+minus: Spoke up for an accused senator and had no protection when he was charged himself | Verteidigte einen angeklagten Senator und stand schutzlos da, als er selbst beschuldigt wurde
+event: 523 Boethius is imprisoned
+event: 524 Boethius is executed
+post: 522 | His two sons are consuls together, and he becomes head of the royal offices | Seine beiden Söhne sind gemeinsam Konsuln, und er wird Leiter der königlichen Ämter

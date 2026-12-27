@@ -142,7 +142,7 @@ function garden(k){
 }
 
 export const castle=surveyed({
-  id:'orangerieschloss',name:['Orangery Palace','Orangerieschloss'],place:['Germany','Deutschland'],spot:[13.0293,52.4057],zero:50.8,survey:200,park:90,office:'bb',
+  id:'orangerieschloss',region:'potsdam',name:['Orangery Palace','Orangerieschloss'],place:['Germany','Deutschland'],spot:[13.0293,52.4057],zero:50.8,survey:200,park:90,office:'bb',
   look:{wall:['#d0c09a',BRICK],trim:STONE,chimneys:false,roof:['#8a5a45',PLAIN],without:box(-156,-24,156,58)},
   more,level:[[box(-118,22,118,45),-.05],[box(-9,40,9,46),-.3],[box(-113,49,113,57),LOW-.3],[box(-29,55,29,101),LOW-.3],[box(-26,104.5,26,125),DEEP-.5]],
   clear:(x,z)=>{const u=(x-34)*C+(z-44)*S,v=-(x-34)*S+(z-44)*C;return Math.abs(u)<158&&v>-24&&v<54||Math.abs(u)<112&&v>=54&&v<66||Math.abs(u)<28&&v>=54&&v<126},

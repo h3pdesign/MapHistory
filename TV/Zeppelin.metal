@@ -10,7 +10,7 @@ struct Earth {
     float4 size;       // half length and half width of the shadow, clouds on, how fine they are
     float4 sky;        // w: height of the clouds
     float4 near;       // w: how much of the globe the round piece covers
-    float4 rim;        // how thin the air is, dip of the horizon
+    float4 rim;        // how thin the air is, dip of the horizon, 1 with the pack ice of spring
     float4 lamp,above,below;
     float4 empty[3];
 };
@@ -95,10 +95,21 @@ static float3 lit(float3 c,float day) {
     return mix(mix(float3(g),c,.45f)*float3(.36f,.46f,.66f)+float3(.012f,.02f,.045f),c,day);
 }
 
+// From 1 in the gap between two floes to 0 on them
+static float floes(float2 at,float soft) {
+    float2 i=floor(at);
+    float a=9,b=9;
+    for(int x=-1;x<2;x++)for(int y=-1;y<2;y++) {
+        float2 c=i+float2(x,y);
+        float d=length(c+float2(hash(float3(c,1)),hash(float3(c,7)))-at);
+        if(d<a) {b=a;a=d;} else b=min(b,d);
+    }
+    return 1-smoothstep(.02f,.05f+soft,b-a);
+}
 fragment float4 soil(Land in [[stage_in]],constant Earth &w [[buffer(7)]],constant float4 *spots [[buffer(8)]],texture2d<float> cover [[texture(1)]],texture2d<float> shadeMap [[texture(2)]],
                      texture2d<float> shoreMap [[texture(3)]],texture2d<float> seaMap [[texture(4)]],texture2d_array<float> atlas [[texture(5)]]) {
     float3 n=normalize(in.dir),sun=w.sun.xyz,eye=w.eye.xyz;
-    float day=w.sun.w;
+    float day=w.sun.w,ice=w.rim.z;
     float2 uv=onMap(n),p=float2(uv.x*360-180,90-uv.y*180);
     // Degrees per pixel on the screen
     float step_=sqrt(length(dfdx(in.local))*length(dfdy(in.local)))/111.2f;
@@ -168,6 +179,7 @@ fragment float4 soil(Land in [[stage_in]],constant Earth &w [[buffer(7)]],consta
             float b=grain(q/7.3f+11)*.5f+grain(q/2.6f)*.32f+grain(q/.8f)*.18f,edge=max(.01f,km*.035f);
             land=mix(land,land*float3(.50f,.60f,.52f),smoothstep(.55f-edge,.55f+edge,b)*.8f*(1-smoothstep(1.2f,3.f,km))*(1-smoothstep(.72f,.85f,grey))*green);
         }
+        if(ice>0)land=mix(land,float3(.66f,.71f,.75f),.72f*smoothstep(60.f,63.f,p.y));
         land*=clamp(1+(shade*1.1f-.6f)*1.45f,.3f,1.75f);
     }
     if(ocean>0) {
@@ -181,6 +193,13 @@ fragment float4 soil(Land in [[stage_in]],constant Earth &w [[buffer(7)]],consta
     float3 wave=normalize(up+float3(ripple,0,ripple)*.08f);
     water+=float3(1,.9f,.68f)*pow(max(dot(reflect(-sun,wave),toEye),0.f),60.f)*.4f*day*(1-smoothstep(200.f,1500.f,eye.y));
     water+=mix(float3(.1f,.16f,.28f),float3(.35f,.45f,.5f),day)*pow(1-max(dot(up,toEye),0.f),4.f)*.5f;
+    // Pack ice of spring in floes. Its edge is a rough curve: far north beside Svalbard, far south towards the Bering Strait.
+    if(ice>0 && ocean>0 && p.y>60) {
+        float edge=72-8.5f*cos((p.x+170)*.0174533f),pack=smoothstep(-.5f,.5f,p.y-edge+(grain(q/55)-.5f)*3);
+        float2 at=q.xz+float2(grain(q/4),grain(q/4+9))*2;
+        float open=smoothstep(.42f,.72f,grain(q/47+3)),crack=max(floes(at/26,km/26)*(.25f+.75f*open),floes(at/8,km/8)*(.15f+.6f*open)*(1-smoothstep(.8f,2.4f,km)));
+        water=mix(water,float3(.62f,.70f,.76f)*(.86f+.28f*grain(q/5)*(1-smoothstep(1.5f,5.f,km))+.1f*grain(q/40)),pack*(1-.8f*crack));
+    }
     float3 c=mix(land,water,ocean);
     float rim=1-smoothstep(0.f,1.5f,abs(shoreline));
     c=mix(c,float3(.93f,.9f,.78f),rim*.28f*(1-smoothstep(1.f,4.f,km)));
@@ -190,7 +209,7 @@ fragment float4 soil(Land in [[stage_in]],constant Earth &w [[buffer(7)]],consta
         float2 rel=in.local.xz-w.ship.xy,turn=float2(dot(rel,w.ship.zw),dot(rel,float2(-w.ship.w,w.ship.z)))/w.size.xy;
         c*=1-.5f*(1-smoothstep(.55f,1.15f,length(turn)))*mix(.35f,1.f,day);
     }
-    c*=mix(float3(1),mix(float3(1.18f,.86f,.62f),float3(1.05f,1.02f,.97f),smoothstep(0.f,.45f,sun.y)),day);
+    c*=mix(float3(1),mix(mix(float3(1.18f,.86f,.62f),float3(1.06f,.95f,.93f),ice),float3(1.05f,1.02f,.97f),smoothstep(0.f,.45f,sun.y)),day);
     return float4(hazed(lit(c,day),in.local,w),1);
 }
 fragment float4 veil(Land in [[stage_in]],constant Earth &w [[buffer(7)]]) {

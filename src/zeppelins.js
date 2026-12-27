@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ArrowLeft,ArrowUpRight,Camera,Cloud,Globe,Maximize,Minimize,Minus,Pause,Plane,Play,Plus,RotateCcw,Route,Search,Tag} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {sureMark} from './certainty.js'
@@ -109,7 +110,7 @@ export function createZeppelins(leave){
   const fill=(...parts)=>page.replaceChildren(...parts.filter(Boolean))
   const outward=(text,href)=>Object.assign(make('a','',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
   const facts=rows=>make('dl','',...rows.filter(r=>r[1]).flatMap(([a,b])=>[make('dt','',a),make('dd','',b)]))
-  const picture=(src,alt,by)=>make('figure','',Object.assign(new Image(),{src,alt}),by&&make('figcaption','',by))
+  const picture=(src,alt,by)=>make('figure','',enlargeable(Object.assign(new Image(),{src,alt})),by&&make('figcaption','',by))
   const tile=(x,src)=>button('',()=>show(x),src&&Object.assign(new Image(),{src,alt:'',loading:'lazy'}),make('strong','',of(x.n)),make('small','',of(x.t||x.y)))
   const pick=(ids,from)=>ids.map(id=>data[from].find(x=>x.id===id))
   const globeLink=()=>make('div','zepActions',button('',()=>openLink('#history?area=ž'),icon(Globe),t('Map with all events','Karte mit allen Ereignissen')))

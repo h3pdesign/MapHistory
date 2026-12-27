@@ -75,7 +75,14 @@ extension MuseumData {
         case "science": return .science(.init(entry:go[1]))
         case "napoleon": return .napoleon(go[1])
         case "slavetrade": return .slaveTrade(go[1])
+        case "enlightenment": return .enlightenment(go[1])
+        case "enlightenment-room": return .museum("enlightenment",view:go[1])
         case "area": return .history(area:go[1])
+        case "warpiece": return .warPiece(go[1])
+        case "wars": return .wars(.init(view:go[1]))
+        case "raids": return .raids(.init(view:go[1]))
+        case "museum": return .museum(go[1])
+        case "link": return Destination(link:go[1])
         case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
         case "napoleon-march": return .museum("napoleon",view:"march")
         case "object","element","chemistry","lab","mix": return .table(.init(kind:go[0],id:go[1]))
@@ -90,7 +97,7 @@ extension MuseumData {
 }
 extension MuseumData.Link {
     @MainActor var page:Destination? {MuseumData.page(go)}
-    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb","area":"map","slavetrade":"doc.text.image"][go[0]] ?? "photo.artframe"}
+    var icon:String {["battle":"flag.2.crossed","unit":"shield","art":"building.columns","event":"map","object":"rotate.3d","element":"atom","chemistry":"flask","mix":"plus.square.on.square","science":"lightbulb","area":"map","slavetrade":"doc.text.image","enlightenment":"point.topleft.down.to.point.bottomright.curvepath","enlightenment-room":"door.left.hand.open","writer":"book","wars":"map","museum":"building.columns","raids":"airplane","link":"arrow.right.circle"][go[0]] ?? "photo.artframe"}
 }
 extension MuseumData.Item {
     @MainActor var page:Destination? {
@@ -134,6 +141,10 @@ struct MuseumTV: View {
                 case "lines": AstronomerChain(tr:tr)
                 case "march": MarchWing(tr:tr)
                 case "fontane": FontaneRoom(tr:tr)
+                case "ways": WaysWing(tr:tr)
+                case "schiller": SchillerRoom(tr:tr)
+                case "revolution": RevolutionRoom(tr:tr)
+                case "circle": CircleRoom(tr:tr)
                 case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
                 case "mix": MixWing(wing:wing,tr:tr)
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
@@ -150,12 +161,12 @@ struct MuseumTV: View {
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
             open=view ?? read.views.first?.id ?? ""
             data=read
-            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="slavetrade" ? .init(area:"ť",from:1700,to:1850):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
+            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="slavetrade" ? .init(area:"ť",from:1700,to:1850):id=="enlightenment" ? .init(area:"ą",from:1740,to:1800):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
         }
     }
 }
 
-private struct Halls: View {
+struct Halls: View {
     let wing:MuseumData.Wing
     let tr:Lang
     @FocusState private var focused:String?

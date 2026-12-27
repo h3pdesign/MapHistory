@@ -13,9 +13,14 @@ const svg=(tag,attributes={},...parts)=>{
 }
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
 const coach='M-9 3h3m7 0h4m-13 0v-8q0-3 3-3h9l4 7v4h-2M-6 3a2.4 2.4 0 1 0 .1 0M5 3a2.4 2.4 0 1 0 .1 0M-6-4h5v3h-5z',ship='M-9 2h18l-3 5h-12zM0 1v-11q7 3 7 9zM-1.5 0v-8q-5 3-5.5 8z'
-/** The points of leg n with rounded corners, also at its stops, where it takes the direction of the legs before and after. */
+/**
+ * The points of leg n with rounded corners, also at its stops, where it takes the direction of the legs before and after.
+ * Two homes in one town make a leg that goes nowhere. It has no direction, so the leg beyond it counts.
+ */
 export function curved(legs,n){
-  const {points,sea}=legs[n],same=(a,b)=>a&&a[0]===b[0]&&a[1]===b[1],before=legs[n-1]?.points,after=legs[n+1]?.points
+  const {points,sea}=legs[n],same=(a,b)=>a&&a[0]===b[0]&&a[1]===b[1],moves=leg=>leg.points.some(p=>!same(p,leg.points[0]))
+  if(!moves(legs[n]))return points
+  const before=legs.slice(0,n).findLast(moves)?.points,after=legs.slice(n+1).find(moves)?.points
   const lead=same(before?.at(-1),points[0])?[before.at(-2)]:[],end=same(after?.[0],points.at(-1))?[after[1]]:[]
   const flat=smooth([...lead,...points,...end].flat(),sea?SEA:undefined),all=[]
   for(let i=0;i<flat.length;i+=2)all.push([flat[i],flat[i+1]])
@@ -38,7 +43,8 @@ export function label(dots,wide,high,type){
 }
 /**
  * way: {colour, face: address of a portrait, legs: [{points: [[lon, lat]], sea, from, to: numbers of its stops}],
- * stops: [{at: [lon, lat], name, when, tales: [{title, text, href}]}]}. Every leg leads from one stop to a later one.
+ * stops: [{at: [lon, lat], name, when, tone: a colour of its own, tales: [{title, text, href}]}], sign: the path of a sign beside the
+ * portrait instead of a coach}. Every leg leads from one stop to a later one. Without legs the portrait goes from stop to stop.
  * others are lines of further journeys, [{points, colour, open, title}], shown as far as Europe reaches. key heads the list of stops.
  * year is that of the borders on the map.
  */
@@ -50,12 +56,13 @@ export function travelMap(way,{key,others=[],numbered=true,year}={}){
   const rows=(way?.stops||[]).map((s,i)=>{
     const row=make('li','',button('amStop',()=>{stop();show(i)},make('i','',numbered?String(i+1):''),make('span','',make('strong','',s.name),s.when&&make('small','',s.when))),
       make('div','amTales',(s.tales||[]).map(({title,text,href})=>make('div','',make('b','',title),make('p','',text),href&&Object.assign(make('a','',t('On the globe','Auf dem Globus')),{href})))))
+    if(s.tone)row.style.setProperty('--own',s.tone)
     return row
   })
   told.append(...rows)
   if(way)told.style.setProperty('--tone',way.colour)
   const mark=()=>{
-    start.replaceChildren(createElement(playing?Pause:Play),playing?t('Pause','Pause'):t('Travel along','Mitreisen'))
+    start.replaceChildren(createElement(playing?Pause:Play),playing?t('Pause','Pause'):way?.legs.length?t('Travel along','Mitreisen'):t('One by one','Der Reihe nach'))
     rows.forEach((row,i)=>{row.classList.toggle('now',i===at);row.classList.toggle('past',i<at)})
     over.querySelectorAll('.amDot').forEach((dot,i)=>dot.classList.toggle('now',i===at))
   }
@@ -64,9 +71,9 @@ export function travelMap(way,{key,others=[],numbered=true,year}={}){
     if(!face)return
     lines.forEach(({done,total},i)=>{done.setAttribute('stroke-dasharray',`${i<leg?total:i===leg?total*part:0} ${total+9}`)})
     const {done,total}=lines[Math.min(leg,lines.length-1)]||{},{sea}=way.legs[leg]||{}
-    const p=done?done.getPointAtLength(total*part):{x:place(way.stops[0].at)[0],y:place(way.stops[0].at)[1]}
+    const p=done?done.getPointAtLength(total*part):{x:place(way.stops[at].at)[0],y:place(way.stops[at].at)[1]}
     face.setAttribute('transform',`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`)
-    face.lastChild.lastChild.setAttribute('d',sea?ship:coach)
+    face.lastChild.lastChild.setAttribute('d',sea?ship:way.sign||coach)
   }
   const settle=()=>{const leg=way.legs.findLastIndex(l=>l.to<=at);leg<0?move(0,0):move(leg,1)}
   function show(i,follow=true){
@@ -91,6 +98,7 @@ export function travelMap(way,{key,others=[],numbered=true,year}={}){
     const next=()=>{
       if(!playing)return
       const leg=way.legs.findIndex(l=>l.from>=at)
+      if(!lines.length&&at<way.stops.length-1){show(at+1);playing.wait=setTimeout(next,rest());return}
       if(leg<0)return stop()
       const {total}=lines[leg],last=calm()?0:Math.max(700,Math.min(5200,total*9)),begun=performance.now()
       const step=now=>{
@@ -128,7 +136,7 @@ export function travelMap(way,{key,others=[],numbered=true,year}={}){
     })
     const type=wide<520?12:14,spots=way.stops.map(s=>[...place(s.at),s.name]),names=label(spots,wide,high,type)
     way.stops.forEach((s,i)=>{
-      const [x,y]=spots[i],dot=svg('g',{class:'amDot'},svg('circle',{cx:x,cy:y,r:numbered?9.5:6,fill:way.colour,stroke:'#fff','stroke-width':1.6}))
+      const [x,y]=spots[i],dot=svg('g',{class:'amDot'},svg('circle',{cx:x,cy:y,r:numbered?9.5:6,fill:s.tone||way.colour,stroke:'#fff','stroke-width':1.6}))
       if(numbered)dot.append(svg('text',{x,y:y+3.7,'text-anchor':'middle',class:'amNo'},String(i+1)))
       // A place that comes again in the journey keeps its first name only.
       if(names[i]&&way.stops.findIndex(o=>o.name===s.name)===i)dot.append(svg('text',{x:names[i][0],y:names[i][1],'text-anchor':names[i][2],class:'amName','font-size':type},s.name))

@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ArrowLeft,ArrowRight,Feather,Globe,Sunrise} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {links} from './links.js'
@@ -51,10 +52,11 @@ const load=async name=>{
 }
 
 /** The portrait of a writer in a frame, or a quill where there is no free picture. */
-export function framed(writer){
+export function framed(writer,large){
   const box=make('span','wrFrame'+(writer.portrait?'':' blank'))
   if(writer.portrait)box.append(Object.assign(make('img'),{src:`./writers/people/${writer.id}.webp`,alt:'',loading:'lazy',decoding:'async',width:384,height:480}))
-  else box.append(createElement(Feather),make('i','',of(writer.name)))
+  if(writer.portrait&&large)enlargeable(Object.assign(box.firstChild,{alt:of(writer.name)}))
+  else if(!writer.portrait)box.append(createElement(Feather),make('i','',of(writer.name)))
   return box
 }
 export function credit(writer,licences){
@@ -99,7 +101,7 @@ function page(host,{writers,licences},map,writer,{visit,home}){
     return {year:year(work[0]),title,note:written,text:t(work[3],work[4])}
   })
   const door=(other,before)=>other&&button(before?'before':'after',()=>visit(other.id),before&&createElement(ArrowLeft),make('span','',make('small','',before?t('Before','Davor'):t('Next','Weiter')),of(other.name)),!before&&createElement(ArrowRight))
-  const own=make('div','personPage wrPerson',...personPage({portrait:[framed(writer),credit(writer,licences)],dates:`${lived(writer)} · ${of(writer.land)}`,name:of(writer.name),text:[of(writer.short),of(writer.life)],works:[],
+  const own=make('div','personPage wrPerson',...personPage({portrait:[framed(writer,true),credit(writer,licences)],dates:`${lived(writer)} · ${of(writer.land)}`,name:of(writer.name),text:[of(writer.short),of(writer.life)],works:[],
     extra:[quote(writer),make('section','',make('h3','',t('Works','Werke')),make('ul','personWorks',works.map(({year,title,note,text})=>make('li','',make('span','year',year),make('div','',make('strong','workTitle',title),note&&make('small','',note),make('p','',text)))))),
       map&&lifeMap(writer.places,map),kin(writer,writers,visit),enlightened(writer),events(writer),sources(writer)].filter(Boolean)}))
   own.style.setProperty('--wall',room.wall)

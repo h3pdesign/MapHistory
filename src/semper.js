@@ -1,11 +1,9 @@
 import {BLOCKS,OPEN,box,column,hip,horse,lid,pediment,put,side,back,skirt,statue} from './cityModel.js'
-import {tau,move,turned,range,arched,square,face,reveal,glass,flat,pull,turn,balusters,pieces,arc} from './stonework.js'
+import {tau,move,turned,range,arched,square,face,reveal,glass,flat,turn,balusters,pieces,arc,at2,mould,rail,sunk,niche} from './stonework.js'
 
 // Gottfried Semper's two great buildings beside the Zwinger: the gallery of 1847 to 1855 and the second opera house of 1871 to
 // 1878. Plans and heights of the bodies follow the state survey's 3D model (GeoSN, LoD2); storeys, bays and ornaments were read
 // in postcards of 1906 to 1911 and photographs of 2023.
-const raised=(rows,y)=>rows.map(([o,v,own])=>[o,v+y,own])
-const at2=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
 // Mouldings: a plinth, a string between two storeys, a great cornice. The numbers are metres out and up from their foot.
 const PLINTH=[[0,-.6],[.35,-.6],[.35,.7],[.2,.9],[0,.95]],STRING=[[0,0],[.12,.05],[.12,.45],[.45,.65],[.45,.9],[0,1]],ATTIC=[[0,0],[.15,.1],[.15,.5],[.5,.8],[.55,1.1],[-.2,1.15]],CORNICE=[[0,0],[.1,.05],[.1,.5],[.05,.55],[.05,1.1],[.3,1.2],[.75,1.5],[.85,1.75],[.85,1.95],[-.3,2]]
 const PATINA=[.25,.29,.25],DOOR=[.4,.21,.13]
@@ -38,25 +36,6 @@ function storey(m,g,l,y0,y1,ink,n,{foot,head,w,kind='pilaster',flatHead=false,ra
   }
   face(m,at,[[-l/2,y0],[l/2,y0],[l/2,y1],[-l/2,y1]],holes,ink)
   if(kind)for(let i=ends?0:1;i<=(ends?n:n-1);i++)between(m,g,-l/2+d*i,y0,y1,ink,kind,order)
-}
-// A railing of balusters on the edge of a roof, with posts.
-function rail(m,g,l,y,ink,gap=5){
-  const at=flat(g,0),n=Math.max(1,Math.round(l/gap));box(m,g,-l/2,l/2,-.4,.05,y,y+.25,ink)
-  m.quad(at(-l/2,y+.25,.05),at(l/2,y+.25,.05),at(l/2,y+1,.05),at(-l/2,y+1,.05),ink,OPEN,Math.round(l/.42),1);m.quad(at(l/2,y+.25,.3),at(-l/2,y+.25,.3),at(-l/2,y+1,.3),at(l/2,y+1,.3),ink,OPEN,Math.round(l/.42),1)
-  box(m,g,-l/2,l/2,-.45,.12,y+1,y+1.2,ink);for(let i=0;i<=n;i++){const a=-l/2+l*i/n;box(m,g,Math.max(-l/2,a-.35),Math.min(l/2,a+.35),-.46,.14,y,y+1.25,ink)}
-}
-// A moulding along a line of walls, mitred where it turns. The wall looks to the right of its line.
-function mould(m,f,points,y,rows,ink){
-  const n=points.length,shut=Math.hypot(points[0][0]-points[n-1][0],points[0][1]-points[n-1][1])<.01
-  const look=points.slice(1).map(([a,b],i)=>{const [c,d]=points[i],l=Math.hypot(a-c,b-d);return [(d-b)/l,(a-c)/l]})
-  const out=points.map((_,i)=>{const p=look[i-1]||(shut?look[n-2]:look[0]),q=look[i]||(shut?look[0]:p),k=1+p[0]*q[0]+p[1]*q[1];return [(p[0]+q[0])/k,(p[1]+q[1])/k]})
-  pull(m,(i,v,deep)=>put(f,points[i][0]-out[i][0]*deep,points[i][1]-out[i][1]*deep,v),points.map((_,i)=>[i,0]),raised(rows,y),ink,ink)
-}
-const sunk=(m,g,l,y,ink)=>m.quad(put(g,-l/2,.05,y-skirt),put(g,l/2,.05,y-skirt),put(g,l/2,.05,y),put(g,-l/2,.05,y),ink,BLOCKS,l/1.5,skirt/.62)
-// A niche with a figure, on a storey without windows.
-function niche(m,g,a,foot,head,w,ink){
-  const at=flat(g,0),r=arched(a,w,foot,head),deep=.75;reveal(m,at,r,0,deep,ink);m.quad(at(a-w,foot,deep),at(a+w,foot,deep),at(a+w,head,deep),at(a-w,head,deep),ink)
-  const [x,z]=at2(g,a,-.25);statue(m.posts||m,x,z,foot,(head-foot)*.8,ink,{fine:true,turn:Math.atan2(g.ux,g.uz)+Math.PI/2});return r
 }
 export function semperoper(m,f0,y,h,ink){
   const f=move(f0,0,.5),p=m.posts||m,C=10,R=31,deg=180/Math.PI,ground={foot:.35,head:6.7,w:1.1,door:true,kind:'rough'},upper={foot:10.6,head:15.1,w:1.15,kind:'twin',rail:true,order:.38}

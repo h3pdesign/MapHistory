@@ -8,6 +8,7 @@ import {castleKit,PLASTER,TILES} from './castles/kit.js'
 import {raise} from './castles/view.js'
 import {sectionOf} from './links.js'
 import {planOf} from './plans.js'
+import {DEG,H,W,frame,names,picture} from './castleWhere.js'
 
 const file=name=>new URL('../public/'+name,import.meta.url)
 const plans=new Set(JSON.parse(readFileSync(file('castles/map.json'),'utf8')).map(c=>c.at(-1)))
@@ -74,5 +75,21 @@ test('the ground plan that a castle leads to is its own, or that of its town',()
     const [,,lon,lat,en,de,,,,plan]=rows.find(r=>r.at(-1)===c.plan),found=planOf({points:[lon,lat],plan},[en,de])
     assert.equal(!!found,!!plan,c.id)
     if(found)assert.ok(Math.hypot(found.view[0]-lon,found.view[1]-lat)<.02,c.id)
+  }
+})
+
+test('the small map beside a castle reaches to its edges and shows the land, a border or coast, and towns around it',()=>{
+  const data=JSON.parse(readFileSync(file('castles/around.json'),'utf8')),rows=JSON.parse(readFileSync(file('castles/map.json'),'utf8'))
+  for(const c of castles3d){
+    const row=rows.find(r=>r.at(-1)===c.plan),spot=row?row.slice(2,4):cities.find(p=>p.id===c.plan).view.slice(0,2),[lon,lat]=spot
+    const wide=W/2/DEG/Math.cos(lat*Math.PI/180),high=H/2/DEG+.05
+    assert.ok(data.reach.some(([w,s,e,n])=>lon-wide>=w&&lon+wide<=e&&lat-high>=s&&lat+high<=n),`${c.id}: run python3 scripts/castle_around.py`)
+    assert.deepEqual(frame(spot)(...spot),[W/2,H/2])
+    for(const german of [false,true]){
+      const {labels}=names(data,frame(spot),german)
+      assert.ok(labels.filter(l=>l[4]!=='country').length>1&&labels.some(l=>l[4]==='country'),`${c.id}: ${labels.map(l=>l[0])}`)
+    }
+    const drawn=picture(data,spot,false)
+    assert.ok(!/NaN|undefined|Infinity/.test(drawn)&&/class="land" d="M/.test(drawn)&&drawn.length<80e3,`${c.id} ${drawn.length}`)
   }
 })

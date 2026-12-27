@@ -19,12 +19,14 @@ await server.listen()
 const base=server.resolvedUrls.local[0],browser=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
 const chosen=castles3d.filter(c=>!wanted.length||wanted.includes(c.id)),save=(file,url)=>writeFile(new URL('../'+file,import.meta.url),Buffer.from(url.split(',')[1],'base64')).then(()=>console.log(file))
 await mkdir(new URL('../public/castles/tables/',import.meta.url),{recursive:true});await mkdir(new URL('../public/castles/parts/',import.meta.url),{recursive:true})
+/** A castle that is a whole region has its land and its palaces in it only after join, see src/castles/regionView.js. */
+const whole="window.whole=async(stage,castle,buffer)=>{if(!castle.region||castle.survey)return;const {loadRegion,settle}=await import('/src/castles/regionView.js');stage.join(await loadRegion(castle,buffer),settle)}"
 /** Runs draw, a function in the page, for each job on four pages at once. */
 async function each(jobs,draw){
   const todo=[...jobs]
   await Promise.all([1,2,3,4].map(async()=>{
     const page=await browser.newPage({viewport:{width:640,height:440},deviceScaleFactor:1})
-    page.on('pageerror',e=>console.error(e.message))
+    page.on('pageerror',e=>console.error(e.message));await page.addInitScript(whole)
     await page.goto(base+'blank-castle')
     for(let job;job=todo.shift();)await save(job.file,await page.evaluate(draw,job))
     await page.close()
@@ -32,7 +34,8 @@ async function each(jobs,draw){
 }
 if(!small&&!views&&!onlyParts)await each(chosen.map(({id})=>({id,file:`public/castles/tables/${id}.webp`})),async({id})=>{
   const [{castleStage},{castles3d},{setTable}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js'),import('/scripts/castleTable/table.js')]),castle=await castles3d.find(c=>c.id===id).load()
-  const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),{small:true}),S=1300
+  const buffer=await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),stage=castleStage(document.querySelector('#stage'),castle,buffer,{small:!castle.region}),S=1300
+  await window.whole(stage,castle,buffer)
   stage.show(false)
   const all=Object.assign(document.createElement('canvas'),{width:S,height:S}),c=all.getContext('2d',{willReadFrequently:true}),draw=setTable(stage,S,S);let x0,x1,y0,y1
   // A castle high on a rock needs more room above.
@@ -57,17 +60,19 @@ if(onlyParts)await each(parts.filter(p=>!wanted.length||wanted.includes(p.id)).m
 if(!tables&&!onlyParts)for(const {id} of chosen){
   for(const [file,width,height,bare] of [[`public/start/castle-${id}.webp`,960,600,false],[`public/castles/${id}.webp`,960,720,true]].slice(small?1:0,views?1:2)){
     const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1})
-    page.on('pageerror',e=>console.error(e.message))
+    page.on('pageerror',e=>console.error(e.message));await page.addInitScript(whole)
     await page.goto(base+'blank-castle')
     const url=await page.evaluate(async([id,bare])=>{
-      const [{castleStage},{castles3d}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js')]),castle=await castles3d.find(c=>c.id===id).load()
+      const [{castleStage},{castles3d}]=await Promise.all([import('/src/castles/view.js'),import('/src/castles/index.js')]),castle=await castles3d.find(c=>c.id===id).load(),far=bare?null:await (await import('/src/castles/beyond.js')).beyond(castle)
       Object.defineProperty(window,'devicePixelRatio',{value:2})
-      const stage=castleStage(document.querySelector('#stage'),castle,await (await fetch(`/castles/${id}.dem`)).arrayBuffer())
+      const buffer=await (await fetch(`/castles/${id}.dem`)).arrayBuffer(),stage=castleStage(document.querySelector('#stage'),castle,buffer,{beyond:far})
+      if(!bare)await window.whole(stage,castle,buffer)
       stage.show(false);stage.look(bare?castle.mini.view:castle.cover||castle.home,true)
       bare?stage.bare(castle.mini.foot):stage.paint()
       // Drawn at double size and made smaller, for smooth edges. The small castle is cut to its outline and gets a dark rim.
       const out=Object.assign(document.createElement('canvas'),{width:innerWidth,height:innerHeight}),c=out.getContext('2d'),all=stage.canvas;c.imageSmoothingQuality='high'
-      if(!bare){c.drawImage(all,0,0,innerWidth,innerHeight);return out.toDataURL('image/webp',.8)}
+      // Under 120 KB, also where thousands of trees are in the picture.
+      if(!bare){c.drawImage(all,0,0,innerWidth,innerHeight);let url,q=.8;do{url=out.toDataURL('image/webp',q);q-=.06}while(url.length>156e3&&q>.4);return url}
       const whole=Object.assign(document.createElement('canvas'),{width:all.width,height:all.height}),w=whole.getContext('2d');w.drawImage(all,0,0)
       const picture=w.getImageData(0,0,all.width,all.height),data=picture.data,box=[1e9,1e9,0,0],piece=new Int32Array(all.width*all.height),sizes=[0]
       // Sheds and houses that stand apart are left out: only pieces near the size of the largest one stay.

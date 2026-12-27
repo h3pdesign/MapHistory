@@ -17,8 +17,8 @@ struct WarGoal: Decodable, Sendable, Hashable {
         }
     }
 }
-/// What the overview of the World Wars opens with: "1", "2", "dead" or "themes".
-struct WarsStart: Hashable {var view="1"}
+/// What the museum of the World Wars opens with: "halls", "1", "2", "dead" or "themes".
+struct WarsStart: Hashable {var view="halls"}
 
 /// The overview of both World Wars, packed by scripts/tv-wars.mjs from src/worldWarsData.js and public/worldwars.
 struct WarsData: Decodable, Sendable {
@@ -43,9 +43,17 @@ struct WarsData: Decodable, Sendable {
     struct Card:Decodable,Sendable {let goal:WarGoal;let picture:String?;let wars:[Int];let years:String;let name,text:[String]}
     struct Theme:Decodable,Sendable {let id:String;let name:[String];let cards:[Card]}
     struct Toll:Decodable,Sendable {let soldiers,civilians:Int}
+    /// The lowest and the highest estimate as parts of the longest bar.
+    struct Table:Decodable,Sendable {
+        struct Row:Decodable,Sendable {let who,number:[String];let low,high:Double}
+        let war:Int
+        let name,note,source:[String]
+        let rows:[Row]
+    }
     struct Row:Decodable,Sendable {let goal:WarGoal;let years:String;let name:[String]}
     let wars:[War]
     let toll:[Toll]
+    let tables:[Table]
     let themes:[Theme]
     let sources:[[String]]
     let start:[Row]
@@ -103,6 +111,7 @@ struct WarsTV: View {
     private let data=WarsData.shared
     @State private var view:String?
     @State private var courses:[WarCourse]=[]
+    @State private var museum:MuseumData?
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
 
@@ -112,19 +121,21 @@ struct WarsTV: View {
                 let shown=view ?? start.view
                 VStack(alignment:.leading,spacing:20) {
                     HStack(alignment:.firstTextBaseline,spacing:24) {
-                        Text(tr("The World Wars","Die Weltkriege")).font(.story(48))
-                        Text("1914–1945").font(.small).foregroundStyle(Color.quiet)
+                        Text(tr("Museum of the World Wars","Museum der Weltkriege")).font(.story(48))
                         Spacer()
                         NavigationLink(value:Destination.navies(.init())) {Label(tr("The navies compared","Die Flotten im Vergleich"),systemImage:"ferry")}.buttonStyle(.tv).accessibilityIdentifier("warsNavies")
                         NavigationLink(value:Destination.armies(.init())) {Label(tr("The armies compared","Die Armeen im Vergleich"),systemImage:"shield")}.buttonStyle(.tv).accessibilityIdentifier("warsArmies")
                         MusicButton(tr:tr)
                     }.focusSection()
                     HStack(spacing:14) {
-                        ForEach([("1",tr(data.wars[0].name)),("2",tr(data.wars[1].name)),("dead",tr("The dead","Die Toten")),("themes",tr("All themes","Alle Themen"))],id:\.0) { id,name in
+                        ForEach([("halls",tr("Halls","Säle")),("1",tr(data.wars[0].name)),("2",tr(data.wars[1].name)),("dead",tr("The dead","Die Toten")),("themes",tr("All themes","Alle Themen"))],id:\.0) { id,name in
                             Button(name) {courses.forEach { $0.playing=false };view=id}.buttonStyle(.tv(on:shown==id)).accessibilityIdentifier("wars "+id)
                         }
                     }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
                     switch shown {
+                    case "halls":
+                        if let wing=museum?.views.first {Halls(wing:wing,tr:tr).padding(.horizontal,-90)}
+                        else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
                     case "dead": Toll(data:data,tr:tr)
                     case "themes": Themes(data:data,tr:tr)
                     default: if courses.count==2 {let i=shown=="2" ? 1:0;Course(course:courses[i],number:i,tr:tr).id(i)}
@@ -133,6 +144,7 @@ struct WarsTV: View {
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
         .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .task {if museum==nil {museum=await Task.detached {CollectionFiles.read("museums/worldwars")}.value}}
         .onAppear {
             guard courses.isEmpty,let data else {return}
             courses=data.wars.map(WarCourse.init)
@@ -237,10 +249,34 @@ private struct Toll: View {
                     }
                 }
                 Reading {Text(tr("Among the dead of the Second World War are six million Jews murdered in the Holocaust. The Soviet Union lost about 24 million people, China about 20 million. All figures are estimates, and other counts differ by millions.","Unter den Toten des Zweiten Weltkriegs sind sechs Millionen Juden, die im Holocaust ermordet wurden. Die Sowjetunion verlor etwa 24 Millionen Menschen, China etwa 20 Millionen. Alle Zahlen sind Schätzungen, andere Zählungen weichen um Millionen ab."))}.frame(maxWidth:1400)
+                LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:50,alignment:.top),count:2),alignment:.leading,spacing:40) {
+                    ForEach(data.tables.indices,id:\.self) {table(data.tables[$0])}
+                }
                 Heading(text:tr("Sources","Quellen"))
                 Reading {ForEach(data.sources,id:\.self) {Text(tr($0))}}
             }.padding(.horizontal,90).padding(.bottom,70)
         }.padding(.horizontal,-90).focusSection()
+    }
+    /// Bars from the lowest to the highest estimate.
+    private func table(_ t:WarsData.Table)->some View {
+        Reading {
+            Text(tr(t.name)).font(.story(28)).accessibilityAddTraits(.isHeader)
+            ForEach(t.rows.indices,id:\.self) { i in
+                let row=t.rows[i],tone=Color(hex:WarsData.tones[t.war-1])
+                VStack(alignment:.leading,spacing:4) {
+                    HStack {Text(tr(row.who));Spacer();Text(tr(row.number)).fontWeight(.semibold).monospacedDigit()}
+                    GeometryReader { box in
+                        ZStack(alignment:.leading) {
+                            Color.black.opacity(0.06)
+                            tone.opacity(0.4).frame(width:max(4,box.size.width*row.high))
+                            tone.frame(width:max(4,box.size.width*row.low))
+                        }
+                    }.frame(height:14)
+                }.font(.system(size:22)).accessibilityElement(children:.combine)
+            }
+            Text(tr(t.note)).font(.system(size:20)).foregroundStyle(Color.quiet)
+            Text(tr(t.source)).font(.system(size:18)).foregroundStyle(Color.quiet)
+        }.accessibilityIdentifier("tollTable")
     }
     private func group(_ count:Int,_ who:String,_ tone:Color)->some View {
         VStack(alignment:.leading,spacing:12) {

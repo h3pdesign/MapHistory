@@ -1,3 +1,4 @@
+import {enlargeable} from './enlarge.js'
 import {createElement,ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,DoorOpen,Map as MapIcon,Route,X} from 'lucide'
 import {museumNav,sizeSlider} from './museum.js'
 import {language,onLanguage,languageButton} from './i18n.js'
@@ -321,7 +322,7 @@ export function createScience(leave){
     draw()
     tell()
   }
-  ()=>Object.assign(button('icon',()=>detail.close(),createElement(X)),{title:t('Close','Schließen'),ariaLabel:t('Close','Schließen')})
+  const closing=()=>Object.assign(button('icon',()=>detail.close(),createElement(X)),{title:t('Close','Schließen'),ariaLabel:t('Close','Schließen')})
   function fillPath(){
     clearDesk()
     const path=pathOf(shown.path),field=fields.find(({id})=>id===path[1]),stops=steps(path)
@@ -362,12 +363,16 @@ export function createScience(leave){
     }
     const filter=(name,change)=>button('sciTag',()=>{detail.close();if(change.field)return enter(change.field);choose({field:'',culture:'',words:'',...change});bar.querySelector('input').value='';toResults()},name)
     const credit=row[4]&&credits?.pictures[row[4].slice(8,-5)],shows=make('div','sciShows',picture)
+    if(row[4]||row[18]){
+      picture.firstChild.alt=title(row)
+      enlargeable(picture.firstChild)
+    }
     // The card's picture is there at once, the large one follows. A small file keeps its own size.
     if(credit?.[3])sharper(picture.firstChild,'./science/large/'+row[4].slice(8,-5)+'.avif')
     else if(credit)picture.classList.add('small')
     if(credit)shows.append(make('p','sciCredit',t('Picture: ','Bild: '),outside('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(credit[0].replaceAll(' ','_')),credit[0].replace(/\.\w+$/,'')),credit[1]?' · '+credit[1]:'',' · ',credits.licences[credit[2]][1]?outside(credits.licences[credit[2]][1],credits.licences[credit[2]][0]):t('Public domain','Gemeinfrei')))
     // The simplified drawing explains the machine that the picture shows.
-    if(row[4]&&row[18])shows.append(Object.assign(make('img','sciDrawing'),{src:'./'+row[18],alt:t('Simplified drawing','Vereinfachte Zeichnung')}))
+    if(row[4]&&row[18])shows.append(enlargeable(Object.assign(make('img','sciDrawing'),{src:'./'+row[18],alt:t('Simplified drawing','Vereinfachte Zeichnung')})))
     const people=row[15].map(([en])=>en),same=rows.filter(other=>other!==row&&other[15].some(([en])=>people.includes(en)))
     const listed=(name,items)=>items.length?[make('h3','',name),make('ul','sciTies',items.map(item=>make('li','',item)))]:[]
     const tie=(node,year,name,reason)=>{node.append(make('small','',year),make('span','',make('b','',name),reason?make('span','',reason):null));return node}
@@ -488,7 +493,7 @@ export function createScience(leave){
     if(entry)open(entry,/[?&]lab=/.test(address))
     else if(path)openPath(path)
   }
-  const closing=closeButton({name:'science',view:el,watch:[lab,sky],area:()=>lab.hidden?sky:lab,open:()=>shown.bench?'bench':shown.star==='all'?'astronomers':shown.star&&'astronomer',
+  closeButton({name:'science',view:el,watch:[lab,sky],area:()=>lab.hidden?sky:lab,open:()=>shown.bench?'bench':shown.star==='all'?'astronomers':shown.star&&'astronomer',
     close(){if(shown.star&&shown.star!=='all')return openSky();closeWorkshop();refresh();tell()}})
   return el
 }

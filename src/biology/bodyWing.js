@@ -1,6 +1,6 @@
 import {createElement,ArrowRight,RotateCcw,X} from 'lucide'
 import {links} from '../links.js'
-import {closed,credit,forms,layers,parts} from './anatomy.js'
+import {closed,credit,forms,only,layers,parts} from './anatomy.js'
 import {filling} from './filling.js'
 import {button,make,of,plain,t} from './parts.js'
 import {stand} from './stand.js'
@@ -47,7 +47,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
     form=id
     const {layer}=forms.find(f=>f.id===id),was=other[layer],back=outside()
     if(on.delete(was))on.add(layer)
-    if(parts.find(p=>p.id===part)?.layer===was||outside())part=''
+    if(parts.find(p=>p.id===part)?.layer===was||only[part]||outside())part=''
     paint();say();stage?.shape(form);stage?.choose(part,back).then(()=>stage?.show([...on]))
   }
   // The whole figure from outside, its skin closed. A second press brings back the layers from before.
@@ -73,7 +73,7 @@ export function bodyWing({chosen='',shown=first,form='man',choose,rests}){
   async function pick(id,fly){
     part=id
     const own=parts.find(p=>p.id===id)
-    if(own){on.add(own.layer);on.delete(other[own.layer]);form=fits(own.layer)}
+    if(own){on.add(own.layer);on.delete(other[own.layer]);form=only[id]||fits(own.layer)}
     if(outside()){if(!whole())before=[...on];on.clear();on.add('skin');form=outside()}
     paint()
     if(id)rows.get(id).closest('details').open=true

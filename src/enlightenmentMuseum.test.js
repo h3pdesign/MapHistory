@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {battles,fought,results} from './enlightenmentMuseum/battles.js'
 import {hallOf,halls,works} from './enlightenmentMuseum/halls.js'
 import {journeys,readJourneys} from './enlightenmentMuseum/journeys.js'
 import {hung,mergePeople,themes} from './enlightenmentMuseum/people.js'
@@ -64,6 +65,13 @@ test('every journey has its way, its stops in two languages and travellers',()=>
   const own=museums.find(m=>m.id==='enlightenment')
   for(const text of [...own.text,...own.more.flat(2)].filter(s=>/\d+ (journeys|Reisen)/.test(s)))assert.ok(text.includes(String(ways.length)),text)
 })
+test('every battle has its event, its result and a place on the journeys of its commander',()=>{
+  for(const [id,own] of Object.entries(battles)){
+    const found=fought(people.get(id)),told=new Set(ways.filter(j=>j.who[0]===id).flatMap(j=>j.stops.flatMap(s=>s.tales.map(m=>m.year+' '+m.name[0]))))
+    assert.equal(found.length,own.length)
+    for(const {meeting:m,day,result,place} of found){both(day,m.name[0]);both(place,m.name[0]);assert.ok(results[result]&&!/ (of|bei) /.test(place),m.name[0]);assert.ok(told.has(m.year+' '+m.name[0]),m.name[0])}
+  }
+})
 test('Schiller’s room has nine plays with a backdrop, and its links lead to events',()=>{
   assert.equal(plays.length,9)
   for(const p of plays){
@@ -106,6 +114,11 @@ test('the map frames all points, bends its ways and keeps names off each other',
     const legs=j.legs.map((_,i)=>curved(j.legs,i)),{projection}=viewOf(legs.flat(),800,500)
     legs.forEach((points,i)=>{for(const [k,n] of [[0,0],[-1,-1]])assert.deepEqual(points.at(k),j.legs[i].points.at(n),j.id)})
     for(const [x,y] of legs.flat().map(projection))assert.ok(x>40&&x<760&&y>40&&y<460,j.id)
+  }
+  // So do the ways between the homes of all lives, also where two homes follow each other in one town.
+  for(const p of people.values()){
+    const legs=p.homes.slice(1).map((h,i)=>({points:[p.homes[i].at,h.at]}))
+    legs.forEach(({points},i)=>{const line=curved(legs,i);assert.ok(line.length>1,p.id);assert.deepEqual([line[0],line.at(-1)],points,p.id)})
   }
   // Two legs that meet at a stop go on in one direction there.
   const [a1,b1]=[0,1].map(i=>curved([{points:[[8,50],[10,50]]},{points:[[10,50],[10,52]]}],i)),turn=(p,q)=>Math.atan2(q[1]-p[1],(q[0]-p[0])*Math.cos(50*Math.PI/180))

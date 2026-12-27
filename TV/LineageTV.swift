@@ -144,7 +144,7 @@ struct LineageTV: View {
                 let open=book.open != nil
                 // Invisible, it takes no focus. Disabled, its buttons would not take it again afterwards.
                 overview(book).opacity(open ? 0:1).accessibilityHidden(open)
-                if let p=book.open.flatMap({ book.people[$0] }) {LineagePage(p:p,book:book,tr:tr)}
+                if let p=book.open.flatMap({ book.people[$0] }) {LineagePage(file:start.file,p:p,book:book,tr:tr)}
             }else if missing {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
             else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
         }
@@ -258,7 +258,7 @@ private struct GroupTitle: View {
 }
 
 /// The portrait of a person, or the first letter where none is known.
-private struct LineageFace: View {
+struct LineageFace: View {
     let p:LineageData.Person
     let tr:Lang
     let size:Double
@@ -466,6 +466,7 @@ private struct ConsulYears: View {
 
 /// One person: portrait, life, family and the events on the map.
 private struct LineagePage: View {
+    let file:String
     let p:LineageData.Person
     let book:LineageBook
     let tr:Lang
@@ -520,6 +521,7 @@ private struct LineagePage: View {
                 }.frame(maxWidth:.infinity,alignment:.leading)
             }.focusSection()
         }
+        if p.holds==true {RulerBoard(file:file,p:p,book:book,tr:tr)}
         if !p.events.isEmpty {
             Heading(text:tr("Events on the map","Ereignisse auf der Karte"))
             ForEach(p.events,id:\.id) { event in

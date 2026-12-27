@@ -672,12 +672,12 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const hemisphere=new T.HemisphereLight('#cfe0f5','#9c8763',1.45),light={...lights(),level_:{value:city.river??0}},lamps=lampsOf(light),pond=!phone&&river&&pondOf(light,city.river)
   world.add(hemisphere,skyOf(light,soil),lamps.group)
   const woods=cityTrees(renderer,light,phone);world.add(woods.group)
-  const sun=new T.DirectionalLight('#ffefd6',3.3),aim=light.toSun.value
+  const sun=new T.DirectionalLight('#ffefd6',3.3),bounce=new T.DirectionalLight,aim=light.toSun.value
   let hour=city.hour??15
-  const daylight=()=>shine(light,{hour,latitude:lat0,air,windows:city.windows,sun,hemisphere,fog:world.fog,reach:city.fog||[5500,19000]})
+  const daylight=()=>shine(light,{hour,latitude:lat0,air,windows:city.windows,sun,bounce,hemisphere,fog:world.fog,reach:city.fog||[5500,19000]})
   daylight()
   sun.castShadow=true;sun.shadow.mapSize.setScalar(phone?2048:4096);sun.shadow.intensity=.9
-  world.add(sun,sun.target)
+  world.add(sun,sun.target,bounce)
   const camera=new T.PerspectiveCamera(38,1,5,40000),controls=new OrbitControls(camera,canvas)
   Object.assign(controls,{maxPolarAngle:1.5,minPolarAngle:.02,minDistance:70,maxDistance:9000,screenSpacePanning:false,zoomSpeed:1.2})
   dragMoves(controls)
@@ -767,7 +767,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   const cleared=city.clear.map(([from,to,ink,ring,trees])=>[from,to,ink,ring.map(p=>place(...p)),trees])
   const clear=()=>cleared.filter(([from,to])=>from<=year()&&(to??Infinity)>=year())
 
-  const squares_=(city.paved||[]).map(([from,to,ink,ring])=>[from,to,ink,ring.map(p=>place(...p))]),paved=()=>squares_.filter(([from,to])=>from<=year()&&to>=year())
+  const squares_=(city.paved||[]).map(([from,to,ink,ring,over])=>[from,to,ink,ring.map(p=>place(...p)),over]),paved=()=>squares_.filter(([from,to])=>from<=year()&&to>=year())
 
   // s: pixels of a metre. The sharp sheet starts at x0, z0 and gets kerbs and paving.
   function draw(paint,s,now,town_,x0=-x1,z0=-z1,near){
@@ -837,6 +837,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       }
       paint.setTransform(1,0,0,1,-(x0+x1)*s,-(z0+z1)*s)
     }
+    for(const [,,ink,ring,over] of paved())if(over)fill([ring],ink)
     if(fronts.length){edge(near?'#ddd0b0':'#c9bda2',near?6:4);for(const b of fronts)fill(b.rings,'#a79d7e')}
     if(town)for(const item of now)if(item.rank===9&&'aoh'.includes(item.kind)){if(city.timed&&item.kind==='h'){trace(paint,s,ringsOf(item));paint.strokeStyle='#d8cba6';paint.lineWidth=1.6*s;paint.stroke()}fill(ringsOf(item),{a:'#d3c59c',o:'#7f9a55',h:'#5f8f98'}[item.kind])}
     for(const item of now)if(item.kind==='a'&&item.rank<9||['temple','baths','bathsDome','court'].includes(item.model.kind)){
@@ -949,7 +950,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       }else if(item.kind==='q'){
         const h=city.arcades?.[item.name[0]]||(!item.name[0]&&city.arcades?.['Aqua Claudia'])
         if(h){item.model={kind:'arcade',height:h};part(item,list=>{for(const way of item.ways)aqueduct(list,way,h,land.at)})}
-      }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2,city.refuges?.test(item.name[0]))+2;const ruler=city.riders?.[item.name[0]];if(ruler?.[0]<=y0){const [,lon,lat,tall,turn]=ruler,[x,z]=place(lon,lat),a=turn*Math.PI/180;rider(list,{x,z,ux:-Math.cos(a),uz:-Math.sin(a)},item.top-2,tall,land.at(x,z)-3)}if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
+      }else if(item.bridge)part(item,list=>{for(const way of town?spans(item.ways):item.ways)item.top=(city.crossings?.[item.name[0]]?.(list,way,lift,land.at,y0)??bridge(list,way,lift,land.at,item.name[0]==='Pons Sublicius',town?7.5:4.2,city.refuges?.test(item.name[0])))+2;const ruler=city.riders?.[item.name[0]];if(ruler?.[0]<=y0){const [,lon,lat,tall,turn]=ruler,[x,z]=place(lon,lat),a=turn*Math.PI/180;rider(list,{x,z,ux:-Math.cos(a),uz:-Math.sin(a)},item.top-2,tall,land.at(x,z)-3)}if(city.housed?.[item.name[0]]>=y0)onBridge(list,spans(item.ways),item.top-1.5)})
     }
 
     if(river)for(const [first,a,b] of city.quays||[])if(first<=y0)shapes.quay(mesh,bank(place(...a),b&&place(...b)),lift,land.at)
@@ -989,7 +990,9 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     const squares=new Map(),square=(x,z)=>{const i=Math.floor(x/700),j=Math.floor(z/700),key=i+','+j;if(!squares.has(key))squares.set(key,{x:(i+.5)*700,z:(j+.5)*700,houses:[],trees:[]});return squares.get(key)}
     for(const h of list)square(h.x,h.z).houses.push(h)
     const next=random(11),gardens=town?[]:now.filter(i=>i.kind==='o'),wet=river?ringsOf(river):[[]]
-    const plant=(x,z,h)=>square(x,z).trees.push([x,z,land.at(x,z)-.3,h,town?.6+.4*next():next()])
+    // Trees and people on a raised terrace stand on its top.
+    const decks=built.filter(i=>i.more.deck),floor=(x,z)=>decks.find(i=>i.parts.some(p=>inside(p.ring,x,z)))?.top??land.at(x,z)
+    const plant=(x,z,h)=>square(x,z).trees.push([x,z,floor(x,z)-.3,h,town?.6+.4*next():next()])
     if(town)for(const t of town.trees)if(t.first<=y0&&t.last>=y0)plant(t.x,t.z,t.h)
     for(const item of gardens){const a=frame(item.parts[0].ring);for(let i=0;i<a.l*a.w/260;i++){const x=a.x+(next()-.5)*a.l*1.1,z=a.z+(next()-.5)*a.l*1.1;if(inside(item.parts[0].ring,x,z))plant(x,z,7+next()*8)}}
     for(const [,,ink,ring,trees=420] of clear())if(ink==='#b5b184'){const a=frame(ring);for(let i=0;i<trees;i++){const x=a.x+(next()-.5)*a.l,z=a.z+(next()-.5)*a.l;if(inside(ring,x,z)&&!built.some(b=>{const f=frame(b.parts[0].ring);return Math.abs((x-f.x)*f.ux+(z-f.z)*f.uz)<f.l/2+5&&Math.abs((z-f.z)*f.ux-(x-f.x)*f.uz)<f.w/2+5}))plant(x,z,6+next()*8)}}
@@ -1007,7 +1010,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       plant(x,z,h)
     }
     // People on streets and squares and before the houses. They only show how large everything is.
-    const luck=random(29),walk=(x,z)=>{if(luck()<.8)people.push([x,z,luck()])}
+    const luck=random(29),walk=(x,z)=>{if(luck()<.8)people.push([x,z,luck(),floor(x,z)])}
     people=[];manner=style
     for(const item of now){
       if(item.kind==='r')for(const way of item.bridge?[]:item.ways)for(const [x,z,ux,uz] of along(way,11)){const b=(luck()-.5)*wide(item.rank)*1.1,a=luck()*9;walk(x+a*ux-b*uz,z+a*uz+b*ux)}
@@ -1230,7 +1233,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     dressed={x,z}
     const began=performance.now(),close=(a,b)=>Math.hypot(a-x,b-z)<reach,lines=new Mesh(),folk=new Mesh()
     for(const h of homes)if(close(h.x,h.z))drawHouse(null,h,land.at,manner,phone?1:2,lines,told&&told[h.sure])
-    for(const [a,b,look] of people)if(close(a,b))drawPerson(folk,a,land.at(a,b),b,look,manner)
+    for(const [a,b,look,y] of people)if(close(a,b))drawPerson(folk,a,y,b,look,manner)
     for(const [mesh,list] of [[edges,lines],[crowd,folk]]){mesh.geometry.dispose();mesh.geometry=geometry(list);mesh.visible=list.count>0}
     renderer.shadowMap.needsUpdate=true
     performance.measure('dress',{start:began})

@@ -1,5 +1,6 @@
 // The parts of a browser that the drawn maps use, for the Apple TV app. It runs src/tv/maps.js in JavaScriptCore,
 // which has no page, no canvas and no network. TV/MapEngine.swift provides `native`. Import this file first.
+import './base64.js'
 import {Canvas,Path,flush} from './canvas.js'
 
 const native=globalThis.native
@@ -91,6 +92,9 @@ class Element{
   // Only what stands on a table has a size, see src/tv/table.js.
   get clientWidth(){return this.room?.[0]??this.parent?.clientWidth??0}
   get clientHeight(){return this.room?.[1]??this.parent?.clientHeight??0}
+  // The pages of the app say how large their canvas or scene is.
+  set clientWidth(w){this.room=[w,this.room?.[1]]}
+  set clientHeight(h){this.room=[this.room?.[0],h]}
   getBoundingClientRect(){return {left:0,top:0,width:this.clientWidth,height:this.clientHeight}}
   // Of a slider.
   get valueAsNumber(){return parseFloat(this.value)}
