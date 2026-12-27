@@ -168,7 +168,7 @@ targets:
     deploymentTarget: '18.0'
     sources:
       - path: iOS/Widget
-        excludes: [Info.plist]
+        excludes: [Widget.plist]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: de.h3pdesign.MapHistory.widget
@@ -176,7 +176,7 @@ targets:
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_FILE: iOS/Widget/Info.plist
+        INFOPLIST_FILE: iOS/Widget/Widget.plist
         INFOPLIST_KEY_CFBundleDisplayName: MapHistory
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         MARKETING_VERSION: 1.0.0

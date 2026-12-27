@@ -238,7 +238,9 @@ struct SurpriseProvider: TimelineProvider {
 
     /// A new one each day, and with every press.
     private func entry(on date: Date) -> SurpriseEntry {
-        let day = Calendar.current.dateComponents([.day], from: Date(timeIntervalSinceReferenceDate: 0), to: date).day ?? 0
+        // Counted from midnight to midnight, or the gallery shows another event than the widget itself.
+        let calendar = Calendar.current
+        let day = calendar.dateComponents([.day], from: calendar.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0)), to: calendar.startOfDay(for: date)).day ?? 0
         return SurpriseEntry(date: date, event: Archive.surprise(day + Self.step))
     }
 
