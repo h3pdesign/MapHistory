@@ -1079,7 +1079,7 @@ St. Laurent | vick | 1931-09-29 | 1932-04 | scrap 1945-11
 Fraser | vick | 1931-09-29 | 1932-04 | coll 1940-06-25
 Restigouche | port | 1931-09-30 | 1932-06 | scrap 1945-11
 Ottawa | port | 1931-09-30 | 1932-05 | sub 1942-09-14
-Assiniboine | whit | 1931-10-29 | 1931-10 | wreck 1945-11-10
+Assiniboine | whit | 1931-10-29 | 1932 | wreck 1945-11-10
 
 ! britain white
 = destroyer | hero36 | Destroyer, E and F classes | Zerstörer, E- und F-Klasse | 100.3 x 10.1 | 145 | deff
