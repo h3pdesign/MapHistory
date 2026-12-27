@@ -7,7 +7,7 @@ import {lean} from './battleGrowth.js'
 // Each corner knows the limb it belongs to, and where it goes when the man takes aim. The shader does the rest.
 const BODY=0,LEFT=1,RIGHT=2,FLAG=4,FORE=5,HIND=6
 const skin='#c99b78',hair='#3b2a1e',black='#26221f',wood='#6a4326',steel='#a9adb0',white='#e6e1d3',leather='#5a3f2a'
-const COAT='coat'
+const COAT='coat',FOAM=7
 
 function puppet(){
   const pos=[],nor=[],aim=[],col=[],limb=[],colour=new T.Color()
@@ -217,8 +217,10 @@ function boat({fine=true}){
     b.add(bar([-1.5,.5,-.3],[-1.5,1.25,-.3],.012,.008,4),dark)
   }
   // Foam where the hull cuts the water
-  for(const s of [-1,1])b.add(new T.PlaneGeometry(3.5,.2).rotateX(-Math.PI/2).applyMatrix4(new T.Matrix4().makeRotationY(s*.05)).translate(-.15,.07,s*.68),'#dfe8ea')
-  b.add(new T.PlaneGeometry(1.5,.75).rotateX(-Math.PI/2).translate(-2.3,.065,0),'#cfdde1')
+  for(const s of [-1,1])b.add(new T.PlaneGeometry(3.5,.2).rotateX(-Math.PI/2).applyMatrix4(new T.Matrix4().makeRotationY(s*.05)).translate(-.15,.07,s*.68),'#dfe8ea',FOAM)
+  // Two thin trails behind the stern
+  const trail=new T.Shape([[0,.2],[0,.62],[-1.5,.8],[-3.1,1.05],[-1.5,.52]].map(p=>new T.Vector2(...p)))
+  for(const s of [-1,1])b.add(new T.ShapeGeometry(trail).scale(1,s,1).rotateX(-Math.PI/2).translate(-1.6,.065,0),'#a9bcc2',FOAM)
   for(let i=0;i<(fine?18:8);i++){
     const row=fine?3:2,x=-.45+Math.floor(i/row)*(fine?.33:.47),z=(i%row-(row-1)/2)*(fine?.29:.42)+(i%2)*.03
     b.add(new T.CylinderGeometry(.075,.09,.3,fine?6:4).translate(x,.44,z),COAT)
@@ -291,7 +293,7 @@ void main(){
 }`,fragmentShader:`varying vec3 vC,vAdd;varying float vKeep;
 void main(){gl_FragColor=vec4(vC*vKeep+vAdd,1.);
 ${finish}}`})
-    const dark=shadowMaterial(own,`${vertex}void main(){float g;vec2 r;vec3 p=laidDown(posed(g,r),g);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`)
+    const dark=shadowMaterial(own,`${vertex}void main(){float g;vec2 r;vec3 p=laidDown(posed(g,r),g);gl_Position=aLimb==${FOAM}.?vec4(2.,2.,2.,1.):projectionMatrix*viewMatrix*vec4(p,1.);}`)
     made.push(look,dark)
     return [look,dark]
   }

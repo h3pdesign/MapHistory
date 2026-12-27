@@ -1,6 +1,7 @@
 // Light, weather and dress of the land battles in 3D. The sun stands where it stood at the hour of each phase.
 // weather: [phase, cloud, haze, mist in the valleys, rain, snowfall], each from 0 to 1, haze up to 3.
 // shore is the width of a beach south of the sea, in units of the plan.
+// photo: public/battles/<id>-ground.webp holds the real fields. works: the high-water line with its obstacles, and the bunkers.
 // fires: [from, to, x, y, size] in phases and units of the plan. wind is the bearing from which it blows.
 const words=[[/night to|24:00/i,24],[/^dawn/i,5],[/^morning/i,9],[/^afternoon/i,15],[/evening/i,19.5],[/night/i,23]]
 /** Hour of the day in the time of a phase, such as '16 Oct 08:00', 'Night' or '18 May'. */
@@ -86,6 +87,6 @@ export const scenes={
   gravelotte:{season:'summer',houses:'stone',weather:[[0,.2,.9,.2],[2,.2,.7],[9,.25,1],[11,.3,1,.3]],fires:[[7,10.5,616,246,1.6],[7.5,10.5,625,238,1.3],[2.5,8,658,742],[5,10,748,722]],dress:dressed('german70','french70')},
   sedan:{season:'summer',houses:'stone',weather:[[0,.7,2.6,1],[1,.5,1.9,.8],[2,.3,1.1,.3],[3,.2,.7],[10,.3,1],[11,.4,.8]],fires:[[1,10,742,756,1.7],[1.5,10,755,745,1.3],[2,10,732,768,1.2],[8,10,585,540,1.1]],dress:dressed('german70','french70')},
   dday:{season:'summer',shore:5,houses:'stone',ahead:2,wind:300,weather:[[0,.7,1],[3,.9,1.5],[6,.75,1.1],[8,.6,.8],[12,.6,.9]],fires:[[4,10,975,527,1.3]],dress:dressed('gi','gi','german44')},
-  omaha:{season:'summer',shore:62,houses:'stone',ahead:2,wind:300,weather:[[0,.9,1.8,.2],[1,.88,1.6,.1],[5,.75,1.1],[8,.6,.8],[11,.6,.9]],fires:[[1,6,560,350,1.2],[1.2,5,480,300],[2,7,745,430]],dress:dressed('gi','german44')}
+  omaha:{season:'summer',shore:38,photo:true,works:{line:[[230,95],[280,141],[360,198],[440,241],[520,284],[600,322],[680,358],[760,392],[840,425],[920,451],[1000,475],[1080,494]],bunkers:[[288,160],[446,266],[520,308],[692,392],[850,452],[999,502]]},houses:'stone',ahead:2,wind:300,weather:[[0,.9,1.8,.2],[1,.88,1.6,.1],[5,.75,1.1],[8,.6,.8],[11,.6,.9]],fires:[[1,6,560,350,1.2],[1.2,5,480,300],[2,7,745,430]],dress:dressed('gi','german44')}
 }
 export const sceneOf=id=>({season:'summer',trees:['leaf'],houses:'plaster',wind:250,weather:plain,fires:[],dress:dressed('shako','shako','shako'),...scenes[id]})

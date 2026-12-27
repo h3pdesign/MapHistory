@@ -69,6 +69,8 @@ def main(folder):
     water = z < .3
     marks, _ = label(binary_opening(water, iterations=2))
     water = marks == marks[40, NX - 40]
+    # On D-Day the sea stood about 300 yards from the high-water line at low tide, farther out than when the ground was measured
+    water = distance_transform_edt(water) > 44
     low = label(z < 4.8)[0]
     beach = (low == low[40, NX - 40]) & ~water
     # Not the wet ground behind the shingle: the beach is what lies nearer to the sea than 95 points
@@ -89,7 +91,7 @@ def main(folder):
     tone = gaussian_filter(photo, .6)
     calm = gaussian_filter(np.where(beach, tone, 150), 22)
     sand = np.clip(np.where(tone < calm - 26, calm, tone), 60, 215)
-    land = ramp(tone, (30, (38, 48, 27)), (70, (58, 74, 36)), (100, (89, 108, 52)), (124, (115, 130, 66)), (150, (150, 148, 84)), (185, (186, 168, 112)), (235, (212, 198, 158)))
+    land = ramp(tone, (30, (40, 50, 28)), (70, (60, 78, 37)), (96, (84, 108, 50)), (116, (112, 134, 64)), (136, (150, 150, 82)), (165, (190, 170, 106)), (235, (212, 198, 158)))
     shore = ramp(sand, (60, (120, 103, 76)), (130, (172, 152, 114)), (215, (214, 196, 158)))
     k = gaussian_filter((beach | water).astype(np.float32), 1.6)[..., None]
     out = land * (1 - k) + shore * k

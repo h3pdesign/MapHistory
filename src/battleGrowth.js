@@ -5,6 +5,7 @@ import {landAir,castShadow,shadowMaterial} from './battleLand.js'
 
 // Woods and villages on the ground of a land battle. Where they stand comes from public/battles/<id>-land.webp:
 // red for woods, green for houses, blue for water.
+const clampTo=(v,n)=>Math.max(0,Math.min(n-1,v))
 const dice=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647
 
 /** Corners that are the same are worked out only once. A shadow needs no light, so far more of its corners are the same. */
@@ -57,6 +58,8 @@ const looks={
   leaf:[s=>{trunk(s,.4,.045);crown(s,0,.62,0,.3,.36,'#ffffff',1,11);crown(s,.17,.5,.1,.2,.2,'#dddddd',0,5);crown(s,-.15,.5,-.12,.21,.2,'#e8e8e8',0,23)},s=>{s.add(new T.CylinderGeometry(.03,.05,.4,3,1,true).translate(0,.2,0),'#43372c');crown(s,0,.56,0,.34,.42,'#ffffff',0,11)},
     s=>{s.add(new T.OctahedronGeometry(.36).scale(1,1.36,1).translate(0,.49,0),'#ffffff')}],
   needle:[s=>{trunk(s,.25,.035);for(const [y,r,h] of [[.36,.24,.42],[.58,.185,.38],[.8,.12,.36]])s.add(new T.ConeGeometry(r,h,7,1,true).translate(0,y,0),'#ffffff',1)},s=>{s.add(new T.ConeGeometry(.24,.92,5,1,true).translate(0,.5,0),'#ffffff',1)}],
+  // Bushes of a hedgerow
+  bush:[s=>{crown(s,.05,.42,0,.42,.5,'#ffffff',1,7);crown(s,-.22,.28,.16,.32,.32,'#e2e2e2',1,19)},s=>{s.add(new T.OctahedronGeometry(.48).translate(0,.34,0),'#ffffff',1)}],
   bare:[s=>{trunk(s,.55,.04,'#4b4037');const r=dice(9);for(let i=0;i<9;i++){const a=i*2.4,h=.3+r()*.24,l=.34+r()*.16;s.add(new T.ConeGeometry(.014,l,3,1,true).translate(0,l/2,0).rotateZ(-.45-r()*.45).rotateY(a).translate(0,h,0),'#4b4037')}},s=>{trunk(s,.6,.035,'#4b4037');s.add(new T.ConeGeometry(.2,.5,4,1,true).rotateX(Math.PI).translate(0,.72,0),'#5a4d42')}],
   palm:[s=>{trunk(s,.78,.03,'#8a7355');for(let i=0;i<8;i++)s.add(new T.BoxGeometry(.34,.012,.07).translate(.17,0,0).rotateZ(-.32).rotateY(i*Math.PI/4).translate(0,.8,0),'#ffffff',1)},s=>{trunk(s,.78,.03,'#8a7355');s.add(new T.ConeGeometry(.28,.14,6,1,true).translate(0,.78,0),'#ffffff',1)}]
 }
@@ -73,7 +76,7 @@ ${landAir}${castShadow}
 uniform sampler2D uClear;
 uniform vec2 uPlanFrom,uPlanSize;
 `
-function materials(uniforms,sway){
+export function materials(uniforms,sway){
   const vertex=`
   vec2 q=iAt.xy;
   float g=landAt(q).x,a=fract(iAt.w*17.31)*6.283,c=cos(a),s=sin(a);
@@ -104,8 +107,9 @@ void main(){${vertex}p=laidDown(p,g);gl_Position=projectionMatrix*viewMatrix*vec
  * @param uniforms those of the light and the ground
  * @param at turns plan coordinates into [x, z]
  * @param cover {data, width, height} of the picture with woods, houses and water
+ * @param photo the same of an air photo: its dark lines are the real hedgerows, so no trees are invented
  */
-export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'],houses='plaster',snow,shore=0},phone,random=dice(4242)}){
+export function growth(scene,uniforms,{at,plan,cover,photo,scene:{season,trees=['leaf'],houses='plaster',snow,shore=0},phone,random=dice(4242)}){
   const all=[],shared={...uniforms}
   const [treeLook,treeShadow]=materials(shared,true),[houseLook,houseShadow]=materials(shared,false)
   const read=(x,y,k)=>cover.data[(Math.min(cover.height-1,Math.max(0,Math.floor(y/plan.height*cover.height)))*cover.width+Math.min(cover.width-1,Math.max(0,Math.floor(x/1200*cover.width))))*4+k]
@@ -143,7 +147,7 @@ export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'
   for(let i=0;i<cover.data.length;i+=4)wooded+=cover.data[i]>110
   const area=wooded/(cover.width*cover.height)*1200*plan.height,most=phone?1800:4200,gap=Math.max(5.2,Math.sqrt(area/most)),wood=[],kinds=trees.map(()=>[])
   const shade=(list,k)=>new T.Color(list[Math.floor(random()*list.length)]).multiplyScalar(k)
-  for(let y=gap/2;y<plan.height;y+=gap)for(let x=gap/2;x<1200;x+=gap){
+  if(!photo)for(let y=gap/2;y<plan.height;y+=gap)for(let x=gap/2;x<1200;x+=gap){
     const px=x+(random()-.5)*gap*.95,py=y+(random()-.5)*gap*.95
     if(px<0||px>1200||py<0||py>=plan.height||read(px,py,0)<90+random()*70)continue
     const inner=[[1,0],[-1,0],[0,1],[0,-1]].every(([a,b])=>read(px+a*gap*1.3,py+b*gap*1.3,0)>150)
@@ -155,13 +159,28 @@ export function growth(scene,uniforms,{at,plan,cover,scene:{season,trees=['leaf'
     const x=random()*1200,y=random()*plan.height,village=read(x,y,1)>40
     // None on the beach
     if(shore&&[.4,.8,1.2].some(k=>read(x+k*shore*.35,y-k*shore,2)>60))continue
-    if(read(x,y,2)<60&&(village||random()<(season==='desert'?.03:.3)))wood.push([x,y,3.6+random()*2.6])
+    if(read(x,y,2)<60&&(village||!photo&&random()<(season==='desert'?.03:.3)))wood.push([x,y,3.6+random()*2.6])
   }
   for(const [x,y,size,inner] of wood){
     const patch=Math.sin(x*.013+1.7)+Math.sin(y*.017+.6),k=trees.length>1&&patch+random()*1.6>.9?1:0,needle=trees[k]==='needle'
     kinds[k].push({x,y,inner,size:Math.min(size,11),turn:random(),tint:shade(needle?pine:greens[season],.8+random()*.4)})
   }
   const made=[]
+  if(photo){
+    const {data,width,height}=photo,bushes=[],step=phone?4.6:3.4
+    // Green light of a place, and of the wider ground around it
+    const tone=(x,y)=>data[(clampTo(Math.floor(y/plan.height*height),height)*width+clampTo(Math.floor(x/1200*width),width))*4+1]
+    for(let y=step/2;y<plan.height;y+=step)for(let x=step/2;x<1200;x+=step){
+      const px=x+(random()-.5)*step*.8,py=y+(random()-.5)*step*.8,k=tone(px,py)
+      if(k>104||read(px,py,2)>60)continue
+      const around=[[7,0],[-7,0],[0,7],[0,-7],[5,5],[-5,-5],[5,-5],[-5,5]].reduce((sum,[a,b])=>sum+tone(px+a,py+b),0)/8
+      if(k>78&&around-k<13)continue
+      bushes.push({x:px,y:py,inner:true,size:step*(.6+random()*.55),turn:random(),tint:shade(greens[season],.62+random()*.36)})
+    }
+    const pair=looks.bush.map(draw=>{const s=shapes();draw(s);return s.made()})
+    made.push(...pair)
+    lay(bushes,pair,[treeLook,treeShadow],phone?110:190)
+  }
   trees.forEach((name,k)=>{
     const pair=looks[name].map(draw=>{const s=shapes();draw(s);return s.made()})
     made.push(...pair)

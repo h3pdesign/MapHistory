@@ -4,7 +4,7 @@ const R16=['16th Infantry in total, killed, wounded and missing','16. Infanterie
 export default battle({
   id:'omaha',title:['Omaha Beach, 6 June 1944','Omaha Beach, 6. Juni 1944'],colours:['#3d6b35','#3a4250'],commands:['Gerow','Kraiss'],
   plan:{height:800,scan:2700,source:[['Carte de France 1:50,000, about 1950, IGN, Licence Ouverte','Carte de France 1:50.000, um 1950, IGN, Licence Ouverte'],'https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_SCAN-50-HISTO'],alt:['Survey map of the coast at Vierville, Saint-Laurent and Colleville, about 1950','Topografische Karte der Küste bei Vierville, Saint-Laurent und Colleville, um 1950']},
-  grid:{nx:300,ny:200,width:8707,depth:5805,gain:4},
+  grid:{nx:480,ny:320,width:8707,depth:5805,gain:4},
   foldKey:true,armies:[['Americans','Amerikaner'],['Germans','Deutsche']],
   phases:[
     ['05:50',['Bombs and shells miss','Bomben und Granaten verfehlen'],['For forty minutes Texas, Arkansas and the cruisers fire on the bluffs. The bombers drop their load far behind them through cloud. In the heavy sea 27 of 32 swimming tanks of the 741st Battalion never reach the shore.','Vierzig Minuten lang beschießen Texas, Arkansas und die Kreuzer die Hänge. Die Bomber werfen durch die Wolken weit dahinter ab. In der schweren See erreichen 27 von 32 Schwimmpanzern des 741. Bataillons nie den Strand.']],

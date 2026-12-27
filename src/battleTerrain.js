@@ -11,6 +11,7 @@ import {seaLight} from './seaLight.js'
 import {seaSmoke,puff} from './seaSmoke.js'
 import {groundMaterial,surroundings,heightTexture,skyDome,weather} from './battleLand.js'
 import {growth} from './battleGrowth.js'
+import {works} from './battleWorks.js'
 import {troops} from './battleTroops.js'
 import {ranks} from './battles/ranks.js'
 import {sceneOf,skyOf,airAt} from './battles/scenes.js'
@@ -34,9 +35,9 @@ function planGrid(buffer,{nx,ny,width,depth}){
   return {nx,ny,width,depth,values,min,max}
 }
 // Woods, houses and water of the plan, and how bright its paper is
-async function coverOf(id){
+async function pictureOf(name){
   const image=new Image()
-  image.src=`./battles/${id}-land.webp`
+  image.src=`./battles/${name}.webp`
   await image.decode()
   return image
 }
@@ -89,7 +90,7 @@ function tilesOf(mesh,nx,ny,size=70){
  */
 export async function battleTerrain(host,image,refresh,battle,entry,play){
   const {grid,gain,plan,title,units,colours}=battle,look=sceneOf(battle.id),{guns}=play
-  const [res,coverImage]=await Promise.all([fetch(grid?.file||'./waterloo.tif'),coverOf(battle.id)])
+  const [res,coverImage]=await Promise.all([fetch(grid?.file||'./waterloo.tif'),pictureOf(battle.id+'-land')])
   if(!res.ok)throw Error('Missing battlefield elevation')
   const buffer=await res.arrayBuffer()
   const [data]=await Promise.all([grid?planGrid(buffer,grid):readDEM(buffer),image.decode()])
@@ -154,7 +155,25 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   const flat=pixels(coverImage,coverImage.naturalWidth,coverImage.naturalHeight),wetAt=([x,y])=>flat.data[(clamp(Math.floor(y/plan.height*flat.height),0,flat.height-1)*flat.width+clamp(Math.floor(x/1200*flat.width),0,flat.width-1))*4+2]>128
   const across=(p,to=new T.Vector3())=>spot(p,to)
   const here=new T.Vector3(),there=new T.Vector3()
-  const grown=growth(scene,shared,{at:p=>{across(p,here);return [here.x,here.z]},plan,cover:flat,scene:look,phone})
+  const at=p=>{across(p,here);return [here.x,here.z]}
+  const built=look.works?works(scene,shared,{at,...look.works}):null
+  // Trees and houses are only made once somebody wants to see the landscape.
+  let grown=null,ended=false
+  async function grow(){
+    grown={update(){},dispose(){}}
+    let photo=null
+    if(look.photo){
+      const image=await pictureOf(battle.id+'-ground').catch(()=>null)
+      if(ended)return
+      if(image){
+        photo=pixels(image,1200,Math.round(plan.height))
+        ground.uPhoto.value=new T.CanvasTexture(image);ground.uReal.value=1
+        painted=null
+      }
+    }
+    grown=growth(scene,shared,{at,plan,cover:flat,photo,scene:look,phone})
+    if(photo)set(settings.gain,!!ground.uContours.value,landscape)
+  }
 
   const kinds=new Set(),boats=units.some(([, type])=>type==='Ships')
   for(const [army,type] of units){
@@ -205,7 +224,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
   let man=5
   function march(t,dt,jumped){
     man=manSize()
-    const gun=gunSize(),close=man/inPixels()
+    const gun=gunSize(),close=man/inPixels(),gunPx=gun/inPixels()
     clearing.fill(0)
     men.begin()
     units.forEach((_,i)=>{
@@ -248,7 +267,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
         men.put(kind,level,v.army,px,pz,yaw,(v.type==='Artillery'?gun/3.3:scale)*v.seen,v.step+(shape==='open'||v.type==='Cavalry'?seed*6.28:(k%2)*.12),wet||v.type==='Ships'||v.type==='Armour'?0:pace,ready,seed)
       }
       v.shape=shape
-      if(v.gun>=0){v.kick=Math.max(0,v.kick-dt*1.4);armament.put(v.gun,here.set(x,y,z),v.yaw,gun*v.seen,v.kick*v.kick)}
+      if(v.gun>=0){v.kick=Math.max(0,v.kick-dt*1.4);armament.put(v.gun,here.set(x,y,z),v.yaw,gun*v.seen,v.kick*v.kick,steps[step].plain||gunPx<36?2:inView&&gunPx>95&&!phone?0:1)}
       // Trees make room.
       const reach=scale*(foot?6.5:7),r=Math.ceil(reach/W*cw)+1,mx=(x/W+.5)*cw,mz=(z/D+.5)*ch
       for(let q=Math.max(0,Math.floor(mz-r));q<Math.min(ch,mz+r);q++)for(let p=Math.max(0,Math.floor(mx-r));p<Math.min(cw,mx+r);p++){
@@ -409,7 +428,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     const simple=landscape&&steps[step].plain&&!ground.uContours.value
     if(simple&&!joined){land.join(renderer,sharp);joined=true}
     for(const tile of tiles)tile.forEach((m,i)=>{m.visible=i===coarse;m.material=!landscape?land.sheet:simple?land.simple:land.inside})
-    grown.update(camera,frustum,u.uRise.value,landscape,steps[step])
+    grown?.update(camera,frustum,u.uRise.value,landscape,steps[step])
     renderer.render(scene,camera)
     lastT=t
     if(!seenFrom.equals(toClip)){seenFrom.copy(toClip);touched=now;refresh()}
@@ -470,6 +489,7 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     landscape=whole
     beyond.visible=heaven.visible=whole
     table.visible=!whole
+    if(whole&&!grown)grow()
     if(whole&&painted!==gain){land.paint(renderer,sharp);painted=gain;joined=false}
     counted=-6;spent=0
     if(w&&h)sharpness()
@@ -496,12 +516,13 @@ export async function battleTerrain(host,image,refresh,battle,entry,play){
     canvas.setAttribute('aria-label',t(title)+' · '+t(active?'3D terrain. Drag to move, right-drag to rotate, scroll to zoom.':'3D terrain. Drag to orbit, right-drag to pan, scroll to zoom.'))
   }
   function dispose(){
+    ended=true
     observer.disconnect()
     for(const kind of ['pointermove','pointerdown'])host.removeEventListener(kind,wake)
     stopTone()
     cancelAnimationFrame(frame);w=0
     controls.dispose()
-    for(const thing of [armament,men,grown,smoke,sky,light,land,beyond.geometry,mesh.geometry,terrain.rim.geometry,terrain.rim.material,terrain.shadow.geometry,terrain.shadow.material,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
+    for(const thing of [armament,men,grown,built,ground.uPhoto.value,smoke,sky,light,land,beyond.geometry,mesh.geometry,terrain.rim.geometry,terrain.rim.material,terrain.shadow.geometry,terrain.shadow.material,...tiles.flat().map(m=>m.geometry),heightMap,clearMap,chart,cover])thing?.dispose()
     renderer.dispose()
     renderer.forceContextLoss()
   }

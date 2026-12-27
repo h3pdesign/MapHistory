@@ -59,7 +59,7 @@ const seasons={
 const colours=season=>seasons[season].map(c=>new T.Color(c))
 
 export function groundMaterial(light,{season,shore=0}){
-  const uniforms={...light.uniforms,chart:{value:null},cover:{value:null},uGround:{value:null},uDetail:{value:1},uWhole:{value:null},uTurn:{value:new T.Matrix3()},uPaper:{value:.8},uSeason:{value:colours(season)},uDry:{value:season==='desert'?1:0},uIce:{value:0},uShore:{value:shore/1200},uField:{value:14},
+  const uniforms={...light.uniforms,chart:{value:null},cover:{value:null},uGround:{value:null},uDetail:{value:1},uWhole:{value:null},uTurn:{value:new T.Matrix3()},uPaper:{value:.8},uSeason:{value:colours(season)},uDry:{value:season==='desert'?1:0},uIce:{value:0},uShore:{value:shore/1200},uField:{value:14},uPhoto:{value:null},uReal:{value:0},
     uContours:{value:0},uInterval:{value:10},uMetres:{value:1},uLow:{value:0},tonePaper:{value:new T.Vector3()},toneInk:{value:new T.Vector3()},toneColour:{value:-1},dim:{value:1},sharpen:{value:0}}
   // Fields, woods, sand and snow. For the map they are painted once into a picture, beyond its edge they are plain enough to be drawn each time.
   const nature=`
@@ -98,18 +98,22 @@ vec4 nature(vec2 p,vec2 at,vec3 what,float steep,float out1){
   const painted=new T.ShaderMaterial({uniforms,depthTest:false,depthWrite:false,vertexShader:'varying vec2 vPlan;void main(){vPlan=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
 varying vec2 vPlan;
 uniform mat3 uTurn;
+uniform sampler2D uPhoto;
+uniform float uReal;
 ${landAir}${nature}
 void main(){
   vec2 p=vec2(vPlan.x-.5,.5-vPlan.y)*uSize,e=vec2(uSize.x/(uGrid.x-1.),0.);
   float up=normalize(vec3(landAt(p-e).x-landAt(p+e).x,2.*e.x,landAt(p-e.yx).x-landAt(p+e.yx).x)).y;
   vec2 at=(uTurn*vec3(vPlan,1.)).xy;
   vec4 c=nature(p,at,texture2D(cover,at).rgb,smoothstep(.72,.5,up),0.);
+  // Where an air photo shows the real fields, nothing is invented.
+  if(uReal>.5){vec3 real=texture2D(uPhoto,at).rgb;c.rgb=pow(real,vec3(2.2))*(.93+.14*texture2D(uNoise,p*.031).b);}
   gl_FragColor=vec4(sqrt(c.rgb),c.a);
 }`})
   // The map in the colours the reader has chosen, over the land. off: no map there. far: how far away the eye is.
   const glaze=`
 uniform vec3 tonePaper,toneInk;
-uniform float uPaper,toneColour,dim;
+uniform float uPaper,uReal,toneColour,dim;
 vec3 toned(vec3 ink){
   vec3 map=ink;
   if(toneColour>=0.)map=toneInk+(tonePaper-toneInk)*mix(vec3(dot(ink,vec3(.2126,.7152,.0722))),ink,toneColour);
@@ -118,7 +122,7 @@ vec3 toned(vec3 ink){
 // The engraving lies over the land like a thin glaze: its ink stays, its paper lets the land through.
 vec3 glazed(vec3 map,vec3 ink,vec3 land,float off,float far){
   float line=clamp(dot(ink,vec3(.2126,.7152,.0722))/uPaper,0.,1.1);
-  return mix(map,land*mix(1.12,.2+.95*line*line,mix(.78,.24,smoothstep(700.,220.,far)))+map*.05,mix(.86,.95,off));
+  return mix(map,land*mix(1.12,.2+.95*line*line,mix(.78,.24,smoothstep(700.,220.,far)))+map*.05,mix(.86,.95,off))*(1.-uReal)+land*uReal*mix(1.06,.72+.35*line,smoothstep(300.,900.,far));
 }
 float offMap(vec2 at){vec2 rim=min(at,1.-at);return 1.-smoothstep(.008,.022,min(rim.x,rim.y));}
 `
@@ -172,7 +176,7 @@ void main(){
     vec3 w=normalize(vec3(ripple.x,1.,ripple.y)),r=reflect(-toEye,w);
     float mirror=.04+.96*pow(1.-max(dot(w,toEye),0.),5.);
     vec3 deep=mix(uZenith*.16+vec3(.008,.03,.035)*(uHorizon.g+.3),vec3(.55,.64,.7)*level,uIce*.75);
-    deep=mix(deep,map*level,.3);
+    deep=mix(deep,map*level,.3*(1.-uReal));
     vec3 water=mix(deep,skyColour(vec3(r.x,abs(r.y),r.z)),clamp(mirror,0.,1.)*.85);
     water+=uSunColour*pow(max(dot(r,uSun),0.),220.)*.8*(1.-smoothstep(.5,.9,uCloud));
     // Surf where the land begins
@@ -238,7 +242,8 @@ void main(){
   vec3 c=ink*dim*vShade;
   if(uContours>.5){
     float z=(vHigh*uMetres+uLow)/uInterval;
-    c*=1.-.52*(1.-smoothstep(0.,max(.001,fwidth(z)*1.1),abs(fract(z+.5)-.5)));
+    // Level water has no lines.
+    c*=1.-.52*step(.00001,fwidth(z))*(1.-smoothstep(0.,max(.001,fwidth(z)*1.1),abs(fract(z+.5)-.5)));
   }
   gl_FragColor=vec4(c,1.);
 }`})
