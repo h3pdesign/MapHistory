@@ -61,7 +61,7 @@ export const dresden3d={
     'Church of Our Lady':['frauenkirche',91.2,known.frauenkirche,{turn:104.4,at:[13.741584,51.051952]}],
     'Dresden Cathedral':['hofkirche',86,known.hofkirche,{turn:64,at:[13.73735,51.0535]}],
     'Residence Palace':['residence',100,known.views,{turn:8,at:[13.73695,51.05261]}],
-    'Zwinger':['zwinger',35.1,null,{turn:147.6,at:[13.73393,51.05305]}],
+    'Zwinger':['zwinger',35.1,null,{shade:false,turn:147.6,at:[13.73393,51.05305]}],
     'Old Masters gallery':['gallery',36,null,{turn:148,at:[13.73468,51.05337]}],
     'First Semper theatre':['opera',36,null,{turn:110,first:true,at:[13.7357,51.0544]}],
     'Semperoper':['opera',42.5,null,{turn:147,at:[13.73517,51.05453]}],
