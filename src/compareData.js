@@ -1,5 +1,6 @@
 import {landModels,landPicture} from './land/register.js'
 import {airshipModels,planeModels} from './airRegister.js'
+import {carModels} from './cars/data.js'
 import {trainModels} from './trains/data.js'
 import {craft,rockets} from './modelsData.js'
 
@@ -40,18 +41,19 @@ export function compareList({ships,details,airships}){
   const air=[...planeModels,...airshipModels(airships)].map(s=>({id:s.id,n:s.n,group:s.k==='airship'?'airships':'planes',kind:s.k,type:s.type,b:s.b,y:s.y,picture:s.picture,link:'#ships?ship='+s.id,model:{air:s.id},size:{l:s.land.facts.length,w:s.land.facts.span||s.land.facts.wide}}))
   // Of a whole train only the leading car is modelled, so the published length does not hold for it.
   const trains=trainModels.map(s=>({id:s.id,n:s.n,group:'trains',kind:s.k,type:s.land.head?[s.type[0]+', leading car',s.type[1]+', nur der Kopf']:s.type,b:s.b,y:s.y,picture:s.picture,link:'#ships?ship='+s.id,model:{train:s.id},size:{l:s.land.head?undefined:s.l}}))
+  const cars=carModels.map(s=>({id:s.id,n:s.n,group:'cars',kind:s.k,type:s.type,b:s.b,y:s.y,picture:s.picture,link:'#ships?ship='+s.id,model:{car:s.id},size:{l:s.l,w:s.land.facts.wide,h:s.land.facts.high}}))
   return [
     ...ships.map(s=>{
       const d=facts(s),[l,w]=d.size||[]
       return {id:s.id,n:s.n,group:'ships',kind:s.k,b:s.b,y:s.y,picture:`./ships/models/${s.p}.webp`,link:'#ships?ship='+s.id,model:{ship:d.model},size:{l,w},between:!!d.between,rough:!!d.rough,known:!s.t&&!!d.story}
     }),
-    ...air,...trains,...land,
+    ...air,...cars,...trains,...land,
     ...rockets.map(([id,n,type])=>({id:'rocket-'+id,n,group:'space',kind:'launcher',type,picture:`./models/rocket-${id}.webp`,link:'#moon',model:{rocket:id},size:{}})),
     ...craft.map(([id,n,type])=>({id:'craft-'+id,n:id==='apollo'?['Apollo lunar module','Mondfähre der Apollo-Flüge']:n,group:'space',kind:'craft',type,picture:`./models/craft-${id}.webp`,link:'#moon',model:{craft:id},size:craftScale[id][3]||{},basis:craftScale[id].slice(1,3)}))
   ].map(m=>({...m,night:night.has(m.kind)}))
 }
 /** Pairs to begin with. */
-export const pairs=[['trireme-greek','iowa'],['rail-bigboy','rail-locomotion'],['hoplite-sparta','tiger1'],['titanic','air-lz129'],['mayflower','queen-mary-2'],['rocket-saturnv','yamato'],['air-spirit','air-dox'],['kontiki','bismarck'],['craft-vostok','craft-orion'],['ro-v2','jagdtiger']]
+export const pairs=[['trireme-greek','iowa'],['rail-bigboy','rail-locomotion'],['car-mini','car-eldorado'],['hoplite-sparta','tiger1'],['titanic','air-lz129'],['mayflower','queen-mary-2'],['rocket-saturnv','yamato'],['air-spirit','air-dox'],['kontiki','bismarck'],['craft-vostok','craft-orion'],['ro-v2','jagdtiger']]
 /**
  * Length, width and height of an entry as {l,w,h}, each {m, sure, model}: metres, whether they were published, and those of the model where it differs.
  * box are the outer measures of the model in metres.

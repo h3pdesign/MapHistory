@@ -1,6 +1,6 @@
 # Ships in the register
 
-The register [Ships, aircraft and armies](https://h3pdesign.github.io/MapHistory/#ships) also holds [aircraft and airships](#aircraft-and-airships) and [tanks, guns and soldiers](armies.md). It shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
+The register [Ships, vehicles and armies](https://h3pdesign.github.io/MapHistory/#ships) also holds [aircraft and airships](#aircraft-and-airships), [famous cars](cars.md) and [tanks, guns and soldiers](armies.md). It shows every ship of the expeditions, the sea battles, the hunt for the Bismarck, and the famous ocean liners, as a coloured model on a stand. A page per ship gives its facts, its story, its voyages and battles, its sources and a note on how sure the look is. Links: `#ships?ship=victory-1795` for one ship, `#ships?period=discovery&type=sail&country=spain&stories&q=columbus` for a filtered wall, `#ships?special=<id>` for a special.
 
 The wall shows the ships in groups with one row of the best known ones each. `order` in the link chooses the order: `kind` (the usual one), `country`, `period`, `year`, `name` or `length`. Without a filter for one type or country, the first three show groups. Ships without a known length stand last in the order by length.
 
@@ -33,7 +33,7 @@ The wall shows the ships in groups with one row of the best known ones each. `or
 
 ## Two models side by side
 
-`#compare?a=ID&b=ID` shows any two models at their true size: ships, aircraft, airships, trains, tanks, guns, torpedoes, bombs and shells, soldiers, rockets and spacecraft. The page of each model in the register has a button for it. [compareData.js](../src/compareData.js) makes the list from the registers, so a new model appears by itself, [compareStage.js](../src/compareStage.js) draws and [compare.js](../src/compare.js) is the page.
+`#compare?a=ID&b=ID` shows any two models at their true size: ships, aircraft, airships, cars, trains, tanks, guns, torpedoes, bombs and shells, soldiers, rockets and spacecraft. The page of each model in the register has a button for it. [compareData.js](../src/compareData.js) makes the list from the registers, so a new model appears by itself, [compareStage.js](../src/compareStage.js) draws and [compare.js](../src/compare.js) is the page.
 
 - All models are in metres. Land models are enlarged on their stands, which is taken back. A ship whose published size is more than 1 % off its model, because it borrows that of a sister or of its type, is drawn out to the published length and, over 3 %, beam. Submarines keep the beam of the model, lengths between the perpendiculars and estimated sizes change nothing.
 - The camera has no perspective, so the ruler holds everywhere in the picture. One square of the grid is 1, 10 or 100 m. The orange figures are 1.75 m tall.

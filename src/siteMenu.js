@@ -1,5 +1,5 @@
 // The menu "More" of the header: every section of the site in four groups. src/sections.js loads it at the first tap.
-import {Search,Anchor,Boxes,BookOpen,Building2,CalendarDays,Castle,Cog,Compass,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,Church,createElement} from 'lucide'
+import {Search,Anchor,Boxes,BookOpen,Building2,CalendarDays,Car,Castle,Cog,Compass,Crown,FlaskConical,Globe,Hammer,History,Landmark,Lightbulb,Microscope,Moon,Mountain,Music,Network,Palette,Plane,Ruler,Scale,Shield,Ship,Signpost,Swords,TrainFront,Church,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {links} from './links.js'
 
@@ -9,11 +9,12 @@ export const groups=[
   [['Maps and journeys','Karten und Reisen'],[
     [History,links.history,['History of the World','Weltgeschichte']],[Compass,links.expeditions,['Expeditions','Expeditionen']],[Swords,links.battles,['Battles','Schlachten']],
     [Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Microscope,links.research,['Research','Forschung']],
+    [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],
     [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[CalendarDays,links.start+'?today',['On this day','An diesem Tag']]]],
   [['Models in 3D','Modelle in 3D'],[
-    [Boxes,links.models,['All models','Alle Modelle']],[Ship,links.ships,['Ships, aircraft and armies','Schiffe, Flugzeuge und Armeen']],[Ruler,links.compare,['Compare sizes','Größen vergleichen']],[Castle,links.castles,['Castles','Burgen']],
+    [Boxes,links.models,['All models','Alle Modelle']],[Ship,links.ships,['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen']],[Ruler,links.compare,['Compare sizes','Größen vergleichen']],[TrainFront,links.ships+'?part=trains',['Trains','Züge']],[Car,links.ships+'?part=cars',['Cars','Autos']],[Castle,links.castles,['Castles','Burgen']],
     [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Landmark,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris before 1789','Paris vor 1789']],
-    [Cog,links.history+'?specials=running',['Machines at work','Maschinen in Bewegung']],[Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']]]],
+    [Cog,links.history+'?specials=running',['Machines at work','Maschinen in Bewegung']]]],
   [['Wars and powers','Kriege und Mächte'],[
     [Swords,links.worldwars,['The World Wars','Die Weltkriege']],[Anchor,links.navies,['Navies compared','Flotten im Vergleich']],[Shield,links.armies,['Armies compared','Armeen im Vergleich']],
     [Network,links.genealogy,['Rulers and family trees','Herrscher und Stammbäume']],[Crown,links.history+'?area=R&lineage=cards',['Emperors of Rome','Kaiser Roms']],[Plane,links.aviation,['Early aviation','Frühe Luftfahrt']]]],

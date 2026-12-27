@@ -12,7 +12,7 @@ const half=new T.Matrix4().set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1)
 
 /** Loads a model of src/compareData.js. Gives back {scene,box,length,beam,scale,sea,...}: the box in the units of the model, scale the metres of one unit along x, y and z. */
 async function build(entry,{fine,renderer}){
-  const {ship,land,air,train,rocket,craft}=entry.model,scene=new T.Scene()
+  const {ship,land,air,car,train,rocket,craft}=entry.model,scene=new T.Scene()
   if(ship){
     const {modelOfSpec}=await import('./shipStage.js'),light=seaLight({wind:252,swell:250,sky:[[0,36,142,.18,.28,0]]}),u=light.uniforms
     light.at(0);u.uHaze.value=0
@@ -30,8 +30,8 @@ async function build(entry,{fine,renderer}){
       dispose(){m.dispose();light.dispose();plain.dispose()}}
   }
   let group,made,scale=new T.Vector3(1,1,1),dispose=()=>{},box
-  if(land||air||train){
-    made=entry.group==='ordnance'?(await import('./land/ordnanceForms.js')).buildOrdnance(land,{bare:true}):land?(await import('./land/build.js')).buildLand(land):train?(await import('./trains/build.js')).buildTrain(train,1,{bare:true}):(await import('./airModel.js')).buildAir(air,fine)
+  if(land||air||car||train){
+    made=entry.group==='ordnance'?(await import('./land/ordnanceForms.js')).buildOrdnance(land,{bare:true}):land?(await import('./land/build.js')).buildLand(land):car?(await (await import('./cars/build.js')).carOf(car)).build():train?(await import('./trains/build.js')).buildTrain(train,1,{bare:true}):(await import('./airModel.js')).buildAir(air,fine)
     // Small things stand enlarged on their stands in the register.
     group=made.group;scale.setScalar(1/group.scale.x);dispose=()=>made.dispose();box=made.box.clone()
   }else{
