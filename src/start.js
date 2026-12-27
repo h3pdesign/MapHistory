@@ -12,6 +12,7 @@ import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {journeyGroups} from './startJourneys.js'
 import {startCities} from './startCities.js'
 import {mixCastles} from './startCastles.js'
+import {startRegister} from './startRegister.js'
 import {startComputers} from './startComputers.js'
 import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
@@ -145,6 +146,9 @@ export function createStart(go){
   const still=matchMedia('(prefers-reduced-motion: reduce)')
   // Chosen once, so that they stay when the language changes or the page is drawn again.
   const shownCastles=mixCastles(castles3d)
+  // One museum opens the section with a large picture, another one on each visit. Only those whose picture is large enough take turns.
+  const openers=museums.filter(m=>m.opens),opener=openers[Math.floor(Math.random()*openers.length)]
+  const shownMuseums=[opener,...museums.filter(m=>m!==opener)]
   const painters=paintersAtWork(),today=startToday(discoveries())
   let archive,shown=0,flight=0
   // The open tab of each section, which stays when the language changes.
@@ -239,8 +243,13 @@ export function createStart(go){
       <ol>${stories.map(({id,image,minutes,steps,name,text})=>`<li><a href="${links.story}?id=${id}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${t(`${minutes} minutes · ${steps} steps`,`${minutes} Minuten · ${steps} Schritte`)}</small><span>${t(...text)}</span></a></li>`).join('')}</ol></section>`
     const houses=`<section class="museums"><div class="head"><h2>${t('The museums','Die Museen')}</h2>
         <p>${t('Walk through them, from hall to hall.','Gehen Sie hindurch, von Saal zu Saal.')}</p></div>
-      <ul>${museums.map(({to,image,name,text,more})=>`<li><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
+      <ul>${shownMuseums.map(({to,image,name,text,more})=>`<li><a class="house" href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><span>${t(...text)}</span></a>
         <nav aria-label="${t(...name)}">${more.map(([name,to])=>`<a href="${to}">${t(...name)}</a>`).join('')}</nav></li>`).join('')}</ul></section>`
+    const gallery=(to='')=>links.ships+'?view=gallery'+to
+    const models=`<section class="wide cities3d row gallery"><div class="head"><div>${title({name:t('Gallery of ships and vehicles','Galerie der Schiffe und Fahrzeuge'),to:gallery()})}
+        <p>${t(`All models at a glance, to search, sort and filter: thousands of ships, ${counted.planes} aircraft, ${counted.cars} cars, ${counted.trains} trains and ${counted.tanks} tanks.`,`Alle Modelle auf einen Blick, zum Suchen, Sortieren und Filtern: Tausende Schiffe, ${counted.planes} Flugzeuge, ${counted.cars} Autos, ${counted.trains} Züge und ${counted.tanks} Panzer.`)}</p></div>
+        <nav aria-label="${t('Parts of the gallery','Teile der Galerie')}">${[['&part=ships','Ships','Schiffe'],['&part=planes','Aircraft','Flugzeuge'],['&part=airships','Airships','Luftschiffe'],['&part=cars','Cars','Autos'],['&part=trains','Trains','Züge'],['&type=tank','Tanks','Panzer'],['&type=cannon','Cannons','Kanonen'],['&part=units','Soldiers','Soldaten']].map(([to,en,de])=>`<a href="${gallery(to)}">${t(en,de)}</a>`).join('')}</nav></div>
+      <ol>${startRegister.map(([id,image,name,years])=>`<li><a href="${links.ships}?ship=${id}"><img class="model" src="./${image}.webp" alt="" loading="lazy"><strong>${t(name[0],name[1]||name[0])}</strong><small>${years[1]?spanText(years):years[0]<0?year(years[0]):years[0]}</small></a></li>`).join('')}</ol></section>`
     const castles=`<section class="wide cities3d row castles3d"><div class="head"><div>${title({name:t('Castles in 3D','Burgen in 3D'),to:links.castles})}
         <p>${t('Walk around great castles, see them grow stage by stage and cut them open to look into halls, cellars and stables.','Gehen Sie um große Burgen herum, sehen Sie zu, wie sie Stufe um Stufe wachsen, und schneiden Sie sie auf, um in Säle, Keller und Ställe zu blicken.')}</p></div>
         <nav aria-label="${t('More on castles','Mehr zu Burgen')}"><a href="${links.castles}">${t(`All ${castles3d.length} castles in 3D`,`Alle ${castles3d.length} Burgen in 3D`)}</a><a href="${links.history}?area=ã">${t(`${counted.castles} castles on the map`,`${counted.castles} Burgen auf der Karte`)}</a></nav></div>
@@ -295,7 +304,7 @@ export function createStart(go){
     const [first,...others]=all.filter(s=>s.tabs).map(wide)
     q('.sectionCards').innerHTML=houses+'<section class="today"></section>'+first+told+'<section class="studio"></section>'
       +tabbed('sights',t('Castles, cities, machines and experiments','Burgen, Städte, Maschinen und Experimente'),[[t('Castles','Burgen'),'#6b7a2c',castles],[t('Cities','Städte'),'#a3402f',cities3d],[t('Machines at work','Maschinen in Bewegung'),'#1a6c80',engines],[t('Open lab','Offenes Labor'),'#64509c',openLab],[t('Early computers','Frühe Computer'),'#8f5b10',computers]])
-      +others[0]+moon
+      +others[0]+moon+models
       +tabbed('models',t('Famous ships and aircraft','Berühmte Schiffe und Flugzeuge'),[
         [t('Ships in detail','Schiffe im Detail'),'#1a6c80',shipDetails],[t('Fire the guns','Feuer frei'),'#a3402f',firing],
         [t('Ocean liners','Ozeanliner'),'#2a6099',liners],[t('Early aviation','Frühe Luftfahrt'),'#8f5b10',aviation],['Zeppelin'+t('s','e'),'#64509c',flyovers]])
