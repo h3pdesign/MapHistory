@@ -6,6 +6,7 @@ import {germanGuns,germanTurrets,spee} from '../../panzerschiffe.js'
 import {box,line,many,ring} from '../../resolution/pen.js'
 import {DIM,PALE} from '../steel/parts.js'
 import {steelDraw} from '../steel/draw.js'
+import {profile} from './profile.js'
 
 const N=f=>f+4.1,base=5.82,H=99,at=list=>list.map(([f,z])=>[N(f),z])
 /** A cross-section from the plan: frame, depth of its keel below the waterline, then height above that line and half breadth from the keel up. */
@@ -63,7 +64,7 @@ const holds=rooms([
 const platforms=[['decks',at([[-3.2,8.45],[29.4,7.95],[148,A],[165,8.1],[182,8.3]])],['decks',at([[29.4,Q],[148,Q],[165,10.5],[182.2,10.75]])],['decks',at([[29.4,U],[61.5,U]])],['decks',at([[122,U],[164.8,U]])],['decks',at([[15.5,4.15],[29.4,4.15]])],['decks',at([[29.4,W],[61.5,W]])],['decks',at([[122,W],[148,W],[152.4,3.2],[164.8,3.2]])],['decks',at([[172.5,3.2],[181,3.2]])]]
 const side=[[29.4,5.3],[36,6.2],[45,7.1],[58.5,8.05],[67,8.5],[74.5,8.77],[102,8.8],[109,8.6],[116.5,8.4],[125.5,8.05],[139,7.4],[148,5.9]],beltAt=(x,z)=>{const f=x-4.1,i=Math.min(side.length-1,Math.max(1,side.findIndex(p=>p[0]>=f))),[a,y]=side[i-1],[b,w]=side[i];return y+(w-y)*(f-a)/(b-a)+(z-4.85)*.236}
 const tubes=(kit,z=10.45)=>[line([[N(16.7),z],[N(20.7),z]],{w:1.2,c:DIM}),box(N(14.6),z+.55,N(22),z+1.1,PALE,{w:.45}),many([[[N(17.3),z+.55],[N(17.3),z+1.1]],[[N(19.9),z+.55],[N(19.9),z+1.1]]],{w:.4})]
-export const ship={model:spee,name:'Admiral Graf Spee',water:7.34,base,height:47,at:N(67),gunTypes:germanGuns,turrets:germanTurrets,ids:{t28p:'turret',k15p:'second',k10p:'flak',k37:'light'},
+export const ship={model:spee,profile,name:'Admiral Graf Spee',water:7.34,base,height:47,at:N(67),gunTypes:germanGuns,turrets:germanTurrets,ids:{t28p:'turret',k15p:'second',k10p:'flak',k37:'light'},
   bottom:'#7a3f38',stern:[[.3,10.7],[.66,9.4],[1,8.3],[1.9,7.2],[2.9,6.5],[4.1,5.93],[6.9,5.27],[10.25,4.5],[14.5,3.65],[18.7,2.95],[19,1.16],[19.6,1],[28.1,.95],[33.6,0]],stem:[[185.4,0],[186,5.82],[186.25,8.3],[186.75,13.4]],cuts,
   asPlanned:true,tank:[N(61.5),N(122),1.7],holds,platforms,bulkheadTop:Q,bulkheads:[...[36,41,49,54,57,61.5,68,74.5,78.8,85.3,91.8,98.2,104.7,109,115.5,122,130,135,143,148,152.4,156.5,160.3].map(N),...[29.4,164.8,172.5].map(f=>[N(f),D]),...[15.5,22.3].map(f=>[N(f),9.9])].filter(b=>![68,85.3,98.2,115.5].includes(Math.round((b-4.1)*10)/10)),
   sections:[[-3.5,15.5,'I'],[15.5,29.4,'II'],[29.4,36,'III'],[36,54,'IV'],[54,61.5,'V'],[61.5,74.5,'VI'],[74.5,78.8,'VII'],[78.8,91.8,'VIII'],[91.8,104.7,'IX'],[104.7,109,'X'],[109,122,'XI'],[122,130,'XII'],[130,148,'XIII'],[148,156.5,'XIV'],[156.5,164.8,'XV'],[164.8,181,'XVI']].map(([a,b,t])=>[N(a),N(b),t]),
@@ -78,7 +79,7 @@ export const ship={model:spee,name:'Admiral Graf Spee',water:7.34,base,height:47
   uptakes:[at([[80,D],[86,D],[90,12.8],[91.2,20.5],[93.8,20.5],[91.8,13.6],[91.8,D],[91.8,10.6],[80,10.6]]),at([[99.8,D],[95.6,20.5],[93.8,20.5],[95.8,D],[95.8,10.6],[104,10.6],[104,D]])],
   shafts:[[[N(11.7),2.3],[N(61.5),3]],[[N(61.5),3],[N(92),3.1]]],screws:[{x:N(11.7),y:3.45,z:2.3,r:2.2,blades:3,shaft:17.5,rise:.25}],rudders:[{x:N(4.25),x2:N(10.35),y:0,z:.55,z2:4.6,side:at([[4.1,4.6],[10.35,3.65],[9.75,.6],[4.55,.65]])}],keels:[N(60),N(120),1.4],
   zones:[['conning',N(121.6),N(127.6),15.5,18.1,0],['bridge',N(114.9),N(131),14.9,18.6],['tower',N(108),N(115.5),15,33],['secondCon',N(61),N(69.5),14.9,18],['directors',N(115),N(118.5),15,21],['directors',N(89),N(92),15,20],['platforms',N(86),N(98),22,25]],
-  aerials:[[[N(89.6),43.5],[N(108.3),36]],[[N(108.3),35],[N(181),19]],[[N(89.6),42],[N(67),24]],[[N(67),23],[N(-3),16.5]]],
+  aerials:[[[94,40.2],[112.2,31.2]],[[93.4,31.3],[71.4,22.6]],[[71.2,22.6],[-1,17]],[[119.4,31.1],[185.1,19]]],
   rails:[[1,N(14)],[N(30),N(40)],[N(152),185]],ports:{rows:[[N(31),N(150),1.6,2.1],[N(-1),N(28),1.5,2],[N(31),N(150),3.9,2.3]],r:.17},anchor:[[N(172),11.2]],man:N(26),capstans:[[N(153.7),2.3,N(170)]],hatches:[[N(33),4],[N(150),0],[N(168),0],[N(12),0],[N(24),2]],
   strutId:(x,z)=>x>N(76)&&x<N(103)&&z<24||x>N(100)&&x<N(113)&&z<25.5?'crane':'masts',
   extra:kit=>[part0('tubes',tubes(kit))],flat:()=>[1,-1].map(s=>part0('tubes',[ring(N(18.7),s*4.1,1.3,{f:PALE,w:.5}),[-.85,-.28,.28,.85].map(k=>box(N(14.9),s*4.1+k-.24,N(22.2),s*4.1+k+.24,PALE,{w:.4}))])),

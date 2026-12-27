@@ -10,6 +10,7 @@ export const common={
   breakwater:p('plan','yard',['Breakwater','Wellenbrecher'],['A low wall that throws water coming over the bow to the sides.','Eine niedrige Wand, die über den Bug kommendes Wasser zur Seite lenkt.']),
   bulkheads:p('plan','yard',['Bulkheads','Schotten'],['Watertight walls across the ship. If one space is flooded, the next stays dry.','Wasserdichte Wände quer durch das Schiff. Läuft ein Raum voll, bleibt der nächste trocken.']),
   capstan:p('plan','yard',['Capstans','Spille'],['They haul the anchor chains and lines.','Sie holen Ankerketten und Leinen ein.']),
+  catapult:p('typical','',['Catapult','Katapult'],['It threw a seaplane into the air by compressed air. Its beam is drawn in simple form.','Es schleuderte ein Wasserflugzeug mit Druckluft in die Luft. Sein Träger ist einfach gezeichnet.']),
   chain:p('plan','yard',['Chain locker','Kettenkasten'],['Here the anchor chains lie when the ship is at sea.','Hier liegen auf See die Ankerketten.']),
   decks:p('plan','yard',['Decks','Decks'],['The decks and platforms at the heights measured on the yard plan.','Die Decks und Plattformen in den Höhen, die im Werftplan gemessen sind.']),
   hatches:p('typical','',['Hatches','Luken'],['Way down to the lower decks. Only a few are drawn.','Zugänge zu den unteren Decks. Nur einige sind gezeichnet.']),

@@ -1,0 +1,20 @@
+import {readingTime} from '../readingTime.js'
+
+// Milliseconds a step stays: to read its text in English (0) or German (1) and then to look around. stay is the least, for scenes that play.
+export const stepTime=({text,stay},i)=>Math.max(stay||0,readingTime(text[i])+7000)
+// Guided stories: short tours through the maps, battles, ships, cities and works that the atlas has anyway.
+// How to write one: docs/history-of-the-world.md, "Guided stories". years, steps and minutes are checked by stories.test.js.
+export const stories=[
+  {id:'augustus',years:[-49,14],steps:15,minutes:7,image:'art/works/ancient-augustus-of-prima-porta.webp',
+    name:['From Caesar to Augustus','Von Caesar zu Augustus'],
+    text:['A murder in the Senate, a boy of eighteen and the end of the Republic, from the Rubicon to the marble city.','Ein Mord im Senat, ein Achtzehnjähriger und das Ende der Republik, vom Rubikon bis zur Stadt aus Marmor.'],
+    load:()=>import('./augustus.js')},
+  {id:'bismarck',years:[1941,1941],steps:13,minutes:6,image:'start/bismarck.webp',
+    name:['The hunt for the Bismarck','Die Jagd auf die Bismarck'],
+    text:['Nine days in May: a whole fleet looks for one ship, on the map by the hour and in 3D in the gale.','Neun Tage im Mai: Eine ganze Flotte sucht ein Schiff, auf der Karte nach Stunden und in 3D im Sturm.'],
+    load:()=>import('./bismarck.js')},
+  {id:'napoleon',years:[1769,1840],steps:16,minutes:7,image:'art/works/david-napoleon-crossing-the-alps.webp',
+    name:['Napoleon’s rise and fall','Napoleons Aufstieg und Fall'],
+    text:['From a house in Corsica to the crown in Notre-Dame, into the Russian snow and to an island in the Atlantic.','Von einem Haus auf Korsika zur Krone in Notre-Dame, in den russischen Schnee und auf eine Insel im Atlantik.'],
+    load:()=>import('./napoleon.js')}
+]
