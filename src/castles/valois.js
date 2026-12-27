@@ -9,6 +9,11 @@ export const clearOf=rings=>(x,z)=>rings.some(r=>within(r,x,z))
 /** A circle against the clock, for faces that look outwards. */
 export const round=(x,z,r,n=32,from=0)=>arc(x,z,r,from,from+360,n).reverse()
 
+/** A colour between two, t from 0 to 1. */
+export const shade=(a,b,t)=>'#'+[1,3,5].map(i=>{const [c,d]=[a,b].map(h=>parseInt(h.slice(i,i+2),16));return Math.round((c+(d-c)*Math.max(0,Math.min(1,t)))/3)*3}).map(v=>v.toString(16).padStart(2,'0')).join('')
+/** Four corners of rock, each with an ink of its own: the colours run into each other, so that rock does not look like masonry. */
+export const blend=(k,p,inks)=>{const t=i=>[p[i][0]+p[i][2],p[i][1],inks[i]];for(const [a,b,c] of [[0,1,2],[0,2,3]])k.tri(p[a],p[b],p[c],[t(a),t(b),t(c)])}
+
 /** A castle that stands turned on the map: P(u, v) gives [x, z], F(u0, v0, u1, v1) a face from left to right as seen from outside. */
 export function turned(x,z,degrees){
   const g=frame(x,z,degrees),P=(u,v)=>at(g,u,v)

@@ -37,6 +37,8 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 - `src/castles/valois.js` has what these castles share: `turned` for a plan that stands askew, windows with a cross of stone, dormers, chimneys inlaid with slate, steep and bell-shaped roofs, lanterns, stair towers. `chambord.js` is the pattern.
 - `arc` and `rect` of `kit.js` run with the clock; for faces that look outwards use `round` or turn the ring around.
 - The laser misses thin points and what was behind scaffolding.
+- Where the laser has not flown yet (Josselin), `castle_france.py` takes heights measured in aerial pictures. They are blurred, so eaves and tips come from photographs.
+- Rock: `blend` and `shade` in `valois.js` let the colour run from corner to corner, so that a cliff does not look like masonry. `beynac.js`, `queribus.js` and `peyrepertuse.js` show cliffs, `montsegur.js` a whole mountain.
 
 ## Monasteries
 
