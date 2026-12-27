@@ -21,7 +21,7 @@ export function vickers(k){
   box([1.05,1.35,-.35],[.1,.3,.5],P);k.slit(1.11,1.38,-.35,.32);k.grille(-2.05,-1.2,1.3,-.55,.55,6)
 }
 /** The small French tanks of cast parts with the same turret. */
-function frenchLight(k,{road,r,rollers,front,rear,deck}){
+export function frenchLight(k,{road,r,rollers,front,rear,deck}){
   const {body,cast,round,box,P}=k
   k.running({z:.78,wide:.28,ends:[[front,.7,.28],[rear,.55,.26]],road,r,rollers,rollerY:.9,rollerR:.09,link:.09,style:'steel'})
   body([[rear-.32,1.05],[rear-.15,.42],[front-.1,.4],[front+.38,.72],[front+.2,1.0],[1.05,1.12],[.75,1.5],[-.7,1.5],[-1.05,deck],[rear-.25,deck-.08]],[[.4,.58],[.9,.62],[.98,.88],[1.3,.8],[1.55,.62]])
