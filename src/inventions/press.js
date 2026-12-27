@@ -1,10 +1,14 @@
+import * as T from 'three'
+import {knock,wake} from './sound.js'
+import {say} from '../labs/bench.js'
 import {brass,dark,drum,ease,gone,iron,oak,pale,place,steel,upright} from './tools.js'
 export const motion=['Print a sheet','Einen Bogen drucken'],look=[33,17,1.02]
 const lead=['#7d8286','metal'],skin=['#dccba4','leather'],sheet=['#ede4cd','shade'],ink=['#2a241f','shade'],LAST=9
-export function draw(k){
-  // One sheet takes nine seconds: close the frames, slide in, pull the bar, slide out, open.
-  const time=t=>t%LAST,hold=(t,a,b,c,d)=>ease(time(t),a,b)-ease(time(t),c,d)
-  const slide=t=>-.8+.8*hold(t,2.2,3.1,4.9,5.8),pull=t=>hold(t,3.2,3.8,4.1,4.7),down=t=>pull(t)*.05,lid=t=>2-1.995*hold(t,1.5,2.2,5.9,6.6),leaf=t=>2.7-2.695*hold(t,.8,1.5,6.6,7.3)
+// One sheet takes nine seconds: close the frames, slide in, pull the bar, slide out, open.
+const time=t=>t%LAST,hold=(t,a,b,c,d)=>ease(time(t),a,b)-ease(time(t),c,d)
+const slide=t=>-.8+.8*hold(t,2.2,3.1,4.9,5.8),pull=t=>hold(t,3.2,3.8,4.1,4.7),down=t=>pull(t)*.05,lid=t=>2-1.995*hold(t,1.5,2.2,5.9,6.6),leaf=t=>2.7-2.695*hold(t,.8,1.5,6.6,7.3)
+const hinge=t=>[slide(t)-.33,.826,0]
+export function draw(k,s){
   // Cheeks, cap, head and winter, all of heavy oak
   for(const s of [-1,1]){
     const z=s*.5
@@ -36,7 +40,6 @@ export function draw(k){
     // Two columns of type, line by line
     for(const z of [-.09,.09])for(let i=0;i<21;i++)k.box([-.155+i*.0155,.815,z],[.011,.03,.145],lead)
   })
-  const hinge=t=>[slide(t)-.33,.826,0]
   k.moves(t=>place(...hinge(t),[0,0,lid(t)]),()=>{
     for(const z of [-.25,.25])k.box([.31,.008,z],[.62,.022,.028],pale);for(const x of [.014,.606])k.box([x,.008,0],[.028,.022,.5],pale)
     k.box([.31,.012,0],[.58,.004,.49],skin);k.box([.33,.0085,0],[.46,.003,.42],sheet)
@@ -48,7 +51,7 @@ export function draw(k){
     for(const [z,w] of [[-.205,.06],[0,.025],[.205,.06]])k.box([-.3,-.008,z],[.58,.003,w],skin);for(const x of [-.51,-.07])k.box([x,-.008,0],[.15,.003,.47],skin)
   })
   // What has been printed is seen until the next sheet is laid on.
-  k.moves(t=>{const s=time(t);if(s>.5&&s<4.2)return gone();const [x,y]=hinge(t);return place(x,y,0,[0,0,lid(t)])},()=>{
+  k.moves(t=>{const at=time(t);if(s.text||at>.5&&at<4.2)return gone();const [x,y]=hinge(t);return place(x,y,0,[0,0,lid(t)])},()=>{
     for(const z of [-.09,.09])for(let i=0;i<21;i++)k.box([.175+i*.0155,.0055,z],[.0075,.003,i%7===6?.1:.14],ink)
   })
   // Two balls of leather to spread the ink, and paper
@@ -60,4 +63,49 @@ export function draw(k){
     k.pad([0,.655,-.24],[.3,.07,.19],sheet,[],.004)
     for(let i=0;i<4;i++)k.box([.02*Math.sin(i*2),.216+i*.012,.02*Math.cos(i*3)],[.3,.01,.42],i%2?sheet:['#dcd1b6','shade'],[0,.05*Math.sin(i*5),0])
   })
+}
+/** Sets a line of type and prints it as often as one likes. */
+export function use(b,m){
+  let text='MAPHISTORY',going=false,sheets=0,heard=0
+  m.s.text=true
+  // The face of the page is seen from the side of the type: its right is towards -z, its top away from the hinge.
+  const lay=new T.Matrix4().makeBasis(new T.Vector3(0,0,-1),new T.Vector3(1,0,0),new T.Vector3(0,-1,0)),page=m.sheet(.4,.43,1200),type=m.sheet(.36,.33,900,{side:T.BackSide,metalness:.5,roughness:.5})
+  page.mesh.matrixAutoUpdate=type.mesh.matrixAutoUpdate=false
+  const set=(s,ground,ink)=>{
+    const {c,w,h}=s;c.fillStyle=ground;c.fillRect(0,0,w,h);if(!ink)return s.changed()
+    c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle'
+    const words=text.trim().split(/\s+/),lines=[];for(const word of words)lines.length&&(lines.at(-1)+' '+word).length<=12?lines.push(lines.pop()+' '+word):lines.push(word)
+    let size=h*.17;const font=()=>{c.font=`700 ${size}px Georgia,"Times New Roman",serif`};font()
+    while(size>12&&(lines.some(l=>c.measureText(l).width>w*.86)||lines.length*size*1.15>h*.5)){size*=.95;font()}
+    const top=h*.3-(lines.length-1)*size*.575;lines.forEach((l,i)=>c.fillText(l,w/2,top+i*size*1.15))
+    // Two columns of small lines below, as on a page of his Bible
+    for(const x of [.09,.53])for(let i=0;i<13;i++)c.fillRect(w*x,h*(.6+i*.027),w*(i%5===4?.27:.38),h*.0085)
+    s.changed()
+  }
+  const fresh=()=>{set(type,'#7f8488','#23262a');if(!going)set(page,'#ede4cd',sheets?'#2a241f':'')}
+  const lie=()=>{
+    const t=m.clock,[x,y]=hinge(t);page.mesh.matrix.copy(place(x,y,0,[0,0,lid(t)])).multiply(new T.Matrix4().makeTranslation(.33,.0062,0)).multiply(lay)
+    type.mesh.matrix.copy(place(slide(t),0,0)).multiply(new T.Matrix4().makeTranslation(0,.8325,0)).multiply(lay)
+  }
+  const done=b.reading(say('Sheets printed','Gedruckte Bogen')),told=[
+    [0,say('The type is inked with two leather balls, and a damp sheet lies on the frame.','Die Lettern werden mit zwei Lederballen eingefärbt, und ein feuchter Bogen liegt im Rahmen.')],
+    [2.1,say('The bed with the type slides under the press.','Das Bett mit den Lettern gleitet unter die Presse.')],
+    [3.1,say('A pull at the bar turns the screw, and the plate presses the paper onto the type.','Ein Zug am Bengel dreht die Spindel, und die Platte drückt das Papier auf die Lettern.')],
+    [4.8,say('The bed slides out again.','Das Bett gleitet wieder heraus.')],
+    [6.6,say('The type stands mirrored, the print reads the right way round. The same page can be printed again and again.','Die Lettern stehen spiegelverkehrt, der Druck ist richtig herum. Dieselbe Seite lässt sich immer wieder drucken.')]]
+  const print=()=>{if(going)return;wake();going=true;heard=0;set(page,'#ede4cd','');m.at(0);key.disabled=true}
+  m.field(say('Set your own line','Eigene Zeile setzen'),{value:text,max:36},v=>{text=v;fresh()},print)
+  const key=b.button(say('Print','Drucken'),print);key.classList.add('main')
+  m.spot([.54,1.35,.37],.22,print,{active:()=>!going})
+  m.at(0);fresh();lie();done('0');b.tell(say('Type a line, then pull the bar.','Schreibe eine Zeile, dann zieh am Bengel.'))
+  const sounds=[[1.4,{f:500,long:.12}],[2.1,{f:900,long:.1}],[2.9,{f:260,long:.18,loud:.9}],[3.7,{f:180,long:.3,loud:1}],[5.7,{f:260,long:.18}],[6.7,{f:900,long:.1}]]
+  return past=>{
+    if(!going)return
+    const t=m.clock+past*1.25
+    while(heard<sounds.length&&t>sounds[heard][0])knock(sounds[heard++][1])
+    if(t>=4&&m.clock<4)set(page,'#ede4cd','#2a241f')
+    b.tell(told.findLast(([at])=>t>=at)[1])
+    if(t>=8.9){m.at(0);going=false;done(String(++sheets));key.disabled=false}else m.at(t)
+    lie()
+  }
 }
