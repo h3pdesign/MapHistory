@@ -22,7 +22,7 @@ const lerp=(z,list)=>{let i=0;while(i<list.length-2&&z>list[i+1][0])i++;const [a
 /** The floor of the dry moat, where the survey has walls or slopes in its place. */
 const floor=(x,z)=>x>12?lerp(z,[[-45,-14.3],[-16,-15.4],[-2,-14.4],[7,-12],[50,-11.1]]):lerp(z,[[-35,-14],[0,-12.8],[50,-11]])
 
-function more(k,ground){k.using({ink:STONE,kind:ASHLAR},()=>{const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:'#59616b'}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:LEAD}),t=tools(k,m,o)
+function more(k,ground){k.using({ink:STONE,kind:ASHLAR},()=>{const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:'#59616b'}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:LEAD,inlay:'#cbbfa4'}),t=tools(k,m,o)
   moat(k,m,o,t,ground);entrance(k,m,o,t);towers(k,m,o,t);oldBlock(k,m,o,t);corner(k,m,o,t);gallery(k,m,o,t);renaissance(k,m,o,t);eastEnd(k,m,o,t);outside(k,m,o,t);k.using({loose:true},()=>court(k,m))
 })}
 

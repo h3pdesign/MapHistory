@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync,readdirSync} from 'node:fs'
+import {battles,fought,results} from './enlightenmentMuseum/battles.js'
 import {hallOf,halls,works} from './enlightenmentMuseum/halls.js'
 import {journeys,readJourneys} from './enlightenmentMuseum/journeys.js'
 import {hung,mergePeople,themes} from './enlightenmentMuseum/people.js'
@@ -63,6 +64,13 @@ test('every journey has its way, its stops in two languages and travellers',()=>
   assert.ok(ways.some(j=>j.stops.some(s=>s.tales.length)))
   const own=museums.find(m=>m.id==='enlightenment')
   for(const text of [...own.text,...own.more.flat(2)].filter(s=>/\d+ (journeys|Reisen)/.test(s)))assert.ok(text.includes(String(ways.length)),text)
+})
+test('every battle has its event, its result and a place on the journeys of its commander',()=>{
+  for(const [id,own] of Object.entries(battles)){
+    const found=fought(people.get(id)),told=new Set(ways.filter(j=>j.who[0]===id).flatMap(j=>j.stops.flatMap(s=>s.tales.map(m=>m.year+' '+m.name[0]))))
+    assert.equal(found.length,own.length)
+    for(const {meeting:m,day,result,place} of found){both(day,m.name[0]);both(place,m.name[0]);assert.ok(results[result]&&!/ (of|bei) /.test(place),m.name[0]);assert.ok(told.has(m.year+' '+m.name[0]),m.name[0])}
+  }
 })
 test('Schiller’s room has nine plays with a backdrop, and its links lead to events',()=>{
   assert.equal(plays.length,9)

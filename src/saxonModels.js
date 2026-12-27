@@ -1,6 +1,9 @@
-import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,horse,inside,lid,back,pediment,put,rider,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
+import {area,box,column,cornice,dome,drum,extrude,frame,gable,hip,horse,inside,lid,back,pediment,put,rider,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
 import {european} from './europeanModels.js'
 import {frauenkirche} from './frauenkirche.js'
+import {georgenbau,schloss} from './schloss.js'
+import {terrace} from './augustus.js'
+import {hofkirche} from './hofkirche.js'
 import {zwinger} from './zwinger.js'
 import {semperoper,sempergalerie,guardhouse} from './semper.js'
 
@@ -15,7 +18,6 @@ const facing=(o,parts)=>{
   return o.turn===undefined?f:{x:o.centre?.[0]??f.x,z:o.centre?.[1]??f.z,ux:Math.sin(a),uz:-Math.cos(a),l:f?.l,w:f?.w}
 }
 const move=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {...f,x,z}}
-const turned=(f,t)=>({...f,ux:f.ux*Math.cos(t)-f.uz*Math.sin(t),uz:f.uz*Math.cos(t)+f.ux*Math.sin(t)})
 const four=f=>[f,side(f),back(f),side(back(f))]
 // A flat picture in front of a wall: along the first direction from a0 to a1, facing the second one at b.
 const pane=(m,f,a0,a1,b,y0,y1,ink,kind,wide=1,high=1)=>m.quad(put(f,a0,b,y0),put(f,a1,b,y0),put(f,a1,b,y1),put(f,a0,b,y1),ink,kind,wide,high)
@@ -89,15 +91,6 @@ function thin(ring,d){
   }
   return out
 }
-// A stepped or curved gable in front of a roof, facing the second direction of the frame.
-function zwerch(m,f,half,y,h,ink,roof){
-  const deep=h*.75
-  box(m,f,-half,half,-deep,0,y-1,y+h*.38,ink,null);pane(m,f,-half*.8,half*.8,.06,y-.5,y+h*.34,ink,CASEMENT,2,1)
-  box(m,f,-half*.68,half*.68,-.5,.1,y+h*.38,y+h*.68,ink);pane(m,f,-half*.4,half*.4,.16,y+h*.4,y+h*.64,ink,CASEMENT,1,1)
-  box(m,f,-half*.36,half*.36,-.5,.1,y+h*.68,y+h*.88,ink);drum(m,...at(f,0,-.2),half*.2,0,y+h*.88,y+h*1.08,ink,4)
-  for(const s of [-1,1]){drum(m,...at(f,s*half*.86,-.2),half*.12,0,y+h*.38,y+h*.6,ink,4);drum(m,...at(f,s*half*.52,-.2),half*.12,0,y+h*.68,y+h*.84,ink,4)}
-  gable(m,side(move(f,0,-deep*.62)),-deep*.62,deep*.6,-half,half,y+h*.38,h*.5,roof,ink,SHINGLES)
-}
 const at=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return [x,z]}
 // Fine chimneys and dormers of the palaces of src/europeanModels.js, in the stone of Dresden.
 const house=(m,parts,h,y,o)=>european.palace(m,parts.map(p=>simple(p,.6)),h,y,{tint:'plaster',...o})
@@ -108,53 +101,10 @@ const drawn={
   // Bähr's church of 1726 to 1743.
   frauenkirche:(m,parts,h,y,o)=>frauenkirche(m,facing(o,parts),y,h,stone(o)),
   // Chiaveri's court church of 1739 to 1755: low aisles, a high nave with round ends, 78 figures and a tower of open storeys.
-  hofkirche:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),ink=stone(o),low=simple(parts[0],1.4),tower=move(f,41,0),[x,z]=[tower.x,tower.z]
-    const oval=(a,b,n=9)=>[...Array.from({length:n},(_,i)=>{const t=(i/(n-1)-.5)*Math.PI;return [a+b*.8*Math.cos(t),b*Math.sin(t)]}),...Array.from({length:n},(_,i)=>{const t=(i/(n-1)+.5)*Math.PI;return [-a+b*.8*Math.cos(t),b*Math.sin(t)]})].map(([p,q])=>at(f,p-1,q))
-    extrude(m,low,y-skirt,y+16,ink,'copper',LATTICE,6.2,14.5,y+1);rim(m,low.ring,.7,y+14.6,y+15.6,ink)
-    balustrade(m,{ring:low.ring},y+16,ink,{gap:6.6,tall:3.4})
-    // The roof of the aisles leans on the nave.
-    const nave={ring:oval(19,12.4),holes:[]},wide=oval(23.5,17)
-    nave.ring.forEach((a,i)=>{const n=nave.ring.length,j=(i+1)%n,b=nave.ring[j],c=wide[j],d=wide[i],q=[[a[0],y+22,a[1]],[b[0],y+22,b[1]],[c[0],y+17,c[1]],[d[0],y+17,d[1]]],flat=(q[1][2]-q[0][2])*(q[2][0]-q[0][0])-(q[1][0]-q[0][0])*(q[2][2]-q[0][2]);m.quad(...(flat>0?q:q.reverse()),'copper')})
-    extrude(m,nave,y+15,y+37.4,ink,'copper',LATTICE,5.6,12.6,y+22.6);extrude(m,{ring:oval(19.3,13.1),holes:[]},y+36,y+37.4,ink,ink);balustrade(m,{ring:oval(19,12.6)},y+37.4,ink,{gap:6.4,tall:3.4})
-    const top=oval(18,10.6),ridge=oval(16,2.4),q=(r,i,v)=>[r[i][0],v,r[i][1]]
-    top.forEach((_,i)=>{const j=(i+1)%top.length,p=[q(top,i,y+37.6),q(top,j,y+37.6),q(ridge,j,y+43),q(ridge,i,y+43)],up=(p[1][2]-p[0][2])*(p[2][0]-p[0][0])-(p[1][0]-p[0][0])*(p[2][2]-p[0][2]);m.quad(...(up>0?p:p.reverse()),'copper')});lid(m,{ring:ridge},y+43,'copper')
-    // The tower: a curved front with columns, two open storeys, and an onion on slender pillars.
-    const open=(s,y0,y1,posts)=>{
-      drum(m,x,z,s*.55,s*.55,y0,y1,'shade',8)
-      for(let i=0;i<4;i++){const c=turned(tower,(i+.5)/4*tau);box(m,c,-s*.24,s*.24,s*.62,s*1.12,y0,y1-1.2,ink);if(posts)for(const e of [-1,1])column(m,...at(c,e*s*.42,s*1.05),s*.085,y0,y1-1.2,ink,8,false)}
-      for(const g of four(tower)){box(m,g,-s*.5,s*.5,s*.6,s*.8,y1-(y1-y0)*.2,y1-1.2,ink);for(const e of [-1,1])column(m,...at(g,e*s*.5,s*.88),s*.09,y0,y1-1.2,ink,8,false)}
-      lathe(m,x,z,[[s*1.1,y1-1.2],[s*1.28,y1-.5,ink],[s*1.3,y1,ink]],20);disc(m,x,z,s*1.3,y1,ink,20)
-    }
-    storey(m,tower,7.4,y-skirt,y+17,ink,{open:.3,glass:LATTICE});for(const e of [-1,1])for(const a of [-1,1])column(m,...at(tower,e*5.4+(e>0?3.2:-2),a*8),.8,y,y+15.6,ink,10)
-    storey(m,tower,6.6,y+17,y+32.6,ink,{open:.34});open(6.1,y+32.6,y+46.4,true);open(4.5,y+46.4,y+58,true)
-    for(const [r,v] of [[8.6,17.2],[7.4,32.8],[6.6,46.5]])for(let i=0;i<4;i++){const c=turned(tower,(i+.5)/4*tau),p=at(c,0,r);statue(m,...p,y+v,3.4,ink,{fine:false})}
-    lathe(m,x,z,[[4.6,y+58],[4.9,y+59,'copper'],[4.6,y+61.6,'copper'],[3.2,y+64,'copper'],[1.9,y+65.4,'copper'],[1.7,y+66,'copper'],[1.7,y+70.6,'copper',ARCADE,8],[2.1,y+71,'copper'],...onion(1.7,y+71,8,'copper')],16);cross(m,x,z,y+78.4,h-78.4,f)
-  },
+  hofkirche:(m,parts,h,y,o)=>hofkirche(m,facing(o,parts),y,h,stone(o)),
   // The palace of the electors. Its gables and high dormers came back with the rebuilding of 1889 to 1901.
-  residence:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),rich=o.year>=1890,ink=rich?stone(o):'plaster',ridge=rich?31:28,[x,z]=at(f,46.1,0),t=move(f,46.1,0)
-    const p0={ring:thin(parts[0].ring,.8),holes:parts[0].holes.map(r=>thin(r,.8))}
-    european.palace(m,[p0,...parts.slice(1)],ridge,y,{...o,centre:null,tint:ink,ridge})
-    // The Hausmannsturm: square, then eight-sided, with a gallery and a curved copper helmet.
-    box(m,t,-7.2,7.2,-7.2,7.2,y-skirt,y+40,'plaster','plaster',CASEMENT,7,8,y);cornice(m,t,-7.2,7.2,-7.2,7.2,y+39.4,.6,.8,'sandstone')
-    lathe(m,x,z,[[7.3,y+40],[7.3,y+58,'plaster',LATTICE,8],[7.9,y+59,'sandstone'],[8.4,y+60,'sandstone'],[8.4,y+61.3,'sandstone',ARCADE,40]],8);disc(m,x,z,8.3,y+60.6,'sandstone',8)
-    lathe(m,x,z,[[6.4,y+60],[6.4,y+67.5,'plaster',LATTICE,8],[7.1,y+68.2,'sandstone'],[6.9,y+69.4,'copper'],[6.2,y+72,'copper'],[4.4,y+74.6,'copper'],[3.4,y+75.8,'copper'],[3.2,y+76.4,'copper'],[3.2,y+81.6,'copper',ARCADE,8],[3.8,y+82,'copper'],[3.5,y+84,'copper'],[2,y+86,'copper'],[1.2,y+88,'copper'],[.6,y+92,'copper'],[.2,y+98,'copper'],[0,y+h,'gilt']],8);drum(m,x,z,.7,.7,y+91.6,y+92.8,'gilt',8)
-    // The stairs in the corners of the great court.
-    for(const [a,b] of [[35.7,-31.2],[37.3,32.4],[-1.7,27.7],[-3.3,-31.8]]){const p=at(f,a,b);lathe(m,...p,[[3.6,y-2],[3.6,y+24,ink,WINDOWS,8],[4,y+24.6,ink],[3.6,y+25.6,'copper'],[2.4,y+27.6,'copper'],[1.6,y+28.4,'copper'],[1.6,y+30.4,'copper',ARCADE,6],[1.7,y+31,'copper'],[0,y+34,'copper']],14)}
-    if(!rich)return
-    for(const [a,b,r] of [[-61.7,39.7,4.4],[-56,-10.6,4.2],[-17.4,-55.5,3.4],[51,-56,3.4]])lathe(m,...at(f,a,b),[[r,y-skirt],[r,y+22,ink,WINDOWS,8],[r*1.12,y+22.8,ink],[r*1.1,y+24,'copper'],[r*.85,y+27,'copper'],[r*.45,y+29,'copper'],[r*.4,y+31.4,'copper'],[0,y+36,'copper']],16)
-    // Gables along the outer edge and in the court.
-    const eave=y+ridge*.66
-    for(const ring of [p0.ring,p0.holes[0]].filter(Boolean)){
-      const outer=ring===p0.ring,line=area(ring)<0===outer?ring:[...ring].reverse()
-      line.forEach(([ax,az],i)=>{
-        const [bx,bz]=line[(i+1)%line.length],l=Math.hypot(bx-ax,bz-az),n=Math.round(l/26)
-        if(l<22)return
-        for(let k=0;k<n;k++){const s=(k+.5)/n,g={x:ax+(bx-ax)*s,z:az+(bz-az)*s,ux:(bx-ax)/l,uz:(bz-az)/l};zwerch(m,g,outer?4.6:3.4,eave,outer?13:10,ink,'slate')}
-      })
-    }
-  },
+  residence:(m,parts,h,y,o)=>schloss(m,facing(o,parts),y,h,stone(o),{rich:o.year>=1890}),
+  georgenbau:(m,parts,h,y,o)=>georgenbau(m,facing(o,parts),y,stone(o),{rich:o.year>=1901}),
   // Pöppelmann's Zwinger of 1709 to 1728.
   zwinger:(m,parts,h,y,o)=>zwinger(m,facing(o,parts),y,h,stone(o)),
   // Semper's gallery of 1847 to 1855, with an arch of triumph and a low dome in its middle.
@@ -316,7 +266,7 @@ const drawn={
   },
   // Ramparts of earth behind a wall of stone, with grass on their back. The long gallery of the Zwinger stands in their line.
   bulwark:(m,parts,h,y,o)=>{const f=facing(o,parts);for(const part of parts){const p=opened(simple(part,1.2),f,-68,64,30,130);extrude(m,p,y-skirt,y+h*.8,'sandstone',null,ASHLAR,3,1.5,y);extrude(m,p,y+h*.8,y+h,'earth','earth');rim(m,p.ring,.4,y+h*.72,y+h*.8,'sandstone')}},
-  terrace:(m,parts,h,y,o)=>{for(const part of parts){extrude(m,part,y-12,y+h,stone(o),'terrace',ASHLAR,3,1.2,y);balustrade(m,{ring:part.ring},y+h,stone(o))}},
+  terrace:(m,parts,h,y,o)=>terrace(m,parts,h,y,o,stone(o)),
   // A king on horseback or a figure, on a high base with steps.
   monument:(m,parts,h,y,o)=>{const f=facing(o,parts),[x,z]=at(f,0,0);for(const [i,r] of [h*.36,h*.3,h*.24].entries())box(m,f,-r,r,-r*.8,r*.8,y-1,y+.3+i*.3,GRANITE);if(o.horse)rider(m,back(side(f)),y+.6,h-.6);else{box(m,f,-h*.17,h*.17,-h*.17,h*.17,y,y+h*.22,GRANITE);box(m,f,-h*.11,h*.11,-h*.11,h*.11,y+h*.22,y+h*.56,GRANITE);cornice(m,f,-h*.11,h*.11,-h*.11,h*.11,y+h*.52,.25,.3,GRANITE);statue(m,x,z,y+h*.56,h*.44,o.ink,{turn:Math.atan2(f.ux,f.uz),fine:true});if(o.four)for(const g of four(f))statue(m,...at(g,h*.15,h*.15),y+h*.22,h*.2,o.ink,{fine:false})}},
   // Augustus the Strong as a Roman on a rearing horse, all gilded.

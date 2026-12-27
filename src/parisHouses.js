@@ -28,7 +28,7 @@ function body(m,f,l,w,low,y,h,ink,kind,storey,bay,seed,front,ends,near){
   face(-1,1,1,1,l,true,front?0:10);face(1,-1,-1,-1,l,true,10);face(1,1,1,-1,w,ends,front?0:10);face(-1,-1,-1,1,w,ends&&!near,front?0:10)
 }
 // A broken roof: steep below, nearly flat above.
-function broken(m,f,l,w,y,low,high,ink,wall,over){
+export function broken(m,f,l,w,y,low,high,ink,wall,over){
   const p=(a,b,q)=>put(f,a*l/2,b,q),e=w/2+over,i=w/2-low*.36,s=Math.hypot(low,e-i),t=Math.hypot(high,i)
   for(const r of [1,-1]){
     m.quad(p(-r,r*e,y),p(r,r*e,y),p(r,r*i,y+low),p(-r,r*i,y+low),ink,SHINGLES,l,s)
@@ -37,7 +37,7 @@ function broken(m,f,l,w,y,low,high,ink,wall,over){
   }
 }
 // A window in the roof with a small gable, standing on the wall of the street.
-function lucarne(m,f,a,b,y,deep,wide,tall,ink,roof){
+export function lucarne(m,f,a,b,y,deep,wide,tall,ink,roof){
   const p=(u,v,q)=>put(f,a+u*wide/2,b-v,q)
   m.quad(p(-1,0,y),p(1,0,y),p(1,0,y+tall),p(-1,0,y+tall),ink);m.quad(p(-.62,-.04,y+.25),p(.62,-.04,y+.25),p(.62,-.04,y+tall-.2),p(-.62,-.04,y+tall-.2),dark)
   m.quad(p(1,0,y),p(1,deep,y),p(1,deep,y+tall),p(1,0,y+tall),roof);m.quad(p(-1,deep,y),p(-1,0,y),p(-1,0,y+tall),p(-1,deep,y+tall),roof)
@@ -45,7 +45,7 @@ function lucarne(m,f,a,b,y,deep,wide,tall,ink,roof){
   m.tri(p(-1.1,-.05,t),p(1.1,-.05,t),p(0,-.05,t+r),ink)
 }
 // A flat stack of flues on the wall between two houses.
-function chimney(m,f,a,b,long,y0,y1,near){
+export function chimney(m,f,a,b,long,y0,y1,near){
   box(m,f,a-.32,a+.32,b-long/2,b+long/2,y0,y1,stack)
   if(near<2)return
   box(m,f,a-.42,a+.42,b-long/2-.1,b+long/2+.1,y1-.35,y1-.12,trim)
