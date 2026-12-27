@@ -190,7 +190,7 @@
 1914 The Goeben and Breslau reach the Dardanelles | goeben
 1914 Emden raids Penang | emden-1909
 1914 HMAS Sydney defeats the Emden | emden-1909 sydney
-1915 Battle of the Dogger Bank | blucher-1910
+1915 Battle of the Dogger Bank | blucher-1910 meteor-1914 milne-1914 miranda mastiff minos morris-1914 mentor
 1915 Allied fleet fails at the Dardanelles | queen-elizabeth-1915 majestic-1895 triumph canopus-1899 ocean irresistible-1898 agamemnon-1906 lord-nelson swiftsure vengeance albion-1898 cornwallis prince-george-1895
 1915 U 21 sinks two battleships off Gallipoli | majestic-1895 triumph
 1915 Gallipoli landings | queen-elizabeth-1915 goliath-1900 ae2 e14
@@ -252,10 +252,10 @@
 2021 The Ever Given blocks the Suez Canal | ever-given
 2024 The Dali brings down a bridge in Baltimore | dali
 1956 Container ship | ideal-x
-1914 Battle of Heligoland Bight | arethusa fearless lowestoft-1913 undaunted laforey lawford louis legion lennox
+1914 Battle of Heligoland Bight | arethusa fearless lowestoft-1913 undaunted laforey lawford louis legion lennox lurcher firedrake-1912 defender-1911 goshawk ferret druid phoenix-1911
 1914 Battle of the Falkland Islands | bristol-1910
 1915 Gallipoli landings | dartmouth-1910
-1918 Raid on Zeebrugge | vindictive warwick whirlwind
+1918 Raid on Zeebrugge | vindictive warwick whirlwind north-star phoebe-1916
 1917 Second battle of Heligoland Bight | caledon
 1940 Battle of Calabria | orion-1932 neptune sydney-1934 gloucester-1937 liverpool-1937
 1940 Battle of Cape Spartivento | berwick-1926 sheffield manchester newcastle-1936 southampton
@@ -279,7 +279,7 @@
 1941 Convoys to Murmansk and Arkhangelsk | edinburgh trinidad sheffield
 1943 Allied landing on Sicily | newfoundland mauritius uganda
 1941 Siege of Tobruk | waterhen vendetta voyager vampire stuart-1918 parramatta grimsby jervis
-1943 Convoy ONS 5 beats the wolf packs | duncan-1932 sunflower snowflake loosestrife pink vidette
+1943 Convoy ONS 5 beats the wolf packs | duncan-1932 sunflower snowflake loosestrife pink vidette tay
 1595 The fluyt, a ship made for freight | fluyt
 1717 Bellamy captures the Whydah | whydah
 1717 The Whydah sinks off Cape Cod | whydah

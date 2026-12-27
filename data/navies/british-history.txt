@@ -821,3 +821,137 @@
 
 = rawalpindi british-aamc
 1939-11-23 | Fights the Scharnhorst and the Gneisenau between Iceland and the Faroes for a quarter of an hour | Kämpft zwischen Island und den Färöern eine Viertelstunde gegen Scharnhorst und Gneisenau
+
+# Frigates, Hunts, destroyers of 1907 to 1919
+
+= ghurka british-dtr9
+1915-03-04 | Destroys U 8 with an explosive sweep, together with the Maori | Zerstört gemeinsam mit der Maori U 8 mit einem Sprengschleppgerät
+1917-02-08 | Runs onto a mine off Dungeness, only five men are saved | Läuft vor Dungeness auf eine Mine, nur fünf Mann werden gerettet
+
+= nubian-1909 british-dtr9
+1916-10-27 | Loses her bow to a German torpedo in the Dover Strait | Verliert in der Straße von Dover durch einen deutschen Torpedo den Bug
+
+= zulu-1909 british-dtr9
+1916-11-08 | Loses her stern to a mine off Dunkirk | Verliert vor Dünkirchen durch eine Mine das Heck
+
+= zubian british-dtr9
+1917-06 | Joined at Chatham from the bow of the Zulu and the stern of the Nubian; the name is joined too | In Chatham aus dem Bug der Zulu und dem Heck der Nubian zusammengefügt; auch der Name ist es
+1918-02-04 | Sinks the mine-laying submarine UC 50 | Versenkt das Minen-U-Boot UC 50
+
+= badger british-dach
+1914-10-24 | Rams U 19 off the Dutch coast | Rammt vor der niederländischen Küste U 19
+
+= ariel-1911 british-dach
+1915-03-10 | Rams U 12 off Scotland | Rammt vor Schottland U 12
+1918-08-02 | Lost in the North Sea while laying mines | Beim Minenlegen in der Nordsee verloren
+
+= lurcher british-dach
+1914-08-28 | Commodore Keyes takes 224 men off the sinking cruiser Mainz | Kommodore Keyes holt 224 Mann vom sinkenden Kreuzer Mainz
+
+= phoenix-1911 british-dach
+1918-05-14 | The only British warship that an Austrian submarine sank, off Albania by U 27 | Das einzige britische Kriegsschiff, das ein österreichisches U-Boot versenkte, vor Albanien durch U 27
+
+= comet-1910 british-daco
+1918-08-06 | Lost in the Mediterranean | Im Mittelmeer verloren
+
+= garland-1913 british-daca
+1916-05-31 | Fights in the fourth flotilla in the night of Jutland | Kämpft in der Nacht der Skagerrakschlacht in der vierten Flottille
+
+= paragon british-daca
+1917-03-18 | Torpedoed by German destroyers in the Dover Strait | In der Straße von Dover von deutschen Torpedobooten torpediert
+
+= botha british-dfau
+1918-03-21 | Rams and cuts a German torpedo boat in two off Dunkirk, then is hit in error by a French torpedo | Rammt vor Dünkirchen ein deutsches Torpedoboot in zwei Hälften und wird dann irrtümlich von einem französischen Torpedo getroffen
+
+= meteor-1914 british-dmmm
+1915-01-24 | Hit by the Blücher on the Dogger Bank | Auf der Doggerbank von der Blücher getroffen
+
+= mary-rose-1916 british-dmre
+1917-10-17 | Lost with the Strongbow in the defence of a Norwegian convoy against the cruisers Brummer and Bremse | Mit der Strongbow bei der Verteidigung eines Norwegen-Geleitzugs gegen die Kreuzer Brummer und Bremse verloren
+
+= partridge-1916 british-dmre
+1917-12-12 | Lost against four German destroyers off Norway with her convoy | Vor Norwegen gegen vier deutsche Zerstörer mit ihrem Geleitzug verloren
+
+= opal british-dmre
+1918-01-12 | Wrecked in a snowstorm in the Orkneys with the Narborough. One man of both ships survives | Im Schneesturm mit der Narborough an den Orkneys gestrandet. Von beiden Schiffen überlebt ein Mann
+
+= narborough-1916 british-dmre
+1918-01-12 | Wrecked in a snowstorm in the Orkneys with the Opal. One man of both ships survives | Im Schneesturm mit der Opal an den Orkneys gestrandet. Von beiden Schiffen überlebt ein Mann
+
+= north-star british-dmre
+1918-04-23 | Sunk by coastal guns at Zeebrugge; the Phoebe takes off her crew | Vor Zeebrügge von Küstengeschützen versenkt; die Phoebe übernimmt ihre Besatzung
+
+= phoebe-1916 british-dmre
+1918-04-23 | Takes the crew off the North Star under fire at Zeebrugge | Übernimmt vor Zeebrügge unter Feuer die Besatzung der North Star
+
+= strongbow british-drrr
+1917-10-17 | Lost with the Mary Rose in the defence of a Norwegian convoy against the cruisers Brummer and Bremse | Mit der Mary Rose bei der Verteidigung eines Norwegen-Geleitzugs gegen die Kreuzer Brummer und Bremse verloren
+
+= surprise-1916 british-drrr
+1917-12-23 | Lost with the Torrent and the Tornado in a minefield off the Dutch coast | Mit der Torrent und der Tornado in einem Minenfeld vor der niederländischen Küste verloren
+
+= torrent british-drrr
+1917-12-23 | Lost with the Surprise and the Tornado in a minefield off the Dutch coast | Mit der Surprise und der Tornado in einem Minenfeld vor der niederländischen Küste verloren
+
+= tornado british-drrr
+1917-12-23 | Lost with the Surprise and the Torrent in a minefield off the Dutch coast | Mit der Surprise und der Torrent in einem Minenfeld vor der niederländischen Küste verloren
+
+= skate british-drrr
+1944-06-06 | Off Normandy, the oldest British destroyer of the Second World War | Vor der Normandie, der älteste britische Zerstörer des Zweiten Weltkriegs
+
+= thanet british-dsss
+1942-01-27 | Attacks Japanese transports off Endau in Malaya with the Vampire and is sunk | Greift mit der Vampire japanische Transporter vor Endau in Malaya an und wird versenkt
+
+= tenedos british-dsss
+1942-04-05 | Bombed by Japanese carrier aircraft at Colombo | In Colombo von japanischen Trägerflugzeugen bombardiert
+
+= stronghold british-dsss
+1942-03-02 | Sunk by a Japanese cruiser and two destroyers south of Java | Südlich von Java von einem japanischen Kreuzer und zwei Zerstörern versenkt
+
+= thracian british-dsss
+1941-12 | Runs aground at Hong Kong and is repaired by Japan as a patrol boat | Läuft in Hongkong auf Grund und wird von Japan als Patrouillenboot repariert
+
+= shikari british-dsss
+1940-06-04 | The last ship to leave Dunkirk | Verlässt als letztes Schiff Dünkirchen
+
+= exmoor-1940 british-dhu1
+1941-02-25 | Torpedoed off Lowestoft | Vor Lowestoft torpediert
+
+= berkeley british-dhu1
+1942-08-19 | Bombed in the raid on Dieppe | Beim Angriff auf Dieppe bombardiert
+
+= limbourne british-dhu3
+1943-10-23 | Lost with the cruiser Charybdis off Brittany | Mit dem Kreuzer Charybdis vor der Bretagne verloren
+
+= itchen british-friv
+1943-09-23 | Blown up with men of the Polyanthus and the St. Croix on board, whom she had saved. Three men of the three ships survive | Mit geretteten Männern der Polyanthus und der St. Croix an Bord in die Luft geflogen. Von den drei Schiffen überleben drei Mann
+
+= tay british-friv
+1943-05-05 | Leads the escort of convoy ONS 5 to victory after the Duncan has to leave | Führt das Geleit von ONS 5 zum Sieg, nachdem die Duncan ablaufen musste
+
+= plym british-friv
+1952-10-03 | Carries the first British atomic bomb to the Monte Bello islands and vanishes with it | Trägt die erste britische Atombombe zu den Monte-Bello-Inseln und verschwindet mit ihr
+
+= valleyfield british-friv
+1944-05-07 | Torpedoed off Cape Race, 125 dead | Vor Kap Race torpediert, 125 Tote
+
+= swansea british-friv
+1944 | Helps to sink several U-boats | Hilft, mehrere U-Boote zu versenken
+
+= prince-rupert british-friv
+1944-03-13 | Helps to sink U 575 | Hilft, U 575 zu versenken
+
+= loch-killin british-floc
+1944-07-31 | First success of the Squid: sinks U 333 with the Starling | Erster Erfolg des Squid: versenkt mit der Starling U 333
+
+= lawford-1943 british-fca1
+1944-06-08 | Lost off Normandy as a headquarters ship | Als Führungsschiff vor der Normandie verloren
+
+= goodall british-fca1
+1945-04-29 | Torpedoed off Murmansk, the last British warship lost in the war against Germany at sea | Vor Murmansk torpediert, das letzte im Seekrieg gegen Deutschland verlorene große britische Kriegsschiff
+
+= bickerton british-fca2
+1944-08-22 | Torpedoed off northern Norway during an attack on the Tirpitz | Vor Nordnorwegen bei einem Angriff auf die Tirpitz torpediert
+
+= halsted british-fca2
+1944-06-11 | Loses her bow to a German torpedo off Normandy | Verliert vor der Normandie durch einen deutschen Torpedo den Bug
