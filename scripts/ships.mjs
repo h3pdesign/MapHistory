@@ -228,7 +228,7 @@ const history={},classes=[]
   const sources=new Map,yards=new Map,lost=new Map(lines('data/kriegsmarine-uboats-lost.txt').map(l=>{const [name,...rest]=cells(l);return [name,rest]}))
   const say=(date,de)=>{const [y,m,d]=date.split('-');return m?new Intl.DateTimeFormat(de?'de':'en-GB',{year:'numeric',month:'long',...d&&{day:'numeric'},timeZone:'UTC'}).format(new Date(Date.UTC(y,m-1,d||1))):y}
   const both=text=>{const [en,de=en]=text.split(' / ');return [en,de]}
-  const twice=[],elder=new Set(hand.filter(h=>h.key.startsWith('steel:')).map(h=>slug(h.key.slice(6)))) // their pages keep their addresses
+  const twice=[],elder=new Set(hand.filter(h=>/^(steel|war):/.test(h.key)).map(h=>slug(h.key.replace(/^\w+:/,'')))) // their pages keep their addresses
   for(const [navy,file] of [['navy','data/kriegsmarine.txt'],...fs.readdirSync(new URL('../data/navies',import.meta.url)).filter(f=>f.endsWith('-classes.txt')).sort().map(f=>[f.slice(0,-12),'data/navies/'+f])]){
   const own=navy==='navy',words=own?ends:{...ends}
   let group,country=own&&'germany',flag=own&&'german1938'
