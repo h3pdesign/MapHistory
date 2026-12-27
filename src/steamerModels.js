@@ -2,7 +2,7 @@ import {tint,DECK} from './modelKit.js'
 
 // Steamers of the journeys that linerModel builds, each from the words explained in docs/ships.md, "Ocean liners".
 // Their lengths and beams stand in `sizes` of voyageModels.js.
-const words=text=>Object.fromEntries(text.trim().split(/\s+/).map(w=>w.split(/=(.*)/).slice(0,2)))
+export const words=text=>Object.fromEntries(text.trim().split(/\s+/).map(w=>w.split(/=(.*)/).slice(0,2)))
 /** What only the research ship Polarstern has: orange cranes, the frame over the stern, the deck for helicopters. */
 function research({kit,parts,L,B,px,deck,roof,painted}){
   painted('#e3b04b',()=>{
