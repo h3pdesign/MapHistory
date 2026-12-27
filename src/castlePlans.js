@@ -533,6 +533,7 @@ const inTown={
   babelsberg:['potsdam',["Babelsberg Palace"]],
   cecilienhof:['potsdam',["Cecilienhof"]],
   berlinschloss:['berlin',["Humboldt Forum (rebuilt palace)"]],
+  heidelberg:['heidelbergcity',["Heidelberg Castle", "Hortus Palatinus"]],
   dresdenschloss:['dresden',["Residence Palace"]],
   altenaburg:['altena',["Altena Castle"]],
   gottorf:['hedeby',["Gottorf Castle"]],

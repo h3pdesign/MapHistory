@@ -4,6 +4,8 @@ import {frauenkirche} from './frauenkirche.js'
 import {georgenbau,schloss} from './schloss.js'
 import {terrace} from './augustus.js'
 import {hofkirche} from './hofkirche.js'
+import {kreuzkirche} from './kreuzkirche.js'
+import {academy,albertinum,staendehaus} from './terraceHouses.js'
 import {zwinger} from './zwinger.js'
 import {semperoper,sempergalerie,guardhouse} from './semper.js'
 
@@ -135,17 +137,7 @@ const drawn={
     const g=side(back(n)),b=3.5;pane(m,g,-3.6,3.6,b,y+9.4,y+21,'shade',ARCADE);pane(m,g,-2.6,2.6,b,y,y+7,'shade');for(const a of [-5.2,5.2])for(const v of [0,9.6]){column(m,...at(g,a,b+.8),.6,y+v,y+v+8.6,ink,8);}
     const top=y+23.5;for(const a of [-2.7,-.9,.9,2.7])horse(m,{...g,...xz(move(g,a,1.6))},top,2.6,'bronze',a>0?1:0);box(m,g,-1.7,1.7,-3.4,-1,top,top+1.3,'bronze');for(const a of [-.7,.7])statue(m,...at(g,a,-2.2),top+.7,3.6,'bronze',{fine:false})
   },
-  // The church of the Holy Cross after 1764: a hall under a high roof with the tower in its front.
-  kreuzkirche:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),ink=stone(o),t=move(f,-21.7,-.4),p=simple(parts[0],1.4)
-    extrude(m,p,y-skirt,y+22.5,ink,null,LATTICE,7,9.6,y+2);rim(m,p.ring,.8,y+21.4,y+23,ink)
-    hip(m,f,-25,31,-19.8,19.6,y+23,13.6,'copper',SHINGLES)
-    for(const g of [f,back(f)]){const c=move(g,g===f?-2:2,20.6);box(m,c,-7,7,-4,1.6,y-skirt,y+22.4,ink,null,LATTICE,4.6,9.8,y+1.6);pediment(m,side(c),-6,2.2,-7.6,7.6,y+22.4,4.6,'copper',ink,'relief');for(const a of [-6.4,-2.3,2.3,6.4])column(m,...at(c,a,2.4),.7,y+1,y+21.4,ink,10)}
-    storey(m,t,8.2,y-skirt,y+23,ink,{open:.4});for(const g of four(t))for(const a of [-7,-4.4,4.4,7])column(m,...at(g,a,9),.65,y+1,y+21.6,ink,8)
-    storey(m,t,7.2,y+23,y+37,ink,{open:.36});storey(m,t,6.2,y+37,y+51.6,ink,{open:.4});for(const g of four(t))for(const a of [-5.4,-3.4,3.4,5.4])column(m,...at(g,a,6.8),.5,y+37.4,y+50.3,ink,8)
-    storey(m,t,5,y+51.6,y+65.6,ink,{open:.44});balustrade(m,{ring:[[-6.6,-6.6],[6.6,-6.6],[6.6,6.6],[-6.6,6.6]].map(q=>at(t,...q))},y+51.6,ink)
-    lathe(m,t.x,t.z,[[5.4,y+65.6],[5.6,y+66.6,ink],[4.9,y+70,'copper'],[4.4,y+73,'copper'],[3,y+75.4,'copper'],[2.5,y+76,'copper'],[2.5,y+81,'copper',ARCADE,8],[2.9,y+81.5,'copper'],[2.3,y+84,'copper'],[.9,y+86,'copper'],[.4,y+88,'copper']],16);cross(m,t.x,t.z,y+87.6,h-87.6,f)
-  },
+  kreuzkirche:(m,parts,h,y,o)=>kreuzkirche(m,facing(o,parts),y,h,stone(o)),
   // The Franciscan church: two naves side by side. Its open towers and the new front came in 1864 to 1868.
   sophien:(m,parts,h,y,o)=>{
     const f=facing(o,parts),{l,w}=f,tall=o.year>=1866,ink=tall?stone(o):'plaster',eave=y+15
@@ -159,17 +151,9 @@ const drawn={
     }
     box(m,f,-l/2-2,-l/2+2,-w*.18,w*.18,y-skirt,y+24,ink);gable(m,f,-l/2-2,-l/2+4,-w*.2,w*.2,y+24,9,'slate',ink)
   },
-  // The Academy of Arts on the terrace, with its folded dome of glass and the winged Fama.
-  academy:(m,parts,h,y,o)=>{
-    const ink=stone(o),[x,z]=o.centre,f=facing({turn:97,centre:o.centre},parts)
-    european.palace(m,parts.map(p=>simple(p,1.2)),24,y,{...o,centre:null,tint:ink})
-    drum(m,x,z,9.6,9.6,y-2,y+20,ink,16,LATTICE,16);lathe(m,x,z,[[10.4,y+20],[10.6,y+21.2,ink],[9.8,y+22,ink]],24)
-    // Each fold runs from the edge to the crown.
-    const n=20,ribs=[[9.6,22],[9.2,27],[7.8,31.4],[5,35.2],[1.7,37.4]];for(let i=0;i<n;i++)for(const s of [0,1])for(let k=1;k<ribs.length;k++){const p=(e,[r,q])=>{const t=(i+e/2)/n*tau,u=r*(e%2?.86:1);return [x+u*Math.cos(t),y+q,z-u*Math.sin(t)]};m.quad(p(s,ribs[k-1]),p(s+1,ribs[k-1]),p(s+1,ribs[k]),p(s,ribs[k]),s?'glass':'lead')}
-    lathe(m,x,z,[[1.8,y+37.2],[1.9,y+38,'copper'],[.9,y+39,'gilt'],[.6,y+39.6,'gilt']],10);statue(m,x,z,y+39.4,h-39.4,'gilt');for(const s of [-1,1]){const p=(a,q)=>put(f,a,-.3,y+39.4+q);const w=[p(0,3.2),p(s*2.4,5.2),p(s*2.6,3.6),p(s*.4,2)];m.quad(...w,'gilt');m.quad(...w.reverse(),'gilt')}
-    // The temple front towards the river.
-    const c=move(back(f),6,44);box(m,c,-14,14,-8,0,y-skirt,y+20,ink,null,ARCADE,5.6,10,y);for(let i=0;i<6;i++)column(m,...at(c,-12.5+i*5,1.5),.8,y+8,y+19,ink,10);pediment(m,side(c),-9,2.6,-14.6,14.6,y+19.4,6,'copper',ink,'relief')
-  },
+  academy:(m,parts,h,y,o)=>academy(m,facing(o,parts),y,h,stone(o)),
+  staendehaus:(m,parts,h,y,o)=>staendehaus(m,facing(o,parts),y,h,stone(o)),
+  albertinum:(m,parts,h,y,o)=>albertinum(m,simple(parts[0],2.5),y,stone(o)),
   // A tower with a body around it: `towers` [forward, right, half its width, height, how it ends]
   hall:(m,parts,h,y,o)=>{
     const f=facing(o,parts),ink=o.tint||stone(o),roof=o.roof||'slate'

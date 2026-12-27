@@ -69,3 +69,6 @@ CityJenaUni 11.58440 50.92835 Jena · Collegium Jenense
 CityJenaTanne 11.59700 50.92840 Jena · Grüne Tanne inn~Jena · Gasthaus Grüne Tanne
 CityJenaMitte 11.58750 50.92850 Jena · Old town~Jena · Altstadt
 CityJenaHolzmarkt 11.58570 50.92660 Jena · Holzmarkt
+CityHeidelberg 8.7103 49.4121 Heidelberg
+CityHeidelbergBridge 8.7095 49.4142 Heidelberg · Old Bridge~Heidelberg · Alte Brücke
+CityHeidelbergStation 8.6921 49.4078 Heidelberg · old station~Heidelberg · alter Bahnhof
