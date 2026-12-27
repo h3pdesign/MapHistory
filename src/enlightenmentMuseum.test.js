@@ -6,6 +6,8 @@ import {journeys,readJourneys} from './enlightenmentMuseum/journeys.js'
 import {hung,mergePeople,themes} from './enlightenmentMuseum/people.js'
 import {scene} from './enlightenmentMuseum/scenes.js'
 import {goethe,grave,life,plays,poems} from './enlightenmentMuseum/schillerTexts.js'
+import {gathered,present,shortNames,span} from './enlightenmentMuseum/circleYears.js'
+import {blame,dead,estates,forster,letters,promises,quarrels,tables,tones,voices,way} from './enlightenmentMuseum/revolutionTexts.js'
 import {viewOf} from './enlightenmentMuseum/ground.js'
 import {curved,label} from './enlightenmentMuseum/travelMap.js'
 import {writers} from './enlightenmentMuseum/writers.js'
@@ -76,6 +78,28 @@ test('Schiller’s room has nine plays with a backdrop, and its links lead to ev
   both(goethe.words,'Goethe')
   const known=new Set(json('writers/writers').writers.map(w=>w.id))
   for(const id of writers)assert.ok(known.has(id)&&people.has(id),id)
+})
+test('the room of the French Revolution has texts in two languages and links to events',()=>{
+  for(const [article,words,verdict,text,links] of promises){for(const pair of [article,words,verdict,text])both(pair,article[0]);for(const [title,name] of links){assert.ok(events.has(title),title);both(name,title)}}
+  for(const [name,least,most,note] of dead){both(name,name[0]);both(note,name[0]);assert.ok(least>0&&least<=most,name[0])}
+  assert.equal(estates.reduce((sum,[,part])=>sum+part,0),100)
+  for(const [id,key,...pairs] of voices){if(key)assert.ok(people.has(key),key);for(const pair of pairs.slice(0,4))both(pair,id)}
+  for(const [title,text] of [...blame,...forster.life.map(l=>l.slice(1))]){both(title,title[0]);both(text,title[0])}
+  for(const [title,points] of [forster.against,forster.pro]){both(title,title[0]);for(const p of points)both(p,title[0])}
+  for(const [when,where,words,note,tone] of letters){for(const pair of [when,where,words,note])both(pair,when[0]);assert.ok(tones[tone],when[0])}
+  assert.ok(events.has('1793 Republic of Mainz'))
+  assert.equal(way.between.length,way.stops.length-1)
+  for(const [at,name,when,title,text] of way.stops){assert.ok(at.every(Number.isFinite));for(const pair of [name,when,title,text])both(pair,name[0])}
+})
+test('the circle of Weimar and Jena fills and empties with the years',()=>{
+  const all=gathered(people),at=year=>present(people,year),names=shortNames(people)
+  assert.equal(at(1799).get('goethe').town,'Weimar')
+  assert.equal(at(1796).get('schiller').town,'Jena')
+  assert.ok(at(1799).size>at(span[0]).size&&at(1799).size>at(span[1]).size)
+  for(const [name,year,title] of tables){both(name,title);assert.ok(all.some(m=>m.year===year&&m.name[0]===title),title)}
+  const told=new Set([...people.values()].flatMap(p=>[...p.meetings,...p.stories].map(s=>s.name[0])))
+  for(const title of quarrels)assert.ok(told.has(title),title)
+  for(let year=span[0];year<=span[1];year++){const here=[...at(year).keys()].map(key=>names.get(key));assert.equal(new Set(here).size,here.length,String(year))}
 })
 test('the map frames all points, bends its ways and keeps names off each other',()=>{
   for(const j of ways){

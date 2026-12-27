@@ -1,8 +1,9 @@
 import {BookOpen,Globe,MapPin} from 'lucide'
 import {button,make,of,t} from '../biology/parts.js'
 import {links} from '../links.js'
-import {works} from './halls.js'
+import {halls,works} from './halls.js'
 import {journeyWay} from './page.js'
+import {calm,part,room,tabs} from './room.js'
 import {away,chip,eventLink,framed,image,link,second,tale} from './parts.js'
 import pictures from './pictures.json'
 import {scene} from './scenes.js'
@@ -10,15 +11,6 @@ import {goethe,grave,life,plays,poems} from './schillerTexts.js'
 import {travelMap} from './travelMap.js'
 
 // Schiller's room: his life, his journeys, his plays as a paper theatre, poems, the friendship with Goethe and his grave.
-const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
-const tabs=(name,items,now,choose)=>{
-  const el=make('div','amTabs',items.map(([id,words])=>{const b=button('',()=>set(id),words);b.dataset.id=id;return b}))
-  el.setAttribute('role','group');el.setAttribute('aria-label',name)
-  const mark=id=>{for(const b of el.children)b.setAttribute('aria-pressed',String(b.dataset.id===id))}
-  function set(id){mark(id);choose(id)}
-  mark(now)
-  return el
-}
 /** The paper theatre. turned(id) hears of a new play. */
 function theatre(first,turned){
   const board=make('div','amScene'),plaque=make('div','amPlaque'),told=make('div','amPlaying'),stage=make('div','amStage',board,make('span','amDrape left'),make('span','amDrape right'),make('span','amValance'),plaque,make('span','amBoards'))
@@ -74,7 +66,6 @@ export function schillerRoom(house,state,turned){
   travel(start.id)
   const show=theatre(plays.some(x=>x.id===state.play)?state.play:'robbers',turned),verses=make('div','amPoem',poem('joy'))
   const hung=(...ids)=>make('div','amThumbs',ids.map(id=>button('amThumb',()=>house.visit({work:id}),framed(id),make('span','',second(works.get(id).name),make('small','',second(works.get(id).year))))))
-  const part=(id,title,lead,...rest)=>{const el=make('section','amRoomPart am-'+id,make('h3','',title),lead&&make('p','amLead',lead),...rest);el.dataset.part=id;return el}
   const near=['goethe','lotte','wolzogen','koerner','kalb','wilhelm','hoelderlin'].map(key=>house.people.get(key)).filter(Boolean)
   const parts=[
     ['life',t('Life','Leben'),part('life',t('A life in nine scenes','Ein Leben in neun Szenen'),'',make('ol','amLife',life.map(([year,title,text])=>make('li','',make('b','',String(year)),make('h4','',of(title)),make('p','',of(text))))))],
@@ -89,11 +80,8 @@ export function schillerRoom(house,state,turned){
   ]
   const portrait=button('amSitter',()=>house.visit({work:'schiller-simanowiz'}),framed('schiller-simanowiz'));portrait.setAttribute('aria-label',of(works.get('schiller-simanowiz').name))
   portrait.querySelector('img').loading='eager'
-  const el=make('article','amRoom',
-    make('div','amRoomHero',make('div','amWays',button('amHome',house.home,make('i','','10'),of(p.hall.title))),
-      make('div','amRoomIn',portrait,make('div','',make('small','',t('A room of his own','Ein eigenes Zimmer')),make('h2','','Friedrich Schiller'),make('p','',t('He fled from a duke, was never well, never rich, and wrote nine plays that have not left the stage since. Travel with him, raise the curtain, read with him.','Er floh vor einem Herzog, war nie gesund und nie reich und schrieb neun Stücke, die seither nicht von der Bühne verschwunden sind. Reisen Sie mit ihm, heben Sie den Vorhang, lesen Sie mit ihm.')),
-        make('nav','',parts.map(([id,words])=>button('',()=>el.querySelector(`[data-part=${id}]`).scrollIntoView({behavior:calm()?'auto':'smooth'}),words)))))),
-    ...parts.flatMap(([,,...sections])=>sections),
-    make('div','amRoomPart amLinks',link(links.writers+'?writer=schiller',BookOpen,t('His books in the museum of writers','Seine Bücher im Museum der Schriftsteller')),link(links.weimar+'&person=schiller',Globe,t('His life on the globe','Sein Leben auf dem Globus'))))
-  return {el,show:id=>el.querySelector(`[data-part=${id}]`)?.scrollIntoView(),dispose(){map?.dispose();show.dispose()}}
+  return {...room(house,{hall:p.hall,number:halls.indexOf(p.hall)+1,picture:portrait,small:t('A room of his own','Ein eigenes Zimmer'),name:'Friedrich Schiller',parts,
+    text:t('He fled from a duke, was never well, never rich, and wrote nine plays that have not left the stage since. Travel with him, raise the curtain, read with him.','Er floh vor einem Herzog, war nie gesund und nie reich und schrieb neun Stücke, die seither nicht von der Bühne verschwunden sind. Reisen Sie mit ihm, heben Sie den Vorhang, lesen Sie mit ihm.'),
+    links:[link(links.writers+'?writer=schiller',BookOpen,t('His books in the museum of writers','Seine Bücher im Museum der Schriftsteller')),link(links.weimar+'&person=schiller',Globe,t('His life on the globe','Sein Leben auf dem Globus'))]}),
+    dispose(){map?.dispose();show.dispose()}}
 }
