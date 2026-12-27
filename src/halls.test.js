@@ -21,6 +21,10 @@ test('every model of the museum stands for an invention and has its picture',()=
 
 test('every model made for the museum is shown, and says what it follows',()=>assert.deepEqual(Object.values(exhibits).flatMap(({own})=>own||[]).sort(),Object.keys(looks).sort()))
 
+test('every vehicle, ship and gun of the museum of inventions has its place in the register',async()=>{
+  const {motorOf}=await import('./motors.js'),{landModels}=await import('./land/register.js')
+  for(const {tools,ship} of Object.values(exhibits))if(tools&&!ship)assert.ok(/^(car|rail|air)-/.test(tools)?motorOf(tools):landModels.find(s=>s.id===tools),tools)
+})
 test('machines are marked as usable when their model has controls',()=>{
   for(const {own,used} of Object.values(exhibits)){
     const path=new URL(`./inventions/${own}.js`,import.meta.url)

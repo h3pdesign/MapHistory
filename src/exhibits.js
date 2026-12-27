@@ -1,13 +1,14 @@
 // Which 3D model stands for which invention, for the museum of inventions (src/inventionGallery.js). Keys are year and English
 // title of the event. A model is loaded only when its page is opened. src/halls.test.js checks that events and pictures exist.
 const ship=id=>'#ships?ship='+id
-const car=id=>({picture:`./cars/${id}.webp`,link:ship('car-'+id),build:async()=>(await (await import('./cars/build.js')).carOf('car-'+id)).build()})
-const train=id=>({picture:`./trains/${id}.webp`,link:ship('rail-'+id),build:async()=>(await import('./trains/build.js')).buildTrain('rail-'+id)})
-const land=id=>({picture:`./army/models/${id}.webp`,link:ship(id),build:async()=>(await import('./land/build.js')).buildLand(id)})
-const plane=id=>({picture:`./aviation/planes/${id}.webp`,link:'#history?area=ă&aviation='+id,build:async()=>(await import('./earlyPlaneModel.js')).buildEarlyPlane(id)})
-const airship=id=>({picture:`./zeppelins/ships/${id}.webp`,link:'#zeppelins?ship='+id,build:async()=>(await import('./airships.js')).buildAirship(id)})
+// Vehicles, aircraft, ships and guns have the buttons of the register on their stage, for engine, flight and guns (src/modelTools.js). tools is their id there.
+const car=id=>({picture:`./cars/${id}.webp`,link:ship('car-'+id),used:true,tools:'car-'+id,build:async()=>(await (await import('./cars/build.js')).carOf('car-'+id)).build()})
+const train=id=>({picture:`./trains/${id}.webp`,link:ship('rail-'+id),used:true,tools:'rail-'+id,build:async()=>(await import('./trains/build.js')).buildTrain('rail-'+id)})
+const land=id=>({picture:`./army/models/${id}.webp`,link:ship(id),used:true,tools:id,build:async()=>(await import('./land/build.js')).buildLand(id)})
+const plane=id=>({picture:`./aviation/planes/${id}.webp`,link:'#history?area=ă&aviation='+id,used:true,tools:'air-'+id,build:async()=>(await import('./earlyPlaneModel.js')).buildEarlyPlane(id)})
+const airship=id=>({picture:`./zeppelins/ships/${id}.webp`,link:'#zeppelins?ship='+id,used:true,tools:'air-'+id,build:async()=>(await import('./airships.js')).buildAirship(id)})
 // Ships lie on the stand of the register, which knows their measures from public/ships/details.json.
-const boat=(id,picture)=>({picture:`./ships/models/${picture}.webp`,link:ship(id),ship:id})
+const boat=(id,picture)=>({picture:`./ships/models/${picture}.webp`,link:ship(id),used:true,tools:id,ship:id})
 const own=id=>({picture:`./inventions/models/${id}.webp`,own:id,build:async()=>(await import('./inventions/index.js')).buildInvention(id)})
 // A machine that can be used, see src/inventions/use.js
 const used=id=>({...own(id),used:true})
@@ -22,8 +23,8 @@ export const exhibits={
   "1876 Bell's telephone":used('telephone'),
   '1877 Phonograph':used('phonograph'),
   "1879 Edison's light bulb":used('bulb'),
-  '1590 Compound microscope':own('microscope'),
-  '1608 Telescope patent application in the Netherlands':own('telescope'),
+  '1590 Compound microscope':used('microscope'),
+  '1608 Telescope patent application in the Netherlands':used('telescope'),
   '1745 Leyden jar':used('jar'),
   '1783 Montgolfier balloon flights':used('balloon'),
   "1804 Jacquard's punched-card loom":used('jacquard'),

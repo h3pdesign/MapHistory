@@ -1,5 +1,5 @@
 import {landKit} from '../land/kit.js'
-const science=async(name,look)=>({build:(await import('../labs/instrumentModels.js'))[name],look})
+const science=async(name,look)=>{const [models,uses]=await Promise.all([import('../labs/instrumentModels.js'),import('./lenses.js')]);return {build:models[name],use:uses[name],look}}
 // The models made for the museum of inventions (src/exhibits.js), each in a file of its own that is loaded when it is shown.
 const files={
   press:()=>import('./press.js'),jenny:()=>import('./jenny.js'),pile:()=>import('./pile.js'),morse:()=>import('./morse.js'),
@@ -59,7 +59,7 @@ export const looks={
 const felt='#24443a'
 export async function buildInvention(id){
   const {draw,build,motion,look,finish,use}=await files[id](),k=landKit()
-  if(build)return {...build(),felt,look}
+  if(build)return {...build(),felt,look,use,pose(){},state:{}}
   // Everything that moves follows the seconds run.
   k.cycle({state:t=>t})
   // What a use of the model has changed, see use.js
