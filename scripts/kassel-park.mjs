@@ -1,0 +1,44 @@
+// Gives the castles of a landscape in 3D to the city in 3D in which they lie: node scripts/city-park.mjs kassel
+//
+// Draws them as src/castles does, keeps the largest triangles and writes public/plans/<city>-park.dem for src/kasselPark.js:
+// the length of a JSON text (4 bytes) and the text, filled up with spaces to a multiple of 4; then for each of its parts the corners, whole
+// numbers of 5 centimetres from the spot of the castle, the triangles as numbers of their corners, and for each triangle the number of its colour.
+import {readFileSync,writeFileSync} from 'node:fs'
+import {members} from '../src/castles/region.js'
+import {raise} from '../src/castles/raise.js'
+
+// City: landscape, castles with how many triangles stay, and land around a castle that the city draws too coarsely: [castle, x0, z0, x1, z1, step, inside]
+const CITIES={kassel:{region:'bergpark',most:{herkules:30000,wilhelmshoehe:24000,bergpark:24000}}}
+const root=new URL('../',import.meta.url),dem=name=>{const b=readFileSync(new URL(`public/castles/${name}.dem`,root));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
+for(const city of process.argv.slice(2)){
+  const {region,most}=CITIES[city],items=[],parts=[],bodies=[],colours=[]
+  for(const castle of members[region]){
+    const {sheets}=raise(castle,dem(castle.id),{forest:true}),all=[]
+    for(const s of sheets){
+      if(s.part!=='solid'&&s.part!=='water')continue
+      const owner=new Array(s.n/3)
+      for(const [a,b,item] of [...s.marks].sort((p,q)=>q[1]-q[0]-p[1]+p[0]))for(let i=a;i<b;i++)owner[i]=item
+      for(let i=0;i<s.n;i+=3){
+        const p=[0,1,2].map(j=>[0,1,2].map(c=>Math.round(s.at[(i+j)*3+c]*20))),[a,b,c]=p,u=b.map((v,k)=>v-a[k]),w=c.map((v,k)=>v-a[k])
+        const size=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])/800;if(!size)continue
+        // Thin parts such as railings and columns count more than their size.
+        all.push({size,p,item:owner[i/3],span:s.span,ink:[0,1,2].map(c=>s.colour[i*4+c]>>3)})
+      }
+    }
+    all.sort((a,b)=>b.size-a.size);const kept=all.slice(0,most[castle.id])
+    console.log(castle.id,all.length,'triangles, kept',kept.length,'down to',kept.at(-1).size.toFixed(3),'m²')
+    const groups=new Map();for(const t of kept){const key=(t.item?.name[0]||'')+t.span;groups.has(key)||groups.set(key,[]);groups.get(key).push(t)}
+    for(const list of groups.values()){
+      const corners=[],number=new Map(),index=[],ink=[]
+      for(const t of list){for(const c of t.p){const k=c.join();if(!number.has(k)){number.set(k,corners.length/3);corners.push(...c)}index.push(number.get(k))}const key=t.ink.join();let n=colours.indexOf(key);if(n<0)n=colours.push(key)-1;ink.push(n)}
+      if(corners.length/3>65535||colours.length>255||corners.some(v=>Math.abs(v)>32767))throw Error(`${castle.id}: ${corners.length/3} corners, ${colours.length} colours`)
+      const {item,span}=list[0];let n=item?items.findIndex(i=>i.name[0]===item.name[0]):-1;if(item&&n<0)n=items.push({name:item.name,text:item.text})-1
+      parts.push([castle.id,n,...span,corners.length/3,list.length]);bodies.push(Buffer.from(Int16Array.from(corners).buffer),Buffer.from(Uint16Array.from(index).buffer),Buffer.from(Uint8Array.from(ink)))
+      const used=corners.length*2+index.length*2+ink.length;if(used%2)bodies.push(Buffer.alloc(1))
+    }
+  }
+  const spots=Object.fromEntries(members[region].map(c=>[c.id,[...c.spot,c.zero]]))
+  let text=JSON.stringify({spots,items,colours:colours.map(c=>c.split(',').map(Number)),parts});while(Buffer.byteLength(text)%4)text+=' '
+  const head=Buffer.alloc(4);head.writeUInt32LE(Buffer.byteLength(text));const out=Buffer.concat([head,Buffer.from(text),...bodies])
+  writeFileSync(new URL(`public/plans/${city}-park.dem`,root),out);console.log(parts.length,'parts,',colours.length,'colours,',out.length,'bytes')
+}

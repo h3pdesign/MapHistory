@@ -167,7 +167,7 @@ function neighbours(k,{block,loose,arch,balustrade}){
   })
 }
 export const castle=surveyed({
-  id:'wilhelmshoehe',region:'bergpark',name:['Wilhelmshöhe Palace, Kassel','Schloss Wilhelmshöhe, Kassel'],place:['Bergpark Wilhelmshöhe, Germany','Bergpark Wilhelmshöhe, Deutschland'],spot:[9.41606,51.31497],zero:286,survey:235,park:110,office:'he',more,
+  id:'wilhelmshoehe',city:['#kassel-3d?year=1930&at=9.4160,51.3150',['In old Kassel, in 3D','Im alten Kassel, in 3D']],region:'bergpark',name:['Wilhelmshöhe Palace, Kassel','Schloss Wilhelmshöhe, Kassel'],place:['Bergpark Wilhelmshöhe, Germany','Bergpark Wilhelmshöhe, Deutschland'],spot:[9.41606,51.31497],zero:286,survey:235,park:110,office:'he',more,
   look:{wall:['#cdb596'],trim:'#b99d7b',eaves:.25,windows:{kind:'rect',wide:1.1,high:1.9,every:3.2,story:3.8},// The palace and, by narrow bridges to them, the houses that `neighbours` draws.
     without:[[41,-100],[6,-125],[6,-175],[-24,-175],[-50,-215],[-145,-215],[-145,-186],[-58,-186],[-24,-170],[-24,-125],[-28,-107],[-60,-108],[-64,-62],[-166,-66],[-166,-42],[-66,-44],[-75,96],[26,104]]},
   clear:(x,z)=>{const e=x*C+z*S-17.3,s=-x*S+z*C-1.75;return e>-62&&e<46&&Math.abs(s)<46||e>-70&&e<16&&Math.abs(s)>45&&Math.abs(s+0)<90&&Math.abs(Math.abs(s)-69.6-(-37.1-e)*.344)<13},

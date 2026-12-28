@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon kassel
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js and src/lisbon3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js and src/kassel3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -21,6 +21,10 @@ Elbe with its meadows as in Paris (dresden-wide_water.parquet: the box 13.35,50.
 
 Lisbon rises from the mouth of the Tagus, which lies here at the level of the sea (lisbon_water.parquet, the extract of its plan).
 The ground is that of today with the harbour; the view lowers it again where the river still ran, see `form` in src/lisbon3d.js.
+
+Kassel climbs from the Fulda to the Hercules, 400 metres higher and 8 kilometres away. Its ground is the terrain model of the survey of
+Hesse without houses and trees (DGM1, https://gds.hessen.de, free to use), read by scripts/castle_survey.py; the country around it
+Copernicus GLO-30, brought to the height of the other at the edge. The river: kassel-wide_water.parquet, the box 9.02,51.10,9.89,51.52.
 """
 import json
 import math
@@ -366,5 +370,80 @@ def lisbon():
         print(name, round(float(heights[round((L_NORTH - y) / (L_NORTH - L_SOUTH) * (L_NY - 1)), round((x - L_WEST) / (L_EAST - L_WEST) * (L_NX - 1))]), 1))
 
 
+# Kassel. The box and the grids are those of `ground` in src/kassel3d.js. The Fulda has its level above the weir of the city.
+K_WEST, K_SOUTH, K_EAST, K_NORTH = 9.385, 51.290, 9.527, 51.335
+K_NX, K_NY = 618, 314
+K_CELLS, K_REACH, K_RIVER = 48, 130, 136.3
+
+
+def kassel():
+    import pyarrow.parquet as pq
+    from pyproj import Transformer
+    from castle_survey import OFFICES
+    metre = 111195
+    wide = metre * math.cos(math.radians((K_SOUTH + K_NORTH) / 2))
+    n = K_CELLS + 2 * K_REACH + 1
+    dx, dy = (K_EAST - K_WEST) / K_CELLS, (K_NORTH - K_SOUTH) / K_CELLS
+    west, east, south, north = K_WEST - K_REACH * dx, K_EAST + K_REACH * dx, K_SOUTH - K_REACH * dy, K_NORTH + K_REACH * dy
+    with rasterio.open('/vsicurl/' + TILE.format(51, 9)) as data:
+        window = from_bounds(max(west - .01, 9), south - .01, east + .01, north + .01, data.transform).round_offsets().round_lengths()
+        surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+    disc = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4.5
+    low = ndimage.percentile_filter(surface, 15, footprint=disc)
+    rough = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 2)
+
+    def sample(nx, ny, box):
+        lon, lat = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+        return lon, lat, ndimage.map_coordinates(rough, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+
+    # The fine ground: means of 8 metres of the terrain model, laid on the grid.
+    lon, lat, guess = sample(K_NX, K_NY, (K_WEST, K_SOUTH, K_EAST, K_NORTH))
+    x, y = Transformer.from_crs(4326, 25832, always_xy=True).transform(lon, lat)
+    x0, y0 = math.floor(x.min() / 1000), math.floor(y.min() / 1000)
+    x1, y1 = math.floor(x.max() / 1000) + 1, math.floor(y.max() / 1000) + 1
+    fine, files = np.full(((y1 - y0) * 125, (x1 - x0) * 125), np.nan), set()
+    for e in range(x0, x1):
+        for m in range(y0, y1):
+            files |= set(OFFICES['he'][2](e * 1000 + 500, m * 1000 + 500))
+    for file in files:
+        with rasterio.open(file) as data:
+            tile, box = data.read(1, masked=True).astype(float).filled(np.nan), data.bounds
+        i, j = round((box.left - x0 * 1000) / 8), round((y1 * 1000 - box.top) / 8)
+        if 0 <= i < fine.shape[1] and 0 <= j < fine.shape[0]:
+            fine[j:j + 125, i:i + 125] = np.nanmean(tile.reshape(125, 8, 125, 8), (1, 3))
+    hole = np.isnan(fine)
+    fine = fine[tuple(ndimage.distance_transform_edt(hole, return_distances=False, return_indices=True))]
+    at = [(y1 * 1000 - y) / 8 - .5, (x - x0 * 1000) / 8 - .5]
+    heights = ndimage.map_coordinates(ndimage.gaussian_filter(fine, .8), at, order=1, mode='nearest')
+    heights = np.where(ndimage.map_coordinates(hole.astype(float), at, order=1, mode='nearest') > .5, guess, heights)
+
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'kassel-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] == 'river']
+    fulda = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(fulda, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.buffer(-12).buffer(12).intersection(flat).simplify(4)) if p.geom_type == 'Polygon' and p.area > 20000])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 10, K_RIVER, np.maximum(heights, K_RIVER + 1.2 + np.minimum(far, 100) * .02))
+
+    # The country takes the height of the fine ground at its edge, as far as some kilometres away.
+    lon, lat, country = sample(n, n, (west, south, east, north))
+    a, b = np.clip((lon - K_WEST) / (K_EAST - K_WEST), 0, 1), np.clip((K_NORTH - lat) / (K_NORTH - K_SOUTH), 0, 1)
+    gap = ndimage.gaussian_filter(heights - guess, 6)
+    off = ndimage.map_coordinates(gap, [b * (K_NY - 1), a * (K_NX - 1)], order=1)
+    beside = np.hypot(np.maximum(0, np.maximum(K_WEST - lon, lon - K_EAST)) * wide, np.maximum(0, np.maximum(K_SOUTH - lat, lat - K_NORTH)) * metre)
+    country = country + off * np.exp(-beside / 1500)
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    country = np.where(away < dx * wide, K_RIVER, np.maximum(country, K_RIVER + 1))
+    (root / 'public/plans/kassel.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (K_WEST + K_EAST) / 2 * wide, (K_SOUTH + K_NORTH) / 2 * metre
+    hole = shapely.box(K_WEST * wide, K_SOUTH * metre, K_EAST * wide, K_NORTH * metre)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/kassel-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Kassel', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, u, v in [('Hercules', 9.3930, 51.3163), ('Palace', 9.4163, 51.3150), ('Friedrichsplatz', 9.4964, 51.3135), ('Martinskirche', 9.5013, 51.3172), ('Karlswiese', 9.4989, 51.3088)]:
+        print(name, round(float(heights[round((K_NORTH - v) / (K_NORTH - K_SOUTH) * (K_NY - 1)), round((u - K_WEST) / (K_EAST - K_WEST) * (K_NX - 1))]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'kassel': kassel}[city]()
