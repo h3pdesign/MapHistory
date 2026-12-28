@@ -45,7 +45,7 @@ export function inValley(text,{river,above,vines=650,castles=[],ink='#546a62',ol
       const at=[[i,j+1],[i+1,j+1],[i+1,j],[i,j]],other=old&&at.some(q=>tree(...q).on!==tree(...q,1).on)
       for(const then of other?[0,1]:[0]){const p=at.map(q=>tree(...q,then));if(p.some(q=>q.on))leaf[Math.floor(chance(i,j)*4)][other?then+1:0].push([p.map(q=>q.at),at.map(q=>slope(...q,then))])}
     }
-    leaf.forEach((times,i)=>times.forEach((all,t)=>k.using({ink:GREENS[i],kind:LEAVES,loose:true,...t&&{span:t===1?[old.until+1,1e4]:[-1e4,old.until]}},()=>{for(const [p,m] of all)k.quad(...p,null,m)})))
+    leaf.forEach((times,i)=>times.forEach((all,t)=>all.length&&k.using({ink:GREENS[i],kind:LEAVES,loose:true,...t&&{span:t===1?[old.until+1,1e4]:[-1e4,old.until]}},()=>{for(const [p,m] of all)k.quad(...p,null,m)})))
     // Vineyards: rows that run up the slope.
     k.using({ink:'#6d843f',kind:LEAVES,loose:true},()=>{for(const area of data.vines){
       const [w,e,s,t]=bounds(area[0]),m=[(w+e)/2,(s+t)/2];if(Math.hypot(...m)>vines)continue
