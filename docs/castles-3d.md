@@ -122,6 +122,8 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - `werra` joins Hanstein and Ludwigstein, 2.9 km apart, with heights every 15 m. There is no entry for the whole: places are measured from the first castle of the list. For a further pair, add a line to `REGIONS` with the function that reads its state's tiles.
 - Apple TV shows these castles one by one, without this landscape.
 
+The Bergpark Wilhelmshöhe in Kassel is the second such landscape, with three entries: `bergpark`, `herkules` and `wilhelmshoehe`. `src/castles/bergparkPark.js` draws the Aqueduct, the Devil's Bridge, the Great Fountain, the Löwenburg and the temples; Ballhaus, greenhouse and Hall of Socrates stand so close to the palace that `wilhelmshoehe.js` draws them. Its land comes from Hesse's survey: `office` in REGIONS names the state as in `scripts/castle_survey.py`, without it the script reads Brandenburg. A further landscape needs its own line in REGIONS, `members` and `inRegion`.
+
 Charlottenburg is one palace with its whole park. It bears the name of its region itself, so it shows at once and the park joins it from the worker.
 
 - `members.charlottenburg` in region.js holds the palace and `charlottenburgPark.js`, a second member with the same id and `garden`: Belvedere, Mausoleum, High Bridge, statues and hedge rooms stand on the region's land and answer to a tap with their own text. `marks` are their names in the picture.

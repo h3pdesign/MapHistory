@@ -58,6 +58,25 @@ private let tones=["#ec4647","#257de0","#f2a600","#6a4ce2","#00b894","#f47230","
 private func outcome(_ kind:String)->Color {kind=="won" ? tones[4]:kind=="lost" ? tones[0]:kind=="open" ? tones[6]:.clear2}
 private extension Color {static let clear2=Color(hex:"#0b5c49")}
 
+/// The coloured figures at the top of a page.
+struct FigureTiles: View {
+    let tiles:[RulerPage.Tile]
+    let tr:Lang
+    var body: some View {
+        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:16,alignment:.top),count:3),spacing:16) {
+            ForEach(tiles.indices,id:\.self) { i in
+                let t=tiles[i]
+                VStack(alignment:.leading,spacing:3) {
+                    HStack(alignment:.top) {Text(tr(t.value)).font(.system(size:30,weight:.semibold)).lineLimit(2).minimumScaleFactor(0.7);Spacer();Image(systemName:t.sign).foregroundStyle(tones[t.tone])}
+                    Text(tr(t.label)).font(.system(size:20))
+                    if let n=t.note {Text(tr(n)).font(.system(size:18)).foregroundStyle(Color.quiet)}
+                }.frame(maxWidth:.infinity,minHeight:104,alignment:.topLeading).padding(16).background(tones[t.tone].opacity(0.13),in:RoundedRectangle(cornerRadius:14))
+                .accessibilityElement(children:.combine)
+            }
+        }.focusable().focusEffectDisabled()
+    }
+}
+
 /// The board below the dates of a person.
 struct RulerBoard: View {
     let file:String
@@ -72,7 +91,7 @@ struct RulerBoard: View {
     var body: some View {
         VStack(alignment:.leading,spacing:26) {
             if let rulers,let page,let list=page.consul==true ? rulers.consuls:rulers.rulers {
-                tiles(page)
+                FigureTiles(tiles:page.tiles,tr:tr).accessibilityIdentifier("rulerTiles")
                 if let r=page.rating {
                     Reading {
                         Label(tr(r.plus)+".",systemImage:"hand.thumbsup.fill").labelStyle(Signed(tone:tones[4]))
@@ -111,20 +130,6 @@ struct RulerBoard: View {
     private func title(_ text:String)->some View {Text(text).font(.story(32)).padding(.leading,16).padding(.top,14).accessibilityAddTraits(.isHeader)}
     private func note(_ text:String)->some View {Text(text).font(.system(size:19)).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true).padding(.leading,16)}
     private func name(_ key:String)->String {book.people[key].map { tr($0.name) } ?? key}
-
-    private func tiles(_ page:RulerPage)->some View {
-        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:16,alignment:.top),count:3),spacing:16) {
-            ForEach(page.tiles.indices,id:\.self) { i in
-                let t=page.tiles[i]
-                VStack(alignment:.leading,spacing:3) {
-                    HStack(alignment:.top) {Text(tr(t.value)).font(.system(size:30,weight:.semibold)).lineLimit(2).minimumScaleFactor(0.7);Spacer();Image(systemName:t.sign).foregroundStyle(tones[t.tone])}
-                    Text(tr(t.label)).font(.system(size:20))
-                    if let n=t.note {Text(tr(n)).font(.system(size:18)).foregroundStyle(Color.quiet)}
-                }.frame(maxWidth:.infinity,minHeight:104,alignment:.topLeading).padding(16).background(tones[t.tone].opacity(0.13),in:RoundedRectangle(cornerRadius:14))
-                .accessibilityElement(children:.combine)
-            }
-        }.focusable().focusEffectDisabled().accessibilityIdentifier("rulerTiles")
-    }
 
     // How capable ---------------------------------------------------------------------
     private func ability(_ r:RulerPage.Rating,_ list:RulerBook.List,_ rulers:RulerBook)->some View {

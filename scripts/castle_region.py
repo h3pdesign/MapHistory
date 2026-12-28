@@ -11,7 +11,7 @@ Then the heights in decimetres above the sea, row by row, each as the difference
 Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them. The castle that bears the name of
 the region may be such a palace too (`survey` in its file).
 
-Sources: terrain and surface model of the surveying office of Brandenburg, Berlin or Hesse (scripts/castle_survey.py; in Berlin also its map of the height of the vegetation; east of Hesse scripts/castle_shade.py), ways, waters, woods and houses from
+Sources: terrain and surface model of the surveying office of the state (scripts/castle_survey.py; Brandenburg unless `office` names another; in Berlin also its map of the height of the vegetation, east of Hesse scripts/castle_shade.py), ways, waters, woods and houses from
 Overture Maps and OpenStreetMap, ODbL, as <region>_<segment, water, land, building>.parquet in the folder CASTLE_AROUND.
 Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
@@ -50,8 +50,11 @@ REGIONS = {'potsdam': dict(zone=25833, frame=(13.004, 52.3895, 13.104, 52.4245),
            'charlottenburg': dict(zone=25833, office='be', step=5, frame=(13.2845, 52.5165, 13.3085, 52.5325), parks=['Schlosspark Charlottenburg'], castles=['charlottenburg'],
                                   # Belvedere, Mausoleum, and the New Pavilion, which the palace draws.
                                   drawn=[(-23, -662, 16), (-265, -290, 22), (222, 28, 18)], open=None, avenues={}),
+           'bergpark': dict(zone=25832, office='he', frame=(9.3865, 51.3055, 9.4375, 51.3255), parks=['Bergpark Wilhelmshöhe'], castles=['bergpark', 'herkules', 'wilhelmshoehe'],
+                            drawn=[(272, -193, 26), (296, -81, 8), (20, -55, 26), (471, -63, 9), (186, -299, 9), (125, 127, 8), (291, 26, 8), (824, 371, 9), (262, 398, 48)],
+                            open='', avenues={'Wilhelmshöher Allee': 240}),
            # Two castles across a valley, without a park; `tall`: the usual height of a house that the survey does not show.
-           'werra': dict(zone=25832, office='he', step=15, frame=(9.8890, 51.3090, 9.9550, 51.3475), castles=['hanstein', 'ludwigstein'], tall=7)}
+           'werra': dict(zone=25832, office='th', step=15, frame=(9.8890, 51.3090, 9.9550, 51.3475), castles=['hanstein', 'ludwigstein'], tall=7)}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
@@ -90,18 +93,18 @@ def main(name):
             except Exception as problem:
                 print('no tile', start, a, b, problem)
 
-    def werra(start):
-        """Hesse, and east of it the land after its shade."""
-        kind, folder_, end = {'dgm': ('ground', 'Digitales Geländemodell (DGM1)', '-DGM1'), 'bdom': ('surface', 'Digitales Oberflächenmodell (DOM1)', '-DOM1')}[start]
-        yield from survey.drawn_land(kind)
+    def other(start):
         for a, b in tiles:
-            yield from survey.hesse('3D-Daten/' + folder_, end, a * 1000 + 500, b * 1000 + 500, 1)
+            try:
+                yield from survey.OFFICES[office][2 if start == 'dgm' else 3](a * 1000 + 500, b * 1000 + 500)
+            except Exception as problem:
+                print('no tile', start, a, b, problem)
 
     def picture(folder_, start, step, how):
         """The heights of a model on squares of `step` metres."""
         shape = (round((y1 - y0) / step) + 1, round((x1 - x0) / step) + 1)
         out = np.full(shape, np.nan, 'float32')
-        for file in berlin(start) if office == 'be' else werra(start) if office == 'he' else brandenburg(folder_, start):
+        for file in berlin(start) if office == 'be' else brandenburg(folder_, start) if office == 'bb' else other(start):
             part = np.full(shape, np.nan, 'float32')
             with rasterio.open(file) as data:
                 reproject(rasterio.band(data, 1), part, src_crs=region['zone'], dst_transform=from_origin(x0 - step / 2, y1 + step / 2, step, step), dst_crs=here, dst_nodata=np.nan, resampling=how)

@@ -324,21 +324,22 @@ float arch(float2 p,float half_,float spring){return p.y<spring?abs(p.x)-half_:l
           float3 glass=mix(float3(.035,.045,.085),float3(.085,.04,.05),step(.5,fract(floor(atan2(v.y,v.x)/6.28319*n)*.5)))*(.7+.7*chance(floor(v*18.)));
           float near_=clamp(1.7-30.*wide.x,0.,1.);
           paint=mix(paint*mix(1.,.6,step(r,.9)),mix(paint*(1.+.08*step(.92,r)),glass,open_),near_);
-        }else if(kind==28||kind==29){
+        }else if(kind==28||kind==29||kind==32){
           // 28: plaster, windows with small panes, shops of wood. 29: dressed stone, arches at street level, windows in frames.
-          bool cut_=kind==29;
+          // 32: plaster with frames of pale stone, a stone storey with arches at the street, for Lisbon.
+          bool plain_=kind==32,cut_=kind==29||plain_;
           float luck=chance(cell),own=chance(float2(floor(p.x/7.),3.)),level_=cell.y,shop=step(level_,.5)*up,high=min(.84,cut_?.86:.8)-.025*min(level_,6.);
           float half_=cut_?.2:.19,low=cut_?.13:.2;
-          float3 pale=cut_?paint*1.1:float3(.74,.68,.55),wall_=paint*(cut_?1.:.94+.1*grain(p*float2(1.7,2.3)));
+          float3 pale=plain_?float3(.74,.70,.60):cut_?paint*1.1:float3(.74,.68,.55),wall_=paint*(cut_?1.:.94+.1*grain(p*float2(1.7,2.3)));if(plain_)wall_=mix(wall_,pale*.93,shop);
           // Joints between the stones.
-          if(cut_){float2 s=float2(p.x*3.4,p.y*7.);s.x+=.5*step(.5,fract(floor(s.y)*.5));float close_=clamp(1.5-3.*max(wide.x*3.4,wide.y*7.),0.,1.);wall_*=(1.-.13*close_*max(step(.93,fract(s.x)),step(.9,fract(s.y))))*(.95+.09*chance(floor(s))*close_);}
+          if(cut_&&!(plain_&&shop<.5)){float2 s=float2(p.x*3.4,p.y*7.);s.x+=.5*step(.5,fract(floor(s.y)*.5));float close_=clamp(1.5-3.*max(wide.x*3.4,wide.y*7.),0.,1.);wall_*=(1.-.13*close_*max(step(.93,fract(s.x)),step(.9,fract(s.y))))*(.95+.09*chance(floor(s))*close_);}
           // The head of a window is a flat arch in stone and straight in plaster.
           float bow=cut_?.045*(1.-c.x*c.x/(half_*half_)):0.,frame_=WITHIN(c.x,half_+.045)*BAND(c.y,low-.035,high+bow+.05),hole=WITHIN(c.x,half_)*BAND(c.y,low,high+bow);
           float2 s=c+lean*.2;
           float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
           float bar=max(step(abs(s.x),.017),max(step(.86,fract((s.x+half_)/half_*2.)),step(.86,fract((s.y-low)/(high-low)*5.))));
           float3 glass=mix(float3(.055,.062,.066),mix(float3(.03,.038,.045),float3(.15,.19,.21),step(.62,chance(floor(float2(s.x/half_*2.,s.y*7.))+cell*9.))*.6),pane);
-          float3 near_=mix(wall_,pale,frame_*(cut_?.75:.5));
+          float3 near_=mix(wall_,pale,frame_*(plain_?.95:cut_?.75:.5));
           near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.78:.42),mix(glass,float3(.42,.39,.33),mix(.16,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high+bow)),hole);
           near_=mix(near_,near_*.5,hole*BAND(c.y,high+bow-.05,high+bow+.02));
           // A rail of iron or wood before the window.

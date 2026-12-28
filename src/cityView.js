@@ -10,7 +10,7 @@ import {demCredit} from './export.js'
 import {still} from './flow.js'
 import {haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
 import {fieldsOf,readTown} from './cityTown.js'
-import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,random,rider,wall} from './cityModel.js'
+import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,WATER,random,rider,wall} from './cityModel.js'
 import {sureMark} from './certainty.js'
 import {fronts} from './parisHouses.js'
 import './cityView.css'
@@ -469,7 +469,7 @@ function geometry(mesh,keep){
 }
 
 /** The models, sights and years of a city. */
-export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./paris3d.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js')})[id]())[id+'3d']
+export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./paris3d.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js'),lisbon:()=>import('./lisbon3d.js')})[id]())[id+'3d']
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
@@ -649,18 +649,26 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     }
     if(city.groves?.test(item.name[0]))item.kind='o'
   }
-  const river=items.find(i=>i.kind==='h'&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
+  // A river whose bank was moved has an outline for each time. That of today cuts the streets.
+  const rivers=items.filter(i=>i.kind==='h'&&i.name[0]===(city.water??'Tiber')&&i.parts.length)
+  let river=rivers.find(i=>i.row[3]===null)||rivers[0]
   // The river can have no name in the plan. Then the city gives it, with its place.
-  if(river&&city.waterName)Object.assign(river,{name:city.waterName,spot:place(...city.waterAt)})
+  if(city.waterName)for(const item of rivers)Object.assign(item,{name:city.waterName,spot:place(...city.waterAt)})
   // Streets of today that cross the river where no bridge stood in these years.
-  if(city.timed&&river){
-    const wet=([x,z])=>river.parts.some(p=>inside(p.ring,x,z)),named=new RegExp(city.bridges)
-    for(const item of items)if(item.kind==='r'&&!named.test(item.name[0]))item.ways=item.ways.flatMap(way=>{
-      const parts=[[way[0]]]
-      way.slice(1).forEach((b,i)=>{const a=way[i];if([.25,.5,.75].some(t=>wet([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])])))parts.push([b]);else parts.at(-1).push(b)})
+  const streets_=city.timed?items.filter(i=>i.kind==='r'&&!new RegExp(city.bridges).test(i.name[0])).map(i=>[i,i.ways]):[]
+  const cut=()=>{
+    if(!river)return
+    const wet=([x,z])=>river.parts.some(p=>inside(p.ring,x,z))
+    for(const [item,ways] of streets_)item.ways=ways.flatMap(way=>{
+      const parts=[wet(way[0])?[]:[way[0]]]
+      way.slice(1).forEach((b,i)=>{
+        const a=way[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/20)
+        for(let k=1;k<=n;k++){const p=[a[0]+k/n*(b[0]-a[0]),a[1]+k/n*(b[1]-a[1])];if(wet(p)){if(parts.at(-1).length)parts.push([])}else if(k===n||!parts.at(-1).length||wet([p[0]+(b[0]-a[0])/n,p[1]+(b[1]-a[1])/n]))parts.at(-1).push(p)}
+      })
       return parts.filter(p=>p.length>1)
     })
   }
+  cut()
   const phone=Math.min(innerWidth,innerHeight)<700
 
   const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),canvas=renderer.domElement
@@ -740,7 +748,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
   // The river beyond the fine ground.
   if(town?.river){
     const water=new Mesh()
-    for(const rings of town.river)lid(water,{ring:rings[0],holes:rings.slice(1)},city.river+1.2,'river')
+    for(const rings of town.river)lid(water,{ring:rings[0],holes:rings.slice(1)},city.river+1.2,'river',1,WATER)
     world.add(new T.Mesh(geometry(water),plaster))
   }
   // Where the gardens around the houses lie, at one point in 20 metres.
@@ -821,6 +829,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
     for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
     if(city.timed&&river){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)}
+
     if(near){
       const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
       for(const item of roads)line_(item.ways,'#80755f',wide(item.rank)*.7+.5)
@@ -907,7 +916,9 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     for(const item of now)item.bridge=item.kind==='r'&&crossing.test(item.name[0])
     const grounds=now.filter(i=>i.kind==='g'),town_=town?null:(grounds.filter(g=>g.parts[0]&&inside(g.parts[0].ring,...heart)).at(-1)||grounds.at(-1))?.parts[0]?.ring
     land.reset()
-    if(city.form)land.form(city.form,{place,year:y0})
+    const now_=rivers.find(i=>stands(i.row,y0))||river
+    if(now_!==river){river=now_;cut()}
+    if(city.form)land.form(city.form,{place,year:y0,river})
     // Large sites are levelled first, so that a temple stands on the terrace of its court.
     for(const item of now)if(item.more.stages)item.model.height=(item.more.stages.find(([until])=>y0<until)||[0,item.more.full??=item.model.height])[1]
     const built=now.filter(i=>i.parts.length&&!'ghoij'.includes(i.kind)&&i.model.kind!=='none')
@@ -1010,7 +1021,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
       plant(x,z,h)
     }
     // People on streets and squares and before the houses. They only show how large everything is.
-    const luck=random(29),walk=(x,z)=>{if(luck()<.8)people.push([x,z,luck(),floor(x,z)])}
+    const luck=random(29),moved=rivers.length>1&&river,walk=(x,z)=>{if(luck()<.8&&!(moved&&moved.parts.some(p=>inside(p.ring,x,z))))people.push([x,z,luck(),floor(x,z)])}
     people=[];manner=style
     for(const item of now){
       if(item.kind==='r')for(const way of item.bridge?[]:item.ways)for(const [x,z,ux,uz] of along(way,11)){const b=(luck()-.5)*wide(item.rank)*1.1,a=luck()*9;walk(x+a*ux-b*uz,z+a*uz+b*ux)}
