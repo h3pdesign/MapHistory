@@ -12,10 +12,10 @@ const clip=(r,at,side,e=1)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[e]-
 /**
  * data: the buildings of a survey; skip: a test for those left out. styles: [[x, z, {wall: a name of TONES or a colour, timber: true, false or a
  * colour, floors, roof, slate, open: [x, z] the direction of a front that is drawn elsewhere (walls under 1.4 m go with it, unless `whole`),
- * kind: walls of that stone without windows, gothic: {w, h, y} the pointed window in each of them}]] for houses known from photographs, by a place inside. timbered(x, z): the share of half-timbering among the others. plain(x, z): where houses without a style get only
- * painted windows and their measured roof, for a large town.
+ * kind: walls of that stone without windows, cap: the height above which nothing of it is drawn, for the top of a tower by hand, gothic: {w, h, y} the pointed window in each of them}]] for houses known from photographs, by a place inside. timbered(x, z): the share of half-timbering among the others. plain(x, z): where houses without a style get only
+ * painted windows and their measured roof, for a large town. roofs, walls: colours to choose from instead of these here.
  */
-export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,plain=()=>false}={}){
+export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,plain=()=>false,roofs=ROOFS,walls=PLASTERS}={}){
   const loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw),CELL=12,cells=new Map,key=(x,z)=>Math.floor(x/CELL)*4096+Math.floor(z/CELL)
   const all=data.filter(b=>!skip(b)).map((b,n)=>{
     const xs=b.points.map(p=>p[0]),zs=b.points.map(p=>p[2]),tops=b.faces.filter(f=>f[0]===0).map(([,rings])=>({rings,n:newell(rings[0])})).filter(f=>Math.abs(f.n[1])>.02)
@@ -33,10 +33,10 @@ export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,plain=(
   function house(self){
     const {b,n,tops,size,own,eaves,flat}=self
     const pick=(list,i)=>list[Math.floor(chance(n*3+i)*list.length)],[mx,mz]=b.foot[0]?.[0]||[0,0],big=size>420,shed=eaves-b.base<3.4
-    const bare=self.own===NONE&&plain(mx,mz),timber=!bare&&(own.timber??(!flat&&!big&&chance(n*7+1)<timbered(mx,mz))),beam=typeof timber==='string'?timber:pick(BEAMS,2),wall=TONES[own.wall]||own.wall||(flat&&big?pick(['#cfccc4','#bdb9b0','#d8d4c9'],1):timber?pick(PLASTERS.slice(0,4),1):pick(PLASTERS,1))
+    const bare=self.own===NONE&&plain(mx,mz),timber=!bare&&(own.timber??(!flat&&!big&&chance(n*7+1)<timbered(mx,mz))),beam=typeof timber==='string'?timber:pick(BEAMS,2),wall=TONES[own.wall]||own.wall||(flat&&big?pick(['#cfccc4','#bdb9b0','#d8d4c9'],1):timber?pick(walls.slice(0,4),1):pick(walls,1))
     const floors=own.floors||Math.max(1,Math.round((eaves-b.base)/2.95)),story=(eaves-b.base)/floors
     for(const [kind,rings] of b.faces){
-      if(kind!==1&&kind!==3)continue
+      if(kind!==1&&kind!==3||own.cap!==undefined&&Math.min(...rings[0].map(p=>p[1]))>=own.cap)continue
       const m=newell(rings[0]),l=Math.hypot(m[0],m[2]);if(l<.5)continue
       const [nx,nz]=[m[0]/l,m[2]/l],ux=nz,uz=-nx,uv=rings[0].map(p=>[p[0]*ux+p[2]*uz,p[1]]),us=uv.map(p=>p[0]),a=Math.min(...us),e=Math.max(...us),long=e-a,d=nx*rings[0][0][0]+nz*rings[0][0][2]
       if(long<.25||own.open&&(nx*own.open[0]+nz*own.open[1]>.85||long<1.4&&!own.whole))continue
@@ -77,9 +77,9 @@ export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,plain=(
       })
     }
     // The roof, a little beyond the walls at its eaves.
-    const ink=own.roof||(flat?pick(['#6d6c69','#77756f','#5f6164'],4):pick(ROOFS,4)),kind=own.slate||flat?own.slate===undefined||own.slate===true?SLATE:own.slate:TILES
+    const ink=own.roof||(flat?pick(['#6d6c69','#77756f','#5f6164'],4):pick(roofs,4)),kind=own.slate||flat?own.slate===undefined||own.slate===true?SLATE:own.slate:TILES
     loose(ink,kind,()=>{for(const {rings,n:m} of tops){
-      const lean=Math.hypot(m[0],m[2]),level=lean<.12,ux=level?1:m[2]/lean,uz=level?0:-m[0]/lean,map=level?p=>[p[0],-p[2]]:p=>[p[0]*ux+p[2]*uz,p[1]/lean],r=rings[0],flat_=rings.map(q=>q.map(p=>new Vector2(...map(p)))),pts=rings.flat()
+      const lean=Math.hypot(m[0],m[2]),level=lean<.12,ux=level?1:m[2]/lean,uz=level?0:-m[0]/lean,map=level?p=>[p[0],-p[2]]:p=>[p[0]*ux+p[2]*uz,p[1]/lean],r=rings[0];if(own.cap!==undefined&&Math.min(...r.map(p=>p[1]))>=own.cap)continue;const flat_=rings.map(q=>q.map(p=>new Vector2(...map(p)))),pts=rings.flat()
       for(const t of ShapeUtils.triangulateShape(flat_[0],flat_.slice(1))){let [p,q,s]=t.map(i=>pts[i]);const [c,f,g]=[p,q,s].map(map);if((f[0]-c[0])*(g[1]-c[1])-(g[0]-c[0])*(f[1]-c[1])<0)[q,s]=[s,q];k.tri(p,q,s,[p,q,s].map(map))}
       if(level||lean>.95||bare)continue
       const base=Math.min(...r.map(p=>p[1])),o=.32,ox=m[0]/lean*o,oz=m[2]/lean*o,drop=o*lean/m[1]
