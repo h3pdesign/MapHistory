@@ -61,9 +61,19 @@ def calm(v,seed=0,wings=((-140,0),(135,0))):
     j=person(v,[M,1.13,.16],size=2.05,turn=18,lean=-4,chest=(10,-3,0),look=(55,-4,8),arms=((-60,8),(20,30),(104,8),(150,14)),legs=((-14,0),(-10,-4),(22,10),(2,0)),feet=[(-.3,0,1),(.7,0,.7)],female=True,dress='long',hair='knot',wings=wings,seed=seed)
     b=j['arms'][1][2];v.egg(b+[.03,.1,.02],[.07,.09,.07],None,.02)
 
-def snake(v,seed=0,wings=None,arm='rock'):
+def beasthead(v,h,kind):
+    """Two giants have the head of an animal: Leon the mane and muzzle of a lion, another the horns and neck of a bull."""
+    if kind=='lion':
+        for i in range(15):a=i*.42;v.egg(h+[.17*np.cos(a)-.03,.17*np.sin(a),-.02],[.085,.085,.07],None,.03,skin=curls(.05,.018,i))
+        v.egg(h+[.13,-.04,.09],[.1,.07,.08],None,.04);v.egg(h+[.2,-.02,.11],[.03,.025,.03],None,.02);v.cone(h+[.11,-.09,.15],h+[.2,-.085,.12],.018,.012,.012,carve=True)
+    if kind=='bull':
+        v.egg(h+[-.03,-.15,-.01],[.2,.17,.15],None,.06)
+        for e in (-1,1):v.chain(curve([h+[.02+e*.05,.12,.04],h+[.04+e*.19,.2,.06],h+[.05+e*.19,.36,.06]],10),np.linspace(.036,.009,11),.012);v.egg(h+[e*.17,.05,.02],[.075,.03,.03],None,.015)
+
+def snake(v,seed=0,wings=None,arm='rock',head=None):
     """A giant with snakes for legs who rears up and hurls a rock."""
     j=person(v,[M,.92,.18],size=2.1,turn=22,lean=12,chest=(30,15,0),look=(70,14,-14),arms=((-132,6),(-196,20),(78,10),(118,20)),snakes=tails(M,.92,-1),beard=True,hair='wild',cry=True,wings=wings,seed=seed)
+    if head:beasthead(v,j['head'],head)
     if arm=='rock':v.egg(j['arms'][0][2]+[.05,.1,.02],[.13,.1,.1],None,.03,skin=curls(.12,.02,seed))
     if arm=='club':a=j['arms'][0][2];v.chain([a,a+[-.2,.18,0],a+[-.34,.24,0]],[.026,.045,.06],.02,skin=curls(.08,.01,seed))
     if arm=='skin':b=j['arms'][1][2];v.chain([b+[-.2,-.1,.03],b+[-.02,0,.06],b+[.03,-.3,.05],b+[.0,-.5,.02]],[.08,.09,.1,.04],.03,skin=curls(.07,.02,seed))
@@ -72,9 +82,10 @@ def snakeback(v,seed=0,wings=((-120,0),(None,0))):
     j=person(v,[M,.9,.19],size=2.2,turn=172,lean=10,chest=(196,12,0),look=(238,10,-8),arms=((-98,6),(-120,10),(116,2),(186,6)),snakes=tails(M,.9,1,.9),beard=True,hair='wild',wings=wings,seed=seed)
     a=j['arms'][0][2];v.chain([a+[.2,.05,.05],a+[0,0,.08],a+[-.04,-.3,.06],a+[.02,-.56,.02]],[.08,.1,.1,.04],.03,skin=curls(.07,.02,seed))
     rod(v,j['arms'][1][2],j['arms'][1][2]+[-.18,.16,0],tip='sword')
-def kneel(v,seed=0,helmet=False,dress=None,snakes=False,wings=None,beard=False):
+def kneel(v,seed=0,helmet=False,dress=None,snakes=False,wings=None,beard=False,head=None):
     """Sinks to one knee, throws the head back and tries to fend off."""
     j=person(v,[M,.66,.2],size=2.08,turn=14,lean=17,chest=(2,20,-6),look=(38,24,-24),arms=((-76,12),(-6,18),(138,8),(196,18)),legs=((-62,10),(28,-4),(82,18),(-4,0)),feet=[(-1,-.25,.1),(1,0,.35)],snakes=tails(M,.68,1,1.1,.9) if snakes else None,beard=beard,hair='wild',cry=True,helmet=helmet,dress=dress,wings=wings,seed=seed)
+    if head:beasthead(v,j['head'],head)
     if helmet:shield(v,j['arms'][0][2]+[-.03,-.06,.07],.38,(-34,0,0),seed)
 def pulled(v,seed=0,wings=((-128,0),(118,0))):
     """Alkyoneus: torn up by the hair, the body one long diagonal, the snake at the breast."""
@@ -127,6 +138,12 @@ def seahorse(v,seed=0):
     horse(v,[M+.2,1.1,.14],1.3,1,pitch=26,legs=((72,0),(-10,0),(90,8),(10,0),(-80,-60),(0,0),(-80,-60),(0,0)),seed=seed)
     q=curve([(M-.2,.92,.14),(M-.5,.6,.15),(M-.9,.4,.12),(M-1.15,.7,.08),(M-.95,.95,.06)],30);v.chain(q,np.interp(np.linspace(0,1,len(q)),[0,.4,.8,1],[.24,.17,.08,.04]),.05,skin=scales(q,np.arange(len(q)),2.6));e=q[-1];[v.egg(e+way(a,0)*.12,[.045,.14,.016],frame(way(a,0)),.01) for a in(110,150,60)]
 
+def night(v,seed=0):
+    """Nyx, or a Fate: strides forward, a jar with a snake around it raised for the throw, the other hand at the rim of a shield."""
+    j=person(v,[M,1.13,.17],size=2.12,turn=28,lean=-9,chest=(10,-7,0),look=(66,-5,6),arms=((-96,6),(-124,24),(78,12),(86,16)),legs=((-34,-2),(-24,-4),(46,14),(4,0)),feet=[(-.4,0,1),(1,0,.4)],female=True,dress='long',hair='knot',cloak=billow(M-.12,1.72,size=.85,rise=.3),seed=seed)
+    a=j['arms'][0][2]+np.array([-.02,.09,.06]);v.egg(a,[.135,.15,.13],None,.01);v.cone(a+[.02,.13,0],a+[.03,.2,0],.05,.06,.015)
+    q=curve([a+[-.13,-.1,.08],a+[.02,-.05,.15],a+[.14,.0,.09],a+[.0,.06,.15],a+[-.13,.08,.08],a+[-.2,.0,.06]],26);v.chain(q,np.linspace(.026,.014,len(q)),.006,skin=scales(q,np.arange(len(q)),2.))
+
 # The quieter tale of Telephos on the walls of the court.
 def standing(v,seed=0,female=False,staff=False,beard=False):
     k=seed%4;a=(((-18,10),(30,20),(24,10),(60,26)),((-40,8),(-10,14),(62,14),(120,18)),((-14,6),(-6,8),(88,10),(70,14)),((-30,14),(60,34),(20,8),(8,10)))[k]
@@ -141,3 +158,76 @@ def throne(v,seed=0,female=False):
     person(v,[M-.16,.72,.14],size=1.95,turn=58,chest=(40,0,0),look=(72,0,0),arms=((-30,14),(60,26),(56,14),(96,12)),legs=((78,20),(6,4),(70,14),(-4,0)),feet=[(1,0,.4),(1,0,.3)],female=female,dress='long',beard=not female,hair='knot' if female else 'long',seed=seed)
 def altar(v,seed=0):
     v.box([M,.42,.09],[.32,.36,.1],None,.01);v.box([M,.8,.1],[.38,.04,.13],None,.01);v.box([M,.05,.1],[.38,.05,.13],None,.01)
+
+def hero(v,seed=0):
+    """Herakles leans on his club, the lion's skin below his arm."""
+    j=person(v,[M,1.1,.12],size=2.05,turn=24,lean=7,look=(62,8,6),arms=((-34,8),(14,24),(26,4),(4,10)),legs=((-4,0),(-2,0),(20,10),(-14,4)),beard=True,hair='wild',seed=seed)
+    b=j['arms'][1][2];v.chain([[M+.34,.05,.12],[M+.36,.6,.12],b+[.02,.0,.02]],[.03,.05,.075],.02,skin=curls(.09,.012,seed));v.chain([b+[.04,.05,.05],b+[.06,-.3,.06],b+[.0,-.62,.04]],[.09,.11,.05],.03,skin=curls(.07,.02,seed))
+def carpenter(v,seed=0,tool='adze'):
+    """Bends over his work."""
+    low=seed%2;j=person(v,[M,.98-.3*low,.14],size=1.95,turn=48,lean=-34+8*low,chest=(44,-44+10*low,0),look=(70,-30,0),arms=((30,16),(74,20),(44,4),(84,6)),legs=((-24,0),(-10,0),(34,10),(-6,0)) if not low else ((-50,0),(24,0),(74,14),(0,0)),feet=[(.6,0,.6),(.8,0,.4)],dress='short',beard=low==0,seed=seed)
+    b=j['arms'][1][2];rod(v,b+[-.12,-.1,.02],b+[.18,.14,.03],.013)
+    if tool=='adze':v.box(b+[.2,.1,.03],[.02,.1,.02],rot(0,20),.004)
+    if tool=='saw':v.box(b+[.14,-.12,.03],[.3,.035,.008],rot(0,-24),.003)
+def boat(v,seed=0):
+    """The chest-like boat for Auge and its curved lid."""
+    v.box([M,.42,.12],[.62,.16,.12],rot(0,5),.05,.01);v.box([M,.43,.2],[.5,.09,.06],rot(0,5),.03,.004,carve=True)
+    for x in (-.42,-.14,.14,.42):v.box([M+x,.42,.235],[.015,.15,.012],rot(0,5),.003,.006)
+    for x in (-.4,.4):v.box([M+x,.13,.12],[.045,.14,.1],None,.01)
+    v.egg([M+.05,.98,.05],[.62,.16,.08],rot(0,-12),.01,skin=curls(.2,.004,seed))
+def mourning(v,seed=0):
+    """Auge sits on a rock, wrapped in her cloak."""
+    v.egg([M-.05,.36,.05],[.5,.38,.12],None,.04,skin=curls(.2,.03,seed))
+    person(v,[M-.05,.78,.16],size=1.9,turn=42,lean=-6,chest=(38,-16,0),look=(48,-26,0),arms=((-10,20),(70,26),(24,24),(140,20)),legs=((70,24),(8,6),(62,18),(-6,4)),female=True,dress='long',hair='long',cloak=[[((M-.2,1.5,.12),(M+.2,1.46,.16)),((M-.34,1.05,.12),(M+.2,1.0,.24)),((M-.42,.5,.1),(M+.1,.55,.24))]],seed=seed)
+def idol(v,seed=0):
+    """A statue of Athena on its base."""
+    v.box([M,.36,.08],[.2,.34,.08],None,.01);v.box([M,.72,.08],[.25,.03,.1],None,.006);person(v,[M,1.32,.08],size=1.12,turn=0,female=True,dress='long',helmet=True,hair='long',arms=((-40,8),(-150,10),(16,8),(6,12)),legs=((-3,0),(-2,0),(3,0),(2,0)),seed=seed);shield(v,[M+.2,.98,.12],.19,(12,0,0),seed);rod(v,[M-.24,.78,.1],[M-.24,1.98,.1],.012,tip='spear')
+def child(v,x,y,s=.72,lean=0,seed=0):
+    person(v,[x,y,.2],size=s,turn=20,lean=lean,look=(30,10,10),arms=((-70,10),(-120,14),(70,10),(120,14)),legs=((-24,4),(10,4),(40,10),(-6,0)),seed=seed)
+def suckle(v,seed=0):
+    """The lioness lets the child drink."""
+    beast(v,[M,.72,.14],.98,1,'lion',legs=((8,0),(2,0),(-6,8),(0,0),(6,0),(-6,0),(-14,6),(2,0)),look=-50,seed=seed);child(v,M-.16,.24,.74,-18,seed)
+def bath(v,seed=0):
+    """Two nymphs wash the child in a basin."""
+    v.egg([M,.5,.16],[.36,.16,.14],None,.01);v.box([M,.66,.16],[.32,.07,.1],None,.01,.004,carve=True);v.cone([M,.36,.14],[M,.05,.14],.05,.11,.03);child(v,M,.82,.7,6,seed)
+    person(v,[M-.62,.92,.12],size=1.9,turn=52,lean=-20,chest=(54,-26,0),look=(76,-20,0),arms=((26,18),(80,18),(50,8),(96,8)),legs=((-22,0),(-12,0),(34,8),(-4,0)),feet=[(.8,0,.4),(.8,0,.4)],female=True,dress='long',hair='knot',seed=seed)
+    person(v,[M+.62,.92,.12],size=1.9,turn=-52,lean=20,chest=(-54,26,0),look=(-76,20,0),arms=((-50,8),(-96,8),(-26,18),(-80,18)),legs=((-34,8),(4,0),(22,0),(12,0)),feet=[(-.8,0,.4),(-.8,0,.4)],female=True,dress='long',hair='knot',seed=seed+1)
+def ship(v,seed=0):
+    """A ship at the shore, two men aboard."""
+    for x,s in ((-.35,2),(.4,5)):person(v,[M+x,1.22,.08],size=1.6,turn=30,look=(60,0,0),arms=((-30,8),(20,24),(50,10),(120,16)),dress='short',beard=s==5,seed=seed+s)
+    q=curve([(M-1.2,1.3,.04),(M-1.12,.86,.1),(M-.7,.56,.16),(M,.5,.18),(M+.7,.56,.16),(M+1.1,.78,.1),(M+1.24,1.12,.04)],40);v.chain(q,np.interp(np.linspace(0,1,len(q)),[0,.2,.5,.8,1],[.05,.17,.24,.17,.05]),.02)
+    for o in (.1,.2):v.chain(q+np.array([0,o,.06]),[.022]*len(q),.008)
+    rod(v,[M+.02,.8,.04],[M+.02,2.22,.04],.028);rod(v,[M-.6,2.02,.05],[M+.6,2.06,.05],.02)
+def couch(v,seed=0,female=False,dead=False):
+    """Someone lies on a bed with turned legs."""
+    v.box([M,.56,.14],[.86,.05,.13],None,.01);v.box([M,.68,.13],[.84,.08,.12],None,.05,.02,skin=curls(.2,.01,seed))
+    for x in(-.76,.76):v.chain([[M+x,.5,.16],[M+x,.38,.16],[M+x,.3,.16],[M+x,.04,.16]],[.06,.035,.06,.035],.02)
+    v.egg([M-.68,.86,.13],[.2,.11,.1],None,.02)
+    if dead:person(v,[M+.02,.86,.16],size=1.8,turn=20,lean=84,chest=(20,86,0),look=(24,82,0),arms=((-60,14),(-84,10),(70,20),(100,20)),legs=((86,4),(90,0),(92,8),(90,0)),feet=[(.2,.9,.3),(.2,.9,.3)],female=female,dress='long',hair='long',seed=seed)
+    else:person(v,[M-.12,.88,.17],size=1.85,turn=30,lean=38,chest=(26,30,0),look=(56,10,0),arms=((-50,4),(30,16),(70,14),(110,20)),legs=((82,10),(96,0),(96,14),(70,0)),feet=[(.5,.7,.4),(.5,.7,.4)],female=female,dress='long' if female else 'hips',beard=not female,hair='long',seed=seed)
+def serpent(v,seed=0):
+    """The great snake that rises between mother and son."""
+    q=curve([(M+.5,.12,.12),(M+.1,.2,.2),(M-.4,.16,.16),(M-.3,.42,.12),(M+.2,.4,.2),(M+.26,.75,.16),(M-.08,1.05,.14),(M+.12,1.45,.16),(M+.02,1.74,.18),(M+.22,1.84,.18)],60);v.chain(q,np.interp(np.linspace(0,1,len(q)),[0,.2,.7,.95,1],[.02,.06,.075,.05,.06]),.012,skin=scales(q,np.arange(len(q)),2.2));v.egg(q[-1]+[.05,0,0],[.09,.055,.055],None,.015)
+def fallenhorse(v,seed=0):
+    """Two Scythians fallen over a horse."""
+    horse(v,[M-.1,.42,.08],1.15,1,pitch=-8,legs=((96,0),(160,0),(80,8),(150,0),(-80,0),(60,0),(-96,8),(40,0)),neck=(96,8),nose=120,seed=seed)
+    person(v,[M+.12,.62,.24],size=1.75,turn=30,lean=70,chest=(34,84,0),look=(30,110,-10),arms=((-150,8),(-120,4),(-60,20),(-20,16)),legs=((78,10),(60,0),(100,18),(130,6)),dress='short',hair='long',seed=seed)
+def vine(v,seed=0):
+    """The vine that Dionysos lets grow."""
+    q=curve([(M-.3,.03,.06),(M-.16,.5,.12),(M+.12,.75,.08),(M+.04,1.2,.1),(M+.3,1.6,.06),(M+.2,2.0,.05)],30);v.chain(q,np.linspace(.045,.018,len(q)),.015,skin=curls(.09,.008,seed))
+    for i in range(6,30,3):
+        for e in (-1,1):p=q[i]+[e*.12,.05,.04];v.cone(q[i],p,.01,.008,.01);v.egg(p+[e*.05,0,.01],[.075,.065,.016],rot(e*18,e*30),.01,skin=curls(.04,.008,i))
+    for i in (12,21):[v.egg(q[i]+[.1+.03*((k%3)-1),-.08-.035*(k//3),.07],[.022]*3,None,.004) for k in range(9)]
+def hostage(v,seed=0):
+    """Telephos has fled to the altar and holds little Orestes under his arm."""
+    v.box([M-.1,.36,.1],[.4,.33,.12],None,.01);v.box([M-.1,.72,.1],[.46,.035,.15],None,.008);v.box([M-.1,.03,.1],[.46,.04,.15],None,.008)
+    person(v,[M-.1,.95,.2],size=1.95,turn=34,lean=6,chest=(26,8,0),look=(-50,6,0),arms=((-70,6),(-24,20),(52,10),(66,24)),legs=((66,24),(8,4),(96,8),(24,0)),feet=[(.8,0,.5),(.9,.1,.3)],beard=True,hair='long',cloak=[[((M-.4,1.6,.1),(M-.2,1.6,.08)),((M-.56,1.1,.12),(M-.3,1.1,.1)),((M-.5,.8,.1),(M-.32,.8,.1))]],seed=seed);child(v,M+.5,1.24,.8,30,seed)
+def table(v,seed=0):
+    """Two princes on their chairs at the meal."""
+    for x,e in ((-.52,1),(.52,-1)):
+        v.box([M+x-e*.02,.46,.1],[.24,.045,.13],None,.01);[v.box([M+x+q,.22,.12],[.03,.22,.05],None,.01) for q in(-.18,.18)]
+        person(v,[M+x,.72,.14],size=1.9,turn=52*e,chest=(36*e,0,0),look=(70*e,0,0),arms=(((-24,14),(56,26),(58,14),(104,12)) if e>0 else ((-58,14),(-120,12),(24,14),(-50,26))),legs=(((78,20),(6,4),(70,14),(-4,0)) if e>0 else ((-70,14),(4,0),(-78,20),(-6,4))),feet=[(e,0,.4),(e,0,.3)],dress='hips',beard=e>0,seed=seed+e)
+def shrine(v,seed=0):
+    """A goddess enthroned in a small temple."""
+    for x in(-.62,.62):v.box([M+x,.95,.12],[.07,.9,.09],None,.01);v.box([M+x,1.88,.12],[.1,.05,.12],None,.006)
+    v.box([M,.05,.12],[.78,.06,.14],None,.008);v.box([M,1.98,.12],[.8,.06,.13],None,.008);v.sheet([M-.82,2.04,.1],[M+.82,2.04,.1],[M,2.28,.1],.06,.01);throne(v,seed,True)
