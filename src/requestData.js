@@ -51,11 +51,11 @@ export function readRequests(issues){
   })
   return {listed,waiting:all.filter(i=>open(i)&&!twin(i)&&!labelsOf(i).includes('listed')).length}
 }
-/** Reads all requests from GitHub, a hundred at a time. */
-export async function loadRequests(fetch){
+/** Reads all requests from GitHub, a hundred at a time. ask: fetch of files.js. */
+export async function loadRequests(ask){
   const issues=[]
   for(let page=1;page<=10;page++){
-    const answer=await fetch(`https://api.github.com/repos/${repository}/issues?labels=request&state=all&per_page=100&page=${page}`)
+    const answer=await ask(`https://api.github.com/repos/${repository}/issues?labels=request&state=all&per_page=100&page=${page}`)
     if(!answer.ok)throw Error('GitHub '+answer.status)
     const part=await answer.json()
     issues.push(...part)
