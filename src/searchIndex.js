@@ -6,7 +6,7 @@ import {links} from './links.js'
 import {records} from './records.js'
 import {normalize} from './historyPanel.js'
 import {fetch} from './files.js'
-import {castles3d} from './castles/index.js'
+import {castles3d,kindOfCastle} from './castles/index.js'
 import {regions} from './regions.js'
 import germanNames from './de.json' with {type:'json'}
 import {stories} from './stories/index.js'
@@ -42,7 +42,7 @@ export const sources=[
     ...areas.filter(a=>a.id!=='A').map(a=>entry(a.name,['Theme with map and events','Thema mit Karte und Ereignissen'],'#history?area='+a.id,also[a.id])),
     ...stories.map(s=>entry(s.name,['Guided story','Geführte Geschichte'],links.story+'?id='+s.id,'story geschichte tour')),
     ...regions.map(r=>entry([r.name,germanNames[r.name]||r.name],['Old maps in 3D','Alte Karten in 3D'],links.maps+'?region='+r.id,r.maps.map(m=>m.name+' '+m.maker).join(' '))),
-    ...castles3d.map(c=>entry(c.name,c.list==='monasteries'?['Monastery in 3D','Kloster in 3D']:c.list==='churches'?['Church in 3D','Kirche in 3D']:['Castle in 3D','Burg in 3D'],c.link,c.place.join(' '))),
+    ...castles3d.map(c=>entry(c.name,kindOfCastle(c),c.link,c.place.join(' '))),
     ...pages.map(([en,de,to,more])=>entry([en,de],['Section','Bereich'],to,more))]},
   {id:'events',name:['Events','Ereignisse'],load:async()=>(await records()).map(r=>({names:[r[9],r[10]],note:both(bce(r[0]),[r[7],r[8]]),to:'#history?event='+encodeURIComponent(r[0]+' '+r[9])+'&found',words:r.text,weight:r[4],loose:true}))},
   {id:'battles',name:['Battles in 2D and 3D','Schlachten in 2D und 3D'],load:async()=>battles.map(b=>entry(b.name,both(b.date,b.place),'#'+b.id,[...b.place,...b.sides,b.year,'battle schlacht'].join(' ')))},

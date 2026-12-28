@@ -1511,6 +1511,8 @@ export function historyLayer(el,camera,draw,journeys,clear,routes){
   async function openCastle(id,theme='ã'){
     const [place]=await Promise.all([import('./castleNear.js').then(m=>m.castleOnMap(id)),openYears(theme)])
     if(!visible||!place)return
+    // One that was built after the years of the theme.
+    if(place.from>span()[1])setRange(span()[0],place.from)
     if(place.plan)openPlan(place.plan)
     else camera(...place.points,400)
   }
