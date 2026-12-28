@@ -16,7 +16,7 @@ test('the picture of a region asks for the castles that the worker sets into it'
     assert.deepEqual(inRegion[name],[...new Set(members[name].map(c=>c.id))])
     for(const c of members[name])assert.equal(c.region??c.id,name)
     const [whole,...palaces]=members[name]
-    if(!whole.survey)assert.deepEqual(Object.keys(whole.since).sort(),palaces.map(c=>c.id).sort())
+    if(!whole.survey)assert.deepEqual(Object.keys(whole.since||{}).sort(),palaces.map(c=>c.id).sort())
     for(const s of whole.sights)if(s[7]&&s[7]!=='park')assert.ok(inRegion[name].includes(s[7]),s[0][0])
   }
   // regionView.js puts its own words in the place of these.

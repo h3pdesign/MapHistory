@@ -8,6 +8,9 @@ Then the heights in decimetres above the sea, row by row, each as the difference
   metres; holes are left out for woods and are rings of a second kind for waters), trees (x and z in half metres, height in decimetres),
   houses (x and z of the middle in half metres, length and width in decimetres, direction of the length in degrees, height of the eaves and of
   the roof in decimetres).
+A region with a `garden` has five more lists at the end, all places and lengths in decimetres: courts and squares (rings painted as gravel),
+  lawns in them (number of rings, then each ring), hedges as lines (width, height, number of points, points), hedges and box as areas (height,
+  number of rings, then each ring), beds (kind, number of rings, then each ring), kind 0 flowers, 1 white gravel.
 Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them. The castle that bears the name of
 the region may be such a palace too (`survey` in its file).
 
@@ -33,8 +36,9 @@ from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from rasterio.warp import reproject
 from scipy import ndimage
+from scipy.spatial import cKDTree
 from shapely import make_valid, unary_union
-from shapely.geometry import Point, Polygon, box
+from shapely.geometry import LineString, Point, Polygon, box
 
 import castle_survey as survey
 
@@ -55,7 +59,22 @@ REGIONS = {'potsdam': dict(office='bb', frame=(13.004, 52.3895, 13.104, 52.4245)
                             drawn=[(272, -193, 26), (296, -81, 8), (20, -55, 26), (471, -63, 9), (186, -299, 9), (125, 127, 8), (291, 26, 8), (824, 371, 9), (262, 398, 48)],
                             open='', avenues={'Wilhelmshöher Allee': 240}),
            'grossergarten': dict(office='sn', frame=(13.7405, 51.0252, 13.7855, 51.0505), parks=['Großer Garten', 'Botanischer Garten', 'Zoo Dresden'], castles=['grossergarten'], drawn=[],
-                                  open='Hauptallee', avenues={'Hauptallee': 90, 'Querallee': 60, 'Herkulesallee': 60, 'Südallee': 50, 'Fürstenallee': 50})}
+                                  open='Hauptallee', avenues={'Hauptallee': 90, 'Querallee': 60, 'Herkulesallee': 60, 'Südallee': 50, 'Fürstenallee': 50}),
+           # Its heights: the services dgm_wcs and dom_wcs on opendata.geoservices.lgln.niedersachsen.de, coverages ni_dgm1 and ni_dom1, CC BY 4.0.
+           # axis: the frame of the garden, x and z of its zero and the degrees it is turned; clear: rectangles in it that src/castles/herrenhausenGarden.js fills; level: heights along it, metres from the zero and over the sea.
+           'herrenhausen': dict(zone=25832, heights=('herrenhausen_ground.tif', 'herrenhausen_surface.tif'), frame=(9.6885, 52.3796, 9.7205, 52.3988), parks=['Großer Garten', 'Berggarten', 'Georgengarten', 'Welfengarten', 'Palaisgarten'], castles=['herrenhausen'],
+                                drawn=[(59, -189, 30), (15, 763, 8), (-391, 700, 8), (451.7, 453.7, 8)], open=None, avenues={'Herrenhäuser Allee': 80}, garden='Großer Garten',
+                                axis=(-26.4, -27, 11.96), level=[(-62, 52.8), (-20, 51.8), (20, 51.6), (62, 50.95), (100, 50.5), (180, 50.2), (820, 50.2)], width=196,
+                                turf=[(-222, 90, -188, 800), (186, 20, 222, 790), (-222, 750, 222, 800)],
+                                clear=[(134, 62, 152, 92), (120, 131, 166, 164), (-101, -7, 94, 24), (-42, -64, 42, -5), (-65, 0, 66, 64), (96, -52, 191, 12), (118, 162, 168, 226), (124, -120, 162, -102), (-9, -486, 9, -455)]),
+           # No survey yet: level meadows of the Elbe, trees after the map. thin: metres between the trees of a wood.
+           'woerlitz': dict(zone=25832, flat=61.6, thin=9, frame=(12.4085, 51.8370, 12.4400, 51.8555), parks=['Wörlitzer Park'], castles=['woerlitz'], open=None, avenues={},
+                            drawn=[(0, 0, 24), (-3, -342, 30), (840, -225, 12), (197, 56, 9), (50, 131, 32), (43, 60, 24), (101, 102, 17), (636, 432, 30), (-82, -561, 9), (106, -721, 7), (307, -486, 9), (-246, -536, 18), (-418, 107, 22), (-85, 115, 32), (177, -182, 9), (-65, 131, 18), (-510, -122, 13), (717, 181, 10)],
+                            mounds=[(840, -225, 5, 34), (307, -486, 2.5, 26), (106, -721, 5, 32), (177, -184, 2, 22), (197, 56, 1, 16)],
+                            # Woods that no map shows but photographs do: x, z, radius.
+                            groves=[(106, -748, 42), (70, -725, 26), (145, -722, 26), (-92, -585, 24), (-108, -566, 14), (-55, -572, 16)],
+                            # Views kept open between the trees: from x, z in a bearing, length and width in metres.
+                            views=[(0, 0, 214, 95, 50), (0, 0, 34, 110, 22), (-12, -350, 341, 90, 46), (-419, 107, 236, 60, 24), (197, 56, 20, 70, 32), (-246, -536, 203, 60, 34), (-82, -558, 162, 70, 24), (106, -721, 172, 90, 18), (307, -486, 150, 60, 22), (717, 181, 0, 50, 20), (717, 181, 180, 50, 20), (-510, -122, 60, 80, 22), (315, -345, 196, 440, 9), (315, -345, 210.6, 560, 9), (843, -230, 198, 80, 14)])}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
@@ -66,6 +85,119 @@ def spot(name):
 def measured(name):
     """Whether a castle has a survey of its own."""
     return bool(re.search(r'\bsurvey:', (root / f'src/castles/{name}.js').read_text()))
+
+
+def sight(region):
+    """The open views of a region."""
+    return [LineString([(x, -z), (x + math.sin(math.radians(b)) * far, -z + math.cos(math.radians(b)) * far)]).buffer(wide / 2, cap_style='flat') for x, z, b, far, wide in region.get('views', [])]
+
+
+def planted(region, read, rings, water, houses, thin, parks):
+    """Trees without a survey: mapped ones and rows where they stand, woods and scrub filled by chance, groups in the parks beside ways and views."""
+    luck = np.random.default_rng(7)
+    out = []
+    for row, shape in read('land'):
+        if row['class'] == 'tree' and shape.geom_type == 'Point':
+            out.append((shape.x, shape.y, luck.uniform(13, 22)))
+        elif row['class'] == 'tree_row' and 'Line' in shape.geom_type:
+            for part in getattr(shape, 'geoms', [shape]):
+                out += [(p.x, p.y, luck.uniform(11, 15)) for p in (part.interpolate(t) for t in np.arange(1, part.length, 8))]
+        elif 'Polygon' in shape.geom_type and (row['subtype'] == 'forest' or row['class'] in ('scrub', 'shrub')):
+            low = row['subtype'] != 'forest'
+            step = 5 if low else thin
+            for part in rings(shape, 20):
+                a, b, c, d = part.bounds
+                for x in np.arange(a, c, step):
+                    for y in np.arange(b, d, step):
+                        p = Point(x + luck.uniform(-.4, .4) * step, y + luck.uniform(-.4, .4) * step)
+                        if part.contains(p):
+                            out.append((p.x, p.y, luck.uniform(2.6, 6) if low else luck.uniform(12, 27)))
+    for x, z, r in region.get('groves', []):
+        for q in luck.uniform(-r, r, (int(r * r * 3.1 / thin ** 2 * 1.6), 2)):
+            if q @ q < r * r:
+                out.append((x + q[0], -z + q[1], luck.uniform(13, 25)))
+    a, b, c, d = parks.bounds
+    groups = ndimage.gaussian_filter(luck.random((int((d - b) / 8) + 2, int((c - a) / 8) + 2)), 4)
+    free = unary_union([shape.buffer(4.5) for row, shape in read('segment')] + [shape.buffer(11) for row, shape in read('infrastructure') if row['class'] == 'cutline']
+                       + [make_valid(shape) for row, shape in read('land_use') if row['subtype'] in ('agriculture', 'recreation', 'pedestrian')])
+    open_ = unary_union(sight(region))
+    shore = water.buffer(16)
+    for shape in (free, shore, parks):
+        shapely.prepare(shape)
+    line = np.quantile(groups, .58)
+    for x in np.arange(a, c, thin):
+        for y in np.arange(b, d, thin):
+            p = Point(x + luck.uniform(-.45, .45) * thin, y + luck.uniform(-.45, .45) * thin)
+            if parks.contains(p) and not free.contains(p) and groups[int((p.y - b) / 8) if p.y > b else 0, int((p.x - a) / 8) if p.x > a else 0] > line - (.012 if shore.contains(p) else 0):
+                out.append((p.x, p.y, luck.uniform(11, 26)))
+    near = cKDTree([t[:2] for t in out])
+    first = {min(group) for group in near.query_ball_point([t[:2] for t in out], 2.5)}
+    return [t for i, t in enumerate(out) if i in first and not water.contains(Point(t[0], t[1])) and not houses.contains(Point(t[0], t[1])) and not open_.contains(Point(t[0], t[1]))]
+
+
+def squared(region, key):
+    """Rectangles in the frame of the garden."""
+    a, b, turn = region.get('axis', (0, 0, 0))
+    co, si = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+    return [Polygon([(a + u * co - v * si, -(b + u * si + v * co)) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))]) for u0, v0, u1, v1 in region.get(key, [])]
+
+
+def garden(region, read, rings, rise, x0, y1, woods):
+    """Courts, lawns, hedges, box and flower beds of a formal garden."""
+    fine = lambda points: [v for x, y in points for v in (round(x * 10), round(-y * 10))]
+    ring = lambda r: [len(r.coords) - 1, *fine(list(r.coords)[:-1])]
+    whole = next(make_valid(shape) for row, shape in read('land_use') if (row['names'] or {}).get('primary') == region['garden'])
+
+    def height(shape, low, high):
+        """How high a hedge stands, from the surface model along its middle."""
+        points = [shape.interpolate(t, normalized=True) for t in np.linspace(.05, .95, 12)] if shape.geom_type == 'LineString' else [shape.representative_point()]
+        values = [rise[max(0, int(y1 - p.y)):int(y1 - p.y) + 2, max(0, int(p.x - x0)):int(p.x - x0) + 2] for p in points if shape.length]
+        values = [float(np.nanmax(v)) for v in values if v.size and np.isfinite(v).any()]
+        h = float(np.percentile(values, 40)) if values else low
+        return round(min(high, max(low, h)) * 10)
+
+    turf = squared(region, 'turf')
+    courts, lawns, lines, areas, beds = list(rings(whole, 50)), list(turf), [], [], []
+    for row, shape in read('land_use'):
+        if row['class'] == 'pedestrian' and 'Polygon' in shape.geom_type:
+            courts += rings(shape, 20)
+        elif row['class'] == 'flowerbed':
+            beds += [(0, p) for p in rings(shape, 1)]
+        elif row['class'] in ('grass', 'village_green', 'garden') and shape.representative_point().within(whole):
+            # A long narrow strip is the border round a compartment, white gravel fills what the lawns leave open inside it.
+            border = shape.length > 200 and shape.area / shape.length < 1.2
+            if border:
+                beds += [(1, Polygon(p.exterior)) for p in rings(shape.buffer(1.5, join_style='mitre').buffer(-1.5, join_style='mitre'), 50)]
+            if row['class'] != 'garden' or border:
+                parts = rings(shape, .5)
+                flowers = border and max(shape.bounds[2] - shape.bounds[0], shape.bounds[3] - shape.bounds[1]) > 45
+                if flowers:
+                    beds += [(0, p) for p in parts]
+                    # Low box along both edges.
+                    lines += [(3, 4, fine(r.coords)) for p in parts for r in (p.buffer(-.2).exterior, *p.buffer(-.2).interiors)]
+                else:
+                    lawns += parts
+    for row, shape in read('infrastructure'):
+        if row['class'] != 'hedge':
+            continue
+        if shape.geom_type == 'LineString':
+            # A low hedge is thin.
+            h = height(shape, .6, 4)
+            lines.append((round(min(12, 5 + h * .25)), h, fine(shape.simplify(.08).coords)))
+        else:
+            for p in rings(shape, .15):
+                small = p.area / p.length < .45 and not p.within(woods)
+                p = p.simplify(.05)
+                areas.append((3 if small and p.area < 60 else height(p, .4, 4), p))
+    out = []
+    around = lambda p: [1 + len(p.interiors), *(v for r in (p.exterior, *p.interiors) for v in ring(r))]
+    out += [*many(courts), *(v for p in courts for v in ring(p.simplify(.1).exterior))]
+    out += [*many(lawns), *(v for p in lawns for v in around(p.simplify(.06)))]
+    out += [*many(lines), *(v for w, h, points in lines for v in (w, h, len(points) // 2, *points))]
+    out += [*many(areas), *(v for h, p in areas for v in (h, *around(p)))]
+    out += [*many(beds), *(v for kind, p in beds for v in (kind, *around(p.simplify(.06))))]
+    print(len(courts), 'courts', len(lawns), 'lawns', len(lines), 'hedges', len(areas), 'areas', len(beds), 'beds', len(out) * 2 // 1024, 'KB')
+    return out
 
 
 def main(name):
@@ -105,10 +237,28 @@ def main(name):
             out = np.where(np.isfinite(part), part, out)
         return out
 
-    ground = picture(0, STEP, Resampling.average)
-    far = ndimage.distance_transform_edt(~np.isfinite(ground), return_indices=True)[1]
-    ground = ground[tuple(far)]
-    high = picture(1, 1, Resampling.max)
+    level = 'flat' in region
+    if level:
+        # Level land without a survey, with mounds: x, z, height and radius.
+        ground = np.full((round((y1 - y0) / STEP) + 1, round((x1 - x0) / STEP) + 1), region['flat'], 'float32')
+        gx, gz = np.meshgrid(x0 + np.arange(ground.shape[1]) * STEP, -y1 + np.arange(ground.shape[0]) * STEP)
+        for x, z, h, reach in region['mounds']:
+            ground += h * np.cos(np.clip(np.hypot(gx - x, gz - z) / reach, 0, 1) * math.pi / 2) ** 2
+    else:
+        ground = picture(0, STEP, Resampling.average)
+        far = ndimage.distance_transform_edt(~np.isfinite(ground), return_indices=True)[1]
+        ground = ground[tuple(far)]
+    if 'axis' in region:
+        # The garden is level across, so that beds, hedges and paths lie flat on it.
+        a, b, turn = region['axis']
+        co, si = math.cos(math.radians(turn)), math.sin(math.radians(turn))
+        gx, gz = np.meshgrid(x0 + np.arange(ground.shape[1]) * STEP - a, -y1 + np.arange(ground.shape[0]) * STEP - b)
+        u, v = gx * co + gz * si, -gx * si + gz * co
+        flat = np.interp(v, *zip(*region['level']))
+        far = np.maximum(np.maximum(np.abs(u) - region['width'], 0), np.maximum(region['level'][0][0] - v, v - 785))
+        near = np.clip(1 - far / 14, 0, 1)
+        ground = ground * (1 - near) + flat * near
+    high = np.full((round(y1 - y0) + 1, round(x1 - x0) + 1), np.nan, 'float32') if level else picture(1, 1, Resampling.max)
 
     def read(kind):
         for row in parquet.read_table(folder / f'{name}_{kind}.parquet').to_pylist():
@@ -124,14 +274,17 @@ def main(name):
     palaces = [c for c in region['castles'] if c != name or measured(c)]
     near = [Point(*local.transform(*spot(c))) for c in palaces]
     squares = unary_union([box(p.x - 246, p.y - 246, p.x + 246, p.y + 246) for p in near])
-    round_ = unary_union([p.buffer(205 if c == 'neuespalais' else 170) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']])
+    round_ = unary_union([p.buffer(205 if c == 'neuespalais' else 170) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']] + squared(region, 'clear'))
+    own_ = unary_union(squared(region, 'clear'))
 
     water = unary_union([make_valid(shape).buffer(0) for row, shape in read('water') if 'Polygon' in shape.geom_type and row['class'] != 'swimming_pool'])
+    if level:
+        ground -= .8 * rasterize([water.buffer(-2)], ground.shape, transform=from_origin(x0 - STEP / 2, y1 + STEP / 2, STEP, STEP))
     houses, tall = [], []
     for row, shape in read('building'):
         for p in rings(shape, 30):
             houses.append(p)
-            tall.append(row.get('height') or 0)
+            tall.append(row.get('height') or (6 if level else 0))
     built = rasterize([p.buffer(1.5) for p in houses], high.shape, transform=from_origin(x0 - .5, y1 + .5, 1, 1)).astype(bool)
     wet = rasterize([water], high.shape, transform=from_origin(x0 - .5, y1 + .5, 1, 1)).astype(bool)
     rise = high - ndimage.map_coordinates(ground, np.mgrid[:high.shape[0], :high.shape[1]] / STEP, order=1, mode='nearest')
@@ -150,9 +303,22 @@ def main(name):
     trees = [(x0 + j, y1 - i, min(34, leafy[i, j] * 1.12)) for i, j in tops]
     if office == 'be':
         trees = [(x0 + j, y1 - i, tall) for i, j, tall in survey.planted(leafy, 1)]
+    if level:
+        trees = planted(region, read, rings, water.buffer(1.5), unary_union([p.buffer(3) for p in houses]), region['thin'], parks)
     # Nothing grows on the wide avenues.
-    alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == region['open']])
-    trees = [t for t in trees if not alleys.contains(Point(t[0], t[1]))]
+    alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == (region['open'] or '-')])
+    if 'garden' in region:
+        clipped = unary_union([shape.buffer(1.6) for row, shape in read('infrastructure') if row['class'] == 'hedge'])
+        keep = ~shapely.contains_xy(clipped, [t[0] for t in trees], [t[1] for t in trees])
+        trees = [t for t, there in zip(trees, keep) if there or t[2] > 7]
+        # Trees that somebody mapped stand exactly where they are; the others keep away from them.
+        mapped = [(shape.x, shape.y) for row, shape in read('land') if row['class'] == 'tree' and shape.geom_type == 'Point' and shape.within(frame)]
+        tall_ = [float(np.nan_to_num(rise[max(0, int(y1 - y) - 2):int(y1 - y) + 4, max(0, int(x - x0) - 2):int(x - x0) + 4]).max()) for x, y in mapped]
+        # Rows of clipped or young trees are lower than the survey sees them beside an old one.
+        mapped = [(x, y, min(30, max(1.8, h))) for (x, y), h in zip(mapped, tall_)]
+        near = cKDTree([t[:2] for t in mapped])
+        trees = [t for t in trees if near.query(t[:2])[0] > 5] + mapped
+    trees = [t for t in trees if not alleys.contains(Point(t[0], t[1])) and not own_.contains(Point(t[0], t[1]))]
     inside = shapely.contains_xy(squares, [t[0] for t in trees], [t[1] for t in trees])
     trees = [t for t, there in zip(trees, inside) if not there]
 
@@ -203,6 +369,8 @@ def main(name):
         roof = min(b * .38, 5, top * .45) if b < 22 else .4
         town.append((round(p.centroid.x * 2), round(-p.centroid.y * 2), round(a * 10), round(b * 10), round(turn), round((top - roof * .45) * 10), round((top + roof * .55) * 10)))
     out += [*many(town), *(v for house in town for v in house)]
+    if 'garden' in region:
+        out += garden(region, read, rings, rise, x0, y1, woods)
     # The 30 metre grid of the region's own .dem (scripts/castle_land.py) gets the measured ground, without trees.
     own = root / f'public/castles/{name}.dem'
     if own.exists() and office != 'be':
