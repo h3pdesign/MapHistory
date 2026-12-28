@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),leaders(String?=nil),leader(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case heritage(HeritageStart),history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),leaders(String?=nil),leader(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -109,6 +109,8 @@ enum Destination: Hashable {
         case "#germany","#denmark","#antiquity","#egypt":
             let id=String(parts[0].dropFirst())
             return value("piece").map { .piece(id,$0) } ?? .museum(id,view:value("hall").map { "halls/"+$0 })
+        case "#heritage":
+            return .heritage(.init(at:value("at").map { $0.split(separator:",").compactMap { Double($0) } },period:value("period"),kind:value("kind")))
         case "#leaders": return value("journey").map { .leader($0) } ?? .leaders()
         case "#sites": return value("site").map { .site($0) } ?? .museum("sites",view:value("hall").map { "halls/"+$0 })
         case "#cities": return value("city").map { .cityTable($0) } ?? .museum("cities",view:value("hall").map { "halls/"+$0 })
@@ -178,6 +180,7 @@ enum Destination: Hashable {
         case .site(let id): SiteTV(id:id)
         case .cityTable(let id): CityTableTV(id:id)
         case .leaders(let view): LeadersTV(view:view)
+        case .heritage(let start): HeritageTV(start:start)
         case .leader(let id): LeaderTV(id:id)
         case .slaveTrade(let id): SlaveTradeTV(id:id)
         case .enlightenment(let open): EnlightenmentTV(open:open)
@@ -526,7 +529,7 @@ struct Section: Identifiable {
                 route:.maps(nil),entries:Region.all.map { Entry(title:$0.title,route:.maps($0.id)) })
     }
     private static var research:Section {
-        let results=[Entry(title:["Questions and findings","Fragen und Befunde"],route:.questions),Entry(title:["Map of dated sites","Karte datierter Fundorte"],route:.research(nil))]
+        let results=[Entry(title:["Questions and findings","Fragen und Befunde"],route:.questions),Entry(title:["Map of dated sites","Karte datierter Fundorte"],route:.research(nil)),Entry(title:["Heat map of Danish sites","Dichtekarte dänischer Fundstellen"],route:.heritage(.init()))]
         return Section(id:"research",kicker:["Research · PhD project","Forschung · Promotionsprojekt"],title:["Social Spaces and Structures","Soziale Räume und Strukturen"],
                        lead:["How did social hierarchy become established in the Neolithic?","Wie etablierte sich soziale Hierarchie in der Jungsteinzeit?"],
                        text:["The dissertation follows social differences between 4000 and 1701 BCE. Dated sites and test questions examine it with open data.","Die Dissertation verfolgt soziale Unterschiede zwischen 4000 und 1701 v. Chr. Datierte Fundorte und Prüffragen untersuchen sie mit offenen Daten."],
@@ -584,6 +587,9 @@ struct CollectionHome: View {
         if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry","mix"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
+        if parts.first=="heritage" {
+            return [.heritage(.init(at:UserDefaults.standard.string(forKey:"at")?.split(separator:",").compactMap { Double($0) },period:UserDefaults.standard.string(forKey:"period"),kind:UserDefaults.standard.string(forKey:"kind")))]
+        }
         if parts.first=="leaders" {return [.leaders(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="leader",parts.count>1 {return [.leader(String(parts[1]))]}
         if parts.first=="piece",parts.count>2 {return [.piece(String(parts[1]),String(parts[2]))]}
