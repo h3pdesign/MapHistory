@@ -18,11 +18,26 @@ const spread=(a,b,n)=>range(n,a+(b-a)/n/2,(b-a)/n)
 
 function more(k,ground,p,data){
   pave(data,A.ring([[-100,-62],[126,-62],[126,63],[-100,63]]));pave(data,B.ring([[-61,-61],[61,-61],[61,61],[-61,61]]));pave(data,B.ring([[92,-90],[112,-90],[112,90],[92,90]]))
+  build(k,[...wings,pyramid,courts,streets],ground)
+}
+const wings=[horloge,carree,colonnade,seine,north,napoleon,corners,connectors,rivoli,quay,backs]
+function build(k,list,ground){
   k.using({ink:STONE,kind:ASHLAR},()=>{
     const m=mason(k,{stone:STONE,trim:TRIM,roof:SLATES,metal:CREST}),o=valois(k,m,{stone:STONE,trim:TRIM,slate:SLATES,lead:LEAD}),q=parts(k,m,{stone:TRIM,pale:PALE,dark:'#d9ceb6'}),t=tools(k,m,o,q)
-    for(const part of [horloge,carree,colonnade,seine,north,napoleon,corners,connectors,rivoli,quay,backs,pyramid,courts,streets])part(k,m,o,t,q,ground)
+    for(const part of list)part(k,m,o,t,q,ground)
   })
 }
+function west(k,m,o,t){
+  const rows=[[1.6,5.2,1.9,'round'],[12.2,3.9,1.7]]
+  const wing=(V,u0,v0,u1,v1,y,top,n)=>{t.wall(V.box(u0,v0,u1,v1),-3,y,[V.F(u0,v1,u1,v1),V.F(u1,v0,u0,v0)].flatMap(f=>t.plain(f,n,rows)));t.roof(V,u0,v0,u1,v1,y+.1,top,{flat:4.4,ends:0})}
+  wing(Q,-350,126.4,-248,141.4,20.4,26.4,17);wing(Q,-248,109,-187,142,23.4,29,10);wing(Q,-187,126.4,-121,141.4,20.4,26.4,11);wing(R,-334,-1,-212,27,24.4,28,20)
+  for(const [V,u0,v0,u1,v1] of [[Q,-376,119,-350,149],[R,-361,-2,-334,29]]){
+    const box=V.box(u0,v0,u1,v1);t.wall(box,-3,28,sides(box).flatMap(f=>t.plain(f,4,[...rows,[20.6,3,1.6]])));t.roof(V,u0,v0,u1,v1,28.1,43,{flat:4.6});for(const u of [u0+2,u1-2])for(const v of [v0+5,v1-5])t.chim(V,u,v,28,38,1.6,2.6)
+  }
+}
+/** The palace alone, without courts and streets, for the city in src/parisLater3d.js. The pyramid opened in 1989. */
+// It adds the long wings to the west, up to the pavilions of Flora and Marsan, plainly on their measured outline.
+export const palace=k=>{build(k,[...wings,west]);k.using({span:[1989,1e4]},()=>build(k,[pyramid]))}
 
 function tools(k,m,o,q){
   const {loose,block}=m,{spot,lines,up}=o

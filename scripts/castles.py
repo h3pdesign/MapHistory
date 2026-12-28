@@ -37,7 +37,7 @@ for count,line in enumerate((root/'data/castles.txt').read_text().splitlines(),1
         key,rank,*states = head.split()
         assert key not in keys and rank in '012' and states and all(fields)
         keys.add(key)
-        dates = [(kind,int(year),int(bool(about))) for kind,year,about in (re.fullmatch(r'([BSFORTX])(\d+)(~?)',state).groups() for state in states)]
+        dates = [(kind,int(year),int(bool(about))) for kind,year,about in (re.fullmatch(r'([BSFORTCX])(\d+)(~?)',state).groups() for state in states)]
         assert [year for _,year,_ in dates]==sorted(year for _,year,_ in dates)
         lon,lat,*plan = at[key]
         castles.append([int(rank),dates,lon,lat,name,german,en,de,compared.get(key,''),plan[0] if plan else '',*([key] if key in models and plan!=[key] else [])])
