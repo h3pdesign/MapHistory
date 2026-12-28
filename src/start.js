@@ -126,6 +126,20 @@ const donations=app?[]:[
   ['Patreon',HandHeart,'https://www.patreon.com/h3p']
 ]
 
+// The yellow button, in the header and larger at the foot of the page.
+function coffeeLink(){
+  const [name,icon,href]=donations[0],a=document.createElement('a'),span=document.createElement('span')
+  a.className='coffee'
+  a.href=href
+  a.target='_blank'
+  a.rel='noopener'
+  a.title=name
+  a.setAttribute('aria-label',name)
+  span.textContent=name
+  a.append(createElement(icon),span)
+  return a
+}
+
 export function createStart(go){
   const el=document.createElement('dialog')
   el.id='start'
@@ -137,13 +151,14 @@ export function createStart(go){
       <dl></dl>
     </div></div>
     <div class="wrap sectionCards"></div>
-    ${donations.length||touchApp?'<section class="wrap support"></section>':''}
+    ${donations.length||touchApp?`<section class="wrap support${donations.length?' donate':''}"></section>`:''}
     <section class="wrap support looks"></section>
     <section class="wrap support author"></section>
     <footer class="wrap"></footer></div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
+  if(donations.length)el.querySelector('header').append(coffeeLink())
   lookCards(el.querySelector('.looks'))
   const q=s=>el.querySelector(s),input=q('input')
   q('.by').onclick=event=>{
@@ -357,7 +372,7 @@ export function createStart(go){
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support Orbiseum','Orbiseum unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
-      <ul>${donations.map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul>`
+      <div class="ways">${coffeeLink().outerHTML}<ul>${donations.slice(1).map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul></div>`
     // The Mac app has its Pro screen in the app menu.
     if(touchApp){
       q('.support').innerHTML=`<div><h2>Orbiseum Pro</h2>

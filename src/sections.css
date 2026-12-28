@@ -72,6 +72,7 @@
 /* Tabs that the menu holds too give way where they do not fit. The menu then carries their mark. */
 @media(max-width:1320px){.sections:not(#_#_) .yields{display:none}.sections:not(#_#_) .holds{color:var(--accent);font-weight:640}.sections .holds:after{content:'';position:absolute;inset:auto 9px 0;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}}
 @media(max-width:1660px){:is(#battle,#research,body>header) .sections:not(#_#_) .yields{display:none}:is(#battle,#research,body>header) .sections:not(#_#_) .holds{color:var(--accent);font-weight:640}:is(#battle,#research,body>header) .sections .holds:after{content:'';position:absolute;inset:auto 9px 0;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}}
+@media(max-width:1439px){#start .sections:not(#_#_) .yields{display:none}#start .sections:not(#_#_) .holds{color:var(--accent);font-weight:640}#start .sections .holds:after{content:'';position:absolute;inset:auto 9px 0;height:3px;border-radius:3px 3px 0 0;background:var(--accent)}}
 @media(max-width:1400px){.sectioned #beta{display:none}.sectioned #import span,.sectioned #export span{display:none}}
 @media(min-width:901px) and (max-width:1000px){#research.tabbed header{gap:7px}.sections:not(#_#_) button{padding:0 5px;font-size:12px}}
 @media(min-width:901px) and (max-width:1720px){.sections button svg{display:none}}

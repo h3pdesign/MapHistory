@@ -3,8 +3,10 @@
 #start>header{flex:none;height:var(--head)}
 /* The signature belongs to the name, so the line that ends the name stands after it. */
 #start .brand:has(+.by){padding-right:0;border-right:0}
-/* This header has few buttons, so the name stays where other views show the sign alone. */
-@media(min-width:390px){#start .brand{font-size:21px;gap:10px}}
+/* The name stays where it fits. Without the back button a phone has room for it too. */
+@media(min-width:440px) and (max-width:900px),(min-width:1101px){#start .brand{font-size:21px;gap:10px}}
+@media(min-width:390px) and (max-width:439px){.atStart #start .brand{font-size:21px;gap:10px}}
+@media(max-width:360px),(min-width:901px) and (max-width:930px){#start>header{gap:7px!important}}
 #start .by{display:flex;align-items:center;gap:6px;flex:none;height:30px;margin-left:-5px;padding-right:12px;border-right:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;text-decoration:none}
 #start .by img{width:24px;height:24px;border-radius:50%}
 #start a.by:hover{color:var(--accent)}
@@ -369,13 +371,18 @@
 .support .primary{flex:none;height:44px;padding:0 22px}
 .support li a:hover{border-color:var(--accent);color:var(--accent)}
 .support li svg{flex:none;width:17px;height:17px;color:var(--accent)}
-.support li:first-child a{background:var(--fill);border-color:var(--fill);color:#fff}
-.support li:first-child a:hover{background:var(--accent-deep)}
-.support li:first-child svg{color:inherit}
+/* The yellow of Buy Me a Coffee, the same in every look, light and dark. */
+#start .coffee{display:flex;align-items:center;justify-content:center;flex:none;gap:7px;height:36px;padding:0 13px;border-radius:9px;background:#fd0;color:#16140a;font-size:13px;font-weight:650;white-space:nowrap;text-decoration:none}
+#start .coffee:hover{background:#ffe74d}
+.coffee svg{flex:none;width:18px;height:18px}
+#start .donate{padding:28px;border:2px solid #fd0}
+#start .donate h2{font-size:26px}
+.donate p{max-width:520px;font-size:15px}
+.ways{display:grid;flex:none;gap:12px}
+#start .ways .coffee{gap:11px;height:60px;padding:0 28px;border-radius:12px;font-size:19px}
+.ways .coffee svg{width:27px;height:27px}
 #start .author>img{flex:none;width:88px;height:88px;border-radius:50%}
 #start .author>div{flex:1}
-.author li:first-child a:not(:hover){background:none;border-color:var(--line);color:var(--text)}
-.author li:first-child a:hover{background:none;border-color:var(--accent);color:var(--accent)}
 #start footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0 34px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 #start footer p{flex:1 0 100%;margin:0;line-height:1.5}
 #start footer strong{color:var(--text);font-weight:600}
@@ -383,7 +390,7 @@
 #start a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
 @media(max-width:1000px){
   #start .support{flex-direction:column;align-items:stretch}
-  .support ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .support ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .wide ul{grid-template-columns:repeat(4,minmax(0,1fr))}
   .today{grid-template-columns:minmax(0,1fr)}
   .today .days{padding-right:20px}
@@ -398,7 +405,9 @@
 }
 @media(max-width:700px){
   #start .support{margin-bottom:22px;padding:17px 16px}
-  .support ul{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  #start .donate{padding:20px 16px}
+  .support ul{display:flex;flex-wrap:wrap}
+  .support li{flex:1 0 auto}
   .support li a{padding:0 8px}
   #start .wrap{width:calc(100% - 32px)}
   .hero{background-image:linear-gradient(color-mix(in srgb,var(--hero) 91%,transparent),color-mix(in srgb,var(--hero) 76.9%,transparent)),url(/start/header.webp)}
@@ -455,3 +464,5 @@
 }
 /* A phone held sideways shows the backdrop beside its camera. */
 #start::backdrop{background:var(--page)}
+/* On phones the header keeps only the cup. */
+@media(max-width:560px){#start>header .coffee{width:36px;padding:0}#start>header .coffee span{display:none}}
