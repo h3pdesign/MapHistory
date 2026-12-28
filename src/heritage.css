@@ -1,0 +1,58 @@
+#heritage{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--surface);color:var(--text);font-size:14px}
+:root:not([data-look]) #heritage{--line:light-dark(#d9dcde,#32403c);--accent:light-dark(#33506b,#a9c4dd);--fill:light-dark(#33506b,#44688a)}
+#heritage[open]{display:grid;grid-template:var(--head) minmax(0,1fr)/300px minmax(0,1fr)}
+#heritage header{grid-column:1/-1;height:auto;padding:0 14px;gap:10px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+#heritage h1{font-size:15px;font-weight:650;margin:0}
+#heritage.tabbed h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#heritage [hidden]{display:none!important}
+#heritage .controls{position:static;width:auto;max-height:none;overflow:auto;border-right:1px solid var(--line);background:var(--surface);scrollbar-width:thin}
+#heritage .controls section{padding:16px 14px;border:0;border-top:1px solid var(--line)}
+#heritage .controls h2,#heritage .card h3{display:block;height:auto;margin:0 0 8px;font-size:14px;font-weight:650;letter-spacing:0}
+#heritage p{margin:0 0 10px;font-size:13px;line-height:1.5;color:light-dark(#444b4f,var(--muted))}
+#heritage .controls label{display:grid;gap:5px;min-height:0;margin:12px 0 0;font-size:12.5px;font-weight:550}
+#heritage select{width:100%;height:36px;padding:0 10px;border:1px solid light-dark(#c6cbcf,var(--edge));border-radius:6px;background-color:var(--surface);color:var(--text);font-size:13px}
+#heritage .controls .check{display:flex;align-items:center;gap:8px;min-height:30px;margin:0;font-size:13px;font-weight:450}
+#heritage input[type=checkbox]{appearance:auto;width:15px;height:15px;margin:0;accent-color:var(--fill)}
+#heritage input[type=checkbox]:before{display:none}
+#heritage .count{margin:14px 0 6px;font-variant-numeric:tabular-nums}
+#heritage .count b{color:var(--text)}
+#heritage a{color:light-dark(#1b5fa8,#8fc0f2)}
+#heritage :is(button,a,select,input,canvas):focus-visible{outline:2px solid #2a78d6;outline-offset:1px}
+#heritage .stage{position:relative;overflow:hidden;min-width:0;background:#cfdde2}
+#heritage .stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+#heritage .stage>:is(.ground,.dots){pointer-events:none}
+#heritage .names{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#heritage .names:active{cursor:grabbing}
+#heritage .names:focus-visible{outline-offset:-3px}
+#heritage .stage>:is(.legend,.where,.card,.tip,.notice),#heritage .zoom button{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+#heritage .zoom{position:absolute;left:14px;top:14px;display:grid;gap:6px}
+#heritage .zoom button{width:36px;height:36px;border-radius:8px}
+#heritage .where{position:absolute;right:14px;top:14px;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+#heritage .legend{position:absolute;right:14px;bottom:14px;width:min(340px,calc(100% - 150px));padding:10px 12px;border-radius:10px;font-size:12px}
+#heritage .legend b{font-weight:600}
+#heritage .legend i{display:block;height:10px;margin:8px 0 4px;border-radius:3px}
+#heritage .legend span{display:flex;justify-content:space-between}
+#heritage .legend small{font-size:11.5px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#heritage .tip{position:absolute;pointer-events:none;padding:6px 9px;border-radius:6px;max-width:240px;font-size:12px;line-height:1.4}
+#heritage .tip b{display:block;font-weight:600}
+#heritage .card{position:absolute;right:14px;top:54px;width:310px;max-width:calc(100% - 28px);max-height:calc(100% - 160px);overflow:auto;padding:14px;border-radius:12px;box-shadow:var(--floating)}
+#heritage .card h3{margin-right:32px;font-size:16px;line-height:1.3}
+#heritage .card ul{margin:0 0 10px;padding:0;list-style:none}
+#heritage .card li{padding:6px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.4}
+#heritage .card li b{font-weight:600}
+#heritage .card li i{color:var(--muted)}
+#heritage .card li small{display:block;font-size:12px;color:var(--muted)}
+#heritage .shut{position:absolute;right:8px;top:8px;width:32px;height:32px}
+#heritage .links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+#heritage .links :is(a,button),#heritage .same button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border:1px solid light-dark(#c6cbcf,var(--edge));border-radius:8px;color:var(--text);font-size:13px;font-weight:550;text-decoration:none}
+#heritage .links svg{width:15px;height:15px}
+#heritage .same{display:flex;flex-wrap:wrap;gap:6px}
+#heritage .same button{height:32px;font-size:12.5px;font-weight:450}
+#heritage .notice{position:absolute;left:50%;top:40%;transform:translateX(-50%);padding:10px 16px;border-radius:8px;max-width:80%}
+@media(max-width:760px){
+  #heritage[open]{grid-template:50px minmax(320px,64dvh) auto/100%;overflow:auto}
+  #heritage .stage{grid-row:2}
+  #heritage .controls{grid-row:3;border:0;overflow:visible;padding-bottom:20px}
+  #heritage .legend{right:8px;bottom:8px;width:calc(100% - 16px);padding:7px 10px}
+  #heritage .card{inset:auto 8px 8px;width:auto;max-width:none;max-height:70%}
+}
