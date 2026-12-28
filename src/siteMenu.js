@@ -1,5 +1,5 @@
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
-import {Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,Landmark,Lightbulb,Map as MapIcon,MessageSquarePlus,MessageSquareWarning,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Pyramid,Ruler,Sailboat,Scale,Shield,Ship,Signpost,Sunrise,Swords,createElement} from 'lucide'
+import {Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,Landmark,Lightbulb,Map as MapIcon,MessageSquarePlus,MessageSquareWarning,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Pyramid,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Signpost,Sunrise,Swords,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {lookDots} from './looks.js'
 import {links} from './links.js'
@@ -10,7 +10,7 @@ const t=(en,de)=>language==='de'?de:en
 // Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
 export const groups=[
   [['Museums','Museen'],[
-    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,cities:Building2,sites:Pyramid,antiquity:Columns3,denmark:Sailboat,worldwars:Flower2,germany:Flag,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']],...app?[]:[[MessageSquarePlus,links.request,['Request an exhibit','Exponat wünschen']]]]],
+    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,cultures:Scroll,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,cities:Building2,sites:Pyramid,antiquity:Columns3,denmark:Sailboat,worldwars:Flower2,germany:Flag,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']],...app?[]:[[MessageSquarePlus,links.request,['Request an exhibit','Exponat wünschen']]]]],
   [['Maps and journeys','Karten und Reisen'],[
     [Ship,links.fleets,['Fleets in motion','Flotten in Bewegung']],[Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],

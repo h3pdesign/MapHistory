@@ -147,7 +147,8 @@ test('every museum takes its turn as the large one, never twice in a row',()=>{
     seen.add((last=next.id))
   }
   assert.ok(seen.size>1)
-  for(const {id} of museums)assert.ok(museums.some((m,i)=>nextMuseum(undefined,()=>i/museums.length).id===id),id)
+  // The middle of each share, because 15/22*22 is a little less than 15.
+  for(const {id} of museums)assert.ok(museums.some((m,i)=>nextMuseum(undefined,()=>(i+.5)/museums.length).id===id),id)
 })
 test('the castles, computers and benches on the start page exist, with a picture',async()=>{
   const pictures=[...castles3d.map(c=>c.picture),...startComputers.map(([event])=>exhibits[event]?.picture),...benches.map(({id})=>`./science/labs/bench-${id}.webp`)]

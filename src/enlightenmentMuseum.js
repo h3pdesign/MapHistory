@@ -1,4 +1,4 @@
-import {createElement,ArrowLeft,DoorOpen,Globe,Route,Users} from 'lucide'
+import {createElement,ArrowLeft,DoorOpen,Globe,Microscope,Route,Users} from 'lucide'
 import {onLanguage,languageButton} from './i18n.js'
 import {musicButton} from './musicSwitch.js'
 import {leaving} from './trail.js'
@@ -76,6 +76,7 @@ export function createEnlightenmentMuseum(leave){
       const doors=make('div','amDoors',own.id==='weimar'&&button('amToRoom',()=>visit({schiller:true}),createElement(DoorOpen),t('Schiller’s room','Schillers Zimmer')),
         own.id==='weimar'&&button('amToRoom',()=>visit({circle:true}),createElement(Users),t('The whole circle, year by year','Der ganze Kreis, Jahr für Jahr')),
         own.id==='revolution'&&button('amToRoom',()=>visit({revolution:true}),createElement(DoorOpen),t('Promise, terror and Georg Forster','Versprechen, Terror und Georg Forster')),trips.map(j=>journeyChip(j,house)),
+        own.id==='forerunners'&&link(links.science+'?culture=european',Microscope,t('What Europe’s scholars found out','Was Europas Gelehrte herausfanden')),
         own.id==='weimar'&&link(links.weimar,Globe,t('All 70 of the circle on the globe','Alle 70 des Kreises auf dem Globus')))
       if(doors.children.length)room.querySelector('.hallHead').after(doors)
       return {id:own.id,number:i+1,title:of(own.title),wall:own.wall,tiles,el:room}
