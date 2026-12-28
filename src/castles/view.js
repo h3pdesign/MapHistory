@@ -154,6 +154,11 @@ else if(kind==21.){
   ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.07*(1.-smoothstep(.1,.4,wide));
   ink=mix(ink,ink*vec3(.82,.98,.6),smoothstep(.5,.72,mid)*.4);bend+=along*(stalk-.5)*.5*near_;bend.y-=(1.-smoothstep(0.,.3,layer))*.06*near_;
 }
+else if(kind==24.){
+  // Smooth casing: large blocks set so closely that a joint is only a hair. u and v count blocks and courses.
+  float row=floor(vWall.y),x=vWall.x*(.8+.4*hash(vec2(row,3.)))+hash(vec2(row,24.))*7.;vec2 cell=vec2(fract(x),fract(vWall.y)),edge=min(cell,1.-cell);float fine=1.-smoothstep(.06,.4,wide),line=1.-smoothstep(.008,.02+wide*1.3,min(edge.x*1.6,edge.y));
+  ink*=.9+.1*big+.07*(mid-.5);ink*=1.+(hash(vec2(floor(x)+row*17.,row))-.5)*.09*fine;ink*=1.-line*.26*fine;
+}
 else if(kind==17.){
   // The front of a town house: u counts its bays, v its floors.
   vec2 c=fract(vWall),cell=floor(vWall);float a=max(wide,.012),low=step(vWall.y,1.),tone=hash(cell+vInk.xy*40.);
@@ -266,7 +271,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
   const setSun=own=>{if((own||null)!==given)setTime(time,own||null)}
   let dirty=true
   setTime('day');sun.target.position.set(c[0],0,c[1]);sun.castShadow=true
-  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:1500});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12;sun.shadow.radius=small?1.4:2.2
+  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:Math.max(1500,c[2]*5)});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12;sun.shadow.radius=small?1.4:2.2
   scene.add(sun,sun.target,around_)
   const dome=new T.Mesh(own(new T.SphereGeometry(24000,24,16)),own(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:light,vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform vec3 uHigh,uLow,uGlow,uSun,uCloud,uCloudShade;uniform float uStars;${noise}${airs}${heavens}
 void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uCloud,uCloudShade,uStars),1.);
