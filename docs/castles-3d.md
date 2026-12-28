@@ -180,7 +180,7 @@ Coburg is a further landscape: `coburghofgarten` shows the court garden (its sma
 - `shaft` pushes a profile along a passage and turns it inside out, so that a cut shows it hollow. Places are written in the inches of Petrie's survey.
 - `rooms:true` in a castle names the rooms as soon as it is cut open, instead of its outer parts.
 - A hollow in the ground (`pit` in `gizaTemples.js`) is drawn by hand; `land` presses the coarse ground down below it and a strip around it hides the step.
-- Egyptian places have no line in `data/castles.txt`; `EGYPT` in `scripts/castle_around.py` gives their small map.
+- Egyptian places have no line in `data/castles.txt`; `scripts/castle_around.py` reads `spot` from the castle's file for their small map.
 
 ## Credits
 
