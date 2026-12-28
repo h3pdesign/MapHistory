@@ -41,7 +41,7 @@ for(const {id,title,load} of own){
     for(const [to,name] of country.ways){assert.ok(to[0]==='#'||names.has(to),to);assert.ok(both(name))}
     for(const h of halls){
       assert.ok(both(h.title)&&both(h.text)&&(typeof h.dates==='string'||both(h.dates))&&/^#[0-9a-f]{6}$/.test(h.wall),h.id)
-      for(const [figure,words] of h.facts||[])assert.ok((typeof figure==='string'?/^[\d →–]+$/.test(figure):both(figure))&&both(words),`${h.id}: ${figure}`)
+      for(const [figure,words] of h.facts||[])assert.ok((typeof figure==='string'?/^[\d →–%]+$/.test(figure):both(figure))&&both(words),`${h.id}: ${figure}`)
       for(const [href,words,note] of h.doors||[]){assert.ok(both(words)&&both(note),href);await leads(href,h.id)}
       if(h.map!==undefined)await there(`countries/${id}/maps/${h.map}.webp`)
     }
