@@ -139,6 +139,8 @@ final class RemoteTests: XCTestCase {
         let app=launch("history")
         focus(app.buttons["Battles"],.down,in:app)
         remote.press(.select)
+        // The count stands below the topics and the switches, at first below the screen.
+        focus(app.buttons["Art and music"],.down,in:app)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS ' events · '")).firstMatch.waitForExistence(timeout:10))
         remote.press(.playPause)
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:10))
@@ -1877,14 +1879,15 @@ final class RemoteTests: XCTestCase {
             return app
         }
         let app=choose(1)
-        XCTAssertEqual(app.buttons["looks"].value as? String,"Parchment")
-        snapshot("Start page in parchment")
+        XCTAssertEqual(app.buttons["looks"].value as? String,"Orbiseum green")
+        snapshot("Start page in green")
         app.terminate()
         let again=launch("")
         XCTAssertTrue(again.buttons["looks"].waitForExistence(timeout:30))
-        XCTAssertEqual(again.buttons["looks"].value as? String,"Parchment")
+        XCTAssertEqual(again.buttons["looks"].value as? String,"Orbiseum green")
         again.terminate()
-        XCTAssertEqual(choose(0).buttons["looks"].value as? String,"Orbiseum green")
+        XCTAssertEqual(choose(0).buttons["looks"].value as? String,"Terracotta")
+        snapshot("Start page in terracotta")
     }
     /// Every result of the search has a page, and those of the newer museums open it.
     func testSearchLinks() {
@@ -2804,7 +2807,8 @@ final class RemoteTests: XCTestCase {
     func testVictory() {
         let app=launch("ships",["-penDrawing","NO"])
         let special=app.buttons["shipSpecial victory-1795"]
-        XCTAssertTrue(special.waitForExistence(timeout:30))
+        XCTAssertTrue(app.buttons["part all"].waitForExistence(timeout:30))
+        // The large drawings stand below the filters, at first below the screen.
         focus(special,.down,in:app)
         remote.press(.select)
         let deck=app.buttons["sheet middle"]
