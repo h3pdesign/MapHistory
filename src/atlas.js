@@ -11,7 +11,7 @@ import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPa
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {music,onMusic,setMusic,setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Eye,EyeOff,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Bike,Car,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Eye,EyeOff,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Bike,Car,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {islands} from './islands.js'
@@ -35,7 +35,7 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import {onShipSize,shipControls,shipSize,shipStyle,stopSize} from './shipSize.js'
-import {SHIP,drawShip,keel,moorings,shipPicture,flies,vesselFor,vesselName} from './ships.js'
+import {SHIP,drawShip,keel,moorings,shipPicture,flies,onFoot,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
@@ -390,7 +390,7 @@ export function createAtlas(){
   let look=shipStyle()
   onShipSize(()=>{
     if(look!==shipStyle()){look=shipStyle();journeyRows()}
-    if(tour&&vessel)dress()
+    if(tour&&sign)dress()
     draw()
   })
   let frosted
@@ -951,7 +951,7 @@ export function createAtlas(){
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
       const [x,y]=projection(location)
-      if(vessel){const grown=fit()*sharpness()/pin.firstChild.width;if(grown>1.2||grown<.75)dress()}
+      if(sign){const grown=fit()*sharpness()/pin.firstChild.width;if(grown>1.2||grown<.75)dress()}
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
       pin.style.transform='translate('+(x-spotOf[0])+'px,'+(y-spotOf[1])+'px)'
       heading(x,y)
@@ -1317,7 +1317,7 @@ export function createAtlas(){
     }
   }
   // The place on the course within the sign that travels, from its upper left corner.
-  let spotOf=[18,18],vessel=null,left=false
+  let spotOf=[18,18],vessel=null,sign=null,left=false
   const berths=new WeakMap()
   const sharpness=()=>Math.min(3,Math.max(2,devicePixelRatio||1))
   // A picture of its own of a vessel, for the page.
@@ -1330,26 +1330,29 @@ export function createAtlas(){
     return copy
   }
   const byWheel={pekingparis:Car,stinnes:Car,croisiere:Car,'hedin-1933':Car,stevens:Bike,murphy:Bike}
-  // Sizes the ship that travels for the zoom, without drawing it anew.
+  // Sizes the ship or the walker that travels for the zoom, without drawing it anew.
   function fit(){
-    const wide=(host.clientWidth<600?88:100)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(vessel)
+    const wide=(host.clientWidth<600?88:100)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(sign)
     spotOf=[wide*u,tall*v]
     pin.style.width=wide+'px';pin.style.height=tall+'px'
     return wide
   }
   function dress(){
-    pin.classList.toggle('ship',!!vessel)
-    if(vessel){
-      pin.replaceChildren(copyOf(vessel,fit(),left))
+    const wheels=tour.mode==='land'&&Object.hasOwn(byWheel,tour.id)?byWheel[tour.id]:null
+    sign=vessel||(wheels?null:onFoot(tour.mode))
+    pin.classList.toggle('ship',!!sign)
+    pin.classList.toggle('foot',!!sign&&!vessel)
+    if(sign){
+      pin.replaceChildren(copyOf(sign,fit(),left))
     }else{
       pin.style.width=pin.style.height=''
       spotOf=[18,18]
-      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:tour.mode==='air'?Plane:tour.mode==='land'&&Object.hasOwn(byWheel,tour.id)?byWheel[tour.id]:['land','polar'].includes(tour.mode)?Footprints:Sailboat))
+      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:tour.mode==='air'?Plane:wheels||Sailboat))
     }
   }
-  // The bow points where the journey goes on the screen. On a course straight up or down it stays as it was.
+  // The bow, or the walker, points where the journey goes on the screen. On a course straight up or down it stays as it was.
   function heading(x,y){
-    if(!vessel||!tour.sample.next)return
+    if(!sign||!tour.sample.next)return
     const [a,b,front]=screenPoint(tour.sample.next,scene)
     if(!(front>0)||Math.abs(a-x)<=Math.abs(b-y)*.35||Math.abs(a-x)<.01||a<x===left)return
     left=a<x

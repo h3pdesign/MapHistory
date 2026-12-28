@@ -748,3 +748,24 @@ export function capsule(c){
   for(const a of [-.7,.3,1.3]){c.beginPath();c.arc(150,90,24,a,a+.45);c.strokeStyle='#8f9aa1';c.lineWidth=2;c.stroke()}
   dot(c,164,84,7,'#26404f');dot(c,166,82,2.4,'#cfe9f5');stroke(c,[[122,64],[108,34]],'#8f9aa1',2);stroke(c,[[122,116],[108,146]],'#8f9aa1',2)
 }
+
+// People on foot, flat and from the side. Their soles stand where the keel of a ship lies on the course.
+export const walker=({coat='#b5482a',legs='#4a3b2c',pack='#5d6b3a',hat='#6b4524',hood})=>c=>{
+  const limb=(points,colour,width)=>{line(c,points);c.strokeStyle=colour;c.lineWidth=width;c.stroke()}
+  limb([[139,64],[147,163]],WOOD,5)
+  // The far leg pushes off behind, the near one steps ahead.
+  limb([[94,104],[86,134],[66,158]],DARK,15);limb([[65,160],[74,162]],'#241a12',11)
+  c.beginPath();c.roundRect(55,48,32,50,10);c.fillStyle=pack;c.fill()
+  c.beginPath();c.roundRect(53,37,34,14,7);c.fillStyle='#d9c08a';c.fill()
+  limb([[101,104],[116,131],[117,158]],legs,16);limb([[118,160],[128,161]],'#241a12',12)
+  fill(c,[[84,46],[111,46],[119,78],[122,116],[79,116]],coat)
+  limb([[101,58],[113,83],[139,82]],coat,12);dot(c,141,82,6.5,'#e8b98f')
+  limb([[80,93],[120,93]],DARK,5)
+  if(hood){
+    dot(c,100,29,20,coat);dot(c,107,30,13.5,hood);dot(c,110,30,9.5,'#e8b98f')
+  }else{
+    dot(c,103,30,14,'#e8b98f')
+    c.beginPath();c.roundRect(89,5,28,20,7);c.fillStyle=hat;c.fill()
+    limb([[80,24],[127,24]],hat,7)
+  }
+}

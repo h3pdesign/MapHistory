@@ -1,5 +1,5 @@
 import {geoDistance,geoInterpolate} from 'd3-geo'
-import {edges,SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,sketch,solid,steamer,submarine,warship} from './shipArt.js'
+import {edges,SHEET,SEA,airship,balloon,bathyscaphe,bismarck,boat,britishShip,canoe,capsule,dhow,dinghy,doubleCanoe,egyptian,galley,junk,longship,marks,near,plane,raft,reed,sailing,sketch,solid,steamer,submarine,walker,warship} from './shipArt.js'
 import {shipStyle} from './shipSize.js'
 
 // The vessels of the expeditions, drawn like the real ones where their look is known, otherwise like the type of their
@@ -202,6 +202,10 @@ export const vessels={
   catalina:['Catalina flying boat','Flugboot Catalina',plane({colour:'#dfe4e6',floats:true,nose:false})]
 }
 
+// Who travels on foot, over land and over ice. They are no vessels, so the register of ships leaves them out.
+const figures={walker:walker({}),icewalker:walker({coat:'#2f5f8c',legs:'#33383f',pack:'#8c6239',hood:'#f4ead6'})}
+export const onFoot=mode=>mode==='land'?'walker':mode==='polar'?'icewalker':null
+
 // Which vessel each journey sails or flies in. @n: from its stop n on. river= and ice= are for those stretches alone,
 // ice= for a ship that drifts with the ice. Journeys on foot or by sledge between voyages keep their own sign.
 const lists={
@@ -249,21 +253,21 @@ export const KEEL=[.5,(SEA+16+EDGE)/SHIP[1]]
 const inAir=new Set(['ornen','orbiter','norge','italia','zeppelin','l59','lz126','hindenburg','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina','cruiser1924'])
 export const flies=name=>inAir.has(name)
 export const keel=name=>inAir.has(name)?[.5,.5]:KEEL
-// Aeroplanes and balloons are drawn with depth in both styles.
-const still=new Set(['ornen','orbiter','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina','cruiser1924'])
+// Aeroplanes and balloons are drawn with depth in both styles, people on foot are flat in both.
+const still=new Set(['walker','icewalker','ornen','orbiter','vimy','wal','spirit','lockheed','fokker','ford','jason','klemm','polarstar','electra','vostok','catalina','cruiser1924'])
 export function shipPicture(name,wide,left=false,style=shipStyle()){
   const deep=style==='solid'&&!still.has(name),key=name+wide+left+deep
   if(pictures.has(key))return pictures.get(key)
-  const scale=wide/SHIP[0],sheet=()=>Object.assign(document.createElement('canvas'),{width:Math.ceil(wide),height:Math.ceil(SHIP[1]*scale)})
+  const paint=figures[name]||vessels[name][2],scale=wide/SHIP[0],sheet=()=>Object.assign(document.createElement('canvas'),{width:Math.ceil(wide),height:Math.ceil(SHIP[1]*scale)})
   const art=sheet(),c=art.getContext('2d')
   if(left){c.translate(art.width,0);c.scale(-1,1)}
   c.scale(scale,scale);c.translate(EDGE,EDGE);c.lineJoin=c.lineCap='round'
   const air=sheet()
   sketch(scale,air.getContext('2d'),()=>{
-    if(!deep)return vessels[name][2](c)
+    if(!deep)return paint(c)
     // What lies behind the masts and the water go below the rest.
     const far=sheet(),sea=sheet()
-    solid(vessels[name][2],c,far.getContext('2d'),sea.getContext('2d'),Math.max(1,.5/scale))
+    solid(paint,c,far.getContext('2d'),sea.getContext('2d'),Math.max(1,.5/scale))
     c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-over'
     c.drawImage(far,0,0);c.drawImage(sea,0,0)
   })
