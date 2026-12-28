@@ -116,6 +116,15 @@ else if(kind==13.){ink=float3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(float3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(float2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
+else if(kind>18.5&&kind<20.5){
+  // Rubble of uneven stones (19) and cobbles (20): cells around scattered points, the mortar where two cells meet.
+  float2 size=kind==19.?float2(.46,.27):float2(.2,.17),q=vWall/size,at=floor(q),f=q-at,first=float2(9.),second=float2(9.),own=at;float d1=9.,d2=9.;
+  for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){float2 g=float2(i,j),o=g+.12+.76*float2(hash(at+g+kind),hash((at+g)*1.7+31.))-f;float d=dot(o,o);if(d<d1){d2=d1;second=first;d1=d;first=o;own=at+g;}else if(d<d2){d2=d;second=o;}}
+  float2 way=normalize(second-first+1e-5);float gap=dot(.5*(first+second),way),blur=wide/size.y,joint=1.-smoothstep(.03,.1+blur,gap),fine=1.-smoothstep(.25,.9,blur),tone=hash(own+3.),hue=hash(own*2.3+11.);
+  ink*=1.+(tone-.5)*(kind==19.?.62:.36)*mix(.3,1.,fine);ink=mix(ink,ink*(hue>.78?float3(1.16,.88,.7):hue<.3?float3(.86,.92,.98):float3(1.04,1.,.9)),.75*fine);
+  ink=mix(ink,kind==19.?vInk.rgb*vInk.rgb*float3(.96,.93,.86):ink*.5,joint*fine*.8);bend+=(along*way.x+(abs(face.y)<.8?float3(0,1,0):float3(0,0,1))*way.y)*(1.-smoothstep(0.,.24,gap))*.34*fine;bend+=along*(grain(vAt*5.,face)-.5)*.3*near;
+  float run=abs(face.y)<.6?cloud(float2(vWall.x*1.7,vWall.y*.09)):.5;ink*=.74+.36*big+.18*(mid-.5)+.24*(run-.5);ink=mix(ink,ink*float3(.7,.73,.66),smoothstep(.55,.85,mid*.55+run*.5)*.5);
+}
 else if(kind==18.){
   // Limestone: weathered patches, beds, clefts and grain, by the place in space, so that nothing is stretched on a steep wall.
   float3 q=vAt+(float3(big,mid,grain(vAt*.21,face))-.5)*3.;float near_=1.-smoothstep(.1,.6,wide),bed=grain(q*float3(.4,1.1,.4),face),stone=grain(vAt*2.1,face),fine=grain(vAt*7.,face);
@@ -128,6 +137,25 @@ else if(kind==21.){
   float near_=1.-smoothstep(.03,.14,wide),stalk=soft(float2(vWall.x*34.,vWall.y*2.3)),tuft=cloud(float2(vWall.x*5.,vWall.y*1.1)),layer=fract(vWall.y/.46+(tuft-.5)*1.3);
   ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.07*(1.-smoothstep(.1,.4,wide));
   ink=mix(ink,ink*float3(.82,.98,.6),smoothstep(.5,.72,mid)*.4);bend+=along*(stalk-.5)*.5*near_;bend.y-=(1.-smoothstep(0.,.3,layer))*.06*near_;
+}
+else if(kind==22.){
+  // Wattle: rods that run before one stake and behind the next.
+  float fine=1.-smoothstep(.012,.05,wide),rod=vWall.y/.05,row=floor(rod),x=vWall.x/.38+fmod(row,2.),over=sin(x*3.1416),f=fract(rod)*2.-1.;
+  ink*=.76+.5*cloud(float2(vWall.x*.8,vWall.y*4.));ink*=1.+(hash(float2(row,floor(x)))-.5)*.4*fine;ink*=mix(.8,(.66+.42*over)*(1.-.6*f*f*f*f),fine);
+  if(abs(face.y)<.8)bend.y+=f*.5*fine;bend+=along*cos(x*3.1416)*.3*fine;
+}else if(kind==23.){
+  // Clay on wattle: patched, cracked by drying, darkened by splashes at the foot. v counts from the floor.
+  float near_=1.-smoothstep(.01,.05,wide),patch_=smoothstep(.52,.6,cloud(vWall*.8+7.)),crack=1.-smoothstep(0.,.02+wide*.5,abs(soft(vWall*3.1+mid*3.)-.5));
+  ink*=.8+.26*mid+.12*(big-.5);ink=mix(ink,ink*float3(1.14,1.08,.97),patch_*.6);ink*=1.-.26*crack*near_*(1.-patch_);ink*=.94+.12*soft(vWall*float2(9.,26.));
+  ink*=1.-.34*(1.-smoothstep(0.,.55,vWall.y+(mid-.5)*.5));bend+=along*(soft(vWall*4.)-.5)*.3*near_;
+}else if(kind==24.){
+  // Open ground, by the place in space: earth with mud and straw where the colour is brown, grass where it is green. u above 10000: earth that turns to grass, the rest its share.
+  float2 p=vAt.xz;float wide_=length(fwidth(p)),near_=1.-smoothstep(.05,.3,wide_),spots=cloud(p*.33),fine_=cloud(p*1.9),grit=soft(p*8.);
+  if(vWall.x>1e4)ink=mix(ink,float3(.205,.29,.08),smoothstep(.4,.62,vWall.x-1e4+(spots-.5)*.9+(fine_-.5)*.5));
+  float turf=smoothstep(.98,1.12,ink.g/max(ink.r,1e-4));ink*=.8+.34*spots+.3*(fine_-.5)+.34*(grit-.5)*near_;
+  ink=mix(ink,ink*mix(float3(.6,.55,.5),float3(1.2,1.05,.8),turf),smoothstep(.5,.72,spots)*.6);
+  ink=mix(ink,float3(.42,.35,.19),step(.982,hash(floor(float2(p.x*.8+p.y*.6,p.y*.8-p.x*.6)*float2(4.2,26.))))*near_*(1.-turf)*.45);ink*=1.+(soft(p*21.)-.5)*.7*turf*near_;
+  bend+=(float3(grit,0.,soft(p*7.+5.))-.5)*float3(1.,0.,1.)*mix(.5,.9,turf)*near_;
 }
 else if(kind==17.){
   // The front of a town house: u counts its bays, v its floors.
