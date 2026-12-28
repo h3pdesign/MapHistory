@@ -6,6 +6,8 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 
 [`#antiquity`](https://orbiseum.com/#antiquity) is the Roman and Greek museum. It covers two civilisations instead of a country: 16 halls that gather what the site has on them, 20 inscribed stones and a guide to reading them, `#antiquity?hall=reading`.
 
+[`#egypt`](https://orbiseum.com/#egypt) is the Egyptian museum: 16 halls from the first farmers to today, 55 objects of the Metropolitan Museum of Art, and what the site has on Egypt. `#egypt?hall=mastaba` tells how the pyramid came out of the mastaba, with a drawing at one scale (`src/countries/egypt/bench.js`) and the place itself in 3D, `#castles?castle=saqqara`.
+
 | What | Where |
 | --- | --- |
 | Page of the museum, search, plan of the halls | `src/countryMuseum.js`, `src/countryMuseum.css` |
@@ -15,6 +17,7 @@ A museum of this kind tells the history of one country hall by hall: pictures wi
 | List of the museums | `src/countries/index.js` |
 | One country: halls, exhibits, pictures | `src/countries/ID/index.js`, `halls.js`, `works.js`, `pictures.json` |
 | Files on Wikimedia Commons | `data/country-museum-ID.txt` |
+| Every event of a hall’s years | `src/countries/events.js` |
 | Inscriptions: letters, carved stone, reading page, guide | `src/stones` |
 | Pictures and maps | `public/countries/ID` |
 | Tests, for every country | `src/countryMuseum.test.js` |
@@ -28,6 +31,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 - `facts`: `[number, words]`, shown large. Name the source of each below.
 - `doors`: `[link, title, line]` to a theme or another museum.
 - `area` and `frame`: the theme of History that its map shows, and the part of the world, `[west, south, east, north]`, where they differ from the museum’s own.
+- `span`: the first and the last year; the hall then lists every event of these years in the museum’s theme, with links to the map. The halls of one museum should follow each other without a gap.
 - `extra`: a name; the function `extra` of the museum builds what stands there, such as the guide to inscriptions.
 - `quiet: true`: a sober hall. The tests let no soldiers, aircraft or battles stand there.
 
@@ -64,6 +68,13 @@ An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what 
 - The red paint is a reconstruction and says so. Only where `traces` is set was paint found.
 - The song of Seikilos stands without its musical notes.
 - The texts of the halls were written from general knowledge.
+
+## Egypt: sources and limits
+
+- The objects and what is said of them follow their pages at the Metropolitan Museum of Art, whose pictures are in the public domain (CC0). `data/country-museum-egypt.txt` lists them by number, `python3 scripts/egypt_cut.py FOLDER NAME` loads them and takes away the background; outlines drawn by hand stand in the script.
+- The drawing in the hall of the mastaba: tomb 3505 at Saqqara after [Emery’s sizes](https://purl.stanford.edu/gm831kt7951), Perneb after [Lythgoe and Ransom, 1916](https://archive.org/details/tombofpernebwith00metr), Djoser after [Madain Project](https://madainproject.com/pyramid_of_djoser) and [Smarthistory](https://smarthistory.org/step-pyramid-complex-saqqara/), Khufu after Petrie. The height of tomb 3505, the heights of the single steps and the place of the older stages inside are estimates.
+- Years before 700 BCE differ by some decades from book to book. The museum uses those of the events on the map.
+- Maps stand only in halls whose borders another theme draws. Before 1300 BCE the map has no borders for Egypt.
 
 ## German history: sources
 

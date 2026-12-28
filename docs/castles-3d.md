@@ -82,6 +82,10 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 
 A castle with `signs:atlas` can use the surface `GLYPH`: `atlas(size)` paints signs and figures once into a picture, and `carving` in `view.js` cuts them into the stone and colours them. Apple TV has no such picture and shows these walls plain. `egyptian(k)` gives `figure`, `part`, `wide`, `text` and `statue`; `figure(kind)` is one closed skin, for colossi and pillars alike. The signs are outlines of Noto Sans Egyptian Hieroglyphs (SIL Open Font License 1.1).
 
+`saqqara.js` shows Djoser's Step Pyramid growing out of a mastaba. `saqqaraLand.js` turns the plan of the precinct by 3.7 degrees: everything is drawn in p (east) and q (south) from the middle of the pyramid and laid out by `at(p,q)`. `saqqaraPyramid.js` has the four stages, the thin gaps that show the older ones in a cut, and what lies below; `saqqaraPrecinct.js` the wall, courts and chapels; `saqqaraMastaba.js` the opened tomb of Perneb. The years of the stages within the reign, the ramp and the place of the older stages inside are assumed, and the texts say so.
+
+A cut may have a year as its fifth value. The view then goes to that year first, as for the mastaba, which is three hundred years younger than the pyramid.
+
 `abusimbel.js` is the pattern for halls in the rock. `abusimbelRock.js` cuts the front into the cliff and keeps rock and rooms closed bodies, `abusimbelHalls.js` fills the rooms. `underground` is the level down to which the camera may go inside the hill while it is cut open; the paint in there then needs no lamp.
 
 ## Good to know

@@ -109,6 +109,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Castles and palaces](https://orbiseum.com/#castles) | Nearly 300 models on tables in halls by age, and what each part of a castle was for |
 | [Cities in 3D](https://orbiseum.com/#cities) | Great cities from Athens to Berlin as models on tables, each in several years, and old towns of today |
 | [Archaeological sites](https://orbiseum.com/#sites) | Temples, tombs and lost cities from Stonehenge to Angkor, in 3D and as 123 ground plans that grow stage by stage |
+| [Egypt](https://orbiseum.com/#egypt) | From [mastaba to pyramid](https://orbiseum.com/#egypt?hall=mastaba) in a drawing to click through, and 16 halls from the first boats on the Nile to the Suez Canal |
 | [Greece and Rome](https://orbiseum.com/#antiquity) | 16 halls from Knossos to Constantine, and 20 inscribed stones drawn letter by letter, translated, with a [guide to reading them](https://orbiseum.com/#antiquity?hall=reading) |
 | [Danish history](https://orbiseum.com/#denmark) | 18 halls from the Ice Age to today with 114 pictures, castles in 3D, maps of the borders and the wars of 1848 and 1864 |
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals, the march on Moscow and the wars of liberation |

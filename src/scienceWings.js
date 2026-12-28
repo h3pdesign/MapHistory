@@ -11,7 +11,7 @@ export const wings={
   roman:{wall:'#98402f',frieze:[32,line('M3 3V9A10 12 0 0 0 23 9V3','M8 3V8A5 7 0 0 0 18 8V3','M28 3V21M24.5 15L28 21L31.5 15')],piece:'A cup that changes its colour',
     ways:[['antiquity','#antiquity?hall=towns','Life in Roman towns','Leben in römischen Städten'],['cities','#rome-3d','Walk through ancient Rome','Durch das antike Rom gehen'],['rulers','#rulers?show=emperors','The emperors','Die Kaiser'],['sites','#sites?hall=romans','Cities of the Empire','Städte des Reiches']]},
   egyptian:{wall:'#9c7434',frieze:[36,line('M18 23V13C9 13 7 7 7 2C12 3 16 7 18 13C20 7 24 3 29 2C29 7 27 13 18 13V1','M0 10C3 15 3 19 0 23M36 10C33 15 33 19 36 23','M0 23H36')],piece:'A ceiling full of stars for Senenmut',
-    ways:[['sites','#sites?hall=nile','Along the Nile','Am Nil'],['art','#art','Art of the Egyptians','Kunst der Ägypter'],['biology','#biology?part=body','The human body','Der menschliche Körper']]},
+    ways:[['egypt','#egypt?hall=mastaba','From the mastaba to the pyramid','Von der Mastaba zur Pyramide'],['sites','#sites?hall=nile','Along the Nile','Am Nil'],['art','#art','Art of the Egyptians','Kunst der Ägypter'],['biology','#biology?part=body','The human body','Der menschliche Körper']]},
   mesopotamian:{wall:'#2c4389',frieze:[28,`<circle cx="14" cy="12" r="9.5"/><circle cx="14" cy="12" r="2.4"/>`+line(spokes(8,14,12,3.6,9))+line('M0 23H28M0 1H28')],piece:'The Venus tablet of Ammisaduqa',
     ways:[['sites','#sites?hall=rivers','Cities between the rivers','Städte zwischen den Strömen'],['science','#science?astronomers','The great astronomers','Die großen Astronomen']]},
   persian:{wall:'#1f7480',frieze:[32,star(16,12,10.5)+line('M0 6L6 12L0 18M32 6L26 12L32 18')],piece:'Ulugh Beg’s observatory',

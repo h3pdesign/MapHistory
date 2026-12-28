@@ -9,9 +9,11 @@ import {button,make,of,plain,t} from './biology/parts.js'
 import {borders,mapLink,mapPicture,yearText} from './countries/borders.js'
 import {borrow,kindOf} from './countries/borrowed.js'
 import {countries} from './countries/index.js'
+import {eventList} from './countries/events.js'
 import {frame,link,piecePage,yearOf} from './countries/page.js'
 import './countryMuseum.css'
 import './stones/stones.css'
+import './countries/egypt/bench.css'
 
 // The museum of a country's history: halls in the order of time with pictures, a map of the borders in each, and what the other parts of the site have on it.
 // The countries stand in src/countries. docs/country-museums.md tells how to add one and how its files are written.
@@ -68,6 +70,10 @@ export function createCountryMuseum(id,leave){
       doors.setAttribute('aria-label',t('Go on from here','Von hier aus weiter'))
       const floor=box.querySelector('.hallFloor')
       floor?floor.before(doors):box.append(doors)
+    }
+    if(own.span){
+      const happened=eventList(country.area,own.span),floor=box.querySelector('.hallFloor')
+      floor?floor.before(happened):box.append(happened)
     }
     return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,words:plain(own.title.join(' ')),el:box}
   }
