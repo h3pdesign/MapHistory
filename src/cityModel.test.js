@@ -163,6 +163,10 @@ async function timedCity(city,years,{height:highest=110,house:tallest=30}={}){
 }
 test('Paris from 1889 to today has its tower, monuments and houses',async()=>{
   const {houses,trees,at}=await timedCity(parisLater3d,[1889,1930,2026],{height:331,house:128})
+  // The slope below Sacré-Cœur is finer than the ground around it, and falls by 40 metres from the square to the foot of the garden.
+  const nx=9,ny=13,heights=new Float32Array(nx*ny).fill(100),slope=year=>parisLater3d.form({heights,nx,ny,dx:50,dz:50,x1:200,z1:200,place:()=>[0,0],year,ground:()=>100}),[old,new_]=[slope(1889),slope(2026)]
+  assert.ok(Math.abs(new_(8,48)-123.5)<1.5&&Math.abs(new_(20,196)-83)<2&&Math.abs(old(8,48)-123.5)<2&&new_(0,-300)===undefined)
+  assert.ok(new_(14,120)<103&&old(14,120)>new_(14,120))
   assert.ok(at(1889)>60000&&at(1930)>at(1889)&&at(2026)>at(1930)&&at(2026)<130000&&trees.length>30000)
   assert.ok(houses.filter(h=>h.sure===2).every(h=>h.last<Infinity))
   assert.deepEqual(new Set(houses.map(h=>h.kind)).size,8)
