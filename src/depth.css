@@ -1,0 +1,34 @@
+/* A painting to step into. The dark frame around it comes from src/atelier.css. */
+.depth .easel canvas{cursor:grab;outline:0}
+.depth .easel canvas:active{cursor:grabbing}
+.depth .easel canvas:focus-visible{box-shadow:inset 0 0 0 2px #e2b566;border-radius:12px}
+.depth .easel p,.depth [data-eye]{z-index:1}
+.depth .easel p{pointer-events:none;padding-top:30px;font-size:13px;color:#cfc5b7}
+.depth [data-eye]{position:absolute;right:14px;top:14px;height:38px;padding:0 14px;gap:8px;border-radius:19px;background:#14110ecc;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.depth [data-eye].away{opacity:1;visibility:visible}
+.depth [data-eye] svg,.depth .switches svg{width:16px;height:16px}
+.depth .tale{grid-template-rows:auto auto;align-content:safe center;gap:22px;overflow:auto}
+.depth .taleText{overflow:visible;max-height:none}
+.depth .found{min-height:1.6em;margin-top:10px;font-weight:600;color:#e2b566}
+.tries{display:grid;gap:13px}
+.try{display:grid;gap:7px;--fill:#e2b566;--track:#ffffff30}
+.try b{font-size:13px;font-weight:600}
+.try input[type=range]{--bar:linear-gradient(to right,var(--fill) var(--pct),var(--track) var(--pct));height:24px;margin:0;padding:0;border:0;background:var(--bar) center/100% 5px no-repeat;touch-action:none}
+.try input::-webkit-slider-thumb{width:20px;height:20px}
+.try input::-moz-range-thumb{width:18px;height:18px}
+.try input:focus-visible{outline:2px solid #e2b566;outline-offset:2px}
+.try input[type=text]{height:42px;padding:0 12px;border:1px solid #ffffff40;border-radius:8px;background:#ffffff12;color:#fff;font:inherit;font-size:16px}
+.ends{display:flex;align-items:center;gap:10px}
+.ends input{flex:1;min-width:0}
+.ends small{font-size:12px;color:#b9ad9c;white-space:nowrap}
+.switches{display:flex;flex-wrap:wrap;gap:8px}
+.depth .switches button{height:38px;padding:0 13px;gap:7px;border-radius:19px;font-size:13px}
+.depth .switches [aria-pressed=true]{background:#e2b566;border-color:#e2b566;color:#1d1408}
+.depth .switches .keep{border-color:#e2b566}
+@media(max-width:900px) and (orientation:portrait),(max-width:640px){
+  .depth{grid-template-rows:auto minmax(0,46fr) minmax(0,54fr) auto}
+  .depth .tale{align-content:start;gap:14px}
+  .depth [data-eye]{right:10px;top:10px}
+  .tries{gap:9px;padding-bottom:8px}
+  .try{gap:2px}
+}

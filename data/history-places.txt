@@ -63,7 +63,7 @@ Olympia 21.63 37.64 Olympia
 Pantheon 12.4768 41.8986 Rome · Pantheon~Rom · Pantheon
 Pella 22.52 40.76 Pella
 Pelusium 32.545 31.04 Pelusium
-Pharos 29.8854 31.2139 Pharos
+Pharos 29.8851 31.2145 Pharos
 Pharsalus 22.38 39.3 Pharsalus~Pharsalos
 Philippi 24.29 41.01 Philippi
 Piraeus 23.6465 37.943 Piraeus~Piräus

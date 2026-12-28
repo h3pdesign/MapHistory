@@ -13,6 +13,7 @@ import {absolute,apparent,cepheid} from './workshop/stars.js'
 import orbits,{sky} from './workshop/orbits.js'
 import {columnsOf,fit,readSetup,ticks,writeSetup} from './workshop/notebook.js'
 import {parsed} from './formula.js'
+import {museums} from './museums.js'
 import {cultures,fields,filtersOf,halls,leads,matching,ofAtoms,periods,placeOf,within} from './scienceData.js'
 const root=new URL('../',import.meta.url)
 const read=async name=>JSON.parse(await readFile(new URL('public/'+name+'.json',root)))
@@ -39,6 +40,23 @@ test('every picture of the science section exists with author and licence',async
   for(const [key,image] of startScience){
     assert.ok(rows.some(row=>row[0]+' '+row[1]===key),key)
     await stat(new URL(`public/science/${image}.webp`,root))
+  }
+})
+test('every cut-out and frame of the science section has its files, and every culture a hall',async()=>{
+  const {wings}=await import('./scienceWings.js')
+  for(const row of rows)if(row[20]){
+    const [kind,wide,high,path,large]=row[20],name=(row[4]||'').slice(8,-5)
+    assert.ok('cfsgm'.includes(kind)&&wide>0&&high>0,row[1])
+    if(kind==='m')await stat(new URL('public/'+path,root))
+    else if(kind==='c'||kind==='g')for(const file of [`cut/${name}.webp`,large&&`cut/large/${name}.avif`])if(file)await stat(new URL('public/science/'+file,root))
+  }
+  assert.deepEqual(Object.keys(wings).sort(),cultures.map(({id})=>id).sort())
+  for(const {id,text} of cultures){
+    assert.ok(text?.length===2,id)
+    for(const [museum] of wings[id].ways)await stat(new URL('public/start/'+(museums.find(own=>own.id===museum)?.image.slice(6)||museum+'.webp'),root))
+    const {piece}=wings[id],own=rows.filter(row=>row[3]===id)
+    if(typeof piece==='string'&&piece.endsWith('.webp'))await stat(new URL('public/'+piece,root))
+    else assert.ok(own.some(row=>typeof piece==='string'?row[1]===piece:piece.test(row[1])),id)
   }
 })
 test('the periods hold every entry and the timeline never runs backwards',()=>{

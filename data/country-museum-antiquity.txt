@@ -1,0 +1,23 @@
+# Pictures of the inscribed stones in the Roman and Greek museum, read by scripts/antiquity_cut.py: name | file on Wikimedia Commons.
+# The altar from Mainz is no file on Commons. It lies as mainz.jpg in the folder of the downloads.
+phrasikleia | Phrasikleia Kore - National Archaeological Museum, Athens - Joy of Museums.jpg
+phrasikleiabase | Phrasikleia Kore 1.jpg
+hegeso | The Grave Stele of Hegeso (5th cent. B.C.) at the National Archaeological Museum on 3 April 2018.jpg
+dexileos | The Grave Stele of Dexileos (4th cent. B.C.) at the Archaeological Museum of Kerameikos on 27 June 2018.jpg
+seikilos | 2. Stèle portant l’inscription de Seikilos.jpg
+scipio | Sarcophagus of Lucius Cornelius Scipio Barbatus, 280 BC, General of Third Samnite War (Consul in 298 BC) (48465463042).jpg
+metella | Funerary inscription on the Mausoleum of Caecilia Metella, Via Appia (9091309380).jpg
+helena | Roman Marble Gravestone of Helena, 150-200 AD (10465442134).jpg
+blussus | Mainz, Grabstein des Blussus und der Menimane.jpg
+amias | Stele Licinia Amias Terme 67646.jpg
+caelius | Grabstein des Marcus Caelius.jpg
+facilis | Stele funeraria di Marco Favonio Facile.jpg
+flavinus | Tombstone of Flavinus, Roman standard-bearer, Hexham Abbey - geograph.org.uk - 7451963.jpg
+depulsor | Altar dedicated to Jupiter Depulsor and other gods (Lyon, Mus Gall-Rom AD95).jpg
+habitus | Altar in sandstone dedicated to Mithras, from Carrawburgh, CIMRM 845, Great North Museum, Newcastle (38609931834).jpg
+mithras | Altar in sandstone dedicated to Mithras, from Carrawburgh, CIMRM 847, Great North Museum, Newcastle (39288766852).jpg
+pantheon | M AGRIPPA L F COS TERTIUM FECIT.jpg
+titus | Arch.of.Titus-Inscription.jpg
+trajan | Inscription, Trajan's Column.jpg
+bridgeness | Roman Dedication Stone - The Bridgeness Slab (9612038384).jpg
+pilate | Dedicatory inscription found reused in the staircase of the theatre of Caesarea, the first and only mention of Pontius Pilates' name ever unearthed, 26-36 AD, Israel Museum, Jerusalem (15655925251).jpg

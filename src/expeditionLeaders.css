@@ -1,0 +1,260 @@
+/* The overview of the expeditions and their leaders. Marks for the ways of travel are checked with a palette validator on light and dark ground; --on-… are for the dark map at the top. */
+#leaders{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page);
+  --sea:light-dark(#2a78d6,#4a94ea);--land:light-dark(#c2670f,#d07a28);--river:light-dark(#0d9a80,#1fa98d);--polar:light-dark(#8a5cc2,#a07ad6);--air:light-dark(#d0487a,#e8607a);
+  --on-sea:#4a9df5;--on-land:#f0973a;--on-river:#2cc7a4;--on-polar:#b28cf0;--on-air:#ff6f96;
+  --mapLine-sea:#1f66bd;--mapLine-land:#b0560a;--mapLine-river:#0a7f69;--mapLine-polar:#7646b3;--mapLine-air:#bd3468;
+  --mapSea:light-dark(#dbe8ee,#1b2a33);--mapLand:light-dark(#f7f2e4,#3a4545);--mapEdge:light-dark(#a9b7b4,#6d7d7b);--mapPaper:light-dark(#ffffff,#f2f4f2);
+  --back:light-dark(#0f7f6b,#2fae94);--gone:light-dark(#c9b8a6,#6d6258)}
+#leaders[open]{display:flex;flex-direction:column}
+#leaders [hidden]{display:none!important}
+#leaders>header{flex:none}
+#leaders h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#leaders.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#leaders section{padding:0;border:0}
+#leaders :is(h2,h3,h4){display:block;height:auto;margin:0;color:inherit;text-wrap:balance}
+#leaders h2{font:normal 38px/1.1 var(--serif);letter-spacing:-.8px}
+.elWall{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.elWall>*{--side:max(28px,calc((100% - 1320px)/2))}
+
+/* All journeys on one map, and some of those who led them. */
+.elHero{position:relative;isolation:isolate;overflow:clip;color:#fff;background:radial-gradient(ellipse 80% 90% at 60% 30%,color-mix(in oklab,var(--hero),#fff 11%),var(--hero))}
+.elWorld{position:absolute;z-index:-1;inset:0;width:100%;height:100%}
+.elHero::after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--hero) 86%,#0000),color-mix(in srgb,var(--hero) 68%,#0000) 52%,#0000 82%)}
+.elTitle{padding:46px var(--side) 0}
+#leaders .elTitle h2{max-width:15em;font-size:54px;line-height:1.04;letter-spacing:-1.4px}
+.elFigures{display:flex;flex-wrap:wrap;gap:14px 40px;margin:26px 0 24px}
+.elFigures p{margin:0;font-size:14px;color:#ffffffd9}
+.elFigures b{display:block;font:normal 32px/1.15 var(--serif);color:#fff;letter-spacing:-.4px}
+.elViews{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.elSwitch{display:flex;padding:3px;border-radius:11px;background:#0000006b;box-shadow:inset 0 0 0 1px #ffffff40}
+#leaders .elSwitch button{display:flex;align-items:center;gap:7px;height:38px;padding:0 15px;border:0;border-radius:8px;background:none;color:#fff;font-size:14px;font-weight:600}
+#leaders .elSwitch button:hover{background:#ffffff24}
+#leaders .elSwitch [aria-current]{background:#fff;color:#14222a}
+.elViews label{display:flex;align-items:center;gap:8px;min-height:38px;font-size:14px;cursor:pointer}
+#leaders :is(.elViews,.elCheck) input{appearance:auto;flex:none;width:17px;height:17px;margin:0;padding:0;border:0;border-radius:3px;box-shadow:none;accent-color:var(--fill)}
+.elGreeters{display:flex;justify-content:space-between;align-items:end;gap:0;margin-top:20px;padding:0 max(12px,calc(var(--side) - 20px)) 0;overflow:hidden}
+#leaders .elGreeters button{position:relative;flex:1 1 0;min-width:0;height:auto;padding:0;border:0;border-radius:0;background:none;color:#fff;overflow:visible}
+.elGreeters .elCut{display:block;height:230px;margin:0 -12px}
+.elGreeters .elCut img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 14px #0009);transition:transform .25s}
+.elGreeters{position:relative}
+.elGreeters::after{content:'';position:absolute;z-index:1;inset:auto 0 0;height:74px;background:linear-gradient(#0000,color-mix(in srgb,var(--hero) 94%,#0000) 62%);pointer-events:none}
+.elGreeters button>span:last-child{position:absolute;z-index:2;inset:auto 0 0;padding:0 1px 10px;font-size:12.5px;font-weight:600;line-height:1.2;text-align:center;white-space:normal}
+@media(hover:hover){.elGreeters button:hover img{transform:translateY(-6px)}}
+
+#leaders :is(.elViews,.elCheck) input::before,#leaders :is(.elViews,.elCheck) input::after{content:none}
+
+/* Statistics. */
+.elStats{padding:50px var(--side) 20px!important}
+.elPanels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.elBody{align-items:start}
+#leaders .elPanel{min-width:0;padding:24px 26px 26px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.elWide{grid-column:1/-1}
+#leaders h3{font:normal 24px/1.2 var(--serif);letter-spacing:-.3px}
+#leaders h4{margin:22px 0 4px;font-size:14px;font-weight:640}
+.elAside{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+.elLegend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;font-size:13px;color:var(--muted)}
+.elLegend span{display:flex;align-items:center;gap:6px}
+.elLegend b{color:var(--text)}
+.elSwatch{flex:none;width:11px;height:11px;border-radius:3px;background:var(--mark)}
+.elSwatch:is(.elBack,.elHome){--mark:var(--back)}.elSwatch:is(.elLost,.elGone){--mark:var(--gone)}.elSwatch.elAny{--mark:var(--sea)}
+.elBars{display:grid;gap:3px;margin:16px 0 0;padding:0;list-style:none}
+#leaders .elBars li>*{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;box-sizing:border-box;width:calc(100% + 16px);height:auto;margin:0 -8px;padding:6px 8px 8px;border:0;border-radius:8px;background:none;color:var(--text);font-size:14px;font-weight:450;line-height:1.3;text-align:left;white-space:normal}
+#leaders .elBars li>button:hover{background:var(--soft);color:var(--text)}
+.elName{overflow-wrap:anywhere}
+.elName small{margin-left:8px;font-size:12.5px;color:var(--muted)}
+.elBars b{font-weight:640;font-variant-numeric:tabular-nums}
+.elTrack{grid-column:1/-1;display:flex;gap:2px;height:10px}
+.elTrack i{display:block;min-width:2px;border-radius:0 4px 4px 0;background:var(--mark,var(--accent))}
+.elReturned{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 34px}
+.elReturned .elTrack i{flex:0 1 0;min-width:0;border-radius:0}
+.elReturned .elBack{background:var(--back)}.elReturned .elLost{background:var(--gone)}
+.elReturned .elTrack i:last-child{border-radius:0 4px 4px 0}
+#leaders .elMore{display:flex;align-items:center;gap:6px;height:36px;margin:14px 0 0 -10px;padding:0 10px;border:0;background:none;color:var(--accent);font-size:14px;font-weight:600}
+.elChoices{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+#leaders .elChoices button{height:34px;padding:0 13px;border:1px solid var(--edge);border-radius:17px;background:none;color:var(--text);font-size:13px;font-weight:550}
+#leaders .elChoices button:not([aria-pressed=true]):hover{border-color:var(--accent);color:var(--accent)}
+#leaders .elChoices [aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
+.elThumb{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));flex:none;display:flex;align-items:center;justify-content:center;width:68px;height:68px;border-radius:10px;overflow:clip;background:radial-gradient(ellipse 80% 70% at 50% 30%,color-mix(in oklab,var(--paint),#fff 44%),color-mix(in oklab,var(--paint),#fff 8%))}
+.elThumb .elCut{display:flex;align-items:end;justify-content:center;width:100%;height:100%;padding-top:5px;box-sizing:border-box}
+.elThumb .elCut img{display:block;max-width:96%;max-height:100%}
+.elThumb .elFrame{max-width:none;padding:3px}
+.elThumb .elFrame img{max-height:52px;max-width:54px;border:0}
+/* Every journey as a circle. */
+.elPicked{position:sticky;z-index:2;top:0;margin:14px -10px 6px;padding:6px 0;background:var(--surface)}
+#leaders .elPicked button{display:flex;align-items:center;justify-content:start;gap:14px;width:100%;max-width:600px;height:auto;padding:8px 10px;border:0;border-radius:12px;background:none;color:var(--text);font-weight:450;text-align:left;white-space:normal}
+#leaders .elPicked button:hover{background:var(--soft)}
+.elPicked button>span:last-child{display:grid;min-width:0;padding-left:12px;border-left:4px solid var(--mark);font-size:14px;line-height:1.4}
+.elPicked strong{font:normal 22px/1.2 var(--serif);letter-spacing:-.3px}
+.elPicked small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#leaders .elSwarm svg{display:block;width:100%;max-width:none;overflow:visible;border-radius:6px;touch-action:manipulation}
+#leaders .elSwarm svg:focus{outline:none}
+#leaders .elSwarm svg:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+.elSwarm circle{stroke:var(--surface);stroke-width:1;transition:stroke .1s}
+.elSwarm .picked{stroke:var(--text);stroke-width:2.5}
+.elSwarm text{font-size:12.5px;fill:var(--muted)}
+.elSwarm line{stroke:var(--line)}
+.elSwarm .elMany{font-size:14px;font-weight:650;fill:var(--text)}
+.elSwarm .elLane{font-size:13.5px;font-weight:640;fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+/* Records with their portraits. */
+.elRecords{margin:14px 0 10px}
+.elRecords>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+#leaders .elRecord{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;height:auto;min-width:0;padding:0;border:0;border-radius:14px;overflow:clip;background:linear-gradient(var(--paint),color-mix(in oklab,var(--paint),#000 26%));color:#fff;font-weight:450;text-align:left;white-space:normal}
+.elRecord .elStage{height:190px}
+.elRecordText{display:flex;flex-direction:column;flex:1;gap:3px;padding:14px 17px 17px;font-size:14px;line-height:1.4}
+.elRecordText b{font:normal 29px/1.15 var(--serif);letter-spacing:-.5px}
+.elRecordText small{margin-top:auto;padding-top:7px;font-size:12.5px;color:#ffffffd9}
+@media(hover:hover){.elRecord .elStage>*{transition:transform .25s}.elRecord:hover .elStage>*{transform:translateY(-5px)}}
+/* A store as areas. */
+.elSum{display:flex;flex-direction:column;margin:16px 0 12px;font-size:14px;line-height:1.45;color:var(--muted)}
+.elSum b{font:normal 32px/1.2 var(--serif);color:var(--text);letter-spacing:-.5px}
+.elTiles{position:relative;margin:0 -1px}
+.elTiles div{position:absolute;box-sizing:border-box;padding:8px 11px;border:1px solid var(--surface);border-radius:6px;overflow:clip;background:color-mix(in oklab,light-dark(#0f6b5b,#1d7565),light-dark(#123,#0c1c1a) var(--deep));color:#fff;font-size:13px;line-height:1.25}
+.elTiles .elSmall{padding:0;border-radius:4px}
+.elTiles :is(span,b){display:block}
+.elTiles b{margin-top:2px;font-size:13px;font-weight:640;font-variant-numeric:tabular-nums}
+.elTiles div:first-child b{font:normal 26px/1.2 var(--serif)}
+.elBalance{display:flex;flex-wrap:wrap;gap:4px 44px;margin-top:16px}
+.elBalance p{margin:0;font-size:14px;color:var(--muted)}
+.elBalance b{display:block;font:normal 42px/1.1 var(--serif);letter-spacing:-1px;color:var(--back)}
+.elBalance p+p b{color:var(--text)}
+.elWhole{flex:1 0 100%;display:flex;gap:2px;height:22px;margin-top:8px}
+.elWhole i{border-radius:6px 0 0 6px;background:var(--back)}.elWhole i:last-child{border-radius:0 6px 6px 0;background:var(--gone)}
+#leaders .elDots .elTrack{flex-wrap:wrap;gap:3px;height:auto;padding-top:3px}
+#leaders .elDots i{width:8px;height:8px;border-radius:50%}
+.elFinds{display:grid;gap:4px;margin-top:14px}
+#leaders .elFinds button{--paint:var(--wall);display:flex;align-items:center;justify-content:start;gap:16px;width:calc(100% + 20px);height:auto;margin:0 -10px;padding:9px 10px;border:0;border-radius:11px;background:none;color:var(--text);font-size:14px;font-weight:450;line-height:1.4;text-align:left;white-space:normal}
+#leaders .elFinds button:hover{background:var(--soft)}
+.elFinds button>span:last-child{display:grid;min-width:0}
+.elFinds b{font:normal 25px/1.15 var(--serif);color:var(--accent);letter-spacing:-.4px}
+.elFinds small{font-size:12.5px;color:var(--muted)}
+
+/* Everyone, by period. Each period has the colour of its wall. */
+.elPeople{padding:44px var(--side) 0!important}
+.elLead{max-width:44em;margin:10px 0 0;font-size:15.5px;line-height:1.55;color:var(--muted);text-wrap:pretty}
+.elTools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:22px 0 14px}
+.elFind{flex:0 1 300px;display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--muted)}
+#leaders .elFind input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;color:var(--text);font-size:14px}
+.elFind:focus-within{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+#leaders .elTools select{flex:none;width:auto;height:40px;padding:0 10px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font-size:14px}
+.elCheck{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;cursor:pointer}
+.elCount{margin-left:auto;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.elPeople .hallPlan{margin:0 calc(var(--side)*-1);border-top:1px solid var(--line)}
+.elEra{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));padding:34px var(--side) 48px!important;color:#fff;background:linear-gradient(color-mix(in oklab,var(--paint),#fff 9%),var(--paint) 300px,color-mix(in oklab,var(--paint),#000 16%))}
+.elEraHead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:20px}
+#leaders .elEra h2{font-size:32px}
+.elEraHead p{margin:0;font-size:14px;color:#ffffffd9}
+.elGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(182px*var(--show))),1fr));gap:16px}
+#leaders .elCard{display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;min-width:0;height:auto;padding:0;border:0;border-radius:10px;background:var(--surface);color:var(--text);overflow:clip;text-align:left;font-weight:450;white-space:normal;box-shadow:0 6px 16px -8px #000a;content-visibility:auto;contain-intrinsic-size:auto 300px}
+.elStage{position:relative;overflow:clip;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse 80% 70% at 50% 30%,color-mix(in oklab,var(--paint),#fff 44%),color-mix(in oklab,var(--paint),#fff 12%))}
+.elCard .elStage{height:calc(196px*var(--show))}
+.elStage .elCut{align-self:end;display:flex;align-items:end;justify-content:center;width:100%;height:92%}
+.elStage .elCut img{display:block;max-width:92%;max-height:100%;filter:drop-shadow(0 5px 8px #0007)}
+.elFrame{display:block;max-width:86%;padding:7px;line-height:0;background:linear-gradient(135deg,#d9b66a,#8c6424 28%,#e3c581 52%,#7d571d 78%,#c79f52);box-shadow:0 8px 14px -5px #000b,inset 0 0 0 1px #5a3d12,inset 0 0 0 2px #f1dba1}
+.elFrame img{display:block;max-width:100%;max-height:calc(150px*var(--show));border:1px solid #3a2a10}
+.elSketch{display:block;width:72%;max-width:220px;aspect-ratio:1}
+.elSketch svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 2px 3px #0006)}
+.elSketch .end{fill:#fff;stroke:none}
+.elLabel{flex:1;display:flex;flex-direction:column;gap:2px;padding:11px 13px 12px;border-top:3px solid var(--mark)}
+.elLabel strong{font-size:14.5px;font-weight:650;line-height:1.25;overflow-wrap:anywhere}
+.elLabel small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.elFacts{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:auto;padding-top:7px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.elFacts i{display:flex;align-items:center;gap:4px;font-style:normal}
+#leaders :is(.elCard,.elGreeters button,.elBars button,.elRecord,.elPicked button,.elChoices button,.elFinds button,.elSwitch button):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(hover:hover){.elCard .elStage>*{transition:transform .25s}.elCard:hover .elStage>*{transform:translateY(-4px)}}
+.elAbout{padding:44px var(--side) 60px!important}
+#leaders .elAbout h2{font-size:28px}
+.elAbout p{max-width:50em;margin:12px 0 0;font-size:15px;line-height:1.6;text-wrap:pretty}
+
+/* The page of one expedition. */
+.elTop{--paint:light-dark(var(--wall),color-mix(in oklab,var(--wall),#000 34%));display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;gap:0 50px;padding:0 var(--side)!important;color:#fff;background:linear-gradient(color-mix(in oklab,var(--paint),#fff 9%),color-mix(in oklab,var(--paint),#000 14%))}
+.elTop .elStage{min-height:430px;background:radial-gradient(closest-side,color-mix(in oklab,var(--paint),#fff 42%),#0000)}
+.elTop .elStage .elCut{height:400px}
+.elTop .elStage .elCut img{max-width:100%}
+.elTop .elFrame{padding:13px}
+.elTop .elFrame img{width:auto;max-height:340px}
+.elIntro{align-self:center;padding:40px 44px 34px 0}
+.elIntro p{margin:0}
+.elEraName{font-size:14px;color:#ffffffd9}
+#leaders .elIntro h2{margin:4px 0 6px;font-size:46px}
+.elJourney{font-size:19px;line-height:1.35}
+.elWith{margin-top:4px!important;font-size:14.5px;color:#ffffffd9}
+.elSummary{max-width:38em;margin-top:16px!important;font-size:16.5px;line-height:1.6;text-wrap:pretty}
+.elActions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 16px}
+#leaders .elPrimary{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:0;border-radius:10px;background:#fff;color:#14222a;font-size:15px;font-weight:640}
+#leaders .elPrimary:hover{background:#ffffffe0}
+.elOthers{display:flex;flex-wrap:wrap;gap:8px}
+#leaders .elOthers button{display:flex;flex-direction:column;align-items:start;justify-content:center;gap:0;height:44px;padding:0 13px;border:1px solid #ffffff73;border-radius:10px;background:none;color:#fff;font-size:13px;font-weight:580;line-height:1.25}
+#leaders .elOthers small{font-weight:450;color:#ffffffd9}
+#leaders .elOthers button:hover{background:#ffffff1f}
+#leaders .elOthers [aria-current]{background:#ffffff2e;border-color:#fff}
+.elIntro>small{display:block;font-size:12px;line-height:1.5;color:#ffffffd9}
+.elIntro>small a{color:inherit}
+.elBand{display:flex;flex-wrap:wrap;gap:12px 44px;padding:20px var(--side);background:var(--surface);border-bottom:1px solid var(--line)}
+.elBand p{margin:0;font-size:13.5px;color:var(--muted)}
+.elBand b{display:block;font:normal 25px/1.25 var(--serif);color:var(--text);letter-spacing:-.3px}
+.elBody{margin:0;padding:26px var(--side) 30px}
+.elPile{display:grid;gap:18px;min-width:0}
+.elPile:only-child,.elPile:has(+.elWide):first-child{grid-column:1/-1}
+.elCrowd{margin-top:16px}
+.elCrowd svg{display:block;width:100%;height:auto}
+.elCrowd .elHome{fill:var(--back)}.elCrowd .elGone{fill:var(--gone)}.elCrowd .elAny{fill:var(--sea)}
+.elBig{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.elBig li{display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:4px 18px;align-items:baseline;font-size:15px;line-height:1.45}
+.elBig b{font:normal 23px/1.2 var(--serif);color:var(--accent);letter-spacing:-.3px;overflow-wrap:anywhere}
+.elPoints{margin:16px 0 0;padding:0 0 0 18px;font-size:15px;line-height:1.55}
+.elPoints li{margin-top:7px}
+.elWay{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);gap:24px;margin-top:16px}
+.elRoute{display:block;width:100%;height:480px;border-radius:10px;background:var(--mapSea)}
+.elStops{max-height:480px;margin:0;padding:0 10px 0 0;overflow:auto;list-style:none;counter-reset:stop}
+.elStops li{position:relative;padding:0 0 14px 34px;counter-increment:stop;font-size:14px}
+.elStops li::before{content:counter(stop);position:absolute;left:0;top:0;min-width:22px;height:22px;border-radius:11px;background:var(--tint);color:var(--accent);font-size:11.5px;font-weight:650;line-height:22px;text-align:center}
+.elStops small{display:block;color:var(--muted)}
+.elStops p{margin:3px 0 0;line-height:1.5}
+.elSources{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none;font-size:14.5px}
+.elSources a{display:inline-flex;align-items:center;gap:6px;color:var(--accent)}
+.elNext{display:flex;justify-content:space-between;gap:12px;padding:0 var(--side) 44px}
+#leaders .elNext button{display:flex;align-items:center;gap:9px;height:auto;min-height:44px;padding:6px 16px;border:1px solid var(--edge);border-radius:10px;background:var(--surface);color:var(--text);font-size:14.5px;font-weight:580;white-space:normal;text-align:left}
+#leaders .elNext button:hover{border-color:var(--accent);color:var(--accent)}
+
+@media(max-width:1000px){.elReturned{grid-template-columns:repeat(2,minmax(0,1fr))}.elRecords>div{grid-template-columns:repeat(2,minmax(0,1fr))}.elGreeters button:nth-child(3n){display:none}}
+@media(max-width:800px){
+  .elWall>*{--side:16px}
+  #leaders h2{font-size:30px}
+  .elHero::after{background:linear-gradient(color-mix(in srgb,var(--hero) 72%,#0000) 75%,#0000)}
+  .elTitle{padding-top:28px}
+  #leaders .elTitle h2{font-size:36px;letter-spacing:-.8px}
+  .elFigures{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0}
+  .elFigures b{font-size:25px}
+  .elGreeters button:nth-child(n+5):not(:nth-child(8)){display:none}
+  .elGreeters .elCut{height:160px;margin:0 -6px}
+  .elStats,.elPeople{padding-top:32px!important}
+  .elPanels,.elWay,.elTop{grid-template-columns:minmax(0,1fr)}
+  #leaders .elPanel{padding:19px 17px 20px}
+  .elFind{flex:1 1 100%}
+  #leaders .elTools select{flex:1 1 40%;min-width:0}
+  #leaders :is(.elFind input,.elTools select){font-size:16px}
+  .elGrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(150px*var(--show))),1fr));gap:11px}
+  .elCard .elStage{height:calc(170px*var(--show))}
+  .elFrame img{max-height:calc(128px*var(--show))}
+  .elTop .elStage{min-height:0;padding-top:26px}
+  .elTop .elStage .elCut{height:270px}
+  .elTop .elFrame{margin-bottom:6px}
+  .elTop .elFrame img{max-height:260px}
+  .elIntro{padding:20px 0 26px}
+  #leaders .elIntro h2{font-size:35px}
+  .elBand{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+  .elBand b{font-size:21px}
+  .elRoute{height:300px}
+  .elStops{max-height:none}
+  .elSwarm text{font-size:11.5px}
+  .elTiles div{padding:6px 7px;font-size:12px;hyphens:auto}
+  .elTiles .elSmall{padding:0}
+  .elRecords>div{gap:10px}
+  .elRecord .elStage{height:140px}
+  .elRecordText{padding:11px 12px 13px;font-size:13px}
+  .elRecordText b{font-size:22px}
+  .elBalance{gap:4px 28px}
+  .elBalance b{font-size:33px}
+}
+@media(max-width:560px){.elReturned{grid-template-columns:minmax(0,1fr)}.elBig li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#leaders *{transition:none!important}}

@@ -1,4 +1,4 @@
-import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
+import {createElement,ArrowRight,MessageSquarePlus,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
@@ -8,6 +8,7 @@ import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
 import {app,touchApp} from './app.js'
+import {donations} from './donations.js'
 import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {faceOf,journeyGroups} from './startJourneys.js'
@@ -118,32 +119,46 @@ const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['a
 const counted=__COUNTS__
 const cardRows=['people','research']
 
-// Donations are for the website only. Apple allows no outside payments in the apps, which have their own tip.
-const donations=app?[]:[
-  ['Buy Me a Coffee',Coffee,'https://buymeacoffee.com/h3pdesign'],
-  ['PayPal',Wallet,'https://paypal.me/h3pdesign'],
-  ['GitHub Sponsors',Heart,'https://github.com/sponsors/h3pdesign'],
-  ['Patreon',HandHeart,'https://www.patreon.com/h3p']
-]
+// The yellow button, in the header and larger at the foot of the page.
+function coffeeLink(){
+  const [name,icon,href]=donations[0],a=document.createElement('a'),span=document.createElement('span')
+  a.className='coffee'
+  a.href=href
+  a.target='_blank'
+  a.rel='noopener'
+  a.title=name
+  a.setAttribute('aria-label',name)
+  span.textContent=name
+  a.append(createElement(icon),span)
+  return a
+}
 
 export function createStart(go){
   const el=document.createElement('dialog')
   el.id='start'
-  el.innerHTML=`<header><div class="spacer"></div></header><div class="page">
+  const signaturePicture='<img src="./start/h3p.webp" alt="" width="264" height="264">'
+  el.innerHTML=`<header><a class="by" href="#start?author">${signaturePicture}by h3p</a><div class="spacer"></div></header><div class="page">
     <div class="hero"><div class="wrap">
       <h1></h1><p></p>
       <form role="search">${createElement(Search).outerHTML}<input type="search" name="q" autocomplete="off" required><button></button></form>
       <dl></dl>
     </div></div>
     <div class="wrap sectionCards"></div>
-    ${donations.length||touchApp?'<section class="wrap support"></section>':''}
+    ${donations.length||touchApp?`<section class="wrap support${donations.length?' donate':''}"></section>`:''}
+    ${app?'':'<section class="wrap support ask"></section>'}
     <section class="wrap support looks"></section>
+    <section class="wrap support author"></section>
     <footer class="wrap"></footer></div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
   languageButton(el.querySelector('header'))
+  if(donations.length)el.querySelector('header').append(coffeeLink())
   lookCards(el.querySelector('.looks'))
   const q=s=>el.querySelector(s),input=q('input')
+  q('.by').onclick=event=>{
+    event.preventDefault()
+    q('.author').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'})
+  }
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
   // Chosen once, so that they stay when the language changes or the page is drawn again.
@@ -179,7 +194,9 @@ export function createStart(go){
     q('form button').textContent=t('Search','Suchen')
     q('dl').innerHTML=[
       ...archive?[[number(archive.count),t('events and journeys','Ereignisse und Reisen')],[archive.pages.map(p=>p.map(year)).reduce((a,b)=>[a[0],b[1]]).join(' – '),t('on one timeline','auf einer Zeitleiste')]]:[],
-      [battles.length,t('animated battles','animierte Schlachten')],[number(counted.registered),t('ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen')]
+      [battles.length,t('animated battles','animierte Schlachten')],[number(counted.registered),t('ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen')],
+      [museums.length,t('museums','Museen')],[castles3d.length,t('castles and palaces in 3D','Burgen und Schlösser in 3D')],
+      [number(counted.plans),t('plans of cities and buildings','Pläne von Städten und Bauten')],[number(counted.relatives),t('people in family trees','Menschen in Stammbäumen')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
     const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
@@ -245,8 +262,9 @@ export function createStart(go){
         <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
       ${stage('figures')}
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"${shows(`./start/orders/${id}.svg`,{about:'order/'+id})}><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
-    const cities3d=`<section class="wide" data-stage="cities"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
-        <p>${t('Fly over five great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über fünf große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
+    const cities3d=`<section class="wide" data-stage="cities"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:links.cities})}
+        <p>${t('Fly over great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div>
+        <nav aria-label="${t('More on the cities','Mehr zu den Städten')}"><a href="${links.cities}">${t('Museum of cities in 3D','Museum der Städte in 3D')}</a></nav></div>
       ${stage()}
       <ul class="shelf rows1 few">${cards(startCities.map(([to,image,years,name,text])=>[to,t(...name),spanText(years),`./start/${image}.webp`,shows(`./start/${image}-large.avif`,{text:t(...text)})]))}</ul></section>`
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
@@ -351,7 +369,7 @@ export function createStart(go){
     el.querySelectorAll('.groupTabs [aria-selected=true]').forEach(reveal)
     if(donations.length)q('.support').innerHTML=`<div><h2>${t('Support Orbiseum','Orbiseum unterstützen')}</h2>
       <p>${t('The website is free and has no ads. If you enjoy it, you can help pay for further work on it.','Die Website ist kostenlos und werbefrei. Wenn sie Ihnen gefällt, können Sie die weitere Arbeit daran unterstützen.')}</p></div>
-      <ul>${donations.map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul>`
+      <div class="ways">${coffeeLink().outerHTML}<ul>${donations.slice(1).map(([name,icon,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${createElement(icon).outerHTML}${name}</a></li>`).join('')}</ul></div>`
     // The Mac app has its Pro screen in the app menu.
     if(touchApp){
       q('.support').innerHTML=`<div><h2>Orbiseum Pro</h2>
@@ -359,12 +377,16 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
-    // The apps leave out the beta link, because Apple allows no betas in the App Store, and the links to other pages of the author.
+    if(!app)q('.ask').innerHTML=`<div><h2>${t('Is something missing?','Fehlt etwas?')}</h2>
+      <p>${t('Ask for a vehicle, a city, a historic site or an object, and see what others would like.','Wünschen Sie sich ein Fahrzeug, eine Stadt, eine historische Stätte oder einen Gegenstand und sehen Sie, was andere sich wünschen.')}</p></div>
+      <ul><li><a href="${links.request}">${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a></li></ul>`
+    q('.author').innerHTML=`${signaturePicture}<div><h2>${t('About','Über mich')}</h2>
+      <p>${t('I am Hilthart Pedersen, h3p for short: data analyst, photographer and app developer in Germany, with a love of archaeology, history and technology. In a book, two events are two entries in a list. On one map, in one year, they become one moment. That is what I am after with Orbiseum.','Ich bin Hilthart Pedersen, kurz h3p: Datenanalyst, Fotograf und App-Entwickler in Deutschland, mit einer Leidenschaft für Archäologie, Geschichte und Technik. Im Buch sind zwei Ereignisse zwei Einträge in einer Liste. Auf einer Karte, im selben Jahr, werden sie zu einem Augenblick. Darum geht es mir bei Orbiseum.')}</p></div>
+      ${app?'':`<ul>${[['about.me','https://about.me/hilthartpedersen'],['h3p.me','https://h3p.me'],[t('My other apps','Meine anderen Apps'),'https://apps-h3p.com'],['GitHub','https://github.com/h3pdesign']].map(([name,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`}`
+    // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/Orbiseum#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.<br>${t('Created with the help of Claude Code (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.','Erstellt mit Hilfe von Claude Code (Claude Opus 5.6). So weit wie möglich anhand der genannten Quellen geprüft; ohne Gewähr, Fehler sind möglich.')}</p>
       <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Historians: portraits, credits on each page. Science: rafflesia (Maizal Chaniago) CC BY-SA 4.0, Antikythera mechanism (Marsyas) CC BY 2.5, water lily (Bilby) CC BY 3.0, black hole (Event Horizon Telescope) CC BY 4.0, Crab Nebula (NASA, ESA), more credits with each entry. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Historiker: Bildnisse, Nachweise auf jeder Seite. Wissenschaft: Rafflesie (Maizal Chaniago) CC BY-SA 4.0, Mechanismus von Antikythera (Marsyas) CC BY 2.5, Seerose (Bilby) CC BY 3.0, Schwarzes Loch (Event Horizon Telescope) CC BY 4.0, Krebsnebel (NASA, ESA), weitere Nachweise bei jedem Eintrag. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Der Mond: NASA, LROC')}</span>
-      ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>
-      <a href="https://apps-h3p.com" target="_blank" rel="noopener">${t('My other apps','Meine anderen Apps')}</a>
-      <a href="https://github.com/h3pdesign" target="_blank" rel="noopener">h3pdesign ${t('on GitHub','auf GitHub')}</a>`}
+      ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://orbiseum.com/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
   onLanguage(render)

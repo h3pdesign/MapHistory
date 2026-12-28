@@ -56,6 +56,7 @@ export const paris3d={
   // The houses around this square, the Place Dauphine, are of brick and stone.
   brick:[[2.34196,48.85676],[2.34300,48.85655],[2.34283,48.85625]],
   walls:{default:[8,null,'limestone',70],'Wall of the Farmers-General':[3.3,null,'limestone',0]},
+  table:[2.3468,48.8557,500,230],
   sights:[
     [['Whole city','Ganze Stadt'],2.3415,48.8570,6900,-3,,.82],
     [['Île de la Cité','Île de la Cité'],2.3470,48.8553,900,40],

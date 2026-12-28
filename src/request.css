@@ -1,0 +1,131 @@
+/* The page for requests of visitors. */
+#request{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;background:var(--page)}
+#request[open]{display:flex;flex-direction:column}
+#request>header{flex:none}
+#request h1{margin:0;font-size:16px;font-weight:650;letter-spacing:-.3px}
+#request.tabbed>header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#request :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.askPage{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+.askPage:focus{outline:0}
+.askHero>div,.askBody{width:min(1180px,100% - 48px);margin-inline:auto}
+.askHero{padding:34px 0 30px;color:#f1ede4;background:var(--hero)}
+#request .askHero h2{display:block;height:auto;margin:0 0 10px;font:normal 40px/1.12 var(--serif);letter-spacing:-.8px}
+.askHero p{max-width:680px;margin:0;font-size:15.5px;line-height:1.55;color:#d3dbd5}
+.askBody{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start;gap:28px;padding:28px 0 60px}
+#request .askBody h2{display:block;height:auto;margin:0;font:normal 26px/1.2 var(--serif);letter-spacing:-.4px}
+#request .askBody h3{height:auto;margin:0;font-size:13.5px;font-weight:650}
+.askForm,.askList{margin:0;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.askForm{display:grid;gap:18px}
+.askKinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.askKinds label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:78px;margin:0;padding:9px 6px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;font-weight:570;line-height:1.2;text-align:center;color:var(--text);cursor:pointer}
+.askKinds svg{width:21px;height:21px;color:var(--accent)}
+.askKinds input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.askKinds label:hover{border-color:var(--accent)}
+.askKinds label:has(:checked){border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.askKinds label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.askRow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#request .askField{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:6px;min-width:0;margin:0;font-size:13.5px;font-weight:600;color:var(--text)}
+.askField small{margin-left:7px;font-size:12px;font-weight:400;color:var(--muted)}
+#request .askField :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;height:44px;margin:0;padding:0 12px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:400 16px/1.45 inherit;font-family:inherit}
+#request .askField select{appearance:auto;padding-right:8px}
+#request .askField textarea{height:auto;padding:10px 12px;resize:vertical}
+.askField ::placeholder{color:var(--muted);opacity:1}
+.askKnown{display:grid;gap:14px;margin-top:-6px}
+.askKnown:empty{display:none}
+.askKnown>div{padding:14px 16px;border-radius:10px;background:var(--soft)}
+.askKnown ul{margin:6px 0 0;padding:0;list-style:none}
+.askKnown li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px}
+.askKnown li>a:not(.askJoin){display:flex;align-items:center;gap:4px 10px;width:100%;min-height:38px;color:var(--text);text-decoration:none}
+.askKnown li>a:not(.askJoin):hover strong{color:var(--accent)}
+.askKnown strong{font-weight:600}
+.askKnown li>strong{flex:1}
+.askKnown a svg{flex:none;width:15px;height:15px;margin-left:auto;color:var(--accent)}
+.askKnown small,.askKnown p{font-size:12.5px;color:var(--muted)}
+.askKnown p{margin:6px 0 0}
+.askSend{display:flex;align-items:center;gap:18px}
+#request .askSend .primary{display:flex;flex:none;align-items:center;gap:9px;width:auto;height:46px;margin:0;padding:0 20px}
+.askSend svg{width:16px;height:16px}
+.askSend p,.askNote{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.askChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.askChips:empty{display:none}
+#request .askChips button{gap:7px;width:auto;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:17px;font-size:13px;color:var(--text)}
+#request .askChips button[aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
+.askChips span{font-variant-numeric:tabular-nums;opacity:.75}
+.askList>ol:not(.askSteps){margin:12px 0 0;padding:0;list-style:none}
+.askList>ol:empty{display:none}
+.askList>ol:not(.askSteps)>li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.askList li strong{display:block;font-size:15px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.askList li small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.askList li small svg{width:14px;height:14px}
+.askCount{font-size:11.5px;color:var(--muted)}
+.askCount b{font-weight:650;font-variant-numeric:tabular-nums;color:var(--accent)}
+.askList .askCount{display:grid;justify-items:center;padding:6px 2px;border-radius:9px;background:var(--tint)}
+.askList .askCount b{font-size:19px;line-height:1.15}
+.askKnown .askCount b{margin-right:5px}
+.askJoin{display:inline-flex;align-items:center;gap:7px;min-height:36px;font-size:13px;font-weight:570;color:var(--accent);text-decoration:none}
+.askJoin{padding:0 12px;border:1px solid var(--edge);border-radius:9px}
+.askJoin:hover{border-color:var(--accent);background:var(--tint)}
+#request .askJoin svg{width:15px;height:15px;margin:0}
+.askNote{margin:14px 0 0}
+.askNote a{color:var(--accent)}
+#request .askList h3{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.askSteps{display:grid;margin:14px 0 0;padding:0;list-style:none}
+.askSteps li{position:relative;padding:0 0 15px 26px;font-size:13px;line-height:1.45}
+.askSteps li::before{content:'';position:absolute;top:3px;left:0;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:var(--surface)}
+.askSteps li:last-child::before{background:var(--accent)}
+.askSteps li:not(:last-child)::after{content:'';position:absolute;top:19px;bottom:0;left:6px;width:1px;background:var(--edge)}
+#request .askSteps strong{font-size:13.5px}
+.askSteps span{color:var(--muted)}
+.askSteps+.askNote{margin-top:2px}
+.askSums{display:flex;flex-wrap:wrap;gap:14px 34px;margin:22px 0 0}
+.askSums:empty{display:none}
+.askSums div{display:flex;flex-direction:column-reverse}
+.askSums dd{margin:0;font-size:25px;font-weight:650;line-height:1.2;font-variant-numeric:tabular-nums}
+.askSums dt{font-size:12.5px;color:#d3dbd5}
+.askStatus{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:var(--muted)}
+.askStatus:not(.asked){color:var(--accent)}
+.askStatus i{display:flex;gap:3px}
+.askStatus b{width:15px;height:4px;border-radius:2px;background:var(--track)}
+.askStatus .on{background:var(--accent)}
+.askList .askStatus{margin-top:7px}
+.askList li a:not(.askJoin){color:inherit;text-decoration:none}
+.askList li a:not(.askJoin):hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.askThanks{width:min(500px,94vw)}
+.askThanks>div{position:relative;padding:26px}
+#request .askThanks h2{display:block;height:auto;margin:0 40px 8px 0;font:normal 27px/1.2 var(--serif);letter-spacing:-.4px}
+#request .askThanks .icon{position:absolute;top:18px;right:18px;width:40px;height:40px}
+.askThanks p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.askThanks p a{color:var(--accent)}
+.askTrack{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0 12px;padding:0;list-style:none;font-size:12px;font-weight:600;line-height:1.25;text-align:center}
+.askTrack li{position:relative;padding:19px 3px 0}
+.askTrack li::before{content:'';position:absolute;z-index:1;top:0;left:calc(50% - 6px);width:9px;height:9px;border:2px solid var(--accent);border-radius:50%;background:var(--surface)}
+.askTrack li:first-child::before{background:var(--accent)}
+.askTrack li:not(:last-child)::after{content:'';position:absolute;top:6px;left:calc(50% + 7px);width:calc(100% - 13px);height:1px;background:var(--edge)}
+.askGive{margin-top:20px;padding:18px;border-radius:12px;background:var(--soft)}
+#request .askThanks h3{height:auto;margin:20px 0 0;font-size:15px;font-weight:650}
+#request .askThanks .askGive h3{height:auto;margin:0 0 5px;font-size:15px;font-weight:650}
+.askGive ul{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 0;padding:0;list-style:none}
+.askGive li{flex:1 0 auto}
+.askGive li a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 10px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);font-size:13.5px;font-weight:600;color:var(--text);text-decoration:none}
+.askGive li a:hover{border-color:var(--accent)}
+.askGive li svg{flex:none;width:18px;height:18px;color:var(--accent)}
+/* The yellow of Buy Me a Coffee, the same in every look. */
+.askGive li:first-child{flex-basis:100%}
+.askGive li:first-child a{min-height:52px;border-color:#fd0;background:#fd0;font-size:16px;color:#16140a}
+.askGive li:first-child a:hover{background:#ffe74d}
+.askGive li:first-child svg{width:22px;height:22px;color:inherit}
+#request .askAgain button{width:auto;height:40px;margin-top:14px;padding:0 12px;font-size:13.5px;font-weight:570;color:var(--accent)}
+@media(max-width:900px){.askBody{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:560px){
+  .askHero>div,.askBody{width:calc(100% - 28px)}
+  .askHero{padding:24px 0 22px}
+  #request .askHero h2{font-size:30px}
+  .askBody{padding:14px 0 34px}
+  .askForm,.askList{padding:18px 16px}
+  .askKinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .askRow{gap:12px}
+  .askSend{flex-direction:column;align-items:stretch;gap:10px}
+  #request .askSend .primary{justify-content:center}
+  .askList>ol:not(.askSteps)>li{grid-template-columns:62px minmax(0,1fr)}
+  .askList li .askJoin{grid-column:2;justify-self:start}
+}

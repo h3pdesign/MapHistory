@@ -1,3 +1,4 @@
+import {countries} from './countries/index.js'
 import {regions,sheetFile,smallFile,terrainFile,todayFile} from './regions.js'
 import {language,t,onLanguage,languageButton,translateTemplate,setLanguage} from './i18n.js'
 import {name as siteName,subtitle} from './name.js'
@@ -15,6 +16,7 @@ import { BookOpenText } from 'lucide'
 import {markSection,sectionTabs,studyTabs} from './sections.js'
 import {cityOf,links,sectionOf} from './links.js'
 import {seaWars} from './voyages.js'
+import {overviewFirst} from './expeditionLeaders/first.js'
 import {detailOpen} from './closeDetail.js'
 import {backButton,goBack,leaving,onlyWhen,startTrail} from './trail.js'
 import {app,macApp as native,touchApp} from './app.js'
@@ -51,13 +53,21 @@ function notice(text,timeout=4000) {
   if(text)$('message').showPopover()
   if(timeout) timer=setTimeout(()=>notice('',0),timeout)
 }
-let busy=false
-async function run(action) {
+let busy=false,idle,queued=0
+function run(action) {
   if(busy) return
   busy=true
-  try { await action() }
-  catch(e) { console.error(e); notice(e.message || 'This file could not be opened.',7000) }
-  finally { busy=false }
+  return idle=(async()=>{
+    try { await action() }
+    catch(e) { console.error(e); notice(e.message || 'This file could not be opened.',7000) }
+    finally { busy=false }
+  })()
+}
+// Waits for what is still loading, where run() would drop the action. Only the last one asked for is carried out.
+async function runNext(action){
+  const own=++queued
+  while(busy)await idle
+  if(own===queued)return run(action)
 }
 function modal(title,html='') {
   dialog.classList.remove('oldMaps','choosing')
@@ -106,7 +116,9 @@ function editPin(p) {
     view.pins.splice(view.pins.indexOf(p),1)
   })
 }
-let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles,compare,rulers,writers,biology,chemistry,battlefields,napoleon,aufklaerung,slavetrade
+let start,atlas,battle,research,questions,genealogy,art,ships,models,moon,zeppelins,worldwars,navies,armies,civilisations,science,castles,cities,compare,rulers,writers,biology,chemistry,battlefields,napoleon,aufklaerung,slavetrade,siteMuseum,wishes,leaders
+// The museums of a country's history, and what holds for each of them.
+const lands={},each=of=>Object.fromEntries(Object.entries(countries).map(([id,c])=>[id,of(c,id)]))
 const query=link=>new URLSearchParams(link.split('?')[1])
 // Years before Christ have a minus, as in -44--31.
 const yearSpan=/^(-?\d+)-(-?\d+)$/
@@ -123,11 +135,13 @@ const openers={
     const asked=query(link)
     if(asked.has('search'))start.querySelector('[type=search]').select()
     // The menu leads to these sections, which have no view of their own.
-    for(const id of ['today','stories','museums'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
+    for(const id of ['today','stories','museums','author'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
-  maps(link){
+  maps(link,back){
+    // On the way back the place itself opens its map or the museum.
+    if(back)return
     const asked=query(link)
-    startMaps(asked.get('region'),{map:asked.get('map'),compare:asked.get('compare'),play:asked.has('play'),all:asked.has('all')})
+    return startMaps(asked.get('region'),{map:asked.get('map'),compare:asked.get('compare'),play:asked.has('play'),all:asked.has('all')})
   },
   async battles(link){
     if(!battle){
@@ -162,6 +176,7 @@ const openers={
       return atlas.openDays(war.area,war.file,war.id,moment)
     }
     if(query(link).has('castle'))return atlas.openCastle(query(link).get('castle'),query(link).get('area')||undefined)
+    if(query(link).has('plan'))return atlas.openCityPlan(query(link).get('plan'),query(link).get('area'))
     const area=query(link).get('area'),chart=query(link).get('chart'),words=query(link).get('q')
     if(query(link).has('home')){
       pick('historyArea','ģ')
@@ -239,6 +254,13 @@ const openers={
     civilisations??=adopt((await import('./civilisations.js')).createCivilisations(()=>go('start')),'header')
     await civilisations.start(link)
   },
+  async cities(link){
+    if(!cities){
+      cities=adopt((await import('./cityMuseum.js')).createCityMuseum(()=>go('start')),'header')
+      cities.addEventListener('citychange',({detail})=>{if(cities.open&&section==='cities')setLink(links.cities+(detail&&'?'+detail))})
+    }
+    await cities.start(link)
+  },
   async castles(link){
     if(!castles){
       castles=adopt((await import('./castles.js')).createCastles(()=>go('start')),'header')
@@ -288,6 +310,28 @@ const openers={
     }
     await slavetrade.start(link)
   },
+  async leaders(link){
+    if(!leaders){
+      leaders=adopt((await import('./expeditionLeaders.js')).createExpeditionLeaders(()=>go('start')),'header')
+      leaders.addEventListener('piecechange',({detail})=>{if(leaders.open&&section==='leaders')setLink(links.leaders+(detail&&'?'+detail))})
+    }
+    await leaders.start(link)
+  },
+  async sites(link){
+    if(!siteMuseum){
+      siteMuseum=adopt((await import('./siteMuseum.js')).createSiteMuseum(()=>go('start')),'header')
+      siteMuseum.addEventListener('sitechange',({detail})=>{if(siteMuseum.open&&section==='sites')setLink(links.sites+(detail&&'?'+detail))})
+    }
+    await siteMuseum.start(link)
+  },
+  // The museums of a country's history, one opener for each.
+  ...Object.fromEntries(Object.keys(countries).map(id=>[id,async link=>{
+    if(!lands[id]){
+      const own=lands[id]=adopt((await import('./countryMuseum.js')).createCountryMuseum(id,()=>go('start')),'header')
+      own.addEventListener('piecechange',({detail})=>{if(own.open&&section===id)setLink(links[id]+(detail&&'?'+detail))})
+    }
+    await lands[id].start(link)
+  }])),
   async battlefields(link){
     if(!battlefields){
       battlefields=adopt((await import('./battlefields.js')).createBattlefields(()=>go('start')),'header')
@@ -301,6 +345,10 @@ const openers={
       aufklaerung.addEventListener('piecechange',({detail})=>{if(aufklaerung.open&&section==='aufklaerung')setLink(links.aufklaerung+(detail&&'?'+detail))})
     }
     await aufklaerung.start(link)
+  },
+  async request(link){
+    wishes??=adopt((await import('./request.js')).createRequest(()=>go('start')),'header')
+    await wishes.start(link)
   },
   async writers(link){
     if(!writers){
@@ -395,11 +443,11 @@ const setLink=hash=>{
 }
 let section
 // History, expeditions and each battle choose their music themselves.
-const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800],rulers:['R',-100,300],biology:['A',1700,1800],napoleon:['N',1800,1815],chemistry:['A',1700,1800],battlefields:['w',1800,1815],writers:['A',1800,1900],aufklaerung:['A',1750,1800],slavetrade:['A',1700,1800]}
+const scenes={start:['A',1919,2026],maps:['A',1919,2026],battles:['w',1800,1815],research:['m',-4000,-1700],questions:['m',-4000,-1700],genealogy:['D',1100,1500],art:['5',1480,1600],music:['A',1700,1800],ships:['P',1700,1800],models:['P',1700,1800],moon:['A',1919,2026],zeppelins:['A',1900,1940],worldwars:['1',1914,1918],navies:['1',1914,1918],armies:['1',1914,1918],civilisations:['m',-4000,-1700],science:['A',1700,1800],cities:['5',1700,1800],castles:['D',1100,1500],compare:['P',1700,1800],rulers:['R',-100,300],biology:['A',1700,1800],napoleon:['N',1800,1815],chemistry:['A',1700,1800],battlefields:['w',1800,1815],writers:['A',1800,1900],aufklaerung:['A',1750,1800],slavetrade:['A',1700,1800],sites:['E',-1500,-1200],leaders:['A',1700,1800],request:['A',1919,2026],...each(c=>c.scene)}
 // What the browser tab and its history say for each section.
-const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
+const titles={history:['History of the World','Weltgeschichte'],expeditions:['Expeditions','Expeditionen'],leaders:['Expeditions and their leaders','Expeditionen und ihre Leiter'],battles:['Battles','Schlachten'],maps:['Regional maps in 3D','Regionale Karten in 3D'],research:['Research','Forschung'],questions:['Research questions','Forschungsfragen'],
   genealogy:['Rulers and family trees','Herrscher und Stammbäume'],art:['Art','Kunst'],music:['Music','Musik'],ships:['Ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen'],models:['All models','Alle Modelle'],moon:['Fly to the Moon','Zum Mond fliegen'],zeppelins:['Zeppelin flyovers','Zeppelinflüge'],
-  worldwars:['Museum of the World Wars','Museum der Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],castles:['Museum of castles and palaces','Museum der Burgen und Schlösser'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller'],aufklaerung:['Museum of the Enlightenment','Museum der Aufklärung'],slavetrade:['Museum of the slave trade','Museum des Sklavenhandels']}
+  worldwars:['Museum of the World Wars','Museum der Weltkriege'],navies:['Navies compared','Flotten im Vergleich'],armies:['Armies compared','Armeen im Vergleich'],civilisations:['Civilisations and their technology','Kulturen und ihre Technik'],science:['Science and discoveries','Wissenschaft und Entdeckungen'],cities:['Museum of cities in 3D','Museum der Städte in 3D'],castles:['Museum of castles and palaces','Museum der Burgen und Schlösser'],compare:['Compare sizes','Größen vergleichen'],rulers:['Rulers and historians','Herrscher und Historiker'],biology:['Museum of biology','Museum der Biologie'],napoleon:['Napoleon museum','Napoleon-Museum'],chemistry:['Museum of chemistry','Museum der Chemie'],battlefields:['Museum of battles','Museum der Schlachten'],writers:['Museum of writers','Museum der Schriftsteller'],aufklaerung:['Museum of the Enlightenment','Museum der Aufklärung'],slavetrade:['Museum of the slave trade','Museum des Sklavenhandels'],sites:['Museum of archaeological and historic sites','Museum der archäologischen und historischen Stätten'],request:['Request an exhibit','Exponat wünschen'],...each(c=>c.title)}
 const nameTab=()=>{const name=pageTitles[alone]||titles[section];document.title=name?name[language==='de'?1:0]+' · '+siteName:siteName+' · '+subtitle[language==='de'?1:0]}
 resumeMusic()
 function enter(id){
@@ -444,7 +492,7 @@ function adopt(el,bar){
     open.call(el)
     el.focus()
   }
-  el.querySelector(bar).prepend(backButton(),document.querySelector('header .brand').cloneNode(true),sectionTabs(go))
+  el.querySelector(bar).prepend(backButton(),document.querySelector('header .brand').cloneNode(true),...el.querySelectorAll('.by'),sectionTabs(go))
   if(el.id==='atlas'){
     const title=el.querySelector('#atlasTitle')
     title.className='panelTitle'
@@ -471,13 +519,16 @@ async function tell(link,fresh){
   await teller.open(story,Number(query(link).get('step'))||1)
 }
 let request=0,opening=0
-const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],castles:['castles'],compare:['compare'],rulers:['rulers'],biology:['biology'],napoleon:['napoleon'],chemistry:['chemistry'],battlefields:['battlefields'],writers:['writers'],aufklaerung:['aufklaerung'],slavetrade:['slavetrade'],maps:[]}
+const dialogs={start:['start'],history:['atlas'],expeditions:['atlas'],battles:['battles','battle'],research:['research'],questions:['questions'],genealogy:['genealogy'],art:['art'],music:['art'],ships:['ships'],models:['models'],moon:['moon'],zeppelins:['zeppelins'],worldwars:['worldwars'],navies:['navies'],armies:['armies'],civilisations:['civilisations'],science:['science'],cities:['cities'],castles:['castles'],compare:['compare'],rulers:['rulers'],biology:['biology'],napoleon:['napoleon'],chemistry:['chemistry'],battlefields:['battlefields'],writers:['writers'],aufklaerung:['aufklaerung'],slavetrade:['slavetrade'],sites:['siteMuseum'],leaders:['leaders'],request:['request'],...each((c,id)=>[id]),maps:[]}
 // Views where the tab that is open already changes nothing.
 const steady=['start','history','expeditions','maps','research','questions','genealogy']
 // then() completes a view on the way back, which is no new step. back: it brings an earlier state of the view.
 async function go(id,link=links[id],then,back=false){
+  // Expeditions opens with the overview of their leaders, unless the person chose the globe. #forster?globe always shows the globe.
+  if(id==='expeditions'&&link===links.expeditions&&!back&&overviewFirst())return go('leaders',links.leaders,then)
   if(id==='story')return tell(link,!then).catch(e=>notice(e.message,7000))
   if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
+  closeHall()
   const turn=++request,previous=section
   if(!steered)teller?.wander(id==='start')
   enter(id)
@@ -491,6 +542,7 @@ async function go(id,link=links[id],then,back=false){
   }
   catch(e){
     notice(e.message,7000)
+    if(turn===request)cover(false)
     if(turn===request&&previous&&views().some(v=>v.open)){enter(previous);setLink(links[previous])}
     return
   }finally{
@@ -500,15 +552,16 @@ async function go(id,link=links[id],then,back=false){
   if(turn!==request)return
   if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
-  if((!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations)\?/.test(link))setLink(links[id])
+  if(link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
 function capture(){
   if(!section)return
-  const id=section,page=alone,region=d?.id,sheet=region&&{map:map?.id,compare:mapTimes?.place()}
-  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
-    battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
+  const id=section,page=alone,{region,sheet}=coming||{region:d?.id,sheet:d?.id&&{map:map?.id,compare:mapTimes?.place()}}
+  const top=hallShown&&mapTimes?.hallTop()
+  const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),cities:()=>cities?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),sites:()=>siteMuseum?.place(),leaders:()=>leaders?.place(),request:()=>wishes?.place(),...each((c,id)=>()=>lands[id]?.place()),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
+    battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>hallShown?()=>showHall(top):()=>startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,detail:detailOpen(),page:back?.page,story:teller?.place(),async restore(){
     await back?.()
@@ -578,8 +631,33 @@ if(!native){
   document.querySelector('header').prepend(backButton())
   document.querySelector('header .brand').after(sectionTabs(go))
 }
-let mapsReady=false,mapsStarted=false,wanted,options={},mapTimes
-// options: map is the sheet, compare the picture beside it ('today' or a sheet), play runs through the years, all opens the list of old maps.
+let mapsReady=false,wanted,options={},mapTimes
+// The museum of old maps fills the dialog over the regional maps and is a step of its own on the way back. coming: the landscape that is loading.
+let hallShown=false,coming
+// Hides the terrain while another landscape loads and behind the museum.
+const cover=on=>document.documentElement.classList.toggle('mapWait',on)
+async function showHall(top){
+  hallShown=true
+  cover(true)
+  try{
+    await loadTimes()
+    await mapTimes.gallery(()=>hallShown,top)
+  }catch(e){
+    hallShown=false
+    cover(false)
+    notice(e.message,7000)
+  }
+}
+function closeHall(){
+  if(!hallShown)return
+  hallShown=false
+  if(!dialog.classList.contains('oldMaps'))return
+  dialog.classList.remove('oldMaps')
+  dialog.close()
+}
+// Its X, Escape and a click beside it lead back to where it was opened from.
+dialog.addEventListener('close',()=>{if(hallShown&&!dialog.open&&dialog.classList.contains('oldMaps'))goBack()})
+// options: map is the sheet, compare the picture beside it ('today' or a sheet), play runs through the years, all opens the museum of old maps.
 function startMaps(id,asked){
   wanted=id||wanted
   if(asked)options=asked
@@ -588,11 +666,22 @@ function startMaps(id,asked){
   const how=options
   wanted=null
   options={}
-  if(!mapsStarted){
-    mapsStarted=true
-    run(()=>preset(region||regions[0],how))
-  }else if(region&&region.id!==d?.id)run(()=>changeRegion(()=>preset(region,how)))
-  else if(d&&(how.map||how.compare||how.play||how.all))run(()=>arrive(how))
+  if(how.all)return showHall()
+  cover(!!coming)
+  runNext(()=>{
+    if(!d||region&&region.id!==d.id)return changeRegion(()=>openRegion(region||regions[0],how))
+    nameMap()
+    if(how.map||how.compare||how.play)return arrive(how)
+  })
+}
+async function openRegion(region,how){
+  coming={region:region.id,sheet:{map:how.map,compare:how.compare}}
+  cover(true)
+  try{await preset(region,how)}
+  finally{
+    coming=null
+    cover(hallShown)
+  }
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const first=sectionOf(location.hash)||'start'
@@ -615,10 +704,12 @@ if(native){
     document.querySelector('.scanDialog[open]')?.close()
     const again=target&&target!=='start'&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
     const covered=views().some(v=>v.open)
-    if(target||covered)leaving()
+    if(target||covered||hallShown)leaving()
     if(!target||again)enter('maps')
     if(!['history','expeditions'].includes(target)||!atlas?.visible)for(const v of views())if(v.open)v.close()
+    closeHall()
     if(dialog.open)dialog.close()
+    if(!target)startMaps()
     if(again)return go('start')
     if(target)go(target)
     else if(id==='layers')panel(covered||document.querySelector('main').classList.contains('collapsed'))
@@ -714,6 +805,11 @@ function mapLabels(){
   $('placeName').textContent=d.id?t(d.name):d.name
   $('placeNote').textContent=[d.country&&t(d.country),d.maps.length+' '+t(d.maps.length===1?'map':'maps')].filter(Boolean).join(' · ')
 }
+// The address names the map on show, so that a reload opens it again. A guided story keeps its own.
+function nameMap(){
+  if(section!=='maps'||hallShown||teller?.place())return
+  setLink(links.maps+(d.id?'?'+new URLSearchParams({region:d.id,...map?.id&&{map:map.id}}):''))
+}
 function showMap(layer) {
   map=layer
   visible=true
@@ -727,6 +823,7 @@ function showMap(layer) {
   $('opacity').disabled=$('eye').disabled=!map
   if (+$('opacity').value===0) $('opacity').value=75
   update()
+  nameMap()
 }
 function showRegion(data,layer) {
   $('gain').value=data.gain
@@ -764,7 +861,7 @@ async function preset(r,how={}) {
   // The new landscapes have steep valleys, which more smoothing would fill.
   // The list is copied, because imported maps are added to it.
   showRegion({...r,...data,maps:[...r.maps],coastal:!r.inland,smoothing:r.sky?1:undefined},await presetMap(sheetOf(r,how.map)||r.maps[0],data.bounds))
-  if(how.compare||how.play||how.all)await arrive({...how,map:null})
+  if(how.compare||how.play)await arrive({...how,map:null})
 }
 const sheetOf=(r,id)=>id?r.maps.find(m=>m.id===id||m.id===r.id+'/'+id):null
 // Comparing, the journey through the years and the list of old maps load behind the first view.
@@ -773,16 +870,15 @@ const loadTimes=()=>timesReady??=import('./mapTimes.js').then(({createMapTimes})
   mapTimes=createMapTimes({view,update,showMap,second,dialog,modal,mobile,panel,run,notice,
     region:()=>d,map:()=>map,thumbnail,away:()=>section!=='maps',
     layer:m=>m.id?presetMap(m,d.bounds):m,
-    open:(r,m)=>r.id===d?.id?presetMap(m,d.bounds).then(showMap):changeRegion(()=>preset(r,{map:m.id}))})
+    open:(r,m)=>go('maps',links.maps+'?'+new URLSearchParams({region:r.id,map:m.id}))})
 }).catch(e=>console.error(e))
-async function arrive({map:id,compare,play,all}){
+async function arrive({map:id,compare,play}){
   await loadTimes()
   if(!mapTimes)return
   const sheet=sheetOf(d,id)
   if(sheet&&sheet.id!==map?.id)showMap(await presetMap(sheet,d.bounds))
   if(play)mapTimes.play()
   else if(compare)await mapTimes.compare(compare==='today'?compare:sheetOf(d,compare)?.id||'today')
-  if(all)await mapTimes.gallery()
 }
 // The second picture on the terrain: 'today' or another sheet of the region. False when something newer was asked for.
 async function second(id){
@@ -841,7 +937,7 @@ async function choose(){
   mapPicker($('contents'),{region:d,current:map,
     open:(r,m)=>{dialog.close();run(()=>r===d||r.id&&r.id===d.id?(m.id?presetMap(m,d.bounds):Promise.resolve(m)).then(showMap):changeRegion(()=>preset(r,{map:m.id})))},
     actions:[
-      [Images,'Museum of old maps',()=>mapTimes?.gallery()],
+      [Images,'Museum of old maps',()=>go('maps',links.maps+'?all')],
       [Plus,'Import historic map',()=>file('map')],
       [Mountain,'Import region',()=>file('dem')],
       map?.file&&[Settings2,'Adjust alignment',()=>align(map.file,map)],
@@ -966,6 +1062,7 @@ $('sources').onclick=$('demInfo').onclick=()=>{
   <p>Klimadatastyrelsen · Trap <a href="https://commons.wikimedia.org/wiki/File:Århus_Bygrunde_(1858-1870).jpg" target="_blank">1858, A. Hecht</a>. Cropped and georeferenced under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">CC BY 4.0</a>.</p>
   <p><a href="https://commons.wikimedia.org/wiki/File:Århus_1873.JPG" target="_blank">Århus 1873</a>, scan by Sten Porse, cropped and georeferenced under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">CC BY-SA 3.0</a>.</p>
   <p><b>Landscapes in America and France</b><br><a href="https://www.usgs.gov/programs/national-geospatial-program/historical-topographic-maps-preserving-past" target="_blank" rel="noopener">US Geological Survey</a>, public domain. US Coast Survey 1859 and Montresor’s plan of New York from the <a href="https://www.loc.gov/maps/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division</a>. French sheets: <a href="https://geoservices.ign.fr/" target="_blank" rel="noopener">IGN</a>, Licence Ouverte 2.0. Cassini’s map: Archives nationales and IGN. Satellite pictures contain modified Copernicus Sentinel data 2023–2025. <a href="https://github.com/h3pdesign/Orbiseum/blob/main/docs/regional-maps.md#landscapes-in-america-and-france" target="_blank" rel="noopener">Sources of each sheet</a></p>
+  <p><b>Landscapes in Egypt and Germany, Humboldt’s places and excavations</b><br>Survey of Egypt, from the <a href="https://www.loc.gov/maps/" target="_blank" rel="noopener">Library of Congress, Geography and Map Division</a>. <a href="https://gdi.berlin.de/" target="_blank" rel="noopener">Geoportal Berlin</a>, dl-de/zero-2-0. South of Leipzig: <a href="https://www.landesvermessung.sachsen.de/" target="_blank" rel="noopener">GeoSN</a>, dl-de/by-2-0. Humboldt’s drawings: Biblioteka Jagiellońska. Maps from old books: <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a>. <a href="https://github.com/h3pdesign/Orbiseum/blob/main/docs/regional-maps.md#landscapes-in-egypt-and-germany-humboldts-places-and-excavations" target="_blank" rel="noopener">Sources of each sheet</a></p>
   <p>Bryrup uses <a href="https://commons.wikimedia.org/wiki/File:Skanderborg_Amt.jpg" target="_blank">Skanderborg Amt</a>. Additional Danish sheets from the <a href="https://maps.lib.utexas.edu/maps/ams/northern_europe/" target="_blank">US Army Map Service</a> were printed in 1958 and 1962. Rügen uses the 1829 Hagenow and c. 1900 Müller sheets. Inset drawings over water are separate maps.</p>`)
 }
 $('help').onclick=()=>modal('Guide to the maps',`<p><b>Explore</b><br>Scroll to zoom. Hold Shift and scroll to rotate the 3D terrain or globe. Drag to move the map. Right-drag or choose Orbit to turn and tilt it. On a trackpad, swipe sideways to turn or pinch to zoom. Safari also supports twisting to rotate. On touchscreens, pinch or turn with two fingers. The compass faces north when clicked. Use 2D for a flat overhead view.</p>

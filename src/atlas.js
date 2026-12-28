@@ -11,7 +11,7 @@ import {geoNaturalEarth1,geoNaturalEarth1Raw,geoProjection,geoOrthographic,geoPa
 import {courseSections,pieces,voyageTrack,expeditionLeader} from './voyage.js'
 import {music,onMusic,setMusic,setScene} from './music.js'
 import {musicButton} from './musicSwitch.js'
-import {createElement,Eye,EyeOff,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Bike,Car,Footprints,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
+import {createElement,Eye,EyeOff,Maximize,Minimize,PanelBottomClose,PanelBottomOpen,Play,Pause,Music,LocateFixed,Anchor,Sailboat,Bike,Car,Plane,Globe,Map as MapIcon,X,Scan,Minus,Plus,RotateCcw,ArrowLeft,ArrowRight,ChevronUp,Layers,ChevronLeft,ChevronRight,Download} from 'lucide'
 import {download} from './export.js'
 import {createSurface} from './atlasSurface.js'
 import {islands} from './islands.js'
@@ -35,15 +35,16 @@ import {turningPicture} from './turning.js'
 import {trackpad} from './trackpad.js'
 import {tone,onTone,tonePicker} from './battles/tones.js'
 import {onShipSize,shipControls,shipSize,shipStyle,stopSize} from './shipSize.js'
-import {SHIP,drawShip,keel,moorings,shipPicture,flies,vesselFor,vesselName} from './ships.js'
+import {SHIP,drawShip,keel,moorings,shipPicture,flies,onFoot,vesselFor,vesselName} from './ships.js'
 import './atlas.css'
 import {app,macApp} from './app.js'
 import {withPro} from './pro.js'
 import {leaving} from './trail.js'
 import {detailOpen} from './closeDetail.js'
-import {cityLink,openLink} from './links.js'
+import {cityLink,links,openLink} from './links.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
+import {sheetCard} from './planSheets.js'
 import {planSure,sureMark,weakest} from './certainty.js'
 
 const journeys={
@@ -129,7 +130,7 @@ export function createAtlas(){
         <button id="home" aria-label="Gesamtansicht"></button>
         <button id="clearGlobe"></button>
       </div>
-      <div class="mapBase"><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
+      <div class="mapBase"><div id="oldSheets" hidden></div><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList"><div id="tripExplorer"></div>
@@ -138,7 +139,7 @@ export function createAtlas(){
         <div id="tripChapters"></div>
         <p>Die Etappen dauern in der Animation gleich lang. Positionen und Entfernungen folgen der schematischen Route. Die Daten gelten für die Stationen.</p>
       </div>
-      <div class="atlasLayers"><div class="voyageActions"><button id="chooseRoutes"></button><button id="showEveryRoute"></button></div>
+      <div class="atlasLayers"><div class="voyageActions"><button id="chooseRoutes"></button><button id="showEveryRoute"></button></div><a class="voyageOverview" href="${links.leaders}"></a>
       <div id="comparison" hidden></div><div id="baseJourneys"><div class="cookHeading"><div class="atlasHeading">Cooks Weltreisen</div><button id="allCook">Alle drei</button></div>
       <div class="voyageList" id="cookList"></div>
       <div class="atlasHeading">Weitere Reisen Forsters</div>
@@ -296,6 +297,7 @@ export function createAtlas(){
     if(near.view)import('./castleNear.js').then(m=>m.castleNear(near,view)).catch(console.error)
     else near.hidden=true
   }
+  const offerSheets=sheetCard(get('oldSheets'),()=>draw())
   // The address leads back to the city in 3D; the Mac app keeps its own.
   const link=hash=>{if(!macApp)history.replaceState(history.state,'',hash)}
   // Pixels per metre at the centre of the map.
@@ -365,6 +367,7 @@ export function createAtlas(){
   // While a city stands in 3D over the map, the timeline still chooses its year.
   function followRelief(){
     offerCastle()
+    offerSheets()
     offerRelief(solid.plan)
     chronicle.offerStages(solid.plan)
     const year=ground.yearOf(solid.plan,chronicle.years())
@@ -387,7 +390,7 @@ export function createAtlas(){
   let look=shipStyle()
   onShipSize(()=>{
     if(look!==shipStyle()){look=shipStyle();journeyRows()}
-    if(tour&&vessel)dress()
+    if(tour&&sign)dress()
     draw()
   })
   let frosted
@@ -442,7 +445,7 @@ export function createAtlas(){
   async function regionChart(){
     const wanted=()=>{
       const area=get('historyArea').value
-      // Inventions, world's fairs, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+      // Inventions, world's fairs, naval battles, shipwrecks and archaeological sites stand on the plain relief, where the routes of centuries would hide them.
       return historical&&!'9ŷnz'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
     },name=wanted()
     if(!name){
@@ -744,6 +747,7 @@ export function createAtlas(){
     if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
     offerCastle(view)
+    offerSheets(view.city?.id)
     if(historical)chronicle.offerStages(layer?ground.nearest(view):null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
@@ -947,7 +951,7 @@ export function createAtlas(){
       route(tour.sample.trail,color(active),3)
       const location=tour.sample.location
       const [x,y]=projection(location)
-      if(vessel){const grown=fit()*sharpness()/pin.firstChild.width;if(grown>1.2||grown<.75)dress()}
+      if(sign){const grown=fit()*sharpness()/pin.firstChild.width;if(grown>1.2||grown<.75)dress()}
       pin.hidden=(globe&&geoDistance(location,[lon,lat])>Math.PI/2)||x<0||x>w||y<0||y>h
       pin.style.transform='translate('+(x-spotOf[0])+'px,'+(y-spotOf[1])+'px)'
       heading(x,y)
@@ -1313,7 +1317,7 @@ export function createAtlas(){
     }
   }
   // The place on the course within the sign that travels, from its upper left corner.
-  let spotOf=[18,18],vessel=null,left=false
+  let spotOf=[18,18],vessel=null,sign=null,left=false
   const berths=new WeakMap()
   const sharpness=()=>Math.min(3,Math.max(2,devicePixelRatio||1))
   // A picture of its own of a vessel, for the page.
@@ -1326,26 +1330,29 @@ export function createAtlas(){
     return copy
   }
   const byWheel={pekingparis:Car,stinnes:Car,croisiere:Car,'hedin-1933':Car,stevens:Bike,murphy:Bike}
-  // Sizes the ship that travels for the zoom, without drawing it anew.
+  // Sizes the ship or the walker that travels for the zoom, without drawing it anew.
   function fit(){
-    const wide=(host.clientWidth<600?88:100)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(vessel)
+    const wide=(host.clientWidth<600?88:100)*shipSize(scale),tall=wide*SHIP[1]/SHIP[0],[u,v]=keel(sign)
     spotOf=[wide*u,tall*v]
     pin.style.width=wide+'px';pin.style.height=tall+'px'
     return wide
   }
   function dress(){
-    pin.classList.toggle('ship',!!vessel)
-    if(vessel){
-      pin.replaceChildren(copyOf(vessel,fit(),left))
+    const wheels=tour.mode==='land'&&Object.hasOwn(byWheel,tour.id)?byWheel[tour.id]:null
+    sign=vessel||(wheels?null:onFoot(tour.mode))
+    pin.classList.toggle('ship',!!sign)
+    pin.classList.toggle('foot',!!sign&&!vessel)
+    if(sign){
+      pin.replaceChildren(copyOf(sign,fit(),left))
     }else{
       pin.style.width=pin.style.height=''
       spotOf=[18,18]
-      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:tour.mode==='air'?Plane:tour.mode==='land'&&Object.hasOwn(byWheel,tour.id)?byWheel[tour.id]:['land','polar'].includes(tour.mode)?Footprints:Sailboat))
+      pin.replaceChildren(createElement(tour.mode==='port'?Anchor:tour.mode==='air'?Plane:wheels||Sailboat))
     }
   }
-  // The bow points where the journey goes on the screen. On a course straight up or down it stays as it was.
+  // The bow, or the walker, points where the journey goes on the screen. On a course straight up or down it stays as it was.
   function heading(x,y){
-    if(!vessel||!tour.sample.next)return
+    if(!sign||!tour.sample.next)return
     const [a,b,front]=screenPoint(tour.sample.next,scene)
     if(!(front>0)||Math.abs(a-x)<=Math.abs(b-y)*.35||Math.abs(a-x)<.01||a<x===left)return
     left=a<x
@@ -1514,6 +1521,7 @@ export function createAtlas(){
   get('showEveryRoute').onclick=()=>browse(true)
   onLanguage(()=>{
     get('chooseRoutes').textContent=language==='de'?'Expeditionen wählen':'Choose expeditions'
+    el.querySelector('.voyageOverview').textContent=language==='de'?'Übersicht der Expeditionsleiter':'Overview of the leaders'
     get('showEveryRoute').textContent=language==='de'?'Alle zeigen':'Show all'
   })
 
@@ -2103,7 +2111,7 @@ export function createAtlas(){
     place,
     get visible(){return el.open},
     close:()=>el.close(),
-    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openCastle(...args){await chronicle.openCastle(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
+    openExpedition,openRelief,async openYears(...args){await chronicle.openYears(...args);return regionChart()},async openCastle(...args){await chronicle.openCastle(...args);return regionChart()},async openCityPlan(...args){await chronicle.openCityPlan(...args);return regionChart()},async openDays(...args){await chronicle.openDays(...args);return regionChart()},async openPart(...args){await chronicle.openPart(...args);return regionChart()},find:words=>chronicle.find(words),openGallery:(...args)=>chronicle.openGallery(...args),openHistorians:start=>chronicle.openHistorians(start),
     open,openPage
   }
 }

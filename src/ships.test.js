@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {listed,moorings,sailingIn,shipsOf,vesselFor,vessels} from './ships.js'
+import {listed,moorings,onFoot,sailingIn,shipsOf,vesselFor,vessels} from './ships.js'
 
 const read=file=>JSON.parse(readFileSync(new URL('../public/'+file,import.meta.url)))
 const {pages}=read('expeditions/manifest.json'),rows=Array.from({length:pages},(_,i)=>read(`expeditions/index-${i}.json`)).flat()
@@ -30,6 +30,13 @@ test('ships change on the way',()=>{
   assert.equal(vesselFor('polo','land',3,1271),null)
   // A journey added later gets the type of its time.
   assert.equal(vesselFor('new-journey','sea',1,1550),'carrack')
+})
+
+test('people on foot have a sign of their own, which is no ship',()=>{
+  assert.equal(onFoot('land'),'walker')
+  assert.equal(onFoot('polar'),'icewalker')
+  for(const mode of ['sea','river','air','port'])assert.equal(onFoot(mode),null)
+  for(const name of ['walker','icewalker'])assert.ok(!Object.hasOwn(vessels,name))
 })
 
 test('every journey by water or air has a place for its ship',()=>{

@@ -1,6 +1,6 @@
 # Regional maps
 
-**Contents:** [Explore the maps](#explore-the-maps) · [Archaeological records](#archaeological-records) · [Rebuild the database](#rebuild-the-database) · [Bring your own data](#bring-your-own-data) · [Export and interoperability](#export-and-interoperability) · [Implementation and research](#implementation-and-research) · [Data and limitations](#data-and-limitations) · [Landscapes in America and France](#landscapes-in-america-and-france)
+**Contents:** [Explore the maps](#explore-the-maps) · [Archaeological records](#archaeological-records) · [Rebuild the database](#rebuild-the-database) · [Bring your own data](#bring-your-own-data) · [Export and interoperability](#export-and-interoperability) · [Implementation and research](#implementation-and-research) · [Data and limitations](#data-and-limitations) · [Landscapes in America and France](#landscapes-in-america-and-france) · [Landscapes in Egypt and Germany, Humboldt's places and excavations](#landscapes-in-egypt-and-germany-humboldts-places-and-excavations)
 
 ## Explore the maps
 
@@ -96,3 +96,31 @@ Seven landscapes with 20 sheets, in `public/regional`, about 15 MB. `python3 scr
 - **Today**: Sentinel-2 pictures from the [open archive on AWS](https://registry.opendata.aws/sentinel-2-l2a-cogs/), at 10 m. Contains modified Copernicus Sentinel data 2023–2025. Taken on 24 September 2023 (canyon), 10 July 2024 (Mount St. Helens), 2 July 2024 (San Francisco), 22 August 2025 (New York), 26 September 2023 (Mont Blanc), 15 September 2023 (Mont-Saint-Michel) and 7 September 2023 (Paris).
 - **Terrain** is Copernicus GLO-30 as above, so every old map lies on the ground of today. The summit drawn in 1919 on Mount St. Helens therefore hangs over the crater, and Manhattan has its skyscrapers in the relief.
 - Dates of the 1902 survey of the canyon follow the [National Park Service](https://www.nps.gov/grca/). The history of Montresor's plan follows the description of a copy sold by Barry Lawrence Ruderman.
+
+## Landscapes in Egypt and Germany, Humboldt's places and excavations
+
+Thirteen landscapes with 18 sheets, built and stored like the ones above. The fit is the distance by which a known point misses its place when it is left out of the calculation.
+
+| Landscape | Sheets | Placed by |
+| --- | --- | --- |
+| Giza to Saqqara | Giza Pyramids and Abu Sir, 1:50,000, printed 1927 | Printed kilometre grid |
+| Cairo | General map 1920 (1:15,000), Cairo sheet 1928 (1:50,000) | 1928 by its grid, 1920 by bridges and mosques of 1928 |
+| Alexandria | Baedeker 1908 (1:18,000) | 8 street corners and harbour points, 96 to 287 m |
+| Valley of the Kings | Baedeker 1908 (1:19,000), two pages | 20 tombs, temples and paths, 37 to 337 m |
+| Aswan | 1:100,000, 1940 | Printed kilometre grid |
+| Río Caura | Humboldt's draft and the fair copy of 1813 | River mouth, Nichare, Pará falls and Erebato. The space between can be off by 30 km |
+| Valley of Mexico | Plate of 1807 in Humboldt's *Political Essay*, London 1811 | 22 towns, 0.5 to 20 km, half of them within 4.4 km |
+| Quito | J. B. Menten 1875, in Whymper 1892 | 11 churches and streets, 3 to 68 m |
+| Vesuvius | Baedeker 1912 (1:100,000), eastern page | 10 points, 42 to 534 m |
+| Berlin | Hobrecht plan 1862, Straube 1910 (1:4,000), aerial photographs 1928 | Served in place |
+| South of Leipzig | 1:25,000 of 1921, 1936, 1939 and 1940, and of 1983 and 1985 | Served in place |
+| Plain of Troy | Graves and Spratt 1840 with Burnouf 1879, in Schliemann's *Ilios* | 19 capes, villages and mounds, 22 m to 1.2 km |
+| Athens | Baedeker 1909 (1:10,000) | 17 monuments and corners, 10 to 47 m |
+
+- **Library of Congress, Geography and Map Division**: [Egypt 1:50,000](https://www.loc.gov/item/2008624907/), [General map of Cairo](https://www.loc.gov/item/2009580102/) and [Egypt 1:100,000](https://www.loc.gov/item/2009580316/). The Library calls the maps free to use and reuse.
+- **Internet Archive**, books in the public domain: Baedeker's [Egypt and the Sûdân 1908](https://archive.org/details/egyptsudanhandbo00karl), [Greece 1909](https://archive.org/details/greecehandbookfo00karl) and [Southern Italy and Sicily 1912](https://archive.org/details/southernitalysi00karl), Schliemann's [Ilios](https://archive.org/details/gri_33125007049196), Whymper's [Travels amongst the Great Andes](https://archive.org/details/travelsamongstgr00whym_0) and the [plates to Humboldt's Political Essay](https://archive.org/details/cihm_18548). The excavation plans in `public/plans/sheets` come from the same books.
+- **Biblioteka Jagiellońska**, Kraków, public domain: Humboldt's [draft](https://archive.org/details/jbc.bj.uj.edu.pl.NDIGORP017104_063_02987714) and [fair copy](https://archive.org/details/jbc.bj.uj.edu.pl.NDIGORP017104_064_02987722) of the Carte du Rio Caura. The draft has no date.
+- **Geoportal Berlin**, [Datenlizenz Deutschland Zero 2.0](https://www.govdata.de/dl-de/zero-2-0).
+- **GeoSN Saxony**, service [Historische Karten](https://geodienste.sachsen.de/wms_geosn_hist/guest?SERVICE=WMS&REQUEST=GetCapabilities), free of charge. GeoSN publishes its open data under [dl-de/by-2-0](https://www.govdata.de/dl-de/by-2-0). The page with its terms could not be opened, so check there that they cover the historical maps before using the sheets elsewhere.
+- **Today**: Sentinel-2 as above, 15 August 2024 (Giza and Cairo), 23 September 2023 (Alexandria), 3 June 2024 (Thebes), 4 February 2024 (Aswan), several days of 2022 to 2024 (Caura), 20 February 2024 (Mexico), 8 September 2023 (Quito and Berlin), 30 July 2024 (Vesuvius), 10 September 2023 (Leipzig), 14 August 2024 (Troy) and 13 July 2024 (Athens).
+- The terrain is today's here too: the lakes south of Leipzig lie in the pits of the old mines, and the reservoir of Aswan is part of the relief.

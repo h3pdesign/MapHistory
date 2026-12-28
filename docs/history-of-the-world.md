@@ -58,7 +58,7 @@ Addresses that were added for stories work everywhere:
 World history, Discovering the World, the battles, the cities in 3D, the guided stories and the rulers, historians and orders each show one of their cards in a large picture (`src/startStage.js`). It changes by itself, with the arrows, a swipe, or the card under the mouse. A picture loads only when its turn comes.
 
 - **A new theme or journey** needs its picture: `node scripts/start-previews.mjs NAME`, with the name of the file in `src/maps` or the id of the journey. Without a name the script takes all that are missing. It needs Playwright and Python with Pillow. Take a picture again (delete it or name it) when a map has changed much.
-- **A new battle:** `node scripts/battle_stills.mjs ID` draws the small and the large picture. **A new city in 3D** also needs its view in `sights` in `scripts/start-previews.mjs`.
+- **A new battle:** `node scripts/battle_stills.mjs ID` draws the small and the large picture. **A new city in 3D** also needs its view in `sights` in `scripts/start-previews.mjs`, and its [tables for the museum](#museum-of-cities-in-3d).
 - The sentences come from the data of each section, collected by `scripts/start-texts.mjs` when the page is built. Nobody writes them for the start page.
 
 ## How sure is this?
@@ -84,6 +84,14 @@ The History globe zooms in to about a metre per pixel across the Roman, Greek an
 - London begins with Roman Londinium, Paris with Lutetia, Berlin with the twin towns of Berlin and Cölln, and Hamburg with the Hammaburg. City walls, ramparts, streets, docks, railways and main buildings follow the years. Red areas were destroyed: in London in 1666 and in the Blitz, in Hamburg in 1842 and 1943, in Berlin in the Second World War.
 - **Stonehenge** (from 8500 BCE, usual year 2200 BCE) shows its building stages down to single stones: the ditch, bank and Aubrey Holes of about 3000 BCE, the sarsens of about 2500 BCE, the bluestones first in a double arc and from about 2300 BCE in a circle and horseshoe, the Avenue, and the Y and Z Holes. Around it lie both cursus monuments, Robin Hood's Ball, Durrington Walls, Woodhenge, Coneybury Henge, Vespasian's Camp, and the long and round barrows. All round barrows appear together about 2200 BCE, although they were raised over several centuries. The stones and earthworks of today are surveyed. The first setting is rebuilt from the plan of the standing stones, with 30 uprights and five trilithons. When most stones fell is not known, so the plan changes to the surveyed stones in 1600. The first posts, the double arc, two lost Station Stones and the posts of Woodhenge are only roughly placed.
 - Beijing begins as Nanjing of the Liao and Zhongdu of the Jin in the south-west of the city of today. Dadu of the Mongols follows from 1267, then the Inner City (1371 and 1419) and Outer City (1553) of the Ming with their gates, the Imperial City and the Forbidden City. The Mongol map leads there too; the China map ends in 220.
+
+### Old maps and pictures of a plan
+
+Some plans have a card **Old maps and pictures** on the map. A picture opens large by a click. An old map with known corners can also be laid over the plan, with a slider for its strength. The rows are in `src/planSheets.js`, the pictures in `public/plans/sheets`. All of them are out of copyright:
+
+- Old Uppsala: engraved map without a year, [Upplandsmuseet](https://archive.org/details/arkivkopia.se-digmus-um-DIG014414). It is fitted on the four mounds and the church, which lie up to about 40 metres off.
+- Jelling: church, mounds and Harald's rune stone in Ole Worm, [Danicorum monumentorum libri sex](https://archive.org/details/danicorummonumen00worm), 1643.
+- Hedeby: the rampart on a map by Johannes Mejer of about 1650 and the hillfort by Zacharias Wolff, 1722, both from Sophus Müller and Carl Neergaard, [Danevirke](https://archive.org/details/bub_gb_Qxc7AQAAMAAJ), 1903.
 
 ### Development of a city
 
@@ -144,10 +152,20 @@ Paris opens with the link `#paris-3d` and shows two ages: 1610 to 1789, first 17
 
 - **Measured:** outline, height and, for six in ten, the year of building of 128,800 buildings of today, from [IGN BD TOPO](https://geoservices.ign.fr/bdtopo) (Licence Ouverte 2.0). `scripts/parislater.py` turns them into about 118,000 rectangles. Single trees come from Overture Maps, thinned to one in 17 metres.
 - **Great buildings:** the Eiffel Tower (`tower` in `src/castles/eiffeltower.js`), the Louvre (`palace` in `src/castles/louvre.js`), Notre-Dame and Sacré-Cœur are those of the gallery in 3D, drawn lighter by `src/castles/inCity.js`. The others stand in `src/parisLaterModels.js`, on the outline of the plan, with simple bodies and mostly estimated parts.
+- **Hill of Sacré-Cœur:** `src/castles/montmartre.js` holds the south slope of Montmartre, a height every 4 metres from the laser survey, because the ground of the city has one only every 24. `form` in `src/parisLater3d.js` hands it to the view. The garden with its stairs and basin stands from 1927, the funicular from 1900; the bare slope before is estimated.
 - **Derived:** the look of a house from its year, height and size, in `src/parisLaterHouses.js`: old houses, dressed stone, brick, slabs, recent blocks, towers, cottages and sheds. A house without a year takes that of a neighbour.
 - **Invented:** the older houses that stand until a later one replaces them. A button in the view colours the houses by all this.
 - **Weak points:** houses that disappeared for streets and parks are missing, so Paris of 1889 is too empty on the later ring road and too tidy elsewhere. Trees and most streets are those of today. The buildings of the world's fairs are missing apart from the Trocadéro Palace, the Grand Palais and the Petit Palais. The western wings of the Louvre are plain.
 - **A second age for another city** needs `ages`, `span` and `periods` as in `src/parisAges.js`. A town file can count years and sizes in other steps, see `pack` in `src/cityTown.js`, and have another name, `town_`.
+
+### Museum of cities in 3D
+
+`#cities` shows the cities in 3D as models on tables, in halls (`src/cities/halls.js`), and opens a page for each on which the table goes through the periods of the city. From there one flies into the 3D view, in the year on the table.
+
+- A new city finds its hall by its first year. Only a capital needs its name in `capital`. The last hall holds the old towns among the castles in 3D.
+- `node scripts/city-pictures.mjs <id>` draws its tables, `public/cities/<id>-<year>.avif` for each of its `periods` and `<id>.webp` for the hall. It needs Playwright and Python with Pillow. Draw them again when the city has changed much; `src/cityMuseum.test.js` names what is missing.
+- The piece on the table is `table:[longitude, latitude, half its width in metres, bearing from which it is seen]` in the file of the city, or of each of its ages. Without it the middle of the city is shown.
+- Addresses: `#cities?city=ID&year=YEAR`, `?hall=ID`.
 
 ### Light over the cities in 3D
 
@@ -172,6 +190,119 @@ Dresden opens with the link `#dresden-city-3d`, because `#dresden-3d` belongs to
 - **Ground:** Copernicus GLO-30 without the buildings of today, with the river at 104.5 metres.
 
 `src/dresden3d.js` describes the city and `src/saxonModels.js` draws its great buildings. The Frauenkirche has a file of its own, `src/frauenkirche.js`: its plan follows the measured parts of the survey's 3D model, and heights, openings and mouldings were read in photographs of 1880 and 2005 whose cameras were solved with that plan. The photographs are not part of the site. The Zwinger (`src/zwinger.js`) was made in the same way from the survey and photographs of 1910 to 2023; its northern half is mirrored, and its figures and shields are simplified. Until 1820 the rampart is open where its long gallery stands. `src/semper.js` holds the second Semperoper (1878), the picture gallery (1855) and Schinkel's guard house (1833), with plans and heights from the survey and storeys and ornaments after photographs of 1898 to 2023; the mosaic in the great niche and the figures are simplified. `src/hofkirche.js` holds the Hofkirche (1755) after the survey and photographs of 1904 to 2013. `src/schloss.js` holds the Residence Palace and the Georgenbau: wings, ridges and towers after the survey; eaves, storeys and scrolled gables after photographs of the Theaterplatz side of 1904 to 2012. The sides towards Schloßstraße and the courts repeat that side, and before 1890 the palace stands without corner towers and ornament, which is a simplification. `src/augustus.js` holds the Augustus Bridge with 17 arches until 1909 and nine from 1910, whose single widths are estimates, and the walls and stairs of Brühl's Terrace. The monuments on the squares stand where the map of 1938 has them ([Dresden city archive](https://archiv.dresden.de/detail.aspx?ID=1604841) for the Germania of 1880); their shapes are simple. Soot darkens both from 1850 on. `scripts/city3d.py dresden` makes the ground and `scripts/cityhouses.py` the houses, after `scripts/oldmap.py` has read the old map; a city with `timed` clears and frees the ground of its houses as buildings come and go.
+
+### Berlin in 3D
+
+Berlin opens with the link `#berlin-3d` and shows the years 1690 to 1940, first 1908, from the Tiergarten to the Schlesischer Bahnhof. It grows from the fortress town of the electors to the city of tenements.
+
+- **Houses:** `scripts/berlin1910.py` reads [Straube's plan of about 1910](https://gdi.berlin.de/) (Geoportal Berlin, dl-de/zero-2-0), which draws every house, side wing and rear building, by its colours: 27,859 plots with 82,897 bodies. It takes the height from the city's 3D model LoD2 where a house still stands (about 4,900 bodies). All other heights are estimates of up to 22 metres to the eaves, the limit of the building code.
+- **Before about 1862:** the same plots carry lower, older houses (`homes` in `scripts/cityhouses.py`). When a plot was first built on follows from the quarters of the plan `data/plans/berlin.txt`; the houses themselves are a guess.
+- **Great buildings** (`src/berlinModels.js`): the palace (a sketch of the Renaissance house up to 1697, Schlüter's part, Eosander's part from 1711, the dome from 1850), the old and the new cathedral, Brandenburg Gate, armoury, five museums, both cathedrals and the theatre on Gendarmenmarkt, St Hedwig, opera, university, library, Neue Wache, New Synagogue, two town halls, Reichstag, Victory Column at its first place, five old churches, Academy of Architecture, exchange, the monument to William I and the railway stations. Outlines come from the plan of 1910 and the survey, details from photographs that were only looked at, simplified.
+- **Fine fronts:** the cathedral (`src/berlinCathedral.js`), the palace (`src/berlinPalace.js`), the museums and the armoury (`src/berlinMuseums.js`) and the buildings on the great squares, the Red Town Hall and the New Synagogue (`src/berlinSquares.js`) have real openings, columns, mouldings and figures. `src/berlinFronts.js` holds the parts for them: `fronts` puts rows of windows along an outline, `porch` columns with a gable, `vault` a dome. Small parts go into `m.posts`, which a distant view leaves out. Free: the memorial church on the north side of the cathedral, the court fronts, most figures, and older states of rebuilt houses.
+- **Places:** `data/plans/berlin-town.txt` sets 20 vanished buildings on their outline of about 1910. In the city plan some lie up to 100 metres off; `moved` in `src/berlin3d.js` names them.
+- **Heights:** those of standing buildings come from the survey; heights of vanished towers and domes are usual figures that were not checked against a source of their own.
+- **Ground:** the city's survey DGM1 without buildings, smoothed; the country around it is Copernicus GLO-30.
+- **Weak points:** streets that were cut or widened after 1862 appear too early; other churches of the 19th century follow a common pattern; building sites, the zoo, canals' locks and harbours, trams and the elevated railway are missing; the height of the ramparts is estimated; trees and colours are invented.
+
+`scripts/city3d.py berlin` makes the ground and the far river, `scripts/cityhouses.py SOURCES berlin` the houses.
+
+### Vienna in 3D
+
+Vienna opens with the link `#vienna-3d` and shows the years 1700 to 1938, first 1913, from Schönbrunn to the Prater. It grows from the walled seat of the emperors, with the open glacis around it, to the city of the Ringstrasse.
+
+- **Houses:** `scripts/viennamap.py` takes the outlines of today from Overture Maps (ODbL) and measures walls, roofs and trees in the laser scan of the Federal Office of Metrology and Surveying ([BEV](https://data.bev.gv.at/), 1 m, CC BY 4.0). Modern blocks are cut to the height of the old building code, later quarters left out.
+- **Years:** when a single house was built is not known. Its year is drawn by lot from the decades in which its quarter grew, and a lower house stands on the plot before. A list of building years would be the best next step.
+- **Great buildings** (`src/viennaModels.js`, `src/stephansdom.js`): St Stephen's with its tiled roof, the Hofburg wing by wing, opera, both museums, parliament, town hall, Burgtheater, university, Votive Church, St Charles's, St Peter's, both Belvederes, exchange, Secession, giant wheel, the Rotunda of 1873, some twenty more churches, palaces and the stations. Bodies and heights come from the laser scan, details from photographs. Schönbrunn with garden and Gloriette is the drawing of the castle museum, taken over by `scripts/kassel-park.mjs vienna`.
+- **Places:** `data/plans/vienna-town.txt` holds what the city plan lacks: wings, vanished buildings, bastions, gates, glacis, the River Wien, bridges, parks and rows of trees. `moved` in `src/vienna3d.js` names the plan's own buildings that it replaces.
+- **Estimated:** outlines and heights of vanished stations, theatres and the Leopoldstadt Temple; height of the bastions; gates; width of the River Wien before 1899.
+- **Weak points:** no ditch, ravelins or outer works before the walls; streets of today in all years; the fairground of the Prater, trams and the city railway are missing; the wood of the Prater is invented.
+
+`scripts/city3d.py vienna` makes the ground and the far river, `scripts/cityhouses.py SOURCES vienna` the houses.
+
+### Kassel in 3D
+
+Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 1930, from the Fulda over the avenue Wilhelmshöher Allee to Wilhelmshöhe Palace, the Bergpark and the Hercules. It ends before the night of 22 October 1943, in which most of the inner city burnt.
+
+- **Plan of 1925** (Plan der Stadt Cassel, university library of Kassel, [ORKA](https://orka.bibliothek.uni-kassel.de/)): `scripts/kasselmap.py` reads its blocks and single houses and keeps apart those that Hesse's 3D survey still shows. About 1,700 houses are measured, 2,300 drawn one by one, 13,300 stand along the edges of the blocks.
+- **Great buildings** (`src/kasselModels.js`): lost and old ones, among them the White and the Red Palace, Fridericianum, St Elizabeth's, landgraves' castle, Chattenburg ruin, both theatres, government building, Karlskirche, Town Hall, Orangerie, station and Henschel works. They follow views on the border of Koppen's plan of about 1840 and photographs that were only looked at. Lengths come from the plan of 1925; heights are mostly estimated.
+- **Timber-framed houses** (`src/kasselHouses.js`) fill the Old Town, the Unterneustadt and the villages. Their pattern is invented.
+- **Palace, park and Hercules** are the models of the museum of castles. `node scripts/kassel-park.mjs kassel` writes their largest triangles to `public/plans/kassel-park.dem`; run it again when one of the three castles changes. The trees of the park come from the same survey.
+- **Weak points:** years of the smaller public buildings (post offices, railway directorate, trade hall, prison, orphanage and small churches) are estimates; streets run as in 1925 in every year; no trams; the lost churches are simple bodies.
+
+`src/kassel3d.js` describes the city. `scripts/city3d.py kassel` makes the ground and the far river, `scripts/cityhouses.py SOURCES kassel` the houses and trees.
+
+### Weimar in 3D
+
+Weimar opens with the link `#weimar-3d` and shows the years 1775, when Goethe came, to today, first 1804, when he and Schiller lived there. It reaches from the station to Belvedere and Tiefurt. The room of the circle in the Museum of the Enlightenment and the theme of Goethe and Schiller lead there too.
+
+- **Houses** (`scripts/weimartown.py`): outline, use and storeys of 22,600 houses come from the land register of Thuringia (GDI-Th, CC BY 4.0), the year from plans of 1840, 1894 and 1925 (Wikimedia Commons, out of copyright) laid over it to about 10 metres. The register counts the storey under the roof, so a pitched house gets one less. Gone blocks are read from the colour of the old plans. `src/thuringianHouses.js` draws them, for Jena as well.
+- **Ground** (`scripts/city3d.py weimar`): the height files of Thuringia could not be downloaded, so the ground fits the heights printed on the state's topographic map and its shaded relief. It misses the printed heights by about 1 metre. The Ilm falls 20 metres on its way and is painted on the ground.
+- **Great buildings** (`src/weimarModels.js`): palace (also as a ruin and while it was rebuilt), Bastille, library, the houses of Goethe, Schiller, Herder, Wieland and Frau von Stein, churches, theatre, art school and Bauhaus, Haus Am Horn, Gauforum, vault, Belvedere, Tiefurt and more, on the outlines of the register and after photographs that were only looked at. `src/palaceParts.js` holds the parts shared with Kassel.
+- **Weak points:** heights of great buildings are mostly estimated; town gates and palace ruin are free drawing; the air raids of 1945 are not shown; houses before 1840 and after 1925 have guessed years; streets run as today in every year.
+
+`src/weimar3d.js` describes the town, `data/plans/weimar-town.txt` lists towers, monuments, bridges and trees. Houses and trees: `python3 -I scripts/weimartown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES weimar`.
+
+### Jena in 3D
+
+Jena opens with the link `#jena-city-3d`, because `#jena-3d` belongs to the battle of 1806. It shows the years 1775 to today, first 1799, when Goethe, Schiller and the Romantics met here, in the valley of the Saale from the Landgrafenberg to the Fuchsturm. The theme of Goethe and Schiller, the room of their circle in the Museum of the Enlightenment and the battle of Jena lead there.
+
+- **Houses** (`scripts/jenatown.py`): 22,900 houses of today with outline, use and storeys come from the land register of Thuringia (GDI-Th, CC BY 4.0). 2,500 gone ones fill the ground that the plans of 1836 and 1914 (Wikimedia Commons, out of copyright) show as built; how it was divided into houses is derived. The air raids of 1945 and the clearing of 1968 for the round tower empty the middle of the town. `src/thuringianHouses.js` draws them all.
+- **Ground** (`scripts/relief_ground.py`, `scripts/city3d.py jena`): the height files could not be downloaded, so the ground fits the light and shade, the height lines and the printed heights of the state's maps. Half of the printed heights are met within 0.8 metres, 95 of 100 within 2.1.
+- **Great buildings** (`src/jenaModels.js`): town church (also as a ruin), town hall, gates and towers, palace, the old and the new university, Schiller's Garden House, the works and high-rises of Zeiss, Volkshaus, Abbe Monument, planetarium, JenTower, Schott, Fuchsturm, Bismarck Tower and more, on the outlines of the register and after photographs that were only looked at. In 1806 Napoleon's tent and the fires of his guard stand on the Landgrafenberg; how they stood is invented.
+- **Weak points:** heights are mostly estimated from storeys; the palace, pulled down until 1904, and the lost gates are simplified; for the years before 1813 the plan of 1836 serves too; most years of houses are guessed; streets run as today in every year.
+
+`src/jena3d.js` describes the town, `data/plans/jena-town.txt` lists the great buildings and trees. Houses and trees: `python3 -I scripts/jenatown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES jena`.
+
+### Munich in 3D
+
+Munich opens with the link `#munich-3d` and shows the years 1700 to 1942, first 1910, from the Theresienwiese to the Maximilianeum and from the Au to Schwabing. It ends before the great raids of 1943.
+
+- **Houses:** no openly licensed plan with every house of old Munich was found. The city was largely rebuilt after 1945 on its old plots, so `scripts/munichhouses.py` takes the houses of today from the 3D survey of Bavaria (LoD2, CC BY 4.0) for those of about 1910. Large flat-roofed buildings and quarters built later are left out; along the streets of these blocks houses are invented. About 34,000 of 56,000 house bodies are measured today. Their years are guessed from the growth of the city, as in Berlin.
+- **Great buildings** (`src/munichModels.js`) follow the same survey, about 45 of them drawn one by one: Frauenkirche, St Peter's, Residenz, both town halls, Theatine Church, St Michael's, National Theatre, Königsplatz, Feldherrnhalle, Siegestor, Palace of Justice, Maximilianeum, the gates and others. The first part of the New Town Hall stands from 1874, the whole from 1906.
+- **Gone today**, on estimated outlines: Glaspalast, Army Museum, first Neue Pinakothek, Bürklein's station, synagogue of 1887, Maxburg, Wittelsbach Palace, Türken Barracks, Schwabinger Tor, old St Matthew's Church and the Residenz before 1826.
+- **Ground:** the terrain model of Bavaria. The Isar falls by 14 metres within the view, but water lies level there, so `scripts/city3d.py` tilts the ground by that slope.
+- **Weak points:** streets and river banks of today in every year; the old arms of the Isar and the town streams are missing, as are the moat and the trams; the number of wall towers, the ramparts' height and the Residenz before 1826 are estimates; several churches of the 19th century follow a common pattern.
+
+`src/munich3d.js` describes the city. `scripts/city3d.py munich` makes the ground and the far river, `scripts/munichhouses.py SOURCES` and then `scripts/cityhouses.py SOURCES munich` the houses and trees.
+
+### Flensburg in 3D
+
+Flensburg opens with the link `#flensburg-3d` and shows the years 1600 to 1939, first 1900, from the Great Mill Pond to the shipyard and the Naval School on both banks of the fjord. The town came through the Second World War with little damage, so its houses stand on the outlines of today, as in Lisbon.
+
+- **From OpenStreetMap, through Overture Maps** (2026-12-16): outlines of all houses and great buildings. About 3,900 have a height there, the others an estimated one. In the old town (`renewed` in the text file) seven of ten plots carry a lower house first, which gives way to that of today between 1690 and 1908; which ones, and when, is invented. Department stores and car parks of today are left out, and 63 invented houses stand there.
+- **Harbour:** six states of the shore. The tip once reached to the foot of St John's, and the last part of the eastern basin was filled after 1883 ([Kapitänsweg, Hafenspitze](https://www.bbb-tourguide.eu/poi/kapitaensweg-station-5-hafenspitze)). The steps between are estimated, also with the Prussian survey map of 1878 and today's Süderhofenden and Norderhofenden, where the yards of the merchants ended. Hills and the far fjord come from Copernicus GLO-30, good to a few metres.
+- **Great buildings** (`src/flensburgModels.js`): St Nicholas before and after the fire of its spire in 1878, St Mary before and after its tower of 1880, St John's, Holy Spirit, Nordertor, Kompagnietor, Schrangen, Duburg Castle (until 1719), Flensborghus, West India Warehouse, customs warehouse, three stations, English Bridge, Hotel Flensburger Hof, theatre, museum, shipyard, Naval School, water tower, mills and ships. They follow the view of 1588 by Braun and Hogenberg and [photochroms of about 1895](https://www.loc.gov/pictures/related/?fi=subject&q=Germany--Flensburg). Only the height of St Nicholas (90 metres) has a [source](https://buechertuerme.de/flensburg-sankt-nikolai-kirche/).
+- **Look of the ordinary houses** (`src/flensburgHouses.js`): gabled houses, merchants' houses, storehouses in the yards, tenements, villas and cottages. Year and size choose the kind; colours are not known house by house.
+- **Weak points:** Duburg Castle and the first station are free drawings at their place; the years of the old post office, the Danish school and the mills are estimates; rum and sugar houses are not marked; the ships are invented.
+
+`src/flensburg3d.js` describes the city. `scripts/city3d.py flensburg` makes the ground and the far fjord, `scripts/cityhouses.py SOURCES flensburg` the houses and trees.
+
+### Frankfurt in 3D
+
+Frankfurt opens with the link `#frankfurt-3d` and shows the years 1750 to 1943, first 1930, from the main station to the market hall in the East End. It ends before the raids of March 1944, in which the Old Town burnt.
+
+- **Plan of about 1844** (Bauerkeller, [David Rumsey Map Collection](https://www.davidrumsey.com/), list no. 12210.001): `scripts/frankfurtmap.py` reads its 680 blocks and 58 public buildings by their colours. It fits today's survey to within one to ten metres. About 9,100 houses stand along the edges of its blocks inside the ramparts and in Sachsenhausen; their division and height are derived.
+- **Outside the ring of gardens** each house has its outline of today: about 13,200 with the roof measured in Hesse's 3D survey (LoD2) where it is steep and low enough to be from before the war, 11,800 with an estimated height. Their years are spread over the time in which the quarter was built.
+- **Streets cut later** (`cuts` in `src/frankfurt3d.js`), among them Braubachstraße (1905), Bethmannstraße (1899), Kaiserstraße and the new end of the Zeil, take the houses on their ground away in their year.
+- **Great buildings** (`src/frankfurtModels.js`): Römer, cathedral (before and after the fire of 1867), Paulskirche, New Town Hall, churches and monasteries, Saalhof, Goethe's birthplace, Hauptwache, Thurn und Taxis, opera, exchanges, theatres, main station and the three older ones, post office, four synagogues, market hall, I.G. Farben Building and the bridges. Standing ones have the length, place and height of the survey. The look is drawn freely from what old views are known to show.
+- **Houses** (`src/frankfurtHouses.js`): timber-framed in the Old Town, most behind plaster or slates, with roofs of slate. Which house looked how is invented.
+- **Places:** `data/plans/frankfurt-town.txt` sets what the city plan has only as a point or somewhat off; `moved` in `src/frankfurt3d.js` names those.
+- **Weak points:** heights of vanished buildings, the lost synagogues, the stations of 1839 to 1850, the old churches of St Peter and the Magi, the place of the smaller town hall tower and the outline of the ramparts are estimates; no trams; streets outside the old city are those of today.
+
+`scripts/city3d.py frankfurt` makes the ground and the far river, `scripts/frankfurtmap.py SOURCES` the blocks, `scripts/cityhouses.py SOURCES frankfurt` the houses and trees.
+
+### Prague in 3D
+
+Prague opens with the link `#prague-3d` and shows the years 1760 to 2026, first today, from the castle and Petřín hill over Charles Bridge to Vyšehrad, Karlín, Žižkov and Vinohrady.
+
+- **Survey of Czechia** ([ČÚZK](https://geoportal.cuzk.gov.cz/), CC BY 4.0, read on 2026-12-28): `scripts/prague_survey.py` takes the outlines and years of all buildings from the register RÚIAN, the heights from the surface model DMP minus the ground DMR 5G, and the colours of the roofs from the aerial picture. The house of a plot gets its real eaves, rise and direction of the roof.
+- **Years:** 9,300 pieces of houses have a year in the register, which only knows those since 1920. The 14,000 older ones have an estimated year within the time in which their quarter grew (lines `C ... part:` of `data/plans/prague-town.txt`). On 4,500 of them a lower house stood before; it is invented.
+- **The Jewish Town** until 1896 is invented on lanes drawn at random; only synagogues, town hall and cemetery have their place.
+- **Great buildings** (`src/pragueModels.js`): about 30 are drawn whole, among them Charles Bridge with its towers and statues, Old Town Hall, Týn Church, both churches of Saint Nicholas, Powder Tower, Municipal House, National Theatre, National Museum, main station, Rudolfinum, Dancing House, television tower and Vyšehrad. About 20 more churches and palaces are made of the surveyed houses and get their towers and domes from the model `towers`. Plans and heights up to 64 metres come from the survey; the heights of Old Town Hall, Powder Tower, Petřín Tower and Saint Nicholas have a [source](https://prague.eu/en/2024/04/08/the-towers-of-prague). The tips of Týn Church, National Museum, New Town Hall, the churches in Karlín and Žižkov and the television tower are usual figures without a source here.
+- **Castle and Saint Vitus** are the model of the museum of castles: `node scripts/kassel-park.mjs prague` writes it to `public/plans/prague-park.dem`; run it again when `praguecastle.js` or `vitus.js` changes. Nave and western towers appear in 1905, an estimate within the building of 1873 to 1929.
+- **Weak points:** the city ends at its frame, with fields beyond even today; streets, river and trees are those of today in every year; no weirs, no trams; the first bridges of the 19th century look like those of today.
+
+`src/prague3d.js` describes the city. `scripts/city3d.py prague` makes the ground and the far river, `scripts/cityhouses.py SOURCES prague` the houses and trees.
 
 ### Lisbon in 3D
 
@@ -254,6 +385,11 @@ More cities of Europe, from their beginnings to today:
 - **Königsberg, now Kaliningrad** (from 1255, usual year 1800): castle, the three towns, bridges and ramparts. The old centre is gone, so its main streets are drawn by hand and pale.
 - **Hedeby** (from 750, usual year 980): the southern settlement, the town by the brook with its shore street and jetties, the rampart after 930, the Connection Wall to the Danevirke of 968, cemeteries, hillfort, rune stones, the attacks of 1050 and 1066, and Schleswig as its successor. The rampart is drawn along the middle of the bank that still stands, and its gaps are the openings of today. Presumed and drawn pale or dashed: the brook, the streets, the houses, the number of jetties, the palisade in the harbour, the hillfort's date and the outlines of the cemeteries. The shore is that of today; the water stood about 0.8 to 1 m lower. The Erik Stone is left out because its first place was not found in the sources. Sources: [Hilberg, Hedeby in Wulfstan's days](http://www.prusaspira.org/pogezana/Hilberg.pdf), [Hilberg 2016](https://urbnet.au.dk/fileadmin/Urbnet/Events/2016/Biographies_of_Place_jan/Volker_Hilberg.pdf), [The Viking Age Graves from Hedeby](https://dokumen.pub/the-viking-age-graves-from-hedeby.html), [Harbourscapes](https://www.academia.edu/44971769/Harbourscapes_Three_Examples_from_Early_to_High_Medieval_Northern_Europe), [Hedeby harbour, MaSS](https://mass.cultureelerfgoed.nl/hedeby), [Danevirke Museum](https://danevirkemuseum.de/de/das-danewerk/), [UNESCO 1553](https://whc.unesco.org/en/list/1553/maps), [Skarthi Stone, KuLaDig](https://www.kuladig.de/Objektansicht/Drucken/KLD-275681), [Sigtrygg Stone](http://www.wikinger-in-daenemark.de/grsigt-r.htm).
 - **Lindholm Høje** (from 400, usual year 900): about 260 stone settings, read off a photograph of the model in the museum, the older village north of them and the younger one on the sand (places of the houses assumed), the ploughed field, paths, woods and houses of today. The same places as in the 3D view.
+- **Trelleborg**, **Fyrkat** (both from 975) and **Aggersborg** (from 750, usual year of all three 985): Harald Bluetooth's ring forts with rampart, moat, gates, streets of wood and longhouses, the outer ward and burial ground of Trelleborg, and what is marked in the grass today. Sizes and courses after the National Museum of Denmark, [Lex](https://lex.dk/Vikingeborgen_Trelleborg), the boards of the Agency for Culture and Palaces and [Vesthimmerlands Museum](https://www.vesthimmerlandsmuseum.dk/aggersborg/english/fortress). Estimated and pale: the houses of the outer ward, single graves, the older village at Aggersborg.
+- **Jelling** (from 900, usual year 975): the palisade of about 360 metres a side, both mounds, the ship of stones, the wooden churches, the rune stones, the stone church and the town of today. After [Lex](https://lex.dk/Harald_Bl%C3%A5tands_palisade_i_Jelling), the National Museum and the Agency for Culture and Palaces. The ship is drawn after its known length, the three houses are placed by estimate.
+- **Birka** (from 750, usual year 930): the Black Earth, town wall, hillfort with garrison, Hemlanden and the shore when the lake stood higher. Houses, jetties and single mounds are a sketch; the old shore follows the height model and is approximate.
+- **Old Uppsala** (from 500, usual year 780): the royal mounds, the hall on its terrace, the great row of posts found in 2012, the ridge with smaller mounds, the church and the place of today. After the Journal of Archaeology and Ancient History (2017), Science Norway and the journal DIN (2015). The small mounds on the ridge and the course of the settlement are estimated. The second row of posts is only told on the card.
+  Streams, streets and buildings of today in these six plans come from OpenStreetMap through Overture Maps (ODbL), the heights from Copernicus GLO-30. No plan was found in free sources that fixes the houses of L'Anse aux Meadows or the plots of Kaupang, so they have none yet.
 - **Dybbøl redoubts** (from 1862, usual year 1864): the ten Danish redoubts, the villages, Sønderborg and the camp of 1864, and the German redoubts of 1865 to 1871. For 1864 the siege is drawn over the plan in nine moments, see [Dybbøl 1864](historical-maps.md#dybbøl-1864).
 - **Kraków** (from 850, usual year 1500): Wawel, Okół, the town of 1257 with its walls along today's Planty, Kazimierz with its own walls and the old arm of the Vistula, the fires, the ghetto and the camp of Płaszów. The walls run along the park, the old river arm along today's Dietla street, both approximate.
 - **Kyiv** (from 880, usual year 1100): the towns of Volodymyr and Yaroslav with their ramparts, Podil, the Monastery of the Caves, the fortress. The ramparts are simplified, and the streets inside are those of today.
@@ -551,7 +687,14 @@ Limits: what has vanished was placed by hand after standard accounts, usually wi
 
 Stonehenge: earthworks and barrows from the aerial mapping of Historic England, © Historic England 2026, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), stones, river and roads from Overture Maps. Dates follow English Heritage on [Stonehenge](https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/) and [Woodhenge](https://www.english-heritage.org.uk/visit/places/woodhenge/history/), and the [Royal Archaeological Institute](https://www.royalarchinst.org/sites/royalarchinst.org/files/2023-05/SMR_Wiltshire_Stonehenge.pdf) on Coneybury and the Avenue. The years of the trilithon that fell and was raised again come from [Silent Earth](https://www.silentearth.net/restorations-at-stonehenge-2/).
 
-`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format. The Gothic churches come from `data/cathedrals.txt` and `scripts/cathedrals.py`.
+`data/plans` holds the cities, the list of sites and, in `egypt.txt`, the smaller sites of Egypt. Run `python3 scripts/plans.py SOURCES` to rebuild; the script explains the format. `python3 scripts/plans.py insides CITY` draws only the insides of buildings again and needs no sources.
+
+**Insides of Greek and Roman buildings.** Close up, about 210 temples, theatres, amphitheatres, halls, basilicas, arches and baths of 42 cities show their columns, walls, floors and rows of seats. A line `=|SCHEME key=value` under a building in `data/plans/CITY.txt` gives the measures in metres, and `scripts/building_plans.py` draws them on the outline.
+
+- **From publications:** floors, columns and cellas of the temples of Sicily ([World History Encyclopedia](https://www.worldhistory.org/article/777/sicilian-temples-greek-metrology/)); measures in the articles on Olympia, Delphi, Paestum, Metapontum, Gela, Syracuse, Agrigento, Selinunte, Velia and Athens of the [Enciclopedia dell'Arte Antica](https://www.treccani.it/enciclopedia/); the temple of Bel ([Smarthistory](https://smarthistory.org/temple-of-bel-palmyra)); length, width and arena of the great amphitheatres ([UNRV](https://unrv.com/culture/amphitheatres.php)); the orchestra of the theatre of Marcellus ([Ancient Theatre Archive](https://ancienttheatrearchive.com/theatre/marcellus-theatre-rome-italy)).
+- **From general knowledge of the buildings, not looked up one by one:** the other numbers of columns, most of their diameters, and most measures in Rome, Athens and Olympia.
+- **Estimated** (`about` in the line, "Inside partly estimated" on the card): thickness of walls, doors, depth of porches and stairs, rows and wedges of seats, stage buildings. The rooms of the baths of Caracalla, Diocletian and Trajan are one common scheme that shows their order, not a survey.
+- Theatres and amphitheatres lie on circles and ellipses fitted to the surveyed outlines. The outer ring of the Colosseum is drawn complete. The Gothic churches come from `data/cathedrals.txt` and `scripts/cathedrals.py`.
 
 ## Aqueducts
 

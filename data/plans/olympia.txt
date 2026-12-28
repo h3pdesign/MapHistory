@@ -10,9 +10,13 @@ w|1|-350||~|Wall of the Altis|Mauer der Altis|line:21.62905,37.6389 21.62945,37.
 w|1|267||~|Late wall|Spätantike Mauer|line:21.6300,37.6379 21.6301,37.63715 21.63065,37.63700 21.6312,37.63712 21.6308,37.6380
 # Temples and altars
 t|0|-600||~|Temple of Hera|Heratempel|osm:Ναός Ήρας
+=|temple size=50.01x18.76 cols=6x16 d=1.25 cella=40.6x10.7 porch=2 back=2 in=2x8 di=.7
 t|0|-456|520||Temple of Zeus|Zeustempel|osm:Ναός Διός
-t|0|-390|||Metroon|Metroon|osm:Μητρώον
+=|temple size=64.12x27.68 cols=6x13 d=2.2 cella=48.7x16.4 porch=2 back=2 in=2x7 di=1.5
+t|0|-390|||Metroon|Metroon|rect:21.630793,37.638811,20.67,10.62,100
+=|temple cols=6x11 d=.85 cella=13.5x6.4 porch=2 back=2
 t|0|-338|||Philippeion|Philippeion|osm:Φιλίππειον
+=|tholos rings=12.6:18:.85,6.2:9:.45 wall=8.4 floor=14
 o|0|-600|||Pelopion|Pelopion|osm:Πελοπείον
 x|1||393|?|Altar of Zeus|Zeusaltar|osm:Βωμός Διός
 x|2|-600|393||Altar of Hera|Heraaltar|osm:Βωμός Ήρας
@@ -22,39 +26,56 @@ o|1|-500|393||Sanctuary of Demeter Chamyne|Heiligtum der Demeter Chamyne|osm:Ι�
 x|2|100|393||Altar of Demeter Chamyne|Altar der Demeter Chamyne|osm:Βωμός της Δήμητρας Χαμύνης
 # Treasuries on their terrace
 x|2|-480|||Treasury of Sicyon|Schatzhaus von Sikyon|osm:Θησαυρός Β
+=|temple az=180 t=.7 porch=2 pd=3.3 d=.6 about
 x|2|-520|||Treasury of Syracuse|Schatzhaus von Syrakus|osm:Θησαυρός Γ
+=|temple az=180 t=.7 porch=2 pd=3 d=.6 about
 x|3|-550|||Unknown treasury|Unbekanntes Schatzhaus|osm:Θησαυρός Δ
+=|temple az=180 t=.7 porch=2 pd=3 d=.6 about
 x|2|-510|||Treasury of Epidamnos|Schatzhaus von Epidamnos|osm:Θησαυρός Ε
+=|temple az=180 t=.7 porch=2 pd=3 d=.6 about
 x|2|-530|||Treasury of Byzantium|Schatzhaus von Byzanz|osm:Θησαυρός Ζ
 x|2|-540|||Treasury of Sybaris|Schatzhaus von Sybaris|osm:Θησαυρός Η
 x|2|-540|||Treasury of Cyrene|Schatzhaus von Kyrene|osm:Θησαυρός Θ
 x|3|-600|||Altar between the treasuries|Altar zwischen den Schatzhäusern|osm:Θησαυρός Ι
 x|2|-520|||Treasury of Selinous|Schatzhaus von Selinunt|osm:Θησαυρός Κ
+=|temple az=180 t=.7 porch=2 pd=3 d=.6 about
 x|2|-560|||Treasury of Metapontion|Schatzhaus von Metapont|osm:Θησαυρός Λ
+=|temple az=180 t=.7 porch=2 pd=4 d=.6 about
 x|2|-510|||Treasury of Megara|Schatzhaus von Megara|osm:Θησαυρός Μ
+=|temple az=180 t=.7 porch=2 pd=3.6 d=.6 about
 x|1|-580|||Treasury of Gela|Schatzhaus von Gela|osm:Θησαυρός Ν
+=|temple az=180 t=1 porch=6p pd=3.4 d=.8 about
 x|2|-388|||Zanes, statues of Zeus paid by cheats|Zanes, Zeusstatuen aus Strafgeldern|osm:Αγάλματα Διός (Ζάνες)
 x|1|153|||Fountain of Herodes Atticus|Brunnen des Herodes Atticus|osm:Νυμφαίο Ηρώδου Αττικού
+=|walls t=.9
 # Stadium and training
 s|1|-560|-351|~|Older stadium|Älteres Stadion|poly:21.63172,37.63868 21.63182,37.63842 21.63352,37.63897 21.63340,37.63924
-s|0|-350|||Stadium|Stadion|osm:Στάδιον
+k|1|-350|||Embankment of the stadium|Zuschauerwall des Stadions|osm:Στάδιον
+s|0|-350|||Stadium|Stadion|rect:21.633515,37.639316,212.54,31,67
+=|track size=212.54x31 lines=-96.14,96.14
 x|2|-20|||Vaulted entrance|Gewölbter Eingang|osm:Είσοδος σταδίου
 x|3|-350|||Seats of the judges|Tribüne der Kampfrichter|osm:Εξέδρα επισήμων
 s|1|-600|393|?|Hippodrome|Hippodrom|l:21.6370,37.6376
 x|0|-220|||Palaestra|Palästra|osm:Παλαίστρα
+=|court az=353 yard=41x41 cols=19x19 d=.7 rooms=5 porch=4.5 about
 x|0|-180|||Gymnasium|Gymnasion|osm:Γυμνάσιον
+=|stoa az=259 cols=36 in=36 d=.7 about
 x|2|-100|||Gate of the gymnasium|Tor des Gymnasions|osm:Προπύλαιον
 # Buildings of the sanctuary
 x|1|-500|||Prytaneion|Prytaneion|osm:Πρυτανείον
 x|0|-550|||Bouleuterion|Buleuterion|osm:Βουλευτήριον
+=|walls t=1
 x|1|-350|||Echo Stoa|Echohalle|osm:Στοά τής Ηχούς
+=|stoa az=263 cols=44 in=21 d=.9 about
 x|1|-350|||South Stoa|Südhalle|osm:Νότια Στοά
 x|1|-370|||Southeast building|Südostbau|osm:Νοτιοανατολικό κτήριο
 x|0|-430|||Workshop of Pheidias|Werkstatt des Phidias|osm:Εργαστήριο Φειδία
+=|temple t=1.1 pd=7 in=2x5 di=.7 about
 t|1|430|||Church in the workshop|Kirche in der Werkstatt|osm:Εργαστήριο Φειδία
 x|2|-430|||House of the Phaidryntai|Haus der Phaidrynten|osm:Οίκος Φαιδρυντών
 b|1|-350|||Theokoleon, house of the priests|Theokoleon, Haus der Priester|osm:Θεηκολεών
 b|0|-330|||Leonidaion, guest house|Leonidaion, Gästehaus|osm:Λεωνιδαίον
+=|court yard=30x30 cols=12x12 out=35 d=.7 walk=5.5 rooms=5 porch=4 about
 b|1|65|||House of Nero|Haus des Nero|osm:Οικία Νέρωνα
 x|2|65|||Roman gate|Römisches Tor|osm:Ρωμαϊκή πύλη
 b|2|170|||Roman guest houses|Römische Gästehäuser|osm:Ξενώνες@21.62812,37.63763

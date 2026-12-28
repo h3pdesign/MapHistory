@@ -82,13 +82,13 @@ w|1|1475|||Powder Tower|Prager Pulverturm|at:14.427756,50.087243,205
 s|1|1917|||Letná Stadium|Stadion Letná|at:14.415109,50.099713,13774
 x|1|1721|||Hartig Palace|Palais Hartig|at:14.401783,50.087517,1343
 t|1|1868|||Spanish Synagogue|Spanische Synagoge|at:14.420847,50.090359,482
-t|1|1735|||St. Nicholas (Old Town)|St. Niklas (Altstadt)|at:14.403222,50.087976,2043
+t|1|1755|||St. Nicholas (Lesser Town)|St. Niklas (Kleinseite)|at:14.403222,50.087976,2043
 s|1|1926|||Great Strahov Stadium|Strahov-Stadion|at:14.386052,50.080372,37505
 t|1|1736|||Ss. Cyril and Methodius Cathedral|Kirche St. Cyrill und Method|at:14.417038,50.075954,538
 b|1|1630|||Wallenstein Palace|Palais Waldstein|at:14.407089,50.090452,2446
 t|1|1394|1786||Bethlehem Chapel|Bethlehemskapelle|l:14.41750,50.08431
 s|1|1783|||Estates Theatre|Ständetheater|at:14.423638,50.085961,1696
-t|1|1755|||Church of Saint Nicholas|St. Nikolaus in der Altstadt|at:14.419901,50.0879,927
+t|1|1735|||St. Nicholas (Old Town)|St. Niklas (Altstadt)|at:14.419901,50.0879,927
 t|1|993||~|Břevnov Monastery|Stift Břevnov|at:14.356814,50.084372,565
 n|1|1869|||Vyšehrad cemetery|Vyšehrader Friedhof|l:14.417836,50.065036
 b|1|1755|||Kinsky Palace|Palais Goltz-Kinsky|at:14.421677,50.088093,2210

@@ -24,6 +24,7 @@ export const athens3d={
   streams:{Ilissos:6,Eridanos:2.5},
   groves:/^Academy$/,
   gates:/Gate$|^Dipylon above/,squareGates:true,
+  table:[23.7256,37.9722,340,235],
   sights:[
     [['Whole city','Ganze Stadt'],23.7258,37.9733,2050,25,,1.1],
     [['Acropolis','Akropolis'],23.7257,37.97165,300,42,,1.22],

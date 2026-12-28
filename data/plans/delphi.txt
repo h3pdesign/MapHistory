@@ -1,7 +1,7 @@
 # Delphi. scripts/plans.py describes the columns:
 # kind | rank | first year | last year | certainty | English | German | shape
 # The buildings are surveyed. Dates follow the Enciclopedia dell'Arte Antica. Many treasuries are named after Pausanias and disputed.
-g|9|-590||~|-||poly:22.50117,38.48143 22.50150,38.48157 22.50256,38.48183 22.50131,38.48331 22.50078,38.48300 22.50051,38.48287 22.50035,38.48277 22.50020,38.48253 22.50068,38.48195
+g|9|-590||~|-||poly:22.50023,38.48262 22.50058,38.48292 22.50125,38.48326 22.50136,38.48326 22.50177,38.48284 22.50253,38.48183 22.50226,38.48172 22.50124,38.48145 22.50114,38.48147 22.50022,38.48250
 g|9|-650||~|-||poly:22.50725,38.48035 22.50755,38.48006 22.50830,38.47993 22.50885,38.48000 22.50880,38.48036 22.50800,38.48040
 g|9|-330||~|-||poly:22.50525,38.48232 22.50545,38.48245 22.50670,38.48105 22.50605,38.48092 22.50545,38.48140
 w|1|-548||~|Wall of the sanctuary|Mauer des Heiligtums|walls:Τείχος
@@ -9,14 +9,21 @@ r|1|-548||~|Sacred Way|Heilige Straße|line:22.50258,38.48188 22.50220,38.48178 
 # Sanctuary of Apollo
 t|0|-650|-548|~|First stone temple of Apollo|Erster Steintempel des Apollon|osm:Ναός Απόλλωνος
 t|0|-510|-373||Temple of Apollo of the Alcmaeonids|Apollontempel der Alkmaioniden|osm:Ναός Απόλλωνος
+=|temple size=58.2x21.7 cols=6x15 d=1.8 cella=44.1x11.8 porch=2 back=2 in=2x8 di=1 about
 t|0|-330|||Temple of Apollo|Apollontempel|osm:Ναός Απόλλωνος
+=|temple size=58.2x21.7 cols=6x15 d=1.8 cella=44.1x11.8 porch=2 back=2 in=2x8 di=1 about
 x|1|-475|||Altar of the Chians|Altar der Chier|osm:Μέγας Βωμός
 s|0|-350||~|Theatre|Theater|osm:Θέατρο Δελφών
+=|seats at=22.500583,38.482470 az=140 orchestra=7 to=33 rows=35 gap=27 wedges=7 about
 s|0|-330|||Stadium|Stadion|osm:Στἀδιον
+=|track size=177.55x25.3 lines=-88.3,88.3 about
 x|1|-478|||Stoa of the Athenians|Halle der Athener|osm:Στοά Αθηναίων
+=|stoa az=140 cols=7 d=.4 t=.4 ends
 x|1|-220|||Stoa of Attalos|Attalos-Stoa|osm:Στοά Αττάλου
+=|stoa az=159 cols=11 d=.7 about
 x|1|-270|||West Stoa of the Aetolians|Westhalle der Ätoler|osm:Στοά των Αιτωλών
 x|1|-450|||Meeting hall of the Knidians|Lesche der Knidier|osm:Λέσχη Κνιδίων
+=|hall az=142 in=2x4 d=.6
 x|2|-570|||Sphinx of the Naxians|Sphinx der Naxier|osm:Κολώνα Ναξίων
 x|2|-336|||Monument of Daochos|Daochos-Monument|osm:Μνημείον Δαόχου
 t|2|-380||~|Precinct of Neoptolemos|Bezirk des Neoptolemos|osm:Ηρώον Νεοπτόλεμου
@@ -28,8 +35,11 @@ q|2|-550||~|Kassotis spring|Kassotis-Quelle|osm:Πηγή Κασσότις
 a|1|300|||Roman agora|Römische Agora|osm:Ágora Romana
 # Treasuries
 x|1|-490|||Treasury of the Athenians|Schatzhaus der Athener|osm:Θησαυρός Αθηναίων
+=|temple t=.65 porch=2 pd=2.6 d=.75
 x|1|-525|||Treasury of the Siphnians|Schatzhaus der Siphnier|osm:Θησαυρός Σιφνίων
+=|temple az=254 t=.6 porch=2 pd=2.4 d=.6
 x|2|-500|||Treasury of Sicyon|Schatzhaus von Sikyon|osm:Σικυώνιος θησαυρός
+=|temple t=.6 porch=2 pd=2.2 d=.6
 x|2|-371|||Treasury of the Thebans|Schatzhaus der Thebaner|osm:Θησαυρός Θηβαίων
 x|2|-525||~|Treasury of the Boeotians|Schatzhaus der Böoter|osm:Θησαυρός Βοιωτών
 x|2|-500||~|Treasury of the Megarians|Schatzhaus der Megarer|osm:Θησαυρός Μεγαρέων
@@ -50,13 +60,19 @@ x|2|-320||~|Chariot of the Rhodians|Wagen der Rhodier|osm:Αναθηματική
 q|1|-600||~|Castalian spring|Kastalische Quelle|l:22.50542,38.48305
 x|1|-330||~|Gymnasium with running track|Gymnasion mit Laufbahn|way:22.50536,38.48236 22.50656,38.48108,9
 x|2|-330||~|Palaestra|Palästra|court:22.50612,38.48112,32,32,143,8
+=|court yard=14x14 cols=8x8 d=.5 porch=3 t=.7 about
 m|2|-330|||Round bath|Rundes Bad|osm:Greek bath
 # Sanctuary of Athena Pronaia
 j|0|-650|||Sanctuary of Athena Pronaia|Heiligtum der Athena Pronaia|l:22.50800,38.48050
-t|1|-500|||Older temple of Athena|Älterer Athenatempel|osm:Αρχαϊκός ναός Αθηνάς
+t|1|-500|||Older temple of Athena|Älterer Athenatempel|rect:22.508374,38.480117,27.45,13.25,172
+=|temple az=172 cols=6x12 d=1 cella=17.5x6.9 porch=2 about
 t|0|-390|||Tholos|Tholos|osm:Θόλος Αθηνάς Προναίας
+=|tholos rings=12.1:20:.87,6.5:10:.4 wall=8.4 floor=13.5
 t|1|-360|||Later temple of Athena|Jüngerer Athenatempel|osm:Νεότερος ναός της Αθηνάς
+=|temple az=189 porch=6p pd=5.5 d=.8 t=.8 about
 x|2|-530|||Treasury of Massalia|Schatzhaus von Massalia|osm:Ιωνικός θησαυρός των Μασσαλιωτών
+=|temple az=181 t=.6 porch=2 pd=2.4 d=.55
 x|2|-475|||Doric treasury|Dorisches Schatzhaus|osm:Δωρικός θησαυρός
+=|temple az=179 t=.7 porch=2 pd=2.4 d=.65 about
 x|3|-600|||Archaic altar|Archaischer Altar|osm:Altare arcaico
 x|3|-500||~|Precinct of the heroes|Heroenbezirk|osm:Temenos degli eroi

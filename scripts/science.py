@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds public/science/science.json for the science section (src/science.js).
 
-python3 scripts/science.py [FOLDER]          with FOLDER also the pictures, which needs Pillow
+python3 scripts/science.py [FOLDER [NAME ...]]     with FOLDER also the pictures, which needs Pillow; with names (as
+                                                   public/science/NAME.webp) only these, the others stay
 
 The entries stand in data/science.txt, their texts, sources, places and links in public/history. Run it after
 scripts/history.py. With FOLDER it fetches the files named in data/science-pictures.txt from Wikimedia Commons, only
@@ -13,7 +14,8 @@ downloads stay in FOLDER.
 Columns of a row: year, English title, field, culture, picture or 0, German title, 1 if the year is exact, longitude,
 latitude, place in English and German, text in English and German, address and name of the source, people [English,
 German], links to other events [year, English title, German title, reason in English and German, 1 for an entry of this
-section], 1 for an invention, drawing or 0, marks of its themes.
+section], 1 for an invention, drawing or 0, marks of its themes, how its picture is shown (public/science/show.json, made by
+scripts/science_cut.py) or 0.
 
 Paths, from data/science-paths.txt: id, field, name and text in English and German, steps [year, English title, sentence in
 English and German]. What followed from an entry, from data/science-followed.txt, goes into public/science/followed.json,
@@ -39,12 +41,18 @@ def read(kind):
     files = sorted((public/'history').glob(kind+'-*.json'),key=lambda f:int(f.stem.split('-')[1]))
     return [row for file in files for row in json.loads(file.read_text())]
 
-def pictures(cache,chosen):
+# Photographers whom Commons names only in the text of the page.
+AUTHORS = {'Portrait Juba II Louvre Ma1886.jpg':'Marie-Lan Nguyen','Giant building blocks - Flickr - neerajnmenon.jpg':'Neeraj Menon'}
+def pictures(cache,chosen,just):
     from concurrent.futures import ThreadPoolExecutor
     from portraits import FREE,commons,fetch,plain,scan
-    found = commons(cache,list(dict.fromkeys(chosen.values())),1280)
+    wanted = {name:chosen[name] for name in just or chosen}
+    found = commons(cache,list(dict.fromkeys(wanted.values())),1280)
     (folder/'large').mkdir(exist_ok=True)
     licences,shown = [],{}
+    if just:
+        before = json.loads((folder/'pictures.json').read_text())
+        licences,shown = before['licences'],{name:one for name,one in before['pictures'].items() if name in chosen}
     def save(item):
         name,file = item
         info = found[file]
@@ -61,11 +69,11 @@ def pictures(cache,chosen):
         sharper = picture.width>card.width*1.2
         if sharper:picture.save(large,quality=50)
         else:large.unlink(missing_ok=True)
-        author = plain(re.sub(r'\(?\S+@\S+\)?','',meta.get('Artist',{}).get('value','')))
-        author = re.sub(r'No machine-readable author provided\. (.+?) assumed.*',r'\1',author).replace(' ,',',')
+        author = plain(re.sub(r'\(?\S+@\S+\)?','',meta.get('Artist',{}).get('value','Wellcome Collection' if 'Wellcome' in file else '')))
+        author = re.sub(r'No machine-readable author provided\. (.+?) assumed.*',r'\1',author).replace(' ,',',') or AUTHORS.get(file,'')
         return name,info['title'],author,[licence,meta.get('LicenseUrl',{}).get('value','')],sharper
     with ThreadPoolExecutor(3) as pool:
-        for name,title,author,licence,sharper in pool.map(save,chosen.items()):
+        for name,title,author,licence,sharper in pool.map(save,wanted.items()):
             if licence not in licences:licences.append(licence)
             shown[name] = [title,author,licences.index(licence),*[1]*sharper]
     for file in [*folder.glob('*.webp'),*folder.glob('large/*')]:
@@ -84,7 +92,7 @@ chosen = {(int(year),title):file for year,title,file in lines('science-pictures.
 assert set(chosen)<=set(entries),set(chosen)-set(entries)
 names = {key:slug(key[1]) for key in chosen}
 assert len(set(names.values()))==len(names),'two pictures with the same name'
-if len(sys.argv)>1:pictures(sys.argv[1],{names[key]:file for key,file in chosen.items()})
+if len(sys.argv)>1:pictures(sys.argv[1],{names[key]:file for key,file in chosen.items()},sys.argv[2:])
 rows = []
 for (year,title),(field,culture,people) in entries.items():
     i = place[year,title]
@@ -96,6 +104,8 @@ for (year,title),(field,culture,people) in entries.items():
         [[index[j][0],index[j][9],index[j][10],*why,int((index[j][0],index[j][9]) in entries)] for j,*why in sorted(ties or [])],
         int('9' in marks),f'inventions/{drawing}.svg' if type(drawing) is str else 0,marks.replace('ś','')])
 rows.sort(key=lambda row:row[0])
+show = json.loads((folder/'show.json').read_text())
+for row in rows:row.append(show.get(slug(row[1]),0))
 def known(year,title,name):
     assert (int(year),title) in entries,(name,year,title)
 paths = []

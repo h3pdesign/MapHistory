@@ -174,7 +174,8 @@ export function shipDrive({id='',k,y,kind='',rig='',length=60}){
   if(k==='submarine'&&/reactor/i.test(rig))return {drive:'steam',plant:'nuclear',rpm:190,...size}
   if(/gas turbines/i.test(rig))return {drive:'motor',engines:[engineOf('fastDiesel',4)],at:'sea',pods:true,...size}
   if(/^(?!Steam).*diesel|motor ship/i.test(rig)&&!/ or steam/.test(rig))return {drive:'motor',engines:[engineOf(length>140?'shipDiesel':'auxDiesel',/Four/.test(rig)?4:2)],at:'sea',...size}
-  const sails=/\bline\b|frigate|small|sail/.test(k)&&!/steam engine|and an engine|a small motor/i.test(rig)
+  // HMS Terror got her engine late in life and is shown as the sailing ship she was before.
+  const sails=/\bline\b|frigate|small|sail/.test(k)&&(!/steam engine|and an engine|a small motor/i.test(rig)||/from \d{4} a steam engine/i.test(rig))
   if(sails)return {drive:'sail',...size}
   const plant=oneOff[id]||(/paddle|side wheels/i.test(rig)||/^(preussischer-adler|andreas-hofer|geiser|hekla|patrick-henry|paddler|nilesteamer)$/.test(id)?'side':
     /engines and a turbine/i.test(rig)?'mixed':/electric drive/i.test(rig)&&!/from 1987/.test(rig)||electric.test(kind)?'electric':/turbines?/i.test(rig)&&!/from 1929/.test(rig)?'turbine':

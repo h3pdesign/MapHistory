@@ -65,6 +65,8 @@ if(kind==15.||mirror.a>0.&&kind==17.){
   // Which rooms are lit follows from the place, softly, so that no window is cut in two.
   float who=kind==17.?hash(floor(vWall)+vInk.xy*40.):soft(vAt.xz*.16+floor(vAt.y/4.)*3.7);
   glowed=vec3(1.,.55,.2)*uLamps*uLamps*there_*smoothstep(kind==17.?.62:.42,kind==17.?.66:.56,who)*(.75+.5*soft(vWall*2.3))*(kind==17.?.55:1.);
+  // Glass in the colour of fire is a flame: it shines by itself, by day too.
+  if(kind==15.&&vInk.r>.95&&vInk.b<.4){mirror=vec4(0.);glowed=vInk.rgb*vInk.rgb*mix(.75,1.6,uLamps);}
 }
 if(uLamps>.8&&kind!=15.&&kind!=16.&&kind!=13.){
   // Lamps on the ground throw their light up the walls of the castle.
@@ -148,11 +150,38 @@ else if(kind==18.){
   ink*=.7+.3*big+.3*bed+.26*(stone-.5)+.3*(fine-.5)*near_;ink*=1.-.4*cleft;ink=mix(ink,ink*vec3(1.08,1.,.88),smoothstep(.52,.7,mid)*.5);
   bend+=(vec3(bed,stone,grain(vAt*1.7+9.,face))-.5)*.8+(vec3(fine,grain(vAt*6.+3.,face),grain(vAt*5.+17.,face))-.5)*.5*near_;
 }
-else if(kind==21.){
+else if(kind==28.){
+  // Turf and heaped earth, as rough as the land around.
+  float tuft=cloud(vAt.xz*3.1),patch_=cloud(vAt.xz*.33+vAt.y*.2);ink*=.56+.5*tuft+.32*patch_;ink=mix(ink,ink*vec3(1.12,.98,.8),smoothstep(.45,.7,patch_)*.6);bend+=(vec3(soft(vAt.xz*2.3),.5,soft(vAt.zx*2.1+4.))-.5)*.4*near;
+}else if(kind==21.){
   // Reed: stalks down the slope, layer above layer, weathered grey and with moss.
   float near_=1.-smoothstep(.03,.14,wide),stalk=soft(vec2(vWall.x*34.,vWall.y*2.3)),tuft=cloud(vec2(vWall.x*5.,vWall.y*1.1)),layer=fract(vWall.y/.46+(tuft-.5)*1.3);
   ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.07*(1.-smoothstep(.1,.4,wide));
   ink=mix(ink,ink*vec3(.82,.98,.6),smoothstep(.5,.72,mid)*.4);bend+=along*(stalk-.5)*.5*near_;bend.y-=(1.-smoothstep(0.,.3,layer))*.06*near_;
+}
+else if(kind==27.){
+  // Smooth casing: large blocks set so closely that a joint is only a hair. u and v count blocks and courses.
+  float row=floor(vWall.y),x=vWall.x*(.8+.4*hash(vec2(row,3.)))+hash(vec2(row,24.))*7.;vec2 cell=vec2(fract(x),fract(vWall.y)),edge=min(cell,1.-cell);float fine=1.-smoothstep(.06,.4,wide),line=1.-smoothstep(.008,.02+wide*1.3,min(edge.x*1.6,edge.y));
+  ink*=.9+.1*big+.07*(mid-.5);ink*=1.+(hash(vec2(floor(x)+row*17.,row))-.5)*.09*fine;ink*=1.-line*.26*fine;
+}
+else if(kind==23.){
+  // Wattle: rods that run before one stake and behind the next.
+  float fine=1.-smoothstep(.012,.05,wide),rod=vWall.y/.05,row=floor(rod),x=vWall.x/.38+mod(row,2.),over=sin(x*3.1416),f=fract(rod)*2.-1.;
+  ink*=.76+.5*cloud(vec2(vWall.x*.8,vWall.y*4.));ink*=1.+(hash(vec2(row,floor(x)))-.5)*.4*fine;ink*=mix(.8,(.66+.42*over)*(1.-.6*f*f*f*f),fine);
+  if(abs(face.y)<.8)bend.y+=f*.5*fine;bend+=along*cos(x*3.1416)*.3*fine;
+}else if(kind==24.){
+  // Clay on wattle: patched, cracked by drying, darkened by splashes at the foot. v counts from the floor.
+  float near_=1.-smoothstep(.01,.05,wide),patch_=smoothstep(.52,.6,cloud(vWall*.8+7.)),crack=1.-smoothstep(0.,.02+wide*.5,abs(soft(vWall*3.1+mid*3.)-.5));
+  ink*=.8+.26*mid+.12*(big-.5);ink=mix(ink,ink*vec3(1.14,1.08,.97),patch_*.6);ink*=1.-.26*crack*near_*(1.-patch_);ink*=.94+.12*soft(vWall*vec2(9.,26.));
+  ink*=1.-.34*(1.-smoothstep(0.,.55,vWall.y+(mid-.5)*.5));bend+=along*(soft(vWall*4.)-.5)*.3*near_;
+}else if(kind==25.){
+  // Open ground, by the place in space: earth with mud and straw where the colour is brown, grass where it is green. u above 10000: earth that turns to grass, the rest its share.
+  vec2 p=vAt.xz;float wide_=length(fwidth(p)),near_=1.-smoothstep(.05,.3,wide_),spots=cloud(p*.33),fine_=cloud(p*1.9),grit=soft(p*8.);
+  if(vWall.x>1e4)ink=mix(ink,vec3(.205,.29,.08),smoothstep(.4,.62,vWall.x-1e4+(spots-.5)*.9+(fine_-.5)*.5));
+  float turf=smoothstep(.98,1.12,ink.g/max(ink.r,1e-4));ink*=.8+.34*spots+.3*(fine_-.5)+.34*(grit-.5)*near_;
+  ink=mix(ink,ink*mix(vec3(.6,.55,.5),vec3(1.2,1.05,.8),turf),smoothstep(.5,.72,spots)*.6);
+  ink=mix(ink,vec3(.42,.35,.19),step(.982,hash(floor(vec2(p.x*.8+p.y*.6,p.y*.8-p.x*.6)*vec2(4.2,26.))))*near_*(1.-turf)*.45);ink*=1.+(soft(p*21.)-.5)*.7*turf*near_;
+  bend+=(vec3(grit,0.,soft(p*7.+5.))-.5)*vec3(1.,0.,1.)*mix(.5,.9,turf)*near_;
 }
 else if(kind==17.){
   // The front of a town house: u counts its bays, v its floors.
@@ -163,12 +192,80 @@ else if(kind==17.){
   ink=mix(ink,vec3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(vec3(.035,.045,.055),vec3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,vec3(.62,.6,.54),pane*bar*there*.75);ink=glaze(ink,ink,pane*there*(1.-bar*.75));
   ink*=1.-smoothstep(.3,.9,wide)*.22;
 }
+else if(kind==22.){
+  // The front of an apartment house in Paris: u counts its bays, and in its hundreds its floors, v the floors. Shops or a gate below, two
+  // floors with deep joints, the noble floor with hoods and a balcony, a balcony under the cornice and the top floor in a roof of zinc.
+  float floors=floor(vWall.x/512.),a=max(wide,.012),there=step(0.,vWall.y)*(1.-smoothstep(.3,.9,wide)),fine=1.-smoothstep(.03,.12,wide);
+  vec2 w=vec2(mod(vWall.x,512.),vWall.y),c=fract(w)-vec2(.5,0.),cell=floor(w);float level=cell.y,tone=hash(cell+vInk.xy*40.),own=hash(vInk.xz*70.+floors);
+  float roof_=step(floors-1.,vWall.y),shop=step(vWall.y,1.),lower=step(vWall.y,2.)*(1.-shop),noble=step(1.5,level)*step(level,2.5),upper=step(floors-2.5,level)*(1.-roof_)*step(4.,floors),balcony=max(noble,upper);
+  vec3 pale=ink*1.22+.02,zinc=vec3(.2,.235,.27);
+  ink*=.88+.14*big+.12*mid;ink*=1.+fine*.1*(hash(floor(vec2(w.x*2.6+.5*mod(floor(w.y*7.),2.),w.y*7.)))-.5);
+  float course=fract(w.y*5.);ink*=1.-.36*max(shop,lower)*step(.88,course)*(1.-smoothstep(.05,.2,wide));
+  float half_=.19-.02*roof_,low=mix(.07,.17,max(lower,roof_)),high=.83-.05*lower-.1*roof_;vec2 q=vec2(abs(c.x)-half_,abs(c.y-(low+high)*.5)-(high-low)*.5);float d=max(q.x,q.y);
+  float frame=1.-smoothstep(.05,.05+a,d),pane=1.-smoothstep(-a*.5,a*.5,d),bar=1.-smoothstep(.012,.012+a,min(min(abs(c.x),abs(abs(c.x)-half_+.012)),abs(c.y-mix(low,high,.74))));
+  // Zinc with its seams, dormers with a small gable of stone.
+  ink=mix(ink,zinc*(.86+.3*mid)*(1.+.3*(step(.9,fract(w.x*4.4))-.5*step(fract(w.x*4.4),.12))*fine),roof_);
+  float gable=step(high,c.y)*step(c.y,high+.17*(1.-abs(c.x)/(half_+.1)));frame=max(frame,gable*roof_);
+  ink=mix(ink,pale,frame*.85*there*(1.-lower*.6));
+  float hood=step(abs(c.x),half_+.1)*max(step(high+.06,c.y)*step(c.y,high+.1),step(.5,fract(cell.x*.5+.25))*step(high+.09,c.y)*step(c.y,high+.09+.055*(1.-abs(c.x)/(half_+.1))));
+  ink=mix(ink,pale*1.06,hood*noble*there);ink*=1.-.35*noble*there*step(abs(c.x),half_+.09)*step(high+.035,c.y)*step(c.y,high+.06);
+  ink=mix(ink,pale*1.03,step(abs(c.x),.035+.02*c.y)*step(high-.01,c.y)*step(c.y,high+.075)*there*(1.-roof_));
+  vec2 g=vec2(abs(abs(c.x)-.5),(c.y-.5)*.55);float leaf=step(length(g-vec2(0.,.05+.03*sin(c.y*60.))),.045+.018*sin(c.y*90.))*step(.3,c.y)*step(c.y,.74);ink*=1.+noble*fine*leaf*.25;
+  pane*=1.-shop;ink=mix(ink,mix(mix(vec3(.035,.045,.055),vec3(.2,.26,.32),tone*tone),vec3(.42,.4,.36),step(.45,tone)*step(tone,.7)*smoothstep(.03,half_,abs(c.x))*.6),pane*there);ink=mix(ink,vec3(.6,.58,.52),pane*bar*there*.8);
+  // Folding shutters on some houses, railings of cast iron, blocks below the cornice.
+  ink=mix(ink,vec3(.5,.49,.45)*(1.-.2*step(.5,fract(c.y*30.))*fine),step(abs(abs(c.x)-half_-.03),.028)*step(low,c.y)*step(c.y,high)*step(own,.4)*(1.-shop)*(1.-lower)*(1.-roof_)*there);
+  float r=c.y-low;vec2 o=vec2(fract(c.x*9.)-.5,(r-.13)*9.);float iron=max(max(step(.245,r)*step(r,.262),step(0.,r)*step(r,.014)),step(0.,r)*step(r,.25)*max(step(abs(length(o)-.33),.09),step(.44,abs(o.x))*step(.3,abs(o.y))));
+  ink=mix(ink,vec3(.02,.02,.022),step(abs(c.x),mix(half_+.02,.5,balcony))*(1.-lower)*(1.-shop)*(1.-roof_)*there*mix(step(0.,r)*step(r,.25)*.4,iron,fine));
+  // Shops of painted wood with a sign, and a gate for carriages.
+  float gate=step(abs(mod(cell.x,7.)-3.),.1),arch=length(vec2(c.x,max(0.,c.y-.56)))-.3;vec3 timber=own<.25?vec3(.05,.12,.09):own<.5?vec3(.25,.05,.045):own<.75?vec3(.05,.07,.13):vec3(.07,.06,.055);
+  vec3 front=mix(c.y<.2?timber*1.5:mix(vec3(.05,.045,.04),vec3(.3,.25,.17),.5*tone),timber*1.3,max(step(.38,abs(c.x)),step(abs(c.x),.012)));front=mix(front,timber*1.2,step(.7,c.y));front=mix(front,vec3(.68,.55,.3),step(.745,c.y)*step(c.y,.795)*step(abs(c.x),.26)*step(.35,fract(c.x*17.))*fine*.8);
+  front=mix(front,vec3(.055,.09,.07)*(1.-.6*step(abs(c.x),.008)),gate);ink=mix(ink,front,shop*there*mix(step(abs(c.x),.44)*step(c.y,.84),1.-smoothstep(0.,a,arch),gate));
+  ink*=1.+there*(.12*step(.955,c.y)-.26*step(.915,c.y)*step(c.y,.955))*(1.-roof_);ink*=1.-.25*upper*step(.87,c.y)*step(c.y,.915)*step(.5,fract(c.x*12.))*fine;
+  ink=glaze(ink,ink,pane*there*(1.-bar*.75));ink*=1.-smoothstep(.3,.9,wide)*.2;
+}
 else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
   vec2 p=vAt.xz;vec3 eye=cameraPosition-vAt;float d=length(eye),calm=1.-smoothstep(90.,700.,d),swell=soft(p*vec2(.05,.09)+cloud(p*.013)*2.),chop=soft(p*vec2(.34,.6)+swell*2.),w=cloud(p*1.3);
   ink*=.8+.2*cloud(p*.008)+.24*(swell-.5)+(.4*(chop-.5)+.3*(w-.5))*calm;
   ink=glaze(ink,vec3(.44,.55,.61),min(.7,.03+.95*pow(1.-max(eye.y/d,0.),4.4))*(.8+.4*(chop*calm+swell*(1.-calm))));
   bend+=vec3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
+}
+`
+/**
+ * Egyptian relief and script, kind 26, for a castle with `signs`, the drawing of egyptArt.js. u and v say what stands there, see egyptian() in
+ * egypt.js: 64 u is painted 1, lines instead of columns 2, wide figure 4; 16 v is the cell of a figure, or 0 for script, where each unit is one square.
+ */
+export const carving=`
+uniform sampler2D uSigns;
+vec4 carvedCell(vec2 cell,vec2 q,float n,vec2 dx,vec2 dy){if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return vec4(0.);vec2 s=vec2(1.,-1.)/n;return textureGrad(uSigns,vec2(0.,1.)+(cell+clamp(q,.004,.996))*s,dx*s,dy*s);}
+vec4 carvedName(float i,vec2 q,vec2 dx,vec2 dy){return carvedCell(vec2(mod(i,8.),floor(i/8.)),q,8.,dx,dy);}
+const float WHOLE[14]=float[14](0.,1.,2.,3.,11.,13.,15.,16.,17.,18.,19.,20.,27.,30.),LEVEL[10]=float[10](5.,6.,7.,8.,9.,10.,21.,24.,25.,28.),SLIM[8]=float[8](4.,12.,14.,22.,23.,26.,29.,31.);
+vec4 carvedScript(vec2 p,bool lines,vec2 dx,vec2 dy){
+  vec2 cell=floor(p),q=p-cell;
+  if(lines){if(hash(cell*3.+5.)>.88)return carvedName(NAMES+step(.5,q.x),vec2(.25+.5*fract(q.x*2.),q.y),dx,dy);}
+  else{float g=floor(p.y/7.),from=7.*g+floor(hash(vec2(cell.x+.5,g))*5.);if(hash(vec2(g,cell.x*3.1))>.4&&p.y>=from&&p.y<from+2.)return carvedName(NAMES+step(.5,hash(vec2(cell.x,g+7.))),vec2(.25+q.x*.5,(p.y-from)*.5),dx*.5,dy*.5);}
+  float t=hash(cell*1.7+2.),s;
+  if(t<.36){q=(q-.5)*1.06+.5;s=WHOLE[int(hash(cell+9.)*13.99)];}
+  else if(t<.72){float h=step(.5,q.y);s=LEVEL[int(hash(cell+h*5.3+3.)*9.99)];q=vec2((q.x-.5)*1.08+.5,.25+.5*fract(q.y*2.));}
+  else{float h=step(.5,q.x);s=SLIM[int(hash(cell+h*4.7+13.)*7.99)];q=vec2(.25+.5*fract(q.x*2.),(q.y-.5)*1.06+.5);}
+  return carvedCell(vec2(mod(s,16.),floor(s/16.)),q,16.,dx,dy);
+}
+vec4 carvedAt(vec2 p,float set,float mode,vec2 dx,vec2 dy){
+  if(set<.5)return carvedScript(p,mod(mode,4.)>1.5,dx,dy);
+  float n=set+(mode>3.5?floor(p.x):0.);return carvedName(n,vec2(fract(p.x),p.y),dx,dy);
+}
+`
+export const carved=`else if(kind==26.){
+  float mode=floor(vWall.x/64.),set=floor(vWall.y/16.);vec2 at=vWall-vec2(mode*64.,set*16.),dx=dFdx(vWall),dy=dFdy(vWall);bool script=set<.5;
+  float run=abs(face.y)<.6?cloud(vec2(dot(vAt,along)*1.7,vAt.y*.09)):.5,side=sign(dot(dFdx(vAt),along)*dx.x+dot(dFdy(vAt),along)*dy.x);
+  vec3 stone=ink*(.7+.42*big+.16*(mid-.5)+.24*(run-.5));bend+=along*(grain(vAt*5.,face)-.5)*.2*near;
+  float rim=max(script?.03:.012,wide*.9),fine=1.-smoothstep(script?.16:.06,script?.5:.2,wide);vec4 c=carvedAt(at,set,mode,dx,dy);
+  float east=carvedAt(at+vec2(rim,0.),set,mode,dx,dy).a,south=carvedAt(at+vec2(0.,rim),set,mode,dx,dy).a;vec2 fall=vec2(east-c.a,south-c.a);
+  if(script){float line=mod(mode,4.)>1.5?at.y:at.x,e=abs(fract(line+.5)-.5);float l=1.-smoothstep(.012,.012+wide,e);stone*=1.-.4*l;}
+  vec3 own=c.rgb/max(c.a,.02);float dark=1.-smoothstep(.02,.09,dot(own,vec3(.4)));
+  if(mod(mode,2.)>.5)ink=mix(stone*1.05,own*(.72+.42*big+.2*(mid-.5)),c.a*.94);
+  else ink=stone*(1.-c.a*(.1+.34*dark*fine));
+  ink*=1.-min(length(fall),1.)*.42*fine;bend+=(along*fall.x*side+(abs(face.y)<.8?vec3(0.,-1.,0.):vec3(0.))*fall.y)*.75*fine;
 }
 `
 export const land=`
@@ -225,10 +322,10 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
   // Where the castle shares its land with others, the land of all of them takes the place of its own, see regionView.js.
   let region=null
   const ground=(x,z,year)=>region?region.ground(x,z):near_(x,z,year)
-  // Trees set by chance make room for the woods of the pictures and for the trees at the other castles.
-  const close=(x,z)=>Math.max(Math.abs(x),Math.abs(z))<246,trees=[...alps&&!beyond.own?grown.filter(t=>close(t.x,t.z)):grown,
+  // Trees set by chance make room for the woods of the pictures and for the trees at the other castles. jungle: leafy woods up to where `clear` ends.
+  const close=castle.jungle?castle.clear:(x,z)=>Math.max(Math.abs(x),Math.abs(z))<246,trees=[...alps&&!beyond.own?grown.filter(t=>close(t.x,t.z)):grown,
     ...others.flatMap(o=>o.trees.filter(t=>close(t.x,t.z)).map(t=>({...t,x:t.x+o.x,y:t.y+o.y,z:t.z+o.z}))),
-    ...alps&&!beyond.own?wild(alps,ground,(x,z)=>close(x,z)||castle.clear?.(x,z)||others.some(o=>close(x-o.x,z-o.z)),small?16:11):[]]
+    ...alps&&!beyond.own?wild(alps,ground,(x,z)=>close(x,z)||castle.clear?.(x,z)||others.some(o=>close(x-o.x,z-o.z)),small?16:11,castle.jungle):[]]
   const renderer=new T.WebGLRenderer({antialias:true,stencil:true,powerPreference:'high-performance'}),canvas=renderer.domElement
   renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=castle.bright||.98
@@ -266,7 +363,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
   const setSun=own=>{if((own||null)!==given)setTime(time,own||null)}
   let dirty=true
   setTime('day');sun.target.position.set(c[0],0,c[1]);sun.castShadow=true
-  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:1500});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12;sun.shadow.radius=small?1.4:2.2
+  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:Math.max(1500,c[2]*5)});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12;sun.shadow.radius=small?1.4:2.2
   scene.add(sun,sun.target,around_)
   const dome=new T.Mesh(own(new T.SphereGeometry(24000,24,16)),own(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:light,vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform vec3 uHigh,uLow,uGlow,uSun,uCloud,uCloudShade;uniform float uStars;${noise}${airs}${heavens}
 void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uCloud,uCloudShade,uStars),1.);
@@ -276,9 +373,14 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
 
   // The castle.
   const clip=new T.Plane(new T.Vector3(-1,0,0),0),clips=[clip],group=new T.Group();scene.add(group)
-  const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:masonry,after:leafy+glowing}
+  const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:castle.signs?masonry+carved:masonry,after:leafy+glowing}
   parts.head+='attribute vec2 wall;'
-  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'}))
+  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'+(castle.underground===undefined?'':'glowed+=ink*vec3(.32,.28,.22);')}))
+  // An Egyptian place brings a drawing with its hieroglyphs and reliefs.
+  if(castle.signs){
+    const t=own(new T.CanvasTexture(castle.signs(small?1024:2048)));Object.assign(t,{colorSpace:T.SRGBColorSpace,premultiplyAlpha:true,anisotropy:small?4:8});uniforms.uSigns={value:t}
+    for(const m of [stone,inner])m.onBeforeCompile=(old=>s=>{old(s);s.fragmentShader=s.fragmentShader.replace('void main() {',carving.replace(/NAMES/g,`${castle.signs.names}.`)+'void main() {')})(m.onBeforeCompile)
+  }
   /** The paint of the land. more: other uniforms, change: turns its text into another one, head: what that declares. */
   const soilOf=(more={},change=text=>text,head='')=>{
     const m=own(painted({...uniforms,...more},{head:'',vertex:'',paint:change(alps?land.replace('vec4 lies=',alpinePaint+'vec4 lies='):land),after:wave}))
@@ -316,12 +418,13 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
   const pool=!small&&poolOf(sheets,castle.sea,around,ground,reach)
+  // loose:'airy' is a roof that lets the light into the hall below it.
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
     add('position',s.at,3);add('normal',s.normal,4,true);add('wall',s.uv,2);add('ink',s.colour,4,true)
     for(const key of ['at','normal','uv','colour'])s[key]=null
     g.computeBoundingSphere()
-    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
+    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=s.loose!=='airy';mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
     if(!s.loose)mesh.userData.tally=tally(g,s.part==='room'?-19:s.part==='solid'?-17:-15,s.part==='room')
     return mesh
   })
@@ -407,6 +510,18 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     if(field_.userData.sea)field_.userData.sea.visible=true
   }
 
+  // The light around a fire that shone out to sea: castle.fires, [x, y, z, metres across, first year, last year]. It keeps its size in the picture from afar.
+  const fires=(castle.fires||[]).map(given=>{
+    const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=128;const r=g.createRadialGradient(64,64,0,64,64,64);for(const [at,a] of [[0,1],[.06,.75],[.16,.3],[.4,.09],[1,0]])r.addColorStop(at,`rgba(255,170,80,${a})`);g.fillStyle=r;g.fillRect(0,0,128,128)
+    const f=new T.Sprite(own(new T.SpriteMaterial({map:own(new T.CanvasTexture(c)),blending:T.AdditiveBlending,depthWrite:false})));f.visible=false;f.userData.given=given;scene.add(f);return f
+  })
+  function shine(){
+    for(const f of fires){
+      const [x,y,z,size,from,to]=f.userData.given,power=uniforms.uLamps.value;f.visible=power>.05&&year>=from&&year<=to&&!section;if(!f.visible)continue
+      const far=f.position.set(x,y,z).distanceTo(camera.position);f.material.opacity=power;f.scale.setScalar(Math.max(size,far*.16));f.position.lerp(camera.position,Math.min(.5,7/far))
+    }
+  }
+
   // Still water mirrors the castle: a second, smaller picture from below its surface. Phones only see the sky in it.
   const under=new T.PerspectiveCamera(),view_=new T.Matrix4(),seen_=new T.Frustum(),plane=new T.Plane(),low=new T.Vector4(),corner=new T.Vector4(),glance=new T.Vector3()
   function reflect_(){
@@ -473,12 +588,14 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
   /** Named parts of the present year with the place of their label. */
   function names(){
     const all=new Map(),v=new T.Vector3()
-    for(const m of meshes)if(m.visible&&m.userData.part==='solid'){
+    // Where rooms have names of their own, a cut shows these instead.
+    const part=section&&castle.rooms?'room':'solid'
+    for(const m of meshes)if(m.visible&&m.userData.part===part){
       const p=m.geometry.attributes.position
       for(const [a,b,item] of m.userData.marks){const box=all.get(item.name[0])||{item,box:new T.Box3()};for(let i=a*3;i<b*3;i+=3)box.box.expandByPoint(v.fromBufferAttribute(p,i));all.set(item.name[0],box)}
     }
     for(const m of distant.children)if(m.visible){const {item}=m.userData,box=all.get(item.name[0])||{item,box:new T.Box3()};m.geometry.computeBoundingBox();box.box.union(m.geometry.boundingBox);all.set(item.name[0],box)}
-    return [...region?.names||[],...[...all.values()].map(({item,box})=>({item,at:[(box.min.x+box.max.x)/2,box.max.y+1.5,(box.min.z+box.max.z)/2]}))]
+    return [...region?.names||[],...[...all.values()].filter(({box})=>part==='solid'||Math.abs(clip.distanceToPoint(box.getCenter(v)))<12).map(({item,box})=>({item,at:[(box.min.x+box.max.x)/2,box.max.y+1.5,(box.min.z+box.max.z)/2]}))]
   }
   let down=null
   canvas.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY,performance.now()]:null})
@@ -505,15 +622,16 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     paint()
   }
   function paint(){
-    const t=controls.target,[west,north,east,south]=region?.frame||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
-    const low=Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
+    const t=controls.target,[west,north,east,south]=region?.frame||castle.pan||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
+    // Halls inside a hill, `underground` in the castle: where the cut took the hill away the eye may stand in it, down to that level.
+    const open=castle.underground!==undefined&&section&&clip.distanceToPoint(camera.position)<0,low=open?castle.underground:Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
     const far=camera.position.distanceTo(t);camera.near=Math.max(.3,Math.min(8,far*.03));camera.updateProjectionMatrix();camera.lookAt(t)
     if(region)region.update(camera,canvas.height,flight)
     // From behind the cut there is nothing to fill.
     if(section)cutting.visible=clip.distanceToPoint(camera.position)<0
     if(dirty){survey();renderer.shadowMap.needsUpdate=true;dirty=false}
-    camera.updateMatrixWorld();woods?.update(camera,canvas.height);reflect_()
-    renderer.render(scene,camera);onMove?.()
+    camera.updateMatrixWorld();woods?.update(camera,canvas.height);shine();reflect_()
+    renderer.render(scene,camera);for(const f of fires)f.visible=false;onMove?.()
   }
   function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,small?1.75:2));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();ask()}
   const watch=new ResizeObserver(resize);watch.observe(host);resize()
@@ -544,10 +662,10 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     zoom(by){const v=camera.position.clone().sub(controls.target);v.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*by)));camera.position.copy(controls.target).add(v);controls.update();ask()},
     state:()=>[camera.position.toArray(),controls.target.toArray()],
     restore([p,t]){flight=null;camera.position.fromArray(p);controls.target.fromArray(t);controls.update();ask()},
-    /** Only the castle above the height `foot`, without land and sky, for its picture on the map. */
-    bare(foot){
+    /** Only the castle above the height `foot`, without land and sky, for its picture on the map. loose: with ships, people and the like. */
+    bare(foot,loose){
       paint();field_.visible=dome.visible=distant.visible=false;if(woods)woods.group.visible=false;if(field_.userData.sea)field_.userData.sea.visible=false;scene.fog=null;renderer.setClearColor(0,0)
-      for(const m of meshes)if(m.userData.loose===true)m.visible=false
+      if(!loose)for(const m of meshes)if(m.userData.loose===true)m.visible=false
       stone.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),-foot)];stone.side=T.DoubleSide;stone.needsUpdate=true
       renderer.render(scene,camera)
     },

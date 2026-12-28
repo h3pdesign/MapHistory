@@ -184,7 +184,7 @@ function more(k,ground,p,data){
 }
 
 export const castle=surveyed({
-  id:'praguecastle',office:'cz',survey:20,name:['Prague Castle','Prager Burg'],place:['Prague, Czechia','Prag, Tschechien'],spot:[14.4015,50.0907],zero:200,seed:29,reach:250,farthest:2600,
+  id:'praguecastle',city:['#prague-3d?at=14.4015,50.0903',['In Prague, in 3D','In Prag, in 3D']],office:'cz',survey:20,name:['Prague Castle','Prager Burg'],place:['Prague, Czechia','Prag, Tschechien'],spot:[14.4015,50.0907],zero:200,seed:29,reach:250,farthest:2600,
   field:[10,0,560,420],shade:[0,0,290],soil:{uGrass:'#64803f',uDry:'#7f8d50',uSoil:'#8f8166',uRock:'#a39b88',uTree:'#445f35'},sun:[215,40],air:['#7ea9d3','#dfe7ea'],
   stages:[[1929,['The completed cathedral, 1929','Der vollendete Dom, 1929'],['The cathedral was finished in 1929, almost 600 years after it was begun. Today the castle is the seat of the president of the Czech Republic.','Der Dom wurde 1929 vollendet, fast 600 Jahre nach dem Baubeginn. Heute ist die Burg Sitz des Präsidenten der Tschechischen Republik.']]],
   home:[[-10,68,10],205,22,470],mini:{view:[[0,62,0],205,28,640],foot:20},

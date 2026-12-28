@@ -128,10 +128,10 @@ export function heart(b){
   const flow=()=>beat*pulse/1000
   const redraw=b.sheet((c,w,h)=>{
     const x=w*.3,y=h*.5,r=Math.min(w*.2,h*.3),phase=at%1,squeeze=1-.09*Math.exp(-(((phase-.15)/.08)**2))
-    // Two circuits: lungs above, body below
+    // Two circuits: lungs above, body below. As one looks at a person, the blue side of the heart is on the left; both circuits run clockwise.
     const loop=(top,s)=>{c.beginPath();c.ellipse(x,y+s*r*.78,r*.8,r*.62,0,0,7);c.stroke()}
     c.lineWidth=10;c.strokeStyle='#2c4350';loop(0,-1);loop(0,1)
-    for(const s of [-1,1])for(let i=0;i<16;i++){const a=(i/16+at*.045*flow()/5)*2*Math.PI*s,px=x+Math.cos(a)*r*.8,py=y+s*r*.78+Math.sin(a)*r*.62;ball(c,px,py,5,px>x?'#f0563f':'#5b7fd6',px>x?'#8f2316':'#2a407c')}
+    for(const s of [-1,1])for(let i=0;i<16;i++){const a=(i/16+at*.045*flow()/5)*2*Math.PI,px=x+Math.cos(a)*r*.8,py=y+s*r*.78+Math.sin(a)*r*.62;ball(c,px,py,5,px>x?'#f0563f':'#5b7fd6',px>x?'#8f2316':'#2a407c')}
     c.save();c.translate(x,y);c.scale(squeeze,squeeze);shine(c,0,0,r*.75,'#e0485c');const glow=c.createRadialGradient(-r*.12,-r*.16,2,0,0,r*.42);glow.addColorStop(0,'#ff8a96');glow.addColorStop(.45,'#d23c50');glow.addColorStop(1,'#7e1a2a');c.fillStyle=glow;c.beginPath();c.moveTo(0,r*.32);c.bezierCurveTo(-r*.55,-r*.05,-r*.3,-r*.42,0,-r*.18);c.bezierCurveTo(r*.3,-r*.42,r*.55,-r*.05,0,r*.32);c.fill();c.restore()
     c.fillStyle=ink.soft;c.textAlign='center';c.fillText(say('Lungs','Lunge'),x,Math.max(12,y-r*1.55));c.fillText(say('Body','Körper'),x,Math.min(h-4,y+r*1.62))
     // A litre is one box

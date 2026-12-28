@@ -11,6 +11,7 @@ import {beside} from './beside.js'
 import {archery,poseAt} from './land/archery.js'
 import {sharpness} from './sharpness.js'
 import {partTap} from './partTap.js'
+import {moveZoomed} from './trackpad.js'
 
 const rad=Math.PI/180,corners=({min,max})=>[min.x,max.x].flatMap(x=>[min.z,max.z].map(z=>[x,min.y,z]))
 /** The plate on the stand, in brass. */
@@ -189,25 +190,29 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   const sun=new T.DirectionalLight('#fff2dc',2.6);sun.position.set(size*.5,size*1.1,size*.65);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;sun.shadow.radius=5
   Object.assign(sun.shadow.camera,{left:-size*.72,right:size*.72,top:size*.72,bottom:-size*.72,near:1,far:size*3});scene.add(sun,new T.HemisphereLight('#dbe9f4','#6b5d49',.55))
   const camera=new T.PerspectiveCamera(26,1.5,size*.02,size*20),controls=new OrbitControls(camera,canvas),centre=footed?new T.Vector3(mid.x,(floor-high+plane.box.max.y)/2,mid.z):new T.Vector3(0,(floor-high+plane.box.max.y)*.36,0)
-  Object.assign(controls,{enablePan:false,enableDamping:!calm,maxPolarAngle:2,minPolarAngle:.05,autoRotate:!calm,autoRotateSpeed:-.55,minDistance:size*.35,maxDistance:size*4});controls.target.copy(centre)
+  Object.assign(controls,{enableDamping:!calm,maxPolarAngle:2,minPolarAngle:.05,autoRotate:!calm,autoRotateSpeed:-.55,minDistance:size*.35,maxDistance:size*4});controls.target.copy(centre)
   const guns=still?null:plane.cycle?siege(plane):plane.muzzles?.length?battery(scene,plane,size,year,arms):null
-  let w=0,h=0,frame=0,last=0,shown=true,placed=null,spin=0,driven=false
+  let w=0,h=0,frame=0,last=0,shown=true,placed=null,seen=[38,16,.94],whole=size*3,spin=0,driven=false
   // A steam locomotive: the engine that is heard, which turns the wheels, and its smoke, made with the first start.
   let heard=false,gone=false,engine=null,plume=null,sky=null,blown=0
-  function view(angle,height,zoom=1){
-    placed=[angle,height,zoom]
+  const moved=moveZoomed(controls,{centre,low:plane.box.min.clone().setY(floor-high*1.3),high:plane.box.max,far:()=>whole})
+  function view(angle,height,zoom=1,stay=false){
+    seen=[angle,height,zoom]
     const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),up=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.95,k=v*camera.aspect
     let far=size*.3
     const {min,max}=plane.box,low=floor-high*1.3
     for(const p of footed?[-1,1].flatMap(x=>[-1,1].flatMap(z=>[[mid.x+x*long*.53,low,mid.z+z*deep*.56],[x<0?min.x:max.x,max.y*.8,z<0?min.z:max.z],[mid.x,max.y,mid.z+z*reach.z/2]])):[[min.x,0,0],[min.x,0,-plane.tail||0],[min.x,0,plane.tail||0],[max.x,0,0],[plane.tip||0,.5,min.z],[plane.tip||0,.5,max.z],[min.x,max.y,0],...[-1,1].flatMap(x=>[-1,1].map(z=>[x*long*.53,low,z*deep*.56]))].concat(load?corners(load.box):[])){const q=new T.Vector3(...p).sub(centre),d=q.dot(dir);far=Math.max(far,Math.abs(q.dot(right))/k+d,Math.abs(q.dot(up))/v+d)}
-    camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.update();if(still)draw()
+    whole=far
+    // Whoever has taken the model keeps the view when the size of the picture changes.
+    if(stay)return
+    placed=seen;controls.target.copy(centre);camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.update();if(still)draw()
   }
   const parts=partTap({renderer,camera,canvas,model:[plane.group],stand:[stand]}),draw=()=>{renderer.render(scene,camera);parts.draw()}
   function resize(){
     w=host.clientWidth;h=host.clientHeight
     if(!w||!h)return
     renderer.setPixelRatio(still?1:sharpness(w,h));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()
-    if(placed)view(...placed)
+    view(...seen,!placed)
   }
   function loop(now){
     frame=requestAnimationFrame(loop)
@@ -240,10 +245,11 @@ export function planeStage(host,plane,{title='',sub='',label='',still=false,year
   }
   controls.addEventListener('start',()=>{controls.autoRotate=false;placed=null})
   canvas.addEventListener('keydown',e=>{
+    if(moved(e)){placed=null;return}
     const turn={ArrowLeft:-.12,ArrowRight:.12}[e.key],near={'+':.88,'=':.88,'-':1.14}[e.key]
     if(!turn&&!near)return
     e.preventDefault();e.stopPropagation();controls.autoRotate=false;placed=null
-    const arm=camera.position.clone().sub(centre);if(turn)arm.applyAxisAngle(new T.Vector3(0,1,0),turn);else arm.multiplyScalar(near);camera.position.copy(centre).add(arm)
+    const arm=camera.position.clone().sub(controls.target);if(turn)arm.applyAxisAngle(new T.Vector3(0,1,0),turn);else arm.multiplyScalar(near);camera.position.copy(controls.target).add(arm)
   })
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting});watch.observe(host);sight.observe(host)
   resize();view(38,16,.94);if(!still)frame=requestAnimationFrame(loop)

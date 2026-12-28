@@ -74,6 +74,14 @@ const rooms={
     {image:'army/models/poilu.webp',x:355,top:812,high:280},
     {image:'battles/tables/dday.webp',x:800,top:826,high:215},
     {image:'aviation/planes/camel.webp',x:1240,top:806,high:190}]},
+  // Otto III, the parliament of 1848 and the open Wall, and before them the palace of Goslar, Cologne Cathedral and the Reichstag.
+  germany:{wall:['#5d6b62','#1a211e'],floor:['#5f4c3a','#1e1610'],plinth:stone,light:'#fff0d2',table:true,pieces:[
+    {image:'countries/germany/ottoiii.webp',frame:true,x:352,top:200,high:290},
+    {image:'countries/germany/paulskirche.webp',frame:true,x:780,top:185,high:285},
+    {image:'countries/germany/wallopen.webp',frame:true,x:1260,top:200,high:270},
+    {image:'castles/tables/kaiserpfalz.webp',x:372,top:816,high:260},
+    {image:'castles/tables/koelnerdom.webp',x:800,top:826,high:330},
+    {image:'castles/tables/reichstag.webp',x:1235,top:816,high:260}]},
   // Three who were enslaved and told of it: Diallo, Equiano, Jacobs, with books of their own words.
   slavetrade:{wall:['#46525c','#12171c'],floor:['#4a4038','#181410'],plinth:'#6b5642',light:'#f3efe4',table:true,pieces:[
     {image:'slavetrade/diallo.webp',frame:true,x:352,top:215,high:265},
@@ -82,6 +90,26 @@ const rooms={
     {x:372,top:806,high:225,volumes:[{w:56,h:222,colour:'#3b2a20',label:'#5b1512',title:'Omar/ibn Said',author:'1831'},{w:50,h:208,colour:'#24405e',title:'Baquaqua',author:'1854',kind:'cloth'}]},
     {x:800,top:810,high:150,lying:true,volumes:[{w:52,h:330,colour:'#5e2c18',label:'#3a0f0c',title:'Olaudah Equiano'},{w:42,h:290,colour:'#22452f',title:'Mary Prince',kind:'cloth',shift:8}]},
     {x:1240,top:806,high:225,volumes:[{w:54,h:216,colour:'#4b1f2d',label:'#1d1a18',title:'Frederick/Douglass',author:'1845'},{w:48,h:204,colour:'#6b4a1f',label:'#1d2a3d',title:'Harriet/Jacobs',author:'1861'}]}]},
+  // The flag from heaven between Christian IV and an evening at Skagen, before them Haithabu, Kronborg and the redoubts of Dybbøl.
+  // Augustus and Hegeso, and between them the altar that the guide to inscriptions explains.
+  antiquity:{wall:['#a4512f','#43180f'],floor:['#6b4a35','#22140d'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:360,top:735,high:570,wide:270},
+    {image:'countries/antiquity/large/mainz.avif',x:800,top:790,high:470,wide:390},
+    {image:'countries/antiquity/large/hegeso.avif',x:1245,top:735,high:490,wide:350}]},
+  // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
+  cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},
+    {image:'science/cut/large/reflecting-telescope.avif',x:1120,top:560,high:320,wide:250},
+    {image:'science/cut/large/a-ceiling-full-of-stars-for-senenmut.avif',x:290,top:790,high:400,wide:260},
+    {image:'science/cut/large/aristotle-opens-the-lyceum.avif',x:800,top:770,high:560,wide:400},
+    {image:'science/cut/large/a-cup-that-changes-its-colour.avif',x:1310,top:790,high:380,wide:260}]},
+  denmark:{wall:['#a23a3c','#3d1216'],floor:['#6b5038','#22160e'],plinth:stone,light:'#fff0d2',table:true,pieces:[
+    {image:'countries/denmark/christian4.webp',frame:true,x:330,top:170,high:300},
+    {image:'countries/denmark/dannebrog.webp',frame:true,x:760,top:150,high:340},
+    {image:'countries/denmark/skagen.webp',frame:true,x:1235,top:190,high:250},
+    {image:'castles/tables/haithabu.webp',x:360,top:812,high:250},
+    {image:'castles/tables/kronborg.webp',x:800,top:830,high:270},
+    {image:'castles/tables/dybbol.webp',x:1240,top:812,high:250}]},
   battlefields:{wall:['#7d5a45','#2a1d1b'],floor:['#6b4a35','#22150f'],plinth:stone,light:'#fff0d2',pieces:[
     {image:'battles/tables/trafalgar.webp',x:410,top:560,high:215,wide:500},
     {image:'battles/tables/gettysburg.webp',x:1190,top:560,high:225,wide:500},
@@ -90,6 +118,14 @@ const rooms={
     {image:'castles/tables/krak.webp',x:410,top:560,high:330,wide:440},
     {image:'castles/tables/chambord.webp',x:1190,top:560,high:330,wide:440},
     {image:'castles/tables/neuschwanstein.webp',x:800,top:800,high:560,wide:660}]},
+  cities:{wall:['#5f6480','#1f2233'],floor:['#5a5348','#1c1915'],plinth:stone,light:'#fff1d6',pieces:[
+    {image:'cities/rome.webp',x:410,top:560,high:300,wide:500},
+    {image:'cities/vienna-1913.avif',x:1190,top:560,high:300,wide:500},
+    {image:'cities/paris-2026.avif',x:800,top:800,high:440,wide:720}]},
+  sites:{wall:['#b08a52','#4d3319'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff2cc',pieces:[
+    {image:'castles/tables/tikal.webp',x:410,top:560,high:330,wide:440},
+    {image:'castles/tables/haithabu.webp',x:1190,top:560,high:330,wide:440},
+    {image:'castles/tables/giza.webp',x:800,top:800,high:560,wide:660}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
     {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},

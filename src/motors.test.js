@@ -48,6 +48,7 @@ test('ships and aircraft of the sea battles are heard when they are near',async(
     for(const u of units){const kind=u[1];assert.ok(battleDrive('',kind,{y:year,steam:year>1860,oars:false,length:80}).drive,`${id}: ${kind}`)}
   }
   assert.equal(battleDrive('trireme','Galley',{y:-480,steam:isSteel('trireme'),oars:isOared('trireme'),length:35}).drive,'oars')
+  for(const {id,year} of battles.filter(b=>b.sea))for(const s of (await loadBattle(id)).sea.ships)if(year<1860&&!isSteel(s.kind))assert.match(battleDrive(s.kind,'',{y:year,steam:false,oars:isOared(s.kind),length:50}).drive,/sail|oars/,`${id}: ${s.kind}`)
   assert.equal(battleDrive('74','Two-decker',{y:1805,steam:false,oars:false,length:60}).drive,'sail')
 })
 test('tanks, aircraft and ships of the land battles are heard',async()=>{
@@ -89,6 +90,28 @@ test('sails, oars, soldiers, horses and torpedoes are heard, on a telephone too'
   }
   assert.deepEqual([ship('trireme').beat,ship('gokstad').beat,land('hoplite-sparta').beat,land('old-guard').beat],['pipe','','pipe','drum'])
   assert.ok(introOf(ship('victory-1795'),'x').every(v=>Math.abs(v)<1)&&!introOf(ship('trireme'),'x'))
+})
+/** How much of the time a sound beats evenly 8 to 90 times a second, as an engine does: 0 to 1. */
+function puttering(d){
+  const env=[],w=350,seen=[];let y=0
+  for(let i=0;i<loopRate*11;i++){y+=.03*(Math.abs(d[i%d.length])-y);if(i%(loopRate/1000)===0)env.push(y)}
+  for(let a=0;a+w*1.4<env.length;a+=100){
+    const part=env.slice(a,a+w+130),mean=part.reduce((s,v)=>s+v,0)/part.length,own=part.slice(0,w).reduce((s,v)=>s+(v-mean)**2,0)
+    let best=0,dipped=false
+    for(let lag=3;lag<=125;lag++){let s=0,e=0;for(let i=0;i<w;i++){s+=(part[i]-mean)*(part[i+lag]-mean);e+=(part[i+lag]-mean)**2}const k=s/Math.sqrt(own*e||1);if(k<.05)dipped=true;if(dipped&&lag>=11&&k>best)best=k}
+    seen.push(best*Math.min(1,Math.sqrt(own/w)/mean*3)>.4)
+  }
+  return seen.filter(Boolean).length/seen.length
+}
+test('no ship without an engine sounds like one',()=>{
+  const list=read('index.json'),drive=id=>{const s=list.find(s=>s.id===id);return driveOf(s,{...classes[ships[id].as],...ships[id]})}
+  for(const id of ['victory-1795','constitution','endeavour','bounty','terror1813','trireme','gokstad']){
+    const m=drive(id);assert.match(m.drive,/sail|oars/,id)
+    // Canvas and timber, the two loops made of single knocks
+    const beats=motorLoops(m,id).slice(-2).map(l=>puttering(l.data));assert.ok((beats[0]+beats[1])/2<.09,`${id} beats like an engine: ${beats}`)
+  }
+  // Ships with sails and an engine keep both.
+  for(const id of ['alabama','kearsarge','victory'])assert.ok(drive(id).drive==='steam'&&drive(id).sails,id)
 })
 test('trains whistle before they start, except the first ones and the propeller',()=>{
   assert.deepEqual(trainModels.filter(s=>!cryOf(motorOf(s.id),s.id)).map(s=>s.id),['rail-locomotion','rail-siemens','rail-zeppelin'])

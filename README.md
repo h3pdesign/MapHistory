@@ -71,7 +71,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 </td>
 <td width="50%" valign="top">
 <a href="https://orbiseum.com/#dresden-city-3d"><img src="docs/images/dresden.webp" alt="The old town of Dresden around 1930 in 3D, seen from the Elbe"></a>
-<p><strong>Cities in 3D.</strong> Ancient <a href="https://orbiseum.com/#rome-3d">Rome</a> and <a href="https://orbiseum.com/#athens-3d">Athens</a>, <a href="https://orbiseum.com/#paris-3d">Paris around 1700</a>, <a href="https://orbiseum.com/#dresden-city-3d">Dresden from 1750 to 1944</a> and <a href="https://orbiseum.com/#lisbon-3d">Lisbon from 1520 to 1910</a>, with their houses, monuments and rivers.</p>
+<p><strong>Cities in 3D.</strong> Ancient <a href="https://orbiseum.com/#rome-3d">Rome</a> and <a href="https://orbiseum.com/#athens-3d">Athens</a>, <a href="https://orbiseum.com/#paris-3d">Paris around 1700</a>, <a href="https://orbiseum.com/#dresden-city-3d">Dresden from 1750 to 1944</a>, <a href="https://orbiseum.com/#berlin-3d">Berlin from 1690 to 1940</a>, <a href="https://orbiseum.com/#lisbon-3d">Lisbon from 1520 to 1910</a>, <a href="https://orbiseum.com/#kassel-3d">Kassel from 1770 to 1943</a>, <a href="https://orbiseum.com/#munich-3d">Munich from 1700 to 1942</a>, <a href="https://orbiseum.com/#flensburg-3d">Flensburg from 1600 to 1939</a>, <a href="https://orbiseum.com/#frankfurt-3d">Frankfurt from 1750 to 1943</a>, <a href="https://orbiseum.com/#vienna-3d">Vienna from 1700 to 1938</a>, <a href="https://orbiseum.com/#prague-3d">Prague from 1760 to today</a>, <a href="https://orbiseum.com/#weimar-3d">Weimar</a> and <a href="https://orbiseum.com/#jena-city-3d">Jena from 1775 to today</a>, with their houses, monuments and rivers.</p>
 </td>
 </tr>
 <tr>
@@ -100,15 +100,21 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 
 | Museum | What you see |
 | --- | --- |
-| [Art](https://orbiseum.com/#art) | Paintings and statues in halls from Greece to modern times, and painters to watch at the easel |
+| [Art](https://orbiseum.com/#art) | Paintings and statues in halls from Greece to modern times, painters to watch at the easel, and paintings to step into |
 | [Science](https://orbiseum.com/#science) | Ten halls with experiments to try, from pendulum to atom, and the great astronomers |
+| [Science by culture](https://orbiseum.com/#science?cultures) | What Greeks, Egyptians, Chinese and ten others found out, each in a hall of its own colours |
 | [Inventions](https://orbiseum.com/#history?inventions) | From the plough to the computer, with models to turn, inventors and world’s fairs |
 | [Ships and vehicles](https://orbiseum.com/#ships?view=museum) | Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn |
 | [Battles](https://orbiseum.com/#battlefields) | A table model of each of the 110 battles, with measured hills, tin soldiers and ships |
 | [Castles and palaces](https://orbiseum.com/#castles) | Nearly 300 models on tables in halls by age, and what each part of a castle was for |
+| [Cities in 3D](https://orbiseum.com/#cities) | Great cities from Athens to Berlin as models on tables, each in several years, and old towns of today |
+| [Archaeological sites](https://orbiseum.com/#sites) | Temples, tombs and lost cities from Stonehenge to Angkor, in 3D and as 123 ground plans that grow stage by stage |
+| [Greece and Rome](https://orbiseum.com/#antiquity) | 16 halls from Knossos to Constantine, and 20 inscribed stones drawn letter by letter, translated, with a [guide to reading them](https://orbiseum.com/#antiquity?hall=reading) |
+| [Danish history](https://orbiseum.com/#denmark) | 18 halls from the Ice Age to today with 114 pictures, castles in 3D, maps of the borders and the wars of 1848 and 1864 |
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals, the march on Moscow and the wars of liberation |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | 99 Christian orders with their habits, their monasteries and their day by the hour |
+| [German history](https://orbiseum.com/#germany) | 24 halls from the Nebra sky disc to unity, with the borders of each age, the dictatorship and the Holocaust, and both German states |
 | [World Wars](https://orbiseum.com/#worldwars) | 22 halls with photographs, maps, the bombing war, the Holocaust, resistance and the dead |
 | [Slave trade](https://orbiseum.com/#slavetrade) | The trades over the Atlantic and to the Islamic world in charts, on the globe and in the words of the enslaved |
 | [Enlightenment](https://orbiseum.com/#aufklaerung) | Eleven halls, 48 journeys to travel along, Schiller’s room with a paper theatre, a room on the French Revolution with Georg Forster, and the circle of Weimar and Jena |
@@ -116,6 +122,8 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Biology](https://orbiseum.com/#biology) | Famous animals that walk, swim and fly, the human body, and how a life begins |
 | [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |
 | [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
+
+Visitors can [request an exhibit](https://orbiseum.com/#request) and see how many others want the same, see [requests](docs/requests.md).
 
 ## On the phone
 
@@ -188,6 +196,7 @@ The app has no API keys. Imports and annotations live in the current tab until a
 | [Art and music](docs/art-and-music.md) | Works, artists and musicians: choice, sources, limits and format |
 | [Museum of battles](docs/battles.md#museum-of-battles) | Table models of all battles: how they are made, halls and pictures |
 | [Napoleon museum](docs/napoleon-museum.md) | Halls from Corsica to St Helena: pictures, objects, the march on Moscow, sources, and how to add a piece |
+| [Museums of a country’s history](docs/country-museums.md) | German history, and Greece and Rome with its inscribed stones: halls, sources and limits, and how to add an exhibit, a map or another country |
 | [Museum of the World Wars](docs/world-wars-museum.md) | Its halls, the numbers of the dead, sources, rules, and how to add a picture or a theme |
 | [Museum of the slave trade](docs/slave-trade-museum.md) | Numbers, their sources and ranges, how counted and estimated ones are drawn, and how to add a chart or a person |
 | [Museum of chemistry](docs/chemistry.md) | The elements, the laboratory and the table for combining: sources of all values, how the specimens are made, and how to add an experiment |
@@ -252,6 +261,7 @@ The main sources are:
 | NASA, [Lunar Reconnaissance Orbiter](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) and [image library](https://images.nasa.gov/) | Pictures and heights of [the Moon](docs/moon.md), photographs of the flights | Public domain |
 | [Library of Congress](https://www.loc.gov/pictures/) and H. Vissering, [Zeppelin](https://www.gutenberg.org/ebooks/32570), 1922 | Photographs of [the Zeppelins](docs/zeppelins.md) | Public domain or no known restrictions |
 | [US Geological Survey](https://www.usgs.gov/), [Library of Congress](https://www.loc.gov/maps/), [IGN](https://geoservices.ign.fr/) and Archives nationales | Old maps of [landscapes in America and France](docs/regional-maps.md#landscapes-in-america-and-france) | Public domain, [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) |
+| [Library of Congress](https://www.loc.gov/maps/), [Internet Archive](https://archive.org/), [Geoportal Berlin](https://gdi.berlin.de/), GeoSN Saxony and Biblioteka Jagiellońska | Old maps of [Egypt, Germany, Humboldt's places and excavations](docs/regional-maps.md#landscapes-in-egypt-and-germany-humboldts-places-and-excavations) | Public domain, dl-de/zero-2-0, dl-de/by-2-0 |
 | Copernicus Sentinel-2 | Satellite pictures of the same landscapes | Contains modified Copernicus Sentinel data 2023–2025 |
 | [Natural Earth](https://www.naturalearthdata.com/) | Coasts, rivers, land cover | Public domain |
 

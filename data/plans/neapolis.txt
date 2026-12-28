@@ -26,8 +26,10 @@ t|1|-470|-80|~|Sanctuary of Demeter|Heiligtum der Demeter|l:14.2540,40.8536
 m|1|90|600|~|Baths|Thermen|rect:14.25543,40.85298,60,45,66.3
 a|0|-470|600|~|Agora, later forum|Agora, später Forum|poly:14.25710,40.85003 14.25622,40.85154 14.25767,40.85203 14.25855,40.85051
 t|0|20|1688||Temple of the Dioscuri|Dioskurentempel|temple:14.25696,40.85136,36,24,336.3
-s|0|80|450||Theatre|Theater|theatre:14.25657,40.85223,102,156.3
-s|1|60|600|?|Odeon|Odeon|theatre:14.25556,40.85180,50,156.3
+s|0|80|450||Theatre|Theater|theatre:14.25657,40.85223,102,156.3,30,68,14
+=|seats at=14.25657,40.85223 az=156.3 orchestra=15 to=50 rows=30 gap=18 wedges=6 open=90 stage=68x14 about
+s|1|60|600|?|Odeon|Odeon|theatre:14.25556,40.85180,50,156.3,15,34,8
+=|seats at=14.25556,40.85180 az=156.3 orchestra=7.5 to=24 rows=15 wedges=5 open=90 stage=34x8 about
 x|0|60|600|~|Macellum|Macellum|court:14.25796,40.85071,55,40,336.3,8+circle:14.25796,40.85071,12
 # Lower town
 m|1|90|600|~|Baths of Carminiello ai Mannesi|Thermen von Carminiello ai Mannesi|rect:14.25987,40.85127,40,30,156.3

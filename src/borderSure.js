@@ -21,6 +21,7 @@ export const borders={
   africa:[[E,'Few of these lands had surveyed borders, so all lines before about 1885 are approximate, and many smaller states are missing.','Nur wenige dieser Länder hatten vermessene Grenzen. Alle Linien vor etwa 1885 sind daher ungefähr, und viele kleinere Staaten fehlen.',1884],
     [R,...more(open,'Some, such as Spanish Morocco and Tangier, are set by hand. Lines across the Sahara and in the Horn of Africa stayed disputed.','Einige, etwa Spanisch-Marokko und Tanger, sind von Hand gesetzt. Linien in der Sahara und am Horn von Afrika blieben umstritten.')]],
   alexander:[[E,...more(coarse,'The eastern edge is drawn by hand. Borders of ancient empires were zones rather than lines.','Der Ostrand ist von Hand gezeichnet. Grenzen antiker Reiche waren eher Zonen als Linien.')]],
+  archaeology:null,
   antarctica:[[R,'The claims follow the first official act of each state, along degrees of longitude. The Antarctic Treaty has suspended them since 1961.','Die Ansprüche folgen dem ersten amtlichen Akt jedes Staates, entlang von Längengraden. Der Antarktisvertrag lässt sie seit 1961 ruhen.']],arctic:null,
   australia:[[E,'The line between settled land and land that was only claimed is a rough guide by hand. Colony borders are put together from the states of today, meridians and parallels.','Die Linie zwischen besiedeltem und nur beanspruchtem Land ist von Hand grob gezogen. Die Grenzen der Kolonien sind aus heutigen Bundesstaaten, Längen- und Breitengraden zusammengesetzt.',1900],[R,...pieces]],
   aviation:null,

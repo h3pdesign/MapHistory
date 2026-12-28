@@ -1,21 +1,22 @@
 // The menu "More" of the header: the sections of the site in four groups. What stands in the header at every width (History, Expeditions, Battles, Models) is left out. src/sections.js loads it at the first tap.
-import {Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,FlaskConical,Flower2,Globe,Landmark,Lightbulb,Map as MapIcon,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Ruler,Scale,Shield,Ship,Signpost,Sunrise,Swords,createElement} from 'lucide'
+import {Award,Unlink,Search,Anchor,BookOpen,Atom,Building2,CalendarDays,Castle,Church,Cog,Columns3,Container,Crown,Feather,Flag,FlaskConical,Flower2,Globe,Landmark,Lightbulb,Map as MapIcon,MessageSquarePlus,Microscope,Moon,Mountain,Music,Network,Palette,PawPrint,Pickaxe,Plane,Pyramid,Ruler,Sailboat,Scale,Scroll,Shield,Ship,Signpost,Sunrise,Swords,createElement} from 'lucide'
 import {language,onLanguage} from './i18n.js'
 import {lookDots} from './looks.js'
 import {links} from './links.js'
 import {museums} from './museums.js'
+import {app} from './app.js'
 
 const t=(en,de)=>language==='de'?de:en
 // Each entry: icon, link and its names. A new section of the site gets a line here and one in pages of src/searchIndex.js.
 export const groups=[
   [['Museums','Museen'],[
-    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,worldwars:Flower2,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']]]],
+    [Landmark,links.start+'?museums',['All museums','Alle Museen']],...museums.map(({id,to,short})=>[{art:Palette,science:Microscope,cultures:Scroll,inventions:Lightbulb,ships:Ship,rulers:Crown,biology:PawPrint,napoleon:Award,slavetrade:Unlink,chemistry:Atom,battlefields:Swords,writers:BookOpen,enlightenment:Sunrise,castles:Castle,cities:Building2,sites:Pyramid,antiquity:Columns3,denmark:Sailboat,worldwars:Flower2,germany:Flag,maps:MapIcon}[id]||Landmark,to,short]),[FlaskConical,links.science+'?bench=light',['Open lab','Offenes Labor']],...app?[]:[[MessageSquarePlus,links.request,['Request an exhibit','Exponat wünschen']]]]],
   [['Maps and journeys','Karten und Reisen'],[
     [Ship,links.fleets,['Fleets in motion','Flotten in Bewegung']],[Container,links.trade,['World trade','Welthandel']],[Mountain,links.maps,['Regional maps in 3D','Regionale Karten in 3D']],[Pickaxe,links.research,['Research','Forschung']],
     [Moon,links.moon,['Fly to the Moon','Zum Mond fliegen']],[Globe,links.zeppelins,['Zeppelin flyovers','Zeppelinflüge']],
     [Signpost,links.start+'?stories',['Guided stories','Geführte Geschichten']],[CalendarDays,links.start+'?today',['On this day','An diesem Tag']]]],
   [['Models in 3D','Modelle in 3D'],[
-    [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Columns3,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris, 1610 to today','Paris, 1610 bis heute']],[Landmark,'#dresden-city-3d',['Dresden before 1945','Dresden vor 1945']],[Anchor,'#lisbon-3d',['Lisbon, 1520 to 1910','Lissabon, 1520 bis 1910']],
+    [Building2,'#rome-3d',['Ancient Rome','Das antike Rom']],[Columns3,'#athens-3d',['Ancient Athens','Das antike Athen']],[Church,'#paris-3d',['Paris, 1610 to today','Paris, 1610 bis heute']],[Landmark,'#dresden-city-3d',['Dresden before 1945','Dresden vor 1945']],[Crown,'#berlin-3d',['Berlin, 1690 to 1940','Berlin, 1690 bis 1940']],[Anchor,'#lisbon-3d',['Lisbon, 1520 to 1910','Lissabon, 1520 bis 1910']],[Castle,'#kassel-3d',['Kassel before 1943','Kassel vor 1943']],[Church,'#munich-3d',['Munich, 1700 to 1942','München, 1700 bis 1942']],[Ship,'#flensburg-3d',['Flensburg, 1600 to 1939','Flensburg, 1600 bis 1939']],[Landmark,'#frankfurt-3d',['Frankfurt before 1944','Frankfurt vor 1944']],[Music,'#vienna-3d',['Vienna, 1700 to 1938','Wien, 1700 bis 1938']],[Church,'#prague-3d',['Prague, 1760 to today','Prag, 1760 bis heute']],[Feather,'#weimar-3d',['Weimar, 1775 to today','Weimar, 1775 bis heute']],[Microscope,'#jena-city-3d',['Jena, 1775 to today','Jena, 1775 bis heute']],
     [Cog,links.history+'?specials=running',['Machines at work','Maschinen in Bewegung']],[Ruler,links.compare,['Compare sizes','Größen vergleichen']]]],
   [['Peoples and powers','Völker und Mächte'],[
     [Anchor,links.navies,['Navies compared','Flotten im Vergleich']],[Shield,links.armies,['Armies compared','Armeen im Vergleich']],

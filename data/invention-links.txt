@@ -269,3 +269,11 @@
 1975|Altair 8800|1976|Apple computer|Wozniak wants a computer that needs no switches.|Wozniak will einen Computer, der ohne Schalterreihe auskommt.
 1976|Apple computer|1977|Three computers ready to switch on|From the bare board to a device for the living room.|Von der nackten Platine zum Gerät fürs Wohnzimmer.
 1965|PDP-8, the small computer|1969|Unix|An ageing sister of the PDP-8 is the first computer of Unix.|Eine ältere Schwester der PDP-8 ist der erste Computer von Unix.
+1888|Tesla's induction motor|1893|Tesla’s Egg of Columbus|The egg turns in the same field as the rotor of the motor.|Das Ei dreht sich im selben Feld wie der Läufer des Motors.
+1893|World’s Columbian Exposition|1893|Tesla’s Egg of Columbus|The egg stands on show at the exhibition.|Das Ei ist auf der Ausstellung zu sehen.
+1888|Tesla's induction motor|1896|Niagara lights Buffalo|Tesla’s current of several phases proves itself in the first great power station.|Teslas Mehrphasenstrom bewährt sich im ersten großen Kraftwerk.
+1891|Tesla coil|1899|Tesla’s lightning at Colorado Springs|In Colorado Tesla builds his coil as large as a house.|In Colorado baut Tesla seine Spule so groß wie ein Haus.
+1899|Tesla’s lightning at Colorado Springs|1901|Tesla’s Wardenclyffe Tower|What he tried in Colorado is to become a station for the whole world.|Was er in Colorado erprobte, soll eine Station für die ganze Welt werden.
+1745|Leyden jar|1883|Wimshurst machine|The machine gathers its charge in two Leyden jars.|Die Maschine sammelt ihre Ladung in zwei Leidener Flaschen.
+1883|Wimshurst machine|1895|Röntgen discovers X-rays|Some early X-ray tubes got their high voltage from Wimshurst’s machine.|Manche frühe Röntgenröhre bekam ihre Hochspannung von Wimshursts Maschine.
+1929|Van de Graaff generator|1932|Cockcroft-Walton accelerator|Two ways to the high voltage that shoots particles at nuclei.|Zwei Wege zur Hochspannung, die Teilchen auf Atomkerne schießt.

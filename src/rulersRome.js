@@ -25,18 +25,18 @@ export const rome={
   }
 }
 
+// The office somebody is here for, and when.
+export function held(data,p){
+  const id=Object.keys(data.offices).find(id=>p.terms.some(term=>term[0]===id)),years=p.terms.filter(term=>term[0]===id).map(([,a,b])=>spanText(a,b,language))
+  // 107, 104, 103 BCE and not the era after each year.
+  const era=text=>/\D+$/.exec(text)?.[0],shown=years.slice(0,4).map((text,i,all)=>era(text)&&all[i+1]&&era(all[i+1])===era(text)?text.slice(0,-era(text).length):text)
+  return `${of(data.offices[id])} ${shown.join(', ')}${years.length>4?' …':''}`
+}
 function build(data,shapes,words,visit){
   const name=p=>of(p.name),date=year=>dateText(String(year),language)
-  // The office somebody is here for, and when.
-  function held(p){
-    const id=Object.keys(data.offices).find(id=>p.terms.some(term=>term[0]===id)),years=p.terms.filter(term=>term[0]===id).map(([,a,b])=>spanText(a,b,language))
-    // 107, 104, 103 BCE and not the era after each year.
-    const era=text=>/\D+$/.exec(text)?.[0],shown=years.slice(0,4).map((text,i,all)=>era(text)&&all[i+1]&&era(all[i+1])===era(text)?text.slice(0,-era(text).length):text)
-    return `${of(data.offices[id])} ${shown.join(', ')}${years.length>4?' …':''}`
-  }
   const one=p=>{
     const caption=p.picture&&!usual.test(p.picture.caption[0])&&of(p.picture.caption)
-    return {wing:'rome',key:p.key,emperor:p.ruler,shape:shapes[p.key],picture:`./lineages/${p.folder}/${p.key}.webp`,name:name(p),lines:[held(p),caption||!p.picture&&t('No portrait is known','Kein Bildnis bekannt')],
+    return {wing:'rome',key:p.key,emperor:p.ruler,shape:shapes[p.key],picture:`./lineages/${p.folder}/${p.key}.webp`,name:name(p),lines:[held(data,p),caption||!p.picture&&t('No portrait is known','Kein Bildnis bekannt')],
       first:yearOf(p.terms[0][1]),words:words.get(p.key),terms:p.terms.map(([,a,b])=>[yearOf(a),yearOf(b)]),open:()=>visit(p.key)}
   }
   // Emperors stand with their dynasty, consuls with a picture in the hall of their first year.

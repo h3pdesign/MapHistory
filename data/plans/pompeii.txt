@@ -24,8 +24,12 @@ r|3|-300|||-||paths:pedestrian
 # Forum
 a|0|-300|||Forum|Forum|poly:14.485132,40.749167 14.484762,40.749807 14.484438,40.749707 14.484801,40.749066
 t|0|-150|||Temple of Jupiter|Jupitertempel|poly:14.484502,40.749802 14.484647,40.749847 14.484513,40.750092 14.484368,40.750047
+=|temple az=157 steps=6 porch=6p pd=8 d=1.1 cella=23x12.9 t=.7 in=2x7 di=.7 about
 t|0|-550|||Temple of Apollo|Apollotempel|poly:14.484727,40.749048 14.484380,40.748924 14.484105,40.749369 14.484462,40.749497 14.484594,40.749267
+=|court yard=43x21 cols=17x9 d=.55 porch=5 t=.8 az=155 about
+=|temple az=155 size=21.5x15 off=7 cols=6x9 d=.75 cella=9.5x7 shift=-3 t=.5 steps=3 about
 x|0|-130|||Basilica|Basilika|poly:14.484161,40.748522 14.484059,40.748732 14.484780,40.748951 14.484901,40.748737 14.484837,40.748719 14.484832,40.748727
+=|basilica az=69 nave=47x12.5 cols=12x4 d=1.1 t=.9 size=57x24 off=3 about
 x|1|-130|||Macellum|Macellum|poly:14.485377,40.750222 14.485356,40.750216 14.485454,40.749990 14.484895,40.749859 14.484779,40.750136 14.484995,40.750186 14.484969,40.750245 14.485009,40.750253 14.485033,40.750194 14.485223,40.750237 14.485216,40.750255 14.485351,40.750284
 x|1|2|||Building of Eumachia|Gebäude der Eumachia|poly:14.485319,40.749167 14.486050,40.749342 14.485883,40.749671 14.485136,40.749494 14.485180,40.749420 14.485199,40.749414 14.485213,40.749402 14.485214,40.749387 14.485208,40.749370 14.485253,40.749292 14.485272,40.749287 14.485280,40.749277 14.485284,40.749257 14.485276,40.749245
 t|2|14|||Temple of the Genius of Augustus|Tempel des Genius des Augustus|poly:14.485004,40.749623 14.485320,40.749706 14.485384,40.749569 14.485083,40.749493
@@ -36,14 +40,20 @@ x|2|-130||~|Comitium|Comitium|rect:14.48548,40.74906,22,18,346
 x|2|-20||~|Town offices|Amtsgebäude|rect:14.48516,40.74870,14,36,346
 t|1|-130||~|Temple of Venus|Venustempel|rect:14.48372,40.74842,62,52,346
 t|1|-3|||Temple of Fortuna Augusta|Tempel der Fortuna Augusta|poly:14.484494,40.750803 14.484269,40.750700 14.484324,40.750624 14.484554,40.750722
+=|temple az=241 steps=5 porch=4p pd=5 d=.75 cella=16.5x9 t=.7 about
 x|2|1|||Arch of Augustus|Augustusbogen|poly:14.484412,40.749788 14.484474,40.749808 14.484483,40.749792 14.484421,40.749772
+=|arch pass=2.4 about
 x|2|37|||Arch of Caligula|Caligulabogen|poly:14.484147,40.750751 14.484213,40.750775 14.484226,40.750756 14.484160,40.750731
+=|arch pass=3.2 about
 x|3|14|||Honorific arch|Ehrenbogen|poly:14.484495,40.750121 14.484608,40.750151 14.484618,40.750129 14.484505,40.750099
 # The theatres
 a|1|-550||~|Triangular Forum|Dreiecksforum|l:14.48770,40.74883
-t|1|-550||~|Doric temple|Dorischer Tempel|temple:14.48798,40.74829,28,21,318
+t|1|-550||~|Doric temple|Dorischer Tempel|rect:14.48798,40.74829,28,21,318
+=|temple az=138 cols=7x11 d=1.2 cella=16x8 t=.7 porch=2 pd=4 about
 s|0|-175|||Large Theatre|Großes Theater|osm:Teatro Grande (VIII.7.20)
+=|seats at=14.488404,40.748810 az=146 orchestra=9 to=28.5 rows=22 gap=16 wedges=5 about
 s|1|-80|||Small Theatre (Odeon)|Kleines Theater (Odeon)|osm:Teatro Piccolo (VIII.7.17)
+=|seats at=14.489005,40.748840 az=146 orchestra=5.5 to=15 rows=15 wedges=5 about
 x|1|-80||~|Gladiators' barracks|Gladiatorenkaserne|court:14.48868,40.74832,76,56,318,6
 x|2|-130|||Samnite Palaestra|Samnitische Palästra|poly:14.488144,40.749043 14.487866,40.748917 14.487736,40.749044 14.488032,40.749175
 t|1|-100|||Temple of Isis|Isistempel|poly:14.488032,40.749175 14.488336,40.749319 14.488493,40.749130 14.488427,40.749099 14.488414,40.749114 14.488373,40.749094 14.488352,40.749119 14.488235,40.749064 14.488203,40.749102 14.488124,40.749065
@@ -57,7 +67,9 @@ m|2|50||~|Sarno Baths|Sarnothermen|rect:14.48541,40.74808,26,18,70
 x|2|-20|||Water tower (castellum aquae)|Wasserschloss (Castellum aquae)|osm:Castellum Aquae
 # The east
 s|0|-70|||Amphitheatre|Amphitheater|osm:Anfiteatro romano di Pompei (II.6.1)
+=|arena size=135x104 az=150 at=14.495186,40.751260 arena=66.7x34.5 rows=18 wedges=20 about
 x|0|1|||Large Palaestra|Große Palästra|osm:Palestra Grande (II.7.1)
+=|court az=149 yard=105x78 cols=36x27 d=.6 porch=6 t=.9 about
 # Houses with names in English and German
 b|0|-180|||House of the Faun|Haus des Fauns|poly:14.484934,40.751082 14.484603,40.750932 14.484137,40.751660 14.484475,40.751813
 b|0|-100|||House of the Vettii|Haus der Vettier|osm:Casa dei Vettii (VI.15.1)

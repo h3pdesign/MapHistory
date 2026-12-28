@@ -36,7 +36,7 @@ for(const entry of castles3d)test(`${entry.id}: texts, pictures and masonry of t
   assert.ok(statSync(file(entry.picture)).size<120e3)
   const castle=await entry.load(),land=readFileSync(file(`castles/${entry.id}.dem`))
   // Castles from a survey carry their measured buildings behind the heights.
-  assert.ok(castle.survey?land.length>2*(97*97+65*65+201*201):land.length===2*(97*97+65*65),`run python3 scripts/castle_land.py ${entry.id}, then castle_survey.py`)
+  assert.ok(castle.survey||castle.unit?land.length>2*(97*97+65*65+201*201):land.length===2*(97*97+65*65),`run python3 scripts/castle_land.py ${entry.id}, then castle_survey.py`)
   assert.equal(castle.id,entry.id)
   assert.ok(castle.stages.some(s=>s[0]===castle.usual)&&castle.stages.every((s,i,a)=>(!i||s[0]>a[i-1][0])&&both(s[1])&&both(s[2])))
   assert.ok(castle.sights.every(s=>both(s[0])&&(s[1]===null||s.slice(1,5).flat().every(Number.isFinite))&&(!s[5]||castle.stages.some(q=>q[0]===s[5]))))

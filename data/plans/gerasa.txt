@@ -8,6 +8,7 @@ w|9|300||?|-||line:35.8930,32.2763 35.8960,32.2772 35.8982,32.2790 35.8990,32.28
 x|0|130|||South Gate|Südtor|osm:The South Gate and the City Wall
 x|0|115|||North Gate|Nordtor|osm:North gate
 x|0|130|||Arch of Hadrian|Hadriansbogen|osm:Hadrian's Arch
+=|arch pass=5.7,2.7 about
 # Streets
 r|0|60||~|Cardo maximus||way:35.89112,32.27820 35.89465,32.28450,12
 r|0|60||~|South decumanus|Süddecumanus|way:35.88990,32.28000 35.89255,32.27895,9
@@ -20,10 +21,14 @@ a|0|60||~|Oval Plaza|Ovales Forum|oval:35.89070,32.27750,95,80,20
 x|9|60|||-||at:35.89040,32.27770+at:35.89113,32.27749
 # Buildings
 t|0|162|||Temple of Zeus|Zeustempel|osm:Upper Temple of Zeus
+=|temple az=146 size=41x28 cols=8x12 d=1.5 cella=27.5x16 t=2 pd=5 porch=2 about
 t|1|27||~|Lower terrace of Zeus|Untere Terrasse des Zeus|rect:35.89045,32.27680,95,45,56
 s|0|90|||South Theatre|Südtheater|osm:South Theatre
+=|seats at=35.889211,32.276755 az=346 orchestra=9.7 to=37.5 rows=32 gap=14 wedges=8 about
 s|0|165|||North Theatre|Nordtheater|osm:North Theatre
+=|seats at=35.892397,32.282575 az=20 orchestra=6 to=26.5 rows=22 gap=14 wedges=8 about
 t|0|150|||Temple of Artemis|Artemistempel|osm:The Temple of Artemis
+=|temple az=116 size=40.1x22.6 off=-3 cols=6x11 rows=1,2 sine d=1.5 cella=24x13.5 shift=-4 t=1.5 pd=3 porch=0 about
 x|1|150||~|Precinct of Artemis|Hof des Artemistempels|court:35.89105,32.28182,161,121,116,10
 x|1|150||~|Propylaea of Artemis|Propyläen der Artemis|rect:35.89235,32.28128,42,20,116
 a|1|130|||Macellum|Macellum|osm:Agora (Macellum)
@@ -31,6 +36,7 @@ x|0|191|||Nymphaeum|Nymphäum|osm:Nymphaeum
 m|0|150||~|West Baths|Westthermen|rect:35.89400,32.28175,70,50,25
 m|0|180|||East Baths|Ostthermen|osm:Ostbäder
 s|0|210|390|~|Hippodrome|Hippodrom|circus:35.89080,32.27380,262,68,350
+=|stands deep=10 rows=6 about
 # Churches
 t|0|365|||Cathedral|Kathedrale|at:35.89202,32.28042
 t|1|496|||Church of Saint Theodore|Theodorskirche|osm:Church of St. Theodore

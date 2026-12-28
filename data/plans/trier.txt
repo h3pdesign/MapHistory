@@ -17,6 +17,7 @@ m|0|300|||Imperial Baths|Kaiserthermen|poly:6.642012,49.750354 6.642860,49.75019
 m|0|150|||Baths of Saint Barbara|Barbarathermen|poly:6.629832,49.750693 6.629466,49.750117 6.629348,49.749941 6.629249,49.749861 6.629278,49.749853 6.629341,49.749824 6.629285,49.749776 6.630388,49.749568 6.630416,49.749639 6.630630,49.749750 6.630934,49.749700 6.631213,49.750461 6.631136,49.750521
 m|1|80|||Baths on the Viehmarkt|Thermen am Viehmarkt|osm:Thermen am Viehmarkt
 s|0|100||~|Amphitheatre|Amphitheater|oval:6.64886,49.74802,140,115,170,71,47
+=|arena arena=70.5x47.5 rows=16 wedges=14 about
 s|1|310|450|?|Circus|Circus|l:6.65150,49.75150
 t|0|326|||Cathedral|Dom|osm:Dom St. Peter zu Trier
 t|1|-10|||Temple district in the Altbach valley|Tempelbezirk im Altbachtal|l:6.64140,49.74690

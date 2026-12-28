@@ -422,7 +422,7 @@ export function electrons(b){
   const show=()=>{
     p.clearRect(0,0,900,130);bins.fill(0);count=0;number('0');size(num(long()*1e12,2)+' pm');stripes(open==='two'?num(long()*.35/1e-6*1e6,2)+' µm':'—')
     b.tell({two:say('Each electron leaves one dot at a place that nobody can foretell. But thousands of dots draw stripes, as waves do that pass both slits. Yet each electron came alone.','Jedes Elektron hinterlässt einen Punkt an einer Stelle, die niemand vorhersagen kann. Doch Tausende Punkte zeichnen Streifen wie Wellen, die durch beide Spalte laufen. Dabei kam jedes Elektron allein.'),
-      one:say('With one slit open the stripes are gone, though more light falls on places that were dark before.','Ist nur ein Spalt offen, verschwinden die Streifen, und Stellen, die vorher dunkel waren, werden getroffen.'),
+      one:say('With one slit open the stripes are gone, and electrons land on places that stayed dark before.','Ist nur ein Spalt offen, verschwinden die Streifen, und Elektronen treffen Stellen, die vorher dunkel blieben.'),
       seen:say('Watch at the slits which way each electron takes, and the stripes vanish. It is enough that the way could be known.','Beobachtet man an den Spalten, welchen Weg jedes Elektron nimmt, verschwinden die Streifen. Es genügt, dass man den Weg wissen könnte.')}[open]);redraw()
   }
   b.slider(say('Voltage that drives them','Spannung, die sie treibt'),{min:10,max:100,step:5,value:volts,show:v=>num(v)+' kV'},v=>{volts=v;show()})

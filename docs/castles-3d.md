@@ -54,17 +54,35 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 `src/castles/lists/monasteries.js` holds the monasteries. They work like castles, but their plan stands in `src/plans.js` (region `monasteries`) instead of `public/castles/map.json`. The hall "Monasteries", the museum of monks and nuns, the card of the house and the picture beside its plan on the map find them by that plan. `src/castles/abbey.js` has what churches need: houses by their corners, windows with tracery, buttresses, flyers, needles and dormers. The village of Mont-Saint-Michel follows the open laser surface: each house is a roof fitted to it, so its houses are written out in `montsaintmichel.js`. `wienhausen.js` is the start for northern brick: `stepped` for gables in steps, `teeth` and `blind` for blind arches with dark and pale bricks by turns, and `oak` for a whole timbered house from its corners.
 
+## Cities of the Maya
+
+`src/castles/lists/maya.js` holds them, hall "The Maya"; their plans stand in `src/plans.js`. `src/castles/maya.js` has the parts: `pyramid` (terraces with aprons, corners cut back or round), `stair`, `shrine` (temple with vaulted rooms), `comb`, `mask`, `ruler`, `palace`, `court` (ball court), `stela`, `hut`, `way` (causeway), `mound` (ruin under earth), `canopy` and `jungle` (forest). The front of each looks along its frame. `LOOKS` holds the paint of the heyday and the grey of today; `worn` breaks the edges. `tikal.js` is the example. The satellite sees the tree tops, so `land` takes 21 metres off and sets its own heights at the buildings. A forest of thousands of trees is planted only where `k.trees` is there (the website); Apple TV and the tests get the plain sheet of leaves. Shared as well: `serpent`, `serpentColumn`, `chacmool`, `columns` (halls of pillars) and `rainmask` as at Chichén Itzá, `woods` (today's forest with its clearings), `tiles` (plaster floors that follow the ground) and `folk`. Thin pillars, broad eaves and open lattices on the roofs belong to Palenque alone and stand in `palenque.js`.
+
 ## Churches, and buildings that also stand in a city
 
 `src/castles/lists/churches.js` holds cathedrals and churches, hall "Cathedrals and churches". The plan of a Gothic church stands in `src/cathedralPlans.js` (region `cathedrals`); a church without one there gets a line in `data/castles.txt` like a castle, with the letter C. `sacrecoeur.js` is the example: a hall that opens into a dome is drawn once as the inner side of the bodies around it and once as a room for each span of years, so that every body stays closed for the cut.
 
+`brickgothic.js` holds the parts of the brick Gothic of the north: pointed windows with tracery, niches, friezes, glazed bands, stepped buttresses, flyers, portals and spires. `brickwork(k,{D,turn,fine})` takes the frame of the church; `schwerinDomChurch.js` and `schwerinpaul.js` show its use.
+
 Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredameChurch.js` draws the church alone, on y 0 and without its surroundings; `cathedral(k,{fine:false})` leaves out small figures and tracery, 34,000 triangles instead of 280,000. `notredame.js` adds the island around it. `inCity(draw)` in `src/castles/inCity.js` makes a shape for a city of `src/cityView.js` from the same function, see the lines `shapes` and `Notre-Dame` in `src/paris3d.js`: the model needs `at`, the longitude and latitude of its point 0, 0. The spans of years count there too. Keep a building under about 40,000 triangles in a city.
+
+`src/castles/gothic.js` holds the parts that Notre-Dame and Cologne Cathedral share: windows with tracery, portals in steps, gables, pinnacles, parapets, half arches, roofs of lead. Start a further Gothic church from it: `const {wall,light,…}=gothic(k,{D,turn,fine,stone,pale,lead,seam,ridge})`, where `D(u,v)` turns a place along and across the church into one on the map. `thin` above 1 saves triangles in a church with very many pinnacles. `koelnerdomChurch.js` is the example for towers with pierced spires and for a building site told by years.
 
 ## Towers and monuments
 
 `src/castles/lists/towers.js` holds towers that are no castles, such as lighthouses. They work like castles and have a hall of their own. In `data/castles.txt` their letter is T. `lyngvig.js` is the example: a round brick tower with real windows, an iron stair inside for the cut, a lantern with its lens, dunes made finer than the height model, and the holiday houses of a village as plain houses at their measured places. `himmelbjerget.js` is the example for a square brick tower on a hill: letters as strokes (`write`), wreaths, arches on columns, heath whose colour changes from corner to corner, a fence of poles, and the real lakes to the horizon with a hand-drawn shore (`SHORE`). `reichstag.js` is the example for a great building of the 19th century that changes by year: `when(from,to)` gives the years of a part, `reichstagDomes.js` holds its old and its new dome. `eiffeltower.js` is the example for lattice: `truss` draws a beam of two rails with bars between them, `panel` one field of a pier, `net` a girder with crossing bars. Its `tower(k,{light:true})` is the same tower for a view from afar.
 
 `voelkerschlachtdenkmal.js` is the example for a monument with halls inside. `body` there opens the floors and lids of stacked solids where a hall passes through them, so that a cut shows a hollow. Its statues are carved by `carve.js`: rounded limbs and slabs melt into one closed skin, which `statue` sets down as often as needed. The figures are in `leipzigfigures.js`. A memorial on a battlefield gets a line in `memorials` in `src/battleMuseum/halls.js`, and the page of the battle then links to it.
+
+`pharos.js` is the example for a building that is gone and is known from descriptions, coins and finds: the tower with eight stages, `pharosCity.js` with the shores and the city of antiquity, `pharosFort.js` with the ruin and the fort of 1477, `pharosFigures.js` with carved statues (heads on a finer grid than bodies). `fires:[[x,y,z,metres across,first year,last year]]` lays a glow around a beacon at night, and `GLASS` in the ink `#ff9422` burns as a flame. `pan:[west,north,east,south]` lets the view wander further than 900 metres. Years before Christ carry a minus sign in `data/castles.txt`.
+
+## Ancient Egypt
+
+`src/castles/lists/egypt.js` holds temples and tombs, hall "Egypt"; their plans stand in `src/plans.js`. `src/castles/egypt.js` has reliefs, script and statues, `egyptArt.js` the drawings. `src/castles/egyptTemple.js` has what great temples are made of, placed along an axis: pylons with masts, papyrus columns, cornices, obelisks, ram sphinxes, walls of mud brick, houses, palms, and `broken` for what is left of a tower. `karnak.js` puts them together: `both(from,draw)` draws a building painted in antiquity and bare today, `era(from,to,look,draw)` for some years only. A roof with `loose:'airy'` throws no shadow, so that a hall below it is not black.
+
+A castle with `signs:atlas` can use the surface `GLYPH`: `atlas(size)` paints signs and figures once into a picture, and `carving` in `view.js` cuts them into the stone and colours them. Apple TV has no such picture and shows these walls plain. `egyptian(k)` gives `figure`, `part`, `wide`, `text` and `statue`; `figure(kind)` is one closed skin, for colossi and pillars alike. The signs are outlines of Noto Sans Egyptian Hieroglyphs (SIL Open Font License 1.1).
+
+`abusimbel.js` is the pattern for halls in the rock. `abusimbelRock.js` cuts the front into the cliff and keeps rock and rooms closed bodies, `abusimbelHalls.js` fills the rooms. `underground` is the level down to which the camera may go inside the hill while it is cut open; the paint in there then needs no lamp.
 
 ## Good to know
 
@@ -103,6 +121,7 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 `src/daylight.js` holds the light of morning, day, evening and night for every castle: sun, sky, haze and mist, clouds and stars. `src/castles/view.js` paints with it, so a castle needs nothing for it.
 
 - `sun`, `air` and `haze` of a castle count by day, and the sun of a sight does too. In the morning and in the evening the sun takes, of the bearings it has in the course of the year, the one that falls most across the view `home`, and it stands above the hills around.
+- Apartment houses of Paris: `HAUSSMANN` paints a front with shops, balconies, hoods and a top floor of zinc. u counts bays and carries 512 for each floor of the house, v counts floors. Example: `around` in `src/castles/sacrecoeur.js`. The city has the same front as pattern 33 in `src/parisHouses.js`.
 - Glass (`GLASS`, `FACADE`) mirrors the sky and shines at dusk and at night. So draw windows with these kinds, not with dark paint. Dark openings (`DARK`) stay dark. Old rubble of uneven stones uses `FIELD`, cobbled ways `COBBLE`; `RUBBLE` has even courses (`coppenbruegge.js`). Cliffs drawn as a mesh use `ROCK`: its beds, clefts and grain follow the place in space, so nothing is stretched on a steep wall (example: `predjama.js`).
 - At night lamps light the walls inside `field` from the ground up.
 - Water (`WATER`, `sea`) mirrors the castle: the largest level surface of it is drawn a second time from below. Phones only mirror the sky.
@@ -131,16 +150,18 @@ The Apple TV app builds the castles with this same code (`src/tv/castles.js`), s
 
 ## Several palaces in one landscape
 
-Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the whole Park Sanssouci, the eight palaces have their own pages and see the others around them. A castle belongs to it by `region:'potsdam'`.
+Potsdam is one landscape with ten entries: `potsdam` shows all palaces, the whole Park Sanssouci and the old town; the eight palaces and the old town (`potsdamtown`) have their own pages and see the others around them. A castle belongs to it by `region:'potsdam'`.
 
 - `scripts/castle_region.py potsdam` writes `public/castles/potsdam.region.dem`: heights every 8 m, waters, ways, woods, trees and houses of 6.8 x 3.9 km. It reads the state's height models and Overture extracts, see its head. Houses within the circles `drawn` are left out, because they are drawn by hand.
 - `src/castles/region.js` lays that land around the castle shown and sets the other palaces into it, each from its own file and `.dem`. Nothing is baked, so a change to a palace shows everywhere. It runs in a worker, `regionWorker.js`, about 2 seconds after the castle itself is on the screen.
 - `src/castles/regionView.js` makes the meshes. Triangles are sorted by size, and a far palace leaves out those smaller than a pixel. Phones get at most 90,000 triangles for each palace of the whole, 42,000 for each neighbour, half of the trees and coarser land.
 - `src/castles/potsdamPark.js` holds the garden buildings. `lawns` in `potsdam.js` are circles without trees, where the survey took a building for one. `since` tells from which year each palace stands there. A sight with an id as its last value shows a palace and leads to its page.
-- Apple TV gets the finished landscape: `scripts/tv-regions.mjs` runs the same code while the app is packed, and `TV/CastleRegion.swift` reads it. The entry that bears the name of its region shows it there; the other castles of a region have their own pages with their own land.
+- `potsdamtown` is a whole old town as a member (`town:true`). `scripts/castle_oldtown.py` brings every measured house inside a ring, with the colour of its roof, in parts of a metre named by `unit`; `scripts/castle_region.py` leaves these houses out of the wide land and gives the town finer land with squares (`insets`). `dutchQuarter.js` draws the brick fronts, `potsdamTownLandmarks.js` the churches and gates, and `classic` there gives a measured body a front with pilasters.
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
+- Apple TV gets the finished landscape: `scripts/tv-regions.mjs` runs the same code while the app is packed, and `TV/CastleRegion.swift` reads it. The entry that bears the name of its region shows it there; the other castles of a region have their own pages with their own land.
 - A region can also be one castle in a large park: `grossergarten` is its own only member, so the palace shows at once and the park of `public/castles/grossergarten.region.dem` joins it. Outside Brandenburg, `REGIONS` of the script names the `office` of another state, or gives `heights` (ground, surface) and `zone`.
 - `werra` joins Hanstein and Ludwigstein, 2.9 km apart, with heights every 15 m. There is no entry for the whole: places are measured from the first castle of the list. For a further pair, add a line to `REGIONS` with the function that reads its state's tiles.
+- `schwerindom` joins Schwerin's cathedral, two more churches and the castle, 0.4 to 0.6 km apart. The squares of the churches overlap: the first member keeps its land. Each file draws the houses within its own circle (`bare` in `REGIONS`), so `schwerindom.js` skips those of the two others (`THEIRS`). `schwerinGarden.js` draws theatre and museum. The surface model of Mecklenburg-Vorpommern holds heights above the ground, not above the sea.
 - Herrenhausen and Wörlitz are regions with one entry each. A line in `REGIONS` says where the ground comes from: `office` or `zone` with `heights` for a survey, `flat` with `mounds` where there is none. Without a survey the trees are set by chance (`planted`), with `views` kept open and `groves` filled after photographs.
 - Formal gardens: `axis` is the frame of the garden and `clear` the rectangles that the castle's own file fills. Hedges, box scrolls and beds come as lists from OpenStreetMap. Garden buildings stand in `herrenhausenGarden.js` and `woerlitzPark.js`. `src/castles/axes.js` gives a frame turned by any angle for houses that stand askew.
 
@@ -155,14 +176,43 @@ Berlin reaches from Charlottenburg to the Reichstag, 7.8 x 3.4 km. `berlin` show
 
 Coburg is a further landscape: `coburghofgarten` shows the court garden (its small buildings are drawn in `coburghofgarten.js` itself), `ehrenburg` and `coburg` have their own pages. The script reads Bavaria's 1 m tiles for it. A new region needs an entry in `REGIONS` of the script, `members` and `inRegion`, and its own words in `src/castles.js` on how exact the land is.
 
+## Places of the Inca
+
+`src/castles/lists/inca.js` holds them, hall "The Inca"; their plans stand in `src/plans.js`. `machupicchu.js` draws the place, `machupicchuPlan.js` holds what was traced from a site map: the edges of all terraces with the heights above and below them, free walls and houses. `terraces()` there turns the edges into one surface of lawns and upright walls, and its `height` tells the ground for everything placed on it.
+
+- `kind` `'inca'` of an opening makes it narrower above, as doors, windows and niches of the Inca are.
+- `jungle:true` lets the forest begin where `clear` of the castle ends, with leafy trees only. `cliffs:true` in `alpine` shows bare rock where the real mountains are steep.
+- Radar misses the tops of steep towers of rock. `const PEAKS=[[x,z,[[distance,height],...]],...]` on one line of the castle's file raises them; `castle_land.py` and `castle_alps.py` read it, so run both again after a change.
+
 ## Places of the Vikings
 
 `src/castles/lists/vikings.js` holds towns and burial grounds of the Viking Age. As with the monasteries their plan stands in `src/plans.js`, of any region there, and not in `data/castles.txt`. The hall "The Viking Age" takes the whole list.
 
-- `src/castles/viking.js`, `town(k,G)`: `house` (reed roof with gable, hip or down to the ground, walls of clay, staves or boards), `fence`, `lane`, `yard`, `jetty`, `ship`, `beast`, `stall`, `mound`. `THATCH` in kit.js is reed; u runs along the eaves, v up the slope.
+- `src/castles/viking.js`, `town(k,G)`: `house` (reed roof with gable, hip or down to the ground, walls of clay, staves or boards), `fence`, `lane`, `yard`, `jetty`, `ship`, `beast`, `stall`, `mound`. `THATCH` in kit.js is reed; u runs along the eaves, v up the slope. `WATTLE` is woven rods, `DAUB` clay on wattle (v counts from the floor), `SOIL` open ground painted by its place: earth where the ink is brown, turf where it is green; u of 10000 and more is earth that fades into grass. `yard(…, soft)` uses that. `house` with `bare` leaves one slope of the roof off to show the room.
+- `src/castles/haithabuLife.js`, `life(k,G,own,t)`: things in yards (`clutter`), workshops, church, boatyard, goods on the quay (`goods`), halls of the museum (`pavilion`). `spot` in `haithabuTown.js` finds and keeps a free place for them before the houses are set. Draw jetties before other things: a later face in the same plane is lifted.
 - Haithabu: `haithabuTown.js` sets houses along the lanes of `data/plans/hedeby.txt` by rule. The rampart in `haithabu.js` is a cross-section led along its crest (`strip`), and `land` lies lower beneath the ditch. The ground is a grid of 40 m in the file, with trees and rampart taken off the heights from space.
 - `planned` in `src/castles/index.js` names the lists whose plans stand in `src/plans.js`, the map that shows them and what their buttons say.
 - Lindholm Høje: `lindholmGraves.js` has boulders, stone settings (ship, oval, circle, triangle, square), low mounds, houses with bowed walls, a ridged field, and `spread`, which lays sand where a function is above 0. `SEEN` in `lindholm.js` holds the settings as read off a photograph of the model in the museum; `settings` turns them into metres. `land` adds the drift sand for the years 1000 to 1500, so the graves lie below the village of 1060. `data/plans/lindholm.txt` holds the same settings and houses.
+
+## Pyramids
+
+`giza.js` shows the plateau of Giza from 2540 BCE to today. Years before Christ are negative numbers; the page writes them as BCE. The parts are split by subject: `gizaLand.js` (ground, level places, hollows), `gizaPyramids.js`, `gizaTemples.js`, `gizaTombs.js` (tombs, valley, town of today) and `gizaSphinx.js`. `python3 scripts/giza_site.py EXTRACTS` writes heights, tombs, houses and roads to `towns/giza.js`.
+
+- `smooth` in `gizaPyramids.js` draws a cased pyramid, `steps` one in its courses with broken edges. The surface `CASING` counts blocks and courses in u and v.
+- `shaft` pushes a profile along a passage and turns it inside out, so that a cut shows it hollow. Places are written in the inches of Petrie's survey.
+- `rooms:true` in a castle names the rooms as soon as it is cut open, instead of its outer parts.
+- A hollow in the ground (`pit` in `gizaTemples.js`) is drawn by hand; `land` presses the coarse ground down below it and a strip around it hides the step.
+- Egyptian places have no line in `data/castles.txt`; `scripts/castle_around.py` reads `spot` from the castle's file for their small map.
+
+## Field works
+
+`src/castles/lists/forts.js` holds works of earth that are no castles, with their plan in `src/plans.js`. The hall "Ramparts against guns" takes the whole list.
+
+- `src/castles/earthworks.js`, `earthworks(k,G)`: `redoubt` lays ditch and rampart around an outline, straight into the land; `strip` leads the cross-section of a trench or bank along a line; `palisade`, `gun`, `mortar`, `soldier`, `flag`, `crater`, `blockhouse`, `magazine`, `gabion`, `battery`. `TURF` is the surface for turf and heaped earth.
+- A stage can have words in place of its year as its fourth entry, `['17 Apr 1864','17. Apr. 1864']`. The years inside must then count on by one: Dybbøl uses 1864, 1865 and 1866 for February, 17 April and 18 April 1864.
+- `mini` takes `loose:true` to show thin parts too, and `year` for its stage. Dybbøl's is the mill of 1864.
+- `pan:[west,north,east,south]` sets how far one may move from the middle, else 900 m.
+- Dybbøl: `python3 scripts/castle_dybbol.py EXTRACTS` writes `dybbolLand.js` from `data/dybbol.txt` and Overture extracts: works, trenches and farms of 1864, houses and roads of today, and a coarse grid of the land around.
 
 ## Credits
 
@@ -179,3 +229,11 @@ Nyborg shows its fortress town of 1760 as a second year. `src/castles/nyborgTown
 ### An old town from a survey
 
 Hamelin is a town without a castle: `hameln.js`, with 1,540 measured houses. `oldTown(k,data,{styles,skip})` in `src/castles/oldtown.js` draws all houses of a survey by their real outlines and roofs: windows by storey, half-timbering, eaves and chimneys, and nothing where one house touches the next. `styles` gives houses known from photographs their colour, timbers and storeys by a place inside them (`hamelnHouses.js`); a front that is drawn by hand is left open by `open`. `src/castles/weser.js` has the parts of the Weser Renaissance: windows between stone posts, courses of carved blocks, scrolled gables, bays, portals. Outside the fine survey (250 m) the satellite's heights take in the roofs of a town; `land` in `hameln.js` levels them after the surface model.
+
+Ulm is the second one: `ulm.js`, with 1,665 houses and the Minster by its years. `streets(k,ground,lines,places)` from `hamelnStreets.js` takes the ways and squares of any town. `dug` in `ulmTown.js` digs the beds of two small rivers into the land, each arm a list of points with the height of its water, so that every house keeps its measured ground. `ulmMinster.js` draws the church along its own axis; its openwork spires are made of `rod`, bars without end faces, which halved the triangles. Bodies of a survey that have no outline are upper parts of other bodies: `look.openings` marks them with `skip` where the parts below are drawn by hand.
+
+Regensburg is a town of the same kind with a cathedral: `regensburg.js` puts together the town, `regensburgCathedral.js`, `regensburgBridge.js` (Stone Bridge, quay, gate tower; `bank` lowers the land behind the quay wall) and `regensburgTown.js` (town hall, house towers, Porta Praetoria, church towers). `around` there moves the faces of a tower to the walls of the survey before windows and clocks are set on them. The houses beyond the fine survey come from `towns/regensburgWide.js`, written by `scripts/castle_wide.py`. The whole stands close to the limit of triangles: thin out the trees before adding more.
+
+Rothenburg ob der Tauber is larger than the 325 m that a `.dem` holds. `CASTLE_AROUND=EXTRACTS python3 scripts/castle_wide.py rothenburg` writes `src/castles/towns/rothenburgWide.js` with what lies beyond: a fine and a coarse grid of the ground, the measured houses inside the rings of `TOWNS`, trees, and lanes with their free width to both sides. `src/castles/wide.js` reads it (`wideOf`) and paves the lanes (`lanesOf`). The houses go to `oldTown()` together with those of the `.dem`; `plain` gives houses in the yards only painted windows, which keeps the town below the limit of triangles, and `cap` leaves out the measured top of a tower that is drawn by hand. The fine buildings are in `rothenburgLandmarks.js`, mostly as plates on the measured walls, the town wall with its covered walkway in `rothenburgWall.js`.
+
+Wismar (`wismar.js`) is a larger one, with 3,200 buildings within 620 metres. A `survey` over 325 makes `scripts/castle_survey.py` write a wide town: points in steps of 2 cm, a coarse grid of the ground beyond the fine one, roof colours and trees up to the edge, and buildings of the map that the survey lacks. In `oldTown`, `above` lets roofs take their colour from the aerial picture, `lean` draws small houses further away than that without eaves and chimneys, and a style with `blank` leaves out the windows on the side where a front is drawn by hand. `gablehouse.js` draws such fronts from one line each: width, storeys, windows, bands, shops and the outline of the gable (`gables`: steps, scrolls, bell, pediment). `wismarHouses.js` lists them; `wismarMarket.js`, `wismarFine.js` and `wismarChurches.js` hold the great buildings, the last with `brickgothic.js` for churches of brick. Streets, quays and the canal come from `scripts/wismar_town.py`.

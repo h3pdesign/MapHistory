@@ -36,16 +36,16 @@ export async function packCastles(out){
     const region=castle.region===c.id
     if(region)await packRegion(out,castle)
     list.push({id:c.id,name:c.name,place:c.place,years:c.years,text:c.about,usual:castle.usual,
-      stages:castle.stages.map(([year,name,text])=>({year,name,text})),home:view(castle.home),
-      sights:castle.sights.filter(s=>region||s[7]!=='park').map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
+      stages:castle.stages.map(([year,name,text,when])=>({year,name,text,when})),home:view(castle.home),
+      sights:castle.sights.filter(s=>region||!s[7]).map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
       cuts:castle.cuts.map(([name,way,place,look])=>({name,way,place,look:view(look)})),
       parts:parts.filter(p=>p.castle===c).map(({id,sight,name,text})=>{
         const own=rows=>{const i=rows.findIndex(row=>row[0][0]===sight);return i<0?undefined:i},at=own(castle.sights),cut=at===undefined?own(castle.cuts):undefined
         if(at===undefined&&cut===undefined)throw Error(`No place for ${id} in ${c.id}`)
         return {id,name,text,sight:at,cut}
       }),
-      story:castle.story||[],about:castle.about,measured:!!castle.survey,sources:castle.sources.map(s=>s[0]),
-      reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,
+      story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(s=>s[0]),
+      reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,pan:castle.pan,
       soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470'},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region})
     await copyFile(new URL(`public/castles/${c.id}.dem`,root),`${out}/castles/${c.id}.hull`)
   }

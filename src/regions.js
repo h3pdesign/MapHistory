@@ -49,6 +49,50 @@ export const regions=[
     {id:'paris/cassini',name:'Cassini’s map of France',year:'after 1790',made:1791,maker:'Cassini'},
     {id:'paris/1824',name:'Around Paris 1:10,000',year:'1818–1824',made:1821,maker:'French General Staff'},
     {id:'paris/1950',name:'Map of France 1:50,000',year:'c. 1950',made:1950,maker:'IGN'}
+  ]},
+  {id:'giza',name:'Pyramids of Giza',country:'Egypt',kind:'country',gain:4,sky:true,inland:true,maps:[
+    {id:'giza/1927',name:'Giza Pyramids and Abu Sir sheets',year:'1927',made:1927,maker:'Survey of Egypt',partial:true}
+  ]},
+  {id:'cairo',name:'Cairo',country:'Egypt',kind:'city',gain:3,sky:true,inland:true,maps:[
+    {id:'cairo/1920',name:'General map 1:15,000',year:'1920',made:1920,maker:'Survey of Egypt',partial:true},
+    {id:'cairo/1928',name:'Cairo sheet',year:'1928',made:1928,maker:'Survey of Egypt'}
+  ]},
+  {id:'alexandria',name:'Alexandria',country:'Egypt',kind:'city',gain:4,sky:true,maps:[
+    {id:'alexandria/1908',name:'Baedeker’s plan',year:'1908',made:1908,maker:'Karl Baedeker',partial:true}
+  ]},
+  {id:'thebes',name:'Valley of the Kings',country:'Egypt',kind:'mountain',gain:1.5,sky:true,inland:true,maps:[
+    {id:'thebes/1908',name:'Necropolis of Thebes',year:'1908',made:1908,maker:'Karl Baedeker',partial:true}
+  ]},
+  {id:'aswan',name:'Aswan and the First Cataract',country:'Egypt',kind:'country',gain:3,sky:true,inland:true,maps:[
+    {id:'aswan/1940',name:'Aswan sheet',year:'1940',made:1940,maker:'Survey of Egypt'}
+  ]},
+  {id:'caura',name:'Río Caura',country:'Venezuela',kind:'country',gain:5,sky:true,inland:true,maps:[
+    {id:'caura/draft',name:'Humboldt’s own draft',year:'before 1813',made:1812,maker:'Alexander von Humboldt'},
+    {id:'caura/1813',name:'Fair copy for the engraver',year:'1813',made:1813,maker:'Alexander von Humboldt'}
+  ]},
+  {id:'mexico',name:'Valley of Mexico',country:'Mexico',kind:'mountain',gain:3,sky:true,inland:true,maps:[
+    {id:'mexico/1807',name:'Humboldt’s map of the valley',year:'1804–1807',made:1807,maker:'Luis Martín, Jabbo Oltmanns, Alexander von Humboldt'}
+  ]},
+  {id:'quito',name:'Quito',country:'Ecuador',kind:'city',gain:1.5,sky:true,inland:true,maps:[
+    {id:'quito/1875',name:'Plan by J. B. Menten',year:'1875',made:1875,maker:'J. B. Menten',partial:true}
+  ]},
+  {id:'vesuvius',name:'Vesuvius',country:'Italy',kind:'mountain',gain:2,sky:true,maps:[
+    {id:'vesuvius/1912',name:'Baedeker’s map',year:'1912',made:1912,maker:'Karl Baedeker',partial:true}
+  ]},
+  {id:'berlin',name:'Berlin',country:'Germany',kind:'city',gain:3,sky:true,inland:true,maps:[
+    {id:'berlin/1862',name:'Hobrecht’s building plan',year:'1862',made:1862,maker:'James Hobrecht'},
+    {id:'berlin/1910',name:'Straube’s plan 1:4,000',year:'1910',made:1910,maker:'Julius Straube'},
+    {id:'berlin/1928',name:'Aerial photographs',year:'1928',made:1928,maker:'City of Berlin'}
+  ]},
+  {id:'leipzig',name:'South of Leipzig',country:'Germany',kind:'country',gain:5,sky:true,inland:true,maps:[
+    {id:'leipzig/1940',name:'Before the great pits',year:'1921–1940',made:1940,maker:'Reich survey, Saxony'},
+    {id:'leipzig/1985',name:'Opencast mines',year:'1983–1985',made:1985,maker:'State survey of the GDR'}
+  ]},
+  {id:'troy',name:'Plain of Troy',country:'Turkey',kind:'coast',gain:4,sky:true,maps:[
+    {id:'troy/1880',name:'Map of the Troad',year:'1840–1879',made:1879,maker:'Graves and Spratt, Émile Burnouf',partial:true}
+  ]},
+  {id:'athens',name:'Athens',country:'Greece',kind:'city',gain:2,sky:true,inland:true,maps:[
+    {id:'athens/1909',name:'Baedeker’s plan 1:10,000',year:'1909',made:1909,maker:'Karl Baedeker',partial:true}
   ]}
 ]
 // The files of a landscape and of a sheet, below public.

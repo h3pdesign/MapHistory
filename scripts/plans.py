@@ -37,7 +37,7 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   egyptian:POINT,length,width,azimuth of the entrance  the scheme of an Egyptian temple: pylon, court, columned hall and sanctuary
   church:POINT,west,east,width,azimuth of the east end[,transept,its width[,metres east of the crossing,length,width of a further one ...]]  a church
                   from metres west of its crossing to metres east of it, with a round apse; without a transept of its own if that is 0
-  theatre:POINT,diameter,azimuth of the stage        circle:POINT,diameter[,inner diameter]
+  theatre:POINT,diameter,azimuth of the stage[,diameter of the orchestra[,length and depth of a Roman stage]]        circle:POINT,diameter[,inner diameter]
   oval:POINT,length,width,azimuth[,arena length,width]        circus:POINT,length,width,azimuth of the round end
   road:Name@lon,lat,radius  only the part of a road within a circle        basin:Name  a lake, canal or dock by name, as an area or else as a line
   net:main[;POINTS]  main roads of today, in an area if there are points        net:rail  railways of today above ground        net:POINTS!Name;Name  streets of today inside an area, without those named
@@ -58,8 +58,11 @@ shape     parts joined by +. Points are lon,lat, or along;across in metres from 
   river:POINTS,width,start,end  water along a line, in a curve. It narrows to a point over so many metres at its start and end, where its further
                   course is not drawn; 0 where it meets other water
   poly:POINTS  round:POINTS (corners rounded off)  line:POINTS  way:POINTS,width  grid:along,across (streets inside the ground of the city)  l:POINT (name only; joined to an area the place of its name)
+A line =|SCHEME key=value ... draws the columns, walls and seats of the building in the line before it, see scripts/building_plans.py.
+plans.py insides CITY... draws only these lines again, in the plan that is there and without any extract.
 """
 import collections
+import functools
 import json
 import math
 import re
@@ -72,6 +75,8 @@ import shapely
 from shapely import affinity
 from shapely.geometry import LineString, MultiLineString, Point, Polygon, box
 from shapely.ops import linemerge, unary_union
+
+from building_plans import inside
 
 root, source = Path(__file__).resolve().parents[1], Path(sys.argv[1])
 METRES = 111195
@@ -116,6 +121,12 @@ CITIES = {
     'koenigsberg': [20.448, 54.683, 20.572, 54.737],
     'hedeby': [9.5, 54.468, 9.63, 54.526],
     'lindholm': ('lh', [9.9055, 57.0733, 9.9190, 57.0807]),
+    'trelleborg': [11.2600, 55.3907, 11.2722, 55.3972],
+    'fyrkat': [9.7650, 56.6202, 9.7760, 56.6262],
+    'aggersborg': [9.2490, 56.9922, 9.2620, 56.9990],
+    'jelling': [9.4120, 55.7530, 9.4280, 55.7612],
+    'birka': [17.5355, 59.3303, 17.5540, 59.3400],
+    'olduppsala': [17.6225, 59.8948, 17.6440, 59.9060],
     'dybbol': [9.674, 54.867, 9.816, 54.945],
     'krakow': [19.882, 50.031, 19.994, 50.089],
     'kyiv': [30.451, 50.405, 30.593, 50.495],
@@ -395,7 +406,7 @@ CITIES = {
     'bologna': [11.305, 44.469, 11.381, 44.519],
     'thessaloniki': [22.91, 40.608, 22.986, 40.662],
     'portsmouth': [-1.138, 50.773, -1.052, 50.827],
-    'kassel': [9.449, 51.289, 9.541, 51.339],
+    'kassel': [9.384, 51.289, 9.538, 51.339],
     'leiden': [4.455, 52.139, 4.531, 52.179],
     'roskilde': [12.048, 55.627, 12.112, 55.659],
     'nanjing': [118.726, 31.987, 118.854, 32.103],
@@ -454,6 +465,16 @@ CITIES = {
     'nimrud': [43.31, 36.08, 43.365, 36.12],
     'khorsabad': [43.21, 36.48, 43.26, 36.525],
     'hatra': [42.700, 35.570, 42.735, 35.605],
+    'arkaim': [59.56, 52.643, 59.583, 52.656],
+    'biskupin': [17.722, 52.781, 17.755, 52.797],
+    'poemmelte': [11.785, 51.99, 11.812, 52.003],
+    'gla': [23.16, 38.472, 23.205, 38.495],
+    'caral': [-77.532, -10.902, -77.51, -10.883],
+    'tiwanaku': [-68.692, -16.567, -68.66, -16.543],
+    'greatzimbabwe': [30.922, -20.283, 30.947, -20.26],
+    'sigiriya': [80.743, 7.945, 80.772, 7.968],
+    'prambanan': [110.482, -7.762, 110.501, -7.737],
+    'borobudur': [110.194, -7.617, 110.213, -7.599],
     'borsippa': [44.325, 32.375, 44.365, 32.405],
     'ctesiphon': [44.49, 33.05, 44.61, 33.13],
     'eshnunna': [44.71, 33.47, 44.75, 33.50],
@@ -875,8 +896,14 @@ class City:
                 shape = shape.difference(Point(0, 0).buffer(n[1] / 2, 16))
             return self.lay(shape, where, 0)
         if how == 'theatre':
-            size, azimuth = n
+            size, azimuth, *more = n
             r = size / 2
+            if more:
+                q = more[0] / 2
+                long, deep = more[1:] or (3 * q, max(4, .45 * q))
+                near = q * (.5 if more[1:] else 1.02)
+                half = Point(0, 0).buffer(r, 24).intersection(box(-r, -r, r, q * .4 if more[1:] else r * .12)).difference(Point(0, 0).buffer(q, 16))
+                return self.lay(half.union(box(-long / 2, near, long / 2, near + deep)), where, azimuth)
             half = Point(0, 0).buffer(r, 24).intersection(box(-r, -r, r, r * .12))
             stage = Point(0, 0).buffer(r * .36, 16).intersection(box(-r, -r, r, r * .12))
             return self.lay(half.difference(stage).union(box(-r * .85, r * .2, r * .85, r * .42)), where, azimuth)
@@ -944,6 +971,9 @@ class City:
                 continue
             if line.startswith('origin '):
                 self.origin = tuple(map(float, line[7:].split(',')))
+                continue
+            if line.startswith('=|'):
+                items += within(line, items[-1], shapes, self.unit)
                 continue
             fields = line.split('|')
             if len(fields) not in (8, 10):
@@ -1046,6 +1076,52 @@ class Sites(City):
         return sites
 
 
+def within(line, base, shapes, unit=1e6):
+    """The inside of a building. The base goes on under it, so it stands as long as that."""
+    first, last, sure = base[2:5]
+    solid, floors, lines = inside(line[2:], shapes)
+    sure = max(sure, 1 if ' about' in line else 0)
+    return [entry(k, 5, [first, last], sure, '-', '', s, unit) for k, s in (('F', floors), ('L', lines), ('P', solid)) if s]
+
+
+def insides(name):
+    """The buildings with a line =| drawn again in a plan that is there already, without the extracts. Their own
+    outlines are only built again where they are plain shapes in metres or points."""
+    path = root / f'public/plans/{name}.json'
+    data, city = json.loads(path.read_text()), City.__new__(City)
+    city.name, city.origin, city.unit = name, None, data.get('unit', 1e6)
+    items = [i for i in data['items'] if not (i[1] == 5 and i[0] in 'FLP' and not i[5])]
+    base = shapes = None
+    ring = lambda numbers: np.cumsum(np.reshape(numbers, (-1, 2)), axis=0) / city.unit
+    done, count = set(), 0
+    for line in (root / f'data/plans/{name}.txt').read_text().splitlines():
+        if line.startswith('origin '):
+            city.origin = tuple(map(float, line[7:].split(',')))
+        elif line.startswith('=|'):
+            if shapes is None:
+                kind, rank, first, last, sure, english, german, text, *note = row
+                key = [kind, int(first) if first else None, int(last) if last else None, '' if english == '-' else english]
+                at = next(i for i, v in enumerate(items) if id(v) not in done and [v[0], *v[2:4], v[5]] == key)
+                if all(re.match(r'(rect|theatre|oval|circle|court|circus|poly):', p) for p in text.split('+')):
+                    shapes = [city.part(p) for p in text.split('+')]
+                    items[at] = entry(kind, int(rank or 3), key[1:3], {'': 0, '~': 1, '?': 2}[sure], english, german, shapes, city.unit) + ([note] if note else [])
+                else:
+                    shapes = [shapely.make_valid(Polygon(ring(r))) for r in items[at][10]]
+                    # A ring inside another one is a hole.
+                    shapes = [functools.reduce(lambda a, b: a.symmetric_difference(b), shapes)]
+                base = items[at]
+                done.add(id(base))
+            new = within(line, base, shapes, city.unit)
+            items[at + 1:at + 1] = new
+            at += len(new)
+            count += 1
+        elif line and line[0] != '#':
+            row, shapes = line.split('|'), None
+    data['items'] = items
+    path.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+    print(name, count, 'insides')
+
+
 def entry(kind, rank, years, sure, english, german, shapes, unit=1e6, fine=False):
     areas, lines, dots = [], [], []
     for shape in shapes:
@@ -1137,6 +1213,10 @@ def called(row_name, row):
 
 
 def main():
+    if sys.argv[1] == 'insides':
+        for name in sys.argv[2:]:
+            insides(name)
+        return
     out = root / 'public/plans'
     out.mkdir(exist_ok=True)
     save = lambda name, data: (out / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))

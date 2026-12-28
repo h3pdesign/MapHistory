@@ -17,25 +17,13 @@ function sorted({at,normal,wall,ink,owner,items}){
   order.forEach((t,i)=>{const k=owner[t];if(!k)return;if(marks.at(-1)?.[2]===k-1)marks.at(-1)[1]=i+1;else marks.push([i,i+1,k-1])})
   return {at:pick(at,9),normal:pick(normal,12),wall:pick(wall,6),ink:pick(ink,12),marks,items:items.map(({name,text})=>({name,text}))}
 }
-/** The land outside the frame with a curtain along its inner edge. Its corners lie far apart there, so that the sky showed through where it is higher than the land inside. */
-function curtained({at,normal,index},grid){
-  const x0=grid.x0,z0=grid.z0,x1=x0+(grid.cols-1)*grid.step,z1=z0+(grid.rows-1)*grid.step,near=(a,b)=>Math.abs(a-b)<.01,points=[...at],sides=[...normal],faces=[...index],count=index.reduce((a,b)=>Math.max(a,b),0)+1
-  for(const [k,line,low,high] of [[0,z0,x0,x1],[0,z1,x0,x1],[2,x0,z0,z1],[2,x1,z0,z1]]){
-    // Each corner once, the upper one of the two that lie above each other at a rim.
-    const row=new Map();for(let i=0;i<count;i++){const v=at[i*3+k];if(near(at[i*3+2-k],line)&&v>low-.01&&v<high+.01){const key=Math.round(v*10),old=row.get(key);if(old===undefined||at[old*3+1]<at[i*3+1])row.set(key,i)}}
-    const list=[...row].sort((a,b)=>a[0]-b[0]).map(([,i])=>i),first=points.length/3
-    for(const i of list){points.push(at[i*3],at[i*3+1]-40,at[i*3+2]);sides.push(...normal.subarray(i*4,i*4+4))}
-    for(let i=0;i<list.length-1;i++){const a=list[i],b=list[i+1],c=first+i,d=c+1;faces.push(a,b,c,b,d,c,a,c,b,b,c,d)}
-  }
-  return {at:new Float32Array(points),normal:new Int8Array(sides),index:new Uint32Array(faces)}
-}
 /** castle: the castle that is the region itself, whose own buildings the app builds. */
 export async function packRegion(out,castle){
   const name=castle.id,buffers=Object.fromEntries([['region',await read(name+'.region')],['insets',Object.fromEntries(await Promise.all((insets[name]||[]).map(async id=>[id,await read(id+'.region')])))],...await Promise.all(inRegion[name].map(async id=>[id,await read(id)]))])
   const {grid,patches,tiles,plots,models,trees,town,paint,lawns,insets:finer}=layOut(name,name,buffers,{small:true}),lists=[]
   // Its own trees, as settle() of regionView.js takes them: where it has a survey only near by, because the region has none there.
   const home=patches.some(p=>p.id===name)
-  for(const t of raise(castle,buffers[name],{forest:true}).trees)if(!home||Math.max(Math.abs(t.x),Math.abs(t.z))<REACH&&!lawns.some(([x,z,r])=>Math.hypot(t.x-x,t.z-z)<r))trees.push(t)
+  for(const t of raise(castle,buffers[name],{forest:true}).trees)if(!(castle.usual<t.span?.[0]||castle.usual>t.span?.[1])&&(!home||Math.max(Math.abs(t.x),Math.abs(t.z))<REACH&&!lawns.some(([x,z,r])=>Math.hypot(t.x-x,t.z-z)<r)))trees.push(t)
   const put=list=>{lists.push(Buffer.from(list.buffer,list.byteOffset,list.byteLength));return list.length}
   /** Numbers as whole ones of 16 bits: value = low + step * number. */
   const close=(list,every)=>{
@@ -58,7 +46,7 @@ export async function packRegion(out,castle){
   }
   // First the whole land, then finer ones within it. inset: the one that a tile belongs to.
   const flat=ring=>ring.flat().map(half),grids=[{grid,paint},...finer].map(({grid,paint:p})=>({...plain(grid),paint:{ways:p.ways.map(([wide,ring])=>({wide,at:flat(ring)})),waters:rings(p.waters),islands:rings(p.islands),woods:rings(p.woods),courts:p.courts&&rings(p.courts),lawns:p.lawns?.map(rings)}}))
-  const soils=[...tiles.slice(0,-1),curtained(tiles.at(-1),grid)].map(p=>({...land(p),inset:p.inset}))
+  const soils=tiles.map(p=>({...land(p),inset:p.inset}))
   const spots=patches.map((p,i)=>{
     const spot={id:p.id,x:p.x,z:p.z,n:p.n,step:p.step,h:put(p.h),land:land(plots[i])}
     // The app has the plan of the castle that it builds itself.

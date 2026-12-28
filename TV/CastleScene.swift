@@ -212,8 +212,9 @@ final class CastleScene {
     private func held(_ p:Pose)->Pose {
         var p=p
         p.far=max(6,min(plan.region==true ? 4200:plan.farthest,p.far));p.up=max(0.6,min(88,p.up))
+        let pan=plan.pan ?? [-900,-900,900,900]
         // 200 metres stay between the eye and the end of a landscape.
-        let r=model?.region?.grounds[0],w=r.map { $0.x+200 } ?? -900,e=r.map { $0.x+$0.wide-200 } ?? 900,n=r.map { $0.z+200 } ?? -900,s=r.map { $0.z+$0.deep-200 } ?? 900
+        let r=model?.region?.grounds[0],w=r.map { $0.x+200 } ?? pan[0],e=r.map { $0.x+$0.wide-200 } ?? pan[2],n=r.map { $0.z+200 } ?? pan[1],s=r.map { $0.z+$0.deep-200 } ?? pan[3]
         if plan.region != true || r != nil {p.at.x=max(w,min(e,p.at.x));p.at.z=max(n,min(s,p.at.z))}
         return p
     }

@@ -56,8 +56,7 @@ export function mapHalls(host,{current,open}){
       return {number:i+1,title:g.title,wall,el:hall({number:i+1,title:g.title,dates,text:g.text,wall,light:false,hanging:g.list.map(framed)})}
     })
     const others=museumNav('maps')
-    // The halls stand in a window above the map, which would stay in front of the next view.
-    others.onclick=e=>{if(e.target.closest('a'))host.closest('dialog').close()}
+    others.onclick=e=>{if(e.target.closest('[aria-current]'))e.preventDefault()}
     host.querySelector('.museumNav')?.remove()
     host.prepend(others)
     halls.replaceChildren(...drawn.map(h=>h.el))

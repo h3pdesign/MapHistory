@@ -9,6 +9,7 @@ w|1|-400||?|City wall|Stadtmauer|line:15.64938,38.11351 15.65072,38.11394 15.652
 a|0|-600||?|Agora, later forum|Agora, später Forum|poly:15.64481,38.10973 15.64604,38.10894 15.64492,38.10798 15.64370,38.10877
 t|1|-500||~|Temple under the Prefecture|Tempel unter der Präfektur|rect:15.64353,38.10925,40,18,133
 t|1|-600|-250|~|Sanctuary at Griso-Laboccetta|Heiligtum von Griso-Laboccetta|l:15.64903,38.11095
-s|0|-350||~|Odeion|Odeion|theatre:15.65012,38.11214,30,315
+s|0|-350||~|Odeion|Odeion|theatre:15.65012,38.11214,30,315,10
+=|seats at=15.65012,38.11214 az=315 orchestra=5 to=15 rows=10 about
 m|0|50||~|Baths|Thermen|osm:Terme Romane
 n|1|-500||~|Northern cemetery|Nördliche Nekropole|l:15.6535,38.1175

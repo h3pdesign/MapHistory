@@ -18,7 +18,8 @@ import {halls as castleHalls,parts as castleParts} from '../src/castles/halls.js
 import {landModels,landPicture} from '../src/land/register.js'
 import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
 import {chart} from '../src/napoleonMuseum/march.js'
-import {experiments} from '../src/chemistry/labList.js'
+import {marshals,rate,tally} from '../src/napoleonMuseum/marshals.js'
+import {experiments,invitation} from '../src/chemistry/labList.js'
 import {elements,halls as elementHalls} from '../src/chemistry/elements.js'
 import {chemistryOf,mixShelf} from './tv-mix.mjs'
 import {lines} from '../src/chemistry/lines.js'
@@ -151,10 +152,17 @@ async function napoleon(out,save,known,run,sips){
       halls:napoleonHalls.map(({title,dates,text,wall,hang,stand,battles})=>({title,dates:same(dates),text,wall,course:battles.length?battles.map(fight):undefined,hanging:hang.map(item),standing:stand.map(item)}))},
     {id:'march',tab:march.name,halls:[]}
   ]})
+  // The battles and the result of a marshal in one line, as beside his portrait on the website.
+  const rated=id=>{
+    const m=marshals.get(id)
+    if(!m)return []
+    const {won,open,lost}=tally(m),led=tally(m,'led'),{total}=rate(m)
+    return [[`Battles: ${won} won, ${open} undecided, ${lost} lost. In command: ${led.won}, ${led.open}, ${led.lost}. Our rating: ${total} of 100`,`Schlachten: ${won} gewonnen, ${open} unentschieden, ${lost} verloren. Selbst geführt: ${led.won}, ${led.open}, ${led.lost}. Unsere Wertung: ${total} von 100`]]
+  }
   await save('museums/napoleon-pieces',[...pieces.values()].filter(p=>p.kind==='person'||p.kind==='work').map(p=>{
     const [w,h,,author,licence]=pictures[p.id],work=p.kind==='work',size=n=>n.toFixed(2)
     return {id:p.id,hall:[p.hall.number,p.hall.title],wall:p.hall.wall,name:p.name,picture:folder+(work?`large/${p.id}.avif`:p.id+'.webp'),ratio:+(w/h).toFixed(3),work:work||undefined,
-      about:work?[both(l=>p.painter[+(l==='de')]+', '+when(p.year)[+(l==='de')]),p.where,p.size&&both(l=>{const text=`${size(p.size[0])} × ${size(p.size[1])} m`;return l==='de'?text.replaceAll('.',','):text})].filter(Boolean):[same(p.years),p.role],
+      about:work?[both(l=>p.painter[+(l==='de')]+', '+when(p.year)[+(l==='de')]),p.where,p.size&&both(l=>{const text=`${size(p.size[0])} × ${size(p.size[1])} m`;return l==='de'?text.replaceAll('.',','):text})].filter(Boolean):[same(p.years),p.role,...rated(p.id)],
       text:p.text,links:links(p),credit:both((l,t)=>t('Picture: ','Bild: ')+(author?author+', ':'')+(licence==='Public domain'?t('public domain','gemeinfrei'):licence)+', Wikimedia Commons')}
   }))
   await save('napoleon/tables',of('object').map(p=>({kind:'object',id:p.id,halls:['napoleon'],name:p.name,ask:p.what,when:p.what,entries:[],picture:`${folder}object-${p.id}.webp`,text:p.text,note:p.note,links:links(p)})))
@@ -257,7 +265,7 @@ async function chemistry(out,save){
       return {title:h.title,wall:h.wall,text:h.text,dates:own.length===1?undefined:[own.length+' elements',own.length+' Elemente'],standing:own.map(e=>({picture:picture(e.sign),ratio:ratio(e.sign),name:e.name.map(name=>e.sign+'  '+name),lines:[e.shown],go:['element',e.sign]}))}
     })},
     {id:'lab',tab:['Laboratory','Labor'],halls:[
-      {title:['Laboratory','Labor'],wall:'#3d5560',text:['Nine experiments with fire, current, crystals and gases. Everything is calculated from measured values, and nothing can explode but the picture.','Neun Experimente mit Feuer, Strom, Kristallen und Gasen. Alles ist aus Messwerten berechnet, und explodieren kann nur das Bild.'],hanging:experiments.map(own=>({picture:`${folder}labs/${own.id}.webp`,ratio:1.778,frame:'black',name:own.title,lines:[own.ask],go:['chemistry',own.id]}))},
+      {title:['Laboratory','Labor'],wall:'#3d5560',text:invitation,hanging:experiments.map(own=>({picture:`${folder}labs/${own.id}.webp`,ratio:1.778,frame:'black',name:own.title,lines:[own.ask],go:['chemistry',own.id]}))},
       {title:['More tables with experiments','Weitere Experimentiertische'],wall:'#5a5f66',text:['These stand in the museum of science.','Sie stehen im Museum der Wissenschaft.'],hanging:[...['chemistry','minerals'].map(id=>({picture:`science/labs/bench-${id}.webp`,ratio:1.778,frame:'black',name:bench(id).name,lines:[bench(id).text],go:['bench',id]})),
         ...['spectrum','table'].map(id=>labs.find(l=>l.id===id)).map(l=>({picture:`science/labs/${l.id}.webp`,ratio:1.778,frame:'black',name:l.title,lines:[l.ask],go:['lab',l.id]}))]}
     ]}

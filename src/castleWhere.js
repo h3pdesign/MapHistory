@@ -46,9 +46,10 @@ export function names({countries,towns},at,german){
   const taken=[[W/2-13,H/2-13,W/2+13,H/2+13]],labels=[],dots=[]
   const free=b=>b[0]>3&&b[1]>3&&b[2]<W-3&&b[3]<H-3&&!taken.some(t=>b[0]<t[2]&&b[2]>t[0]&&b[1]<t[3]&&b[3]>t[1])
   const town=([rank,lon,lat,en,de=en])=>{
-    const [x,y]=at(lon,lat),text=german?de:en,wide=text.length*5.9+3
+    // Close to the upper and lower edge the name stands a little beside its dot, or Aswan would be missing above Abu Simbel.
+    const [x,y]=at(lon,lat),text=german?de:en,wide=text.length*5.9+3,line=Math.min(Math.max(y,10.1),H-10.1)
     if(x<4||y<4||x>W-4||y>H-4||taken.some(t=>x>t[0]&&x<t[2]&&y>t[1]&&y<t[3]))return
-    for(const [box,...place] of [[[x+4,y-7,x+6+wide,y+7],x+6,y+3.8,'start'],[[x-6-wide,y-7,x-4,y+7],x-6,y+3.8,'end']])if(free(box)){
+    for(const [box,...place] of [[[x+4,line-7,x+6+wide,line+7],x+6,line+3.8,'start'],[[x-6-wide,line-7,x-4,line+7],x-6,line+3.8,'end']])if(free(box)){
       taken.push(box,[x-4,y-4,x+4,y+4]);dots.push([x,y]);labels.push([text,...place,rank<3?'big':'town']);return
     }
   }
