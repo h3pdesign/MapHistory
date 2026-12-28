@@ -3,8 +3,9 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {elements,halls,stateAt} from './chemistry/elements.js'
 import {experiments} from './chemistry/labList.js'
-import {lines} from './chemistry/lines.js'
-import {boil,freed,holds,massOf,metals,MOLAR,salts,share,splitting,voltage,volumeOf} from './chemistry/labs/laws.js'
+import {haze,signs as burning} from './chemistry/labs/fire.js'
+import {bands,lines} from './chemistry/lines.js'
+import {blueAfter,boil,displaced,freed,halves,holds,massOf,metals,MOLAR,salts,share,splitting,voltage,volumeOf,waveSpeed} from './chemistry/labs/laws.js'
 import {arms,filled,formula,known,nameOf,signOf} from './chemistry/labs/molecules.js'
 import {ideas,readMix,shelved} from './chemistry/mix.js'
 import {stories} from './chemistry/known.js'
@@ -42,14 +43,28 @@ test('every experiment has its code, a picture, texts in two languages and leads
     if(entry)assert.ok(entries.has(entry),entry)
   }
 })
+test('every element in the flame has something to show in the spectroscope',()=>{
+  assert.deepEqual(experiments.find(e=>e.id==='flames').signs,burning)
+  for(const sign of burning)assert.ok(lines[sign]||bands[sign]||haze[sign],sign)
+  for(const [nm,power] of Object.values(bands).flat())assert.ok(nm>385&&nm<785&&power>0&&power<=1)
+})
 test('the laws of the laboratory give the measured values',()=>{
   near(freed(1,96485,2),.5,1e-4);near(freed(1,600,2)*MOLAR,74.8,.1)
+  // The anode is the side with the lower potential, whichever glass it stands in
+  const pole=(...of)=>halves(...of).anode
+  assert.equal(pole('Zn','Cu'),0);assert.equal(pole('Cu','Zn'),1);assert.equal(pole('Cu','Cu'),-1)
+  assert.equal(pole('Sn','Pb'),0);assert.equal(pole('Sn','Pb',1e-3),1);assert.equal(pole('Pb','Sn',1e-3),0);assert.equal(pole('Cu','Cu',1e-2),1);near(halves('Cu','Cu',1e-2).volts,.0592,.0002);near(halves('Cu','Ag').volts,.458,.001)
   near(voltage('Zn','Cu'),1.1,.01);near(voltage('Zn','Cu',1,.1),1.074,.002);assert.ok(Object.keys(metals).every(s=>elements.some(e=>e.sign===s)))
   near(boil(0).t,100,.05);near(boil(1).t,78.3,.1);near(boil(.05).vapour,.33,.02)
   // The mixture that cannot be parted: 95.6 % by mass, 78.15 °C
   const at=.894;near(boil(at).vapour,at,.001);near(boil(at).t,78.15,.05);near(volumeOf(massOf(at)),97.2,.2)
   for(const id of Object.keys(salts))assert.ok(holds(id,90)>holds(id,10),id)
   near(splitting(298.15),.147,.004)
+  // Measured by a class in Salamanca: 27 s at 14.8 °C, 17.6 s at 23 °C
+  near(blueAfter(.025,.0125,14.82),27.1,6);near(blueAfter(.025,.0125,23),17.55,2);assert.equal(blueAfter(.01,.03,20),Infinity)
+  near(waveSpeed(.25),6.57,.01)
+  // Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag
+  const {grown,dissolved}=displaced('Cu','Ag',.02);near(grown,2.157,.001);near(dissolved,.6355,.001);assert.equal(displaced('Ag','Cu',1).grown,0)
   // The shares fit the constant: K = 4a²/(1-a²) · p
   const n=.0024,v=.06,a=share(n,v,298.15);near(4*a*a/(1-a*a)*n*(1+a)*.08314462*298.15/v,splitting(298.15),1e-3)
 })

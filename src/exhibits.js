@@ -65,6 +65,8 @@ export const exhibits={
   '1895 Röntgen discovers X-rays':used('xray'),
   "1895 Marconi's wireless telegraphy":used('marconi'),
   "1926 Baird's television":used('baird'),
+  "1834 Jacobi's electric motor":used('jacobi'),
+  "1888 Tesla's induction motor":used('tesla'),
   '1825 Electromagnet':used('electromagnet'),
   "1832 Pixii's generator":used('pixii'),
   '1883 Wimshurst machine':used('wimshurst'),
