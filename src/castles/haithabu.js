@@ -61,7 +61,7 @@ const NORTH=[[-30,-392],[-58,-381],[-80,-370],[-95,-355],[-125,-350],[-171,-332]
   SOUTH=[[-407.5,67],[-403,75],[-366,138],[-332,175],[-274,203],[-229,217],[-130,245],[-60,248],[-41,249]],EAST=[[-35,250],[-20,256],[4,263],[44,265],[97,251],[135,234],[169,222],[199,215]]
 const DANEVIRKE=[[-429,48],[-522,72],[-583,78],[-726,67],[-892,68],[-1029,62],[-1378,36],[-1700,30]],HILLFORT=[[-6,-668],[-17,-707],[-16,-734],[-11,-751],[16,-787],[41,-806],[52,-807],[69,-791],[78,-767],[78,-741],[72,-700],[53,-663],[40,-653],[14,-652],[-3,-663]]
 const soft=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
-const cells=GROUND.map(r=>r.match(/../g).map(v=>parseInt(v,36)/10)),wet=(x,z)=>x>-20&&z<560&&within(NOOR,x,z),shore=(x,z)=>near([...NOOR,NOOR[0]],x,z)
+const SHORE=[...NOOR,NOOR[0]],cells=GROUND.map(r=>r.match(/../g).map(v=>parseInt(v,36)/10)),wet=(x,z)=>x>-20&&z<560&&within(NOOR,x,z),shore=(x,z)=>near(SHORE,x,z)
 /** The ground without the rampart. */
 const given=(x,z)=>{
   const u=(x+760)/40,v=(z+1040)/40,i=Math.max(0,Math.min(31,Math.floor(u))),j=Math.max(0,Math.min(43,Math.floor(v))),s=Math.max(0,Math.min(1,u-i)),t=Math.max(0,Math.min(1,v-j)),[a,b]=[cells[j],cells[j+1]]

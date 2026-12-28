@@ -16,6 +16,8 @@ const WEST=[[69.6,-107.3],[66.8,-112.1],[63.3,-107.7],[60.7,-75.2],[75.8,-69.2],
 const EASTERN=[[130,-131.4],[143.9,-143],[172.8,-127],[172.5,-118.4],[149.5,-103.8],[139,-104],[134,-122]]
 const WALES=[[12.4,-25.9],[-16.5,-9.9],[-20,8.2],[2.6,12.6],[22.8,.2],[18.4,-12]],NORTHERN=[[12.4,-25.9],[16.2,-19.6],[30.7,-28.7],[27.5,-34.3]],SOUTHERN=[[22.8,.2],[35.1,-7.3],[32.5,-11.5],[20.2,-4.2]],REAR=[[12.4,-25.9],[18.4,-12],[22.8,.2],[37,-8],[48,-22],[36,-36],[27.5,-34.3]]
 const ARCADE=[[143,-18],[167.6,41.4],[176,37.6],[151.4,-21.2]],GREEN=[[134,-14],[151.4,-21.2],[176,37.6],[171,46],[186,46],[188,14],[204,4],[198,-16],[176,-66],[148,-58],[134,-52],[106,-52],[104,-16]],QUARTERS=[[150,72],[158,86],[166,96],[190,98],[180,76],[172,50]],DOWN=[[96,-8],[134,-14],[143,-18],[167.6,41.4],[150,72],[122,60],[100,30]]
+// The Prince of Wales Bastion and one more corner, around which the ground falls away
+const APRON=[...WALES,[27.5,-34.3]]
 const MAGAZINE=[[-12,54],[-30,95],[-41.5,99.8],[-31,111],[-17.4,111],[-64,167],[-73,150],[-76,108],[-70,72],[-50,56],[-26,46]],SCARP=[[-64,167],[-17.4,113],[-20,110],[-31,111],[-41.5,99.8],[-30,95],[-12,54],[14,51],[44,48]]
 const STAIR=[[97,-74],[149,-54.6]],KNOLL=[222,51]
 /** Level ground, and how far it runs out into the slope around it. */
@@ -27,7 +29,7 @@ export function land(x,z,natural){
   let h=natural-(within(OPEN,x,z)||far>320?0:3)
   // The hilltop without its buildings, which the elevation model contains.
   const c=within(MAIN,x,z)?0:apart(MAIN,x,z),e=within(WEST,x,z)?0:Math.min(c,apart(WEST,x,z));h=mix(FOOT+(c<e+1?1:0),h,(e-7)/34)
-  if(!within(REAR,x,z)){const w=within(WALES,x,z)?0:apart([...WALES,[27.5,-34.3]],x,z);h=mix(GUNS-4.4,h,(w-6)/20)}
+  if(!within(REAR,x,z)){const w=within(WALES,x,z)?0:apart(APRON,x,z);h=mix(GUNS-4.4,h,(w-6)/20)}
   const k=Math.hypot(x-KNOLL[0],(z-KNOLL[1])*1.35);h=mix(222,h,(k-24)/26)
   for(const [r,y,m] of PADS){const d=within(r,x,z)?0:m?apart(r,x,z):1;h=mix(y,h,m?smooth(d/m):d)}
   const s=[STAIR[1][0]-STAIR[0][0],STAIR[1][1]-STAIR[0][1]],l=Math.hypot(...s),t=((x-STAIR[0][0])*s[0]+(z-STAIR[0][1])*s[1])/l/l;if(t>-.02&&t<1.04)h=mix(mix(YARD,PARADE,t)-1.6,h,(apart(STAIR,x,z,false)-3)/9)
