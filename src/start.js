@@ -194,7 +194,9 @@ export function createStart(go){
     q('form button').textContent=t('Search','Suchen')
     q('dl').innerHTML=[
       ...archive?[[number(archive.count),t('events and journeys','Ereignisse und Reisen')],[archive.pages.map(p=>p.map(year)).reduce((a,b)=>[a[0],b[1]]).join(' – '),t('on one timeline','auf einer Zeitleiste')]]:[],
-      [battles.length,t('animated battles','animierte Schlachten')],[number(counted.registered),t('ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen')]
+      [battles.length,t('animated battles','animierte Schlachten')],[number(counted.registered),t('ships, vehicles and armies','Schiffe, Fahrzeuge und Armeen')],
+      [museums.length,t('museums','Museen')],[castles3d.length,t('castles and palaces in 3D','Burgen und Schlösser in 3D')],
+      [number(counted.plans),t('plans of cities and buildings','Pläne von Städten und Bauten')],[number(counted.relatives),t('people in family trees','Menschen in Stammbäumen')]
     ].map(([value,name])=>`<div><dt>${name}</dt><dd>${value}</dd></div>`).join('')
     const all=sections(),address=(id,to)=>to.startsWith('#')?to:links[id]+to
     const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
