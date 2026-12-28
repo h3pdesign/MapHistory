@@ -18,9 +18,22 @@ struct NapoleonPiece: Decodable, Sendable, Identifiable {
     let name,text,credit:[String]
     let about:[[String]]
     let links:[MuseumData.Link]
+    /// Of the museums of countries: what is uncertain, whether the picture stands without its background, and what is carved on it.
+    let unsure:[String]?
+    let cut:Bool?
+    let stone:Inscription?
     static let all:[NapoleonPiece]=CollectionFiles.read("museums/napoleon-pieces") ?? []
     /// The photographs of the museum of the World Wars, packed by scripts/tv-wars.mjs.
     static let wars:[NapoleonPiece]=CollectionFiles.read("museums/worldwars-pieces") ?? []
+    /// The exhibits of the museum of a country, packed by scripts/tv-countries.mjs.
+    @MainActor static func of(_ country:String)->[NapoleonPiece] {
+        if let kept=countries,kept.name==country {return kept.list}
+        let list:[NapoleonPiece]=CollectionFiles.read("museums/"+country+"-pieces") ?? []
+        countries=(country,list)
+        return list
+    }
+    /// The museum that was read last. The others would only take up memory.
+    @MainActor private static var countries:(name:String,list:[NapoleonPiece])?
 }
 
 /// Ways from a piece to other pages of the app.
@@ -44,15 +57,16 @@ struct MuseumLinks: View {
 struct NapoleonTV: View {
     @State private var id:String
     private let wars:Bool
+    private let country:String?
     @AppStorage("languageDE") private var de=Lang.preferred
-    init(id:String,wars:Bool=false) {_id=State(initialValue:id);self.wars=wars}
+    init(id:String,wars:Bool=false,country:String?=nil) {_id=State(initialValue:id);self.wars=wars;self.country=country}
     var body: some View {
-        let tr=Lang(de:de),all=wars ? NapoleonPiece.wars:NapoleonPiece.all
+        let tr=Lang(de:de),all=country.map(NapoleonPiece.of) ?? (wars ? NapoleonPiece.wars:NapoleonPiece.all)
         Group {
             if let at=all.firstIndex(where:{ $0.id==id }) {page(all[at],at,all,tr)}
             else {ContentUnavailableView(tr("Page not available","Seite nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
-            .onAppear {Music.shared.set(wars ? .init(area:"1",from:1914,to:1918):.init(area:"N",from:1800,to:1815))}
+            .onAppear {if country==nil {Music.shared.set(wars ? .init(area:"1",from:1914,to:1918):.init(area:"N",from:1800,to:1815))}}
     }
     private func page(_ p:NapoleonPiece,_ at:Int,_ all:[NapoleonPiece],_ tr:Lang)->some View {
         // The picture is as large as its wall lets it be; a portrait is never drawn much larger than its file.
@@ -60,7 +74,9 @@ struct NapoleonTV: View {
         return HStack(spacing:0) {
             ZStack {
                 RadialGradient(colors:[Color(hex:p.wall).mix(with:.white,by:0.2),Color(hex:p.wall).mix(with:.black,by:0.15)],center:.center,startRadius:0,endRadius:800)
-                if wars {
+                if p.cut==true {
+                    DrawingImage(file:p.picture,size:1800,ground:.clear).frame(width:high*p.ratio,height:high).shadow(color:.black.opacity(0.45),radius:18,y:14).id(p.id)
+                }else if wars || country != nil {
                     DrawingImage(file:p.picture,size:1800,ground:.clear).frame(width:high*p.ratio,height:high).padding(16).background(Color(hex:"#1d1c1a"),ignoresSafeAreaEdges:[]).shadow(color:.black.opacity(0.5),radius:18,y:14).id(p.id)
                 }else {GiltFrame {DrawingImage(file:p.picture,size:1800,ground:.clear).frame(width:high*p.ratio,height:high)}.id(p.id)}
             }.frame(width:1120).accessibilityElement().accessibilityLabel(tr(p.name))
@@ -76,6 +92,8 @@ struct NapoleonTV: View {
                         Text(tr(p.name)).font(.story(42)).fixedSize(horizontal:false,vertical:true).accessibilityAddTraits(.isHeader).accessibilityIdentifier("pieceName")
                         VStack(alignment:.leading,spacing:4) {ForEach(p.about.indices,id:\.self) {Text(tr(p.about[$0]))}}.font(.system(size:23)).foregroundStyle(Color.quiet)
                         Reading {Text(tr(p.text))}.padding(.horizontal,-16)
+                        if let country,p.stone != nil {NavigationLink(value:Destination.stone(country,p.id)) {Label(tr("Read the inscription","Die Inschrift lesen"),systemImage:"text.viewfinder")}.buttonStyle(.tv).accessibilityIdentifier("readStone")}
+                        if let unsure=p.unsure {Reading {Text(tr("What is uncertain: ","Was unsicher ist: ")).bold()+Text(tr(unsure))}.padding(.horizontal,-16)}
                         MuseumLinks(links:p.links,tr:tr)
                         Text(tr(p.credit)).font(.system(size:18)).foregroundStyle(Color.quiet)
                     }.padding(.horizontal,16).padding(.bottom,60).frame(maxWidth:.infinity,alignment:.leading)

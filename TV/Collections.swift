@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -105,7 +105,12 @@ enum Destination: Hashable {
         case "#writers": return value("writer").map { .writer($0) } ?? .museum("writers")
         case "#napoleon": return value("piece").map { .napoleon($0) } ?? .museum("napoleon")
         case "#slavetrade": return value("piece").map { .slaveTrade($0) } ?? .museum("slavetrade")
-        case "#battlefields": return .museum("battles")
+        case "#battlefields": return value("battle").map { .battle($0) } ?? .museum("battles")
+        case "#germany","#denmark","#antiquity","#egypt":
+            let id=String(parts[0].dropFirst())
+            return value("piece").map { .piece(id,$0) } ?? .museum(id,view:value("hall").map { "halls/"+$0 })
+        case "#sites": return value("site").map { .site($0) } ?? .museum("sites",view:value("hall").map { "halls/"+$0 })
+        case "#cities": return value("city").map { .cityTable($0) } ?? .museum("cities",view:value("hall").map { "halls/"+$0 })
         case "#rulers": return .museum("rulers")
         case "#aufklaerung":
             for kind in ["person","work","journey"] {if let id=value(kind) {return .enlightenment(kind+"/"+id)}}
@@ -165,6 +170,10 @@ enum Destination: Hashable {
         case .astronomer(let id): AstronomerTV(id:id)
         case .napoleon(let id): NapoleonTV(id:id)
         case .warPiece(let id): NapoleonTV(id:id,wars:true)
+        case .piece(let museum,let id): NapoleonTV(id:id,country:museum)
+        case .stone(let museum,let id): StoneTV(museum:museum,id:id)
+        case .site(let id): SiteTV(id:id)
+        case .cityTable(let id): CityTableTV(id:id)
         case .slaveTrade(let id): SlaveTradeTV(id:id)
         case .enlightenment(let open): EnlightenmentTV(open:open)
         case .writer(let id,let work): WriterTV(id:id,work:work)
@@ -176,7 +185,7 @@ enum Destination: Hashable {
         case .battles: BattlesTV()
         case .battle(let id,let phase): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle,phase:phase)}
         case .castle(let id,let part): CastleTV(id,part:part)
-        case .city(let id): NeedsPro(title:CityPlan.title(id)) {CityTV(id)}
+        case .city(let id,let year,let sight): NeedsPro(title:CityPlan.title(id)) {CityTV(id,year:year,sight:sight)}
         case .maps(let id): RegionalTV(start:id)
         case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
         case .questions: QuestionsTV()
@@ -283,6 +292,9 @@ struct Section: Identifiable {
                     Entry(title:["Museum of the Enlightenment","Museum der Aufklärung"],route:.museum("enlightenment")),Entry(title:["Schiller’s room","Schillers Zimmer"],route:.museum("enlightenment",view:"schiller")),
                     Entry(title:["Museum of the slave trade","Museum des Sklavenhandels"],route:.museum("slavetrade")),
                     Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
+                    Entry(title:["German history","Deutsche Geschichte"],route:.museum("germany")),Entry(title:["Danish history","Dänische Geschichte"],route:.museum("denmark")),Entry(title:["Greece and Rome","Griechenland und Rom"],route:.museum("antiquity")),
+                    Entry(title:["Reading inscriptions","Inschriften lesen"],route:.museum("antiquity",view:"extra")),Entry(title:["Egyptian museum","Ägyptisches Museum"],route:.museum("egypt")),Entry(title:["From mastaba to pyramid","Von der Mastaba zur Pyramide"],route:.museum("egypt",view:"extra")),
+                    Entry(title:["Archaeological sites","Archäologische Stätten"],route:.museum("sites")),Entry(title:["Cities on the table","Städte auf dem Tisch"],route:.museum("cities")),
                     Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
                     Entry(title:["Open laboratory","Offenes Labor"],route:.laboratory("open")),Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions")),
                     Entry(title:["Ships and vehicles","Schiffe und Fahrzeuge"],route:.ships(.init()))])
@@ -567,6 +579,10 @@ struct CollectionHome: View {
         if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry","mix"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
+        if parts.first=="piece",parts.count>2 {return [.piece(String(parts[1]),String(parts[2]))]}
+        if parts.first=="stone",parts.count>2 {return [.stone(String(parts[1]),String(parts[2]))]}
+        if parts.first=="site",parts.count>1 {return [.site(String(parts[1]))]}
+        if parts.first=="citytable",parts.count>1 {return [.cityTable(String(parts[1]))]}
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}
         if parts.first=="slavetrade",parts.count>1 {return [.slaveTrade(String(parts[1]))]}
         if parts.first=="enlightenment",parts.count>2 {return [.enlightenment(parts[1]+"/"+parts[2])]}

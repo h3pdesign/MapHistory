@@ -18,6 +18,7 @@ import {packMaps,packMotors} from './tv-maps.mjs'
 import {driveOf,driveText,fielded} from '../src/motors.js'
 import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
+import {packCountries} from './tv-countries.mjs'
 import {packModels} from './tv-models.mjs'
 import {packBiology} from './tv-biology.mjs'
 import {packMuseums} from './tv-museums.mjs'
@@ -29,6 +30,7 @@ import {calibreOf} from '../src/battleSound.js'
 import {packLineages} from './tv-lineages.mjs'
 import {packRaids} from './tv-raids.mjs'
 import {packWars} from './tv-wars.mjs'
+import {packCityTables,packSites} from './tv-sites.mjs'
 import {packHistorians} from './tv-historians.mjs'
 import {packCivilisations} from './tv-civilisations.mjs'
 import {packScience} from './tv-science.mjs'
@@ -414,7 +416,9 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
         best:best.filter(house=>house[0]===k).map(([,first,last,lon,lat,name,german])=>({first,last:last||undefined,at:[lon,lat],name:[name,german].map(n=>n.split(' · ').at(-1))}))}
     })})
 }
-await packMuseums({out,save,pair,families,run,sips,known})
+const busts=await packMuseums({out,save,pair,families,run,sips,known})
+await packCountries({out,save,known,busts,run,sips})
+await packSites({out,save,rows})
 await packStories({out,save,copy,known})
 await packSlaveTrade({out,save,known})
 await packEnlightenment({out,save,known,paint:async(svg,name,wide,high,size)=>{
@@ -726,7 +730,7 @@ const afloat=(await load('public/ships/details.json')).ships
 await packSea(out,atSea,null,await load('public/ships/models.json'),Object.fromEntries(Object.entries(afloat).filter(([,d])=>d.model?.own).map(([id,d])=>[id,d.model])))
 await packGuns(out,[...onLand])
 await packLandscapes(out,fields)
-await packCities(out)
+await packCityTables({out,save,told:await packCities(out)})
 await packCastles(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.
