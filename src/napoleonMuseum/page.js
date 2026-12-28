@@ -4,6 +4,8 @@ import {still} from '../battleMuseum/page.js'
 import {button,make,of,t} from '../biology/parts.js'
 import {landModels,landPicture} from '../land/register.js'
 import {maps,pieces} from './halls.js'
+import {marshals} from './marshals.js'
+import {board,summary} from './rating.js'
 import {marchPage,sheet} from './march.js'
 import pictures from './pictures.json'
 
@@ -26,6 +28,10 @@ const ofYear=year=>year==='19th century'?t(year,'19. Jahrhundert'):year.replace(
 export function piecePage(id,{visit,home,from}){
   const own=pieces.get(id),{hall,kind}=own,row=[...pieces.values()].filter(p=>p.hall===hall),at=row.findIndex(p=>p.id===id)
   const show=make('div','nmShow'),told=make('div','nmTold')
+  // A marshal has his battles and marks below the portrait, and their result in short beside it.
+  const line=()=>summary(id,()=>rated.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}))
+  let sum
+  const rated=marshals.has(id)&&board(id,visit,()=>{const next=line();sum.replaceWith(next);sum=next})
   let live,ended=false
   function link(ref){
     const [what,to]=ref.split(':')
@@ -63,9 +69,10 @@ export function piecePage(id,{visit,home,from}){
     if(kind==='person')told.append(make('p','nmWhat',own.years,make('br'),of(own.role)))
     else{const [high,wide]=own.size||[],de=t('','de');told.append(make('p','nmWhat',of(own.painter)+', '+ofYear(own.year),own.where&&[make('br'),of(own.where)],own.size&&[make('br'),t(`${size(high)} × ${size(wide)} m`,`${size(high,de)} × ${size(wide,de)} m`)]))}
     const from=Object.assign(make('a','',t('Wikimedia Commons','Wikimedia Commons'),createElement(ExternalLink)),{href:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_')),target:'_blank',rel:'noopener'})
+    if(rated)told.append(sum=line())
     told.append(make('p','',of(own.text)),make('div','nmLinks',...links),make('p','nmSource',t('Picture: ','Bild: '),author?author+', ':'',licence==='Public domain'?t('public domain','gemeinfrei'):licence,', ',from))
   }
-  const el=make('article','nmPiece nm-'+kind,show,told)
+  const piece=make('article','nmPiece nm-'+kind,show,told),el=rated?make('div','nmRated',piece,rated):piece
   el.style.setProperty('--wall',hall.wall)
   return {el,dispose(){ended=true;live?.dispose()}}
 }

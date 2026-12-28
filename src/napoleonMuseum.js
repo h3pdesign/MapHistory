@@ -8,6 +8,7 @@ import {exhibit,hall,hallPlan,museumNav} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
 import {event,halls,pieces} from './napoleonMuseum/halls.js'
 import {piecePage,shown} from './napoleonMuseum/page.js'
+import {rankingList} from './napoleonMuseum/rating.js'
 import './napoleonMuseum.css'
 
 // The Napoleon museum: paintings, portraits, objects in 3D and tables of the battles in halls from Corsica to St Helena, the wars of liberation among them, and a page for each piece. docs/napoleon-museum.md tells how.
@@ -58,6 +59,7 @@ export function createNapoleonMuseum(leave){
       }
       const el=hall({number:own.number,title:of(own.title),dates:own.dates,text:of(own.text),wall:own.wall,hanging:own.hang.map(id=>hung(id)),standing:own.stand.map(id=>hung(id))})
       if(own.battles.length)el.querySelector('.hallHead').after(course(own.battles))
+      if(own.id==='marshals')el.querySelector('.hallHead').after(rankingList(visit))
       return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,el}
     })
     door=make('section','nmDoor',make('div','',make('h2','',t('Napoleon and his time','Napoleon und seine Zeit')),
@@ -85,6 +87,7 @@ export function createNapoleonMuseum(leave){
       room.el.hidden=!some;n+=some
     }
     door.hidden=words.length>0
+    wall.querySelector('.nmRank').hidden=words.length>0
     if(!n)wall.prepend(make('p','nmNone',t('Nothing found. Try another word.','Nichts gefunden. Versuchen Sie ein anderes Wort.')))
     plan.draw()
     count.textContent=words.length?t(`${n} found`,`${n} gefunden`):''

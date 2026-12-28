@@ -150,11 +150,19 @@ else if(kind==18.){
   ink*=.7+.3*big+.3*bed+.26*(stone-.5)+.3*(fine-.5)*near_;ink*=1.-.4*cleft;ink=mix(ink,ink*vec3(1.08,1.,.88),smoothstep(.52,.7,mid)*.5);
   bend+=(vec3(bed,stone,grain(vAt*1.7+9.,face))-.5)*.8+(vec3(fine,grain(vAt*6.+3.,face),grain(vAt*5.+17.,face))-.5)*.5*near_;
 }
-else if(kind==21.){
+else if(kind==28.){
+  // Turf and heaped earth, as rough as the land around.
+  float tuft=cloud(vAt.xz*3.1),patch_=cloud(vAt.xz*.33+vAt.y*.2);ink*=.56+.5*tuft+.32*patch_;ink=mix(ink,ink*vec3(1.12,.98,.8),smoothstep(.45,.7,patch_)*.6);bend+=(vec3(soft(vAt.xz*2.3),.5,soft(vAt.zx*2.1+4.))-.5)*.4*near;
+}else if(kind==21.){
   // Reed: stalks down the slope, layer above layer, weathered grey and with moss.
   float near_=1.-smoothstep(.03,.14,wide),stalk=soft(vec2(vWall.x*34.,vWall.y*2.3)),tuft=cloud(vec2(vWall.x*5.,vWall.y*1.1)),layer=fract(vWall.y/.46+(tuft-.5)*1.3);
   ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.07*(1.-smoothstep(.1,.4,wide));
   ink=mix(ink,ink*vec3(.82,.98,.6),smoothstep(.5,.72,mid)*.4);bend+=along*(stalk-.5)*.5*near_;bend.y-=(1.-smoothstep(0.,.3,layer))*.06*near_;
+}
+else if(kind==27.){
+  // Smooth casing: large blocks set so closely that a joint is only a hair. u and v count blocks and courses.
+  float row=floor(vWall.y),x=vWall.x*(.8+.4*hash(vec2(row,3.)))+hash(vec2(row,24.))*7.;vec2 cell=vec2(fract(x),fract(vWall.y)),edge=min(cell,1.-cell);float fine=1.-smoothstep(.06,.4,wide),line=1.-smoothstep(.008,.02+wide*1.3,min(edge.x*1.6,edge.y));
+  ink*=.9+.1*big+.07*(mid-.5);ink*=1.+(hash(vec2(floor(x)+row*17.,row))-.5)*.09*fine;ink*=1.-line*.26*fine;
 }
 else if(kind==23.){
   // Wattle: rods that run before one stake and behind the next.
@@ -224,7 +232,7 @@ else if(kind==16.){
 }
 `
 /**
- * Egyptian relief and script, kind 22, for a castle with `signs`, the drawing of egyptArt.js. u and v say what stands there, see egyptian() in
+ * Egyptian relief and script, kind 26, for a castle with `signs`, the drawing of egyptArt.js. u and v say what stands there, see egyptian() in
  * egypt.js: 64 u is painted 1, lines instead of columns 2, wide figure 4; 16 v is the cell of a figure, or 0 for script, where each unit is one square.
  */
 export const carving=`
@@ -314,10 +322,10 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
   // Where the castle shares its land with others, the land of all of them takes the place of its own, see regionView.js.
   let region=null
   const ground=(x,z,year)=>region?region.ground(x,z):near_(x,z,year)
-  // Trees set by chance make room for the woods of the pictures and for the trees at the other castles.
-  const close=(x,z)=>Math.max(Math.abs(x),Math.abs(z))<246,trees=[...alps&&!beyond.own?grown.filter(t=>close(t.x,t.z)):grown,
+  // Trees set by chance make room for the woods of the pictures and for the trees at the other castles. jungle: leafy woods up to where `clear` ends.
+  const close=castle.jungle?castle.clear:(x,z)=>Math.max(Math.abs(x),Math.abs(z))<246,trees=[...alps&&!beyond.own?grown.filter(t=>close(t.x,t.z)):grown,
     ...others.flatMap(o=>o.trees.filter(t=>close(t.x,t.z)).map(t=>({...t,x:t.x+o.x,y:t.y+o.y,z:t.z+o.z}))),
-    ...alps&&!beyond.own?wild(alps,ground,(x,z)=>close(x,z)||castle.clear?.(x,z)||others.some(o=>close(x-o.x,z-o.z)),small?16:11):[]]
+    ...alps&&!beyond.own?wild(alps,ground,(x,z)=>close(x,z)||castle.clear?.(x,z)||others.some(o=>close(x-o.x,z-o.z)),small?16:11,castle.jungle):[]]
   const renderer=new T.WebGLRenderer({antialias:true,stencil:true,powerPreference:'high-performance'}),canvas=renderer.domElement
   renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.shadowMap.autoUpdate=false
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=castle.bright||.98
@@ -355,7 +363,7 @@ export function castleStage(host,castle,buffer,{small=false,onPick,onMove,beyond
   const setSun=own=>{if((own||null)!==given)setTime(time,own||null)}
   let dirty=true
   setTime('day');sun.target.position.set(c[0],0,c[1]);sun.castShadow=true
-  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:1500});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12;sun.shadow.radius=small?1.4:2.2
+  Object.assign(sun.shadow.camera,{left:-c[2],right:c[2],top:c[2],bottom:-c[2],near:300,far:Math.max(1500,c[2]*5)});sun.shadow.mapSize.set(small?2048:4096,small?2048:4096);sun.shadow.bias=-.0002;sun.shadow.normalBias=.12;sun.shadow.radius=small?1.4:2.2
   scene.add(sun,sun.target,around_)
   const dome=new T.Mesh(own(new T.SphereGeometry(24000,24,16)),own(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:light,vertexShader:'varying vec3 v;void main(){v=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec3 v;uniform vec3 uHigh,uLow,uGlow,uSun,uCloud,uCloudShade;uniform float uStars;${noise}${airs}${heavens}
 void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uCloud,uCloudShade,uStars),1.);
@@ -367,7 +375,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
   const clip=new T.Plane(new T.Vector3(-1,0,0),0),clips=[clip],group=new T.Group();scene.add(group)
   const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:castle.signs?masonry+carved:masonry,after:leafy+glowing}
   parts.head+='attribute vec2 wall;'
-  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'}))
+  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'+(castle.underground===undefined?'':'glowed+=ink*vec3(.32,.28,.22);')}))
   // An Egyptian place brings a drawing with its hieroglyphs and reliefs.
   if(castle.signs){
     const t=own(new T.CanvasTexture(castle.signs(small?1024:2048)));Object.assign(t,{colorSpace:T.SRGBColorSpace,premultiplyAlpha:true,anisotropy:small?4:8});uniforms.uSigns={value:t}
@@ -580,12 +588,14 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
   /** Named parts of the present year with the place of their label. */
   function names(){
     const all=new Map(),v=new T.Vector3()
-    for(const m of meshes)if(m.visible&&m.userData.part==='solid'){
+    // Where rooms have names of their own, a cut shows these instead.
+    const part=section&&castle.rooms?'room':'solid'
+    for(const m of meshes)if(m.visible&&m.userData.part===part){
       const p=m.geometry.attributes.position
       for(const [a,b,item] of m.userData.marks){const box=all.get(item.name[0])||{item,box:new T.Box3()};for(let i=a*3;i<b*3;i+=3)box.box.expandByPoint(v.fromBufferAttribute(p,i));all.set(item.name[0],box)}
     }
     for(const m of distant.children)if(m.visible){const {item}=m.userData,box=all.get(item.name[0])||{item,box:new T.Box3()};m.geometry.computeBoundingBox();box.box.union(m.geometry.boundingBox);all.set(item.name[0],box)}
-    return [...region?.names||[],...[...all.values()].map(({item,box})=>({item,at:[(box.min.x+box.max.x)/2,box.max.y+1.5,(box.min.z+box.max.z)/2]}))]
+    return [...region?.names||[],...[...all.values()].filter(({box})=>part==='solid'||Math.abs(clip.distanceToPoint(box.getCenter(v)))<12).map(({item,box})=>({item,at:[(box.min.x+box.max.x)/2,box.max.y+1.5,(box.min.z+box.max.z)/2]}))]
   }
   let down=null
   canvas.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY,performance.now()]:null})
@@ -612,8 +622,9 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     paint()
   }
   function paint(){
-    const t=controls.target,[west,north,east,south]=region?.frame||castle.roam||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
-    const low=Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
+    const t=controls.target,[west,north,east,south]=region?.frame||castle.pan||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
+    // Halls inside a hill, `underground` in the castle: where the cut took the hill away the eye may stand in it, down to that level.
+    const open=castle.underground!==undefined&&section&&clip.distanceToPoint(camera.position)<0,low=open?castle.underground:Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
     const far=camera.position.distanceTo(t);camera.near=Math.max(.3,Math.min(8,far*.03));camera.updateProjectionMatrix();camera.lookAt(t)
     if(region)region.update(camera,canvas.height,flight)
     // From behind the cut there is nothing to fill.

@@ -3,11 +3,15 @@ import Foundation
 import JavaScriptCore
 import simd
 
+extension Lang {
+    /// A stage that lasts a day or a month has words of its own, all others show their year.
+    func when(_ s:CastlePlan.Stage)->String {s.when.map { self($0) } ?? String(s.year)}
+}
 /// The words and views of a castle, packed by scripts/tv-castles.mjs.
 struct CastlePlan: Decodable, Sendable, Identifiable {
     /// The camera stands at a bearing and a height in degrees from a place, and looks at it.
     struct View:Decodable,Sendable {let at:[Double];let from,up,far:Double}
-    struct Stage:Decodable,Sendable {let year:Int;let name,text:[String]}
+    struct Stage:Decodable,Sendable {let year:Int;let name,text:[String];let when:[String]?}
     struct Sight:Decodable,Sendable {let name:[String];let at:[Double];let from,up,far:Double;let year:Int?;let sun:[Double]?}
     struct Cut:Decodable,Sendable {let name:[String];let way:[Double];let place:Double;let look:View}
     /// A part that the museum of castles explains, and the sight or cut that shows it.
@@ -33,6 +37,8 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     let air:[String]
     let sun:[Double]
     let shade,field:[Double]?
+    /// How far one may move: west, north, east, south.
+    let pan:[Double]?
     let soil:Soil
     let sea:Sea?
     let cutStone,cutEarth:[String]?

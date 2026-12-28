@@ -1,8 +1,8 @@
 import {box,column,cornice,drum,gable,hip,back,put,side,skirt,CASEMENT,SHINGLES} from './cityModel.js'
 
-// Parts of palaces and town houses in stone for the great buildings of a city, see src/kasselModels.js and src/weimarModels.js. A frame f has
+// Parts of palaces and town houses in stone for the great buildings of a city, see src/kasselModels.js, src/frankfurtModels.js and src/weimarModels.js. A frame f has
 // its middle in x and z; a runs along the front to the right of someone who stands before it, b towards them.
-const RED=[.62,.44,.36],PALE=[.86,.82,.72]
+export const RED=[.62,.44,.36],PALE=[.86,.82,.72],CREAM=[.88,.82,.66],GREY=[.66,.63,.57]
 /** The middle of a building with its front ahead at b, a runs along the front to the right. */
 export const look=o=>{const a=o.turn*Math.PI/180;return {x:o.centre[0],z:o.centre[1],ux:-Math.cos(a),uz:-Math.sin(a)}}
 export const move=(f,a,b)=>{const [x,,z]=put(f,a,b,0);return {...f,x,z}}

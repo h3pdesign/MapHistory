@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel munich flensburg weimar jena
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel munich flensburg frankfurt vienna prague weimar jena
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js, src/munich3d.js, src/flensburg3d.js, src/weimar3d.js and src/jena3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js, src/munich3d.js, src/flensburg3d.js, src/frankfurt3d.js, src/vienna3d.js, src/prague3d.js, src/weimar3d.js and src/jena3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -30,6 +30,23 @@ Kassel climbs from the Fulda to the Hercules, 400 metres higher and 8 kilometres
 Hesse without houses and trees (DGM1, https://gds.hessen.de, free to use), read by scripts/castle_survey.py; the country around it
 Copernicus GLO-30, brought to the height of the other at the edge. The river: kassel-wide_water.parquet, the box 9.02,51.10,9.89,51.52.
 
+Munich is built like Kassel: the terrain model of the survey of Bavaria (DGM1, https://geodaten.bayern.de, CC BY 4.0) and Copernicus GLO-30
+further out. The Isar falls by 14 metres within the plan; the ground is tilted by that slope, 2.8 metres on a kilometre, so that the water
+can lie level (munich-wide_water.parquet, the box 11.40,48.02,11.76,48.26).
+
+Flensburg lies between two hills at the head of its fjord. Its ground is Copernicus GLO-30 without the houses, as in Lisbon, and
+flensburg-wide_water.parquet (the box 8.90,54.40,10.00,55.15) the fjord. The view lowers the ground where the harbour once reached further.
+
+Frankfurt lies on a low rise in a bend of the Main. Its ground is made as that of Kassel (frankfurt-wide_water.parquet: the box
+8.45,49.98,8.92,50.24).
+
+Vienna lies between the Danube and the hills of the Wienerwald. Its ground is the laser scan that scripts/viennamap.py keeps in SOURCES
+(BEV, CC BY 4.0), so run that first; the country is Copernicus GLO-30. The rivers: vienna-wide_water.parquet, the box 16.12,48.08,16.60,48.33.
+
+Prague lies on both banks of the Vltava between hills up to 200 metres high. Its ground is the terrain model of the Czech survey (DMR 5G,
+https://ags.cuzk.gov.cz, CC BY 4.0), read by scripts/prague_survey.py into the folder SOURCES; the country around it as for Kassel. The river:
+prague-wide_water.parquet, the box 14.0,49.85,14.85,50.3. Its weirs are left out: it has the level below Charles Bridge everywhere.
+
 Jena lies in the narrow valley of the Saale between hills 200 metres higher. Its ground is SOURCES/jena-ground.tif, which
 scripts/relief_ground.py makes from the relief and the height lines of the survey of Thuringia; the country and the river are made as for
 Kassel, from jena-wide_water.parquet, the box 11.15,50.70,12.03,51.15.
@@ -38,13 +55,6 @@ Weimar lies in the valley of the Ilm, 150 metres below the hills around it. The 
 2026, but its map service (GDI-Th, CC BY 4.0) shows the bare ground as light and shade (layer DGM2) and its topographic map prints
 heights and height lines: the ground is the surface that fits all three, see map_heights() and light_and_shade(). Copernicus GLO-30 leads
 the first round, and gives the country around. The Ilm (weimar_water.parquet, the extract of its plan) is cut into it, as it falls 20 metres on its way.
-
-Munich is built like Kassel: the terrain model of the survey of Bavaria (DGM1, https://geodaten.bayern.de, CC BY 4.0) and Copernicus GLO-30
-further out. The Isar falls by 14 metres within the plan; the ground is tilted by that slope, 2.8 metres on a kilometre, so that the water
-can lie level (munich-wide_water.parquet, the box 11.40,48.02,11.76,48.26).
-
-Flensburg lies between two hills at the head of its fjord. Its ground is Copernicus GLO-30 without the houses, as in Lisbon, and
-flensburg-wide_water.parquet (the box 8.90,54.40,10.00,55.15) the fjord. The view lowers the ground where the harbour once reached further.
 """
 import json
 import math
@@ -597,6 +607,120 @@ def flensburg():
         print(name, round(float(heights[round((F_NORTH - y) / (F_NORTH - F_SOUTH) * (F_NY - 1)), round((x - F_WEST) / (F_EAST - F_WEST) * (F_NX - 1))]), 1))
 
 
+def frankfurt():
+    surveyed('frankfurt', (8.656, 50.0985, 8.708, 50.1285), (394, 355), (24, 130), 91.0, 'he', (50, 8),
+            [('Römerberg', 8.6820, 50.1104), ('Cathedral', 8.6853, 50.1107), ('Zeil', 8.6830, 50.1144), ('Station', 8.6650, 50.1070), ('Deutschordenshaus', 8.6885, 50.1064)])
+
+
+# Vienna. The box and the grids are those of `ground` in src/vienna3d.js. The canal has its level in the middle of the city.
+V_WEST, V_SOUTH, V_EAST, V_NORTH = 16.300, 48.1745, 16.4075, 48.2285
+V_NX, V_NY = 398, 300
+V_CELLS, V_REACH, V_RIVER = 72, 110, 156.5
+
+
+def vienna():
+    import pyarrow.parquet as pq
+    metre = 111195
+    wide = metre * math.cos(math.radians((V_SOUTH + V_NORTH) / 2))
+    scan = np.load(Path(os.environ['SOURCES']) / 'vienna_dtm.npy')
+    # Means of 8 metres. Cuttings of railways and of the river Wien, vaulted or dug deep about 1899, are filled in: the usual height nearby counts.
+    rows, columns = scan.shape[0] // 8, scan.shape[1] // 8
+    rough = scan[:rows * 8, :columns * 8].reshape(rows, 8, columns, 8).mean((1, 3))
+    calm = ndimage.gaussian_filter(ndimage.median_filter(rough, 15), 2)
+    lon, lat = np.meshgrid(np.linspace(V_WEST, V_EAST, V_NX), np.linspace(V_NORTH, V_SOUTH, V_NY))
+    heights = ndimage.map_coordinates(calm, [(V_NORTH - lat) * metre / 8 - .5, (lon - V_WEST) * wide / 8 - .5], order=1, mode='nearest')
+
+    n = V_CELLS + 2 * V_REACH + 1
+    dx, dy = (V_EAST - V_WEST) / V_CELLS, (V_NORTH - V_SOUTH) / V_CELLS
+    west, east, south, north = V_WEST - V_REACH * dx, V_EAST + V_REACH * dx, V_SOUTH - V_REACH * dy, V_NORTH + V_REACH * dy
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'vienna-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] in ('river', 'lake', 'canal')]
+    water = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(water, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.buffer(-9).buffer(9).intersection(flat).simplify(4)) if p.geom_type == 'Polygon' and p.area > 40000])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 8, V_RIVER, np.maximum(heights, V_RIVER + 2 + np.minimum(far, 60) * .05))
+
+    with rasterio.open('/vsicurl/' + TILE.format(48, 16)) as data:
+        window = from_bounds(west - .01, south - .01, east + .01, north + .01, data.transform).round_offsets().round_lengths()
+        surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+    disc = np.hypot(*np.mgrid[-5:6, -5:6]) <= 5.5
+    low = ndimage.gaussian_filter(ndimage.percentile_filter(surface, 15, footprint=disc), 3)
+    lon, lat = np.meshgrid(np.linspace(west, east, n), np.linspace(north, south, n))
+    country = ndimage.map_coordinates(low, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    country = np.where(away < dx * wide * 1.2, V_RIVER, np.maximum(country, V_RIVER + 1.6))
+    (root / 'public/plans/vienna.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (V_WEST + V_EAST) / 2 * wide, (V_SOUTH + V_NORTH) / 2 * metre
+    # The far water reaches a little into the fine ground, so no gap shows between the two.
+    hole = shapely.box(V_WEST * wide, V_SOUTH * metre, V_EAST * wide, V_NORTH * metre).buffer(-20, join_style='mitre')
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon' and p.area > 20000]
+    (root / 'public/plans/vienna-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Vienna', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, u, v in [('St Stephen’s', 16.3732, 48.2085), ('Hofburg', 16.3659, 48.2063), ('Schönbrunn', 16.3123, 48.1850), ('Gloriette', 16.3087, 48.1783), ('Belvedere', 16.3808, 48.1915), ('Prater', 16.3959, 48.2167)]:
+        print(name, round(float(heights[round((V_NORTH - v) / (V_NORTH - V_SOUTH) * (V_NY - 1)), round((u - V_WEST) / (V_EAST - V_WEST) * (V_NX - 1))]), 1))
+
+
+# Prague. The box and the grids are those of `ground` in src/prague3d.js.
+G_WEST, G_SOUTH, G_EAST, G_NORTH = 14.383, 50.0605, 14.4545, 50.0985
+G_NX, G_NY = 426, 353
+G_CELLS, G_REACH, G_RIVER = 72, 110, 185.2
+
+
+def prague():
+    import pyarrow.parquet as pq
+    from prague_survey import model, on
+    metre = 111195
+    wide = metre * math.cos(math.radians((G_SOUTH + G_NORTH) / 2))
+    n = G_CELLS + 2 * G_REACH + 1
+    dx, dy = (G_EAST - G_WEST) / G_CELLS, (G_NORTH - G_SOUTH) / G_CELLS
+    west, east, south, north = G_WEST - G_REACH * dx, G_EAST + G_REACH * dx, G_SOUTH - G_REACH * dy, G_NORTH + G_REACH * dy
+    with rasterio.open('/vsicurl/' + TILE.format(50, 14)) as data:
+        window = from_bounds(west - .01, south - .01, east + .01, north + .01, data.transform).round_offsets().round_lengths()
+        surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+    disc = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4.5
+    low = ndimage.percentile_filter(surface, 15, footprint=disc)
+    rough = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 2)
+
+    def sample(nx, ny, box):
+        lon, lat = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+        return lon, lat, ndimage.map_coordinates(rough, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+
+    # The fine ground: means of 8 metres of the terrain model.
+    lon, lat, guess = sample(G_NX, G_NY, (G_WEST, G_SOUTH, G_EAST, G_NORTH))
+    fine = model(os.environ['SOURCES'], 'dmr5g', 500)
+    fine = fine.reshape(fine.shape[0] // 4, 4, -1, 4).mean((1, 3))
+    heights = on(ndimage.gaussian_filter(fine, .7), 125, lon, lat)
+
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'prague-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] == 'river']
+    river = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(river, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.simplify(3)) if p.geom_type == 'Polygon' and p.area > 20000])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 9, G_RIVER, np.maximum(heights, G_RIVER + 1.6 + np.minimum(far, 100) * .02))
+
+    # The country takes the height of the fine ground at its edge, as far as some kilometres away.
+    lon, lat, country = sample(n, n, (west, south, east, north))
+    a, b = np.clip((lon - G_WEST) / (G_EAST - G_WEST), 0, 1), np.clip((G_NORTH - lat) / (G_NORTH - G_SOUTH), 0, 1)
+    gap = ndimage.gaussian_filter(heights - guess, 6)
+    off = ndimage.map_coordinates(gap, [b * (G_NY - 1), a * (G_NX - 1)], order=1)
+    beside = np.hypot(np.maximum(0, np.maximum(G_WEST - lon, lon - G_EAST)) * wide, np.maximum(0, np.maximum(G_SOUTH - lat, lat - G_NORTH)) * metre)
+    country = country + off * np.exp(-beside / 1500)
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    country = np.where(away < dx * wide, G_RIVER - 2, np.maximum(country, G_RIVER + 1))
+    (root / 'public/plans/prague.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (G_WEST + G_EAST) / 2 * wide, (G_SOUTH + G_NORTH) / 2 * metre
+    hole = shapely.box(G_WEST * wide, G_SOUTH * metre, G_EAST * wide, G_NORTH * metre)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.simplify(8).difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/prague-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Prague', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, u, v in [('Castle', 14.4005, 50.0905), ('Old Town Square', 14.4212, 50.0873), ('Kampa', 14.4080, 50.0850), ('Petřín', 14.3951, 50.0835), ('Vyšehrad', 14.4178, 50.0645)]:
+        print(name, round(float(heights[round((G_NORTH - v) / (G_NORTH - G_SOUTH) * (G_NY - 1)), round((u - G_WEST) / (G_EAST - G_WEST) * (G_NX - 1))]), 1))
+
+
 J_WEST, J_SOUTH, J_EAST, J_NORTH = 11.545, 50.905, 11.630, 50.955
 J_NX, J_NY = 426, 397
 J_CELLS, J_REACH, J_RIVER = 48, 130, 139.6
@@ -818,4 +942,4 @@ def weimar():
 
 
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'munich': munich, 'flensburg': flensburg, 'weimar': weimar, 'jena': jena}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'munich': munich, 'flensburg': flensburg, 'frankfurt': frankfurt, 'vienna': vienna, 'prague': prague, 'weimar': weimar, 'jena': jena}[city]()

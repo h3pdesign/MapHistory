@@ -1,12 +1,11 @@
-import {box,column,cornice,dome,drum,extrude,gable,hip,limb,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,COLUMNS,FRENCH,GOTHIC,LATTICE,SHINGLES,WINDOWS} from './cityModel.js'
+import {box,column,cornice,dome,drum,gable,hip,limb,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,COLUMNS,FRENCH,LATTICE,SHINGLES,WINDOWS} from './cityModel.js'
 import {saxon} from './saxonModels.js'
-import {at,body,chimneys,four,lathe,look,lucarnes,move,pane,pane2,portico,scrolled,steep} from './palaceParts.js'
+import {at,body,chimneys,four,lathe,look,lucarnes,move,pane,pane2,portico,scrolled,steep,RED,PALE,CREAM,GREY} from './palaceParts.js'
 import {bergpark} from './kasselPark.js'
 
 // The great buildings of Kassel between 1770 and 1943, for src/kassel3d.js. The kinds of src/saxonModels.js serve for churches and plain houses.
 // `turn` is the direction in which the front looks, clockwise from north, `at` the middle of the building. Fronts follow the views on the
 // border of Koppen's plan of about 1840, lengths the plan of 1925; both lie in the university library of Kassel (ORKA). o.year chooses a state.
-const RED=[.62,.44,.36],PALE=[.86,.82,.72],CREAM=[.88,.82,.66],GREY=[.66,.63,.57]
 /** The Drahtbrücke of 1870, a foot bridge that hung on wires between two gates of stone. Returns the height of the deck, as bridge() does. */
 export function wires(m,line,river,ground){
   const a=line[0],b=line.at(-1),l=Math.hypot(b[0]-a[0],b[1]-a[1]),f={x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,ux:(b[0]-a[0])/l,uz:(b[1]-a[1])/l},y=Math.max(river+5.4,(ground(...a)+ground(...b))/2+.6),t=l/2-9,top=y+10

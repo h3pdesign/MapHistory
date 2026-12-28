@@ -1,6 +1,7 @@
 import {box,chariot,column,cornice,dome,drum,extrude,gable,hip,pediment,put,side,skirt,statue,back,ARCADE,ASHLAR,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
 import {at,balustrade,cross,facing,four,house,lathe,move,onion,pane,rim,simple,storey} from './saxonModels.js'
-import {berlinShapes,block,both,figures,flat,looking,portico,ribs,steps,GRANITE} from './berlinModels.js'
+import {berlinShapes,GRANITE} from './berlinModels.js'
+import {block,both,figures,flat,looking,portico,ribs,steps} from './cityBlocks.js'
 
 // The great buildings of Munich between 1700 and 1942, for src/munich3d.js. Measures are metres from the middle `at` of a building,
 // along the direction `turn` (clockwise from north) and to its right. Outlines and heights come from the survey of Bavaria (LoD2),
