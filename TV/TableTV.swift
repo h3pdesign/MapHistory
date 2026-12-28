@@ -4,7 +4,9 @@ import SwiftUI
 struct TableStart: Hashable {
     var kind="lab"
     let id:String
-    init(kind:String="lab",id:String) {self.kind=kind;self.id=id}
+    /// The part of the body to begin with.
+    var part:String?
+    init(kind:String="lab",id:String,part:String?=nil) {self.kind=kind;self.id=id;self.part=part}
     init?(link:String) {
         guard link.hasPrefix("#science?lab="),case let id=String(link.dropFirst(13).prefix(while:{ $0 != "&" })),
               ScienceData.shared?.tables.contains(where:{ $0.kind=="lab" && $0.id==id })==true else {return nil}
@@ -97,15 +99,19 @@ struct TableShot: @unchecked Sendable {
     // The website draws on about this many points. A television is seen from farther away, so they are few and dense.
     private static let wide=660.0,high=412.0
 
-    init(_ table:ScienceData.Table) {
-        self.table=table
+    private let part:String?
+
+    init(_ table:ScienceData.Table,part:String?=nil) {
+        self.table=table;self.part=part
         stand=["invention","object","element","animal","body","life"].contains(table.kind) ? ShipStand.invention():nil
         shape=table.staged ? 320.0/480:Self.high/Self.wide
     }
     func open(_ tr:Lang) {
         let wide=table.staged ? 480:Self.wide
         open=true;lost=false;state=TableState();hand=nil;Self.laid=self
-        send(["kind":table.kind,"id":table.id,"title":tr(table.name),"sub":table.when.map { tr($0) } ?? "","german":tr.de,"wide":wide,"high":Self.high,"dense":TablePage.wide/wide]) {DrawnMap.shared.table($0)}
+        var order:[String:Any]=["kind":table.kind,"id":table.id,"title":tr(table.name),"sub":table.when.map { tr($0) } ?? "","german":tr.de,"wide":wide,"high":Self.high,"dense":TablePage.wide/wide]
+        order["preset"]=part
+        send(order) {DrawnMap.shared.table($0)}
     }
     func close() {
         guard open else {return}
@@ -197,12 +203,12 @@ struct TableTV: View {
             if start.kind=="mix",let data=ScienceData.shared,let table=MixShelf.table(start.id,tr) {TablePage(table:table,data:data,place:(0,1),tr:tr) {_ in}}
             else if let data=ScienceData.shared,let i=list.firstIndex(where:{ $0.kind==start.kind && $0.id==start.id }) {
                 let table=list[i],near=list.filter { $0.halls[0]==table.halls[0] },at=near.firstIndex { $0.kind==table.kind && $0.id==table.id } ?? 0
-                TablePage(table:table,data:data,place:(at,near.count),tr:tr) { way in
+                TablePage(table:table,data:data,place:(at,near.count),tr:tr,part:start.part) { way in
                     guard near.indices.contains(at+way) else {return}
                     start=TableStart(kind:near[at+way].kind,id:near[at+way].id)
                 }.id(table.kind+table.id)
             }else {ContentUnavailableView(tr("This experiment is not available","Dieses Experiment ist nicht verfügbar"),systemImage:"exclamationmark.triangle")}
-        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
     }
 }
 
@@ -218,9 +224,9 @@ struct TablePage: View {
     /// The control that takes the focus again.
     @State private var last:Int?
     @State private var writing:(key:Int,text:String)?
-    init(table:ScienceData.Table,data:ScienceData,place:(Int,Int),tr:Lang,step:@escaping (Int)->Void) {
+    init(table:ScienceData.Table,data:ScienceData,place:(Int,Int),tr:Lang,part:String?=nil,step:@escaping (Int)->Void) {
         self.table=table;self.data=data;self.place=(place.0,place.1);self.tr=tr;self.step=step
-        _model=State(initialValue:TableModel(table))
+        _model=State(initialValue:TableModel(table,part:part))
     }
     private var steering:Bool {model.hand != nil}
     private var above:Bool {["body","life","element"].contains(table.kind)}

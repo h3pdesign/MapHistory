@@ -97,7 +97,7 @@ struct AviationTV: View {
             wall.opacity(open==nil ? 1:0).accessibilityHidden(open != nil)
             if let open {page(open)}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:open != nil && !full ? { back() }:nil)
         .onAppear {
             Music.shared.set(.init(area:AviationData.area,from:1900,to:1939))
@@ -225,7 +225,7 @@ struct AviationTV: View {
             // From every button above, the way down leads into the text.
             .focusSection()
         }
-        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:50).background(.white)
+        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:50).background(Color.surface)
         .onFrame(full:full,turns:true) { dt,input in
             if input.toggleFull,case .craft=page {full.toggle()}
             stand?.tick(dt,input)

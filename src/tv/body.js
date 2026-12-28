@@ -12,7 +12,8 @@ const native=globalThis.native,of=pair=>say(...pair),other={female:'male',male:'
 const back=new Set(['trapezius','latissimus','erector','gluteus','hamstrings','calf','achilles','deepcalf','shoulderdeep','hipdeep','triceps','scapula','occipital','sacrum','kidneys','cuff'])
 let live=null
 
-export function openBody(id,title,sub){
+/** first: the part to begin with, such as 'heart'. */
+export function openBody(id,title,sub,first){
   return bench=>{
     const table=JSON.parse(native.read('biology/body.json')),rows=[],bodies={woman:new Map,man:new Map}
     // Each body has rows of its own. Only those of the body that is shown are drawn.
@@ -72,7 +73,13 @@ export function openBody(id,title,sub){
     })
     const away=bench.button(say('Back to the body','Zurück zum Körper'),()=>pick(live.chosen))
     const lists=layers.map(layer=>bench.choice(of(layer.name),parts.filter(p=>p.layer===layer.id&&(bodies.man.has(p.id)||bodies.woman.has(p.id))).map(p=>[p.id,of(p.name)]),'',pick))
-    dress(true);tell()
+    if(first&&!found.has(first)){
+      const own=forms.find(f=>bodies[f.id].has(first))
+      if(own){form=own.id;found=bodies[form];if(on.delete(other[own.layer]))on.add(own.layer);shapes.set(form)}
+    }
+    const deep=found.get(first)?.layer
+    if(deep&&!on.has(deep)){on.add(deep);on.delete(other[deep])}
+    dress(true);deep?pick(first):tell()
   }
 }
 /** Lets the heart beat and the lungs breathe. Gives {facts,aim} with what is new, true if only something moved, or false. */

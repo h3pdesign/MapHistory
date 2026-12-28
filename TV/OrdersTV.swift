@@ -124,7 +124,7 @@ struct OrdersTV: View {
                 if let k=book.open {OrderPage(k:k,book:book,tr:tr)}
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:book?.open != nil ? { book?.back() }:nil)
         .onAppear {Music.shared.set(.init(area:OrdersData.area,from:1050,to:1350))}
         .onChange(of:book?.open) { _,now in
@@ -444,7 +444,7 @@ private struct OrderPage: View {
                 }.frame(width:480)
                 ScrollView {VStack(alignment:.leading,spacing:16) {text}.padding(14).frame(maxWidth:.infinity,alignment:.leading)}.focusSection().id(k)
             }
-        }.padding(.horizontal,90).padding(.vertical,50).background(.white)
+        }.padding(.horizontal,90).padding(.vertical,50).background(Color.surface)
         .defaultFocus($map,true)
         .onAppear {map=true}
     }

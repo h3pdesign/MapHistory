@@ -61,7 +61,7 @@ struct ArmiesTV: View {
             if let data {page(data)}
             else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
-        .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onChange(of:war ?? start.war,initial:true) { _,now in
             guard let w=data?.wars.first(where:{ $0.id==now }) else {return}
             let years=w.years.split(separator:"–").compactMap { Int($0) }

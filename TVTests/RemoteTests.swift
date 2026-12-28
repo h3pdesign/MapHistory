@@ -1714,6 +1714,69 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// A single palace stands among its neighbours, and its story leads to the ground plan on the map.
+    func testCastlePlan() {
+        let app=launch("castles/sanssouci",["-names","YES"])
+        let story=app.buttons["Story"]
+        XCTAssertTrue(story.waitForExistence(timeout:60))
+        sleep(14)
+        snapshot("Sanssouci with its neighbours")
+        focus(story,.right,in:app)
+        remote.press(.select)
+        let plan=app.buttons["groundPlan"]
+        for _ in 0..<14 where !(plan.exists && plan.hasFocus) {remote.press(.down)}
+        XCTAssertTrue(plan.hasFocus)
+        snapshot("The country around Sanssouci")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Events"].waitForExistence(timeout:60))
+        sleep(12)
+        snapshot("The ground plan on the map")
+        remote.press(.menu)
+        XCTAssertTrue(plan.waitForExistence(timeout:30))
+    }
+
+    /// The start page offers the six colour looks of the website. The choice stays after a new start.
+    func testLooks() {
+        func choose(_ presses:Int)->XCUIApplication {
+            let app=launch("")
+            let looks=app.buttons["looks"]
+            XCTAssertTrue(looks.waitForExistence(timeout:30))
+            focus(looks,.right,in:app)
+            remote.press(.select)
+            sleep(2)
+            // The menu begins on its first row.
+            for _ in 0..<presses {remote.press(.down)}
+            remote.press(.select)
+            sleep(3)
+            return app
+        }
+        let app=choose(1)
+        XCTAssertEqual(app.buttons["looks"].value as? String,"Parchment")
+        snapshot("Start page in parchment")
+        app.terminate()
+        let again=launch("")
+        XCTAssertTrue(again.buttons["looks"].waitForExistence(timeout:30))
+        XCTAssertEqual(again.buttons["looks"].value as? String,"Parchment")
+        again.terminate()
+        XCTAssertEqual(choose(0).buttons["looks"].value as? String,"Orbiseum green")
+    }
+    /// Every result of the search has a page, and those of the newer museums open it.
+    func testSearchLinks() {
+        let app=launch("search/lost links")
+        let lost=app.staticTexts["lost"]
+        XCTAssertTrue(lost.waitForExistence(timeout:60))
+        XCTAssertEqual(lost.label,"0 lost ")
+        for (words,group,page) in [("fontane","writers","Theodor Fontane"),("gallbladder","biology","Gallbladder"),("euphronios","art","Euphronios")] {
+            app.terminate()
+            let app=launch("search/"+words)
+            let row=app.buttons["found "+group].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout:60),words)
+            focus(row,.down,in:app)
+            remote.press(.select)
+            XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label BEGINSWITH %@",page)).firstMatch.waitForExistence(timeout:20),words)
+            snapshot("Search for "+words)
+        }
+    }
     /// All palaces of Potsdam in one landscape: one of them is chosen in the middle of the picture, and leads to its own page.
     func testPotsdam() {
         let app=launch("castles/potsdam",["-sight","2"])
@@ -2493,8 +2556,10 @@ final class RemoteTests: XCTestCase {
         var app=launch("search/bismarck")
         let battle=app.buttons["found battles"].firstMatch
         XCTAssertTrue(battle.waitForExistence(timeout:20))
-        for group in ["events","models"] {XCTAssertTrue(app.buttons["found "+group].firstMatch.exists)}
+        for group in ["themes","events"] {XCTAssertTrue(app.buttons["found "+group].firstMatch.exists)}
         focus(battle,.down,in:app)
+        // The ships lie below the screen until the list moves.
+        XCTAssertTrue(app.buttons["found models"].firstMatch.waitForExistence(timeout:5))
         remote.press(.select)
         XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:30))
         remote.press(.menu)

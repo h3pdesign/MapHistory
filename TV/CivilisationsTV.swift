@@ -123,7 +123,7 @@ struct CivilisationsTV: View {
                 }.padding(.horizontal,90).padding(.top,50)
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
-        .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onAppear {Music.shared.set(.init(area:"A",from:-3000,to:500))}
     }
     private func open(_ cell:CivData.Cell) {tech=cell.tech;chosen=cell.dated ? cell.civ:nil;view="tech"}

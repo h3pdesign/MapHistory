@@ -328,7 +328,7 @@ struct EnlightenmentTV: View {
                 else if parts.first=="journey",let at=data.journeys.firstIndex(where:{ $0.id==id }) {journey(data.journeys[at],near(data.journeys.map(\.id),id),tr)}
                 else {missing(tr)}
             }else {missing(tr)}
-        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
             .onAppear {Music.shared.set(.init(area:"ą",from:1740,to:1800))}
     }
     private func missing(_ tr:Lang)->some View {ContentUnavailableView(tr("Page not available","Seite nicht verfügbar"),systemImage:"exclamationmark.triangle")}

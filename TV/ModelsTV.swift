@@ -135,7 +135,7 @@ struct ModelsTV: View {
             }.padding(.horizontal,-90).focusSection()}
         }
         .padding(.horizontal,90).padding(.top,50)
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         // Back leads from one kind to all of them first.
         .onExitCommand(perform:wall.group.isEmpty || !start.group.isEmpty ? nil:{ wall.group="" })
         .onAppear {

@@ -147,7 +147,7 @@ private struct CastleSights: View {
                     }
                 }
                 Heading(text:tr("Look around","Umsehen"))
-                Button {scene.reset()} label: {row(plan.region==true && !plan.measured ? tr("Overview","Überblick"):tr("Whole castle","Ganze Burg"))}.buttonStyle(.tv(.row))
+                Button {scene.reset()} label: {row(tr(plan.all))}.buttonStyle(.tv(.row))
                 ForEach(plan.sights.indices,id:\.self) { i in
                     Button {scene.look(i)} label: {row(tr(plan.sights[i].name))}.buttonStyle(.tv(.row,on:scene.sight==i))
                 }
@@ -211,6 +211,9 @@ private struct CastleStory: View {
                 Reading {Text(tr(plan.text)).font(.label)}
                 Reading {Text("\(tr.when(stage)) · "+tr(stage.name)).fontWeight(.semibold);Text(tr(stage.text))}
                 ForEach(plan.story.indices,id:\.self) { i in Reading {Text(tr(plan.story[i]))} }
+                CountryMap(id:plan.id,de:tr.de)
+                NavigationLink(value:plan.onMap) {Label(plan.map.plan ? tr("Ground plan on the map","Grundriss auf der Karte"):tr("Show on the map","Auf der Karte zeigen"),systemImage:plan.map.plan ? "square.dashed":"mappin.and.ellipse").frame(maxWidth:.infinity,alignment:.leading)}
+                    .buttonStyle(.tv(.row)).accessibilityIdentifier("groundPlan")
                 Heading(text:tr("How exact is this?","Wie genau ist das?"))
                 Reading {
                     Text(tr(plan.about))
@@ -228,6 +231,50 @@ private struct CastleStory: View {
                 NavigationLink(value:Destination.models(.init(group:"castles"))) {Text(tr("All castles in 3D","Alle Burgen in 3D")).frame(maxWidth:.infinity,alignment:.leading)}.buttonStyle(.tv(.row))
             }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
         }.padding(.horizontal,-14)
+    }
+}
+
+/// The country around a castle with coast, rivers, borders and towns of today, drawn like the small map of src/castleWhere.js.
+private struct CountryMap: View {
+    let id:String
+    let de:Bool
+    private struct Words:Decodable {
+        struct Name:Decodable {let kind:String;let x,y:Double;let side,text:String}
+        struct Side:Decodable {let dots:[[Double]];let names:[Name]}
+        let land,river,wide,lake,border,open:String
+        let en,de:Side
+    }
+    private static let size=CGSize(width:330,height:210)
+    @State private var words:Words?
+    var body: some View {
+        Canvas { ctx,size in
+            let k=size.width/Self.size.width,scale=CGAffineTransform(scaleX:k,y:k)
+            let water=Color(hex:"#cbdde6"),ground=Color(hex:"#f6f8f7")
+            ctx.fill(Path(CGRect(origin:.zero,size:size)),with:.color(water))
+            guard let words else {return}
+            func path(_ d:String)->Path {Path(CGPath.svg(d)).applying(scale)}
+            func line(_ d:String,_ ink:Color,_ width:Double,dash:[CGFloat]=[]) {ctx.stroke(path(d),with:.color(ink),style:StrokeStyle(lineWidth:width*k,lineCap:.round,lineJoin:.round,dash:dash.map { $0*k }))}
+            ctx.fill(path(words.land),with:.color(ground));line(words.land,Color(hex:"#8fa9b5"),0.7)
+            line(words.river,Color(hex:"#9dc0d1"),0.7);line(words.wide,Color(hex:"#9dc0d1"),1.2)
+            ctx.fill(path(words.lake),with:.color(water));line(words.lake,Color(hex:"#8fb0c0"),0.5)
+            line(words.border,.quiet.opacity(0.75),0.9);line(words.open,.quiet.opacity(0.75),0.9,dash:[2.5,2.5])
+            func dot(_ x:Double,_ y:Double,_ r:Double)->Path {Path(ellipseIn:CGRect(x:(x-r)*k,y:(y-r)*k,width:2*r*k,height:2*r*k))}
+            let side=de ? words.de:words.en
+            for d in side.dots {ctx.fill(dot(d[0],d[1],1.9),with:.color(.ink))}
+            for n in side.names {
+                let country=n.kind=="country",text=Text(n.text).font(.system(size:(country ? 9:10.5)*k,weight:n.kind=="town" ? .medium:.semibold)).kerning(country ? 0.9*k:0)
+                let anchor=n.side=="middle" ? UnitPoint.center:n.side=="end" ? .trailing:.leading,at=CGPoint(x:n.x*k,y:(n.y-3.7)*k)
+                for (x,y) in [(-1.0,0.0),(1,0),(0,-1),(0,1),(-0.7,-0.7),(0.7,0.7),(0.7,-0.7),(-0.7,0.7)] {ctx.draw(text.foregroundStyle(ground),at:CGPoint(x:at.x+x*k,y:at.y+y*k),anchor:anchor)}
+                ctx.draw(text.foregroundStyle(country ? Color.quiet:.ink),at:at,anchor:anchor)
+            }
+            let x=Self.size.width/2,y=Self.size.height/2
+            ctx.fill(dot(x,y,11),with:.color(.accent.opacity(0.24)))
+            ctx.fill(dot(x,y,6.5),with:.color(.white));ctx.fill(dot(x,y,4.5),with:.color(.accent))
+        }
+        .aspectRatio(Self.size,contentMode:.fit).clipShape(RoundedRectangle(cornerRadius:12))
+        .overlay {RoundedRectangle(cornerRadius:12).strokeBorder(Color.edge,lineWidth:1.5)}
+        .accessibilityHidden(true)
+        .task(id:id) {let name="castles/"+id+"-where";words=await Task.detached {CollectionFiles.read(name) as Words?}.value}
     }
 }
 
@@ -262,7 +309,7 @@ private struct CastleDock: View {
                 Button {scene.turning.toggle()} label: {Image(systemName:scene.turning ? "pause.fill":"play.fill").frame(width:44)}
                     .buttonStyle(.tv(.prominent)).accessibilityLabel(scene.turning ? "Pause":tr("Turn by itself","Von selbst drehen"))
                 IconButton(title:stages ? tr("Next stage","Nächste Bauphase"):tr("Next sight","Nächste Ansicht"),icon:"forward.end.fill") {stages ? scene.step(1):scene.next(1)}
-                Text(stages ? "\(tr.when(scene.stage)) · "+tr(scene.stage.name):scene.sight.map { tr(plan.sights[$0].name) } ?? tr("Whole castle","Ganze Burg")).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
+                Text(stages ? "\(tr.when(scene.stage)) · "+tr(scene.stage.name):scene.sight.map { tr(plan.sights[$0].name) } ?? tr(plan.all)).font(.story(32)).lineLimit(1).minimumScaleFactor(0.7)
             }
             Text(tr(stages ? scene.stage.text:plan.text)).font(.small).foregroundStyle(Color.quiet).lineLimit(2,reservesSpace:true)
         }.frame(maxWidth:.infinity,alignment:.leading)

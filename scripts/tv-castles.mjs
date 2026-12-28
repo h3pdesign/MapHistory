@@ -2,7 +2,9 @@
 // castle. The app builds the castles themselves with the code of the website, see src/tv/castles.js and packBuilder in scripts/tv-maps.mjs.
 import {copyFile,mkdir,readFile,writeFile} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
-import {castles3d} from '../src/castles/index.js'
+import {castles3d,planned} from '../src/castles/index.js'
+import {castleOnMap} from '../src/castleNear.js'
+import {picture} from '../src/castleWhere.js'
 import {parts} from '../src/castles/halls.js'
 import {SIDE} from '../src/castles/survey.js'
 import {packBuilder} from './tv-maps.mjs'
@@ -26,15 +28,39 @@ async function shaders(file){
   if(made!==await readFile(file,'utf8').catch(()=>''))await writeFile(file,made)
 }
 
+/** Where a castle lies: the view of the map with its ground plan, and the small map of the country around in castles/<id>-where.json. */
+async function whereabouts(out){
+  const file=name=>readFile(new URL('public/'+name,root)),around=JSON.parse(await file('castles/around.json'))
+  // castleNear.js asks for the list of castles as a page does.
+  const {fetch}=globalThis
+  globalThis.fetch=async name=>({ok:true,json:async()=>JSON.parse(await file(name))})
+  await castleOnMap('').finally(()=>{globalThis.fetch=fetch})
+  return async c=>{
+    const spot=await castleOnMap(c.id)
+    if(!spot)throw Error('No place on the map for '+c.id)
+    const [en,de]=[false,true].map(german=>{
+      const text=picture(around,spot.points,german),lines=kind=>text.match(new RegExp(`class="${kind}" d="([^"]*)"`))[1]
+      const entity=s=>s.replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(n))
+      return {land:lines('land'),river:lines('river'),wide:lines('river wide'),lake:lines('lake'),border:lines('border'),open:lines('border open'),
+        dots:[...text.matchAll(/class="dot" cx="([\d.-]+)" cy="([\d.-]+)"/g)].map(m=>[+m[1],+m[2]]),
+        names:[...text.matchAll(/<text class="(\w+)" x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)">([^<]*)</g)].map(m=>({kind:m[1],x:+m[2],y:+m[3],side:m[4],text:entity(m[5])}))}
+    })
+    const {dots,names,...lines}=en
+    await writeFile(`${out}/castles/${c.id}-where.json`,JSON.stringify({...lines,en:{dots,names},de:{dots:de.dots,names:de.names}}))
+    const at=spot.plan?spot.plan.view:[...spot.points,400]
+    return {map:{area:!spot.from&&planned[c.list]?.map||'ã',at:at.map(v=>+v.toFixed(5)),from:spot.from,span:spot.plan?.span,plan:!!spot.plan}}
+  }
+}
+
 /** The words and views of all castles in castles.json, and the heights of their land. Their pictures come with the models, see scripts/tv-models.mjs. */
 export async function packCastles(out){
   await mkdir(out+'/castles',{recursive:true})
-  const list=[]
+  const list=[],regions=new Set(),place=await whereabouts(out)
   for(const c of castles3d){
     const castle=await c.load(),view=([at,from,up,far])=>({at,from,up,far})
     // A whole landscape with the castles in it.
     const region=castle.region===c.id
-    if(region)await packRegion(out,castle)
+    if(castle.region&&!regions.has(castle.region)){regions.add(castle.region);await packRegion(out,castle.region)}
     list.push({id:c.id,name:c.name,place:c.place,years:c.years,text:c.about,usual:castle.usual,
       stages:castle.stages.map(([year,name,text,when])=>({year,name,text,when})),home:view(castle.home),
       sights:castle.sights.filter(s=>region||!s[7]).map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
@@ -46,7 +72,7 @@ export async function packCastles(out){
       }),
       story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(s=>s[0]),
       reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,pan:castle.pan,
-      soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470'},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region})
+      soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470'},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined,region:region||undefined,within:region?undefined:castle.region,whole:c.list==='towers'?['Whole view','Ganze Ansicht']:planned[c.list]?.whole,...await place(c)})
     await copyFile(new URL(`public/castles/${c.id}.dem`,root),`${out}/castles/${c.id}.hull`)
   }
   await writeFile(out+'/castles.json',JSON.stringify(list))

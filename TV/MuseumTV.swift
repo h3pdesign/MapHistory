@@ -142,7 +142,7 @@ struct MuseumTV: View {
                 case "march": MarchWing(tr:tr)
                 case "fontane": FontaneRoom(tr:tr)
                 case "ways": WaysWing(tr:tr)
-                case "schiller": SchillerRoom(tr:tr)
+                case "schiller": SchillerRoom(tr:tr,start:(view ?? "").split(separator:"/").dropFirst().map(String.init))
                 case "revolution": RevolutionRoom(tr:tr)
                 case "circle": CircleRoom(tr:tr)
                 case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
@@ -154,12 +154,12 @@ struct MuseumTV: View {
             else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
         }
         .padding(.top,50).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .task {
             guard data==nil else {return}
             let id=id
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
-            open=view ?? read.views.first?.id ?? ""
+            open=view?.split(separator:"/").first.map(String.init) ?? read.views.first?.id ?? ""
             data=read
             Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="slavetrade" ? .init(area:"ť",from:1700,to:1850):id=="enlightenment" ? .init(area:"ą",from:1740,to:1800):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
         }

@@ -110,7 +110,7 @@ struct HistoriansTV: View {
                 if let i=book.open {HistorianPage(i:i,book:book,tr:tr)}
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:book?.open != nil ? { book?.back() }:nil)
         .onAppear {
             Music.shared.set(.init(area:HistoriansData.area,from:-480,to:120))
@@ -447,7 +447,7 @@ private struct HistorianPage: View {
                 }.frame(width:480)
                 ScrollView {VStack(alignment:.leading,spacing:16) {text}.padding(14).padding(.bottom,60).frame(maxWidth:.infinity,alignment:.leading)}.focusSection().id(i)
             }
-        }.padding(.horizontal,90).padding(.top,50).background(.white)
+        }.padding(.horizontal,90).padding(.top,50).background(Color.surface)
         .defaultFocus($map,true)
         .onAppear {map=true}
     }

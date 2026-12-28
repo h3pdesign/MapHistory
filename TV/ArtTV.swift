@@ -115,7 +115,7 @@ struct ArtTV: View {
             if !wall.slides.isEmpty {ArtSlides(wall:wall,tr:tr)}
             if let story=wall.easel {AtelierPage(story:story,tr:tr) {wall.easel=nil}}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:wall.easel != nil ? { wall.easel=nil }:shows ? { wall.endSlides() }:wall.current != nil ? { wall.back() }:nil)
         .onChange(of:wall.current) {listener.stop()}
         .onAppear {tune()}
@@ -291,7 +291,7 @@ private struct ArtPage: View {
                     }.padding(14)
                 }.frame(width:760).focusSection().id(item.id)
             }
-        }.padding(.horizontal,90).padding(.vertical,50).background(.white)
+        }.padding(.horizontal,90).padding(.vertical,50).background(Color.surface)
         .defaultFocus($map,true)
         .onAppear {map=true}
     }

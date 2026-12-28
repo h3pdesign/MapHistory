@@ -166,7 +166,7 @@ struct ScienceTV: View {
                 if let i=book.open {EntryPage(i:i,book:book,tr:tr)}
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:book?.open != nil ? { book?.back() }:nil)
         .onAppear {Music.shared.set(.init(area:ScienceData.area,from:1700,to:1800))}
     }
@@ -513,7 +513,7 @@ struct LaboratoryTV: View {
                 }.padding(.horizontal,-90).focusSection()
             }
         }.padding(.horizontal,90).padding(.top,50)
-            .foregroundStyle(Color.ink).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading).background(.white).ignoresSafeArea()
+            .foregroundStyle(Color.ink).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading).background(Color.surface).ignoresSafeArea()
             .onAppear {Music.shared.set(.init(area:ScienceData.area,from:1700,to:1800))}
     }
     /// The nine benches where readers set up experiments of their own.
