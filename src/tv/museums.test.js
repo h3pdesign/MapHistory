@@ -14,6 +14,7 @@ import {works} from '../napoleonMuseum/works.js'
 import {groups as families} from '../ordersMap.js'
 import {regions} from '../regions.js'
 import {labs} from '../scienceLabs.js'
+import {experiments} from '../chemistry/labList.js'
 import {benches} from '../workshop/list.js'
 
 test('every exhibit of the TV museums has its picture and a page to open',async()=>{
@@ -63,7 +64,7 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   for(const t of shelf.things)assert.ok(t.name.length===2&&t.name.every(Boolean)&&/^#[\da-f]{6}$/i.test(t.colour)&&t.signs.length&&(t.group==='elements'||shelf.groups.some(g=>g.id===t.group)),t.id)
   for(const {go,name} of shelf.ideas){laid(go);assert.ok(name.every(Boolean))}
   Object.assign(known,{element:signs,chemistry:new Set(chemistry.filter(t=>t.kind==='chemistry').map(t=>t.id)),bench:new Set(benches.map(b=>b.id)),lab:new Set(labs.filter(l=>!l.space).map(l=>l.id))})
-  assert.equal(signs.size,118);assert.equal(known.chemistry.size,9)
+  assert.equal(signs.size,118);assert.equal(known.chemistry.size,experiments.length)
   for(const t of chemistry){
     assert.ok(existsSync(out+'/'+t.picture),t.id)
     assert.ok([t.name,t.ask,t.text,...t.facts?.flatMap(f=>[f.name,f.value])||[]].every(pair=>pair.length===2&&pair.every(word=>word&&!/undefined|\bNaN\b/.test(word))),t.id)

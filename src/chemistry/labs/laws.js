@@ -14,6 +14,12 @@ export const metals={
 /** Voltage of a cell at 25 °C after Nernst; the concentrations in mol/l. */
 export const voltage=(base,noble,lean=1,rich=1)=>metals[noble][0]-metals[base][0]+R*298.15/F*(Math.log(rich)/metals[noble][1]-Math.log(lean)/metals[base][1])
 
+/** Two half cells side by side, 1 mol/l each, but weak mol/l around the nobler metal (around the right one if both are the same). The anode is the side with the lower potential, which can change when the ions are few. Gives the side of the anode (0 left, 1 right), the volts and the ions of both sides; without a voltage anode is -1. */
+export function halves(left,right,weak=1){
+  const thin=metals[left][0]>metals[right][0]?0:1,ions=[thin?1:weak,thin?weak:1],volts=voltage(left,right,...ions)
+  return {anode:Math.abs(volts)<1e-9?-1:volts>0?0:1,volts:Math.abs(volts),ions}
+}
+
 /** Boiling mixtures of ethanol and water: vapour pressures after Antoine (mmHg, °C), van Laar for how the two disturb each other, his second number set so that the mixture that no distilling can part comes out as measured (95.6 % by mass). x is the mole fraction of ethanol. */
 const A12=1.6798,A21=.955
 const antoine={ethanol:t=>10**(8.1122-1592.864/(t+226.184)),water:t=>10**(8.07131-1730.63/(t+233.426))}
