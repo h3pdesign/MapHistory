@@ -7,7 +7,7 @@ struct Scene {
     float4 first;      // number of records, width and height in points, the two scales of the lens ...
     float4 second;     // ... the second scale, the nearest distance
     float4 up,sun;
-    float4 pixels;     // pixels for each point
+    float4 pixels;     // pixels for each point, and of src/tv/space.js the place of a lamp, whose strength is sun.w
 };
 struct Item {
     float4 head;       // kind, model, picture, how it blends

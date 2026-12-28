@@ -35,6 +35,8 @@ struct TableState: Decodable, Equatable, Sendable {
     var readings:[[String]]?
     /// Whether the picture itself can be pressed.
     var point:Bool?
+    /// Of an instrument: its drawing is seen instead of the model. Of a scene in space: it can be turned.
+    var flat,turns:Bool?
     /// Of things put together: what came out.
     var mix:MixOutcome?
 }
@@ -59,8 +61,10 @@ struct TableShot: @unchecked Sendable {
     let held:Bool
     /// Whether the light around an element is off, if that has changed.
     let night:Bool?
-    init(_ said:[AnyHashable:Any],image:CGImage?,parts:StandParts,insets:[Inset]?) {
-        self.image=image;self.parts=parts;self.insets=insets
+    /// What stands in space, such as planets or a molecule, see src/tv/space.js.
+    let scene:MoonShot?
+    init(_ said:[AnyHashable:Any],image:CGImage?,parts:StandParts,insets:[Inset]?,scene:MoonShot?=nil) {
+        self.scene=scene;self.image=image;self.parts=parts;self.insets=insets
         state=(said["state"] as? String).flatMap { try? JSONDecoder().decode(TableState.self,from:Data($0.utf8)) }
         tones=(said["tones"] as? [[String:Any]] ?? []).map(Tone.init)
         grips=Dictionary((said["grips"] as? [[Double]] ?? []).map { (Int($0[0]),Array($0.dropFirst())) },uniquingKeysWith:{ a,_ in a })
@@ -84,6 +88,9 @@ struct TableShot: @unchecked Sendable {
     private(set) var hand:Hand?
     private(set) var pointer=CGPoint(x:0.5,y:0.5)
     private(set) var insets:[TableShot.Inset]=[]
+    /// What stands in space, and the number of its last picture.
+    private(set) var scene:MoonShot?
+    private(set) var scenes=0
     /// The model of an invention.
     let stand:ShipStand?
     /// Height of the picture for its width.
@@ -103,7 +110,7 @@ struct TableShot: @unchecked Sendable {
 
     init(_ table:ScienceData.Table,part:String?=nil) {
         self.table=table;self.part=part
-        stand=["invention","object","element","animal","body","life"].contains(table.kind) ? ShipStand.invention():nil
+        stand=["invention","object","element","animal","body","life"].contains(table.kind) || table.model==true ? ShipStand.invention():nil
         shape=table.staged ? 320.0/480:Self.high/Self.wide
     }
     func open(_ tr:Lang) {
@@ -146,11 +153,18 @@ struct TableShot: @unchecked Sendable {
         hand=nil
     }
     func steer(_ dx:Double,_ dy:Double) {
-        if hand == .turn {stand?.turn(-dx*440,-dy*200)} else {ahead.dx+=dx;ahead.dy+=dy}
+        if hand == .turn {
+            if stand==nil {act("turn",x:dx*180,y:dy*110)} else {stand?.turn(-dx*440,-dy*200)}
+        }else {ahead.dx+=dx;ahead.dy+=dy}
+    }
+    /// Away from the model by one step.
+    func farther() {
+        if stand==nil {act("away")} else {stand?.zoom(by:1/1.5)}
     }
     func select() {
         switch hand {
         case .pointer: act("point",x:pointer.x,y:pointer.y)
+        case .turn where stand==nil: act("near")
         case .turn: if stand?.closest==true {stand?.reset()} else {stand?.zoom(by:1.5)}
         default: letGo()
         }
@@ -158,6 +172,7 @@ struct TableShot: @unchecked Sendable {
     func tick(_ dt:Double,_ input:PadInput) {
         guard open,Self.laid === self else {return}
         stand?.tick(dt,input)
+        if hand == .turn,stand==nil,input.move != .zero {steer(input.move.dx*dt*0.5,-input.move.dy*dt*0.5)}
         if let hand,hand != .turn {
             steer(input.move.dx*dt*0.7,-input.move.dy*dt*0.7)
             let k=min(1,dt*14),dx=ahead.dx*k,dy=ahead.dy*k
@@ -180,6 +195,7 @@ struct TableShot: @unchecked Sendable {
             guard open else {return}
             if let made=shot.image {image=made}
             if let new=shot.insets {insets=new}
+            if let new=shot.scene {scene=new;scenes+=1}
             stand?.take(shot.parts)
             if let night=shot.night {stand?.night=night}
             if let aim=shot.aim {stand?.aim(aim)}
@@ -263,7 +279,7 @@ struct TablePage: View {
                 ScrollView {
                     VStack(alignment:.leading,spacing:16) {
                         ForEach(model.state.controls ?? []) {control($0)}
-                        if let stand=model.stand,stand.parts != nil {
+                        if model.stand?.parts != nil && model.state.flat != true || model.state.turns==true {
                             Button {last = -2;model.take(.turn)} label: {Label(tr("Turn the model","Modell drehen"),systemImage:"rotate.3d")}
                                 .buttonStyle(.tv).focused($focused,equals:-2).accessibilityIdentifier("turnTable")
                         }
@@ -334,9 +350,10 @@ struct TablePage: View {
     }
     private var picture:some View {
         ZStack {
-            if let stand=model.stand {machine(stand)}
+            if let stand=model.stand,model.state.flat != true {machine(stand)}
+            else if let scene=model.scene {MoonView(shot:scene,frame:model.scenes,ground:(14,25,29)).overlay(alignment:.bottom) {if model.hand == .turn {turning}}}
             else {RadialGradient(colors:[Color(hex:["lab","chemistry","mix"].contains(table.kind) ? "#0e191d":"#2b3a3f"),Color(hex:["lab","chemistry","mix"].contains(table.kind) ? "#0e191d":"#141e22")],center:UnitPoint(x:0.5,y:0.3),startRadius:0,endRadius:640)}
-            if let image=model.image {Image(decorative:image,scale:1).resizable()}
+            if let image=model.image,model.stand==nil || model.state.flat==true {Image(decorative:image,scale:1).resizable()}
             else if model.lost {Text(tr("This experiment could not be opened.","Dieses Experiment ließ sich nicht öffnen.")).foregroundStyle(.white)}
             GeometryReader { room in
                 let w=room.size.width
@@ -354,7 +371,7 @@ struct TablePage: View {
             let ends=model.hand != .pointer && model.hand != .turn
             model.select()
             if ends {again()}
-        } hold: {if model.hand == .turn {model.stand?.zoom(by:1/1.5)}} exit: {model.letGo();again()}
+        } hold: {if model.hand == .turn {model.farther()}} exit: {model.letGo();again()}
         .accessibilityElement(children:steering ? .contain:.ignore).accessibilityLabel(tr(table.name)).accessibilityIdentifier("tablePicture")
     }
     /// The model of an invention, and what is seen beside it.
@@ -381,8 +398,11 @@ struct TablePage: View {
                 }
             }.padding(18)
         }.overlay(alignment:.bottom) {
-            if model.hand == .turn {Hint(text:tr("Arrows turn · Select goes closer · Hold goes back · Back ends","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück beendet")).padding(.bottom,-22)}
+            if model.hand == .turn {turning}
         }
+    }
+    private var turning:some View {
+        Hint(text:tr("Arrows turn · Select goes closer · Hold goes back · Back ends","Pfeile drehen · Auswählen geht näher heran · Halten geht zurück · Zurück beendet")).padding(.bottom,-22)
     }
     private func again() {
         Task {

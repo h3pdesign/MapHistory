@@ -82,7 +82,7 @@ function single(root){
 /** Whether the light in the room was switched on or off since the last time, else nothing. */
 export function lights(){const was=toldNight;toldNight=night;return night!==was&&night!==null?night:undefined}
 let toldNight=null
-function stand(made,title,sub){
+export function stand(made,title,sub){
   return bench=>{
     endInvention()
     model=made

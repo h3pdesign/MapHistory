@@ -12,18 +12,19 @@ import {experiments} from '../chemistry/labList.js'
 import {looks} from '../inventions/index.js'
 
 // The Apple TV app runs the experiments without a browser. Here each is opened there, and every control is used once.
-test('every flat experiment, every exhibit, every invention, every element and every chemical experiment can be used in the Apple TV app',async t=>{
+test('every experiment, every exhibit, every invention, every element and every chemical experiment can be used in the Apple TV app',async t=>{
   const out=await mkdtemp(tmpdir()+'/tv-')
   t.after(()=>rm(out,{recursive:true}))
   await packMaps(out)
   let data,lost=false,errors=[],painted=0
   const world=vm.createContext({performance,native:{
     font(){},word(){},shape:()=>({}),measure:(font,spacing,text)=>text.length*6,photo:()=>[300,400],pixels:(id,x,y,w,h)=>new Uint8Array(w*h*4).fill(120),redraw(){},keep(){},close(){},trim(){},after(){},post(){},read(){},
-    log:text=>errors.push(text),buffer:list=>{data=list},run:n=>{lost||=data.subarray(0,n).some(Number.isNaN)},mesh(name,points){lost||=points.some(Number.isNaN);if(name==='live')painted++},paint(){}
+    log:text=>errors.push(text),buffer:list=>{data=list},run:n=>{lost||=data.subarray(0,n).some(Number.isNaN)},mesh(name,points){lost||=points.some(Number.isNaN);if(name==='live')painted++},paint(){},
+    solid(id,points){lost||=points.some(Number.isNaN)},forget(){},print(){},unprint(){},scene(list,size){lost||=list.subarray(0,size).some(Number.isNaN);painted++}
   }})
   vm.runInContext(await readFile(out+'/maps.js','utf8'),world)
   const atlas=vm.runInContext('atlas',world),rest=()=>new Promise(done=>setTimeout(done,6)),act=order=>atlas.tableAct(JSON.stringify(order))
-  for(const [kind,list] of [['lab',labs.filter(({space})=>!space)],['exhibit',exhibits],['invention',Object.keys(looks).map(id=>({id}))],['object',modelled.map(id=>({id}))],['mix',['H,O','CuO,C@950','CaCO3','Cu,AgNO3(aq)','Na,Cl@105','Xe,F@300','Og,O','Cu,Sn@1050'].map(id=>({id}))],['element',elements.map(({sign})=>({id:sign}))],['chemistry',experiments]])for(const {id} of list){
+  for(const [kind,list] of [['lab',labs],['exhibit',exhibits],['invention',Object.keys(looks).map(id=>({id}))],['object',modelled.map(id=>({id}))],['mix',['H,O','CuO,C@950','CaCO3','Cu,AgNO3(aq)','Na,Cl@105','Xe,F@300','Og,O','Cu,Sn@1050'].map(id=>({id}))],['element',elements.map(({sign})=>({id:sign}))],['chemistry',experiments]])for(const {id} of list){
     lost=false;errors=[]
     let state,facts
     painted=0

@@ -77,7 +77,7 @@ async function castles(out){
 const lifePlaces=list=>list.map(([years,en,de,what,was])=>({when:both((l,t)=>years.replace(/~/g,t('c. ','um ')).replace(/(^|\s)-(\d+)/g,(_,gap,value)=>gap+value+t(' BCE',' v. Chr.')).replace(/^–/,t('until ','bis '))),name:[en,de],text:[what,was]}))
 /** The great astronomers: their rooms, and a page for each with the places, events, instruments and people of a life. */
 async function stars(out,save,known){
-  const {people,licences}=await load('science/astronomers.json'),charts=await load('science/astronomers-maps.json'),flat=new Set(labs.filter(({space})=>!space).map(({id})=>id))
+  const {people,licences}=await load('science/astronomers.json'),charts=await load('science/astronomers-maps.json'),flat=new Set(labs.map(({id})=>id))
   const when=(year,exact)=>both(l=>yearName(year,exact,l==='de')),lived=([,,,[born,about],died])=>{
     const from=when(born,!about)
     if(!died)return from.map((year,i)=>(i?'geboren ':'born ')+year)

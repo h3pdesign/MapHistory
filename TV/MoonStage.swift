@@ -98,7 +98,13 @@ enum EarthPiece {
 struct MoonView: UIViewRepresentable {
     let shot:MoonShot?
     let frame:Int
-    func makeUIView(context:Context)->MoonCanvas {MoonCanvas()}
+    /// Red, green and blue behind everything.
+    var ground=(5.0,7.0,12.0)
+    func makeUIView(context:Context)->MoonCanvas {
+        let view=MoonCanvas()
+        view.clearColor=MTLClearColor(red:ground.0/255,green:ground.1/255,blue:ground.2/255,alpha:1)
+        return view
+    }
     func updateUIView(_ view:MoonCanvas,context:Context) {
         guard view.shown != frame,let shot else {return}
         view.shown=frame
@@ -109,7 +115,7 @@ struct MoonView: UIViewRepresentable {
 
 /// Draws the list that src/tv/writer.js writes.
 final class MoonCanvas: MTKView {
-    private enum Kind:Int {case solid,plain,moon,sea,air,site,line,stars,coat,earth,veil,sky,square}
+    private enum Kind:Int {case solid,plain,moon,sea,air,site,line,stars,coat,earth,veil,sky,square,matter,dust,thread}
     private static let first=24,record=32
     var shot:MoonShot?
     var shown = -1
@@ -250,6 +256,9 @@ final class MoonCanvas: MTKView {
             case .site: names=("body","site")
             case .line: names=("stroke","ink")
             case .stars: names=("star","shine")
+            case .matter: names=("bodies","matter")
+            case .dust: names=("dust","mote")
+            case .thread: names=("stroke","ink")
             default: names=("body","coat")
             }
             if [.moon,.sea,.site,.square].contains(kind) {
@@ -261,6 +270,18 @@ final class MoonCanvas: MTKView {
                 e.setFragmentTexture(shot.pictures[Int(item[2])] ?? blank,index:0)
                 earth(shot,e)
             }
+            if kind == .matter {
+                // Many alike are drawn at once, each at its own place.
+                if item[27]>0 {
+                    guard let places=shot.solids[Int(item[27])] else {continue}
+                    e.setVertexBuffer(places.points,offset:0,index:7)
+                }else {
+                    var still=matrix_identity_float4x4
+                    e.setVertexBytes(&still,length:64,index:7)
+                }
+                if item[31]>0,shot.pictures[Int(item[2])]==nil {item[31]=0}
+                e.setFragmentTexture(item[31]>0 ? shot.pictures[Int(item[2])]:blank,index:0)
+            }
             if names.1=="world" {
                 // The Earth of the history globe, from the same pictures.
                 let relief=GlobeRelief.shared
@@ -270,7 +291,7 @@ final class MoonCanvas: MTKView {
             guard let p=pipeline(names.0,names.1,flags&1) else {continue}
             e.setRenderPipelineState(p)
             e.setDepthStencilState(depth(flags))
-            e.setCullMode(kind == .air ? .front:flags>>3==0 && kind != .line && kind != .stars ? .back:.none)
+            e.setCullMode(kind == .air ? .front:flags>>3==0 && ![.line,.stars,.dust,.thread].contains(kind) ? .back:.none)
             e.setDepthBias(kind == .site ? item[29]*8:0,slopeScale:kind == .site ? item[29]:0,clamp:0)
             if kind == .moon || kind == .sea {
                 // The website's globes are turned and sized in the model. The Moon has the radius 1 and looks the other way.
@@ -284,14 +305,18 @@ final class MoonCanvas: MTKView {
             e.setVertexBuffer(solid.normals ?? solid.points,offset:0,index:3)
             e.setVertexBuffer(solid.colours ?? solid.points,offset:0,index:4)
             e.setVertexBuffer(solid.places ?? solid.points,offset:0,index:5)
-            var has=SIMD4<Int32>(solid.normals==nil ? 0:1,Int32(solid.tones),solid.places==nil ? 0:1,0)
+            var has=SIMD4<Int32>(solid.normals==nil ? 0:1,Int32(solid.tones),solid.places==nil ? 0:1,kind == .thread ? 1:0)
             e.setVertexBytes(&has,length:16,index:6)
-            if kind == .line {
+            if kind == .line || kind == .thread {
                 let n=Int(item[27])
                 if n>0 {e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:6,instanceCount:n)}
-            }else if kind == .stars {e.drawPrimitives(type:.point,vertexStart:0,vertexCount:solid.count)}
-            else if let index=solid.index {e.drawIndexedPrimitives(type:.triangle,indexCount:solid.count,indexType:.uint32,indexBuffer:index,indexBufferOffset:0)}
-            else {e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:solid.count)}
+            }else if kind == .stars || kind == .dust {e.drawPrimitives(type:.point,vertexStart:0,vertexCount:solid.count)}
+            else {
+                let many=kind == .matter ? Int(item[26]):1
+                if many<1 {continue}
+                if let index=solid.index {e.drawIndexedPrimitives(type:.triangle,indexCount:solid.count,indexType:.uint32,indexBuffer:index,indexBufferOffset:0,instanceCount:many)}
+                else {e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:solid.count,instanceCount:many)}
+            }
         }
         if let sheet=shot.names,let p=pipeline("cover","names",2) {
             e.setRenderPipelineState(p)

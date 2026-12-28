@@ -63,7 +63,7 @@ test('every exhibit of the TV museums has its picture and a page to open',async(
   assert.equal(ready.size,shelf.things.length);assert.equal(shelf.things.filter(t=>t.group==='elements').length,118)
   for(const t of shelf.things)assert.ok(t.name.length===2&&t.name.every(Boolean)&&/^#[\da-f]{6}$/i.test(t.colour)&&t.signs.length&&(t.group==='elements'||shelf.groups.some(g=>g.id===t.group)),t.id)
   for(const {go,name} of shelf.ideas){laid(go);assert.ok(name.every(Boolean))}
-  Object.assign(known,{element:signs,chemistry:new Set(chemistry.filter(t=>t.kind==='chemistry').map(t=>t.id)),bench:new Set(benches.map(b=>b.id)),lab:new Set(labs.filter(l=>!l.space).map(l=>l.id))})
+  Object.assign(known,{element:signs,chemistry:new Set(chemistry.filter(t=>t.kind==='chemistry').map(t=>t.id)),bench:new Set(benches.map(b=>b.id)),lab:new Set(labs.map(l=>l.id))})
   assert.equal(signs.size,118);assert.equal(known.chemistry.size,experiments.length)
   for(const t of chemistry){
     assert.ok(existsSync(out+'/'+t.picture),t.id)

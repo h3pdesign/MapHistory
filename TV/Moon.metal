@@ -90,11 +90,74 @@ fragment float4 site(Out in [[stage_in]],constant Item &m [[buffer(1)]],texture2
     return shown(tone*(1+grain*(flat ? 0.3:0.2)),1-smoothstep(soft,0.99,max(abs(q.x),abs(q.y))));
 }
 
+// The experiments of src/tv/space.js -----------------------------------------------
+vertex Out bodies(uint id [[vertex_id]],uint one [[instance_id]],constant Scene &s [[buffer(0)]],constant Item &m [[buffer(1)]],const device packed_float3 *position [[buffer(2)]],
+                  const device packed_float3 *normal [[buffer(3)]],const device packed_float2 *uv [[buffer(5)]],constant int4 &has [[buffer(6)]],const device float4x4 *places [[buffer(7)]]) {
+    Out o;
+    float4x4 place=m.place*places[one];
+    float3x3 turn=float3x3(place[0].xyz,place[1].xyz,place[2].xyz);
+    o.at=position[id];
+    o.eye=(place*float4(o.at,1)).xyz;
+    o.normal=float3x3(cross(turn[1],turn[2]),cross(turn[2],turn[0]),cross(turn[0],turn[1]))*(has.x>0 ? float3(normal[id]):float3(0,1,0));
+    o.colour=1;
+    o.uv=has.z>0 ? float2(uv[id]):float2(0);
+    o.position=lens(o.eye,s);
+    return o;
+}
+/// What a bright room with lamps on its ceiling sends from one side. A rough thing sees it blurred.
+static float3 room(float3 r,float3 up,float rough) {
+    float high=dot(r,up),soft=0.12+rough*0.6;
+    float lamps=smoothstep(0.62-soft,0.62+soft,high)*mix(0.5+0.5*sin(r.x*7+1)*cos(r.z*5),0.5,saturate(rough*1.6));
+    return mix(float3(0.32,0.31,0.29),float3(0.86,0.87,0.9),smoothstep(-0.7,0.3,high))+lamps*float3(3.4,3.3,3.1);
+}
+static float3 film(float3 c) {
+    // The curve of films by Stephen Hill, as three.js has it.
+    const float3x3 to=float3x3(float3(0.59719,0.076,0.0284),float3(0.35458,0.90834,0.13383),float3(0.04823,0.01566,0.83777));
+    const float3x3 back=float3x3(float3(1.60475,-0.10208,-0.00327),float3(-0.53108,1.10813,-0.07276),float3(-0.07367,-0.00605,1.07602));
+    c=to*(c/0.6);
+    c=(c*(c+0.0245786)-0.000090537)/(c*(0.983729*c+0.432951)+0.238081);
+    return saturate(back*c);
+}
+/// A material of three.js with gloss, metal and light of its own, under one lamp of the room and one in the scene.
+fragment float4 matter(Out in [[stage_in]],bool front [[front_facing]],constant Scene &s [[buffer(0)]],constant Item &m [[buffer(1)]],texture2d<float> picture [[texture(0)]]) {
+    float rough=max(0.05,m.a.x),metal=m.a.y,a2=pow(rough,4.0);
+    float3 albedo=m.colour.rgb,n=normalize(in.normal)*(front ? 1:-1),v=normalize(-in.eye),up=normalize(s.up.xyz);
+    if(m.b.w>0) albedo*=picture.sample(sheet,float2(in.uv.x,1-in.uv.y)).rgb;
+    float3 diffuse=albedo*(1-metal),f0=mix(float3(0.04),albedo,metal),light=m.b.rgb;
+    float nv=saturate(dot(n,v));
+    for(int i=0;i<2;i++) {
+        float3 l=normalize(s.sun.xyz),tone=float3(1,0.9046612,0.7304608)*1.8;
+        if(i==1) {
+            if(s.sun.w<=0) break;
+            float3 way=s.pixels.yzw-in.eye;
+            l=normalize(way);
+            tone=float3(1,0.8148466,0.4341536)*s.sun.w*pow(max(length(way),0.01),-0.4);
+        }
+        float3 h=normalize(l+v);
+        float nl=saturate(dot(n,l)),nh=saturate(dot(n,h)),d=nh*nh*(a2-1)+1,D=a2/(M_PI_F*d*d),V=0.5/max(nl*sqrt(a2+(1-a2)*nv*nv)+nv*sqrt(a2+(1-a2)*nl*nl),1e-6);
+        light+=nl*tone*(diffuse/M_PI_F+(f0+(1-f0)*pow(1-saturate(dot(v,h)),5.0))*V*D);
+    }
+    float3 edge=f0+(max(float3(1-rough),f0)-f0)*pow(1-nv,5.0);
+    light+=0.55*(diffuse*room(n,up,1)+edge*room(reflect(-v,n),up,rough));
+    return shown(film(light),m.colour.a);
+}
+/// Points that have a size in the scene.
+vertex Dot dust(uint id [[vertex_id]],constant Scene &s [[buffer(0)]],constant Item &m [[buffer(1)]],const device packed_float3 *position [[buffer(2)]]) {
+    Dot o;
+    float3 p=(m.place*float4(float3(position[id]),1)).xyz;
+    o.position=lens(p,s);
+    o.size=m.a.x*s.pixels.x*s.first.z*0.5/max(0.01,-p.z);
+    o.colour=shown(m.colour.rgb,m.colour.a);
+    return o;
+}
+fragment float4 mote(Dot in [[stage_in]]) {return in.colour;}
+
 // Lines and stars -----------------------------------------------------------------
 vertex Stroke stroke(uint id [[vertex_id]],uint piece [[instance_id]],constant Scene &s [[buffer(0)]],constant Item &m [[buffer(1)]],const device float *ends [[buffer(2)]],const device float2 *lengths [[buffer(5)]],constant int4 &has [[buffer(6)]]) {
     const float2 corners[6]={{-1,0},{1,0},{-1,1},{-1,1},{1,0},{1,1}};
     float2 c=corners[id];
-    const device float *e=ends+6*piece;
+    // Of a thread the next piece begins where the last one ends.
+    const device float *e=ends+(has.w>0 ? 3:6)*piece;
     float3 a=(m.place*float4(e[0],e[1],e[2],1)).xyz,b=(m.place*float4(e[3],e[4],e[5],1)).xyz;
     float near=-s.second.y*1.001;
     if(a.z>near && b.z<near) a=mix(a,b,(near-a.z)/(b.z-a.z));
