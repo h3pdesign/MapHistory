@@ -222,6 +222,7 @@ const OFFICES={
   bz:['Autonomous Province of Bolzano/Bozen, South Tyrol, laser survey, CC0','https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Elevation:DigitalElevationModel-0.5m'],
   ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
   cz:['ČÚZK, State Administration of Land Surveying and Cadastre, CC BY 4.0, changed','https://geoportal.cuzk.gov.cz/'],
+  no:['Kartverket, hoydedata.no, open laser survey, changed','https://hoydedata.no/LaserInnsyn2/'],
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
   sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
   wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],

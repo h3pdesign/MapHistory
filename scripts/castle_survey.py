@@ -229,6 +229,7 @@ MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&B
 TYROL = 'https://geoservices9.civis.bz.it/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&coverageId=p_bz-Elevation__Digital{}Model-0.5m&format=image/tiff&subset=E({{w}},{{e}})&subset=N({{s}},{{n}})'
 CZECH = 'https://ags.cuzk.gov.cz/arcgis{0}?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=5514&imageSR=5514&size={1},{1}&format={2}&f=image'
 
+NORWAY = 'https://hoydedata.no/arcgis/rest/services/{0}/ImageServer/exportImage?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=25832&imageSR=25832&size={1},{1}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image'
 
 def each(x, y, reach, size, odd=0):
     return sorted((e + odd, n) for e, n in tiles(x - odd * 1000, y, reach, size))
@@ -305,6 +306,9 @@ OFFICES = {
     'ni': (25832, lambda x, y, r: [fetch(f'https://lod2.opengeodata.lgln.niedersachsen.de/LoD2_32_{e}_{n}_1_ni.gml') for e, n in each(x, y, r, 1)],
            lambda x, y: [window(LOWER + 'dgm_wcs' + COVER.format('ni_dgm1'), 'dgm_ni', x, y)], lambda x, y: [window(LOWER + 'dom_wcs' + COVER.format('ni_dom1'), 'dom_ni', x, y)],
            lambda x, y: [pictured(LOWER + 'dop_wcs' + COVER.format('ni_dop').replace('tiff', 'jpeg'), 'dop_ni', x, y, 25832, size=2650)]),
+    # Norway: laser survey, ground and surface; the castles are drawn by hand.
+    'no': (25832, lambda x, y, r: [], lambda x, y: [placed(window(NORWAY.format('DTM', 1060), 'dtm_no', x, y), 25832)],
+           lambda x, y: [placed(window(NORWAY.format('DOM', 1060), 'dom_no', x, y), 25832)], lambda x, y: []),
     # Czechia (its grid is turned by up to 8 degrees, hence 300 m): the land, and a surface model of half a metre, after which castles are drawn by hand.
     'cz': (5514, lambda x, y, r: [], lambda x, y: [placed(window(CZECH.format('2/rest/services/dmr5g/ImageServer/exportImage', 600, 'tiff&pixelType=F32'), 'dmr_cz', x, y, 300), 5514)],
            lambda x, y: [placed(window(CZECH.format('2/rest/services/dmp/ImageServer/exportImage', 1200, 'tiff&pixelType=F32'), 'dmp_cz', x, y, 300), 5514)],
