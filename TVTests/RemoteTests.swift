@@ -1714,6 +1714,42 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// All palaces of Potsdam in one landscape: one of them is chosen in the middle of the picture, and leads to its own page.
+    func testPotsdam() {
+        let app=launch("castles/potsdam",["-sight","2"])
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:60))
+        XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
+        XCTAssertTrue(app.buttons["Overview"].exists)
+        sleep(3)
+        // Full screen, a press on the palace, and back beside it.
+        remote.press(.right)
+        remote.press(.select)
+        sleep(1)
+        remote.press(.down)
+        remote.press(.select)
+        sleep(2)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["New Palace"].firstMatch.waitForExistence(timeout:10))
+        snapshot("The New Palace in the landscape")
+        remote.press(.playPause)
+        sleep(2)
+        remote.press(.playPause)
+        // Beside the picture, the card leads to the page of the palace, and its story back to the park.
+        remote.press(.menu)
+        let palace=app.buttons["palace"]
+        XCTAssertTrue(palace.waitForExistence(timeout:10))
+        focus(palace,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:60))
+        XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
+        XCTAssertFalse(app.buttons["Overview"].exists)
+        remote.press(.right);remote.press(.right);remote.press(.select)
+        let park=app.buttons["same potsdam"]
+        focus(park,.down,in:app)
+        snapshot("The way back to the park")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Overview"].waitForExistence(timeout:20))
+    }
     /// The museum of castles: a part of a castle in its hall, and a castle on its table.
     func testCastleMuseum() {
         let app=launch("museum/castles"),first=app.buttons["exhibit harlech"].firstMatch
