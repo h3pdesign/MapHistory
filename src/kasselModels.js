@@ -1,7 +1,7 @@
 import {box,column,cornice,dome,drum,gable,hip,limb,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,COLUMNS,FRENCH,LATTICE,SHINGLES,WINDOWS} from './cityModel.js'
 import {saxon} from './saxonModels.js'
+import {at,body,chimneys,four,lathe,look,lucarnes,move,pane,pane2,portico,scrolled,steep,RED,PALE,CREAM,GREY} from './palaceParts.js'
 import {bergpark} from './kasselPark.js'
-import {look,move,at,four,pane,lathe,body,pane2,chimneys,lucarnes,portico,scrolled,steep,RED,PALE,CREAM,GREY} from './cityParts.js'
 
 // The great buildings of Kassel between 1770 and 1943, for src/kassel3d.js. The kinds of src/saxonModels.js serve for churches and plain houses.
 // `turn` is the direction in which the front looks, clockwise from north, `at` the middle of the building. Fronts follow the views on the

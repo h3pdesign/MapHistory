@@ -176,6 +176,14 @@ Berlin reaches from Charlottenburg to the Reichstag, 7.8 x 3.4 km. `berlin` show
 
 Coburg is a further landscape: `coburghofgarten` shows the court garden (its small buildings are drawn in `coburghofgarten.js` itself), `ehrenburg` and `coburg` have their own pages. The script reads Bavaria's 1 m tiles for it. A new region needs an entry in `REGIONS` of the script, `members` and `inRegion`, and its own words in `src/castles.js` on how exact the land is.
 
+## Places of the Inca
+
+`src/castles/lists/inca.js` holds them, hall "The Inca"; their plans stand in `src/plans.js`. `machupicchu.js` draws the place, `machupicchuPlan.js` holds what was traced from a site map: the edges of all terraces with the heights above and below them, free walls and houses. `terraces()` there turns the edges into one surface of lawns and upright walls, and its `height` tells the ground for everything placed on it.
+
+- `kind` `'inca'` of an opening makes it narrower above, as doors, windows and niches of the Inca are.
+- `jungle:true` lets the forest begin where `clear` of the castle ends, with leafy trees only. `cliffs:true` in `alpine` shows bare rock where the real mountains are steep.
+- Radar misses the tops of steep towers of rock. `const PEAKS=[[x,z,[[distance,height],...]],...]` on one line of the castle's file raises them; `castle_land.py` and `castle_alps.py` read it, so run both again after a change.
+
 ## Places of the Vikings
 
 `src/castles/lists/vikings.js` holds towns and burial grounds of the Viking Age. As with the monasteries their plan stands in `src/plans.js`, of any region there, and not in `data/castles.txt`. The hall "The Viking Age" takes the whole list.

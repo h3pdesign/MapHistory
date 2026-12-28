@@ -1,4 +1,4 @@
-import {createElement,Globe,Pause,Play} from 'lucide'
+import {Building2,createElement,Globe,Pause,Play} from 'lucide'
 import {button,make,of,t} from '../biology/parts.js'
 import {years} from '../people.js'
 import {links} from '../links.js'
@@ -92,7 +92,7 @@ export function circleRoom(house){
   picture.querySelector('img').loading='eager'
   const made=room(house,{hall,number:halls.indexOf(hall)+1,picture,parts,small:span.join('–'),name:t('The circle of Weimar and Jena','Der Kreis von Weimar und Jena'),
     text:t('A duchess, a tutor, a lawyer who writes. Then come the preacher, the historian, the philosophers, the Schlegels with their wives and quarrels. For thirty years half of German literature lived within a few hours’ walk.','Eine Herzogin, ein Erzieher, ein Jurist, der schreibt. Dann kommen der Prediger, der Historiker, die Philosophen, die Schlegels mit ihren Frauen und ihrem Streit. Dreißig Jahre lang wohnte die halbe deutsche Literatur wenige Stunden Fußweg voneinander.'),
-    links:[link(links.weimar,Globe,t('The whole circle on the globe','Der ganze Kreis auf dem Globus')),button('amLink',()=>house.visit({schiller:true}),t('Schiller’s room','Schillers Zimmer'))]})
+    links:[link(links.weimar,Globe,t('The whole circle on the globe','Der ganze Kreis auf dem Globus')),link('#weimar-3d',Building2,t('Their Weimar in 3D','Ihr Weimar in 3D')),button('amLink',()=>house.visit({schiller:true}),t('Schiller’s room','Schillers Zimmer'))]})
   made.el.classList.add('amMuses')
   return {...made,dispose:board.dispose}
 }
