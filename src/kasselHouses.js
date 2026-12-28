@@ -15,7 +15,7 @@ export function kasselHouse(m,house,ground,style,near=2,edges,mark){
   if(edges)return
   const {x,z,ux,uz,h,tint}=house,luck=tint*13%1,whole={x,z,ux,uz,l:house.l,w:house.w},front={...whole},{l,w}=whole
   const at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(whole,a*l,b*w,0);return ground(px,pz)}),y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1
-  const n=Math.max(1,Math.round(h/2.9)),storey=h/n,wall=pick(luck>.9?slated:panels,tint),beam=pick(beams,luck*7%1),roof=pick(tiles,luck*3%1),plain=luck>.72
+  const n=Math.max(1,Math.round(h/2.9)),storey=h/n,wall=pick(luck>(house.clad??.9)?slated:panels,tint),beam=pick(beams,luck*7%1),roof=pick(house.roofs||tiles,luck*3%1),plain=luck>(house.bare??.72)
   const jut=n>1?.28:0,out=k=>k&&jut*k-.3
   // Stone below, storeys of timber above, each a little wider towards the street and the yard.
   for(let k=0;k<n;k++){

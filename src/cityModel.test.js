@@ -15,6 +15,7 @@ import {berlin3d} from './berlin3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
 import {kassel3d} from './kassel3d.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
+import {frankfurt3d} from './frankfurt3d.js'
 import {unpackPark} from './kasselPark.js'
 import {unpackTown} from './cityTown.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
@@ -195,6 +196,12 @@ test('Kassel in 3D has its monuments, houses and ground, and the park with the H
   const h={x:10,z:-20,ux:.8,uz:.6,l:9,w:11,h:11,tint:.37,shape:.7,sure:2},size=(near,more)=>{const mesh=new Mesh();kasselHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
   assert.deepEqual([[1300,11],[1300,18],[1880,11]].map(([first,h])=>timbered({first,h,sure:2})),[true,false,false])
   for(const first of [1300,1880]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=30&&far<phone&&phone<=all&&all<700,[far,phone,all].join())}
+})
+test('Frankfurt in 3D has its monuments, houses and ground, and grows beyond its ramparts',async()=>{
+  const {houses,trees,at}=await timedCity(frankfurt3d,[1755,1844,1890,1930]),plan=JSON.parse(await open('plans/frankfurt.json')).items
+  for(const key of frankfurt3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  assert.ok(at(1750)>4000&&at(1844)>at(1750)&&at(1890)>at(1844)&&at(1930)>20000&&trees.length>10000,[1750,1844,1890,1930].map(at).join())
+  assert.ok(houses.filter(h=>h.sure===0).length>10000&&houses.filter(h=>h.sure===2).length>6000)
 })
 test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
   const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])

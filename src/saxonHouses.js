@@ -33,7 +33,7 @@ export function saxonHouse(m,house,ground,style,near=2,edges,mark){
   const at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)}),y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,top=y+h,luck=tint*13%1
   const late=kind==='tenement',villa=kind==='villa',small=kind==='low',stone=late&&shape<.62||kind==='old'&&shape>.9
   const wall=mark||pick(stone?sand:late&&shape>.84?brick:late||villa?render:old,tint),flat_=late||shape>.62&&!small
-  const roof=mark||pick(late?slate:villa&&luck>.5||kind==='old'&&luck>.82?slate:tiles,luck*7%1),storey=h/Math.max(1,Math.round(h/(late?3.5:small?2.8:3.2))),bay=late?2.7:2.6
+  const roof=mark||pick(late?slate:villa&&luck>.5||kind==='old'&&luck>(house.slated??.82)?slate:tiles,luck*7%1),storey=h/Math.max(1,Math.round(h/(late?3.5:small?2.8:3.2))),bay=late?2.7:2.6
   // How high the roof rises: measured where the house still stands, else as usual.
   const rise=Math.max(late?2.6:2,Math.min(known??(small?w*.42:late?Math.min(5,w*.36):Math.min(8,w*.5)),w*.75)),steep=flat_?Math.min(rise*.66,3.4):0,over=.35,shops=!small&&!villa&&(late?luck<.55:luck<.8)
   const bow=(late||villa)&&l>(villa?9:13)&&h>7,middle=bow?Math.min(5.6,l*.3):0

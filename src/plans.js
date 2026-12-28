@@ -217,7 +217,7 @@ export const cities=[
   {id:'bruges',region:'west',name:['Bruges','Brügge'],view:[3.225,51.209,3600],box:[3.189,51.189,3.261,51.229],span:[850,2026],usual:1400},
   {id:'munich',region:'north',name:['Munich','München'],view:[11.575,48.138,2300],box:[11.508,48.102,11.642,48.174],span:[1158,2026],usual:1850},
   {id:'nuremberg',region:'north',name:['Nuremberg','Nürnberg'],view:[11.078,49.454,3300],box:[11.03,49.425,11.126,49.483],span:[1050,2026],usual:1500},
-  {id:'frankfurt',region:'north',name:['Frankfurt','Frankfurt am Main'],view:[8.682,50.111,2300],box:[8.619,50.082,8.745,50.14],span:[794,2026],usual:1750},
+  {id:'frankfurt',region:'north',name:['Frankfurt','Frankfurt am Main'],view:[8.682,50.111,2300],box:[8.619,50.082,8.745,50.14],span:[794,2026],usual:1750,relief:[1750,1943]},
   {id:'luebeck',region:'north',name:['Lübeck','Lübeck'],view:[10.686,53.867,3300],box:[10.646,53.844,10.726,53.89],span:[1143,2026],usual:1400},
   {id:'dresden',region:'north',name:['Dresden','Dresden'],view:[13.74,51.053,2300],box:[13.676,51.024,13.804,51.082],span:[1206,2026],usual:1750,relief:[1750,1944]},
   {id:'zittau',region:'north',name:['Zittau','Zittau'],view:[14.807,50.897,9500],box:[14.77,50.875,14.85,50.918],span:[1238,2026],usual:1750},

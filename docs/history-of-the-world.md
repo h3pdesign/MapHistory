@@ -200,6 +200,20 @@ Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 
 
 `src/kassel3d.js` describes the city. `scripts/city3d.py kassel` makes the ground and the far river, `scripts/cityhouses.py SOURCES kassel` the houses and trees.
 
+### Frankfurt in 3D
+
+Frankfurt opens with the link `#frankfurt-3d` and shows the years 1750 to 1943, first 1930, from the main station to the market hall in the East End. It ends before the raids of March 1944, in which the Old Town burnt.
+
+- **Plan of about 1844** (Bauerkeller, [David Rumsey Map Collection](https://www.davidrumsey.com/), list no. 12210.001): `scripts/frankfurtmap.py` reads its 680 blocks and 58 public buildings by their colours. It fits today's survey to within one to ten metres. About 9,100 houses stand along the edges of its blocks inside the ramparts and in Sachsenhausen; their division and height are derived.
+- **Outside the ring of gardens** each house has its outline of today: about 13,200 with the roof measured in Hesse's 3D survey (LoD2) where it is steep and low enough to be from before the war, 11,800 with an estimated height. Their years are spread over the time in which the quarter was built.
+- **Streets cut later** (`cuts` in `src/frankfurt3d.js`), among them Braubachstraße (1905), Bethmannstraße (1899), Kaiserstraße and the new end of the Zeil, take the houses on their ground away in their year.
+- **Great buildings** (`src/frankfurtModels.js`): Römer, cathedral (before and after the fire of 1867), Paulskirche, New Town Hall, churches and monasteries, Saalhof, Goethe's birthplace, Hauptwache, Thurn und Taxis, opera, exchanges, theatres, main station and the three older ones, post office, four synagogues, market hall, I.G. Farben Building and the bridges. Standing ones have the length, place and height of the survey. The look is drawn freely from what old views are known to show.
+- **Houses** (`src/frankfurtHouses.js`): timber-framed in the Old Town, most behind plaster or slates, with roofs of slate. Which house looked how is invented.
+- **Places:** `data/plans/frankfurt-town.txt` sets what the city plan has only as a point or somewhat off; `moved` in `src/frankfurt3d.js` names those.
+- **Weak points:** heights of vanished buildings, the lost synagogues, the stations of 1839 to 1850, the old churches of St Peter and the Magi, the place of the smaller town hall tower and the outline of the ramparts are estimates; no trams; streets outside the old city are those of today.
+
+`scripts/city3d.py frankfurt` makes the ground and the far river, `scripts/frankfurtmap.py SOURCES` the blocks, `scripts/cityhouses.py SOURCES frankfurt` the houses and trees.
+
 ### Lisbon in 3D
 
 Lisbon opens with the link `#lisbon-3d` and shows the years 1520 to 1910, first 1900, from the castle to the Tower of Belém. On 1 November 1755 an earthquake, waves and fire destroyed the lower city; the view stands on both sides of that day, and in 1757 the ground between the hills is empty.
