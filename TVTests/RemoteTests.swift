@@ -730,6 +730,42 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(chapter.exists)
     }
 
+    /// Into the depth of a painting: a slider opens it, the one spot can be found with the arrows, and Back leads out again.
+    func testDepth() {
+        let app=launch("art/depth")
+        let work=app.buttons["work leonardo-the-last-supper"]
+        XCTAssertTrue(work.waitForExistence(timeout:20))
+        focus(work,.down,in:app)
+        remote.press(.select)
+        let step=app.staticTexts["depthStep"],next=app.buttons["depthNext"],stage=app.descendants(matching:.any)["depthStage"].firstMatch,slider=app.buttons["depth open"]
+        XCTAssertTrue(step.waitForExistence(timeout:15))
+        XCTAssertTrue(NSPredicate(format:"value BEGINSWITH '0 0'").evaluate(with:stage) || stage.waitForExistence(timeout:15))
+        sleep(3)
+        XCTAssertEqual(slider.value as? String,"0")
+        focus(slider,.up,in:app)
+        for _ in 0..<4 {remote.press(.right);usleep(400_000)}
+        XCTAssertEqual(slider.value as? String,"20")
+        focus(next,.down,in:app)
+        let first=step.label
+        for _ in 0..<4 {remote.press(.select);usleep(500_000)}
+        XCTAssertNotEqual(step.label,first)
+        sleep(3)
+        XCTAssertEqual(stage.value as? String,"-23 14")
+        snapshot("Beside the spot")
+        focus(app.buttons["depthLook"],.right,in:app)
+        remote.press(.select);sleep(1)
+        for _ in 0..<5 {remote.press(.right);usleep(250_000)}
+        for _ in 0..<3 {remote.press(.down);usleep(250_000)}
+        sleep(2)
+        XCTAssertEqual(stage.value as? String,"0 0 found")
+        snapshot("The one spot")
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["depthFound"].waitForExistence(timeout:10))
+        remote.press(.menu)
+        XCTAssertTrue(work.waitForExistence(timeout:10))
+        XCTAssertFalse(step.exists)
+    }
+
     /// An aircraft lets hear her engine and a galley her oars, and both fall silent again.
     func testMotors() {
         for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way"),("rail-mallard","Under way"),("car-beetle","Engine")] {

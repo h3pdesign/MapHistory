@@ -135,6 +135,8 @@ enum Destination: Hashable {
         case "#art","#music":
             let mode=parts[0]=="#music" ? "musician":"artist"
             if let id=value("person") {return .art(.init(mode:mode,person:id))}
+            if let id=value("depth") {return .art(.init(mode:"depth",depth:id))}
+            if value("show")=="depth" {return .art(.init(mode:"depth"))}
             return value("work").map { .art(.init(work:$0)) }
         case "#maps":
             if let id=value("region") {return .maps(id)}
@@ -449,7 +451,7 @@ struct Section: Identifiable {
     private static var atelier:Section {
         Section(id:"atelier",title:["Watch artists paint","Künstlern beim Malen zusehen"],
                 text:["In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.","Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk."],
-                route:.art(.init(mode:"atelier")),entries:[Entry(title:["All \(Atelier.all.count) paintings","Alle \(Atelier.all.count) Gemälde"],route:.art(.init(mode:"atelier")))]
+                route:.art(.init(mode:"atelier")),entries:[Entry(title:["All \(Atelier.all.count) paintings","Alle \(Atelier.all.count) Gemälde"],route:.art(.init(mode:"atelier"))),Entry(title:["Into the depth of six paintings","In die Tiefe von sechs Gemälden"],route:.art(.init(mode:"depth")))]
                     + ["leonardo-mona-lisa","vermeer-girl-with-a-pearl-earring","rembrandt-the-night-watch","friedrich-wanderer-above-the-sea-of-fog"].compactMap { id in
                         Atelier.of(id).map { Entry(title:$0.title,route:.art(.init(mode:"atelier",paint:id))) }
                     })
@@ -563,7 +565,7 @@ struct CollectionHome: View {
         if parts.first=="engines",parts.count>1 {return [.inventions(.init(kind:"specials",engine:String(parts[1])))]}
         if parts.first=="models" {return [.models(.init(group:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",order:parts.count>2 ? String(parts[2]):"group"))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
-        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
+        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint"),depth:UserDefaults.standard.string(forKey:"depth")))]}
         if parts.first=="search" {return [.search(parts.count>1 ? String(parts[1]):"")]}
         if parts.first=="moon" {return [.moon(.init(mission:UserDefaults.standard.string(forKey:"mission"),fly:UserDefaults.standard.bool(forKey:"fly"),view:parts.count>1 ? String(parts[1]):"moon",list:UserDefaults.standard.string(forKey:"list") ?? "moon"))]}
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
