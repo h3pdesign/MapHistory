@@ -1,78 +1,45 @@
 # Pictures of the museum of Danish history, read by scripts/country_museum.py: name | file on Wikimedia Commons | crop as left top right bottom in parts of the picture.
-# "work" starts the pictures that also get a large file, "person" the small ones.
+# [work]: paintings, prints and documents, in frames. [cut] and [bust]: everything else, without its background. How: docs/country-museums.md.
 [work]
-aurochs | Urokseknoglen fra Ryemarksgård A38557- 00007.jpg
-amberbears | Amber bears.jpg
-midden | Meilgaard-boplads.jpg
-poskaer | Poskær Stenhus 2007.jpg
-skarpsalling | Skarpsallingkarret DO-9665 original.jpg
-hindsgavl | Hindsgavldolken - Do 2010 3259.jpg
-egtved | DO-4368-Egtvedpigens dragt.jpg
-vekso | Veksø-hjelmene DO-2348 original.jpg
-lurs | Lur-fra-Brudevælte-mose DO-4126 original.jpg
-tollund | Tollundmanden DO-10895 original.jpg
-hjortspring | Hjortspringsboat.jpg
-gundestrup | Gundestrupkedlen- 00054 (cropped).jpg
-dejbjerg | Dejbjerg wagon, Nationalmuseet Copenhagen.jpg
-hoby | Hoby bægerne 02.jpg
-nydam | Matthias Suessen Nydam boat Gottorf-5946.jpg
 goldhorns | Guldhorn worm.jpg
-jellingbig | Jelling Runestone-1 KIF 3558.jpg
 mammen | EB1911 Scandinavian Civilization - axe inlaid with silver.jpg
-skuldelev | Viking Ship Museum, Roskilde 01.jpg
-trelleborg | Trelleborg airphoto.JPG
-ladby | Rekonstruktion af Ladbyskibet.JPG
-danevirke | Waldemarsmauer.jpg
-absalon | Absalon statue, Copenhagen.jpg
 dannebrog | CA Lorentzen, Dannebrog falder ned fra himlen under Volmerslaget ved Lyndanisse Tallin i Estland den 15 juni 1219, 1809, KMS274, Statens Museum for Kunst.jpg
 jyskelov | Codex Holmiensis CE 1350.jpg
 saxo | Saxo original 001.jpg
-kalundborg | Vor Frue Kirke, Kalundborg 01.jpg
-ribe | Ribe Domkirke 2020.jpg
-tuse | Tuse-Kirke Kalkmalerier.jpg
+tuse | Tuse kirke (Tudse). Kalkmaleri.jpg
 finderup | Otto Bache - De sammensvorne rider fra Finderup.jpg
 visby | Carl Gustaf Hellqvist - Valdemar Atterdag Holding Visby to Ransom, 1361 - Google Art Project.jpg
-margrete | Sarcophagus of Margrete I, Roskilde cathedral.jpg
 kalmar | Dokument pt Kalmarunionen.jpeg
-gribshunden | Gribshunden 190903 DTS003.jpg
 christian2 | Michel Sittow - Portrait of the Danish King Christian II - Google Art Project.jpg
 bloodbath | Blodbadstavlan.jpg
-roskilde | Roskilde Cathedral aerial.jpg
 tausen | Hans Tausen - Jacob Kornerup efter maleri i Ribe Domkirke.jpg
 bible | Bible of Christian III 1550.jpg
 frederik2 | Hans Knieper - Portrait of Frederik II - KMS976 - Statens Museum for Kunst.jpg
 quadrant | Tycho-Brahe-Mural-Quadrant.jpg
-tapestry | 2017-08-02 Tapestries in Kronborg 04.jpg
 christian4 | Christian IV Pieter Isaacsz 1612.jpg
-crown4 | Christian IVs krone 01.jpg
-roundtower | Kopenhagen (DK), Runder Turm -- 2017 -- 1438.jpg
-exchange | Fra Københavns Børs horizontal rescued April 16th 2024.jpg
+exchange | Fra Københavns Børs.jpg
 wormianum | 1655 - Frontispiece of Museum Wormiani Historia.jpg
 leonora | Leonora Christina Ulfeldt (1647).jpg
 belts | Svenskene ut pa isen maleri av Johan Philip Lemke.jpg
 storm1659 | Stormen på København (F.C. Lund).jpg
 kogebay | Battle in køge bay-claus moinichen 1686.jpg
 juel | Niels Juel (Jacob Coning painting).jpg
-throne | Coronation Chair Denmark (King).jpg
 danskelov | Nicolai Abildgaard - Christian V Presents Danish Law 1683 - KMS1139f - Statens Museum for Kunst.jpg
 romer | Ole Rømer (Coning painting).jpg
 holberg | Jørgen Pedersen Roed - Portrait of Ludvig Holberg. Copy after Johan Roselius - NG.M.00185 - National Museum of Art, Architecture and Design.jpg
-frederik5 | Frederik V statue front.jpg
 caroline | Jens Juel, Caroline Mathilde, Christian VII's dronning, 1769, KMS3764, Statens Museum for Kunst.jpg
 struensee | Struensee Juel.jpg
 liberty | Eckersberg - Frihedsstøtten c. 1838.jpg
-tranquebar | Tranquebar - Skoklosters slott - 86273.tif
+tranquebar | Tranquebar - Skoklosters slott - 86273.tif | .042 .085 .958 .918
 goldcoast | G. Webster - Christiansborg, a Danish settlement on the Gold Coast Africa.jpg
 annaly | Frederik von Scholten - Annaly Plantage paa Øen Ste. Croix, tilhørende Kammerherre Roger O' Ferrall.png
 emancipation | EmancipationsplakatDWI1848.jpg
 egede | Hans Egede - Johan Horner.jpg
 aron | Kasape dræber høvdingen Oungortok.jpg
-tinganes | Tinganes, Tórshavn 2004.1.jpg
 reden | Slaget paa Reden (1801 painting).jpg
 bombardment | Copenhagen on fire 1807 by CW Eckersberg.jpg
 eidsvoll | Eidsvoll riksraad 1814.jpeg
 colosseum | CW Eckersberg, Udsigt gennem tre buer i Colosseums tredje stokværk, 1815, KMS3123, Statens Museum for Kunst.jpg
-thorvaldsen | Bertel Thorvaldsens self portrait-Thorvaldsens Museum.jpg
 artistsrome | Constantin Hansen, Et selskab af danske kunstnere i Rom, 1837, KMS3236, Statens Museum for Kunst.jpg
 kobke | Christen Købke, Udsigt fra Dosseringen ved Sortedamssøen mod Nørrebro, 1838, KMS359, Statens Museum for Kunst.jpg
 andersen | HCA 1836 by C.A. Jensen.jpg
@@ -81,41 +48,74 @@ kierkegaard | Kierkegaard.jpg
 grundtvig | N.F.S. Grundtvig (1831 painting).jpg
 assembly | Grundlovgivende rigsforsamling - Constantin Hansen full.jpg
 dania | Jerichau-Baumann - Danmark 1851.png
-landsoldat | Landsoldaten, Fredericia.jpg
 isted | Niels Simonsen - Slaget ved Isted den 25. juli 1850 - KMS847 - Statens Museum for Kunst.jpg
-istedlion | Toejhusmuseet Istedloeven Copenhagen.jpg
 retreat | Rückzug aus dem Danewerk 5-6. Februar 1864.jpg
 outposts | Vilhelm Rosenstand, Fra forposterne, 1864, 1896, KMS1515, Statens Museum for Kunst.jpg
 rolfkrake | Carl Neumann - Rolf Krake i Vemmingbund - 1864.png
 mill | Harald Slott-Møller - Stjerneklar nat ved Dybbøl Mølle.png
 poster1920 | Afstemningsplakat 1920, tegnet af Harald Slott-Møller.jpg
-whitehorse | Genforeningen 1920 Chr X på hest med en pige.jpg
 industry | P.S. Krøyer, Industriens Mænd, 1903-1904, Det Nationalhistoriske Museum på Frederiksborg.jpg
-dairy | Hjedding Andelsmejeri.jpg
 evicted | Erik Henningsen, Sat ud, 1892, KMS1454, Statens Museum for Kunst.jpg
 skagen | P S Krøyer 1899 - Sommeraften ved Skagens strand. Kunstneren og hans hustru.jpg
 fishermen | Michael Ancher - Vil han klare pynten - 1885.png
 blueroom | Anna Ancher - Sunlight in the blue room - Google Art Project.jpg
 hammershoi | Vilhelm Hammershøi, Interiør fra Strandgade 30, 1900.jpg
-women1915 | På sporet af Grundloven - Kvindetoget 01.jpg
-bohr | Niels Bohr - LOC - ggbain - 35303.jpg
-rasmussen | Men of the Second Thule Expedition.png
-stauning | Thorvald Stauning Speech.jpg
-april9 | Danish soldiers on 9 April 1940.jpg
-ride | King Christian X in Copenhagen 1940.jpg
-churchillclub | ChurchillClub.jpg
-rescueboat | Danish Rescue Boat (USHMM).jpg
-strike1944 | Barrikade på Nørrebrogade i København under folkestrejken. (7392698242).jpg
-liberation | Bredgade (København) flagsmykket i anledning af befrielsen (8631602894).jpg
-margrethe | Dronning Margrethe leder statsrådet 15.1.1972 (DH036650).jpg
-christiania | Christiania entrance.jpg
-bagsvaerd | Jørn Utzon (1918-2008) - Bagsværd Church (1976) - Zealand - Denmark - Flickr - Cederskjold Photo.jpg
-greatbelt | Storebælt Bridge IX.jpg
-oresund | Øresund Bridge from the air in September 2015.jpg
-katuaq | Katuaq2008.JPG
 
 [cut]
+aurochs | Urokseknoglen fra Ryemarksgård A38557- 00007.jpg
+amberbears | Amber bears.jpg
+midden | Archäologisches Museum Hamburg 006.JPG
+poskaer | Poskær Stenhus 2007.jpg
+skarpsalling | Skarpsallingkarret DO-9665 original.jpg
+hindsgavl | Hindsgavldolken - Do 2010 3259.jpg
+egtved | DO-4368-Egtvedpigens dragt.jpg
+vekso | Veksø-hjelmene DO-2348 original.jpg
+lurs | Lur-fra-Brudevælte-mose DO-4126 original.jpg
+tollund | Head - Tollundmanden.jpg
+hjortspring | Model af Hjortspringbåden F.I.6533.tif
+gundestrup | Gundestrupkarret DO-2338.tif
+dejbjerg | Dejbjergvognen DO-621 original.jpg
+hoby | Hoby bægerne 02.jpg
+nydam | Nydam-Boot 2015b.jpg
+jellingbig | Jelling Runestone-1 KIF 3558.jpg
+skuldelev | Skuldelev 3 in Vikingeskibsmuseet, Roskilde.JPG
+fyrkat | Viking house of Fyrkat 2015-07-29.jpg
+ladby | Model af Ladbyskibet i 1-10.JPG
+danevirke | Danevirke 1.JPG
+absalon | Statue of Absalon (Højbro Plads).jpg
+kalundborg | Vor Frue Kirke, Kalundborg 01.jpg
+ribe | Ribe Domkirke 2020.jpg
+margrete | Sarcophagus of Margrete I, Roskilde cathedral.jpg
+gribshunden | Gribshunden 190903 DTS003.jpg
+roskilde | Fasada katedry w Roskilde, 20220617 1200 6741.jpg
+tapestry | 2017-08-02 Tapestries in Kronborg 04.jpg
+crown4 | Crown of King Christian IV of Denmark.jpg
+roundtower | Copenhagen - Rundetårn - 2013.jpg
+throne | Coronation Chair Denmark (King).jpg
+frederik5 | Frederik 5 statue Amalienborg Copenhagen Denmark.jpg
+tinganes | Tinganes, Tórshavn 2004.1.jpg
+thorvaldsen | Bertel Thorvaldsens self portrait-Thorvaldsens Museum.jpg
+landsoldat | Den Tapre Landsoldat, Fredericia 2024 a.jpg
+istedlion | Istedløven 2.jpg
+whitehorse | Genforeningen 1920 Chr X på hest med en pige.jpg
+dairy | Hjedding Andelsmejeri.jpg
+women1915 | På sporet af Grundloven - Kvindetoget 01.jpg
+april9 | Danish army uniform M1923 enlisted.jpg
+ride | Christian X equestrian statue (Copenhagen) 02.jpg
+rescueboat | Danish Rescue Boat (USHMM).jpg
+v3 | Danish resistance armoured car.jpg
+liberation | Danish Resistance Armband Worn by Israel Donde.jpg
+christiania | Christiania bike - panoramio.jpg
+eggchair | Egg chair - Arne Jacobsen (1958).jpg
+greatbelt | Storebæltsbroen close.jpg
+oresund | Oresundsbron pyloner 20130525 0531F (8840149802).jpg
+katuaq | Katuaq2008.JPG
 sunchariot | Solvognen DO-6865 2000.jpg
 
 [bust]
+bohr | Niels Bohr - LOC - ggbain - 35303.jpg
+rasmussen | Ur Fred Goldbergs samling- Porträtt av Knud Rasmussen- DIG136286.tif
+stauning | Thorvald Stauning Speech.jpg
+churchillclub | ChurchillClub.jpg
+margrethe | Drottning Margrethe av Danmark.jpg
 nielsen | Carl Nielsen c. 1908 - Restoration.jpg
