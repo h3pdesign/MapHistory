@@ -56,7 +56,8 @@ for(const {id,title,load} of own){
       for(const [words,href] of w.links||[]){assert.ok(both(words),w.id);await leads(href,w.id)}
       for(const [name,href] of w.source||[])assert.ok(name&&/^https:\/\/(?!\S*wikipedia)\S+$/.test(href),w.id)
       const [wide,high,file,,licence]=pictures[w.id]
-      assert.ok(wide>0&&high>0&&file&&/^(Public domain|CC0|CC BY(-SA)? )/.test(licence),w.id)
+      // Without a file it is a model of this site, and leads to it.
+      assert.ok(wide>0&&high>0&&(file?/^(Public domain|CC0|CC BY(-SA)? )/.test(licence):w.links?.some(([,href])=>href.startsWith('#ships?ship='))),w.id)
       await there(`countries/${id}/${w.id}.webp`)
       if(wide>460||high>560)await there(`countries/${id}/large/${w.id}.avif`)
     }
