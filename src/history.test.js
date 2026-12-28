@@ -72,6 +72,12 @@ test('ancient shipwrecks have a mark of their own and lie before the Middle Ages
   assert.ok(all.every(r=>r[0]>=-2700&&r[0]<=700))
   for(const region of 'GRMUHPBJg')assert.ok(all.some(r=>r[2].includes(region)),region)
 })
+test('archaeological sites have a mark of their own and cover every continent',async()=>{
+  const all=(await records()).filter(r=>r[2].includes('ű'))
+  assert.ok(all.length>=190,String(all.length))
+  for(const region of 'GRSCIJFUælm')assert.ok(all.some(r=>r[2].includes(region)),region)
+  for(const [w,s,e,n] of [[-130,15,-60,60],[-82,-50,-35,12],[-12,35,45,71],[-18,-35,50,37],[45,-10,145,55],[110,-45,155,-10]])assert.ok(all.some(r=>r[5]>=w&&r[5]<=e&&r[6]>=s&&r[6]<=n),w+' '+s)
+})
 test('the Great Depression reaches every continent and names each event once',async()=>{
   const all=(await records()).filter(r=>r[2].includes('ñ'))
   assert.ok(all.length>=50,String(all.length))

@@ -114,7 +114,7 @@
 /* Cards with small pictures, in one to three rows that scroll sideways together. */
 .wide .shelf:not([hidden]){grid-template:repeat(3,auto)/none;grid-auto-flow:column;grid-auto-columns:calc((100% - 32px)/5);gap:8px;padding:16px 20px 18px;overflow-x:auto;scrollbar-width:thin;scroll-padding:20px;scroll-snap-type:x proximity}
 .wide .shelf.rows2:not([hidden]){grid-template-rows:repeat(2,auto)}
-.wide .shelf.rows1:not([hidden]){grid-template-rows:auto;grid-auto-columns:minmax(0,1fr)}
+.wide .shelf.rows1:not([hidden]){grid-template-rows:auto;grid-auto-columns:minmax(158px,1fr)}
 .shelf li{scroll-snap-align:start}
 .wide .shelf a{flex-direction:row;align-items:center;justify-content:start;gap:11px;min-height:64px;padding:6px 10px 6px 6px;border:0;border-radius:9px;background:var(--soft)}
 .wide .shelf a:hover{background:color-mix(in srgb,var(--shade,var(--accent)) 14%,var(--surface))}

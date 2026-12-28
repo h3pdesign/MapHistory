@@ -11,6 +11,8 @@ Then the heights in decimetres above the sea, row by row, each as the difference
 A region with a `garden` has five more lists at the end, all places and lengths in decimetres: courts and squares (rings painted as gravel),
   lawns in them (number of rings, then each ring), hedges as lines (width, height, number of points, points), hedges and box as areas (height,
   number of rings, then each ring), beds (kind, number of rings, then each ring), kind 0 flowers, 1 white gravel.
+A region with `oldtown` is the finer land of an old town in a wider region: `street` is the least width of its streets in decimetres, `squares`
+writes squares and lawns, and its measured houses come from scripts/castle_oldtown.py, so the lists leave them out.
 Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them. The castle that bears the name of
 the region may be such a palace too (`survey` in its file).
 
@@ -40,6 +42,7 @@ from scipy.spatial import cKDTree
 from shapely import make_valid, unary_union
 from shapely.geometry import LineString, Point, Polygon, box
 
+import castle_oldtown as oldtown
 import castle_survey as survey
 
 root = Path(__file__).resolve().parents[1]
@@ -51,7 +54,9 @@ REGIONS = {'potsdam': dict(office='bb', frame=(13.004, 52.3895, 13.104, 52.4245)
                             castles=['potsdam', 'sanssouci', 'orangerieschloss', 'neuespalais', 'charlottenhof', 'marmorpalais', 'cecilienhof', 'babelsberg', 'glienicke'],
                             # Circles (x, z to the south, radius) round the garden buildings that src/castles/potsdamPark.js draws; the names of the wide avenues.
                             drawn=[(0, 118, 16), (-869, -644, 15), (-718, -545, 22), (-892, 84, 11), (-906, -105, 17), (248, -268, 58), (611, -291, 20), (215, -312, 17), (244, -317, 11), (698, -228, 13), (852, -205, 21), (765, 25, 52), (-268, 405, 42), (455, -950, 50)],
-                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}, bare={'neuespalais': 205}),
+                            insets=['potsdamtown'], open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}, bare={'neuespalais': 205}),
+           # The old town: every house comes from scripts/castle_oldtown.py. street: how wide the streets are at least, in decimetres, from house to house; squares: paved squares and lawns.
+           'potsdamtown': dict(office='bb', step=5, frame=(13.0466, 52.3930, 13.0663, 52.4049), parks=['Platz der Einheit', 'Neuer Lustgarten', 'Freundschaftsinsel', 'Ehrenfriedhof Bassinplatz'], castles=['potsdamtown'], open=None, avenues={}, street=150, squares=True, oldtown=True),
            # One palace with its park: finer land, trees after the crowns of summer.
            'charlottenburg': dict(zone=25833, office='be', step=5, frame=(13.2845, 52.5165, 13.3085, 52.5325), parks=['Schlosspark Charlottenburg'], castles=['charlottenburg'],
                                   # Belvedere, Mausoleum, and the New Pavilion, which the palace draws.
@@ -85,6 +90,9 @@ REGIONS = {'potsdam': dict(office='bb', frame=(13.004, 52.3895, 13.104, 52.4245)
                                    # The garden buildings of src/castles/coburghofgarten.js.
                                    drawn=[(-267, 93, 14), (-185, 118, 14), (-225, 108, 14), (-71, 159, 8), (-40, -90, 32), (-78, -67, 26), (-202, 338, 26)], open=None, avenues={},
                                    bare={'coburg': 190, 'ehrenburg': 200}),
+           # A city between its churches and the castle in the lake; src/castles/schwerinGarden.js draws theatre and museum.
+           'schwerindom': dict(zone=25833, office='mv', step=12, frame=(11.3995, 53.6165, 11.4440, 53.6390), parks=['Schlossgarten', 'Burggarten'], castles=['schwerindom', 'schwerinschelf', 'schwerinpaul', 'schwerin'],
+                               drawn=[(176, 302, 48), (254, 357, 40)], open=None, avenues={}, bare={'schwerindom': 300, 'schwerinschelf': 190, 'schwerinpaul': 190, 'schwerin': 150}),
            # Two castles across a valley, without a park; `tall`: the usual height of a house that the survey does not show.
            'werra': dict(zone=25832, office='thhe', step=15, frame=(9.8890, 51.3090, 9.9550, 51.3475), castles=['hanstein', 'ludwigstein'], tall=7)}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110, 'trunk': 110, 'motorway': 125, 'unclassified': 60}
@@ -212,6 +220,15 @@ def garden(region, read, rings, rise, x0, y1, woods):
     return out
 
 
+def paved(read, rings):
+    """The paved squares of a town and the lawns in them, in the form of a garden without hedges and beds."""
+    ring = lambda r: [len(r.coords) - 1, *(v for x, y in list(r.coords)[:-1] for v in (round(x * 10), round(-y * 10)))]
+    courts = [p.simplify(.4) for row, shape in read('land_use') if row['class'] in ('pedestrian', 'plaza') and 'Polygon' in shape.geom_type for p in rings(shape, 60)]
+    lawns = [p.simplify(.4) for row, shape in read('land_use') if row['class'] in ('grass', 'park', 'garden', 'village_green', 'cemetery') and 'Polygon' in shape.geom_type for p in rings(shape, 40)]
+    print(len(courts), 'squares', len(lawns), 'lawns')
+    return [*many(courts), *(v for p in courts for v in ring(p.exterior)), *many(lawns), *(v for p in lawns for v in [1 + len(p.interiors), *(v for r in (p.exterior, *p.interiors) for v in ring(r))]), *[0] * 6]
+
+
 def main(name):
     region = REGIONS[name]
     STEP, office = region.get('step', 8), region.get('office')
@@ -286,7 +303,8 @@ def main(name):
     palaces = [c for c in region['castles'] if c != name or measured(c)]
     near = [Point(*local.transform(*spot(c))) for c in palaces]
     squares = unary_union([box(p.x - 246, p.y - 246, p.x + 246, p.y + 246) for p in near])
-    round_ = unary_union([p.buffer(region.get('bare', {}).get(c, 170)) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region.get('drawn', [])] + squared(region, 'clear'))
+    round_ = unary_union([p.buffer(region.get('bare', {}).get(c, 170)) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region.get('drawn', [])] + squared(region, 'clear')
+                         + ([Polygon([(x, -z) for x, z in oldtown.TOWNS[name]])] if 'oldtown' in region else []))
     own_ = unary_union(squared(region, 'clear'))
 
     # What the finer land of another region draws, and the circles that a castle fills with the city around it.
@@ -304,7 +322,8 @@ def main(name):
             tall.append(row.get('height') or region.get('tall', 6 if level else 0))
     built = rasterize([p.buffer(1.5) for p in houses], high.shape, transform=from_origin(x0 - .5, y1 + .5, 1, 1)).astype(bool)
     wet = rasterize([water], high.shape, transform=from_origin(x0 - .5, y1 + .5, 1, 1)).astype(bool)
-    rise = high - ndimage.map_coordinates(ground, np.mgrid[:high.shape[0], :high.shape[1]] / STEP, order=1, mode='nearest')
+    # Mecklenburg-Vorpommern gives the height above the ground itself.
+    rise = high if office == 'mv' else high - ndimage.map_coordinates(ground, np.mgrid[:high.shape[0], :high.shape[1]] / STEP, order=1, mode='nearest')
 
     # Trees: the tops of what stands higher than 4 m beside the houses, closer together in the parks.
     leaves = np.where(~np.isfinite(rise) | (rise > 45), 0, rise)
@@ -350,6 +369,8 @@ def main(name):
         if 'parks' in region and row['class'] in ('footway', 'service', 'path', 'steps', 'cycleway', 'track') and not part.intersects(around):
             continue
         broad = region.get('avenues', {}).get((row['names'] or {}).get('primary'), WIDE[row['class']])
+        if row['class'] in ('pedestrian', 'living_street', 'residential', 'tertiary', 'secondary', 'primary', 'unclassified'):
+            broad = max(broad, region.get('street', 0))
         ways += [(broad, half(p.coords)) for p in getattr(part, 'geoms', [part]) if p.geom_type == 'LineString' and p.length > 4]
     out += [*many(ways), *(v for width, points in ways for v in (width, len(points) // 2, *points))]
     shapes = [[], [], []]
@@ -388,6 +409,8 @@ def main(name):
     out += [*many(town), *(v for house in town for v in house)]
     if 'garden' in region:
         out += garden(region, read, rings, rise, x0, y1, woods)
+    if 'squares' in region:
+        out += paved(read, rings)
     # The 30 metre grid of the region's own .dem (scripts/castle_land.py) gets the measured ground, without trees.
     own = root / f'public/castles/{name}.dem'
     if own.exists() and not (office == 'be' and name in palaces):

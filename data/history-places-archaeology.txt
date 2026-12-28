@@ -1,0 +1,132 @@
+ArcAcacus 10.42 24.83 Tadrart Acacus~Tadrart Acacus
+ArcAinGhazal 35.976 31.988 Ain Ghazal, Amman~Ain Ghasal, Amman
+ArcAlFaw 45.166 19.783 Qaryat al-Faw~Qaryat al-Faw
+ArcAlta 23.18 69.946 Alta~Alta
+ArcAltamira -4.119 43.377 Altamira~Altamira
+ArcAphrodisias 28.724 37.709 Aphrodisias~Aphrodisias
+ArcAreni 45.204 39.731 Areni-1 cave~Höhle Areni-1
+ArcArkaim 59.571 52.649 Arkaim~Arkaim
+ArcArslantepe 38.361 38.382 Arslantepe~Arslantepe
+ArcArzhan 93.65 52.05 Arzhan~Arschan
+ArcAsikli 34.23 38.349 Aşıklı Höyük~Aşıklı Höyük
+ArcBamiyan 67.827 34.832 Bamiyan~Bamiyan
+ArcBanditaccia 12.103 42.008 Banditaccia, Cerveteri~Banditaccia, Cerveteri
+ArcBatOman 56.745 23.27 Bat~Bat
+ArcBegramHoard 69.32 35.0 Begram~Begram
+ArcBhimbetka 77.613 22.938 Bhimbetka~Bhimbetka
+ArcBilzingsleben 11.068 51.283 Bilzingsleben~Bilzingsleben
+ArcBiskupin 17.745 52.789 Biskupin~Biskupin
+ArcBlombos 21.218 -34.414 Blombos Cave~Blombos-Höhle
+ArcBorobudurTemple 110.2038 -7.6079 Borobudur~Borobudur
+ArcBotai 67.65 53.31 Botai~Botai
+ArcBoxgrove -0.71 50.87 Boxgrove~Boxgrove
+ArcButrintColony 20.0204 39.7456 Butrint~Butrint
+ArcCahuachi -75.117 -14.818 Cahuachi~Cahuachi
+ArcCapivara -42.55 -8.83 Serra da Capivara~Serra da Capivara
+ArcCarmel 34.966 32.671 Caves of Mount Carmel~Höhlen am Karmel
+ArcCasarabe -64.62 -14.99 Cotoca, Llanos de Mojos~Cotoca, Llanos de Mojos
+ArcCayonu 39.726 38.216 Çayönü~Çayönü
+ArcCerroSechin -78.259 -9.48 Cerro Sechín~Cerro Sechín
+ArcChinchorro -70.31 -18.49 Arica~Arica
+ArcChoirokoitia 33.343 34.797 Choirokoitia, Cyprus~Choirokoitia, Zypern
+ArcCoa -7.1 41.03 Côa valley~Côa-Tal
+ArcCosquer 5.45 43.203 Cosquer Cave~Cosquer-Höhle
+ArcCuevaManos -70.655 -47.156 Cueva de las Manos~Cueva de las Manos
+ArcDanebury -1.535 51.137 Danebury~Danebury
+ArcDiepkloof 18.453 -32.387 Diepkloof Rock Shelter~Felsdach von Diepkloof
+ArcDmanisi 44.34 41.336 Dmanisi~Dmanissi
+ArcDolniVestonice 16.654 48.884 Dolní Věstonice~Dolní Věstonice (Unterwisternitz)
+ArcDongSon 105.7981 19.7939 Đông Sơn~Đông Sơn
+ArcDrakensberg 29.4 -29.05 Drakensberg~Drakensberge
+ArcErebuni 44.538 40.1405 Erebuni, Yerevan~Erebuni, Jerewan
+ArcGamzigrad 22.186 43.899 Gamzigrad (Felix Romuliana)~Gamzigrad (Felix Romuliana)
+ArcGaya 128.256 35.725 Jisan-dong, Goryeong~Jisan-dong, Goryeong
+ArcGla 23.182 38.484 Gla~Gla
+ArcGlauberg 9.007 50.306 Glauberg~Glauberg
+ArcGobustan 49.375 40.11 Gobustan~Gobustan
+ArcGonurDepe 62.038 38.214 Gonur Depe~Gonur Depe
+ArcGordionMound 32.0115 39.6556 Gordion~Gordion
+ArcGuachimontones -103.836 20.695 Guachimontones, Teuchitlán~Guachimontones, Teuchitlán
+ArcGuila -96.3089 16.9753 Guilá Naquitz~Guilá Naquitz
+ArcHacilar 30.084 37.575 Hacılar~Hacılar
+ArcHappisburgh 1.537 52.825 Happisburgh~Happisburgh
+ArcHazor 35.568 33.018 Hazor~Hazor
+ArcHegraTombs 37.955 26.791 Hegra (Mada’in Salih)~Hegra (Mada’in Salih)
+ArcHili 55.79 24.293 Hili, Al Ain~Hili, Al Ain
+ArcHochdorfKelt 9.0097 48.8886 Hochdorf an der Enz~Hochdorf an der Enz
+ArcHohleFels 9.755 48.379 Hohle Fels~Hohle Fels
+ArcHuacaPrieta -79.307 -7.924 Huaca Prieta~Huaca Prieta
+ArcIssyk 77.44 43.36 Issyk~Issyk (Esik)
+ArcJebelIrhoud -8.873 31.855 Jebel Irhoud~Jebel Irhoud
+ArcJiroft 57.79 28.45 Konar Sandal, Jiroft~Konar Sandal, Dschiroft
+ArcKapova 57.065 53.044 Shulgan-Tash (Kapova Cave)~Schulgan-Tasch (Kapowa-Höhle)
+ArcKarampuang 119.65 -4.93 Leang Karampuang, Sulawesi~Leang Karampuang, Sulawesi
+ArcKazanlakTomb 25.3993 42.6257 Kazanlak~Kasanlak
+ArcKhorRori 54.434 17.039 Khor Rori~Khor Rori
+ArcKondoa 35.834 -4.724 Kondoa~Kondoa
+ArcKoobiFora 36.1872 3.9478 Koobi Fora~Koobi Fora
+ArcKostenki 39.05 51.39 Kostenki~Kostjonki
+ArcKotosh -76.279 -9.931 Kotosh~Kotosh
+ArcKrapina 15.86 46.165 Krapina~Krapina
+ArcKrzemionki 21.5 50.967 Krzemionki~Krzemionki
+ArcKuelap -77.923 -6.418 Kuélap~Kuélap
+ArcKuk 144.33 -5.784 Kuk Swamp~Kuk-Sumpf
+ArcLaBastida -1.56 37.763 La Bastida, Totana~La Bastida, Totana
+ArcLachish 34.849 31.565 Lachish~Lachisch
+ArcLaetoli 35.193 -3.224 Laetoli~Laetoli
+ArcLefkandi 23.683 38.413 Lefkandi~Lefkandi
+ArcLenggong 100.97 5.12 Lenggong valley~Lenggong-Tal
+ArcLomekwi 35.8503 3.9108 Lomekwi~Lomekwi
+ArcMaidenCastle -2.468 50.695 Maiden Castle~Maiden Castle
+ArcMesAynak 69.305 34.265 Mes Aynak~Mes Aynak
+ArcMezhyrich 31.4033 49.6355 Mezhyrich~Meschyritsch
+ArcMonteVerde -73.204 -41.505 Monte Verde~Monte Verde
+ArcMountSandel -6.66 55.115 Mount Sandel~Mount Sandel
+ArcMurujuga 116.8 -20.6 Murujuga, Burrup Peninsula~Murujuga, Burrup-Halbinsel
+ArcMySon 108.124 15.764 Mỹ Sơn~Mỹ Sơn
+ArcNahalMishmar 35.36 31.38 Cave of the Treasure, Nahal Mishmar~Schatzhöhle, Nahal Mischmar
+ArcNemrutDag 38.741 37.981 Nemrut Dağ~Nemrut Dağ
+ArcNiah 113.781 3.815 Niah Caves~Höhlen von Niah
+ArcNuzi 44.255 35.302 Nuzi, Yorgan Tepe~Nuzi, Yorgan Tepe
+ArcOhalo 35.57 32.72 Ohalo II, Sea of Galilee~Ohalo II, See Genezareth
+ArcOhinga 34.326 -0.891 Thimlich Ohinga~Thimlich Ohinga
+ArcOlduvai 35.35 -2.99 Olduvai Gorge~Olduvai-Schlucht
+ArcOmoValley 35.97 4.8 Lower Omo valley~Unteres Omo-Tal
+ArcOnega 35.99 61.68 Cape Besov Nos, Lake Onega~Kap Bessow Nos, Onegasee
+ArcPantalica 15.027 37.142 Pantalica~Pantalica
+ArcPazyryk 88.07 50.74 Pazyryk~Pasyryk
+ArcPileDwellings 9.227 47.725 Unteruhldingen, Lake Constance~Unteruhldingen, Bodensee
+ArcPoemmelte 11.800 51.997 Pömmelte~Pömmelte
+ArcPrambananTemple 110.4915 -7.752 Prambanan~Prambanan
+ArcQalatBahrain 50.52 26.233 Qal’at al-Bahrain~Qal’at al-Bahrain
+ArcRealAlto -80.6536 -2.3653 Real Alto~Real Alto
+ArcRisingStar 27.7092 -26.0204 Rising Star Cave~Rising-Star-Höhle
+ArcSamaipata -63.819 -18.178 El Fuerte de Samaipata~El Fuerte de Samaipata
+ArcSangiran 110.84 -7.45 Sangiran~Sangiran
+ArcSantaAna -79.13 -4.63 Santa Ana-La Florida~Santa Ana-La Florida
+ArcSarazm 67.46 39.508 Sarazm~Sarasm
+ArcSchoeningen 10.99 52.135 Schöningen~Schöningen
+ArcShanidar 44.2433 36.8006 Shanidar Cave~Höhle von Shanidar
+ArcSialk 51.4022 33.9689 Tepe Sialk, Kashan~Tepe Sialk, Kaschan
+ArcSigiriya 80.76 7.957 Sigiriya~Sigiriya
+ArcSokhta 61.327 30.594 Shahr-e Sukhteh~Schahr-e Suchte
+ArcSriKsetra 95.29 18.81 Sri Ksetra~Sri Ksetra
+ArcSungir 40.505 56.176 Sungir~Sungir
+ArcSveshtari 26.766 43.745 Sveshtari~Sweschtari
+ArcTanbaly 75.535 43.803 Tanbaly~Tamgaly
+ArcTanum 11.34 58.701 Tanum~Tanum
+ArcTarquiniaTombs 11.785 42.249 Tarquinia~Tarquinia
+ArcTassili 9 25.5 Tassili n’Ajjer~Tassili n’Ajjer
+ArcTellBrak 41.0586 36.6678 Tell Brak~Tell Brak
+ArcTeyuna -73.925 11.038 Ciudad Perdida (Teyuna)~Ciudad Perdida (Teyuna)
+ArcTierradentro -76.034 2.582 Tierradentro~Tierradentro
+ArcToumai 17.49 16.25 Toros-Menalla, Chad~Toros-Menalla, Tschad
+ArcTsodilo 21.733 -18.75 Tsodilo~Tsodilo
+ArcTurunuelo -6.0647 38.9492 Turuñuelo, Guareña~Turuñuelo, Guareña
+ArcTwyfelfontein 14.373 -20.596 Twyfelfontein~Twyfelfontein
+ArcUkok 87.55 49.32 Ukok plateau~Ukok-Hochebene
+ArcUpano -78.09 -2.13 Upano valley~Upano-Tal
+ArcValcamonica 10.347 46.027 Capo di Ponte, Val Camonica~Capo di Ponte, Val Camonica
+ArcVillaCasale 14.334 37.365 Villa Romana del Casale~Villa Romana del Casale
+ArcWillendorf 15.399 48.323 Willendorf~Willendorf
+ArcWritingOnStone -111.617 49.082 Writing-on-Stone (Áísínai’pi)~Writing-on-Stone (Áísínai’pi)
