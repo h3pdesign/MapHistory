@@ -1,4 +1,4 @@
-import {createElement,ArrowRight,MessageSquarePlus,Search} from 'lucide'
+import {createElement,ArrowRight,MessageSquarePlus,MessageSquareWarning,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
@@ -377,9 +377,9 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
-    if(!app)q('.ask').innerHTML=`<div><h2>${t('Is something missing?','Fehlt etwas?')}</h2>
-      <p>${t('Ask for a vehicle, a city, a historic site or an object, and see what others would like.','Wünschen Sie sich ein Fahrzeug, eine Stadt, eine historische Stätte oder einen Gegenstand und sehen Sie, was andere sich wünschen.')}</p></div>
-      <ul><li><a href="${links.request}">${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a></li></ul>`
+    if(!app)q('.ask').innerHTML=`<div><h2>${t('Is something missing or wrong?','Fehlt etwas oder ist etwas falsch?')}</h2>
+      <p>${t('Ask for a vehicle, a city, a historic site or an object, and see what others would like. If you find an error, report it: each one is checked against sources.','Wünschen Sie sich ein Fahrzeug, eine Stadt, eine historische Stätte oder einen Gegenstand und sehen Sie, was andere sich wünschen. Wenn Sie einen Fehler finden, melden Sie ihn: Jeder wird anhand von Quellen geprüft.')}</p></div>
+      <ul><li><a href="${links.request}">${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a></li><li><a href="${links.report}">${createElement(MessageSquareWarning).outerHTML}${t('Report an error','Fehler melden')}</a></li></ul>`
     q('.author').innerHTML=`${signaturePicture}<div><h2>${t('About','Über mich')}</h2>
       <p>${t('I am Hilthart Pedersen, h3p for short: data analyst, photographer and app developer in Germany, with a love of archaeology, history and technology. In a book, two events are two entries in a list. On one map, in one year, they become one moment. That is what I am after with Orbiseum.','Ich bin Hilthart Pedersen, kurz h3p: Datenanalyst, Fotograf und App-Entwickler in Deutschland, mit einer Leidenschaft für Archäologie, Geschichte und Technik. Im Buch sind zwei Ereignisse zwei Einträge in einer Liste. Auf einer Karte, im selben Jahr, werden sie zu einem Augenblick. Darum geht es mir bei Orbiseum.')}</p></div>
       ${app?'':`<ul>${[['about.me','https://about.me/hilthartpedersen'],['h3p.me','https://h3p.me'],[t('My other apps','Meine anderen Apps'),'https://apps-h3p.com'],['GitHub','https://github.com/h3pdesign']].map(([name,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`}`

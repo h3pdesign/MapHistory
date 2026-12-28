@@ -1,0 +1,43 @@
+name: Tell visitors about their error reports
+# Whoever reported an error gets a mail from GitHub for each comment, but none for a label. So every step of a report leaves one, see docs/error-reports.md.
+# The texts are fixed: nothing a stranger wrote goes into this script.
+on:
+  issues:
+    types: [opened, labeled, closed]
+permissions:
+  issues: write
+concurrency:
+  group: error-${{ github.event.issue.number }}-${{ github.event.action }}-${{ github.event.label.name }}
+jobs:
+  tell:
+    if: contains(github.event.issue.labels.*.name, 'error')
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          STEP: ${{ github.event.action == 'labeled' && github.event.label.name || github.event.action == 'closed' && github.event.issue.state_reason || github.event.action }}
+        run: |
+          case "$STEP" in
+            opened) text='**Thank you for your report.** Reports are read once a month and checked against sources with the help of Claude, an AI. You get a message here with the result.
+
+          **Vielen Dank für Ihre Meldung.** Meldungen werden einmal im Monat gelesen und mit Hilfe der KI Claude anhand von Quellen geprüft. Das Ergebnis erfahren Sie hier.' ;;
+            confirmed) text='**Status: confirmed.** You are right, this is an error. It is going to be corrected.
+
+          **Status: bestätigt.** Sie haben recht, das ist ein Fehler. Er wird berichtigt.' ;;
+            question) text='**Status: more details needed.** The error could not be found or checked with this description. Please write below on which page you saw it, what exactly is wrong, and if possible a source.
+
+          **Status: Rückfrage.** Mit dieser Beschreibung ließ sich der Fehler nicht finden oder prüfen. Bitte schreiben Sie unten, auf welcher Seite Sie ihn gesehen haben, was genau falsch ist, und wenn möglich eine Quelle.' ;;
+            completed) text='**Status: corrected.** The correction is on [Orbiseum](https://orbiseum.com/). Thank you for your help.
+
+          **Status: berichtigt.** Die Berichtigung ist auf [Orbiseum](https://orbiseum.com/) zu sehen. Danke für Ihre Hilfe.' ;;
+            duplicate) text='Someone else has reported this error already. It is dealt with there.
+
+          Diesen Fehler hat schon jemand gemeldet. Er wird dort bearbeitet.' ;;
+            not_planned) text='**Status: not changed.** The check did not confirm an error. If you have a source that says otherwise, write it below, and it will be looked at again.
+
+          **Status: nicht geändert.** Die Prüfung hat keinen Fehler bestätigt. Wenn Sie eine Quelle haben, die etwas anderes sagt, schreiben Sie sie unten auf, dann wird es noch einmal geprüft.' ;;
+            *) exit 0 ;;
+          esac
+          gh issue comment "$NUMBER" --body "$text"

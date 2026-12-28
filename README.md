@@ -124,7 +124,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Chemistry](https://orbiseum.com/#chemistry) | All 118 elements in 3D, a laboratory, and a table to combine them |
 | [Old maps](https://orbiseum.com/#maps?all) | Old maps framed in halls, each to lay over the terrain in 3D |
 
-Visitors can [request an exhibit](https://orbiseum.com/#request) and see how many others want the same, see [requests](docs/requests.md).
+Visitors can [request an exhibit](https://orbiseum.com/#request) and see how many others want the same, see [requests](docs/requests.md). They can also [report an error](https://orbiseum.com/#report) from every page, see [error reports](docs/error-reports.md).
 
 ## On the phone
 

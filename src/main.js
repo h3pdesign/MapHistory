@@ -592,6 +592,12 @@ const trail=startTrail({history,location,capture,restore,busy:()=>opening>0,firs
 addEventListener('popstate',e=>trail.follow(e.state))
 const openLink=hash=>{
   const id=sectionOf(hash)
+  // Lies over the present view and is no view itself.
+  if(id==='report'){
+    if(location.hash===hash)setLink(links[section]||links.start)
+    import('./report.js').then(r=>r.openReport()).catch(e=>notice(e.message,7000))
+    return id
+  }
   if(id)go(id,hash)
   return id
 }
@@ -692,9 +698,10 @@ async function openRegion(region,how){
   }
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
-const first=sectionOf(location.hash)||'start'
-go(first,location.hash||links[first],()=>{}).finally(()=>{
+const reporting=sectionOf(location.hash)==='report',first=!reporting&&sectionOf(location.hash)||'start'
+go(first,!reporting&&location.hash||links[first],()=>{}).finally(()=>{
   document.documentElement.classList.add('ready')
+  if(reporting)openLink(links.report)
   if(!start)setTimeout(()=>loadStart().catch(()=>{}),300)
   // The app uncovers the page once the view is drawn, two frames later.
   if(touchApp)requestAnimationFrame(()=>requestAnimationFrame(()=>touchApp.postMessage({ready:'yes'})))

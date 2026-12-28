@@ -24,11 +24,11 @@
 .askKinds label:has(:checked){border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
 .askKinds label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
 .askRow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#request .askField{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:6px;min-width:0;margin:0;font-size:13.5px;font-weight:600;color:var(--text)}
+:is(#request,#report) .askField{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;justify-content:stretch;gap:6px;min-width:0;margin:0;font-size:13.5px;font-weight:600;color:var(--text)}
 .askField small{margin-left:7px;font-size:12px;font-weight:400;color:var(--muted)}
-#request .askField :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;height:44px;margin:0;padding:0 12px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font:400 16px/1.45 inherit;font-family:inherit}
-#request .askField select{appearance:auto;padding-right:8px}
-#request .askField textarea{height:auto;padding:10px 12px;resize:vertical}
+:is(#request,#report) .askField :is(input,select,textarea){box-sizing:border-box;width:100%;min-width:0;height:44px;margin:0;padding:0 12px;border:1px solid var(--edge);border-radius:9px;background:var(--surface);color:var(--text);font-family:inherit;font-size:16px;font-weight:400;line-height:1.45}
+:is(#request,#report) .askField select{appearance:auto;padding-right:8px}
+:is(#request,#report) .askField textarea{height:auto;padding:10px 12px;resize:vertical}
 .askField ::placeholder{color:var(--muted);opacity:1}
 .askKnown{display:grid;gap:14px;margin-top:-6px}
 .askKnown:empty{display:none}
@@ -43,7 +43,7 @@
 .askKnown small,.askKnown p{font-size:12.5px;color:var(--muted)}
 .askKnown p{margin:6px 0 0}
 .askSend{display:flex;align-items:center;gap:18px}
-#request .askSend .primary{display:flex;flex:none;align-items:center;gap:9px;width:auto;height:46px;margin:0;padding:0 20px}
+:is(#request,#report) .askSend .primary{display:flex;flex:none;align-items:center;gap:9px;width:auto;height:46px;margin:0;padding:0 20px}
 .askSend svg{width:16px;height:16px}
 .askSend p,.askNote{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .askChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
@@ -125,7 +125,7 @@
   .askKinds{grid-template-columns:repeat(3,minmax(0,1fr))}
   .askRow{gap:12px}
   .askSend{flex-direction:column;align-items:stretch;gap:10px}
-  #request .askSend .primary{justify-content:center}
+  :is(#request,#report) .askSend .primary{justify-content:center}
   .askList>ol:not(.askSteps)>li{grid-template-columns:62px minmax(0,1fr)}
   .askList li .askJoin{grid-column:2;justify-self:start}
 }
