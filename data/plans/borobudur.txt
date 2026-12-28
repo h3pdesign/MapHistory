@@ -1,0 +1,10 @@
+# Borobudur. Terraces and stupas after OpenStreetMap, dates after https://whc.unesco.org/en/list/592 .
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+g|9|800|1000|~|-||rect:110.20383,-7.60794,190,190,0
+g|9|1814||~|-||rect:110.20383,-7.60794,190,190,0
+t|0|800|1000||Borobudur|Borobudur|every:building;temple;0;110.2028,-7.6090 110.2049,-7.6090 110.2049,-7.6069 110.2028,-7.6069|A hill covered with stone: five square terraces, three round ones with 72 pierced stupas, and a great stupa on top. Pilgrims walk upward along 2,500 square metres of reliefs, from the world of desire to the world without form.|Ein mit Stein verkleideter Hügel: fünf quadratische Terrassen, drei runde mit 72 durchbrochenen Stupas und zuoberst ein großer Stupa. Pilger steigen an 2500 Quadratmetern Reliefs entlang von der Welt der Begierden zur Welt ohne Form.
+t|0|1814|||Borobudur|Borobudur|every:building;temple;0;110.2028,-7.6090 110.2049,-7.6090 110.2049,-7.6069 110.2028,-7.6069|Freed from forest and ash after 1814. From 1973 to 1983 it was taken apart, given drains and concrete below, and set up again.|Nach 1814 von Wald und Asche befreit. Von 1973 bis 1983 wurde er abgetragen, mit Abflüssen und Beton unterbaut und wieder aufgesetzt.
+g|9|1001|1813|?|-||rect:110.20383,-7.60794,190,190,0
+j|0|1001|1813|~|Overgrown hill|Überwachsener Hügel|l:110.20383,-7.60794|After the court left central Java the temple lay under ash and forest.|Nachdem der Hof Mitteljava verlassen hatte, lag der Tempel unter Asche und Wald.
+j|1|1814|||Dagi Hill|Dagi-Hügel|l:110.20027,-7.60278
+r|1|800|1000|?|Way toward Pawon and Mendut|Weg nach Pawon und Mendut|line:110.20475,-7.60794 110.2070,-7.6078 110.2090,-7.6072|The three temples stand on one line. A processional way between them is assumed.|Die drei Tempel stehen auf einer Linie. Ein Prozessionsweg zwischen ihnen wird vermutet.

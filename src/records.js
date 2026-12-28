@@ -23,6 +23,8 @@ export function records(){
       if(row[2].includes('n'))row[3]='w'
       // So do ancient shipwrecks and their finds, with the mark z.
       if(row[2].includes('z'))row[3]='s'
+      // And archaeological sites, with the mark ű.
+      if(row[2].includes('ű'))row[3]='e'
       // And what only a saga tells, with the mark Þ. The letter þ alone stands for the theme of the sagas.
       if(row[2].includes('Þ'))row[3]='t'
     }
