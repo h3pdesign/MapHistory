@@ -43,7 +43,7 @@ export const info=()=>({
   })})),
   maps:Object.entries(groups).map(([id,name])=>({name,maps:maps.filter(m=>m.group===id).map(({id,label,credit})=>({id,label,credit}))})),
   closeUps:entries.flatMap(m=>m.closeUps||[]),
-  voyages:voyages.filter(v=>v.words).map(({file,id,area,year,words,label})=>({file,id,area,year,words:words.source,label})),
+  voyages:voyages.map(({file,id,area,year,words,name,label,events})=>({file,id,area,year,words:words?.source,name,label,events:events?.map(([year,words,at])=>({year,words:words.source,at:Date.parse(at+'Z')/6e4}))})),
   faiths:Object.entries(faithNames).map(([kind,name])=>({kind:Number(kind),name,tone:tints[kind]}))
 })
 
@@ -249,7 +249,7 @@ const api={
   // A campaign that plays by day and hour. The app has the clock and sends it with each view.
   playDays(next){
     sailing=next
-    say({voyage:{count:++voyageCount,name:next.name,clock:next.clock,byDay:next.byDay,moments:next.moments.map(([at,en,de,text,german,view,scene])=>({at,name:[en,de],text:[text,german],view,scene}))}})
+    say({voyage:{count:++voyageCount,name:next.name,clock:next.clock,byDay:next.byDay,squadrons:next.squadrons,moments:next.moments.map(([at,en,de,text,german,view,scene])=>({at,name:[en,de],text:[text,german],view,scene}))}})
   },
   playable(file,run){
     playable.set(file,run)
