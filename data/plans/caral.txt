@@ -1,0 +1,20 @@
+# Caral in the valley of the Supe. Outlines after OpenStreetMap, dates and meaning after https://whc.unesco.org/en/list/1269 .
+# Every building is shown for the whole time; each was in truth enlarged again and again. The houses of the quarters are not surveyed there.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+h|0||||Supe|Supe|streams:200;-77.532,-10.902 -77.51,-10.902 -77.51,-10.883 -77.532,-10.883
+g|9|-3000|-1800|~|-||round:-77.5262,-10.8890 -77.5215,-10.8893 -77.5185,-10.8909 -77.5165,-10.8935 -77.5195,-10.8957 -77.5232,-10.8957 -77.5255,-10.8932
+p|0|-3000|-1800||Great Pyramid|Große Pyramide|osm:Piramide Mayor|The largest of six pyramids. A stair led from the round court up to rooms with a fire altar. It was filled with stones in bags of reed.|Die größte von sechs Pyramiden. Eine Treppe führte vom runden Hof zu Räumen mit einem Feueraltar hinauf. Sie ist mit Steinen in Netzen aus Schilf gefüllt.
+p|0|-3000|-1800||Central Pyramid|Zentrale Pyramide|osm:Piramide Central
+p|1|-3000|-1800||Quarry Pyramid|Steinbruch-Pyramide|osm:Piramide La Cantera
+p|1|-3000|-1800||Lesser Pyramid|Kleine Pyramide|osm:Piramide Menor
+p|1|-3000|-1800||Pyramid of the Huanca|Pyramide der Huanca|osm:Piramde La Huanca|Named after the single upright stone in the square before it.|Benannt nach dem einzelnen aufrechten Stein auf dem Platz davor.
+p|1|-3000|-1800||Gallery Pyramid|Galerie-Pyramide|osm:Piramide La Galeria
+a|1|-3000|-1800||Sunken round court|Runder Senkhof|circle:-77.52176,-10.89082,33|Round courts cut into the ground are the mark of Caral and of many later temples in the Andes.|In den Boden eingetiefte runde Höfe sind das Kennzeichen von Caral und vieler späterer Tempel der Anden.
+a|3|-3000|-1800||-|-|circle:-77.52288,-10.89157,31
+t|0|-3000|-1800||Temple of the Amphitheatre|Tempel des Amphitheaters|osm:Templo del Anfiteatro
+s|0|-3000|-1800||Amphitheatre|Amphitheater|circle:-77.52232,-10.89436,54,30|32 flutes of pelican and condor bone were found here.|Hier fanden sich 32 Flöten aus Pelikan- und Kondorknochen.
+x|2|-3000|-1800||Houses and lesser temples|Häuser und kleinere Tempel|at:-77.52047,-10.89100+at:-77.51911,-10.89292+at:-77.51841,-10.89300+at:-77.52146,-10.89347
+a|0|-3000|-1800|~|Great square|Großer Platz|l:-77.52125,-10.89215
+j|0|-3000|-1800||Caral|Caral|l:-77.5212,-10.8930|A town of the time of the first pyramids of Egypt, without pottery and without walls. Knotted cords served as records.|Eine Stadt aus der Zeit der ersten Pyramiden Ägyptens, ohne Keramik und ohne Mauern. Knotenschnüre dienten als Aufzeichnungen.
+g|9|1994||~|-||round:-77.5262,-10.8890 -77.5215,-10.8893 -77.5185,-10.8909 -77.5165,-10.8935 -77.5195,-10.8957 -77.5232,-10.8957 -77.5255,-10.8932
+p|1|1994||~|Excavated pyramids|Ausgegrabene Pyramiden|osm:Piramide Mayor+osm:Piramide Central+osm:Piramide La Cantera+osm:Piramide Menor+osm:Piramde La Huanca+osm:Piramide La Galeria

@@ -137,7 +137,7 @@ export async function packCities(out,shaders){
     for(const id of out?inThree:[]){
       const city=await M.cityFile(id),plan=JSON.parse(await readFile(new URL(`../public/plans/${id}.json`,import.meta.url)))
       await city.load?.();const file=await readFile(new URL('../public/'+city.ground.file,import.meta.url)),town=city.town&&await M.readTown(id,city)
-      const items=M.unpack(town?town.join(plan.items):plan.items,plan.unit),own={...city,pack:g=>{got=g}}
+      const moved=city.moved||[],items=M.unpack(town?town.join(plan.items.filter(i=>!moved.includes(`${i[5]}|${i[2]}`))):plan.items,plan.unit),own={...city,pack:g=>{got=g}}
       // Steps of a place in one metre. A wide city needs larger ones, its houses lie on quarters of a metre.
       const grid=town?4:7,light=city.labels==='light'
       const last=city.periods.at(-1)[0],points=(m,a=0,b=m.count)=>weave(m,a,b)

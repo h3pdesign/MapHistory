@@ -86,7 +86,7 @@ export function build(k,ground){
     [h=>h.z>20&&h.x>45,['Quarter of the Mortars','Viertel der Mörser'],['A dense quarter below the plaza. Two round basins in the floor of one house gave it its name. They may have been mirrors of water for watching the sky.','Ein dichtes Viertel unterhalb des Platzes. Zwei runde Becken im Boden eines Hauses gaben ihm den Namen. Vielleicht waren es Wasserspiegel zur Beobachtung des Himmels.']],
     [h=>h.z<-108||h.id<5,['Northern houses','Nördliche Häuser'],['Halls and huts by the way to the Sacred Rock and Huayna Picchu.','Hallen und Hütten am Weg zum Heiligen Felsen und zum Huayna Picchu.']],
     [()=>true,['Eastern town','Oststadt'],['Three groups of large halls around courts look onto the plaza, with smaller houses and workshops on the slope behind them. Outlines and most doors follow the plan, heights are estimated.','Drei Gruppen großer Hallen um Höfe blicken auf den Platz, dahinter am Hang liegen kleinere Häuser und Werkstätten. Umrisse und die meisten Türen folgen dem Plan, die Höhen sind geschätzt.']]
-  ],left=new Set(HOUSES.filter(h=>h.id!==4&&h.id!==3))
+  ],left=new Set(HOUSES.filter(h=>![3,4,234].includes(h.id)))
   for(const [mine,name,text] of quarters)story(name,text,()=>{for(const h of [...left])if(mine(h)){left.delete(h);house(h)}})
   // Walls of courts and lanes.
   k.using({ink:STONE,kind:FIELD,loose:true},()=>{for(const w of WALLS)for(let i=1;i<w.length;i++){const [a,b]=[w[i-1],w[i]];const l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.9)continue
@@ -120,6 +120,7 @@ export function build(k,ground){
     // The hut with a roof of straw beside it, a hall open to the fountains.
     const h=frame(23,82.2,73),e=g(23,82.2);k.using({ink:PALE,kind:ASHLAR},()=>{for(const s of [-1,1])wall(rect(frame(...at(h,s*2.4,0),73),.7,3.8),(x,z)=>{const v=Math.abs(-(x-h.x)*h.uz+(z-h.z)*h.ux);return e+2.3+Math.max(0,1.9-v)*1.1},{rag:0,step:1});wall(rect(frame(...at(h,0,1.6),73),4.2,.7),e+2.3,{rag:0})})
     for(const s of [A,C])during(s,()=>thatch(h,5.5,3.8,e+2.3,2.1))
+    during(A,()=>thatch(frame(26.2,91.4,168),8.7,6.2,y+3.7,2.6))
   })
   story(['Temple of the Three Windows','Tempel der Drei Fenster'],['Three great windows look east over the plaza to the sunrise; two more were walled up into niches. The west side was open, its roof beam rested on the standing stone. The windows recall the myth of the first Inca, who came out of a cave with three openings.','Drei große Fenster blicken nach Osten über den Platz zum Sonnenaufgang, zwei weitere wurden zu Nischen vermauert. Die Westseite war offen, ihr Dachbalken lag auf dem stehenden Stein. Die Fenster erinnern an die Sage von den ersten Inka, die aus einer Höhle mit drei Öffnungen kamen.'],()=>{
     const a=[-36.4,18.4],b=[-29.8,28.8],y=g(-36,25)+.05,on=t=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],out=([x,z])=>[x+.6,z-.4]

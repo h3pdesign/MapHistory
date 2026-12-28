@@ -44,6 +44,7 @@ import {detailOpen} from './closeDetail.js'
 import {cityLink,openLink} from './links.js'
 import {fetch,onTheWay} from './files.js'
 import {travellers} from './travellers.js'
+import {sheetCard} from './planSheets.js'
 import {planSure,sureMark,weakest} from './certainty.js'
 
 const journeys={
@@ -129,7 +130,7 @@ export function createAtlas(){
         <button id="home" aria-label="Gesamtansicht"></button>
         <button id="clearGlobe"></button>
       </div>
-      <div class="mapBase"><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
+      <div class="mapBase"><div id="oldSheets" hidden></div><a id="castleNear" hidden></a><span id="sure"></span><details class="mapFoot" open><summary>Quellen</summary><p><span id="credit"></span> · Natural Earth · Routen schematisch</p></details></div>
     </div>
     <div class="atlasPanel"><button id="switchAtlas"></button>
       <div class="tripList"><div id="tripExplorer"></div>
@@ -296,6 +297,7 @@ export function createAtlas(){
     if(near.view)import('./castleNear.js').then(m=>m.castleNear(near,view)).catch(console.error)
     else near.hidden=true
   }
+  const offerSheets=sheetCard(get('oldSheets'),()=>draw())
   // The address leads back to the city in 3D; the Mac app keeps its own.
   const link=hash=>{if(!macApp)history.replaceState(history.state,'',hash)}
   // Pixels per metre at the centre of the map.
@@ -365,6 +367,7 @@ export function createAtlas(){
   // While a city stands in 3D over the map, the timeline still chooses its year.
   function followRelief(){
     offerCastle()
+    offerSheets()
     offerRelief(solid.plan)
     chronicle.offerStages(solid.plan)
     const year=ground.yearOf(solid.plan,chronicle.years())
@@ -442,7 +445,7 @@ export function createAtlas(){
   async function regionChart(){
     const wanted=()=>{
       const area=get('historyArea').value
-      // Inventions, world's fairs, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+      // Inventions, world's fairs, naval battles, shipwrecks and archaeological sites stand on the plain relief, where the routes of centuries would hide them.
       return historical&&!'9ŷnz'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
     },name=wanted()
     if(!name){
@@ -744,6 +747,7 @@ export function createAtlas(){
     if(historical&&layer){view.city=ground.here(view);view.plan=ground.lead(view);view.covers=ground.covers(view)}
     offerRelief(view.city?.relief?view.city:null)
     offerCastle(view)
+    offerSheets(view.city?.id)
     if(historical)chronicle.offerStages(layer?ground.nearest(view):null)
     // Maps may draw more simply while the globe moves. Once it rests, a last picture shows everything.
     const camera=[lon,lat,scale,turned,tilt,globe,w,h].join()
