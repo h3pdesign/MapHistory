@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel weimar
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js and src/kassel3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js and src/weimar3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -29,6 +29,11 @@ the plan (public/plans/berlin.json) and, further out, of berlin-wide_water.parqu
 Kassel climbs from the Fulda to the Hercules, 400 metres higher and 8 kilometres away. Its ground is the terrain model of the survey of
 Hesse without houses and trees (DGM1, https://gds.hessen.de, free to use), read by scripts/castle_survey.py; the country around it
 Copernicus GLO-30, brought to the height of the other at the edge. The river: kassel-wide_water.parquet, the box 9.02,51.10,9.89,51.52.
+
+Weimar lies in the valley of the Ilm, 150 metres below the hills around it. The height files of Thuringia could not be downloaded in December
+2026, but its map service (GDI-Th, CC BY 4.0) shows the bare ground as light and shade (layer DGM2) and its topographic map prints
+heights and height lines: the ground is the surface that fits all three, see map_heights() and light_and_shade(). Copernicus GLO-30 leads
+the first round, and gives the country around. The Ilm (weimar_water.parquet, the extract of its plan) is cut into it, as it falls 20 metres on its way.
 """
 import json
 import math
@@ -509,5 +514,157 @@ def kassel():
         print(name, round(float(heights[round((K_NORTH - v) / (K_NORTH - K_SOUTH) * (K_NY - 1)), round((u - K_WEST) / (K_EAST - K_WEST) * (K_NX - 1))]), 1))
 
 
+# Weimar. The box and the grids are those of `ground` in src/weimar3d.js.
+W_WEST, W_SOUTH, W_EAST, W_NORTH = 11.300, 50.943, 11.372, 50.999
+W_NX, W_NY = 421, 520
+W_CELLS, W_REACH = 28, 105
+# Heights printed on the topographic map (layer th_dtk), read on four pictures of 1500 x 1850 pixels for a quarter of the box each: south-west
+# corner, then pixel and height.
+W_SPOTS = {
+    (11.300, 50.971): """145 135 268, 875 115 254.9, 1375 200 249.3, 355 328 258, 830 367 243.9, 1058 349 244.5, 705 505 239, 1440 585 235.7, 643 716 232.5, 855 722 227.1,
+        1058 714 225, 1445 742 229.3, 1210 830 217, 875 890 219, 655 968 220.3, 217 1108 229.6, 970 1175 220.3, 372 1332 230.2, 1210 1088 215.2, 610 1463 228.5,
+        820 1473 225.2, 945 1525 228, 773 1589 230.1, 886 1667 232.6, 1022 1703 235, 517 1788 273.3, 282 1845 281.9""",
+    (11.336, 50.971): """473 85 227, 273 184 232.9, 678 160 233.8, 70 296 244, 1262 300 199.5, 1005 537 218, 850 768 246.2, 543 965 243.5, 780 953 252, 1172 962 260.8,
+        325 1025 249.7, 435 1052 252.7, 797 1106 265.9, 567 1193 267, 45 1082 245.7, 1040 1245 278, 210 1538 247.7, 410 1585 263, 1135 1650 258.8, 843 1750 254.4,
+        1155 1766 253.4, 65 1694 213.2, 377 1794 249.4""",
+    (11.300, 50.943): """390 130 272, 695 158 276.6, 945 204 248.4, 1028 188 256.7, 1213 290 251.2, 862 513 275.1, 1110 611 251.5, 22 640 293, 383 650 280.8, 662 712 282.9,
+        838 800 285, 1165 971 300, 160 1160 323.4, 593 1362 347.5, 153 1391 338.4, 283 1392 343.5, 1440 1372 311.8, 533 1638 356.3, 1272 1828 310.1""",
+    (11.336, 50.943): """882 76 242.3, 350 101 243.4, 490 163 241.2, 915 235 259.2, 1056 192 259.7, 1251 160 262.7, 75 277 217.2, 128 375 214.8, 675 397 239.4, 940 430 259.2,
+        560 510 221.1, 660 625 217.8, 850 630 249.2, 335 705 219, 597 786 216.5, 262 1047 246.4, 825 1115 237.5, 1297 722 286.6, 938 1350 240, 1190 1378 244,
+        547 1499 294.6, 71 1660 313.5, 298 1678 315.2, 1190 1730 259.6, 1487 1743 230.6""",
+}
+
+# The Ilm, estimated between the printed heights beside it: longitude, latitude, metres.
+W_ILM = [(11.3515, 50.9615, 215.5), (11.3425, 50.9665, 212), (11.3372, 50.9737, 210.8), (11.3333, 50.9775, 208), (11.3337, 50.9803, 206.5), (11.3341, 50.9822, 205), (11.3345, 50.9850, 204),
+         (11.3435, 50.9877, 202), (11.3500, 50.9863, 201), (11.3542, 50.9920, 199.5), (11.3625, 50.9925, 197.5), (11.3670, 50.9965, 196), (11.3580, 50.9985, 195)]
+
+
+def map_heights(guess, chart, spots):
+    """The ground on a grid of some 24 metres from a topographic map: from its printed heights (row, column and height on the grid) and its
+    height lines every five metres. Each piece of a line takes the multiple of five that is nearest to the ground so far, in several rounds."""
+    from scipy import sparse
+    from scipy.sparse.linalg import spsolve
+    ny, nx = guess.shape
+    lines = (np.abs(chart - np.array([204, 102, 102])).sum(2) < 24) & ~ndimage.binary_dilation((chart > 250).all(2), iterations=2)
+    piece, _ = ndimage.label(ndimage.binary_dilation(lines), np.ones((3, 3)))
+    piece[~lines] = 0
+    size = np.bincount(piece.ravel())
+    size[0] = 0
+    y, x = np.nonzero(size[piece] > 14)
+    names, of = np.unique(piece[y, x], return_inverse=True)
+
+    def at(r, c):
+        """What takes the heights of a place from the grid."""
+        r, c = np.clip(r, 0, ny - 1.001), np.clip(c, 0, nx - 1.001)
+        i, j, k = r.astype(int), c.astype(int), np.arange(len(r))
+        a, b = r - i, c - j
+        return sparse.csr_matrix((np.r_[(1 - a) * (1 - b), (1 - a) * b, a * (1 - b), a * b], (np.r_[k, k, k, k], np.r_[i * nx + j, i * nx + j + 1, i * nx + nx + j, i * nx + nx + j + 1])), shape=(len(r), nx * ny))
+    along, spots = at(y / chart.shape[0] * (ny - 1), x / chart.shape[1] * (nx - 1)), np.array(spots)
+    points, level = at(spots[:, 0], spots[:, 1]), spots[:, 2]
+    bend = lambda n: sparse.diags([1., -2., 1.], [0, 1, 2], shape=(n - 2, n))
+    bx, by = sparse.kron(sparse.eye(ny), bend(nx)), sparse.kron(bend(ny), sparse.eye(nx))
+    stiff, first = .25 * (bx.T @ bx + by.T @ by), guess.ravel()
+    ground = first.copy()
+    for turn in range(6):
+        now = along @ ground
+        goal = (np.round(ndimage.median(now, of, np.arange(len(names))) / 5) * 5)[of]
+        a = .3 / (1 + ((now - goal) / max(1.2, 5 - turn)) ** 2) if turn else np.zeros(len(goal))
+        b = 4 / (1 + ((level - points @ ground) / (3 if turn > 1 else 30)) ** 2)
+        c = (.05 if turn < 3 else .005) / (1 + ((first - ground) / 3) ** 2)
+        ground = spsolve((along.T @ sparse.diags(a) @ along + points.T @ sparse.diags(b) @ points + sparse.diags(c) + stiff).tocsc(), along.T @ (a * goal) + points.T @ (b * level) + c * first)
+    print('printed heights missed by', np.round(np.percentile(np.abs(points @ ground - level), [50, 95]), 1), 'm')
+    return ground.reshape(ny, nx)
+
+
+def light_and_shade(ground, shade, dx, dy):
+    """Adds to a smooth ground what a picture of its relief shows, lit from the north-west 42 degrees high."""
+    from scipy import sparse
+    from scipy.sparse.linalg import spsolve
+    ny, nx = ground.shape
+    slope = lambda n: sparse.diags([-.5, .5], [-1, 1], shape=(n, n)).tocsr()
+    gx, gy = sparse.kron(sparse.eye(ny), slope(nx) / dx).tocsr(), sparse.kron(slope(ny) / dy, sparse.eye(nx)).tocsr()
+    smooth = sparse.diags([1., -2., 1.], [0, 1, 2], shape=(nx - 2, nx)), sparse.diags([1., -2., 1.], [0, 1, 2], shape=(ny - 2, ny))
+    bx, by = sparse.kron(sparse.eye(ny), smooth[0]), sparse.kron(smooth[1], sparse.eye(nx))
+    stiff = .15 * (bx.T @ bx + by.T @ by)
+    inside = np.zeros((ny, nx))
+    inside[1:-1, 1:-1] = 1
+    lx, ly, lz, dark, first = -97., -106., 137.9, 56.5, ground.ravel()
+    ground = first.copy()
+    for _ in range(3):
+        p, q = gx @ ground, gy @ ground
+        r, n = np.sqrt(1 + p * p + q * q), lz - lx * p - ly * q
+        miss = inside.ravel() * (shade.ravel() - dark - n / r)
+        # Over some hundred metres a small error of the light adds up to a false slope; there the map leads.
+        miss = miss - ndimage.gaussian_filter(miss.reshape(ny, nx), 12).ravel()
+        trust = sparse.diags(inside.ravel() / np.maximum(1, np.abs(miss) / 6) / 9)
+        turn = sparse.diags(-lx / r - n * p / r ** 3) @ gx + sparse.diags(-ly / r - n * q / r ** 3) @ gy
+        ground = ground + spsolve((turn.T @ trust @ turn + .3 * sparse.eye(nx * ny) + stiff).tocsc(), turn.T @ trust @ miss + .3 * (first - ground) - stiff @ ground)
+    print('light and shade missed by', round(np.abs(miss).mean(), 1), 'of 255; changed by', round(np.abs(ground - first).mean(), 1), 'm')
+    return ground.reshape(ny, nx)
+
+
+def weimar():
+    import io
+    import pyarrow.parquet as pq
+    from PIL import Image
+    metre = 111195
+    wide = metre * math.cos(math.radians((W_SOUTH + W_NORTH) / 2))
+    n = W_CELLS + 2 * W_REACH + 1
+    dx, dy = (W_EAST - W_WEST) / W_CELLS, (W_NORTH - W_SOUTH) / W_CELLS
+    west, east, south, north = W_WEST - W_REACH * dx, W_EAST + W_REACH * dx, W_SOUTH - W_REACH * dy, W_NORTH + W_REACH * dy
+    # The box crosses the 51st parallel, so two tiles.
+    rows = []
+    for lat in (51, 50):
+        with rasterio.open('/vsicurl/' + TILE.format(lat, 11)) as data:
+            window = from_bounds(west - .01, max(south - .01, lat), east + .01, min(north + .01, lat + 1), data.transform).round_offsets().round_lengths()
+            rows.append((data.read(1, window=window).astype(float), data.window_transform(window)))
+    surface, place = np.vstack([r[0] for r in rows]), rows[0][1]
+    disc = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4.5
+    low = ndimage.percentile_filter(surface, 15, footprint=disc)
+    rough = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 2)
+
+    def sample(nx, ny, box):
+        lon, lat = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+        return lon, lat, ndimage.map_coordinates(rough, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+
+    lon, lat, guess = sample(W_NX, W_NY, (W_WEST, W_SOUTH, W_EAST, W_NORTH))
+    a, b = (W_EAST - W_WEST) / (W_NX - 1), (W_NORTH - W_SOUTH) / (W_NY - 1)
+
+    def picture(layer, box, across, down):
+        ask = dict(SERVICE='WMS', VERSION='1.1.1', REQUEST='GetMap', LAYERS=layer, STYLES='', SRS='EPSG:4326', WIDTH=across, HEIGHT=down, FORMAT='image/png', BBOX=','.join(str(round(v, 6)) for v in box))
+        with urllib.request.urlopen('https://www.geoproxy.geoportal-th.de/geoproxy/services?' + urllib.parse.urlencode(ask), timeout=120) as answer:
+            return Image.open(io.BytesIO(answer.read()))
+    shade = np.asarray(picture('DGM2', (W_WEST - a / 2, W_SOUTH - b / 2, W_EAST + a / 2, W_NORTH + b / 2), W_NX * 3, W_NY * 3).convert('L')).astype(float).reshape(W_NY, 3, W_NX, 3).mean((1, 3))
+    parts, spots = {}, []
+    for (x0, y0), text in W_SPOTS.items():
+        parts[x0, y0] = np.asarray(picture('th_dtk', (x0, y0, x0 + .036, y0 + .028), 1500, 1850).convert('RGB')).astype(int)
+        for spot in text.replace('\n', ' ').split(','):
+            u, v, h = map(float, spot.split())
+            spots.append(((W_NORTH - (y0 + .028 - v / 1850 * .028)) / b / 2, (x0 + u / 1500 * .036 - W_WEST) / a / 2, h))
+    spots += [((W_NORTH - v) / b / 2, (u - W_WEST) / a / 2, h) for u, v, h in W_ILM]
+    chart = np.vstack([np.hstack([parts[x, y] for x in (11.300, 11.336)]) for y in (50.971, 50.943)])
+    # The grid of the map has every second point of the fine one.
+    coarse = map_heights(guess[::2, ::2], chart, spots)
+    r, c = np.mgrid[:W_NY, :W_NX] / 2
+    heights = light_and_shade(ndimage.map_coordinates(coarse, [r, c], order=1, mode='nearest'), shade, a * wide, b * metre)
+    # The Ilm and its ponds lie a little below their banks.
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'weimar_water.parquet').to_pylist()
+    ilm = shapely.union_all([shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] == 'river' or (r['names'] or {}).get('primary') == 'Ilm'])
+    flat = shapely.transform(ilm, lambda p: p * [wide, metre])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 7, ndimage.minimum_filter(heights, 3) - .9, heights)
+
+    # The country takes the height of the fine ground at its edge, as far as some kilometres away.
+    lon, lat, country = sample(n, n, (west, south, east, north))
+    u, v = np.clip((lon - W_WEST) / (W_EAST - W_WEST), 0, 1), np.clip((W_NORTH - lat) / (W_NORTH - W_SOUTH), 0, 1)
+    off = ndimage.map_coordinates(ndimage.gaussian_filter(heights - guess, 6), [v * (W_NY - 1), u * (W_NX - 1)], order=1)
+    beside = np.hypot(np.maximum(0, np.maximum(W_WEST - lon, lon - W_EAST)) * wide, np.maximum(0, np.maximum(W_SOUTH - lat, lat - W_NORTH)) * metre)
+    country = country + off * np.exp(-beside / 1500)
+    (root / 'public/plans/weimar.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    print('Weimar', heights.min(), heights.max(), 'country', country.min(), country.max())
+    for name, u, v in [('Market', 11.3299, 50.9796), ('Palace', 11.3324, 50.9806), ('Goethe', 11.32866, 50.97751), ('Station', 11.3263, 50.9912), ('Belvedere', 11.3497, 50.9474), ('Tiefurt', 11.3645, 50.9945), ('Ilm at the Star Bridge', 11.3343, 50.9803)]:
+        print(name, round(float(heights[round((W_NORTH - v) / b), round((u - W_WEST) / a)]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'weimar': weimar}[city]()
