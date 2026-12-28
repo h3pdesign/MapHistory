@@ -135,7 +135,7 @@ const openers={
     const asked=query(link)
     if(asked.has('search'))start.querySelector('[type=search]').select()
     // The menu leads to these sections, which have no view of their own.
-    for(const id of ['today','stories','museums','author'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
+    for(const id of ['today','stories','museums','author'])if(asked.has(id))start.querySelector(`.${id},[data-stage=${id}]`)?.scrollIntoView()
   },
   maps(link,back){
     // On the way back the place itself opens its map or the museum.
