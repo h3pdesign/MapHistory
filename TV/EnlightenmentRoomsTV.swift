@@ -96,10 +96,15 @@ private struct Travels<Beside:View>: View {
 
 struct SchillerRoom: View {
     let tr:Lang
-    @State private var part=roomPart ?? "life"
+    @State private var part:String
     @State private var journey="flight"
-    @State private var play="robbers"
+    @State private var play:String
     @State private var poem="joy"
+    /// start: the part of the room to begin with and a play, such as ["plays","tell"].
+    init(tr:Lang,start:[String]=[]) {
+        self.tr=tr
+        _part=State(initialValue:start.first ?? roomPart ?? "life");_play=State(initialValue:start.count>1 ? start[1]:"robbers")
+    }
     var body: some View {
         if let data=EnlightenmentRooms.shared?.schiller {
             RoomFrame(parts:[("life",tr("Life","Leben")),("ways",tr("Journeys","Reisen")),("plays",tr("Theatre","Theater")),("poems",tr("Poems","Gedichte")),("goethe","Goethe"),("pictures",tr("Pictures","Bilder")),("grave",tr("Two skulls","Zwei Schädel"))],part:$part) {
