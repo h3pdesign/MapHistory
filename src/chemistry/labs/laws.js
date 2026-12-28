@@ -48,3 +48,11 @@ export function share(moles,litres,kelvin){
   const c=splitting(kelvin)/(R*kelvin/100)*litres/moles // K = 4a²n/((1-a)V)
   return (-c+Math.sqrt(c*c+16*c))/8
 }
+
+/** Speed of a chemical wave in mm a minute after Field and Noyes: 0.04 cm/s times the root of acid times bromate, both in mol/l. */
+export const waveSpeed=(acid,bromate=.3)=>24*Math.sqrt(acid*bromate)
+const mass={Zn:65.38,Pb:207.2,Cu:63.546,Ag:107.868}
+/** Grams that grow and grams of the wire that dissolve when so many moles of ions become metal. */
+export const displaced=(wire,ion,moles)=>metals[wire][0]<metals[ion][0]?{grown:moles*mass[ion],dissolved:moles*metals[ion][1]/metals[wire][1]*mass[wire]}:{grown:0,dissolved:0}
+/** Seconds until iodate and hydrogen sulphite (mol/l) turn starch blue, and never if the sulphite can use up all the iodate: IO₃⁻ + 3 HSO₃⁻ → I⁻ + 3 SO₄²⁻ + 3 H⁺. */
+export const blueAfter=(iodate,sulphite,celsius)=>sulphite>=3*iodate?Infinity:.005/(iodate*sulphite)*Math.exp(28970/R*(1/(celsius+273.15)-1/296.15))

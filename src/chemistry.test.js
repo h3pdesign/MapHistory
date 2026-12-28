@@ -5,7 +5,7 @@ import {elements,halls,stateAt} from './chemistry/elements.js'
 import {experiments} from './chemistry/labList.js'
 import {haze,signs as burning} from './chemistry/labs/fire.js'
 import {bands,lines} from './chemistry/lines.js'
-import {boil,freed,halves,holds,massOf,metals,MOLAR,salts,share,splitting,voltage,volumeOf} from './chemistry/labs/laws.js'
+import {blueAfter,boil,displaced,freed,halves,holds,massOf,metals,MOLAR,salts,share,splitting,voltage,volumeOf,waveSpeed} from './chemistry/labs/laws.js'
 import {arms,filled,formula,known,nameOf,signOf} from './chemistry/labs/molecules.js'
 import {ideas,readMix,shelved} from './chemistry/mix.js'
 import {stories} from './chemistry/known.js'
@@ -60,6 +60,11 @@ test('the laws of the laboratory give the measured values',()=>{
   const at=.894;near(boil(at).vapour,at,.001);near(boil(at).t,78.15,.05);near(volumeOf(massOf(at)),97.2,.2)
   for(const id of Object.keys(salts))assert.ok(holds(id,90)>holds(id,10),id)
   near(splitting(298.15),.147,.004)
+  // Measured by a class in Salamanca: 27 s at 14.8 °C, 17.6 s at 23 °C
+  near(blueAfter(.025,.0125,14.82),27.1,6);near(blueAfter(.025,.0125,23),17.55,2);assert.equal(blueAfter(.01,.03,20),Infinity)
+  near(waveSpeed(.25),6.57,.01)
+  // Cu + 2 Ag⁺ → Cu²⁺ + 2 Ag
+  const {grown,dissolved}=displaced('Cu','Ag',.02);near(grown,2.157,.001);near(dissolved,.6355,.001);assert.equal(displaced('Ag','Cu',1).grown,0)
   // The shares fit the constant: K = 4a²/(1-a²) · p
   const n=.0024,v=.06,a=share(n,v,298.15);near(4*a*a/(1-a*a)*n*(1+a)*.08314462*298.15/v,splitting(298.15),1e-3)
 })

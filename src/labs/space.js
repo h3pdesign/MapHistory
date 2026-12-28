@@ -153,7 +153,7 @@ export function gears(b){
   b.slider(say('Speed','Tempo'),{min:0,max:60,value:speed,show:v=>num(v)+say(' days a second',' Tage je Sekunde')},v=>{speed=v})
   b.slider(say('Pull the wheels apart','Räder auseinanderziehen'),{min:0,max:100,value:50,show:v=>num(v)+' %'},v=>{apart=v/100;spread()})
   b.clock(past=>{days+=past*speed;show()})
-  b.tell(say('One turn of the main wheel is a year. Six wheels with counted teeth make the Moon pointer go round 254 times in 19 years, just as in the sky. The ball shows the phase. This is only the train for the Moon: the real device had at least 30 wheels, and one pair even made the Moon run faster and slower.','Eine Drehung des Hauptrads ist ein Jahr. Sechs Räder mit gezählten Zähnen lassen den Mondzeiger in 19 Jahren 254-mal umlaufen, wie am Himmel. Die Kugel zeigt die Phase. Dies ist nur das Getriebe für den Mond: Das echte Gerät hatte mindestens 30 Räder, und ein Paar ließ den Mond sogar schneller und langsamer laufen.'))
+  b.tell(say('One turn of the main wheel is a year. Six wheels with counted teeth make the Moon pointer go round 254 times in 19 years, just as in the sky. The ball shows the phase. This is only the train for the Moon: the real device had at least 30 wheels, and one pair even made the Moon run faster and slower. One more pair of equal wheels made both pointers go the same way; it is left out here.','Eine Drehung des Hauptrads ist ein Jahr. Sechs Räder mit gezählten Zähnen lassen den Mondzeiger in 19 Jahren 254-mal umlaufen, wie am Himmel. Die Kugel zeigt die Phase. Dies ist nur das Getriebe für den Mond: Das echte Gerät hatte mindestens 30 Räder, und ein Paar ließ den Mond sogar schneller und langsamer laufen. Ein weiteres Paar gleicher Räder ließ beide Zeiger in dieselbe Richtung gehen; hier ist es weggelassen.'))
   spread();show()
 }
 /** Franklin, Watson, Crick: the double helix. */
@@ -168,8 +168,8 @@ export function helix(b){
   function build(){
     const used={A:0,T:0,C:0,G:0},back=[[],[]]
     for(let i=0;i<PAIRS;i++){
-      // From above the pairs come loose, one after another, and the twist gives way.
-      const y=(i-PAIRS/2+.5)*RISE,free=Math.max(0,Math.min(1,(i/PAIRS-(1-open*1.05))*4)),gap=free*free*1.5,a=i*TURN,base=order[i],spots=[0,1].map(q=>{const w=a+q*GROOVE,side=q?-1:1;return new T.Vector3(Math.cos(w)*R*(1-free*.35)+side*gap,y,Math.sin(w)*R*(1-free*.35))})
+      // Right-handed, as in every cell: seen from above, the strands go down clockwise. From above the pairs come loose, one after another, and the twist gives way.
+      const y=(i-PAIRS/2+.5)*RISE,free=Math.max(0,Math.min(1,(i/PAIRS-(1-open*1.05))*4)),gap=free*free*1.5,a=-i*TURN,base=order[i],spots=[0,1].map(q=>{const w=a+q*GROOVE,side=q?-1:1;return new T.Vector3(Math.cos(w)*R*(1-free*.35)+side*gap,y,Math.sin(w)*R*(1-free*.35))})
       const mid=spots[0].clone().add(spots[1]).multiplyScalar(.5)
       spots.forEach((p,q)=>{
         back[q].push(p);dummy.position.copy(p);dummy.quaternion.identity();dummy.scale.setScalar(1);dummy.updateMatrix();spheres.setMatrixAt(i*2+q,dummy.matrix)
