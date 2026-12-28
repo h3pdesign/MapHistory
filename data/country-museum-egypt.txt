@@ -1,0 +1,62 @@
+# Pictures of the Egyptian museum (src/countries/egypt), all from the open collection of the Metropolitan Museum of Art (CC0). scripts/egypt_cut.py reads this.
+# NAME | number of the object | 0 for its main picture, n for the nth further one | how it is freed:
+#   cut                  the object without its background, see the script
+#   box L T R B          a wall or slab that fills the picture, trimmed to these parts of the width and height, without a frame
+#   frame L T R B        a painting or papyrus, trimmed the same way, in a frame
+boats | 545755 | 0 | cut
+comb | 544067 | 0 | cut
+perneb | 543937 | 1 | cut
+tiles | 543904 | 0 | box .04 .028 .965 .988
+imhotep | 552441 | 0 | cut
+metjetji | 543907 | 0 | cut
+falsedoor | 543937 | 6 | box .238 .066 .768 .944
+bearers | 543937 | 19 | box .012 .01 .99 .965
+ibex | 577372 | 0 | box .016 .066 .982 .978
+netting | 577369 | 0 | box .06 .195 .985 .945
+fishing | 548547 | 0 | cut
+plough | 544255 | 0 | cut
+memi | 543899 | 0 | cut
+nikare | 543900 | 0 | cut
+khafre | 543896 | 0 | cut
+cattle | 543890 | 0 | cut
+boat | 544214 | 0 | cut
+stable | 544254 | 0 | cut
+granary | 545281 | 0 | cut
+bakery | 544258 | 0 | cut
+hippo | 544227 | 0 | cut
+senwosret | 544186 | 0 | cut
+pectoral | 544232 | 0 | cut
+hounds | 543867 | 0 | cut
+hatshepsut | 544450 | 0 | cut
+sphinx | 544442 | 0 | cut
+chair | 547687 | 0 | cut
+cretans | 544609 | 0 | frame .022 .022 .978 .978
+nubians | 548571 | 0 | frame .04 .1 .955 .88
+bricks | 544649 | 0 | frame .015 .02 .985 .98
+harvest | 548574 | 0 | frame .01 .02 .99 .98
+marsh | 548437 | 0 | frame .012 .02 .988 .98
+duck | 544056 | 0 | cut
+queen | 544514 | 0 | cut
+tut | 544690 | 0 | cut
+seti | 544765 | 0 | cut
+nefertari | 548355 | 0 | frame .012 .012 .988 .988
+amun | 544874 | 0 | cut
+isis | 545969 | 0 | cut
+anubis | 570675 | 0 | cut
+cat | 544118 | 0 | cut
+healing | 546037 | 0 | cut
+nauny | 548344 | 0 | frame .0 .02 1 .96
+fields | 548354 | 0 | frame .03 .035 .985 .96
+coffin | 544326 | 0 | cut
+canopic | 550773 | 0 | cut
+shabti | 548343 | 0 | cut
+heart | 545146 | 0 | cut
+palette | 560805 | 0 | cut
+haremhab | 544692 | 0 | cut
+taharqo | 544883 | 0 | cut
+falcon | 544887 | 0 | cut
+arsinoe | 547699 | 0 | cut
+cleopatra | 547702 | 0 | cut
+eutyches | 547951 | 0 | cut
+dendur | 547802 | 2 | cut
+lamp | 447006 | 0 | cut
