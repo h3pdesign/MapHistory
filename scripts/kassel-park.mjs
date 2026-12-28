@@ -1,18 +1,25 @@
-// Gives the castles of a landscape in 3D to the city in 3D in which they lie: node scripts/city-park.mjs kassel
+// Gives the castles of a landscape in 3D to the city in 3D in which they lie: node scripts/kassel-park.mjs kassel prague
 //
 // Draws them as src/castles does, keeps the largest triangles and writes public/plans/<city>-park.dem for src/kasselPark.js:
 // the length of a JSON text (4 bytes) and the text, filled up with spaces to a multiple of 4; then for each of its parts the corners, whole
 // numbers of 5 centimetres from the spot of the castle, the triangles as numbers of their corners, and for each triangle the number of its colour.
 import {readFileSync,writeFileSync} from 'node:fs'
+import {castle as prague} from '../src/castles/praguecastle.js'
+import {within} from '../src/castles/kit.js'
 import {members} from '../src/castles/region.js'
 import {raise} from '../src/castles/raise.js'
 
-// City: landscape, castles with how many triangles stay, and land around a castle that the city draws too coarsely: [castle, x0, z0, x1, z1, step, inside]
-const CITIES={kassel:{region:'bergpark',most:{herkules:30000,wilhelmshoehe:24000,bergpark:24000}}}
+// Saint Vitus in Prague stood without its nave and western towers until the building of 1873 to 1929. In metres from the crossing, u to the choir
+// and v to the south, as in src/castles/vitus.js. Only the choir and the great south tower are older; the year in between is ESTIMATED.
+const nave=([x,y,z])=>{const X=x+66.4,Z=z+19.9,u=X*.9345-Z*.356,v=X*.356+Z*.9345;return y>54&&u<-7&&u>-92&&Math.abs(v)<27&&!(u>-29&&v>4.5)}
+// Prague Castle on its hill. The houses of the town below, which the museum shows around it, are those of the city here.
+const hill=[[-262,60],[-215,150],[-150,118],[-70,116],[-15,62],[20,52],[90,6],[214,-66],[262,-90],[280,-120],[262,-150],[256,-180],[240,-190],[120,-146],[30,-108],[-15,-90],[-65,-84],[-90,-84],[-104,-62],[-150,-48],[-188,-38],[-262,-24]]
+// City: its castles, how many triangles of each stay, and the first year of a place in a castle that is younger than its drawing says, or Infinity to leave it out
+const CITIES={kassel:{castles:members.bergpark,most:{herkules:30000,wilhelmshoehe:24000,bergpark:24000}},prague:{castles:[prague],most:{praguecastle:45000},since:(item,at)=>!item&&!within(hill,at[0],at[2])?Infinity:(item?.name[0]==='Cathedral of Saint Vitus'||at[1]>80)&&nave(at)?1905:item?.name[0]==='Obelisk'?1928:0}}
 const root=new URL('../',import.meta.url),dem=name=>{const b=readFileSync(new URL(`public/castles/${name}.dem`,root));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
 for(const city of process.argv.slice(2)){
-  const {region,most}=CITIES[city],items=[],parts=[],bodies=[],colours=[]
-  for(const castle of members[region]){
+  const {castles,most,since}=CITIES[city],items=[],parts=[],bodies=[],colours=[]
+  for(const castle of castles){
     const {sheets}=raise(castle,dem(castle.id),{forest:true}),all=[]
     for(const s of sheets){
       if(s.part!=='solid'&&s.part!=='water')continue
@@ -22,7 +29,8 @@ for(const city of process.argv.slice(2)){
         const p=[0,1,2].map(j=>[0,1,2].map(c=>Math.round(s.at[(i+j)*3+c]*20))),[a,b,c]=p,u=b.map((v,k)=>v-a[k]),w=c.map((v,k)=>v-a[k])
         const size=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])/800;if(!size)continue
         // Thin parts such as railings and columns count more than their size.
-        all.push({size,p,item:owner[i/3],span:s.span,ink:[0,1,2].map(c=>s.colour[i*4+c]>>3)})
+        const from=since?.(owner[i/3],[0,1,2].map(k=>(a[k]+b[k]+c[k])/60))||0;if(from===Infinity)continue
+        all.push({size,p,item:owner[i/3],span:from>s.span[0]?[from,s.span[1]]:s.span,ink:[0,1,2].map(c=>s.colour[i*4+c]>>3)})
       }
     }
     all.sort((a,b)=>b.size-a.size);const kept=all.slice(0,most[castle.id])
@@ -37,7 +45,7 @@ for(const city of process.argv.slice(2)){
       const used=corners.length*2+index.length*2+ink.length;if(used%2)bodies.push(Buffer.alloc(1))
     }
   }
-  const spots=Object.fromEntries(members[region].map(c=>[c.id,[...c.spot,c.zero]]))
+  const spots=Object.fromEntries(castles.map(c=>[c.id,[...c.spot,c.zero]]))
   let text=JSON.stringify({spots,items,colours:colours.map(c=>c.split(',').map(Number)),parts});while(Buffer.byteLength(text)%4)text+=' '
   const head=Buffer.alloc(4);head.writeUInt32LE(Buffer.byteLength(text));const out=Buffer.concat([head,Buffer.from(text),...bodies])
   writeFileSync(new URL(`public/plans/${city}-park.dem`,root),out);console.log(parts.length,'parts,',colours.length,'colours,',out.length,'bytes')

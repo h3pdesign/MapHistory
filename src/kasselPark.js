@@ -1,10 +1,11 @@
 import {fetch} from './files.js'
 
-// The Hercules, Wilhelmshöhe Palace and the buildings of their park, for Kassel in 3D. They are the drawings of the castle museum
-// (src/castles/bergpark.js, herkules.js, wilhelmshoehe.js), taken over by scripts/city-park.mjs, which describes the file.
+// The Hercules, Wilhelmshöhe Palace and the buildings of their park, for Kassel in 3D, and Prague Castle for Prague in 3D. They are the
+// drawings of the castle museum (src/castles/bergpark.js, herkules.js, wilhelmshoehe.js, praguecastle.js), taken over by scripts/kassel-park.mjs, which
+// describes the file.
 let park
 /** Reads the file once. Resolves without the park if it is missing, as the town stands without it. */
-export const readPark=()=>fetch('./plans/kassel-park.dem').then(r=>{if(!r.ok)throw Error('kassel-park.dem');return r.arrayBuffer()}).then(unpackPark).catch(e=>console.error(e))
+export const readPark=(city='kassel')=>fetch(`./plans/${city}-park.dem`).then(r=>{if(!r.ok)throw Error(city+'-park.dem');return r.arrayBuffer()}).then(unpackPark).catch(e=>console.error(e))
 /** Keeps the park for bergpark() and returns it. */
 export function unpackPark(buffer){
   const long=new DataView(buffer).getUint32(0,true),{spots,items,colours,parts}=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,long)))

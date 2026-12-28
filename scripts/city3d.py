@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel prague
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js and src/kassel3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js and src/prague3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -29,6 +29,10 @@ the plan (public/plans/berlin.json) and, further out, of berlin-wide_water.parqu
 Kassel climbs from the Fulda to the Hercules, 400 metres higher and 8 kilometres away. Its ground is the terrain model of the survey of
 Hesse without houses and trees (DGM1, https://gds.hessen.de, free to use), read by scripts/castle_survey.py; the country around it
 Copernicus GLO-30, brought to the height of the other at the edge. The river: kassel-wide_water.parquet, the box 9.02,51.10,9.89,51.52.
+
+Prague lies on both banks of the Vltava between hills up to 200 metres high. Its ground is the terrain model of the Czech survey (DMR 5G,
+https://ags.cuzk.gov.cz, CC BY 4.0), read by scripts/prague_survey.py into the folder SOURCES; the country around it as for Kassel. The river:
+prague-wide_water.parquet, the box 14.0,49.85,14.85,50.3. Its weirs are left out: it has the level below Charles Bridge everywhere.
 """
 import json
 import math
@@ -509,5 +513,64 @@ def kassel():
         print(name, round(float(heights[round((K_NORTH - v) / (K_NORTH - K_SOUTH) * (K_NY - 1)), round((u - K_WEST) / (K_EAST - K_WEST) * (K_NX - 1))]), 1))
 
 
+# Prague. The box and the grids are those of `ground` in src/prague3d.js.
+G_WEST, G_SOUTH, G_EAST, G_NORTH = 14.383, 50.0605, 14.4545, 50.0985
+G_NX, G_NY = 426, 353
+G_CELLS, G_REACH, G_RIVER = 72, 110, 185.2
+
+
+def prague():
+    import pyarrow.parquet as pq
+    from prague_survey import model, on
+    metre = 111195
+    wide = metre * math.cos(math.radians((G_SOUTH + G_NORTH) / 2))
+    n = G_CELLS + 2 * G_REACH + 1
+    dx, dy = (G_EAST - G_WEST) / G_CELLS, (G_NORTH - G_SOUTH) / G_CELLS
+    west, east, south, north = G_WEST - G_REACH * dx, G_EAST + G_REACH * dx, G_SOUTH - G_REACH * dy, G_NORTH + G_REACH * dy
+    with rasterio.open('/vsicurl/' + TILE.format(50, 14)) as data:
+        window = from_bounds(west - .01, south - .01, east + .01, north + .01, data.transform).round_offsets().round_lengths()
+        surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+    disc = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4.5
+    low = ndimage.percentile_filter(surface, 15, footprint=disc)
+    rough = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 2)
+
+    def sample(nx, ny, box):
+        lon, lat = np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+        return lon, lat, ndimage.map_coordinates(rough, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+
+    # The fine ground: means of 8 metres of the terrain model.
+    lon, lat, guess = sample(G_NX, G_NY, (G_WEST, G_SOUTH, G_EAST, G_NORTH))
+    fine = model(os.environ['SOURCES'], 'dmr5g', 500)
+    fine = fine.reshape(fine.shape[0] // 4, 4, -1, 4).mean((1, 3))
+    heights = on(ndimage.gaussian_filter(fine, .7), 125, lon, lat)
+
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'prague-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] == 'river']
+    river = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(river, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.simplify(3)) if p.geom_type == 'Polygon' and p.area > 20000])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 9, G_RIVER, np.maximum(heights, G_RIVER + 1.6 + np.minimum(far, 100) * .02))
+
+    # The country takes the height of the fine ground at its edge, as far as some kilometres away.
+    lon, lat, country = sample(n, n, (west, south, east, north))
+    a, b = np.clip((lon - G_WEST) / (G_EAST - G_WEST), 0, 1), np.clip((G_NORTH - lat) / (G_NORTH - G_SOUTH), 0, 1)
+    gap = ndimage.gaussian_filter(heights - guess, 6)
+    off = ndimage.map_coordinates(gap, [b * (G_NY - 1), a * (G_NX - 1)], order=1)
+    beside = np.hypot(np.maximum(0, np.maximum(G_WEST - lon, lon - G_EAST)) * wide, np.maximum(0, np.maximum(G_SOUTH - lat, lat - G_NORTH)) * metre)
+    country = country + off * np.exp(-beside / 1500)
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    country = np.where(away < dx * wide, G_RIVER - 2, np.maximum(country, G_RIVER + 1))
+    (root / 'public/plans/prague.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (G_WEST + G_EAST) / 2 * wide, (G_SOUTH + G_NORTH) / 2 * metre
+    hole = shapely.box(G_WEST * wide, G_SOUTH * metre, G_EAST * wide, G_NORTH * metre)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.simplify(8).difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/prague-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Prague', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, u, v in [('Castle', 14.4005, 50.0905), ('Old Town Square', 14.4212, 50.0873), ('Kampa', 14.4080, 50.0850), ('Petřín', 14.3951, 50.0835), ('Vyšehrad', 14.4178, 50.0645)]:
+        print(name, round(float(heights[round((G_NORTH - v) / (G_NORTH - G_SOUTH) * (G_NY - 1)), round((u - G_WEST) / (G_EAST - G_WEST) * (G_NX - 1))]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'prague': prague}[city]()
