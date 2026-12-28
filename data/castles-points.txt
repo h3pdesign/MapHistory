@@ -59,3 +59,4 @@ lyngvig 8.10364 56.04972
 voelkerschlachtdenkmal 12.41325 51.31236
 himmelbjerget 9.68501 56.10517
 regensburg 12.0958 49.0197 regensburg
+rothenburg 10.17941 49.37586
