@@ -10,6 +10,10 @@ The register opens as a museum. The switch at the top leads to the gallery with 
 
 The halls stand in `src/shipHalls.js`. A hall takes its models by kind and first year, so a new ship or vehicle appears by itself. A new kind needs a hall there, else `src/shipHalls.test.js` fails. The best known models stand on plinths, at first no more than a third from one nation, and the others lie in drawers by nation. Longer models are drawn larger, but not to scale. `src/shipMuseum.js` draws the halls with the parts of `src/museum.js`.
 
+## Moving a model
+
+Dragging turns a model, scrolling or two fingers bring it closer. Close up it can be moved up, down and sideways: with two fingers, the right mouse button, or Shift with dragging or the arrow keys. The closer, the further it moves; from afar it stands in the middle again. `moveZoomed` in [trackpad.js](../src/trackpad.js) does this for all models of `src/shipStage.js` and `src/planeStage.js`.
+
 ## All models
 
 [The overview](https://orbiseum.com/#models) shows everything the atlas has as a model: the ships, the ships in full detail, aircraft, airships, rockets, spacecraft and rovers, the machines of the steam, diesel and rocket pages, the cities and the battles in 3D. Each tile leads to the place where the model is at home. Links: `#models?kind=airships`, `#models?order=year` or `name`, `#models?q=midway`.

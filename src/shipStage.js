@@ -34,6 +34,7 @@ import {warships,warshipFlags} from './warshipModels.js'
 import {beside} from './beside.js'
 import {sharpness} from './sharpness.js'
 import {partTap} from './partTap.js'
+import {moveZoomed} from './trackpad.js'
 
 // One ship as a model on a wooden stand, for the ships register. Ships of the battles come from the yards of the 3D
 // battles, the vessels of the expeditions from src/voyageModels.js, the famous liners from src/linerModels.js. All of them lie in the same light.
@@ -286,8 +287,10 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     castShadows();u.uShadow.value=shadow.depthTexture;u.uShadowOn.value=1
   }
   const camera=new T.PerspectiveCamera(27,1,L*.01,L*30),controls=new OrbitControls(camera,canvas),centre=new T.Vector3(mid,(box.max.y-sea-high)*.47,0)
-  Object.assign(controls,{enablePan:false,enableDamping:!calm,maxPolarAngle:1.6,minPolarAngle:.12,rotateSpeed:.7,autoRotate:!calm,autoRotateSpeed:-.7})
+  Object.assign(controls,{enableDamping:!calm,maxPolarAngle:1.6,minPolarAngle:.12,rotateSpeed:.7,autoRotate:!calm,autoRotateSpeed:-.7})
   controls.target.copy(centre)
+  let whole=L
+  const moved=moveZoomed(controls,{centre,low:new T.Vector3(from,-sea-high,-wide/2),high:new T.Vector3(to,box.max.y,wide/2),far:()=>whole})
   // The distance from which the whole model fits into the picture
   function fit(angle,height,zoom=1){
     const a=angle*rad,e=height*rad,dir=new T.Vector3(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),above=new T.Vector3().crossVectors(dir,right),v=Math.tan(camera.fov/2*rad)*.96,h=v*camera.aspect
@@ -296,7 +299,10 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
     for(const [x,y,z] of [...[from-lip*2.6,to+lip*2.6].flatMap(x=>[wide/2+lip*2.6,-wide/2-lip*2.6].map(z=>[x,y0,z])),...[box.min.x,box.max.x].flatMap(x=>[[x,box.max.y*.35,0]]),[-L*.25,box.max.y*.97,0],[L*.22,box.max.y,0],...[-L*.25,L*.22].flatMap(x=>[rig,-rig].map(z=>[x,box.max.y*.55,Math.min(1.6*wide,z)])),...load?[[load.box.min.x,y0,load.box.max.z],[load.box.max.x,y0,load.box.max.z]]:[]]){
       const p=new T.Vector3(x,y,z).sub(centre),d=p.dot(dir);far=Math.max(far,Math.abs(p.dot(right))/h+d,Math.abs(p.dot(above))/v+d)
     }
-    camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.minDistance=L*.12;controls.maxDistance=far*1.6;controls.update()
+    whole=far;controls.minDistance=L*.12;controls.maxDistance=far*1.6
+    // Whoever has taken the model keeps the view when the size of the picture changes.
+    if(own)return
+    controls.target.copy(centre);camera.position.copy(centre).addScaledVector(dir,far/zoom);controls.update()
   }
   let w=0,h=0,frame=0,last=0,time=2,shown=true,at=[28,13,1],own=false;const both=new T.Matrix4()
   // The smoke of her funnels while the engine is heard, made with the first start
@@ -351,12 +357,13 @@ export function shipStage(host,spec,{title='',sub='',still=false,label='',year=1
   const request=()=>{if(!frame&&!still)frame=requestAnimationFrame(tick)}
   function resize(){
     const {clientWidth,clientHeight}=host;if(!clientWidth||!clientHeight||clientWidth===w&&clientHeight===h)return
-    w=clientWidth;h=clientHeight;renderer.setPixelRatio(still?1:sharpness(w,h));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();if(!own)fit(...at);request()
+    w=clientWidth;h=clientHeight;renderer.setPixelRatio(still?1:sharpness(w,h));renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();fit(...at);request()
   }
   controls.addEventListener('start',()=>{own=true;controls.autoRotate=false});controls.addEventListener('change',()=>{if(calm)request()})
-  const keys=event=>{const step={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[event.key],zoom={'+':1.15,'=':1.15,'-':1/1.15}[event.key];if(!step&&!zoom)return
-    event.preventDefault();event.stopPropagation();own=true;controls.autoRotate=false;const s=new T.Spherical().setFromVector3(camera.position.clone().sub(centre))
-    if(step){s.theta+=step[0]*rad;s.phi=clamp(s.phi-step[1]*rad,.12,1.6)}else s.radius=clamp(s.radius/zoom,controls.minDistance,controls.maxDistance);camera.position.setFromSpherical(s).add(centre);controls.update();request()}
+  const keys=event=>{if(moved(event)){own=true;return request()}
+    const step={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[event.key],zoom={'+':1.15,'=':1.15,'-':1/1.15}[event.key];if(!step&&!zoom)return
+    event.preventDefault();event.stopPropagation();own=true;controls.autoRotate=false;const s=new T.Spherical().setFromVector3(camera.position.clone().sub(controls.target))
+    if(step){s.theta+=step[0]*rad;s.phi=clamp(s.phi-step[1]*rad,.12,1.6)}else s.radius=clamp(s.radius/zoom,controls.minDistance,controls.maxDistance);camera.position.setFromSpherical(s).add(controls.target);controls.update();request()}
   canvas.addEventListener('keydown',keys)
   const watch=new ResizeObserver(resize),seen=new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown)request()});watch.observe(host);seen.observe(host);resize()
   return {canvas,draw,resize,times:load?.times,armed:!!fire,triangles:ship.triangles,parts,
