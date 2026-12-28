@@ -73,7 +73,7 @@
   .cmStand{width:100%;min-width:0}
   .cmTimes{justify-content:flex-start}
   #cities .cmTimes button{flex:none;max-width:168px}
-  #cities .cmTimes .cmPlay{width:48px;padding:0;justify-content:center}
+  #cities .cmTimes .cmPlay{width:48px;min-width:48px;padding:0;justify-content:center}
   .cmPlay span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .cmText{padding:18px 16px calc(28px + env(safe-area-inset-bottom));border:0}
 }
