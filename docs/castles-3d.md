@@ -118,6 +118,8 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - Apple TV shows the eight palaces one by one, without this landscape.
 
+The Bergpark Wilhelmshöhe in Kassel is the second such landscape, with three entries: `bergpark`, `herkules` and `wilhelmshoehe`. `src/castles/bergparkPark.js` draws the Aqueduct, the Devil's Bridge, the Great Fountain, the Löwenburg and the temples; Ballhaus, greenhouse and Hall of Socrates stand so close to the palace that `wilhelmshoehe.js` draws them. Its land comes from Hesse's survey: `office` in REGIONS names the state as in `scripts/castle_survey.py`, without it the script reads Brandenburg. A further landscape needs its own line in REGIONS, `members` and `inRegion`.
+
 ## Credits
 
 The office of the state stands in `sources` by itself: Hesse free of charge and licence, named all the same; Bavaria CC BY 4.0, Mecklenburg-Vorpommern CC BY 4.0, Baden-Württemberg, Brandenburg, Rhineland-Palatinate and Saxony Datenlizenz Deutschland Namensnennung 2.0. Switzerland: name swisstopo. Czechia (ČÚZK) and Austria (BEV): CC BY 4.0. ESA WorldCover 2021 (contains modified Copernicus Sentinel data): CC BY 4.0. Scottish Public Sector LiDAR: Open Government Licence v3.0, except the point clouds of phase 2, which are non-commercial and not used. Welsh Government LiDAR 2020-2023: Open Government Licence v3.0. France: IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0.

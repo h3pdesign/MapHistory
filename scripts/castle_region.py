@@ -10,7 +10,7 @@ Then the heights in decimetres above the sea, row by row, each as the difference
   the roof in decimetres).
 Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them.
 
-Sources: terrain and surface model of the surveying office of Brandenburg (scripts/castle_survey.py), ways, waters, woods and houses from
+Sources: terrain and surface model of the state's surveying office (scripts/castle_survey.py; Brandenburg unless `office` names another), ways, waters, woods and houses from
 Overture Maps and OpenStreetMap, ODbL, as <region>_<segment, water, land, building>.parquet in the folder CASTLE_AROUND.
 Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
@@ -44,7 +44,10 @@ REGIONS = {'potsdam': dict(zone=25833, frame=(13.004, 52.3895, 13.104, 52.4245),
                             castles=['potsdam', 'sanssouci', 'orangerieschloss', 'neuespalais', 'charlottenhof', 'marmorpalais', 'cecilienhof', 'babelsberg', 'glienicke'],
                             # Circles (x, z to the south, radius) round the garden buildings that src/castles/potsdamPark.js draws; the names of the wide avenues.
                             drawn=[(0, 118, 16), (-869, -644, 15), (-718, -545, 22), (-892, 84, 11), (-906, -105, 17), (248, -268, 58), (611, -291, 20), (215, -312, 17), (244, -317, 11), (698, -228, 13), (852, -205, 21), (765, 25, 52), (-268, 405, 42), (455, -950, 50)],
-                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60})}
+                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}),
+           'bergpark': dict(zone=25832, office='he', frame=(9.3865, 51.3055, 9.4375, 51.3255), parks=['Bergpark Wilhelmshöhe'], castles=['bergpark', 'herkules', 'wilhelmshoehe'],
+                            drawn=[(272, -193, 26), (296, -81, 8), (20, -55, 26), (471, -63, 9), (186, -299, 9), (125, 127, 8), (291, 26, 8), (824, 371, 9), (262, 398, 48)],
+                            open='', avenues={'Wilhelmshöher Allee': 240})}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
@@ -72,7 +75,10 @@ def main(name):
         out = np.full(shape, np.nan, 'float32')
         for a, b in tiles:
             try:
-                files = survey.packed(f'{survey.MARK}{folder_}/{start}_33{a}-{b}.zip', ['.tif'])
+                if 'office' in region:
+                    files = survey.OFFICES[region['office']][2 if start == 'dgm' else 3](a * 1000 + 500, b * 1000 + 500)
+                else:
+                    files = survey.packed(f'{survey.MARK}{folder_}/{start}_33{a}-{b}.zip', ['.tif'])
             except Exception as problem:
                 print('no tile', start, a, b, problem)
                 continue
