@@ -115,6 +115,7 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - `src/castles/potsdamPark.js` holds the garden buildings. `lawns` in `potsdam.js` are circles without trees, where the survey took a building for one. `since` tells from which year each palace stands there. A sight with an id as its last value shows a palace and leads to its page.
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - Apple TV shows the eight palaces one by one, without this landscape.
+- Coburg is the second landscape: `coburghofgarten` shows the court garden (its small buildings are drawn in `coburghofgarten.js` itself), `ehrenburg` and `coburg` have their own pages. The script reads Bavaria's 1 m tiles for it. A new region needs an entry in `REGIONS` of the script, `members` and `inRegion`, and its own words in `src/castles.js` on how exact the land is.
 
 ## Credits
 

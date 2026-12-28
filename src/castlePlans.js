@@ -189,6 +189,7 @@ const rows=[
   ['wuerzburgresidenz','castlesGermany','Würzburg Residence','Würzburger Residenz',1720,1900,9.93735,49.7921,210,9.9283,49.7859,9.9497,49.7997],
   ['marienberg','castlesGermany','Marienberg Fortress','Festung Marienberg',1201,1900,9.9215,49.7898,192,9.9108,49.7829,9.9322,49.7967],
   ['coburg','castlesGermany','Veste Coburg','Veste Coburg',1225,1900,10.98154,50.26414,143,10.9707,50.2571,10.9923,50.2709],
+  ['ehrenburg','castlesGermany','Ehrenburg Palace, Coburg','Schloss Ehrenburg, Coburg',1547,1900,10.9675,50.2583,330,10.9567,50.2514,10.9783,50.2652],
   ['weissenstein','castlesGermany','Weissenstein Palace, Pommersfelden','Schloss Weißenstein, Pommersfelden',1711,1900,10.82087,49.76309,135,10.8083,49.7601,10.8297,49.7739],
   ['plassenburg','castlesGermany','Plassenburg','Plassenburg',1135,1900,11.4647,50.1082,140,11.4482,50.1011,11.4698,50.1149],
   ['eremitagebayreuth','castlesGermany','Hermitage, Bayreuth','Eremitage, Bayreuth',1715,1900,11.62485,49.94897,200,11.6193,49.9421,11.6407,49.9559],

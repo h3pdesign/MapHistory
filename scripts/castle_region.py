@@ -10,7 +10,7 @@ Then the heights in decimetres above the sea, row by row, each as the difference
   the roof in decimetres).
 Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them.
 
-Sources: terrain and surface model of the surveying office of Brandenburg (scripts/castle_survey.py), ways, waters, woods and houses from
+Sources: terrain and surface model of the surveying offices of Brandenburg and Bavaria (scripts/castle_survey.py), ways, waters, woods and houses from
 Overture Maps and OpenStreetMap, ODbL, as <region>_<segment, water, land, building>.parquet in the folder CASTLE_AROUND.
 Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
@@ -44,7 +44,12 @@ REGIONS = {'potsdam': dict(zone=25833, frame=(13.004, 52.3895, 13.104, 52.4245),
                             castles=['potsdam', 'sanssouci', 'orangerieschloss', 'neuespalais', 'charlottenhof', 'marmorpalais', 'cecilienhof', 'babelsberg', 'glienicke'],
                             # Circles (x, z to the south, radius) round the garden buildings that src/castles/potsdamPark.js draws; the names of the wide avenues.
                             drawn=[(0, 118, 16), (-869, -644, 15), (-718, -545, 22), (-892, 84, 11), (-906, -105, 17), (248, -268, 58), (611, -291, 20), (215, -312, 17), (244, -317, 11), (698, -228, 13), (852, -205, 21), (765, 25, 52), (-268, 405, 42), (455, -950, 50)],
-                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60})}
+                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}, bare={'neuespalais': 205}),
+           'coburghofgarten': dict(zone=25832, tiles='by', frame=(10.956, 50.252, 10.994, 50.2705), parks=['Hofgarten', 'Kleiner Rosengarten'],
+                                   castles=['coburghofgarten', 'coburg', 'ehrenburg'],
+                                   # The garden buildings of src/castles/coburghofgarten.js.
+                                   drawn=[(-267, 93, 14), (-185, 118, 14), (-225, 108, 14), (-71, 159, 8), (-40, -90, 32), (-78, -67, 26), (-202, 338, 26)],
+                                   bare={'coburg': 190, 'ehrenburg': 200})}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
@@ -66,15 +71,20 @@ def main(name):
     tiles = [(a, b) for a in range(int(min(c[0] for c in corners) // 1000), int(max(c[0] for c in corners) // 1000) + 1)
              for b in range(int(min(c[1] for c in corners) // 1000), int(max(c[1] for c in corners) // 1000) + 1)]
 
-    def picture(folder_, start, step, how):
+    def tile(kind, a, b):
+        if region.get('tiles') == 'by':
+            return [survey.fetch(f'{survey.BAVARIA}dgm/dgm1/{a}_{b}.tif') if kind == 'dgm' else f'/vsicurl/{survey.BAVARIA}dom20/DOM/32{a}_{b}_20_DOM.tif']
+        return survey.packed(f'{survey.MARK}{kind}/tif/{kind}_33{a}-{b}.zip', ['.tif'])
+
+    def picture(kind, step, how):
         """The heights of a model on squares of `step` metres."""
         shape = (round((y1 - y0) / step) + 1, round((x1 - x0) / step) + 1)
         out = np.full(shape, np.nan, 'float32')
         for a, b in tiles:
             try:
-                files = survey.packed(f'{survey.MARK}{folder_}/{start}_33{a}-{b}.zip', ['.tif'])
+                files = tile(kind, a, b)
             except Exception as problem:
-                print('no tile', start, a, b, problem)
+                print('no tile', kind, a, b, problem)
                 continue
             for file in files:
                 part = np.full(shape, np.nan, 'float32')
@@ -83,10 +93,10 @@ def main(name):
                 out = np.where(np.isfinite(part), part, out)
         return out
 
-    ground = picture('dgm/tif', 'dgm', STEP, Resampling.average)
+    ground = picture('dgm', STEP, Resampling.average)
     far = ndimage.distance_transform_edt(~np.isfinite(ground), return_indices=True)[1]
     ground = ground[tuple(far)]
-    high = picture('bdom/tif', 'bdom', 1, Resampling.max)
+    high = picture('bdom', 1, Resampling.max)
 
     def read(kind):
         for row in parquet.read_table(folder / f'{name}_{kind}.parquet').to_pylist():
@@ -102,7 +112,7 @@ def main(name):
     palaces = [c for c in region['castles'] if c != name]
     near = [Point(*local.transform(*spot(c))) for c in palaces]
     squares = unary_union([box(p.x - 246, p.y - 246, p.x + 246, p.y + 246) for p in near])
-    round_ = unary_union([p.buffer(205 if c == 'neuespalais' else 170) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']])
+    round_ = unary_union([p.buffer(region.get('bare', {}).get(c, 170)) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']])
 
     water = unary_union([make_valid(shape).buffer(0) for row, shape in read('water') if 'Polygon' in shape.geom_type and row['class'] != 'swimming_pool'])
     houses, tall = [], []
@@ -123,7 +133,7 @@ def main(name):
     tops = np.argwhere((leafy > 3.6) & np.where(park, close, wide))
     trees = [(x0 + j, y1 - i, min(34, leafy[i, j] * 1.12)) for i, j in tops]
     # Nothing grows on the wide avenues.
-    alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == region['open']])
+    alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == region.get('open', '-')])
     trees = [t for t in trees if not alleys.contains(Point(t[0], t[1]))]
     inside = shapely.contains_xy(squares, [t[0] for t in trees], [t[1] for t in trees])
     trees = [t for t, there in zip(trees, inside) if not there]
@@ -138,7 +148,7 @@ def main(name):
         # In the town only the streets, not every pavement and drive.
         if row['class'] in ('footway', 'service', 'path', 'steps', 'cycleway', 'track') and not part.intersects(around):
             continue
-        broad = region['avenues'].get((row['names'] or {}).get('primary'), WIDE[row['class']])
+        broad = region.get('avenues', {}).get((row['names'] or {}).get('primary'), WIDE[row['class']])
         ways += [(broad, half(p.coords)) for p in getattr(part, 'geoms', [part]) if p.geom_type == 'LineString' and p.length > 4]
     out += [*many(ways), *(v for width, points in ways for v in (width, len(points) // 2, *points))]
     shapes = [[], [], []]

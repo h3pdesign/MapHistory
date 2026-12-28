@@ -1,0 +1,12 @@
+# Ehrenburg Palace, Coburg
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1547||~|-||poly:10.967719,50.257305 10.967373,50.257256 10.966539,50.257443 10.966295,50.257638 10.966619,50.258616 10.966955,50.258807 10.968115,50.258628 10.968398,50.258417 10.968381,50.258252 10.967862,50.257417
+g|9|1850||~|-||built:ehrenburg_today,14
+h|1||||-||waters:60
+q|3||||-||streams:40;10.95670,50.25139 10.97830,50.25139 10.97830,50.26521 10.95670,50.26521
+r|2|1850||~|-||every:segment;residential,living_street,unclassified,tertiary,secondary,primary,trunk;40;10.95670,50.25139 10.97830,50.25139 10.97830,50.26521 10.95670,50.26521
+r|3|1550||~|-||every:segment;footway,path,pedestrian,steps,service,track;15;10.966909,50.258546 10.967020,50.258613 10.967629,50.258557 10.968095,50.258377 10.967530,50.257461 10.966683,50.257618 10.966596,50.257684
+b|0|1547|||Ehrenburg Palace, Coburg|Schloss Ehrenburg, Coburg|with:10.967130,50.258033,3101|The dukes moved from the fortress into this palace in 1547. From 1816 Ernst I had its fronts cased in sandstone in the style of the English Gothic.|1547 zogen die Herzöge von der Veste in dieses Schloss. Ab 1816 ließ Ernst I. die Fassaden im Stil der englischen Gotik mit Sandstein verkleiden.
+x|2|1547||~|Albrechtsbrunnen|Albrechtsbrunnen|l:10.967419,50.257758
+x|2|1843||~|Arcade|Arkaden|at:10.968479,50.258971,219
+o|1|1682||~|Court garden|Hofgarten|l:10.971200,50.259500
