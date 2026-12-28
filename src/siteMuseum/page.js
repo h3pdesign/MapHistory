@@ -3,7 +3,7 @@ import {button,make,of,t} from '../biology/parts.js'
 import {planSure,sureMark} from '../certainty.js'
 import {enlargeable} from '../enlarge.js'
 import {links,openLink} from '../links.js'
-import {openPart,stands,withParts} from '../plans.js'
+import {inner,openPart,stands,withParts} from '../plans.js'
 import {read,records} from '../records.js'
 import {spanText} from '../routeCard.js'
 import {stagesOf} from '../stages.js'
@@ -90,7 +90,7 @@ export function sitePage(site,hall,{visit,home}){
   /** What stands in this stage. What it adds is marked. */
   function drawParts(){
     const now=named(),before=stages[at]?.since??null,once=[...new Map(now.map(p=>[p.row[5],p]).reverse()).values()].reverse()
-    const sure=planSure(parts.filter(p=>stands(p.row,year)).map(p=>p.row[4]||0))
+    const sure=planSure(parts.filter(p=>stands(p.row,year)&&p.kind!=='R'&&!inner(p.row)).map(p=>p.row[4]||0))
     mark.replaceChildren(...sure?[sureMark('plan',sure.level,sure.why)]:[],...plan.note?[make('small','',of(plan.note))]:[])
     list.replaceChildren(make('h3','',t(`On the plan, ${dated(year)}`,`Auf dem Plan, ${dated(year)}`)),
       once.length?make('div','seChips',...once.slice(0,40).map(p=>button(before!==null&&p.row[2]>before?'fresh':'',()=>pick(p.i,true),p.row[t(5,6)]))):make('p','',t('The plan names no part for this time.','Für diese Zeit nennt der Plan keinen Teil.')))

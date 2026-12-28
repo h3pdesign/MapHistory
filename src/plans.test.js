@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
-import {cities,cutSince,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
+import {cities,cutSince,egyptBox,inner,nameIn,planOf,regions,stands,yearShown} from './plans.js'
 import {sheets} from './planSheets.js'
 import {cityLink,cityOf,sectionOf} from './links.js'
 import rome200 from './maps/rome200.js'
@@ -48,6 +48,16 @@ test('the plan of a city follows the visible years',()=>{
   assert.equal(planOf({points:[-1.8262,51.1789]},['Stonehenge'])?.id,'stonehenge')
   assert.equal(planOf({points:[-1.7801,51.1915]},['Durrington']),undefined)
   assert.ok(stands([,,null,80],80)&&!stands([,,null,80],81)&&stands([,,81,null],81)&&!stands([,,81,null],-81))
+})
+test('columns and seats follow their building and stand as long as it does',async()=>{
+  for(const [id,name] of [['olympia','Temple of Zeus'],['athens','Parthenon'],['rome','Colosseum'],['nimes','Maison Carrée']]){
+    const {items}=await read(id),at=items.findIndex(i=>i[5]===name),[,,from,to,,,,lon,lat,half]=items[at]
+    assert.ok(inner(items[at+1]),id)
+    for(let i=at+1;inner(items[i]);i++){
+      assert.deepEqual(items[i].slice(2,4),[from,to],id)
+      assert.ok(Math.hypot(items[i][7]-lon,items[i][8]-lat)<half*1.5,id+' lies inside')
+    }
+  }
 })
 test('plans of cities are complete and lie in their place',async()=>{
   for(const {id,region,box:[w,s,e,n],view,span,inside} of cities){

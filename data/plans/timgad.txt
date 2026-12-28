@@ -11,21 +11,26 @@ w|0|100|160|~|Wall of the first town|Mauer der ersten Stadt|line:-150;157 172;15
 x|1|100||~|Cirta Gate|Tor nach Cirta|rect:-6;157,10,12,85.6
 x|1|100||~|Mascula Gate|Tor nach Mascula|rect:172;2,10,12,355.6
 x|0|198|||Arch of Trajan|Trajansbogen|osm:Arc de Trajan
+=|arch pass=4.2,2
 r|0|100|||Decumanus maximus|Decumanus maximus|road:Decumano
 r|0|100|||Cardo maximus|Cardo maximus|road:Cardo
 # Forum
 a|0|100|||Forum|Forum|osm:Forum
 x|1|100||~|Basilica|Basilika|rect:43;-42,38,15,355.6
+=|walls t=.9 about
 x|2|116||~|Curia|Curia|rect:-31;-36,16,12,85.6
 t|2|116||~|Temple of Victory|Tempel der Victoria|rect:-28;-55,12,8,85.6
 s|0|167|||Theatre|Theater|at:6.46922,35.48425
+=|seats at=6.468975,35.484212 az=266 orchestra=9 to=31 rows=26 gap=20 wedges=6 open=90 stage=40x9 about
 x|1|290||~|Library|Bibliothek|osm:Biblioteca
 m|2|146||?|East Baths|Ostthermen|rect:52;22,34,26,355.6
 x|2|150||?|East market|Ostmarkt|rect:70;-14,26,24,355.6
 # The growing town
 t|0|160||~|Capitolium|Kapitol|rect:6.46559,35.48447,53,23,346
+=|temple az=346 steps=10 cols=6x9 sine rows=1,2 d=1.35 cella=24x15 shift=-9 pd=1.2 rooms=3 t=1 about
 a|3|160||~|-||court:6.46570,35.48450,90,66,346,6
 t|1|169|||Temple of the Genius of the colony|Tempel des Genius der Kolonie|rect:6.46649,35.48493,26,11,355
+=|temple az=175 steps=6 porch=4p pd=6 d=.8 cella=19x10 t=.8 about
 x|0|200||~|Market of Sertius|Markt des Sertius|rect:6.46679,35.48465,38,25,355
 b|2|200||?|House of Sertius|Haus des Sertius|rect:-124;-105,60,36,355.6
 m|0|220||~|Great North Baths|Große Nordthermen|osm:Great North Baths
