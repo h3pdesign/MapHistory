@@ -8,6 +8,8 @@ import {athens3d} from './athens3d.js'
 import {paris3d} from './paris3d.js'
 import {inCity} from './castles/inCity.js'
 import {dresden3d} from './dresden3d.js'
+import {lisbon3d} from './lisbon3d.js'
+import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
 import {unpackTown} from './cityTown.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
 const plan=JSON.parse(await open('plans/rome.json'))
@@ -122,9 +124,10 @@ test('Paris in 3D has its monuments, houses and ground',async()=>{
   assert.ok(at(1610)>25000&&at(1700)>at(1610)&&at(1789)>at(1700)&&trees.length>10000)
   assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
 })
-test('Dresden in 3D has its monuments, houses and ground',async()=>{
-  const read=async name=>JSON.parse(await open('plans/'+name+'.json')),town=await read('dresden-town'),{ground,models:known,shapes,sights,periods,span,common}=dresden3d
-  const drawn=new Set(town.items.filter(i=>i[5]&&i[10].length).map(i=>i[5])),all=[...(await read('dresden')).items.filter(i=>!drawn.has(i[5])||i[10].length),...town.items],names=new Set(all.map(i=>i[5]))
+/** Checks the great buildings, sights, periods and ground of a city that changes by year, and unpacks its houses. */
+async function timedCity(city,years){
+  const read=async name=>JSON.parse(await open('plans/'+name+'.json')),town=await read(city.id+'-town'),{ground,models:known,shapes,sights,periods,span,common}=city
+  const drawn=new Set(town.items.filter(i=>i[5]&&i[10].length).map(i=>i[5])),all=[...(await read(city.id)).items.filter(i=>!drawn.has(i[5])||i[10].length),...town.items],names=new Set(all.map(i=>i[5]))
   const k=Math.cos((ground.south+ground.north)/360*Math.PI)*metre,place=(lon,lat)=>[(lon-(ground.west+ground.east)/2)*k,((ground.south+ground.north)/2-lat)*metre]
   const rings=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push(place(x/1e6,y/1e6))}return out.slice(0,-1)}
   for(const [name,[kind,height]] of [...Object.entries(known),...Object.entries(common)]){
@@ -133,7 +136,7 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
   for(const item of all){
     const [kind,height,,more={}]=known[item[5]]||common[item[0]]||['none'],parts=areas(item[10].map(rings).filter(r=>r.length>2))
     if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue
-    for(const year of [1755,1930]){
+    for(const year of years){
       const mesh=new Mesh();mesh.posts=new Mesh();({...models,...shapes})[kind](mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at),slopes:town.roofs[item[5]]})
       assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<130000,item[5]+' '+(mesh.size+mesh.posts.size))
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),item[5])
@@ -143,12 +146,24 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
   for(const [year] of periods)assert.ok(year>=span[0]&&year<=span[1])
   const n=ground.far.cells+2*ground.far.reach+1
   assert.equal((await open(ground.file)).length,2*(ground.nx*ground.ny+n*n))
-  const data=await open('plans/dresden-town.dem'),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length)),at=year=>houses.filter(h=>h.first<=year&&h.last>=year).length
+  const data=await open(`plans/${city.id}-town.dem`),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length))
+  assert.ok(houses.every(h=>city.known[h.sure]&&h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
+  return {town,houses,trees,at:year=>houses.filter(h=>h.first<=year&&h.last>=year).length}
+}
+test('Dresden in 3D has its monuments, houses and ground',async()=>{
+  const {town,houses,trees,at}=await timedCity(dresden3d,[1755,1930])
   assert.ok(at(1755)>5000&&at(1880)>at(1800)&&at(1930)>18000&&trees.length>10000)
-  // Most houses have their place from the map of 1938, and every house says what is known of it.
-  assert.ok(houses.every(h=>dresden3d.known[h.sure])&&houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
+  // Most houses have their place from the map of 1938, see timedCity for the rest.
+  assert.ok(houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
   assert.ok(town.blocks.length>500&&town.blocks.every(([first,...rings])=>first>=1700&&rings.length&&rings.every(r=>r.length>5&&r.length%2===0)))
-  assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
+})
+test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
+  const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])
+  assert.ok(at(1757)<at(1754)&&at(1800)>at(1757)&&at(1900)>at(1800)&&at(1900)>15000&&trees.length>10000)
+  assert.ok(houses.filter(h=>h.sure===3).every(h=>h.last<=1755))
+  const h={x:10,z:-20,ux:.8,uz:.6,l:18,w:12,h:15,tint:.37,shape:.7,sure:1},size=(near,more)=>{const mesh=new Mesh();lisbonHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
+  assert.deepEqual([[1600,12],[1760,15],[1890,15],[1890,5]].map(([first,h])=>lisbonKind({first,h,l:18,w:12})),['old','pombaline','tenement','low'])
+  for(const first of [1600,1760,1890]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=20&&far<phone&&phone<=all&&all<500,[far,phone,all].join())}
 })
 
 test('a building of the gallery stands in a city at its place, with the parts and colours of the year',()=>{

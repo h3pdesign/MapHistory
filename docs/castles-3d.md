@@ -47,7 +47,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 ## Monasteries
 
-`src/castles/lists/monasteries.js` holds the monasteries. They work like castles, but their plan stands in `src/plans.js` (region `monasteries`) instead of `public/castles/map.json`. The hall "Monasteries", the museum of monks and nuns, the card of the house and the picture beside its plan on the map find them by that plan. `src/castles/abbey.js` has what churches need: houses by their corners, windows with tracery, buttresses, flyers, needles and dormers. The village of Mont-Saint-Michel follows the open laser surface: each house is a roof fitted to it, so its houses are written out in `montsaintmichel.js`.
+`src/castles/lists/monasteries.js` holds the monasteries. They work like castles, but their plan stands in `src/plans.js` (region `monasteries`) instead of `public/castles/map.json`. The hall "Monasteries", the museum of monks and nuns, the card of the house and the picture beside its plan on the map find them by that plan. `src/castles/abbey.js` has what churches need: houses by their corners, windows with tracery, buttresses, flyers, needles and dormers. The village of Mont-Saint-Michel follows the open laser surface: each house is a roof fitted to it, so its houses are written out in `montsaintmichel.js`. `wienhausen.js` is the start for northern brick: `stepped` for gables in steps, `teeth` and `blind` for blind arches with dark and pale bricks by turns, and `oak` for a whole timbered house from its corners.
 
 ## Churches, and buildings that also stand in a city
 
@@ -125,6 +125,8 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - `src/castles/potsdamPark.js` holds the garden buildings. `lawns` in `potsdam.js` are circles without trees, where the survey took a building for one. `since` tells from which year each palace stands there. A sight with an id as its last value shows a palace and leads to its page.
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - Apple TV shows the eight palaces one by one, without this landscape.
+
+The Bergpark Wilhelmshöhe in Kassel is the second such landscape, with three entries: `bergpark`, `herkules` and `wilhelmshoehe`. `src/castles/bergparkPark.js` draws the Aqueduct, the Devil's Bridge, the Great Fountain, the Löwenburg and the temples; Ballhaus, greenhouse and Hall of Socrates stand so close to the palace that `wilhelmshoehe.js` draws them. Its land comes from Hesse's survey: `office` in REGIONS names the state as in `scripts/castle_survey.py`, without it the script reads Brandenburg. A further landscape needs its own line in REGIONS, `members` and `inRegion`.
 
 Charlottenburg is one palace with its whole park. It bears the name of its region itself, so it shows at once and the park joins it from the worker.
 

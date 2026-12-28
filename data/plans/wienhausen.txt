@@ -1,0 +1,23 @@
+# Wienhausen, convent of nuns by the customs of the Cistercians, Protestant since 1587. Outlines after the aerial picture and the surface model of Lower Saxony (LGLN).
+# kind | rank | first year | last year | certainty | English | German | shape   (see scripts/plans.py)
+g|9|1229||~|-||poly:10.184190,52.581374 10.184856,52.581689 10.185892,52.581689 10.186410,52.581240 10.187224,52.581150 10.187298,52.580475 10.186706,52.580295 10.186188,52.580160 10.185596,52.580088 10.184708,52.580026 10.184264,52.580430
+g|9|1850||~|-||built:wienhausen_today,14
+r|3|1850|||-||net:main
+r|3|1700||~|-||net:10.180860,52.582948 10.190184,52.582948 10.190184,52.578452 10.180860,52.578452
+h|0|||~|Mill stream and pond|Mühlenkanal und Mühlenteich|waters:900
+h|2|||~|Küchengraben|Küchengraben|streams:40;10.1741,52.5742 10.1969,52.5742 10.1969,52.5879 10.1741,52.5879
+w|1|1300||~|Wall at the street|Mauer an der Straße|line:10.185100,52.580291 10.185193,52.580337 10.185292,52.580383 10.185393,52.580426 10.185496,52.580465 10.185532,52.580501 10.185528,52.580519
+t|0|1300||~|Nuns’ church|Nonnenkirche|poly:10.185191,52.580481 10.185570,52.580561 10.185492,52.580697 10.185113,52.580618|The painted choir of the nuns fills its upper part. The paintings are of about 1330.|Der ausgemalte Nonnenchor füllt den oberen Teil. Die Malereien stammen von etwa 1330.
+t|1|1229||~|Old parish church of St Mary|Alte Pfarrkirche St. Marien|poly:10.185581,52.580541 10.185914,52.580611 10.185826,52.580765 10.185493,52.580696|The archdeacon’s church that the convent received when it came in 1229.|Die Kirche des Archidiakons, die das Kloster erhielt, als es 1229 kam.
+x|0|1310||~|West wing|Westflügel|poly:10.185137,52.580573 10.184894,52.580891 10.184674,52.580828 10.184914,52.580517|Brick house of the convent with the two-storey cloister of the early 14th century.|Backsteinbau des Konvents mit dem zweigeschossigen Kreuzgang des frühen 14. Jahrhunderts.
+x|1|1550||~|North wing|Nordflügel|poly:10.184922,52.580842 10.185689,52.580994 10.185667,52.581034 10.185912,52.581085 10.185866,52.581165 10.185620,52.581113 10.185632,52.581095 10.184865,52.580944
+x|1|1550||~|East wing|Ostflügel|poly:10.185771,52.580718 10.185918,52.580748 10.185768,52.581013 10.185621,52.580982
+x|2|1550||~|Middle wing|Mittelflügel|poly:10.185225,52.580727 10.185292,52.580741 10.185336,52.580664 10.185413,52.580680 10.185365,52.580765 10.185418,52.580776 10.185388,52.580829 10.185349,52.580821 10.185294,52.580918 10.185136,52.580884
+a|2|1310||~|West court|Westhof|poly:10.185097,52.580617 10.185265,52.580652 10.185136,52.580880 10.184968,52.580844
+a|2|1310||~|East court|Osthof|poly:10.185433,52.580686 10.185748,52.580752 10.185621,52.580976 10.185306,52.580910
+x|3|1700||~|House of the convent|Wohnhaus des Konvents|poly:10.184730,52.580916 10.184892,52.580950 10.184838,52.581046 10.184675,52.581013
+x|2|1700||~|Garden houses|Gartenhäuser|poly:10.184654,52.581177 10.184850,52.581218 10.184799,52.581308 10.184603,52.581267+poly:10.184841,52.581281 10.184991,52.581312 10.184916,52.581443 10.184767,52.581412+poly:10.185105,52.580992 10.185196,52.581011 10.185046,52.581275 10.184955,52.581256+poly:10.185117,52.581362 10.185236,52.581387 10.185184,52.581479 10.185065,52.581454
+f|1|1350||~|Bell tower|Glockenturm|poly:10.186490,52.580867 10.186580,52.580907 10.186506,52.580961 10.186429,52.580921|A frame of oak clad with boards, of the 14th century, repaired in the 18th.|Ein verbrettertes Eichengerüst des 14. Jahrhunderts, im 18. ausgebessert.
+x|1|1650||~|Water mill|Wassermühle|poly:10.187107,52.580619 10.186990,52.580585 10.187080,52.580471 10.187224,52.580511 10.187165,52.580592|Mill and brewery stood on the grounds of the convent.|Mühle und Brauhaus standen auf dem Gelände des Klosters.
+o|2|1600||~|Abbey garden|Klostergarten|poly:10.184364,52.580694 10.184644,52.580753 10.184798,52.580481 10.184969,52.580345 10.184581,52.580312
+o|2|1700||~|Convent garden|Garten des Konvents|poly:10.185075,52.581319 10.185443,52.581415 10.185637,52.581265 10.185189,52.581171
