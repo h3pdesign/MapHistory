@@ -90,8 +90,8 @@ test('pictures find the second website by themselves, open for canvases',()=>{
   assert.deepEqual([near.src,near.crossOrigin],['./art/new.webp',undefined])
   assert.equal(set.srcset,'https://two.example/art/a-s.webp 300w, ./art/new.webp 600w')
   // One that was written as HTML with its plain address.
-  const written=Object.assign(new Picture(),{written:'./battles/a.webp'})
+  const written=Object.assign(new Picture(),{written:'./castles/a.webp'})
   listeners[0]({target:written})
-  assert.equal(written.src,'https://two.example/battles/a.webp')
+  assert.equal(written.src,'https://two.example/castles/a.webp')
   listeners[0]({target:{}})
 })
