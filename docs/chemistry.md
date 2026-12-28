@@ -30,7 +30,7 @@
 | Experiment | Calculated from | Not to be taken literally |
 | --- | --- | --- |
 | Build a molecule | Free arms of the atoms, repulsion of electron pairs | Lengths of bonds are rounded |
-| Colours in the flame | Lines of the free atoms (NIST) | Bands of molecules are missing |
+| Colours in the flame | Lines of the free atoms (NIST), bands of molecules (`bands` in `lines.js` names the sources), colours after [webmineral](https://webmineral.com/help/FlameTest.shtml) and [CAMEO](https://cameo.mfa.org/wiki/Flame_test) | Strengths of the bands of boron and phosphorus are estimates; the glow of Mn, Mo, Zn, Sb, Te, Pb, As and Se (`haze` in `fire.js`) is drawn after the colour |
 | Metals that burn on water | Heats of formation (CRC Handbook) | The course is drawn after films |
 | Mercury on the move | Surface tension .4865 N/m, density 13.53 g/cm³, angle of 140° on glass; height of a wide pool 2·√(σ/ρg)·sin(θ/2) | Particles after Clavet, Beaudoin and Poulin (2005) with a force that makes drops round, speed adjusted to the eye |
 | Iron that floats | Archimedes; densities of `values.json` | Waves and drag |
