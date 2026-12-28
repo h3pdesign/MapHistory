@@ -20,6 +20,9 @@ final class CastleCanvas: MTKView {
     private weak var scene:CastleScene?
     private var castle=""
     private var parts:[Part]=[],soils:[Soil]=[]
+    /// Only in a landscape: the woods, one tree of each kind, the ground of each palace and that of the whole.
+    private var forms:[Part]=[],trees,inks:MTLBuffer?
+    private var spots:[MTLTexture?]=[],wide:MTLTexture?
     private var plan,heights,shade,shadeHeights:MTLTexture?
     private var version = -1
     private var ratio=1.5,slow=1.0/60,last=0.0
@@ -110,14 +113,27 @@ final class CastleCanvas: MTKView {
             return Soil(at:at,side:side,index:index)
         }
         if parts.count != model.parts.count || soils.count != model.lands.count {parts=[];soils=[]}
-        let size=model.plan==nil ? 1:CastleModel.planSize,d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba8Unorm,width:size,height:size,mipmapped:size>1)
-        d.usage=[.shaderRead,.renderTarget]
-        plan=device?.makeTexture(descriptor:d)
-        (model.plan ?? Data(count:4)).withUnsafeBytes { plan?.replace(region:MTLRegionMake2D(0,0,size,size),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:4*size) }
-        if size>1,let plan,let command=queue?.makeCommandBuffer(),let blit=command.makeBlitCommandEncoder() {
-            blit.generateMipmaps(for:plan);blit.endEncoding();command.commit()
+        plan=picture(model.plan,CastleModel.planSize,CastleModel.planSize)
+        let region=model.region
+        wide=picture(region?.picture,region?.size.wide ?? 1,region?.size.high ?? 1)
+        spots=(region?.spots ?? []).map { picture($0.plan,CastleRegion.planSize,CastleRegion.planSize) }
+        trees=region.flatMap { buffer($0.trees) };inks=region.flatMap { buffer($0.inks) }
+        forms=(region?.forms ?? []).compactMap { f in
+            guard let at=buffer(f.at),let side=buffer(f.side),let wall=buffer(f.wall),let ink=buffer(f.ink) else {return nil}
+            return Part(at:at,side:side,wall:wall,ink:ink)
         }
         version = -1
+    }
+    /// A picture of the ground, or one black point where there is none.
+    private func picture(_ data:Data?,_ wide:Int,_ high:Int)->MTLTexture? {
+        let wide=data==nil ? 1:wide,high=data==nil ? 1:high,d=MTLTextureDescriptor.texture2DDescriptor(pixelFormat:.rgba8Unorm,width:wide,height:high,mipmapped:wide>1)
+        d.usage=[.shaderRead,.renderTarget]
+        let made=device?.makeTexture(descriptor:d)
+        (data ?? Data(count:4)).withUnsafeBytes { made?.replace(region:MTLRegionMake2D(0,0,wide,high),mipmapLevel:0,withBytes:$0.baseAddress!,bytesPerRow:4*wide) }
+        if wide>1,let made,let command=queue?.makeCommandBuffer(),let blit=command.makeBlitCommandEncoder() {
+            blit.generateMipmaps(for:made);blit.endEncoding();command.commit()
+        }
+        return made
     }
     func show(_ next:CastleScene) {
         scene=next
@@ -147,10 +163,38 @@ final class CastleCanvas: MTKView {
         func draw(_ e:MTLRenderCommandEncoder,_ p:(CastleModel.Part,Part),painted:Bool=false) {
             e.setVertexBuffer(p.1.at,offset:0,index:1)
             if painted {for (i,b) in [p.1.side,p.1.wall,p.1.ink].enumerated() {e.setVertexBuffer(b,offset:0,index:i+2)}}
-            e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:p.0.count)
+            let count=scene.count(p.0)
+            if count>0 {e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:count)}
         }
-        func ground(_ e:MTLRenderCommandEncoder) {
+        /// The woods of a landscape, square by square.
+        func woods(_ e:MTLRenderCommandEncoder,painted:Bool,_ shown:(CastleRegion.Wood)->Bool) {
+            guard let region=model.region,let trees,let inks,forms.count==2 else {return}
+            var from=0
+            for w in region.woods {
+                defer {from+=w.count}
+                guard shown(w) else {continue}
+                for (kind,first,count) in [(0,from,w.broad),(1,from+w.broad,w.count-w.broad)] where count>0 {
+                    e.setVertexBuffer(forms[kind].at,offset:0,index:1)
+                    if painted {for (i,b) in [forms[kind].side,forms[kind].wall,forms[kind].ink].enumerated() {e.setVertexBuffer(b,offset:0,index:i+2)}}
+                    e.setVertexBuffer(trees,offset:first*16,index:5);e.setVertexBuffer(inks,offset:first*4,index:6)
+                    e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:region.forms[kind].count,instanceCount:count)
+                }
+            }
+        }
+        func box(_ v:[Float])->SIMD3<Float> {SIMD3(v[0],v[1],v[2])}
+        func ground(_ e:MTLRenderCommandEncoder,painted:Bool=false) {
             e.setVertexBuffer(soil.at,offset:0,index:1);e.setVertexBuffer(soil.side,offset:0,index:2)
+            if painted,let region=model.region {
+                for p in region.pieces where scene.sees(p.low,p.high) {
+                    var near=light
+                    near.around=0
+                    if let i=p.spot {near.middle=SIMD2(Float(region.spots[i].x),Float(region.spots[i].z));near.around=Float(scene.plan.side);e.setFragmentTexture(region.spots[i].plan==nil ? plan:spots[i],index:2)}
+                    e.setFragmentBytes(&near,length:size,index:0)
+                    e.drawIndexedPrimitives(type:.triangle,indexCount:p.count,indexType:.uint32,indexBuffer:soil.index,indexBufferOffset:p.from*4)
+                }
+                e.setFragmentBytes(&light,length:size,index:0)
+                return
+            }
             e.drawIndexedPrimitives(type:.triangle,indexCount:soil.index.length/4,indexType:.uint32,indexBuffer:soil.index,indexBufferOffset:0)
         }
         func plain(_ depth:MTLTexture?,_ colour:MTLTexture?=nil)->MTLRenderPassDescriptor {
@@ -166,14 +210,18 @@ final class CastleCanvas: MTKView {
                 e.setRenderPipelineState(p);e.setDepthStencilState(depth(.less,write:true));e.setFrontFacing(.counterClockwise)
                 e.setVertexBytes(&light,length:size,index:0);e.setFragmentBytes(&light,length:size,index:0)
                 // The sides turned away from the sun throw the shadow, so that none falls on the wall itself.
-                for s in shown {e.setCullMode(s.0.solid ? .front:.none);draw(e,s)}
+                for s in shown where s.0.box.map({ scene.lights($0.low,$0.high) }) ?? true {e.setCullMode(s.0.solid ? .front:.none);draw(e,s)}
                 e.setCullMode(.front);ground(e)
+                if model.region != nil,let p=pipeline("castleTreeShade",nil,shadow:true) {
+                    e.setRenderPipelineState(p);e.setCullMode(.none)
+                    woods(e,painted:false) { scene.lights(box($0.low),box($0.high)) }
+                }
                 e.endEncoding()
             }
             if let p=pipeline("castleAbove","castleHeight",.r16Float,shadow:true),let e=command.makeRenderCommandEncoder(descriptor:plain(shadeHeights,heights)) {
                 e.setRenderPipelineState(p);e.setDepthStencilState(depth(.less,write:true));e.setCullMode(.none)
                 e.setVertexBytes(&light,length:size,index:0)
-                for s in shown where s.0.solid && !s.0.loose {draw(e,s)}
+                for s in shown where s.0.solid && !s.0.loose && s.0.box.map({ scene.lights($0.low,$0.high) }) ?? true {draw(e,s)}
                 ground(e)
                 e.endEncoding()
             }
@@ -182,7 +230,7 @@ final class CastleCanvas: MTKView {
         guard let e=command.makeRenderCommandEncoder(descriptor:pass) else {return}
         e.setFrontFacing(.counterClockwise)
         e.setVertexBytes(&light,length:size,index:0);e.setFragmentBytes(&light,length:size,index:0)
-        e.setFragmentTexture(shade,index:0);e.setFragmentTexture(heights,index:1);e.setFragmentTexture(plan,index:2)
+        e.setFragmentTexture(shade,index:0);e.setFragmentTexture(heights,index:1);e.setFragmentTexture(plan,index:2);e.setFragmentTexture(wide,index:3)
         func use(_ p:MTLRenderPipelineState?,_ d:MTLDepthStencilState?,_ cull:MTLCullMode=MTLCullMode.none)->Bool {
             guard let p,let d else {return false}
             e.setRenderPipelineState(p);e.setDepthStencilState(d);e.setCullMode(cull)
@@ -223,9 +271,10 @@ final class CastleCanvas: MTKView {
             if use(pipeline("castleWipe",nil,ink:false),depth(.always,write:true)) {e.drawPrimitives(type:.triangle,vertexStart:0,vertexCount:3)}
         }
         let deep=depth(.less,write:true)
-        if use(pipeline("castleStone",cut ? "castleStoneCut":"castleStoneInk"),deep,.back) {for s in shown where s.0.solid {draw(e,s,painted:true)}}
+        if use(pipeline("castleStone",cut ? "castleStoneCut":"castleStoneInk"),deep,.back) {for s in shown where s.0.solid && (s.0.box.map { scene.sees($0.low,$0.high) } ?? true) {draw(e,s,painted:true)}}
+        if model.region != nil,use(pipeline("castleTree","castleStoneInk"),deep) {woods(e,painted:true) { scene.sees(box($0.low),box($0.high)) }}
         if cut,use(pipeline("castleStone","castleRoomCut"),deep) {for s in shown where !s.0.solid {draw(e,s,painted:true)}}
-        if use(pipeline("castleGround",cut ? "castleGroundCut":"castleGroundInk"),deep,.back) {ground(e)}
+        if use(pipeline("castleGround",cut ? "castleGroundCut":"castleGroundInk"),deep,.back) {ground(e,painted:true)}
         if let sea=scene.plan.sea,use(pipeline("castleBare","castleSea"),deep) {
             let r:Float=12700,y=Float(sea.y),square:[Float]=[-r,y,-r,-r,y,r,r,y,r,-r,y,-r,r,y,r,r,y,-r]
             var ink=CastleLight.ink(sea.ink)

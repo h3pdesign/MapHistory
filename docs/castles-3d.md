@@ -117,6 +117,7 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - `src/castles/region.js` lays that land around the castle shown and sets the other palaces into it, each from its own file and `.dem`. Nothing is baked, so a change to a palace shows everywhere. It runs in a worker, `regionWorker.js`, about 2 seconds after the castle itself is on the screen.
 - `src/castles/regionView.js` makes the meshes. Triangles are sorted by size, and a far palace leaves out those smaller than a pixel. Phones get at most 90,000 triangles for each palace of the whole, 42,000 for each neighbour, half of the trees and coarser land.
 - `src/castles/potsdamPark.js` holds the garden buildings. `lawns` in `potsdam.js` are circles without trees, where the survey took a building for one. `since` tells from which year each palace stands there. A sight with an id as its last value shows a palace and leads to its page.
+- Apple TV gets the finished landscape: `scripts/tv-regions.mjs` runs the same code while the app is packed, and `TV/CastleRegion.swift` reads it. The entry that bears the name of its region shows it there; the other castles of a region have their own pages with their own land.
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - Apple TV shows the eight palaces one by one, without this landscape.
 
@@ -125,7 +126,7 @@ The Bergpark Wilhelmshöhe in Kassel is the second such landscape, with three en
 Charlottenburg is one palace with its whole park. It bears the name of its region itself, so it shows at once and the park joins it from the worker.
 
 - `members.charlottenburg` in region.js holds the palace and `charlottenburgPark.js`, a second member with the same id and `garden`: Belvedere, Mausoleum, High Bridge, statues and hedge rooms stand on the region's land and answer to a tap with their own text. `marks` are their names in the picture.
-- Sights with `'park'` as their last value need the region; Apple TV leaves them out.
+- Sights with `'park'` as their last value need the region.
 - Berlin's surface model was flown before the leaves came out. `castle_survey.py` and `castle_region.py` take the trees from the city's map of vegetation heights (`crowns`, `planted`), licence dl-de/zero-2-0. `woods` with a small second number keeps firs rare, `firs` does the same in the region.
 
 ## Credits

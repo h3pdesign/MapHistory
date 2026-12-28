@@ -27,7 +27,8 @@ function picture({grid,paint,trees,patches},most){
   for(const t of trees)if(!near(t.x,t.z)){g.beginPath();g.arc(t.x,t.z,t.h*.3,0,7);g.fill()}
   return canvas
 }
-const shared=text=>text.replace('float d=length(vAt.xz);','vec2 rim_=abs(vAt.xz-uFrame.xy)/uFrame.zw*2.;float in_=1.-smoothstep(.95,1.,max(rim_.x,rim_.y)),d=length(vAt.xz)*(1.-in_);')
+/** The paint of the land with the picture of the whole region. scripts/tv-castles.mjs takes it over for Apple TV. */
+export const shared=text=>text.replace('float d=length(vAt.xz);','vec2 rim_=abs(vAt.xz-uFrame.xy)/uFrame.zw*2.;float in_=1.-smoothstep(.95,1.,max(rim_.x,rim_.y)),d=length(vAt.xz)*(1.-in_);')
   .replace('vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);','vec2 near_=vAt.xz-uMiddle;vec4 lies=uAround>0.&&max(abs(near_.x),abs(near_.y))<uAround*.5?texture2D(uPlan,near_/uAround*vec2(1.,-1.)+.5):in_>0.?texture2D(uWide,(vAt.xz-uFrame.xy)/uFrame.zw*vec2(1.,-1.)+.5):vec4(0.);')
 
 /** Puts the result of layOut into the picture. made: what castleStage of view.js gives. Returns what the stage asks later. */

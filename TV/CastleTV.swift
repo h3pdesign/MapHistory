@@ -45,7 +45,8 @@ struct CastleTV: View {
                     guard let scene,!scene.pick() else {return}
                     if scene.closest {scene.reset()} else {scene.zoom(by:1.6)}
                 } hold: {scene?.zoom(by:1/1.6)} exit: {
-                    if scene?.chosen != nil {scene?.select(nil)} else {full=false}
+                    // Beside the picture, the card of a palace leads to its page.
+                    if let scene,let i=scene.chosen {if scene.model?.items[i].castle==nil {scene.select(nil)} else {full=false}} else {full=false}
                 }
         } dock: {
             if let scene {CastleDock(scene:scene,tr:tr)}
@@ -146,7 +147,7 @@ private struct CastleSights: View {
                     }
                 }
                 Heading(text:tr("Look around","Umsehen"))
-                Button {scene.reset()} label: {row(tr("Whole castle","Ganze Burg"))}.buttonStyle(.tv(.row))
+                Button {scene.reset()} label: {row(plan.region==true && !plan.measured ? tr("The whole park","Der ganze Park"):tr("Whole castle","Ganze Burg"))}.buttonStyle(.tv(.row))
                 ForEach(plan.sights.indices,id:\.self) { i in
                     Button {scene.look(i)} label: {row(tr(plan.sights[i].name))}.buttonStyle(.tv(.row,on:scene.sight==i))
                 }
@@ -216,8 +217,13 @@ private struct CastleStory: View {
                     Text(tr("The land further away follows the Copernicus elevation model. Its fields and trees are only indicated.","Das Gelände weiter draußen folgt dem Höhenmodell Copernicus. Felder und Bäume sind dort nur angedeutet."))
                 }
                 Reading {Text((plan.sources+["Copernicus GLO-30 · © DLR e.V. 2010–2014, © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. All rights reserved."]).joined(separator:" · "))}
+                let same=CastlePlan.all.filter { c in c.id != plan.id && (plan.region==true ? c.within==plan.id:plan.within != nil && (c.within==plan.within || c.id==plan.within)) }.sorted { $0.region==true && $1.region != true }
+                if !same.isEmpty {
+                    Heading(text:tr("In the same landscape","In derselben Landschaft"))
+                    ForEach(same) { c in NavigationLink(value:Destination.castle(c.id)) {Text(tr(c.name)).frame(maxWidth:.infinity,alignment:.leading)}.buttonStyle(.tv(.row)).accessibilityIdentifier("same "+c.id) }
+                }
                 Heading(text:tr("More castles in 3D","Weitere Burgen in 3D"))
-                let near=CastlePlan.all.filter { $0.id != plan.id && $0.place==plan.place },others=near+CastlePlan.all.filter { c in c.id != plan.id && !near.contains { $0.id==c.id } }
+                let near=CastlePlan.all.filter { c in c.id != plan.id && c.place==plan.place && !same.contains { $0.id==c.id } },others=near+CastlePlan.all.filter { c in c.id != plan.id && !near.contains { $0.id==c.id } && !same.contains { $0.id==c.id } }
                 ForEach(others.prefix(5)) { c in NavigationLink(value:Destination.castle(c.id)) {Text(tr(c.name)).frame(maxWidth:.infinity,alignment:.leading)}.buttonStyle(.tv(.row)) }
                 NavigationLink(value:Destination.models(.init(group:"castles"))) {Text(tr("All castles in 3D","Alle Burgen in 3D")).frame(maxWidth:.infinity,alignment:.leading)}.buttonStyle(.tv(.row))
             }.padding(.vertical,8).padding(.horizontal,14).padding(.bottom,60)
@@ -236,6 +242,7 @@ private struct CastleCard: View {
             if let text=item.text {Text(tr(text)).font(.small).foregroundStyle(Color.quiet).fixedSize(horizontal:false,vertical:true)}
             if interactive {
                 HStack {
+                    if let id=item.castle {NavigationLink(value:Destination.castle(id)) {Label(tr("Go there","Dorthin"),systemImage:"arrow.right")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("palace")}
                     Spacer()
                     IconButton(title:tr("Close","Schließen"),icon:"xmark") {scene.select(nil)}
                 }
