@@ -120,6 +120,8 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - Apple TV shows the eight palaces one by one, without this landscape.
 
+The Bergpark Wilhelmshöhe in Kassel is the second such landscape, with three entries: `bergpark`, `herkules` and `wilhelmshoehe`. `src/castles/bergparkPark.js` draws the Aqueduct, the Devil's Bridge, the Great Fountain, the Löwenburg and the temples; Ballhaus, greenhouse and Hall of Socrates stand so close to the palace that `wilhelmshoehe.js` draws them. Its land comes from Hesse's survey: `office` in REGIONS names the state as in `scripts/castle_survey.py`, without it the script reads Brandenburg. A further landscape needs its own line in REGIONS, `members` and `inRegion`.
+
 Charlottenburg is one palace with its whole park. It bears the name of its region itself, so it shows at once and the park joins it from the worker.
 
 - `members.charlottenburg` in region.js holds the palace and `charlottenburgPark.js`, a second member with the same id and `garden`: Belvedere, Mausoleum, High Bridge, statues and hedge rooms stand on the region's land and answer to a tap with their own text. `marks` are their names in the picture.
