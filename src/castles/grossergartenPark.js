@@ -40,7 +40,8 @@ export function grossergartenPark({k,ground,p,data,m,item,L,both}){
   item(['Hercules','Herkules'],['Four figures of Hercules stand at the ends of the garden, two at each.','Vier Figuren des Herkules stehen an den Enden des Gartens, je zwei.'],()=>{for(const [x,z,t] of [[891,359,302],[881,374,302],[-708,-649,302],[-717,-635,302]]){const h=foot(x,z,1.4,2.4);figure(x,h,z,2.9,{ink:BRONZE,turn:t,arm:x>0,n:9});const [a,b]=[x+.75,z+.35];plain(BRONZE,()=>k.cone(a,b,.36,.24,h,h+1,7))}})
   item(['Open-air theatre','Freilichtbühne'],['Curved steps in the slope look down on a small round of grass.','Gebogene Stufen im Hang blicken auf ein kleines Rund aus Gras.'],theatre)
   item(['Park railway','Parkeisenbahn'],['A narrow line of 5.6 kilometres has run through the garden since 1950.','Seit 1950 fährt eine schmale Bahn auf 5,6 Kilometern durch den Garten.'],railway)
-  // Lamps along the main avenue, and people.
+  // Lamps along the main avenue, and people. The city of Dresden brings its own.
+  if(data.city)return
   for(let i=0;i<48;i++){const a=i<24?-930+i*35:205+(i-24)*35;if(a>1040||a>-225&&a<-95)continue;both(s=>{const [x,z]=L(a,s*(a>90&&a<235?63:7.6)),b=y(x,z);plain('#a9adad',()=>{k.cone(x,z,.07,.05,b,b+4.6,5,{under:false});k.cone(x,z,.16,.14,b+4.6,b+4.95,6);k.cone(x,z,.45,.1,b+4.95,b+5.1,8)})})}
   for(const [a,b,c] of [[-60,2,300],[-61,3.1,300],[-45,-14,40],[20,3,120],[21.4,-2,300],[26,14,60],[40,60,122],[41,61.2,122],[70,-59,300],[-120,-60,122],[-160,4,122],[-161,2.6,122],[-240,-3,302],[-300,2,122],[24,-26,200],[-24,22,20]])p.person(...L(a,b),c)
 

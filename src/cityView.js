@@ -8,6 +8,7 @@ import {dragMoves,trackpad} from './trackpad.js'
 import {cityTrees} from './cityTrees.js'
 import {demCredit} from './export.js'
 import {still} from './flow.js'
+import {openLink} from './links.js'
 import {haze as haze_,lampsOf,lights,pondOf,shine,skyOf,sunAt,water} from './cityLight.js'
 import {fieldsOf,readTown} from './cityTown.js'
 import {Mesh,hex,aqueduct,area,areas,along,bridge,colours,frame,house,houses,inside,lid,models,person,random,rider,wall} from './cityModel.js'
@@ -594,6 +595,8 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
         high.append(Object.assign(document.createElement('a'),{textContent:source[0],href:source[1],target:'_blank',rel:'noopener'}))
       }else high.append(t(`About ${metres} m high, estimated`,`Etwa ${metres} m hoch, geschätzt`))
     }
+    // A building that the castle museum shows with all its land.
+    if(item.more?.castle)high.append(high.childNodes.length?' · ':'',Object.assign(document.createElement('button'),{className:'cityMuseum',textContent:t('See it with its park','Mit seinem Park ansehen'),onclick:()=>openLink('#castles?castle='+item.more.castle)}))
   }
   let building
   return {
@@ -1014,7 +1017,7 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     people=[];manner=style
     for(const item of now){
       if(item.kind==='r')for(const way of item.bridge?[]:item.ways)for(const [x,z,ux,uz] of along(way,11)){const b=(luck()-.5)*wide(item.rank)*1.1,a=luck()*9;walk(x+a*ux-b*uz,z+a*uz+b*ux)}
-      else if(item.kind==='a'&&item.parts.length&&(item.model.kind==='none'||item.more.people)){const {ring}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z))walk(x,z)}}
+      else if(item.kind==='a'&&item.parts.length&&(item.model.kind==='none'||item.more.people)){const {ring,holes=[]}=item.parts[0],a=frame(ring);for(let i=0;i<Math.min(260,a.l*a.w/70);i++){const x=a.x+(luck()-.5)*a.l,z=a.z+(luck()-.5)*a.l;if(inside(ring,x,z)&&!holes.some(h=>inside(h,x,z)))walk(x,z)}}
     }
     for(const h of list)if(luck()<.3){const b=(h.w/2+1.2+luck()*2)*(luck()<.5?1:-1),a=(luck()-.5)*h.l;walk(h.x+a*h.ux-b*h.uz,h.z+a*h.uz+b*h.ux)}
     const swap=(object,made)=>{object.geometry.dispose();object.geometry=made}

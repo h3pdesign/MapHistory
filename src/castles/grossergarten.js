@@ -13,7 +13,8 @@ const C=.84656,S=.5323,L=(u,v)=>[-.43+u*C-v*S,.53+u*S+v*C],own=(x,z)=>[(x+.43)*C
 const W=(d,a,b,c)=>{const f=d==='n'?F(L(b,c),L(a,c)):d==='s'?F(L(a,c),L(b,c)):d==='e'?F(L(c,b),L(c,a)):F(L(c,a),L(c,b));f.of=q=>d==='n'||d==='e'?b-q:q-a;return f}
 const LOW=6.5,HIGH=13.45,E=17
 
-function more(k,ground,p,data){
+/** Palace and garden. src/greatGarden.js draws them into the city of Dresden as well. */
+export function more(k,ground,p,data){
   const inside=(x,z)=>{const [u,v]=own(x,z);return Math.abs(u)<20&&Math.abs(v)<26}
   data.around.trees=data.around.trees.filter(([x,z])=>!inside(x,z));data.around.areas=data.around.areas.filter(([kind,[r]])=>kind<10||!r.some(q=>inside(...q)))
   for(const s of [-1,1])pave(data,box(Math.min(s*7,s*19.5),Math.max(s*7,s*19.5),-12.6,12.6))
@@ -139,7 +140,7 @@ function more(k,ground,p,data){
 }
 
 export const castle=surveyed({
-  id:'grossergarten',region:'grossergarten',name:['Great Garden of Dresden','Großer Garten Dresden'],place:['Germany','Deutschland'],spot:[13.76286,51.03785],zero:113.85,survey:170,park:250,reach:170,office:'sn',more,
+  id:'grossergarten',region:'grossergarten',name:['Great Garden of Dresden','Großer Garten Dresden'],city:['#dresden-city-3d?year=1930&at=13.7629,51.0379',['In Dresden around 1930, in 3D','In Dresden um 1930, in 3D']],place:['Germany','Deutschland'],spot:[13.76286,51.03785],zero:113.85,survey:170,park:250,reach:170,office:'sn',more,
   sun:[165,44],lawns:STATUES,soil:{uGrass:'#587339',uDry:'#5f7a3d',uSoil:'#6d7c48',uPath:'#c4b18d',uRock:'#8f8a7f',uTree:'#3a5230'},
   look:{loose:true,wall:['#e6dcc6',PLASTER],roof:['#5f6266',SLATE],chimneys:false,openings:(k,ground,data)=>{for(const b of data){const q=b.foot[0];if(!q)continue;const x=q.reduce((n,o)=>n+o[0]/q.length,0),z=q.reduce((n,o)=>n+o[1]/q.length,0);if(Math.hypot(x,z)<30||[...HOUSES,[59.9,155.2]].some(h=>Math.hypot(x-h[0],z-h[1])<9))b.skip=true}return []}},
   home:[at(0,0,9),142,15,125],mini:{view:[at(0,0,8),150,22,95],foot:0},table:[...L(0,0),48,140],
