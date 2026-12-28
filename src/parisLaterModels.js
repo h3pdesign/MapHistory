@@ -4,7 +4,8 @@ import {parisian} from './parisModels.js'
 import {inCity} from './castles/inCity.js'
 import {tower} from './castles/eiffeltower.js'
 import {palace} from './castles/louvre.js'
-import {basilica} from './castles/sacrecoeur.js'
+import {basilica,forecourt} from './castles/sacrecoeur.js'
+import {montmartre} from './castles/montmartre.js'
 import {cathedral} from './castles/notredameChurch.js'
 
 // The great buildings of Paris since 1789, for src/parisLater3d.js: simple bodies on the outline of the plan. Heights come from the
@@ -22,7 +23,7 @@ const tall=(m,part,y,h,ink,roof,kind=WINDOWS,bay=3.4,storey=3.5)=>extrude(m,part
 export const laterParis={
   ...parisian,
   // Drawn as in the gallery of castles. The Louvre comes without its small ornaments; the pyramid is whole.
-  eiffel:inCity(k=>tower(k,{light:true})),louvre:inCity(palace,s=>s.loose!==true||s.span[0]===1989),notredame:inCity(k=>cathedral(k,{fine:false})),sacrecoeur:inCity(k=>basilica(k,{small:true})),
+  eiffel:inCity(k=>tower(k,{light:true})),louvre:inCity(palace,s=>s.loose!==true||s.span[0]===1989),notredame:inCity(k=>cathedral(k,{fine:false})),sacrecoeur:inCity(k=>{basilica(k,{small:true});forecourt(k);montmartre(k)}),
   // Outlines with a roof of their own; more.at: a turret over the front stands there.
   palais:(m,parts,h,y,o)=>{parisian.palace(m,parts,o.ridge||h,y,{...o,ridge:o.ridge});if(o.centre){const {x,z}={x:o.centre[0],z:o.centre[1]};drum(m,x,z,3.2,3,y+18,y+h-13,STONE,8,ARCADE,8,1);drum(m,x,z,3.4,1.6,y+h-13,y+h-8,'slate',8);drum(m,x,z,1.5,1.5,y+h-8,y+h-5,STONE,8);drum(m,x,z,1.7,0,y+h-5,y+h,'slate',8)}},
   triumph:(m,parts,h,y)=>{
