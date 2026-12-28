@@ -16,8 +16,8 @@ export function fields(k,ground,own){
   tombs.forEach((r,i)=>{
     const [x,z]=middle(r),a=area(r),g=r.map(p=>base(...p)),low=Math.min(...g),top=Math.max(...g),big=a>230,h=Math.min(6.4,1.8+Math.sqrt(a)*.2),side=x<-60&&z<-140?'west':x>180&&z<-120?'east':'rest',name={west,east,rest}[side]
     k.using({item:{name,text:texts[side]}},()=>{
-      during([big&&side!=='rest'?FIRST+1:-2471+(i%2?0:300),NOW],()=>k.using({ink:big?'#e2d2ac':['#d6c39c','#dccba5','#cbb68c'][i%3],kind:big?CASING:PLASTER},()=>k.solid(r,low-1,top+h,{out:Math.min(.7,h*.13)})))
-      const w=.38+.5*chance(i);during(TODAY,()=>k.using({ink:['#cdb48c','#c4aa80','#d2bc96'][i%3],kind:ASHLAR,tone:.92+.14*chance(i+.4)},()=>k.solid(r,low-1,top+Math.max(.6,h*w),{out:Math.min(.6,h*.12)})))
+      during([big&&side!=='rest'?FIRST+1:-2471+(i%2?0:300),NOW],()=>k.using({ink:big?'#e2d2ac':['#d6c39c','#dccba5','#cbb68c'][i%3],kind:big?CASING:PLASTER},()=>k.solid(r,low-4,top+h,{out:Math.min(.7,h*.13)})))
+      const w=.38+.5*chance(i);during(TODAY,()=>k.using({ink:['#cdb48c','#c4aa80','#d2bc96'][i%3],kind:ASHLAR,tone:.92+.14*chance(i+.4)},()=>k.solid(r,low-4,top+Math.max(.6,h*w),{out:Math.min(.6,h*.12)})))
     })
   })
 

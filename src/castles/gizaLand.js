@@ -19,7 +19,7 @@ export const near=(ring,x,z,closed=true)=>{let best=1e9;for(let i=0;i<ring.lengt
 export const off=(ring,x,z)=>near(ring,x,z)*(within(ring,x,z)?-1:1)
 export const box=(x0,x1,z0,z1)=>[[x0,z0],[x0,z1],[x1,z1],[x1,z0]]
 /** The edge of the desert above the fields of the Nile, from north to south. */
-export const EDGE=[[-1500,-3600],[-900,-1700],[-560,-1080],[-260,-930],[30,-780],[170,-690],[300,-600],[390,-520],[500,-430],[560,-330],[556,-250],[530,-150],[515,-20],[512,200],[505,320],[545,430],[620,500],[665,620],[650,760],[710,1000],[830,1700],[1100,3600]]
+export const EDGE=[[-1500,-3600],[-900,-1700],[-560,-1080],[-260,-930],[30,-780],[170,-690],[300,-600],[390,-520],[500,-430],[560,-330],[556,-250],[530,-150],[515,-20],[512,245],[600,300],[700,390],[735,470],[720,620],[690,760],[720,1000],[830,1700],[1100,3600]]
 const FIELDS=[...EDGE,[4200,3600],[4200,-3600]]
 export const lower=(x,z)=>x>-1500&&Math.abs(z)<3600&&within(FIELDS,x,z)
 /** Level grounds: [ring, level, how far it runs out, first year, last year]. */
