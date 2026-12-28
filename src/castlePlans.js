@@ -243,6 +243,7 @@ const rows=[
   ['mespelbrunn','castlesGermany','Mespelbrunn Castle','Schloss Mespelbrunn',1427,1900,9.307,49.9054,100,9.2948,49.8986,9.3162,49.9124],
   ['hohenneuffen','castlesGermany','Hohenneuffen Castle','Burg Hohenneuffen',1100,1610,9.392,48.555,123,9.3816,48.5481,9.4024,48.5619],
   ['weibertreu','castlesGermany','Weibertreu Castle','Burg Weibertreu',1037,1515,9.28297,49.15394,62,9.2729,49.1474,9.293,49.1605],
+  ['friedewald','castlesGermany','Friedewald Castle','Wasserburg Friedewald',1476,1700,9.8565,50.8805,75,9.8466,50.8739,9.867,50.8871],
   ['oybin','castlesGermany','Oybin Castle and Monastery','Burg und Kloster Oybin',1311,1371,14.7414,50.844,99,14.7343,50.8395,14.7485,50.8485],
   ['hainewalde','castlesGermany','Hainewalde Palace','Schloss Hainewalde',1546,1900,14.7086,50.9151,87,14.7028,50.9115,14.7143,50.9187],
   ['gutenberg','castlesRhine','Gutenberg Castle','Burg Gutenberg',1150,1965,9.50045,47.06562,113,9.4903,47.0587,9.5106,47.0725],
