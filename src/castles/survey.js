@@ -212,6 +212,8 @@ const OFFICES={
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
   he:['Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), free of charge and licence, changed','https://gds.hessen.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
+  // Read by scripts/liebenstein_land.py.
+  th:['GDI-Th, CC BY 4.0, changed','https://www.geoportal-th.de/'],
   // Read by scripts/castle_france.py.
   fr:['IGN, LiDAR HD, BD TOPO and BD ORTHO, Licence Ouverte 2.0','https://geoservices.ign.fr/'],
   // Land only: the castles themselves are drawn by hand after swissBUILDINGS3D and the Czech surface model.
