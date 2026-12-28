@@ -50,12 +50,12 @@ export const lids=k=>([ring,...holes],h)=>{
 }
 
 /**
- * Draws a town. y: the height of its ground, or on hills a function of x and z, then streets and houses follow the ground and the
- * castle's own `land` draws quays and shores; sea: that of the water; clear(x, z): where the castle's own file draws everything; open: a ring where the land of
+ * Draws a town. y: the height of its ground (ground: null leaves its paving out), or on hills a function of x and z, then streets and houses follow the ground and the
+ * castle's own `land` draws quays and shores; sea: that of the water; chimneys: false leaves them out; clear(x, z): where the castle's own file draws everything; open: a ring where the land of
  * the castle itself shows, for a park that is not flat; walls
  * and roofs: colours [ink] of fronts, [ink, kind] of roofs for narrow houses (tiles) and wide ones (flat); tree: that of props.js.
  */
-export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,ground='#a8a297',street='#77736e',lawn='#64803f',quay='#8f887c',tree,trees=600,
+export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,chimneys=true,ground='#a8a297',street='#77736e',lawn='#64803f',quay='#8f887c',tree,trees=600,
   walls=['#d9cfb8','#c7a98a','#e2ddd0','#b98268','#cbbd9c','#d8c08e','#cfc6b6'],roofs=[['#a4583f',TILES],['#4a4a4f',SLATE],['#94523d',TILES]],flat=[['#4c4d52',SLATE],['#63666a',SLATE],['#5b5653',SLATE]]}={}){
   const loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw),chance=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
   const lid=lids(k)
@@ -64,7 +64,7 @@ export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,ground='#a8a29
   const hills=typeof y==='function',known=new Map
   // Many corners are asked for more than once.
   const at=hills?(x,z)=>{const key=Math.round(x*10)*1e5+Math.round(z*10);let h=known.get(key);if(h===undefined)known.set(key,h=y(x,z));return h}:()=>y
-  if(hills)loose(ground,PLAIN,()=>{
+  if(hills&&ground)loose(ground,PLAIN,()=>{
     // Paved ground between the houses, in squares that lie on the slope.
     const size=9,cells=new Set,mark=(x,z)=>{const i=Math.floor(x/size),j=Math.floor(z/size);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)cells.add(`${i+a},${j+b}`)}
     for(const {rings:[r]} of data.houses)if(r.length>4||Math.hypot(r[1][0]-r[0][0],r[1][1]-r[0][1])>9)for(const p of r)if(!clear(...p))mark(...p)
@@ -75,7 +75,7 @@ export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,ground='#a8a29
       k.quad(p(0,1),p(1,1),p(1,0),p(0,0),[[0,1],[1,1],[1,0],[0,0]].map(([a,b])=>[(i+a)*size,(j+b)*size]))
     }
   })
-  else loose(ground,PLAIN,()=>{for(const a of land)lid(a,y-.02)})
+  else if(!hills)loose(ground,PLAIN,()=>{for(const a of land)lid(a,y-.02)})
   // Walls of stone where land meets water, not at the rim of the data.
   const rim=Math.max(...data.land.flat(2).map(p=>Math.hypot(...p)))*.985
   if(!hills)loose(quay,RUBBLE,()=>{for(const r of land.flat())if(r!==open)r.forEach((a,i)=>{const b=r[(i+1)%r.length];if(Math.hypot(...a)<rim||Math.hypot(...b)<rim)k.quad([a[0],sea-1.5,a[1]],[b[0],sea-1.5,b[1]],[b[0],y-.02,b[1]],[a[0],y-.02,a[1]])})})
@@ -107,7 +107,7 @@ export function drawTown(k,data,{y=0,sea=y-2,clear=()=>false,open,ground='#a8a29
         lid(inner,eaves+rise)
       }else lid(rings,eaves)
     })
-    if(far<420&&chance(n+.2)<.7){const r=rings[0],a=r[0],b=r[1],c=r[2],w=chance(n+.9)*.5+.25,q=[a[0]+(b[0]-a[0])*w+(c[0]-b[0])*.5,a[1]+(b[1]-a[1])*w+(c[1]-b[1])*.5];if(gable)loose('#8f5a48',PLAIN,()=>{const s=.55,h=eaves+rise;k.solid([[q[0]-s,q[1]+s],[q[0]+s,q[1]+s],[q[0]+s,q[1]-s],[q[0]-s,q[1]-s]],h-1,h+1.3,{under:false})})}
+    if(chimneys&&far<420&&chance(n+.2)<.7){const r=rings[0],a=r[0],b=r[1],c=r[2],w=chance(n+.9)*.5+.25,q=[a[0]+(b[0]-a[0])*w+(c[0]-b[0])*.5,a[1]+(b[1]-a[1])*w+(c[1]-b[1])*.5];if(gable)loose('#8f5a48',PLAIN,()=>{const s=.55,h=eaves+rise;k.solid([[q[0]-s,q[1]+s],[q[0]+s,q[1]+s],[q[0]+s,q[1]-s],[q[0]-s,q[1]-s]],h-1,h+1.3,{under:false})})}
   })
   if(tree)for(const [x,z] of data.trees.sort((a,b)=>Math.hypot(...a)-Math.hypot(...b)).slice(0,trees))if(!clear(x,z))tree(x,z,{y:at(x,z)-.1,h:7+chance(x)*6,kind:Math.hypot(x,z)<200?'round':'crown'})
 }
