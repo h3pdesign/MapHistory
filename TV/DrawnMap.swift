@@ -32,11 +32,28 @@ enum AtlasData {
     private struct MapGroup:Decodable {let name:[String];let maps:[Map]}
     /// A campaign that plays by day and hour, offered on the cards of its events.
     struct Hunt:Decodable {
-        let file,id,area,words:String
-        let year:Int
-        let label:[String]
+        /// The day of an event in a longer war.
+        struct Day:Decodable {let year:Int;let words:String;let at:Double}
+        let file,id,area:String
+        let words:String?
+        let year:Int?
+        /// The button on the card of an event, and the name in the choice of the player for those with ships.
+        let label,name:[String]?
+        let events:[Day]?
+        /// The minute on the clock where it opens and stands still.
+        var now:Double?
         static func of(_ event:Event)->Hunt? {
-            AtlasData.file.voyages.first { $0.year==event.year && event.title[0].range(of:$0.words,options:.regularExpression) != nil }
+            func tells(_ year:Int?,_ words:String?)->Bool {year==event.year && words.map { event.title[0].range(of:$0,options:.regularExpression) != nil }==true}
+            for hunt in AtlasData.hunts where hunt.label != nil {
+                if tells(hunt.year,hunt.words) {return hunt}
+                if let day=hunt.events?.first(where:{ tells($0.year,$0.words) }) {var there=hunt;there.now=day.at;return there}
+            }
+            return nil
+        }
+        /// The map that opens and plays it.
+        var route:Destination {
+            let years=AtlasData.area(area)?.years ?? [year ?? 1900,(year ?? 1900)+1]
+            return .history(area:area,look:.init(from:years[0],to:years[1],voyage:id))
         }
     }
     /// What a colour of the Protestant and Catholic areas means. Several churches side by side have stripes instead.
