@@ -327,7 +327,7 @@ Early Arabic accounts were written down generations later and often disagree by 
 
 ## Viking Age
 
-**750–1100 · Viking Age** appears by itself when you choose **Viking Age**. It shows 128 sites from Newfoundland to the lower Volga, over borders for 15 dates between 800 and 1090: trading towns, ring forts and camps, ship graves, rune stones, assembly places, farms, hoards and monasteries that were raided. Each kind has its own sign. From afar only the leading places appear, the others follow as you come closer. Every site has a card with its story and a source.
+**750–1100 · Viking Age** appears by itself when you choose **Viking Age**. It shows 199 sites from Newfoundland to the lower Volga, over borders for 15 dates between 800 and 1090: trading towns, ring forts and camps, ship graves, rune stones, assembly places, farms, hoards and monasteries that were raided. Each kind has its own sign. From afar only the leading places appear, the others follow as you come closer. Every site has a card with its story and a source.
 
 Colours tell apart the Danes, the Norwegians, the Svear and Götar, the Rus’ and the Norse lands overseas. Neighbours stay pale. Three groups of routes show at once: trade across the Baltic, the Rus’ on the way to Constantinople and the last army against King Alfred. The others follow when you choose them or a shorter time. Longer voyages, such as those to Vinland, Seville or Baghdad, are told in [Discovering the World](expeditions.md).
 
