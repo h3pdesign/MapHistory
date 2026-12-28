@@ -470,7 +470,7 @@ function geometry(mesh,keep){
 }
 
 /** The models, sights and years of a city. */
-export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./parisAges.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js'),berlin:()=>import('./berlin3d.js'),lisbon:()=>import('./lisbon3d.js'),kassel:()=>import('./kassel3d.js'),weimar:()=>import('./weimar3d.js')})[id]())[id+'3d']
+export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./parisAges.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js'),berlin:()=>import('./berlin3d.js'),lisbon:()=>import('./lisbon3d.js'),kassel:()=>import('./kassel3d.js'),munich:()=>import('./munich3d.js'),flensburg:()=>import('./flensburg3d.js'),weimar:()=>import('./weimar3d.js')})[id]())[id+'3d']
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.

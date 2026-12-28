@@ -1,0 +1,19 @@
+# Tiwanaku, the ceremonial centre. Walls after OpenStreetMap, dates after https://whc.unesco.org/en/list/567 .
+# The outline of the Akapana is drawn after the mound of today, that of Pumapunku is not surveyed there. The town of clay houses around the centre is not drawn.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+h|3||||-|-|streams:300;-68.692,-16.567 -68.66,-16.567 -68.66,-16.543 -68.692,-16.543
+g|9|500|1100|~|-||poly:-68.6767,-16.5533 -68.6742,-16.5535 -68.6709,-16.5543 -68.6702,-16.5557 -68.6715,-16.5579 -68.6753,-16.5575 -68.6767,-16.5558
+g|9|500|1100|~|-||rect:-68.6799,-16.5617,170,130,0
+t|0|500|1100||Kalasasaya|Kalasasaya|l:-68.67325,-16.55475|A raised court for ceremonies, about 120 by 130 metres. The rising sun appears in its gate at the equinoxes.|Ein erhöhter Hof für Zeremonien, etwa 120 mal 130 Meter groß. Zur Tagundnachtgleiche geht die Sonne in seinem Tor auf.
+w|2|500|1100||Walls of the temples|Mauern der Tempel|every:infrastructure;wall,city_wall,retaining_wall;4;-68.67655,-16.5540 -68.6703,-16.5540 -68.6703,-16.5574 -68.67655,-16.5574
+p|0|500|1100|~|Akapana|Akapana|poly:-68.67380,-16.55585 -68.67315,-16.55580 -68.67310,-16.55555 -68.67265,-16.55555 -68.67260,-16.55545 -68.67190,-16.55545 -68.67190,-16.55700 -68.67265,-16.55715 -68.67340,-16.55695 -68.67380,-16.55660|A pyramid of seven terraces, once more than 18 metres high. Water ran down it in stone channels from step to step.|Eine Pyramide mit sieben Stufen, einst über 18 Meter hoch. Wasser lief in steinernen Rinnen von Stufe zu Stufe hinab.
+t|0|400|1100||Semi-underground temple|Halb unterirdischer Tempel|l:-68.67246,-16.55483|48 pillars of red sandstone hold its walls, and carved stone heads look out between them. In the middle stood a great figure 7 metres high.|48 Pfeiler aus rotem Sandstein halten die Wände, dazwischen blicken steinerne Köpfe hervor. In der Mitte stand eine 7 Meter hohe Figur.
+b|1|600|1100||Palace of Putuni|Palast Putuni|l:-68.67445,-16.55502
+b|2|600|1100||Kerikala|Kerikala|l:-68.67570,-16.55490
+t|2|500|1100||Kantatallita|Kantatallita|l:-68.67062,-16.55565
+u|1|700||~|Gate of the Sun|Sonnentor|l:-68.67385,-16.55432|Cut from one block of andesite about 3 metres high. It was found lying down and set up in this corner; where it first stood is unknown.|Aus einem einzigen, rund 3 Meter hohen Andesitblock gehauen. Es wurde liegend gefunden und in dieser Ecke aufgestellt; der erste Standort ist unbekannt.
+p|0|550|1100|?|Pumapunku|Pumapunku|rect:-68.6799,-16.5617,160,115,0|A terraced platform with slabs of sandstone weighing up to about 130 tonnes and blocks cut to fit each other exactly. Drawn as a plain rectangle.|Eine Stufenplattform mit Sandsteinplatten von bis zu rund 130 Tonnen und genau aufeinander gearbeiteten Blöcken. Als einfaches Rechteck gezeichnet.
+d|1|500|1100|~|Moat around the centre|Graben um das Zentrum|l:-68.6752,-16.55760|It parted the temples from the town. Its western arm still shows in the field.|Er trennte die Tempel von der Stadt. Sein westlicher Arm ist im Gelände noch zu sehen.
+j|0|||~|Tiwanaku|Tiwanaku|l:-68.6715,-16.55430
+g|9|1101||~|-||poly:-68.6767,-16.5533 -68.6742,-16.5535 -68.6709,-16.5543 -68.6702,-16.5557 -68.6715,-16.5579 -68.6753,-16.5575 -68.6767,-16.5558
+w|2|1101||~|Ruins of the temples|Ruinen der Tempel|every:infrastructure;wall,city_wall,retaining_wall;4;-68.67655,-16.5540 -68.6703,-16.5540 -68.6703,-16.5574 -68.67655,-16.5574

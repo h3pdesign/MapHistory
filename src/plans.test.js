@@ -26,8 +26,9 @@ import japan from './maps/japan.js'
 import korea from './maps/korea.js'
 import india from './maps/india.js'
 import hawaii from './maps/hawaii.js'
+import archaeology from './maps/archaeology.js'
 const read=async file=>JSON.parse(await readFile(new URL('../public/plans/'+file+'.json',import.meta.url)))
-const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic,castles,usa,mideast,australia,canada,iran,japan,korea,india,hawaii].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
+const closest=(lon,lat)=>Math.max(240,...[rome200,egypt,mesopotamia,alexander,china,maya,aztec,inca,britain,siam,orders,gothic,castles,usa,mideast,australia,canada,iran,japan,korea,india,hawaii,archaeology].flatMap(m=>m.closeUps).filter(([w,s,e,n])=>lon>w&&lon<e&&lat>s&&lat<n).map(c=>c[4]))
 const start=(numbers,unit=1e6)=>[numbers[0]/unit,numbers[1]/unit]
 
 test('the plan of a city follows the visible years',()=>{
@@ -87,7 +88,7 @@ test('a link opens every city that has a 3D view',()=>{
   for(const {id,relief} of cities)assert.equal(Boolean(cityOf(cityLink(id))),Boolean(relief),id)
   assert.equal(sectionOf('#rome-3d'),'history')
   // The battle of 1813 had the link #dresden-3d first.
-  assert.equal(sectionOf('#dresden-3d'),'battles');assert.equal(sectionOf('#dresden-city-3d'),'history');assert.equal(sectionOf('#lisbon-3d'),'history');assert.equal(sectionOf('#berlin-3d'),'history');assert.equal(sectionOf('#kassel-3d'),'history');assert.equal(sectionOf('#weimar-3d'),'history')
+  assert.equal(sectionOf('#dresden-3d'),'battles');assert.equal(sectionOf('#dresden-city-3d'),'history');assert.equal(sectionOf('#lisbon-3d'),'history');assert.equal(sectionOf('#berlin-3d'),'history');assert.equal(sectionOf('#kassel-3d'),'history');assert.equal(sectionOf('#munich-3d'),'history');assert.equal(sectionOf('#flensburg-3d'),'history');assert.equal(sectionOf('#weimar-3d'),'history')
 })
 test('every smaller site of Egypt shows what stood there',async()=>{
   const sites=await read('egypt'),{places}=JSON.parse(await readFile(new URL('../public/egypt/map.json',import.meta.url)))

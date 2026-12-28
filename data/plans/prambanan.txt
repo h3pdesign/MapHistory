@@ -1,0 +1,18 @@
+# Prambanan and Sewu. Temples after OpenStreetMap, dates after https://whc.unesco.org/en/list/642 .
+# The two walls and the outer court are drawn from their measurements: courts of about 110, 222 and 390 metres.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+h|1||||Opak|Opak|streams:300;110.482,-7.762 110.501,-7.762 110.501,-7.737 110.482,-7.737
+g|9|856|1000|~|-||rect:110.49142,-7.75202,390,390,0
+g|9|782|1000|~|-||rect:110.49290,-7.74392,205,190,0
+a|3|856|1000|~|-|-|rect:110.49142,-7.75202,222,222,0
+w|2|856|1000|~|Walls of the courts|Mauern der Höfe|rect:110.49142,-7.75202,390,390,0 - rect:110.49142,-7.75202,387,387,0+rect:110.49142,-7.75202,223,223,0 - rect:110.49142,-7.75202,221,221,0+rect:110.49142,-7.75202,111,111,0 - rect:110.49142,-7.75202,109,109,0|The outer court is turned a little against the inner ones; it is drawn straight here.|Der äußere Hof ist gegen die inneren etwas gedreht; hier ist er gerade gezeichnet.
+t|0|856|||Temple of Shiva|Schiwa-Tempel|osm:Candi Siwa|47 metres high. Reliefs along its gallery tell the Ramayana.|47 Meter hoch. Reliefs an seinem Umgang erzählen das Ramayana.
+t|1|856|||Temple of Vishnu|Wischnu-Tempel|osm:Candi Wisnu
+t|1|856|||Temple of Brahma|Brahma-Tempel|osm:Candi Brahma
+t|2|856|||Temple of the bull Nandi|Tempel des Stiers Nandi|osm:Candi Nandi+osm:Candi Garuda+osm:Candi Angsa+osm:Candi Apit Utara+osm:Candi Apit Selatan|Before the three great temples stand smaller ones for the animals that carry the gods.|Vor den drei großen Tempeln stehen kleinere für die Tiere, die die Götter tragen.
+t|2|856|1000||224 lesser temples|224 kleine Tempel|every:building;*;8;110.4904,-7.7531 110.4925,-7.7531 110.4925,-7.7509 110.4904,-7.7509|In four rows around the inner court. Most are heaps of stone today, a few have been set up again.|In vier Reihen um den inneren Hof. Die meisten sind heute Steinhaufen, einige wurden wieder aufgerichtet.
+t|0|782|||Sewu|Sewu|every:building;*;8;110.4917,-7.7452 110.4941,-7.7452 110.4941,-7.7427 110.4917,-7.7427|A Buddhist temple with 249 buildings in the shape of a mandala, older than Prambanan. Both faiths lived side by side.|Ein buddhistischer Tempel mit 249 Bauten in Form eines Mandalas, älter als Prambanan. Beide Religionen lebten nebeneinander.
+t|1|782|||Bubrah|Bubrah|every:building;*;8;110.4926,-7.7468 110.4933,-7.7468 110.4933,-7.7462 110.4926,-7.7462
+t|1|782|||Lumbung|Lumbung|every:building;*;8;110.4926,-7.7485 110.4933,-7.7485 110.4933,-7.7478 110.4926,-7.7478
+j|0|||~|Prambanan|Prambanan|l:110.4914,-7.7543|Left when the court moved to eastern Java in the 10th century. An earthquake threw the temples down in the 16th.|Verlassen, als der Hof im 10. Jahrhundert nach Ostjava zog. Ein Erdbeben stürzte die Tempel im 16. Jahrhundert um.
+g|9|1001||~|-||rect:110.49142,-7.75202,390,390,0+rect:110.49290,-7.74392,205,190,0
