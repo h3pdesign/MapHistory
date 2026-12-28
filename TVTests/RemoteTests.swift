@@ -1609,6 +1609,17 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         XCTAssertTrue(name.waitForExistence(timeout:10))
     }
+    /// The page of a historian from top to bottom: figures, the years told, books, places, journey, and who used whom.
+    func testHistorianPage() {
+        for (id,part) in [("livy","allPassages"),("herodotus","historianJourney")] {
+            let app=launch("historians/"+id)
+            XCTAssertTrue(app.staticTexts["historianName"].waitForExistence(timeout:30))
+            XCTAssertTrue(app.otherElements["historianTiles"].exists || app.descendants(matching:.any)["historianTiles"].firstMatch.exists)
+            XCTAssertTrue(app.descendants(matching:.any)[part].firstMatch.exists)
+            remote.press(.down);sleep(1)
+            for n in 1...7 {snapshot(id+" \(n)");remote.press(.down);usleep(500_000);if n>2 {remote.press(.down);sleep(1)}}
+        }
+    }
     func testHistoriansJourneys() {
         let app=launch("historians/journeys")
         XCTAssertTrue(app.buttons["follow herodotus"].waitForExistence(timeout:30))

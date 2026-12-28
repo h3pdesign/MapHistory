@@ -202,7 +202,7 @@ struct LifePlaces: View {
                     Text("\(i+1)").fontWeight(.bold).foregroundStyle(Color(hex:"#8a5a2c")).frame(width:34,alignment:.leading)
                     VStack(alignment:.leading,spacing:2) {
                         Text(tr(places[i].name)).fontWeight(.semibold)+Text("  "+tr(places[i].when)).foregroundStyle(Color.quiet)
-                        Text(tr(places[i].text))
+                        if !tr(places[i].text).isEmpty {Text(tr(places[i].text))}
                     }
                 }.font(.system(size:22))
             }
