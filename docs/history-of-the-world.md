@@ -126,7 +126,7 @@ Athens opens in the same way as Rome, also with the link `#athens-3d`. It shows 
 
 ### Paris in 3D
 
-Paris opens with the link `#paris-3d` and shows the years 1610 to 1789, first 1700. The view is made to be seen from high above: every house along its street, gardens, rows of trees and the striped fields around the city.
+Paris opens with the link `#paris-3d` and shows two ages: 1610 to 1789, first 1700, and 1889 to today, described below. The view is made to be seen from high above: every house along its street, gardens, rows of trees and the striped fields around the city.
 
 - **From the plan:** outlines, names and years of buildings, squares, gardens and bridges. `data/plans/paris-town.txt` adds what only the 3D view needs, such as quarters with their years, streets that are gone, rows of trees and courts.
 - **From the survey of 1810 to 1836:** streets and houses of the old city and most quarters around it, after the plans that Philibert Vasserot drew of every block, digitised by [ALPAGE](https://alpage.huma-num.fr) (ODbL), from Stanford: [buildings](https://purl.stanford.edu/kk239hv5615) and [streets](https://purl.stanford.edu/db591kz1574). `scripts/cityhouses.py` finds the side of each outline that looks onto a street, cuts a front house, wings and yard houses from it, and simplifies them to rectangles.
@@ -139,6 +139,15 @@ Paris opens with the link `#paris-3d` and shows the years 1610 to 1789, first 17
 - **Ground:** [IGN RGE ALTI](https://geoservices.ign.fr/rgealti), Licence Ouverte 2.0, with the river at 26.5 metres. The hills are those of today.
 
 `src/paris3d.js` describes the city. `src/parisModels.js` draws its great buildings from wings and pavilions, `src/europeanModels.js` holds churches and forts for any city, `src/parisHouses.js` draws the seven kinds of houses, and `src/cityTown.js` reads the houses and draws the fields. `scripts/city3d.py paris` makes the ground and `scripts/cityhouses.py` the houses and trees (`paris-town.json` and `paris-town.dem`). Another European city can use all of it with `town`, `fields` and `labels:'light'`.
+
+**Paris from 1889 to today** has a town file of its own. `src/parisAges.js` joins both ages, and `src/cityView.js` changes from one to the other with the timeline and keeps the view. The years 1790 to 1888 have no view: the nearest age stays, and the line at the foot says so.
+
+- **Measured:** outline, height and, for six in ten, the year of building of 128,800 buildings of today, from [IGN BD TOPO](https://geoservices.ign.fr/bdtopo) (Licence Ouverte 2.0). `scripts/parislater.py` turns them into about 118,000 rectangles. Single trees come from Overture Maps, thinned to one in 17 metres.
+- **Great buildings:** the Eiffel Tower (`tower` in `src/castles/eiffeltower.js`), the Louvre (`palace` in `src/castles/louvre.js`) and Notre-Dame are those of the gallery in 3D, drawn lighter by `src/castles/inCity.js`. The others stand in `src/parisLaterModels.js`, on the outline of the plan, with simple bodies and mostly estimated parts.
+- **Derived:** the look of a house from its year, height and size, in `src/parisLaterHouses.js`: old houses, dressed stone, brick, slabs, recent blocks, towers, cottages and sheds. A house without a year takes that of a neighbour.
+- **Invented:** the older houses that stand until a later one replaces them. A button in the view colours the houses by all this.
+- **Weak points:** houses that disappeared for streets and parks are missing, so Paris of 1889 is too empty on the later ring road and too tidy elsewhere. Trees and most streets are those of today. The buildings of the world's fairs are missing apart from the Trocadéro Palace, the Grand Palais and the Petit Palais. The western wings of the Louvre are plain.
+- **A second age for another city** needs `ages`, `span` and `periods` as in `src/parisAges.js`. A town file can count years and sizes in other steps, see `pack` in `src/cityTown.js`, and have another name, `town_`.
 
 ### Light over the cities in 3D
 

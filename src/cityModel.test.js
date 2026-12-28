@@ -6,6 +6,8 @@ import {saxonHouse,saxonKind} from './saxonHouses.js'
 import {rome3d} from './rome3d.js'
 import {athens3d} from './athens3d.js'
 import {paris3d} from './paris3d.js'
+import {parisLater3d} from './parisLater3d.js'
+import {paris3d as bothParis} from './parisAges.js'
 import {dresden3d} from './dresden3d.js'
 import {lisbon3d} from './lisbon3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
@@ -123,19 +125,19 @@ test('Paris in 3D has its monuments, houses and ground',async()=>{
   assert.ok(houses.every(h=>h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
 })
 /** Checks the great buildings, sights, periods and ground of a city that changes by year, and unpacks its houses. */
-async function timedCity(city,years){
-  const read=async name=>JSON.parse(await open('plans/'+name+'.json')),town=await read(city.id+'-town'),{ground,models:known,shapes,sights,periods,span,common}=city
+async function timedCity(city,years,{height:highest=110,house:tallest=30}={}){
+  const read=async name=>JSON.parse(await open('plans/'+name+'.json')),file=(city.town_||city.id)+'-town',town=await read(file),{ground,models:known,shapes,sights,periods,span,common}=city
   const drawn=new Set(town.items.filter(i=>i[5]&&i[10].length).map(i=>i[5])),all=[...(await read(city.id)).items.filter(i=>!drawn.has(i[5])||i[10].length),...town.items],names=new Set(all.map(i=>i[5]))
   const k=Math.cos((ground.south+ground.north)/360*Math.PI)*metre,place=(lon,lat)=>[(lon-(ground.west+ground.east)/2)*k,((ground.south+ground.north)/2-lat)*metre]
   const rings=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push(place(x/1e6,y/1e6))}return out.slice(0,-1)}
   for(const [name,[kind,height]] of [...Object.entries(known),...Object.entries(common)]){
-    assert.ok(names.has(name)||common[name],name);assert.ok(kind==='none'||{...models,...shapes}[kind],name+': '+kind);assert.ok(height>=0&&height<110,name)
+    assert.ok(names.has(name)||common[name],name);assert.ok(kind==='none'||{...models,...shapes}[kind],name+': '+kind);assert.ok(height>=0&&height<highest,name)
   }
   for(const item of all){
     const [kind,height,,more={}]=known[item[5]]||common[item[0]]||['none'],parts=areas(item[10].map(rings).filter(r=>r.length>2))
     if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue
     for(const year of years){
-      const mesh=new Mesh();mesh.posts=new Mesh();({...models,...shapes})[kind](mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:more.at&&place(...more.at),slopes:town.roofs[item[5]]})
+      const mesh=new Mesh();mesh.posts=new Mesh();({...models,...shapes})[kind](mesh,parts,height,20,{ground:()=>20,year,spot:place(item[7],item[8]),...more,centre:(more.at||more.dome)&&place(...more.at||more.dome),domeRadius:more.dome?.[2],slopes:town.roofs[item[5]]})
       assert.ok(mesh.size>0&&mesh.size+mesh.posts.size<130000,item[5]+' '+(mesh.size+mesh.posts.size))
       for(const {at,count} of [mesh,mesh.posts])for(let i=0;i<count*3;i++)assert.ok(Number.isFinite(at[i]),item[5])
     }
@@ -144,10 +146,20 @@ async function timedCity(city,years){
   for(const [year] of periods)assert.ok(year>=span[0]&&year<=span[1])
   const n=ground.far.cells+2*ground.far.reach+1
   assert.equal((await open(ground.file)).length,2*(ground.nx*ground.ny+n*n))
-  const data=await open(`plans/${city.id}-town.dem`),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length))
-  assert.ok(houses.every(h=>city.known[h.sure]&&h.l>2&&h.w>2&&h.h>2&&h.h<30&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
+  const data=await open(`plans/${file}.dem`),{houses,trees}=unpackTown(data.buffer.slice(data.byteOffset,data.byteOffset+data.length),city.pack)
+  assert.ok(houses.every(h=>city.known[h.sure]&&h.l>2&&h.w>2&&h.h>2&&h.h<tallest&&Math.abs(h.x)<5000&&Math.abs(h.z)<5000))
   return {town,houses,trees,at:year=>houses.filter(h=>h.first<=year&&h.last>=year).length}
 }
+test('Paris from 1889 to today has its tower, monuments and houses',async()=>{
+  const {houses,trees,at}=await timedCity(parisLater3d,[1889,1930,2026],{height:331,house:128})
+  assert.ok(at(1889)>60000&&at(1930)>at(1889)&&at(2026)>at(1930)&&at(2026)<130000&&trees.length>30000)
+  assert.ok(houses.filter(h=>h.sure===2).every(h=>h.last<Infinity))
+  assert.deepEqual(new Set(houses.map(h=>h.kind)).size,8)
+  for(let kind=0;kind<8;kind++){const [far,,all]=[0,1,2].map(n=>{const mesh=new Mesh();parisLater3d.house(mesh,{x:10,z:-20,ux:.8,uz:.6,l:18,w:12,h:kind===5?80:15,tint:.37,shape:.7,sure:1,kind,first:1870},()=>20,'northern',n);return mesh.size});assert.ok(far<=24&&far<=all&&all<600,[kind,far,all].join())}
+  // The two ages follow each other without overlapping, and every period lies in one of them.
+  assert.ok(bothParis.ages[0].span[1]<bothParis.ages[1].span[0])
+  for(const [year] of bothParis.periods)assert.ok(bothParis.ages.some(({span})=>year>=span[0]&&year<=span[1]),String(year))
+})
 test('Dresden in 3D has its monuments, houses and ground',async()=>{
   const {town,houses,trees,at}=await timedCity(dresden3d,[1755,1930])
   assert.ok(at(1755)>5000&&at(1880)>at(1800)&&at(1930)>18000&&trees.length>10000)
