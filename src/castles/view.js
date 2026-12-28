@@ -159,6 +159,25 @@ else if(kind==27.){
   float row=floor(vWall.y),x=vWall.x*(.8+.4*hash(vec2(row,3.)))+hash(vec2(row,24.))*7.;vec2 cell=vec2(fract(x),fract(vWall.y)),edge=min(cell,1.-cell);float fine=1.-smoothstep(.06,.4,wide),line=1.-smoothstep(.008,.02+wide*1.3,min(edge.x*1.6,edge.y));
   ink*=.9+.1*big+.07*(mid-.5);ink*=1.+(hash(vec2(floor(x)+row*17.,row))-.5)*.09*fine;ink*=1.-line*.26*fine;
 }
+else if(kind==23.){
+  // Wattle: rods that run before one stake and behind the next.
+  float fine=1.-smoothstep(.012,.05,wide),rod=vWall.y/.05,row=floor(rod),x=vWall.x/.38+mod(row,2.),over=sin(x*3.1416),f=fract(rod)*2.-1.;
+  ink*=.76+.5*cloud(vec2(vWall.x*.8,vWall.y*4.));ink*=1.+(hash(vec2(row,floor(x)))-.5)*.4*fine;ink*=mix(.8,(.66+.42*over)*(1.-.6*f*f*f*f),fine);
+  if(abs(face.y)<.8)bend.y+=f*.5*fine;bend+=along*cos(x*3.1416)*.3*fine;
+}else if(kind==24.){
+  // Clay on wattle: patched, cracked by drying, darkened by splashes at the foot. v counts from the floor.
+  float near_=1.-smoothstep(.01,.05,wide),patch_=smoothstep(.52,.6,cloud(vWall*.8+7.)),crack=1.-smoothstep(0.,.02+wide*.5,abs(soft(vWall*3.1+mid*3.)-.5));
+  ink*=.8+.26*mid+.12*(big-.5);ink=mix(ink,ink*vec3(1.14,1.08,.97),patch_*.6);ink*=1.-.26*crack*near_*(1.-patch_);ink*=.94+.12*soft(vWall*vec2(9.,26.));
+  ink*=1.-.34*(1.-smoothstep(0.,.55,vWall.y+(mid-.5)*.5));bend+=along*(soft(vWall*4.)-.5)*.3*near_;
+}else if(kind==25.){
+  // Open ground, by the place in space: earth with mud and straw where the colour is brown, grass where it is green. u above 10000: earth that turns to grass, the rest its share.
+  vec2 p=vAt.xz;float wide_=length(fwidth(p)),near_=1.-smoothstep(.05,.3,wide_),spots=cloud(p*.33),fine_=cloud(p*1.9),grit=soft(p*8.);
+  if(vWall.x>1e4)ink=mix(ink,vec3(.205,.29,.08),smoothstep(.4,.62,vWall.x-1e4+(spots-.5)*.9+(fine_-.5)*.5));
+  float turf=smoothstep(.98,1.12,ink.g/max(ink.r,1e-4));ink*=.8+.34*spots+.3*(fine_-.5)+.34*(grit-.5)*near_;
+  ink=mix(ink,ink*mix(vec3(.6,.55,.5),vec3(1.2,1.05,.8),turf),smoothstep(.5,.72,spots)*.6);
+  ink=mix(ink,vec3(.42,.35,.19),step(.982,hash(floor(vec2(p.x*.8+p.y*.6,p.y*.8-p.x*.6)*vec2(4.2,26.))))*near_*(1.-turf)*.45);ink*=1.+(soft(p*21.)-.5)*.7*turf*near_;
+  bend+=(vec3(grit,0.,soft(p*7.+5.))-.5)*vec3(1.,0.,1.)*mix(.5,.9,turf)*near_;
+}
 else if(kind==17.){
   // The front of a town house: u counts its bays, v its floors.
   vec2 c=fract(vWall),cell=floor(vWall);float a=max(wide,.012),low=step(vWall.y,1.),tone=hash(cell+vInk.xy*40.);
@@ -394,12 +413,13 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
   const pool=!small&&poolOf(sheets,castle.sea,around,ground,reach)
+  // loose:'airy' is a roof that lets the light into the hall below it.
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
     add('position',s.at,3);add('normal',s.normal,4,true);add('wall',s.uv,2);add('ink',s.colour,4,true)
     for(const key of ['at','normal','uv','colour'])s[key]=null
     g.computeBoundingSphere()
-    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
+    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=s.loose!=='airy';mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
     if(!s.loose)mesh.userData.tally=tally(g,s.part==='room'?-19:s.part==='solid'?-17:-15,s.part==='room')
     return mesh
   })
@@ -624,10 +644,10 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     zoom(by){const v=camera.position.clone().sub(controls.target);v.setLength(Math.max(controls.minDistance,Math.min(controls.maxDistance,v.length()*by)));camera.position.copy(controls.target).add(v);controls.update();ask()},
     state:()=>[camera.position.toArray(),controls.target.toArray()],
     restore([p,t]){flight=null;camera.position.fromArray(p);controls.target.fromArray(t);controls.update();ask()},
-    /** Only the castle above the height `foot`, without land and sky, for its picture on the map. */
-    bare(foot){
+    /** Only the castle above the height `foot`, without land and sky, for its picture on the map. loose: with ships, people and the like. */
+    bare(foot,loose){
       paint();field_.visible=dome.visible=distant.visible=false;if(woods)woods.group.visible=false;if(field_.userData.sea)field_.userData.sea.visible=false;scene.fog=null;renderer.setClearColor(0,0)
-      for(const m of meshes)if(m.userData.loose===true)m.visible=false
+      if(!loose)for(const m of meshes)if(m.userData.loose===true)m.visible=false
       stone.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),-foot)];stone.side=T.DoubleSide;stone.needsUpdate=true
       renderer.render(scene,camera)
     },
