@@ -10,6 +10,7 @@ import {castle as marmorpalais} from './marmorpalais.js'
 import {castle as cecilienhof} from './cecilienhof.js'
 import {castle as babelsberg} from './babelsberg.js'
 import {castle as glienicke} from './glienicke.js'
+import {castle as potsdamtown} from './potsdamtown.js'
 import {castle as hanstein} from './hanstein.js'
 import {castle as ludwigstein} from './ludwigstein.js'
 import {castle as berlin} from './berlin.js'
@@ -25,14 +26,19 @@ import {castle as woerlitz} from './woerlitz.js'
 import {castle as coburghofgarten} from './coburghofgarten.js'
 import {castle as coburg} from './coburg.js'
 import {castle as ehrenburg} from './ehrenburg.js'
+import {castle as schwerindom} from './schwerindom.js'
+import {castle as schwerinschelf} from './schwerinschelf.js'
+import {castle as schwerinpaul} from './schwerinpaul.js'
+import {castle as schwerin} from './schwerin.js'
+import {castle as schwerinGarden} from './schwerinGarden.js'
 
 // Castles that share one landscape, each seen from the others where the land lets it. A castle belongs to a region by its `region`. The land
 // comes from public/castles/<region>.region.dem, see scripts/castle_region.py; the castles are built from their own files. All of this
 // is plain numbers, so that a worker can do it (regionWorker.js) while the castle can already be looked at. regionView.js draws it.
 // What is drawn in the park of a palace may be a second member with the same id and `garden`.
-export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag],bergpark:[bergpark,herkules,wilhelmshoehe],grossergarten:[grossergarten],herrenhausen:[herrenhausen],woerlitz:[woerlitz],coburghofgarten:[coburghofgarten,coburg,ehrenburg],werra:[hanstein,ludwigstein]}
+export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke,potsdamtown],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag],bergpark:[bergpark,herkules,wilhelmshoehe],grossergarten:[grossergarten],herrenhausen:[herrenhausen],woerlitz:[woerlitz],coburghofgarten:[coburghofgarten,coburg,ehrenburg],werra:[hanstein,ludwigstein],schwerindom:[schwerindom,schwerinschelf,schwerinpaul,schwerin,schwerinGarden]}
 /** Smaller regions with finer land that lie within a larger one, by the palace that their .region.dem is measured from. */
-export const insets={berlin:['charlottenburg']}
+export const insets={berlin:['charlottenburg'],potsdam:['potsdamtown']}
 /** Half the side of the square around a castle that its own survey covers, and the metres over which it passes into the land of the region. */
 export const REACH=246,RIM=34
 const rad=Math.PI/180
@@ -207,17 +213,19 @@ export function layOut(name,id,buffers,{small=false}={}){
   const lawns=others.flatMap(o=>(o.castle.lawns||[]).map(([a,b,r])=>[a+o.x,b+o.z,r]))
   const patches=[],models=[],trees=[],lawn=(x,z)=>lawns.some(([a,b,r])=>Math.hypot(x-a,z-b)<r),outside=(x,z)=>!patches.some(p=>Math.abs(x-p.x)<REACH&&Math.abs(z-p.z)<REACH)
   for(const {castle,x,z,up} of others){
-    const made=castle===here?null:raise(castle,buffers[castle.id],{forest:true,widen:castle.garden&&(()=>{const all=landOf({grid,insets:inner,patches},far);return (a,b)=>all(a+x,b+z)-up})}),heights=made?null:natural(buffers[id],here.zero),own=made?made.ground:(a,b)=>castle.land?castle.land(a,b,heights(a,b),castle.usual):heights(a,b)
+    const made=castle===here?null:raise(castle,buffers[castle.id],{forest:true,widen:(castle.garden||castle.town)&&(()=>{const all=landOf({grid,insets:inner,patches},far);return (a,b)=>all(a+x,b+z)-up})}),heights=made?null:natural(buffers[id],here.zero),own=made?made.ground:(a,b)=>castle.land?castle.land(a,b,heights(a,b),castle.usual):heights(a,b)
     // The park itself has no survey of its own.
     if(castle.survey){
+      // Where two palaces stand so close that their squares overlap, the first keeps its own and the second passes into the wide land before it.
+      const over=patches.filter(p=>Math.abs(p.x-x)<REACH*2&&Math.abs(p.z-z)<REACH*2),before=(a,b)=>Math.min(...over.map(p=>Math.max(Math.abs(a+x-p.x),Math.abs(b+z-p.z))-REACH))
       const step=castle===here?small?4:2.4:small?8.2:4.1,n=Math.round(REACH*2/step)+1,s=REACH*2/(n-1),h=new Float32Array(n*n)
       for(let j=0;j<n;j++)for(let i=0;i<n;i++){
-        const a=-REACH+i*s,b=-REACH+j*s,t=Math.min(1,(REACH-Math.max(Math.abs(a),Math.abs(b)))/RIM);h[j*n+i]=t<=0?wide(x+a,z+b):(own(a,b)+up)*t+wide(x+a,z+b)*(1-t)
+        const a=-REACH+i*s,b=-REACH+j*s,t=Math.min(1,(REACH-Math.max(Math.abs(a),Math.abs(b)))/RIM,before(a,b)/RIM);h[j*n+i]=t<=0?wide(x+a,z+b):(own(a,b)+up)*t+wide(x+a,z+b)*(1-t)
       }
       patches.push({id:castle.id,x,z,n,step:s,h,around:made?.around})
     }
     if(made){
-      models.push({id:castle.id,name:castle.name,garden:!!castle.garden,x,z,y:up,...model(made.sheets,[x,up,z],small?name===id||castle.garden?90000:42000:1e9,castle.usual)})
+      models.push({id:castle.id,name:castle.name,garden:!!castle.garden,x,z,y:up,...model(made.sheets,[x,up,z],small?name===id||castle.garden||castle.town?90000:42000:1e9,castle.usual)})
       for(const t of made.trees)if(!(castle.usual<t.span?.[0]||castle.usual>t.span?.[1])&&(castle.garden||Math.max(Math.abs(t.x),Math.abs(t.z))<REACH&&!lawn(t.x+x,t.z+z)))trees.push({...t,x:t.x+x,y:t.y+up,z:t.z+z,span:[-1e4,1e4]})
     }
   }

@@ -1,0 +1,22 @@
+# Sigiriya, the lion rock. Moats, pools, rock and foundations after OpenStreetMap, dates after https://whc.unesco.org/en/list/202 .
+# The eastern moats and the outer ramparts are not surveyed there and are left out.
+# scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
+g|9|477|1200|~|-||poly:80.7534,7.9540 80.7588,7.9533 80.7590,7.9545 80.7612,7.9560 80.7612,7.9590 80.7600,7.9604 80.7543,7.9612
+h|0|477|1200||Moats|Wassergräben|every:water;moat;50;80.7510,7.9525 80.7640,7.9525 80.7640,7.9630 80.7510,7.9630
+h|0|477|1200||Water gardens|Wassergärten|every:water;pond,basin,reflecting_pool;5;80.7540,7.9560 80.7582,7.9560 80.7582,7.9585 80.7540,7.9585|Pools in strict symmetry with fountains that still play in the rainy season, among the oldest gardens of their kind.|Streng symmetrische Becken mit Springbrunnen, die in der Regenzeit noch heute sprudeln, zählen zu den ältesten Gärten dieser Art.
+h|1||||Sigiriya Tank|Sigiriya-Stausee|lake:80.7606,7.9524|The dam once ran on for 8 kilometres. The water fed the gardens.|Der Damm zog sich einst 8 Kilometer weit hin. Das Wasser speiste die Gärten.
+j|0||||Lion Rock|Löwenfelsen|poly:80.760317,7.957318 80.760081,7.957527 80.759810,7.957514 80.759470,7.957300 80.759360,7.957068 80.759323,7.956755 80.759342,7.955984 80.759457,7.955745 80.759607,7.955677 80.759836,7.955737 80.760050,7.955844 80.760253,7.956014 80.760388,7.956765 80.760381,7.956974|About 180 metres above the plain.|Rund 180 Meter über der Ebene.
+b|0|477|495|~|Palace of Kashyapa|Palast des Kassapa|osm:Upper Terrace|King Kashyapa (477 to 495) had killed his father and built his residence on the rock for fear of his brother Moggallana.|König Kassapa (477 bis 495) hatte seinen Vater getötet und baute seinen Sitz aus Furcht vor seinem Bruder Moggallana auf den Felsen.
+a|1|477|1200||Lion Terrace|Löwenterrasse|osm:Lion's Paw Terrace|The stair to the top went through the open mouth of a huge lion of brick. Only its paws remain.|Die Treppe zum Gipfel führte durch den offenen Rachen eines riesigen Löwen aus Ziegeln. Nur seine Pranken blieben.
+h|3|477|1200||Pool on the summit|Becken auf dem Gipfel|lake:80.75987,7.95632
+x|2|477|1200||Paintings of the maidens|Bilder der Wolkenmädchen|l:80.75950,7.95644|Figures painted in a hollow halfway up the western face.|Gemalte Figuren in einer Nische auf halber Höhe der Westwand.
+x|2|477|1200||Mirror wall|Spiegelmauer|l:80.75945,7.95690|Visitors scratched some 1,500 verses into its polished plaster from the 6th century on.|Besucher ritzten seit dem 6. Jahrhundert rund 1500 Verse in ihren polierten Putz.
+o|1|477|1200|~|Boulder gardens|Felsblockgärten|l:80.7585,7.9571
+o|2|477|1200|~|Terraced gardens|Terrassengärten|l:80.75915,7.9572
+r|2|477|1200|~|Processional way|Prozessionsweg|line:80.7535,7.95765 80.7560,7.95715 80.7584,7.95690
+t|2|-200|476|~|Cave monastery|Höhlenkloster|l:80.75827,7.95628|Monks lived in the shelters below the rock from the 3rd century BCE, and again after the king's death until the 14th century.|Mönche lebten seit dem 3. Jahrhundert v. Chr. in den Felsdächern unter dem Felsen, und nach dem Tod des Königs wieder bis ins 14. Jahrhundert.
+t|2|496|1350|~|Cave monastery|Höhlenkloster|l:80.75827,7.95628
+g|9|-200|476|?|-||poly:80.7575,7.9552 80.7606,7.9552 80.7606,7.9582 80.7575,7.9582
+g|9|1201||~|-||poly:80.7534,7.9540 80.7588,7.9533 80.7590,7.9545 80.7612,7.9560 80.7612,7.9590 80.7600,7.9604 80.7543,7.9612
+h|1|1201||~|Moats and pools|Gräben und Becken|every:water;moat,pond,basin,reflecting_pool;5;80.7530,7.9530 80.7600,7.9530 80.7600,7.9630 80.7530,7.9630
+x|1|1201||~|Ruins of the palace|Ruinen des Palastes|osm:Upper Terrace

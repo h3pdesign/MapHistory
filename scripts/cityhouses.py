@@ -25,7 +25,7 @@ which also need pyshp and pyproj. SOURCES/paris_old.json holds the buildings of 
 Ouverte 2.0; date_d_apparition and hauteur). Elsewhere each street gets a row of narrow houses on both sides, most with a wing or a second
 house in the yard behind. Those are invented; only the streets, squares and the outline of the settled ground are known.
 
-A city with `timed` in its file, so far Dresden and Lisbon, grows and is built anew within its years: each monument, street and rampart
+A city with `timed` in its file, so far Dresden, Lisbon and those after them, grows and is built anew within its years: each monument, street and rampart
 clears the houses on its ground when it comes, and gives the ground free when it goes. See quarters(). With `standing` the houses
 of today stand on their own outlines (SOURCES/<city>_building.parquet), in the quarters that the text file names. See outlines().
 """
@@ -677,10 +677,15 @@ class Town:
             if not quarter or shape.area < 18 or shape.area > (9000 if old else 1300 if quarter[4] > 1850 else 5000):
                 continue
             _, _, _, since, until, usual, how = quarter
+            # Department stores and car parks of today.
+            if how == 'renewed' and shape.area > 900 and not old:
+                continue
             measured = row['height'] or (row['num_floors'] and row['num_floors'] * 3.15 + .8)
             fits = measured and usual * .45 < measured < usual * 1.55
             level = usual * random.uniform(.8, 1.16) if shape.area > 55 else random.uniform(3, 6)
             start = int(random.integers(since, until + 1))
+            # A lower house stood on most plots before the one of today.
+            new = int(random.triangular(1690, 1840, 1908)) if how == 'renewed' and random.random() < .7 else 0
             for x, z, ux, uz, long, broad in self.split(shape):
                 self.sure = 0 if fits else 1
                 tall = measured if fits else level
@@ -690,7 +695,11 @@ class Town:
                     self.sure = 0 if fits else 1
                     put(x, z, ux, uz, long, broad, max(tall, 11), int(random.triangular(1760, 1772, 1805)), None, .2)
                 else:
-                    put(x, z, ux, uz, long, broad, tall, start, None, .2)
+                    if new > start:
+                        self.sure = 2
+                        put(x, z, ux, uz, long, broad, usual * random.uniform(.6, .9), start, new, .2)
+                        self.sure = 0 if fits else 1
+                    put(x, z, ux, uz, long, broad, tall, max(start, new), None, .2)
             ground.append(shape)
         return unary_union([s.buffer(1) for s in ground])
 

@@ -445,7 +445,7 @@ export function createAtlas(){
   async function regionChart(){
     const wanted=()=>{
       const area=get('historyArea').value
-      // Inventions, world's fairs, naval battles and shipwrecks stand on the plain relief, where the routes of centuries would hide them.
+      // Inventions, world's fairs, naval battles, shipwrecks and archaeological sites stand on the plain relief, where the routes of centuries would hide them.
       return historical&&!'9ŷnz'.includes(area)&&(maps.find(m=>m.area?.id===area)?.id||period)
     },name=wanted()
     if(!name){
