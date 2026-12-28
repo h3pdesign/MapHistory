@@ -69,6 +69,7 @@
 .cmShow{display:grid;place-items:center;min-width:0;min-height:0;container-type:size;background:linear-gradient(color-mix(in oklab,var(--wall),#000 30%),color-mix(in oklab,var(--wall),#000 52%))}
 .cmFrame.large{padding:clamp(10px,2cqw,24px);width:min(92cqw,calc(88cqh*var(--ratio)));max-width:1440px}
 .cmFrame.cmPortrait.large{width:min(86cqw,calc(82cqh*var(--ratio)),540px)}
+.cmCut.large{width:auto;height:auto;max-width:min(88cqw,1400px);max-height:84cqh;filter:drop-shadow(0 14px 12px #0008)}
 .cmTold{overflow:auto;padding:16px 26px 26px}
 .cmWays{display:flex;align-items:center;gap:4px;margin:0 -8px 16px}
 .countryMuseum .cmHome{height:auto;min-height:34px;padding:4px 10px 4px 5px;gap:8px;font-size:12.5px;font-weight:570;text-align:left}
