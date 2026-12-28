@@ -766,6 +766,37 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(step.exists)
     }
 
+    /// The sites of Denmark: a period changes the count, a town is reached, and close by a site opens its record.
+    func testHeritage() {
+        let app=launch("heritage",["-at","56.45,10.03,12"]),count=app.staticTexts["heritageCount"],stage=app.descendants(matching:.any)["heritageStage"].firstMatch
+        XCTAssertTrue(count.waitForExistence(timeout:60))
+        XCTAssertEqual(count.label,"229,550 records at 225,776 locations")
+        focus(app.buttons["heritageFull"],.down,in:app)
+        remote.press(.select);sleep(5)
+        XCTAssertEqual(stage.value as? String,"Lost church")
+        remote.press(.select)
+        let site=app.staticTexts["heritageSite"]
+        XCTAssertTrue(site.waitForExistence(timeout:10))
+        XCTAssertEqual(site.label,"Lost church")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label BEGINSWITH 'kulturarv.slks.dk/lokaliteter/'")).firstMatch.exists)
+        snapshot("A site in Denmark")
+        remote.press(.menu)
+        XCTAssertFalse(site.waitForExistence(timeout:2))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["heritageHome"].waitForExistence(timeout:10))
+        focus(app.buttons["heritageHome"],.right,in:app)
+        remote.press(.select);sleep(4)
+        XCTAssertTrue((stage.value as? String)?.hasSuffix("locations within 10 km of the middle")==true,"\(stage.value ?? "")")
+        let era=app.buttons["heritageEra"]
+        focus(app.buttons["heritageFull"],.left,in:app)
+        remote.press(.left);usleep(400_000)
+        focus(era,.up,in:app)
+        remote.press(.select);sleep(1)
+        remote.press(.down);usleep(300_000);remote.press(.down);usleep(300_000);remote.press(.select);sleep(5)
+        XCTAssertNotEqual(count.label,"229,550 records at 225,776 locations")
+        snapshot("Sites of one period")
+    }
+
     /// An aircraft lets hear her engine and a galley her oars, and both fall silent again.
     func testMotors() {
         for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way"),("rail-mallard","Under way"),("car-beetle","Engine")] {
