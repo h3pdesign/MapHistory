@@ -62,11 +62,11 @@ struct ProScreen: View {
             if let status = ProText.status { Text(tr(status)).font(.callout.weight(.medium)) }
             if !store.isUnlocked {
                 if store.canStartTrial, let trial = store.trial {
-                    Button { buy(trial) } label: { label(ProText.trial, trial) }.buttonStyle(.borderedProminent)
+                    Button { buy(trial) } label: { label(ProText.trial, trial) }.mainButton()
                     Text(tr(ProText.trialTerms)).font(.footnote).foregroundStyle(.secondary)
                     unlock.buttonStyle(.bordered)
                 } else {
-                    unlock.buttonStyle(.borderedProminent)
+                    unlock.mainButton()
                 }
                 Button(tr(ProText.restore)) { Task { await store.restore() } }.buttonStyle(.borderless).padding(.top, 2)
             }
@@ -95,4 +95,9 @@ struct ProScreen: View {
     }
 
     private func buy(_ product: Product) { Task { await store.purchase(product, with: purchase) } }
+}
+
+private extension View {
+    /// The one filled button. Its accent is light in the dark, where white text would hardly be readable.
+    func mainButton() -> some View { buttonStyle(.borderedProminent).foregroundStyle(Color(uiColor: .onAccent)) }
 }
