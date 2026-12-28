@@ -123,7 +123,7 @@ const openers={
     const asked=query(link)
     if(asked.has('search'))start.querySelector('[type=search]').select()
     // The menu leads to these sections, which have no view of their own.
-    for(const id of ['today','stories','museums'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
+    for(const id of ['today','stories','museums','author'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
   maps(link){
     const asked=query(link)
@@ -452,7 +452,7 @@ function adopt(el,bar){
     open.call(el)
     el.focus()
   }
-  el.querySelector(bar).prepend(backButton(),document.querySelector('header .brand').cloneNode(true),sectionTabs(go))
+  el.querySelector(bar).prepend(backButton(),document.querySelector('header .brand').cloneNode(true),...el.querySelectorAll('.by'),sectionTabs(go))
   if(el.id==='atlas'){
     const title=el.querySelector('#atlasTitle')
     title.className='panelTitle'

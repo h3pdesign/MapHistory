@@ -143,7 +143,8 @@ function coffeeLink(){
 export function createStart(go){
   const el=document.createElement('dialog')
   el.id='start'
-  el.innerHTML=`<header><div class="spacer"></div></header><div class="page">
+  const signaturePicture='<img src="./start/h3p.webp" alt="" width="264" height="264">'
+  el.innerHTML=`<header><a class="by" href="#start?author">${signaturePicture}by h3p</a><div class="spacer"></div></header><div class="page">
     <div class="hero"><div class="wrap">
       <h1></h1><p></p>
       <form role="search">${createElement(Search).outerHTML}<input type="search" name="q" autocomplete="off" required><button></button></form>
@@ -152,6 +153,7 @@ export function createStart(go){
     <div class="wrap sectionCards"></div>
     ${donations.length||touchApp?`<section class="wrap support${donations.length?' donate':''}"></section>`:''}
     <section class="wrap support looks"></section>
+    <section class="wrap support author"></section>
     <footer class="wrap"></footer></div>`
   document.body.append(el)
   musicButton(el.querySelector('header'))
@@ -159,6 +161,10 @@ export function createStart(go){
   if(donations.length)el.querySelector('header').append(coffeeLink())
   lookCards(el.querySelector('.looks'))
   const q=s=>el.querySelector(s),input=q('input')
+  q('.by').onclick=event=>{
+    event.preventDefault()
+    q('.author').scrollIntoView({behavior:still.matches?'auto':'smooth',block:'center'})
+  }
   const year=y=>number(Math.abs(y)).replace(/[.,]/g,'')+(y<0?t(' BCE',' v. Chr.'):t(' CE',' n. Chr.'))
   const still=matchMedia('(prefers-reduced-motion: reduce)')
   // Chosen once, so that they stay when the language changes or the page is drawn again.
@@ -374,12 +380,13 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
-    // The apps leave out the beta link, because Apple allows no betas in the App Store, and the links to other pages of the author.
+    q('.author').innerHTML=`${signaturePicture}<div><h2>${t('About','Über mich')}</h2>
+      <p>${t('I am Hilthart Pedersen, h3p for short: data analyst, photographer and app developer in Germany, with a love of archaeology, history and technology. In a book, two events are two entries in a list. On one map, in one year, they become one moment. That is what I am after with Orbiseum.','Ich bin Hilthart Pedersen, kurz h3p: Datenanalyst, Fotograf und App-Entwickler in Deutschland, mit einer Leidenschaft für Archäologie, Geschichte und Technik. Im Buch sind zwei Ereignisse zwei Einträge in einer Liste. Auf einer Karte, im selben Jahr, werden sie zu einem Augenblick. Darum geht es mir bei Orbiseum.')}</p></div>
+      ${app?'':`<ul>${[['about.me','https://about.me/hilthartpedersen'],['h3p.me','https://h3p.me'],[t('My other apps','Meine anderen Apps'),'https://apps-h3p.com'],['GitHub','https://github.com/h3pdesign']].map(([name,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`}`
+    // The apps leave out the beta link, because Apple allows no betas in the App Store.
     q('footer').innerHTML=`<p><strong>© 2026 Hilthart Pedersen</strong> · ${t('Site design, texts and code. Maps, data and pictures from others keep the rights and licences of their','Gestaltung, Texte und Code. Für Karten, Daten und Bilder Dritter gelten die Rechte und Lizenzen ihrer')} <a href="https://github.com/h3pdesign/Orbiseum#sources-and-licences" target="_blank" rel="noopener">${t('sources','Quellen')}</a>.<br>${t('Created with the help of Claude Code (Claude Opus 5.6). Checked against the named sources as far as possible; provided as is, errors may remain.','Erstellt mit Hilfe von Claude Code (Claude Opus 5.6). So weit wie möglich anhand der genannten Quellen geprüft; ohne Gewähr, Fehler sind möglich.')}</p>
       <span>${t('Header: Europe in 1812, Andriveau-Goujon, David Rumsey Map Collection. Research: Stonehenge, c. 1890–1900, Library of Congress. Genealogy: portraits in the public domain. Art: Raphael, The School of Athens. Painters at work: portraits and studio pictures of their time, changed, credits in each story; photographs for Watteau (Museo Santa Caterina, Treviso) and Constable (Stephencdickson) CC BY-SA 4.0. Historians: portraits, credits on each page. Science: rafflesia (Maizal Chaniago) CC BY-SA 4.0, Antikythera mechanism (Marsyas) CC BY 2.5, water lily (Bilby) CC BY 3.0, black hole (Event Horizon Telescope) CC BY 4.0, Crab Nebula (NASA, ESA), more credits with each entry. Music: portraits of Vivaldi, Bach, Mozart and Beethoven. Inventions: Galerie des Machines, Paris 1889 (CC BY 2.0). All Wikimedia Commons. The Moon: NASA, LROC','Titelbild: Europa 1812, Andriveau-Goujon, David Rumsey Map Collection. Forschung: Stonehenge, um 1890–1900, Library of Congress. Genealogie: gemeinfreie Bildnisse. Kunst: Raffael, Die Schule von Athen. Maler bei der Arbeit: historische Bildnisse und Atelierbilder, verändert, Nachweise in jeder Geschichte; Aufnahmen zu Watteau (Museo Santa Caterina, Treviso) und Constable (Stephencdickson) CC BY-SA 4.0. Historiker: Bildnisse, Nachweise auf jeder Seite. Wissenschaft: Rafflesie (Maizal Chaniago) CC BY-SA 4.0, Mechanismus von Antikythera (Marsyas) CC BY 2.5, Seerose (Bilby) CC BY 3.0, Schwarzes Loch (Event Horizon Telescope) CC BY 4.0, Krebsnebel (NASA, ESA), weitere Nachweise bei jedem Eintrag. Musik: Bildnisse von Vivaldi, Bach, Mozart und Beethoven. Erfindungen: Galerie des Machines, Paris 1889 (CC BY 2.0). Alle Wikimedia Commons. Der Mond: NASA, LROC')}</span>
-      ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>
-      <a href="https://apps-h3p.com" target="_blank" rel="noopener">${t('My other apps','Meine anderen Apps')}</a>
-      <a href="https://github.com/h3pdesign" target="_blank" rel="noopener">h3pdesign ${t('on GitHub','auf GitHub')}</a>`}
+      ${app?'':`<a href="https://testflight.apple.com/join/uv3X4rk4" target="_blank" rel="noopener">${t('Mac and Apple TV beta','Beta für Mac und Apple TV')}</a>`}
       <a href="https://orbiseum.com/privacy.html" target="_blank" rel="noopener">${t('Privacy','Datenschutz')}</a>`
   }
   onLanguage(render)
