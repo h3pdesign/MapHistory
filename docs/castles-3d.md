@@ -57,6 +57,8 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 `src/castles/lists/towers.js` holds towers that are no castles, such as lighthouses. They work like castles and have a hall of their own. In `data/castles.txt` their letter is T. `lyngvig.js` is the example: a round brick tower with real windows, an iron stair inside for the cut, a lantern with its lens, dunes made finer than the height model, and the holiday houses of a village as plain houses at their measured places. `himmelbjerget.js` is the example for a square brick tower on a hill: letters as strokes (`write`), wreaths, arches on columns, heath whose colour changes from corner to corner, a fence of poles, and the real lakes to the horizon with a hand-drawn shore (`SHORE`).
 
+`voelkerschlachtdenkmal.js` is the example for a monument with halls inside. `body` there opens the floors and lids of stacked solids where a hall passes through them, so that a cut shows a hollow. Its statues are carved by `carve.js`: rounded limbs and slabs melt into one closed skin, which `statue` sets down as often as needed. The figures are in `leipzigfigures.js`. A memorial on a battlefield gets a line in `memorials` in `src/battleMuseum/halls.js`, and the page of the battle then links to it.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
