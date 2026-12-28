@@ -37,3 +37,4 @@ badliebenstein 10.36200 50.81776
 bergpark 9.40500 51.31500 wilhelmshoehe
 herkules 9.39328 51.31612 wilhelmshoehe
 lyngvig 8.10364 56.04972
+himmelbjerget 9.68501 56.10517

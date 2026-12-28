@@ -5,6 +5,7 @@
 # A line with @ names a page and the castles whose dates were compared with it. The other castles have not been compared yet.
 @ https://lex.dk/Kronborg | kronborg
 @ https://ringkobingfjordmuseer.dk/en/museer/lyngvig-fyr/om-lyngvig-fyr/ | lyngvig
+@ https://himmelbjerget.dk/en/the-himmelbjerg-tower/ | himmelbjerget
 @ https://www.kroneborg.dk/281/harritslevg%C3%A5rd | harridslevgaard
 @ https://denkongeligesamling.dk/koldinghus | koldinghus
 @ https://www.castlecollector.com/resources/locations/castles-denmark | rosenborg frederiksborg christiansborg amalienborg egeskov fredensborg
@@ -318,6 +319,7 @@ clausholm 2 S1693~ | Clausholm Castle | Schloss Clausholm | Conrad Reventlow bui
 ledreborg 2 S1739~ | Ledreborg | Schloss Ledreborg | Johan Ludvig Holstein built the palace from about 1740 to 1745, with terraces down to a stream. | Johan Ludvig Holstein baute das Schloss von etwa 1740 bis 1745, mit Terrassen hinab zu einem Bach.
 hesselagergaard 2 S1538 | Hesselagergård | Schloss Hesselagergård | Johan Friis, chancellor of Christian III, built it from about 1538 to 1550 with round gables after the Venetian fashion. | Johan Friis, Kanzler Christians III., baute es von etwa 1538 bis 1550 mit runden Giebeln nach venezianischer Art.
 lyngvig 2 T1906 | Lyngvig Lighthouse | Leuchtturm Lyngvig Fyr | Built in 1905 and 1906 on a dune near Hvide Sande, after 24 Norwegian sailors had died in a wreck on this dark coast. | 1905 und 1906 auf einer Düne bei Hvide Sande gebaut, nachdem 24 norwegische Seeleute bei einem Schiffbruch an dieser dunklen Küste gestorben waren.
+himmelbjerget 2 T1875 | Himmelbjerget Tower | Turm auf dem Himmelbjerget | L. P. Fenger built it for King Frederik VII, who signed the constitution of 1849. It stands on a hill 147 metres high above lake Julsø. | L. P. Fenger baute ihn für König Friedrich VII., der das Grundgesetz von 1849 unterschrieb. Er steht auf einem 147 Meter hohen Hügel über dem Julsø.
 broholm 2 S1642~ | Broholm | Schloss Broholm | A moated manor on Funen, rebuilt around 1642 and again in the 1850s. | Ein Wasserschloss auf Fünen, um 1642 und in den 1850er Jahren neu gebaut.
 harridslevgaard 2 S1606 | Harridslevgaard | Schloss Harridslevgaard | Breide Rantzau replaced the medieval castle with this red brick house in 1606. The windows in even rows and the shape of the side wings go back to 1753. | Breide Rantzau ersetzte 1606 die mittelalterliche Burg durch dieses rote Backsteinhaus. Die gleichmäßigen Fensterreihen und die Form der Seitenflügel gehen auf 1753 zurück.
 riberhus 1 B1115~ R1658~ | Riberhus | Riberhus | A royal castle beside the oldest town of Denmark. Mound and moat are left. | Eine Königsburg neben der ältesten Stadt Dänemarks. Hügel und Graben sind geblieben.
