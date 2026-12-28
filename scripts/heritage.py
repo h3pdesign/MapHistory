@@ -1,7 +1,7 @@
 """Build the file for the heat map of Danish sites: python3 scripts/heritage.py ff.gpkg
 
 ff.gpkg is the unpacked GeoPackage of Fund og Fortidsminder from https://kulturarv.slks.dk/data
-(Slots- og Kulturstyrelsen, text and positions CC0). Only Python's own library is needed.
+(Slots- og Kulturstyrelsen, licence of text and positions not yet confirmed, see docs/research.md). Only Python's own library is needed.
 
 Writes public/heritage/denmark.json. Its columns hold one entry for each record, in the order of the
 system number, which also makes the address of the record. id, x and y are steps from the record before.

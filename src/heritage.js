@@ -225,7 +225,7 @@ export function createHeritage(){
         <p>${t('Dense areas are not simply where most people lived. They also show where museums searched, where roads and houses were built, and where ploughing spared the monuments.','Dichte Gebiete sind nicht einfach die am stärksten bewohnten. Sie zeigen auch, wo Museen gesucht haben, wo gebaut wurde und wo der Pflug die Denkmäler verschont hat.')}</p>
         <p>${t('Many sites have only a broad date. They appear under “Broad or multiple”. Positions are those of the register and can be approximate. Sites on the sea bed are dots without colour.','Viele Fundstellen sind nur grob datiert. Sie stehen unter „Epochenübergreifend“. Die Lage stammt aus dem Register und kann ungefähr sein. Fundstellen am Meeresgrund sind Punkte ohne Farbe.')}</p>
         <p>${t('Protected monuments may be visited with care. Digging and searching with a detector there are forbidden.','Geschützte Denkmäler darf man achtsam besuchen. Graben und Sondeln sind dort verboten.')}</p></section>
-      <section><h2>${t('Source','Quelle')}</h2><p><a href="${register}data" target="_blank" rel="noopener">Fund og Fortidsminder</a>, Slots- og Kulturstyrelsen, CC0, ${data.date}. ${t('Coast and towns as on the map of Danish history.','Küste und Städte wie auf der Karte der dänischen Geschichte.')}</p></section>`
+      <section><h2>${t('Source','Quelle')}</h2><p><a href="${register}data" target="_blank" rel="noopener">Fund og Fortidsminder</a>, Slots- og Kulturstyrelsen, ${data.date}. ${t('Coast and towns as on the map of Danish history.','Küste und Städte wie auf der Karte der dänischen Geschichte.')}</p></section>`
     panel.replaceChildren(...study?[study]:[],box)
     if(held)panel.querySelector(`[data-pick=${held}]`)?.focus()
   }
