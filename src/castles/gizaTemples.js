@@ -83,7 +83,7 @@ export function temples(k,ground,own){
   // The hall of the valley temple: closed rooms while the roof stood, open to the sky today.
   const hall=[[439.4,135.8],[439.4,145.8],[456.2,145.8],[456.2,153.15],[462.9,153.15],[462.9,128.45],[456.2,128.45],[456.2,135.8]],lobby=box(469.3,473,131.8,149.8),posts=[];for(let i=0;i<6;i++)posts.push([459.55,131.3+i*3.8]);for(let i=0;i<5;i++)for(const z of [139,142.6])posts.push([441.8+i*3.25,z])
   const statues=(ink,draw)=>loose(ink,PLAIN,()=>{for(let i=0;i<7;i++)for(const [z,t] of [[136.6,180],[145,0]])if(draw(i,z))king(441+i*2.35,z,-39.9,t,2);for(let i=0;i<4;i++)for(const [z,x] of [[129.6,0],[152,0]])if(i<1&&draw(i,z))king(459.5,z,-39.9,z<140?180:0,2)})
-  during(KHAFRE_,()=>k.using({item:{name:v2,text:['The T-shaped hall. Sixteen pillars, each cut from one block of granite, stand on a floor of white alabaster.','Die T-förmige Halle. Sechzehn Pfeiler, jeder aus einem einzigen Granitblock, stehen auf einem Boden aus weißem Alabaster.']},ink:GRANITE,kind:CASING},()=>{
+  during(KHAFRE_,()=>k.using({part:'room',item:{name:v2,text:['The T-shaped hall. Sixteen pillars, each cut from one block of granite, stand on a floor of white alabaster.','Die T-förmige Halle. Sechzehn Pfeiler, jeder aus einem einzigen Granitblock, stehen auf einem Boden aus weißem Alabaster.']},ink:GRANITE,kind:CASING},()=>{
     k.solid(hall,-39.9,-31.4,{inside:true});k.solid(lobby,-39.9,-31.4,{inside:true});k.using({part:'core'},()=>{for(const [x,z] of posts)pillar(x,z,1.04,-39.95,-34.6);k.solid(box(458.9,460.2,128.5,153.1),-34.6,-33.4);for(const z of [139,142.6])k.solid(box(439.5,456.1,z-.6,z+.6),-34.6,-33.4)})
   }))
   during(TODAY,()=>{

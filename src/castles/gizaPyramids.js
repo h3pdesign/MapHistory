@@ -91,7 +91,7 @@ export function pyramids(k,ground,own){
   during(TODAY,()=>k.using({ink:'#cdb488',kind:PLAIN},()=>{for(const [y,w] of [[19.4,3.4],[21.7,3.4]])for(const s of [-1,1]){const x=KHUFU.x+E*I,z=KHUFU.z-94.5;k.beam([x,y+3,z],[x+s*w,y+.4,z],3.4,1.5)}}))
   during(TODAY,()=>k.using({ink:WHITE,kind:CASING},()=>{for(let i=0;i<14;i++){const x=KHUFU.x-14+i*2.2+(chance(i)-.5)*.3,z=KHUFU.z-KHUFU.half;if(i===3||i===9)continue;k.sweep([x,x+2.1].map(u=>[[u,0,z],[u,0,z+3.4],[u,1.48,z+3.4],[u,1.48,z+1.16]]))}}))
   // Below: open in every year.
-  const always=[-1e4,1e4],inside=(name,text,draw,span=[DONE,1e4])=>during(span,()=>story(k,name,text,draw)),LIME={ink:'#cbb78e',kind:ASHLAR},RED={ink:GRANITE,kind:CASING},ROCKY={ink:'#a98f66',kind:PLAIN}
+  const always=[-1e4,1e4],inside=(name,text,draw,span=[DONE,1e4])=>during(span,()=>k.using({item:{name,text},part:'room'},draw)),LIME={ink:'#cbb78e',kind:ASHLAR},RED={ink:GRANITE,kind:CASING},ROCKY={ink:'#a98f66',kind:PLAIN}
   const desc=['Descending passage','Absteigender Gang'],descText=['Barely more than a metre wide and high, it runs dead straight for 105 metres through masonry and rock. Measured by Petrie.','Kaum mehr als einen Meter breit und hoch, führt er 105 Meter schnurgerade durch Mauerwerk und Fels. Vermessen von Petrie.']
   k.using(LIME,()=>{
     inside(desc,descText,()=>shaft(k,gang(W,LOW),at(4010.3,E,668.2),at(306.2,E,-1181.1)),[-1e4,NOW])
