@@ -7,8 +7,11 @@ const licenceOf=licence=>licence==='Public domain'?t('public domain','gemeinfrei
 export const link=(name,href,...parts)=>Object.assign(make('a',name,...parts),{href})
 const outside=(href,...words)=>Object.assign(link('',href,...words,createElement(ExternalLink)),{target:'_blank',rel:'noopener'})
 export const isSmall=([w,h])=>w<=460&&h<=560
+/** The picture of an exhibit in its frame. Things cut out of their photograph have none. */
 export function frame(country,id,large){
-  const [w,h]=country.pictures[id],little=isSmall([w,h]),el=make('span','cmFrame'+(little?' cmPortrait':'')+(large?' large':''))
+  const [w,h,,,,cut]=country.pictures[id]
+  if(cut)return Object.assign(new Image(w,h),{className:'cmCut'+(large?' large':''),src:`./countries/${country.id}/${large?`large/${id}.avif`:id+'.webp'}`,alt:'',loading:large?'eager':'lazy',decoding:'async'})
+  const little=isSmall([w,h]),el=make('span','cmFrame'+(little?' cmPortrait':'')+(large?' large':''))
   el.append(Object.assign(new Image(w,h),{src:`./countries/${country.id}/${large&&!little?`large/${id}.avif`:id+'.webp'}`,alt:'',loading:large?'eager':'lazy',decoding:'async'}))
   el.style.setProperty('--ratio',(w/h).toFixed(3))
   return el
@@ -18,7 +21,8 @@ export function piecePage(country,own,{row,pieces,visit,home}){
   const {hall,id}=own,at=row.indexOf(id),[,,file,author,licence]=country.pictures[id]
   const step=(to,icon)=>to&&Object.assign(button('icon',()=>visit(to),createElement(icon)),{title:of(pieces.get(to).name),ariaLabel:of(pieces.get(to).name)})
   const picture=frame(country,id,true)
-  picture.firstChild.alt=of(own.name)
+  const image=picture.querySelector('img')||picture
+  image.alt=of(own.name)
   const links=(own.links||[]).map(([words,href])=>link('cmLink',href,of(words),createElement(ArrowRight)))
   if(own.event)links.unshift(link('cmLink','#history?event='+encodeURIComponent(own.event),createElement(MapIcon),t('On the map','Auf der Karte')))
   const el=make('article','cmPiece',make('div','cmShow',picture),make('div','cmTold',

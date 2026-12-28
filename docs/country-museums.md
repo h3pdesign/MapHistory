@@ -28,7 +28,7 @@ A **hall** has `id`, `wall` (colour), `title`, `dates`, `text`, and if you like:
 
 An **exhibit** has `id`, `year`, `name`, `text`, and if you like `unsure` (what is uncertain), `event` (`YEAR English title` of an event on the map), `links` and `source`. Texts are pairs, English first.
 
-**To add a picture**, write a line in `data/country-museum-ID.txt`, run `python3 scripts/country_museum.py ID FOLDER NAME`, add it to `works.js` and hang it in one hall. Only free pictures are taken; author and licence go into `pictures.json`.
+**To add a picture**, write a line in `data/country-museum-ID.txt`, run `python3 scripts/country_museum.py ID FOLDER NAME`, add it to `works.js` and hang it in one hall. Only free pictures are taken; author and licence go into `pictures.json`. Only paintings, prints and documents hang in frames (`[work]`). Things, buildings and people are shown without the background of their photograph: `[cut]`, or `[bust]` for people cut off below the chest. The script puts the photograph into `FOLDER/cut`, you free it there and run the script again. If the background can't be removed, take another picture or a model of the site.
 
 **To draw the maps**, run `node scripts/country-maps.mjs ID`. It photographs the map of History for each year that has no map yet. With years it draws those again.
 

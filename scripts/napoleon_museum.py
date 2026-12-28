@@ -7,14 +7,18 @@ Reads data/napoleon-museum.txt, asks Wikimedia Commons for the licence of each f
 (see portraits.py). Downloads stay in FOLDER, so a second run needs no network. Writes public/napoleon/museum/NAME.webp for
 the halls, public/napoleon/museum/large/NAME.avif of the paintings for their page, and src/napoleonMuseum/pictures.json:
 by name [width, height, file on Commons, author, licence]. With names only their pictures are made again.
+
+Things shown without their background stand below [cut], people whose picture ends below the chest below [bust] (their lower edge fades out).
+The first run writes each of these photographs to FOLDER/cut/NAME-photo.png. Free it, for example with the npm package @imgly/background-removal-node,
+look at it, and put it beside as NAME.png, transparent around the thing. The next run takes that; its entry ends with "cut".
 """
 import json,os,sys
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
+from PIL import Image,ImageChops
 from portraits import FREE,ROOT,commons,fetch,plain,scan
 
 OUT=os.path.join(ROOT,'public/napoleon/museum')
-WIDTH={'work':1920,'person':960}
+WIDTH={'work':1920,'person':960,'cut':1920,'bust':1920}
 
 def rows(text):
     kind=None
@@ -29,6 +33,16 @@ def fit(picture,wide,high):
     k=min(1,wide/picture.width,high/picture.height)
     return picture.resize((round(picture.width*k),round(picture.height*k)),Image.LANCZOS) if k<1 else picture
 
+def freed(path,bust):
+    picture=Image.open(path).convert('RGBA')
+    picture=picture.crop(picture.getchannel('A').point(lambda a:255*(a>24)).getbbox())
+    if bust:
+        alpha=picture.getchannel('A');deep=round(picture.height*.16)
+        fade=Image.new('L',picture.size,255)
+        fade.paste(Image.linear_gradient('L').rotate(180).resize((picture.width,deep)),(0,picture.height-deep))
+        picture.putalpha(ImageChops.multiply(alpha,fade))
+    return picture
+
 def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napoleonMuseum/pictures.json',large=(1680,1300,56),small=(900,640,78)):
     table=os.path.join(ROOT,table)
     done=json.load(open(table)) if os.path.exists(table) else {}
@@ -42,14 +56,20 @@ def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napole
         if not info:return name,None,'not found on Commons'
         meta=info['extmetadata'];licence=plain(meta.get('LicenseShortName',{}).get('value',''))
         if not FREE.match(licence):return name,None,'licence '+licence
-        path=fetch(os.path.join(folder,kind),info,True)
-        if not path:return name,None,'no download'
-        picture=scan(path,info)
-        if crop:picture=picture.crop([round(v*(picture.width,picture.height)[i%2]) for i,v in enumerate(crop)])
-        hung=fit(picture,*small[:2]) if kind=='work' else fit(picture,460,560)
+        cut=kind in ('cut','bust');ready=os.path.join(folder,'cut',name+'.png')
+        if cut and os.path.exists(ready):picture=freed(ready,kind=='bust')
+        else:
+            path=fetch(os.path.join(folder,kind),info,True)
+            if not path:return name,None,'no download'
+            picture=scan(path,info)
+            if crop:picture=picture.crop([round(v*(picture.width,picture.height)[i%2]) for i,v in enumerate(crop)])
+            if cut:
+                picture.save(ready[:-4]+'-photo.png')
+                return name,None,'free it from its background: '+ready[:-4]+'-photo.png'
+        hung=fit(picture,*small[:2]) if kind!='person' else fit(picture,460,560)
         hung.save(f'{out}/{name}.webp',quality=small[2],method=6)
-        if kind=='work':fit(picture,*large[:2]).save(f'{out}/large/{name}.avif',quality=large[2],speed=5)
-        return name,[*hung.size,info['title'],plain(meta.get('Artist',{}).get('value','')),licence],f'{picture.size}'
+        if kind!='person':fit(picture,*large[:2]).save(f'{out}/large/{name}.avif',quality=large[2],speed=5)
+        return name,[*hung.size,info['title'],plain(meta.get('Artist',{}).get('value','')),licence,*['cut']*cut],f'{picture.size}'
     with ThreadPoolExecutor(3) as pool:
         for name,entry,note in pool.map(one,[r for r in all_rows if r[0] in WIDTH and (not chosen or r[1] in chosen)]):
             if entry:done[name]=entry

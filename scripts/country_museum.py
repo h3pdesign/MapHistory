@@ -4,6 +4,7 @@
 python3 scripts/country_museum.py COUNTRY FOLDER [NAME ...]     needs Pillow with AVIF
 
 Reads data/country-museum-COUNTRY.txt and works as scripts/napoleon_museum.py does: only free pictures from Wikimedia Commons, kept in FOLDER.
+Only paintings, prints and documents keep their background ([work]). Everything else is freed from it: [cut] and [bust], see there.
 Writes public/countries/COUNTRY and src/countries/COUNTRY/pictures.json.
 """
 import os,sys
