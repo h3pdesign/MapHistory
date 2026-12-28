@@ -22,17 +22,19 @@ struct MapScreen: View {
         MapPage(session: session)
             // The page moves a text field above the keyboard itself.
             .ignoresSafeArea(.keyboard)
-            .background(.white)
+            .background(Color(uiColor: .surface))
             .overlay {
                 if !session.isReady {
-                    Color.white.ignoresSafeArea()
+                    Color(uiColor: .page).ignoresSafeArea()
                         .overlay { Image("Mark").resizable().scaledToFit().frame(width: 96, height: 96).accessibilityLabel("Orbiseum") }
                         .transition(.opacity)
                 }
             }
             .animation(.easeOut(duration: 0.25), value: session.isReady)
-            // The pages have one light look.
+            #if os(visionOS)
+            // visionOS always reports a dark style, so the pages would never be light there.
             .preferredColorScheme(.light)
+            #endif
             .persistentSystemOverlays(session.isImmersive ? .hidden : .automatic)
             #if os(iOS)
             .statusBarHidden(session.isImmersive)
@@ -52,6 +54,21 @@ struct MapScreen: View {
     }
 }
 
+extension UIColor {
+    /// The ground of the pages, and of their bars at the top and bottom, as --page and --surface of the standard look in looks.css.
+    static let page = shade(light: 0xf9f0ea, dark: 0x1c1411)
+    static let surface = shade(light: 0xfffaf7, dark: 0x2a1f1a)
+    /// Text on a ground of the accent colour.
+    static let onAccent = shade(light: 0xffffff, dark: 0x1c1411)
+
+    private static func shade(light: Int, dark: Int) -> UIColor {
+        UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat(hex >> 16) / 255, green: CGFloat(hex >> 8 & 0xff) / 255, blue: CGFloat(hex & 0xff) / 255, alpha: 1)
+        }
+    }
+}
+
 struct MapPage: UIViewRepresentable {
     let session: MapSession
 
@@ -68,6 +85,10 @@ struct MapPage: UIViewRepresentable {
         view.allowsLinkPreview = false
         view.scrollView.bounces = false
         view.scrollView.contentInsetAdjustmentBehavior = .never
+        // Behind the page lies its own ground instead of white.
+        view.backgroundColor = .page
+        view.scrollView.backgroundColor = .page
+        view.underPageBackgroundColor = .page
         #if DEBUG
         view.isInspectable = true
         #endif
