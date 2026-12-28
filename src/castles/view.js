@@ -139,6 +139,12 @@ else if(kind==18.){
   ink*=.7+.3*big+.3*bed+.26*(stone-.5)+.3*(fine-.5)*near_;ink*=1.-.4*cleft;ink=mix(ink,ink*vec3(1.08,1.,.88),smoothstep(.52,.7,mid)*.5);
   bend+=(vec3(bed,stone,grain(vAt*1.7+9.,face))-.5)*.8+(vec3(fine,grain(vAt*6.+3.,face),grain(vAt*5.+17.,face))-.5)*.5*near_;
 }
+else if(kind==19.){
+  // Reed: stalks down the slope, layer above layer, weathered grey and with moss.
+  float near_=1.-smoothstep(.03,.14,wide),stalk=soft(vec2(vWall.x*34.,vWall.y*2.3)),tuft=cloud(vec2(vWall.x*5.,vWall.y*1.1)),layer=fract(vWall.y/.46+(tuft-.5)*.5);
+  ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.26*(1.-smoothstep(.1,.4,wide));
+  ink=mix(ink,ink*vec3(.82,.98,.6),smoothstep(.5,.72,mid)*.5);bend+=along*(stalk-.5)*.5*near_;bend.y-=(1.-smoothstep(0.,.3,layer))*.25*near_;
+}
 else if(kind==17.){
   // The front of a town house: u counts its bays, v its floors.
   vec2 c=fract(vWall),cell=floor(vWall);float a=max(wide,.012),low=step(vWall.y,1.),tone=hash(cell+vInk.xy*40.);
