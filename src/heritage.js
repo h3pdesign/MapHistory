@@ -202,7 +202,7 @@ export function createHeritage(){
 
   // Texts -------------------------------------------------------------------
   const typeName=({item:[,type]})=>typeNames[type]?.[language==='de'?1:0]||type||t('Unspecified','Ohne Angabe')
-  const spanText=({item:[,,a,b]})=>a==null&&b==null?t('undated','undatiert'):a!=null&&a<=-250000?t('before ','vor ')+year(b):a===b?year(a):year(a)+' – '+year(b)
+  const spanText=({item:[,,a,b]})=>a==null&&b==null?t('undated','undatiert'):a!=null&&a<=-250000?(b===1066?t('prehistoric, no closer date','vorgeschichtlich, nicht näher datiert'):t('before ','vor ')+year(b)):a===b?year(a):year(a)+' – '+year(b)
   const leading=i=>{
     const list=data.finds[data.set[i]]
     return list.find(f=>matches([f],pickOf.kind,pickOf.era))||list[0]
