@@ -286,7 +286,7 @@ export function createCastles(leave){
         // The whole region waits for its palaces. A single palace shows at once, and the others follow.
         const others=castle.region&&withRegion(mine,buffer)
         if(others&&!castle.survey){
-          wait.textContent=castle.id==='berlin'?t('The city is being built…','Die Stadt wird gebaut…'):t('The palaces and the park are being built…','Die Schlösser und der Park werden gebaut…')
+          wait.textContent=castle.id==='berlin'||castle.town?t('The city is being built…','Die Stadt wird gebaut…'):t('The palaces and the park are being built…','Die Schlösser und der Park werden gebaut…')
           await others;if(mine!==asked||!stage)return
         }
         wait.hidden=true;view.style.backgroundImage=''

@@ -8,6 +8,7 @@ shaizar 36.5665 35.268
 valkhof 5.8703 51.848 nijmegen
 montoire 0.8572 47.75
 potsdam 13.0321 52.4013 potsdam
+potsdamtown 13.05634 52.39932 potsdam
 orangerieschloss 13.0298 52.4053 potsdam
 eiffeltower 2.2945 48.85826 paris
 marmorpalais 13.0699 52.4123 potsdam

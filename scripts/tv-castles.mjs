@@ -42,7 +42,7 @@ export async function packCastles(out){
         if(at===undefined&&cut===undefined)throw Error(`No place for ${id} in ${c.id}`)
         return {id,name,text,sight:at,cut}
       }),
-      story:castle.story||[],about:castle.about,measured:!!castle.survey,sources:castle.sources.map(s=>s[0]),
+      story:castle.story||[],about:castle.about,measured:!!(castle.survey||castle.unit),sources:castle.sources.map(s=>s[0]),
       reach:castle.reach||150,farthest:castle.farthest||1500,bright:castle.bright||.98,haze:castle.haze||.000115,air:castle.air||['#8fb4d6','#dfe3dd'],sun:castle.sun||[232,38],shade:castle.shade||undefined,field:castle.field||undefined,
       soil:{...soil,...castle.soil},fields:castle.fields??1,side:SIDE,sea:castle.sea&&{y:castle.sea.y,ink:castle.sea.ink||'#3f6470'},cutStone:castle.cutStone||undefined,cutEarth:castle.cutEarth||undefined})
     await copyFile(new URL(`public/castles/${c.id}.dem`,root),`${out}/castles/${c.id}.hull`)
