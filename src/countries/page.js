@@ -31,7 +31,7 @@ export function piecePage(country,own,{row,pieces,visit,home}){
     own.unsure&&make('p','cmUnsure',make('strong','',t('What is uncertain: ','Was unsicher ist: ')),of(own.unsure)),
     links.length>0&&make('div','cmLinks',links),
     make('p','cmSource',own.source&&[t('Sources: ','Quellen: '),...own.source.flatMap(([name,href],i)=>[i?', ':'',outside(href,name)]),make('br')],
-      t('Picture: ','Bild: '),author?author+', ':'',licenceOf(licence),', ',outside('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_')),'Wikimedia Commons'))))
+      t('Picture: ','Bild: '),file?[author?author+', ':'',licenceOf(licence),', ',outside('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_')),'Wikimedia Commons')]:t('model of this site','Modell dieser Seite'))))
   el.style.setProperty('--wall',hall.wall)
   return el
 }

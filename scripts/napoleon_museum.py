@@ -11,6 +11,7 @@ by name [width, height, file on Commons, author, licence]. With names only their
 Things shown without their background stand below [cut], people whose picture ends below the chest below [bust] (their lower edge fades out).
 The first run writes each of these photographs to FOLDER/cut/NAME-photo.png. Free it, for example with the npm package @imgly/background-removal-node,
 look at it, and put it beside as NAME.png, transparent around the thing. The next run takes that; its entry ends with "cut".
+Below [model] stands NAME | id of a model of this site, its transparent picture lies in FOLDER/cut as well.
 """
 import json,os,sys
 from concurrent.futures import ThreadPoolExecutor
@@ -51,8 +52,17 @@ def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napole
     for kind,width in WIDTH.items():
         cache=os.path.join(folder,kind);os.makedirs(cache,exist_ok=True)
         infos.update({(kind,k):v for k,v in commons(cache,[r[2] for r in all_rows if r[0]==kind],width).items()})
+    def save(name,kind,picture):
+        hung=fit(picture,*small[:2]) if kind!='person' else fit(picture,460,560)
+        hung.save(f'{out}/{name}.webp',quality=small[2],method=6)
+        if kind!='person':fit(picture,*large[:2]).save(f'{out}/large/{name}.avif',quality=large[2],speed=5)
+        return hung.size
     def one(row):
-        kind,name,file,crop=row;info=infos.get((kind,file))
+        kind,name,file,crop=row
+        if kind=='model':
+            picture=freed(os.path.join(folder,'cut',name+'.png'),False)
+            return name,[*save(name,kind,picture),None,'','','cut'],f'{picture.size}'
+        info=infos.get((kind,file))
         if not info:return name,None,'not found on Commons'
         meta=info['extmetadata'];licence=plain(meta.get('LicenseShortName',{}).get('value',''))
         if not FREE.match(licence):return name,None,'licence '+licence
@@ -66,12 +76,9 @@ def main(folder,chosen,text='data/napoleon-museum.txt',out=OUT,table='src/napole
             if cut:
                 picture.save(ready[:-4]+'-photo.png')
                 return name,None,'free it from its background: '+ready[:-4]+'-photo.png'
-        hung=fit(picture,*small[:2]) if kind!='person' else fit(picture,460,560)
-        hung.save(f'{out}/{name}.webp',quality=small[2],method=6)
-        if kind!='person':fit(picture,*large[:2]).save(f'{out}/large/{name}.avif',quality=large[2],speed=5)
-        return name,[*hung.size,info['title'],plain(meta.get('Artist',{}).get('value','')),licence,*['cut']*cut],f'{picture.size}'
+        return name,[*save(name,kind,picture),info['title'],plain(meta.get('Artist',{}).get('value','')),licence,*['cut']*cut],f'{picture.size}'
     with ThreadPoolExecutor(3) as pool:
-        for name,entry,note in pool.map(one,[r for r in all_rows if r[0] in WIDTH and (not chosen or r[1] in chosen)]):
+        for name,entry,note in pool.map(one,[r for r in all_rows if (r[0]=='model' or r[0] in WIDTH) and (not chosen or r[1] in chosen)]):
             if entry:done[name]=entry
             print(name,note,entry[2:] if entry else '!!!')
     names={r[1] for r in all_rows}
