@@ -36,9 +36,9 @@ struct ColourLook: Sendable, Identifiable {
         func colour(_ name:String)->Color {Color(hex:w.colours[name] ?? "#000000")}
         return ColourLook(id:w.id,name:w.name,ink:colour("text"),quiet:colour("muted"),accent:colour("accent"),accentDeep:colour("accent-deep"),tint:colour("tint"),surface:colour("surface"),hairline:colour("line"),edge:colour("edge"),night:colour("night"))
     }
-    private static let green=ColourLook(id:"orbiseum",name:["Orbiseum green","Orbiseum-Grün"],ink:Color(hex:"#18231f"),quiet:Color(hex:"#5a6864"),accent:Color(hex:"#116654"),accentDeep:Color(hex:"#0b4d40"),tint:Color(hex:"#e9f2ee"),surface:.white,hairline:Color(hex:"#e3e7e5"),edge:Color(hex:"#ccd5d0"),night:Color(hex:"#133e44"))
+    private static let terracotta=ColourLook(id:"terracotta",name:["Terracotta","Terrakotta"],ink:Color(hex:"#2c1c16"),quiet:Color(hex:"#6f574d"),accent:Color(hex:"#a03a1c"),accentDeep:Color(hex:"#7f2a11"),tint:Color(hex:"#fbe6dc"),surface:Color(hex:"#fffaf7"),hairline:Color(hex:"#eddfd6"),edge:Color(hex:"#dbc7bb"),night:Color(hex:"#381a10"))
     static let key="look"
-    private static func of(_ id:String?)->ColourLook {all.first { $0.id==id } ?? all.first ?? green}
+    private static func of(_ id:String?)->ColourLook {all.first { $0.id==id } ?? all.first ?? terracotta}
     /// Only the main thread draws and changes it.
     nonisolated(unsafe) private(set) static var now=of(UserDefaults.standard.string(forKey:key))
     @MainActor static func choose(_ id:String) {

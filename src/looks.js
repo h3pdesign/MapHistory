@@ -3,25 +3,20 @@ import {language,onLanguage} from './i18n.js'
 import {ink,onScheme} from './scheme.js'
 
 export const looks=[
+  ['terracotta',['Terracotta','Terrakotta']],
   ['orbiseum',['Orbiseum green','Orbiseum-Grün']],
   ['parchment',['Parchment','Pergament']],
   ['aegean',['Aegean blue','Ägäisblau']],
   ['porphyry',['Porphyry','Porphyr']],
-  ['terracotta',['Terracotta','Terrakotta']],
   ['graphite',['Graphite','Graphit']]
 ]
 const key='maphistory.look',t=(en,de)=>language==='de'?de:en
-const current=()=>document.documentElement.dataset.look||looks[0][0]
+const current=()=>document.documentElement.dataset.look
 
-// The first look is the site without the attribute. index.html sets it before the first paint.
+// The first look is the default. index.html sets the look before the first paint and names the default too.
 function setLook(id){
-  const {dataset}=document.documentElement
-  if(id===looks[0][0]||!looks.some(([look])=>look===id))delete dataset.look
-  else dataset.look=id
-  try{
-    if(dataset.look)localStorage.setItem(key,id)
-    else localStorage.removeItem(key)
-  }catch{}
+  document.documentElement.dataset.look=id
+  try{localStorage.setItem(key,id)}catch{}
   dispatchEvent(new Event('look'))
 }
 
@@ -62,8 +57,8 @@ export function lookCards(section){
 
 // The bar of the browser takes the colour of the header.
 if(typeof document!=='undefined'){
-  if(document.documentElement.dataset.look&&!looks.some(([id])=>id===current()))setLook()
+  if(!looks.some(([id])=>id===current()))document.documentElement.dataset.look=looks[0][0]
   const bar=()=>{for(const meta of document.querySelectorAll('meta[name=theme-color]'))meta.content=ink('--surface')}
   onScheme(bar)
-  if(document.documentElement.dataset.look)bar()
+  bar()
 }

@@ -37,4 +37,5 @@ test('the page sets the saved look before it is painted',async()=>{
   const page=await readFile(new URL('../index.html',import.meta.url),'utf8')
   const key=(await readFile(new URL('./looks.js',import.meta.url),'utf8')).match(/key='([^']+)'/)[1]
   assert(page.includes(`localStorage.getItem('${key}')`))
+  assert(page.includes(`dataset.look='${looks[0][0]}'`),'index.html names another default than looks.js')
 })

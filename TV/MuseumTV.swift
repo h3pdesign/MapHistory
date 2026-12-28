@@ -566,7 +566,7 @@ private struct MonasteryPlans: View {
         for (i,one) in model.rooms.enumerated() {
             let path=Path(CGPath.svg(one.path))
             ctx.fill(path,with:.color(Color(hex:Self.fills[one.kind] ?? "#a88a62")),style:FillStyle(eoFill:true))
-            ctx.stroke(path,with:.color(i==picked ? Color(hex:"#116654"):.black.opacity(0.35)),lineWidth:i==picked ? 3:0.7)
+            ctx.stroke(path,with:.color(i==picked ? .accent:.black.opacity(0.35)),lineWidth:i==picked ? 3:0.7)
         }
         for (n,i) in numbered.enumerated() {
             guard let place=model.rooms[i].at,place.count>1 else {continue}

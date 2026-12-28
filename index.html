@@ -6,7 +6,7 @@
   <!-- Safari on iPhone and iPad enlarges the page at a tap on a field with small text, and leaves it so. This stops it there; two fingers still enlarge. -->
   <script>if('standalone' in navigator)document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
   <!-- The chosen look (src/looks.js) stands before the first paint. -->
-  <script>try{const look=localStorage.getItem('maphistory.look');if(look)document.documentElement.dataset.look=look}catch{}</script>
+  <script>document.documentElement.dataset.look='terracotta';try{const look=localStorage.getItem('maphistory.look');if(look)document.documentElement.dataset.look=look}catch{}</script>
   <title>Orbiseum · World history in maps and museums</title>
   <meta name="description" content="Follow events, expeditions and battles across globes, historical maps and real terrain. In English and German, free and without ads.">
   <meta property="og:type" content="website">
@@ -24,8 +24,8 @@
   <link rel="manifest" href="/site.webmanifest">
   <meta name="apple-mobile-web-app-title" content="Orbiseum">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#1c2624" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#fffaf7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2a1f1a" media="(prefers-color-scheme: dark)">
 </head>
 <body>
 <header>

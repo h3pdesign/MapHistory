@@ -6,7 +6,7 @@ import SwiftUI
 @main
 struct MapHistoryWatchApp: App {
     var body: some Scene {
-        WindowGroup { HomeView().tint(Color(red: 0.42, green: 0.79, blue: 0.68)) }
+        WindowGroup { HomeView().tint(Color(red: 0.949, green: 0.635, blue: 0.518)) }
     }
 }
 
