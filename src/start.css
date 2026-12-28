@@ -1,6 +1,15 @@
 #start{inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--page)}
 #start[open]{display:flex;flex-direction:column}
 #start>header{flex:none;height:var(--head)}
+/* The signature belongs to the name, so the line that ends the name stands after it. */
+#start .brand:has(+.by){padding-right:0;border-right:0}
+/* This header has few buttons, so the name stays where other views show the sign alone. */
+@media(min-width:390px){#start .brand{font-size:21px;gap:10px}}
+#start .by{display:flex;align-items:center;gap:6px;flex:none;height:30px;margin-left:-5px;padding-right:12px;border-right:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;text-decoration:none}
+#start .by img{width:24px;height:24px;border-radius:50%}
+#start a.by:hover{color:var(--accent)}
+#start a.by:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+@media(max-width:900px){#start .by{padding-right:0;border-right:0}}
 #start .page{flex:1;min-height:0;overflow:auto}
 #start .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
 .hero{color:#fff;background:linear-gradient(90deg,var(--hero) 0,color-mix(in srgb,var(--hero) 96.1%,transparent) 34%,color-mix(in srgb,var(--hero) 65.9%,transparent) 62%,color-mix(in srgb,var(--hero) 25.1%,transparent)),url(/start/header.webp) 60% 45%/cover var(--hero)}
@@ -363,6 +372,10 @@
 .support li:first-child a{background:var(--fill);border-color:var(--fill);color:#fff}
 .support li:first-child a:hover{background:var(--accent-deep)}
 .support li:first-child svg{color:inherit}
+#start .author>img{flex:none;width:88px;height:88px;border-radius:50%}
+#start .author>div{flex:1}
+.author li:first-child a:not(:hover){background:none;border-color:var(--line);color:var(--text)}
+.author li:first-child a:hover{background:none;border-color:var(--accent);color:var(--accent)}
 #start footer{display:flex;flex-wrap:wrap;gap:8px 24px;padding:18px 0 34px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
 #start footer p{flex:1 0 100%;margin:0;line-height:1.5}
 #start footer strong{color:var(--text);font-weight:600}
