@@ -9,9 +9,10 @@ import {CLOSE,NEAR as FINEST} from './survey.js'
 /** Castles with the real Alps around them, public/castles/alps/<id>.dem and .webp. from: where the mountains take over from the castle's own land, in
     metres; own: the castle draws its woods and its valley itself. */
 export const alpine={
-  neuschwanstein:{},hohenschwangau:{},linderhof:{},herrenchiemsee:{},
+  neuschwanstein:{},hohenschwangau:{},fuessen:{},linderhof:{},herrenchiemsee:{},
   vaduz:{own:true},werdenberg:{own:true},gutenberg:{own:true},
-  chillon:{},hochosterwitz:{},hohensalzburg:{},predjama:{},bellinzona:{},tyrol:{},fenis:{},sirmione:{}
+  chillon:{},hochosterwitz:{},hohensalzburg:{},predjama:{},bellinzona:{},tyrol:{},fenis:{},sirmione:{},
+  himmelbjerget:{}
 }
 /** Castles in sight of each other, less than 1.1 km apart from north to south and from east to west, each with the first year in which it stood as it is drawn. */
 export const inSight=[[['neuschwanstein',1869],['hohenschwangau',1837]]]

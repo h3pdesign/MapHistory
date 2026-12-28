@@ -242,12 +242,6 @@ const drawn={
     for(const i of [-1,1])for(const j of [-1,1])block(i*(l/2-8),j*(w/2-8),8.4,8.4,h);for(const j of [-1,1])block(0,j*(w/2-7),10,8,h+3)
     const c=move(f,0,w/2+1.6);for(const a of [-6,-2,2,6])column(m,...at(c,a,0),.6,y,y+13,'sandstone',8)
   },
-  // The palace in the Great Garden: wings like an H, a hall in the middle, a steep roof with a bend.
-  garden:(m,parts,h,y,o)=>{
-    const f=facing(o,parts),ink=stone(o),wing=(g,a,b)=>{box(m,g,-a,a,-b,b,y-skirt,y+14.4,ink,null,LATTICE,4.2,7.2,y);cornice(m,g,-a,a,-b,b,y+13.6,.5,.8,ink);hip(m,g,-a-.3,a+.3,-b-.3,b+.3,y+14.4,h-14.4,'copper',SHINGLES)}
-    wing(f,22.4,7.5);const g=side(f);for(const e of [-1,1])wing(move(g,0,e*18),17.6,5.6)
-    for(const c of [f,back(f)]){const d=move(c,0,7.5);box(m,d,-6,6,-1,2.6,y-skirt,y+15.6,ink,ink,LATTICE,4,7.4,y);for(const a of [-5.4,-2,2,5.4]){column(m,...at(d,a,3.4),.45,y+7.4,y+14,ink,8);statue(m,...at(d,a,2.2),y+15.6,2.2,ink,{fine:false})}for(let i=0;i<5;i++)box(m,d,-8,8,2.6,8-i*1.1,y-2,y+i*.6+.6,ink)}
-  },
   // Ramparts of earth behind a wall of stone, with grass on their back. The long gallery of the Zwinger stands in their line.
   bulwark:(m,parts,h,y,o)=>{const f=facing(o,parts);for(const part of parts){const p=opened(simple(part,1.2),f,-68,64,30,130);extrude(m,p,y-skirt,y+h*.8,'sandstone',null,ASHLAR,3,1.5,y);extrude(m,p,y+h*.8,y+h,'earth','earth');rim(m,p.ring,.4,y+h*.72,y+h*.8,'sandstone')}},
   terrace:(m,parts,h,y,o)=>terrace(m,parts,h,y,o,stone(o)),

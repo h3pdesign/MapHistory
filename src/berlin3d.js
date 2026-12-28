@@ -13,7 +13,7 @@ const tile={roof:'tile'},copper={roof:'copper'},plaster={tint:'plaster'}
 const gothic=(turn,ridge,towers,more)=>({turn,ridge,towers,tint:'brickwork',...more}),round=(turn,ridge,towers,more)=>({turn,ridge,towers,round:true,tint:'plaster',...more})
 const depot=(turn,halls,fronts)=>({turn,halls,fronts})
 export const berlin3d={
-  id:'berlin',name:['Old Berlin','Das alte Berlin'],span:[1690,1940],usual:1908,shapes:berlinShapes,town:true,timed:true,fields:true,labels:'light',
+  id:'berlin',name:['Berlin','Berlin'],span:[1690,1940],usual:1908,shapes:berlinShapes,town:true,timed:true,fields:true,labels:'light',
   ground:{file:'plans/berlin.dem',west:13.363,south:52.4965,east:13.441,north:52.5365,nx:372,ny:314,far:{cells:72,reach:110}},
   river:32.2,water:'',waterName:['Spree','Spree'],waterAt:[13.4170,52.5122],beyond:'plans/berlin-river',heart:[13.4025,52.5180],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   crossings:{'Palace Bridge (Schloßbrücke)':palaceBridge},bridges:'[Bb]rücke|^Long Bridge|Bridge',

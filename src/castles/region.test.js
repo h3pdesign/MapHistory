@@ -23,7 +23,7 @@ test('the picture of a region asks for the castles that the worker sets into it'
   for(const words of ['float d=length(vAt.xz);','vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);'])assert.ok(land.includes(words),words)
 })
 
-for(const [name,...ids] of [['potsdam','potsdam','cecilienhof'],['bergpark','bergpark','herkules']])test(`from every castle of ${name} the others stand at their places, on land without steps`,()=>{
+for(const [name,...ids] of [['potsdam','potsdam','cecilienhof'],['bergpark','bergpark','herkules'],['coburghofgarten','coburghofgarten','coburg'],['werra','hanstein','ludwigstein']])test(`from every castle of ${name} the others stand at their places, on land without steps`,()=>{
   for(const id of ids){
     const here=members[name].find(c=>c.id===id),laid=layOut(name,id,buffers(name),{small:true}),far=natural(dem(id),here.zero),ground=landOf(laid,far)
     assert.deepEqual(laid.models.map(m=>m.id).sort(),inRegion[name].filter(n=>n!==id).sort())
@@ -56,4 +56,11 @@ test('the park of Charlottenburg lies around its own palace, which keeps its lan
   // The buildings stand on the measured land, and the bridge over water.
   for(const [x,z,y] of [[-22.7,-645,-.4],[-262,-262,-.6],[-60,-536,-1.9]])assert.ok(Math.abs(ground(x,z)-y)<.5,`${x} ${z}: ${ground(x,z)}`)
   for(const [x,z,r] of palace.lawns)assert.ok(!laid.trees.some(t=>t.kind==='crown'&&Math.hypot(t.x-x,t.z-z)<r-1),`a tree on the lawn at ${x} ${z}`)
+})
+
+test('the palace of the Great Garden stands alone in its park, on land that meets the wide one',()=>{
+  const [castle]=members.grossergarten,laid=layOut(castle.id,castle.id,buffers(castle.id),{small:true}),ground=landOf(laid,natural(dem(castle.id),castle.zero))
+  assert.equal(laid.models.length,0);assert.deepEqual(laid.patches.map(p=>p.id),[castle.id]);assert.ok(Math.abs(ground(0,0))<.6)
+  for(let a=-REACH;a<=REACH;a+=8.2)for(const [x,z,dx,dz] of [[a,REACH,0,1],[a,-REACH,0,-1],[REACH,a,1,0],[-REACH,a,-1,0]])assert.ok(Math.abs(ground(x-dx*.1,z-dz*.1)-ground(x+dx*.1,z+dz*.1))<.5)
+  assert.ok(laid.trees.length>5000&&laid.trees.every(t=>Number.isFinite(t.y)&&castle.lawns.every(([x,z,r])=>Math.hypot(t.x-x,t.z-z)>=r)))
 })
