@@ -23,6 +23,8 @@ struct StandParts: @unchecked Sendable {
         /// Propellers with their axles, at the end of the index. Those of a car or a train on the ground stand still until its engine runs.
         let props:[Prop]?
         let parked:Bool?
+        /// An airship whose frame, gas cells and rooms can be shown.
+        let opens:Bool?
         struct Prop:Decodable {let at,way:[Double];let from,count:Int}
         /// Of a car or a train: what stands still, the panes, and the wheels and rods with their places on the way of one round.
         let fixed:[Part]?
@@ -82,6 +84,10 @@ struct StandParts: @unchecked Sendable {
     @ObservationIgnored private var loaded=0.0
     private(set) var parts:StandParts?
     private(set) var frame=0
+    /// The covering of an airship is seen through.
+    private(set) var inside=false
+    private(set) var opening=false
+    @ObservationIgnored private var named:(title:String,sub:String,year:Int?)?
     @ObservationIgnored private(set) var light=SeaLight()
     @ObservationIgnored private(set) var shadowView=matrix_identity_float4x4
     @ObservationIgnored var stage=CGSize(width:900,height:700)
@@ -175,6 +181,15 @@ struct StandParts: @unchecked Sendable {
         light.cloud=0.18;light.haze=0;light.swell=0.28;light.exposure=0.92
         light.wind=SIMD2(Float(-sin(wind)),Float(cos(wind)))
     }
+    /// Shows what lies below the covering of an airship, or closes her again. The model stays in its place until the other one is made.
+    func look() async {
+        guard !opening,parts?.facts?.opens==true,let named else {return}
+        opening=true
+        inside.toggle()
+        await build(title:named.title,sub:named.sub,year:named.year)
+        inside=parts?.facts?.glass != nil
+        opening=false
+    }
     /// Has the stand made, with the name of the ship on its plate.
     func build(title:String,sub:String,year:Int?=nil) async {
         var order:[String:Any]=["title":title,"sub":sub]
@@ -185,8 +200,11 @@ struct StandParts: @unchecked Sendable {
         else if let form=spec.form {order["size"]=spec.size;order["form"]=form}
         else if let name=spec.name {order["name"]=name}
         else {order["length"]=spec.length;order["beam"]=spec.beam;order["wide"]=spec.wide;order["box"]=spec.box}
+        if inside {order["inside"]=true}
+        named=(title,sub,year)
         guard let data=try? JSONSerialization.data(withJSONObject:order),let text=String(data:data,encoding:.utf8),
               let made=await DrawnMap.shared.stand(text),let f=made.facts,!Task.isCancelled else {return}
+        if parts != nil {added=made}
         set(up:made,f,year)
     }
     private func set(up made:StandParts,_ f:StandParts.Facts,_ year:Int?=nil) {
@@ -300,5 +318,18 @@ struct StandParts: @unchecked Sendable {
         for x in [f.from-edge,f.to+edge] {for z in [f.wide/2+edge,-f.wide/2-edge] {corners.append(SIMD3(x,low,z))}}
         for x in [-l*0.25,l*0.22] {for z in [rig,-rig] {corners.append(SIMD3(x,top*0.55,min(1.6*f.wide,z)))}}
         return far(corners)
+    }
+}
+
+/// The button that shows the frame, the gas cells and the rooms of an airship.
+struct LookInside:View {
+    let stand:ShipStand?
+    let tr:Lang
+    var body:some View {
+        if let stand,stand.parts?.facts?.opens==true {
+            Button {Task {await stand.look()}} label: {
+                Label(stand.inside ? tr("Close the covering","Hülle schließen"):tr("Look inside","Blick ins Innere"),systemImage:stand.inside ? "cube.fill":"cube.transparent").opacity(stand.opening ? 0.45:1)
+            }.buttonStyle(.tv).accessibilityValue(stand.inside && !stand.opening ? "1":"0").accessibilityIdentifier("lookInside")
+        }
     }
 }
