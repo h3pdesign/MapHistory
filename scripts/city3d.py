@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel munich flensburg
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel munich flensburg frankfurt
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js, src/munich3d.js and src/flensburg3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js, src/munich3d.js, src/flensburg3d.js and src/frankfurt3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -36,6 +36,9 @@ can lie level (munich-wide_water.parquet, the box 11.40,48.02,11.76,48.26).
 
 Flensburg lies between two hills at the head of its fjord. Its ground is Copernicus GLO-30 without the houses, as in Lisbon, and
 flensburg-wide_water.parquet (the box 8.90,54.40,10.00,55.15) the fjord. The view lowers the ground where the harbour once reached further.
+
+Frankfurt lies on a low rise in a bend of the Main. Its ground is made as that of Kassel (frankfurt-wide_water.parquet: the box
+8.45,49.98,8.92,50.24).
 """
 import json
 import math
@@ -588,5 +591,10 @@ def flensburg():
         print(name, round(float(heights[round((F_NORTH - y) / (F_NORTH - F_SOUTH) * (F_NY - 1)), round((x - F_WEST) / (F_EAST - F_WEST) * (F_NX - 1))]), 1))
 
 
+def frankfurt():
+    surveyed('frankfurt', (8.656, 50.0985, 8.708, 50.1285), (394, 355), (24, 130), 91.0, 'he', (50, 8),
+            [('Römerberg', 8.6820, 50.1104), ('Cathedral', 8.6853, 50.1107), ('Zeil', 8.6830, 50.1144), ('Station', 8.6650, 50.1070), ('Deutschordenshaus', 8.6885, 50.1064)])
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'munich': munich, 'flensburg': flensburg}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'munich': munich, 'flensburg': flensburg, 'frankfurt': frankfurt}[city]()

@@ -18,6 +18,7 @@ import {flensburgHouse,flensburgKind} from './flensburgHouses.js'
 import {kassel3d} from './kassel3d.js'
 import {munich3d} from './munich3d.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
+import {frankfurt3d} from './frankfurt3d.js'
 import {unpackPark} from './kasselPark.js'
 import {unpackTown} from './cityTown.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
@@ -213,6 +214,12 @@ test('Flensburg in 3D has its monuments, houses and ground, and grows from the o
   const h={x:10,z:-20,ux:.8,uz:.6,l:14,w:10,h:11,tint:.37,shape:.7,sure:1},size=(near,more)=>{const mesh=new Mesh();flensburgHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
   assert.deepEqual([[1650,14,10,9],[1800,14,10,9],[1800,24,8,9],[1890,18,12,15],[1905,14,11,9],[1700,9,6,4]].map(([first,l,w,h])=>flensburgKind({first,l,w,h})),['gabled','merchant','store','tenement','villa','low'])
   for(const first of [1650,1800,1890]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=20&&far<phone&&phone<=all&&all<500,[far,phone,all].join())}
+})
+test('Frankfurt in 3D has its monuments, houses and ground, and grows beyond its ramparts',async()=>{
+  const {houses,trees,at}=await timedCity(frankfurt3d,[1755,1844,1890,1930]),plan=JSON.parse(await open('plans/frankfurt.json')).items
+  for(const key of frankfurt3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  assert.ok(at(1750)>4000&&at(1844)>at(1750)&&at(1890)>at(1844)&&at(1930)>20000&&trees.length>10000,[1750,1844,1890,1930].map(at).join())
+  assert.ok(houses.filter(h=>h.sure===0).length>10000&&houses.filter(h=>h.sure===2).length>6000)
 })
 test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
   const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])
