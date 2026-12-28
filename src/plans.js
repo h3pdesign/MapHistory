@@ -38,7 +38,7 @@ const families=[[/^hanse/,['Hanseatic towns','Hansestädte']],[/^(loire|castles)
 const kinds=/^(hanse|loire|castles|monasteries|cathedrals)/
 export const cities=[
   {id:'rome',relief:[-753,640],region:'italy',name:['Rome','Rom'],view:[12.488,41.892,2300],box:[12.44,41.86,12.55,41.93],span:[-753,2026],usual:320},
-  {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1303],usual:200},
+  {id:'alexandria',region:'egypt',name:['Alexandria','Alexandria'],view:[29.899,31.197,1900],box:[29.84,31.14,29.97,31.23],span:[-331,1477],usual:200},
   {id:'constantinople',region:'east',name:['Istanbul','Istanbul'],old:[[330,'Byzantium','Byzantion'],[1930,'Constantinople','Konstantinopel']],view:[28.953,41.013,1900],box:[28.9,40.98,29.01,41.05],span:[-657,2026],usual:565},
   {id:'hattusa',region:'east',name:['Hattusa','Hattuša'],note:['course of the city wall partly approximate','Verlauf der Stadtmauer teils ungefähr'],view:[34.6165,40.0137,5200],box:[34.595,39.995,34.645,40.035],span:[-2000,-550],usual:-1230,also:[['Hattusa: Great Temple','Hattuša: Großer Tempel',34.6155,40.0197,20000],['Hattusa: royal citadel','Hattuša: Königsburg',34.6193,40.0160,18000],['Hattusa: temple quarter','Hattuša: Tempelviertel',34.6178,40.0083,14000],['Yazılıkaya','Yazılıkaya',34.6325,40.0253,30000]]},
   {id:'babylon',region:'mesopotamia',name:['Babylon','Babylon'],view:[44.426,32.541,1700],box:[44.4,32.51,44.46,32.58],span:[-1894,100],usual:-540,also:[['Palace and Ishtar Gate of Babylon','Palast und Ischtar-Tor von Babylon',44.4215,32.5432,20000],['Tower and temple of Marduk','Turm und Tempel des Marduk',44.4220,32.5352,14000]]},

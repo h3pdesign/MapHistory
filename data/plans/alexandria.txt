@@ -33,7 +33,10 @@ r|3|-331||~|-||line:29.88592,31.18181 29.88030,31.19225+line:29.89038,31.18062 2
 # Harbour. The royal port sank and was surveyed under water
 i|9|-280||~|-||way:-1320;360 -1320;1480,34
 r|1|-280||~|Heptastadion|Heptastadion|line:-1320;370 -1320;1475
-x|0|-280|1303|~|Lighthouse of Pharos|Leuchtturm von Pharos|rect:29.88545,31.21385,30,30,20+court:29.88545,31.21385,100,100,20,5
+x|0|-280|1303|~|Lighthouse of Pharos|Leuchtturm von Pharos|rect:29.88510,31.21447,30.6,30.6,0+rect:29.88510,31.21447,16.4,16.4,45+court:29.88510,31.21447,48,48,0,2|Place after the French excavations, some dozens of metres north-west of the keep of Fort Qaitbay; tradition puts it under the keep. Widths as measured in 1165.|Ort nach den französischen Grabungen, einige Dutzend Meter nordwestlich des Hauptturms von Fort Qaitbay; nach der Überlieferung stand er unter diesem. Breiten wie 1165 gemessen.
+x|2|1304|1476|~|Ruins of the lighthouse|Ruine des Leuchtturms|rect:29.88510,31.21447,30.6,30.6,0
+r|2|-280|1476|~|Ramp and causeway|Rampe und Damm|line:29.88510,31.21432 29.88510,31.21360 29.88495,31.21337 29.88352,31.21146|Al-Balawi measured both in 1165; the direction is assumed.|Al-Balawi maß beide 1165; die Richtung ist angenommen.
+f|1|1477||~|Fort Qaitbay|Fort Qaitbay|line:29.88501,31.21312 29.88603,31.21320 29.88612,31.21343 29.88609,31.21389 29.88582,31.21436 29.88540,31.21436 29.88478,31.21393 29.88501,31.21312+rect:29.88556,31.21400,30,30,0
 t|3|-280||?|Temple of Isis Pharia|Tempel der Isis Pharia|rect:29.88350,31.21050,40,25,65
 i|2|-300|365|~|Antirhodos, royal island|Antirhodos, Königsinsel|poly:29.8985,31.2068 29.9012,31.2076 29.9016,31.2071 29.9004,31.2067 29.9007,31.2055 29.9001,31.2054 29.8997,31.2065 29.8987,31.2062
 i|2|-300|365|~|Poseidium peninsula|Halbinsel Poseidion|poly:29.9041,31.2036 29.9051,31.2043 29.9030,31.2072 29.9022,31.2082 29.9014,31.2079 29.9024,31.2064

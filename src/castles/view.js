@@ -65,6 +65,8 @@ if(kind==15.||mirror.a>0.&&kind==17.){
   // Which rooms are lit follows from the place, softly, so that no window is cut in two.
   float who=kind==17.?hash(floor(vWall)+vInk.xy*40.):soft(vAt.xz*.16+floor(vAt.y/4.)*3.7);
   glowed=vec3(1.,.55,.2)*uLamps*uLamps*there_*smoothstep(kind==17.?.62:.42,kind==17.?.66:.56,who)*(.75+.5*soft(vWall*2.3))*(kind==17.?.55:1.);
+  // Glass in the colour of fire is a flame: it shines by itself, by day too.
+  if(kind==15.&&vInk.r>.95&&vInk.b<.4){mirror=vec4(0.);glowed=vInk.rgb*vInk.rgb*mix(.75,1.6,uLamps);}
 }
 if(uLamps>.8&&kind!=15.&&kind!=16.&&kind!=13.){
   // Lamps on the ground throw their light up the walls of the castle.
@@ -407,6 +409,18 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     if(field_.userData.sea)field_.userData.sea.visible=true
   }
 
+  // The light around a fire that shone out to sea: castle.fires, [x, y, z, metres across, first year, last year]. It keeps its size in the picture from afar.
+  const fires=(castle.fires||[]).map(given=>{
+    const c=document.createElement('canvas'),g=c.getContext('2d');c.width=c.height=128;const r=g.createRadialGradient(64,64,0,64,64,64);for(const [at,a] of [[0,1],[.06,.75],[.16,.3],[.4,.09],[1,0]])r.addColorStop(at,`rgba(255,170,80,${a})`);g.fillStyle=r;g.fillRect(0,0,128,128)
+    const f=new T.Sprite(own(new T.SpriteMaterial({map:own(new T.CanvasTexture(c)),blending:T.AdditiveBlending,depthWrite:false})));f.visible=false;f.userData.given=given;scene.add(f);return f
+  })
+  function shine(){
+    for(const f of fires){
+      const [x,y,z,size,from,to]=f.userData.given,power=uniforms.uLamps.value;f.visible=power>.05&&year>=from&&year<=to&&!section;if(!f.visible)continue
+      const far=f.position.set(x,y,z).distanceTo(camera.position);f.material.opacity=power;f.scale.setScalar(Math.max(size,far*.16));f.position.lerp(camera.position,Math.min(.5,7/far))
+    }
+  }
+
   // Still water mirrors the castle: a second, smaller picture from below its surface. Phones only see the sky in it.
   const under=new T.PerspectiveCamera(),view_=new T.Matrix4(),seen_=new T.Frustum(),plane=new T.Plane(),low=new T.Vector4(),corner=new T.Vector4(),glance=new T.Vector3()
   function reflect_(){
@@ -505,15 +519,15 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
     paint()
   }
   function paint(){
-    const t=controls.target,[west,north,east,south]=region?.frame||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
+    const t=controls.target,[west,north,east,south]=region?.frame||castle.roam||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
     const low=Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
     const far=camera.position.distanceTo(t);camera.near=Math.max(.3,Math.min(8,far*.03));camera.updateProjectionMatrix();camera.lookAt(t)
     if(region)region.update(camera,canvas.height,flight)
     // From behind the cut there is nothing to fill.
     if(section)cutting.visible=clip.distanceToPoint(camera.position)<0
     if(dirty){survey();renderer.shadowMap.needsUpdate=true;dirty=false}
-    camera.updateMatrixWorld();woods?.update(camera,canvas.height);reflect_()
-    renderer.render(scene,camera);onMove?.()
+    camera.updateMatrixWorld();woods?.update(camera,canvas.height);shine();reflect_()
+    renderer.render(scene,camera);for(const f of fires)f.visible=false;onMove?.()
   }
   function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio||1,small?1.75:2));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();ask()}
   const watch=new ResizeObserver(resize);watch.observe(host);resize()
