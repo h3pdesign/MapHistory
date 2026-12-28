@@ -525,6 +525,8 @@ def main(names):
         found = buildings(houses(x, y, reach + 60), x, y, reach)
         # Long walls of a town may leave the space that the numbers cover.
         found = [faces for faces in found if all(math.hypot(p[0] - x, p[1] - y) < 325 for _, rings in faces for p in rings[0])]
+        # A few buildings of Ulm carry heights above the ground instead of above the sea.
+        found = [faces for faces in found if all(abs(p[2] - zero) < 320 for _, rings in faces for p in rings[0])]
         out.append(len(found))
         for faces in found:
             points, body = {}, []
