@@ -209,6 +209,28 @@ Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 
 
 `src/kassel3d.js` describes the city. `scripts/city3d.py kassel` makes the ground and the far river, `scripts/cityhouses.py SOURCES kassel` the houses and trees.
 
+### Weimar in 3D
+
+Weimar opens with the link `#weimar-3d` and shows the years 1775, when Goethe came, to today, first 1804, when he and Schiller lived there. It reaches from the station to Belvedere and Tiefurt. The room of the circle in the Museum of the Enlightenment and the theme of Goethe and Schiller lead there too.
+
+- **Houses** (`scripts/weimartown.py`): outline, use and storeys of 22,600 houses come from the land register of Thuringia (GDI-Th, CC BY 4.0), the year from plans of 1840, 1894 and 1925 (Wikimedia Commons, out of copyright) laid over it to about 10 metres. The register counts the storey under the roof, so a pitched house gets one less. Gone blocks are read from the colour of the old plans. `src/thuringianHouses.js` draws them, for Jena as well.
+- **Ground** (`scripts/city3d.py weimar`): the height files of Thuringia could not be downloaded, so the ground fits the heights printed on the state's topographic map and its shaded relief. It misses the printed heights by about 1 metre. The Ilm falls 20 metres on its way and is painted on the ground.
+- **Great buildings** (`src/weimarModels.js`): palace (also as a ruin and while it was rebuilt), Bastille, library, the houses of Goethe, Schiller, Herder, Wieland and Frau von Stein, churches, theatre, art school and Bauhaus, Haus Am Horn, Gauforum, vault, Belvedere, Tiefurt and more, on the outlines of the register and after photographs that were only looked at. `src/palaceParts.js` holds the parts shared with Kassel.
+- **Weak points:** heights of great buildings are mostly estimated; town gates and palace ruin are free drawing; the air raids of 1945 are not shown; houses before 1840 and after 1925 have guessed years; streets run as today in every year.
+
+`src/weimar3d.js` describes the town, `data/plans/weimar-town.txt` lists towers, monuments, bridges and trees. Houses and trees: `python3 -I scripts/weimartown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES weimar`.
+
+### Jena in 3D
+
+Jena opens with the link `#jena-city-3d`, because `#jena-3d` belongs to the battle of 1806. It shows the years 1775 to today, first 1800, in the valley of the Saale from the Landgrafenberg to the Fuchsturm. The theme of Goethe and Schiller, the room of their circle in the Museum of the Enlightenment and the battle of Jena lead there.
+
+- **Houses** (`scripts/jenatown.py`): 22,900 houses of today with outline, use and storeys come from the land register of Thuringia (GDI-Th, CC BY 4.0). 2,500 gone ones fill the ground that the plans of 1836 and 1914 (Wikimedia Commons, out of copyright) show as built; how it was divided into houses is derived. The air raids of 1945 and the clearing of 1968 for the round tower empty the middle of the town. `src/thuringianHouses.js` draws them all.
+- **Ground** (`scripts/relief_ground.py`, `scripts/city3d.py jena`): the height files could not be downloaded, so the ground fits the light and shade, the height lines and the printed heights of the state's maps. Half of the printed heights are met within 0.8 metres, 95 of 100 within 2.1.
+- **Great buildings** (`src/jenaModels.js`): town church (also as a ruin), town hall, gates and towers, palace, the old and the new university, Schiller's Garden House, the works and high-rises of Zeiss, Volkshaus, Abbe Monument, planetarium, JenTower, Schott, Fuchsturm, Bismarck Tower and more, on the outlines of the register and after photographs that were only looked at. In 1806 Napoleon's tent and the fires of his guard stand on the Landgrafenberg; how they stood is invented.
+- **Weak points:** heights are mostly estimated from storeys; the palace, pulled down until 1904, and the lost gates are simplified; for the years before 1813 the plan of 1836 serves too; most years of houses are guessed; streets run as today in every year.
+
+`src/jena3d.js` describes the town, `data/plans/jena-town.txt` lists the great buildings and trees. Houses and trees: `python3 -I scripts/jenatown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES jena`.
+
 ### Munich in 3D
 
 Munich opens with the link `#munich-3d` and shows the years 1700 to 1942, first 1910, from the Theresienwiese to the Maximilianeum and from the Au to Schwabing. It ends before the great raids of 1943.
@@ -232,17 +254,6 @@ Flensburg opens with the link `#flensburg-3d` and shows the years 1600 to 1939, 
 - **Weak points:** Duburg Castle and the first station are free drawings at their place; the years of the old post office, the Danish school and the mills are estimates; rum and sugar houses are not marked; the ships are invented.
 
 `src/flensburg3d.js` describes the city. `scripts/city3d.py flensburg` makes the ground and the far fjord, `scripts/cityhouses.py SOURCES flensburg` the houses and trees.
-
-### Weimar in 3D
-
-Weimar opens with the link `#weimar-3d` and shows the years 1775, when Goethe came, to today, first 1804, when he and Schiller lived there. It reaches from the station to Belvedere and Tiefurt. The room of the circle in the Museum of the Enlightenment and the theme of Goethe and Schiller lead there too.
-
-- **Houses** (`scripts/weimartown.py`): outline, use and storeys of 22,600 houses come from the land register of Thuringia (GDI-Th, CC BY 4.0), the year from plans of 1840, 1894 and 1925 (Wikimedia Commons, out of copyright) laid over it to about 10 metres. The register counts the storey under the roof, so a pitched house gets one less. Gone blocks are read from the colour of the old plans. `src/thuringianHouses.js` draws them, for Jena as well.
-- **Ground** (`scripts/city3d.py weimar`): the height files of Thuringia could not be downloaded, so the ground fits the heights printed on the state's topographic map and its shaded relief. It misses the printed heights by about 1 metre. The Ilm falls 20 metres on its way and is painted on the ground.
-- **Great buildings** (`src/weimarModels.js`): palace (also as a ruin and while it was rebuilt), Bastille, library, the houses of Goethe, Schiller, Herder, Wieland and Frau von Stein, churches, theatre, art school and Bauhaus, Haus Am Horn, Gauforum, vault, Belvedere, Tiefurt and more, on the outlines of the register and after photographs that were only looked at. `src/palaceParts.js` holds the parts shared with Kassel.
-- **Weak points:** heights of great buildings are mostly estimated; town gates and palace ruin are free drawing; the air raids of 1945 are not shown; houses before 1840 and after 1925 have guessed years; streets run as today in every year.
-
-`src/weimar3d.js` describes the town, `data/plans/weimar-town.txt` lists towers, monuments, bridges and trees. Houses and trees: `python3 -I scripts/weimartown.py SOURCES`, then `python3 scripts/cityhouses.py SOURCES weimar`.
 
 ### Lisbon in 3D
 
