@@ -100,7 +100,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 
 | Museum | What you see |
 | --- | --- |
-| [Art](https://orbiseum.com/#art) | Paintings and statues in halls from Greece to modern times, and painters to watch at the easel |
+| [Art](https://orbiseum.com/#art) | Paintings and statues in halls from Greece to modern times, painters to watch at the easel, and paintings to step into |
 | [Science](https://orbiseum.com/#science) | Ten halls with experiments to try, from pendulum to atom, and the great astronomers |
 | [Inventions](https://orbiseum.com/#history?inventions) | From the plough to the computer, with models to turn, inventors and world’s fairs |
 | [Ships and vehicles](https://orbiseum.com/#ships?view=museum) | Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn |
