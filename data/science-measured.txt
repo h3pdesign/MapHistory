@@ -578,3 +578,28 @@ f 1+1=10|written in the binary system|im Zweiersystem geschrieben
 ! After 52 minutes and about 2.1 million instructions the right answer stood on the screen.|Nach 52 Minuten und etwa 2,1 Millionen Befehlen stand die richtige Antwort auf dem Bildschirm.
 f 2^{18}=262144=2·131072||
 m 32 words of 32 bits|32 Wörter zu 32 Bit|many billions of bytes in a telephone|viele Milliarden Byte in einem Telefon
+= 1785|Torsion balance of Coulomb
+? How does the push between two charges grow weaker with distance?|Wie nimmt die Abstoßung zweier Ladungen mit dem Abstand ab?
+~ Two charged balls push each other apart and twist a silver wire. Coulomb turns the head of the balance until they stand closer, and reads how far he had to twist: not at all at 36 degrees, 126 at 18, 567 at 8.5.|Zwei geladene Kugeln stoßen sich ab und verdrehen einen Silberdraht. Coulomb dreht den Kopf der Waage, bis sie näher stehen, und liest ab, wie weit: gar nicht bei 36 Grad, 126 bei 18, 567 bei 8,5.
+! At half the distance the wire is twisted by 144 degrees instead of 36: four times the force.|Beim halben Abstand ist der Draht um 144 statt um 36 Grad verdreht: die vierfache Kraft.
+f F=k\frac{q_1q_2}{r^2}|q the charges, r their distance, k a constant|q die Ladungen, r ihr Abstand, k eine Konstante
+= 1820|Ampère makes two wires attract each other
+? If a current moves a compass needle, do two currents move each other?|Wenn ein Strom eine Kompassnadel bewegt, bewegen sich dann auch zwei Ströme?
+~ One wire is fixed, another hangs beside it and can swing. Both get current, first the same way, then opposite ways.|Ein Draht steht fest, ein zweiter hängt daneben und kann schwingen. Beide erhalten Strom, erst in gleicher, dann in entgegengesetzter Richtung.
+! Currents that run the same way attract each other, opposite ones push apart. No magnet is needed.|Gleich gerichtete Ströme ziehen sich an, entgegengesetzte stoßen sich ab. Ein Magnet ist nicht nötig.
+f \frac{F}{l}=\frac{μ_0I_1I_2}{2πd}|F/l force for each metre, I the currents, d the distance|F/l Kraft je Meter, I die Ströme, d der Abstand
+= 1833|Lenz finds which way the current turns
+? Which way does a current flow that is made by motion?|In welche Richtung fließt ein Strom, der durch Bewegung entsteht?
+~ Lenz compares the experiments of Faraday and Ampère and looks at the direction of motion and current in each.|Lenz vergleicht die Versuche Faradays und Ampères und achtet jeweils auf die Richtung von Bewegung und Strom.
+! It always flows so that its own magnetism hinders the motion.|Er fließt immer so, dass sein eigener Magnetismus die Bewegung hemmt.
+f U=-\frac{ΔΦ}{Δt}|U voltage, Φ magnetic flux, t time; the minus sign is Lenz’s rule|U Spannung, Φ magnetischer Fluss, t Zeit; das Minuszeichen ist die Lenzsche Regel
+= 1891|Tesla coil
+? How can a voltage become high enough to leap through the air for a long way?|Wie wird eine Spannung so hoch, dass sie weit durch die Luft springt?
+~ A condenser empties through a spark gap into a coil of a few turns. A second coil of many turns is tuned to the same beat.|Ein Kondensator entlädt sich über eine Funkenstrecke in eine Spule mit wenigen Windungen. Eine zweite mit vielen Windungen ist auf denselben Takt abgestimmt.
+! Only when both swing alike does the second one climb to the highest voltage.|Nur wenn beide gleich schwingen, steigt die zweite auf die höchste Spannung.
+f f=\frac{1}{2π\sqrt{LC}}|f beats a second, L inductance, C capacity|f Schwingungen je Sekunde, L Induktivität, C Kapazität
+= 1933|Superconductors drive out magnetism
+? Does a magnetic field stay inside a metal that loses its resistance?|Bleibt ein Magnetfeld in einem Metall, das seinen Widerstand verliert?
+~ Meissner and Ochsenfeld cool tin and lead in a weak field and measure the field beside them.|Meißner und Ochsenfeld kühlen Zinn und Blei in einem schwachen Feld und messen das Feld daneben.
+! It grows stronger outside, because it is pushed out of the inside.|Außen wird es stärker, weil es aus dem Inneren verdrängt wird.
+f B=0|B magnetic field inside the superconductor|B Magnetfeld im Inneren des Supraleiters

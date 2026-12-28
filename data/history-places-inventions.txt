@@ -432,3 +432,7 @@ InvYonkers -73.898 40.930 Yonkers
 InvYpsilanti -83.613 42.241 Ypsilanti
 InvZabrze 18.786 50.325 Zabrze~Zabrze (Hindenburg)
 InvZurich 8.550 47.367 Zurich~Zürich
+InvNiagaraFalls -79.043 43.081 Niagara Falls
+InvColoradoSprings -104.79 38.835 Colorado Springs
+InvShoreham -72.898 40.947 Shoreham, Long Island
+InvPrinceton -74.655 40.345 Princeton
