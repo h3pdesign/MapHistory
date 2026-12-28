@@ -174,7 +174,7 @@ private struct AtlasMap: View {
                 ctx.stroke(whole,with:.color(Color(hex:"#19373d").opacity(0.75)),style:StrokeStyle(lineWidth:5*less,dash:[7*less,10*less]))
                 ctx.stroke(whole,with:.color(Color(hex:"#fff9de")),style:StrokeStyle(lineWidth:2.5*less,dash:[7*less,10*less]))
                 stroke(sample.done,tour.ink,4.5)
-                let p=projection.point(sample.location),vessel=tour.route.expedition.vessel(sample.mode,tour.stop+1),wide=100*ShipSize.of(projection)
+                let p=projection.point(sample.location),vessel=tour.route.expedition.vessel(sample.mode,tour.stop+1) ?? (Self.wheels[tour.route.id]==nil ? Self.walkers[sample.mode]:nil),wide=100*ShipSize.of(projection)
                 stops(ctx:&ctx,projection,tour.route.stops.enumerated().map { ($1,tour.ink,$0==tour.stop,$0>tour.stop) },names:true,
                       around:p.map { p in vessel.map { Harbour.box($0,p,wide) } ?? CGRect(x:p.x-23,y:p.y-23,width:46,height:46) })
                 if let p {
@@ -183,8 +183,7 @@ private struct AtlasMap: View {
                         if let next=sample.next.flatMap(projection.point),abs(next.x-p.x)>abs(next.y-p.y)*0.35,abs(next.x-p.x)>=0.01 {harbour.left=next.x<p.x}
                         ship(&ctx,vessel,at:p,wide:wide,left:harbour.left)
                     }else {
-                        let wheels=["pekingparis":"car.fill","stinnes":"car.fill","croisiere":"car.fill","hedin-1933":"car.fill","stevens":"bicycle","murphy":"bicycle"]
-                        let icon=sample.mode=="air" ? "airplane":sample.mode=="land" ? wheels[tour.route.id] ?? "figure.walk":sample.mode=="polar" ? "figure.walk":"sailboat.fill"
+                        let icon=sample.mode=="air" ? "airplane":["land","polar"].contains(sample.mode) ? Self.wheels[tour.route.id] ?? "figure.walk":"sailboat.fill"
                         mark(&ctx,at:p,size:46,color:tour.ink,icon:icon,ring:.gold)
                     }
                 }
@@ -204,6 +203,9 @@ private struct AtlasMap: View {
         .onGeometryChange(for:CGSize.self) { $0.size } action: { size=$0 }
         .onChange(of:frame,initial:true) { _,frame in if let frame {DrawnMap.shared.draw(frame)} }
     }
+    /// Journeys on wheels. All others over land and ice go on foot, with a flat walker of src/shipArt.js.
+    private static let wheels=["pekingparis":"car.fill","stinnes":"car.fill","croisiere":"car.fill","hedin-1933":"car.fill","stevens":"bicycle","murphy":"bicycle"]
+    private static let walkers=["land":"walker","polar":"icewalker"]
     /// A vessel above its place on the course.
     private func ship(_ ctx:inout GraphicsContext,_ name:String,at p:CGPoint,wide:Double,left:Bool) {
         guard let image=DrawnMap.shared.ship(name,left:left,wide:wide*scale) else {return}

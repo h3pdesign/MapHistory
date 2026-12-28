@@ -19,6 +19,10 @@ import {driveOf,driveText,fielded} from '../src/motors.js'
 import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packCountries} from './tv-countries.mjs'
+import {packCultures} from './tv-cultures.mjs'
+import {counts} from './counts.mjs'
+import {museums as museumList} from '../src/museums.js'
+import {castles3d} from '../src/castles/index.js'
 import {packLeaders} from './tv-leaders.mjs'
 import {packModels} from './tv-models.mjs'
 import {packBiology} from './tv-biology.mjs'
@@ -379,7 +383,7 @@ await packRaids({out,save})
 await packWars({out,save,known})
 await packHistorians({out,save,known})
 await packCivilisations({out,save,known})
-await packScience({out,save,copy,known})
+await packScience({out,save,copy,known,run,sips})
 await packZeppelins({out,save,copy})
 await packAviation({save,copy,out,known})
 await packEngines({out,save,copy:async file=>{await mkdir(out+'/models',{recursive:true});await copy(file)},known})
@@ -422,6 +426,7 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
 const busts=await packMuseums({out,save,pair,families,run,sips,known})
 await packLeaders({out,save,rows:index,pair,english,copy,mkdir})
 await packCountries({out,save,known,busts,run,sips})
+await packCultures({out,save,copy,known,run,sips})
 await packSites({out,save,rows})
 await packStories({out,save,copy,known})
 await packSlaveTrade({out,save,known})
@@ -580,7 +585,8 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
 // The start page with the coloured groups of the website. Wars with few battles share a group there.
 {
   const all=wars.map(({name,short,tone,fits})=>({name:pair(name),short:short||pair(name),tone,ids:battles.filter(fits).map(b=>b.id)})).filter(w=>w.ids.length)
-  await save('start',{entries:(await load('public/history/manifest.json')).count,wars:all,
+  const counted=counts()
+  await save('start',{entries:(await load('public/history/manifest.json')).count,models:counted.registered,museums:museumList.length,castles:castles3d.length,plans:counted.plans,relatives:counted.relatives,wars:all,
     journeys:journeyGroups.map(({name,tone,rows})=>({name,tone,rows:rows.map(([id,years,en,de=en])=>({id,years,name:[en,de]}))})),
     register:startRegister.map(([id,,name,[from,to]])=>({id,years:['BCE','v. Chr.'].map(bc=>from<0?`${-from}${to?'–'+-to:''} ${bc}`:to?`${from}–${to}`:String(from)),name:[name[0],name[1]||name[0]]})),
     details:startShipDetails.map(([id,name,year])=>({id,years:String(year),name:[name,name]})),

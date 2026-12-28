@@ -119,11 +119,14 @@ struct ScienceData: Decodable, Sendable {
     /// The entry whose card takes the focus again, and the one that the timeline points at.
     var last=0
     @ObservationIgnored private var trail:[Int]=[]
+    /// Another page led straight to an entry. Back leads there again, not into the collection.
+    @ObservationIgnored private var direct=false
+    var leaves:Bool {direct && trail.isEmpty}
     @ObservationIgnored private let texts:[String]
     init(_ data:ScienceData,_ start:ScienceStart) {
         self.data=data;field=start.field;culture=start.culture
         texts=data.entries.map { Self.plain(([String($0.year)]+$0.name+$0.place+$0.text+$0.people.flatMap { $0 }).joined(separator:" ")) }
-        if let entry=start.entry,let i=data.entries.firstIndex(where:{ "\($0.year) \($0.name[0])"==entry }) {open=i;last=i}
+        if let entry=start.entry,let i=data.entries.firstIndex(where:{ "\($0.year) \($0.name[0])"==entry }) {open=i;last=i;direct=true}
         find()
     }
     private static func plain(_ text:String)->String {text.folding(options:[.diacriticInsensitive,.caseInsensitive],locale:Locale(identifier:"en"))}
@@ -138,7 +141,7 @@ struct ScienceData: Decodable, Sendable {
     /// The entries before and after the open one.
     var order:[Int] {open.map(found.contains) == true ? found:Array(data.entries.indices)}
     func visit(_ i:Int) {
-        if let open {trail.append(open)}
+        if let open {trail.append(open)} else {direct=false}
         open=i;last=i
     }
     func step(_ by:Int) {
@@ -147,7 +150,7 @@ struct ScienceData: Decodable, Sendable {
         self.open=order[at+by];last=order[at+by]
     }
     func back() {open=trail.popLast();if let open {last=open}}
-    func choose(field:String="",culture:String="") {trail=[];open=nil;words="";self.field=field;self.culture=culture}
+    func choose(field:String="",culture:String="") {trail=[];open=nil;direct=false;words="";self.field=field;self.culture=culture}
 }
 
 struct ScienceTV: View {
@@ -167,7 +170,7 @@ struct ScienceTV: View {
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
         .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
-        .onExitCommand(perform:book?.open != nil ? { book?.back() }:nil)
+        .onExitCommand(perform:book?.open != nil && book?.leaves != true ? { book?.back() }:nil)
         .onAppear {Music.shared.set(.init(area:ScienceData.area,from:1700,to:1800))}
     }
     private func overview(_ book:ScienceBook)->some View {
@@ -195,6 +198,7 @@ struct ScienceTV: View {
                 @Bindable var book=book
                 Choice(title:tr("Culture","Kultur"),value:$book.culture,options:[("",tr("All cultures","Alle Kulturen"))]+data.cultures.map { c in (c.id,tr(c.name)+" (\(data.entries.count { $0.culture==c.id }))") }).frame(width:720)
                 SearchField(prompt:tr("Name, thing or place","Name, Sache oder Ort"),text:$book.words).frame(width:560)
+                NavigationLink(value:Destination.museum("cultures")) {Label(tr("Halls of the cultures","Säle der Kulturen"),systemImage:"building.columns")}.buttonStyle(.tv).accessibilityIdentifier("cultures")
             }.frame(maxWidth:.infinity,alignment:.leading).focusSection()
             ScrollViewReader { scroll in
                 ScrollView {

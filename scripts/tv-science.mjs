@@ -1,5 +1,5 @@
 // Science and discoveries for the TV app, from public/science and src/scienceData.js. TV/ScienceTV.swift shows it.
-import {mkdir,readFile} from 'node:fs/promises'
+import {access,mkdir,readFile} from 'node:fs/promises'
 import {yearName} from '../src/civilisationYears.js'
 import {cultures,fields,halls,ofAtoms,periods,placeOf} from '../src/scienceData.js'
 import {labs} from '../src/scienceLabs.js'
@@ -12,7 +12,17 @@ import {startScience} from '../src/startScience.js'
 const formulas=([source,...words])=>({parts:[parsed(source),parsed(source,true)],words:words[0]?words:undefined})
 const foundOut=known=>known&&{ask:known.ask,how:known.how,found:known.found,formula:known.formula&&formulas(known.formula),then:known.value&&[known.value[0],known.value[1]],now:known.value?.[2]?[known.value[2],known.value[3]]:undefined}
 
-export async function packScience({out,save,copy,known}){
+/** Copies the picture of a drawing or a model. A drawing that the website has only as SVG is painted first. The name of the file comes back. */
+export async function drawnPicture(path,{out,copy,run,sips}){
+  const small=path.replace(/\.svg$/,'.webp')
+  await mkdir(out+'/'+small.replace(/\/[^/]*$/,''),{recursive:true})
+  if(await access('public/'+small).then(()=>true,()=>false)){await copy(small);return small}
+  const file=path.replace(/\.svg$/,'.png')
+  await run(sips,['-s','format','png','-Z','900','public/'+path,'--out',out+'/'+file])
+  return file
+}
+
+export async function packScience({out,save,copy,known,run,sips}){
   const load=async file=>JSON.parse(await readFile('public/science/'+file,'utf8'))
   const {rows}=await load('science.json'),{pictures,licences}=await load('pictures.json'),measured=await load('measured.json')
   const both=run=>[run(false),run(true)],event=(year,name)=>{
@@ -24,10 +34,9 @@ export async function packScience({out,save,copy,known}){
   await mkdir(out+'/science/labs',{recursive:true})
   await mkdir(out+'/inventions',{recursive:true})
   const entries=[]
-  for(const [year,name,field,culture,picture,titel,exact,,,place,ort,text,words,,source,people,ties,,drawing,areas] of rows){
-    const drawn=drawing?drawing.replace(/\.svg$/,'.webp'):undefined,credit=picture&&pictures[picture.slice(8,-5)]
+  for(const [year,name,field,culture,picture,titel,exact,,,place,ort,text,words,,source,people,ties,,drawing,areas,shown] of rows){
+    const own=drawing||!picture&&shown?.[0]==='m'&&shown[3],drawn=own?await drawnPicture(own,{out,copy,run,sips}):undefined,credit=picture&&pictures[picture.slice(8,-5)]
     if(picture)await copy(picture)
-    if(drawn)await copy(drawn)
     entries.push({year,at:+placeOf(year).toFixed(5),name:[name,titel],field,culture,picture:picture||undefined,drawing:drawn,when:both(de=>String(yearName(year,exact,de))),place:[place,ort],text:[text,words],source:source||undefined,
       credit:credit?credit[0].replace(/\.\w+$/,'')+(credit[1]?' · '+credit[1]:'')+(credit[2]?' · '+licences[credit[2]][0]:''):undefined,free:credit&&!credit[2]||undefined,
       people,ties:ties.map(([y,en,de,why,warum,here])=>({entry:here?index.get(y+' '+en):undefined,event:event(y,en),when:both(german=>yearName(y,true,german)),name:[en,de],why:why?[why,warum]:undefined})),
