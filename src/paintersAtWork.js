@@ -3,6 +3,7 @@ import {createElement,ArrowRight,ChevronLeft,ChevronRight} from 'lucide'
 import {language} from './i18n.js'
 import {links} from './links.js'
 import {easels} from './ateliers/index.js'
+import {locate} from './files.js'
 import './start.css'
 
 const t=(en,de)=>language==='de'?de:en
@@ -53,7 +54,7 @@ export function paintersAtWork({first,open}={}){
       <div class="about"><h2><a href="${every}">${t('Watch artists paint','Künstlern beim Malen zusehen').replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>
         <p>${t('In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.','Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk.')}</p>
         <a class="all" href="${every}">${t(`All ${easels.length} paintings`,`Alle ${easels.length} Gemälde`)}</a></div>
-      <ul aria-label="${t('Paintings','Gemälde')}">${painters.map(easel=>`<li><a href="${paint(easel[0])}"><img src="./art/works/${easel[0]}-s.webp" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul>`
+      <ul aria-label="${t('Paintings','Gemälde')}">${painters.map(easel=>`<li><a href="${paint(easel[0])}"><img src="${locate(`./art/works/${easel[0]}-s.webp`)}" alt="" loading="lazy"><strong>${named(easel)[0]}</strong><small>${named(easel)[1]}</small></a></li>`).join('')}</ul>`
     if(el.isConnected)sign()
   }
   // The painting is finished, then the next painter comes in from the side. A swipe or the arrows do it at once.
