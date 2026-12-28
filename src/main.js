@@ -660,6 +660,7 @@ function startMaps(id,asked){
   cover(!!coming)
   runNext(()=>{
     if(!d||region&&region.id!==d.id)return changeRegion(()=>openRegion(region||regions[0],how))
+    nameMap()
     if(how.map||how.compare||how.play)return arrive(how)
   })
 }
@@ -794,6 +795,11 @@ function mapLabels(){
   $('placeName').textContent=d.id?t(d.name):d.name
   $('placeNote').textContent=[d.country&&t(d.country),d.maps.length+' '+t(d.maps.length===1?'map':'maps')].filter(Boolean).join(' · ')
 }
+// The address names the map on show, so that a reload opens it again. A guided story keeps its own.
+function nameMap(){
+  if(section!=='maps'||hallShown||teller?.place())return
+  setLink(links.maps+(d.id?'?'+new URLSearchParams({region:d.id,...map?.id&&{map:map.id}}):''))
+}
 function showMap(layer) {
   map=layer
   visible=true
@@ -807,6 +813,7 @@ function showMap(layer) {
   $('opacity').disabled=$('eye').disabled=!map
   if (+$('opacity').value===0) $('opacity').value=75
   update()
+  nameMap()
 }
 function showRegion(data,layer) {
   $('gain').value=data.gain
