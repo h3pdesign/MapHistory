@@ -507,7 +507,7 @@ export const cities=[
   {id:'bologna',region:'italy',name:['Bologna','Bologna'],old:[[500,'Bononia','Bononia']],view:[11.343,44.494,6500],box:[11.305,44.469,11.381,44.519],span:[-189,2026],usual:1530},
   {id:'thessaloniki',region:'greece',name:['Thessaloniki','Thessaloniki'],old:[[1430,'Thessalonica','Thessalonike'],[1912,'Selanik','Selanik']],view:[22.948,40.635,5500],box:[22.91,40.608,22.986,40.662],span:[-315,2026],usual:390},
   {id:'portsmouth',region:'west',name:['Portsmouth','Portsmouth'],view:[-1.095,50.8,6000],box:[-1.138,50.773,-1.052,50.827],span:[1180,2026],usual:1805},
-  {id:'kassel',region:'north',name:['Kassel','Kassel'],view:[9.495,51.314,6500],box:[9.449,51.289,9.541,51.339],span:[1150,2026],usual:1762},
+  {id:'kassel',region:'north',name:['Kassel','Kassel'],view:[9.495,51.314,6500],box:[9.384,51.289,9.538,51.339],span:[1150,2026],usual:1762,relief:[1770,1943]},
   {id:'leiden',region:'west',name:['Leiden','Leiden'],view:[4.493,52.159,8000],box:[4.455,52.139,4.531,52.179],span:[1050,2026],usual:1650},
   {id:'roskilde',region:'nordic',name:['Roskilde','Roskilde'],view:[12.08,55.643,9500],box:[12.048,55.627,12.112,55.659],span:[980,2026],usual:1157},
   {id:'nanjing',region:'fareast',name:['Nanjing','Nanjing'],old:[[589,'Jiankang','Jiankang'],[1368,'Jinling','Jinling']],view:[118.79,32.045,2100],box:[118.726,31.987,118.854,32.103],span:[229,2026],usual:1400},

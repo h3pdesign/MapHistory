@@ -107,8 +107,8 @@ class Town:
             if len(fields) != 8:
                 raise SystemExit(f'line {number}: {len(fields)} fields')
             kind, rank, first, last, sure, english, german, text = fields
-            if text == 'sheet':
-                self.sheet = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_1938.json').read_text())
+            if text.startswith('sheet'):
+                self.sheet = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_{text[6:] or 1938}.json').read_text())
                 continue
             if text == 'vasserot':
                 self.survey()
@@ -557,6 +557,8 @@ class Town:
                     whole = shape if kind in 'aohfn' else unary_union([Polygon(p.exterior) for p in shapely.get_parts(shape) if p.geom_type == 'Polygon'])
                     claim(whole, 1 if kind in 'ao' else 3, start, end)
             for shape, offsets, start, end in self.rows:
+                if offsets.startswith('wood'):
+                    continue
                 claim(shape, 2 if offsets.startswith('grove') else max(abs(float(v)) for v in offsets.split('@')[0].split(',')) + 3, start, end)
 
         houses, self.sure = [], 4
@@ -708,8 +710,9 @@ class Town:
         drawn, blocks = ([lay(rings) for rings in self.sheet[k]] for k in ('drawn', 'blocks'))
         self.sure = 0
         for shape, eaves, top, slope in measured:
-            start, _, old = when(shape.representative_point())
-            start = start if old else min(1930, max(1815, start) + random.integers(3, 34))
+            start, tall, old = when(shape.representative_point())
+            # A high house in a village is younger than the village.
+            start = start if old and (tall > 8 or eaves < 7) else min(1930, max(1815, start) + random.integers(3, 34) + (45 if old else 0))
             for x, z, ux, uz, long, broad in self.split(shape):
                 put(x, z, ux, uz, long, broad, max(2.6, eaves), start, None, .2, 0 if slope < .3 else min(top - eaves, broad * .8))
         self.sure = 1
@@ -743,9 +746,25 @@ class Town:
     def place(self, lon, lat):
         return (lon - self.lon0) * self.k, (self.lat0 - lat) * METRES
 
+    def wood(self, region):
+        """The trees that a survey measured around the castles of a region (src/castles/region.js). Two thirds of them are enough here."""
+        script = f"""
+            import {{readFileSync}} from 'node:fs'
+            const {{members,layOut}}=await import('./src/castles/region.js'),dem=n=>{{const b=readFileSync(`public/castles/${{n}}.dem`);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}},all=members['{region}']
+            const {{trees}}=layOut('{region}','{region}',Object.fromEntries([['region',dem('{region}.region')],...all.map(c=>[c.id,dem(c.id)])]))
+            console.log(JSON.stringify([all.find(c=>c.id==='{region}').spot,...trees.map(t=>[t.x,t.z,t.h])]))"""
+        spot, *trees = json.loads(subprocess.run(['node', '--input-type=module', '-e', script], cwd=root, capture_output=True, check=True, text=True).stdout)
+        (ox, oz), k = self.place(*spot), math.cos(math.radians(self.lat0)) / math.cos(math.radians(spot[1]))
+        for x, z, tall in trees:
+            if self.random.random() < .67:
+                yield ox + x * k, oz + z, tall
+
     def trees(self, dense, only, houses):
         random, out, taken = self.random, [], self.taken
         for shape, how, start, end in self.rows:
+            if how.startswith('wood'):
+                out += [(x, z, tall, start, end) for x, z, tall in self.wood(how[5:]) if shape.contains(Point(x, z))]
+                continue
             # How tall they are may follow behind an @.
             how, _, tall = how.partition('@')
             size = (float(tall) * .8, float(tall) * 1.2) if tall else None

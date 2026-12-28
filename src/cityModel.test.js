@@ -12,6 +12,9 @@ import {inCity} from './castles/inCity.js'
 import {dresden3d} from './dresden3d.js'
 import {lisbon3d} from './lisbon3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
+import {kassel3d} from './kassel3d.js'
+import {kasselHouse,timbered} from './kasselHouses.js'
+import {unpackPark} from './kasselPark.js'
 import {unpackTown} from './cityTown.js'
 const open=file=>readFile(new URL('../public/'+file,import.meta.url))
 const plan=JSON.parse(await open('plans/rome.json'))
@@ -135,6 +138,8 @@ async function timedCity(city,years,{height:highest=110,house:tallest=30}={}){
   for(const [name,[kind,height]] of [...Object.entries(known),...Object.entries(common)]){
     assert.ok(names.has(name)||common[name],name);assert.ok(kind==='none'||{...models,...shapes}[kind],name+': '+kind);assert.ok(height>=0&&height<highest,name)
   }
+  // A wall loses its own model at the first change of the year, so a tower is no wall in the plan.
+  for(const item of all)assert.ok(item[0]!=='w'||!known[item[5]],item[5])
   for(const item of all){
     const [kind,height,,more={}]=known[item[5]]||common[item[0]]||['none'],parts=areas(item[10].map(rings).filter(r=>r.length>2))
     if(kind==='none'||!parts.length||'ghoija'.includes(item[0]))continue
@@ -168,6 +173,17 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
   // Most houses have their place from the map of 1938, see timedCity for the rest.
   assert.ok(houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
   assert.ok(town.blocks.length>500&&town.blocks.every(([first,...rings])=>first>=1700&&rings.length&&rings.every(r=>r.length>5&&r.length%2===0)))
+})
+test('Kassel in 3D has its monuments, houses and ground, and the park with the Hercules',async()=>{
+  // The park is a file of its own, which the city reads first.
+  const file=await open('plans/kassel-park.dem'),buffer=file.buffer.slice(file.byteOffset,file.byteOffset+file.length),{spots,parts}=unpackPark(buffer)
+  assert.deepEqual(Object.keys(spots).sort(),['bergpark','herkules','wilhelmshoehe'])
+  for(const p of parts)assert.ok(p.ink.length&&p.ink.every(c=>c?.length===3)&&Math.max(...p.index)<p.at.length/3&&(!p.item||p.item.name[1]&&p.item.text[1]))
+  const {houses,trees,at}=await timedCity(kassel3d,[1775,1840,1930])
+  assert.ok(at(1775)>1500&&at(1840)>at(1775)&&at(1890)>at(1840)&&at(1930)>14000&&trees.length>25000)
+  const h={x:10,z:-20,ux:.8,uz:.6,l:9,w:11,h:11,tint:.37,shape:.7,sure:2},size=(near,more)=>{const mesh=new Mesh();kasselHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
+  assert.deepEqual([[1300,11],[1300,18],[1880,11]].map(([first,h])=>timbered({first,h,sure:2})),[true,false,false])
+  for(const first of [1300,1880]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=30&&far<phone&&phone<=all&&all<700,[far,phone,all].join())}
 })
 test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
   const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])
