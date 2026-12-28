@@ -27,7 +27,7 @@ const frieze=id=>{
   return el
 }
 // #rrggbb with a share of another colour.
-const mix=(a,b,share)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-share)+parseInt(b.slice(i,i+2),16)*share).toString(16).padStart(2,'0')).join('')
+export const mix=(a,b,share)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-share)+parseInt(b.slice(i,i+2),16)*share).toString(16).padStart(2,'0')).join('')
 // The walls of the whole collection, one for each period.
 const rooms=['#8a6b3c','#33638c','#93432f','#2c6a5c','#7a5a2c','#4d5b86','#6b3f52','#41535f','#3c5a4a']
 export const wallFor=(row,shown={})=>shown.culture?wings[shown.culture].wall:row?wings[row[3]].wall:'#53655c'
@@ -43,7 +43,7 @@ export function pictureOf(row){
   }
   return row[18]?{kind:'d',src:'./'+row[18],ratio:4/3}:null
 }
-const frames=year=>year<1600?' old':year<1720?' dark':year>1789?' late':''
+export const frames=year=>year<1600?' old':year<1720?' dark':year>1789?' late':''
 /** The picture of an entry as it stands or hangs in a museum, with --ratio for its size. */
 export function thingOf(row,loading='lazy'){
   const own=pictureOf(row)
@@ -68,7 +68,7 @@ function piece(row,open,grand){
   thing.classList.add('exhibitThing')
   return {onFloor,el:button('exhibit'+(grand?' sciGrand':''),()=>open(row),thing,label)}
 }
-const elsewhere=new Set(['egyptian','mesopotamian','persian','indian','chinese','islamic','maya'])
+export const elsewhere=new Set(['egyptian','mesopotamian','persian','indian','chinese','islamic','maya'])
 /** The rooms of these entries: [period, entries]. In the halls of a culture a period with few of them joins its neighbour. */
 export function roomsOf(rows,culture){
   const list=periods.map(([from,to],i)=>[i,rows.filter(([year])=>year>=from&&year<=to)]).filter(([,own])=>own.length)
@@ -101,7 +101,7 @@ export function periodHall(i,rows,{open,shown,count,number,more,lead,years}){
   return el
 }
 
-const chosen=(rows,id)=>{
+export const chosen=(rows,id)=>{
   const want=wings[id].piece,own=rows.filter(row=>row[3]===id)
   if(typeof want==='string'&&want.endsWith('.webp'))return {src:'./'+want}
   return own.find(row=>typeof want==='string'?row[1]===want:want.test(row[1])&&stands(pictureOf(row)))||own.find(row=>stands(pictureOf(row)))||own[0]

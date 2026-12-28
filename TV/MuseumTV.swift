@@ -50,6 +50,9 @@ struct MuseumData: Decodable, Sendable {
         let ways:[Link]?
         let starts:[Start]?
         let halls:[Hall]
+        /// Of the halls of the cultures: what their gates show, and the wings before and after.
+        var wall:String?=nil,frieze:String?=nil,picture:String?=nil
+        var count:[String]?=nil,next:[String]?=nil
     }
     struct Room:Decodable,Sendable {let kind,path:String;let at:[Double]?;let name,text:[String]?}
     struct Pattern:Decodable,Sendable,Identifiable {let id,path:String;let name,about:[String];let rooms:[Room]}
@@ -142,7 +145,8 @@ struct MuseumTV: View {
 
     var body: some View {
         VStack(alignment:.leading,spacing:18) {
-            if let data,let wing=data.views.first(where:{ $0.id==open }) ?? data.views.first {
+            if let data,id=="cultures" {CultureWings(data:data,tr:tr,open:$open)}
+            else if let data,let wing=data.views.first(where:{ $0.id==open }) ?? data.views.first {
                 HStack(alignment:.firstTextBaseline,spacing:14) {
                     Text(tr(data.title)).font(.story(48)).padding(.trailing,20)
                     ForEach(data.views) { one in
@@ -181,7 +185,7 @@ struct MuseumTV: View {
             guard data==nil else {return}
             let id=id
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
-            open=view?.split(separator:"/").first.map(String.init) ?? read.views.first?.id ?? ""
+            open=view?.split(separator:"/").first.map(String.init) ?? (id=="cultures" ? "":read.views.first?.id ?? "")
             if let name=view?.split(separator:"/").dropFirst().first.map(String.init),open=="halls" {hall=read.views.first?.halls.firstIndex { $0.id==name }.map { $0+1 }}
             data=read
             Music.shared.set(read.scene.map { .init(area:$0.area,from:$0.from,to:$0.to) } ?? (id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="slavetrade" ? .init(area:"ť",from:1700,to:1850):id=="enlightenment" ? .init(area:"ą",from:1740,to:1800):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start))
@@ -193,6 +197,8 @@ struct Halls: View {
     let wing:MuseumData.Wing
     let tr:Lang
     var start:Int?=nil
+    /// The way from the last hall into the wings beside this one.
+    var beside:[(name:[String],icon:String,enter:()->Void)]=[]
     @FocusState private var focused:String?
     /// A hall must not have the same id as its button above, or the page scrolls to the button.
     private struct Room:Identifiable {let index:Int;var id:String {"room \(index)"}}
@@ -225,7 +231,12 @@ struct Halls: View {
                             }
                         }.padding(.horizontal,90).padding(.bottom,26)
                     }
-                    ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],number:room.index+1,tr:tr,focused:$focused) }
+                    ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],frieze:wing.frieze,number:room.index+1,tr:tr,focused:$focused) }
+                    if !beside.isEmpty {
+                        HStack(spacing:16) {
+                            ForEach(beside.indices,id:\.self) { i in Button(action:beside[i].enter) {Label(tr(beside[i].name),systemImage:beside[i].icon)}.buttonStyle(.tv).accessibilityIdentifier("beside \(i+1)") }
+                        }.padding(.horizontal,90).padding(.top,30).frame(maxWidth:.infinity,alignment:.leading).focusSection()
+                    }
                     if let note=wing.note {Reading {Text(tr(note)).foregroundStyle(Color.quiet)}.padding(.horizontal,74).padding(.vertical,30)}
                 }.padding(.bottom,40)
             }.focusSection()
@@ -243,6 +254,7 @@ struct Halls: View {
 /// A room: what it is about, then a row for the wall, one for the floor and one for the showcase.
 private struct HallView: View {
     let hall:MuseumData.Hall
+    let frieze:String?
     let number:Int
     let tr:Lang
     @FocusState.Binding var focused:String?
@@ -285,7 +297,8 @@ private struct HallView: View {
             if let doors=hall.doors {Doors(doors:doors,tr:tr).padding(.horizontal,90)}
             if let books=hall.books {BookShelf(books:books,tr:tr)}
         }
-        .padding(.vertical,40).foregroundStyle(.white)
+        .padding(.vertical,40).padding(.top,frieze==nil ? 0:36).foregroundStyle(.white)
+        .overlay(alignment:.top) {if let frieze {Frieze(file:frieze).padding(.top,16)}}
         .background {LinearGradient(colors:[Color(hex:hall.wall).mix(with:.white,by:0.06),Color(hex:hall.wall).mix(with:.black,by:0.22)],startPoint:.top,endPoint:.bottom)}
     }
     private func shelf(_ row:Int,_ items:[MuseumData.Item])->some View {
@@ -299,6 +312,83 @@ private struct HallView: View {
                 }
             }.frame(height:Exhibit.shelf(items,row),alignment:.bottom).padding(.horizontal,90).padding(.vertical,24)
         }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
+    }
+}
+
+/// The band of ornaments along the wall of a culture: one tile, repeated.
+private struct Frieze: View {
+    let file:String
+    @State private var tile:UIImage?
+    var body: some View {
+        Color.clear.frame(height:28).overlay {if let tile {Image(uiImage:tile).resizable(resizingMode:.tile)}}.opacity(0.72).accessibilityHidden(true)
+            .task(id:file) {
+                let file=file
+                // 72 pixels high, so that three of them make a point of the website and the tile is 28 points high.
+                tile=await Task.detached { CollectionFiles.image(file).flatMap { $0.cgImage }.map { UIImage(cgImage:$0,scale:72/28,orientation:.up) } }.value
+            }
+    }
+}
+
+/// The wing of the cultures: thirteen gates, and behind each the halls of one culture.
+private struct CultureWings: View {
+    let data:MuseumData
+    let tr:Lang
+    @Binding var open:String
+    /// Who came through a gate returns to it.
+    @State private var last:String?
+    @FocusState private var focused:String?
+    var body: some View {
+        if let wing=data.views.first(where:{ $0.id==open }) {
+            HStack(spacing:14) {
+                Text(tr(wing.tab)).font(.story(48)).padding(.trailing,8)
+                if let count=wing.count {Text(tr(count)).font(.small).foregroundStyle(Color.quiet).padding(.trailing,12)}
+                Button {leave()} label: {Label(tr("All cultures","Alle Kulturen"),systemImage:"square.grid.3x2")}.buttonStyle(.tv).accessibilityIdentifier("gates")
+                Spacer()
+                MusicButton(tr:tr)
+            }.padding(.horizontal,90).focusSection()
+            Halls(wing:wing,tr:tr,beside:(wing.next ?? []).enumerated().compactMap { i,id in
+                data.views.first { $0.id==id }.map { one in (one.tab,i==0 ? "arrow.left":"arrow.right",{ last=id;open=id }) }
+            }).id(wing.id)
+                .onExitCommand(perform:last==nil ? nil:{ leave() })
+        }else {
+            HStack {
+                Text(tr(data.title)).font(.story(48))
+                Spacer()
+                NavigationLink(value:Destination.science(.init())) {Label(tr("Halls of the fields","Säle der Gebiete"),systemImage:"lightbulb")}.buttonStyle(.tv).accessibilityIdentifier("fields")
+                MusicButton(tr:tr)
+            }.padding(.horizontal,90).focusSection()
+            ScrollView {
+                VStack(alignment:.leading,spacing:26) {
+                    Text(tr("Nobody invented science alone. Babylon counted the nights, India gave us zero, Alexandria measured the Earth, Baghdad translated and tested, and each built on the others. Every culture has a hall of its own here.",
+                            "Niemand hat die Wissenschaft allein erfunden. Babylon zählte die Nächte, Indien gab uns die Null, Alexandria vermaß die Erde, Bagdad übersetzte und prüfte, und jeder baute auf den anderen auf. Jede Kultur hat hier einen eigenen Saal."))
+                        .font(.system(size:26)).lineSpacing(4).foregroundStyle(Color.quiet).frame(maxWidth:1400,alignment:.leading).fixedSize(horizontal:false,vertical:true)
+                    LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:24),count:5),spacing:28) {
+                        ForEach(data.views) { one in
+                            Button {last=one.id;open=one.id} label: {gate(one)}.buttonStyle(CoverButton()).focused($focused,equals:one.id)
+                                .accessibilityLabel(tr(one.tab)+", "+tr(one.count ?? [""])).accessibilityIdentifier("gate "+one.id)
+                        }
+                    }.focusSection()
+                }.padding(.horizontal,90).padding(.top,10).padding(.bottom,70)
+            }
+            .task {
+                guard let last else {return}
+                try? await Task.sleep(for:.milliseconds(80))
+                focused=last
+            }
+        }
+    }
+    private func leave() {last=last ?? open;open=""}
+    private func gate(_ wing:MuseumData.Wing)->some View {
+        let wall=Color(hex:wing.wall ?? "#53655c")
+        return VStack(spacing:8) {
+            if let frieze=wing.frieze {Frieze(file:frieze).padding(.top,12)}
+            ZStack {
+                UnevenRoundedRectangle(topLeadingRadius:100,topTrailingRadius:100).fill(.black.opacity(0.24))
+                if let picture=wing.picture {DrawingImage(file:picture,size:480,ground:.clear).padding(18).shadow(color:.black.opacity(0.4),radius:8,y:5)}
+            }.frame(width:210,height:200)
+            Text(tr(wing.tab)).font(.system(size:25,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.7).padding(.horizontal,14)
+            if let count=wing.count {Text(tr(count)).font(.system(size:19)).opacity(0.85).padding(.bottom,16)}
+        }.foregroundStyle(.white).frame(maxWidth:.infinity).background(LinearGradient(colors:[wall.mix(with:.white,by:0.06),wall.mix(with:.black,by:0.22)],startPoint:.top,endPoint:.bottom))
     }
 }
 
@@ -406,6 +496,8 @@ private struct Exhibit: View {
         switch item.frame {
         case "scroll": picture.padding(.horizontal,16).padding(.vertical,34).background(LinearGradient(colors:[Color(hex:"#8a7a4e"),Color(hex:"#6f6340")],startPoint:.top,endPoint:.bottom)).overlay(alignment:.bottom) {Capsule().fill(Color(hex:"#2a1c12")).frame(height:12).padding(.horizontal,-10)}.shadow(radius:8,y:6)
         case nil: picture.shadow(color:.black.opacity(0.35),radius:9,y:6)
+        // A simplified drawing on a panel of pale card.
+        case "card": picture.padding(14).background(LinearGradient(colors:[Color(hex:"#f7f3e8"),Color(hex:"#e6dfce")],startPoint:.topLeading,endPoint:.bottomTrailing),in:RoundedRectangle(cornerRadius:4)).shadow(color:.black.opacity(0.35),radius:9,y:6)
         case let frame?:
             let tone=frame=="gilt" ? "#b8924a":frame=="walnut" ? "#5b3a22":frame=="plan" ? "#4a3826":frame=="panel" ? "#8f6c34":"#1d1d1d"
             picture.background(Color(hex:"#f4ecd8")).padding(4).background(Color(hex:tone).mix(with:.black,by:0.35)).padding(12).background(LinearGradient(colors:[Color(hex:tone).mix(with:.white,by:0.18),Color(hex:tone)],startPoint:.topLeading,endPoint:.bottomTrailing)).shadow(color:.black.opacity(0.45),radius:10,y:8)

@@ -766,6 +766,34 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(step.exists)
     }
 
+    /// The gates of the cultures lead into their halls, from there to an entry and back, and on into the next wing.
+    func testCultures() {
+        let app=launch("museum/cultures"),gate=app.buttons["gate greek"]
+        XCTAssertTrue(gate.waitForExistence(timeout:40))
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'gate '")).count,13)
+        focus(gate,.down,in:app)
+        snapshot("Gates of the cultures")
+        focus(app.buttons["gate egyptian"],.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["gates"].waitForExistence(timeout:10))
+        XCTAssertTrue(app.staticTexts["1850 BCE – 1455 BCE"].waitForExistence(timeout:10))
+        let piece=app.buttons.matching(NSPredicate(format:"identifier BEGINSWITH 'exhibit '")).firstMatch
+        focus(piece,.down,in:app)
+        snapshot("Hall of the Egyptians")
+        remote.press(.select);sleep(3)
+        XCTAssertFalse(app.buttons["gates"].exists)
+        // Back leads to the piece in its hall, not into the collection.
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["gates"].waitForExistence(timeout:10))
+        focus(app.buttons["beside 2"],.down,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["1800 BCE – 350 BCE"].waitForExistence(timeout:10))
+        remote.press(.menu)
+        XCTAssertTrue(app.buttons["gate mesopotamian"].waitForExistence(timeout:10))
+        sleep(1)
+        XCTAssertTrue(app.buttons["gate mesopotamian"].hasFocus)
+    }
+
     /// The sites of Denmark: a period changes the count, a town is reached, and close by a site opens its record.
     func testHeritage() {
         let app=launch("heritage",["-at","56.45,10.03,12"]),count=app.staticTexts["heritageCount"],stage=app.descendants(matching:.any)["heritageStage"].firstMatch

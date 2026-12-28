@@ -133,6 +133,9 @@ enum Destination: Hashable {
         case "#science":
             if let id=value("astronomer") {return .astronomer(id)}
             if has("astronomers") {return .museum("astronomers")}
+            // A culture alone has halls of its own. Together with a field it stays a filter.
+            if has("cultures") {return .museum("cultures")}
+            if let id=value("culture"),!has("field"),!has("entry") {return .museum("cultures",view:id)}
             return has("bench") ? .laboratory("open"):nil
         case "#art","#music":
             let mode=parts[0]=="#music" ? "musician":"artist"
@@ -225,6 +228,8 @@ struct StartData: Decodable, Sendable {
     let register:[Model]
     /// What happened to three of the liners, on the map.
     let linerEvents:[Tale]
+    /// Figures for the top of the page, from scripts/counts.mjs.
+    let models,museums,castles,plans,relatives:Int
     static let shared:StartData?=CollectionFiles.read("start")
 }
 
@@ -299,7 +304,7 @@ struct Section: Identifiable {
                     Entry(title:["Napoleon","Napoleon"],route:.museum("napoleon")),Entry(title:["The march on Moscow","Der Marsch nach Moskau"],route:.museum("napoleon",view:"march")),
                     Entry(title:["Museum of the Enlightenment","Museum der Aufklärung"],route:.museum("enlightenment")),Entry(title:["Schiller’s room","Schillers Zimmer"],route:.museum("enlightenment",view:"schiller")),
                     Entry(title:["Museum of the slave trade","Museum des Sklavenhandels"],route:.museum("slavetrade")),
-                    Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
+                    Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),Entry(title:["Knowledge of the cultures","Wissen der Kulturen"],route:.museum("cultures")),
                     Entry(title:["German history","Deutsche Geschichte"],route:.museum("germany")),Entry(title:["Danish history","Dänische Geschichte"],route:.museum("denmark")),Entry(title:["Greece and Rome","Griechenland und Rom"],route:.museum("antiquity")),
                     Entry(title:["Reading inscriptions","Inschriften lesen"],route:.museum("antiquity",view:"extra")),Entry(title:["Egyptian museum","Ägyptisches Museum"],route:.museum("egypt")),Entry(title:["From mastaba to pyramid","Von der Mastaba zur Pyramide"],route:.museum("egypt",view:"extra")),
                     Entry(title:["Archaeological sites","Archäologische Stätten"],route:.museum("sites")),Entry(title:["Cities on the table","Städte auf dem Tisch"],route:.museum("cities")),
@@ -592,6 +597,7 @@ struct CollectionHome: View {
         }
         if parts.first=="leaders" {return [.leaders(parts.count>1 ? String(parts[1]):nil)]}
         if parts.first=="leader",parts.count>1 {return [.leader(String(parts[1]))]}
+        if parts.first=="journey",parts.count>1 {return [.journey(String(parts[1]))]}
         if parts.first=="piece",parts.count>2 {return [.piece(String(parts[1]),String(parts[2]))]}
         if parts.first=="stone",parts.count>2 {return [.stone(String(parts[1]),String(parts[2]))]}
         if parts.first=="site",parts.count>1 {return [.site(String(parts[1]))]}
@@ -740,24 +746,36 @@ private struct StartHeader: View {
                         let text=query.trimmingCharacters(in:.whitespaces)
                         if !text.isEmpty {search(text)}
                     }.frame(width:620)
+            }.focusSection()
+            // The figures of the website, with the map sheets of the app.
+            HStack(alignment:.top,spacing:34) {
                 figure(tr.number(Self.entries),tr("events and journeys","Ereignisse und Reisen"))
                 figure(tr.number(BattleInfo.all.count),tr("animated battles","animierte Schlachten"))
                 figure(tr.number(Region.all.reduce(0) { $0+$1.layers.count }),tr("regional map sheets","regionale Kartenblätter"))
-            }.focusSection()
+                if let n=StartData.shared {
+                    figure(tr.number(n.models),tr("ships, vehicles and armies","Schiffe, Fahrzeuge und Armeen"))
+                    figure(tr.number(n.museums),tr("museums","Museen"))
+                    figure(tr.number(n.castles),tr("castles in 3D","Burgen in 3D"))
+                    figure(tr.number(n.plans),tr("plans of cities and buildings","Pläne von Städten und Bauten"))
+                    figure(tr.number(n.relatives),tr("people in family trees","Menschen in Stammbäumen"))
+                }
+            }.padding(.top,8)
         }
         .padding(.horizontal,90).padding(.top,50).padding(.bottom,40)
         .background {
             ZStack {
                 if let picture {Color.clear.overlay {Image(uiImage:picture).resizable().scaledToFill()}.clipped()}
                 LinearGradient(colors:[Color.surface.opacity(0.94),Color.surface.opacity(0.86),Color.surface.opacity(0.35)],startPoint:.leading,endPoint:.trailing)
+                // The figures reach far to the right, where the map would show through them.
+                LinearGradient(colors:[Color.surface.opacity(0),Color.surface.opacity(0.8)],startPoint:.center,endPoint:.bottom)
             }
         }
         .task {picture=await Task.detached {CollectionFiles.image("start-header.webp",limit:1920)}.value}
     }
     private func figure(_ value:String,_ name:String)->some View {
         VStack(alignment:.leading,spacing:2) {
-            Text(value).font(.system(size:36,weight:.bold)).monospacedDigit()
-            Text(name).font(.small)
+            Text(value).font(.system(size:32,weight:.bold)).monospacedDigit()
+            Text(name).font(.system(size:18)).lineLimit(1).minimumScaleFactor(0.8)
         }.accessibilityElement(children:.combine)
     }
 }
