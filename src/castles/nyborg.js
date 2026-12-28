@@ -4,6 +4,7 @@ import {lakes,nordic} from './nordic.js'
 import {props} from './props.js'
 import {drawTown,townOf} from './town.js'
 import around from './towns/nyborg.js'
+import {drawFortress,FORTRESS,fortressLand,LAST} from './nyborgTown.js'
 
 // Nyborg. Outlines of the royal wing, the great tower, the waters and the houses from OpenStreetMap in metres around 10.78675 E, 55.31273 N.
 // Heights and windows by scale from photographs of the west, the north, the south and the court side. Level 0 is the lawn in the west.
@@ -12,14 +13,15 @@ const LAKE=-2.4,LONG=62.1,DEEP=11.6,EAVES=10.5,HIGH=12.7,RIDGE=19.2,PART=23.6
 const Q=(u,w)=>[-15.1+u*.3238+w*.946,-26.98+u*.946-w*.3238]
 const moat=[[-212,-65],[-191,-74],[-178,-73],[-156,-32],[-142,4],[-135,36],[-133,92],[-133,160],[-131,171],[-123,180],[-104,185],[-95,182],[-89,175],[-84,100],[-80,73],[-68,57],[-84,-6],[-66,-13],[-66,-15],[-85,-11],[-86,-18],[-106,-87],[-110,-90],[-139,-94],[-146,-99],[-214,-210],[-219,-240],[-217,-245],[-100,-244],[-87,-247],[-74,-243],[-61,-230],[-4,-244],[2,-249],[5,-262],[10,-270],[108,-330],[137,-352],[134,-358],[124,-361],[39,-315],[-2,-286],[-24,-259],[-37,-254],[-52,-253],[-79,-259],[-112,-261],[-223,-264],[-238,-258],[-250,-239],[-255,-219],[-253,-210],[-213,-137],[-188,-98],[-216,-86]]
 const lake=[[143,-42],[140,-20],[138,-20],[134,18],[121,53],[100,89],[93,93],[85,91],[80,89],[79,84],[98,51],[104,26],[105,-41],[98,-74],[87,-75],[49,-108],[36,-114],[23,-116],[-18,-118],[-26,-115],[-32,-111],[-34,-99],[-32,-84],[-27,-71],[-12,-55],[-10,-50],[63,-43],[78,-35],[81,-12],[85,3],[79,38],[69,50],[58,56],[32,58],[36,68],[42,75],[70,99],[88,108],[96,109],[108,106],[115,99],[144,18],[147,-11],[143,-16],[146,-42]]
-const water=lakes([moat,lake],{water:LAKE,deep:2,bank:4})
+const water=lakes([moat,lake],{water:LAKE,deep:2,bank:4}),pond=lakes([lake],{water:LAKE,deep:2,bank:4})
 const soft=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
 /* The ramparts: lines of their crest and their height. */
 const crests=[[[-96,-190],[-79,-130],[-38,17],7.6],[[-160,-226],[-96,-190],[-79,-130],7.2]]
 const off=([ax,az],[bx,bz],x,z)=>{const ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez)));return Math.hypot(ax+ex*t-x,az+ez*t-z)}
 const court=[Q(-1.6,DEEP),[9.5,-35],[14.5,-19],[24,14],[25,34],[15.5,30]]
 const town=townOf(around)
-export function land(x,z,natural){
+export function land(x,z,natural,year){
+  if(year<=LAST){const low=.9*soft(Math.max(-z,x),30,46);return fortressLand(x,z,natural,within(court,x,z)?.1:pond(x,z,-.2-low*(1-soft(Math.hypot(x-10,z),90,180))))}
   const d=Math.hypot(x-10,z);let y=(Math.max(-1.2,Math.min(2.5,natural))+.2)*soft(d,90,260)-.2
   if(d>300)y=town.dry(x,z)?Math.max(-1.9,y+(natural-y)*soft(d,300,520)):LAKE-3
   if(z<-33||x>30)y-=.9*soft(z<-33?-z:x,30,46)*(1-soft(d,90,180))
@@ -30,7 +32,7 @@ export function land(x,z,natural){
 const RED='#ae8067',OLD='#b7967a',TILE='#bf7250',DARK='#2c2422',BLACK='#33302e',LIME='#e2dccd',STONE='#97938a'
 
 export function build(k,ground){
-  const m=mason(k,{stone:RED,trim:RED,roof:TILE,metal:'#333'}),{rows,ledge,block,arch,loose}=m,n=nordic(k,m,{brick:'#935f4a',pale:LIME,tile:TILE,iron:'#33302e'}),{person,tree,boat,banner}=props(k,ground),{roll}=k,{patches,boulder,slope,wall}=n
+  const m=mason(k,{stone:RED,trim:RED,roof:TILE,metal:'#333'}),{rows,ledge,block,arch,loose}=m,n=nordic(k,m,{brick:'#935f4a',pale:LIME,tile:TILE,iron:'#33302e'}),own=props(k,ground),{person,tree,boat,banner}=own,{roll}=k,{patches,boulder,slope,wall}=n
   const story=(name,text,draw)=>k.using({item:{name,text}},draw),brick=(draw,ink=RED)=>k.using({ink,kind:BRICK},draw),mix=(a,b)=>a+(b-a)*roll(),V=([x,z],y)=>[x,y,z]
   const lead={rim:0,frame:null,bars:[3,7,'#4d4a45'],deep:.22,sill:true,ink:'#9d6d58',n:1},big={...lead,w:1.8,h:2.9,kind:'round',over:true},hall={...lead,w:1.15,h:2.1,kind:'round',over:true,bars:[2,5,'#4d4a45']},oak={...lead,w:1.35,h:1.75,kind:'rect',over:false,bars:[2,5,'#4d4a45'],frame:[BLACK,.09],sill:false},gap={n:1,w:.55,h:.55,kind:'round',over:false,sill:false,back:'dark',deep:.5},slit={...gap,w:.24,h:1.1,kind:'rect'},hole={...gap,w:.26,h:.26,kind:'rect'}
   const warm={inks:['#b99679','#a67a63','#bb9a80','#ad866c','#a07060','#b48f74']},cross=(f,u,y,s=.7)=>loose(BLACK,IRON,()=>block(f,u-.035,u+.035,y-s,y+s,.07))
@@ -90,6 +92,10 @@ export function build(k,ground){
     for(const f of F){patches(f,0,f.long,-.8,9.1,420,o,warm);for(let i=0;i<8;i++){cross(f,1.4+i*1.75,mix(5.6,6.4),.35);loose(DARK,PLAIN,()=>{for(const y of [2.4,4.6,7.4])block(f,1.1+i*1.8,1.28+i*1.8,y,y+.18,.012)})}loose('#8c5b47',PLAIN,()=>block(f,0,f.long,9.12,9.4,.14))}
     k.using({ink:'#a97a55',kind:TILES},()=>k.roof(F[0].frame(7.25,-7.4),14.6,14.8,9.3,5,{over:.6,hip:6.2}))
   }))
+  // What only stands there today, and the fortress town before the ramparts were razed.
+  k.using({span:[-1e4,LAST]},()=>drawFortress(k,(x,z)=>ground(x,z,FORTRESS),own,n))
+  k.using({span:[LAST+1,1e4]},today)
+  function today(){
   story(['Court wall and guns','Hofmauer und Geschütze'],['Old iron guns look over the low wall towards the castle lake.','Alte Eisenkanonen blicken über die niedrige Mauer auf den Schlosssee.'],()=>{
     const p=[Q(-1,DEEP-.1),[9.5,-35],[14.5,-19]];for(let i=0;i<2;i++){const f=face(p[i],p[i+1]);brick(()=>{k.solid([f.at(0,0),f.at(f.long,0),f.at(f.long,-.55),f.at(0,-.55)],-2.4,.75);patches(f,0,f.long,-1.4,.6,90,[],warm)});loose('#9c6450',TILES,()=>block(f,0,f.long,.75,.87,.06,-.61))}
     for(const [x,z,t] of [[1.5,-29,330],[5.8,-31,350]])n.gun(x,z,t,.1,{wood:'#2b2a2a',barrel:'#34373a'});for(const [x,z,t] of [[27.5,55,60],[30,59,60]])n.gun(x,z,t,ground(x,z),{wood:'#2b2a2a',barrel:'#34373a'})
@@ -117,16 +123,20 @@ export function build(k,ground){
   for(const [x,z,h] of [[-24,-50,15],[43,-26,14],[48,20,8],[30,-30,9],[88,-24,12],[-27,58,13],[-36,72,14],[40,62,7],[36,52,6],[12,-46,5],[26,-46,4],[60,-46,5]])tree(x,z,{h})
   for(const [x,z,t] of [[-30,10,100],[-29,11,280],[-12,42,60],[14,-10,200],[20,8,20],[22,6,200],[30,30,300],[8,44,150],[60,14,10],[-22,-30,170],[24,44,90],[-6,46,0]])person(x,z,t,{coat:['#7d2f2a','#39506b','#6d6a3e','#8a7a66'][Math.floor(roll()*4)]})
   banner(33,28,ground(33,28),{h:11,wide:2.6,high:1.9,ink:'#b3202c',mark:'cross'});boat(40,-80,LAKE,60)
+  }
 }
 
 export const castle={
-  id:'nyborg',name:['Nyborg Castle','Schloss Nyborg'],place:['Denmark','Dänemark'],spot:[10.78675,55.31273],zero:4,dem:'nyborg',usual:2015,seed:43,reach:170,
+  id:'nyborg',name:['Nyborg Castle','Schloss Nyborg'],place:['Denmark','Dänemark'],spot:[10.78675,55.31273],zero:4,dem:'nyborg',usual:2015,seed:43,reach:170,wide:9,lands:[LAST],shade:[90,10,300],
   soil:{uGrass:'#6f8c42',uDry:'#83904f',uSoil:'#827a5e',uRock:'#7c7c5a',uTree:'#465d2d'},sun:[238,36],air:['#86acd2','#dbe4e6'],haze:.00016,sea:{y:LAKE,ink:'#46606c'},fade:[600,1050],fields:0,farthest:600,
-  stages:[[2015,['As restored, about 2015','Wie restauriert, um 2015'],['The royal wing, the Knud’s Tower and the yellow houses before the building works that began in the 2010s.','Der Königsflügel, der Knudsturm und die gelben Häuser vor den Bauarbeiten, die in den 2010er Jahren begannen.']]],
+  stages:[[FORTRESS,['The fortress town, about 1760','Die Festungsstadt, um 1760'],['The town within its ramparts, before the bridge at the land gate gave way to a bank of earth in 1764 and before the fire of 1797. Moats, lanes, church and land gate stand where they are today. The south side, the ravelin, the harbour, all heights and the single houses are reconstructed. The castle is shown as it looks since 1923.','Die Stadt in ihren Wällen, bevor 1764 ein Damm die Brücke am Landtor ersetzte und 1797 ein Brand die halbe Stadt zerstörte. Gräben, Gassen, Kirche und Landtor liegen, wo sie heute sind. Die Südseite, der Ravelin, der Hafen, alle Höhen und die einzelnen Häuser sind rekonstruiert. Das Schloss ist so gezeigt, wie es seit 1923 aussieht.']],
+    [2015,['As restored, about 2015','Wie restauriert, um 2015'],['The royal wing, the Knud’s Tower and the yellow houses before the building works that began in the 2010s.','Der Königsflügel, der Knudsturm und die gelben Häuser vor den Bauarbeiten, die in den 2010er Jahren begannen.']]],
   home:[[0,8,4],248,12,88],cover:[[1,8,6],246,11,76],mini:{view:[[4,6,2],240,28,150],foot:-2},
   sights:[
     [['Stepped gable and south tower','Treppengiebel und Südturm'],[7,10,29],205,3,40],[['West front','Westfront'],[-6,8,4],262,5,54],[['Timber privy','Fachwerkerker'],[-8,9,-6],232,2,20],[['North tower','Nordturm'],[-11,9,-27],325,3,44],
-    [['Court side','Hofseite'],[6,7,-2],80,9,56],[['Knud’s Tower','Knudsturm'],[62,5,0],242,8,46],[['Castle, ramparts and moats','Schloss, Wälle und Gräben'],[0,0,0],222,40,260]
+    [['Court side','Hofseite'],[6,7,-2],80,9,56],[['Knud’s Tower','Knudsturm'],[62,5,0],242,8,46],[['Castle, ramparts and moats','Schloss, Wälle und Gräben'],[0,0,0],222,40,260],
+    [['Fortress town, 1760','Festungsstadt, 1760'],[230,0,0],205,38,800,FORTRESS],[['Land gate, 1760','Landtor, 1760'],[170,4,-177],62,9,75,FORTRESS],[['Market square, 1760','Marktplatz, 1760'],[190,3,0],200,22,110,FORTRESS],
+    [['Queen’s Bastion, 1760','Dronningens Bastion, 1760'],[-140,2,-190],300,20,240,FORTRESS],[['Harbour, 1760','Hafen, 1760'],[345,4,330],165,14,230,FORTRESS]
   ],
   cuts:[],
   story:[
@@ -134,7 +144,7 @@ export const castle={
     ['The Swedish wars of 1658 to 1660 damaged it badly. Most of the castle was pulled down over the next centuries, and the rest held grain and weapons for the garrison. After the soldiers had left in 1913, Mogens Clemmensen restored the royal wing from 1917 to 1923 and gave it back an older shape. It has been a museum since.','Die Schwedenkriege von 1658 bis 1660 trafen es schwer. In den folgenden Jahrhunderten riss man den größten Teil ab, der Rest diente der Garnison als Lager für Korn und Waffen. Nachdem die Soldaten 1913 abgezogen waren, stellte Mogens Clemmensen den Königsflügel von 1917 bis 1923 wieder her und gab ihm eine ältere Gestalt zurück. Seitdem ist er ein Museum.']
   ],
   themes:[],
-  sources:[['lex.dk: Nyborg Slot','https://lex.dk/Nyborg_Slot'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
-  about:['The outlines of the wing, the tower, the waters and the houses follow OpenStreetMap. Heights and windows were read by scale from photographs of the west, north, south and court sides. Expected error: about one metre in height, up to two metres along the long west front. The heights of the ramparts are estimated. The houses of the town stand on their real outlines, their heights are partly recorded and partly estimated, and their windows and colours are only a likeness. The newer buildings of the museum are not shown, nor is the inside.','Die Umrisse des Flügels, des Turms, der Gewässer und der Häuser folgen OpenStreetMap. Höhen und Fenster wurden nach Maßstab aus Fotografien der West-, Nord-, Süd- und Hofseite abgelesen. Erwarteter Fehler: etwa ein Meter in der Höhe, bis zu zwei Meter entlang der langen Westfront. Die Höhen der Wälle sind geschätzt. Die Häuser der Stadt stehen auf ihren wirklichen Umrissen, ihre Höhen sind teils verzeichnet, teils geschätzt, ihre Fenster und Farben nur sinngemäß. Die neueren Bauten des Museums und das Innere sind nicht dargestellt.'],
+  sources:[['lex.dk: Nyborg Slot','https://lex.dk/Nyborg_Slot'],['Trap Danmark: Nyborgs historie','https://trap.lex.dk/Nyborgs_historie'],['Ingeniøren: Fæstning Nyborg','https://ing.dk/artikel/faestning-nyborg'],['Trap Danmark: map of Nyborg, 1899','https://commons.wikimedia.org/wiki/File:Nyborg_1899.jpg'],['VisitNyborg: Town and fortress','https://www.visitnyborg.com/nyborg/highlights/history/town-and-fortress-walkers-guide'],['OpenStreetMap','https://www.openstreetmap.org/copyright']],
+  about:['The outlines of the wing, the tower, the waters and the houses follow OpenStreetMap. Heights and windows were read by scale from photographs of the west, north, south and court sides. Expected error: about one metre in height, up to two metres along the long west front. The heights of the ramparts are estimated. The houses of the town stand on their real outlines, their heights are partly recorded and partly estimated, and their windows and colours are only a likeness. The newer buildings of the museum are not shown, nor is the inside. For 1760 the moats, the lanes, the church and the land gate follow OpenStreetMap and a town map of 1899. The King’s Bastion, the south front, the ravelin, the shore, the harbour gate, the town hall, all heights of the works and the houses are reconstructed or invented, and all waters lie on one level, though the eastern moat was about three metres lower.','Die Umrisse des Flügels, des Turms, der Gewässer und der Häuser folgen OpenStreetMap. Höhen und Fenster wurden nach Maßstab aus Fotografien der West-, Nord-, Süd- und Hofseite abgelesen. Erwarteter Fehler: etwa ein Meter in der Höhe, bis zu zwei Meter entlang der langen Westfront. Die Höhen der Wälle sind geschätzt. Die Häuser der Stadt stehen auf ihren wirklichen Umrissen, ihre Höhen sind teils verzeichnet, teils geschätzt, ihre Fenster und Farben nur sinngemäß. Die neueren Bauten des Museums und das Innere sind nicht dargestellt. Für 1760 folgen Gräben, Gassen, Kirche und Landtor OpenStreetMap und einem Stadtplan von 1899. Die Kongens Bastion, die Südfront, der Ravelin, das Ufer, das Strandtor, das Rathaus, alle Höhen der Werke und die Häuser sind rekonstruiert oder erfunden, und alle Gewässer liegen auf einer Höhe, obwohl der östliche Graben etwa drei Meter tiefer lag.'],
   land,build
 }

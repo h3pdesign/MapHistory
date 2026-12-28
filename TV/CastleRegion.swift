@@ -8,29 +8,33 @@ struct CastleRegion: Sendable {
     struct Wood:Decodable,Sendable {let broad,count:Int;let low,high:[Float]}
     /// A tree 1 high.
     struct Form:Sendable {let count:Int;let at,side,wall,ink:Data}
-    /// A piece of the land. spot: the palace whose close ground it is.
-    struct Piece:Sendable {let from,count:Int;let spot:Int?;let low,high:SIMD3<Float>}
+    /// A piece of the land. spot: the palace whose close ground it is, ground: the one of `grounds` whose picture it bears.
+    struct Piece:Sendable {let from,count:Int;let spot:Int?;let ground:Int;let low,high:SIMD3<Float>}
     struct Spot:Sendable {let x,z,step:Double;let n:Int;let heights:[Float];let plan:Data?}
     /// Half the side of the square around a palace that its own survey covers, REACH in src/castles/region.js.
     static let near=246.0,planSize=1024
-    let x,z,step:Double
-    let cols,rows:Int
-    let heights:[Float]
+    /// The heights of a land and its ways, waters and woods from above, as in CastleModel.
+    struct Ground:Sendable {
+        let x,z,step:Double
+        let cols,rows:Int
+        let heights:[Float]
+        var picture:Data?
+        var size=(wide:1,high:1)
+        var wide:Double {Double(cols-1)*step}
+        var deep:Double {Double(rows-1)*step}
+        var frame:SIMD4<Float> {SIMD4(Float(x+wide/2),Float(z+deep/2),Float(wide),Float(deep))}
+        func inside(_ px:Double,_ pz:Double)->Double {min(px-x,x+wide-px,pz-z,z+deep-pz)}
+    }
+    /// The whole land, and finer ones within it.
+    let grounds:[Ground]
     let spots:[Spot]
     let land:CastleModel.Land
     let pieces:[Piece]
     let woods:[Wood]
     let trees,inks:Data
     let forms:[Form]
-    /// Ways, waters and woods from above, as in CastleModel.
-    let picture:Data?
-    let size:(wide:Int,high:Int)
     let parts:[CastleModel.Part]
     let items:[CastleModel.Item]
-
-    var wide:Double {Double(cols-1)*step}
-    var deep:Double {Double(rows-1)*step}
-    var frame:SIMD4<Float> {SIMD4(Float(x+wide/2),Float(z+deep/2),Float(wide),Float(deep))}
 
     func ground(_ px:Double,_ pz:Double)->Double {
         func between(_ h:[Float],_ n:Int,_ m:Int,_ u:Double,_ v:Double)->Double {
@@ -38,27 +42,31 @@ struct CastleRegion: Sendable {
             return (Double(h[k])*(1-a)+Double(h[k+1])*a)*(1-b)+(Double(h[k+n])*(1-a)+Double(h[k+n+1])*a)*b
         }
         for s in spots where abs(px-s.x)<Self.near && abs(pz-s.z)<Self.near {return between(s.heights,s.n,s.n,(px-s.x+Self.near)/s.step,(pz-s.z+Self.near)/s.step)}
-        return between(heights,cols,rows,(px-x)/step,(pz-z)/step)
+        func height(_ g:Ground)->Double {between(g.heights,g.cols,g.rows,(px-g.x)/g.step,(pz-g.z)/g.step)}
+        // A finer land passes into the one around it over 40 metres.
+        return grounds.dropFirst().reduce(height(grounds[0])) { y,g in
+            let t=max(0,min(1,g.inside(px,pz)/40))
+            return t<=0 ? y:height(g)*t+y*(1-t)
+        }
     }
 
     // Reading ----------------------------------------------------------------------------
 
     private struct Words:Decodable {
         struct Body:Decodable {let id:String?;let name:[String]?;let since:Double?;let count:Int;let at,wall:[[Double]];let side,ink:Int;let steps:[Int]?;let marks:[[Int]]?;let items:[CastleModel.Item]?}
-        struct Soil:Decodable {let count:Int;let at:[[Double]];let side,index:Int}
-        struct Grid:Decodable {let cols,rows:Int;let step,x,z:Double}
+        struct Soil:Decodable {let count:Int;let at:[[Double]];let side,index:Int;let inset:Int?}
+        struct Grid:Decodable {let cols,rows:Int;let step,x,z:Double;let paint:Paint}
         struct Spot:Decodable {let x,z,step:Double;let n,h,paved:Int;let land:Soil;let around:CastleBuilder.Around?}
         struct Shape:Decodable {let count,at,side,wall,ink:Int}
         struct Way:Decodable {let wide:Double;let at:[Double]}
-        struct Paint:Decodable {let ways:[Way];let waters,islands,woods:[[Double]]}
+        struct Paint:Decodable {let ways:[Way];let waters,islands,woods:[[Double]];let courts:[[Double]]?;let lawns:[[[Double]]]?}
         let palaces,houses:[Body]
-        let grid:Grid
+        let grids:[Grid]
         let soils:[Soil]
         let spots:[Spot]
         let woods:[Wood]
         let trees:Int
         let forms:[Shape]
-        let paint:Paint
     }
     /// Takes one list after the other from the file.
     private struct Lists {
@@ -105,24 +113,25 @@ struct CastleRegion: Sendable {
             parts.append(.init(solid:true,room:false,loose:false,years:(b.since ?? -1e4)...1e4,count:b.count,at:at.withUnsafeBytes { Data($0) },side:side,wall:wall.withUnsafeBytes { Data($0) },ink:ink,marks:marks,steps:b.steps,box:(low,high)))
         }
         words.palaces.forEach(body);words.houses.forEach(body)
-        let g=words.grid
-        x=g.x;z=g.z;step=g.step;cols=g.cols;rows=g.rows
-        var sum:Int32=0
-        heights=file.numbers(g.cols*g.rows,Int16.self).map { sum+=Int32($0);return Float(sum)/10 }
+        var grounds=words.grids.map { g in
+            var sum:Int32=0
+            return Ground(x:g.x,z:g.z,step:g.step,cols:g.cols,rows:g.rows,heights:file.numbers(g.cols*g.rows,Int16.self).map { sum+=Int32($0);return Float(sum)/10 })
+        }
+        func home(_ x:Double,_ z:Double)->Int {grounds.indices.last { $0==0 || grounds[$0].inside(x,z)>0 } ?? 0}
         var at:[Float]=[],side:[Float]=[],index:[UInt32]=[],pieces:[Piece]=[]
-        func soil(_ s:Words.Soil,_ spot:Int?) {
+        func soil(_ s:Words.Soil,_ spot:Int?,_ ground:Int) {
             let first=UInt32(at.count/3),from=index.count
             at+=file.close(s.count,s.at)
             let n=file.numbers(s.count*4,Int8.self)
             for i in stride(from:0,to:n.count,by:4) {side+=[Float(n[i])/127,Float(n[i+1])/127,Float(n[i+2])/127]}
             index+=file.numbers(s.index,UInt32.self).map { $0+first }
             let low=SIMD3<Float>(SIMD3(s.at[0][0],s.at[1][0],s.at[2][0]))
-            pieces.append(.init(from:from,count:s.index,spot:spot,low:low,high:low+SIMD3<Float>(SIMD3(s.at[0][1],s.at[1][1],s.at[2][1])*65535)))
+            pieces.append(.init(from:from,count:s.index,spot:spot,ground:ground,low:low,high:low+SIMD3<Float>(SIMD3(s.at[0][1],s.at[1][1],s.at[2][1])*65535)))
         }
-        for s in words.soils {soil(s,nil)}
+        for s in words.soils {soil(s,nil,(s.inset ?? -1)+1)}
         spots=words.spots.enumerated().map { i,s in
             let h=file.numbers(s.h,Float.self)
-            soil(s.land,i)
+            soil(s.land,i,home(s.x,s.z))
             return Spot(x:s.x,z:s.z,step:s.step,n:s.n,heights:h,plan:s.around.flatMap { CastleBuilder.plan($0,file.take(s.paved),Self.planSize) })
         }
         land=CastleModel.Land(years:-1e4...1e4,heights:[],at:at,side:side,index:index)
@@ -131,13 +140,15 @@ struct CastleRegion: Sendable {
         forms=words.forms.map { f in Form(count:f.count,at:file.take(f.at*4),side:file.take(f.side),wall:file.take(f.wall*4),ink:file.take(f.ink)) }
         guard file.from==file.data.count else {NSLog("Castles: the landscape has %d of %d bytes",file.data.count,file.from);return nil}
         self.parts=parts;self.items=items
-        let wide=4096,high=Int((Double(g.rows-1)/Double(g.cols-1)*4096).rounded())
-        size=(wide,high)
-        picture=Self.paint(words.paint,g,spots,trees,wide,high)
+        for (i,g) in words.grids.enumerated() {
+            let wide=i==0 ? 4096:3072,high=Int((Double(wide)*grounds[i].deep/grounds[i].wide).rounded())
+            grounds[i].size=(wide,high);grounds[i].picture=Self.paint(g.paint,grounds[i],spots,trees,wide,high)
+        }
+        self.grounds=grounds
     }
     /// Port of picture() in src/castles/regionView.js.
-    private static func paint(_ paint:Words.Paint,_ g:Words.Grid,_ spots:[Spot],_ trees:Data,_ wide:Int,_ high:Int)->Data? {
-        let k=Double(wide)/(Double(g.cols-1)*g.step)
+    private static func paint(_ paint:Words.Paint,_ g:Ground,_ spots:[Spot],_ trees:Data,_ wide:Int,_ high:Int)->Data? {
+        let k=Double(wide)/g.wide
         guard let c=CGContext(data:nil,width:wide,height:high,bitsPerComponent:8,bytesPerRow:wide*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) else {return nil}
         c.setFillColor(red:0,green:0,blue:0,alpha:1);c.fill(CGRect(x:0,y:0,width:wide,height:high))
         // From here on z runs down the picture.
@@ -145,6 +156,16 @@ struct CastleRegion: Sendable {
         c.setLineCap(.round);c.setLineJoin(.round)
         func points(_ at:[Double])->[CGPoint] {stride(from:0,to:at.count-1,by:2).map { CGPoint(x:at[$0],y:at[$0+1]) }}
         func fill(_ rings:[[Double]]) {for ring in rings where ring.count>4 {c.addLines(between:points(ring));c.closePath()};c.fillPath()}
+        if let courts=paint.courts {
+            c.setFillColor(red:1,green:0,blue:0,alpha:1)
+            for ring in courts {fill([ring])}
+            c.setFillColor(red:0,green:0,blue:0,alpha:1)
+            for rings in paint.lawns ?? [] {
+                for ring in rings where ring.count>4 {c.addLines(between:points(ring));c.closePath()}
+                c.fillPath(using:.evenOdd)
+            }
+            fill(paint.woods)
+        }
         c.setFillColor(red:0,green:1,blue:0,alpha:1);fill(paint.waters)
         c.setFillColor(red:0,green:0,blue:0,alpha:1);fill(paint.islands)
         c.setBlendMode(.plusLighter)

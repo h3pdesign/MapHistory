@@ -19,6 +19,8 @@ struct Light {
     float2 middle;
     /// Middle and size of the picture of a whole region, far away where there is none.
     float4 frame;
+    /// 0 for a finer land within a region, which does not fade at its edge.
+    float rim;
 };
 constexpr sampler smooth(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(4));
 constexpr sampler dark(filter::linear,address::clamp_to_edge,compare_func::less_equal);
@@ -120,6 +122,15 @@ else if(kind==13.){ink=float3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(float3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(float2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
+else if(kind>18.5){
+  // Rubble of uneven stones (19) and cobbles (20): cells around scattered points, the mortar where two cells meet.
+  float2 size=kind==19.?float2(.46,.27):float2(.2,.17),q=vWall/size,at=floor(q),f=q-at,first=float2(9.),second=float2(9.),own=at;float d1=9.,d2=9.;
+  for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){float2 g=float2(i,j),o=g+.12+.76*float2(hash(at+g+kind),hash((at+g)*1.7+31.))-f;float d=dot(o,o);if(d<d1){d2=d1;second=first;d1=d;first=o;own=at+g;}else if(d<d2){d2=d;second=o;}}
+  float2 way=normalize(second-first+1e-5);float gap=dot(.5*(first+second),way),blur=wide/size.y,joint=1.-smoothstep(.03,.1+blur,gap),fine=1.-smoothstep(.25,.9,blur),tone=hash(own+3.),hue=hash(own*2.3+11.);
+  ink*=1.+(tone-.5)*(kind==19.?.62:.36)*mix(.3,1.,fine);ink=mix(ink,ink*(hue>.78?float3(1.16,.88,.7):hue<.3?float3(.86,.92,.98):float3(1.04,1.,.9)),.75*fine);
+  ink=mix(ink,kind==19.?vInk.rgb*vInk.rgb*float3(.96,.93,.86):ink*.5,joint*fine*.8);bend+=(along*way.x+(abs(face.y)<.8?float3(0,1,0):float3(0,0,1))*way.y)*(1.-smoothstep(0.,.24,gap))*.34*fine;bend+=along*(grain(vAt*5.,face)-.5)*.3*near;
+  float run=abs(face.y)<.6?cloud(float2(vWall.x*1.7,vWall.y*.09)):.5;ink*=.74+.36*big+.18*(mid-.5)+.24*(run-.5);ink=mix(ink,ink*float3(.7,.73,.66),smoothstep(.55,.85,mid*.55+run*.5)*.5);
+}
 else if(kind==18.){
   // Limestone: weathered patches, beds, clefts and grain, by the place in space, so that nothing is stretched on a steep wall.
   float3 q=vAt+(float3(big,mid,grain(vAt*.21,face))-.5)*3.;float near_=1.-smoothstep(.1,.6,wide),bed=grain(q*float3(.4,1.1,.4),face),stone=grain(vAt*2.1,face),fine=grain(vAt*7.,face);
@@ -151,7 +162,7 @@ else if(kind==16.){
 float big=cloud(vAt.xz*.012),mid=cloud(vAt.xz*.11+big*5.),fine=cloud(vAt.xz*1.1),steep=1.-face.y;
 float3 ink=mix(light.grass,light.dry,smoothstep(.3,.68,mid*.55+big*.5));ink=mix(ink,light.soil,smoothstep(.5,.72,fine*.35+mid*.65)*.65);
 float rocks=smoothstep(.16,.42,steep+(fine-.5)*.25);ink=mix(ink,light.rock*(.75+.5*cloud(vAt.xy*float2(.7,2.4)+vAt.z*.7)),rocks);
-float2 rim_=abs(vAt.xz-light.frame.xy)/light.frame.zw*2.;float in_=1.-smoothstep(.95,1.,max(rim_.x,rim_.y)),d=length(vAt.xz)*(1.-in_);
+float2 rim_=abs(vAt.xz-light.frame.xy)/light.frame.zw*2.;float in_=1.-smoothstep(.95,1.,max(rim_.x,rim_.y)*light.rim),d=length(vAt.xz)*(1.-in_);
 // Fields and groves on the gentle ground further away.
 float2 plot=vAt.xz/float2(92.,61.)+cloud(vAt.xz*.003)*4.;float tone=hash(floor(plot));float2 e=min(fract(plot),1.-fract(plot));
 float field=smoothstep(330.,620.,d)*(1.-smoothstep(.05,.2,steep))*light.fields;ink=mix(ink,mix(ink,mix(light.grass*.72,light.dry*1.12,tone),.72),field);ink*=1.-field*.3*(1.-smoothstep(.0,.045,min(e.x,e.y)))*(1.-smoothstep(2000.,5000.,d));

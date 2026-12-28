@@ -196,15 +196,15 @@ def crowns(x, y, east, north):
     return files
 
 
-def planted(tall, metres, least=2.6):
-    """Trees that fill the crowns of a wood seen from above, the highest first, each with room for its own crown: rows, columns and heights."""
+def planted(tall, metres, least=2.6, room=.43):
+    """Trees that fill the crowns of a wood seen from above, the highest first, each with room for its own crown, a part of its height: rows, columns and heights."""
     rows, cols = np.nonzero(tall > least)
     order = np.argsort(-(tall[rows, cols] + np.random.default_rng(5).random(len(rows)) * 3))
     free, out = np.ones(tall.shape, bool), []
     for i, j in zip(rows[order].tolist(), cols[order].tolist()):
         if free[i, j]:
             out.append((i, j, float(tall[i, j])))
-            reach = max(2.2, .43 * tall[i, j]) / metres
+            reach = max(2.2, room * tall[i, j]) / metres
             k = math.ceil(reach)
             a, b = max(0, i - k), max(0, j - k)
             y, x = np.ogrid[a:min(tall.shape[0], i + k + 1), b:min(tall.shape[1], j + k + 1)]
@@ -222,6 +222,7 @@ BAVARIA, SAXONY = 'https://download1.bayernwolke.de/a/', 'https://geocloud.lande
 SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.de/geobasis/daten/'
 RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
 BERLIN = 'https://gdi.berlin.de/'
+WOODS = 'https://www.geoproxy.geoportal-th.de/geoproxy/services/'
 LOWER = 'https://opendata.geoservices.lgln.niedersachsen.de/'
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
@@ -229,6 +230,7 @@ MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&B
 TYROL = 'https://geoservices9.civis.bz.it/geoserver/ows?service=WCS&version=2.0.1&request=GetCoverage&coverageId=p_bz-Elevation__Digital{}Model-0.5m&format=image/tiff&subset=E({{w}},{{e}})&subset=N({{s}},{{n}})'
 CZECH = 'https://ags.cuzk.gov.cz/arcgis{0}?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=5514&imageSR=5514&size={1},{1}&format={2}&f=image'
 
+NORWAY = 'https://hoydedata.no/arcgis/rest/services/{0}/ImageServer/exportImage?bbox={{w}},{{s}},{{e}},{{n}}&bboxSR=25832&imageSR=25832&size={1},{1}&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&f=image'
 
 def each(x, y, reach, size, odd=0):
     return sorted((e + odd, n) for e, n in tiles(x - odd * 1000, y, reach, size))
@@ -247,7 +249,8 @@ def rhine(kind, start, x, y, reach, size=1):
 
 # Hesse packs each kind of data by municipality: its name there, and about where its castle lies, in kilometres. Add a line for a new one; the names stand at
 # https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path=3D-Daten and further down its links.
-HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637)}
+HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637),
+         'Werra-Meißner-Kreis/Witzenhausen': (563, 5686)}
 
 
 def hesse(kind, end, x, y, reach):
@@ -255,10 +258,16 @@ def hesse(kind, end, x, y, reach):
     place = min(HESSE, key=lambda p: math.hypot(HESSE[p][0] - x / 1000, HESSE[p][1] - y / 1000))
     assert math.hypot(HESSE[place][0] - x / 1000, HESSE[place][1] - y / 1000) < 12, 'add the municipality to HESSE'
     day = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y%m%d')
-    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip')
+    # The houses of this district lie under another spelling.
+    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip'.replace('Meißner', 'Meissner' if 'LoD2' in end else 'Meißner'))
     # Names begin in many ways, but an archive holds one kind of file; houses lie in a single one.
     pick = [f'_32_{e}_{n}_' for e, n in each(x, y, reach, 1)] if reach else ['.gml']
     return [seated(f, 25832) if f.suffix == '.jpg' else f for f in packed(url, pick, f'_{x:.0f}_{y:.0f}_{reach}')]
+
+
+def drawn_land(kind):
+    """Tiles beyond the reach of Hesse's survey, made by scripts/castle_shade.py."""
+    return sorted(cache.glob(f'shade_{kind}_*.tif'))
 
 
 def swiss(collection, ending, x, y, reach):
@@ -299,12 +308,19 @@ OFFICES = {
            lambda x, y: hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
            lambda x, y: hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
            lambda x, y: hesse('Luftbildinformationen/Digitale Orthophotos DOP20', ' - DOP20', x, y, 255)),
+    # Thuringia along the border: Hesse's tiles as far as they reach, beyond them scripts/castle_shade.py. The state's own downloads did not answer in December 2026.
+    'thhe': (25832, lambda x, y, r: [], lambda x, y: drawn_land('ground') + hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
+           lambda x, y: drawn_land('surface') + hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
+           lambda x, y: [pictured(WOODS + 'DOP' + MAP.format('th_dop', 25832), 'dop_th', x, y, 25832)]),
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
     'ni': (25832, lambda x, y, r: [fetch(f'https://lod2.opengeodata.lgln.niedersachsen.de/LoD2_32_{e}_{n}_1_ni.gml') for e, n in each(x, y, r, 1)],
            lambda x, y: [window(LOWER + 'dgm_wcs' + COVER.format('ni_dgm1'), 'dgm_ni', x, y)], lambda x, y: [window(LOWER + 'dom_wcs' + COVER.format('ni_dom1'), 'dom_ni', x, y)],
            lambda x, y: [pictured(LOWER + 'dop_wcs' + COVER.format('ni_dop').replace('tiff', 'jpeg'), 'dop_ni', x, y, 25832, size=2650)]),
+    # Norway: laser survey, ground and surface; the castles are drawn by hand.
+    'no': (25832, lambda x, y, r: [], lambda x, y: [placed(window(NORWAY.format('DTM', 1060), 'dtm_no', x, y), 25832)],
+           lambda x, y: [placed(window(NORWAY.format('DOM', 1060), 'dom_no', x, y), 25832)], lambda x, y: []),
     # Czechia (its grid is turned by up to 8 degrees, hence 300 m): the land, and a surface model of half a metre, after which castles are drawn by hand.
     'cz': (5514, lambda x, y, r: [], lambda x, y: [placed(window(CZECH.format('2/rest/services/dmr5g/ImageServer/exportImage', 600, 'tiff&pixelType=F32'), 'dmr_cz', x, y, 300), 5514)],
            lambda x, y: [placed(window(CZECH.format('2/rest/services/dmp/ImageServer/exportImage', 1200, 'tiff&pixelType=F32'), 'dmp_cz', x, y, 300), 5514)],

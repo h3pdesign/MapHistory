@@ -19,6 +19,8 @@ struct Light {
     float2 middle;
     /// Middle and size of the picture of a whole region, far away where there is none.
     float4 frame;
+    /// 0 for a finer land within a region, which does not fade at its edge.
+    float rim;
 };
 constexpr sampler smooth(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(4));
 constexpr sampler dark(filter::linear,address::clamp_to_edge,compare_func::less_equal);

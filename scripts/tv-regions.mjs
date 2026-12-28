@@ -1,9 +1,8 @@
-// The landscapes that several castles share, or a palace with its whole park, for the TV app, see src/castles/region.js. The website builds the nine
-// palaces of Potsdam in a worker.
-// Apple TV would need far too long for that, so that they are built here. castles/<region>-region.json says what lies in castles/<region>-region.mesh,
+// The landscapes that several castles share, or a palace with its whole park, for the TV app, see src/castles/region.js. The website builds them in a
+// worker. Apple TV would need far too long for that, so that they are built here. castles/<region>-region.json says what lies in castles/<region>-region.mesh,
 // one list of numbers after the other; TV/CastleRegion.swift reads them. Called by scripts/tv-castles.mjs.
 import {readFile,writeFile} from 'node:fs/promises'
-import {layOut,REACH} from '../src/castles/region.js'
+import {insets,layOut,REACH} from '../src/castles/region.js'
 import {raise} from '../src/castles/raise.js'
 import {inRegion} from '../src/castles/regionView.js'
 import {castleKit} from '../src/castles/kit.js'
@@ -32,10 +31,11 @@ function curtained({at,normal,index},grid){
 }
 /** castle: the castle that is the region itself, whose own buildings the app builds. */
 export async function packRegion(out,castle){
-  const name=castle.id,buffers=Object.fromEntries([['region',await read(name+'.region')],...await Promise.all(inRegion[name].map(async id=>[id,await read(id)]))])
-  const {grid,patches,tiles,plots,models,trees,town,paint,lawns}=layOut(name,name,buffers,{small:true}),lists=[]
-  // Its own trees, as settle() of regionView.js takes them: only near by, where the region has none.
-  for(const t of raise(castle,buffers[name],{forest:true}).trees)if(Math.max(Math.abs(t.x),Math.abs(t.z))<REACH&&!lawns.some(([x,z,r])=>Math.hypot(t.x-x,t.z-z)<r))trees.push(t)
+  const name=castle.id,buffers=Object.fromEntries([['region',await read(name+'.region')],['insets',Object.fromEntries(await Promise.all((insets[name]||[]).map(async id=>[id,await read(id+'.region')])))],...await Promise.all(inRegion[name].map(async id=>[id,await read(id)]))])
+  const {grid,patches,tiles,plots,models,trees,town,paint,lawns,insets:finer}=layOut(name,name,buffers,{small:true}),lists=[]
+  // Its own trees, as settle() of regionView.js takes them: where it has a survey only near by, because the region has none there.
+  const home=patches.some(p=>p.id===name)
+  for(const t of raise(castle,buffers[name],{forest:true}).trees)if(!home||Math.max(Math.abs(t.x),Math.abs(t.z))<REACH&&!lawns.some(([x,z,r])=>Math.hypot(t.x-x,t.z-z)<r))trees.push(t)
   const put=list=>{lists.push(Buffer.from(list.buffer,list.byteOffset,list.byteLength));return list.length}
   /** Numbers as whole ones of 16 bits: value = low + step * number. */
   const close=(list,every)=>{
@@ -47,12 +47,17 @@ export async function packRegion(out,castle){
   const land=({at,normal,index})=>({count:at.length/3,at:close(at,3),side:put(normal),index:put(index)})
   // The parts of a palace are only named as a whole here. Its own page has them all.
   const palaces=models.map(m=>{
-    if(m.id!==name)return {id:m.id,name:m.name,since:castle.since?.[m.id]??-1e4,...body(m)}
+    if(!m.garden)return {id:m.id,name:m.name,since:castle.since?.[m.id]??-1e4,...body(m)}
     const park=sorted(m);return {...body(park),marks:park.marks,items:park.items}
   }),houses=town.map(body)
   // Heights in tenths of a metre, each as the step from the one before.
-  const heights=Int16Array.from(grid.h,v=>Math.round(v*10));for(let i=heights.length-1;i>0;i--)heights[i]-=heights[i-1];put(heights)
-  const plain={cols:grid.cols,rows:grid.rows,step:grid.step,x:grid.x0,z:grid.z0},soils=[...tiles.slice(0,-1),curtained(tiles.at(-1),grid)].map(land)
+  const plain=grid=>{
+    const heights=Int16Array.from(grid.h,v=>Math.round(v*10));for(let i=heights.length-1;i>0;i--)heights[i]-=heights[i-1];put(heights)
+    return {cols:grid.cols,rows:grid.rows,step:grid.step,x:grid.x0,z:grid.z0}
+  }
+  // First the whole land, then finer ones within it. inset: the one that a tile belongs to.
+  const flat=ring=>ring.flat().map(half),grids=[{grid,paint},...finer].map(({grid,paint:p})=>({...plain(grid),paint:{ways:p.ways.map(([wide,ring])=>({wide,at:flat(ring)})),waters:rings(p.waters),islands:rings(p.islands),woods:rings(p.woods),courts:p.courts&&rings(p.courts),lawns:p.lawns?.map(rings)}}))
+  const soils=[...tiles.slice(0,-1),curtained(tiles.at(-1),grid)].map(p=>({...land(p),inset:p.inset}))
   const spots=patches.map((p,i)=>{
     const spot={id:p.id,x:p.x,z:p.z,n:p.n,step:p.step,h:put(p.h),land:land(plots[i])}
     // The app has the plan of the castle that it builds itself.
@@ -73,7 +78,6 @@ export async function packRegion(out,castle){
     return {count:sheet.n,at:put(sheet.at.slice(0,sheet.n*3)),side:put(sheet.normal.slice(0,sheet.n*4)),wall:put(sheet.uv.slice(0,sheet.n*2)),ink:put(sheet.colour.slice(0,sheet.n*4))}
   })
   await writeFile(`${out}/castles/${name}-region.mesh`,Buffer.concat(lists))
-  await writeFile(`${out}/castles/${name}-region.json`,JSON.stringify({palaces,houses,grid:plain,soils,spots,woods,trees:all.length,forms,
-    paint:{ways:paint.ways.map(([wide,ring])=>({wide,at:ring.flat().map(half)})),waters:rings(paint.waters),islands:rings(paint.islands),woods:rings(paint.woods)}}))
+  await writeFile(`${out}/castles/${name}-region.json`,JSON.stringify({palaces,houses,grids,soils,spots,woods,trees:all.length,forms}))
 }
 const conifer=t=>t.kind==='spruce'||t.kind==='fir'

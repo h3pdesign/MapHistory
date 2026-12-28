@@ -147,6 +147,7 @@ const rows=[
   ['ledreborg','castlesDenmark','Ledreborg','Schloss Ledreborg',1739,1900,11.95029,55.60544,200,11.9381,55.5985,11.9625,55.6123],
   ['hesselagergaard','castlesDenmark','Hesselagergård','Schloss Hesselagergård',1538,1900,10.76366,55.15848,70,10.7516,55.1516,10.7758,55.1654],
   ['broholm','castlesDenmark','Broholm','Schloss Broholm',1642,1900,10.72793,55.13717,91,10.7156,55.1348,10.7398,55.1486],
+  ['harridslevgaard','castlesDenmark','Harridslevgaard','Schloss Harridslevgaard',1606,1900,10.1021,55.5423,95,10.0958,55.5384,10.1086,55.5456],
   ['riberhus','castlesDenmark','Riberhus','Riberhus',1115,1175,8.75635,55.3307,110,8.7412,55.3256,8.7654,55.3394],
   ['gurre','castlesDenmark','Gurre Castle','Burg Gurre',1361,1421,12.50524,56.01936,60,12.4929,56.0125,12.5176,56.0263],
   ['kastellet','castlesDenmark','Kastellet','Kastellet',1662,1900,12.5938,55.6913,260,12.5869,55.687,12.6016,55.6952],
@@ -190,6 +191,7 @@ const rows=[
   ['wuerzburgresidenz','castlesGermany','Würzburg Residence','Würzburger Residenz',1720,1900,9.93735,49.7921,210,9.9283,49.7859,9.9497,49.7997],
   ['marienberg','castlesGermany','Marienberg Fortress','Festung Marienberg',1201,1900,9.9215,49.7898,192,9.9108,49.7829,9.9322,49.7967],
   ['coburg','castlesGermany','Veste Coburg','Veste Coburg',1225,1900,10.98154,50.26414,143,10.9707,50.2571,10.9923,50.2709],
+  ['ehrenburg','castlesGermany','Ehrenburg Palace, Coburg','Schloss Ehrenburg, Coburg',1547,1900,10.9675,50.2583,330,10.9567,50.2514,10.9783,50.2652],
   ['weissenstein','castlesGermany','Weissenstein Palace, Pommersfelden','Schloss Weißenstein, Pommersfelden',1711,1900,10.82087,49.76309,135,10.8083,49.7601,10.8297,49.7739],
   ['plassenburg','castlesGermany','Plassenburg','Plassenburg',1135,1900,11.4647,50.1082,140,11.4482,50.1011,11.4698,50.1149],
   ['eremitagebayreuth','castlesGermany','Hermitage, Bayreuth','Eremitage, Bayreuth',1715,1900,11.62485,49.94897,200,11.6193,49.9421,11.6407,49.9559],
@@ -242,6 +244,7 @@ const rows=[
   ['mespelbrunn','castlesGermany','Mespelbrunn Castle','Schloss Mespelbrunn',1427,1900,9.307,49.9054,100,9.2948,49.8986,9.3162,49.9124],
   ['hohenneuffen','castlesGermany','Hohenneuffen Castle','Burg Hohenneuffen',1100,1610,9.392,48.555,123,9.3816,48.5481,9.4024,48.5619],
   ['weibertreu','castlesGermany','Weibertreu Castle','Burg Weibertreu',1037,1515,9.28297,49.15394,62,9.2729,49.1474,9.293,49.1605],
+  ['friedewald','castlesGermany','Friedewald Castle','Wasserburg Friedewald',1476,1700,9.8565,50.8805,75,9.8466,50.8739,9.867,50.8871],
   ['oybin','castlesGermany','Oybin Castle and Monastery','Burg und Kloster Oybin',1311,1371,14.7414,50.844,99,14.7343,50.8395,14.7485,50.8485],
   ['hainewalde','castlesGermany','Hainewalde Palace','Schloss Hainewalde',1546,1900,14.7086,50.9151,87,14.7028,50.9115,14.7143,50.9187],
   ['gutenberg','castlesRhine','Gutenberg Castle','Burg Gutenberg',1150,1965,9.50045,47.06562,113,9.4903,47.0587,9.5106,47.0725],
@@ -515,7 +518,8 @@ const rows=[
   ['rhodes','castlesCrusaders','Palace of the Grand Master, Rhodes','Großmeisterpalast, Rhodos',1309,1500,28.224,36.4455,109,28.2154,36.4386,28.2326,36.4524],
   ['masyaf','castlesCrusaders','Masyaf Castle','Burg Masyaf',1140,1200,36.3432,35.0661,115,36.3336,35.0596,36.3504,35.0734],
   ['aleppo','castlesCrusaders','Citadel of Aleppo','Zitadelle von Aleppo',1200,1260,37.1625,36.1992,250,37.1539,36.1923,37.1711,36.2061],
-  ['subayba','castlesCrusaders','Subayba (Nimrod)','Subaiba (Nimrod)',1228,1260,35.7147,33.2528,250,35.7064,33.2459,35.723,33.2597]
+  ['subayba','castlesCrusaders','Subayba (Nimrod)','Subaiba (Nimrod)',1228,1260,35.7147,33.2528,250,35.7064,33.2459,35.723,33.2597],
+  ['fuessen','castlesGermany','High Castle, Füssen','Hohes Schloss Füssen',1291,1900,10.698,47.5671,150,10.6888,47.5603,10.7082,47.5735]
 ]
 // Castles on the plan of a town: they appear there from close up, in place of the simpler shapes of that plan with these names.
 const inTown={

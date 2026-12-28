@@ -22,7 +22,7 @@ final class CastleCanvas: MTKView {
     private var parts:[Part]=[],soils:[Soil]=[]
     /// Only in a landscape: the woods, one tree of each kind, the ground of each palace and that of the whole.
     private var forms:[Part]=[],trees,inks:MTLBuffer?
-    private var spots:[MTLTexture?]=[],wide:MTLTexture?
+    private var spots:[MTLTexture?]=[],wide:[MTLTexture?]=[]
     private var plan,heights,shade,shadeHeights:MTLTexture?
     private var version = -1
     private var ratio=1.5,slow=1.0/60,last=0.0
@@ -115,7 +115,7 @@ final class CastleCanvas: MTKView {
         if parts.count != model.parts.count || soils.count != model.lands.count {parts=[];soils=[]}
         plan=picture(model.plan,CastleModel.planSize,CastleModel.planSize)
         let region=model.region
-        wide=picture(region?.picture,region?.size.wide ?? 1,region?.size.high ?? 1)
+        wide=region?.grounds.map { picture($0.picture,$0.size.wide,$0.size.high) } ?? [picture(nil,1,1)]
         spots=(region?.spots ?? []).map { picture($0.plan,CastleRegion.planSize,CastleRegion.planSize) }
         trees=region.flatMap { buffer($0.trees) };inks=region.flatMap { buffer($0.inks) }
         forms=(region?.forms ?? []).compactMap { f in
@@ -187,7 +187,8 @@ final class CastleCanvas: MTKView {
             if painted,let region=model.region {
                 for p in region.pieces where scene.sees(p.low,p.high) {
                     var near=light
-                    near.around=0
+                    near.around=0;near.frame=region.grounds[p.ground].frame;near.rim=p.ground==0 ? 1:0
+                    e.setFragmentTexture(wide[p.ground],index:3)
                     if let i=p.spot {near.middle=SIMD2(Float(region.spots[i].x),Float(region.spots[i].z));near.around=Float(scene.plan.side);e.setFragmentTexture(region.spots[i].plan==nil ? plan:spots[i],index:2)}
                     e.setFragmentBytes(&near,length:size,index:0)
                     e.drawIndexedPrimitives(type:.triangle,indexCount:p.count,indexType:.uint32,indexBuffer:soil.index,indexBufferOffset:p.from*4)
@@ -230,7 +231,7 @@ final class CastleCanvas: MTKView {
         guard let e=command.makeRenderCommandEncoder(descriptor:pass) else {return}
         e.setFrontFacing(.counterClockwise)
         e.setVertexBytes(&light,length:size,index:0);e.setFragmentBytes(&light,length:size,index:0)
-        e.setFragmentTexture(shade,index:0);e.setFragmentTexture(heights,index:1);e.setFragmentTexture(plan,index:2);e.setFragmentTexture(wide,index:3)
+        e.setFragmentTexture(shade,index:0);e.setFragmentTexture(heights,index:1);e.setFragmentTexture(plan,index:2);e.setFragmentTexture(wide.first ?? nil,index:3)
         func use(_ p:MTLRenderPipelineState?,_ d:MTLDepthStencilState?,_ cull:MTLCullMode=MTLCullMode.none)->Bool {
             guard let p,let d else {return false}
             e.setRenderPipelineState(p);e.setDepthStencilState(d);e.setCullMode(cull)

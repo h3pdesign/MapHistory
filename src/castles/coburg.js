@@ -168,7 +168,7 @@ function more(k,ground){
 }
 
 export const castle=surveyed({
-  id:'coburg',name:['Veste Coburg','Veste Coburg'],place:['Germany','Deutschland'],spot:[10.98154,50.26414],zero:455,survey:190,reach:160,more,
+  id:'coburg',region:'coburghofgarten',name:['Veste Coburg','Veste Coburg'],place:['Germany','Deutschland'],spot:[10.98154,50.26414],zero:455,survey:190,reach:160,more,
   look:{wall:['#b9ab8d',RUBBLE],trim:'#b79f79',windows:{wide:1.05,high:1.6,every:3.6,story:3.8},dormers:{every:7},openings,parts:[
     [-120,25,{skip:true}],
     [-105,-13,{...plain,wall:['#bda883',ASHLAR],roof:[BRIGHT],name:['Red Tower','Roter Turm'],text:['The second tower of the western ward.','Der zweite Turm des westlichen Hofes.']}],

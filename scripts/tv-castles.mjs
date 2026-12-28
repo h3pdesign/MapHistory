@@ -16,7 +16,7 @@ async function shaders(file){
   const metal=s=>s.replace(/^uniform .*$/gm,'').replace(/textureLod\(uHeights,(.*?),float\(i\)\*\.9\)\.r/g,'heights.sample(smooth,$1,level(float(i)*.9)).r').replace(/texture2D\(uPlan,/g,'plan.sample(smooth,').replace(/texture2D\(uWide,/g,'wide.sample(smooth,')
     .replace(/vec2\(1\.,-1\.\)/g,'vec2(1.,1.)').replace(/\bvec([234])\b/g,'float$1').replace(/\bdFdx\(/g,'dfdx(').replace(/\bdFdy\(/g,'dfdy(').replace(/\bmod\(/g,'fmod(').replace(/\bcameraPosition\b/g,'light.eye')
     .replace(/\bu(Field|Grass|Dry|Soil|Rock|Tree|Path|Water|Fields|Around|Frame|Middle)\b/g,(_,name)=>'light.'+name[0].toLowerCase()+name.slice(1))
-  const parts={NOISE:noise,SKY:sky,MASONRY:masonry,LAND:shared(land)}
+  const parts={NOISE:noise,SKY:sky,MASONRY:masonry,LAND:shared(land).replace('max(rim_.x,rim_.y)','max(rim_.x,rim_.y)*light.rim')}
   let made=await readFile(new URL('TV/Castle.metal.in',root),'utf8')
   for(const [name,code] of Object.entries(parts)){
     const next=metal(code).trim(),left=/\bu[A-Z]\w+|texture2D|textureLod|#include|gl_|\bmat[234]\b/.exec(next)
@@ -37,7 +37,7 @@ export async function packCastles(out){
     if(region)await packRegion(out,castle)
     list.push({id:c.id,name:c.name,place:c.place,years:c.years,text:c.about,usual:castle.usual,
       stages:castle.stages.map(([year,name,text])=>({year,name,text})),home:view(castle.home),
-      sights:castle.sights.map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
+      sights:castle.sights.filter(s=>region||s[7]!=='park').map(([name,at,from,up,far,year,sun])=>({name,...view([at,from,up,far]),year,sun})),
       cuts:castle.cuts.map(([name,way,place,look])=>({name,way,place,look:view(look)})),
       parts:parts.filter(p=>p.castle===c).map(({id,sight,name,text})=>{
         const own=rows=>{const i=rows.findIndex(row=>row[0][0]===sight);return i<0?undefined:i},at=own(castle.sights),cut=at===undefined?own(castle.cuts):undefined

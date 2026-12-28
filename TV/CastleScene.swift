@@ -11,6 +11,7 @@ struct CastleLight {
     var middle=SIMD2<Float>.zero
     /// Middle and size of the picture of a landscape. Far away there is none.
     var frame=SIMD4<Float>(1e9,1e9,1,1)
+    var rim:Float=1
 
     /// A colour such as "#8fb4d6" as light.
     static func ink(_ hex:String)->SIMD3<Float> {
@@ -115,7 +116,7 @@ final class CastleScene {
             async let land=plan.region==true ? CastleRegion.load(plan.id):nil
             var made=await CastleBuilder.make(plan.id)
             if plan.region==true {
-                if let region=await land {made=made?.within(region);light.frame=region.frame} else {made=nil}
+                if let region=await land {made=made?.within(region);light.frame=region.grounds[0].frame} else {made=nil}
             }
             building=false
             guard let made else {failed=true;return}
@@ -212,7 +213,7 @@ final class CastleScene {
         var p=p
         p.far=max(6,min(plan.region==true ? 4200:plan.farthest,p.far));p.up=max(0.6,min(88,p.up))
         // 200 metres stay between the eye and the end of a landscape.
-        let r=model?.region,w=r.map { $0.x+200 } ?? -900,e=r.map { $0.x+$0.wide-200 } ?? 900,n=r.map { $0.z+200 } ?? -900,s=r.map { $0.z+$0.deep-200 } ?? 900
+        let r=model?.region?.grounds[0],w=r.map { $0.x+200 } ?? -900,e=r.map { $0.x+$0.wide-200 } ?? 900,n=r.map { $0.z+200 } ?? -900,s=r.map { $0.z+$0.deep-200 } ?? 900
         if plan.region != true || r != nil {p.at.x=max(w,min(e,p.at.x));p.at.z=max(n,min(s,p.at.z))}
         return p
     }
