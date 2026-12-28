@@ -76,6 +76,10 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 
 `src/castles/lists/egypt.js` holds temples and tombs, hall "Egypt"; their plans stand in `src/plans.js`. `src/castles/egypt.js` has reliefs, script and statues, `egyptArt.js` the drawings. `src/castles/egyptTemple.js` has what great temples are made of, placed along an axis: pylons with masts, papyrus columns, cornices, obelisks, ram sphinxes, walls of mud brick, houses, palms, and `broken` for what is left of a tower. `karnak.js` puts them together: `both(from,draw)` draws a building painted in antiquity and bare today, `era(from,to,look,draw)` for some years only. A roof with `loose:'airy'` throws no shadow, so that a hall below it is not black.
 
+A castle with `signs:atlas` can use the surface `GLYPH`: `atlas(size)` paints signs and figures once into a picture, and `carving` in `view.js` cuts them into the stone and colours them. Apple TV has no such picture and shows these walls plain. `egyptian(k)` gives `figure`, `part`, `wide`, `text` and `statue`; `figure(kind)` is one closed skin, for colossi and pillars alike. The signs are outlines of Noto Sans Egyptian Hieroglyphs (SIL Open Font License 1.1).
+
+`abusimbel.js` is the pattern for halls in the rock. `abusimbelRock.js` cuts the front into the cliff and keeps rock and rooms closed bodies, `abusimbelHalls.js` fills the rooms. `underground` is the level down to which the camera may go inside the hill while it is cut open; the paint in there then needs no lamp.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
