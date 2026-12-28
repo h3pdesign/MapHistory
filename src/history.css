@@ -343,7 +343,7 @@
 .ribandList i{grid-column:2/-1;height:3px;margin-top:3px;border-radius:2px;background:linear-gradient(var(--tone),var(--tone)) 0/var(--part) 100% no-repeat}
 .ribandList [data-side=B]{--tone:var(--riband-B)}.ribandList [data-side=G]{--tone:var(--riband-G)}.ribandList [data-side=F]{--tone:var(--riband-F)}.ribandList [data-side=I]{--tone:var(--riband-I)}.ribandList [data-side=A]{--tone:var(--riband-A)}
 /* The bare globe: only the map, its bar and its buttons stay, until the same button brings the rest back. */
-#atlas.bareGlobe :is(.atlasPanel,.historyDock,.voyagePlayer,.historyMarkers,.eventCard,.eventTip,.developCity,.showWhole,#entry,#castleNear,#sure,#routeKey,#tripPin,#tripStart,#archiveOpen,#timeSwitch){display:none!important}
+#atlas.bareGlobe :is(.atlasPanel,.historyDock,.voyagePlayer,.historyMarkers,.eventCard,.eventTip,.developCity,.showWhole,#entry,#castleNear,#oldSheets,#sure,#routeKey,#tripPin,#tripStart,#archiveOpen,#timeSwitch){display:none!important}
 #atlas[open].bareGlobe:not(.immersive):not(#_#_){grid-template:var(--head) minmax(0,1fr)/minmax(0,1fr)}
 #atlas[open].historical.immersive.bareGlobe:not(#_#_){grid-template-rows:100%}
 #atlas.bareGlobe:not(.immersive) .atlasMap{grid-column:1;grid-row:2}

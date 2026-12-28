@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFile,readdir} from 'node:fs/promises'
 import {cities,cutSince,egyptBox,nameIn,planOf,regions,stands,yearShown} from './plans.js'
+import {sheets} from './planSheets.js'
 import {cityLink,cityOf,sectionOf} from './links.js'
 import rome200 from './maps/rome200.js'
 import china from './maps/china.js'
@@ -120,4 +121,16 @@ test('every town that the frame of its plan cuts goes on beyond it',async()=>{
     assert.ok(w<box[0]&&s<box[1]&&e>box[2]&&n>box[3]&&g.length,id)
   }
   assert.equal(count,files.size)
+})
+
+test('old maps belong to a plan and have both pictures',async()=>{
+  const files=await readdir(new URL('../public/plans/sheets/',import.meta.url))
+  for(const {plan,file,title,year,credit,link,corners} of sheets){
+    const city=cities.find(c=>c.id===plan)
+    assert.ok(city,plan)
+    for(const end of ['','-small'])assert.ok(files.includes(file+end+'.avif'),file+end)
+    assert.ok(title.length===2&&year.length===2&&credit&&link.startsWith('https://'),file)
+    if(corners)for(const [lon,lat] of corners)assert.ok(lon>city.box[0]-.01&&lon<city.box[2]+.01&&lat>city.box[1]-.01&&lat<city.box[3]+.01,file)
+  }
+  assert.equal(files.length,sheets.length*2)
 })

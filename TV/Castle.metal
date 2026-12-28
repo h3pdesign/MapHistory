@@ -138,6 +138,25 @@ else if(kind==21.){
   ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.07*(1.-smoothstep(.1,.4,wide));
   ink=mix(ink,ink*float3(.82,.98,.6),smoothstep(.5,.72,mid)*.4);bend+=along*(stalk-.5)*.5*near_;bend.y-=(1.-smoothstep(0.,.3,layer))*.06*near_;
 }
+else if(kind==23.){
+  // Wattle: rods that run before one stake and behind the next.
+  float fine=1.-smoothstep(.012,.05,wide),rod=vWall.y/.05,row=floor(rod),x=vWall.x/.38+fmod(row,2.),over=sin(x*3.1416),f=fract(rod)*2.-1.;
+  ink*=.76+.5*cloud(float2(vWall.x*.8,vWall.y*4.));ink*=1.+(hash(float2(row,floor(x)))-.5)*.4*fine;ink*=mix(.8,(.66+.42*over)*(1.-.6*f*f*f*f),fine);
+  if(abs(face.y)<.8)bend.y+=f*.5*fine;bend+=along*cos(x*3.1416)*.3*fine;
+}else if(kind==24.){
+  // Clay on wattle: patched, cracked by drying, darkened by splashes at the foot. v counts from the floor.
+  float near_=1.-smoothstep(.01,.05,wide),patch_=smoothstep(.52,.6,cloud(vWall*.8+7.)),crack=1.-smoothstep(0.,.02+wide*.5,abs(soft(vWall*3.1+mid*3.)-.5));
+  ink*=.8+.26*mid+.12*(big-.5);ink=mix(ink,ink*float3(1.14,1.08,.97),patch_*.6);ink*=1.-.26*crack*near_*(1.-patch_);ink*=.94+.12*soft(vWall*float2(9.,26.));
+  ink*=1.-.34*(1.-smoothstep(0.,.55,vWall.y+(mid-.5)*.5));bend+=along*(soft(vWall*4.)-.5)*.3*near_;
+}else if(kind==25.){
+  // Open ground, by the place in space: earth with mud and straw where the colour is brown, grass where it is green. u above 10000: earth that turns to grass, the rest its share.
+  float2 p=vAt.xz;float wide_=length(fwidth(p)),near_=1.-smoothstep(.05,.3,wide_),spots=cloud(p*.33),fine_=cloud(p*1.9),grit=soft(p*8.);
+  if(vWall.x>1e4)ink=mix(ink,float3(.205,.29,.08),smoothstep(.4,.62,vWall.x-1e4+(spots-.5)*.9+(fine_-.5)*.5));
+  float turf=smoothstep(.98,1.12,ink.g/max(ink.r,1e-4));ink*=.8+.34*spots+.3*(fine_-.5)+.34*(grit-.5)*near_;
+  ink=mix(ink,ink*mix(float3(.6,.55,.5),float3(1.2,1.05,.8),turf),smoothstep(.5,.72,spots)*.6);
+  ink=mix(ink,float3(.42,.35,.19),step(.982,hash(floor(float2(p.x*.8+p.y*.6,p.y*.8-p.x*.6)*float2(4.2,26.))))*near_*(1.-turf)*.45);ink*=1.+(soft(p*21.)-.5)*.7*turf*near_;
+  bend+=(float3(grit,0.,soft(p*7.+5.))-.5)*float3(1.,0.,1.)*mix(.5,.9,turf)*near_;
+}
 else if(kind==17.){
   // The front of a town house: u counts its bays, v its floors.
   float2 c=fract(vWall),cell=floor(vWall);float a=max(wide,.012),low=step(vWall.y,1.),tone=hash(cell+vInk.xy*40.);
