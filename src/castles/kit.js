@@ -3,7 +3,7 @@ import {ShapeUtils,Vector2} from 'three'
 // Masonry for the castles in 3D. Everything is in metres: x to the east, z to the south, y up. Every wall, tower and vault is a
 // closed body, a room is a body turned inside out within the wall. So a cut through the castle can be filled exactly, see
 // view.js. Rooms and the pillars in them (core) stand in sheets of their own, drawn only where the castle is cut open. Courses, joints, tiles and boards are painted by the shader there, from the kind and from u and v in metres.
-export const PLAIN=0,ASHLAR=1,RUBBLE=2,TILES=3,SLATE=4,WOOD=5,PLASTER=6,BRICK=7,PAVING=8,CLOTH=9,IRON=10,EARTH=11,TIMBER=12,DARK=13,LEAVES=14,GLASS=15,WATER=16,FACADE=17,ROCK=18,FIELD=19,COBBLE=20,THATCH=21,WATTLE=22,DAUB=23,SOIL=24
+export const PLAIN=0,ASHLAR=1,RUBBLE=2,TILES=3,SLATE=4,WOOD=5,PLASTER=6,BRICK=7,PAVING=8,CLOTH=9,IRON=10,EARTH=11,TIMBER=12,DARK=13,LEAVES=14,GLASS=15,WATER=16,FACADE=17,ROCK=18,FIELD=19,COBBLE=20,THATCH=21,HAUSSMANN=22,WATTLE=23,DAUB=24,SOIL=25
 const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4
 const inks=new Map()
 const light=hex=>{
@@ -137,10 +137,10 @@ export function castleKit(seed=7,{forest=false}={}){
               const pe=t&1?Math.min(e1,o.e1):Math.max(e0,o.e0),pf=t&2?Math.min(f1,o.f1):Math.max(f0,o.f0),w=[0,0,0];w[e]=pe;w[f]=pf;w[i]=(d-ne*pe-nf*pf)/ni
               const h=(o.a[0]-w[0])*o.x+(o.a[1]-w[1])*o.y+(o.a[2]-w[2])*o.z;lo=Math.min(lo,h);hi=Math.max(hi,h)
             }
-            if(lo>.008||hi<-.008||hi-lo>(kind===FACADE?1:.3))continue
+            if(lo>.008||hi<-.008||hi-lo>(kind===FACADE||kind===HAUSSMANN?1:.3))continue
             by=low<o.low?lo:hi
           }
-          if(by<-.1||by>(kind===FACADE?1:.3)||o.span!==span&&o.span&&span&&apartIn(o.span,span)||!meet(mine,o,turn)||!meet(o,mine,turn))continue
+          if(by<-.1||by>(kind===FACADE||kind===HAUSSMANN?1:.3)||o.span!==span&&o.span&&span&&apartIn(o.span,span)||!meet(mine,o,turn)||!meet(o,mine,turn))continue
           // Within reach are also faces that this one would come upon where it is moved to.
           near??=[];near.push(by+o.move)
           if(lean<=.001&&(by>.008||by<-Math.max(0,o.move)-.008))continue
