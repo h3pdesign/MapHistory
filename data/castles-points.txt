@@ -24,3 +24,4 @@ caputh 13.00020 52.34900
 glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
 grossergarten 13.76286 51.03785 dresden
+badliebenstein 10.36200 50.81776
