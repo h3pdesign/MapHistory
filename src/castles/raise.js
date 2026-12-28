@@ -22,7 +22,7 @@ export function natural(buffer,zero){
 /** Builds a castle: sheets of triangles by years and the height of the ground. widen: turns its heights into those of a wider land, see beyond.js. */
 export function raise(castle,buffer,{widen,...options}={}){
   const own=buffer?natural(buffer,castle.zero):()=>0,heights=widen?widen(own):own,ground=(x,z,year=castle.usual)=>castle.land(x,z,heights(x,z),year),kit=castleKit(castle.seed,options)
-  const data=buffer&&survey(buffer)
+  const data=buffer&&survey(buffer,castle.unit)
   castle.build(kit,ground,data)
   return {ground,around:data?.around,sheets:[...kit.sheets.values()].filter(s=>s.n),trees:kit.trees||[],count:kit.count()}
 }
