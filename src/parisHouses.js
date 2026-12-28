@@ -8,7 +8,7 @@ import {box,drum,gable,put,back,side,ASHLAR,PLAIN,SHINGLES} from './cityModel.js
 //   4 the mansion of a nobleman between court and garden              5 the low wing with the gate before its court
 //   6 a wing or workshop in the yard, its roof in one slope           7 a low house of the suburbs
 // Walls between neighbours have no windows, and the chimneys stand on them.
-export const PLASTER=28,MASONRY=29,FRAMED=32
+export const PLASTER=28,MASONRY=29,FRAMED=32,HAUSSMANN=33,ZINC=34
 const hex=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255),list=text=>text.split(' ').map(hex)
 const plaster=list('#e4dac3 #d9ccb0 #cfc1a3 #e9e1cf #d3c6ae #dcd1ba #c8b797 #e0d2b3'),stone=list('#dccfae #d3c49f #e2d7ba #cdbd98'),chalk=list('#ebe4d3 #e2d8c1 #ddd0b4')
 const tiles=list('#8a5d48 #7b523f #966851 #84604e #6f4c3c #8f6a55 #9b6b50'),slate=list('#66707a #727b84 #5d666f #6a7178')
@@ -28,11 +28,11 @@ function body(m,f,l,w,low,y,h,ink,kind,storey,bay,seed,front,ends,near){
   face(-1,1,1,1,l,true,front?0:10);face(1,-1,-1,-1,l,true,10);face(1,1,1,-1,w,ends,front?0:10);face(-1,-1,-1,1,w,ends&&!near,front?0:10)
 }
 // A broken roof: steep below, nearly flat above.
-export function broken(m,f,l,w,y,low,high,ink,wall,over){
+export function broken(m,f,l,w,y,low,high,ink,wall,over,cover=SHINGLES){
   const p=(a,b,q)=>put(f,a*l/2,b,q),e=w/2+over,i=w/2-low*.36,s=Math.hypot(low,e-i),t=Math.hypot(high,i)
   for(const r of [1,-1]){
-    m.quad(p(-r,r*e,y),p(r,r*e,y),p(r,r*i,y+low),p(-r,r*i,y+low),ink,SHINGLES,l,s)
-    m.quad(p(-r,r*i,y+low),p(r,r*i,y+low),p(r,0,y+low+high),p(-r,0,y+low+high),ink,SHINGLES,l,t)
+    m.quad(p(-r,r*e,y),p(r,r*e,y),p(r,r*i,y+low),p(-r,r*i,y+low),ink,cover,l,s)
+    m.quad(p(-r,r*i,y+low),p(r,r*i,y+low),p(r,0,y+low+high),p(-r,0,y+low+high),ink,cover,l,t)
     m.quad(p(r,r*e,y),p(r,-r*e,y),p(r,-r*i,y+low),p(r,r*i,y+low),wall);m.tri(p(r,r*i,y+low),p(r,-r*i,y+low),p(r,0,y+low+high),wall)
   }
 }
@@ -183,4 +183,56 @@ export const fronts=`else if(kind==28||kind==29||kind==32){
           paint=mix(paint*(cut_?.86:.84),near_,far);
           GLOW(max(hole*(1.-.75*bar*pane)*(1.-shop),door?0.:mouth*shop*step(.55,luck)*step(.24,c.y)*.8),1.);
           WASH(p.y);
+        }else if(kind==33){
+          // An apartment house of Haussmann's time, of dressed stone. Its number of floors is written in the hundreds of the bays. Shops
+          // or a gate below, deep joints on the two lowest floors, the noble floor with hoods above its windows, plainer ones over it.
+          float floors_=floor(p.x/512.),level_=cell.y,yard=step(9.5,level_),own=chance(floor(paint.rg*255.+.5)+floors_);
+          cell.x=mod(cell.x,512.);
+          float luck=chance(cell),shop=step(level_,.5)*up,low_=step(level_,1.5)*(1.-shop)*up,noble=step(1.5,level_)*step(level_,2.5),fifth=step(floors_-1.5,level_)*step(3.5,floors_)*(1.-yard);
+          float half_=.19-.015*step(2.5,level_),low=mix(.07,.2,max(yard,low_)),high=.83-.05*low_-.02*step(2.5,level_)-.06*yard;
+          vec3 pale=min(paint*1.24+.03,vec3(.94)),wall_=paint*(.92+.09*grain(p*vec2(.9,1.6)));
+          // Blocks of stone, and channels between the courses of the lower floors.
+          vec2 b=vec2(p.x*2.6,p.y*7.);b.x+=.5*step(.5,fract(floor(b.y)*.5));float close_=clamp(1.5-3.*max(wide.x*2.6,wide.y*7.),0.,1.);
+          wall_*=1.+close_*(.06*(chance(floor(b))-.5)-.08*max(step(.96,fract(b.x)),step(.94,fract(b.y))));
+          float course=fract(p.y*5.),deep_=max(shop,low_)*clamp(1.6-3.*wide.y*5.,0.,1.);wall_*=1.-.34*deep_*step(.88,course)+.1*deep_*step(.8,course)*step(course,.88);
+          // Frames, a keystone, and hoods on brackets above the windows of the noble floor.
+          float frame_=WITHIN(c.x,half_+.055)*BAND(c.y,low-.03,high+.05),hole=WITHIN(c.x,half_)*BAND(c.y,low,high),fine=clamp(1.7-20.*max(wide.x,wide.y),0.,1.);
+          vec3 near_=mix(wall_,pale,frame_*(1.-.7*yard)*(1.-low_*.6));
+          near_*=1.-.2*WITHIN(abs(c.x)-half_-.028,.006)*BAND(c.y,low,high+.02)*fine*(1.-yard);
+          near_=mix(near_,pale*1.03,WITHIN(c.x,.035+.02*c.y)*BAND(c.y,high-.01,high+.075)*(1.-yard));
+          float hood=noble*WITHIN(c.x,half_+.1)*BAND(c.y,high+.06,high+.1),bow_=noble*step(.5,fract(cell.x*.5+.25))*step(high+.09,c.y)*step(c.y,high+.09+.055*(1.-abs(c.x)/(half_+.1)));
+          near_=mix(near_,pale*1.05,max(hood,bow_));near_*=1.-.32*noble*WITHIN(c.x,half_+.09)*BAND(c.y,high+.035,high+.06);
+          near_*=1.-.3*noble*WITHIN(abs(c.x)-half_-.06,.018)*BAND(c.y,high-.04,high+.05)*fine;
+          // Carved garlands between the windows of the noble floor and under the top one.
+          vec2 g=vec2(abs(abs(c.x)-.5),c.y-.5);float leaf=step(length(g*vec2(1.,.55)-vec2(0.,.05+.03*sin(c.y*60.))),.045+.018*sin(c.y*90.))*BAND(c.y,.3,.74);
+          near_*=1.+(noble*leaf*.24-noble*step(length(g*vec2(1.,.55)-vec2(.012,.04)),.05)*(1.-leaf)*.22)*fine;
+          // Casements of white wood: two wings, a bar high up, and a net curtain behind some panes.
+          vec2 s=c+lean*.2;
+          float bar=max(step(abs(s.x),.02),max(step(half_-.022,abs(s.x)),max(step(abs(s.y-mix(low,high,.74)),.011),step(high-.02,s.y)))),pane=clamp(1.7-14.*max(wide.x,wide.y),0.,1.);
+          vec3 glass=mix(vec3(.05,.058,.066),vec3(.17,.2,.22),.6*step(.7,luck)+.35*(1.-c.y));glass=mix(glass,vec3(.42,.41,.38),step(.45,luck)*step(luck,.7)*smoothstep(.03,half_,abs(s.x))*.6);
+          near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.74:.4),mix(glass,vec3(.62,.6,.55),mix(.2,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high)),hole);
+          near_=mix(near_,near_*.45,hole*BAND(c.y,high-.05,high+.01));
+          // Folding shutters on some houses.
+          near_=mix(near_,mix(vec3(.55,.54,.5),vec3(.3,.31,.31),step(.18,own))*(1.-.2*step(.5,fract(c.y*30.))*fine),WITHIN(abs(c.x)-half_-.03,.028)*BAND(c.y,low,high)*step(own,.4)*(1.-shop)*(1.-low_));
+          // Railings of cast iron with rings and bars, along the whole front where a balcony runs.
+          float rail_=max(noble,fifth),reach_=mix(half_+.02,.5,rail_),r_=c.y-low;vec2 o=vec2(fract(c.x*9.)-.5,(r_-.13)*9.*max(tall,.6));
+          float iron_=max(max(BAND(r_,.245,.262),BAND(r_,.0,.014)),BAND(r_,.0,.25)*max(step(abs(length(o)-.33),.09),step(.44,abs(o.x))*step(.3,abs(o.y)))*pane);
+          near_=mix(near_,vec3(.022,.022,.024),step(abs(c.x),reach_)*max(iron_,BAND(r_,.0,.25)*.4*(1.-pane))*(1.-low_)*(1.-yard)*(1.-shop));
+          // Shops with fronts of painted wood under a sign and an awning, and a gate for carriages in an arch.
+          bool gate=mod(cell.x,7.)==3.;
+          vec3 timber=own<.25?vec3(.05,.12,.09):own<.5?vec3(.25,.05,.045):own<.75?vec3(.05,.07,.13):vec3(.07,.06,.055);
+          float arch_=arch(vec2(c.x,c.y*tall),.3,tall*.62),mouth=gate?1.-smoothstep(-edge,edge,arch_):WITHIN(c.x,.44)*BAND(c.y,-1.,.84);
+          vec3 inner=gate?vec3(.055,.09,.07)*(1.+.5*step(.4,abs(fract(c.x*6.6)-.5))*fine)*(1.-.6*step(abs(c.x),.008)):mix(c.y<.2?timber*1.5:mix(vec3(.05,.045,.04),vec3(.3,.25,.17),.5*grain(vec2(p.x*5.,c.y*7.)+own*20.)),timber*1.3,max(step(.38,abs(c.x)),step(abs(c.x),.012)));
+          if(!gate){inner=mix(inner,timber*1.2,BAND(c.y,.7,.84));inner=mix(inner,vec3(.68,.55,.3),BAND(c.y,.745,.795)*WITHIN(c.x,.26)*step(.35,fract(c.x*17.))*fine*.8);if(luck>.6)inner=mix(inner,mix(timber*2.2,vec3(.75,.72,.65),step(.5,fract(c.x*8.))*step(.5,own)),BAND(c.y,.54,.7));}
+          near_=mix(near_,mix(mix(wall_,pale,gate?(1.-smoothstep(-edge,edge,arch_-.06))*.7:0.),inner,mouth),shop);
+          // String courses with their shadow, and small blocks under that of the top floor.
+          near_*=1.+(.12*BAND(c.y,.955,1.1)-.24*BAND(c.y,.915,.955))*up*(1.-yard);near_*=1.-.2*fifth*BAND(c.y,.87,.915)*step(.5,fract(c.x*12.))*fine;
+          near_*=base_*(1.-.07*WITHIN(c.x,half_)*BAND(c.y,-.1,low)*(1.-shop));
+          paint=mix(paint*.86,near_,far);
+          GLOW(max(hole*(1.-.75*bar*pane)*(1.-shop),gate?0.:mouth*shop*step(.2,c.y)*step(c.y,.7)*.8),1.);
+          WASH(p.y);
+        }else if(kind==34){
+          // Sheets of zinc with upright seams, each weathered in its own way.
+          vec2 g=vec2(p.x/.62,p.y/1.9);g.y+=.5*step(.5,fract(floor(g.x)*.5));float near_=clamp(1.6-2.4*wide.x/.62,0.,1.),seam=fract(g.x);
+          k=mix(.98,(.93+.12*chance(floor(g)))*(1.+.16*step(.9,seam)-.22*step(seam,.09)-.12*step(.95,fract(g.y))),near_)*(.94+.1*grain(p*vec2(.5,.35)));
         }`

@@ -116,6 +116,15 @@ else if(kind==13.){ink=float3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(float3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(float2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
+else if(kind>18.5&&kind<20.5){
+  // Rubble of uneven stones (19) and cobbles (20): cells around scattered points, the mortar where two cells meet.
+  float2 size=kind==19.?float2(.46,.27):float2(.2,.17),q=vWall/size,at=floor(q),f=q-at,first=float2(9.),second=float2(9.),own=at;float d1=9.,d2=9.;
+  for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){float2 g=float2(i,j),o=g+.12+.76*float2(hash(at+g+kind),hash((at+g)*1.7+31.))-f;float d=dot(o,o);if(d<d1){d2=d1;second=first;d1=d;first=o;own=at+g;}else if(d<d2){d2=d;second=o;}}
+  float2 way=normalize(second-first+1e-5);float gap=dot(.5*(first+second),way),blur=wide/size.y,joint=1.-smoothstep(.03,.1+blur,gap),fine=1.-smoothstep(.25,.9,blur),tone=hash(own+3.),hue=hash(own*2.3+11.);
+  ink*=1.+(tone-.5)*(kind==19.?.62:.36)*mix(.3,1.,fine);ink=mix(ink,ink*(hue>.78?float3(1.16,.88,.7):hue<.3?float3(.86,.92,.98):float3(1.04,1.,.9)),.75*fine);
+  ink=mix(ink,kind==19.?vInk.rgb*vInk.rgb*float3(.96,.93,.86):ink*.5,joint*fine*.8);bend+=(along*way.x+(abs(face.y)<.8?float3(0,1,0):float3(0,0,1))*way.y)*(1.-smoothstep(0.,.24,gap))*.34*fine;bend+=along*(grain(vAt*5.,face)-.5)*.3*near;
+  float run=abs(face.y)<.6?cloud(float2(vWall.x*1.7,vWall.y*.09)):.5;ink*=.74+.36*big+.18*(mid-.5)+.24*(run-.5);ink=mix(ink,ink*float3(.7,.73,.66),smoothstep(.55,.85,mid*.55+run*.5)*.5);
+}
 else if(kind==18.){
   // Limestone: weathered patches, beds, clefts and grain, by the place in space, so that nothing is stretched on a steep wall.
   float3 q=vAt+(float3(big,mid,grain(vAt*.21,face))-.5)*3.;float near_=1.-smoothstep(.1,.6,wide),bed=grain(q*float3(.4,1.1,.4),face),stone=grain(vAt*2.1,face),fine=grain(vAt*7.,face);
@@ -137,6 +146,37 @@ else if(kind==17.){
   float frame=1.-smoothstep(.035,.035+a,d),pane=1.-smoothstep(-a*.5,a*.5,d),bar=1.-smoothstep(.012,.012+a,min(abs(c.x-.5),abs(c.y-.6)));
   ink=mix(ink,float3(.72,.69,.62),frame*.8*there);ink=mix(ink,mix(float3(.035,.045,.055),float3(.2,.26,.32),tone*tone),pane*there);ink=mix(ink,float3(.62,.6,.54),pane*bar*there*.75);ink=glaze(ink,ink,pane*there*(1.-bar*.75));
   ink*=1.-smoothstep(.3,.9,wide)*.22;
+}
+else if(kind==22.){
+  // The front of an apartment house in Paris: u counts its bays, and in its hundreds its floors, v the floors. Shops or a gate below, two
+  // floors with deep joints, the noble floor with hoods and a balcony, a balcony under the cornice and the top floor in a roof of zinc.
+  float floors=floor(vWall.x/512.),a=max(wide,.012),there=step(0.,vWall.y)*(1.-smoothstep(.3,.9,wide)),fine=1.-smoothstep(.03,.12,wide);
+  float2 w=float2(fmod(vWall.x,512.),vWall.y),c=fract(w)-float2(.5,0.),cell=floor(w);float level=cell.y,tone=hash(cell+vInk.xy*40.),own=hash(vInk.xz*70.+floors);
+  float roof_=step(floors-1.,vWall.y),shop=step(vWall.y,1.),lower=step(vWall.y,2.)*(1.-shop),noble=step(1.5,level)*step(level,2.5),upper=step(floors-2.5,level)*(1.-roof_)*step(4.,floors),balcony=max(noble,upper);
+  float3 pale=ink*1.22+.02,zinc=float3(.2,.235,.27);
+  ink*=.88+.14*big+.12*mid;ink*=1.+fine*.1*(hash(floor(float2(w.x*2.6+.5*fmod(floor(w.y*7.),2.),w.y*7.)))-.5);
+  float course=fract(w.y*5.);ink*=1.-.36*max(shop,lower)*step(.88,course)*(1.-smoothstep(.05,.2,wide));
+  float half_=.19-.02*roof_,low=mix(.07,.17,max(lower,roof_)),high=.83-.05*lower-.1*roof_;float2 q=float2(abs(c.x)-half_,abs(c.y-(low+high)*.5)-(high-low)*.5);float d=max(q.x,q.y);
+  float frame=1.-smoothstep(.05,.05+a,d),pane=1.-smoothstep(-a*.5,a*.5,d),bar=1.-smoothstep(.012,.012+a,min(min(abs(c.x),abs(abs(c.x)-half_+.012)),abs(c.y-mix(low,high,.74))));
+  // Zinc with its seams, dormers with a small gable of stone.
+  ink=mix(ink,zinc*(.86+.3*mid)*(1.+.3*(step(.9,fract(w.x*4.4))-.5*step(fract(w.x*4.4),.12))*fine),roof_);
+  float gable=step(high,c.y)*step(c.y,high+.17*(1.-abs(c.x)/(half_+.1)));frame=max(frame,gable*roof_);
+  ink=mix(ink,pale,frame*.85*there*(1.-lower*.6));
+  float hood=step(abs(c.x),half_+.1)*max(step(high+.06,c.y)*step(c.y,high+.1),step(.5,fract(cell.x*.5+.25))*step(high+.09,c.y)*step(c.y,high+.09+.055*(1.-abs(c.x)/(half_+.1))));
+  ink=mix(ink,pale*1.06,hood*noble*there);ink*=1.-.35*noble*there*step(abs(c.x),half_+.09)*step(high+.035,c.y)*step(c.y,high+.06);
+  ink=mix(ink,pale*1.03,step(abs(c.x),.035+.02*c.y)*step(high-.01,c.y)*step(c.y,high+.075)*there*(1.-roof_));
+  float2 g=float2(abs(abs(c.x)-.5),(c.y-.5)*.55);float leaf=step(length(g-float2(0.,.05+.03*sin(c.y*60.))),.045+.018*sin(c.y*90.))*step(.3,c.y)*step(c.y,.74);ink*=1.+noble*fine*leaf*.25;
+  pane*=1.-shop;ink=mix(ink,mix(mix(float3(.035,.045,.055),float3(.2,.26,.32),tone*tone),float3(.42,.4,.36),step(.45,tone)*step(tone,.7)*smoothstep(.03,half_,abs(c.x))*.6),pane*there);ink=mix(ink,float3(.6,.58,.52),pane*bar*there*.8);
+  // Folding shutters on some houses, railings of cast iron, blocks below the cornice.
+  ink=mix(ink,float3(.5,.49,.45)*(1.-.2*step(.5,fract(c.y*30.))*fine),step(abs(abs(c.x)-half_-.03),.028)*step(low,c.y)*step(c.y,high)*step(own,.4)*(1.-shop)*(1.-lower)*(1.-roof_)*there);
+  float r=c.y-low;float2 o=float2(fract(c.x*9.)-.5,(r-.13)*9.);float iron=max(max(step(.245,r)*step(r,.262),step(0.,r)*step(r,.014)),step(0.,r)*step(r,.25)*max(step(abs(length(o)-.33),.09),step(.44,abs(o.x))*step(.3,abs(o.y))));
+  ink=mix(ink,float3(.02,.02,.022),step(abs(c.x),mix(half_+.02,.5,balcony))*(1.-lower)*(1.-shop)*(1.-roof_)*there*mix(step(0.,r)*step(r,.25)*.4,iron,fine));
+  // Shops of painted wood with a sign, and a gate for carriages.
+  float gate=step(abs(fmod(cell.x,7.)-3.),.1),arch=length(float2(c.x,max(0.,c.y-.56)))-.3;float3 timber=own<.25?float3(.05,.12,.09):own<.5?float3(.25,.05,.045):own<.75?float3(.05,.07,.13):float3(.07,.06,.055);
+  float3 front=mix(c.y<.2?timber*1.5:mix(float3(.05,.045,.04),float3(.3,.25,.17),.5*tone),timber*1.3,max(step(.38,abs(c.x)),step(abs(c.x),.012)));front=mix(front,timber*1.2,step(.7,c.y));front=mix(front,float3(.68,.55,.3),step(.745,c.y)*step(c.y,.795)*step(abs(c.x),.26)*step(.35,fract(c.x*17.))*fine*.8);
+  front=mix(front,float3(.055,.09,.07)*(1.-.6*step(abs(c.x),.008)),gate);ink=mix(ink,front,shop*there*mix(step(abs(c.x),.44)*step(c.y,.84),1.-smoothstep(0.,a,arch),gate));
+  ink*=1.+there*(.12*step(.955,c.y)-.26*step(.915,c.y)*step(c.y,.955))*(1.-roof_);ink*=1.-.25*upper*step(.87,c.y)*step(c.y,.915)*step(.5,fract(c.x*12.))*fine;
+  ink=glaze(ink,ink,pane*there*(1.-bar*.75));ink*=1.-smoothstep(.3,.9,wide)*.2;
 }
 else if(kind==16.){
   // Slow swell, short waves and the sky at a low angle; far off the waves lie flat, so that nothing flickers.
