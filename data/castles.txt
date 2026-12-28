@@ -116,6 +116,8 @@
 @ https://historiceuropeancastles.com/the-best-rhine-river-castles/ | heimburg neuwied
 @ https://www.alleburgen.de/bd.php?id=25530 | fuerstenberg
 @ https://www.burgenwelt.org/deutschland/stahleck/object.php | stahleck
+@ https://www.kuladig.de/Objektansicht/Drucken/KLD-355592 | grevenburg
+@ https://www.kuladig.de/Objektansicht/Drucken/KLD-354037 | montroyal
 @ https://www.regionalgeschichte.net/mittelrhein/steeg/kulturdenkmaeler/burg-stahlberg.html | stahlberg
 @ https://www.burgenwelt.org/deutschland/nollig/object.php | nollig
 @ https://www.regionalgeschichte.net/mittelrhein/kaub/kulturdenkmaeler/burg-gutenfels.html | gutenfels
@@ -330,6 +332,8 @@ heidelberg 0 B1214~ S1508 R1693 | Heidelberg Castle | Schloss Heidelberg | Seat 
 eltz 0 B1157~ | Eltz Castle | Burg Eltz | Never destroyed and owned by the same family for over 800 years. Its branches built their houses around one small court. | Nie zerstört und seit über 800 Jahren im Besitz derselben Familie. Ihre Linien bauten ihre Häuser um einen kleinen Hof.
 wartburg 0 B1067~ | Wartburg | Wartburg | By legend founded in 1067. Luther translated the New Testament here in 1521 and 1522, and students met for the Wartburg Festival in 1817. | Der Sage nach 1067 gegründet. Luther übersetzte hier 1521 und 1522 das Neue Testament, 1817 trafen sich Studenten zum Wartburgfest.
 hohenzollern 0 B1061~ X1423 B1454 S1850 | Hohenzollern Castle | Burg Hohenzollern | The first castle was destroyed in 1423, the second fell into ruin. Frederick William IV of Prussia built the third from 1850 to 1867. | Die erste Burg wurde 1423 zerstört, die zweite verfiel. Friedrich Wilhelm IV. von Preußen baute die dritte von 1850 bis 1867.
+grevenburg 2 B1350~ R1734 | Grevenburg | Grevenburg | Castle of the counts of Sponheim above Trarbach. It changed hands thirteen times until French troops blew it up in 1734. | Burg der Grafen von Sponheim über Trarbach. Sie wechselte dreizehnmal den Besitzer, bis französische Truppen sie 1734 sprengten.
+montroyal 1 F1687 R1698 | Mont Royal Fortress | Festung Mont Royal | Vauban planned this fortress above a bend of the Moselle for Louis XIV. After the peace of Ryswick the French blew it up in 1698. | Vauban plante diese Festung über einer Moselschleife für Ludwig XIV. Nach dem Frieden von Rijswijk sprengten die Franzosen sie 1698.
 cochem 1 B1130~ R1689 S1868 | Cochem Castle | Reichsburg Cochem | French troops blew it up in 1689. The Berlin merchant Louis Ravené rebuilt it from 1868 to 1877. | Französische Truppen sprengten sie 1689. Der Berliner Kaufmann Louis Ravené baute sie von 1868 bis 1877 neu.
 nuernbergburg 0 B1050~ | Nuremberg Castle | Nürnberger Burg | First named in 1050. Every king and emperor of the Empire stayed here at times until 1571. | 1050 zuerst genannt. Bis 1571 hielten sich alle Könige und Kaiser des Reiches zeitweise hier auf.
 potsdam 1 S1744 | Palaces and parks of Potsdam | Schlösser und Gärten von Potsdam | From the vineyard of 1744 to Cecilienhof of 1917 the kings of Prussia lined the Havel with palaces and gardens. World Heritage since 1990. | Vom Weinberg von 1744 bis Cecilienhof von 1917 säumten die Könige von Preußen die Havel mit Schlössern und Gärten. Seit 1990 Welterbe.
