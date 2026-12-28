@@ -52,13 +52,21 @@ function notice(text,timeout=4000) {
   if(text)$('message').showPopover()
   if(timeout) timer=setTimeout(()=>notice('',0),timeout)
 }
-let busy=false
-async function run(action) {
+let busy=false,idle,queued=0
+function run(action) {
   if(busy) return
   busy=true
-  try { await action() }
-  catch(e) { console.error(e); notice(e.message || 'This file could not be opened.',7000) }
-  finally { busy=false }
+  return idle=(async()=>{
+    try { await action() }
+    catch(e) { console.error(e); notice(e.message || 'This file could not be opened.',7000) }
+    finally { busy=false }
+  })()
+}
+// Waits for what is still loading, where run() would drop the action. Only the last one asked for is carried out.
+async function runNext(action){
+  const own=++queued
+  while(busy)await idle
+  if(own===queued)return run(action)
 }
 function modal(title,html='') {
   dialog.classList.remove('oldMaps','choosing')
@@ -128,9 +136,11 @@ const openers={
     // The menu leads to these sections, which have no view of their own.
     for(const id of ['today','stories','museums','author'])if(asked.has(id))start.querySelector('.'+id).scrollIntoView()
   },
-  maps(link){
+  maps(link,back){
+    // On the way back the place itself opens its map or the museum.
+    if(back)return
     const asked=query(link)
-    startMaps(asked.get('region'),{map:asked.get('map'),compare:asked.get('compare'),play:asked.has('play'),all:asked.has('all')})
+    return startMaps(asked.get('region'),{map:asked.get('map'),compare:asked.get('compare'),play:asked.has('play'),all:asked.has('all')})
   },
   async battles(link){
     if(!battle){
@@ -508,6 +518,7 @@ const steady=['start','history','expeditions','maps','research','questions','gen
 async function go(id,link=links[id],then,back=false){
   if(id==='story')return tell(link,!then).catch(e=>notice(e.message,7000))
   if(!then&&!(id===section&&link===links[id]&&steady.includes(id)))trail.leaving(true)
+  closeHall()
   const turn=++request,previous=section
   if(!steered)teller?.wander(id==='start')
   enter(id)
@@ -521,6 +532,7 @@ async function go(id,link=links[id],then,back=false){
   }
   catch(e){
     notice(e.message,7000)
+    if(turn===request)cover(false)
     if(turn===request&&previous&&views().some(v=>v.open)){enter(previous);setLink(links[previous])}
     return
   }finally{
@@ -530,15 +542,16 @@ async function go(id,link=links[id],then,back=false){
   if(turn!==request)return
   if(newer)setTimeout(offerUpdate)
   // The options in a link describe how a view opened, not what it shows later. The museum of inventions and the overviews keep their address.
-  if((!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id])
+  if(link!==links.maps+'?all'&&(!isPage(link)||query(link).has('page'))&&/^#(start|history|fleets|forster|maps|art|music|models|civilisations|request)\?/.test(link))setLink(links[id])
   for(const v of views())if(v.open&&!dialogs[id].includes(v.id))v.close()
 }
 // What brings the present view back as it is: its own state and how far each part is scrolled.
 function capture(){
   if(!section)return
-  const id=section,page=alone,region=d?.id,sheet=region&&{map:map?.id,compare:mapTimes?.place()}
+  const id=section,page=alone,{region,sheet}=coming||{region:d?.id,sheet:d?.id&&{map:map?.id,compare:mapTimes?.place()}}
+  const top=hallShown&&mapTimes?.hallTop()
   const back={art:()=>art?.place(),music:()=>art?.place(),ships:()=>ships?.place(),models:()=>models?.place(),moon:()=>moon?.place(),zeppelins:()=>zeppelins?.place(),worldwars:()=>worldwars?.place(),navies:()=>navies?.place(),armies:()=>armies?.place(),civilisations:()=>civilisations?.place(),science:()=>science?.place(),cities:()=>cities?.place(),castles:()=>castles?.place(),compare:()=>compare?.place(),rulers:()=>rulers?.place(),biology:()=>biology?.place(),napoleon:()=>napoleon?.place(),chemistry:()=>chemistry?.place(),battlefields:()=>battlefields?.place(),writers:()=>writers?.place(),aufklaerung:()=>aufklaerung?.place(),slavetrade:()=>slavetrade?.place(),sites:()=>siteMuseum?.place(),request:()=>wishes?.place(),...each((c,id)=>()=>lands[id]?.place()),genealogy:()=>genealogy?.place(),research:()=>research?.place(),
-    battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>()=>region&&startMaps(region,sheet)}[id]?.()
+    battles:()=>battle?.place(),history:()=>atlas?.place(),expeditions:()=>atlas?.place(),maps:()=>hallShown?()=>showHall(top):()=>startMaps(region,sheet)}[id]?.()
   const scrolled=views().filter(v=>v.open).flatMap(v=>[v,...v.querySelectorAll('*')]).filter(e=>e.scrollTop||e.scrollLeft).map(e=>[e,e.scrollLeft,e.scrollTop])
   return {id,detail:detailOpen(),page:back?.page,story:teller?.place(),async restore(){
     await back?.()
@@ -608,8 +621,33 @@ if(!native){
   document.querySelector('header').prepend(backButton())
   document.querySelector('header .brand').after(sectionTabs(go))
 }
-let mapsReady=false,mapsStarted=false,wanted,options={},mapTimes
-// options: map is the sheet, compare the picture beside it ('today' or a sheet), play runs through the years, all opens the list of old maps.
+let mapsReady=false,wanted,options={},mapTimes
+// The museum of old maps fills the dialog over the regional maps and is a step of its own on the way back. coming: the landscape that is loading.
+let hallShown=false,coming
+// Hides the terrain while another landscape loads and behind the museum.
+const cover=on=>document.documentElement.classList.toggle('mapWait',on)
+async function showHall(top){
+  hallShown=true
+  cover(true)
+  try{
+    await loadTimes()
+    await mapTimes.gallery(()=>hallShown,top)
+  }catch(e){
+    hallShown=false
+    cover(false)
+    notice(e.message,7000)
+  }
+}
+function closeHall(){
+  if(!hallShown)return
+  hallShown=false
+  if(!dialog.classList.contains('oldMaps'))return
+  dialog.classList.remove('oldMaps')
+  dialog.close()
+}
+// Its X, Escape and a click beside it lead back to where it was opened from.
+dialog.addEventListener('close',()=>{if(hallShown&&!dialog.open&&dialog.classList.contains('oldMaps'))goBack()})
+// options: map is the sheet, compare the picture beside it ('today' or a sheet), play runs through the years, all opens the museum of old maps.
 function startMaps(id,asked){
   wanted=id||wanted
   if(asked)options=asked
@@ -618,11 +656,21 @@ function startMaps(id,asked){
   const how=options
   wanted=null
   options={}
-  if(!mapsStarted){
-    mapsStarted=true
-    run(()=>preset(region||regions[0],how))
-  }else if(region&&region.id!==d?.id)run(()=>changeRegion(()=>preset(region,how)))
-  else if(d&&(how.map||how.compare||how.play||how.all))run(()=>arrive(how))
+  if(how.all)return showHall()
+  cover(!!coming)
+  runNext(()=>{
+    if(!d||region&&region.id!==d.id)return changeRegion(()=>openRegion(region||regions[0],how))
+    if(how.map||how.compare||how.play)return arrive(how)
+  })
+}
+async function openRegion(region,how){
+  coming={region:region.id,sheet:{map:how.map,compare:how.compare}}
+  cover(true)
+  try{await preset(region,how)}
+  finally{
+    coming=null
+    cover(hallShown)
+  }
 }
 // The Mac app loads the regional maps behind the start page, because its toolbar names the region.
 const first=sectionOf(location.hash)||'start'
@@ -645,10 +693,12 @@ if(native){
     document.querySelector('.scanDialog[open]')?.close()
     const again=target&&target!=='start'&&dialogs[target][0]!=='atlas'&&views().some(v=>v.open&&dialogs[target].includes(v.id))
     const covered=views().some(v=>v.open)
-    if(target||covered)leaving()
+    if(target||covered||hallShown)leaving()
     if(!target||again)enter('maps')
     if(!['history','expeditions'].includes(target)||!atlas?.visible)for(const v of views())if(v.open)v.close()
+    closeHall()
     if(dialog.open)dialog.close()
+    if(!target)startMaps()
     if(again)return go('start')
     if(target)go(target)
     else if(id==='layers')panel(covered||document.querySelector('main').classList.contains('collapsed'))
@@ -794,7 +844,7 @@ async function preset(r,how={}) {
   // The new landscapes have steep valleys, which more smoothing would fill.
   // The list is copied, because imported maps are added to it.
   showRegion({...r,...data,maps:[...r.maps],coastal:!r.inland,smoothing:r.sky?1:undefined},await presetMap(sheetOf(r,how.map)||r.maps[0],data.bounds))
-  if(how.compare||how.play||how.all)await arrive({...how,map:null})
+  if(how.compare||how.play)await arrive({...how,map:null})
 }
 const sheetOf=(r,id)=>id?r.maps.find(m=>m.id===id||m.id===r.id+'/'+id):null
 // Comparing, the journey through the years and the list of old maps load behind the first view.
@@ -803,16 +853,15 @@ const loadTimes=()=>timesReady??=import('./mapTimes.js').then(({createMapTimes})
   mapTimes=createMapTimes({view,update,showMap,second,dialog,modal,mobile,panel,run,notice,
     region:()=>d,map:()=>map,thumbnail,away:()=>section!=='maps',
     layer:m=>m.id?presetMap(m,d.bounds):m,
-    open:(r,m)=>r.id===d?.id?presetMap(m,d.bounds).then(showMap):changeRegion(()=>preset(r,{map:m.id}))})
+    open:(r,m)=>go('maps',links.maps+'?'+new URLSearchParams({region:r.id,map:m.id}))})
 }).catch(e=>console.error(e))
-async function arrive({map:id,compare,play,all}){
+async function arrive({map:id,compare,play}){
   await loadTimes()
   if(!mapTimes)return
   const sheet=sheetOf(d,id)
   if(sheet&&sheet.id!==map?.id)showMap(await presetMap(sheet,d.bounds))
   if(play)mapTimes.play()
   else if(compare)await mapTimes.compare(compare==='today'?compare:sheetOf(d,compare)?.id||'today')
-  if(all)await mapTimes.gallery()
 }
 // The second picture on the terrain: 'today' or another sheet of the region. False when something newer was asked for.
 async function second(id){
@@ -871,7 +920,7 @@ async function choose(){
   mapPicker($('contents'),{region:d,current:map,
     open:(r,m)=>{dialog.close();run(()=>r===d||r.id&&r.id===d.id?(m.id?presetMap(m,d.bounds):Promise.resolve(m)).then(showMap):changeRegion(()=>preset(r,{map:m.id})))},
     actions:[
-      [Images,'Museum of old maps',()=>mapTimes?.gallery()],
+      [Images,'Museum of old maps',()=>go('maps',links.maps+'?all')],
       [Plus,'Import historic map',()=>file('map')],
       [Mountain,'Import region',()=>file('dem')],
       map?.file&&[Settings2,'Adjust alignment',()=>align(map.file,map)],

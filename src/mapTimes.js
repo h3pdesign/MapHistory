@@ -233,11 +233,14 @@ export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,p
     }
   }
 
-  async function gallery(){
+  // wanted() tells whether the person is still waiting for it, top is how far the halls were scrolled.
+  async function gallery(wanted,top=0){
     const {mapHalls}=await import('./mapHalls.js')
+    if(!wanted())return
     modal('All old maps')
     dialog.classList.add('oldMaps')
-    mapHalls($('contents'),{current:map()?.id,open:(r,m)=>{dialog.close();run(()=>open(r,m))}})
+    mapHalls($('contents'),{current:map()?.id,open})
+    $('contents').querySelector('.mapHalls').scrollTop=top
   }
 
   // A new sheet or landscape is shown.
@@ -264,5 +267,5 @@ export function createMapTimes({view,update,showMap,second,dialog,modal,mobile,p
     story()
   })
   if(region())sheet()
-  return {compare,play,gallery,sheet,mark,stop(){halt();endCompare()},place:()=>comparing}
+  return {compare,play,gallery,sheet,mark,hallTop:()=>dialog.querySelector('.mapHalls')?.scrollTop,stop(){halt();endCompare()},place:()=>comparing}
 }
