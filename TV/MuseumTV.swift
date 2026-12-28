@@ -412,7 +412,7 @@ private struct Exhibit: View {
         }
     }
 }
-private struct ExhibitButton: ButtonStyle {
+struct ExhibitButton: ButtonStyle {
     func makeBody(configuration:Configuration)->some View {Face(configuration:configuration)}
     private struct Face: View {
         let configuration:Configuration

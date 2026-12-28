@@ -19,6 +19,7 @@ import {driveOf,driveText,fielded} from '../src/motors.js'
 import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
 import {packCountries} from './tv-countries.mjs'
+import {packLeaders} from './tv-leaders.mjs'
 import {packModels} from './tv-models.mjs'
 import {packBiology} from './tv-biology.mjs'
 import {packMuseums} from './tv-museums.mjs'
@@ -417,6 +418,7 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
     })})
 }
 const busts=await packMuseums({out,save,pair,families,run,sips,known})
+await packLeaders({out,save,rows:index,pair,english,copy,mkdir})
 await packCountries({out,save,known,busts,run,sips})
 await packSites({out,save,rows})
 await packStories({out,save,copy,known})

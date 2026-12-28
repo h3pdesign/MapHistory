@@ -1948,6 +1948,46 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@",shown)).firstMatch.waitForExistence(timeout:60))
         snapshot("Rome in 3D in the same year")
     }
+    /// The leaders of the expeditions: found by a word, the statistics, and the page of a journey.
+    func testLeaders() {
+        let app=launch("leaders"),count=app.staticTexts["leaderCount"]
+        XCTAssertTrue(count.waitForExistence(timeout:30))
+        XCTAssertTrue(app.buttons["greeter darwin"].exists)
+        let all=count.label
+        focus(app.buttons["onlyTold"],.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(count.label,all)
+        remote.press(.down)
+        sleep(1)
+        snapshot("Leaders with crew and supplies")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["leaderName"].waitForExistence(timeout:20))
+        app.terminate()
+        let numbers=launch("leaders/numbers"),name=numbers.staticTexts["timeName"]
+        XCTAssertTrue(numbers.buttons["timeLine"].waitForExistence(timeout:30))
+        focus(numbers.buttons["timeLine"],.down,in:numbers)
+        let first=numbers.buttons["timeLine"].label
+        remote.press(.right);remote.press(.right)
+        sleep(1)
+        XCTAssertNotEqual(numbers.buttons["timeLine"].label,first)
+        XCTAssertFalse(name.exists && name.label.isEmpty)
+        snapshot("The line of time")
+        for part in ["best","far","store","home","animals","finds"] {
+            focus(numbers.buttons["numbers "+part],.up,in:numbers)
+            remote.press(.select)
+            sleep(1)
+            snapshot("Numbers: "+part)
+        }
+        numbers.terminate()
+        let page=launch("leader/franklin")
+        XCTAssertEqual(page.staticTexts["leaderName"].waitForExistence(timeout:30) ? page.staticTexts["leaderName"].label:"","John Franklin")
+        focus(page.buttons["followJourney"],.right,in:page)
+        remote.press(.select)
+        XCTAssertTrue(page.staticTexts["leaderName"].waitForNonExistence(timeout:20))
+        sleep(4)
+        snapshot("Franklin on the globe")
+    }
     /// The gallery of the castles leads to each of them.
     func testCastleGallery() {
         let app=launch("models/castles")
@@ -2281,6 +2321,9 @@ final class RemoteTests: XCTestCase {
     func testStartGroups() {
         let app=launch()
         let tab=app.buttons.matching(NSPredicate(format:"identifier == 'history-tab' AND label BEGINSWITH 'Middle Ages'")).firstMatch
+        // The groups stand lower than the picture, beside which the way down goes on to the next section.
+        focus(app.buttons["history"],.down,in:app)
+        remote.press(.right);usleep(400_000)
         focus(tab,.down,in:app)
         remote.press(.select)
         let entry=app.buttons.matching(NSPredicate(format:"identifier == 'history-entry' AND label BEGINSWITH 'Viking'")).firstMatch
