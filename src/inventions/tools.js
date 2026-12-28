@@ -43,6 +43,17 @@ export function halo(...colours){
   colours.forEach((colour,i)=>g.addColorStop([0,.18,.5,1][i],colour));c.fillStyle=g;c.fillRect(0,0,128,128)
   return new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}))
 }
+/** A flash with branches from the origin along x, long metres, another one for each seed. */
+export function bolt(k,long,seed,look=['#e8f0ff','shade'],r=.007){
+  let s=seed*7919+1;const roll=()=>(s=s*16807%2147483647)/2147483647
+  const run=([x,y,z],a,b,l,r,depth)=>{
+    const n=Math.max(3,Math.round(l/.075)),d=[Math.cos(a)*Math.cos(b),Math.sin(a)*Math.cos(b),Math.sin(b)],p=[[x,y,z]]
+    for(let i=1;i<=n;i++){const q=i<n||depth?l*.11:0;p.push([x+d[0]*l*i/n+(roll()-.5)*q*.4,y+d[1]*l*i/n+(roll()-.5)*q,z+d[2]*l*i/n+(roll()-.5)*q])}
+    p.slice(1).forEach((q,i)=>k.bar(p[i],q,r*(1-i/n*.6),look,r*(1-(i+1)/n*.6),5))
+    if(depth<2)for(let i=1;i<n;i++)if(roll()<.4)run(p[i],a+(roll()-.5)*1.8,b+(roll()-.5)*1.2,l*(.18+roll()*.3),r*.6,depth+1)
+  }
+  run([0,0,0],0,0,long,r,0)
+}
 /** A block bent around z, between two radii, two angles and two depths. */
 export function arc(k,[r,R],[from,to],[z,Z],look,steps=Math.max(2,Math.ceil((to-from)/.16))){
   k.loft(Array.from({length:steps+1},(_,i)=>{const a=from+(to-from)*i/steps,c=Math.cos(a),s=Math.sin(a);return [[r*c,r*s,z],[R*c,R*s,z],[R*c,R*s,Z],[r*c,r*s,Z]]}),look)

@@ -23,7 +23,7 @@ export function face(key){
   return small
 }
 // What a picture shows, its author, licence and page.
-function credit([file,author,licence,en,de],licences){
+export function credit([file,author,licence,en,de],licences){
   const [name,address]=licences[licence],line=make('small'),page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file)
   const link=(text,href)=>Object.assign(make('a','',text),{href,target:'_blank',rel:'noopener'})
   line.append(t('Picture: ','Bild: ')+t(en,de).replace(/\.$/,'')+'. ',author?author+' · ':'',
