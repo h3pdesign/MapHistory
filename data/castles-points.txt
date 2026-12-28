@@ -24,6 +24,8 @@ grunewald 13.26140 52.46716
 caputh 13.00020 52.34900
 glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
+reichstag 13.3762 52.5186 berlin
+lyngvig 8.10364 56.04972
 sanjuan -66.12350 18.47080
 sancristobal -66.11120 18.46720
 morrohavana -82.35670 23.15050
@@ -31,4 +33,3 @@ cabana -82.34980 23.14690
 badliebenstein 10.36200 50.81776
 bergpark 9.40500 51.31500 wilhelmshoehe
 herkules 9.39328 51.31612 wilhelmshoehe
-lyngvig 8.10364 56.04972
