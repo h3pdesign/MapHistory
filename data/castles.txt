@@ -737,3 +737,8 @@ barajas 0 F1657 | San Felipe de Barajas | San Felipe de Barajas | Spain finished
 @ https://fortificacionescartagena.com.co/?p=4581 | barajas
 laferriere 0 F1805 | Citadelle Laferrière | Zitadelle Laferrière | Haiti, just independent, built this mountain fortress from 1805 to 1820 against a return of the French, who never came. Its builder Henry Christophe became king of the north in 1811. | Das eben unabhängige Haiti baute diese Bergfestung von 1805 bis 1820 gegen eine Rückkehr der Franzosen, die nie kamen. Ihr Bauherr Henry Christophe wurde 1811 König des Nordens.
 @ https://whc.unesco.org/en/list/180 | laferriere
+ozama 0 F1502 | Fortaleza Ozama | Fortaleza Ozama | Spain began this fortress above the river of Santo Domingo at the start of the 16th century. It is seen as the oldest European fortress in America that still stands; its tower was a prison into the 1960s. | Spanien begann diese Festung über dem Fluss von Santo Domingo zu Beginn des 16. Jahrhunderts. Sie gilt als älteste erhaltene europäische Festung in Amerika; ihr Turm war bis in die 1960er-Jahre Gefängnis.
+@ https://www.elcaribe.com.do/sin-categoria/historia-fortaleza-ozama/ | ozama
+@ https://www.hmdb.org/m.asp?m=115690 | ozama
+brimstone 0 F1690 | Brimstone Hill | Brimstone Hill | Enslaved Africans built this British fortress on St Kitts over about a hundred years from 1690. French troops took it in 1782 after a siege of a month; it was given back a year later and left in 1853. | Versklavte Afrikaner bauten diese britische Festung auf St. Kitts ab 1690 in rund hundert Jahren. Französische Truppen nahmen sie 1782 nach einem Monat Belagerung ein; ein Jahr später kam sie zurück, 1853 wurde sie verlassen.
+@ https://whc.unesco.org/en/list/910 | brimstone
