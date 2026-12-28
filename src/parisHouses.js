@@ -8,7 +8,7 @@ import {box,drum,gable,put,back,side,ASHLAR,PLAIN,SHINGLES} from './cityModel.js
 //   4 the mansion of a nobleman between court and garden              5 the low wing with the gate before its court
 //   6 a wing or workshop in the yard, its roof in one slope           7 a low house of the suburbs
 // Walls between neighbours have no windows, and the chimneys stand on them.
-export const PLASTER=28,MASONRY=29
+export const PLASTER=28,MASONRY=29,FRAMED=32
 const hex=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255),list=text=>text.split(' ').map(hex)
 const plaster=list('#e4dac3 #d9ccb0 #cfc1a3 #e9e1cf #d3c6ae #dcd1ba #c8b797 #e0d2b3'),stone=list('#dccfae #d3c49f #e2d7ba #cdbd98'),chalk=list('#ebe4d3 #e2d8c1 #ddd0b4')
 const tiles=list('#8a5d48 #7b523f #966851 #84604e #6f4c3c #8f6a55 #9b6b50'),slate=list('#66707a #727b84 #5d666f #6a7178')
@@ -144,21 +144,22 @@ function sign(m,f,l,w,y,tint){
 }
 
 /** The fronts as the graphics card draws them: a part of the pattern in src/cityView.js, with its names. */
-export const fronts=`else if(kind==28||kind==29){
+export const fronts=`else if(kind==28||kind==29||kind==32){
           // 28: plaster, windows with small panes, shops of wood. 29: dressed stone, arches at street level, windows in frames.
-          bool cut_=kind==29;
+          // 32: plaster with frames of pale stone, a stone storey with arches at the street, for Lisbon.
+          bool plain_=kind==32,cut_=kind==29||plain_;
           float luck=chance(cell),own=chance(vec2(floor(p.x/7.),3.)),level_=cell.y,shop=step(level_,.5)*up,high=min(.84,cut_?.86:.8)-.025*min(level_,6.);
           float half_=cut_?.2:.19,low=cut_?.13:.2;
-          vec3 pale=cut_?paint*1.1:vec3(.74,.68,.55),wall_=paint*(cut_?1.:.94+.1*grain(p*vec2(1.7,2.3)));
+          vec3 pale=plain_?vec3(.74,.70,.60):cut_?paint*1.1:vec3(.74,.68,.55),wall_=paint*(cut_?1.:.94+.1*grain(p*vec2(1.7,2.3)));if(plain_)wall_=mix(wall_,pale*.93,shop);
           // Joints between the stones.
-          if(cut_){vec2 s=vec2(p.x*3.4,p.y*7.);s.x+=.5*step(.5,fract(floor(s.y)*.5));float close_=clamp(1.5-3.*max(wide.x*3.4,wide.y*7.),0.,1.);wall_*=(1.-.13*close_*max(step(.93,fract(s.x)),step(.9,fract(s.y))))*(.95+.09*chance(floor(s))*close_);}
+          if(cut_&&!(plain_&&shop<.5)){vec2 s=vec2(p.x*3.4,p.y*7.);s.x+=.5*step(.5,fract(floor(s.y)*.5));float close_=clamp(1.5-3.*max(wide.x*3.4,wide.y*7.),0.,1.);wall_*=(1.-.13*close_*max(step(.93,fract(s.x)),step(.9,fract(s.y))))*(.95+.09*chance(floor(s))*close_);}
           // The head of a window is a flat arch in stone and straight in plaster.
           float bow=cut_?.045*(1.-c.x*c.x/(half_*half_)):0.,frame_=WITHIN(c.x,half_+.045)*BAND(c.y,low-.035,high+bow+.05),hole=WITHIN(c.x,half_)*BAND(c.y,low,high+bow);
           vec2 s=c+lean*.2;
           float pane=clamp(1.7-22.*max(wide.x,wide.y),0.,1.);
           float bar=max(step(abs(s.x),.017),max(step(.86,fract((s.x+half_)/half_*2.)),step(.86,fract((s.y-low)/(high-low)*5.))));
           vec3 glass=mix(vec3(.055,.062,.066),mix(vec3(.03,.038,.045),vec3(.15,.19,.21),step(.62,chance(floor(vec2(s.x/half_*2.,s.y*7.))+cell*9.))*.6),pane);
-          vec3 near_=mix(wall_,pale,frame_*(cut_?.75:.5));
+          vec3 near_=mix(wall_,pale,frame_*(plain_?.95:cut_?.75:.5));
           near_=mix(near_,mix(wall_*(s.y<low?.95:s.x<0.?.78:.42),mix(glass,vec3(.42,.39,.33),mix(.16,bar,pane)),step(abs(s.x),half_)*step(low,s.y)*step(s.y,high+bow)),hole);
           near_=mix(near_,near_*.5,hole*BAND(c.y,high+bow-.05,high+bow+.02));
           // A rail of iron or wood before the window.
