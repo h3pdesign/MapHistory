@@ -83,6 +83,7 @@
 		8F4A8013DDB5CE8326F3CE90 /* RulerTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE91 /* RulerTV.swift */; };
 		8F4A8013DDB5CE8326F3CE92 /* CastleRegion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CE93 /* CastleRegion.swift */; };
 		8F4A8013DDB5CE8326F3CEA8 /* LeadersTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEA9 /* LeadersTV.swift */; };
+		8F4A8013DDB5CE8326F3CEB0 /* HeritageTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEB1 /* HeritageTV.swift */; };
 		8F4A8013DDB5CE8326F3CEAA /* DepthTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEAB /* DepthTV.swift */; };
 		8F4A8013DDB5CE8326F3CEAC /* DepthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEAD /* DepthView.swift */; };
 		8F4A8013DDB5CE8326F3CEA6 /* CityTableTV.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC62D3D8CF1A352C61CEA7 /* CityTableTV.swift */; };
@@ -280,6 +281,7 @@
 		89EC62D3D8CF1A352C61CE91 /* RulerTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulerTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CE93 /* CastleRegion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CastleRegion.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CEA9 /* LeadersTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeadersTV.swift; sourceTree = "<group>"; };
+		89EC62D3D8CF1A352C61CEB1 /* HeritageTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeritageTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CEAB /* DepthTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthTV.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CEAD /* DepthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DepthView.swift; sourceTree = "<group>"; };
 		89EC62D3D8CF1A352C61CEA7 /* CityTableTV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityTableTV.swift; sourceTree = "<group>"; };
@@ -521,6 +523,7 @@
 				89EC62D3D8CF1A352C61CE91 /* RulerTV.swift */,
 				89EC62D3D8CF1A352C61CE93 /* CastleRegion.swift */,
 				89EC62D3D8CF1A352C61CEA9 /* LeadersTV.swift */,
+				89EC62D3D8CF1A352C61CEB1 /* HeritageTV.swift */,
 				89EC62D3D8CF1A352C61CEAB /* DepthTV.swift */,
 				89EC62D3D8CF1A352C61CEAD /* DepthView.swift */,
 				89EC62D3D8CF1A352C61CEA7 /* CityTableTV.swift */,
@@ -1107,6 +1110,7 @@
 				8F4A8013DDB5CE8326F3CE90 /* RulerTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3CE92 /* CastleRegion.swift in Sources */,
 				8F4A8013DDB5CE8326F3CEA8 /* LeadersTV.swift in Sources */,
+				8F4A8013DDB5CE8326F3CEB0 /* HeritageTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3CEAA /* DepthTV.swift in Sources */,
 				8F4A8013DDB5CE8326F3CEAC /* DepthView.swift in Sources */,
 				8F4A8013DDB5CE8326F3CEA6 /* CityTableTV.swift in Sources */,
