@@ -2,7 +2,7 @@
 import {createElement,Shuffle} from 'lucide'
 import {language} from './i18n.js'
 import {links} from './links.js'
-import {fetch} from './files.js'
+import {fetch,locate} from './files.js'
 
 const t=(en,de)=>language==='de'?de:en
 // The kinds of events with their colours, as in src/history.js.
@@ -53,7 +53,7 @@ export function startToday(groups){
     const {kind,name,years,to,image,tone}=found,link=q('.surprise a')
     link.href=to
     link.style.setProperty('--tone',tone??'var(--accent)')
-    link.innerHTML=`${image?`<img src="${image}" alt="">`:''}<small>${t('Discover','Entdecken')} · ${t(...kind)}</small><strong>${t(...name)}</strong><span>${years()}</span>`
+    link.innerHTML=`${image?`<img src="${locate(image)}" alt="">`:''}<small>${t('Discover','Entdecken')} · ${t(...kind)}</small><strong>${t(...name)}</strong><span>${years()}</span>`
     const again=q('button')
     again.lastChild.textContent=t('Something else','Etwas anderes')
     // Phones show only the arrows.

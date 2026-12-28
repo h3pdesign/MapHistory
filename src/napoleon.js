@@ -5,6 +5,7 @@ import {battles,loadBattle,wars,yearText} from './battles/index.js'
 import {createBattle} from './waterloo.js'
 import {tonePicker} from './battles/tones.js'
 import {sectionOf} from './links.js'
+import {locate} from './files.js'
 import {leaving} from './trail.js'
 import './napoleon.css'
 
@@ -30,7 +31,7 @@ export function createNapoleon(notice,adopt){
     el.querySelector('.toMuseum').textContent=['Museum of battles: every battle as a table model','Museum der Schlachten: jede Schlacht als Tischmodell'][i]
     back.title=t('Back to terrain')
     back.setAttribute('aria-label',back.title)
-    const card=b=>`<article><button data-battle="${b.id}"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button><button data-battle="${b.id}" data-relief class="proSign" aria-label="${b.name[i]}: ${t('3D view')}">${createElement(Rotate3d).outerHTML}${t('3D view')}</button></article>`
+    const card=b=>`<article><button data-battle="${b.id}"><img src="${locate(`./battles/${b.id}-thumb.webp`)}" alt="" loading="lazy"><span class="when">${b.date[i]}</span><strong>${b.name[i]}</strong><span>${b.place[i]}</span><span>${b.sides[i]}</span><span class="outcome">${b.outcome[i]}</span></button><button data-battle="${b.id}" data-relief class="proSign" aria-label="${b.name[i]}: ${t('3D view')}">${createElement(Rotate3d).outerHTML}${t('3D view')}</button></article>`
     groups.innerHTML=wars.filter(({fits})=>battles.some(fits)).map(({name,fits,sea,tone})=>`<h2 style="--tone:${tone}">${t(name)}</h2><div class="cards${sea?' sea':''}">${battles.filter(fits).map(card).join('')}</div>`).join('')
   })
 

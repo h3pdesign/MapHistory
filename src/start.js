@@ -43,7 +43,7 @@ import './fleetsPreview.css'
 import {engines as machines} from './engines/list.js'
 import {runEngines} from './startEngines.js'
 import './start.css'
-import {fetch} from './files.js'
+import {fetch,locate} from './files.js'
 import {subtitle} from './name.js'
 
 const t=(en,de)=>language==='de'?de:en
@@ -185,7 +185,7 @@ export function createStart(go){
     const title=({id,name,to=links[id]})=>`<h2><a href="${to}">${name.replace(/\S+$/,word=>`<span>${word}${createElement(ArrowRight).outerHTML}</span>`)}</a></h2>`
     const cover=id=>`<a class="cover" href="${links[id]}" tabindex="-1" aria-hidden="true">${picture(id)}</a>`
     const themed=(id,rows)=>cards(rows.map(([name,years,to,...pictures])=>[address(id,to),name,years,...pictures]))
-    const tables=(id,rows)=>rows.map(b=>`<li><a href="#${b.id}"${shows(`./battles/tables/large/${b.id}.webp`,{text:t(...b.outcome)})}><img src="./battles/tables/${b.id}.webp" alt="" loading="lazy"><strong>${t(...b.name)}</strong> <small>${yearText(b.year,language==='de')}</small></a></li>`).join('')
+    const tables=(id,rows)=>rows.map(b=>`<li><a href="#${b.id}"${shows(`./battles/tables/large/${b.id}.webp`,{text:t(...b.outcome)})}><img src="${locate(`./battles/tables/${b.id}.webp`)}" alt="" loading="lazy"><strong>${t(...b.name)}</strong> <small>${yearText(b.year,language==='de')}</small></a></li>`).join('')
     const wide=section=>{
       const {id,name,text,more,tabs}=section,battle=id==='battles',open=Math.min(opened[id]??=Math.max(0,tabs.findIndex(tab=>tab.first)),tabs.length-1)
       return `<section class="wide ${id}${battle?' cities3d row':''}" data-stage="${id}">
@@ -204,7 +204,7 @@ export function createStart(go){
       <div class="about">${title({name:t('Fly to the Moon','Zum Mond fliegen'),to:links.moon})}
         <p>${t('The places where people and machines landed on the Moon, and the flights there in 3D. With the first satellites and the Mercury programme.','Die Orte, an denen Menschen und Maschinen auf dem Mond landeten, und die Flüge dorthin in 3D. Mit den ersten Satelliten und dem Mercury-Programm.')}</p>
         <a class="all" href="${links.moon}">${t('Open the Moon','Den Mond öffnen')}</a><nav aria-label="${t('More on the Moon','Mehr zum Mond')}"><a href="${links.moon}?view=journey">${t('All journeys','Alle Reisen')}</a><a href="${links.moon}?view=earth&list=early">${t('First satellites and Mercury','Erste Satelliten und Mercury')}</a></nav></div>
-      <ul aria-label="${t('Flights','Flüge')}">${missions.map(([id,name,year])=>`<li><a href="${links.moon}?mission=${id}"><img src="./moon/photos/${id}.webp" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
+      <ul aria-label="${t('Flights','Flüge')}">${missions.map(([id,name,year])=>`<li><a href="${links.moon}?mission=${id}"><img src="${locate(`./moon/photos/${id}.webp`)}" alt="" loading="lazy"><strong>${name}</strong><small>${year}</small></a></li>`).join('')}</ul></section>`
     const flyovers=`<section class="feature zeppelins"><a class="cover" href="${links.zeppelins}">${picture('zeppelins')}<span>${t('The Graf Zeppelin over the Dead Sea, 1929','Der Graf Zeppelin über dem Toten Meer, 1929')}</span></a>
       <div class="about">${title({name:t('Zeppelin flyovers','Zeppelinflüge'),to:links.zeppelins})}
         <p>${t(`Fly along on ${startFlights.length} great journeys over mountains, seas and cities, by day and night. With ${counted.airships} airships as models to turn and to look into and the lives of the people behind them.`,`Fliegen Sie mit auf ${startFlights.length} großen Fahrten über Berge, Meere und Städte, bei Tag und Nacht. Mit ${counted.airships} Luftschiffen als Modelle zum Drehen und Hineinschauen und dem Leben der Menschen dahinter.`)}</p>
@@ -232,7 +232,7 @@ export function createStart(go){
       <div class="about">${title({name:t('Sea battles in 3D','Seeschlachten in 3D'),to:'#bismarck-3d'})}
         <p>${t('The hunt for the Bismarck, from the Denmark Strait and the Swordfish in the gale to the last battle. Sail along in the greatest battles at sea since Salamis, with the thunder of the guns.','Die Jagd auf die Bismarck, von der Dänemarkstraße über die Swordfish im Sturm bis zum letzten Gefecht. Fahren Sie mit in den größten Seeschlachten seit Salamis, mit dem Donner der Geschütze.')}</p>
         <a class="all" href="#bismarck-3d">${t('Follow the hunt in 3D','Die Jagd in 3D verfolgen')}</a><nav aria-label="${t('More sea battles','Mehr Seeschlachten')}"><a href="${links.battles}">${t('All battles','Alle Schlachten')}</a><a href="${links.navies}">${t('The navies compared','Die Flotten im Vergleich')}</a></nav></div>
-      <ul aria-label="${t('Sea battles','Seeschlachten')}">${startSeaBattles.map(id=>battles.find(b=>b.id===id)).map(b=>`<li><a href="#${b.id}-3d"><img src="./battles/${b.id}-thumb.webp" alt="" loading="lazy"><strong>${t(...b.name)}</strong><small>${yearText(b.year,language==='de')}</small></a></li>`).join('')}</ul></section>`
+      <ul aria-label="${t('Sea battles','Seeschlachten')}">${startSeaBattles.map(id=>battles.find(b=>b.id===id)).map(b=>`<li><a href="#${b.id}-3d"><img src="${locate(`./battles/${b.id}-thumb.webp`)}" alt="" loading="lazy"><strong>${t(...b.name)}</strong><small>${yearText(b.year,language==='de')}</small></a></li>`).join('')}</ul></section>`
     const drawn=id=>links.ships+'?special='+id
     const shipDetails=`<section class="feature shipDetails"><a class="cover" href="${drawn('arizona')}"><img src="./ships/arizona/feature.webp" alt="" loading="lazy"><span>${t('USS Arizona, half a year before Pearl Harbor, measured on her own plans','USS Arizona, ein halbes Jahr vor Pearl Harbor, gemessen an ihren eigenen Plänen')}</span></a>
       <div class="about">${title({name:t('Famous ships in full detail','Berühmte Schiffe in allen Einzelheiten'),to:links.ships})}
@@ -294,9 +294,9 @@ export function createStart(go){
       ${stage('figures')}
       <ol>${startHistorians.map(([id,en,de,years,jahre])=>{
         const bust=startBusts.includes(id),file=bust?`./lineages/cut/historians/${id}.webp`:`./art/people/${id}.webp`
-        return `<li><a href="${historian(id)}"${shows(file,{about:'historian/'+id})}><img${bust?' class="cutOut"':''} src="${file}" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`
+        return `<li><a href="${historian(id)}"${shows(file,{about:'historian/'+id})}><img${bust?' class="cutOut"':''} src="${locate(file)}" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${t(years,jahre)}</small></a></li>`
       }).join('')}</ol></section>`
-    const warCard=([to,image,years,...name])=>`<li><a href="${to}"><img src="./${image}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${years}</small></a></li>`
+    const warCard=([to,image,years,...name])=>`<li><a href="${to}"><img src="${locate(image)}" alt="" loading="lazy"><strong>${t(...name)}</strong><small>${years}</small></a></li>`
     const worldwars=`<section class="feature worldwars"><a class="cover" href="${links.worldwars}">${picture('worldwars')}<span>${t('Europe in September 1916 and November 1942','Europa im September 1916 und im November 1942')}</span></a>
       <div class="about">${title({name:t('Museum of the World Wars','Museum der Weltkriege'),to:links.worldwars})}
         <p>${t('Halls from the road to war to the memorials: photographs, how the fronts moved, the bombing war, the crimes, resistance and the dead.','Säle vom Weg in den Krieg bis zu den Denkmälern: Fotografien, die Verschiebung der Fronten, der Bombenkrieg, die Verbrechen, Widerstand und die Toten.')}</p>
