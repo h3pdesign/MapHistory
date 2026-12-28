@@ -356,7 +356,8 @@ def lisbon():
     country = np.where(away < cell, -1, np.maximum(country, L_RIVER + 1))
     (root / 'public/plans/lisbon.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
     x0, y0 = (L_WEST + L_EAST) / 2 * wide, (L_SOUTH + L_NORTH) / 2 * metre
-    hole = shapely.box(L_WEST * wide, L_SOUTH * metre, L_EAST * wide, L_NORTH * metre)
+    # It reaches 20 metres into the fine ground, so that no seam shows.
+    hole = shapely.box(L_WEST * wide, L_SOUTH * metre, L_EAST * wide, L_NORTH * metre).buffer(-20, join_style='mitre')
     rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
              for p in shapely.get_parts(flat.simplify(12).difference(hole)) if p.geom_type == 'Polygon']
     (root / 'public/plans/lisbon-river.json').write_text(json.dumps(rings, separators=(',', ':')))

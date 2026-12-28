@@ -828,11 +828,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,turned}){
     for(const item of roads)line_(item.ways,'#9a8963',wide(item.rank)+(near?1.6:2.5))
     // Raised walks on both sides of a roadway of dark stone. From afar both blend into one tone.
     for(const item of roads)line_(item.ways,near?'#ddd0b0':'#c9bda2',wide(item.rank)+(near?1:0))
-    if(city.timed&&river){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)
-      // No bank where the river goes on beyond the fine ground.
-      const rim=([x,z])=>Math.abs(x)>x1-30||Math.abs(z)>z1-30
-      line_(ringsOf(river).flatMap(r=>r.map((p,i)=>[p,r[(i+1)%r.length]])).filter(e=>e.every(rim)),colours.river,40)
-    }
+    if(city.timed&&river){fill(ringsOf(river),colours.river);line_(ringsOf(river).map(r=>[...r,r[0]]),colours.river,7)}
+
     if(near){
       const inView=(x,z)=>x>x0-3&&z>z0-3&&(x-x0)*s<paint.canvas.width+3*s&&(z-z0)*s<paint.canvas.height+3*s
       for(const item of roads)line_(item.ways,'#80755f',wide(item.rank)*.7+.5)
