@@ -8,9 +8,10 @@ Then the heights in decimetres above the sea, row by row, each as the difference
   metres; holes are left out for woods and are rings of a second kind for waters), trees (x and z in half metres, height in decimetres),
   houses (x and z of the middle in half metres, length and width in decimetres, direction of the length in degrees, height of the eaves and of
   the roof in decimetres).
-Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them.
+Trees and ways within the 500 metres around a palace of the region are left out: its own .dem has them. The castle that bears the name of
+the region may be such a palace too (`survey` in its file).
 
-Sources: terrain and surface model of the surveying office of Brandenburg (scripts/castle_survey.py), ways, waters, woods and houses from
+Sources: terrain and surface model of the surveying office of Brandenburg or Berlin (scripts/castle_survey.py; in Berlin also its map of the height of the vegetation), ways, waters, woods and houses from
 Overture Maps and OpenStreetMap, ODbL, as <region>_<segment, water, land, building>.parquet in the folder CASTLE_AROUND.
 Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
@@ -36,7 +37,6 @@ from shapely.geometry import Point, Polygon, box
 import castle_survey as survey
 
 root = Path(__file__).resolve().parents[1]
-STEP = 8
 # A long list has its length in two numbers: thousands and the rest.
 many = lambda items: divmod(len(items), 1000)
 # West, south, east and north; the parks, where trees stand close; the castles.
@@ -44,7 +44,11 @@ REGIONS = {'potsdam': dict(zone=25833, frame=(13.004, 52.3895, 13.104, 52.4245),
                             castles=['potsdam', 'sanssouci', 'orangerieschloss', 'neuespalais', 'charlottenhof', 'marmorpalais', 'cecilienhof', 'babelsberg', 'glienicke'],
                             # Circles (x, z to the south, radius) round the garden buildings that src/castles/potsdamPark.js draws; the names of the wide avenues.
                             drawn=[(0, 118, 16), (-869, -644, 15), (-718, -545, 22), (-892, 84, 11), (-906, -105, 17), (248, -268, 58), (611, -291, 20), (215, -312, 17), (244, -317, 11), (698, -228, 13), (852, -205, 21), (765, 25, 52), (-268, 405, 42), (455, -950, 50)],
-                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60})}
+                            open='Hauptallee', avenues={'Hauptallee': 90, 'Maulbeerallee': 70, 'Ökonomieweg': 45, 'Lindenavenue': 60}),
+           # One palace with its park: finer land, trees after the crowns of summer.
+           'charlottenburg': dict(zone=25833, office='be', step=5, frame=(13.2845, 52.5165, 13.3085, 52.5325), parks=['Schlosspark Charlottenburg'], castles=['charlottenburg'],
+                                  # Belvedere, Mausoleum, and the New Pavilion, which the palace draws.
+                                  drawn=[(-23, -662, 16), (-265, -290, 22), (222, 28, 18)], open=None, avenues={})}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
 
 
@@ -54,6 +58,7 @@ def spot(name):
 
 def main(name):
     region = REGIONS[name]
+    STEP, office = region.get('step', 8), region.get('office', 'bb')
     lon, lat = spot(name)
     here = f'+proj=aeqd +lat_0={lat} +lon_0={lon} +units=m +datum=WGS84'
     local, grid = Transformer.from_crs(4326, here, always_xy=True), Transformer.from_crs(region['zone'], here, always_xy=True)
@@ -66,21 +71,31 @@ def main(name):
     tiles = [(a, b) for a in range(int(min(c[0] for c in corners) // 1000), int(max(c[0] for c in corners) // 1000) + 1)
              for b in range(int(min(c[1] for c in corners) // 1000), int(max(c[1] for c in corners) // 1000) + 1)]
 
+    def berlin(start):
+        """The tiles of 2 km of Berlin's terrain or surface model, or the squares of its map of trees."""
+        if start == 'crowns':
+            cx, cy = grid.transform((x0 + x1) / 2, (y0 + y1) / 2, direction='INVERSE')
+            return survey.crowns(cx, cy, (x1 - x0) / 2 + 40, (y1 - y0) / 2 + 40)
+        names = {'dgm': 'dgm1/atom/DGM1_{}_{}.zip', 'bdom': 'bdom/atom/{}_{}.zip'}
+        return [survey.gridded(file, region['zone']) for a, b in sorted({(a // 2 * 2, b // 2 * 2) for a, b in tiles})
+                for file in survey.packed(f'{survey.BERLIN}data/' + names[start].format(a, b), ['.xyz'])]
+
+    def brandenburg(folder_, start):
+        for a, b in tiles:
+            try:
+                yield from survey.packed(f'{survey.MARK}{folder_}/{start}_33{a}-{b}.zip', ['.tif'])
+            except Exception as problem:
+                print('no tile', start, a, b, problem)
+
     def picture(folder_, start, step, how):
         """The heights of a model on squares of `step` metres."""
         shape = (round((y1 - y0) / step) + 1, round((x1 - x0) / step) + 1)
         out = np.full(shape, np.nan, 'float32')
-        for a, b in tiles:
-            try:
-                files = survey.packed(f'{survey.MARK}{folder_}/{start}_33{a}-{b}.zip', ['.tif'])
-            except Exception as problem:
-                print('no tile', start, a, b, problem)
-                continue
-            for file in files:
-                part = np.full(shape, np.nan, 'float32')
-                with rasterio.open(file) as data:
-                    reproject(rasterio.band(data, 1), part, src_crs=region['zone'], dst_transform=from_origin(x0 - step / 2, y1 + step / 2, step, step), dst_crs=here, dst_nodata=np.nan, resampling=how)
-                out = np.where(np.isfinite(part), part, out)
+        for file in berlin(start) if office == 'be' else brandenburg(folder_, start):
+            part = np.full(shape, np.nan, 'float32')
+            with rasterio.open(file) as data:
+                reproject(rasterio.band(data, 1), part, src_crs=region['zone'], dst_transform=from_origin(x0 - step / 2, y1 + step / 2, step, step), dst_crs=here, dst_nodata=np.nan, resampling=how)
+            out = np.where(np.isfinite(part), part, out)
         return out
 
     ground = picture('dgm/tif', 'dgm', STEP, Resampling.average)
@@ -99,7 +114,8 @@ def main(name):
         return [p for p in getattr(shape, 'geoms', [shape]) if p.geom_type == 'Polygon' and p.area > small]
 
     half = lambda points: [v for x, y in points for v in (round(x * 2), round(-y * 2))]
-    palaces = [c for c in region['castles'] if c != name]
+    # A castle without a survey of its own is only the place that the region is named after.
+    palaces = [c for c in region['castles'] if re.search(r'\bsurvey:', (root / f'src/castles/{c}.js').read_text())]
     near = [Point(*local.transform(*spot(c))) for c in palaces]
     squares = unary_union([box(p.x - 246, p.y - 246, p.x + 246, p.y + 246) for p in near])
     round_ = unary_union([p.buffer(205 if c == 'neuespalais' else 170) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']])
@@ -115,13 +131,19 @@ def main(name):
     rise = high - ndimage.map_coordinates(ground, np.mgrid[:high.shape[0], :high.shape[1]] / STEP, order=1, mode='nearest')
 
     # Trees: the tops of what stands higher than 4 m beside the houses, closer together in the parks.
-    leafy = ndimage.gaussian_filter(np.where(built | wet | ~np.isfinite(rise) | (rise > 45), 0, rise), 1.3)
+    leaves = np.where(~np.isfinite(rise) | (rise > 45), 0, rise)
+    if office == 'be':
+        crown = picture('', 'crowns', 1, Resampling.bilinear)
+        leaves = np.where(crown > 2.5, crown * .85 + leaves * .15, 0)
+    leafy = ndimage.gaussian_filter(np.where(built | wet, 0, leaves), 1.3)
     parks = unary_union([make_valid(shape) for row, shape in read('land_use') if (row['names'] or {}).get('primary') in region['parks']])
     print('parks', round(parks.area / 1e4), 'ha')
     park = rasterize([parks], high.shape, transform=from_origin(x0 - .5, y1 + .5, 1, 1)).astype(bool)
     close, wide = (leafy == ndimage.maximum_filter(leafy, k) for k in (7, 15))
     tops = np.argwhere((leafy > 3.6) & np.where(park, close, wide))
     trees = [(x0 + j, y1 - i, min(34, leafy[i, j] * 1.12)) for i, j in tops]
+    if office == 'be':
+        trees = [(x0 + j, y1 - i, tall) for i, j, tall in survey.planted(leafy, 1)]
     # Nothing grows on the wide avenues.
     alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == region['open']])
     trees = [t for t in trees if not alleys.contains(Point(t[0], t[1]))]
@@ -177,7 +199,7 @@ def main(name):
     out += [*many(town), *(v for house in town for v in house)]
     # The 30 metre grid of the region's own .dem (scripts/castle_land.py) gets the measured ground, without trees.
     own = root / f'public/castles/{name}.dem'
-    if own.exists():
+    if own.exists() and name not in palaces:
         near = np.fromfile(own, '<i2')
         x, z = np.meshgrid((np.arange(97) - 48) * 30., (np.arange(97) - 48) * 30.)
         i, j = (y1 + z) / STEP, (x - x0) / STEP

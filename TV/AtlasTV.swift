@@ -790,7 +790,7 @@ private struct EventCard: View {
                 Button(action:follow) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
             if interactive,let hunt=AtlasData.Hunt.of(event) {
-                Button {self.hunt(hunt)} label: {Label(tr(hunt.label),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
+                Button {self.hunt(hunt)} label: {Label(tr(hunt.label ?? ["",""]),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
             }
             if interactive,let battle=BattleInfo.of(event) {
                 NavigationLink(value:Destination.battle(battle.id,phase:battle.phase(of:event))) {Label(tr("Open the animated battle","Animierte Schlacht öffnen"),systemImage:"flag.2.crossed.fill")}.buttonStyle(.tv(.prominent)).padding(.top,6)
@@ -1053,7 +1053,10 @@ private struct SailMoments: View {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(alignment:.leading,spacing:8) {
-                        Text(tr(sail.voyage.name)).font(.story(32)).fixedSize(horizontal:false,vertical:true)
+                        if let hunt=model.hunt {
+                            Choice(title:tr("War or voyage","Krieg oder Fahrt"),value:Binding { hunt.id } set: { id in if id != hunt.id,let next=AtlasData.hunts.first(where:{ $0.id==id }) {model.play(next)} },
+                                   options:AtlasData.hunts.compactMap { h in h.name.map { (h.id,tr($0)) } },shown:tr(hunt.name ?? sail.voyage.name)).accessibilityIdentifier("seaWar")
+                        }else {Text(tr(sail.voyage.name)).font(.story(32)).fixedSize(horizontal:false,vertical:true)}
                         if let clock=sail.voyage.clock {Text(tr(clock)).font(.small).foregroundStyle(Color.quiet)}
                         ForEach(sail.voyage.moments.indices,id:\.self) { i in
                             let moment=sail.voyage.moments[i]

@@ -60,7 +60,8 @@ def fetch(url, name=None):
     if not file.exists():
         cache.mkdir(exist_ok=True, parents=True)
         part = file.with_name(file.name + '.part')
-        with urllib.request.urlopen(url, timeout=300) as answer, part.open('wb') as out:
+        # Lower Saxony turns away clients that do not name themselves.
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'castle-survey/1.0'}), timeout=300) as answer, part.open('wb') as out:
             while block := answer.read(1 << 20):
                 out.write(block)
         part.rename(file)
@@ -174,6 +175,43 @@ def pictured(url, name, x, y, zone, reach=265, size=1325):
     return file
 
 
+# The colours in which Berlin draws the height of its trees, and the metres in the middle of each class.
+CROWNS = {(163, 255, 115): 2, (85, 255, 0): 4, (76, 230, 0): 7.5, (56, 168, 0): 12.5, (112, 168, 0): 17.5, (38, 115, 0): 22.5, (125, 112, 68): 27}
+
+
+def crowns(x, y, east, north):
+    """The height of the trees in summer around a place in Berlin, whose surface model was flown before the leaves came out: squares of 500 m."""
+    files = []
+    for e in range(int((x - east) // 500), int((x + east) // 500) + 1):
+        for n in range(int((y - north) // 500), int((y + north) // 500) + 1):
+            w, s = e * 500, n * 500
+            url = BERLIN + 'services/wms/ua_vegetationshoehen_2020' + MAP.format('c_vegetationshoehe_2020_raster', 25833)
+            raw = fetch(url.format(w=w, s=s, e=w + 500, n=s + 500, size=500), f'crowns_be_{w}_{s}.png')
+            file = raw.with_suffix('.tif')
+            if not file.exists():
+                # The picture comes with a list of its colours.
+                with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=500, height=500, count=1, dtype='float32', crs=25833, transform=from_origin(w, s + 500, 1, 1)) as out:
+                    out.write(np.array([CROWNS.get(data.colormap(1).get(i, ())[:3], 0) for i in range(256)], 'float32')[data.read(1)], 1)
+            files.append(file)
+    return files
+
+
+def planted(tall, metres, least=2.6):
+    """Trees that fill the crowns of a wood seen from above, the highest first, each with room for its own crown: rows, columns and heights."""
+    rows, cols = np.nonzero(tall > least)
+    order = np.argsort(-(tall[rows, cols] + np.random.default_rng(5).random(len(rows)) * 3))
+    free, out = np.ones(tall.shape, bool), []
+    for i, j in zip(rows[order].tolist(), cols[order].tolist()):
+        if free[i, j]:
+            out.append((i, j, float(tall[i, j])))
+            reach = max(2.2, .43 * tall[i, j]) / metres
+            k = math.ceil(reach)
+            a, b = max(0, i - k), max(0, j - k)
+            y, x = np.ogrid[a:min(tall.shape[0], i + k + 1), b:min(tall.shape[1], j + k + 1)]
+            free[a:i + k + 1, b:j + k + 1] &= (y - i) ** 2 + (x - j) ** 2 > reach ** 2
+    return out
+
+
 def listed(folder, start):
     """A file whose name goes on with the year of its flight."""
     index = fetch(folder, re.sub(r'\W', '_', folder) + '.html').read_text()
@@ -184,6 +222,7 @@ BAVARIA, SAXONY = 'https://download1.bayernwolke.de/a/', 'https://geocloud.lande
 SWABIA, MARK = 'https://opengeodata.lgl-bw.de/data/', 'https://data.geobasis-bb.de/geobasis/daten/'
 RHINE, COAST = 'https://geobasis-rlp.de/data/', 'https://www.geodaten-mv.de/dienste/'
 BERLIN = 'https://gdi.berlin.de/'
+LOWER = 'https://opendata.geoservices.lgln.niedersachsen.de/'
 COVER = '?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID={}&FORMAT=image/tiff&SUBSET=x({{w}},{{e}})&SUBSET=y({{s}},{{n}})'
 MAP = '?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS={}&STYLES=&SRS=EPSG:{}&BBOX={{w}},{{s}},{{e}},{{n}}&WIDTH={{size}}&HEIGHT={{size}}&FORMAT=image/png'
 
@@ -263,6 +302,9 @@ OFFICES = {
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
+    'ni': (25832, lambda x, y, r: [fetch(f'https://lod2.opengeodata.lgln.niedersachsen.de/LoD2_32_{e}_{n}_1_ni.gml') for e, n in each(x, y, r, 1)],
+           lambda x, y: [window(LOWER + 'dgm_wcs' + COVER.format('ni_dgm1'), 'dgm_ni', x, y)], lambda x, y: [window(LOWER + 'dom_wcs' + COVER.format('ni_dom1'), 'dom_ni', x, y)],
+           lambda x, y: [pictured(LOWER + 'dop_wcs' + COVER.format('ni_dop').replace('tiff', 'jpeg'), 'dop_ni', x, y, 25832, size=2650)]),
     # Czechia (its grid is turned by up to 8 degrees, hence 300 m): the land, and a surface model of half a metre, after which castles are drawn by hand.
     'cz': (5514, lambda x, y, r: [], lambda x, y: [placed(window(CZECH.format('2/rest/services/dmr5g/ImageServer/exportImage', 600, 'tiff&pixelType=F32'), 'dmr_cz', x, y, 300), 5514)],
            lambda x, y: [placed(window(CZECH.format('2/rest/services/dmp/ImageServer/exportImage', 1200, 'tiff&pixelType=F32'), 'dmp_cz', x, y, 300), 5514)],
@@ -388,13 +430,20 @@ def around(name, office, lon, lat, x, y, feet, close, reach):
     house = drawn([houses.buffer(1.6)])
     # Trees: tops of what stands higher than 3 m beside the buildings, one every six metres.
     leafy = np.where(house | ~np.isfinite(high) | (high > 45), 0, high)
-    leafy = np.where(colour[1] * 1.02 >= colour[0], leafy, 0)
+    if office == 'be':
+        # The bare branches only tell the crowns of one class apart.
+        crown = above(crowns(x, y, 255, 255), zone, frame_, [1], Resampling.bilinear)[0]
+        leafy = np.where(house | ~(crown > 2.5), 0, crown * .85 + leafy * .15)
+    else:
+        leafy = np.where(colour[1] * 1.02 >= colour[0], leafy, 0)
     smooth = ndimage.gaussian_filter(leafy, 3)
     tops = np.argwhere((smooth == ndimage.maximum_filter(smooth, 15)) & (smooth > 2.4))
     if len(tops) > 1500:
         far = np.hypot(tops[:, 0] - 625, tops[:, 1] - 625) / 625
         tops = tops[np.argsort(far + np.random.default_rng(5).random(len(tops)) * .9)[:1500]]
     trees = [(round(j * 4 - 2500), round(i * 4 - 2500), round(min(30, max(3.5, smooth[i, j] * 1.15)) * 10)) for i, j in tops]
+    if office == 'be':
+        trees = [(round(j * 4 - 2500), round(i * 4 - 2500), round(max(3.5, tall) * 10)) for i, j, tall in planted(ndimage.gaussian_filter(leafy, 2), .4, 4.5)]
     # Ways: bright and pale from above; under trees and in shadow the map decides.
     light, pale = colour.mean(0), colour.max(0) - colour.min(0)
     grass = np.maximum(colour[1] - colour[0], 0) + np.maximum(colour[1] - colour[2], 0) * .35

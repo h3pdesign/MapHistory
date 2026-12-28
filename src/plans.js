@@ -120,6 +120,7 @@ export const cities=[
   {id:'montsaintmichel',region:'monasteries',name:['Mont-Saint-Michel','Mont-Saint-Michel'],view:[-1.5112,48.6358,50000],box:[-1.522,48.629,-1.501,48.643],span:[708,2026],usual:1450},
   {id:'saintgall',region:'monasteries',name:['Saint Gall','Sankt Gallen'],view:[9.377,47.4235,50000],box:[9.366,47.416,9.389,47.431],span:[612,2026],usual:1780},
   {id:'maulbronn',region:'monasteries',name:['Maulbronn Monastery','Kloster Maulbronn'],view:[8.8126,49.0011,56000],box:[8.803,48.994,8.824,49.008],span:[1147,2026],usual:1530},
+  {id:'wienhausen',region:'monasteries',name:['Wienhausen Abbey','Kloster Wienhausen'],view:[10.1855,52.5809,65000],box:[10.174,52.574,10.197,52.588],span:[1229,2026],usual:1750},
   {id:'lorsch',region:'monasteries',name:['Lorsch','Lorsch'],note:['church and cloister drawn after their size','Kirche und Klausur nach ihrer Größe gezeichnet'],view:[8.5695,49.6536,56000],box:[8.555,49.645,8.582,49.662],span:[767,2026],usual:1150},
   {id:'corvey',region:'monasteries',name:['Corvey','Corvey'],view:[9.4097,51.7783,37000],box:[9.396,51.77,9.424,51.787],span:[822,2026],usual:1750},
   {id:'melk',region:'monasteries',name:['Melk Abbey','Stift Melk'],view:[15.3326,48.2285,44000],box:[15.322,48.22,15.346,48.236],span:[985,2026],usual:1750},

@@ -23,6 +23,8 @@ grunewald 13.26140 52.46716
 caputh 13.00020 52.34900
 glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
+sanjuan -66.12350 18.47080
+sancristobal -66.11120 18.46720
 badliebenstein 10.36200 50.81776
 lyngvig 8.10364 56.04972
 eiffeltower 2.2945 48.85826 paris

@@ -74,6 +74,7 @@ enum Destination: Hashable {
         if let id=parts.first,BattleInfo.all.contains(where:{ $0.id==id }) {self = .battle(id);return}
         switch link {
         case "#battles": self = .battles;return
+        case "#fleets": if let hunt=AtlasData.hunts.first {self = hunt.route;return}
         case "#maps": self = .maps(nil);return
         case "#research": self = .research(nil);return
         case "#genealogy": self = .rulers(.init());return
@@ -81,6 +82,7 @@ enum Destination: Hashable {
         case "#music": self = .art(.init(mode:"musician"));return
         default: break
         }
+        if link.hasPrefix("#fleets?war="),let hunt=AtlasData.hunts.first(where:{ $0.id==link.dropFirst(12) }) {self = hunt.route;return}
         if link=="#history?inventions" {self = .inventions();return}
         if link.hasPrefix("#history?specials="),case let id=String(link.dropFirst(18)),EngineData.of(id) != nil {self = .inventions(.init(kind:"specials",engine:id));return}
         if link.hasPrefix("#history?area="),let area=link.dropFirst(14).split(separator:"&").first {self = .history(area:String(area).removingPercentEncoding ?? String(area));return}
@@ -189,7 +191,7 @@ struct Section: Identifiable {
     /// The group that is open at the start.
     var first=0
 
-    @MainActor static let all:[Section]=[history,stories,museums,atelier,engines,cities,castles,expeditions,moon,register,firing,seaBattles,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
+    @MainActor static let all:[Section]=[history,stories,museums,atelier,engines,cities,castles,expeditions,moon,register,firing,seaBattles,fleets,liners,details,zeppelins,aviation,historians]+lineages+[orders,science,civilisations,wars,raids,battles,maps,genealogy,enlightenment,art,music,weimar,inventions,research]
 
     @MainActor private static var history:Section {
         let sheets:[(String,String,String)]=[("spruner500","c. 500 CE","Spruner"),("janvier1762","1762","Janvier"),("europe1812","1812","Andriveau-Goujon"),("sduk1844","1844","SDUK"),("rand1912","1912","Rand McNally")]
@@ -310,6 +312,12 @@ struct Section: Identifiable {
                 text:["New: the hunt for the Bismarck, from the Denmark Strait and the Swordfish in the gale to the last battle. Sail along in the greatest battles at sea since Salamis, with the thunder of the guns.","Neu: die Jagd auf die Bismarck, von der Dänemarkstraße über die Swordfish im Sturm bis zum letzten Gefecht. Fahren Sie mit in den größten Seeschlachten seit Salamis, mit dem Donner der Geschütze."],
                 route:.battle("bismarck"),entries:(StartData.shared?.seaBattles ?? []).compactMap { battle[$0] }.map { Entry(title:$0.name,years:[$0.yearText(Lang(de:false)),$0.yearText(Lang(de:true))],route:.battle($0.id)) }
                     + [Entry(title:["All battles","Alle Schlachten"],route:.battles),Entry(title:["The navies compared","Die Flotten im Vergleich"],route:.navies(.init()))])
+    }
+    private static var fleets:Section {
+        let wars=AtlasData.hunts.filter { $0.name != nil }
+        return Section(id:"fleets",title:["Fleets in motion","Flotten in Bewegung"],
+                text:["The great squadrons of the Seven Years’ War, at anchor or at sea, day by day, with the names and guns of their ships. Play the war, or choose another voyage.","Die großen Geschwader des Siebenjährigen Krieges, vor Anker oder auf See, Tag für Tag, mit Namen und Kanonen ihrer Schiffe. Spielen Sie den Krieg ab, oder wählen Sie eine andere Fahrt."],
+                route:wars.first?.route ?? .battles,entries:wars.map { Entry(title:$0.name ?? $0.label ?? ["",""],route:$0.route) })
     }
     private static var details:Section {
         Section(id:"details",title:["Famous ships in full detail","Berühmte Schiffe in allen Einzelheiten"],

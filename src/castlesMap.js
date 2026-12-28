@@ -39,7 +39,7 @@ const periods=[
 const areas=[
   [['Loire','Loire'],.8,47.4,60],[['Denmark','Dänemark'],10.8,55.8,34],[['Rhine','Rhein'],7.6,50.1,60],[['Bavaria','Bayern'],11.4,48.6,30],[['Saxony and Brandenburg','Sachsen und Brandenburg'],13.2,51.8,34],
   [['France','Frankreich'],2.5,46.6,14],[['Britain and Ireland','Britische Inseln'],-3.5,54,12],[['Low Countries','Niederlande und Belgien'],5.2,51.4,45],[['Spain and Portugal','Spanien und Portugal'],-4.5,40.3,14],[['Italy','Italien'],11.5,43.5,13],
-  [['The Alps','Alpen'],11.5,47,24],[['Bohemia, Poland, Hungary','Böhmen, Polen, Ungarn'],18,50,13],[['Baltic','Ostsee'],22,58.5,11],[['Crusader states','Kreuzfahrerstaaten'],35.9,33.8,34],[['Cyprus and Rhodes','Zypern und Rhodos'],31,35.6,26]
+  [['The Alps','Alpen'],11.5,47,24],[['Bohemia, Poland, Hungary','Böhmen, Polen, Ungarn'],18,50,13],[['Baltic','Ostsee'],22,58.5,11],[['Crusader states','Kreuzfahrerstaaten'],35.9,33.8,34],[['Cyprus and Rhodes','Zypern und Rhodos'],31,35.6,26],[['Caribbean','Karibik'],-72,18.6,9]
 ]
 // Pixels per degree from which each rank shows, alone and among other maps.
 const steps=[[0,14,36],[24,60,130]]
