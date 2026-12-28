@@ -133,3 +133,7 @@ The office of the state stands in `sources` by itself: Hesse free of charge and 
 ## A town below a castle
 
 Heidelberg shows its old town. `scripts/heidelberg_town.py EXTRACTS TILES` writes `src/castles/towns/heidelberg.js`: a ground grid of 20 m and the roofs of the state's 3D survey (LoD2), the houses before the fire of 1693, which are invented along the old lanes, plain houses beyond the old town, the river, and the walls from the plan `data/plans/heidelbergcity.txt`. `src/castles/heidelbergTown.js` wraps the castle in `aboveTown({...})` and draws them by year, with bridges, gates and churches by hand. All bodies are `loose`. The town and the castle together must stay below the limit of 420,000 triangles in `src/castles.test.js`.
+
+### An old town from a survey
+
+Hamelin is a town without a castle: `hameln.js`, with 1,540 measured houses. `oldTown(k,data,{styles,skip})` in `src/castles/oldtown.js` draws all houses of a survey by their real outlines and roofs: windows by storey, half-timbering, eaves and chimneys, and nothing where one house touches the next. `styles` gives houses known from photographs their colour, timbers and storeys by a place inside them (`hamelnHouses.js`); a front that is drawn by hand is left open by `open`. `src/castles/weser.js` has the parts of the Weser Renaissance: windows between stone posts, courses of carved blocks, scrolled gables, bays, portals. Outside the fine survey (250 m) the satellite's heights take in the roofs of a town; `land` in `hameln.js` levels them after the surface model.

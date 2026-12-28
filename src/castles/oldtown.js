@@ -11,7 +11,7 @@ const clip=(r,at,side,e=1)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[e]-
 
 /**
  * data: the buildings of a survey; skip: a test for those left out. styles: [[x, z, {wall: a name of TONES or a colour, timber: true, false or a
- * colour, floors, roof, slate, open: [x, z] the direction of a front that is drawn elsewhere,
+ * colour, floors, roof, slate, open: [x, z] the direction of a front that is drawn elsewhere (walls under 1.4 m go with it, unless `whole`),
  * kind: walls of that stone without windows, gothic: {w, h, y} the pointed window in each of them}]] for houses known from photographs, by a place inside. timbered(x, z): the share of half-timbering among the others.
  */
 export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false}={}){
@@ -38,7 +38,7 @@ export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false}={}){
       if(kind!==1&&kind!==3)continue
       const m=newell(rings[0]),l=Math.hypot(m[0],m[2]);if(l<.5)continue
       const [nx,nz]=[m[0]/l,m[2]/l],ux=nz,uz=-nx,uv=rings[0].map(p=>[p[0]*ux+p[2]*uz,p[1]]),us=uv.map(p=>p[0]),a=Math.min(...us),e=Math.max(...us),long=e-a,d=nx*rings[0][0][0]+nz*rings[0][0][2]
-      if(long<.25||own.open&&(nx*own.open[0]+nz*own.open[1]>.85||long<1.4))continue
+      if(long<.25||own.open&&(nx*own.open[0]+nz*own.open[1]>.85||long<1.4&&!own.whole))continue
       const P=(u,v,o=0)=>[u*ux+nx*(d+o),v,u*uz+nz*(d+o)],topAt=u=>{let y=-1e4;uv.forEach((p,i)=>{const q=uv[(i+1)%uv.length];if((p[0]-u)*(q[0]-u)<=0&&Math.abs(p[0]-q[0])>1e-4)y=Math.max(y,p[1]+(q[1]-p[1])*(u-p[0])/(q[0]-p[0]))});return y}
       const seen=[.12,.5,.88].map(t=>{const u=a+long*t,[x,,z]=P(u,0,.45);return [topAt(u),cover(self,x,z),u]}).map(([y,c])=>c<y-.4?c:null)
       if(seen.every(c=>c===null))continue

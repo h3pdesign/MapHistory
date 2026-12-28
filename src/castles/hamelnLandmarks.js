@@ -6,8 +6,8 @@ import {arc,ASHLAR,BRICK,GLASS,IRON,PLAIN,PLASTER,RUBBLE,SLATE,TILES,WOOD} from 
 export function landmarks(k,ground,p,data){
   const m=carpenter(k,{}),{loose,block}=m,u=(o,draw)=>k.using(o,draw),item=(name,text,draw)=>u({item:{name,text}},draw)
   const up=q=>{const [a,b,c]=q,n=(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]);return n>0?q:[...q].reverse()}
-  /** A slope of a roof: uv in metres along the level and up the slope. */
-  const slope=(ink,kind,ring)=>u({ink,kind,loose:true},()=>{const r=up(ring),[a,b,c]=r,e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],l=Math.hypot(n[0],n[2])||1,L=Math.hypot(...n),d=[n[2]/l,-n[0]/l],s=l/L,uv=q=>[q[0]*d[0]+q[2]*d[1],q[1]/(s||1)];for(let i=1;i<r.length-1;i++)k.tri(a,r[i],r[i+1],[a,r[i],r[i+1]].map(uv))})
+  /** A slope of a roof: uv in metres along the level and up the slope; small: left out of the picture on the map. */
+  const slope=(ink,kind,ring,small=true)=>u({ink,kind,loose:small},()=>{const r=up(ring),[a,b,c]=r,e=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],f=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[e[1]*f[2]-e[2]*f[1],e[2]*f[0]-e[0]*f[2],e[0]*f[1]-e[1]*f[0]],l=Math.hypot(n[0],n[2])||1,L=Math.hypot(...n),d=[n[2]/l,-n[0]/l],s=l/L,uv=q=>[q[0]*d[0]+q[2]*d[1],q[1]/(s||1)];for(let i=1;i<r.length-1;i++)k.tri(a,r[i],r[i+1],[a,r[i],r[i+1]].map(uv))})
 
   function wedding(){
     const w=weser(k,m,{ink:'#b7a17c',trim:'#ab9672',carved:'#a8977a',plain:'#ad9871'}),{win,cornice,carve,courses}=w,X0=-32.4,X1=10.35,Z0=-94.9,Z1=-80.1,E=13,ROOF='#75655a'
@@ -49,7 +49,7 @@ export function landmarks(k,ground,p,data){
     // Towards the church: plaster with corner stones.
     const n=Array.from({length:10},(_,i)=>2.6+i*4.15);w.wall(N,[-.4,E],n.flatMap(c=>[...win(N,c,3.35,2,{n:3,w:.62}),...win(N,c,7.45,1.75,{n:c%3<1.5?3:2,w:.66}),...win(N,c,10.4,1.5,{cross:.55})]),'#ddcfbd',PLASTER)
     loose('#ab9672',PLAIN,()=>{for(let y=1.5,i=0;y<12.6;y+=.45,i++){const s=i%2?.9:.55;block(N,-.02,s,y,y+.42,.04);block(N,N.long-s,N.long+.02,y,y+.42,.04)}});for(const y of [6.4,9.8])cornice(N,y,{o:.12,h:.18});cornice(N,E-.25,{o:.26})
-    slope(ROOF,SLATE,[[X0+.4,E-.1,Z1+.35],[X1-.4,E-.1,Z1+.35],[X1-.4,22.5,-87.5],[X0+.4,22.5,-87.5]]);slope(ROOF,SLATE,[[X1-.4,E-.1,Z0-.35],[X0+.4,E-.1,Z0-.35],[X0+.4,22.5,-87.5],[X1-.4,22.5,-87.5]])
+    slope(ROOF,SLATE,[[X0+.4,E-.1,Z1+.35],[X1-.4,E-.1,Z1+.35],[X1-.4,22.5,-87.5],[X0+.4,22.5,-87.5]],false);slope(ROOF,SLATE,[[X1-.4,E-.1,Z0-.35],[X0+.4,E-.1,Z0-.35],[X0+.4,22.5,-87.5],[X1-.4,22.5,-87.5]],false)
     // Long dormers with rows of windows.
     const shed=(f,c,y,wide,many)=>{const s=(22.5-E)/7.4,o=-(y-E)/s,h=1.15,d=h/(s-.35),q=(a,b,v)=>spot(f,c+a,b,v);loose('#5d4a40',PLAIN,()=>{k.quad(q(-wide/2,o,y),q(wide/2,o,y),q(wide/2,o,y+h),q(-wide/2,o,y+h));k.polygon([q(wide/2,o,y),q(wide/2,o-d,y+s*d),q(wide/2,o,y+h)]);k.polygon([q(-wide/2,o,y),q(-wide/2,o,y+h),q(-wide/2,o-d,y+s*d)])});slope(ROOF,SLATE,[q(-wide/2-.2,o+.25,y+h-.02),q(wide/2+.2,o+.25,y+h-.02),q(wide/2+.2,o-d,y+s*d+.03),q(-wide/2-.2,o-d,y+s*d+.03)])
       const g=f.part(0,f.long,o);for(let i=0;i<many;i++){const e=wide/many,a=c-wide/2+e*i;loose('#eeece4',PLAIN,()=>block(g,a+.1,a+e-.1,y+.12,y+h-.08,.03));loose('#3a444c',GLASS,()=>{for(const [b,d] of [[.17,.48],[.52,.83]])block(g,a+e*b,a+e*d,y+.2,y+h-.16,.05)})}}
@@ -146,7 +146,7 @@ export function landmarks(k,ground,p,data){
     loose('#352f2b',PLAIN,()=>block(f,7.47,8.77,1.95,4.5,.09));loose('#8f98a3',PLAIN,()=>{for(const q of [7.75,8.4])block(f,q-.02,q+.26,2.1,4.35,.11);block(f,8.09,8.15,1.95,4.5,.12)});loose(GREY,PLAIN,()=>block(f,-.1,L+.1,12.05,12.3,.95,-.1))
   }
   function burgher(){
-    const w=weser(k,m,{ink:'#a7977d',trim:'#f0eee6',white:'#f4f2ea'}),{win}=w,f=F([-168.1,44.7],[-169.7,54.7]),L=f.long,BEAM='#3b2d24',WALL='#f1eee6',c=5.05,E=9.2,rise=(15.9-E)/c,half=y=>(15.9-y)/rise
+    const w=weser(k,m,{ink:'#a7977d',trim:'#f0eee6',white:'#f4f2ea'}),{win}=w,f=F([-168.1,44.7],[-169.7,54.7]),L=f.long,BEAM='#3b2d24',WALL='#f1eee6',c=5.05,E=10.05,rise=(15.9-E)/c,half=y=>(15.9-y)/rise
     const FANS=[['#e2b064','#efe4c4','#6f9197'],['#e8d7a8','#d98f4e','#5f8088'],['#c4553c','#efe0b8','#6f9197']],fan=(g,q,y,r,n)=>{const [A,B,C]=FANS[n%3],at=(t,d,o=.09)=>spot(g,q+Math.cos(t)*d,o,y+Math.sin(t)*d*.85);for(let i=0;i<10;i++){const a=i*Math.PI/10,b=a+Math.PI/10;loose(i%2?A:B,PLAIN,()=>k.quad(at(a,r*.12),at(a,r*.8),at(b,r*.8),at(b,r*.12)));loose(C,PLAIN,()=>k.quad(at(a,r*.8,.11),at(a,r,.11),at(b,r,.11),at(b,r*.8,.11)))}}
     w.wall(f,[-.4,1.9],[],'#a7977d',RUBBLE)
     const pane={n:2,w:.46,gap:.06,panes:[2,2]},low=[[.75,.5],[1.75,.5],[5.5,1],[7.3,1],[9.2,1]]
@@ -159,19 +159,19 @@ export function landmarks(k,ground,p,data){
     // The upper storey and the gable, each further out than the one below, fans on the sills, twisted cords under them.
     const floors=[[6.24,9.2,.25],[9.2,11.5,.45],[11.5,13.7,.62],[13.7,15.9,.76]],holes=[[[.95,7.35,1.2],[3.1,7.35,1.2],[5.95,7.35,1.2],[9,7.35,1.2]],[[2.9,9.95,1],[5.7,9.95,1]],[],[]]
     floors.forEach(([y0,y1,o],i)=>{
-      const g=f.part(-.02,L+.02,o),h0=i?half(y0):c,h1=i?half(y1):c,n=Math.max(2,Math.round(h0*2/1.26)),e=h0*2/n
-      w.wall(g,i===3?[[c-h0,y0],[c+h0,y0],[c,y1]]:[[c-h0,y0],[c+h0,y0],[c+h1,y1],[c-h1,y1]],holes[i].flatMap(([q,y,h])=>win(g,q,y,h,{n:i?2:1,w:i?.45:.62,gap:.06,cross:.55})),WALL,PLASTER)
+      const g=f.part(-.02,L+.02,o),h0=i?Math.min(c,half(y0)):c,h1=i?Math.min(c,half(y1)):c,n=Math.max(2,Math.round(h0*2/1.26)),e=h0*2/n
+      w.wall(g,i===3?[[c-h0,y0],[c+h0,y0],[c,y1]]:i===1?[[0,y0],[L,y0],[L,E],[c+h1,y1],[c-h1,y1],[0,E]]:[[c-h0,y0],[c+h0,y0],[c+h1,y1],[c-h1,y1]],holes[i].flatMap(([q,y,h])=>win(g,q,y,h,{n:i?2:1,w:i?.45:.62,gap:.06,cross:.55})),WALL,PLASTER)
       if(!i)for(const s of [0,1]){const a=s?f.at(L,o):f.at(0,0),b=s?f.at(L,0):f.at(0,o);w.wall(F(a,b),[y0,y1],[],WALL,PLASTER)}
       loose(BEAM,PLAIN,()=>{k.polygon([spot(f,c-h0,o,y0),spot(f,c-h0,o-.27,y0),spot(f,c+h0,o-.27,y0),spot(f,c+h0,o,y0)]);block(g,c-h0,c+h0,y0-.02,y0+.24,.07);if(i<3)block(g,c-h1,c+h1,y1-.24,y1-.02,.05);const rail=y0+(i?1.45:1.02),r=i?Math.min(half(rail),h0):c;if(i<3)block(g,c-r,c+r,rail-.06,rail+.06,.045)
         for(let j=0;j<=n;j++){const q=c-h0+e*j,t=i?Math.min(y1-.05,15.9-Math.abs(q-c)*rise-.1):y1;if(t-y0>.4)block(g,Math.max(c-h0,q-.12),Math.min(c+h0,q+.12),y0,t,.05);block(g,q-.12,q+.12,y0-.45,y0,-.02,-.3,-.18)}})
       for(let j=0;j<n;j++){const q=c-h0+e*(j+.5);if(i===3||i&&15.9-(Math.abs(q-c)+.5)*rise<y0+.7)continue;fan(g,q,y0+.26,.46,i+j);loose('#8fa39c',PLAIN,()=>{for(let s=0;s<4;s++)k.beam(spot(g,q-.42+s*.21,-.1,y0-.2),spot(g,q-.26+s*.21,-.1,y0-.05),.08,.08)})}
       if(!i)loose('#c2a55c',PLAIN,()=>block(g,.3,L-.3,y0+.07,y0+.15,.09))
     })
-    for(const s of [-1,1]){const a=c+s*(c+.4),y=E-.4;slope('#a5533a',TILES,[spot(f,a,1.05,y),spot(f,a,-.4,y),spot(f,c,-.4,16.05),spot(f,c,1.05,16.05)]);loose('#9d4c33',PLAIN,()=>k.beam(spot(f,a,1.02,y-.08),spot(f,c,1.02,15.95),.1,.26))}
+    for(const s of [-1,1]){const a=c+s*(c+.4),y=E-.46;slope('#a5533a',TILES,[spot(f,a,1.05,y),spot(f,a,-.4,y),spot(f,c,-.4,16.05),spot(f,c,1.05,16.05)]);loose('#9d4c33',PLAIN,()=>k.beam(spot(f,a,1.02,y-.08),spot(f,c,1.02,15.95),.1,.26))}
   }
   function mill(){
     // Brick between pilasters of yellow brick; the measured walls stay, windows and ornaments are laid on them.
-    const RED='#d2a084',GOLD='#cf9a58',ROWS=[[.55,2.1],[4.7,1.75],[8.35,1.75],[12,1.75],[15.5,1.9]],TOP=18.6,w=weser(k,m,{carved:'#b99b6b'})
+    const RED='#c08a74',GOLD='#c9aa78',ROWS=[[.55,2.1],[4.7,1.75],[8.35,1.75],[12,1.75],[15.5,1.9]],TOP=18.6,w=weser(k,m,{carved:'#b99b6b'})
     const pane=(f,c,y,h,w)=>{const ring=(q,o)=>[[-q,0],[q,0],[q,h-q*.55],[q*.6,h-q*.12],[0,h],[-q*.6,h-q*.12],[-q,h-q*.55]].map(([a,b])=>spot(f,c+a,o,y+b)),q=w/2+.1,p=[[q,h-q*.6],[q*.6,h],[0,h+.12],[-q*.6,h],[-q,h-q*.6]]
       loose('#d9a868',PLAIN,()=>{block(f,c-w/2-.12,c+w/2+.12,y-.16,y,.1);for(let i=0;i<4;i++)k.beam(spot(f,c+p[i][0],.03,y+p[i][1]),spot(f,c+p[i+1][0],.03,y+p[i+1][1]),.08,.2)});loose('#39444b',GLASS,()=>k.polygon(ring(w/2,.03)));loose('#cfcabd',PLAIN,()=>{block(f,c-.03,c+.03,y,y+h-.05,.05);for(const t of [.35,.68])block(f,c-w/2,c+w/2,y+h*t,y+h*t+.04,.05)})}
     const side=(f,parts,pilasters)=>{
@@ -184,7 +184,7 @@ export function landmarks(k,ground,p,data){
     side(W,[[.9,6.2,2,3],[7.2,18.2,4,8],[19.2,23.7,1,2],[24.7,28.1,1,2],[29.1,33.6,1,2],[34.6,45.6,4,8],[46.6,51.9,2,3]],[.5,6.7,18.7,24.2,28.6,34.1,46.1,52.2])
     side(S,[[1,4.4,1,2],[10.8,14.2,1,2]],[.5,4.9,10.3,14.7]);side(N,[[1,6.5,2,4],[11.2,16.7,2,4]],[.5,7,10.7,17.2]);side(O,[[1,12,4,8],[14,27.5,5,9],[29.5,40.7,4,8]],[.5,13,28.5,41.2])
     // The tall blind arch on the end wall, attics on the roof and a carved gable over the middle.
-    loose('#a94f2e',PLAIN,()=>{block(S,5.9,9.3,3.9,14.6,.05);k.polygon(Array.from({length:11},(_,i)=>spot(S,7.6+Math.cos(i*Math.PI/10)*1.7,.05,14.6+Math.sin(i*Math.PI/10)*1.7)))});loose(GOLD,PLAIN,()=>{m.arch(S,7.6,3.9,14.6,1.7,.4,.18,12);for(const s of [-1,1])block(S,7.6+s*1.9-.2,7.6+s*1.9+.2,3.9,14.6,.18)});for(const y of [4.9,8.6,12.3])pane(S,7.6,y,1.75,1.1)
+    loose('#a0604a',PLAIN,()=>{block(S,5.9,9.3,3.9,14.6,.05);k.polygon(Array.from({length:11},(_,i)=>spot(S,7.6+Math.cos(i*Math.PI/10)*1.7,.05,14.6+Math.sin(i*Math.PI/10)*1.7)))});loose(GOLD,PLAIN,()=>{m.arch(S,7.6,3.9,14.6,1.7,.4,.18,12);for(const s of [-1,1])block(S,7.6+s*1.9-.2,7.6+s*1.9+.2,3.9,14.6,.18)});for(const y of [4.9,8.6,12.3])pane(S,7.6,y,1.75,1.1)
     const attic=(a,b,deep,h=1.75)=>{u({ink:RED,kind:BRICK},()=>k.solid([W.at(a,.1),W.at(b,.1),W.at(b,-deep),W.at(a,-deep)],19.3,19.4+h));loose(GOLD,PLAIN,()=>{block(W,a-.15,b+.15,19.3+h,19.65+h,.3,-deep-.2);for(const q of [a+.45,b-.45])block(W,q-.45,q+.45,19.35,19.4+h,.2)})}
     attic(.1,6.7,8);attic(46.1,52.5,8,2.4);attic(18.4,34.4,1.2,1.5)
     loose('#b99b6b',PLAIN,()=>{const y=21.2;block(W,24.4,28.4,y,y+.8,.25,-.5);for(const s of [1,-1])k.polygon(Array.from({length:9},(_,i)=>spot(W,26.4+s*Math.cos(i*Math.PI/8)*1.7,s>0?.2:-.4,y+.8+Math.sin(i*Math.PI/8)*1.5)))});w.arms(W,26.4,22.3,.8,.2);for(const s of [-1,1]){figure(W,26.4+s*1.5,21.9,1.9,0,'#b99b6b');w.curl(W,26.4+s*2.6,21.5,.5,.1)}
@@ -199,7 +199,7 @@ export function landmarks(k,ground,p,data){
     }
     // The spire: a wide foot on the square tower, eight sides above it, a lantern and a needle.
     const ring=(r,y,s=1)=>Array.from({length:8},(_,i)=>{const t=(i*45+22.5)*Math.PI/180;return [x+Math.sin(t)*r,y,z-Math.cos(t)*r*s]}),box=(o,y)=>{const a=[X0-o,Z0-o],b=[X1+o,Z1+o],mx=.29*(b[0]-a[0]),mz=.29*(b[1]-a[1]);return [[b[0]-mx,y,a[1]],[b[0],y,a[1]+mz],[b[0],y,b[1]-mz],[b[0]-mx,y,b[1]],[a[0]+mx,y,b[1]],[a[0],y,b[1]-mz],[a[0],y,a[1]+mz],[a[0]+mx,y,a[1]]]}
-    const levels=[box(.55,E-.1),box(-.6,30.1),ring(3.05,31.8,1.25),ring(2.5,33.6,1.08),ring(1.45,47.6)],skin=(a,b,ink)=>loose(ink,PLAIN,()=>{for(let i=0;i<8;i++){const j=(i+1)%8;k.quad(a[j],a[i],b[i],b[j])}})
+    const levels=[box(.55,E-.1),box(-.6,30.1),ring(3.05,31.8,1.25),ring(2.5,33.6,1.08),ring(1.45,47.6)],skin=(a,b,ink)=>u({ink,kind:PLAIN},()=>{for(let i=0;i<8;i++){const j=(i+1)%8;k.quad(a[j],a[i],b[i],b[j])}})
     loose(COPPER,PLAIN,()=>{for(const [sx,sz] of [[0,0],[1,0],[1,1],[0,1]]){const q=[sx?X1+.55:X0-.55,sz?Z1+.55:Z0-.55],b=box(.55,E-.1),c=b.filter(p=>Math.abs(p[0]-q[0])<2.3&&Math.abs(p[2]-q[1])<3.7);if(c.length>1)k.polygon(up([[q[0],E-.1,q[1]],c[0],c[1]]))}k.polygon(box(.55,E-.12))})
     for(let i=1;i<levels.length;i++)skin(levels[i-1],levels[i],i%2?COPPER:'#7bad99')
     loose('#6d9c89',PLAIN,()=>{for(let i=1;i<levels.length;i++)for(let j=0;j<8;j++)k.beam(levels[i-1][j],levels[i][j],.1,.1)})

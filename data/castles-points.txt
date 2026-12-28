@@ -26,3 +26,4 @@ koenigswusterhausen 13.62508 52.29828
 sanjuan -66.12350 18.47080
 sancristobal -66.11120 18.46720
 badliebenstein 10.36200 50.81776
+hameln 9.35717 52.10385 hamelin
