@@ -49,12 +49,6 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 `src/castles/lists/monasteries.js` holds the monasteries. They work like castles, but their plan stands in `src/plans.js` (region `monasteries`) instead of `public/castles/map.json`. The hall "Monasteries", the museum of monks and nuns, the card of the house and the picture beside its plan on the map find them by that plan. `src/castles/abbey.js` has what churches need: houses by their corners, windows with tracery, buttresses, flyers, needles and dormers. The village of Mont-Saint-Michel follows the open laser surface: each house is a roof fitted to it, so its houses are written out in `montsaintmichel.js`. `wienhausen.js` is the start for northern brick: `stepped` for gables in steps, `teeth` and `blind` for blind arches with dark and pale bricks by turns, and `oak` for a whole timbered house from its corners.
 
-## Places of the Viking Age
-
-`src/castles/lists/vikings.js` holds them, for the hall “The Viking Age”. Like the monasteries they have their plan in `src/plans.js`; `planned` in `src/castles/index.js` says for each such list which map shows it and what the buttons say. `src/castles/viking.js` has houses, ships, jetties and fences for a Viking town. `src/castles/lindholmGraves.js` has boulders, stone settings (ship, oval, circle, triangle, square), low mounds, houses with bowed walls, a ridged field, and `spread`, which lays sand on the ground where a function is above 0.
-
-Lindholm Høje: the settings in `SEEN` were read off a photograph of the model in the museum, with their place in the picture; `settings` turns them into metres. `sand(x, z)` is the depth of the drift sand, and `land` adds it for the years 1000 to 1500, so the graves of 900 lie below the village of 1060. The plan `data/plans/lindholm.txt` holds the same settings and houses.
-
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
@@ -133,6 +127,15 @@ Charlottenburg is one palace with its whole park. It bears the name of its regio
 - `members.charlottenburg` in region.js holds the palace and `charlottenburgPark.js`, a second member with the same id and `garden`: Belvedere, Mausoleum, High Bridge, statues and hedge rooms stand on the region's land and answer to a tap with their own text. `marks` are their names in the picture.
 - Sights with `'park'` as their last value need the region; Apple TV leaves them out.
 - Berlin's surface model was flown before the leaves came out. `castle_survey.py` and `castle_region.py` take the trees from the city's map of vegetation heights (`crowns`, `planted`), licence dl-de/zero-2-0. `woods` with a small second number keeps firs rare, `firs` does the same in the region.
+
+## Places of the Vikings
+
+`src/castles/lists/vikings.js` holds towns and burial grounds of the Viking Age. As with the monasteries their plan stands in `src/plans.js`, of any region there, and not in `data/castles.txt`. The hall "The Viking Age" takes the whole list.
+
+- `src/castles/viking.js`, `town(k,G)`: `house` (reed roof with gable, hip or down to the ground, walls of clay, staves or boards), `fence`, `lane`, `yard`, `jetty`, `ship`, `beast`, `stall`, `mound`. `THATCH` in kit.js is reed; u runs along the eaves, v up the slope.
+- Haithabu: `haithabuTown.js` sets houses along the lanes of `data/plans/hedeby.txt` by rule. The rampart in `haithabu.js` is a cross-section led along its crest (`strip`), and `land` lies lower beneath the ditch. The ground is a grid of 40 m in the file, with trees and rampart taken off the heights from space.
+- `planned` in `src/castles/index.js` names the lists whose plans stand in `src/plans.js`, the map that shows them and what their buttons say.
+- Lindholm Høje: `lindholmGraves.js` has boulders, stone settings (ship, oval, circle, triangle, square), low mounds, houses with bowed walls, a ridged field, and `spread`, which lays sand where a function is above 0. `SEEN` in `lindholm.js` holds the settings as read off a photograph of the model in the museum; `settings` turns them into metres. `land` adds the drift sand for the years 1000 to 1500, so the graves lie below the village of 1060. `data/plans/lindholm.txt` holds the same settings and houses.
 
 ## Credits
 

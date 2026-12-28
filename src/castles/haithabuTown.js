@@ -1,4 +1,4 @@
-import {at,frame,PLASTER,rect,WATER,within,WOOD} from './kit.js'
+import {at,EARTH,frame,PLASTER,rect,WATER,within,WOOD} from './kit.js'
 import {chance,heading,near,town} from './viking.js'
 
 // Hedeby (Haithabu) in the Viking Age, in metres around 9.5672 E, 54.4912 N. Lanes, brook, jetties and burials follow data/plans/hedeby.txt.
@@ -6,7 +6,9 @@ import {chance,heading,near,town} from './viking.js'
 const LANES=[
   [4.6,[[-52,-312],[-32,-250],[-14,-214],[26,-164],[63,-119],[88,-75],[102,-30],[113,12],[124,84],[135,156],[152,200]],.95],[3.6,[[-120,-262],[-84,-196],[-40,-128],[-8,-66],[14,-12],[38,60],[52,112],[62,204]],.85],
   [3.4,[[-201,-128],[-120,-120],[-40,-112],[62,-103]],.55],[3.2,[[-186,-44],[-86,-7],[14,-7],[62,6],[104,32]],.95],[3.2,[[-180,-8],[-84,20],[10,21],[52,33],[112,62]],.95],
-  [3.4,[[-233,111],[-129,106],[-13,92],[121,86]],.6],[3.4,[[-201,184],[-84,175],[-1,164],[134,156]],.5],[4.4,[[-277,-287],[-240,-206],[-190,-90],[-160,-26],[-110,86],[-62,186],[-39,249]],.3]
+  [3.4,[[-233,111],[-129,106],[-13,92],[121,86]],.6],[3.4,[[-201,184],[-84,175],[-1,164],[134,156]],.5],[4.4,[[-277,-287],[-240,-206],[-190,-90],[-160,-26],[-110,86],[-62,186],[-39,249]],.3],
+  // Side lanes: invented, to fill the ground between those known.
+  [2.4,[[-26,-196],[8,-140],[40,-104]],.9],[2.4,[[36,-94],[56,-46],[64,4]],.9],[2.4,[[-62,-104],[-40,-60],[-34,-16]],.85],[2.4,[[82,38],[92,84]],.9],[2.4,[[-54,36],[-28,88]],.85],[2.4,[[20,38],[84,60]],.9],[2.4,[[4,94],[20,160]],.8]
 ]
 const BROOK=[[-410,60],[-379,32],[-320,0],[-267,-26],[-233,-30],[-181,-24],[-86,6],[14,7],[57,19],[110,45],[158,62]]
 const CORE=[[-71,-134],[-53,-184],[-40,-204],[-22,-218],[14,-225],[34,-219],[52,-208],[104,-156],[174,-95],[219,30],[217,134],[201,173],[168,184],[69,179],[25,164],[-19,128],[-51,78],[-78,0],[-84,-57]]
@@ -19,16 +21,18 @@ export function drawHedeby(k,G,own,{open,walled,all,ring,sea}){
   const t=town(k,G),{loose,lane,fence,house,yard,stake,jetty,ship,beast,stall,mound}=t,{person,horse,tree,cart,barrel,well}=own,during=(span,draw)=>k.using({span},draw),story=(name,text,draw)=>k.using({item:{name,text}},draw)
   const EARTHY='#93805c',GRAVES=[[-227,78],[-156,56]]
 
-  /* ---- Lanes and brook ---- */
+  /* ---- Trodden ground, lanes and brook ---- */
+  const trodden=(ring,mid)=>loose('#8a7f58',EARTH,()=>{const n=9,line=ring.flatMap((p,i)=>[0,1/3,2/3].map(t=>p.map((v,e)=>v+(ring[(i+1)%ring.length][e]-v)*t))),q=(i,j)=>{const p=line[i%line.length],t=j/n*(j===n?.94+chance(i)*.12:1),x=mid[0]+(p[0]-mid[0])*t,z=mid[1]+(p[1]-mid[1])*t;return [[x,G(x,z)+(j===n?.02:.07),z],[x,z,j===n?'#7d9150':j===n-1?'#85894f':j%2?'#8d835a':'#8a8456']]}
+    for(let i=0;i<line.length;i++)for(let j=0;j<n;j++){const c=[q(i,j),q(i,j+1),q(i+1,j+1),q(i+1,j)];if(!j)k.tri(c[0][0],c[2][0],c[1][0],[c[0][1],c[2][1],c[1][1]]);else k.quad(c[0][0],c[3][0],c[2][0],c[1][0],[c[0][1],c[3][1],c[2][1],c[1][1]])}})
   during(all,()=>{
-    LANES.slice(0,6).forEach(([w,line],i)=>{if(i)lane(line.filter(([x])=>x>-190),w,EARTHY)})
-    story(['Shore street','Uferstraße'],['Measured from the surface in 2002 with a magnetometer: a street about 530 metres long that follows the shore, with workshops on both sides. It is paved with split logs here, as other lanes of the town were.','2002 von der Oberfläche aus mit Magnetometern entdeckt: eine rund 530 Meter lange Straße am Ufer mit Werkstätten auf beiden Seiten. Hier ist sie mit Spalthölzern belegt, wie es andere Wege der Stadt waren.'],()=>{lane(LANES[0][1],LANES[0][0]+1.6,EARTHY,PLASTER,{lift:.13});lane(LANES[0][1],2.7,'#8d7a5d',WOOD,{lift:.22})})
+    trodden(CORE,[66,-14]);LANES.forEach(([w,line],i)=>{if(i&&i!==6&&i!==7)lane(line.filter(([x])=>x>-190),w,EARTHY)})
+    story(['Shore street','Uferstraße'],['Measured from the surface in 2002 with a magnetometer: a street about 530 metres long that follows the shore, with workshops on both sides. It is paved with split logs here, as other lanes of the town were.','2002 von der Oberfläche aus mit Magnetometern entdeckt: eine rund 530 Meter lange Straße am Ufer mit Werkstätten auf beiden Seiten. Hier ist sie mit Spalthölzern belegt, wie es andere Wege der Stadt waren.'],()=>{lane(LANES[0][1],LANES[0][0]+1.6,EARTHY,PLASTER,{lift:.18});lane(LANES[0][1],2.7,'#8d7a5d',WOOD,{lift:.25})})
     story(['Hedeby brook','Haithabu-Bach'],['The stream ran through the middle of the town between walls of planks and gave water to the houses. A small bridge over it was built in 819.','Der Bach lief zwischen Bohlenwänden mitten durch die Stadt und gab den Häusern Wasser. Eine kleine Brücke darüber entstand 819.'],()=>{
-      lane(BROOK,2.1,'#46605c',WATER,{lift:.2,every:5});const line=BROOK.slice(5);for(const s of [-1,1])loose('#7c6a50',WOOD,()=>{for(let i=1;i<line.length;i++){const [a,b]=[line[i-1],line[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),o=[-(b[1]-a[1])/l*1.15*s,(b[0]-a[0])/l*1.15*s],m=Math.ceil(l/6);for(let j=0;j<m;j++){const p=e=>{const x=a[0]+(b[0]-a[0])*e+o[0],z=a[1]+(b[1]-a[1])*e+o[1];return [x,G(x,z)+.24,z]};k.beam(p(j/m),p((j+1)/m),.16,.34);if(j%2)k.beam((([x,y,z])=>[x,y-.3,z])(p(j/m)),(([x,y,z])=>[x,y+.45,z])(p(j/m)),.13)}}})
+      lane(BROOK,2.1,'#46605c',WATER,{lift:.27,every:5});const line=BROOK.slice(5);for(const s of [-1,1])loose('#7c6a50',WOOD,()=>{for(let i=1;i<line.length;i++){const [a,b]=[line[i-1],line[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),o=[-(b[1]-a[1])/l*1.15*s,(b[0]-a[0])/l*1.15*s],m=Math.ceil(l/6);for(let j=0;j<m;j++){const p=e=>{const x=a[0]+(b[0]-a[0])*e+o[0],z=a[1]+(b[1]-a[1])*e+o[1];return [x,G(x,z)+.24,z]};k.beam(p(j/m),p((j+1)/m),.16,.34);if(j%2)k.beam((([x,y,z])=>[x,y-.3,z])(p(j/m)),(([x,y,z])=>[x,y+.45,z])(p(j/m)),.13)}}})
       for(const [x,z,turn] of [[-124,-7,20],[-1,6.8,4],[39,13.6,14],[104,41,8]]){const f=frame(x,z,turn),y=G(x,z)+.42;loose('#8f7b5e',WOOD,()=>{k.solid(rect(f,5,2.4),y-.12,y,{under:false});for(const b of [-1.15,1.15]){k.beam((([p,q])=>[p,y+.8,q])(at(f,-2.4,b)),(([p,q])=>[p,y+.8,q])(at(f,2.4,b)),.09);for(const a of [-2.3,0,2.3])k.beam((([p,q])=>[p,y-.3,q])(at(f,a,b)),(([p,q])=>[p,y+.8,q])(at(f,a,b)),.1)}})}
     })
   })
-  during(walled,()=>LANES.slice(6).forEach(([w,line])=>lane(line.slice(0,-1),w,EARTHY)))
+  during(walled,()=>LANES.slice(6,8).forEach(([w,line])=>lane(line.slice(0,-1),w,EARTHY)))
 
   /* ---- Houses ---- */
   const known=new Map,cell=(x,z)=>Math.floor(x/14)*4096+Math.floor(z/14),spots=(f,l,w)=>[-1,-.5,0,.5,1].flatMap(a=>[-1,0,1].map(b=>at(f,a*l/2,b*w/2)))
@@ -60,7 +64,7 @@ export function drawHedeby(k,G,own,{open,walled,all,ring,sea}){
   })
   during(open,()=>{
     story(['Southern settlement','Südsiedlung'],['The oldest part known, from the middle of the 8th century: some 33 pit houses and perhaps a longhouse were found. Around 890 only its western part was still lived in. The single huts are invented.','Der älteste bekannte Teil, aus der Mitte des 8. Jahrhunderts: Gefunden wurden etwa 33 Grubenhäuser und vielleicht ein Langhaus. Um 890 war nur noch der Westen bewohnt. Die einzelnen Hütten sind erfunden.'],()=>{
-      yard(frame(92,322,100),27,12);house(92,322,100,22,6.2,4001,{roof:'hip',props:true,doors:[[2,-4],[3,4]]});fence([[78,300],[112,296],[124,340],[96,352]],{h:1.1})
+      yard(frame(92,322,100),27,12);house(92,322,100,22,6.2,4001,{roof:'hip',props:true,doors:[[2,-4],[3,4]]});fence([[86,303],[70,308],[80,348],[114,340],[106,299],[94,301.5]],{h:1.1})
       for(let i=0,m=0;i<300&&m<20;i++){const x=48+chance(i+.35)*112,z=272+chance(i+.57)*118,f=frame(x,z,chance(i+.2)*180);if(Math.hypot(x-92,z-322)<19||spots(f,9,9).some(([u,v])=>known.get(cell(u,v))?.some(r=>within(r,u,v))))continue;m++;claim(f,9,9);yard(f,7,5.4);house(x,z,f.turn,4.2,3.2,i+70,{roof:'low',rise:1.8,moss:false,fine:false})}
     })
     story(['Chamber graves','Kammergräber'],['Nine graves with chambers of timber, some within a ring ditch, from the 9th century. Later the town grew over them. Their mounds are assumed.','Neun Gräber mit Holzkammern, manche in einem Kreisgraben, aus dem 9. Jahrhundert. Später wuchs die Stadt darüber. Die Hügel sind angenommen.'],()=>{for(let i=0;i<9;i++)mound(-227+(i%3-1)*13+chance(i)*4,78+(Math.floor(i/3)-1)*12+chance(i+.5)*4,4.2+chance(i+.2)*1.6,1.3)})

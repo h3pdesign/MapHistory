@@ -12,7 +12,7 @@ export function town(k,G){
   const loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw),both=(...q)=>{k.quad(...q);k.quad(...[...q].reverse())}
   const upright=(p,q,y0,y1,h)=>[[p,y0],[q,y0],[q,y1],[p,y1]].map(([u,v])=>h?[v,u]:[u,v])
   /** A ribbon on the ground. along: boards lie across it. */
-  const lane=(line,w,ink,kind=PLASTER,{lift=.17,y=(x,z)=>G(x,z)+lift,every=7}={})=>loose(ink,kind,()=>{let s=0;for(let i=1;i<line.length;i++){
+  const lane=(line,w,ink,kind=PLASTER,{lift=.21,y=(x,z)=>G(x,z)+lift,every=7}={})=>loose(ink,kind,()=>{let s=0;for(let i=1;i<line.length;i++){
     const [a,b]=[line[i-1],line[i]],l=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/l*w/2,(b[1]-a[1])/l*w/2],m=Math.ceil(l/every),p=(t,e)=>{const x=a[0]+(b[0]-a[0])*t-u[1]*e,z=a[1]+(b[1]-a[1])*t+u[0]*e;return [x,y(x,z),z]}
     for(let j=0;j<m;j++){const v0=s+l*j/m,v1=s+l*(j+1)/m;k.quad(p(j/m,1),p((j+1)/m,1),p((j+1)/m,-1),p(j/m,-1),[[0,v0],[0,v1],[w,v1],[w,v0]])}
     if(i<line.length-1&&kind!==WOOD)k.polygon(arc(...b,w/2,0,360,8).map(([x,z])=>[x,y(x,z),z]).reverse());s+=l
@@ -41,16 +41,16 @@ export function town(k,G){
         const A=a+g,p=[c(-s*A,s*(b+o),e),c(s*A,s*(b+o),e),c(s*A,0,peak),c(-s*A,0,peak)],n=p.map(([u,h,v])=>[u,h-t,v]);k.quad(...p,[[0,0],[l,0],[l,slant],[0,slant]]);k.quad(n[0],n[1],p[1],p[0],[[0,-.3],[l,-.3],[l,0],[0,0]])
         k.quad(n[1],n[2],p[2],p[1],[[0,0],[0,slant],[.3,slant],[.3,0]]);k.quad(n[3],n[0],p[0],p[3],[[0,slant],[0,0],[.3,0],[.3,slant]]);if(fine)k.quad(n[3],n[2],n[1],n[0])}
       }else{
-        const run=Math.min(b*.92,a*.6),s0=.76,W=b+o,A=a+o,end=a-run+.12,cut=A+(end-A)*s0,H=e+(peak-e)*s0,v0=W*(1-s0)
+        const run=Math.min(b*.92,a*.6),s0=.83,W=b+o,A=a+o,end=a-run+.12,cut=A+(end-A)*s0,H=e+(peak-e)*s0,v0=W*(1-s0)
         for(const s of [-1,1]){
           const p=[c(-s*A,s*W,e),c(s*A,s*W,e),c(s*cut,s*v0,H),c(s*end,0,peak),c(-s*end,0,peak),c(-s*cut,s*v0,H)],t0=[[0,0],[2*A,0],[A+cut,slant*s0],[A+end,slant],[A-end,slant],[A-cut,slant*s0]];for(let j=1;j<5;j++)k.tri(p[0],p[j],p[j+1],[t0[0],t0[j],t0[j+1]])
           const q=[c(s*A,s*W,e),c(s*A,-s*W,e),c(s*cut,-s*v0,H),c(s*cut,s*v0,H)];k.quad(...q,[[0,0],[2*W,0],[W+v0,slant*s0],[W-v0,slant*s0]])
           const m=r=>[r[0],r[1]-t,r[2]];k.quad(m(p[0]),m(p[1]),p[1],p[0],[[0,-.3],[2*A,-.3],[2*A,0],[0,0]]);k.quad(m(q[0]),m(q[1]),q[1],q[0],[[0,-.3],[2*W,-.3],[2*W,0],[0,0]])
-          loose('#241e18',DARK,()=>k.polygon([c(s*(cut-.05),s*v0,H),c(s*(cut-.05),-s*v0,H),c(s*end,0,peak-.02)]));if(fine){k.quad(m(p[1]),m(p[0]),c(-s*a,s*b,E+.05),c(s*a,s*b,E+.05));k.quad(m(q[1]),m(q[0]),c(s*a,s*b,E+.05),c(s*a,-s*b,E+.05))}
+          loose('#241e18',DARK,()=>k.tri(c(s*(cut-.05),s*v0,H),c(s*(cut-.05),-s*v0,H),c(s*end,0,peak-.02),[[0,0],[1,0],[.5,1]]));if(fine){k.quad(m(p[1]),m(p[0]),c(-s*a,s*b,E+.05),c(s*a,s*b,E+.05));k.quad(m(q[1]),m(q[0]),c(s*a,s*b,E+.05),c(s*a,-s*b,E+.05))}
         }
       }
     }
-    loose(reed,THATCH,thatch);if(moss)loose(chance(i+.8)<.5?'#7d8047':'#8f8a52',LEAVES,()=>{const L=roof==='hip'?a-Math.min(b*.92,a*.6)+.1:a+.44,r=.42,h=r*rise/b;for(const s of [-1,1])k.quad(c(-s*L,s*r,T+.12-h),c(s*L,s*r,T+.12-h),c(s*L,0,T+.24),c(-s*L,0,T+.24))})
+    loose(reed,THATCH,thatch);if(moss)loose(chance(i+.8)<.5?'#6f6c4a':'#7f7752',LEAVES,()=>{const L=roof==='hip'?a-Math.min(b*.92,a*.6)+.1:a+.44,r=.42,h=r*rise/b;for(const s of [-1,1])k.quad(c(-s*L,s*r,T+.12-h),c(s*L,s*r,T+.12-h),c(s*L,0,T+.24),c(-s*L,0,T+.24))})
     if(low){loose('#1d1813',DARK,()=>k.quad(c(-a-.04,-.4,y),c(-a-.04,.4,y),c(-a-.04,.35,y+1.35),c(-a-.04,-.35,y+1.35)));return}
     const bar=(s,u,h0,h1,r=.09)=>k.quad(c(s*(u-r),s*(b+.05),h0),c(s*(u+r),s*(b+.05),h0),c(s*(u+r),s*(b+.05),h1),c(s*(u-r),s*(b+.05),h1)),n=Math.max(2,Math.round(l/2.1))
     if(wall==='clay')loose(BEAM,PLAIN,()=>{for(const s of [-1,1])for(let j=0;j<=n;j++)bar(s,Math.max(-a+.09,Math.min(a-.09,-a+l*j/n)),y-.2,E)})
@@ -63,7 +63,7 @@ export function town(k,G){
     }
   }
   /** A yard of trodden earth. */
-  const yard=(f,l,w,ink='#94825f')=>loose(ink,PLASTER,()=>{const p=(a,b)=>{const [x,z]=at(f,a,b);return [x,G(x,z)+.09,z]},n=Math.ceil(l/8);for(let i=0;i<n;i++){const u=-l/2+l*i/n,v=u+l/n;k.quad(p(u,w/2),p(v,w/2),p(v,-w/2),p(u,-w/2))}})
+  const yard=(f,l,w,ink='#94825f')=>loose(ink,PLASTER,()=>{const p=(a,b)=>{const [x,z]=at(f,a,b);return [x,G(x,z)+.15,z]},n=Math.ceil(l/8);for(let i=0;i<n;i++){const u=-l/2+l*i/n,v=u+l/n;k.quad(p(u,w/2),p(v,w/2),p(v,-w/2),p(u,-w/2))}})
   const stake=(x,z,y0,y1,r=.16)=>k.cone(x,z,r,r*.7,y0,y1,5,{under:false})
   /** A jetty on piles. */
   const jetty=(a,b,w,{y=1.05,ink='#8f7f68',rail=true}={})=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),f=frame((a[0]+b[0])/2,(a[1]+b[1])/2,heading(a,b)),c=(u,v,h)=>{const [p,q]=at(f,u,v);return [p,h,q]}
