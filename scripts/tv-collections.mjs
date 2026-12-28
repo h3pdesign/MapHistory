@@ -58,6 +58,7 @@ import {trainFacts,trainModels} from '../src/trains/data.js'
 import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
+import {packDepths} from './tv-depths.mjs'
 import {groups as families} from '../src/ordersMap.js'
 import {orderColours} from '../src/orderColours.js'
 import {habit} from '../src/habits.js'
@@ -444,6 +445,7 @@ await packBiology({out,save,copy,known,run,sips})
   }
   await save('art/ateliers',stories)
 }
+await packDepths({out,save,copy,mkdir})
 // The family trees: the data, the layout of the website as a plain script and the colours of the houses.
 const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)
 if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expected')
