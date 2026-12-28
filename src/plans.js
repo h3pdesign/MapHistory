@@ -202,7 +202,7 @@ export const cities=[
   {id:'copenhagen',region:'nordic',name:['Copenhagen','Kopenhagen'],old:[[1254,'Havn','Havn']],view:[12.578,55.68,2300],box:[12.498,55.64,12.658,55.72],span:[1050,2026],usual:1750},
   {id:'amsterdam',region:'west',name:['Amsterdam','Amsterdam'],view:[4.895,52.371,2300],box:[4.821,52.335,4.969,52.407],span:[1270,2026],usual:1680},
   {id:'madrid',region:'west',name:['Madrid','Madrid'],old:[[1085,'Mayrit','Mayrit']],view:[-3.7,40.417,2300],box:[-3.759,40.372,-3.641,40.462],span:[865,2026],usual:1700},
-  {id:'lisbon',region:'west',name:['Lisbon','Lissabon'],old:[[714,'Olisipo','Olisipo'],[1147,'Al-Ushbuna','Al-Uschbuna']],view:[-9.137,38.716,2300],box:[-9.215,38.677,-9.065,38.749],span:[-200,2026],usual:1700},
+  {id:'lisbon',region:'west',name:['Lisbon','Lissabon'],old:[[714,'Olisipo','Olisipo'],[1147,'Al-Ushbuna','Al-Uschbuna']],view:[-9.137,38.716,2300],box:[-9.215,38.677,-9.065,38.749],span:[-200,2026],usual:1700,relief:[1520,1910]},
   {id:'moscow',region:'eastern',name:['Moscow','Moskau'],view:[37.618,55.752,2300],box:[37.506,55.698,37.73,55.806],span:[1147,2026],usual:1700},
   {id:'petersburg',region:'eastern',name:['Saint Petersburg','Sankt Petersburg'],old:[[1914,'Saint Petersburg','Sankt Petersburg'],[1924,'Petrograd','Petrograd'],[1991,'Leningrad','Leningrad']],view:[30.315,59.94,2300],box:[30.189,59.891,30.441,59.989],span:[1703,2026],usual:1800},
   {id:'stockholm',region:'nordic',name:['Stockholm','Stockholm'],view:[18.07,59.326,2300],box:[17.982,59.29,18.158,59.362],span:[1252,2026],usual:1750},

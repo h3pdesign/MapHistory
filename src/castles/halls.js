@@ -8,6 +8,8 @@ const rooms=[
     text:['Before the first castles of stone the North built in timber, earth and reed. Ships tied its towns and farms together, from the Schlei to the Limfjord and far beyond. Hardly a wall of that time still stands, so digs, ships from the seabed and houses built again tell what it looked like.','Vor den ersten Burgen aus Stein baute der Norden mit Holz, Erde und Reet. Schiffe verbanden seine Städte und Höfe, von der Schlei bis zum Limfjord und weit darüber hinaus. Kaum eine Wand dieser Zeit steht noch, darum erzählen Grabungen, Schiffe vom Meeresgrund und nachgebaute Häuser, wie es aussah.']},
   {id:'monasteries',takes:listed('monasteries'),wall:'#6a5a78',title:['Monasteries','Klöster'],dates:['from the 11th century','ab dem 11. Jahrhundert'],
     text:['Monks built as large as kings: a church, a cloister with its halls around it, and workshops, barns and mills that fed the house. Walls kept the world out, and on Mont-Saint-Michel an army too.','Mönche bauten so groß wie Könige: eine Kirche, einen Kreuzgang mit seinen Sälen ringsum und Werkstätten, Scheunen und Mühlen, die das Haus versorgten. Mauern hielten die Welt draußen, und am Mont-Saint-Michel auch ein Heer.']},
+  {id:'towers',takes:listed('towers'),wall:'#4f6f80',title:['Towers and monuments','Türme und Denkmäler'],dates:['19th and 20th centuries','19. und 20. Jahrhundert'],
+    text:['No castles, but towers of a later age that people see from afar. They light the way for ships, open a wide view or keep a memory alive.','Keine Burgen, sondern Türme einer späteren Zeit, die man von weitem sieht. Sie weisen Schiffen den Weg, öffnen einen weiten Blick oder halten eine Erinnerung wach.']},
   {id:'orders',takes:listed('crusaders'),also:['malbork','almourol','tomar','stangelo','stelmo','narva','turaida'],wall:'#7a3d38',title:['Knights of the cross','Ritter des Kreuzes'],dates:['from the 12th century','ab dem 12. Jahrhundert'],
     text:['Orders of knights and bishops at the edges of Christendom built castles for garrisons rather than families: with dormitories, chapels and stores for a long siege. Their work reaches from Syria to the Tagus, the Baltic and Malta.','Ritterorden und Bischöfe an den Rändern der Christenheit bauten Burgen für Besatzungen statt für Familien: mit Schlafsälen, Kapellen und Vorräten für eine lange Belagerung. Ihr Werk reicht von Syrien bis an den Tejo, die Ostsee und nach Malta.']},
   {id:'caribbean',takes:listed('caribbean'),wall:'#2f6f73',title:['Fortresses of the Caribbean','Festungen der Karibik'],dates:['16th to 19th century','16. bis 19. Jahrhundert'],
@@ -33,7 +35,7 @@ const rooms=[
 ]
 const named=new Map(rooms.flatMap(r=>(r.also||[]).map(id=>[id,r]))),roomOf=c=>named.get(c.id)||rooms.find(r=>r.takes(c)&&!r.not?.includes(c.id))
 // The way through the museum. Hall 1 explains the parts of a castle.
-const way=['vikings','early','orders','monasteries','high','isles','rhine','late','renaissance','loire','caribbean','baroque','dreams']
+const way=['vikings','early','orders','monasteries','high','isles','rhine','late','renaissance','loire','caribbean','baroque','dreams','towers']
 export const halls=way.map((id,i)=>{const room=rooms.find(r=>r.id===id);return {...room,number:i+2,castles:castles3d.filter(c=>roomOf(c)===room).sort((a,b)=>a.years[0]-b.years[0])}})
 export const hallOf=castle=>halls.find(h=>h.castles.includes(castle))
 
