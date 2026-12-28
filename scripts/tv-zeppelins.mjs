@@ -2,6 +2,7 @@
 // The flyovers are drawn in the app by src/tv/zeppelins.js, the models by src/tv/stand.js.
 import {mkdir,readFile} from 'node:fs/promises'
 import {startFlights} from '../src/startFlights.js'
+import {driveText,motorOf} from '../src/motors.js'
 
 /** 1917-11-21 08:30 in words, as exact as it is given. */
 function moment(text,de,month='long'){
@@ -11,6 +12,12 @@ function moment(text,de,month='long'){
 }
 const both=run=>[run(false),run(true)]
 const number=(v,de,digits=0)=>v.toLocaleString(de?'de':'en',{maximumFractionDigits:digits})
+
+/** The engines of an airship as TV/MotorSound.swift starts them. */
+function engines(id){
+  const m=motorOf('air-'+id)
+  return m?{order:JSON.stringify(m),words:both(de=>driveText(m,(en,german)=>de?german:en,n=>number(n,de))),engine:true}:undefined
+}
 
 export async function packZeppelins({save,copy,out}){
   const {ships,flights,people}=JSON.parse(await readFile('public/zeppelins/zeppelins.json','utf8')),page=await readFile('src/zeppelins.js','utf8')
@@ -37,7 +44,7 @@ export async function packZeppelins({save,copy,out}){
     }),
     ships:ships.map(s=>{
       const [long,wide,gas]=s.size,m=(v,digits=1)=>both(de=>number(v,de,digits)+' m')
-      return {...common(s),group:s.g,year:s.a.slice(0,4),long,length:m(long),
+      return {...common(s),drive:engines(s.id),group:s.g,year:s.a.slice(0,4),long,length:m(long),
         facts:facts([[said('Number','Baunummer'),s.no&&[s.no,s.no]],[said('First flight','Erste Fahrt'),both(de=>moment(s.a,de))],[said('End','Ende'),s.g!=='today'&&/^\d/.test(s.z||'')&&both(de=>moment(s.z,de))],
           [said('Length','Länge'),m(long)],[said('Diameter','Durchmesser'),m(wide)],[said('Gas','Gas'),both(de=>number(gas,de)+' m³')],[said('Engines','Motoren'),s.engines],[said('Top speed','Höchsttempo'),s.v&&both(()=>s.v+' km/h')],[said('On board','An Bord'),s.people]])}
     }),
