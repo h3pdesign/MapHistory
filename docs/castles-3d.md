@@ -66,6 +66,10 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 
 `voelkerschlachtdenkmal.js` is the example for a monument with halls inside. `body` there opens the floors and lids of stacked solids where a hall passes through them, so that a cut shows a hollow. Its statues are carved by `carve.js`: rounded limbs and slabs melt into one closed skin, which `statue` sets down as often as needed. The figures are in `leipzigfigures.js`. A memorial on a battlefield gets a line in `memorials` in `src/battleMuseum/halls.js`, and the page of the battle then links to it.
 
+## Ancient Egypt
+
+`src/castles/lists/egypt.js` holds temples and tombs, hall "Egypt"; their plans stand in `src/plans.js`. `src/castles/egypt.js` has reliefs, script and statues, `egyptArt.js` the drawings. `src/castles/egyptTemple.js` has what great temples are made of, placed along an axis: pylons with masts, papyrus columns, cornices, obelisks, ram sphinxes, walls of mud brick, houses, palms, and `broken` for what is left of a tower. `karnak.js` puts them together: `both(from,draw)` draws a building painted in antiquity and bare today, `era(from,to,look,draw)` for some years only. A roof with `loose:'airy'` throws no shadow, so that a hall below it is not black.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.

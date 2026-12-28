@@ -358,12 +358,13 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
   const pool=!small&&poolOf(sheets,castle.sea,around,ground,reach)
+  // loose:'airy' is a roof that lets the light into the hall below it.
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
     add('position',s.at,3);add('normal',s.normal,4,true);add('wall',s.uv,2);add('ink',s.colour,4,true)
     for(const key of ['at','normal','uv','colour'])s[key]=null
     g.computeBoundingSphere()
-    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
+    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=s.loose!=='airy';mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
     if(!s.loose)mesh.userData.tally=tally(g,s.part==='room'?-19:s.part==='solid'?-17:-15,s.part==='room')
     return mesh
   })
