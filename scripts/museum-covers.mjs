@@ -96,6 +96,13 @@ const rooms={
     {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:360,top:735,high:570,wide:270},
     {image:'countries/antiquity/large/mainz.avif',x:800,top:790,high:470,wide:390},
     {image:'countries/antiquity/large/hegeso.avif',x:1245,top:735,high:490,wide:350}]},
+  // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
+  cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},
+    {image:'science/cut/large/reflecting-telescope.avif',x:1120,top:560,high:320,wide:250},
+    {image:'science/cut/large/a-ceiling-full-of-stars-for-senenmut.avif',x:290,top:790,high:400,wide:260},
+    {image:'science/cut/large/aristotle-opens-the-lyceum.avif',x:800,top:770,high:560,wide:400},
+    {image:'science/cut/large/a-cup-that-changes-its-colour.avif',x:1310,top:790,high:380,wide:260}]},
   denmark:{wall:['#a23a3c','#3d1216'],floor:['#6b5038','#22160e'],plinth:stone,light:'#fff0d2',table:true,pieces:[
     {image:'countries/denmark/christian4.webp',frame:true,x:330,top:170,high:300},
     {image:'countries/denmark/dannebrog.webp',frame:true,x:760,top:150,high:340},

@@ -68,7 +68,7 @@ export function createSiteMuseum(leave){
         hung('plan',make('span','seFrame',picture(s.picture,640,480)),[of(s.name),of(s.land),t('Ground plan','Grundriss')],[s.name,s.land,s.about,(s.plan.old||[]).flat()],()=>visit(s.id)),
         ...s.old.map(o=>hung('old',make('span','seFrame seOldFrame',picture(`./plans/sheets/${o.file}-small.avif`,300,220)),[of(o.title),`${of(s.name)}, ${of(o.year)}`],[o.title,s.name,s.land],()=>visit(s.id)))])
       const room=hall({number:own.number,title:of(own.title),dates:of(own.dates),text:of(own.text),wall:own.wall,hanging,standing})
-      room.querySelector('.hallHead').append(button('seMap',()=>openLink(`${links.history}?area=${own.map}`),t('This part of history on the map','Dieser Teil der Geschichte auf der Karte')))
+      room.querySelector('.hallHead').append(button('seMap',()=>openLink(`${links.history}?area=${own.map}`),t('This part of history on the map','Dieser Teil der Geschichte auf der Karte')),...own.science?[button('seMap',()=>openLink(`${links.science}?culture=${own.science}`),t('What they found out about the world','Was sie über die Welt herausfanden'))]:[])
       return {id:own.id,number:own.number,title:of(own.title),wall:own.wall,tiles,el:room}
     })
     door=make('section','seDoor',make('div','',make('h2','',t('Dug up and built again','Ausgegraben und wieder aufgebaut')),

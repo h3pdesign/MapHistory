@@ -11,8 +11,9 @@
 -1550|The Rhind Mathematical Papyrus|Rhind Mathematical Papyrus.jpg
 -1465|A ceiling full of stars for Senenmut|BlockStatueOfSenenmutAndNeferura-LeftProfile-BritishMuseum-August19-08.jpg
 -1455|A stone garden at Karnak|Karnak Ajmenu Tutmosis III Sala Jardín Botánico 1.JPG
--800|Geometry for fire altars|Agnidhriyam.JPG
+-800|Geometry for fire altars|ചിതിയുടെയും-ഉപകരണങ്ങളുടെയും മാതൃക.jpg
 -770|Greeks adapt the Phoenician alphabet|Dipylon Inscription.JPG
+-687|MUL.APIN, the star list of Mesopotamia|MulApin-BritishMuseum.jpg
 -600|The Diolkos, a track for ships|Diolkos 02.jpg
 -585|Thales and the eclipse|Illustrerad Verldshistoria band I Ill 107 black background.jpg
 -560|Columns that roll to the building site|Temple of Artemis.jpg
@@ -35,7 +36,7 @@
 -340|Aristotle proves that the Earth is round|Sacrobosco-1550-B3r-detail01.jpg
 -335|Aristotle opens the Lyceum|Aristotle Altemps Inv8575.jpg
 -325|Nearchus meets whales|The wounded Alexander passing through his fleet in India by Andre Castaigne (1898-1899).jpg
--325|Pytheas links the tides to the Moon|00 3536 Auswirkung der Gezeiten (Niedrigwasser).jpg
+-325|Pytheas links the tides to the Moon|Itinerarium Pytheae.png
 -312|Via Appia and Aqua Appia|Appian Way.jpg
 -310|Theophrastus founds the study of plants|Teofrasto Orto botanico detail.jpg
 -300|Euclid assembles the Elements|Oxyrhynchus papyrus with Euclid's Elements.jpg
@@ -54,6 +55,7 @@
 -219|Greek doctor Archagathus opens a practice in Rome|Asclepios MAN Napoli Inv6360.jpg
 -215|Archimedes tests the golden crown|Archimede bain.jpg
 -210|Apollonius studies the conic sections|Apollonius of Perga. Conicorum. Florence, Giuseppe Cocchini, 1661 05.jpg
+-164|Rome receives an accurate sundial|Ancient Roman sundial, Antikensammlung Berlin, 141306.jpg
 -150|Seleucus supports the moving Earth|Tidal Range.jpg
 -144|Aqua Marcia is built|Tivoli Acquedotto Arci 0511-03.JPG
 -130|Hipparchus lists the stars|MAN Atlante fronte 1040572.JPG
@@ -69,10 +71,10 @@
 -50|Glass is blown for the first time|Portland Vase BM Gem4036 n4.jpg
 -50|The Tower of the Winds|Το Ωρολόγιον του Ανδρονίκου Κυρρήστου στις 16 Σεπτεμβρίου 2019.jpg
 -46|Caesar shows Rome a giraffe|Rothschild's giraffe (Giraffa camelopardalis rothschildi) - Murchison Falls National Park.jpg
--37|Varro warns of creatures too small to see|Fogliano3 2007.jpg
+-37|Varro warns of creatures too small to see|Varro, De lingua Latina, Florence, BML, Plut. 51.10.jpg
 -36|The earliest known Long Count date|La Mojarra Inscription and Long Count date.jpg
 -28|A black spot on the Sun|Sunspots 1302 Sep 2011 by NASA.jpg
--10|King Juba names the euphorbia|Euphorbia resinifera kz03.jpg
+-10|King Juba names the euphorbia|Portrait Juba II Louvre Ma1886.jpg
 30|Celsus writes a handbook of medicine|Portret van Aulus Cornelius Celsus, RP-P-1908-2809.jpg
 40|Ball bearings on the ships of Nemi|Alaggio prima nave di Nemi - Museo scienza e tecnologia Milano As 00206.jpg
 50|Pont du Gard|Pont du Gard BLS.jpg
@@ -83,11 +85,13 @@
 64|Seneca on earthquakes and comets|Great comet 1577.jpg
 75|Mountains brought down for gold|Las Medulas (17504738221).jpg
 77|Pliny dedicates his Natural History|First page from the Editio Princeps of the Pliny's "Historia Naturalis".jpg
+79|The tools of a surgeon in Pompeii|6 Roman surgical instruments Wellcome L0009950.jpg
 85|The book with pages|Codex Vaticanus B, 2Thess. 3,11-18, Hebr. 1,1-2,2.jpg
 97|Frontinus takes charge of Rome’s water|The park of the aqueducts.jpg
 98|Menelaus calculates on the sphere|Law-of-haversines.svg
 100|Charaka’s book of the healing art|Charak (cropped).jpg
 105|Trajan’s bridge crosses the Danube|Piciorul Podului lui Traian, malul românesc (19 august 2009).jpg
+110|Soranus teaches midwives|Soranus of Ephesus, Gynaecology, Brussels, Ms. 3714.jpg
 120|Sixteen mills on one slope|Barbegal aqueduct 01.jpg
 125|The Pantheon rebuilt|Pantheon (Rome) - Right side and front.jpg
 132|Zhang Heng presents an instrument that detects earthquakes|Seismograph IMG 5401.JPG
@@ -105,7 +109,10 @@
 480|Zu Chongzhi’s number for pi|Beijing Ancient Observatory 20090715-23.jpg
 499|Aryabhata’s astronomy|2064 aryabhata-crp.jpg
 512|A herbal for Anicia Juliana|ViennaDioscoridesPlant.jpg
+575|Varahamihira compares five astronomies|Bas-relief of Varahamihira.jpg
+628|Brahmagupta’s rules for zero|Bas-relief of Brahmagupta.jpg
 640|The Cheomseongdae observatory|Korea-Gyeongju-Cheomseongdae-04.jpg
+640|Paul of Aegina sums up surgery|Portrait; Paul of Aegina Wellcome M0012685.jpg
 678|Greek fire saves the capital|Greekfire-madridskylitzes1.jpg
 680|The oldest map of the whole sky|Dunhuang star map.jpg
 683|A zero in a Khmer inscription|Khmer Numerals - 605 from the Sambor inscriptions.jpg
@@ -115,12 +122,14 @@
 820|Al-Khwarizmi's algebra|Bodleian MS. Huntington 214 roll332 frame36.jpg
 830|House of Wisdom in Baghdad|Maqamat hariri.jpg
 850|Al-Jahiz and the Book of Animals|Al-Jāḥiẓ 1.jpg
+855|Al-Kindi breaks secret writing by counting|Al-Kindi.jpg
 890|Al-Dinawari and the Book of Plants|Abū Ḥanīfah Al-Dīnawarī, Sayr mulhimah min al-Sharq wa-al-Gharb.png
 900|Al-Battani observes the sky|Al-Battani, Muhammad – De scientia stellarum, 1645 – BEIC 4783627.jpg
 910|al-Razi tells smallpox from measles|Al-RaziInGerardusCremonensis1250.JPG
 964|Al-Sufi's book of the stars|Unknown, Iraq - The Book of Fixed Stars - Google Art Project (cropped).jpg
 984|Ibn Sahl finds the law of the bent ray|Ibn Sahl manuscript.jpg
 1000|Al-Zahrawi's handbook of surgery|Abulcassis Instruments01.jpg
+1005|Ibn Yunus completes his astronomical tables|Ibn Yunus eclipses 1004 CE manuscript records Arabic.jpg
 1018|al-Biruni measures the Earth from one mountain|Al-Biruni Portrait.jpg
 1020|Ibn al-Haytham’s optics|Thesaurus opticus Titelblatt.jpg
 1025|Avicenna’s Canon of Medicine|Handwritten Arabic Manuscript of Canon Medicinae - BuAli Sina (Avicenna) Mausoleum - Hamadan - Western Iran (7423558016).jpg
@@ -131,6 +140,8 @@
 1080|Al-Zarqali and the tables of Toledo|Azarquiel (MUNCYT, Eulogia Merle).jpg
 1088|Shen Kuo reads the past of the Earth|Beijing Ancient Observatory 20090715-19 (cropped).jpg
 1090|Trota and the medicine of Salerno|Trotula of Salerno Miscellanea medica XVIII Early 14th Century.jpg
+1121|Al-Khazini’s balance of wisdom|Al-Khazini's balance of wisdom, engraving, Journal of the American Oriental Society vol. 6 p. 97.png
+1150|Bhaskara II’s mathematics|Lilavati of Bhaskaracharya II, Sanskrit language, Newar script.jpg
 1154|Al-Idrisi's world map|TabulaRogeriana upside-down.jpg
 1155|Hildegard describes the powers of nature|Hildegard von Bingen. Line engraving by W. Marshall (3x4 cropped).jpg
 1202|Fibonacci's Liber Abaci|Fibonacci5.jpg
@@ -138,6 +149,7 @@
 1242|Ibn al-Nafis finds the path of blood through the lungs|Ibn al-nafis page.jpg
 1245|An emperor studies birds|De arte venandi cum avibus1.jpg
 1247|A judge explains how the dead tell the truth|Xiyuanlu jizheng-1843-Bones.jpg
+1247|Qin Jiushao and the riddle of the remainders|Measuring round town from afar-SSJZ.jpg
 1259|Observatory of Maragha|Maragheh observatory1.jpg
 1260|Albertus Magnus looks for himself|Tommaso da modena, ritratti di domenicani (vescovo) 1352 150cm, treviso, ex convento di san niccolò, sala del capitolo.jpg
 1269|A letter on the magnet from an army camp|Epistola-de-magnete.jpg
@@ -159,7 +171,7 @@
 1542|Fuchs's illustrated herbal|Leonhart Fuchs 1543.jpg
 1543|Copernicus places the Sun at the centre|Copernican heliocentrism diagram-2.jpg
 1543|Vesalius' Fabrica|Vesalius Fabrica fronticepiece.jpg
-1545|The botanic garden of Padua|Orto botanico padova.JPG
+1545|The botanic garden of Padua|Orto dei semplici PD 01.jpg
 1545|Cardano's Ars Magna|ArsMagna.jpg
 1551|Gessner’s book of all animals|Conrad Gesner by Tobias Stimmer2.jpg
 1552|An Aztec herbal|Libellus de medicinalibus Indorum herbis ff. 38v-39r.jpg
@@ -175,7 +187,7 @@
 1585|Stevin brings in the decimals|De Thiende.jpg
 1588|Clusius receives two potatoes|Carolus Clusius00.jpg
 1591|Viète calculates with letters|Francois Viete.jpeg
-1594|Tulips bloom in Leiden|Hortus Botanicus Leiden - De Wintertuin.JPG
+1594|Tulips bloom in Leiden|Semper Augustus - Six Collection.jpg
 1596|Li Shizhen’s great book of remedies|Bencao Gangmu -- Ming materia medica, Trifoliate orange, etc. Wellcome L0039330.jpg
 1598|Dutch sailors meet the dodo|Oxford Dodo display.jpg
 1599|Aldrovandi’s birds|Ulysse Aldrovandi.jpg
@@ -214,13 +226,13 @@
 1704|Newton’s Opticks|Opticks.jpg
 1705|Maria Sibylla Merian prints the insects of Suriname|Merian Metamorphosis LX.jpg
 1706|Rømer’s three nights with the meridian circle|Ole Rømer at work.jpg
-1712|Kaempfer describes the ginkgo|Ginkgo biloba. filare.jpg
+1712|Kaempfer describes the ginkgo|Ginkgo biloba SZ136.png
 1717|Lady Montagu sees smallpox beaten|Mary Wortley Montagu by Charles Jervas, after 1716.jpg
 1718|The fixed stars move|Arcturus (optical).png
 1727|Hales measures the sap of plants|Stephen Hales.jpg
 1728|Bradley proves that the Earth moves|James Bradley by Thomas Hudson.jpg
 1732|Linnaeus sets out for Lapland|Carolus Linnaeus by Hendrik Hollander 1853.jpg
-1734|Jai Singh’s observatory in Jaipur|Jantar Mantar at Jaipur.jpg
+1734|Jai Singh’s observatory in Jaipur|Giant building blocks - Flickr - neerajnmenon.jpg
 1735|Linnaeus' Systema Naturae|Systema naturae.jpg
 1736|Euler's Königsberg bridges|The Seven Bridges of Königsberg, Fig. 3.png
 1736|Maupertuis measures the Earth in Lapland|Pierre-Louis Moreau de Maupertuis (Levrac-Tournières).jpg
@@ -279,6 +291,7 @@
 1817|Humboldt draws lines of equal warmth|Woodbridge isothermal chart3.jpg
 1818|The largest flower in the world|Rafflesia Arnoldii Batang Palupuah Indonesia.jpg
 1820|Ørsted links electricity and magnetism|Oersted experiment.png
+1820|Ampère makes two wires attract each other|Pierre-Jean David d'Angers - André-Marie Ampère (1775-1836) - Walters 54847.jpg
 1822|The stork with an arrow from Africa|Rostocker Pfeilstorch.jpg
 1822|Fourier takes heat apart into waves|Fourier2.jpg
 1824|The first dinosaur gets a name|Buckland, Megalosaurus jaw.jpg
@@ -291,9 +304,10 @@
 1830|Lyell gives the Earth more time|Charles Lyell - Pillars of Pozzuoli.jpg
 1831|Brown names the nucleus of the cell|Robert brown botaniker.jpg
 1831|Faraday discovers electromagnetic induction|M Faraday Th Phillips oil 1842.jpg
+1833|Lenz finds which way the current turns|Emil Lenz.jpg
 1835|Darwin on the Galápagos Islands|Darwin's finches by Gould.jpg
 1837|The giant water lily of Guyana|Victoria amazonica edit 1.jpg
-1837|Agassiz speaks of an Ice Age|Perito Moreno Glacier Patagonia Argentina Luca Galuzzi 2005.JPG
+1837|Agassiz speaks of an Ice Age|Agassiz Gemälde.jpg
 1838|All plants are built of cells|PSM V22 D156 Matthias Jacob Schleiden.jpg
 1838|Bessel measures the distance of a star|Friedrich Wilhelm Bessel, Kreidezeichnung von Heinrich Joachim Herterich,1825.png
 1839|Owen deduces the moa from one bone|Richard-owen2.jpg
@@ -320,9 +334,10 @@
 1858|Wallace’s letter from Ternate|Wallace frog.jpg
 1858|Virchow’s Cellular Pathology|Virchow-cell.jpg
 1858|Florence Nightingale draws the causes of death|Nightingale-mortality.jpg
-1859|Welwitsch kneels before a desert plant|Welwitchia Mirabilis (female).JPG
+1859|Welwitsch kneels before a desert plant|Welwitschia mirabilis00.jpg
 1859|On the Origin of Species|Darwin tree.png
 1859|Spectral analysis|Robert Wilhelm Bunsen (HeidICON 53016) (cropped).jpg
+1859|Maxwell finds a law in the crowd of molecules|YoungJamesClerkMaxwell.jpg
 1861|A fungus killed the potatoes|Unidentified disease on potato leaf.jpg
 1861|Archaeopteryx, half reptile and half bird|Berlin Archaeopteryx.jpg
 1862|Butterflies in disguise|Batesplate ArM.jpg
@@ -373,10 +388,12 @@
 1905|Einstein’s remarkable year|Einstein patentoffice.jpg
 1905|Nettie Stevens finds what makes a male|Nettie Maria Stevens.jpg
 1906|Alzheimer describes a strange disease|Auguste D aus Marktbreit.jpg
+1908|Perrin counts the atoms|Jean Perrin 1926.jpg
 1909|The strange animals of the Burgess Shale|20191108 Opabinia regalis.png
 1909|Haber's ammonia synthesis|Portret van Professor Fritz Haber, een chemicus uit Duitsland (foto 1918- 1934), SFA002023057.jpg
 1909|Salvarsan|Paul Ehrlich 3.jpg
 1910|A fly with white eyes|Drosophila melanogaster Proboscis.jpg
+1910|Millikan weighs the charge of the electron|Millikan's setup for the oil drop experiment.jpg
 1911|Electricity without resistance|Kamerlingh Onnes signed.jpg
 1911|Rutherford's nuclear atom|Ernest Rutherford LOC.jpg
 1911|Cloud chamber|CTRwilsonCloudChamberCavendishLab2013-08-29-17-09-40.jpg
@@ -384,7 +401,6 @@
 1912|Henrietta Leavitt finds a ruler for space|Henrietta Swan Leavitt.jpg
 1912|Rays from space found in a balloon|Cosmic ray event. Photograph taken July 1, 1960. Bubble Chamber-924 - DPLA - 191460725238ea887116556a03df3aba.jpg
 1912|Wegener's continental drift|Alfred Wegener ca.1924-30.jpg
-1908|Perrin counts the atoms|Jean Perrin 1926.jpg
 1912|X-rays show the inside of crystals|X-ray diffraction pattern 3clpro.jpg
 1913|A clerk from Madras writes to Cambridge|Srinivasa Ramanujan-Add. MS a94 version2 (cropped).jpg
 1913|Bohr’s model of the atom|Niels Bohr.jpg
@@ -392,10 +408,12 @@
 1914|Martha, the last passenger pigeon|Martha last passenger pigeon 1912.jpg
 1915|Einstein’s general theory of relativity|EinsteinLeiden4.jpg
 1915|Alice Ball makes an oil into a medicine|Alice Augusta Ball.jpg
+1917|The Hooker Telescope sees its first star|100 inch Hooker Telescope 900 px.jpg
 1918|Emmy Noether links symmetry and the laws of nature|EmmyNoether MFO3096.jpg
 1919|An eclipse proves Einstein right|Original image of the 1919 solar eclipse (Sonnenfinsternis-CC).jpg
 1921|Research begins at Zhoukoudian, home of Peking Man|Sinathropus pekinensis.jpg
 1921|Insulin|Fredrick banting.jpg
+1922|Stern and Gerlach split a beam of silver|Stern-Gerlach-Experiment.jpg
 1923|A nest of dinosaur eggs in the Gobi|Carnegie Protoceratops andrewsi.jpg
 1924|Hubble finds galaxies beyond our own|M31-Andromede-16-09-2023-Hamois.jpg
 1924|The child of Taung|Taung child (Frankfurt am Main) 1-EditMylius.jpg
@@ -405,17 +423,19 @@
 1926|Vavilov seeks the homes of our crops|Nikolai Vavilov NYWTS.jpg
 1926|Schrödinger publishes his wave equation|Erwin Schrödinger - Narodowe Archiwum Cyfrowe (1-E-939).jpg
 1927|A priest thinks out the Big Bang|GLemaitre30.jpg
+1927|Electrons behave like waves|Davisson and Germer.jpg
 1928|Raman and the blue of the sea|Sir CV Raman.JPG
 1928|Fleming discovers penicillin|Synthetic Production of Penicillin TR1468.jpg
 1928|Dirac’s equation predicts antimatter|Paul Dirac, 1933.jpg
-1929|The universe grows|100inchHooker.jpg
+1929|The universe grows|Studio portrait photograph of Edwin Powell Hubble (cropped).JPG
 1930|Clyde Tombaugh finds Pluto|Pluto discovery plates.png
 1930|A student at sea calculates the death of stars|Sirius A and B Hubble photo.jpg
-1930|Cyclotron|Cyclotron ARRONAX.jpg
+1930|Cyclotron|4-inch-cyclotron.jpg
 1931|Gödel finds the limits of proof|Young Kurt Gödel as a student in 1925.jpg
-1932|Chadwick discovers the neutron|Cavendish Laboratory door.jpg
+1932|Chadwick discovers the neutron|James Chadwick.tif
 1933|Radio waves from the Milky Way|JanskyatAntenna hi.tif
 1933|Synthetic vitamin C|Thadeus Reichstein ETH-Bib Portr 10137.jpg
+1933|Superconductors drive out magnetism|Magnet levitating on top of superconductor cooled by liquid nitrogen.jpg
 1935|The goslings that follow Konrad Lorenz|Konrad Lorenz.JPG
 1935|Yukawa predicts the meson|Yukawa.jpg
 1936|Inge Lehmann finds the Earth’s inner core|Inge Lehman.jpg
@@ -427,11 +447,12 @@
 1939|Pauling explains how atoms hold together|Pauling.jpg
 1940|Bats see with sound|Greater horseshoe bat (Rhinolophus ferrumequinum) Hrdovicka.jpg
 1941|Milankovitch explains the ice ages|MilankovitchCyclesOrbitandCores.png
+1942|Nuclear reactor|Stagg Field reactor.jpg
 1944|Genes are made of DNA|Oswald T. Avery portrait 1937.jpg
 1945|The dance of the bees|Bee waggle dance.png
 1945|Dorothy Hodgkin sees the shape of penicillin|Professor Dorothy Hodgkin.jpg
 1946|The oldest animals, in the Ediacara Hills|DickinsoniaCostata.jpg
-1948|A tree known only from fossils is alive|Metasequoia Glyptostroboides2.jpg
+1948|A tree known only from fossils is alive|Metasequoia glyptostroboides (dawn redwood), tree (SaatPilot).jpg
 1948|Shannon measures information|ClaudeShannon MFO3807.jpg
 1949|Radiocarbon tells the age|Willard Libby in Lab.jpg
 1950|Genes that jump in maize|Barbara McClintock (1902-1992) shown in her laboratory in 1947.jpg
@@ -467,6 +488,7 @@
 1978|First baby born by IVF|Ivf.png
 1980|Smallpox is gone|Directors of Global Smallpox Eradication Program.jpg
 1980|An asteroid killed the dinosaurs|LWA with Walt.JPG
+1981|Scanning tunnelling microscope|Atomic resolution Au100.JPG
 1982|Bacteria cause stomach ulcers|Immunohistochemical detection of Helicobacter pylori histopathology.jpg
 1982|Particles that stay linked over a distance|Alain Aspect (26341660894) (cropped).jpg
 1982|A crystal that should not exist|Ho-Mg-ZnQuasicrystal.jpg
@@ -476,20 +498,20 @@
 1985|The ozone hole|NASA and NOAA Announce Ozone Hole is a Double Record Breaker.png
 1990|Hubble Space Telescope|Hubble 2009 close-up.jpg
 1992|The saola, a new large mammal|Pseudoryx nghetinhensis.PNG
-1994|The Wollemi pine|WollemiaNobilisPineKiefer.jpg
+1994|The Wollemi pine|Wollemi Pine - potted.jpg
 1994|Fermat’s last theorem is proved|Diophantus-II-8-Fermat.jpg
 1995|Atoms march in step|Bose Einstein condensate.png
 1995|First planet found around a Sun-like star|Artist impression of the exoplanet 51 Pegasi b.jpg
 1996|A dinosaur with feathers|Sinosauropteryx prima.JPG
 1996|Dolly the sheep cloned|Dolly face closeup.jpg
-1997|Trees that share through fungi|Betula papyrifera1.jpg
+1997|Trees that share through fungi|NAS-069 Betula papyrifera.png
 1998|Neutrinos have a mass|Kamiokande89.JPG
 1998|The universe grows faster and faster|SN1994D.jpg
 1999|420,000 years of air in the ice|GISP2D1837 crop.jpg
 2002|Perelman solves a riddle and refuses a million|Grigori Perelman, 1993 (re-scanned) (cropped).jpg
 2003|The human genome is read|Wellcome genome bookcase.png
 2003|The small people of Flores|Homo Florensiensis-MGL 95216-P5030051-white.jpg
-2004|The giant squid is photographed alive|Archie2.jpg
+2004|The giant squid is photographed alive|Ein Riesen-Tintenfisch.jpg
 2004|A fish that could do push-ups|Tiktaalik roseae life restor.jpg
 2004|Graphene|Graphen.jpg
 2005|Fountains on a moon of Saturn|Fountains of Enceladus PIA07758.jpg
@@ -499,16 +521,9 @@
 2010|A finger bone reveals an unknown people|Известная на весь Мир Денисова пещера. 01.jpg
 2012|The Higgs boson is found|CMS Higgs-event.jpg
 2012|CRISPR gene scissors|CAS 4qyz.png
-2014|The first woman with the Fields Medal|Remise de la médaille Fields à Maryam Mirzakhani.jpg
-2015|Space itself trembles|LIGO Hanford aerial 05.jpg
+2014|The first woman with the Fields Medal|FieldsMedalFront.jpg
+2015|Space itself trembles|Black holes ringing in space (iau1602a).jpg
 2019|The first picture of a black hole|Black hole - Messier 87 crop max res.jpg
 2020|mRNA vaccine|Katalin Karikó at the United States Embassy Sweden, 2023 Nobel Reception (cropped).jpg
 2020|A computer folds the proteins|Demis Hassabis, 2024 Nobel Prize Laureate in Chemistry 7 (cropped).jpg
 2022|The Webb telescope looks back 13 billion years|NASA’s Webb Reveals Cosmic Cliffs, Glittering Landscape of Star Birth.jpg
-1859|Maxwell finds a law in the crowd of molecules|YoungJamesClerkMaxwell.jpg
-1910|Millikan weighs the charge of the electron|Millikan's setup for the oil drop experiment.jpg
-1917|The Hooker Telescope sees its first star|100 inch Hooker Telescope 900 px.jpg
-1927|Electrons behave like waves|Davisson and Germer.jpg
-1942|Nuclear reactor|Stagg Field reactor.jpg
-1981|Scanning tunnelling microscope|Atomic resolution Au100.JPG
-1922|Stern and Gerlach split a beam of silver|Stern-Gerlach-Experiment.jpg

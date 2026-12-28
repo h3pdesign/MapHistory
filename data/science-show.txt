@@ -1,0 +1,351 @@
+# How the pictures of the museum of science are shown in its halls: NAME|kind|how. scripts/science_cut.py explains the kinds.
+# A picture without a line is a thing or a person, cut out of its ground.
+the-volume-of-a-cut-off-pyramid|s
+womens-medicine-on-a-papyrus-from-lahun|s
+the-edwin-smith-papyrus-on-wounds|c|flood
+the-ebers-papyrus-almost-900-remedies|c|only 2,2 97,2 97,93 2,93
+the-rhind-mathematical-papyrus|c|flood
+a-stone-garden-at-karnak|m|castles/tables/karnak.webp
+geometry-for-fire-altars|c|grab 8,44 11,36 28,36 20,30 24,23 43,18 46,28 57,29 62,48 40,50 42,60 47,68 53,83 26,84 11,64 key 215,225,240 45
+the-diolkos-a-track-for-ships|m|inventions/track-stone.svg
+columns-that-roll-to-the-building-site|s
+eupalinus-digs-a-tunnel-through-a-mountain|c|only 4,10 20,2 45,4 70,1 95,8 99,40 96,80 85,97 55,99 25,96 5,88 1,50
+pythagoras-finds-numbers-in-music|s
+sushruta-rebuilds-noses|c|flood
+anaxagoras-explains-eclipses|g
+a-length-that-no-fraction-can-express|s
+metons-calendar|s
+hippocratic-medicine|s
+eudoxus-models-the-sky-with-spheres|s
+aristotle-studies-the-animals-of-a-lagoon|c|only 8,4 48,6 54,2 90,4 98,93 55,95 3,94
+aristotle-proves-that-the-earth-is-round|s
+nearchus-meets-whales|s
+pytheas-links-the-tides-to-the-moon|s
+via-appia-and-aqua-appia|m|inventions/road-section.svg
+lighthouse-of-pharos|m|castles/tables/pharos.webp
+a-parade-of-animals-through-alexandria|s
+aristarchus-lets-the-earth-move-round-the-sun|s
+erasistratus-finds-the-valves-of-the-heart|f
+archimedes-closes-in-on-pi|c|flood
+archimedes-moves-a-ship-with-one-hand|s
+china-records-halleys-comet|s
+eratosthenes-measures-earth|s
+eratosthenes-maps-the-known-world|s
+archimedes-tests-the-golden-crown|s
+apollonius-studies-the-conic-sections|c|flood
+seleucus-supports-the-moving-earth|s
+aqua-marcia-is-built|c|grab 44,47 51,45 75,48 76,78 44,78
+the-yellow-emperors-book-of-medicine|f
+the-nine-chapters|s
+floors-warmed-from-below|m|inventions/hypocaust.svg
+crateuas-paints-plants-for-the-king|f
+tiros-shorthand|s
+lucretius-puts-the-atoms-into-verse|s
+varro-warns-of-creatures-too-small-to-see|s
+the-earliest-known-long-count-date|s
+a-black-spot-on-the-sun|c|round 57 50 42 49
+celsus-writes-a-handbook-of-medicine|s
+ball-bearings-on-the-ships-of-nemi|m|inventions/ball-bearing.svg
+columella-tests-how-to-farm|s
+seneca-on-earthquakes-and-comets|s
+mountains-brought-down-for-gold|m|inventions/mine-hushing.svg
+pliny-dedicates-his-natural-history|s
+the-tools-of-a-surgeon-in-pompeii|c|flood 22 key 235,235,235 30
+the-book-with-pages|s
+frontinus-takes-charge-of-romes-water|c|grab 0,58 20,51 42,49 42,69 0,69
+menelaus-calculates-on-the-sphere|s
+soranus-teaches-midwives|s
+sixteen-mills-on-one-slope|m|inventions/mill-stairs.svg
+aretaeus-describes-diabetes|s
+ptolemys-almagest|s
+ptolemy-gives-places-coordinates|s
+galen-treats-the-gladiators|s
+galen-silences-a-pig|s
+diophantus-writes-the-arithmetica|s
+zosimus-describes-the-art-of-distilling|s
+hypatia-teaches-in-alexandria|s
+a-herbal-for-anicia-juliana|s
+philoponus-lets-two-weights-fall|m|inventions/codex.svg
+varahamihira-compares-five-astronomies|c|only 3,15 60,14 60,88 3,90
+brahmaguptas-rules-for-zero|c|only 3,17 61,12 61,88 3,84
+paul-of-aegina-sums-up-surgery|s
+greek-fire-saves-the-capital|s
+the-oldest-map-of-the-whole-sky|s
+a-zero-in-a-khmer-inscription|s
+bede-knows-the-tides-of-each-harbour|s
+jabirs-art-of-the-laboratory|f
+al-khwarizmis-algebra|c|flood
+house-of-wisdom-in-baghdad|f
+al-jahiz-and-the-book-of-animals|f
+al-kindi-breaks-secret-writing-by-counting|s
+al-battani-observes-the-sky|s
+al-razi-tells-smallpox-from-measles|s
+al-sufis-book-of-the-stars|c|only 1,1 99,1 99,99 1,99
+ibn-sahl-finds-the-law-of-the-bent-ray|s
+al-zahrawis-handbook-of-surgery|s
+ibn-yunus-completes-his-astronomical-tables|s
+ibn-al-haythams-optics|s
+avicennas-canon-of-medicine|c|only 0,11 40,3 46,4 82,1 100,45 100,92 60,100 0,100
+a-triangle-of-numbers-in-china|s
+a-guest-star-shines-by-day|g
+constantine-the-african-translates-arab-medicine|s
+omar-khayyams-calendar|f
+trota-and-the-medicine-of-salerno|s
+al-khazinis-balance-of-wisdom|s
+bhaskara-iis-mathematics|c|flood
+al-idrisis-world-map|s
+hildegard-describes-the-powers-of-nature|s
+fibonaccis-liber-abaci|s
+ibn-al-nafis-finds-the-path-of-blood-through-the|s
+an-emperor-studies-birds|f
+a-judge-explains-how-the-dead-tell-the-truth|s
+qin-jiushao-and-the-riddle-of-the-remainders|s
+albertus-magnus-looks-for-himself|f
+a-letter-on-the-magnet-from-an-army-camp|s
+the-dresden-codex-calculates-venus|s
+zhu-shijie-solves-equations-with-four-unknowns|s
+al-farisi-explains-the-rainbow|c|only 0,1 52,3 100,1 100,99 1,99
+mondino-opens-the-human-body-for-his-students|s
+al-khalilis-tables-for-the-hours-of-prayer|c|only 0,68 28,53 28,37 36,24 52,21 52,15 58,10 60,6 62,6 64,10 72,16 73,23 100,11 100,92 0,92
+oresme-asks-whether-the-earth-turns|f
+madhava-adds-up-endless-series|c|flood
+al-kashi-calculates-pi-to-16-places|c|flood
+ulugh-begs-observatory|m|inventions/models/fakhri.webp
+leonardo-and-the-anatomist-of-pavia|s
+durer-draws-a-rhinoceros-he-never-saw|s
+paracelsus-lectures-in-basel|f
+pare-runs-out-of-boiling-oil|s
+fuchss-illustrated-herbal|s
+copernicus-places-the-sun-at-the-centre|s
+vesalius-fabrica|s
+the-botanic-garden-of-padua|s
+cardanos-ars-magna|s
+gessners-book-of-all-animals|f
+an-aztec-herbal|s
+the-bones-of-a-bird-and-of-a-man|s
+garcia-de-orta-describes-the-plants-of-india|c|away 70.5,52.3 80,50.5 84,55 80,70 70.5,70
+mercators-world-map|s
+francisco-hernandez-collects-the-plants-of-mexic|s
+tycho-brahe-observes-a-new-star|g
+tycho-brahe-builds-uraniborg|s
+taqi-al-dins-observatory-in-istanbul|f
+cesalpino-sorts-plants-by-their-fruits|f
+galileo-and-the-swinging-pendulum|s
+stevin-brings-in-the-decimals|s
+clusius-receives-two-potatoes|f
+compound-microscope|m|inventions/models/microscope.webp
+viete-calculates-with-letters|s
+cheng-dawei-teaches-the-abacus|m|inventions/models/abacus.webp
+tulips-bloom-in-leiden|s
+li-shizhens-great-book-of-remedies|s
+dutch-sailors-meet-the-dodo|m|biology/animals/dodo.webp
+aldrovandis-birds|f
+gilberts-de-magnete|s
+keplers-astronomia-nova|s
+galileos-starry-messenger|s
+napiers-logarithms|f
+keplers-harmonices-mundi|f
+harvey-describes-blood-circulation|s
+descartes-discourse-on-the-method|f
+galileos-two-new-sciences|s
+horrocks-sees-venus-cross-the-sun|f
+pascals-calculating-machine|m|inventions/models/pascaline.webp
+torricellis-mercury-barometer|f
+a-game-of-dice-gives-birth-to-probability|f
+guerickes-vacuum-demonstration-at-regensburg|s
+huygens-finds-titan-and-the-ring-of-saturn|s
+malpighi-sees-the-finest-blood-vessels|s
+boyles-the-sceptical-chymist|s
+boyles-law-of-air|s
+hookes-micrographia|s
+maggots-do-not-come-from-rotten-meat|f
+the-butterfly-inside-the-caterpillar|s
+brand-discovers-phosphorus|f
+stenos-principles-of-geology|s
+the-distance-to-the-sun-is-measured|s
+rmer-shows-light-has-finite-speed|f
+grew-looks-inside-plants|s
+leibniz-publishes-the-calculus|f
+halley-draws-a-map-of-the-winds|s
+newtons-principia|s
+camerarius-proves-that-plants-have-sexes|f
+newtons-opticks|s
+maria-sibylla-merian-prints-the-insects-of-surin|s
+rmers-three-nights-with-the-meridian-circle|s
+kaempfer-describes-the-ginkgo|s
+lady-montagu-sees-smallpox-beaten|f
+the-fixed-stars-move|g
+hales-measures-the-sap-of-plants|f
+bradley-proves-that-the-earth-moves|f
+linnaeus-sets-out-for-lapland|f
+jai-singhs-observatory-in-jaipur|c|only 0,14 8,10 14,12 34,40 34,20 36,14 40,22 58,32 69,32 84,40 100,50 100,60 92,73 66,70 57,78 57,100 26,100 25,92 0,92
+linnaeus-systema-naturae|s
+eulers-konigsberg-bridges|s
+maupertuis-measures-the-earth-in-lapland|f
+bernoulli-and-the-pressure-of-flowing-water|s
+the-animal-that-grows-back|c|round 49.5 48 48.5 52.6
+celsius-scale|f
+linds-scurvy-trial|s
+emilie-du-chatelet-finishes-newton|f
+buffons-natural-history|s
+franklins-lightning-rod|f
+every-plant-gets-two-names|s
+black-finds-a-gas-that-is-not-air|s
+linnaeus-orders-the-animals-and-names-homo-sapie|s
+halleys-comet-returns|f
+the-transit-of-venus-is-observed-on-tahiti|g|edge
+the-first-word-for-kangaroo|f
+the-apothecary-scheele-finds-oxygen|f
+priestley-isolates-oxygen|f
+plants-give-off-oxygen-only-in-light|s
+artificial-insemination|s
+william-herschel-identifies-uranus|s
+messier-lists-what-is-not-a-comet|s
+the-star-that-winks|f
+huttons-deep-time|s
+caroline-herschel-finds-a-comet|f
+galvanis-frog-legs|s
+saussure-climbs-mont-blanc|s
+lavoisiers-new-chemistry|f
+herschels-telescope-of-forty-feet|s
+bats-find-their-way-with-their-ears|s
+jenner-tests-a-smallpox-vaccine|f
+cavendish-weighs-the-earth|s
+young-shows-that-light-is-a-wave|f
+gausss-disquisitiones-arithmeticae|s
+daltons-atomic-theory|s
+davy-splits-potash-with-electricity|f
+lamarck-lets-species-change|f
+avogadros-hypothesis|s
+mary-anning-uncovers-a-sea-dragon|f
+letters-for-the-elements|s
+fraunhofer-finds-dark-lines-in-sunlight|s
+the-map-that-changed-geology|s
+sophie-germain-wins-a-prize-for-vibrating-plates|s
+stethoscope|s
+humboldt-draws-lines-of-equal-warmth|s
+rsted-links-electricity-and-magnetism|s
+babbages-difference-engine|m|inventions/models/difference.webp
+the-first-dinosaur-gets-a-name|s
+carnot-asks-what-steam-can-do-at-best|f
+david-douglas-sends-seeds-from-oregon|s
+lobachevsky-presents-a-new-geometry|f
+baer-finds-the-egg-of-mammals|s
+audubons-birds-of-america|s
+wohler-makes-urea|s
+lyell-gives-the-earth-more-time|s
+brown-names-the-nucleus-of-the-cell|f
+faraday-discovers-electromagnetic-induction|f
+lenz-finds-which-way-the-current-turns|s
+darwin-on-the-galapagos-islands|s
+agassiz-speaks-of-an-ice-age|f
+bessel-measures-the-distance-of-a-star|s
+owen-deduces-the-moa-from-one-bone|s
+animals-are-made-of-cells-too|s
+anna-atkins-prints-algae-with-sunlight|s
+lord-rosse-sees-a-spiral-of-stars|s
+ether-anaesthesia|m|inventions/mask-anaesthesia.svg
+heat-and-work-are-the-same-thing|s
+semmelweiss-handwashing|s
+robert-fortune-smuggles-the-tea-plant|s
+snow-maps-the-broad-street-cholera-outbreak|s
+eunice-foote-warms-carbon-dioxide-in-the-sun|s
+neanderthal-fossil-found|s
+wallaces-letter-from-ternate|s
+virchows-cellular-pathology|s
+florence-nightingale-draws-the-causes-of-death|s
+welwitsch-kneels-before-a-desert-plant|s
+on-the-origin-of-species|s
+maxwell-finds-a-law-in-the-crowd-of-molecules|c|away 0,86 17,86 17,100 0,100
+butterflies-in-disguise|s
+lister-begins-antiseptic-surgery|s
+helium-is-found-on-the-sun|s
+hms-challenger-explores-the-deep-sea|s
+molecules-have-a-shape-in-space|c|away 0,79 100,79 100,100 0,100
+70-000-rubber-seeds-leave-brazil|s
+schiaparelli-maps-mars|s
+a-herd-of-dinosaurs-in-a-coal-mine|m|biology/animals/iguanodon.webp
+hertz-produces-radio-waves|s
+the-experiment-that-found-nothing|c|only 23,50 20,38 35,33 62,32 90,36 92,44 92,69 55,78 24,81
+cajal-draws-the-cells-of-the-brain|s
+punched-card-tabulator|m|inventions/models/tabulator.webp
+tesla-coil|m|inventions/models/teslacoil.webp
+rontgen-discovers-x-rays|s
+becquerel-detects-radioactivity|s
+hens-with-a-disease-from-white-rice|s
+mosquitoes-carry-malaria|s
+thomson-discovers-the-electron|c|also 20,100 22,88 28,72 38,62 50,66 70,54 82,62 96,75 100,85 100,100
+yellow-fever-comes-from-a-mosquito|s
+plancks-quantum-hypothesis|c|also 28,100 33,97 45,68 58,66 72,52 80,56 92,66 100,74 100,100
+nettie-stevens-finds-what-makes-a-male|s
+alzheimer-describes-a-strange-disease|c|away 0,0 20,0 24,45 20,66 0,66
+perrin-counts-the-atoms|c|also 0,100 2,72 10,60 28,50 40,60 70,60 90,62 100,66 100,100
+the-border-below-the-earths-crust|m|inventions/seismograph.svg
+habers-ammonia-synthesis|c|also 18,100 28,85 38,62 50,60 74,48 82,56 95,64 100,70 100,100
+salvarsan|c|also 6,97 12,74 38,60 48,50 60,48 76,36 84,46 95,55 100,60 100,97
+millikan-weighs-the-charge-of-the-electron|m|inventions/drop-counter.svg
+electricity-without-resistance|c|also 2,88 6,60 14,54 34,44 50,50 64,58 82,65 92,75 100,87 100,88
+rays-from-space-found-in-a-balloon|s
+x-rays-show-the-inside-of-crystals|s
+bohrs-model-of-the-atom|c|also 0,100 0,78 20,68 28,62 55,74 84,64 100,76 100,100
+einsteins-general-theory-of-relativity|c|only 28,5 77,29 88,93 28,92
+emmy-noether-links-symmetry-and-the-laws-of-natu|c|also 0,100 0,44 4,41 14,38 30,42 42,42 42,60 52,68 58,78 80,80 92,90 90,98 62,100
+enigma-cipher-machine|m|inventions/models/enigma.webp
+an-eclipse-proves-einstein-right|g
+insulin|c|also 0,100 0,72 20,60 32,56 50,62 66,58 80,64 95,72 100,80 100,100
+hubble-finds-galaxies-beyond-our-own|g
+diracs-equation-predicts-antimatter|c|also 0,100 0,55 18,50 30,60 55,72 70,68 86,78 88,100
+clyde-tombaugh-finds-pluto|s
+a-student-at-sea-calculates-the-death-of-stars|g
+enigma-broken-in-poland|m|inventions/models/enigma.webp
+superconductors-drive-out-magnetism|c|round 55 68 27.5 18
+turings-paper-on-computable-numbers|c|also 0,100 0,70 25,63 36,62 55,72 66,55 80,60 100,66 100,100
+krebs-finds-the-wheel-that-drives-the-cell|c|also 0,100 8,78 28,68 50,74 80,64 96,58 100,62 100,100
+milankovitch-explains-the-ice-ages|s
+zuse-z3|m|inventions/models/z3.webp
+nuclear-reactor|s
+colossus|m|inventions/models/colossus.webp
+the-dance-of-the-bees|m|inventions/beehive.svg
+eniac|m|inventions/models/eniac.webp
+transistor|m|inventions/models/transistor.webp
+shannon-measures-information|c|also 10,100 4,88 12,76 24,66 30,50 40,52 46,62 66,62 72,42 84,40 100,44 100,100
+the-manchester-baby-runs-a-program-from-memory|m|inventions/models/baby.webp
+the-ghost-particle-is-caught|c|away 0,0 100,0 100,46 0,46
+madame-wu-shows-that-nature-knows-left-from-righ|c|also 16,100 4,78 12,68 24,62 20,45 16,28 28,14 50,10 72,14 84,28 82,45 76,62 94,68 100,80 100,100
+a-pine-older-than-the-pyramids|c|grab 0,42 18,24 30,20 52,2 78,4 98,22 98,45 80,50 80,60 75,78 62,82 40,84 28,75 5,70 key 25,50,140 62
+marie-tharp-maps-the-floor-of-the-sea|s
+keeling-measures-the-air-on-mauna-loa|s
+integrated-circuit|m|inventions/chip.svg
+a-chimpanzee-makes-a-tool|c|grab 42,30 42,18 50,13 60,15 60,28 70,40 74,55 72,75 62,80 45,88 36,70 34,50
+silent-spring|c|also 10,100 18,78 38,70 46,60 72,58 88,62 100,64 100,100 away 0,36 20,40 29,56 34,68 14,80 0,80
+stripes-on-the-sea-floor-prove-that-continents-d|s
+a-small-error-and-the-weather-of-chaos|g|only 5,5 95,5 95,95 5,95
+quarks-the-smallest-parts|c|round 50 50 49.7 49.7
+a-heart-beats-in-another-body|c|also 8,100 12,68 40,62 50,72 80,50 100,60 100,100
+the-apollo-guidance-computer-lands-on-the-moon|m|inventions/models/agc.webp
+vera-rubin-and-the-invisible-matter|g
+microprocessor|m|inventions/models/i4004.webp
+a-herb-against-malaria|s
+lucy-3-2-million-years-old|g
+mandelbrot-measures-the-rough-world|s
+four-colours-are-enough-for-every-map|s
+life-without-sunlight-at-the-hot-vents|s
+first-baby-born-by-ivf|s
+scanning-tunnelling-microscope|s
+bacteria-cause-stomach-ulcers|s
+the-virus-behind-aids|s
+fermats-last-theorem-is-proved|s
+trees-that-share-through-fungi|s
+the-universe-grows-faster-and-faster|g
+420-000-years-of-air-in-the-ice|c|only 0.3,2 99.5,2 99,96 0.3,96
+the-human-genome-is-read|c|only 50,0 87,0 87,100 50,100
+the-giant-squid-is-photographed-alive|s
+graphene|s
+fountains-on-a-moon-of-saturn|g
+large-hadron-collider-starts|c|only 0,48 55,41 59,50 68,44 70,58 60,62 56,72 20,92 14,100 0,100
+a-finger-bone-reveals-an-unknown-people|c|only 14,60 28,36 42,20 50,14 72,12 92,20 98,34 90,48 82,62 70,66 56,62 52,58 36,66 20,66
+the-higgs-boson-is-found|g
+the-first-woman-with-the-fields-medal|c|round 51.2 50 45.8 47.6
+space-itself-trembles|s
+the-first-picture-of-a-black-hole|g
+the-webb-telescope-looks-back-13-billion-years|s
