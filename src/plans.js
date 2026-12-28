@@ -209,7 +209,7 @@ export const cities=[
   {id:'potsdam',region:'north',name:['Potsdam','Potsdam'],view:[13.0535,52.4005,5000],also:[['Old town and canal','Altstadt und Stadtkanal',13.0585,52.3980,13000],['Sanssouci Park','Park Sanssouci',13.0285,52.4015,9500],['New Garden','Neuer Garten',13.0700,52.4155,10000],['Babelsberg','Babelsberg',13.0905,52.4035,10000]],box:[12.99,52.375,13.11,52.43],span:[900,2026],usual:1790},
   {id:'hamburg',region:'north',name:['Hamburg','Hamburg'],view:[9.991,53.55,2600],box:[9.91,53.515,10.07,53.6],span:[820,2026],usual:1750},
   {id:'vienna',region:'north',name:['Vienna','Wien'],old:[[881,'Vindobona','Vindobona']],view:[16.3725,48.2085,2300],box:[16.292,48.164,16.453,48.253],span:[97,2026],usual:1750,relief:[1700,1938]},
-  {id:'prague',region:'north',name:['Prague','Prag'],view:[14.415,50.085,2300],box:[14.338,50.045,14.492,50.125],span:[885,2026],usual:1650},
+  {id:'prague',region:'north',name:['Prague','Prag'],view:[14.415,50.085,2300],box:[14.338,50.045,14.492,50.125],span:[885,2026],usual:1650,relief:[1760,2026]},
   {id:'copenhagen',region:'nordic',name:['Copenhagen','Kopenhagen'],old:[[1254,'Havn','Havn']],view:[12.578,55.68,2300],box:[12.498,55.64,12.658,55.72],span:[1050,2026],usual:1750},
   {id:'amsterdam',region:'west',name:['Amsterdam','Amsterdam'],view:[4.895,52.371,2300],box:[4.821,52.335,4.969,52.407],span:[1270,2026],usual:1680},
   {id:'madrid',region:'west',name:['Madrid','Madrid'],old:[[1085,'Mayrit','Mayrit']],view:[-3.7,40.417,2300],box:[-3.759,40.372,-3.641,40.462],span:[865,2026],usual:1700},

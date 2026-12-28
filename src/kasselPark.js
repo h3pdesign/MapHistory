@@ -2,7 +2,7 @@ import {fetch} from './files.js'
 
 // The Hercules, Wilhelmshöhe Palace and the buildings of their park, for Kassel in 3D. They are the drawings of the castle museum
 // (src/castles/bergpark.js, herkules.js, wilhelmshoehe.js), taken over by scripts/kassel-park.mjs, which describes the file. Schönbrunn comes
-// into Vienna in 3D in the same way.
+// into Vienna in 3D and Prague Castle into Prague in 3D in the same way.
 let park
 /** Reads the file once. Resolves without the park if it is missing, as the town stands without it. */
 export const readPark=(city='kassel')=>fetch(`./plans/${city}-park.dem`).then(r=>{if(!r.ok)throw Error(city+'-park.dem');return r.arrayBuffer()}).then(unpackPark).catch(e=>console.error(e))

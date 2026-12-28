@@ -260,6 +260,19 @@ Frankfurt opens with the link `#frankfurt-3d` and shows the years 1750 to 1943, 
 
 `scripts/city3d.py frankfurt` makes the ground and the far river, `scripts/frankfurtmap.py SOURCES` the blocks, `scripts/cityhouses.py SOURCES frankfurt` the houses and trees.
 
+### Prague in 3D
+
+Prague opens with the link `#prague-3d` and shows the years 1760 to 2026, first today, from the castle and Petřín hill over Charles Bridge to Vyšehrad, Karlín, Žižkov and Vinohrady.
+
+- **Survey of Czechia** ([ČÚZK](https://geoportal.cuzk.gov.cz/), CC BY 4.0, read on 2026-12-28): `scripts/prague_survey.py` takes the outlines and years of all buildings from the register RÚIAN, the heights from the surface model DMP minus the ground DMR 5G, and the colours of the roofs from the aerial picture. The house of a plot gets its real eaves, rise and direction of the roof.
+- **Years:** 9,300 pieces of houses have a year in the register, which only knows those since 1920. The 14,000 older ones have an estimated year within the time in which their quarter grew (lines `C ... part:` of `data/plans/prague-town.txt`). On 4,500 of them a lower house stood before; it is invented.
+- **The Jewish Town** until 1896 is invented on lanes drawn at random; only synagogues, town hall and cemetery have their place.
+- **Great buildings** (`src/pragueModels.js`): about 30 are drawn whole, among them Charles Bridge with its towers and statues, Old Town Hall, Týn Church, both churches of Saint Nicholas, Powder Tower, Municipal House, National Theatre, National Museum, main station, Rudolfinum, Dancing House, television tower and Vyšehrad. About 20 more churches and palaces are made of the surveyed houses and get their towers and domes from the model `towers`. Plans and heights up to 64 metres come from the survey; the heights of Old Town Hall, Powder Tower, Petřín Tower and Saint Nicholas have a [source](https://prague.eu/en/2024/04/08/the-towers-of-prague). The tips of Týn Church, National Museum, New Town Hall, the churches in Karlín and Žižkov and the television tower are usual figures without a source here.
+- **Castle and Saint Vitus** are the model of the museum of castles: `node scripts/kassel-park.mjs prague` writes it to `public/plans/prague-park.dem`; run it again when `praguecastle.js` or `vitus.js` changes. Nave and western towers appear in 1905, an estimate within the building of 1873 to 1929.
+- **Weak points:** the city ends at its frame, with fields beyond even today; streets, river and trees are those of today in every year; no weirs, no trams; the first bridges of the 19th century look like those of today.
+
+`src/prague3d.js` describes the city. `scripts/city3d.py prague` makes the ground and the far river, `scripts/cityhouses.py SOURCES prague` the houses and trees.
+
 ### Lisbon in 3D
 
 Lisbon opens with the link `#lisbon-3d` and shows the years 1520 to 1910, first 1900, from the castle to the Tower of Belém. On 1 November 1755 an earthquake, waves and fire destroyed the lower city; the view stands on both sides of that day, and in 1757 the ground between the hills is empty.
