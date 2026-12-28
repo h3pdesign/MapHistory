@@ -131,6 +131,18 @@ The studio pictures come from Wikimedia Commons and are changed. All are in the 
 - The order of work is a reconstruction. Pigments not proven for a painting are those usual at the time. The last chapter says so.
 - Some well-known details, such as quotations, come from general knowledge without a page that was read for them.
 
+## Into the depth
+
+Under "Into the depth" six paintings can be entered. Each is a lesson in short steps about one means by which a flat picture looks deep: perspective (Leonardo), a second spot (Holbein), size and height in the picture (Bruegel), one candle (La Tour), light and shade (Vermeer), haze (Friedrich). The idea comes from [How paintings look deep](https://iamtechartist.com/how-paintings-look-deep/), which h3p named; texts, scenes and code are our own. `src/depths/index.js` lists the works, a file each holds the steps, `src/depth.js` shows the page and `src/depthStage.js` the scene.
+
+- The painter's eye stands at the origin and one unit is the width of the picture. For each point a layer stores its nearness, 1 on the canvas and 0 infinitely far away. On any flat surface nearness changes evenly across the picture, so floors, walls and tables are given by three points. From the eye the scene always looks like the painting, however deep it is.
+- `scripts/depth/*.py` makes the layers from outlines drawn by hand, `relief.py` holds the shared parts. It needs Python with numpy, opencv, scipy and Pillow. The scripts for the Milkmaid and the Wanderer also need a cut-out of the figure (see the statues above). They write `public/art/depth/ID`.
+- **The depth is our reconstruction.** Only the room of the Last Supper follows from its lines. In landscapes the distances are compressed. Backs and everything hidden are filled in with the surrounding colours. The page says so.
+- A new light multiplies the painted colours by the ratio of new to old light and, the further it moves, turns to colours without the painted shade.
+- A new lesson: write the script, add a file in `src/depths` with `scene` and `steps`, add the work to the index. `node --test src/depths.test.js` finds missing pictures and texts. Look at each step, also at the ends of the sliders and the limits of the view.
+
+Sources: Last Supper: [webexhibits.org](https://www.webexhibits.org/arrowintheeye/window4.html) (vanishing point, nail hole, height of the eye). Milkmaid: press release of the Rijksmuseum of 8 September 2022, [essentialvermeer.com](https://www.essentialvermeer.com). Hunters: [Kunsthistorisches Museum](https://www.khm.at/en/object/327). Ambassadors: [National Gallery](https://www.nationalgallery.org.uk/paintings/hans-holbein-the-younger-the-ambassadors).
+
 ## Sources
 
 - Which works and people appear was chosen for this atlas, and every text was written for it. On 25 December 2026 the dates, places, museums and statements were compared with the sources below, not with Wikipedia:
