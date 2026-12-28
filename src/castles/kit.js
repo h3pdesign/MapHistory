@@ -254,9 +254,9 @@ export function castleKit(seed=7,{forest=false}={}){
   /**
    * A body over a ring. out: metres by which its foot stands out, a sloping foot up to the height `foot`. openings: [[bearing or
    * [x, z], height, kind, wide, high, deep, back]], bearing in degrees from its middle or a place close by; yard: those of the first
-   * hole. top and floor: ink and kind of its lid.
+   * hole. top and floor: ink and kind of its lid. over and under: whether it is closed there.
    */
-  function solid(ring,y0,y1,{out=0,holes=[],openings=[],top,under=true,inside=false,centre,yard=[]}={}){
+  function solid(ring,y0,y1,{out=0,holes=[],openings=[],top,under=true,over=true,inside=false,centre,yard=[]}={}){
     if(area(ring)<0)ring=[...ring].reverse()
     holes=holes.map(h=>area(h)>0?[...h].reverse():h)
     const base=out?grow(ring,out):ring,mid=centre||middle(ring)
@@ -307,7 +307,7 @@ export function castleKit(seed=7,{forest=false}={}){
     }
     wall(ring,base,openings)
     holes.forEach((h,i)=>wall(h,h,i?[]:yard))
-    if(top)holding({ink:top[0],kind:top[1]??PAVING},()=>lid(ring,y1,holes));else lid(ring,y1,holes)
+    if(over)holding(top?{ink:top[0],kind:top[1]??PAVING}:{},()=>lid(ring,y1,holes))
     if(under)lid(base,y0,holes,true)
   }
   function flip(from){

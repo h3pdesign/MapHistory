@@ -217,7 +217,8 @@ export function createCastles(leave){
     const [y,name,text]=stageNow()
     return make('div','castleNow',make('small','',String(y)),make('strong','',of(name)),make('p','',of(text)))
   }
-  const toMap=()=>openLink(`#history?area=${planned[entry.list]?.map||'ã'}&castle=${entry.id}`)
+  // A church may have a line among the castles, then the map of castles shows it.
+  const toMap=()=>openLink(`#history?area=${!onMap.from&&planned[entry.list]?.map||'ã'}&castle=${entry.id}`)
   /** The small map of the country around. It stays while the rest of the page is written again. */
   let where
   function whereabouts(){

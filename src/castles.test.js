@@ -71,7 +71,7 @@ test('a roof in the plane of a wall top lies before it, whichever is drawn first
 
 test('the ground plan that a castle leads to is its own, or that of its town',()=>{
   const rows=JSON.parse(readFileSync(file('castles/map.json'),'utf8'))
-  for(const c of castles3d.filter(c=>!(c.list in planned))){
+  for(const c of castles3d.filter(c=>rows.some(r=>r.at(-1)===c.plan)||!(c.list in planned))){
     const [,,lon,lat,en,de,,,,plan]=rows.find(r=>r.at(-1)===c.plan),found=planOf({points:[lon,lat],plan},[en,de])
     assert.equal(!!found,!!plan,c.id)
     if(found)assert.ok(Math.hypot(found.view[0]-lon,found.view[1]-lat)<.02,c.id)
