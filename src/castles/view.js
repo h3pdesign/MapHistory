@@ -173,11 +173,11 @@ air=mix(1.,air,.6);ink*=.78+.44*fine;
 if(wet>0.){float glance=pow(1.-max(normalize(cameraPosition-vAt).y,0.),4.);ink=mix(ink,uWater*(.8+.4*mid),wet);ink=glaze(ink,vec3(.55,.66,.74),glance*.8*wet);}
 bend+=(1.-wet*.8)*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
 `
-/** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town. */
-export function gridLines(reach,wide=1e4){
+/** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town, or up to `till`; step: the closest one. */
+export function gridLines(reach,wide=1e4,{step=2.3,till=1400}={}){
   const near=reach*1.02,out=[]
-  let x=0,step=2.3
-  while(x<12700){out.push(x);if(x>near)step*=1.17;if(x<1400)step=Math.min(step,wide);x+=step}
+  let x=0
+  while(x<12700){out.push(x);if(x>near)step*=1.17;if(x<till)step=Math.min(step,wide);x+=step}
   out.push(12760)
   return [...out.slice(1).reverse().map(v=>-v),...out]
 }
@@ -311,7 +311,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     return mesh
   })
   // The land: a grid, close under the castle and wide far off, with sides and a bottom.
-  const lines=alps?nearLines(reach,others.map(o=>o.x)):gridLines(reach,castle.wide),deep=alps?nearLines(reach,others.map(o=>o.z)):lines,n=lines.length,rows=deep.length
+  const lines=alps?nearLines(reach,others.map(o=>o.x)):gridLines(reach,castle.wide,castle.grid),deep=alps?nearLines(reach,others.map(o=>o.z)):lines,n=lines.length,rows=deep.length
   const field_=new T.Group(),soils=[...castle.lands||[],1e4].map((last,k,all)=>{
     const soil=own(new T.BufferGeometry())
     const total=n*rows,at=new Float32Array((total+2*n+2*rows+4)*3),normal=new Float32Array(at.length),h=new Float32Array(total),index=[]
@@ -421,6 +421,8 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
       for(const t of s.tally||[])t.visible=on
     }
     for(const m of soils){m.visible=m.userData.from<=year&&year<=m.userData.last;for(const t of m.userData.tally)t.visible=m.visible}
+    // The plan of today is not painted on the land of the years up to `castle.bare`.
+    uniforms.uAround.value=around&&!(year<=castle.bare)?SIDE:0
     for(const m of distant.children)m.visible=m.userData.from<=year
     woods?.year(year);region?.setYear(year)
   }
