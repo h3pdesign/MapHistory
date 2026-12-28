@@ -29,7 +29,7 @@ export const weimar3d={
   walls:{default:[7,null,'stone',0]},roofed:[],moved:['|1435','|1453','Town ditch|1435','Kasseturm|1450','Library tower|1453','Erfurter Tor|1435','Frauentor|1372','Jakobstor|1333','Kegeltor|1435','Marienturm|1453','Goethe and Schiller Monument|1857','March Dead Monument|1922','Star Bridge|1654','Kegel Bridge|1435','Railway viaduct over the Ilm|1876','Borkenhäuschen|1778','Artificial ruin|1784','Snake stone|1787'],
   common:{a:['none',1],k:['none',0],n:['none',0],o:['none',0],x:['none',0],b:['none',0],s:['none',0],t:['none',0]},
   sights:[
-    [['Whole town','Ganze Stadt'],11.3295,50.9795,2300,20,,.95],
+    [['Whole town','Ganze Stadt'],11.3300,50.9795,1350,20,,1.0],
     [['Market','Markt'],11.32975,50.97920,260,255,,1.12],
     [['Palace, tower and library','Schloss, Turm und Bibliothek'],11.33200,50.97970,430,10,1804,1.08],
     [['Goethe’s House','Goethes Wohnhaus'],11.32866,50.97775,190,155,1804,1.18],

@@ -246,7 +246,7 @@ export function createStart(go){
       ${stage('figures')}
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"${shows(`./start/orders/${id}.svg`,{about:'order/'+id})}><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
     const cities3d=`<section class="wide" data-stage="cities"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
-        <p>${t('Fly over six great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über sechs große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
+        <p>${t('Fly over great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       ${stage()}
       <ul class="shelf rows1 few">${cards(startCities.map(([to,image,years,name,text])=>[to,t(...name),spanText(years),`./start/${image}.webp`,shows(`./start/${image}-large.avif`,{text:t(...text)})]))}</ul></section>`
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
