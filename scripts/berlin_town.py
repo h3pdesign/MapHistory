@@ -208,7 +208,9 @@ def main(extracts, tiles):
     lids(dry.difference(OWN), 60, .3)
     lids(dry.difference(NEAR), 60, .3)
     clean = lambda k: unary_union(areas(ndimage.binary_opening(ndimage.binary_closing(kind == k, np.ones((5, 5))), np.ones((5, 5)))))
-    parks, pools = clean(3).intersection(dry.buffer(-3)), clean(4).intersection(dry.buffer(-6))
+    # Königsplatz and the beds before the west front are drawn by hand in reichstagGarden.js.
+    garden = unary_union([Point(-272, -7).buffer(96), box(-168, -72, -62, 68)])
+    parks, pools = clean(3).intersection(dry.buffer(-3)).difference(garden), clean(4).intersection(dry.buffer(-6)).difference(garden)
     lids(parks.difference(pools).difference(OWN), 90, 1.4)
     lids(pools, 60, .8)
     GREEN = {'park', 'grass', 'garden', 'forest', 'recreation_ground', 'village_green', 'meadow', 'pitch'}
