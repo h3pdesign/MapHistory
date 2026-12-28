@@ -122,4 +122,6 @@ The office of the state stands in `sources` by itself: Bavaria CC BY 4.0, Meckle
 
 ## A town below a castle
 
+The simplest town comes with the survey itself: `survey:250` measures every house around. `loose:true` in `look` keeps the houses out of the small picture on the map (set `loose:false` in the `parts` of the castle), `inks` gives each house a wall colour of its own, and `vivid` makes the measured roofs redder. `fuessen.js` is the example; it also shows painted façades: `painter` lays ogee frames, blind oriels, corner stones, clocks and sundials flat on the measured walls.
+
 Heidelberg shows its old town. `scripts/heidelberg_town.py EXTRACTS TILES` writes `src/castles/towns/heidelberg.js`: a ground grid of 20 m and the roofs of the state's 3D survey (LoD2), the houses before the fire of 1693, which are invented along the old lanes, plain houses beyond the old town, the river, and the walls from the plan `data/plans/heidelbergcity.txt`. `src/castles/heidelbergTown.js` wraps the castle in `aboveTown({...})` and draws them by year, with bridges, gates and churches by hand. All bodies are `loose`. The town and the castle together must stay below the limit of 420,000 triangles in `src/castles.test.js`.
