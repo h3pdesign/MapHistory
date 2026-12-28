@@ -517,7 +517,8 @@ const rows=[
   ['rhodes','castlesCrusaders','Palace of the Grand Master, Rhodes','Großmeisterpalast, Rhodos',1309,1500,28.224,36.4455,109,28.2154,36.4386,28.2326,36.4524],
   ['masyaf','castlesCrusaders','Masyaf Castle','Burg Masyaf',1140,1200,36.3432,35.0661,115,36.3336,35.0596,36.3504,35.0734],
   ['aleppo','castlesCrusaders','Citadel of Aleppo','Zitadelle von Aleppo',1200,1260,37.1625,36.1992,250,37.1539,36.1923,37.1711,36.2061],
-  ['subayba','castlesCrusaders','Subayba (Nimrod)','Subaiba (Nimrod)',1228,1260,35.7147,33.2528,250,35.7064,33.2459,35.723,33.2597]
+  ['subayba','castlesCrusaders','Subayba (Nimrod)','Subaiba (Nimrod)',1228,1260,35.7147,33.2528,250,35.7064,33.2459,35.723,33.2597],
+  ['fuessen','castlesGermany','High Castle, Füssen','Hohes Schloss Füssen',1291,1900,10.698,47.5671,150,10.6888,47.5603,10.7082,47.5735]
 ]
 // Castles on the plan of a town: they appear there from close up, in place of the simpler shapes of that plan with these names.
 const inTown={

@@ -9,7 +9,7 @@ import {CLOSE,NEAR as FINEST} from './survey.js'
 /** Castles with the real Alps around them, public/castles/alps/<id>.dem and .webp. from: where the mountains take over from the castle's own land, in
     metres; own: the castle draws its woods and its valley itself. */
 export const alpine={
-  neuschwanstein:{},hohenschwangau:{},linderhof:{},herrenchiemsee:{},
+  neuschwanstein:{},hohenschwangau:{},fuessen:{},linderhof:{},herrenchiemsee:{},
   vaduz:{own:true},werdenberg:{own:true},gutenberg:{own:true},
   chillon:{},hochosterwitz:{},hohensalzburg:{},predjama:{},bellinzona:{},tyrol:{},fenis:{},sirmione:{},
   himmelbjerget:{}
