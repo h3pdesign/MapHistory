@@ -1,7 +1,7 @@
 import {fetch} from './files.js'
 import {random} from './cityModel.js'
 
-// Cities whose houses stand along known streets, seen from high above with the country around them: Paris and Dresden.
+// Cities whose houses stand along known streets, seen from high above with the country around them: Paris, Dresden and Lisbon.
 // scripts/cityhouses.py describes the files.
 
 /** The houses, trees, extra buildings and roofs of a city, and its river beyond the fine ground. */
