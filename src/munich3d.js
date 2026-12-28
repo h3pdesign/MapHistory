@@ -38,6 +38,7 @@ export const munich3d={
   walls:{default:[7.5,null,'brickwork',44]},
   roofed:['house','hall','bricks','technology'],
   common:{f:['earthwork',5],a:['none',0],k:['none',0],n:['none',0],x:['house',16],b:['house',17,null,tile],s:['house',18],t:['parish',24,null,{ridge:20,round:true,tint:'plaster',...tile}]},
+  table:[11.5760,48.1390,480,335],
   sights:[
     [['Whole city','Ganze Stadt'],11.5765,48.1405,2600,200,,.9],
     [['Marienplatz','Marienplatz'],11.5757,48.1373,330,335,,1.12],

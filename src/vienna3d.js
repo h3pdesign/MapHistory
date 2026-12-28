@@ -36,6 +36,7 @@ export const vienna3d={
   paved:[[1700,1938,'#b9ae98',inner],[1858,1938,'#b9ae98',belt]],
   walls:{default:[4.2,null,'brickwork',0]},roofed:['house','castle','library','barracks','newcastle'],
   common:{f:out,a:out,k:out,n:out,x:['house',18],b:['house',18],s:['house',18],t:['parish',22,null,{ridge:19,round:true,tint:'plaster',roof:tile}]},
+  table:[16.3668,48.2072,560,230],
   sights:[
     [['Whole city','Ganze Stadt'],16.3680,48.2075,3600,20,,.86],
     [['St Stephen’s','Stephansdom'],16.3730,48.2085,330,325,,1.12],

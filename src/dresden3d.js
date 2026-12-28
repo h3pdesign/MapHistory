@@ -46,6 +46,7 @@ export const dresden3d={
   ],walls:{default:[8,null,'sandstone',0]},
   roofed:['house','hall','residence','academy','japanese'],
   common:{f:['bulwark',6.5,null,{keep:true,turn:147.6,at:[13.73393,51.05305]}],a:['none',0],k:['none',0],n:['none',0],x:['house',14],b:['house',15],s:['house',17],t:['parish',24,null,{ridge:20}]},
+  table:[13.7390,51.0526,480,330],
   sights:[
     [['Whole city','Ganze Stadt'],13.7395,51.0535,3300,-12,,.86],
     [['Old town from the Elbe','Altstadt von der Elbe'],13.7392,51.0535,560,143,,1.44],

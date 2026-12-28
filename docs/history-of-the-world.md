@@ -58,7 +58,7 @@ Addresses that were added for stories work everywhere:
 World history, Discovering the World, the battles, the cities in 3D, the guided stories and the rulers, historians and orders each show one of their cards in a large picture (`src/startStage.js`). It changes by itself, with the arrows, a swipe, or the card under the mouse. A picture loads only when its turn comes.
 
 - **A new theme or journey** needs its picture: `node scripts/start-previews.mjs NAME`, with the name of the file in `src/maps` or the id of the journey. Without a name the script takes all that are missing. It needs Playwright and Python with Pillow. Take a picture again (delete it or name it) when a map has changed much.
-- **A new battle:** `node scripts/battle_stills.mjs ID` draws the small and the large picture. **A new city in 3D** also needs its view in `sights` in `scripts/start-previews.mjs`.
+- **A new battle:** `node scripts/battle_stills.mjs ID` draws the small and the large picture. **A new city in 3D** also needs its view in `sights` in `scripts/start-previews.mjs`, and its [tables for the museum](#museum-of-cities-in-3d).
 - The sentences come from the data of each section, collected by `scripts/start-texts.mjs` when the page is built. Nobody writes them for the start page.
 
 ## How sure is this?
@@ -157,6 +157,15 @@ Paris opens with the link `#paris-3d` and shows two ages: 1610 to 1789, first 17
 - **Invented:** the older houses that stand until a later one replaces them. A button in the view colours the houses by all this.
 - **Weak points:** houses that disappeared for streets and parks are missing, so Paris of 1889 is too empty on the later ring road and too tidy elsewhere. Trees and most streets are those of today. The buildings of the world's fairs are missing apart from the Trocadéro Palace, the Grand Palais and the Petit Palais. The western wings of the Louvre are plain.
 - **A second age for another city** needs `ages`, `span` and `periods` as in `src/parisAges.js`. A town file can count years and sizes in other steps, see `pack` in `src/cityTown.js`, and have another name, `town_`.
+
+### Museum of cities in 3D
+
+`#cities` shows the cities in 3D as models on tables, in halls (`src/cities/halls.js`), and opens a page for each on which the table goes through the periods of the city. From there one flies into the 3D view, in the year on the table.
+
+- A new city finds its hall by its first year. Only a capital needs its name in `capital`. The last hall holds the old towns among the castles in 3D.
+- `node scripts/city-pictures.mjs <id>` draws its tables, `public/cities/<id>-<year>.avif` for each of its `periods` and `<id>.webp` for the hall. It needs Playwright and Python with Pillow. Draw them again when the city has changed much; `src/cityMuseum.test.js` names what is missing.
+- The piece on the table is `table:[longitude, latitude, half its width in metres, bearing from which it is seen]` in the file of the city, or of each of its ages. Without it the middle of the city is shown.
+- Addresses: `#cities?city=ID&year=YEAR`, `?hall=ID`.
 
 ### Light over the cities in 3D
 

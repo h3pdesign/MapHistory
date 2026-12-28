@@ -90,6 +90,10 @@ const rooms={
     {image:'castles/tables/krak.webp',x:410,top:560,high:330,wide:440},
     {image:'castles/tables/chambord.webp',x:1190,top:560,high:330,wide:440},
     {image:'castles/tables/neuschwanstein.webp',x:800,top:800,high:560,wide:660}]},
+  cities:{wall:['#5f6480','#1f2233'],floor:['#5a5348','#1c1915'],plinth:stone,light:'#fff1d6',pieces:[
+    {image:'cities/rome.webp',x:410,top:560,high:300,wide:500},
+    {image:'cities/vienna-1913.avif',x:1190,top:560,high:300,wide:500},
+    {image:'cities/paris-2026.avif',x:800,top:800,high:440,wide:720}]},
   rulers:{wall:['#a5493c','#4a1a17'],floor:['#7c6457','#2b1c18'],plinth:stone,light:'#ffeccc',pieces:[
     {image:'lineages/shoguns/yoshimitsu.webp',scroll:true,x:1272,top:0,high:325,wide:0},
     {image:'lineages/cut/rome/severus.webp',x:322,top:690,high:330,wide:372},
