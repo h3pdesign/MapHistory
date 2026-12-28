@@ -6,6 +6,7 @@ export const startCities=[
   ['#berlin-3d','city-berlin',[1690,1940],['Berlin','Berlin'],['From the fortress of the electors to the city of tenements, with the palace, Museum Island and Brandenburg Gate.','Von der Festung der Kurfürsten zur Stadt der Mietshäuser, mit Schloss, Museumsinsel und Brandenburger Tor.']],
   ['#lisbon-3d','city-lisbon',[1520,1910],['Lisbon','Lissabon'],['From the port of the voyages to the new city after the earthquake of 1755, with the Tower of Belém.','Vom Hafen der Entdecker zur neuen Stadt nach dem Erdbeben von 1755, mit dem Turm von Belém.']],
   ['#kassel-3d','city-kassel',[1770,1943],['Kassel','Kassel'],['The lost city of timber-framed houses and palaces, joined by its long avenue to Wilhelmshöhe and the Hercules.','Die verlorene Stadt aus Fachwerk und Palais, durch ihre lange Allee mit Wilhelmshöhe und dem Herkules verbunden.']],
+  ['#weimar-3d','city-weimar',[1775,2026],['Weimar','Weimar'],['The small town of Goethe and Schiller, with their houses, the palace and the park, and later the Bauhaus.','Die kleine Stadt Goethes und Schillers mit ihren Häusern, Schloss und Park und später dem Bauhaus.']],
   ['#rome-3d','city-rome',[-753,640],['Rome','Rom'],['From the first huts to the city of the emperors, with the Colosseum, forums and baths.','Von den ersten Hütten zur Stadt der Kaiser mit Kolosseum, Foren und Thermen.']],
   ['#athens-3d','city-athens',[-600,600],['Athens','Athen'],['The Acropolis, the Agora and the Long Walls down to the sea.','Die Akropolis, die Agora und die Langen Mauern bis zum Meer.']]
 ]

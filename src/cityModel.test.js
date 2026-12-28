@@ -14,6 +14,8 @@ import {lisbon3d} from './lisbon3d.js'
 import {berlin3d} from './berlin3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
 import {kassel3d} from './kassel3d.js'
+import {weimar3d} from './weimar3d.js'
+import {thuringianHouse,thuringianKind} from './thuringianHouses.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
 import {unpackPark} from './kasselPark.js'
 import {unpackTown} from './cityTown.js'
@@ -195,6 +197,15 @@ test('Kassel in 3D has its monuments, houses and ground, and the park with the H
   const h={x:10,z:-20,ux:.8,uz:.6,l:9,w:11,h:11,tint:.37,shape:.7,sure:2},size=(near,more)=>{const mesh=new Mesh();kasselHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
   assert.deepEqual([[1300,11],[1300,18],[1880,11]].map(([first,h])=>timbered({first,h,sure:2})),[true,false,false])
   for(const first of [1300,1880]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=30&&far<phone&&phone<=all&&all<700,[far,phone,all].join())}
+})
+test('Weimar in 3D has its monuments, houses and ground, and grows from the town of Goethe to that of today',async()=>{
+  const {houses,trees,at}=await timedCity(weimar3d,[1776,1804,1923,2026],{house:33}),plan=JSON.parse(await open('plans/weimar.json')).items
+  for(const key of weimar3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  assert.ok(at(1776)>500&&at(1850)>at(1804)&&at(1923)>at(1850)&&at(2026)>20000&&trees.length>20000,[1776,1804,1850,1923,2026].map(at).join())
+  assert.ok(houses.filter(h=>h.sure===2).every(h=>h.last<Infinity))
+  assert.deepEqual([[1700,3],[1930,2],[1970,4],[1804,0],[2000,0]].map(([first,kind])=>thuringianKind({first,kind,h:10,tint:.37})),['shed','hall','slab','old','modern'])
+  const size=(near,first,kind)=>{const mesh=new Mesh();thuringianHouse(mesh,{x:10,z:-20,ux:.8,uz:.6,l:14,w:10,h:9,tint:.37,shape:.7,sure:0,first,kind},()=>20,'northern',near);return mesh.size}
+  for(const [first,kind] of [[1700,0],[1804,5],[1890,0],[1930,2],[1970,4],[2000,0],[1980,3]]){const [far,phone,all]=[0,1,2].map(n=>size(n,first,kind));assert.ok(far>0&&far<=phone&&phone<=all&&all<700,[first,kind,far,phone,all].join())}
 })
 test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
   const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])

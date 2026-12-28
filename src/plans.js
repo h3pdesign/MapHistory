@@ -312,7 +312,7 @@ export const cities=[
   {id:'wesel',region:'hansewest',name:['Wesel','Wesel'],view:[6.6148,51.657,8500],box:[6.583,51.641,6.641,51.673],span:[800,2026],usual:1400},
   {id:'nykoeping',region:'nordic',name:['Nyköping','Nyköping'],view:[17.0106,58.7528,8500],box:[16.983,58.742,17.053,58.774],span:[1200,2026],usual:1400},
   {id:'erfurt',region:'hansesaxony',name:['Erfurt','Erfurt'],view:[11.0286,50.9777,6000],box:[10.985,50.953,11.075,51.0],span:[742,2026],usual:1700},
-  {id:'weimar',region:'north',name:['Weimar','Weimar'],view:[11.3292,50.9798,8000],box:[11.286,50.936,11.392,51.008],span:[899,2026],usual:1800,also:[['Belvedere','Belvedere',11.3505,50.948,8000],['Tiefurt','Tiefurt',11.3645,50.994,8000]]},
+  {id:'weimar',region:'north',name:['Weimar','Weimar'],view:[11.3292,50.9798,8000],box:[11.286,50.936,11.392,51.008],span:[899,2026],usual:1800,relief:[1775,2026],also:[['Belvedere','Belvedere',11.3505,50.948,8000],['Tiefurt','Tiefurt',11.3645,50.994,8000]]},
   {id:'buchenwald',region:'north',name:['Buchenwald','Buchenwald'],view:[11.2505,51.0215,8000],box:[11.225,51.004,11.283,51.036],span:[1937,2026],usual:1944},
   {id:'jena',region:'north',name:['Jena','Jena'],view:[11.5868,50.9287,8000],box:[11.535,50.87,11.645,50.962],span:[1150,2026],usual:1800,also:[['Lobeda','Lobeda',11.609,50.888,5000]]},
   {id:'kiel',region:'north',name:['Kiel','Kiel'],view:[10.1470,54.3270,6200],box:[10.085,54.295,10.222,54.405],land:'#7b9766',span:[1242,2026],usual:1910,also:[['The whole fjord with the canal','Die ganze Förde mit dem Kanal',10.15,54.352,2700]]},

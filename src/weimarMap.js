@@ -3,6 +3,7 @@ import {campaignMap,overlaps} from './campaignMap.js'
 import {kingdomMap} from './kingdomMap.js'
 import {peoplePanel} from './people.js'
 import {language} from './i18n.js'
+import {openLink} from './links.js'
 
 // The people of a theme: who lived where in the visible years, who met whom, and their journeys. Goethe, Schiller and
 // their circle, and the Enlightenment. scripts/weimar.py builds the data. The lands below are those of German history, which the view of all maps
@@ -22,6 +23,7 @@ const themes={
       [1804,1808,9,50,32,'Heidelberg and Marburg','Heidelberg und Marburg'],[1810,1831,13.3,52.4,60,'Berlin: university and salons','Berlin: Universität und Salons'],
       [1806,1832,11.4,50.9,40,'Goethe’s late years','Der alte Goethe']
     ],
+    town:['#weimar-3d','Weimar in 1804, in 3D','Weimar 1804, in 3D'],
     first:['goethe','schiller','herder','awschlegel','fschlegel','schelling','alexander','wilhelm','hegel','caroline','bettina','rahel'],
     home:['Home of poets and thinkers','Wohnort von Dichtern und Denkern']
   },
@@ -52,7 +54,7 @@ export function bend(stops){
 }
 
 export function weimarMap(draw,theme='weimar'){
-  const at=[0,0,0],campaigns=campaignMap(draw,theme),{stages,first,home}=themes[theme]
+  const at=[0,0,0],campaigns=campaignMap(draw,theme),{stages,first,home,town:built}=themes[theme]
   let map,data,loading,land,chosen=null
   // The lands only load when this map stands alone.
   function lands(view){
@@ -192,6 +194,12 @@ export function weimarMap(draw,theme='weimar'){
       button.onclick=()=>{api.setYears(from,to);api.camera(lon,lat,zoom);draw()}
       return button
     }))
+    if(built){
+      const button=make('button','',built[1+german])
+      button.type='button'
+      button.onclick=()=>openLink(built[0])
+      list.append(button)
+    }
     const key=make('div','campaignKey')
     for(const [colour,...name] of data.groups){
       const span=make('span','',name[german])
