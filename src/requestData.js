@@ -15,6 +15,13 @@ export const kinds=[
   {id:'battle',name:['Battle or event','Schlacht oder Ereignis'],example:['Battle of Hastings','Schlacht bei Hastings'],museum:'battlefields'},
   {id:'other',name:['Something else','Etwas anderes'],example:['Your idea','Ihre Idee']}
 ]
+/** The way of a request. label: set on the issue when it gets there. The last step is an issue closed as completed. */
+export const steps=[
+  {id:'asked',name:['Requested','Gewünscht'],text:['Read and listed here. Others can join.','Gelesen und hier gelistet. Andere können sich anschließen.']},
+  {id:'planned',label:'planned',name:['Planned','Geplant'],text:['Chosen for one of the next months.','Für einen der nächsten Monate ausgewählt.']},
+  {id:'building',label:'building',name:['In the works','In Arbeit'],text:['Sources are checked and the exhibit is drawn, with the help of Claude.','Quellen werden geprüft und das Exponat gezeichnet, mit Hilfe von Claude.']},
+  {id:'done',name:['On the site','Auf der Seite'],text:['Finished and open to visit.','Fertig und zu besichtigen.']}
+]
 /** The fields of the form with the most characters each may hold, so that the address stays short enough for GitHub. The names are the ids in request.yml. */
 export const limits={name:100,place:120,years:60,why:1200,sources:600}
 
@@ -39,7 +46,7 @@ export function readRequests(issues){
   const listed=all.filter(i=>labelsOf(i).includes('listed')&&!twin(i)&&(open(i)||i.state_reason==='completed')).map(issue=>{
     const same=[issue,...merged.get(issue.number)||[]],[,word,name]=/^([^:]+):\s*(.+)$/.exec(issue.title)||[]
     const kind=kinds.find(k=>k.name[0]===word)
-    return {number:issue.number,kind:(kind||kinds.at(-1)).id,name:kind?name:issue.title,created:issue.created_at,done:!open(issue),link:`${issuePage}/${issue.number}`,
+    return {number:issue.number,kind:(kind||kinds.at(-1)).id,name:kind?name:issue.title,created:issue.created_at,status:open(issue)?(steps.findLast(s=>labelsOf(issue).includes(s.label))||steps[0]).id:'done',link:`${issuePage}/${issue.number}`,
       count:new Set(same.map(i=>i.user?.login||i.number)).size+same.reduce((sum,i)=>sum+(i.reactions?.['+1']||0),0)}
   })
   return {listed,waiting:all.filter(i=>open(i)&&!twin(i)&&!labelsOf(i).includes('listed')).length}

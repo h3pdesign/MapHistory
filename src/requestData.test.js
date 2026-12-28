@@ -24,10 +24,11 @@ test('only read requests are named, and every person counts',()=>{
     issue(4,'Vehicle: Bugatti again',['same-as-1'],{user:{login:'u1'}}),
     issue(5,'City or town: Bruges',['listed'],{state:'closed',state_reason:'completed'}),
     issue(6,'Person: nobody',['listed'],{state:'closed',state_reason:'not_planned'}),
-    issue(7,'A title of its own',['listed']),
+    issue(7,'A title of its own',['listed','planned','building']),
+    issue(9,'Ship: Cutty Sark',['listed','planned']),
     issue(8,'Ship: a change',['listed'],{pull_request:{}})
   ])
-  assert.deepEqual(listed.map(r=>[r.number,r.kind,r.name,r.count,r.done]),[[1,'vehicle','Bugatti: Type 35',6,false],[5,'city','Bruges',1,true],[7,'other','A title of its own',1,false]])
+  assert.deepEqual(listed.map(r=>[r.number,r.kind,r.name,r.count,r.status]),[[1,'vehicle','Bugatti: Type 35',6,'asked'],[5,'city','Bruges',1,'done'],[7,'other','A title of its own',1,'building'],[9,'ship','Cutty Sark',1,'planned']])
   assert.equal(waiting,1)
 })
 test('further pages are read, and an error is told',async()=>{

@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel munich flensburg frankfurt vienna prague weimar
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel munich flensburg frankfurt vienna prague weimar jena
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js, src/munich3d.js, src/flensburg3d.js, src/frankfurt3d.js, src/vienna3d.js, src/prague3d.js and src/weimar3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js, src/munich3d.js, src/flensburg3d.js, src/frankfurt3d.js, src/vienna3d.js, src/prague3d.js, src/weimar3d.js and src/jena3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -46,6 +46,10 @@ Vienna lies between the Danube and the hills of the Wienerwald. Its ground is th
 Prague lies on both banks of the Vltava between hills up to 200 metres high. Its ground is the terrain model of the Czech survey (DMR 5G,
 https://ags.cuzk.gov.cz, CC BY 4.0), read by scripts/prague_survey.py into the folder SOURCES; the country around it as for Kassel. The river:
 prague-wide_water.parquet, the box 14.0,49.85,14.85,50.3. Its weirs are left out: it has the level below Charles Bridge everywhere.
+
+Jena lies in the narrow valley of the Saale between hills 200 metres higher. Its ground is SOURCES/jena-ground.tif, which
+scripts/relief_ground.py makes from the relief and the height lines of the survey of Thuringia; the country and the river are made as for
+Kassel, from jena-wide_water.parquet, the box 11.15,50.70,12.03,51.15.
 
 Weimar lies in the valley of the Ilm, 150 metres below the hills around it. The height files of Thuringia could not be downloaded in December
 2026, but its map service (GDI-Th, CC BY 4.0) shows the bare ground as light and shade (layer DGM2) and its topographic map prints
@@ -717,6 +721,74 @@ def prague():
         print(name, round(float(heights[round((G_NORTH - v) / (G_NORTH - G_SOUTH) * (G_NY - 1)), round((u - G_WEST) / (G_EAST - G_WEST) * (G_NX - 1))]), 1))
 
 
+J_WEST, J_SOUTH, J_EAST, J_NORTH = 11.545, 50.905, 11.630, 50.955
+J_NX, J_NY = 426, 397
+J_CELLS, J_REACH, J_RIVER = 48, 130, 139.6
+
+
+def jena():
+    import pyarrow.parquet as pq
+    from pyproj import Transformer
+    metre = 111195
+    wide = metre * math.cos(math.radians((J_SOUTH + J_NORTH) / 2))
+    n = J_CELLS + 2 * J_REACH + 1
+    dx, dy = (J_EAST - J_WEST) / J_CELLS, (J_NORTH - J_SOUTH) / J_CELLS
+    west, east, south, north = J_WEST - J_REACH * dx, J_EAST + J_REACH * dx, J_SOUTH - J_REACH * dy, J_NORTH + J_REACH * dy
+    disc = np.hypot(*np.mgrid[-4:5, -4:5]) <= 4.5
+
+    def country(lon, lat):
+        """The satellite's surface without most of its houses and trees."""
+        out = np.full(lon.shape, np.nan)
+        for row in (50, 51):
+            with rasterio.open('/vsicurl/' + TILE.format(row, 11)) as data:
+                window = from_bounds(max(west - .01, 11), max(south - .01, row), min(east + .01, 12), min(north + .01, row + 1), data.transform).round_offsets().round_lengths()
+                surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+            low = ndimage.percentile_filter(surface, 15, footprint=disc)
+            rough = ndimage.gaussian_filter((low + np.minimum(ndimage.grey_dilation(low, footprint=disc), surface)) / 2, 2)
+            here = np.floor(lat) == row
+            out[here] = ndimage.map_coordinates(rough, [(lat[here] - place.f) / place.e - .5, (lon[here] - place.c) / place.a - .5], order=1, mode='nearest')
+        return out
+
+    def grid(nx, ny, box):
+        return np.meshgrid(np.linspace(box[0], box[2], nx), np.linspace(box[3], box[1], ny))
+
+    with rasterio.open(Path(os.environ['SOURCES']) / 'jena-ground.tif') as data:
+        fine, place = data.read(1).astype(float), data.transform
+    turn = Transformer.from_crs(4326, 25832, always_xy=True)
+
+    def measured(lon, lat):
+        x, y = turn.transform(lon, lat)
+        return ndimage.map_coordinates(ndimage.gaussian_filter(fine, .7), [(y - place.f) / place.e - .5, (x - place.c) / place.a - .5], order=1, mode='nearest')
+
+    lon, lat = grid(J_NX, J_NY, (J_WEST, J_SOUTH, J_EAST, J_NORTH))
+    heights, guess = measured(lon, lat), country(lon, lat)
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'jena-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] == 'river']
+    saale = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(saale, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.buffer(8).buffer(-8).simplify(3)) if p.geom_type == 'Polygon' and p.area > 20000])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 6, J_RIVER, np.maximum(heights, J_RIVER + .8 + np.minimum(far, 100) * .01))
+
+    # The country takes the height of the fine ground at its edge, as far as some kilometres away.
+    lon, lat = grid(n, n, (west, south, east, north))
+    a, b = np.clip((lon - J_WEST) / (J_EAST - J_WEST), 0, 1), np.clip((J_NORTH - lat) / (J_NORTH - J_SOUTH), 0, 1)
+    off = ndimage.map_coordinates(ndimage.gaussian_filter(heights - guess, 6), [b * (J_NY - 1), a * (J_NX - 1)], order=1)
+    beside = np.hypot(np.maximum(0, np.maximum(J_WEST - lon, lon - J_EAST)) * wide, np.maximum(0, np.maximum(J_SOUTH - lat, lat - J_NORTH)) * metre)
+    around = country(lon, lat) + off * np.exp(-beside / 1200)
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    around = np.where(away < dx * wide, J_RIVER, np.maximum(around, J_RIVER + 1))
+    (root / 'public/plans/jena.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, around)))
+    x0, y0 = (J_WEST + J_EAST) / 2 * wide, (J_SOUTH + J_NORTH) / 2 * metre
+    hole = shapely.box(J_WEST * wide + 20, J_SOUTH * metre + 20, J_EAST * wide - 20, J_NORTH * metre - 20)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon']
+    (root / 'public/plans/jena-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Jena', heights.min(), heights.max(), 'country', around.min(), around.max(), len(rings), 'waters')
+    for name, u, v in [('Market', 11.5876, 50.9283), ('Paradise', 11.588, 50.924), ('Landgrafen', 11.5783, 50.9371), ('Fuchsturm', 11.6215, 50.9236), ('Schott', 11.5757, 50.9214)]:
+        print(name, round(float(heights[round((J_NORTH - v) / (J_NORTH - J_SOUTH) * (J_NY - 1)), round((u - J_WEST) / (J_EAST - J_WEST) * (J_NX - 1))]), 1))
+
+
 # Weimar. The box and the grids are those of `ground` in src/weimar3d.js.
 W_WEST, W_SOUTH, W_EAST, W_NORTH = 11.300, 50.943, 11.372, 50.999
 W_NX, W_NY = 421, 520
@@ -870,4 +942,4 @@ def weimar():
 
 
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'munich': munich, 'flensburg': flensburg, 'frankfurt': frankfurt, 'vienna': vienna, 'prague': prague, 'weimar': weimar}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'munich': munich, 'flensburg': flensburg, 'frankfurt': frankfurt, 'vienna': vienna, 'prague': prague, 'weimar': weimar, 'jena': jena}[city]()

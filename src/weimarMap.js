@@ -23,7 +23,7 @@ const themes={
       [1804,1808,9,50,32,'Heidelberg and Marburg','Heidelberg und Marburg'],[1810,1831,13.3,52.4,60,'Berlin: university and salons','Berlin: Universität und Salons'],
       [1806,1832,11.4,50.9,40,'Goethe’s late years','Der alte Goethe']
     ],
-    town:['#weimar-3d','Weimar in 3D','Weimar in 3D'],
+    towns:[['#weimar-3d','Weimar in 3D','Weimar in 3D'],['#jena-city-3d','Jena in 3D','Jena in 3D']],
     first:['goethe','schiller','herder','awschlegel','fschlegel','schelling','alexander','wilhelm','hegel','caroline','bettina','rahel'],
     home:['Home of poets and thinkers','Wohnort von Dichtern und Denkern']
   },
@@ -54,7 +54,7 @@ export function bend(stops){
 }
 
 export function weimarMap(draw,theme='weimar'){
-  const at=[0,0,0],campaigns=campaignMap(draw,theme),{stages,first,home,town:built}=themes[theme]
+  const at=[0,0,0],campaigns=campaignMap(draw,theme),{stages,first,home,towns=[]}=themes[theme]
   let map,data,loading,land,chosen=null
   // The lands only load when this map stands alone.
   function lands(view){
@@ -194,7 +194,7 @@ export function weimarMap(draw,theme='weimar'){
       button.onclick=()=>{api.setYears(from,to);api.camera(lon,lat,zoom);draw()}
       return button
     }))
-    if(built){
+    for(const built of towns){
       const button=make('button','',built[1+german])
       button.type='button'
       button.onclick=()=>openLink(built[0])
