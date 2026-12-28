@@ -223,6 +223,43 @@ else if(kind==16.){
   bend+=vec3(w+chop-1.,0.,soft(p.yx*1.7)-.5)*.3*calm;
 }
 `
+/**
+ * Egyptian relief and script, kind 22, for a castle with `signs`, the drawing of egyptArt.js. u and v say what stands there, see egyptian() in
+ * egypt.js: 64 u is painted 1, lines instead of columns 2, wide figure 4; 16 v is the cell of a figure, or 0 for script, where each unit is one square.
+ */
+export const carving=`
+uniform sampler2D uSigns;
+vec4 carvedCell(vec2 cell,vec2 q,float n,vec2 dx,vec2 dy){if(q.x<0.||q.x>1.||q.y<0.||q.y>1.)return vec4(0.);vec2 s=vec2(1.,-1.)/n;return textureGrad(uSigns,vec2(0.,1.)+(cell+clamp(q,.004,.996))*s,dx*s,dy*s);}
+vec4 carvedName(float i,vec2 q,vec2 dx,vec2 dy){return carvedCell(vec2(mod(i,8.),floor(i/8.)),q,8.,dx,dy);}
+const float WHOLE[14]=float[14](0.,1.,2.,3.,11.,13.,15.,16.,17.,18.,19.,20.,27.,30.),LEVEL[10]=float[10](5.,6.,7.,8.,9.,10.,21.,24.,25.,28.),SLIM[8]=float[8](4.,12.,14.,22.,23.,26.,29.,31.);
+vec4 carvedScript(vec2 p,bool lines,vec2 dx,vec2 dy){
+  vec2 cell=floor(p),q=p-cell;
+  if(lines){if(hash(cell*3.+5.)>.88)return carvedName(NAMES+step(.5,q.x),vec2(.25+.5*fract(q.x*2.),q.y),dx,dy);}
+  else{float g=floor(p.y/7.),from=7.*g+floor(hash(vec2(cell.x+.5,g))*5.);if(hash(vec2(g,cell.x*3.1))>.4&&p.y>=from&&p.y<from+2.)return carvedName(NAMES+step(.5,hash(vec2(cell.x,g+7.))),vec2(.25+q.x*.5,(p.y-from)*.5),dx*.5,dy*.5);}
+  float t=hash(cell*1.7+2.),s;
+  if(t<.36){q=(q-.5)*1.06+.5;s=WHOLE[int(hash(cell+9.)*13.99)];}
+  else if(t<.72){float h=step(.5,q.y);s=LEVEL[int(hash(cell+h*5.3+3.)*9.99)];q=vec2((q.x-.5)*1.08+.5,.25+.5*fract(q.y*2.));}
+  else{float h=step(.5,q.x);s=SLIM[int(hash(cell+h*4.7+13.)*7.99)];q=vec2(.25+.5*fract(q.x*2.),(q.y-.5)*1.06+.5);}
+  return carvedCell(vec2(mod(s,16.),floor(s/16.)),q,16.,dx,dy);
+}
+vec4 carvedAt(vec2 p,float set,float mode,vec2 dx,vec2 dy){
+  if(set<.5)return carvedScript(p,mod(mode,4.)>1.5,dx,dy);
+  float n=set+(mode>3.5?floor(p.x):0.);return carvedName(n,vec2(fract(p.x),p.y),dx,dy);
+}
+`
+export const carved=`else if(kind==26.){
+  float mode=floor(vWall.x/64.),set=floor(vWall.y/16.);vec2 at=vWall-vec2(mode*64.,set*16.),dx=dFdx(vWall),dy=dFdy(vWall);bool script=set<.5;
+  float run=abs(face.y)<.6?cloud(vec2(dot(vAt,along)*1.7,vAt.y*.09)):.5,side=sign(dot(dFdx(vAt),along)*dx.x+dot(dFdy(vAt),along)*dy.x);
+  vec3 stone=ink*(.7+.42*big+.16*(mid-.5)+.24*(run-.5));bend+=along*(grain(vAt*5.,face)-.5)*.2*near;
+  float rim=max(script?.03:.012,wide*.9),fine=1.-smoothstep(script?.16:.06,script?.5:.2,wide);vec4 c=carvedAt(at,set,mode,dx,dy);
+  float east=carvedAt(at+vec2(rim,0.),set,mode,dx,dy).a,south=carvedAt(at+vec2(0.,rim),set,mode,dx,dy).a;vec2 fall=vec2(east-c.a,south-c.a);
+  if(script){float line=mod(mode,4.)>1.5?at.y:at.x,e=abs(fract(line+.5)-.5);float l=1.-smoothstep(.012,.012+wide,e);stone*=1.-.4*l;}
+  vec3 own=c.rgb/max(c.a,.02);float dark=1.-smoothstep(.02,.09,dot(own,vec3(.4)));
+  if(mod(mode,2.)>.5)ink=mix(stone*1.05,own*(.72+.42*big+.2*(mid-.5)),c.a*.94);
+  else ink=stone*(1.-c.a*(.1+.34*dark*fine));
+  ink*=1.-min(length(fall),1.)*.42*fine;bend+=(along*fall.x*side+(abs(face.y)<.8?vec3(0.,-1.,0.):vec3(0.))*fall.y)*.75*fine;
+}
+`
 export const land=`
 float big=cloud(vAt.xz*.012),mid=cloud(vAt.xz*.11+big*5.),fine=cloud(vAt.xz*1.1),steep=1.-face.y;
 vec3 ink=mix(uGrass,uDry,smoothstep(.3,.68,mid*.55+big*.5));ink=mix(ink,uSoil,smoothstep(.5,.72,fine*.35+mid*.65)*.65);
@@ -328,9 +365,14 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
 
   // The castle.
   const clip=new T.Plane(new T.Vector3(-1,0,0),0),clips=[clip],group=new T.Group();scene.add(group)
-  const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:masonry,after:leafy+glowing}
+  const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:castle.signs?masonry+carved:masonry,after:leafy+glowing}
   parts.head+='attribute vec2 wall;'
   const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'}))
+  // An Egyptian place brings a drawing with its hieroglyphs and reliefs.
+  if(castle.signs){
+    const t=own(new T.CanvasTexture(castle.signs(small?1024:2048)));Object.assign(t,{colorSpace:T.SRGBColorSpace,premultiplyAlpha:true,anisotropy:small?4:8});uniforms.uSigns={value:t}
+    for(const m of [stone,inner])m.onBeforeCompile=(old=>s=>{old(s);s.fragmentShader=s.fragmentShader.replace('void main() {',carving.replace(/NAMES/g,`${castle.signs.names}.`)+'void main() {')})(m.onBeforeCompile)
+  }
   /** The paint of the land. more: other uniforms, change: turns its text into another one, head: what that declares. */
   const soilOf=(more={},change=text=>text,head='')=>{
     const m=own(painted({...uniforms,...more},{head:'',vertex:'',paint:change(alps?land.replace('vec4 lies=',alpinePaint+'vec4 lies='):land),after:wave}))
@@ -368,12 +410,13 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     const mesh=new T.Mesh(sheet,material);mesh.renderOrder=order;mesh.frustumCulled=false;cutting.add(mesh);counted.push(mesh)
   }
   const pool=!small&&poolOf(sheets,castle.sea,around,ground,reach)
+  // loose:'airy' is a roof that lets the light into the hall below it.
   const meshes=sheets.map(s=>{
     const g=own(new T.BufferGeometry()),add=(name,list,width,normalized)=>g.setAttribute(name,new T.BufferAttribute(list.slice(0,s.n*width),width,normalized))
     add('position',s.at,3);add('normal',s.normal,4,true);add('wall',s.uv,2);add('ink',s.colour,4,true)
     for(const key of ['at','normal','uv','colour'])s[key]=null
     g.computeBoundingSphere()
-    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
+    const mesh=new T.Mesh(g,s.part==='solid'?stone:inner);mesh.castShadow=s.loose!=='airy';mesh.receiveShadow=true;mesh.userData=s;group.add(mesh)
     if(!s.loose)mesh.userData.tally=tally(g,s.part==='room'?-19:s.part==='solid'?-17:-15,s.part==='room')
     return mesh
   })

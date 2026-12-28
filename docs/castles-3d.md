@@ -70,6 +70,10 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 
 `pharos.js` is the example for a building that is gone and is known from descriptions, coins and finds: the tower with eight stages, `pharosCity.js` with the shores and the city of antiquity, `pharosFort.js` with the ruin and the fort of 1477, `pharosFigures.js` with carved statues (heads on a finer grid than bodies). `fires:[[x,y,z,metres across,first year,last year]]` lays a glow around a beacon at night, and `GLASS` in the ink `#ff9422` burns as a flame. `roam:[west,north,east,south]` lets the view wander further than 900 metres. Years before Christ carry a minus sign in `data/castles.txt`.
 
+## Ancient Egypt
+
+`src/castles/lists/egypt.js` holds temples and tombs, hall "Egypt"; their plans stand in `src/plans.js`. `src/castles/egypt.js` has reliefs, script and statues, `egyptArt.js` the drawings. `src/castles/egyptTemple.js` has what great temples are made of, placed along an axis: pylons with masts, papyrus columns, cornices, obelisks, ram sphinxes, walls of mud brick, houses, palms, and `broken` for what is left of a tower. `karnak.js` puts them together: `both(from,draw)` draws a building painted in antiquity and bare today, `era(from,to,look,draw)` for some years only. A roof with `loose:'airy'` throws no shadow, so that a hall below it is not black.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
