@@ -76,6 +76,8 @@ struct Voyage: Decodable, Sendable {
     let clock:[String]?
     /// Whether only the days are known, not the hours.
     let byDay:Bool?
+    /// Whole fleets on several oceans, which sail longer from one moment to the next.
+    let squadrons:Bool?
     let moments:[Moment]
 }
 

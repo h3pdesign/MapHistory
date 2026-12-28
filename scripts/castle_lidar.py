@@ -6,8 +6,9 @@ and ridges from the scan), waters, roads and trees, and the outlines of the
 town up to 900 m away as areas of the kind 10 + height in metres. The castle itself is drawn by hand in its own file after the same scan;
 the file has a line `scan:{"own":[[x,z],...],...}`, in JSON: own, a ring inside which no house or tree is placed; ledges, rings (the high side within) and
 lines [[x,z],...] of steep walls on whose sides the ground must not be smoothed; paving, rings of yards and streets; lawns, rings of
-grass within the paving; keep, points of trees within the ring;
-levels, [height or null, ring] of terraces that the model of the bare ground has cut away (null: the top of the scan); rise, for a castle without an open scan: points [x, z, height above
+grass within the paving; keep, points of trees within the ring; flat, true: all houses have flat roofs;
+levels, [height or null, ring] of terraces that the model of the bare ground has cut away (null: the top of the scan); masses, [height, ring] of
+walls and platforms that the scan holds for ground: the ground around runs on under their edge, further inside it lies at that height; rise, for a castle without an open scan: points [x, z, height above
 level 0] of the ground, estimated by hand. Further out than 60 m from them the ground is that of castle_land.py, houses get heights by
 their size, and trees stand in the woods of the map.
 
@@ -15,7 +16,8 @@ Sources: Scottish Public Sector LiDAR, Open Government Licence v3.0, https://rem
 srsp-open-data. Welsh Government LiDAR 2020-2023, Open Government Licence v3.0; the layer
 geonode:welsh_government_lidar_tile_catalogue_2020_2023 of https://datamap.gov.wales gives the names of its tiles. Environment
 Agency LIDAR Composite 2022, Open Government Licence v3.0, https://environment.data.gov.uk/survey, tiles of 5 km. Overture Maps and OpenStreetMap, ODbL, as <castle>_<building, water, segment>.parquet in the folder
-CASTLE_AROUND. Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
+CASTLE_AROUND. Puerto Rico: 2018 USGS Lidar, public domain, points from NOAA Digital Coast (https://coast.noaa.gov/digitalcoast/),
+which need laspy and lazrs. Needs numpy, rasterio, pyproj, shapely, pyarrow and scipy.
 """
 import json
 import os
@@ -106,7 +108,39 @@ SCANS = {
     'carisbrooke': england('SZ4585'),
     'durhamcastle': england('NZ2540'),
 }
+
+NOAA = 'https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/9102/prvi_e/'
+# Castles read from the points of a scan: the files of NOAA's Digital Coast, UTM zone 19 north.
+POINTS = {
+    'sanjuan': ['20180513_PR_PRVI_E_2018_19QHA33006900', '20180513_PR_PRVI_E_2018_19QHA33007050',
+                '20180513_PR_PRVI_E_2018_19QHA31506900', '20180507_PR_PRVI_E_2018_19QHA31507050'],
+    'sancristobal': ['20180513_PR_PRVI_E_2018_19QHA33006900', '20180513_PR_PRVI_E_2018_19QHA33007050'],
+}
 R = 2  # squares per metre
+
+
+def cloud(names, here, size=520):
+    """Surface and ground around a castle from classified points, empty squares take the nearest height."""
+    import laspy
+    n = size * R
+    top, ground = np.full(n * n, -99, 'float32'), np.full(n * n, 999, 'float32')
+    move = Transformer.from_crs(26919, here, always_xy=True)
+    for name in names:
+        kept = Path(os.environ.get('CASTLE_AROUND', '/tmp/castle-around')) / f'{name}.laz'
+        if not kept.exists():
+            with urllib.request.urlopen(f'{NOAA}{name}.copc.laz', timeout=300) as answer:
+                kept.write_bytes(answer.read())
+        with laspy.open(kept) as file:
+            for part in file.chunk_iterator(4_000_000):
+                x, y = move.transform(np.asarray(part.x), np.asarray(part.y))
+                kind, z = np.asarray(part.classification), np.asarray(part.z, 'float32')
+                inside = (np.maximum(abs(x), abs(y)) < size / 2) & (kind != 7) & (kind != 18)
+                at = ((size / 2 - y[inside]) * R).astype(int) * n + ((x[inside] + size / 2) * R).astype(int)
+                np.maximum.at(top, at, z[inside])
+                low = np.isin(kind[inside], (2, 9))
+                np.minimum.at(ground, at[low], z[inside][low])
+    top, ground = (np.where(abs(a) > 98, np.nan, a).reshape(n, n) for a in (top, ground))
+    return [a[tuple(ndimage.distance_transform_edt(~np.isfinite(a), return_distances=False, return_indices=True))] for a in (top, ground)]
 
 
 def scan(files, here, size=520):
@@ -167,7 +201,7 @@ def estimated(name, points, zero, read, size=520):
     return top.astype('float32'), ground.astype('float32')
 
 
-def house(shape, top, ground, drawn, zero):
+def house(shape, top, ground, drawn, zero, flat=False):
     """A closed body for one house: (points, faces)."""
     inside = drawn([shape.buffer(-.8)]) & np.isfinite(top)
     if inside.sum() < 20:
@@ -177,7 +211,7 @@ def house(shape, top, ground, drawn, zero):
     if ridge - base < 2.5:
         return None
     frame = shape.minimum_rotated_rectangle
-    pitched = shape.area > .8 * frame.area and ridge - eaves > 1.2 and shape.area < 1500
+    pitched = not flat and shape.area > .8 * frame.area and ridge - eaves > 1.2 and shape.area < 1500
     ring = list((frame if pitched else shapely.simplify(shape, .7)).exterior.coords)[:-1]
     if not shapely.LinearRing(ring).is_ccw:
         ring.reverse()
@@ -227,7 +261,7 @@ def main(names):
             file = Path(os.environ.get('CASTLE_AROUND', '/tmp/castle-around')) / f'{name}_{kind}.parquet'
             for row in parquet.read_table(file).to_pylist() if file.exists() else []:
                 yield row, transform(lambda a, b: local.transform(a, b), shapely.from_wkb(row['geometry']))
-        top, ground = estimated(name, plan['rise'], zero, read) if 'rise' in plan else (scan(files, here) for files in SCANS[name])
+        top, ground = estimated(name, plan['rise'], zero, read) if 'rise' in plan else cloud(POINTS[name], here) if name in POINTS else (scan(files, here) for files in SCANS[name])
         hole = ~np.isfinite(ground)
         if hole.any():
             print(name, f'{hole.mean():.1%} of the ground has no height')
@@ -247,6 +281,11 @@ def main(names):
                 ground = np.where(inside, ndimage.maximum_filter(np.where(low < 5e3, low, -1e4), 13), ground)
             else:
                 ground = np.where(inside, level + zero, ground)
+        # Masses of masonry that the scan took for ground: they are cut out, so that the ground beside them runs on under their walls.
+        for level, ring in plan.get('masses', []):
+            mass = Polygon([(x, -z) for x, z in ring])
+            around = ndimage.distance_transform_edt(drawn([mass.buffer(2.4)]), return_distances=False, return_indices=True)
+            ground = np.where(drawn([mass.buffer(-3.2)]), level + zero, ground[tuple(around)])
         side = (np.arange(CLOSE) - (CLOSE - 1) / 2) * STEP
         rows = (side + n / R / 2) * R - .5
         # Beside a steep wall a point takes the height of its own side, so that the step stays sharp under the wall.
@@ -272,7 +311,7 @@ def main(names):
                     near = shapely.simplify(part, 1.5)
                     town.append((part.distance(own), 10 + round(min(60, row['height'] or min(12, 4 + part.area ** .5 / 3))), [near.exterior]))
                     continue
-                body = house(part, top, ground, drawn, zero)
+                body = house(part, top, ground, drawn, zero, plan.get('flat'))
                 if body:
                     found.append(body)
         out.append(len(found))
