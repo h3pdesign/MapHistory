@@ -1,10 +1,11 @@
 import {fetch} from './files.js'
 
 // The Hercules, Wilhelmshöhe Palace and the buildings of their park, for Kassel in 3D. They are the drawings of the castle museum
-// (src/castles/bergpark.js, herkules.js, wilhelmshoehe.js), taken over by scripts/city-park.mjs, which describes the file.
+// (src/castles/bergpark.js, herkules.js, wilhelmshoehe.js), taken over by scripts/kassel-park.mjs, which describes the file. Schönbrunn comes
+// into Vienna in 3D and Prague Castle into Prague in 3D in the same way.
 let park
 /** Reads the file once. Resolves without the park if it is missing, as the town stands without it. */
-export const readPark=()=>fetch('./plans/kassel-park.dem').then(r=>{if(!r.ok)throw Error('kassel-park.dem');return r.arrayBuffer()}).then(unpackPark).catch(e=>console.error(e))
+export const readPark=(city='kassel')=>fetch(`./plans/${city}-park.dem`).then(r=>{if(!r.ok)throw Error(city+'-park.dem');return r.arrayBuffer()}).then(unpackPark).catch(e=>console.error(e))
 /** Keeps the park for bergpark() and returns it. */
 export function unpackPark(buffer){
   const long=new DataView(buffer).getUint32(0,true),{spots,items,colours,parts}=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,long)))
@@ -17,10 +18,10 @@ export function unpackPark(buffer){
     return p
   })}
 }
-/** o.castle: the drawing, its spot is o.centre; only: names of the parts of it that belong to this building, not: those that do not. */
-export function bergpark(m,_,h,y,{year,castle,only,not=[],centre:[x,z]}){
+/** o.castle: the drawing, its spot is o.centre; lift: metres that it is raised, so that its lawns lie on the land; only: names of the parts of it that belong to this building, not: those that do not. */
+export function bergpark(m,_,h,y,{year,castle,lift=0,only,not=[],centre:[x,z]}){
   if(!park)return
-  const zero=park.spots[castle][2]
+  const zero=park.spots[castle][2]+lift
   for(const p of park.parts){
     const name=p.item?.name[0]
     if(p.castle!==castle||year<p.first||year>p.last||only&&!only.includes(name)||not.includes(name))continue

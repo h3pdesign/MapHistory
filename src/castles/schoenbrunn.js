@@ -264,7 +264,7 @@ function more(k,ground,p,data){
 
 const spot=(u,y,v)=>{const [x,z]=R([u,v]);return [x,y,z]}
 export const castle=surveyed({
-  id:'schoenbrunn',office:'at',survey:20,name:['Schönbrunn Palace','Schloss Schönbrunn'],place:['Vienna, Austria','Wien, Österreich'],spot:[16.31218,48.18473],zero:190,seed:43,reach:255,farthest:2600,
+  id:'schoenbrunn',city:['#vienna-3d?year=1913&at=16.3115,48.1840',['In old Vienna, in 3D','Im alten Wien, in 3D']],office:'at',survey:20,name:['Schönbrunn Palace','Schloss Schönbrunn'],place:['Vienna, Austria','Wien, Österreich'],spot:[16.31218,48.18473],zero:190,seed:43,reach:255,farthest:2600,
   field:[0,0,510,510],shade:[...R([0,-10]),260],soil:{uGrass:'#6d8f48',uDry:'#87994f',uSoil:'#cbbf9f',uRock:'#a39b88',uTree:'#4c6b35'},sun:[215,40],air:['#7ea9d3','#e3e8e6'],
   stages:[[1819,['The palace since 1819','Das Schloss seit 1819'],['Palace, garden, Neptune Fountain and Gloriette date from the time of Maria Theresa. Johann Aman gave the fronts their plainer shape from 1817 to 1819. The ensemble has been World Heritage since 1996.','Schloss, Garten, Neptunbrunnen und Gloriette stammen aus der Zeit Maria Theresias. Johann Aman gab den Fassaden von 1817 bis 1819 ihre schlichtere Gestalt. Seit 1996 ist die Anlage Welterbe.']]],
   home:[spot(0,4,10),168,17,270],mini:{view:[spot(0,4,20),160,32,430],foot:-3},

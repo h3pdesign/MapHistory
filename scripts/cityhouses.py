@@ -4,14 +4,14 @@ For cities whose houses stand along known streets, as in the bird's-eye view of 
 ground in the browser instead (houses() in src/cityModel.js).
 
 Reads data/plans/<city>-town.txt, which explains its own lines, the plan in public/plans/<city>.json, the ground and the
-monuments in src/<city>3d.js, and the extracts of scripts/plans.py in SOURCES. Run scripts/city3d.py first, for Berlin also scripts/berlin1910.py.
+monuments in src/<city>3d.js, and the extracts of scripts/plans.py in SOURCES. Run scripts/city3d.py first, for Berlin also scripts/berlin1910.py, for Vienna scripts/viennamap.py.
 Writes public/plans/<city>-town.json with
   items  buildings, squares, gardens and roads that the plan leaves out, in the form of a plan
   roofs  the roofs of monuments, by English name: [corners, triangles]. A corner is x and z in decimetres from the middle of the
          ground, and how far it lies from the eaves
 and public/plans/<city>-town.dem, two lists of little-endian numbers, each after its length in 32 bits:
   houses 10 bytes: x and z in quarter metres from the middle (16 bits), direction (256 for half a turn), length, width and height
-         in eighths of a metre, first and last year counted in twos from 1400 (255: none). If the highest bit of the count is set,
+         in eighths of a metre, first and last year counted in twos from 1400 (255: none) or as `pack` in the city's file says. If the highest bit of the count is set,
          12 bytes: also the rise of the roof in eighths of a metre (255: unknown), and in the last byte from the lowest bit on
          3 bits for how well the house is known (`known` in the city's file), 3 for its kind (src/parisHouses.js), 1 if the street
          lies on its other side, and 1 if it stands at a corner
@@ -28,6 +28,7 @@ house in the yard behind. Those are invented; only the streets, squares and the 
 A city with `timed` in its file, so far Dresden, Lisbon and those after them, grows and is built anew within its years: each monument, street and rampart
 clears the houses on its ground when it comes, and gives the ground free when it goes. See quarters(). With `standing` the houses
 of today stand on their own outlines (SOURCES/<city>_building.parquet), in the quarters that the text file names. See outlines().
+With lines `C ... part:` a survey also knows their years, heights, roofs and trees, so far for Prague (scripts/prague_survey.py). See registered().
 """
 import json
 import math
@@ -54,10 +55,10 @@ NONE = 255
 BRICK, GABLED, PLASTERED, MASONRY, MANSION, GATE, YARD, SUBURB = range(8)
 
 
-def year(value, last=False):
+def year(value, last=False, since=1400):
     if value is None:
         return NONE if last else 0
-    return int(np.clip((value - 1400) // 2, 0, 254))
+    return int(np.clip((value - since) // 2, 0, 254))
 
 
 class Town:
@@ -72,7 +73,8 @@ class Town:
         self.plan = plans.City(name)
         self.random = np.random.default_rng(1700)
         self.items, self.shapes, self.streets, self.zones, self.rows, self.surveyed, self.blocks = [], [], [], [], [], [], []
-        self.sheet = self.plots = None
+        self.sheet = self.plots = self.measured = None
+        self.parts = {}
 
     def flat(self, shape):
         """Degrees to metres from the middle, x to the east and z to the south."""
@@ -94,7 +96,7 @@ class Town:
         """The plan and the lines of the town, all as (kind, rank, first, last, name, shape in metres)."""
         data = json.loads((root / f'public/plans/{self.name}.json').read_text())
         for kind, rank, first, last, _, name, _, lon, lat, _, areas, lines, *_ in data['items']:
-            if f'{name}|{first}' in self.city.get('moved', []):
+            if f'{name}|{"null" if first is None else first}' in self.city.get('moved', []):
                 continue
             rings = [np.cumsum(np.reshape(r, (-1, 2)), axis=0) / 1e6 for r in areas]
             shape = shapely.GeometryCollection()
@@ -115,8 +117,14 @@ class Town:
             if text == 'plots':
                 self.plots = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_1910.json').read_text())
                 continue
+            if text == 'measured':
+                self.measured = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_houses.json').read_text())
+                continue
             if text == 'vasserot':
                 self.survey()
+                continue
+            if text.startswith('part:'):
+                self.parts |= {int(code): (int(first), int(last), float(english), german == 'old') for code in text[5:].split('+')}
                 continue
             shapes = [self.part(p) for p in text.strip().split('+')]
             first, last = (int(v) if v else None for v in (first, last))
@@ -154,6 +162,8 @@ class Town:
             if part.geom_type != 'Polygon' or part.area < 20:
                 continue
             box = part.minimum_rotated_rectangle
+            # The library fails on a few outlines.
+            box = box if box.area > part.area * .9 else part.envelope
             (ax, az), (bx, bz), (cx, cz) = list(box.exterior.coords)[:3]
             long, broad = math.hypot(bx - ax, bz - az), math.hypot(cx - bx, cz - bz)
             ux, uz = (bx - ax) / long, (bz - az) / long
@@ -357,6 +367,9 @@ class Town:
 
     def build(self):
         self.read()
+        if self.parts:
+            self.register = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_houses.json').read_text())
+            self.rise, self.roof = (np.load(f'{SOURCES}/{self.name}_{k}.npy') for k in ('rise', 'roof'))
         self.wide, self.high = int(2 * self.x1), int(2 * self.z1)
         if self.city.get('timed'):
             houses = self.quarters()
@@ -543,12 +556,16 @@ class Town:
         wide = [16, 11, 8, 7]
         # What an old map shows of houses leaves room only for water, walls and the buildings that have a model of their own.
         real = None
-        built = [s for s in self.shapes if s[0] in 'hfw' or s[4] in self.city['models'] and s[0] not in 'rgoija']
-        mapped = self.sheet or self.plots or self.city.get('standing')
+        built = [s for s in self.shapes if s[0] in 'hfw' or self.city['models'].get(s[4], ['site'])[0] not in ('site', 'towers') and s[0] not in 'rgoija']
+        mapped = self.sheet or self.plots or self.measured or self.city.get('standing') or self.parts
         if mapped:
             for kind, rank, start, end, name, shape in built:
                 if shape.area or kind in 'hfw':
                     claim(shape, 9 if kind == 'h' and shape.area else 3 if kind in 'hw' else .5, start, end)
+        # Streets and squares that were cut through the old houses.
+        for kind, rank, start, end, name, shape in self.shapes:
+            if kind in 'ra' and name in self.city.get('cuts', []):
+                claim(shape, 1 if kind == 'a' else 6.5, start, end)
 
         def others():
             for kind, rank, start, end, name, shape in self.shapes:
@@ -562,13 +579,13 @@ class Town:
                     whole = shape if kind in 'aohfn' else unary_union([Polygon(p.exterior) for p in shapely.get_parts(shape) if p.geom_type == 'Polygon'])
                     claim(whole, 1 if kind in 'ao' else 3, start, end)
             for shape, offsets, start, end in self.rows:
-                if offsets.startswith('wood'):
+                if offsets.startswith(('wood', 'crowns')) or offsets == 'old':
                     continue
                 claim(shape, 2 if offsets.startswith('grove') else max(abs(float(v)) for v in offsets.split('@')[0].split(',')) + 3, start, end)
 
         houses, self.sure = [], 4
 
-        def put(x, z, ux, uz, long, broad, tall, start, end=None, spare=.06, rise=None):
+        def put(x, z, ux, uz, long, broad, tall, start, end=None, spare=.06, rise=None, roof=None):
             j, i = self.spots(x, z, ux, uz, long, broad)
             if taken[j, i].mean() > spare:
                 return False
@@ -584,7 +601,7 @@ class Town:
                 until[j, i] = np.minimum(until[j, i], start)
             else:
                 taken[j, i] = True
-            houses.append((x, z, ux, uz, long, broad, tall, start, stop if stop < 9999 else None, rise, self.sure))
+            houses.append((x, z, ux, uz, long, broad, tall, start, stop if stop < 9999 else None, rise, self.sure, *(() if roof is None else (roof, 0, 0))))
             return True
 
         def front(line, fronts, deep, tall, full, start, end, inward=1):
@@ -629,10 +646,16 @@ class Town:
                     for i, ring in enumerate((p.exterior, *p.interiors)):
                         yield LineString(ring.coords if ring.is_ccw == (i == 0) else ring.coords[::-1])
 
-        if self.sheet:
+        if self.sheet and 'plan' in self.sheet:
+            real = self.walled(put, front, outline)
+        elif self.sheet:
             real = self.known(put, front, outline)
         elif self.plots:
             real = self.homes(put)
+        elif self.measured:
+            real = self.scanned(put)
+        elif self.parts:
+            real = self.registered(put)
         elif mapped:
             real = self.outlines(put)
         others()
@@ -703,6 +726,122 @@ class Town:
             ground.append(shape)
         return unary_union([s.buffer(1) for s in ground])
 
+    def under(self, x, z, ux, uz, long, broad):
+        """Eaves, rise and colour of the roof over a rectangle, and whether its ridge runs along the first direction, from the survey."""
+        n, m = max(3, int(long * 1.6)), max(3, int(broad * 1.6))
+        a, b = np.meshgrid(np.linspace(-.5, .5, n) * max(1, long - 1.4), np.linspace(-.5, .5, m) * max(1, broad - 1.4), indexing='ij')
+        i = np.clip(((x + a * ux - b * uz + self.x1) * 2).astype(int), 0, self.rise.shape[1] - 1)
+        j = np.clip(((z + a * uz + b * ux + self.z1) * 2).astype(int), 0, self.rise.shape[0] - 1)
+        heights = self.rise[j, i] / 4
+        low, high = np.percentile(heights, [12, 94])
+        rise = (high - low) / .82
+        across, along = heights.mean(0).std(), heights.mean(1).std()
+        inks = self.roof[np.minimum(j // 2, self.roof.shape[0] - 1), np.minimum(i // 2, self.roof.shape[1] - 1)].reshape(-1, 3).astype(float)
+        light = inks.sum(1)
+        red, green, blue = np.median(inks[light >= np.median(light)], 0)
+        if green > red * 1.03 and green > blue * 1.0 and green + blue > 210:
+            ink = 4  # copper
+        elif red > green * 1.16 and red > blue * 1.2:
+            ink = 1 if red > 135 else 2  # red and brown tiles
+        else:
+            ink = 3 if red + green + blue > 480 else 5 if red + green + blue < 260 else 6  # light sheet, slate, grey sheet
+        return low - .12 * rise, rise, ink, across >= along
+
+    def registered(self, put):
+        """Houses whose outline, year, height and roof a survey knows. The lines `C ... part:` of the text file say for each part of the city
+        between which years its houses rose that were finished by 1919, from which height of the eaves on this holds, and whether older ones stood there
+        (old): then lower houses are as old as the town, and an invented one stood on the plot of a higher one. Returns the ground of all."""
+        random, ground = self.random, []
+        rows = [(when, part, shapely.make_valid(self.flat(Polygon(rings[0], [r for r in rings[1:] if len(r) > 3])))) for when, part, rings in self.register]
+        numbered = [r for r in rows if r[1] in self.parts]
+        near = shapely.STRtree([r[2] for r in numbered])
+        named = [(s[2], s[5]) for s in self.shapes if s[0] in 'txbs' and s[2] and not s[3] and s[5].area]
+        # Invented blocks tell what stood there before.
+        lanes = unary_union([b[1] for b in self.blocks if b[0] == 'B']).buffer(3)
+        for whole in (lanes, *(n[1] for n in named)):
+            shapely.prepare(whole)
+        for when, part, shape in rows:
+            if shape.area < 14:
+                continue
+            quarter = self.parts.get(part) or self.parts[numbered[near.nearest(shape.representative_point())][1]]
+            since, until, limit, old = quarter
+            bodies = [(b, self.under(*b)) for b in self.split(shape)]
+            if not bodies:
+                continue
+            eaves = max((b[4] * b[5], e) for b, (e, *_) in bodies)[1]
+            if eaves < 2:
+                continue
+            before, luck, middle = None, random.random(), shape.representative_point()
+            famous = next((y for y, whole in named if whole.contains(middle)), None)
+            self.sure = 0
+            if famous:
+                # The plan tells its year.
+                start = famous
+            elif when is None and (eaves <= 5 or not old):
+                # Sheds, workshops and halls without a number.
+                self.sure = 1
+                start = int(random.integers(since, 1960))
+            elif when and when > 1919:
+                # The register rounds many years up to 1945, 1960 and the tens that follow.
+                start = when - int(random.integers(1, {1945: 24, 1960: 14}.get(when, 9))) if when in (1945, 1960, 1970, 1980, 1990, 2000) else when
+                before = old and eaves > 9 and luck < .7 and start
+            elif when and when < 1919:
+                start = when
+                before = old and start
+            else:
+                self.sure = 1
+                high = eaves > limit
+                start = int(random.triangular(since, since + .62 * (until - since), until)) if high else 0 if old else int(random.integers(since - 15, until - 10))
+                before = high and old and start
+            before = before and not lanes.contains(middle) and before
+            sure = self.sure
+            for (x, z, ux, uz, long, broad), (tall, rise, ink, along) in bodies:
+                # Metal roofs came with the 19th century.
+                ink = 2 if start < 1860 and ink > 2 and not famous else ink
+                # Parts of one height keep it exactly.
+                tall = eaves if abs(tall - eaves) < 1.6 else tall
+                if tall < 2.2:
+                    continue
+                if not along:
+                    ux, uz, long, broad = -uz, ux, broad, long
+                if before and tall > 5:
+                    self.sure = 2
+                    put(x, z, ux, uz, long, broad, max(3.2, min(tall * .62, 11.5) * random.uniform(.85, 1.1)), 0, before, .2, min(broad * .45, 5), 2)
+                self.sure = sure
+                put(x, z, ux, uz, long, broad, min(31.8, tall), start, None, .2, float(np.clip(rise, 0, min(9, max(2, broad * .9)))) if rise > 1.1 else 0, ink)
+            ground.append(shape)
+        return unary_union([s.buffer(1) for s in ground])
+
+    def grown(self, houses):
+        """The trees that the survey sees: the highest points of all that is no house. Where a quarter of the time after 1850 lies, they came with it."""
+        from scipy import ndimage
+        built = np.zeros(self.rise.shape, bool)
+        for x, z, ux, uz, long, broad, *_ in houses:
+            a, b = np.meshgrid(np.arange(-long / 2 - 1.5, long / 2 + 1.5, .5), np.arange(-broad / 2 - 1.5, broad / 2 + 1.5, .5))
+            i, j = ((x + a * ux - b * uz + self.x1) * 2).astype(int), ((z + a * uz + b * ux + self.z1) * 2).astype(int)
+            built[np.clip(j, 0, built.shape[0] - 1), np.clip(i, 0, built.shape[1] - 1)] = True
+        for kind, _, start, end, name, shape in self.shapes:
+            if (shape.area and kind in 'hxtsbwf' or kind in 'xw') and name != 'Vyšehrad' and not end:
+                rows, columns, inside = self.mask(shape, 4 if shape.area else 9)
+                built[rows.start * 2:rows.stop * 2, columns.start * 2:columns.stop * 2] |= inside.repeat(2, 0).repeat(2, 1)
+        heights = ndimage.gaussian_filter(np.where(built, 0, self.rise).astype('f4'), 1.6)
+        top = (heights == ndimage.maximum_filter(heights, 21)) & (heights > 18)
+        young = [(s[2], s[5]) for s in self.shapes if s[0] == 'g' and s[2] and 1850 < s[2] < 1940 and s[5].area]
+        old = unary_union([s[5] for s in self.shapes if s[0] == 'g' and s[2] and s[2] < 1850 and s[5].area] + [s[0] for s in self.rows if s[1] == 'old'])
+        shapely.prepare(old)
+        for _, shape in young:
+            shapely.prepare(shape)
+        for j, i in zip(*np.nonzero(top)):
+            red, green, blue = self.roof[max(0, j // 2 - 1):j // 2 + 2, max(0, i // 2 - 1):i // 2 + 2].reshape(-1, 3).mean(0)
+            # Crowns are green, unlike masts and the roofs of sheds.
+            if green < red * 1.04 or green < blue * 1.04:
+                continue
+            x, z = (i + .5) / 2 - self.x1, (j + .5) / 2 - self.z1
+            tall = float(np.clip(self.rise[max(0, j - 2):j + 3, max(0, i - 2):i + 3].max() / 4, 4, 26))
+            at = Point(x, z)
+            start = None if old.contains(at) else next((s for s, g in young if g.contains(at)), None)
+            yield x, z, tall, start and start + int(self.random.integers(0, 40)), None
+
     def known(self, put, front, outline):
         """The houses that an old map shows: those that still stand as they were measured, the others as they are drawn, and blocks of closed
         fronts, of which only the outline is known: the usual width of a house divides them. Returns the ground of all."""
@@ -759,6 +898,74 @@ class Town:
                             front(piece, [8, 10, 12, 14] if old else [14, 16, 18, 21], 12.5, tall, .9 if old else .62, built, None)
         return unary_union([s.buffer(1) for s in [m[0] for m in measured] + drawn + blocks])
 
+    def walled(self, put, front, outline):
+        """A walled town on a plan that shows its blocks but not the single houses (scripts/frankfurtmap.py), and the suburbs as the survey of
+        today finds them. Quarters (C) say when houses came, how high they are, and what became of them:
+          old    narrow houses that mostly stayed      new   wider ones, most of which made room for higher ones between 1862 and 1912
+          gone   pulled down in the last year given    out   houses of today, built between the two years given
+        Returns the ground of all."""
+        random, last = self.random, self.city['span'][1]
+        quarters = [b for b in self.blocks if b[0] == 'C']
+        for _, shape, *_ in quarters:
+            shapely.prepare(shape)
+
+        def lay(rings):
+            return shapely.make_valid(self.flat(Polygon(rings[0], [r for r in rings[1:] if len(r) > 2])))
+
+        def quarter(at, *roles):
+            return next((q for q in quarters if q[6] in roles and q[1].contains(at)), None)
+        ground, self.fronts = [], []
+        for shape in map(lay, self.sheet['plan']):
+            home = quarter(shape.representative_point(), 'old', 'new', 'gone')
+            if not home:
+                continue
+            _, _, share, first, end, tall, role = home
+            self.fronts.append((first, shape))
+            ground.append(shape)
+            for part in shapely.get_parts(shape):
+                if part.geom_type != 'Polygon':
+                    continue
+                broad, self.sure = 2 * part.area / part.length, 2
+                if broad < 7 or part.area < 260:
+                    built = end if role == 'gone' else None if role == 'old' or random.random() < .4 else int(random.integers(1866, 1908))
+                    for x, z, ux, uz, long, thin in self.split(part):
+                        put(x, z, ux, uz, long, thin, tall * random.uniform(.6, 1), first, built, .2)
+                        if built and role == 'new':
+                            put(x, z, ux, uz, long, thin, min(16.5, 6 + long) * random.uniform(.85, 1.05), built, None, .2)
+                    continue
+                deep = min(12 if role == 'new' else 10.5, broad * .85)
+                for ring, inner in enumerate((.2, deep + 5.5)):
+                    if ring and (broad < 26 or role == 'new'):
+                        break
+                    for line in outline(part, inner):
+                        points = list(line.simplify(1.2).coords)
+                        for a, b in zip(points, points[1:]):
+                            # Each stretch of some 35 metres was renewed at one time.
+                            length = math.dist(a, b)
+                            parts = max(1, round(length / 35))
+                            for i in range(parts):
+                                piece = shapely.ops.substring(LineString([a, b]), length * i / parts, length * (i + 1) / parts)
+                                kept = role == 'gone' or random.random() < share
+                                again = end if role == 'gone' else None if kept else int(random.triangular(1862, 1890, 1912))
+                                front(piece, [4.8, 5.6, 6.6, 7.8, 9.5] if role != 'new' else [8, 10, 12, 14.5], deep, tall * (.72 if ring else 1), .9 if role != 'new' else .5, first, again)
+                                if again and not kept:
+                                    front(piece, [11, 13, 15.5, 18], deep + .8, 16.4 if role == 'new' else 14.8, .6, again, None)
+        # Whole outlines of today. What was built after the war only keeps its ground.
+        for rings, eaves, top, slope in self.sheet['measured']:
+            shape = lay(rings)
+            home = quarter(shape.representative_point(), 'out')
+            if not home or shape.area > 1500:
+                continue
+            _, _, _, first, end, tall, _ = home
+            start, size = int(random.triangular(first, first + (end - first) * .6, end)), shape.area
+            fits = slope > .35 and eaves < 21.5 and top < 30
+            self.sure = 0 if fits else 1
+            high = eaves if fits else (tall if size > 90 else 4.5 if size < 55 else 8) * random.uniform(.88, 1.08)
+            for x, z, ux, uz, long, broad in self.split(shape):
+                put(x, z, ux, uz, long, broad, max(2.6, min(high, 5 + 2.2 * min(long, broad))), start, None, .2, min(top - eaves, broad * .8) if fits else None)
+            ground.append(shape)
+        return unary_union([s.buffer(1) for s in ground])
+
     def homes(self, put):
         """The houses of a plan that draws every one of them (scripts/berlin1910.py), and what stood on their ground before. Known are the outline
         of about 1910, its yards, and the height of what still stands. When a house came follows from the quarter and from the size of its plot:
@@ -809,6 +1016,29 @@ class Town:
                 put(x, z, ux, uz, long, broad, max(2.8, min(own, 5 + 2.2 * min(long, broad))), now, None, .2, min(plot['rise'], broad * .8) if tall and 'rise' in plot else None)
         return unary_union([g.buffer(1) for g in ground])
 
+    def scanned(self, put):
+        """The houses of today and those before them on the same plots, as scripts/viennamap.py measured and derived them. Returns the ground of all."""
+        ground, squares = [], [(start, shape) for kind, _, start, last, _, shape in self.shapes if kind == 'a' or kind == 'o' and not last]
+        spots = shapely.points([self.place(h[0], h[1]) for h in self.measured['houses'] if h[4] * h[5] >= 45])
+        near = shapely.STRtree(spots)
+        for lon, lat, ux, uz, long, broad, tall, start, end, rise, sure in self.measured['houses']:
+            x, z = self.place(lon, lat)
+            # Stairs and sheds in the yards, and small bodies that stand alone like towers.
+            if long * broad < 45 or tall > 1.3 * broad and long * broad < 260 and len(near.query(Point(x, z), 'dwithin', 22)) - len(near.query(Point(x, z), 'dwithin', 4)) < 2:
+                continue
+            # Squares and parks of the town file stay free.
+            since = [a or 0 for a, square in squares if square.contains(Point(x, z))]
+            if since:
+                end = min(end or 9999, min(since))
+                if end <= (start or 0):
+                    continue
+            self.sure = sure
+            put(x, z, ux, uz, long, broad, tall, start, end, .2, rise)
+            if not end:
+                a, b = (long / 2 * ux, long / 2 * uz), (-broad / 2 * uz, broad / 2 * ux)
+                ground.append(Polygon([(x + s * a[0] + t * b[0], z + s * a[1] + t * b[1]) for s, t in ((1, 1), (1, -1), (-1, -1), (-1, 1))]))
+        return unary_union([g.buffer(1) for g in ground])
+
     def place(self, lon, lat):
         return (lon - self.lon0) * self.k, (self.lat0 - lat) * METRES
 
@@ -827,20 +1057,31 @@ class Town:
 
     def trees(self, dense, only, houses):
         random, out, taken = self.random, [], self.taken
+        if self.parts:
+            out = list(self.grown(houses))
+            print(len(out), 'trees')
+            return out
         for shape, how, start, end in self.rows:
             if how.startswith('wood'):
                 out += [(x, z, tall, start, end) for x, z, tall in self.wood(how[5:]) if shape.contains(Point(x, z))]
+                continue
+            if how == 'crowns':
+                # The measured trees of today.
+                shapely.prepare(shape)
+                spots = [(*self.place(lon, lat), tall) for lon, lat, tall in self.measured['crowns']]
+                out += [(x, z, tall, start, end) for x, z, tall in spots if shape.contains(Point(x, z))]
                 continue
             # How tall they are may follow behind an @.
             how, _, tall = how.partition('@')
             size = (float(tall) * .8, float(tall) * 1.2) if tall else None
             if how.startswith('grove'):
                 gap = float(how[5:] or 7.5)
+                loose = gap * .42 if self.measured else 1.5
                 for part in shapely.get_parts(shape):
                     west, north, east, south = part.bounds
                     for x in np.arange(west, east, gap):
                         for z in np.arange(north, south, gap):
-                            px, pz = x + random.uniform(-1.5, 1.5), z + random.uniform(-1.5, 1.5)
+                            px, pz = x + random.uniform(-loose, loose), z + random.uniform(-loose, loose)
                             if part.contains(Point(px, pz)):
                                 out.append((px, pz, random.uniform(*(size or (9, 14))), start, end))
                 continue
@@ -912,9 +1153,13 @@ class Town:
         return out
 
     def save(self, houses, trees):
-        known = self.sheet is not None
+        known, since = self.sheet is not None, self.city.get('pack', [1400])[0]
         if self.plots:
             print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, drawn on the plan of 1910, older on the same plot, invented')
+        if self.measured:
+            print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, on an outline of today, older on the same plot, invented')
+        if self.parts:
+            print([sum(h[10] == k for h in houses) for k in range(4)], 'with a year, without one, the lower house before, invented')
         if self.city.get('standing'):
             print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, on an outline of today, the same before 1755, invented')
         # What is known of each house beyond its size needs two more bytes. The highest bit of the count says so.
@@ -927,18 +1172,18 @@ class Town:
             # Directions count for half a turn only, so the street may come to lie on the other side.
             if angle < 0 or round(turn) == 256:
                 street = -street
-            row = (round(x * 4), round(z * 4), round(turn) % 256, min(255, round(long * 8)), min(255, round(broad * 8)), min(255, round(tall * 8)), year(int(start)), year(end, True))
-            rows[i] = (*row, 255 if rise is None else round(rise * 8), sure | kind << 3 | (street < 0) << 6 | corner << 7) if more else row
+            row = (round(x * 4), round(z * 4), round(turn) % 256, min(255, round(long * 8)), min(255, round(broad * 8)), min(255, round(tall * 8)), year(int(start), since=since), year(end, True, since))
+            rows[i] = (*row, 255 if rise is None else min(254, round(rise * 8)), sure | kind << 3 | (street < 0) << 6 | corner << 7) if more else row
         green = np.zeros(len(trees), dtype=[('x', '<i2'), ('z', '<i2'), ('h', 'u1'), ('first', 'u1'), ('last', 'u1'), ('_', 'u1')])
         for i, (x, z, tall, start, end) in enumerate(trees):
-            green[i] = (round(x * 4), round(z * 4), min(255, round(tall * 8)), year(start), year(end, True), 0)
+            green[i] = (round(x * 4), round(z * 4), min(255, round(tall * 8)), year(start, since=since), year(end, True, since), 0)
         out = root / f'public/plans/{self.name}-town.dem'
         out.write_bytes(b''.join(np.uint32(n).astype('<u4').tobytes() + r.tobytes() for n, r in ((len(rows) | more << 31, rows), (len(green), green))))
         data = {'items': self.items, 'roofs': self.roofs()}
         if known:
             # The blocks of closed fronts, for the streets around them: the year they stood, then rings with corners in half metres.
             data['blocks'] = [[start, *([round(v * 2) for p in ring.simplify(1).coords[:-1] for v in p] for part in shapely.get_parts(shape) if part.geom_type == 'Polygon' for ring in (part.exterior, *part.interiors))] for start, shape in self.fronts]
-            print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, drawn, along drawn blocks, on the ground of the first survey')
+            print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, drawn or on an outline of today, along drawn blocks, invented')
         text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
         (root / f'public/plans/{self.name}-town.json').write_text(text)
         print(out.stat().st_size, 'and', len(text), 'bytes')

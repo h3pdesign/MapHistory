@@ -125,7 +125,7 @@ export function build(k,ground){
 
 const BIG=['The Pharos in full','Der Pharos in voller Höhe']
 export const castle={
-  id:'pharos',name:['Lighthouse of Alexandria','Leuchtturm von Alexandria'],place:['Alexandria, Egypt','Alexandria, Ägypten'],spot:[29.885097,31.214469],zero:0,dem:'pharos',usual:-280,seed:47,reach:135,wide:30,grid:{step:2.6,till:3300},lands:LANDS,sea:{y:0,ink:'#2b6f86'},farthest:5200,roam:[-1800,-900,3200,3700],fires:[[0,101.8,0,44,-280,795]],
+  id:'pharos',name:['Lighthouse of Alexandria','Leuchtturm von Alexandria'],place:['Alexandria, Egypt','Alexandria, Ägypten'],spot:[29.885097,31.214469],zero:0,dem:'pharos',usual:-280,seed:47,reach:135,wide:30,grid:{step:2.6,till:3300},lands:LANDS,sea:{y:0,ink:'#2b6f86'},farthest:5200,pan:[-1800,-900,3200,3700],fires:[[0,101.8,0,44,-280,795]],
   soil:{uGrass:'#b3a87c',uDry:'#d3c196',uSoil:'#c2ab7e',uRock:'#c9b993',uTree:'#7d8052',uFields:0},sun:[222,40],air:['#4f93d6','#dfe8ec'],haze:.00009,field:[0,0,170,170],
   stages:[
     [-290,['Building site','Baustelle'],['The base is laid on the rock of the islet, ships bring stone. Everything here is reconstructed.','Der Sockel liegt auf dem Felsen der Insel, Schiffe bringen Stein. Alles hier ist rekonstruiert.']],

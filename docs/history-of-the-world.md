@@ -197,6 +197,19 @@ Berlin opens with the link `#berlin-3d` and shows the years 1690 to 1940, first 
 
 `scripts/city3d.py berlin` makes the ground and the far river, `scripts/cityhouses.py SOURCES berlin` the houses.
 
+### Vienna in 3D
+
+Vienna opens with the link `#vienna-3d` and shows the years 1700 to 1938, first 1913, from Schönbrunn to the Prater. It grows from the walled seat of the emperors, with the open glacis around it, to the city of the Ringstrasse.
+
+- **Houses:** `scripts/viennamap.py` takes the outlines of today from Overture Maps (ODbL) and measures walls, roofs and trees in the laser scan of the Federal Office of Metrology and Surveying ([BEV](https://data.bev.gv.at/), 1 m, CC BY 4.0). Modern blocks are cut to the height of the old building code, later quarters left out.
+- **Years:** when a single house was built is not known. Its year is drawn by lot from the decades in which its quarter grew, and a lower house stands on the plot before. A list of building years would be the best next step.
+- **Great buildings** (`src/viennaModels.js`, `src/stephansdom.js`): St Stephen's with its tiled roof, the Hofburg wing by wing, opera, both museums, parliament, town hall, Burgtheater, university, Votive Church, St Charles's, St Peter's, both Belvederes, exchange, Secession, giant wheel, the Rotunda of 1873, some twenty more churches, palaces and the stations. Bodies and heights come from the laser scan, details from photographs. Schönbrunn with garden and Gloriette is the drawing of the castle museum, taken over by `scripts/kassel-park.mjs vienna`.
+- **Places:** `data/plans/vienna-town.txt` holds what the city plan lacks: wings, vanished buildings, bastions, gates, glacis, the River Wien, bridges, parks and rows of trees. `moved` in `src/vienna3d.js` names the plan's own buildings that it replaces.
+- **Estimated:** outlines and heights of vanished stations, theatres and the Leopoldstadt Temple; height of the bastions; gates; width of the River Wien before 1899.
+- **Weak points:** no ditch, ravelins or outer works before the walls; streets of today in all years; the fairground of the Prater, trams and the city railway are missing; the wood of the Prater is invented.
+
+`scripts/city3d.py vienna` makes the ground and the far river, `scripts/cityhouses.py SOURCES vienna` the houses.
+
 ### Kassel in 3D
 
 Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 1930, from the Fulda over the avenue Wilhelmshöher Allee to Wilhelmshöhe Palace, the Bergpark and the Hercules. It ends before the night of 22 October 1943, in which most of the inner city burnt.
@@ -232,6 +245,33 @@ Flensburg opens with the link `#flensburg-3d` and shows the years 1600 to 1939, 
 - **Weak points:** Duburg Castle and the first station are free drawings at their place; the years of the old post office, the Danish school and the mills are estimates; rum and sugar houses are not marked; the ships are invented.
 
 `src/flensburg3d.js` describes the city. `scripts/city3d.py flensburg` makes the ground and the far fjord, `scripts/cityhouses.py SOURCES flensburg` the houses and trees.
+
+### Frankfurt in 3D
+
+Frankfurt opens with the link `#frankfurt-3d` and shows the years 1750 to 1943, first 1930, from the main station to the market hall in the East End. It ends before the raids of March 1944, in which the Old Town burnt.
+
+- **Plan of about 1844** (Bauerkeller, [David Rumsey Map Collection](https://www.davidrumsey.com/), list no. 12210.001): `scripts/frankfurtmap.py` reads its 680 blocks and 58 public buildings by their colours. It fits today's survey to within one to ten metres. About 9,100 houses stand along the edges of its blocks inside the ramparts and in Sachsenhausen; their division and height are derived.
+- **Outside the ring of gardens** each house has its outline of today: about 13,200 with the roof measured in Hesse's 3D survey (LoD2) where it is steep and low enough to be from before the war, 11,800 with an estimated height. Their years are spread over the time in which the quarter was built.
+- **Streets cut later** (`cuts` in `src/frankfurt3d.js`), among them Braubachstraße (1905), Bethmannstraße (1899), Kaiserstraße and the new end of the Zeil, take the houses on their ground away in their year.
+- **Great buildings** (`src/frankfurtModels.js`): Römer, cathedral (before and after the fire of 1867), Paulskirche, New Town Hall, churches and monasteries, Saalhof, Goethe's birthplace, Hauptwache, Thurn und Taxis, opera, exchanges, theatres, main station and the three older ones, post office, four synagogues, market hall, I.G. Farben Building and the bridges. Standing ones have the length, place and height of the survey. The look is drawn freely from what old views are known to show.
+- **Houses** (`src/frankfurtHouses.js`): timber-framed in the Old Town, most behind plaster or slates, with roofs of slate. Which house looked how is invented.
+- **Places:** `data/plans/frankfurt-town.txt` sets what the city plan has only as a point or somewhat off; `moved` in `src/frankfurt3d.js` names those.
+- **Weak points:** heights of vanished buildings, the lost synagogues, the stations of 1839 to 1850, the old churches of St Peter and the Magi, the place of the smaller town hall tower and the outline of the ramparts are estimates; no trams; streets outside the old city are those of today.
+
+`scripts/city3d.py frankfurt` makes the ground and the far river, `scripts/frankfurtmap.py SOURCES` the blocks, `scripts/cityhouses.py SOURCES frankfurt` the houses and trees.
+
+### Prague in 3D
+
+Prague opens with the link `#prague-3d` and shows the years 1760 to 2026, first today, from the castle and Petřín hill over Charles Bridge to Vyšehrad, Karlín, Žižkov and Vinohrady.
+
+- **Survey of Czechia** ([ČÚZK](https://geoportal.cuzk.gov.cz/), CC BY 4.0, read on 2026-12-28): `scripts/prague_survey.py` takes the outlines and years of all buildings from the register RÚIAN, the heights from the surface model DMP minus the ground DMR 5G, and the colours of the roofs from the aerial picture. The house of a plot gets its real eaves, rise and direction of the roof.
+- **Years:** 9,300 pieces of houses have a year in the register, which only knows those since 1920. The 14,000 older ones have an estimated year within the time in which their quarter grew (lines `C ... part:` of `data/plans/prague-town.txt`). On 4,500 of them a lower house stood before; it is invented.
+- **The Jewish Town** until 1896 is invented on lanes drawn at random; only synagogues, town hall and cemetery have their place.
+- **Great buildings** (`src/pragueModels.js`): about 30 are drawn whole, among them Charles Bridge with its towers and statues, Old Town Hall, Týn Church, both churches of Saint Nicholas, Powder Tower, Municipal House, National Theatre, National Museum, main station, Rudolfinum, Dancing House, television tower and Vyšehrad. About 20 more churches and palaces are made of the surveyed houses and get their towers and domes from the model `towers`. Plans and heights up to 64 metres come from the survey; the heights of Old Town Hall, Powder Tower, Petřín Tower and Saint Nicholas have a [source](https://prague.eu/en/2024/04/08/the-towers-of-prague). The tips of Týn Church, National Museum, New Town Hall, the churches in Karlín and Žižkov and the television tower are usual figures without a source here.
+- **Castle and Saint Vitus** are the model of the museum of castles: `node scripts/kassel-park.mjs prague` writes it to `public/plans/prague-park.dem`; run it again when `praguecastle.js` or `vitus.js` changes. Nave and western towers appear in 1905, an estimate within the building of 1873 to 1929.
+- **Weak points:** the city ends at its frame, with fields beyond even today; streets, river and trees are those of today in every year; no weirs, no trams; the first bridges of the 19th century look like those of today.
+
+`src/prague3d.js` describes the city. `scripts/city3d.py prague` makes the ground and the far river, `scripts/cityhouses.py SOURCES prague` the houses and trees.
 
 ### Lisbon in 3D
 

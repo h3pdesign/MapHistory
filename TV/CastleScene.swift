@@ -189,7 +189,8 @@ final class CastleScene {
     private func held(_ p:Pose)->Pose {
         var p=p
         p.far=max(6,min(plan.farthest,p.far));p.up=max(0.6,min(88,p.up))
-        p.at.x=max(-900,min(900,p.at.x));p.at.z=max(-900,min(900,p.at.z))
+        let pan=plan.pan ?? [-900,-900,900,900]
+        p.at.x=max(pan[0],min(pan[2],p.at.x));p.at.z=max(pan[1],min(pan[3],p.at.z))
         return p
     }
 
