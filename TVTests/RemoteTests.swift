@@ -409,6 +409,55 @@ final class RemoteTests: XCTestCase {
         XCTAssertTrue(app.buttons["Back to the timeline"].waitForNonExistence(timeout:10))
     }
 
+    /// The fleets of the Seven Years' War play from the start page. The player offers the other wars and voyages, and the card of a battle opens its day.
+    func testFleets() {
+        let app=launch("fleets")
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:30))
+        XCTAssertTrue(app.staticTexts["1 / 27"].exists)
+        remote.press(.playPause)
+        let war=app.buttons["seaWar"]
+        focus(war,.down,in:app)
+        remote.press(.select)
+        // The rows of a menu are cells. The first one has the focus.
+        let lusitania=app.otherElements["Lusitania, 1915"]
+        XCTAssertTrue(lusitania.waitForExistence(timeout:10))
+        snapshot("The wars and voyages to choose from")
+        for _ in 0..<3 {remote.press(.down);usleep(400_000)}
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["1 / 27"].waitForNonExistence(timeout:20))
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout:20))
+        sleep(4)
+        snapshot("The Lusitania")
+        // The next one belongs to the same map.
+        focus(war,.down,in:app)
+        remote.press(.select)
+        let doria=app.otherElements["Andrea Doria, 1956"]
+        XCTAssertTrue(doria.waitForExistence(timeout:10))
+        usleep(600_000)
+        for _ in 0..<4 {remote.press(.down);usleep(400_000)}
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["1 / 9"].waitForExistence(timeout:20))
+        sleep(3)
+        snapshot("The Andrea Doria")
+        remote.press(.menu)
+        XCTAssertTrue(war.waitForNonExistence(timeout:10))
+    }
+    func testFleetsOnTheDay() {
+        let app=launch("history",["-find","Quiberon"])
+        let row=app.buttons.matching(NSPredicate(format:"label CONTAINS 'Quiberon' AND label CONTAINS '1759 CE'")).firstMatch
+        focus(row,.down,in:app)
+        remote.press(.select)
+        let day=app.buttons["See the fleets on that day"]
+        XCTAssertTrue(day.waitForExistence(timeout:10))
+        remote.press(.right)
+        focus(day,.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["18 / 27"].waitForExistence(timeout:20))
+        XCTAssertTrue(app.buttons["Play"].exists)
+        sleep(3)
+        snapshot("The fleets on the day of the battle")
+    }
+
     /// The siege of Dybbøl plays step by step from the panel of its map.
     func testSiege() {
         let app=launch("history",["-region","6"])
@@ -1862,6 +1911,26 @@ final class RemoteTests: XCTestCase {
         remote.press(.menu)
         sleep(2)
         XCTAssertTrue(app.buttons["turnAirship"].hasFocus)
+        // The covering turns clear and shows the frame, and the propellers run with the sound of the engines.
+        let look=app.buttons["lookInside"]
+        focus(look,.left,in:app)
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == '1'"),evaluatedWith:look)
+        waitForExpectations(timeout:30)
+        sleep(1)
+        XCTAssertTrue(look.hasFocus)
+        snapshot("Below the covering of the airship")
+        remote.press(.select)
+        expectation(for:NSPredicate(format:"value == '0'"),evaluatedWith:look)
+        waitForExpectations(timeout:30)
+        let engine=app.buttons["runMotor"]
+        focus(engine,.left,in:app)
+        remote.press(.select)
+        sleep(3)
+        XCTAssertEqual(engine.value as? String,"1")
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(engine.value as? String,"0")
     }
     func testRaidsMap() {
         let app=launch("history",["-region","ĉ"])

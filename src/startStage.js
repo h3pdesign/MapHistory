@@ -2,6 +2,7 @@
 // of one card, with its name, years and a sentence, and changes by itself, with the arrows, a swipe, or the card under the mouse.
 import {createElement,ArrowRight,ChevronLeft,ChevronRight} from 'lucide'
 import {language} from './i18n.js'
+import {locate} from './files.js'
 
 const t=(en,de)=>language==='de'?de:en
 const safe=text=>text.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')
@@ -13,7 +14,7 @@ const loadTexts=()=>loading??=import('virtual:start-texts').then(m=>{texts=m.def
 /** What a card gives the picture above it: the large picture, and its sentence or the key of one in scripts/start-texts.mjs. */
 export const shows=(large,{text,about}={})=>` data-large="${large}"${text?` data-text="${safe(text)}"`:''}${about?` data-about="${about}"`:''}`
 /** Cards with a small picture, in rows that scroll sideways: [address, name, years, small picture, large one with its sentence]. */
-export const cards=rows=>rows.map(([to,name,years,small,large])=>`<li><a href="${to}"${large}>${small?`<img src="${small}" alt="" loading="lazy">`:''}<span><strong>${name}</strong><small>${years}</small></span></a></li>`).join('')
+export const cards=rows=>rows.map(([to,name,years,small,large])=>`<li><a href="${to}"${large}>${small?`<img src="${locate(small)}" alt="" loading="lazy">`:''}<span><strong>${name}</strong><small>${years}</small></span></a></li>`).join('')
 /** kind: 'figures' for people and 'tables' for battles, which stand on a plain ground. Others fill the picture. */
 export const stage=(kind='')=>`<div class="stage ${kind}"><a class="view"><span class="told"><strong></strong><small></small><span></span></span></a>
   <div class="turns"><button type="button" data-turn="-1" aria-label="${t('Previous picture','Vorheriges Bild')}">${createElement(ChevronLeft).outerHTML}</button><button type="button" data-turn="1" aria-label="${t('Next picture','Nächstes Bild')}">${createElement(ChevronRight).outerHTML}</button></div></div>`
