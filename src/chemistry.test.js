@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 import {elements,halls,stateAt} from './chemistry/elements.js'
 import {experiments} from './chemistry/labList.js'
-import {lines} from './chemistry/lines.js'
+import {haze,signs as burning} from './chemistry/labs/fire.js'
+import {bands,lines} from './chemistry/lines.js'
 import {boil,freed,holds,massOf,metals,MOLAR,salts,share,splitting,voltage,volumeOf} from './chemistry/labs/laws.js'
 import {arms,filled,formula,known,nameOf,signOf} from './chemistry/labs/molecules.js'
 import {ideas,readMix,shelved} from './chemistry/mix.js'
@@ -41,6 +42,11 @@ test('every experiment has its code, a picture, texts in two languages and leads
     assert.ok(signs.every(s=>elements.some(e=>e.sign===s)),id)
     if(entry)assert.ok(entries.has(entry),entry)
   }
+})
+test('every element in the flame has something to show in the spectroscope',()=>{
+  assert.deepEqual(experiments.find(e=>e.id==='flames').signs,burning)
+  for(const sign of burning)assert.ok(lines[sign]||bands[sign]||haze[sign],sign)
+  for(const [nm,power] of Object.values(bands).flat())assert.ok(nm>385&&nm<785&&power>0&&power<=1)
 })
 test('the laws of the laboratory give the measured values',()=>{
   near(freed(1,96485,2),.5,1e-4);near(freed(1,600,2)*MOLAR,74.8,.1)
