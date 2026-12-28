@@ -23,24 +23,33 @@ if(p.z>.13&&p.x>.014&&p.x<.046&&abs(p.y-1.5275)<.012){
   diffuseColor.rgb=mix(diffuseColor.rgb,eye,open);wet=max(wet,open);
   diffuseColor.rgb*=1.-.75*(1.-smoothstep(.0003,.0011,abs(p.y-up-.0003)))*smoothstep(.0,.25,arc);diffuseColor.rgb*=1.-.3*(1.-smoothstep(.0002,.0008,abs(p.y-low)))*smoothstep(.3,.7,arc);
 }}`
+// The depth of living skin: hollows are darker and redder, veins shine through on arms, hands and feet, and the man has the shadow of a beard.
+const depth=`{vec3 p=vec3(abs(vRest.x),vRest.yz);float dark=clamp(vHollow,0.,1.),high=clamp(-vHollow,0.,1.);
+diffuseColor.rgb*=mix(vec3(1.),vec3(.62,.44,.38),dark*.55);diffuseColor.rgb*=1.+high*vec3(.07,.06,.05);
+float cloud=n3(vRest*38.)*.6+n3(vRest*95.)*.4;diffuseColor.rgb*=mix(vec3(.97,.925,.915),vec3(1.02,1.015,1.),smoothstep(.3,.7,cloud));
+float arm=smoothstep(.17,.215,p.x)*(1.-smoothstep(1.02,1.12,p.y)),foot=1.-smoothstep(.1,.3,p.y),bend=n3(vRest*vec3(30.,16.,30.))*1.3,vein=(1.-smoothstep(.0,.05,abs(n3(vRest*vec3(34.,11.,34.)+bend)-.5)))*max(arm*.5,foot*.35);
+diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.72,.82,.84),vein);
+float jaw=smoothstep(1.425,1.445,p.y)*(1.-smoothstep(1.478,1.5,p.y-p.x*.42))*smoothstep(.085,.12,p.z),beard=jaw*manly*(1.-smoothstep(.02,.0,abs(p.y-1.47))*step(p.x,.02)*.6);
+diffuseColor.rgb*=mix(vec3(1.),vec3(.76,.77,.79),beard*(.55+.45*step(.52,n3(vRest*2600.))));}`
 // Nails of fingers and toes: NAILS holds middle, way to the tip and way up of each, with half its length and width.
 export const nail=count=>`if(vRest.y<.05||(vRest.y<.9&&abs(vRest.x)>.2))for(int i=0;i<${count};i++){vec3 d=vRest-nailAt[i];if(dot(d,d)>.0004)continue;vec3 way=nailWay[i].xyz,up=nailUp[i].xyz;float v=dot(d,way)/nailWay[i].w,u=dot(d,cross(way,up))/nailUp[i].w;if(dot(d,up)<-.0045)continue;
   float tip=v>0.?.75:1.,edge=pow(abs(u),3.)+pow(abs(v)*mix(1.,.95,tip),3.),e=.06,on=1.-smoothstep(1.-e,1.+e,edge);
   diffuseColor.rgb*=1.-.3*(1.-smoothstep(.0,.35,abs(edge-1.08)));diffuseColor.rgb=mix(diffuseColor.rgb,mix(mix(vec3(.83,.55,.48),vec3(.86,.67,.6),1.-smoothstep(-.75,-.5,v+u*u*.3)),vec3(.86,.77,.68),smoothstep(.62,.74,v+u*u*.15)),on*.6);wet=max(wet,on*.35);}`
 /** Gives a standard material the look of a tissue. size: width of its grain in units of the model. vessels: how clearly a net of blood vessels shows. */
-export function tissue(m,{kind='organ',size=.0012,vessels=0,deep=1,nails=0}={}){
-  const [coat,shade,relief]=kinds[kind],fibre=kind==='fibre'
+export function tissue(m,{kind='organ',size=.0012,vessels=0,deep=1,nails=0,manly}={}){
+  const [coat,shade,relief]=kinds[kind],fibre=kind==='fibre',live=!!manly
   m.onBeforeCompile=s=>{
+    if(live)s.uniforms.manly=manly
     if(nails)Object.assign(s.uniforms,{nailAt:{value:nails.map(n=>new T.Vector3(...n.slice(0,3)))},nailWay:{value:nails.map(n=>new T.Vector4(...n.slice(3,6),n[9]))},nailUp:{value:nails.map(n=>new T.Vector4(...n.slice(6,9),n[10]))}})
-    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'attribute vec3 grain;varying vec3 vGrain;':''}`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvRest=position;vBent=normalMatrix;${fibre?'vGrain=grain;':''}`)
-    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'varying vec3 vGrain;':''}${nails?`uniform vec3 nailAt[${nails.length}];uniform vec4 nailWay[${nails.length}],nailUp[${nails.length}];`:''}float coatHigh,coatFar;vec3 coatAt;${noise}${coat}`)
-      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}${kind==='skin'?`float wet=0.;${blush}${nails?nail(nails.length):''}`:''}`)
+    s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'attribute vec3 grain;varying vec3 vGrain;':''}${live?'attribute float hollow;varying float vHollow;':''}`).replace('#include <begin_vertex>',`#include <begin_vertex>\nvRest=position;vBent=normalMatrix;${fibre?'vGrain=grain;':''}${live?'vHollow=hollow;':''}`)
+    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vRest;varying mat3 vBent;${fibre?'varying vec3 vGrain;':''}${nails?`uniform vec3 nailAt[${nails.length}];uniform vec4 nailWay[${nails.length}],nailUp[${nails.length}];`:''}${live?'uniform float manly;varying float vHollow;':''}float coatHigh,coatFar;vec3 coatAt;${noise}${coat}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>\ncoatAt=vRest/${size.toFixed(6)};coatFar=1.-smoothstep(.35,1.6,length(fwidth(coatAt)));coatHigh=mix(.5,coat(coatAt),coatFar);diffuseColor.rgb*=${shade}*coatHigh;${vessels?`{vec3 v=coatAt*.13+n3(coatAt*.3)*.7;float net=(1.-smoothstep(.0,.045,abs(n3(v)-.5)))*.8+(1.-smoothstep(.0,.05,abs(n3(v*2.3+7.)-.5)))*.4;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.03,.05),net*${vessels.toFixed(2)}*coatFar);}`:''}${kind==='skin'?`float wet=0.;${live?depth:''}${blush}${nails?nail(nails.length):''}`:''}`)
       .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>${kind==='skin'?'\nroughnessFactor*=1.-.8*wet;':''}`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         if(coatFar>.02){vec3 slope=vec3(coat(coatAt+vec3(.25,0,0)),coat(coatAt+vec3(0,.25,0)),coat(coatAt+vec3(0,0,.25)))-coat(coatAt);vec3 lean=vBent*slope*${(relief*deep).toFixed(3)}*coatFar;normal=normalize(normal-lean+normal*dot(normal,lean));}`)
   }
   m.userData.tissue={size,vessels}
-  m.customProgramCacheKey=()=>['tissue',kind,size,vessels,deep,!!nails].join()
+  m.customProgramCacheKey=()=>['tissue',kind,size,vessels,deep,!!nails,live].join()
   return m
 }
 /** Tells every point of a mesh which way its fibres run: the long axis of the piece that it belongs to. */
@@ -57,4 +66,13 @@ export function grain(g){
   }
   const out=new Float32Array(n*3);for(let i=0;i<n;i++)out.set(ways.get(root(i)),i*3)
   g.setAttribute('grain',new T.BufferAttribute(out,3))
+}
+/** Tells every point of the skin how hollow (above 0) or raised it is. The groin stays plain. */
+export function hollow(g){
+  const at=g.attributes.position.array,n=g.attributes.normal.array,ix=g.index.array,m=at.length/3,many=new Uint8Array(m);let own=new Float32Array(m)
+  for(let k=0;k<ix.length;k+=3)for(let c=0;c<3;c++){const a=ix[k+c],b=ix[k+(c+1)%3];for(const [i,j] of [[a,b],[b,a]]){const x=at[j*3]-at[i*3],y=at[j*3+1]-at[i*3+1],z=at[j*3+2]-at[i*3+2];own[i]+=(x*n[i*3]+y*n[i*3+1]+z*n[i*3+2])/Math.max(x*x+y*y+z*z,1e-6);many[i]++}}
+  for(let i=0;i<m;i++)own[i]=Math.max(-90,Math.min(90,own[i]/(many[i]||1)))
+  for(let t=0;t<5;t++){const next=own.slice(),seen=new Uint8Array(m).fill(1);for(let k=0;k<ix.length;k++){const i=ix[k],j=ix[k-k%3+(k+1)%3];next[i]+=own[j];seen[i]++}for(let i=0;i<m;i++)next[i]/=seen[i];own=next}
+  for(let i=0;i<m;i++){const x=Math.abs(at[i*3]),y=at[i*3+1];own[i]=x<.1&&y>.68&&y<.85?0:own[i]/(x<.025&&y>1.35&&y<1.43?70:22)}
+  g.setAttribute('hollow',new T.BufferAttribute(own,1))
 }

@@ -24,9 +24,12 @@ import math
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 import zipfile
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pyarrow.parquet as parquet
@@ -97,15 +100,15 @@ class Distant(io.RawIOBase):
         return len(block)
 
 
-def packed(url, wanted):
-    """Files of an archive on a server whose name holds one of the wanted words."""
-    note = cache / (re.sub(r'\W', '_', url)[-90:] + '.names')
+def packed(url, wanted, mark=''):
+    """Files of an archive on a server whose name holds one of the wanted words. mark: tells apart what was asked of one archive."""
+    note = cache / (re.sub(r'\W', '_', url)[-90:] + mark + '.names')
     if not note.exists():
         cache.mkdir(exist_ok=True, parents=True)
         # Mecklenburg sends only whole archives.
         source = fetch(url, re.sub(r'.*file=', '', url)) if 'file=' in url else io.BufferedReader(Distant(url), 1 << 22)
         with zipfile.ZipFile(source) as archive:
-            names = [n for n in archive.namelist() if n.endswith(('.gml', '.xml', '.tif', '.xyz')) and not n.endswith('.aux.xml') and any(w in n for w in wanted)]
+            names = [n for n in archive.namelist() if n.endswith(('.gml', '.xml', '.tif', '.xyz', '.jpg')) and not n.endswith('.aux.xml') and any(w in n for w in wanted)]
             for name in names:
                 file = cache / name.rsplit('/', 1)[-1]
                 if not file.exists():
@@ -150,6 +153,16 @@ def gridded(raw, zone):
     return file
 
 
+def seated(raw, zone):
+    """A picture of 1 km whose place stands only in its name, as in dop20rgbi_32_528_5693_1_he.jpg."""
+    file = raw.with_suffix('.tif')
+    if not file.exists():
+        e, n = (int(v) for v in raw.stem.split('_')[2:4])
+        with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=data.width, height=data.height, count=3, dtype='uint8', crs=zone, transform=from_origin(e * 1000, n * 1000 + 1000, 1000 / data.width, 1000 / data.height)) as out:
+            out.write(data.read([1, 2, 3]))
+    return file
+
+
 def pictured(url, name, x, y, zone, reach=265, size=1325):
     """The same for a picture of a map service, which carries no place."""
     w, s, e, n = (round(v) for v in (x - reach, y - reach, x + reach, y + reach))
@@ -159,6 +172,43 @@ def pictured(url, name, x, y, zone, reach=265, size=1325):
         with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=size, height=size, count=3, dtype='uint8', crs=zone, transform=from_origin(w, n, (e - w) / size, (n - s) / size)) as out:
             out.write(data.read([1, 2, 3]))
     return file
+
+
+# The colours in which Berlin draws the height of its trees, and the metres in the middle of each class.
+CROWNS = {(163, 255, 115): 2, (85, 255, 0): 4, (76, 230, 0): 7.5, (56, 168, 0): 12.5, (112, 168, 0): 17.5, (38, 115, 0): 22.5, (125, 112, 68): 27}
+
+
+def crowns(x, y, east, north):
+    """The height of the trees in summer around a place in Berlin, whose surface model was flown before the leaves came out: squares of 500 m."""
+    files = []
+    for e in range(int((x - east) // 500), int((x + east) // 500) + 1):
+        for n in range(int((y - north) // 500), int((y + north) // 500) + 1):
+            w, s = e * 500, n * 500
+            url = BERLIN + 'services/wms/ua_vegetationshoehen_2020' + MAP.format('c_vegetationshoehe_2020_raster', 25833)
+            raw = fetch(url.format(w=w, s=s, e=w + 500, n=s + 500, size=500), f'crowns_be_{w}_{s}.png')
+            file = raw.with_suffix('.tif')
+            if not file.exists():
+                # The picture comes with a list of its colours.
+                with rasterio.open(raw) as data, rasterio.open(file, 'w', driver='GTiff', width=500, height=500, count=1, dtype='float32', crs=25833, transform=from_origin(w, s + 500, 1, 1)) as out:
+                    out.write(np.array([CROWNS.get(data.colormap(1).get(i, ())[:3], 0) for i in range(256)], 'float32')[data.read(1)], 1)
+            files.append(file)
+    return files
+
+
+def planted(tall, metres, least=2.6):
+    """Trees that fill the crowns of a wood seen from above, the highest first, each with room for its own crown: rows, columns and heights."""
+    rows, cols = np.nonzero(tall > least)
+    order = np.argsort(-(tall[rows, cols] + np.random.default_rng(5).random(len(rows)) * 3))
+    free, out = np.ones(tall.shape, bool), []
+    for i, j in zip(rows[order].tolist(), cols[order].tolist()):
+        if free[i, j]:
+            out.append((i, j, float(tall[i, j])))
+            reach = max(2.2, .43 * tall[i, j]) / metres
+            k = math.ceil(reach)
+            a, b = max(0, i - k), max(0, j - k)
+            y, x = np.ogrid[a:min(tall.shape[0], i + k + 1), b:min(tall.shape[1], j + k + 1)]
+            free[a:i + k + 1, b:j + k + 1] &= (y - i) ** 2 + (x - j) ** 2 > reach ** 2
+    return out
 
 
 def listed(folder, start):
@@ -191,6 +241,22 @@ def rhine(kind, start, x, y, reach, size=1):
     found = [(kind, listed(RHINE + kind, start.format(e, n))) for e, n in each(x, y, reach, size)]
     # The pictures are large, so only parts of them are read.
     return [f'/vsicurl/{RHINE}{folder}{name}' if name.endswith('.jp2') else fetch(RHINE + folder + name) for folder, name in found if name]
+
+
+# Hesse packs each kind of data by municipality: its name there, and about where its castle lies, in kilometres. Add a line for a new one; the names stand at
+# https://gds.hessen.de/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter?path=3D-Daten and further down its links.
+HESSE = {'Landkreis Kassel/Calden': (529, 5694), 'Kreisfreie Stadt Kassel/Kassel': (530, 5685), 'Landkreis Hersfeld-Rotenburg/Friedewald': (561, 5637)}
+
+
+def hesse(kind, end, x, y, reach):
+    """Tiles of 1 km out of the archive of the nearest municipality in HESSE; its address holds the day in Germany."""
+    place = min(HESSE, key=lambda p: math.hypot(HESSE[p][0] - x / 1000, HESSE[p][1] - y / 1000))
+    assert math.hypot(HESSE[place][0] - x / 1000, HESSE[place][1] - y / 1000) < 12, 'add the municipality to HESSE'
+    day = datetime.now(ZoneInfo('Europe/Berlin')).strftime('%Y%m%d')
+    url = 'https://gds.hessen.de/downloadcenter/' + urllib.parse.quote(f'{day}/{kind}/{place}{end}.zip')
+    # Names begin in many ways, but an archive holds one kind of file; houses lie in a single one.
+    pick = [f'_32_{e}_{n}_' for e, n in each(x, y, reach, 1)] if reach else ['.gml']
+    return [seated(f, 25832) if f.suffix == '.jpg' else f for f in packed(url, pick, f'_{x:.0f}_{y:.0f}_{reach}')]
 
 
 def swiss(collection, ending, x, y, reach):
@@ -227,6 +293,10 @@ OFFICES = {
            lambda x, y: [f for e, n in each(x, y, 270, 2) for f in packed(f'{SAXONY}JCcXyifaNdLDnxZ/dgm1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
            lambda x, y: [f for e, n in each(x, y, 255, 2) for f in packed(f'{SAXONY}S6wwnFwX7882sZm/dom1_33{e}_{n}_2_sn_tiff.zip', ['.tif'])],
            lambda x, y: [pictured('https://geodienste.sachsen.de/wms_geosn_dop-rgb/guest' + MAP.format('sn_dop_020', 25833), 'dop_sn', x, y, 25833)]),
+    'he': (25832, lambda x, y, r: hesse('3D-Daten/3D-Gebäudemodelle/3D-Gebäudemodelle LoD2', '-LoD2', x, y, 0),
+           lambda x, y: hesse('3D-Daten/Digitales Geländemodell (DGM1)', '-DGM1', x, y, 270),
+           lambda x, y: hesse('3D-Daten/Digitales Oberflächenmodell (DOM1)', '-DOM1', x, y, 255),
+           lambda x, y: hesse('Luftbildinformationen/Digitale Orthophotos DOP20', ' - DOP20', x, y, 255)),
     'mv': (25833, lambda x, y, r: [f for e, n in each(x, y, r, 2) for f in packed(f'{COAST}gebaeude_download?index=0&dataset=8397b554-5cb9-4274-8be8-c20490d9a6e8&file=lod2_33_{e}_{n}_2_gml.zip', ['.gml', '.xml'])],
            lambda x, y: [window(COAST + 'dgm_wcs' + COVER.format('mv_dgm'), 'dgm_mv', x, y)], lambda x, y: [window(COAST + 'ndom_wcs' + COVER.format('mv_ndom'), 'ndom_mv', x, y)],
            lambda x, y: [pictured(COAST + 'adv_dop' + MAP.format('mv_dop', 25833), 'dop_mv', x, y, 25833)]),
@@ -249,12 +319,20 @@ def tiles(x, y, reach, size):
     return {(int((x + a) // (size * 1000)) * size, int((y + b) // (size * 1000)) * size) for a in (-reach, reach) for b in (-reach, reach)}
 
 
+def members(file):
+    """The buildings of a file one after the other, so that a whole city fits into memory."""
+    for _, one in etree.iterparse(str(file), tag='{*}cityObjectMember', huge_tree=True):
+        yield one
+        one.clear()
+        while one.getprevious() is not None:
+            del one.getparent()[0]
+
+
 def buildings(files, x, y, reach):
     """Closed bodies near a place: [(kind, [rings of (east, north, height)])]."""
     out = []
     for file in files:
-        tree = etree.parse(str(file), etree.XMLParser(huge_tree=True))
-        for body in tree.getroot().iter('{*}Building', '{*}BuildingPart'):
+        for body in (b for one in members(file) for b in one.iter('{*}Building', '{*}BuildingPart')):
             faces = []
             for number, kind in enumerate(('RoofSurface', 'WallSurface', 'GroundSurface', 'ClosureSurface')):
                 for surface in body.iter('{*}' + kind):
@@ -347,13 +425,20 @@ def around(name, office, lon, lat, x, y, feet, close, reach):
     house = drawn([houses.buffer(1.6)])
     # Trees: tops of what stands higher than 3 m beside the buildings, one every six metres.
     leafy = np.where(house | ~np.isfinite(high) | (high > 45), 0, high)
-    leafy = np.where(colour[1] * 1.02 >= colour[0], leafy, 0)
+    if office == 'be':
+        # The bare branches only tell the crowns of one class apart.
+        crown = above(crowns(x, y, 255, 255), zone, frame_, [1], Resampling.bilinear)[0]
+        leafy = np.where(house | ~(crown > 2.5), 0, crown * .85 + leafy * .15)
+    else:
+        leafy = np.where(colour[1] * 1.02 >= colour[0], leafy, 0)
     smooth = ndimage.gaussian_filter(leafy, 3)
     tops = np.argwhere((smooth == ndimage.maximum_filter(smooth, 15)) & (smooth > 2.4))
     if len(tops) > 1500:
         far = np.hypot(tops[:, 0] - 625, tops[:, 1] - 625) / 625
         tops = tops[np.argsort(far + np.random.default_rng(5).random(len(tops)) * .9)[:1500]]
     trees = [(round(j * 4 - 2500), round(i * 4 - 2500), round(min(30, max(3.5, smooth[i, j] * 1.15)) * 10)) for i, j in tops]
+    if office == 'be':
+        trees = [(round(j * 4 - 2500), round(i * 4 - 2500), round(max(3.5, tall) * 10)) for i, j, tall in planted(ndimage.gaussian_filter(leafy, 2), .4, 4.5)]
     # Ways: bright and pale from above; under trees and in shadow the map decides.
     light, pale = colour.mean(0), colour.max(0) - colour.min(0)
     grass = np.maximum(colour[1] - colour[0], 0) + np.maximum(colour[1] - colour[2], 0) * .35
