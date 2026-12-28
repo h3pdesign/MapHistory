@@ -213,7 +213,7 @@ export const castle={id:'abusimbel',name:['Abu Simbel','Abu Simbel'],place:['Nub
   cuts:[
     [['Halls of the great temple','Hallen des großen Tempels'],[-.2419,.9703],.05,[[-22,9,-5.5],194,5,72]],
     [['Between the figures of Osiris','Zwischen den Osirisfiguren'],[.9703,.2419],-6.2,[[-23,3.7,-5.8],104,1,18]],
-    [['Battle of Kadesh','Schlacht bei Kadesch'],[-.2419,.9703],-2.6,[[-13.7,3.9,-7],194,2,20]],
+    [['Battle of Kadesh','Schlacht bei Kadesch'],[-.2419,.9703],-5.95,[[-12.8,3.9,-9.5],194,2,19]],
     [['The four gods','Die vier Götter'],[.9703,.2419],-41,[[-45.6,2.1,-11.4],104,2,8]],
     [['Temple of Nefertari','Tempel der Nefertari'],[.829,-.5592],144.2,[[111,4.5,-93.4],56,4,36]]
   ],

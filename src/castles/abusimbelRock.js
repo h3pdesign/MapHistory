@@ -54,14 +54,14 @@ export function carveFront(k,F,{foot,lean,top,edge,wall,holes=[],wide=40,deep=58
   for(const [t] of faces)for(let i=0;i<3;i++){const a=t[i],b=t[(i+1)%3],there=key(b)+'>'+key(a);if(rim.has(there))rim.get(there).pop()&&!rim.get(there).length&&rim.delete(there);else{const own=key(a)+'>'+key(b);rim.set(own,[...rim.get(own)||[],[a,b]])}}
   const deepest=F.p(0,4,-deep+4)
   // Where two parts of one plane meet with different corners nothing is open.
-  const shut=([x,y,z])=>{const [u,o]=F.of(x,z);return y>-2.9&&Math.abs(o-wall.o(y))<.02&&Math.abs(u)<edge(y)+.1}
+  const shut=([x,y,z])=>{const [u,o]=F.of(x,z);return Math.abs(o-wall.o(y))<.02&&Math.abs(u)<edge(y)+.1}
   // Soft shading for the rough rock, flat for what was cut.
   const normals=new Map(),normal=([a,b,c])=>{const u=b.map((v,i)=>v-a[i]),w=c.map((v,i)=>v-a[i]);return [u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]]}
   for(const [t,ink] of faces)if(!ink){const m=normal(t);for(const p of t){const q=key(p),o=normals.get(q)||[0,0,0];normals.set(q,o.map((v,i)=>v+m[i]))}}
   const unit=v=>{const l=Math.hypot(...v)||1;return v.map(q=>q/l)}
   k.using({ink:inks.rock,kind:ROCK},()=>{
     for(const [t,ink] of faces)if(!ink){const flat=unit(normal(t)),m=t.map(p=>unit(unit(normals.get(key(p))).map((v,i)=>v*.45+flat[i]*.55)));k.tri(...t,t.map(q=>[q[0]+q[2],q[1],bedOf(q)]),m)}
-    for(const [a,b] of [...rim.values()].flat())if(!shut(a)||!shut(b))k.tri(b,a,deepest,[[0,0],[0,0],[0,0]])
+    for(const [a,b] of [...rim.values()].flat())if(!shut(a)||!shut(b)||a[1]+b[1]<-5.98)k.tri(b,a,deepest,[[0,0],[0,0],[0,0]])
   })
   k.using({ink:inks.cut,kind:PLAIN},()=>{for(const [t,ink] of faces)if(ink)k.tri(...t,t.map(p=>[F.of(p[0],p[2])[0]+F.of(p[0],p[2])[1]*.8,p[1],ink]))})
 }
