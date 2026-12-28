@@ -18,10 +18,11 @@ export const berlin3d={
   river:32.2,water:'',waterName:['Spree','Spree'],waterAt:[13.4170,52.5122],beyond:'plans/berlin-river',heart:[13.4025,52.5180],country:'#a9ad6c',haze:'#d3d8c8',fog:[4500,26000],
   crossings:{'Palace Bridge (Schloßbrücke)':palaceBridge},bridges:'[Bb]rücke|^Long Bridge|Bridge',
   gates:/(Tor|tor)( \(|$)/,squareGates:true,groves:/friedhof|cemetery/i,houses:()=>({kind:'northern'}),house:saxonHouse,
-  // Places kept free: Pariser Platz, Gendarmenmarkt, and the ground around the palace, the cathedral and the pleasure garden.
+  // Places kept free: Pariser Platz, the squares beside the opera and the guardhouse, Gendarmenmarkt, and the ground around the palace, the cathedral and the pleasure garden.
   clear:[
     [1734,null,'#c9ba96',[[13.37745,52.51685],[13.37805,52.51690],[13.3798,52.51675],[13.3799,52.51595],[13.37820,52.51580],[13.37760,52.51570]],true],
     [1873,null,'#8fa65f',[[13.3700,52.5201],[13.3751,52.52005],[13.3752,52.5171],[13.3703,52.5171]]],
+    [1742,null,'#c3b590',[[13.3937,52.51705],[13.3944,52.51708],[13.3944,52.5162],[13.3937,52.5162]]],[1742,null,'#c3b590',[[13.39515,52.51725],[13.3962,52.51728],[13.3962,52.5168],[13.39515,52.51675]]],[1818,null,'#c3b590',[[13.3950,52.5184],[13.3961,52.51845],[13.3961,52.5176],[13.3950,52.51755]]],
     [1701,null,'#c9ba96',[[13.39105,52.51515],[13.39300,52.51522],[13.39335,52.51225],[13.39145,52.51215]],true],
     [1690,null,'#c3b590',[[13.39790,52.51885],[13.39930,52.52000],[13.40030,52.52010],[13.40110,52.51990],[13.40240,52.51850],[13.40385,52.51755],[13.40330,52.51670],[13.40190,52.51625],[13.40010,52.51625],[13.39850,52.51770]]]
   ],
@@ -65,8 +66,8 @@ export const berlin3d={
   ],
   periods:[[1700,['Fortress and royal seat','Festung und Residenz']],[1780,['Berlin of Frederick the Great','Berlin Friedrichs des Großen']],[1835,['Schinkel’s Berlin','Schinkels Berlin']],[1880,['Capital of the Empire','Reichshauptstadt']],[1908,['City of tenements','Stadt der Mietshäuser']],[1938,['Before the destruction','Vor der Zerstörung']]],
   models:{
-    'Berlin Palace':['royalpalace',72,known.palace,{turn:53.6,at:[13.40157,52.51719]}],
-    'Cathedral':['dom',114,known.dom,{turn:150.1,at:[13.40104,52.51914]}],
+    'Berlin Palace':['royalpalace',72.4,known.palace,{turn:53.6,at:[13.40157,52.51719]}],
+    'Cathedral':['dom',114,known.dom,{turn:148.2,at:[13.401059,52.51912]}],
     'Old Cathedral':['olddom',42,null,{turn:147.5}],
     'Dominican Church (old cathedral)':['parish',42,null,gothic(104.9,24,[[-27,-8,3.4,42,'spire'],[-27,8,3.4,42,'spire']],tile)],
     'Brandenburg Gate':['gate',26,null,{turn:-6.5}],'Old Brandenburg Gate':['none',0],
@@ -131,7 +132,7 @@ export const berlin3d={
   about:[`<h2>What is known, what is rebuilt</h2>
     <p><b>Houses of about 1910</b> follow Straube’s plan of Berlin, which draws every house, side wing and rear building. A program read 27,859 plots from it by colour. Where a house still stands, its height was measured from the air; all other heights are estimated, at most the 22 metres to the eaves that the building code allowed. The button “Which houses are known?” colours each house by this.</p>
     <p><b>Before about 1862</b> the same plots carry lower, older houses. That a house stood there then is derived from when the city plan says a street was laid out; its shape is a guess. Streets that were widened or cut later, such as Kaiser-Wilhelm-Straße, therefore appear too early.</p>
-    <p><b>The great buildings</b> were drawn by hand after the plan of 1910, today’s survey and photographs, but simplified: windows, columns and figures follow the kind of the building, not always the exact number. Buildings that are gone stand on their outline of 1910; their heights are published figures or estimates.</p>
+    <p><b>The great buildings</b> were drawn by hand after the plan of 1910, today’s survey and photographs, simplified: storeys, columns, gables and domes follow each building, but not always the exact number of windows, and the figures on roofs and gables are plain. The memorial church on the north side of the cathedral, pulled down in 1975, is drawn freely, and older states of rebuilt houses are estimated. Buildings that are gone stand on their outline of 1910; their heights are published figures or estimates.</p>
     <p><b>The palace before 1698</b> is a free sketch of the Renaissance house, and Schlüter’s and Eosander’s building appears at once in the year when it was largely finished. Building sites, and the damage of 1848, 1919 and 1933 to 1940, are not shown.</p>
     <p><b>Fortress:</b> the line of walls and moats of 1662 to 1740 follows plans of 1652 and 1737; how high the ramparts were is estimated.</p>
     <p><b>Trees, fields, people and colours are invented.</b> The rows of trees on Unter den Linden follow the plan.</p>
@@ -139,7 +140,7 @@ export const berlin3d={
     `<h2>Was bekannt ist, was ergänzt ist</h2>
     <p><b>Die Häuser um 1910</b> folgen Straubes Übersichtsplan von Berlin, der jedes Haus, jeden Seitenflügel und jedes Hinterhaus zeigt. Ein Programm las daraus nach der Farbe 27.859 Grundstücke. Wo ein Haus noch steht, ist seine Höhe aus der Luft vermessen; alle anderen Höhen sind geschätzt, höchstens die 22 Meter Traufhöhe der Bauordnung. Der Knopf „Welche Häuser sind belegt?“ färbt jedes Haus danach.</p>
     <p><b>Vor etwa 1862</b> tragen dieselben Grundstücke niedrigere, ältere Häuser. Dass dort schon ein Haus stand, ist daraus abgeleitet, wann der Stadtplan eine Straße zeigt; seine Form ist geraten. Später verbreiterte oder durchgebrochene Straßen wie die Kaiser-Wilhelm-Straße erscheinen deshalb zu früh.</p>
-    <p><b>Die großen Bauten</b> sind nach dem Plan von 1910, heutiger Vermessung und Fotografien von Hand gezeichnet, aber vereinfacht: Fenster, Säulen und Figuren folgen der Art des Gebäudes, nicht immer der genauen Zahl. Verschwundene Gebäude stehen auf ihrem Umriss von 1910; ihre Höhen sind veröffentlichte Angaben oder Schätzungen.</p>
+    <p><b>Die großen Bauten</b> sind nach dem Plan von 1910, heutiger Vermessung und Fotografien von Hand gezeichnet, vereinfacht: Geschosse, Säulen, Giebel und Kuppeln folgen jedem Gebäude, aber nicht immer der genauen Zahl der Fenster, und die Figuren auf Dächern und Giebeln sind schlicht. Die 1975 abgerissene Denkmalskirche an der Nordseite des Doms ist frei gezeichnet, ältere Zustände umgebauter Häuser sind geschätzt. Verschwundene Gebäude stehen auf ihrem Umriss von 1910; ihre Höhen sind veröffentlichte Angaben oder Schätzungen.</p>
     <p><b>Das Schloss vor 1698</b> ist eine freie Skizze des Renaissancebaus; Schlüters und Eosanders Bau erscheint auf einmal in dem Jahr, in dem er weitgehend fertig war. Baustellen und die Schäden von 1848, 1919 und 1933 bis 1940 sind nicht gezeigt.</p>
     <p><b>Festung:</b> Die Linie der Wälle und Gräben von 1662 bis 1740 folgt Plänen von 1652 und 1737; die Höhe der Wälle ist geschätzt.</p>
     <p><b>Bäume, Felder, Menschen und Farben sind erfunden.</b> Die Baumreihen Unter den Linden folgen dem Plan.</p>

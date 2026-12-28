@@ -9,6 +9,7 @@ import {gates} from './joinRoads.js'
 import {around,drawAround,fading,openEdges,openEnds,softGround} from './landscape.js'
 import {castlePlans} from './castlePlans.js'
 import {normalize} from './historyPanel.js'
+import {drawSheet} from './planSheets.js'
 import {moments,siege,year as siegeYear} from './dybbol.js'
 
 // Ground plans of ancient cities and sites, drawn over whichever historical map is in use. scripts/plans.py
@@ -225,6 +226,12 @@ export const cities=[
   {id:'koenigsberg',region:'north',name:['Kaliningrad','Kaliningrad'],old:[[1946,'Königsberg','Königsberg']],led:true,view:[20.51,54.71,2300],box:[20.448,54.683,20.572,54.737],span:[1255,2026],usual:1800},
   {id:'hedeby',region:'nordic',name:['Hedeby','Haithabu'],view:[9.567,54.4918,7500],box:[9.5,54.468,9.63,54.526],span:[750,2026],usual:980},
   {id:'lindholm',region:'nordic',name:['Lindholm Høje','Lindholm Høje'],note:['settings read off the model in the museum, houses assumed','Setzungen nach dem Modell im Museum, Häuser angenommen'],view:[9.9122,57.0769,90000],box:[9.9055,57.0733,9.919,57.0807],span:[400,2026],usual:900},
+  {id:'trelleborg',region:'nordic',name:['Trelleborg','Trelleborg'],note:['houses of the outer ward and graves are a sketch','Häuser der Vorburg und Gräber sind skizziert'],view:[11.2664,55.3938,56000],box:[11.26,55.3907,11.2722,55.3972],span:[975,2026],usual:985,steps:[999,1941,2026]},
+  {id:'fyrkat',region:'nordic',name:['Fyrkat','Fyrkat'],view:[9.7710,56.6233,80000],box:[9.765,56.6202,9.776,56.6262],span:[975,2026],usual:985,steps:[999,1949,2026]},
+  {id:'aggersborg',region:'nordic',name:['Aggersborg','Aggersborg'],note:['houses of the older village are a sketch','Häuser des älteren Dorfes sind skizziert'],view:[9.2549,56.9955,52000],box:[9.249,56.9922,9.262,56.999],span:[750,2026],usual:985,steps:[974,999,1757,2026]},
+  {id:'jelling',region:'nordic',name:['Jelling','Jelling'],note:['ship of stones after its known length, houses estimated','Schiffssetzung nach ihrer bekannten Länge, Häuser geschätzt'],view:[9.4200,55.7568,29000],box:[9.412,55.753,9.428,55.7612],span:[900,2026],usual:975,steps:[957,967,1000,1099,1849,2026]},
+  {id:'birka',region:'nordic',name:['Birka','Birka'],note:['houses, jetties and single mounds are a sketch, old shore approximate','Häuser, Landebrücken und einzelne Hügel sind skizziert, altes Ufer ungefähr'],view:[17.5462,59.3353,30000],box:[17.5355,59.3303,17.554,59.34],span:[750,2026],usual:930,steps:[799,899,975,1849,2026]},
+  {id:'olduppsala',region:'nordic',name:['Old Uppsala','Alt-Uppsala'],view:[17.6335,59.9005,27000],box:[17.6225,59.8948,17.644,59.906],span:[500,2026],usual:780,steps:[579,800,1163,1849,2026]},
   {id:'dybbol',region:'nordic',name:['Dybbøl redoubts','Düppeler Schanzen'],view:[9.7545,54.9075,5000],box:[9.674,54.867,9.816,54.945],span:[1862,2026],usual:1864,days:{year:siegeYear,moments}},
   {id:'krakow',region:'eastern',name:['Kraków','Krakau'],view:[19.938,50.06,2300],box:[19.882,50.031,19.994,50.089],span:[850,2026],usual:1500},
   {id:'kyiv',region:'eastern',name:['Kyiv','Kiew'],view:[30.522,50.455,2300],box:[30.451,50.405,30.593,50.495],span:[880,2026],usual:1100},
@@ -870,6 +877,7 @@ export function plans(draw){
         const {ctx,finish}=softFrame(screen,view,far.box,[true,true,true,true],.3);paint(ctx,view,city,far);drawAround(ctx,view,far.data,strength(view.alpha)*view.plan.detail,ink);finish()
       }
       const {ctx,finish}=softFrame(screen,view,city[0].city.box,city[0].cut);paint(ctx,view,city,far?null:undefined);finish()
+      drawSheet(screen,view,city[0].city.id,strength(view.alpha)*view.plan.detail,draw)
       if(fought(city[0]))fight.base(screen,view)
     }
     if(others.length)paint(screen,view,others)
