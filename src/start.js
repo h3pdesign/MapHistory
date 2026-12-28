@@ -20,7 +20,7 @@ import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
 import {museums,nextMuseum} from './museums.js'
 import {stories} from './stories/index.js'
-import {castles3d} from './castles/index.js'
+import {castles3d,planned} from './castles/index.js'
 import {startOrders} from './startOrders.js'
 import {startBusts,startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
@@ -63,7 +63,7 @@ const battleTabs=()=>startPeriods.map(({name,tone,first,fits})=>({name:t(...name
 // What the random discovery may show at once, by kind. Of the battles since 1914 only those that have a picture on this page anyway.
 const discoveries=()=>[
   battles.filter(b=>b.year<1914||startSeaBattles.includes(b.id)).map(b=>({kind:['Battle','Schlacht'],name:b.name,years:()=>yearText(b.year,language==='de'),to:'#'+b.id,image:`./battles/${b.id}-thumb.webp`})),
-  castles3d.map(c=>({kind:c.list==='monasteries'?['Monastery in 3D','Kloster in 3D']:['Castle in 3D','Burg in 3D'],name:c.name,years:()=>spanText(c.years),to:c.link,image:c.picture})),
+  castles3d.map(c=>({kind:planned[c.list]?.kind||['Castle in 3D','Burg in 3D'],name:c.name,years:()=>spanText(c.years),to:c.link,image:c.picture})),
   startCities.map(([to,image,years,name])=>({kind:['City in 3D','Stadt in 3D'],name,years:()=>spanText(years),to,image:`./start/${image}.webp`})),
   machines.map(({id,year,picture,kind})=>({kind:['Machine at work','Maschine in Bewegung'],name:kind,years:()=>year,to:links.history+'?specials='+id,image:picture})),
   startShipDetails.map(([id,name,year])=>({kind:['Ship in detail','Schiff im Detail'],name:[name,name],years:()=>year,to:links.ships+'?special='+id,image:`./ships/${id}/cover.webp`})),

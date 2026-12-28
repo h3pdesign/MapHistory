@@ -48,6 +48,12 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 `src/castles/lists/monasteries.js` holds the monasteries. They work like castles, but their plan stands in `src/plans.js` (region `monasteries`) instead of `public/castles/map.json`. The hall "Monasteries", the museum of monks and nuns, the card of the house and the picture beside its plan on the map find them by that plan. `src/castles/abbey.js` has what churches need: houses by their corners, windows with tracery, buttresses, flyers, needles and dormers. The village of Mont-Saint-Michel follows the open laser surface: each house is a roof fitted to it, so its houses are written out in `montsaintmichel.js`.
 
+## Places of the Viking Age
+
+`src/castles/lists/vikings.js` holds them, for the hall “The Viking Age”. Like the monasteries they have their plan in `src/plans.js`; `planned` in `src/castles/index.js` says for each such list which map shows it and what the buttons say. `src/castles/viking.js` has houses, ships, jetties and fences for a Viking town. `src/castles/lindholmGraves.js` has boulders, stone settings (ship, oval, circle, triangle, square), low mounds, houses with bowed walls, a ridged field, and `spread`, which lays sand on the ground where a function is above 0.
+
+Lindholm Høje: the settings in `SEEN` were read off a photograph of the model in the museum, with their place in the picture; `settings` turns them into metres. `sand(x, z)` is the depth of the drift sand, and `land` adds it for the years 1000 to 1500, so the graves of 900 lie below the village of 1060. The plan `data/plans/lindholm.txt` holds the same settings and houses.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.

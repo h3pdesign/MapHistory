@@ -46,7 +46,7 @@ export function town(k,G){
           const p=[c(-s*A,s*W,e),c(s*A,s*W,e),c(s*cut,s*v0,H),c(s*end,0,peak),c(-s*end,0,peak),c(-s*cut,s*v0,H)],t0=[[0,0],[2*A,0],[A+cut,slant*s0],[A+end,slant],[A-end,slant],[A-cut,slant*s0]];for(let j=1;j<5;j++)k.tri(p[0],p[j],p[j+1],[t0[0],t0[j],t0[j+1]])
           const q=[c(s*A,s*W,e),c(s*A,-s*W,e),c(s*cut,-s*v0,H),c(s*cut,s*v0,H)];k.quad(...q,[[0,0],[2*W,0],[W+v0,slant*s0],[W-v0,slant*s0]])
           const m=r=>[r[0],r[1]-t,r[2]];k.quad(m(p[0]),m(p[1]),p[1],p[0],[[0,-.3],[2*A,-.3],[2*A,0],[0,0]]);k.quad(m(q[0]),m(q[1]),q[1],q[0],[[0,-.3],[2*W,-.3],[2*W,0],[0,0]])
-          loose('#241e18',DARK,()=>k.tri(c(s*(cut-.05),s*v0,H),c(s*(cut-.05),-s*v0,H),c(s*end,0,peak-.02)));if(fine){k.quad(m(p[1]),m(p[0]),c(-s*a,s*b,E+.05),c(s*a,s*b,E+.05));k.quad(m(q[1]),m(q[0]),c(s*a,s*b,E+.05),c(s*a,-s*b,E+.05))}
+          loose('#241e18',DARK,()=>k.polygon([c(s*(cut-.05),s*v0,H),c(s*(cut-.05),-s*v0,H),c(s*end,0,peak-.02)]));if(fine){k.quad(m(p[1]),m(p[0]),c(-s*a,s*b,E+.05),c(s*a,s*b,E+.05));k.quad(m(q[1]),m(q[0]),c(s*a,s*b,E+.05),c(s*a,-s*b,E+.05))}
         }
       }
     }
