@@ -121,8 +121,10 @@
 #tripPin.ship:after{content:'';position:absolute;inset:-10px}
 #tripPin canvas{display:block;width:100%!important;height:100%!important;transform-origin:50% 88%}
 #tripPin.under canvas{animation:swell 3.6s ease-in-out infinite}
+#tripPin.foot.under canvas{animation:stride .9s ease-in-out infinite}
+@keyframes stride{50%{transform:translateY(-1.5px)}}
 @keyframes swell{0%,to{transform:rotate(-1.3deg)}50%{transform:translateY(-1.5px) rotate(1.3deg)}}
-@media(prefers-reduced-motion:reduce){#tripPin.under canvas{animation:none}}
+@media(prefers-reduced-motion:reduce){#tripPin.under canvas,#tripPin.foot.under canvas{animation:none}}
 .shipSample{display:inline-block;padding-bottom:1px}
 .shipSample canvas{display:block}
 #atlas [hidden],#atlas:not(.touring) .tripList,.touring .atlasLayers{display:none}
