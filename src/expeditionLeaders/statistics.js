@@ -6,9 +6,9 @@ import {timeline} from './timeline.js'
 import {records} from './records.js'
 
 // The statistics on the first page of the overview. Whatever a person chose in them stands in state, so that the way back leads to the same picture.
-const short=()=>[t('to 499','bis 499'),'500','1492','1600','1700','1800','1900']
+export const short=()=>[t('to 499','bis 499'),'500','1492','1600','1700','1800','1900']
 // Records of which a portrait and a checked figure are at hand: [journey, big figure, words].
-const best=km=>[
+export const best=km=>[
   ['manjiro',km('manjiro')+' km',t('the longest route on the globe, on whalers and home again','der weiteste Weg auf dem Globus, auf Walfängern und wieder heim')],
   ['zheng',t('over 27,000','über 27.000'),t('people on 317 ships of the Ming fleet','Menschen auf 317 Schiffen der Ming-Flotte')],
   ['slocum',t('3 years 2 months','3 Jahre 2 Monate'),t('alone round the world under sail','allein unter Segeln um die Welt')],
@@ -19,7 +19,7 @@ const best=km=>[
   ['trieste',t('10,916 m','10.916 m'),t('deep in the Mariana Trench, by the first count','tief im Marianengraben, nach der ersten Rechnung')]
 ]
 // What is known of the stores below. One of them is counted in money.
-const stores={
+export const stores={
   franklin:['Food for three years on Erebus and Terror.','Nahrung für drei Jahre auf Erebus und Terror.'],
   magellan:['The largest costs of the fleet of five ships, which came to 8,751,125 in all.','Die größten Kosten der Flotte von fünf Schiffen, die insgesamt 8.751.125 kostete.'],
   mawson:['One party of three men with dog sledges.','Eine Gruppe von drei Männern mit Hundeschlitten.'],
@@ -27,7 +27,7 @@ const stores={
   sacagawea:['Some of the stores of Lewis and Clark.','Ein Teil der Vorräte von Lewis und Clark.'],
   nansen:['Some of the load of two men on the way to the pole.','Ein Teil der Last von zwei Männern auf dem Weg zum Pol.']
 }
-const finds=[['humboldt',0],['challenger',0],['darwin',1],['magellan',0],['anson',0],['bounty',0]]
+export const finds=[['humboldt',0],['challenger',0],['darwin',1],['magellan',0],['anson',0],['bounty',0]]
 
 export function statistics({data,state,open,leaderOf,titleOf,portrait,wall,km,watch,list}){
   const {rows,byId}=data,icon=(i,size=15)=>createElement(i,{width:size,height:size})

@@ -46,7 +46,7 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),leaders(String?=nil),leader(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
@@ -109,6 +109,7 @@ enum Destination: Hashable {
         case "#germany","#denmark","#antiquity","#egypt":
             let id=String(parts[0].dropFirst())
             return value("piece").map { .piece(id,$0) } ?? .museum(id,view:value("hall").map { "halls/"+$0 })
+        case "#leaders": return value("journey").map { .leader($0) } ?? .leaders()
         case "#sites": return value("site").map { .site($0) } ?? .museum("sites",view:value("hall").map { "halls/"+$0 })
         case "#cities": return value("city").map { .cityTable($0) } ?? .museum("cities",view:value("hall").map { "halls/"+$0 })
         case "#rulers": return .museum("rulers")
@@ -174,6 +175,8 @@ enum Destination: Hashable {
         case .stone(let museum,let id): StoneTV(museum:museum,id:id)
         case .site(let id): SiteTV(id:id)
         case .cityTable(let id): CityTableTV(id:id)
+        case .leaders(let view): LeadersTV(view:view)
+        case .leader(let id): LeaderTV(id:id)
         case .slaveTrade(let id): SlaveTradeTV(id:id)
         case .enlightenment(let open): EnlightenmentTV(open:open)
         case .writer(let id,let work): WriterTV(id:id,work:work)
@@ -300,14 +303,14 @@ struct Section: Identifiable {
                     Entry(title:["Ships and vehicles","Schiffe und Fahrzeuge"],route:.ships(.init()))])
     }
     @MainActor private static var expeditions:Section {
-        let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions("cook")),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
+        let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions("cook")),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions("")),Entry(title:["The leaders","Die Leiter"],route:.leaders()),Entry(title:["In numbers","In Zahlen"],route:.leaders("numbers"))]
         let types=AtlasModel.kinds.dropFirst().map { Entry(title:$0.name,route:.expeditions($0.id)) }
         let groups=(StartData.shared?.journeys ?? []).map { group in
             Tab(name:group.name,tone:group.tone,entries:group.rows.map { Entry(title:$0.name,years:[$0.years,Lang(de:true).date($0.years)],route:.journey($0.id)) })
         }
         return Section(id:"expeditions",title:["Discovering the World","Discovering the World"],
                        text:["Voyages by sea, river, land, ice and air. Follow a journey stop by stop or compare several.","Reisen über See, Flüsse, Land, Eis und durch die Luft. Einer Reise von Station zu Station folgen oder mehrere vergleichen."],
-                       route:.expeditions(nil),entries:journeys+types,tabs:groups,first:2)
+                       route:.expeditions(nil),entries:journeys+types,tabs:groups,first:4)
     }
     private static var battles:Section {
         // Wars with few battles share a group.
@@ -579,6 +582,8 @@ struct CollectionHome: View {
         if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry","mix"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
+        if parts.first=="leaders" {return [.leaders(parts.count>1 ? String(parts[1]):nil)]}
+        if parts.first=="leader",parts.count>1 {return [.leader(String(parts[1]))]}
         if parts.first=="piece",parts.count>2 {return [.piece(String(parts[1]),String(parts[2]))]}
         if parts.first=="stone",parts.count>2 {return [.stone(String(parts[1]),String(parts[2]))]}
         if parts.first=="site",parts.count>1 {return [.site(String(parts[1]))]}

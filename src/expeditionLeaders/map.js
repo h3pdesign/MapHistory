@@ -36,7 +36,7 @@ export function world(canvas,{land,journeys},rows,colours){
   ctx.globalCompositeOperation='source-over'
 }
 // Turned so that the journey lies in the middle, and as large as the picture allows.
-function around(line,w,h,pad){
+export function around(line,w,h,pad){
   const points=line.coordinates.flat(),middle=geoCentroid({type:'MultiPoint',coordinates:points}),far=Math.max(...points.map(p=>geoDistance(p,middle)))
   const box=[[pad,pad],[w-pad,h-pad]]
   // A tiny journey still shows some country around it.
