@@ -37,7 +37,8 @@ hooks.deregister()
 export async function packMuseums({out,save,pair,families,run,sips,known}){
   await Promise.all(['maps','battles','astronomers','rulers','plans'].map(name=>mkdir(out+'/museums/'+name,{recursive:true})))
   await save('museums/maps',await maps(out,pair))
-  await save('museums/rulers',{title:['Rulers and historians','Herrscher und Historiker'],views:[await romans(out),await japanese(out),await writers(out)]})
+  const rulers=[await romans(out),await japanese(out),await writers(out)]
+  await save('museums/rulers',{title:['Rulers and historians','Herrscher und Historiker'],views:rulers})
   await save('museums/orders',await monasteries(out,families,run,sips))
   await save('museums/battles',await battles(out))
   await save('museums/castles',await castles(out))
@@ -45,6 +46,8 @@ export async function packMuseums({out,save,pair,families,run,sips,known}){
   await napoleon(out,save,known,run,sips)
   await chemistry(out,save)
   await literature(out,save,known)
+  // The museums of countries borrow their busts.
+  return new Map(rulers.flatMap(view=>view.halls).flatMap(hall=>[...hall.hanging||[],...hall.standing||[],...hall.coins||[],...hall.others||[]]).map(item=>[item.go.join(':'),item]))
 }
 
 /** A table model of every battle on land and at sea. The exhibit leads to the page of the battle. */

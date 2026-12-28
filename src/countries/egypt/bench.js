@@ -53,7 +53,7 @@ function perneb(){
 const M=[[D-31.5,D+31.5],[D-35.7,D+35.7],[D-35.7,D+44.1]],P1=stairs(D-38.6,D+47,4,42,3,5.9),P2=stairs(D-71,D+50,6,62.5,3,5.9)
 const flat=([l,r],h)=>poly([[l,0],[l+1.2,-h],[r-1.2,-h],[r,0]],'#d3b787',line)
 /** Djoser's tomb in the stage n: 0 the first mastaba, 1 widened, 2 with four steps, 3 with six. */
-function djoser(n){
+export function djoser(n){
   const out=[]
   if(n>2)out.push(poly(P2,'url(#bnStone)',line))
   if(n>1)out.push(poly(P1,n>2?'#dcc498':'url(#bnStone)',line))
@@ -97,7 +97,7 @@ function all(){
     o([[x-72,0],[x,-92],[x+72,0]],'#cfab70')+o(t(P2),'#b98d55')+o([[x-31.5,0],[x-30.3,-8.4],[x+30.3,-8.4],[x+31.5,0]],'#8f6238')+o([[x-6.1,0],[x-5.55,-5.5],[x+5.55,-5.5],[x+6.1,0]],'#f6ecd2')+person(x+10)
 }
 
-const steps=[
+export const steps=[
   {year:['c. 2900 BCE','um 2900 v. Chr.'],title:['A bench of brick','Eine Bank aus Lehmziegeln'],size:['24 × 35 m, about 5 m high','24 × 35 m, etwa 5 m hoch'],view:[-8,1,76],
     text:['The dead of the villages lay in a pit in the sand. For the great of the First Dynasty a house was built over it, a flat block of sun-dried mud brick with leaning walls. Workmen at Saqqara later called such tombs “mastaba”, the Arabic word for the bench in front of a house. This is tomb 3505. Its owner’s name is uncertain.','Die Toten der Dörfer lagen in einer Grube im Sand. Den Großen der Ersten Dynastie baute man darüber ein Haus, einen flachen Block aus luftgetrockneten Lehmziegeln mit schrägen Wänden. Arbeiter in Sakkara nannten solche Gräber später „Mastaba“, wie die Bank vor dem Haus auf Arabisch heißt. Dies ist Grab 3505. Wem es gehörte, ist unsicher.'],
     parts:[[-22,-2.6,['From outside: niches like those of the royal palace, plastered white and painted with bright mats. How the top looked is not known.','Von außen: Nischen wie am Königspalast, weiß verputzt und mit bunten Matten bemalt. Wie der obere Teil aussah, ist nicht bekannt.']],[12,-2.4,['Cut open: stores filled with jars, food and sand','Aufgeschnitten: Kammern mit Krügen, Vorräten und Sand']],[8.8,2.4,['The burial in the pit, under a roof of beams. The form of the pit is drawn in general terms.','Das Begräbnis in der Grube, unter einer Decke aus Balken. Die Form der Grube ist vereinfacht gezeichnet.']]]},
@@ -132,11 +132,8 @@ const steps=[
     text:['All seven stand here one before the other. Between Djoser’s first mastaba and the Great Pyramid lie barely three generations. Mastabas went on being built for centuries, for everybody who was not king.','Alle sieben stehen hier hintereinander. Zwischen Djosers erster Mastaba und der Großen Pyramide liegen kaum drei Generationen. Mastabas baute man noch jahrhundertelang, für alle, die nicht König waren.'],
     parts:[[ALL-98,-12,['Khufu, Giza: 147 m','Cheops, Gizeh: 147 m']],[ALL+93,-6,['Red Pyramid: 105 m','Rote Pyramide: 105 m']],[ALL-66,-29,['Bent Pyramid: 105 m','Knickpyramide: 105 m']],[ALL,-76,['Meidum: 92 m','Meidum: 92 m']],[ALL,-42,['Djoser’s Step Pyramid: 62 m','Djosers Stufenpyramide: 62 m']],[ALL-22,-4.2,['Djoser’s first mastaba: 8.4 m','Djosers erste Mastaba: 8,4 m']],[ALL,-11.5,['Perneb’s mastaba, with a visitor beside it: 5.5 m','Die Mastaba des Perneb, daneben ein Mensch: 5,5 m']]]}
 ]
-const SVG='http://www.w3.org/2000/svg'
-export function rise(){
-  const svg=document.createElementNS(SVG,'svg')
-  svg.setAttribute('class','bnDrawing');svg.setAttribute('role','img')
-  svg.innerHTML=`<defs>
+/** The whole drawing, with an empty group each for Djoser's tomb and the numbers. scripts/tv-countries.mjs draws the pictures of the Apple TV app with it. */
+export const scene=()=>`<defs>
     <linearGradient id="bnSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f93b4"/><stop offset=".75" stop-color="#a3c5d3"/><stop offset="1" stop-color="#cfe0e0"/></linearGradient>
     <linearGradient id="bnRoom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1d14"/><stop offset="1" stop-color="#5b3d26"/></linearGradient>
     <pattern id="bnRock" width="46" height="13" patternUnits="userSpaceOnUse"><rect width="46" height="13" fill="#a98a5e"/><path d="M0 3Q12 1.6 24 3.2T46 3M0 8.4Q10 9.8 22 8.6T46 8.4" stroke="#937548" stroke-width=".35" fill="none"/></pattern>
@@ -146,6 +143,11 @@ export function rise(){
     <pattern id="bnFill" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><rect width="1.6" height="1.6" fill="#77583a"/><path d="M.2 .3L.7 .2 .8 .7 .3 .7ZM1 .9L1.5 1 1.3 1.5 .9 1.3Z" fill="#9a7850"/></pattern></defs>
     <rect x="-900" y="-700" width="3400" height="702" fill="url(#bnSky)"/><rect x="-900" y="0" width="3400" height="700" fill="url(#bnRock)"/><rect x="-900" y="-.12" width="3400" height=".5" fill="#d9bf8c"/>
     ${brick()}${perneb()}<g class="bnDjoser"></g>${meidum()}${bent()}${red()}${khufu()}${all()}<g class="bnMarks"></g>`
+const SVG='http://www.w3.org/2000/svg'
+export function rise(){
+  const svg=document.createElementNS(SVG,'svg')
+  svg.setAttribute('class','bnDrawing');svg.setAttribute('role','img')
+  svg.innerHTML=scene()
   const grave=svg.querySelector('.bnDjoser'),marks=svg.querySelector('.bnMarks')
   let at=0,here=null,running=0
   const no=make('span','gdNo'),title=make('h3'),size=make('p','bnSize'),text=make('p'),parts=make('ol','bnParts'),foot=make('div','bnMore')

@@ -1844,6 +1844,110 @@ final class RemoteTests: XCTestCase {
         let cut=launch("castles/bodiam/building")
         XCTAssertEqual(cut.staticTexts["castlePart"].waitForExistence(timeout:30) ? cut.staticTexts["castlePart"].label:"","Building site")
     }
+    /// The museums of countries: from a hall to an exhibit, the borders, and straight to a hall by a link.
+    func testCountryMuseums() {
+        let app=launch("museum/germany"),first=app.buttons["exhibit nebra"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        focus(first,.down,in:app)
+        snapshot("The first hall of German history")
+        remote.press(.select)
+        XCTAssertEqual(app.staticTexts["pieceName"].waitForExistence(timeout:20) ? app.staticTexts["pieceName"].label:"","Nebra sky disc")
+        app.terminate()
+        let borders=launch("museum/germany/borders"),year=borders.staticTexts["borderYear"]
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        XCTAssertEqual(year.label,"843")
+        focus(borders.buttons["border 3"],.down,in:borders)
+        XCTAssertEqual(year.label,"1200")
+        snapshot("The borders of 1200")
+        focus(borders.buttons["borderHall"],.up,in:borders)
+        remote.press(.select)
+        XCTAssertTrue(borders.buttons["hall 4"].waitForExistence(timeout:10))
+        sleep(2)
+        snapshot("From the borders to the hall")
+        let there=borders.buttons.matching(NSPredicate(format:"label BEGINSWITH %@","Hildegard")).firstMatch
+        XCTAssertTrue(there.exists)
+        XCTAssertLessThan(there.frame.minY,1080)
+        borders.terminate()
+        // The way from the bench to the pyramid.
+        let egypt=launch("museum/egypt/extra"),tomb=egypt.staticTexts["tombTitle"]
+        XCTAssertTrue(tomb.waitForExistence(timeout:30))
+        XCTAssertEqual(tomb.label,"A bench of brick")
+        focus(egypt.buttons["nextTomb"],.down,in:egypt)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(tomb.label,"The parts of a mastaba")
+        snapshot("The parts of a mastaba")
+    }
+    /// An inscription word by word, painted red, and the guide to reading.
+    func testInscriptions() {
+        let app=launch("piece/antiquity/mainz"),read=app.buttons["readStone"]
+        XCTAssertTrue(read.waitForExistence(timeout:30))
+        focus(read,.down,in:app)
+        remote.press(.select)
+        let next=app.buttons["wordNext"],whole=app.staticTexts["wordWhole"]
+        XCTAssertTrue(next.waitForExistence(timeout:20))
+        focus(next,.right,in:app)
+        remote.press(.select);usleep(400_000)
+        XCTAssertEqual(whole.label,"in")
+        remote.press(.select);usleep(400_000)
+        XCTAssertEqual(whole.label,"h(onorem)")
+        remote.press(.right);usleep(400_000)
+        focus(app.buttons["paintLetters"],.up,in:app)
+        remote.press(.select)
+        sleep(1)
+        snapshot("Letters painted red")
+        app.terminate()
+        let guide=launch("museum/antiquity/extra"),title=guide.staticTexts["lessonTitle"]
+        XCTAssertTrue(title.waitForExistence(timeout:30))
+        focus(guide.buttons["nextLesson"],.down,in:guide)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(title.label,"Spell the letters")
+        snapshot("Spell the letters")
+    }
+    /// The ground plan of a site: another stage, a part of it, and moving the sheet.
+    func testSites() {
+        let app=launch("site/olympia"),name=app.staticTexts["siteName"]
+        XCTAssertTrue(name.waitForExistence(timeout:30))
+        let zeus=app.buttons["part Temple of Zeus"]
+        focus(zeus,.down,in:app)
+        remote.press(.select)
+        XCTAssertEqual(app.staticTexts["partName"].waitForExistence(timeout:10) ? app.staticTexts["partName"].label:"","Temple of Zeus")
+        sleep(1)
+        snapshot("The temple of Zeus on the plan")
+        // The temple was not there yet in the first stage. The bar below the plan is one press away.
+        remote.press(.right);usleep(400_000)
+        focus(app.buttons["closer"],.right,in:app)
+        focus(app.buttons["stage 7"],.right,in:app)
+        focus(app.buttons["stage 1"],.left,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["partName"].waitForNonExistence(timeout:10))
+        snapshot("Olympia at the beginning")
+        focus(app.buttons["movePlan"],.left,in:app)
+        remote.press(.select)
+        sleep(1)
+        remote.press(.right);remote.press(.up)
+        sleep(1)
+        snapshot("Moving the plan")
+        remote.press(.menu)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+    }
+    /// A city on its table in another year, and from there into its streets in that year.
+    func testCityTables() {
+        let app=launch("citytable/rome"),year=app.staticTexts["tableYear"]
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        let first=year.label,earlier=app.buttons["table 2"]
+        focus(earlier,.left,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(year.label,first)
+        let shown=year.label
+        snapshot("Rome on its table")
+        focus(app.buttons["flyCity"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@",shown)).firstMatch.waitForExistence(timeout:60))
+        snapshot("Rome in 3D in the same year")
+    }
     /// The gallery of the castles leads to each of them.
     func testCastleGallery() {
         let app=launch("models/castles")

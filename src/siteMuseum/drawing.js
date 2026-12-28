@@ -3,9 +3,10 @@ import {soften} from '../planEdges.js'
 
 // Draws a ground plan of src/plans.js as an excavation sheet, the text of an SVG: for the walls of the museum of sites, where
 // scripts/site-plans.mjs turns it into small pictures, and live on the page of a site, in any year.
-const fills={g:'#e8d8b3',i:'#efe3c4',j:'#dcc391',a:'#efe0b6',A:'#cfd6a4',o:'#b3c48d',h:'#8fb9ba',k:'#d3bf92',d:'#a9a272',x:'#a98d62',b:'#a3705f',m:'#5f9a9c',s:'#8a6a9c',f:'#7c6a5a',n:'#8f7049',t:'#b5503a',p:'#d9a63f',F:'#f1e6cb',V:'#f8f0dc',P:'#4a2a1e',R:'#c4a878',T:'#8a4634',c:'#4a3527',u:'#73777b',l:'#3f6a94'}
-const lines={r:'#fffaf0',h:'#6fa3a6',q:'#3f8288',w:'#7a2a1c',k:'#b59d6b',d:'#8b8455',L:'#5b4332',R:'#7d6248'}
-const order='giohjkdaArqRxbmsnftpculwFVLPT',built='xbmsnftpTul',indoors='FVLP'
+export const fills={g:'#e8d8b3',i:'#efe3c4',j:'#dcc391',a:'#efe0b6',A:'#cfd6a4',o:'#b3c48d',h:'#8fb9ba',k:'#d3bf92',d:'#a9a272',x:'#a98d62',b:'#a3705f',m:'#5f9a9c',s:'#8a6a9c',f:'#7c6a5a',n:'#8f7049',t:'#b5503a',p:'#d9a63f',F:'#f1e6cb',V:'#f8f0dc',P:'#4a2a1e',R:'#c4a878',T:'#8a4634',c:'#4a3527',u:'#73777b',l:'#3f6a94'}
+export const lines={r:'#fffaf0',h:'#6fa3a6',q:'#3f8288',w:'#7a2a1c',k:'#b59d6b',d:'#8b8455',L:'#5b4332',R:'#7d6248'}
+export const built='xbmsnftpTul'
+const order='giohjkdaArqRxbmsnftpculwFVLPT',indoors='FVLP'
 const paper='#f5edda',ink='#33211a'
 const flat=(numbers,unit)=>{let x=0,y=0;return numbers.map((v,i)=>(i%2?y+=v:x+=v)/unit)}
 

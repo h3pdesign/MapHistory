@@ -92,6 +92,10 @@ The numbers in the halls:
 - Murdered Jews, homes destroyed, refugees, people who left the GDR: German History in Documents, [Introduction 1945–1961](https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/introduction).
 - Murder of the sick, Soviet prisoners, forced labour: LeMO, [Euthanasie](https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/voelkermord/euthanasie.html), [Kriegsgefangenschaft](https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/kriegsgefangenschaft.html) and [Zwangsarbeit](https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/industrie-und-wirtschaft/zwangsarbeit.html).
 
+## Apple TV
+
+The app has the same halls. `scripts/tv-countries.mjs` packs every museum of `src/countries`, so a new one comes along by itself; only its entry in the list of the start page and its link in `TV/Collections.swift` are added by hand. `TV/CountryTV.swift` shows the maps of the borders, the tombs of Egypt and the inscriptions.
+
 ## Limits
 
 - **General knowledge.** Exhibits without a source on their page, details beyond the source in others, and the texts of the halls outside their numbers were written from general knowledge and not compared line by line. The oldest halls and the 1950s to 1980s rest on it most.

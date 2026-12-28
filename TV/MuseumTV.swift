@@ -18,15 +18,21 @@ struct MuseumData: Decodable, Sendable {
     }
     struct Quote:Decodable,Sendable {let text,from:[String]}
     /// A way to another page of the app.
-    struct Link:Decodable,Sendable {let name,go:[String]}
+    struct Link:Decodable,Sendable {let name,go:[String];var note:[String]?=nil}
+    /// Straight to a hall, counted from one.
+    struct Start:Decodable,Sendable {let name:[String];let hall:Int}
     /// A book on the shelf of a hall: its spine, whose it is, and the page it opens.
     struct Book:Decodable,Sendable {let written,colour,label,binding:String;let title,who,go:[String];let year:Int;let high,thick:Double}
     struct Fight:Decodable,Sendable {let when,go:[String];let name:String;let his:Bool}
     struct Hall:Decodable,Sendable {
+        let id:String?
         let title:[String]
         let wall:String
         let dates,text,more:[String]?
         let links:[Link]?
+        /// Of the museums of countries: numbers with their words, and the ways on from a hall.
+        let facts:[[[String]]]?
+        let doors:[Link]?
         let hanging:[Item]?
         let standing,coins,others:[Item]?
         let quotes:[Quote]?
@@ -42,6 +48,7 @@ struct MuseumData: Decodable, Sendable {
         let tab:[String]
         let title,text,note:[String]?
         let ways:[Link]?
+        let starts:[Start]?
         let halls:[Hall]
     }
     struct Room:Decodable,Sendable {let kind,path:String;let at:[Double]?;let name,text:[String]?}
@@ -59,6 +66,10 @@ struct MuseumData: Decodable, Sendable {
     let biology:Biology?
     let elements:[ElementCase]?
     let elementHalls:[ElementHall]?
+    let borders:[Border]?
+    let tombs:[Tomb]?
+    let lessons:Lessons?
+    let scene:Scene?
 }
 extension MuseumData {
     /// A page of the app by its kind and what it shows.
@@ -77,11 +88,16 @@ extension MuseumData {
         case "slavetrade": return .slaveTrade(go[1])
         case "enlightenment": return .enlightenment(go[1])
         case "enlightenment-room": return .museum("enlightenment",view:go[1])
-        case "area": return .history(area:go[1])
+        case "area":
+            guard go.count>2,let from=Int(go[2]) else {return .history(area:go[1])}
+            return .history(area:go[1],look:.init(from:from,to:go.count>3 ? Int(go[3]) ?? from:from))
+        case "piece": return go.count>2 ? .piece(go[1],go[2]):nil
+        case "site": return .site(go[1])
+        case "city": return .cityTable(go[1])
         case "warpiece": return .warPiece(go[1])
         case "wars": return .wars(.init(view:go[1]))
         case "raids": return .raids(.init(view:go[1]))
-        case "museum": return .museum(go[1])
+        case "museum": return .museum(go[1],view:go.count>2 ? go[2]:nil)
         case "link": return Destination(link:go[1])
         case "writer": return .writer(go[1],work:go.count>2 ? Int(go[2]):nil)
         case "napoleon-march": return .museum("napoleon",view:"march")
@@ -119,6 +135,8 @@ struct MuseumTV: View {
     @State private var data:MuseumData?
     @State private var missing=false
     @State private var open=""
+    /// The hall to begin with, counted from one.
+    @State private var hall:Int?
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
 
@@ -148,7 +166,11 @@ struct MuseumTV: View {
                 case "cabinet": ElementCabinet(elements:data.elements ?? [],halls:data.elementHalls ?? [],about:wing.text ?? [""],tr:tr)
                 case "mix": MixWing(wing:wing,tr:tr)
                 case "built": MonasteryPlans(models:data.models ?? [],tr:tr)
-                default: Halls(wing:wing,tr:tr).id(wing.id)
+                case "borders": BordersWing(maps:data.borders ?? [],tr:tr) {hall=$0;open="halls"}
+                case "extra":
+                    if let tombs=data.tombs {TombsWing(steps:tombs,tr:tr)}
+                    if let lessons=data.lessons {LessonsWing(museum:id,lessons:lessons,tr:tr)}
+                default: Halls(wing:wing,tr:tr,start:hall).id(wing.id)
                 }
             }else if missing {ContentUnavailableView(tr("Museum not available","Museum nicht verfügbar"),systemImage:"exclamationmark.triangle").frame(maxWidth:.infinity,maxHeight:.infinity)}
             else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
@@ -160,8 +182,9 @@ struct MuseumTV: View {
             let id=id
             guard let read=await Task.detached(operation:{ ()->MuseumData? in CollectionFiles.read("museums/"+id) }).value else {missing=true;return}
             open=view?.split(separator:"/").first.map(String.init) ?? read.views.first?.id ?? ""
+            if let name=view?.split(separator:"/").dropFirst().first.map(String.init),open=="halls" {hall=read.views.first?.halls.firstIndex { $0.id==name }.map { $0+1 }}
             data=read
-            Music.shared.set(id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="slavetrade" ? .init(area:"ť",from:1700,to:1850):id=="enlightenment" ? .init(area:"ą",from:1740,to:1800):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start)
+            Music.shared.set(read.scene.map { .init(area:$0.area,from:$0.from,to:$0.to) } ?? (id=="orders" ? .init(area:OrdersData.area,from:1050,to:1350):id=="rulers" ? .init(area:HistoriansData.area,from:-500,to:500):id=="slavetrade" ? .init(area:"ť",from:1700,to:1850):id=="enlightenment" ? .init(area:"ą",from:1740,to:1800):id=="battles" ? .init(area:"w",from:1800,to:1815):id=="castles" ? .init(area:"U",from:1200,to:1350):id=="napoleon" ? .init(area:"N",from:1800,to:1815):id=="writers" ? .init(area:"w",from:1780,to:1840):id=="biology" || id=="astronomers" ? .init(area:ScienceData.area,from:1700,to:1800):.start))
         }
     }
 }
@@ -169,6 +192,7 @@ struct MuseumTV: View {
 struct Halls: View {
     let wing:MuseumData.Wing
     let tr:Lang
+    var start:Int?=nil
     @FocusState private var focused:String?
     /// A hall must not have the same id as its button above, or the page scrolls to the button.
     private struct Room:Identifiable {let index:Int;var id:String {"room \(index)"}}
@@ -194,12 +218,24 @@ struct Halls: View {
                             if let title=wing.title {Text(tr(title)).font(.story(38))}
                             Text(tr(text)).font(.system(size:26)).foregroundStyle(Color.quiet).frame(maxWidth:1400,alignment:.leading)
                             if let ways=wing.ways {MuseumLinks(links:ways,tr:tr).padding(.top,10)}
+                            if let starts=wing.starts {
+                                Flow(spacing:12) {
+                                    ForEach(starts.indices,id:\.self) { i in Button(tr(starts[i].name)) {withAnimation {reader.scrollTo(Room(index:starts[i].hall-1).id,anchor:.top)}}.buttonStyle(.tv).accessibilityIdentifier("start \(i+1)") }
+                                }.padding(.top,10).focusSection()
+                            }
                         }.padding(.horizontal,90).padding(.bottom,26)
                     }
                     ForEach(wing.halls.indices.map(Room.init)) { room in HallView(hall:wing.halls[room.index],number:room.index+1,tr:tr,focused:$focused) }
                     if let note=wing.note {Reading {Text(tr(note)).foregroundStyle(Color.quiet)}.padding(.horizontal,74).padding(.vertical,30)}
                 }.padding(.bottom,40)
             }.focusSection()
+            .task {
+                // The halls have to stand before the page can go to one of them.
+                guard let start else {return}
+                try? await Task.sleep(for:.milliseconds(300))
+                reader.scrollTo(start-1,anchor:.leading)
+                reader.scrollTo(Room(index:start-1).id,anchor:.top)
+            }
         }
     }
 }
@@ -234,8 +270,19 @@ private struct HallView: View {
                     }
                 }.padding(.horizontal,90)
             }
+            if let facts=hall.facts {
+                HStack(alignment:.top,spacing:44) {
+                    ForEach(facts.indices,id:\.self) { i in
+                        VStack(alignment:.leading,spacing:4) {
+                            Text(tr(facts[i][0])).font(.story(38)).monospacedDigit()
+                            Text(tr(facts[i][1])).font(.system(size:21)).opacity(0.85).fixedSize(horizontal:false,vertical:true)
+                        }.frame(maxWidth:360,alignment:.leading)
+                    }
+                }.padding(.horizontal,90)
+            }
             if let links=hall.links {MuseumLinks(links:links,tr:tr).padding(.horizontal,90)}
             ForEach(hall.rows.indices,id:\.self) { row in if !hall.rows[row].isEmpty {shelf(row,hall.rows[row])} }
+            if let doors=hall.doors {Doors(doors:doors,tr:tr).padding(.horizontal,90)}
             if let books=hall.books {BookShelf(books:books,tr:tr)}
         }
         .padding(.vertical,40).foregroundStyle(.white)
@@ -248,10 +295,30 @@ private struct HallView: View {
                     let key="\(number) \(row) \(i)"
                     NavigationLink(value:items[i].page) {Exhibit(item:items[i],row:row,tr:tr)}
                         .buttonStyle(ExhibitButton()).focused($focused,equals:key)
-                        .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier("exhibit "+items[i].go[1])
+                        .accessibilityLabel(([items[i].name]+items[i].lines).map { tr($0) }.joined(separator:", ")).accessibilityIdentifier("exhibit "+(items[i].go[0]=="piece" ? items[i].go.last ?? "":items[i].go[1]))
                 }
             }.frame(height:Exhibit.shelf(items,row),alignment:.bottom).padding(.horizontal,90).padding(.vertical,24)
         }.scrollIndicators(.hidden).scrollClipDisabled().padding(.vertical,-12).focusSection()
+    }
+}
+
+/// The ways on from a hall, each with a line about where it leads.
+private struct Doors: View {
+    let doors:[MuseumData.Link]
+    let tr:Lang
+    var body: some View {
+        LazyVGrid(columns:Array(repeating:GridItem(.flexible(),spacing:18,alignment:.topLeading),count:3),alignment:.leading,spacing:18) {
+            ForEach(doors.indices,id:\.self) { i in
+                if let page=doors[i].page {
+                    NavigationLink(value:page) {
+                        VStack(alignment:.leading,spacing:4) {
+                            Label(tr(doors[i].name),systemImage:doors[i].icon).font(.system(size:24,weight:.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                            if let note=doors[i].note {Text(tr(note)).font(.system(size:19)).opacity(0.85).lineLimit(2,reservesSpace:true).multilineTextAlignment(.leading)}
+                        }.padding(12).frame(maxWidth:.infinity,alignment:.leading).background(.black.opacity(0.2),in:RoundedRectangle(cornerRadius:12))
+                    }.buttonStyle(ExhibitButton()).accessibilityIdentifier("door \(i+1)")
+                }
+            }
+        }.focusSection()
     }
 }
 
@@ -302,7 +369,7 @@ private struct Exhibit: View {
         if item.go[0]=="castle" {return row==0 ? 264:300}
         return switch row {
         case 0: min(330,270/ratio.squareRoot())
-        case 1: ["battle","animal"].contains(item.go[0]) ? 250:item.go[0]=="order" ? 330:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())
+        case 1: ["battle","animal","city"].contains(item.go[0]) ? 250:item.go[0]=="order" ? 330:ratio<0.5 ? 320:min(270,215/ratio.squareRoot())
         case 2: 170
         default: 0
         }
@@ -326,7 +393,7 @@ private struct Exhibit: View {
                 }
                 if row==1 {
                     // The plinth, or the floor below the feet of a figure
-                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || ["battle","castle"].contains(item.go[0]) ? high*ratio*0.92:figure ? 190:150,height:figure || animal || item.go[0]=="castle" ? 14:46)
+                    Rectangle().fill(LinearGradient(colors:[Color(hex:"#e6e0d3"),Color(hex:"#b9b1a0")],startPoint:.top,endPoint:.bottom)).frame(width:animal || ["battle","castle","city"].contains(item.go[0]) ? high*ratio*0.92:figure ? 190:150,height:figure || animal || ["castle","city"].contains(item.go[0]) ? 14:46)
                 }
             }
             VStack(spacing:3) {
