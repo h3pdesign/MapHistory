@@ -132,6 +132,15 @@ else if(kind==13.){ink=vec3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(vec3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(vec2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
+else if(kind>18.5){
+  // Rubble of uneven stones (19) and cobbles (20): cells around scattered points, the mortar where two cells meet.
+  vec2 size=kind==19.?vec2(.46,.27):vec2(.2,.17),q=vWall/size,at=floor(q),f=q-at,first=vec2(9.),second=vec2(9.),own=at;float d1=9.,d2=9.;
+  for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 g=vec2(i,j),o=g+.12+.76*vec2(hash(at+g+kind),hash((at+g)*1.7+31.))-f;float d=dot(o,o);if(d<d1){d2=d1;second=first;d1=d;first=o;own=at+g;}else if(d<d2){d2=d;second=o;}}
+  vec2 way=normalize(second-first+1e-5);float gap=dot(.5*(first+second),way),blur=wide/size.y,joint=1.-smoothstep(.03,.1+blur,gap),fine=1.-smoothstep(.25,.9,blur),tone=hash(own+3.),hue=hash(own*2.3+11.);
+  ink*=1.+(tone-.5)*(kind==19.?.62:.36)*mix(.3,1.,fine);ink=mix(ink,ink*(hue>.78?vec3(1.16,.88,.7):hue<.3?vec3(.86,.92,.98):vec3(1.04,1.,.9)),.75*fine);
+  ink=mix(ink,kind==19.?vInk.rgb*vInk.rgb*vec3(.96,.93,.86):ink*.5,joint*fine*.8);bend+=(along*way.x+(abs(face.y)<.8?vec3(0,1,0):vec3(0,0,1))*way.y)*(1.-smoothstep(0.,.24,gap))*.34*fine;bend+=along*(grain(vAt*5.,face)-.5)*.3*near;
+  float run=abs(face.y)<.6?cloud(vec2(vWall.x*1.7,vWall.y*.09)):.5;ink*=.74+.36*big+.18*(mid-.5)+.24*(run-.5);ink=mix(ink,ink*vec3(.7,.73,.66),smoothstep(.55,.85,mid*.55+run*.5)*.5);
+}
 else if(kind==18.){
   // Limestone: weathered patches, beds, clefts and grain, by the place in space, so that nothing is stretched on a steep wall.
   vec3 q=vAt+(vec3(big,mid,grain(vAt*.21,face))-.5)*3.;float near_=1.-smoothstep(.1,.6,wide),bed=grain(q*vec3(.4,1.1,.4),face),stone=grain(vAt*2.1,face),fine=grain(vAt*7.,face);
@@ -173,11 +182,11 @@ air=mix(1.,air,.6);ink*=.78+.44*fine;
 if(wet>0.){float glance=pow(1.-max(normalize(cameraPosition-vAt).y,0.),4.);ink=mix(ink,uWater*(.8+.4*mid),wet);ink=glaze(ink,vec3(.55,.66,.74),glance*.8*wet);}
 bend+=(1.-wet*.8)*vec3(soft(vAt.xz*2.3)-.5,0.,soft(vAt.zx*2.1+4.)-.5)*.5*(1.-smoothstep(40.,260.,length(vAt-cameraPosition)));
 `
-/** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town. */
-export function gridLines(reach,wide=1e4){
+/** The lines of the grid of the land: close under the castle, wide far off; wide: the widest step within 1.4 km, for a valley with a town, or up to `till`; step: the closest one. */
+export function gridLines(reach,wide=1e4,{step=2.3,till=1400}={}){
   const near=reach*1.02,out=[]
-  let x=0,step=2.3
-  while(x<12700){out.push(x);if(x>near)step*=1.17;if(x<1400)step=Math.min(step,wide);x+=step}
+  let x=0
+  while(x<12700){out.push(x);if(x>near)step*=1.17;if(x<till)step=Math.min(step,wide);x+=step}
   out.push(12760)
   return [...out.slice(1).reverse().map(v=>-v),...out]
 }
@@ -311,7 +320,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
     return mesh
   })
   // The land: a grid, close under the castle and wide far off, with sides and a bottom.
-  const lines=alps?nearLines(reach,others.map(o=>o.x)):gridLines(reach,castle.wide),deep=alps?nearLines(reach,others.map(o=>o.z)):lines,n=lines.length,rows=deep.length
+  const lines=alps?nearLines(reach,others.map(o=>o.x)):gridLines(reach,castle.wide,castle.grid),deep=alps?nearLines(reach,others.map(o=>o.z)):lines,n=lines.length,rows=deep.length
   const field_=new T.Group(),soils=[...castle.lands||[],1e4].map((last,k,all)=>{
     const soil=own(new T.BufferGeometry())
     const total=n*rows,at=new Float32Array((total+2*n+2*rows+4)*3),normal=new Float32Array(at.length),h=new Float32Array(total),index=[]
@@ -421,6 +430,8 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
       for(const t of s.tally||[])t.visible=on
     }
     for(const m of soils){m.visible=m.userData.from<=year&&year<=m.userData.last;for(const t of m.userData.tally)t.visible=m.visible}
+    // The plan of today is not painted on the land of the years up to `castle.bare`.
+    uniforms.uAround.value=around&&!(year<=castle.bare)?SIDE:0
     for(const m of distant.children)m.visible=m.userData.from<=year
     woods?.year(year);region?.setYear(year)
   }
