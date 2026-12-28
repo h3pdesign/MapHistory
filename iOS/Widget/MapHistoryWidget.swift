@@ -16,9 +16,9 @@ let isGerman = Locale.preferredLanguages.first?.hasPrefix("de") == true
 func tr(_ english: String, _ german: String) -> String { isGerman ? german : english }
 
 extension Color {
-    /// The green of the website, which is lighter in the dark.
+    /// The terracotta of the website, which is lighter in the dark.
     static let brand = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark ? UIColor(red: 0.498, green: 0.804, blue: 0.718, alpha: 1) : UIColor(red: 0.067, green: 0.4, blue: 0.329, alpha: 1)
+        traits.userInterfaceStyle == .dark ? UIColor(red: 0.949, green: 0.635, blue: 0.518, alpha: 1) : UIColor(red: 0.627, green: 0.227, blue: 0.11, alpha: 1)
     })
 }
 

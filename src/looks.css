@@ -1,4 +1,4 @@
-/* The colours of the site in its six looks, each as light-dark(light,dark). looks.js offers the choice and sets data-look on the page; without it the first look holds.
+/* The colours of the site in its six looks, each as light-dark(light,dark). looks.js offers the choice; index.html sets data-look on the page, Terracotta unless another look was chosen.
    A sample of a look carries data-look itself. Colours with a meaning (topics, borders, sides in a battle) do not belong here.
    --page lies behind the panels, --soft and --well are quiet areas on them, --stripe to --veil are for the History timeline. looks.test.js checks that texts stay readable. */
 :root,[data-look=orbiseum]{

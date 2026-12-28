@@ -1,6 +1,6 @@
 #research{inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--surface);color:var(--text);font-size:12.5px}
 /* Blue of its own, unless the visitor chose a look for the whole site. */
-:root:not([data-look]) #research{--line:light-dark(#d9dcde,#32403c);--accent:light-dark(#33506b,#a9c4dd);--fill:light-dark(#33506b,#44688a)}
+:root[data-look=orbiseum] #research{--line:light-dark(#d9dcde,#32403c);--accent:light-dark(#33506b,#a9c4dd);--fill:light-dark(#33506b,#44688a)}
 #research[open]{display:grid;grid-template:52px minmax(0,1fr) 138px/232px minmax(0,1fr) 316px}
 #research [hidden]{display:none!important}
 #research header{grid-column:1/-1;height:auto;padding:0 14px;gap:10px;border-bottom:1px solid var(--line);display:flex}
