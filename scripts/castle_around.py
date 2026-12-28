@@ -36,7 +36,7 @@ def rings(area, least):
 def lines(line): return [s for l in parts(shapely.line_merge(line) if line.geom_type == 'MultiLineString' else line, 'LineString') if len(s := steps(l.simplify(.009))) > 2]
 
 spots = [(c[2], c[3]) for c in json.loads((root/'public/castles/map.json').read_text())]
-# Places whose plan stands in src/plans.js, such as temples, are not in that list.
+# Places whose plan stands in src/plans.js, such as temples and the cities of the Maya, are not in that list.
 spots += [(float(m[1]), float(m[2])) for f in sorted((root/'src/castles').glob('*.js')) if (m := re.search(r'spot:\[([-\d.]+),([-\d.]+)\]', f.read_text()))]
 boxes = {(math.floor(x-WIDE/math.cos(math.radians(y))), math.floor(y-HIGH), math.ceil(x+WIDE/math.cos(math.radians(y))), math.ceil(y+HIGH)) for x, y in spots}
 reach = [b for b in sorted(boxes) if not any(o != b and o[0] <= b[0] and o[1] <= b[1] and o[2] >= b[2] and o[3] >= b[3] for o in boxes)]

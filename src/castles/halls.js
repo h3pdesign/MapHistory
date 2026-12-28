@@ -6,6 +6,8 @@ const within=(from,to)=>c=>c.years[0]>=from&&c.years[0]<to,listed=id=>c=>c.list=
 const rooms=[
   {id:'egypt',takes:listed('egypt'),wall:'#a8743c',title:['Egypt','Ägypten'],dates:['from the 26th century BCE','ab dem 26. Jahrhundert v. Chr.'],
     text:['Three thousand years before the castles the kings of Egypt built for eternity: pyramids over their graves, temples for the gods and statues as high as houses. Every wall was carved and painted. What looks like bare stone today was once as bright as a picture book.','Dreitausend Jahre vor den Burgen bauten die Könige Ägyptens für die Ewigkeit: Pyramiden über ihren Gräbern, Tempel für die Götter und Statuen, hoch wie Häuser. Jede Wand war behauen und bemalt. Was heute wie nackter Stein aussieht, war einst bunt wie ein Bilderbuch.']},
+  {id:'maya',takes:listed('maya'),wall:'#7a4a38',title:['The Maya','Die Maya'],dates:['from about 600 BCE','ab etwa 600 v. Chr.'],
+    text:['Without metal tools, wheels or beasts of burden the Maya raised pyramids higher than most church towers. On their tops stood small temples for gods and dead kings, plastered and often painted red. Here each city can be seen in its great days and as a ruin today.','Ohne Werkzeug aus Metall, ohne Wagen und ohne Lasttiere errichteten die Maya Pyramiden, höher als die meisten Kirchtürme. Oben standen kleine Tempel für Götter und tote Könige, verputzt und oft rot bemalt. Hier ist jede Stadt in ihrer großen Zeit und als Ruine von heute zu sehen.']},
   {id:'vikings',takes:listed('vikings'),wall:'#4f6a72',title:['The Viking Age','Die Wikingerzeit'],dates:['5th to 11th century','5. bis 11. Jahrhundert'],
     text:['Before the first castles of stone the North built in timber, earth and reed. Ships tied its towns and farms together, from the Schlei to the Limfjord and far beyond. Hardly a wall of that time still stands, so digs, ships from the seabed and houses built again tell what it looked like.','Vor den ersten Burgen aus Stein baute der Norden mit Holz, Erde und Reet. Schiffe verbanden seine Städte und Höfe, von der Schlei bis zum Limfjord und weit darüber hinaus. Kaum eine Wand dieser Zeit steht noch, darum erzählen Grabungen, Schiffe vom Meeresgrund und nachgebaute Häuser, wie es aussah.']},
   {id:'monasteries',takes:listed('monasteries'),wall:'#6a5a78',title:['Monasteries','Klöster'],dates:['from the 11th century','ab dem 11. Jahrhundert'],
@@ -41,7 +43,7 @@ const rooms=[
 ]
 const named=new Map(rooms.flatMap(r=>(r.also||[]).map(id=>[id,r]))),roomOf=c=>named.get(c.id)||rooms.find(r=>r.takes(c)&&!r.not?.includes(c.id))
 // The way through the museum. Hall 1 explains the parts of a castle.
-const way=['egypt','vikings','early','orders','monasteries','churches','high','isles','rhine','late','renaissance','loire','caribbean','baroque','dreams','ramparts','towers']
+const way=['egypt','maya','vikings','early','orders','monasteries','churches','high','isles','rhine','late','renaissance','loire','caribbean','baroque','dreams','ramparts','towers']
 export const halls=way.map((id,i)=>{const room=rooms.find(r=>r.id===id);return {...room,number:i+2,castles:castles3d.filter(c=>roomOf(c)===room).sort((a,b)=>a.years[0]-b.years[0])}})
 export const hallOf=castle=>halls.find(h=>h.castles.includes(castle))
 
