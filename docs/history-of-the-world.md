@@ -199,6 +199,18 @@ Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 
 
 `src/kassel3d.js` describes the city. `scripts/city3d.py kassel` makes the ground and the far river, `scripts/cityhouses.py SOURCES kassel` the houses and trees.
 
+### Flensburg in 3D
+
+Flensburg opens with the link `#flensburg-3d` and shows the years 1600 to 1939, first 1900, from the Great Mill Pond to the shipyard and the Naval School on both banks of the fjord. The town came through the Second World War with little damage, so its houses stand on the outlines of today, as in Lisbon.
+
+- **From OpenStreetMap, through Overture Maps** (2026-12-16): outlines of all houses and great buildings. About 3,900 have a height there, the others an estimated one. In the old town (`renewed` in the text file) seven of ten plots carry a lower house first, which gives way to that of today between 1690 and 1908; which ones, and when, is invented. Department stores and car parks of today are left out, and 63 invented houses stand there.
+- **Harbour:** six states of the shore. The tip once reached to the foot of St John's, and the last part of the eastern basin was filled after 1883 ([Kapitänsweg, Hafenspitze](https://www.bbb-tourguide.eu/poi/kapitaensweg-station-5-hafenspitze)). The steps between are estimated, also with the Prussian survey map of 1878 and today's Süderhofenden and Norderhofenden, where the yards of the merchants ended. Hills and the far fjord come from Copernicus GLO-30, good to a few metres.
+- **Great buildings** (`src/flensburgModels.js`): St Nicholas before and after the fire of its spire in 1878, St Mary before and after its tower of 1880, St John's, Holy Spirit, Nordertor, Kompagnietor, Schrangen, Duburg Castle (until 1719), Flensborghus, West India Warehouse, customs warehouse, three stations, English Bridge, Hotel Flensburger Hof, theatre, museum, shipyard, Naval School, water tower, mills and ships. They follow the view of 1588 by Braun and Hogenberg and [photochroms of about 1895](https://www.loc.gov/pictures/related/?fi=subject&q=Germany--Flensburg). Only the height of St Nicholas (90 metres) has a [source](https://buechertuerme.de/flensburg-sankt-nikolai-kirche/).
+- **Look of the ordinary houses** (`src/flensburgHouses.js`): gabled houses, merchants' houses, storehouses in the yards, tenements, villas and cottages. Year and size choose the kind; colours are not known house by house.
+- **Weak points:** Duburg Castle and the first station are free drawings at their place; the years of the old post office, the Danish school and the mills are estimates; rum and sugar houses are not marked; the ships are invented.
+
+`src/flensburg3d.js` describes the city. `scripts/city3d.py flensburg` makes the ground and the far fjord, `scripts/cityhouses.py SOURCES flensburg` the houses and trees.
+
 ### Lisbon in 3D
 
 Lisbon opens with the link `#lisbon-3d` and shows the years 1520 to 1910, first 1900, from the castle to the Tower of Belém. On 1 November 1755 an earthquake, waves and fire destroyed the lower city; the view stands on both sides of that day, and in 1757 the ground between the hills is empty.
