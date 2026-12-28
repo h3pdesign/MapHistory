@@ -62,7 +62,7 @@ const staged=kind=>kind==='exhibit'||kind==='touch'
 const touching=id=>{const early=beginnings.some(e=>e.id===id);return {...(early?beginnings:touches).find(e=>e.id===id),load:()=>early?import('../biology/beginning.js'):import('../biology/touch.js')}}
 /** text holds {kind:'mix' (see src/tv/mix.js), 'lab', 'chemistry', 'exhibit', 'touch', 'object', 'element', 'animal', 'body', 'life' or 'invention',id,title and sub for the plate of an invention,german,wide,high,dense}: the size of the picture in points of the website and its pixels to a point. */
 export function openTable(text){
-  const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='object'?object:kind==='element'?element:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):kind==='chemistry'?labById(id):exhibits.find(e=>e.id===id)
+  const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='object'?object:kind==='element'?element:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub,preset)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):kind==='chemistry'?labById(id):exhibits.find(e=>e.id===id)
   closeTable()
   if(!own&&kind!=='bench'&&kind!=='mix')return
   kindOf=kind

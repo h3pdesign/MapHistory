@@ -1714,6 +1714,23 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// Every result of the search has a page, and those of the newer museums open it.
+    func testSearchLinks() {
+        let app=launch("search/lost links")
+        let lost=app.staticTexts["lost"]
+        XCTAssertTrue(lost.waitForExistence(timeout:60))
+        XCTAssertEqual(lost.label,"0 lost ")
+        for (words,group,page) in [("fontane","writers","Theodor Fontane"),("gallbladder","biology","Gallbladder"),("euphronios","art","Euphronios")] {
+            app.terminate()
+            let app=launch("search/"+words)
+            let row=app.buttons["found "+group].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout:60),words)
+            focus(row,.down,in:app)
+            remote.press(.select)
+            XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label BEGINSWITH %@",page)).firstMatch.waitForExistence(timeout:20),words)
+            snapshot("Search for "+words)
+        }
+    }
     /// All palaces of Potsdam in one landscape: one of them is chosen in the middle of the picture, and leads to its own page.
     func testPotsdam() {
         let app=launch("castles/potsdam",["-sight","2"])
@@ -2493,8 +2510,10 @@ final class RemoteTests: XCTestCase {
         var app=launch("search/bismarck")
         let battle=app.buttons["found battles"].firstMatch
         XCTAssertTrue(battle.waitForExistence(timeout:20))
-        for group in ["events","models"] {XCTAssertTrue(app.buttons["found "+group].firstMatch.exists)}
+        for group in ["themes","events"] {XCTAssertTrue(app.buttons["found "+group].firstMatch.exists)}
         focus(battle,.down,in:app)
+        // The ships lie below the screen until the list moves.
+        XCTAssertTrue(app.buttons["found models"].firstMatch.waitForExistence(timeout:5))
         remote.press(.select)
         XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:30))
         remote.press(.menu)

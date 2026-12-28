@@ -12,6 +12,10 @@ enum SearchData {
     struct Group:Decodable,Sendable,Identifiable {let id:String;let name:[String];let entries:[Entry]}
     struct Found:Sendable,Identifiable {let id:String;let name:[String];let count:Int;let best:[Entry]}
     private static let groups:[Group]=CollectionFiles.read("search") ?? []
+    #if DEBUG
+    /// Links without a page in the app, for the test.
+    static func lost()->[String] {groups.flatMap(\.entries).map(\.link).filter { Destination(link:$0)==nil }}
+    #endif
     /// The events as entries. Their link is the number of the event, and their words may be found anywhere.
     private static let events:[Entry]=((try? Archive.events()) ?? []).map { e in
         Entry(name:e.title,note:[false,true].map { let tr=Lang(de:$0);return (e.year<0 ? tr("\(-e.year) BCE","\(-e.year) v. Chr."):String(e.year))+" · "+tr(e.place) },link:String(e.id),words:e.terms,weight:e.importance)
@@ -68,6 +72,9 @@ struct SearchTV: View {
                     Spacer()
                 }.focusSection()
                 if let found {
+                    #if DEBUG
+                    if words=="lost links" {let lost=SearchData.lost();Text("\(lost.count) lost "+lost.prefix(12).joined(separator:" ")).accessibilityIdentifier("lost")}
+                    #endif
                     if found.isEmpty,!words.isEmpty {
                         Text(tr("Nothing found for “\(words)”. Try a shorter or another word.","Nichts gefunden zu „\(words)“. Versuchen Sie ein kürzeres oder anderes Wort.")).font(.copy).foregroundStyle(Color.quiet)
                     }

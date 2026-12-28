@@ -50,6 +50,7 @@ enum Destination: Hashable {
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
+        if let page=Self.newer(link) {self=page;return}
         if let start=MoonStart(link:link) {self = .moon(start);return}
         if let start=ShipStart(link:link) {self = .ships(start);return}
         if let start=ModelsStart(link:link) {self = .models(start);return}
@@ -92,6 +93,51 @@ enum Destination: Hashable {
         if link.hasPrefix("#armies") {self = .armies(.init(war:link.components(separatedBy:"war=").dropFirst().first ?? "2"));return}
         if link.hasPrefix("#navies") {self = .navies(.init(war:link.components(separatedBy:"war=").dropFirst().first ?? "2"));return}
         return nil
+    }
+
+    /// The pages of the museums, such as #writers?writer=fontane or #biology?organ=heart.
+    private static func newer(_ link:String)->Destination? {
+        let parts=link.split(separator:"?",maxSplits:1).map(String.init),asked=URLComponents(string:"?"+(parts.dropFirst().first ?? ""))?.queryItems ?? []
+        func value(_ name:String)->String? {asked.first { $0.name==name }?.value}
+        func has(_ name:String)->Bool {asked.contains { $0.name==name }}
+        switch parts.first ?? "" {
+        case "#story": return value("id").map { .story($0) }
+        case "#writers": return value("writer").map { .writer($0) } ?? .museum("writers")
+        case "#napoleon": return value("piece").map { .napoleon($0) } ?? .museum("napoleon")
+        case "#slavetrade": return value("piece").map { .slaveTrade($0) } ?? .museum("slavetrade")
+        case "#battlefields": return .museum("battles")
+        case "#rulers": return .museum("rulers")
+        case "#aufklaerung":
+            for kind in ["person","work","journey"] {if let id=value(kind) {return .enlightenment(kind+"/"+id)}}
+            if has("schiller") {return .museum("enlightenment",view:"schiller"+(value("play").map { "/plays/"+$0 } ?? ""))}
+            return .museum("enlightenment",view:["revolution","circle"].first(where:has))
+        case "#biology":
+            if let id=value("animal") {return .table(.init(kind:"animal",id:id))}
+            if let id=value("organ") {return .table(.init(kind:"body",id:"body",part:id))}
+            return .museum("biology",view:value("part"))
+        case "#chemistry":
+            if let id=value("element") {return .table(.init(kind:"element",id:id))}
+            if let id=value("lab") {return .table(.init(kind:"chemistry",id:id))}
+            return .museum("chemistry",view:value("part"))
+        case "#worldwars":
+            if let id=value("piece") {return .warPiece(id)}
+            return value("war")==nil ? .wars(.init()):nil
+        case "#science":
+            if let id=value("astronomer") {return .astronomer(id)}
+            if has("astronomers") {return .museum("astronomers")}
+            return has("bench") ? .laboratory("open"):nil
+        case "#art","#music":
+            let mode=parts[0]=="#music" ? "musician":"artist"
+            if let id=value("person") {return .art(.init(mode:mode,person:id))}
+            return value("work").map { .art(.init(work:$0)) }
+        case "#maps":
+            if let id=value("region") {return .maps(id)}
+            return has("all") ? .museum("maps"):nil
+        case "#genealogy": return value("person").map { .rulers(.init(person:$0)) }
+        case "#history": if value("specials")=="running" {return .inventions(.init(kind:"specials"))}
+            return link.hasSuffix("&orders=cards") ? .museum("orders"):nil
+        default: return nil
+        }
     }
 
     @MainActor @ViewBuilder var page:some View {
