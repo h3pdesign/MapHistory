@@ -18,11 +18,13 @@ export function battleSound({year,sea=false}){
   let motor=null
   let on=false,wash=null,recent=0
   function water(){
-    const {audio,master}=gunSound.out(),noise=gunSound.rumble(),source=audio.createBufferSource(),filter=audio.createBiquadFilter(),slow=audio.createOscillator(),depth=audio.createGain(),level=audio.createGain()
+    const {audio,master}=gunSound.out(),noise=gunSound.rumble(),source=audio.createBufferSource(),filter=audio.createBiquadFilter(),bass=audio.createBiquadFilter(),slow=audio.createOscillator(),depth=audio.createGain(),level=audio.createGain()
     source.buffer=noise;source.loop=true;filter.frequency.value=700
-    level.gain.value=.24;slow.frequency.value=.11;depth.gain.value=.07
+    // Waves without the steady rumble below them, which sounds like an engine far off
+    bass.type='highpass';bass.frequency.value=160
+    level.gain.value=.3;slow.frequency.value=.11;depth.gain.value=.14
     slow.connect(depth).connect(level.gain)
-    source.connect(filter).connect(level).connect(master);source.start();slow.start()
+    source.connect(filter).connect(bass).connect(level).connect(master);source.start();slow.start()
     return {stop(){source.stop();slow.stop();level.disconnect()}}
   }
   // Is there room for so many more shots of so many seconds?
