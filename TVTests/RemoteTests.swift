@@ -1714,6 +1714,27 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// A single palace stands among its neighbours, and its story leads to the ground plan on the map.
+    func testCastlePlan() {
+        let app=launch("castles/sanssouci",["-names","YES"])
+        let story=app.buttons["Story"]
+        XCTAssertTrue(story.waitForExistence(timeout:60))
+        sleep(14)
+        snapshot("Sanssouci with its neighbours")
+        focus(story,.right,in:app)
+        remote.press(.select)
+        let plan=app.buttons["groundPlan"]
+        for _ in 0..<14 where !(plan.exists && plan.hasFocus) {remote.press(.down)}
+        XCTAssertTrue(plan.hasFocus)
+        snapshot("The country around Sanssouci")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Events"].waitForExistence(timeout:60))
+        sleep(12)
+        snapshot("The ground plan on the map")
+        remote.press(.menu)
+        XCTAssertTrue(plan.waitForExistence(timeout:30))
+    }
+
     /// The start page offers the six colour looks of the website. The choice stays after a new start.
     func testLooks() {
         func choose(_ presses:Int)->XCUIApplication {

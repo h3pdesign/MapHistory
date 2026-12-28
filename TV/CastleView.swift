@@ -18,7 +18,7 @@ final class CastleCanvas: MTKView {
     private var library:MTLLibrary?
     private var pipelines:[String:MTLRenderPipelineState]=[:],depths:[String:MTLDepthStencilState]=[:]
     private weak var scene:CastleScene?
-    private var castle=""
+    private var castle="",joined=false
     private var parts:[Part]=[],soils:[Soil]=[]
     /// Only in a landscape: the woods, one tree of each kind, the ground of each palace and that of the whole.
     private var forms:[Part]=[],trees,inks:MTLBuffer?
@@ -103,7 +103,7 @@ final class CastleCanvas: MTKView {
     }
 
     private func open(_ scene:CastleScene,_ model:CastleModel) {
-        castle=scene.plan.id
+        castle=scene.plan.id;joined=model.region != nil
         parts=model.parts.compactMap { p in
             guard let at=buffer(p.at),let side=buffer(p.side),let wall=buffer(p.wall),let ink=buffer(p.ink) else {return nil}
             return Part(at:at,side:side,wall:wall,ink:ink)
@@ -138,7 +138,7 @@ final class CastleCanvas: MTKView {
     func show(_ next:CastleScene) {
         scene=next
         guard let model=next.model else {return}
-        if castle != next.plan.id {open(next,model)}
+        if castle != next.plan.id || joined != (model.region != nil) {open(next,model)}
         if bounds.width>0,next.size != bounds.size {next.size=bounds.size}
         // While it moves, the picture gets coarser on a slow device.
         let now=CACurrentMediaTime()

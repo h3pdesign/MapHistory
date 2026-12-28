@@ -44,6 +44,21 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     let cutStone,cutEarth:[String]?
     /// A whole landscape with other castles in it, see CastleRegion.
     let region:Bool?
+    /// The words for the whole of it, where it is no castle.
+    let whole:[String]?
+    /// The view of the history map with its ground plan, or of its surroundings where there is none. from: the year from which the map shows it.
+    struct Spot:Decodable,Sendable {let area:String;let at:[Double];let from:Int?;let span:[Int]?;let plan:Bool}
+    let map:Spot
+    /// The history map at this place, in the years that show it.
+    var onMap:Destination {
+        var years=AtlasData.area(map.area)?.years ?? [1000,2000]
+        years[1]=max(years[1],map.from ?? years[1])
+        if let span=map.span,span[0]>years[1] || span[1]<years[0] {years=span}
+        return .history(area:map.area,look:.init(from:years[0],to:years[1],at:map.at))
+    }
+    var all:[String] {whole ?? (region==true && !measured ? ["Overview","Überblick"]:["Whole castle","Ganze Burg"])}
+    /// The landscape that it stands in.
+    var land:String? {region==true ? id:within}
     /// The landscape that this castle also stands in.
     let within:String?
     var picture:String {"models/start-castle-"+id+".webp"}

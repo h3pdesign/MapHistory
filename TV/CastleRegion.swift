@@ -60,6 +60,8 @@ struct CastleRegion: Sendable {
         struct Shape:Decodable {let count,at,side,wall,ink:Int}
         struct Way:Decodable {let wide:Double;let at:[Double]}
         struct Paint:Decodable {let ways:[Way];let waters,islands,woods:[[Double]];let courts:[[Double]]?;let lawns:[[[Double]]]?}
+        /// Where each castle lies, seen from the first one.
+        let places:[String:[Double]]
         let palaces,houses:[Body]
         let grids:[Grid]
         let soils:[Soil]
@@ -86,17 +88,23 @@ struct CastleRegion: Sendable {
             }
         }
     }
-    static func load(_ name:String) async->CastleRegion? {
+    /// castle: the one that the app builds itself. It stands in the middle, and is left out here.
+    static func load(_ name:String,around castle:String) async->CastleRegion? {
         await Task.detached(priority:.userInitiated) {
             guard let words:Words=CollectionFiles.read("castles/"+name+"-region"),let data=CollectionFiles.data("castles/"+name+"-region.mesh") else {return nil}
-            return CastleRegion(words,Lists(data:data))
+            return CastleRegion(words,Lists(data:data),castle)
         }.value
     }
-    private init?(_ words:Words,_ file:Lists) {
+    private init?(_ words:Words,_ file:Lists,_ castle:String) {
+        guard let middle=words.places[castle] else {NSLog("Castles: %@ is not in the landscape",castle);return nil}
+        /// The first numbers of places, seen from the castle in the middle.
+        func moved(_ ranges:[[Double]])->[[Double]] {zip(ranges,middle).map { [$0[0]-$1,$0[1]] }}
         var file=file,parts:[CastleModel.Part]=[],items:[CastleModel.Item]=[]
         func body(_ b:Words.Body) {
-            let at=file.close(b.count,b.at),side=file.take(b.count*4),wall=file.close(b.count,b.wall),ink=file.take(b.count*4)
-            let low=SIMD3<Float>(SIMD3(b.at[0][0],b.at[1][0],b.at[2][0])),high=low+SIMD3<Float>(SIMD3(b.at[0][1],b.at[1][1],b.at[2][1])*65535)
+            let space=moved(b.at)
+            let at=file.close(b.count,space),side=file.take(b.count*4),wall=file.close(b.count,b.wall),ink=file.take(b.count*4)
+            if b.id==castle {return}
+            let low=SIMD3<Float>(SIMD3(space[0][0],space[1][0],space[2][0])),high=low+SIMD3<Float>(SIMD3(b.at[0][1],b.at[1][1],b.at[2][1])*65535)
             var marks:[CastleModel.Mark]=[]
             if let id=b.id,let name=b.name {
                 marks=[.init(from:0,to:b.count/3,item:items.count,low:low,high:high)]
@@ -115,46 +123,53 @@ struct CastleRegion: Sendable {
         words.palaces.forEach(body);words.houses.forEach(body)
         var grounds=words.grids.map { g in
             var sum:Int32=0
-            return Ground(x:g.x,z:g.z,step:g.step,cols:g.cols,rows:g.rows,heights:file.numbers(g.cols*g.rows,Int16.self).map { sum+=Int32($0);return Float(sum)/10 })
+            return Ground(x:g.x-middle[0],z:g.z-middle[2],step:g.step,cols:g.cols,rows:g.rows,heights:file.numbers(g.cols*g.rows,Int16.self).map { sum+=Int32($0);return Float(sum)/10-Float(middle[1]) })
         }
         func home(_ x:Double,_ z:Double)->Int {grounds.indices.last { $0==0 || grounds[$0].inside(x,z)>0 } ?? 0}
         var at:[Float]=[],side:[Float]=[],index:[UInt32]=[],pieces:[Piece]=[]
         func soil(_ s:Words.Soil,_ spot:Int?,_ ground:Int) {
             let first=UInt32(at.count/3),from=index.count
-            at+=file.close(s.count,s.at)
+            let space=moved(s.at)
+            at+=file.close(s.count,space)
             let n=file.numbers(s.count*4,Int8.self)
             for i in stride(from:0,to:n.count,by:4) {side+=[Float(n[i])/127,Float(n[i+1])/127,Float(n[i+2])/127]}
             index+=file.numbers(s.index,UInt32.self).map { $0+first }
-            let low=SIMD3<Float>(SIMD3(s.at[0][0],s.at[1][0],s.at[2][0]))
+            let low=SIMD3<Float>(SIMD3(space[0][0],space[1][0],space[2][0]))
             pieces.append(.init(from:from,count:s.index,spot:spot,ground:ground,low:low,high:low+SIMD3<Float>(SIMD3(s.at[0][1],s.at[1][1],s.at[2][1])*65535)))
         }
         for s in words.soils {soil(s,nil,(s.inset ?? -1)+1)}
         spots=words.spots.enumerated().map { i,s in
-            let h=file.numbers(s.h,Float.self)
-            soil(s.land,i,home(s.x,s.z))
-            return Spot(x:s.x,z:s.z,step:s.step,n:s.n,heights:h,plan:s.around.flatMap { CastleBuilder.plan($0,file.take(s.paved),Self.planSize) })
+            let h=file.numbers(s.h,Float.self).map { $0-Float(middle[1]) },x=s.x-middle[0],z=s.z-middle[2]
+            soil(s.land,i,home(x,z))
+            return Spot(x:x,z:z,step:s.step,n:s.n,heights:h,plan:s.around.flatMap { CastleBuilder.plan($0,file.take(s.paved),Self.planSize) })
         }
         land=CastleModel.Land(years:-1e4...1e4,heights:[],at:at,side:side,index:index)
-        self.pieces=pieces;woods=words.woods
-        trees=file.take(words.trees*16);inks=file.take(words.trees*4)
+        self.pieces=pieces
+        woods=words.woods.map { w in
+            func near(_ v:[Float])->[Float] {zip(v,middle).map { $0-Float($1) }}
+            return Wood(broad:w.broad,count:w.count,low:near(w.low),high:near(w.high))
+        }
+        var high=file.numbers(words.trees*4,Float.self)
+        for i in stride(from:0,to:high.count,by:4) {for k in 0..<3 {high[i+k]-=Float(middle[k])}}
+        trees=high.withUnsafeBytes { Data($0) };inks=file.take(words.trees*4)
         forms=words.forms.map { f in Form(count:f.count,at:file.take(f.at*4),side:file.take(f.side),wall:file.take(f.wall*4),ink:file.take(f.ink)) }
         guard file.from==file.data.count else {NSLog("Castles: the landscape has %d of %d bytes",file.data.count,file.from);return nil}
         self.parts=parts;self.items=items
         for (i,g) in words.grids.enumerated() {
             let wide=i==0 ? 4096:3072,high=Int((Double(wide)*grounds[i].deep/grounds[i].wide).rounded())
-            grounds[i].size=(wide,high);grounds[i].picture=Self.paint(g.paint,grounds[i],spots,trees,wide,high)
+            grounds[i].size=(wide,high);grounds[i].picture=Self.paint(g.paint,grounds[i],spots,trees,wide,high,middle)
         }
         self.grounds=grounds
     }
     /// Port of picture() in src/castles/regionView.js.
-    private static func paint(_ paint:Words.Paint,_ g:Ground,_ spots:[Spot],_ trees:Data,_ wide:Int,_ high:Int)->Data? {
+    private static func paint(_ paint:Words.Paint,_ g:Ground,_ spots:[Spot],_ trees:Data,_ wide:Int,_ high:Int,_ middle:[Double])->Data? {
         let k=Double(wide)/g.wide
         guard let c=CGContext(data:nil,width:wide,height:high,bitsPerComponent:8,bytesPerRow:wide*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) else {return nil}
         c.setFillColor(red:0,green:0,blue:0,alpha:1);c.fill(CGRect(x:0,y:0,width:wide,height:high))
         // From here on z runs down the picture.
         c.translateBy(x:0,y:Double(high));c.scaleBy(x:k,y:-k);c.translateBy(x:-g.x,y:-g.z)
         c.setLineCap(.round);c.setLineJoin(.round)
-        func points(_ at:[Double])->[CGPoint] {stride(from:0,to:at.count-1,by:2).map { CGPoint(x:at[$0],y:at[$0+1]) }}
+        func points(_ at:[Double])->[CGPoint] {stride(from:0,to:at.count-1,by:2).map { CGPoint(x:at[$0]-middle[0],y:at[$0+1]-middle[2]) }}
         func fill(_ rings:[[Double]]) {for ring in rings where ring.count>4 {c.addLines(between:points(ring));c.closePath()};c.fillPath()}
         if let courts=paint.courts {
             c.setFillColor(red:1,green:0,blue:0,alpha:1)

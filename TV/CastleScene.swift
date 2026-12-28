@@ -113,16 +113,23 @@ final class CastleScene {
         guard model==nil,!building else {return}
         building=true
         Task {
-            async let land=plan.region==true ? CastleRegion.load(plan.id):nil
-            var made=await CastleBuilder.make(plan.id)
-            if plan.region==true {
-                if let region=await land {made=made?.within(region);light.frame=region.grounds[0].frame} else {made=nil}
+            let name=plan.land,id=plan.id
+            async let land=name==nil ? nil:CastleRegion.load(name!,around:id)
+            var made=await CastleBuilder.make(id)
+            @MainActor func show(_ model:CastleModel) {
+                if let region=model.region {light.frame=region.grounds[0].frame}
+                self.model=model
+                light.around=model.plan==nil ? 0:Float(plan.side)
+                settle()
+            }
+            // A palace shows at once, and its neighbours join it as soon as they are there.
+            if plan.region != true,let made {building=false;show(made)}
+            if name != nil {
+                if let region=await land {made=made?.within(region)} else if plan.region==true {made=nil}
             }
             building=false
             guard let made else {failed=true;return}
-            model=made
-            light.around=made.plan==nil ? 0:Float(plan.side)
-            settle()
+            if model==nil || made.region != nil {show(made)}
         }
     }
 
@@ -211,7 +218,7 @@ final class CastleScene {
     var closest:Bool {want.far<14}
     private func held(_ p:Pose)->Pose {
         var p=p
-        p.far=max(6,min(plan.region==true ? 4200:plan.farthest,p.far));p.up=max(0.6,min(88,p.up))
+        p.far=max(6,min(model?.region != nil ? 4200:plan.farthest,p.far));p.up=max(0.6,min(88,p.up))
         let pan=plan.pan ?? [-900,-900,900,900]
         // 200 metres stay between the eye and the end of a landscape.
         let r=model?.region?.grounds[0],w=r.map { $0.x+200 } ?? pan[0],e=r.map { $0.x+$0.wide-200 } ?? pan[2],n=r.map { $0.z+200 } ?? pan[1],s=r.map { $0.z+$0.deep-200 } ?? pan[3]
