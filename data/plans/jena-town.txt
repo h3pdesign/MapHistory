@@ -9,11 +9,23 @@ x|1|1858|1945|~|University library|Universitätsbibliothek|rect:11.58772,50.9306
 x|1|1858||~|Hanfried monument|Hanfried-Denkmal|circle:11.58805,50.92810,7
 x|0|1806||~|Napoleon’s Stone|Napoleonstein|circle:11.57150,50.94508,5
 x|2|1909||~|Landgrafen|Landgrafenturm|circle:11.57830,50.93708,9
-x|1|1916||~|Zeiss Building 15|Zeiss Bau 15|rect:11.58318,50.92816,52,17,11
+x|1|1916||~|Zeiss Building 15|Zeiss Bau 15|rect:11.58277,50.92817,22,20,11
 x|2|1935|||Zeiss Building 36|Zeiss Bau 36|rect:11.58084,50.92808,23,19,11
-x|2|1965|||Zeiss Building 59|Zeiss Bau 59|rect:11.58321,50.92876,62,15,11
-x|1|1879|||Higher Regional Court|Oberlandesgericht|rect:11.57912,50.93052,62,18,20
-x|1|2025|||Inselplatz campus|Campus Inselplatz|rect:11.59250,50.92965,40,20,15
+x|2|1965|||Zeiss Building 59|Zeiss Bau 59|rect:11.58334,50.92878,50,18,11
+x|1|1879|||Higher Regional Court|Oberlandesgericht|poly:11.57889,50.93051 11.57879,50.93026 11.57920,50.93020 11.57925,50.93033 11.57957,50.93097 11.57936,50.93101 11.57907,50.93046
+x|1|2025|||Inselplatz campus|Campus Inselplatz|rect:11.59256,50.92998,32,27,153
+x|0|1972||~|JenTower|Jentower|rect:11.58464,50.92879,80,69,95
+x|0|1906|1993|~|Zeiss main works|Zeiss-Hauptwerk|poly:11.58020,50.92880 11.58180,50.92945 11.58360,50.92915 11.58355,50.92790 11.58280,50.92745 11.58080,50.92760 11.58040,50.92810
+x|1|1996|||Goethe Galerie|Goethe Galerie|rect:11.58229,50.92767,138,14,98
+x|1|1926|||Test dome of Zeiss|Zeiss-Versuchskuppel|circle:11.56826,50.91739,26
+x|0|1304||~|Johannistor|Johannistor|rect:11.58407,50.92939,9,9,9
+x|1|1319|1819|~|Löbdertor|Löbdertor|rect:11.58535,50.92746,9,9,9
+x|1|1354|1844|~|Saaltor|Saaltor|rect:11.59036,50.92875,9,9,5
+x|1|1300|1830|~|Zwätzentor|Zwätzentor|rect:11.58920,50.92987,9,9,5
+x|1|1430||~|Pulverturm|Pulverturm|circle:11.58432,50.93006,10
+x|1|1430||~|Anatomieturm|Anatomieturm|circle:11.58368,50.92792,10
+x|1|1430||~|Roter Turm|Roter Turm|circle:11.59007,50.92716,12
+x|1|1430|1904|~|Schlossturm|Schlossturm|circle:11.59026,50.92978,11
 # Squares and lawns
 a|8|1200|||Kirchplatz||poly:11.58735,50.92925 11.58735,50.92885 11.58865,50.92882 11.58865,50.92897 11.58760,50.92903 11.58760,50.92925
 o|9|1780||~|-||poly:11.58430,50.92440 11.58640,50.92500 11.58950,50.92560 11.59120,50.92610 11.59060,50.92540 11.58800,50.92455 11.58560,50.92380 11.58440,50.92330

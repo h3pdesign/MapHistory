@@ -24,8 +24,10 @@ import cv2
 import numpy as np
 import pyarrow.parquet as pq
 import shapely
+import shapely.affinity
+from pyproj import Transformer
 from scipy.interpolate import RBFInterpolator
-from shapely.geometry import LineString, Point, Polygon
+from shapely.geometry import Point, Polygon
 
 sources = Path(sys.argv[1])
 root = Path(__file__).resolve().parents[1]
@@ -116,6 +118,40 @@ def area(ring):
     return Polygon(metres(*np.array(ring, float).T))
 
 
+def pieces(rings):
+    """A building round a yard, cut through the yard into bodies without a hole, in degrees."""
+    whole = shapely.make_valid(Polygon(rings[0], [r for r in rings[1:] if Polygon(metres(*np.array(r).T)).area > 25]))
+    for hole in rings[1:]:
+        middle, (west, south, east, north) = Polygon(hole).centroid, whole.bounds
+        parts = [shapely.intersection(p, side) for p in shapely.get_parts(whole)
+                 for side in (shapely.box(west - 1, south - 1, middle.x, north + 1), shapely.box(middle.x, south - 1, east + 1, north + 1))]
+        whole = shapely.GeometryCollection([q for p in parts for q in shapely.get_parts(p) if q.geom_type == 'Polygon'])
+    return [np.array(p.exterior.coords) for p in shapely.get_parts(whole) if p.geom_type == 'Polygon' and Polygon(metres(*np.array(p.exterior.coords).T)).area > 12]
+
+
+def in_rows(houses):
+    """Houses that share a wall with their neighbours: which one, and the direction of the row. They face the street with the other sides."""
+    tree, points, owners, weights = shapely.STRtree(houses), [], [], []
+    for i, shape in enumerate(houses):
+        for part in shapely.get_parts(shape):
+            if part.geom_type == 'Polygon':
+                c = np.array(shapely.geometry.polygon.orient(part).exterior.coords)
+                d = np.diff(c, axis=0)
+                for a, e, n in zip(c, d, np.hypot(*d.T)):
+                    for t in (.25, .5, .75) if n > 1 else ():
+                        points.append(a + e * t + np.array([e[1], -e[0]]) / n * .7)
+                        owners.append(i)
+                        weights.append((e[1] / n, -e[0] / n, n / 3))
+    owners, weights = np.array(owners), np.array(weights)
+    hit = np.zeros(len(points), bool)
+    at, other = tree.query(shapely.points(points), predicate='within')
+    hit[at[other != owners[at]]] = True
+    beside = np.bincount(owners[hit], weights[hit, 2], len(houses))
+    turn = np.exp(2j * np.arctan2(weights[hit, 1], weights[hit, 0])) * weights[hit, 2]
+    axis = np.angle(np.bincount(owners[hit], turn.real, len(houses)) + 1j * np.bincount(owners[hit], turn.imag, len(houses))) / 2
+    return [(i, axis[i]) for i, shape in enumerate(houses) if beside[i] > .16 * shape.length]
+
+
 old, late = read('1836'), read('1914')
 if len(sys.argv) > 2:
     cv2.imwrite(sys.argv[2], np.dstack([old * 200, old * 0, late * 200]))
@@ -127,10 +163,18 @@ for line in (root / 'data/plans/jena.txt').read_text().splitlines():
     if f[0] == 'g' and f[7].startswith(('poly:', 'round:')):
         ring = [tuple(map(float, p.split(','))) for p in f[7].split(':', 1)[1].split(' - ')[0].split()]
         (villages if f[7].startswith('round:') else grown).append((int(f[2]), area(ring).buffer(12)))
+# Buildings of today that src/jenaModels.js draws. Left to the register, they would keep the older houses off their ground.
+models = []
+for line in (root / 'data/plans/jena-town.txt').read_text().splitlines():
+    f = line.split('|')
+    if f[0] in ('x', 'b') and not f[3] and f[7].startswith(('rect:', 'circle:')):
+        u, v, long, *rest = map(float, f[7].split(':')[1].split(','))
+        box = shapely.box(-rest[0] / 2, -long / 2, rest[0] / 2, long / 2) if rest else Point(0, 0).buffer(long / 2)
+        models.append(shapely.affinity.translate(shapely.affinity.rotate(box, -rest[1] if rest else 0, origin=(0, 0)), *metres(u, v)))
+models = shapely.union_all(models)
 anew = [(a, b, area([(w, s), (e, s), (e, n), (w, n)])) for a, b, (w, s, e, n) in ANEW]
 air = cv2.imread(str(sources / 'jena_dop.jpg')).astype(np.int16)
 
-from pyproj import Transformer  # noqa: E402
 grid = Transformer.from_crs(4326, 25832, always_xy=True)
 
 overture = [r for r in pq.read_table(sources / 'jena_building.parquet').to_pylist() if r['roof_shape'] or r['height']]
@@ -142,7 +186,7 @@ HALLS = ('Gewerbe', 'Handel', 'Sport', 'Hallenbad', 'Parkhaus', 'Feuerwehr', 'La
 SMALL = ('Freizeit', 'Garage', 'Überdachung', 'Versorgung', 'Entsorgung', 'Schutzhütte', 'Gewächs', 'Betriebsgebäude', 'Pump', 'nicht zu spezifizieren', 'Erholung')
 SKIP = ('Tiefgarage', 'Schornstein', 'Funkmast', 'Wasserbehälter', 'Biogas', 'Tank', 'turm')
 
-out, counts, standing = [], {}, []
+out, counts, standing, rows = [], {}, [], []
 for feature in json.loads((sources / 'jena_alkis.geojson').read_text())['features']:
     own = feature['properties']
     use, storeys, street = own['funktion'], own.get('anzahlgs'), (own.get('lagebeztxt') or '').rstrip('0123456789 abcdefghijk-/').strip()
@@ -160,6 +204,8 @@ for feature in json.loads((sources / 'jena_alkis.geojson').read_text())['feature
         if size < 16:
             continue
         middle = shape.representative_point()
+        if shape.intersection(models).area > .5 * size or 'spezifizieren' in use and not storeys and size > 400:
+            continue
         small = any(w in use for w in SMALL) and size < 260 and (storeys or 1) < 2 or size < 34
         hall = any(w in use for w in HALLS) and (storeys or 1) < 3
         public = any(w in use for w in PUBLIC)
@@ -210,15 +256,25 @@ for feature in json.loads((sources / 'jena_alkis.geojson').read_text())['feature
             height = 2.3 if size < 40 else 2.8
         elif kind == 2:
             height = 4.2 * (storeys or 1) + (1.5 if size > 600 else 0)
-        elif storeys:
+        elif storeys or public and first > 2015:
+            storeys = storeys or 5
             height = storeys * (usual if kind != 1 else 3.7) + .5
         else:
             height = min(12, tall * .72) if tall and tall > 4 else 3.2 if size < 70 else 6.2
         rise = 0 if level or tiled is False and first > 1950 or kind == 4 or kind in (2, 3) and first > 1950 and (size > 260 or 'Garage' in use) or kind == 1 and first > 1955 else None
-        out.append({'ring': np.round(ring, 6).tolist(), 'tall': round(height, 1), 'first': first, 'sure': sure, 'kind': kind, 'rise': rise})
+        for piece in pieces(polygon) if len(polygon) > 1 else [ring]:
+            if kind == 0 and first < 1941:
+                rows.append((len(out), shapely.make_valid(Polygon(metres(piece[:, 0], piece[:, 1])))))
+            out.append({'ring': np.round(piece, 6).tolist(), 'tall': round(height, 1), 'first': first, 'sure': sure, 'kind': kind, 'rise': rise})
         standing.append((first, shape))
         counts[sure, first // 25 * 25] = counts.get((sure, first // 25 * 25), 0) + 1
 
+for i, axis in in_rows([shape for _, shape in rows]):
+    out[rows[i][0]] |= {'kind': 7, 'along': [round(float(np.cos(axis)), 3), round(float(-np.sin(axis)), 3)]}
+
+# No house stands on the Market, whatever the tint of a plan says.
+square = next(i for i in json.loads((root / 'public/plans/jena.json').read_text())['items'] if i[5] == 'Market')
+market = pixels(metres(*(np.cumsum(np.reshape(square[10][0], (-1, 2)), axis=0) / 1e6).T))
 # What is gone. scripts/cityhouses.py lets each stand until a building of today takes its ground.
 gone = 0
 taken = np.zeros_like(old)
@@ -228,10 +284,11 @@ for name, mask, first, last in (('1836', old, (1600, 1790), 1835), ('1914', late
             for part in shapely.get_parts(shape):
                 if part.geom_type == 'Polygon':
                     cv2.fillPoly(taken, [pixels(part.exterior.coords)], 1)
+    cv2.fillPoly(taken, [market], 1)
     free = cv2.morphologyEx(mask & (1 - cv2.dilate(taken, disc(5))), cv2.MORPH_OPEN, disc(11))
     contours, tree = cv2.findContours(free, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
 
-    def lay(x, y, ux, uy, long, broad, high, spare=.12):
+    def lay(x, y, ux, uy, long, broad, high, spare=.12, row=False):
         """One house, if its ground is still free."""
         global gone
         corners = np.array([(x + a * ux - b * uy, y + a * uy + b * ux) for a, b in ((-long / 2, -broad / 2), (long / 2, -broad / 2), (long / 2, broad / 2), (-long / 2, broad / 2))])
@@ -244,7 +301,7 @@ for name, mask, first, last in (('1836', old, (1600, 1790), 1835), ('1914', late
         start = between(*first, *key)
         end = 1968 if cleared.contains(at) and luck(*key, 'left') < .75 else 1945 if burnt.contains(at) else between(1880, 1990, *key, 'end') if name == '1836' else between(1935, 1995, *key, 'end')
         degrees = np.round(corners / [WIDE, METRES] + [LON, LAT], 6).tolist()
-        out.append({'ring': degrees, 'tall': round(high, 1), 'first': start, 'last': end, 'sure': 2, 'kind': 0, 'rise': None})
+        out.append({'ring': degrees, 'tall': round(high, 1), 'first': start, 'last': end, 'sure': 2, 'rise': None, **({'kind': 7, 'along': [round(float(ux), 3), round(float(-uy), 3)]} if row else {'kind': 0})})
         gone += 1
         return True
 
@@ -280,7 +337,7 @@ for name, mask, first, last in (('1836', old, (1600, 1790), 1835), ('1914', late
                 deep = 10 + 2.4 * luck(*np.round(q), n)
                 m = p + u * (at + wide / 2) + np.array([-u[1], u[0]]) * turn * (deep / 2 + .3)
                 high = level * (storeys - .35 + .8 * luck(*np.round(m), 'h')) if luck(*np.round(m), 'low') > .2 else level * (storeys - 1)
-                if lay(*m, *u, wide, deep, high, .16):
+                if lay(*m, *u, wide, deep, high, .16, True):
                     at += wide
                 else:
                     at += 2
@@ -288,11 +345,12 @@ for name, mask, first, last in (('1836', old, (1600, 1790), 1835), ('1914', late
         # Wings and sheds in the yards.
         west, south, east, north = shape.bounds
         u = (sides[0][2] - sides[0][1]) / sides[0][0]
-        for x in np.arange(west + 4, east, 8.5):
-            for y in np.arange(south + 4, north, 8.5):
-                if shape.contains(Point(x, y)) and luck(round(x), round(y), 'yard') < .62:
-                    lay(x, y, *(u if luck(x, y) < .5 else (-u[1], u[0])), 6 + 5 * luck(x, y, 'l'), 4.6, 2.4 + 3.4 * luck(x, y, 't'), .1)
+        for column in np.arange(west + 4, east, 10):
+            for row in np.arange(south + 4, north, 10):
+                x, y = column + 5 * luck(round(column), round(row), 'e') - 2.5, row + 5 * luck(round(column), round(row), 'n') - 2.5
+                if shape.contains(Point(x, y)) and luck(round(x), round(y), 'yard') < .8:
+                    lay(x, y, *(u if luck(x, y) < .5 else (-u[1], u[0])), 6.5 + 5.5 * luck(x, y, 'l'), 5 + 2.6 * luck(x, y, 'w'), 2.6 + 6 * luck(x, y, 't'), .12)
     taken |= mask
 (sources / 'jena_houses.json').write_text(json.dumps(out, separators=(',', ':')))
-print(len(out), 'houses,', gone, 'of them gone')
+print(len(out), 'houses,', gone, 'of them gone,', sum(h['kind'] == 7 for h in out), 'in rows')
 print(*(f'{k}: {counts[k]}' for k in sorted(counts)), sep=', ')
