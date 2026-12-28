@@ -39,10 +39,14 @@ test('from every palace of Potsdam the others stand at their places, on land wit
 })
 
 test('the park of Charlottenburg lies around its own palace, which keeps its land',()=>{
-  const [palace,park]=members.charlottenburg,own={region:dem('charlottenburg.region'),charlottenburg:dem('charlottenburg')}
-  assert.deepEqual(inRegion.charlottenburg,[palace.id]);assert.equal(palace.region,palace.id);assert.equal(park.id,palace.id);assert.deepEqual([park.spot,park.zero],[palace.spot,palace.zero])
-  const laid=layOut('charlottenburg','charlottenburg',own,{small:true}),[model]=laid.models,names=model.items.map(i=>i.name[0]),ground=landOf(laid,natural(own.charlottenburg,palace.zero))
-  assert.deepEqual(laid.patches.map(p=>p.id),['charlottenburg']);assert.equal(laid.models.length,1)
+  const [city,palace,park]=members.berlin,own={region:dem('berlin.region'),insets:{charlottenburg:dem('charlottenburg.region')},...Object.fromEntries(inRegion.berlin.map(id=>[id,dem(id)]))}
+  assert.deepEqual(inRegion.berlin,[...new Set(members.berlin.map(c=>c.id))]);assert.deepEqual([city.region,palace.region],['berlin','berlin']);for(const s of city.sights)if(s[7])assert.ok(inRegion.berlin.includes(s[7]),s[0][0])
+  assert.equal(park.id,palace.id);assert.deepEqual([park.spot,park.zero],[palace.spot,palace.zero])
+  const laid=layOut('berlin','charlottenburg',own,{small:true}),model=laid.models.find(m=>m.garden),names=model.items.map(i=>i.name[0]),ground=landOf(laid,natural(own.charlottenburg,palace.zero))
+  assert.deepEqual(laid.patches.map(p=>p.id),['charlottenburg','reichstag']);assert.deepEqual(laid.models.map(m=>m.id),['berlin','charlottenburg','reichstag'])
+  // The finer land of the park meets the city without a step, and the houses of both stand there once.
+  const [{grid:g}]=laid.insets,[a,b,c,d]=[g.x0,g.z0,g.x0+(g.cols-1)*g.step,g.z0+(g.rows-1)*g.step];assert.ok(a<0&&b<0&&c>0&&d>0)
+  for(let t=.01;t<1;t+=.01)for(const [x,z,u,v] of [[a+(c-a)*t,b,0,1],[a+(c-a)*t,d,0,1],[a,b+(d-b)*t,1,0],[c,b+(d-b)*t,1,0]]){const step=Math.abs(ground(x-u*.1,z-v*.1)-ground(x+u*.1,z+v*.1));assert.ok(step<.5,`${x} ${z}: a step of ${step.toFixed(2)} m`)}
   for(const name of ['Belvedere','Mausoleum','High Bridge','Minerva and the hedge rooms','Ildefonso group'])assert.ok(names.includes(name),name)
   assert.ok(model.at.length/9<=90000&&model.at.every(Number.isFinite))
   // The buildings stand on the measured land, and the bridge over water.

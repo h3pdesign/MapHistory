@@ -122,9 +122,10 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
 - Apple TV shows the eight palaces one by one, without this landscape.
 
-Charlottenburg is one palace with its whole park. It bears the name of its region itself, so it shows at once and the park joins it from the worker.
+Berlin reaches from Charlottenburg to the Reichstag, 7.8 x 3.4 km. `berlin` shows the city with the Victory Column in its middle; Charlottenburg shows at once, and its park and the city join it from the worker.
 
-- `members.charlottenburg` in region.js holds the palace and `charlottenburgPark.js`, a second member with the same id and `garden`: Belvedere, Mausoleum, High Bridge, statues and hedge rooms stand on the region's land and answer to a tap with their own text. `marks` are their names in the picture.
+- `scripts/castle_region.py berlin` leaves out what lies in the finer land of `charlottenburg.region.dem` (`insets`) and within the circle around the Reichstag that `reichstag.js` fills with the city itself (`free`). `insets` in region.js names the finer land again; it is drawn with a picture of its own, so that the ways of the park stay sharp. After a change to one frame run the script for both.
+- `members.berlin` in region.js holds the city, the palace, the Reichstag and `charlottenburgPark.js`, a second member with the same id and `garden`: Belvedere, Mausoleum, High Bridge, statues and hedge rooms stand on the region's land and answer to a tap with their own text. `marks` are their names in the picture.
 - Sights with `'park'` as their last value need the region; Apple TV leaves them out.
 - Berlin's surface model was flown before the leaves came out. `castle_survey.py` and `castle_region.py` take the trees from the city's map of vegetation heights (`crowns`, `planted`), licence dl-de/zero-2-0. `woods` with a small second number keeps firs rare, `firs` does the same in the region.
 

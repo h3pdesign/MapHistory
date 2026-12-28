@@ -1,7 +1,7 @@
 import {arc,ASHLAR,at,EARTH,frame,IRON,LEAVES,PLAIN,rect} from './kit.js'
 
-// Berlin from Charlottenburg to the Tiergarten in one landscape, see region.js. The palace and its park come from their own files; here
-// stands the Victory Column in the middle. Its width and height come from the survey, its details from photographs. Its base is turned by 7°.
+// Berlin from Charlottenburg to the Reichstag in one landscape, see region.js. The palace, its park and the Reichstag come from their own files;
+// here stands the Victory Column in the middle. Its width and height come from the survey, its details from photographs. Its base is turned by 7°.
 const RED='#6f5c54',DARK='#4b4a41',GOLD='#cf9f36',PALE='#a9a18f',BRONZE='#46503f'
 /** A sight that shows a palace of the region: its place in the city, the view, the year it needs, and its id. */
 const palace=(name,view,id)=>[name,...view,2025,undefined,id]
@@ -82,16 +82,17 @@ function column(k,ground){
   }))
 }
 export const castle={
-  id:'berlin',region:'berlin',dem:'berlin',name:['Berlin: from Charlottenburg to the Tiergarten','Berlin: von Charlottenburg bis zum Tiergarten'],place:['Germany','Deutschland'],spot:[13.35008,52.51451],zero:34,
+  id:'berlin',region:'berlin',dem:'berlin',name:['Berlin: from Charlottenburg to the Reichstag','Berlin: von Charlottenburg bis zum Reichstag'],place:['Germany','Deutschland'],spot:[13.35008,52.51451],zero:34,
   usual:2025,seed:7,reach:160,farthest:4200,haze:.00007,air:['#7fa8d2','#dbe4e8'],sun:[215,42],firs:.03,
   soil:{uGrass:'#586f3b',uDry:'#78854c',uSoil:'#8b857a',uRock:'#8f8a7f',uTree:'#3a5230',uPath:'#9c988f'},land:(x,z,natural)=>natural,themes:[['A',['Germany','Deutschland']]],cuts:[],
   lawns:[[0,0,60]],marks:[[['Victory Column','Siegessäule'],[.8,66,0]]],
-  about:['Land, waters, streets, trees and the outlines and heights of the houses come from the survey of Berlin and OpenStreetMap, for 7.8 by 3.4 km. The houses are plain boxes with painted windows and simple roofs; bridges, railways and the arches of the city line are missing. Charlottenburg Palace with its park is drawn by hand, and so is the Victory Column, after its measured size and photographs. Its reliefs and mosaic are shown only by example. Everything stands as today.','Gelände, Gewässer, Straßen, Bäume sowie Umrisse und Höhen der Häuser stammen aus der Vermessung von Berlin und von OpenStreetMap, auf 7,8 mal 3,4 km. Die Häuser sind einfache Körper mit gemalten Fenstern und schlichten Dächern; Brücken, Eisenbahnen und die Bögen der Stadtbahn fehlen. Schloss Charlottenburg mit seinem Park ist von Hand gezeichnet, ebenso die Siegessäule nach ihren gemessenen Maßen und nach Fotografien. Ihre Reliefs und das Mosaik sind nur angedeutet. Alles steht wie heute da.'],
+  about:['Land, waters, streets, trees and the outlines and heights of the houses come from the survey of Berlin and OpenStreetMap, for 7.8 by 3.4 km. The houses are plain boxes with painted windows and simple roofs; bridges, railways and the arches of the city line are missing. Charlottenburg Palace with its park and the Reichstag are drawn by hand, and so is the Victory Column, after its measured size and photographs. Its reliefs and mosaic are shown only by example. Everything stands as today.','Gelände, Gewässer, Straßen, Bäume sowie Umrisse und Höhen der Häuser stammen aus der Vermessung von Berlin und von OpenStreetMap, auf 7,8 mal 3,4 km. Die Häuser sind einfache Körper mit gemalten Fenstern und schlichten Dächern; Brücken, Eisenbahnen und die Bögen der Stadtbahn fehlen. Schloss Charlottenburg mit seinem Park und der Reichstag sind von Hand gezeichnet, ebenso die Siegessäule nach ihren gemessenen Maßen und nach Fotografien. Ihre Reliefs und das Mosaik sind nur angedeutet. Alles steht wie heute da.'],
   home:[[0,30,0],262,17,420],mini:{view:[[.8,34,0],250,6,120],foot:1.4},cover:[[0,34,0],262,15,330],table:[0,0,60,250],
   sights:[
     [['Victory Column','Siegessäule'],[.8,34,0],262,4,120],
     [['Victoria','Viktoria'],[.5,59,.2],285,-6,26],
     [['Hall of columns and reliefs','Säulenhalle und Reliefs'],[.8,10,0],245,6,48],
+    palace(['Reichstag Building','Reichstagsgebäude'],[[1755,18,-460],287,15,260],'reichstag'),
     palace(['Charlottenburg Palace','Schloss Charlottenburg'],[[-3688,12,-792],14,20,240],'charlottenburg'),
     [['Whole palace park','Ganzer Schlosspark'],[-3750,0,-1120],170,42,900],
     [['Belvedere','Belvedere'],[-3711,11,-1452],252,7,50],

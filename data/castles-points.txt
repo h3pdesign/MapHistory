@@ -23,6 +23,7 @@ grunewald 13.26140 52.46716
 caputh 13.00020 52.34900
 glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
+berlin 13.35008 52.51451 berlin
 reichstag 13.3762 52.5186 berlin
 lyngvig 8.10364 56.04972
 badliebenstein 10.36200 50.81776
