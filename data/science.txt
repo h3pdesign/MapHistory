@@ -294,6 +294,7 @@
 1783|The star that winks|astronomy|european|John Goodricke
 1785|Hutton's deep time|earth|european|James Hutton
 1785|Withering tests the foxglove|medicine|european|William Withering
+1785|Torsion balance of Coulomb|physics|european|Charles-Augustin de Coulomb
 1786|Caroline Herschel finds a comet|astronomy|european|Caroline Herschel
 1786|Galvani's frog legs|physics|european|Luigi Galvani
 1787|Chladni makes sound visible|physics|european|Ernst Chladni
@@ -323,6 +324,7 @@
 1818|The largest flower in the world|plants|european|Joseph Arnold;Stamford Raffles
 1820|Ørsted links electricity and magnetism|physics|european|Hans Christian Ørsted
 1820|Thomas's Arithmometer|technology|european|Charles Xavier Thomas
+1820|Ampère makes two wires attract each other|physics|european|André-Marie Ampère
 1822|The stork with an arrow from Africa|animals|european|
 1822|Fourier takes heat apart into waves|mathematics|european|Joseph Fourier
 1822|Babbage's difference engine|technology|european|Charles Babbage
@@ -336,6 +338,7 @@
 1830|Lyell gives the Earth more time|earth|european|Charles Lyell
 1831|Brown names the nucleus of the cell|plants|european|Robert Brown
 1831|Faraday discovers electromagnetic induction|physics|european|Michael Faraday
+1833|Lenz finds which way the current turns|physics|european|Emil Lenz
 1835|Darwin on the Galápagos Islands|animals|european|Charles Darwin
 1837|The giant water lily of Guyana|plants|european|Robert Hermann Schomburgk
 1837|Agassiz speaks of an Ice Age|earth|european|Louis Agassiz
@@ -398,6 +401,7 @@
 1888|Cajal draws the cells of the brain|medicine|european|Santiago Ramón y Cajal
 1888|Sofia Kovalevskaya solves the spinning top|mathematics|european|Sofia Kovalevskaya~Sofja Kowalewskaja
 1889|Punched card tabulator|technology|american|Herman Hollerith
+1891|Tesla coil|physics|american|Nikola Tesla
 1894|The germ of the plague|medicine|european|Alexandre Yersin;Kitasato Shibasaburo
 1894|A lazy gas in the air|chemistry|european|William Ramsay;Lord Rayleigh
 1895|Röntgen discovers X-rays|physics|european|Wilhelm Conrad Röntgen
@@ -471,6 +475,7 @@
 1932|Enigma broken in Poland|mathematics|european|Marian Rejewski
 1933|Radio waves from the Milky Way|astronomy|american|Karl Jansky
 1933|Synthetic vitamin C|chemistry|european|Tadeus Reichstein
+1933|Superconductors drive out magnetism|physics|european|Walther Meissner~Walther Meißner;Robert Ochsenfeld
 1935|The goslings that follow Konrad Lorenz|animals|european|Konrad Lorenz
 1935|Yukawa predicts the meson|physics|other|Hideki Yukawa
 1935|Richter scale|earth|american|Charles Richter;Beno Gutenberg
