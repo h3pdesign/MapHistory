@@ -8,7 +8,7 @@ function instrument(b,{build,title,sub,label,told,draw,sliders}){
   const redraw=b.sheet((c,w,h)=>view==='light'&&draw(c,w,h)),parts=[]
   const show=()=>{
     redraw.canvas.hidden=view!=='light';for(const {input} of parts)input.parentNode.hidden=view!=='light'
-    if(view==='model'){if(!stage){stage=planeStage(b.screen,build(),{title,sub,label});stage.view(24,13,1.28)}}else{stage?.dispose();stage=null}
+    if(view==='model'){if(!stage){stage=b.model?b.model({...build(),look:[24,13,.98]},title,sub):planeStage(b.screen,build(),{title,sub,label});stage.view(24,13,1.28)}}else{stage?.dispose();stage=null}
     b.tell(say(...told[view]));redraw()
   }
   b.onEnd(()=>stage?.dispose())

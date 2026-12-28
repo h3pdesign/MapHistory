@@ -47,17 +47,17 @@ export async function packMaps(out){
       resolveId(id,from){
         if(id.endsWith('/cityView.js'))return '\0none'
         if(id.endsWith('/shipDrawing.js'))return '\0ship'
+        // The stage of the website for models. The app has its own, see src/tv/space.js.
+        if(id.endsWith('/planeStage.js'))return '\0stage'
         if(id==='ship-pages')return '\0pages'
         if(/\/sound\.js$/.test(id)&&from?.includes('/inventions/'))return src+'tv/inventionSound.js'
         // The keys to other pages of the site would bring all of them along.
         if(/\/links\.js$/.test(id)&&from?.includes('/chemistry/'))return '\0links'
-        // Experiments in space need WebGL, and the app shows them not.
-        if(/\/labs\/(space|instruments)\.js$/.test(id))return '\0space'
       },
       // The map of the castles only names those in 3D. Their models have a file of their own, see packBuilder.
       transform:(code,id)=>/\/castles\/lists\/\w+\.js$/.test(id)?code.replace(/\(\)=>import\([^)]*\)/g,'null'):null,
       // The drawings of a ship come without the page around them, see src/tv/sheet.js.
-      load:id=>id==='\0space'?'export {}':id==='\0links'?'export const links={},openLink=()=>{}':id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':id==='\0pages'?shipModule:null
+      load:id=>id==='\0stage'?'export const planeStage=()=>{}':id==='\0links'?'export const links={},openLink=()=>{}':id==='\0none'?'export const openCity=()=>{}':id==='\0ship'?'export const createDrawing=(host,ship)=>ship':id==='\0pages'?shipModule:null
     }],
     build:{write:false,target:'safari18',minify:true,lib:{entry:src+'tv/maps.js',formats:['iife'],name:'atlas'}}
   })

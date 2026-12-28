@@ -10,11 +10,12 @@ import {labs} from '../scienceLabs.js'
 import {exhibits} from '../exhibits/list.js'
 import {HIGH,WIDE,stage} from '../exhibits/stage.js'
 import {animal,endCreature,moveCreature} from './creature.js'
-import {element,endInvention,invention,lights,moveInvention,object} from './invention.js'
+import {element,endInvention,invention,lights,moveInvention,object,stand} from './invention.js'
 import {labById} from '../chemistry/labList.js'
 import {heard} from './inventionSound.js'
 import {closeLife,moveLife,openLife} from './life.js'
 import {beginnings,touches} from '../biology/touchList.js'
+import {equip,spaceOpen,spaceShot,turnSpace} from './space.js'
 import {amounts,closeMix,openMix,outcome} from './mix.js'
 import {openDesk} from './workshop.js'
 import {benches} from '../workshop/list.js'
@@ -51,12 +52,12 @@ export function closeTable(){
   endInvention();endCreature();closeBody();closeLife();closeMix();heard();typing=null;tick=0;facts=null;seenBefore=new Map()
   for(const canvas of made)canvas.width=1
   flush()
-  table=desk=null;held=null;tones=[];made=[];nodes=new Map();told=said='';mark=-1
+  table=desk=null;held=null;seenShot='';tones=[];made=[];nodes=new Map();told=said='';mark=-1
 }
 // Of an invention: what is still to be typed, the time of the last picture, what the app has to know of the model, and the small pictures beside it.
 // Kinds of models that stand as such in the picture: how each moves on, and how it is cleared away.
-const moves={invention:moveInvention,object:moveInvention,element:moveInvention,animal:moveCreature,body:moveBody,life:moveLife},modelled=()=>kindOf in moves
-let kindOf='',typing=null,tick=0,facts=null,seenBefore=new Map()
+const moves={invention:moveInvention,object:moveInvention,element:moveInvention,animal:moveCreature,body:moveBody,life:moveLife,space:moveInvention},modelled=()=>kindOf in moves
+let kindOf='',seenShot='',typing=null,tick=0,facts=null,seenBefore=new Map()
 const staged=kind=>kind==='exhibit'||kind==='touch'
 /** An exhibit of the museum of biology, which has the same stage as those of science. */
 const touching=id=>{const early=beginnings.some(e=>e.id===id);return {...(early?beginnings:touches).find(e=>e.id===id),load:()=>early?import('../biology/beginning.js'):import('../biology/touch.js')}}
@@ -65,7 +66,8 @@ export function openTable(text){
   const {kind,id,title,sub,german,wide,high,dense,preset,saved}=JSON.parse(text),lang=german?'de':'en',made=kind==='animal'?animal:kind==='object'?object:kind==='element'?element:kind==='body'?openBody:kind==='life'&&openLife,own=made?{title:[title,title],load:async()=>made(id,title,sub,preset)}:kind==='touch'?touching(id):kind==='invention'?{title:[title,title],load:()=>invention(id,title,sub)}:kind==='lab'?labs.find(l=>l.id===id):kind==='chemistry'?labById(id):exhibits.find(e=>e.id===id)
   closeTable()
   if(!own&&kind!=='bench'&&kind!=='mix')return
-  kindOf=kind
+  // What stands in space, or is a model on a stand with buttons beside it.
+  kindOf=own?.space?'space':kind
   if(language!==lang)setLanguage(lang)
   take()
   globalThis.devicePixelRatio=dense
@@ -87,7 +89,11 @@ export function openTable(text){
     within(()=>{
       host=make('div','')
       host.room=!staged(kind)?[wide,high]:[wide,wide*HIGH/WIDE]
-      if(modelled())facts=code(table=makeBench(host,name))
+      if(kindOf==='space'){
+        table=makeBench(host,name)
+        equip(table,(made,...words)=>within(()=>{facts=stand({felt:'#24443a',pose(){},use(){},state:{},...made},...words)(table)}))
+        code(table)
+      }else if(modelled())facts=code(table=makeBench(host,name))
       else if(kind==='lab'||kind==='chemistry')code(table=makeBench(host,name))
       else{
         told=own.hint[+german]
@@ -118,6 +124,8 @@ function control(node){
   return text?{kind:'text',key:node.key,name:text}:null
 }
 const sheets=()=>host?.querySelector('canvas'),drawings=()=>host.children[1].children[0].children.filter(n=>n.tagName==='canvas')
+/** The drawing of an instrument, if that is what is seen. */
+const sheetShown=()=>{const own=sheets();return own&&own.attributes.role==='img'&&!gone(own)?own:null}
 function describe(){
   if(!table)return {}
   nodes=new Map()
@@ -125,8 +133,11 @@ function describe(){
     const grips=host.children.filter(n=>n.tagName==='button')
     return {told,controls:grips.map(n=>({kind:n.className.includes('Grip')?'grip':'button',key:keyed(n),name:n.attributes['aria-label']}))}
   }
+  // An instrument shows its drawing instead of the model.
+  const flat=kindOf==='space'&&sheetShown()
   const [screen,...rest]=host.children,panel=rest.pop(),[controls,readings]=panel.children,canvas=sheets()
   return {
+    flat:!!flat||undefined,turns:kindOf==='space'&&spaceOpen()||undefined,
     told:panel.children.filter(n=>n.className==='labTold').map(words).join().replace(/(Drag to turn it|Ziehen dreht es)\./,''),
     ...kindOf==='mix'&&{mix:outcome()},
     controls:[...rest.flatMap(control),...controls.childNodes.map(control),...kindOf==='mix'?amounts().map(({input,shown})=>({kind:'slider',key:keyed(input),name:input.attributes['aria-label'],shown,low:+input.min,high:+input.max,step:+input.step,value:input.valueAsNumber})):[]].filter(c=>c&&(!c.keys||c.keys.length)),
@@ -179,6 +190,11 @@ function frameOf(now){
     const dark=lights()
     if(dark!==undefined)out.night=dark
   })
+  if(kindOf==='space'){
+    const shot=spaceShot(),sheet=sheetShown()
+    if(shot&&seenShot!==shot.drawn){seenShot=shot.drawn;flush();out.scene={labels:shot.names}}
+    if(sheet&&mark!==sheet.canvas.marks){flush();mark=sheet.canvas.marks;out.canvas=sheet.canvas.id}
+  }
   const state=JSON.stringify(describe())
   if(state!==said)out.state=said=state
   const sounds=heard()
@@ -201,6 +217,7 @@ export function tableAct(text){
   if(desk){within(()=>desk.act(order));return}
   if(!table)return
   take()
+  if(act==='turn'||act==='near'||act==='away'){turnSpace(act,x,y);return}
   within(()=>{
     const sheet=act==='point'&&drawings().find(n=>n.onpointerdown)
     if(sheet){sheet.room=[sheet.width,sheet.height];sheet.hear('pointerdown',{clientX:x*sheet.width,clientY:y*sheet.height});return}

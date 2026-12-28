@@ -42,10 +42,10 @@ export async function packScience({out,save,copy,known,run,sips}){
       people,ties:ties.map(([y,en,de,why,warum,here])=>({entry:here?index.get(y+' '+en):undefined,event:event(y,en),when:both(german=>yearName(y,true,german)),name:[en,de],why:why?[why,warum]:undefined})),
       areas:[...areas].filter(id=>!'AUMn9'.includes(id)),event:event(year,name),found:foundOut(measured[year+' '+name]),atom:ofAtoms.has(year+' '+name)||undefined})
   }
-  // The experiments that need WebGL stay out, see src/tv/table.js.
-  const flat=labs.filter(({space})=>!space)
-  for(const {id} of flat)await copy('science/labs/'+id+'.webp')
-  const tables=[...flat.map(({id,field,atom,title,ask,entries})=>({kind:'lab',id,halls:[...atom===1?[]:[field],...atom?['atoms']:[]],name:title,ask,entries:entries.map(key=>index.get(key)),picture:'science/labs/'+id+'.webp'})),
+  // Instruments stand as models on a stand, see src/tv/space.js.
+  const scenes=new Set(['planets','gears','helix','atoms','molecules'])
+  for(const {id} of labs)await copy('science/labs/'+id+'.webp')
+  const tables=[...labs.map(({id,field,atom,title,ask,entries,space})=>({kind:'lab',id,model:space&&!scenes.has(id)||undefined,halls:[...atom===1?[]:[field],...atom?['atoms']:[]],name:title,ask,entries:entries.map(key=>index.get(key)),picture:'science/labs/'+id+'.webp'})),
     ...await Promise.all(exhibits.map(async({id,hall,title,hint,entry})=>{
       // Whether it sounds is read from its code, which needs a browser to run.
       const own=(await readFile('src/exhibits/'+hall+'.js','utf8')).split(/^export /m).find(part=>part.startsWith('function '+id+'(')||part.startsWith('const '+id+'='))

@@ -58,6 +58,8 @@ struct ScienceData: Decodable, Sendable {
         let entries:[Int]
         let picture:String?
         let sound:Bool?
+        /// An experiment with a model on a stand, such as a telescope.
+        var model:Bool?
         /// Of an invention: its event, its date and what its model follows.
         let event:Int?
         let when,note:[String]?

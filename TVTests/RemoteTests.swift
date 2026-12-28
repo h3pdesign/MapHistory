@@ -845,6 +845,37 @@ final class RemoteTests: XCTestCase {
         }
     }
 
+    /// Experiments in space: the view turns, and a telescope has a model and a drawing of the light.
+    func testSpaceLabs() {
+        var app=launch("lab/planets")
+        let sun=app.buttons["Sun at the centre"]
+        XCTAssertTrue(sun.waitForExistence(timeout:40))
+        sleep(3)
+        snapshot("Planets")
+        focus(sun,.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["tableTold"].waitForExistence(timeout:5))
+        focus(app.buttons["turnTable"],.down,in:app)
+        remote.press(.select)
+        remote.press(.right);remote.press(.up);remote.press(.select)
+        sleep(2)
+        snapshot("Planets turned")
+        remote.press(.menu)
+        expectation(for:NSPredicate(format:"hasFocus == true"),evaluatedWith:app.buttons["turnTable"])
+        waitForExpectations(timeout:10)
+        app=launch("lab/telescope")
+        let light=app.buttons["Path of the light"]
+        XCTAssertTrue(light.waitForExistence(timeout:40))
+        XCTAssertTrue(app.buttons["turnTable"].waitForExistence(timeout:20))
+        sleep(2)
+        snapshot("Telescope")
+        focus(light,.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["turnTable"].waitForNonExistence(timeout:10))
+        XCTAssertTrue(app.buttons["tableSlider"].firstMatch.exists)
+        snapshot("Path of the light")
+    }
+
     /// The laboratory: a slider changes an experiment, a grip is moved in an exhibit and let go, and both lead to their discovery.
     func testLaboratory() {
         var app=launch("laboratory/physics")

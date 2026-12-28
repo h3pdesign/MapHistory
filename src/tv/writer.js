@@ -1,5 +1,5 @@
 // Takes the place of the WebGL renderer in the 3D scenes of the website: the app gets a list of what to draw. src/tv/moon.js and
-// src/tv/zeppelins.js use it. TV/MoonStage.swift draws the list, so keep the two in step.
+// src/tv/zeppelins.js use it, and src/tv/space.js for experiments. TV/MoonStage.swift draws the list, so keep the two in step.
 import {Vector3,Color} from 'three'
 
 const native=globalThis.native,RECORD=32,FIRST=24
@@ -8,7 +8,7 @@ const native=globalThis.native,RECORD=32,FIRST=24
 const SOLID=0,PLAIN=1,MOON=2,SEA=3,AIR=4,SITE=5,LINE=6,STARS=7,COAT=8,EARTH=9,VEIL=10,SKY=11,SQUARE=12
 const ids=new WeakMap()
 let count=0,numbers=new Float32Array(FIRST+RECORD*64)
-function known(geometry){
+export function known(geometry){
   // The app has the round piece of the Earth itself.
   if(!geometry.attributes.position&&!geometry.attributes.instanceStart)return 0
   let id=ids.get(geometry)
@@ -19,6 +19,18 @@ function known(geometry){
   else native.solid(id,of('position'),of('normal'),of('color'),of('uv'),geometry.index?Uint32Array.from(geometry.index.array):null)
   geometry.addEventListener('dispose',()=>{ids.delete(geometry);native.forget(id)})
   return id
+}
+const alive=new WeakMap()
+/** A number in the app for something that changes. give(id) hands it over again whenever its version is another one. */
+export function fresh(owner,version,give){
+  let own=alive.get(owner)
+  if(!own)alive.set(owner,own={id:++count})
+  if(own.version!==version){own.version=version;give(own.id)}
+  return own.id
+}
+export function leave(owner){
+  const own=alive.get(owner)
+  if(own){alive.delete(owner);native.forget(own.id)}
 }
 const at=new Vector3(),tone=new Color()
 function kindOf(o){
@@ -32,8 +44,9 @@ function kindOf(o){
   return !own?PLAIN:own.middle?SQUARE:own.cut?MOON:own.hole?SITE:SEA
 }
 /** Takes the place of the WebGL renderer: writes the picture down in the order in which three.js draws.
- * more(camera) gives numbers that follow the records. */
-export function writer(more){
+ * more(camera) gives numbers that follow the records. own names kinds of a scene with materials of its own: kind(o), or null for what is not drawn,
+ * solid(o) and picture(map) for their numbers, and more(d,n,o,m,kind) for the last ones of a record. */
+export function writer(more,own){
   const surface=Object.assign(document.createElement('canvas'),{addEventListener(){},tabIndex:0})
   let wide=1,high=1,drawn=0
   return {
@@ -46,7 +59,7 @@ export function writer(more){
       const visit=o=>{
         if(!o.visible)return
         const m=o.material
-        if(m&&(m.opacity>0||!m.transparent)){
+        if(m&&(m.opacity>0||!m.transparent)&&own?.kind(o)!==null){
           o.modelViewMatrix.multiplyMatrices(view,o.matrixWorld)
           list.push({o,m,z:at.setFromMatrixPosition(o.modelViewMatrix).z})
         }
@@ -62,16 +75,19 @@ export function writer(more){
       const lamp=scene.children.find(o=>o.isDirectionalLight)
       at.set(0,1,0).transformDirection(view).toArray(d,8)
       at.copy(lamp.position).sub(lamp.target.position).transformDirection(view).toArray(d,12)
+      // A second lamp in the scene: its place before the camera and its strength.
+      if(this.glow){d[15]=this.glow[3];d.set(this.glow.slice(0,3),17)}else d[15]=0
       list.forEach(({o,m},i)=>{
-        const n=FIRST+RECORD*i,kind=kindOf(o),own=m.userData.uniforms
-        d[n]=kind;d[n+1]=known(o.geometry);d[n+2]=m.map?.id??0
+        const n=FIRST+RECORD*i,kind=own?.kind(o)??kindOf(o),held=m.userData.uniforms
+        d[n]=kind;d[n+1]=own?own.solid(o):known(o.geometry);d[n+2]=!m.map?0:own?own.picture(m.map):m.map.id??0
         d[n+3]=Number(m.blending===2)+2*Number(m.depthWrite)+4*Number(m.depthTest)+8*m.side
         d.set(o.modelViewMatrix.elements,n+4)
         tone.copy(m.color??tone.set(1,1,1)).toArray(d,n+20)
         d[n+23]=m.opacity
         d.fill(0,n+24,n+RECORD)
-        if(kind===MOON||kind===SQUARE){own.cut.value.toArray(d,n+24);own.middle?.value.toArray(d,n+28)}
-        else if(kind===SITE){own.hole.value.toArray(d,n+24);d[n+27]=own.wide.value;d[n+28]=own.soft.value;d[n+29]=-m.polygonOffsetUnits;d[n+30]=Number(!!o.userData.flat)}
+        if(own)own.more(d,n,o,m,kind)
+        else if(kind===MOON||kind===SQUARE){held.cut.value.toArray(d,n+24);held.middle?.value.toArray(d,n+28)}
+        else if(kind===SITE){held.hole.value.toArray(d,n+24);d[n+27]=held.wide.value;d[n+28]=held.soft.value;d[n+29]=-m.polygonOffsetUnits;d[n+30]=Number(!!o.userData.flat)}
         else if(kind===LINE){d[n+24]=m.linewidth;d[n+25]=m.dashed?m.dashSize:0;d[n+26]=m.gapSize;d[n+27]=Math.min(o.geometry.instanceCount,o.geometry.attributes.instanceStart.count)}
         else if(kind===STARS)d[n+24]=m.size
         else if(kind===COAT)d[n+24]=m.roughness

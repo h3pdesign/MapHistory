@@ -32,6 +32,8 @@ export async function instrument(b,file,title,sub){
   b.onEnd(()=>{ended=true})
   const model=await buildModel(await file)
   if(ended)return model.dispose()
+  // The Apple TV app puts it on a stand of its own, see src/tv/space.js.
+  if(b.model)return b.model(model,title,sub)
   const stage=planeStage(b.screen,model,{title,sub,label:title})
   stage.view(...model.look)
   start(b,model,stage)

@@ -40,6 +40,7 @@ class Element{
   get childElementCount(){return this.children.length}
   get firstElementChild(){return this.children[0]||null}
   get parentElement(){return this.parent}
+  get parentNode(){return this.parent}
   get isConnected(){return this.rooted===true||!!this.parent?.isConnected}
   get textContent(){return this.childNodes.map(n=>typeof n==='string'?n:n.textContent).join('')}
   set textContent(text){this.replaceChildren(...text===''||text==null?[]:[String(text)])}

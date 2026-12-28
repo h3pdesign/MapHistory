@@ -7,6 +7,8 @@ import {ink,lightColour,num,say} from './bench.js'
 const rad=Math.PI/180
 /** A small stage on the screen of a table. seen: angle, height, size of what is to be seen. turn: it turns by itself. */
 function stage(b,label,{angle=30,height=20,size=10,turn=false}={}){
+  // The Apple TV app has a stage of its own, see src/tv/space.js.
+  if(b.stage)return b.stage(label,{angle,height,size,turn})
   const renderer=new T.WebGLRenderer({antialias:true,alpha:true}),canvas=renderer.domElement,scene=new T.Scene(),room=new RoomEnvironment(),maker=new T.PMREMGenerator(renderer),light=maker.fromScene(room,.04)
   maker.dispose();renderer.toneMapping=T.ACESFilmicToneMapping;scene.environment=light.texture;scene.environmentIntensity=.55
   canvas.tabIndex=0;canvas.setAttribute('role','img');canvas.setAttribute('aria-label',label)

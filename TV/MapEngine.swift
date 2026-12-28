@@ -160,7 +160,8 @@ final class MapEngine: @unchecked Sendable {
             let said=$0.code?.invokeMethod("tableFrame",withArguments:[])?.toDictionary() ?? [:],canvas=$0.canvas
             if let facts=said["facts"] as? String {$0.parts.facts=try? JSONDecoder().decode(StandParts.Facts.self,from:Data(facts.utf8))}
             let insets=(said["insets"] as? [[String:Any]])?.compactMap { one in (one["id"] as? Int).flatMap(canvas.image).map { TableShot.Inset(name:one["name"] as? String ?? "",round:one["round"] as? Bool ?? false,draw:one["draw"] as? Bool ?? false,image:$0) } }
-            done(TableShot(said,image:(said["canvas"] as? Int).flatMap(canvas.image),parts:$0.parts,insets:insets))
+            let scene=(said["scene"] as? [AnyHashable:Any]).flatMap { [luna=$0.luna] in luna.shot($0,canvas) }
+            done(TableShot(said,image:(said["canvas"] as? Int).flatMap(canvas.image),parts:$0.parts,insets:insets,scene:scene))
             $0.parts=StandParts()
         }
     }
