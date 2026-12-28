@@ -2,7 +2,7 @@ import {createElement,ArrowLeft,ArrowRight,Combine,FlaskConical,Lightbulb} from 
 import {links,openLink} from '../links.js'
 import {button,make,of,plain,t} from '../biology/parts.js'
 import {elementOf} from './elements.js'
-import {experiments,labById} from './labList.js'
+import {experiments,invitation,labById} from './labList.js'
 import {formOf} from './react.js'
 import {low} from './words.js'
 
@@ -23,7 +23,7 @@ export function labWing(visit,mix){
   const cards=experiments.map(own=>({words:plain([...own.title,...own.ask,...own.text].join(' ')),el:button('chemCard',()=>visit(own.id),still(picture(own)),make('span','',make('strong','',of(own.title)),make('small','',of(own.ask))))}))
   const more=make('section','chemMore',make('h2','',t('More tables with experiments','Weitere Experimentiertische')),make('p','',t('These stand in the museum of science.','Sie stehen im Museum der Wissenschaft.')),
     make('div','chemCards',others.map(([query,file,title,text])=>button('chemCard',()=>openLink(links.science+query),still(`./science/labs/${file}.webp`),make('span','',make('strong','',of(title)),make('small','',of(text)))))))
-  const el=make('section','chemLab',make('h2','',t('Laboratory','Labor')),make('p','',t('Nine experiments with fire, current, crystals and gases. Everything is calculated from measured values, and nothing can explode but the picture.','Neun Experimente mit Feuer, Strom, Kristallen und Gasen. Alles ist aus Messwerten berechnet, und explodieren kann nur das Bild.')),make('div','chemCards',cards.map(c=>c.el)),
+  const el=make('section','chemLab',make('h2','',t('Laboratory','Labor')),make('p','',of(invitation)),make('div','chemCards',cards.map(c=>c.el)),
     make('div','chemInvite',make('div','',make('h3','',t('What happens if …','Was passiert, wenn …')),make('p','',t('Take any elements and substances from the shelf, heat them, press them, strike a spark, and see whether they react.','Nehmen Sie beliebige Elemente und Stoffe aus dem Regal, erhitzen und pressen Sie sie, schlagen Sie einen Funken, und sehen Sie, ob sie reagieren.'))),button('labKey',mix,createElement(Combine),t('Combine freely','Frei kombinieren'))))
   return {els:[el,more],filter(words){let n=0;for(const c of cards){const fits=words.every(w=>c.words.includes(w));c.el.hidden=!fits;n+=fits}el.hidden=!n;more.hidden=words.length>0;return n},dispose(){}}
 }

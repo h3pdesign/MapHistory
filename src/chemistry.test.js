@@ -4,7 +4,9 @@ import {existsSync,readFileSync} from 'node:fs'
 import {elements,halls,stateAt} from './chemistry/elements.js'
 import {experiments} from './chemistry/labList.js'
 import {lines} from './chemistry/lines.js'
-import {boil,freed,holds,massOf,metals,MOLAR,salts,share,splitting,voltage,volumeOf} from './chemistry/labs/laws.js'
+import {beats,boil,freed,holds,massOf,metals,MOLAR,poolHeight,salts,share,splitting,sunk,voltage,volumeOf} from './chemistry/labs/laws.js'
+import {drops} from './chemistry/labs/drops.js'
+import {pulse} from './chemistry/labs/quicksilver.js'
 import {arms,filled,formula,known,nameOf,signOf} from './chemistry/labs/molecules.js'
 import {ideas,readMix,shelved} from './chemistry/mix.js'
 import {stories} from './chemistry/known.js'
@@ -52,6 +54,16 @@ test('the laws of the laboratory give the measured values',()=>{
   near(splitting(298.15),.147,.004)
   // The shares fit the constant: K = 4a²/(1-a²) · p
   const n=.0024,v=.06,a=share(n,v,298.15);near(4*a*a/(1-a*a)*n*(1+a)*.08314462*298.15/v,splitting(298.15),1e-3)
+})
+test('mercury runs together, bursts, and beats only when the nail is at the right place',()=>{
+  near(poolHeight('mercury'),3.6,.05);near(beats(3,11),3.77,.05);near(sunk(1),.5,1e-9);near(sunk(9),1,1e-9)
+  const all=drops();all.pour(-.45,0,90);all.pour(.45,0,90);assert.equal(all.pieces(),2)
+  const wait=(seconds,lean=[0,0])=>{for(let i=0;i<seconds*60;i++)all.move(1/60,lean)}
+  wait(3,[1,0]);assert.equal(all.pieces(),1);assert.equal(all.count,180)
+  let most=1;all.hit(all.x[0],all.y[0],.6,5);for(let i=0;i<10;i++){wait(.1);most=Math.max(most,all.pieces())}assert.ok(most>1)
+  for(let i=0;i<all.count;i++)assert.ok(Math.hypot(all.x[i],all.y[i])<1)
+  const count=gap=>{const state={film:0,out:0,speed:0};let n=0;for(let i=0;i<1200;i++)n+=pulse(state,1/60,3,gap);return n}
+  assert.ok(count(-.05)<2&&count(.25)<2);near(count(.05)/20,3,.5)
 })
 test('molecules are recognised however they are built',()=>{
   const signs=known.map(({name,atoms,bonds})=>{
