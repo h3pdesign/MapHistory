@@ -75,7 +75,8 @@ export function space(host,{label='',still=false,floor=true,rests=()=>false,tap}
       const r=canvas.getBoundingClientRect(),ray=new T.Raycaster;ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);tap(ray)
     })
   }
-  const lost=e=>e.preventDefault();canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',request)
+  // Only a stage that stays asks for its context back. Safari keeps the memory of a closed one otherwise.
+  const lost=e=>{gone||e.preventDefault()};canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',request)
   const watch=new ResizeObserver(resize),sight=new IntersectionObserver(([e])=>{shown=e.isIntersecting;if(shown)request()});watch.observe(host);sight.observe(host)
   setFree(still)
   return {scene,camera,controls,renderer,canvas,calm,request,free:setFree,

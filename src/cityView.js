@@ -1442,7 +1442,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   }
   const observer=new ResizeObserver(resize);observer.observe(host)
   // A phone may take the graphics card away while the page is in the background.
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true})
+  // Only a view that stays asks for its context back. Safari keeps the memory of a closed one otherwise.
+  canvas.addEventListener('webglcontextlost',e=>{lost||e.preventDefault();lost=true})
   canvas.addEventListener('webglcontextrestored',()=>{lost=false;woods.renew();build()})
   resize()
   // The height from which the ground has as many pixels per metre as the map, and back.
