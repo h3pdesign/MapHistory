@@ -13,6 +13,8 @@ marmorpalais 13.0699 52.4123 potsdam
 charlottenhof 13.0257 52.3962 potsdam
 escorial -4.1475 40.5891 escorial
 tomar -8.41895 39.6036 tomar
+grevenburg 7.11589 49.94665
+montroyal 7.11556 49.97425
 blarney -8.57090 51.92910
 stelmo 14.5188 35.9019 valletta
 stangelo 14.5179 35.892 valletta
@@ -37,6 +39,8 @@ sanjuan -66.12350 18.47080
 sancristobal -66.11120 18.46720
 morrohavana -82.35670 23.15050
 cabana -82.34980 23.14690
+barajas -75.53900 10.42250
+laferriere -72.24300 19.57340
 badliebenstein 10.36200 50.81776
 wilhelmsburg 10.455763 50.723083
 elisabethenburg 10.4125 50.5707
