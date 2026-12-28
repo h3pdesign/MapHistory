@@ -51,7 +51,7 @@ The mapping agency IGN gives heights of the ground and of every surface by laser
 
 ## Churches, and buildings that also stand in a city
 
-`src/castles/lists/churches.js` holds cathedrals and churches, hall "Cathedrals and churches". The plan of a Gothic church stands in `src/cathedralPlans.js` (region `cathedrals`); a church without one there gets a line in `data/castles.txt` like a castle.
+`src/castles/lists/churches.js` holds cathedrals and churches, hall "Cathedrals and churches". The plan of a Gothic church stands in `src/cathedralPlans.js` (region `cathedrals`); a church without one there gets a line in `data/castles.txt` like a castle, with the letter C. `sacrecoeur.js` is the example: a hall that opens into a dome is drawn once as the inner side of the bodies around it and once as a room for each span of years, so that every body stays closed for the cut.
 
 Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredameChurch.js` draws the church alone, on y 0 and without its surroundings; `cathedral(k,{fine:false})` leaves out small figures and tracery, 34,000 triangles instead of 280,000. `notredame.js` adds the island around it. `inCity(draw)` in `src/castles/inCity.js` makes a shape for a city of `src/cityView.js` from the same function, see the lines `shapes` and `Notre-Dame` in `src/paris3d.js`: the model needs `at`, the longitude and latitude of its point 0, 0. The spans of years count there too. Keep a building under about 40,000 triangles in a city.
 
