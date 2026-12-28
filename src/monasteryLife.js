@@ -9,7 +9,7 @@ export const planOrders={
   orthodox:['sinai','marsaba','lavra','vatopedi','iviron','hilandar','simonopetra','meteora','hosiosloukas','patmos','gelati','studenica','decani','rila','sergius','kirillov','solovki'],
   benedictines:['montecassino','subiaco','saintgall','bobbio','montsaintmichel','farfa','glastonbury','reichenau','fulda','ottobeuren','lorsch','corvey','einsiedeln','melk','pannonhalma','montserrat','weingarten','hirsau','marialaach'],
   cluny:['cluny'],camaldolese:['camaldoli'],carthusians:['chartreuse','certosapavia'],fontevrault:['fontevraud'],
-  cistercians:['citeaux','clairvaux','fontenay','tintern','rievaulx','fountains','heiligenkreuz','fossanova','eberbach','maulbronn','poblet','esrum','alcobaca'],
+  cistercians:['citeaux','clairvaux','fontenay','tintern','rievaulx','fountains','heiligenkreuz','fossanova','eberbach','maulbronn','wienhausen','poblet','esrum','alcobaca'],
   premonstratensians:['premontre'],knightstemplar:['tomar'],franciscans:['assisi'],dominicans:['batalha'],
   brigittines:['vadstena'],hieronymites:['guadalupe','escorial'],paulines:['jasnagora']
 }

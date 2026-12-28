@@ -212,6 +212,7 @@ const OFFICES={
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
   he:['Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), free of charge and licence, changed','https://gds.hessen.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
+  ni:['LGLN 2026, CC BY 4.0, changed','https://www.lgln.niedersachsen.de/startseite/vertrieb_support/downloads/produktinformationen/produktinformationen-und-informationsubersichten-163811.html'],
   // Read by scripts/liebenstein_land.py.
   th:['GDI-Th, CC BY 4.0, changed','https://www.geoportal-th.de/'],
   // Read by scripts/castle_france.py.
