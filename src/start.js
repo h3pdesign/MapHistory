@@ -1,4 +1,4 @@
-import {createElement,ArrowRight,Coffee,HandHeart,Heart,Search,Wallet} from 'lucide'
+import {createElement,ArrowRight,MessageSquarePlus,Search} from 'lucide'
 import {language,onLanguage,languageButton} from './i18n.js'
 import {lookCards} from './looks.js'
 import {musicButton} from './musicSwitch.js'
@@ -8,6 +8,7 @@ import {regions,studyRegions} from './regions.js'
 import german from './research.de.json'
 import {areaGroups} from './maps.js'
 import {app,touchApp} from './app.js'
+import {donations} from './donations.js'
 import {links} from './links.js'
 import {paintersAtWork,picture,turn} from './paintersAtWork.js'
 import {faceOf,journeyGroups} from './startJourneys.js'
@@ -118,14 +119,6 @@ const missions=[['apollo11','Apollo 11',1969],['artemis2','Artemis II',2026],['a
 const counted=__COUNTS__
 const cardRows=['people','research']
 
-// Donations are for the website only. Apple allows no outside payments in the apps, which have their own tip.
-const donations=app?[]:[
-  ['Buy Me a Coffee',Coffee,'https://buymeacoffee.com/h3pdesign'],
-  ['PayPal',Wallet,'https://paypal.me/h3pdesign'],
-  ['GitHub Sponsors',Heart,'https://github.com/sponsors/h3pdesign'],
-  ['Patreon',HandHeart,'https://www.patreon.com/h3p']
-]
-
 // The yellow button, in the header and larger at the foot of the page.
 function coffeeLink(){
   const [name,icon,href]=donations[0],a=document.createElement('a'),span=document.createElement('span')
@@ -152,6 +145,7 @@ export function createStart(go){
     </div></div>
     <div class="wrap sectionCards"></div>
     ${donations.length||touchApp?`<section class="wrap support${donations.length?' donate':''}"></section>`:''}
+    ${app?'':'<section class="wrap support ask"></section>'}
     <section class="wrap support looks"></section>
     <section class="wrap support author"></section>
     <footer class="wrap"></footer></div>`
@@ -381,6 +375,9 @@ export function createStart(go){
         <button class="primary">${t('About Pro','Über Pro')}</button>`
       q('.support button').onclick=()=>touchApp.postMessage({pro:'show'})
     }
+    if(!app)q('.ask').innerHTML=`<div><h2>${t('Is something missing?','Fehlt etwas?')}</h2>
+      <p>${t('Ask for a vehicle, a city, a historic site or an object, and see what others would like.','Wünschen Sie sich ein Fahrzeug, eine Stadt, eine historische Stätte oder einen Gegenstand und sehen Sie, was andere sich wünschen.')}</p></div>
+      <ul><li><a href="${links.request}">${createElement(MessageSquarePlus).outerHTML}${t('Request an exhibit','Exponat wünschen')}</a></li></ul>`
     q('.author').innerHTML=`${signaturePicture}<div><h2>${t('About','Über mich')}</h2>
       <p>${t('I am Hilthart Pedersen, h3p for short: data analyst, photographer and app developer in Germany, with a love of archaeology, history and technology. In a book, two events are two entries in a list. On one map, in one year, they become one moment. That is what I am after with Orbiseum.','Ich bin Hilthart Pedersen, kurz h3p: Datenanalyst, Fotograf und App-Entwickler in Deutschland, mit einer Leidenschaft für Archäologie, Geschichte und Technik. Im Buch sind zwei Ereignisse zwei Einträge in einer Liste. Auf einer Karte, im selben Jahr, werden sie zu einem Augenblick. Darum geht es mir bei Orbiseum.')}</p></div>
       ${app?'':`<ul>${[['about.me','https://about.me/hilthartpedersen'],['h3p.me','https://h3p.me'],[t('My other apps','Meine anderen Apps'),'https://apps-h3p.com'],['GitHub','https://github.com/h3pdesign']].map(([name,href])=>`<li><a href="${href}" target="_blank" rel="noopener">${name}</a></li>`).join('')}</ul>`}`

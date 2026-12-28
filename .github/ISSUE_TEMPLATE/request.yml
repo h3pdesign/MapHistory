@@ -1,0 +1,41 @@
+name: Request an exhibit · Exponat vorschlagen
+description: Ask for a vehicle, city, castle, site, object or anything else to be added to Orbiseum.
+title: "Something else: "
+labels: [request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the text and send it with the button below. It is public, so leave out personal details.
+        Bitte prüfen Sie den Text und senden Sie ihn unten ab. Er ist öffentlich, lassen Sie persönliche Angaben weg.
+  - type: input
+    id: kind
+    attributes:
+      label: Kind · Art
+      placeholder: Vehicle, city or town, castle or palace, object …
+  - type: input
+    id: name
+    attributes:
+      label: Name
+    validations:
+      required: true
+  - type: input
+    id: museum
+    attributes:
+      label: Museum
+  - type: input
+    id: place
+    attributes:
+      label: Place · Ort
+  - type: input
+    id: years
+    attributes:
+      label: Date or period · Datum oder Zeit
+  - type: textarea
+    id: why
+    attributes:
+      label: What should be shown? · Was soll gezeigt werden?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources, plans or pictures · Quellen, Pläne oder Bilder

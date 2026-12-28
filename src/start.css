@@ -371,6 +371,9 @@
 .support .primary{flex:none;height:44px;padding:0 22px}
 .support li a:hover{border-color:var(--accent);color:var(--accent)}
 .support li svg{flex:none;width:17px;height:17px;color:var(--accent)}
+#start .ask a{background:var(--fill);border-color:var(--fill);color:#fff}
+#start .ask a:hover{background:var(--accent-deep)}
+#start .ask svg{color:inherit}
 /* The yellow of Buy Me a Coffee, the same in every look, light and dark. */
 #start .coffee{display:flex;align-items:center;justify-content:center;flex:none;gap:7px;height:36px;padding:0 13px;border-radius:9px;background:#fd0;color:#16140a;font-size:13px;font-weight:650;white-space:nowrap;text-decoration:none}
 #start .coffee:hover{background:#ffe74d}

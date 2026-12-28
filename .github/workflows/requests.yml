@@ -1,0 +1,46 @@
+name: Tell visitors about their requests
+# Whoever sent a request gets a mail from GitHub for each comment, but none for a label. So every step of a request leaves one, see docs/requests.md.
+# The texts are fixed: nothing a stranger wrote goes into this script.
+on:
+  issues:
+    types: [opened, labeled, closed]
+permissions:
+  issues: write
+concurrency:
+  group: request-${{ github.event.issue.number }}-${{ github.event.action }}-${{ github.event.label.name }}
+jobs:
+  tell:
+    if: contains(github.event.issue.labels.*.name, 'request')
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+          STEP: ${{ github.event.action == 'labeled' && github.event.label.name || github.event.action == 'closed' && github.event.issue.state_reason || github.event.action }}
+        run: |
+          case "$STEP" in
+            opened) text='**Thank you for your request.** Requests are read once a month. Yours then appears on the [request page](https://orbiseum.com/#request), where others can join it. You get a message here whenever its status changes: planned, in the works, on the site.
+
+          **Vielen Dank für Ihren Wunsch.** Wünsche werden einmal im Monat gelesen. Ihrer erscheint danach auf der [Wunschseite](https://orbiseum.com/#request), wo sich andere anschließen können. Sie bekommen hier eine Nachricht, sobald sich der Status ändert: geplant, in Arbeit, auf der Seite.' ;;
+            listed) text='**Status: requested.** Your request has been read and is on the [request page](https://orbiseum.com/#request).
+
+          **Status: gewünscht.** Ihr Wunsch wurde gelesen und steht auf der [Wunschseite](https://orbiseum.com/#request).' ;;
+            planned) text='**Status: planned.** Your request has been chosen to be built.
+
+          **Status: geplant.** Ihr Wunsch wurde zum Bauen ausgewählt.' ;;
+            building) text='**Status: in the works.** Sources are being checked and the exhibit is being drawn, with the help of Claude.
+
+          **Status: in Arbeit.** Quellen werden geprüft und das Exponat gezeichnet, mit Hilfe von Claude.' ;;
+            completed) text='**Status: on the site.** What you asked for is finished and open to visit on [Orbiseum](https://orbiseum.com/). Thank you for the idea.
+
+          **Status: auf der Seite.** Ihr Wunsch ist fertig und auf [Orbiseum](https://orbiseum.com/) zu besichtigen. Danke für die Idee.' ;;
+            duplicate) text='Someone else has asked for the same. Your request counts there from now on, and the [request page](https://orbiseum.com/#request) shows its status.
+
+          Das hat sich schon jemand gewünscht. Ihr Wunsch zählt ab jetzt dort mit, und die [Wunschseite](https://orbiseum.com/#request) zeigt den Status.' ;;
+            not_planned) text='This request will not be built for now. Thank you for the idea all the same.
+
+          Dieser Wunsch wird vorerst nicht gebaut. Trotzdem danke für die Idee.' ;;
+            *) exit 0 ;;
+          esac
+          gh issue comment "$NUMBER" --body "$text"
