@@ -25,7 +25,7 @@
 .rulerSides .plus{--c:var(--won)}.rulerSides .minus{--c:var(--lost)}
 
 .rulerBoard{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-:is(#atlas,#rulers) .rulerBoard .rulerCard{min-width:0;padding:17px 19px 18px;border:1px solid var(--line);border-radius:14px;background:light-dark(#fbfcfb,#212d2a)}
+:is(#atlas,#rulers,#napoleon) .rulerBoard .rulerCard{min-width:0;padding:17px 19px 18px;border:1px solid var(--line);border-radius:14px;background:light-dark(#fbfcfb,#212d2a)}
 .rulerCard:is(.ability,.against,.heirs),.unrated:last-child,.lived+.fought{grid-column:1/-1}
 .rulerSide{display:grid;grid-template-rows:auto 1fr;gap:14px;min-width:0}
 .personPage .rulerCard h3{margin:0 0 12px;font:normal 21px/1.2 var(--serif);letter-spacing:-.3px}
@@ -33,8 +33,8 @@
 .rulerCard .rulerQuiet{font-size:12.5px;color:var(--muted)}
 .rulerWeights{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:14px}
 .rulerWeights span{margin-right:5px;font-size:13px;color:var(--muted)}
-:is(#atlas,#rulers) .rulerPage .rulerWeights button{height:32px;min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:13px}
-:is(#atlas,#rulers) .rulerPage .rulerWeights [aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerWeights button{height:32px;min-height:32px;padding:0 12px;border:1px solid var(--edge);border-radius:16px;font-size:13px}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerWeights [aria-pressed=true]{border-color:var(--fill);background:var(--fill);color:#fff}
 .rulerAbility{display:grid;grid-template-columns:minmax(230px,310px) minmax(0,1fr);gap:20px 40px;align-items:start}
 
 .rulerMeter{text-align:center}
@@ -92,8 +92,8 @@
 .rulerBattles li:first-child{border:0}
 .rulerBattles li>i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .rulerBattles .year{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-:is(#atlas,#rulers) .rulerPage .rulerBattles button{display:inline;width:auto;height:auto;min-width:0;min-height:0;font-size:13.5px;font-weight:570;line-height:1.35;color:var(--text);text-align:left}
-:is(#atlas,#rulers) .rulerPage .rulerBattles button:hover{background:none;color:var(--accent)}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerBattles button{display:inline;width:auto;height:auto;min-width:0;min-height:0;font-size:13.5px;font-weight:570;line-height:1.35;color:var(--text);text-align:left}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerBattles button:hover{background:none;color:var(--accent)}
 .rulerBattles button svg{width:13px;height:13px;margin-left:5px;vertical-align:-2px;color:var(--accent)}
 .rulerBattles b{font-size:12.5px;font-weight:600}
 .rulerBattles small{display:flex;align-items:center;gap:5px;grid-column:3/-1;font-size:12px;color:var(--muted)}
@@ -114,11 +114,11 @@
 
 .rulerStrip{container-type:inline-size;margin:14px 0 22px}
 .rulerStrip .field{position:relative;height:calc(var(--high)*(100cqw*.0333));border-bottom:2px solid var(--edge)}
-:is(#atlas,#rulers) .rulerPage .rulerStrip button{position:absolute;bottom:calc(var(--up)*(100cqw*.0333));width:3.33cqw;height:3.33cqw;min-width:0;min-height:0;padding:1px;border-radius:50%;background:none}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerStrip button{position:absolute;bottom:calc(var(--up)*(100cqw*.0333));width:3.33cqw;height:3.33cqw;min-width:0;min-height:0;padding:1px;border-radius:50%;background:none}
 .rulerStrip .lineFace{width:100%;height:100%;border-radius:50%}
 .rulerStrip .lineFace b{font-size:12px}
-:is(#atlas,#rulers) .rulerPage .rulerStrip button:hover{z-index:2;transform:scale(1.7)}
-:is(#atlas,#rulers) .rulerPage .rulerStrip :is(.self,.rival){z-index:1;padding:0}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerStrip button:hover{z-index:2;transform:scale(1.7)}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerStrip :is(.self,.rival){z-index:1;padding:0}
 .rulerStrip .self .lineFace{box-shadow:0 0 0 4px var(--c1)}
 .rulerStrip .rival .lineFace{box-shadow:0 0 0 3px var(--c5)}
 .rulerStrip .axis{position:relative;height:20px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -142,8 +142,8 @@
 .rulerTable thead .lineFace b{font-size:20px}
 .rulerTable .ours .lineFace{box-shadow:0 0 0 3px var(--c1)}
 .rulerTable .theirs .lineFace{box-shadow:0 0 0 3px var(--c5)}
-:is(#atlas,#rulers) .rulerPage .rulerTable select{width:100%;max-width:190px;height:34px;padding:0 24px 0 8px;font-size:13px}
-:is(#atlas,#rulers) .rulerPage .rulerTable th button{height:auto;min-height:0;margin-top:6px;font-size:12.5px;color:var(--accent)}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerTable select{width:100%;max-width:190px;height:34px;padding:0 24px 0 8px;font-size:13px}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerTable th button{height:auto;min-height:0;margin-top:6px;font-size:12.5px;color:var(--accent)}
 .rulerTable tbody td{font-variant-numeric:tabular-nums}
 .rulerTable .more{font-weight:720}
 .rulerTable tbody tr:first-child{font-size:15px}
@@ -151,18 +151,18 @@
 .handed{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);align-items:end;gap:10px 14px}
 .handed>svg{align-self:center;margin-top:20px;width:22px;height:22px;color:var(--clear)}
 .heir>small{display:block;margin-bottom:6px;font-size:12.5px;color:var(--muted)}
-:is(#atlas,#rulers) .rulerPage .heir>:is(button,div){display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;justify-content:stretch;gap:12px;width:100%;height:auto;min-height:74px;padding:7px 10px 7px 8px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:13px;font-weight:450}
-:is(#atlas,#rulers) .rulerPage .heir>button:hover{border-color:var(--accent);background:none;color:inherit}
-:is(#atlas,#rulers) .rulerPage .heir.self>div{padding:6px 9px 6px 7px;border:2px solid var(--clear);background:color-mix(in srgb,var(--clear) 9%,var(--surface))}
+:is(#atlas,#rulers,#napoleon) .rulerPage .heir>:is(button,div){display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;justify-content:stretch;gap:12px;width:100%;height:auto;min-height:74px;padding:7px 10px 7px 8px;border:1px solid var(--line);border-radius:12px;text-align:left;font-size:13px;font-weight:450}
+:is(#atlas,#rulers,#napoleon) .rulerPage .heir>button:hover{border-color:var(--accent);background:none;color:inherit}
+:is(#atlas,#rulers,#napoleon) .rulerPage .heir.self>div{padding:6px 9px 6px 7px;border:2px solid var(--clear);background:color-mix(in srgb,var(--clear) 9%,var(--surface))}
 .heir .lineFace{width:58px;height:58px;border-radius:9px}
 .heir :is(strong,em,span>span){display:block;line-height:1.35}
 .heir strong{font-size:14.5px;font-weight:640}
 .heir span>span{color:var(--muted);font-variant-numeric:tabular-nums}
 .heir em{font-style:normal;color:var(--clear);font-weight:570}
 .officeLine{position:relative;height:30px;margin-top:22px;border-radius:6px;background:var(--bar)}
-:is(#atlas,#rulers) .rulerPage .officeLine>*{position:absolute;top:4px;bottom:4px;height:auto;min-width:0;min-height:0;padding:0;border:0;border-right:1.5px solid var(--surface);border-radius:0;background:color-mix(in srgb,var(--tone) 48%,var(--surface))}
-:is(#atlas,#rulers) .rulerPage .officeLine>button:hover{top:0;bottom:0;background:var(--tone)}
-:is(#atlas,#rulers) .rulerPage .officeLine>.self{top:-5px;bottom:-5px;z-index:1;min-width:5px;border-radius:3px;background:var(--clear);box-shadow:0 0 0 2px var(--surface)}
+:is(#atlas,#rulers,#napoleon) .rulerPage .officeLine>*{position:absolute;top:4px;bottom:4px;height:auto;min-width:0;min-height:0;padding:0;border:0;border-right:1.5px solid var(--surface);border-radius:0;background:color-mix(in srgb,var(--tone) 48%,var(--surface))}
+:is(#atlas,#rulers,#napoleon) .rulerPage .officeLine>button:hover{top:0;bottom:0;background:var(--tone)}
+:is(#atlas,#rulers,#napoleon) .rulerPage .officeLine>.self{top:-5px;bottom:-5px;z-index:1;min-width:5px;border-radius:3px;background:var(--clear);box-shadow:0 0 0 2px var(--surface)}
 .heirs .axis{position:relative;height:20px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .heirs .axis span{position:absolute;top:6px;transform:translateX(-50%)}
 .rulerCard .officeKey{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:10px;font-size:12.5px;color:var(--muted)}
@@ -173,10 +173,10 @@
 .rulerPage .rulerMore{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .rulerPage .rulerMore>*{margin:0}
 .rulerMore>:is(.personLinks,dl:first-child:not(:has(+section))){grid-column:1/-1}
-:is(#atlas,#rulers) .rulerPage .rulerMore>section{padding:14px 16px 6px;border-radius:10px;background:var(--soft)}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerMore>section{padding:14px 16px 6px;border-radius:10px;background:var(--soft)}
 .rulerMore section h3{margin-bottom:6px}
 .rulerMore section .personLinks{display:block}
-:is(#atlas,#rulers) .rulerPage .rulerMore section button{display:grid;grid-template-columns:15px minmax(0,1fr);justify-content:start;width:100%;height:auto;min-height:38px;padding:8px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;line-height:1.35;text-align:left}
+:is(#atlas,#rulers,#napoleon) .rulerPage .rulerMore section button{display:grid;grid-template-columns:15px minmax(0,1fr);justify-content:start;width:100%;height:auto;min-height:38px;padding:8px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;line-height:1.35;text-align:left}
 @media(max-width:900px){
   .rulerPage .rulerMore{grid-template-columns:minmax(0,1fr)}
   .rulerBoard{grid-template-columns:minmax(0,1fr)}
@@ -192,17 +192,17 @@
   .rulerTiles:has(>:nth-child(5):last-child) li:nth-child(n){grid-column:auto}
   .rulerPage .rulerTiles li:last-child:nth-child(odd){grid-column:1/-1}
   .rulerTiles strong{font-size:17px}
-  :is(#atlas,#rulers) .rulerBoard .rulerCard{padding:15px 14px 16px}
+  :is(#atlas,#rulers,#napoleon) .rulerBoard .rulerCard{padding:15px 14px 16px}
   .rulerAbility,.rulerDuel{grid-template-columns:minmax(0,1fr)}
   .rulerStrip .field{height:calc(var(--high)*(100cqw*.0555))}
-  :is(#atlas,#rulers) .rulerPage .rulerStrip button{bottom:calc(var(--up)*(100cqw*.0555));width:5.55cqw;height:5.55cqw}
+  :is(#atlas,#rulers,#napoleon) .rulerPage .rulerStrip button{bottom:calc(var(--up)*(100cqw*.0555));width:5.55cqw;height:5.55cqw}
   .rulerBattles li{grid-template-columns:10px 68px minmax(0,1fr) auto;gap:0 7px}
   .rulerBattles .year{white-space:nowrap}
   .rulerCard .rulerPoles{margin:0 82px 5px 98px}
   .rulerVoices li{grid-template-columns:88px minmax(0,1fr) 72px;gap:10px}
   .rulerRadar{max-width:320px;margin:0 auto}
   .rulerTable :is(th,td){padding-inline:5px}
-  :is(#atlas,#rulers) .rulerPage .rulerTable select{font-size:16px}
+  :is(#atlas,#rulers,#napoleon) .rulerPage .rulerTable select{font-size:16px}
 }
 /* The cards that only consuls have, see consulProfile.js */
 .rulerCard:is(.gens,.yearCard,.lived~.meanwhile,.career:not(:has(+.places))){grid-column:1/-1}
@@ -218,8 +218,8 @@
 .consulPlaces li>div{display:grid;gap:3px;align-content:start}
 .lived~.meanwhile ol{columns:2;column-gap:28px}
 .lived~.meanwhile li{break-inside:avoid}
-:is(#atlas,#rulers) .rulerPage .consulPlaces button{display:inline;width:auto;height:auto;min-width:0;min-height:0;font-size:13px;line-height:1.35;color:var(--text);text-align:left}
-:is(#atlas,#rulers) .rulerPage .consulPlaces button:hover{background:none;color:var(--accent)}
+:is(#atlas,#rulers,#napoleon) .rulerPage .consulPlaces button{display:inline;width:auto;height:auto;min-width:0;min-height:0;font-size:13px;line-height:1.35;color:var(--text);text-align:left}
+:is(#atlas,#rulers,#napoleon) .rulerPage .consulPlaces button:hover{background:none;color:var(--accent)}
 .gensLine{position:relative;height:26px;margin-top:12px;border-radius:6px;background:var(--bar)}
 .gensLine i{position:absolute;top:4px;bottom:4px;width:3px;margin-left:-1px;border-radius:2px;background:color-mix(in srgb,var(--tone) 60%,var(--surface))}
 .gensLine .self{top:-4px;bottom:-4px;width:5px;z-index:1;background:var(--clear);box-shadow:0 0 0 1.5px var(--surface)}

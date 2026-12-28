@@ -18,6 +18,7 @@ import {halls as castleHalls,parts as castleParts} from '../src/castles/halls.js
 import {landModels,landPicture} from '../src/land/register.js'
 import {halls as napoleonHalls,maps as onMap,march,pieces} from '../src/napoleonMuseum/halls.js'
 import {chart} from '../src/napoleonMuseum/march.js'
+import {marshals,rate,tally} from '../src/napoleonMuseum/marshals.js'
 import {experiments} from '../src/chemistry/labList.js'
 import {elements,halls as elementHalls} from '../src/chemistry/elements.js'
 import {chemistryOf,mixShelf} from './tv-mix.mjs'
@@ -151,10 +152,17 @@ async function napoleon(out,save,known,run,sips){
       halls:napoleonHalls.map(({title,dates,text,wall,hang,stand,battles})=>({title,dates:same(dates),text,wall,course:battles.length?battles.map(fight):undefined,hanging:hang.map(item),standing:stand.map(item)}))},
     {id:'march',tab:march.name,halls:[]}
   ]})
+  // The battles and the result of a marshal in one line, as beside his portrait on the website.
+  const rated=id=>{
+    const m=marshals.get(id)
+    if(!m)return []
+    const {won,open,lost}=tally(m),led=tally(m,'led'),{total}=rate(m)
+    return [[`Battles: ${won} won, ${open} undecided, ${lost} lost. In command: ${led.won}, ${led.open}, ${led.lost}. Our rating: ${total} of 100`,`Schlachten: ${won} gewonnen, ${open} unentschieden, ${lost} verloren. Selbst geführt: ${led.won}, ${led.open}, ${led.lost}. Unsere Wertung: ${total} von 100`]]
+  }
   await save('museums/napoleon-pieces',[...pieces.values()].filter(p=>p.kind==='person'||p.kind==='work').map(p=>{
     const [w,h,,author,licence]=pictures[p.id],work=p.kind==='work',size=n=>n.toFixed(2)
     return {id:p.id,hall:[p.hall.number,p.hall.title],wall:p.hall.wall,name:p.name,picture:folder+(work?`large/${p.id}.avif`:p.id+'.webp'),ratio:+(w/h).toFixed(3),work:work||undefined,
-      about:work?[both(l=>p.painter[+(l==='de')]+', '+when(p.year)[+(l==='de')]),p.where,p.size&&both(l=>{const text=`${size(p.size[0])} × ${size(p.size[1])} m`;return l==='de'?text.replaceAll('.',','):text})].filter(Boolean):[same(p.years),p.role],
+      about:work?[both(l=>p.painter[+(l==='de')]+', '+when(p.year)[+(l==='de')]),p.where,p.size&&both(l=>{const text=`${size(p.size[0])} × ${size(p.size[1])} m`;return l==='de'?text.replaceAll('.',','):text})].filter(Boolean):[same(p.years),p.role,...rated(p.id)],
       text:p.text,links:links(p),credit:both((l,t)=>t('Picture: ','Bild: ')+(author?author+', ':'')+(licence==='Public domain'?t('public domain','gemeinfrei'):licence)+', Wikimedia Commons')}
   }))
   await save('napoleon/tables',of('object').map(p=>({kind:'object',id:p.id,halls:['napoleon'],name:p.name,ask:p.what,when:p.what,entries:[],picture:`${folder}object-${p.id}.webp`,text:p.text,note:p.note,links:links(p)})))
