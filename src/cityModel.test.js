@@ -18,6 +18,7 @@ import {flensburg3d} from './flensburg3d.js'
 import {flensburgHouse,flensburgKind} from './flensburgHouses.js'
 import {kassel3d} from './kassel3d.js'
 import {weimar3d} from './weimar3d.js'
+import {jena3d} from './jena3d.js'
 import {thuringianHouse,thuringianKind} from './thuringianHouses.js'
 import {munich3d} from './munich3d.js'
 import {prague3d} from './prague3d.js'
@@ -253,6 +254,13 @@ test('Prague in 3D has its monuments, houses and ground, and loses its Jewish To
   const h={x:10,z:-20,ux:.8,uz:.6,l:18,w:12,h:15,tint:.37,shape:.7,sure:1,kind:1,rise:5},size=(near,more)=>{const mesh=new Mesh();pragueHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
   assert.deepEqual([[1760,12],[1890,18],[1930,18],[1980,18],[1890,4]].map(([first,h])=>pragueKind({first,h,l:18,w:12})),['old','tenement','plain','late','low'])
   for(const first of [1760,1890,1930]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=20&&far<phone&&phone<=all&&all<700,[far,phone,all].join())}
+})
+test('Jena in 3D has its monuments, houses and ground, loses its middle in 1945 and 1968, and grows to the city of today',async()=>{
+  const {houses,trees,at}=await timedCity(jena3d,[1776,1806,1914,1950,2026],{height:170,house:60}),plan=JSON.parse(await open('plans/jena.json')).items
+  for(const key of jena3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  for(const [name,,,,,year] of jena3d.sights)assert.ok(year===undefined||jena3d.periods.some(p=>p[0]===year),name[0])
+  assert.ok(at(1776)>500&&at(1914)>2*at(1806)&&at(1944)>at(1914)&&at(2026)>20000&&trees.length>10000,[1776,1806,1914,1944,2026].map(at).join())
+  assert.ok(houses.filter(h=>h.last>=1940&&h.last<1950).length>200&&houses.filter(h=>h.last===1968).length>50)
 })
 test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
   const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])
