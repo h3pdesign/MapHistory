@@ -1,6 +1,7 @@
 import {createElement,Pause,Play} from 'lucide'
 import {button,make,t} from '../biology/parts.js'
 import {readingTime} from '../readingTime.js'
+import {locate} from '../files.js'
 import {SEA,smooth} from '../curve.js'
 import {leave,show as ground,viewOf} from './ground.js'
 
@@ -145,7 +146,7 @@ export function travelMap(way,{key,others=[],numbered=true,year}={}){
     })
     const id='amFace'+Math.random().toString(36).slice(2)
     face=svg('g',{class:'amFace'},svg('clipPath',{id},svg('circle',{cy:-27,r:19})),svg('path',{d:'M0 0L-7-10H7Z',fill:'#fff'}),svg('circle',{cy:-27,r:21.5,fill:'#fff'}),svg('circle',{cy:-27,r:19,fill:way.colour}),
-      ...way.face?[svg('image',{href:way.face,x:-19,y:-46,width:38,height:50.7,preserveAspectRatio:'xMidYMin slice','clip-path':`url(#${id})`})]:[],
+      ...way.face?[svg('image',{href:locate(way.face),x:-19,y:-46,width:38,height:50.7,preserveAspectRatio:'xMidYMin slice','clip-path':`url(#${id})`})]:[],
       svg('g',{transform:'translate(20 -12)'},svg('circle',{r:12.5,fill:'#fff',stroke:way.colour,'stroke-width':1.5}),svg('path',{d:coach,fill:'none',stroke:'#3a2c18','stroke-width':1.5,'stroke-linejoin':'round',transform:'scale(.78)'})))
     over.append(face)
     settle();mark()
