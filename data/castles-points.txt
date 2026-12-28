@@ -25,3 +25,4 @@ glienicke 13.09535 52.41393
 koenigswusterhausen 13.62508 52.29828
 badliebenstein 10.36200 50.81776
 lyngvig 8.10364 56.04972
+eiffeltower 2.2945 48.85826 paris
