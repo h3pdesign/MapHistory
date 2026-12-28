@@ -469,7 +469,7 @@ function geometry(mesh,keep){
 }
 
 /** The models, sights and years of a city. */
-export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./paris3d.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js'),lisbon:()=>import('./lisbon3d.js')})[id]())[id+'3d']
+export const cityFile=async id=>(await ({rome:()=>import('./rome3d.js'),paris:()=>import('./paris3d.js'),athens:()=>import('./athens3d.js'),dresden:()=>import('./dresden3d.js'),berlin:()=>import('./berlin3d.js'),lisbon:()=>import('./lisbon3d.js')})[id]())[id+'3d']
 /**
  * Shows a city in 3D over the map in `host`. from is the place, scale and direction of the map, or null for the whole
  * city; setYear(year) moves the timeline, turned(degrees) reports how far the view is turned, ready() that it stands.
@@ -575,7 +575,7 @@ export function openCity({host:map,id,city,year,from,setYear,turned,ready}){
   }
   Promise.all([Promise.all([read('plans/'+id),city.town&&readTown(id,city)]),fetch('./'+city.ground.file).then(r=>{if(!r.ok)throw Error(city.ground.file);return r.arrayBuffer()}),new Promise(r=>setTimeout(r,30))]).then(([[plan,town],buffer])=>{
     if(done)return
-    world=scene({city,items:unpack(town?town.join(plan.items):plan.items,plan.unit),town,buffer,host,names,year:()=>year,show,from,turned})
+    world=scene({city,items:unpack(town?town.join(city.moved?plan.items.filter(i=>!city.moved.includes(`${i[5]}|${i[2]}`)):plan.items):plan.items,plan.unit),town,buffer,host,names,year:()=>year,show,from,turned})
     wait.hidden=true
     el.classList.add('ready')
     ready()

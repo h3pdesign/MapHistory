@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js and src/lisbon3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js and src/berlin3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -21,6 +21,10 @@ Elbe with its meadows as in Paris (dresden-wide_water.parquet: the box 13.35,50.
 
 Lisbon rises from the mouth of the Tagus, which lies here at the level of the sea (lisbon_water.parquet, the extract of its plan).
 The ground is that of today with the harbour; the view lowers it again where the river still ran, see `form` in src/lisbon3d.js.
+
+Berlin lies on the flat floor of an ice-age valley. Its ground is the bare surface that the city measured (DGM1, https://gdi.berlin.de,
+Datenlizenz Deutschland Zero 2.0) with cuttings and banks smoothed away, and Copernicus GLO-30 further out. The waters are those of
+the plan (public/plans/berlin.json) and, further out, of berlin-wide_water.parquet: the box 13.05,52.33,13.75,52.70.
 """
 import json
 import math
@@ -366,5 +370,65 @@ def lisbon():
         print(name, round(float(heights[round((L_NORTH - y) / (L_NORTH - L_SOUTH) * (L_NY - 1)), round((x - L_WEST) / (L_EAST - L_WEST) * (L_NX - 1))]), 1))
 
 
+# Berlin. The box and the grids are those of `ground` in src/berlin3d.js. The Spree in the old town has the level above the weir.
+B_WEST, B_SOUTH, B_EAST, B_NORTH = 13.363, 52.4965, 13.441, 52.5365
+B_NX, B_NY = 372, 314
+B_CELLS, B_REACH, B_RIVER = 72, 110, 32.2
+
+
+def berlin():
+    import pyarrow.parquet as pq
+    from pyproj import Transformer
+    sys.path.insert(0, str(root / 'scripts'))
+    import castle_survey as survey
+    metre = 111195
+    wide = metre * math.cos(math.radians((B_SOUTH + B_NORTH) / 2))
+    grid = Transformer.from_crs(4326, 25833, always_xy=True)
+    lon, lat = np.meshgrid(np.linspace(B_WEST, B_EAST, B_NX), np.linspace(B_NORTH, B_SOUTH, B_NY))
+    x, y = grid.transform(lon, lat)
+    # Squares of 8 metres over the tiles of 2 km.
+    x0, y0, step = 388000, 5824000, 8
+    rough = np.full((1000, 1000), np.nan)
+    for a in range(388, 396, 2):
+        for b in range(5816, 5824, 2):
+            for file in survey.packed(f'{survey.BERLIN}data/dgm1/atom/DGM1_{a}_{b}.zip', ['.xyz']):
+                with rasterio.open(survey.gridded(file, 25833)) as data:
+                    part = data.read(1, out_shape=(250, 250), resampling=rasterio.enums.Resampling.average).astype(float)
+                    # The rows of these files run from south to north.
+                    part = part[::-1] if data.transform.e > 0 else part
+                    top, left = round((y0 - max(data.bounds.top, data.bounds.bottom)) / step), round((data.bounds.left - x0) / step)
+                    rough[top:top + 250, left:left + 250] = np.where(np.abs(part) < 500, part, np.nan)
+    rough = rough[tuple(ndimage.distance_transform_edt(np.isnan(rough), return_indices=True)[1])]
+    # Railway banks stand out, cuttings and canals sink in: the usual height nearby counts.
+    calm = ndimage.gaussian_filter(ndimage.median_filter(rough, 21), 4)
+    heights = ndimage.map_coordinates(calm, [(y0 - y) / step - .5, (x - x0) / step - .5], order=1, mode='nearest')
+    heights = np.maximum(heights, B_RIVER + 1.6)
+    n = B_CELLS + 2 * B_REACH + 1
+    dx, dy = (B_EAST - B_WEST) / B_CELLS, (B_NORTH - B_SOUTH) / B_CELLS
+    west, east, south, north = B_WEST - B_REACH * dx, B_EAST + B_REACH * dx, B_SOUTH - B_REACH * dy, B_NORTH + B_REACH * dy
+    with rasterio.open('/vsicurl/' + TILE.format(52, 13)) as data:
+        window = from_bounds(max(west - .01, 13), south - .01, east + .01, north + .01, data.transform).round_offsets().round_lengths()
+        surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+    disc = np.hypot(*np.mgrid[-6:7, -6:7]) <= 6.5
+    low = ndimage.gaussian_filter(ndimage.percentile_filter(surface, 12, footprint=disc), 5)
+    lon, lat = np.meshgrid(np.linspace(west, east, n), np.linspace(north, south, n))
+    country = ndimage.map_coordinates(low, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'berlin-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] in ('river', 'lake', 'canal')]
+    water = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(water, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.buffer(-9).buffer(9).intersection(flat).simplify(5)) if p.geom_type == 'Polygon' and p.area > 40000])
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    cell = dx * wide * 1.5
+    country = np.where(away < cell, B_RIVER, np.maximum(country, B_RIVER + 1.6))
+    (root / 'public/plans/berlin.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (B_WEST + B_EAST) / 2 * wide, (B_SOUTH + B_NORTH) / 2 * metre
+    hole = shapely.box(B_WEST * wide, B_SOUTH * metre, B_EAST * wide, B_NORTH * metre)
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon' and p.area > 20000]
+    (root / 'public/plans/berlin-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Berlin', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin}[city]()
