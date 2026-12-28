@@ -23,7 +23,7 @@ export const berlin3d={
     [1734,null,'#c9ba96',[[13.37745,52.51685],[13.37805,52.51690],[13.3798,52.51675],[13.3799,52.51595],[13.37820,52.51580],[13.37760,52.51570]],true],
     [1873,null,'#8fa65f',[[13.3700,52.5201],[13.3751,52.52005],[13.3752,52.5171],[13.3703,52.5171]]],
     [1701,null,'#c9ba96',[[13.39105,52.51515],[13.39300,52.51522],[13.39335,52.51225],[13.39145,52.51215]],true],
-    [1690,null,'#c3b590',[[13.39860,52.51870],[13.39960,52.51990],[13.40030,52.52010],[13.40110,52.51990],[13.40240,52.51850],[13.40385,52.51755],[13.40330,52.51670],[13.40190,52.51625],[13.40010,52.51625],[13.39850,52.51770]]]
+    [1690,null,'#c3b590',[[13.39790,52.51885],[13.39930,52.52000],[13.40030,52.52010],[13.40110,52.51990],[13.40240,52.51850],[13.40385,52.51755],[13.40330,52.51670],[13.40190,52.51625],[13.40010,52.51625],[13.39850,52.51770]]]
   ],
   // Buildings of the city plan that data/plans/berlin-town.txt sets in their right place, with their first year.
   moved:['Garrison Church|1722', 'Franciscan Church|1250', 'St Peter’s (Petrikirche)|1853', 'Trinity Church (Dreifaltigkeitskirche)|1739', 'Georgenkirche|1780', 'Bethlehem Church|1737', 'Dorotheenstadt Church|1678', 'Luisenstadt Church|1753', 'Jerusalem Church|1728', 'Old Cathedral|1750', 'Exchange|1863', 'Academy of Architecture|1836', 'New Synagogue|1866', 'Reich Chancellery|1878', 'Kroll Opera House|1844', 'Potsdamer Bahnhof|1838', 'Anhalter Bahnhof|1841', 'Stettiner Bahnhof|1842', 'Lehrter Bahnhof|1871', 'Görlitzer Bahnhof|1867'],
