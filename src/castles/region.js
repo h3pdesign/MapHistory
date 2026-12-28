@@ -10,11 +10,14 @@ import {castle as marmorpalais} from './marmorpalais.js'
 import {castle as cecilienhof} from './cecilienhof.js'
 import {castle as babelsberg} from './babelsberg.js'
 import {castle as glienicke} from './glienicke.js'
+import {castle as charlottenburg} from './charlottenburg.js'
+import {castle as charlottenburgPark} from './charlottenburgPark.js'
 
 // Castles that share one landscape, each seen from the others where the land lets it. A castle belongs to a region by its `region`. The land
 // comes from public/castles/<region>.region.dem, see scripts/castle_region.py; the castles are built from their own files. All of this
 // is plain numbers, so that a worker can do it (regionWorker.js) while the castle can already be looked at. regionView.js draws it.
-export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke]}
+// A palace may bear the name of its region itself. What is drawn in its park is then a second member with the same id and `garden`.
+export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],charlottenburg:[charlottenburg,charlottenburgPark]}
 /** Half the side of the square around a castle that its own survey covers, and the metres over which it passes into the land of the region. */
 export const REACH=246,RIM=34
 const rad=Math.PI/180
@@ -137,7 +140,7 @@ export function layOut(name,id,buffers,{small=false}={}){
   const others=all.map(c=>{const [x,z]=c===here?[0,0]:apart(here.spot,c.spot);return {castle:c,x,z,up:c.zero-here.zero}}),far=natural(buffers[id],here.zero),wide=landOf({grid,patches:[]},far)
   const patches=[],models=[],trees=[],lawn=(x,z)=>middle.lawns?.some(([a,b,r])=>Math.hypot(x-a-ox,z-b-oz)<r),outside=(x,z)=>!patches.some(p=>Math.abs(x-p.x)<REACH&&Math.abs(z-p.z)<REACH)
   for(const {castle,x,z,up} of others){
-    const made=castle===here?null:raise(castle,buffers[castle.id],{forest:true}),heights=made?null:natural(buffers[id],here.zero),own=made?made.ground:(a,b)=>castle.land?castle.land(a,b,heights(a,b),castle.usual):heights(a,b)
+    const made=castle===here?null:raise(castle,buffers[castle.id],{forest:true,widen:castle.garden&&(()=>landOf({grid,patches},far))}),heights=made?null:natural(buffers[id],here.zero),own=made?made.ground:(a,b)=>castle.land?castle.land(a,b,heights(a,b),castle.usual):heights(a,b)
     // The park itself has no survey of its own.
     if(castle.survey){
       const step=castle===here?small?4:2.4:small?8.2:4.1,n=Math.round(REACH*2/step)+1,s=REACH*2/(n-1),h=new Float32Array(n*n)
@@ -148,24 +151,24 @@ export function layOut(name,id,buffers,{small=false}={}){
     }
     if(made){
       models.push({id:castle.id,name:castle.name,x,z,y:up,...model(made.sheets,[x,up,z],small?name===id?90000:42000:1e9)})
-      for(const t of made.trees)if(Math.max(Math.abs(t.x),Math.abs(t.z))<REACH&&!lawn(t.x+x,t.z+z))trees.push({...t,x:t.x+x,y:t.y+up,z:t.z+z,span:[-1e4,1e4]})
+      for(const t of made.trees)if(castle.garden||Math.max(Math.abs(t.x),Math.abs(t.z))<REACH&&!lawn(t.x+x,t.z+z))trees.push({...t,x:t.x+x,y:t.y+up,z:t.z+z,span:[-1e4,1e4]})
     }
   }
   const ground=landOf({grid,patches},far),chance=(x,z)=>{const s=Math.sin(x*3.17+z*7.31)*9871.13;return s-Math.floor(s)}
   const LEAVES=['#4d6635','#5c7340','#435b2f','#677c46'],FIRS=['#2f4a2c','#385434']
   for(const [a,b,h] of raw.trees){
     const x=a+ox,z=b+oz,l=chance(a,b);if(!outside(x,z)||lawn(x,z)||small&&l>.5)continue
-    const fir=chance(b,a)<.1,kind=fir?'spruce':'crown';trees.push({x,y:ground(x,z)-.2,z,h,kind:kindOf(kind,x,z,h),ink:(fir?FIRS:LEAVES)[Math.floor(l*(small?2:1)*(fir?2:4))%4]||LEAVES[0],span:[-1e4,1e4]})
+    const fir=chance(b,a)<(middle.firs??.1),kind=fir?'spruce':'crown';trees.push({x,y:ground(x,z)-.2,z,h,kind:kindOf(kind,x,z,h),ink:(fir?FIRS:LEAVES)[Math.floor(l*(small?2:1)*(fir?2:4))%4]||LEAVES[0],span:[-1e4,1e4]})
   }
   // The land in tiles, so that only those in sight are drawn; none where a palace has its patch.
-  const x1=grid.x0+(grid.cols-1)*grid.step,z1=grid.z0+(grid.rows-1)*grid.step,edges=(k,from,to)=>patches.flatMap(p=>[p[k]-REACH,p[k]+REACH]).filter(v=>v>from&&v<to),step=small?20:12
+  const x1=grid.x0+(grid.cols-1)*grid.step,z1=grid.z0+(grid.rows-1)*grid.step,edges=(k,from,to)=>patches.flatMap(p=>[p[k]-REACH,p[k]+REACH]).filter(v=>v>from&&v<to),step=grid.step*(small?2.5:1.5)
   const xs=linesOf(grid.x0,x1,step,edges('x',grid.x0,x1)),zs=linesOf(grid.z0,z1,step,edges('z',grid.z0,z1)),tiles=[],T=small?48:64
   for(let j=0;j<zs.length-1;j+=T)for(let i=0;i<xs.length-1;i+=T)tiles.push(piece(xs.slice(i,i+T+1),zs.slice(j,j+T+1),ground,{skip:(x,z)=>!outside(x,z)}))
   const out=(a,b)=>{const l=[];for(let v=b,s=60;v<12760;v+=s,s*=1.16)l.push(v);const r=[];for(let v=a,s=60;v>-12760;v-=s,s*=1.16)r.unshift(v);return [-12760,...r,...linesOf(a,b,240).slice(1,-1),...l,12760]}
   tiles.push(piece(out(grid.x0,x1),out(grid.z0,z1),ground,{skip:(x,z)=>x>grid.x0&&x<x1&&z>grid.z0&&z<z1,hang:300}))
   const plots=patches.map(p=>({id:p.id,...piece(linesOf(p.x-REACH,p.x+REACH,p.step),linesOf(p.z-REACH,p.z+REACH,p.step),ground,{hang:2.5})}))
   const houses=raw.houses.filter(([x,z,l,w])=>!small||l*w>220||chance(x,z)<.3).map(([x,z,...o])=>[x+ox,z+oz,...o])
-  return {name,id,lawns:(middle.lawns||[]).map(([a,b,r])=>[a+ox,b+oz,r]),grid,patches,tiles,plots,models,trees,town:town(houses,ground),paint:{ways:raw.ways.map(([w,r])=>[w,move(r)]),waters:raw.waters.map(move),islands:raw.islands.map(move),woods:raw.woods.map(move)}}
+  return {name,id,marks:all.flatMap(c=>c!==here&&c.marks||[]),lawns:(middle.lawns||[]).map(([a,b,r])=>[a+ox,b+oz,r]),grid,patches,tiles,plots,models,trees,town:town(houses,ground),paint:{ways:raw.ways.map(([w,r])=>[w,move(r)]),waters:raw.waters.map(move),islands:raw.islands.map(move),woods:raw.woods.map(move)}}
 }
 /** The buffers of a result of layOut, to hand them over instead of copying. */
 export const parcels=o=>[...new Set((function find(v,deep){return ArrayBuffer.isView(v)?[v.buffer]:deep&&v&&typeof v==='object'?Object.values(v).flatMap(w=>find(w,deep-1)):[]})(o,4))]

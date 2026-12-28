@@ -42,8 +42,8 @@ near = shapely.union_all([box(*b) for b in reach])
 cut = lambda rows: [(p, g.intersection(near)) for p, g in rows if g.intersects(near)]
 
 land = shapely.union_all([g for _, g in cut(read('land')+read('minor_islands'))])
-countries = []
-for p, area in cut(read('admin_0_countries')):
+countries, STATES = [], cut(read('admin_0_countries'))
+for p, area in STATES:
     if p['NAME_EN'] in SILENT: continue
     # The name stands where there is room around it: a grid of places away from the border, or the middle of a small country.
     inner = area.difference(CRIMEA).buffer(-.25)
@@ -51,7 +51,9 @@ for p, area in cut(read('admin_0_countries')):
     grid = [(x/2, y/2) for x in range(math.ceil(west*2), math.floor(east*2)+1) for y in range(math.ceil(south*2), math.floor(north*2)+1) if inner.contains(Point(x/2, y/2))]
     if not grid:
         middle = max(parts(area, 'Polygon'), key=lambda q: q.area).representative_point()
-        grid = [(round(middle.x, 2), round(middle.y, 2))]
+        # Beside a small island the name also finds room in the sea, south or north of it.
+        alone = area.area < 1.2 and all(o is area or o.distance(area) > .02 for _, o in STATES)
+        grid = [(round(middle.x, 2), round(middle.y, 2)), *([(round(middle.x, 2), round(y, 2)) for y in (south-.22, north+.22)] if alone else [])]
     en, de = p['NAME_EN'], p['NAME_DE']
     countries.append([SHORT.get(en, en), SHORT.get(de, de), [v for q in grid for v in q]])
 towns = []

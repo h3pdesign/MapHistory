@@ -582,6 +582,8 @@ await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.ti
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')
 await copy('start/city-paris.webp','start-cities.webp')
+// The map of the website has its ships drawn over it as they sail. This picture of the app shows some.
+await copy('start/fleets-ships.webp','start-fleets.webp')
 await copy('longitude.webp','start-stories.webp')
 await copy('start/rulers.webp','start-museums.webp')
 await copy('start/castle-krak.webp','start-castles.webp')
