@@ -3,7 +3,7 @@ import {ShapeUtils,Vector2} from 'three'
 // Masonry for the castles in 3D. Everything is in metres: x to the east, z to the south, y up. Every wall, tower and vault is a
 // closed body, a room is a body turned inside out within the wall. So a cut through the castle can be filled exactly, see
 // view.js. Rooms and the pillars in them (core) stand in sheets of their own, drawn only where the castle is cut open. Courses, joints, tiles and boards are painted by the shader there, from the kind and from u and v in metres.
-export const PLAIN=0,ASHLAR=1,RUBBLE=2,TILES=3,SLATE=4,WOOD=5,PLASTER=6,BRICK=7,PAVING=8,CLOTH=9,IRON=10,EARTH=11,TIMBER=12,DARK=13,LEAVES=14,GLASS=15,WATER=16,FACADE=17,ROCK=18
+export const PLAIN=0,ASHLAR=1,RUBBLE=2,TILES=3,SLATE=4,WOOD=5,PLASTER=6,BRICK=7,PAVING=8,CLOTH=9,IRON=10,EARTH=11,TIMBER=12,DARK=13,LEAVES=14,GLASS=15,WATER=16,FACADE=17,ROCK=18,FIELD=19,COBBLE=20
 const linear=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4
 const inks=new Map()
 const light=hex=>{
@@ -107,7 +107,7 @@ export function castleKit(seed=7,{forest=false}={}){
   // Two faces of different colour in one plane would flicker, as the depth of both is the same. So the later one is moved SPLIT metres
   // before the other. But masonry stays behind trimmings, windows, paving and roofs, and on an upright face a roof stays behind all.
   // The faces are kept by plane and place, in squares of PLACE metres.
-  const planes=new Map(),SPLIT=.015,PLACE=24,rank=(kind,up)=>kind===ASHLAR||kind===RUBBLE||kind===PLASTER||kind===BRICK?1:!up&&(kind===TILES||kind===SLATE)?0:2
+  const planes=new Map(),SPLIT=.015,PLACE=24,rank=(kind,up)=>kind===ASHLAR||kind===RUBBLE||kind===FIELD||kind===PLASTER||kind===BRICK?1:!up&&(kind===TILES||kind===SLATE)?0:2
   const apartIn=(s,t)=>{const [a,b]=s.split(','),[c,d]=t.split(',');return +b<=+c||+d<=+a}
   function apart(a,b,c){
     const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;const l=Math.sqrt(x*x+y*y+z*z)
