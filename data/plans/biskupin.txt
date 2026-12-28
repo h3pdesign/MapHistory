@@ -2,7 +2,6 @@
 # a wall of timber boxes with one gate in the southwest, a road inside it, eleven streets and more than a hundred houses of 9 by 8 m.
 # https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/biskupin The rows follow the two that stand rebuilt on the spot (OpenStreetMap).
 # scripts/plans.py describes the columns: kind | rank | first year | last year | certainty | English | German | shape | notes
-g|8||-731|?|-||oval:17.7445500,52.7886500,200,160,0
 h|0||||Lake Biskupin|Biskupiner See|lake:17.743,52.7915
 h|3||-401|?|-|-|poly:17.7434,52.7884 17.7436,52.7870 17.7440,52.7862 17.7452,52.7862 17.7462,52.7872 17.7464,52.7884 - oval:17.7445500,52.7886500,206,166,0|The neck of land was then water, and the site an island.|Die Landzunge war damals Wasser und der Ort eine Insel.
 g|9|-730|-550|~|-||oval:17.7445500,52.7886500,200,160,0
