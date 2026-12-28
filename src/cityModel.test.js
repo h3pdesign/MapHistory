@@ -11,6 +11,7 @@ import {paris3d as bothParis} from './parisAges.js'
 import {inCity} from './castles/inCity.js'
 import {dresden3d} from './dresden3d.js'
 import {lisbon3d} from './lisbon3d.js'
+import {berlin3d} from './berlin3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
 import {kassel3d} from './kassel3d.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
@@ -132,7 +133,7 @@ test('Paris in 3D has its monuments, houses and ground',async()=>{
 /** Checks the great buildings, sights, periods and ground of a city that changes by year, and unpacks its houses. */
 async function timedCity(city,years,{height:highest=110,house:tallest=30}={}){
   const read=async name=>JSON.parse(await open('plans/'+name+'.json')),file=(city.town_||city.id)+'-town',town=await read(file),{ground,models:known,shapes,sights,periods,span,common}=city
-  const drawn=new Set(town.items.filter(i=>i[5]&&i[10].length).map(i=>i[5])),all=[...(await read(city.id)).items.filter(i=>!drawn.has(i[5])||i[10].length),...town.items],names=new Set(all.map(i=>i[5]))
+  const drawn=new Set(town.items.filter(i=>i[5]&&i[10].length).map(i=>i[5])),moved=city.moved||[],all=[...(await read(city.id)).items.filter(i=>!moved.includes(`${i[5]}|${i[2]}`)&&(!drawn.has(i[5])||i[10].length)),...town.items],names=new Set(all.map(i=>i[5]))
   const k=Math.cos((ground.south+ground.north)/360*Math.PI)*metre,place=(lon,lat)=>[(lon-(ground.west+ground.east)/2)*k,((ground.south+ground.north)/2-lat)*metre]
   const rings=numbers=>{let x=0,y=0;const out=[];for(let i=0;i<numbers.length;i+=2){x+=numbers[i];y+=numbers[i+1];out.push(place(x/1e6,y/1e6))}return out.slice(0,-1)}
   for(const [name,[kind,height]] of [...Object.entries(known),...Object.entries(common)]){
@@ -173,6 +174,12 @@ test('Dresden in 3D has its monuments, houses and ground',async()=>{
   // Most houses have their place from the map of 1938, see timedCity for the rest.
   assert.ok(houses.filter(h=>h.last===Infinity&&h.sure<3).length>30000)
   assert.ok(town.blocks.length>500&&town.blocks.every(([first,...rings])=>first>=1700&&rings.length&&rings.every(r=>r.length>5&&r.length%2===0)))
+})
+test('Berlin in 3D has its monuments, houses and ground, and grows from the fortress to the city of tenements',async()=>{
+  const {houses,trees,at}=await timedCity(berlin3d,[1695,1800,1908,1935],{height:115}),plan=JSON.parse(await open('plans/berlin.json')).items
+  for(const key of berlin3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  assert.ok(at(1700)>2000&&at(1800)>at(1700)&&at(1908)>40000&&trees.length>10000,[1700,1800,1908].map(at).join())
+  assert.ok(houses.filter(h=>h.sure===0).length>4000)
 })
 test('Kassel in 3D has its monuments, houses and ground, and the park with the Hercules',async()=>{
   // The park is a file of its own, which the city reads first.

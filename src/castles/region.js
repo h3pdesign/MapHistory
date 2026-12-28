@@ -110,7 +110,7 @@ export function model(sheets,[dx,dy,dz],most=1e9,year){
 export const sizeOf=square=>Math.max(0,Math.min(63,Math.round(Math.log2(square+1e-9)*2)+42))
 
 /** Heights and normals on the lines xs and zs; skip(x, z): a cell that is left out. The rim hangs down, so that no gap opens to the next piece. */
-export function piece(xs,zs,height,{skip,hang=4}={}){
+export function piece(xs,zs,height,{skip,hang=4,drop=0}={}){
   const n=xs.length,m=zs.length,X=[2*xs[0]-xs[1],...xs,2*xs[n-1]-xs[n-2]],Z=[2*zs[0]-zs[1],...zs,2*zs[m-1]-zs[m-2]],h=new Float32Array((n+2)*(m+2))
   for(let j=0;j<m+2;j++)for(let i=0;i<n+2;i++)h[j*(n+2)+i]=height(X[i],Z[j])
   const rim=2*(n+m)-4,at_=new Float32Array((n*m+rim)*3),normal=new Int8Array((n*m+rim)*4),index=[]
@@ -126,7 +126,12 @@ export function piece(xs,zs,height,{skip,hang=4}={}){
   }
   const edge=[...Array(n).keys(),...Array.from({length:m-1},(_,j)=>(j+1)*n+n-1),...Array.from({length:n-1},(_,i)=>(m-1)*n+n-2-i),...Array.from({length:m-2},(_,j)=>(m-2-j)*n)]
   edge.forEach((o,i)=>{put(n*m+i,at_[o*3],at_[o*3+1]-hang,at_[o*3+2],0,1,0);normal.set(normal.subarray(o*4,o*4+4),(n*m+i)*4);const b=(i+1)%edge.length;index.push(o,edge[b],n*m+i,edge[b],n*m+b,n*m+i)})
-  return {at:at_,normal,index:new Uint32Array(index)}
+  if(!drop)return {at:at_,normal,index:new Uint32Array(index)}
+  // The edge of the hole hangs down too, seen from both sides: its corners stand wider apart than those of the land inside.
+  const at=[...at_],up=[...normal],gone=(i,j)=>i>=0&&j>=0&&i<n-1&&j<m-1&&skip((xs[i]+xs[i+1])/2,(zs[j]+zs[j+1])/2)
+  const curtain=(p,q)=>{const k=at.length/3;for(const o of [p,q]){at.push(at_[o*3],at_[o*3+1]-drop,at_[o*3+2]);up.push(...normal.subarray(o*4,o*4+4))}index.push(p,q,k,q,k+1,k,q,p,k,q,k,k+1)}
+  for(let j=0;j<m;j++)for(let i=0;i<n;i++){if(i<n-1&&gone(i,j)!==gone(i,j-1))curtain(j*n+i,j*n+i+1);if(j<m-1&&gone(i,j)!==gone(i-1,j))curtain(j*n+i,(j+1)*n+i)}
+  return {at:new Float32Array(at),normal:new Int8Array(up),index:new Uint32Array(index)}
 }
 /** Steps from a to b of about `step` metres that meet every place in `marks`. */
 export function linesOf(a,b,step,marks=[]){
@@ -232,7 +237,7 @@ export function layOut(name,id,buffers,{small=false}={}){
   spread([grid.x0,grid.z0,x1,z1],grid.step*(small?2.5:1.5),boxes)
   boxes.forEach((b,i)=>spread(b,inner[i].grid.step*(small?2.5:1.5),[],i))
   const out=(a,b)=>{const l=[];for(let v=b,s=60;v<12760;v+=s,s*=1.16)l.push(v);const r=[];for(let v=a,s=60;v>-12760;v-=s,s*=1.16)r.unshift(v);return [-12760,...r,...linesOf(a,b,80).slice(1,-1),...l,12760]}
-  tiles.push(piece(out(grid.x0,x1),out(grid.z0,z1),ground,{skip:(x,z)=>x>grid.x0&&x<x1&&z>grid.z0&&z<z1,hang:300}))
+  tiles.push(piece(out(grid.x0,x1),out(grid.z0,z1),ground,{skip:(x,z)=>x>grid.x0&&x<x1&&z>grid.z0&&z<z1,hang:300,drop:60}))
   const plots=patches.map(p=>({id:p.id,...piece(linesOf(p.x-REACH,p.x+REACH,p.step),linesOf(p.z-REACH,p.z+REACH,p.step),ground,{hang:2.5})}))
   const houses=parts.flatMap(({raw,ox,oz})=>raw.houses.filter(([x,z,l,w])=>!small||l*w>220||chance(x,z)<.3).map(([x,z,...o])=>[x+ox,z+oz,...o]))
   return {name,id,marks:others.flatMap(({castle:c,x,z,up})=>c!==here&&c.marks?.map(([name,[a,h,b]])=>[name,[a+x,h+up,b+z]])||[]),lawns,grid,insets:inner,patches,tiles,plots,models,trees,town:[...town(houses,ground),...parts.flatMap(p=>p.garden?garden(p.garden,ground,small):[])],paint:whole.paint}

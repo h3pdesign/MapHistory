@@ -4,7 +4,7 @@ For cities whose houses stand along known streets, as in the bird's-eye view of 
 ground in the browser instead (houses() in src/cityModel.js).
 
 Reads data/plans/<city>-town.txt, which explains its own lines, the plan in public/plans/<city>.json, the ground and the
-monuments in src/<city>3d.js, and the extracts of scripts/plans.py in SOURCES. Run scripts/city3d.py first.
+monuments in src/<city>3d.js, and the extracts of scripts/plans.py in SOURCES. Run scripts/city3d.py first, for Berlin also scripts/berlin1910.py.
 Writes public/plans/<city>-town.json with
   items  buildings, squares, gardens and roads that the plan leaves out, in the form of a plan
   roofs  the roofs of monuments, by English name: [corners, triangles]. A corner is x and z in decimetres from the middle of the
@@ -72,7 +72,7 @@ class Town:
         self.plan = plans.City(name)
         self.random = np.random.default_rng(1700)
         self.items, self.shapes, self.streets, self.zones, self.rows, self.surveyed, self.blocks = [], [], [], [], [], [], []
-        self.sheet = None
+        self.sheet = self.plots = None
 
     def flat(self, shape):
         """Degrees to metres from the middle, x to the east and z to the south."""
@@ -94,6 +94,8 @@ class Town:
         """The plan and the lines of the town, all as (kind, rank, first, last, name, shape in metres)."""
         data = json.loads((root / f'public/plans/{self.name}.json').read_text())
         for kind, rank, first, last, _, name, _, lon, lat, _, areas, lines, *_ in data['items']:
+            if f'{name}|{first}' in self.city.get('moved', []):
+                continue
             rings = [np.cumsum(np.reshape(r, (-1, 2)), axis=0) / 1e6 for r in areas]
             shape = shapely.GeometryCollection()
             for r in rings:
@@ -109,6 +111,9 @@ class Town:
             kind, rank, first, last, sure, english, german, text = fields
             if text.startswith('sheet'):
                 self.sheet = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_{text[6:] or 1938}.json').read_text())
+                continue
+            if text == 'plots':
+                self.plots = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_1910.json').read_text())
                 continue
             if text == 'vasserot':
                 self.survey()
@@ -539,7 +544,7 @@ class Town:
         # What an old map shows of houses leaves room only for water, walls and the buildings that have a model of their own.
         real = None
         built = [s for s in self.shapes if s[0] in 'hfw' or s[4] in self.city['models'] and s[0] not in 'rgoija']
-        mapped = self.sheet or self.city.get('standing')
+        mapped = self.sheet or self.plots or self.city.get('standing')
         if mapped:
             for kind, rank, start, end, name, shape in built:
                 if shape.area or kind in 'hfw':
@@ -626,6 +631,8 @@ class Town:
 
         if self.sheet:
             real = self.known(put, front, outline)
+        elif self.plots:
+            real = self.homes(put)
         elif mapped:
             real = self.outlines(put)
         others()
@@ -743,6 +750,56 @@ class Town:
                             front(piece, [8, 10, 12, 14] if old else [14, 16, 18, 21], 12.5, tall, .9 if old else .62, built, None)
         return unary_union([s.buffer(1) for s in [m[0] for m in measured] + drawn + blocks])
 
+    def homes(self, put):
+        """The houses of a plan that draws every one of them (scripts/berlin1910.py), and what stood on their ground before. Known are the outline
+        of about 1910, its yards, and the height of what still stands. When a house came follows from the quarter and from the size of its plot:
+        first a low house on the street alone, then a higher one, and from about 1862 on the tenements with wings and houses in the yards."""
+        random, last = self.random, self.city['span'][1]
+        grown = sorted(((s[2] or 0, s[5]) for s in self.shapes if s[0] == 'g' and s[5].area), key=lambda g: g[0])
+        tree, ground = shapely.STRtree([g for _, g in grown]), []
+        spots = [Point(*self.place(*p['at'])) for p in self.plots]
+        reached = {}
+        for i, k in zip(*tree.query(spots, predicate='within')):
+            reached[i] = min(reached.get(i, 9999), grown[k][0])
+        for i, plot in enumerate(self.plots):
+            start, bodies, luck = reached.get(i, 1880), [], random.random()
+            for lon, lat, ux, uz, long, broad, street in plot['bodies']:
+                x, z = self.place(lon, lat)
+                bodies.append((x, z, ux, uz, long, broad, street))
+                a, b = (long / 2 * ux, long / 2 * uz), (-broad / 2 * uz, broad / 2 * ux)
+                ground.append(Polygon([(x + s * a[0] + t * b[0], z + s * a[1] + t * b[1]) for s, t in ((1, 1), (1, -1), (-1, -1), (-1, 1))]))
+            fronts = [b for b in bodies if b[6]]
+            private, small, tall = plot['kind'] == 'house', plot['wide'] < 11.5 or plot['area'] < 280, plot.get('tall')
+            old = start < 1740
+            # In the oldest quarters small plots often kept their house of the 18th century.
+            stays = private and old and small and luck < .62 and not (tall and tall > 15)
+            built = min(1908, max(start + random.integers(2, 12), int(random.triangular(1862, 1886, 1908)))) if start < 1890 else min(1908, start + random.integers(0, 9))
+            if not private:
+                built = min(1908, max(start, int(random.triangular(1825, 1885, 1908))))
+            storeys = random.choice([2, 3], p=[.62, .38]) if old else random.choice([1, 2, 3], p=[.3, .5, .2])
+            now = built
+            if private and start < 1850:
+                # The low house, and in the old quarters a higher one after it.
+                again = int(max(start + 8, random.triangular(1715, 1765, 1835))) if old else built
+                self.sure = 2
+                for x, z, ux, uz, long, broad, _ in fronts:
+                    put(x, z, ux, uz, long, min(broad, 13.5), 3.1 * storeys * random.uniform(.94, 1.1), start, min(again, built), .2)
+                if old:
+                    self.sure = 1 if stays else 2
+                    high, end = 3.25 * (3 if luck < .4 or not small else 4) * random.uniform(.93, 1.05), None if stays else built
+                    for x, z, ux, uz, long, broad, street in bodies:
+                        if street or stays or long * broad > 45 and random.random() < .45:
+                            put(x, z, ux, uz, long, broad, high if street else high * random.uniform(.55, .85), again, end, .2)
+            if stays:
+                continue
+            # Eaves stood at 22 metres at most.
+            high = tall or (random.choice([14.6, 18.2, 20.6], p=[.16, .42, .42]) if private else random.uniform(14, 19.5)) * random.uniform(.97, 1.04)
+            self.sure = 0 if tall else 1
+            for x, z, ux, uz, long, broad, street in bodies:
+                own = high if street or not private or long * broad > 90 else high * random.choice([1, .86, .45], p=[.55, .25, .2])
+                put(x, z, ux, uz, long, broad, max(2.8, min(own, 5 + 2.2 * min(long, broad))), now, None, .2, min(plot['rise'], broad * .8) if tall and 'rise' in plot else None)
+        return unary_union([g.buffer(1) for g in ground])
+
     def place(self, lon, lat):
         return (lon - self.lon0) * self.k, (self.lat0 - lat) * METRES
 
@@ -847,6 +904,8 @@ class Town:
 
     def save(self, houses, trees):
         known = self.sheet is not None
+        if self.plots:
+            print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, drawn on the plan of 1910, older on the same plot, invented')
         if self.city.get('standing'):
             print([sum(h[10] == k for h in houses) for k in range(4)], 'measured, on an outline of today, the same before 1755, invented')
         # What is known of each house beyond its size needs two more bytes. The highest bit of the count says so.
