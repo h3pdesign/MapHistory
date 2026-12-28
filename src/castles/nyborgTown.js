@@ -139,7 +139,7 @@ export function drawFortress(k,ground,{person,tree,boat,cart,banner,horse},n){
   const bridge=(a,b,w,y=.15,every=5)=>loose('#7a6148',WOOD,()=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]),f=frame((a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(b[0]-a[0],a[1]-b[1])*57.2958),m=Math.round(l/every);k.solid(rect(f,l,w),y-.3,y);for(const s of [-1,1]){const p=(u,h)=>{const [x,z]=at(f,-l/2+u,s*(w/2-.15));return [x,h,z]};k.beam(p(0,y+1.05),p(l,y+1.05),.14);for(let i=0;i<=m;i++)k.beam(p(l*i/m,BED+1),p(l*i/m,y+1.05),.22)}})
   story(['Bridges before the gate','Brücken vor dem Tor'],['Wooden bridges led over the moat to the ravelin and on to the road to Odense. In 1764 a bank of earth took their place, today the avenue Lindealléen.','Holzbrücken führten über den Graben zum Ravelin und weiter zur Straße nach Odense. 1764 trat ein Erddamm an ihre Stelle, heute die Lindenallee.'],()=>{
     bridge([155,-173.4],[226,-190.4],4.6);lane([[224,-190],[250,-198],[262,-184]],4.6,()=>.86,'#a89a78');bridge([257,-190],[284,-158],4.6);lane([[283,-159],[292,-150],[306,-158],[330,-190]],5,()=>1.25,'#a89a78')
-    cart(196,-183,76);person(203,-184,256,{y:.15,coat:'#7d2f2a'})
+    cart(196,-183.2,103.5,.15);person(203,-184,256,{y:.15,coat:'#7d2f2a'})
   })
   story(['White Maiden','Den hvide Jomfru'],['This dam held the fresh water of the moat back from the fjord. The smooth cone on top kept anyone from crossing on it. It still stands, the only one of its kind in Denmark.','Dieser Damm hielt das Süßwasser des Grabens vom Fjord ab. Der glatte Kegel darauf hinderte jeden daran, über ihn hinwegzugehen. Er steht noch heute, der einzige seiner Art in Dänemark.'],()=>{
     k.using({ink:'#a78b78',kind:RUBBLE,loose:true},()=>{const f=frame(-108,204,90);k.solid(rect(f,46,2.4),BED,-1.4,{under:false});k.roof(f,46,2.4,-1.4,1.1,{over:0})});loose('#e9e5da',PLASTER,()=>{k.cone(-105,204.5,1.25,1.15,-1.6,1.2,16);k.cone(-105,204.5,1.35,0,1.2,3.2,16)})
@@ -173,7 +173,7 @@ export function drawFortress(k,ground,{person,tree,boat,cart,banner,horse},n){
   for(const [x,z] of [[374,166],[388,172],[404,176],[424,176],[440,168],[454,158],[440,134],[372,122]])tree(x,z,{y:ground(x,z)-.2,h:9,ink:TREES[1]})
   for(let i=0;i<260;i++){const a=chance(i+.21)*6.283,r=430+chance(i+.83)*560,x=230+Math.cos(a)*r,z=Math.sin(a)*r-20,y=ground(x,z);if(y>-.6)tree(x,z,{y:y-.2,h:8+chance(i+.4)*6,ink:TREES[i%3],kind:'crown'})}
   for(const [x,z,t] of [[178,2,40],[190,12,200],[205,-8,90],[172,-14,310],[214,14,130],[386,60,10],[398,20,190],[300,60,80],[357,170,170],[350,226,5],[104,-130,175],[112,-80,350],[216,100,180],[344,304,170],[347,330,20]])person(x,z,t,{y:z>280?.2:ground(x,z)+.15,coat:['#7d2f2a','#39506b','#6d6a3e','#8a7a66','#4d4a45'][Math.floor(chance(x)*5)]})
-  cart(196,0,60);horse(200,-4,60)
+  cart(196,0,60,ground(196,0)+.17);horse(200,-4,60,{y:ground(200,-4)+.17})
 
   /* ---- Harbour ---- */
   story(['King’s Quay','Königsbrücke'],['Christian III had a quay built, so that larger ships could sail up to the town. Travellers crossed the Great Belt from here to Korsør. Quay and shore are estimated.','Christian III. ließ eine Schiffsbrücke bauen, damit größere Schiffe bis zur Stadt segeln konnten. Von hier fuhren Reisende über den Großen Belt nach Korsør. Brücke und Ufer sind geschätzt.'],()=>{
