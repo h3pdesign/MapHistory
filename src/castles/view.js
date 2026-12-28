@@ -315,7 +315,7 @@ void main(){gl_FragColor=vec4(firmament(normalize(v),uHigh,uLow,uGlow,uSun,uClou
   const clip=new T.Plane(new T.Vector3(-1,0,0),0),clips=[clip],group=new T.Group();scene.add(group)
   const parts={varyings:'\nvarying vec4 vInk;varying vec2 vWall;',head:'attribute vec4 ink;',vertex:'vInk=ink;vWall=wall;',paint:castle.signs?masonry+carved:masonry,after:leafy+glowing}
   parts.head+='attribute vec2 wall;'
-  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'}))
+  const stone=own(painted(uniforms,parts)),inner=own(painted(uniforms,{...parts,room:true,after:'mirror.a=0.;'+(castle.underground===undefined?'':'glowed+=ink*vec3(.32,.28,.22);')}))
   // An Egyptian place brings a drawing with its hieroglyphs and reliefs.
   if(castle.signs){
     const t=own(new T.CanvasTexture(castle.signs(small?1024:2048)));Object.assign(t,{colorSpace:T.SRGBColorSpace,premultiplyAlpha:true,anisotropy:small?4:8});uniforms.uSigns={value:t}
@@ -548,7 +548,8 @@ float glow=max(dot(back,uSun),0.),near_=1.-smoothstep(60.,260.,d);ink+=vec3(1.,.
   }
   function paint(){
     const t=controls.target,[west,north,east,south]=region?.frame||[-900,-900,900,900];t.x=Math.max(west,Math.min(east,t.x));t.z=Math.max(north,Math.min(south,t.z))
-    const low=Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
+    // Halls inside a hill, `underground` in the castle: where the cut took the hill away the eye may stand in it, down to that level.
+    const open=castle.underground!==undefined&&section&&clip.distanceToPoint(camera.position)<0,low=open?castle.underground:Math.max(ground(camera.position.x,camera.position.z),castle.sea?.y??-1e9)+1.7;if(camera.position.y<low)camera.position.y=low
     const far=camera.position.distanceTo(t);camera.near=Math.max(.3,Math.min(8,far*.03));camera.updateProjectionMatrix();camera.lookAt(t)
     if(region)region.update(camera,canvas.height,flight)
     // From behind the cut there is nothing to fill.

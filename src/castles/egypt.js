@@ -20,9 +20,10 @@ const nemes=()=>{
   const face=slab([0,1.2,1.7],[1.12,1.72,1.5],.5),lappet=pair(slab([1.12,-.62,1.12],[.42,1.05,.2],.12))
   return folds(join(without(join(cap,wing),face),lappet),(x,y,z)=>y+Math.abs(x)*.25,.36,.035)
 }
+const RED=[C.red,turned([0,.05],2.95,4.7,y=>1.36+Math.max(0,y-2.95)*.09)]
 const crowns={
-  none:[],
-  double:[[C.red,turned([0,.05],2.95,4.7,y=>1.36+Math.max(0,y-2.95)*.09)],[C.red,slab([0,5.1,-1.15],[.42,1.15,.2],.1)],[C.white,melt(.5,egg([0,4.6,.05],[1.12,1.75,1.1]),egg([0,6.25,-.02],[.5,.55,.5]))]],
+  none:[],red:[RED],
+  double:[RED,[C.red,slab([0,5.1,-1.15],[.42,1.15,.2],.1)],[C.white,melt(.5,egg([0,4.6,.05],[1.12,1.75,1.1]),egg([0,6.25,-.02],[.5,.55,.5]))]],
   white:[[C.white,melt(.5,egg([0,3.7,.05],[1.34,2,1.3]),egg([0,5.75,-.02],[.5,.6,.5]))]],
   blue:[[C.blue,melt(.4,egg([0,3.3,-.05],[1.5,1.35,1.35]),egg([0,4.2,-.55],[1.1,1,1]))]],
   plumes:[[C.gold,turned([0,.05],2.95,3.6,()=>1.2)],[C.sky,pair(slab([.52,5.3,.05],[.48,1.95,.18],.16))]],
@@ -53,13 +54,13 @@ const bodies={
     const leg=pair(melt(.35,limb([1.32,.9,6.1],[1.32,3.6,6.1],.62,.82),limb([1.32,3.6,6.1],[1.32,6,6.1],.82,.9),limb([1.32,6,6.05],[1.2,6.1,2],.9,.85),slab([1.32,.42,7.1],[.68,.42,1.5],.3)))
     const arm=pair(melt(.3,limb([2.55,11.3,1.3],[2.8,8,1.5],.72,.6),limb([2.8,8,1.5],[1.75,7.45,4.4],.58,.44),slab([1.45,7.3,5.2],[.5,.2,.85],.16)))
     const chest=melt(.6,egg([0,10.4,1.2],[2.25,2,1.25]),egg([0,8,1.2],[1.6,2,1.1]),limb([-2.1,11.45,1.2],[2.1,11.45,1.2],.72))
-    return {parts:[[skin,melt(.25,chest,arm)],[skin,leg],[dress||C.white,folds(join(slab([0,6.15,3.6],[2.42,1.12,2.3],.7),slab([0,5.6,5.95],[.42,1.6,.2],.1)),x=>dress?0:x,.42,.035)],[C.gold,egg([0,7.25,1.3],[1.72,.3,1.22])],collar(11.5,1.2,1)],neck:[0,12.3,1.5],scale:1,box:[[-3.7,-.2,-.6],[3.7,12.9,8.9]],step:.25}
+    return {parts:[[skin,melt(.25,chest,arm)],[skin,leg],[dress||C.white,folds(join(slab([0,6.1,3.75],[2.5,1.22,2.55],.5),slab([0,5.6,5.95],[.42,1.6,.2],.1)),x=>dress?0:x,.8,.045)],[C.gold,egg([0,7.25,1.3],[1.72,.3,1.22])],collar(11.5,1.2,1)],neck:[0,12.3,1.5],scale:1,box:[[-3.7,-.2,-.6],[3.7,12.9,8.9]],step:.25}
   },
   standing({skin=C.man,stride=.9,dress}){
     const leg=(s,z)=>melt(.2,limb([s*.62,.35,z*.95],[s*.62,2.6,z*.6],.3,.42),limb([s*.62,2.6,z*.6],[s*.5,5,0],.42,.5),slab([s*.62,.2,z*.95+.4],[.32,.2,.78],.15))
     const arm=pair(melt(.18,limb([1.6,7.65,0],[1.78,5.5,-.02],.4,.33),limb([1.78,5.5,-.02],[1.66,3.9,.2],.32,.25),egg([1.64,3.55,.26],[.24,.38,.32])))
     const chest=melt(.35,egg([0,7.1,0],[1.32,1.2,.75]),egg([0,5.7,0],[.95,1.2,.64]),limb([-1.35,7.8,0],[1.35,7.8,0],.4))
-    const cloth=dress?folds(join(limb([0,5.4,0],[0,1.2,.12],1.02,.74),egg([0,6.3,.02],[1.05,1.4,.76])),()=>0,1,0):folds(join((x,y,z)=>Math.max(egg([0,4.6,.05],[1.18,2.6,.88])(x,y,z),3.05-y,y-5.6),slab([0,4,.86],[.42,1,.16],.06)),(x,y,z)=>x+y*.3,.26,.025)
+    const cloth=dress?folds(join(limb([0,5.4,0],[0,1.2,.12],1.02,.74),egg([0,6.3,.02],[1.05,1.4,.76])),()=>0,1,0):folds(join((x,y,z)=>Math.max(egg([0,4.6,.05],[1.18,2.6,.88])(x,y,z),3.05-y,y-5.6),slab([0,4,.86],[.42,1,.16],.06)),x=>x,.42,.03)
     const parts=[[skin,melt(.12,chest,arm)],[skin,join(leg(1,-.05),leg(-1,dress?.1:stride))],[dress||C.white,cloth],[C.gold,egg([0,5.55,0],[1.06,.16,.74])],collar(7.75,-.02,.6)]
     if(dress)parts.push([skin,pair(egg([.5,7,.62],[.34,.34,.3]))])
     return {parts,neck:[0,8.1,.08],scale:.576,box:[[-2.3,-.1,-1.2],[2.3,8.6,2.4]],step:.17}
@@ -76,21 +77,22 @@ const bodies={
 const made=new Map()
 /**
  * A carved figure: 'seated', 'standing', 'osiris', 'falcon' or 'baboon'. crown: double, white, blue, plumes, queen, disc, cap or none; cloth: nemes or
- * wig; skin and dress: colours, dress makes a long one; coarse: how much larger the faces are than usual, 2 gives a quarter of them.
+ * wig; skin and dress: colours, dress makes a long one; coarse: how much larger the faces are than usual, 2 gives a quarter of them;
+ * finer: the same for the head alone. shape(body) changes the whole body, as for a broken statue; it needs a name of its own in `key`, and `bare` leaves out the head.
  */
-export function figure(kind,{coarse=1,crown,cloth,beard,falcon,...look}={}){
-  const key=JSON.stringify([kind,coarse,crown,cloth,beard,falcon,look])
+export function figure(kind,{coarse=1,finer=coarse,crown,cloth,beard,falcon,bare,shape,key:own_='',...look}={}){
+  const key=JSON.stringify([kind,coarse,finer,crown,cloth,beard,falcon,bare,own_,look])
   if(made.has(key))return made.get(key)
-  const {parts,neck,scale,box,step}=bodies[kind](look),out={at:[],normal:[],faces:[],inks:[]}
+  const {parts:whole,neck,scale,box,step}=bodies[kind](look),parts=shape?whole.map(([ink,f])=>[ink,shape(f)]):whole,out={at:[],normal:[],faces:[],inks:[]}
   const lay=(list,low,high,step,hidden)=>{
     const mesh=carve(join(...list.map(p=>p[1])),low,high,step),n=out.at.length
     out.at.push(...mesh.at);out.normal.push(...mesh.normal)
     for(const [x,y,z] of mesh.at){let near=1e9,ink;for(const [i,f] of list){const d=f(x,y,z);if(d<near-.004){near=d;ink=i}}out.inks.push(ink)}
     out.faces.push(...mesh.faces.filter(f=>!hidden||!f.every(i=>hidden(...mesh.at[i])<-step*.2)).map(f=>f.map(i=>i+n)))
   }
-  if(!neck)lay(parts,...box,step*coarse)
+  if(!neck||bare)lay(parts,...box,step*coarse)
   else{
-    const own=head({crown,cloth,beard,falcon,skin:look.skin,rough:coarse>1.6}).map(([ink,f])=>[ink,moved(f,neck,scale)]),all=f=>join(...f.map(p=>p[1])),fine=step*(kind==='seated'?.56:.62)*coarse
+    const own=head({crown,cloth,beard,falcon,skin:look.skin,rough:finer>1.6}).map(([ink,f])=>[ink,moved(f,neck,scale)]),all=f=>join(...f.map(p=>p[1])),fine=step*(kind==='seated'?.56:.62)*finer
     lay(parts,...box,step*coarse,all(own))
     lay(own,neck.map((v,i)=>v+[-2.2,-1.9,-1.7][i]*scale),neck.map((v,i)=>v+[2.2,7.4,2.6][i]*scale),fine,all(parts))
   }
@@ -113,6 +115,8 @@ export function egyptian(k){
       const mode=(painted?1:0)+(wide>1?4:0),far=wide>1?wide-e:times-e
       glyph(ink,()=>lay(place,mirror?[far,e]:[e,far],[0,1],[64*mode,16*cell],bend))
     },
+    /** The strip of a figure between two of its heights, 0 to 1, for a surface that swings. */
+    part(place,name,from,to,{painted=true,times=1,ink=painted?C.white:'#c79a6b'}={}){glyph(ink,()=>lay((a,b)=>place(a,from+(to-from)*b),[.002,times-.002],[1-to,1-from],[64*(painted?1:0),16*cells.get(name)[0]]))},
     /** The bare ground between figures and script, so that no edges show around them. */
     ground(place,{painted=true,ink=painted?C.white:'#c79a6b'}={}){glyph(ink,()=>lay(place,[.1,.2],[.1,.2],[64,16*63]))},
     /** How wide a figure is for its height. */
