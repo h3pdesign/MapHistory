@@ -151,5 +151,36 @@ function build(k,ground){
   item(['Orangery','Orangerie'],['The orange trees have spent the winter here since 1723. The fronts date from the 19th century.','Seit 1723 überwintern hier die Orangenbäume. Die Fassaden stammen aus dem 19. Jahrhundert.'],orangery)
   gardens(k,ground,G,{m,scroll:{u,item,wall,roof,some,band,gothic},both,people,cornice})
 }
-export const castle={id:'herrenhausen',region:'herrenhausen',dem:'herrenhausen',name:['Herrenhausen','Herrenhausen'],place:['Germany','Deutschland'],spot:[9.69813,52.39092],zero:50,usual:2025,seed:5,reach:190,farthest:2600,haze:.0001,air:['#7fa8d2','#dbe4e8'],sun:[215,42],
-  soil:{uGrass:'#5d7a3e',uDry:'#7d8a50',uSoil:'#776c55',uRock:'#8f8a7f',uTree:'#3a5230',uPath:'#c9bda4'},land:(x,z,natural)=>natural,themes:[['A',['Germany','Deutschland']]],cuts:[],about:['a','a'],stages:[[2025,['a','a'],['a','a']]],home:[[-26,8,-20],172,18,260],mini:{view:[[-26,8,-20],12,14,46],foot:1.1},sights:[],story:[],sources:[],build}
+export const castle={
+  id:'herrenhausen',region:'herrenhausen',dem:'herrenhausen',name:['Herrenhausen: palace, Great Garden and park','Herrenhausen: Schloss, Großer Garten und Park'],place:['Germany','Deutschland'],spot:[9.69813,52.39092],zero:50,
+  usual:2025,seed:5,reach:190,farthest:2600,haze:.0001,air:['#7fa8d2','#dbe4e8'],sun:[215,42],
+  soil:{uGrass:'#5d7a3e',uDry:'#7d8a50',uSoil:'#776c55',uRock:'#8f8a7f',uTree:'#3a5230',uPath:'#c9bda4'},land:(x,z,natural)=>natural,themes:[['A',['Germany','Deutschland']]],cuts:[],
+  about:['Palace, Great Garden, Berggarten and Georgengarten stand together as today. Ground, trees and the heights of all buildings come from the official 3D survey of Lower Saxony; hedges, box scrolls, beds, ponds, ways and single trees were mapped one by one in OpenStreetMap. Palace, Gallery, Orangery, cascade, grotto, theatre and temples are drawn by hand after photographs, other houses are plain boxes with painted windows. The statues stand at their true places but are simplified, the railings of the bridges and the backs of the Gallery and Orangery are estimated. The rooms are not shown.','Schloss, Großer Garten, Berggarten und Georgengarten stehen zusammen da wie heute. Gelände, Bäume und die Höhen aller Gebäude stammen aus der amtlichen 3D-Vermessung Niedersachsens; Hecken, Buchsranken, Beete, Teiche, Wege und einzelne Bäume sind in OpenStreetMap Stück für Stück erfasst. Schloss, Galerie, Orangerie, Kaskade, Grotte, Theater und Tempel sind nach Fotografien von Hand gezeichnet, andere Häuser sind einfache Körper mit gemalten Fenstern. Die Statuen stehen an ihren wahren Orten, sind aber vereinfacht. Die Brückengeländer und die Rückseiten von Galerie und Orangerie sind geschätzt. Die Räume sind nicht gezeigt.'],
+  // Circles [x, z, radius] without trees.
+  lawns:[[59,-189,27],[14,766,8],[-391,700,8],[451.7,453.7,8]],
+  stages:[[2025,['Today','Heute'],['The palace rebuilt by 2013 stands again at the head of the garden that Electress Sophie finished in 1714.','Das bis 2013 wieder aufgebaute Schloss steht erneut am Kopf des Gartens, den Kurfürstin Sophie 1714 vollendete.']]],
+  home:[[-52,6,75],192,24,330],mini:{view:[[-28,7,-14],192,16,120],foot:1.1},cover:[[-40,4,30],186,23,270],table:[-20,30,118,192],
+  sights:[
+    [['Palace, garden side','Schloss, Gartenseite'],[-28,7,-14],192,13,105],
+    [['Palace, court of honour','Schloss, Ehrenhof'],[-24,8,-40],12,13,75],
+    [['Great Parterre','Großes Parterre'],[-52,3,95],192,33,200],
+    [['Gallery','Galerie'],[112,9,8],192,10,85],
+    [['Orangery','Orangerie'],[116,9,-36],192,33,105],
+    [['Great Cascade','Große Kaskade'],[14,3,40],192,14,34],
+    [['Grotto','Grotte'],[-85,3,16],192,12,34],
+    [['Garden theatre','Gartentheater'],[73,3,150],192,24,78],
+    [['Bell Fountain','Glockenfontäne'],[-60.5,2,134],20,9,48],
+    [['Swan ponds','Schwanenteiche'],[-82,1,236],192,24,130],
+    [['Great Fountain','Große Fontäne'],[-147,20,546],192,17,190],
+    [['Corner temple','Ecktempel'],[13.9,7,765.9],192,14,34],
+    [['Library Pavilion','Bibliothekspavillon'],[136,10,-106],170,14,42],
+    [['Mausoleum','Mausoleum'],[69,8,-480],192,8,48],
+    [['Leibniz Temple','Leibniztempel'],[451.7,7,453.7],200,8,32],
+    [['Whole garden','Ganzer Garten'],[-110,0,380],192,42,900]],
+  story:[
+    ['Duke John Frederick had a summer palace built at Herrenhausen in the 1660s and 1670s. His sister-in-law Sophie, granddaughter of James I of England, made the garden the work of her life. From 1696 to 1714 Martin Charbonnier enlarged it for her to 50 hectares, framed by a canal after the Dutch example.','Herzog Johann Friedrich ließ in den 1660er und 1670er Jahren in Herrenhausen ein Sommerschloss errichten. Seine Schwägerin Sophie, Enkelin Jakobs I. von England, machte den Garten zu ihrem Lebenswerk. Von 1696 bis 1714 vergrößerte Martin Charbonnier ihn für sie auf 50 Hektar, eingefasst von einer Graft nach holländischem Vorbild.'],
+    ['Sophie died in June 1714, weeks before Queen Anne, whom she would have followed on the British throne. Her son became King George I and moved to London. Because the court was gone, nobody modernised the garden, and so its baroque plan has survived.','Sophie starb im Juni 1714, wenige Wochen vor Königin Anne, der sie auf den britischen Thron gefolgt wäre. Ihr Sohn wurde König Georg I. und zog nach London. Weil der Hof fort war, modernisierte niemand den Garten, und so blieb sein barocker Plan erhalten.'],
+    ['Bombs burned the palace down in October 1943. Only the cascade, the grotto and the garden stairs were left of it, while the Gallery beside it survived. The palace was rebuilt from 2010 to 2013 and holds a museum and conference rooms.','Im Oktober 1943 brannte das Schloss nach einem Bombenangriff nieder. Von ihm blieben nur Kaskade, Grotte und Gartentreppe, die Galerie daneben überstand den Krieg. Von 2010 bis 2013 wurde das Schloss neu errichtet, mit Museum und Tagungsräumen.']],
+  sources:[['Herrenhausen Gardens, City of Hanover','https://herrenhaeuser-gaerten.hannover.de/Herrenhausen-erleben/Gro%C3%9Fer-Garten'],['Hannover Marketing: Library Pavilion and Leibniz Temple','https://www.visit-hannover.com/Sehensw%C3%BCrdigkeiten-Stadttouren/Stadttouren/Architekturpfad-Hannover/25.-Bibliothekspavillon'],['Welfenbund: the Mausoleum','https://welfenbund.de/welfenresidenzen/schloss-herrenhausen/das-mausoleum/'],['LGLN 2025, CC BY 4.0, changed: terrain, surface and building models','https://opengeodata.lgln.niedersachsen.de/'],['OpenStreetMap and Overture Maps, ODbL','https://www.openstreetmap.org/copyright']],
+  build
+}

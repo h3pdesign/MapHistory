@@ -114,7 +114,9 @@ Potsdam is one landscape with nine entries: `potsdam` shows all palaces and the 
 - `src/castles/regionView.js` makes the meshes. Triangles are sorted by size, and a far palace leaves out those smaller than a pixel. Phones get at most 90,000 triangles for each palace of the whole, 42,000 for each neighbour, half of the trees and coarser land.
 - `src/castles/potsdamPark.js` holds the garden buildings. `lawns` in `potsdam.js` are circles without trees, where the survey took a building for one. `since` tells from which year each palace stands there. A sight with an id as its last value shows a palace and leads to its page.
 - To add a palace: `region` in its file, its id in `members` of region.js, `inRegion` of regionView.js, `since` of potsdam.js and `castles` of the script. A test compares them.
-- Apple TV shows the eight palaces one by one, without this landscape.
+- Herrenhausen and Wörlitz are regions with one entry each. A line in `REGIONS` says where the ground comes from: `office` or `zone` with `heights` for a survey, `flat` with `mounds` where there is none. Without a survey the trees are set by chance (`planted`), with `views` kept open and `groves` filled after photographs.
+- Formal gardens: `axis` is the frame of the garden and `clear` the rectangles that the castle's own file fills. Hedges, box scrolls and beds come as lists from OpenStreetMap. Garden buildings stand in `herrenhausenGarden.js` and `woerlitzPark.js`. `src/castles/axes.js` gives a frame turned by any angle for houses that stand askew.
+- Apple TV shows the eight palaces of Potsdam one by one, without this landscape. It leaves out castles that are a region themselves: `potsdam`, `herrenhausen` and `woerlitz`.
 
 ## Credits
 
