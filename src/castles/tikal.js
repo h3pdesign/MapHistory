@@ -178,11 +178,11 @@ export function build(k,ground){
   /* ---- The city at its height ---- */
   const inside=(x,z,d)=>clearing(x,z)<d||outside(PLAZA,x,z)<d||outside(EASTPLAZA,x,z)<d||outside([[-141,195],[-141,262],[-86,262],[-84,195]],x,z)<d||outside([[-130,-155],[-130,-130],[-70,-130],[-70,-155]],x,z)<d||[MAUDSLAY,MALER,TOZZER,MENDEZ].some(l=>line(l,x,z)<d+14)||Math.hypot((x-101)/1.9,z-181)<30+d||Math.hypot((x+86)/1.6,z-138)<26+d||Math.abs(x)<1&&0
   const plaster=[['#d9ceb4',[[-86,5],[-49,-46],[-34,-44],[60,-34],[124,-82],[202,-67],[186,28],[165,42],[29,40],[-27,30],[-60,70],[-92,70]],.14],['#e3d9c2',PLAZA,.32],['#ddd2b9',WESTPLAZA,.24],['#ddd2b9',EASTPLAZA,.24],['#dbd0b6',LOST,.1],['#dbd0b6',SEVEN,.1],['#dbd0b6',[[-40,206],[-42,240],[16,250],[24,214]],.12],['#dbd0b6',[[-640,-226],[-600,-222],[-604,-140],[-640,-134]],.12]]
-  const pave=(list,ink,step=12)=>{for(const [c,ring,y] of list)tiles(ring,ink||c,y,step)}
+  const pave=(list,ink,step=12)=>{for(const [c,ring,y] of list)tiles(ring,ink||c,y,step,PLASTER,G,ring===PLAZA?'floor':true)}
   // A floor that follows the ground: squares cut at its rim.
-  function tiles(ring,ink,up,step,kind=PLASTER,H=G){
+  function tiles(ring,ink,up,step,kind=PLASTER,H=G,own=true){
     const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1]),cut=(r,at_,side,e)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[e]-at_)*side,b=(q[e]-at_)*side,t=a/(a-b);return [...a>=0?[p]:[],...a*b<0?[p.map((v,j)=>j===e?at_:v+(q[j]-v)*t)]:[]]})
-    loose(ink,kind,()=>{for(let x=Math.min(...xs);x<Math.max(...xs);x+=step)for(let z=Math.min(...zs);z<Math.max(...zs);z+=step){let r=cut(cut(cut(cut(ring,x,1,0),x+step,-1,0),z,1,1),z+step,-1,1);if(r.length>2)k.lid(r,(a,b)=>H(a,b)+up)}})
+    k.using({ink,kind,loose:own},()=>{for(let x=Math.min(...xs);x<Math.max(...xs);x+=step)for(let z=Math.min(...zs);z<Math.max(...zs);z+=step){let r=cut(cut(cut(cut(ring,x,1,0),x+step,-1,0),z,1,1),z+step,-1,1);if(r.length>2)k.lid(r,(a,b)=>H(a,b)+up)}})
   }
   during(OLD,()=>{
     pave(plaster.slice(0,6))

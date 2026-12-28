@@ -25,7 +25,7 @@ export function maya(k,G){
   const paint=(ink,kind,draw)=>k.using({ink,kind},draw),loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw)
   const spot=f=>(a,b,y)=>{const [x,z]=at(f,a,b);return [x,y,z]}
   /** Broken edges: every corner of a ring moved a little, less where the corners are small. */
-  const rough=(r,w,c=4,s=0)=>w?r.map(([x,z],j)=>{const m=Math.min(w,c?c*.15:w);return [x+chance(x,z,s+j)*m,z+chance(z,x,s+j)*m]}):r
+  const rough=(r,w,c=4,s=0)=>w?r.map(([x,z],j)=>{const m=Math.min(w,c?c*.1:w);return [x+chance(x,z,s+j)*m,z+chance(z,x,s+j)*m]}):r
   /** A flat bar in relief from a to b, w wide, standing out d metres before a wall that looks along f. */
   function strip(f,a,b,w,d){
     const n=[f.ux,0,f.uz],u=b.map((v,i)=>v-a[i]),l=Math.hypot(...u)||1,s=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]].map(v=>v/l*w/2),q=(p,i,j)=>p.map((v,e)=>v+s[e]*i+n[e]*d*j),v=[q(a,1,1),q(a,-1,1),q(b,-1,1),q(b,1,1)]
