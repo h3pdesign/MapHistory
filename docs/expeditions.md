@@ -14,7 +14,7 @@ Use **EN / DE** to switch languages in the viewer or Mac app. The website opens 
 
 The section Expeditions opens with `#leaders`: a map of all journeys, statistics, everyone who led one by period, and a page for each expedition (`#leaders?journey=ID`). “Open the globe first” there makes the globe open instead, on this device (`src/expeditionLeaders/first.js`). `#forster?globe` and `#forster?route=ID` always show the globe.
 
-- `src/expeditionLeaders.js` builds the view, `charts.js` and `map.js` in `src/expeditionLeaders/` draw. A leader is the first name in `people` of a journey.
+- `src/expeditionLeaders.js` builds the view, in `src/expeditionLeaders/` `statistics.js` puts the statistics together, `charts.js`, `timeline.js` and `map.js` draw. A leader is the first name in `people` of a journey.
 - `src/expeditionLeaders/records.js` holds crew, supplies and results. Enter a figure only after reading it in the source that you name with it, and say in `note` who is counted and where sources differ. Journeys without an entry say on their page that figures are missing.
 - `node scripts/expedition-overview.mjs` measures the drawn routes and writes `public/expeditions/overview.json`. Run it after changing a route.
 - Photographs and statues stand without their background, paintings and prints hang in a frame. `scripts/leaders_cut.py` holds the list of the first. A picture that cannot be freed gives way to the line of its journey.

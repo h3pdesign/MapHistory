@@ -11,11 +11,12 @@ import {enlargeable} from './enlarge.js'
 import {travellers} from './travellers.js'
 import {hallPlan} from './museum.js'
 import {button,make,of,plain,t} from './biology/parts.js'
-import {amount,bars,columns,crowd,kinds,legend,panel,returned} from './expeditionLeaders/charts.js'
+import {amount,bars,crowd,kinds,panel} from './expeditionLeaders/charts.js'
 import {overview,route,sketch,world} from './expeditionLeaders/map.js'
 import {cut,drawn} from './expeditionLeaders/pictures.js'
 import {openFirst,overviewFirst} from './expeditionLeaders/first.js'
 import {records} from './expeditionLeaders/records.js'
+import {statistics} from './expeditionLeaders/statistics.js'
 import './expeditionLeaders.css'
 
 // The overview of all expeditions and those who led them, which opens before the globe of Discovering the World. docs/expeditions.md tells how.
@@ -35,7 +36,7 @@ export function createExpeditionLeaders(leave){
   document.body.append(el)
   musicButton(header);languageButton(header)
 
-  let state={journey:'',words:'',kind:'',sort:'time',told:false},data,watcher,drawing=0
+  let state={journey:'',words:'',kind:'',sort:'time',told:false,far:'sea',store:'franklin',order:'worst',every:false,seen:''},data,watcher,drawing=0,from=null
   async function load(){
     if(data)return data
     const [rows,texts,lines]=await Promise.all([expeditions(),explorers(),overview()])
@@ -63,11 +64,13 @@ export function createExpeditionLeaders(leave){
     const free=cut.has(id),img=Object.assign(new Image(),{alt:t(known[3],known[4]),decoding:'async',loading:large?'eager':'lazy',draggable:false,src:`./expeditions/${free?'cut':'portraits'}/${id}.webp`})
     return free?make('span','elCut',img):make('span','elFrame',large?enlargeable(img,known[5]&&`./expeditions/large/${id}.avif`):img)
   }
-  const open=id=>()=>{leaving();enter({...state,journey:id})}
+  // The way back leads to the place in the statistics, or to the card of the leader.
+  const open=id=>()=>{from=wall.querySelector('.elStats')?.getBoundingClientRect().bottom>200?{id,top:wall.scrollTop}:null;leaving();enter({...state,journey:id})}
   function home(){
-    const from=data.byId.get(state.journey)
+    const row=data.byId.get(state.journey),top=from?.id===row.id&&from.top
     leaving();enter({...state,journey:''})
-    wall.querySelector(`[data-journey="${from.leader.row.id}"]`)?.scrollIntoView({block:'center'})
+    if(top)wall.scrollTop=top
+    else wall.querySelector(`[data-journey="${row.leader.row.id}"]`)?.scrollIntoView({block:'center'})
   }
   function enter(next){
     state={...state,...next}
@@ -82,7 +85,11 @@ export function createExpeditionLeaders(leave){
     el.setAttribute('aria-label',heading.textContent)
     back.setAttribute('aria-label',t('Back','Zurück'))
     wall.replaceChildren(...(state.journey?page(data.byId.get(state.journey)):front()))
-    if(!state.journey){plan.draw(eras);filter()}
+    if(!state.journey){
+      plan.draw(eras);filter()
+      // Drawn at once, so that a place further down can be found again.
+      wall.querySelector('.elSwarm').paint()
+    }
   }
   function redrawn(canvas,paint){
     watcher??=new ResizeObserver(list=>list.forEach(({target})=>target.paint?.()))
@@ -136,7 +143,7 @@ export function createExpeditionLeaders(leave){
       choice(t('Order','Reihenfolge'),'sort',[['time',t('By time','Nach Zeit')],['name',t('By name','Nach Namen')],['km',t('Farthest first','Weiteste zuerst')]]),
       make('label','elCheck',told,t('Only with crew and supplies','Nur mit Mannschaft und Ausrüstung')),make('span','elCount'))
     tools.lastChild.setAttribute('role','status')
-    return [hero,statistics(),make('section','elPeople',make('h2','',t('All leaders','Alle Leiter')),make('p','elLead',t('Photographs and statues stand free, paintings and prints hang in a frame. Where nobody was portrayed, the line of the journey stands in.','Fotografien und Statuen stehen frei, Gemälde und Drucke hängen im Rahmen. Wo es kein Bildnis gibt, steht die Linie der Reise.')),tools,plan.el),...eras.map(e=>e.el),about()]
+    return [hero,numbers(),make('section','elPeople',make('h2','',t('All leaders','Alle Leiter')),make('p','elLead',t('Photographs and statues stand free, paintings and prints hang in a frame. Where nobody was portrayed, the line of the journey stands in.','Fotografien und Statuen stehen frei, Gemälde und Drucke hängen im Rahmen. Wo es kein Bildnis gibt, steht die Linie der Reise.')),tools,plan.el),...eras.map(e=>e.el),about()]
   }
   function card(leader){
     const {row,rows}=leader,record=rows.map(r=>records[r.id]).find(r=>r?.out)
@@ -165,24 +172,9 @@ export function createExpeditionLeaders(leave){
     wall.querySelector('.elCount').textContent=n===cards.length?t(`${n} in all`,`${n} insgesamt`):n?t(`${n} found`,`${n} gefunden`):t('Nobody found. Try another word.','Niemand gefunden. Versuchen Sie ein anderes Wort.')
   }
 
-  function statistics(){
-    const {rows,byId,lines}=data,counted=Object.entries(records).filter(([id])=>byId.has(id)).map(([id,r])=>({id,row:byId.get(id),...r})).sort((a,b)=>a.row.year-b.row.year)
-    const periods=byPeriod(rows).map(({names,rows:own},i)=>({name:of(names),short:[t('to 499','bis 499'),'500','1492','1600','1700','1800','1900'][i],counts:Object.groupBy(own,r=>r.kind)})).map(p=>({...p,counts:Object.fromEntries(Object.entries(p.counts).map(([k,v])=>[k,v.length]))}))
-    const longest=Object.keys(kinds).flatMap(kind=>rows.filter(r=>r.kind===kind&&lines.journeys[r.id]).sort((a,b)=>lines.journeys[b.id].km-lines.journeys[a.id].km).slice(0,2))
-    const home=counted.filter(r=>typeof r.out==='number'&&r.out>1&&(r.back!==undefined||r.lost!==undefined)).map(r=>({name:leaderOf(r.row),year:dates(r.row.years),out:r.out,back:r.back??r.out-r.lost,open:open(r.id)}))
-    const beasts=counted.filter(r=>r.animals).sort((a,b)=>b.animals[0]-a.animals[0]).slice(0,8)
-    const pantry=records.franklin.load
-    const finds=[['wallace',0],['humboldt',0],['darwin',1],['challenger',0],['magellan',0],['anson',0],['bounty',0],['breitling',0]].filter(([id])=>byId.has(id))
-    return make('section','elStats',make('h2','',t('In numbers','In Zahlen')),
-      make('div','elPanels',
-        panel(t('Journeys by period','Reisen nach Epochen'),t('Which way each journey was mostly made.','Auf welche Art die Reise überwiegend geschah.'),legend(),columns(periods)),
-        panel(t('The longest routes','Die weitesten Wege'),t('The two longest of each way of travel, in kilometres of the line drawn on the globe.','Die zwei weitesten jeder Art zu reisen, in Kilometern der Linie auf dem Globus.'),legend(),bars(longest.map(r=>({name:leaderOf(r),note:dates(r.years),value:roundKm(lines.journeys[r.id].km),kind:r.kind,open:open(r.id)})))),
-        make('section','elPanel elWide',make('h3','',t('Who came back','Wer zurückkam')),make('p','elAside',t('Only journeys for which a source gives both numbers. The page of each tells who is counted.','Nur Reisen, für die eine Quelle beide Zahlen nennt. Auf der Seite jeder Reise steht, wer gezählt ist.')),
-          make('p','elLegend',make('span','',make('i','elSwatch elBack'),t('came back','kamen zurück')),make('span','',make('i','elSwatch elLost'),t('died or did not return','starben oder kehrten nicht zurück'))),returned(home)),
-        panel(t('What Franklin loaded in 1845','Was Franklin 1845 lud'),t('Food for three years on Erebus and Terror, in kilograms.','Nahrung für drei Jahre auf Erebus und Terror, in Kilogramm.'),bars(pantry.map(([value,en,de])=>({name:t(en,de),value}))),button('elMore',open('franklin'),t('To the expedition','Zur Expedition'),icon(ArrowRight,15))),
-        panel(t('Animals that came along','Tiere, die mitzogen'),t('At the start of the great march.','Beim Aufbruch zum großen Marsch.'),bars(beasts.map(r=>({name:leaderOf(r.row),note:dates(r.row.years)+' · '+t(r.animals[1],r.animals[2]),value:r.animals[0],open:open(r.id)})))),
-        make('section','elPanel elWide',make('h3','',t('What they brought home','Was sie heimbrachten')),make('div','elFinds',finds.map(([id,i])=>{const [n,en,de]=records[id].brought[i];return button('',open(id),make('b','',amount(n)),make('span','',t(en,de)),make('small','',leaderOf(byId.get(id))+', '+dates(byId.get(id).years)))})))))
-  }
+  const numbers=()=>statistics({data,state,open,leaderOf,titleOf:title,portrait,wall:row=>walls[eraOf(row)],km:row=>roundKm(data.lines.journeys[row.id]?.km||0),
+    watch:redrawn,list:()=>wall.querySelector('.elPeople').scrollIntoView()})
+  const eraOf=row=>byPeriod(data.rows).findIndex(p=>p.rows.includes(row))
   function about(){
     const n=Object.keys(records).length
     return make('section','elAbout',make('h2','',t('How the figures were checked','Wie die Zahlen geprüft sind')),
@@ -192,7 +184,7 @@ export function createExpeditionLeaders(leave){
 
   // The page of one expedition.
   function page(row){
-    const {texts,lines}=data,told=texts.journeys[row.id],record=records[row.id]||{},line=lines.journeys[row.id],era=byPeriod(data.rows).findIndex(p=>p.rows.includes(row))
+    const {texts,lines}=data,told=texts.journeys[row.id],record=records[row.id]||{},line=lines.journeys[row.id],era=eraOf(row)
     const facts=[[dates(row.years),t('when','wann')],[of(kinds[row.kind]),t('way of travel','Art der Reise')],line&&[amount(roundKm(line.km))+' km',t('drawn on the globe','auf dem Globus gezeichnet')],[amount(row.count),t('stops','Stationen')],record.out&&[amount(record.out),t('people set out','Menschen brachen auf')],record.ships&&[amount(record.ships),record.ships===1?t('ship or boat','Schiff oder Boot'):t('ships or boats','Schiffe oder Boote')]].filter(Boolean)
     const id=told?.[0],stage=make('div','elStage',portrait(row,true)),others=row.leader.rows
     const top=make('section','elTop',stage,make('div','elIntro',
