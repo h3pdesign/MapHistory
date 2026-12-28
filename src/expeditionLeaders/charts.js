@@ -6,8 +6,6 @@ const place=()=>language==='de'?'de-DE':'en-GB'
 /** 12,345 and words such as ['about 60,000','etwa 60.000'] alike. */
 export const amount=n=>Array.isArray(n)?of(n):typeof n==='number'?n.toLocaleString(place()):n
 export const kinds={sea:['By sea','Zur See'],land:['By land','Zu Lande'],river:['On rivers','Auf Flüssen'],polar:['Through ice','Durch das Eis'],air:['Through the air','Durch die Luft']}
-const swatch=kind=>Object.assign(make('i','elSwatch'),{style:`--mark:var(--${kind})`})
-export const legend=()=>make('p','elLegend',Object.entries(kinds).map(([id,name])=>make('span','',swatch(id),of(name))))
 
 /** A chart with its title. text tells what is counted. */
 export const panel=(title,text,...parts)=>make('section','elPanel',make('h3','',title),text&&make('p','elAside',text),...parts)
@@ -30,20 +28,53 @@ export const returned=rows=>make('ul','elBars elReturned',rows.map(({name,year,o
   return make('li','',button('',open,make('span','elName',name,make('small','',year)),make('b','',t(`${amount(back)} of ${amount(out)}`,`${amount(back)} von ${amount(out)}`)),make('span','elTrack',back>0&&home,out>back&&lost)))
 }))
 
-/** Journeys by period, each column stacked by the way of travel. periods: [{name,counts:{sea:3,…}}]. */
-export function columns(periods){
-  const ids=Object.keys(kinds),sum=p=>ids.reduce((s,id)=>s+(p.counts[id]||0),0),most=Math.max(...periods.map(sum))
-  const tip=make('p','elTip'),chart=make('div','elColumns',periods.map(p=>{
-    const stack=make('span','elStack',ids.filter(id=>p.counts[id]).map(id=>{const part=make('i');part.style.cssText=`height:calc(var(--full)*${p.counts[id]/most});--mark:var(--${id})`;return part}).reverse())
-    const words=`${p.name}: ${ids.filter(id=>p.counts[id]).map(id=>of(kinds[id])+' '+p.counts[id]).join(' · ')}`
-    const el=button('elColumn',()=>{tip.textContent=words},make('b','',String(sum(p))),stack,make('span','',p.short))
-    el.setAttribute('aria-label',words)
-    el.onpointerenter=el.onfocus=()=>{tip.textContent=words}
+/** A row of buttons of which one is chosen. options: [[value,words]]. */
+export function choices(options,now,label,pick){
+  const row=make('div','elChoices',options.map(([value,words])=>{
+    const el=button('',()=>{for(const b of row.children)b.setAttribute('aria-pressed',b===el);pick(value)},words)
+    el.setAttribute('aria-pressed',value===now)
     return el
   }))
-  tip.textContent=t('Point at a column for its numbers.','Zeigen Sie auf eine Säule, um ihre Zahlen zu sehen.')
-  return make('div','',chart,tip)
+  row.setAttribute('role','group');row.setAttribute('aria-label',label)
+  return row
 }
+
+/** Areas as large as their values, set side by side as near to squares as they go (Bruls, Huizing, van Wijk). Returns [x,y,width,height] in per cent of a field of the given shape. */
+export function squares(values,shape){
+  const total=values.reduce((a,b)=>a+b),out=[]
+  let x=0,y=0,w=shape,h=1,left=values.map(v=>v/total*shape)
+  const worst=(row,side)=>{const s=row.reduce((a,b)=>a+b),d=s/side;return Math.max(...row.map(v=>Math.max(d*d/v,v/(d*d))))}
+  while(left.length){
+    const side=Math.min(w,h)
+    let n=1
+    while(n<left.length&&worst(left.slice(0,n+1),side)<=worst(left.slice(0,n),side))n++
+    const row=left.slice(0,n),deep=row.reduce((a,b)=>a+b)/side
+    let along=0
+    for(const v of row){const long=v/deep;out.push(w>=h?[x,y+along,deep,long]:[x+along,y,long,deep]);along+=long}
+    if(w>=h){x+=deep;w-=deep}else{y+=deep;h-=deep}
+    left=left.slice(n)
+  }
+  return out.map(([a,b,c,d])=>[a/shape*100,b*100,c/shape*100,d*100])
+}
+/** Shares of one store as areas. What is too small for its name stands below in words. rows: [{name,value}], the largest first. */
+export function tiles(rows,unit){
+  const sorted=rows.toSorted((a,b)=>b.value-a.value),shape=innerWidth<620?1.15:1.7,places=squares(sorted.map(r=>r.value),shape),small=[]
+  const el=make('div','elTiles',sorted.map(({name,value},i)=>{
+    const [x,y,w,h]=places[i],fits=w>17&&h>(shape<1.5?18:14),tile=make('div',fits?'':'elSmall',fits&&make('span','',name),fits&&make('b','',amount(value)))
+    if(!fits)small.push(name+' '+amount(value))
+    tile.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;--deep:${Math.min(i*7,35)}%`
+    tile.title=`${name}: ${amount(value)} ${unit}`
+    return tile
+  }))
+  el.style.aspectRatio=shape
+  return make('div','',el,small.length>0&&make('p','elAside',t('The small ones: ','Die kleinen: ')+small.join(' · ')))
+}
+
+/** A dot for each. rows: [{name,note,value,what,open}]. */
+export const crowded=rows=>make('ul','elBars elDots',rows.map(({name,note,value,what,open})=>{
+  const dots=make('span','elTrack',Array.from({length:value},()=>make('i')))
+  return make('li','',button('',open,make('span','elName',name,make('small','',note)),make('b','',amount(value)+' '+what),dots))
+}))
 
 /** One small figure for each person, up to 450. The rest of the numbers stay words. */
 export function crowd({out,back,lost}){
