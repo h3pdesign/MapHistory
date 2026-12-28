@@ -103,6 +103,7 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 `src/daylight.js` holds the light of morning, day, evening and night for every castle: sun, sky, haze and mist, clouds and stars. `src/castles/view.js` paints with it, so a castle needs nothing for it.
 
 - `sun`, `air` and `haze` of a castle count by day, and the sun of a sight does too. In the morning and in the evening the sun takes, of the bearings it has in the course of the year, the one that falls most across the view `home`, and it stands above the hills around.
+- Apartment houses of Paris: `HAUSSMANN` paints a front with shops, balconies, hoods and a top floor of zinc. u counts bays and carries 512 for each floor of the house, v counts floors. Example: `around` in `src/castles/sacrecoeur.js`. The city has the same front as pattern 33 in `src/parisHouses.js`.
 - Glass (`GLASS`, `FACADE`) mirrors the sky and shines at dusk and at night. So draw windows with these kinds, not with dark paint. Dark openings (`DARK`) stay dark. Old rubble of uneven stones uses `FIELD`, cobbled ways `COBBLE`; `RUBBLE` has even courses (`coppenbruegge.js`). Cliffs drawn as a mesh use `ROCK`: its beds, clefts and grain follow the place in space, so nothing is stretched on a steep wall (example: `predjama.js`).
 - At night lamps light the walls inside `field` from the ground up.
 - Water (`WATER`, `sea`) mirrors the castle: the largest level surface of it is drawn a second time from below. Phones only mirror the sky.
