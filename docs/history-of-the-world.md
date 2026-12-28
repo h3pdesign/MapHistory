@@ -200,6 +200,18 @@ Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 
 
 `src/kassel3d.js` describes the city. `scripts/city3d.py kassel` makes the ground and the far river, `scripts/cityhouses.py SOURCES kassel` the houses and trees.
 
+### Munich in 3D
+
+Munich opens with the link `#munich-3d` and shows the years 1700 to 1942, first 1910, from the Theresienwiese to the Maximilianeum and from the Au to Schwabing. It ends before the great raids of 1943.
+
+- **Houses:** no openly licensed plan with every house of old Munich was found. The city was largely rebuilt after 1945 on its old plots, so `scripts/munichhouses.py` takes the houses of today from the 3D survey of Bavaria (LoD2, CC BY 4.0) for those of about 1910. Large flat-roofed buildings and quarters built later are left out; along the streets of these blocks houses are invented. About 34,000 of 56,000 house bodies are measured today. Their years are guessed from the growth of the city, as in Berlin.
+- **Great buildings** (`src/munichModels.js`) follow the same survey, about 45 of them drawn one by one: Frauenkirche, St Peter's, Residenz, both town halls, Theatine Church, St Michael's, National Theatre, Königsplatz, Feldherrnhalle, Siegestor, Palace of Justice, Maximilianeum, the gates and others. The first part of the New Town Hall stands from 1874, the whole from 1906.
+- **Gone today**, on estimated outlines: Glaspalast, Army Museum, first Neue Pinakothek, Bürklein's station, synagogue of 1887, Maxburg, Wittelsbach Palace, Türken Barracks, Schwabinger Tor, old St Matthew's Church and the Residenz before 1826.
+- **Ground:** the terrain model of Bavaria. The Isar falls by 14 metres within the view, but water lies level there, so `scripts/city3d.py` tilts the ground by that slope.
+- **Weak points:** streets and river banks of today in every year; the old arms of the Isar and the town streams are missing, as are the moat and the trams; the number of wall towers, the ramparts' height and the Residenz before 1826 are estimates; several churches of the 19th century follow a common pattern.
+
+`src/munich3d.js` describes the city. `scripts/city3d.py munich` makes the ground and the far river, `scripts/munichhouses.py SOURCES` and then `scripts/cityhouses.py SOURCES munich` the houses and trees.
+
 ### Lisbon in 3D
 
 Lisbon opens with the link `#lisbon-3d` and shows the years 1520 to 1910, first 1900, from the castle to the Tower of Belém. On 1 November 1755 an earthquake, waves and fire destroyed the lower city; the view stands on both sides of that day, and in 1757 the ground between the hills is empty.
