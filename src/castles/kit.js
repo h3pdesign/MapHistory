@@ -13,13 +13,58 @@ const light=hex=>{
 const tau=Math.PI*2
 export const area=ring=>ring.reduce((sum,[x,z],i)=>{const [u,v]=ring[(i+1)%ring.length];return sum+x*v-u*z},0)/2
 export const middle=ring=>ring.reduce(([a,b],[x,z])=>[a+x/ring.length,b+z/ring.length],[0,0])
+// The ground of a castle asks for the same outlines, coasts and ditches many thousand times. After a few times a ring gets a frame
+// that most points lie outside of, and a long one also strips by z, so that only the sides near the point are looked at.
+// A ring must not change once it was asked.
+const known=new WeakMap()
+function sorted(ring){
+  const n=ring.length,xs=Float64Array.from(ring,p=>p[0]),zs=Float64Array.from(ring,p=>p[1]),west=Math.min(...xs),east=Math.max(...xs),low=Math.min(...zs),high=Math.max(...zs)
+  const m=n>16?Math.min(512,n):1,k=m/(high-low||1),rows=Array.from({length:m},()=>[]),row=z=>Math.min(m-1,Math.floor((z-low)*k))
+  for(let i=0,j=n-1;i<n;j=i++)if(zs[i]!==zs[j])for(let r=row(Math.min(zs[i],zs[j]));r<=row(Math.max(zs[i],zs[j]));r++)rows[r].push(i)
+  return (x,z)=>{
+    if(!(z>=low&&z<high&&x>=west&&x<=east))return false
+    let odd=false
+    for(const i of rows[row(z)]){const j=i?i-1:n-1,az=zs[i],bz=zs[j];if(az>z!==bz>z&&x<(xs[j]-xs[i])*(z-az)/(bz-az)+xs[i])odd=!odd}
+    return odd
+  }
+}
 export const within=(ring,x,z)=>{
+  const asked=known.get(ring)||0
+  if(typeof asked==='function')return asked(x,z)
+  known.set(ring,asked<8?asked+1:sorted(ring))
   let odd=false
   for(let i=0,j=ring.length-1;i<ring.length;j=i++){
     const [ax,az]=ring[i],[bx,bz]=ring[j]
     if(az>z!==bz>z&&x<(bx-ax)*(z-az)/(bz-az)+ax)odd=!odd
   }
   return odd
+}
+const lines=new WeakMap()
+const toSide=(x,z,a,b,c,d)=>{const e=c-a,f=d-b,t=Math.max(0,Math.min(1,((x-a)*e+(z-b)*f)/(e*e+f*f||1))),u=a+e*t-x,v=b+f*t-z;return u*u+v*v}
+/** The sides in groups of eight. A group that lies further off than the nearest side so far is passed over. */
+function grouped(line,closed){
+  const p=closed&&line.length?[line.at(-1),...line]:line,xs=Float64Array.from(p,q=>q[0]),zs=Float64Array.from(p,q=>q[1]),groups=[]
+  for(let i=0;i<p.length-1;i+=8){const x=xs.subarray(i,i+9),z=zs.subarray(i,i+9);groups.push([i+1,Math.min(p.length,i+9),Math.min(...x),Math.min(...z),Math.max(...x),Math.max(...z)])}
+  return (x,z)=>{
+    let best=1e18
+    for(const [from,to,west,north,east,south] of groups){
+      const w=Math.max(west-x,0,x-east),h=Math.max(north-z,0,z-south)
+      if(w*w+h*h<=best)for(let i=from;i<to;i++)best=Math.min(best,toSide(x,z,xs[i-1],zs[i-1],xs[i],zs[i]))
+    }
+    return Math.sqrt(best)
+  }
+}
+/** Distance of a place from a line of points, or from a ring if closed. As with `within`, the line must not change once it was asked. */
+export function apartFrom(line,x,z,closed=false){
+  const asked=lines.get(line)||{closed,times:0}
+  if(asked.closed===closed){
+    if(asked.far)return asked.far(x,z)
+    if(++asked.times>8)asked.far=grouped(line,closed)
+    lines.set(line,asked)
+  }
+  let best=1e18
+  for(let i=closed?0:1;i<line.length;i++){const [a,b]=line[(i||line.length)-1],[c,d]=line[i];best=Math.min(best,toSide(x,z,a,b,c,d))}
+  return Math.sqrt(best)
 }
 /** Points on a circle. Angles in degrees as on a compass: 0 north, 90 east. */
 export const arc=(x,z,r,from=0,to=360,n=Math.max(8,Math.round(Math.abs(to-from)/360*Math.min(48,16+r*3))))=>Array.from({length:Math.abs(to-from)>=360?n:n+1},(_,i)=>{const a=(from+(to-from)*i/n)*Math.PI/180;return [x+r*Math.sin(a),z-r*Math.cos(a)]})

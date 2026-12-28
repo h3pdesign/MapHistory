@@ -1,9 +1,8 @@
-import {arc,at,CLOTH,DARK,DAUB,frame,LEAVES,PLAIN,PLASTER,rect,SOIL,THATCH,WATTLE,WOOD} from './kit.js'
+import {apartFrom,arc,at,CLOTH,DARK,DAUB,frame,LEAVES,PLAIN,PLASTER,rect,SOIL,THATCH,WATTLE,WOOD} from './kit.js'
 
 // Parts of Viking towns and villages: houses under reed, fences, lanes, jetties, clinker-built ships. Used by haithabuTown.js.
 export const chance=i=>{const s=Math.sin(i*127.1+3.7)*43758.5453;return s-Math.floor(s)}
-const toLine=([ax,az],[bx,bz],x,z)=>{const ex=bx-ax,ez=bz-az,t=Math.max(0,Math.min(1,((x-ax)*ex+(z-az)*ez)/(ex*ex+ez*ez||1)));return Math.hypot(ax+ex*t-x,az+ez*t-z)}
-export const near=(line,x,z)=>{let d=1e9;for(let i=1;i<line.length;i++)d=Math.min(d,toLine(line[i-1],line[i],x,z));return d}
+export const near=(line,x,z)=>apartFrom(line,x,z)
 /** Compass bearing from a to b. */
 export const heading=(a,b)=>Math.atan2(b[0]-a[0],a[1]-b[1])*57.2958
 

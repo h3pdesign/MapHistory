@@ -1,4 +1,4 @@
-import {ASHLAR,DARK,frame,PAVING,PLAIN} from './kit.js'
+import {apartFrom,ASHLAR,DARK,frame,PAVING,PLAIN} from './kit.js'
 import {face,facesOf,mason} from './facade.js'
 
 // What bastioned forts of the 16th to 18th century need: sloping walls with a rounded ledge below a thick breastwork, sentry
@@ -13,11 +13,7 @@ export function moved(path,d,closed=false){
   })
 }
 /** Distance of a place from a path. */
-export function apart(path,x,z,closed=true){
-  let best=1e9
-  for(let i=closed?0:1;i<path.length;i++){const [a,b]=path[(i||path.length)-1],[c,d]=path[i],e=c-a,f=d-b,t=Math.max(0,Math.min(1,((x-a)*e+(z-b)*f)/(e*e+f*f||1)));best=Math.min(best,Math.hypot(a+e*t-x,b+f*t-z))}
-  return best
-}
+export const apart=(path,x,z,closed=true)=>apartFrom(path,x,z,closed)
 
 export function fort(k,ground){
   const u=k.using,m=mason(k,{}),{block,loose}=m
