@@ -167,6 +167,7 @@
 @ https://www.zamek-lemberk.cz/cs/o-zamku | lemberk
 @ https://www.ruegen.de/kultur-und-kulinarik/architektur/jagdschloss-granitz | granitz
 @ https://burgenarchiv.de/burg_weinsberg_in_baden-wuerttemberg | weibertreu
+@ https://www.eghn.org/en/schlosspark-wilhelmsthal-2/ | wilhelmsthal
 @ https://www.kotyrba.net/kaiserpfalz-goslar/ | kaiserpfalz
 = Loire | Loire
 chambord 0 S1519 | Château de Chambord | Schloss Chambord | Francis I had this hunting palace begun in 1519, with a double spiral staircase at the centre of its keep. It was still unfinished when he died in 1547. | Franz I. ließ dieses Jagdschloss 1519 beginnen, mit einer doppelten Wendeltreppe in der Mitte des Donjons. Bei seinem Tod 1547 war es noch unvollendet.
@@ -415,6 +416,7 @@ bergpark 1 S1701 | Bergpark Wilhelmshöhe | Bergpark Wilhelmshöhe | The park of
 herkules 1 S1701 | Hercules and cascades, Kassel | Herkules und Kaskaden, Kassel | Landgrave Karl had Giovanni Francesco Guerniero build this giant’s castle from 1701. The copper statue on its pyramid was set up in 1717. | Landgraf Karl ließ dieses Riesenschloss ab 1701 von Giovanni Francesco Guerniero bauen. Die Kupferstatue auf der Pyramide steht seit 1717.
 wilhelmshoehe 1 S1786 | Wilhelmshöhe Palace | Schloss Wilhelmshöhe | Built from 1786 below the Hercules and the cascades of 1701 to 1717. Napoleon III was held here from September 1870 to March 1871. | Ab 1786 unterhalb des Herkules und der Kaskaden von 1701 bis 1717 gebaut. Napoleon III. war hier von September 1870 bis März 1871 gefangen.
 marburg 1 B1100~ | Marburg Castle | Landgrafenschloss Marburg | Seat of the landgraves of Hesse. Luther and Zwingli argued here about the Lord’s Supper in October 1529. | Sitz der Landgrafen von Hessen. Luther und Zwingli stritten hier im Oktober 1529 über das Abendmahl.
+wilhelmsthal 2 S1747 | Wilhelmsthal Palace | Schloss Wilhelmsthal | Rococo summer palace of Landgrave William VIII of Hesse-Kassel, built from 1747 after plans by François de Cuvilliés. A battle was fought in its park in 1762. | Rokoko-Sommerschloss des Landgrafen Wilhelm VIII. von Hessen-Kassel, ab 1747 nach Plänen von François de Cuvilliés erbaut. 1762 wurde in seinem Park eine Schlacht geschlagen.
 braunfels 2 B1246~ | Braunfels Castle | Schloss Braunfels | Seat of the counts of Solms since the 13th century, rebuilt in the 19th. | Seit dem 13. Jahrhundert Sitz der Grafen zu Solms, im 19. umgebaut.
 muenzenberg 1 B1160~ R1621~ | Münzenberg Castle | Burg Münzenberg | Kuno of Münzenberg, chamberlain of Barbarossa, built this oval castle with two towers around 1160. | Kuno von Münzenberg, Kämmerer Barbarossas, baute diese ovale Burg mit zwei Türmen um 1160.
 friedenstein 1 S1643 | Friedenstein Palace, Gotha | Schloss Friedenstein, Gotha | Ernest the Pious had it built from 1643 to about 1654, during the Thirty Years’ War, and named it Rock of Peace. | Ernst der Fromme ließ es ab 1643 mitten im Dreißigjährigen Krieg bis etwa 1654 bauen und nannte es Friedenstein.
