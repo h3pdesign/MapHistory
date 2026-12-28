@@ -1,6 +1,6 @@
 import {bridge,box,column,cornice,dome,drum,extrude,gable,hip,horse,limb,back,pediment,put,side,skirt,statue,ARCADE,ASHLAR,CASEMENT,FRENCH,GOTHIC,LATTICE,MERLONS,SHINGLES,WINDOWS} from './cityModel.js'
 import {saxon} from './saxonModels.js'
-import {look,move,at,four,pane,lathe,body,pane2,chimneys,lucarnes,portico,scrolled,steep,PALE,CREAM} from './cityParts.js'
+import {look,move,at,four,pane,lathe,body,pane2,chimneys,lucarnes,portico,scrolled,steep,PALE,CREAM} from './palaceParts.js'
 
 // The great buildings of Frankfurt between 1750 and 1943, for src/frankfurt3d.js. The kinds of src/saxonModels.js serve for smaller churches and
 // plain houses. `turn` is the direction in which the front looks, of a church (axis) that of its choir, clockwise from north; `at` is the middle.

@@ -23,7 +23,7 @@ test('every site hangs in one hall, with texts in two languages, a ground plan a
 test('ancient sites in 3D and with a plan have a place in the museum',()=>{
   const shown=halls.flatMap(h=>h.models.map(c=>c.id))
   assert.equal(new Set(shown).size,shown.length)
-  for(const list of ['egypt','vikings','maya','monasteries','churches','forts'])for(const c of castles3d.filter(c=>c.list===list))assert.ok(shown.includes(c.id),c.id)
+  for(const list of ['egypt','vikings','maya','inca','monasteries','churches','forts'])for(const c of castles3d.filter(c=>c.list===list))assert.ok(shown.includes(c.id),c.id)
   // A new plan in one of these regions needs a line in src/siteMuseum/sites.js.
   for(const c of cities.filter(c=>c.region==='sites'))assert.ok(sites.has(c.id),c.id)
 })

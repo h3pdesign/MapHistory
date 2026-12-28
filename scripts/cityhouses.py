@@ -11,7 +11,7 @@ Writes public/plans/<city>-town.json with
          ground, and how far it lies from the eaves
 and public/plans/<city>-town.dem, two lists of little-endian numbers, each after its length in 32 bits:
   houses 10 bytes: x and z in quarter metres from the middle (16 bits), direction (256 for half a turn), length, width and height
-         in eighths of a metre, first and last year counted in twos from 1400 (255: none) or as `pack` in the city's file says. If the highest bit of the count is set,
+         in eighths of a metre, first and last year counted in twos from 1400 or from the first number of `pack` in the city's file (255: none). If the highest bit of the count is set,
          12 bytes: also the rise of the roof in eighths of a metre (255: unknown), and in the last byte from the lowest bit on
          3 bits for how well the house is known (`known` in the city's file), 3 for its kind (src/parisHouses.js), 1 if the street
          lies on its other side, and 1 if it stands at a corner
@@ -29,6 +29,7 @@ A city with `timed` in its file, so far Dresden, Lisbon and those after them, gr
 clears the houses on its ground when it comes, and gives the ground free when it goes. See quarters(). With `standing` the houses
 of today stand on their own outlines (SOURCES/<city>_building.parquet), in the quarters that the text file names. See outlines().
 With lines `C ... part:` a survey also knows their years, heights, roofs and trees, so far for Prague (scripts/prague_survey.py). See registered().
+With a line `houses` in the text file, so far for Weimar, SOURCES/<city>_houses.json lists every house. See listed().
 """
 import json
 import math
@@ -73,7 +74,7 @@ class Town:
         self.plan = plans.City(name)
         self.random = np.random.default_rng(1700)
         self.items, self.shapes, self.streets, self.zones, self.rows, self.surveyed, self.blocks = [], [], [], [], [], [], []
-        self.sheet = self.plots = self.measured = None
+        self.sheet = self.plots = self.measured = self.list = None
         self.parts = {}
 
     def flat(self, shape):
@@ -119,6 +120,8 @@ class Town:
                 continue
             if text == 'measured':
                 self.measured = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_houses.json').read_text())
+            if text == 'houses':
+                self.list = json.loads(pathlib.Path(f'{SOURCES}/{self.name}_houses.json').read_text())
                 continue
             if text == 'vasserot':
                 self.survey()
@@ -557,7 +560,7 @@ class Town:
         # What an old map shows of houses leaves room only for water, walls and the buildings that have a model of their own.
         real = None
         built = [s for s in self.shapes if s[0] in 'hfw' or self.city['models'].get(s[4], ['site'])[0] not in ('site', 'towers') and s[0] not in 'rgoija']
-        mapped = self.sheet or self.plots or self.measured or self.city.get('standing') or self.parts
+        mapped = self.sheet or self.plots or self.measured or self.list or self.city.get('standing') or self.parts
         if mapped:
             for kind, rank, start, end, name, shape in built:
                 if shape.area or kind in 'hfw':
@@ -583,7 +586,7 @@ class Town:
                     continue
                 claim(shape, 2 if offsets.startswith('grove') else max(abs(float(v)) for v in offsets.split('@')[0].split(',')) + 3, start, end)
 
-        houses, self.sure = [], 4
+        houses, self.sure, self.kind = [], 4, 0
 
         def put(x, z, ux, uz, long, broad, tall, start, end=None, spare=.06, rise=None, roof=None):
             j, i = self.spots(x, z, ux, uz, long, broad)
@@ -601,7 +604,7 @@ class Town:
                 until[j, i] = np.minimum(until[j, i], start)
             else:
                 taken[j, i] = True
-            houses.append((x, z, ux, uz, long, broad, tall, start, stop if stop < 9999 else None, rise, self.sure, *(() if roof is None else (roof, 0, 0))))
+            houses.append((x, z, ux, uz, long, broad, tall, start, stop if stop < 9999 else None, rise, self.sure, self.kind if roof is None else roof))
             return True
 
         def front(line, fronts, deep, tall, full, start, end, inward=1):
@@ -656,10 +659,12 @@ class Town:
             real = self.scanned(put)
         elif self.parts:
             real = self.registered(put)
+        elif self.list:
+            real = self.listed(put)
         elif mapped:
             real = self.outlines(put)
         others()
-        self.sure = 3
+        self.sure, self.kind = 3, 0
         # The larger ground first. What is too narrow for two rows becomes one house after the other.
         for _, shape, full, start, end, tall, _ in sorted((b for b in self.blocks if b[0] == 'B'), key=lambda b: -b[1].area):
             for part in shapely.get_parts(shape):
@@ -676,6 +681,22 @@ class Town:
         print(len(houses), 'on surveyed blocks')
         self.taken = taken | (until < 9999) | (since > 0)
         return houses
+
+    def listed(self, put):
+        """Houses that a script of the city has already read and dated, each as {ring in degrees, tall, first, last, sure, kind, rise, along}: tall is the
+        height of the walls, kind the kind of house, 0 to 7, for the file that draws them. Returns the ground of all."""
+        ground = []
+        for house in self.list:
+            shape = shapely.make_valid(self.flat(Polygon(house['ring'])))
+            self.sure, self.kind = house['sure'], house.get('kind', 0)
+            for x, z, ux, uz, long, broad in self.split(shape):
+                # A house in a row lies along its street, whichever side is longer.
+                if 'along' in house and abs(ux * house['along'][0] + uz * house['along'][1]) < .7:
+                    ux, uz, long, broad = -uz, ux, broad, long
+                put(x, z, ux, uz, long, broad, house['tall'], house['first'], house.get('last'), .2, house.get('rise'))
+            ground.append(shape)
+        self.sure = 0
+        return unary_union([s.buffer(1) for s in ground])
 
     def outlines(self, put):
         """Houses of today on their own outlines, for a city that kept its streets. Each belongs to the first quarter (C) that holds it, which
@@ -1043,7 +1064,15 @@ class Town:
         return (lon - self.lon0) * self.k, (self.lat0 - lat) * METRES
 
     def wood(self, region):
-        """The trees that a survey measured around the castles of a region (src/castles/region.js). Two thirds of them are enough here."""
+        """The trees that a survey measured around the castles of a region (src/castles/region.js). Two thirds of them are enough here.
+        With "mapped" the single trees and rows of trees that OpenStreetMap knows today."""
+        if region == 'mapped':
+            for row in self.plan.layers['land'][0]:
+                if row['class'] in ('tree', 'tree_row'):
+                    shape = self.flat(shapely.from_wkb(row['geometry']))
+                    spots = [shape] if shape.geom_type == 'Point' else [shape.interpolate(at) for at in np.arange(0, shape.length, 9)]
+                    yield from ((p.x, p.y, self.random.uniform(8, 13)) for p in spots)
+            return
         script = f"""
             import {{readFileSync}} from 'node:fs'
             const {{members,layOut}}=await import('./src/castles/region.js'),dem=n=>{{const b=readFileSync(`public/castles/${{n}}.dem`);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}},all=members['{region}']
@@ -1076,13 +1105,14 @@ class Town:
             size = (float(tall) * .8, float(tall) * 1.2) if tall else None
             if how.startswith('grove'):
                 gap = float(how[5:] or 7.5)
-                loose = gap * .42 if self.measured else 1.5
+                # Wide gaps would show as a grid.
+                off = gap * .42 if self.measured else 1.5 if gap < 16 else gap * .4
                 for part in shapely.get_parts(shape):
                     west, north, east, south = part.bounds
                     for x in np.arange(west, east, gap):
                         for z in np.arange(north, south, gap):
-                            px, pz = x + random.uniform(-loose, loose), z + random.uniform(-loose, loose)
-                            if part.contains(Point(px, pz)):
+                            px, pz = x + random.uniform(-off, off), z + random.uniform(-off, off)
+                            if abs(px) < self.x1 and abs(pz) < self.z1 and part.contains(Point(px, pz)):
                                 out.append((px, pz, random.uniform(*(size or (9, 14))), start, end))
                 continue
             for part in shapely.get_parts(shapely.line_merge(shape) if shape.geom_type == 'MultiLineString' else shape):
