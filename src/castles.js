@@ -154,6 +154,7 @@ export function createCastles(leave){
     stage?.setCut(cut&&[cut[1],cut[2]]);stage?.select(null);told.hidden=true
     if(move&&stage)stage.look(cut?cut[3]:castle.home)
     drawSwitches();drawCuts()
+    if(castle.rooms)drawNames()
   }
   function drawCuts(){
     cuts.hidden=!cut
@@ -191,7 +192,7 @@ export function createCastles(leave){
   }
   /** Names over the parts of the castle. The nearest win where two would touch. */
   function drawNames(){
-    labels=named&&stage?stage.names().map(({item,at})=>({at,b:button('',()=>{stage.select(item);tellPart(item)},of(item.name))})):[]
+    labels=(named||cut&&castle.rooms)&&stage?stage.names().map(({item,at})=>({at,b:button('',()=>{stage.select(item);tellPart(item)},of(item.name))})):[]
     names.replaceChildren(...labels.map(l=>l.b))
     for(const l of labels){l.w=l.b.offsetWidth;l.h=l.b.offsetHeight}
     placeNames()
