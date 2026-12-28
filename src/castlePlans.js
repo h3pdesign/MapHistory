@@ -165,6 +165,7 @@ const rows=[
   ['heidelberg','castlesGermany','Heidelberg Castle','Schloss Heidelberg',1214,1650,8.7153,49.4106,150,8.7047,49.4037,8.7259,49.4175],
   ['eltz','castlesGermany','Eltz Castle','Burg Eltz',1157,1900,7.3366,50.20506,105,7.3259,50.1981,7.3475,50.2119],
   ['wartburg','castlesGermany','Wartburg','Wartburg',1067,1900,10.3063,50.9662,88,10.2953,50.9593,10.3173,50.9731],
+  ['creuzburg','castlesGermany','Creuzburg Castle','Burg Creuzburg',1170,1900,10.24485,51.05135,143,10.2352,51.0454,10.2544,51.0574],
   ['hohenzollern','castlesGermany','Hohenzollern Castle','Burg Hohenzollern',1061,1910,8.9675,48.3234,110,8.9571,48.3163,8.9779,48.3301],
   ['cochem','castlesGermany','Cochem Castle','Reichsburg Cochem',1130,1928,7.1665,50.142,142,7.1557,50.1351,7.1773,50.1489],
   ['nuernbergburg','castlesGermany','Nuremberg Castle','Nürnberger Burg',1050,1900,11.07554,49.45786,155,11.0713,49.4552,11.0801,49.4609],

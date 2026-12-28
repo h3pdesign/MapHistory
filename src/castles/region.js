@@ -14,12 +14,15 @@ import {castle as berlin} from './berlin.js'
 import {castle as charlottenburg} from './charlottenburg.js'
 import {castle as charlottenburgPark} from './charlottenburgPark.js'
 import {castle as reichstag} from './reichstag.js'
+import {castle as bergpark} from './bergpark.js'
+import {castle as herkules} from './herkules.js'
+import {castle as wilhelmshoehe} from './wilhelmshoehe.js'
 
 // Castles that share one landscape, each seen from the others where the land lets it. A castle belongs to a region by its `region`. The land
 // comes from public/castles/<region>.region.dem, see scripts/castle_region.py; the castles are built from their own files. All of this
 // is plain numbers, so that a worker can do it (regionWorker.js) while the castle can already be looked at. regionView.js draws it.
 // What is drawn in the park of a palace may be a second member with the same id and `garden`.
-export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag]}
+export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag],bergpark:[bergpark,herkules,wilhelmshoehe]}
 /** Smaller regions with finer land that lie within a larger one, by the palace that their .region.dem is measured from. */
 export const insets={berlin:['charlottenburg']}
 /** Half the side of the square around a castle that its own survey covers, and the metres over which it passes into the land of the region. */

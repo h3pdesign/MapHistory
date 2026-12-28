@@ -5,7 +5,7 @@ import {plan,SIDE} from './survey.js'
 
 // Draws the shared land of a region around a castle, see region.js.
 /** The castles of each region by id, as in region.js. The first is the region itself. */
-export const inRegion={potsdam:['potsdam','sanssouci','orangerieschloss','neuespalais','charlottenhof','marmorpalais','cecilienhof','babelsberg','glienicke'],berlin:['berlin','charlottenburg','reichstag']}
+export const inRegion={potsdam:['potsdam','sanssouci','orangerieschloss','neuespalais','charlottenhof','marmorpalais','cecilienhof','babelsberg','glienicke'],berlin:['berlin','charlottenburg','reichstag'],bergpark:['bergpark','herkules','wilhelmshoehe']}
 /** Fetches and builds the region of a castle, in a worker if there can be one. own: its own .dem. */
 export async function loadRegion(castle,own,{small=false}={}){
   const ids=inRegion[castle.region],finer=insets[castle.region]||[],get=file=>fetch(`./castles/${file}`).then(r=>{if(!r.ok)throw Error(file);return r.arrayBuffer()}),[region,...rest]=await Promise.all([get(`${castle.region}.region.dem`),...finer.map(id=>get(id+'.region.dem')),...ids.map(id=>id===castle.id?own:get(id+'.dem'))]),buffers={region,insets:Object.fromEntries(finer.map((id,i)=>[id,rest[i]])),...Object.fromEntries(ids.map((id,i)=>[id,rest[finer.length+i]]))},given=[castle.region,castle.id,buffers,{small}]
