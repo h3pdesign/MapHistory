@@ -106,6 +106,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 | [Ships and vehicles](https://orbiseum.com/#ships?view=museum) | Ships, aircraft, trains, cars, tanks and soldiers, each a model to turn |
 | [Battles](https://orbiseum.com/#battlefields) | A table model of each of the 110 battles, with measured hills, tin soldiers and ships |
 | [Castles and palaces](https://orbiseum.com/#castles) | Nearly 300 models on tables in halls by age, and what each part of a castle was for |
+| [Archaeological sites](https://orbiseum.com/#sites) | Temples, tombs and lost cities from Stonehenge to Angkor, in 3D and as 123 ground plans that grow stage by stage |
 | [Napoleon](https://orbiseum.com/#napoleon) | Paintings, objects in 3D, the 26 marshals, the march on Moscow and the wars of liberation |
 | [Rulers and historians](https://orbiseum.com/#rulers) | Rome’s consuls and emperors, the shoguns, and the [writers from Herodotus to Procopius](https://orbiseum.com/#history?area=ģ&historians=cards) ([sources and limits](docs/historical-maps.md#greek-and-roman-historians)) |
 | [Monks and nuns](https://orbiseum.com/#history?area=ú&orders=cards) | 99 Christian orders with their habits, their monasteries and their day by the hour |

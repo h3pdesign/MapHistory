@@ -8,7 +8,7 @@ export const kinds=[
   {id:'aircraft',name:['Aircraft','Flugzeug'],example:['Dornier Do X','Dornier Do X'],museum:'ships'},
   {id:'city',name:['City or town','Stadt oder Ort'],example:['Bruges around 1500','Brügge um 1500']},
   {id:'castle',name:['Castle or palace','Burg oder Schloss'],example:['Bran Castle','Schloss Bran'],museum:'castles'},
-  {id:'site',name:['Historic site','Historische Stätte'],example:['Göbekli Tepe','Göbekli Tepe']},
+  {id:'site',name:['Historic site','Historische Stätte'],example:['Göbekli Tepe','Göbekli Tepe'],museum:'sites'},
   {id:'object',name:['Object or invention','Gegenstand oder Erfindung'],example:['Antikythera mechanism','Mechanismus von Antikythera'],museum:'inventions'},
   {id:'art',name:['Work of art','Kunstwerk'],example:['Bayeux Tapestry','Teppich von Bayeux'],museum:'art'},
   {id:'person',name:['Person','Person'],example:['Ada Lovelace','Ada Lovelace']},
