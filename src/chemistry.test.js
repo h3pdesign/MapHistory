@@ -5,7 +5,7 @@ import {elements,halls,stateAt} from './chemistry/elements.js'
 import {experiments} from './chemistry/labList.js'
 import {haze,signs as burning} from './chemistry/labs/fire.js'
 import {bands,lines} from './chemistry/lines.js'
-import {beats,boil,freed,holds,massOf,metals,MOLAR,poolHeight,salts,share,splitting,sunk,voltage,volumeOf} from './chemistry/labs/laws.js'
+import {beats,boil,freed,halves,holds,massOf,metals,MOLAR,poolHeight,salts,share,splitting,sunk,voltage,volumeOf} from './chemistry/labs/laws.js'
 import {drops} from './chemistry/labs/drops.js'
 import {pulse} from './chemistry/labs/quicksilver.js'
 import {arms,filled,formula,known,nameOf,signOf} from './chemistry/labs/molecules.js'
@@ -52,6 +52,10 @@ test('every element in the flame has something to show in the spectroscope',()=>
 })
 test('the laws of the laboratory give the measured values',()=>{
   near(freed(1,96485,2),.5,1e-4);near(freed(1,600,2)*MOLAR,74.8,.1)
+  // The anode is the side with the lower potential, whichever glass it stands in
+  const pole=(...of)=>halves(...of).anode
+  assert.equal(pole('Zn','Cu'),0);assert.equal(pole('Cu','Zn'),1);assert.equal(pole('Cu','Cu'),-1)
+  assert.equal(pole('Sn','Pb'),0);assert.equal(pole('Sn','Pb',1e-3),1);assert.equal(pole('Pb','Sn',1e-3),0);assert.equal(pole('Cu','Cu',1e-2),1);near(halves('Cu','Cu',1e-2).volts,.0592,.0002);near(halves('Cu','Ag').volts,.458,.001)
   near(voltage('Zn','Cu'),1.1,.01);near(voltage('Zn','Cu',1,.1),1.074,.002);assert.ok(Object.keys(metals).every(s=>elements.some(e=>e.sign===s)))
   near(boil(0).t,100,.05);near(boil(1).t,78.3,.1);near(boil(.05).vapour,.33,.02)
   // The mixture that cannot be parted: 95.6 % by mass, 78.15 °C

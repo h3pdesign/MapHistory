@@ -36,13 +36,13 @@
 | Iron that floats | Archimedes; densities of `values.json` | Waves and drag |
 | The beating heart of mercury | Rhythm of a flat drop with n tips, √(n(n²-1)σ/ρr³) after Rayleigh and Lamb, σ = .42 N/m under acid | How fast the skin forms and vanishes, width of the swing |
 | Take water apart | Faraday's law, 24.06 l per mole at 20 °C | Gas that dissolves is left out |
-| Electricity from two metals | Standard potentials (CRC Handbook), Nernst's law | No resistance inside, magnesium gives less in water |
+| Electricity from two metals | Standard potentials (CRC Handbook), Nernst's law | No resistance inside, wear of the metals sped up, concentrations stand in for activities, magnesium gives less in water. Liquids: sulphates, but nitrates for lead and silver; salt bridge of potassium nitrate, since chloride would precipitate lead and silver |
 | Distil alcohol | Antoine's equations and van Laar's, the second constant set so that the azeotrope lies at 95.6 % by mass | Ideal plates |
 | Grow crystals | Solubility tables | Number of crystals |
 | A reaction in balance | ΔH 57.2 kJ, ΔS 175.8 J/K | Slowed a million times |
 | Fast and slow reactions | Hard discs that react above an energy | Scale of energy |
 
-The solubility of saltpetre and table salt and the standard potentials are textbook values that were not compared with a second source.
+The solubility of saltpetre and table salt are textbook values that were not compared with a second source. The standard potentials were compared with the [table of LibreTexts](https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Electrochemistry_Tables/P1:_Standard_Reduction_Potentials_by_Element): the same within 0.01 V, magnesium within 0.02 V.
 
 The angles at which mercury (140°) and water on clean glass (20°) meet the glass are common textbook values, and so are the two surface tensions; they were not compared with a second source. `drops.js` holds the particles, `mirror.js` draws the dish and mirrors a room in the liquid (WebGL 2). Where that is missing, as on the Apple TV, plain shapes take its place.
 
