@@ -6,14 +6,18 @@ import {props} from './props.js'
 // The survey has no windows, cornices, dormers or chimneys. They are added here by rule, from the style of the castle's own file.
 export const CLOSE=201,NEAR=2.5
 const HEAD=97*97+65*65
+/** For a whole town: heights of its ground at the end of the file, OUTER x OUTER, every SPREAD metres. */
+export const OUTER=91,SPREAD=16
 /** The buildings of a .dem: [{points: [[x, y, z]], faces: [[kind, rings of points]], base, top, foot: [ring]}]. unit: parts of a metre, see scripts/castle_oldtown.py. */
 export function survey(buffer,unit=100){
   const all=new Int16Array(buffer),out=[]
   let i=HEAD+CLOSE*CLOSE
   if(all.length<=i)return out
   const next=()=>all[i++],times=(n,f)=>Array.from({length:n},f)
-  times(next(),()=>{
-    const [np,nf]=[next(),next()],points=times(np,()=>{const x=next()/unit,z=next()/unit,y=next()/unit;return [x,y,z]})
+  // A negative number marks a whole town, whose points come in steps of 2 cm.
+  const many=next(),fine=many<0?50:unit
+  times(Math.abs(many),()=>{
+    const [np,nf]=[next(),next()],points=times(np,()=>{const x=next()/fine,z=next()/fine,y=next()/fine;return [x,y,z]})
     const faces=times(nf,()=>{const kind=next();return [kind,times(next(),()=>times(next(),()=>points[next()]))]})
     const base=Math.min(...points.map(p=>p[1])),foot=faces.filter(f=>f[0]===2).map(f=>f[1][0].map(p=>[p[0],p[2]]))
     // The foot goes deeper, so that no gap opens on a slope.

@@ -1,4 +1,5 @@
 import {ShapeUtils,Vector2} from 'three'
+import {roofOf} from './survey.js'
 import {area,outline,FACADE,GLASS,PLAIN,PLASTER,SLATE,TILES,within} from './kit.js'
 
 // The houses of a whole old town from an official survey (survey.js): every roof and outline as measured. Windows of the storeys are painted
@@ -13,11 +14,13 @@ const clip=(r,at,side,e=1)=>r.flatMap((p,i)=>{const q=r[(i+1)%r.length],a=(p[e]-
  * data: the buildings of a survey; skip: a test for those left out. styles: [[x, z, {wall: a name of TONES or a colour, timber: true, false or a
  * colour, floors, roof, slate, open: [x, z] the direction of a front that is drawn elsewhere (walls under 1.4 m go with it, unless `whole`),
  * front: draws a wall itself and gives true if it did (fill: the wall as [u, v] rings, beside(u): how high the next house reaches),
+ * top: no part of the roof higher than this; blank: [x, z] the direction of a front that is drawn elsewhere before a plain wall,
  * kind: walls of that stone without windows, cap: the height above which nothing of it is drawn, for the top of a tower by hand, gothic: {w, h, y} the pointed window in each of them}]] for houses known from photographs, by a place inside. timbered(x, z): the share of half-timbering among the others.
  * style(b): the same as in styles, by the building itself. roofs(b): {ink, kind} of a roof as seen from above, for those without an own one.
  * plain(x, z): where houses without a style get only painted windows and their measured roof, for a large town. tiles, walls: colours to choose from instead of these here.
+ * above: how strongly the roofs take the colour of the aerial picture, 1 as in survey.js; lean: metres from the middle beyond which small houses go without eaves, chimneys and windows in gables.
  */
-export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,style=()=>null,roofs=()=>null,plain=()=>false,tiles=ROOFS,walls=PLASTERS}={}){
+export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,style=()=>null,roofs=()=>null,plain=()=>false,tiles=ROOFS,walls=PLASTERS,above=0,lean=1e4}={}){
   const loose=(ink,kind,draw)=>k.using({ink,kind,loose:true},draw),CELL=12,cells=new Map,key=(x,z)=>Math.floor(x/CELL)*4096+Math.floor(z/CELL)
   const all=data.filter(b=>!skip(b)).map((b,n)=>{
     const xs=b.points.map(p=>p[0]),zs=b.points.map(p=>p[2]),tops=b.faces.filter(f=>f[0]===0).map(([,rings])=>({rings,n:newell(rings[0])})).filter(f=>Math.abs(f.n[1])>.02)
@@ -28,12 +31,15 @@ export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,style=(
     return h
   })
   const near=(x,z)=>(cells.get(key(x,z))||[]).filter(h=>x>h.box[0]&&x<h.box[1]&&z>h.box[2]&&z<h.box[3]&&h.b.foot.some(r=>within(r,x,z)))
-  for(const [x,z,own] of styles)for(const h of near(x,z))h.own=own
+  for(const [x,z,own] of styles)for(const h of near(x,z)){
+    h.own=own
+    if(own.top<h.b.top){const low=p=>[p[0],Math.min(p[1],own.top),p[2]],faces=h.b.faces.map(([kind,rings])=>[kind,rings.map(r=>r.map(low))]);h.b={...h.b,faces,top:own.top};h.tops=faces.filter(f=>f[0]===0).map(([,rings])=>({rings,n:newell(rings[0])})).filter(f=>Math.abs(f.n[1])>.02);h.eaves=Math.min(h.eaves,own.top)}
+  }
   /** How high the next house reaches at a place, else nothing. */
   const cover=(self,x,z)=>{let y=-1e4;for(const h of near(x,z))if(h!==self)for(const f of h.tops)if(within(f.rings[0].map(p=>[p[0],p[2]]),x,z)){const p=f.rings[0][0];y=Math.max(y,p[1]-(f.n[0]*(x-p[0])+f.n[2]*(z-p[2]))/f.n[1])}return y}
   for(const h of all)house(h)
   function house(self){
-    const {b,n,tops,size,own,eaves,flat}=self
+    const {b,n,tops,size,own,eaves,flat}=self,poor=size<70&&Math.hypot((self.box[0]+self.box[1])/2,(self.box[2]+self.box[3])/2)>lean||size<30&&lean<1e4
     const pick=(list,i)=>list[Math.floor(chance(n*3+i)*list.length)],[mx,mz]=b.foot[0]?.[0]||[0,0],big=size>420,shed=eaves-b.base<3.4
     const bare=self.own===NONE&&plain(mx,mz),timber=!bare&&(own.timber??(!flat&&!big&&chance(n*7+1)<timbered(mx,mz))),beam=typeof timber==='string'?timber:pick(BEAMS,2),wall=TONES[own.wall]||own.wall||(flat&&big?pick(['#cfccc4','#bdb9b0','#d8d4c9'],1):timber?pick(walls.slice(0,4),1):pick(walls,1))
     const floors=own.floors||Math.max(1,Math.round((eaves-b.base)/2.95)),story=(eaves-b.base)/floors
@@ -48,7 +54,7 @@ export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,style=(
       const seen=[.12,.5,.88].map(t=>{const u=a+long*t,[x,,z]=P(u,0,.45);return [topAt(u),cover(self,x,z),u]}).map(([y,c])=>c<y-.4?c:null)
       if(seen.every(c=>c===null))continue
       const hidden=seen.some(c=>c===null||c>b.base+2.2)
-      if(own.kind!==undefined||hidden||shed||long<1.6){
+      if(own.kind!==undefined||hidden||shed||long<1.6||own.blank&&nx*own.blank[0]+nz*own.blank[1]>.85){
         loose(wall,own.kind??PLASTER,()=>fill(uv,q=>q))
         // A pointed window in the middle of each wall of a church, with bars and a frame of stone.
         if(own.gothic&&!hidden&&long>3.2){const {w=2,h=5.5,y=3}=own.gothic,n=long<13?1:Math.round(long/6.5),W=Math.min(w*(long>9&&n<2?1.5:1),long*.42),low=b.base+y
@@ -65,7 +71,7 @@ export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,style=(
       const span=v=>{let u0=e,u1=a;for(let i=0;i<=24;i++){const u=a+long*i/24;if(topAt(u)>v+.12){u0=Math.min(u0,u);u1=Math.max(u1,u)}}return [u0,u1]}
       // Windows of the gable, storey by storey, where they fit under the slopes.
       const panes=[]
-      if(gable&&!bare)for(let v=top+.75;v+1.2<crest;v+=story){const [u0,u1]=span(v+1.35),room=u1-u0-.7,many=Math.min(bays,Math.floor(room/1.9)+(room>1.1?1:0));for(let i=0;i<many;i++)panes.push([(u0+u1)/2+(i-(many-1)/2)*Math.min(wide,2.1),v])}
+      if(gable&&!bare&&!poor)for(let v=top+.75;v+1.2<crest;v+=story){const [u0,u1]=span(v+1.35),room=u1-u0-.7,many=Math.min(bays,Math.floor(room/1.9)+(room>1.1?1:0));for(let i=0;i<many;i++)panes.push([(u0+u1)/2+(i-(many-1)/2)*Math.min(wide,2.1),v])}
       if(panes.length){loose('#e9e6dc',PLAIN,()=>{for(const [u,v] of panes)plate(u-.5,u+.5,v-.08,v+1.18,.04)});loose('#3a444c',GLASS,()=>{for(const [u,v] of panes)for(const s of [-1,1])plate(u+(s<0?-.4:.04),u+(s<0?-.04:.4),v+.02,v+1.08,.06)})}
       if(!timber)continue
       // Half-timbering above the ground floor: posts beside the windows, sills, rails, struts at the corners.
@@ -81,11 +87,12 @@ export function oldTown(k,data,{styles=[],timbered=()=>.5,skip=()=>false,style=(
       })
     }
     // The roof, a little beyond the walls at its eaves.
-    const seen=!own.roof&&roofs(b),ink=own.roof||seen?.ink||(flat?pick(['#6d6c69','#77756f','#5f6164'],4):pick(tiles,4)),kind=seen?seen.kind:own.slate||flat?own.slate===undefined||own.slate===true?SLATE:own.slate:TILES
+    const given=!own.roof&&roofs(b),seen=given||above&&b.above&&roofOf(b,null,above),ink=own.roof||seen?.ink||(flat?pick(['#6d6c69','#77756f','#5f6164'],4):pick(tiles,4))
+    const kind=given?given.kind:seen&&!own.roof&&own.slate===undefined?seen.kind:own.slate||flat?own.slate===undefined||own.slate===true?SLATE:own.slate:TILES
     loose(ink,kind,()=>{for(const {rings,n:m} of tops){
       const lean=Math.hypot(m[0],m[2]),level=lean<.12,ux=level?1:m[2]/lean,uz=level?0:-m[0]/lean,map=level?p=>[p[0],-p[2]]:p=>[p[0]*ux+p[2]*uz,p[1]/lean],r=rings[0];if(own.cap!==undefined&&Math.min(...r.map(p=>p[1]))>=own.cap)continue;const flat_=rings.map(q=>q.map(p=>new Vector2(...map(p)))),pts=rings.flat()
       for(const t of ShapeUtils.triangulateShape(flat_[0],flat_.slice(1))){let [p,q,s]=t.map(i=>pts[i]);const [c,f,g]=[p,q,s].map(map);if((f[0]-c[0])*(g[1]-c[1])-(g[0]-c[0])*(f[1]-c[1])<0)[q,s]=[s,q];k.tri(p,q,s,[p,q,s].map(map))}
-      if(level||lean>.95||bare)continue
+      if(level||lean>.95||bare||poor)continue
       const base=Math.min(...r.map(p=>p[1])),o=.32,ox=m[0]/lean*o,oz=m[2]/lean*o,drop=o*lean/m[1]
       r.forEach((p,i)=>{const q=r[(i+1)%r.length];if(p[1]>base+.3||q[1]>base+.3||Math.hypot(p[0]-q[0],p[2]-q[2])<1)return;const [x,z]=[(p[0]+q[0])/2+ox*2,(p[2]+q[2])/2+oz*2];if(cover(null,x,z)>base-1.5)return
         const out=p=>[p[0]+ox,p[1]-drop,p[2]+oz],along=(q[0]-p[0])*ux+(q[2]-p[2])*uz>0,[s,t]=along?[p,q]:[q,p];k.quad(out(s),out(t),t,s,[out(s),out(t),t,s].map(map));const g=v=>[v[0],v[1]-.18,v[2]];k.quad(g(out(s)),g(out(t)),out(t),out(s))})
