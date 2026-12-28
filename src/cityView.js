@@ -543,7 +543,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready}
     known.textContent=t('Which houses are known?','Welche Häuser sind belegt?');shares()
     q('.cityPeriods').replaceChildren(...periods.map(([y,name])=>make(t(...name)+' · '+dated(y),()=>choose(y))))
     sights.replaceChildren(info,sureMark('city','reconstructed',['The ground plans come from the plan of the city. Most heights are estimated, and columns, windows and roofs follow what was usual, not a survey. The card of a building says where its height comes from.','Die Grundrisse stammen aus dem Plan der Stadt. Die meisten Höhen sind geschätzt, Säulen, Fenster und Dächer folgen dem Üblichen, nicht einer Vermessung. Woher seine Höhe stammt, sagt die Karte eines Gebäudes.']),...city.known?[known]:[],...city.sights.map(([name,lon,lat,far,turn,first=-Infinity])=>make(t(...name),()=>{
-      if(year<first)choose(city.usual)
+      if(city.dated){if(first>0&&year!==first)choose(first)}else if(year<first)choose(city.usual)
       world?.look(lon,lat,far,turn)
     })))
     wait.textContent=t('Building the city…','Die Stadt entsteht …')

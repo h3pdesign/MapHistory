@@ -222,7 +222,7 @@ Weimar opens with the link `#weimar-3d` and shows the years 1775, when Goethe ca
 
 ### Jena in 3D
 
-Jena opens with the link `#jena-city-3d`, because `#jena-3d` belongs to the battle of 1806. It shows the years 1775 to today, first 1800, in the valley of the Saale from the Landgrafenberg to the Fuchsturm. The theme of Goethe and Schiller, the room of their circle in the Museum of the Enlightenment and the battle of Jena lead there.
+Jena opens with the link `#jena-city-3d`, because `#jena-3d` belongs to the battle of 1806. It shows the years 1775 to today, first 1799, when Goethe, Schiller and the Romantics met here, in the valley of the Saale from the Landgrafenberg to the Fuchsturm. The theme of Goethe and Schiller, the room of their circle in the Museum of the Enlightenment and the battle of Jena lead there.
 
 - **Houses** (`scripts/jenatown.py`): 22,900 houses of today with outline, use and storeys come from the land register of Thuringia (GDI-Th, CC BY 4.0). 2,500 gone ones fill the ground that the plans of 1836 and 1914 (Wikimedia Commons, out of copyright) show as built; how it was divided into houses is derived. The air raids of 1945 and the clearing of 1968 for the round tower empty the middle of the town. `src/thuringianHouses.js` draws them all.
 - **Ground** (`scripts/relief_ground.py`, `scripts/city3d.py jena`): the height files could not be downloaded, so the ground fits the light and shade, the height lines and the printed heights of the state's maps. Half of the printed heights are met within 0.8 metres, 95 of 100 within 2.1.

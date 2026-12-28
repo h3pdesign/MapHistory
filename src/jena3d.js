@@ -12,7 +12,7 @@ const known={
 }
 const pale=[.88,.85,.76],tile=[.6,.33,.25],slate=[.33,.37,.42]
 export const jena3d={
-  id:'jena',name:['Jena','Jena'],span:[1775,2026],usual:1800,shapes:jena,town:true,timed:true,fields:true,labels:'light',pack:[1530,2,8,8],
+  id:'jena',name:['Jena','Jena'],span:[1775,2026],usual:1799,shapes:jena,town:true,timed:true,fields:true,labels:'light',pack:[1530,2,8,8],
   ground:{file:'plans/jena.dem',west:11.545,south:50.905,east:11.630,north:50.955,nx:426,ny:397,far:{cells:48,reach:130}},
   river:139.6,water:'Saale',waterName:['Saale','Saale'],waterAt:[11.5934,50.9270],beyond:'plans/jena-river',heart:[11.5872,50.9286],country:'#9aa565',haze:'#d3dacd',fog:[6000,28000],
   bridges:'^(Camsdorf Bridge|Paradise Bridge)$',gates:/^-$/,groves:/^-$/,houses:()=>({kind:'northern'}),house:thuringianHouse,clear:[],
@@ -29,27 +29,29 @@ export const jena3d={
     [1775,2026,'#c9bfa8',[[11.58406,50.92930],[11.58440,50.92995],[11.58710,50.92994],[11.58850,50.92988],[11.59030,50.92980],[11.59038,50.92900],[11.59032,50.92800],[11.59010,50.92716],[11.58780,50.92709],[11.58680,50.92710],[11.58420,50.92788]]],
     [1896,2026,'#c4baa6',[[11.58020,50.92880],[11.58180,50.92945],[11.58360,50.92915],[11.58355,50.92790],[11.58280,50.92745],[11.58080,50.92760],[11.58040,50.92810]]]
   ],
+  // Every sight opens in the year it shows, one of the periods.
+  dated:true,
   sights:[
     [['Whole town','Ganze Stadt'],11.5870,50.9290,2300,340,,.95],
-    [['Old town from the hills','Altstadt von den Höhen'],11.5868,50.9287,560,20,1800,1.05],
-    [['Market and Town Hall','Markt und Rathaus'],11.58755,50.92805,210,262,1800,1.15],
-    [['Town church of St Michael','Stadtkirche St. Michael'],11.58780,50.92900,230,330,1800,1.12],
-    [['Palace','Schloss'],11.58970,50.92945,250,150,1800,1.08],
-    [['Johannistor and town wall','Johannistor und Stadtmauer'],11.58415,50.92960,150,110,1800,1.18],
-    [['Old university','Alte Universität'],11.58455,50.92800,210,20,1800,1.08],
+    [['Old town from the hills','Altstadt von den Höhen'],11.5868,50.9287,560,20,1799,1.05],
+    [['Market and Town Hall','Markt und Rathaus'],11.58755,50.92805,210,262,1799,1.15],
+    [['Town church of St Michael','Stadtkirche St. Michael'],11.58780,50.92900,230,330,1799,1.12],
+    [['Palace','Schloss'],11.58970,50.92945,250,150,1799,1.08],
+    [['Johannistor and town wall','Johannistor und Stadtmauer'],11.58415,50.92960,150,110,1799,1.18],
+    [['Old university','Alte Universität'],11.58455,50.92800,210,20,1799,1.08],
     [['Schiller’s Garden House','Schillers Gartenhaus'],11.58324,50.92551,110,80,1799,1.18],
     [['House of the Romantics','Romantikerhaus'],11.58966,50.92732,110,10,1799,1.15],
-    [['Napoleon’s Stone, night of 13 October 1806','Napoleonstein, Nacht zum 14. Oktober 1806'],11.57150,50.94508,190,150,1806,1.22],
-    [['Zeiss works','Zeiss-Werk'],11.58180,50.92820,480,30,1938,1.05],
+    [['Napoleon’s camp in 1806','Napoleons Lager 1806'],11.57150,50.94508,190,150,1806,1.22],
+    [['Zeiss works','Zeiss-Werk'],11.58180,50.92820,480,30,1944,1.05],
     [['Volkshaus and Abbe Monument','Volkshaus und Abbe-Denkmal'],11.58020,50.92740,240,205,1914,1.1],
     [['University Main Building','Universitätshauptgebäude'],11.58970,50.92945,260,330,1914,1.08],
-    [['Planetarium','Planetarium'],11.58690,50.93184,170,285,1930,1.12],
+    [['Planetarium','Planetarium'],11.58690,50.93184,170,285,1944,1.12],
     [['After the war','Nach dem Krieg'],11.58680,50.92860,520,20,1950,1.02],
     [['JenTower','JenTower'],11.58500,50.92890,560,200,2026,1.1],
     [['Fuchsturm','Fuchsturm'],11.62140,50.92360,220,250,2026,1.18],
     [['Valley of the Saale','Saaletal'],11.59300,50.92500,3600,0,2026,1.1]
   ],
-  periods:[[1775,['Goethe comes to the Saale','Goethe kommt an die Saale']],[1800,['Goethe, Schiller and the Romantics','Goethe, Schiller und die Romantiker']],[1806,['Battle of Jena','Schlacht bei Jena']],[1848,['Carl Zeiss’s workshop','Werkstatt von Carl Zeiß']],[1914,['Town of Zeiss and Schott','Stadt von Zeiss und Schott']],[1944,['Before the air raids','Vor den Luftangriffen']],[1950,['After the war','Nach dem Krieg']],[1975,['The tower of the GDR','Der Turm der DDR']],[2026,['Today','Heute']]],
+  periods:[[1775,['Goethe comes to the Saale','Goethe kommt an die Saale']],[1799,['Goethe, Schiller and the Romantics','Goethe, Schiller und die Romantiker']],[1806,['Battle of Jena','Schlacht bei Jena']],[1848,['Carl Zeiss’s workshop','Werkstatt von Carl Zeiß']],[1914,['Town of Zeiss and Schott','Stadt von Zeiss und Schott']],[1944,['Before the air raids','Vor den Luftangriffen']],[1950,['After the war','Nach dem Krieg']],[1975,['The tower of the GDR','Der Turm der DDR']],[2026,['Today','Heute']]],
   models:{
     'Market':['none',1],
     'St. Michael':['michael',75,known.michael,{turn:181,at:[11.58799,50.92906]}],

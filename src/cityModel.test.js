@@ -229,6 +229,7 @@ test('Weimar in 3D has its monuments, houses and ground, and grows from the town
 test('Jena in 3D has its monuments, houses and ground, loses its middle in 1945 and 1968, and grows to the city of today',async()=>{
   const {houses,trees,at}=await timedCity(jena3d,[1776,1806,1914,1950,2026],{height:170,house:60}),plan=JSON.parse(await open('plans/jena.json')).items
   for(const key of jena3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  for(const [name,,,,,year] of jena3d.sights)assert.ok(year===undefined||jena3d.periods.some(p=>p[0]===year),name[0])
   assert.ok(at(1776)>500&&at(1914)>2*at(1806)&&at(1944)>at(1914)&&at(2026)>20000&&trees.length>10000,[1776,1806,1914,1944,2026].map(at).join())
   assert.ok(houses.filter(h=>h.last>=1940&&h.last<1950).length>200&&houses.filter(h=>h.last===1968).length>50)
 })
