@@ -126,7 +126,7 @@ export function fromRegister(records,region,dem,terrainCredit) {
   },dem.bounds))
   return {...geographicModel(dem),kind:'register',name:region.name,coastal:true,sites,unlocated:0,outside:0,
     terrainSource:'Copernicus DEM GLO-30 (surface model, 30 m)',
-    sources:[{title:'Fund og Fortidsminder, Slots- og Kulturstyrelsen',rights:'CC0',date:own[0]?.date,url:'https://kulturarv.slks.dk/data'},
+    sources:[{title:'Fund og Fortidsminder, Slots- og Kulturstyrelsen',date:own[0]?.date,url:'https://kulturarv.slks.dk/data'},
       ...(terrainCredit?[{title:'Copernicus DEM GLO-30',rights:terrainCredit}]:[])]}
 }
 
