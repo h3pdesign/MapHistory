@@ -176,7 +176,7 @@ export function createCastles(leave){
     times.setAttribute('aria-label',t('Building stages','Bauphasen'))
     const held=times.contains(document.activeElement)&&document.activeElement.matches('.castleRise'),rise=button('castleRise',rebuild,icon(rising?Pause:Hammer),make('span','',rising?t('Pause','Anhalten'):t('Rebuild','Aufbauen')))
     rise.title=rising?t('Pause','Anhalten'):t('Show how the castle was built, stage by stage','Zeigen, wie die Burg entstand, Phase für Phase')
-    times.replaceChildren(rise,...castle.stages.map(([y,name])=>{const b=button('',()=>{halt();leaving();setYear(y)},make('b','',String(y)),make('span','',of(name)));b.setAttribute('aria-pressed',String(y===year));return b}))
+    times.replaceChildren(rise,...castle.stages.map(([y,name])=>{const b=button('',()=>{halt();leaving();setYear(y)},make('b','',spanText([y,y])),make('span','',of(name)));b.setAttribute('aria-pressed',String(y===year));return b}))
     if(held)rise.focus({preventScroll:true})
     const on=times.querySelector('[aria-pressed=true]')
     if(on&&times.scrollWidth>times.clientWidth)times.scrollLeft=on.offsetLeft-(times.clientWidth-on.offsetWidth)/2
@@ -215,7 +215,7 @@ export function createCastles(leave){
   const outward=([text,href])=>Object.assign(make('a','',text,icon(ArrowUpRight)),{href,target:'_blank',rel:'noopener'})
   function phase(){
     const [y,name,text]=stageNow()
-    return make('div','castleNow',make('small','',String(y)),make('strong','',of(name)),make('p','',of(text)))
+    return make('div','castleNow',make('small','',spanText([y,y])),make('strong','',of(name)),make('p','',of(text)))
   }
   // A church may have a line among the castles, then the map of castles shows it.
   const toMap=()=>openLink(`#history?area=${!onMap.from&&planned[entry.list]?.map||'ã'}&castle=${entry.id}`)
