@@ -1,4 +1,5 @@
 import SwiftUI
+import simd
 
 /// State of History of the World and Discovering the World, which share one map.
 @MainActor @Observable
@@ -56,7 +57,7 @@ final class AtlasModel {
     /// An event that opens at the start, by its number.
     @ObservationIgnored private var first:Int?
     /// Years to open with, and a longitude and latitude or another region to look at.
-    struct Look:Hashable {let from,to:Int;var at:[Double]?;var region:String?;var person:String?;var work:String?;var order:String?;var zoom:Double?}
+    struct Look:Hashable {let from,to:Int;var at:[Double]?;var region:String?;var person:String?;var work:String?;var order:String?;var zoom:Double?;/** A war or voyage of src/voyages.js that plays. */var voyage:String?}
     @ObservationIgnored private var look:Look?
     init(area:String,chart:String,query:String,event:Int?=nil,look:Look?=nil) {
         discovery=false
@@ -107,6 +108,7 @@ final class AtlasModel {
         if discovery {if journeys=="cook" {showCook()} else {show(journeys==nil ? expeditions.randomElement().map { [$0] } ?? []:found)}} else {home(jump:true)}
         if let event {visit(event)}
         if let journey=expeditions.first(where:{ $0.id==trip }) {play([journey])}
+        if let hunt=AtlasData.hunts.first(where:{ $0.id==look?.voyage }) {play(hunt)}
         Task.detached(priority:.utility) {_=ArtData.shared;_=InventorData.shared}
         if let event,let zoom=look?.zoom {camera.jump(lon:event.position.x,lat:event.position.y,zoom:zoom)}
         else if let at=look?.at {camera.jump(lon:at[0],lat:at[1],zoom:at.count>2 ? at[2]:40)}
@@ -276,6 +278,8 @@ final class AtlasModel {
             lookAtMoment()
             playing=next.moments.count>1
             if let m=awaited {seekMoment(m);awaited=nil}
+            else if let now=opening {seekMoment(next.moments.lastIndex { $0.at<=now } ?? 0)}
+            opening=nil
             #if DEBUG
             if UserDefaults.standard.object(forKey:"moment") != nil {seekMoment(UserDefaults.standard.integer(forKey:"moment"))}
             #endif
@@ -445,7 +449,13 @@ final class AtlasModel {
     /// The clock of a hunt at sea. Its ships are drawn by the map.
     struct Sail {
         /// Seconds on the way from one moment to the next, and to read it.
-        static let way=4.2,read=4.3
+        static let read=4.3
+        var way:Double {voyage.squadrons==true ? 6.5:4.2}
+        /// As readingTime() of src/readingTime.js: three seconds to find it on the map, then about 17 letters a second.
+        func reading(_ german:Bool)->Double {
+            let i=german ? 1:0
+            return max(Self.read,3+0.06*Double(moment.name[i].count+moment.text[i].count))
+        }
         let voyage:Voyage
         /// The last moment reached, the seconds since then and the time in minutes.
         var at=0,passed=0.0,time:Double
@@ -455,10 +465,10 @@ final class AtlasModel {
         var part:Double {(time-voyage.moments[0].at)/max(1,voyage.moments.last!.at-voyage.moments[0].at)}
         mutating func go(_ i:Int) {at=min(voyage.moments.count-1,max(0,i));passed=0;time=moment.at}
         /// Moves on and returns true when a new moment is reached.
-        mutating func advance(_ dt:Double)->Bool {
+        mutating func advance(_ dt:Double,read:Double)->Bool {
             guard !last else {return false}
             passed+=dt
-            let next=voyage.moments[at+1].at,part=min(1,max(0,(passed-Self.read)/Self.way))
+            let next=voyage.moments[at+1].at,part=min(1,max(0,(passed-read)/way))
             if part==1 {go(at+1);return true}
             // The map needs a moment for each picture, so the clock moves in small steps.
             time=(moment.at+(next-moment.at)*(part*90).rounded()/90)
@@ -472,7 +482,7 @@ final class AtlasModel {
         endSail()
         if area != hunt.area {area=hunt.area}
         chart = .named(AtlasData.area(hunt.area)?.map ?? hunt.file)
-        hunting=hunt.id;awaited=nil;harbour=nil
+        hunting=hunt.id;awaited=nil;harbour=nil;opening=hunt.now;crossed=nil
         DrawnMap.shared.play(hunt)
     }
     /// The hunt that plays, and the moment at which a guided story waits for it.
@@ -480,6 +490,11 @@ final class AtlasModel {
     @ObservationIgnored private var awaited:Int?
     /// The moment up to which the ships sail in a guided story.
     @ObservationIgnored private var harbour:Int?
+    /// The minute at which a war opens, and the moment after which the map showed both places.
+    @ObservationIgnored private var opening:Double?
+    @ObservationIgnored private var crossed:Int?
+    /// The war or voyage that plays, if the player offers it with others.
+    var hunt:AtlasData.Hunt? {sail==nil ? nil:AtlasData.hunts.first { $0.id==hunting && $0.name != nil }}
     /// What a step of a guided story shows. From an earlier moment of the same hunt its ships sail there.
     func tell(_ v:Story.View) {
         guard !events.isEmpty else {return}
@@ -502,12 +517,25 @@ final class AtlasModel {
         }else if let at=v.at {camera.fly(lon:at[0],lat:at[1],zoom:40)}
     }
     func seekMoment(_ i:Int) {
-        playing=false;harbour=nil
+        playing=false;harbour=nil;crossed=nil
         sail?.go(i)
         lookAtMoment()
     }
     private func lookAtMoment() {
         if let v=sail?.moment.view,v.count==3 {camera.fly(lon:v[0],lat:v[1],zoom:v[2])}
+    }
+    /// A view with this moment and the next one, for fleets on several oceans, as between() in src/dayPlayer.js.
+    private func cross(_ s:Sail) {
+        guard s.voyage.squadrons==true,!s.last,crossed != s.at,let a=s.moment.view,let b=s.voyage.moments[s.at+1].view,a.count==3,b.count==3 else {return}
+        crossed=s.at
+        func place(_ v:[Double])->SIMD3<Double> {
+            let lon=v[0]*Double.pi/180,lat=v[1]*Double.pi/180
+            return SIMD3(cos(lat)*cos(lon),cos(lat)*sin(lon),sin(lat))
+        }
+        let p=place(a),q=place(b),m=p+q,long=simd_length(m)
+        guard long>0.01 else {return}
+        let wide=acos(min(1,max(-1,simd_dot(p,q))))*180/Double.pi
+        camera.fly(lon:atan2(m.y,m.x)*180/Double.pi,lat:asin(m.z/long)*180/Double.pi,zoom:min(a[2],b[2],max(1.3,240/(wide*1.5+12))))
     }
     func endSail() {
         guard sail != nil else {return}
@@ -615,7 +643,9 @@ final class AtlasModel {
                     else if elapsed>3.5/speed {play(t.queue,at:t.index+1)}
                 }
             }else if sail != nil {
-                if sail?.advance(dt*speed)==true {
+                let read=harbour==nil ? sail!.reading(UserDefaults.standard.object(forKey:"languageDE") as? Bool ?? Lang.preferred):Sail.read
+                if harbour==nil,let sail,sail.passed>=read {cross(sail)}
+                if sail?.advance(dt*speed,read:read)==true {
                     lookAtMoment()
                     if let harbour,sail!.at>=harbour {playing=false;self.harbour=nil}
                 }
