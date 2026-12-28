@@ -68,6 +68,8 @@ Notre-Dame shows how one drawing serves the gallery and a city in 3D. `notredame
 
 `voelkerschlachtdenkmal.js` is the example for a monument with halls inside. `body` there opens the floors and lids of stacked solids where a hall passes through them, so that a cut shows a hollow. Its statues are carved by `carve.js`: rounded limbs and slabs melt into one closed skin, which `statue` sets down as often as needed. The figures are in `leipzigfigures.js`. A memorial on a battlefield gets a line in `memorials` in `src/battleMuseum/halls.js`, and the page of the battle then links to it.
 
+`pharos.js` is the example for a building that is gone and is known from descriptions, coins and finds: the tower with eight stages, `pharosCity.js` with the shores and the city of antiquity, `pharosFort.js` with the ruin and the fort of 1477, `pharosFigures.js` with carved statues (heads on a finer grid than bodies). `fires:[[x,y,z,metres across,first year,last year]]` lays a glow around a beacon at night, and `GLASS` in the ink `#ff9422` burns as a flame. `roam:[west,north,east,south]` lets the view wander further than 900 metres. Years before Christ carry a minus sign in `data/castles.txt`.
+
 ## Good to know
 
 - An opening must lie wholly inside its wall, both in height and between the corners. Otherwise it is left out, though its frame is drawn. On a round wall use `drum` and `side`.
