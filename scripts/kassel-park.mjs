@@ -1,18 +1,19 @@
-// Gives the castles of a landscape in 3D to the city in 3D in which they lie: node scripts/city-park.mjs kassel
+// Gives the castles of a landscape in 3D to the city in 3D in which they lie: node scripts/kassel-park.mjs kassel vienna
 //
 // Draws them as src/castles does, keeps the largest triangles and writes public/plans/<city>-park.dem for src/kasselPark.js:
 // the length of a JSON text (4 bytes) and the text, filled up with spaces to a multiple of 4; then for each of its parts the corners, whole
 // numbers of 5 centimetres from the spot of the castle, the triangles as numbers of their corners, and for each triangle the number of its colour.
 import {readFileSync,writeFileSync} from 'node:fs'
 import {members} from '../src/castles/region.js'
+import {castle as schoenbrunn} from '../src/castles/schoenbrunn.js'
 import {raise} from '../src/castles/raise.js'
 
-// City: landscape, castles with how many triangles stay, and land around a castle that the city draws too coarsely: [castle, x0, z0, x1, z1, step, inside]
-const CITIES={kassel:{region:'bergpark',most:{herkules:30000,wilhelmshoehe:24000,bergpark:24000}}}
+// City: landscape or a list of castles, and how many triangles of each stay
+const CITIES={kassel:{region:'bergpark',most:{herkules:30000,wilhelmshoehe:24000,bergpark:24000}},vienna:{castles:[schoenbrunn],most:{schoenbrunn:30000}}}
 const root=new URL('../',import.meta.url),dem=name=>{const b=readFileSync(new URL(`public/castles/${name}.dem`,root));return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}
 for(const city of process.argv.slice(2)){
-  const {region,most}=CITIES[city],items=[],parts=[],bodies=[],colours=[]
-  for(const castle of members[region]){
+  const {region,castles=members[region],most}=CITIES[city],items=[],parts=[],bodies=[],colours=[]
+  for(const castle of castles){
     const {sheets}=raise(castle,dem(castle.id),{forest:true}),all=[]
     for(const s of sheets){
       if(s.part!=='solid'&&s.part!=='water')continue
@@ -21,6 +22,8 @@ for(const city of process.argv.slice(2)){
       for(let i=0;i<s.n;i+=3){
         const p=[0,1,2].map(j=>[0,1,2].map(c=>Math.round(s.at[(i+j)*3+c]*20))),[a,b,c]=p,u=b.map((v,k)=>v-a[k]),w=c.map((v,k)=>v-a[k])
         const size=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0])/800;if(!size)continue
+        // Gravel lies on the land of the city, which paints it.
+        if(city==='vienna'&&u[1]===0&&w[1]===0&&p[0][1]<60&&['25,24,21'].includes([0,1,2].map(c=>s.colour[i*4+c]>>3).join()))continue
         // Thin parts such as railings and columns count more than their size.
         all.push({size,p,item:owner[i/3],span:s.span,ink:[0,1,2].map(c=>s.colour[i*4+c]>>3)})
       }
@@ -37,7 +40,7 @@ for(const city of process.argv.slice(2)){
       const used=corners.length*2+index.length*2+ink.length;if(used%2)bodies.push(Buffer.alloc(1))
     }
   }
-  const spots=Object.fromEntries(members[region].map(c=>[c.id,[...c.spot,c.zero]]))
+  const spots=Object.fromEntries(castles.map(c=>[c.id,[...c.spot,c.zero]]))
   let text=JSON.stringify({spots,items,colours:colours.map(c=>c.split(',').map(Number)),parts});while(Buffer.byteLength(text)%4)text+=' '
   const head=Buffer.alloc(4);head.writeUInt32LE(Buffer.byteLength(text));const out=Buffer.concat([head,Buffer.from(text),...bodies])
   writeFileSync(new URL(`public/plans/${city}-park.dem`,root),out);console.log(parts.length,'parts,',colours.length,'colours,',out.length,'bytes')

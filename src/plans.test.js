@@ -86,7 +86,7 @@ test('a link opens every city that has a 3D view',()=>{
   for(const {id,relief} of cities)assert.equal(Boolean(cityOf(cityLink(id))),Boolean(relief),id)
   assert.equal(sectionOf('#rome-3d'),'history')
   // The battle of 1813 had the link #dresden-3d first.
-  assert.equal(sectionOf('#dresden-3d'),'battles');assert.equal(sectionOf('#dresden-city-3d'),'history');assert.equal(sectionOf('#lisbon-3d'),'history');assert.equal(sectionOf('#berlin-3d'),'history');assert.equal(sectionOf('#kassel-3d'),'history')
+  assert.equal(sectionOf('#dresden-3d'),'battles');assert.equal(sectionOf('#dresden-city-3d'),'history');assert.equal(sectionOf('#lisbon-3d'),'history');assert.equal(sectionOf('#berlin-3d'),'history');assert.equal(sectionOf('#kassel-3d'),'history');assert.equal(sectionOf('#vienna-3d'),'history')
 })
 test('every smaller site of Egypt shows what stood there',async()=>{
   const sites=await read('egypt'),{places}=JSON.parse(await readFile(new URL('../public/egypt/map.json',import.meta.url)))

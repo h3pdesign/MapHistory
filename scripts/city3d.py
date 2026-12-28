@@ -1,7 +1,7 @@
-"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel
+"""Build the ground of the 3D views of ancient cities: python3 scripts/city3d.py rome athens paris dresden lisbon berlin kassel vienna
 
 Writes public/plans/<city>.dem: heights in decimetres as little-endian 16-bit numbers, row by row from the north-west,
-on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js and src/kassel3d.js. Needs numpy, scipy, rasterio and Shapely.
+on the grid of `ground` in src/rome3d.js, src/athens3d.js, src/paris3d.js, src/dresden3d.js, src/lisbon3d.js, src/berlin3d.js, src/kassel3d.js and src/vienna3d.js. Needs numpy, scipy, rasterio and Shapely.
 
 Copernicus GLO-30 (read from https://copernicus-dem-30m.s3.amazonaws.com) measures the surface of today with its houses.
 The lowest heights nearby, spread out again, give the ground between the houses. It still lies too high where modern Rome is
@@ -29,6 +29,8 @@ the plan (public/plans/berlin.json) and, further out, of berlin-wide_water.parqu
 Kassel climbs from the Fulda to the Hercules, 400 metres higher and 8 kilometres away. Its ground is the terrain model of the survey of
 Hesse without houses and trees (DGM1, https://gds.hessen.de, free to use), read by scripts/castle_survey.py; the country around it
 Copernicus GLO-30, brought to the height of the other at the edge. The river: kassel-wide_water.parquet, the box 9.02,51.10,9.89,51.52.
+Vienna lies between the Danube and the hills of the Wienerwald. Its ground is the laser scan that scripts/viennamap.py keeps in SOURCES
+(BEV, CC BY 4.0), so run that first; the country is Copernicus GLO-30. The rivers: vienna-wide_water.parquet, the box 16.12,48.08,16.60,48.33.
 """
 import json
 import math
@@ -509,5 +511,55 @@ def kassel():
         print(name, round(float(heights[round((K_NORTH - v) / (K_NORTH - K_SOUTH) * (K_NY - 1)), round((u - K_WEST) / (K_EAST - K_WEST) * (K_NX - 1))]), 1))
 
 
+# Vienna. The box and the grids are those of `ground` in src/vienna3d.js. The canal has its level in the middle of the city.
+V_WEST, V_SOUTH, V_EAST, V_NORTH = 16.300, 48.1745, 16.4075, 48.2285
+V_NX, V_NY = 398, 300
+V_CELLS, V_REACH, V_RIVER = 72, 110, 156.5
+
+
+def vienna():
+    import pyarrow.parquet as pq
+    metre = 111195
+    wide = metre * math.cos(math.radians((V_SOUTH + V_NORTH) / 2))
+    scan = np.load(Path(os.environ['SOURCES']) / 'vienna_dtm.npy')
+    # Means of 8 metres. Cuttings of railways and of the river Wien, vaulted or dug deep about 1899, are filled in: the usual height nearby counts.
+    rows, columns = scan.shape[0] // 8, scan.shape[1] // 8
+    rough = scan[:rows * 8, :columns * 8].reshape(rows, 8, columns, 8).mean((1, 3))
+    calm = ndimage.gaussian_filter(ndimage.median_filter(rough, 15), 2)
+    lon, lat = np.meshgrid(np.linspace(V_WEST, V_EAST, V_NX), np.linspace(V_NORTH, V_SOUTH, V_NY))
+    heights = ndimage.map_coordinates(calm, [(V_NORTH - lat) * metre / 8 - .5, (lon - V_WEST) * wide / 8 - .5], order=1, mode='nearest')
+
+    n = V_CELLS + 2 * V_REACH + 1
+    dx, dy = (V_EAST - V_WEST) / V_CELLS, (V_NORTH - V_SOUTH) / V_CELLS
+    west, east, south, north = V_WEST - V_REACH * dx, V_EAST + V_REACH * dx, V_SOUTH - V_REACH * dy, V_NORTH + V_REACH * dy
+    items = pq.read_table(Path(os.environ['SOURCES']) / 'vienna-wide_water.parquet').to_pylist()
+    shapes = [shapely.make_valid(shapely.from_wkb(r['geometry'])) for r in items if r['subtype'] in ('river', 'lake', 'canal')]
+    water = shapely.union_all([s for s in shapes if 'Polygon' in s.geom_type]).intersection(shapely.box(west, south, east, north))
+    flat = shapely.transform(water, lambda p: p * [wide, metre])
+    flat = shapely.MultiPolygon([p for p in shapely.get_parts(flat.buffer(-9).buffer(9).intersection(flat).simplify(4)) if p.geom_type == 'Polygon' and p.area > 40000])
+    far = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    heights = np.where(far < 8, V_RIVER, np.maximum(heights, V_RIVER + 2 + np.minimum(far, 60) * .05))
+
+    with rasterio.open('/vsicurl/' + TILE.format(48, 16)) as data:
+        window = from_bounds(west - .01, south - .01, east + .01, north + .01, data.transform).round_offsets().round_lengths()
+        surface, place = data.read(1, window=window).astype(float), data.window_transform(window)
+    disc = np.hypot(*np.mgrid[-5:6, -5:6]) <= 5.5
+    low = ndimage.gaussian_filter(ndimage.percentile_filter(surface, 15, footprint=disc), 3)
+    lon, lat = np.meshgrid(np.linspace(west, east, n), np.linspace(north, south, n))
+    country = ndimage.map_coordinates(low, [(lat - place.f) / place.e - .5, (lon - place.c) / place.a - .5], order=1, mode='nearest')
+    away = shapely.distance(flat, shapely.points(lon * wide, lat * metre))
+    country = np.where(away < dx * wide * 1.2, V_RIVER, np.maximum(country, V_RIVER + 1.6))
+    (root / 'public/plans/vienna.dem').write_bytes(b''.join(np.round(h * 10).astype('<i2').tobytes() for h in (heights, country)))
+    x0, y0 = (V_WEST + V_EAST) / 2 * wide, (V_SOUTH + V_NORTH) / 2 * metre
+    # The far water reaches a little into the fine ground, so no gap shows between the two.
+    hole = shapely.box(V_WEST * wide, V_SOUTH * metre, V_EAST * wide, V_NORTH * metre).buffer(-20, join_style='mitre')
+    rings = [[np.round(np.array(r.coords)[:-1] * [1, -1] - [x0, -y0]).astype(int).tolist() for r in (p.exterior, *p.interiors)]
+             for p in shapely.get_parts(flat.difference(hole)) if p.geom_type == 'Polygon' and p.area > 20000]
+    (root / 'public/plans/vienna-river.json').write_text(json.dumps(rings, separators=(',', ':')))
+    print('Vienna', heights.min(), heights.max(), 'country', country.min(), country.max(), len(rings), 'waters')
+    for name, u, v in [('St Stephen’s', 16.3732, 48.2085), ('Hofburg', 16.3659, 48.2063), ('Schönbrunn', 16.3123, 48.1850), ('Gloriette', 16.3087, 48.1783), ('Belvedere', 16.3808, 48.1915), ('Prater', 16.3959, 48.2167)]:
+        print(name, round(float(heights[round((V_NORTH - v) / (V_NORTH - V_SOUTH) * (V_NY - 1)), round((u - V_WEST) / (V_EAST - V_WEST) * (V_NX - 1))]), 1))
+
+
 for city in sys.argv[1:]:
-    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel}[city]()
+    {'rome': rome, 'athens': athens, 'paris': paris, 'dresden': dresden, 'lisbon': lisbon, 'berlin': berlin, 'kassel': kassel, 'vienna': vienna}[city]()

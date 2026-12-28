@@ -1,15 +1,18 @@
 import {box,gable,put,back,side,ASHLAR,SHINGLES} from './cityModel.js'
 import {PLASTER,MASONRY,broken,lucarne,chimney} from './parisHouses.js'
 
-// The dwelling houses of Dresden between 1750 and 1944, for src/cityView.js. Place, outline and often height are known, see
-// scripts/oldmap.py; the form follows what was usual for the year and the size of a house:
+// The dwelling houses of Dresden between 1750 and 1944, also for Berlin and, in other colours, for Vienna, for src/cityView.js.
+// Place, outline and often height are known, see scripts/oldmap.py; the form follows what was usual for the year and the size of a house:
 //   old       plastered, with a high roof of tiles and rows of dormers, or a broken roof
 //   tenement  from about 1870 on: four storeys of sandstone or plaster above arches, a steep front of slate below a flat roof
 //   villa     from about 1850 on: alone in its garden, its roof sloping to all sides, with a gabled bay
 //   low       a small house of the villages and suburbs
 const hex=v=>[1,3,5].map(i=>parseInt(v.slice(i,i+2),16)/255),list=text=>text.split(' ').map(hex)
-const old=list('#dcc48e #cda66c #e6d9b8 #bfb08c #d9b48c #bcbd9c #e0cba6 #b8a283 #dcae86 #cfc7ae'),sand=list('#c9b48a #bfa87d #d2c09c #b39c76 #c4ae8c'),render=list('#dccba2 #d0b583 #c4b799 #dfc59a #b5a586'),brick=list('#a96a4e #b27a58 #9d6147')
-const tiles=list('#8f4f3a #7f4836 #9b5a43 #88523f #74443a #a0634a'),slate=list('#666867 #70716e #5c5e5f #787873')
+const saxony={old:list('#dcc48e #cda66c #e6d9b8 #bfb08c #d9b48c #bcbd9c #e0cba6 #b8a283 #dcae86 #cfc7ae'),sand:list('#c9b48a #bfa87d #d2c09c #b39c76 #c4ae8c'),render:list('#dccba2 #d0b583 #c4b799 #dfc59a #b5a586'),brick:list('#a96a4e #b27a58 #9d6147'),
+  tiles:list('#8f4f3a #7f4836 #9b5a43 #88523f #74443a #a0634a'),slate:list('#666867 #70716e #5c5e5f #787873'),steep:(late,shape,small)=>late||shape>.62&&!small}
+// Vienna: cream, yellow and grey plaster below roofs of tiles, which hardly ever bend. Its tenements hide them behind their eaves.
+const danube={old:list('#e3d2a0 #dcc07e #e9dfc4 #d2c6a6 #e2c594 #cfc9b0 #ead7ac #d9c9a0 #e0b98a #d6cdb6'),sand:list('#d9cba8 #cdbd97 #dfd3b5 #c6b795 #d4c6a4'),render:list('#e2d4ac #d8c391 #d3c8a9 #e6cfa0 #c9bd9f #dcd3bd'),brick:list('#b9785a #c08a63 #ad7050'),
+  tiles:list('#8c5f4c #7f5747 #966853 #83604f #755346 #98705a #8a6654'),slate:list('#7d5c4e #705249 #6f6a66 #8e6653'),steep:(late,shape)=>shape>(late?.9:.93)}
 const trim=hex('#cfbd98'),dark=hex('#4a3a2e'),woods=list('#5a4030 #46503f #4b5560 #6b3f30')
 const pick=(l,v)=>l[Math.floor(v*97)%l.length],nowhere={quad(){},tri(){},round(){}}
 
@@ -27,12 +30,12 @@ function hipped(m,f,l,w,y,low,high,ink,over){
 }
 
 /** Draws a house, with the arguments of house() in src/cityModel.js. */
-export function saxonHouse(m,house,ground,style,near=2,edges,mark){
+export function saxonHouse(m,house,ground,style,near=2,edges,mark,{old,sand,render,brick,tiles,slate,steep:bent}=saxony){
   if(edges)m=nowhere
   const {x,z,ux,uz,h,tint,shape,sure=1,rise:known}=house,whole={x,z,ux,uz,l:house.l,w:house.w},kind=saxonKind(house),alone=sure<2,f=alone&&whole.w>whole.l?side(whole):whole,{l,w}=f
   const at=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([a,b])=>{const [px,,pz]=put(f,a*l,b*w,0);return ground(px,pz)}),y=(Math.max(...at)+Math.min(...at))/2,low=Math.min(...at)-1,top=y+h,luck=tint*13%1
   const late=kind==='tenement',villa=kind==='villa',small=kind==='low',stone=late&&shape<.62||kind==='old'&&shape>.9
-  const wall=mark||pick(stone?sand:late&&shape>.84?brick:late||villa?render:old,tint),flat_=late||shape>.62&&!small
+  const wall=mark||pick(stone?sand:late&&shape>.84?brick:late||villa?render:old,tint),flat_=bent(late,shape,small)
   const roof=mark||pick(late?slate:villa&&luck>.5||kind==='old'&&luck>.82?slate:tiles,luck*7%1),storey=h/Math.max(1,Math.round(h/(late?3.5:small?2.8:3.2))),bay=late?2.7:2.6
   // How high the roof rises: measured where the house still stands, else as usual.
   const rise=Math.max(late?2.6:2,Math.min(known??(small?w*.42:late?Math.min(5,w*.36):Math.min(8,w*.5)),w*.75)),steep=flat_?Math.min(rise*.66,3.4):0,over=.35,shops=!small&&!villa&&(late?luck<.55:luck<.8)
@@ -84,3 +87,4 @@ export function saxonHouse(m,house,ground,style,near=2,edges,mark){
   }
   for(const s of small||luck<.35?[tint<.5?-1:1]:[-1,1])chimney(m,f,s*(alone?l*.22:l/2-.4),(tint*7%1-.5)*w*.25,Math.min(1.9,w*.16),top+rise*.35,top+rise+(small?.7:1.1),Math.min(near,small?1:2))
 }
+export const viennaHouse=(m,house,ground,style,near,edges,mark)=>saxonHouse(m,house,ground,style,near,edges,mark,danube)

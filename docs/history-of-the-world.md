@@ -187,6 +187,19 @@ Berlin opens with the link `#berlin-3d` and shows the years 1690 to 1940, first 
 
 `scripts/city3d.py berlin` makes the ground and the far river, `scripts/cityhouses.py SOURCES berlin` the houses.
 
+### Vienna in 3D
+
+Vienna opens with the link `#vienna-3d` and shows the years 1700 to 1938, first 1913, from Schönbrunn to the Prater. It grows from the walled seat of the emperors, with the open glacis around it, to the city of the Ringstrasse.
+
+- **Houses:** `scripts/viennamap.py` takes the outlines of today from Overture Maps (ODbL) and measures walls, roofs and trees in the laser scan of the Federal Office of Metrology and Surveying ([BEV](https://data.bev.gv.at/), 1 m, CC BY 4.0). Modern blocks are cut to the height of the old building code, later quarters left out.
+- **Years:** when a single house was built is not known. Its year is drawn by lot from the decades in which its quarter grew, and a lower house stands on the plot before. A list of building years would be the best next step.
+- **Great buildings** (`src/viennaModels.js`, `src/stephansdom.js`): St Stephen's with its tiled roof, the Hofburg wing by wing, opera, both museums, parliament, town hall, Burgtheater, university, Votive Church, St Charles's, St Peter's, both Belvederes, exchange, Secession, giant wheel, the Rotunda of 1873, some twenty more churches, palaces and the stations. Bodies and heights come from the laser scan, details from photographs. Schönbrunn with garden and Gloriette is the drawing of the castle museum, taken over by `scripts/kassel-park.mjs vienna`.
+- **Places:** `data/plans/vienna-town.txt` holds what the city plan lacks: wings, vanished buildings, bastions, gates, glacis, the River Wien, bridges, parks and rows of trees. `moved` in `src/vienna3d.js` names the plan's own buildings that it replaces.
+- **Estimated:** outlines and heights of vanished stations, theatres and the Leopoldstadt Temple; height of the bastions; gates; width of the River Wien before 1899.
+- **Weak points:** no ditch, ravelins or outer works before the walls; streets of today in all years; the fairground of the Prater, trams and the city railway are missing; the wood of the Prater is invented.
+
+`scripts/city3d.py vienna` makes the ground and the far river, `scripts/cityhouses.py SOURCES vienna` the houses.
+
 ### Kassel in 3D
 
 Kassel opens with the link `#kassel-3d` and shows the years 1770 to 1943, first 1930, from the Fulda over the avenue Wilhelmshöher Allee to Wilhelmshöhe Palace, the Bergpark and the Hercules. It ends before the night of 22 October 1943, in which most of the inner city burnt.

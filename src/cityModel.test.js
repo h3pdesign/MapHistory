@@ -12,6 +12,7 @@ import {inCity} from './castles/inCity.js'
 import {dresden3d} from './dresden3d.js'
 import {lisbon3d} from './lisbon3d.js'
 import {berlin3d} from './berlin3d.js'
+import {vienna3d} from './vienna3d.js'
 import {lisbonHouse,lisbonKind} from './lisbonHouses.js'
 import {kassel3d} from './kassel3d.js'
 import {kasselHouse,timbered} from './kasselHouses.js'
@@ -191,6 +192,14 @@ test('Kassel in 3D has its monuments, houses and ground, and the park with the H
   const h={x:10,z:-20,ux:.8,uz:.6,l:9,w:11,h:11,tint:.37,shape:.7,sure:2},size=(near,more)=>{const mesh=new Mesh();kasselHouse(mesh,{...h,...more},()=>20,'northern',near);return mesh.size}
   assert.deepEqual([[1300,11],[1300,18],[1880,11]].map(([first,h])=>timbered({first,h,sure:2})),[true,false,false])
   for(const first of [1300,1880]){const [far,phone,all]=[0,1,2].map(n=>size(n,{first}));assert.ok(far<=30&&far<phone&&phone<=all&&all<700,[far,phone,all].join())}
+})
+test('Vienna in 3D has its monuments, houses and ground, and grows beyond its walls',async()=>{
+  const file=await open('plans/vienna-park.dem'),{spots,parts}=unpackPark(file.buffer.slice(file.byteOffset,file.byteOffset+file.length))
+  assert.deepEqual(Object.keys(spots),['schoenbrunn']);assert.ok(parts.some(p=>p.item?.name[0]==='Gloriette'))
+  const {houses,trees,at}=await timedCity(vienna3d,[1720,1780,1840,1913],{height:137}),plan=JSON.parse(await open('plans/vienna.json')).items
+  for(const key of vienna3d.moved)assert.ok(plan.some(i=>`${i[5]}|${i[2]}`===key),key)
+  assert.ok(at(1720)>2000&&at(1840)>at(1720)&&at(1913)>50000&&trees.length>20000,[1720,1840,1913].map(at).join())
+  assert.ok(houses.filter(h=>h.sure===0).length>40000)
 })
 test('Lisbon in 3D has its monuments, houses and ground, and loses its lower city in 1755',async()=>{
   const {houses,trees,at}=await timedCity(lisbon3d,[1550,1750,1800,1905])
