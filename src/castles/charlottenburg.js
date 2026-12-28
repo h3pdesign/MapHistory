@@ -228,7 +228,7 @@ function more(k,ground,p,data){
 }
 
 export const castle=surveyed({
-  id:'charlottenburg',name:['Charlottenburg Palace','Schloss Charlottenburg'],place:['Germany','Deutschland'],spot:[13.2957,52.5216],zero:33,survey:350,reach:350,park:45,office:'be',region:'charlottenburg',woods:[250,.05],firs:.05,more,
+  id:'charlottenburg',name:['Charlottenburg Palace','Schloss Charlottenburg'],place:['Germany','Deutschland'],spot:[13.2957,52.5216],zero:33,survey:350,reach:350,park:45,office:'be',region:'berlin',woods:[250,.05],firs:.05,more,
   // Circles [x, z, radius] in the park without trees, where charlottenburgPark.js draws lawns and clearings.
   lawns:[[-22.7,-662.6,14],[-262,-263,11],[-264,-280,10],[-265,-295,9.5],[-154.9,-1.5,13.5],[-170.5,-167,11.5],[-163.5,-78,10],[-163.5,-90,10],
     ...Array.from({length:16},(_,i)=>[-258.5+i*.66,-250+i*6,3.4])],

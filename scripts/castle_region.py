@@ -48,8 +48,12 @@ REGIONS = {'potsdam': dict(zone=25833, frame=(13.004, 52.3895, 13.104, 52.4245),
            # One palace with its park: finer land, trees after the crowns of summer.
            'charlottenburg': dict(zone=25833, office='be', step=5, frame=(13.2845, 52.5165, 13.3085, 52.5325), parks=['Schlosspark Charlottenburg'], castles=['charlottenburg'],
                                   # Belvedere, Mausoleum, and the New Pavilion, which the palace draws.
-                                  drawn=[(-23, -662, 16), (-265, -290, 22), (222, 28, 18)], open=None, avenues={})}
-WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110}
+                                  drawn=[(-23, -662, 16), (-265, -290, 22), (222, 28, 18)], open=None, avenues={}),
+           # The city between two of its sights. The finer land of a region in `insets` lies in it, with its own houses, ways and trees.
+           # free: circles (lon, lat, radius) that a castle fills with the city around it. least: the lowest tree. room: how far it keeps the next one away, as a part of its height.
+           'berlin': dict(zone=25833, office='be', step=12, frame=(13.279, 52.5035, 13.394, 52.5345), parks=['Großer Tiergarten'], castles=['berlin', 'charlottenburg'], insets=['charlottenburg'], free=[(13.3762, 52.5186, 620)],
+                          drawn=[(0, 0, 34)], open=None, avenues={'Straße des 17. Juni': 160, 'Großer Stern': 160}, least=6, room=.6)}
+WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110, 'trunk': 110, 'motorway': 125, 'unclassified': 60}
 
 
 def spot(name):
@@ -120,6 +124,10 @@ def main(name):
     squares = unary_union([box(p.x - 246, p.y - 246, p.x + 246, p.y + 246) for p in near])
     round_ = unary_union([p.buffer(205 if c == 'neuespalais' else 170) for p, c in zip(near, palaces)] + [Point(x, -z).buffer(r) for x, z, r in region['drawn']])
 
+    # What the finer land of another region draws, and the circles that a castle fills with the city around it.
+    taken = unary_union([box(*local.transform(*REGIONS[c]['frame'][:2]), *local.transform(*REGIONS[c]['frame'][2:])) for c in region.get('insets', [])])
+    filled = unary_union([taken] + [Point(*local.transform(a, b)).buffer(r) for a, b, r in region.get('free', [])])
+
     water = unary_union([make_valid(shape).buffer(0) for row, shape in read('water') if 'Polygon' in shape.geom_type and row['class'] != 'swimming_pool'])
     houses, tall = [], []
     for row, shape in read('building'):
@@ -143,11 +151,11 @@ def main(name):
     tops = np.argwhere((leafy > 3.6) & np.where(park, close, wide))
     trees = [(x0 + j, y1 - i, min(34, leafy[i, j] * 1.12)) for i, j in tops]
     if office == 'be':
-        trees = [(x0 + j, y1 - i, tall) for i, j, tall in survey.planted(leafy, 1)]
+        trees = [(x0 + j, y1 - i, tall) for i, j, tall in survey.planted(leafy, 1, region.get('least', 2.6), region.get('room', .43))]
     # Nothing grows on the wide avenues.
     alleys = unary_union([shape.buffer(13) for row, shape in read('segment') if (row['names'] or {}).get('primary') == region['open']])
     trees = [t for t in trees if not alleys.contains(Point(t[0], t[1]))]
-    inside = shapely.contains_xy(squares, [t[0] for t in trees], [t[1] for t in trees])
+    inside = shapely.contains_xy(squares | filled, [t[0] for t in trees], [t[1] for t in trees])
     trees = [t for t, there in zip(trees, inside) if not there]
 
     out = []
@@ -156,7 +164,7 @@ def main(name):
     for row, shape in read('segment'):
         if row['subtype'] != 'road' or row['class'] not in WIDE or 'Line' not in shape.geom_type:
             continue
-        part = shape.intersection(frame).simplify(.6)
+        part = shape.intersection(frame).difference(taken).simplify(.6)
         # In the town only the streets, not every pavement and drive.
         if row['class'] in ('footway', 'service', 'path', 'steps', 'cycleway', 'track') and not part.intersects(around):
             continue
@@ -164,19 +172,19 @@ def main(name):
         ways += [(broad, half(p.coords)) for p in getattr(part, 'geoms', [part]) if p.geom_type == 'LineString' and p.length > 4]
     out += [*many(ways), *(v for width, points in ways for v in (width, len(points) // 2, *points))]
     shapes = [[], [], []]
-    for p in rings(water, 25):
+    for p in rings(water - taken, 25):
         p = p.simplify(.8)
         shapes[0].append(half(list(p.exterior.coords)[:-1]))
         shapes[1] += [half(list(r.coords)[:-1]) for r in p.interiors if Polygon(r).area > 25]
     woods = unary_union([make_valid(shape) for row, shape in read('land') if row['subtype'] == 'forest' and 'Polygon' in shape.geom_type])
-    for p in rings(woods, 600):
+    for p in rings(woods - taken, 600):
         shapes[2].append(half(list(p.simplify(3).exterior.coords)[:-1]))
     for group in shapes:
         out += [*many(group), *(v for points in group for v in (len(points) // 2, *points))]
     out += [*many(trees), *(v for x, y, h in sorted(trees, key=lambda t: (t[0] // 60, t[1])) for v in (round(x * 2), round(-y * 2), round(h * 10)))]
     town = []
     for p, h in zip(houses, tall):
-        if p.area < 45 or p.centroid.within(round_):
+        if p.area < 45 or p.centroid.within(round_ | filled):
             continue
         frame_ = p.minimum_rotated_rectangle
         if frame_.geom_type != 'Polygon':

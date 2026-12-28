@@ -195,15 +195,15 @@ def crowns(x, y, east, north):
     return files
 
 
-def planted(tall, metres, least=2.6):
-    """Trees that fill the crowns of a wood seen from above, the highest first, each with room for its own crown: rows, columns and heights."""
+def planted(tall, metres, least=2.6, room=.43):
+    """Trees that fill the crowns of a wood seen from above, the highest first, each with room for its own crown, a part of its height: rows, columns and heights."""
     rows, cols = np.nonzero(tall > least)
     order = np.argsort(-(tall[rows, cols] + np.random.default_rng(5).random(len(rows)) * 3))
     free, out = np.ones(tall.shape, bool), []
     for i, j in zip(rows[order].tolist(), cols[order].tolist()):
         if free[i, j]:
             out.append((i, j, float(tall[i, j])))
-            reach = max(2.2, .43 * tall[i, j]) / metres
+            reach = max(2.2, room * tall[i, j]) / metres
             k = math.ceil(reach)
             a, b = max(0, i - k), max(0, j - k)
             y, x = np.ogrid[a:min(tall.shape[0], i + k + 1), b:min(tall.shape[1], j + k + 1)]
