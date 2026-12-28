@@ -65,6 +65,8 @@ export const exhibits={
   '1895 Röntgen discovers X-rays':used('xray'),
   "1895 Marconi's wireless telegraphy":used('marconi'),
   "1926 Baird's television":used('baird'),
+  "1834 Jacobi's electric motor":used('jacobi'),
+  "1888 Tesla's induction motor":used('tesla'),
   // Computers
   '1592 Cheng Dawei teaches the abacus':used('abacus'),
   "1642 Pascal's calculating machine":used('pascaline'),
