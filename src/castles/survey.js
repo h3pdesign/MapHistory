@@ -59,9 +59,10 @@ const newell=r=>{let x=0,y=0,z=0;r.forEach((a,i)=>{const b=r[(i+1)%r.length];x+=
  * frame}, chimneys and dormers true, eaves: how far the cornices stand out, a number or (x, y, z) => number, 0 for none, battle: breastwork on flat roofs. parts: [[x, z, style of the building there, with name and
  * text, windows: null for none]]; skip: true leaves it out, span: years. loose: neighbours only, left out of the small picture
  * on the map. without: a ring, buildings that begin in it are left out. openings: (k, ground, data) => real windows and doors in
- * the measured walls, in the form that solid() of kit.js takes and rows() of facade.js gives.
+ * the measured walls, in the form that solid() of kit.js takes and rows() of facade.js gives. inks: colours for the walls of
+ * a town, one for each house that has none of its own in parts. vivid: how much stronger the red of measured roofs is, 1 as usual.
  */
-export function measured(k,ground,data,{parts=[],without,openings,...style}){
+export function measured(k,ground,data,{parts=[],without,openings,inks,...style}){
   const cut=openings?.(k,ground,data)||[]
   const inside=(b,x,z)=>b.foot.some(r=>within(r,x,z)),covered=(b,x,y,z)=>data.some(o=>o!==b&&!o.skip&&y<o.top-.5&&y>o.base-1&&inside(o,x,z))
   const styled=new Map()
@@ -72,6 +73,7 @@ export function measured(k,ground,data,{parts=[],without,openings,...style}){
     const s={...style,...styled.get(b),windows:(styled.get(b)||{windows:style.windows}).windows===null?null:{...style.windows,...styled.get(b)?.windows}}
     if(b.skip)continue
     if(s.town&&!styled.has(b))s.wall=[s.town[Math.abs(Math.round(b.points[0][0]*7+b.points[0][2]*3))%s.town.length],s.wall[1]]
+    if(inks&&!styled.get(b)?.wall)s.wall=[inks[Math.round(Math.abs(b.points[0][0]*7+b.points[0][2]*13))%inks.length],style.wall[1]]
     // A long and narrow outline is a wall around a court, not a house.
     const edge=b.foot.reduce((n,r)=>n+r.reduce((m,p,i)=>m+Math.hypot(p[0]-r.at(i-1)[0],p[1]-r.at(i-1)[1]),0),0),size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0)
     if(size/edge<1.25&&edge>30)s.windows=s.battle=null
@@ -80,13 +82,13 @@ export function measured(k,ground,data,{parts=[],without,openings,...style}){
   }
 }
 /** The roof: that of the style, else tiles or slate with the colour seen from above, darker and clearer than in the hazy picture. */
-function roofOf(b,own){
+function roofOf(b,own,vivid=1){
   if(own)return {ink:own[0],kind:own[1]??TILES}
-  const [r,g,v]=b.above||[150,95,75],warm=r-v>18&&r>g*1.08,mean=(r+g+v)/3,ink=[r,g,v].map(c=>Math.round(Math.max(30,Math.min(200,warm?mean*.42+42+(c-mean)*.72:mean*.42+42+(c-mean)*.4))))
+  const [r,g,v]=b.above||[150,95,75],warm=r-v>18&&r>g*1.08,mean=(r+g+v)/3,ink=[r,g,v].map(c=>Math.round(Math.max(30,Math.min(200,warm?mean*.42+42+(c-mean)*.72*vivid:mean*.42+42+(c-mean)*.4))))
   return {ink:'#'+ink.map(c=>c.toString(16).padStart(2,'0')).join(''),kind:warm?TILES:SLATE}
 }
 function body(k,ground,b,s,covered,cut){
-  const {roll}=k,wall={ink:s.wall[0],kind:s.wall[1]??ASHLAR},roofs=roofOf(b,s.roof),key=p=>p[0].toFixed(2)+','+p[2].toFixed(2)
+  const {roll}=k,wall={ink:s.wall[0],kind:s.wall[1]??ASHLAR},roofs=roofOf(b,s.roof,s.vivid),key=p=>p[0].toFixed(2)+','+p[2].toFixed(2)
   const size=b.foot.reduce((n,r)=>n+Math.abs(area(r)),0),round=new Map(),faces=b.faces.map(([kind,rings])=>({kind,rings,n:newell(rings[0])}))
   const walls=faces.filter(f=>f.kind===1||f.kind===3),tops=faces.filter(f=>f.kind===0)
   // Round towers are measured as many narrow faces; their edges share a normal, so that they look round.
@@ -211,6 +213,8 @@ const OFFICES={
   be:['Geoportal Berlin, dl-de/zero-2-0','https://gdi.berlin.de/'],
   sn:['GeoSN, dl-de/by-2-0, changed','https://www.landesvermessung.sachsen.de/'],
   he:['Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), free of charge and licence, changed','https://gds.hessen.de/'],
+  // Along the border to Hesse: Hesse's survey, beyond it scripts/castle_shade.py.
+  thhe:['Relief and aerial picture © GDI-Th, CC BY 4.0, changed; terrain Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG); Copernicus DEM GLO-30, provided under Copernicus by the European Union and ESA','https://www.geoportal-th.de/'],
   mv:['GeoBasis-DE/M-V 2026, CC BY 4.0, changed','https://www.laiv-mv.de/'],
   ni:['LGLN 2026, CC BY 4.0, changed','https://www.lgln.niedersachsen.de/startseite/vertrieb_support/downloads/produktinformationen/produktinformationen-und-informationsubersichten-163811.html'],
   // Read by scripts/liebenstein_land.py.
@@ -222,6 +226,7 @@ const OFFICES={
   bz:['Autonomous Province of Bolzano/Bozen, South Tyrol, laser survey, CC0','https://geonetwork1.civis.bz.it/geonetwork/srv/api/records/p_bz:Elevation:DigitalElevationModel-0.5m'],
   ch:['Federal Office of Topography swisstopo','https://www.swisstopo.admin.ch/en/free-geodata-ogd'],
   cz:['ČÚZK, State Administration of Land Surveying and Cadastre, CC BY 4.0, changed','https://geoportal.cuzk.gov.cz/'],
+  no:['Kartverket, hoydedata.no, open laser survey, changed','https://hoydedata.no/LaserInnsyn2/'],
   // Read by scripts/castle_lidar.py: ground and town from a laser scan, the castle itself drawn by hand.
   sco:['Scottish Public Sector LiDAR, Crown copyright Scottish Government, SEPA and others, Open Government Licence v3.0','https://remotesensingdata.gov.scot/'],
   wal:['Welsh Government LiDAR 2020-2023, Crown copyright, Open Government Licence v3.0','https://datamap.gov.wales/maps/lidar-viewer/'],

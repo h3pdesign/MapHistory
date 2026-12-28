@@ -40,6 +40,7 @@
 .cityCard .cityDates{color:var(--accent);font-weight:600}
 .cityMuseum{font:inherit;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer}
 .cityCard .icon{position:absolute;right:8px;top:8px}
+.cityMuseum{font:inherit;padding:0;border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer}
 .cityAbout{position:absolute;left:96px;top:56px;width:min(400px,calc(100% - 168px));max-height:calc(100% - 68px);overflow:auto;z-index:1;font-size:13px}
 .cityAbout p{margin:8px 0 0}
 #atlas .citySights button[aria-pressed=true],#atlas .citySights button[aria-pressed=true]:hover{background:var(--fill);color:#fff}
