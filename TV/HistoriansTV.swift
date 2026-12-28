@@ -18,7 +18,8 @@ struct HistoriansStart: Hashable {
 struct HistoriansData: Decodable, Sendable {
     struct Group:Decodable,Sendable {let tone:String;let name:[String]}
     struct Home:Decodable,Sendable {let name:[String];let years:[Int];let guess:Bool}
-    struct Work:Decodable,Sendable {let title,text:[String]}
+    struct Books:Decodable,Sendable {let total:Int;let left:[[Int]]}
+    struct Work:Decodable,Sendable {let title,text:[String];let books:Books?}
     struct Words:Decodable,Sendable {let text,from:[String]}
     struct Picture:Decodable,Sendable {let shows,credit:[String]}
     struct Person:Decodable,Sendable {
@@ -51,6 +52,19 @@ struct HistoriansData: Decodable, Sendable {
     func index(_ id:String)->Int? {people.firstIndex { $0.id==id }}
     /// How many passages of a historian the events have.
     func told(_ i:Int)->Int {events.reduce(0) { $0+$1.passages.count { $0.by==i } }}
+}
+
+/// What the page of one of them adds, see profile() of scripts/tv-historians.mjs.
+private struct HistorianProfile: Decodable, Sendable {
+    struct Dot:Decodable,Sendable {let at:Double;let own:Bool;let up:Int}
+    struct Line:Decodable,Sendable {let told,life:[Double];let near:Int;let dots:[Dot];let axis:[RulerBook.Tick];let note:[String]}
+    let tiles:[RulerPage.Tile]
+    let line:Line
+    let land:String
+    let dots:[[Double]]
+    let homes:[Astronomer.Place]
+    let way:[Double]?
+    static let all:[String:HistorianProfile]=CollectionFiles.read("historians/pages") ?? [:]
 }
 
 @MainActor @Observable private final class HistoryBook {
@@ -410,6 +424,7 @@ private struct HistorianPage: View {
     let book:HistoryBook
     let tr:Lang
     @FocusState private var map:Bool
+    @State private var all=false
     private var data:HistoriansData {book.data}
     private var person:HistoriansData.Person {data.people[i]}
     var body: some View {
@@ -449,31 +464,60 @@ private struct HistorianPage: View {
         }
         Reading {
             fact(tr("Tells of","Erzählt von"),tr(person.tells)+", "+span(person.covers,tr))
-            fact(tr("Lived in","Lebte in"),person.homes.map { tr($0.name)+" ("+($0.guess ? tr("c. ","um "):"")+span($0.years,tr)+")" }.joined(separator:", "))
+            if profile==nil {fact(tr("Lived in","Lebte in"),person.homes.map { tr($0.name)+" ("+($0.guess ? tr("c. ","um "):"")+span($0.years,tr)+")" }.joined(separator:", "))}
         }
+        if let profile {FigureTiles(tiles:profile.tiles,tr:tr).accessibilityIdentifier("historianTiles")}
         if person.journey {
             HStack(spacing:14) {
                 NavigationLink(value:Destination.journey(person.id)) {Label(tr("Follow the journey","Reise verfolgen"),systemImage:"play.fill")}.buttonStyle(.tv(.prominent)).accessibilityIdentifier("historianJourney")
                 Button(tr("All journeys on one map","Alle Reisen auf einer Karte")) {book.trip=person.id;book.view="journeys";book.overview()}.buttonStyle(.tv)
             }.padding(.top,8).focusSection()
         }
-        Heading(text:tr("Works","Werke"))
+        if let profile {
+            title(tr("The years he tells of","Die Jahre, von denen er erzählt"))
+            ToldLine(line:profile.line,tone:data.tone(i),tr:tr)
+        }
+        title(tr("Works","Werke"))
         Reading {
             ForEach(person.works.indices,id:\.self) { k in
-                VStack(alignment:.leading,spacing:2) {Text(tr(person.works[k].title)).fontWeight(.semibold);Text(tr(person.works[k].text)).foregroundStyle(Color.quiet)}
+                VStack(alignment:.leading,spacing:2) {Text(tr(person.works[k].title)).fontWeight(.semibold);Text(tr(person.works[k].text)).foregroundStyle(Color.quiet);if let books=person.works[k].books {Scrolls(books:books,tr:tr)}}
+            }
+            if person.works.contains(where:{ $0.books != nil }) {
+                Text(tr("Each scroll is one book. The pale ones are lost, or only fragments and excerpts are left. The strong ones survive whole or in large part.","Jede Rolle ist ein Buch. Die blassen sind verloren oder nur in Bruchstücken und Auszügen erhalten. Die kräftigen sind ganz oder zum großen Teil erhalten.")).font(.system(size:20)).foregroundStyle(Color.quiet)
             }
         }
-        chips(tr("Used or continued","Benutzte oder setzte fort"),person.used)
-        chips(tr("Used by","Benutzt von"),data.people.indices.filter { data.people[$0].used.contains(i) })
+        if let profile {LifePlaces(land:profile.land,dots:profile.dots,places:profile.homes,tr:tr)}
+        if let frame=profile?.way,let trip=data.trips.first(where:{ $0.id==person.id }) {
+            title(tr("Journey","Reise"))
+            WayMap(trip:trip,land:data.map.land,frame:frame,tone:data.tone(i),tr:tr)
+        }
+        let later=data.people.indices.filter { data.people[$0].used.contains(i) }
+        if !person.used.isEmpty || !later.isEmpty {
+            title(tr("How the knowledge was handed on","Wie das Wissen weitergegeben wurde"))
+            HStack(alignment:.top,spacing:20) {
+                side(tr("He used or continued","Er benutzte oder setzte fort"),person.used)
+                Image(systemName:"arrow.right").foregroundStyle(Color.quiet).padding(.top,80)
+                VStack(spacing:10) {Face(i:i,data:data,tr:tr).frame(width:130,height:130).clipShape(Circle());Text(tr(person.short)).font(.system(size:22,weight:.semibold)).multilineTextAlignment(.center)}.frame(width:170).padding(.top,24)
+                Image(systemName:"arrow.right").foregroundStyle(Color.quiet).padding(.top,80)
+                side(tr("Used by","Benutzt von"),later)
+            }.accessibilityIdentifier("chain")
+        }
         let lives=data.lives.filter { $0.who.contains(i) }
         if !lives.isEmpty {
-            Heading(text:tr("From the life","Aus dem Leben"))
+            title(tr("From the life","Aus dem Leben"))
             ForEach(lives,id:\.event) {event($0.event,$0.year,$0.name,tr($0.text),nil)}
         }
         let told=data.events.flatMap { e in e.passages.filter { $0.by==i }.map { (e,$0) } }
         if !told.isEmpty {
-            Heading(text:tr("Events with a passage (\(told.count))","Ereignisse mit Textstelle (\(told.count))"))
-            ForEach(told.indices,id:\.self) { k in event(told[k].0.event,told[k].0.year,told[k].0.name,tr(told[k].1.text),tr(told[k].1.from)) }
+            title(tr("Events with a passage (\(told.count))","Ereignisse mit Textstelle (\(told.count))"))
+            // A long list begins short.
+            ForEach(told.indices.prefix(all || told.count<=10 ? told.count:8),id:\.self) { k in
+                event(told[k].0.event,told[k].0.year,told[k].0.name,tr(told[k].1.text),tr(told[k].1.from),seen:(person.life[0]...person.life[1]).contains(told[k].0.year))
+            }
+            if told.count>10 {Button(all ? tr("Show fewer","Weniger zeigen"):tr("Show all \(told.count)","Alle \(told.count) zeigen")) {all.toggle()}.buttonStyle(.tv).accessibilityIdentifier("allPassages")}
+            if told.contains(where:{ (person.life[0]...person.life[1]).contains($0.0.year) }) {
+                Label(tr("This happened in his lifetime. It does not mean that he saw it himself.","Das geschah zu seiner Lebenszeit. Es heißt nicht, dass er es selbst sah."),systemImage:"eye").font(.system(size:20)).foregroundStyle(Color.quiet)
+            }
         }
         Text(tr("Source: ","Quelle: ")+person.source).font(.system(size:20)).foregroundStyle(Color.quiet).padding(.top,10)
     }
@@ -483,16 +527,19 @@ private struct HistorianPage: View {
             Text(value).frame(maxWidth:.infinity,alignment:.leading)
         }.accessibilityElement(children:.combine)
     }
-    @ViewBuilder private func chips(_ title:String,_ list:[Int])->some View {
-        if !list.isEmpty {
-            Heading(text:title)
-            Flow(spacing:12) {ForEach(list,id:\.self) {Chip(i:$0,book:book,tr:tr)}}.focusSection()
-        }
+    private var profile:HistorianProfile? {HistorianProfile.all[person.id]}
+    private func title(_ text:String)->some View {Text(text).font(.story(32)).padding(.top,14).accessibilityAddTraits(.isHeader)}
+    private func side(_ name:String,_ list:[Int])->some View {
+        VStack(alignment:.leading,spacing:12) {
+            Text(name).font(.system(size:22)).foregroundStyle(Color.quiet)
+            if list.isEmpty {Text(tr("Nobody of those shown here is known.","Von den hier Gezeigten ist niemand bekannt.")).font(.system(size:22))}
+            else {Flow(spacing:12) {ForEach(list,id:\.self) {Chip(i:$0,book:book,tr:tr)}}.focusSection()}
+        }.frame(maxWidth:.infinity,alignment:.leading)
     }
-    private func event(_ id:Int,_ year:Int,_ name:[String],_ text:String,_ from:String?)->some View {
+    private func event(_ id:Int,_ year:Int,_ name:[String],_ text:String,_ from:String?,seen:Bool=false)->some View {
         NavigationLink(value:Destination.history(area:"A",event:id)) {
             HStack(alignment:.firstTextBaseline,spacing:20) {
-                Text(tr.year(year)).font(.system(size:21)).opacity(0.75).frame(width:140,alignment:.leading)
+                HStack(spacing:8) {Text(tr.year(year));if seen {Image(systemName:"eye").font(.system(size:16))}}.font(.system(size:21)).opacity(0.75).frame(width:160,alignment:.leading)
                 VStack(alignment:.leading,spacing:4) {
                     Text(tr(name)).fontWeight(.semibold)
                     if !text.isEmpty {Text(text).font(.system(size:22)).multilineTextAlignment(.leading).lineLimit(nil).fixedSize(horizontal:false,vertical:true)}
@@ -500,5 +547,93 @@ private struct HistorianPage: View {
                 }.frame(maxWidth:.infinity,alignment:.leading)
             }.padding(.vertical,6)
         }.buttonStyle(.tv(.row)).accessibilityLabel(tr(name)).accessibilityIdentifier("life \(id)")
+    }
+}
+
+/// The years told of and the life on one scale, with the events that have a passage.
+private struct ToldLine: View {
+    let line:HistorianProfile.Line
+    let tone:Color
+    let tr:Lang
+    private static let dot=Color(hex:"#6a4ce2")
+    var body: some View {
+        let high=Double(line.dots.map(\.up).max() ?? -1)+1
+        Reading {
+            Text(tr(line.note))
+            Canvas { ctx,size in
+                let w=size.width,floor=high*18+6
+                func bar(_ span:[Double],_ y:Double,_ colour:Color) {
+                    ctx.fill(Path(roundedRect:CGRect(x:0,y:y,width:w,height:24),cornerRadius:8),with:.color(.black.opacity(0.06)))
+                    ctx.fill(Path(roundedRect:CGRect(x:span[0]*w,y:y,width:max(6,(span[1]-span[0])*w),height:24),cornerRadius:6),with:.color(colour))
+                }
+                bar(line.told,floor,tone.opacity(0.4));bar(line.life,floor+32,tone)
+                for d in line.dots {
+                    let box=CGRect(x:d.at*w-7,y:floor-18-Double(d.up)*18,width:14,height:14)
+                    if d.own {ctx.fill(Path(ellipseIn:box),with:.color(Self.dot))}else {ctx.stroke(Path(ellipseIn:box.insetBy(dx:1.5,dy:1.5)),with:.color(Self.dot),lineWidth:3)}
+                }
+                for mark in line.axis {ctx.draw(Text(tr(mark.value)).font(.system(size:19)).foregroundStyle(Color.quiet),at:CGPoint(x:mark.at*w,y:floor+76))}
+            }.frame(height:high*18+96).accessibilityHidden(true)
+            Flow(spacing:22) {
+                key(RoundedRectangle(cornerRadius:4).fill(tone.opacity(0.4)),30,tr("Years told","Erzählte Jahre"))
+                key(RoundedRectangle(cornerRadius:4).fill(tone),30,tr("His life, often only roughly known","Sein Leben, oft nur ungefähr bekannt"))
+                if !line.dots.isEmpty {key(Circle().strokeBorder(Self.dot,lineWidth:3),14,tr("Event with a passage","Ereignis mit Textstelle"))}
+                if line.near>0 {key(Circle().fill(Self.dot),14,tr("In his lifetime","Zu seiner Lebenszeit"))}
+            }
+        }.accessibilityIdentifier("toldLine")
+    }
+    private func key(_ sign:some View,_ wide:Double,_ text:String)->some View {
+        HStack(spacing:10) {sign.frame(width:wide,height:14);Text(text).font(.system(size:20)).foregroundStyle(Color.quiet)}
+    }
+}
+
+/// A scroll for each book of a work. Those that are lost are only outlines.
+private struct Scrolls: View {
+    let books:HistoriansData.Books
+    let tr:Lang
+    private static let wide=1110.0
+    var body: some View {
+        let small=books.total>50,w=small ? 11.0:18.0,h=small ? 28.0:46.0,row=Int(Self.wide/(w+5)),left=books.left.reduce(0) { $0+$1[1]-$1[0]+1 }
+        Canvas { ctx,_ in
+            for n in 0..<books.total {
+                let box=CGRect(x:1+Double(n%row)*(w+5),y:1+Double(n/row)*(h+7),width:w,height:h),shape=Path(roundedRect:box,cornerRadius:4)
+                if books.left.contains(where:{ $0[0]<=n+1 && n+1<=$0[1] }) {
+                    ctx.fill(shape,with:.linearGradient(Gradient(colors:[Color(hex:"#c9a869"),Color(hex:"#f3e2b8"),Color(hex:"#c9a869")]),startPoint:box.origin,endPoint:CGPoint(x:box.maxX,y:box.minY)))
+                    ctx.fill(Path(CGRect(x:box.minX,y:box.minY+h*0.4,width:w,height:h*0.2)),with:.color(.accent))
+                    ctx.stroke(shape,with:.color(Color(hex:"#a37f45")),lineWidth:1)
+                }else {ctx.stroke(shape,with:.color(.quiet.opacity(0.45)),lineWidth:1.5)}
+            }
+        }.frame(width:Self.wide,height:Double((books.total+row-1)/row)*(h+7)).padding(.top,8)
+            .accessibilityElement().accessibilityLabel(tr("\(left) of \(books.total) books are left","\(left) von \(books.total) Büchern erhalten"))
+    }
+}
+
+/// The journey of one of them, with its numbered stops.
+private struct WayMap: View {
+    let trip:HistoriansData.Trip
+    let land:[[Double]]
+    let frame:[Double]
+    let tone:Color
+    let tr:Lang
+    var body: some View {
+        Reading {
+            Text(tr(trip.name)).fontWeight(.semibold)+Text("  "+tr(trip.dates)).foregroundStyle(Color.quiet)
+            Text(tr(trip.text))
+            Canvas { ctx,size in
+                let k=size.width/frame[2]
+                func path(_ lines:[[Double]])->Path {
+                    Path { p in for line in lines {p.addLines(stride(from:0,to:line.count-1,by:2).map { CGPoint(x:(line[$0]-frame[0])*k,y:(line[$0+1]-frame[1])*k) })} }
+                }
+                ctx.fill(path(land),with:.color(Color(hex:"#f3ecd8")))
+                let way=path(trip.lines)
+                ctx.stroke(way,with:.color(.white),style:StrokeStyle(lineWidth:9,lineCap:.round,lineJoin:.round))
+                ctx.stroke(way,with:.color(tone),style:StrokeStyle(lineWidth:4.5,lineCap:.round,lineJoin:.round))
+                for (n,stop) in trip.stops.enumerated() {
+                    let at=CGPoint(x:(stop.at[0]-frame[0])*k,y:(stop.at[1]-frame[1])*k),box=CGRect(x:at.x-15,y:at.y-15,width:30,height:30)
+                    ctx.fill(Path(ellipseIn:box),with:.color(.white));ctx.stroke(Path(ellipseIn:box),with:.color(tone),lineWidth:2.5)
+                    ctx.draw(Text(String(n+1)).font(.system(size:18,weight:.bold)).foregroundStyle(Color.ink),at:at)
+                }
+            }.frame(width:880,height:495).background(Color(hex:"#c3d6da")).clipShape(RoundedRectangle(cornerRadius:16)).accessibilityHidden(true)
+            Text(trip.stops.enumerated().map { "\($0.offset+1)\u{a0}\(tr($0.element.name).replacingOccurrences(of:" ",with:"\u{a0}"))" }.joined(separator:"  ·  ")).font(.system(size:21)).foregroundStyle(Color.quiet)
+        }.accessibilityIdentifier("wayMap")
     }
 }
