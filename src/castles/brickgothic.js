@@ -5,7 +5,7 @@ import {area,BRICK,GLASS,IRON,PLAIN,TILES,WOOD} from './kit.js'
 // Parts of the brick churches along the Baltic: tall windows with bars of brick in stepped jambs, white blind niches, friezes, stepped
 // buttresses, half arches, steep roofs and thin spires of copper. A face is F(a, b), left to right as seen from outside, so every part
 // works on a wall in any direction. D(u, v) turns the axes of a church into x and z; places given as [u, v] go through it.
-export const BRICKS={brick:'#a97863',deep:'#8f5f4e',glaze:'#4a332d',white:'#e6dfd0',copper:'#83b5a2',tile:'#ab6a55',glass:'#38424a'}
+export const BRICKS={brick:'#a67c69',deep:'#8c6352',glaze:'#4a332d',white:'#e6dfd0',copper:'#83b5a2',tile:'#ab6a55',glass:'#38424a'}
 
 /** turn: degrees that D turns by, for towers with n sides. fine: false leaves out jambs, bars and friezes, for a whole city around it. */
 export function brickwork(k,{D=(u,v)=>[u,v],turn=0,fine=true,...inks}={}){

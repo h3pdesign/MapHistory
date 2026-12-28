@@ -25,12 +25,17 @@ import {castle as woerlitz} from './woerlitz.js'
 import {castle as coburghofgarten} from './coburghofgarten.js'
 import {castle as coburg} from './coburg.js'
 import {castle as ehrenburg} from './ehrenburg.js'
+import {castle as schwerindom} from './schwerindom.js'
+import {castle as schwerinschelf} from './schwerinschelf.js'
+import {castle as schwerinpaul} from './schwerinpaul.js'
+import {castle as schwerin} from './schwerin.js'
+import {castle as schwerinGarden} from './schwerinGarden.js'
 
 // Castles that share one landscape, each seen from the others where the land lets it. A castle belongs to a region by its `region`. The land
 // comes from public/castles/<region>.region.dem, see scripts/castle_region.py; the castles are built from their own files. All of this
 // is plain numbers, so that a worker can do it (regionWorker.js) while the castle can already be looked at. regionView.js draws it.
 // What is drawn in the park of a palace may be a second member with the same id and `garden`.
-export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag],bergpark:[bergpark,herkules,wilhelmshoehe],grossergarten:[grossergarten],herrenhausen:[herrenhausen],woerlitz:[woerlitz],coburghofgarten:[coburghofgarten,coburg,ehrenburg],werra:[hanstein,ludwigstein]}
+export const members={potsdam:[potsdam,sanssouci,orangerieschloss,neuespalais,charlottenhof,marmorpalais,cecilienhof,babelsberg,glienicke],berlin:[berlin,charlottenburg,charlottenburgPark,reichstag],bergpark:[bergpark,herkules,wilhelmshoehe],grossergarten:[grossergarten],herrenhausen:[herrenhausen],woerlitz:[woerlitz],coburghofgarten:[coburghofgarten,coburg,ehrenburg],werra:[hanstein,ludwigstein],schwerindom:[schwerindom,schwerinschelf,schwerinpaul,schwerin,schwerinGarden]}
 /** Smaller regions with finer land that lie within a larger one, by the palace that their .region.dem is measured from. */
 export const insets={berlin:['charlottenburg']}
 /** Half the side of the square around a castle that its own survey covers, and the metres over which it passes into the land of the region. */

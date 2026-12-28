@@ -333,8 +333,10 @@ function orangery(k,t,p){
 const y0=-3
 
 export const castle=surveyed({
-  id:'schwerin',name:['Schwerin Castle','Schloss Schwerin'],place:['Germany','Deutschland'],spot:[11.41858,53.62449],zero:40,survey:150,reach:150,office:'mv',
+  id:'schwerin',region:'schwerindom',name:['Schwerin Castle','Schloss Schwerin'],place:['Germany','Deutschland'],spot:[11.41858,53.62449],zero:40,survey:150,reach:150,office:'mv',
   look:{wall:[WALL,ASHLAR],roof:[SLATES,SLATE],trim:TRIM,windows:null,eaves:0,finial:0,chimneys:false,openings,paintRoof:(x,y,z)=>y<9?['#cbbd9f',PAVING]:y<17.5?[LEAD,PLAIN]:undefined},
+  // No trees where theatre and museum stand.
+  clear:(x,z)=>Math.hypot(x+89,z+273)<56||Math.hypot(x+16,z+218)<40,
   more,woods:[160,.15],home:[[2,16,4],285,40,165],
   mini:{view:[[0,14,0],292,42,205],foot:-3},
   about:['The five round towers, the gold dome, the domes and turrets of the court, the gate with Niklot, the forecourt, the choir of the church, the windows, gables and chimneys and the orangery are drawn by hand after photographs of every side. The outlines, most roofs and all heights follow the official 3D survey and the surface model of today. Windows of the courtyard behind scaffolding, small ornaments and statues are simplified or estimated. The inside is not shown.','Die fünf Rundtürme, die Goldkuppel, die Kuppeln und Türmchen am Hof, das Tor mit Niklot, der Vorhof, der Chor der Kirche, die Fenster, Giebel und Schornsteine und die Orangerie sind von Hand nach Fotografien aller Seiten gezeichnet. Umrisse, die meisten Dächer und alle Höhen folgen der amtlichen 3D-Vermessung und dem Oberflächenmodell von heute. Hoffenster hinter Gerüsten, kleiner Schmuck und Statuen sind vereinfacht oder geschätzt. Das Innere ist nicht dargestellt.'],

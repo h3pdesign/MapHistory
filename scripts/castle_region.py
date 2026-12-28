@@ -85,6 +85,9 @@ REGIONS = {'potsdam': dict(office='bb', frame=(13.004, 52.3895, 13.104, 52.4245)
                                    # The garden buildings of src/castles/coburghofgarten.js.
                                    drawn=[(-267, 93, 14), (-185, 118, 14), (-225, 108, 14), (-71, 159, 8), (-40, -90, 32), (-78, -67, 26), (-202, 338, 26)], open=None, avenues={},
                                    bare={'coburg': 190, 'ehrenburg': 200}),
+           # A city between its churches and the castle in the lake; src/castles/schwerinGarden.js draws theatre and museum.
+           'schwerindom': dict(zone=25833, office='mv', step=12, frame=(11.3995, 53.6165, 11.4440, 53.6390), parks=['Schlossgarten', 'Burggarten'], castles=['schwerindom', 'schwerinschelf', 'schwerinpaul', 'schwerin'],
+                               drawn=[(176, 302, 48), (254, 357, 40)], open=None, avenues={}, bare={'schwerindom': 300, 'schwerinschelf': 190, 'schwerinpaul': 190, 'schwerin': 150}),
            # Two castles across a valley, without a park; `tall`: the usual height of a house that the survey does not show.
            'werra': dict(zone=25832, office='thhe', step=15, frame=(9.8890, 51.3090, 9.9550, 51.3475), castles=['hanstein', 'ludwigstein'], tall=7)}
 WIDE = {'footway': 24, 'path': 18, 'steps': 24, 'track': 30, 'service': 36, 'cycleway': 24, 'pedestrian': 60, 'living_street': 50, 'residential': 60, 'tertiary': 75, 'secondary': 90, 'primary': 110, 'trunk': 110, 'motorway': 125, 'unclassified': 60}
@@ -304,7 +307,8 @@ def main(name):
             tall.append(row.get('height') or region.get('tall', 6 if level else 0))
     built = rasterize([p.buffer(1.5) for p in houses], high.shape, transform=from_origin(x0 - .5, y1 + .5, 1, 1)).astype(bool)
     wet = rasterize([water], high.shape, transform=from_origin(x0 - .5, y1 + .5, 1, 1)).astype(bool)
-    rise = high - ndimage.map_coordinates(ground, np.mgrid[:high.shape[0], :high.shape[1]] / STEP, order=1, mode='nearest')
+    # Mecklenburg-Vorpommern gives the height above the ground itself.
+    rise = high if office == 'mv' else high - ndimage.map_coordinates(ground, np.mgrid[:high.shape[0], :high.shape[1]] / STEP, order=1, mode='nearest')
 
     # Trees: the tops of what stands higher than 4 m beside the houses, closer together in the parks.
     leaves = np.where(~np.isfinite(rise) | (rise > 45), 0, rise)
