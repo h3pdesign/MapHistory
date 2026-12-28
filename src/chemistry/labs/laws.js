@@ -49,6 +49,15 @@ export function share(moles,litres,kelvin){
   return (-c+Math.sqrt(c*c+16*c))/8
 }
 
+/** Liquids in a dish at 20 °C: surface tension in N/m, density in g/cm³, angle in degrees at which a drop meets glass. */
+export const liquids={mercury:[.4865,13.53,140],water:[.0728,.998,20]}
+/** Height in mm of a wide pool that lies on glass: gravity flattens it, surface tension holds it together. */
+export const poolHeight=id=>{const [pull,dense,angle]=liquids[id];return 2e3*Math.sqrt(pull/(dense*1e3*9.81))*Math.sin(angle*Math.PI/360)}
+/** Swings in a second of a flat drop, radius in mm, whose edge has n tips (Rayleigh and Lamb, for a cylinder). .42 N/m is the surface tension of mercury under dilute acid. */
+export const beats=(n,radius,pull=.42)=>Math.sqrt(n*(n*n-1)*pull/(13530*(radius/1e3)**3))/(2*Math.PI)
+/** Share of a ball that lies below a level, which stands depth radii above the ball's lowest point. */
+export const sunk=depth=>{const d=Math.max(0,Math.min(2,depth));return d*d*(3-d)/4}
+
 /** Speed of a chemical wave in mm a minute after Field and Noyes: 0.04 cm/s times the root of acid times bromate, both in mol/l. */
 export const waveSpeed=(acid,bromate=.3)=>24*Math.sqrt(acid*bromate)
 const mass={Zn:65.38,Pb:207.2,Cu:63.546,Ag:107.868}

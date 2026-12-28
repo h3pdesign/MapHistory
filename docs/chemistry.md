@@ -32,6 +32,9 @@
 | Build a molecule | Free arms of the atoms, repulsion of electron pairs | Lengths of bonds are rounded |
 | Colours in the flame | Lines of the free atoms (NIST), bands of molecules (`bands` in `lines.js` names the sources), colours after [webmineral](https://webmineral.com/help/FlameTest.shtml) and [CAMEO](https://cameo.mfa.org/wiki/Flame_test) | Strengths of the bands of boron and phosphorus are estimates; the glow of Mn, Mo, Zn, Sb, Te, Pb, As and Se (`haze` in `fire.js`) is drawn after the colour |
 | Metals that burn on water | Heats of formation (CRC Handbook) | The course is drawn after films |
+| Mercury on the move | Surface tension .4865 N/m, density 13.53 g/cm³, angle of 140° on glass; height of a wide pool 2·√(σ/ρg)·sin(θ/2) | Particles after Clavet, Beaudoin and Poulin (2005) with a force that makes drops round, speed adjusted to the eye |
+| Iron that floats | Archimedes; densities of `values.json` | Waves and drag |
+| The beating heart of mercury | Rhythm of a flat drop with n tips, √(n(n²-1)σ/ρr³) after Rayleigh and Lamb, σ = .42 N/m under acid | How fast the skin forms and vanishes, width of the swing |
 | Take water apart | Faraday's law, 24.06 l per mole at 20 °C | Gas that dissolves is left out |
 | Electricity from two metals | Standard potentials (CRC Handbook), Nernst's law | No resistance inside, wear of the metals sped up, concentrations stand in for activities, magnesium gives less in water. Liquids: sulphates, but nitrates for lead and silver; salt bridge of potassium nitrate, since chloride would precipitate lead and silver |
 | Distil alcohol | Antoine's equations and van Laar's, the second constant set so that the azeotrope lies at 95.6 % by mass | Ideal plates |
@@ -44,6 +47,8 @@
 | The silver tree | Standard potentials, charges of the ions, particles that wander until they touch metal | Time |
 
 The solubility of saltpetre and table salt are textbook values that were not compared with a second source. The standard potentials were compared with the [table of LibreTexts](https://chem.libretexts.org/Ancillary_Materials/Reference/Reference_Tables/Electrochemistry_Tables/P1:_Standard_Reduction_Potentials_by_Element): the same within 0.01 V, magnesium within 0.02 V.
+
+The angles at which mercury (140°) and water on clean glass (20°) meet the glass are common textbook values, and so are the two surface tensions; they were not compared with a second source. `drops.js` holds the particles, `mirror.js` draws the dish and mirrors a room in the liquid (WebGL 2). Where that is missing, as on the Apple TV, plain shapes take its place.
 
 A new experiment needs a function, a line in `labList.js`, a line in `before` of `scripts/chemistry_lab_stills.mjs` and its picture: `node scripts/chemistry_lab_stills.mjs ID`.
 
