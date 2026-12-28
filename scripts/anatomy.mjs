@@ -5,6 +5,7 @@
 import {mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {closed,layers,parts} from '../src/biology/anatomy.js'
+import {navel} from '../src/biology/woman.js'
 import {female,male} from './anatomy_female.mjs'
 
 const {MeshoptEncoder:pack,MeshoptSimplifier:simple}=createRequire(import.meta.url)(process.env.MESHOPT||'meshoptimizer')
@@ -77,6 +78,39 @@ function smooth([points,corners],times,gently=()=>1){
 }
 /** Where the skin is smoothed fully: not at head, hands and feet, which are wrapped finely. */
 const plain=(x,y)=>1-.95*Math.max(0,Math.min(1,Math.max((y-1440)/40,Math.min((850-y)/40,(Math.abs(x)-205)/12),(130-y)/40)))
+/**
+ * Lets the muscles, bones and tendons of the scan show through the skin: where they lie nearer than around, the skin rises, between them it sinks.
+ * Head, hands and feet have their measured form already. Groin and breast stay plain.
+ */
+function shaped([points,corners]){
+  const cell=1.5,low=[-345,-20,-60],size=[460,980,220],full=new Uint8Array(size[0]*size[1]*size[2]),n=points.length/3
+  const at=(x,y,z)=>{const i=Math.round((x-low[0])/cell),j=Math.round((y-low[1])/cell),k=Math.round((z-low[2])/cell);return i<0||j<0||k<0||i>=size[0]||j>=size[1]||k>=size[2]?-1:(i*size[1]+j)*size[2]+k}
+  for(const {id} of parts.filter(p=>p.layer==='muscles'||p.layer==='bones'))for(const file of taken[id]||[]){
+    const [p,t]=read(file)
+    for(let i=0;i<t.length;i+=3){
+      const a=t[i]*3,b=t[i+1]*3,c=t[i+2]*3;if(p[a+1]>1445)continue
+      const far=Math.max(Math.hypot(p[a]-p[b],p[a+1]-p[b+1],p[a+2]-p[b+2]),Math.hypot(p[a]-p[c],p[a+1]-p[c+1],p[a+2]-p[c+2]),Math.hypot(p[c]-p[b],p[c+1]-p[b+1],p[c+2]-p[b+2])),many=Math.max(1,Math.ceil(far/1.2))
+      for(let u=0;u<=many;u++)for(let v=0;u+v<=many;v++){const w=many-u-v,o=at((p[a]*u+p[b]*v+p[c]*w)/many,(p[a+1]*u+p[b+1]*v+p[c+1]*w)/many,(p[a+2]*u+p[b+2]*v+p[c+2]*w)/many);if(o>=0)full[o]=1}
+    }
+  }
+  const normals=new Float32Array(n*3);for(let k=0;k<corners.length;k+=3){const [a,b,c]=[corners[k]*3,corners[k+1]*3,corners[k+2]*3],u=[0,1,2].map(o=>points[b+o]-points[a+o]),v=[0,1,2].map(o=>points[c+o]-points[a+o]);for(const i of [a,b,c]){normals[i]+=u[1]*v[2]-u[2]*v[1];normals[i+1]+=u[2]*v[0]-u[0]*v[2];normals[i+2]+=u[0]*v[1]-u[1]*v[0]}}
+  const many=new Uint8Array(n);for(const i of corners)many[i]+=2
+  /** The middle of the neighbours, times over. */
+  const even=(list,times,wide=1)=>{const sum=new Float32Array(n*wide);for(let t=0;t<times;t++){sum.fill(0);for(let k=0;k<corners.length;k+=3){const a=corners[k]*wide,b=corners[k+1]*wide,c=corners[k+2]*wide;for(let o=0;o<wide;o++){sum[a+o]+=list[b+o]+list[c+o];sum[b+o]+=list[a+o]+list[c+o];sum[c+o]+=list[a+o]+list[b+o]}}for(let i=0;i<n;i++)if(many[i])for(let o=0;o<wide;o++)list[i*wide+o]=(list[i*wide+o]+sum[i*wide+o]/many[i])/2}return list}
+  even(normals,30,3);const deep=new Float32Array(n),most=26
+  for(let i=0;i<n;i++){
+    const q=i*3,l=Math.hypot(normals[q],normals[q+1],normals[q+2])||1;for(let o=0;o<3;o++)normals[q+o]/=l
+    let d=-4;for(;d<most;d+=.75){const o=at(points[q]-normals[q]*d,points[q+1]-normals[q+1]*d,points[q+2]-normals[q+2]*d);if(o>=0&&full[o])break}
+    deep[i]=d
+  }
+  const fine=even(deep.slice(),26),wide=even(fine.slice(),260),ramp=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)}
+  for(let i=0;i<n;i++){
+    const q=i*3,x=Math.abs(points[q]),y=points[q+1],z=points[q+2],much=plain(points[q],y)*(1-ramp(1400,1440,y)*.5)*(1-ramp(110,75,x)*ramp(670,700,y)*ramp(860,820,y))*(1-ramp(24,14,Math.hypot(x-88,y-1198))*ramp(110,120,z))
+    const h=Math.max(-5.5,Math.min(4.5,(wide[i]-fine[i])*.85*Math.exp(-Math.max(0,wide[i]-3)/16)))*much-(z>100?navel(x,y):0)
+    for(let o=0;o<3;o++)points[q+o]+=normals[q+o]*h
+  }
+  return [points,corners]
+}
 /** The scalp under the measured hair, a little above the skin, so that no bald patch shows between the strands. */
 function scalp(){
   const near=new Map,cell=6,key=(x,y,z)=>x+','+y+','+z,[hair]=read(taken.hair[0]),[points,corners]=smooth(read(skin),100,plain)
@@ -102,7 +136,7 @@ for(const {id:layer} of layers.filter(l=>!alone||l.id===alone)){
     if(!taken[id]&&!hand[id])throw Error('No shape for '+id)
     // The shapes of a part are thinned one by one, then joined.
     const all=[],tri=[]
-    for(const [points,corners] of [...hand[id]?[closed[id]?weld(hand[id]()):hand[id]()]:[],...(taken[id]||[]).map(file=>file===skin?smooth(read(file),100,plain):read(file))]){
+    for(const [points,corners] of [...hand[id]?[closed[id]?weld(hand[id]()):hand[id]()]:[],...(taken[id]||[]).map(file=>file===skin?shaped(smooth(read(file),100,plain)):read(file))]){
       // Face, hands and feet keep more than the rest of the skin. The points between the two stay where they are.
       const face=id==='skin'&&corners.length>1e6?corners.map((_,i)=>{const t=i-i%3,[x,y,z]=points.subarray(corners[t]*3,corners[t]*3+3);return y>1455&&z>90?1:y<850&&Math.abs(x)>215||y<110?2:0}):null
       const thin=(corners,error,...more)=>simple.simplify(corners,points,3,0,error,['ErrorAbsolute','Prune',...more])[0]

@@ -12,11 +12,12 @@ const buffers=name=>Object.fromEntries([['region',dem(name+'.region')],...member
 test('the picture of a region asks for the castles that the worker sets into it',()=>{
   assert.deepEqual(Object.keys(inRegion),Object.keys(members));assert.ok(settle)
   for(const name in members){
-    assert.deepEqual(inRegion[name],members[name].map(c=>c.id))
-    for(const c of members[name])assert.equal(c.region,name)
+    // A palace that bears the name of its region stands twice in it: itself and its park.
+    assert.deepEqual(inRegion[name],[...new Set(members[name].map(c=>c.id))])
+    for(const c of members[name])assert.equal(c.region??c.id,name)
     const [whole,...palaces]=members[name]
-    assert.deepEqual(Object.keys(whole.since).sort(),palaces.map(c=>c.id).sort())
-    for(const s of whole.sights)if(s[7])assert.ok(inRegion[name].includes(s[7]),s[0][0])
+    if(!whole.survey)assert.deepEqual(Object.keys(whole.since).sort(),palaces.map(c=>c.id).sort())
+    for(const s of whole.sights)if(s[7]&&s[7]!=='park')assert.ok(inRegion[name].includes(s[7]),s[0][0])
   }
   // regionView.js puts its own words in the place of these.
   for(const words of ['float d=length(vAt.xz);','vec4 lies=max(abs(vAt.x),abs(vAt.z))<uAround*.5?texture2D(uPlan,vAt.xz/uAround*vec2(1.,-1.)+.5):vec4(0.);'])assert.ok(land.includes(words),words)
@@ -39,4 +40,16 @@ for(const [name,...ids] of [['potsdam','potsdam','cecilienhof'],['bergpark','ber
     }
     for(const t of laid.trees)assert.ok(Number.isFinite(t.y)&&t.h>0&&t.h<45)
   }
+})
+
+test('the park of Charlottenburg lies around its own palace, which keeps its land',()=>{
+  const [palace,park]=members.charlottenburg,own={region:dem('charlottenburg.region'),charlottenburg:dem('charlottenburg')}
+  assert.deepEqual(inRegion.charlottenburg,[palace.id]);assert.equal(palace.region,palace.id);assert.equal(park.id,palace.id);assert.deepEqual([park.spot,park.zero],[palace.spot,palace.zero])
+  const laid=layOut('charlottenburg','charlottenburg',own,{small:true}),[model]=laid.models,names=model.items.map(i=>i.name[0]),ground=landOf(laid,natural(own.charlottenburg,palace.zero))
+  assert.deepEqual(laid.patches.map(p=>p.id),['charlottenburg']);assert.equal(laid.models.length,1)
+  for(const name of ['Belvedere','Mausoleum','High Bridge','Minerva and the hedge rooms','Ildefonso group'])assert.ok(names.includes(name),name)
+  assert.ok(model.at.length/9<=90000&&model.at.every(Number.isFinite))
+  // The buildings stand on the measured land, and the bridge over water.
+  for(const [x,z,y] of [[-22.7,-645,-.4],[-262,-262,-.6],[-60,-536,-1.9]])assert.ok(Math.abs(ground(x,z)-y)<.5,`${x} ${z}: ${ground(x,z)}`)
+  for(const [x,z,r] of palace.lawns)assert.ok(!laid.trees.some(t=>t.kind==='crown'&&Math.hypot(t.x-x,t.z-z)<r-1),`a tree on the lawn at ${x} ${z}`)
 })

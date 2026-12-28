@@ -4,8 +4,8 @@ import {landOf,REACH,sizeOf} from './region.js'
 import {plan,SIDE} from './survey.js'
 
 // Draws the shared land of a region around a castle, see region.js.
-/** The castles of each region by id, as in region.js. The first is the region itself. */
-export const inRegion={potsdam:['potsdam','sanssouci','orangerieschloss','neuespalais','charlottenhof','marmorpalais','cecilienhof','babelsberg','glienicke'],bergpark:['bergpark','herkules','wilhelmshoehe']}
+/** The castles of each region by id, as in region.js. The first is the region itself, or the palace that it is named after. */
+export const inRegion={potsdam:['potsdam','sanssouci','orangerieschloss','neuespalais','charlottenhof','marmorpalais','cecilienhof','babelsberg','glienicke'],charlottenburg:['charlottenburg'],bergpark:['bergpark','herkules','wilhelmshoehe']}
 /** Fetches and builds the region of a castle, in a worker if there can be one. own: its own .dem. */
 export async function loadRegion(castle,own,{small=false}={}){
   const ids=inRegion[castle.region],get=file=>fetch(`./castles/${file}`).then(r=>{if(!r.ok)throw Error(file);return r.arrayBuffer()}),[region,...rest]=await Promise.all([get(`${castle.region}.region.dem`),...ids.map(id=>id===castle.id?own:get(id+'.dem'))]),buffers={region,...Object.fromEntries(ids.map((id,i)=>[id,rest[i]]))},given=[castle.region,castle.id,buffers,{small}]
@@ -49,7 +49,7 @@ export function settle(data,{scene,small,uniforms,soilOf,stone,own,near,reach,ca
     ground,land,meshes,trees,farthest:4200,frame:[grid.x0+200,grid.z0+200,grid.x0+wide-200,grid.z0+deep-200],
     /** The palaces that stand in a year, where the stages of the castle tell of all of them. */
     setYear(year){for(const m of meshes)m.visible=!castle.since||(castle.since[m.userData.id]||-1e4)<=year},
-    get names(){return meshes.filter(m=>m.visible).map(m=>m.userData).filter(o=>o.id!==data.name).map(o=>({item:{name:o.name,castle:o.id},at:[o.x,o.y+32,o.z]}))},
+    get names(){return [...data.marks.map(([name,at])=>({item:models.flatMap(m=>m.items).find(i=>i.name[0].startsWith(name[0]))||{name},at})),...meshes.filter(m=>m.visible).map(m=>m.userData).filter(o=>o.id!==data.name).map(o=>({item:{name:o.name,castle:o.id},at:[o.x,o.y+32,o.z]}))]},
     item({object:{userData:o},faceIndex}){const part=o.owner[faceIndex]&&o.items[o.owner[faceIndex]-1];return o.id===data.name?part||null:{name:part?.name||o.name,text:part?.text,castle:o.id,of:o.name}},
     /** Far castles leave out what would be smaller than a third of a pixel. */
     update(camera,high,flight){
