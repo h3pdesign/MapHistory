@@ -35,6 +35,7 @@ export const lisbon3d={
     [1520,1910,'#cbbf9f',[[-9.2095,38.6972],[-9.2095,38.6961],[-9.1985,38.6965],[-9.1985,38.6978]]]
   ],
   roofed:['casa','praca','ajuda','bento','hall','estrela','igreja'],
+  table:[-9.1368,38.7095,480,163],
   sights:[
     [['Whole city','Ganze Stadt'],-9.1400,38.7095,3600,345,,.95],
     [['Praça do Comércio from the river','Praça do Comércio vom Fluss'],-9.1365,38.7075,520,343,1777,1.16],

@@ -48,6 +48,7 @@ export const berlin3d={
   walls:{default:[4.2,null,'brickwork',0],'Customs wall (Akzisemauer)':[4.2,null,'brickwork',0]},
   roofed:['house','hall','bricks','tower'],
   common:{f:['earthwork',6],a:['none',0],k:['none',0],n:['none',0],x:['house',16],b:['house',15],s:['house',18],t:['parish',22,null,{ridge:19,...plaster,...tile}]},
+  table:[13.4025,52.5180,480,110],
   sights:[
     [['Whole city','Ganze Stadt'],13.4025,52.5180,3300,20,,.86],
     [['Palace and cathedral','Schloss und Dom'],13.4008,52.5182,560,110,,1.14],

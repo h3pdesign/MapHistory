@@ -638,6 +638,7 @@ export function openCity({host:map,id,city:whole,year,from,setYear,turned,ready}
     has:(lon,lat)=>{const {west,south,east,north}=city.ground;return lon>west&&lon<east&&lat>south&&lat<north},
     look:(lon,lat)=>world?.look(lon,lat,650),
     home:()=>world?.home(),zoom:k=>world?.zoom(k),north:()=>world?.north(),
+    parts:()=>world?.parts(),
     // Centre, scale and direction of the map that shows the same.
     eye:()=>world?.eye(),
     // Turns back to a map seen from above. then() gets its centre, pixels per metre and direction.
@@ -704,7 +705,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
   canvas.tabIndex=0
   const world=new T.Scene();world.fog=new T.Fog(air,...city.fog||[5500,19000])
   const hemisphere=new T.HemisphereLight('#cfe0f5','#9c8763',1.45),light={...lights(),level_:{value:city.river??0}},lamps=lampsOf(light),pond=!phone&&river&&pondOf(light,city.river)
-  world.add(hemisphere,skyOf(light,soil),lamps.group)
+  const sky=skyOf(light,soil)
+  world.add(hemisphere,sky,lamps.group)
   const woods=cityTrees(renderer,light,phone);world.add(woods.group)
   const sun=new T.DirectionalLight('#ffefd6',3.3),bounce=new T.DirectionalLight,aim=light.toSun.value
   let hour=city.hour??15
@@ -1467,6 +1469,8 @@ function scene({city,items,town,buffer,host,names,year,show,from,stand,turned}){
       const {x,z}=controls.target,eye=this.eye()
       fly(above(x,z,Math.min(controls.maxDistance,h/reach/eye.scale),heading()),()=>then(eye))
     },
+    // For the table of the museum of cities, see scripts/cityTable.js.
+    parts:()=>({scene:world,camera,renderer,place,ground:land.at,water:city.river??-1e9,solid:[earth,stone,plaster,rising,...woods.materials],dome:sky,aside:[beyond,wide_,lamps.group].filter(Boolean),woods,aim,shade}),
     dispose(){
       observer.disconnect();cancelAnimationFrame(pending);cancelAnimationFrame(flight);cancelAnimationFrame(climb);clearTimeout(settle);lost=true
       controls.dispose();edges.geometry.dispose();crowd.geometry.dispose();texture.dispose();closeTexture.dispose();shape.dispose();for(const tile of tiles)tile.dispose();monuments.geometry.dispose();posts.geometry.dispose();beyond.geometry.dispose();fresh.geometry.dispose();freshPosts.geometry.dispose();wide_?.geometry.dispose();wide_?.material.dispose()

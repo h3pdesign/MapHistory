@@ -266,8 +266,9 @@ export function createStart(go){
         <nav aria-label="${t('Orders','Orden')}">${[['tree','Family tree','Stammbaum'],['ways','Differences','Unterschiede']].map(([id,en,de])=>`<a href="${order(id)}">${t(en,de)}</a>`).join('')}<a href="${links.orders}">${t('On the map','Auf der Karte')}</a></nav></div>
       ${stage('figures')}
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"${shows(`./start/orders/${id}.svg`,{about:'order/'+id})}><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
-    const cities3d=`<section class="wide" data-stage="cities"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
-        <p>${t('Fly over great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
+    const cities3d=`<section class="wide" data-stage="cities"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:links.cities})}
+        <p>${t('Fly over great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div>
+        <nav aria-label="${t('More on the cities','Mehr zu den Städten')}"><a href="${links.cities}">${t('Museum of cities in 3D','Museum der Städte in 3D')}</a></nav></div>
       ${stage()}
       <ul class="shelf rows1 few">${cards(startCities.map(([to,image,years,name,text])=>[to,t(...name),spanText(years),`./start/${image}.webp`,shows(`./start/${image}-large.avif`,{text:t(...text)})]))}</ul></section>`
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}
