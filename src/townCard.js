@@ -176,11 +176,11 @@ export async function townCard(section,{about},open,{develops,develop,relief,shi
   if(plan)offer(plan,t('Show the ground plan','Grundriss zeigen'))
   const {ships=[],pages=[]}=about.place
   // The cards of castles bring their link along.
-  if(plan?.region==='monasteries'&&!pages.length)import('./castles/index.js').then(m=>{
+  if(plan&&!pages.length)import('./castles/index.js').then(m=>{
     const three=m.castleOf(plan.id)
-    if(!three)return
+    if(!(three?.list in m.planned))return
     const links=make('div','','tripLinks')
-    links.append(Object.assign(make('button',t('Show the monastery in 3D','Kloster in 3D zeigen'),'followRoute'),{onclick:()=>openLink(three.link)}))
+    links.append(Object.assign(make('button',t(...m.planned[three.list].show),'followRoute'),{onclick:()=>openLink(three.link)}))
     foot.before(links)
   }).catch(console.error)
   if(pages.length){

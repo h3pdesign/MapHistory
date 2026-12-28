@@ -132,7 +132,7 @@ else if(kind==13.){ink=vec3(.012,.01,.008);air=0.;}
 else if(kind==9.){ink*=.9+.2*mid;}
 else if(kind==14.){float leaf=grain(vAt*2.6,face);ink*=.45+1.1*leaf;bend+=(vec3(leaf,soft(vAt.xz*3.),soft(vAt.zy*3.))-.5)*1.1;}
 else if(kind==15.){float f=min(fract(vWall.x/.17+vWall.y/.17),fract(vWall.x/.17-vWall.y/.17));ink=mix(ink*.45,ink*(.7+.9*hash(floor(vec2(vWall.x/.17+vWall.y/.17,vWall.x/.17-vWall.y/.17)))),smoothstep(.0,.16,f));}
-else if(kind>18.5){
+else if(kind>18.5&&kind<20.5){
   // Rubble of uneven stones (19) and cobbles (20): cells around scattered points, the mortar where two cells meet.
   vec2 size=kind==19.?vec2(.46,.27):vec2(.2,.17),q=vWall/size,at=floor(q),f=q-at,first=vec2(9.),second=vec2(9.),own=at;float d1=9.,d2=9.;
   for(int j=-1;j<2;j++)for(int i=-1;i<2;i++){vec2 g=vec2(i,j),o=g+.12+.76*vec2(hash(at+g+kind),hash((at+g)*1.7+31.))-f;float d=dot(o,o);if(d<d1){d2=d1;second=first;d1=d;first=o;own=at+g;}else if(d<d2){d2=d;second=o;}}
@@ -147,6 +147,12 @@ else if(kind==18.){
   float cleft=(1.-smoothstep(0.,.02+wide*.1,abs(grain(vAt*vec3(.2,.5,.2)+big*2.,face)-.5)))*smoothstep(.5,.66,mid);
   ink*=.7+.3*big+.3*bed+.26*(stone-.5)+.3*(fine-.5)*near_;ink*=1.-.4*cleft;ink=mix(ink,ink*vec3(1.08,1.,.88),smoothstep(.52,.7,mid)*.5);
   bend+=(vec3(bed,stone,grain(vAt*1.7+9.,face))-.5)*.8+(vec3(fine,grain(vAt*6.+3.,face),grain(vAt*5.+17.,face))-.5)*.5*near_;
+}
+else if(kind==21.){
+  // Reed: stalks down the slope, layer above layer, weathered grey and with moss.
+  float near_=1.-smoothstep(.03,.14,wide),stalk=soft(vec2(vWall.x*34.,vWall.y*2.3)),tuft=cloud(vec2(vWall.x*5.,vWall.y*1.1)),layer=fract(vWall.y/.46+(tuft-.5)*1.3);
+  ink*=.62+.5*tuft+.3*big;ink*=1.+(stalk-.5)*.55*near_;ink*=1.-(1.-smoothstep(0.,.3,layer))*.07*(1.-smoothstep(.1,.4,wide));
+  ink=mix(ink,ink*vec3(.82,.98,.6),smoothstep(.5,.72,mid)*.4);bend+=along*(stalk-.5)*.5*near_;bend.y-=(1.-smoothstep(0.,.3,layer))*.06*near_;
 }
 else if(kind==17.){
   // The front of a town house: u counts its bays, v its floors.

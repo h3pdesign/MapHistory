@@ -9,6 +9,7 @@ valkhof 5.8703 51.848 nijmegen
 montoire 0.8572 47.75
 potsdam 13.0321 52.4013 potsdam
 orangerieschloss 13.0298 52.4053 potsdam
+eiffeltower 2.2945 48.85826 paris
 marmorpalais 13.0699 52.4123 potsdam
 charlottenhof 13.0257 52.3962 potsdam
 escorial -4.1475 40.5891 escorial
@@ -42,13 +43,16 @@ sanjuan -66.12350 18.47080
 sancristobal -66.11120 18.46720
 morrohavana -82.35670 23.15050
 cabana -82.34980 23.14690
+stolberg 10.95460 51.57480
 barajas -75.53900 10.42250
 laferriere -72.24300 19.57340
 badliebenstein 10.36200 50.81776
+hameln 9.35717 52.10385 hamelin
 wilhelmsburg 10.455763 50.723083
 elisabethenburg 10.4125 50.5707
 bergpark 9.40500 51.31500 wilhelmshoehe
 herkules 9.39328 51.31612 wilhelmshoehe
+sacrecoeur 2.34303 48.88667
 lyngvig 8.10364 56.04972
 voelkerschlachtdenkmal 12.41325 51.31236
 himmelbjerget 9.68501 56.10517

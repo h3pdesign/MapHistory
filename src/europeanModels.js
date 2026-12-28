@@ -1,4 +1,4 @@
-import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,limb,pediment,put,rider,side,skirt,ringLid,ARCADE,ASHLAR,CASEMENT,FIGURES,FRENCH,GOTHIC,LATTICE,MERLONS,PORTAL,ROSE,SHINGLES,SLABS,STATUES,WINDOWS} from './cityModel.js'
+import {area,box,column,cornice,dome,drum,disc,extrude,frame,gable,hip,limb,pediment,put,rider,side,skirt,ringLid,ARCADE,ASHLAR,CASEMENT,FIGURES,FRENCH,GOTHIC,LATTICE,MERLONS,ROSE,SHINGLES,SLABS,WINDOWS} from './cityModel.js'
 
 // Buildings of European cities from the Middle Ages to the 18th century, for src/cityView.js. The options come from the
 // city file, see src/paris3d.js. o.slopes is the roof from scripts/cityhouses.py: corners as x, z and distance from the eaves.
@@ -168,7 +168,6 @@ export const european={
       if(top==='dome'){dome(m,t.x,t.z,s*.95,y+body_,tall*.08,'slate',10);spire(m,t.x,t.z,s*.35,y+tall*.93,y+tall,'slate',6)}
       else drum(m,t.x,t.z,s*1.36,0,y+body_,y+tall,ink,4)
     }
-    if(o.facade)westFront(m,f,h,y,o)
     if(o.spire){const [x,z]=spot(f,o.spire[0]*l,0);drum(m,x,z,2.4,2.2,y+ridge*.9,y+ridge+3,'slate',8);spire(m,x,z,2.4,y+ridge+3,y+o.spire[1])}
     if(o.centre&&o.domeRadius)domeOn(m,o.centre[0],o.centre[1],o.domeRadius,y,h,ridge*.9)
   },
@@ -238,19 +237,6 @@ function dormer(m,f,a,b,s,y){
 }
 // A steep roof with a short flat ridge, whichever side is longer.
 function roofOf(m,f,a,b,y,rise){a>=b?hip(m,f,-a,a,-b,b,y,rise,'slate'):hip(m,side(f),-b,b,-a,a,y,rise,'slate')}
-// The front of Notre-Dame: three portals, the row of kings, the rose between two windows, and an open gallery before the towers.
-function westFront(m,f,h,y,o){
-  const {l,w}=f,[a,b,size]=o.towers[0],s=w*size/2,half=Math.abs(b)*w+s,x=a*l-s,p=(e,v,q)=>put(f,x-e,v,y+q*h)
-  const face=(e,b0,b1,q0,q1,kind,wide,high=1)=>m.quad(p(e,b0,q0),p(e,b1,q0),p(e,b1,q1),p(e,b0,q1),STONE,kind,wide,high)
-  box(m,f,x-.9,x+s*2,-half,half,y-skirt,y+h*.6,STONE,STONE,ASHLAR,2.4,1,y)
-  const gap=half-2*s
-  for(const [c,t] of [[-half+s,s*.8],[half-s,s*.8],[0,gap*.92]]){face(1,c-t,c+t,0,.205,PORTAL,1);face(1,c-t*.86,c+t*.86,.285,.465,c?GOTHIC:ASHLAR,c?2:4,c?1:6)}
-  face(1,-half,half,.212,.272,STATUES,Math.round(half));face(1.25,-gap*.86,gap*.86,.375-gap*.86/h,.375+gap*.86/h,ROSE,1)
-  for(const q of [.206,.274,.47,.598])box(m,f,x-1.7,x,-half-.5,half+.5,y+q*h,y+q*h+.7,STONE)
-  // The gallery stands free between the towers.
-  face(1.05,-half,half,.482,.595,GOTHIC,Math.round(half*.9));box(m,f,x-1.4,x-1,-half-.2,half+.2,y+h*.608,y+h*.608+1.3,STONE,null,ARCADE,.9,1.3)
-  for(const v of [-half,-half+2*s,half-2*s,half])box(m,f,x-2.6,x,v-1,v+1,y-skirt,y+h*.47,STONE,STONE,ASHLAR,2,1,y)
-}
 // The church under the dome of the Invalides: a square of two storeys, and a front with two rows of columns to the south.
 function royalChurch(m,parts,h,y,o){
   let f=frame(parts[0].ring);if(Math.abs(f.uz)<Math.abs(f.ux))f=side(f)
