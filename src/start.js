@@ -20,7 +20,7 @@ import {exhibits} from './exhibits.js'
 import {benches} from './workshop/list.js'
 import {museums,nextMuseum} from './museums.js'
 import {stories} from './stories/index.js'
-import {castles3d} from './castles/index.js'
+import {castles3d,kindOfCastle} from './castles/index.js'
 import {startOrders} from './startOrders.js'
 import {startBusts,startHistorians} from './startHistorians.js'
 import {startRaids} from './startRaids.js'
@@ -63,7 +63,7 @@ const battleTabs=()=>startPeriods.map(({name,tone,first,fits})=>({name:t(...name
 // What the random discovery may show at once, by kind. Of the battles since 1914 only those that have a picture on this page anyway.
 const discoveries=()=>[
   battles.filter(b=>b.year<1914||startSeaBattles.includes(b.id)).map(b=>({kind:['Battle','Schlacht'],name:b.name,years:()=>yearText(b.year,language==='de'),to:'#'+b.id,image:`./battles/${b.id}-thumb.webp`})),
-  castles3d.map(c=>({kind:c.list==='monasteries'?['Monastery in 3D','Kloster in 3D']:['Castle in 3D','Burg in 3D'],name:c.name,years:()=>spanText(c.years),to:c.link,image:c.picture})),
+  castles3d.map(c=>({kind:kindOfCastle(c),name:c.name,years:()=>spanText(c.years),to:c.link,image:c.picture})),
   startCities.map(([to,image,years,name])=>({kind:['City in 3D','Stadt in 3D'],name,years:()=>spanText(years),to,image:`./start/${image}.webp`})),
   machines.map(({id,year,picture,kind})=>({kind:['Machine at work','Maschine in Bewegung'],name:kind,years:()=>year,to:links.history+'?specials='+id,image:picture})),
   startShipDetails.map(([id,name,year])=>({kind:['Ship in detail','Schiff im Detail'],name:[name,name],years:()=>year,to:links.ships+'?special='+id,image:`./ships/${id}/cover.webp`})),
@@ -246,7 +246,7 @@ export function createStart(go){
       ${stage('figures')}
       <ol>${startOrders.map(([id,year,en,de])=>`<li><a href="${order(id)}"${shows(`./start/orders/${id}.svg`,{about:'order/'+id})}><img src="./start/orders/${id}.svg" alt="" loading="lazy"><strong>${t(en,de)}</strong><small>${year<500?t('c. ','um '):''}${year}</small></a></li>`).join('')}</ol></section>`
     const cities3d=`<section class="wide" data-stage="cities"><div class="head"><div>${title({name:t('Cities in 3D','Städte in 3D'),to:startCities[0][0]})}
-        <p>${t('Fly over four great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über vier große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
+        <p>${t('Fly over five great cities as they once stood, down to the single house, and watch them grow through the years.','Fliegen Sie über fünf große Städte, wie sie einst standen, bis hinab zum einzelnen Haus, und sehen Sie zu, wie sie über die Jahre wachsen.')}</p></div></div>
       ${stage()}
       <ul class="shelf rows1 few">${cards(startCities.map(([to,image,years,name,text])=>[to,t(...name),spanText(years),`./start/${image}.webp`,shows(`./start/${image}-large.avif`,{text:t(...text)})]))}</ul></section>`
     const told=`<section class="wide" data-stage="stories" data-first><div class="head"><div>${title({name:t('Guided stories','Geführte Geschichten'),to:links.story+'?id='+stories[0].id})}

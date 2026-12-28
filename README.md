@@ -71,7 +71,7 @@ Orbiseum is an interactive atlas and a set of museums for the browser and Apple 
 </td>
 <td width="50%" valign="top">
 <a href="https://orbiseum.com/#dresden-city-3d"><img src="docs/images/dresden.webp" alt="The old town of Dresden around 1930 in 3D, seen from the Elbe"></a>
-<p><strong>Cities in 3D.</strong> Ancient <a href="https://orbiseum.com/#rome-3d">Rome</a> and <a href="https://orbiseum.com/#athens-3d">Athens</a>, <a href="https://orbiseum.com/#paris-3d">Paris around 1700</a> and <a href="https://orbiseum.com/#dresden-city-3d">Dresden from 1750 to 1944</a>, with their houses, monuments and rivers.</p>
+<p><strong>Cities in 3D.</strong> Ancient <a href="https://orbiseum.com/#rome-3d">Rome</a> and <a href="https://orbiseum.com/#athens-3d">Athens</a>, <a href="https://orbiseum.com/#paris-3d">Paris around 1700</a>, <a href="https://orbiseum.com/#dresden-city-3d">Dresden from 1750 to 1944</a> and <a href="https://orbiseum.com/#lisbon-3d">Lisbon from 1520 to 1910</a>, with their houses, monuments and rivers.</p>
 </td>
 </tr>
 <tr>
