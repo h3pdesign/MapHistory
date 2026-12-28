@@ -9,6 +9,8 @@ import {castles3d} from './castles/index.js'
 import {landModels} from './land/register.js'
 import {planeModels} from './airRegister.js'
 import {startCities} from './startCities.js'
+import {sites} from './siteMuseum/halls.js'
+import {glyph,letters} from './stones/letters.js'
 import {pieces as wars} from './worldWars/halls.js'
 import {pieces as napoleon} from './napoleonMuseum/halls.js'
 
@@ -19,7 +21,8 @@ for(const file of await readdir(new URL('public/history/',root)))if(/^index-\d+\
   for(const row of await json('public/history/'+file))events.add(row[0]+' '+row[9])
 const areas=new Set(await Promise.all((await readdir(new URL('src/maps/',root))).map(async file=>(await import('./maps/'+file)).default.area?.id)))
 const art=new Set((await json('public/art/art.json')).works.map(w=>w.id)),has=list=>{const ids=new Set(list);return id=>ids.has(id)}
-const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),city:id=>startCities.some(([link])=>link===cityLink(id))}
+const borrowable={ww:id=>wars.has(id),napoleon:id=>napoleon.has(id),art:id=>art.has(id),battle:has(battles.map(b=>b.id)),unit:has(landModels.map(u=>u.id)),plane:has(planeModels.map(p=>p.id.slice(4))),castle:has(castles3d.map(c=>c.id)),ruler:id=>busts.rome[id],historian:id=>busts.historians[id],site:id=>sites.has(id),city:id=>startCities.some(([link])=>link===cityLink(id))}
+const busts=await json('public/lineages/cut/museum.json')
 const both=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(words=>typeof words==='string'&&words.length)
 const own=Object.entries(countries).map(([id,{title,load}])=>({id,title,load}))
 async function leads(href,where){
@@ -43,6 +46,7 @@ for(const {id,title,load} of own){
       assert.ok(both(h.title)&&both(h.text)&&(typeof h.dates==='string'||both(h.dates))&&/^#[0-9a-f]{6}$/.test(h.wall),h.id)
       for(const [figure,words] of h.facts||[])assert.ok((typeof figure==='string'?/^[\d →–%]+$/.test(figure):both(figure))&&both(words),`${h.id}: ${figure}`)
       for(const [href,words,note] of h.doors||[]){assert.ok(both(words)&&both(note),href);await leads(href,h.id)}
+      assert.ok(!h.area||areas.has(h.area),h.id)
       if(h.map!==undefined)await there(`countries/${id}/maps/${h.map}.webp`)
     }
   })
@@ -70,3 +74,11 @@ for(const {id,title,load} of own){
     }
   })
 }
+test('every letter of an inscription can be drawn, and every word is explained',async()=>{
+  const {works}=(await countries.antiquity.load()).default
+  for(const {id,stone} of works.filter(w=>w.stone))for(const word of stone.words)if(word!=='/'){
+    const [carved,whole,en,de]=word
+    assert.ok(whole&&both([en,de]),`${id}: ${carved}`)
+    for(const sign of letters(carved))if(sign.c)assert.ok(glyph(sign.c)?.[1],`${id}: ${carved}`)
+  }
+})

@@ -91,6 +91,11 @@ const rooms={
     {x:800,top:810,high:150,lying:true,volumes:[{w:52,h:330,colour:'#5e2c18',label:'#3a0f0c',title:'Olaudah Equiano'},{w:42,h:290,colour:'#22452f',title:'Mary Prince',kind:'cloth',shift:8}]},
     {x:1240,top:806,high:225,volumes:[{w:54,h:216,colour:'#4b1f2d',label:'#1d1a18',title:'Frederick/Douglass',author:'1845'},{w:48,h:204,colour:'#6b4a1f',label:'#1d2a3d',title:'Harriet/Jacobs',author:'1861'}]}]},
   // The flag from heaven between Christian IV and an evening at Skagen, before them Haithabu, Kronborg and the redoubts of Dybbøl.
+  // Augustus and Hegeso, and between them the altar that the guide to inscriptions explains.
+  antiquity:{wall:['#a4512f','#43180f'],floor:['#6b4a35','#22140d'],plinth:stone,light:'#ffeccb',pieces:[
+    {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:360,top:735,high:570,wide:270},
+    {image:'countries/antiquity/large/mainz.avif',x:800,top:790,high:470,wide:390},
+    {image:'countries/antiquity/large/hegeso.avif',x:1245,top:735,high:490,wide:350}]},
   denmark:{wall:['#a23a3c','#3d1216'],floor:['#6b5038','#22160e'],plinth:stone,light:'#fff0d2',table:true,pieces:[
     {image:'countries/denmark/christian4.webp',frame:true,x:330,top:170,high:300},
     {image:'countries/denmark/dannebrog.webp',frame:true,x:760,top:150,high:340},

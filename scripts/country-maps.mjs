@@ -1,7 +1,7 @@
 // Draws the maps of the borders in the museum of a country's history, one for each hall with `map` in src/countries/ID/halls.js, from the map of History.
 //   npm install --no-save playwright && npx playwright install chromium
 //   node scripts/country-maps.mjs germany [year ...]
-// Without years it takes those that are missing. `frame` in src/countries/ID/index.js is the part of the map: [longitude, latitude, zoom]. Python with Pillow writes the files.
+// Without years it takes those that are missing. `frame` in src/countries/ID/index.js is the part of the map: [longitude, latitude, zoom]. A hall may have an area and frame of its own. Python with Pillow writes the files.
 import {execFile} from 'node:child_process'
 import {mkdir,mkdtemp,rm,stat} from 'node:fs/promises'
 import {createRequire} from 'node:module'
@@ -17,7 +17,7 @@ const server=await createServer({server:{port:4197,hmr:false,watch:null},logLeve
 await server.listen()
 const home=server.resolvedUrls.local[0],{default:country}=await server.ssrLoadModule(`/src/countries/${id}/index.js`)
 const years=[]
-for(const {map} of country.halls)if(map!==undefined&&(named.length?named.includes(String(map)):!await stat(new URL(map+'.webp',folder)).catch(()=>null)))years.push(map)
+for(const {map,area=country.area,frame=country.frame} of country.halls)if(map!==undefined&&(named.length?named.includes(String(map)):!await stat(new URL(map+'.webp',folder)).catch(()=>null)))years.push([map,area,frame])
 const bare=`#atlas .atlasMap{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:99}
   #atlas .atlasMap>:not(canvas){display:none!important}`
 const browser=await chromium.launch(),temporary=await mkdtemp(join(tmpdir(),'country-'))
@@ -36,9 +36,9 @@ await page.route(/\/src\/history\.js/,async route=>{
   if(!body.includes(from))throw Error('src/history.js has changed: no '+from)
   await route.fulfill({response:answer,body:body.replace(from,'true?[]:')})
 })
-for(const year of years){
+for(const [year,area,frame] of years){
   await page.goto('about:blank')
-  await page.goto(`${home}#history?area=${country.area}&years=${year}-${year}`,{timeout:120000})
+  await page.goto(`${home}#history?area=${area}&years=${year}-${year}`,{timeout:120000})
   await page.waitForFunction(()=>window.shotCamera&&document.querySelector('#atlas[open]:not([aria-busy])'),null,{timeout:120000})
   await page.addStyleTag({content:bare})
   await page.waitForTimeout(2500)
@@ -46,7 +46,7 @@ for(const year of years){
     const routes=document.querySelector('#allRoutes')
     if(routes?.checked)routes.click()
     window.shotCamera({lon,lat,zoom})
-  },country.frame)
+  },frame)
   // The finer borders of that year come late; then the map is drawn once more.
   await page.waitForTimeout(5000)
   await page.evaluate(()=>window.shotCamera(window.shotCamera()))
