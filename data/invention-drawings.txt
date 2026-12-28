@@ -1249,3 +1249,10 @@
 1973|Xerox Alto|personal-computer
 1975|Altair 8800|switch-computer
 1977|Three computers ready to switch on|personal-computer
+1883|Wimshurst machine|wimshurst
+1893|Tesla’s Egg of Columbus|tesla-egg
+1896|Niagara lights Buffalo|power-station
+1899|Tesla’s lightning at Colorado Springs|tesla-coil
+1901|Tesla’s Wardenclyffe Tower|tesla-tower
+1913|Tesla’s bladeless turbine|tesla-turbine
+1929|Van de Graaff generator|van-de-graaff

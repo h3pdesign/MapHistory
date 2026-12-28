@@ -118,3 +118,6 @@
 1781|Messier lists what is not a comet|1845|Lord Rosse sees a spiral of stars|The spiral was number 51 of his list.|Die Spirale war Nummer 51 seiner Liste.
 1845|Lord Rosse sees a spiral of stars|1924|Hubble finds galaxies beyond our own|Eighty years later it was clear what such spirals are.|Achtzig Jahre später war klar, was solche Spiralen sind.
 1917|The Hooker Telescope sees its first star|1924|Hubble finds galaxies beyond our own|Hubble used this telescope.|Hubble nutzte dieses Fernrohr.
+1820|Ørsted links electricity and magnetism|1820|Ampère makes two wires attract each other|Ampère finds the laws within weeks of Ørsted’s news.|Ampère findet die Gesetze wenige Wochen nach Ørsteds Nachricht.
+1831|Faraday discovers electromagnetic induction|1833|Lenz finds which way the current turns|Lenz tells which way Faraday’s currents flow.|Lenz sagt, in welche Richtung Faradays Ströme fließen.
+1911|Electricity without resistance|1933|Superconductors drive out magnetism|Superconductors do more than lose their resistance.|Supraleiter verlieren nicht nur ihren Widerstand.
