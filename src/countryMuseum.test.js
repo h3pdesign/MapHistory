@@ -10,6 +10,7 @@ import {landModels} from './land/register.js'
 import {planeModels} from './airRegister.js'
 import {startCities} from './startCities.js'
 import {sites} from './siteMuseum/halls.js'
+import {glyph,letters} from './stones/letters.js'
 import {pieces as wars} from './worldWars/halls.js'
 import {pieces as napoleon} from './napoleonMuseum/halls.js'
 
@@ -59,7 +60,8 @@ for(const {id,title,load} of own){
       for(const [words,href] of w.links||[]){assert.ok(both(words),w.id);await leads(href,w.id)}
       for(const [name,href] of w.source||[])assert.ok(name&&/^https:\/\/(?!\S*wikipedia)\S+$/.test(href),w.id)
       const [wide,high,file,,licence]=pictures[w.id]
-      assert.ok(wide>0&&high>0&&file&&/^(Public domain|CC0|CC BY(-SA)? )/.test(licence),w.id)
+      // Without a file it is a model of this site, and leads to it.
+      assert.ok(wide>0&&high>0&&(file?/^(Public domain|CC0|CC BY(-SA)? )/.test(licence):w.links?.some(([,href])=>href.startsWith('#ships?ship='))),w.id)
       await there(`countries/${id}/${w.id}.webp`)
       if(wide>460||high>560)await there(`countries/${id}/large/${w.id}.avif`)
     }
@@ -72,3 +74,11 @@ for(const {id,title,load} of own){
     }
   })
 }
+test('every letter of an inscription can be drawn, and every word is explained',async()=>{
+  const {works}=(await countries.antiquity.load()).default
+  for(const {id,stone} of works.filter(w=>w.stone))for(const word of stone.words)if(word!=='/'){
+    const [carved,whole,en,de]=word
+    assert.ok(whole&&both([en,de]),`${id}: ${carved}`)
+    for(const sign of letters(carved))if(sign.c)assert.ok(glyph(sign.c)?.[1],`${id}: ${carved}`)
+  }
+})

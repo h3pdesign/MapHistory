@@ -78,7 +78,7 @@ def main(folder,chosen):
         cut=stone(name,picture,folder)
         for size,path,options in (((760,540),f'{name}.webp',{'quality':76,'method':6}),((1300,1100),f'large/{name}.avif',{'quality':56,'speed':5})):
             small=cut.copy();small.thumbnail(size,Image.LANCZOS);small.save(f'{OUT}/{path}',**options)
-            if path[0]!='l':done[name]=[*small.size,*source]
+            if path[0]!='l':done[name]=[*small.size,*source,'cut']
         print(name,cut.size,source[1:])
     with open(table,'w',encoding='utf-8') as f:f.write('{\n'+',\n'.join(f'{json.dumps(k)}:{json.dumps(done[k],ensure_ascii=False)}' for k in sorted(done))+'\n}\n')
 

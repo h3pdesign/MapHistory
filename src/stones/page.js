@@ -2,7 +2,6 @@ import {createElement,ArrowLeft,ArrowRight,Languages,Paintbrush} from 'lucide'
 import {button,make,of,t} from '../biology/parts.js'
 import {isSign,letters,printed} from './letters.js'
 import {carve,lines} from './stone.js'
-import './stones.css'
 
 // How an inscription is shown to be read: the letters as they are carved, each word with its full form and meaning, and the translation.
 const signed=text=>text.normalize('NFC')

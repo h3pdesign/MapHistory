@@ -1,7 +1,6 @@
 import {createElement,ArrowLeft,ArrowRight,ScanText} from 'lucide'
 import {button,make,of,t} from '../biology/parts.js'
 import {carve} from './stone.js'
-import './stones.css'
 
 // The guide to Roman inscriptions: ten steps along the altar from Mainz, then the abbreviations, numbers and signs to look up.
 // words: the words of that stone, counted from 0, that a step speaks of.

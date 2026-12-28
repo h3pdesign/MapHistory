@@ -7,10 +7,10 @@ const licenceOf=licence=>licence==='Public domain'?t('public domain','gemeinfrei
 export const link=(name,href,...parts)=>Object.assign(make('a',name,...parts),{href})
 const outside=(href,...words)=>Object.assign(link('',href,...words,createElement(ExternalLink)),{target:'_blank',rel:'noopener'})
 export const isSmall=([w,h])=>w<=460&&h<=560
+/** The picture of an exhibit in its frame. Things cut out of their photograph have none. */
 export function frame(country,id,large){
-  const [w,h]=country.pictures[id]
-  // Things cut out of their photograph stand without a frame.
-  if(country.cut)return Object.assign(new Image(w,h),{src:`./countries/${country.id}/${large?`large/${id}.avif`:id+'.webp'}`,alt:'',loading:large?'eager':'lazy',decoding:'async'})
+  const [w,h,,,,cut]=country.pictures[id]
+  if(cut)return Object.assign(new Image(w,h),{className:'cmCut'+(large?' large':''),src:`./countries/${country.id}/${large?`large/${id}.avif`:id+'.webp'}`,alt:'',loading:large?'eager':'lazy',decoding:'async'})
   const little=isSmall([w,h]),el=make('span','cmFrame'+(little?' cmPortrait':'')+(large?' large':''))
   el.append(Object.assign(new Image(w,h),{src:`./countries/${country.id}/${large&&!little?`large/${id}.avif`:id+'.webp'}`,alt:'',loading:large?'eager':'lazy',decoding:'async'}))
   el.style.setProperty('--ratio',(w/h).toFixed(3))
@@ -18,11 +18,12 @@ export function frame(country,id,large){
 }
 /** own: the exhibit with its hall. row: the ids of the exhibits of that hall that have a page. visit(id) opens another one, home() goes back to the hall. */
 export function piecePage(country,own,{row,pieces,visit,home}){
-  const {hall,id}=own,at=row.indexOf(id),[,,file,author,licence]=country.pictures[id]
+  const {hall,id}=own,at=row.indexOf(id),[,,file,author,licence,cut]=country.pictures[id]
   const step=(to,icon)=>to&&Object.assign(button('icon',()=>visit(to),createElement(icon)),{title:of(pieces.get(to).name),ariaLabel:of(pieces.get(to).name)})
-  const picture=frame(country,id,true),image=picture.querySelector('img')||picture
+  const picture=frame(country,id,true)
+  const image=picture.querySelector('img')||picture
   image.alt=of(own.name)
-  if(country.cut)image.className='cmCut'+(image.width>image.height*1.8?' cmSlab':'')
+  if(image.width>image.height*1.8)image.classList.add('cmSlab')
   const links=(own.links||[]).map(([words,href])=>link('cmLink',href,of(words),createElement(ArrowRight)))
   if(own.event)links.unshift(link('cmLink','#history?event='+encodeURIComponent(own.event),createElement(MapIcon),t('On the map','Auf der Karte')))
   const text=own.stone&&country.reading(own)
@@ -33,7 +34,7 @@ export function piecePage(country,own,{row,pieces,visit,home}){
     own.unsure&&make('p','cmUnsure',make('strong','',t('What is uncertain: ','Was unsicher ist: ')),of(own.unsure)),
     links.length>0&&make('div','cmLinks',links),
     make('p','cmSource',own.source&&[t('Sources: ','Quellen: '),...own.source.flatMap(([name,href],i)=>[i?', ':'',outside(href,name)]),make('br')],
-      t('Picture: ','Bild: '),author?author+', ':'',licenceOf(licence),', ',own.shot?outside(own.shot[1],own.shot[0]):outside('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_')),'Wikimedia Commons'),country.cut&&t('. Background removed.','. Hintergrund entfernt.'))))
+      t('Picture: ','Bild: '),file?[author?author+', ':'',licenceOf(licence),', ',own.shot?outside(own.shot[1],own.shot[0]):outside('https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replaceAll(' ','_')),'Wikimedia Commons'),cut&&t('. Background removed.','. Hintergrund entfernt.')]:t('model of this site','Modell dieser Seite'))))
   el.style.setProperty('--wall',hall.wall)
   if(!text)return el
   const both=make('div','cmWithText',el,text)

@@ -7,7 +7,6 @@ midden | Meilgaard-boplads.jpg
 poskaer | Poskær Stenhus 2007.jpg
 skarpsalling | Skarpsallingkarret DO-9665 original.jpg
 hindsgavl | Hindsgavldolken - Do 2010 3259.jpg
-sunchariot | Solvognen DO-6865 2000.jpg
 egtved | DO-4368-Egtvedpigens dragt.jpg
 vekso | Veksø-hjelmene DO-2348 original.jpg
 lurs | Lur-fra-Brudevælte-mose DO-4126 original.jpg
@@ -100,7 +99,6 @@ blueroom | Anna Ancher - Sunlight in the blue room - Google Art Project.jpg
 hammershoi | Vilhelm Hammershøi, Interiør fra Strandgade 30, 1900.jpg
 women1915 | På sporet af Grundloven - Kvindetoget 01.jpg
 bohr | Niels Bohr - LOC - ggbain - 35303.jpg
-nielsen | Carl Nielsen c. 1908 - Restoration.jpg
 rasmussen | Men of the Second Thule Expedition.png
 stauning | Thorvald Stauning Speech.jpg
 april9 | Danish soldiers on 9 April 1940.jpg
@@ -115,3 +113,9 @@ bagsvaerd | Jørn Utzon (1918-2008) - Bagsværd Church (1976) - Zealand - Denmar
 greatbelt | Storebælt Bridge IX.jpg
 oresund | Øresund Bridge from the air in September 2015.jpg
 katuaq | Katuaq2008.JPG
+
+[cut]
+sunchariot | Solvognen DO-6865 2000.jpg
+
+[bust]
+nielsen | Carl Nielsen c. 1908 - Restoration.jpg

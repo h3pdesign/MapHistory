@@ -11,6 +11,7 @@ import {borrow,kindOf} from './countries/borrowed.js'
 import {countries} from './countries/index.js'
 import {frame,link,piecePage,yearOf} from './countries/page.js'
 import './countryMuseum.css'
+import './stones/stones.css'
 
 // The museum of a country's history: halls in the order of time with pictures, a map of the borders in each, and what the other parts of the site have on it.
 // The countries stand in src/countries. docs/country-museums.md tells how to add one and how its files are written.

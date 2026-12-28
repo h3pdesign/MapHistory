@@ -19,7 +19,6 @@
 .cmWithText{height:100%;overflow:auto;background:var(--surface)}
 .cmWithText>.cmPiece{height:auto;min-height:min(78vh,820px)}
 .cmWithText .cmShow{position:relative;padding:34px 20px 0;box-sizing:border-box}
-.cmCut{display:block;width:auto;height:auto;max-width:92%;max-height:min(70vh,760px);object-fit:contain;filter:drop-shadow(0 14px 14px #0008)}
 .cmWithText .cmCut{align-self:end;margin-bottom:26px}
 .cmWithText .cmCut.cmSlab{align-self:center;margin-bottom:0}
 .countryMuseum .cmLink.cmToText{margin-top:16px;border-color:var(--accent)}
@@ -87,7 +86,6 @@
   .cmWithText>.cmPiece{min-height:0}
   .cmWithText .cmShow{height:min(52dvh,420px);padding:18px 16px}
   .cmWithText .cmCut{max-height:100cqh;margin-bottom:0}
-  .cmShow .cmCut{max-height:92cqh}
   .reading{--rdWide:calc(100% - 32px);padding:26px 0 40px}
   .rdLines li{grid-template-columns:20px minmax(0,1fr);gap:2px 10px}
   .rdFull{grid-column:2}
