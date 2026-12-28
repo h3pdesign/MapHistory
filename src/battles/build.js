@@ -37,7 +37,7 @@ export function battle({id,title,grid:{gain,...grid},plan,phases,armies,units,pl
   const square=units.find(u=>u.square)
   if(square)samples.push(['Square',square.code])
   return {
-    start:0,joins:{},...rest,id,de,gain,samples,title:text(title),
+    start:0,joins:{},...rest,id,de,gain,samples,title:text(title),city:rest.city&&[rest.city[0],text(rest.city[1])],
     grid:{...grid,file:`./battles/${id}.dem`},
     plan:{...plan,image:`./battles/${id}.webp`,alt:text(plan.alt||(plan.survey?['Survey map of the battlefield, 19th century','Topografische Karte des Schlachtfelds, 19. Jahrhundert']:['Plan of the battle, 1852','Schlachtplan, 1852'])),source:plan.source&&[text(plan.source[0]),plan.source[1]],ratio:1200/plan.height,scan:plan.scan||3600},
     phases:phases.map(([time,name,note])=>[text(time),text(name),text(note)]),

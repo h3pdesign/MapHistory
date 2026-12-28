@@ -188,7 +188,7 @@ export async function packCities(out,shaders){
       await writeFile(out+'/cities/'+id+'.json',JSON.stringify({
         id,name:city.name,usual:city.usual,about:say(city.about),credit:city.sources.map(s=>s[0]),sources,streams:city.streams||{},green:got.green,middle:got.heart.map(near),fog:city.fog||[5500,19000],haze:city.haze||'#d5dfe2',grid,...(town?{town:true}:{}),...(city.fields?{fields:true}:{}),...(light?{light}:{}),river:lift,
         ground:{nx:ground.nx,ny:ground.ny,x:land.x1,z:land.z1,far:!!land.far},
-        sights:city.sights.map(([name,lon,lat,far,turn,first,tilt])=>({name,at:got.place(lon,lat).map(near),far,turn,...(Number.isFinite(first)?{first}:{}),...(tilt===undefined?{}:{tilt})})),
+        sights:city.sights.map(([name,lon,lat,far,turn,first,tilt])=>({name,at:got.place(lon,lat).map(near),far,turn,...(Number.isFinite(first)?{[city.dated?'when':'first']:first}:{}),...(tilt===undefined?{}:{tilt})})),
         // Where a guided story stands, by the longitude and latitude of its step.
         places:Object.fromEntries((await cityPlaces(id)).map(at=>[at,got.place(...at.split(',').map(Number)).map(near)])),
         solids:solid.map(s=>s.row),items:order.map(i=>used.get(i)),periods
