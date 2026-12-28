@@ -17,7 +17,7 @@ struct ShipsTV: View {
             if let data=wall.detail.flatMap(ShipDetail.of) {ShipDetailPage(data:data,tr:tr) {wall.detail=nil}}
             else if let ship=wall.current {ShipPage(ship:ship,wall:wall,tr:tr) {pages.open($0)}}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onAppear {Music.shared.set(.init(area:"P",from:1700,to:1800))}
         .onExitCommand(perform:open ? nil:wall.widen)
         .onChange(of:de,initial:true) {wall.tr=tr}
@@ -148,7 +148,7 @@ private struct ShipPage: View {
                 }
             }
         }
-        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:50).background(.white)
+        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:50).background(Color.surface)
         .onExitCommand(perform:full ? nil:{ wall.overview() })
         .onFrame(full:full,turns:true) { dt,input in
             if input.toggleFull {full.toggle()}

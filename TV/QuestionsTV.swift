@@ -75,7 +75,7 @@ struct QuestionsTV: View {
                     }.padding(.horizontal,60).padding(.vertical,50).frame(maxWidth:1200,alignment:.leading)
                 }.id(page).frame(maxWidth:.infinity,alignment:.leading).focusSection()
             }else {Text(tr("Research questions unavailable","Forschungsfragen nicht verfügbar"))}
-        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
     }
     private func row(_ id:String,_ title:String,_ note:String?=nil)->some View {
         Button {page=id} label: {

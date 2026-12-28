@@ -39,6 +39,7 @@ import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
 import {packSearch} from './tv-search.mjs'
+import {packLooks} from './tv-looks.mjs'
 import {exhibits as models} from '../src/exhibits.js'
 import {looks} from '../src/inventions/index.js'
 import {startLiners} from '../src/startLiners.js'
@@ -578,6 +579,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     linerEvents:[['1912Sinking of the Titanic','Titanic'],['1915Sinking of the Lusitania','Lusitania'],['1956The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([key,name])=>{if(!known.has(key))throw Error('Unknown event of a liner: '+key);return {event:known.get(key),name:[name,name]}})})
 }
 await packSearch(save)
+await packLooks(save)
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')

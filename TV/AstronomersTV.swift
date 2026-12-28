@@ -103,7 +103,7 @@ struct AstronomerTV: View {
         Group {
             if let at=people.firstIndex(where:{ $0.id==id }) {page(people[at],at,people,tr)}
             else {ContentUnavailableView(tr("Page not available","Seite nicht verfügbar"),systemImage:"exclamationmark.triangle")}
-        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
             .onAppear {Music.shared.set(.init(area:ScienceData.area,from:1700,to:1800))}
     }
     private func page(_ p:Astronomer,_ at:Int,_ people:[Astronomer],_ tr:Lang)->some View {

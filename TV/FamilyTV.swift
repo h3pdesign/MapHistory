@@ -43,7 +43,7 @@ struct FamilyTV: View {
                     .onExitCommand {look()}
             }
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .overlay {
             if model.failed {ContentUnavailableView(tr("The family trees could not be loaded.","Die Stammbäume konnten nicht geladen werden."),systemImage:"exclamationmark.triangle")}
             else if model.data==nil {ProgressView()}

@@ -78,7 +78,7 @@ struct ProTV: View {
             .opacity(store.purchasing==nil ? 1:0.6)
         }
         .padding(.horizontal,100).frame(maxWidth:.infinity,maxHeight:.infinity)
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .defaultFocus($focus,store.canStartTrial ? .trial:.unlock)
         .onChange(of:store.canStartTrial) {_,can in if can {focus = .trial}}
         .onChange(of:store.hasPro) {_,has in if has {unlocked()}}

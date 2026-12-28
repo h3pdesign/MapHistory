@@ -1714,6 +1714,31 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// The start page offers the six colour looks of the website. The choice stays after a new start.
+    func testLooks() {
+        func choose(_ presses:Int)->XCUIApplication {
+            let app=launch("")
+            let looks=app.buttons["looks"]
+            XCTAssertTrue(looks.waitForExistence(timeout:30))
+            focus(looks,.right,in:app)
+            remote.press(.select)
+            sleep(2)
+            // The menu begins on its first row.
+            for _ in 0..<presses {remote.press(.down)}
+            remote.press(.select)
+            sleep(3)
+            return app
+        }
+        let app=choose(1)
+        XCTAssertEqual(app.buttons["looks"].value as? String,"Parchment")
+        snapshot("Start page in parchment")
+        app.terminate()
+        let again=launch("")
+        XCTAssertTrue(again.buttons["looks"].waitForExistence(timeout:30))
+        XCTAssertEqual(again.buttons["looks"].value as? String,"Parchment")
+        again.terminate()
+        XCTAssertEqual(choose(0).buttons["looks"].value as? String,"Orbiseum green")
+    }
     /// Every result of the search has a page, and those of the newer museums open it.
     func testSearchLinks() {
         let app=launch("search/lost links")

@@ -208,7 +208,7 @@ struct TableTV: View {
                     start=TableStart(kind:near[at+way].kind,id:near[at+way].id)
                 }.id(table.kind+table.id)
             }else {ContentUnavailableView(tr("This experiment is not available","Dieses Experiment ist nicht verfügbar"),systemImage:"exclamationmark.triangle")}
-        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
     }
 }
 

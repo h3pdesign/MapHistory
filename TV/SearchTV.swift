@@ -82,7 +82,7 @@ struct SearchTV: View {
                 }else {ProgressView().frame(maxWidth:.infinity)}
             }.padding(.horizontal,90).padding(.vertical,60)
         }
-        .foregroundStyle(Color.ink).frame(maxWidth:.infinity,maxHeight:.infinity).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).frame(maxWidth:.infinity,maxHeight:.infinity).background(Color.surface).ignoresSafeArea()
         .task(id:[words,de ? "de":"en"]) {
             let words=words,de=de
             let next=await Task.detached {SearchData.find(words,german:de)}.value

@@ -256,7 +256,7 @@ struct InventionsTV: View {
                 }else {InventionPage(item:item,wall:wall,tr:tr,show:show,person:person)}
             }
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:wall.current==nil ? nil:{ wall.back() })
         .task {await wall.load(start)}
     }

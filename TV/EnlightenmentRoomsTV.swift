@@ -260,7 +260,7 @@ private struct PaperTheatre: View {
                 HStack(alignment:.bottom,spacing:46) {
                     ForEach(p.cast.indices,id:\.self) { i in
                         VStack(spacing:0) {
-                            DrawingImage(file:p.cast[i].picture,size:560,ground:.white).frame(width:236*p.cast[i].ratio,height:236).padding(6).background(.white).shadow(color:.black.opacity(0.45),radius:8,x:5,y:5)
+                            DrawingImage(file:p.cast[i].picture,size:560,ground:.white).frame(width:236*p.cast[i].ratio,height:236).padding(6).background(Color.surface).shadow(color:.black.opacity(0.45),radius:8,x:5,y:5)
                             Text(tr(p.cast[i].name)).font(.system(size:19,weight:.semibold)).foregroundStyle(.white).padding(.horizontal,12).padding(.vertical,5).background(Color(hex:"#2a1a12").opacity(0.85))
                         }
                     }

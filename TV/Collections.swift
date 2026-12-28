@@ -590,6 +590,7 @@ struct CollectionHome: View {
     @State private var privacy=false
     @State private var pro=false
     @State private var pages=Pages(CollectionHome.start)
+    @State private var look=ColourLook.now.id
     private var tr:Lang {Lang(de:de)}
     private static let sources=[
         "github.com/h3pdesign/Orbiseum · README · Sources, licences and map alignment",
@@ -623,7 +624,7 @@ struct CollectionHome: View {
         NavigationStack(path:$pages.path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:44) {
-                    StartHeader(tr:tr,credits:$credits,pro:$pro) {pages.open(.search($0))}
+                    StartHeader(tr:tr,credits:$credits,pro:$pro,choose:{ ColourLook.choose($0);look=$0 }) {pages.open(.search($0))}
                     ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
                     HStack(spacing:30) {
                         Button(tr("Privacy policy","Datenschutz")) {privacy=true}.buttonStyle(.tv).accessibilityIdentifier("privacy")
@@ -632,10 +633,11 @@ struct CollectionHome: View {
                     }.padding(.horizontal,90).focusSection()
                 }.padding(.bottom,56)
             }
-            .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+            .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
             .onAppear {Music.shared.set(.start)}
             .navigationDestination(for:Destination.self) { $0.page }
         }
+        .id(look)
         .environment(pages)
         .sheet(isPresented:$credits) {
             ScrollView {
@@ -682,6 +684,7 @@ private struct StartHeader: View {
     let tr:Lang
     @Binding var credits:Bool
     @Binding var pro:Bool
+    let choose:(String)->Void
     let search:(String)->Void
     private static let entries=StartData.shared?.entries ?? 0
     @State private var query=""
@@ -694,6 +697,9 @@ private struct StartHeader: View {
                 Spacer()
                 MusicButton(tr:tr,wide:true)
                 Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
+                Menu {
+                    Picker(tr("Colours","Farben"),selection:Binding(get:{ColourLook.now.id},set:choose)) {ForEach(ColourLook.all) { Text(tr($0.name)).tag($0.id) }}.pickerStyle(.inline)
+                } label: {Label(tr("Colours","Farben"),systemImage:"paintpalette")}.menuStyle(.button).buttonStyle(.tv).accessibilityIdentifier("looks").accessibilityValue(tr(ColourLook.now.name))
                 Button("Orbiseum Pro") {pro=true}.buttonStyle(.tv).accessibilityIdentifier("pro")
                 Button(tr("Sources","Quellen")) {credits=true}.buttonStyle(.tv)
             }.focusSection()
@@ -714,7 +720,7 @@ private struct StartHeader: View {
         .background {
             ZStack {
                 if let picture {Color.clear.overlay {Image(uiImage:picture).resizable().scaledToFill()}.clipped()}
-                LinearGradient(colors:[.white.opacity(0.94),.white.opacity(0.86),.white.opacity(0.35)],startPoint:.leading,endPoint:.trailing)
+                LinearGradient(colors:[Color.surface.opacity(0.94),Color.surface.opacity(0.86),Color.surface.opacity(0.35)],startPoint:.leading,endPoint:.trailing)
             }
         }
         .task {picture=await Task.detached {CollectionFiles.image("start-header.webp",limit:1920)}.value}

@@ -148,7 +148,7 @@ struct LineageTV: View {
             }else if missing {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
             else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:book?.open != nil ? { book?.back() }:nil)
         .task {
             guard book==nil else {return}
@@ -491,7 +491,7 @@ private struct LineagePage: View {
                 }.frame(width:480)
                 ScrollView {VStack(alignment:.leading,spacing:16) {text}.padding(14).frame(maxWidth:.infinity,alignment:.leading)}.id(p.key)
             }.focusSection()
-        }.padding(.horizontal,90).padding(.vertical,50).background(.white)
+        }.padding(.horizontal,90).padding(.vertical,50).background(Color.surface)
         .onAppear {first=true}
     }
     @ViewBuilder private var text:some View {

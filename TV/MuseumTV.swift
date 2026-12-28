@@ -154,7 +154,7 @@ struct MuseumTV: View {
             else {ProgressView().frame(maxWidth:.infinity,maxHeight:.infinity)}
         }
         .padding(.top,50).frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.topLeading)
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .task {
             guard data==nil else {return}
             let id=id

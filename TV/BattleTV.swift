@@ -369,7 +369,7 @@ struct BattlesTV: View {
                     cards(war.ids).padding(.bottom,36)
                 }
             }.padding(.horizontal,90).padding(.vertical,60)
-        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
             .onAppear {Music.shared.set(Music.Scene(area:"w",from:1800,to:1815))}
     }
     private func cards(_ ids:[String])->some View {
