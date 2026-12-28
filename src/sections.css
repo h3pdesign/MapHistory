@@ -44,11 +44,12 @@
 @media(min-width:851px){#battle.tabbed[open]{grid-template-rows:var(--head) minmax(0,1fr) auto}}
 @media(max-width:760px){#questions.tabbed[open]{grid-template-rows:var(--head) auto auto minmax(0,1fr)}}
 .studyHead{padding:12px 14px}
-#research .studyHead p,#questions .studyHead p{margin:0 0 10px;font-size:12px;font-weight:600;line-height:1.4;color:light-dark(#33506b,#a9c4dd)}
+#research .studyHead p,#questions .studyHead p,#heritage .studyHead p{margin:0 0 10px;font-size:12px;font-weight:600;line-height:1.4;color:light-dark(#33506b,#a9c4dd)}
 .studies{display:flex}
 .studies button{flex:1;height:32px!important;border:1px solid light-dark(#c6cbcf,var(--edge))!important;border-radius:8px 0 0 8px!important;font-size:12.5px;justify-content:center}
-.studies button+button{border-left:0!important;border-radius:0 8px 8px 0!important}
-#research .studies [aria-current],#questions .studies [aria-current]{background:var(--fill);color:#fff}
+.studies button+button{border-left:0!important;border-radius:0!important}
+.studies button+button:last-child{border-radius:0 8px 8px 0!important}
+#research .studies [aria-current],#questions .studies [aria-current],#heritage .studies [aria-current]{background:var(--fill);color:#fff}
 
 /* Base map: always at the foot of the panel, open on demand. */
 .baseMap{position:sticky;bottom:-21px;margin:18px -20px -21px;padding:0 20px;background:var(--surface);border-top:1px solid var(--line);z-index:1}

@@ -91,7 +91,7 @@ struct StoryTV: View {
                 way(story,i,step)
                 bar(story,i,step)
             }
-            .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+            .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
             .onPlayPauseCommand {toggle(story)}
             .defaultFocus($focus,.play)
             .onAppear {
@@ -163,7 +163,7 @@ struct StoryTV: View {
                     Button {going=false;pages.open(page)} label: {Text(tr(story.more[i].name))}.buttonStyle(.tv).focused($focus,equals:.on(i+1)).accessibilityIdentifier("storyMore")
                 }
             }
-        }.padding(26).background(.white,in:RoundedRectangle(cornerRadius:20)).shadow(color:.black.opacity(0.25),radius:20,y:8).padding(40).focusSection()
+        }.padding(26).background(Color.surface,in:RoundedRectangle(cornerRadius:20)).shadow(color:.black.opacity(0.25),radius:20,y:8).padding(40).focusSection()
     }
 }
 

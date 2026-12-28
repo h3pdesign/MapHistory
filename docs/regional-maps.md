@@ -24,7 +24,7 @@ The [GeoPackage](../public/archaeology.gpkg) contains 4,194 location records, 5,
 | Bryrup | 1,781 | 1,728 |
 | Rügen and adjacent coasts | 129 | 129 |
 
-Denmark uses the public [Fund og Fortidsminder GeoPackage](https://kulturarv.slks.dk/data) from Slots- og Kulturstyrelsen ([CC0 for register text](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-til-data/)). Inclusion is based on the register point inside the map extent. Lines and polygons share locality records. The 321 city-centre records form a subset of Aarhus. The default omits 220 administrative or non-cultural records across Denmark's two extents. No personal notes, images or private records are included.
+Denmark uses the public [Fund og Fortidsminder GeoPackage](https://kulturarv.slks.dk/data) from Slots- og Kulturstyrelsen (the agency's [rights page](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-til-data/) names no licence for the register data itself; shown with credit and links to the records). Inclusion is based on the register point inside the map extent. Lines and polygons share locality records. The 321 city-centre records form a subset of Aarhus. The default omits 220 administrative or non-cultural records across Denmark's two extents. No personal notes, images or private records are included.
 
 The [SLKS dating scheme](https://slks.dk/fileadmin/user_upload/0_SLKS/Fotos/Fortidsminder_Diger/Arkaeologi_land/Fund_og_Fortidsminder/Datering.pdf) supplies the Danish periods. Date filters match a recorded find contained within a period. Broad or multiple dates retain their own ring. A site with several finds may match more than one filter. Date ranges include the register's original broad limits.
 

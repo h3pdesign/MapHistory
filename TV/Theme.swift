@@ -26,6 +26,27 @@ struct Lang: Equatable {
     static var preferred:Bool {Locale.preferredLanguages.first?.hasPrefix("de")==true}
 }
 
+/// The colour looks of the website, packed by scripts/tv-looks.mjs from src/looks.css. The start page offers the choice, and is made anew after it.
+struct ColourLook: Sendable, Identifiable {
+    let id:String
+    let name:[String]
+    let ink,quiet,accent,accentDeep,tint,surface,hairline,edge,night:Color
+    private struct Words:Decodable {let id:String;let name:[String];let colours:[String:String]}
+    static let all:[ColourLook]=((CollectionFiles.read("looks") ?? []) as [Words]).map { w in
+        func colour(_ name:String)->Color {Color(hex:w.colours[name] ?? "#000000")}
+        return ColourLook(id:w.id,name:w.name,ink:colour("text"),quiet:colour("muted"),accent:colour("accent"),accentDeep:colour("accent-deep"),tint:colour("tint"),surface:colour("surface"),hairline:colour("line"),edge:colour("edge"),night:colour("night"))
+    }
+    private static let green=ColourLook(id:"orbiseum",name:["Orbiseum green","Orbiseum-Grün"],ink:Color(hex:"#18231f"),quiet:Color(hex:"#5a6864"),accent:Color(hex:"#116654"),accentDeep:Color(hex:"#0b4d40"),tint:Color(hex:"#e9f2ee"),surface:.white,hairline:Color(hex:"#e3e7e5"),edge:Color(hex:"#ccd5d0"),night:Color(hex:"#133e44"))
+    static let key="look"
+    private static func of(_ id:String?)->ColourLook {all.first { $0.id==id } ?? all.first ?? green}
+    /// Only the main thread draws and changes it.
+    nonisolated(unsafe) private(set) static var now=of(UserDefaults.standard.string(forKey:key))
+    @MainActor static func choose(_ id:String) {
+        now=of(id)
+        UserDefaults.standard.set(id,forKey:key)
+    }
+}
+
 extension Color {
     init(hex:String) {
         let v=UInt32(hex.dropFirst(),radix:16) ?? 0
@@ -33,15 +54,16 @@ extension Color {
         func part(_ i:UInt32)->Double {wide ? Double((v>>(8*i))&255)/255:Double((v>>(4*i))&15)/15}
         self.init(red:part(2),green:part(1),blue:part(0))
     }
-    // Shared with src/style.css
-    static let ink=Color(hex:"#18231f")
-    static let quiet=Color(hex:"#5a6864")
-    static let accent=Color(hex:"#116654")
-    static let accentDeep=Color(hex:"#0b4d40")
-    static let tint=Color(hex:"#e9f2ee")
-    static let hairline=Color(hex:"#e3e7e5")
-    static let edge=Color(hex:"#ccd5d0")
-    static let night=Color(hex:"#133e44")
+    // The colours of the chosen look.
+    static var ink:Color {ColourLook.now.ink}
+    static var quiet:Color {ColourLook.now.quiet}
+    static var accent:Color {ColourLook.now.accent}
+    static var accentDeep:Color {ColourLook.now.accentDeep}
+    static var tint:Color {ColourLook.now.tint}
+    static var surface:Color {ColourLook.now.surface}
+    static var hairline:Color {ColourLook.now.hairline}
+    static var edge:Color {ColourLook.now.edge}
+    static var night:Color {ColourLook.now.night}
     static let gold=Color(hex:"#f0b840")
 }
 
@@ -68,7 +90,7 @@ struct TVButton: ButtonStyle {
         @Environment(\.isFocused) private var focused
         @Environment(\.isEnabled) private var enabled
         private var filled:Bool {focused || style.look == .prominent}
-        private var fill:Color {focused ? .accent:style.look == .prominent ? .accentDeep:style.on ? .tint:style.look == .row ? .clear:.white}
+        private var fill:Color {focused ? .accent:style.look == .prominent ? .accentDeep:style.on ? .tint:style.look == .row ? .clear:.surface}
         var body: some View {
             let shape=RoundedRectangle(cornerRadius:style.look == .row ? 12:14)
             configuration.label
@@ -184,7 +206,7 @@ struct Workspace<Panel:View,Stage:View,Dock:View>: View {
                 panel
                     .padding(.leading,64).padding(.trailing,28).padding(.top,44)
                     .frame(width:620).frame(maxHeight:.infinity,alignment:.top)
-                    .background(.white)
+                    .background(Color.surface)
                     .focusSection()
                 Rectangle().fill(Color.hairline).frame(width:1)
             }
@@ -193,13 +215,13 @@ struct Workspace<Panel:View,Stage:View,Dock:View>: View {
                 if !full || docked {
                     Rectangle().fill(Color.hairline).frame(height:1)
                     dock.padding(.horizontal,32).padding(.top,18).padding(.bottom,36)
-                        .frame(maxWidth:.infinity).background(.white)
+                        .frame(maxWidth:.infinity).background(Color.surface)
                         .focusSection()
                 }
-            }
+            }.focusSection()
         }
         .foregroundStyle(Color.ink)
-        .background(.white)
+        .background(Color.surface)
         .ignoresSafeArea()
     }
 }
@@ -210,7 +232,7 @@ struct Card<Content:View>: View {
     var body: some View {
         VStack(alignment:.leading,spacing:12) {content}
             .padding(26)
-            .background {RoundedRectangle(cornerRadius:20).fill(.white).shadow(color:.black.opacity(0.25),radius:20,y:8)}
+            .background {RoundedRectangle(cornerRadius:20).fill(Color.surface).shadow(color:.black.opacity(0.25),radius:20,y:8)}
             .overlay(alignment:.leading) {
                 if let tone {UnevenRoundedRectangle(topLeadingRadius:20,bottomLeadingRadius:20).fill(tone).frame(width:7)}
             }
@@ -279,7 +301,7 @@ struct CoverButton: ButtonStyle {
         var body: some View {
             let shape=RoundedRectangle(cornerRadius:22)
             configuration.label.foregroundStyle(Color.ink)
-                .background(.white).clipShape(shape)
+                .background(Color.surface).clipShape(shape)
                 .overlay {shape.strokeBorder(focused ? Color.accent:.hairline,lineWidth:focused ? 5:2)}
                 .shadow(color:.black.opacity(focused ? 0.28:0.05),radius:focused ? 24:6,y:focused ? 12:3)
                 .scaleEffect(configuration.isPressed ? 0.99:focused ? 1.04:1)

@@ -9,7 +9,9 @@ struct CityTV: View {
     @AppStorage("languageDE") private var de=Lang.preferred
     private var tr:Lang {Lang(de:de)}
     private let id:String
-    init(_ id:String) {self.id=id}
+    /// The year and the place to begin with.
+    private let year,sight:Int?
+    init(_ id:String,year:Int?=nil,sight:Int?=nil) {self.id=id;self.year=year;self.sight=sight}
 
     var body: some View {
         Workspace(full:full || tale != nil) {
@@ -54,8 +56,13 @@ struct CityTV: View {
             scene?.tick(dt,input)
         }
         .onAppear {
-            if scene==nil {scene=CityScene(id)}
+            let new=scene==nil
+            if new {scene=CityScene(id)}
             scene?.open()
+            if new,let scene {
+                if let year,let i=scene.plan.periods.firstIndex(where:{ $0.year==year }) {scene.choose(i)}
+                if let sight,scene.plan.sights.indices.contains(sight) {scene.look(scene.plan.sights[sight])}
+            }
             if let plan=scene?.plan {Music.shared.set(Music.Scene(area:["rome":"R","athens":"G"][plan.id] ?? "U",from:plan.periods[0].year,to:plan.periods.last!.year))}
             #if DEBUG
             // Checks can open a moment directly, for example with -phase 3 -sight 2 -play YES -full YES.

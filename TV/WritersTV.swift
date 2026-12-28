@@ -61,7 +61,7 @@ struct WriterTV: View {
             if let at=people.firstIndex(where:{ $0.id==id }) {
                 page(people[at],at,people,tr).onAppear {Music.shared.set(.init(area:"w",from:people[at].year-20,to:people[at].year+20))}
             }else {ContentUnavailableView(tr("Page not available","Seite nicht verfügbar"),systemImage:"exclamationmark.triangle")}
-        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
     }
     private func visit(_ other:Writer) {id=other.id;work=nil}
     private func page(_ p:Writer,_ at:Int,_ people:[Writer],_ tr:Lang)->some View {

@@ -730,6 +730,42 @@ final class RemoteTests: XCTestCase {
         XCTAssertFalse(chapter.exists)
     }
 
+    /// Into the depth of a painting: a slider opens it, the one spot can be found with the arrows, and Back leads out again.
+    func testDepth() {
+        let app=launch("art/depth")
+        let work=app.buttons["work leonardo-the-last-supper"]
+        XCTAssertTrue(work.waitForExistence(timeout:20))
+        focus(work,.down,in:app)
+        remote.press(.select)
+        let step=app.staticTexts["depthStep"],next=app.buttons["depthNext"],stage=app.descendants(matching:.any)["depthStage"].firstMatch,slider=app.buttons["depth open"]
+        XCTAssertTrue(step.waitForExistence(timeout:15))
+        XCTAssertTrue(NSPredicate(format:"value BEGINSWITH '0 0'").evaluate(with:stage) || stage.waitForExistence(timeout:15))
+        sleep(3)
+        XCTAssertEqual(slider.value as? String,"0")
+        focus(slider,.up,in:app)
+        for _ in 0..<4 {remote.press(.right);usleep(400_000)}
+        XCTAssertEqual(slider.value as? String,"20")
+        focus(next,.down,in:app)
+        let first=step.label
+        for _ in 0..<4 {remote.press(.select);usleep(500_000)}
+        XCTAssertNotEqual(step.label,first)
+        sleep(3)
+        XCTAssertEqual(stage.value as? String,"-23 14")
+        snapshot("Beside the spot")
+        focus(app.buttons["depthLook"],.right,in:app)
+        remote.press(.select);sleep(1)
+        for _ in 0..<5 {remote.press(.right);usleep(250_000)}
+        for _ in 0..<3 {remote.press(.down);usleep(250_000)}
+        sleep(2)
+        XCTAssertEqual(stage.value as? String,"0 0 found")
+        snapshot("The one spot")
+        remote.press(.menu)
+        XCTAssertTrue(app.staticTexts["depthFound"].waitForExistence(timeout:10))
+        remote.press(.menu)
+        XCTAssertTrue(work.waitForExistence(timeout:10))
+        XCTAssertFalse(step.exists)
+    }
+
     /// An aircraft lets hear her engine and a galley her oars, and both fall silent again.
     func testMotors() {
         for (id,name) in [("air-b17","Engine"),("air-me262","Engine"),("victory-1795","Under way"),("rail-mallard","Under way"),("car-beetle","Engine")] {
@@ -1714,6 +1750,105 @@ final class RemoteTests: XCTestCase {
         sleep(2)
         snapshot("Krak in full screen")
     }
+    /// A single palace stands among its neighbours, and its story leads to the ground plan on the map.
+    func testCastlePlan() {
+        let app=launch("castles/sanssouci",["-names","YES"])
+        let story=app.buttons["Story"]
+        XCTAssertTrue(story.waitForExistence(timeout:60))
+        sleep(14)
+        snapshot("Sanssouci with its neighbours")
+        focus(story,.right,in:app)
+        remote.press(.select)
+        let plan=app.buttons["groundPlan"]
+        for _ in 0..<14 where !(plan.exists && plan.hasFocus) {remote.press(.down)}
+        XCTAssertTrue(plan.hasFocus)
+        snapshot("The country around Sanssouci")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Events"].waitForExistence(timeout:60))
+        sleep(12)
+        snapshot("The ground plan on the map")
+        remote.press(.menu)
+        XCTAssertTrue(plan.waitForExistence(timeout:30))
+    }
+
+    /// The start page offers the six colour looks of the website. The choice stays after a new start.
+    func testLooks() {
+        func choose(_ presses:Int)->XCUIApplication {
+            let app=launch("")
+            let looks=app.buttons["looks"]
+            XCTAssertTrue(looks.waitForExistence(timeout:30))
+            focus(looks,.right,in:app)
+            remote.press(.select)
+            sleep(2)
+            // The menu begins on its first row.
+            for _ in 0..<presses {remote.press(.down)}
+            remote.press(.select)
+            sleep(3)
+            return app
+        }
+        let app=choose(1)
+        XCTAssertEqual(app.buttons["looks"].value as? String,"Parchment")
+        snapshot("Start page in parchment")
+        app.terminate()
+        let again=launch("")
+        XCTAssertTrue(again.buttons["looks"].waitForExistence(timeout:30))
+        XCTAssertEqual(again.buttons["looks"].value as? String,"Parchment")
+        again.terminate()
+        XCTAssertEqual(choose(0).buttons["looks"].value as? String,"Orbiseum green")
+    }
+    /// Every result of the search has a page, and those of the newer museums open it.
+    func testSearchLinks() {
+        let app=launch("search/lost links")
+        let lost=app.staticTexts["lost"]
+        XCTAssertTrue(lost.waitForExistence(timeout:60))
+        XCTAssertEqual(lost.label,"0 lost ")
+        for (words,group,page) in [("fontane","writers","Theodor Fontane"),("gallbladder","biology","Gallbladder"),("euphronios","art","Euphronios")] {
+            app.terminate()
+            let app=launch("search/"+words)
+            let row=app.buttons["found "+group].firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout:60),words)
+            focus(row,.down,in:app)
+            remote.press(.select)
+            XCTAssertTrue(app.descendants(matching:.any).matching(NSPredicate(format:"label BEGINSWITH %@",page)).firstMatch.waitForExistence(timeout:20),words)
+            snapshot("Search for "+words)
+        }
+    }
+    /// All palaces of Potsdam in one landscape: one of them is chosen in the middle of the picture, and leads to its own page.
+    func testPotsdam() {
+        let app=launch("castles/potsdam",["-sight","2"])
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:60))
+        XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
+        XCTAssertTrue(app.buttons["Overview"].exists)
+        sleep(3)
+        // Full screen, a press on the palace, and back beside it.
+        remote.press(.right)
+        remote.press(.select)
+        sleep(1)
+        remote.press(.down)
+        remote.press(.select)
+        sleep(2)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["New Palace"].firstMatch.waitForExistence(timeout:10))
+        snapshot("The New Palace in the landscape")
+        remote.press(.playPause)
+        sleep(2)
+        remote.press(.playPause)
+        // Beside the picture, the card leads to the page of the palace, and its story back to the park.
+        remote.press(.menu)
+        let palace=app.buttons["palace"]
+        XCTAssertTrue(palace.waitForExistence(timeout:10))
+        focus(palace,.right,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["The castle is being built…"].waitForNonExistence(timeout:60))
+        XCTAssertFalse(app.staticTexts["The castle could not be built."].exists)
+        XCTAssertFalse(app.buttons["Overview"].exists)
+        remote.press(.right);remote.press(.right);remote.press(.select)
+        let park=app.buttons["same potsdam"]
+        focus(park,.down,in:app)
+        snapshot("The way back to the park")
+        remote.press(.select)
+        XCTAssertTrue(app.buttons["Overview"].waitForExistence(timeout:20))
+    }
     /// The museum of castles: a part of a castle in its hall, and a castle on its table.
     func testCastleMuseum() {
         let app=launch("museum/castles"),first=app.buttons["exhibit harlech"].firstMatch
@@ -1744,6 +1879,150 @@ final class RemoteTests: XCTestCase {
         // A cut shows a part too.
         let cut=launch("castles/bodiam/building")
         XCTAssertEqual(cut.staticTexts["castlePart"].waitForExistence(timeout:30) ? cut.staticTexts["castlePart"].label:"","Building site")
+    }
+    /// The museums of countries: from a hall to an exhibit, the borders, and straight to a hall by a link.
+    func testCountryMuseums() {
+        let app=launch("museum/germany"),first=app.buttons["exhibit nebra"].firstMatch
+        XCTAssertTrue(first.waitForExistence(timeout:30))
+        focus(first,.down,in:app)
+        snapshot("The first hall of German history")
+        remote.press(.select)
+        XCTAssertEqual(app.staticTexts["pieceName"].waitForExistence(timeout:20) ? app.staticTexts["pieceName"].label:"","Nebra sky disc")
+        app.terminate()
+        let borders=launch("museum/germany/borders"),year=borders.staticTexts["borderYear"]
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        XCTAssertEqual(year.label,"843")
+        focus(borders.buttons["border 3"],.down,in:borders)
+        XCTAssertEqual(year.label,"1200")
+        snapshot("The borders of 1200")
+        focus(borders.buttons["borderHall"],.up,in:borders)
+        remote.press(.select)
+        XCTAssertTrue(borders.buttons["hall 4"].waitForExistence(timeout:10))
+        sleep(2)
+        snapshot("From the borders to the hall")
+        let there=borders.buttons.matching(NSPredicate(format:"label BEGINSWITH %@","Hildegard")).firstMatch
+        XCTAssertTrue(there.exists)
+        XCTAssertLessThan(there.frame.minY,1080)
+        borders.terminate()
+        // The way from the bench to the pyramid.
+        let egypt=launch("museum/egypt/extra"),tomb=egypt.staticTexts["tombTitle"]
+        XCTAssertTrue(tomb.waitForExistence(timeout:30))
+        XCTAssertEqual(tomb.label,"A bench of brick")
+        focus(egypt.buttons["nextTomb"],.down,in:egypt)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(tomb.label,"The parts of a mastaba")
+        snapshot("The parts of a mastaba")
+    }
+    /// An inscription word by word, painted red, and the guide to reading.
+    func testInscriptions() {
+        let app=launch("piece/antiquity/mainz"),read=app.buttons["readStone"]
+        XCTAssertTrue(read.waitForExistence(timeout:30))
+        focus(read,.down,in:app)
+        remote.press(.select)
+        let next=app.buttons["wordNext"],whole=app.staticTexts["wordWhole"]
+        XCTAssertTrue(next.waitForExistence(timeout:20))
+        focus(next,.right,in:app)
+        remote.press(.select);usleep(400_000)
+        XCTAssertEqual(whole.label,"in")
+        remote.press(.select);usleep(400_000)
+        XCTAssertEqual(whole.label,"h(onorem)")
+        remote.press(.right);usleep(400_000)
+        focus(app.buttons["paintLetters"],.up,in:app)
+        remote.press(.select)
+        sleep(1)
+        snapshot("Letters painted red")
+        app.terminate()
+        let guide=launch("museum/antiquity/extra"),title=guide.staticTexts["lessonTitle"]
+        XCTAssertTrue(title.waitForExistence(timeout:30))
+        focus(guide.buttons["nextLesson"],.down,in:guide)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertEqual(title.label,"Spell the letters")
+        snapshot("Spell the letters")
+    }
+    /// The ground plan of a site: another stage, a part of it, and moving the sheet.
+    func testSites() {
+        let app=launch("site/olympia"),name=app.staticTexts["siteName"]
+        XCTAssertTrue(name.waitForExistence(timeout:30))
+        let zeus=app.buttons["part Temple of Zeus"]
+        focus(zeus,.down,in:app)
+        remote.press(.select)
+        XCTAssertEqual(app.staticTexts["partName"].waitForExistence(timeout:10) ? app.staticTexts["partName"].label:"","Temple of Zeus")
+        sleep(1)
+        snapshot("The temple of Zeus on the plan")
+        // The temple was not there yet in the first stage. The bar below the plan is one press away.
+        remote.press(.right);usleep(400_000)
+        focus(app.buttons["closer"],.right,in:app)
+        focus(app.buttons["stage 7"],.right,in:app)
+        focus(app.buttons["stage 1"],.left,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["partName"].waitForNonExistence(timeout:10))
+        snapshot("Olympia at the beginning")
+        focus(app.buttons["movePlan"],.left,in:app)
+        remote.press(.select)
+        sleep(1)
+        remote.press(.right);remote.press(.up)
+        sleep(1)
+        snapshot("Moving the plan")
+        remote.press(.menu)
+        XCTAssertTrue(name.waitForExistence(timeout:10))
+    }
+    /// A city on its table in another year, and from there into its streets in that year.
+    func testCityTables() {
+        let app=launch("citytable/rome"),year=app.staticTexts["tableYear"]
+        XCTAssertTrue(year.waitForExistence(timeout:30))
+        let first=year.label,earlier=app.buttons["table 2"]
+        focus(earlier,.left,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(year.label,first)
+        let shown=year.label
+        snapshot("Rome on its table")
+        focus(app.buttons["flyCity"],.up,in:app)
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format:"label CONTAINS %@",shown)).firstMatch.waitForExistence(timeout:60))
+        snapshot("Rome in 3D in the same year")
+    }
+    /// The leaders of the expeditions: found by a word, the statistics, and the page of a journey.
+    func testLeaders() {
+        let app=launch("leaders"),count=app.staticTexts["leaderCount"]
+        XCTAssertTrue(count.waitForExistence(timeout:30))
+        XCTAssertTrue(app.buttons["greeter darwin"].exists)
+        let all=count.label
+        focus(app.buttons["onlyTold"],.down,in:app)
+        remote.press(.select)
+        sleep(1)
+        XCTAssertNotEqual(count.label,all)
+        remote.press(.down)
+        sleep(1)
+        snapshot("Leaders with crew and supplies")
+        remote.press(.select)
+        XCTAssertTrue(app.staticTexts["leaderName"].waitForExistence(timeout:20))
+        app.terminate()
+        let numbers=launch("leaders/numbers"),name=numbers.staticTexts["timeName"]
+        XCTAssertTrue(numbers.buttons["timeLine"].waitForExistence(timeout:30))
+        focus(numbers.buttons["timeLine"],.down,in:numbers)
+        let first=numbers.buttons["timeLine"].label
+        remote.press(.right);remote.press(.right)
+        sleep(1)
+        XCTAssertNotEqual(numbers.buttons["timeLine"].label,first)
+        XCTAssertFalse(name.exists && name.label.isEmpty)
+        snapshot("The line of time")
+        for part in ["best","far","store","home","animals","finds"] {
+            focus(numbers.buttons["numbers "+part],.up,in:numbers)
+            remote.press(.select)
+            sleep(1)
+            snapshot("Numbers: "+part)
+        }
+        numbers.terminate()
+        let page=launch("leader/franklin")
+        XCTAssertEqual(page.staticTexts["leaderName"].waitForExistence(timeout:30) ? page.staticTexts["leaderName"].label:"","John Franklin")
+        focus(page.buttons["followJourney"],.right,in:page)
+        remote.press(.select)
+        XCTAssertTrue(page.staticTexts["leaderName"].waitForNonExistence(timeout:20))
+        sleep(4)
+        snapshot("Franklin on the globe")
     }
     /// The gallery of the castles leads to each of them.
     func testCastleGallery() {
@@ -2078,6 +2357,9 @@ final class RemoteTests: XCTestCase {
     func testStartGroups() {
         let app=launch()
         let tab=app.buttons.matching(NSPredicate(format:"identifier == 'history-tab' AND label BEGINSWITH 'Middle Ages'")).firstMatch
+        // The groups stand lower than the picture, beside which the way down goes on to the next section.
+        focus(app.buttons["history"],.down,in:app)
+        remote.press(.right);usleep(400_000)
         focus(tab,.down,in:app)
         remote.press(.select)
         let entry=app.buttons.matching(NSPredicate(format:"identifier == 'history-entry' AND label BEGINSWITH 'Viking'")).firstMatch
@@ -2457,8 +2739,10 @@ final class RemoteTests: XCTestCase {
         var app=launch("search/bismarck")
         let battle=app.buttons["found battles"].firstMatch
         XCTAssertTrue(battle.waitForExistence(timeout:20))
-        for group in ["events","models"] {XCTAssertTrue(app.buttons["found "+group].firstMatch.exists)}
+        for group in ["themes","events"] {XCTAssertTrue(app.buttons["found "+group].firstMatch.exists)}
         focus(battle,.down,in:app)
+        // The ships lie below the screen until the list moves.
+        XCTAssertTrue(app.buttons["found models"].firstMatch.waitForExistence(timeout:5))
         remote.press(.select)
         XCTAssertTrue(app.buttons["Phases"].waitForExistence(timeout:30))
         remote.press(.menu)

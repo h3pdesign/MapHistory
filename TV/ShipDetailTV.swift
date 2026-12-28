@@ -200,7 +200,7 @@ struct ShipDetailPage: View {
                 if !full {side.frame(width:600)}
             }
         }
-        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:44).background(.white)
+        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:44).background(Color.surface)
         .onExitCommand(perform:full ? nil:close)
         .onPlayPauseCommand {if model.order.sheet=="cross" {model.playing.toggle()}}
         .onFrame(full:full,turns:false) { dt,input in

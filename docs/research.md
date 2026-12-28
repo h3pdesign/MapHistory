@@ -28,6 +28,17 @@ For a catalogue, the outline of a symbol shows how the site is dated: black for 
 
 Files marked as synthetic are refused. A record counts if at least half of its dating interval lies in the period and the interval does not exceed the selected limit. The aoristic weight is the share of that interval within a slice. It assumes that every year is equally likely and is not a probability of use. Density also reflects survey intensity and preservation. Keep protected coordinates out of this repository, since the website is public.
 
+## Heat map of Danish sites
+
+[Open the heat map](https://orbiseum.com/#heritage) for every cultural record of the Danish national register of finds and monuments. From afar the colour shows how many different locations lie within 10 km. Closer up each record is a dot. Tap it for its finds and dates, its page in the register and its place on Google Maps. A tap on the map from afar gives the number around that point. **Period** and **Kind of site** filter both, and the scale follows. The address keeps the place and the filters, so a view can be shared.
+
+- Source: [Fund og Fortidsminder](https://kulturarv.slks.dk/data), Slots- og Kulturstyrelsen, licence of its text and positions not yet confirmed (see the agency's [rights page](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-til-data/)); h3p decided on 28 December 2026 to publish it with credit and a link to each record. Photographs and documents of the register have other terms and are not used. Positions are those that the agency publishes.
+- [heritage.py](../scripts/heritage.py) turns the agency's GeoPackage into `public/heritage/denmark.json`. To update it, download and unpack the file and run `python3 scripts/heritage.py ff.gpkg`. It needs only Python. Administrative and non-cultural records are left out.
+- [heritageData.js](../src/heritageData.js) reads, filters and counts, [heritageDots.js](../src/heritageDots.js) draws the dots on the graphics card, and [heritageTypes.js](../src/heritageTypes.js) holds the English and German names of the kinds of finds. Others keep their Danish name.
+- The count adds up cells of 1 km, so it may differ slightly from an exact circle. Records at the same position count once.
+
+Density also reflects where museums searched, where people built and where ploughing spared the monuments. Do not read it as past population.
+
 ## Research questions
 
 [Open the research questions](https://orbiseum.com/#questions) for eleven tests on how social hierarchy became established in the Neolithic, in German and English. Each question shows its expectation, an alternative explanation, the figure, the finding and its limits. The folder [forschungsfragen](../forschungsfragen/README.md) holds the rules, data, scripts and results. Rebuild with `python3 forschungsfragen/auswerten.py` (NumPy, pandas, SciPy), then `node forschungsfragen/bericht.js`. Texts live in `forschungsfragen/fragen.json` and take their numbers from the results.

@@ -150,6 +150,8 @@ export function createCastles(leave){
     lights.replaceChildren(...Object.entries(suns).map(([id,sign])=>{const b=label(button('',()=>setLight(id),icon(sign)),of(hours[id].name));b.setAttribute('aria-pressed',String(id===light));return b}))
   }
   function setCut(next,move=true){
+    // A cut may belong to a year of its own.
+    if(move&&next?.[4]!==undefined&&next[4]!==year){halt();setYear(next[4])}
     cut=next
     stage?.setCut(cut&&[cut[1],cut[2]]);stage?.select(null);told.hidden=true
     if(move&&stage)stage.look(cut?cut[3]:castle.home)
@@ -161,7 +163,7 @@ export function createCastles(leave){
     if(!cut)return
     const reach=castle.reach||150,range=Object.assign(make('input'),{type:'range',min:-reach*.8,max:reach*.8,step:.5,value:cut[2]})
     range.setAttribute('aria-label',t('Place of the cut','Lage des Schnitts'))
-    range.oninput=()=>{cut=[...cut.slice(0,2),+range.value,cut[3]];stage?.setCut([cut[1],cut[2]])}
+    range.oninput=()=>{cut=[...cut.slice(0,2),+range.value,...cut.slice(3)];stage?.setCut([cut[1],cut[2]])}
     cuts.replaceChildren(...castle.cuts.map(c=>{const b=button('',()=>setCut(c),of(c[0]));b.setAttribute('aria-pressed',String(c[0]===cut[0]));return b}),range)
   }
   /** Lets the castle rise stage by stage, from the first one again if the last is shown. */

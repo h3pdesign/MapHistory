@@ -122,7 +122,7 @@ struct RaidsTV: View {
                 }
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
-        .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .onExitCommand(perform:book?.open != nil ? { book?.back() }:nil)
         .onAppear {
             guard book==nil,let data=RaidsData.shared else {return}
@@ -421,7 +421,7 @@ private struct CityPage: View {
                     }.padding(14)
                 }.focusSection()
             }
-        }.padding(.horizontal,90).padding(.vertical,50).background(.white).id(c.key)
+        }.padding(.horizontal,90).padding(.vertical,50).background(Color.surface).id(c.key)
         .defaultFocus($map,true).onAppear {map=true}
     }
 }
@@ -471,7 +471,7 @@ private struct PlanePage: View {
                 }
             }
         }
-        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:50).background(.white)
+        .padding(.horizontal,full ? 0:90).padding(.vertical,full ? 0:50).background(Color.surface)
         .onFrame(full:full,turns:true) { dt,input in
             if input.toggleFull {full.toggle()}
             stand?.tick(dt,input)

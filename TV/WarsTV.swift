@@ -143,7 +143,7 @@ struct WarsTV: View {
                 }.padding(.horizontal,90).padding(.top,50)
             }else {ContentUnavailableView(tr("Overview not available","Übersicht nicht verfügbar"),systemImage:"exclamationmark.triangle")}
         }
-        .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.top).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
         .task {if museum==nil {museum=await Task.detached {CollectionFiles.read("museums/worldwars")}.value}}
         .onAppear {
             guard courses.isEmpty,let data else {return}

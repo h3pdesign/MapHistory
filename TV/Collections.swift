@@ -46,10 +46,11 @@ enum CollectionFiles {
 
 /// A place in the app that the start page or another view can open directly.
 enum Destination: Hashable {
-    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
+    case history(area:String,chart:String="",query:String="",event:Int?=nil,look:AtlasModel.Look?=nil),story(String,step:Int=0),bench(String,preset:String?=nil),astronomer(String),napoleon(String),slaveTrade(String),enlightenment(String),warPiece(String),piece(String,String),stone(String,String),site(String),cityTable(String),leaders(String?=nil),leader(String),writer(String,work:Int?=nil),inventions(InventionStart=InventionStart()),rulers(FamilyTrees.Start),art(ArtStart),ships(ShipStart),models(ModelsStart),moon(MoonStart),orders(OrdersStart),lineage(LineageStart),raids(RaidsStart),zeppelins(ZeppelinStart),aviation(AviationStart),wars(WarsStart),navies(NaviesStart),armies(ArmiesStart),historians(HistoriansStart),civilisations(CivStart),science(ScienceStart),expeditions(String?),journey(String),battles,battle(String,phase:Double?=nil),city(String,year:Int?=nil,sight:Int?=nil),castle(String,part:String?=nil),maps(String?),research(String?),questions,search(String),laboratory(String?),table(TableStart),museum(String,view:String?=nil)
 
     /// A page that a link of the website names, such as #moon?mission=apollo11 or #worldwars?war=2.
     init?(link:String) {
+        if let page=Self.newer(link) {self=page;return}
         if let start=MoonStart(link:link) {self = .moon(start);return}
         if let start=ShipStart(link:link) {self = .ships(start);return}
         if let start=ModelsStart(link:link) {self = .models(start);return}
@@ -94,6 +95,59 @@ enum Destination: Hashable {
         return nil
     }
 
+    /// The pages of the museums, such as #writers?writer=fontane or #biology?organ=heart.
+    private static func newer(_ link:String)->Destination? {
+        let parts=link.split(separator:"?",maxSplits:1).map(String.init),asked=URLComponents(string:"?"+(parts.dropFirst().first ?? ""))?.queryItems ?? []
+        func value(_ name:String)->String? {asked.first { $0.name==name }?.value}
+        func has(_ name:String)->Bool {asked.contains { $0.name==name }}
+        switch parts.first ?? "" {
+        case "#story": return value("id").map { .story($0) }
+        case "#writers": return value("writer").map { .writer($0) } ?? .museum("writers")
+        case "#napoleon": return value("piece").map { .napoleon($0) } ?? .museum("napoleon")
+        case "#slavetrade": return value("piece").map { .slaveTrade($0) } ?? .museum("slavetrade")
+        case "#battlefields": return value("battle").map { .battle($0) } ?? .museum("battles")
+        case "#germany","#denmark","#antiquity","#egypt":
+            let id=String(parts[0].dropFirst())
+            return value("piece").map { .piece(id,$0) } ?? .museum(id,view:value("hall").map { "halls/"+$0 })
+        case "#leaders": return value("journey").map { .leader($0) } ?? .leaders()
+        case "#sites": return value("site").map { .site($0) } ?? .museum("sites",view:value("hall").map { "halls/"+$0 })
+        case "#cities": return value("city").map { .cityTable($0) } ?? .museum("cities",view:value("hall").map { "halls/"+$0 })
+        case "#rulers": return .museum("rulers")
+        case "#aufklaerung":
+            for kind in ["person","work","journey"] {if let id=value(kind) {return .enlightenment(kind+"/"+id)}}
+            if has("schiller") {return .museum("enlightenment",view:"schiller"+(value("play").map { "/plays/"+$0 } ?? ""))}
+            return .museum("enlightenment",view:["revolution","circle"].first(where:has))
+        case "#biology":
+            if let id=value("animal") {return .table(.init(kind:"animal",id:id))}
+            if let id=value("organ") {return .table(.init(kind:"body",id:"body",part:id))}
+            return .museum("biology",view:value("part"))
+        case "#chemistry":
+            if let id=value("element") {return .table(.init(kind:"element",id:id))}
+            if let id=value("lab") {return .table(.init(kind:"chemistry",id:id))}
+            return .museum("chemistry",view:value("part"))
+        case "#worldwars":
+            if let id=value("piece") {return .warPiece(id)}
+            return value("war")==nil ? .wars(.init()):nil
+        case "#science":
+            if let id=value("astronomer") {return .astronomer(id)}
+            if has("astronomers") {return .museum("astronomers")}
+            return has("bench") ? .laboratory("open"):nil
+        case "#art","#music":
+            let mode=parts[0]=="#music" ? "musician":"artist"
+            if let id=value("person") {return .art(.init(mode:mode,person:id))}
+            if let id=value("depth") {return .art(.init(mode:"depth",depth:id))}
+            if value("show")=="depth" {return .art(.init(mode:"depth"))}
+            return value("work").map { .art(.init(work:$0)) }
+        case "#maps":
+            if let id=value("region") {return .maps(id)}
+            return has("all") ? .museum("maps"):nil
+        case "#genealogy": return value("person").map { .rulers(.init(person:$0)) }
+        case "#history": if value("specials")=="running" {return .inventions(.init(kind:"specials"))}
+            return link.hasSuffix("&orders=cards") ? .museum("orders"):nil
+        default: return nil
+        }
+    }
+
     @MainActor @ViewBuilder var page:some View {
         switch self {
         case .history(let area,let chart,let query,let event,let look): AtlasTV(area:area,chart:chart,query:query,event:event,look:look)
@@ -119,6 +173,12 @@ enum Destination: Hashable {
         case .astronomer(let id): AstronomerTV(id:id)
         case .napoleon(let id): NapoleonTV(id:id)
         case .warPiece(let id): NapoleonTV(id:id,wars:true)
+        case .piece(let museum,let id): NapoleonTV(id:id,country:museum)
+        case .stone(let museum,let id): StoneTV(museum:museum,id:id)
+        case .site(let id): SiteTV(id:id)
+        case .cityTable(let id): CityTableTV(id:id)
+        case .leaders(let view): LeadersTV(view:view)
+        case .leader(let id): LeaderTV(id:id)
         case .slaveTrade(let id): SlaveTradeTV(id:id)
         case .enlightenment(let open): EnlightenmentTV(open:open)
         case .writer(let id,let work): WriterTV(id:id,work:work)
@@ -130,7 +190,7 @@ enum Destination: Hashable {
         case .battles: BattlesTV()
         case .battle(let id,let phase): if let battle=BattleInfo.all.first(where:{ $0.id==id }) {BattleTV(battle,phase:phase)}
         case .castle(let id,let part): CastleTV(id,part:part)
-        case .city(let id): NeedsPro(title:CityPlan.title(id)) {CityTV(id)}
+        case .city(let id,let year,let sight): NeedsPro(title:CityPlan.title(id)) {CityTV(id,year:year,sight:sight)}
         case .maps(let id): RegionalTV(start:id)
         case .research(let id): if let id {ResearchTV(start:id)} else {ResearchTV()}
         case .questions: QuestionsTV()
@@ -237,19 +297,22 @@ struct Section: Identifiable {
                     Entry(title:["Museum of the Enlightenment","Museum der Aufklärung"],route:.museum("enlightenment")),Entry(title:["Schiller’s room","Schillers Zimmer"],route:.museum("enlightenment",view:"schiller")),
                     Entry(title:["Museum of the slave trade","Museum des Sklavenhandels"],route:.museum("slavetrade")),
                     Entry(title:["Battles as table models","Schlachten als Tischmodelle"],route:.museum("battles")),Entry(title:["The great astronomers","Die großen Astronomen"],route:.museum("astronomers")),
+                    Entry(title:["German history","Deutsche Geschichte"],route:.museum("germany")),Entry(title:["Danish history","Dänische Geschichte"],route:.museum("denmark")),Entry(title:["Greece and Rome","Griechenland und Rom"],route:.museum("antiquity")),
+                    Entry(title:["Reading inscriptions","Inschriften lesen"],route:.museum("antiquity",view:"extra")),Entry(title:["Egyptian museum","Ägyptisches Museum"],route:.museum("egypt")),Entry(title:["From mastaba to pyramid","Von der Mastaba zur Pyramide"],route:.museum("egypt",view:"extra")),
+                    Entry(title:["Archaeological sites","Archäologische Stätten"],route:.museum("sites")),Entry(title:["Cities on the table","Städte auf dem Tisch"],route:.museum("cities")),
                     Entry(title:["Old maps","Alte Karten"],route:.museum("maps")),Entry(title:["Art","Kunst"],route:.art(.init())),
                     Entry(title:["Open laboratory","Offenes Labor"],route:.laboratory("open")),Entry(title:["Science: please touch","Wissenschaft zum Anfassen"],route:.laboratory(nil)),Entry(title:["Inventions to use","Erfindungen zum Benutzen"],route:.laboratory("inventions")),
                     Entry(title:["Ships and vehicles","Schiffe und Fahrzeuge"],route:.ships(.init()))])
     }
     @MainActor private static var expeditions:Section {
-        let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions("cook")),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions(""))]
+        let journeys=[Entry(title:["Cook and Forster","Cook und Forster"],route:.expeditions("cook")),Entry(title:["All expeditions","Alle Expeditionen"],route:.expeditions("")),Entry(title:["The leaders","Die Leiter"],route:.leaders()),Entry(title:["In numbers","In Zahlen"],route:.leaders("numbers"))]
         let types=AtlasModel.kinds.dropFirst().map { Entry(title:$0.name,route:.expeditions($0.id)) }
         let groups=(StartData.shared?.journeys ?? []).map { group in
             Tab(name:group.name,tone:group.tone,entries:group.rows.map { Entry(title:$0.name,years:[$0.years,Lang(de:true).date($0.years)],route:.journey($0.id)) })
         }
         return Section(id:"expeditions",title:["Discovering the World","Discovering the World"],
                        text:["Voyages by sea, river, land, ice and air. Follow a journey stop by stop or compare several.","Reisen über See, Flüsse, Land, Eis und durch die Luft. Einer Reise von Station zu Station folgen oder mehrere vergleichen."],
-                       route:.expeditions(nil),entries:journeys+types,tabs:groups,first:2)
+                       route:.expeditions(nil),entries:journeys+types,tabs:groups,first:4)
     }
     private static var battles:Section {
         // Wars with few battles share a group.
@@ -388,7 +451,7 @@ struct Section: Identifiable {
     private static var atelier:Section {
         Section(id:"atelier",title:["Watch artists paint","Künstlern beim Malen zusehen"],
                 text:["In the studio the picture grows stroke by stroke. Beside it, chapters with maps tell the story of artist and work.","Im Atelier wächst das Bild Strich für Strich. Daneben erzählen Kapitel mit Karten die Geschichte von Künstler und Werk."],
-                route:.art(.init(mode:"atelier")),entries:[Entry(title:["All \(Atelier.all.count) paintings","Alle \(Atelier.all.count) Gemälde"],route:.art(.init(mode:"atelier")))]
+                route:.art(.init(mode:"atelier")),entries:[Entry(title:["All \(Atelier.all.count) paintings","Alle \(Atelier.all.count) Gemälde"],route:.art(.init(mode:"atelier"))),Entry(title:["Into the depth of six paintings","In die Tiefe von sechs Gemälden"],route:.art(.init(mode:"depth")))]
                     + ["leonardo-mona-lisa","vermeer-girl-with-a-pearl-earring","rembrandt-the-night-watch","friedrich-wanderer-above-the-sea-of-fog"].compactMap { id in
                         Atelier.of(id).map { Entry(title:$0.title,route:.art(.init(mode:"atelier",paint:id))) }
                     })
@@ -502,7 +565,7 @@ struct CollectionHome: View {
         if parts.first=="engines",parts.count>1 {return [.inventions(.init(kind:"specials",engine:String(parts[1])))]}
         if parts.first=="models" {return [.models(.init(group:parts.count>1 && parts[1] != "all" ? String(parts[1]):"",order:parts.count>2 ? String(parts[2]):"group"))]}
         if parts.first=="genealogy" {return [.rulers(.init(person:UserDefaults.standard.string(forKey:"person"),throne:parts.count>1 ? String(parts[1]):nil))]}
-        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint")))]}
+        if parts.first=="art" {return [.art(.init(mode:parts.count>1 ? String(parts[1]):"works",work:UserDefaults.standard.string(forKey:"work"),person:UserDefaults.standard.string(forKey:"person"),paint:UserDefaults.standard.string(forKey:"paint"),depth:UserDefaults.standard.string(forKey:"depth")))]}
         if parts.first=="search" {return [.search(parts.count>1 ? String(parts[1]):"")]}
         if parts.first=="moon" {return [.moon(.init(mission:UserDefaults.standard.string(forKey:"mission"),fly:UserDefaults.standard.bool(forKey:"fly"),view:parts.count>1 ? String(parts[1]):"moon",list:UserDefaults.standard.string(forKey:"list") ?? "moon"))]}
         if parts.first=="orders" {return [.orders(.init(view:parts.count>1 ? String(parts[1]):"cards",order:UserDefaults.standard.string(forKey:"order")))]}
@@ -521,6 +584,12 @@ struct CollectionHome: View {
         if ["lab","exhibit","invention","animal","body","life","touch","object","element","chemistry","mix"].contains(parts.first),parts.count>1 {return [.table(.init(kind:String(parts[0]),id:String(parts[1])))]}
         if parts.first=="museum",parts.count>1 {return [.museum(String(parts[1]),view:parts.count>2 ? String(parts[2]):nil)]}
         if parts.first=="writer",parts.count>1 {return [.writer(String(parts[1]),work:parts.count>2 ? Int(parts[2]):nil)]}
+        if parts.first=="leaders" {return [.leaders(parts.count>1 ? String(parts[1]):nil)]}
+        if parts.first=="leader",parts.count>1 {return [.leader(String(parts[1]))]}
+        if parts.first=="piece",parts.count>2 {return [.piece(String(parts[1]),String(parts[2]))]}
+        if parts.first=="stone",parts.count>2 {return [.stone(String(parts[1]),String(parts[2]))]}
+        if parts.first=="site",parts.count>1 {return [.site(String(parts[1]))]}
+        if parts.first=="citytable",parts.count>1 {return [.cityTable(String(parts[1]))]}
         if parts.first=="napoleon",parts.count>1 {return [.napoleon(String(parts[1]))]}
         if parts.first=="slavetrade",parts.count>1 {return [.slaveTrade(String(parts[1]))]}
         if parts.first=="enlightenment",parts.count>2 {return [.enlightenment(parts[1]+"/"+parts[2])]}
@@ -544,6 +613,7 @@ struct CollectionHome: View {
     @State private var privacy=false
     @State private var pro=false
     @State private var pages=Pages(CollectionHome.start)
+    @State private var look=ColourLook.now.id
     private var tr:Lang {Lang(de:de)}
     private static let sources=[
         "github.com/h3pdesign/Orbiseum · README · Sources, licences and map alignment",
@@ -564,7 +634,7 @@ struct CollectionHome: View {
         "Aarhus nye Turistforening, 1915 · AarhusWiki. P. H. Resen, 1670 · Atlas Danicus. Frems Amtskort · Generalstabens Topografiske Afdeling. US Army Map Service · 1958, 1962.",
         "Rügen · Friedrich von Hagenow, 1829 · Gustav Müller, 1890s–1900s. © OpenStreetMap contributors · openstreetmap.org/copyright · ODbL. Wikidata · CC0. OpenFreeMap · © OpenMapTiles.",
         "Study regions · Hotham, The Megalith Highway 2026 (© OpenStreetMap contributors, ODbL). p3k14c, Bird et al. 2022. XRONOS, Roe et al. 2025. © Historic England 2026, contains Ordnance Survey data © Crown copyright and database right 2026. Bilotti 2024, Riksantikvarieämbetet.",
-        "Fund og Fortidsminder · SLKS · CC0. Coordinates are approximate. Site records do not grant access.",
+        "Fund og Fortidsminder, Slots- og Kulturstyrelsen. Coordinates are approximate. Site records do not grant access.",
         "Ice of both poles · HadISST © British Crown Copyright, Met Office, Open Government Licence. TermPicks, CC BY 4.0. Greene et al. 2022, MIT. © OpenStreetMap contributors, ODbL.",
         "Portraits of the travellers · Wikimedia Commons, with author and licence beside each picture.",
         "Rulers and family trees · Wikidata, CC0. Portraits: Wikimedia Commons, with author and licence beside each picture. Cover: portraits in the public domain.",
@@ -577,7 +647,7 @@ struct CollectionHome: View {
         NavigationStack(path:$pages.path) {
             ScrollView {
                 VStack(alignment:.leading,spacing:44) {
-                    StartHeader(tr:tr,credits:$credits,pro:$pro) {pages.open(.search($0))}
+                    StartHeader(tr:tr,credits:$credits,pro:$pro,choose:{ ColourLook.choose($0);look=$0 }) {pages.open(.search($0))}
                     ForEach(Section.all) { SectionRow(section:$0,tr:tr) }.padding(.horizontal,90)
                     HStack(spacing:30) {
                         Button(tr("Privacy policy","Datenschutz")) {privacy=true}.buttonStyle(.tv).accessibilityIdentifier("privacy")
@@ -586,10 +656,11 @@ struct CollectionHome: View {
                     }.padding(.horizontal,90).focusSection()
                 }.padding(.bottom,56)
             }
-            .foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+            .foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
             .onAppear {Music.shared.set(.start)}
             .navigationDestination(for:Destination.self) { $0.page }
         }
+        .id(look)
         .environment(pages)
         .sheet(isPresented:$credits) {
             ScrollView {
@@ -636,6 +707,7 @@ private struct StartHeader: View {
     let tr:Lang
     @Binding var credits:Bool
     @Binding var pro:Bool
+    let choose:(String)->Void
     let search:(String)->Void
     private static let entries=StartData.shared?.entries ?? 0
     @State private var query=""
@@ -648,6 +720,9 @@ private struct StartHeader: View {
                 Spacer()
                 MusicButton(tr:tr,wide:true)
                 Button(de ? "English":"Deutsch") {de.toggle()}.buttonStyle(.tv)
+                Menu {
+                    Picker(tr("Colours","Farben"),selection:Binding(get:{ColourLook.now.id},set:choose)) {ForEach(ColourLook.all) { Text(tr($0.name)).tag($0.id) }}.pickerStyle(.inline)
+                } label: {Label(tr("Colours","Farben"),systemImage:"paintpalette")}.menuStyle(.button).buttonStyle(.tv).accessibilityIdentifier("looks").accessibilityValue(tr(ColourLook.now.name))
                 Button("Orbiseum Pro") {pro=true}.buttonStyle(.tv).accessibilityIdentifier("pro")
                 Button(tr("Sources","Quellen")) {credits=true}.buttonStyle(.tv)
             }.focusSection()
@@ -668,7 +743,7 @@ private struct StartHeader: View {
         .background {
             ZStack {
                 if let picture {Color.clear.overlay {Image(uiImage:picture).resizable().scaledToFill()}.clipped()}
-                LinearGradient(colors:[.white.opacity(0.94),.white.opacity(0.86),.white.opacity(0.35)],startPoint:.leading,endPoint:.trailing)
+                LinearGradient(colors:[Color.surface.opacity(0.94),Color.surface.opacity(0.86),Color.surface.opacity(0.35)],startPoint:.leading,endPoint:.trailing)
             }
         }
         .task {picture=await Task.detached {CollectionFiles.image("start-header.webp",limit:1920)}.value}

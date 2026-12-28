@@ -42,13 +42,33 @@ struct CastlePlan: Decodable, Sendable, Identifiable {
     let soil:Soil
     let sea:Sea?
     let cutStone,cutEarth:[String]?
+    /// A whole landscape with other castles in it, see CastleRegion.
+    let region:Bool?
+    /// The words for the whole of it, where it is no castle.
+    let whole:[String]?
+    /// The view of the history map with its ground plan, or of its surroundings where there is none. from: the year from which the map shows it.
+    struct Spot:Decodable,Sendable {let area:String;let at:[Double];let from:Int?;let span:[Int]?;let plan:Bool}
+    let map:Spot
+    /// The history map at this place, in the years that show it.
+    var onMap:Destination {
+        var years=AtlasData.area(map.area)?.years ?? [1000,2000]
+        years[1]=max(years[1],map.from ?? years[1])
+        if let span=map.span,span[0]>years[1] || span[1]<years[0] {years=span}
+        return .history(area:map.area,look:.init(from:years[0],to:years[1],at:map.at))
+    }
+    var all:[String] {whole ?? (region==true && !measured ? ["Overview","Überblick"]:["Whole castle","Ganze Burg"])}
+    /// The landscape that it stands in.
+    var land:String? {region==true ? id:within}
+    /// The landscape that this castle also stands in.
+    let within:String?
     var picture:String {"models/start-castle-"+id+".webp"}
     static let all:[CastlePlan]=CollectionFiles.read("castles") ?? []
 }
 
 /// A castle ready to be drawn.
 struct CastleModel: Sendable {
-    struct Item:Decodable,Sendable {let name:[String];let text:[String]?}
+    /// castle: the id of another castle that this is.
+    struct Item:Decodable,Sendable {let name:[String];let text:[String]?;var castle:String?}
     struct Mark:Sendable {let from,to,item:Int;let low,high:SIMD3<Float>}
     /// Triangles of some years. Rooms and what stands in them only show where the castle is cut open.
     struct Part:Sendable {
@@ -57,6 +77,9 @@ struct CastleModel: Sendable {
         let count:Int
         let at,side,wall,ink:Data
         let marks:[Mark]
+        /// Only in a landscape: how many triangles are at least of a size, the largest first, and the space they fill.
+        var steps:[Int]?
+        var box:(low:SIMD3<Float>,high:SIMD3<Float>)?
         func shows(_ year:Int)->Bool {years.contains(Double(year))}
     }
     /// The ground of some years: a grid of lines, with sides and a bottom, so that it can be cut.
@@ -72,10 +95,21 @@ struct CastleModel: Sendable {
     let lands:[Land]
     /// What lies around, seen from above: red for ways, green for water, blue for woods.
     let plan:Data?
+    var region:CastleRegion?
     static let planSize=2048
+
+    /// The same castle in its landscape.
+    func within(_ region:CastleRegion)->CastleModel {
+        let from=items.count
+        let others=region.parts.map { p in
+            CastleModel.Part(solid:p.solid,room:p.room,loose:p.loose,years:p.years,count:p.count,at:p.at,side:p.side,wall:p.wall,ink:p.ink,marks:p.marks.map { .init(from:$0.from,to:$0.to,item:$0.item+from,low:$0.low,high:$0.high) },steps:p.steps,box:p.box)
+        }
+        return CastleModel(parts:parts+others,items:items+region.items,lines:lines,lands:[region.land],plan:plan,region:region)
+    }
 
     func land(_ year:Int)->Int {lands.firstIndex { $0.years.contains(Double(year)) } ?? 0}
     func ground(_ land:Int,_ x:Double,_ z:Double)->Double {
+        if let region {return region.ground(x,z)}
         let n=lines.count
         func place(_ v:Double)->(Int,Double) {
             var a=0,b=n-1
@@ -90,19 +124,20 @@ struct CastleModel: Sendable {
 
 /// Builds a castle with the code of the website, src/tv/castles.js.
 enum CastleBuilder {
+    /// What a survey says of the ground around a castle.
+    struct Around:Decodable {let areas:[[[[Double]]]];let lines:[Line];let trees:[[Double]]}
+    /// [width, points]
+    struct Line:Decodable {
+        let width:Double
+        let points:[[Double]]
+        init(from decoder:Decoder) throws {
+            var list=try decoder.unkeyedContainer()
+            width=try list.decode(Double.self);points=try list.decode([[Double]].self)
+        }
+    }
     private struct Words:Decodable {
         struct Part:Decodable {let part:String;let span:[Double];let loose:Bool;let count:Int;let marks:[[Int]]}
         struct Land:Decodable {let from,last:Double}
-        struct Around:Decodable {let areas:[[[[Double]]]];let lines:[Line];let trees:[[Double]]}
-        /// [width, points]
-        struct Line:Decodable {
-            let width:Double
-            let points:[[Double]]
-            init(from decoder:Decoder) throws {
-                var list=try decoder.unkeyedContainer()
-                width=try list.decode(Double.self);points=try list.decode([[Double]].self)
-            }
-        }
         let parts:[Part]
         let items:[CastleModel.Item]
         let lines:[Double]
@@ -178,8 +213,8 @@ enum CastleBuilder {
         return .init(years:years,heights:h,at:at,side:side,index:index)
     }
     /// Port of plan() in src/castles/survey.js.
-    private static func plan(_ around:Words.Around,_ paved:Data)->Data? {
-        let size=CastleModel.planSize,side=500.0,k=Double(size)/side,wide=Int(Double(paved.count).squareRoot())
+    static func plan(_ around:Around,_ paved:Data,_ size:Int=CastleModel.planSize)->Data? {
+        let side=500.0,k=Double(size)/side,wide=Int(Double(paved.count).squareRoot())
         guard let g=CGContext(data:nil,width:size,height:size,bitsPerComponent:8,bytesPerRow:size*4,space:CGColorSpaceCreateDeviceRGB(),bitmapInfo:CGImageAlphaInfo.premultipliedLast.rawValue) else {return nil}
         g.setFillColor(red:0,green:0,blue:0,alpha:1);g.fill(CGRect(x:0,y:0,width:size,height:size))
         g.setBlendMode(.plusLighter)

@@ -8,6 +8,10 @@ struct CastleLight {
     var grass=SIMD3<Float>.zero,dry=SIMD3<Float>.zero,soil=SIMD3<Float>.zero,rock=SIMD3<Float>.zero,tree=SIMD3<Float>.zero,path=SIMD3<Float>.zero,water=SIMD3<Float>.zero
     var field=SIMD4<Float>.zero,cut=SIMD4<Float>.zero
     var fields:Float=1,around:Float=0,haze:Float=0,bright:Float=1,off:Float=0.12
+    var middle=SIMD2<Float>.zero
+    /// Middle and size of the picture of a landscape. Far away there is none.
+    var frame=SIMD4<Float>(1e9,1e9,1,1)
+    var rim:Float=1
 
     /// A colour such as "#8fb4d6" as light.
     static func ink(_ hex:String)->SIMD3<Float> {
@@ -68,21 +72,36 @@ final class CastleScene {
     @ObservationIgnored private(set) var still=0.0
     @ObservationIgnored var size=CGSize(width:1300,height:700) {didSet {if size != oldValue {changed=true}}}
     @ObservationIgnored private var building=false
+    /// Middle and reach of the light, which follows the eye through a landscape.
+    @ObservationIgnored private var lit:[Double]
 
     init?(_ id:String) {
         guard let plan=CastlePlan.all.first(where:{ $0.id==id }) else {return nil}
         self.plan=plan
         year=plan.usual;sun=plan.sun
+        lit=plan.shade ?? [0,0,plan.reach*1.25]
         pose=Pose(plan.home);want=pose
         light.high=CastleLight.ink(plan.air[0]);light.low=CastleLight.ink(plan.air[1])
         let s=plan.soil
         light.grass=CastleLight.ink(s.uGrass);light.dry=CastleLight.ink(s.uDry);light.soil=CastleLight.ink(s.uSoil);light.rock=CastleLight.ink(s.uRock)
         light.tree=CastleLight.ink(s.uTree);light.path=CastleLight.ink(s.uPath);light.water=CastleLight.ink(s.uWater)
         light.fields=Float(plan.fields);light.haze=Float(plan.haze);light.bright=Float(plan.bright)
-        let f=plan.field ?? [0,0,plan.reach*2,plan.reach*2]
+        spread(plan.field ?? [0,0,plan.reach*2,plan.reach*2])
+        shine()
+    }
+    /// Where the heights lie that dim the light from the sky: middle and size.
+    private func spread(_ f:[Double]) {
         light.field=SIMD4(Float(f[0]),Float(f[1]),Float(f[2]),Float(f[3]))
         // From 500 metres above, north at the top.
         light.above=View3D.single(simd_double4x4(SIMD4(2/f[2],0,0,0),SIMD4(0,0,-1/999,0),SIMD4(0,-2/f[3],0,0),SIMD4(-2*f[0]/f[2],2*f[1]/f[3],499/999,1)))
+    }
+    /// Light and shadow follow the eye from palace to palace, see update() in src/castles/regionView.js.
+    private func roam() {
+        let far=simd_length(pose.eye-pose.at),size=min(1100,max(plan.reach*1.25,far*0.62))
+        guard simd_length(SIMD2(pose.at.x-lit[0],pose.at.z-lit[1]))>lit[2]*0.35 || size>lit[2]*1.5 || size<lit[2]*0.6 else {return}
+        lit=[pose.at.x,pose.at.z,size]
+        let f=plan.field ?? [0,0,plan.reach*2,plan.reach*2]
+        spread([lit[0],lit[1],f[2],f[3]])
         shine()
     }
     var stage:CastlePlan.Stage {plan.stages.first { $0.year==year } ?? plan.stages[0]}
@@ -94,21 +113,32 @@ final class CastleScene {
         guard model==nil,!building else {return}
         building=true
         Task {
-            let made=await CastleBuilder.make(plan.id)
+            let name=plan.land,id=plan.id
+            async let land=name==nil ? nil:CastleRegion.load(name!,around:id)
+            var made=await CastleBuilder.make(id)
+            @MainActor func show(_ model:CastleModel) {
+                if let region=model.region {light.frame=region.grounds[0].frame}
+                self.model=model
+                light.around=model.plan==nil ? 0:Float(plan.side)
+                settle()
+            }
+            // A palace shows at once, and its neighbours join it as soon as they are there.
+            if plan.region != true,let made {building=false;show(made)}
+            if name != nil {
+                if let region=await land {made=made?.within(region)} else if plan.region==true {made=nil}
+            }
             building=false
             guard let made else {failed=true;return}
-            model=made
-            light.around=made.plan==nil ? 0:Float(plan.side)
-            settle()
+            if model==nil || made.region != nil {show(made)}
         }
     }
 
     // What shows ----------------------------------------------------------------------------
 
     private func shine() {
-        let c=plan.shade ?? [0,0,plan.reach*1.25],to=SIMD3(c[0],0,c[1]),way=Self.way(sun[0],sun[1])
+        let c=lit,to=SIMD3(c[0],0,c[1]),way=Self.way(sun[0],sun[1]),deep=max(900,c[2]*3)
         light.sun=SIMD3<Float>(way)
-        light.shadow=View3D.single(View3D.flat(c[2],300,1500)*View3D.look(to+way*900,to))
+        light.shadow=View3D.single(View3D.flat(c[2],min(300,deep-c[2]*2),max(1500,deep+c[2]*2))*View3D.look(to+way*deep,to))
         version+=1;changed=true
     }
     private func settle() {
@@ -188,9 +218,11 @@ final class CastleScene {
     var closest:Bool {want.far<14}
     private func held(_ p:Pose)->Pose {
         var p=p
-        p.far=max(6,min(plan.farthest,p.far));p.up=max(0.6,min(88,p.up))
+        p.far=max(6,min(model?.region != nil ? 4200:plan.farthest,p.far));p.up=max(0.6,min(88,p.up))
         let pan=plan.pan ?? [-900,-900,900,900]
-        p.at.x=max(pan[0],min(pan[2],p.at.x));p.at.z=max(pan[1],min(pan[3],p.at.z))
+        // 200 metres stay between the eye and the end of a landscape.
+        let r=model?.region?.grounds[0],w=r.map { $0.x+200 } ?? pan[0],e=r.map { $0.x+$0.wide-200 } ?? pan[2],n=r.map { $0.z+200 } ?? pan[1],s=r.map { $0.z+$0.deep-200 } ?? pan[3]
+        if plan.region != true || r != nil {p.at.x=max(w,min(e,p.at.x));p.at.z=max(n,min(s,p.at.z))}
         return p
     }
 
@@ -220,12 +252,33 @@ final class CastleScene {
         let rested=still>0.12 && still-dt<=0.12
         guard moved || changed || rested else {return}
         changed=false
+        if model.region != nil {roam()}
         var eye=pose.eye
         eye.y=max(eye.y,model.ground(land,eye.x,eye.z)+1.7)
         let near=max(0.3,min(8,simd_length(eye-pose.at)*0.03)),aspect=max(0.1,size.width/max(1,size.height))
         through=View3D.perspective(38*Double.pi/180,aspect,near,30000)*View3D.look(eye,pose.at)
         light.view=View3D.single(through);light.eye=SIMD3<Float>(eye)
         frame &+= 1
+    }
+    /// How many corners of a part are drawn. From afar those are left out that would be smaller than a third of a point.
+    func count(_ p:CastleModel.Part)->Int {
+        guard let steps=p.steps,let box=p.box else {return p.count}
+        let far=max(30,Double(simd_length(SIMD3<Float>(eye)-(box.low+box.high)/2)-simd_length(box.high-box.low)*0.3)),pixel=2*tan(19*Double.pi/180)/max(1,size.height)
+        return 3*steps[max(0,min(63,Int((log2(pow(far*pixel,2)*0.3+1e-9)*2).rounded())+42))]
+    }
+    /// Whether a box can be in the picture.
+    func sees(_ low:SIMD3<Float>,_ high:SIMD3<Float>)->Bool {
+        let m=light.view.transpose
+        for plane in [m[3]+m[0],m[3]-m[0],m[3]+m[1],m[3]-m[1]] {
+            let far=SIMD3(plane.x>0 ? high.x:low.x,plane.y>0 ? high.y:low.y,plane.z>0 ? high.z:low.z)
+            if simd_dot(plane,SIMD4(far,1))<0 {return false}
+        }
+        return true
+    }
+    /// Whether a box throws a shadow into the light, which reaches only part of a landscape.
+    func lights(_ low:SIMD3<Float>,_ high:SIMD3<Float>)->Bool {
+        let r=Float(lit[2]*1.5),x=Float(lit[0]),z=Float(lit[1])
+        return high.x>x-r && low.x<x+r && high.z>z-r && low.z<z+r
     }
     /// The way back from the picture into the world.
     var back:simd_float4x4 {View3D.single(through.inverse)}

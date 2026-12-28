@@ -491,7 +491,7 @@ private struct ResearchCard: View {
             Text(tr("Aoristic weight","Aoristisches Gewicht")+" · 4000–1701"+tr(" BCE"," v. Chr.")).font(.small)
             Bars(values:item.weights,slice:model.slice).frame(height:60)
             if let study=model.study,study.cited.indices.contains(item.record.cited) {
-                Text(study.register ? "Fund og Fortidsminder · SLKS · CC0":study.cited[item.record.cited]).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(2)
+                Text(study.register ? "Fund og Fortidsminder, Slots- og Kulturstyrelsen":study.cited[item.record.cited]).font(.system(size:19)).foregroundStyle(Color.quiet).lineLimit(2)
             }
             if interactive {
                 HStack {Spacer();IconButton(title:tr("Close","Schließen"),icon:"xmark") {model.selected=nil}}

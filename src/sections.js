@@ -15,9 +15,9 @@ const tabs=[
   ['genealogy',Network,['Genealogy','Genealogie'],['Rulers and family trees','Herrscher und Stammbäume'],true],
   ['art',Palette,['Art','Kunst'],['Art and music','Kunst und Musik'],true]
 ]
-const studies=[['research',['Site map','Fundkarte']],['questions',['Questions','Fragen']]]
+const studies=[['research',['Site map','Fundkarte']],['heritage',['Denmark','Dänemark']],['questions',['Questions','Fragen']]]
 // Views that belong to a tab without being its own.
-const belongs={leaders:'expeditions',battlefields:'battles',writers:'art',aufklaerung:'art',questions:'research',music:'art',ships:'models',castles:'models',cities:'models',sites:'models',denmark:'history',germany:'history',compare:'models'}
+const belongs={leaders:'expeditions',battlefields:'battles',writers:'art',aufklaerung:'art',questions:'research',heritage:'research',music:'art',ships:'models',castles:'models',cities:'models',sites:'models',denmark:'history',germany:'history',compare:'models'}
 let current
 const buttons=[],menus=[]
 export function markSection(id){

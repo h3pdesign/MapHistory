@@ -166,7 +166,7 @@ struct SlaveTradeTV: View {
         Group {
             if let at=all.firstIndex(where:{ $0.id==id }) {page(all[at],at,all,tr)}
             else {ContentUnavailableView(tr("Page not available","Seite nicht verfügbar"),systemImage:"exclamationmark.triangle")}
-        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.frame(maxWidth:.infinity,maxHeight:.infinity).foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
             .onAppear {Music.shared.set(.init(area:"ť",from:1700,to:1850))}
     }
     private func open(_ next:String) {told=nil;id=next}

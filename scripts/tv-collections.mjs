@@ -18,6 +18,8 @@ import {packMaps,packMotors} from './tv-maps.mjs'
 import {driveOf,driveText,fielded} from '../src/motors.js'
 import {packCastles} from './tv-castles.mjs'
 import {packCities} from './tv-cities.mjs'
+import {packCountries} from './tv-countries.mjs'
+import {packLeaders} from './tv-leaders.mjs'
 import {packModels} from './tv-models.mjs'
 import {packBiology} from './tv-biology.mjs'
 import {packMuseums} from './tv-museums.mjs'
@@ -29,6 +31,7 @@ import {calibreOf} from '../src/battleSound.js'
 import {packLineages} from './tv-lineages.mjs'
 import {packRaids} from './tv-raids.mjs'
 import {packWars} from './tv-wars.mjs'
+import {packCityTables,packSites} from './tv-sites.mjs'
 import {packHistorians} from './tv-historians.mjs'
 import {packCivilisations} from './tv-civilisations.mjs'
 import {packScience} from './tv-science.mjs'
@@ -39,6 +42,7 @@ import {packZeppelins} from './tv-zeppelins.mjs'
 import {packAviation} from './tv-aviation.mjs'
 import {packEngines} from './tv-engines.mjs'
 import {packSearch} from './tv-search.mjs'
+import {packLooks} from './tv-looks.mjs'
 import {exhibits as models} from '../src/exhibits.js'
 import {looks} from '../src/inventions/index.js'
 import {startLiners} from '../src/startLiners.js'
@@ -54,6 +58,7 @@ import {trainFacts,trainModels} from '../src/trains/data.js'
 import {rocketNames} from '../src/modelsData.js'
 import {KEEL,SHIP,keel,vesselFor,vessels} from '../src/ships.js'
 import {ateliers} from '../src/ateliers/index.js'
+import {packDepths} from './tv-depths.mjs'
 import {groups as families} from '../src/ordersMap.js'
 import {orderColours} from '../src/orderColours.js'
 import {habit} from '../src/habits.js'
@@ -413,7 +418,10 @@ for(const name of ['stcroix','stthomas'])await copy(`danishcolonies/${name}.webp
         best:best.filter(house=>house[0]===k).map(([,first,last,lon,lat,name,german])=>({first,last:last||undefined,at:[lon,lat],name:[name,german].map(n=>n.split(' · ').at(-1))}))}
     })})
 }
-await packMuseums({out,save,pair,families,run,sips,known})
+const busts=await packMuseums({out,save,pair,families,run,sips,known})
+await packLeaders({out,save,rows:index,pair,english,copy,mkdir})
+await packCountries({out,save,known,busts,run,sips})
+await packSites({out,save,rows})
 await packStories({out,save,copy,known})
 await packSlaveTrade({out,save,known})
 await packEnlightenment({out,save,known,paint:async(svg,name,wide,high,size)=>{
@@ -437,6 +445,7 @@ await packBiology({out,save,copy,known,run,sips})
   }
   await save('art/ateliers',stories)
 }
+await packDepths({out,save,copy,mkdir})
 // The family trees: the data, the layout of the website as a plain script and the colours of the houses.
 const trees=await readFile('src/familyTree.js','utf8'),tones=(await readFile('src/genealogy.js','utf8')).match(/^const tones=(\[.*\])$/m)
 if(!tones||/^import /m.test(trees))throw Error('Family trees not found as expected')
@@ -578,6 +587,7 @@ await save('inventions',{subjects:browse.subjects.map(([id,...name])=>({id,name}
     linerEvents:[['1912Sinking of the Titanic','Titanic'],['1915Sinking of the Lusitania','Lusitania'],['1956The Andrea Doria and the Stockholm collide','Andrea Doria']].map(([key,name])=>{if(!known.has(key))throw Error('Unknown event of a liner: '+key);return {event:known.get(key),name:[name,name]}})})
 }
 await packSearch(save)
+await packLooks(save)
 await save('studies',[...studies,...registers].map(([r,m])=>({id:r.id,title:r.title,register:m.kind==='register'})))
 for(const id of ['header','history','expeditions','battles','maps','research','genealogy','art','music','weimar','inventions','register','moon','raids','worldwars','seabattles','navies','armies','liners','historians','civilisations','science','zeppelins','aviation','enlightenment'])await copy('start/'+id+'.webp','start-'+id+'.webp')
 await copy('start/firing/cover.webp','start-firing.webp')
@@ -724,7 +734,7 @@ const afloat=(await load('public/ships/details.json')).ships
 await packSea(out,atSea,null,await load('public/ships/models.json'),Object.fromEntries(Object.entries(afloat).filter(([,d])=>d.model?.own).map(([id,d])=>[id,d.model])))
 await packGuns(out,[...onLand])
 await packLandscapes(out,fields)
-await packCities(out)
+await packCityTables({out,save,told:await packCities(out)})
 await packCastles(out)
 
 // Research questions. The web figures are plain SVG, reduced here to shapes the TV can draw.

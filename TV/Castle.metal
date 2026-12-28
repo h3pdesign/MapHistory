@@ -15,6 +15,12 @@ struct Light {
     float fields,around,haze,bright;
     /// How far the shadow is moved off a surface, in metres.
     float off;
+    /// Middle of the plan of the ground, see src/castles/regionView.js.
+    float2 middle;
+    /// Middle and size of the picture of a whole region, far away where there is none.
+    float4 frame;
+    /// 0 for a finer land within a region, which does not fade at its edge.
+    float rim;
 };
 constexpr sampler smooth(filter::linear,mip_filter::linear,address::clamp_to_edge,max_anisotropy(4));
 constexpr sampler dark(filter::linear,address::clamp_to_edge,compare_func::less_equal);
@@ -58,7 +64,7 @@ static bool gone(float3 at,constant Light &light) {return dot(at,light.cut.xyz)+
 /// The website's paint. vAt is the place, vFace the direction of the surface, bend tilts it.
 struct Painter {
     constant Light &light;
-    texture2d<float> heights,plan;
+    texture2d<float> heights,plan,wide;
     float3 vAt,vFace;
     float4 vInk;
     float2 vWall;
@@ -220,12 +226,12 @@ else if(kind==16.){
 float big=cloud(vAt.xz*.012),mid=cloud(vAt.xz*.11+big*5.),fine=cloud(vAt.xz*1.1),steep=1.-face.y;
 float3 ink=mix(light.grass,light.dry,smoothstep(.3,.68,mid*.55+big*.5));ink=mix(ink,light.soil,smoothstep(.5,.72,fine*.35+mid*.65)*.65);
 float rocks=smoothstep(.16,.42,steep+(fine-.5)*.25);ink=mix(ink,light.rock*(.75+.5*cloud(vAt.xy*float2(.7,2.4)+vAt.z*.7)),rocks);
-float d=length(vAt.xz);
+float2 rim_=abs(vAt.xz-light.frame.xy)/light.frame.zw*2.;float in_=1.-smoothstep(.95,1.,max(rim_.x,rim_.y)*light.rim),d=length(vAt.xz)*(1.-in_);
 // Fields and groves on the gentle ground further away.
 float2 plot=vAt.xz/float2(92.,61.)+cloud(vAt.xz*.003)*4.;float tone=hash(floor(plot));float2 e=min(fract(plot),1.-fract(plot));
 float field=smoothstep(330.,620.,d)*(1.-smoothstep(.05,.2,steep))*light.fields;ink=mix(ink,mix(ink,mix(light.grass*.72,light.dry*1.12,tone),.72),field);ink*=1.-field*.3*(1.-smoothstep(.0,.045,min(e.x,e.y)))*(1.-smoothstep(2000.,5000.,d));
 float grove=smoothstep(.56,.7,cloud(vAt.xz*.006+9.)*.7+soft(vAt.xz*.05)*.3)*smoothstep(280.,520.,d);ink=mix(ink,light.tree*(.6+.8*soft(vAt.xz*.17)),grove*.8);
-float4 lies=max(abs(vAt.x),abs(vAt.z))<light.around*.5?plan.sample(smooth,vAt.xz/light.around*float2(1.,1.)+.5):float4(0.);
+float2 near_=vAt.xz-light.middle;float4 lies=light.around>0.&&max(abs(near_.x),abs(near_.y))<light.around*.5?plan.sample(smooth,near_/light.around*float2(1.,1.)+.5):in_>0.?wide.sample(smooth,(vAt.xz-light.frame.xy)/light.frame.zw*float2(1.,1.)+.5):float4(0.);
 ink=mix(ink,light.tree*(.55+.5*mid),lies.b*.85*(1.-rocks));
 ink=mix(ink,light.path*(.8+.3*fine)*(.88+.24*mid),smoothstep(.35,.65,lies.r+(fine-.5)*.2)*.92);
 float wet=smoothstep(.4,.6,lies.g)*(1.-smoothstep(.1,.25,steep));
@@ -252,16 +258,35 @@ vertex Stone castleStone(uint id [[vertex_id]],constant Light &light [[buffer(0)
     o.wall=wall[id];
     return o;
 }
+/// A tree of a wood: its place and height, and its colour. The corners are those of a tree 1 high.
+static float3 grown(float3 at,float4 tree) {
+    // Turned by its place, so that no two beside each other look the same.
+    float a=fract(sin(tree.x*12.9898f+tree.z*78.233f)*437.5f)*6.283f,c=cos(a),s=sin(a),w=tree.w*(.85f+.3f*fract(a*7));
+    return tree.xyz+float3((at.x*c-at.z*s)*w,at.y*tree.w,(at.x*s+at.z*c)*w);
+}
+vertex Stone castleTree(uint id [[vertex_id]],uint n [[instance_id]],constant Light &light [[buffer(0)]],const device packed_float3 *at [[buffer(1)]],const device packed_char4 *side [[buffer(2)]],const device packed_float2 *wall [[buffer(3)]],const device packed_uchar4 *ink [[buffer(4)]],const device packed_float4 *trees [[buffer(5)]],const device packed_uchar4 *inks [[buffer(6)]]) {
+    Stone o;
+    float4 tree=trees[n];
+    o.at=grown(at[id],tree);
+    o.place=light.view*float4(o.at,1);
+    float a=fract(sin(tree.x*12.9898f+tree.z*78.233f)*437.5f)*6.283f,c=cos(a),s=sin(a);
+    float3 d=float3(char4(side[id]).xyz)/127;
+    o.side=float3(d.x*c-d.z*s,d.y,d.x*s+d.z*c);
+    o.ink=float4(float3(uchar4(inks[n]).xyz)/255,float(uchar4(ink[id]).w)/255);
+    o.wall=wall[id]*tree.w;
+    return o;
+}
 /// Only the place of a point: for shadows, heights and the counting at a cut.
 struct Bare {float4 place [[position]];float3 at;};
 vertex Bare castleBare(uint id [[vertex_id]],constant Light &light [[buffer(0)]],const device packed_float3 *at [[buffer(1)]]) {return {light.view*float4(float3(at[id]),1),at[id]};}
 vertex Bare castleShade(uint id [[vertex_id]],constant Light &light [[buffer(0)]],const device packed_float3 *at [[buffer(1)]]) {return {light.shadow*float4(float3(at[id]),1),at[id]};}
 vertex Bare castleAbove(uint id [[vertex_id]],constant Light &light [[buffer(0)]],const device packed_float3 *at [[buffer(1)]]) {return {light.above*float4(float3(at[id]),1),at[id]};}
+vertex Bare castleTreeShade(uint id [[vertex_id]],uint n [[instance_id]],constant Light &light [[buffer(0)]],const device packed_float3 *at [[buffer(1)]],const device packed_float4 *trees [[buffer(5)]]) {float3 p=grown(at[id],trees[n]);return {light.shadow*float4(p,1),p};}
 fragment void castleShadeCut(Bare in [[stage_in]],constant Light &light [[buffer(0)]]) {if(gone(in.at,light)) discard_fragment();}
 fragment float castleHeight(Bare in [[stage_in]]) {return in.at.y;}
 
 static float4 stone(Stone in,bool front,bool room,constant Light &light,depth2d<float> shade,texture2d<float> heights) {
-    Painter p{light,heights,heights,in.at,in.side,in.ink,in.wall,float3(0),float3(0),1};
+    Painter p{light,heights,heights,heights,in.at,in.side,in.ink,in.wall,float3(0),float3(0),1};
     p.stone(room);
     float3 side=normalize(in.side);
     if(!front) side=-side;
@@ -281,21 +306,21 @@ struct Ground {float4 place [[position]];float3 at,side;};
 vertex Ground castleGround(uint id [[vertex_id]],constant Light &light [[buffer(0)]],const device packed_float3 *at [[buffer(1)]],const device packed_float3 *side [[buffer(2)]]) {
     return {light.view*float4(float3(at[id]),1),at[id],side[id]};
 }
-static float4 ground(Ground in,constant Light &light,depth2d<float> shade,texture2d<float> heights,texture2d<float> plan) {
-    Painter p{light,heights,plan,in.at,in.side,float4(0),float2(0),float3(0),float3(0),1};
+static float4 ground(Ground in,constant Light &light,depth2d<float> shade,texture2d<float> heights,texture2d<float> plan,texture2d<float> wide) {
+    Painter p{light,heights,plan,wide,in.at,in.side,float4(0),float2(0),float3(0),float3(0),1};
     p.ground();
     float3 side=normalize(in.side);
     return finished(p.colour,p.air,normalize(side+p.bend),side,in.at,light,shade);
 }
-fragment float4 castleGroundInk(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]]) {return ground(in,light,shade,heights,plan);}
-fragment float4 castleGroundCut(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]]) {
+fragment float4 castleGroundInk(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]],texture2d<float> wide [[texture(3)]]) {return ground(in,light,shade,heights,plan,wide);}
+fragment float4 castleGroundCut(Ground in [[stage_in]],constant Light &light [[buffer(0)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]],texture2d<float> plan [[texture(2)]],texture2d<float> wide [[texture(3)]]) {
     if(gone(in.at,light)) discard_fragment();
-    return ground(in,light,shade,heights,plan);
+    return ground(in,light,shade,heights,plan,wide);
 }
 /// The sea around a castle.
 fragment float4 castleSea(Bare in [[stage_in]],constant Light &light [[buffer(0)]],constant float3 &ink [[buffer(1)]],depth2d<float> shade [[texture(0)]],texture2d<float> heights [[texture(1)]]) {
     if(gone(in.at,light)) discard_fragment();
-    Painter p{light,heights,heights,in.at,float3(0,1,0),float4(0),float2(0),float3(0),float3(0),1};
+    Painter p{light,heights,heights,heights,in.at,float3(0,1,0),float4(0),float2(0),float3(0),float3(0),1};
     p.sea(ink);
     return finished(p.colour,p.air,normalize(float3(0,1,0)+p.bend),float3(0,1,0),in.at,light,shade);
 }

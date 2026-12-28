@@ -117,7 +117,9 @@ function weave(m,from,to){
   return out
 }
 
+/** Returns what the museum of cities needs of each city, see scripts/tv-sites.mjs. */
 export async function packCities(out,shaders){
+  const told=[]
   if(out)await mkdir(out+'/cities',{recursive:true})
   const kept=Object.fromEntries(['document','innerWidth','innerHeight','CityRenderer','CityControls','ResizeObserver','fetch','devicePixelRatio','localStorage','matchMedia'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]))
   const set=(k,v)=>Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true})
@@ -193,10 +195,12 @@ export async function packCities(out,shaders){
         places:Object.fromEntries((await cityPlaces(id)).map(at=>[at,got.place(...at.split(',').map(Number)).map(near)])),
         solids:solid.map(s=>s.row),items:order.map(i=>used.get(i)),periods
       }))
+      told.push({id,ages:city.ages||[city],periods:city.periods,sights:city.sights.map(([name,,,,,first])=>({name,...(Number.isFinite(first)?{[city.dated?'when':'first']:first}:{})}))})
       console.log(`City in 3D: ${id}, ${periods.length} periods, ${known.size} monuments`)
     }
     if(out)await writeFile(out+'/cities.json',JSON.stringify(startCities.map(([,,years,name,text],i)=>({id:inThree[i],name,text,years}))))
     if(shaders)await wallShader(M,shaders)
+    return told
   }finally{for(const [k,d] of Object.entries(kept))d?Object.defineProperty(globalThis,k,d):delete globalThis[k]}
 }
 if(process.argv[1]===fileURLToPath(import.meta.url))await packCities(process.argv[2]==='-'?null:process.argv[2],process.argv[3])

@@ -96,6 +96,11 @@ const rooms={
     {image:'art/cut/large/ancient-augustus-of-prima-porta.webp',x:360,top:735,high:570,wide:270},
     {image:'countries/antiquity/large/mainz.avif',x:800,top:790,high:470,wide:390},
     {image:'countries/antiquity/large/hegeso.avif',x:1245,top:735,high:490,wide:350}]},
+  // Djoser's precinct between the hippo of the Nile and a god of Thebes, before a wall of desert red.
+  egypt:{wall:['#b5783a','#46250f'],floor:['#7b6038','#2a1d0e'],plinth:stone,light:'#fff0c8',pieces:[
+    {image:'countries/egypt/large/hippo.avif',x:330,top:735,high:230,wide:300},
+    {image:'castles/tables/saqqara.webp',x:800,top:800,high:520,wide:640},
+    {image:'countries/egypt/large/amun.avif',x:1290,top:735,high:480,wide:230}]},
   // Aristotle between a cup of Rome, the star architect of Egypt, a healer of India and a telescope of Europe.
   cultures:{wall:['#35637f','#101f33'],floor:['#6b5138','#20160e'],plinth:stone,light:'#ffeccb',pieces:[
     {image:'science/cut/large/charakas-book-of-the-healing-art.avif',x:480,top:560,high:330,wide:240},

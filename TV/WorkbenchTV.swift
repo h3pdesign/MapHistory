@@ -114,7 +114,7 @@ struct WorkbenchTV: View {
                     preset=nil;id=data.benches[at+way].id
                 }.id(id)
             }else {ContentUnavailableView(tr("This bench is not available","Dieser Tisch ist nicht verfügbar"),systemImage:"exclamationmark.triangle")}
-        }.foregroundStyle(Color.ink).background(.white).ignoresSafeArea()
+        }.foregroundStyle(Color.ink).background(Color.surface).ignoresSafeArea()
     }
 }
 

@@ -12,7 +12,8 @@ export const prepare=async id=>{made[id]=await castles3d.find(c=>c.id===id)?.loa
 export function build(id,buffer){
   const castle=made[id]
   if(!castle)return null
-  const {ground,sheets,around}=raise(castle,buffer),data=[],items=[],known=new Map()
+  // The trees of a castle with a landscape of its own come with that, see scripts/tv-regions.mjs.
+  const {ground,sheets,around}=raise(castle,buffer,{forest:!!castle.region}),data=[],items=[],known=new Map()
   const mark=item=>{if(!known.has(item)){known.set(item,items.length);items.push({name:item.name,text:item.text})}return known.get(item)}
   const parts=sheets.map(s=>{
     data.push(s.at.slice(0,s.n*3),s.normal.slice(0,s.n*4),s.uv.slice(0,s.n*2),s.colour.slice(0,s.n*4))
